@@ -26,8 +26,7 @@ Conventions:
   data of the entry (checked numerically for the first 20 terms).
 - A permutation of the natural numbers (offset 1, terms `≥ 1`) means: every `a n` with `n ≥ 1` is `≥ 1`, `a` is
   injective on the indices `n ≥ 1`, and every `m ≥ 1` equals `a n` for some `n ≥ 1`.
-- The entry's sentence contains two conjectures. Only the first one (the sequence is a permutation of the natural
-  numbers) is stated here. The second one, the asymptotic `a(n) ~ n`, is a separate claim and is not stated here.
+- The asymptotic `a(n) ~ n` means that the real ratio `a n / n` tends to 1 as `n` tends to infinity.
 -/
 
 namespace OMA.S_oeis_a280659
@@ -46,7 +45,8 @@ noncomputable def a (n : ℕ) : ℕ := (pre n).getLastD 0
 theorem main :
     (∀ n : ℕ, 1 ≤ n → 1 ≤ a n) ∧
     (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → a i = a j → i = j) ∧
-    (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m) := by
+    (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m) ∧
+    Filter.Tendsto (fun n : ℕ => (a n : ℝ) / n) Filter.atTop (nhds 1) := by
   sorry
 
 end OMA.S_oeis_a280659

@@ -294,7 +294,427 @@ theorem all_values (m : ℕ) (hm : 1 ≤ m) :
 
 end OMA.A280659Proof
 
+
+open Filter
+open scoped BigOperators Topology
+
+namespace OMA.GreedyPrimeFactors
+
+private noncomputable def primeReciprocal (p : ℕ) : ℝ :=
+  Set.indicator {p | Nat.Prime p} (fun p : ℕ => (1 : ℝ) / p) p
+
+private theorem primeInterval (L : ℕ) (K : ℝ) :
+    ∃ U : ℕ, L ≤ U ∧ K ≤ ∑ p ∈ (Finset.Ico L U).filter Nat.Prime, (1 : ℝ) / p := by
+  have hdiv : Tendsto (fun n : ℕ => ∑ p ∈ Finset.range n, primeReciprocal p) atTop atTop :=
+    (not_summable_iff_tendsto_nat_atTop_of_nonneg fun _ =>
+      Set.indicator_nonneg (fun _ _ => by positivity) _).mp not_summable_one_div_on_primes
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
+    ((tendsto_atTop.1 hdiv) (K + ∑ p ∈ Finset.range L, primeReciprocal p))
+  let U := max N L
+  have hLU : L ≤ U := le_max_right _ _
+  have h := hN U (le_max_left _ _)
+  have hadd := Finset.sum_range_add_sum_Ico primeReciprocal hLU
+  refine ⟨U, hLU, ?_⟩
+  rw [← hadd] at h
+  rw [Finset.sum_filter]
+  have heq : (∑ p ∈ Finset.Ico L U, primeReciprocal p) =
+      ∑ p ∈ Finset.Ico L U, (if Nat.Prime p then (1 : ℝ) / p else 0) := by
+    apply Finset.sum_congr rfl
+    intro p _
+    by_cases hp : Nat.Prime p <;> simp [primeReciprocal, hp]
+  rw [← heq]
+  linarith
+
+private theorem totientRatio (s : Finset ℕ) (hs : ∀ p ∈ s, Nat.Prime p)
+    (M : ℕ) (hM : M = ∏ p ∈ s, p) :
+    (M.totient : ℝ) / M ≤ Real.exp (- ∑ p ∈ s, (1 : ℝ) / p) := by
+  have hMpos : 0 < M := by
+    rw [hM]
+    exact Finset.prod_pos fun p hp => (hs p hp).pos
+  have hfac : M.primeFactors = s := by
+    rw [hM]
+    exact Nat.primeFactors_prod hs
+  have htot := Nat.totient_mul_prod_primeFactors M
+  rw [hfac, ← hM] at htot
+  have htot' : M.totient = ∏ p ∈ s, (p - 1) := by
+    exact mul_left_cancel₀ (Nat.ne_of_gt hMpos) (by simpa [mul_comm] using htot)
+  have hr (p : ℕ) (hp : p ∈ s) : (0 : ℝ) < p := by exact_mod_cast (hs p hp).pos
+  calc
+    (M.totient : ℝ) / M = ∏ p ∈ s, (1 - (1 : ℝ) / p) := by
+      rw [htot', hM, Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
+      apply Finset.prod_congr rfl
+      intro p hp
+      rw [Nat.cast_sub (hs p hp).one_lt.le, Nat.cast_one]
+      field_simp [(hr p hp).ne']
+    _ ≤ ∏ p ∈ s, Real.exp (-((1 : ℝ) / p)) := by
+      apply Finset.prod_le_prod
+      · intro p hp
+        have hp' : (1 : ℝ) ≤ p := by exact_mod_cast (hs p hp).one_lt.le
+        exact sub_nonneg.mpr ((div_le_iff₀ (hr p hp)).mpr (by simpa using hp'))
+      · intro p _
+        simpa [sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-((1 : ℝ) / p))
+    _ = Real.exp (- ∑ p ∈ s, (1 : ℝ) / p) := by
+      rw [← Real.exp_sum, Finset.sum_neg_distrib]
+
+private theorem rareBlock (L : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ U : ℕ, L ≤ U ∧
+      let M := ∏ p ∈ (Finset.Ico L U).filter Nat.Prime, p
+      0 < M ∧ (M.totient : ℝ) / M ≤ ε := by
+  obtain ⟨U, hLU, hsum⟩ := primeInterval L (-Real.log ε)
+  let s := (Finset.Ico L U).filter Nat.Prime
+  let M := ∏ p ∈ s, p
+  have hp (p : ℕ) (h : p ∈ s) : Nat.Prime p := (Finset.mem_filter.mp h).2
+  refine ⟨U, hLU, Finset.prod_pos (fun p h => (hp p h).pos), ?_⟩
+  calc
+    (M.totient : ℝ) / M ≤ Real.exp (- ∑ p ∈ s, (1 : ℝ) / p) := totientRatio s hp M rfl
+    _ ≤ Real.exp (Real.log ε) := Real.exp_le_exp.mpr (by linarith)
+    _ = ε := Real.exp_log hε
+
+private theorem coprimeCount (M N : ℕ) (hM : 0 < M) :
+    (((Finset.range (N + 1)).filter (fun t => M.Coprime t)).card : ℝ) ≤
+      ((M.totient : ℝ) / M) * N + M.totient := by
+  have hcard : ((Finset.range (N + 1)).filter (fun t => M.Coprime t)).card ≤
+      (N / M + 1) * M.totient := by
+    rw [Nat.totient_eq_card_coprime, ← Finset.card_range (N / M + 1), ← Finset.card_product]
+    apply Finset.card_le_card_of_injOn (fun t => (t / M, t % M))
+    · intro t ht
+      rcases Finset.mem_filter.mp ht with ⟨htN, htM⟩
+      rw [Finset.mem_range] at htN
+      refine Finset.mem_product.mpr ⟨Finset.mem_range.mpr ?_, Finset.mem_filter.mpr ⟨?_, ?_⟩⟩
+      · exact Nat.lt_succ_of_le (Nat.div_le_div_right (by omega))
+      · exact Finset.mem_range.mpr (Nat.mod_lt _ hM)
+      · change Nat.gcd M (t % M) = 1
+        change Nat.gcd M t = 1 at htM
+        rw [Nat.gcd_rec M t, Nat.gcd_comm (t % M) M] at htM
+        exact htM
+    · intro a ha b hb hab
+      have hdiv := congrArg Prod.fst hab
+      have hmod := congrArg Prod.snd hab
+      change a / M = b / M at hdiv
+      change a % M = b % M at hmod
+      calc
+        a = a % M + M * (a / M) := (Nat.mod_add_div _ _).symm
+        _ = b % M + M * (b / M) := by rw [hdiv, hmod]
+        _ = b := Nat.mod_add_div _ _
+  have hdiv : ((N / M : ℕ) : ℝ) ≤ (N : ℝ) / M := Nat.cast_div_le
+  calc
+    _ ≤ (((N / M + 1) * M.totient : ℕ) : ℝ) := by exact_mod_cast hcard
+    _ ≤ ((M.totient : ℝ) / M) * N + M.totient := by
+      push_cast
+      calc
+        _ ≤ ((N : ℝ) / M + 1) * M.totient :=
+          mul_le_mul_of_nonneg_right (add_le_add_left hdiv 1) (by positivity)
+        _ = _ := by ring
+
+private def tailFactors (L t : ℕ) : Finset ℕ :=
+  t.primeFactors.filter (L ≤ ·)
+
+private theorem dropFactor {L U t : ℕ} (hLU : L ≤ U) (ht : t ≠ 0)
+    (h : ¬ (∏ p ∈ (Finset.Ico L U).filter Nat.Prime, p).Coprime t) :
+    (tailFactors U t).card < (tailFactors L t).card := by
+  rw [Nat.coprime_prod_left_iff] at h
+  push Not at h
+  obtain ⟨p, hp, hpt⟩ := h
+  obtain ⟨hpI, hpP⟩ := Finset.mem_filter.mp hp
+  obtain ⟨hLp, hpU⟩ := Finset.mem_Ico.mp hpI
+  have hpd : p ∣ t := Classical.not_not.mp (mt hpP.coprime_iff_not_dvd.mpr hpt)
+  apply Finset.card_lt_card
+  apply Finset.ssubset_iff_subset_ne.mpr
+  refine ⟨?_, ?_⟩
+  · intro q hq
+    obtain ⟨hqf, hUq⟩ := Finset.mem_filter.mp hq
+    exact Finset.mem_filter.mpr ⟨hqf, hLU.trans hUq⟩
+  · intro heq
+    have hmem : p ∈ tailFactors L t := Finset.mem_filter.mpr
+      ⟨Nat.mem_primeFactors.mpr ⟨hpP, hpd, ht⟩, hLp⟩
+    rw [← heq] at hmem
+    exact (not_le_of_gt hpU) (Finset.mem_filter.mp hmem).2
+
+private theorem tailCount (k L : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℕ, ∀ N : ℕ,
+      (((Finset.Icc 1 N).filter (fun t => (tailFactors L t).card < k)).card : ℝ) ≤
+        ε * N + C := by
+  induction k generalizing L ε with
+  | zero =>
+    refine ⟨0, fun N => ?_⟩
+    simpa using mul_nonneg hε.le (Nat.cast_nonneg N)
+  | succ k ih =>
+    obtain ⟨U, hLU, hM, hratio⟩ := rareBlock L (ε / 2) (by positivity)
+    let M := ∏ p ∈ (Finset.Ico L U).filter Nat.Prime, p
+    obtain ⟨C, hC⟩ := ih U (ε / 2) (by positivity)
+    refine ⟨M.totient + C, fun N => ?_⟩
+    let s := (Finset.Icc 1 N).filter (fun t => (tailFactors L t).card < k + 1)
+    let v := (Finset.Icc 1 N).filter (fun t => (tailFactors U t).card < k)
+    let u := (Finset.range (N + 1)).filter (fun t => M.Coprime t)
+    have hcover : s ⊆ u ∪ v := by
+      intro t ht
+      obtain ⟨hI, hsmall⟩ := Finset.mem_filter.mp ht
+      have htI := Finset.mem_Icc.mp hI
+      by_cases hcop : M.Coprime t
+      · exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+          ⟨Finset.mem_range.mpr (by omega), hcop⟩)
+      · have hdrop := dropFactor hLU (by omega : t ≠ 0) hcop
+        exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hI, by omega⟩)
+    have hu := coprimeCount M N hM
+    have huc : (u.card : ℝ) ≤ ε / 2 * N + M.totient :=
+      hu.trans (add_le_add_left (mul_le_mul_of_nonneg_right hratio (Nat.cast_nonneg N)) _)
+    have huv : s.card ≤ u.card + v.card :=
+      (Finset.card_le_card hcover).trans (Finset.card_union_le _ _)
+    change (s.card : ℝ) ≤ _
+    calc
+      _ ≤ (u.card : ℝ) + v.card := by exact_mod_cast huv
+      _ ≤ (ε / 2 * N + M.totient) + (ε / 2 * N + C) := add_le_add huc (hC N)
+      _ = _ := by push_cast; ring
+
+def badValues (N : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 N).filter (fun t => t.primeFactors.card < 5)
+
+theorem badValues_bound (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℕ, ∀ N : ℕ, ((badValues N).card : ℝ) ≤ ε * N + C := by
+  simpa [badValues, tailFactors] using tailCount 5 0 ε hε
+
+end OMA.GreedyPrimeFactors
+
+open Filter
+open scoped Topology
+
+namespace OMA.GreedyPrimeFactors
+
+/-- The properties of the sum and distance needed for the same counting argument. -/
+structure PairRule where
+  value : ℕ → ℕ → ℕ
+  side : ℕ → ℕ → Bool
+  symm : ∀ x y, value x y = value y x
+  bound : ∀ x y, value x y ≤ x + y
+  positive : ∀ {x y}, x ≠ y → 0 < value x y
+  encode_injective : ∀ x, Function.Injective (fun y => (value x y, side x y))
+
+def sumRule : PairRule where
+  value := (· + ·)
+  side := fun _ _ => false
+  symm := Nat.add_comm
+  bound := fun _ _ => le_rfl
+  positive := by intro x y h; omega
+  encode_injective := by
+    intro x y z h
+    have he := congrArg Prod.fst h
+    change x + y = x + z at he
+    omega
+
+/-- Greediness on the positive, one-based indices. -/
+structure Greedy (r : PairRule) (a : ℕ → ℕ) : Prop where
+  first : a 1 = 1
+  positive : ∀ {n}, 1 ≤ n → 1 ≤ a n
+  injective : ∀ {i j}, 1 ≤ i → 1 ≤ j → a i = a j → i = j
+  minimal : ∀ {n y}, 1 ≤ n → 1 ≤ y → (∀ i, 1 ≤ i → i ≤ n → a i ≠ y) →
+    5 ≤ (r.value (a n) y).primeFactors.card → a (n + 1) ≤ y
+
+private def failed (r : PairRule) (x M : ℕ) (s : Finset ℕ) : Finset ℕ :=
+  s.filter (fun y => r.value x y ∈ badValues M)
+
+private theorem failed_card (r : PairRule) (x M : ℕ) (s : Finset ℕ) :
+    (failed r x M s).card ≤ 2 * (badValues M).card := by
+  classical
+  have h := Finset.card_le_card_of_injOn (fun y => (r.value x y, r.side x y))
+    (s := failed r x M s) (t := (badValues M) ×ˢ (Finset.univ : Finset Bool))
+    (fun y hy => Finset.mem_product.mpr ⟨(Finset.mem_filter.mp hy).2, Finset.mem_univ _⟩)
+    (r.encode_injective x).injOn
+  simpa [Finset.card_product, mul_comm] using h
+
+private theorem upperError {r : PairRule} {a : ℕ → ℕ} (g : Greedy r a) (n : ℕ)
+    (hn : 1 ≤ n) (M : ℕ) (hM : a n + a (n + 1) ≤ M) :
+    a (n + 1) ≤ n + 1 + 2 * (badValues M).card := by
+  let m := a (n + 1)
+  let s := Finset.Icc 1 (m - 1)
+  let used := (Finset.Icc 1 n).image a
+  let bad := failed r (a n) M s
+  have hcover : s ⊆ used ∪ bad := by
+    intro y hy
+    by_cases hu : y ∈ used
+    · exact Finset.mem_union_left _ hu
+    · have hunused : ∀ i, 1 ≤ i → i ≤ n → a i ≠ y := by
+        intro i hi hin hieq
+        exact hu (Finset.mem_image.mpr ⟨i, Finset.mem_Icc.mpr ⟨hi, hin⟩, hieq⟩)
+      have hyI := Finset.mem_Icc.mp hy
+      have hsmall : (r.value (a n) y).primeFactors.card < 5 := by
+        by_contra! h
+        have hmin : m ≤ y := g.minimal hn hyI.1 hunused h
+        omega
+      have hpos := r.positive (hunused n hn le_rfl)
+      have hub := r.bound (a n) y
+      have hval : r.value (a n) y ∈ badValues M :=
+        Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hpos, by omega⟩, hsmall⟩
+      exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hy, hval⟩)
+  have hused : used.card ≤ n := by
+    simpa [used, Nat.card_Icc] using (Finset.card_image_le (s := Finset.Icc 1 n) (f := a))
+  have hc := (Finset.card_le_card hcover).trans (Finset.card_union_le used bad)
+  have hb : bad.card ≤ 2 * (badValues M).card := failed_card r (a n) M s
+  have hsc : s.card = m - 1 := by simp [s, Nat.card_Icc]
+  change m ≤ _
+  omega
+
+private theorem lowerError {r : PairRule} {a : ℕ → ℕ} (g : Greedy r a) (n M : ℕ)
+    (hM : ∀ i, 1 ≤ i → i ≤ n → a i + a (n + 1) ≤ M) :
+    n + 1 ≤ a (n + 1) + 2 * (badValues M).card := by
+  let m := a (n + 1)
+  let earlier := Finset.Icc 1 n
+  let smaller := earlier.filter (fun i => a i < m)
+  let larger := earlier.filter (fun i => m < a i)
+  let bad := failed r m M (earlier.image a)
+  have hm : 1 ≤ m := g.positive (by omega)
+  have hcover : earlier ⊆ smaller ∪ larger := by
+    intro i hiI
+    have hiN := Finset.mem_Icc.mp hiI
+    rcases lt_trichotomy (a i) m with h | h | h
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hiI, h⟩)
+    · have := g.injective hiN.1 (by omega : 1 ≤ n + 1) h
+      omega
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hiI, h⟩)
+  have hlo : smaller.card ≤ m - 1 := by
+    have h := Finset.card_le_card_of_injOn a (s := smaller) (t := Finset.Icc 1 (m - 1))
+      (by
+        intro i hi
+        obtain ⟨hiI, hlt⟩ := Finset.mem_filter.mp hi
+        exact Finset.mem_Icc.mpr ⟨g.positive (Finset.mem_Icc.mp hiI).1, by omega⟩)
+      (by
+        intro i hi j hj h
+        exact g.injective (Finset.mem_Icc.mp (Finset.mem_filter.mp hi).1).1
+          (Finset.mem_Icc.mp (Finset.mem_filter.mp hj).1).1 h)
+    simpa [Nat.card_Icc] using h
+  have hhi : larger.card ≤ bad.card := by
+    apply Finset.card_le_card_of_injOn (fun i => a (i - 1))
+    · intro i hi
+      obtain ⟨hiI, hlt⟩ := Finset.mem_filter.mp hi
+      have hiN := Finset.mem_Icc.mp hiI
+      have hi1 : 1 < i := by
+        by_contra! h
+        have : i = 1 := by omega
+        subst i
+        rw [g.first] at hlt
+        omega
+      have hpred : 1 ≤ i - 1 := by omega
+      have hunused : ∀ j, 1 ≤ j → j ≤ i - 1 → a j ≠ m := by
+        intro j hj hj' he
+        have := g.injective hj (by omega : 1 ≤ n + 1) he
+        omega
+      have hsmall : (r.value (a (i - 1)) m).primeFactors.card < 5 := by
+        by_contra! h
+        have hmin := g.minimal hpred hm hunused h
+        exact (not_le_of_gt hlt) (by simpa [show i - 1 + 1 = i by omega] using hmin)
+      have hpos := r.positive (hunused (i - 1) hpred le_rfl)
+      have hval := (r.bound (a (i - 1)) m).trans (hM _ hpred (by omega))
+      apply Finset.mem_filter.mpr
+      refine ⟨Finset.mem_image.mpr ⟨i - 1, Finset.mem_Icc.mpr ⟨hpred, by omega⟩, rfl⟩, ?_⟩
+      change r.value m (a (i - 1)) ∈ badValues M
+      rw [r.symm m]
+      exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hpos, hval⟩, hsmall⟩
+    · intro i hi j hj he
+      have hiN := Finset.mem_Icc.mp (Finset.mem_filter.mp hi).1
+      have hjN := Finset.mem_Icc.mp (Finset.mem_filter.mp hj).1
+      have hne (k : ℕ) (hk : k ∈ larger) : k ≠ 1 := by
+        rintro rfl
+        have hlt := (Finset.mem_filter.mp hk).2
+        rw [g.first] at hlt
+        omega
+      have he' := g.injective (by have := hne i hi; omega : 1 ≤ i - 1)
+        (by have := hne j hj; omega : 1 ≤ j - 1) he
+      omega
+  have hc := (Finset.card_le_card hcover).trans (Finset.card_union_le smaller larger)
+  have hb : bad.card ≤ 2 * (badValues M).card := failed_card r m M (earlier.image a)
+  have hp : earlier.card = n := by simp [earlier, Nat.card_Icc]
+  change n + 1 ≤ m + _
+  omega
+
+private theorem linearBound {r : PairRule} {a : ℕ → ℕ} (g : Greedy r a) :
+    ∃ D : ℕ, ∀ n, 1 ≤ n → a n ≤ 2 * n + D := by
+  obtain ⟨C, hC⟩ := badValues_bound (1 / 8) (by norm_num)
+  refine ⟨4 * C, ?_⟩
+  intro n
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    intro hn
+    by_cases h : n = 0
+    · subst n
+      rw [g.first]
+      omega
+    · have hprev : (a n : ℝ) ≤ 2 * n + 4 * C := by exact_mod_cast ih (by omega)
+      have hcount := hC (a n + a (n + 1))
+      have hupper : (a (n + 1) : ℝ) ≤ (n : ℝ) + 1 +
+          2 * (badValues (a n + a (n + 1))).card := by
+        exact_mod_cast upperError g n (by omega) _ le_rfl
+      push_cast at hcount
+      have hb : (a (n + 1) : ℝ) ≤ 2 * (n + 1) + 4 * C := by linarith
+      exact_mod_cast hb
+
+theorem tendsto_ratio {r : PairRule} {a : ℕ → ℕ} (g : Greedy r a) :
+    Tendsto (fun n : ℕ => (a n : ℝ) / n) atTop (𝓝 1) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨D, hD⟩ := linearBound g
+  obtain ⟨C, hC⟩ := badValues_bound (ε / 16) (by positivity)
+  let K : ℝ := ε * D / 4 + 2 * C
+  obtain ⟨T, hT⟩ := exists_nat_gt (2 * K / ε)
+  refine ⟨max 2 T, fun n hn => ?_⟩
+  have hn2 : 2 ≤ n := (le_max_left _ _).trans hn
+  have hnR : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hTn : (T : ℝ) ≤ n := by exact_mod_cast (le_max_right 2 T).trans hn
+  have hK : 2 * K < ε * n := by
+    have h := (div_lt_iff₀ hε).mp (hT.trans_le hTn)
+    simpa [mul_comm] using h
+  let M := 4 * n + 2 * D
+  have hM (i : ℕ) (hi : 1 ≤ i) (hin : i ≤ n) : a i + a n ≤ M := by
+    have h₁ := hD i hi
+    have h₂ := hD n (by omega)
+    dsimp [M]
+    omega
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+  have hu : (a (k + 1) : ℝ) ≤ (k : ℝ) + 1 + 2 * (badValues M).card := by
+    exact_mod_cast upperError g k (by omega) M (hM k (by omega) (by omega))
+  have hl : (k : ℝ) + 1 ≤ (a (k + 1) : ℝ) + 2 * (badValues M).card := by
+    exact_mod_cast lowerError g k M (fun i hi hik => hM i hi (by omega))
+  have hb : 2 * ((badValues M).card : ℝ) ≤ ε * (k + 1) / 2 + K := by
+    have hc := hC M
+    dsimp [M] at hc
+    push_cast at hc
+    dsimp [K]
+    nlinarith
+  rw [Real.dist_eq, abs_lt]
+  constructor
+  · have he : (1 - ε) * (↑k + 1) < (a (k + 1) : ℝ) := by
+      push_cast at hK
+      nlinarith
+    have h := (lt_div_iff₀ hnR).mpr (by exact_mod_cast he)
+    linarith
+  · have he : (a (k + 1) : ℝ) < (1 + ε) * (↑k + 1) := by
+      push_cast at hK
+      nlinarith
+    have h := (div_lt_iff₀ hnR).mpr (by exact_mod_cast he)
+    linarith
+
+end OMA.GreedyPrimeFactors
+
+namespace OMA.A280659Proof
+
+open OMA.S_oeis_a280659 OMA.GreedyPrimeFactors
+
+private theorem greedy : Greedy sumRule a where
+  first := a_first
+  positive := fun hn => a_positive _ hn
+  injective := fun hi hj he => values_injective _ _ hi hj he
+  minimal := by
+    intro n y hn hy hfresh hgood
+    apply a_step_le n hn
+    apply admissible_iff.mpr
+    refine ⟨hy, ?_, hgood⟩
+    intro hmem
+    obtain ⟨i, hi, hin, he⟩ := (mem_pre_iff n y).mp hmem
+    exact hfresh i hi hin he
+
+end OMA.A280659Proof
+
 theorem OMA.solution : type_of% @OMA.S_oeis_a280659.main := by
   exact ⟨OMA.A280659Proof.a_positive,
     OMA.A280659Proof.values_injective,
-    OMA.A280659Proof.all_values⟩
+    OMA.A280659Proof.all_values,
+    OMA.GreedyPrimeFactors.tendsto_ratio OMA.A280659Proof.greedy⟩

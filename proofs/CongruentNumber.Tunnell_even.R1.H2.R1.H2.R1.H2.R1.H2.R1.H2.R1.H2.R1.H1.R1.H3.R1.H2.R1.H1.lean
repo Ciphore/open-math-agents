@@ -360,7 +360,7 @@ theorem isCyclic_of_generator {G : Type} [Group G] (g : G)
   · intro _
     exact hg x
 
-abbrev extensionSubgroup {G : Type u} [Group G] [TopologicalSpace G]
+abbrev qI {G : Type u} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (_hLK : L.toSubgroup ≤ K.toSubgroup) :
     Subgroup K.toSubgroup :=
   L.toSubgroup.subgroupOf K.toSubgroup
@@ -368,11 +368,11 @@ abbrev extensionSubgroup {G : Type u} [Group G] [TopologicalSpace G]
 noncomputable def extensionFixedRepresentation {G : Type} [Group G]
     [TopologicalSpace G] (A : Rep.{0} ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    Rep ℤ (K.toSubgroup ⧸ extensionSubgroup K L hLK) := by
+    (hnormal : (qI K L hLK).Normal) :
+    Rep ℤ (K.toSubgroup ⧸ qI K L hLK) := by
   exact Rep.quotientToInvariants
     (Rep.res K.toSubgroup.subtype A)
-    (extensionSubgroup K L hLK)
+    (qI K L hLK)
 end
 end CyclicCohomology
 end
@@ -421,13 +421,13 @@ structure FiniteAbstractExtension (G : Type*) [Group G] [TopologicalSpace G]
   finiteQuotient :
     Finite
       (toAbstractExtension.base.toSubgroup ⧸
-        extensionSubgroup toAbstractExtension.base toAbstractExtension.field
+        qI toAbstractExtension.base toAbstractExtension.field
           toAbstractExtension.below)
 namespace FiniteAbstractExtension
 variable (E : FiniteAbstractExtension G)
  
 def subgroup : Subgroup E.base.toSubgroup :=
-  extensionSubgroup E.base E.field E.below
+  qI E.base E.field E.below
  
 def quotient : Type u :=
   E.base.toSubgroup ⧸ E.subgroup
@@ -435,7 +435,7 @@ def quotient : Type u :=
 def ofInclusion (field base : ClosedSubgroup G)
     (below : field.toSubgroup ≤ base.toSubgroup)
     [hfinite : Finite
-      (base.toSubgroup ⧸ extensionSubgroup base field below)] :
+      (base.toSubgroup ⧸ qI base field below)] :
     FiniteAbstractExtension G where
   field := field
   base := base
@@ -457,7 +457,7 @@ def degree : ℕ+ :=
   rfl
 
 @[simp] theorem extensionSubgroup_index_eq_degree :
-    (extensionSubgroup E.base E.field E.below).index = (E.degree : ℕ) := by
+    (qI E.base E.field E.below).index = (E.degree : ℕ) := by
   rw [Subgroup.index, E.degree_coe]
   rfl
 end FiniteAbstractExtension
@@ -477,7 +477,7 @@ structure FiniteAbstractField (G : Type u) [Group G] [TopologicalSpace G] where
   field : ClosedSubgroup G
    
   finite : Finite ((baseField G).toSubgroup ⧸
-    extensionSubgroup (baseField G) field (le_baseField field))
+    qI (baseField G) field (le_baseField field))
 namespace FiniteAbstractField
 end FiniteAbstractField
 namespace FiniteAbstractFieldExtension
@@ -498,7 +498,7 @@ theorem mem_extensionSubgroup_iff
     {G : Type*} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (hLK : L.toSubgroup ≤ K.toSubgroup)
     (k : K.toSubgroup) :
-    k ∈ extensionSubgroup (G := G) K L hLK ↔ (k : G) ∈ L :=
+    k ∈ qI (G := G) K L hLK ↔ (k : G) ∈ L :=
   Iff.rfl
 end
 end KummerTheory
@@ -539,10 +539,10 @@ def relativeCosetAction
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     (a : ambientFixedAddSubgroup A L)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) : A.V :=
+    (q : K.toSubgroup ⧸ qI K L hLK) : A.V :=
   Quotient.liftOn' q (fun k : K.toSubgroup => A.ρ k.1 a.1) (by
     intro x y hxy
-    have hmem : x⁻¹ * y ∈ extensionSubgroup K L hLK :=
+    have hmem : x⁻¹ * y ∈ qI K L hLK :=
       QuotientGroup.leftRel_apply.mp hxy
     let l : L.toSubgroup := ⟨(x⁻¹ * y).1, hmem⟩
     have hy : y = x * ⟨l.1, hLK l.2⟩ := by
@@ -594,12 +594,12 @@ structure FiniteCyclicSubextension (K : FiniteAbstractField G) where
    
   below : field.toSubgroup ≤ K.field.toSubgroup
    
-  normal : (extensionSubgroup K.field field below).Normal
+  normal : (qI K.field field below).Normal
    
   finite : Finite (K.field.toSubgroup ⧸
-    extensionSubgroup K.field field below)
+    qI K.field field below)
    
-  generator : K.field.toSubgroup ⧸ extensionSubgroup K.field field below
+  generator : K.field.toSubgroup ⧸ qI K.field field below
    
   generates : ∀ x, x ∈ Subgroup.zpowers generator
 namespace FiniteCyclicSubextension
@@ -613,15 +613,15 @@ abbrev toFiniteAbstractExtension (E : FiniteCyclicSubextension K) :
   finiteQuotient := E.finite
  
 instance (E : FiniteCyclicSubextension K) :
-    (extensionSubgroup K.field E.field E.below).Normal :=
+    (qI K.field E.field E.below).Normal :=
   E.normal
  
 instance (E : FiniteCyclicSubextension K) :
-    Finite (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Finite (K.field.toSubgroup ⧸ qI K.field E.field E.below) :=
   E.finite
  
 noncomputable instance (E : FiniteCyclicSubextension K) :
-    Fintype (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Fintype (K.field.toSubgroup ⧸ qI K.field E.field E.below) :=
   Fintype.ofFinite _
 end FiniteCyclicSubextension
 end Generic
@@ -635,7 +635,7 @@ variable {K : FiniteAbstractField G}
 
 noncomputable def fixedRepresentation (E : FiniteCyclicSubextension K)
     (A : Rep ℤ G) :
-    Rep ℤ (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Rep ℤ (K.field.toSubgroup ⧸ qI K.field E.field E.below) :=
   extensionFixedRepresentation A K.field E.field E.below E.normal
 end FiniteCyclicSubextension
 namespace ValuationData
@@ -694,7 +694,7 @@ variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
 def extensionFixedRepresentationEquiv
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qI K L hLK).Normal) :
     (extensionFixedRepresentation A K L hLK hnormal).V ≃+
       ambientFixedAddSubgroup A L where
   toFun x := ⟨x.1, by
@@ -718,8 +718,8 @@ def extensionFixedRepresentationEquiv
 theorem extensionFixedRepresentation_action_coe
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK)
+    (hnormal : (qI K L hLK).Normal)
+    (q : K.toSubgroup ⧸ qI K L hLK)
     (a : (extensionFixedRepresentation A K L hLK hnormal).V) :
     ((extensionFixedRepresentation A K L hLK hnormal).ρ q a).1 =
       relativeCosetAction A K L hLK
@@ -750,20 +750,20 @@ theorem finite_extension_trans
     (hPL : P.toSubgroup ≤ L.toSubgroup)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     [hPLfinite : Finite
-      (L.toSubgroup ⧸ extensionSubgroup L P hPL)]
+      (L.toSubgroup ⧸ qI L P hPL)]
     [hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)] :
-    Finite (K.toSubgroup ⧸ extensionSubgroup K P (hPL.trans hLK)) := by
+      (K.toSubgroup ⧸ qI K L hLK)] :
+    Finite (K.toSubgroup ⧸ qI K P (hPL.trans hLK)) := by
   have hPL0 : P.toSubgroup.relIndex L.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite L.toSubgroup _
-      (extensionSubgroup L P hPL) hPLfinite
+      (qI L P hPL) hPLfinite
   have hLK0 : L.toSubgroup.relIndex K.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite K.toSubgroup _
-      (extensionSubgroup K L hLK) hLKfinite
+      (qI K L hLK) hLKfinite
   apply Nat.finite_of_card_ne_zero
-  change (extensionSubgroup K P (hPL.trans hLK)).index ≠ 0
+  change (qI K P (hPL.trans hLK)).index ≠ 0
   simpa [Subgroup.relIndex] using
     Subgroup.relIndex_ne_zero_trans hPL0 hLK0
 end FiniteGaloisSubextension
@@ -791,11 +791,11 @@ def tateNorm (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] (a : A) : A :=
   ∏ g : G, g • a
  
-def sigmaMinusOne (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
+def qm (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) (a : A) : A :=
   σ • a * a⁻¹
  
-def fixedSubgroup (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
+def qk (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A where
   carrier := {a | ∀ g : G, g • a = a}
   one_mem' := by
@@ -817,17 +817,17 @@ omit [Fintype G] [CommGroup B] [CommGroup C]
 
 theorem smul_eq_of_mem_zpowers_of_sigmaMinusOne_eq_one
     {σ g : G} {a : A} (hg : g ∈ Subgroup.zpowers σ)
-    (hσ : sigmaMinusOne G A σ a = 1) :
+    (hσ : qm G A σ a = 1) :
     g • a = a := by
   have hσa : σ • a = a := by
-    exact mul_inv_eq_one.mp (by simpa [sigmaMinusOne] using hσ)
+    exact mul_inv_eq_one.mp (by simpa [qm] using hσ)
   exact smul_eq_self_of_mem_zpowers hg hσa
 omit [Fintype G] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 theorem fixed_of_forall_mem_zpowers_of_sigmaMinusOne_eq_one
     {σ : G} {a : A} (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ)
-    (hσ : sigmaMinusOne G A σ a = 1) :
+    (hσ : qm G A σ a = 1) :
     ∀ g : G, g • a = a := by
   intro g
   exact smul_eq_of_mem_zpowers_of_sigmaMinusOne_eq_one
@@ -864,7 +864,7 @@ omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
 
-abbrev rightRegularFunctionMulDistribMulAction :
+abbrev zC :
     MulDistribMulAction G (G → B) where
   smul g f := fun x => f (x * g)
   one_smul := by
@@ -934,38 +934,38 @@ omit [Fintype G] [CommGroup C] [MulDistribMulAction G C] in
  
 theorem map_sigmaMinusOne (f : A →* B)
     (hf : ∀ (g : G) (a : A), f (g • a) = g • f a) (σ : G) (a : A) :
-    f (sigmaMinusOne G A σ a) = sigmaMinusOne G B σ (f a) := by
-  simp [sigmaMinusOne, hf σ a]
+    f (qm G A σ a) = qm G B σ (f a) := by
+  simp [qm, hf σ a]
 omit [Fintype G] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 theorem sigmaMinusOne_mul (σ : G) (a b : A) :
-    sigmaMinusOne G A σ (a * b) = sigmaMinusOne G A σ a * sigmaMinusOne G A σ b := by
-  simp [sigmaMinusOne, mul_comm, mul_left_comm, mul_assoc]
+    qm G A σ (a * b) = qm G A σ a * qm G A σ b := by
+  simp [qm, mul_comm, mul_left_comm, mul_assoc]
 omit [Fintype G] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 def sigmaMinusOneHom (σ : G) : A →* A where
-  toFun := sigmaMinusOne G A σ
-  map_one' := by simp [sigmaMinusOne, MulDistribMulAction.smul_one]
+  toFun := qm G A σ
+  map_one' := by simp [qm, MulDistribMulAction.smul_one]
   map_mul' := sigmaMinusOne_mul (G := G) (A := A) σ
 omit [Fintype G] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 @[simp]
 theorem sigmaMinusOneHom_apply (σ : G) (a : A) :
-    sigmaMinusOneHom (G := G) (A := A) σ a = sigmaMinusOne G A σ a :=
+    sigmaMinusOneHom (G := G) (A := A) σ a = qm G A σ a :=
   rfl
  
-def tateNormSubgroup (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+def qh (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A :=
   MonoidHom.range (tateNormHom (G := G) (A := A))
  
-def normKernelSubgroup (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+def qO (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A :=
   MonoidHom.ker (tateNormHom (G := G) (A := A))
  
-def augmentationSubgroup (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
+def qT (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) : Subgroup A :=
   MonoidHom.range (sigmaMinusOneHom (G := G) (A := A) σ)
 omit [Fintype G] [CommGroup B] [CommGroup C]
@@ -973,30 +973,30 @@ omit [Fintype G] [CommGroup B] [CommGroup C]
  
 theorem sigmaMinusOneHom_ker_eq_fixedSubgroup
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) :
-    MonoidHom.ker (sigmaMinusOneHom (G := G) (A := A) σ) = fixedSubgroup G A := by
+    MonoidHom.ker (sigmaMinusOneHom (G := G) (A := A) σ) = qk G A := by
   ext a
   constructor
   · intro ha
     exact fixed_of_forall_mem_zpowers_of_sigmaMinusOne_eq_one
       (G := G) (A := A) (σ := σ) hgen (by simpa using ha)
   · intro ha
-    change sigmaMinusOne G A σ a = 1
-    simp [sigmaMinusOne, ha σ]
+    change qm G A σ a = 1
+    simp [qm, ha σ]
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 theorem card_eq_card_normKernelSubgroup_mul_card_tateNormSubgroup [Finite A] :
-    Nat.card A = Nat.card (normKernelSubgroup G A) * Nat.card (tateNormSubgroup G A) := by
-  simpa [normKernelSubgroup, tateNormSubgroup] using
+    Nat.card A = Nat.card (qO G A) * Nat.card (qh G A) := by
+  simpa [qO, qh] using
     monoidHom_card_eq_card_ker_mul_card_range (tateNormHom (G := G) (A := A))
 omit [Fintype G] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 theorem card_eq_card_fixedSubgroup_mul_card_augmentationSubgroup
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) [Finite A] :
-    Nat.card A = Nat.card (fixedSubgroup G A) * Nat.card (augmentationSubgroup G A σ) := by
+    Nat.card A = Nat.card (qk G A) * Nat.card (qT G A σ) := by
   simpa [sigmaMinusOneHom_ker_eq_fixedSubgroup (G := G) (A := A) σ hgen,
-    augmentationSubgroup] using
+    qT] using
     monoidHom_card_eq_card_ker_mul_card_range
       (sigmaMinusOneHom (G := G) (A := A) σ)
 omit [CommGroup B] [CommGroup C]
@@ -1004,19 +1004,19 @@ omit [CommGroup B] [CommGroup C]
 
 theorem herbrand_finite_module_cardinality_balance
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) [Finite A] :
-    Nat.card (fixedSubgroup G A) * Nat.card (augmentationSubgroup G A σ) =
-      Nat.card (normKernelSubgroup G A) * Nat.card (tateNormSubgroup G A) := by
+    Nat.card (qk G A) * Nat.card (qT G A σ) =
+      Nat.card (qO G A) * Nat.card (qh G A) := by
   rw [← card_eq_card_fixedSubgroup_mul_card_augmentationSubgroup
       (G := G) (A := A) σ hgen,
     ← card_eq_card_normKernelSubgroup_mul_card_tateNormSubgroup (G := G) (A := A)]
  
 def HerbrandH0 (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Type uA :=
-  fixedSubgroup G A ⧸ (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)
+  qk G A ⧸ (qh G A).subgroupOf (qk G A)
 
 def HerbrandHMinusOne (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) : Type uA :=
-  normKernelSubgroup G A ⧸ (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)
+  qO G A ⧸ (qT G A σ).subgroupOf (qO G A)
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
@@ -1035,47 +1035,47 @@ omit [CommGroup B] [CommGroup C]
 
 def HerbrandH0.equiv :
     HerbrandH0 G A ≃*
-      fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A) := by
+      qk G A ⧸
+        (qh G A).subgroupOf (qk G A) := by
   change
-    (fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)) ≃*
-      fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)
+    (qk G A ⧸
+        (qh G A).subgroupOf (qk G A)) ≃*
+      qk G A ⧸
+        (qh G A).subgroupOf (qk G A)
   exact MulEquiv.refl _
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 def HerbrandHMinusOne.equiv (σ : G) :
     HerbrandHMinusOne G A σ ≃*
-      normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A) := by
+      qO G A ⧸
+        (qT G A σ).subgroupOf (qO G A) := by
   change
-    (normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)) ≃*
-      normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)
+    (qO G A ⧸
+        (qT G A σ).subgroupOf (qO G A)) ≃*
+      qO G A ⧸
+        (qT G A σ).subgroupOf (qO G A)
   exact MulEquiv.refl _
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
-def HerbrandH0.mk : fixedSubgroup G A →* HerbrandH0 G A := by
+def HerbrandH0.mk : qk G A →* HerbrandH0 G A := by
   unfold HerbrandH0
   exact QuotientGroup.mk'
-    ((tateNormSubgroup G A).subgroupOf (fixedSubgroup G A))
+    ((qh G A).subgroupOf (qk G A))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 def HerbrandHMinusOne.mk (σ : G) :
-    normKernelSubgroup G A →* HerbrandHMinusOne G A σ := by
+    qO G A →* HerbrandHMinusOne G A σ := by
   unfold HerbrandHMinusOne
   exact QuotientGroup.mk'
-    ((augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A))
+    ((qT G A σ).subgroupOf (qO G A))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 @[simp]
-theorem HerbrandH0.equiv_mk (a : fixedSubgroup G A) :
+theorem HerbrandH0.equiv_mk (a : qk G A) :
     HerbrandH0.equiv (G := G) (A := A) (HerbrandH0.mk a) =
       QuotientGroup.mk a := by
   rfl
@@ -1083,7 +1083,7 @@ omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 @[simp]
-theorem HerbrandHMinusOne.equiv_mk (σ : G) (a : normKernelSubgroup G A) :
+theorem HerbrandHMinusOne.equiv_mk (σ : G) (a : qO G A) :
     HerbrandHMinusOne.equiv (G := G) (A := A) σ
         (HerbrandHMinusOne.mk σ a) =
       QuotientGroup.mk a := by
@@ -1095,7 +1095,7 @@ theorem HerbrandH0.mk_surjective :
     Function.Surjective (HerbrandH0.mk (G := G) (A := A)) := by
   intro q
   obtain ⟨a, ha⟩ := QuotientGroup.mk'_surjective
-    ((tateNormSubgroup G A).subgroupOf (fixedSubgroup G A))
+    ((qh G A).subgroupOf (qk G A))
     (HerbrandH0.equiv (G := G) (A := A) q)
   refine ⟨a, (HerbrandH0.equiv (G := G) (A := A)).injective ?_⟩
   rw [HerbrandH0.equiv_mk]
@@ -1107,7 +1107,7 @@ theorem HerbrandHMinusOne.mk_surjective (σ : G) :
     Function.Surjective (HerbrandHMinusOne.mk (G := G) (A := A) σ) := by
   intro q
   obtain ⟨a, ha⟩ := QuotientGroup.mk'_surjective
-    ((augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A))
+    ((qT G A σ).subgroupOf (qO G A))
     (HerbrandHMinusOne.equiv (G := G) (A := A) σ q)
   refine ⟨a, (HerbrandHMinusOne.equiv (G := G) (A := A) σ).injective ?_⟩
   rw [HerbrandHMinusOne.equiv_mk]
@@ -1116,14 +1116,14 @@ omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 @[simp]
-theorem HerbrandH0.mk_eq_one_iff (a : fixedSubgroup G A) :
-    HerbrandH0.mk a = 1 ↔ (a : A) ∈ tateNormSubgroup G A := by
+theorem HerbrandH0.mk_eq_one_iff (a : qk G A) :
+    HerbrandH0.mk a = 1 ↔ (a : A) ∈ qh G A := by
   constructor
   · intro h
     have hraw :
         (QuotientGroup.mk a :
-          fixedSubgroup G A ⧸
-            (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)) = 1 := by
+          qk G A ⧸
+            (qh G A).subgroupOf (qk G A)) = 1 := by
       simpa only [HerbrandH0.equiv_mk, map_one] using
         congrArg (HerbrandH0.equiv (G := G) (A := A)) h
     simpa only [Subgroup.mem_subgroupOf] using
@@ -1138,15 +1138,15 @@ omit [CommGroup B] [CommGroup C]
 
 @[simp]
 theorem HerbrandHMinusOne.mk_eq_one_iff (σ : G)
-    (a : normKernelSubgroup G A) :
+    (a : qO G A) :
     HerbrandHMinusOne.mk σ a = 1 ↔
-      (a : A) ∈ augmentationSubgroup G A σ := by
+      (a : A) ∈ qT G A σ := by
   constructor
   · intro h
     have hraw :
         (QuotientGroup.mk a :
-          normKernelSubgroup G A ⧸
-            (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)) = 1 := by
+          qO G A ⧸
+            (qT G A σ).subgroupOf (qO G A)) = 1 := by
       simpa only [HerbrandHMinusOne.equiv_mk, map_one] using
         congrArg (HerbrandHMinusOne.equiv (G := G) (A := A) σ) h
     simpa only [Subgroup.mem_subgroupOf] using
@@ -1161,7 +1161,7 @@ omit [CommGroup B] [CommGroup C]
 
 protected theorem HerbrandH0.inductionOn
     {motive : HerbrandH0 G A → Prop} (q : HerbrandH0 G A)
-    (h : ∀ a : fixedSubgroup G A, motive (HerbrandH0.mk a)) : motive q := by
+    (h : ∀ a : qk G A, motive (HerbrandH0.mk a)) : motive q := by
   obtain ⟨a, rfl⟩ := HerbrandH0.mk_surjective (G := G) (A := A) q
   exact h a
 omit [CommGroup B] [CommGroup C]
@@ -1170,7 +1170,7 @@ omit [CommGroup B] [CommGroup C]
 protected theorem HerbrandHMinusOne.inductionOn (σ : G)
     {motive : HerbrandHMinusOne G A σ → Prop}
     (q : HerbrandHMinusOne G A σ)
-    (h : ∀ a : normKernelSubgroup G A,
+    (h : ∀ a : qO G A,
       motive (HerbrandHMinusOne.mk σ a)) : motive q := by
   obtain ⟨a, rfl⟩ :=
     HerbrandHMinusOne.mk_surjective (G := G) (A := A) σ q
@@ -1181,8 +1181,8 @@ omit [CommGroup B] [CommGroup C]
 noncomputable instance herbrandH0FiniteOfFinite [Finite A] :
     Finite (HerbrandH0 G A) := by
   exact Finite.of_equiv
-    (fixedSubgroup G A ⧸
-      (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A))
+    (qk G A ⧸
+      (qh G A).subgroupOf (qk G A))
     (HerbrandH0.equiv (G := G) (A := A)).symm.toEquiv
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
@@ -1190,46 +1190,46 @@ omit [CommGroup B] [CommGroup C]
 noncomputable instance herbrandHMinusOneFiniteOfFinite (σ : G) [Finite A] :
     Finite (HerbrandHMinusOne G A σ) := by
   exact Finite.of_equiv
-    (normKernelSubgroup G A ⧸
-      (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A))
+    (qO G A ⧸
+      (qT G A σ).subgroupOf (qO G A))
     (HerbrandHMinusOne.equiv (G := G) (A := A) σ).symm.toEquiv
 omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
  
 abbrev rightRegularFunctionFixedSubgroup : Subgroup (G → B) := by
-  letI := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
-  exact fixedSubgroup G (G → B)
+  letI := zC (G := G) (B := B)
+  exact qk G (G → B)
 omit [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
  
 abbrev rightRegularFunctionTateNormSubgroup : Subgroup (G → B) := by
-  letI := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
-  exact tateNormSubgroup G (G → B)
+  letI := zC (G := G) (B := B)
+  exact qh G (G → B)
 omit [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
  
 abbrev rightRegularFunctionNormKernelSubgroup : Subgroup (G → B) := by
-  letI := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
-  exact normKernelSubgroup G (G → B)
+  letI := zC (G := G) (B := B)
+  exact qO G (G → B)
 omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
  
 abbrev rightRegularFunctionAugmentationSubgroup (σ : G) : Subgroup (G → B) := by
-  letI := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
-  exact augmentationSubgroup G (G → B) σ
+  letI := zC (G := G) (B := B)
+  exact qT G (G → B) σ
 
 theorem tateNorm_sigmaMinusOne_eq_one (σ : G) (a : A) :
-    tateNorm G A (sigmaMinusOne G A σ a) = 1 := by
+    tateNorm G A (qm G A σ a) = 1 := by
   have hshift : (∏ g : G, (g * σ) • a) = ∏ g : G, g • a := by
     exact Fintype.prod_equiv (Equiv.mulRight σ)
       (fun g : G => (g * σ) • a) (fun g : G => g • a) (by intro g; rfl)
   calc
-    tateNorm G A (sigmaMinusOne G A σ a) = ∏ g : G, ((g * σ) • a) * (g • a)⁻¹ := by
-      unfold tateNorm sigmaMinusOne
+    tateNorm G A (qm G A σ a) = ∏ g : G, ((g * σ) • a) * (g • a)⁻¹ := by
+      unfold tateNorm qm
       apply Finset.prod_congr rfl
       intro g _hg
       calc
@@ -1243,7 +1243,7 @@ theorem tateNorm_sigmaMinusOne_eq_one (σ : G) (a : A) :
       rw [hshift, Finset.prod_inv_distrib, mul_inv_cancel]
  
 theorem augmentationSubgroup_le_normKernelSubgroup (σ : G) :
-    augmentationSubgroup G A σ ≤ normKernelSubgroup G A := by
+    qT G A σ ≤ qO G A := by
   intro a ha
   rcases ha with ⟨b, rfl⟩
   exact tateNorm_sigmaMinusOne_eq_one (G := G) (A := A) σ b
@@ -1266,7 +1266,7 @@ theorem smul_tateNorm_eq (h : G) (a : A) :
       simpa [tateNorm] using hshift
  
 theorem tateNormSubgroup_le_fixedSubgroup :
-    tateNormSubgroup G A ≤ fixedSubgroup G A := by
+    qh G A ≤ qk G A := by
   intro a ha g
   rcases ha with ⟨b, rfl⟩
   exact smul_tateNorm_eq (G := G) (A := A) g b
@@ -1274,7 +1274,7 @@ omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 theorem herbrandH0_subsingleton_of_fixed_le_tateNormSubgroup
-    (h : fixedSubgroup G A ≤ tateNormSubgroup G A) :
+    (h : qk G A ≤ qh G A) :
     Subsingleton (HerbrandH0 G A) := by
   refine ⟨fun q r => ?_⟩
   have hq : q = 1 := by
@@ -1291,8 +1291,8 @@ theorem herbrandH0_subsingleton_of_fixed_le_tateNormSubgroup
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
-theorem herbrandHMinusOne_subsingleton_of_normKernel_le_augmentationSubgroup
-    (σ : G) (h : normKernelSubgroup G A ≤ augmentationSubgroup G A σ) :
+theorem zs
+    (σ : G) (h : qO G A ≤ qT G A σ) :
     Subsingleton (HerbrandHMinusOne G A σ) := by
   refine ⟨fun q r => ?_⟩
   have hq : q = 1 := by
@@ -1313,10 +1313,10 @@ omit [CommGroup C] [MulDistribMulAction G C] in
 theorem fixed_le_tateNormSubgroup_of_mulEquiv
     (e : A ≃* B)
     (he : ∀ (g : G) (a : A), e (g • a) = g • e a)
-    (hB : fixedSubgroup G B ≤ tateNormSubgroup G B) :
-    fixedSubgroup G A ≤ tateNormSubgroup G A := by
+    (hB : qk G B ≤ qh G B) :
+    qk G A ≤ qh G A := by
   intro a ha
-  have hea : e a ∈ fixedSubgroup G B := by
+  have hea : e a ∈ qk G B := by
     intro g
     rw [← he g a, ha g]
   rcases hB hea with ⟨b, hb⟩
@@ -1334,12 +1334,12 @@ omit [CommGroup C] [MulDistribMulAction G C] in
 theorem normKernel_le_augmentationSubgroup_of_mulEquiv
     (e : A ≃* B)
     (he : ∀ (g : G) (a : A), e (g • a) = g • e a)
-    (σ : G) (hB : normKernelSubgroup G B ≤ augmentationSubgroup G B σ) :
-    normKernelSubgroup G A ≤ augmentationSubgroup G A σ := by
+    (σ : G) (hB : qO G B ≤ qT G B σ) :
+    qO G A ≤ qT G A σ := by
   intro a ha
   have haNorm : tateNorm G A a = 1 := by
-    simpa [normKernelSubgroup] using ha
-  have hea : e a ∈ normKernelSubgroup G B := by
+    simpa [qO] using ha
+  have hea : e a ∈ qO G B := by
     change tateNorm G B (e a) = 1
     calc
       tateNorm G B (e a) = e (tateNorm G A a) :=
@@ -1351,18 +1351,18 @@ theorem normKernel_le_augmentationSubgroup_of_mulEquiv
   refine ⟨e.symm b, ?_⟩
   apply e.injective
   calc
-    e (sigmaMinusOne G A σ (e.symm b)) =
-        sigmaMinusOne G B σ (e (e.symm b)) :=
+    e (qm G A σ (e.symm b)) =
+        qm G B σ (e (e.symm b)) :=
       map_sigmaMinusOne (G := G) (A := A) (B := B) e.toMonoidHom
         (fun g a => by simpa using he g a) σ (e.symm b)
-    _ = sigmaMinusOne G B σ b := by rw [e.apply_symm_apply]
+    _ = qm G B σ b := by rw [e.apply_symm_apply]
     _ = e a := hb
 omit [CommGroup C] [MulDistribMulAction G C] in
 
 theorem herbrandH0_subsingleton_of_mulEquiv
     (e : A ≃* B)
     (he : ∀ (g : G) (a : A), e (g • a) = g • e a)
-    (hB : fixedSubgroup G B ≤ tateNormSubgroup G B) :
+    (hB : qk G B ≤ qh G B) :
     Subsingleton (HerbrandH0 G A) :=
   herbrandH0_subsingleton_of_fixed_le_tateNormSubgroup
     (G := G) (A := A)
@@ -1372,9 +1372,9 @@ omit [CommGroup C] [MulDistribMulAction G C] in
 theorem herbrandHMinusOne_subsingleton_of_mulEquiv
     (e : A ≃* B)
     (he : ∀ (g : G) (a : A), e (g • a) = g • e a)
-    (σ : G) (hB : normKernelSubgroup G B ≤ augmentationSubgroup G B σ) :
+    (σ : G) (hB : qO G B ≤ qT G B σ) :
     Subsingleton (HerbrandHMinusOne G A σ) :=
-  herbrandHMinusOne_subsingleton_of_normKernel_le_augmentationSubgroup
+  zs
     (G := G) (A := A) σ
     (normKernel_le_augmentationSubgroup_of_mulEquiv
       (G := G) (A := A) (B := B) e he σ hB)
@@ -1385,7 +1385,7 @@ omit [CommGroup A] [CommGroup C]
 theorem rightRegularFunction_mem_normKernelSubgroup_iff (f : G → B) :
     f ∈ rightRegularFunctionNormKernelSubgroup (G := G) (B := B) ↔
       (∏ g : G, f g) = 1 := by
-  let := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
+  let := zC (G := G) (B := B)
   have hnorm (x : G) : tateNorm G (G → B) f x = ∏ g : G, f g := by
     calc
       tateNorm G (G → B) f x = ∏ g : G, f (x * g) := by
@@ -1425,24 +1425,24 @@ omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
 
-def rightRegularCyclicPartialProduct (σ : G) (f : G → B) (i : ℕ) : B :=
+def qR (σ : G) (f : G → B) (i : ℕ) : B :=
   (Finset.range i).prod (fun k => f (σ ^ k))
 omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
  
 theorem rightRegularCyclicPartialProduct_succ (σ : G) (f : G → B) (i : ℕ) :
-    rightRegularCyclicPartialProduct (G := G) (B := B) σ f (i + 1) =
-      rightRegularCyclicPartialProduct (G := G) (B := B) σ f i * f (σ ^ i) := by
-  simp [rightRegularCyclicPartialProduct, Finset.prod_range_succ]
+    qR (G := G) (B := B) σ f (i + 1) =
+      qR (G := G) (B := B) σ f i * f (σ ^ i) := by
+  simp [qR, Finset.prod_range_succ]
 omit [Fintype G] [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
 
 theorem rightRegularCyclicPartialProduct_succ_mul_inv
     (σ : G) (f : G → B) (i : ℕ) :
-    rightRegularCyclicPartialProduct (G := G) (B := B) σ f (i + 1) *
-        (rightRegularCyclicPartialProduct (G := G) (B := B) σ f i)⁻¹ =
+    qR (G := G) (B := B) σ f (i + 1) *
+        (qR (G := G) (B := B) σ f i)⁻¹ =
       f (σ ^ i) := by
   rw [rightRegularCyclicPartialProduct_succ]
   simp [mul_comm, mul_assoc]
@@ -1452,20 +1452,20 @@ omit [Fintype G] [CommGroup A] [CommGroup C]
 
 theorem rightRegularCyclicPartialProduct_wrap_mul_inv_of_eq_one
     (σ : G) (f : G → B) {n : ℕ} (hn : 0 < n)
-    (hprod : rightRegularCyclicPartialProduct (G := G) (B := B) σ f n = 1) :
-    rightRegularCyclicPartialProduct (G := G) (B := B) σ f 0 *
-        (rightRegularCyclicPartialProduct (G := G) (B := B) σ f (n - 1))⁻¹ =
+    (hprod : qR (G := G) (B := B) σ f n = 1) :
+    qR (G := G) (B := B) σ f 0 *
+        (qR (G := G) (B := B) σ f (n - 1))⁻¹ =
       f (σ ^ (n - 1)) := by
   cases n with
   | zero => cases hn
   | succ n =>
       have hlast :
-          rightRegularCyclicPartialProduct (G := G) (B := B) σ f n * f (σ ^ n) = 1 := by
+          qR (G := G) (B := B) σ f n * f (σ ^ n) = 1 := by
         simpa [rightRegularCyclicPartialProduct_succ] using hprod
       have hinv :
-          (rightRegularCyclicPartialProduct (G := G) (B := B) σ f n)⁻¹ = f (σ ^ n) :=
+          (qR (G := G) (B := B) σ f n)⁻¹ = f (σ ^ n) :=
         (mul_eq_one_iff_inv_eq).1 hlast
-      simpa [rightRegularCyclicPartialProduct, hinv]
+      simpa [qR, hinv]
 omit [CommGroup A] [CommGroup B] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
     [MulDistribMulAction G C] in
@@ -1513,7 +1513,7 @@ omit [CommGroup A] [CommGroup C]
 noncomputable def rightRegularCyclicPrimitive
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) (f : G → B) : G → B :=
   fun x =>
-    rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+    qR (G := G) (B := B) σ f
       (rightRegularCyclicIndex (G := G) σ hgen x).val
 omit [CommGroup A] [CommGroup C]
     [MulDistribMulAction G A] [MulDistribMulAction G B]
@@ -1538,9 +1538,9 @@ theorem rightRegularCyclicPrimitive_mul_sigma_mul_inv_of_index_succ_lt
       (rightRegularCyclicIndex (G := G) σ hgen (x * σ)).val = i + 1 := by
     rw [hxσ]
     exact rightRegularCyclicIndex_val_pow_of_lt (G := G) σ hgen hi
-  change rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+  change qR (G := G) (B := B) σ f
         (rightRegularCyclicIndex (G := G) σ hgen (x * σ)).val *
-      (rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+      (qR (G := G) (B := B) σ f
         (rightRegularCyclicIndex (G := G) σ hgen x).val)⁻¹ = f x
   rw [hidx_xσ, show (rightRegularCyclicIndex (G := G) σ hgen x).val = i by rfl, hx]
   exact rightRegularCyclicPartialProduct_succ_mul_inv (G := G) (B := B) σ f i
@@ -1552,7 +1552,7 @@ theorem rightRegularCyclicPrimitive_mul_sigma_mul_inv_of_index_eq_card_sub_one
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) (f : G → B) (x : G)
     (hix : (rightRegularCyclicIndex (G := G) σ hgen x).val = Fintype.card G - 1)
     (hprod :
-      rightRegularCyclicPartialProduct (G := G) (B := B) σ f (Fintype.card G) = 1) :
+      qR (G := G) (B := B) σ f (Fintype.card G) = 1) :
     rightRegularCyclicPrimitive (G := G) (B := B) σ hgen f (x * σ) *
         (rightRegularCyclicPrimitive (G := G) (B := B) σ hgen f x)⁻¹ =
       f x := by
@@ -1585,15 +1585,15 @@ theorem rightRegularCyclicPrimitive_mul_sigma_mul_inv_of_index_eq_card_sub_one
     rw [hidx]
     simp
   have hwrap :
-      rightRegularCyclicPartialProduct (G := G) (B := B) σ f 0 *
-          (rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+      qR (G := G) (B := B) σ f 0 *
+          (qR (G := G) (B := B) σ f
             (Fintype.card G - 1))⁻¹ =
         f (σ ^ (Fintype.card G - 1)) :=
     rightRegularCyclicPartialProduct_wrap_mul_inv_of_eq_one
       (G := G) (B := B) σ f hcard_pos hprod
-  change rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+  change qR (G := G) (B := B) σ f
         (rightRegularCyclicIndex (G := G) σ hgen (x * σ)).val *
-      (rightRegularCyclicPartialProduct (G := G) (B := B) σ f
+      (qR (G := G) (B := B) σ f
         (rightRegularCyclicIndex (G := G) σ hgen x).val)⁻¹ = f x
   rw [hidx_xσ, hix, hx, hi]
   exact hwrap
@@ -1604,7 +1604,7 @@ omit [CommGroup A] [CommGroup C]
 theorem rightRegularCyclicPrimitive_mul_sigma_mul_inv_of_partialProduct_eq_one
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) (f : G → B)
     (hprod :
-      rightRegularCyclicPartialProduct (G := G) (B := B) σ f (Fintype.card G) = 1)
+      qR (G := G) (B := B) σ f (Fintype.card G) = 1)
     (x : G) :
     rightRegularCyclicPrimitive (G := G) (B := B) σ hgen f (x * σ) *
         (rightRegularCyclicPrimitive (G := G) (B := B) σ hgen f x)⁻¹ =
@@ -1664,10 +1664,10 @@ theorem rightRegularFunction_mem_augmentationSubgroup_iff
     (σ : G) (f : G → B) :
     f ∈ rightRegularFunctionAugmentationSubgroup (G := G) (B := B) σ ↔
       ∃ b : G → B, ∀ x : G, b (x * σ) * (b x)⁻¹ = f x := by
-  let := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
+  let := zC (G := G) (B := B)
   constructor
   · intro hf
-    change f ∈ augmentationSubgroup G (G → B) σ at hf
+    change f ∈ qT G (G → B) σ at hf
     rcases hf with ⟨b, hb⟩
     refine ⟨b, ?_⟩
     intro x
@@ -1675,7 +1675,7 @@ theorem rightRegularFunction_mem_augmentationSubgroup_iff
     change b (x * σ) * (b x)⁻¹ = f x at hx
     exact hx
   · rintro ⟨b, hb⟩
-    change f ∈ augmentationSubgroup G (G → B) σ
+    change f ∈ qT G (G → B) σ
     refine ⟨b, ?_⟩
     funext x
     change b (x * σ) * (b x)⁻¹ = f x
@@ -1694,8 +1694,8 @@ theorem rightRegularFunction_normKernel_le_augmentationSubgroup
     rightRegularFunction_prod_powers_eq_one_of_mem_normKernel
       (G := G) (B := B) σ hgen hf
   have hprod :
-      rightRegularCyclicPartialProduct (G := G) (B := B) σ f (Fintype.card G) = 1 := by
-    simpa [rightRegularCyclicPartialProduct, Nat.card_eq_fintype_card] using hprod_nat
+      qR (G := G) (B := B) σ f (Fintype.card G) = 1 := by
+    simpa [qR, Nat.card_eq_fintype_card] using hprod_nat
   rw [rightRegularFunction_mem_augmentationSubgroup_iff (G := G) (B := B) σ f]
   refine ⟨rightRegularCyclicPrimitive (G := G) (B := B) σ hgen f, ?_⟩
   intro x
@@ -1709,10 +1709,10 @@ theorem rightRegularFunction_fixed_le_tateNormSubgroup :
     rightRegularFunctionFixedSubgroup (G := G) (B := B) ≤
       rightRegularFunctionTateNormSubgroup (G := G) (B := B) := by
   classical
-  let := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
+  let := zC (G := G) (B := B)
   intro f hf
-  change f ∈ fixedSubgroup G (G → B) at hf
-  change f ∈ tateNormSubgroup G (G → B)
+  change f ∈ qk G (G → B) at hf
+  change f ∈ qh G (G → B)
   let d : G → B := fun y => if y = 1 then f 1 else 1
   refine ⟨d, ?_⟩
   funext x
@@ -1763,7 +1763,7 @@ theorem herbrandH0_subsingleton_of_equiv_rightRegularFunction
     (e : A ≃* (G → B))
     (he : ∀ (g : G) (a : A) (x : G), e (g • a) x = e a (x * g)) :
     Subsingleton (HerbrandH0 G A) := by
-  let := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
+  let := zC (G := G) (B := B)
   exact herbrandH0_subsingleton_of_mulEquiv
     (G := G) (A := A) (B := G → B) e
     (by
@@ -1779,7 +1779,7 @@ theorem herbrandHMinusOne_subsingleton_of_equiv_rightRegularFunction
     (e : A ≃* (G → B))
     (he : ∀ (g : G) (a : A) (x : G), e (g • a) x = e a (x * g)) :
     Subsingleton (HerbrandHMinusOne G A σ) := by
-  let := rightRegularFunctionMulDistribMulAction (G := G) (B := B)
+  let := zC (G := G) (B := B)
   exact herbrandHMinusOne_subsingleton_of_mulEquiv
     (G := G) (A := A) (B := G → B) e
     (by
@@ -1946,24 +1946,24 @@ omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
  
 theorem card_fixedSubgroup_eq_card_herbrandH0_mul_card_tateNormSubgroup [Finite A] :
-    Nat.card (fixedSubgroup G A) =
-      Nat.card (HerbrandH0 G A) * Nat.card (tateNormSubgroup G A) := by
+    Nat.card (qk G A) =
+      Nat.card (HerbrandH0 G A) * Nat.card (qh G A) := by
   simpa [HerbrandH0,
     card_subgroupOf_eq_card (tateNormSubgroup_le_fixedSubgroup (G := G) (A := A))] using
     (Subgroup.card_eq_card_quotient_mul_card_subgroup
-      ((tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)))
+      ((qh G A).subgroupOf (qk G A)))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
 theorem card_normKernelSubgroup_eq_card_herbrandHMinusOne_mul_card_augmentationSubgroup
     (σ : G) [Finite A] :
-    Nat.card (normKernelSubgroup G A) =
+    Nat.card (qO G A) =
       Nat.card (HerbrandHMinusOne G A σ) *
-        Nat.card (augmentationSubgroup G A σ) := by
+        Nat.card (qT G A σ) := by
   simpa [HerbrandHMinusOne,
     card_subgroupOf_eq_card (augmentationSubgroup_le_normKernelSubgroup (G := G) (A := A) σ)] using
     (Subgroup.card_eq_card_quotient_mul_card_subgroup
-      ((augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)))
+      ((qT G A σ).subgroupOf (qO G A)))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 
@@ -1979,26 +1979,26 @@ theorem herbrand_finite_module_card_eq
   rw [h0, hm] at hbal
   have hfactor :
       Nat.card (HerbrandH0 G A) *
-          (Nat.card (tateNormSubgroup G A) * Nat.card (augmentationSubgroup G A σ)) =
+          (Nat.card (qh G A) * Nat.card (qT G A σ)) =
         Nat.card (HerbrandHMinusOne G A σ) *
-          (Nat.card (tateNormSubgroup G A) * Nat.card (augmentationSubgroup G A σ)) := by
+          (Nat.card (qh G A) * Nat.card (qT G A σ)) := by
     calc
       Nat.card (HerbrandH0 G A) *
-          (Nat.card (tateNormSubgroup G A) * Nat.card (augmentationSubgroup G A σ))
+          (Nat.card (qh G A) * Nat.card (qT G A σ))
           =
-          (Nat.card (HerbrandH0 G A) * Nat.card (tateNormSubgroup G A)) *
-            Nat.card (augmentationSubgroup G A σ) := by
+          (Nat.card (HerbrandH0 G A) * Nat.card (qh G A)) *
+            Nat.card (qT G A σ) := by
             ac_rfl
       _ = (Nat.card (HerbrandHMinusOne G A σ) *
-            Nat.card (augmentationSubgroup G A σ)) *
-            Nat.card (tateNormSubgroup G A) := hbal
+            Nat.card (qT G A σ)) *
+            Nat.card (qh G A) := hbal
       _ = Nat.card (HerbrandHMinusOne G A σ) *
-          (Nat.card (tateNormSubgroup G A) * Nat.card (augmentationSubgroup G A σ)) := by
+          (Nat.card (qh G A) * Nat.card (qT G A σ)) := by
             ac_rfl
-  have hNpos : 0 < Nat.card (tateNormSubgroup G A) :=
-    Finite.card_pos (α := tateNormSubgroup G A)
-  have hIpos : 0 < Nat.card (augmentationSubgroup G A σ) :=
-    Finite.card_pos (α := augmentationSubgroup G A σ)
+  have hNpos : 0 < Nat.card (qh G A) :=
+    Finite.card_pos (α := qh G A)
+  have hIpos : 0 < Nat.card (qT G A σ) :=
+    Finite.card_pos (α := qT G A σ)
   exact Nat.mul_right_cancel (Nat.mul_pos hNpos hIpos) hfactor
 end Herbrand
 end ProfiniteCohomology
@@ -2093,7 +2093,7 @@ private theorem repSigmaMinusOne_toMul
         ((Rep.toAdditive (M := G) (G := A))
           (((Rep.ofMulDistribMulAction G A).applyAsHom σ -
             𝟙 (Rep.ofMulDistribMulAction G A)).hom a)) =
-      sigmaMinusOne G A σ a.toMul := by
+      qm G A σ a.toMul := by
   unfold Rep.toAdditive
   unfold Rep.ofMulDistribMulAction
   rw [Rep.sub_hom]
@@ -2112,7 +2112,7 @@ private theorem repSigmaMinusOne_toMul
     Rep.Hom.hom
         (𝟙 (Rep.of (Representation.ofMulDistribMulAction G A))) a = a by
     rfl]
-  unfold sigmaMinusOne
+  unfold qm
   rw [show
     ((Rep.of (Representation.ofMulDistribMulAction G A)).ρ σ) a =
       Additive.ofMul (σ • a.toMul) by
@@ -2125,7 +2125,7 @@ private theorem repSigmaMinusOne_toMul
 private def fixedCyclesAddEquiv :
     LinearMap.ker
         (groupCohomology.d₀₁ (Rep.ofMulDistribMulAction G A)).hom ≃+
-      Additive (fixedSubgroup G A) where
+      Additive (qk G A) where
   toFun x :=
     Additive.ofMul
       ⟨x.1.toMul, by
@@ -2170,7 +2170,7 @@ noncomputable def tateH0IsoHerbrandH0 :
     (eKOwner ≪≫
       ((fixedCyclesAddEquiv (G := G) (A := A)).toIntLinearEquiv
         (modM := inferInstance) (modM₂ := inferInstance)).toModuleIso).toLinearEquiv
-  let q : Additive (fixedSubgroup G A) →+ Additive (HerbrandH0 G A) :=
+  let q : Additive (qk G A) →+ Additive (HerbrandH0 G A) :=
     MonoidHom.toAdditive (HerbrandH0.mk (G := G) (A := A))
   have hboundary :
       (LinearMap.range S.moduleCatToCycles).map eK.toLinearMap =
@@ -2222,7 +2222,7 @@ noncomputable def tateH0IsoHerbrandH0 :
 private def normKernelCyclesAddEquiv :
     LinearMap.ker
         (Rep.ofMulDistribMulAction G A).norm.toModuleCatHom.hom ≃+
-      Additive (normKernelSubgroup G A) where
+      Additive (qO G A) where
   toFun x :=
     let a : Additive A := x.1
     Additive.ofMul
@@ -2277,7 +2277,7 @@ private noncomputable def tateHMinusOneIsoHerbrandHMinusOne_of_commGroup
     (eKOwner ≪≫
       ((normKernelCyclesAddEquiv (G := G) (A := A)).toIntLinearEquiv
         (modM := inferInstance) (modM₂ := inferInstance)).toModuleIso).toLinearEquiv
-  let q : Additive (normKernelSubgroup G A) →+
+  let q : Additive (qO G A) →+
       Additive (HerbrandHMinusOne G A σ) :=
     MonoidHom.toAdditive (HerbrandHMinusOne.mk (G := G) (A := A) σ)
   have hboundary :
@@ -2592,7 +2592,7 @@ theorem mulExact_of_moduleCat_exact
     change g (f x.toAdd) = 0
     exact (hexact (f x.toAdd)).2 ⟨x.toAdd, rfl⟩
 
-theorem moduleCat_card_eq_card_range_mul_card_range_of_exact
+theorem zG
     {X Y Z : ModuleCat.{0} ℤ} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hexact : Function.Exact f g) [Finite Y] :
     Nat.card Y =
@@ -2606,7 +2606,7 @@ theorem moduleCat_card_eq_card_range_mul_card_range_of_exact
       g.hom.toAddMonoidHom.toMultiplicative
       (mulExact_of_moduleCat_exact f g hexact).monoidHom_ker_eq.symm
 
-theorem finite_source_of_moduleIso
+theorem zV
     {X Y : ModuleCat.{0} ℤ} (e : X ≅ Y) [Finite Y] :
     Finite X := by
   let e' : X ≃ Y := ((forget (ModuleCat ℤ)).mapIso e).toEquiv
@@ -2703,13 +2703,13 @@ theorem herbrand_exact_cardinality_identity
         (Rep.ofMulDistribMulAction G B) σ).homology := by
     exact periodicHomologyIsoEven
       (Rep.ofMulDistribMulAction G B) σ (by simp : Even 2)
-  let : Finite (S.X₁.homology 4) := finite_source_of_moduleIso eA4
-  let : Finite (S.X₂.homology 4) := finite_source_of_moduleIso eB4
-  let : Finite (S.X₃.homology 4) := finite_source_of_moduleIso eC4
-  let : Finite (S.X₁.homology 3) := finite_source_of_moduleIso eA3
-  let : Finite (S.X₂.homology 3) := finite_source_of_moduleIso eB3
-  let : Finite (S.X₃.homology 3) := finite_source_of_moduleIso eC3
-  let : Finite (S.X₁.homology 2) := finite_source_of_moduleIso eA2
+  let : Finite (S.X₁.homology 4) := zV eA4
+  let : Finite (S.X₂.homology 4) := zV eB4
+  let : Finite (S.X₃.homology 4) := zV eC4
+  let : Finite (S.X₁.homology 3) := zV eA3
+  let : Finite (S.X₂.homology 3) := zV eB3
+  let : Finite (S.X₃.homology 3) := zV eC3
+  let : Finite (S.X₁.homology 2) := zV eA2
   let f4 := HomologicalComplex.homologyMap S.f 4
   let g4 := HomologicalComplex.homologyMap S.g 4
   let δ43 := hS.δ 4 3 (by simp)
@@ -2736,17 +2736,17 @@ theorem herbrand_exact_cardinality_identity
     (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
       (hS.homology_exact₁ 3 2 (by simp))
   have hB4 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact f4 g4 hexactB4
+    zG f4 g4 hexactB4
   have hC4 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact g4 δ43 hexactC4
+    zG g4 δ43 hexactC4
   have hA3 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact δ43 f3 hexactA3
+    zG δ43 f3 hexactA3
   have hB3 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact f3 g3 hexactB3
+    zG f3 g3 hexactB3
   have hC3 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact g3 δ32 hexactC3
+    zG g3 δ32 hexactC3
   have hA2 :=
-    moduleCat_card_eq_card_range_mul_card_range_of_exact δ32 f2 hexactA2
+    zG δ32 f2 hexactA2
   let q := ShortComplex.homologyMap (subCompNormMap σ i hi)
   have hf4q :
       Nat.card (MonoidHom.range
@@ -2982,12 +2982,12 @@ section
 namespace CyclicCohomology
 noncomputable section
  
-def unitsInvariantSubmodule (K L : Type) [Field K] [Field L] [Algebra K L] :
+def qs (K L : Type) [Field K] [Field L] [Algebra K L] :
     Submodule ℤ (Additive Lˣ) :=
   (Rep.ofAlgebraAutOnUnits K L).ρ.invariants
 private noncomputable def invariantUnitToBaseUnit (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) : Kˣ := by
+    (x : qs K L) : Kˣ := by
   classical
   let y : Lˣ := Additive.toMul (x : Additive Lˣ)
   have hfixed : ∀ σ : Gal(L/K), σ (y : L) = (y : L) := by
@@ -3009,9 +3009,9 @@ private noncomputable def invariantUnitToBaseUnit (K L : Type)
     intro hzero
     exact y.ne_zero (by rw [← ha, hzero, map_zero])
   exact ⟨a, a⁻¹, by simp [ha0], by simp [ha0]⟩
-private lemma invariantUnitToBaseUnit_spec (K L : Type)
+private lemma zy (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qs K L) :
     algebraMap K L (invariantUnitToBaseUnit K L x : K) =
       ((Additive.toMul (x : Additive Lˣ) : Lˣ) : L) := by
   classical
@@ -3032,7 +3032,7 @@ private lemma invariantUnitToBaseUnit_spec (K L : Type)
   change algebraMap K L (Classical.choose hmem) = (y : L)
   exact Classical.choose_spec hmem
 private noncomputable def baseUnitToInvariantUnit (K L : Type)
-    [Field K] [Field L] [Algebra K L] (x : Kˣ) : unitsInvariantSubmodule K L where
+    [Field K] [Field L] [Algebra K L] (x : Kˣ) : qs K L where
   val := Additive.ofMul (Units.map (algebraMap K L).toMonoidHom x)
   property := by
     intro σ
@@ -3049,20 +3049,20 @@ private lemma invariantUnitToBaseUnit_baseUnitToInvariantUnit (K L : Type)
     invariantUnitToBaseUnit K L (baseUnitToInvariantUnit K L x) = x := by
   ext
   apply FaithfulSMul.algebraMap_injective K L
-  rw [invariantUnitToBaseUnit_spec]
+  rw [zy]
   rfl
 private lemma baseUnitToInvariantUnit_invariantUnitToBaseUnit (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qs K L) :
     baseUnitToInvariantUnit K L (invariantUnitToBaseUnit K L x) = x := by
   apply Subtype.ext
   apply Additive.ofMul.injective
   ext
-  exact invariantUnitToBaseUnit_spec K L x
+  exact zy K L x
  
 noncomputable def invariantsUnitsAddEquivBaseUnits (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L] :
-    unitsInvariantSubmodule K L ≃+ Additive Kˣ where
+    qs K L ≃+ Additive Kˣ where
   toFun := fun x => Additive.ofMul (invariantUnitToBaseUnit K L x)
   invFun := fun x => baseUnitToInvariantUnit K L (Additive.toMul x)
   left_inv := baseUnitToInvariantUnit_invariantUnitToBaseUnit K L
@@ -3083,22 +3083,22 @@ noncomputable def invariantsUnitsAddEquivBaseUnits (K L : Type)
         algebraMap K L
           ((invariantUnitToBaseUnit K L x : K) *
             (invariantUnitToBaseUnit K L y : K))
-    rw [map_mul, invariantUnitToBaseUnit_spec,
-      invariantUnitToBaseUnit_spec, invariantUnitToBaseUnit_spec]
+    rw [map_mul, zy,
+      zy, zy]
     rfl
  
 noncomputable def invariantsUnitsEquivBaseUnits (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L] :
-    unitsInvariantSubmodule K L ≃ₗ[ℤ] Additive Kˣ :=
+    qs K L ≃ₗ[ℤ] Additive Kˣ :=
   (invariantsUnitsAddEquivBaseUnits K L).toIntLinearEquiv
 
 lemma invariantsUnitsAddEquivBaseUnits_spec (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qs K L) :
     algebraMap K L
         ((Additive.toMul (invariantsUnitsAddEquivBaseUnits K L x) : Kˣ) : K) =
       ((Additive.toMul (x : Additive Lˣ) : Lˣ) : L) := by
-  exact invariantUnitToBaseUnit_spec K L x
+  exact zy K L x
 end
 end CyclicCohomology
 end
@@ -3157,42 +3157,42 @@ open CategoryTheory
 noncomputable section
 universe u
  
-def unitsNormLinearMap (K L : Type) [Field K] [Field L] [Algebra K L]
+def zK (K L : Type) [Field K] [Field L] [Algebra K L]
     [Fintype Gal(L/K)] : Additive Lˣ →ₗ[ℤ] Additive Lˣ :=
   (Rep.ofAlgebraAutOnUnits K L).norm.hom.toLinearMap
  
 lemma unitsNorm_mem_invariants (K L : Type) [Field K] [Field L] [Algebra K L]
     [Fintype Gal(L/K)] (x : Additive Lˣ) :
-    unitsNormLinearMap K L x ∈ unitsInvariantSubmodule K L := by
+    zK K L x ∈ qs K L := by
   intro σ
   exact Representation.self_norm_apply (Rep.ofAlgebraAutOnUnits K L).ρ σ x
  
-def unitsNormToInvariantsLinearMap (K L : Type) [Field K] [Field L] [Algebra K L]
-    [Fintype Gal(L/K)] : Additive Lˣ →ₗ[ℤ] unitsInvariantSubmodule K L :=
-  (unitsNormLinearMap K L).codRestrict (unitsInvariantSubmodule K L)
+def zi (K L : Type) [Field K] [Field L] [Algebra K L]
+    [Fintype Gal(L/K)] : Additive Lˣ →ₗ[ℤ] qs K L :=
+  (zK K L).codRestrict (qs K L)
     (unitsNorm_mem_invariants K L)
  
-def unitsTateH0NormSubmodule (K L : Type) [Field K] [Field L] [Algebra K L]
-    [Fintype Gal(L/K)] : Submodule ℤ (unitsInvariantSubmodule K L) :=
-  LinearMap.range (unitsNormToInvariantsLinearMap K L)
+def qr (K L : Type) [Field K] [Field L] [Algebra K L]
+    [Fintype Gal(L/K)] : Submodule ℤ (qs K L) :=
+  LinearMap.range (zi K L)
 
 def tateUnitsH0IsoInvariantsQuotient (K L : Type)
     [Field K] [Field L] [Algebra K L] [Fintype Gal(L/K)] :
     tateCohomology (Rep.ofAlgebraAutOnUnits K L) 0 ≅
       ModuleCat.of ℤ
-        (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) := by
+        (qs K L ⧸ qr K L) := by
   let A := Rep.ofAlgebraAutOnUnits K L
   let S : ShortComplex (ModuleCat ℤ) :=
     .mk A.norm.toModuleCatHom (groupCohomology.d₀₁ A)
       (Rep.norm_comp_d_eq_zero A)
   have hker :
-      LinearMap.ker S.g.hom = unitsInvariantSubmodule K L := by
+      LinearMap.ker S.g.hom = qs K L := by
     exact groupCohomology.d₀₁_ker_eq_invariants A
-  let eK : LinearMap.ker S.g.hom ≃ₗ[ℤ] unitsInvariantSubmodule K L :=
+  let eK : LinearMap.ker S.g.hom ≃ₗ[ℤ] qs K L :=
     LinearEquiv.ofEq _ _ hker
   have hboundary :
       (LinearMap.range S.moduleCatToCycles).map eK.toLinearMap =
-        unitsTateH0NormSubmodule K L := by
+        qr K L := by
     ext x
     constructor
     · rintro ⟨y, ⟨z, rfl⟩, rfl⟩
@@ -3206,7 +3206,7 @@ def tateUnitsH0IsoInvariantsQuotient (K L : Type)
   let eQ :
       S.moduleCatLeftHomologyData.H ≅
         ModuleCat.of ℤ
-          (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) :=
+          (qs K L ⧸ qr K L) :=
     (Submodule.Quotient.equiv _ _ eK hboundary).toModuleIso
   exact TateCohomology.isoZeroBoundary A ≪≫
     S.moduleCatHomologyIso ≪≫ eQ
@@ -3214,10 +3214,10 @@ def tateUnitsH0IsoInvariantsQuotient (K L : Type)
 theorem unitsNormLinearMap_apply_val (K L : Type) [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] (x : Lˣ) :
     (letI := AlgEquiv.fintype K L
-     (Additive.toMul (unitsNormLinearMap K L (Additive.ofMul x)) : Lˣ).1) =
+     (Additive.toMul (zK K L (Additive.ofMul x)) : Lˣ).1) =
       algebraMap K L (Algebra.norm K (x : L)) := by
   let := AlgEquiv.fintype K L
-  dsimp only [unitsNormLinearMap]
+  dsimp only [zK]
   change ((Additive.toMul
     ((Rep.ofAlgebraAutOnUnits K L).norm.hom (Additive.ofMul x)) : Lˣ).1) =
       algebraMap K L (Algebra.norm K (x : L))
@@ -3261,7 +3261,7 @@ lemma invariantsUnitsAddEquivBaseUnits_unitsNorm_apply (K L : Type)
     (x : Lˣ) :
     (letI := AlgEquiv.fintype K L
      invariantsUnitsAddEquivBaseUnits K L
-        (unitsNormToInvariantsLinearMap K L (Additive.ofMul x))) =
+        (zi K L (Additive.ofMul x))) =
       Additive.ofMul (normUnits K L x) := by
   let := AlgEquiv.fintype K L
   apply Additive.toMul.injective
@@ -3273,7 +3273,7 @@ lemma invariantsUnitsAddEquivBaseUnits_unitsNorm_apply (K L : Type)
 lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L] :
     (letI := AlgEquiv.fintype K L
-     (unitsTateH0NormSubmodule K L).toAddSubgroup.map
+     (qr K L).toAddSubgroup.map
         (invariantsUnitsAddEquivBaseUnits K L).toAddMonoidHom) =
       additiveNormSubgroup K L := by
   let := AlgEquiv.fintype K L
@@ -3283,7 +3283,7 @@ lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
     rcases hx with ⟨z, rfl⟩
     change Additive.toMul
         (invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L z)) ∈ localNormSubgroup K L
+          (zi K L z)) ∈ localNormSubgroup K L
     let a : Lˣ := Additive.toMul z
     rw [show z = Additive.ofMul a by cases z; rfl]
     have hmap :=
@@ -3294,13 +3294,13 @@ lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
   · intro hy
     change Additive.toMul y ∈ localNormSubgroup K L at hy
     rcases hy with ⟨x, hx⟩
-    refine ⟨unitsNormToInvariantsLinearMap K L (Additive.ofMul x), ⟨Additive.ofMul x, rfl⟩, ?_⟩
+    refine ⟨zi K L (Additive.ofMul x), ⟨Additive.ofMul x, rfl⟩, ?_⟩
     change
       invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L (Additive.ofMul x)) = y
+          (zi K L (Additive.ofMul x)) = y
     calc
       invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L (Additive.ofMul x))
+          (zi K L (Additive.ofMul x))
           = Additive.ofMul (normUnits K L x) :=
             invariantsUnitsAddEquivBaseUnits_unitsNorm_apply K L x
       _ = Additive.ofMul (Additive.toMul y) := congrArg Additive.ofMul hx
@@ -3309,8 +3309,8 @@ lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
 lemma invariantsUnitsEquivBaseUnits_map_tateNormSubmodule (K L : Type)
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L] :
     (letI := AlgEquiv.fintype K L
-     (unitsTateH0NormSubmodule K L).map
-        (invariantsUnitsEquivBaseUnits K L : unitsInvariantSubmodule K L →ₗ[ℤ] Additive Kˣ)) =
+     (qr K L).map
+        (invariantsUnitsEquivBaseUnits K L : qs K L →ₗ[ℤ] Additive Kˣ)) =
       (additiveNormSubgroup K L).toIntSubmodule := by
   let := AlgEquiv.fintype K L
   apply Submodule.toAddSubgroup_injective
@@ -3332,10 +3332,10 @@ def H0TateUnitsIsoNormQuotient (K L : Type)
       (ModuleCat.of Int (Additive (NormQuotient K L))) := by
   letI := AlgEquiv.fintype K L
   let eInv :
-      (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) ≃ₗ[Int]
+      (qs K L ⧸ qr K L) ≃ₗ[Int]
         (Additive Kˣ ⧸ (additiveNormSubgroup K L).toIntSubmodule) :=
     Submodule.Quotient.equiv
-      (unitsTateH0NormSubmodule K L)
+      (qr K L)
       ((additiveNormSubgroup K L).toIntSubmodule)
       (invariantsUnitsEquivBaseUnits K L)
       (invariantsUnitsEquivBaseUnits_map_tateNormSubmodule K L)
@@ -3469,10 +3469,10 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 
 theorem unitsNormLinearMap_toMul_eq_tateNorm
     [Fintype (Gal(L / K))] (x : Lˣ) :
-    Additive.toMul (unitsNormLinearMap K L (Additive.ofMul x)) =
+    Additive.toMul (zK K L (Additive.ofMul x)) =
       tateNorm (Gal(L / K)) Lˣ x := by
   have hnorm :
-      unitsNormLinearMap K L (Additive.ofMul x) =
+      zK K L (Additive.ofMul x) =
         ∑ σ : Gal(L / K), (Rep.ofAlgebraAutOnUnits K L).ρ σ (Additive.ofMul x) := by
     exact LinearMap.sum_apply Finset.univ
       (fun σ : Gal(L / K) => (Rep.ofAlgebraAutOnUnits K L).ρ σ)
@@ -3490,10 +3490,10 @@ theorem unitsNormLinearMap_toMul_eq_tateNorm
     _ = tateNorm (Gal(L / K)) Lˣ x := by
       rfl
 
-def additiveFixedUnitsEquivInvariants :
-    Additive (fixedSubgroup (Gal(L / K)) Lˣ) ≃+
-      unitsInvariantSubmodule K L where
-  toFun x := ⟨Additive.ofMul ((Additive.toMul x : fixedSubgroup (Gal(L / K)) Lˣ) : Lˣ), by
+def zI :
+    Additive (qk (Gal(L / K)) Lˣ) ≃+
+      qs K L where
+  toFun x := ⟨Additive.ofMul ((Additive.toMul x : qk (Gal(L / K)) Lˣ) : Lˣ), by
     intro σ
     exact congrArg Additive.ofMul ((Additive.toMul x).property σ)⟩
   invFun x := Additive.ofMul ⟨Additive.toMul (x : Additive Lˣ), by
@@ -3546,61 +3546,61 @@ private def mulEquivMultiplicativeToEquiv
  
 def additiveFixedUnitToInvariantsNormQuotientHom
     [Fintype (Gal(L / K))] :
-    Additive (fixedSubgroup (Gal(L / K)) Lˣ) →+
-      (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) :=
-  additiveEquivToQuotientHom (additiveFixedUnitsEquivInvariants K L)
-    (unitsTateH0NormSubmodule K L)
+    Additive (qk (Gal(L / K)) Lˣ) →+
+      (qs K L ⧸ qr K L) :=
+  additiveEquivToQuotientHom (zI K L)
+    (qr K L)
  
 def fixedUnitToInvariantsNormQuotientMonoidHom
     [Fintype (Gal(L / K))] :
-    fixedSubgroup (Gal(L / K)) Lˣ →*
+    qk (Gal(L / K)) Lˣ →*
       Multiplicative
-        (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) :=
+        (qs K L ⧸ qr K L) :=
   additiveHomToMultiplicativeHom
     (additiveFixedUnitToInvariantsNormQuotientHom K L)
 
 theorem fixedUnitToInvariantsNormQuotientMonoidHom_ker
     [Fintype (Gal(L / K))] :
-    kernelOfAdditiveQuotientHom (unitsTateH0NormSubmodule K L)
+    kernelOfAdditiveQuotientHom (qr K L)
         (fixedUnitToInvariantsNormQuotientMonoidHom K L) =
-      (tateNormSubgroup (Gal(L / K)) Lˣ).subgroupOf
-        (fixedSubgroup (Gal(L / K)) Lˣ) := by
+      (qh (Gal(L / K)) Lˣ).subgroupOf
+        (qk (Gal(L / K)) Lˣ) := by
   ext x
   constructor
   · intro hx
     have hx0 := congrArg Multiplicative.toAdd hx
     change
-      (unitsTateH0NormSubmodule K L).mkQ
-        (additiveFixedUnitsEquivInvariants K L (Additive.ofMul x)) = 0 at hx0
+      (qr K L).mkQ
+        (zI K L (Additive.ofMul x)) = 0 at hx0
     have hxmem :
-        additiveFixedUnitsEquivInvariants K L (Additive.ofMul x) ∈
-          unitsTateH0NormSubmodule K L :=
-      (Submodule.Quotient.mk_eq_zero (unitsTateH0NormSubmodule K L)).1 hx0
+        zI K L (Additive.ofMul x) ∈
+          qr K L :=
+      (Submodule.Quotient.mk_eq_zero (qr K L)).1 hx0
     rcases hxmem with ⟨y, hy⟩
-    change (x : Lˣ) ∈ tateNormSubgroup (Gal(L / K)) Lˣ
+    change (x : Lˣ) ∈ qh (Gal(L / K)) Lˣ
     refine ⟨Additive.toMul y, ?_⟩
     have hy' := congrArg
-      (fun z : unitsInvariantSubmodule K L =>
+      (fun z : qs K L =>
         Additive.toMul (z : Additive Lˣ)) hy
-    change Additive.toMul (unitsNormLinearMap K L y) = (x : Lˣ) at hy'
+    change Additive.toMul (zK K L y) = (x : Lˣ) at hy'
     rw [tateNormHom_apply,
       ← unitsNormLinearMap_toMul_eq_tateNorm K L (Additive.toMul y)]
     simpa using hy'
   · intro hx
-    change (x : Lˣ) ∈ tateNormSubgroup (Gal(L / K)) Lˣ at hx
+    change (x : Lˣ) ∈ qh (Gal(L / K)) Lˣ at hx
     rcases hx with ⟨y, hy⟩
     apply Multiplicative.toAdd.injective
     change
-      (unitsTateH0NormSubmodule K L).mkQ
-        (additiveFixedUnitsEquivInvariants K L (Additive.ofMul x)) = 0
-    apply (Submodule.Quotient.mk_eq_zero (unitsTateH0NormSubmodule K L)).2
-    change additiveFixedUnitsEquivInvariants K L (Additive.ofMul x) ∈
-      LinearMap.range (unitsNormToInvariantsLinearMap K L)
+      (qr K L).mkQ
+        (zI K L (Additive.ofMul x)) = 0
+    apply (Submodule.Quotient.mk_eq_zero (qr K L)).2
+    change zI K L (Additive.ofMul x) ∈
+      LinearMap.range (zi K L)
     refine ⟨Additive.ofMul y, ?_⟩
     apply Subtype.ext
     apply Additive.toMul.injective
     change Additive.toMul
-      (unitsNormLinearMap K L (Additive.ofMul y)) = (x : Lˣ)
+      (zK K L (Additive.ofMul y)) = (x : Lˣ)
     rw [unitsNormLinearMap_toMul_eq_tateNorm K L y]
     exact hy
  
@@ -3608,30 +3608,30 @@ theorem fixedUnitToInvariantsNormQuotientMonoidHom_surjective
     [Fintype (Gal(L / K))] :
     Function.Surjective (fixedUnitToInvariantsNormQuotientMonoidHom K L) := by
   intro q
-  rcases Submodule.mkQ_surjective (unitsTateH0NormSubmodule K L)
+  rcases Submodule.mkQ_surjective (qr K L)
       (Multiplicative.toAdd q) with ⟨z, hz⟩
-  let x : fixedSubgroup (Gal(L / K)) Lˣ :=
-    Additive.toMul ((additiveFixedUnitsEquivInvariants K L).symm z)
+  let x : qk (Gal(L / K)) Lˣ :=
+    Additive.toMul ((zI K L).symm z)
   refine ⟨x, ?_⟩
   apply Multiplicative.toAdd.injective
   change
-    (unitsTateH0NormSubmodule K L).mkQ
-      (additiveFixedUnitsEquivInvariants K L (Additive.ofMul x)) =
+    (qr K L).mkQ
+      (zI K L (Additive.ofMul x)) =
         Multiplicative.toAdd q
   calc
-    _ = (unitsTateH0NormSubmodule K L).mkQ z := by
-      apply congrArg (unitsTateH0NormSubmodule K L).mkQ
-      change additiveFixedUnitsEquivInvariants K L
-        ((additiveFixedUnitsEquivInvariants K L).symm z) = z
-      exact (additiveFixedUnitsEquivInvariants K L).apply_symm_apply z
+    _ = (qr K L).mkQ z := by
+      apply congrArg (qr K L).mkQ
+      change zI K L
+        ((zI K L).symm z) = z
+      exact (zI K L).apply_symm_apply z
     _ = Multiplicative.toAdd q := hz
  
 def herbrandH0MulEquivInvariantsNormQuotient
     [Fintype (Gal(L / K))] :=
   quotientMulEquivOfSurjectiveAdditiveQuotient
-    (unitsTateH0NormSubmodule K L)
-    ((tateNormSubgroup (Gal(L / K)) Lˣ).subgroupOf
-      (fixedSubgroup (Gal(L / K)) Lˣ))
+    (qr K L)
+    ((qh (Gal(L / K)) Lˣ).subgroupOf
+      (qk (Gal(L / K)) Lˣ))
     (fixedUnitToInvariantsNormQuotientMonoidHom K L)
     (fixedUnitToInvariantsNormQuotientMonoidHom_ker K L)
     (fixedUnitToInvariantsNormQuotientMonoidHom_surjective K L)
@@ -3646,20 +3646,20 @@ def herbrandH0EquivTateCohomologyZero [Fintype (Gal(L / K))] :
 theorem unitsRhoSub_toMul_eq_sigmaMinusOne
     (g : Gal(L / K)) (x : Lˣ) :
     (Additive.toMul ((Rep.ofAlgebraAutOnUnits K L).ρ g (Additive.ofMul x)) : Lˣ) * x⁻¹ =
-      sigmaMinusOne (Gal(L / K)) Lˣ g x := by
+      qm (Gal(L / K)) Lˣ g x := by
   rfl
 
-def additiveNormKernelEquivUnitsNormKer [Fintype (Gal(L / K))] :
-    Additive (normKernelSubgroup (Gal(L / K)) Lˣ) ≃+
-      LinearMap.ker (unitsNormLinearMap K L) where
+def qx [Fintype (Gal(L / K))] :
+    Additive (qO (Gal(L / K)) Lˣ) ≃+
+      LinearMap.ker (zK K L) where
   toFun x := ⟨Additive.ofMul
-      ((Additive.toMul x : normKernelSubgroup (Gal(L / K)) Lˣ) : Lˣ), by
+      ((Additive.toMul x : qO (Gal(L / K)) Lˣ) : Lˣ), by
     apply Additive.toMul.injective
     change Additive.toMul
-      (unitsNormLinearMap K L (Additive.ofMul
-        ((Additive.toMul x : normKernelSubgroup (Gal(L / K)) Lˣ) : Lˣ))) = 1
+      (zK K L (Additive.ofMul
+        ((Additive.toMul x : qO (Gal(L / K)) Lˣ) : Lˣ))) = 1
     rw [unitsNormLinearMap_toMul_eq_tateNorm K L
-      ((Additive.toMul x : normKernelSubgroup (Gal(L / K)) Lˣ) : Lˣ)]
+      ((Additive.toMul x : qO (Gal(L / K)) Lˣ) : Lˣ)]
     exact (Additive.toMul x).property⟩
   invFun x := Additive.ofMul ⟨Additive.toMul (x : Additive Lˣ), by
     change tateNorm (Gal(L / K)) Lˣ (Additive.toMul (x : Additive Lˣ)) = 1
@@ -3671,13 +3671,13 @@ def additiveNormKernelEquivUnitsNormKer [Fintype (Gal(L / K))] :
   right_inv x := rfl
   map_add' x y := rfl
 
-def unitsRhoSubToNormKerLinearMap [Fintype (Gal(L / K))]
+def qf [Fintype (Gal(L / K))]
     (g : Gal(L / K)) :
-    Additive Lˣ →ₗ[ℤ] LinearMap.ker (unitsNormLinearMap K L) :=
+    Additive Lˣ →ₗ[ℤ] LinearMap.ker (zK K L) :=
   ((Rep.ofAlgebraAutOnUnits K L).ρ g - LinearMap.id).codRestrict
-    (LinearMap.ker (unitsNormLinearMap K L)) (by
+    (LinearMap.ker (zK K L)) (by
       intro x
-      change unitsNormLinearMap K L
+      change zK K L
         ((Rep.ofAlgebraAutOnUnits K L).ρ g x - x) = 0
       change (Rep.ofAlgebraAutOnUnits K L).norm.hom
         ((Rep.ofAlgebraAutOnUnits K L).ρ g x - x) = 0
@@ -3690,50 +3690,50 @@ def unitsRhoSubToNormKerLinearMap [Fintype (Gal(L / K))]
 
 def additiveNormKernelToUnitsBoundaryQuotientHom
     [Fintype (Gal(L / K))] (g : Gal(L / K)) :
-    Additive (normKernelSubgroup (Gal(L / K)) Lˣ) →+
-      LinearMap.ker (unitsNormLinearMap K L) ⧸
-        LinearMap.range (unitsRhoSubToNormKerLinearMap K L g) :=
+    Additive (qO (Gal(L / K)) Lˣ) →+
+      LinearMap.ker (zK K L) ⧸
+        LinearMap.range (qf K L g) :=
   additiveEquivToQuotientHom
-    (additiveNormKernelEquivUnitsNormKer K L)
-    (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))
+    (qx K L)
+    (LinearMap.range (qf K L g))
  
 def normKernelToUnitsBoundaryQuotientMonoidHom
     [Fintype (Gal(L / K))] (g : Gal(L / K)) :
-    normKernelSubgroup (Gal(L / K)) Lˣ →*
+    qO (Gal(L / K)) Lˣ →*
       Multiplicative
-        (LinearMap.ker (unitsNormLinearMap K L) ⧸
-          LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)) :=
+        (LinearMap.ker (zK K L) ⧸
+          LinearMap.range (qf K L g)) :=
   additiveHomToMultiplicativeHom
     (additiveNormKernelToUnitsBoundaryQuotientHom K L g)
 
 theorem normKernelToUnitsBoundaryQuotientMonoidHom_ker
     [Fintype (Gal(L / K))] (g : Gal(L / K)) :
     kernelOfAdditiveQuotientHom
-        (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))
+        (LinearMap.range (qf K L g))
         (normKernelToUnitsBoundaryQuotientMonoidHom K L g) =
-      (augmentationSubgroup (Gal(L / K)) Lˣ g).subgroupOf
-        (normKernelSubgroup (Gal(L / K)) Lˣ) := by
+      (qT (Gal(L / K)) Lˣ g).subgroupOf
+        (qO (Gal(L / K)) Lˣ) := by
   ext x
   constructor
   · intro hx
     have hx0 := congrArg Multiplicative.toAdd hx
     change
-      (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)).mkQ
-          (additiveNormKernelEquivUnitsNormKer K L (Additive.ofMul x)) =
+      (LinearMap.range (qf K L g)).mkQ
+          (qx K L (Additive.ofMul x)) =
         0 at hx0
     have hxmem :
-        additiveNormKernelEquivUnitsNormKer K L (Additive.ofMul x) ∈
-          LinearMap.range (unitsRhoSubToNormKerLinearMap K L g) :=
+        qx K L (Additive.ofMul x) ∈
+          LinearMap.range (qf K L g) :=
       (Submodule.Quotient.mk_eq_zero
-        (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))).1 hx0
+        (LinearMap.range (qf K L g))).1 hx0
     rcases hxmem with ⟨y, hy⟩
-    change (x : Lˣ) ∈ augmentationSubgroup (Gal(L / K)) Lˣ g
+    change (x : Lˣ) ∈ qT (Gal(L / K)) Lˣ g
     refine ⟨Additive.toMul y, ?_⟩
     have hy' := congrArg
-      (fun z : LinearMap.ker (unitsNormLinearMap K L) =>
+      (fun z : LinearMap.ker (zK K L) =>
         Additive.toMul (z : Additive Lˣ)) hy
-    simp only [unitsRhoSubToNormKerLinearMap,
-      additiveNormKernelEquivUnitsNormKer] at hy'
+    simp only [qf,
+      qx] at hy'
     change
       (Additive.toMul ((Rep.ofAlgebraAutOnUnits K L).ρ g y) : Lˣ) *
         (Additive.toMul y)⁻¹ = (x : Lˣ) at hy'
@@ -3741,20 +3741,20 @@ theorem normKernelToUnitsBoundaryQuotientMonoidHom_ker
       ← unitsRhoSub_toMul_eq_sigmaMinusOne K L g (Additive.toMul y)]
     exact hy'
   · intro hx
-    change (x : Lˣ) ∈ augmentationSubgroup (Gal(L / K)) Lˣ g at hx
+    change (x : Lˣ) ∈ qT (Gal(L / K)) Lˣ g at hx
     rcases hx with ⟨y, hy⟩
     apply Multiplicative.toAdd.injective
     change
-      (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)).mkQ
-          (additiveNormKernelEquivUnitsNormKer K L (Additive.ofMul x)) =
+      (LinearMap.range (qf K L g)).mkQ
+          (qx K L (Additive.ofMul x)) =
         0
     apply (Submodule.Quotient.mk_eq_zero
-      (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))).2
+      (LinearMap.range (qf K L g))).2
     refine ⟨Additive.ofMul y, ?_⟩
     apply Subtype.ext
     apply Additive.toMul.injective
-    simp only [unitsRhoSubToNormKerLinearMap,
-      additiveNormKernelEquivUnitsNormKer]
+    simp only [qf,
+      qx]
     change
       (Additive.toMul ((Rep.ofAlgebraAutOnUnits K L).ρ g (Additive.ofMul y)) : Lˣ) * y⁻¹ =
         (x : Lˣ)
@@ -3767,36 +3767,36 @@ theorem normKernelToUnitsBoundaryQuotientMonoidHom_surjective
       (normKernelToUnitsBoundaryQuotientMonoidHom K L g) := by
   intro q
   rcases Submodule.mkQ_surjective
-      (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))
+      (LinearMap.range (qf K L g))
       (Multiplicative.toAdd q) with ⟨z, hz⟩
-  let x : normKernelSubgroup (Gal(L / K)) Lˣ :=
-    Additive.toMul ((additiveNormKernelEquivUnitsNormKer K L).symm z)
+  let x : qO (Gal(L / K)) Lˣ :=
+    Additive.toMul ((qx K L).symm z)
   refine ⟨x, ?_⟩
   apply Multiplicative.toAdd.injective
   change
-    (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)).mkQ
-        (additiveNormKernelEquivUnitsNormKer K L (Additive.ofMul x)) =
+    (LinearMap.range (qf K L g)).mkQ
+        (qx K L (Additive.ofMul x)) =
         Multiplicative.toAdd q
   calc
-    _ = (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)).mkQ z := by
+    _ = (LinearMap.range (qf K L g)).mkQ z := by
       apply congrArg
-        (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)).mkQ
-      change additiveNormKernelEquivUnitsNormKer K L
-        ((additiveNormKernelEquivUnitsNormKer K L).symm z) = z
-      exact (additiveNormKernelEquivUnitsNormKer K L).apply_symm_apply z
+        (LinearMap.range (qf K L g)).mkQ
+      change qx K L
+        ((qx K L).symm z) = z
+      exact (qx K L).apply_symm_apply z
     _ = Multiplicative.toAdd q := hz
 
 def herbrandHminusOneMulEquivUnitsBoundaryQuotient
     [Fintype (Gal(L / K))] (g : Gal(L / K)) :
     HerbrandHMinusOne (Gal(L / K)) Lˣ g ≃*
       Multiplicative
-        (LinearMap.ker (unitsNormLinearMap K L) ⧸
-          LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)) :=
+        (LinearMap.ker (zK K L) ⧸
+          LinearMap.range (qf K L g)) :=
   (HerbrandHMinusOne.equiv (G := Gal(L / K)) (A := Lˣ) g).trans
     (quotientMulEquivOfSurjectiveAdditiveQuotient
-      (LinearMap.range (unitsRhoSubToNormKerLinearMap K L g))
-      ((augmentationSubgroup (Gal(L / K)) Lˣ g).subgroupOf
-        (normKernelSubgroup (Gal(L / K)) Lˣ))
+      (LinearMap.range (qf K L g))
+      ((qT (Gal(L / K)) Lˣ g).subgroupOf
+        (qO (Gal(L / K)) Lˣ))
       (normKernelToUnitsBoundaryQuotientMonoidHom K L g)
       (normKernelToUnitsBoundaryQuotientMonoidHom_ker K L g)
       (normKernelToUnitsBoundaryQuotientMonoidHom_surjective K L g))
@@ -3804,8 +3804,8 @@ def herbrandHminusOneMulEquivUnitsBoundaryQuotient
 def herbrandHminusOneEquivUnitsBoundaryQuotient
     [Fintype (Gal(L / K))] (g : Gal(L / K)) :
     HerbrandHMinusOne (Gal(L / K)) Lˣ g ≃
-      LinearMap.ker (unitsNormLinearMap K L) ⧸
-        LinearMap.range (unitsRhoSubToNormKerLinearMap K L g) :=
+      LinearMap.ker (zK K L) ⧸
+        LinearMap.range (qf K L g) :=
   mulEquivMultiplicativeToEquiv
     (herbrandHminusOneMulEquivUnitsBoundaryQuotient K L g)
 
@@ -3814,8 +3814,8 @@ noncomputable def unitsTateHminusOneIsoBoundaryQuotient
     (hg : ∀ x : Gal(L / K), x ∈ Subgroup.zpowers g) :
     tateCohomology (Rep.ofAlgebraAutOnUnits K L) (-1) ≅
       ModuleCat.of ℤ
-        (LinearMap.ker (unitsNormLinearMap K L) ⧸
-          LinearMap.range (unitsRhoSubToNormKerLinearMap K L g)) := by
+        (LinearMap.ker (zK K L) ⧸
+          LinearMap.range (qf K L g)) := by
   letI : IsCyclic (Gal(L / K)) :=
     CyclicCohomology.isCyclic_of_generator g hg
   letI : CommGroup (Gal(L / K)) := IsCyclic.commGroup
@@ -3823,14 +3823,14 @@ noncomputable def unitsTateHminusOneIsoBoundaryQuotient
     Rep.FiniteCyclicGroup.subCompNormHom (Rep.ofAlgebraAutOnUnits K L) g
   have hmap :
       T.moduleCatToCycles =
-          unitsRhoSubToNormKerLinearMap K L g := by
+          qf K L g := by
     ext x
     rfl
   have e := T.moduleCatHomologyIso
   change
     T.homology ≅
       ModuleCat.of ℤ
-        (LinearMap.ker (unitsNormLinearMap K L) ⧸
+        (LinearMap.ker (zK K L) ⧸
           LinearMap.range
             T.moduleCatToCycles) at e
   rw [hmap] at e
@@ -3881,7 +3881,7 @@ variable [Group G] [Fintype G] [CommGroup A] [CommGroup B] [CommGroup C]
 variable [MulDistribMulAction G A] [MulDistribMulAction G B]
   [MulDistribMulAction G C]
  
-def HerbrandQuotientDefined (G : Type uG) (A : Type uA)
+def qz (G : Type uG) (A : Type uA)
     [Group G] [Fintype G] [CommGroup A] [MulDistribMulAction G A]
     (σ : G) : Prop :=
   Finite (HerbrandH0 G A) ∧ Finite (HerbrandHMinusOne G A σ)
@@ -3921,9 +3921,9 @@ theorem herbrandQuotientDefined_middle_of_left_right
     (hinj : Function.Injective i)
     (hsurj : ∀ c : C, ∃ b : B, j b = c)
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ)
-    (hA : HerbrandQuotientDefined G A σ)
-    (hC : HerbrandQuotientDefined G C σ) :
-    HerbrandQuotientDefined G B σ := by
+    (hA : qz G A σ)
+    (hC : qz G C σ) :
+    qz G B σ := by
   let : Finite (HerbrandH0 G A) := hA.1
   let : Finite (HerbrandHMinusOne G A σ) := hA.2
   let : Finite (HerbrandH0 G C) := hC.1
@@ -3933,11 +3933,11 @@ theorem herbrandQuotientDefined_middle_of_left_right
     equivariantShortComplex_shortExact
       i j hi hj hker hinj hsurj
   let : Finite (tateCohomology S.X₁ (-1)) :=
-    finite_source_of_moduleIso
+    zV
       (tateHMinusOneIsoHerbrandHMinusOne
         (G := G) (A := A) σ hgen)
   let : Finite (tateCohomology S.X₃ (-1)) :=
-    finite_source_of_moduleIso
+    zV
       (tateHMinusOneIsoHerbrandHMinusOne
         (G := G) (A := C) σ hgen)
   have hminusTate : Finite (tateCohomology S.X₂ (-1)) :=
@@ -3958,10 +3958,10 @@ theorem herbrandQuotientDefined_middle_of_left_right
       (tateHMinusOneIsoHerbrandHMinusOne
         (G := G) (A := B) σ hgen)
   let : Finite (tateCohomology S.X₁ 0) :=
-    finite_source_of_moduleIso
+    zV
       (tateH0IsoHerbrandH0 (G := G) (A := A))
   let : Finite (tateCohomology S.X₃ 0) :=
-    finite_source_of_moduleIso
+    zV
       (tateH0IsoHerbrandH0 (G := G) (A := C))
   have hzeroTate : Finite (tateCohomology S.X₂ 0) :=
     finite_middle_of_moduleCat_exact
@@ -4113,24 +4113,24 @@ theorem v_zpow (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
         (-(((n + 1 : Nat) : Int))) * v K (Additive.ofMul x)
       ring
  
-def integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K] : 𝒪[K]ˣ →* Kˣ :=
+def qd (K : Type u) [Field K] [ValuativeRel K] : 𝒪[K]ˣ →* Kˣ :=
   Units.map (algebraMap 𝒪[K] K).toMonoidHom
 
 theorem integerUnitsToFieldUnits_injective
     (K : Type u) [Field K] [ValuativeRel K] :
-    Function.Injective (integerUnitsToFieldUnits K) := by
+    Function.Injective (qd K) := by
   intro x y hxy
   apply Units.ext
   apply Subtype.ext
-  simpa [integerUnitsToFieldUnits] using congrArg Units.val hxy
+  simpa [qd] using congrArg Units.val hxy
  
 @[simp]
 theorem v_integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] (x : 𝒪[K]ˣ) :
-    v K (Additive.ofMul (integerUnitsToFieldUnits K x)) = 0 := by
+    v K (Additive.ofMul (qd K x)) = 0 := by
   have hxv :
-      ValuativeRel.valuation K ((integerUnitsToFieldUnits K x : Kˣ) : K) = 1 := by
-    simpa [integerUnitsToFieldUnits] using
+      ValuativeRel.valuation K ((qd K x : Kˣ) : K) = 1 := by
+    simpa [qd] using
       (Valuation.Integers.valuation_unit
         (Valuation.integer.integers (ValuativeRel.valuation K)) x)
   rw [v_apply]
@@ -4138,7 +4138,7 @@ theorem v_integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K]
   change
     (_root_.IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K)
         (ValuativeRel.valuation K
-          ((integerUnitsToFieldUnits K x : Kˣ) : K)) =
+          ((qd K x : Kˣ) : K)) =
       ((Multiplicative.ofAdd (0 : Int) : Multiplicative Int) :
         WithZero (Multiplicative Int))
   rw [hxv, map_one]
@@ -4173,7 +4173,7 @@ noncomputable section
 universe u
 open scoped ValuativeRel
  
-def principalUnits (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
+def qE (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     Subgroup 𝒪[K]ˣ where
   carrier := {u | ((u : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K])}
   one_mem' := by
@@ -4199,19 +4199,19 @@ def principalUnits (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
           ring]
     exact (𝓂[K] ^ n : Ideal 𝒪[K]).neg_mem (Ideal.mul_mem_left _ _ ha)
 
-theorem mem_principalUnits_iff (K : Type u) [Field K] [ValuativeRel K]
+theorem zg (K : Type u) [Field K] [ValuativeRel K]
     (u : 𝒪[K]ˣ) (n : Nat) :
-    u ∈ principalUnits K n ↔ ((u : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) :=
+    u ∈ qE K n ↔ ((u : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) :=
   Iff.rfl
  
 @[simp] theorem principalUnits_zero (K : Type u) [Field K] [ValuativeRel K] :
-    principalUnits K 0 = ⊤ := by
+    qE K 0 = ⊤ := by
   ext u
-  simp [principalUnits]
+  simp [qE]
  
 theorem principalUnits_antitone (K : Type u) [Field K] [ValuativeRel K]
     {m n : Nat} (h : m ≤ n) :
-    principalUnits K n ≤ principalUnits K m := by
+    qE K n ≤ qE K m := by
   intro u hu
   exact Ideal.pow_le_pow_right h hu
  
@@ -4233,70 +4233,70 @@ universe u
 open scoped ValuativeRel
 open Filter
  
-def PrincipalUnitsSuccQuot (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
+def qu (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     Type u :=
-  principalUnits K n ⧸ (principalUnits K (n + 1)).subgroupOf (principalUnits K n)
+  qE K n ⧸ (qE K (n + 1)).subgroupOf (qE K n)
 
 instance principalUnitsSuccQuotCommGroup
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    CommGroup (PrincipalUnitsSuccQuot K n) := by
+    CommGroup (qu K n) := by
   change CommGroup
-    (principalUnits K n ⧸
-      (principalUnits K (n + 1)).subgroupOf (principalUnits K n))
+    (qE K n ⧸
+      (qE K (n + 1)).subgroupOf (qE K n))
   infer_instance
  
-def principalUnitsSuccQuotConcreteEquiv
+def zq
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    PrincipalUnitsSuccQuot K n ≃*
-      (principalUnits K n ⧸
-        (principalUnits K (n + 1)).subgroupOf (principalUnits K n)) := by
+    qu K n ≃*
+      (qE K n ⧸
+        (qE K (n + 1)).subgroupOf (qE K n)) := by
   change
-    (principalUnits K n ⧸
-        (principalUnits K (n + 1)).subgroupOf (principalUnits K n)) ≃*
-      (principalUnits K n ⧸
-        (principalUnits K (n + 1)).subgroupOf (principalUnits K n))
+    (qE K n ⧸
+        (qE K (n + 1)).subgroupOf (qE K n)) ≃*
+      (qE K n ⧸
+        (qE K (n + 1)).subgroupOf (qE K n))
   exact MulEquiv.refl _
  
-def principalUnitsSuccQuotMk (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    principalUnits K n →* PrincipalUnitsSuccQuot K n := by
-  change principalUnits K n →*
-    (principalUnits K n ⧸
-      (principalUnits K (n + 1)).subgroupOf (principalUnits K n))
+def zW (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
+    qE K n →* qu K n := by
+  change qE K n →*
+    (qE K n ⧸
+      (qE K (n + 1)).subgroupOf (qE K n))
   exact QuotientGroup.mk'
-    ((principalUnits K (n + 1)).subgroupOf (principalUnits K n))
+    ((qE K (n + 1)).subgroupOf (qE K n))
  
 def principalUnitsSuccQuotLift
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
-    (n : Nat) (f : principalUnits K n →* M)
-    (h : (principalUnits K (n + 1)).subgroupOf
-      (principalUnits K n) ≤ f.ker) :
-    PrincipalUnitsSuccQuot K n →* M := by
+    (n : Nat) (f : qE K n →* M)
+    (h : (qE K (n + 1)).subgroupOf
+      (qE K n) ≤ f.ker) :
+    qu K n →* M := by
   change
-    (principalUnits K n ⧸
-      (principalUnits K (n + 1)).subgroupOf (principalUnits K n)) →* M
+    (qE K n ⧸
+      (qE K (n + 1)).subgroupOf (qE K n)) →* M
   exact QuotientGroup.lift
-    ((principalUnits K (n + 1)).subgroupOf (principalUnits K n)) f h
+    ((qE K (n + 1)).subgroupOf (qE K n)) f h
 
 @[simp]
 theorem principalUnitsSuccQuotLift_mk
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
-    (n : Nat) (f : principalUnits K n →* M)
-    (h : (principalUnits K (n + 1)).subgroupOf
-      (principalUnits K n) ≤ f.ker) (x : principalUnits K n) :
+    (n : Nat) (f : qE K n →* M)
+    (h : (qE K (n + 1)).subgroupOf
+      (qE K n) ≤ f.ker) (x : qE K n) :
     principalUnitsSuccQuotLift n f h
-        (principalUnitsSuccQuotMk K n x) = f x :=
+        (zW K n x) = f x :=
   rfl
  
-protected theorem PrincipalUnitsSuccQuot.inductionOn
+protected theorem qu.inductionOn
     {K : Type u} [Field K] [ValuativeRel K] (n : Nat)
-    {motive : PrincipalUnitsSuccQuot K n → Prop}
-    (q : PrincipalUnitsSuccQuot K n)
-    (h : ∀ x : principalUnits K n,
-      motive (principalUnitsSuccQuotMk K n x)) :
+    {motive : qu K n → Prop}
+    (q : qu K n)
+    (h : ∀ x : qE K n,
+      motive (zW K n x)) :
     motive q := by
   change motive
-    (show principalUnits K n ⧸
-      (principalUnits K (n + 1)).subgroupOf (principalUnits K n) from q)
+    (show qE K n ⧸
+      (qE K (n + 1)).subgroupOf (qE K n) from q)
   refine QuotientGroup.induction_on q ?_
   intro x
   exact h x
@@ -4398,73 +4398,73 @@ theorem tendsto_neg_pow_succ_of_mem_maximalIdeal
     Tendsto (fun d : Nat => (-x) ^ (d + 1)) atTop (nhds (0 : 𝒪[K])) :=
   tendsto_pow_succ_of_mem_maximalIdeal K ((𝓂[K] : Ideal 𝒪[K]).neg_mem hx)
 
-def principalUnitsCorrectionProduct (K : Type u) [Field K] [ValuativeRel K]
-    (n : Nat) (z : ∀ d : Nat, principalUnits K (n + d)) :
+def qH (K : Type u) [Field K] [ValuativeRel K]
+    (n : Nat) (z : ∀ d : Nat, qE K (n + d)) :
     Nat → 𝒪[K]ˣ
   | 0 => 1
-  | d + 1 => principalUnitsCorrectionProduct K n z d * (z d : 𝒪[K]ˣ)
+  | d + 1 => qH K n z d * (z d : 𝒪[K]ˣ)
  
 @[simp]
 theorem principalUnitsCorrectionProduct_succ
     (K : Type u) [Field K] [ValuativeRel K] (n d : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
-    principalUnitsCorrectionProduct K n z (d + 1) =
-      principalUnitsCorrectionProduct K n z d * (z d : 𝒪[K]ˣ) :=
+    (z : ∀ d : Nat, qE K (n + d)) :
+    qH K n z (d + 1) =
+      qH K n z d * (z d : 𝒪[K]ˣ) :=
   rfl
 
 theorem principalUnitsCorrectionProduct_mem
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) (d : Nat) :
-    principalUnitsCorrectionProduct K n z d ∈ principalUnits K n := by
+    (z : ∀ d : Nat, qE K (n + d)) (d : Nat) :
+    qH K n z d ∈ qE K n := by
   induction d with
   | zero =>
-      simp [principalUnitsCorrectionProduct]
+      simp [qH]
   | succ d ih =>
       rw [principalUnitsCorrectionProduct_succ]
-      exact (principalUnits K n).mul_mem ih
+      exact (qE K n).mul_mem ih
         (principalUnits_antitone K (Nat.le_add_right n d) (z d).2)
 
 theorem principalUnitsCorrectionProduct_div_mem
     (K : Type u) [Field K] [ValuativeRel K] (n m d : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
-    principalUnitsCorrectionProduct K n z (m + d) /
-        principalUnitsCorrectionProduct K n z m ∈
-      principalUnits K (n + m) := by
+    (z : ∀ d : Nat, qE K (n + d)) :
+    qH K n z (m + d) /
+        qH K n z m ∈
+      qE K (n + m) := by
   induction d with
   | zero =>
       simp
   | succ d ih =>
       have hprod :
-          principalUnitsCorrectionProduct K n z (m + (d + 1)) =
-            principalUnitsCorrectionProduct K n z (m + d) *
+          qH K n z (m + (d + 1)) =
+            qH K n z (m + d) *
               (z (m + d) : 𝒪[K]ˣ) := by
         rw [Nat.add_succ]
         rfl
       rw [hprod]
       have hz :
-          (z (m + d) : 𝒪[K]ˣ) ∈ principalUnits K (n + m) := by
+          (z (m + d) : 𝒪[K]ˣ) ∈ qE K (n + m) := by
         exact principalUnits_antitone K
           (Nat.add_le_add_left (Nat.le_add_right m d) n) (z (m + d)).2
       have hEq :
-          principalUnitsCorrectionProduct K n z (m + d) *
+          qH K n z (m + d) *
               (z (m + d) : 𝒪[K]ˣ) /
-              principalUnitsCorrectionProduct K n z m =
-            (principalUnitsCorrectionProduct K n z (m + d) /
-              principalUnitsCorrectionProduct K n z m) *
+              qH K n z m =
+            (qH K n z (m + d) /
+              qH K n z m) *
               (z (m + d) : 𝒪[K]ˣ) := by
         simp [div_eq_mul_inv, mul_assoc, mul_comm]
       rw [hEq]
-      exact (principalUnits K (n + m)).mul_mem ih hz
+      exact (qE K (n + m)).mul_mem ih hz
 
 theorem principalUnitsCorrectionProduct_div_sub_one_mem
     (K : Type u) [Field K] [ValuativeRel K] (n m d : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
-    ((principalUnitsCorrectionProduct K n z (m + d) /
-          principalUnitsCorrectionProduct K n z m : 𝒪[K]ˣ) : 𝒪[K]) - 1 ∈
+    (z : ∀ d : Nat, qE K (n + d)) :
+    ((qH K n z (m + d) /
+          qH K n z m : 𝒪[K]ˣ) : 𝒪[K]) - 1 ∈
       (𝓂[K] ^ (n + m) : Ideal 𝒪[K]) := by
-  exact (mem_principalUnits_iff K
-    (principalUnitsCorrectionProduct K n z (m + d) /
-      principalUnitsCorrectionProduct K n z m) (n + m)).1
+  exact (zg K
+    (qH K n z (m + d) /
+      qH K n z m) (n + m)).1
     (principalUnitsCorrectionProduct_div_mem K n m d z)
 
 lemma unit_sub_eq_mul_div_sub_one
@@ -4482,12 +4482,12 @@ lemma unit_sub_eq_mul_div_sub_one
 
 theorem principalUnitsCorrectionProduct_sub_mem
     (K : Type u) [Field K] [ValuativeRel K] (n m d : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
-    ((principalUnitsCorrectionProduct K n z (m + d) : 𝒪[K]ˣ) : 𝒪[K]) -
-        ((principalUnitsCorrectionProduct K n z m : 𝒪[K]ˣ) : 𝒪[K]) ∈
+    (z : ∀ d : Nat, qE K (n + d)) :
+    ((qH K n z (m + d) : 𝒪[K]ˣ) : 𝒪[K]) -
+        ((qH K n z m : 𝒪[K]ˣ) : 𝒪[K]) ∈
       (𝓂[K] ^ (n + m) : Ideal 𝒪[K]) := by
-  let a : 𝒪[K]ˣ := principalUnitsCorrectionProduct K n z (m + d)
-  let b : 𝒪[K]ˣ := principalUnitsCorrectionProduct K n z m
+  let a : 𝒪[K]ˣ := qH K n z (m + d)
+  let b : 𝒪[K]ˣ := qH K n z m
   have htail : (((a / b : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈
       (𝓂[K] ^ (n + m) : Ideal 𝒪[K]) := by
     simpa [a, b] using principalUnitsCorrectionProduct_div_sub_one_mem K n m d z
@@ -4496,10 +4496,10 @@ theorem principalUnitsCorrectionProduct_sub_mem
 
 theorem principalUnitsCorrectionProduct_sub_mem_of_le
     (K : Type u) [Field K] [ValuativeRel K] (n N i j : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d))
+    (z : ∀ d : Nat, qE K (n + d))
     (hi : N ≤ i) (hj : N ≤ j) :
-    ((principalUnitsCorrectionProduct K n z i : 𝒪[K]ˣ) : 𝒪[K]) -
-        ((principalUnitsCorrectionProduct K n z j : 𝒪[K]ˣ) : 𝒪[K]) ∈
+    ((qH K n z i : 𝒪[K]ˣ) : 𝒪[K]) -
+        ((qH K n z j : 𝒪[K]ˣ) : 𝒪[K]) ∈
       (𝓂[K] ^ (n + N) : Ideal 𝒪[K]) := by
   by_cases hji : j ≤ i
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hji
@@ -4508,16 +4508,16 @@ theorem principalUnitsCorrectionProduct_sub_mem_of_le
   · have hij : i ≤ j := Nat.le_of_not_ge hji
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
     have hdiff :
-        ((principalUnitsCorrectionProduct K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) -
-            ((principalUnitsCorrectionProduct K n z i : 𝒪[K]ˣ) : 𝒪[K]) ∈
+        ((qH K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) -
+            ((qH K n z i : 𝒪[K]ˣ) : 𝒪[K]) ∈
           (𝓂[K] ^ (n + N) : Ideal 𝒪[K]) := by
       exact Ideal.pow_le_pow_right (Nat.add_le_add_left hi n)
         (principalUnitsCorrectionProduct_sub_mem K n i d z)
     have hEq :
-        ((principalUnitsCorrectionProduct K n z i : 𝒪[K]ˣ) : 𝒪[K]) -
-            ((principalUnitsCorrectionProduct K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) =
-          -(((principalUnitsCorrectionProduct K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) -
-            ((principalUnitsCorrectionProduct K n z i : 𝒪[K]ˣ) : 𝒪[K])) := by
+        ((qH K n z i : 𝒪[K]ˣ) : 𝒪[K]) -
+            ((qH K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) =
+          -(((qH K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) -
+            ((qH K n z i : 𝒪[K]ˣ) : 𝒪[K])) := by
       ring
     rw [hEq]
     exact (𝓂[K] ^ (n + N) : Ideal 𝒪[K]).neg_mem hdiff
@@ -4525,9 +4525,9 @@ theorem principalUnitsCorrectionProduct_sub_mem_of_le
 theorem principalUnitsCorrectionProduct_cauchySeq
     (K : Type u) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K]
     [IsNonarchimedeanLocalField K] (n : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
+    (z : ∀ d : Nat, qE K (n + d)) :
     CauchySeq fun d : Nat =>
-      ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]) := by
+      ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]) := by
   rw [cauchySeq_iff]
   intro V hV
   rw [uniformity_eq_comap_nhds_zero 𝒪[K]] at hV
@@ -4543,9 +4543,9 @@ theorem principalUnitsCorrectionProduct_cauchySeq
 theorem exists_tendsto_principalUnitsCorrectionProduct
     (K : Type u) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K]
     [IsNonarchimedeanLocalField K] (n : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
+    (z : ∀ d : Nat, qE K (n + d)) :
     ∃ x : 𝒪[K], Tendsto
-      (fun d : Nat => ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]))
+      (fun d : Nat => ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]))
       atTop (nhds x) :=
   cauchySeq_tendsto_of_complete
     (principalUnitsCorrectionProduct_cauchySeq K n z)
@@ -4553,27 +4553,27 @@ theorem exists_tendsto_principalUnitsCorrectionProduct
 theorem principalUnitsCorrectionProduct_limit_sub_one_mem
     (K : Type u) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K]
     [IsNonarchimedeanLocalField K] (n : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) (x : 𝒪[K])
+    (z : ∀ d : Nat, qE K (n + d)) (x : 𝒪[K])
     (hx : Tendsto
-      (fun d : Nat => ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]))
+      (fun d : Nat => ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]))
       atTop (nhds x)) :
     x - 1 ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
   have hclosed := isClosed_maximalIdeal_pow K n
   refine hclosed.mem_of_tendsto
     (f := fun d : Nat =>
-      ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]) - 1)
+      ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]) - 1)
     (b := (atTop : Filter Nat)) (x := x - 1) ?_ ?_
   · exact hx.sub tendsto_const_nhds
   · exact Eventually.of_forall fun d =>
-      (mem_principalUnits_iff K (principalUnitsCorrectionProduct K n z d) n).1
+      (zg K (qH K n z d) n).1
         (principalUnitsCorrectionProduct_mem K n z d)
 
 theorem exists_tendsto_principalUnitsCorrectionProduct_sub_one_mem
     (K : Type u) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K]
     [IsNonarchimedeanLocalField K] (n : Nat)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
+    (z : ∀ d : Nat, qE K (n + d)) :
     ∃ x : 𝒪[K], Tendsto
-        (fun d : Nat => ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]))
+        (fun d : Nat => ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]))
         atTop (nhds x) ∧
       x - 1 ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
   rcases exists_tendsto_principalUnitsCorrectionProduct K n z with ⟨x, hx⟩
@@ -4582,158 +4582,158 @@ theorem exists_tendsto_principalUnitsCorrectionProduct_sub_one_mem
 @[simp]
 theorem principalUnitsSuccQuotConcreteEquiv_mk
     (K : Type u) [Field K] [ValuativeRel K]
-    (n : Nat) (u : principalUnits K n) :
-    principalUnitsSuccQuotConcreteEquiv K n
-        (principalUnitsSuccQuotMk K n u) =
+    (n : Nat) (u : qE K n) :
+    zq K n
+        (zW K n u) =
       QuotientGroup.mk u :=
   rfl
  
 theorem principalUnitsSuccQuotMk_surjective
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    Function.Surjective (principalUnitsSuccQuotMk K n) :=
-  QuotientGroup.mk'_surjective ((principalUnits K (n + 1)).subgroupOf (principalUnits K n))
+    Function.Surjective (zW K n) :=
+  QuotientGroup.mk'_surjective ((qE K (n + 1)).subgroupOf (qE K n))
  
 theorem principalUnitsSuccQuotMk_eq_one_iff
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    (u : principalUnits K n) :
-    principalUnitsSuccQuotMk K n u = 1 ↔
-      u ∈ (principalUnits K (n + 1)).subgroupOf (principalUnits K n) := by
+    (u : qE K n) :
+    zW K n u = 1 ↔
+      u ∈ (qE K (n + 1)).subgroupOf (qE K n) := by
   constructor
   · intro h
     apply (QuotientGroup.eq_one_iff
-      (N := (principalUnits K (n + 1)).subgroupOf (principalUnits K n)) u).mp
-    have h' := congrArg (principalUnitsSuccQuotConcreteEquiv K n) h
+      (N := (qE K (n + 1)).subgroupOf (qE K n)) u).mp
+    have h' := congrArg (zq K n) h
     simpa using h'
   · intro h
-    apply (principalUnitsSuccQuotConcreteEquiv K n).injective
+    apply (zq K n).injective
     simpa using
       (QuotientGroup.eq_one_iff
-        (N := (principalUnits K (n + 1)).subgroupOf (principalUnits K n)) u).mpr h
+        (N := (qE K (n + 1)).subgroupOf (qE K n)) u).mpr h
 
 theorem principalUnitsSuccQuotMk_eq_iff_div_mem
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    (u v : principalUnits K n) :
-    principalUnitsSuccQuotMk K n u = principalUnitsSuccQuotMk K n v ↔
-      u / v ∈ (principalUnits K (n + 1)).subgroupOf (principalUnits K n) := by
+    (u v : qE K n) :
+    zW K n u = zW K n v ↔
+      u / v ∈ (qE K (n + 1)).subgroupOf (qE K n) := by
   constructor
   · intro h
-    have h' := congrArg (principalUnitsSuccQuotConcreteEquiv K n) h
+    have h' := congrArg (zq K n) h
     exact (QuotientGroup.eq_iff_div_mem
-      (N := (principalUnits K (n + 1)).subgroupOf (principalUnits K n))).mp h'
+      (N := (qE K (n + 1)).subgroupOf (qE K n))).mp h'
   · intro h
-    apply (principalUnitsSuccQuotConcreteEquiv K n).injective
+    apply (zq K n).injective
     exact (QuotientGroup.eq_iff_div_mem
-      (N := (principalUnits K (n + 1)).subgroupOf (principalUnits K n))).mpr h
+      (N := (qE K (n + 1)).subgroupOf (qE K n))).mpr h
 
 theorem mem_principalUnits_succ_subgroupOf_iff
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    (u : principalUnits K n) :
-    u ∈ (principalUnits K (n + 1)).subgroupOf (principalUnits K n) ↔
+    (u : qE K n) :
+    u ∈ (qE K (n + 1)).subgroupOf (qE K n) ↔
       (((u : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈
         (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) := by
-  rw [Subgroup.mem_subgroupOf, mem_principalUnits_iff]
+  rw [Subgroup.mem_subgroupOf, zg]
  
-abbrev maximalIdealPowSuccSubmodule
+abbrev zJ
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     Submodule (𝒪[K]) ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) :=
   Submodule.comap (Submodule.subtype (p := (𝓂[K] ^ n : Ideal 𝒪[K])))
     ((𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) : Submodule (𝒪[K]) (𝒪[K]))
  
-def MaximalIdealPowSuccQuot
+def qY
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) : Type u :=
-  ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸ maximalIdealPowSuccSubmodule K n
+  ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸ zJ K n
  
 instance maximalIdealPowSuccQuotAddCommGroup
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    AddCommGroup (MaximalIdealPowSuccQuot K n) := by
+    AddCommGroup (qY K n) := by
   change AddCommGroup
     (((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n)
+      zJ K n)
   infer_instance
  
 instance maximalIdealPowSuccQuotModule
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    Module 𝒪[K] (MaximalIdealPowSuccQuot K n) := by
+    Module 𝒪[K] (qY K n) := by
   change Module 𝒪[K]
     (((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n)
+      zJ K n)
   infer_instance
  
-def maximalIdealPowSuccQuotMk
+def qc
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) →ₗ[𝒪[K]]
-      MaximalIdealPowSuccQuot K n := by
+      qY K n := by
   change ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) →ₗ[𝒪[K]]
     (((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n)
-  exact Submodule.mkQ (maximalIdealPowSuccSubmodule K n)
+      zJ K n)
+  exact Submodule.mkQ (zJ K n)
  
-protected theorem MaximalIdealPowSuccQuot.inductionOn
+protected theorem qY.inductionOn
     {K : Type u} [Field K] [ValuativeRel K] (n : Nat)
-    {motive : MaximalIdealPowSuccQuot K n → Prop}
-    (q : MaximalIdealPowSuccQuot K n)
+    {motive : qY K n → Prop}
+    (q : qY K n)
     (h : ∀ a : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u),
-      motive (maximalIdealPowSuccQuotMk K n a)) :
+      motive (qc K n a)) :
     motive q := by
   change motive
     (show ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n from q)
+      zJ K n from q)
   refine Quotient.inductionOn q ?_
   intro a
   exact h a
  
-protected theorem MaximalIdealPowSuccQuot.inductionOn₂
+protected theorem qY.inductionOn₂
     {K : Type u} [Field K] [ValuativeRel K] (n : Nat)
-    {motive : MaximalIdealPowSuccQuot K n →
-      MaximalIdealPowSuccQuot K n → Prop}
-    (q r : MaximalIdealPowSuccQuot K n)
+    {motive : qY K n →
+      qY K n → Prop}
+    (q r : qY K n)
     (h : ∀ a b : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u),
-      motive (maximalIdealPowSuccQuotMk K n a)
-        (maximalIdealPowSuccQuotMk K n b)) :
+      motive (qc K n a)
+        (qc K n b)) :
     motive q r := by
-  refine MaximalIdealPowSuccQuot.inductionOn n
+  refine qY.inductionOn n
     (motive := fun q' => motive q' r) q ?_
   intro a
-  refine MaximalIdealPowSuccQuot.inductionOn n
-    (motive := fun r' => motive (maximalIdealPowSuccQuotMk K n a) r') r ?_
+  refine qY.inductionOn n
+    (motive := fun r' => motive (qc K n a) r') r ?_
   intro b
   exact h a b
 
 def maximalIdealPowSuccQuotLift
     {K : Type u} {P : Sort*} [Field K] [ValuativeRel K] (n : Nat)
     (f : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) → P)
-    (h : ∀ a b, a - b ∈ maximalIdealPowSuccSubmodule K n →
+    (h : ∀ a b, a - b ∈ zJ K n →
       f a = f b) :
-    MaximalIdealPowSuccQuot K n → P := by
+    qY K n → P := by
   change
     ((((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n) → P)
+      zJ K n) → P)
   refine Quotient.lift f ?_
   intro a b hab
   have hq :
       (Submodule.Quotient.mk a :
         ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-          maximalIdealPowSuccSubmodule K n) =
+          zJ K n) =
         Submodule.Quotient.mk b :=
     Quotient.sound hab
   exact h a b
-    ((Submodule.Quotient.eq (maximalIdealPowSuccSubmodule K n)).1 hq)
+    ((Submodule.Quotient.eq (zJ K n)).1 hq)
 
 theorem mem_maximalIdealPowSuccSubmodule_iff
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (a : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u)) :
-    a ∈ maximalIdealPowSuccSubmodule K n ↔
+    a ∈ zJ K n ↔
       (a : 𝒪[K]) ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) :=
   Iff.rfl
  
 theorem maximalIdealPowSuccQuotMk_eq_zero_iff
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (a : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u)) :
-    maximalIdealPowSuccQuotMk K n a = 0 ↔
+    qc K n a = 0 ↔
       (a : 𝒪[K]) ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) := by
   change (Submodule.Quotient.mk a :
     ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ⧸
-      maximalIdealPowSuccSubmodule K n) = 0 ↔ _
+      zJ K n) = 0 ↔ _
   rw [Submodule.Quotient.mk_eq_zero]
   rfl
  
@@ -4757,7 +4757,7 @@ noncomputable def principalUnitOneAddOfMemPow
   (isUnit_one_add_of_mem_maximalIdeal_pow K hn a ha).unit
  
 @[simp]
-theorem principalUnitOneAddOfMemPow_val
+theorem zO
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) :
     ((principalUnitOneAddOfMemPow K hn a ha : 𝒪[K]ˣ) : 𝒪[K]) = 1 + a :=
@@ -4765,51 +4765,51 @@ theorem principalUnitOneAddOfMemPow_val
  
 noncomputable def principalUnitOneAddOfMemPowSubgroup
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
-    (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) : principalUnits K n :=
+    (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) : qE K n :=
   ⟨principalUnitOneAddOfMemPow K hn a ha, by
-    rw [mem_principalUnits_iff]
-    simp [principalUnitOneAddOfMemPow_val, ha]
+    rw [zg]
+    simp [zO, ha]
   ⟩
  
 @[simp]
 theorem principalUnitOneAddOfMemPowSubgroup_val
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) :
-    ((principalUnitOneAddOfMemPowSubgroup K hn a ha : principalUnits K n) : 𝒪[K]ˣ) =
+    ((principalUnitOneAddOfMemPowSubgroup K hn a ha : qE K n) : 𝒪[K]ˣ) =
       principalUnitOneAddOfMemPow K hn a ha :=
   rfl
 
 theorem exists_tendsto_principalUnitsCorrectionProduct_principalUnit
     (K : Type u) [Field K] [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K]
     [IsNonarchimedeanLocalField K] (n : Nat) (hn : 1 ≤ n)
-    (z : ∀ d : Nat, principalUnits K (n + d)) :
-    ∃ x : principalUnits K n, Tendsto
-      (fun d : Nat => ((principalUnitsCorrectionProduct K n z d : 𝒪[K]ˣ) : 𝒪[K]))
-      atTop (nhds (((x : principalUnits K n) : 𝒪[K]ˣ) : 𝒪[K])) := by
+    (z : ∀ d : Nat, qE K (n + d)) :
+    ∃ x : qE K n, Tendsto
+      (fun d : Nat => ((qH K n z d : 𝒪[K]ˣ) : 𝒪[K]))
+      atTop (nhds (((x : qE K n) : 𝒪[K]ˣ) : 𝒪[K])) := by
   rcases exists_tendsto_principalUnitsCorrectionProduct_sub_one_mem K n z with
     ⟨x, hx, hmem⟩
-  let u : principalUnits K n :=
+  let u : qE K n :=
     principalUnitOneAddOfMemPowSubgroup K hn (x - 1) hmem
   refine ⟨u, ?_⟩
-  have huval : (((u : principalUnits K n) : 𝒪[K]ˣ) : 𝒪[K]) = x := by
+  have huval : (((u : qE K n) : 𝒪[K]ˣ) : 𝒪[K]) = x := by
     change ((principalUnitOneAddOfMemPow K hn (x - 1) hmem : 𝒪[K]ˣ) : 𝒪[K]) = x
-    rw [principalUnitOneAddOfMemPow_val]
+    rw [zO]
     ring
   simpa [huval] using hx
  
 noncomputable def principalUnitsSuccQuotOfIdealPow
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    (𝓂[K] ^ n : Ideal 𝒪[K]) → PrincipalUnitsSuccQuot K n :=
+    (𝓂[K] ^ n : Ideal 𝒪[K]) → qu K n :=
   fun a =>
-    principalUnitsSuccQuotMk K n
+    zW K n
       (principalUnitOneAddOfMemPowSubgroup K hn a.1 a.2)
  
 @[simp]
-theorem principalUnitsSuccQuotOfIdealPow_apply
+theorem zz
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a : (𝓂[K] ^ n : Ideal 𝒪[K])) :
     principalUnitsSuccQuotOfIdealPow K n hn a =
-      principalUnitsSuccQuotMk K n
+      zW K n
         (principalUnitOneAddOfMemPowSubgroup K hn a.1 a.2) :=
   rfl
  
@@ -4820,7 +4820,7 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_one_of_mem_succ
     principalUnitsSuccQuotOfIdealPow K n hn a = 1 := by
   apply (principalUnitsSuccQuotMk_eq_one_iff K n _).2
   rw [mem_principalUnits_succ_subgroupOf_iff]
-  simp [principalUnitOneAddOfMemPowSubgroup, principalUnitOneAddOfMemPow_val, ha]
+  simp [principalUnitOneAddOfMemPowSubgroup, zO, ha]
  
 theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
@@ -4838,11 +4838,11 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
       ((a : 𝒪[K]) - (b : 𝒪[K])) *
         ↑(principalUnitOneAddOfMemPow K hn (b : 𝒪[K]) b.2)⁻¹ by
     simp only [div_eq_mul_inv, Units.val_mul]
-    rw [principalUnitOneAddOfMemPow_val K hn (a : 𝒪[K]) a.2]
+    rw [zO K hn (a : 𝒪[K]) a.2]
     have hbval :
         ((principalUnitOneAddOfMemPow K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) : 𝒪[K]) =
           1 + (b : 𝒪[K]) :=
-      principalUnitOneAddOfMemPow_val K hn (b : 𝒪[K]) b.2
+      zO K hn (b : 𝒪[K]) b.2
     have hbinv :
         ((principalUnitOneAddOfMemPow K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) : 𝒪[K]) *
           ↑(principalUnitOneAddOfMemPow K hn (b : 𝒪[K]) b.2)⁻¹ = 1 := by
@@ -4860,7 +4860,7 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
  
 noncomputable def principalUnitsSuccQuotOfMaximalIdealPowSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n → PrincipalUnitsSuccQuot K n :=
+    qY K n → qu K n :=
   maximalIdealPowSuccQuotLift n
     (principalUnitsSuccQuotOfIdealPow K n hn)
     (fun a b hab =>
@@ -4869,11 +4869,11 @@ noncomputable def principalUnitsSuccQuotOfMaximalIdealPowSuccQuot
           (mem_maximalIdealPowSuccSubmodule_iff K n (a - b)).1 hab))
 
 @[simp]
-theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk
+theorem zL
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a : (𝓂[K] ^ n : Ideal 𝒪[K])) :
     principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-        (maximalIdealPowSuccQuotMk K n a) =
+        (qc K n a) =
       principalUnitsSuccQuotOfIdealPow K n hn a :=
   rfl
  
@@ -4901,10 +4901,10 @@ theorem principalUnitsSuccQuotOfIdealPow_add
     principalUnitsSuccQuotOfIdealPow K n hn (a + b) =
       principalUnitsSuccQuotOfIdealPow K n hn a *
         principalUnitsSuccQuotOfIdealPow K n hn b := by
-  rw [principalUnitsSuccQuotOfIdealPow_apply,
-    principalUnitsSuccQuotOfIdealPow_apply,
-    principalUnitsSuccQuotOfIdealPow_apply,
-    ← (principalUnitsSuccQuotMk K n).map_mul]
+  rw [zz,
+    zz,
+    zz,
+    ← (zW K n).map_mul]
   symm
   apply (principalUnitsSuccQuotMk_eq_iff_div_mem K n _ _).2
   rw [mem_principalUnits_succ_subgroupOf_iff]
@@ -4923,14 +4923,14 @@ theorem principalUnitsSuccQuotOfIdealPow_add
         ↑(principalUnitOneAddOfMemPow K hn
           ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2)⁻¹ by
     simp only [div_eq_mul_inv, Units.val_mul]
-    rw [principalUnitOneAddOfMemPow_val K hn (a : 𝒪[K]) a.2,
-      principalUnitOneAddOfMemPow_val K hn (b : 𝒪[K]) b.2]
+    rw [zO K hn (a : 𝒪[K]) a.2,
+      zO K hn (b : 𝒪[K]) b.2]
     have habval :
         ((principalUnitOneAddOfMemPow K hn
             ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2 : 𝒪[K]ˣ) :
             𝒪[K]) =
           1 + (a : 𝒪[K]) + (b : 𝒪[K]) := by
-      rw [principalUnitOneAddOfMemPow_val K hn
+      rw [zO K hn
         ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2]
       change 1 + ((a : 𝒪[K]) + (b : 𝒪[K])) = 1 + (a : 𝒪[K]) + (b : 𝒪[K])
       ring
@@ -4966,54 +4966,54 @@ theorem principalUnitsSuccQuotOfIdealPow_add
 theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map_zero
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
     principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn 0 = 1 := by
-  rw [← map_zero (maximalIdealPowSuccQuotMk K n)]
+  rw [← map_zero (qc K n)]
   change principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-      (maximalIdealPowSuccQuotMk K n (0 : (𝓂[K] ^ n : Ideal 𝒪[K]))) = 1
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
+      (qc K n (0 : (𝓂[K] ^ n : Ideal 𝒪[K]))) = 1
+  rw [zL]
   exact principalUnitsSuccQuotOfIdealPow_zero K n hn
  
 theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map_add
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
-    (x y : MaximalIdealPowSuccQuot K n) :
+    (x y : qY K n) :
     principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn (x + y) =
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn x *
         principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn y := by
-  refine MaximalIdealPowSuccQuot.inductionOn₂ n
+  refine qY.inductionOn₂ n
     (motive := fun x' y' =>
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn (x' + y') =
         principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn x' *
           principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn y') x y ?_
   intro a b
-  let qa : MaximalIdealPowSuccQuot K n := maximalIdealPowSuccQuotMk K n a
-  let qb : MaximalIdealPowSuccQuot K n := maximalIdealPowSuccQuotMk K n b
+  let qa : qY K n := qc K n a
+  let qb : qY K n := qc K n b
   have hleft :
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn (qa + qb) =
         principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-          (maximalIdealPowSuccQuotMk K n (a + b)) := by
-    have hadd : qa + qb = maximalIdealPowSuccQuotMk K n (a + b) := by
-      exact (map_add (maximalIdealPowSuccQuotMk K n) a b).symm
+          (qc K n (a + b)) := by
+    have hadd : qa + qb = qc K n (a + b) := by
+      exact (map_add (qc K n) a b).symm
     exact congrArg (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn) hadd
   have hrep :
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-          (maximalIdealPowSuccQuotMk K n (a + b)) =
+          (qc K n (a + b)) =
         principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn qa *
           principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn qb := by
     dsimp [qa, qb]
     change principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-        (maximalIdealPowSuccQuotMk K n (a + b)) =
+        (qc K n (a + b)) =
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-        (maximalIdealPowSuccQuotMk K n a) *
+        (qc K n a) *
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-        (maximalIdealPowSuccQuotMk K n b)
-    rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-      principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-      principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
+        (qc K n b)
+    rw [zL,
+      zL,
+      zL]
     exact principalUnitsSuccQuotOfIdealPow_add K n hn a b
   exact hleft.trans hrep
  
 noncomputable def principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n →+ Additive (PrincipalUnitsSuccQuot K n) where
+    qY K n →+ Additive (qu K n) where
   toFun x := Additive.ofMul (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn x)
   map_zero' := by
     change Additive.ofMul (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn 0) = 0
@@ -5034,24 +5034,24 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_one_iff
     have hmem := (principalUnitsSuccQuotMk_eq_one_iff K n _).1 h
     rw [mem_principalUnits_succ_subgroupOf_iff] at hmem
     simpa [principalUnitsSuccQuotOfIdealPow, principalUnitOneAddOfMemPowSubgroup,
-      principalUnitOneAddOfMemPow_val] using hmem
+      zO] using hmem
   · intro ha
     exact principalUnitsSuccQuotOfIdealPow_eq_one_of_mem_succ K n hn a ha
 
 theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_eq_one_iff
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
-    (x : MaximalIdealPowSuccQuot K n) :
+    (x : qY K n) :
     principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn x = 1 ↔ x = 0 := by
-  refine MaximalIdealPowSuccQuot.inductionOn n
+  refine qY.inductionOn n
     (motive := fun x' =>
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn x' = 1 ↔ x' = 0)
     x ?_
   intro a
-  rw [← map_zero (maximalIdealPowSuccQuotMk K n)]
+  rw [← map_zero (qc K n)]
   change principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn
-      (maximalIdealPowSuccQuotMk K n a) = 1 ↔
-    (maximalIdealPowSuccQuotMk K n a : MaximalIdealPowSuccQuot K n) = 0
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
+      (qc K n a) = 1 ↔
+    (qc K n a : qY K n) = 0
+  rw [zL,
     maximalIdealPowSuccQuotMk_eq_zero_iff]
   exact principalUnitsSuccQuotOfIdealPow_eq_one_iff K n hn a
  
@@ -5063,17 +5063,17 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_surjective
   let a0 : 𝒪[K] := ((u : 𝒪[K]ˣ) : 𝒪[K]) - 1
   have ha0 : a0 ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
     dsimp [a0]
-    exact (mem_principalUnits_iff K (u : 𝒪[K]ˣ) n).1 u.2
+    exact (zg K (u : 𝒪[K]ˣ) n).1 u.2
   let a : (𝓂[K] ^ n : Ideal 𝒪[K]) := ⟨a0, ha0⟩
-  refine ⟨maximalIdealPowSuccQuotMk K n a, ?_⟩
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-    principalUnitsSuccQuotOfIdealPow_apply]
+  refine ⟨qc K n a, ?_⟩
+  rw [zL,
+    zz]
   congr 1
   dsimp [a]
   apply Subtype.ext
   rw [principalUnitOneAddOfMemPowSubgroup_val]
   apply Units.ext
-  rw [principalUnitOneAddOfMemPow_val]
+  rw [zO]
   dsimp [a0]
   ring
 
@@ -5096,7 +5096,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective
     rw [map_sub, hxy, sub_self]
   have hmul : principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn (x - y) = 1 := by
     change Additive.ofMul (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot K n hn (x - y)) =
-      Additive.ofMul (1 : PrincipalUnitsSuccQuot K n) at hzero
+      Additive.ofMul (1 : qu K n) at hzero
     exact Additive.ofMul.injective hzero
   have hxmy : x - y = 0 :=
     (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_eq_one_iff K n hn (x - y)).1 hmul
@@ -5104,7 +5104,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective
  
 noncomputable def maximalIdealPowSuccQuotAddEquivPrincipalUnitsSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n ≃+ Additive (PrincipalUnitsSuccQuot K n) :=
+    qY K n ≃+ Additive (qu K n) :=
   AddEquiv.ofBijective (principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd K n hn)
     ⟨principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective K n hn,
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_surjective K n hn⟩
@@ -5124,29 +5124,29 @@ def integerRingModMaximalIdealAddEquivResidue
     (𝒪[K] ⧸ (𝓂[K] : Ideal 𝒪[K])) ≃+ 𝓀[K] :=
   AddEquiv.refl _
 
-def integerUniformizer
+def qD
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : 𝒪[K] :=
   Classical.choose (IsDiscreteValuationRing.exists_irreducible 𝒪[K])
  
-theorem integerUniformizer_irreducible
+theorem zF
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
-    Irreducible (integerUniformizer K) :=
+    Irreducible (qD K) :=
   Classical.choose_spec (IsDiscreteValuationRing.exists_irreducible 𝒪[K])
  
 theorem integerUniformizer_maximalIdeal_eq
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
-    (𝓂[K] : Ideal 𝒪[K]) = Ideal.span ({integerUniformizer K} : Set 𝒪[K]) :=
-  (integerUniformizer_irreducible K).maximalIdeal_eq
+    (𝓂[K] : Ideal 𝒪[K]) = Ideal.span ({qD K} : Set 𝒪[K]) :=
+  (zF K).maximalIdeal_eq
 
 def integerRingUniformizerFieldUnit
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : Kˣ :=
-  Units.mk0 (((integerUniformizer K : 𝒪[K]) : K)) (by
+  Units.mk0 (((qD K : 𝒪[K]) : K)) (by
     intro h
-    exact (integerUniformizer_irreducible K).ne_zero (Subtype.ext h))
+    exact (zF K).ne_zero (Subtype.ext h))
 
 def inverseIntegerRingUniformizerFieldUnit
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
@@ -5283,44 +5283,44 @@ theorem v_inverseIntegerRingUniformizerFieldUnit
       (Additive.ofMul (inverseIntegerRingUniformizerFieldUnit K)) = 1 := by
   rw [inverseIntegerRingUniformizerFieldUnit]
   exact v_integerRingIrreducibleFieldUnit_inv K
-    (integerUniformizer K) (integerUniformizer_irreducible K)
+    (qD K) (zF K)
     (integerRingUniformizerFieldUnit K) rfl
 
 theorem exists_integerUniformizer_pow_mul_mem_integerRing
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (x : K) :
     ∃ n : Nat,
-      (((integerUniformizer K : 𝒪[K]) : K) ^ n) * x ∈ 𝒪[K] := by
+      (((qD K : 𝒪[K]) : K) ^ n) * x ∈ 𝒪[K] := by
   obtain ⟨a, b, hb, hfrac⟩ := IsFractionRing.div_surjective (A := 𝒪[K]) x
   have hb_ne : b ≠ 0 := nonZeroDivisors.ne_zero hb
   obtain ⟨n, u, hb_factor⟩ :=
     IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb_ne
-      (integerUniformizer_irreducible K)
+      (zF K)
   refine ⟨n, ?_⟩
   rw [← hfrac, hb_factor]
-  have hϖ_ne : (((integerUniformizer K : 𝒪[K]) : K)) ≠ 0 := by
+  have hϖ_ne : (((qD K : 𝒪[K]) : K)) ≠ 0 := by
     intro h
-    exact (integerUniformizer_irreducible K).ne_zero
+    exact (zF K).ne_zero
       ((IsFractionRing.injective 𝒪[K] K) h)
   have hϖ_pow_ne :
-      (((integerUniformizer K : 𝒪[K]) : K) ^ n) ≠ 0 :=
+      (((qD K : 𝒪[K]) : K) ^ n) ≠ 0 :=
     pow_ne_zero n hϖ_ne
   have hu_ne : (((u : 𝒪[K]) : K)) ≠ 0 := by
     intro h
     exact u.ne_zero ((IsFractionRing.injective 𝒪[K] K) h)
   have hclear :
-      (((integerUniformizer K : 𝒪[K]) : K) ^ n) *
+      (((qD K : 𝒪[K]) : K) ^ n) *
           ((a : K) /
-            (((u : 𝒪[K]) * integerUniformizer K ^ n : 𝒪[K]) : K)) =
+            (((u : 𝒪[K]) * qD K ^ n : 𝒪[K]) : K)) =
         ((a * ↑u⁻¹ : 𝒪[K]) : K) := by
     calc
-      (((integerUniformizer K : 𝒪[K]) : K) ^ n) *
+      (((qD K : 𝒪[K]) : K) ^ n) *
           ((a : K) /
-            (((u : 𝒪[K]) * integerUniformizer K ^ n : 𝒪[K]) : K))
+            (((u : 𝒪[K]) * qD K ^ n : 𝒪[K]) : K))
           =
-          (((integerUniformizer K : 𝒪[K]) : K) ^ n) *
+          (((qD K : 𝒪[K]) : K) ^ n) *
             ((a : K) / (((u : 𝒪[K]) : K) *
-              (((integerUniformizer K : 𝒪[K]) : K) ^ n))) := by
+              (((qD K : 𝒪[K]) : K) ^ n))) := by
             simp
       _ = (a : K) * (((u : 𝒪[K]) : K))⁻¹ := by
             field_simp [hu_ne, hϖ_pow_ne]
@@ -5330,13 +5330,13 @@ theorem exists_integerUniformizer_pow_mul_mem_integerRing
               exact map_units_inv (algebraMap 𝒪[K] K) u
             rw [← hu_inv]
             simp
-  change (((integerUniformizer K : 𝒪[K]) : K) ^ n) *
+  change (((qD K : 𝒪[K]) : K) ^ n) *
       ((a : K) /
-        (((u : 𝒪[K]) * integerUniformizer K ^ n : 𝒪[K]) : K)) ∈ 𝒪[K]
+        (((u : 𝒪[K]) * qD K ^ n : 𝒪[K]) : K)) ∈ 𝒪[K]
   rw [hclear]
   exact (a * ↑u⁻¹ : 𝒪[K]).2
 
-theorem maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible
+theorem zn
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ) (n : Nat) :
     (𝓂[K] ^ n : Ideal 𝒪[K]) = Ideal.span ({ϖ ^ n} : Set 𝒪[K]) := by
@@ -5346,16 +5346,16 @@ theorem maximalIdeal_pow_eq_span_uniformizer_pow
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) :
     (𝓂[K] ^ n : Ideal 𝒪[K]) =
-      Ideal.span ({integerUniformizer K ^ n} : Set 𝒪[K]) :=
-  maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K
-    (integerUniformizer K) (integerUniformizer_irreducible K) n
+      Ideal.span ({qD K ^ n} : Set 𝒪[K]) :=
+  zn K
+    (qD K) (zF K) n
 
 theorem mul_uniformizer_pow_mem_maximalIdeal_pow
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (r : 𝒪[K]) :
     r * ϖ ^ n ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
-  rw [maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K ϖ hϖ n]
+  rw [zn K ϖ hϖ n]
   rw [Ideal.mem_span_singleton]
   exact ⟨r, by rw [mul_comm]⟩
 
@@ -5384,7 +5384,7 @@ theorem mul_uniformizer_pow_mem_maximalIdeal_pow_succ_iff
     rw [pow_succ']
     ring
  
-def maximalIdealPowMulUniformizerPowMap
+def zr
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) :
@@ -5397,24 +5397,24 @@ def maximalIdealPowMulUniformizerPowMap
     ext
     simp [mul_assoc]
  
-def maximalIdealPowSuccQuotMulUniformizerPowMap
+def zd
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) :
-    𝒪[K] →ₗ[𝒪[K]] MaximalIdealPowSuccQuot K n :=
-  (maximalIdealPowSuccQuotMk K n).comp
-    (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n)
+    𝒪[K] →ₗ[𝒪[K]] qY K n :=
+  (qc K n).comp
+    (zr K ϖ hϖ n)
  
 theorem maximalIdealPowSuccQuotMulUniformizerPowMap_ker
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) :
-    LinearMap.ker (maximalIdealPowSuccQuotMulUniformizerPowMap K ϖ hϖ n) =
+    LinearMap.ker (zd K ϖ hϖ n) =
       (𝓂[K] : Ideal 𝒪[K]) := by
   ext r
   rw [LinearMap.mem_ker]
-  change maximalIdealPowSuccQuotMk K n
-      (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r) = 0 ↔
+  change qc K n
+      (zr K ϖ hϖ n r) = 0 ↔
     r ∈ (𝓂[K] : Ideal 𝒪[K])
   rw [maximalIdealPowSuccQuotMk_eq_zero_iff]
   change r * ϖ ^ n ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) ↔
@@ -5425,60 +5425,60 @@ theorem maximalIdealPowSuccQuotMulUniformizerPowMap_surjective
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) :
-    Function.Surjective (maximalIdealPowSuccQuotMulUniformizerPowMap K ϖ hϖ n) := by
+    Function.Surjective (zd K ϖ hϖ n) := by
   intro x
-  refine MaximalIdealPowSuccQuot.inductionOn n
+  refine qY.inductionOn n
     (motive := fun x' =>
-      ∃ r, maximalIdealPowSuccQuotMulUniformizerPowMap K ϖ hϖ n r = x')
+      ∃ r, zd K ϖ hϖ n r = x')
     x ?_
   intro a
   have ha_span : (a : 𝒪[K]) ∈ Ideal.span ({ϖ ^ n} : Set 𝒪[K]) := by
-    simpa [maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K ϖ hϖ n] using a.2
+    simpa [zn K ϖ hϖ n] using a.2
   rcases (Ideal.mem_span_singleton.mp ha_span) with ⟨r, hr⟩
   refine ⟨r, ?_⟩
-  change maximalIdealPowSuccQuotMk K n
-      (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r) =
-    maximalIdealPowSuccQuotMk K n a
-  have hrep : maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r = a := by
+  change qc K n
+      (zr K ϖ hϖ n r) =
+    qc K n a
+  have hrep : zr K ϖ hϖ n r = a := by
     ext
-    simp [maximalIdealPowMulUniformizerPowMap, hr, mul_comm]
+    simp [zr, hr, mul_comm]
   rw [hrep]
 
 def residueLinearEquivMaximalIdealPowSuccQuotOfIrreducible
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) :
-    𝓀[K] ≃ₗ[𝒪[K]] MaximalIdealPowSuccQuot K n :=
+    𝓀[K] ≃ₗ[𝒪[K]] qY K n :=
   (Submodule.quotEquivOfEq (𝓂[K] : Submodule 𝒪[K] 𝒪[K])
-      (LinearMap.ker (maximalIdealPowSuccQuotMulUniformizerPowMap K ϖ hϖ n))
+      (LinearMap.ker (zd K ϖ hϖ n))
       (maximalIdealPowSuccQuotMulUniformizerPowMap_ker K ϖ hϖ n).symm).trans
-    ((maximalIdealPowSuccQuotMulUniformizerPowMap K ϖ hϖ n).quotKerEquivOfSurjective
+    ((zd K ϖ hϖ n).quotKerEquivOfSurjective
       (maximalIdealPowSuccQuotMulUniformizerPowMap_surjective K ϖ hϖ n))
 
 def chosenResidueLinearEquivMaximalIdealPowSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) :
-    𝓀[K] ≃ₗ[𝒪[K]] MaximalIdealPowSuccQuot K n :=
+    𝓀[K] ≃ₗ[𝒪[K]] qY K n :=
   residueLinearEquivMaximalIdealPowSuccQuotOfIrreducible K
-    (integerUniformizer K) (integerUniformizer_irreducible K) n
+    (qD K) (zF K) n
 
 def chosenResidueAddEquivMaximalIdealPowSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) :
-    𝓀[K] ≃+ MaximalIdealPowSuccQuot K n :=
+    𝓀[K] ≃+ qY K n :=
   (chosenResidueLinearEquivMaximalIdealPowSuccQuot K n).toAddEquiv
 
 def principalUnitsSuccQuotAddEquivResidue
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) (hn : 1 ≤ n) :
-    Additive (PrincipalUnitsSuccQuot K n) ≃+ 𝓀[K] :=
+    Additive (qu K n) ≃+ 𝓀[K] :=
   (maximalIdealPowSuccQuotAddEquivPrincipalUnitsSuccQuot K n hn).symm.trans
     (chosenResidueAddEquivMaximalIdealPowSuccQuot K n).symm
  
 theorem finite_principalUnitsSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) (hn : 1 ≤ n) :
-    Finite (PrincipalUnitsSuccQuot K n) :=
+    Finite (qu K n) :=
   Finite.of_equiv 𝓀[K]
     ((Additive.ofMul.trans (principalUnitsSuccQuotAddEquivResidue K n hn).toEquiv).symm)
 end
@@ -5574,14 +5574,14 @@ def integerUnitOfValuationMapZero (K : Type u)
 theorem integerUnitOfValuationMapZero_spec (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (x : Kˣ) (hx : valuationMap K (Additive.ofMul x) = 0) :
-    integerUnitsToFieldUnits K (integerUnitOfValuationMapZero K x hx) = x := by
+    qd K (integerUnitOfValuationMapZero K x hx) = x := by
   ext
   rfl
  
 theorem integerUnitsToFieldUnits_mem_range_iff_valuationMap_eq_zero (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (x : Kˣ) :
-    x ∈ MonoidHom.range (integerUnitsToFieldUnits K) ↔
+    x ∈ MonoidHom.range (qd K) ↔
       valuationMap K (Additive.ofMul x) = 0 := by
   constructor
   · rintro ⟨u, rfl⟩
@@ -5610,7 +5610,7 @@ noncomputable def uniformizerUnitFactor (K : Type u)
 theorem integerUnitsToFieldUnits_uniformizerUnitFactor (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (ϖ : Kˣ) (hϖ : valuationMap K (Additive.ofMul ϖ) = 1) (x : Kˣ) :
-    integerUnitsToFieldUnits K (uniformizerUnitFactor K ϖ hϖ x) =
+    qd K (uniformizerUnitFactor K ϖ hϖ x) =
       x / ϖ ^ valuationMap K (Additive.ofMul x) :=
   integerUnitOfValuationMapZero_spec K
     (x / ϖ ^ valuationMap K (Additive.ofMul x))
@@ -5707,20 +5707,20 @@ noncomputable instance residueUnitsFinite
  
 abbrev IntegerUnitsModPrincipalUnits
     (K : Type u) [Field K] [ValuativeRel K] : Type u :=
-  𝒪[K]ˣ ⧸ principalUnits K 1
+  𝒪[K]ˣ ⧸ qE K 1
  
 instance integerUnitsModPrincipalUnitsCommGroup
     (K : Type u) [Field K] [ValuativeRel K] :
     CommGroup (IntegerUnitsModPrincipalUnits K) := by
-  change CommGroup (𝒪[K]ˣ ⧸ principalUnits K 1)
+  change CommGroup (𝒪[K]ˣ ⧸ qE K 1)
   infer_instance
  
 def integerUnitsModPrincipalUnitsConcreteEquiv
     (K : Type u) [Field K] [ValuativeRel K] :
     IntegerUnitsModPrincipalUnits K ≃*
-      (𝒪[K]ˣ ⧸ principalUnits K 1) := by
-  change (𝒪[K]ˣ ⧸ principalUnits K 1) ≃*
-    (𝒪[K]ˣ ⧸ principalUnits K 1)
+      (𝒪[K]ˣ ⧸ qE K 1) := by
+  change (𝒪[K]ˣ ⧸ qE K 1) ≃*
+    (𝒪[K]ˣ ⧸ qE K 1)
   exact MulEquiv.refl _
  
 def integerUnitsToResidueUnits (K : Type u) [Field K] [ValuativeRel K] :
@@ -5751,9 +5751,9 @@ theorem mem_ker_integerUnitsToResidueUnits_iff (K : Type u) [Field K] [Valuative
  
 theorem principalUnits_one_eq_ker_integerUnitsToResidueUnits
     (K : Type u) [Field K] [ValuativeRel K] :
-    principalUnits K 1 = (integerUnitsToResidueUnits K).ker := by
+    qE K 1 = (integerUnitsToResidueUnits K).ker := by
   ext x
-  rw [mem_principalUnits_iff, mem_ker_integerUnitsToResidueUnits_iff]
+  rw [zg, mem_ker_integerUnitsToResidueUnits_iff]
   rw [pow_one]
   rw [← sub_eq_zero]
   rw [← map_one (IsLocalRing.residue 𝒪[K]), ← map_sub]
@@ -5783,7 +5783,7 @@ noncomputable section
 universe u
 open scoped ValuativeRel
 
-def integerRingMapOfValuationExtension (K L : Type u) [Field K] [ValuativeRel K]
+def qy (K L : Type u) [Field K] [ValuativeRel K]
     [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] :
     𝒪[K] →+* 𝒪[L] :=
@@ -5824,7 +5824,7 @@ theorem galoisGroup_mem_integerRing_of_isIntegralClosure
     with ⟨y, hy⟩
   exact hy ▸ y.2
 
-def galoisGroupIntegerRingEquivOfIsIntegralClosure
+def qe
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -5858,7 +5858,7 @@ theorem galoisGroupIntegerRingEquivOfIsIntegralClosure_apply
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     (σ : Gal(L / K)) (x : 𝒪[L]) :
-    ((galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ x : 𝒪[L]) : L) =
+    ((qe K L σ x : 𝒪[L]) : L) =
       σ (x : L) :=
   rfl
 end
@@ -5874,7 +5874,7 @@ universe u
 open scoped ValuativeRel
 open IsNonarchimedeanLocalField
 
-abbrev galoisGroupFieldUnitsMulDistribMulAction
+abbrev qn
     (K L : Type u) [Field K] [Field L] [Algebra K L] :
     MulDistribMulAction (Gal(L / K)) Lˣ where
   smul σ x := Units.mapEquiv σ.toMulEquiv x
@@ -5893,14 +5893,14 @@ abbrev galoisGroupFieldUnitsMulDistribMulAction
     intro σ
     exact map_one (Units.mapEquiv σ.toMulEquiv)
 
-abbrev integralUnitAction
+abbrev qM
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] :
     MulDistribMulAction (Gal(L / K)) 𝒪[L]ˣ where
   smul σ x := Units.mapEquiv
-    (galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ).toMulEquiv x
+    (qe K L σ).toMulEquiv x
   one_smul := by
     intro x
     ext
@@ -5913,12 +5913,12 @@ abbrev integralUnitAction
     intro σ x y
     exact map_mul
       (Units.mapEquiv
-        (galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ).toMulEquiv) x y
+        (qe K L σ).toMulEquiv) x y
   smul_one := by
     intro σ
     exact map_one
       (Units.mapEquiv
-        (galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ).toMulEquiv)
+        (qe K L σ).toMulEquiv)
  
 @[simp]
 theorem integralUnitAction_smul
@@ -5927,12 +5927,12 @@ theorem integralUnitAction_smul
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     (σ : Gal(L / K)) (x : 𝒪[L]ˣ) :
-    letI := integralUnitAction K L
+    letI := qM K L
     σ • x = Units.mapEquiv
-      (galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ).toMulEquiv x :=
+      (qe K L σ).toMulEquiv x :=
   rfl
 
-abbrev valueGroupAction
+abbrev qp
     (K L : Type u) [Field K] [Field L] [Algebra K L] :
     MulDistribMulAction (Gal(L / K)) (Multiplicative Int) where
   smul _ n := n
@@ -5945,7 +5945,7 @@ abbrev valueGroupAction
 theorem valueGroupAction_smul
     (K L : Type u) [Field K] [Field L] [Algebra K L]
     (σ : Gal(L / K)) (n : Multiplicative Int) :
-    letI := valueGroupAction K L
+    letI := qp K L
     σ • n = n :=
   rfl
  
@@ -5955,12 +5955,12 @@ theorem integerUnitsToFieldUnits_galoisGroup_equivariant
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     (σ : Gal(L / K)) (x : 𝒪[L]ˣ) :
-    letI := integralUnitAction K L
-    letI := galoisGroupFieldUnitsMulDistribMulAction K L
-    integerUnitsToFieldUnits L (σ • x) =
-      σ • integerUnitsToFieldUnits L x := by
-  let := integralUnitAction K L
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
+    letI := qM K L
+    letI := qn K L
+    qd L (σ • x) =
+      σ • qd L x := by
+  let := qM K L
+  let := qn K L
   ext
   rfl
 
@@ -5974,13 +5974,13 @@ theorem valuationMap_unitsMapEquiv_galoisGroup
     valuationMap L
         (Additive.ofMul (Units.mapEquiv σ.toMulEquiv x)) =
       valuationMap L (Additive.ofMul x) := by
-  let e : 𝒪[L] ≃+* 𝒪[L] := galoisGroupIntegerRingEquivOfIsIntegralClosure K L σ
-  let πO : 𝒪[L] := integerUniformizer L
+  let e : 𝒪[L] ≃+* 𝒪[L] := qe K L σ
+  let πO : 𝒪[L] := qD L
   let π : Lˣ := integerRingUniformizerFieldUnit L
   let σπ : Lˣ := Units.mapEquiv σ.toMulEquiv π
   have heπO : Irreducible (e πO) :=
     (MulEquiv.irreducible_iff e.toMulEquiv).2
-      (integerUniformizer_irreducible L)
+      (zF L)
   have hσπ : (σπ : L) = ((e πO : 𝒪[L]) : L) := by
     rfl
   have hvσπ : v L (Additive.ofMul σπ) = -1 :=
@@ -6002,27 +6002,27 @@ theorem valuationMap_unitsMapEquiv_galoisGroup
   let u : 𝒪[L]ˣ := uniformizerUnitFactor L ϖ hϖ x
   let σu : 𝒪[L]ˣ := Units.mapEquiv e.toMulEquiv u
   have hmapu :
-      Units.mapEquiv σ.toMulEquiv (integerUnitsToFieldUnits L u) =
-        integerUnitsToFieldUnits L σu := by
+      Units.mapEquiv σ.toMulEquiv (qd L u) =
+        qd L σu := by
     ext
     rfl
   have hvmapu :
       v L (Additive.ofMul
-        (Units.mapEquiv σ.toMulEquiv (integerUnitsToFieldUnits L u))) = 0 := by
+        (Units.mapEquiv σ.toMulEquiv (qd L u))) = 0 := by
     rw [hmapu]
     exact v_integerUnitsToFieldUnits L σu
-  have hx : integerUnitsToFieldUnits L u * ϖ ^ n = x := by
+  have hx : qd L u * ϖ ^ n = x := by
     simp [u, n]
   have hxσ :
       Units.mapEquiv σ.toMulEquiv x =
-        Units.mapEquiv σ.toMulEquiv (integerUnitsToFieldUnits L u) *
+        Units.mapEquiv σ.toMulEquiv (qd L u) *
           (Units.mapEquiv σ.toMulEquiv ϖ) ^ n := by
     calc
       Units.mapEquiv σ.toMulEquiv x =
           Units.mapEquiv σ.toMulEquiv
-            (integerUnitsToFieldUnits L u * ϖ ^ n) :=
+            (qd L u * ϖ ^ n) :=
         congrArg (Units.mapEquiv σ.toMulEquiv) hx.symm
-      _ = Units.mapEquiv σ.toMulEquiv (integerUnitsToFieldUnits L u) *
+      _ = Units.mapEquiv σ.toMulEquiv (qd L u) *
           (Units.mapEquiv σ.toMulEquiv ϖ) ^ n := by
         simp only [map_mul, map_zpow]
   rw [valuationMap_apply, valuationMap_apply, hxσ, v_mul, v_zpow,
@@ -6036,12 +6036,12 @@ theorem valuationUnitsMulHom_galoisGroup_equivariant
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     (σ : Gal(L / K)) (x : Lˣ) :
-    letI := galoisGroupFieldUnitsMulDistribMulAction K L
-    letI := valueGroupAction K L
+    letI := qn K L
+    letI := qp K L
     valuationUnitsMulHom L (σ • x) =
       σ • valuationUnitsMulHom L x := by
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
-  let := valueGroupAction K L
+  let := qn K L
+  let := qp K L
   exact congrArg Multiplicative.ofAdd
     (valuationMap_unitsMapEquiv_galoisGroup K L σ x)
 
@@ -6063,7 +6063,7 @@ theorem valuationUnitsMulHom_eq_one_iff_exists_integerUnit
     (L : Type u) [Field L] [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] (x : Lˣ) :
     valuationUnitsMulHom L x = 1 ↔
-      ∃ y : 𝒪[L]ˣ, integerUnitsToFieldUnits L y = x := by
+      ∃ y : 𝒪[L]ˣ, qd L y = x := by
   rw [valuationUnitsMulHom_eq_one_iff_valuationMap_eq_zero]
   constructor
   · intro hx
@@ -6072,7 +6072,7 @@ theorem valuationUnitsMulHom_eq_one_iff_exists_integerUnit
   · rintro ⟨y, rfl⟩
     exact
       (integerUnitsToFieldUnits_mem_range_iff_valuationMap_eq_zero L
-        (integerUnitsToFieldUnits L y)).1 ⟨y, rfl⟩
+        (qd L y)).1 ⟨y, rfl⟩
 
 theorem valuationUnitsMulHom_surjective
     (L : Type u) [Field L] [ValuativeRel L] [TopologicalSpace L]
@@ -6101,11 +6101,11 @@ variable (K L : Type u) [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L]
 
 theorem galoisGroupValueGroup_tateNorm_toAdd (a : Multiplicative Int) :
-    letI := valueGroupAction K L
+    letI := qp K L
     Multiplicative.toAdd
         (tateNorm (Gal(L / K)) (Multiplicative Int) a) =
       (Fintype.card (Gal(L / K)) : Int) * Multiplicative.toAdd a := by
-  let := valueGroupAction K L
+  let := qp K L
   have hnorm : tateNorm (Gal(L / K)) (Multiplicative Int) a =
       a ^ Fintype.card (Gal(L / K)) := by
     simp only [tateNorm, valueGroupAction_smul,
@@ -6114,10 +6114,10 @@ theorem galoisGroupValueGroup_tateNorm_toAdd (a : Multiplicative Int) :
     congrArg Multiplicative.toAdd hnorm
 
 def galoisGroupValueGroupFixedToZModHom :
-    letI := valueGroupAction K L
-    fixedSubgroup (Gal(L / K)) (Multiplicative Int) →*
+    letI := qp K L
+    qk (Gal(L / K)) (Multiplicative Int) →*
       Multiplicative (ZMod (Fintype.card (Gal(L / K)))) := by
-  letI := valueGroupAction K L
+  letI := qp K L
   exact
     { toFun := fun x => Multiplicative.ofAdd
         ((Multiplicative.toAdd (x : Multiplicative Int) : Int) :
@@ -6128,12 +6128,12 @@ def galoisGroupValueGroupFixedToZModHom :
         simp }
  
 theorem galoisGroupValueGroupFixedToZModHom_surjective :
-    letI := valueGroupAction K L
+    letI := qp K L
     Function.Surjective (galoisGroupValueGroupFixedToZModHom K L) := by
-  let := valueGroupAction K L
+  let := qp K L
   intro y
   rcases ZMod.intCast_surjective (Multiplicative.toAdd y) with ⟨z, hz⟩
-  let x : fixedSubgroup (Gal(L / K)) (Multiplicative Int) :=
+  let x : qk (Gal(L / K)) (Multiplicative Int) :=
     ⟨Multiplicative.ofAdd z, by intro σ; rfl⟩
   refine ⟨x, ?_⟩
   rw [show galoisGroupValueGroupFixedToZModHom K L x =
@@ -6142,11 +6142,11 @@ theorem galoisGroupValueGroupFixedToZModHom_surjective :
   exact congrArg Multiplicative.ofAdd hz
 
 theorem galoisGroupValueGroupFixedToZModHom_ker :
-    letI := valueGroupAction K L
+    letI := qp K L
     MonoidHom.ker (galoisGroupValueGroupFixedToZModHom K L) =
-      (tateNormSubgroup (Gal(L / K)) (Multiplicative Int)).subgroupOf
-        (fixedSubgroup (Gal(L / K)) (Multiplicative Int)) := by
-  let := valueGroupAction K L
+      (qh (Gal(L / K)) (Multiplicative Int)).subgroupOf
+        (qk (Gal(L / K)) (Multiplicative Int)) := by
+  let := qp K L
   ext x
   rw [MonoidHom.mem_ker]
   constructor
@@ -6157,7 +6157,7 @@ theorem galoisGroupValueGroupFixedToZModHom_ker :
       exact congrArg Multiplicative.toAdd hx
     rcases (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 hx0 with ⟨z, hz⟩
     change (x : Multiplicative Int) ∈
-      tateNormSubgroup (Gal(L / K)) (Multiplicative Int)
+      qh (Gal(L / K)) (Multiplicative Int)
     refine ⟨Multiplicative.ofAdd z, ?_⟩
     have htoAdd :
         Multiplicative.toAdd
@@ -6169,7 +6169,7 @@ theorem galoisGroupValueGroupFixedToZModHom_ker :
     exact congrArg Multiplicative.ofAdd htoAdd
   · intro hx
     change (x : Multiplicative Int) ∈
-      tateNormSubgroup (Gal(L / K)) (Multiplicative Int) at hx
+      qh (Gal(L / K)) (Multiplicative Int) at hx
     rcases hx with ⟨z, hz⟩
     rw [tateNormHom_apply] at hz
     exact congrArg Multiplicative.ofAdd (by
@@ -6181,10 +6181,10 @@ theorem galoisGroupValueGroupFixedToZModHom_ker :
       exact ⟨Multiplicative.toAdd z, rfl⟩)
  
 noncomputable def galoisGroupValueGroupHerbrandH0MulEquivZMod :
-    letI := valueGroupAction K L
+    letI := qp K L
     HerbrandH0 (Gal(L / K)) (Multiplicative Int) ≃*
       Multiplicative (ZMod (Fintype.card (Gal(L / K)))) := by
-  letI := valueGroupAction K L
+  letI := qp K L
   exact
     (HerbrandH0.equiv
       (G := Gal(L / K)) (A := Multiplicative Int)).trans
@@ -6195,35 +6195,35 @@ noncomputable def galoisGroupValueGroupHerbrandH0MulEquivZMod :
           (galoisGroupValueGroupFixedToZModHom_surjective K L)))
 
 theorem galoisGroupValueGroupHerbrandH0Finite :
-    letI := valueGroupAction K L
+    letI := qp K L
     Finite (HerbrandH0 (Gal(L / K)) (Multiplicative Int)) := by
-  let := valueGroupAction K L
+  let := qp K L
   exact Finite.of_equiv
     (Multiplicative (ZMod (Fintype.card (Gal(L / K)))))
     (galoisGroupValueGroupHerbrandH0MulEquivZMod K L).symm.toEquiv
  
 theorem galoisGroupValueGroup_herbrandH0_card :
-    letI := valueGroupAction K L
+    letI := qp K L
     letI := galoisGroupValueGroupHerbrandH0Finite K L
     Nat.card (HerbrandH0 (Gal(L / K)) (Multiplicative Int)) =
       Fintype.card (Gal(L / K)) := by
-  let := valueGroupAction K L
+  let := qp K L
   rw [Nat.card_congr (galoisGroupValueGroupHerbrandH0MulEquivZMod K L).toEquiv]
   simp
 
 theorem galoisGroupValueGroup_herbrandH0_card_eq_finrank [IsGalois K L] :
-    letI := valueGroupAction K L
+    letI := qp K L
     letI := galoisGroupValueGroupHerbrandH0Finite K L
     Nat.card (HerbrandH0 (Gal(L / K)) (Multiplicative Int)) =
       Module.finrank K L := by
-  let := valueGroupAction K L
+  let := qp K L
   rw [galoisGroupValueGroup_herbrandH0_card K L]
   exact Fintype.card_eq_nat_card.trans (IsGalois.card_aut_eq_finrank K L)
  
 theorem galoisGroupValueGroup_normKernelSubgroup_eq_bot :
-    letI := valueGroupAction K L
-    normKernelSubgroup (Gal(L / K)) (Multiplicative Int) = ⊥ := by
-  let := valueGroupAction K L
+    letI := qp K L
+    qO (Gal(L / K)) (Multiplicative Int) = ⊥ := by
+  let := qp K L
   apply le_antisymm
   · intro x hx
     rw [Subgroup.mem_bot]
@@ -6240,12 +6240,12 @@ theorem galoisGroupValueGroup_normKernelSubgroup_eq_bot :
 
 theorem galoisGroupValueGroupHerbrandHMinusOneFinite
     (σ : Gal(L / K)) :
-    letI := valueGroupAction K L
+    letI := qp K L
     Finite
       (HerbrandHMinusOne (Gal(L / K)) (Multiplicative Int) σ) := by
-  let := valueGroupAction K L
+  let := qp K L
   have : Subsingleton
-      (normKernelSubgroup (Gal(L / K)) (Multiplicative Int)) := by
+      (qO (Gal(L / K)) (Multiplicative Int)) := by
     rw [galoisGroupValueGroup_normKernelSubgroup_eq_bot K L]
     infer_instance
   let : Subsingleton
@@ -6264,13 +6264,13 @@ theorem galoisGroupValueGroupHerbrandHMinusOneFinite
  
 theorem galoisGroupValueGroup_herbrandHMinusOne_card_eq_one
     (σ : Gal(L / K)) :
-    letI := valueGroupAction K L
+    letI := qp K L
     letI := galoisGroupValueGroupHerbrandHMinusOneFinite K L σ
     Nat.card
       (HerbrandHMinusOne (Gal(L / K)) (Multiplicative Int) σ) = 1 := by
-  let := valueGroupAction K L
+  let := qp K L
   have : Subsingleton
-      (normKernelSubgroup (Gal(L / K)) (Multiplicative Int)) := by
+      (qO (Gal(L / K)) (Multiplicative Int)) := by
     rw [galoisGroupValueGroup_normKernelSubgroup_eq_bot K L]
     infer_instance
   let : Subsingleton
@@ -6305,23 +6305,23 @@ variable (K L : Type) [Field K] [ValuativeRel K]
 omit [FiniteDimensional K L] in
 
 theorem valuationHerbrand_shortExact :
-    letI := integralUnitAction K L
-    letI := galoisGroupFieldUnitsMulDistribMulAction K L
-    letI := valueGroupAction K L
+    letI := qM K L
+    letI := qn K L
+    letI := qp K L
     (∀ (σ : Gal(L / K)) (x : (ValuativeRel.valuation L).integerˣ),
-        integerUnitsToFieldUnits L (σ • x) =
-          σ • integerUnitsToFieldUnits L x) ∧
+        qd L (σ • x) =
+          σ • qd L x) ∧
       (∀ (σ : Gal(L / K)) (x : Lˣ),
         valuationUnitsMulHom L (σ • x) =
           σ • valuationUnitsMulHom L x) ∧
       (∀ x : Lˣ, valuationUnitsMulHom L x = 1 ↔
         ∃ y : (ValuativeRel.valuation L).integerˣ,
-          integerUnitsToFieldUnits L y = x) ∧
-      Function.Injective (integerUnitsToFieldUnits L) ∧
+          qd L y = x) ∧
+      Function.Injective (qd L) ∧
       Function.Surjective (valuationUnitsMulHom L) := by
-  let := integralUnitAction K L
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
-  let := valueGroupAction K L
+  let := qM K L
+  let := qn K L
+  let := qp K L
   exact ⟨integerUnitsToFieldUnits_galoisGroup_equivariant K L,
     valuationUnitsMulHom_galoisGroup_equivariant K L,
     valuationUnitsMulHom_eq_one_iff_exists_integerUnit L,
@@ -6335,8 +6335,8 @@ omit [ValuativeRel K] [ValuativeRel L] [TopologicalSpace L]
 
 theorem galoisGroupValueGroup_herbrandQuotientDefined
     (g : Gal(L / K)) :
-    letI := valueGroupAction K L
-    HerbrandQuotientDefined (Gal(L / K)) (Multiplicative Int) g := by
+    letI := qp K L
+    qz (Gal(L / K)) (Multiplicative Int) g := by
   exact ⟨galoisGroupValueGroupHerbrandH0Finite K L,
     galoisGroupValueGroupHerbrandHMinusOneFinite K L g⟩
 
@@ -6344,34 +6344,34 @@ theorem valuationHerbrand_multiplicativity_of_integerUnits_defined
     (g : Gal(L / K))
     (hg : ∀ σ : Gal(L / K), σ ∈ Subgroup.zpowers g)
     (hU :
-      letI := integralUnitAction K L
-      HerbrandQuotientDefined (Gal(L / K))
+      letI := qM K L
+      qz (Gal(L / K))
         (ValuativeRel.valuation L).integerˣ g) :
-    letI := integralUnitAction K L
-    letI := galoisGroupFieldUnitsMulDistribMulAction K L
-    letI := valueGroupAction K L
-    let hZ : HerbrandQuotientDefined (Gal(L / K)) (Multiplicative Int) g :=
+    letI := qM K L
+    letI := qn K L
+    letI := qp K L
+    let hZ : qz (Gal(L / K)) (Multiplicative Int) g :=
       galoisGroupValueGroup_herbrandQuotientDefined K L g
-    ∃ hField : HerbrandQuotientDefined (Gal(L / K)) Lˣ g,
+    ∃ hField : qz (Gal(L / K)) Lˣ g,
       @herbrandQuotient (Gal(L / K)) Lˣ _ _ _
-          (galoisGroupFieldUnitsMulDistribMulAction K L) g hField.1 hField.2 =
+          (qn K L) g hField.1 hField.2 =
         @herbrandQuotient (Gal(L / K))
             (ValuativeRel.valuation L).integerˣ _ _ _
-            (integralUnitAction K L)
+            (qM K L)
             g hU.1 hU.2 *
           @herbrandQuotient (Gal(L / K)) (Multiplicative Int) _ _ _
-            (valueGroupAction K L) g hZ.1 hZ.2 := by
-  let := integralUnitAction K L
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
-  let := valueGroupAction K L
-  let hZ : HerbrandQuotientDefined (Gal(L / K)) (Multiplicative Int) g :=
+            (qp K L) g hZ.1 hZ.2 := by
+  let := qM K L
+  let := qn K L
+  let := qp K L
+  let hZ : qz (Gal(L / K)) (Multiplicative Int) g :=
     galoisGroupValueGroup_herbrandQuotientDefined K L g
   let hseq := valuationHerbrand_shortExact K L
   let hField := herbrandQuotientDefined_middle_of_left_right
     (G := Gal(L / K))
     (A := (ValuativeRel.valuation L).integerˣ)
     (B := Lˣ) (C := Multiplicative Int)
-    (integerUnitsToFieldUnits L) (valuationUnitsMulHom L)
+    (qd L) (valuationUnitsMulHom L)
     hseq.1 hseq.2.1 hseq.2.2.1 hseq.2.2.2.1 hseq.2.2.2.2
     g hg hU hZ
   refine ⟨hField, ?_⟩
@@ -6390,7 +6390,7 @@ theorem valuationHerbrand_multiplicativity_of_integerUnits_defined
     (G := Gal(L / K))
     (A := (ValuativeRel.valuation L).integerˣ)
     (B := Lˣ) (C := Multiplicative Int)
-    (integerUnitsToFieldUnits L) (valuationUnitsMulHom L)
+    (qd L) (valuationUnitsMulHom L)
     hseq.1 hseq.2.1 hseq.2.2.1 hseq.2.2.2.1 hseq.2.2.2.2
     g hg
 end
@@ -6419,13 +6419,13 @@ theorem unitsTateH0FiniteOfIntegerUnitsHerbrand
     (g : Gal(L / K))
     (hg : ∀ σ : Gal(L / K), σ ∈ Subgroup.zpowers g)
     (hU :
-      letI := integralUnitAction K L
-      HerbrandQuotientDefined (Gal(L / K))
+      letI := qM K L
+      qz (Gal(L / K))
         (ValuativeRel.valuation L).integerˣ g) :
     Finite (tateCohomology (Rep.ofAlgebraAutOnUnits K L) 0) := by
-  let := integralUnitAction K L
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
-  let := valueGroupAction K L
+  let := qM K L
+  let := qn K L
+  let := qp K L
   obtain ⟨hField, _⟩ :=
     valuationHerbrand_multiplicativity_of_integerUnits_defined K L g hg hU
   let : Finite (HerbrandH0 (Gal(L / K)) Lˣ) := hField.1
@@ -6436,22 +6436,22 @@ theorem fieldUnits_tate_card_of_integerUnits_herbrand_eq_one
     (g : Gal(L / K))
     (hg : ∀ σ : Gal(L / K), σ ∈ Subgroup.zpowers g)
     (hU :
-      letI := integralUnitAction K L
-      HerbrandQuotientDefined (Gal(L / K))
+      letI := qM K L
+      qz (Gal(L / K))
         (ValuativeRel.valuation L).integerˣ g)
     (hU_one :
-      letI := integralUnitAction K L
+      letI := qM K L
       @herbrandQuotient (Gal(L / K))
           (ValuativeRel.valuation L).integerˣ _ _ _
-          (integralUnitAction K L)
+          (qM K L)
           g hU.1 hU.2 = 1) :
     letI := unitsTateH0FiniteOfIntegerUnitsHerbrand K L g hg hU
     Nat.card (tateCohomology (Rep.ofAlgebraAutOnUnits K L) 0) = Module.finrank K L ∧
       Nat.card (tateCohomology (Rep.ofAlgebraAutOnUnits K L) (-1)) = 1 := by
-  let := integralUnitAction K L
-  let := galoisGroupFieldUnitsMulDistribMulAction K L
-  let := valueGroupAction K L
-  let hZ : HerbrandQuotientDefined
+  let := qM K L
+  let := qn K L
+  let := qp K L
+  let hZ : qz
       (Gal(L / K)) (Multiplicative Int) g :=
     galoisGroupValueGroup_herbrandQuotientDefined K L g
   rcases valuationHerbrand_multiplicativity_of_integerUnits_defined
@@ -6472,7 +6472,7 @@ theorem fieldUnits_tate_card_of_integerUnits_herbrand_eq_one
     galoisGroupValueGroup_herbrandHMinusOne_card_eq_one K L g
   have hZ_one :
       @herbrandQuotient (Gal(L / K)) (Multiplicative Int) _ _ _
-          (valueGroupAction K L) g hZ.1 hZ.2 =
+          (qp K L) g hZ.1 hZ.2 =
         (Module.finrank K L : ℚ) := by
     rw [herbrandQuotient_eq_card_ratio, hZ0, hZm1]
     simp
@@ -6485,7 +6485,7 @@ theorem fieldUnits_tate_card_of_integerUnits_herbrand_eq_one
       (herbrandHminusOneEquivUnitsTateHminusOne K L g hg)).trans hm1_actual
   have hField_quotient :
       @herbrandQuotient (Gal(L / K)) Lˣ _ _ _
-          (galoisGroupFieldUnitsMulDistribMulAction K L)
+          (qn K L)
           g hField.1 hField.2 = (Module.finrank K L : ℚ) := by
     rw [hmult, hU_one, hZ_one]
     simp
@@ -6534,25 +6534,25 @@ theorem normalBasisConjugates_span_eq_top :
   exact (IsGalois.normalBasis K L).span_eq
 variable [ValuativeRel K]
 
-def normalBasisLattice : Submodule 𝒪[K] L :=
+def qA : Submodule 𝒪[K] L :=
   Submodule.span 𝒪[K]
     (Set.range (fun σ : Gal(L / K) =>
       σ (IsGalois.normalBasis K L (1 : Gal(L / K)))))
 
 theorem normalBasisLattice_eq_span :
-    normalBasisLattice K L =
+    qA K L =
       Submodule.span 𝒪[K]
         (Set.range (fun σ : Gal(L / K) =>
           σ (IsGalois.normalBasis K L (1 : Gal(L / K))))) :=
   rfl
  
 theorem normalBasis_mem_integerLattice (σ : Gal(L / K)) :
-    IsGalois.normalBasis K L σ ∈ normalBasisLattice K L := by
+    IsGalois.normalBasis K L σ ∈ qA K L := by
   rw [IsGalois.normalBasis_apply]
   exact Submodule.subset_span (Set.mem_range_self σ)
 
 theorem normalBasisLattice_field_span_eq_top :
-    Submodule.span K ((normalBasisLattice K L : Submodule 𝒪[K] L) : Set L) =
+    Submodule.span K ((qA K L : Submodule 𝒪[K] L) : Set L) =
       ⊤ := by
   refine le_antisymm le_top ?_
   rw [← normalBasisConjugates_span_eq_top (K := K) (L := L)]
@@ -6560,12 +6560,12 @@ theorem normalBasisLattice_field_span_eq_top :
   intro x hx
   exact Submodule.subset_span hx
 
-theorem galoisGroup_apply_mem_normalBasisLattice
+theorem zZ
     (τ : Gal(L / K)) {x : L}
-    (hx : x ∈ normalBasisLattice K L) :
-    τ x ∈ normalBasisLattice K L := by
+    (hx : x ∈ qA K L) :
+    τ x ∈ qA K L := by
   refine Submodule.span_induction
-    (p := fun x _ => τ x ∈ normalBasisLattice K L)
+    (p := fun x _ => τ x ∈ qA K L)
     ?hgen ?hzero ?hadd ?hsmul hx
   · intro x hx
     rcases hx with ⟨σ, rfl⟩
@@ -6579,17 +6579,17 @@ theorem galoisGroup_apply_mem_normalBasisLattice
   · simp
   · intro x y _ _ hx hy
     simpa using
-      (normalBasisLattice K L).add_mem hx hy
+      (qA K L).add_mem hx hy
   · intro a x _ hx
     have ha : τ (algebraMap 𝒪[K] L a) = algebraMap 𝒪[K] L a := by
       change τ (algebraMap K L (a : K)) = algebraMap K L (a : K)
       exact τ.commutes (a : K)
     simpa [Algebra.smul_def, ha, map_mul] using
-      (normalBasisLattice K L).smul_mem a hx
+      (qA K L).smul_mem a hx
  
 theorem normalBasisLattice_fg :
-    (normalBasisLattice K L).FG := by
-  dsimp [normalBasisLattice]
+    (qA K L).FG := by
+  dsimp [qA]
   exact Submodule.fg_span (Set.finite_range _)
 
 def baseIntegerScalarMulLinearMap (a : 𝒪[K]) : L →ₗ[𝒪[K]] L where
@@ -6606,66 +6606,66 @@ def baseIntegerScalarMulSubmodule (a : 𝒪[K]) (N : Submodule 𝒪[K] L) :
   N.map (baseIntegerScalarMulLinearMap K L a)
 variable [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-def uniformizerPowerModule (n : Nat) (N : Submodule 𝒪[K] L) :
+def qB (n : Nat) (N : Submodule 𝒪[K] L) :
     Submodule 𝒪[K] L :=
-  baseIntegerScalarMulSubmodule K L (integerUniformizer K ^ n) N
+  baseIntegerScalarMulSubmodule K L (qD K ^ n) N
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 @[simp]
-theorem mem_uniformizerPowerModule_iff
+theorem qN
     (n : Nat) (N : Submodule 𝒪[K] L) (x : L) :
-    x ∈ uniformizerPowerModule K L n N ↔
+    x ∈ qB K L n N ↔
       ∃ y : L, y ∈ N ∧
-        algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y = x :=
+        algebraMap 𝒪[K] L (qD K ^ n) * y = x :=
   Iff.rfl
 omit [FiniteDimensional K L] [IsGalois K L] in
 
 theorem chosenBaseUniformizerPow_mul_mem_mono
     {M : Submodule 𝒪[K] L} {m n : Nat} {x : L} (hmn : m ≤ n)
-    (hx : algebraMap 𝒪[K] L (integerUniformizer K ^ m) * x ∈ M) :
-    algebraMap 𝒪[K] L (integerUniformizer K ^ n) * x ∈ M := by
+    (hx : algebraMap 𝒪[K] L (qD K ^ m) * x ∈ M) :
+    algebraMap 𝒪[K] L (qD K ^ n) * x ∈ M := by
   rcases Nat.exists_eq_add_of_le hmn with ⟨d, hd⟩
   rw [hd]
   have hscaled :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ d) *
-          (algebraMap 𝒪[K] L (integerUniformizer K ^ m) * x) ∈ M := by
+      algebraMap 𝒪[K] L (qD K ^ d) *
+          (algebraMap 𝒪[K] L (qD K ^ m) * x) ∈ M := by
     simpa [Algebra.smul_def, mul_assoc] using
-      M.smul_mem (integerUniformizer K ^ d) hx
+      M.smul_mem (qD K ^ d) hx
   simpa [pow_add, map_mul, mul_assoc, mul_comm, mul_left_comm] using hscaled
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 theorem uniformizerPowerModule_antitone
     (N : Submodule 𝒪[K] L) {m n : Nat} (hmn : m ≤ n) :
-    uniformizerPowerModule K L n N ≤
-      uniformizerPowerModule K L m N := by
+    qB K L n N ≤
+      qB K L m N := by
   intro x hx
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n N x).1 hx with
+  rcases (qN (K := K) (L := L) n N x).1 hx with
     ⟨y, hyN, rfl⟩
   rcases Nat.exists_eq_add_of_le hmn with ⟨d, hd⟩
-  refine (mem_uniformizerPowerModule_iff (K := K) (L := L) m N _).2 ?_
-  refine ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ d) * y, ?_, ?_⟩
+  refine (qN (K := K) (L := L) m N _).2 ?_
+  refine ⟨algebraMap 𝒪[K] L (qD K ^ d) * y, ?_, ?_⟩
   · simpa [Algebra.smul_def, mul_assoc] using
-      N.smul_mem (integerUniformizer K ^ d) hyN
+      N.smul_mem (qD K ^ d) hyN
   · simp [hd, pow_add, map_mul, mul_comm, mul_left_comm]
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 theorem uniformizerPowerModule_succ_le
     (n : Nat) (N : Submodule 𝒪[K] L) :
-    uniformizerPowerModule K L (n + 1) N ≤
-      uniformizerPowerModule K L n N :=
+    qB K L (n + 1) N ≤
+      qB K L n N :=
   uniformizerPowerModule_antitone (K := K) (L := L) N (Nat.le_succ n)
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
+theorem zS
     {M : Submodule 𝒪[K] L}
     (hMspan : Submodule.span K ((M : Set L)) = ⊤) (x : L) :
-    ∃ n : Nat, algebraMap 𝒪[K] L (integerUniformizer K ^ n) * x ∈ M := by
+    ∃ n : Nat, algebraMap 𝒪[K] L (qD K ^ n) * x ∈ M := by
   have hx : x ∈ Submodule.span K ((M : Set L)) := by
     rw [hMspan]
     exact Submodule.mem_top
   refine Submodule.span_induction
     (p := fun y _ =>
-      ∃ n : Nat, algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ M)
+      ∃ n : Nat, algebraMap 𝒪[K] L (qD K ^ n) * y ∈ M)
     ?hgen ?hzero ?hadd ?hsmul hx
   · intro y hyM
     refine ⟨0, ?_⟩
@@ -6685,18 +6685,18 @@ theorem exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
     rcases hy with ⟨m, hm⟩
     obtain ⟨d, hd⟩ := exists_integerUniformizer_pow_mul_mem_integerRing K c
     let cInt : 𝒪[K] :=
-      ⟨(((integerUniformizer K : 𝒪[K]) : K) ^ d) * c, hd⟩
+      ⟨(((qD K : 𝒪[K]) : K) ^ d) * c, hd⟩
     refine ⟨d + m, ?_⟩
     have hscaled :
         algebraMap 𝒪[K] L cInt *
-            (algebraMap 𝒪[K] L (integerUniformizer K ^ m) * y) ∈ M := by
+            (algebraMap 𝒪[K] L (qD K ^ m) * y) ∈ M := by
       simpa [Algebra.smul_def, mul_assoc] using M.smul_mem cInt hm
     have hcInt :
         algebraMap 𝒪[K] L cInt =
-          algebraMap 𝒪[K] L (integerUniformizer K ^ d) *
+          algebraMap 𝒪[K] L (qD K ^ d) *
             algebraMap K L c := by
       change algebraMap K L
-          ((((integerUniformizer K : 𝒪[K]) : K) ^ d) * c) = _
+          ((((qD K : 𝒪[K]) : K) ^ d) * c) = _
       simp only [map_mul, map_pow]
       rfl
     rw [hcInt] at hscaled
@@ -6708,36 +6708,36 @@ omit [FiniteDimensional K L] [IsGalois K L] in
 theorem exists_uniformizerPowerModule_le_of_fg_of_field_span_eq_top
     {M N : Submodule 𝒪[K] L} (hN : N.FG)
     (hMspan : Submodule.span K ((M : Set L)) = ⊤) :
-    ∃ n : Nat, uniformizerPowerModule K L n N ≤ M := by
+    ∃ n : Nat, qB K L n N ≤ M := by
   rcases Submodule.fg_def.mp hN with ⟨S, hSfinite, hSspan⟩
   let t : Finset L := hSfinite.toFinset
   let nOf : L → Nat := fun y =>
     Classical.choose
-      (exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
+      (zS
         (K := K) (L := L) hMspan y)
   let n : Nat := t.sup nOf
   have hnOf_spec (y : L) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ nOf y) * y ∈ M :=
+      algebraMap 𝒪[K] L (qD K ^ nOf y) * y ∈ M :=
     Classical.choose_spec
-      (exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
+      (zS
         (K := K) (L := L) hMspan y)
   have hpow_mono {m : Nat} {y : L} (hmn : m ≤ n)
-      (hy : algebraMap 𝒪[K] L (integerUniformizer K ^ m) * y ∈ M) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ M := by
+      (hy : algebraMap 𝒪[K] L (qD K ^ m) * y ∈ M) :
+      algebraMap 𝒪[K] L (qD K ^ n) * y ∈ M := by
     rcases Nat.exists_eq_add_of_le hmn with ⟨d, hd⟩
     rw [hd]
     have hscaled :
-        algebraMap 𝒪[K] L (integerUniformizer K ^ d) *
-            (algebraMap 𝒪[K] L (integerUniformizer K ^ m) * y) ∈ M := by
+        algebraMap 𝒪[K] L (qD K ^ d) *
+            (algebraMap 𝒪[K] L (qD K ^ m) * y) ∈ M := by
       simpa [Algebra.smul_def, mul_assoc] using
-        M.smul_mem (integerUniformizer K ^ d) hy
+        M.smul_mem (qD K ^ d) hy
     simpa [pow_add, map_mul, mul_assoc, mul_comm, mul_left_comm] using hscaled
   have hN_mem (y : L) (hyN : y ∈ N) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ M := by
+      algebraMap 𝒪[K] L (qD K ^ n) * y ∈ M := by
     rw [← hSspan] at hyN
     refine Submodule.span_induction
       (p := fun y _ =>
-        algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ M)
+        algebraMap 𝒪[K] L (qD K ^ n) * y ∈ M)
       ?hgen ?hzero ?hadd ?hsmul hyN
     · intro y hyS
       have hyt : y ∈ t := by
@@ -6749,60 +6749,60 @@ theorem exists_uniformizerPowerModule_le_of_fg_of_field_span_eq_top
     · intro a y _ hy
       have hscaled :
           algebraMap 𝒪[K] L a *
-              (algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y) ∈ M := by
+              (algebraMap 𝒪[K] L (qD K ^ n) * y) ∈ M := by
         simpa [Algebra.smul_def, mul_assoc] using M.smul_mem a hy
       simpa [Algebra.smul_def, mul_assoc, mul_comm, mul_left_comm] using hscaled
   refine ⟨n, ?_⟩
   intro z hz
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n N z).1 hz with
+  rcases (qN (K := K) (L := L) n N z).1 hz with
     ⟨y, hyN, rfl⟩
   exact hN_mem y hyN
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
+theorem zp
     {M N P : Submodule 𝒪[K] L} (hN : N.FG) (hP : P.FG)
     (hMspan : Submodule.span K ((M : Set L)) = ⊤) :
     ∃ n : Nat, ∀ x : L, x ∈ N → ∀ y : L, y ∈ P →
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y) ∈ M := by
+      algebraMap 𝒪[K] L (qD K ^ n) * (x * y) ∈ M := by
   rcases Submodule.fg_def.mp hN with ⟨S, hSfinite, hSspan⟩
   rcases Submodule.fg_def.mp hP with ⟨T, hTfinite, hTspan⟩
   let s : Finset L := hSfinite.toFinset
   let t : Finset L := hTfinite.toFinset
   let pairExp : L × L → Nat := fun p =>
     Classical.choose
-      (exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
+      (zS
         (K := K) (L := L) hMspan (p.1 * p.2))
   let n : Nat := (s.product t).sup pairExp
   have hpair_spec (x y : L) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ (pairExp (x, y))) * (x * y) ∈ M :=
+      algebraMap 𝒪[K] L (qD K ^ (pairExp (x, y))) * (x * y) ∈ M :=
     Classical.choose_spec
-      (exists_chosenBaseUniformizerPow_mul_mem_of_field_span_eq_top
+      (zS
         (K := K) (L := L) hMspan (x * y))
   have hpow_mono {m : Nat} {z : L} (hmn : m ≤ n)
-      (hz : algebraMap 𝒪[K] L (integerUniformizer K ^ m) * z ∈ M) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * z ∈ M := by
+      (hz : algebraMap 𝒪[K] L (qD K ^ m) * z ∈ M) :
+      algebraMap 𝒪[K] L (qD K ^ n) * z ∈ M := by
     rcases Nat.exists_eq_add_of_le hmn with ⟨d, hd⟩
     rw [hd]
     have hscaled :
-        algebraMap 𝒪[K] L (integerUniformizer K ^ d) *
-            (algebraMap 𝒪[K] L (integerUniformizer K ^ m) * z) ∈ M := by
+        algebraMap 𝒪[K] L (qD K ^ d) *
+            (algebraMap 𝒪[K] L (qD K ^ m) * z) ∈ M := by
       simpa [Algebra.smul_def, mul_assoc] using
-        M.smul_mem (integerUniformizer K ^ d) hz
+        M.smul_mem (qD K ^ d) hz
     simpa [pow_add, map_mul, mul_assoc, mul_comm, mul_left_comm] using hscaled
   have hgen (x y : L) (hxS : x ∈ S) (hyT : y ∈ T) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y) ∈ M := by
+      algebraMap 𝒪[K] L (qD K ^ n) * (x * y) ∈ M := by
     have hxs : x ∈ s := (Set.Finite.mem_toFinset hSfinite).2 hxS
     have hyt : y ∈ t := (Set.Finite.mem_toFinset hTfinite).2 hyT
     exact hpow_mono (Finset.le_sup (Finset.mem_product.2 ⟨hxs, hyt⟩))
       (hpair_spec x y)
   have hleft (x : L) (hxS : x ∈ S) :
       ∀ y : L, y ∈ P →
-        algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y) ∈ M := by
+        algebraMap 𝒪[K] L (qD K ^ n) * (x * y) ∈ M := by
     intro y hyP
     rw [← hTspan] at hyP
     refine Submodule.span_induction
       (p := fun y _ =>
-        algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y) ∈ M)
+        algebraMap 𝒪[K] L (qD K ^ n) * (x * y) ∈ M)
       ?hgen ?hzero ?hadd ?hsmul hyP
     · intro y hyT
       exact hgen x y hxS hyT
@@ -6812,7 +6812,7 @@ theorem exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
     · intro a y _ hy
       have hscaled :
           algebraMap 𝒪[K] L a *
-              (algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y)) ∈ M := by
+              (algebraMap 𝒪[K] L (qD K ^ n) * (x * y)) ∈ M := by
         simpa [Algebra.smul_def, mul_assoc] using M.smul_mem a hy
       simpa [Algebra.smul_def, mul_assoc, mul_comm, mul_left_comm] using hscaled
   refine ⟨n, ?_⟩
@@ -6820,7 +6820,7 @@ theorem exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
   rw [← hSspan] at hxN
   refine Submodule.span_induction
     (p := fun x _ =>
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y) ∈ M)
+      algebraMap 𝒪[K] L (qD K ^ n) * (x * y) ∈ M)
     ?gen ?zero ?add ?smul hxN
   · intro x hxS
     exact hleft x hxS y hyP
@@ -6830,7 +6830,7 @@ theorem exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
   · intro a x _ hx
     have hscaled :
         algebraMap 𝒪[K] L a *
-            (algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x * y)) ∈ M := by
+            (algebraMap 𝒪[K] L (qD K ^ n) * (x * y)) ∈ M := by
       simpa [Algebra.smul_def, mul_assoc] using M.smul_mem a hx
     simpa [Algebra.smul_def, mul_assoc, mul_comm, mul_left_comm] using hscaled
 omit [FiniteDimensional K L] [IsGalois K L] in
@@ -6839,24 +6839,24 @@ theorem exists_uniformizerPowerModule_mul_mul_mem_self_of_fg_of_field_span_eq_to
     {M : Submodule 𝒪[K] L} (hMfg : M.FG)
     (hMspan : Submodule.span K ((M : Set L)) = ⊤) :
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ x : L,
-      x ∈ uniformizerPowerModule K L n M →
-      ∀ y : L, y ∈ uniformizerPowerModule K L n M →
-        x * y ∈ uniformizerPowerModule K L n M := by
-  rcases exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
+      x ∈ qB K L n M →
+      ∀ y : L, y ∈ qB K L n M →
+        x * y ∈ qB K L n M := by
+  rcases zp
       (K := K) (L := L) (M := M) (N := M) (P := M) hMfg hMfg hMspan with
     ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro n hcn x hx y hy
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n M x).1 hx with
+  rcases (qN (K := K) (L := L) n M x).1 hx with
     ⟨x0, hx0M, rfl⟩
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n M y).1 hy with
+  rcases (qN (K := K) (L := L) n M y).1 hy with
     ⟨y0, hy0M, rfl⟩
   have hprod :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x0 * y0) ∈ M :=
+      algebraMap 𝒪[K] L (qD K ^ n) * (x0 * y0) ∈ M :=
     chosenBaseUniformizerPow_mul_mem_mono (K := K) (L := L) hcn
       (hc x0 hx0M y0 hy0M)
-  refine (mem_uniformizerPowerModule_iff (K := K) (L := L) n M _).2 ?_
-  refine ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x0 * y0),
+  refine (qN (K := K) (L := L) n M _).2 ?_
+  refine ⟨algebraMap 𝒪[K] L (qD K ^ n) * (x0 * y0),
     hprod, ?_⟩
   simp [mul_assoc, mul_comm, mul_left_comm]
 omit [FiniteDimensional K L] [IsGalois K L] in
@@ -6865,53 +6865,53 @@ theorem exists_uniformizerPowerModule_mul_mul_mem_succ_of_fg_of_field_span_eq_to
     {M : Submodule 𝒪[K] L} (hMfg : M.FG)
     (hMspan : Submodule.span K ((M : Set L)) = ⊤) :
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ x : L,
-      x ∈ uniformizerPowerModule K L n M →
-      ∀ y : L, y ∈ uniformizerPowerModule K L n M →
-        x * y ∈ uniformizerPowerModule K L (n + 1) M := by
-  rcases exists_chosenBaseUniformizerPow_mul_mul_mem_of_fg_of_field_span_eq_top
+      x ∈ qB K L n M →
+      ∀ y : L, y ∈ qB K L n M →
+        x * y ∈ qB K L (n + 1) M := by
+  rcases zp
       (K := K) (L := L) (M := M) (N := M) (P := M) hMfg hMfg hMspan with
     ⟨c, hc⟩
   refine ⟨c + 1, ?_⟩
   intro n hcn x hx y hy
   rcases Nat.exists_eq_add_of_le hcn with ⟨d, hd⟩
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n M x).1 hx with
+  rcases (qN (K := K) (L := L) n M x).1 hx with
     ⟨x0, hx0M, rfl⟩
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n M y).1 hy with
+  rcases (qN (K := K) (L := L) n M y).1 hy with
     ⟨y0, hy0M, rfl⟩
   have hprod :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ (c + d)) * (x0 * y0) ∈ M :=
+      algebraMap 𝒪[K] L (qD K ^ (c + d)) * (x0 * y0) ∈ M :=
     chosenBaseUniformizerPow_mul_mem_mono (K := K) (L := L)
       (Nat.le_add_right c d) (hc x0 hx0M y0 hy0M)
-  refine (mem_uniformizerPowerModule_iff (K := K) (L := L) (n + 1) M _).2 ?_
-  refine ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ (c + d)) * (x0 * y0),
+  refine (qN (K := K) (L := L) (n + 1) M _).2 ?_
+  refine ⟨algebraMap 𝒪[K] L (qD K ^ (c + d)) * (x0 * y0),
     hprod, ?_⟩
   rw [hd]
   simp only [map_mul, pow_add, pow_one]
   ring
 
-theorem exists_chosenBaseUniformizerPow_normalBasisLattice_mul_mul_mem_self :
+theorem zu :
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+        y ∈ qB K L n (qA K L) →
           x * y ∈
-            uniformizerPowerModule K L n (normalBasisLattice K L) :=
+            qB K L n (qA K L) :=
   exists_uniformizerPowerModule_mul_mul_mem_self_of_fg_of_field_span_eq_top
     (K := K) (L := L)
-    (M := normalBasisLattice K L)
+    (M := qA K L)
     (normalBasisLattice_fg (K := K) (L := L))
     (normalBasisLattice_field_span_eq_top (K := K) (L := L))
  
 theorem exists_chosenBaseUniformizerPow_normalBasisLattice_mul_mul_mem_succ :
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+        y ∈ qB K L n (qA K L) →
           x * y ∈
-            uniformizerPowerModule K L (n + 1) (normalBasisLattice K L) :=
+            qB K L (n + 1) (qA K L) :=
   exists_uniformizerPowerModule_mul_mul_mem_succ_of_fg_of_field_span_eq_top
     (K := K) (L := L)
-    (M := normalBasisLattice K L)
+    (M := qA K L)
     (normalBasisLattice_fg (K := K) (L := L))
     (normalBasisLattice_field_span_eq_top (K := K) (L := L))
 omit [FiniteDimensional K L] [IsGalois K L]
@@ -6931,29 +6931,29 @@ theorem submodule_pow_succ_mem_of_mul_closed
       simpa [pow_add, mul_assoc, mul_comm, mul_left_comm] using hmul_mem
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-def inverseCorrectionPartialSum (x : L) (d : Nat) : L :=
+def zB (x : L) (d : Nat) : L :=
   (Finset.range d).sum fun i => (-x) ^ (i + 1)
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 theorem inverseCorrectionPartialSum_succ (x : L) (d : Nat) :
-    inverseCorrectionPartialSum (L := L) x (d + 1) =
-      inverseCorrectionPartialSum (L := L) x d + (-x) ^ (d + 1) := by
-  simp [inverseCorrectionPartialSum, Finset.sum_range_succ]
+    zB (L := L) x (d + 1) =
+      zB (L := L) x d + (-x) ^ (d + 1) := by
+  simp [zB, Finset.sum_range_succ]
 omit [FiniteDimensional K L] [IsGalois K L] in
 
 theorem one_add_inverseCorrectionPartialSum_eq_geom_sum (x : L) (d : Nat) :
-    1 + inverseCorrectionPartialSum (L := L) x d =
+    1 + zB (L := L) x d =
       (Finset.range (d + 1)).sum fun i => (-x) ^ i := by
   induction d with
   | zero =>
-      simp [inverseCorrectionPartialSum]
+      simp [zB]
   | succ d ih =>
       rw [inverseCorrectionPartialSum_succ, Finset.sum_range_succ, ← ih]
       simp [add_assoc]
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 theorem one_add_mul_one_add_inverseCorrectionPartialSum (x : L) (d : Nat) :
-    (1 + x) * (1 + inverseCorrectionPartialSum (L := L) x d) =
+    (1 + x) * (1 + zB (L := L) x d) =
       1 - (-x) ^ (d + 1) := by
   rw [one_add_inverseCorrectionPartialSum_eq_geom_sum]
   simpa [sub_neg_eq_add] using
@@ -6965,8 +6965,8 @@ theorem inverseCorrectionPartialSum_mem_of_mul_closed
     {E : Submodule 𝒪[K] L}
     (hmul : ∀ x : L, x ∈ E → ∀ y : L, y ∈ E → x * y ∈ E)
     {x : L} (hx : x ∈ E) (d : Nat) :
-    inverseCorrectionPartialSum (L := L) x d ∈ E := by
-  unfold inverseCorrectionPartialSum
+    zB (L := L) x d ∈ E := by
+  unfold zB
   refine Submodule.sum_mem E ?_
   intro i _
   exact submodule_pow_succ_mem_of_mul_closed (K := K) (L := L)
@@ -7009,47 +7009,47 @@ variable [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem integerRingMap_uniformizer_mem_maximalIdeal_of_valuationExtension :
-    integerRingMapOfValuationExtension K L (integerUniformizer K) ∈
+theorem zc :
+    qy K L (qD K) ∈
       (𝓂[L] : Ideal 𝒪[L]) := by
   have hπK :
-      integerUniformizer K ∈ (𝓂[K] : Ideal 𝒪[K]) := by
+      qD K ∈ (𝓂[K] : Ideal 𝒪[K]) := by
     rw [integerUniformizer_maximalIdeal_eq K]
-    exact Ideal.subset_span (Set.mem_singleton (integerUniformizer K))
+    exact Ideal.subset_span (Set.mem_singleton (qD K))
   exact (Valuation.HasExtension.algebraMap_mem_maximalIdeal_iff
     (ValuativeRel.valuation K) (ValuativeRel.valuation L)).2 hπK
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem exists_chosenBaseUniformizerPow_mul_mem_integerRing_of_valuationExtension
+theorem zl
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] (x : L) :
     ∃ n : Nat,
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * x ∈ 𝒪[L] := by
+      algebraMap 𝒪[K] L (qD K ^ n) * x ∈ 𝒪[L] := by
   obtain ⟨a, b, hb, hfrac⟩ := IsFractionRing.div_surjective (A := 𝒪[L]) x
   have hb_ne : b ≠ 0 := nonZeroDivisors.ne_zero hb
   obtain ⟨m, ub, hb_factor⟩ :=
     IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb_ne
-      (integerUniformizer_irreducible L)
+      (zF L)
   refine ⟨m, ?_⟩
   let πK_L : 𝒪[L] :=
-    integerRingMapOfValuationExtension K L (integerUniformizer K)
+    qy K L (qD K)
   have hπK_L_mem : πK_L ∈ (𝓂[L] : Ideal 𝒪[L]) := by
     dsimp [πK_L]
-    exact integerRingMap_uniformizer_mem_maximalIdeal_of_valuationExtension
+    exact zc
       (K := K) (L := L)
   have hπK_L_pow_mem : πK_L ^ m ∈ (𝓂[L] ^ m : Ideal 𝒪[L]) :=
     Ideal.pow_mem_pow hπK_L_mem m
   have hπK_L_span :
       πK_L ^ m ∈
-        Ideal.span ({integerUniformizer L ^ m} : Set 𝒪[L]) := by
+        Ideal.span ({qD L ^ m} : Set 𝒪[L]) := by
     simpa [maximalIdeal_pow_eq_span_uniformizer_pow L m] using hπK_L_pow_mem
   rcases Ideal.mem_span_singleton'.mp hπK_L_span with ⟨c, hc⟩
   rw [← hfrac, hb_factor]
-  have hϖL_ne : (((integerUniformizer L : 𝒪[L]) : L)) ≠ 0 := by
+  have hϖL_ne : (((qD L : 𝒪[L]) : L)) ≠ 0 := by
     intro h
-    exact (integerUniformizer_irreducible L).ne_zero
+    exact (zF L).ne_zero
       ((IsFractionRing.injective 𝒪[L] L) h)
   have hϖL_pow_ne :
-      (((integerUniformizer L : 𝒪[L]) : L) ^ m) ≠ 0 :=
+      (((qD L : 𝒪[L]) : L) ^ m) ≠ 0 :=
     pow_ne_zero m hϖL_ne
   have hub_ne : (((ub : 𝒪[L]) : L)) ≠ 0 := by
     intro h
@@ -7058,37 +7058,37 @@ theorem exists_chosenBaseUniformizerPow_mul_mem_integerRing_of_valuationExtensio
       (((↑ub⁻¹ : 𝒪[L]) : L)) = (((ub : 𝒪[L]) : L))⁻¹ := by
     exact map_units_inv (algebraMap 𝒪[L] L) ub
   have hbase :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ m) =
+      algebraMap 𝒪[K] L (qD K ^ m) =
         ((πK_L ^ m : 𝒪[L]) : L) := by
-    dsimp [πK_L, integerRingMapOfValuationExtension]
+    dsimp [πK_L, qy]
     simp only [map_pow]
-    change (algebraMap K L ((integerUniformizer K : 𝒪[K]) : K)) ^ m =
-      (algebraMap K L ((integerUniformizer K : 𝒪[K]) : K)) ^ m
+    change (algebraMap K L ((qD K : 𝒪[K]) : K)) ^ m =
+      (algebraMap K L ((qD K : 𝒪[K]) : K)) ^ m
     rfl
-  change algebraMap 𝒪[K] L (integerUniformizer K ^ m) *
+  change algebraMap 𝒪[K] L (qD K ^ m) *
       ((a : L) /
-        (((ub : 𝒪[L]) * integerUniformizer L ^ m : 𝒪[L]) : L)) ∈ 𝒪[L]
+        (((ub : 𝒪[L]) * qD L ^ m : 𝒪[L]) : L)) ∈ 𝒪[L]
   rw [hbase]
   have hclear :
       ((πK_L ^ m : 𝒪[L]) : L) *
           ((a : L) /
-            (((ub : 𝒪[L]) * integerUniformizer L ^ m : 𝒪[L]) : L)) =
+            (((ub : 𝒪[L]) * qD L ^ m : 𝒪[L]) : L)) =
         ((c * ↑ub⁻¹ * a : 𝒪[L]) : L) := by
     calc
       ((πK_L ^ m : 𝒪[L]) : L) *
           ((a : L) /
-            (((ub : 𝒪[L]) * integerUniformizer L ^ m : 𝒪[L]) : L))
+            (((ub : 𝒪[L]) * qD L ^ m : 𝒪[L]) : L))
           =
-          ((c * integerUniformizer L ^ m : 𝒪[L]) : L) *
+          ((c * qD L ^ m : 𝒪[L]) : L) *
             ((a : L) /
-              (((ub : 𝒪[L]) * integerUniformizer L ^ m : 𝒪[L]) : L)) := by
+              (((ub : 𝒪[L]) * qD L ^ m : 𝒪[L]) : L)) := by
             rw [← hc]
       _ = ((c : L) * (((ub : 𝒪[L]) : L))⁻¹ * (a : L)) := by
             change
-              ((c : L) * (((integerUniformizer L : 𝒪[L]) : L) ^ m)) *
+              ((c : L) * (((qD L : 𝒪[L]) : L) ^ m)) *
                   ((a : L) /
                     (((ub : 𝒪[L]) : L) *
-                      (((integerUniformizer L : 𝒪[L]) : L) ^ m))) =
+                      (((qD L : 𝒪[L]) : L) ^ m))) =
                 (c : L) * (((ub : 𝒪[L]) : L))⁻¹ * (a : L)
             field_simp [hub_ne, hϖL_pow_ne]
       _ = ((c * ↑ub⁻¹ * a : 𝒪[L]) : L) := by
@@ -7106,7 +7106,7 @@ def integerRingToFieldLinearMap : 𝒪[L] →ₗ[𝒪[K]] L where
     intro a x
     rfl
 
-def integerRingFieldSubmodule : Submodule 𝒪[K] L where
+def ql : Submodule 𝒪[K] L where
   carrier := {x | x ∈ 𝒪[L]}
   zero_mem' := by
     change (0 : L) ∈ 𝒪[L]
@@ -7121,27 +7121,27 @@ def integerRingFieldSubmodule : Submodule 𝒪[K] L where
     rw [Algebra.smul_def]
     have ha : algebraMap 𝒪[K] L a ∈ 𝒪[L] := by
       change algebraMap K L (a : K) ∈ 𝒪[L]
-      exact (integerRingMapOfValuationExtension K L a).2
+      exact (qy K L a).2
     exact mul_mem ha hx
 omit [FiniteDimensional K L] [IsGalois K L] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] in
  
 @[simp]
 theorem mem_integerRingFieldSubmodule_iff (x : L) :
-    x ∈ integerRingFieldSubmodule K L ↔ x ∈ 𝒪[L] :=
+    x ∈ ql K L ↔ x ∈ 𝒪[L] :=
   Iff.rfl
 omit [FiniteDimensional K L] [IsGalois K L] in
  
 theorem chosenBaseUniformizerPow_integerRingFieldSubmodule_mem_nhds_zero
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] (m : Nat) :
-    ((uniformizerPowerModule K L m
-      (integerRingFieldSubmodule K L) : Set L)) ∈ nhds (0 : L) := by
-  let a : L := algebraMap 𝒪[K] L (integerUniformizer K ^ m)
-  have hπ_ne : (integerUniformizer K ^ m : 𝒪[K]) ≠ 0 :=
-    pow_ne_zero m (integerUniformizer_irreducible K).ne_zero
+    ((qB K L m
+      (ql K L) : Set L)) ∈ nhds (0 : L) := by
+  let a : L := algebraMap 𝒪[K] L (qD K ^ m)
+  have hπ_ne : (qD K ^ m : 𝒪[K]) ≠ 0 :=
+    pow_ne_zero m (zF K).ne_zero
   have ha_ne : a ≠ 0 := by
     dsimp [a]
-    change algebraMap K L ((integerUniformizer K ^ m : 𝒪[K]) : K) ≠ 0
+    change algebraMap K L ((qD K ^ m : 𝒪[K]) : K) ≠ 0
     apply (map_ne_zero (algebraMap K L)).2
     intro h
     exact hπ_ne ((IsFractionRing.injective 𝒪[K] K) h)
@@ -7152,8 +7152,8 @@ theorem chosenBaseUniformizerPow_integerRingFieldSubmodule_mem_nhds_zero
   refine Filter.mem_of_superset
     ((IsValuativeTopology.hasBasis_nhds_zero L).mem_of_mem (i := γ) trivial) ?_
   intro x hx
-  refine (mem_uniformizerPowerModule_iff
-    (K := K) (L := L) m (integerRingFieldSubmodule K L) x).2 ?_
+  refine (qN
+    (K := K) (L := L) m (ql K L) x).2 ?_
   refine ⟨a⁻¹ * x, ?_, ?_⟩
   · rw [mem_integerRingFieldSubmodule_iff]
     rw [Valuation.mem_integer_iff]
@@ -7169,7 +7169,7 @@ theorem chosenBaseUniformizerPow_integerRingFieldSubmodule_mem_nhds_zero
 omit [FiniteDimensional K L] [IsGalois K L] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] in
  
-def maximalIdealFieldSubmodule : Submodule 𝒪[K] L where
+def qv : Submodule 𝒪[K] L where
   carrier := {x | ∃ a : 𝒪[L], a ∈ (𝓂[L] : Ideal 𝒪[L]) ∧ (a : L) = x}
   zero_mem' := by
     refine ⟨0, by simp, by simp⟩
@@ -7181,9 +7181,9 @@ def maximalIdealFieldSubmodule : Submodule 𝒪[K] L where
   smul_mem' := by
     intro c x hx
     rcases hx with ⟨a, ha, rfl⟩
-    refine ⟨integerRingMapOfValuationExtension K L c * a, ?_, ?_⟩
-    · exact Ideal.mul_mem_left _ (integerRingMapOfValuationExtension K L c) ha
-    · change ((integerRingMapOfValuationExtension K L c : 𝒪[L]) : L) * (a : L) =
+    refine ⟨qy K L c * a, ?_, ?_⟩
+    · exact Ideal.mul_mem_left _ (qy K L c) ha
+    · change ((qy K L c : 𝒪[L]) : L) * (a : L) =
         c • (a : L)
       rw [Algebra.smul_def]
       congr 1
@@ -7192,46 +7192,46 @@ omit [FiniteDimensional K L] [IsGalois K L] [TopologicalSpace K]
  
 @[simp]
 theorem mem_maximalIdealFieldSubmodule_iff (x : L) :
-    x ∈ maximalIdealFieldSubmodule K L ↔
+    x ∈ qv K L ↔
       ∃ a : 𝒪[L], a ∈ (𝓂[L] : Ideal 𝒪[L]) ∧ (a : L) = x :=
   Iff.rfl
 omit [FiniteDimensional K L] [IsGalois K L] in
 
-theorem exists_uniformizerPowerModule_le_integerRingFieldSubmodule_of_fg
+theorem zv
     [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     {N : Submodule 𝒪[K] L} (hN : N.FG) :
     ∃ n : Nat,
-      uniformizerPowerModule K L n N ≤ integerRingFieldSubmodule K L := by
+      qB K L n N ≤ ql K L := by
   rcases Submodule.fg_def.mp hN with ⟨S, hSfinite, hSspan⟩
   let t : Finset L := hSfinite.toFinset
   let nOf : L → Nat := fun y =>
     Classical.choose
-      (exists_chosenBaseUniformizerPow_mul_mem_integerRing_of_valuationExtension
+      (zl
         (K := K) (L := L) y)
   let n : Nat := t.sup nOf
   have hnOf_spec (y : L) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ nOf y) * y ∈ 𝒪[L] :=
+      algebraMap 𝒪[K] L (qD K ^ nOf y) * y ∈ 𝒪[L] :=
     Classical.choose_spec
-      (exists_chosenBaseUniformizerPow_mul_mem_integerRing_of_valuationExtension
+      (zl
         (K := K) (L := L) y)
   have hpow_mono {m : Nat} {y : L} (hmn : m ≤ n)
-      (hy : algebraMap 𝒪[K] L (integerUniformizer K ^ m) * y ∈ 𝒪[L]) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ 𝒪[L] := by
+      (hy : algebraMap 𝒪[K] L (qD K ^ m) * y ∈ 𝒪[L]) :
+      algebraMap 𝒪[K] L (qD K ^ n) * y ∈ 𝒪[L] := by
     rcases Nat.exists_eq_add_of_le hmn with ⟨d, hd⟩
     have hd_mem :
-        algebraMap 𝒪[K] L (integerUniformizer K ^ d) ∈ 𝒪[L] := by
-      change algebraMap K L ((integerUniformizer K ^ d : 𝒪[K]) : K) ∈ 𝒪[L]
-      exact (integerRingMapOfValuationExtension K L
-        (integerUniformizer K ^ d)).2
+        algebraMap 𝒪[K] L (qD K ^ d) ∈ 𝒪[L] := by
+      change algebraMap K L ((qD K ^ d : 𝒪[K]) : K) ∈ 𝒪[L]
+      exact (qy K L
+        (qD K ^ d)).2
     rw [hd]
     rw [pow_add, map_mul]
     simpa [mul_assoc, mul_comm, mul_left_comm] using mul_mem hd_mem hy
   have hN_mem (y : L) (hyN : y ∈ N) :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ 𝒪[L] := by
+      algebraMap 𝒪[K] L (qD K ^ n) * y ∈ 𝒪[L] := by
     rw [← hSspan] at hyN
     refine Submodule.span_induction
       (p := fun y _ =>
-        algebraMap 𝒪[K] L (integerUniformizer K ^ n) * y ∈ 𝒪[L])
+        algebraMap 𝒪[K] L (qD K ^ n) * y ∈ 𝒪[L])
       ?hgen ?hzero ?hadd ?hsmul hyN
     · intro y hyS
       have hyt : y ∈ t := by
@@ -7243,71 +7243,71 @@ theorem exists_uniformizerPowerModule_le_integerRingFieldSubmodule_of_fg
     · intro a y _ hy
       have ha_mem : algebraMap 𝒪[K] L a ∈ 𝒪[L] := by
         change algebraMap K L (a : K) ∈ 𝒪[L]
-        exact (integerRingMapOfValuationExtension K L a).2
+        exact (qy K L a).2
       simpa [Algebra.smul_def, mul_assoc, mul_comm, mul_left_comm] using
         mul_mem ha_mem hy
   refine ⟨n, ?_⟩
   intro z hz
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) n N z).1 hz with
+  rcases (qN (K := K) (L := L) n N z).1 hz with
     ⟨y, hyN, rfl⟩
   exact hN_mem y hyN
  
-theorem exists_chosenBaseUniformizerPow_normalBasisLattice_le_integerRingFieldSubmodule
+theorem zR
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] :
     ∃ n : Nat,
-      uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-        integerRingFieldSubmodule K L :=
-  exists_uniformizerPowerModule_le_integerRingFieldSubmodule_of_fg
+      qB K L n (qA K L) ≤
+        ql K L :=
+  zv
     (K := K) (L := L) (normalBasisLattice_fg (K := K) (L := L))
 omit [FiniteDimensional K L] [IsGalois K L] [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 theorem uniformizerPowerModule_add_le_uniformizerPowerModule_of_le
     {N M : Submodule 𝒪[K] L} {a n : Nat}
-    (h : uniformizerPowerModule K L a N ≤ M) :
-    uniformizerPowerModule K L (a + n) N ≤
-      uniformizerPowerModule K L n M := by
+    (h : qB K L a N ≤ M) :
+    qB K L (a + n) N ≤
+      qB K L n M := by
   intro x hx
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) (a + n) N x).1 hx with
+  rcases (qN (K := K) (L := L) (a + n) N x).1 hx with
     ⟨y, hyN, rfl⟩
-  refine (mem_uniformizerPowerModule_iff (K := K) (L := L) n M _).2 ?_
-  refine ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ a) * y, ?_, ?_⟩
-  · exact h ((mem_uniformizerPowerModule_iff (K := K) (L := L) a N _).2
+  refine (qN (K := K) (L := L) n M _).2 ?_
+  refine ⟨algebraMap 𝒪[K] L (qD K ^ a) * y, ?_, ?_⟩
+  · exact h ((qN (K := K) (L := L) a N _).2
       ⟨y, hyN, rfl⟩)
   · simp [pow_add, map_mul, mul_assoc, mul_comm]
 omit [FiniteDimensional K L] [IsGalois K L] in
 
 theorem uniformizerPowerModule_succ_le_maximalIdealFieldSubmodule_of_le_integerRingFieldSubmodule
     {N : Submodule 𝒪[K] L} {b : Nat}
-    (hb : uniformizerPowerModule K L b N ≤ integerRingFieldSubmodule K L) :
-    uniformizerPowerModule K L (b + 1) N ≤
-      maximalIdealFieldSubmodule K L := by
+    (hb : qB K L b N ≤ ql K L) :
+    qB K L (b + 1) N ≤
+      qv K L := by
   intro x hx
-  rcases (mem_uniformizerPowerModule_iff (K := K) (L := L) (b + 1) N x).1 hx with
+  rcases (qN (K := K) (L := L) (b + 1) N x).1 hx with
     ⟨y, hyN, rfl⟩
   have hby :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ b) * y ∈
-        integerRingFieldSubmodule K L := by
-    exact hb ((mem_uniformizerPowerModule_iff (K := K) (L := L) b N _).2
+      algebraMap 𝒪[K] L (qD K ^ b) * y ∈
+        ql K L := by
+    exact hb ((qN (K := K) (L := L) b N _).2
       ⟨y, hyN, rfl⟩)
   have hby_int :
-      algebraMap 𝒪[K] L (integerUniformizer K ^ b) * y ∈ 𝒪[L] :=
+      algebraMap 𝒪[K] L (qD K ^ b) * y ∈ 𝒪[L] :=
     (mem_integerRingFieldSubmodule_iff (K := K) (L := L)
-      (algebraMap 𝒪[K] L (integerUniformizer K ^ b) * y)).1 hby
+      (algebraMap 𝒪[K] L (qD K ^ b) * y)).1 hby
   let z : 𝒪[L] :=
-    ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ b) * y, hby_int⟩
+    ⟨algebraMap 𝒪[K] L (qD K ^ b) * y, hby_int⟩
   let πL : 𝒪[L] :=
-    integerRingMapOfValuationExtension K L (integerUniformizer K)
+    qy K L (qD K)
   have hπL : πL ∈ (𝓂[L] : Ideal 𝒪[L]) := by
     dsimp [πL]
-    exact integerRingMap_uniformizer_mem_maximalIdeal_of_valuationExtension
+    exact zc
       (K := K) (L := L)
   refine (mem_maximalIdealFieldSubmodule_iff (K := K) (L := L) _).2 ?_
   refine ⟨πL * z, Ideal.mul_mem_right z _ hπL, ?_⟩
   dsimp [πL, z]
-  change algebraMap 𝒪[K] L (integerUniformizer K) *
-      (algebraMap 𝒪[K] L (integerUniformizer K ^ b) * y) =
-    algebraMap 𝒪[K] L (integerUniformizer K ^ (b + 1)) * y
+  change algebraMap 𝒪[K] L (qD K) *
+      (algebraMap 𝒪[K] L (qD K ^ b) * y) =
+    algebraMap 𝒪[K] L (qD K ^ (b + 1)) * y
   simp [pow_add, map_mul, mul_comm, mul_left_comm]
 omit [FiniteDimensional K L] [IsGalois K L] in
 
@@ -7315,8 +7315,8 @@ theorem exists_uniformizerPowerModule_le_maximalIdealFieldSubmodule_of_fg
     [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     {N : Submodule 𝒪[K] L} (hN : N.FG) :
     ∃ n : Nat,
-      uniformizerPowerModule K L n N ≤ maximalIdealFieldSubmodule K L := by
-  rcases exists_uniformizerPowerModule_le_integerRingFieldSubmodule_of_fg
+      qB K L n N ≤ qv K L := by
+  rcases zv
       (K := K) (L := L) hN with
     ⟨b, hb⟩
   exact ⟨b + 1,
@@ -7326,26 +7326,26 @@ theorem exists_uniformizerPowerModule_le_maximalIdealFieldSubmodule_of_fg
 theorem exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdealFieldSubmodule
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] :
     ∃ n : Nat,
-      uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-        maximalIdealFieldSubmodule K L :=
+      qB K L n (qA K L) ≤
+        qv K L :=
   exists_uniformizerPowerModule_le_maximalIdealFieldSubmodule_of_fg
     (K := K) (L := L) (normalBasisLattice_fg (K := K) (L := L))
 
-theorem exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdeal_and_mul_closed
+theorem zP
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-        maximalIdealFieldSubmodule K L ∧
+      qB K L n (qA K L) ≤
+        qv K L ∧
       ∀ x : L,
-        x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+        x ∈ qB K L n (qA K L) →
         ∀ y : L,
-          y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+          y ∈ qB K L n (qA K L) →
             x * y ∈
-              uniformizerPowerModule K L n (normalBasisLattice K L) := by
+              qB K L n (qA K L) := by
   rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdealFieldSubmodule
       (K := K) (L := L) with
     ⟨d, hd⟩
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_mul_mul_mem_self
+  rcases zu
       (K := K) (L := L) with
     ⟨c, hc⟩
   refine ⟨max c d, ?_⟩
@@ -7354,43 +7354,43 @@ theorem exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdeal_and_m
   have hdn : d ≤ n := le_trans (le_max_right c d) hmaxn
   constructor
   · exact (uniformizerPowerModule_antitone
-      (K := K) (L := L) (normalBasisLattice K L) hdn).trans hd
+      (K := K) (L := L) (qA K L) hdn).trans hd
   · exact hc n hcn
 
-def normalBasisUnitSet (n : Nat) : Set 𝒪[L]ˣ :=
+def qC (n : Nat) : Set 𝒪[L]ˣ :=
   {u | ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) ∈
-    uniformizerPowerModule K L n (normalBasisLattice K L)}
+    qB K L n (qA K L)}
 omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 @[simp]
-theorem mem_normalBasisUnitSet_iff (n : Nat) (u : 𝒪[L]ˣ) :
-    u ∈ normalBasisUnitSet K L n ↔
+theorem zj (n : Nat) (u : 𝒪[L]ˣ) :
+    u ∈ qC K L n ↔
       ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) ∈
-        uniformizerPowerModule K L n (normalBasisLattice K L) :=
+        qB K L n (qA K L) :=
   Iff.rfl
 omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 theorem normalBasisUnitSet_one_mem (n : Nat) :
-    (1 : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
-  rw [mem_normalBasisUnitSet_iff]
+    (1 : 𝒪[L]ˣ) ∈ qC K L n := by
+  rw [zj]
   simp
 omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 theorem normalBasisUnitSet_mul_mem {n : Nat}
     (hmul : ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
-          x * y ∈ uniformizerPowerModule K L n (normalBasisLattice K L))
+        y ∈ qB K L n (qA K L) →
+          x * y ∈ qB K L n (qA K L))
     {u v : 𝒪[L]ˣ}
-    (hu : u ∈ normalBasisUnitSet K L n)
-    (hv : v ∈ normalBasisUnitSet K L n) :
-    u * v ∈ normalBasisUnitSet K L n := by
+    (hu : u ∈ qC K L n)
+    (hv : v ∈ qC K L n) :
+    u * v ∈ qC K L n := by
   let E : Submodule 𝒪[K] L :=
-    uniformizerPowerModule K L n (normalBasisLattice K L)
+    qB K L n (qA K L)
   let x : L := ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)
   let y : L := ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)
   have hx : x ∈ E := hu
@@ -7404,19 +7404,19 @@ theorem normalBasisUnitSet_mul_mem {n : Nat}
       congrArg (fun z : 𝒪[L] => (z : L)) (unit_mul_sub_one_eq L u v)
     simpa [x, y, map_add, map_mul, mul_assoc, mul_comm, mul_left_comm,
       add_assoc, add_comm, add_left_comm] using h
-  rw [mem_normalBasisUnitSet_iff]
+  rw [zj]
   rw [hunit]
   exact hsum
  
 theorem normalBasisUnitSet_mem_principalUnits_one {n : Nat}
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
-    u ∈ principalUnits L 1 := by
-  rw [mem_principalUnits_iff]
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
+    u ∈ qE L 1 := by
+  rw [zg]
   have hmax :
       ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) ∈
-        maximalIdealFieldSubmodule K L :=
+        qv K L :=
     hle hu
   rcases (mem_maximalIdealFieldSubmodule_iff (K := K) (L := L)
       ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)).1 hmax with
@@ -7428,12 +7428,12 @@ theorem normalBasisUnitSet_mem_principalUnits_one {n : Nat}
 theorem exists_normalBasisUnitSet_mul_closed_le_principalUnits_one
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      (∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-        ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
-          u * v ∈ normalBasisUnitSet K L n) ∧
-      ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-        u ∈ principalUnits L 1 := by
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdeal_and_mul_closed
+      (∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+        ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
+          u * v ∈ qC K L n) ∧
+      ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+        u ∈ qE L 1 := by
+  rcases zP
       (K := K) (L := L) with
     ⟨c, hc⟩
   refine ⟨c, ?_⟩
@@ -7450,30 +7450,30 @@ omit [Valuation.HasExtension
  
 theorem normalBasisUnitSet_inverseCorrectionPartialSum_mem {n : Nat}
     (hmul : ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
-          x * y ∈ uniformizerPowerModule K L n (normalBasisLattice K L))
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) (d : Nat) :
-    inverseCorrectionPartialSum (L := L)
+        y ∈ qB K L n (qA K L) →
+          x * y ∈ qB K L n (qA K L))
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) (d : Nat) :
+    zB (L := L)
         ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) d ∈
-      uniformizerPowerModule K L n (normalBasisLattice K L) :=
+      qB K L n (qA K L) :=
   inverseCorrectionPartialSum_mem_of_mul_closed (K := K) (L := L) hmul hu d
  
 theorem normalBasisUnitSet_neg_sub_one_pow_succ_tendsto_zero
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
     Tendsto
       (fun d : Nat => (-(((u : 𝒪[L]ˣ) : 𝒪[L]) - 1)) ^ (d + 1))
       atTop (nhds (0 : 𝒪[L])) := by
-  have hu_one : u ∈ principalUnits L 1 :=
+  have hu_one : u ∈ qE L 1 :=
     normalBasisUnitSet_mem_principalUnits_one
       (K := K) (L := L) hle hu
   have hpow :
       (((u : 𝒪[L]ˣ) : 𝒪[L]) - 1) ∈ (𝓂[L] ^ 1 : Ideal 𝒪[L]) :=
-    (mem_principalUnits_iff L u 1).1 hu_one
+    (zg L u 1).1 hu_one
   have hmax :
       (((u : 𝒪[L]ˣ) : 𝒪[L]) - 1) ∈ (𝓂[L] : Ideal 𝒪[L]) := by
     simpa [pow_one] using hpow
@@ -7481,13 +7481,13 @@ theorem normalBasisUnitSet_neg_sub_one_pow_succ_tendsto_zero
  
 theorem normalBasisUnitSet_inverseCorrectionProduct_tendsto_one
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
     Tendsto
       (fun d : Nat =>
         (((u : 𝒪[L]ˣ) : 𝒪[L]) : L) *
-          (1 + inverseCorrectionPartialSum (L := L)
+          (1 + zB (L := L)
             ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) d))
       atTop (nhds (1 : L)) := by
   let x𝒪 : 𝒪[L] := ((u : 𝒪[L]ˣ) : 𝒪[L]) - 1
@@ -7508,7 +7508,7 @@ theorem normalBasisUnitSet_inverseCorrectionProduct_tendsto_one
   refine htarget.congr' (Eventually.of_forall ?_)
   intro d
   have hgeom :
-      (1 + x) * (1 + inverseCorrectionPartialSum (L := L) x d) =
+      (1 + x) * (1 + zB (L := L) x d) =
         1 - (-x) ^ (d + 1) :=
     one_add_mul_one_add_inverseCorrectionPartialSum (L := L) x d
   have hu_eq : 1 + x = (((u : 𝒪[L]ˣ) : 𝒪[L]) : L) := by
@@ -7517,12 +7517,12 @@ theorem normalBasisUnitSet_inverseCorrectionProduct_tendsto_one
  
 theorem normalBasisUnitSet_one_add_inverseCorrection_tendsto_inv
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
     Tendsto
       (fun d : Nat =>
-        1 + inverseCorrectionPartialSum (L := L)
+        1 + zB (L := L)
           ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) d)
       atTop (nhds ((((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) : L))) := by
   have hprod :=
@@ -7533,7 +7533,7 @@ theorem normalBasisUnitSet_one_add_inverseCorrection_tendsto_inv
         (fun d : Nat =>
           (((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) : L) *
             ((((u : 𝒪[L]ˣ) : 𝒪[L]) : L) *
-              (1 + inverseCorrectionPartialSum (L := L)
+              (1 + zB (L := L)
                 ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) d)))
         atTop (nhds ((((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) : L))) := by
     simpa using
@@ -7551,12 +7551,12 @@ theorem normalBasisUnitSet_one_add_inverseCorrection_tendsto_inv
  
 theorem normalBasisUnitSet_inverseCorrection_tendsto_inv_sub_one
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
     Tendsto
       (fun d : Nat =>
-        inverseCorrectionPartialSum (L := L)
+        zB (L := L)
           ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) d)
       atTop (nhds (((((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) : L) - 1))) := by
   have h :=
@@ -7568,21 +7568,21 @@ theorem normalBasisUnitSet_inverseCorrection_tendsto_inv_sub_one
 theorem normalBasisUnitSet_inverse_sub_one_mem_of_closed
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
     (hclosed : IsClosed
-      ((uniformizerPowerModule K L n
-        (normalBasisLattice K L) : Set L)))
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
+      ((qB K L n
+        (qA K L) : Set L)))
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
     (hmul : ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
-          x * y ∈ uniformizerPowerModule K L n
-            (normalBasisLattice K L))
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
+        y ∈ qB K L n (qA K L) →
+          x * y ∈ qB K L n
+            (qA K L))
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
     ((((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) ∈
-      uniformizerPowerModule K L n (normalBasisLattice K L) := by
+      qB K L n (qA K L) := by
   let E : Submodule 𝒪[K] L :=
-    uniformizerPowerModule K L n (normalBasisLattice K L)
+    qB K L n (qA K L)
   have hlim :
       (((((u⁻¹ : 𝒪[L]ˣ) : 𝒪[L]) : L) - 1)) ∈ E := by
     exact submodule_mem_of_tendsto_of_forall_mem_of_closed
@@ -7596,19 +7596,19 @@ theorem normalBasisUnitSet_inverse_sub_one_mem_of_closed
 theorem normalBasisUnitSet_inv_mem_of_closed
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] {n : Nat}
     (hclosed : IsClosed
-      ((uniformizerPowerModule K L n
-        (normalBasisLattice K L) : Set L)))
-    (hle : uniformizerPowerModule K L n (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L)
+      ((qB K L n
+        (qA K L) : Set L)))
+    (hle : qB K L n (qA K L) ≤
+      qv K L)
     (hmul : ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
-          x * y ∈ uniformizerPowerModule K L n
-            (normalBasisLattice K L))
-    {u : 𝒪[L]ˣ} (hu : u ∈ normalBasisUnitSet K L n) :
-    u⁻¹ ∈ normalBasisUnitSet K L n := by
-  rw [mem_normalBasisUnitSet_iff]
+        y ∈ qB K L n (qA K L) →
+          x * y ∈ qB K L n
+            (qA K L))
+    {u : 𝒪[L]ˣ} (hu : u ∈ qC K L n) :
+    u⁻¹ ∈ qC K L n := by
+  rw [zj]
   exact normalBasisUnitSet_inverse_sub_one_mem_of_closed
     (K := K) (L := L) hclosed hle hmul hu
  
@@ -7616,11 +7616,11 @@ theorem exists_normalBasisUnitSet_inv_mem_of_closed
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       IsClosed
-        ((uniformizerPowerModule K L n
-          (normalBasisLattice K L) : Set L)) →
-      ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-        u⁻¹ ∈ normalBasisUnitSet K L n := by
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdeal_and_mul_closed
+        ((qB K L n
+          (qA K L) : Set L)) →
+      ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+        u⁻¹ ∈ qC K L n := by
+  rcases zP
       (K := K) (L := L) with
     ⟨c, hc⟩
   refine ⟨c, ?_⟩
@@ -7633,7 +7633,7 @@ omit [FiniteDimensional K L] [IsGalois K L] [TopologicalSpace K]
  
 theorem integerRingToFieldLinearMap_range_eq :
     LinearMap.range (integerRingToFieldLinearMap K L) =
-      integerRingFieldSubmodule K L := by
+      ql K L := by
   ext x
   constructor
   · rintro ⟨y, rfl⟩
@@ -7645,7 +7645,7 @@ omit [FiniteDimensional K L] [IsGalois K L] [TopologicalSpace K]
 
 theorem integerRingFieldSubmodule_fg_of_moduleFinite
     [Module.Finite 𝒪[K] 𝒪[L]] :
-    (integerRingFieldSubmodule K L).FG := by
+    (ql K L).FG := by
   have hfg :
       Submodule.FG
         ((⊤ : Submodule 𝒪[K] 𝒪[L]).map (integerRingToFieldLinearMap K L)) :=
@@ -7653,7 +7653,7 @@ theorem integerRingFieldSubmodule_fg_of_moduleFinite
       (integerRingToFieldLinearMap K L)
   have hmap :
       (⊤ : Submodule 𝒪[K] 𝒪[L]).map (integerRingToFieldLinearMap K L) =
-        integerRingFieldSubmodule K L := by
+        ql K L := by
     rw [Submodule.map_top]
     exact integerRingToFieldLinearMap_range_eq (K := K) (L := L)
   simpa [hmap] using hfg
@@ -7661,20 +7661,20 @@ theorem integerRingFieldSubmodule_fg_of_moduleFinite
 theorem exists_chosenBaseUniformizerPow_integerRingFieldSubmodule_le_normalBasisLattice
     [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ n : Nat,
-      uniformizerPowerModule K L n (integerRingFieldSubmodule K L) ≤
-        normalBasisLattice K L :=
+      qB K L n (ql K L) ≤
+        qA K L :=
   exists_uniformizerPowerModule_le_of_fg_of_field_span_eq_top
     (K := K) (L := L)
-    (M := normalBasisLattice K L)
-    (N := integerRingFieldSubmodule K L)
+    (M := qA K L)
+    (N := ql K L)
     (integerRingFieldSubmodule_fg_of_moduleFinite (K := K) (L := L))
     (normalBasisLattice_field_span_eq_top (K := K) (L := L))
  
-theorem exists_chosenBaseUniformizerPow_normalBasisLattice_mem_nhds_zero
+theorem zw
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      ((uniformizerPowerModule K L n
-        (normalBasisLattice K L) : Set L)) ∈ nhds (0 : L) := by
+      ((qB K L n
+        (qA K L) : Set L)) ∈ nhds (0 : L) := by
   rcases exists_chosenBaseUniformizerPow_integerRingFieldSubmodule_le_normalBasisLattice
       (K := K) (L := L) with
     ⟨a, ha⟩
@@ -7685,29 +7685,29 @@ theorem exists_chosenBaseUniformizerPow_normalBasisLattice_mem_nhds_zero
     (chosenBaseUniformizerPow_integerRingFieldSubmodule_mem_nhds_zero
       (K := K) (L := L) (a + (a + d)))
     (uniformizerPowerModule_add_le_uniformizerPowerModule_of_le
-      (K := K) (L := L) (N := integerRingFieldSubmodule K L)
-      (M := normalBasisLattice K L) (a := a) (n := a + d) ha)
+      (K := K) (L := L) (N := ql K L)
+      (M := qA K L) (a := a) (n := a + d) ha)
  
 theorem exists_chosenBaseUniformizerPow_normalBasisLattice_isClosed
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       IsClosed
-        ((uniformizerPowerModule K L n
-          (normalBasisLattice K L) : Set L)) := by
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_mem_nhds_zero
+        ((qB K L n
+          (qA K L) : Set L)) := by
+  rcases zw
       (K := K) (L := L) with
     ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro n hcn
   exact submodule_isClosed_of_mem_nhds_zero
-    (K := K) (L := L) (E := uniformizerPowerModule K L n
-      (normalBasisLattice K L)) (hc n hcn)
+    (K := K) (L := L) (E := qB K L n
+      (qA K L)) (hc n hcn)
  
 theorem exists_normalBasisUnitSet_inv_mem
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-        u⁻¹ ∈ normalBasisUnitSet K L n := by
+      ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+        u⁻¹ ∈ qC K L n := by
   rcases exists_normalBasisUnitSet_inv_mem_of_closed
       (K := K) (L := L) with
     ⟨c₁, hc₁⟩
@@ -7724,8 +7724,8 @@ theorem exists_normalBasisUnitSubgroup
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∃ V : Subgroup 𝒪[L]ˣ,
-        (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n ∧
-        V ≤ principalUnits L 1 := by
+        (V : Set 𝒪[L]ˣ) = qC K L n ∧
+        V ≤ qE L 1 := by
   rcases exists_normalBasisUnitSet_mul_closed_le_principalUnits_one
       (K := K) (L := L) with
     ⟨c₁, hc₁⟩
@@ -7738,7 +7738,7 @@ theorem exists_normalBasisUnitSubgroup
   have hc₂n : c₂ ≤ n := le_trans (le_max_right c₁ c₂) hmaxn
   rcases hc₁ n hc₁n with ⟨hmul, hle_one⟩
   let V : Subgroup 𝒪[L]ˣ := {
-    carrier := normalBasisUnitSet K L n
+    carrier := qC K L n
     one_mem' := normalBasisUnitSet_one_mem (K := K) (L := L) n
     mul_mem' := by
       intro u v hu hv
@@ -7765,108 +7765,108 @@ omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 theorem normalBasisUnitSet_succ_subset (n : Nat) :
-    normalBasisUnitSet K L (n + 1) ⊆
-      normalBasisUnitSet K L n := by
+    qC K L (n + 1) ⊆
+      qC K L n := by
   intro u hu
-  rw [mem_normalBasisUnitSet_iff] at hu ⊢
+  rw [zj] at hu ⊢
   exact uniformizerPowerModule_succ_le
-    (K := K) (L := L) n (normalBasisLattice K L) hu
+    (K := K) (L := L) n (qA K L) hu
  
-def chosenNormalBasisLatticeSuccSubmodule (n : Nat) :
+def qU (n : Nat) :
     Submodule 𝒪[K]
-      (uniformizerPowerModule K L n (normalBasisLattice K L)) :=
-  (uniformizerPowerModule K L (n + 1)
-    (normalBasisLattice K L)).submoduleOf
-      (uniformizerPowerModule K L n
-        (normalBasisLattice K L))
+      (qB K L n (qA K L)) :=
+  (qB K L (n + 1)
+    (qA K L)).submoduleOf
+      (qB K L n
+        (qA K L))
  
-def chosenNormalBasisLatticeSuccQuot (n : Nat) : Type u :=
-  (uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-    chosenNormalBasisLatticeSuccSubmodule K L n
+def qF (n : Nat) : Type u :=
+  (qB K L n (qA K L)) ⧸
+    qU K L n
  
 instance chosenNormalBasisLatticeSuccQuotAddCommGroup (n : Nat) :
-    AddCommGroup (chosenNormalBasisLatticeSuccQuot K L n) := by
+    AddCommGroup (qF K L n) := by
   change AddCommGroup
-    ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-      chosenNormalBasisLatticeSuccSubmodule K L n)
+    ((qB K L n (qA K L)) ⧸
+      qU K L n)
   infer_instance
 
 instance chosenNormalBasisLatticeSuccQuotModule (n : Nat) :
-    Module 𝒪[K] (chosenNormalBasisLatticeSuccQuot K L n) := by
+    Module 𝒪[K] (qF K L n) := by
   change Module 𝒪[K]
-    ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-      chosenNormalBasisLatticeSuccSubmodule K L n)
+    ((qB K L n (qA K L)) ⧸
+      qU K L n)
   infer_instance
 
-def chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv (n : Nat) :
-    chosenNormalBasisLatticeSuccQuot K L n ≃ₗ[𝒪[K]]
-      ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n) := by
+def zt (n : Nat) :
+    qF K L n ≃ₗ[𝒪[K]]
+      ((qB K L n (qA K L)) ⧸
+        qU K L n) := by
   change
-    ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n) ≃ₗ[𝒪[K]]
-      ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n)
+    ((qB K L n (qA K L)) ⧸
+        qU K L n) ≃ₗ[𝒪[K]]
+      ((qB K L n (qA K L)) ⧸
+        qU K L n)
   exact LinearEquiv.refl 𝒪[K] _
 omit [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 @[simp]
 theorem mem_chosenNormalBasisLatticeSuccSubmodule_iff (n : Nat)
-    (x : uniformizerPowerModule K L n (normalBasisLattice K L)) :
-    x ∈ chosenNormalBasisLatticeSuccSubmodule K L n ↔
-      (x : L) ∈ uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L) :=
+    (x : qB K L n (qA K L)) :
+    x ∈ qU K L n ↔
+      (x : L) ∈ qB K L (n + 1)
+        (qA K L) :=
   Iff.rfl
  
-def chosenNormalBasisLatticeSuccQuotMk (n : Nat) :
-    uniformizerPowerModule K L n (normalBasisLattice K L) →ₗ[𝒪[K]]
-      chosenNormalBasisLatticeSuccQuot K L n := by
+def qW (n : Nat) :
+    qB K L n (qA K L) →ₗ[𝒪[K]]
+      qF K L n := by
   change
-    uniformizerPowerModule K L n (normalBasisLattice K L) →ₗ[𝒪[K]]
-      ((uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n)
-  exact (chosenNormalBasisLatticeSuccSubmodule K L n).mkQ
+    qB K L n (qA K L) →ₗ[𝒪[K]]
+      ((qB K L n (qA K L)) ⧸
+        qU K L n)
+  exact (qU K L n).mkQ
 omit [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 @[simp]
 theorem chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv_mk (n : Nat)
-    (x : uniformizerPowerModule K L n (normalBasisLattice K L)) :
-    chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv K L n
-        (chosenNormalBasisLatticeSuccQuotMk K L n x) =
+    (x : qB K L n (qA K L)) :
+    zt K L n
+        (qW K L n x) =
       Submodule.Quotient.mk x :=
   rfl
 omit [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
 
-protected theorem chosenNormalBasisLatticeSuccQuot.inductionOn
+protected theorem qF.inductionOn
     (n : Nat)
-    {motive : chosenNormalBasisLatticeSuccQuot K L n → Prop}
-    (q : chosenNormalBasisLatticeSuccQuot K L n)
+    {motive : qF K L n → Prop}
+    (q : qF K L n)
     (h : ∀ x :
-      uniformizerPowerModule K L n (normalBasisLattice K L),
-      motive (chosenNormalBasisLatticeSuccQuotMk K L n x)) :
+      qB K L n (qA K L),
+      motive (qW K L n x)) :
     motive q := by
   change motive
     (show
-      (uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n from q)
+      (qB K L n (qA K L)) ⧸
+        qU K L n from q)
   exact
     Submodule.Quotient.induction_on
-      (chosenNormalBasisLatticeSuccSubmodule K L n) q h
+      (qU K L n) q h
 omit [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
 
 theorem chosenNormalBasisLatticeSuccQuotMk_eq_zero_iff (n : Nat)
-    (x : uniformizerPowerModule K L n (normalBasisLattice K L)) :
-    chosenNormalBasisLatticeSuccQuotMk K L n x = 0 ↔
-      (x : L) ∈ uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L) := by
+    (x : qB K L n (qA K L)) :
+    qW K L n x = 0 ↔
+      (x : L) ∈ qB K L (n + 1)
+        (qA K L) := by
   change
     (Submodule.Quotient.mk x :
-      (uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n) = 0 ↔ _
+      (qB K L n (qA K L)) ⧸
+        qU K L n) = 0 ↔ _
   rw [Submodule.Quotient.mk_eq_zero]
   rfl
 omit [ValuativeRel L]
@@ -7875,30 +7875,30 @@ omit [ValuativeRel L]
 @[simp]
 theorem chosenNormalBasisLatticeSuccQuotMk_eq_iff (n : Nat)
     (x y :
-      uniformizerPowerModule K L n (normalBasisLattice K L)) :
-    chosenNormalBasisLatticeSuccQuotMk K L n x =
-        chosenNormalBasisLatticeSuccQuotMk K L n y ↔
-      x - y ∈ chosenNormalBasisLatticeSuccSubmodule K L n := by
+      qB K L n (qA K L)) :
+    qW K L n x =
+        qW K L n y ↔
+      x - y ∈ qU K L n := by
   change
     (Submodule.Quotient.mk x :
-      (uniformizerPowerModule K L n (normalBasisLattice K L)) ⧸
-        chosenNormalBasisLatticeSuccSubmodule K L n) =
+      (qB K L n (qA K L)) ⧸
+        qU K L n) =
       Submodule.Quotient.mk y ↔ _
-  exact Submodule.Quotient.eq (chosenNormalBasisLatticeSuccSubmodule K L n)
+  exact Submodule.Quotient.eq (qU K L n)
  
-def normalBasisUnitLatticeClass (n : Nat)
-    (u : 𝒪[L]ˣ) (hu : u ∈ normalBasisUnitSet K L n) :
-    chosenNormalBasisLatticeSuccQuot K L n :=
-  chosenNormalBasisLatticeSuccQuotMk K L n
+def qZ (n : Nat)
+    (u : 𝒪[L]ˣ) (hu : u ∈ qC K L n) :
+    qF K L n :=
+  qW K L n
     ⟨((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L), hu⟩
 omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
 
 theorem normalBasisUnitLatticeClass_eq_zero_iff {n : Nat}
-    (u : 𝒪[L]ˣ) (hu : u ∈ normalBasisUnitSet K L n) :
-    normalBasisUnitLatticeClass K L n u hu = 0 ↔
-      u ∈ normalBasisUnitSet K L (n + 1) := by
-  rw [normalBasisUnitLatticeClass,
+    (u : 𝒪[L]ˣ) (hu : u ∈ qC K L n) :
+    qZ K L n u hu = 0 ↔
+      u ∈ qC K L (n + 1) := by
+  rw [qZ,
     chosenNormalBasisLatticeSuccQuotMk_eq_zero_iff]
   rfl
 omit [Valuation.HasExtension
@@ -7906,27 +7906,27 @@ omit [Valuation.HasExtension
 
 theorem normalBasisUnitSet_mul_error_mem_succ {n : Nat}
     (hmul_succ : ∀ x : L,
-      x ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+      x ∈ qB K L n (qA K L) →
       ∀ y : L,
-        y ∈ uniformizerPowerModule K L n (normalBasisLattice K L) →
+        y ∈ qB K L n (qA K L) →
           x * y ∈
-            uniformizerPowerModule K L (n + 1) (normalBasisLattice K L))
+            qB K L (n + 1) (qA K L))
     {u v : 𝒪[L]ˣ}
-    (hu : u ∈ normalBasisUnitSet K L n)
-    (hv : v ∈ normalBasisUnitSet K L n) :
+    (hu : u ∈ qC K L n)
+    (hv : v ∈ qC K L n) :
     (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
         (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
           ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-      uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L) := by
+      qB K L (n + 1)
+        (qA K L) := by
   let x : L := ((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)
   let y : L := ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)
-  have hx : x ∈ uniformizerPowerModule K L n
-      (normalBasisLattice K L) := hu
-  have hy : y ∈ uniformizerPowerModule K L n
-      (normalBasisLattice K L) := hv
-  have hxy : x * y ∈ uniformizerPowerModule K L (n + 1)
-      (normalBasisLattice K L) :=
+  have hx : x ∈ qB K L n
+      (qA K L) := hu
+  have hy : y ∈ qB K L n
+      (qA K L) := hv
+  have hxy : x * y ∈ qB K L (n + 1)
+      (qA K L) :=
     hmul_succ x hx y hy
   have hunit :
       ((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) = x * y + x + y := by
@@ -7936,8 +7936,8 @@ theorem normalBasisUnitSet_mul_error_mem_succ {n : Nat}
       add_assoc, add_comm, add_left_comm] using h
   change
     ((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) - (x + y) ∈
-      uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L)
+      qB K L (n + 1)
+        (qA K L)
   rw [hunit]
   convert hxy using 1 ; ring
 omit [Valuation.HasExtension
@@ -7945,13 +7945,13 @@ omit [Valuation.HasExtension
 
 theorem exists_normalBasisUnitSet_mul_error_mem_succ :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-        ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+      ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+        ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
           (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
               (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
                 ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-            uniformizerPowerModule K L (n + 1)
-              (normalBasisLattice K L) := by
+            qB K L (n + 1)
+              (qA K L) := by
   rcases exists_chosenBaseUniformizerPow_normalBasisLattice_mul_mul_mem_succ
       (K := K) (L := L) with
     ⟨c, hc⟩
@@ -7963,40 +7963,40 @@ omit [Valuation.HasExtension
   (ValuativeRel.valuation K) (ValuativeRel.valuation L)] in
  
 theorem normalBasisUnitLatticeClass_mul_eq_add {n : Nat}
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L))
+          qB K L (n + 1)
+            (qA K L))
     (u v : 𝒪[L]ˣ)
-    (hu : u ∈ normalBasisUnitSet K L n)
-    (hv : v ∈ normalBasisUnitSet K L n)
-    (huv : u * v ∈ normalBasisUnitSet K L n) :
-    normalBasisUnitLatticeClass K L n (u * v) huv =
-      normalBasisUnitLatticeClass K L n u hu +
-        normalBasisUnitLatticeClass K L n v hv := by
-  rw [normalBasisUnitLatticeClass, normalBasisUnitLatticeClass,
-    normalBasisUnitLatticeClass]
+    (hu : u ∈ qC K L n)
+    (hv : v ∈ qC K L n)
+    (huv : u * v ∈ qC K L n) :
+    qZ K L n (u * v) huv =
+      qZ K L n u hu +
+        qZ K L n v hv := by
+  rw [qZ, qZ,
+    qZ]
   rw [← map_add, chosenNormalBasisLatticeSuccQuotMk_eq_iff,
     mem_chosenNormalBasisLatticeSuccSubmodule_iff]
   change
     (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
         (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
           ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-      uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L)
+      qB K L (n + 1)
+        (qA K L)
   exact hmul_error u hu v hv
  
 theorem exists_normalBasisUnitSubgroupSuccPair
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∃ Vn Vsucc : Subgroup 𝒪[L]ˣ,
-        (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n ∧
-        (Vsucc : Set 𝒪[L]ˣ) = normalBasisUnitSet K L (n + 1) ∧
+        (Vn : Set 𝒪[L]ˣ) = qC K L n ∧
+        (Vsucc : Set 𝒪[L]ˣ) = qC K L (n + 1) ∧
         Vsucc ≤ Vn ∧
-        Vn ≤ principalUnits L 1 := by
+        Vn ≤ qE L 1 := by
   rcases exists_normalBasisUnitSubgroup (K := K) (L := L) with
     ⟨c, hc⟩
   refine ⟨c, ?_⟩
@@ -8006,59 +8006,59 @@ theorem exists_normalBasisUnitSubgroupSuccPair
   rcases hc (n + 1) hcsucc with ⟨Vsucc, hVsucc, _hVsuccle⟩
   refine ⟨Vn, Vsucc, hVn, hVsucc, ?_, hVnle⟩
   intro u hu
-  have hu_succ : u ∈ normalBasisUnitSet K L (n + 1) := by
+  have hu_succ : u ∈ qC K L (n + 1) := by
     exact hVsucc ▸ hu
-  have hu_n : u ∈ normalBasisUnitSet K L n :=
+  have hu_n : u ∈ qC K L n :=
     normalBasisUnitSet_succ_subset (K := K) (L := L) n hu_succ
   change u ∈ (Vn : Set 𝒪[L]ˣ)
   exact hVn.symm ▸ hu_n
 
-def normalBasisUnitSuccSubgroup {Vn Vsucc : Subgroup 𝒪[L]ˣ}
+def zA {Vn Vsucc : Subgroup 𝒪[L]ˣ}
     (_hV : Vsucc ≤ Vn) : Subgroup Vn :=
   Vsucc.subgroupOf Vn
  
 theorem mem_normalBasisUnitSuccSubgroup_iff
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) (u : Vn) :
-    u ∈ normalBasisUnitSuccSubgroup (L := L) hV ↔
+    u ∈ zA (L := L) hV ↔
       (u : 𝒪[L]ˣ) ∈ Vsucc := by
-  rw [normalBasisUnitSuccSubgroup]
+  rw [zA]
   exact Subgroup.mem_subgroupOf
 
-def normalBasisUnitSuccQuot
+def qg
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) : Type u :=
-  Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV
+  Vn ⧸ zA (L := L) hV
  
 instance normalBasisUnitSuccQuotCommGroup
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) :
-    CommGroup (normalBasisUnitSuccQuot (L := L) hV) := by
+    CommGroup (qg (L := L) hV) := by
   change CommGroup
-    (Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV)
+    (Vn ⧸ zA (L := L) hV)
   infer_instance
  
-def normalBasisUnitSuccQuotMk
+def qJ
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) :
-    Vn →* normalBasisUnitSuccQuot (L := L) hV := by
+    Vn →* qg (L := L) hV := by
   change Vn →*
-    (Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV)
+    (Vn ⧸ zA (L := L) hV)
   exact QuotientGroup.mk'
-    (normalBasisUnitSuccSubgroup (L := L) hV)
+    (zA (L := L) hV)
  
 theorem normalBasisUnitSuccQuotMk_surjective
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) :
     Function.Surjective
-      (normalBasisUnitSuccQuotMk (L := L) hV) :=
+      (qJ (L := L) hV) :=
   QuotientGroup.mk'_surjective
-    (normalBasisUnitSuccSubgroup (L := L) hV)
+    (zA (L := L) hV)
 
-protected theorem normalBasisUnitSuccQuot.inductionOn
+protected theorem qg.inductionOn
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn)
-    {motive : normalBasisUnitSuccQuot (L := L) hV → Prop}
-    (q : normalBasisUnitSuccQuot (L := L) hV)
+    {motive : qg (L := L) hV → Prop}
+    (q : qg (L := L) hV)
     (h : ∀ u : Vn,
-      motive (normalBasisUnitSuccQuotMk (L := L) hV u)) :
+      motive (qJ (L := L) hV u)) :
     motive q := by
   change motive
-    (show Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV from q)
+    (show Vn ⧸ zA (L := L) hV from q)
   refine QuotientGroup.induction_on q ?_
   intro u
   exact h u
@@ -8066,52 +8066,52 @@ protected theorem normalBasisUnitSuccQuot.inductionOn
 def normalBasisUnitSuccQuotLift
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} {H : Type*} [Group H]
     (hV : Vsucc ≤ Vn) (f : Vn →* H)
-    (h : normalBasisUnitSuccSubgroup (L := L) hV ≤ f.ker) :
-    normalBasisUnitSuccQuot (L := L) hV →* H := by
+    (h : zA (L := L) hV ≤ f.ker) :
+    qg (L := L) hV →* H := by
   change
-    (Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV) →* H
+    (Vn ⧸ zA (L := L) hV) →* H
   exact QuotientGroup.lift
-    (normalBasisUnitSuccSubgroup (L := L) hV) f h
+    (zA (L := L) hV) f h
  
 theorem normalBasisUnitSuccQuotMk_eq_one_iff
     {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn) (u : Vn) :
-    normalBasisUnitSuccQuotMk (L := L) hV u = 1 ↔
+    qJ (L := L) hV u = 1 ↔
       (u : 𝒪[L]ˣ) ∈ Vsucc := by
   change
     (QuotientGroup.mk u :
-      Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV) = 1 ↔ _
+      Vn ⧸ zA (L := L) hV) = 1 ↔ _
   rw [QuotientGroup.eq_one_iff]
   exact mem_normalBasisUnitSuccSubgroup_iff (L := L) hV u
 
 def normalBasisUnitToLatticeSuccQuotHom (n : Nat)
     {Vn : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L)) :
-    Vn →* Multiplicative (chosenNormalBasisLatticeSuccQuot K L n) where
+          qB K L (n + 1)
+            (qA K L)) :
+    Vn →* Multiplicative (qF K L n) where
   toFun u :=
     Multiplicative.ofAdd
-      (normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ)
+      (qZ K L n (u : 𝒪[L]ˣ)
         (by
           exact hVn ▸ u.2))
   map_one' := by
-    change normalBasisUnitLatticeClass K L n
+    change qZ K L n
       (1 : 𝒪[L]ˣ) (by exact hVn ▸ (1 : Vn).2) = 0
-    rw [normalBasisUnitLatticeClass,
+    rw [qZ,
       chosenNormalBasisLatticeSuccQuotMk_eq_zero_iff]
     simp
   map_mul' := by
     intro u v
-    have hu : (u : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
+    have hu : (u : 𝒪[L]ˣ) ∈ qC K L n := by
       exact hVn ▸ u.2
-    have hv : (v : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
+    have hv : (v : 𝒪[L]ˣ) ∈ qC K L n := by
       exact hVn ▸ v.2
-    have huv : ((u * v : Vn) : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
+    have huv : ((u * v : Vn) : 𝒪[L]ˣ) ∈ qC K L n := by
       exact hVn ▸ (u * v).2
     have hclass :=
       normalBasisUnitLatticeClass_mul_eq_add
@@ -8122,45 +8122,45 @@ omit [Valuation.HasExtension
  
 theorem normalBasisUnitToLatticeSuccQuotHom_mem_ker_of_mem_succ
     {n : Nat} {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
-    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = normalBasisUnitSet K L (n + 1))
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
+    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = qC K L (n + 1))
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L))
+          qB K L (n + 1)
+            (qA K L))
     (u : Vn) (hu : (u : 𝒪[L]ˣ) ∈ Vsucc) :
     u ∈ (normalBasisUnitToLatticeSuccQuotHom
       K L n hVn hmul_error).ker := by
   rw [MonoidHom.mem_ker]
-  have hu_n : (u : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
+  have hu_n : (u : 𝒪[L]ˣ) ∈ qC K L n := by
     exact hVn ▸ u.2
-  have hu_succ : (u : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L (n + 1) := by
+  have hu_succ : (u : 𝒪[L]ˣ) ∈ qC K L (n + 1) := by
     exact hVsucc ▸ hu
   have hzero :
-      normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ) hu_n = 0 :=
+      qZ K L n (u : 𝒪[L]ˣ) hu_n = 0 :=
     (normalBasisUnitLatticeClass_eq_zero_iff
       (K := K) (L := L) (u : 𝒪[L]ˣ) hu_n).2 hu_succ
   change Multiplicative.ofAdd
-      (normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ) hu_n) = 1
+      (qZ K L n (u : 𝒪[L]ˣ) hu_n) = 1
   simpa using congrArg Multiplicative.ofAdd hzero
 
-def normalBasisUnitSuccQuotToLatticeSuccQuotHom (n : Nat)
+def zD (n : Nat)
     {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
-    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = normalBasisUnitSet K L (n + 1))
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
+    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = qC K L (n + 1))
     (hV : Vsucc ≤ Vn)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L)) :
-    normalBasisUnitSuccQuot (L := L) hV →*
-      Multiplicative (chosenNormalBasisLatticeSuccQuot K L n) :=
+          qB K L (n + 1)
+            (qA K L)) :
+    qg (L := L) hV →*
+      Multiplicative (qF K L n) :=
   normalBasisUnitSuccQuotLift (L := L) hV
     (normalBasisUnitToLatticeSuccQuotHom K L n hVn hmul_error)
     (by
@@ -8174,20 +8174,20 @@ omit [Valuation.HasExtension
  
 theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_mk
     {n : Nat} {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
-    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = normalBasisUnitSet K L (n + 1))
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
+    (hVsucc : (Vsucc : Set 𝒪[L]ˣ) = qC K L (n + 1))
     (hV : Vsucc ≤ Vn)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L))
+          qB K L (n + 1)
+            (qA K L))
     (u : Vn) :
-    normalBasisUnitSuccQuotToLatticeSuccQuotHom
+    zD
         K L n hVn hVsucc hV hmul_error
-        (normalBasisUnitSuccQuotMk (L := L) hV u) =
+        (qJ (L := L) hV u) =
       normalBasisUnitToLatticeSuccQuotHom K L n hVn hmul_error u :=
   rfl
 end
@@ -8264,66 +8264,66 @@ variable (K L : Type u) [Field K] [Field L] [Algebra K L]
 
 theorem galoisGroup_apply_mem_chosenBaseUniformizerPow_normalBasisLattice
     (n : Nat) (sigma : Gal(L / K)) {x : L}
-    (hx : x ∈ uniformizerPowerModule K L n
-      (normalBasisLattice K L)) :
-    sigma x ∈ uniformizerPowerModule K L n
-      (normalBasisLattice K L) := by
-  rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) n (normalBasisLattice K L) x).1 hx with
+    (hx : x ∈ qB K L n
+      (qA K L)) :
+    sigma x ∈ qB K L n
+      (qA K L) := by
+  rcases (qN
+      (K := K) (L := L) n (qA K L) x).1 hx with
     ⟨y, hy, rfl⟩
-  refine (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) n (normalBasisLattice K L) _).2
+  refine (qN
+      (K := K) (L := L) n (qA K L) _).2
     ⟨sigma y,
-      galoisGroup_apply_mem_normalBasisLattice
+      zZ
         (K := K) (L := L) sigma hy, ?_⟩
   rw [map_mul]
   change
-    algebraMap K L (((integerUniformizer K ^ n : 𝒪[K]) : K)) *
+    algebraMap K L (((qD K ^ n : 𝒪[K]) : K)) *
         sigma y =
       sigma (algebraMap K L
-        (((integerUniformizer K ^ n : 𝒪[K]) : K))) * sigma y
+        (((qD K ^ n : 𝒪[K]) : K))) * sigma y
   rw [sigma.commutes]
 variable [ValuativeRel L]
   [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
   [IsIntegralClosure 𝒪[L] 𝒪[K] L]
 
-theorem galoisGroup_smul_mem_normalBasisUnitSet
+theorem zx
     (n : Nat) (sigma : Gal(L / K)) {a : 𝒪[L]ˣ}
-    (ha : a ∈ normalBasisUnitSet K L n) :
-    letI := integralUnitAction K L
-    sigma • a ∈ normalBasisUnitSet K L n := by
-  let := integralUnitAction K L
-  rw [mem_normalBasisUnitSet_iff] at ha ⊢
+    (ha : a ∈ qC K L n) :
+    letI := qM K L
+    sigma • a ∈ qC K L n := by
+  let := qM K L
+  rw [zj] at ha ⊢
   have hstable :=
     galoisGroup_apply_mem_chosenBaseUniformizerPow_normalBasisLattice
       (K := K) (L := L) n sigma ha
   simpa [integralUnitAction_smul,
     map_sub, map_one] using hstable
 
-abbrev normalBasisUnitSubgroupMulDistribMulAction
+abbrev qK
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n) :
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n) :
     MulDistribMulAction (Gal(L / K)) V := by
-  letI := integralUnitAction K L
+  letI := qM K L
   exact subgroupMulDistribMulActionOfStable (Gal(L / K)) 𝒪[L]ˣ V
     (by
       intro sigma a ha
       change sigma • (a : 𝒪[L]ˣ) ∈ (V : Set 𝒪[L]ˣ)
       rw [hV]
-      exact galoisGroup_smul_mem_normalBasisUnitSet
+      exact zx
         (K := K) (L := L) n sigma (hV ▸ ha))
  
 @[simp]
 theorem normalBasisUnitSubgroup_tateNorm_coe
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
     (a : V) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-    letI := integralUnitAction K L
+    letI := qK K L n V hV
+    letI := qM K L
     ((tateNorm (Gal(L / K)) V a : V) : 𝒪[L]ˣ) =
       tateNorm (Gal(L / K)) 𝒪[L]ˣ (a : 𝒪[L]ˣ) := by
-  let := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-  let := integralUnitAction K L
+  let := qK K L n V hV
+  let := qM K L
   unfold tateNorm
   change V.subtype (∏ g : Gal(L / K), g • a) =
     ∏ g : Gal(L / K), g • (a : 𝒪[L]ˣ)
@@ -8335,78 +8335,78 @@ theorem normalBasisUnitSubgroup_tateNorm_coe
 @[simp]
 theorem normalBasisUnitSubgroup_sigmaMinusOne_coe
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
     (sigma : Gal(L / K)) (a : V) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-    letI := integralUnitAction K L
-    ((sigmaMinusOne (Gal(L / K)) V sigma a : V) : 𝒪[L]ˣ) =
-      sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ sigma (a : 𝒪[L]ˣ) := by
-  let := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-  let := integralUnitAction K L
+    letI := qK K L n V hV
+    letI := qM K L
+    ((qm (Gal(L / K)) V sigma a : V) : 𝒪[L]ˣ) =
+      qm (Gal(L / K)) 𝒪[L]ˣ sigma (a : 𝒪[L]ˣ) := by
+  let := qK K L n V hV
+  let := qM K L
   rfl
 
-abbrev chosenNormalBasisIntegerUnitsQuotMulDistribMulAction
+abbrev qw
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n) :
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n) :
     MulDistribMulAction (Gal(L / K)) (𝒪[L]ˣ ⧸ V) := by
-  letI := integralUnitAction K L
+  letI := qM K L
   exact quotientMulDistribMulActionOfSubgroupStable
     (Gal(L / K)) 𝒪[L]ˣ V (by
       intro sigma a ha
       change a ∈ (V : Set 𝒪[L]ˣ) at ha
       change sigma • a ∈ (V : Set 𝒪[L]ˣ)
       rw [hV] at ha ⊢
-      exact galoisGroup_smul_mem_normalBasisUnitSet
+      exact zx
         (K := K) (L := L) n sigma ha)
 
-def normalBasisUnitSubgroupInclusion
+def qV
     (V : Subgroup 𝒪[L]ˣ) : V →* 𝒪[L]ˣ :=
   V.subtype
  
 @[simp]
 theorem normalBasisUnitSubgroupInclusion_apply
     (V : Subgroup 𝒪[L]ˣ) (a : V) :
-    normalBasisUnitSubgroupInclusion (L := L) V a = a :=
+    qV (L := L) V a = a :=
   rfl
  
-def chosenNormalBasisIntegerUnitsQuotientMap
+def qo
     (V : Subgroup 𝒪[L]ˣ) : 𝒪[L]ˣ →* (𝒪[L]ˣ ⧸ V) :=
   QuotientGroup.mk' V
  
-theorem normalBasisUnitSubgroupInclusion_equivariant
+theorem zb
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
     (sigma : Gal(L / K)) (a : V) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-    letI := integralUnitAction K L
-    normalBasisUnitSubgroupInclusion (L := L) V (sigma • a) =
-      sigma • normalBasisUnitSubgroupInclusion (L := L) V a :=
+    letI := qK K L n V hV
+    letI := qM K L
+    qV (L := L) V (sigma • a) =
+      sigma • qV (L := L) V a :=
   rfl
  
 theorem chosenNormalBasisIntegerUnitsQuotientMap_equivariant
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
     (sigma : Gal(L / K)) (a : 𝒪[L]ˣ) :
-    letI := integralUnitAction K L
-    letI := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
-    chosenNormalBasisIntegerUnitsQuotientMap (L := L) V (sigma • a) =
-      sigma • chosenNormalBasisIntegerUnitsQuotientMap (L := L) V a := by
+    letI := qM K L
+    letI := qw K L n V hV
+    qo (L := L) V (sigma • a) =
+      sigma • qo (L := L) V a := by
   rfl
  
 theorem normalBasisUnitSubgroupInclusion_injective
     (V : Subgroup 𝒪[L]ˣ) :
-    Function.Injective (normalBasisUnitSubgroupInclusion (L := L) V) :=
+    Function.Injective (qV (L := L) V) :=
   Subtype.val_injective
  
 theorem chosenNormalBasisIntegerUnitsQuotientMap_surjective
     (V : Subgroup 𝒪[L]ˣ) :
-    Function.Surjective (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V) :=
+    Function.Surjective (qo (L := L) V) :=
   QuotientGroup.mk'_surjective V
 
 theorem normalBasisUnitSubgroupInclusion_range_eq_ker_quotient
     (V : Subgroup 𝒪[L]ˣ) :
-    MonoidHom.range (normalBasisUnitSubgroupInclusion (L := L) V) =
-      MonoidHom.ker (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V) := by
+    MonoidHom.range (qV (L := L) V) =
+      MonoidHom.ker (qo (L := L) V) := by
   ext a
   change (∃ v : V, (v : 𝒪[L]ˣ) = a) ↔ QuotientGroup.mk' V a = 1
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
@@ -8427,63 +8427,63 @@ noncomputable section
 universe u
 open scoped ValuativeRel
 
-def IntegerUnitsModPrincipalUnitsAtLevel
+def qP
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) : Type u :=
-  𝒪[K]ˣ ⧸ principalUnits K n
+  𝒪[K]ˣ ⧸ qE K n
  
 instance integerUnitsModPrincipalUnitsAtLevelCommGroup
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    CommGroup (IntegerUnitsModPrincipalUnitsAtLevel K n) := by
-  change CommGroup (𝒪[K]ˣ ⧸ principalUnits K n)
+    CommGroup (qP K n) := by
+  change CommGroup (𝒪[K]ˣ ⧸ qE K n)
   infer_instance
  
 def integerUnitsModPrincipalUnitsAtLevelConcreteEquiv
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    IntegerUnitsModPrincipalUnitsAtLevel K n ≃*
-      (𝒪[K]ˣ ⧸ principalUnits K n) := by
-  change (𝒪[K]ˣ ⧸ principalUnits K n) ≃*
-    (𝒪[K]ˣ ⧸ principalUnits K n)
+    qP K n ≃*
+      (𝒪[K]ˣ ⧸ qE K n) := by
+  change (𝒪[K]ˣ ⧸ qE K n) ≃*
+    (𝒪[K]ˣ ⧸ qE K n)
   exact MulEquiv.refl _
  
-def integerUnitsModPrincipalUnitsAtLevelMk
+def qj
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    𝒪[K]ˣ →* IntegerUnitsModPrincipalUnitsAtLevel K n := by
-  change 𝒪[K]ˣ →* (𝒪[K]ˣ ⧸ principalUnits K n)
-  exact QuotientGroup.mk' (principalUnits K n)
+    𝒪[K]ˣ →* qP K n := by
+  change 𝒪[K]ˣ →* (𝒪[K]ˣ ⧸ qE K n)
+  exact QuotientGroup.mk' (qE K n)
  
-protected theorem IntegerUnitsModPrincipalUnitsAtLevel.inductionOn
+protected theorem qP.inductionOn
     {K : Type u} [Field K] [ValuativeRel K] (n : Nat)
-    {motive : IntegerUnitsModPrincipalUnitsAtLevel K n → Prop}
-    (q : IntegerUnitsModPrincipalUnitsAtLevel K n)
+    {motive : qP K n → Prop}
+    (q : qP K n)
     (h : ∀ x : 𝒪[K]ˣ,
-      motive (integerUnitsModPrincipalUnitsAtLevelMk K n x)) :
+      motive (qj K n x)) :
     motive q := by
-  change motive (show 𝒪[K]ˣ ⧸ principalUnits K n from q)
+  change motive (show 𝒪[K]ˣ ⧸ qE K n from q)
   refine QuotientGroup.induction_on q ?_
   intro x
   exact h x
  
 def integerUnitsModPrincipalUnitsAtLevelLift
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
-    (n : Nat) (f : 𝒪[K]ˣ →* M) (h : principalUnits K n ≤ f.ker) :
-    IntegerUnitsModPrincipalUnitsAtLevel K n →* M := by
-  change (𝒪[K]ˣ ⧸ principalUnits K n) →* M
-  exact QuotientGroup.lift (principalUnits K n) f h
+    (n : Nat) (f : 𝒪[K]ˣ →* M) (h : qE K n ≤ f.ker) :
+    qP K n →* M := by
+  change (𝒪[K]ˣ ⧸ qE K n) →* M
+  exact QuotientGroup.lift (qE K n) f h
  
 @[simp]
 theorem integerUnitsModPrincipalUnitsAtLevelLift_mk
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
-    (n : Nat) (f : 𝒪[K]ˣ →* M) (h : principalUnits K n ≤ f.ker)
+    (n : Nat) (f : 𝒪[K]ˣ →* M) (h : qE K n ≤ f.ker)
     (x : 𝒪[K]ˣ) :
     integerUnitsModPrincipalUnitsAtLevelLift n f h
-        (integerUnitsModPrincipalUnitsAtLevelMk K n x) = f x :=
+        (qj K n x) = f x :=
   rfl
  
-theorem integerUnitsModPrincipalUnitsAtLevelMk_eq_one_iff
+theorem zh
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (x : 𝒪[K]ˣ) :
-    integerUnitsModPrincipalUnitsAtLevelMk K n x = 1 ↔
-      x ∈ principalUnits K n := by
-  change (QuotientGroup.mk x : 𝒪[K]ˣ ⧸ principalUnits K n) = 1 ↔ _
+    qj K n x = 1 ↔
+      x ∈ qE K n := by
+  change (QuotientGroup.mk x : 𝒪[K]ˣ ⧸ qE K n) = 1 ↔ _
   exact QuotientGroup.eq_one_iff x
 end
 end CyclicCohomology
@@ -8499,14 +8499,14 @@ open scoped ValuativeRel
  
 def integerUnitsModPrincipalUnitsMapOfLe
     (K : Type u) [Field K] [ValuativeRel K] {n m : Nat} (hnm : n ≤ m) :
-    IntegerUnitsModPrincipalUnitsAtLevel K m →*
-      IntegerUnitsModPrincipalUnitsAtLevel K n :=
+    qP K m →*
+      qP K n :=
   integerUnitsModPrincipalUnitsAtLevelLift m
-    (integerUnitsModPrincipalUnitsAtLevelMk K n)
+    (qj K n)
     (by
       intro x hx
       rw [MonoidHom.mem_ker,
-        integerUnitsModPrincipalUnitsAtLevelMk_eq_one_iff]
+        zh]
       exact principalUnits_antitone K hnm hx)
  
 @[simp]
@@ -8514,111 +8514,111 @@ theorem integerUnitsModPrincipalUnitsMapOfLe_mk
     (K : Type u) [Field K] [ValuativeRel K] {n m : Nat} (hnm : n ≤ m)
     (x : 𝒪[K]ˣ) :
     integerUnitsModPrincipalUnitsMapOfLe K hnm
-        (integerUnitsModPrincipalUnitsAtLevelMk K m x) =
-      integerUnitsModPrincipalUnitsAtLevelMk K n x :=
+        (qj K m x) =
+      qj K n x :=
   integerUnitsModPrincipalUnitsAtLevelLift_mk m
-    (integerUnitsModPrincipalUnitsAtLevelMk K n) _ x
+    (qj K n) _ x
  
-def integerUnitsModPrincipalUnitsSuccMap
+def zX
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    IntegerUnitsModPrincipalUnitsAtLevel K (n + 1) →*
-      IntegerUnitsModPrincipalUnitsAtLevel K n :=
+    qP K (n + 1) →*
+      qP K n :=
   integerUnitsModPrincipalUnitsMapOfLe K (Nat.le_succ n)
  
 @[simp]
 theorem integerUnitsModPrincipalUnitsSuccMap_mk
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (x : 𝒪[K]ˣ) :
-    integerUnitsModPrincipalUnitsSuccMap K n
-        (integerUnitsModPrincipalUnitsAtLevelMk K (n + 1) x) =
-      integerUnitsModPrincipalUnitsAtLevelMk K n x :=
+    zX K n
+        (qj K (n + 1) x) =
+      qj K n x :=
   integerUnitsModPrincipalUnitsMapOfLe_mk K (Nat.le_succ n) x
 
-def principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc
+def qt
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    PrincipalUnitsSuccQuot K n →*
-      IntegerUnitsModPrincipalUnitsAtLevel K (n + 1) :=
+    qu K n →*
+      qP K (n + 1) :=
   principalUnitsSuccQuotLift n
-    ((integerUnitsModPrincipalUnitsAtLevelMk K (n + 1)).comp
-      (principalUnits K n).subtype)
+    ((qj K (n + 1)).comp
+      (qE K n).subtype)
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        integerUnitsModPrincipalUnitsAtLevelMk_eq_one_iff]
+        zh]
       exact hu)
  
 @[simp]
 theorem principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc_mk
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    (u : principalUnits K n) :
-    principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n
-        (principalUnitsSuccQuotMk K n u) =
-      integerUnitsModPrincipalUnitsAtLevelMk K (n + 1) (u : 𝒪[K]ˣ) :=
+    (u : qE K n) :
+    qt K n
+        (zW K n u) =
+      qj K (n + 1) (u : 𝒪[K]ˣ) :=
   principalUnitsSuccQuotLift_mk n
-    ((integerUnitsModPrincipalUnitsAtLevelMk K (n + 1)).comp
-      (principalUnits K n).subtype) _ u
+    ((qj K (n + 1)).comp
+      (qE K n).subtype) _ u
  
 theorem integerUnitsSuccMap_comp_principalUnitsSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    (integerUnitsModPrincipalUnitsSuccMap K n).comp
-        (principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n) = 1 := by
+    (zX K n).comp
+        (qt K n) = 1 := by
   ext q
-  refine PrincipalUnitsSuccQuot.inductionOn n
+  refine qu.inductionOn n
     (motive := fun q =>
-      ((integerUnitsModPrincipalUnitsSuccMap K n).comp
-        (principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n)) q =
-          (1 : PrincipalUnitsSuccQuot K n →*
-            IntegerUnitsModPrincipalUnitsAtLevel K n) q)
+      ((zX K n).comp
+        (qt K n)) q =
+          (1 : qu K n →*
+            qP K n) q)
     q ?_
   intro u
   rw [MonoidHom.comp_apply,
     principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc_mk,
     integerUnitsModPrincipalUnitsSuccMap_mk]
-  change integerUnitsModPrincipalUnitsAtLevelMk K n (u : 𝒪[K]ˣ) = 1
-  rw [integerUnitsModPrincipalUnitsAtLevelMk_eq_one_iff]
+  change qj K n (u : 𝒪[K]ˣ) = 1
+  rw [zh]
   exact u.2
 
 theorem principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc_range_eq_ker
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    MonoidHom.range (principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n) =
-      MonoidHom.ker (integerUnitsModPrincipalUnitsSuccMap K n) := by
+    MonoidHom.range (qt K n) =
+      MonoidHom.ker (zX K n) := by
   ext q
   constructor
   · rintro ⟨x, rfl⟩
-    change (integerUnitsModPrincipalUnitsSuccMap K n).comp
-        (principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n) x = 1
+    change (zX K n).comp
+        (qt K n) x = 1
     rw [integerUnitsSuccMap_comp_principalUnitsSuccQuot]
     rfl
   · intro hq
     revert hq
-    refine IntegerUnitsModPrincipalUnitsAtLevel.inductionOn (n + 1)
+    refine qP.inductionOn (n + 1)
       (motive := fun q =>
-        q ∈ MonoidHom.ker (integerUnitsModPrincipalUnitsSuccMap K n) →
+        q ∈ MonoidHom.ker (zX K n) →
           q ∈ MonoidHom.range
-            (principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n))
+            (qt K n))
       q ?_
     intro x hq
-    have hx : x ∈ principalUnits K n := by
-      exact (integerUnitsModPrincipalUnitsAtLevelMk_eq_one_iff K n x).1
+    have hx : x ∈ qE K n := by
+      exact (zh K n x).1
         (by simpa using hq)
-    let u : principalUnits K n := ⟨x, hx⟩
-    exact ⟨principalUnitsSuccQuotMk K n u, by
+    let u : qE K n := ⟨x, hx⟩
+    exact ⟨zW K n u, by
       rw [principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc_mk]⟩
  
 theorem integerUnitsModPrincipalUnitsAtLevel_finite_zero
     (K : Type u) [Field K] [ValuativeRel K] :
-    Finite (IntegerUnitsModPrincipalUnitsAtLevel K 0) := by
-  let : Finite (𝒪[K]ˣ ⧸ principalUnits K 0) := by
+    Finite (qP K 0) := by
+  let : Finite (𝒪[K]ˣ ⧸ qE K 0) := by
     rw [principalUnits_zero]
     infer_instance
-  exact Finite.of_equiv (𝒪[K]ˣ ⧸ principalUnits K 0)
+  exact Finite.of_equiv (𝒪[K]ˣ ⧸ qE K 0)
     (integerUnitsModPrincipalUnitsAtLevelConcreteEquiv K 0).symm.toEquiv
 
 theorem integerUnitsModPrincipalUnitsAtLevel_finite_one_of_isNonarchimedeanLocalField
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
-    Finite (IntegerUnitsModPrincipalUnitsAtLevel K 1) := by
-  let e : IntegerUnitsModPrincipalUnitsAtLevel K 1 ≃* ResidueUnits K :=
+    Finite (qP K 1) := by
+  let e : qP K 1 ≃* ResidueUnits K :=
     (integerUnitsModPrincipalUnitsAtLevelConcreteEquiv K 1).trans
       ((integerUnitsModPrincipalUnitsConcreteEquiv K).symm.trans
         (integerUnitsModPrincipalUnitsEquivResidueUnits K))
@@ -8626,18 +8626,18 @@ theorem integerUnitsModPrincipalUnitsAtLevel_finite_one_of_isNonarchimedeanLocal
 
 theorem integerUnitsModPrincipalUnitsAtLevel_finite_succ_of_finite
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
-    [Finite (PrincipalUnitsSuccQuot K n)]
-    [Finite (IntegerUnitsModPrincipalUnitsAtLevel K n)] :
-    Finite (IntegerUnitsModPrincipalUnitsAtLevel K (n + 1)) := by
-  let i := principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc K n
+    [Finite (qu K n)]
+    [Finite (qP K n)] :
+    Finite (qP K (n + 1)) := by
+  let i := qt K n
   have : Finite i.range :=
     Finite.of_surjective
-      (fun a : PrincipalUnitsSuccQuot K n => (⟨i a, ⟨a, rfl⟩⟩ : i.range))
+      (fun a : qu K n => (⟨i a, ⟨a, rfl⟩⟩ : i.range))
       (by
         intro x
         rcases x with ⟨b, ⟨a, ha⟩⟩
         exact ⟨a, Subtype.ext ha⟩)
-  let f := integerUnitsModPrincipalUnitsSuccMap K n
+  let f := zX K n
   exact (f.finite_iff_finite_ker_range).2 (by
     constructor
     · rw [← principalUnitsSuccQuotToIntegerUnitsModPrincipalUnitsSucc_range_eq_ker K n]
@@ -8647,7 +8647,7 @@ theorem integerUnitsModPrincipalUnitsAtLevel_finite_succ_of_finite
 theorem integerUnitsModPrincipalUnitsAtLevel_finite_of_isNonarchimedeanLocalField
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) :
-    Finite (IntegerUnitsModPrincipalUnitsAtLevel K n) := by
+    Finite (qP K n) := by
   induction n with
   | zero =>
       exact integerUnitsModPrincipalUnitsAtLevel_finite_zero K
@@ -8656,7 +8656,7 @@ theorem integerUnitsModPrincipalUnitsAtLevel_finite_of_isNonarchimedeanLocalFiel
       | zero =>
           exact integerUnitsModPrincipalUnitsAtLevel_finite_one_of_isNonarchimedeanLocalField K
       | succ k =>
-          have : Finite (PrincipalUnitsSuccQuot K (k + 1)) :=
+          have : Finite (qu K (k + 1)) :=
             finite_principalUnitsSuccQuot K (k + 1) (Nat.succ_le_succ (Nat.zero_le k))
           exact integerUnitsModPrincipalUnitsAtLevel_finite_succ_of_finite K (k + 1)
 end
@@ -8681,15 +8681,15 @@ variable (K L : Type u) [Field K] [Field L] [Algebra K L]
 
 theorem exists_principalUnits_le_normalBasisUnitSet :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
-      ∃ m : Nat, (principalUnits L m : Set 𝒪[L]ˣ) ⊆
-        normalBasisUnitSet K L n := by
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_mem_nhds_zero
+      ∃ m : Nat, (qE L m : Set 𝒪[L]ˣ) ⊆
+        qC K L n := by
+  rcases zw
       (K := K) (L := L) with ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro n hcn
   let S : Set L :=
-    (uniformizerPowerModule K L n
-      (normalBasisLattice K L) : Set L)
+    (qB K L n
+      (qA K L) : Set L)
   have hS : S ∈ nhds (0 : L) := hc n hcn
   have hSO : {x : 𝒪[L] | (x : L) ∈ S} ∈ nhds (0 : 𝒪[L]) := by
     exact continuous_subtype_val.continuousAt hS
@@ -8697,14 +8697,14 @@ theorem exists_principalUnits_le_normalBasisUnitSet :
       {x : 𝒪[L] | (x : L) ∈ S} hSO with ⟨m, hm⟩
   refine ⟨m, ?_⟩
   intro a ha
-  rw [mem_normalBasisUnitSet_iff]
+  rw [zj]
   change
     (((((a : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)) ∈ S
-  exact hm ((mem_principalUnits_iff L a m).1 ha)
+  exact hm ((zg L a m).1 ha)
 
 def integerUnitsModPrincipalUnitsToSubgroupQuotient
-    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : principalUnits L m ≤ V) :
-    IntegerUnitsModPrincipalUnitsAtLevel L m →* (𝒪[L]ˣ ⧸ V) :=
+    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : qE L m ≤ V) :
+    qP L m →* (𝒪[L]ˣ ⧸ V) :=
   integerUnitsModPrincipalUnitsAtLevelLift m (QuotientGroup.mk' V)
     (by
       intro a ha
@@ -8714,19 +8714,19 @@ def integerUnitsModPrincipalUnitsToSubgroupQuotient
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
  
 theorem integerUnitsModPrincipalUnitsToSubgroupQuotient_surjective
-    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : principalUnits L m ≤ V) :
+    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : qE L m ≤ V) :
     Function.Surjective
       (integerUnitsModPrincipalUnitsToSubgroupQuotient L m V h) := by
   intro q
   refine Quotient.inductionOn' q ?_
   intro a
-  refine ⟨integerUnitsModPrincipalUnitsAtLevelMk L m a, ?_⟩
+  refine ⟨qj L m a, ?_⟩
   rfl
 
 theorem finite_chosenNormalBasisIntegerUnitsQuotient_of_principalUnits_le
-    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : principalUnits L m ≤ V) :
+    (m : Nat) (V : Subgroup 𝒪[L]ˣ) (h : qE L m ≤ V) :
     Finite (𝒪[L]ˣ ⧸ V) := by
-  let : Finite (IntegerUnitsModPrincipalUnitsAtLevel L m) :=
+  let : Finite (qP L m) :=
     integerUnitsModPrincipalUnitsAtLevel_finite_of_isNonarchimedeanLocalField L m
   exact Finite.of_surjective
     (integerUnitsModPrincipalUnitsToSubgroupQuotient L m V h)
@@ -8735,14 +8735,14 @@ theorem finite_chosenNormalBasisIntegerUnitsQuotient_of_principalUnits_le
 theorem exists_finite_chosenNormalBasisIntegerUnitsQuotient :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∀ (V : Subgroup 𝒪[L]ˣ),
-        (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n →
+        (V : Set 𝒪[L]ˣ) = qC K L n →
           Finite (𝒪[L]ˣ ⧸ V) := by
   rcases exists_principalUnits_le_normalBasisUnitSet
       (K := K) (L := L) with ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro n hcn V hV
   rcases hc n hcn with ⟨m, hm⟩
-  have hle : principalUnits L m ≤ V := by
+  have hle : qE L m ≤ V := by
     intro a ha
     change (a : 𝒪[L]ˣ) ∈ (V : Set 𝒪[L]ˣ)
     rw [hV]
@@ -8771,28 +8771,28 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 
 theorem chosenNormalBasisIntegerUnitsHerbrand_shortExact
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-    letI := integralUnitAction K L
-    letI := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n) :
+    letI := qK K L n V hV
+    letI := qM K L
+    letI := qw K L n V hV
     (∀ (sigma : Gal(L / K)) (a : V),
-        normalBasisUnitSubgroupInclusion (L := L) V (sigma • a) =
-          sigma • normalBasisUnitSubgroupInclusion (L := L) V a) ∧
+        qV (L := L) V (sigma • a) =
+          sigma • qV (L := L) V a) ∧
       (∀ (sigma : Gal(L / K)) (a : 𝒪[L]ˣ),
-        chosenNormalBasisIntegerUnitsQuotientMap (L := L) V (sigma • a) =
-          sigma • chosenNormalBasisIntegerUnitsQuotientMap (L := L) V a) ∧
+        qo (L := L) V (sigma • a) =
+          sigma • qo (L := L) V a) ∧
       (∀ a : 𝒪[L]ˣ,
-        chosenNormalBasisIntegerUnitsQuotientMap (L := L) V a = 1 ↔
+        qo (L := L) V a = 1 ↔
           ∃ v : V,
-            normalBasisUnitSubgroupInclusion (L := L) V v = a) ∧
+            qV (L := L) V v = a) ∧
       Function.Injective
-        (normalBasisUnitSubgroupInclusion (L := L) V) ∧
+        (qV (L := L) V) ∧
       Function.Surjective
-        (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V) := by
-  let := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-  let := integralUnitAction K L
-  let := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
-  refine ⟨normalBasisUnitSubgroupInclusion_equivariant K L n V hV,
+        (qo (L := L) V) := by
+  let := qK K L n V hV
+  let := qM K L
+  let := qw K L n V hV
+  refine ⟨zb K L n V hV,
     chosenNormalBasisIntegerUnitsQuotientMap_equivariant K L n V hV, ?_,
     normalBasisUnitSubgroupInclusion_injective (L := L) V,
     chosenNormalBasisIntegerUnitsQuotientMap_surjective (L := L) V⟩
@@ -8803,56 +8803,56 @@ theorem chosenNormalBasisIntegerUnitsHerbrand_shortExact
   constructor
   · intro ha
     have ha' : a ∈ MonoidHom.ker
-        (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V) := ha
+        (qo (L := L) V) := ha
     rw [← hrange] at ha'
     exact ha'
   · rintro ⟨v, rfl⟩
     have hv :
-        normalBasisUnitSubgroupInclusion (L := L) V v ∈
+        qV (L := L) V v ∈
           MonoidHom.range
-            (normalBasisUnitSubgroupInclusion (L := L) V) :=
+            (qV (L := L) V) :=
       ⟨v, rfl⟩
     rw [hrange] at hv
     exact hv
 
 theorem integerUnits_herbrandQuotient_eq_one_of_chosenNormalBasis
     (n : Nat) (V : Subgroup 𝒪[L]ˣ)
-    (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
     (hfinite : Finite (𝒪[L]ˣ ⧸ V))
     (g : Gal(L / K))
     (hg : ∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g)
     (hH0 :
-      letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
+      letI := qK K L n V hV
       Subsingleton (HerbrandH0 (Gal(L / K)) V))
     (hHminusOne :
-      letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
+      letI := qK K L n V hV
       Subsingleton (HerbrandHMinusOne (Gal(L / K)) V g)) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-    letI := integralUnitAction K L
-    letI := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
-    ∃ hU : HerbrandQuotientDefined (Gal(L / K)) 𝒪[L]ˣ g,
+    letI := qK K L n V hV
+    letI := qM K L
+    letI := qw K L n V hV
+    ∃ hU : qz (Gal(L / K)) 𝒪[L]ˣ g,
       @herbrandQuotient (Gal(L / K)) 𝒪[L]ˣ _ _ _
-        (integralUnitAction K L)
+        (qM K L)
         g hU.1 hU.2 = 1 := by
-  let := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-  let := integralUnitAction K L
-  let := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
+  let := qK K L n V hV
+  let := qM K L
+  let := qw K L n V hV
   let : Finite (𝒪[L]ˣ ⧸ V) := hfinite
   let : Subsingleton (HerbrandH0 (Gal(L / K)) V) := hH0
   let : Subsingleton (HerbrandHMinusOne (Gal(L / K)) V g) := hHminusOne
-  let hVdefined : HerbrandQuotientDefined (Gal(L / K)) V g :=
+  let hVdefined : qz (Gal(L / K)) V g :=
     ⟨inferInstance, inferInstance⟩
-  let hQdefined : HerbrandQuotientDefined (Gal(L / K)) (𝒪[L]ˣ ⧸ V) g :=
+  let hQdefined : qz (Gal(L / K)) (𝒪[L]ˣ ⧸ V) g :=
     ⟨inferInstance, inferInstance⟩
   let hseq := chosenNormalBasisIntegerUnitsHerbrand_shortExact K L n V hV
   have hsurj : ∀ c : 𝒪[L]ˣ ⧸ V, ∃ b : 𝒪[L]ˣ,
-      chosenNormalBasisIntegerUnitsQuotientMap (L := L) V b = c := by
+      qo (L := L) V b = c := by
     intro c
     exact hseq.2.2.2.2 c
   let hU := herbrandQuotientDefined_middle_of_left_right
     (G := Gal(L / K)) (A := V) (B := 𝒪[L]ˣ) (C := 𝒪[L]ˣ ⧸ V)
-    (normalBasisUnitSubgroupInclusion (L := L) V)
-    (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V)
+    (qV (L := L) V)
+    (qo (L := L) V)
     hseq.1 hseq.2.1 hseq.2.2.1 hseq.2.2.2.1 hsurj
     g hg hVdefined hQdefined
   refine ⟨hU, ?_⟩
@@ -8871,8 +8871,8 @@ theorem integerUnits_herbrandQuotient_eq_one_of_chosenNormalBasis
         herbrandQuotient (G := Gal(L / K)) (A := 𝒪[L]ˣ ⧸ V) g :=
     herbrandQuotient_multiplicative_of_shortExact
       (G := Gal(L / K)) (A := V) (B := 𝒪[L]ˣ) (C := 𝒪[L]ˣ ⧸ V)
-      (normalBasisUnitSubgroupInclusion (L := L) V)
-      (chosenNormalBasisIntegerUnitsQuotientMap (L := L) V)
+      (qV (L := L) V)
+      (qo (L := L) V)
       hseq.1 hseq.2.1 hseq.2.2.1 hseq.2.2.2.1 hsurj g hg
   exact hmul.trans (by rw [hVone, hQone, one_mul])
 variable [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -8881,19 +8881,19 @@ variable [TopologicalSpace L] [IsNonarchimedeanLocalField L]
 theorem exists_integerUnits_herbrandQuotient_eq_one_of_large_chosenNormalBasisLevel :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∀ (V : Subgroup 𝒪[L]ˣ)
-        (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+        (hV : (V : Set 𝒪[L]ˣ) = qC K L n)
         (g : Gal(L / K)),
         (∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g) →
-        (letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV;
+        (letI := qK K L n V hV;
           Subsingleton (HerbrandH0 (Gal(L / K)) V)) →
-        (letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV;
+        (letI := qK K L n V hV;
           Subsingleton (HerbrandHMinusOne (Gal(L / K)) V g)) →
-        letI := normalBasisUnitSubgroupMulDistribMulAction K L n V hV
-        letI := integralUnitAction K L
-        letI := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
-        ∃ hU : HerbrandQuotientDefined (Gal(L / K)) 𝒪[L]ˣ g,
+        letI := qK K L n V hV
+        letI := qM K L
+        letI := qw K L n V hV
+        ∃ hU : qz (Gal(L / K)) 𝒪[L]ˣ g,
           @herbrandQuotient (Gal(L / K)) 𝒪[L]ˣ _ _ _
-            (integralUnitAction K L)
+            (qM K L)
             g hU.1 hU.2 = 1 := by
   rcases exists_finite_chosenNormalBasisIntegerUnitsQuotient
       (K := K) (L := L) with ⟨c, hc⟩
@@ -8925,18 +8925,18 @@ omit [FiniteDimensional K L] [IsGalois K L] in
 
 theorem chosenBaseUniformizerPow_integerRingFieldSubmodule_exists_mem_maximalIdeal_pow
     (m : Nat) {x : L}
-    (hx : x ∈ uniformizerPowerModule K L m
-      (integerRingFieldSubmodule K L)) :
+    (hx : x ∈ qB K L m
+      (ql K L)) :
     ∃ a : 𝒪[L], a ∈ (𝓂[L] ^ m : Ideal 𝒪[L]) ∧ (a : L) = x := by
-  rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) m (integerRingFieldSubmodule K L) x).1 hx with
+  rcases (qN
+      (K := K) (L := L) m (ql K L) x).1 hx with
     ⟨y, hy, rfl⟩
   let yInt : 𝒪[L] := ⟨y,
     (mem_integerRingFieldSubmodule_iff (K := K) (L := L) y).1 hy⟩
   let πL : 𝒪[L] :=
-    integerRingMapOfValuationExtension K L (integerUniformizer K)
+    qy K L (qD K)
   have hπL : πL ∈ (𝓂[L] : Ideal 𝒪[L]) := by
-    exact integerRingMap_uniformizer_mem_maximalIdeal_of_valuationExtension
+    exact zc
       (K := K) (L := L)
   refine ⟨πL ^ m * yInt, ?_, ?_⟩
   · exact Ideal.mul_mem_right yInt _ (Ideal.pow_mem_pow hπL m)
@@ -8946,19 +8946,19 @@ theorem chosenBaseUniformizerPow_integerRingFieldSubmodule_exists_mem_maximalIde
 
 theorem normalBasisUnitSet_mem_principalUnits_succ_of_lattice_bound
     {b n i : Nat}
-    (hb : uniformizerPowerModule K L b
-        (normalBasisLattice K L) ≤
-      integerRingFieldSubmodule K L)
+    (hb : qB K L b
+        (qA K L) ≤
+      ql K L)
     (hbn : b + 1 ≤ n) {z : 𝒪[L]ˣ}
-    (hz : z ∈ normalBasisUnitSet K L (n + i)) :
-    z ∈ principalUnits L (1 + i) := by
+    (hz : z ∈ qC K L (n + i)) :
+    z ∈ qE L (1 + i) := by
   rcases Nat.exists_eq_add_of_le hbn with ⟨r, rfl⟩
   let x : L := ((((z : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L)
-  have hxdeep : x ∈ uniformizerPowerModule K L
-      (b + ((1 + r) + i)) (normalBasisLattice K L) := by
+  have hxdeep : x ∈ qB K L
+      (b + ((1 + r) + i)) (qA K L) := by
     simpa [x, Nat.add_assoc] using hz
-  have hxint : x ∈ uniformizerPowerModule K L ((1 + r) + i)
-      (integerRingFieldSubmodule K L) :=
+  have hxint : x ∈ qB K L ((1 + r) + i)
+      (ql K L) :=
     uniformizerPowerModule_add_le_uniformizerPowerModule_of_le
       (K := K) (L := L) (a := b) (n := (1 + r) + i) hb hxdeep
   rcases chosenBaseUniformizerPow_integerRingFieldSubmodule_exists_mem_maximalIdeal_pow
@@ -8968,7 +8968,7 @@ theorem normalBasisUnitSet_mem_principalUnits_succ_of_lattice_bound
     apply Ideal.pow_le_pow_right
     exact Nat.add_le_add_right (Nat.le_add_right 1 r) i
   have ha' : a ∈ (𝓂[L] ^ (1 + i) : Ideal 𝒪[L]) := hpow ha
-  rw [mem_principalUnits_iff]
+  rw [zg]
   have haeq : a = ((z : 𝒪[L]ˣ) : 𝒪[L]) - 1 := by
     apply Subtype.ext
     simpa [x] using hax
@@ -8977,11 +8977,11 @@ theorem normalBasisUnitSet_mem_principalUnits_succ_of_lattice_bound
 theorem tendsto_normalBasisUnitSequence_one_of_lattice_bound
     [UniformSpace L] [IsUniformAddGroup L] [IsNonarchimedeanLocalField L]
     {b n : Nat}
-    (hb : uniformizerPowerModule K L b
-        (normalBasisLattice K L) ≤
-      integerRingFieldSubmodule K L)
+    (hb : qB K L b
+        (qA K L) ≤
+      ql K L)
     (hbn : b + 1 ≤ n) (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i)) :
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i)) :
     Tendsto (fun i : Nat => ((z i : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds (1 : 𝒪[L])) := by
   have hsub : Tendsto
@@ -8993,7 +8993,7 @@ theorem tendsto_normalBasisUnitSequence_one_of_lattice_bound
     filter_upwards [eventually_ge_atTop N] with i hi
     apply hN (1 + i)
     · exact le_trans hi (Nat.le_add_left i 1)
-    · exact (mem_principalUnits_iff L (z i) (1 + i)).1
+    · exact (zg L (z i) (1 + i)).1
         (normalBasisUnitSet_mem_principalUnits_succ_of_lattice_bound
           (K := K) (L := L) hb hbn (hz i))
   simpa using hsub.const_add (1 : 𝒪[L])
@@ -9016,25 +9016,25 @@ theorem tendsto_galoisGroupIntegerUnits_tateNorm_of_tendsto
     (f : Nat → 𝒪[L]ˣ) (x : 𝒪[L]ˣ)
     (hf : Tendsto (fun d : Nat => ((f d : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds ((x : 𝒪[L]ˣ) : 𝒪[L]))) :
-    letI := integralUnitAction K L
+    letI := qM K L
     Tendsto
       (fun d : Nat =>
         ((tateNorm (Gal(L / K)) 𝒪[L]ˣ (f d) : 𝒪[L]ˣ) : 𝒪[L]))
       atTop
       (nhds ((tateNorm (Gal(L / K)) 𝒪[L]ˣ x : 𝒪[L]ˣ) : 𝒪[L])) := by
-  let := integralUnitAction K L
+  let := qM K L
   have hσ (sigma : Gal(L / K)) : Tendsto
       (fun d : Nat => ((sigma • f d : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds ((sigma • x : 𝒪[L]ˣ) : 𝒪[L])) := by
     have he :=
       (continuous_integerRingEquiv_of_isNonarchimedeanLocalField L
-        (galoisGroupIntegerRingEquivOfIsIntegralClosure K L sigma)).tendsto
+        (qe K L sigma)).tendsto
           ((x : 𝒪[L]ˣ) : 𝒪[L]) |>.comp hf
     rw [show
-      (⇑(galoisGroupIntegerRingEquivOfIsIntegralClosure K L sigma) ∘
+      (⇑(qe K L sigma) ∘
           fun d : Nat => ((f d : 𝒪[L]ˣ) : 𝒪[L])) =
         (fun d : Nat =>
-          (galoisGroupIntegerRingEquivOfIsIntegralClosure K L sigma)
+          (qe K L sigma)
             ((f d : 𝒪[L]ˣ) : 𝒪[L])) by
       funext d
       rfl] at he
@@ -9052,25 +9052,25 @@ theorem tendsto_galoisGroupIntegerUnits_sigmaMinusOne_of_tendsto
     (g : Gal(L / K)) (f : Nat → 𝒪[L]ˣ) (x : 𝒪[L]ˣ)
     (hf : Tendsto (fun d : Nat => ((f d : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds ((x : 𝒪[L]ˣ) : 𝒪[L]))) :
-    letI := integralUnitAction K L
+    letI := qM K L
     Tendsto
       (fun d : Nat =>
-        ((sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g (f d) : 𝒪[L]ˣ) : 𝒪[L]))
+        ((qm (Gal(L / K)) 𝒪[L]ˣ g (f d) : 𝒪[L]ˣ) : 𝒪[L]))
       atTop
-      (nhds ((sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L])) := by
-  let := integralUnitAction K L
+      (nhds ((qm (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L])) := by
+  let := qM K L
   have hgO : Tendsto
       (fun d : Nat => ((g • f d : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds ((g • x : 𝒪[L]ˣ) : 𝒪[L])) := by
     have he :=
       (continuous_integerRingEquiv_of_isNonarchimedeanLocalField L
-        (galoisGroupIntegerRingEquivOfIsIntegralClosure K L g)).tendsto
+        (qe K L g)).tendsto
           ((x : 𝒪[L]ˣ) : 𝒪[L]) |>.comp hf
     rw [show
-      (⇑(galoisGroupIntegerRingEquivOfIsIntegralClosure K L g) ∘
+      (⇑(qe K L g) ∘
           fun d : Nat => ((f d : 𝒪[L]ˣ) : 𝒪[L])) =
         (fun d : Nat =>
-          (galoisGroupIntegerRingEquivOfIsIntegralClosure K L g)
+          (qe K L g)
             ((f d : 𝒪[L]ˣ) : 𝒪[L])) by
       funext d
       rfl] at he
@@ -9095,42 +9095,42 @@ theorem tendsto_galoisGroupIntegerUnits_sigmaMinusOne_of_tendsto
     apply Units.ne_zero x
     apply Subtype.ext
     exact hx0))
-  convert h using 1 <;> simp [sigmaMinusOne, hinv_coe]
+  convert h using 1 <;> simp [qm, hinv_coe]
 
 def normalBasisUnitSequenceAsPrincipalUnits
     {b n : Nat}
-    (hb : uniformizerPowerModule K L b
-        (normalBasisLattice K L) ≤
-      integerRingFieldSubmodule K L)
+    (hb : qB K L b
+        (qA K L) ≤
+      ql K L)
     (hbn : b + 1 ≤ n) (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i))
-    (i : Nat) : principalUnits L (1 + i) :=
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i))
+    (i : Nat) : qE L (1 + i) :=
   ⟨z i,
     normalBasisUnitSet_mem_principalUnits_succ_of_lattice_bound
       (K := K) (L := L) hb hbn (hz i)⟩
  
-def normalBasisUnitCorrectionProduct (z : Nat → 𝒪[L]ˣ) :
+def qi (z : Nat → 𝒪[L]ˣ) :
     Nat → 𝒪[L]ˣ
   | 0 => 1
-  | d + 1 => normalBasisUnitCorrectionProduct z d * z d
+  | d + 1 => qi z d * z d
  
 @[simp]
 theorem normalBasisUnitCorrectionProduct_succ
     (z : Nat → 𝒪[L]ˣ) (d : Nat) :
-    normalBasisUnitCorrectionProduct (L := L) z (d + 1) =
-      normalBasisUnitCorrectionProduct (L := L) z d * z d :=
+    qi (L := L) z (d + 1) =
+      qi (L := L) z d * z d :=
   rfl
 
 theorem normalBasisUnitCorrectionProduct_eq_principalUnitsCorrectionProduct
     {b n : Nat}
-    (hb : uniformizerPowerModule K L b
-        (normalBasisLattice K L) ≤
-      integerRingFieldSubmodule K L)
+    (hb : qB K L b
+        (qA K L) ≤
+      ql K L)
     (hbn : b + 1 ≤ n) (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i))
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i))
     (d : Nat) :
-    normalBasisUnitCorrectionProduct (L := L) z d =
-      principalUnitsCorrectionProduct L 1
+    qi (L := L) z d =
+      qH L 1
         (normalBasisUnitSequenceAsPrincipalUnits K L hb hbn z hz) d := by
   induction d with
   | zero => rfl
@@ -9142,14 +9142,14 @@ omit [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation 
 
 theorem normalBasisUnitCorrectionProduct_mem
     {n : Nat}
-    (hmul : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
-        u * v ∈ normalBasisUnitSet K L n)
+    (hmul : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
+        u * v ∈ qC K L n)
     (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i))
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i))
     (d : Nat) :
-    normalBasisUnitCorrectionProduct (L := L) z d ∈
-      normalBasisUnitSet K L n := by
+    qi (L := L) z d ∈
+      qC K L n := by
   induction d with
   | zero =>
       exact normalBasisUnitSet_one_mem (K := K) (L := L) n
@@ -9157,24 +9157,24 @@ theorem normalBasisUnitCorrectionProduct_mem
       rw [normalBasisUnitCorrectionProduct_succ]
       apply hmul _ ih (z d)
       exact uniformizerPowerModule_antitone
-        (K := K) (L := L) (normalBasisLattice K L)
+        (K := K) (L := L) (qA K L)
         (Nat.le_add_right n d) (hz d)
 
 theorem exists_tendsto_normalBasisUnitCorrectionProduct_principalUnit
     [UniformSpace L] [IsUniformAddGroup L] [IsNonarchimedeanLocalField L]
     {b n : Nat}
-    (hb : uniformizerPowerModule K L b
-        (normalBasisLattice K L) ≤
-      integerRingFieldSubmodule K L)
+    (hb : qB K L b
+        (qA K L) ≤
+      ql K L)
     (hbn : b + 1 ≤ n) (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i)) :
-    ∃ x : principalUnits L 1,
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i)) :
+    ∃ x : qE L 1,
       Tendsto
         (fun d : Nat =>
-          ((normalBasisUnitCorrectionProduct (L := L) z d : 𝒪[L]ˣ) :
+          ((qi (L := L) z d : 𝒪[L]ˣ) :
             𝒪[L]))
-        atTop (nhds (((x : principalUnits L 1) : 𝒪[L]ˣ) : 𝒪[L])) := by
-  let zU : ∀ i : Nat, principalUnits L (1 + i) :=
+        atTop (nhds (((x : qE L 1) : 𝒪[L]ˣ) : 𝒪[L])) := by
+  let zU : ∀ i : Nat, qE L (1 + i) :=
     normalBasisUnitSequenceAsPrincipalUnits K L hb hbn z hz
   rcases exists_tendsto_principalUnitsCorrectionProduct_principalUnit
       L 1 (by rfl) zU with ⟨x, hx⟩
@@ -9189,33 +9189,33 @@ theorem normalBasisUnitCorrectionProduct_limit_mem
     [UniformSpace L] [IsUniformAddGroup L] [IsNonarchimedeanLocalField L]
     {n : Nat}
     (hclosed : IsClosed
-      ((uniformizerPowerModule K L n
-        (normalBasisLattice K L) : Set L)))
-    (hmul : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
-        u * v ∈ normalBasisUnitSet K L n)
+      ((qB K L n
+        (qA K L) : Set L)))
+    (hmul : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
+        u * v ∈ qC K L n)
     (z : Nat → 𝒪[L]ˣ)
-    (hz : ∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i))
+    (hz : ∀ i : Nat, z i ∈ qC K L (n + i))
     (x : 𝒪[L]ˣ)
     (hx : Tendsto
       (fun d : Nat =>
-        ((normalBasisUnitCorrectionProduct (L := L) z d : 𝒪[L]ˣ) :
+        ((qi (L := L) z d : 𝒪[L]ˣ) :
           𝒪[L]))
       atTop (nhds ((x : 𝒪[L]ˣ) : 𝒪[L]))) :
-    x ∈ normalBasisUnitSet K L n := by
+    x ∈ qC K L n := by
   have hxL : Tendsto
       (fun d : Nat =>
-        (((normalBasisUnitCorrectionProduct (L := L) z d : 𝒪[L]ˣ) :
+        (((qi (L := L) z d : 𝒪[L]ˣ) :
           𝒪[L]) : L))
       atTop (nhds ((((x : 𝒪[L]ˣ) : 𝒪[L])) : L)) :=
     (continuous_subtype_val.tendsto ((x : 𝒪[L]ˣ) : 𝒪[L])).comp hx
   have hsub : Tendsto
       (fun d : Nat =>
-        (((((normalBasisUnitCorrectionProduct (L := L) z d : 𝒪[L]ˣ) :
+        (((((qi (L := L) z d : 𝒪[L]ˣ) :
           𝒪[L]) - 1 : 𝒪[L]) : L)))
       atTop (nhds (((((x : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) := by
     simpa using hxL.sub (tendsto_const_nhds (x := (1 : L)))
-  rw [mem_normalBasisUnitSet_iff]
+  rw [zj]
   exact submodule_mem_of_tendsto_of_forall_mem_of_closed
     (K := K) (L := L) hclosed hsub
     (fun d => normalBasisUnitCorrectionProduct_mem
@@ -9226,17 +9226,17 @@ theorem exists_tendsto_normalBasisUnitCorrectionProduct
     [Module.Finite 𝒪[K] 𝒪[L]] :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∀ z : Nat → 𝒪[L]ˣ,
-        (∀ i : Nat, z i ∈ normalBasisUnitSet K L (n + i)) →
+        (∀ i : Nat, z i ∈ qC K L (n + i)) →
           ∃ x : 𝒪[L]ˣ,
             Tendsto
                 (fun d : Nat =>
-                  ((normalBasisUnitCorrectionProduct (L := L) z d :
+                  ((qi (L := L) z d :
                     𝒪[L]ˣ) : 𝒪[L]))
                 atTop (nhds ((x : 𝒪[L]ˣ) : 𝒪[L])) ∧
-              x ∈ normalBasisUnitSet K L n := by
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_integerRingFieldSubmodule
+              x ∈ qC K L n := by
+  rcases zR
       (K := K) (L := L) with ⟨b, hb⟩
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_mul_mul_mem_self
+  rcases zu
       (K := K) (L := L) with ⟨cMul, hcMul⟩
   rcases exists_chosenBaseUniformizerPow_normalBasisLattice_isClosed
       (K := K) (L := L) with ⟨cClosed, hcClosed⟩
@@ -9251,15 +9251,15 @@ theorem exists_tendsto_normalBasisUnitCorrectionProduct
   have hcClosedn : cClosed ≤ n :=
     le_trans (le_trans (le_max_right cMul cClosed) hrest) hn
   let hmulLattice := hcMul n hcMuln
-  have hmul : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
-        u * v ∈ normalBasisUnitSet K L n := by
+  have hmul : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
+        u * v ∈ qC K L n := by
     intro u hu v hv
     exact normalBasisUnitSet_mul_mem
       (K := K) (L := L) hmulLattice hu hv
   rcases exists_tendsto_normalBasisUnitCorrectionProduct_principalUnit
       (K := K) (L := L) hb hbn z hz with ⟨x, hx⟩
-  let xu : 𝒪[L]ˣ := (x : principalUnits L 1)
+  let xu : 𝒪[L]ˣ := (x : qE L 1)
   refine ⟨xu, ?_, ?_⟩
   · exact hx
   · exact normalBasisUnitCorrectionProduct_limit_mem
@@ -9394,7 +9394,7 @@ variable (K L : Type u) [Field K] [ValuativeRel K] [Field L]
  
 theorem span_normalBasis_eq_normalBasisLattice :
     Submodule.span 𝒪[K] (Set.range (IsGalois.normalBasis K L)) =
-      normalBasisLattice K L := by
+      qA K L := by
   rw [normalBasisLattice_eq_span]
   congr 1
   ext y
@@ -9405,7 +9405,7 @@ theorem span_normalBasis_eq_normalBasisLattice :
     exact ⟨σ, IsGalois.normalBasis_apply (K := K) (L := L) σ⟩
 
 noncomputable def normalBasisLatticeBasis :
-    Module.Basis Gal(L / K) 𝒪[K] (normalBasisLattice K L) :=
+    Module.Basis Gal(L / K) 𝒪[K] (qA K L) :=
   ((IsGalois.normalBasis K L).restrictScalars 𝒪[K]).map
     (LinearEquiv.ofEq _ _
       (span_normalBasis_eq_normalBasisLattice K L))
@@ -9413,18 +9413,18 @@ noncomputable def normalBasisLatticeBasis :
 @[simp]
 theorem normalBasisLatticeBasis_apply (σ : Gal(L / K)) :
     ((normalBasisLatticeBasis K L σ :
-      normalBasisLattice K L) : L) = IsGalois.normalBasis K L σ := by
+      qA K L) : L) = IsGalois.normalBasis K L σ := by
   simp [normalBasisLatticeBasis, LinearEquiv.coe_ofEq_apply]
 section GradedCoordinates
 variable [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 def normalBasisLatticeMulPowLinearMap (n : Nat) :
-    normalBasisLattice K L →ₗ[𝒪[K]]
-      uniformizerPowerModule K L n (normalBasisLattice K L) where
+    qA K L →ₗ[𝒪[K]]
+      qB K L n (qA K L) where
   toFun x :=
-    ⟨algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x : L),
-      (mem_uniformizerPowerModule_iff
-        (K := K) (L := L) n (normalBasisLattice K L) _).2
+    ⟨algebraMap 𝒪[K] L (qD K ^ n) * (x : L),
+      (qN
+        (K := K) (L := L) n (qA K L) _).2
         ⟨x, x.2, rfl⟩⟩
   map_add' := by
     intro x y
@@ -9441,79 +9441,79 @@ theorem normalBasisLatticeMulPowLinearMap_bijective (n : Nat) :
   · intro x y hxy
     apply Subtype.ext
     have hxy' := congrArg Subtype.val hxy
-    change algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x : L) =
-      algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (y : L) at hxy'
-    have hπ : integerUniformizer K ^ n ≠ 0 :=
-      pow_ne_zero n (integerUniformizer_irreducible K).ne_zero
-    have hπL : algebraMap 𝒪[K] L (integerUniformizer K ^ n) ≠ 0 := by
+    change algebraMap 𝒪[K] L (qD K ^ n) * (x : L) =
+      algebraMap 𝒪[K] L (qD K ^ n) * (y : L) at hxy'
+    have hπ : qD K ^ n ≠ 0 :=
+      pow_ne_zero n (zF K).ne_zero
+    have hπL : algebraMap 𝒪[K] L (qD K ^ n) ≠ 0 := by
       change algebraMap K L
-          ((integerUniformizer K ^ n : 𝒪[K]) : K) ≠ 0
+          ((qD K ^ n : 𝒪[K]) : K) ≠ 0
       apply (map_ne_zero (algebraMap K L)).2
       intro h
       exact hπ ((IsFractionRing.injective 𝒪[K] K) h)
     exact mul_left_cancel₀ hπL hxy'
   · intro x
-    rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) n (normalBasisLattice K L) (x : L)).1 x.2 with
+    rcases (qN
+      (K := K) (L := L) n (qA K L) (x : L)).1 x.2 with
       ⟨y, hy, hxy⟩
     refine ⟨⟨y, hy⟩, ?_⟩
     apply Subtype.ext
     exact hxy
 
 noncomputable def normalBasisLatticeMulPowLinearEquiv (n : Nat) :
-    normalBasisLattice K L ≃ₗ[𝒪[K]]
-      uniformizerPowerModule K L n (normalBasisLattice K L) :=
+    qA K L ≃ₗ[𝒪[K]]
+      qB K L n (qA K L) :=
   LinearEquiv.ofBijective (normalBasisLatticeMulPowLinearMap K L n)
     (normalBasisLatticeMulPowLinearMap_bijective K L n)
 
-def normalBasisLatticeUniformizerSubmodule :
-    Submodule 𝒪[K] (normalBasisLattice K L) :=
-  (uniformizerPowerModule K L 1
-      (normalBasisLattice K L)).comap
-    (normalBasisLattice K L).subtype
+def qS :
+    Submodule 𝒪[K] (qA K L) :=
+  (qB K L 1
+      (qA K L)).comap
+    (qA K L).subtype
  
 theorem normalBasisLatticeUniformizerSubmodule_map_mulPow
     (n : Nat) :
-    (normalBasisLatticeUniformizerSubmodule K L).map
+    (qS K L).map
         (normalBasisLatticeMulPowLinearEquiv K L n :
-          normalBasisLattice K L →ₗ[𝒪[K]]
-            uniformizerPowerModule K L n
-              (normalBasisLattice K L)) =
-      chosenNormalBasisLatticeSuccSubmodule K L n := by
+          qA K L →ₗ[𝒪[K]]
+            qB K L n
+              (qA K L)) =
+      qU K L n := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    change algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (y : L) ∈
-      uniformizerPowerModule K L (n + 1)
-        (normalBasisLattice K L)
-    rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) 1 (normalBasisLattice K L) (y : L)).1 hy with
+    change algebraMap 𝒪[K] L (qD K ^ n) * (y : L) ∈
+      qB K L (n + 1)
+        (qA K L)
+    rcases (qN
+      (K := K) (L := L) 1 (qA K L) (y : L)).1 hy with
       ⟨z, hz, hzy⟩
-    refine (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) (n + 1) (normalBasisLattice K L) _).2
+    refine (qN
+      (K := K) (L := L) (n + 1) (qA K L) _).2
       ⟨z, hz, ?_⟩
     rw [← hzy]
     simp only [pow_succ, pow_zero, map_mul, one_mul]
     ring
   · intro hx
-    change (x : L) ∈ uniformizerPowerModule K L (n + 1)
-      (normalBasisLattice K L) at hx
-    rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) (n + 1) (normalBasisLattice K L) (x : L)).1 hx with
+    change (x : L) ∈ qB K L (n + 1)
+      (qA K L) at hx
+    rcases (qN
+      (K := K) (L := L) (n + 1) (qA K L) (x : L)).1 hx with
       ⟨z, hz, hzx⟩
-    let y : normalBasisLattice K L :=
-      ⟨algebraMap 𝒪[K] L (integerUniformizer K) * z, by
+    let y : qA K L :=
+      ⟨algebraMap 𝒪[K] L (qD K) * z, by
         simpa [Algebra.smul_def] using
-          (normalBasisLattice K L).smul_mem
-            (integerUniformizer K) hz⟩
-    have hy : y ∈ normalBasisLatticeUniformizerSubmodule K L := by
-      refine (mem_uniformizerPowerModule_iff
-        (K := K) (L := L) 1 (normalBasisLattice K L) (y : L)).2
+          (qA K L).smul_mem
+            (qD K) hz⟩
+    have hy : y ∈ qS K L := by
+      refine (qN
+        (K := K) (L := L) 1 (qA K L) (y : L)).2
         ⟨z, hz, ?_⟩
       simp [y]
     refine ⟨y, hy, ?_⟩
     apply Subtype.ext
-    change algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (y : L) =
+    change algebraMap 𝒪[K] L (qD K ^ n) * (y : L) =
       (x : L)
     rw [← hzx]
     simp only [y, pow_succ, map_mul]
@@ -9521,32 +9521,32 @@ theorem normalBasisLatticeUniformizerSubmodule_map_mulPow
 
 noncomputable def chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv
     (n : Nat) :
-    chosenNormalBasisLatticeSuccQuot K L n ≃ₗ[𝒪[K]]
-      (normalBasisLattice K L ⧸
-        normalBasisLatticeUniformizerSubmodule K L) :=
-  (chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv K L n).trans
+    qF K L n ≃ₗ[𝒪[K]]
+      (qA K L ⧸
+        qS K L) :=
+  (zt K L n).trans
     (Submodule.Quotient.equiv
-      (normalBasisLatticeUniformizerSubmodule K L)
-      (chosenNormalBasisLatticeSuccSubmodule K L n)
+      (qS K L)
+      (qU K L n)
       (normalBasisLatticeMulPowLinearEquiv K L n)
       (normalBasisLatticeUniformizerSubmodule_map_mulPow K L n)).symm
  
 @[simp]
-theorem chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_mk_mulPow
-    (n : Nat) (x : normalBasisLattice K L) :
+theorem zm
+    (n : Nat) (x : qA K L) :
     chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n
-        (chosenNormalBasisLatticeSuccQuotMk K L n
+        (qW K L n
           (normalBasisLatticeMulPowLinearEquiv K L n x)) =
       Submodule.Quotient.mk x := by
   let e := Submodule.Quotient.equiv
-    (normalBasisLatticeUniformizerSubmodule K L)
-    (chosenNormalBasisLatticeSuccSubmodule K L n)
+    (qS K L)
+    (qU K L n)
     (normalBasisLatticeMulPowLinearEquiv K L n)
     (normalBasisLatticeUniformizerSubmodule_map_mulPow K L n)
   change
     e.symm
-        (chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv K L n
-          (chosenNormalBasisLatticeSuccQuotMk K L n
+        (zt K L n
+          (qW K L n
             (normalBasisLatticeMulPowLinearEquiv K L n x))) =
       Submodule.Quotient.mk x
   rw [chosenNormalBasisLatticeSuccQuotConcreteLinearEquiv_mk]
@@ -9554,25 +9554,25 @@ theorem chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_mk_mulPo
   rw [LinearEquiv.apply_symm_apply]
   rfl
 
-def chosenNormalBasisCoordinateMaximalSubmodule :
+def ze :
     Submodule 𝒪[K] (Gal(L / K) → 𝒪[K]) :=
   Submodule.pi Set.univ (fun _ => (𝓂[K] : Ideal 𝒪[K]))
  
 theorem normalBasisLatticeUniformizerSubmodule_map_equivFun :
-    (normalBasisLatticeUniformizerSubmodule K L).map
+    (qS K L).map
         ((normalBasisLatticeBasis K L).equivFun :
-          normalBasisLattice K L →ₗ[𝒪[K]] (Gal(L / K) → 𝒪[K])) =
-      chosenNormalBasisCoordinateMaximalSubmodule K L := by
+          qA K L →ₗ[𝒪[K]] (Gal(L / K) → 𝒪[K])) =
+      ze K L := by
   ext f
   constructor
   · rintro ⟨x, hx, rfl⟩
-    rw [chosenNormalBasisCoordinateMaximalSubmodule, Submodule.mem_pi]
+    rw [ze, Submodule.mem_pi]
     intro σ _
-    rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) 1 (normalBasisLattice K L) (x : L)).1 hx with
+    rcases (qN
+      (K := K) (L := L) 1 (qA K L) (x : L)).1 hx with
       ⟨z, hz, hzx⟩
-    let zM : normalBasisLattice K L := ⟨z, hz⟩
-    have hx_eq : x = integerUniformizer K • zM := by
+    let zM : qA K L := ⟨z, hz⟩
+    have hx_eq : x = qD K • zM := by
       apply Subtype.ext
       simpa [Algebra.smul_def, zM] using hzx.symm
     rw [integerUniformizer_maximalIdeal_eq,
@@ -9582,7 +9582,7 @@ theorem normalBasisLatticeUniformizerSubmodule_map_equivFun :
     simp [mul_comm]
   · intro hf
     have hf' : ∀ σ : Gal(L / K),
-        ∃ c : 𝒪[K], c * integerUniformizer K = f σ := by
+        ∃ c : 𝒪[K], c * qD K = f σ := by
       intro σ
       have hσ := (Submodule.mem_pi.mp hf) σ (Set.mem_univ σ)
       rw [integerUniformizer_maximalIdeal_eq,
@@ -9590,15 +9590,15 @@ theorem normalBasisLatticeUniformizerSubmodule_map_equivFun :
       exact hσ
     let c : Gal(L / K) → 𝒪[K] := fun σ => Classical.choose (hf' σ)
     have hc (σ : Gal(L / K)) :
-        c σ * integerUniformizer K = f σ :=
+        c σ * qD K = f σ :=
       Classical.choose_spec (hf' σ)
-    let z : normalBasisLattice K L :=
+    let z : qA K L :=
       (normalBasisLatticeBasis K L).equivFun.symm c
-    let x : normalBasisLattice K L :=
-      integerUniformizer K • z
-    have hx : x ∈ normalBasisLatticeUniformizerSubmodule K L := by
-      refine (mem_uniformizerPowerModule_iff
-        (K := K) (L := L) 1 (normalBasisLattice K L) (x : L)).2
+    let x : qA K L :=
+      qD K • z
+    have hx : x ∈ qS K L := by
+      refine (qN
+        (K := K) (L := L) 1 (qA K L) (x : L)).2
         ⟨z, z.2, ?_⟩
       simp [x, Algebra.smul_def]
     refine ⟨x, hx, ?_⟩
@@ -9608,24 +9608,24 @@ theorem normalBasisLatticeUniformizerSubmodule_map_equivFun :
       (normalBasisLatticeBasis K L).equivFun.apply_symm_apply c
     calc
       (normalBasisLatticeBasis K L).equivFun x σ =
-          integerUniformizer K *
+          qD K *
             (normalBasisLatticeBasis K L).equivFun z σ := by
         simp [x]
-      _ = integerUniformizer K * c σ := by rw [hzcoord]
+      _ = qD K * c σ := by rw [hzcoord]
       _ = f σ := by rw [mul_comm, hc]
 
 noncomputable def normalBasisLatticeQuotCoordinateQuotLinearEquiv :
-    (normalBasisLattice K L ⧸
-        normalBasisLatticeUniformizerSubmodule K L) ≃ₗ[𝒪[K]]
-      ((Gal(L / K) → 𝒪[K]) ⧸ chosenNormalBasisCoordinateMaximalSubmodule K L) :=
+    (qA K L ⧸
+        qS K L) ≃ₗ[𝒪[K]]
+      ((Gal(L / K) → 𝒪[K]) ⧸ ze K L) :=
   Submodule.Quotient.equiv
-    (normalBasisLatticeUniformizerSubmodule K L)
-    (chosenNormalBasisCoordinateMaximalSubmodule K L)
+    (qS K L)
+    (ze K L)
     (normalBasisLatticeBasis K L).equivFun
     (normalBasisLatticeUniformizerSubmodule_map_equivFun K L)
 
 noncomputable def chosenNormalBasisCoordinateQuotPiLinearEquiv :
-    ((Gal(L / K) → 𝒪[K]) ⧸ chosenNormalBasisCoordinateMaximalSubmodule K L) ≃ₗ[𝒪[K]]
+    ((Gal(L / K) → 𝒪[K]) ⧸ ze K L) ≃ₗ[𝒪[K]]
       (Gal(L / K) → (𝒪[K] ⧸ (𝓂[K] : Ideal 𝒪[K]))) := by
   classical
   exact Submodule.quotientPi (fun _ : Gal(L / K) => (𝓂[K] : Ideal 𝒪[K]))
@@ -9649,7 +9649,7 @@ def chosenNormalBasisPiResidueInverseIndexAddEquiv :
     simp
 
 noncomputable def chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv (n : Nat) :
-    chosenNormalBasisLatticeSuccQuot K L n ≃+ (Gal(L / K) → 𝓀[K]) :=
+    qF K L n ≃+ (Gal(L / K) → 𝓀[K]) :=
   (chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n).toAddEquiv.trans
     ((normalBasisLatticeQuotCoordinateQuotLinearEquiv K L).toAddEquiv.trans
       ((chosenNormalBasisCoordinateQuotPiLinearEquiv K L).toAddEquiv.trans
@@ -9657,9 +9657,9 @@ noncomputable def chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv (n : Nat)
  
 @[simp]
 theorem chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_mk_mulPow
-    (n : Nat) (x : normalBasisLattice K L) (σ : Gal(L / K)) :
+    (n : Nat) (x : qA K L) (σ : Gal(L / K)) :
     chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n
-        (chosenNormalBasisLatticeSuccQuotMk K L n
+        (qW K L n
           (normalBasisLatticeMulPowLinearEquiv K L n x)) σ =
       IsLocalRing.residue 𝒪[K]
         ((normalBasisLatticeBasis K L).equivFun x σ⁻¹) := by
@@ -9672,13 +9672,13 @@ theorem chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_mk_mulPow
         ((normalBasisLatticeBasis K L).equivFun x σ⁻¹)) = _
   rfl
  
-def galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv (τ : Gal(L / K)) :
-    normalBasisLattice K L ≃ₗ[𝒪[K]]
-      normalBasisLattice K L where
+def qQ (τ : Gal(L / K)) :
+    qA K L ≃ₗ[𝒪[K]]
+      qA K L where
   toFun x := ⟨τ (x : L),
-    galoisGroup_apply_mem_normalBasisLattice (K := K) (L := L) τ x.2⟩
+    zZ (K := K) (L := L) τ x.2⟩
   invFun x := ⟨τ⁻¹ (x : L),
-    galoisGroup_apply_mem_normalBasisLattice (K := K) (L := L) τ⁻¹ x.2⟩
+    zZ (K := K) (L := L) τ⁻¹ x.2⟩
   left_inv x := by
     apply Subtype.ext
     exact τ.symm_apply_apply (x : L)
@@ -9693,10 +9693,10 @@ def galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv (τ : Gal(L / K)) :
     have ha : τ (algebraMap 𝒪[K] L a) = algebraMap 𝒪[K] L a := by
       change τ (algebraMap K L (a : K)) = algebraMap K L (a : K)
       exact τ.commutes (a : K)
-    change τ (((a • x : normalBasisLattice K L) : L)) =
-      ((a • (⟨τ (x : L), galoisGroup_apply_mem_normalBasisLattice
-        (K := K) (L := L) τ x.2⟩ : normalBasisLattice K L) :
-          normalBasisLattice K L) : L)
+    change τ (((a • x : qA K L) : L)) =
+      ((a • (⟨τ (x : L), zZ
+        (K := K) (L := L) τ x.2⟩ : qA K L) :
+          qA K L) : L)
     rw [Submodule.coe_smul, Submodule.coe_smul]
     rw [Algebra.smul_def, Algebra.smul_def]
     rw [map_mul, ha]
@@ -9704,37 +9704,37 @@ omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
  
 @[simp]
 theorem galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv_apply_coe
-    (τ : Gal(L / K)) (x : normalBasisLattice K L) :
-    ((galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x :
-      normalBasisLattice K L) : L) = τ (x : L) :=
+    (τ : Gal(L / K)) (x : qA K L) :
+    ((qQ K L τ x :
+      qA K L) : L) = τ (x : L) :=
   rfl
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
  
 @[simp]
 theorem galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv_one_apply
-    (x : normalBasisLattice K L) :
-    galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L 1 x = x := by
+    (x : qA K L) :
+    qQ K L 1 x = x := by
   apply Subtype.ext
   rfl
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
  
 @[simp]
 theorem galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv_mul_apply
-    (τ υ : Gal(L / K)) (x : normalBasisLattice K L) :
-    galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L (τ * υ) x =
-      galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ
-        (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L υ x) := by
+    (τ υ : Gal(L / K)) (x : qA K L) :
+    qQ K L (τ * υ) x =
+      qQ K L τ
+        (qQ K L υ x) := by
   apply Subtype.ext
   rfl
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
 
 theorem normalBasisLatticeBasis_equivFun_galoisGroup
-    (τ σ : Gal(L / K)) (x : normalBasisLattice K L) :
+    (τ σ : Gal(L / K)) (x : qA K L) :
     (normalBasisLatticeBasis K L).equivFun
-        (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x) σ =
+        (qQ K L τ x) σ =
       (normalBasisLatticeBasis K L).equivFun x (τ⁻¹ * σ) := by
   let b := normalBasisLatticeBasis K L
-  let f := galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ
+  let f := qQ K L τ
   let e : Gal(L / K) ≃ Gal(L / K) := Equiv.mulLeft τ⁻¹
   have hbmap : b.map f = b.reindex e := by
     ext ρ
@@ -9763,47 +9763,47 @@ theorem normalBasisLatticeBasis_equivFun_galoisGroup
  
 theorem normalBasisLatticeUniformizerSubmodule_map_galoisGroup
     (τ : Gal(L / K)) :
-    (normalBasisLatticeUniformizerSubmodule K L).map
-        (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ :
-          normalBasisLattice K L →ₗ[𝒪[K]]
-            normalBasisLattice K L) =
-      normalBasisLatticeUniformizerSubmodule K L := by
+    (qS K L).map
+        (qQ K L τ :
+          qA K L →ₗ[𝒪[K]]
+            qA K L) =
+      qS K L := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    rcases (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) 1 (normalBasisLattice K L) (y : L)).1 hy with
+    rcases (qN
+      (K := K) (L := L) 1 (qA K L) (y : L)).1 hy with
       ⟨z, hz, hzy⟩
-    refine (mem_uniformizerPowerModule_iff
-      (K := K) (L := L) 1 (normalBasisLattice K L) _).2
-      ⟨τ z, galoisGroup_apply_mem_normalBasisLattice
+    refine (qN
+      (K := K) (L := L) 1 (qA K L) _).2
+      ⟨τ z, zZ
         (K := K) (L := L) τ hz, ?_⟩
-    change algebraMap 𝒪[K] L (integerUniformizer K ^ 1) * τ z = τ (y : L)
+    change algebraMap 𝒪[K] L (qD K ^ 1) * τ z = τ (y : L)
     rw [← hzy, map_mul]
     congr 1
     change algebraMap K L
-        ((integerUniformizer K ^ 1 : 𝒪[K]) : K) =
+        ((qD K ^ 1 : 𝒪[K]) : K) =
       τ (algebraMap K L
-        ((integerUniformizer K ^ 1 : 𝒪[K]) : K))
+        ((qD K ^ 1 : 𝒪[K]) : K))
     exact (τ.commutes _).symm
   · intro hx
-    let y := galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ⁻¹ x
-    have hy : y ∈ normalBasisLatticeUniformizerSubmodule K L := by
-      rcases (mem_uniformizerPowerModule_iff
-        (K := K) (L := L) 1 (normalBasisLattice K L) (x : L)).1 hx with
+    let y := qQ K L τ⁻¹ x
+    have hy : y ∈ qS K L := by
+      rcases (qN
+        (K := K) (L := L) 1 (qA K L) (x : L)).1 hx with
         ⟨z, hz, hzx⟩
-      refine (mem_uniformizerPowerModule_iff
-        (K := K) (L := L) 1 (normalBasisLattice K L) (y : L)).2
-        ⟨τ⁻¹ z, galoisGroup_apply_mem_normalBasisLattice
+      refine (qN
+        (K := K) (L := L) 1 (qA K L) (y : L)).2
+        ⟨τ⁻¹ z, zZ
           (K := K) (L := L) τ⁻¹ hz, ?_⟩
-      change algebraMap 𝒪[K] L (integerUniformizer K ^ 1) * τ⁻¹ z =
+      change algebraMap 𝒪[K] L (qD K ^ 1) * τ⁻¹ z =
         τ⁻¹ (x : L)
       rw [← hzx, map_mul]
       congr 1
       change algebraMap K L
-          ((integerUniformizer K ^ 1 : 𝒪[K]) : K) =
+          ((qD K ^ 1 : 𝒪[K]) : K) =
         τ⁻¹ (algebraMap K L
-          ((integerUniformizer K ^ 1 : 𝒪[K]) : K))
+          ((qD K ^ 1 : 𝒪[K]) : K))
       exact ((τ⁻¹).commutes _).symm
     refine ⟨y, hy, ?_⟩
     apply Subtype.ext
@@ -9811,57 +9811,57 @@ theorem normalBasisLatticeUniformizerSubmodule_map_galoisGroup
  
 noncomputable def galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv
     (τ : Gal(L / K)) :
-    (normalBasisLattice K L ⧸
-        normalBasisLatticeUniformizerSubmodule K L) ≃ₗ[𝒪[K]]
-      (normalBasisLattice K L ⧸
-        normalBasisLatticeUniformizerSubmodule K L) :=
+    (qA K L ⧸
+        qS K L) ≃ₗ[𝒪[K]]
+      (qA K L ⧸
+        qS K L) :=
   Submodule.Quotient.equiv
-    (normalBasisLatticeUniformizerSubmodule K L)
-    (normalBasisLatticeUniformizerSubmodule K L)
-    (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ)
+    (qS K L)
+    (qS K L)
+    (qQ K L τ)
     (normalBasisLatticeUniformizerSubmodule_map_galoisGroup K L τ)
  
 @[simp]
-theorem galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk
-    (τ : Gal(L / K)) (x : normalBasisLattice K L) :
+theorem zH
+    (τ : Gal(L / K)) (x : qA K L) :
     galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv K L τ
         (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk
-        (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x) :=
+        (qQ K L τ x) :=
   rfl
 
 noncomputable def galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv
     (n : Nat) (τ : Gal(L / K)) :
-    chosenNormalBasisLatticeSuccQuot K L n ≃+
-      chosenNormalBasisLatticeSuccQuot K L n :=
+    qF K L n ≃+
+      qF K L n :=
   (chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n).toAddEquiv.trans
     ((galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv K L τ).toAddEquiv.trans
       (chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n).symm.toAddEquiv)
  
 @[simp]
 theorem galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv_mk_mulPow
-    (n : Nat) (τ : Gal(L / K)) (x : normalBasisLattice K L) :
+    (n : Nat) (τ : Gal(L / K)) (x : qA K L) :
     galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n τ
-        (chosenNormalBasisLatticeSuccQuotMk K L n
+        (qW K L n
           (normalBasisLatticeMulPowLinearEquiv K L n x)) =
-      chosenNormalBasisLatticeSuccQuotMk K L n
+      qW K L n
         (normalBasisLatticeMulPowLinearEquiv K L n
-          (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x)) := by
+          (qQ K L τ x)) := by
   let e := chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n
   change e.symm
       (galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv K L τ
-        (e (chosenNormalBasisLatticeSuccQuotMk K L n
+        (e (qW K L n
           (normalBasisLatticeMulPowLinearEquiv K L n x)))) = _
-  rw [chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_mk_mulPow,
-    galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk]
+  rw [zm,
+    zH]
   apply e.injective
   rw [LinearEquiv.apply_symm_apply,
-    chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_mk_mulPow]
+    zm]
  
 @[simp]
-theorem chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGroup
+theorem zE
     (n : Nat) (τ : Gal(L / K))
-    (q : chosenNormalBasisLatticeSuccQuot K L n) :
+    (q : qF K L n) :
     chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n
         (galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n τ q) =
       galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv K L τ
@@ -9872,36 +9872,36 @@ theorem chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGr
   exact e.apply_symm_apply _
 
 theorem normalBasisLatticeMulPowLinearEquiv_galoisGroup_apply_coe
-    (n : Nat) (τ : Gal(L / K)) (x : normalBasisLattice K L) :
+    (n : Nat) (τ : Gal(L / K)) (x : qA K L) :
     ((normalBasisLatticeMulPowLinearEquiv K L n
-      (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x) :
-        uniformizerPowerModule K L n
-          (normalBasisLattice K L)) : L) =
+      (qQ K L τ x) :
+        qB K L n
+          (qA K L)) : L) =
       τ ((normalBasisLatticeMulPowLinearEquiv K L n x :
-        uniformizerPowerModule K L n
-          (normalBasisLattice K L)) : L) := by
-  change algebraMap 𝒪[K] L (integerUniformizer K ^ n) * τ (x : L) =
-    τ (algebraMap 𝒪[K] L (integerUniformizer K ^ n) * (x : L))
+        qB K L n
+          (qA K L)) : L) := by
+  change algebraMap 𝒪[K] L (qD K ^ n) * τ (x : L) =
+    τ (algebraMap 𝒪[K] L (qD K ^ n) * (x : L))
   rw [map_mul]
   congr 1
-  change algebraMap K L ((integerUniformizer K ^ n : 𝒪[K]) : K) =
-    τ (algebraMap K L ((integerUniformizer K ^ n : 𝒪[K]) : K))
+  change algebraMap K L ((qD K ^ n : 𝒪[K]) : K) =
+    τ (algebraMap K L ((qD K ^ n : 𝒪[K]) : K))
   exact (τ.commutes _).symm
 
 noncomputable abbrev galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction
     (n : Nat) :
-    DistribMulAction Gal(L / K) (chosenNormalBasisLatticeSuccQuot K L n) where
+    DistribMulAction Gal(L / K) (qF K L n) where
   smul τ q := galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n τ q
   one_smul := by
     intro q
     change galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n 1 q = q
     let e := chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n
     apply e.injective
-    rw [chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGroup]
+    rw [zE]
     refine Submodule.Quotient.induction_on
-      (normalBasisLatticeUniformizerSubmodule K L) (e q) ?_
+      (qS K L) (e q) ?_
     intro x
-    rw [galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk,
+    rw [zH,
       galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv_one_apply]
   mul_smul := by
     intro τ υ q
@@ -9910,15 +9910,15 @@ noncomputable abbrev galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction
         (galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n υ q)
     let e := chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv K L n
     apply e.injective
-    rw [chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGroup,
-      chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGroup,
-      chosenNormalBasisLatticeSuccQuotToIntegerLatticeQuotLinearEquiv_galoisGroup]
+    rw [zE,
+      zE,
+      zE]
     refine Submodule.Quotient.induction_on
-      (normalBasisLatticeUniformizerSubmodule K L) (e q) ?_
+      (qS K L) (e q) ?_
     intro x
-    rw [galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk,
-      galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk,
-      galoisGroupChosenNormalBasisIntegerLatticeQuotLinearEquiv_mk,
+    rw [zH,
+      zH,
+      zH,
       galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv_mul_apply]
   smul_zero := by
     intro τ
@@ -9928,35 +9928,35 @@ noncomputable abbrev galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction
     exact (galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv K L n τ).map_add q r
  
 @[simp]
-theorem galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction_smul_mk_mulPow
-    (n : Nat) (τ : Gal(L / K)) (x : normalBasisLattice K L) :
+theorem zk
+    (n : Nat) (τ : Gal(L / K)) (x : qA K L) :
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
-    τ • chosenNormalBasisLatticeSuccQuotMk K L n
+    τ • qW K L n
         (normalBasisLatticeMulPowLinearEquiv K L n x) =
-      chosenNormalBasisLatticeSuccQuotMk K L n
+      qW K L n
         (normalBasisLatticeMulPowLinearEquiv K L n
-          (galoisGroupChosenNormalBasisIntegerLatticeLinearEquiv K L τ x)) :=
+          (qQ K L τ x)) :=
   galoisGroupChosenNormalBasisLatticeSuccQuotAddEquiv_mk_mulPow K L n τ x
 
 theorem chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_commutes
     (n : Nat) (τ : Gal(L / K))
-    (q : chosenNormalBasisLatticeSuccQuot K L n) (σ : Gal(L / K)) :
+    (q : qF K L n) (σ : Gal(L / K)) :
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
     chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n (τ • q) σ =
       chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n q (σ * τ) := by
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
-  refine chosenNormalBasisLatticeSuccQuot.inductionOn K L n
+  refine qF.inductionOn K L n
     (motive := fun q =>
       chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n (τ • q) σ =
         chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n q (σ * τ))
     q ?_
   intro z
-  let x : normalBasisLattice K L :=
+  let x : qA K L :=
     (normalBasisLatticeMulPowLinearEquiv K L n).symm z
   have hz : normalBasisLatticeMulPowLinearEquiv K L n x = z :=
     (normalBasisLatticeMulPowLinearEquiv K L n).apply_symm_apply z
   rw [← hz,
-    galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction_smul_mk_mulPow,
+    zk,
     chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_mk_mulPow,
     chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_mk_mulPow,
     normalBasisLatticeBasis_equivFun_galoisGroup]
@@ -9966,13 +9966,13 @@ theorem chosenNormalBasisLatticeSuccQuot_herbrandH0_subsingleton (n : Nat) :
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
     letI :=
       CyclicCohomology.ProfiniteCohomology.Herbrand.multiplicativeMulDistribMulActionOfDistribMulAction
-        Gal(L / K) (chosenNormalBasisLatticeSuccQuot K L n)
+        Gal(L / K) (qF K L n)
     Subsingleton (CyclicCohomology.ProfiniteCohomology.Herbrand.HerbrandH0
-      Gal(L / K) (Multiplicative (chosenNormalBasisLatticeSuccQuot K L n))) := by
+      Gal(L / K) (Multiplicative (qF K L n))) := by
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
   exact
     CyclicCohomology.ProfiniteCohomology.Herbrand.herbrandH0_subsingleton_of_addEquiv_rightRegularFunction
-      (G := Gal(L / K)) (M := chosenNormalBasisLatticeSuccQuot K L n) (D := 𝓀[K])
+      (G := Gal(L / K)) (M := qF K L n) (D := 𝓀[K])
       (chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n)
       (chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_commutes K L n)
 
@@ -9982,13 +9982,13 @@ theorem chosenNormalBasisLatticeSuccQuot_herbrandHMinusOne_subsingleton
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
     letI :=
       CyclicCohomology.ProfiniteCohomology.Herbrand.multiplicativeMulDistribMulActionOfDistribMulAction
-        Gal(L / K) (chosenNormalBasisLatticeSuccQuot K L n)
+        Gal(L / K) (qF K L n)
     Subsingleton (CyclicCohomology.ProfiniteCohomology.Herbrand.HerbrandHMinusOne
-      Gal(L / K) (Multiplicative (chosenNormalBasisLatticeSuccQuot K L n)) τ) := by
+      Gal(L / K) (Multiplicative (qF K L n)) τ) := by
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
   exact
     CyclicCohomology.ProfiniteCohomology.Herbrand.herbrandHMinusOne_subsingleton_of_addEquiv_rightRegularFunction
-      (G := Gal(L / K)) (M := chosenNormalBasisLatticeSuccQuot K L n) (D := 𝓀[K])
+      (G := Gal(L / K)) (M := qF K L n) (D := 𝓀[K])
       τ hgen (chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv K L n)
       (chosenNormalBasisLatticeSuccQuotRightRegularAddEquiv_commutes K L n)
 end GradedCoordinates
@@ -10013,19 +10013,19 @@ omit [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation 
 
 theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_injective
     {n : Nat} {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1))
+      qC K L (n + 1))
     (hV : Vsucc ≤ Vn)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L)) :
+          qB K L (n + 1)
+            (qA K L)) :
     Function.Injective
-      (normalBasisUnitSuccQuotToLatticeSuccQuotHom
+      (zD
         K L n hVn hVsucc hV hmul_error) := by
   rw [← MonoidHom.ker_eq_bot_iff]
   apply le_antisymm
@@ -10033,32 +10033,32 @@ theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_injective
     rw [Subgroup.mem_bot]
     revert hq
     refine
-      normalBasisUnitSuccQuot.inductionOn
+      qg.inductionOn
         (L := L) hV
         (motive := fun q =>
-          q ∈ (normalBasisUnitSuccQuotToLatticeSuccQuotHom
+          q ∈ (zD
             K L n hVn hVsucc hV hmul_error).ker → q = 1)
         q ?_
     intro u hu
     rw [MonoidHom.mem_ker] at hu
-    change normalBasisUnitSuccQuotToLatticeSuccQuotHom
+    change zD
         K L n hVn hVsucc hV hmul_error
-        (normalBasisUnitSuccQuotMk (L := L) hV u) = 1 at hu
+        (qJ (L := L) hV u) = 1 at hu
     rw [normalBasisUnitSuccQuotToLatticeSuccQuotHom_mk] at hu
-    have hu_n : (u : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L n := by
+    have hu_n : (u : 𝒪[L]ˣ) ∈ qC K L n := by
       exact hVn ▸ u.2
     have hzero :
-        normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ) hu_n = 0 := by
+        qZ K L n (u : 𝒪[L]ˣ) hu_n = 0 := by
       have h := congrArg
-        (fun x : Multiplicative (chosenNormalBasisLatticeSuccQuot K L n) => x.toAdd) hu
+        (fun x : Multiplicative (qF K L n) => x.toAdd) hu
       change
-        normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ) hu_n = 0 at h
+        qZ K L n (u : 𝒪[L]ˣ) hu_n = 0 at h
       exact h
     have hu_succ :
-        (u : 𝒪[L]ˣ) ∈ normalBasisUnitSet K L (n + 1) :=
+        (u : 𝒪[L]ˣ) ∈ qC K L (n + 1) :=
       (normalBasisUnitLatticeClass_eq_zero_iff
         (K := K) (L := L) (u : 𝒪[L]ˣ) hu_n).1 hzero
-    change normalBasisUnitSuccQuotMk (L := L) hV u = 1
+    change qJ (L := L) hV u = 1
     rw [normalBasisUnitSuccQuotMk_eq_one_iff]
     change (u : 𝒪[L]ˣ) ∈ (Vsucc : Set 𝒪[L]ˣ)
     rw [hVsucc]
@@ -10067,38 +10067,38 @@ theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_injective
 
 theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_surjective_of_le_maximalIdeal
     {n : Nat} {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1))
+      qC K L (n + 1))
     (hV : Vsucc ≤ Vn)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L))
-    (hle : uniformizerPowerModule K L n
-        (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L) :
+          qB K L (n + 1)
+            (qA K L))
+    (hle : qB K L n
+        (qA K L) ≤
+      qv K L) :
     Function.Surjective
-      (normalBasisUnitSuccQuotToLatticeSuccQuotHom
+      (zD
         K L n hVn hVsucc hV hmul_error) := by
   intro y
-  let yadd : chosenNormalBasisLatticeSuccQuot K L n := Multiplicative.toAdd y
-  suffices ∃ q : normalBasisUnitSuccQuot (L := L) hV,
-      normalBasisUnitSuccQuotToLatticeSuccQuotHom
+  let yadd : qF K L n := Multiplicative.toAdd y
+  suffices ∃ q : qg (L := L) hV,
+      zD
           K L n hVn hVsucc hV hmul_error q = Multiplicative.ofAdd yadd by
     simpa [yadd] using this
-  refine chosenNormalBasisLatticeSuccQuot.inductionOn K L n
+  refine qF.inductionOn K L n
     (motive := fun yadd =>
-      ∃ q : normalBasisUnitSuccQuot (L := L) hV,
-        normalBasisUnitSuccQuotToLatticeSuccQuotHom
+      ∃ q : qg (L := L) hV,
+        zD
             K L n hVn hVsucc hV hmul_error q =
           Multiplicative.ofAdd yadd)
     yadd ?_
   intro x
-  have hxmax : (x : L) ∈ maximalIdealFieldSubmodule K L := hle x.2
+  have hxmax : (x : L) ∈ qv K L := hle x.2
   rcases (mem_maximalIdealFieldSubmodule_iff
       (K := K) (L := L) (x : L)).1 hxmax with ⟨a, ha, hax⟩
   have ha_pow : a ∈ (𝓂[L] ^ (1 : Nat) : Ideal 𝒪[L]) := by
@@ -10112,44 +10112,44 @@ theorem normalBasisUnitSuccQuotToLatticeSuccQuotHom_surjective_of_le_maximalIdea
       (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) = (x : L)) := by
     rw [huval]
     simpa using hax
-  have hu_set : u ∈ normalBasisUnitSet K L n := by
-    rw [mem_normalBasisUnitSet_iff, hu_sub_one]
+  have hu_set : u ∈ qC K L n := by
+    rw [zj, hu_sub_one]
     exact x.2
   have huVn : u ∈ Vn := by
     change u ∈ (Vn : Set 𝒪[L]ˣ)
     rw [hVn]
     exact hu_set
   let ux : Vn := ⟨u, huVn⟩
-  refine ⟨normalBasisUnitSuccQuotMk (L := L) hV ux, ?_⟩
+  refine ⟨qJ (L := L) hV ux, ?_⟩
   rw [normalBasisUnitSuccQuotToLatticeSuccQuotHom_mk]
   change Multiplicative.ofAdd
-      (normalBasisUnitLatticeClass K L n u hu_set) =
-    Multiplicative.ofAdd (chosenNormalBasisLatticeSuccQuotMk K L n x)
+      (qZ K L n u hu_set) =
+    Multiplicative.ofAdd (qW K L n x)
   congr 1
-  rw [normalBasisUnitLatticeClass]
-  exact congrArg (chosenNormalBasisLatticeSuccQuotMk K L n)
+  rw [qZ]
+  exact congrArg (qW K L n)
     (Subtype.ext hu_sub_one)
 
 noncomputable def normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
     {n : Nat} {Vn Vsucc : Subgroup 𝒪[L]ˣ}
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1))
+      qC K L (n + 1))
     (hV : Vsucc ≤ Vn)
-    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ normalBasisUnitSet K L n →
-      ∀ v : 𝒪[L]ˣ, v ∈ normalBasisUnitSet K L n →
+    (hmul_error : ∀ u : 𝒪[L]ˣ, u ∈ qC K L n →
+      ∀ v : 𝒪[L]ˣ, v ∈ qC K L n →
         (((((u * v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) -
             (((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L) +
               ((((v : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L))) ∈
-          uniformizerPowerModule K L (n + 1)
-            (normalBasisLattice K L))
-    (hle : uniformizerPowerModule K L n
-        (normalBasisLattice K L) ≤
-      maximalIdealFieldSubmodule K L) :
-    normalBasisUnitSuccQuot (L := L) hV ≃*
-      Multiplicative (chosenNormalBasisLatticeSuccQuot K L n) :=
+          qB K L (n + 1)
+            (qA K L))
+    (hle : qB K L n
+        (qA K L) ≤
+      qv K L) :
+    qg (L := L) hV ≃*
+      Multiplicative (qF K L n) :=
   MulEquiv.ofBijective
-    (normalBasisUnitSuccQuotToLatticeSuccQuotHom
+    (zD
       K L n hVn hVsucc hV hmul_error)
     ⟨normalBasisUnitSuccQuotToLatticeSuccQuotHom_injective
         (K := K) (L := L) hVn hVsucc hV hmul_error,
@@ -10162,21 +10162,21 @@ theorem exists_normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∃ Vn Vsucc : Subgroup 𝒪[L]ˣ,
         ∃ hV : Vsucc ≤ Vn,
-          ∃ hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n,
-            (Vsucc : Set 𝒪[L]ˣ) = normalBasisUnitSet K L (n + 1) ∧
-              ∃ Φ : normalBasisUnitSuccQuot (L := L) hV ≃*
-                  Multiplicative (chosenNormalBasisLatticeSuccQuot K L n),
-                Vn ≤ principalUnits L 1 ∧
+          ∃ hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n,
+            (Vsucc : Set 𝒪[L]ˣ) = qC K L (n + 1) ∧
+              ∃ Φ : qg (L := L) hV ≃*
+                  Multiplicative (qF K L n),
+                Vn ≤ qE L 1 ∧
                   ∀ u : Vn,
-                    Φ (normalBasisUnitSuccQuotMk (L := L) hV u) =
+                    Φ (qJ (L := L) hV u) =
                       Multiplicative.ofAdd
-                        (normalBasisUnitLatticeClass K L n
+                        (qZ K L n
                           (u : 𝒪[L]ˣ) (by exact hVn ▸ u.2)) := by
   rcases exists_normalBasisUnitSubgroupSuccPair
       (K := K) (L := L) with ⟨c₁, hc₁⟩
   rcases exists_normalBasisUnitSet_mul_error_mem_succ
       (K := K) (L := L) with ⟨c₂, hc₂⟩
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_maximalIdeal_and_mul_closed
+  rcases zP
       (K := K) (L := L) with ⟨c₃, hc₃⟩
   refine ⟨max c₁ (max c₂ c₃), ?_⟩
   intro n hn
@@ -10191,8 +10191,8 @@ theorem exists_normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
   rcases hc₁ n hc₁n with ⟨Vn, Vsucc, hVn, hVsucc, hV, hVnle⟩
   let hmul_error := hc₂ n hc₂n
   let hle := (hc₃ n hc₃n).1
-  let Φ : normalBasisUnitSuccQuot (L := L) hV ≃*
-      Multiplicative (chosenNormalBasisLatticeSuccQuot K L n) :=
+  let Φ : qg (L := L) hV ≃*
+      Multiplicative (qF K L n) :=
     normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
       K L hVn hVsucc hV hmul_error hle
   refine ⟨Vn, Vsucc, hV, hVn, hVsucc, Φ, hVnle, ?_⟩
@@ -10221,29 +10221,29 @@ variable (K L : Type u) [Field K] [Field L] [Algebra K L]
 
 theorem normalBasisUnitLatticeClass_galoisGroup
     (n : Nat) (sigma : Gal(L / K)) (u : 𝒪[L]ˣ)
-    (hu : u ∈ normalBasisUnitSet K L n) :
-    letI := integralUnitAction K L
+    (hu : u ∈ qC K L n) :
+    letI := qM K L
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
-    normalBasisUnitLatticeClass K L n (sigma • u)
-        (galoisGroup_smul_mem_normalBasisUnitSet
+    qZ K L n (sigma • u)
+        (zx
           (K := K) (L := L) n sigma hu) =
-      sigma • normalBasisUnitLatticeClass K L n u hu := by
-  let := integralUnitAction K L
+      sigma • qZ K L n u hu := by
+  let := qM K L
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
-  let y : uniformizerPowerModule K L n
-      (normalBasisLattice K L) :=
+  let y : qB K L n
+      (qA K L) :=
     ⟨((((u : 𝒪[L]ˣ) : 𝒪[L]) - 1 : 𝒪[L]) : L), hu⟩
-  let x : normalBasisLattice K L :=
+  let x : qA K L :=
     (normalBasisLatticeMulPowLinearEquiv K L n).symm y
   have hxy : normalBasisLatticeMulPowLinearEquiv K L n x = y :=
     (normalBasisLatticeMulPowLinearEquiv K L n).apply_symm_apply y
-  rw [normalBasisUnitLatticeClass,
-    normalBasisUnitLatticeClass]
-  change chosenNormalBasisLatticeSuccQuotMk K L n _ =
-    sigma • chosenNormalBasisLatticeSuccQuotMk K L n y
+  rw [qZ,
+    qZ]
+  change qW K L n _ =
+    sigma • qW K L n y
   rw [← hxy,
-    galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction_smul_mk_mulPow]
-  apply congrArg (chosenNormalBasisLatticeSuccQuotMk K L n)
+    zk]
+  apply congrArg (qW K L n)
   apply Subtype.ext
   have hfield := normalBasisLatticeMulPowLinearEquiv_galoisGroup_apply_coe
     K L n sigma x
@@ -10251,84 +10251,84 @@ theorem normalBasisUnitLatticeClass_galoisGroup
   simpa [y, integralUnitAction_smul,
     map_sub, map_one] using hfield.symm
 
-abbrev normalBasisUnitSuccQuotMulDistribMulAction
+abbrev zf
     (n : Nat) {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn)
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1)) :
+      qC K L (n + 1)) :
     MulDistribMulAction (Gal(L / K))
-      (normalBasisUnitSuccQuot (L := L) hV) := by
-  letI := integralUnitAction K L
-  letI := normalBasisUnitSubgroupMulDistribMulAction
+      (qg (L := L) hV) := by
+  letI := qM K L
+  letI := qK
     K L n Vn hVn
   change MulDistribMulAction (Gal(L / K))
-    (Vn ⧸ normalBasisUnitSuccSubgroup (L := L) hV)
+    (Vn ⧸ zA (L := L) hV)
   exact quotientMulDistribMulActionOfSubgroupStable
     (Gal(L / K)) Vn
-    (normalBasisUnitSuccSubgroup (L := L) hV) (by
+    (zA (L := L) hV) (by
       intro sigma a ha
       apply (mem_normalBasisUnitSuccSubgroup_iff
         (L := L) hV (sigma • a)).2
       change (sigma • (a : 𝒪[L]ˣ)) ∈ (Vsucc : Set 𝒪[L]ˣ)
       rw [hVsucc]
-      apply galoisGroup_smul_mem_normalBasisUnitSet
+      apply zx
         (K := K) (L := L) (n + 1) sigma
       rw [← hVsucc]
       exact (mem_normalBasisUnitSuccSubgroup_iff
         (L := L) hV a).1 ha)
  
 @[simp]
-theorem normalBasisUnitSuccQuotMulDistribMulAction_smul_mk
+theorem zT
     (n : Nat) {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn)
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1))
+      qC K L (n + 1))
     (sigma : Gal(L / K)) (u : Vn) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction
+    letI := qK
       K L n Vn hVn
-    letI := normalBasisUnitSuccQuotMulDistribMulAction
+    letI := zf
       K L n hV hVn hVsucc
-    sigma • normalBasisUnitSuccQuotMk (L := L) hV u =
-      normalBasisUnitSuccQuotMk (L := L) hV (sigma • u) :=
+    sigma • qJ (L := L) hV u =
+      qJ (L := L) hV (sigma • u) :=
   rfl
 
-theorem normalBasisUnitSuccQuotMulEquiv_galoisGroup
+theorem zo
     (n : Nat) {Vn Vsucc : Subgroup 𝒪[L]ˣ} (hV : Vsucc ≤ Vn)
-    (hVn : (Vn : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n)
+    (hVn : (Vn : Set 𝒪[L]ˣ) = qC K L n)
     (hVsucc : (Vsucc : Set 𝒪[L]ˣ) =
-      normalBasisUnitSet K L (n + 1))
-    (Phi : normalBasisUnitSuccQuot (L := L) hV ≃*
-      Multiplicative (chosenNormalBasisLatticeSuccQuot K L n))
+      qC K L (n + 1))
+    (Phi : qg (L := L) hV ≃*
+      Multiplicative (qF K L n))
     (hPhi : ∀ u : Vn,
-      Phi (normalBasisUnitSuccQuotMk (L := L) hV u) =
+      Phi (qJ (L := L) hV u) =
         Multiplicative.ofAdd
-          (normalBasisUnitLatticeClass K L n (u : 𝒪[L]ˣ)
+          (qZ K L n (u : 𝒪[L]ˣ)
             (by exact hVn ▸ u.2)))
     (sigma : Gal(L / K))
-    (q : normalBasisUnitSuccQuot (L := L) hV) :
-    letI := normalBasisUnitSubgroupMulDistribMulAction
+    (q : qg (L := L) hV) :
+    letI := qK
       K L n Vn hVn
-    letI := normalBasisUnitSuccQuotMulDistribMulAction
+    letI := zf
       K L n hV hVn hVsucc
     letI := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
     letI := multiplicativeMulDistribMulActionOfDistribMulAction
-      (Gal(L / K)) (chosenNormalBasisLatticeSuccQuot K L n)
+      (Gal(L / K)) (qF K L n)
     Phi (sigma • q) = sigma • Phi q := by
-  let := integralUnitAction K L
-  let := normalBasisUnitSubgroupMulDistribMulAction
+  let := qM K L
+  let := qK
     K L n Vn hVn
-  let := normalBasisUnitSuccQuotMulDistribMulAction
+  let := zf
     K L n hV hVn hVsucc
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L n
   let := multiplicativeMulDistribMulActionOfDistribMulAction
-    (Gal(L / K)) (chosenNormalBasisLatticeSuccQuot K L n)
+    (Gal(L / K)) (qF K L n)
   refine
-    normalBasisUnitSuccQuot.inductionOn
+    qg.inductionOn
       (L := L) hV
       (motive := fun q => Phi (sigma • q) = sigma • Phi q)
       q ?_
   intro u
-  rw [normalBasisUnitSuccQuotMulDistribMulAction_smul_mk,
+  rw [zT,
     hPhi, hPhi]
   exact congrArg Multiplicative.ofAdd
     (normalBasisUnitLatticeClass_galoisGroup
@@ -10337,63 +10337,63 @@ theorem normalBasisUnitSuccQuotMulEquiv_galoisGroup
 theorem exists_normalBasisUnit_h0_oneStep_lifting
     [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [Module.Finite 𝒪[K] 𝒪[L]] :
-    letI := integralUnitAction K L
+    letI := qM K L
     ∃ c : Nat, ∀ k : Nat, c ≤ k → ∀ a : 𝒪[L]ˣ,
-      a ∈ normalBasisUnitSet K L k →
+      a ∈ qC K L k →
       (∀ sigma : Gal(L / K), sigma • a = a) →
       ∃ b a' : 𝒪[L]ˣ,
-        b ∈ normalBasisUnitSet K L k ∧
-        a' ∈ normalBasisUnitSet K L (k + 1) ∧
+        b ∈ qC K L k ∧
+        a' ∈ qC K L (k + 1) ∧
         (∀ sigma : Gal(L / K), sigma • a' = a') ∧
         a = tateNorm (Gal(L / K)) 𝒪[L]ˣ b * a' := by
-  let := integralUnitAction K L
+  let := qM K L
   rcases exists_normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
       (K := K) (L := L) with ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro k hck a ha hfixed
   rcases hc k hck with
     ⟨Vn, Vsucc, hV, hVn, hVsucc, Phi, _hVnle, hPhi⟩
-  let := normalBasisUnitSubgroupMulDistribMulAction
+  let := qK
     K L k Vn hVn
-  let := normalBasisUnitSuccQuotMulDistribMulAction
+  let := zf
     K L k hV hVn hVsucc
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L k
   let := multiplicativeMulDistribMulActionOfDistribMulAction
-    (Gal(L / K)) (chosenNormalBasisLatticeSuccQuot K L k)
+    (Gal(L / K)) (qF K L k)
   let av : Vn := ⟨a, by
     change a ∈ (Vn : Set 𝒪[L]ˣ)
     rw [hVn]
     exact ha⟩
-  let q : Multiplicative (chosenNormalBasisLatticeSuccQuot K L k) :=
-    Phi (normalBasisUnitSuccQuotMk (L := L) hV av)
+  let q : Multiplicative (qF K L k) :=
+    Phi (qJ (L := L) hV av)
   have hqfixed : ∀ sigma : Gal(L / K), sigma • q = q := by
     intro sigma
     dsimp [q]
     calc
-      sigma • Phi (normalBasisUnitSuccQuotMk (L := L) hV av) =
-          Phi (sigma • normalBasisUnitSuccQuotMk (L := L) hV av) :=
-        (normalBasisUnitSuccQuotMulEquiv_galoisGroup
+      sigma • Phi (qJ (L := L) hV av) =
+          Phi (sigma • qJ (L := L) hV av) :=
+        (zo
           (K := K) (L := L) k hV hVn hVsucc Phi hPhi sigma _).symm
-      _ = Phi (normalBasisUnitSuccQuotMk (L := L) hV (sigma • av)) := by
-        rw [normalBasisUnitSuccQuotMulDistribMulAction_smul_mk]
-      _ = Phi (normalBasisUnitSuccQuotMk (L := L) hV av) := by
+      _ = Phi (qJ (L := L) hV (sigma • av)) := by
+        rw [zT]
+      _ = Phi (qJ (L := L) hV av) := by
         congr 2
         apply Subtype.ext
         exact hfixed sigma
-  let qfixed : fixedSubgroup (Gal(L / K))
-      (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) :=
+  let qfixed : qk (Gal(L / K))
+      (Multiplicative (qF K L k)) :=
     ⟨q, hqfixed⟩
   have hH0 := chosenNormalBasisLatticeSuccQuot_herbrandH0_subsingleton K L k
   have hqone :
       QuotientGroup.mk'
-          ((tateNormSubgroup (Gal(L / K))
-            (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k))).subgroupOf
-              (fixedSubgroup (Gal(L / K))
-                (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k))))
+          ((qh (Gal(L / K))
+            (Multiplicative (qF K L k))).subgroupOf
+              (qk (Gal(L / K))
+                (Multiplicative (qF K L k))))
           qfixed = 1 :=
     @Subsingleton.elim _ hH0 _ _
-  have hqmem : q ∈ tateNormSubgroup (Gal(L / K))
-      (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) := by
+  have hqmem : q ∈ qh (Gal(L / K))
+      (Multiplicative (qF K L k)) := by
     have hm := (QuotientGroup.eq_one_iff _).1 hqone
     exact hm
   rcases hqmem with ⟨y, hy⟩
@@ -10401,46 +10401,46 @@ theorem exists_normalBasisUnit_h0_oneStep_lifting
   rcases normalBasisUnitSuccQuotMk_surjective
       (L := L) hV qb with
     ⟨bv, hbvmk⟩
-  change normalBasisUnitSuccQuotMk (L := L) hV bv = qb at hbvmk
+  change qJ (L := L) hV bv = qb at hbvmk
   have hPhiNorm :
       Phi (tateNorm (Gal(L / K))
-        (normalBasisUnitSuccQuot (L := L) hV)
-        (normalBasisUnitSuccQuotMk (L := L) hV bv)) = q := by
+        (qg (L := L) hV)
+        (qJ (L := L) hV bv)) = q := by
     calc
       Phi (tateNorm (Gal(L / K))
-          (normalBasisUnitSuccQuot (L := L) hV)
-          (normalBasisUnitSuccQuotMk (L := L) hV bv)) =
+          (qg (L := L) hV)
+          (qJ (L := L) hV bv)) =
           tateNorm (Gal(L / K))
-            (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k))
-            (Phi (normalBasisUnitSuccQuotMk (L := L) hV bv)) :=
+            (Multiplicative (qF K L k))
+            (Phi (qJ (L := L) hV bv)) :=
         map_tateNorm Phi.toMonoidHom
-          (fun sigma z => normalBasisUnitSuccQuotMulEquiv_galoisGroup
+          (fun sigma z => zo
             (K := K) (L := L) k hV hVn hVsucc Phi hPhi sigma z) _
       _ = tateNorm (Gal(L / K))
-          (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) y := by
+          (Multiplicative (qF K L k)) y := by
         rw [hbvmk, hqb]
       _ = q := hy
   have hquotNorm :
       tateNorm (Gal(L / K))
-          (normalBasisUnitSuccQuot (L := L) hV)
-          (normalBasisUnitSuccQuotMk (L := L) hV bv) =
-        normalBasisUnitSuccQuotMk (L := L) hV av := by
+          (qg (L := L) hV)
+          (qJ (L := L) hV bv) =
+        qJ (L := L) hV av := by
     apply Phi.injective
     simpa [q] using hPhiNorm
   let bn : Vn := tateNorm (Gal(L / K)) Vn bv
-  have hmkbn : normalBasisUnitSuccQuotMk (L := L) hV bn =
-      normalBasisUnitSuccQuotMk (L := L) hV av := by
+  have hmkbn : qJ (L := L) hV bn =
+      qJ (L := L) hV av := by
     calc
-      normalBasisUnitSuccQuotMk (L := L) hV bn =
+      qJ (L := L) hV bn =
           tateNorm (Gal(L / K))
-            (normalBasisUnitSuccQuot (L := L) hV)
-            (normalBasisUnitSuccQuotMk (L := L) hV bv) := by
+            (qg (L := L) hV)
+            (qJ (L := L) hV bv) := by
         exact map_tateNorm
-          (normalBasisUnitSuccQuotMk (L := L) hV)
+          (qJ (L := L) hV)
           (fun sigma z =>
-            (normalBasisUnitSuccQuotMulDistribMulAction_smul_mk
+            (zT
               (K := K) (L := L) k hV hVn hVsucc sigma z).symm) bv
-      _ = normalBasisUnitSuccQuotMk (L := L) hV av := hquotNorm
+      _ = qJ (L := L) hV av := hquotNorm
   let aprimev : Vn := av / bn
   have haprimeSucc : (aprimev : 𝒪[L]ˣ) ∈ Vsucc := by
     apply (normalBasisUnitSuccQuotMk_eq_one_iff
@@ -10472,8 +10472,8 @@ theorem exists_normalBasisUnit_h0_oneStep_lifting
   · have hbnval : (bn : 𝒪[L]ˣ) =
         tateNorm (Gal(L / K)) 𝒪[L]ˣ (bv : 𝒪[L]ˣ) := by
       exact map_tateNorm
-        (normalBasisUnitSubgroupInclusion (L := L) Vn)
-        (fun sigma z => normalBasisUnitSubgroupInclusion_equivariant
+        (qV (L := L) Vn)
+        (fun sigma z => zb
           (K := K) (L := L) k Vn hVn sigma z) bv
     change a = tateNorm (Gal(L / K)) 𝒪[L]ˣ (bv : 𝒪[L]ˣ) *
       (aprimev : 𝒪[L]ˣ)
@@ -10486,29 +10486,29 @@ theorem exists_normalBasisUnit_hMinusOne_oneStep_lifting
     [Module.Finite 𝒪[K] 𝒪[L]]
     (g : Gal(L / K)) (hgen : ∀ sigma : Gal(L / K),
       sigma ∈ Subgroup.zpowers g) :
-    letI := integralUnitAction K L
+    letI := qM K L
     ∃ c : Nat, ∀ k : Nat, c ≤ k → ∀ a : 𝒪[L]ˣ,
-      a ∈ normalBasisUnitSet K L k →
+      a ∈ qC K L k →
       tateNorm (Gal(L / K)) 𝒪[L]ˣ a = 1 →
       ∃ b a' : 𝒪[L]ˣ,
-        b ∈ normalBasisUnitSet K L k ∧
-        a' ∈ normalBasisUnitSet K L (k + 1) ∧
+        b ∈ qC K L k ∧
+        a' ∈ qC K L (k + 1) ∧
         tateNorm (Gal(L / K)) 𝒪[L]ˣ a' = 1 ∧
-        a = sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g b * a' := by
-  let := integralUnitAction K L
+        a = qm (Gal(L / K)) 𝒪[L]ˣ g b * a' := by
+  let := qM K L
   rcases exists_normalBasisUnitSuccQuotMulEquivLatticeSuccQuot
       (K := K) (L := L) with ⟨c, hc⟩
   refine ⟨c, ?_⟩
   intro k hck a ha hnorm
   rcases hc k hck with
     ⟨Vn, Vsucc, hV, hVn, hVsucc, Phi, _hVnle, hPhi⟩
-  let := normalBasisUnitSubgroupMulDistribMulAction
+  let := qK
     K L k Vn hVn
-  let := normalBasisUnitSuccQuotMulDistribMulAction
+  let := zf
     K L k hV hVn hVsucc
   let := galoisGroupChosenNormalBasisLatticeSuccQuotDistribMulAction K L k
   let := multiplicativeMulDistribMulActionOfDistribMulAction
-    (Gal(L / K)) (chosenNormalBasisLatticeSuccQuot K L k)
+    (Gal(L / K)) (qF K L k)
   let av : Vn := ⟨a, by
     change a ∈ (Vn : Set 𝒪[L]ˣ)
     rw [hVn]
@@ -10516,53 +10516,53 @@ theorem exists_normalBasisUnit_hMinusOne_oneStep_lifting
   have hnormv : tateNorm (Gal(L / K)) Vn av = 1 := by
     apply Subtype.ext
     have hmap := map_tateNorm
-      (normalBasisUnitSubgroupInclusion (L := L) Vn)
-      (fun sigma z => normalBasisUnitSubgroupInclusion_equivariant
+      (qV (L := L) Vn)
+      (fun sigma z => zb
         (K := K) (L := L) k Vn hVn sigma z) av
-    change ((normalBasisUnitSubgroupInclusion (L := L) Vn)
+    change ((qV (L := L) Vn)
       (tateNorm (Gal(L / K)) Vn av) : 𝒪[L]ˣ) =
         tateNorm (Gal(L / K)) 𝒪[L]ˣ a at hmap
     rw [hnorm] at hmap
     exact hmap
-  let q : Multiplicative (chosenNormalBasisLatticeSuccQuot K L k) :=
-    Phi (normalBasisUnitSuccQuotMk (L := L) hV av)
+  let q : Multiplicative (qF K L k) :=
+    Phi (qJ (L := L) hV av)
   have hqnorm : tateNorm (Gal(L / K))
-      (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) q = 1 := by
+      (Multiplicative (qF K L k)) q = 1 := by
     dsimp [q]
     calc
       tateNorm (Gal(L / K))
-          (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k))
-          (Phi (normalBasisUnitSuccQuotMk (L := L) hV av)) =
+          (Multiplicative (qF K L k))
+          (Phi (qJ (L := L) hV av)) =
           Phi (tateNorm (Gal(L / K))
-            (normalBasisUnitSuccQuot (L := L) hV)
-            (normalBasisUnitSuccQuotMk (L := L) hV av)) :=
+            (qg (L := L) hV)
+            (qJ (L := L) hV av)) :=
         (map_tateNorm Phi.toMonoidHom
-          (fun sigma z => normalBasisUnitSuccQuotMulEquiv_galoisGroup
+          (fun sigma z => zo
             (K := K) (L := L) k hV hVn hVsucc Phi hPhi sigma z) _).symm
-      _ = Phi (normalBasisUnitSuccQuotMk (L := L) hV
+      _ = Phi (qJ (L := L) hV
           (tateNorm (Gal(L / K)) Vn av)) := by
         congr 1
         exact (map_tateNorm
-          (normalBasisUnitSuccQuotMk (L := L) hV)
+          (qJ (L := L) hV)
           (fun sigma z =>
-            (normalBasisUnitSuccQuotMulDistribMulAction_smul_mk
+            (zT
               (K := K) (L := L) k hV hVn hVsucc sigma z).symm) av).symm
       _ = 1 := by rw [hnormv]; simp
-  let qker : normKernelSubgroup (Gal(L / K))
-      (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) :=
+  let qker : qO (Gal(L / K))
+      (Multiplicative (qF K L k)) :=
     ⟨q, hqnorm⟩
   have hHm := chosenNormalBasisLatticeSuccQuot_herbrandHMinusOne_subsingleton
     K L k g hgen
   have hqone :
       QuotientGroup.mk'
-          ((augmentationSubgroup (Gal(L / K))
-            (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) g).subgroupOf
-              (normKernelSubgroup (Gal(L / K))
-                (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k))))
+          ((qT (Gal(L / K))
+            (Multiplicative (qF K L k)) g).subgroupOf
+              (qO (Gal(L / K))
+                (Multiplicative (qF K L k))))
           qker = 1 :=
     @Subsingleton.elim _ hHm _ _
-  have hqmem : q ∈ augmentationSubgroup (Gal(L / K))
-      (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) g := by
+  have hqmem : q ∈ qT (Gal(L / K))
+      (Multiplicative (qF K L k)) g := by
     have hm := (QuotientGroup.eq_one_iff _).1 hqone
     exact hm
   rcases hqmem with ⟨y, hy⟩
@@ -10570,46 +10570,46 @@ theorem exists_normalBasisUnit_hMinusOne_oneStep_lifting
   rcases normalBasisUnitSuccQuotMk_surjective
       (L := L) hV qb with
     ⟨bv, hbvmk⟩
-  change normalBasisUnitSuccQuotMk (L := L) hV bv = qb at hbvmk
+  change qJ (L := L) hV bv = qb at hbvmk
   have hPhiCoboundary :
-      Phi (sigmaMinusOne (Gal(L / K))
-        (normalBasisUnitSuccQuot (L := L) hV) g
-        (normalBasisUnitSuccQuotMk (L := L) hV bv)) = q := by
+      Phi (qm (Gal(L / K))
+        (qg (L := L) hV) g
+        (qJ (L := L) hV bv)) = q := by
     calc
-      Phi (sigmaMinusOne (Gal(L / K))
-          (normalBasisUnitSuccQuot (L := L) hV) g
-          (normalBasisUnitSuccQuotMk (L := L) hV bv)) =
-          sigmaMinusOne (Gal(L / K))
-            (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) g
-            (Phi (normalBasisUnitSuccQuotMk (L := L) hV bv)) :=
+      Phi (qm (Gal(L / K))
+          (qg (L := L) hV) g
+          (qJ (L := L) hV bv)) =
+          qm (Gal(L / K))
+            (Multiplicative (qF K L k)) g
+            (Phi (qJ (L := L) hV bv)) :=
         map_sigmaMinusOne Phi.toMonoidHom
-          (fun sigma z => normalBasisUnitSuccQuotMulEquiv_galoisGroup
+          (fun sigma z => zo
             (K := K) (L := L) k hV hVn hVsucc Phi hPhi sigma z) g _
-      _ = sigmaMinusOne (Gal(L / K))
-          (Multiplicative (chosenNormalBasisLatticeSuccQuot K L k)) g y := by
+      _ = qm (Gal(L / K))
+          (Multiplicative (qF K L k)) g y := by
         rw [hbvmk, hqb]
       _ = q := hy
   have hquotCoboundary :
-      sigmaMinusOne (Gal(L / K))
-          (normalBasisUnitSuccQuot (L := L) hV) g
-          (normalBasisUnitSuccQuotMk (L := L) hV bv) =
-        normalBasisUnitSuccQuotMk (L := L) hV av := by
+      qm (Gal(L / K))
+          (qg (L := L) hV) g
+          (qJ (L := L) hV bv) =
+        qJ (L := L) hV av := by
     apply Phi.injective
     simpa [q] using hPhiCoboundary
-  let cobv : Vn := sigmaMinusOne (Gal(L / K)) Vn g bv
-  have hmkcob : normalBasisUnitSuccQuotMk (L := L) hV cobv =
-      normalBasisUnitSuccQuotMk (L := L) hV av := by
+  let cobv : Vn := qm (Gal(L / K)) Vn g bv
+  have hmkcob : qJ (L := L) hV cobv =
+      qJ (L := L) hV av := by
     calc
-      normalBasisUnitSuccQuotMk (L := L) hV cobv =
-          sigmaMinusOne (Gal(L / K))
-            (normalBasisUnitSuccQuot (L := L) hV) g
-            (normalBasisUnitSuccQuotMk (L := L) hV bv) := by
+      qJ (L := L) hV cobv =
+          qm (Gal(L / K))
+            (qg (L := L) hV) g
+            (qJ (L := L) hV bv) := by
         exact map_sigmaMinusOne
-          (normalBasisUnitSuccQuotMk (L := L) hV)
+          (qJ (L := L) hV)
           (fun sigma z =>
-            (normalBasisUnitSuccQuotMulDistribMulAction_smul_mk
+            (zT
               (K := K) (L := L) k hV hVn hVsucc sigma z).symm) g bv
-      _ = normalBasisUnitSuccQuotMk (L := L) hV av := hquotCoboundary
+      _ = qJ (L := L) hV av := hquotCoboundary
   let aprimev : Vn := av / cobv
   have haprimeSucc : (aprimev : 𝒪[L]ˣ) ∈ Vsucc := by
     apply (normalBasisUnitSuccQuotMk_eq_one_iff
@@ -10625,16 +10625,16 @@ theorem exists_normalBasisUnit_hMinusOne_oneStep_lifting
   have haprimeNorm : tateNorm (Gal(L / K)) 𝒪[L]ˣ
       (aprimev : 𝒪[L]ˣ) = 1 := by
     have hmap := map_tateNorm
-      (normalBasisUnitSubgroupInclusion (L := L) Vn)
-      (fun sigma z => normalBasisUnitSubgroupInclusion_equivariant
+      (qV (L := L) Vn)
+      (fun sigma z => zb
         (K := K) (L := L) k Vn hVn sigma z) aprimev
     have hleft :
-        normalBasisUnitSubgroupInclusion (L := L) Vn
+        qV (L := L) Vn
           (tateNorm (Gal(L / K)) Vn aprimev) = 1 :=
       (congrArg
-        (normalBasisUnitSubgroupInclusion (L := L) Vn)
+        (qV (L := L) Vn)
         haprimeNormV).trans
-          (normalBasisUnitSubgroupInclusion (L := L) Vn).map_one
+          (qV (L := L) Vn).map_one
     exact (congrArg (tateNorm (Gal(L / K)) 𝒪[L]ˣ)
       (normalBasisUnitSubgroupInclusion_apply
         (L := L) Vn aprimev)).symm.trans (hmap.symm.trans hleft)
@@ -10642,12 +10642,12 @@ theorem exists_normalBasisUnit_hMinusOne_oneStep_lifting
   · exact hVn ▸ bv.2
   · exact hVsucc ▸ haprimeSucc
   · have hcobval : (cobv : 𝒪[L]ˣ) =
-        sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g (bv : 𝒪[L]ˣ) := by
+        qm (Gal(L / K)) 𝒪[L]ˣ g (bv : 𝒪[L]ˣ) := by
       exact map_sigmaMinusOne
-        (normalBasisUnitSubgroupInclusion (L := L) Vn)
-        (fun sigma z => normalBasisUnitSubgroupInclusion_equivariant
+        (qV (L := L) Vn)
+        (fun sigma z => zb
           (K := K) (L := L) k Vn hVn sigma z) g bv
-    change a = sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g (bv : 𝒪[L]ˣ) *
+    change a = qm (Gal(L / K)) 𝒪[L]ˣ g (bv : 𝒪[L]ˣ) *
       (aprimev : 𝒪[L]ˣ)
     rw [← hcobval]
     dsimp [aprimev, av]
@@ -10677,7 +10677,7 @@ omit [UniformSpace L] [IsUniformAddGroup L] [IsNonarchimedeanLocalField L] in
 private theorem filteredCorrectionProduct_eq_chosenNormalBasisProduct
     (z : Nat → 𝒪[L]ˣ) (d : Nat) :
     filteredCorrectionProduct z d =
-      normalBasisUnitCorrectionProduct (L := L) z d := by
+      qi (L := L) z d := by
   induction d with
   | zero => rfl
   | succ d ih =>
@@ -10685,18 +10685,18 @@ private theorem filteredCorrectionProduct_eq_chosenNormalBasisProduct
         normalBasisUnitCorrectionProduct_succ, ih]
 
 theorem exists_normalBasisUnit_fixed_is_tateNorm :
-    letI := integralUnitAction K L
+    letI := qM K L
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ a : 𝒪[L]ˣ,
-      a ∈ normalBasisUnitSet K L n →
+      a ∈ qC K L n →
       (∀ sigma : Gal(L / K), sigma • a = a) →
-      ∃ b : 𝒪[L]ˣ, b ∈ normalBasisUnitSet K L n ∧
+      ∃ b : 𝒪[L]ˣ, b ∈ qC K L n ∧
         a = tateNorm (Gal(L / K)) 𝒪[L]ˣ b := by
-  let := integralUnitAction K L
+  let := qM K L
   rcases exists_normalBasisUnit_h0_oneStep_lifting
       (K := K) (L := L) with ⟨cStep, hStep⟩
   rcases exists_tendsto_normalBasisUnitCorrectionProduct
       (K := K) (L := L) with ⟨cProd, hProd⟩
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_integerRingFieldSubmodule
+  rcases zR
       (K := K) (L := L) with ⟨b, hb⟩
   refine ⟨max cStep (max cProd (b + 1)), ?_⟩
   intro n hn a ha hfixed
@@ -10709,7 +10709,7 @@ theorem exists_normalBasisUnit_fixed_is_tateNorm :
   have hbn : b + 1 ≤ n :=
     le_trans (le_trans (le_max_right cProd (b + 1)) hrest) hn
   let P : Nat → 𝒪[L]ˣ → Prop := fun k x =>
-    x ∈ normalBasisUnitSet K L k
+    x ∈ qC K L k
   let R : 𝒪[L]ˣ → Prop := fun x =>
     ∀ sigma : Gal(L / K), sigma • x = x
   let F : 𝒪[L]ˣ →* 𝒪[L]ˣ :=
@@ -10733,12 +10733,12 @@ theorem exists_normalBasisUnit_fixed_is_tateNorm :
     chosenFilteredLiftStateSequence 𝒪[L]ˣ P R F n initial step
   let z : Nat → 𝒪[L]ˣ :=
     chosenFilteredLiftCorrectionSequence 𝒪[L]ˣ P R F n initial step
-  have hz (i : Nat) : z i ∈ normalBasisUnitSet K L (n + i) := by
+  have hz (i : Nat) : z i ∈ qC K L (n + i) := by
     exact chosenFilteredLiftCorrectionSequence_mem
       𝒪[L]ˣ P R F n initial step i
   rcases hProd n hcProd z hz with ⟨x, hx, hxmem⟩
   have hstates (i : Nat) :
-      (states i).value ∈ normalBasisUnitSet K L (n + i) := by
+      (states i).value ∈ qC K L (n + i) := by
     exact (states i).mem
   have hrem : Tendsto
       (fun i : Nat => (((states i).value : 𝒪[L]ˣ) : 𝒪[L])) atTop
@@ -10747,10 +10747,10 @@ theorem exists_normalBasisUnit_fixed_is_tateNorm :
       (K := K) (L := L) hb hbn (fun i => (states i).value) hstates
   have hnorm := tendsto_galoisGroupIntegerUnits_tateNorm_of_tendsto
     (K := K) (L := L)
-    (fun d => normalBasisUnitCorrectionProduct (L := L) z d) x hx
+    (fun d => qi (L := L) z d) x hx
   have hrec (d : Nat) :
       a = tateNorm (Gal(L / K)) 𝒪[L]ˣ
-          (normalBasisUnitCorrectionProduct (L := L) z d) *
+          (qi (L := L) z d) *
         (states d).value := by
     have h := filteredLift_initial_eq_correctionProduct_mul_state
       𝒪[L]ˣ P R F n initial step d
@@ -10760,7 +10760,7 @@ theorem exists_normalBasisUnit_fixed_is_tateNorm :
   have hmul : Tendsto
       (fun d : Nat =>
         ((tateNorm (Gal(L / K)) 𝒪[L]ˣ
-            (normalBasisUnitCorrectionProduct (L := L) z d) :
+            (qi (L := L) z d) :
           𝒪[L]ˣ) : 𝒪[L]) * (((states d).value : 𝒪[L]ˣ) : 𝒪[L]))
       atTop
       (nhds (((tateNorm (Gal(L / K)) 𝒪[L]ˣ x : 𝒪[L]ˣ) : 𝒪[L]) * 1)) :=
@@ -10779,18 +10779,18 @@ theorem exists_normalBasisUnit_fixed_is_tateNorm :
 theorem exists_normalBasisUnit_normOne_is_sigmaMinusOne
     (g : Gal(L / K)) (hgen : ∀ sigma : Gal(L / K),
       sigma ∈ Subgroup.zpowers g) :
-    letI := integralUnitAction K L
+    letI := qM K L
     ∃ c : Nat, ∀ n : Nat, c ≤ n → ∀ a : 𝒪[L]ˣ,
-      a ∈ normalBasisUnitSet K L n →
+      a ∈ qC K L n →
       tateNorm (Gal(L / K)) 𝒪[L]ˣ a = 1 →
-      ∃ b : 𝒪[L]ˣ, b ∈ normalBasisUnitSet K L n ∧
-        a = sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g b := by
-  let := integralUnitAction K L
+      ∃ b : 𝒪[L]ˣ, b ∈ qC K L n ∧
+        a = qm (Gal(L / K)) 𝒪[L]ˣ g b := by
+  let := qM K L
   rcases exists_normalBasisUnit_hMinusOne_oneStep_lifting
       (K := K) (L := L) g hgen with ⟨cStep, hStep⟩
   rcases exists_tendsto_normalBasisUnitCorrectionProduct
       (K := K) (L := L) with ⟨cProd, hProd⟩
-  rcases exists_chosenBaseUniformizerPow_normalBasisLattice_le_integerRingFieldSubmodule
+  rcases zR
       (K := K) (L := L) with ⟨b, hb⟩
   refine ⟨max cStep (max cProd (b + 1)), ?_⟩
   intro n hn a ha hnorma
@@ -10803,7 +10803,7 @@ theorem exists_normalBasisUnit_normOne_is_sigmaMinusOne
   have hbn : b + 1 ≤ n :=
     le_trans (le_trans (le_max_right cProd (b + 1)) hrest) hn
   let P : Nat → 𝒪[L]ˣ → Prop := fun k x =>
-    x ∈ normalBasisUnitSet K L k
+    x ∈ qC K L k
   let R : 𝒪[L]ˣ → Prop := fun x =>
     tateNorm (Gal(L / K)) 𝒪[L]ˣ x = 1
   let F : 𝒪[L]ˣ →* 𝒪[L]ˣ :=
@@ -10827,12 +10827,12 @@ theorem exists_normalBasisUnit_normOne_is_sigmaMinusOne
     chosenFilteredLiftStateSequence 𝒪[L]ˣ P R F n initial step
   let z : Nat → 𝒪[L]ˣ :=
     chosenFilteredLiftCorrectionSequence 𝒪[L]ˣ P R F n initial step
-  have hz (i : Nat) : z i ∈ normalBasisUnitSet K L (n + i) := by
+  have hz (i : Nat) : z i ∈ qC K L (n + i) := by
     exact chosenFilteredLiftCorrectionSequence_mem
       𝒪[L]ˣ P R F n initial step i
   rcases hProd n hcProd z hz with ⟨x, hx, hxmem⟩
   have hstates (i : Nat) :
-      (states i).value ∈ normalBasisUnitSet K L (n + i) :=
+      (states i).value ∈ qC K L (n + i) :=
     (states i).mem
   have hrem : Tendsto
       (fun i : Nat => (((states i).value : 𝒪[L]ˣ) : 𝒪[L])) atTop
@@ -10841,10 +10841,10 @@ theorem exists_normalBasisUnit_normOne_is_sigmaMinusOne
       (K := K) (L := L) hb hbn (fun i => (states i).value) hstates
   have hcob := tendsto_galoisGroupIntegerUnits_sigmaMinusOne_of_tendsto
     (K := K) (L := L) g
-    (fun d => normalBasisUnitCorrectionProduct (L := L) z d) x hx
+    (fun d => qi (L := L) z d) x hx
   have hrec (d : Nat) :
-      a = sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g
-          (normalBasisUnitCorrectionProduct (L := L) z d) *
+      a = qm (Gal(L / K)) 𝒪[L]ˣ g
+          (qi (L := L) z d) *
         (states d).value := by
     have h := filteredLift_initial_eq_correctionProduct_mul_state
       𝒪[L]ˣ P R F n initial step d
@@ -10853,16 +10853,16 @@ theorem exists_normalBasisUnit_normOne_is_sigmaMinusOne
     simpa [initial, states, F] using h
   have hmul : Tendsto
       (fun d : Nat =>
-        ((sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g
-            (normalBasisUnitCorrectionProduct (L := L) z d) :
+        ((qm (Gal(L / K)) 𝒪[L]ˣ g
+            (qi (L := L) z d) :
           𝒪[L]ˣ) : 𝒪[L]) * (((states d).value : 𝒪[L]ˣ) : 𝒪[L]))
       atTop
-      (nhds (((sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L]) * 1)) :=
+      (nhds (((qm (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L]) * 1)) :=
     hcob.mul hrem
   have hconst : Tendsto (fun _d : Nat => ((a : 𝒪[L]ˣ) : 𝒪[L])) atTop
       (nhds ((a : 𝒪[L]ˣ) : 𝒪[L])) := tendsto_const_nhds
   have heqO : ((a : 𝒪[L]ˣ) : 𝒪[L]) =
-      ((sigmaMinusOne (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L]) * 1 := by
+      ((qm (Gal(L / K)) 𝒪[L]ˣ g x : 𝒪[L]ˣ) : 𝒪[L]) * 1 := by
     apply tendsto_nhds_unique hconst
     exact hmul.congr' (Eventually.of_forall (fun d => by
       simpa using congrArg (fun q : 𝒪[L]ˣ => (q : 𝒪[L])) (hrec d).symm))
@@ -10896,8 +10896,8 @@ theorem exists_normalBasisUnit_herbrand_subsingleton
     (hgen : ∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g) :
     ∃ c : Nat, ∀ n : Nat, c ≤ n →
       ∀ (V : Subgroup 𝒪[L]ˣ)
-        (hV : (V : Set 𝒪[L]ˣ) = normalBasisUnitSet K L n),
-        letI := normalBasisUnitSubgroupMulDistribMulAction
+        (hV : (V : Set 𝒪[L]ˣ) = qC K L n),
+        letI := qK
           K L n V hV
         Subsingleton (HerbrandH0 (Gal(L / K)) V) ∧
           Subsingleton (HerbrandHMinusOne (Gal(L / K)) V g) := by
@@ -10909,18 +10909,18 @@ theorem exists_normalBasisUnit_herbrand_subsingleton
   intro n hn V hV
   have hc0n : c0 ≤ n := le_trans (le_max_left c0 cm) hn
   have hcmn : cm ≤ n := le_trans (le_max_right c0 cm) hn
-  let := normalBasisUnitSubgroupMulDistribMulAction
+  let := qK
     K L n V hV
-  have hfixed : fixedSubgroup (Gal(L / K)) V ≤
-      tateNormSubgroup (Gal(L / K)) V := by
+  have hfixed : qk (Gal(L / K)) V ≤
+      qh (Gal(L / K)) V := by
     intro a ha
     have haSet : ((a : V) : 𝒪[L]ˣ) ∈ (V : Set 𝒪[L]ˣ) := (a : V).2
     have haLevel : ((a : V) : 𝒪[L]ˣ) ∈
-        normalBasisUnitSet K L n := by
+        qC K L n := by
       rw [← hV]
       exact haSet
     have haFixed : ∀ sigma : Gal(L / K),
-        letI := integralUnitAction K L
+        letI := qM K L
         sigma • ((a : V) : 𝒪[L]ˣ) = ((a : V) : 𝒪[L]ˣ) := by
       intro sigma
       exact congrArg (fun z : V => (z : 𝒪[L]ˣ)) (ha sigma)
@@ -10935,15 +10935,15 @@ theorem exists_normalBasisUnit_herbrand_subsingleton
     rw [tateNormHom_apply,
       normalBasisUnitSubgroup_tateNorm_coe K L n V hV]
     exact hab.symm
-  have hkernel : normKernelSubgroup (Gal(L / K)) V ≤
-      augmentationSubgroup (Gal(L / K)) V g := by
+  have hkernel : qO (Gal(L / K)) V ≤
+      qT (Gal(L / K)) V g := by
     intro a ha
     have haLevel : ((a : V) : 𝒪[L]ˣ) ∈
-        normalBasisUnitSet K L n := by
+        qC K L n := by
       rw [← hV]
       exact (a : V).2
     have haNorm :
-        letI := integralUnitAction K L
+        letI := qM K L
         tateNorm (Gal(L / K)) 𝒪[L]ˣ ((a : V) : 𝒪[L]ˣ) = 1 := by
       rw [← normalBasisUnitSubgroup_tateNorm_coe K L n V hV]
       exact congrArg (fun z : V => (z : 𝒪[L]ˣ)) ha
@@ -10960,7 +10960,7 @@ theorem exists_normalBasisUnit_herbrand_subsingleton
     exact hab.symm
   exact ⟨
     herbrandH0_subsingleton_of_fixed_le_tateNormSubgroup hfixed,
-    herbrandHMinusOne_subsingleton_of_normKernel_le_augmentationSubgroup
+    zs
       g hkernel⟩
 end
 end LocalClassFieldTheory
@@ -10986,10 +10986,10 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 theorem exists_localIntegerUnitsHerbrandDefinedAndEqOne
     (g : Gal(L / K))
     (hg : ∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g) :
-    letI := integralUnitAction K L
-    ∃ hU : HerbrandQuotientDefined (Gal(L / K)) 𝒪[L]ˣ g,
+    letI := qM K L
+    ∃ hU : qz (Gal(L / K)) 𝒪[L]ˣ g,
       @herbrandQuotient (Gal(L / K)) 𝒪[L]ˣ _ _ _
-        (integralUnitAction K L)
+        (qM K L)
         g hU.1 hU.2 = 1 := by
   rcases exists_normalBasisUnitSubgroup
       (K := K) (L := L) with ⟨cV, hcV⟩
@@ -11003,10 +11003,10 @@ theorem exists_localIntegerUnitsHerbrandDefinedAndEqOne
   have hcHn : cH ≤ n := le_trans (le_max_left cH cU) hrest
   have hcUn : cU ≤ n := le_trans (le_max_right cH cU) hrest
   rcases hcV n hcVn with ⟨V, hV, _hVprincipal⟩
-  let := normalBasisUnitSubgroupMulDistribMulAction
+  let := qK
     K L n V hV
-  let := integralUnitAction K L
-  let := chosenNormalBasisIntegerUnitsQuotMulDistribMulAction K L n V hV
+  let := qM K L
+  let := qw K L n V hV
   have hcoh := hcH n hcHn V hV
   rcases hcU n hcUn V hV g hg hcoh.1 hcoh.2 with ⟨hU, hUone⟩
   exact ⟨hU, hUone⟩
@@ -11014,15 +11014,15 @@ theorem exists_localIntegerUnitsHerbrandDefinedAndEqOne
 private theorem localIntegerUnitsHerbrandDefined
     (g : Gal(L / K))
     (hg : ∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g) :
-    letI := integralUnitAction K L
-    HerbrandQuotientDefined (Gal(L / K)) 𝒪[L]ˣ g :=
+    letI := qM K L
+    qz (Gal(L / K)) 𝒪[L]ˣ g :=
   Classical.choose (exists_localIntegerUnitsHerbrandDefinedAndEqOne K L g hg)
 private theorem localIntegerUnitsHerbrandQuotient_eq_one
     (g : Gal(L / K))
     (hg : ∀ sigma : Gal(L / K), sigma ∈ Subgroup.zpowers g) :
-    letI := integralUnitAction K L
+    letI := qM K L
     @herbrandQuotient (Gal(L / K)) 𝒪[L]ˣ _ _ _
-      (integralUnitAction K L) g
+      (qM K L) g
       (localIntegerUnitsHerbrandDefined K L g hg).1
       (localIntegerUnitsHerbrandDefined K L g hg).2 = 1 :=
   Classical.choose_spec (exists_localIntegerUnitsHerbrandDefinedAndEqOne K L g hg)
@@ -11493,7 +11493,7 @@ open RamificationTheory KummerTheory CyclicCohomology
 noncomputable section
 variable (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω]
 
-abbrev galoisAmbientUnitsRep : Rep ℤ (Gal(Ω / K)) :=
+abbrev zN : Rep ℤ (Gal(Ω / K)) :=
   Rep.ofAlgebraAutOnUnits K Ω
 
 def intermediateFieldUnitsToGaloisAmbient
@@ -11513,7 +11513,7 @@ open ClassFormation
 noncomputable section
 variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
  
-abbrev abstractFixedField (H : ClosedSubgroup (Gal(Ω / k))) :
+abbrev qL (H : ClosedSubgroup (Gal(Ω / k))) :
     IntermediateField k Ω :=
   IntermediateField.fixedField H.toSubgroup
 omit [IsGalois k Ω] in
@@ -11521,23 +11521,23 @@ omit [IsGalois k Ω] in
 theorem ambientQuotientFiniteOfAbstractFinite
     (H : ClosedSubgroup (Gal(Ω / k)))
     (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+      qI (baseField (Gal(Ω / k))) H (le_baseField H))) :
     Finite (Gal(Ω / k) ⧸ H.toSubgroup) := by
   apply Nat.finite_of_card_ne_zero
   change H.toSubgroup.index ≠ 0
   rw [← Subgroup.relIndex_top_right]
-  change (extensionSubgroup (baseField (Gal(Ω / k))) H
+  change (qI (baseField (Gal(Ω / k))) H
     (le_baseField H)).index ≠ 0
   exact @Subgroup.index_ne_zero_of_finite
     (baseField (Gal(Ω / k))).toSubgroup _
-    (extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))
+    (qI (baseField (Gal(Ω / k))) H (le_baseField H))
     hfinite
 omit [IsGalois k Ω] in
 
 theorem abstractFiniteClosedSubgroup_isOpen
     (H : ClosedSubgroup (Gal(Ω / k)))
     (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+      qI (baseField (Gal(Ω / k))) H (le_baseField H))) :
     IsOpen H.carrier := by
   let : Finite (Gal(Ω / k) ⧸ H.toSubgroup) :=
     ambientQuotientFiniteOfAbstractFinite k Ω H hfinite
@@ -11548,44 +11548,44 @@ theorem abstractFiniteClosedSubgroup_isOpen
 theorem abstractFixedField_finiteDimensional
     (H : ClosedSubgroup (Gal(Ω / k)))
     (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
-    FiniteDimensional k (abstractFixedField k Ω H) := by
+      qI (baseField (Gal(Ω / k))) H (le_baseField H))) :
+    FiniteDimensional k (qL k Ω H) := by
   apply (InfiniteGalois.isOpen_iff_finite
-    (K := Ω) (abstractFixedField k Ω H)).1
+    (K := Ω) (qL k Ω H)).1
   rw [InfiniteGalois.fixingSubgroup_fixedField H]
   exact abstractFiniteClosedSubgroup_isOpen k Ω H hfinite
 omit [IsGalois k Ω] in
 
 theorem abstractFixedField_le {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    abstractFixedField k Ω K ≤ abstractFixedField k Ω L :=
+    qL k Ω K ≤ qL k Ω L :=
   IntermediateField.fixedField_le hLK
 
-def abstractSubgroupEquivGaloisGroup
+def qX
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    H.toSubgroup ≃* Gal(Ω / abstractFixedField k Ω H) :=
+    H.toSubgroup ≃* Gal(Ω / qL k Ω H) :=
   (MulEquiv.subgroupCongr
       (InfiniteGalois.fixingSubgroup_fixedField H).symm).trans
-    (IntermediateField.fixingSubgroupEquiv (abstractFixedField k Ω H))
+    (IntermediateField.fixingSubgroupEquiv (qL k Ω H))
  
 @[simp]
 theorem abstractSubgroupEquivGaloisGroup_apply
     (H : ClosedSubgroup (Gal(Ω / k))) (σ : H.toSubgroup) (x : Ω) :
-    abstractSubgroupEquivGaloisGroup k Ω H σ x = σ.1 x :=
+    qX k Ω H σ x = σ.1 x :=
   rfl
 
-abbrev abstractRelativeFixedField
+abbrev qG
     {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    IntermediateField (abstractFixedField k Ω K) Ω :=
+    IntermediateField (qL k Ω K) Ω :=
   IntermediateField.extendScalars (abstractFixedField_le k Ω hLK)
 
 theorem map_extensionSubgroup_abstractSubgroupEquiv
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    (extensionSubgroup K L hLK).map
-        (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom =
-      (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    (qI K L hLK).map
+        (qX k Ω K).toMonoidHom =
+      (qG k Ω hLK).fixingSubgroup := by
   ext τ
   constructor
   · rintro ⟨σ, hσ, rfl⟩
@@ -11593,90 +11593,90 @@ theorem map_extensionSubgroup_abstractSubgroupEquiv
     intro x hx
     have hσL : (σ.1 : Gal(Ω / k)) ∈ L :=
       (mem_extensionSubgroup_iff K L hLK σ).1 hσ
-    have hfix : ∀ y ∈ abstractFixedField k Ω L, σ.1 y = y := by
-      have hσfix : σ.1 ∈ (abstractFixedField k Ω L).fixingSubgroup := by
+    have hfix : ∀ y ∈ qL k Ω L, σ.1 y = y := by
+      have hσfix : σ.1 ∈ (qL k Ω L).fixingSubgroup := by
         rw [InfiniteGalois.fixingSubgroup_fixedField L]
         exact hσL
       exact (IntermediateField.mem_fixingSubgroup_iff
-        (abstractFixedField k Ω L) σ.1).1 hσfix
+        (qL k Ω L) σ.1).1 hσfix
     exact hfix x hx
   · intro hτ
     let σ : K.toSubgroup :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).symm τ
-    refine ⟨σ, ?_, (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ⟩
+      (qX k Ω K).symm τ
+    refine ⟨σ, ?_, (qX k Ω K).apply_symm_apply τ⟩
     apply (mem_extensionSubgroup_iff K L hLK σ).2
     have hσfix : (σ.1 : Gal(Ω / k)) ∈
-        (abstractFixedField k Ω L).fixingSubgroup := by
+        (qL k Ω L).fixingSubgroup := by
       rw [IntermediateField.mem_fixingSubgroup_iff]
       intro x hx
       have hτfix := (IntermediateField.mem_fixingSubgroup_iff
-        (abstractRelativeFixedField k Ω hLK) τ).1 hτ x hx
+        (qG k Ω hLK) τ).1 hτ x hx
       calc
-        σ.1 x = abstractSubgroupEquivGaloisGroup k Ω K σ x :=
+        σ.1 x = qX k Ω K σ x :=
           (abstractSubgroupEquivGaloisGroup_apply k Ω K σ x).symm
         _ = τ x := by
-          rw [show abstractSubgroupEquivGaloisGroup k Ω K σ = τ by
-            exact (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ]
+          rw [show qX k Ω K σ = τ by
+            exact (qX k Ω K).apply_symm_apply τ]
         _ = x := hτfix
     rw [InfiniteGalois.fixingSubgroup_fixedField L] at hσfix
     exact hσfix
 
-theorem abstractRelativeFixingSubgroup_normal
+theorem qq
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal := by
-  have hmap : ((extensionSubgroup K L hLK).map
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom).Normal :=
-    hnormal.map (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
-      (abstractSubgroupEquivGaloisGroup k Ω K).surjective
+    (hnormal : (qI K L hLK).Normal) :
+    (qG k Ω hLK).fixingSubgroup.Normal := by
+  have hmap : ((qI K L hLK).map
+      (qX k Ω K).toMonoidHom).Normal :=
+    hnormal.map (qX k Ω K).toMonoidHom
+      (qX k Ω K).surjective
   rw [map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK] at hmap
   exact hmap
 
 theorem abstractRelativeFixedField_isGalois
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    IsGalois (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
+    (hnormal : (qI K L hLK).Normal) :
+    IsGalois (qL k Ω K)
+      (qG k Ω hLK) := by
   apply (InfiniteGalois.normal_iff_isGalois
-    (abstractRelativeFixedField k Ω hLK)).1
-  exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (qG k Ω hLK)).1
+  exact qq k Ω K L hLK hnormal
 
 def abstractRelativeToAmbientQuotient
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qI K L hLK).Normal) :
+    letI := qq k Ω K L hLK hnormal
     K.toSubgroup →*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      Gal(Ω / qL k Ω K) ⧸
+        (qG k Ω hLK).fixingSubgroup := by
+  letI : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
   exact (QuotientGroup.mk'
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup).comp
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
+    (qG k Ω hLK).fixingSubgroup).comp
+      (qX k Ω K).toMonoidHom
 
 theorem abstractRelativeToAmbientQuotient_ker
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qI K L hLK).Normal) :
+    letI := qq k Ω K L hLK hnormal
     (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal).ker =
-      extensionSubgroup K L hLK := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      qI K L hLK := by
+  let : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
   ext σ
   change
-    QuotientGroup.mk' (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-        (abstractSubgroupEquivGaloisGroup k Ω K σ) = 1 ↔
-      σ ∈ extensionSubgroup K L hLK
+    QuotientGroup.mk' (qG k Ω hLK).fixingSubgroup
+        (qX k Ω K σ) = 1 ↔
+      σ ∈ qI K L hLK
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
   rw [← map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK]
   constructor
   · rintro ⟨τ, hτ, hτσ⟩
     have : τ = σ :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).injective hτσ
+      (qX k Ω K).injective hτσ
     simpa [this] using hτ
   · intro hσ
     exact ⟨σ, hσ, rfl⟩
@@ -11684,34 +11684,34 @@ theorem abstractRelativeToAmbientQuotient_ker
 theorem abstractRelativeToAmbientQuotient_surjective
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qI K L hLK).Normal) :
+    letI := qq k Ω K L hLK hnormal
     Function.Surjective
       (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal) := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+  let : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
   intro q
   refine Quotient.inductionOn' q ?_
   intro τ
-  refine ⟨(abstractSubgroupEquivGaloisGroup k Ω K).symm τ, ?_⟩
+  refine ⟨(qX k Ω K).symm τ, ?_⟩
   change QuotientGroup.mk
-    (abstractSubgroupEquivGaloisGroup k Ω K
-      ((abstractSubgroupEquivGaloisGroup k Ω K).symm τ)) =
+    (qX k Ω K
+      ((qX k Ω K).symm τ)) =
       QuotientGroup.mk τ
-  rw [(abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply]
+  rw [(qX k Ω K).apply_symm_apply]
 
 def abstractExtensionQuotientEquivAmbient
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qI K L hLK).Normal) :
     letI := hnormal
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    letI := qq k Ω K L hLK hnormal
+    K.toSubgroup ⧸ qI K L hLK ≃*
+      Gal(Ω / qL k Ω K) ⧸
+        (qG k Ω hLK).fixingSubgroup := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+  letI : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
   exact (QuotientGroup.quotientMulEquivOfEq
       (abstractRelativeToAmbientQuotient_ker
         k Ω K L hLK hnormal).symm).trans
@@ -11720,78 +11720,78 @@ def abstractExtensionQuotientEquivAmbient
       (abstractRelativeToAmbientQuotient_surjective
         k Ω K L hLK hnormal))
 
-def abstractExtensionQuotientEquivGaloisGroup
+def zQ
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qI K L hLK).Normal) :
     letI := hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(abstractRelativeFixedField k Ω hLK / abstractFixedField k Ω K) := by
+    K.toSubgroup ⧸ qI K L hLK ≃*
+      Gal(qG k Ω hLK / qL k Ω K) := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  letI : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qL k Ω K)) :=
+    closedFixingSubgroup (qL k Ω K) Ω
+      (qG k Ω hLK)
   letI : H.toSubgroup.Normal := by
-    exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    exact qq k Ω K L hLK hnormal
   exact (abstractExtensionQuotientEquivAmbient
       k Ω K L hLK hnormal).trans
     ((InfiniteGalois.normalAutEquivQuotient H).trans
       (AlgEquiv.autCongr
         (IntermediateField.equivOfEq
           (InfiniteGalois.fixedField_fixingSubgroup
-            (abstractRelativeFixedField k Ω hLK)))))
+            (qG k Ω hLK)))))
 
 theorem abstractFixedField_relativeFiniteDimensional
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+      qI (baseField (Gal(Ω / k))) K (le_baseField K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    letI : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qI K L hLK)) :
+    letI : Algebra (qL k Ω K) (qL k Ω L) :=
       RingHom.toAlgebra
         (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+    FiniteDimensional (qL k Ω K)
+      (qL k Ω L) := by
+  let : Algebra (qL k Ω K) (qL k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : IsScalarTower k (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : IsScalarTower k (qL k Ω K)
+      (qL k Ω L) :=
     IsScalarTower.of_algebraMap_eq' rfl
   let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)) :=
+      qI (baseField (Gal(Ω / k))) K (le_baseField K)) :=
     hKfinite
   let : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK) := hLKfinite
+      (K.toSubgroup ⧸ qI K L hLK) := hLKfinite
   let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) L (le_baseField L)) :=
+      qI (baseField (Gal(Ω / k))) L (le_baseField L)) :=
     FiniteGaloisSubextension.finite_extension_trans hLK (le_baseField K)
-  let : FiniteDimensional k (abstractFixedField k Ω L) :=
+  let : FiniteDimensional k (qL k Ω L) :=
     abstractFixedField_finiteDimensional k Ω L inferInstance
   exact FiniteDimensional.right k
-    (abstractFixedField k Ω K) (abstractFixedField k Ω L)
+    (qL k Ω K) (qL k Ω L)
 
 theorem abstractRelativeFixedField_finiteDimensional
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+      qI (baseField (Gal(Ω / k))) K (le_baseField K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qI K L hLK)) :
+    FiniteDimensional (qL k Ω K)
+      (qG k Ω hLK) := by
+  let : Algebra (qL k Ω K) (qL k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : FiniteDimensional (qL k Ω K)
+      (qL k Ω L) :=
     abstractFixedField_relativeFiniteDimensional
       k Ω K L hLK hKfinite hLKfinite
-  let e : abstractFixedField k Ω L ≃ₗ[abstractFixedField k Ω K]
-      abstractRelativeFixedField k Ω hLK :=
+  let e : qL k Ω L ≃ₗ[qL k Ω K]
+      qG k Ω hLK :=
     { toFun := fun x => ⟨x.1, x.2⟩
       invFun := fun x => ⟨x.1, x.2⟩
       left_inv := fun _ => rfl
@@ -11803,40 +11803,40 @@ theorem abstractRelativeFixedField_finiteDimensional
 theorem finiteAbstractExtension_degree_eq_finrank
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
+    (hnormal : (qI K L hLK).Normal)
     (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+      qI (baseField (Gal(Ω / k))) K (le_baseField K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
+      (K.toSubgroup ⧸ qI K L hLK)) :
     ((DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).degree : ℕ) =
-      Module.finrank (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK) := by
+      Module.finrank (qL k Ω K)
+        (qG k Ω hLK) := by
   let := hnormal
   let : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK) := hLKfinite
-  let : FiniteDimensional (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) :=
+      (K.toSubgroup ⧸ qI K L hLK) := hLKfinite
+  let : FiniteDimensional (qL k Ω K)
+      (qG k Ω hLK) :=
     abstractRelativeFixedField_finiteDimensional
       k Ω K L hLK hKfinite hLKfinite
-  let : IsGalois (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) :=
+  let : IsGalois (qL k Ω K)
+      (qG k Ω hLK) :=
     abstractRelativeFixedField_isGalois k Ω K L hLK hnormal
   calc
     ((DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).degree : ℕ) =
-        (extensionSubgroup K L hLK).index :=
+        (qI K L hLK).index :=
       (DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).extensionSubgroup_index_eq_degree.symm
     _ = Nat.card
-        (K.toSubgroup ⧸ extensionSubgroup K L hLK) :=
-      Subgroup.index_eq_card (extensionSubgroup K L hLK)
-    _ = Nat.card (Gal(abstractRelativeFixedField k Ω hLK / abstractFixedField k Ω K)) :=
+        (K.toSubgroup ⧸ qI K L hLK) :=
+      Subgroup.index_eq_card (qI K L hLK)
+    _ = Nat.card (Gal(qG k Ω hLK / qL k Ω K)) :=
       Nat.card_congr
-        (abstractExtensionQuotientEquivGaloisGroup
+        (zQ
           k Ω K L hLK hnormal).toEquiv
-    _ = Module.finrank (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK) :=
+    _ = Module.finrank (qL k Ω K)
+        (qG k Ω hLK) :=
       IsGalois.card_aut_eq_finrank
-        (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK)
+        (qL k Ω K)
+        (qG k Ω hLK)
 end
 end LocalClassFieldTheory
 end
@@ -11987,30 +11987,30 @@ variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
 
 def abstractFixedFieldUnitsEquivGaloisFixed
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    Additive (abstractFixedField k Ω H)ˣ ≃+
-      ambientFixedAddSubgroup (galoisAmbientUnitsRep k Ω) H where
+    Additive (qL k Ω H)ˣ ≃+
+      ambientFixedAddSubgroup (zN k Ω) H where
   toFun x := ⟨intermediateFieldUnitsToGaloisAmbient k Ω
-      (abstractFixedField k Ω H) x, by
+      (qL k Ω H) x, by
     intro σ
     apply Additive.ext
     apply Units.ext
     exact (IntermediateField.mem_fixedField_iff H.toSubgroup
-      ((Additive.toMul x : (abstractFixedField k Ω H)ˣ) : Ω)).1
-        (Additive.toMul x : (abstractFixedField k Ω H)ˣ).1.property σ.1 σ.2⟩
+      ((Additive.toMul x : (qL k Ω H)ˣ) : Ω)).1
+        (Additive.toMul x : (qL k Ω H)ˣ).1.property σ.1 σ.2⟩
   invFun a := by
     have ha : ((Additive.toMul a.1 : Ωˣ) : Ω) ∈
-        abstractFixedField k Ω H := by
+        qL k Ω H := by
       rw [IntermediateField.mem_fixedField_iff]
       intro σ hσ
       have hfixed := a.2 ⟨σ, hσ⟩
       exact congrArg
         (fun z : Additive Ωˣ => ((Additive.toMul z : Ωˣ) : Ω)) hfixed
-    let y₀ : abstractFixedField k Ω H :=
+    let y₀ : qL k Ω H :=
       ⟨((Additive.toMul a.1 : Ωˣ) : Ω), ha⟩
     have hy₀ : y₀ ≠ 0 := by
       intro h
       have h' : ((Additive.toMul a.1 : Ωˣ) : Ω) = 0 :=
-        congrArg (abstractFixedField k Ω H).val h
+        congrArg (qL k Ω H).val h
       exact (Additive.toMul a.1 : Ωˣ).ne_zero h'
     exact Additive.ofMul (Units.mk0 y₀ hy₀)
   left_inv x := by
@@ -12026,24 +12026,24 @@ def abstractFixedFieldUnitsEquivGaloisFixed
     apply Subtype.ext
     rfl
 
-def abstractRelativeFixedFieldUnitsEquivGaloisFixed
+def zY
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    Additive (abstractRelativeFixedField k Ω hLK)ˣ ≃+
-      ambientFixedAddSubgroup (galoisAmbientUnitsRep k Ω) L := by
-  change Additive (abstractFixedField k Ω L)ˣ ≃+ _
+    Additive (qG k Ω hLK)ˣ ≃+
+      ambientFixedAddSubgroup (zN k Ω) L := by
+  change Additive (qL k Ω L)ˣ ≃+ _
   exact abstractFixedFieldUnitsEquivGaloisFixed k Ω L
 
-def abstractExtensionFixedRepresentationUnitsEquiv
+def za
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qI K L hLK).Normal) :
+    (extensionFixedRepresentation (zN k Ω)
         K L hLK hnormal).V ≃+
-      Additive (abstractRelativeFixedField k Ω hLK)ˣ :=
-  (extensionFixedRepresentationEquiv (galoisAmbientUnitsRep k Ω)
+      Additive (qG k Ω hLK)ˣ :=
+  (extensionFixedRepresentationEquiv (zN k Ω)
       K L hLK hnormal).trans
-    (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+    (zY
       k Ω K L hLK).symm
 omit [IsGalois k Ω] in
  
@@ -12051,60 +12051,60 @@ omit [IsGalois k Ω] in
 theorem abstractRelativeUnitsEquiv_extensionUnitsEquiv
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (x : (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qI K L hLK).Normal)
+    (x : (extensionFixedRepresentation (zN k Ω)
       K L hLK hnormal).V) :
-    abstractRelativeFixedFieldUnitsEquivGaloisFixed k Ω K L hLK
-        (abstractExtensionFixedRepresentationUnitsEquiv
+    zY k Ω K L hLK
+        (za
           k Ω K L hLK hnormal x) =
       extensionFixedRepresentationEquiv
-        (galoisAmbientUnitsRep k Ω) K L hLK hnormal x := by
-  exact (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+        (zN k Ω) K L hLK hnormal x := by
+  exact (zY
     k Ω K L hLK).apply_symm_apply
       (extensionFixedRepresentationEquiv
-        (galoisAmbientUnitsRep k Ω) K L hLK hnormal x)
+        (zN k Ω) K L hLK hnormal x)
 
 theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
+    (hnormal : (qI K L hLK).Normal)
     (σ : K.toSubgroup)
-    (x : abstractRelativeFixedField k Ω hLK) :
+    (x : qG k Ω hLK) :
     letI := hnormal
     σ.1 (x : Ω) =
-      (((abstractExtensionQuotientEquivGaloisGroup
+      (((zQ
           k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ)) x :
-        abstractRelativeFixedField k Ω hLK) : Ω) := by
+          (QuotientGroup.mk' (qI K L hLK) σ)) x :
+        qG k Ω hLK) : Ω) := by
   let := hnormal
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  let : (qG k Ω hLK).fixingSubgroup.Normal :=
+    qq k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qL k Ω K)) :=
+    closedFixingSubgroup (qL k Ω K) Ω
+      (qG k Ω hLK)
   let : H.toSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    qq k Ω K L hLK hnormal
   have hq :
       abstractExtensionQuotientEquivAmbient k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ) =
+          (QuotientGroup.mk' (qI K L hLK) σ) =
         QuotientGroup.mk'
-          (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-          (abstractSubgroupEquivGaloisGroup k Ω K σ) := by
+          (qG k Ω hLK).fixingSubgroup
+          (qX k Ω K σ) := by
     rfl
-  rw [abstractExtensionQuotientEquivGaloisGroup, MulEquiv.trans_apply, hq,
+  rw [zQ, MulEquiv.trans_apply, hq,
     MulEquiv.trans_apply]
   change σ.1 (x : Ω) =
     ((((IntermediateField.equivOfEq
       (InfiniteGalois.fixedField_fixingSubgroup
-        (abstractRelativeFixedField k Ω hLK))).autCongr
+        (qG k Ω hLK))).autCongr
       (InfiniteGalois.normalAutEquivQuotient
-        (closedFixingSubgroup (abstractFixedField k Ω K) Ω
-          (abstractRelativeFixedField k Ω hLK))
-        ((abstractSubgroupEquivGaloisGroup k Ω K σ :
-            Gal(Ω / abstractFixedField k Ω K)) :
-          Gal(Ω / abstractFixedField k Ω K) ⧸
-            (abstractRelativeFixedField k Ω hLK).fixingSubgroup))) x :
-      abstractRelativeFixedField k Ω hLK) : Ω)
+        (closedFixingSubgroup (qL k Ω K) Ω
+          (qG k Ω hLK))
+        ((qX k Ω K σ :
+            Gal(Ω / qL k Ω K)) :
+          Gal(Ω / qL k Ω K) ⧸
+            (qG k Ω hLK).fixingSubgroup))) x :
+      qG k Ω hLK) : Ω)
   rw [InfiniteGalois.normalAutEquivQuotient_apply,
     AlgEquiv.autCongr_apply]
   simp only [AlgEquiv.trans_apply, IntermediateField.equivOfEq_symm,
@@ -12112,7 +12112,7 @@ theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
   change σ.1 (x : Ω) =
     (((AlgEquiv.restrictNormalHom
       (IntermediateField.fixedField H.toSubgroup)
-      (abstractSubgroupEquivGaloisGroup k Ω K σ))
+      (qX k Ω K σ))
       ⟨(x : Ω), _⟩ : IntermediateField.fixedField H.toSubgroup) : Ω)
   rw [AlgEquiv.restrictNormalHom_apply]
   rfl
@@ -12120,51 +12120,51 @@ theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
 theorem relativeCosetAction_abstractRelativeFixedFieldUnit_val
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (x : Additive (abstractRelativeFixedField k Ω hLK)ˣ)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) :
+    (hnormal : (qI K L hLK).Normal)
+    (x : Additive (qG k Ω hLK)ˣ)
+    (q : K.toSubgroup ⧸ qI K L hLK) :
     letI := hnormal
     ((Additive.toMul
-      (relativeCosetAction (galoisAmbientUnitsRep k Ω)
+      (relativeCosetAction (zN k Ω)
         K L hLK
-        (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+        (zY
           k Ω K L hLK x) q) : Ωˣ) : Ω) =
       (((Additive.toMul
-        ((Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-          (abstractRelativeFixedField k Ω hLK)).ρ
-            (abstractExtensionQuotientEquivGaloisGroup
+        ((Rep.ofAlgebraAutOnUnits (qL k Ω K)
+          (qG k Ω hLK)).ρ
+            (zQ
               k Ω K L hLK hnormal q) x) :
-          (abstractRelativeFixedField k Ω hLK)ˣ) :
-        abstractRelativeFixedField k Ω hLK) : Ω) := by
+          (qG k Ω hLK)ˣ) :
+        qG k Ω hLK) : Ω) := by
   let := hnormal
   refine Quotient.inductionOn' q ?_
   intro σ
   rw [relativeCosetAction_mk]
   change σ.1 ((Additive.toMul x :
-      (abstractRelativeFixedField k Ω hLK)ˣ) : Ω) = _
+      (qG k Ω hLK)ˣ) : Ω) = _
   exact abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
     k Ω K L hLK hnormal σ
-      (Additive.toMul x : (abstractRelativeFixedField k Ω hLK)ˣ)
+      (Additive.toMul x : (qG k Ω hLK)ˣ)
 
 theorem abstractExtensionFixedRepresentationUnitsEquiv_action
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK)
-    (x : (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qI K L hLK).Normal)
+    (q : K.toSubgroup ⧸ qI K L hLK)
+    (x : (extensionFixedRepresentation (zN k Ω)
       K L hLK hnormal).V) :
     letI := hnormal
-    abstractExtensionFixedRepresentationUnitsEquiv k Ω K L hLK hnormal
-        ((extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    za k Ω K L hLK hnormal
+        ((extensionFixedRepresentation (zN k Ω)
           K L hLK hnormal).ρ q x) =
-      (Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK)).ρ
-          (abstractExtensionQuotientEquivGaloisGroup
+      (Rep.ofAlgebraAutOnUnits (qL k Ω K)
+        (qG k Ω hLK)).ρ
+          (zQ
             k Ω K L hLK hnormal q)
-          (abstractExtensionFixedRepresentationUnitsEquiv
+          (za
             k Ω K L hLK hnormal x) := by
   let := hnormal
-  let eFixed := abstractRelativeFixedFieldUnitsEquivGaloisFixed
+  let eFixed := zY
     k Ω K L hLK
   apply eFixed.injective
   rw [abstractRelativeUnitsEquiv_extensionUnitsEquiv]
@@ -12172,33 +12172,33 @@ theorem abstractExtensionFixedRepresentationUnitsEquiv_action
   apply Additive.ext
   apply Units.ext
   have haction := extensionFixedRepresentation_action_coe
-    (galoisAmbientUnitsRep k Ω) K L hLK hnormal q x
+    (zN k Ω) K L hLK hnormal q x
   change
     ((Additive.toMul
-      ((extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+      ((extensionFixedRepresentation (zN k Ω)
         K L hLK hnormal).ρ q x).1 : Ωˣ) : Ω) = _
   rw [haction]
   rw [← abstractRelativeUnitsEquiv_extensionUnitsEquiv
     k Ω K L hLK hnormal x]
   exact relativeCosetAction_abstractRelativeFixedFieldUnit_val
     k Ω K L hLK hnormal
-      (abstractExtensionFixedRepresentationUnitsEquiv
+      (za
         k Ω K L hLK hnormal x) q
 
 def abstractExtensionFixedRepresentationIsoUnitsRes
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qI K L hLK).Normal) :
     letI := hnormal
-    extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    extensionFixedRepresentation (zN k Ω)
         K L hLK hnormal ≅
       Rep.res
-        (abstractExtensionQuotientEquivGaloisGroup
+        (zQ
           k Ω K L hLK hnormal).toMonoidHom
-        (Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-          (abstractRelativeFixedField k Ω hLK)) := by
+        (Rep.ofAlgebraAutOnUnits (qL k Ω K)
+          (qG k Ω hLK)) := by
   letI := hnormal
-  let e := abstractExtensionFixedRepresentationUnitsEquiv
+  let e := za
     k Ω K L hLK hnormal
   refine Rep.mkIso (Representation.Equiv.mk e.toIntLinearEquiv ?_)
   intro q
@@ -12221,16 +12221,16 @@ open CategoryTheory
 private theorem galoisAmbientUnits_satisfiesClassFieldAxiom
     (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
     [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] :
-    SatisfiesClassFieldAxiom (galoisAmbientUnitsRep k Ω) := by
+    SatisfiesClassFieldAxiom (zN k Ω) := by
   rintro ⟨K, hKfinite⟩
   rintro ⟨L, hLK, hnormal, hfinite, g, hg⟩
   let := hKfinite
   let := hnormal
   let := hfinite
-  let Q := K.toSubgroup ⧸ extensionSubgroup K L hLK
+  let Q := K.toSubgroup ⧸ qI K L hLK
   let : Fintype Q := Fintype.ofFinite Q
-  let F := abstractFixedField k Ω K
-  let E := abstractRelativeFixedField k Ω hLK
+  let F := qL k Ω K
+  let E := qG k Ω hLK
   let : FiniteDimensional k F :=
     abstractFixedField_finiteDimensional k Ω K hKfinite
   let : FiniteDimensional F E :=
@@ -12239,7 +12239,7 @@ private theorem galoisAmbientUnits_satisfiesClassFieldAxiom
   let : IsGalois F E :=
     abstractRelativeFixedField_isGalois k Ω K L hLK hnormal
   let eQ : Q ≃* Gal(E / F) :=
-    abstractExtensionQuotientEquivGaloisGroup k Ω K L hLK hnormal
+    zQ k Ω K L hLK hnormal
   let g' : Gal(E / F) := eQ g
   have hg' : ∀ σ : Gal(E / F), σ ∈ Subgroup.zpowers g' :=
     map_cyclicGenerator eQ g hg
@@ -12251,7 +12251,7 @@ private theorem galoisAmbientUnits_satisfiesClassFieldAxiom
     CyclicCohomology.isCyclic_of_generator g' hg'
   let : CommGroup (Gal(E / F)) := IsCyclic.commGroup
   let M := extensionFixedRepresentation
-    (galoisAmbientUnitsRep k Ω) K L hLK hnormal
+    (zN k Ω) K L hLK hnormal
   let U := Rep.ofAlgebraAutOnUnits F E
   let eM : M ≅
       Rep.res eQ.toMonoidHom U :=
@@ -12326,7 +12326,7 @@ theorem separableClosureUnits_isClassFormation
     (k : Type) [Field k] [ValuativeRel k] [TopologicalSpace k]
     [IsNonarchimedeanLocalField k] :
     SatisfiesClassFieldAxiom
-      (galoisAmbientUnitsRep k (SeparableClosure k)) :=
+      (zN k (SeparableClosure k)) :=
   galoisAmbientUnits_satisfiesClassFieldAxiom k (SeparableClosure k)
 end
 end LocalClassFieldTheory
@@ -12487,7 +12487,7 @@ theorem finite_index (H : FiniteAbstractField G) : (U H.field).FiniteIndex := by
   letI := H.finite
   constructor
   rw [← Subgroup.relIndex_top_right]
-  exact Subgroup.index_ne_zero_of_finite (H := extensionSubgroup (baseField G) H.field (le_baseField _))
+  exact Subgroup.index_ne_zero_of_finite (H := qI (baseField G) H.field (le_baseField _))
 def finiteField (H : ClosedSubgroup G) [(U H).FiniteIndex] : FiniteAbstractField G :=
   ⟨H, by
     apply Nat.finite_of_card_ne_zero

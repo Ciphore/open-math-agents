@@ -50,20 +50,20 @@ lemma pseudoOfExcessCover {D : Finset ℕ} {L H n E : ℕ} (hn : 0 < n)
   simp only [id_eq] at hcomp
   omega
 
-def coverGaps (width : ℕ) : List ℕ → Bool
+def qX (width : ℕ) : List ℕ → Bool
   | [] => true
-  | a :: as => decide (a ≤ width) && coverGaps (width + a) as
+  | a :: as => decide (a ≤ width) && qX (width + a) as
 
 lemma Cover.extendList {D : Finset ℕ} {L H : ℕ} (h : Cover D L H) (hLH : L ≤ H)
     (as : List ℕ) (hd : as.Nodup) (hfresh : ∀ a ∈ as, a ∉ D)
-    (hg : coverGaps (H - L + 1) as = true) :
+    (hg : qX (H - L + 1) as = true) :
     Cover (D ∪ as.toFinset) L (H + as.sum) := by
   induction as generalizing D H with
   | nil => simpa using h
   | cons a as ih =>
     rcases List.nodup_cons.mp hd with ⟨ha, hnd⟩
     have hag := hfresh a (by simp)
-    simp only [coverGaps, Bool.and_eq_true, decide_eq_true_eq] at hg
+    simp only [qX, Bool.and_eq_true, decide_eq_true_eq] at hg
     have hstep := h.extend hag hLH hg.1
     have hmore := ih hstep (by omega) hnd (fun x hx hmem => by
       rcases Finset.mem_insert.mp hmem with rfl | hmem
@@ -78,28 +78,28 @@ end OMA.WeirdSeven
 open ArithmeticFunction
 namespace OMA.WeirdSeven
 
-def factValue : List (ℕ × ℕ) → ℕ
+def qH : List (ℕ × ℕ) → ℕ
   | [] => 1
-  | (p,e) :: t => p^e * factValue t
+  | (p,e) :: t => p^e * qH t
 
 def geom (p : ℕ) (e : ℕ) : ℕ := ∑ i ∈ Finset.range (e+1), p^i
 
-def factSigma : List (ℕ × ℕ) → ℕ
+def qI : List (ℕ × ℕ) → ℕ
   | [] => 1
-  | (p,e) :: t => geom p e * factSigma t
+  | (p,e) :: t => geom p e * qI t
 
-def factValid : List (ℕ × ℕ) → Bool
+def qM : List (ℕ × ℕ) → Bool
   | [] => true
-  | (p,_) :: t => decide p.Prime && decide (p.Coprime (factValue t)) && factValid t
+  | (p,_) :: t => decide p.Prime && decide (p.Coprime (qH t)) && qM t
 
-lemma sigmaFact (fs : List (ℕ × ℕ)) (h : factValid fs = true) :
-    sigma 1 (factValue fs) = factSigma fs := by
+lemma qd (fs : List (ℕ × ℕ)) (h : qM fs = true) :
+    sigma 1 (qH fs) = qI fs := by
   induction fs with
-  | nil => simp [factValue, factSigma]
+  | nil => simp [qH, qI]
   | cons pe t ih =>
     obtain ⟨p,e⟩ := pe
-    simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at h
-    rw [factValue, factSigma, isMultiplicative_sigma.map_mul_of_coprime (h.1.2.pow_left e),
+    simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at h
+    rw [qH, qI, isMultiplicative_sigma.map_mul_of_coprime (h.1.2.pow_left e),
       sigma_one_apply_prime_pow h.1.1, geom, ih h.2]
 
 end OMA.WeirdSeven
@@ -168,27 +168,27 @@ open scoped Pointwise
 
 namespace OMA.WeirdSeven
 
-def firstFourDivs : List (ℕ × ℕ) → Finset ℕ
+def qb : List (ℕ × ℕ) → Finset ℕ
   | [] => {1}
-  | (p,e)::fs => ((Finset.range (e+1)).image (p^·)) * firstFourDivs fs
+  | (p,e)::fs => ((Finset.range (e+1)).image (p^·)) * qb fs
 
-lemma firstFourDivs_eq {fs : List (ℕ × ℕ)} (hv : factValid fs = true) :
-    firstFourDivs fs = (factValue fs).divisors := by
+lemma firstFourDivs_eq {fs : List (ℕ × ℕ)} (hv : qM fs = true) :
+    qb fs = (qH fs).divisors := by
   induction fs with
-  | nil => simp [firstFourDivs, factValue]
+  | nil => simp [qb, qH]
   | cons x fs ih =>
     obtain ⟨p,e⟩ := x
-    simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at hv
-    simp only [firstFourDivs, factValue, Nat.divisors_mul, ih hv.2, Nat.divisors_prime_pow hv.1.1,
+    simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at hv
+    simp only [qb, qH, Nat.divisors_mul, ih hv.2, Nat.divisors_prime_pow hv.1.1,
       Finset.map_eq_image, Function.Embedding.coeFn_mk]
 
-def firstFourShell (p e : ℕ) (fs : List (ℕ × ℕ)) : Finset ℕ :=
-  let u := factValue fs
-  insert (p^e * u) (((firstFourDivs fs).erase u).image (p^(e+1) * ·))
+def zF (p e : ℕ) (fs : List (ℕ × ℕ)) : Finset ℕ :=
+  let u := qH fs
+  insert (p^e * u) (((qb fs).erase u).image (p^(e+1) * ·))
 
-private lemma firstFourShell_eq {p e : ℕ} {fs : List (ℕ × ℕ)} (hv : factValid fs = true) :
-    firstFourShell p e fs = raiseShell p e (factValue fs) := by
-  rw [firstFourShell, raiseShell, firstFourDivs_eq hv]
+private lemma firstFourShell_eq {p e : ℕ} {fs : List (ℕ × ℕ)} (hv : qM fs = true) :
+    zF p e fs = raiseShell p e (qH fs) := by
+  rw [zF, raiseShell, firstFourDivs_eq hv]
   congr 2
   ext x
   simp only [Finset.mem_erase, Nat.mem_divisors, Nat.mem_properDivisors]
@@ -198,18 +198,18 @@ private lemma firstFourShell_eq {p e : ℕ} {fs : List (ℕ × ℕ)} (hv : factV
   · rintro ⟨hd, hlt⟩
     exact ⟨hlt.ne, hd, by omega⟩
 
-def firstFourDivList : List (ℕ × ℕ) → List ℕ
+def qY : List (ℕ × ℕ) → List ℕ
   | [] => [1]
-  | (p,e)::fs => (List.range (e+1)).flatMap fun i => (firstFourDivList fs).map ((p^i) * ·)
+  | (p,e)::fs => (List.range (e+1)).flatMap fun i => (qY fs).map ((p^i) * ·)
 
 private lemma firstFourDivList_eq (fs : List (ℕ × ℕ)) :
-    (firstFourDivList fs).toFinset = firstFourDivs fs := by
+    (qY fs).toFinset = qb fs := by
   induction fs with
-  | nil => simp [firstFourDivList, firstFourDivs]
+  | nil => simp [qY, qb]
   | cons x fs ih =>
     obtain ⟨p,e⟩ := x
     ext k
-    simp only [firstFourDivList, firstFourDivs, List.mem_toFinset, List.mem_flatMap,
+    simp only [qY, qb, List.mem_toFinset, List.mem_flatMap,
       List.mem_range, List.mem_map, Finset.mem_mul, Finset.mem_image, Finset.mem_range]
     constructor
     · rintro ⟨i, hi, y, hy, heq⟩
@@ -217,26 +217,26 @@ private lemma firstFourDivList_eq (fs : List (ℕ × ℕ)) :
     · rintro ⟨x, ⟨i, hi, rfl⟩, y, hy, heq⟩
       exact ⟨i,hi,y,List.mem_toFinset.mp (ih.symm ▸ hy),heq⟩
 
-def firstFourShellList (p e : ℕ) (fs : List (ℕ × ℕ)) : List ℕ :=
-  let u := factValue fs
-  let ds := (firstFourDivList fs).filter (fun d => d != u)
+def qW (p e : ℕ) (fs : List (ℕ × ℕ)) : List ℕ :=
+  let u := qH fs
+  let ds := (qY fs).filter (fun d => d != u)
   ((p^e*u :: ds.map (p^(e+1)*·)).dedup).insertionSort (· ≤ ·)
 
 private lemma firstFourShellList_nd (p e : ℕ) (fs : List (ℕ × ℕ)) :
-    (firstFourShellList p e fs).Nodup :=
+    (qW p e fs).Nodup :=
   (List.perm_insertionSort (· ≤ ·) _).nodup_iff.mpr (List.nodup_dedup _)
 
 private lemma firstFourShellList_eq (p e : ℕ) (fs : List (ℕ × ℕ)) :
-    (firstFourShellList p e fs).toFinset = firstFourShell p e fs := by
+    (qW p e fs).toFinset = zF p e fs := by
   ext x
-  simp only [firstFourShellList, firstFourShell, List.mem_toFinset, List.mem_insertionSort,
+  simp only [qW, zF, List.mem_toFinset, List.mem_insertionSort,
     List.mem_dedup, List.mem_cons, List.mem_map, List.mem_filter, bne_iff_ne, Finset.mem_insert,
     Finset.mem_image, Finset.mem_erase, ← firstFourDivList_eq fs, List.mem_toFinset]
   grind
 
-lemma firstFourShellList_spec (p e : ℕ) {fs : List (ℕ × ℕ)} (hv : factValid fs = true) :
-    (firstFourShellList p e fs).Nodup ∧
-    (firstFourShellList p e fs).toFinset = raiseShell p e (factValue fs) :=
+lemma firstFourShellList_spec (p e : ℕ) {fs : List (ℕ × ℕ)} (hv : qM fs = true) :
+    (qW p e fs).Nodup ∧
+    (qW p e fs).toFinset = raiseShell p e (qH fs) :=
   ⟨firstFourShellList_nd _ _ _, (firstFourShellList_eq _ _ _).trans (firstFourShell_eq hv)⟩
 
 end OMA.WeirdSeven
@@ -246,7 +246,7 @@ namespace OMA.WeirdSeven
 def GrowSeed (m p L : ℕ) : Prop :=
   1 ≤ L ∧ 2*L ≤ m.properDivisors.sum id ∧ ∃ xs : List ℕ,
     xs.Nodup ∧ (∀ x ∈ xs, x ∈ (p*m).properDivisors ∧ x ∉ m.properDivisors) ∧
-    coverGaps (m.properDivisors.sum id-2*L+1) xs = true ∧
+    qX (m.properDivisors.sum id-2*L+1) xs = true ∧
     p*m ≤ 2*(m.properDivisors.sum id-2*L+1+xs.sum)
 
 end OMA.WeirdSeven
@@ -278,22 +278,22 @@ end OMA.WeirdSeven
 
 namespace OMA.WeirdSeven
 
-lemma coverGaps_scale {W W' D : ℕ} {as : List ℕ} (hg : coverGaps W as = true)
-    (hw : D*W ≤ W') : coverGaps W' (as.map (D * ·)) = true := by
+lemma coverGaps_scale {W W' D : ℕ} {as : List ℕ} (hg : qX W as = true)
+    (hw : D*W ≤ W') : qX W' (as.map (D * ·)) = true := by
   induction as generalizing W W' with
   | nil => rfl
   | cons a as ih =>
-    simp only [coverGaps, Bool.and_eq_true, decide_eq_true_eq] at hg
-    simp only [List.map_cons, coverGaps, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qX, Bool.and_eq_true, decide_eq_true_eq] at hg
+    simp only [List.map_cons, qX, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨(Nat.mul_le_mul_left D hg.1).trans hw,
       ih hg.2 (by rw [Nat.mul_add]; exact Nat.add_le_add_right hw _)⟩
 
 lemma coverGaps_of_bound {W : ℕ} {bs : List ℕ} (hb : ∀ b ∈ bs, b ≤ W) :
-    coverGaps W bs = true := by
+    qX W bs = true := by
   induction bs generalizing W with
   | nil => rfl
   | cons b bs ih =>
-    simp only [coverGaps, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qX, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨hb b (.head _), ih (fun y hy => (hb y (.tail _ hy)).trans (Nat.le_add_right _ _))⟩
 
 lemma Cover.extendFinset {A B : Finset ℕ} {L H : ℕ} (h : Cover A L H)
@@ -311,7 +311,7 @@ end OMA.WeirdSeven
 open ArithmeticFunction
 namespace OMA.WeirdSeven
 
-abbrev GrowCover (n L : ℕ) : Prop :=
+abbrev qS (n L : ℕ) : Prop :=
   Cover n.properDivisors L (n.properDivisors.sum id-L)
 
 private lemma growWidth {D L S T : ℕ} (hD : 0<D) (hL : 1≤L) (hS : 2*L≤S) (hT : D*S≤T) :
@@ -325,7 +325,7 @@ private lemma growWidth {D L S T : ℕ} (hD : 0<D) (hL : 1≤L) (hS : 2*L≤S) (
   omega
 
 lemma GrowSeed.raise {m p L k : ℕ} (seed : GrowSeed m p L) (hp : 0<p)
-    (hk : 0<k) (hd : m ∣ k) (old : GrowCover k L) : GrowCover (p*k) L := by
+    (hk : 0<k) (hd : m ∣ k) (old : qS k L) : qS (p*k) L := by
   obtain ⟨D,hD⟩ := hd
   rw [Nat.mul_comm] at hD
   subst k
@@ -345,7 +345,7 @@ lemma GrowSeed.raise {m p L k : ℕ} (seed : GrowSeed m p L) (hp : 0<p)
     obtain ⟨hf,ha⟩ := mem x hx
     exact ⟨by simpa only [F,mul_left_comm D p m] using (scaledProperMem Dpos).mpr hf,
       fun hh => ha ((scaledProperMem Dpos).mp hh)⟩
-  have keyGaps : coverGaps (A.sum id-L-L+1) ys = true :=
+  have keyGaps : qX (A.sum id-L-L+1) ys = true :=
     coverGaps_scale gaps (by omega)
   have hLH : L ≤ A.sum id-L := by omega
   have first := old.extendList hLH ys ndy (fun x hx => (incoming x hx).2) keyGaps
@@ -382,7 +382,7 @@ lemma GrowSeed.raise {m p L k : ℕ} (seed : GrowSeed m p L) (hp : 0<p)
   convert final using 1; omega
 
 lemma GrowSeed.raiseMany {m p L k : ℕ} (seed : GrowSeed m p L) (hp : 0<p)
-    (hk : 0<k) (hd : m ∣ k) (old : GrowCover k L) (e : ℕ) : GrowCover (p^e*k) L := by
+    (hk : 0<k) (hd : m ∣ k) (old : qS k L) (e : ℕ) : qS (p^e*k) L := by
   induction e with
   | zero => simpa using old
   | succ e ih =>
@@ -461,29 +461,29 @@ open ArithmeticFunction
 namespace OMA.WeirdSeven
 
 /-- The sum of the first r powers, omitting p^r. -/
-def blockPowSum (p r : ℕ) := ∑ i ∈ Finset.range r, p^i
+def qN (p r : ℕ) := ∑ i ∈ Finset.range r, p^i
 
 private lemma blockPowSum_succ (p r : ℕ) :
-    blockPowSum p (r+1) = blockPowSum p r + p^r := Finset.sum_range_succ ..
+    qN p (r+1) = qN p r + p^r := Finset.sum_range_succ ..
 
-private lemma blockPowSum_pos (p r : ℕ) : 0 < blockPowSum p (r+1) := by
+private lemma blockPowSum_pos (p r : ℕ) : 0 < qN p (r+1) := by
   have h := Finset.single_le_sum (f := fun i => p ^ i) (fun _ _ => Nat.zero_le _)
     (show 0 ∈ Finset.range (r+1) by simp)
-  exact Nat.succ_le_iff.mp (by simpa [blockPowSum] using h)
+  exact Nat.succ_le_iff.mp (by simpa [qN] using h)
 
 /-- All proper divisors of k in the layers from 0 to r. -/
-def primeBlocks (k p r : ℕ) :=
+def qa (k p r : ℕ) :=
   (Finset.range (r+1)).biUnion (fun i => k.properDivisors.image (p^i * ·))
 
 /-- Add the full divisor k in the first j layers. -/
-def withBlockTops (k p e j : ℕ) :=
-  primeBlocks k p e ∪ (Finset.range j).image (fun i => p^i*k)
+def qk (k p e j : ℕ) :=
+  qa k p e ∪ (Finset.range j).image (fun i => p^i*k)
 
-private lemma memPrimeBlocks {k p r x : ℕ} : x ∈ primeBlocks k p r ↔
+private lemma memPrimeBlocks {k p r x : ℕ} : x ∈ qa k p r ↔
     ∃ i ≤ r, ∃ d ∈ k.properDivisors, p^i * d = x := by
-  simp only [primeBlocks, Finset.mem_biUnion, Finset.mem_range, Nat.lt_succ_iff, Finset.mem_image]
+  simp only [qa, Finset.mem_biUnion, Finset.mem_range, Nat.lt_succ_iff, Finset.mem_image]
 
-private lemma blockValuation {p k d : ℕ} (hp : p.Prime) (hc : p.Coprime k)
+private lemma qn {p k d : ℕ} (hp : p.Prime) (hc : p.Coprime k)
     (hk : 0 < k) (hd : d ∣ k) (i : ℕ) : (p^i * d).factorization p = i := by
   have hnd : ¬p ∣ d := hp.coprime_iff_not_dvd.mp (hc.coprime_dvd_right hd)
   rw [Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (Nat.pos_of_dvd_of_pos hd hk).ne',
@@ -492,35 +492,35 @@ private lemma blockValuation {p k d : ℕ} (hp : p.Prime) (hc : p.Coprime k)
 
 lemma primeBlocks_disjoint_next {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
     (hc : p.Coprime k) (r : ℕ) :
-    Disjoint (primeBlocks k p r) (k.properDivisors.image (p^(r+1) * ·)) := by
+    Disjoint (qa k p r) (k.properDivisors.image (p^(r+1) * ·)) := by
   apply Finset.disjoint_left.mpr
   intro x hx hy
   obtain ⟨i,hi,d,hd,rfl⟩ := memPrimeBlocks.mp hx
   obtain ⟨v,hv,heq⟩ := Finset.mem_image.mp hy
   have h := congrArg (fun n : ℕ => n.factorization p) heq
-  simp only [blockValuation hp hc hk (Nat.mem_properDivisors.mp hv).1,
-    blockValuation hp hc hk (Nat.mem_properDivisors.mp hd).1] at h
+  simp only [qn hp hc hk (Nat.mem_properDivisors.mp hv).1,
+    qn hp hc hk (Nat.mem_properDivisors.mp hd).1] at h
   omega
 
 lemma blockTop_fresh {p k : ℕ} (hp : p.Prime) (hk : 0 < k) (hc : p.Coprime k)
-    (e j : ℕ) : p^j * k ∉ withBlockTops k p e j := by
+    (e j : ℕ) : p^j * k ∉ qk k p e j := by
   intro hx
   rcases Finset.mem_union.mp hx with h | h
   · obtain ⟨i,hi,d,hd,heq⟩ := memPrimeBlocks.mp h
     have v := congrArg (fun n : ℕ => n.factorization p) heq
-    simp only [blockValuation hp hc hk (Nat.mem_properDivisors.mp hd).1,
-      blockValuation hp hc hk dvd_rfl] at v
+    simp only [qn hp hc hk (Nat.mem_properDivisors.mp hd).1,
+      qn hp hc hk dvd_rfl] at v
     subst i
     have := Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos j) heq
     have := (Nat.mem_properDivisors.mp hd).2
     omega
   · obtain ⟨i,hi,heq⟩ := Finset.mem_image.mp h
     have v := congrArg (fun n : ℕ => n.factorization p) heq
-    simp only [blockValuation hp hc hk dvd_rfl] at v
+    simp only [qn hp hc hk dvd_rfl] at v
     exact (Finset.mem_range.mp hi).ne v
 
 lemma primeBlocks_subset_proper {k p e : ℕ} (hp : p.Prime) :
-    primeBlocks k p e ⊆ (k*p^e).properDivisors := by
+    qa k p e ⊆ (k*p^e).properDivisors := by
   intro x hx
   obtain ⟨i,hi,d,hd,rfl⟩ := memPrimeBlocks.mp hx
   obtain ⟨hdk,hlt⟩ := Nat.mem_properDivisors.mp hd
@@ -530,7 +530,7 @@ lemma primeBlocks_subset_proper {k p e : ℕ} (hp : p.Prime) :
       (Nat.mul_le_mul_right k (Nat.pow_le_pow_right hp.pos hi))⟩
 
 lemma withBlockTops_subset_proper {k p e : ℕ} (hp : p.Prime) (hk : 0 < k) :
-    withBlockTops k p e e ⊆ (k*p^e).properDivisors := by
+    qk k p e e ⊆ (k*p^e).properDivisors := by
   intro x hx
   rcases Finset.mem_union.mp hx with h | h
   · exact primeBlocks_subset_proper hp h
@@ -545,37 +545,37 @@ private lemma primeBlocksCover {p k S L e : ℕ}
     (hp : p.Prime) (hk : 0 < k) (hc : p.Coprime k)
     (hL : 1 ≤ L) (hS : 2*L ≤ S) (hsum : k.properDivisors.sum id = S)
     (hbase : Cover k.properDivisors L (S-L))
-    (hgap : ∀ i < e, p^(i+1)*L ≤ S*blockPowSum p (i+1) - 2*L + 1) :
-    Cover (primeBlocks k p e) L (S*blockPowSum p (e+1)-L) := by
+    (hgap : ∀ i < e, p^(i+1)*L ≤ S*qN p (i+1) - 2*L + 1) :
+    Cover (qa k p e) L (S*qN p (e+1)-L) := by
   induction e with
-  | zero => simpa [primeBlocks, blockPowSum] using hbase
+  | zero => simpa [qa, qN] using hbase
   | succ e ih =>
     have hold := ih fun i hi => hgap i (by omega)
-    have ha : S ≤ S * blockPowSum p (e+1) := Nat.le_mul_of_pos_right S (blockPowSum_pos p e)
+    have ha : S ≤ S * qN p (e+1) := Nat.le_mul_of_pos_right S (blockPowSum_pos p e)
     have hnew := hold.addScaled hbase hsum (primeBlocks_disjoint_next hp hk hc e) hL
       (hS.trans ha) hS (hgap e (by omega))
-    rw [primeBlocks, Finset.range_add_one, Finset.biUnion_insert, Finset.union_comm]
-    change Cover (primeBlocks k p e ∪ _) L _
+    rw [qa, Finset.range_add_one, Finset.biUnion_insert, Finset.union_comm]
+    change Cover (qa k p e ∪ _) L _
     rw [blockPowSum_succ p (e+1), Nat.mul_add, Nat.mul_comm S (p^(e+1))]
     exact hnew
 
 private lemma blockTopCover {p k S L e j : ℕ} (hp : p.Prime) (hk : 0 < k) (hc : p.Coprime k)
     (hS : 2*L ≤ S)
-    (hbase : Cover (primeBlocks k p e) L (S*blockPowSum p (e+1)-L))
-    (hgap : ∀ i < j, k*p^i ≤ S*blockPowSum p (e+1) + k*blockPowSum p i - 2*L + 1) :
-    Cover (withBlockTops k p e j) L
-      (S*blockPowSum p (e+1) + k*blockPowSum p j - L) := by
+    (hbase : Cover (qa k p e) L (S*qN p (e+1)-L))
+    (hgap : ∀ i < j, k*p^i ≤ S*qN p (e+1) + k*qN p i - 2*L + 1) :
+    Cover (qk k p e j) L
+      (S*qN p (e+1) + k*qN p j - L) := by
   induction j with
-  | zero => simpa [withBlockTops, blockPowSum] using hbase
+  | zero => simpa [qk, qN] using hbase
   | succ j ih =>
     have hold := ih fun i hi => hgap i (by omega)
-    have hA : 2*L ≤ S*blockPowSum p (e+1) :=
+    have hA : 2*L ≤ S*qN p (e+1) :=
       hS.trans (Nat.le_mul_of_pos_right S (blockPowSum_pos p e))
     have hg := hgap j (by omega)
     rw [mul_comm k (p^j)] at hg
     have hnew := hold.extend (blockTop_fresh hp hk hc e j) (by omega) (by omega)
-    rw [withBlockTops, Finset.range_add_one, Finset.image_insert, Finset.union_insert]
-    change Cover (insert _ (withBlockTops k p e j)) L _
+    rw [qk, Finset.range_add_one, Finset.image_insert, Finset.union_insert]
+    change Cover (insert _ (qk k p e j)) L _
     rw [blockPowSum_succ p j, Nat.mul_add, Nat.mul_comm k (p^j)]
     convert hnew using 1
     omega
@@ -586,8 +586,8 @@ copies of the original proper divisors and then the missing copies of k. -/
 lemma coverPrimePowerBlocks {k p e L S : ℕ} (hp : p.Prime) (hk : 0 < k)
     (hc : p.Coprime k) (hsigma : sigma 1 k = S+k) (hL : 1 ≤ L)
     (hS : 2*L ≤ S) (hbase : Cover k.properDivisors L (S-L))
-    (hblocks : ∀ i < e, p^(i+1)*L ≤ S*blockPowSum p (i+1) - 2*L + 1)
-    (htops : ∀ j < e, k*p^j ≤ S*blockPowSum p (e+1) + k*blockPowSum p j - 2*L + 1) :
+    (hblocks : ∀ i < e, p^(i+1)*L ≤ S*qN p (i+1) - 2*L + 1)
+    (htops : ∀ j < e, k*p^j ≤ S*qN p (e+1) + k*qN p j - 2*L + 1) :
     Cover (k*p^e).properDivisors L (sigma 1 (k*p^e)-k*p^e-L) := by
   have hsum : k.properDivisors.sum id = S := by
     rw [sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self] at hsigma
@@ -595,10 +595,10 @@ lemma coverPrimePowerBlocks {k p e L S : ℕ} (hp : p.Prime) (hk : 0 < k)
   have h := primeBlocksCover hp hk hc hL hS hsum hbase hblocks
   have result := (blockTopCover hp hk hc hS h htops).mono (withBlockTops_subset_proper hp hk)
   have heq : sigma 1 (k*p^e) =
-      S*blockPowSum p (e+1) + k*blockPowSum p e + k*p^e := by
+      S*qN p (e+1) + k*qN p e + k*p^e := by
     rw [isMultiplicative_sigma.map_mul_of_coprime (hc.symm.pow_right e),
       sigma_one_apply_prime_pow hp, hsigma]
-    change (S+k) * blockPowSum p (e+1) = _
+    change (S+k) * qN p (e+1) = _
     rw [blockPowSum_succ]
     ring
   rw [heq, Nat.add_sub_cancel]
@@ -609,7 +609,7 @@ end OMA.WeirdSeven
 open ArithmeticFunction
 namespace OMA.WeirdSeven
 
-private lemma powerLeBlock {p i r : ℕ} (hi : i < r) : p^i ≤ blockPowSum p r := by
+private lemma powerLeBlock {p i r : ℕ} (hi : i < r) : p^i ≤ qN p r := by
   exact Finset.single_le_sum (f := fun j => p^j) (fun _ _ => Nat.zero_le _)
     (Finset.mem_range.mpr hi)
 
@@ -634,7 +634,7 @@ lemma coverPrimePowerScalar {k p e L S : ℕ} (hp : p.Prime) (hk : 0<k)
     rw [pow_succ]
     rw [← Nat.mul_assoc] at h
     rw [Nat.mul_comm S (p^i)] at le
-    change p^i*S ≤ S*blockPowSum p (i+1) at le
+    change p^i*S ≤ S*qN p (i+1) at le
     omega
   · intro j hj
     have h := scaleSlack hL large (pow_pos hp.pos j)
@@ -649,16 +649,16 @@ open ArithmeticFunction
 namespace OMA.WeirdSeven
 
 lemma primePowerMap_value (ps : List ℕ) (e : ℕ → ℕ) :
-    factValue (ps.map fun p => (p, e p)) = (ps.map fun p => p ^ e p).prod := by
+    qH (ps.map fun p => (p, e p)) = (ps.map fun p => p ^ e p).prod := by
   induction ps with
   | nil => rfl
-  | cons p ps ih => simp [factValue, ih]
+  | cons p ps ih => simp [qH, ih]
 
 lemma primePowerMap_coprime {p : ℕ} (hp : p.Prime) (e : ℕ → ℕ) (ps : List ℕ)
     (hprime : ∀ q ∈ ps, q.Prime) (hnot : p ∉ ps) :
-    p.Coprime (factValue (ps.map fun q => (q, e q))) := by
+    p.Coprime (qH (ps.map fun q => (q, e q))) := by
   induction ps with
-  | nil => simp [factValue]
+  | nil => simp [qH]
   | cons q qs ih =>
     simp only [List.mem_cons, not_or] at hnot
     have hq := hprime q (by simp)
@@ -667,20 +667,20 @@ lemma primePowerMap_coprime {p : ℕ} (hp : p.Prime) (e : ℕ → ℕ) (ps : Lis
       (fun r hr => hprime r (List.mem_cons_of_mem _ hr)) hnot.2⟩
 
 lemma primePowerMap_valid (ps : List ℕ) (e : ℕ → ℕ) (hd : ps.Nodup)
-    (hprime : ∀ p ∈ ps, p.Prime) : factValid (ps.map fun p => (p, e p)) = true := by
+    (hprime : ∀ p ∈ ps, p.Prime) : qM (ps.map fun p => (p, e p)) = true := by
   induction ps with
   | nil => rfl
   | cons p ps ih =>
     rcases List.nodup_cons.mp hd with ⟨hnot, hd⟩
     have hp := hprime p (by simp)
     have ht : ∀ q ∈ ps, q.Prime := fun q hq => hprime q (List.mem_cons_of_mem _ hq)
-    simp only [List.map_cons, factValid, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [List.map_cons, qM, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨⟨hp, primePowerMap_coprime hp e ps ht hnot⟩, ih hd ht⟩
 
 lemma factors_of_primeFactorsList {n : ℕ} (hn : n ≠ 0) (ps : List ℕ) (hd : ps.Nodup)
     (hs : ps.toFinset = n.primeFactors) :
     let fs := ps.map fun p => (p, n.factorization p)
-    factValue fs = n ∧ factValid fs = true ∧ ∀ pe ∈ fs, pe.1.Prime ∧ 0 < pe.2 := by
+    qH fs = n ∧ qM fs = true ∧ ∀ pe ∈ fs, pe.1.Prime ∧ 0 < pe.2 := by
   dsimp only
   have hmem (p : ℕ) (hp : p ∈ ps) : p ∈ n.primeFactors :=
     hs ▸ List.mem_toFinset.mpr hp
@@ -693,55 +693,55 @@ lemma factors_of_primeFactorsList {n : ℕ} (hn : n ≠ 0) (ps : List ℕ) (hd :
     have hprime := Nat.prime_of_mem_primeFactors (hmem p hp)
     exact ⟨hprime, hprime.factorization_pos_of_dvd hn (Nat.dvd_of_mem_primeFactors (hmem p hp))⟩
 
-lemma factValue_append_factors (xs ys : List (ℕ × ℕ)) :
-    factValue (xs ++ ys) = factValue xs * factValue ys := by
+lemma qJ (xs ys : List (ℕ × ℕ)) :
+    qH (xs ++ ys) = qH xs * qH ys := by
   induction xs with
-  | nil => simp [factValue]
-  | cons a xs ih => rcases a with ⟨p,e⟩; simp [factValue, ih, mul_assoc]
+  | nil => simp [qH]
+  | cons a xs ih => rcases a with ⟨p,e⟩; simp [qH, ih, mul_assoc]
 
-lemma factValid_append_split {xs ys : List (ℕ × ℕ)} (h : factValid (xs ++ ys) = true) :
-    factValid xs = true ∧ factValid ys = true ∧ (factValue xs).Coprime (factValue ys) := by
+lemma qL {xs ys : List (ℕ × ℕ)} (h : qM (xs ++ ys) = true) :
+    qM xs = true ∧ qM ys = true ∧ (qH xs).Coprime (qH ys) := by
   induction xs with
-  | nil => simpa [factValid, factValue] using h
+  | nil => simpa [qM, qH] using h
   | cons a xs ih =>
     obtain ⟨p,e⟩ := a
-    simp only [List.cons_append, factValid, Bool.and_eq_true, decide_eq_true_eq,
-      factValue_append_factors, Nat.coprime_mul_iff_right] at h
+    simp only [List.cons_append, qM, Bool.and_eq_true, decide_eq_true_eq,
+      qJ, Nat.coprime_mul_iff_right] at h
     obtain ⟨hx,hy,hxy⟩ := ih h.2
-    exact ⟨by simpa only [factValid, Bool.and_eq_true, decide_eq_true_eq] using And.intro (And.intro h.1.1 h.1.2.1) hx, hy,
+    exact ⟨by simpa only [qM, Bool.and_eq_true, decide_eq_true_eq] using And.intro (And.intro h.1.1 h.1.2.1) hx, hy,
       Nat.coprime_mul_iff_left.mpr ⟨h.1.2.2.pow_left e, hxy⟩⟩
 
-lemma factValue_pos_of_valid {xs : List (ℕ × ℕ)} (hv : factValid xs = true) :
-    0 < factValue xs := by
+lemma qK {xs : List (ℕ × ℕ)} (hv : qM xs = true) :
+    0 < qH xs := by
   induction xs with
   | nil => decide
   | cons a xs ih =>
     obtain ⟨p,e⟩ := a
-    simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at hv
+    simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at hv
     exact Nat.mul_pos (pow_pos hv.1.1.pos _) (ih hv.2)
 
-lemma factValue_one_lt_of_nonempty {xs : List (ℕ × ℕ)} (hv : factValid xs = true)
-    (hexp : ∀ pe ∈ xs, 0 < pe.2) (hne : xs ≠ []) : 1 < factValue xs := by
+lemma factValue_one_lt_of_nonempty {xs : List (ℕ × ℕ)} (hv : qM xs = true)
+    (hexp : ∀ pe ∈ xs, 0 < pe.2) (hne : xs ≠ []) : 1 < qH xs := by
   obtain ⟨⟨p,e⟩,tail,rfl⟩ := List.exists_cons_of_ne_nil hne
-  simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at hv
+  simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at hv
   have he := hexp (p,e) (by simp)
   have hpow : 1 < p ^ e := one_lt_pow₀ hv.1.1.one_lt (Nat.ne_of_gt he)
-  exact hpow.trans_le (Nat.le_mul_of_pos_right _ (factValue_pos_of_valid hv.2))
+  exact hpow.trans_le (Nat.le_mul_of_pos_right _ (qK hv.2))
 
 lemma prefixSigmaLt {pre tail : List (ℕ × ℕ)} {n : ℕ}
-    (hval : factValue (pre ++ tail) = n) (hv : factValid (pre ++ tail) = true)
+    (hval : qH (pre ++ tail) = n) (hv : qM (pre ++ tail) = true)
     (hexp : ∀ pe ∈ tail, 0 < pe.2) (ht : tail ≠ [])
     (primitive : ∀ d ∈ n.properDivisors, d.Deficient) :
-    factSigma pre < 2 * factValue pre := by
-  obtain ⟨hpre, htail, _⟩ := factValid_append_split hv
-  have hp := factValue_pos_of_valid hpre
+    qI pre < 2 * qH pre := by
+  obtain ⟨hpre, htail, _⟩ := qL hv
+  have hp := qK hpre
   have hgt := factValue_one_lt_of_nonempty htail hexp ht
-  rw [factValue_append_factors] at hval
-  have hlt : factValue pre < n := by
+  rw [qJ] at hval
+  have hlt : qH pre < n := by
     rw [← hval]
     simpa using (Nat.mul_lt_mul_of_pos_left hgt hp)
   have hd := primitive _ (Nat.mem_properDivisors.mpr ⟨⟨_, hval.symm⟩, hlt⟩)
-  rw [← sigmaFact pre hpre, sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
+  rw [← qd pre hpre, sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
   unfold Nat.Deficient at hd
   omega
 
@@ -769,21 +769,21 @@ open ArithmeticFunction OMA.WeirdSeven OMA.WeirdSeven.H3
 
 namespace OMA.WeirdThirteen
 
-abbrev SeedLookup := List (ℕ×ℕ) → Option ℕ
+abbrev qP := List (ℕ×ℕ) → Option ℕ
 
-def SeedLookupSound (find : SeedLookup) : Prop :=
-  ∀ {fs L}, find fs = some L → GrowCover (factValue fs) L
+def qQ (find : qP) : Prop :=
+  ∀ {fs L}, find fs = some L → qS (qH fs) L
 
 /-- A zero label asks for an initial seed. A failed scalar extension of a positive
 label asks for a repair of the complete new prefix. -/
-def coverStep (seed repair : SeedLookup) (fs : List (ℕ×ℕ)) (k s L p e : ℕ) : ℕ :=
+def coverStep (seed repair : qP) (fs : List (ℕ×ℕ)) (k s L p e : ℕ) : ℕ :=
   let newFs := fs ++ [(p,e)]
   if L = 0 then (seed newFs).getD 0 else
     if scalarRange L k s p p then L else (repair newFs).getD 0
 
-private lemma positiveLookup {find : SeedLookup} (sound : SeedLookupSound find)
+private lemma positiveLookup {find : qP} (sound : qQ find)
     (fs : List (ℕ×ℕ)) (hpos : 0 < (find fs).getD 0) :
-    GrowCover (factValue fs) ((find fs).getD 0) := by
+    qS (qH fs) ((find fs).getD 0) := by
   cases h : find fs with
   | none => simp [h] at hpos
   | some L => simpa [h] using (sound h)
@@ -793,29 +793,29 @@ private lemma stepSigma (n : ℕ) : sigma 1 n = n.properDivisors.sum id + n := b
   rfl
 
 lemma scalarGrowStep {pre : List (ℕ×ℕ)} {p e L : ℕ}
-    (valid : factValid (pre ++ [(p,e)]) = true) (he : 0 < e)
-    (hL : 0 < L) (base : GrowCover (factValue pre) L)
-    (check : scalarRange L (factValue pre) (factSigma pre) p p = true) :
-    GrowCover (factValue (pre ++ [(p,e)])) L := by
-  obtain ⟨hv, hs, hcop⟩ := factValid_append_split valid
-  have hp : p.Prime := by simpa [factValid, factValue] using hs
-  have hc : p.Coprime (factValue pre) :=
-    (Nat.coprime_pow_left_iff he _ _).mp (by simpa [factValue] using hcop.symm)
-  have hm := sigmaFact pre hv
+    (valid : qM (pre ++ [(p,e)]) = true) (he : 0 < e)
+    (hL : 0 < L) (base : qS (qH pre) L)
+    (check : scalarRange L (qH pre) (qI pre) p p = true) :
+    qS (qH (pre ++ [(p,e)])) L := by
+  obtain ⟨hv, hs, hcop⟩ := qL valid
+  have hp : p.Prime := by simpa [qM, qH] using hs
+  have hc : p.Coprime (qH pre) :=
+    (Nat.coprime_pow_left_iff he _ _).mp (by simpa [qH] using hcop.symm)
+  have hm := qd pre hv
   rw [stepSigma] at hm
   simp only [scalarRange, Bool.and_eq_true, decide_eq_true_eq, ← hm, Nat.add_sub_cancel] at check
   obtain ⟨⟨hS,small⟩,large⟩ := check
-  have h := coverPrimePowerScalar (e:=e) hp (factValue_pos_of_valid hv) hc (stepSigma _)
+  have h := coverPrimePowerScalar (e:=e) hp (qK hv) hc (stepSigma _)
     hL hS base small large
   rw [stepSigma, Nat.add_sub_cancel] at h
-  simpa only [factValue_append_factors, factValue, Nat.mul_one] using h
+  simpa only [qJ, qH, Nat.mul_one] using h
 
-lemma coverStep_sound {seed repair : SeedLookup} (seedOk : SeedLookupSound seed)
-    (repairOk : SeedLookupSound repair) {pre : List (ℕ×ℕ)} {p e L : ℕ}
-    (hv : factValid (pre ++ [(p,e)]) = true) (he : 0 < e)
-    (base : L = 0 ∨ GrowCover (factValue pre) L) :
-    let L' := coverStep seed repair pre (factValue pre) (factSigma pre) L p e
-    0 < L' → GrowCover (factValue (pre ++ [(p,e)])) L' := by
+lemma coverStep_sound {seed repair : qP} (seedOk : qQ seed)
+    (repairOk : qQ repair) {pre : List (ℕ×ℕ)} {p e L : ℕ}
+    (hv : qM (pre ++ [(p,e)]) = true) (he : 0 < e)
+    (base : L = 0 ∨ qS (qH pre) L) :
+    let L' := coverStep seed repair pre (qH pre) (qI pre) L p e
+    0 < L' → qS (qH (pre ++ [(p,e)])) L' := by
   dsimp only [coverStep]
   split
   · exact positiveLookup seedOk _
@@ -829,14 +829,14 @@ end OMA.WeirdThirteen
 
 namespace OMA.WeirdThirteen
 
-abbrev StopTest13 := ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+abbrev qR := ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
 
 /-- Products of the first m lower bounds and of their predecessors. -/
-def minRest13 (sentinel : ℕ) : ℕ → List ℕ → ℕ × ℕ
+def qT (sentinel : ℕ) : ℕ → List ℕ → ℕ × ℕ
   | 0, _ => (1, 1)
   | m+1, [] => (sentinel^(m+1), (sentinel-1)^(m+1))
   | m+1, p::ps =>
-    let z := minRest13 sentinel m ps
+    let z := qT sentinel m ps
     (p*z.1, (p-1)*z.2)
 
 def cut13 (k s u v : ℕ) : Bool :=
@@ -857,21 +857,21 @@ def powers13 (k s p u : ℕ) (step : ℕ → ℕ → ℕ → Bool) : ℕ → ℕ
 def primes13 (sentinel r k s : ℕ)
     (step : ℕ → ℕ → ℕ → ℕ → List ℕ → Bool) : List ℕ → Bool
   | [] =>
-    let z := minRest13 sentinel (r+1) []
+    let z := qT sentinel (r+1) []
     cut13 k s z.1 z.2
   | p::ps =>
-    let z := minRest13 sentinel r ps
+    let z := qT sentinel r ps
     cut13 k s (p*z.1) ((p-1)*z.2) ||
       (powers13 k s p z.1 (fun e x y => step p e x y ps) 48 0 1 1 &&
        primes13 sentinel r k s step ps)
 
-def guarded13 (stop : StopTest13) (sentinel remaining k s L : ℕ) (ps : List ℕ) : Bool :=
-  let z := minRest13 sentinel remaining ps
+def guarded13 (stop : qR) (sentinel remaining k s L : ℕ) (ps : List ℕ) : Bool :=
+  let z := qT sentinel remaining ps
   decide (2*k ≤ s) || cut13 k s z.1 z.2 ||
     (decide (0 < L) && stop k s L (ps.headD sentinel) remaining z.1)
 
 /-- Every unresolved prefix with one prime left explicitly fails. -/
-def dfs13 (stop : StopTest13) (seed repair : SeedLookup) (sentinel : ℕ) :
+def dfs13 (stop : qR) (seed repair : qP) (sentinel : ℕ) :
     ℕ → List (ℕ × ℕ) → ℕ → ℕ → ℕ → List ℕ → Bool
   | 0, _, _, _, _, _ => false
   | 1, _, k, s, L, ps => guarded13 stop sentinel 1 k s L ps
@@ -881,17 +881,17 @@ def dfs13 (stop : StopTest13) (seed repair : SeedLookup) (sentinel : ℕ) :
         dfs13 stop seed repair sentinel (r+1) (fs ++ [(p,e)]) x y
           (coverStep seed repair fs k s L p e) post) ps
 
-lemma guarded13_cases {stop : StopTest13} {sentinel remaining k s L : ℕ} {ps : List ℕ}
+lemma guarded13_cases {stop : qR} {sentinel remaining k s L : ℕ} {ps : List ℕ}
     (ok : guarded13 stop sentinel remaining k s L ps = true) :
     (2*k ≤ s) ∨
-      (cut13 k s (minRest13 sentinel remaining ps).1
-        (minRest13 sentinel remaining ps).2 = true) ∨
+      (cut13 k s (qT sentinel remaining ps).1
+        (qT sentinel remaining ps).2 = true) ∨
       (0 < L ∧ stop k s L (ps.headD sentinel) remaining
-        (minRest13 sentinel remaining ps).1 = true) := by
+        (qT sentinel remaining ps).1 = true) := by
   simpa only [guarded13, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
     or_assoc] using ok
 
-lemma dfs13_cases {stop : StopTest13} {seed repair : SeedLookup}
+lemma dfs13_cases {stop : qR} {seed repair : qP}
     {sentinel r k s L : ℕ} {fs : List (ℕ×ℕ)} {ps : List ℕ}
     (ok : dfs13 stop seed repair sentinel (r+2) fs k s L ps = true) :
     guarded13 stop sentinel (r+2) k s L ps = true ∨
@@ -904,8 +904,8 @@ end OMA.WeirdThirteen
 
 namespace OMA.WeirdThirteen
 
-/-- All children that the exponent loop visits before its numerical cutoff. -/
-def powerChildren13 {α : Type} (k s p u : ℕ) (emit : ℕ → ℕ → ℕ → α) :
+/-- All qG that the exponent loop visits before its numerical cutoff. -/
+def zB {α : Type} (k s p u : ℕ) (emit : ℕ → ℕ → ℕ → α) :
     ℕ → ℕ → ℕ → ℕ → List α
   | 0, _, _, _ => []
   | fuel+1, e, z, g =>
@@ -914,40 +914,40 @@ def powerChildren13 {α : Type} (k s p u : ℕ) (emit : ℕ → ℕ → ℕ → 
     let x := k*zz
     let y := s*gg
     if 10^21 ≤ x*u ∨ 2*x ≤ y then []
-    else emit (e+1) x y :: powerChildren13 k s p u emit fuel (e+1) zz gg
+    else emit (e+1) x y :: zB k s p u emit fuel (e+1) zz gg
 
 lemma powerChildren_spec13 {α : Type} (k s p u : ℕ) (emit : ℕ → ℕ → ℕ → α)
     (ok : α → Bool) (fuel e z g : ℕ) :
-    (powerChildren13 k s p u emit fuel e z g).all ok =
+    (zB k s p u emit fuel e z g).all ok =
       powers13 k s p u (fun e x y => ok (emit e x y)) fuel e z g := by
   induction fuel generalizing e z g with
   | zero => rfl
-  | succ fuel ih => simp only [powerChildren13, powers13]; split <;> simp [ih]
+  | succ fuel ih => simp only [zB, powers13]; split <;> simp [ih]
 
 /-- An exhausted atlas is accepted only when its sentinel gives a cutoff. -/
-def primeChildren13 {α : Type} (v r k s : ℕ) (emit : ℕ → ℕ → ℕ → ℕ → List ℕ → α) :
+def qe {α : Type} (v r k s : ℕ) (emit : ℕ → ℕ → ℕ → ℕ → List ℕ → α) :
     List ℕ → Option (List α)
-  | [] => let z := minRest13 v (r+1) []
+  | [] => let z := qT v (r+1) []
           if cut13 k s z.1 z.2 then some [] else none
   | p::ps =>
-    let z := minRest13 v r ps
+    let z := qT v r ps
     if cut13 k s (p*z.1) ((p-1)*z.2) then some []
-    else (primeChildren13 v r k s emit ps).map fun tail =>
-      powerChildren13 k s p z.1 (fun e x y => emit p e x y ps) 48 0 1 1 ++ tail
+    else (qe v r k s emit ps).map fun tail =>
+      zB k s p z.1 (fun e x y => emit p e x y ps) 48 0 1 1 ++ tail
 
 lemma primeChildren_spec13 {α : Type} (v r k s : ℕ)
     (emit : ℕ → ℕ → ℕ → ℕ → List ℕ → α) (ok : α → Bool) (ps : List ℕ) :
-    ((primeChildren13 v r k s emit ps).map (List.all · ok)).getD false =
+    ((qe v r k s emit ps).map (List.all · ok)).getD false =
       primes13 v r k s (fun p e x y post => ok (emit p e x y post)) ps := by
   induction ps with
-  | nil => simp only [primeChildren13, primes13]; split <;> simp_all
+  | nil => simp only [qe, primes13]; split <;> simp_all
   | cons p ps ih =>
-    rw [primeChildren13, primes13]
+    rw [qe, primes13]
     split
     · simp_all
     · rename_i h
       rw [← ih]
-      cases hh : primeChildren13 v r k s emit ps <;>
+      cases hh : qe v r k s emit ps <;>
         simp_all [List.all_append, powerChildren_spec13]
 
 structure KernelNode13 where
@@ -958,28 +958,28 @@ structure KernelNode13 where
   post : List ℕ
   deriving DecidableEq, Repr
 
-def nodeTest13 (stop : StopTest13) (seed repair : SeedLookup) (v r : ℕ) (n : KernelNode13) : Bool :=
+def nodeTest13 (stop : qR) (seed repair : qP) (v r : ℕ) (n : KernelNode13) : Bool :=
   dfs13 stop seed repair v r n.fs n.k n.s n.L n.post
 
-def childNodes13 (seed repair : SeedLookup) (v r : ℕ) (n : KernelNode13) :
+def qq (seed repair : qP) (v r : ℕ) (n : KernelNode13) :
     Option (List KernelNode13) :=
-  primeChildren13 v (r+1) n.k n.s (fun p e x y post =>
+  qe v (r+1) n.k n.s (fun p e x y post =>
     ⟨n.fs ++ [(p,e)], x, y, coverStep seed repair n.fs n.k n.s n.L p e, post⟩) n.post
 
 /-- Discharge the enumeration using a separately verified list of successor states.
 The successor certificates can be opaque theorems. -/
-lemma nodeOfChildren13 (stop : StopTest13) (seed repair : SeedLookup)
-    (v r : ℕ) (n : KernelNode13) (children : List KernelNode13)
-    (enumerated : childNodes13 seed repair v r n = some children)
-    (closed : children.all (nodeTest13 stop seed repair v (r+1)) = true) :
+lemma nodeOfChildren13 (stop : qR) (seed repair : qP)
+    (v r : ℕ) (n : KernelNode13) (qG : List KernelNode13)
+    (enumerated : qq seed repair v r n = some qG)
+    (closed : qG.all (nodeTest13 stop seed repair v (r+1)) = true) :
     nodeTest13 stop seed repair v (r+2) n = true := by
-  unfold childNodes13 at enumerated
+  unfold qq at enumerated
   have h := primeChildren_spec13 v (r+1) n.k n.s
     (fun p e x y post => KernelNode13.mk (n.fs ++ [(p,e)]) x y
       (coverStep seed repair n.fs n.k n.s n.L p e) post)
     (nodeTest13 stop seed repair v (r+1)) n.post
   rw [enumerated] at h
-  change children.all _ = _ at h
+  change qG.all _ = _ at h
   rw [closed] at h
   change dfs13 _ _ _ _ _ _ _ _ _ _ = _
   rw [dfs13, Bool.or_eq_true]
@@ -987,47 +987,47 @@ lemma nodeOfChildren13 (stop : StopTest13) (seed repair : SeedLookup)
 
 end OMA.WeirdThirteen
 
-/- Batch certificates for consecutive children in a DFS frontier. -/
+/- Batch certificates for consecutive qG in a DFS frontier. -/
 namespace OMA.WeirdThirteen
 
-def childSlice13 {α : Type} (ok : α → Bool) (xs : List α) (i width : ℕ) : Prop :=
+def qB {α : Type} (ok : α → Bool) (xs : List α) (i width : ℕ) : Prop :=
   ((xs.drop i).take width).all ok = true
 
-def childSuffix13 {α : Type} (ok : α → Bool) (xs : List α) (i : ℕ) : Prop :=
+def qm {α : Type} (ok : α → Bool) (xs : List α) (i : ℕ) : Prop :=
   (xs.drop i).all ok = true
 
 instance {α : Type} {ok : α → Bool} {xs : List α} {i width : ℕ} :
-    Decidable (childSlice13 ok xs i width) := inferInstanceAs (Decidable (_ = true))
+    Decidable (qB ok xs i width) := inferInstanceAs (Decidable (_ = true))
 
-lemma suffixOfSlice13 {α : Type} {ok : α → Bool} {xs : List α} {i width : ℕ}
-    (batch : childSlice13 ok xs i width) (tail : childSuffix13 ok xs (i+width)) :
-    childSuffix13 ok xs i := by
+lemma qA {α : Type} {ok : α → Bool} {xs : List α} {i width : ℕ}
+    (batch : qB ok xs i width) (tail : qm ok xs (i+width)) :
+    qm ok xs i := by
   change (xs.drop i).all ok = true
   rw [← List.drop_take_append_drop xs i width, List.all_append]
   exact Bool.and_eq_true_iff.mpr ⟨batch,tail⟩
 
-lemma suffixEnd13 {α : Type} {ok : α → Bool} {xs : List α} {i : ℕ}
-    (ended : xs.drop i = []) : childSuffix13 ok xs i := by simp [childSuffix13, ended]
+lemma qD {α : Type} {ok : α → Bool} {xs : List α} {i : ℕ}
+    (ended : xs.drop i = []) : qm ok xs i := by simp [qm, ended]
 
-lemma sliceOne13 {α : Type} {ok : α → Bool} {xs : List α} {i : ℕ} {x : α}
+lemma qF {α : Type} {ok : α → Bool} {xs : List α} {i : ℕ} {x : α}
     (one : (xs.drop i).take 1 = [x]) (accepted : ok x = true) :
-    childSlice13 ok xs i 1 := by simp [childSlice13, one, accepted]
+    qB ok xs i 1 := by simp [qB, one, accepted]
 
-lemma nodeOfSuffix13 {stop : StopTest13} {seed repair : SeedLookup} {v r : ℕ} {n : KernelNode13}
-    (present : (childNodes13 seed repair v r n).isSome = true)
-    (closed : childSuffix13 (nodeTest13 stop seed repair v (r+1))
-      ((childNodes13 seed repair v r n).getD []) 0) :
+lemma qC {stop : qR} {seed repair : qP} {v r : ℕ} {n : KernelNode13}
+    (present : (qq seed repair v r n).isSome = true)
+    (closed : qm (nodeTest13 stop seed repair v (r+1))
+      ((qq seed repair v r n).getD []) 0) :
     nodeTest13 stop seed repair v (r+2) n = true := by
-  cases hc : childNodes13 seed repair v r n with
+  cases hc : qq seed repair v r n with
   | none => simp [hc] at present
   | some xs =>
-    exact nodeOfChildren13 stop seed repair v r n xs hc (by simpa [childSuffix13,hc] using closed)
+    exact nodeOfChildren13 stop seed repair v r n xs hc (by simpa [qm,hc] using closed)
 end OMA.WeirdThirteen
 
 namespace OMA.WeirdSeven
 
 lemma factValuePos {t : List (ℕ × ℕ)}
-    (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2) : 0 < factValue t := by
+    (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2) : 0 < qH t := by
   induction t with
   | nil => decide
   | cons a t ih =>
@@ -1037,7 +1037,7 @@ lemma factValuePos {t : List (ℕ × ℕ)}
       (ih fun a ha => pr a (.tail _ ha))
 
 lemma minProdLe {t : List (ℕ × ℕ)}
-    (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2) : (t.map Prod.fst).prod ≤ factValue t := by
+    (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2) : (t.map Prod.fst).prod ≤ qH t := by
   induction t with
   | nil => decide
   | cons a t ih =>
@@ -1051,7 +1051,7 @@ lemma minProdLe {t : List (ℕ × ℕ)}
 
 private lemma sigmaProdLeValueProd {t : List (ℕ × ℕ)}
     (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2) :
-    factSigma t * (t.map fun a => a.1 - 1).prod ≤ factValue t * (t.map Prod.fst).prod := by
+    qI t * (t.map fun a => a.1 - 1).prod ≤ qH t * (t.map Prod.fst).prod := by
   induction t with
   | nil => decide
   | cons a t ih =>
@@ -1061,12 +1061,12 @@ private lemma sigmaProdLeValueProd {t : List (ℕ × ℕ)}
       rw [geom, geom_sum_mul_of_one_le (show 1 ≤ p by omega), pow_succ]
       exact Nat.sub_le _ _
     have ht := ih fun a ha => pr a (.tail _ ha)
-    simpa only [factSigma, factValue, List.map_cons, List.prod_cons, mul_comm, mul_left_comm,
+    simpa only [qI, qH, List.map_cons, List.prod_cons, mul_comm, mul_left_comm,
       mul_assoc] using Nat.mul_le_mul hg ht
 
 lemma upperForTrace {x y : ℕ} {t : List (ℕ × ℕ)}
     (pr : ∀ a ∈ t, 2 ≤ a.1 ∧ 1 ≤ a.2)
-    (ab : 2 * (x * factValue t) < y * factSigma t) :
+    (ab : 2 * (x * qH t) < y * qI t) :
     2*x*(t.map fun a => a.1-1).prod < y*(t.map Prod.fst).prod := by
   have hpos : 0 < (t.map fun a => a.1 - 1).prod := by
     apply List.prod_pos
@@ -1075,11 +1075,11 @@ lemma upperForTrace {x y : ℕ} {t : List (ℕ × ℕ)}
     exact Nat.sub_pos_of_lt (lt_of_lt_of_le (by decide : 1 < 2) (pr a ha).1)
   have h₁ := Nat.mul_lt_mul_of_pos_right ab hpos
   have h₂ := Nat.mul_le_mul_left y (sigmaProdLeValueProd pr)
-  refine lt_of_mul_lt_mul_right (a := factValue t) ?_ (Nat.zero_le _)
+  refine lt_of_mul_lt_mul_right (a := qH t) ?_ (Nat.zero_le _)
   calc
-    _ = (2 * (x * factValue t)) * (t.map fun a => a.1-1).prod := by ac_rfl
+    _ = (2 * (x * qH t)) * (t.map fun a => a.1-1).prod := by ac_rfl
     _ < _ := h₁
-    _ = y * (factSigma t * (t.map fun a => a.1-1).prod) := by ac_rfl
+    _ = y * (qI t * (t.map fun a => a.1-1).prod) := by ac_rfl
     _ ≤ _ := h₂
     _ = _ := by ac_rfl
 
@@ -1248,13 +1248,13 @@ end OMA.WeirdThirteen
 namespace OMA.WeirdThirteen
 open OMA.WeirdSeven ArithmeticFunction
 
-def sortedFactors (n : ℕ) : List (ℕ × ℕ) :=
+def qt (n : ℕ) : List (ℕ × ℕ) :=
   n.primeFactors.sort.map fun p => (p,n.factorization p)
 
 structure Actual (n : ℕ) (fs : List (ℕ × ℕ)) : Prop where
-  value : factValue fs = n
-  valid : factValid fs = true
-  sigma_eq : sigma 1 n = factSigma fs
+  value : qH fs = n
+  valid : qM fs = true
+  sigma_eq : sigma 1 n = qI fs
   sorted : fs.Pairwise (fun a b => a.1 < b.1)
   factors : ∀ a ∈ fs, a.1.Prime ∧ Odd a.1 ∧ 0 < a.2
   card : fs.length = n.primeFactors.card
@@ -1262,12 +1262,12 @@ structure Actual (n : ℕ) (fs : List (ℕ × ℕ)) : Prop where
   primitive : ∀ d ∈ n.properDivisors, d.Deficient
 
 lemma sortedFactors_actual {n : ℕ} (ho : Odd n) (ab : n.Abundant)
-    (prim : ∀ d ∈ n.properDivisors, d.Deficient) : Actual n (sortedFactors n) := by
+    (prim : ∀ d ∈ n.properDivisors, d.Deficient) : Actual n (qt n) := by
   obtain ⟨val,valid,pos⟩ := factors_of_primeFactorsList ab.pos.ne' n.primeFactors.sort
     (Finset.sort_nodup ..) (by simp)
-  refine ⟨val,valid,?_,?_,?_,by simp [sortedFactors],ab,prim⟩
-  · exact (congrArg (sigma 1) val.symm).trans (sigmaFact _ valid)
-  · simpa [sortedFactors, List.pairwise_map] using
+  refine ⟨val,valid,?_,?_,?_,by simp [qt],ab,prim⟩
+  · exact (congrArg (sigma 1) val.symm).trans (qd _ valid)
+  · simpa [qt, List.pairwise_map] using
       List.sortedLT_iff_pairwise.mp (Finset.sortedLT_sort n.primeFactors)
   · intro a ha
     obtain ⟨hp,he⟩ := pos a ha
@@ -1276,13 +1276,13 @@ lemma sortedFactors_actual {n : ℕ} (ho : Odd n) (ab : n.Abundant)
 
 lemma thirteenFactorization {n : ℕ} (ho : Odd n) (ab : n.Abundant)
     (prim : ∀ d ∈ n.properDivisors, d.Deficient) (h3 : 3 ∣ n) (hc : n.primeFactors.card=13) :
-    ∃ e tail, sortedFactors n = (3,e)::tail ∧ tail.length=12 ∧ Actual n ((3,e)::tail) := by
+    ∃ e tail, qt n = (3,e)::tail ∧ tail.length=12 ∧ Actual n ((3,e)::tail) := by
   have f := sortedFactors_actual ho ab prim
   have hl := f.card.trans hc
   obtain ⟨⟨p,e⟩,tail,ht,hlen⟩ := List.length_eq_succ_iff.mp hl
   have eqf := ht.symm
   rw [eqf] at f
-  have mem3 : (3,n.factorization 3) ∈ sortedFactors n := by
+  have mem3 : (3,n.factorization 3) ∈ qt n := by
     apply List.mem_map.mpr
     exact ⟨3, by simpa using Nat.mem_primeFactors.mpr ⟨by decide, h3, ab.pos.ne'⟩, rfl⟩
   have hp := f.factors (p,e) (.head _)
@@ -1300,38 +1300,38 @@ lemma thirteenFactorization {n : ℕ} (ho : Odd n) (ab : n.Abundant)
   exact ⟨e,tail,eqf,hlen,f⟩
 
 lemma factSigma_append (xs ys : List (ℕ × ℕ)) :
-    factSigma (xs++ys) = factSigma xs * factSigma ys := by
+    qI (xs++ys) = qI xs * qI ys := by
   induction xs with
-  | nil => simp [factSigma]
-  | cons a xs ih => obtain ⟨p,e⟩ := a; simp [factSigma,ih,Nat.mul_assoc]
+  | nil => simp [qI]
+  | cons a xs ih => obtain ⟨p,e⟩ := a; simp [qI,ih,Nat.mul_assoc]
 
 lemma factorSupport {xs : List (ℕ × ℕ)} (hp : ∀ a ∈ xs, a.1.Prime ∧ 0 < a.2) :
-    (factValue xs).primeFactors = (xs.map Prod.fst).toFinset := by
+    (qH xs).primeFactors = (xs.map Prod.fst).toFinset := by
   induction xs with
-  | nil => simp [factValue]
+  | nil => simp [qH]
   | cons a xs ih =>
     obtain ⟨p,e⟩ := a
     obtain ⟨pr,he⟩ := hp (p,e) (.head _)
     have htail := fun b hb => hp b (List.mem_cons_of_mem (p,e) hb)
     have ht := factValuePos (fun b hb => ⟨(htail b hb).1.two_le,(htail b hb).2⟩)
-    rw [factValue, Nat.primeFactors_mul (pow_ne_zero _ pr.ne_zero) ht.ne',
+    rw [qH, Nat.primeFactors_mul (pow_ne_zero _ pr.ne_zero) ht.ne',
       Nat.primeFactors_pow p (by exact Nat.ne_of_gt he), pr.primeFactors, ih htail]
     simp
 
 lemma Actual.prefixAM {n : ℕ} {pre tail : List (ℕ × ℕ)} (f : Actual n (pre++tail))
     (hm : 1 < tail.length) :
-    factValue pre * (factSigma pre * (tail.length-1)) ^ tail.length <
-      n * (2*factValue pre-factSigma pre)^tail.length := by
-  obtain ⟨hp,_,_⟩ := factValid_append_split f.valid
-  have pp := factValue_pos_of_valid hp
+    qH pre * (qI pre * (tail.length-1)) ^ tail.length <
+      n * (2*qH pre-qI pre)^tail.length := by
+  obtain ⟨hp,_,_⟩ := qL f.valid
+  have pp := qK hp
   have hval := f.value
-  rw [factValue_append_factors] at hval
-  have dvd : factValue pre ∣ n := ⟨factValue tail,hval.symm⟩
+  rw [qJ] at hval
+  have dvd : qH pre ∣ n := ⟨qH tail,hval.symm⟩
   have hpairs := (List.pairwise_append.mp f.sorted).1
   have hd : (pre.map Prod.fst).Nodup := by
     apply List.Pairwise.imp (fun {a b : ℕ} => Nat.ne_of_lt)
     simpa [List.pairwise_map] using hpairs
-  have hcard : (factValue pre).primeFactors.card = pre.length := by
+  have hcard : (qH pre).primeFactors.card = pre.length := by
     rw [factorSupport (fun a ha => by
       have h := f.factors a (List.mem_append_left _ ha)
       exact ⟨h.1,h.2.2⟩), List.toFinset_card_of_nodup hd,List.length_map]
@@ -1339,7 +1339,7 @@ lemma Actual.prefixAM {n : ℕ} {pre tail : List (ℕ × ℕ)} (f : Actual n (pr
   rw [List.length_append] at htot
   have cut := primitiveSizeFilter f.abundant.pos.ne' pp.ne' dvd (by omega) f.primitive
   dsimp only at cut
-  rwa [hcard,←htot,Nat.add_sub_cancel_left,sigmaFact pre hp] at cut
+  rwa [hcard,←htot,Nat.add_sub_cancel_left,qd pre hp] at cut
 
 lemma matchedFloors {ls : List ℕ} {t : List (ℕ × ℕ)}
     (match' : ls.Forall₂ (fun p a => p ≤ a.1) t) (hp : ∀ p∈ls, 2 ≤ p) :
@@ -1362,18 +1362,18 @@ lemma matchedFloors {ls : List ℕ} {t : List (ℕ × ℕ)}
 lemma Actual.prefixMatched {n cap : ℕ} {pre tail : List (ℕ × ℕ)} (f : Actual n (pre++tail))
     (hc : n < cap) {floors : List ℕ}
     (mt : floors.Forall₂ (fun p a => p ≤ a.1) tail) (hp : ∀ p∈floors, 2 ≤ p) :
-    factValue pre * floors.prod < cap ∧
-    2 * factValue pre * (floors.map (·-1)).prod < factSigma pre * floors.prod := by
+    qH pre * floors.prod < cap ∧
+    2 * qH pre * (floors.map (·-1)).prod < qI pre * floors.prod := by
   obtain ⟨low,ratio⟩ := matchedFloors mt hp
   have pos : ∀ a∈tail, 2 ≤ a.1 ∧ 1 ≤ a.2 := by
     intro a ha
     have h := f.factors a (List.mem_append_right _ ha)
     exact ⟨h.1.two_le,h.2.2⟩
   have val := f.value
-  rw [factValue_append_factors] at val
+  rw [qJ] at val
   have hs := f.sigma_eq
   rw [factSigma_append] at hs
-  have ab : 2*(factValue pre * factValue tail) < factSigma pre * factSigma tail := by
+  have ab : 2*(qH pre * qH tail) < qI pre * qI tail := by
     rw [val,←hs,sigma_one_apply,Nat.sum_divisors_eq_sum_properDivisors_add_self]
     have a := f.abundant
     unfold Nat.Abundant at a
@@ -1387,41 +1387,41 @@ lemma Actual.prefixMatched {n cap : ℕ} {pre tail : List (ℕ × ℕ)} (f : Act
     have h := hp p lp
     omega
   have h₁ := Nat.mul_lt_mul_of_pos_right cut poss
-  have h₂ := Nat.mul_le_mul_left (factSigma pre) ratio
+  have h₂ := Nat.mul_le_mul_left (qI pre) ratio
   apply lt_of_mul_lt_mul_right (a := (tail.map fun a => a.1-1).prod) _ (Nat.zero_le _)
   calc
-    _ = (2*factValue pre*(tail.map fun a => a.1-1).prod) * (floors.map (·-1)).prod := by ac_rfl
+    _ = (2*qH pre*(tail.map fun a => a.1-1).prod) * (floors.map (·-1)).prod := by ac_rfl
     _ < _ := h₁
-    _ = factSigma pre * ((floors.map (·-1)).prod * (tail.map Prod.fst).prod) := by ac_rfl
+    _ = qI pre * ((floors.map (·-1)).prod * (tail.map Prod.fst).prod) := by ac_rfl
     _ ≤ _ := h₂
     _ = _ := by ac_rfl
 
 lemma Actual.deficientPrefix {n : ℕ} {pre tail : List (ℕ × ℕ)} (f : Actual n (pre++tail))
-    (ht : tail ≠ []) : factSigma pre < 2 * factValue pre :=
+    (ht : tail ≠ []) : qI pre < 2 * qH pre :=
   prefixSigmaLt f.value f.valid (fun a ha => (f.factors a (List.mem_append_right _ ha)).2.2) ht f.primitive
 
 lemma Actual.partialDvd {n p e u : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre ++ (p,e)::tail)) (hu : u ≤ e) :
-    factValue pre * p^u ∣ n := by
-  refine ⟨p^(e-u)*factValue tail, ?_⟩
+    qH pre * p^u ∣ n := by
+  refine ⟨p^(e-u)*qH tail, ?_⟩
   have h := f.value.symm
-  rw [factValue_append_factors,factValue] at h
+  rw [qJ,qH] at h
   have he : p^e = p^u*p^(e-u) := by rw [←pow_add, Nat.add_sub_of_le hu]
   rw [h,he]
   ac_rfl
 
 lemma Actual.deficientPartial {n p e u : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre ++ (p,e)::tail)) (hu : u < e) :
-    sigma 1 (factValue pre*p^u) < 2*(factValue pre*p^u) := by
-  obtain ⟨pv,tv,_⟩ := factValid_append_split f.valid
-  have kp := factValue_pos_of_valid pv
+    sigma 1 (qH pre*p^u) < 2*(qH pre*p^u) := by
+  obtain ⟨pv,tv,_⟩ := qL f.valid
+  have kp := qK pv
   have pp := (f.factors (p,e) (List.mem_append_right _ (.head _))).1.one_lt
-  have tv' := (factValid_append_split (xs := [(p,e)]) (ys:=tail) tv).2.1
-  have tpos := factValue_pos_of_valid tv'
+  have tv' := (qL (xs := [(p,e)]) (ys:=tail) tv).2.1
+  have tpos := qK tv'
   have hl := Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_right pp hu) kp
   have hval := f.value
-  rw [factValue_append_factors,factValue,←Nat.mul_assoc] at hval
-  have hl' : factValue pre*p^u < n :=
+  rw [qJ,qH,←Nat.mul_assoc] at hval
+  have hl' : qH pre*p^u < n :=
     hl.trans_le ((Nat.le_mul_of_pos_right _ tpos).trans_eq hval)
   have pr := f.primitive _ (Nat.mem_properDivisors.mpr ⟨f.partialDvd hu.le,hl'⟩)
   rw [sigma_one_apply,Nat.sum_divisors_eq_sum_properDivisors_add_self]
@@ -1430,25 +1430,25 @@ lemma Actual.deficientPartial {n p e u : ℕ} {pre tail : List (ℕ × ℕ)}
 
 lemma Actual.sigmaPartial {n p e u : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre ++ (p,e)::tail)) (hu : u ≤ e) :
-    sigma 1 (factValue pre*p^u) = factSigma pre * geom p u := by
-  obtain ⟨pv,_,cp⟩ := factValid_append_split f.valid
+    sigma 1 (qH pre*p^u) = qI pre * geom p u := by
+  obtain ⟨pv,_,cp⟩ := qL f.valid
   have hp := (f.factors (p,e) (List.mem_append_right _ (.head _))).1
-  have dvd : p^u ∣ factValue ((p,e)::tail) :=
+  have dvd : p^u ∣ qH ((p,e)::tail) :=
     (pow_dvd_pow p hu).trans (dvd_mul_right _ _)
   rw [isMultiplicative_sigma.map_mul_of_coprime (cp.of_dvd_right dvd),
-    sigmaFact pre pv,sigma_one_apply_prime_pow hp,geom]
+    qd pre pv,sigma_one_apply_prime_pow hp,geom]
 
 lemma Actual.partialBounds {n cap p e u : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre ++ (p,e)::tail)) (hc : n < cap) (hu : u ≤ e)
     (proper : u < e ∨ tail ≠ []) :
-    factValue pre*p^u < cap ∧ factSigma pre * geom p u < 2*(factValue pre*p^u) := by
+    qH pre*p^u < cap ∧ qI pre * geom p u < 2*(qH pre*p^u) := by
   refine ⟨(Nat.le_of_dvd f.abundant.pos (f.partialDvd hu)).trans_lt hc, ?_⟩
   rcases lt_or_eq_of_le hu with h | rfl
   · rw [←f.sigmaPartial hu]
     exact f.deficientPartial h
   · have fpre : Actual n ((pre ++ [(p,u)])++tail) := by simpa using f
     have cut := fpre.deficientPrefix (by simpa using proper)
-    simpa [factSigma_append,factValue_append_factors,factValue,factSigma] using cut
+    simpa [factSigma_append,qJ,qH,qI] using cut
 
 end OMA.WeirdThirteen
 
@@ -1496,14 +1496,14 @@ private def sixFactorial : ℕ := 1269640335365827592596510084756651695958032105
 private lemma sixFactorial_eq : sixFactorial = Nat.factorial 55 := by decide +kernel
 
 /-- Above 55, every composite below 1300 has a common factor with 55!. -/
-private def sixPrimeTest (n : ℕ) : Bool :=
+private def zD (n : ℕ) : Bool :=
   if n ≤ 55 then decide n.Prime else n.gcd sixFactorial == 1
 
 private lemma sixPrimeTest_iff {n : ℕ} (hi : n < 1300) :
-    sixPrimeTest n = true ↔ n.Prime := by
+    zD n = true ↔ n.Prime := by
   by_cases h : n ≤ 55
-  · simp [sixPrimeTest, h]
-  simp only [sixPrimeTest, h, if_false, beq_iff_eq, sixFactorial_eq]
+  · simp [zD, h]
+  simp only [zD, h, if_false, beq_iff_eq, sixFactorial_eq]
   change n.Coprime (Nat.factorial 55) ↔ n.Prime
   constructor
   · intro hc
@@ -1521,14 +1521,14 @@ private lemma sixPrimeTest_iff {n : ℕ} (hi : n < 1300) :
     exact hp.coprime_iff_not_dvd.mpr (fun hd => h (hp.dvd_factorial.mp hd))
 
 
-def primeAtlas : List ℕ := [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297]
+def qE : List ℕ := [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-private lemma primeAtlas_eq : primeAtlas =
-    (List.range' 4 1296).filter sixPrimeTest := by decide +kernel
+private lemma primeAtlas_eq : qE =
+    (List.range' 4 1296).filter zD := by decide +kernel
 
-lemma primeAtlasFull : Atlas 4 1300 primeAtlas := by
+lemma primeAtlasFull : Atlas 4 1300 qE := by
   rw [primeAtlas_eq]
   refine ⟨by decide, ?_, ?_, ?_⟩
   · intro p hp hl hh
@@ -1543,30 +1543,30 @@ end OMA.WeirdThirteen
 namespace OMA.WeirdThirteen
 open OMA.WeirdSeven OMA.WeirdSeven.H3
 
-private def floorList (v : ℕ) : ℕ → List ℕ → List ℕ
+private def qg (v : ℕ) : ℕ → List ℕ → List ℕ
   | 0, _ => []
   | m+1, [] => List.replicate (m+1) v
-  | m+1, p::ps => p::floorList v m ps
+  | m+1, p::ps => p::qg v m ps
 
 private lemma minRest_eq (v m : ℕ) (ps : List ℕ) :
-    minRest13 v m ps = ((floorList v m ps).prod, ((floorList v m ps).map (·-1)).prod) := by
+    qT v m ps = ((qg v m ps).prod, ((qg v m ps).map (·-1)).prod) := by
   induction m generalizing ps with
-  | zero => simp [floorList,minRest13]
+  | zero => simp [qg,qT]
   | succ m ih =>
     cases ps with
-    | nil => simp [floorList,minRest13]
-    | cons p ps => simp [floorList,minRest13,ih]
+    | nil => simp [qg,qT]
+    | cons p ps => simp [qg,qT,ih]
 
-private lemma floorList_nil (v m : ℕ) : floorList v m [] = List.replicate m v := by
+private lemma floorList_nil (v m : ℕ) : qg v m [] = List.replicate m v := by
   cases m  <;> rfl
 
 private lemma paddedMatch {lo v : ℕ} {ps : List ℕ} {t : List (ℕ×ℕ)}
     (A : Atlas lo v ps) (hl : 2  ≤  lo) (st : t.Pairwise (fun a b => a.1  <  b.1))
     (pr : ∀ a∈t, a.1.Prime ∧ lo  ≤  a.1) :
-    (floorList v t.length ps).Forall₂ (fun p a => p  ≤  a.1) t ∧
-      ∀ p ∈ floorList v t.length ps, 2  ≤  p := by
+    (qg v t.length ps).Forall₂ (fun p a => p  ≤  a.1) t ∧
+      ∀ p ∈ qg v t.length ps, 2  ≤  p := by
   induction t generalizing lo ps with
-  | nil => simp [floorList]
+  | nil => simp [qg]
   | cons a t ih =>
     obtain ⟨ap,low⟩ := pr a (.head _)
     have h := A.head_le ap low
@@ -1583,15 +1583,15 @@ private lemma paddedMatch {lo v : ℕ} {ps : List ℕ} {t : List (ℕ×ℕ)}
       change q  ≤  a.1 at h
       have h' := ih A.tail (by omega) st'.2 (fun b mb =>
         ⟨(pr b (.tail _ mb)).1, by have := st'.1 b mb; omega⟩)
-      simp only [List.length_cons,floorList]
+      simp only [List.length_cons,qg]
       exact ⟨.cons h h'.1, fun p m => (List.mem_cons.mp m).elim
         (fun eq => eq ▸ hl.trans qlo) (h'.2 p)⟩
 
 lemma Actual.minRestBounds {n : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre++tail)) (cap : n < 10^21) {lo v : ℕ} {ps : List ℕ}
     (A : Atlas lo v ps) (low : 2 ≤ lo) (floors : ∀ a∈tail, lo  ≤  a.1) :
-    let z := minRest13 v tail.length ps
-    factValue pre*z.1  <  10^21 ∧ 2*factValue pre*z.2  <  factSigma pre*z.1 := by
+    let z := qT v tail.length ps
+    qH pre*z.1  <  10^21 ∧ 2*qH pre*z.2  <  qI pre*z.1 := by
   let st := (List.pairwise_append.mp f.sorted).2.1
   obtain ⟨mt,hp⟩ := paddedMatch A low st (fun a ha =>
     ⟨(f.factors a (List.mem_append_right _ ha)).1, floors a ha⟩)
@@ -1600,7 +1600,7 @@ lemma Actual.minRestBounds {n : ℕ} {pre tail : List (ℕ × ℕ)}
 lemma Actual.minRest_le {n : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre++tail)) {lo v : ℕ} {ps : List ℕ}
     (A : Atlas lo v ps) (low : 2 ≤ lo) (floors : ∀ a∈tail, lo ≤ a.1) :
-    (minRest13 v tail.length ps).1 ≤ factValue tail := by
+    (qT v tail.length ps).1 ≤ qH tail := by
   obtain ⟨mt,hp⟩ := paddedMatch A low (List.pairwise_append.mp f.sorted).2.1 (fun a ha =>
     ⟨(f.factors a (List.mem_append_right _ ha)).1, floors a ha⟩)
   rw [minRest_eq]
@@ -1613,8 +1613,8 @@ lemma Actual.minRest_le {n : ℕ} {pre tail : List (ℕ × ℕ)}
 lemma Actual.cut13_false {n : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre++tail)) (cap : n < 10^21) {lo v : ℕ} {ps : List ℕ}
     (A : Atlas lo v ps) (low : 2 ≤ lo) (floors : ∀ a∈tail, lo  ≤  a.1) :
-    cut13 (factValue pre) (factSigma pre) (minRest13 v tail.length ps).1
-      (minRest13 v tail.length ps).2 = false := by
+    cut13 (qH pre) (qI pre) (qT v tail.length ps).1
+      (qT v tail.length ps).2 = false := by
   obtain ⟨h₁,h₂⟩ := f.minRestBounds cap A low floors
   simp only [cut13, decide_eq_false_iff_not]
   omega
@@ -1644,7 +1644,7 @@ private lemma exp_lt_49 {n p e : ℕ} {pre tail : List (ℕ × ℕ)}
   have p2 : 2 ≤ p := h.1.two_le
   have odd : ¬2∣p := h.2.1.not_two_dvd_nat
   have p3 : 3 ≤ p := by omega
-  have vp := factValue_pos_of_valid (factValid_append_split f.valid).1
+  have vp := qK (qL f.valid).1
   have vd := Nat.le_of_dvd f.abundant.pos (f.partialDvd (u:=e) le_rfl)
   by_contra! he
   have low : 3^49  ≤  p^e := (Nat.pow_le_pow_left p3 _).trans (Nat.pow_le_pow_right (by omega) he)
@@ -1656,9 +1656,9 @@ lemma Actual.primes13_extract {n p e : ℕ} {pre tail : List (ℕ × ℕ)}
     (f : Actual n (pre ++ (p,e)::tail)) (cap : n < 10^21) (nonempty : tail ≠ [])
     {lo v : ℕ} {ps : List ℕ} (A : Atlas lo v ps) (low : 2 ≤ lo) (lp : lo ≤ p)
     {step : ℕ→ℕ→ℕ→ℕ→List ℕ→Bool}
-    (ok : primes13 v tail.length (factValue pre) (factSigma pre) step ps = true) :
+    (ok : primes13 v tail.length (qH pre) (qI pre) step ps = true) :
     ∃ post, Atlas (p+1) v post ∧
-      step p e (factValue pre*p^e) (factSigma pre*geom p e) post = true := by
+      step p e (qH pre*p^e) (qI pre*geom p e) post = true := by
   have fpd := f.factors (p,e) (List.mem_append_right _ (.head _))
   have sorted := (List.pairwise_append.mp f.sorted).2.1
   have larger := (List.pairwise_cons.mp sorted).1
@@ -1677,16 +1677,16 @@ lemma Actual.primes13_extract {n p e : ℕ} {pre tail : List (ℕ × ℕ)}
       rcases List.mem_cons.mp ha with rfl | ht
       · exact lp
       · exact lp.trans (larger a ht).le)
-    change cut13 _ _ (q*(minRest13 v tail.length qs).1) ((q-1)*(minRest13 v tail.length qs).2) = false at no
+    change cut13 _ _ (q*(qT v tail.length qs).1) ((q-1)*(qT v tail.length qs).2) = false at no
     simp only [primes13,no,Bool.false_or,Bool.and_eq_true] at ok
     rcases eq_or_lt_of_le qp with rfl | lt
     · refine ⟨qs,A.tail,?_⟩
       have fs : Actual n ((pre ++ [(q,e)])++tail) := by simpa using f
       have capq := (fs.minRestBounds cap A.tail (by omega) (fun a ha => larger a ha)).1
-      simp only [factValue_append_factors,factValue,mul_one] at capq
+      simp only [qJ,qH,mul_one] at capq
       have live (i : ℕ) (_hi : 0 < i) (hie : i ≤ e) :
-          factValue pre*q^i*(minRest13 v tail.length qs).1  <  10^21 ∧
-          factSigma pre*geom q i  <  2*(factValue pre*q^i) := by
+          qH pre*q^i*(qT v tail.length qs).1  <  10^21 ∧
+          qI pre*geom q i  <  2*(qH pre*q^i) := by
         refine ⟨?_, (f.partialBounds cap hie (Or.inr nonempty)).2⟩
         exact (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) hie))).trans_lt capq
       apply powers13_extract (step:=fun i x y => step q i x y qs) (done:=0) (fuel:=48) fpd.2.2 (by omega) live
@@ -1702,8 +1702,8 @@ lemma Actual.initialExponent {n e : ℕ} {tail : List (ℕ×ℕ)}
   have he := (f.factors (3,e) (.head _)).2.2
   refine ⟨he,?_⟩
   rw [hlen] at h
-  have value : (minRest13 1300 12 primeAtlas).1 = 2180460221945005 := by decide
-  simp only [factValue,Nat.mul_one,value] at h
+  have value : (qT 1300 12 qE).1 = 2180460221945005 := by decide
+  simp only [qH,Nat.mul_one,value] at h
   by_contra! hbig
   have pow : 3^12 ≤ 3^e := Nat.pow_le_pow_right (by decide) hbig
   omega
@@ -1717,9 +1717,9 @@ namespace OMA.WeirdThirteen
 open OMA.WeirdSeven
 
 private lemma tailFloor {fs : List (ℕ × ℕ)} {b : ℕ}
-    (h : ∀ a ∈ fs, b ≤ a.1 ∧ 0 < a.1 ∧ 1 ≤ a.2) : b^fs.length ≤ factValue fs := by
+    (h : ∀ a ∈ fs, b ≤ a.1 ∧ 0 < a.1 ∧ 1 ≤ a.2) : b^fs.length ≤ qH fs := by
   induction fs with
-  | nil => simp [factValue]
+  | nil => simp [qH]
   | cons a t ih =>
     obtain ⟨p,e⟩ := a
     obtain ⟨hb,hp,he⟩ := h _ (.head _)
@@ -1727,7 +1727,7 @@ private lemma tailFloor {fs : List (ℕ × ℕ)} {b : ℕ}
     change 0 < p at hp
     change 1 ≤ e at he
     have hpow : p ≤ p^e := by simpa using Nat.pow_le_pow_right hp he
-    simpa only [List.length_cons, factValue, pow_succ'] using
+    simpa only [List.length_cons, qH, pow_succ'] using
       Nat.mul_le_mul (hb.trans hpow) (ih fun a ha => h a (.tail _ ha))
 
 private lemma widthMult {a v z L : ℕ} (h : a+2*L ≤ v+1) (hl : 1 ≤ L) (hz : 0 < z) :
@@ -1746,20 +1746,20 @@ private lemma uniformProperSum (k : ℕ) :
 same power. The fixed M pays for each remaining slot in the size test. -/
 lemma tailCoverUniform {fs : List (ℕ × ℕ)} {k b L Q M cap : ℕ}
     (hk : 0 < k) (hL : 1 ≤ L) (hMQ : M ≤ Q) (hMb : M ≤ b*b)
-    (hv : factValid fs = true) (hc : k.Coprime (factValue fs))
+    (hv : qM fs = true) (hc : k.Coprime (qH fs))
     (bounds : ∀ a ∈ fs, b ≤ a.1 ∧ 1 ≤ a.2)
     (hsort : fs.Pairwise (fun u v => u.1 ≤ v.1))
-    (hfit : k*factValue fs < cap) (hcut : cap ≤ k*Q*M^(fs.length-1))
+    (hfit : k*qH fs < cap) (hcut : cap ≤ k*Q*M^(fs.length-1))
     (hS : 2*L ≤ k.properDivisors.sum id)
     (small : Q*L+2*L ≤ k.properDivisors.sum id+1)
     (large : k+2*L ≤ b*k.properDivisors.sum id+1)
     (base : Cover k.properDivisors L (k.properDivisors.sum id-L)) :
-    Cover (k*factValue fs).properDivisors L ((k*factValue fs).properDivisors.sum id-L) := by
+    Cover (k*qH fs).properDivisors L ((k*qH fs).properDivisors.sum id-L) := by
   induction fs generalizing k Q with
-  | nil => simpa [factValue] using base
+  | nil => simpa [qH] using base
   | cons a t ih =>
     obtain ⟨p,e⟩ := a
-    simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at hv
+    simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at hv
     obtain ⟨hp,hpt⟩ := hv.1
     obtain ⟨hbp,he⟩ := bounds _ (.head _)
     change b ≤ p at hbp
@@ -1768,7 +1768,7 @@ lemma tailCoverUniform {fs : List (ℕ × ℕ)} {k b L Q M cap : ℕ}
     have pz : p ≤ p^e := by simpa using Nat.pow_le_pow_right hp.pos he
     have bz := hbp.trans pz
     have hrest (a) (ha : a∈t) := bounds a (.tail _ ha)
-    rw [factValue] at hfit hc ⊢
+    rw [qH] at hfit hc ⊢
     rw [← Nat.mul_assoc] at hfit ⊢
     have hpair := List.pairwise_cons.mp hsort
     have hck := Nat.coprime_mul_iff_right.mp hc
@@ -1776,13 +1776,13 @@ lemma tailCoverUniform {fs : List (ℕ × ℕ)} {k b L Q M cap : ℕ}
     have hcap : cap ≤ k*Q*M^t.length := by simpa using hcut
     have hpQ : p ≤ Q := by
       by_contra! bad
-      have htail : M^t.length ≤ factValue t := by
+      have htail : M^t.length ≤ qH t := by
         apply tailFloor
         intro a ha
         have low := hpair.1 a ha
         change p ≤ a.1 at low
         exact ⟨(hMQ.trans bad.le).trans low, hp.pos.trans_le low, (hrest a ha).2⟩
-      have hbad : k*Q*M^t.length ≤ k*p^e*factValue t :=
+      have hbad : k*Q*M^t.length ≤ k*p^e*qH t :=
         Nat.mul_le_mul (Nat.mul_le_mul_left k (bad.le.trans pz)) htail
       omega
     have grow := coverPrimePowerScalar (e:=e) hp hk hcp (uniformProperSum k) hL hS base
@@ -1791,7 +1791,7 @@ lemma tailCoverUniform {fs : List (ℕ × ℕ)} {k b L Q M cap : ℕ}
     rw [uniformProperSum (k*p^e), Nat.add_sub_cancel] at grow
     by_cases ht : t = []
     · subst t
-      simpa [factValue] using grow
+      simpa [qH] using grow
     have hlen : 0 < t.length := List.length_pos_iff.mpr ht
     have hsc : p^e*(k.properDivisors.sum id) ≤ (k*p^e).properDivisors.sum id := by
       simpa only [Nat.mul_comm (p^e) k] using scaledProperSum (m:=k) zp
@@ -1859,7 +1859,7 @@ end OMA.WeirdThirteen
 open ArithmeticFunction OMA.WeirdSeven
 namespace OMA.WeirdThirteen
 
-def BitWitnesses (A : Finset ℕ) (L bits : ℕ) : Prop :=
+def zI (A : Finset ℕ) (L bits : ℕ) : Prop :=
   ∀ z < L, bits.testBit z = true → ∃ T ⊆ A, T.sum id = z
 
 def addLowBits (L bits : ℕ) : List ℕ → ℕ
@@ -1869,9 +1869,9 @@ def addLowBits (L bits : ℕ) : List ℕ → ℕ
     (b ||| (b <<< d)) % (2^L)
 
 lemma addLowBits_sound {A : Finset ℕ} {L bits : ℕ} {ds : List ℕ}
-    (hold : BitWitnesses A L bits) (hnd : ds.Nodup)
+    (hold : zI A L bits) (hnd : ds.Nodup)
     (hfresh : ∀ d ∈ ds, d ∉ A) :
-    BitWitnesses (A ∪ ds.toFinset) L (addLowBits L bits ds) := by
+    zI (A ∪ ds.toFinset) L (addLowBits L bits ds) := by
   induction ds with
   | nil => simpa [addLowBits] using hold
   | cons d ds ih =>
@@ -1899,9 +1899,9 @@ def prefixBits (k L : ℕ) : ℕ :=
   addLowBits L 1 ((List.range L).filter fun d => d != 0 && k%d == 0)
 
 lemma prefixBits_witnesses {k L : ℕ} (hk : 0<k) :
-    BitWitnesses k.divisors L (prefixBits k L) := by
+    zI k.divisors L (prefixBits k L) := by
   let ds := (List.range L).filter fun d => d != 0 && k%d == 0
-  have h0 : BitWitnesses ∅ L 1 := by
+  have h0 : zI ∅ L 1 := by
     intro z _ hz
     obtain rfl := Nat.testBit_one_eq_true_iff_self_eq_zero.mp hz
     exact ⟨∅,by simp,by simp⟩
@@ -1916,7 +1916,7 @@ lemma prefixBits_witnesses {k L : ℕ} (hk : 0<k) :
   exact Nat.mem_divisors.mpr ⟨Nat.dvd_of_mod_eq_zero hdiv.2,hk.ne'⟩
 
 lemma bitWitnesses_promote {k n L bits : ℕ} (hk : k ∣ n) (hl : L ≤ n)
-    (w : BitWitnesses k.divisors L bits) :
+    (w : zI k.divisors L bits) :
     ∀ z < L, bits.testBit z = true → ∃ T ⊆ n.properDivisors, T.sum id = z := by
   intro z hz h
   obtain ⟨T,hT,hsum⟩ := w z hz h
@@ -1943,16 +1943,16 @@ end OMA.WeirdThirteen
 namespace OMA.WeirdThirteen
 open OMA.WeirdSeven OMA.WeirdSeven.H3
 
-def StopSound13 (stop : StopTest13) : Prop :=
+def qh (stop : qR) : Prop :=
   ∀ {n L u b} {pre tail : List (ℕ × ℕ)}, Actual n (pre++tail) → n<10^21 → tail≠[] →
-    (∀ x∈tail, b ≤ x.1) → u ≤ factValue tail → (0<L → GrowCover (factValue pre) L) →
-    stop (factValue pre) (factSigma pre) L b tail.length u = true → n.Pseudoperfect
+    (∀ x∈tail, b ≤ x.1) → u ≤ qH tail → (0<L → qS (qH pre) L) →
+    stop (qH pre) (qI pre) L b tail.length u = true → n.Pseudoperfect
 
-lemma guardActual {stop : StopTest13} (good : StopSound13 stop) {n L lo v : ℕ}
+lemma guardActual {stop : qR} (good : qh stop) {n L lo v : ℕ}
     {ps : List ℕ} {pre tail : List (ℕ × ℕ)} (f : Actual n (pre++tail))
     (cap : n<10^21) (nt : tail ≠ []) (A : Atlas lo v ps) (lp : 2≤lo)
-    (floors : ∀ a∈tail, lo≤a.1) (cov : 0<L → GrowCover (factValue pre) L)
-    (ok : guarded13 stop v tail.length (factValue pre) (factSigma pre) L ps = true) :
+    (floors : ∀ a∈tail, lo≤a.1) (cov : 0<L → qS (qH pre) L)
+    (ok : guarded13 stop v tail.length (qH pre) (qI pre) L ps = true) :
     n.Pseudoperfect := by
   rcases guarded13_cases ok with bad | bad | ⟨_,st⟩
   · exact (Nat.not_le_of_lt (f.deficientPrefix nt) bad).elim
@@ -1961,19 +1961,19 @@ lemma guardActual {stop : StopTest13} (good : StopSound13 stop) {n L lo v : ℕ}
   · exact good f cap nt (fun a h => A.head_le (f.factors a (List.mem_append_right _ h)).1 (floors a h))
       (f.minRest_le A lp floors) cov st
 
-def StepSound13 (seed repair : SeedLookup) : Prop :=
+def StepSound13 (seed repair : qP) : Prop :=
   ∀ {pre : List (ℕ×ℕ)} {p e L},
-    factValid (pre++[(p,e)]) = true → (∀ a∈pre++[(p,e)], 0<a.2) →
-    (0<L → GrowCover (factValue pre) L) →
-    let W := coverStep seed repair pre (factValue pre) (factSigma pre) L p e
-    0<W → GrowCover (factValue (pre++[(p,e)])) W
+    qM (pre++[(p,e)]) = true → (∀ a∈pre++[(p,e)], 0<a.2) →
+    (0<L → qS (qH pre) L) →
+    let W := coverStep seed repair pre (qH pre) (qI pre) L p e
+    0<W → qS (qH (pre++[(p,e)])) W
 
-lemma dfsActual {stop : StopTest13} {seed repair : SeedLookup}
-    (good : StopSound13 stop) (step : StepSound13 seed repair) {n v : ℕ} (cap : n<10^21)
+lemma dfsActual {stop : qR} {seed repair : qP}
+    (good : qh stop) (step : StepSound13 seed repair) {n v : ℕ} (cap : n<10^21)
     (r : ℕ) {pre tail : List (ℕ × ℕ)} {lo L : ℕ} {ps : List ℕ}
     (len : tail.length = r) (f : Actual n (pre++tail)) (A : Atlas lo v ps) (lp : 2≤lo)
-    (floors : ∀ a∈tail, lo≤a.1) (cov : 0<L → GrowCover (factValue pre) L)
-    (ok : dfs13 stop seed repair v r pre (factValue pre) (factSigma pre) L ps = true) :
+    (floors : ∀ a∈tail, lo≤a.1) (cov : 0<L → qS (qH pre) L)
+    (ok : dfs13 stop seed repair v r pre (qH pre) (qI pre) L ps = true) :
     n.Pseudoperfect := by
   induction r using Nat.strong_induction_on generalizing pre tail lo L ps with
   | h r ih =>
@@ -1996,14 +1996,14 @@ lemma dfsActual {stop : StopTest13} {seed repair : SeedLookup}
             obtain ⟨post,at',ok'⟩ := f.primes13_extract cap nt' A lp (floors (p,e) (.head _)) check
             let pre' := pre ++ [(p,e)]
             have f' : Actual n (pre'++t) := by simpa [pre'] using f
-            have vp := (factValid_append_split f'.valid).1
+            have vp := (qL f'.valid).1
             have exps : ∀ a∈pre', 0<a.2 := fun a ha => (f'.factors a (List.mem_append_left t ha)).2.2
             have cov' := step vp exps cov
             have lt' := (List.pairwise_cons.mp (List.pairwise_append.mp f.sorted).2.1).1
             have fp := (f.factors (p,e) (List.mem_append_right pre (.head _))).1
             apply ih (j+1) (by omega) len' f' at' (by have := fp.two_le; omega)
               (fun a ha => lt' a ha) cov'
-            simpa [pre',factValue_append_factors,factSigma_append,factValue,factSigma,len'] using ok'
+            simpa [pre',qJ,factSigma_append,qH,qI,len'] using ok'
 
 end OMA.WeirdThirteen
 
@@ -2020,22 +2020,22 @@ private lemma rootGeom (q e : ℕ) : geomExec q e = geom q e := by
     unfold geom
     rw [geom_sum_succ (n := e+1),Nat.mul_comm q]
 
-def rootRow13 (stop : StopTest13) (seed repair : SeedLookup) (e : ℕ) : Bool :=
-  dfs13 stop seed repair 1300 12 [(3,e)] (3^e) (geomExec 3 e) 0 primeAtlas
+def qc (stop : qR) (seed repair : qP) (e : ℕ) : Bool :=
+  dfs13 stop seed repair 1300 12 [(3,e)] (3^e) (geomExec 3 e) 0 qE
 
-def RootTable13 (stop : StopTest13) (seed repair : SeedLookup) : Prop :=
-  ∀ e, 1 ≤ e → e ≤ 11 → rootRow13 stop seed repair e = true
+def RootTable13 (stop : qR) (seed repair : qP) : Prop :=
+  ∀ e, 1 ≤ e → e ≤ 11 → qc stop seed repair e = true
 
-lemma stepSoundOfLookups {seed repair : SeedLookup}
-    (hs : SeedLookupSound seed) (hr : SeedLookupSound repair) : StepSound13 seed repair := by
+lemma stepSoundOfLookups {seed repair : qP}
+    (hs : qQ seed) (hr : qQ repair) : StepSound13 seed repair := by
   intro pre p e L hv he cov
   apply coverStep_sound hs hr hv (he (p,e) (by simp))
   by_cases h : L = 0
   · exact Or.inl h
   · exact Or.inr (cov (by omega))
 
-lemma rootActual13 {stop : StopTest13} {seed repair : SeedLookup}
-    (good : StopSound13 stop) (step : StepSound13 seed repair)
+lemma rootActual13 {stop : qR} {seed repair : qP}
+    (good : qh stop) (step : StepSound13 seed repair)
     (table : RootTable13 stop seed repair) :
     OMA.R_Erdos470_erdos_470_variants_odd_weird_10_pow_21_R1_H1_R2_H4_R1.H4 := by
   intro n cap odd ab prim h3 card
@@ -2044,37 +2044,37 @@ lemma rootActual13 {stop : StopTest13} {seed repair : SeedLookup}
   have low (a) (ha : a ∈ tail) : 4 ≤ a.1 := (List.pairwise_cons.mp f.sorted).1 a ha
   have row := table e he he'
   apply dfsActual (pre := [(3,e)]) (L := 0) good step cap 12 ht f primeAtlasFull (by decide) low (by omega)
-  simpa only [rootRow13,rootGeom,factValue,factSigma,mul_one] using row
+  simpa only [qc,rootGeom,qH,qI,mul_one] using row
 
 end OMA.WeirdThirteen
 
 namespace OMA.WeirdThirteen
 
 /-- The first Bézout coefficient, using a structural recursion counter. -/
-def coefficient13 : ℕ → ℕ → ℕ → ℤ → ℤ → Option ℤ
+def ql : ℕ → ℕ → ℕ → ℤ → ℤ → Option ℤ
   | 0, _, _, _, _ => none
   | _+1, 0, _, _, a' => some a'
   | fuel+1, r+1, r', a, a' =>
-    coefficient13 fuel (r'%(r+1)) (r+1) (a' - (r'/(r+1):ℕ)*a) a
+    ql fuel (r'%(r+1)) (r+1) (a' - (r'/(r+1):ℕ)*a) a
 
 lemma coefficient13_spec {fuel r r' : ℕ} {a a' c : ℤ}
-    (h : coefficient13 fuel r r' a a' = some c) (b b' : ℤ) :
+    (h : ql fuel r r' a a' = some c) (b b' : ℤ) :
     c = (Nat.xgcdAux r a b r' a' b').2.1 := by
   induction fuel generalizing r r' a a' b b' with
-  | zero => simp [coefficient13] at h
+  | zero => simp [ql] at h
   | succ fuel ih =>
     cases r with
-    | zero => simpa [coefficient13, Nat.xgcd_zero_left, eq_comm] using h
+    | zero => simpa [ql, Nat.xgcd_zero_left, eq_comm] using h
     | succ r =>
       rw [Nat.xgcdAux_rec (Nat.succ_pos r)]
       exact ih h _ _
 
 def fastGcdA13 (x y : ℕ) : ℤ :=
-  (coefficient13 128 x y 1 0).getD (x.gcdA y)
+  (ql 128 x y 1 0).getD (x.gcdA y)
 
 lemma fastGcdA13_eq (x y : ℕ) : fastGcdA13 x y = x.gcdA y := by
   unfold fastGcdA13
-  cases h : coefficient13 128 x y 1 0 with
+  cases h : ql 128 x y 1 0 with
   | none => rfl
   | some c => exact coefficient13_spec h 0 1
 
@@ -2173,19 +2173,19 @@ def probeStop13 (accept : ℕ → Bool) (bits k s L b remaining lo hi m : ℕ) :
     probeLow13 accept k m L bits lo hi
 
 lemma probeStop13_sound {accept : ℕ → Bool} {bits k s L b lo hi m : ℕ}
-    {fs : List (ℕ×ℕ)} (hk : 0<k) (hs : sigma 1 k=s) (hv : factValid fs=true)
-    (cp : k.Coprime (factValue fs)) (pos : ∀ a ∈ fs, b ≤ a.1 ∧ 1 ≤ a.2)
+    {fs : List (ℕ×ℕ)} (hk : 0<k) (hs : sigma 1 k=s) (hv : qM fs=true)
+    (cp : k.Coprime (qH fs)) (pos : ∀ a ∈ fs, b ≤ a.1 ∧ 1 ≤ a.2)
     (ordered : fs.Pairwise (fun p q => p.1 ≤ q.1))
-    (size : k*factValue fs < 10^21)
-    (hlow : sigma 1 (k*factValue fs) < 2*(k*factValue fs)+L → lo ≤ factValue fs)
-    (hhigh : factValue fs ≤ hi)
-    (mpos : 0 < m) (md : m ∣ sigma 1 (k*factValue fs)) (yes : accept (factValue fs)=true)
-    (ab : 2*(k*factValue fs) < sigma 1 (k*factValue fs)) (hL : L ≤ k*factValue fs)
+    (size : k*qH fs < 10^21)
+    (hlow : sigma 1 (k*qH fs) < 2*(k*qH fs)+L → lo ≤ qH fs)
+    (hhigh : qH fs ≤ hi)
+    (mpos : 0 < m) (md : m ∣ sigma 1 (k*qH fs)) (yes : accept (qH fs)=true)
+    (ab : 2*(k*qH fs) < sigma 1 (k*qH fs)) (hL : L ≤ k*qH fs)
     (middle : Cover k.properDivisors L (k.properDivisors.sum id-L))
     (low : ∀ e < L, bits.testBit e = true →
-      ∃ T ⊆ (k*factValue fs).properDivisors, T.sum id=e)
+      ∃ T ⊆ (k*qH fs).properDivisors, T.sum id=e)
     (ok : probeStop13 accept bits k s L b fs.length lo hi m = true) :
-    (k*factValue fs).Pseudoperfect := by
+    (k*qH fs).Pseudoperfect := by
   simp only [probeStop13,Bool.and_eq_true,decide_eq_true_eq] at ok
   obtain ⟨⟨lpos,sLo,kLo,capLo⟩,win⟩ := ok
   have sig : k.properDivisors.sum id=s-k := by
@@ -2194,13 +2194,13 @@ lemma probeStop13_sound {accept : ℕ → Bool} {bits k s L b lo hi m : ℕ}
   have hsum : (s-k+1-2*L)/L*L+2*L ≤ k.properDivisors.sum id+1 := by omega
   have Qcover := tailCoverUniform hk lpos (min_le_left _ _) (min_le_right _ _)
     hv cp pos ordered size capLo (sig ▸ sLo) hsum (sig ▸ kLo) middle
-  let n := k*factValue fs
+  let n := k*qH fs
   let E := sigma 1 n-2*n
-  have hn : 0<n := Nat.mul_pos hk (factValue_pos_of_valid hv)
+  have hn : 0<n := Nat.mul_pos hk (qK hv)
   have epos : 0<E := Nat.sub_pos_of_lt ab
   have eq : 2*n+E = sigma 1 n := by dsimp [n,E]; omega
   by_cases he : E<L
-  · have div : m ∣ 2*k*factValue fs+E := by rwa [Nat.mul_assoc,eq]
+  · have div : m ∣ 2*k*qH fs+E := by rwa [Nat.mul_assoc,eq]
     have close : sigma 1 n < 2*n+L := by omega
     have bit := probeLow13_bit hk mpos (hlow close) hhigh epos he div yes win
     obtain ⟨T,hT,hE⟩ := low E he bit
@@ -2219,14 +2219,14 @@ open OMA.WeirdSeven
 namespace OMA.WeirdThirteen
 
 /-- Exclude a prefix using the primitive-abundance bound before modular arithmetic. -/
-def stopAM13 (test : StopTest13) (k s L b remaining lo : ℕ) : Bool :=
+def stopAM13 (test : qR) (k s L b remaining lo : ℕ) : Bool :=
   decide (1 < remaining ∧ 10^21*(2*k-s)^remaining ≤ k*(s*(remaining-1))^remaining)
     || test k s L b remaining lo
 
 lemma stopAM13_actual {n b L lo : ℕ} {pre tail : List (ℕ×ℕ)}
-    {test : StopTest13} (f : Actual n (pre++tail)) (size : n < 10^21)
-    (ok : stopAM13 test (factValue pre) (factSigma pre) L b tail.length lo = true) :
-    test (factValue pre) (factSigma pre) L b tail.length lo = true := by
+    {test : qR} (f : Actual n (pre++tail)) (size : n < 10^21)
+    (ok : stopAM13 test (qH pre) (qI pre) L b tail.length lo = true) :
+    test (qH pre) (qI pre) L b tail.length lo = true := by
   simp only [stopAM13, Bool.or_eq_true, decide_eq_true_eq] at ok
   rcases ok with ⟨range,cut⟩ | checked
   · have h := f.prefixAM range
@@ -2335,28 +2335,28 @@ end OMA.WeirdThirteen
 open ArithmeticFunction OMA.WeirdSeven
 namespace OMA.WeirdThirteen
 
-def nearStop13 (stop : StopTest13) (k s L b r lo : ℕ) : Bool :=
+def nearStop13 (stop : qR) (k s L b r lo : ℕ) : Bool :=
   stop k s L b r (closeFloor13 k s L r lo)
 
-def MiddleTest13 (stop : StopTest13) : Prop :=
+def MiddleTest13 (stop : qR) : Prop :=
   ∀ k s L b r lo, stop k s L b r lo=true →
     let S := s-k
     let Q := (S+1-2*L)/L
     0<L ∧ 2*L≤S ∧ k+2*L≤b*S+1 ∧ 10^21≤k*Q*(min Q (b*b))^(r-1)
 
-lemma nearStop13_sound {stop : StopTest13} (good : StopSound13 stop) (midTest : MiddleTest13 stop) :
-    StopSound13 (nearStop13 stop) := by
+lemma nearStop13_sound {stop : qR} (good : qh stop) (midTest : MiddleTest13 stop) :
+    qh (nearStop13 stop) := by
   intro n L lo b pre tail f cap nt floors hl cov ok
-  let k := factValue pre
-  let s := factSigma pre
-  let u := factValue tail
+  let k := qH pre
+  let s := qI pre
+  let u := qH tail
   have vv := f.value
-  rw [factValue_append_factors] at vv
+  rw [qJ] at vv
   change k*u=n at vv
-  have ⟨vp,vt,cp⟩ := factValid_append_split f.valid
-  have hk : 0<k := factValue_pos_of_valid vp
-  have hu : 0<u := factValue_pos_of_valid vt
-  have hs : sigma 1 k = s := sigmaFact pre vp
+  have ⟨vp,vt,cp⟩ := qL f.valid
+  have hk : 0<k := qK vp
+  have hu : 0<u := qK vt
+  have hs : sigma 1 k = s := qd pre vp
   have defic : s<2*k := f.deficientPrefix nt
   have sumk : k.properDivisors.sum id = s-k := by
     rw [←hs,sigma_one_apply,Nat.sum_divisors_eq_sum_properDivisors_add_self]
@@ -2405,8 +2405,8 @@ end OMA.WeirdThirteen
 namespace OMA.WeirdThirteen
 open OMA.WeirdSeven OMA.WeirdSeven.H3
 
-lemma primeDivisor_inFactors {fs : List (ℕ × ℕ)} {p : ℕ}
-    (hv : ∀ a∈fs, a.1.Prime ∧ 0<a.2) (hp : p.Prime) (hd : p ∣ factValue fs) :
+lemma zE {fs : List (ℕ × ℕ)} {p : ℕ}
+    (hv : ∀ a∈fs, a.1.Prime ∧ 0<a.2) (hp : p.Prime) (hd : p ∣ qH fs) :
     p ∈ fs.map Prod.fst := by
   have pos := factValuePos (fun a ha => ⟨(hv a ha).1.two_le,(hv a ha).2⟩)
   have m := hp.mem_primeFactors hd pos.ne'
@@ -2414,14 +2414,14 @@ lemma primeDivisor_inFactors {fs : List (ℕ × ℕ)} {p : ℕ}
 
 lemma primeDivisor_floor {fs : List (ℕ × ℕ)} {b p : ℕ}
     (hv : ∀ a∈fs, a.1.Prime ∧ 0<a.2) (floor : ∀ a∈fs, b≤a.1)
-    (hp : p.Prime) (hd : p ∣ factValue fs) : b≤p := by
-  obtain ⟨a,ha,rfl⟩ := List.mem_map.mp (primeDivisor_inFactors hv hp hd)
+    (hp : p.Prime) (hd : p ∣ qH fs) : b≤p := by
+  obtain ⟨a,ha,rfl⟩ := List.mem_map.mp (zE hv hp hd)
   exact floor a ha
 
 def roughPrimes13 : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509]
 
 private lemma roughPrimes_spec :
-    roughPrimes13 = (List.range' 2 508).filter sixPrimeTest := by
+    roughPrimes13 = (List.range' 2 508).filter zD := by
   decide +kernel
 
 private lemma trialAtlas : Atlas 2 510 roughPrimes13 := by
@@ -2433,41 +2433,41 @@ private lemma trialAtlas : Atlas 2 510 roughPrimes13 := by
     exact List.mem_range'_1.mp (List.mem_filter.mp hp).1
 
 /-- Removing at most 72 powers suffices for a positive product below 10²¹. -/
-def stripTrial13 (p : ℕ) : ℕ → ℕ → ℕ
+def qo (p : ℕ) : ℕ → ℕ → ℕ
   | 0, x => x
-  | fuel+1, x => if x % p = 0 then stripTrial13 p fuel (x / p) else x
+  | fuel+1, x => if x % p = 0 then qo p fuel (x / p) else x
 
 private lemma stripTrial13_exact {p x : ℕ} (hp : p.Prime) (hn : ¬p ∣ x) {e fuel : ℕ}
-    (he : e ≤ fuel) : stripTrial13 p fuel (p^e*x) = x := by
+    (he : e ≤ fuel) : qo p fuel (p^e*x) = x := by
   induction fuel generalizing e with
-  | zero => simp [show e=0 by omega,stripTrial13]
+  | zero => simp [show e=0 by omega,qo]
   | succ fuel ih =>
     cases e with
-    | zero => simp [stripTrial13, Nat.dvd_iff_mod_eq_zero.not.mp hn]
+    | zero => simp [qo, Nat.dvd_iff_mod_eq_zero.not.mp hn]
     | succ e =>
-      rw [pow_succ',Nat.mul_assoc,stripTrial13,Nat.mul_mod_right,if_pos rfl,
+      rw [pow_succ',Nat.mul_assoc,qo,Nat.mul_mod_right,if_pos rfl,
         Nat.mul_div_cancel_left _ hp.pos]
       exact ih (by omega)
 
-def trialLoop13 (b : ℕ) : List ℕ → ℕ → ℕ → Bool
+def zC (b : ℕ) : List ℕ → ℕ → ℕ → Bool
   | [], r, P => decide ((max b 510)^r ≤ P ∧ (r=0 → P=1))
   | p::ps, r, P => if P % p = 0 then
-      decide (b≤p ∧ 0<r) && trialLoop13 b ps (r-1) (stripTrial13 p 72 P)
-    else trialLoop13 b ps r P
+      decide (b≤p ∧ 0<r) && zC b ps (r-1) (qo p 72 P)
+    else zC b ps r P
 
-def roughTrial13 (b r P : ℕ) : Bool := trialLoop13 b roughPrimes13 r P
+def roughTrial13 (b r P : ℕ) : Bool := zC b roughPrimes13 r P
 
 private lemma minPowValue {x : ℕ} {fs : List (ℕ×ℕ)}
     (h : ∀ a∈fs, x≤a.1) (hp : ∀ a∈fs, a.1.Prime ∧ 0<a.2) :
-    x^fs.length ≤ factValue fs := by
+    x^fs.length ≤ qH fs := by
   induction fs with
-  | nil => simp [factValue]
+  | nil => simp [qH]
   | cons a fs ih =>
     obtain ⟨p,e⟩ := a
     have pe := hp (p,e) (.head _)
     have h1 : p^1 ≤ p^e := Nat.pow_le_pow_right pe.1.pos pe.2
     rw [pow_one] at h1
-    simp only [List.length_cons,pow_succ',factValue]
+    simp only [List.length_cons,pow_succ',qH]
     apply Nat.mul_le_mul ((h _ (.head _)).trans h1)
     exact ih (fun a ha => h a (.tail _ ha)) (fun a ha => hp a (.tail _ ha))
 
@@ -2475,7 +2475,7 @@ private lemma trialLoop13_sound {lo b : ℕ} {ps : List ℕ} {fs : List (ℕ × 
     (A : Atlas lo 510 ps) (primes : ∀ p∈ps, p.Prime)
     (sort : fs.Pairwise (fun a c => a.1<c.1)) (lower : ∀ a∈fs, lo≤a.1)
     (pr : ∀ a∈fs, a.1.Prime ∧ 0<a.2) (floor : ∀ a∈fs, b≤a.1)
-    (cap : factValue fs < 10^21) : trialLoop13 b ps fs.length (factValue fs) = true := by
+    (cap : qH fs < 10^21) : zC b ps fs.length (qH fs) = true := by
   induction ps generalizing lo fs with
   | nil =>
     have l (a) (ha : a∈fs) : 510≤a.1 := A.head_le (pr a ha).1 (lower a ha)
@@ -2484,8 +2484,8 @@ private lemma trialLoop13_sound {lo b : ℕ} {ps : List ℕ} {fs : List (ℕ × 
   | cons p ps ih =>
     have pp := primes p (.head _)
     have prip (q) (hq : q∈ps) := primes q (.tail _ hq)
-    by_cases div : p∣factValue fs
-    · have mem := primeDivisor_inFactors pr pp div
+    by_cases div : p∣qH fs
+    · have mem := zE pr pp div
       cases fs with
       | nil => simp at mem
       | cons a fs =>
@@ -2501,30 +2501,30 @@ private lemma trialLoop13_sound {lo b : ℕ} {ps : List ℕ} {fs : List (ℕ × 
         have sub (t) (ht : t∈fs) := pr t (.tail _ ht)
         have newlow (t) (ht : t∈fs) : p+1≤t.1 := (List.pairwise_cons.mp sort).1 t ht
         have pe := pr (p,e) (.head _)
-        have co : ¬p∣factValue fs := by
+        have co : ¬p∣qH fs := by
           intro hd
           have := primeDivisor_floor sub newlow pp hd
           omega
         have valpos := factValuePos (fun a ha => ⟨(sub a ha).1.two_le,(sub a ha).2⟩)
-        change p^e*factValue fs < 10^21 at cap
+        change p^e*qH fs < 10^21 at cap
         have emax : e≤72 := by
           by_contra! e'
           have le : 2^73 ≤ p^e := (Nat.pow_le_pow_left pp.two_le _).trans (Nat.pow_le_pow_right pp.pos e')
           have mul := Nat.le_mul_of_pos_right (p^e) valpos
           omega
-        rw [trialLoop13, if_pos (Nat.dvd_iff_mod_eq_zero.mp div)]
+        rw [zC, if_pos (Nat.dvd_iff_mod_eq_zero.mp div)]
         simp only [List.length_cons,
-          factValue,Nat.succ_sub_one,stripTrial13_exact pp co emax,Bool.and_eq_true,decide_eq_true_eq]
+          qH,Nat.succ_sub_one,stripTrial13_exact pp co emax,Bool.and_eq_true,decide_eq_true_eq]
         refine ⟨⟨floor (p,e) (.head _),Nat.zero_lt_succ _⟩,?_⟩
         exact ih A.tail prip (List.pairwise_cons.mp sort).2 newlow sub (fun a ha => floor a (.tail _ ha))
           ((Nat.le_mul_of_pos_left _ (pow_pos pp.pos e)).trans_lt cap)
-    · rw [trialLoop13,if_neg (Nat.dvd_iff_mod_eq_zero.not.mp div)]
+    · rw [zC,if_neg (Nat.dvd_iff_mod_eq_zero.not.mp div)]
       apply ih A.tail prip sort _ pr floor cap
       intro a ha
       have ple : p≤a.1 := A.head_le (pr a ha).1 (lower a ha)
       by_contra! low
       have eq : p = a.1 := by omega
-      have hit : a.1 ∈ (factValue fs).primeFactors := by
+      have hit : a.1 ∈ (qH fs).primeFactors := by
         rw [factorSupport pr]
         exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨a,ha,rfl⟩)
       exact div (eq ▸ Nat.dvd_of_mem_primeFactors hit)
@@ -2532,7 +2532,7 @@ private lemma trialLoop13_sound {lo b : ℕ} {ps : List ℕ} {fs : List (ℕ × 
 lemma roughTrial13_actual {b : ℕ} {fs : List (ℕ×ℕ)}
     (sort : fs.Pairwise (fun a c => a.1 < c.1))
     (pr : ∀ a∈fs, a.1.Prime ∧ 0<a.2) (floor : ∀ a∈fs, b≤a.1)
-    (cap : factValue fs < 10^21) : roughTrial13 b fs.length (factValue fs) = true := by
+    (cap : qH fs < 10^21) : roughTrial13 b fs.length (qH fs) = true := by
   apply trialLoop13_sound trialAtlas _ sort (fun a ha => (pr a ha).1.two_le) pr floor cap
   intro p hp
   rw [roughPrimes_spec] at hp
@@ -2542,10 +2542,10 @@ lemma roughTrial13_actual {b : ℕ} {fs : List (ℕ×ℕ)}
 
 lemma Actual.roughTrial13_ok {n b : ℕ} {pre tail : List (ℕ×ℕ)}
     (f : Actual n (pre++tail)) (hc : n < 10^21) (floor : ∀ a∈tail, b≤a.1) :
-    roughTrial13 b tail.length (factValue tail) = true := by
+    roughTrial13 b tail.length (qH tail) = true := by
   have val := f.value
-  rw [factValue_append_factors] at val
-  have pos := factValue_pos_of_valid (factValid_append_split f.valid).1
+  rw [qJ] at val
+  have pos := qK (qL f.valid).1
   apply roughTrial13_actual (List.pairwise_append.mp f.sorted).2.1 _ floor
     ((Nat.le_mul_of_pos_left _ pos).trans_lt (val.trans_lt hc))
   intro a ha
@@ -2557,18 +2557,18 @@ end OMA.WeirdThirteen
 open ArithmeticFunction OMA.WeirdSeven
 namespace OMA.WeirdThirteen
 
-def oddExponentCount : List (ℕ×ℕ) → ℕ
+def qO : List (ℕ×ℕ) → ℕ
   | [] => 0
-  | (_,e)::fs => if e%2=1 then oddExponentCount fs + 1 else oddExponentCount fs
+  | (_,e)::fs => if e%2=1 then qO fs + 1 else qO fs
 
 lemma oddExponentCount_dvd (fs : List (ℕ×ℕ))
-    (ho : ∀ pe ∈ fs, Odd pe.1) : 2 ^ oddExponentCount fs ∣ factSigma fs := by
+    (ho : ∀ pe ∈ fs, Odd pe.1) : 2 ^ qO fs ∣ qI fs := by
   induction fs with
-  | nil => simp [oddExponentCount,factSigma]
+  | nil => simp [qO,qI]
   | cons pe fs ih =>
     obtain ⟨p,e⟩ := pe
     have ht := ih (fun pe hm => ho pe (List.mem_cons_of_mem _ hm))
-    simp only [oddExponentCount,factSigma]
+    simp only [qO,qI]
     split
     · rename_i he
       have hp := ho (p,e) (by simp)
@@ -2580,9 +2580,9 @@ lemma oddExponentCount_dvd (fs : List (ℕ×ℕ))
     · exact dvd_mul_of_dvd_right ht _
 
 lemma sigmaTailDvdTwoPow {fs : List (ℕ×ℕ)} {h : ℕ}
-    (valid : factValid fs = true) (odd : ∀ pe ∈ fs, Odd pe.1)
-    (bound : h ≤ oddExponentCount fs) : 2^h ∣ sigma 1 (factValue fs) := by
-  rw [sigmaFact fs valid]
+    (valid : qM fs = true) (odd : ∀ pe ∈ fs, Odd pe.1)
+    (bound : h ≤ qO fs) : 2^h ∣ sigma 1 (qH fs) := by
+  rw [qd fs valid]
   exact (pow_dvd_pow _ bound).trans (oddExponentCount_dvd fs odd)
 
 end OMA.WeirdThirteen
@@ -2590,39 +2590,39 @@ end OMA.WeirdThirteen
 open ArithmeticFunction OMA.WeirdSeven
 namespace OMA.WeirdThirteen
 
-private def evenBases : List (ℕ×ℕ) → List ℕ
+private def qU : List (ℕ×ℕ) → List ℕ
   | [] => []
-  | (p,e)::fs => if e%2=1 then evenBases fs else p::evenBases fs
+  | (p,e)::fs => if e%2=1 then qU fs else p::qU fs
 
 private lemma evenBaseProperties (fs : List (ℕ×ℕ)) :
-    (evenBases fs).Sublist (fs.map Prod.fst) ∧ (evenBases fs).length + oddExponentCount fs = fs.length := by
+    (qU fs).Sublist (fs.map Prod.fst) ∧ (qU fs).length + qO fs = fs.length := by
   induction fs with
-  | nil => simp [evenBases,oddExponentCount]
+  | nil => simp [qU,qO]
   | cons pe fs ih =>
     obtain ⟨p,e⟩ := pe
     rcases ih with ⟨hne,hlen⟩
     by_cases he : e%2=1
-    · simpa [evenBases,oddExponentCount,he, Nat.add_assoc] using
-        And.intro (hne.cons p) (show (evenBases fs).length+(oddExponentCount fs+1)=fs.length+1 by omega)
-    · simpa [evenBases,oddExponentCount,he] using
-        And.intro (hne.cons_cons p) (show (evenBases fs).length+1+oddExponentCount fs=fs.length+1 by omega)
+    · simpa [qU,qO,he, Nat.add_assoc] using
+        And.intro (hne.cons p) (show (qU fs).length+(qO fs+1)=fs.length+1 by omega)
+    · simpa [qU,qO,he] using
+        And.intro (hne.cons_cons p) (show (qU fs).length+1+qO fs=fs.length+1 by omega)
 
 private lemma evenBaseCost (fs : List (ℕ×ℕ)) (pos : ∀ x ∈ fs, 0<x.1 ∧ 0<x.2) :
-    (fs.map Prod.fst).prod * (evenBases fs).prod ≤ factValue fs := by
+    (fs.map Prod.fst).prod * (qU fs).prod ≤ qH fs := by
   induction fs with
-  | nil => simp [factValue,evenBases]
+  | nil => simp [qH,qU]
   | cons pe fs ih =>
     obtain ⟨p,e⟩ := pe
     have ⟨hp,he⟩ := pos (p,e) (by simp)
     have ht := ih (fun x hx => pos x (List.mem_cons_of_mem _ hx))
     by_cases odd : e%2=1
-    · simp only [List.map_cons, List.prod_cons, evenBases, if_pos odd, factValue]
+    · simp only [List.map_cons, List.prod_cons, qU, if_pos odd, qH]
       rw [Nat.mul_assoc]
       exact Nat.mul_le_mul (by simpa using (Nat.pow_le_pow_right hp (show 1 ≤ e by exact he))) ht
     · have h2 : 2 ≤ e := by change 0<e at he; omega
-      simp only [List.map_cons,List.prod_cons,evenBases,if_neg odd,factValue]
-      have eq : p*(fs.map Prod.fst).prod*(p*(evenBases fs).prod)=
-          p^2*((fs.map Prod.fst).prod*(evenBases fs).prod) := by ring
+      simp only [List.map_cons,List.prod_cons,qU,if_neg odd,qH]
+      have eq : p*(fs.map Prod.fst).prod*(p*(qU fs).prod)=
+          p^2*((fs.map Prod.fst).prod*(qU fs).prod) := by ring
       rw [eq]
       exact Nat.mul_le_mul (Nat.pow_le_pow_right hp h2) ht
 
@@ -2664,17 +2664,17 @@ the size budget, fewer than j tail exponents are even. -/
 lemma oddCountOfCost {fs : List (ℕ×ℕ)} {mins : List ℕ} {h hi : ℕ}
     (pos : ∀ x ∈ fs, 0<x.1 ∧ 0<x.2) (ord : (fs.map Prod.fst).Pairwise (·≤·))
     (bounds : List.Forall₂ (·≤·) mins (fs.map Prod.fst))
-    (hlen : h ≤ fs.length) (size : factValue fs ≤ hi)
-    (fail : hi < mins.prod*(mins.take (fs.length-h+1)).prod) : h ≤ oddExponentCount fs := by
+    (hlen : h ≤ fs.length) (size : qH fs ≤ hi)
+    (fail : hi < mins.prod*(mins.take (fs.length-h+1)).prod) : h ≤ qO fs := by
   by_contra! hn
   obtain ⟨hsub,hlen'⟩ := evenBaseProperties fs
   let j := fs.length-h+1
-  have hj : j ≤ (evenBases fs).length := by dsimp [j]; omega
-  have hcost := takeCostSub ((List.take_sublist j (evenBases fs)).trans hsub) ord
+  have hj : j ≤ (qU fs).length := by dsimp [j]; omega
+  have hcost := takeCostSub ((List.take_sublist j (qU fs)).trans hsub) ord
   rw [List.length_take,Nat.min_eq_left hj] at hcost
-  have ht : ((evenBases fs).take j).prod ≤ (evenBases fs).prod := by
+  have ht : ((qU fs).take j).prod ≤ (qU fs).prod := by
     apply Nat.le_of_dvd (List.prod_pos ?_)
-    · exact ⟨_,(List.prod_take_mul_prod_drop (evenBases fs) j).symm⟩
+    · exact ⟨_,(List.prod_take_mul_prod_drop (qU fs) j).symm⟩
     · intro x hx
       obtain ⟨pe,hpe,rfl⟩ := List.mem_map.mp (hsub.subset hx)
       exact (pos pe hpe).1
@@ -2688,43 +2688,43 @@ end OMA.WeirdThirteen
 namespace OMA.WeirdThirteen
 open ArithmeticFunction OMA.WeirdSeven
 
-def oddFloorProd13 (b : ℕ) : ℕ → ℕ
+def qV (b : ℕ) : ℕ → ℕ
   | 0 => 1
-  | r+1 => b*oddFloorProd13 (b+2) r
+  | r+1 => b*qV (b+2) r
 
-def parityGain13 (b remaining nominal hi : ℕ) : ℕ :=
+def qZ (b remaining nominal hi : ℕ) : ℕ :=
   match remaining with
   | 0 => 0
-  | r+1 => if hi < nominal*b then r+1 else parityGain13 (b+2) r (nominal*b) hi
+  | r+1 => if hi < nominal*b then r+1 else qZ (b+2) r (nominal*b) hi
 
 private lemma parityGain_spec (b r nominal hi : ℕ) :
-    let h := parityGain13 b r nominal hi
-    h ≤ r ∧ (0 < h → hi < nominal * oddFloorProd13 b (r-h+1)) := by
+    let h := qZ b r nominal hi
+    h ≤ r ∧ (0 < h → hi < nominal * qV b (r-h+1)) := by
   induction r generalizing b nominal with
-  | zero => simp [parityGain13]
+  | zero => simp [qZ]
   | succ r ih =>
     dsimp only
-    rw [parityGain13]
+    rw [qZ]
     split
-    next cut => simpa [oddFloorProd13] using cut
+    next cut => simpa [qV] using cut
     next nocut =>
       obtain ⟨bound,rest⟩ := ih (b+2) (nominal*b)
       refine ⟨by omega,?_⟩
       intro hp
       have h := rest hp
-      rw [show r+1-parityGain13 (b+2) r (nominal*b) hi+1 =
-          (r-parityGain13 (b+2) r (nominal*b) hi+1)+1 by omega,oddFloorProd13,←Nat.mul_assoc]
+      rw [show r+1-qZ (b+2) r (nominal*b) hi+1 =
+          (r-qZ (b+2) r (nominal*b) hi+1)+1 by omega,qV,←Nat.mul_assoc]
       exact h
 
 private lemma oddFloor_le_take {b : ℕ} {fs : List (ℕ×ℕ)}
     (sort : fs.Pairwise (fun a c => a.1 < c.1)) (odd : ∀ a∈fs, Odd a.1)
     (floor : ∀ a∈fs, b ≤ a.1) {j : ℕ} (len : j ≤ fs.length) :
-    oddFloorProd13 b j ≤ ((fs.map Prod.fst).take j).prod := by
+    qV b j ≤ ((fs.map Prod.fst).take j).prod := by
   induction fs generalizing b j with
-  | nil => simp_all [oddFloorProd13]
+  | nil => simp_all [qV]
   | cons a fs ih =>
     cases j with
-    | zero => simp [oddFloorProd13]
+    | zero => simp [qV]
     | succ j =>
       obtain ⟨ord,sort'⟩ := List.pairwise_cons.mp sort
       have low := floor a (.head _)
@@ -2733,13 +2733,13 @@ private lemma oddFloor_le_take {b : ℕ} {fs : List (ℕ×ℕ)}
         obtain ⟨t,ht⟩ := odd c (.tail _ hc)
         have h := ord c hc
         omega
-      simp only [oddFloorProd13,List.map_cons,List.take_succ_cons,List.prod_cons]
+      simp only [qV,List.map_cons,List.take_succ_cons,List.prod_cons]
       exact Nat.mul_le_mul low (ih sort' (fun c hc => odd c (.tail _ hc)) lo (by simpa using len))
 
 lemma oddFloorProd13_le_rad {b : ℕ} {fs : List (ℕ×ℕ)}
     (sort : fs.Pairwise (fun a c => a.1 < c.1)) (odd : ∀ a∈fs, Odd a.1)
     (floor : ∀ a∈fs, b ≤ a.1) :
-    oddFloorProd13 b fs.length ≤ (fs.map Prod.fst).prod := by
+    qV b fs.length ≤ (fs.map Prod.fst).prod := by
   have h := oddFloor_le_take sort odd floor (le_refl fs.length)
   rw [List.take_of_length_le (by simp)] at h
   exact h
@@ -2747,9 +2747,9 @@ lemma oddFloorProd13_le_rad {b : ℕ} {fs : List (ℕ×ℕ)}
 lemma parityGain13_le_count {b nominal hi : ℕ} {fs : List (ℕ×ℕ)}
     (sort : fs.Pairwise (fun a c => a.1 < c.1)) (odd : ∀ a∈fs, Odd a.1)
     (pos : ∀ a∈fs, 0 < a.1 ∧ 0 < a.2) (floor : ∀ a∈fs, b ≤ a.1)
-    (rad : nominal ≤ (fs.map Prod.fst).prod) (size : factValue fs ≤ hi) :
-    parityGain13 b fs.length nominal hi ≤ oddExponentCount fs := by
-  let h := parityGain13 b fs.length nominal hi
+    (rad : nominal ≤ (fs.map Prod.fst).prod) (size : qH fs ≤ hi) :
+    qZ b fs.length nominal hi ≤ qO fs := by
+  let h := qZ b fs.length nominal hi
   obtain ⟨bound,fail⟩ := parityGain_spec b fs.length nominal hi
   by_cases zero : h=0
   · change h ≤ _
@@ -2764,29 +2764,29 @@ lemma parityGain13_le_count {b nominal hi : ℕ} {fs : List (ℕ×ℕ)}
   · exact List.forall₂_same.mpr (fun _ _ => le_rfl)
 
 def adjustMod13 (k s b r : ℕ) : ℕ :=
-  s*2^(parityGain13 b r (oddFloorProd13 b r) ((10^21-1)/k))
+  s*2^(qZ b r (qV b r) ((10^21-1)/k))
 
 lemma Actual.parityModulus_dvd {n b nominal hi : ℕ} {pre tail : List (ℕ×ℕ)}
     (f : Actual n (pre++tail)) (floor : ∀ a∈tail, b ≤ a.1)
-    (rad : nominal ≤ (tail.map Prod.fst).prod) (size : factValue tail ≤ hi) :
-    factSigma pre * 2^(parityGain13 b tail.length nominal hi) ∣ sigma 1 n := by
-  obtain ⟨vp,vt,cp⟩ := factValid_append_split f.valid
+    (rad : nominal ≤ (tail.map Prod.fst).prod) (size : qH tail ≤ hi) :
+    qI pre * 2^(qZ b tail.length nominal hi) ∣ sigma 1 n := by
+  obtain ⟨vp,vt,cp⟩ := qL f.valid
   have pr := fun a (ha : a∈tail) => f.factors a (List.mem_append_right _ ha)
   have odd := fun a ha => (pr a ha).2.1
   have bound := parityGain13_le_count (List.pairwise_append.mp f.sorted).2.1 odd
     (fun a ha => ⟨(pr a ha).1.pos,(pr a ha).2.2⟩) floor rad size
   have tailDvd := sigmaTailDvdTwoPow vt odd bound
   have val := f.value
-  rw [factValue_append_factors] at val
-  rw [←val,isMultiplicative_sigma.map_mul_of_coprime cp,sigmaFact pre vp]
+  rw [qJ] at val
+  rw [←val,isMultiplicative_sigma.map_mul_of_coprime cp,qd pre vp]
   exact Nat.mul_dvd_mul_left _ tailDvd
 
 lemma Actual.adjustMod13_dvd {n b : ℕ} {pre tail : List (ℕ×ℕ)}
     (f : Actual n (pre++tail)) (cap : n < 10^21) (floor : ∀ a∈tail, b ≤ a.1) :
-    adjustMod13 (factValue pre) (factSigma pre) b tail.length ∣ sigma 1 n := by
+    adjustMod13 (qH pre) (qI pre) b tail.length ∣ sigma 1 n := by
   have val := f.value
-  rw [factValue_append_factors] at val
-  have vp := factValue_pos_of_valid (factValid_append_split f.valid).1
+  rw [qJ] at val
+  have vp := qK (qL f.valid).1
   apply f.parityModulus_dvd floor (oddFloorProd13_le_rad (List.pairwise_append.mp f.sorted).2.1
     (fun a ha => (f.factors a (List.mem_append_right _ ha)).2.1) floor)
   apply (Nat.le_div_iff_mul_le vp).mpr
@@ -2808,14 +2808,14 @@ lemma parityStop13_middle (bits : ℕ → ℕ → ℕ) : MiddleTest13 (paritySto
 
 lemma parityStop13_sound {bits : ℕ → ℕ → ℕ}
     (valid : ∀ {k u L}, 0<k → L≤k*u → ∀ e<L, (bits k L).testBit e=true →
-      ∃ T ⊆ (k*u).properDivisors, T.sum id=e) : StopSound13 (parityStop13 bits) := by
+      ∃ T ⊆ (k*u).properDivisors, T.sum id=e) : qh (parityStop13 bits) := by
   intro n L lo b pre tail a cap nt floors hlow cov ok
-  obtain ⟨vp,vt,cp⟩ := factValid_append_split a.valid
-  have hk := factValue_pos_of_valid vp
-  have ht := factValue_pos_of_valid vt
-  have sg := sigmaFact pre vp
+  obtain ⟨vp,vt,cp⟩ := qL a.valid
+  have hk := qK vp
+  have ht := qK vt
+  have sg := qd pre vp
   have val := a.value
-  rw [factValue_append_factors] at val
+  rw [qJ] at val
   have pp := fun x (hx : x∈tail) => And.intro (floors x hx)
     (a.factors x (List.mem_append_right pre hx)).2.2
   have ord := (List.pairwise_append.mp a.sorted).2.1.imp (fun h => Nat.le_of_lt h)
@@ -2828,32 +2828,32 @@ lemma parityStop13_sound {bits : ℕ → ℕ → ℕ}
   have lp := mid.1
   have sLo := mid.2.1
   have defic := a.deficientPrefix nt
-  have lower : L ≤ factValue pre := by omega
+  have lower : L ≤ qH pre := by omega
   have lower' := lower.trans (Nat.le_mul_of_pos_right _ ht)
   have yes := a.roughTrial13_ok cap floors
   rw [←val] at cap ab ⊢
-  have hi : factValue tail ≤ (10^21-1)/factValue pre :=
+  have hi : qH tail ≤ (10^21-1)/qH pre :=
     (Nat.le_div_iff_mul_le hk).mpr (by rw [Nat.mul_comm]; omega)
-  have sp0 : 0<factSigma pre := by
+  have sp0 : 0<qI pre := by
     rw [←sg,sigma_one_apply,Nat.sum_divisors_eq_sum_properDivisors_add_self]; omega
-  have sp : 0<adjustMod13 (factValue pre) (factSigma pre) b tail.length := by
+  have sp : 0<adjustMod13 (qH pre) (qI pre) b tail.length := by
     unfold adjustMod13; positivity
   have dv := a.adjustMod13_dvd (val ▸ cap) floors
   rw [←val] at dv
   exact probeStop13_sound hk sg vt cp pp ord cap (fun _ => hlow) hi sp dv yes ab lower'
     (cov lp) (valid hk lower') ok
 
-def fullParity13 (bits : ℕ → ℕ → ℕ) : StopTest13 :=
+def fullParity13 (bits : ℕ → ℕ → ℕ) : qR :=
   stopAM13 (nearStop13 (parityStop13 bits))
 
 lemma fullParity13_sound {bits : ℕ → ℕ → ℕ}
     (valid : ∀ {k u L}, 0<k → L≤k*u → ∀ e<L, (bits k L).testBit e=true →
-      ∃ T ⊆ (k*u).properDivisors, T.sum id=e) : StopSound13 (fullParity13 bits) := by
+      ∃ T ⊆ (k*u).properDivisors, T.sum id=e) : qh (fullParity13 bits) := by
   intro n L lo b pre tail a cap nt floors hlow cov ok
   exact nearStop13_sound (parityStop13_sound valid) (parityStop13_middle bits)
     a cap nt floors hlow cov (stopAM13_actual a cap ok)
 
-lemma fullParity13_prefix : StopSound13 (fullParity13 prefixBits) :=
+lemma fullParity13_prefix : qh (fullParity13 prefixBits) :=
   fullParity13_sound (fun hk hl => prefixBits_sound hk hl)
 
 end OMA.WeirdThirteen
@@ -2894,34 +2894,34 @@ private lemma repairBitSum {ds : List ℕ} {z : ℕ}
       omega
 
 private def repairDivs (fs : List (ℕ×ℕ)) :=
-  ((firstFourDivList fs).filter (· < factValue fs)).insertionSort (· ≤ ·)
+  ((qY fs).filter (· < qH fs)).insertionSort (· ≤ ·)
 
 def RepairSeed.ok (c : RepairSeed) : Bool :=
-  let n := factValue c.factors
+  let n := qH c.factors
   let all := repairDivs c.factors
   let ds := all.take c.count
   let rem := all.drop c.count
   let H := ds.sum-c.lower
   let W := H-c.lower+1
-  factValid c.factors && decide (c.lower ≤ H) && decide ds.Nodup &&
+  qM c.factors && decide (c.lower ≤ H) && decide ds.Nodup &&
     decide ((repairBits ds >>> c.lower) % 2^W = 2^W-1) &&
     decide rem.Nodup && rem.all (fun d => decide (d ∉ ds)) &&
-    coverGaps W rem && all.all (fun d => decide (n % d = 0 ∧ d < n)) &&
-    decide (factSigma c.factors = n + c.lower + H + rem.sum)
+    qX W rem && all.all (fun d => decide (n % d = 0 ∧ d < n)) &&
+    decide (qI c.factors = n + c.lower + H + rem.sum)
 
 lemma RepairSeed.sound (c : RepairSeed) (ok : c.ok = true) :
-    GrowCover (factValue c.factors) c.lower := by
-  let n := factValue c.factors
+    qS (qH c.factors) c.lower := by
+  let n := qH c.factors
   let all := repairDivs c.factors
   let ds := all.take c.count
   let rem := all.drop c.count
   let H := ds.sum-c.lower
   let W := H-c.lower+1
-  change (factValid c.factors && decide (c.lower ≤ H) && decide ds.Nodup &&
+  change (qM c.factors && decide (c.lower ≤ H) && decide ds.Nodup &&
     decide ((repairBits ds >>> c.lower) % 2^W = 2^W-1) &&
     decide rem.Nodup && rem.all (fun d => decide (d ∉ ds)) &&
-    coverGaps W rem && all.all (fun d => decide (n % d = 0 ∧ d < n)) &&
-    decide (factSigma c.factors = n + c.lower + H + rem.sum)) = true at ok
+    qX W rem && all.all (fun d => decide (n % d = 0 ∧ d < n)) &&
+    decide (qI c.factors = n + c.lower + H + rem.sum)) = true at ok
   simp only [Bool.and_eq_true, decide_eq_true_eq] at ok
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨hv,hLH⟩,hd⟩,hbits⟩,hnd⟩,hf⟩,hg⟩,hdiv⟩,hsum⟩ := ok
   have hbase : Cover ds.toFinset c.lower H := by
@@ -2939,9 +2939,9 @@ lemma RepairSeed.sound (c : RepairSeed) (ok : c.ok = true) :
     rw [List.take_append_drop] at hm
     obtain ⟨h1,h2⟩ := of_decide_eq_true (List.all_eq_true.mp hdiv d hm)
     exact Nat.mem_properDivisors.mpr ⟨Nat.dvd_of_mod_eq_zero h1,h2⟩
-  have he := sigmaFact c.factors hv
+  have he := qd c.factors hv
   rw [sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self] at he
-  change n.properDivisors.sum id + n = factSigma c.factors at he
+  change n.properDivisors.sum id + n = qI c.factors at he
   change Cover n.properDivisors c.lower (n.properDivisors.sum id-c.lower)
   rw [show n.properDivisors.sum id-c.lower = H+rem.sum by omega]
   exact hcover.mono hsub
@@ -2990,7 +2990,7 @@ private lemma baseCoverFromLists (n L H : ℕ) (ds extra : List ℕ) (hd : ds.No
     (hb : ((seedBits ds >>> L) % (2 ^ (H-L+1))) = 2 ^ (H-L+1) - 1)
     (hLH : L ≤ H) (hex : extra.Nodup)
     (hf : (extra.all fun a => decide (a ∉ ds)) = true)
-    (hg : coverGaps (H-L+1) extra = true)
+    (hg : qX (H-L+1) extra = true)
     (hdiv : ((ds ++ extra).all fun d => decide (n % d = 0 ∧ d < n)) = true) :
     Cover n.properDivisors L (H + extra.sum) := by
   apply ((seedCover_by_bits ds L H hd hb).extendList hLH extra hex
@@ -3006,49 +3006,49 @@ private def seedPrimes : List ℕ := [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 4
 private lemma seedPrimes_checked :
     seedPrimes.all (fun p => decide p.Prime) = true := by decide +kernel
 
-private def seedFactValid : List (ℕ × ℕ) → Bool
+private def zA : List (ℕ × ℕ) → Bool
   | [] => true
   | (p, _) :: fs =>
-      seedPrimes.contains p && (p.gcd (factValue fs) == 1) && seedFactValid fs
+      seedPrimes.contains p && (p.gcd (qH fs) == 1) && zA fs
 
 private lemma seedFactValid_sound {fs : List (ℕ × ℕ)}
-    (checked : seedFactValid fs = true) : factValid fs = true := by
+    (checked : zA fs = true) : qM fs = true := by
   induction fs with
   | nil => rfl
   | cons factor fs ih =>
     obtain ⟨p, e⟩ := factor
-    simp only [seedFactValid, Bool.and_eq_true, List.contains_iff_mem, beq_iff_eq] at checked
-    simp only [factValid, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [zA, Bool.and_eq_true, List.contains_iff_mem, beq_iff_eq] at checked
+    simp only [qM, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨⟨of_decide_eq_true (List.all_eq_true.mp seedPrimes_checked p checked.1.1),
       checked.1.2⟩, ih checked.2⟩
 
 private def seedGrowTest (p e : ℕ) (fs : List (ℕ × ℕ)) (L : ℕ) : Bool :=
-  let m := p^e * factValue fs
-  let S := geom p e * factSigma fs - m
-  let xs := firstFourShellList p e fs
-  seedFactValid ((p,e)::fs) && decide (1 ≤ L ∧ 2*L ≤ S) &&
-    coverGaps (S - 2*L + 1) xs && decide (p*m ≤ 2*(S - 2*L + 1 + xs.sum))
+  let m := p^e * qH fs
+  let S := geom p e * qI fs - m
+  let xs := qW p e fs
+  zA ((p,e)::fs) && decide (1 ≤ L ∧ 2*L ≤ S) &&
+    qX (S - 2*L + 1) xs && decide (p*m ≤ 2*(S - 2*L + 1 + xs.sum))
 
 private lemma seedGrowTest_sound {p e L : ℕ} {fs : List (ℕ × ℕ)}
-    (ht : seedGrowTest p e fs L = true) : GrowSeed (p^e * factValue fs) p L := by
+    (ht : seedGrowTest p e fs L = true) : GrowSeed (p^e * qH fs) p L := by
   simp only [seedGrowTest, Bool.and_eq_true, decide_eq_true_eq] at ht
   obtain ⟨⟨⟨hv,hlo⟩,hg⟩,hhi⟩ := ht
   have hv := seedFactValid_sound hv
-  have hsig := sigmaFact ((p,e)::fs) hv
-  simp only [factValue, factSigma] at hsig
-  have hsum : (p^e*factValue fs).properDivisors.sum id =
-      geom p e * factSigma fs - p^e * factValue fs := by
+  have hsig := qd ((p,e)::fs) hv
+  simp only [qH, qI] at hsig
+  have hsum : (p^e*qH fs).properDivisors.sum id =
+      geom p e * qI fs - p^e * qH fs := by
     rw [← hsig, sigma_one_apply, Nat.sum_divisors_eq_sum_properDivisors_add_self]
     simp
-  simp only [factValid, Bool.and_eq_true, decide_eq_true_eq] at hv
+  simp only [qM, Bool.and_eq_true, decide_eq_true_eq] at hv
   obtain ⟨⟨hprime,hcop⟩,hf⟩ := hv
   have hnot := hprime.coprime_iff_not_dvd.mp hcop
   obtain ⟨hnd,hshell⟩ := firstFourShellList_spec p e hf
   unfold GrowSeed
   rw [hsum]
-  refine ⟨hlo.1, hlo.2, firstFourShellList p e fs, hnd, ?_, hg, hhi⟩
+  refine ⟨hlo.1, hlo.2, qW p e fs, hnd, ?_, hg, hhi⟩
   intro x hx
-  have hxs : x ∈ raiseShell p e (factValue fs) := hshell ▸ List.mem_toFinset.mpr hx
+  have hxs : x ∈ raiseShell p e (qH fs) := hshell ▸ List.mem_toFinset.mpr hx
   exact ⟨raiseShell_union hprime hnot ▸ Finset.mem_union_right _ hxs,
     fun hxold => Finset.disjoint_left.mp (raiseShell_disjoint hprime hnot) hxold hxs⟩
 
@@ -3060,33 +3060,33 @@ structure Row where
   cut : ℕ
 
 def properList (fs : List (ℕ × ℕ)) : List ℕ :=
-  ((firstFourDivList fs).filter (· < factValue fs)).insertionSort (· ≤ ·)
+  ((qY fs).filter (· < qH fs)).insertionSort (· ≤ ·)
 
 def baseOK (r : Row) : Bool :=
-  let n := factValue r.fs
+  let n := qH r.fs
   let ds := (properList r.fs).take r.cut
   let rest := (properList r.fs).drop r.cut
   let H := ds.sum-r.L
-  decide (seedFactValid r.fs = true ∧ 0 < n ∧ r.L ≤ H ∧ ds.Nodup ∧ rest.Nodup) &&
+  decide (zA r.fs = true ∧ 0 < n ∧ r.L ≤ H ∧ ds.Nodup ∧ rest.Nodup) &&
     decide ((seedBits ds >>> r.L) % (2^(H-r.L+1)) = 2^(H-r.L+1)-1) &&
-    (rest.all fun a => decide (a ∉ ds)) && coverGaps (H-r.L+1) rest &&
+    (rest.all fun a => decide (a ∉ ds)) && qX (H-r.L+1) rest &&
     ((ds++rest).all fun a => decide (n%a = 0 ∧ a<n)) &&
-    decide (H+rest.sum = factSigma r.fs-n-r.L)
+    decide (H+rest.sum = qI r.fs-n-r.L)
 
 def rowOK (r : Row) : Bool := baseOK r && r.fs.all fun pe =>
   let others := r.fs.erase pe
-  decide (factValue r.fs = pe.1^pe.2*factValue others) && seedGrowTest pe.1 pe.2 others r.L
+  decide (qH r.fs = pe.1^pe.2*qH others) && seedGrowTest pe.1 pe.2 others r.L
 
 private lemma checkedBase {r : Row} (ok : baseOK r = true) :
-    0 < factValue r.fs ∧ GrowCover (factValue r.fs) r.L := by
+    0 < qH r.fs ∧ qS (qH r.fs) r.L := by
   unfold baseOK at ok
   simp only [Bool.and_eq_true, decide_eq_true_eq] at ok
   obtain ⟨⟨⟨⟨⟨⟨valid,hn,hLR,nd,restNd⟩,bits⟩,fresh⟩,gaps⟩,divs⟩,hs⟩ := ok
   have cover := baseCoverFromLists _ _ _ _ _ nd bits hLR restNd fresh gaps divs
-  have sig := sigmaFact r.fs (seedFactValid_sound valid)
+  have sig := qd r.fs (seedFactValid_sound valid)
   rw [sigma_one_apply,Nat.sum_divisors_eq_sum_properDivisors_add_self] at sig
   refine ⟨hn,?_⟩
-  unfold GrowCover
+  unfold qS
   rw [hs] at cover
   simpa only [← sig, Nat.add_sub_cancel, id_eq] using cover
 
@@ -3098,20 +3098,20 @@ private def extraValue : List (ℕ × ℕ) → List (ℕ × ℕ) → ℕ
   | _, _ => 1
 
 private lemma extra_spec {fs gs : List (ℕ × ℕ)} (h : Aligned fs gs) :
-    extraValue fs gs * factValue fs = factValue gs := by
+    extraValue fs gs * qH fs = qH gs := by
   induction h with
   | nil => rfl
   | @cons x y xs ys hxy h ih =>
     obtain ⟨p,e⟩ := x
     obtain ⟨q,f⟩ := y
     obtain ⟨rfl,hle,_⟩ := hxy
-    change p^(f-e) * extraValue xs ys * (p^e*factValue xs) = p^f*factValue ys
+    change p^(f-e) * extraValue xs ys * (p^e*qH xs) = p^f*qH ys
     rw [← ih, show f=e+(f-e) by omega, pow_add, Nat.add_sub_cancel_left]
     ac_rfl
 
 private lemma growAligned {fs gs : List (ℕ × ℕ)} {m k L : ℕ} (h : Aligned fs gs)
-    (seeds : ∀ x∈fs, GrowSeed m x.1 L) (hk : 0<k) (hd : m ∣ k) (base : GrowCover k L) :
-    GrowCover (extraValue fs gs*k) L := by
+    (seeds : ∀ x∈fs, GrowSeed m x.1 L) (hk : 0<k) (hd : m ∣ k) (base : qS k L) :
+    qS (extraValue fs gs*k) L := by
   induction h generalizing k with
   | nil => simpa [extraValue] using base
   | @cons x y xs ys hxy h ih =>
@@ -3127,7 +3127,7 @@ def applyRow? (r : Row) (gs : List (ℕ × ℕ)) : Option ℕ :=
   if Aligned r.fs gs then some r.L else none
 
 lemma applyRow_sound {r : Row} {gs L} (ok : rowOK r = true) (found : applyRow? r gs = some L) :
-    GrowCover (factValue gs) L := by
+    qS (qH gs) L := by
   simp only [applyRow?] at found
   split at found
   next aligned =>
@@ -3135,7 +3135,7 @@ lemma applyRow_sound {r : Row} {gs L} (ok : rowOK r = true) (found : applyRow? r
     simp only [rowOK, Bool.and_eq_true] at ok
     obtain ⟨b,all⟩ := ok
     obtain ⟨hp,base⟩ := checkedBase b
-    have seeds (x : ℕ × ℕ) (hx : x ∈ r.fs) : GrowSeed (factValue r.fs) x.1 r.L := by
+    have seeds (x : ℕ × ℕ) (hx : x ∈ r.fs) : GrowSeed (qH r.fs) x.1 r.L := by
       have h := List.all_eq_true.mp all x hx
       simp only [Bool.and_eq_true, decide_eq_true_eq] at h
       rw [h.1]
@@ -3599,7 +3599,7 @@ private def initialBucket28 : List (ℕ × SeedKernel.Row) := initialBucket28Bat
 
 private def initialBucket28_ok : PLift (initialBucket28.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket28, initialBucket28Batch0_ok.down]
 
-private def initialBucket29Batch0 : List (ℕ × SeedKernel.Row) := [
+private def xA : List (ℕ × SeedKernel.Row) := [
   (274809787,⟨[(3,1),(5,1),(7,1),(59,1)],74,11⟩),
   (274810519,⟨[(3,1),(5,1),(13,1),(23,1)],65,10⟩),
   (811714707,⟨[(3,2),(7,1),(17,1),(19,1)],16,8⟩),
@@ -3607,13 +3607,13 @@ private def initialBucket29Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175812777,⟨[(3,1),(5,1),(17,1),(29,1),(41,1)],44,9⟩),
   (35175846571,⟨[(3,1),(5,1),(19,1),(37,1),(43,1)],94,10⟩)]
 
-private def initialBucket29Batch0_ok : PLift (initialBucket29Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket29Batch0_ok : PLift (xA.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket29 : List (ℕ × SeedKernel.Row) := initialBucket29Batch0
+private def initialBucket29 : List (ℕ × SeedKernel.Row) := xA
 
 private def initialBucket29_ok : PLift (initialBucket29.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket29, initialBucket29Batch0_ok.down]
 
-private def initialBucket30Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zy : List (ℕ × SeedKernel.Row) := [
   (543279511,⟨[(3,2),(7,1),(19,1),(23,1)],19,8⟩),
   (543344293,⟨[(3,2),(11,1),(13,1),(37,1)],118,10⟩),
   (811681951,⟨[(3,2),(5,1),(17,1),(31,1)],12,7⟩),
@@ -3622,26 +3622,26 @@ private def initialBucket30Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175845535,⟨[(3,1),(5,1),(19,1),(29,1),(31,1)],42,9⟩),
   (35180007077,⟨[(3,1),(7,1),(17,1),(29,1),(37,1)],104,10⟩)]
 
-private def initialBucket30Batch0_ok : PLift (initialBucket30Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket30Batch0_ok : PLift (zy.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket30 : List (ℕ × SeedKernel.Row) := initialBucket30Batch0
+private def initialBucket30 : List (ℕ × SeedKernel.Row) := zy
 
 private def initialBucket30_ok : PLift (initialBucket30.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket30, initialBucket30Batch0_ok.down]
 
-private def initialBucket31Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zx : List (ℕ × SeedKernel.Row) := [
   (274810277,⟨[(3,1),(5,1),(11,1),(37,1)],84,10⟩),
   (811779735,⟨[(3,3),(11,1),(13,1),(23,1)],30,8⟩),
   (1348683923,⟨[(3,3),(13,1),(17,1),(19,1)],39,8⟩),
   (35175812779,⟨[(3,1),(5,1),(17,1),(29,1),(43,1)],83,10⟩),
   (35180005797,⟨[(3,1),(7,1),(17,1),(19,1),(37,1)],54,10⟩)]
 
-private def initialBucket31Batch0_ok : PLift (initialBucket31Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket31Batch0_ok : PLift (zx.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket31 : List (ℕ × SeedKernel.Row) := initialBucket31Batch0
+private def initialBucket31 : List (ℕ × SeedKernel.Row) := zx
 
 private def initialBucket31_ok : PLift (initialBucket31.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket31, initialBucket31Batch0_ok.down]
 
-private def initialBucket32Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zw : List (ℕ × SeedKernel.Row) := [
   (543245719,⟨[(3,2),(5,1),(11,1),(23,1)],23,8⟩),
   (543248037,⟨[(3,2),(5,1),(29,1),(37,1)],119,11⟩),
   (543279269,⟨[(3,2),(7,1),(17,1),(37,1)],44,9⟩),
@@ -3651,18 +3651,18 @@ private def initialBucket32Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175811499,⟨[(3,1),(5,1),(17,1),(19,1),(43,1)],54,9⟩),
   (35176043177,⟨[(3,1),(5,1),(31,1),(37,1),(41,1)],123,11⟩)]
 
-private def initialBucket32Batch0_ok : PLift (initialBucket32Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket32Batch0_ok : PLift (zw.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket32Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zv : List (ℕ × SeedKernel.Row) := [
   (35192588695,⟨[(3,1),(13,1),(17,1),(19,1),(23,1)],49,11⟩)]
 
-private def initialBucket32Batch1_ok : PLift (initialBucket32Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket32Batch1_ok : PLift (zv.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket32 : List (ℕ × SeedKernel.Row) := initialBucket32Batch0 ++ initialBucket32Batch1
+private def initialBucket32 : List (ℕ × SeedKernel.Row) := zw ++ zv
 
 private def initialBucket32_ok : PLift (initialBucket32.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket32, List.all_append, initialBucket32Batch0_ok.down, initialBucket32Batch1_ok.down]
 
-private def initialBucket33Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zu : List (ℕ × SeedKernel.Row) := [
   (543246757,⟨[(3,2),(5,1),(19,1),(37,1)],27,8⟩),
   (543278477,⟨[(3,2),(7,1),(11,1),(13,1)],7,5⟩),
   (811714711,⟨[(3,2),(7,1),(17,1),(23,1)],16,9⟩),
@@ -3672,25 +3672,25 @@ private def initialBucket33Batch0 : List (ℕ × SeedKernel.Row) := [
   (1348585105,⟨[(3,2),(7,1),(13,1),(17,1)],16,7⟩),
   (35188394397,⟨[(3,1),(11,1),(17,1),(19,1),(29,1)],43,9⟩)]
 
-private def initialBucket33Batch0_ok : PLift (initialBucket33Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket33Batch0_ok : PLift (zu.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket33 : List (ℕ × SeedKernel.Row) := initialBucket33Batch0
+private def initialBucket33 : List (ℕ × SeedKernel.Row) := zu
 
 private def initialBucket33_ok : PLift (initialBucket33.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket33, initialBucket33Batch0_ok.down]
 
-private def initialBucket34Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zt : List (ℕ × SeedKernel.Row) := [
   (274843281,⟨[(3,1),(7,1),(13,1),(17,1)],37,9⟩),
   (543344297,⟨[(3,2),(11,1),(13,1),(41,1)],80,10⟩),
   (811682199,⟨[(3,2),(5,1),(19,1),(23,1)],12,7⟩),
   (35176043179,⟨[(3,1),(5,1),(31,1),(37,1),(43,1)],124,11⟩)]
 
-private def initialBucket34Batch0_ok : PLift (initialBucket34Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket34Batch0_ok : PLift (zt.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket34 : List (ℕ × SeedKernel.Row) := initialBucket34Batch0
+private def initialBucket34 : List (ℕ × SeedKernel.Row) := zt
 
 private def initialBucket34_ok : PLift (initialBucket34.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket34, initialBucket34Batch0_ok.down]
 
-private def initialBucket35Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zs : List (ℕ × SeedKernel.Row) := [
   (274810281,⟨[(3,1),(5,1),(11,1),(41,1)],152,12⟩),
   (274810525,⟨[(3,1),(5,1),(13,1),(29,1)],65,10⟩),
   (1348585107,⟨[(3,1),(7,1),(13,1),(19,1)],19,7⟩),
@@ -3700,18 +3700,18 @@ private def initialBucket35Batch0 : List (ℕ × SeedKernel.Row) := [
   (35180005801,⟨[(3,1),(7,1),(17,1),(19,1),(41,1)],57,10⟩),
   (35180039839,⟨[(3,1),(7,1),(19,1),(29,1),(31,1)],103,10⟩)]
 
-private def initialBucket35Batch0_ok : PLift (initialBucket35Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket35Batch0_ok : PLift (zs.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket35Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zr : List (ℕ × SeedKernel.Row) := [
   (35188329373,⟨[(3,1),(11,1),(13,1),(23,1),(29,1)],32,7⟩)]
 
-private def initialBucket35Batch1_ok : PLift (initialBucket35Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket35Batch1_ok : PLift (zr.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket35 : List (ℕ × SeedKernel.Row) := initialBucket35Batch0 ++ initialBucket35Batch1
+private def initialBucket35 : List (ℕ × SeedKernel.Row) := zs ++ zr
 
 private def initialBucket35_ok : PLift (initialBucket35.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket35, List.all_append, initialBucket35Batch0_ok.down, initialBucket35Batch1_ok.down]
 
-private def initialBucket36Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zq : List (ℕ × SeedKernel.Row) := [
   (274843039,⟨[(3,1),(7,1),(11,1),(31,1)],248,15⟩),
   (274843283,⟨[(3,1),(7,1),(13,1),(19,1)],19,7⟩),
   (543248041,⟨[(3,2),(5,1),(29,1),(41,1)],82,11⟩),
@@ -3721,9 +3721,9 @@ private def initialBucket36Batch0 : List (ℕ × SeedKernel.Row) := [
   (811681957,⟨[(3,3),(5,1),(17,1),(37,1)],12,6⟩),
   (811781021,⟨[(3,2),(11,1),(23,1),(29,1)],59,9⟩)]
 
-private def initialBucket36Batch0_ok : PLift (initialBucket36Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket36Batch0_ok : PLift (zq.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket36Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zo : List (ℕ × SeedKernel.Row) := [
   (1348651415,⟨[(3,3),(11,1),(19,1),(23,1)],26,7⟩),
   (1617020305,⟨[(3,2),(7,1),(11,1),(17,1)],7,5⟩),
   (35175717563,⟨[(3,1),(5,1),(11,1),(53,1),(59,1)],47,10⟩),
@@ -3731,13 +3731,13 @@ private def initialBucket36Batch1 : List (ℕ × SeedKernel.Row) := [
   (35175811503,⟨[(3,1),(5,1),(17,1),(19,1),(47,1)],50,9⟩),
   (35175845541,⟨[(3,1),(5,1),(19,1),(29,1),(37,1)],84,10⟩)]
 
-private def initialBucket36Batch1_ok : PLift (initialBucket36Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket36Batch1_ok : PLift (zo.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket36 : List (ℕ × SeedKernel.Row) := initialBucket36Batch0 ++ initialBucket36Batch1
+private def initialBucket36 : List (ℕ × SeedKernel.Row) := zq ++ zo
 
 private def initialBucket36_ok : PLift (initialBucket36.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket36, List.all_append, initialBucket36Batch0_ok.down, initialBucket36Batch1_ok.down]
 
-private def initialBucket37Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zn : List (ℕ × SeedKernel.Row) := [
   (274810283,⟨[(3,1),(5,1),(11,1),(43,1)],127,12⟩),
   (274810527,⟨[(3,1),(5,1),(13,1),(31,1)],135,12⟩),
   (543246761,⟨[(3,2),(5,1),(19,1),(41,1)],27,8⟩),
@@ -3747,18 +3747,18 @@ private def initialBucket37Batch0 : List (ℕ × SeedKernel.Row) := [
   (1080117399,⟨[(3,2),(5,1),(17,1),(23,1)],12,6⟩),
   (35175813029,⟨[(3,1),(5,1),(17,1),(31,1),(37,1)],96,10⟩)]
 
-private def initialBucket37Batch0_ok : PLift (initialBucket37Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket37Batch0_ok : PLift (zn.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket37Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zm : List (ℕ × SeedKernel.Row) := [
   (35180005803,⟨[(3,1),(7,1),(17,1),(19,1),(43,1)],57,10⟩)]
 
-private def initialBucket37Batch1_ok : PLift (initialBucket37Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket37Batch1_ok : PLift (zm.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket37 : List (ℕ × SeedKernel.Row) := initialBucket37Batch0 ++ initialBucket37Batch1
+private def initialBucket37 : List (ℕ × SeedKernel.Row) := zn ++ zm
 
 private def initialBucket37_ok : PLift (initialBucket37.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket37, List.all_append, initialBucket37Batch0_ok.down, initialBucket37Batch1_ok.down]
 
-private def initialBucket38Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zl : List (ℕ × SeedKernel.Row) := [
   (543245725,⟨[(3,2),(5,1),(11,1),(29,1)],23,8⟩),
   (543245969,⟨[(3,2),(5,1),(13,1),(17,1)],12,6⟩),
   (543279275,⟨[(3,2),(7,1),(17,1),(43,1)],87,10⟩),
@@ -3767,13 +3767,13 @@ private def initialBucket38Batch0 : List (ℕ × SeedKernel.Row) := [
   (1080248733,⟨[(3,3),(13,1),(19,1),(29,1)],35,8⟩),
   (1617020307,⟨[(3,2),(7,1),(11,1),(19,1)],7,7⟩)]
 
-private def initialBucket38Batch0_ok : PLift (initialBucket38Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket38Batch0_ok : PLift (zl.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket38 : List (ℕ × SeedKernel.Row) := initialBucket38Batch0
+private def initialBucket38 : List (ℕ × SeedKernel.Row) := zl
 
 private def initialBucket38_ok : PLift (initialBucket38.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket38, initialBucket38Batch0_ok.down]
 
-private def initialBucket39Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zk : List (ℕ × SeedKernel.Row) := [
   (543246763,⟨[(3,2),(5,1),(19,1),(43,1)],42,8⟩),
   (543278483,⟨[(3,2),(7,1),(11,1),(19,1)],7,7⟩),
   (811714717,⟨[(3,3),(7,1),(17,1),(29,1)],24,7⟩),
@@ -3781,13 +3781,13 @@ private def initialBucket39Batch0 : List (ℕ × SeedKernel.Row) := [
   (811878807,⟨[(3,2),(17,1),(19,1),(23,1)],66,10⟩),
   (1348585111,⟨[(3,2),(7,1),(13,1),(23,1)],19,7⟩)]
 
-private def initialBucket39Batch0_ok : PLift (initialBucket39Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket39Batch0_ok : PLift (zk.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket39 : List (ℕ × SeedKernel.Row) := initialBucket39Batch0
+private def initialBucket39 : List (ℕ × SeedKernel.Row) := zk
 
 private def initialBucket39_ok : PLift (initialBucket39.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket39, initialBucket39Batch0_ok.down]
 
-private def initialBucket40Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zj : List (ℕ × SeedKernel.Row) := [
   (274843287,⟨[(3,1),(7,1),(13,1),(23,1)],250,15⟩),
   (543245727,⟨[(3,2),(5,1),(11,1),(31,1)],23,8⟩),
   (543245971,⟨[(3,2),(5,1),(13,1),(19,1)],12,6⟩),
@@ -3797,25 +3797,25 @@ private def initialBucket40Batch0 : List (ℕ × SeedKernel.Row) := [
   (1080215185,⟨[(3,2),(11,1),(13,1),(17,1)],36,8⟩),
   (35175845545,⟨[(3,1),(5,1),(19,1),(29,1),(41,1)],56,9⟩)]
 
-private def initialBucket40Batch0_ok : PLift (initialBucket40Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket40Batch0_ok : PLift (zj.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket40 : List (ℕ × SeedKernel.Row) := initialBucket40Batch0
+private def initialBucket40 : List (ℕ × SeedKernel.Row) := zj
 
 private def initialBucket40_ok : PLift (initialBucket40.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket40, initialBucket40Batch0_ok.down]
 
-private def initialBucket41Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zi : List (ℕ × SeedKernel.Row) := [
   (811683487,⟨[(3,3),(5,1),(29,1),(31,1)],27,7⟩),
   (811714719,⟨[(3,2),(7,1),(17,1),(31,1)],24,9⟩),
   (35175813033,⟨[(3,1),(5,1),(17,1),(31,1),(41,1)],44,9⟩),
   (35180039845,⟨[(3,1),(7,1),(19,1),(29,1),(37,1)],104,11⟩)]
 
-private def initialBucket41Batch0_ok : PLift (initialBucket41Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket41Batch0_ok : PLift (zi.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket41 : List (ℕ × SeedKernel.Row) := initialBucket41Batch0
+private def initialBucket41 : List (ℕ × SeedKernel.Row) := zi
 
 private def initialBucket41_ok : PLift (initialBucket41.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket41, initialBucket41Batch0_ok.down]
 
-private def initialBucket42Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zh : List (ℕ × SeedKernel.Row) := [
   (274809739,⟨[(3,1),(5,1),(7,1),(11,1)],3,4⟩),
   (274843045,⟨[(3,1),(7,1),(11,1),(37,1)],252,15⟩),
   (811682207,⟨[(3,2),(5,1),(19,1),(31,1)],27,8⟩),
@@ -3825,59 +3825,59 @@ private def initialBucket42Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175811509,⟨[(3,1),(5,1),(17,1),(19,1),(53,1)],65,9⟩),
   (35175814315,⟨[(3,1),(5,1),(17,1),(41,1),(43,1)],54,9⟩)]
 
-private def initialBucket42Batch0_ok : PLift (initialBucket42Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket42Batch0_ok : PLift (zh.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket42Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zg : List (ℕ × SeedKernel.Row) := [
   (35175845547,⟨[(3,1),(5,1),(19,1),(29,1),(43,1)],75,10⟩),
   (35176009637,⟨[(3,1),(5,1),(29,1),(31,1),(37,1)],105,10⟩),
   (35180007333,⟨[(3,1),(7,1),(17,1),(31,1),(37,1)],88,10⟩)]
 
-private def initialBucket42Batch1_ok : PLift (initialBucket42Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket42Batch1_ok : PLift (zg.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket42 : List (ℕ × SeedKernel.Row) := initialBucket42Batch0 ++ initialBucket42Batch1
+private def initialBucket42 : List (ℕ × SeedKernel.Row) := zh ++ zg
 
 private def initialBucket42_ok : PLift (initialBucket42.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket42, List.all_append, initialBucket42Batch0_ok.down, initialBucket42Batch1_ok.down]
 
-private def initialBucket43Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zf : List (ℕ × SeedKernel.Row) := [
   (274810533,⟨[(3,1),(5,1),(13,1),(37,1)],65,10⟩),
   (543278487,⟨[(3,2),(7,1),(11,1),(23,1)],7,7⟩),
   (543280805,⟨[(3,2),(7,1),(29,1),(37,1)],90,11⟩),
   (1080117405,⟨[(3,2),(5,1),(17,1),(29,1)],12,7⟩),
   (35175813035,⟨[(3,1),(5,1),(17,1),(31,1),(43,1)],46,9⟩)]
 
-private def initialBucket43Batch0_ok : PLift (initialBucket43Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket43Batch0_ok : PLift (zf.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket43 : List (ℕ × SeedKernel.Row) := initialBucket43Batch0
+private def initialBucket43 : List (ℕ × SeedKernel.Row) := zf
 
 private def initialBucket43_ok : PLift (initialBucket43.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket43, initialBucket43Batch0_ok.down]
 
-private def initialBucket44Batch0 : List (ℕ × SeedKernel.Row) := [
+private def ze : List (ℕ × SeedKernel.Row) := [
   (274809741,⟨[(3,1),(5,1),(7,1),(13,1)],3,5⟩),
   (543245975,⟨[(3,2),(5,1),(13,1),(23,1)],12,6⟩),
   (543248293,⟨[(3,2),(5,1),(31,1),(37,1)],27,7⟩),
   (543279525,⟨[(3,2),(7,1),(19,1),(37,1)],56,10⟩),
   (1080150163,⟨[(3,2),(7,1),(17,1),(19,1)],16,8⟩)]
 
-private def initialBucket44Batch0_ok : PLift (initialBucket44Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket44Batch0_ok : PLift (ze.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket44 : List (ℕ × SeedKernel.Row) := initialBucket44Batch0
+private def initialBucket44 : List (ℕ × SeedKernel.Row) := ze
 
 private def initialBucket44_ok : PLift (initialBucket44.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket44, initialBucket44Batch0_ok.down]
 
-private def initialBucket45Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zd : List (ℕ × SeedKernel.Row) := [
   (811714967,⟨[(3,2),(7,1),(19,1),(23,1)],19,8⟩),
   (811779749,⟨[(3,3),(11,1),(13,1),(37,1)],36,8⟩),
   (811878813,⟨[(3,3),(17,1),(19,1),(29,1)],63,9⟩),
   (1080117407,⟨[(3,2),(5,1),(17,1),(31,1)],12,7⟩),
   (1348585117,⟨[(3,3),(7,1),(13,1),(29,1)],19,7⟩)]
 
-private def initialBucket45Batch0_ok : PLift (initialBucket45Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket45Batch0_ok : PLift (zd.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket45 : List (ℕ × SeedKernel.Row) := initialBucket45Batch0
+private def initialBucket45 : List (ℕ × SeedKernel.Row) := zd
 
 private def initialBucket45_ok : PLift (initialBucket45.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket45, initialBucket45Batch0_ok.down]
 
-private def initialBucket46Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zc : List (ℕ × SeedKernel.Row) := [
   (274843293,⟨[(3,1),(7,1),(13,1),(29,1)],206,15⟩),
   (543245733,⟨[(3,2),(5,1),(11,1),(37,1)],23,8⟩),
   (543344797,⟨[(3,2),(11,1),(17,1),(29,1)],36,9⟩),
@@ -3887,13 +3887,13 @@ private def initialBucket46Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175845551,⟨[(3,1),(5,1),(19,1),(29,1),(47,1)],84,9⟩),
   (35176009641,⟨[(3,1),(5,1),(29,1),(31,1),(41,1)],116,11⟩)]
 
-private def initialBucket46Batch0_ok : PLift (initialBucket46Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket46Batch0_ok : PLift (zc.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket46 : List (ℕ × SeedKernel.Row) := initialBucket46Batch0
+private def initialBucket46 : List (ℕ × SeedKernel.Row) := zc
 
 private def initialBucket46_ok : PLift (initialBucket46.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket46, initialBucket46Batch0_ok.down]
 
-private def initialBucket47Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zb : List (ℕ × SeedKernel.Row) := [
   (274810537,⟨[(3,1),(5,1),(13,1),(41,1)],93,12⟩),
   (543280809,⟨[(3,2),(7,1),(29,1),(41,1)],69,9⟩),
   (543377555,⟨[(3,2),(13,1),(17,1),(19,1)],48,10⟩),
@@ -3903,20 +3903,20 @@ private def initialBucket47Batch0 : List (ℕ × SeedKernel.Row) := [
   (811878815,⟨[(3,3),(17,1),(19,1),(31,1)],66,10⟩),
   (1348684183,⟨[(3,3),(13,1),(19,1),(23,1)],39,9⟩)]
 
-private def initialBucket47Batch0_ok : PLift (initialBucket47Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket47Batch0_ok : PLift (zb.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket47Batch1 : List (ℕ × SeedKernel.Row) := [
+private def za : List (ℕ × SeedKernel.Row) := [
   (35175813039,⟨[(3,1),(5,1),(17,1),(31,1),(47,1)],62,10⟩),
   (35176010923,⟨[(3,1),(5,1),(29,1),(41,1),(43,1)],116,11⟩),
   (35180006301,⟨[(3,1),(7,1),(17,1),(23,1),(29,1)],67,9⟩)]
 
-private def initialBucket47Batch1_ok : PLift (initialBucket47Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket47Batch1_ok : PLift (za.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket47 : List (ℕ × SeedKernel.Row) := initialBucket47Batch0 ++ initialBucket47Batch1
+private def initialBucket47 : List (ℕ × SeedKernel.Row) := zb ++ za
 
 private def initialBucket47_ok : PLift (initialBucket47.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket47, List.all_append, initialBucket47Batch0_ok.down, initialBucket47Batch1_ok.down]
 
-private def initialBucket48Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zZ : List (ℕ × SeedKernel.Row) := [
   (274809745,⟨[(3,1),(5,1),(7,1),(17,1)],15,7⟩),
   (543248297,⟨[(3,2),(5,1),(31,1),(41,1)],84,10⟩),
   (543279529,⟨[(3,2),(7,1),(19,1),(41,1)],56,10⟩),
@@ -3926,20 +3926,20 @@ private def initialBucket48Batch0 : List (ℕ × SeedKernel.Row) := [
   (1080150167,⟨[(3,2),(7,1),(17,1),(23,1)],16,9⟩),
   (1617020561,⟨[(3,2),(7,1),(13,1),(17,1)],16,7⟩)]
 
-private def initialBucket48Batch0_ok : PLift (initialBucket48Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket48Batch0_ok : PLift (zZ.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket48Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zY : List (ℕ × SeedKernel.Row) := [
   (35175811515,⟨[(3,1),(5,1),(17,1),(19,1),(59,1)],54,9⟩),
   (35175845797,⟨[(3,1),(5,1),(19,1),(31,1),(37,1)],68,9⟩),
   (35176009643,⟨[(3,1),(5,1),(29,1),(31,1),(43,1)],116,10⟩)]
 
-private def initialBucket48Batch1_ok : PLift (initialBucket48Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket48Batch1_ok : PLift (zY.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket48 : List (ℕ × SeedKernel.Row) := initialBucket48Batch0 ++ initialBucket48Batch1
+private def initialBucket48 : List (ℕ × SeedKernel.Row) := zZ ++ zY
 
 private def initialBucket48_ok : PLift (initialBucket48.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket48, List.all_append, initialBucket48Batch0_ok.down, initialBucket48Batch1_ok.down]
 
-private def initialBucket49Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zX : List (ℕ × SeedKernel.Row) := [
   (543247261,⟨[(3,2),(5,1),(23,1),(29,1)],23,8⟩),
   (543278493,⟨[(3,2),(7,1),(11,1),(29,1)],27,9⟩),
   (543278737,⟨[(3,2),(7,1),(13,1),(17,1)],16,7⟩),
@@ -3948,13 +3948,13 @@ private def initialBucket49Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175912105,⟨[(3,1),(5,1),(23,1),(37,1),(41,1)],104,10⟩),
   (35180006303,⟨[(3,1),(7,1),(17,1),(23,1),(31,1)],89,10⟩)]
 
-private def initialBucket49Batch0_ok : PLift (initialBucket49Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket49Batch0_ok : PLift (zX.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket49 : List (ℕ × SeedKernel.Row) := initialBucket49Batch0
+private def initialBucket49 : List (ℕ × SeedKernel.Row) := zX
 
 private def initialBucket49_ok : PLift (initialBucket49.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket49, initialBucket49Batch0_ok.down]
 
-private def initialBucket50Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zW : List (ℕ × SeedKernel.Row) := [
   (274809747,⟨[(3,1),(5,1),(7,1),(19,1)],18,7⟩),
   (543245737,⟨[(3,2),(5,1),(11,1),(41,1)],23,8⟩),
   (543245981,⟨[(3,2),(5,1),(13,1),(29,1)],12,7⟩),
@@ -3962,13 +3962,13 @@ private def initialBucket50Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175811517,⟨[(3,1),(5,1),(17,1),(19,1),(61,1)],54,9⟩),
   (35188328595,⟨[(3,1),(11,1),(13,1),(17,1),(19,1)],39,8⟩)]
 
-private def initialBucket50Batch0_ok : PLift (initialBucket50Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket50Batch0_ok : PLift (zW.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket50 : List (ℕ × SeedKernel.Row) := initialBucket50Batch0
+private def initialBucket50 : List (ℕ × SeedKernel.Row) := zW
 
 private def initialBucket50_ok : PLift (initialBucket50.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket50, initialBucket50Batch0_ok.down]
 
-private def initialBucket51Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zV : List (ℕ × SeedKernel.Row) := [
   (543247263,⟨[(3,2),(5,1),(23,1),(31,1)],23,8⟩),
   (543278495,⟨[(3,2),(7,1),(11,1),(31,1)],27,8⟩),
   (543278739,⟨[(3,1),(7,1),(13,1),(19,1)],19,7⟩),
@@ -3978,18 +3978,18 @@ private def initialBucket51Batch0 : List (ℕ × SeedKernel.Row) := [
   (1080216477,⟨[(3,2),(11,1),(23,1),(29,1)],59,9⟩),
   (1885455761,⟨[(3,2),(7,1),(11,1),(17,1)],7,5⟩)]
 
-private def initialBucket51Batch0_ok : PLift (initialBucket51Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket51Batch0_ok : PLift (zV.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket51Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zU : List (ℕ × SeedKernel.Row) := [
   (35175912107,⟨[(3,1),(5,1),(23,1),(37,1),(43,1)],106,10⟩)]
 
-private def initialBucket51Batch1_ok : PLift (initialBucket51Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket51Batch1_ok : PLift (zU.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket51 : List (ℕ × SeedKernel.Row) := initialBucket51Batch0 ++ initialBucket51Batch1
+private def initialBucket51 : List (ℕ × SeedKernel.Row) := zV ++ zU
 
 private def initialBucket51_ok : PLift (initialBucket51.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket51, List.all_append, initialBucket51Batch0_ok.down, initialBucket51Batch1_ok.down]
 
-private def initialBucket52Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zT : List (ℕ × SeedKernel.Row) := [
   (543245739,⟨[(3,2),(5,1),(11,1),(43,1)],23,8⟩),
   (543245983,⟨[(3,2),(5,1),(13,1),(31,1)],12,7⟩),
   (543345047,⟨[(3,2),(11,1),(19,1),(23,1)],75,10⟩),
@@ -3999,19 +3999,19 @@ private def initialBucket52Batch0 : List (ℕ × SeedKernel.Row) := [
   (1348552855,⟨[(3,2),(5,1),(17,1),(23,1)],12,6⟩),
   (35175845801,⟨[(3,1),(5,1),(19,1),(31,1),(41,1)],106,10⟩)]
 
-private def initialBucket52Batch0_ok : PLift (initialBucket52Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket52Batch0_ok : PLift (zT.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket52Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zS : List (ℕ × SeedKernel.Row) := [
   (35175911071,⟨[(3,1),(5,1),(23,1),(29,1),(31,1)],83,10⟩),
   (35179908767,⟨[(3,1),(7,1),(11,1),(29,1),(31,1)],28,7⟩)]
 
-private def initialBucket52Batch1_ok : PLift (initialBucket52Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket52Batch1_ok : PLift (zS.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket52 : List (ℕ × SeedKernel.Row) := initialBucket52Batch0 ++ initialBucket52Batch1
+private def initialBucket52 : List (ℕ × SeedKernel.Row) := zT ++ zS
 
 private def initialBucket52_ok : PLift (initialBucket52.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket52, List.all_append, initialBucket52Batch0_ok.down, initialBucket52Batch1_ok.down]
 
-private def initialBucket53Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zR : List (ℕ × SeedKernel.Row) := [
   (274811031,⟨[(3,1),(5,1),(17,1),(23,1)],82,11⟩),
   (811714975,⟨[(3,3),(7,1),(19,1),(31,1)],46,9⟩),
   (1885455763,⟨[(3,2),(7,1),(11,1),(19,1)],7,7⟩),
@@ -4019,13 +4019,13 @@ private def initialBucket53Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175847083,⟨[(3,1),(5,1),(19,1),(41,1),(43,1)],75,10⟩),
   (35180040101,⟨[(3,1),(7,1),(19,1),(31,1),(37,1)],107,10⟩)]
 
-private def initialBucket53Batch0_ok : PLift (initialBucket53Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket53Batch0_ok : PLift (zR.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket53 : List (ℕ × SeedKernel.Row) := initialBucket53Batch0
+private def initialBucket53 : List (ℕ × SeedKernel.Row) := zR
 
 private def initialBucket53_ok : PLift (initialBucket53.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket53, initialBucket53Batch0_ok.down]
 
-private def initialBucket54Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zQ : List (ℕ × SeedKernel.Row) := [
   (274809751,⟨[(3,1),(5,1),(7,1),(23,1)],18,7⟩),
   (543344805,⟨[(3,2),(11,1),(17,1),(37,1)],87,10⟩),
   (811713939,⟨[(3,2),(7,1),(11,1),(19,1)],7,7⟩),
@@ -4035,18 +4035,18 @@ private def initialBucket54Batch0 : List (ℕ × SeedKernel.Row) := [
   (1617020567,⟨[(3,2),(7,1),(13,1),(23,1)],19,7⟩),
   (35175845803,⟨[(3,1),(5,1),(19,1),(31,1),(43,1)],88,10⟩)]
 
-private def initialBucket54Batch0_ok : PLift (initialBucket54Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket54Batch0_ok : PLift (zQ.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket54Batch1 : List (ℕ × SeedKernel.Row) := [
+private def zP : List (ℕ × SeedKernel.Row) := [
   (35188328599,⟨[(3,1),(11,1),(13,1),(17,1),(23,1)],23,7⟩)]
 
-private def initialBucket54Batch1_ok : PLift (initialBucket54Batch1.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket54Batch1_ok : PLift (zP.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket54 : List (ℕ × SeedKernel.Row) := initialBucket54Batch0 ++ initialBucket54Batch1
+private def initialBucket54 : List (ℕ × SeedKernel.Row) := zQ ++ zP
 
 private def initialBucket54_ok : PLift (initialBucket54.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket54, List.all_append, initialBucket54Batch0_ok.down, initialBucket54Batch1_ok.down]
 
-private def initialBucket55Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zO : List (ℕ × SeedKernel.Row) := [
   (543278743,⟨[(3,2),(7,1),(13,1),(23,1)],19,7⟩),
   (543281061,⟨[(3,2),(7,1),(31,1),(37,1)],87,11⟩),
   (811780247,⟨[(3,3),(11,1),(17,1),(23,1)],26,7⟩),
@@ -4056,23 +4056,23 @@ private def initialBucket55Batch0 : List (ℕ × SeedKernel.Row) := [
   (35175844767,⟨[(3,1),(5,1),(19,1),(23,1),(31,1)],68,10⟩),
   (35180006309,⟨[(3,1),(7,1),(17,1),(23,1),(37,1)],126,11⟩)]
 
-private def initialBucket55Batch0_ok : PLift (initialBucket55Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket55Batch0_ok : PLift (zO.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket55 : List (ℕ × SeedKernel.Row) := initialBucket55Batch0
+private def initialBucket55 : List (ℕ × SeedKernel.Row) := zO
 
 private def initialBucket55_ok : PLift (initialBucket55.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket55, initialBucket55Batch0_ok.down]
 
-private def initialBucket56Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zN : List (ℕ × SeedKernel.Row) := [
   (543245743,⟨[(3,2),(5,1),(11,1),(47,1)],23,8⟩),
   (1080150175,⟨[(3,2),(7,1),(17,1),(31,1)],24,9⟩)]
 
-private def initialBucket56Batch0_ok : PLift (initialBucket56Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket56Batch0_ok : PLift (zN.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket56 : List (ℕ × SeedKernel.Row) := initialBucket56Batch0
+private def initialBucket56 : List (ℕ × SeedKernel.Row) := zN
 
 private def initialBucket56_ok : PLift (initialBucket56.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket56, initialBucket56Batch0_ok.down]
 
-private def initialBucket57Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zM : List (ℕ × SeedKernel.Row) := [
   (543247269,⟨[(3,2),(5,1),(23,1),(37,1)],35,8⟩),
   (543278501,⟨[(3,2),(7,1),(11,1),(37,1)],27,8⟩),
   (543377565,⟨[(3,2),(13,1),(17,1),(29,1)],76,10⟩),
@@ -4080,13 +4080,13 @@ private def initialBucket57Batch0 : List (ℕ × SeedKernel.Row) := [
   (1348650643,⟨[(3,3),(11,1),(13,1),(19,1)],19,7⟩),
   (35180105375,⟨[(3,1),(7,1),(23,1),(29,1),(31,1)],67,9⟩)]
 
-private def initialBucket57Batch0_ok : PLift (initialBucket57Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket57Batch0_ok : PLift (zM.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket57 : List (ℕ × SeedKernel.Row) := initialBucket57Batch0
+private def initialBucket57 : List (ℕ × SeedKernel.Row) := zM
 
 private def initialBucket57_ok : PLift (initialBucket57.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket57, initialBucket57Batch0_ok.down]
 
-private def initialBucket58Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zL : List (ℕ × SeedKernel.Row) := [
   (543245989,⟨[(3,2),(5,1),(13,1),(37,1)],36,8⟩),
   (543345053,⟨[(3,2),(11,1),(19,1),(29,1)],36,8⟩),
   (811713943,⟨[(3,2),(7,1),(11,1),(23,1)],7,7⟩),
@@ -4096,13 +4096,13 @@ private def initialBucket58Batch0 : List (ℕ × SeedKernel.Row) := [
   (35179908773,⟨[(3,1),(7,1),(11,1),(29,1),(37,1)],47,9⟩),
   (35180039069,⟨[(3,1),(7,1),(19,1),(23,1),(29,1)],39,8⟩)]
 
-private def initialBucket58Batch0_ok : PLift (initialBucket58Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket58Batch0_ok : PLift (zL.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket58 : List (ℕ × SeedKernel.Row) := initialBucket58Batch0
+private def initialBucket58 : List (ℕ × SeedKernel.Row) := zL
 
 private def initialBucket58_ok : PLift (initialBucket58.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket58, initialBucket58Batch0_ok.down]
 
-private def initialBucket59Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zK : List (ℕ × SeedKernel.Row) := [
   (543281065,⟨[(3,2),(7,1),(31,1),(41,1)],100,11⟩),
   (543346335,⟨[(3,2),(11,1),(29,1),(31,1)],209,12⟩),
   (543377567,⟨[(3,2),(13,1),(17,1),(31,1)],90,10⟩),
@@ -4112,13 +4112,13 @@ private def initialBucket59Batch0 : List (ℕ × SeedKernel.Row) := [
   (1348585619,⟨[(3,2),(7,1),(17,1),(19,1)],16,8⟩),
   (35180006313,⟨[(3,1),(7,1),(17,1),(23,1),(41,1)],177,13⟩)]
 
-private def initialBucket59Batch0_ok : PLift (initialBucket59Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket59Batch0_ok : PLift (zK.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket59 : List (ℕ × SeedKernel.Row) := initialBucket59Batch0
+private def initialBucket59 : List (ℕ × SeedKernel.Row) := zK
 
 private def initialBucket59_ok : PLift (initialBucket59.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket59, initialBucket59Batch0_ok.down]
 
-private def initialBucket60Batch0 : List (ℕ × SeedKernel.Row) := [
+private def zJ : List (ℕ × SeedKernel.Row) := [
   (274809757,⟨[(3,1),(5,1),(7,1),(29,1)],18,9⟩),
   (543280029,⟨[(3,2),(7,1),(23,1),(29,1)],19,9⟩),
   (543345055,⟨[(3,2),(11,1),(19,1),(31,1)],83,10⟩),
@@ -4128,14 +4128,14 @@ private def initialBucket60Batch0 : List (ℕ × SeedKernel.Row) := [
   (35180039071,⟨[(3,1),(7,1),(19,1),(23,1),(31,1)],38,9⟩),
   (35188328605,⟨[(3,1),(11,1),(13,1),(17,1),(29,1)],39,8⟩)]
 
-private def initialBucket60Batch0_ok : PLift (initialBucket60Batch0.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
+private def initialBucket60Batch0_ok : PLift (zJ.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by decide +kernel
 
-private def initialBucket60 : List (ℕ × SeedKernel.Row) := initialBucket60Batch0
+private def initialBucket60 : List (ℕ × SeedKernel.Row) := zJ
 
 private def initialBucket60_ok : PLift (initialBucket60.all (fun row => SeedKernel.rowOK row.2) = true) := PLift.up <| by simp [initialBucket60, initialBucket60Batch0_ok.down]
 
 
-private def selectedInitialRows : ℕ → List (ℕ × SeedKernel.Row)
+private def qf : ℕ → List (ℕ × SeedKernel.Row)
   | 0 => initialBucket0
   | 1 => initialBucket1
   | 2 => initialBucket2
@@ -4200,8 +4200,8 @@ private def selectedInitialRows : ℕ → List (ℕ × SeedKernel.Row)
   | _ => []
 
 private lemma selectedInitialRows_ok (i : ℕ) :
-    (selectedInitialRows i).all (fun row => SeedKernel.rowOK row.2) = true := by
-  unfold selectedInitialRows
+    (qf i).all (fun row => SeedKernel.rowOK row.2) = true := by
+  unfold qf
   split
   · exact initialBucket0_ok.down
   · exact initialBucket1_ok.down
@@ -4267,7 +4267,7 @@ private lemma selectedInitialRows_ok (i : ℕ) :
   · rfl
 
 
-private def selectedRepairRowsBatch0 : List RepairSeed := [
+private def qz : List RepairSeed := [
   ⟨[(3,1),(5,1),(11,1),(31,1),(53,1)],29,8⟩,
   ⟨[(3,1),(5,1),(11,1),(31,1),(59,1)],29,9⟩,
   ⟨[(3,1),(5,1),(11,1),(31,1),(61,1)],29,9⟩,
@@ -4277,9 +4277,9 @@ private def selectedRepairRowsBatch0 : List RepairSeed := [
   ⟨[(3,1),(5,1),(11,1),(41,1),(53,1)],44,9⟩,
   ⟨[(3,1),(5,1),(11,1),(41,1),(59,1)],44,8⟩]
 
-private lemma selectedRepairRowsBatch0_ok : selectedRepairRowsBatch0.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch0_ok : qz.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRowsBatch1 : List RepairSeed := [
+private def qy : List RepairSeed := [
   ⟨[(3,1),(5,1),(11,1),(43,1),(47,1)],41,8⟩,
   ⟨[(3,1),(5,1),(11,1),(43,1),(53,1)],41,8⟩,
   ⟨[(3,1),(5,1),(13,1),(19,1),(59,1)],70,9⟩,
@@ -4289,9 +4289,9 @@ private def selectedRepairRowsBatch1 : List RepairSeed := [
   ⟨[(3,1),(5,1),(13,1),(31,1),(37,1)],31,7⟩,
   ⟨[(3,1),(5,1),(13,1),(31,1),(37,2)],31,7⟩]
 
-private lemma selectedRepairRowsBatch1_ok : selectedRepairRowsBatch1.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch1_ok : qy.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRowsBatch2 : List RepairSeed := [
+private def qx : List RepairSeed := [
   ⟨[(3,1),(5,1),(13,1),(31,1),(41,1)],39,9⟩,
   ⟨[(3,1),(5,1),(13,1),(31,1),(43,1)],42,9⟩,
   ⟨[(3,1),(5,1),(13,1),(31,1),(47,1)],78,10⟩,
@@ -4301,9 +4301,9 @@ private def selectedRepairRowsBatch2 : List RepairSeed := [
   ⟨[(3,1),(7,1),(11,1),(23,1),(29,1)],83,10⟩,
   ⟨[(3,1),(7,1),(11,1),(23,1),(29,2)],83,10⟩]
 
-private lemma selectedRepairRowsBatch2_ok : selectedRepairRowsBatch2.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch2_ok : qx.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRowsBatch3 : List RepairSeed := [
+private def qw : List RepairSeed := [
   ⟨[(3,1),(7,1),(11,1),(23,1),(31,1)],21,7⟩,
   ⟨[(3,1),(7,1),(11,1),(23,1),(31,2)],21,7⟩,
   ⟨[(3,1),(7,1),(11,1),(23,1),(37,1)],87,11⟩,
@@ -4313,9 +4313,9 @@ private def selectedRepairRowsBatch3 : List RepairSeed := [
   ⟨[(3,1),(7,1),(11,1),(31,1),(37,2)],31,7⟩,
   ⟨[(3,1),(7,1),(13,1),(23,1),(29,1)],20,6⟩]
 
-private lemma selectedRepairRowsBatch3_ok : selectedRepairRowsBatch3.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch3_ok : qw.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRowsBatch4 : List RepairSeed := [
+private def qv : List RepairSeed := [
   ⟨[(3,1),(7,1),(13,1),(23,1),(29,2)],20,6⟩,
   ⟨[(3,1),(7,1),(13,1),(23,1),(31,1)],20,8⟩,
   ⟨[(3,1),(7,1),(13,1),(23,1),(31,2)],20,8⟩,
@@ -4325,31 +4325,31 @@ private def selectedRepairRowsBatch4 : List RepairSeed := [
   ⟨[(3,1),(7,1),(13,1),(29,1),(31,2)],28,7⟩,
   ⟨[(3,1),(7,1),(13,1),(29,1),(37,1)],28,8⟩]
 
-private lemma selectedRepairRowsBatch4_ok : selectedRepairRowsBatch4.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch4_ok : qv.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRowsBatch5 : List RepairSeed := [
+private def qu : List RepairSeed := [
   ⟨[(3,1),(7,1),(13,1),(29,1),(37,2)],28,8⟩]
 
-private lemma selectedRepairRowsBatch5_ok : selectedRepairRowsBatch5.all (RepairSeed.ok) = true := by decide +kernel
+private lemma selectedRepairRowsBatch5_ok : qu.all (RepairSeed.ok) = true := by decide +kernel
 
-private def selectedRepairRows : List RepairSeed := selectedRepairRowsBatch0 ++ selectedRepairRowsBatch1 ++ selectedRepairRowsBatch2 ++ selectedRepairRowsBatch3 ++ selectedRepairRowsBatch4 ++ selectedRepairRowsBatch5
+private def qi : List RepairSeed := qz ++ qy ++ qx ++ qw ++ qv ++ qu
 
-private def selectedRepairRows_ok : PLift (selectedRepairRows.all (RepairSeed.ok) = true) := PLift.up <| by simp [selectedRepairRows, List.all_append, selectedRepairRowsBatch0_ok, selectedRepairRowsBatch1_ok, selectedRepairRowsBatch2_ok, selectedRepairRowsBatch3_ok, selectedRepairRowsBatch4_ok, selectedRepairRowsBatch5_ok]
+private def selectedRepairRows_ok : PLift (qi.all (RepairSeed.ok) = true) := PLift.up <| by simp [qi, List.all_append, selectedRepairRowsBatch0_ok, selectedRepairRowsBatch1_ok, selectedRepairRowsBatch2_ok, selectedRepairRowsBatch3_ok, selectedRepairRowsBatch4_ok, selectedRepairRowsBatch5_ok]
 
 
-private def selectedInitialKey (fs : List (ℕ × ℕ)) : ℕ :=
+private def qj (fs : List (ℕ × ℕ)) : ℕ :=
   (fs.map Prod.fst).foldl (fun k p => 128*k+p) (fs.headD (0,0)).2
 
 def initialSeed? (fs : List (ℕ × ℕ)) : Option ℕ :=
-  ((selectedInitialRows (selectedInitialKey fs % 61)).find?
-    (fun row => row.1 == selectedInitialKey fs)).bind
+  ((qf (qj fs % 61)).find?
+    (fun row => row.1 == qj fs)).bind
     (fun row => SeedKernel.applyRow? row.2 fs)
 
-lemma initialSeed?_sound : SeedLookupSound initialSeed? := by
+lemma initialSeed?_sound : qQ initialSeed? := by
   intro fs L h
   unfold initialSeed? at h
-  cases found : (selectedInitialRows (selectedInitialKey fs % 61)).find?
-      (fun row => row.1 == selectedInitialKey fs) with
+  cases found : (qf (qj fs % 61)).find?
+      (fun row => row.1 == qj fs) with
   | none => simp [found] at h
   | some row =>
     have mem := List.mem_of_find?_eq_some found
@@ -4357,12 +4357,12 @@ lemma initialSeed?_sound : SeedLookupSound initialSeed? := by
     exact SeedKernel.applyRow_sound ok (by simpa [found] using h)
 
 def lookupRepair (fs : List (ℕ × ℕ)) : Option ℕ :=
-  (selectedRepairRows.find? (fun c => c.factors == fs)).map RepairSeed.lower
+  (qi.find? (fun c => c.factors == fs)).map RepairSeed.lower
 
-lemma lookupRepair_sound : SeedLookupSound lookupRepair := by
+lemma lookupRepair_sound : qQ lookupRepair := by
   intro fs L h
   unfold lookupRepair at h
-  cases found : selectedRepairRows.find? (fun c => c.factors == fs) with
+  cases found : qi.find? (fun c => c.factors == fs) with
   | none => simp [found] at h
   | some row =>
     have mem := List.mem_of_find?_eq_some found
@@ -4408,7 +4408,7 @@ def lookupExtra (fs : List (ℕ × ℕ)) : Option ℕ :=
   (extraRepairSeeds.find? (fun c => c.factors == fs)).map RepairSeed.lower
 
 lemma lookupExtra_sound {fs : List (ℕ × ℕ)} {L : ℕ} (h : lookupExtra fs = some L) :
-    GrowCover (factValue fs) L := by
+    qS (qH fs) L := by
   unfold lookupExtra at h
   cases he : extraRepairSeeds.find? (fun c => c.factors == fs) with
   | none => simp [he] at h
@@ -4419,3696 +4419,3696 @@ lemma lookupExtra_sound {fs : List (ℕ × ℕ)} {L : ℕ} (h : lookupExtra fs =
     simp only [he, Option.map_some, Option.some.injEq] at h
     simpa only [hf, h] using c.sound (List.all_eq_true.mp extraRepairSeeds_ok.down c hm)
 
-def fallbackLookup (first second : SeedLookup) : SeedLookup := fun fs =>
+def zG (first second : qP) : qP := fun fs =>
   match first fs with
   | some n => some n
   | none => second fs
 
-lemma fallbackLookup_sound {first second : SeedLookup}
-    (hfirst : SeedLookupSound first) (hsecond : SeedLookupSound second) :
-    SeedLookupSound (fallbackLookup first second) := by
+lemma fallbackLookup_sound {first second : qP}
+    (hfirst : qQ first) (hsecond : qQ second) :
+    qQ (zG first second) := by
   intro fs L h
-  unfold fallbackLookup at h
+  unfold zG at h
   cases hf : first fs with
   | none => exact hsecond (by simpa [hf] using h)
   | some n => exact hfirst (by simpa [hf] using h)
 
-abbrev initialSeedExtra : SeedLookup := fallbackLookup initialSeed? lookupExtra
-abbrev repairExtra : SeedLookup := fallbackLookup lookupRepair lookupExtra
+abbrev initialSeedExtra : qP := zG initialSeed? lookupExtra
+abbrev repairExtra : qP := zG lookupRepair lookupExtra
 
-lemma initialSeedExtra_sound : SeedLookupSound initialSeedExtra :=
+lemma initialSeedExtra_sound : qQ initialSeedExtra :=
   fallbackLookup_sound (fun h => initialSeed?_sound h) (fun h => lookupExtra_sound h)
 
-lemma repairExtra_sound : SeedLookupSound repairExtra :=
+lemma repairExtra_sound : qQ repairExtra :=
   fallbackLookup_sound (fun h => lookupRepair_sound h) (fun h => lookupExtra_sound h)
 end OMA.WeirdThirteen
 
 namespace OMA.WeirdThirteen.KernelRootPrimitive
 open OMA.WeirdSeven OMA.WeirdSeven.H3
-private abbrev S : StopTest13 := fullParity13 prefixBits
-private abbrev A : SeedLookup := initialSeedExtra
-private abbrev R : SeedLookup := repairExtra
+private abbrev S : qR := fullParity13 prefixBits
+private abbrev A : qP := initialSeedExtra
+private abbrev R : qP := repairExtra
 private abbrev accepts := nodeTest13 S A R 1300
-private abbrev children (r : ℕ) (n : KernelNode13) := (childNodes13 A R 1300 r n).getD []
+private abbrev qG (r : ℕ) (n : KernelNode13) := (qq A R 1300 r n).getD []
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
 section
 
-private def n3 : KernelNode13 := ⟨[(3,1)],3,4,0,primeAtlas.drop 0⟩
-private abbrev c3 := children 10 n3
-private def n15 : KernelNode13 := ⟨[(3,1),(5,1)],15,24,0,primeAtlas.drop 1⟩
-private abbrev c15 := children 9 n15
-private def n105 : KernelNode13 := ⟨[(3,1),(5,1),(7,1)],105,192,0,primeAtlas.drop 2⟩
-private abbrev c105 := children 8 n105
-private def batch105_0 : PLift (childSlice13 (accepts 9) c105 0 12) := PLift.up <| by decide +kernel
-private def batch105_12 : PLift (childSlice13 (accepts 9) c105 12 12) := PLift.up <| by decide +kernel
-private def batch105_24 : PLift (childSlice13 (accepts 9) c105 24 3) := PLift.up <| by decide +kernel
+private def n3 : KernelNode13 := ⟨[(3,1)],3,4,0,qE.drop 0⟩
+private abbrev c3 := qG 10 n3
+private def n15 : KernelNode13 := ⟨[(3,1),(5,1)],15,24,0,qE.drop 1⟩
+private abbrev c15 := qG 9 n15
+private def n105 : KernelNode13 := ⟨[(3,1),(5,1),(7,1)],105,192,0,qE.drop 2⟩
+private abbrev c105 := qG 8 n105
+private def batch105_0 : PLift (qB (accepts 9) c105 0 12) := PLift.up <| by decide +kernel
+private def batch105_12 : PLift (qB (accepts 9) c105 12 12) := PLift.up <| by decide +kernel
+private def batch105_24 : PLift (qB (accepts 9) c105 24 3) := PLift.up <| by decide +kernel
 private def closed105 : PLift (accepts 10 n105 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch105_0.down
-  apply suffixOfSlice13 batch105_12.down
-  apply suffixOfSlice13 batch105_24.down
-  exact suffixEnd13 (i := 27) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch105_0.down
+  apply qA batch105_12.down
+  apply qA batch105_24.down
+  exact qD (i := 27) (by decide +kernel)
 
-private def n735 : KernelNode13 := ⟨[(3,1),(5,1),(7,2)],735,1368,0,primeAtlas.drop 2⟩
-private abbrev c735 := children 8 n735
-private def batch735_0 : PLift (childSlice13 (accepts 9) c735 0 12) := PLift.up <| by decide +kernel
-private def batch735_12 : PLift (childSlice13 (accepts 9) c735 12 2) := PLift.up <| by decide +kernel
+private def n735 : KernelNode13 := ⟨[(3,1),(5,1),(7,2)],735,1368,0,qE.drop 2⟩
+private abbrev c735 := qG 8 n735
+private def batch735_0 : PLift (qB (accepts 9) c735 0 12) := PLift.up <| by decide +kernel
+private def batch735_12 : PLift (qB (accepts 9) c735 12 2) := PLift.up <| by decide +kernel
 private def closed735 : PLift (accepts 10 n735 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch735_0.down
-  apply suffixOfSlice13 batch735_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch735_0.down
+  apply qA batch735_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n165 : KernelNode13 := ⟨[(3,1),(5,1),(11,1)],165,288,0,primeAtlas.drop 3⟩
-private abbrev c165 := children 8 n165
-private def batch165_0 : PLift (childSlice13 (accepts 9) c165 0 12) := PLift.up <| by decide +kernel
-private def batch165_12 : PLift (childSlice13 (accepts 9) c165 12 4) := PLift.up <| by decide +kernel
-private def batch165_16 : PLift (childSlice13 (accepts 9) c165 16 2) := PLift.up <| by decide +kernel
-private def batch165_18 : PLift (childSlice13 (accepts 9) c165 18 2) := PLift.up <| by decide +kernel
-private def batch165_20 : PLift (childSlice13 (accepts 9) c165 20 2) := PLift.up <| by decide +kernel
+private def n165 : KernelNode13 := ⟨[(3,1),(5,1),(11,1)],165,288,0,qE.drop 3⟩
+private abbrev c165 := qG 8 n165
+private def batch165_0 : PLift (qB (accepts 9) c165 0 12) := PLift.up <| by decide +kernel
+private def batch165_12 : PLift (qB (accepts 9) c165 12 4) := PLift.up <| by decide +kernel
+private def batch165_16 : PLift (qB (accepts 9) c165 16 2) := PLift.up <| by decide +kernel
+private def batch165_18 : PLift (qB (accepts 9) c165 18 2) := PLift.up <| by decide +kernel
+private def batch165_20 : PLift (qB (accepts 9) c165 20 2) := PLift.up <| by decide +kernel
 private def closed165 : PLift (accepts 10 n165 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch165_0.down
-  apply suffixOfSlice13 batch165_12.down
-  apply suffixOfSlice13 batch165_16.down
-  apply suffixOfSlice13 batch165_18.down
-  apply suffixOfSlice13 batch165_20.down
-  exact suffixEnd13 (i := 22) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch165_0.down
+  apply qA batch165_12.down
+  apply qA batch165_16.down
+  apply qA batch165_18.down
+  apply qA batch165_20.down
+  exact qD (i := 22) (by decide +kernel)
 
-private def n1815 : KernelNode13 := ⟨[(3,1),(5,1),(11,2)],1815,3192,0,primeAtlas.drop 3⟩
-private abbrev c1815 := children 8 n1815
-private def batch1815_0 : PLift (childSlice13 (accepts 9) c1815 0 12) := PLift.up <| by decide +kernel
-private def batch1815_12 : PLift (childSlice13 (accepts 9) c1815 12 2) := PLift.up <| by decide +kernel
+private def n1815 : KernelNode13 := ⟨[(3,1),(5,1),(11,2)],1815,3192,0,qE.drop 3⟩
+private abbrev c1815 := qG 8 n1815
+private def batch1815_0 : PLift (qB (accepts 9) c1815 0 12) := PLift.up <| by decide +kernel
+private def batch1815_12 : PLift (qB (accepts 9) c1815 12 2) := PLift.up <| by decide +kernel
 private def closed1815 : PLift (accepts 10 n1815 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1815_0.down
-  apply suffixOfSlice13 batch1815_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1815_0.down
+  apply qA batch1815_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n195 : KernelNode13 := ⟨[(3,1),(5,1),(13,1)],195,336,0,primeAtlas.drop 4⟩
-private abbrev c195 := children 8 n195
-private def n3705 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(19,1)],3705,6720,50,primeAtlas.drop 6⟩
-private abbrev c3705 := children 7 n3705
-private def batch3705_0 : PLift (childSlice13 (accepts 8) c3705 0 12) := PLift.up <| by decide +kernel
-private def batch3705_12 : PLift (childSlice13 (accepts 8) c3705 12 5) := PLift.up <| by decide +kernel
+private def n195 : KernelNode13 := ⟨[(3,1),(5,1),(13,1)],195,336,0,qE.drop 4⟩
+private abbrev c195 := qG 8 n195
+private def n3705 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(19,1)],3705,6720,50,qE.drop 6⟩
+private abbrev c3705 := qG 7 n3705
+private def batch3705_0 : PLift (qB (accepts 8) c3705 0 12) := PLift.up <| by decide +kernel
+private def batch3705_12 : PLift (qB (accepts 8) c3705 12 5) := PLift.up <| by decide +kernel
 private def closed3705 : PLift (accepts 9 n3705 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch3705_0.down
-  apply suffixOfSlice13 batch3705_12.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch3705_0.down
+  apply qA batch3705_12.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n4485 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(23,1)],4485,8064,65,primeAtlas.drop 7⟩
-private abbrev c4485 := children 7 n4485
-private def batch4485_0 : PLift (childSlice13 (accepts 8) c4485 0 7) := PLift.up <| by decide +kernel
-private def batch4485_7 : PLift (childSlice13 (accepts 8) c4485 7 1) := PLift.up <| by decide +kernel
-private def batch4485_8 : PLift (childSlice13 (accepts 8) c4485 8 1) := PLift.up <| by decide +kernel
-private def batch4485_9 : PLift (childSlice13 (accepts 8) c4485 9 1) := PLift.up <| by decide +kernel
-private def batch4485_10 : PLift (childSlice13 (accepts 8) c4485 10 1) := PLift.up <| by decide +kernel
-private def batch4485_11 : PLift (childSlice13 (accepts 8) c4485 11 2) := PLift.up <| by decide +kernel
+private def n4485 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(23,1)],4485,8064,65,qE.drop 7⟩
+private abbrev c4485 := qG 7 n4485
+private def batch4485_0 : PLift (qB (accepts 8) c4485 0 7) := PLift.up <| by decide +kernel
+private def batch4485_7 : PLift (qB (accepts 8) c4485 7 1) := PLift.up <| by decide +kernel
+private def batch4485_8 : PLift (qB (accepts 8) c4485 8 1) := PLift.up <| by decide +kernel
+private def batch4485_9 : PLift (qB (accepts 8) c4485 9 1) := PLift.up <| by decide +kernel
+private def batch4485_10 : PLift (qB (accepts 8) c4485 10 1) := PLift.up <| by decide +kernel
+private def batch4485_11 : PLift (qB (accepts 8) c4485 11 2) := PLift.up <| by decide +kernel
 private def closed4485 : PLift (accepts 9 n4485 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch4485_0.down
-  apply suffixOfSlice13 batch4485_7.down
-  apply suffixOfSlice13 batch4485_8.down
-  apply suffixOfSlice13 batch4485_9.down
-  apply suffixOfSlice13 batch4485_10.down
-  apply suffixOfSlice13 batch4485_11.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch4485_0.down
+  apply qA batch4485_7.down
+  apply qA batch4485_8.down
+  apply qA batch4485_9.down
+  apply qA batch4485_10.down
+  apply qA batch4485_11.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n6045 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1)],6045,10752,135,primeAtlas.drop 9⟩
-private abbrev c6045 := children 7 n6045
-private def n223665 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(37,1)],223665,408576,31,primeAtlas.drop 10⟩
-private abbrev c223665 := children 6 n223665
-private def n11854245 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(37,1),(53,1)],11854245,22063104,31,primeAtlas.drop 14⟩
-private abbrev c11854245 := children 5 n11854245
-private def batch11854245_0 : PLift (childSlice13 (accepts 6) c11854245 0 4) := PLift.up <| by decide +kernel
-private def batch11854245_4 : PLift (childSlice13 (accepts 6) c11854245 4 2) := PLift.up <| by decide +kernel
+private def n6045 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1)],6045,10752,135,qE.drop 9⟩
+private abbrev c6045 := qG 7 n6045
+private def n223665 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(37,1)],223665,408576,31,qE.drop 10⟩
+private abbrev c223665 := qG 6 n223665
+private def n11854245 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(37,1),(53,1)],11854245,22063104,31,qE.drop 14⟩
+private abbrev c11854245 := qG 5 n11854245
+private def batch11854245_0 : PLift (qB (accepts 6) c11854245 0 4) := PLift.up <| by decide +kernel
+private def batch11854245_4 : PLift (qB (accepts 6) c11854245 4 2) := PLift.up <| by decide +kernel
 private def closed11854245 : PLift (accepts 7 n11854245 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11854245_0.down
-  apply suffixOfSlice13 batch11854245_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11854245_0.down
+  apply qA batch11854245_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch223665_0 : PLift (childSlice13 (accepts 7) c223665 0 1) := PLift.up <| by decide +kernel
-private def batch223665_1 : PLift (childSlice13 (accepts 7) c223665 1 2) := PLift.up <| by decide +kernel
-private def batch223665_3 : PLift (childSlice13 (accepts 7) c223665 3 1) := PLift.up <| by decide +kernel
-private def batch223665_4 : PLift (childSlice13 (accepts 7) c223665 4 1) := PLift.up <| sliceOne13 (x := n11854245) (by decide +kernel) closed11854245.down
-private def batch223665_5 : PLift (childSlice13 (accepts 7) c223665 5 1) := PLift.up <| by decide +kernel
-private def batch223665_6 : PLift (childSlice13 (accepts 7) c223665 6 3) := PLift.up <| by decide +kernel
+private def batch223665_0 : PLift (qB (accepts 7) c223665 0 1) := PLift.up <| by decide +kernel
+private def batch223665_1 : PLift (qB (accepts 7) c223665 1 2) := PLift.up <| by decide +kernel
+private def batch223665_3 : PLift (qB (accepts 7) c223665 3 1) := PLift.up <| by decide +kernel
+private def batch223665_4 : PLift (qB (accepts 7) c223665 4 1) := PLift.up <| qF (x := n11854245) (by decide +kernel) closed11854245.down
+private def batch223665_5 : PLift (qB (accepts 7) c223665 5 1) := PLift.up <| by decide +kernel
+private def batch223665_6 : PLift (qB (accepts 7) c223665 6 3) := PLift.up <| by decide +kernel
 private def closed223665 : PLift (accepts 8 n223665 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch223665_0.down
-  apply suffixOfSlice13 batch223665_1.down
-  apply suffixOfSlice13 batch223665_3.down
-  apply suffixOfSlice13 batch223665_4.down
-  apply suffixOfSlice13 batch223665_5.down
-  apply suffixOfSlice13 batch223665_6.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch223665_0.down
+  apply qA batch223665_1.down
+  apply qA batch223665_3.down
+  apply qA batch223665_4.down
+  apply qA batch223665_5.down
+  apply qA batch223665_6.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n247845 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1)],247845,451584,39,primeAtlas.drop 11⟩
-private abbrev c247845 := children 6 n247845
-private def n11648715 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1),(47,1)],11648715,21676032,39,primeAtlas.drop 13⟩
-private abbrev c11648715 := children 5 n11648715
-private def batch11648715_0 : PLift (childSlice13 (accepts 6) c11648715 0 4) := PLift.up <| by decide +kernel
-private def batch11648715_4 : PLift (childSlice13 (accepts 6) c11648715 4 3) := PLift.up <| by decide +kernel
+private def n247845 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1)],247845,451584,39,qE.drop 11⟩
+private abbrev c247845 := qG 6 n247845
+private def n11648715 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1),(47,1)],11648715,21676032,39,qE.drop 13⟩
+private abbrev c11648715 := qG 5 n11648715
+private def batch11648715_0 : PLift (qB (accepts 6) c11648715 0 4) := PLift.up <| by decide +kernel
+private def batch11648715_4 : PLift (qB (accepts 6) c11648715 4 3) := PLift.up <| by decide +kernel
 private def closed11648715 : PLift (accepts 7 n11648715 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11648715_0.down
-  apply suffixOfSlice13 batch11648715_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11648715_0.down
+  apply qA batch11648715_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n13135785 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1),(53,1)],13135785,24385536,39,primeAtlas.drop 14⟩
-private abbrev c13135785 := children 5 n13135785
-private def batch13135785_0 : PLift (childSlice13 (accepts 6) c13135785 0 2) := PLift.up <| by decide +kernel
-private def batch13135785_2 : PLift (childSlice13 (accepts 6) c13135785 2 4) := PLift.up <| by decide +kernel
+private def n13135785 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(41,1),(53,1)],13135785,24385536,39,qE.drop 14⟩
+private abbrev c13135785 := qG 5 n13135785
+private def batch13135785_0 : PLift (qB (accepts 6) c13135785 0 2) := PLift.up <| by decide +kernel
+private def batch13135785_2 : PLift (qB (accepts 6) c13135785 2 4) := PLift.up <| by decide +kernel
 private def closed13135785 : PLift (accepts 7 n13135785 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch13135785_0.down
-  apply suffixOfSlice13 batch13135785_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch13135785_0.down
+  apply qA batch13135785_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch247845_0 : PLift (childSlice13 (accepts 7) c247845 0 1) := PLift.up <| by decide +kernel
-private def batch247845_1 : PLift (childSlice13 (accepts 7) c247845 1 1) := PLift.up <| sliceOne13 (x := n11648715) (by decide +kernel) closed11648715.down
-private def batch247845_2 : PLift (childSlice13 (accepts 7) c247845 2 1) := PLift.up <| sliceOne13 (x := n13135785) (by decide +kernel) closed13135785.down
-private def batch247845_3 : PLift (childSlice13 (accepts 7) c247845 3 1) := PLift.up <| by decide +kernel
-private def batch247845_4 : PLift (childSlice13 (accepts 7) c247845 4 3) := PLift.up <| by decide +kernel
+private def batch247845_0 : PLift (qB (accepts 7) c247845 0 1) := PLift.up <| by decide +kernel
+private def batch247845_1 : PLift (qB (accepts 7) c247845 1 1) := PLift.up <| qF (x := n11648715) (by decide +kernel) closed11648715.down
+private def batch247845_2 : PLift (qB (accepts 7) c247845 2 1) := PLift.up <| qF (x := n13135785) (by decide +kernel) closed13135785.down
+private def batch247845_3 : PLift (qB (accepts 7) c247845 3 1) := PLift.up <| by decide +kernel
+private def batch247845_4 : PLift (qB (accepts 7) c247845 4 3) := PLift.up <| by decide +kernel
 private def closed247845 : PLift (accepts 8 n247845 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch247845_0.down
-  apply suffixOfSlice13 batch247845_1.down
-  apply suffixOfSlice13 batch247845_2.down
-  apply suffixOfSlice13 batch247845_3.down
-  apply suffixOfSlice13 batch247845_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch247845_0.down
+  apply qA batch247845_1.down
+  apply qA batch247845_2.down
+  apply qA batch247845_3.down
+  apply qA batch247845_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n259935 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1)],259935,473088,42,primeAtlas.drop 12⟩
-private abbrev c259935 := children 6 n259935
-private def n12216945 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1),(47,1)],12216945,22708224,42,primeAtlas.drop 13⟩
-private abbrev c12216945 := children 5 n12216945
-private def batch12216945_0 : PLift (childSlice13 (accepts 6) c12216945 0 3) := PLift.up <| by decide +kernel
-private def batch12216945_3 : PLift (childSlice13 (accepts 6) c12216945 3 4) := PLift.up <| by decide +kernel
+private def n259935 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1)],259935,473088,42,qE.drop 12⟩
+private abbrev c259935 := qG 6 n259935
+private def n12216945 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1),(47,1)],12216945,22708224,42,qE.drop 13⟩
+private abbrev c12216945 := qG 5 n12216945
+private def batch12216945_0 : PLift (qB (accepts 6) c12216945 0 3) := PLift.up <| by decide +kernel
+private def batch12216945_3 : PLift (qB (accepts 6) c12216945 3 4) := PLift.up <| by decide +kernel
 private def closed12216945 : PLift (accepts 7 n12216945 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12216945_0.down
-  apply suffixOfSlice13 batch12216945_3.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12216945_0.down
+  apply qA batch12216945_3.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n13776555 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1),(53,1)],13776555,25546752,42,primeAtlas.drop 14⟩
-private abbrev c13776555 := children 5 n13776555
-private def batch13776555_0 : PLift (childSlice13 (accepts 6) c13776555 0 2) := PLift.up <| by decide +kernel
-private def batch13776555_2 : PLift (childSlice13 (accepts 6) c13776555 2 3) := PLift.up <| by decide +kernel
-private def batch13776555_5 : PLift (childSlice13 (accepts 6) c13776555 5 1) := PLift.up <| by decide +kernel
+private def n13776555 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(43,1),(53,1)],13776555,25546752,42,qE.drop 14⟩
+private abbrev c13776555 := qG 5 n13776555
+private def batch13776555_0 : PLift (qB (accepts 6) c13776555 0 2) := PLift.up <| by decide +kernel
+private def batch13776555_2 : PLift (qB (accepts 6) c13776555 2 3) := PLift.up <| by decide +kernel
+private def batch13776555_5 : PLift (qB (accepts 6) c13776555 5 1) := PLift.up <| by decide +kernel
 private def closed13776555 : PLift (accepts 7 n13776555 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch13776555_0.down
-  apply suffixOfSlice13 batch13776555_2.down
-  apply suffixOfSlice13 batch13776555_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch13776555_0.down
+  apply qA batch13776555_2.down
+  apply qA batch13776555_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch259935_0 : PLift (childSlice13 (accepts 7) c259935 0 1) := PLift.up <| sliceOne13 (x := n12216945) (by decide +kernel) closed12216945.down
-private def batch259935_1 : PLift (childSlice13 (accepts 7) c259935 1 1) := PLift.up <| sliceOne13 (x := n13776555) (by decide +kernel) closed13776555.down
-private def batch259935_2 : PLift (childSlice13 (accepts 7) c259935 2 1) := PLift.up <| by decide +kernel
-private def batch259935_3 : PLift (childSlice13 (accepts 7) c259935 3 2) := PLift.up <| by decide +kernel
+private def batch259935_0 : PLift (qB (accepts 7) c259935 0 1) := PLift.up <| qF (x := n12216945) (by decide +kernel) closed12216945.down
+private def batch259935_1 : PLift (qB (accepts 7) c259935 1 1) := PLift.up <| qF (x := n13776555) (by decide +kernel) closed13776555.down
+private def batch259935_2 : PLift (qB (accepts 7) c259935 2 1) := PLift.up <| by decide +kernel
+private def batch259935_3 : PLift (qB (accepts 7) c259935 3 2) := PLift.up <| by decide +kernel
 private def closed259935 : PLift (accepts 8 n259935 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch259935_0.down
-  apply suffixOfSlice13 batch259935_1.down
-  apply suffixOfSlice13 batch259935_2.down
-  apply suffixOfSlice13 batch259935_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch259935_0.down
+  apply qA batch259935_1.down
+  apply qA batch259935_2.down
+  apply qA batch259935_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n284115 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(47,1)],284115,516096,78,primeAtlas.drop 13⟩
-private abbrev c284115 := children 6 n284115
-private def n15058095 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(47,1),(53,1)],15058095,27869184,78,primeAtlas.drop 14⟩
-private abbrev c15058095 := children 5 n15058095
-private def batch15058095_0 : PLift (childSlice13 (accepts 6) c15058095 0 2) := PLift.up <| by decide +kernel
-private def batch15058095_2 : PLift (childSlice13 (accepts 6) c15058095 2 3) := PLift.up <| by decide +kernel
+private def n284115 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(47,1)],284115,516096,78,qE.drop 13⟩
+private abbrev c284115 := qG 6 n284115
+private def n15058095 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(31,1),(47,1),(53,1)],15058095,27869184,78,qE.drop 14⟩
+private abbrev c15058095 := qG 5 n15058095
+private def batch15058095_0 : PLift (qB (accepts 6) c15058095 0 2) := PLift.up <| by decide +kernel
+private def batch15058095_2 : PLift (qB (accepts 6) c15058095 2 3) := PLift.up <| by decide +kernel
 private def closed15058095 : PLift (accepts 7 n15058095 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch15058095_0.down
-  apply suffixOfSlice13 batch15058095_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch15058095_0.down
+  apply qA batch15058095_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch284115_0 : PLift (childSlice13 (accepts 7) c284115 0 1) := PLift.up <| sliceOne13 (x := n15058095) (by decide +kernel) closed15058095.down
-private def batch284115_1 : PLift (childSlice13 (accepts 7) c284115 1 2) := PLift.up <| by decide +kernel
-private def batch284115_3 : PLift (childSlice13 (accepts 7) c284115 3 1) := PLift.up <| by decide +kernel
+private def batch284115_0 : PLift (qB (accepts 7) c284115 0 1) := PLift.up <| qF (x := n15058095) (by decide +kernel) closed15058095.down
+private def batch284115_1 : PLift (qB (accepts 7) c284115 1 2) := PLift.up <| by decide +kernel
+private def batch284115_3 : PLift (qB (accepts 7) c284115 3 1) := PLift.up <| by decide +kernel
 private def closed284115 : PLift (accepts 8 n284115 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch284115_0.down
-  apply suffixOfSlice13 batch284115_1.down
-  apply suffixOfSlice13 batch284115_3.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch284115_0.down
+  apply qA batch284115_1.down
+  apply qA batch284115_3.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch6045_0 : PLift (childSlice13 (accepts 8) c6045 0 1) := PLift.up <| sliceOne13 (x := n223665) (by decide +kernel) closed223665.down
-private def batch6045_1 : PLift (childSlice13 (accepts 8) c6045 1 1) := PLift.up <| by decide +kernel
-private def batch6045_2 : PLift (childSlice13 (accepts 8) c6045 2 1) := PLift.up <| sliceOne13 (x := n247845) (by decide +kernel) closed247845.down
-private def batch6045_3 : PLift (childSlice13 (accepts 8) c6045 3 1) := PLift.up <| sliceOne13 (x := n259935) (by decide +kernel) closed259935.down
-private def batch6045_4 : PLift (childSlice13 (accepts 8) c6045 4 1) := PLift.up <| sliceOne13 (x := n284115) (by decide +kernel) closed284115.down
-private def batch6045_5 : PLift (childSlice13 (accepts 8) c6045 5 1) := PLift.up <| by decide +kernel
-private def batch6045_6 : PLift (childSlice13 (accepts 8) c6045 6 1) := PLift.up <| by decide +kernel
+private def batch6045_0 : PLift (qB (accepts 8) c6045 0 1) := PLift.up <| qF (x := n223665) (by decide +kernel) closed223665.down
+private def batch6045_1 : PLift (qB (accepts 8) c6045 1 1) := PLift.up <| by decide +kernel
+private def batch6045_2 : PLift (qB (accepts 8) c6045 2 1) := PLift.up <| qF (x := n247845) (by decide +kernel) closed247845.down
+private def batch6045_3 : PLift (qB (accepts 8) c6045 3 1) := PLift.up <| qF (x := n259935) (by decide +kernel) closed259935.down
+private def batch6045_4 : PLift (qB (accepts 8) c6045 4 1) := PLift.up <| qF (x := n284115) (by decide +kernel) closed284115.down
+private def batch6045_5 : PLift (qB (accepts 8) c6045 5 1) := PLift.up <| by decide +kernel
+private def batch6045_6 : PLift (qB (accepts 8) c6045 6 1) := PLift.up <| by decide +kernel
 private def closed6045 : PLift (accepts 9 n6045 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch6045_0.down
-  apply suffixOfSlice13 batch6045_1.down
-  apply suffixOfSlice13 batch6045_2.down
-  apply suffixOfSlice13 batch6045_3.down
-  apply suffixOfSlice13 batch6045_4.down
-  apply suffixOfSlice13 batch6045_5.down
-  apply suffixOfSlice13 batch6045_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch6045_0.down
+  apply qA batch6045_1.down
+  apply qA batch6045_2.down
+  apply qA batch6045_3.down
+  apply qA batch6045_4.down
+  apply qA batch6045_5.down
+  apply qA batch6045_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n7215 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1)],7215,12768,65,primeAtlas.drop 10⟩
-private abbrev c7215 := children 7 n7215
-private def n295815 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1)],295815,536256,65,primeAtlas.drop 11⟩
-private abbrev c295815 := children 6 n295815
-private def n12720045 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(43,1)],12720045,23595264,65,primeAtlas.drop 12⟩
-private abbrev c12720045 := children 5 n12720045
-private def batch12720045_0 : PLift (childSlice13 (accepts 6) c12720045 0 2) := PLift.up <| by decide +kernel
-private def batch12720045_2 : PLift (childSlice13 (accepts 6) c12720045 2 1) := PLift.up <| by decide +kernel
-private def batch12720045_3 : PLift (childSlice13 (accepts 6) c12720045 3 2) := PLift.up <| by decide +kernel
-private def batch12720045_5 : PLift (childSlice13 (accepts 6) c12720045 5 3) := PLift.up <| by decide +kernel
+private def n7215 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1)],7215,12768,65,qE.drop 10⟩
+private abbrev c7215 := qG 7 n7215
+private def n295815 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1)],295815,536256,65,qE.drop 11⟩
+private abbrev c295815 := qG 6 n295815
+private def n12720045 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(43,1)],12720045,23595264,65,qE.drop 12⟩
+private abbrev c12720045 := qG 5 n12720045
+private def batch12720045_0 : PLift (qB (accepts 6) c12720045 0 2) := PLift.up <| by decide +kernel
+private def batch12720045_2 : PLift (qB (accepts 6) c12720045 2 1) := PLift.up <| by decide +kernel
+private def batch12720045_3 : PLift (qB (accepts 6) c12720045 3 2) := PLift.up <| by decide +kernel
+private def batch12720045_5 : PLift (qB (accepts 6) c12720045 5 3) := PLift.up <| by decide +kernel
 private def closed12720045 : PLift (accepts 7 n12720045 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12720045_0.down
-  apply suffixOfSlice13 batch12720045_2.down
-  apply suffixOfSlice13 batch12720045_3.down
-  apply suffixOfSlice13 batch12720045_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12720045_0.down
+  apply qA batch12720045_2.down
+  apply qA batch12720045_3.down
+  apply qA batch12720045_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n13903305 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(47,1)],13903305,25740288,65,primeAtlas.drop 13⟩
-private abbrev c13903305 := children 5 n13903305
-private def batch13903305_0 : PLift (childSlice13 (accepts 6) c13903305 0 1) := PLift.up <| by decide +kernel
-private def batch13903305_1 : PLift (childSlice13 (accepts 6) c13903305 1 1) := PLift.up <| by decide +kernel
-private def batch13903305_2 : PLift (childSlice13 (accepts 6) c13903305 2 2) := PLift.up <| by decide +kernel
-private def batch13903305_4 : PLift (childSlice13 (accepts 6) c13903305 4 2) := PLift.up <| by decide +kernel
+private def n13903305 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(47,1)],13903305,25740288,65,qE.drop 13⟩
+private abbrev c13903305 := qG 5 n13903305
+private def batch13903305_0 : PLift (qB (accepts 6) c13903305 0 1) := PLift.up <| by decide +kernel
+private def batch13903305_1 : PLift (qB (accepts 6) c13903305 1 1) := PLift.up <| by decide +kernel
+private def batch13903305_2 : PLift (qB (accepts 6) c13903305 2 2) := PLift.up <| by decide +kernel
+private def batch13903305_4 : PLift (qB (accepts 6) c13903305 4 2) := PLift.up <| by decide +kernel
 private def closed13903305 : PLift (accepts 7 n13903305 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch13903305_0.down
-  apply suffixOfSlice13 batch13903305_1.down
-  apply suffixOfSlice13 batch13903305_2.down
-  apply suffixOfSlice13 batch13903305_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch13903305_0.down
+  apply qA batch13903305_1.down
+  apply qA batch13903305_2.down
+  apply qA batch13903305_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n15678195 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(53,1)],15678195,28957824,65,primeAtlas.drop 14⟩
-private abbrev c15678195 := children 5 n15678195
-private def batch15678195_0 : PLift (childSlice13 (accepts 6) c15678195 0 2) := PLift.up <| by decide +kernel
-private def batch15678195_2 : PLift (childSlice13 (accepts 6) c15678195 2 3) := PLift.up <| by decide +kernel
+private def n15678195 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(41,1),(53,1)],15678195,28957824,65,qE.drop 14⟩
+private abbrev c15678195 := qG 5 n15678195
+private def batch15678195_0 : PLift (qB (accepts 6) c15678195 0 2) := PLift.up <| by decide +kernel
+private def batch15678195_2 : PLift (qB (accepts 6) c15678195 2 3) := PLift.up <| by decide +kernel
 private def closed15678195 : PLift (accepts 7 n15678195 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch15678195_0.down
-  apply suffixOfSlice13 batch15678195_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch15678195_0.down
+  apply qA batch15678195_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch295815_0 : PLift (childSlice13 (accepts 7) c295815 0 1) := PLift.up <| sliceOne13 (x := n12720045) (by decide +kernel) closed12720045.down
-private def batch295815_1 : PLift (childSlice13 (accepts 7) c295815 1 1) := PLift.up <| sliceOne13 (x := n13903305) (by decide +kernel) closed13903305.down
-private def batch295815_2 : PLift (childSlice13 (accepts 7) c295815 2 1) := PLift.up <| sliceOne13 (x := n15678195) (by decide +kernel) closed15678195.down
-private def batch295815_3 : PLift (childSlice13 (accepts 7) c295815 3 1) := PLift.up <| by decide +kernel
-private def batch295815_4 : PLift (childSlice13 (accepts 7) c295815 4 2) := PLift.up <| by decide +kernel
+private def batch295815_0 : PLift (qB (accepts 7) c295815 0 1) := PLift.up <| qF (x := n12720045) (by decide +kernel) closed12720045.down
+private def batch295815_1 : PLift (qB (accepts 7) c295815 1 1) := PLift.up <| qF (x := n13903305) (by decide +kernel) closed13903305.down
+private def batch295815_2 : PLift (qB (accepts 7) c295815 2 1) := PLift.up <| qF (x := n15678195) (by decide +kernel) closed15678195.down
+private def batch295815_3 : PLift (qB (accepts 7) c295815 3 1) := PLift.up <| by decide +kernel
+private def batch295815_4 : PLift (qB (accepts 7) c295815 4 2) := PLift.up <| by decide +kernel
 private def closed295815 : PLift (accepts 8 n295815 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch295815_0.down
-  apply suffixOfSlice13 batch295815_1.down
-  apply suffixOfSlice13 batch295815_2.down
-  apply suffixOfSlice13 batch295815_3.down
-  apply suffixOfSlice13 batch295815_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch295815_0.down
+  apply qA batch295815_1.down
+  apply qA batch295815_2.down
+  apply qA batch295815_3.down
+  apply qA batch295815_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n310245 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1)],310245,561792,65,primeAtlas.drop 12⟩
-private abbrev c310245 := children 6 n310245
-private def n14581515 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1),(47,1)],14581515,26966016,65,primeAtlas.drop 13⟩
-private abbrev c14581515 := children 5 n14581515
-private def batch14581515_0 : PLift (childSlice13 (accepts 6) c14581515 0 1) := PLift.up <| by decide +kernel
-private def batch14581515_1 : PLift (childSlice13 (accepts 6) c14581515 1 1) := PLift.up <| by decide +kernel
-private def batch14581515_2 : PLift (childSlice13 (accepts 6) c14581515 2 2) := PLift.up <| by decide +kernel
-private def batch14581515_4 : PLift (childSlice13 (accepts 6) c14581515 4 2) := PLift.up <| by decide +kernel
+private def n310245 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1)],310245,561792,65,qE.drop 12⟩
+private abbrev c310245 := qG 6 n310245
+private def n14581515 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1),(47,1)],14581515,26966016,65,qE.drop 13⟩
+private abbrev c14581515 := qG 5 n14581515
+private def batch14581515_0 : PLift (qB (accepts 6) c14581515 0 1) := PLift.up <| by decide +kernel
+private def batch14581515_1 : PLift (qB (accepts 6) c14581515 1 1) := PLift.up <| by decide +kernel
+private def batch14581515_2 : PLift (qB (accepts 6) c14581515 2 2) := PLift.up <| by decide +kernel
+private def batch14581515_4 : PLift (qB (accepts 6) c14581515 4 2) := PLift.up <| by decide +kernel
 private def closed14581515 : PLift (accepts 7 n14581515 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch14581515_0.down
-  apply suffixOfSlice13 batch14581515_1.down
-  apply suffixOfSlice13 batch14581515_2.down
-  apply suffixOfSlice13 batch14581515_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch14581515_0.down
+  apply qA batch14581515_1.down
+  apply qA batch14581515_2.down
+  apply qA batch14581515_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n16442985 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1),(53,1)],16442985,30336768,65,primeAtlas.drop 14⟩
-private abbrev c16442985 := children 5 n16442985
-private def batch16442985_0 : PLift (childSlice13 (accepts 6) c16442985 0 2) := PLift.up <| by decide +kernel
-private def batch16442985_2 : PLift (childSlice13 (accepts 6) c16442985 2 2) := PLift.up <| by decide +kernel
+private def n16442985 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(43,1),(53,1)],16442985,30336768,65,qE.drop 14⟩
+private abbrev c16442985 := qG 5 n16442985
+private def batch16442985_0 : PLift (qB (accepts 6) c16442985 0 2) := PLift.up <| by decide +kernel
+private def batch16442985_2 : PLift (qB (accepts 6) c16442985 2 2) := PLift.up <| by decide +kernel
 private def closed16442985 : PLift (accepts 7 n16442985 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch16442985_0.down
-  apply suffixOfSlice13 batch16442985_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch16442985_0.down
+  apply qA batch16442985_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch310245_0 : PLift (childSlice13 (accepts 7) c310245 0 1) := PLift.up <| sliceOne13 (x := n14581515) (by decide +kernel) closed14581515.down
-private def batch310245_1 : PLift (childSlice13 (accepts 7) c310245 1 1) := PLift.up <| sliceOne13 (x := n16442985) (by decide +kernel) closed16442985.down
-private def batch310245_2 : PLift (childSlice13 (accepts 7) c310245 2 1) := PLift.up <| by decide +kernel
-private def batch310245_3 : PLift (childSlice13 (accepts 7) c310245 3 2) := PLift.up <| by decide +kernel
+private def batch310245_0 : PLift (qB (accepts 7) c310245 0 1) := PLift.up <| qF (x := n14581515) (by decide +kernel) closed14581515.down
+private def batch310245_1 : PLift (qB (accepts 7) c310245 1 1) := PLift.up <| qF (x := n16442985) (by decide +kernel) closed16442985.down
+private def batch310245_2 : PLift (qB (accepts 7) c310245 2 1) := PLift.up <| by decide +kernel
+private def batch310245_3 : PLift (qB (accepts 7) c310245 3 2) := PLift.up <| by decide +kernel
 private def closed310245 : PLift (accepts 8 n310245 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch310245_0.down
-  apply suffixOfSlice13 batch310245_1.down
-  apply suffixOfSlice13 batch310245_2.down
-  apply suffixOfSlice13 batch310245_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch310245_0.down
+  apply qA batch310245_1.down
+  apply qA batch310245_2.down
+  apply qA batch310245_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n339105 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(47,1)],339105,612864,65,primeAtlas.drop 13⟩
-private abbrev c339105 := children 6 n339105
-private def batch339105_0 : PLift (childSlice13 (accepts 7) c339105 0 1) := PLift.up <| by decide +kernel
-private def batch339105_1 : PLift (childSlice13 (accepts 7) c339105 1 2) := PLift.up <| by decide +kernel
+private def n339105 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(37,1),(47,1)],339105,612864,65,qE.drop 13⟩
+private abbrev c339105 := qG 6 n339105
+private def batch339105_0 : PLift (qB (accepts 7) c339105 0 1) := PLift.up <| by decide +kernel
+private def batch339105_1 : PLift (qB (accepts 7) c339105 1 2) := PLift.up <| by decide +kernel
 private def closed339105 : PLift (accepts 8 n339105 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch339105_0.down
-  apply suffixOfSlice13 batch339105_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch339105_0.down
+  apply qA batch339105_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch7215_0 : PLift (childSlice13 (accepts 8) c7215 0 1) := PLift.up <| sliceOne13 (x := n295815) (by decide +kernel) closed295815.down
-private def batch7215_1 : PLift (childSlice13 (accepts 8) c7215 1 1) := PLift.up <| sliceOne13 (x := n310245) (by decide +kernel) closed310245.down
-private def batch7215_2 : PLift (childSlice13 (accepts 8) c7215 2 1) := PLift.up <| sliceOne13 (x := n339105) (by decide +kernel) closed339105.down
-private def batch7215_3 : PLift (childSlice13 (accepts 8) c7215 3 1) := PLift.up <| by decide +kernel
-private def batch7215_4 : PLift (childSlice13 (accepts 8) c7215 4 1) := PLift.up <| by decide +kernel
+private def batch7215_0 : PLift (qB (accepts 8) c7215 0 1) := PLift.up <| qF (x := n295815) (by decide +kernel) closed295815.down
+private def batch7215_1 : PLift (qB (accepts 8) c7215 1 1) := PLift.up <| qF (x := n310245) (by decide +kernel) closed310245.down
+private def batch7215_2 : PLift (qB (accepts 8) c7215 2 1) := PLift.up <| qF (x := n339105) (by decide +kernel) closed339105.down
+private def batch7215_3 : PLift (qB (accepts 8) c7215 3 1) := PLift.up <| by decide +kernel
+private def batch7215_4 : PLift (qB (accepts 8) c7215 4 1) := PLift.up <| by decide +kernel
 private def closed7215 : PLift (accepts 9 n7215 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch7215_0.down
-  apply suffixOfSlice13 batch7215_1.down
-  apply suffixOfSlice13 batch7215_2.down
-  apply suffixOfSlice13 batch7215_3.down
-  apply suffixOfSlice13 batch7215_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch7215_0.down
+  apply qA batch7215_1.down
+  apply qA batch7215_2.down
+  apply qA batch7215_3.down
+  apply qA batch7215_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n7995 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1)],7995,14112,93,primeAtlas.drop 11⟩
-private abbrev c7995 := children 7 n7995
-private def n343785 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1),(43,1)],343785,620928,93,primeAtlas.drop 12⟩
-private abbrev c343785 := children 6 n343785
-private def n16157895 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1),(43,1),(47,1)],16157895,29804544,93,primeAtlas.drop 13⟩
-private abbrev c16157895 := children 5 n16157895
-private def batch16157895_0 : PLift (childSlice13 (accepts 6) c16157895 0 1) := PLift.up <| by decide +kernel
-private def batch16157895_1 : PLift (childSlice13 (accepts 6) c16157895 1 2) := PLift.up <| by decide +kernel
-private def batch16157895_3 : PLift (childSlice13 (accepts 6) c16157895 3 2) := PLift.up <| by decide +kernel
+private def n7995 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1)],7995,14112,93,qE.drop 11⟩
+private abbrev c7995 := qG 7 n7995
+private def n343785 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1),(43,1)],343785,620928,93,qE.drop 12⟩
+private abbrev c343785 := qG 6 n343785
+private def n16157895 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(41,1),(43,1),(47,1)],16157895,29804544,93,qE.drop 13⟩
+private abbrev c16157895 := qG 5 n16157895
+private def batch16157895_0 : PLift (qB (accepts 6) c16157895 0 1) := PLift.up <| by decide +kernel
+private def batch16157895_1 : PLift (qB (accepts 6) c16157895 1 2) := PLift.up <| by decide +kernel
+private def batch16157895_3 : PLift (qB (accepts 6) c16157895 3 2) := PLift.up <| by decide +kernel
 private def closed16157895 : PLift (accepts 7 n16157895 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch16157895_0.down
-  apply suffixOfSlice13 batch16157895_1.down
-  apply suffixOfSlice13 batch16157895_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch16157895_0.down
+  apply qA batch16157895_1.down
+  apply qA batch16157895_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch343785_0 : PLift (childSlice13 (accepts 7) c343785 0 1) := PLift.up <| sliceOne13 (x := n16157895) (by decide +kernel) closed16157895.down
-private def batch343785_1 : PLift (childSlice13 (accepts 7) c343785 1 1) := PLift.up <| by decide +kernel
-private def batch343785_2 : PLift (childSlice13 (accepts 7) c343785 2 2) := PLift.up <| by decide +kernel
+private def batch343785_0 : PLift (qB (accepts 7) c343785 0 1) := PLift.up <| qF (x := n16157895) (by decide +kernel) closed16157895.down
+private def batch343785_1 : PLift (qB (accepts 7) c343785 1 1) := PLift.up <| by decide +kernel
+private def batch343785_2 : PLift (qB (accepts 7) c343785 2 2) := PLift.up <| by decide +kernel
 private def closed343785 : PLift (accepts 8 n343785 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch343785_0.down
-  apply suffixOfSlice13 batch343785_1.down
-  apply suffixOfSlice13 batch343785_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch343785_0.down
+  apply qA batch343785_1.down
+  apply qA batch343785_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch7995_0 : PLift (childSlice13 (accepts 8) c7995 0 1) := PLift.up <| sliceOne13 (x := n343785) (by decide +kernel) closed343785.down
-private def batch7995_1 : PLift (childSlice13 (accepts 8) c7995 1 1) := PLift.up <| by decide +kernel
-private def batch7995_2 : PLift (childSlice13 (accepts 8) c7995 2 1) := PLift.up <| by decide +kernel
+private def batch7995_0 : PLift (qB (accepts 8) c7995 0 1) := PLift.up <| qF (x := n343785) (by decide +kernel) closed343785.down
+private def batch7995_1 : PLift (qB (accepts 8) c7995 1 1) := PLift.up <| by decide +kernel
+private def batch7995_2 : PLift (qB (accepts 8) c7995 2 1) := PLift.up <| by decide +kernel
 private def closed7995 : PLift (accepts 9 n7995 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch7995_0.down
-  apply suffixOfSlice13 batch7995_1.down
-  apply suffixOfSlice13 batch7995_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch7995_0.down
+  apply qA batch7995_1.down
+  apply qA batch7995_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def n8385 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(43,1)],8385,14784,0,primeAtlas.drop 12⟩
-private abbrev c8385 := children 7 n8385
-private def batch8385_0 : PLift (childSlice13 (accepts 8) c8385 0 1) := PLift.up <| by decide +kernel
-private def batch8385_1 : PLift (childSlice13 (accepts 8) c8385 1 1) := PLift.up <| by decide +kernel
+private def n8385 : KernelNode13 := ⟨[(3,1),(5,1),(13,1),(43,1)],8385,14784,0,qE.drop 12⟩
+private abbrev c8385 := qG 7 n8385
+private def batch8385_0 : PLift (qB (accepts 8) c8385 0 1) := PLift.up <| by decide +kernel
+private def batch8385_1 : PLift (qB (accepts 8) c8385 1 1) := PLift.up <| by decide +kernel
 private def closed8385 : PLift (accepts 9 n8385 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch8385_0.down
-  apply suffixOfSlice13 batch8385_1.down
-  exact suffixEnd13 (i := 2) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch8385_0.down
+  apply qA batch8385_1.down
+  exact qD (i := 2) (by decide +kernel)
 
-private def batch195_0 : PLift (childSlice13 (accepts 9) c195 0 3) := PLift.up <| by decide +kernel
-private def batch195_3 : PLift (childSlice13 (accepts 9) c195 3 1) := PLift.up <| sliceOne13 (x := n3705) (by decide +kernel) closed3705.down
-private def batch195_4 : PLift (childSlice13 (accepts 9) c195 4 2) := PLift.up <| by decide +kernel
-private def batch195_6 : PLift (childSlice13 (accepts 9) c195 6 1) := PLift.up <| sliceOne13 (x := n4485) (by decide +kernel) closed4485.down
-private def batch195_7 : PLift (childSlice13 (accepts 9) c195 7 2) := PLift.up <| by decide +kernel
-private def batch195_9 : PLift (childSlice13 (accepts 9) c195 9 1) := PLift.up <| by decide +kernel
-private def batch195_10 : PLift (childSlice13 (accepts 9) c195 10 1) := PLift.up <| sliceOne13 (x := n6045) (by decide +kernel) closed6045.down
-private def batch195_11 : PLift (childSlice13 (accepts 9) c195 11 1) := PLift.up <| by decide +kernel
-private def batch195_12 : PLift (childSlice13 (accepts 9) c195 12 1) := PLift.up <| sliceOne13 (x := n7215) (by decide +kernel) closed7215.down
-private def batch195_13 : PLift (childSlice13 (accepts 9) c195 13 1) := PLift.up <| sliceOne13 (x := n7995) (by decide +kernel) closed7995.down
-private def batch195_14 : PLift (childSlice13 (accepts 9) c195 14 1) := PLift.up <| sliceOne13 (x := n8385) (by decide +kernel) closed8385.down
-private def batch195_15 : PLift (childSlice13 (accepts 9) c195 15 1) := PLift.up <| by decide +kernel
+private def batch195_0 : PLift (qB (accepts 9) c195 0 3) := PLift.up <| by decide +kernel
+private def batch195_3 : PLift (qB (accepts 9) c195 3 1) := PLift.up <| qF (x := n3705) (by decide +kernel) closed3705.down
+private def batch195_4 : PLift (qB (accepts 9) c195 4 2) := PLift.up <| by decide +kernel
+private def batch195_6 : PLift (qB (accepts 9) c195 6 1) := PLift.up <| qF (x := n4485) (by decide +kernel) closed4485.down
+private def batch195_7 : PLift (qB (accepts 9) c195 7 2) := PLift.up <| by decide +kernel
+private def batch195_9 : PLift (qB (accepts 9) c195 9 1) := PLift.up <| by decide +kernel
+private def batch195_10 : PLift (qB (accepts 9) c195 10 1) := PLift.up <| qF (x := n6045) (by decide +kernel) closed6045.down
+private def batch195_11 : PLift (qB (accepts 9) c195 11 1) := PLift.up <| by decide +kernel
+private def batch195_12 : PLift (qB (accepts 9) c195 12 1) := PLift.up <| qF (x := n7215) (by decide +kernel) closed7215.down
+private def batch195_13 : PLift (qB (accepts 9) c195 13 1) := PLift.up <| qF (x := n7995) (by decide +kernel) closed7995.down
+private def batch195_14 : PLift (qB (accepts 9) c195 14 1) := PLift.up <| qF (x := n8385) (by decide +kernel) closed8385.down
+private def batch195_15 : PLift (qB (accepts 9) c195 15 1) := PLift.up <| by decide +kernel
 private def closed195 : PLift (accepts 10 n195 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch195_0.down
-  apply suffixOfSlice13 batch195_3.down
-  apply suffixOfSlice13 batch195_4.down
-  apply suffixOfSlice13 batch195_6.down
-  apply suffixOfSlice13 batch195_7.down
-  apply suffixOfSlice13 batch195_9.down
-  apply suffixOfSlice13 batch195_10.down
-  apply suffixOfSlice13 batch195_11.down
-  apply suffixOfSlice13 batch195_12.down
-  apply suffixOfSlice13 batch195_13.down
-  apply suffixOfSlice13 batch195_14.down
-  apply suffixOfSlice13 batch195_15.down
-  exact suffixEnd13 (i := 16) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch195_0.down
+  apply qA batch195_3.down
+  apply qA batch195_4.down
+  apply qA batch195_6.down
+  apply qA batch195_7.down
+  apply qA batch195_9.down
+  apply qA batch195_10.down
+  apply qA batch195_11.down
+  apply qA batch195_12.down
+  apply qA batch195_13.down
+  apply qA batch195_14.down
+  apply qA batch195_15.down
+  exact qD (i := 16) (by decide +kernel)
 
-private def n255 : KernelNode13 := ⟨[(3,1),(5,1),(17,1)],255,432,0,primeAtlas.drop 5⟩
-private abbrev c255 := children 8 n255
-private def n4845 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1)],4845,8640,0,primeAtlas.drop 6⟩
-private abbrev c4845 := children 7 n4845
-private def n150195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(31,1)],150195,276480,31,primeAtlas.drop 9⟩
-private abbrev c150195 := children 6 n150195
-private def batch150195_0 : PLift (childSlice13 (accepts 7) c150195 0 11) := PLift.up <| by decide +kernel
-private def batch150195_11 : PLift (childSlice13 (accepts 7) c150195 11 2) := PLift.up <| by decide +kernel
+private def n255 : KernelNode13 := ⟨[(3,1),(5,1),(17,1)],255,432,0,qE.drop 5⟩
+private abbrev c255 := qG 8 n255
+private def n4845 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1)],4845,8640,0,qE.drop 6⟩
+private abbrev c4845 := qG 7 n4845
+private def n150195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(31,1)],150195,276480,31,qE.drop 9⟩
+private abbrev c150195 := qG 6 n150195
+private def batch150195_0 : PLift (qB (accepts 7) c150195 0 11) := PLift.up <| by decide +kernel
+private def batch150195_11 : PLift (qB (accepts 7) c150195 11 2) := PLift.up <| by decide +kernel
 private def closed150195 : PLift (accepts 8 n150195 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch150195_0.down
-  apply suffixOfSlice13 batch150195_11.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch150195_0.down
+  apply qA batch150195_11.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n198645 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1)],198645,362880,54,primeAtlas.drop 11⟩
-private abbrev c198645 := children 6 n198645
-private def n8541735 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(43,1)],8541735,15966720,54,primeAtlas.drop 12⟩
-private abbrev c8541735 := children 5 n8541735
-private def batch8541735_0 : PLift (childSlice13 (accepts 6) c8541735 0 7) := PLift.up <| by decide +kernel
-private def batch8541735_7 : PLift (childSlice13 (accepts 6) c8541735 7 2) := PLift.up <| by decide +kernel
+private def n198645 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1)],198645,362880,54,qE.drop 11⟩
+private abbrev c198645 := qG 6 n198645
+private def n8541735 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(43,1)],8541735,15966720,54,qE.drop 12⟩
+private abbrev c8541735 := qG 5 n8541735
+private def batch8541735_0 : PLift (qB (accepts 6) c8541735 0 7) := PLift.up <| by decide +kernel
+private def batch8541735_7 : PLift (qB (accepts 6) c8541735 7 2) := PLift.up <| by decide +kernel
 private def closed8541735 : PLift (accepts 7 n8541735 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch8541735_0.down
-  apply suffixOfSlice13 batch8541735_7.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch8541735_0.down
+  apply qA batch8541735_7.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n9336315 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(47,1)],9336315,17418240,54,primeAtlas.drop 13⟩
-private abbrev c9336315 := children 5 n9336315
-private def batch9336315_0 : PLift (childSlice13 (accepts 6) c9336315 0 2) := PLift.up <| by decide +kernel
-private def batch9336315_2 : PLift (childSlice13 (accepts 6) c9336315 2 2) := PLift.up <| by decide +kernel
-private def batch9336315_4 : PLift (childSlice13 (accepts 6) c9336315 4 2) := PLift.up <| by decide +kernel
-private def batch9336315_6 : PLift (childSlice13 (accepts 6) c9336315 6 2) := PLift.up <| by decide +kernel
+private def n9336315 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(47,1)],9336315,17418240,54,qE.drop 13⟩
+private abbrev c9336315 := qG 5 n9336315
+private def batch9336315_0 : PLift (qB (accepts 6) c9336315 0 2) := PLift.up <| by decide +kernel
+private def batch9336315_2 : PLift (qB (accepts 6) c9336315 2 2) := PLift.up <| by decide +kernel
+private def batch9336315_4 : PLift (qB (accepts 6) c9336315 4 2) := PLift.up <| by decide +kernel
+private def batch9336315_6 : PLift (qB (accepts 6) c9336315 6 2) := PLift.up <| by decide +kernel
 private def closed9336315 : PLift (accepts 7 n9336315 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch9336315_0.down
-  apply suffixOfSlice13 batch9336315_2.down
-  apply suffixOfSlice13 batch9336315_4.down
-  apply suffixOfSlice13 batch9336315_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch9336315_0.down
+  apply qA batch9336315_2.down
+  apply qA batch9336315_4.down
+  apply qA batch9336315_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n10528185 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(53,1)],10528185,19595520,54,primeAtlas.drop 14⟩
-private abbrev c10528185 := children 5 n10528185
-private def batch10528185_0 : PLift (childSlice13 (accepts 6) c10528185 0 1) := PLift.up <| by decide +kernel
-private def batch10528185_1 : PLift (childSlice13 (accepts 6) c10528185 1 2) := PLift.up <| by decide +kernel
-private def batch10528185_3 : PLift (childSlice13 (accepts 6) c10528185 3 3) := PLift.up <| by decide +kernel
-private def batch10528185_6 : PLift (childSlice13 (accepts 6) c10528185 6 1) := PLift.up <| by decide +kernel
+private def n10528185 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(53,1)],10528185,19595520,54,qE.drop 14⟩
+private abbrev c10528185 := qG 5 n10528185
+private def batch10528185_0 : PLift (qB (accepts 6) c10528185 0 1) := PLift.up <| by decide +kernel
+private def batch10528185_1 : PLift (qB (accepts 6) c10528185 1 2) := PLift.up <| by decide +kernel
+private def batch10528185_3 : PLift (qB (accepts 6) c10528185 3 3) := PLift.up <| by decide +kernel
+private def batch10528185_6 : PLift (qB (accepts 6) c10528185 6 1) := PLift.up <| by decide +kernel
 private def closed10528185 : PLift (accepts 7 n10528185 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch10528185_0.down
-  apply suffixOfSlice13 batch10528185_1.down
-  apply suffixOfSlice13 batch10528185_3.down
-  apply suffixOfSlice13 batch10528185_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch10528185_0.down
+  apply qA batch10528185_1.down
+  apply qA batch10528185_3.down
+  apply qA batch10528185_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n11720055 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(59,1)],11720055,21772800,54,primeAtlas.drop 15⟩
-private abbrev c11720055 := children 5 n11720055
-private def batch11720055_0 : PLift (childSlice13 (accepts 6) c11720055 0 2) := PLift.up <| by decide +kernel
-private def batch11720055_2 : PLift (childSlice13 (accepts 6) c11720055 2 3) := PLift.up <| by decide +kernel
+private def n11720055 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(41,1),(59,1)],11720055,21772800,54,qE.drop 15⟩
+private abbrev c11720055 := qG 5 n11720055
+private def batch11720055_0 : PLift (qB (accepts 6) c11720055 0 2) := PLift.up <| by decide +kernel
+private def batch11720055_2 : PLift (qB (accepts 6) c11720055 2 3) := PLift.up <| by decide +kernel
 private def closed11720055 : PLift (accepts 7 n11720055 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11720055_0.down
-  apply suffixOfSlice13 batch11720055_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11720055_0.down
+  apply qA batch11720055_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch198645_0 : PLift (childSlice13 (accepts 7) c198645 0 1) := PLift.up <| sliceOne13 (x := n8541735) (by decide +kernel) closed8541735.down
-private def batch198645_1 : PLift (childSlice13 (accepts 7) c198645 1 1) := PLift.up <| sliceOne13 (x := n9336315) (by decide +kernel) closed9336315.down
-private def batch198645_2 : PLift (childSlice13 (accepts 7) c198645 2 1) := PLift.up <| sliceOne13 (x := n10528185) (by decide +kernel) closed10528185.down
-private def batch198645_3 : PLift (childSlice13 (accepts 7) c198645 3 1) := PLift.up <| sliceOne13 (x := n11720055) (by decide +kernel) closed11720055.down
-private def batch198645_4 : PLift (childSlice13 (accepts 7) c198645 4 2) := PLift.up <| by decide +kernel
-private def batch198645_6 : PLift (childSlice13 (accepts 7) c198645 6 1) := PLift.up <| by decide +kernel
+private def batch198645_0 : PLift (qB (accepts 7) c198645 0 1) := PLift.up <| qF (x := n8541735) (by decide +kernel) closed8541735.down
+private def batch198645_1 : PLift (qB (accepts 7) c198645 1 1) := PLift.up <| qF (x := n9336315) (by decide +kernel) closed9336315.down
+private def batch198645_2 : PLift (qB (accepts 7) c198645 2 1) := PLift.up <| qF (x := n10528185) (by decide +kernel) closed10528185.down
+private def batch198645_3 : PLift (qB (accepts 7) c198645 3 1) := PLift.up <| qF (x := n11720055) (by decide +kernel) closed11720055.down
+private def batch198645_4 : PLift (qB (accepts 7) c198645 4 2) := PLift.up <| by decide +kernel
+private def batch198645_6 : PLift (qB (accepts 7) c198645 6 1) := PLift.up <| by decide +kernel
 private def closed198645 : PLift (accepts 8 n198645 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch198645_0.down
-  apply suffixOfSlice13 batch198645_1.down
-  apply suffixOfSlice13 batch198645_2.down
-  apply suffixOfSlice13 batch198645_3.down
-  apply suffixOfSlice13 batch198645_4.down
-  apply suffixOfSlice13 batch198645_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch198645_0.down
+  apply qA batch198645_1.down
+  apply qA batch198645_2.down
+  apply qA batch198645_3.down
+  apply qA batch198645_4.down
+  apply qA batch198645_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n208335 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1)],208335,380160,54,primeAtlas.drop 12⟩
-private abbrev c208335 := children 6 n208335
-private def n9791745 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(47,1)],9791745,18247680,54,primeAtlas.drop 13⟩
-private abbrev c9791745 := children 5 n9791745
-private def batch9791745_0 : PLift (childSlice13 (accepts 6) c9791745 0 2) := PLift.up <| by decide +kernel
-private def batch9791745_2 : PLift (childSlice13 (accepts 6) c9791745 2 2) := PLift.up <| by decide +kernel
-private def batch9791745_4 : PLift (childSlice13 (accepts 6) c9791745 4 2) := PLift.up <| by decide +kernel
-private def batch9791745_6 : PLift (childSlice13 (accepts 6) c9791745 6 2) := PLift.up <| by decide +kernel
+private def n208335 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1)],208335,380160,54,qE.drop 12⟩
+private abbrev c208335 := qG 6 n208335
+private def n9791745 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(47,1)],9791745,18247680,54,qE.drop 13⟩
+private abbrev c9791745 := qG 5 n9791745
+private def batch9791745_0 : PLift (qB (accepts 6) c9791745 0 2) := PLift.up <| by decide +kernel
+private def batch9791745_2 : PLift (qB (accepts 6) c9791745 2 2) := PLift.up <| by decide +kernel
+private def batch9791745_4 : PLift (qB (accepts 6) c9791745 4 2) := PLift.up <| by decide +kernel
+private def batch9791745_6 : PLift (qB (accepts 6) c9791745 6 2) := PLift.up <| by decide +kernel
 private def closed9791745 : PLift (accepts 7 n9791745 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch9791745_0.down
-  apply suffixOfSlice13 batch9791745_2.down
-  apply suffixOfSlice13 batch9791745_4.down
-  apply suffixOfSlice13 batch9791745_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch9791745_0.down
+  apply qA batch9791745_2.down
+  apply qA batch9791745_4.down
+  apply qA batch9791745_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n11041755 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(53,1)],11041755,20528640,54,primeAtlas.drop 14⟩
-private abbrev c11041755 := children 5 n11041755
-private def batch11041755_0 : PLift (childSlice13 (accepts 6) c11041755 0 1) := PLift.up <| by decide +kernel
-private def batch11041755_1 : PLift (childSlice13 (accepts 6) c11041755 1 2) := PLift.up <| by decide +kernel
-private def batch11041755_3 : PLift (childSlice13 (accepts 6) c11041755 3 3) := PLift.up <| by decide +kernel
+private def n11041755 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(53,1)],11041755,20528640,54,qE.drop 14⟩
+private abbrev c11041755 := qG 5 n11041755
+private def batch11041755_0 : PLift (qB (accepts 6) c11041755 0 1) := PLift.up <| by decide +kernel
+private def batch11041755_1 : PLift (qB (accepts 6) c11041755 1 2) := PLift.up <| by decide +kernel
+private def batch11041755_3 : PLift (qB (accepts 6) c11041755 3 3) := PLift.up <| by decide +kernel
 private def closed11041755 : PLift (accepts 7 n11041755 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11041755_0.down
-  apply suffixOfSlice13 batch11041755_1.down
-  apply suffixOfSlice13 batch11041755_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11041755_0.down
+  apply qA batch11041755_1.down
+  apply qA batch11041755_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n12291765 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(59,1)],12291765,22809600,54,primeAtlas.drop 15⟩
-private abbrev c12291765 := children 5 n12291765
-private def batch12291765_0 : PLift (childSlice13 (accepts 6) c12291765 0 3) := PLift.up <| by decide +kernel
-private def batch12291765_3 : PLift (childSlice13 (accepts 6) c12291765 3 2) := PLift.up <| by decide +kernel
+private def n12291765 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(43,1),(59,1)],12291765,22809600,54,qE.drop 15⟩
+private abbrev c12291765 := qG 5 n12291765
+private def batch12291765_0 : PLift (qB (accepts 6) c12291765 0 3) := PLift.up <| by decide +kernel
+private def batch12291765_3 : PLift (qB (accepts 6) c12291765 3 2) := PLift.up <| by decide +kernel
 private def closed12291765 : PLift (accepts 7 n12291765 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12291765_0.down
-  apply suffixOfSlice13 batch12291765_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12291765_0.down
+  apply qA batch12291765_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch208335_0 : PLift (childSlice13 (accepts 7) c208335 0 1) := PLift.up <| sliceOne13 (x := n9791745) (by decide +kernel) closed9791745.down
-private def batch208335_1 : PLift (childSlice13 (accepts 7) c208335 1 1) := PLift.up <| sliceOne13 (x := n11041755) (by decide +kernel) closed11041755.down
-private def batch208335_2 : PLift (childSlice13 (accepts 7) c208335 2 1) := PLift.up <| sliceOne13 (x := n12291765) (by decide +kernel) closed12291765.down
-private def batch208335_3 : PLift (childSlice13 (accepts 7) c208335 3 2) := PLift.up <| by decide +kernel
-private def batch208335_5 : PLift (childSlice13 (accepts 7) c208335 5 1) := PLift.up <| by decide +kernel
+private def batch208335_0 : PLift (qB (accepts 7) c208335 0 1) := PLift.up <| qF (x := n9791745) (by decide +kernel) closed9791745.down
+private def batch208335_1 : PLift (qB (accepts 7) c208335 1 1) := PLift.up <| qF (x := n11041755) (by decide +kernel) closed11041755.down
+private def batch208335_2 : PLift (qB (accepts 7) c208335 2 1) := PLift.up <| qF (x := n12291765) (by decide +kernel) closed12291765.down
+private def batch208335_3 : PLift (qB (accepts 7) c208335 3 2) := PLift.up <| by decide +kernel
+private def batch208335_5 : PLift (qB (accepts 7) c208335 5 1) := PLift.up <| by decide +kernel
 private def closed208335 : PLift (accepts 8 n208335 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch208335_0.down
-  apply suffixOfSlice13 batch208335_1.down
-  apply suffixOfSlice13 batch208335_2.down
-  apply suffixOfSlice13 batch208335_3.down
-  apply suffixOfSlice13 batch208335_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch208335_0.down
+  apply qA batch208335_1.down
+  apply qA batch208335_2.down
+  apply qA batch208335_3.down
+  apply qA batch208335_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n227715 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(47,1)],227715,414720,50,primeAtlas.drop 13⟩
-private abbrev c227715 := children 6 n227715
-private def n12068895 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(47,1),(53,1)],12068895,22394880,50,primeAtlas.drop 14⟩
-private abbrev c12068895 := children 5 n12068895
-private def batch12068895_0 : PLift (childSlice13 (accepts 6) c12068895 0 1) := PLift.up <| by decide +kernel
-private def batch12068895_1 : PLift (childSlice13 (accepts 6) c12068895 1 3) := PLift.up <| by decide +kernel
-private def batch12068895_4 : PLift (childSlice13 (accepts 6) c12068895 4 2) := PLift.up <| by decide +kernel
+private def n227715 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(47,1)],227715,414720,50,qE.drop 13⟩
+private abbrev c227715 := qG 6 n227715
+private def n12068895 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(47,1),(53,1)],12068895,22394880,50,qE.drop 14⟩
+private abbrev c12068895 := qG 5 n12068895
+private def batch12068895_0 : PLift (qB (accepts 6) c12068895 0 1) := PLift.up <| by decide +kernel
+private def batch12068895_1 : PLift (qB (accepts 6) c12068895 1 3) := PLift.up <| by decide +kernel
+private def batch12068895_4 : PLift (qB (accepts 6) c12068895 4 2) := PLift.up <| by decide +kernel
 private def closed12068895 : PLift (accepts 7 n12068895 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12068895_0.down
-  apply suffixOfSlice13 batch12068895_1.down
-  apply suffixOfSlice13 batch12068895_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12068895_0.down
+  apply qA batch12068895_1.down
+  apply qA batch12068895_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch227715_0 : PLift (childSlice13 (accepts 7) c227715 0 1) := PLift.up <| sliceOne13 (x := n12068895) (by decide +kernel) closed12068895.down
-private def batch227715_1 : PLift (childSlice13 (accepts 7) c227715 1 1) := PLift.up <| by decide +kernel
-private def batch227715_2 : PLift (childSlice13 (accepts 7) c227715 2 3) := PLift.up <| by decide +kernel
+private def batch227715_0 : PLift (qB (accepts 7) c227715 0 1) := PLift.up <| qF (x := n12068895) (by decide +kernel) closed12068895.down
+private def batch227715_1 : PLift (qB (accepts 7) c227715 1 1) := PLift.up <| by decide +kernel
+private def batch227715_2 : PLift (qB (accepts 7) c227715 2 3) := PLift.up <| by decide +kernel
 private def closed227715 : PLift (accepts 8 n227715 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch227715_0.down
-  apply suffixOfSlice13 batch227715_1.down
-  apply suffixOfSlice13 batch227715_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch227715_0.down
+  apply qA batch227715_1.down
+  apply qA batch227715_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n256785 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(53,1)],256785,466560,65,primeAtlas.drop 14⟩
-private abbrev c256785 := children 6 n256785
-private def batch256785_0 : PLift (childSlice13 (accepts 7) c256785 0 1) := PLift.up <| by decide +kernel
-private def batch256785_1 : PLift (childSlice13 (accepts 7) c256785 1 2) := PLift.up <| by decide +kernel
+private def n256785 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(19,1),(53,1)],256785,466560,65,qE.drop 14⟩
+private abbrev c256785 := qG 6 n256785
+private def batch256785_0 : PLift (qB (accepts 7) c256785 0 1) := PLift.up <| by decide +kernel
+private def batch256785_1 : PLift (qB (accepts 7) c256785 1 2) := PLift.up <| by decide +kernel
 private def closed256785 : PLift (accepts 8 n256785 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch256785_0.down
-  apply suffixOfSlice13 batch256785_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch256785_0.down
+  apply qA batch256785_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch4845_0 : PLift (childSlice13 (accepts 8) c4845 0 5) := PLift.up <| by decide +kernel
-private def batch4845_5 : PLift (childSlice13 (accepts 8) c4845 5 1) := PLift.up <| sliceOne13 (x := n150195) (by decide +kernel) closed150195.down
-private def batch4845_6 : PLift (childSlice13 (accepts 8) c4845 6 3) := PLift.up <| by decide +kernel
-private def batch4845_9 : PLift (childSlice13 (accepts 8) c4845 9 1) := PLift.up <| sliceOne13 (x := n198645) (by decide +kernel) closed198645.down
-private def batch4845_10 : PLift (childSlice13 (accepts 8) c4845 10 1) := PLift.up <| sliceOne13 (x := n208335) (by decide +kernel) closed208335.down
-private def batch4845_11 : PLift (childSlice13 (accepts 8) c4845 11 1) := PLift.up <| sliceOne13 (x := n227715) (by decide +kernel) closed227715.down
-private def batch4845_12 : PLift (childSlice13 (accepts 8) c4845 12 1) := PLift.up <| sliceOne13 (x := n256785) (by decide +kernel) closed256785.down
-private def batch4845_13 : PLift (childSlice13 (accepts 8) c4845 13 2) := PLift.up <| by decide +kernel
+private def batch4845_0 : PLift (qB (accepts 8) c4845 0 5) := PLift.up <| by decide +kernel
+private def batch4845_5 : PLift (qB (accepts 8) c4845 5 1) := PLift.up <| qF (x := n150195) (by decide +kernel) closed150195.down
+private def batch4845_6 : PLift (qB (accepts 8) c4845 6 3) := PLift.up <| by decide +kernel
+private def batch4845_9 : PLift (qB (accepts 8) c4845 9 1) := PLift.up <| qF (x := n198645) (by decide +kernel) closed198645.down
+private def batch4845_10 : PLift (qB (accepts 8) c4845 10 1) := PLift.up <| qF (x := n208335) (by decide +kernel) closed208335.down
+private def batch4845_11 : PLift (qB (accepts 8) c4845 11 1) := PLift.up <| qF (x := n227715) (by decide +kernel) closed227715.down
+private def batch4845_12 : PLift (qB (accepts 8) c4845 12 1) := PLift.up <| qF (x := n256785) (by decide +kernel) closed256785.down
+private def batch4845_13 : PLift (qB (accepts 8) c4845 13 2) := PLift.up <| by decide +kernel
 private def closed4845 : PLift (accepts 9 n4845 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch4845_0.down
-  apply suffixOfSlice13 batch4845_5.down
-  apply suffixOfSlice13 batch4845_6.down
-  apply suffixOfSlice13 batch4845_9.down
-  apply suffixOfSlice13 batch4845_10.down
-  apply suffixOfSlice13 batch4845_11.down
-  apply suffixOfSlice13 batch4845_12.down
-  apply suffixOfSlice13 batch4845_13.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch4845_0.down
+  apply qA batch4845_5.down
+  apply qA batch4845_6.down
+  apply qA batch4845_9.down
+  apply qA batch4845_10.down
+  apply qA batch4845_11.down
+  apply qA batch4845_12.down
+  apply qA batch4845_13.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def n5865 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1)],5865,10368,82,primeAtlas.drop 7⟩
-private abbrev c5865 := children 7 n5865
-private def n181815 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1)],181815,331776,82,primeAtlas.drop 9⟩
-private abbrev c181815 := children 6 n181815
-private def n6727155 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(37,1)],6727155,12607488,82,primeAtlas.drop 10⟩
-private abbrev c6727155 := children 5 n6727155
-private def batch6727155_0 : PLift (childSlice13 (accepts 6) c6727155 0 12) := PLift.up <| by decide +kernel
-private def batch6727155_12 : PLift (childSlice13 (accepts 6) c6727155 12 3) := PLift.up <| by decide +kernel
+private def n5865 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1)],5865,10368,82,qE.drop 7⟩
+private abbrev c5865 := qG 7 n5865
+private def n181815 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1)],181815,331776,82,qE.drop 9⟩
+private abbrev c181815 := qG 6 n181815
+private def n6727155 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(37,1)],6727155,12607488,82,qE.drop 10⟩
+private abbrev c6727155 := qG 5 n6727155
+private def batch6727155_0 : PLift (qB (accepts 6) c6727155 0 12) := PLift.up <| by decide +kernel
+private def batch6727155_12 : PLift (qB (accepts 6) c6727155 12 3) := PLift.up <| by decide +kernel
 private def closed6727155 : PLift (accepts 7 n6727155 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6727155_0.down
-  apply suffixOfSlice13 batch6727155_12.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6727155_0.down
+  apply qA batch6727155_12.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def n7454415 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(41,1)],7454415,13934592,82,primeAtlas.drop 11⟩
-private abbrev c7454415 := children 5 n7454415
-private def batch7454415_0 : PLift (childSlice13 (accepts 6) c7454415 0 7) := PLift.up <| by decide +kernel
-private def batch7454415_7 : PLift (childSlice13 (accepts 6) c7454415 7 1) := PLift.up <| by decide +kernel
-private def batch7454415_8 : PLift (childSlice13 (accepts 6) c7454415 8 2) := PLift.up <| by decide +kernel
-private def batch7454415_10 : PLift (childSlice13 (accepts 6) c7454415 10 2) := PLift.up <| by decide +kernel
+private def n7454415 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(41,1)],7454415,13934592,82,qE.drop 11⟩
+private abbrev c7454415 := qG 5 n7454415
+private def batch7454415_0 : PLift (qB (accepts 6) c7454415 0 7) := PLift.up <| by decide +kernel
+private def batch7454415_7 : PLift (qB (accepts 6) c7454415 7 1) := PLift.up <| by decide +kernel
+private def batch7454415_8 : PLift (qB (accepts 6) c7454415 8 2) := PLift.up <| by decide +kernel
+private def batch7454415_10 : PLift (qB (accepts 6) c7454415 10 2) := PLift.up <| by decide +kernel
 private def closed7454415 : PLift (accepts 7 n7454415 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch7454415_0.down
-  apply suffixOfSlice13 batch7454415_7.down
-  apply suffixOfSlice13 batch7454415_8.down
-  apply suffixOfSlice13 batch7454415_10.down
-  exact suffixEnd13 (i := 12) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch7454415_0.down
+  apply qA batch7454415_7.down
+  apply qA batch7454415_8.down
+  apply qA batch7454415_10.down
+  exact qD (i := 12) (by decide +kernel)
 
-private def n7818045 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(43,1)],7818045,14598144,82,primeAtlas.drop 12⟩
-private abbrev c7818045 := children 5 n7818045
-private def batch7818045_0 : PLift (childSlice13 (accepts 6) c7818045 0 3) := PLift.up <| by decide +kernel
-private def batch7818045_3 : PLift (childSlice13 (accepts 6) c7818045 3 3) := PLift.up <| by decide +kernel
-private def batch7818045_6 : PLift (childSlice13 (accepts 6) c7818045 6 2) := PLift.up <| by decide +kernel
-private def batch7818045_8 : PLift (childSlice13 (accepts 6) c7818045 8 2) := PLift.up <| by decide +kernel
+private def n7818045 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(43,1)],7818045,14598144,82,qE.drop 12⟩
+private abbrev c7818045 := qG 5 n7818045
+private def batch7818045_0 : PLift (qB (accepts 6) c7818045 0 3) := PLift.up <| by decide +kernel
+private def batch7818045_3 : PLift (qB (accepts 6) c7818045 3 3) := PLift.up <| by decide +kernel
+private def batch7818045_6 : PLift (qB (accepts 6) c7818045 6 2) := PLift.up <| by decide +kernel
+private def batch7818045_8 : PLift (qB (accepts 6) c7818045 8 2) := PLift.up <| by decide +kernel
 private def closed7818045 : PLift (accepts 7 n7818045 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch7818045_0.down
-  apply suffixOfSlice13 batch7818045_3.down
-  apply suffixOfSlice13 batch7818045_6.down
-  apply suffixOfSlice13 batch7818045_8.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch7818045_0.down
+  apply qA batch7818045_3.down
+  apply qA batch7818045_6.down
+  apply qA batch7818045_8.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n8545305 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(47,1)],8545305,15925248,82,primeAtlas.drop 13⟩
-private abbrev c8545305 := children 5 n8545305
-private def batch8545305_0 : PLift (childSlice13 (accepts 6) c8545305 0 1) := PLift.up <| by decide +kernel
-private def batch8545305_1 : PLift (childSlice13 (accepts 6) c8545305 1 3) := PLift.up <| by decide +kernel
-private def batch8545305_4 : PLift (childSlice13 (accepts 6) c8545305 4 2) := PLift.up <| by decide +kernel
-private def batch8545305_6 : PLift (childSlice13 (accepts 6) c8545305 6 2) := PLift.up <| by decide +kernel
+private def n8545305 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(47,1)],8545305,15925248,82,qE.drop 13⟩
+private abbrev c8545305 := qG 5 n8545305
+private def batch8545305_0 : PLift (qB (accepts 6) c8545305 0 1) := PLift.up <| by decide +kernel
+private def batch8545305_1 : PLift (qB (accepts 6) c8545305 1 3) := PLift.up <| by decide +kernel
+private def batch8545305_4 : PLift (qB (accepts 6) c8545305 4 2) := PLift.up <| by decide +kernel
+private def batch8545305_6 : PLift (qB (accepts 6) c8545305 6 2) := PLift.up <| by decide +kernel
 private def closed8545305 : PLift (accepts 7 n8545305 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch8545305_0.down
-  apply suffixOfSlice13 batch8545305_1.down
-  apply suffixOfSlice13 batch8545305_4.down
-  apply suffixOfSlice13 batch8545305_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch8545305_0.down
+  apply qA batch8545305_1.down
+  apply qA batch8545305_4.down
+  apply qA batch8545305_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n9636195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(53,1)],9636195,17915904,82,primeAtlas.drop 14⟩
-private abbrev c9636195 := children 5 n9636195
-private def batch9636195_0 : PLift (childSlice13 (accepts 6) c9636195 0 3) := PLift.up <| by decide +kernel
-private def batch9636195_3 : PLift (childSlice13 (accepts 6) c9636195 3 3) := PLift.up <| by decide +kernel
+private def n9636195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(31,1),(53,1)],9636195,17915904,82,qE.drop 14⟩
+private abbrev c9636195 := qG 5 n9636195
+private def batch9636195_0 : PLift (qB (accepts 6) c9636195 0 3) := PLift.up <| by decide +kernel
+private def batch9636195_3 : PLift (qB (accepts 6) c9636195 3 3) := PLift.up <| by decide +kernel
 private def closed9636195 : PLift (accepts 7 n9636195 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch9636195_0.down
-  apply suffixOfSlice13 batch9636195_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch9636195_0.down
+  apply qA batch9636195_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch181815_0 : PLift (childSlice13 (accepts 7) c181815 0 1) := PLift.up <| sliceOne13 (x := n6727155) (by decide +kernel) closed6727155.down
-private def batch181815_1 : PLift (childSlice13 (accepts 7) c181815 1 1) := PLift.up <| by decide +kernel
-private def batch181815_2 : PLift (childSlice13 (accepts 7) c181815 2 1) := PLift.up <| sliceOne13 (x := n7454415) (by decide +kernel) closed7454415.down
-private def batch181815_3 : PLift (childSlice13 (accepts 7) c181815 3 1) := PLift.up <| by decide +kernel
-private def batch181815_4 : PLift (childSlice13 (accepts 7) c181815 4 1) := PLift.up <| sliceOne13 (x := n7818045) (by decide +kernel) closed7818045.down
-private def batch181815_5 : PLift (childSlice13 (accepts 7) c181815 5 1) := PLift.up <| sliceOne13 (x := n8545305) (by decide +kernel) closed8545305.down
-private def batch181815_6 : PLift (childSlice13 (accepts 7) c181815 6 1) := PLift.up <| sliceOne13 (x := n9636195) (by decide +kernel) closed9636195.down
-private def batch181815_7 : PLift (childSlice13 (accepts 7) c181815 7 1) := PLift.up <| by decide +kernel
-private def batch181815_8 : PLift (childSlice13 (accepts 7) c181815 8 3) := PLift.up <| by decide +kernel
+private def batch181815_0 : PLift (qB (accepts 7) c181815 0 1) := PLift.up <| qF (x := n6727155) (by decide +kernel) closed6727155.down
+private def batch181815_1 : PLift (qB (accepts 7) c181815 1 1) := PLift.up <| by decide +kernel
+private def batch181815_2 : PLift (qB (accepts 7) c181815 2 1) := PLift.up <| qF (x := n7454415) (by decide +kernel) closed7454415.down
+private def batch181815_3 : PLift (qB (accepts 7) c181815 3 1) := PLift.up <| by decide +kernel
+private def batch181815_4 : PLift (qB (accepts 7) c181815 4 1) := PLift.up <| qF (x := n7818045) (by decide +kernel) closed7818045.down
+private def batch181815_5 : PLift (qB (accepts 7) c181815 5 1) := PLift.up <| qF (x := n8545305) (by decide +kernel) closed8545305.down
+private def batch181815_6 : PLift (qB (accepts 7) c181815 6 1) := PLift.up <| qF (x := n9636195) (by decide +kernel) closed9636195.down
+private def batch181815_7 : PLift (qB (accepts 7) c181815 7 1) := PLift.up <| by decide +kernel
+private def batch181815_8 : PLift (qB (accepts 7) c181815 8 3) := PLift.up <| by decide +kernel
 private def closed181815 : PLift (accepts 8 n181815 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch181815_0.down
-  apply suffixOfSlice13 batch181815_1.down
-  apply suffixOfSlice13 batch181815_2.down
-  apply suffixOfSlice13 batch181815_3.down
-  apply suffixOfSlice13 batch181815_4.down
-  apply suffixOfSlice13 batch181815_5.down
-  apply suffixOfSlice13 batch181815_6.down
-  apply suffixOfSlice13 batch181815_7.down
-  apply suffixOfSlice13 batch181815_8.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch181815_0.down
+  apply qA batch181815_1.down
+  apply qA batch181815_2.down
+  apply qA batch181815_3.down
+  apply qA batch181815_4.down
+  apply qA batch181815_5.down
+  apply qA batch181815_6.down
+  apply qA batch181815_7.down
+  apply qA batch181815_8.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n217005 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1)],217005,393984,82,primeAtlas.drop 10⟩
-private abbrev c217005 := children 6 n217005
-private def n8897205 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(41,1)],8897205,16547328,82,primeAtlas.drop 11⟩
-private abbrev c8897205 := children 5 n8897205
-private def batch8897205_0 : PLift (childSlice13 (accepts 6) c8897205 0 2) := PLift.up <| by decide +kernel
-private def batch8897205_2 : PLift (childSlice13 (accepts 6) c8897205 2 1) := PLift.up <| by decide +kernel
-private def batch8897205_3 : PLift (childSlice13 (accepts 6) c8897205 3 1) := PLift.up <| by decide +kernel
-private def batch8897205_4 : PLift (childSlice13 (accepts 6) c8897205 4 1) := PLift.up <| by decide +kernel
-private def batch8897205_5 : PLift (childSlice13 (accepts 6) c8897205 5 2) := PLift.up <| by decide +kernel
-private def batch8897205_7 : PLift (childSlice13 (accepts 6) c8897205 7 3) := PLift.up <| by decide +kernel
+private def n217005 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1)],217005,393984,82,qE.drop 10⟩
+private abbrev c217005 := qG 6 n217005
+private def n8897205 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(41,1)],8897205,16547328,82,qE.drop 11⟩
+private abbrev c8897205 := qG 5 n8897205
+private def batch8897205_0 : PLift (qB (accepts 6) c8897205 0 2) := PLift.up <| by decide +kernel
+private def batch8897205_2 : PLift (qB (accepts 6) c8897205 2 1) := PLift.up <| by decide +kernel
+private def batch8897205_3 : PLift (qB (accepts 6) c8897205 3 1) := PLift.up <| by decide +kernel
+private def batch8897205_4 : PLift (qB (accepts 6) c8897205 4 1) := PLift.up <| by decide +kernel
+private def batch8897205_5 : PLift (qB (accepts 6) c8897205 5 2) := PLift.up <| by decide +kernel
+private def batch8897205_7 : PLift (qB (accepts 6) c8897205 7 3) := PLift.up <| by decide +kernel
 private def closed8897205 : PLift (accepts 7 n8897205 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch8897205_0.down
-  apply suffixOfSlice13 batch8897205_2.down
-  apply suffixOfSlice13 batch8897205_3.down
-  apply suffixOfSlice13 batch8897205_4.down
-  apply suffixOfSlice13 batch8897205_5.down
-  apply suffixOfSlice13 batch8897205_7.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch8897205_0.down
+  apply qA batch8897205_2.down
+  apply qA batch8897205_3.down
+  apply qA batch8897205_4.down
+  apply qA batch8897205_5.down
+  apply qA batch8897205_7.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n9331215 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(43,1)],9331215,17335296,82,primeAtlas.drop 12⟩
-private abbrev c9331215 := children 5 n9331215
-private def batch9331215_0 : PLift (childSlice13 (accepts 6) c9331215 0 1) := PLift.up <| by decide +kernel
-private def batch9331215_1 : PLift (childSlice13 (accepts 6) c9331215 1 1) := PLift.up <| by decide +kernel
-private def batch9331215_2 : PLift (childSlice13 (accepts 6) c9331215 2 1) := PLift.up <| by decide +kernel
-private def batch9331215_3 : PLift (childSlice13 (accepts 6) c9331215 3 2) := PLift.up <| by decide +kernel
-private def batch9331215_5 : PLift (childSlice13 (accepts 6) c9331215 5 3) := PLift.up <| by decide +kernel
+private def n9331215 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(43,1)],9331215,17335296,82,qE.drop 12⟩
+private abbrev c9331215 := qG 5 n9331215
+private def batch9331215_0 : PLift (qB (accepts 6) c9331215 0 1) := PLift.up <| by decide +kernel
+private def batch9331215_1 : PLift (qB (accepts 6) c9331215 1 1) := PLift.up <| by decide +kernel
+private def batch9331215_2 : PLift (qB (accepts 6) c9331215 2 1) := PLift.up <| by decide +kernel
+private def batch9331215_3 : PLift (qB (accepts 6) c9331215 3 2) := PLift.up <| by decide +kernel
+private def batch9331215_5 : PLift (qB (accepts 6) c9331215 5 3) := PLift.up <| by decide +kernel
 private def closed9331215 : PLift (accepts 7 n9331215 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch9331215_0.down
-  apply suffixOfSlice13 batch9331215_1.down
-  apply suffixOfSlice13 batch9331215_2.down
-  apply suffixOfSlice13 batch9331215_3.down
-  apply suffixOfSlice13 batch9331215_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch9331215_0.down
+  apply qA batch9331215_1.down
+  apply qA batch9331215_2.down
+  apply qA batch9331215_3.down
+  apply qA batch9331215_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n10199235 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(47,1)],10199235,18911232,82,primeAtlas.drop 13⟩
-private abbrev c10199235 := children 5 n10199235
-private def batch10199235_0 : PLift (childSlice13 (accepts 6) c10199235 0 1) := PLift.up <| by decide +kernel
-private def batch10199235_1 : PLift (childSlice13 (accepts 6) c10199235 1 1) := PLift.up <| by decide +kernel
-private def batch10199235_2 : PLift (childSlice13 (accepts 6) c10199235 2 3) := PLift.up <| by decide +kernel
-private def batch10199235_5 : PLift (childSlice13 (accepts 6) c10199235 5 1) := PLift.up <| by decide +kernel
+private def n10199235 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(47,1)],10199235,18911232,82,qE.drop 13⟩
+private abbrev c10199235 := qG 5 n10199235
+private def batch10199235_0 : PLift (qB (accepts 6) c10199235 0 1) := PLift.up <| by decide +kernel
+private def batch10199235_1 : PLift (qB (accepts 6) c10199235 1 1) := PLift.up <| by decide +kernel
+private def batch10199235_2 : PLift (qB (accepts 6) c10199235 2 3) := PLift.up <| by decide +kernel
+private def batch10199235_5 : PLift (qB (accepts 6) c10199235 5 1) := PLift.up <| by decide +kernel
 private def closed10199235 : PLift (accepts 7 n10199235 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch10199235_0.down
-  apply suffixOfSlice13 batch10199235_1.down
-  apply suffixOfSlice13 batch10199235_2.down
-  apply suffixOfSlice13 batch10199235_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch10199235_0.down
+  apply qA batch10199235_1.down
+  apply qA batch10199235_2.down
+  apply qA batch10199235_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n11501265 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(53,1)],11501265,21275136,82,primeAtlas.drop 14⟩
-private abbrev c11501265 := children 5 n11501265
-private def batch11501265_0 : PLift (childSlice13 (accepts 6) c11501265 0 1) := PLift.up <| by decide +kernel
-private def batch11501265_1 : PLift (childSlice13 (accepts 6) c11501265 1 4) := PLift.up <| by decide +kernel
+private def n11501265 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(37,1),(53,1)],11501265,21275136,82,qE.drop 14⟩
+private abbrev c11501265 := qG 5 n11501265
+private def batch11501265_0 : PLift (qB (accepts 6) c11501265 0 1) := PLift.up <| by decide +kernel
+private def batch11501265_1 : PLift (qB (accepts 6) c11501265 1 4) := PLift.up <| by decide +kernel
 private def closed11501265 : PLift (accepts 7 n11501265 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11501265_0.down
-  apply suffixOfSlice13 batch11501265_1.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11501265_0.down
+  apply qA batch11501265_1.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch217005_0 : PLift (childSlice13 (accepts 7) c217005 0 1) := PLift.up <| sliceOne13 (x := n8897205) (by decide +kernel) closed8897205.down
-private def batch217005_1 : PLift (childSlice13 (accepts 7) c217005 1 1) := PLift.up <| by decide +kernel
-private def batch217005_2 : PLift (childSlice13 (accepts 7) c217005 2 1) := PLift.up <| sliceOne13 (x := n9331215) (by decide +kernel) closed9331215.down
-private def batch217005_3 : PLift (childSlice13 (accepts 7) c217005 3 1) := PLift.up <| sliceOne13 (x := n10199235) (by decide +kernel) closed10199235.down
-private def batch217005_4 : PLift (childSlice13 (accepts 7) c217005 4 1) := PLift.up <| sliceOne13 (x := n11501265) (by decide +kernel) closed11501265.down
-private def batch217005_5 : PLift (childSlice13 (accepts 7) c217005 5 1) := PLift.up <| by decide +kernel
-private def batch217005_6 : PLift (childSlice13 (accepts 7) c217005 6 2) := PLift.up <| by decide +kernel
+private def batch217005_0 : PLift (qB (accepts 7) c217005 0 1) := PLift.up <| qF (x := n8897205) (by decide +kernel) closed8897205.down
+private def batch217005_1 : PLift (qB (accepts 7) c217005 1 1) := PLift.up <| by decide +kernel
+private def batch217005_2 : PLift (qB (accepts 7) c217005 2 1) := PLift.up <| qF (x := n9331215) (by decide +kernel) closed9331215.down
+private def batch217005_3 : PLift (qB (accepts 7) c217005 3 1) := PLift.up <| qF (x := n10199235) (by decide +kernel) closed10199235.down
+private def batch217005_4 : PLift (qB (accepts 7) c217005 4 1) := PLift.up <| qF (x := n11501265) (by decide +kernel) closed11501265.down
+private def batch217005_5 : PLift (qB (accepts 7) c217005 5 1) := PLift.up <| by decide +kernel
+private def batch217005_6 : PLift (qB (accepts 7) c217005 6 2) := PLift.up <| by decide +kernel
 private def closed217005 : PLift (accepts 8 n217005 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch217005_0.down
-  apply suffixOfSlice13 batch217005_1.down
-  apply suffixOfSlice13 batch217005_2.down
-  apply suffixOfSlice13 batch217005_3.down
-  apply suffixOfSlice13 batch217005_4.down
-  apply suffixOfSlice13 batch217005_5.down
-  apply suffixOfSlice13 batch217005_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch217005_0.down
+  apply qA batch217005_1.down
+  apply qA batch217005_2.down
+  apply qA batch217005_3.down
+  apply qA batch217005_4.down
+  apply qA batch217005_5.down
+  apply qA batch217005_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n240465 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1)],240465,435456,82,primeAtlas.drop 11⟩
-private abbrev c240465 := children 6 n240465
-private def n10339995 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1),(43,1)],10339995,19160064,82,primeAtlas.drop 12⟩
-private abbrev c10339995 := children 5 n10339995
-private def batch10339995_0 : PLift (childSlice13 (accepts 6) c10339995 0 1) := PLift.up <| by decide +kernel
-private def batch10339995_1 : PLift (childSlice13 (accepts 6) c10339995 1 1) := PLift.up <| by decide +kernel
-private def batch10339995_2 : PLift (childSlice13 (accepts 6) c10339995 2 1) := PLift.up <| by decide +kernel
-private def batch10339995_3 : PLift (childSlice13 (accepts 6) c10339995 3 3) := PLift.up <| by decide +kernel
-private def batch10339995_6 : PLift (childSlice13 (accepts 6) c10339995 6 1) := PLift.up <| by decide +kernel
+private def n240465 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1)],240465,435456,82,qE.drop 11⟩
+private abbrev c240465 := qG 6 n240465
+private def n10339995 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1),(43,1)],10339995,19160064,82,qE.drop 12⟩
+private abbrev c10339995 := qG 5 n10339995
+private def batch10339995_0 : PLift (qB (accepts 6) c10339995 0 1) := PLift.up <| by decide +kernel
+private def batch10339995_1 : PLift (qB (accepts 6) c10339995 1 1) := PLift.up <| by decide +kernel
+private def batch10339995_2 : PLift (qB (accepts 6) c10339995 2 1) := PLift.up <| by decide +kernel
+private def batch10339995_3 : PLift (qB (accepts 6) c10339995 3 3) := PLift.up <| by decide +kernel
+private def batch10339995_6 : PLift (qB (accepts 6) c10339995 6 1) := PLift.up <| by decide +kernel
 private def closed10339995 : PLift (accepts 7 n10339995 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch10339995_0.down
-  apply suffixOfSlice13 batch10339995_1.down
-  apply suffixOfSlice13 batch10339995_2.down
-  apply suffixOfSlice13 batch10339995_3.down
-  apply suffixOfSlice13 batch10339995_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch10339995_0.down
+  apply qA batch10339995_1.down
+  apply qA batch10339995_2.down
+  apply qA batch10339995_3.down
+  apply qA batch10339995_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n11301855 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1),(47,1)],11301855,20901888,82,primeAtlas.drop 13⟩
-private abbrev c11301855 := children 5 n11301855
-private def batch11301855_0 : PLift (childSlice13 (accepts 6) c11301855 0 1) := PLift.up <| by decide +kernel
-private def batch11301855_1 : PLift (childSlice13 (accepts 6) c11301855 1 1) := PLift.up <| by decide +kernel
-private def batch11301855_2 : PLift (childSlice13 (accepts 6) c11301855 2 4) := PLift.up <| by decide +kernel
+private def n11301855 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(41,1),(47,1)],11301855,20901888,82,qE.drop 13⟩
+private abbrev c11301855 := qG 5 n11301855
+private def batch11301855_0 : PLift (qB (accepts 6) c11301855 0 1) := PLift.up <| by decide +kernel
+private def batch11301855_1 : PLift (qB (accepts 6) c11301855 1 1) := PLift.up <| by decide +kernel
+private def batch11301855_2 : PLift (qB (accepts 6) c11301855 2 4) := PLift.up <| by decide +kernel
 private def closed11301855 : PLift (accepts 7 n11301855 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11301855_0.down
-  apply suffixOfSlice13 batch11301855_1.down
-  apply suffixOfSlice13 batch11301855_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11301855_0.down
+  apply qA batch11301855_1.down
+  apply qA batch11301855_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch240465_0 : PLift (childSlice13 (accepts 7) c240465 0 1) := PLift.up <| sliceOne13 (x := n10339995) (by decide +kernel) closed10339995.down
-private def batch240465_1 : PLift (childSlice13 (accepts 7) c240465 1 1) := PLift.up <| sliceOne13 (x := n11301855) (by decide +kernel) closed11301855.down
-private def batch240465_2 : PLift (childSlice13 (accepts 7) c240465 2 1) := PLift.up <| by decide +kernel
-private def batch240465_3 : PLift (childSlice13 (accepts 7) c240465 3 2) := PLift.up <| by decide +kernel
-private def batch240465_5 : PLift (childSlice13 (accepts 7) c240465 5 1) := PLift.up <| by decide +kernel
+private def batch240465_0 : PLift (qB (accepts 7) c240465 0 1) := PLift.up <| qF (x := n10339995) (by decide +kernel) closed10339995.down
+private def batch240465_1 : PLift (qB (accepts 7) c240465 1 1) := PLift.up <| qF (x := n11301855) (by decide +kernel) closed11301855.down
+private def batch240465_2 : PLift (qB (accepts 7) c240465 2 1) := PLift.up <| by decide +kernel
+private def batch240465_3 : PLift (qB (accepts 7) c240465 3 2) := PLift.up <| by decide +kernel
+private def batch240465_5 : PLift (qB (accepts 7) c240465 5 1) := PLift.up <| by decide +kernel
 private def closed240465 : PLift (accepts 8 n240465 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch240465_0.down
-  apply suffixOfSlice13 batch240465_1.down
-  apply suffixOfSlice13 batch240465_2.down
-  apply suffixOfSlice13 batch240465_3.down
-  apply suffixOfSlice13 batch240465_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch240465_0.down
+  apply qA batch240465_1.down
+  apply qA batch240465_2.down
+  apply qA batch240465_3.down
+  apply qA batch240465_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n252195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(43,1)],252195,456192,82,primeAtlas.drop 12⟩
-private abbrev c252195 := children 6 n252195
-private def n11853165 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(43,1),(47,1)],11853165,21897216,82,primeAtlas.drop 13⟩
-private abbrev c11853165 := children 5 n11853165
-private def batch11853165_0 : PLift (childSlice13 (accepts 6) c11853165 0 1) := PLift.up <| by decide +kernel
-private def batch11853165_1 : PLift (childSlice13 (accepts 6) c11853165 1 2) := PLift.up <| by decide +kernel
-private def batch11853165_3 : PLift (childSlice13 (accepts 6) c11853165 3 3) := PLift.up <| by decide +kernel
+private def n252195 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(43,1)],252195,456192,82,qE.drop 12⟩
+private abbrev c252195 := qG 6 n252195
+private def n11853165 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(43,1),(47,1)],11853165,21897216,82,qE.drop 13⟩
+private abbrev c11853165 := qG 5 n11853165
+private def batch11853165_0 : PLift (qB (accepts 6) c11853165 0 1) := PLift.up <| by decide +kernel
+private def batch11853165_1 : PLift (qB (accepts 6) c11853165 1 2) := PLift.up <| by decide +kernel
+private def batch11853165_3 : PLift (qB (accepts 6) c11853165 3 3) := PLift.up <| by decide +kernel
 private def closed11853165 : PLift (accepts 7 n11853165 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11853165_0.down
-  apply suffixOfSlice13 batch11853165_1.down
-  apply suffixOfSlice13 batch11853165_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11853165_0.down
+  apply qA batch11853165_1.down
+  apply qA batch11853165_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch252195_0 : PLift (childSlice13 (accepts 7) c252195 0 1) := PLift.up <| sliceOne13 (x := n11853165) (by decide +kernel) closed11853165.down
-private def batch252195_1 : PLift (childSlice13 (accepts 7) c252195 1 1) := PLift.up <| by decide +kernel
-private def batch252195_2 : PLift (childSlice13 (accepts 7) c252195 2 2) := PLift.up <| by decide +kernel
+private def batch252195_0 : PLift (qB (accepts 7) c252195 0 1) := PLift.up <| qF (x := n11853165) (by decide +kernel) closed11853165.down
+private def batch252195_1 : PLift (qB (accepts 7) c252195 1 1) := PLift.up <| by decide +kernel
+private def batch252195_2 : PLift (qB (accepts 7) c252195 2 2) := PLift.up <| by decide +kernel
 private def closed252195 : PLift (accepts 8 n252195 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch252195_0.down
-  apply suffixOfSlice13 batch252195_1.down
-  apply suffixOfSlice13 batch252195_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch252195_0.down
+  apply qA batch252195_1.down
+  apply qA batch252195_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def n275655 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(47,1)],275655,497664,82,primeAtlas.drop 13⟩
-private abbrev c275655 := children 6 n275655
-private def batch275655_0 : PLift (childSlice13 (accepts 7) c275655 0 1) := PLift.up <| by decide +kernel
-private def batch275655_1 : PLift (childSlice13 (accepts 7) c275655 1 2) := PLift.up <| by decide +kernel
+private def n275655 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(23,1),(47,1)],275655,497664,82,qE.drop 13⟩
+private abbrev c275655 := qG 6 n275655
+private def batch275655_0 : PLift (qB (accepts 7) c275655 0 1) := PLift.up <| by decide +kernel
+private def batch275655_1 : PLift (qB (accepts 7) c275655 1 2) := PLift.up <| by decide +kernel
 private def closed275655 : PLift (accepts 8 n275655 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch275655_0.down
-  apply suffixOfSlice13 batch275655_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch275655_0.down
+  apply qA batch275655_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch5865_0 : PLift (childSlice13 (accepts 8) c5865 0 2) := PLift.up <| by decide +kernel
-private def batch5865_2 : PLift (childSlice13 (accepts 8) c5865 2 1) := PLift.up <| sliceOne13 (x := n181815) (by decide +kernel) closed181815.down
-private def batch5865_3 : PLift (childSlice13 (accepts 8) c5865 3 1) := PLift.up <| by decide +kernel
-private def batch5865_4 : PLift (childSlice13 (accepts 8) c5865 4 1) := PLift.up <| sliceOne13 (x := n217005) (by decide +kernel) closed217005.down
-private def batch5865_5 : PLift (childSlice13 (accepts 8) c5865 5 1) := PLift.up <| by decide +kernel
-private def batch5865_6 : PLift (childSlice13 (accepts 8) c5865 6 1) := PLift.up <| sliceOne13 (x := n240465) (by decide +kernel) closed240465.down
-private def batch5865_7 : PLift (childSlice13 (accepts 8) c5865 7 1) := PLift.up <| sliceOne13 (x := n252195) (by decide +kernel) closed252195.down
-private def batch5865_8 : PLift (childSlice13 (accepts 8) c5865 8 1) := PLift.up <| sliceOne13 (x := n275655) (by decide +kernel) closed275655.down
-private def batch5865_9 : PLift (childSlice13 (accepts 8) c5865 9 1) := PLift.up <| by decide +kernel
+private def batch5865_0 : PLift (qB (accepts 8) c5865 0 2) := PLift.up <| by decide +kernel
+private def batch5865_2 : PLift (qB (accepts 8) c5865 2 1) := PLift.up <| qF (x := n181815) (by decide +kernel) closed181815.down
+private def batch5865_3 : PLift (qB (accepts 8) c5865 3 1) := PLift.up <| by decide +kernel
+private def batch5865_4 : PLift (qB (accepts 8) c5865 4 1) := PLift.up <| qF (x := n217005) (by decide +kernel) closed217005.down
+private def batch5865_5 : PLift (qB (accepts 8) c5865 5 1) := PLift.up <| by decide +kernel
+private def batch5865_6 : PLift (qB (accepts 8) c5865 6 1) := PLift.up <| qF (x := n240465) (by decide +kernel) closed240465.down
+private def batch5865_7 : PLift (qB (accepts 8) c5865 7 1) := PLift.up <| qF (x := n252195) (by decide +kernel) closed252195.down
+private def batch5865_8 : PLift (qB (accepts 8) c5865 8 1) := PLift.up <| qF (x := n275655) (by decide +kernel) closed275655.down
+private def batch5865_9 : PLift (qB (accepts 8) c5865 9 1) := PLift.up <| by decide +kernel
 private def closed5865 : PLift (accepts 9 n5865 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch5865_0.down
-  apply suffixOfSlice13 batch5865_2.down
-  apply suffixOfSlice13 batch5865_3.down
-  apply suffixOfSlice13 batch5865_4.down
-  apply suffixOfSlice13 batch5865_5.down
-  apply suffixOfSlice13 batch5865_6.down
-  apply suffixOfSlice13 batch5865_7.down
-  apply suffixOfSlice13 batch5865_8.down
-  apply suffixOfSlice13 batch5865_9.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch5865_0.down
+  apply qA batch5865_2.down
+  apply qA batch5865_3.down
+  apply qA batch5865_4.down
+  apply qA batch5865_5.down
+  apply qA batch5865_6.down
+  apply qA batch5865_7.down
+  apply qA batch5865_8.down
+  apply qA batch5865_9.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n7905 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1)],7905,13824,0,primeAtlas.drop 9⟩
-private abbrev c7905 := children 7 n7905
-private def n292485 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1)],292485,525312,96,primeAtlas.drop 10⟩
-private abbrev c292485 := children 6 n292485
-private def n11991885 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1),(41,1)],11991885,22063104,96,primeAtlas.drop 11⟩
-private abbrev c11991885 := children 5 n11991885
-private def batch11991885_0 : PLift (childSlice13 (accepts 6) c11991885 0 2) := PLift.up <| by decide +kernel
-private def batch11991885_2 : PLift (childSlice13 (accepts 6) c11991885 2 1) := PLift.up <| by decide +kernel
-private def batch11991885_3 : PLift (childSlice13 (accepts 6) c11991885 3 2) := PLift.up <| by decide +kernel
-private def batch11991885_5 : PLift (childSlice13 (accepts 6) c11991885 5 3) := PLift.up <| by decide +kernel
+private def n7905 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1)],7905,13824,0,qE.drop 9⟩
+private abbrev c7905 := qG 7 n7905
+private def n292485 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1)],292485,525312,96,qE.drop 10⟩
+private abbrev c292485 := qG 6 n292485
+private def n11991885 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1),(41,1)],11991885,22063104,96,qE.drop 11⟩
+private abbrev c11991885 := qG 5 n11991885
+private def batch11991885_0 : PLift (qB (accepts 6) c11991885 0 2) := PLift.up <| by decide +kernel
+private def batch11991885_2 : PLift (qB (accepts 6) c11991885 2 1) := PLift.up <| by decide +kernel
+private def batch11991885_3 : PLift (qB (accepts 6) c11991885 3 2) := PLift.up <| by decide +kernel
+private def batch11991885_5 : PLift (qB (accepts 6) c11991885 5 3) := PLift.up <| by decide +kernel
 private def closed11991885 : PLift (accepts 7 n11991885 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11991885_0.down
-  apply suffixOfSlice13 batch11991885_2.down
-  apply suffixOfSlice13 batch11991885_3.down
-  apply suffixOfSlice13 batch11991885_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11991885_0.down
+  apply qA batch11991885_2.down
+  apply qA batch11991885_3.down
+  apply qA batch11991885_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n12576855 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1),(43,1)],12576855,23113728,96,primeAtlas.drop 12⟩
-private abbrev c12576855 := children 5 n12576855
-private def batch12576855_0 : PLift (childSlice13 (accepts 6) c12576855 0 1) := PLift.up <| by decide +kernel
-private def batch12576855_1 : PLift (childSlice13 (accepts 6) c12576855 1 2) := PLift.up <| by decide +kernel
-private def batch12576855_3 : PLift (childSlice13 (accepts 6) c12576855 3 2) := PLift.up <| by decide +kernel
+private def n12576855 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(37,1),(43,1)],12576855,23113728,96,qE.drop 12⟩
+private abbrev c12576855 := qG 5 n12576855
+private def batch12576855_0 : PLift (qB (accepts 6) c12576855 0 1) := PLift.up <| by decide +kernel
+private def batch12576855_1 : PLift (qB (accepts 6) c12576855 1 2) := PLift.up <| by decide +kernel
+private def batch12576855_3 : PLift (qB (accepts 6) c12576855 3 2) := PLift.up <| by decide +kernel
 private def closed12576855 : PLift (accepts 7 n12576855 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12576855_0.down
-  apply suffixOfSlice13 batch12576855_1.down
-  apply suffixOfSlice13 batch12576855_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12576855_0.down
+  apply qA batch12576855_1.down
+  apply qA batch12576855_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch292485_0 : PLift (childSlice13 (accepts 7) c292485 0 1) := PLift.up <| sliceOne13 (x := n11991885) (by decide +kernel) closed11991885.down
-private def batch292485_1 : PLift (childSlice13 (accepts 7) c292485 1 1) := PLift.up <| by decide +kernel
-private def batch292485_2 : PLift (childSlice13 (accepts 7) c292485 2 1) := PLift.up <| sliceOne13 (x := n12576855) (by decide +kernel) closed12576855.down
-private def batch292485_3 : PLift (childSlice13 (accepts 7) c292485 3 1) := PLift.up <| by decide +kernel
-private def batch292485_4 : PLift (childSlice13 (accepts 7) c292485 4 2) := PLift.up <| by decide +kernel
+private def batch292485_0 : PLift (qB (accepts 7) c292485 0 1) := PLift.up <| qF (x := n11991885) (by decide +kernel) closed11991885.down
+private def batch292485_1 : PLift (qB (accepts 7) c292485 1 1) := PLift.up <| by decide +kernel
+private def batch292485_2 : PLift (qB (accepts 7) c292485 2 1) := PLift.up <| qF (x := n12576855) (by decide +kernel) closed12576855.down
+private def batch292485_3 : PLift (qB (accepts 7) c292485 3 1) := PLift.up <| by decide +kernel
+private def batch292485_4 : PLift (qB (accepts 7) c292485 4 2) := PLift.up <| by decide +kernel
 private def closed292485 : PLift (accepts 8 n292485 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch292485_0.down
-  apply suffixOfSlice13 batch292485_1.down
-  apply suffixOfSlice13 batch292485_2.down
-  apply suffixOfSlice13 batch292485_3.down
-  apply suffixOfSlice13 batch292485_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch292485_0.down
+  apply qA batch292485_1.down
+  apply qA batch292485_2.down
+  apply qA batch292485_3.down
+  apply qA batch292485_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n324105 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(41,1)],324105,580608,44,primeAtlas.drop 11⟩
-private abbrev c324105 := children 6 n324105
-private def n13936515 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(41,1),(43,1)],13936515,25546752,44,primeAtlas.drop 12⟩
-private abbrev c13936515 := children 5 n13936515
-private def batch13936515_0 : PLift (childSlice13 (accepts 6) c13936515 0 1) := PLift.up <| by decide +kernel
-private def batch13936515_1 : PLift (childSlice13 (accepts 6) c13936515 1 4) := PLift.up <| by decide +kernel
+private def n324105 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(41,1)],324105,580608,44,qE.drop 11⟩
+private abbrev c324105 := qG 6 n324105
+private def n13936515 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(31,1),(41,1),(43,1)],13936515,25546752,44,qE.drop 12⟩
+private abbrev c13936515 := qG 5 n13936515
+private def batch13936515_0 : PLift (qB (accepts 6) c13936515 0 1) := PLift.up <| by decide +kernel
+private def batch13936515_1 : PLift (qB (accepts 6) c13936515 1 4) := PLift.up <| by decide +kernel
 private def closed13936515 : PLift (accepts 7 n13936515 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch13936515_0.down
-  apply suffixOfSlice13 batch13936515_1.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch13936515_0.down
+  apply qA batch13936515_1.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch324105_0 : PLift (childSlice13 (accepts 7) c324105 0 1) := PLift.up <| sliceOne13 (x := n13936515) (by decide +kernel) closed13936515.down
-private def batch324105_1 : PLift (childSlice13 (accepts 7) c324105 1 1) := PLift.up <| by decide +kernel
-private def batch324105_2 : PLift (childSlice13 (accepts 7) c324105 2 2) := PLift.up <| by decide +kernel
+private def batch324105_0 : PLift (qB (accepts 7) c324105 0 1) := PLift.up <| qF (x := n13936515) (by decide +kernel) closed13936515.down
+private def batch324105_1 : PLift (qB (accepts 7) c324105 1 1) := PLift.up <| by decide +kernel
+private def batch324105_2 : PLift (qB (accepts 7) c324105 2 2) := PLift.up <| by decide +kernel
 private def closed324105 : PLift (accepts 8 n324105 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch324105_0.down
-  apply suffixOfSlice13 batch324105_1.down
-  apply suffixOfSlice13 batch324105_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch324105_0.down
+  apply qA batch324105_1.down
+  apply qA batch324105_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch7905_0 : PLift (childSlice13 (accepts 8) c7905 0 1) := PLift.up <| sliceOne13 (x := n292485) (by decide +kernel) closed292485.down
-private def batch7905_1 : PLift (childSlice13 (accepts 8) c7905 1 1) := PLift.up <| by decide +kernel
-private def batch7905_2 : PLift (childSlice13 (accepts 8) c7905 2 1) := PLift.up <| sliceOne13 (x := n324105) (by decide +kernel) closed324105.down
-private def batch7905_3 : PLift (childSlice13 (accepts 8) c7905 3 1) := PLift.up <| by decide +kernel
-private def batch7905_4 : PLift (childSlice13 (accepts 8) c7905 4 1) := PLift.up <| by decide +kernel
+private def batch7905_0 : PLift (qB (accepts 8) c7905 0 1) := PLift.up <| qF (x := n292485) (by decide +kernel) closed292485.down
+private def batch7905_1 : PLift (qB (accepts 8) c7905 1 1) := PLift.up <| by decide +kernel
+private def batch7905_2 : PLift (qB (accepts 8) c7905 2 1) := PLift.up <| qF (x := n324105) (by decide +kernel) closed324105.down
+private def batch7905_3 : PLift (qB (accepts 8) c7905 3 1) := PLift.up <| by decide +kernel
+private def batch7905_4 : PLift (qB (accepts 8) c7905 4 1) := PLift.up <| by decide +kernel
 private def closed7905 : PLift (accepts 9 n7905 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch7905_0.down
-  apply suffixOfSlice13 batch7905_1.down
-  apply suffixOfSlice13 batch7905_2.down
-  apply suffixOfSlice13 batch7905_3.down
-  apply suffixOfSlice13 batch7905_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch7905_0.down
+  apply qA batch7905_1.down
+  apply qA batch7905_2.down
+  apply qA batch7905_3.down
+  apply qA batch7905_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n9435 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(37,1)],9435,16416,0,primeAtlas.drop 10⟩
-private abbrev c9435 := children 7 n9435
-private def n386835 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(37,1),(41,1)],386835,689472,81,primeAtlas.drop 11⟩
-private abbrev c386835 := children 6 n386835
-private def batch386835_0 : PLift (childSlice13 (accepts 7) c386835 0 1) := PLift.up <| by decide +kernel
-private def batch386835_1 : PLift (childSlice13 (accepts 7) c386835 1 1) := PLift.up <| by decide +kernel
-private def batch386835_2 : PLift (childSlice13 (accepts 7) c386835 2 1) := PLift.up <| by decide +kernel
+private def n9435 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(37,1)],9435,16416,0,qE.drop 10⟩
+private abbrev c9435 := qG 7 n9435
+private def n386835 : KernelNode13 := ⟨[(3,1),(5,1),(17,1),(37,1),(41,1)],386835,689472,81,qE.drop 11⟩
+private abbrev c386835 := qG 6 n386835
+private def batch386835_0 : PLift (qB (accepts 7) c386835 0 1) := PLift.up <| by decide +kernel
+private def batch386835_1 : PLift (qB (accepts 7) c386835 1 1) := PLift.up <| by decide +kernel
+private def batch386835_2 : PLift (qB (accepts 7) c386835 2 1) := PLift.up <| by decide +kernel
 private def closed386835 : PLift (accepts 8 n386835 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch386835_0.down
-  apply suffixOfSlice13 batch386835_1.down
-  apply suffixOfSlice13 batch386835_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch386835_0.down
+  apply qA batch386835_1.down
+  apply qA batch386835_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch9435_0 : PLift (childSlice13 (accepts 8) c9435 0 1) := PLift.up <| sliceOne13 (x := n386835) (by decide +kernel) closed386835.down
-private def batch9435_1 : PLift (childSlice13 (accepts 8) c9435 1 1) := PLift.up <| by decide +kernel
-private def batch9435_2 : PLift (childSlice13 (accepts 8) c9435 2 1) := PLift.up <| by decide +kernel
+private def batch9435_0 : PLift (qB (accepts 8) c9435 0 1) := PLift.up <| qF (x := n386835) (by decide +kernel) closed386835.down
+private def batch9435_1 : PLift (qB (accepts 8) c9435 1 1) := PLift.up <| by decide +kernel
+private def batch9435_2 : PLift (qB (accepts 8) c9435 2 1) := PLift.up <| by decide +kernel
 private def closed9435 : PLift (accepts 9 n9435 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch9435_0.down
-  apply suffixOfSlice13 batch9435_1.down
-  apply suffixOfSlice13 batch9435_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch9435_0.down
+  apply qA batch9435_1.down
+  apply qA batch9435_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch255_0 : PLift (childSlice13 (accepts 9) c255 0 1) := PLift.up <| sliceOne13 (x := n4845) (by decide +kernel) closed4845.down
-private def batch255_1 : PLift (childSlice13 (accepts 9) c255 1 2) := PLift.up <| by decide +kernel
-private def batch255_3 : PLift (childSlice13 (accepts 9) c255 3 1) := PLift.up <| sliceOne13 (x := n5865) (by decide +kernel) closed5865.down
-private def batch255_4 : PLift (childSlice13 (accepts 9) c255 4 3) := PLift.up <| by decide +kernel
-private def batch255_7 : PLift (childSlice13 (accepts 9) c255 7 1) := PLift.up <| sliceOne13 (x := n7905) (by decide +kernel) closed7905.down
-private def batch255_8 : PLift (childSlice13 (accepts 9) c255 8 1) := PLift.up <| by decide +kernel
-private def batch255_9 : PLift (childSlice13 (accepts 9) c255 9 1) := PLift.up <| sliceOne13 (x := n9435) (by decide +kernel) closed9435.down
-private def batch255_10 : PLift (childSlice13 (accepts 9) c255 10 1) := PLift.up <| by decide +kernel
+private def batch255_0 : PLift (qB (accepts 9) c255 0 1) := PLift.up <| qF (x := n4845) (by decide +kernel) closed4845.down
+private def batch255_1 : PLift (qB (accepts 9) c255 1 2) := PLift.up <| by decide +kernel
+private def batch255_3 : PLift (qB (accepts 9) c255 3 1) := PLift.up <| qF (x := n5865) (by decide +kernel) closed5865.down
+private def batch255_4 : PLift (qB (accepts 9) c255 4 3) := PLift.up <| by decide +kernel
+private def batch255_7 : PLift (qB (accepts 9) c255 7 1) := PLift.up <| qF (x := n7905) (by decide +kernel) closed7905.down
+private def batch255_8 : PLift (qB (accepts 9) c255 8 1) := PLift.up <| by decide +kernel
+private def batch255_9 : PLift (qB (accepts 9) c255 9 1) := PLift.up <| qF (x := n9435) (by decide +kernel) closed9435.down
+private def batch255_10 : PLift (qB (accepts 9) c255 10 1) := PLift.up <| by decide +kernel
 private def closed255 : PLift (accepts 10 n255 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch255_0.down
-  apply suffixOfSlice13 batch255_1.down
-  apply suffixOfSlice13 batch255_3.down
-  apply suffixOfSlice13 batch255_4.down
-  apply suffixOfSlice13 batch255_7.down
-  apply suffixOfSlice13 batch255_8.down
-  apply suffixOfSlice13 batch255_9.down
-  apply suffixOfSlice13 batch255_10.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch255_0.down
+  apply qA batch255_1.down
+  apply qA batch255_3.down
+  apply qA batch255_4.down
+  apply qA batch255_7.down
+  apply qA batch255_8.down
+  apply qA batch255_9.down
+  apply qA batch255_10.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n4335 : KernelNode13 := ⟨[(3,1),(5,1),(17,2)],4335,7368,0,primeAtlas.drop 5⟩
-private abbrev c4335 := children 8 n4335
-private def batch4335_0 : PLift (childSlice13 (accepts 9) c4335 0 3) := PLift.up <| by decide +kernel
-private def batch4335_3 : PLift (childSlice13 (accepts 9) c4335 3 3) := PLift.up <| by decide +kernel
+private def n4335 : KernelNode13 := ⟨[(3,1),(5,1),(17,2)],4335,7368,0,qE.drop 5⟩
+private abbrev c4335 := qG 8 n4335
+private def batch4335_0 : PLift (qB (accepts 9) c4335 0 3) := PLift.up <| by decide +kernel
+private def batch4335_3 : PLift (qB (accepts 9) c4335 3 3) := PLift.up <| by decide +kernel
 private def closed4335 : PLift (accepts 10 n4335 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch4335_0.down
-  apply suffixOfSlice13 batch4335_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch4335_0.down
+  apply qA batch4335_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n285 : KernelNode13 := ⟨[(3,1),(5,1),(19,1)],285,480,0,primeAtlas.drop 6⟩
-private abbrev c285 := children 8 n285
-private def n6555 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1)],6555,11520,0,primeAtlas.drop 7⟩
-private abbrev c6555 := children 7 n6555
-private def n203205 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1)],203205,368640,68,primeAtlas.drop 9⟩
-private abbrev c203205 := children 6 n203205
-private def n8331405 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(41,1)],8331405,15482880,68,primeAtlas.drop 11⟩
-private abbrev c8331405 := children 5 n8331405
-private def n358250415 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(41,1),(43,1)],358250415,681246720,68,primeAtlas.drop 12⟩
-private abbrev c358250415 := children 4 n358250415
-private def batch358250415_0 : PLift (childSlice13 (accepts 5) c358250415 0 12) := PLift.up <| by decide +kernel
-private def batch358250415_12 : PLift (childSlice13 (accepts 5) c358250415 12 2) := PLift.up <| by decide +kernel
+private def n285 : KernelNode13 := ⟨[(3,1),(5,1),(19,1)],285,480,0,qE.drop 6⟩
+private abbrev c285 := qG 8 n285
+private def n6555 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1)],6555,11520,0,qE.drop 7⟩
+private abbrev c6555 := qG 7 n6555
+private def n203205 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1)],203205,368640,68,qE.drop 9⟩
+private abbrev c203205 := qG 6 n203205
+private def n8331405 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(41,1)],8331405,15482880,68,qE.drop 11⟩
+private abbrev c8331405 := qG 5 n8331405
+private def n358250415 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(41,1),(43,1)],358250415,681246720,68,qE.drop 12⟩
+private abbrev c358250415 := qG 4 n358250415
+private def batch358250415_0 : PLift (qB (accepts 5) c358250415 0 12) := PLift.up <| by decide +kernel
+private def batch358250415_12 : PLift (qB (accepts 5) c358250415 12 2) := PLift.up <| by decide +kernel
 private def closed358250415 : PLift (accepts 6 n358250415 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch358250415_0.down
-  apply suffixOfSlice13 batch358250415_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch358250415_0.down
+  apply qA batch358250415_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def batch8331405_0 : PLift (childSlice13 (accepts 6) c8331405 0 1) := PLift.up <| sliceOne13 (x := n358250415) (by decide +kernel) closed358250415.down
-private def batch8331405_1 : PLift (childSlice13 (accepts 6) c8331405 1 1) := PLift.up <| by decide +kernel
-private def batch8331405_2 : PLift (childSlice13 (accepts 6) c8331405 2 1) := PLift.up <| by decide +kernel
-private def batch8331405_3 : PLift (childSlice13 (accepts 6) c8331405 3 1) := PLift.up <| by decide +kernel
-private def batch8331405_4 : PLift (childSlice13 (accepts 6) c8331405 4 2) := PLift.up <| by decide +kernel
-private def batch8331405_6 : PLift (childSlice13 (accepts 6) c8331405 6 2) := PLift.up <| by decide +kernel
-private def batch8331405_8 : PLift (childSlice13 (accepts 6) c8331405 8 2) := PLift.up <| by decide +kernel
+private def batch8331405_0 : PLift (qB (accepts 6) c8331405 0 1) := PLift.up <| qF (x := n358250415) (by decide +kernel) closed358250415.down
+private def batch8331405_1 : PLift (qB (accepts 6) c8331405 1 1) := PLift.up <| by decide +kernel
+private def batch8331405_2 : PLift (qB (accepts 6) c8331405 2 1) := PLift.up <| by decide +kernel
+private def batch8331405_3 : PLift (qB (accepts 6) c8331405 3 1) := PLift.up <| by decide +kernel
+private def batch8331405_4 : PLift (qB (accepts 6) c8331405 4 2) := PLift.up <| by decide +kernel
+private def batch8331405_6 : PLift (qB (accepts 6) c8331405 6 2) := PLift.up <| by decide +kernel
+private def batch8331405_8 : PLift (qB (accepts 6) c8331405 8 2) := PLift.up <| by decide +kernel
 private def closed8331405 : PLift (accepts 7 n8331405 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch8331405_0.down
-  apply suffixOfSlice13 batch8331405_1.down
-  apply suffixOfSlice13 batch8331405_2.down
-  apply suffixOfSlice13 batch8331405_3.down
-  apply suffixOfSlice13 batch8331405_4.down
-  apply suffixOfSlice13 batch8331405_6.down
-  apply suffixOfSlice13 batch8331405_8.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch8331405_0.down
+  apply qA batch8331405_1.down
+  apply qA batch8331405_2.down
+  apply qA batch8331405_3.down
+  apply qA batch8331405_4.down
+  apply qA batch8331405_6.down
+  apply qA batch8331405_8.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n8737815 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(43,1)],8737815,16220160,68,primeAtlas.drop 12⟩
-private abbrev c8737815 := children 5 n8737815
-private def batch8737815_0 : PLift (childSlice13 (accepts 6) c8737815 0 1) := PLift.up <| by decide +kernel
-private def batch8737815_1 : PLift (childSlice13 (accepts 6) c8737815 1 1) := PLift.up <| by decide +kernel
-private def batch8737815_2 : PLift (childSlice13 (accepts 6) c8737815 2 2) := PLift.up <| by decide +kernel
-private def batch8737815_4 : PLift (childSlice13 (accepts 6) c8737815 4 2) := PLift.up <| by decide +kernel
-private def batch8737815_6 : PLift (childSlice13 (accepts 6) c8737815 6 2) := PLift.up <| by decide +kernel
+private def n8737815 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(43,1)],8737815,16220160,68,qE.drop 12⟩
+private abbrev c8737815 := qG 5 n8737815
+private def batch8737815_0 : PLift (qB (accepts 6) c8737815 0 1) := PLift.up <| by decide +kernel
+private def batch8737815_1 : PLift (qB (accepts 6) c8737815 1 1) := PLift.up <| by decide +kernel
+private def batch8737815_2 : PLift (qB (accepts 6) c8737815 2 2) := PLift.up <| by decide +kernel
+private def batch8737815_4 : PLift (qB (accepts 6) c8737815 4 2) := PLift.up <| by decide +kernel
+private def batch8737815_6 : PLift (qB (accepts 6) c8737815 6 2) := PLift.up <| by decide +kernel
 private def closed8737815 : PLift (accepts 7 n8737815 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch8737815_0.down
-  apply suffixOfSlice13 batch8737815_1.down
-  apply suffixOfSlice13 batch8737815_2.down
-  apply suffixOfSlice13 batch8737815_4.down
-  apply suffixOfSlice13 batch8737815_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch8737815_0.down
+  apply qA batch8737815_1.down
+  apply qA batch8737815_2.down
+  apply qA batch8737815_4.down
+  apply qA batch8737815_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n9550635 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(47,1)],9550635,17694720,68,primeAtlas.drop 13⟩
-private abbrev c9550635 := children 5 n9550635
-private def batch9550635_0 : PLift (childSlice13 (accepts 6) c9550635 0 1) := PLift.up <| by decide +kernel
-private def batch9550635_1 : PLift (childSlice13 (accepts 6) c9550635 1 2) := PLift.up <| by decide +kernel
-private def batch9550635_3 : PLift (childSlice13 (accepts 6) c9550635 3 3) := PLift.up <| by decide +kernel
+private def n9550635 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(47,1)],9550635,17694720,68,qE.drop 13⟩
+private abbrev c9550635 := qG 5 n9550635
+private def batch9550635_0 : PLift (qB (accepts 6) c9550635 0 1) := PLift.up <| by decide +kernel
+private def batch9550635_1 : PLift (qB (accepts 6) c9550635 1 2) := PLift.up <| by decide +kernel
+private def batch9550635_3 : PLift (qB (accepts 6) c9550635 3 3) := PLift.up <| by decide +kernel
 private def closed9550635 : PLift (accepts 7 n9550635 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch9550635_0.down
-  apply suffixOfSlice13 batch9550635_1.down
-  apply suffixOfSlice13 batch9550635_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch9550635_0.down
+  apply qA batch9550635_1.down
+  apply qA batch9550635_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n10769865 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(53,1)],10769865,19906560,68,primeAtlas.drop 14⟩
-private abbrev c10769865 := children 5 n10769865
-private def batch10769865_0 : PLift (childSlice13 (accepts 6) c10769865 0 3) := PLift.up <| by decide +kernel
-private def batch10769865_3 : PLift (childSlice13 (accepts 6) c10769865 3 2) := PLift.up <| by decide +kernel
+private def n10769865 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(31,1),(53,1)],10769865,19906560,68,qE.drop 14⟩
+private abbrev c10769865 := qG 5 n10769865
+private def batch10769865_0 : PLift (qB (accepts 6) c10769865 0 3) := PLift.up <| by decide +kernel
+private def batch10769865_3 : PLift (qB (accepts 6) c10769865 3 2) := PLift.up <| by decide +kernel
 private def closed10769865 : PLift (accepts 7 n10769865 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch10769865_0.down
-  apply suffixOfSlice13 batch10769865_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch10769865_0.down
+  apply qA batch10769865_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch203205_0 : PLift (childSlice13 (accepts 7) c203205 0 2) := PLift.up <| by decide +kernel
-private def batch203205_2 : PLift (childSlice13 (accepts 7) c203205 2 1) := PLift.up <| sliceOne13 (x := n8331405) (by decide +kernel) closed8331405.down
-private def batch203205_3 : PLift (childSlice13 (accepts 7) c203205 3 1) := PLift.up <| by decide +kernel
-private def batch203205_4 : PLift (childSlice13 (accepts 7) c203205 4 1) := PLift.up <| sliceOne13 (x := n8737815) (by decide +kernel) closed8737815.down
-private def batch203205_5 : PLift (childSlice13 (accepts 7) c203205 5 1) := PLift.up <| sliceOne13 (x := n9550635) (by decide +kernel) closed9550635.down
-private def batch203205_6 : PLift (childSlice13 (accepts 7) c203205 6 1) := PLift.up <| sliceOne13 (x := n10769865) (by decide +kernel) closed10769865.down
-private def batch203205_7 : PLift (childSlice13 (accepts 7) c203205 7 3) := PLift.up <| by decide +kernel
+private def batch203205_0 : PLift (qB (accepts 7) c203205 0 2) := PLift.up <| by decide +kernel
+private def batch203205_2 : PLift (qB (accepts 7) c203205 2 1) := PLift.up <| qF (x := n8331405) (by decide +kernel) closed8331405.down
+private def batch203205_3 : PLift (qB (accepts 7) c203205 3 1) := PLift.up <| by decide +kernel
+private def batch203205_4 : PLift (qB (accepts 7) c203205 4 1) := PLift.up <| qF (x := n8737815) (by decide +kernel) closed8737815.down
+private def batch203205_5 : PLift (qB (accepts 7) c203205 5 1) := PLift.up <| qF (x := n9550635) (by decide +kernel) closed9550635.down
+private def batch203205_6 : PLift (qB (accepts 7) c203205 6 1) := PLift.up <| qF (x := n10769865) (by decide +kernel) closed10769865.down
+private def batch203205_7 : PLift (qB (accepts 7) c203205 7 3) := PLift.up <| by decide +kernel
 private def closed203205 : PLift (accepts 8 n203205 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch203205_0.down
-  apply suffixOfSlice13 batch203205_2.down
-  apply suffixOfSlice13 batch203205_3.down
-  apply suffixOfSlice13 batch203205_4.down
-  apply suffixOfSlice13 batch203205_5.down
-  apply suffixOfSlice13 batch203205_6.down
-  apply suffixOfSlice13 batch203205_7.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch203205_0.down
+  apply qA batch203205_2.down
+  apply qA batch203205_3.down
+  apply qA batch203205_4.down
+  apply qA batch203205_5.down
+  apply qA batch203205_6.down
+  apply qA batch203205_7.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n268755 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1)],268755,483840,72,primeAtlas.drop 11⟩
-private abbrev c268755 := children 6 n268755
-private def n11556465 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1),(43,1)],11556465,21288960,72,primeAtlas.drop 12⟩
-private abbrev c11556465 := children 5 n11556465
-private def batch11556465_0 : PLift (childSlice13 (accepts 6) c11556465 0 1) := PLift.up <| by decide +kernel
-private def batch11556465_1 : PLift (childSlice13 (accepts 6) c11556465 1 1) := PLift.up <| by decide +kernel
-private def batch11556465_2 : PLift (childSlice13 (accepts 6) c11556465 2 2) := PLift.up <| by decide +kernel
-private def batch11556465_4 : PLift (childSlice13 (accepts 6) c11556465 4 2) := PLift.up <| by decide +kernel
+private def n268755 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1)],268755,483840,72,qE.drop 11⟩
+private abbrev c268755 := qG 6 n268755
+private def n11556465 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1),(43,1)],11556465,21288960,72,qE.drop 12⟩
+private abbrev c11556465 := qG 5 n11556465
+private def batch11556465_0 : PLift (qB (accepts 6) c11556465 0 1) := PLift.up <| by decide +kernel
+private def batch11556465_1 : PLift (qB (accepts 6) c11556465 1 1) := PLift.up <| by decide +kernel
+private def batch11556465_2 : PLift (qB (accepts 6) c11556465 2 2) := PLift.up <| by decide +kernel
+private def batch11556465_4 : PLift (qB (accepts 6) c11556465 4 2) := PLift.up <| by decide +kernel
 private def closed11556465 : PLift (accepts 7 n11556465 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch11556465_0.down
-  apply suffixOfSlice13 batch11556465_1.down
-  apply suffixOfSlice13 batch11556465_2.down
-  apply suffixOfSlice13 batch11556465_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch11556465_0.down
+  apply qA batch11556465_1.down
+  apply qA batch11556465_2.down
+  apply qA batch11556465_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n12631485 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1),(47,1)],12631485,23224320,72,primeAtlas.drop 13⟩
-private abbrev c12631485 := children 5 n12631485
-private def batch12631485_0 : PLift (childSlice13 (accepts 6) c12631485 0 2) := PLift.up <| by decide +kernel
-private def batch12631485_2 : PLift (childSlice13 (accepts 6) c12631485 2 3) := PLift.up <| by decide +kernel
+private def n12631485 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(41,1),(47,1)],12631485,23224320,72,qE.drop 13⟩
+private abbrev c12631485 := qG 5 n12631485
+private def batch12631485_0 : PLift (qB (accepts 6) c12631485 0 2) := PLift.up <| by decide +kernel
+private def batch12631485_2 : PLift (qB (accepts 6) c12631485 2 3) := PLift.up <| by decide +kernel
 private def closed12631485 : PLift (accepts 7 n12631485 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch12631485_0.down
-  apply suffixOfSlice13 batch12631485_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch12631485_0.down
+  apply qA batch12631485_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch268755_0 : PLift (childSlice13 (accepts 7) c268755 0 1) := PLift.up <| sliceOne13 (x := n11556465) (by decide +kernel) closed11556465.down
-private def batch268755_1 : PLift (childSlice13 (accepts 7) c268755 1 1) := PLift.up <| sliceOne13 (x := n12631485) (by decide +kernel) closed12631485.down
-private def batch268755_2 : PLift (childSlice13 (accepts 7) c268755 2 1) := PLift.up <| by decide +kernel
-private def batch268755_3 : PLift (childSlice13 (accepts 7) c268755 3 2) := PLift.up <| by decide +kernel
+private def batch268755_0 : PLift (qB (accepts 7) c268755 0 1) := PLift.up <| qF (x := n11556465) (by decide +kernel) closed11556465.down
+private def batch268755_1 : PLift (qB (accepts 7) c268755 1 1) := PLift.up <| qF (x := n12631485) (by decide +kernel) closed12631485.down
+private def batch268755_2 : PLift (qB (accepts 7) c268755 2 1) := PLift.up <| by decide +kernel
+private def batch268755_3 : PLift (qB (accepts 7) c268755 3 2) := PLift.up <| by decide +kernel
 private def closed268755 : PLift (accepts 8 n268755 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch268755_0.down
-  apply suffixOfSlice13 batch268755_1.down
-  apply suffixOfSlice13 batch268755_2.down
-  apply suffixOfSlice13 batch268755_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch268755_0.down
+  apply qA batch268755_1.down
+  apply qA batch268755_2.down
+  apply qA batch268755_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n281865 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(43,1)],281865,506880,57,primeAtlas.drop 12⟩
-private abbrev c281865 := children 6 n281865
-private def n13247655 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(43,1),(47,1)],13247655,24330240,57,primeAtlas.drop 13⟩
-private abbrev c13247655 := children 5 n13247655
-private def batch13247655_0 : PLift (childSlice13 (accepts 6) c13247655 0 2) := PLift.up <| by decide +kernel
-private def batch13247655_2 : PLift (childSlice13 (accepts 6) c13247655 2 2) := PLift.up <| by decide +kernel
+private def n281865 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(43,1)],281865,506880,57,qE.drop 12⟩
+private abbrev c281865 := qG 6 n281865
+private def n13247655 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(23,1),(43,1),(47,1)],13247655,24330240,57,qE.drop 13⟩
+private abbrev c13247655 := qG 5 n13247655
+private def batch13247655_0 : PLift (qB (accepts 6) c13247655 0 2) := PLift.up <| by decide +kernel
+private def batch13247655_2 : PLift (qB (accepts 6) c13247655 2 2) := PLift.up <| by decide +kernel
 private def closed13247655 : PLift (accepts 7 n13247655 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch13247655_0.down
-  apply suffixOfSlice13 batch13247655_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch13247655_0.down
+  apply qA batch13247655_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch281865_0 : PLift (childSlice13 (accepts 7) c281865 0 1) := PLift.up <| sliceOne13 (x := n13247655) (by decide +kernel) closed13247655.down
-private def batch281865_1 : PLift (childSlice13 (accepts 7) c281865 1 1) := PLift.up <| by decide +kernel
-private def batch281865_2 : PLift (childSlice13 (accepts 7) c281865 2 1) := PLift.up <| by decide +kernel
+private def batch281865_0 : PLift (qB (accepts 7) c281865 0 1) := PLift.up <| qF (x := n13247655) (by decide +kernel) closed13247655.down
+private def batch281865_1 : PLift (qB (accepts 7) c281865 1 1) := PLift.up <| by decide +kernel
+private def batch281865_2 : PLift (qB (accepts 7) c281865 2 1) := PLift.up <| by decide +kernel
 private def closed281865 : PLift (accepts 8 n281865 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch281865_0.down
-  apply suffixOfSlice13 batch281865_1.down
-  apply suffixOfSlice13 batch281865_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch281865_0.down
+  apply qA batch281865_1.down
+  apply qA batch281865_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch6555_0 : PLift (childSlice13 (accepts 8) c6555 0 2) := PLift.up <| by decide +kernel
-private def batch6555_2 : PLift (childSlice13 (accepts 8) c6555 2 1) := PLift.up <| sliceOne13 (x := n203205) (by decide +kernel) closed203205.down
-private def batch6555_3 : PLift (childSlice13 (accepts 8) c6555 3 3) := PLift.up <| by decide +kernel
-private def batch6555_6 : PLift (childSlice13 (accepts 8) c6555 6 1) := PLift.up <| sliceOne13 (x := n268755) (by decide +kernel) closed268755.down
-private def batch6555_7 : PLift (childSlice13 (accepts 8) c6555 7 1) := PLift.up <| sliceOne13 (x := n281865) (by decide +kernel) closed281865.down
-private def batch6555_8 : PLift (childSlice13 (accepts 8) c6555 8 1) := PLift.up <| by decide +kernel
-private def batch6555_9 : PLift (childSlice13 (accepts 8) c6555 9 1) := PLift.up <| by decide +kernel
+private def batch6555_0 : PLift (qB (accepts 8) c6555 0 2) := PLift.up <| by decide +kernel
+private def batch6555_2 : PLift (qB (accepts 8) c6555 2 1) := PLift.up <| qF (x := n203205) (by decide +kernel) closed203205.down
+private def batch6555_3 : PLift (qB (accepts 8) c6555 3 3) := PLift.up <| by decide +kernel
+private def batch6555_6 : PLift (qB (accepts 8) c6555 6 1) := PLift.up <| qF (x := n268755) (by decide +kernel) closed268755.down
+private def batch6555_7 : PLift (qB (accepts 8) c6555 7 1) := PLift.up <| qF (x := n281865) (by decide +kernel) closed281865.down
+private def batch6555_8 : PLift (qB (accepts 8) c6555 8 1) := PLift.up <| by decide +kernel
+private def batch6555_9 : PLift (qB (accepts 8) c6555 9 1) := PLift.up <| by decide +kernel
 private def closed6555 : PLift (accepts 9 n6555 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch6555_0.down
-  apply suffixOfSlice13 batch6555_2.down
-  apply suffixOfSlice13 batch6555_3.down
-  apply suffixOfSlice13 batch6555_6.down
-  apply suffixOfSlice13 batch6555_7.down
-  apply suffixOfSlice13 batch6555_8.down
-  apply suffixOfSlice13 batch6555_9.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch6555_0.down
+  apply qA batch6555_2.down
+  apply qA batch6555_3.down
+  apply qA batch6555_6.down
+  apply qA batch6555_7.down
+  apply qA batch6555_8.down
+  apply qA batch6555_9.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n8835 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(31,1)],8835,15360,0,primeAtlas.drop 9⟩
-private abbrev c8835 := children 7 n8835
-private def n362235 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(31,1),(41,1)],362235,645120,106,primeAtlas.drop 11⟩
-private abbrev c362235 := children 6 n362235
-private def batch362235_0 : PLift (childSlice13 (accepts 7) c362235 0 1) := PLift.up <| by decide +kernel
-private def batch362235_1 : PLift (childSlice13 (accepts 7) c362235 1 2) := PLift.up <| by decide +kernel
+private def n8835 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(31,1)],8835,15360,0,qE.drop 9⟩
+private abbrev c8835 := qG 7 n8835
+private def n362235 : KernelNode13 := ⟨[(3,1),(5,1),(19,1),(31,1),(41,1)],362235,645120,106,qE.drop 11⟩
+private abbrev c362235 := qG 6 n362235
+private def batch362235_0 : PLift (qB (accepts 7) c362235 0 1) := PLift.up <| by decide +kernel
+private def batch362235_1 : PLift (qB (accepts 7) c362235 1 2) := PLift.up <| by decide +kernel
 private def closed362235 : PLift (accepts 8 n362235 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch362235_0.down
-  apply suffixOfSlice13 batch362235_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch362235_0.down
+  apply qA batch362235_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch8835_0 : PLift (childSlice13 (accepts 8) c8835 0 2) := PLift.up <| by decide +kernel
-private def batch8835_2 : PLift (childSlice13 (accepts 8) c8835 2 1) := PLift.up <| sliceOne13 (x := n362235) (by decide +kernel) closed362235.down
-private def batch8835_3 : PLift (childSlice13 (accepts 8) c8835 3 1) := PLift.up <| by decide +kernel
-private def batch8835_4 : PLift (childSlice13 (accepts 8) c8835 4 1) := PLift.up <| by decide +kernel
+private def batch8835_0 : PLift (qB (accepts 8) c8835 0 2) := PLift.up <| by decide +kernel
+private def batch8835_2 : PLift (qB (accepts 8) c8835 2 1) := PLift.up <| qF (x := n362235) (by decide +kernel) closed362235.down
+private def batch8835_3 : PLift (qB (accepts 8) c8835 3 1) := PLift.up <| by decide +kernel
+private def batch8835_4 : PLift (qB (accepts 8) c8835 4 1) := PLift.up <| by decide +kernel
 private def closed8835 : PLift (accepts 9 n8835 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch8835_0.down
-  apply suffixOfSlice13 batch8835_2.down
-  apply suffixOfSlice13 batch8835_3.down
-  apply suffixOfSlice13 batch8835_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch8835_0.down
+  apply qA batch8835_2.down
+  apply qA batch8835_3.down
+  apply qA batch8835_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch285_0 : PLift (childSlice13 (accepts 9) c285 0 1) := PLift.up <| sliceOne13 (x := n6555) (by decide +kernel) closed6555.down
-private def batch285_1 : PLift (childSlice13 (accepts 9) c285 1 1) := PLift.up <| by decide +kernel
-private def batch285_2 : PLift (childSlice13 (accepts 9) c285 2 2) := PLift.up <| by decide +kernel
-private def batch285_4 : PLift (childSlice13 (accepts 9) c285 4 1) := PLift.up <| sliceOne13 (x := n8835) (by decide +kernel) closed8835.down
-private def batch285_5 : PLift (childSlice13 (accepts 9) c285 5 3) := PLift.up <| by decide +kernel
+private def batch285_0 : PLift (qB (accepts 9) c285 0 1) := PLift.up <| qF (x := n6555) (by decide +kernel) closed6555.down
+private def batch285_1 : PLift (qB (accepts 9) c285 1 1) := PLift.up <| by decide +kernel
+private def batch285_2 : PLift (qB (accepts 9) c285 2 2) := PLift.up <| by decide +kernel
+private def batch285_4 : PLift (qB (accepts 9) c285 4 1) := PLift.up <| qF (x := n8835) (by decide +kernel) closed8835.down
+private def batch285_5 : PLift (qB (accepts 9) c285 5 3) := PLift.up <| by decide +kernel
 private def closed285 : PLift (accepts 10 n285 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch285_0.down
-  apply suffixOfSlice13 batch285_1.down
-  apply suffixOfSlice13 batch285_2.down
-  apply suffixOfSlice13 batch285_4.down
-  apply suffixOfSlice13 batch285_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch285_0.down
+  apply qA batch285_1.down
+  apply qA batch285_2.down
+  apply qA batch285_4.down
+  apply qA batch285_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n345 : KernelNode13 := ⟨[(3,1),(5,1),(23,1)],345,576,0,primeAtlas.drop 7⟩
-private abbrev c345 := children 8 n345
-private def n10695 : KernelNode13 := ⟨[(3,1),(5,1),(23,1),(31,1)],10695,18432,0,primeAtlas.drop 9⟩
-private abbrev c10695 := children 7 n10695
-private def n395715 : KernelNode13 := ⟨[(3,1),(5,1),(23,1),(31,1),(37,1)],395715,700416,83,primeAtlas.drop 10⟩
-private abbrev c395715 := children 6 n395715
-private def batch395715_0 : PLift (childSlice13 (accepts 7) c395715 0 1) := PLift.up <| by decide +kernel
-private def batch395715_1 : PLift (childSlice13 (accepts 7) c395715 1 1) := PLift.up <| by decide +kernel
-private def batch395715_2 : PLift (childSlice13 (accepts 7) c395715 2 1) := PLift.up <| by decide +kernel
+private def n345 : KernelNode13 := ⟨[(3,1),(5,1),(23,1)],345,576,0,qE.drop 7⟩
+private abbrev c345 := qG 8 n345
+private def n10695 : KernelNode13 := ⟨[(3,1),(5,1),(23,1),(31,1)],10695,18432,0,qE.drop 9⟩
+private abbrev c10695 := qG 7 n10695
+private def n395715 : KernelNode13 := ⟨[(3,1),(5,1),(23,1),(31,1),(37,1)],395715,700416,83,qE.drop 10⟩
+private abbrev c395715 := qG 6 n395715
+private def batch395715_0 : PLift (qB (accepts 7) c395715 0 1) := PLift.up <| by decide +kernel
+private def batch395715_1 : PLift (qB (accepts 7) c395715 1 1) := PLift.up <| by decide +kernel
+private def batch395715_2 : PLift (qB (accepts 7) c395715 2 1) := PLift.up <| by decide +kernel
 private def closed395715 : PLift (accepts 8 n395715 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch395715_0.down
-  apply suffixOfSlice13 batch395715_1.down
-  apply suffixOfSlice13 batch395715_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch395715_0.down
+  apply qA batch395715_1.down
+  apply qA batch395715_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch10695_0 : PLift (childSlice13 (accepts 8) c10695 0 1) := PLift.up <| sliceOne13 (x := n395715) (by decide +kernel) closed395715.down
-private def batch10695_1 : PLift (childSlice13 (accepts 8) c10695 1 1) := PLift.up <| by decide +kernel
-private def batch10695_2 : PLift (childSlice13 (accepts 8) c10695 2 1) := PLift.up <| by decide +kernel
+private def batch10695_0 : PLift (qB (accepts 8) c10695 0 1) := PLift.up <| qF (x := n395715) (by decide +kernel) closed395715.down
+private def batch10695_1 : PLift (qB (accepts 8) c10695 1 1) := PLift.up <| by decide +kernel
+private def batch10695_2 : PLift (qB (accepts 8) c10695 2 1) := PLift.up <| by decide +kernel
 private def closed10695 : PLift (accepts 9 n10695 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch10695_0.down
-  apply suffixOfSlice13 batch10695_1.down
-  apply suffixOfSlice13 batch10695_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch10695_0.down
+  apply qA batch10695_1.down
+  apply qA batch10695_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch345_0 : PLift (childSlice13 (accepts 9) c345 0 2) := PLift.up <| by decide +kernel
-private def batch345_2 : PLift (childSlice13 (accepts 9) c345 2 1) := PLift.up <| sliceOne13 (x := n10695) (by decide +kernel) closed10695.down
-private def batch345_3 : PLift (childSlice13 (accepts 9) c345 3 2) := PLift.up <| by decide +kernel
+private def batch345_0 : PLift (qB (accepts 9) c345 0 2) := PLift.up <| by decide +kernel
+private def batch345_2 : PLift (qB (accepts 9) c345 2 1) := PLift.up <| qF (x := n10695) (by decide +kernel) closed10695.down
+private def batch345_3 : PLift (qB (accepts 9) c345 3 2) := PLift.up <| by decide +kernel
 private def closed345 : PLift (accepts 10 n345 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch345_0.down
-  apply suffixOfSlice13 batch345_2.down
-  apply suffixOfSlice13 batch345_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch345_0.down
+  apply qA batch345_2.down
+  apply qA batch345_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch15_0 : PLift (childSlice13 (accepts 10) c15 0 1) := PLift.up <| sliceOne13 (x := n105) (by decide +kernel) closed105.down
-private def batch15_1 : PLift (childSlice13 (accepts 10) c15 1 1) := PLift.up <| sliceOne13 (x := n735) (by decide +kernel) closed735.down
-private def batch15_2 : PLift (childSlice13 (accepts 10) c15 2 1) := PLift.up <| by decide +kernel
-private def batch15_3 : PLift (childSlice13 (accepts 10) c15 3 4) := PLift.up <| by decide +kernel
-private def batch15_7 : PLift (childSlice13 (accepts 10) c15 7 1) := PLift.up <| sliceOne13 (x := n165) (by decide +kernel) closed165.down
-private def batch15_8 : PLift (childSlice13 (accepts 10) c15 8 1) := PLift.up <| sliceOne13 (x := n1815) (by decide +kernel) closed1815.down
-private def batch15_9 : PLift (childSlice13 (accepts 10) c15 9 1) := PLift.up <| by decide +kernel
-private def batch15_10 : PLift (childSlice13 (accepts 10) c15 10 2) := PLift.up <| by decide +kernel
-private def batch15_12 : PLift (childSlice13 (accepts 10) c15 12 1) := PLift.up <| sliceOne13 (x := n195) (by decide +kernel) closed195.down
-private def batch15_13 : PLift (childSlice13 (accepts 10) c15 13 1) := PLift.up <| by decide +kernel
-private def batch15_14 : PLift (childSlice13 (accepts 10) c15 14 2) := PLift.up <| by decide +kernel
-private def batch15_16 : PLift (childSlice13 (accepts 10) c15 16 1) := PLift.up <| sliceOne13 (x := n255) (by decide +kernel) closed255.down
-private def batch15_17 : PLift (childSlice13 (accepts 10) c15 17 1) := PLift.up <| sliceOne13 (x := n4335) (by decide +kernel) closed4335.down
-private def batch15_18 : PLift (childSlice13 (accepts 10) c15 18 1) := PLift.up <| by decide +kernel
-private def batch15_19 : PLift (childSlice13 (accepts 10) c15 19 1) := PLift.up <| sliceOne13 (x := n285) (by decide +kernel) closed285.down
-private def batch15_20 : PLift (childSlice13 (accepts 10) c15 20 1) := PLift.up <| by decide +kernel
-private def batch15_21 : PLift (childSlice13 (accepts 10) c15 21 1) := PLift.up <| sliceOne13 (x := n345) (by decide +kernel) closed345.down
-private def batch15_22 : PLift (childSlice13 (accepts 10) c15 22 2) := PLift.up <| by decide +kernel
-private def batch15_24 : PLift (childSlice13 (accepts 10) c15 24 1) := PLift.up <| by decide +kernel
+private def batch15_0 : PLift (qB (accepts 10) c15 0 1) := PLift.up <| qF (x := n105) (by decide +kernel) closed105.down
+private def batch15_1 : PLift (qB (accepts 10) c15 1 1) := PLift.up <| qF (x := n735) (by decide +kernel) closed735.down
+private def batch15_2 : PLift (qB (accepts 10) c15 2 1) := PLift.up <| by decide +kernel
+private def batch15_3 : PLift (qB (accepts 10) c15 3 4) := PLift.up <| by decide +kernel
+private def batch15_7 : PLift (qB (accepts 10) c15 7 1) := PLift.up <| qF (x := n165) (by decide +kernel) closed165.down
+private def batch15_8 : PLift (qB (accepts 10) c15 8 1) := PLift.up <| qF (x := n1815) (by decide +kernel) closed1815.down
+private def batch15_9 : PLift (qB (accepts 10) c15 9 1) := PLift.up <| by decide +kernel
+private def batch15_10 : PLift (qB (accepts 10) c15 10 2) := PLift.up <| by decide +kernel
+private def batch15_12 : PLift (qB (accepts 10) c15 12 1) := PLift.up <| qF (x := n195) (by decide +kernel) closed195.down
+private def batch15_13 : PLift (qB (accepts 10) c15 13 1) := PLift.up <| by decide +kernel
+private def batch15_14 : PLift (qB (accepts 10) c15 14 2) := PLift.up <| by decide +kernel
+private def batch15_16 : PLift (qB (accepts 10) c15 16 1) := PLift.up <| qF (x := n255) (by decide +kernel) closed255.down
+private def batch15_17 : PLift (qB (accepts 10) c15 17 1) := PLift.up <| qF (x := n4335) (by decide +kernel) closed4335.down
+private def batch15_18 : PLift (qB (accepts 10) c15 18 1) := PLift.up <| by decide +kernel
+private def batch15_19 : PLift (qB (accepts 10) c15 19 1) := PLift.up <| qF (x := n285) (by decide +kernel) closed285.down
+private def batch15_20 : PLift (qB (accepts 10) c15 20 1) := PLift.up <| by decide +kernel
+private def batch15_21 : PLift (qB (accepts 10) c15 21 1) := PLift.up <| qF (x := n345) (by decide +kernel) closed345.down
+private def batch15_22 : PLift (qB (accepts 10) c15 22 2) := PLift.up <| by decide +kernel
+private def batch15_24 : PLift (qB (accepts 10) c15 24 1) := PLift.up <| by decide +kernel
 private def closed15 : PLift (accepts 11 n15 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch15_0.down
-  apply suffixOfSlice13 batch15_1.down
-  apply suffixOfSlice13 batch15_2.down
-  apply suffixOfSlice13 batch15_3.down
-  apply suffixOfSlice13 batch15_7.down
-  apply suffixOfSlice13 batch15_8.down
-  apply suffixOfSlice13 batch15_9.down
-  apply suffixOfSlice13 batch15_10.down
-  apply suffixOfSlice13 batch15_12.down
-  apply suffixOfSlice13 batch15_13.down
-  apply suffixOfSlice13 batch15_14.down
-  apply suffixOfSlice13 batch15_16.down
-  apply suffixOfSlice13 batch15_17.down
-  apply suffixOfSlice13 batch15_18.down
-  apply suffixOfSlice13 batch15_19.down
-  apply suffixOfSlice13 batch15_20.down
-  apply suffixOfSlice13 batch15_21.down
-  apply suffixOfSlice13 batch15_22.down
-  apply suffixOfSlice13 batch15_24.down
-  exact suffixEnd13 (i := 25) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch15_0.down
+  apply qA batch15_1.down
+  apply qA batch15_2.down
+  apply qA batch15_3.down
+  apply qA batch15_7.down
+  apply qA batch15_8.down
+  apply qA batch15_9.down
+  apply qA batch15_10.down
+  apply qA batch15_12.down
+  apply qA batch15_13.down
+  apply qA batch15_14.down
+  apply qA batch15_16.down
+  apply qA batch15_17.down
+  apply qA batch15_18.down
+  apply qA batch15_19.down
+  apply qA batch15_20.down
+  apply qA batch15_21.down
+  apply qA batch15_22.down
+  apply qA batch15_24.down
+  exact qD (i := 25) (by decide +kernel)
 
-private def n75 : KernelNode13 := ⟨[(3,1),(5,2)],75,124,0,primeAtlas.drop 1⟩
-private abbrev c75 := children 9 n75
-private def n825 : KernelNode13 := ⟨[(3,1),(5,2),(11,1)],825,1488,0,primeAtlas.drop 3⟩
-private abbrev c825 := children 8 n825
-private def batch825_0 : PLift (childSlice13 (accepts 9) c825 0 12) := PLift.up <| by decide +kernel
-private def batch825_12 : PLift (childSlice13 (accepts 9) c825 12 5) := PLift.up <| by decide +kernel
+private def n75 : KernelNode13 := ⟨[(3,1),(5,2)],75,124,0,qE.drop 1⟩
+private abbrev c75 := qG 9 n75
+private def n825 : KernelNode13 := ⟨[(3,1),(5,2),(11,1)],825,1488,0,qE.drop 3⟩
+private abbrev c825 := qG 8 n825
+private def batch825_0 : PLift (qB (accepts 9) c825 0 12) := PLift.up <| by decide +kernel
+private def batch825_12 : PLift (qB (accepts 9) c825 12 5) := PLift.up <| by decide +kernel
 private def closed825 : PLift (accepts 10 n825 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch825_0.down
-  apply suffixOfSlice13 batch825_12.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch825_0.down
+  apply qA batch825_12.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n975 : KernelNode13 := ⟨[(3,1),(5,2),(13,1)],975,1736,0,primeAtlas.drop 4⟩
-private abbrev c975 := children 8 n975
-private def batch975_0 : PLift (childSlice13 (accepts 9) c975 0 12) := PLift.up <| by decide +kernel
-private def batch975_12 : PLift (childSlice13 (accepts 9) c975 12 1) := PLift.up <| by decide +kernel
+private def n975 : KernelNode13 := ⟨[(3,1),(5,2),(13,1)],975,1736,0,qE.drop 4⟩
+private abbrev c975 := qG 8 n975
+private def batch975_0 : PLift (qB (accepts 9) c975 0 12) := PLift.up <| by decide +kernel
+private def batch975_12 : PLift (qB (accepts 9) c975 12 1) := PLift.up <| by decide +kernel
 private def closed975 : PLift (accepts 10 n975 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch975_0.down
-  apply suffixOfSlice13 batch975_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch975_0.down
+  apply qA batch975_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n1275 : KernelNode13 := ⟨[(3,1),(5,2),(17,1)],1275,2232,0,primeAtlas.drop 5⟩
-private abbrev c1275 := children 8 n1275
-private def batch1275_0 : PLift (childSlice13 (accepts 9) c1275 0 1) := PLift.up <| by decide +kernel
-private def batch1275_1 : PLift (childSlice13 (accepts 9) c1275 1 4) := PLift.up <| by decide +kernel
-private def batch1275_5 : PLift (childSlice13 (accepts 9) c1275 5 3) := PLift.up <| by decide +kernel
+private def n1275 : KernelNode13 := ⟨[(3,1),(5,2),(17,1)],1275,2232,0,qE.drop 5⟩
+private abbrev c1275 := qG 8 n1275
+private def batch1275_0 : PLift (qB (accepts 9) c1275 0 1) := PLift.up <| by decide +kernel
+private def batch1275_1 : PLift (qB (accepts 9) c1275 1 4) := PLift.up <| by decide +kernel
+private def batch1275_5 : PLift (qB (accepts 9) c1275 5 3) := PLift.up <| by decide +kernel
 private def closed1275 : PLift (accepts 10 n1275 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1275_0.down
-  apply suffixOfSlice13 batch1275_1.down
-  apply suffixOfSlice13 batch1275_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1275_0.down
+  apply qA batch1275_1.down
+  apply qA batch1275_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n1425 : KernelNode13 := ⟨[(3,1),(5,2),(19,1)],1425,2480,0,primeAtlas.drop 6⟩
-private abbrev c1425 := children 8 n1425
-private def batch1425_0 : PLift (childSlice13 (accepts 9) c1425 0 2) := PLift.up <| by decide +kernel
-private def batch1425_2 : PLift (childSlice13 (accepts 9) c1425 2 2) := PLift.up <| by decide +kernel
-private def batch1425_4 : PLift (childSlice13 (accepts 9) c1425 4 2) := PLift.up <| by decide +kernel
+private def n1425 : KernelNode13 := ⟨[(3,1),(5,2),(19,1)],1425,2480,0,qE.drop 6⟩
+private abbrev c1425 := qG 8 n1425
+private def batch1425_0 : PLift (qB (accepts 9) c1425 0 2) := PLift.up <| by decide +kernel
+private def batch1425_2 : PLift (qB (accepts 9) c1425 2 2) := PLift.up <| by decide +kernel
+private def batch1425_4 : PLift (qB (accepts 9) c1425 4 2) := PLift.up <| by decide +kernel
 private def closed1425 : PLift (accepts 10 n1425 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1425_0.down
-  apply suffixOfSlice13 batch1425_2.down
-  apply suffixOfSlice13 batch1425_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1425_0.down
+  apply qA batch1425_2.down
+  apply qA batch1425_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch75_0 : PLift (childSlice13 (accepts 10) c75 0 1) := PLift.up <| by decide +kernel
-private def batch75_1 : PLift (childSlice13 (accepts 10) c75 1 5) := PLift.up <| by decide +kernel
-private def batch75_6 : PLift (childSlice13 (accepts 10) c75 6 1) := PLift.up <| sliceOne13 (x := n825) (by decide +kernel) closed825.down
-private def batch75_7 : PLift (childSlice13 (accepts 10) c75 7 1) := PLift.up <| by decide +kernel
-private def batch75_8 : PLift (childSlice13 (accepts 10) c75 8 2) := PLift.up <| by decide +kernel
-private def batch75_10 : PLift (childSlice13 (accepts 10) c75 10 1) := PLift.up <| sliceOne13 (x := n975) (by decide +kernel) closed975.down
-private def batch75_11 : PLift (childSlice13 (accepts 10) c75 11 2) := PLift.up <| by decide +kernel
-private def batch75_13 : PLift (childSlice13 (accepts 10) c75 13 1) := PLift.up <| sliceOne13 (x := n1275) (by decide +kernel) closed1275.down
-private def batch75_14 : PLift (childSlice13 (accepts 10) c75 14 1) := PLift.up <| by decide +kernel
-private def batch75_15 : PLift (childSlice13 (accepts 10) c75 15 1) := PLift.up <| sliceOne13 (x := n1425) (by decide +kernel) closed1425.down
-private def batch75_16 : PLift (childSlice13 (accepts 10) c75 16 1) := PLift.up <| by decide +kernel
-private def batch75_17 : PLift (childSlice13 (accepts 10) c75 17 1) := PLift.up <| by decide +kernel
-private def batch75_18 : PLift (childSlice13 (accepts 10) c75 18 1) := PLift.up <| by decide +kernel
-private def batch75_19 : PLift (childSlice13 (accepts 10) c75 19 1) := PLift.up <| by decide +kernel
+private def batch75_0 : PLift (qB (accepts 10) c75 0 1) := PLift.up <| by decide +kernel
+private def batch75_1 : PLift (qB (accepts 10) c75 1 5) := PLift.up <| by decide +kernel
+private def batch75_6 : PLift (qB (accepts 10) c75 6 1) := PLift.up <| qF (x := n825) (by decide +kernel) closed825.down
+private def batch75_7 : PLift (qB (accepts 10) c75 7 1) := PLift.up <| by decide +kernel
+private def batch75_8 : PLift (qB (accepts 10) c75 8 2) := PLift.up <| by decide +kernel
+private def batch75_10 : PLift (qB (accepts 10) c75 10 1) := PLift.up <| qF (x := n975) (by decide +kernel) closed975.down
+private def batch75_11 : PLift (qB (accepts 10) c75 11 2) := PLift.up <| by decide +kernel
+private def batch75_13 : PLift (qB (accepts 10) c75 13 1) := PLift.up <| qF (x := n1275) (by decide +kernel) closed1275.down
+private def batch75_14 : PLift (qB (accepts 10) c75 14 1) := PLift.up <| by decide +kernel
+private def batch75_15 : PLift (qB (accepts 10) c75 15 1) := PLift.up <| qF (x := n1425) (by decide +kernel) closed1425.down
+private def batch75_16 : PLift (qB (accepts 10) c75 16 1) := PLift.up <| by decide +kernel
+private def batch75_17 : PLift (qB (accepts 10) c75 17 1) := PLift.up <| by decide +kernel
+private def batch75_18 : PLift (qB (accepts 10) c75 18 1) := PLift.up <| by decide +kernel
+private def batch75_19 : PLift (qB (accepts 10) c75 19 1) := PLift.up <| by decide +kernel
 private def closed75 : PLift (accepts 11 n75 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch75_0.down
-  apply suffixOfSlice13 batch75_1.down
-  apply suffixOfSlice13 batch75_6.down
-  apply suffixOfSlice13 batch75_7.down
-  apply suffixOfSlice13 batch75_8.down
-  apply suffixOfSlice13 batch75_10.down
-  apply suffixOfSlice13 batch75_11.down
-  apply suffixOfSlice13 batch75_13.down
-  apply suffixOfSlice13 batch75_14.down
-  apply suffixOfSlice13 batch75_15.down
-  apply suffixOfSlice13 batch75_16.down
-  apply suffixOfSlice13 batch75_17.down
-  apply suffixOfSlice13 batch75_18.down
-  apply suffixOfSlice13 batch75_19.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch75_0.down
+  apply qA batch75_1.down
+  apply qA batch75_6.down
+  apply qA batch75_7.down
+  apply qA batch75_8.down
+  apply qA batch75_10.down
+  apply qA batch75_11.down
+  apply qA batch75_13.down
+  apply qA batch75_14.down
+  apply qA batch75_15.down
+  apply qA batch75_16.down
+  apply qA batch75_17.down
+  apply qA batch75_18.down
+  apply qA batch75_19.down
+  exact qD (i := 20) (by decide +kernel)
 
-private def n375 : KernelNode13 := ⟨[(3,1),(5,3)],375,624,0,primeAtlas.drop 1⟩
-private abbrev c375 := children 9 n375
-private def batch375_0 : PLift (childSlice13 (accepts 10) c375 0 5) := PLift.up <| by decide +kernel
-private def batch375_5 : PLift (childSlice13 (accepts 10) c375 5 1) := PLift.up <| by decide +kernel
-private def batch375_6 : PLift (childSlice13 (accepts 10) c375 6 2) := PLift.up <| by decide +kernel
-private def batch375_8 : PLift (childSlice13 (accepts 10) c375 8 1) := PLift.up <| by decide +kernel
-private def batch375_9 : PLift (childSlice13 (accepts 10) c375 9 2) := PLift.up <| by decide +kernel
-private def batch375_11 : PLift (childSlice13 (accepts 10) c375 11 1) := PLift.up <| by decide +kernel
-private def batch375_12 : PLift (childSlice13 (accepts 10) c375 12 1) := PLift.up <| by decide +kernel
-private def batch375_13 : PLift (childSlice13 (accepts 10) c375 13 1) := PLift.up <| by decide +kernel
-private def batch375_14 : PLift (childSlice13 (accepts 10) c375 14 2) := PLift.up <| by decide +kernel
+private def n375 : KernelNode13 := ⟨[(3,1),(5,3)],375,624,0,qE.drop 1⟩
+private abbrev c375 := qG 9 n375
+private def batch375_0 : PLift (qB (accepts 10) c375 0 5) := PLift.up <| by decide +kernel
+private def batch375_5 : PLift (qB (accepts 10) c375 5 1) := PLift.up <| by decide +kernel
+private def batch375_6 : PLift (qB (accepts 10) c375 6 2) := PLift.up <| by decide +kernel
+private def batch375_8 : PLift (qB (accepts 10) c375 8 1) := PLift.up <| by decide +kernel
+private def batch375_9 : PLift (qB (accepts 10) c375 9 2) := PLift.up <| by decide +kernel
+private def batch375_11 : PLift (qB (accepts 10) c375 11 1) := PLift.up <| by decide +kernel
+private def batch375_12 : PLift (qB (accepts 10) c375 12 1) := PLift.up <| by decide +kernel
+private def batch375_13 : PLift (qB (accepts 10) c375 13 1) := PLift.up <| by decide +kernel
+private def batch375_14 : PLift (qB (accepts 10) c375 14 2) := PLift.up <| by decide +kernel
 private def closed375 : PLift (accepts 11 n375 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch375_0.down
-  apply suffixOfSlice13 batch375_5.down
-  apply suffixOfSlice13 batch375_6.down
-  apply suffixOfSlice13 batch375_8.down
-  apply suffixOfSlice13 batch375_9.down
-  apply suffixOfSlice13 batch375_11.down
-  apply suffixOfSlice13 batch375_12.down
-  apply suffixOfSlice13 batch375_13.down
-  apply suffixOfSlice13 batch375_14.down
-  exact suffixEnd13 (i := 16) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch375_0.down
+  apply qA batch375_5.down
+  apply qA batch375_6.down
+  apply qA batch375_8.down
+  apply qA batch375_9.down
+  apply qA batch375_11.down
+  apply qA batch375_12.down
+  apply qA batch375_13.down
+  apply qA batch375_14.down
+  exact qD (i := 16) (by decide +kernel)
 
-private def n1875 : KernelNode13 := ⟨[(3,1),(5,4)],1875,3124,0,primeAtlas.drop 1⟩
-private abbrev c1875 := children 9 n1875
-private def batch1875_0 : PLift (childSlice13 (accepts 10) c1875 0 4) := PLift.up <| by decide +kernel
-private def batch1875_4 : PLift (childSlice13 (accepts 10) c1875 4 1) := PLift.up <| by decide +kernel
-private def batch1875_5 : PLift (childSlice13 (accepts 10) c1875 5 2) := PLift.up <| by decide +kernel
-private def batch1875_7 : PLift (childSlice13 (accepts 10) c1875 7 2) := PLift.up <| by decide +kernel
-private def batch1875_9 : PLift (childSlice13 (accepts 10) c1875 9 2) := PLift.up <| by decide +kernel
+private def n1875 : KernelNode13 := ⟨[(3,1),(5,4)],1875,3124,0,qE.drop 1⟩
+private abbrev c1875 := qG 9 n1875
+private def batch1875_0 : PLift (qB (accepts 10) c1875 0 4) := PLift.up <| by decide +kernel
+private def batch1875_4 : PLift (qB (accepts 10) c1875 4 1) := PLift.up <| by decide +kernel
+private def batch1875_5 : PLift (qB (accepts 10) c1875 5 2) := PLift.up <| by decide +kernel
+private def batch1875_7 : PLift (qB (accepts 10) c1875 7 2) := PLift.up <| by decide +kernel
+private def batch1875_9 : PLift (qB (accepts 10) c1875 9 2) := PLift.up <| by decide +kernel
 private def closed1875 : PLift (accepts 11 n1875 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch1875_0.down
-  apply suffixOfSlice13 batch1875_4.down
-  apply suffixOfSlice13 batch1875_5.down
-  apply suffixOfSlice13 batch1875_7.down
-  apply suffixOfSlice13 batch1875_9.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch1875_0.down
+  apply qA batch1875_4.down
+  apply qA batch1875_5.down
+  apply qA batch1875_7.down
+  apply qA batch1875_9.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n21 : KernelNode13 := ⟨[(3,1),(7,1)],21,32,0,primeAtlas.drop 2⟩
-private abbrev c21 := children 9 n21
-private def n231 : KernelNode13 := ⟨[(3,1),(7,1),(11,1)],231,384,0,primeAtlas.drop 3⟩
-private abbrev c231 := children 8 n231
-private def n3003 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(13,1)],3003,5376,31,primeAtlas.drop 4⟩
-private abbrev c3003 := children 7 n3003
-private def batch3003_0 : PLift (childSlice13 (accepts 8) c3003 0 12) := PLift.up <| by decide +kernel
-private def batch3003_12 : PLift (childSlice13 (accepts 8) c3003 12 11) := PLift.up <| by decide +kernel
+private def n21 : KernelNode13 := ⟨[(3,1),(7,1)],21,32,0,qE.drop 2⟩
+private abbrev c21 := qG 9 n21
+private def n231 : KernelNode13 := ⟨[(3,1),(7,1),(11,1)],231,384,0,qE.drop 3⟩
+private abbrev c231 := qG 8 n231
+private def n3003 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(13,1)],3003,5376,31,qE.drop 4⟩
+private abbrev c3003 := qG 7 n3003
+private def batch3003_0 : PLift (qB (accepts 8) c3003 0 12) := PLift.up <| by decide +kernel
+private def batch3003_12 : PLift (qB (accepts 8) c3003 12 11) := PLift.up <| by decide +kernel
 private def closed3003 : PLift (accepts 9 n3003 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch3003_0.down
-  apply suffixOfSlice13 batch3003_12.down
-  exact suffixEnd13 (i := 23) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch3003_0.down
+  apply qA batch3003_12.down
+  exact qD (i := 23) (by decide +kernel)
 
-private def n3927 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1)],3927,6912,68,primeAtlas.drop 5⟩
-private abbrev c3927 := children 7 n3927
-private def n74613 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(19,1)],74613,138240,68,primeAtlas.drop 6⟩
-private abbrev c74613 := children 6 n74613
-private def batch74613_0 : PLift (childSlice13 (accepts 7) c74613 0 12) := PLift.up <| by decide +kernel
-private def batch74613_12 : PLift (childSlice13 (accepts 7) c74613 12 8) := PLift.up <| by decide +kernel
-private def batch74613_20 : PLift (childSlice13 (accepts 7) c74613 20 2) := PLift.up <| by decide +kernel
-private def batch74613_22 : PLift (childSlice13 (accepts 7) c74613 22 2) := PLift.up <| by decide +kernel
+private def n3927 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1)],3927,6912,68,qE.drop 5⟩
+private abbrev c3927 := qG 7 n3927
+private def n74613 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(19,1)],74613,138240,68,qE.drop 6⟩
+private abbrev c74613 := qG 6 n74613
+private def batch74613_0 : PLift (qB (accepts 7) c74613 0 12) := PLift.up <| by decide +kernel
+private def batch74613_12 : PLift (qB (accepts 7) c74613 12 8) := PLift.up <| by decide +kernel
+private def batch74613_20 : PLift (qB (accepts 7) c74613 20 2) := PLift.up <| by decide +kernel
+private def batch74613_22 : PLift (qB (accepts 7) c74613 22 2) := PLift.up <| by decide +kernel
 private def closed74613 : PLift (accepts 8 n74613 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch74613_0.down
-  apply suffixOfSlice13 batch74613_12.down
-  apply suffixOfSlice13 batch74613_20.down
-  apply suffixOfSlice13 batch74613_22.down
-  exact suffixEnd13 (i := 24) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch74613_0.down
+  apply qA batch74613_12.down
+  apply qA batch74613_20.down
+  apply qA batch74613_22.down
+  exact qD (i := 24) (by decide +kernel)
 
-private def n90321 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1)],90321,165888,68,primeAtlas.drop 7⟩
-private abbrev c90321 := children 6 n90321
-private def n3341877 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(37,1)],3341877,6303744,68,primeAtlas.drop 10⟩
-private abbrev c3341877 := children 5 n3341877
-private def batch3341877_0 : PLift (childSlice13 (accepts 6) c3341877 0 12) := PLift.up <| by decide +kernel
-private def batch3341877_12 : PLift (childSlice13 (accepts 6) c3341877 12 6) := PLift.up <| by decide +kernel
+private def n90321 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1)],90321,165888,68,qE.drop 7⟩
+private abbrev c90321 := qG 6 n90321
+private def n3341877 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(37,1)],3341877,6303744,68,qE.drop 10⟩
+private abbrev c3341877 := qG 5 n3341877
+private def batch3341877_0 : PLift (qB (accepts 6) c3341877 0 12) := PLift.up <| by decide +kernel
+private def batch3341877_12 : PLift (qB (accepts 6) c3341877 12 6) := PLift.up <| by decide +kernel
 private def closed3341877 : PLift (accepts 7 n3341877 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch3341877_0.down
-  apply suffixOfSlice13 batch3341877_12.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch3341877_0.down
+  apply qA batch3341877_12.down
+  exact qD (i := 18) (by decide +kernel)
 
-private def n4245087 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(47,1)],4245087,7962624,68,primeAtlas.drop 13⟩
-private abbrev c4245087 := children 5 n4245087
-private def batch4245087_0 : PLift (childSlice13 (accepts 6) c4245087 0 1) := PLift.up <| by decide +kernel
-private def batch4245087_1 : PLift (childSlice13 (accepts 6) c4245087 1 1) := PLift.up <| by decide +kernel
-private def batch4245087_2 : PLift (childSlice13 (accepts 6) c4245087 2 2) := PLift.up <| by decide +kernel
-private def batch4245087_4 : PLift (childSlice13 (accepts 6) c4245087 4 1) := PLift.up <| by decide +kernel
-private def batch4245087_5 : PLift (childSlice13 (accepts 6) c4245087 5 1) := PLift.up <| by decide +kernel
-private def batch4245087_6 : PLift (childSlice13 (accepts 6) c4245087 6 4) := PLift.up <| by decide +kernel
+private def n4245087 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(47,1)],4245087,7962624,68,qE.drop 13⟩
+private abbrev c4245087 := qG 5 n4245087
+private def batch4245087_0 : PLift (qB (accepts 6) c4245087 0 1) := PLift.up <| by decide +kernel
+private def batch4245087_1 : PLift (qB (accepts 6) c4245087 1 1) := PLift.up <| by decide +kernel
+private def batch4245087_2 : PLift (qB (accepts 6) c4245087 2 2) := PLift.up <| by decide +kernel
+private def batch4245087_4 : PLift (qB (accepts 6) c4245087 4 1) := PLift.up <| by decide +kernel
+private def batch4245087_5 : PLift (qB (accepts 6) c4245087 5 1) := PLift.up <| by decide +kernel
+private def batch4245087_6 : PLift (qB (accepts 6) c4245087 6 4) := PLift.up <| by decide +kernel
 private def closed4245087 : PLift (accepts 7 n4245087 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4245087_0.down
-  apply suffixOfSlice13 batch4245087_1.down
-  apply suffixOfSlice13 batch4245087_2.down
-  apply suffixOfSlice13 batch4245087_4.down
-  apply suffixOfSlice13 batch4245087_5.down
-  apply suffixOfSlice13 batch4245087_6.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4245087_0.down
+  apply qA batch4245087_1.down
+  apply qA batch4245087_2.down
+  apply qA batch4245087_4.down
+  apply qA batch4245087_5.down
+  apply qA batch4245087_6.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n4787013 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(53,1)],4787013,8957952,68,primeAtlas.drop 14⟩
-private abbrev c4787013 := children 5 n4787013
-private def batch4787013_0 : PLift (childSlice13 (accepts 6) c4787013 0 1) := PLift.up <| by decide +kernel
-private def batch4787013_1 : PLift (childSlice13 (accepts 6) c4787013 1 2) := PLift.up <| by decide +kernel
-private def batch4787013_3 : PLift (childSlice13 (accepts 6) c4787013 3 1) := PLift.up <| by decide +kernel
-private def batch4787013_4 : PLift (childSlice13 (accepts 6) c4787013 4 3) := PLift.up <| by decide +kernel
-private def batch4787013_7 : PLift (childSlice13 (accepts 6) c4787013 7 1) := PLift.up <| by decide +kernel
+private def n4787013 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(53,1)],4787013,8957952,68,qE.drop 14⟩
+private abbrev c4787013 := qG 5 n4787013
+private def batch4787013_0 : PLift (qB (accepts 6) c4787013 0 1) := PLift.up <| by decide +kernel
+private def batch4787013_1 : PLift (qB (accepts 6) c4787013 1 2) := PLift.up <| by decide +kernel
+private def batch4787013_3 : PLift (qB (accepts 6) c4787013 3 1) := PLift.up <| by decide +kernel
+private def batch4787013_4 : PLift (qB (accepts 6) c4787013 4 3) := PLift.up <| by decide +kernel
+private def batch4787013_7 : PLift (qB (accepts 6) c4787013 7 1) := PLift.up <| by decide +kernel
 private def closed4787013 : PLift (accepts 7 n4787013 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4787013_0.down
-  apply suffixOfSlice13 batch4787013_1.down
-  apply suffixOfSlice13 batch4787013_3.down
-  apply suffixOfSlice13 batch4787013_4.down
-  apply suffixOfSlice13 batch4787013_7.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4787013_0.down
+  apply qA batch4787013_1.down
+  apply qA batch4787013_3.down
+  apply qA batch4787013_4.down
+  apply qA batch4787013_7.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n5328939 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(59,1)],5328939,9953280,68,primeAtlas.drop 15⟩
-private abbrev c5328939 := children 5 n5328939
-private def batch5328939_0 : PLift (childSlice13 (accepts 6) c5328939 0 2) := PLift.up <| by decide +kernel
-private def batch5328939_2 : PLift (childSlice13 (accepts 6) c5328939 2 1) := PLift.up <| by decide +kernel
-private def batch5328939_3 : PLift (childSlice13 (accepts 6) c5328939 3 3) := PLift.up <| by decide +kernel
-private def batch5328939_6 : PLift (childSlice13 (accepts 6) c5328939 6 1) := PLift.up <| by decide +kernel
+private def n5328939 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(59,1)],5328939,9953280,68,qE.drop 15⟩
+private abbrev c5328939 := qG 5 n5328939
+private def batch5328939_0 : PLift (qB (accepts 6) c5328939 0 2) := PLift.up <| by decide +kernel
+private def batch5328939_2 : PLift (qB (accepts 6) c5328939 2 1) := PLift.up <| by decide +kernel
+private def batch5328939_3 : PLift (qB (accepts 6) c5328939 3 3) := PLift.up <| by decide +kernel
+private def batch5328939_6 : PLift (qB (accepts 6) c5328939 6 1) := PLift.up <| by decide +kernel
 private def closed5328939 : PLift (accepts 7 n5328939 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5328939_0.down
-  apply suffixOfSlice13 batch5328939_2.down
-  apply suffixOfSlice13 batch5328939_3.down
-  apply suffixOfSlice13 batch5328939_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5328939_0.down
+  apply qA batch5328939_2.down
+  apply qA batch5328939_3.down
+  apply qA batch5328939_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n5509581 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(61,1)],5509581,10285056,68,primeAtlas.drop 16⟩
-private abbrev c5509581 := children 5 n5509581
-private def batch5509581_0 : PLift (childSlice13 (accepts 6) c5509581 0 2) := PLift.up <| by decide +kernel
-private def batch5509581_2 : PLift (childSlice13 (accepts 6) c5509581 2 3) := PLift.up <| by decide +kernel
+private def n5509581 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(23,1),(61,1)],5509581,10285056,68,qE.drop 16⟩
+private abbrev c5509581 := qG 5 n5509581
+private def batch5509581_0 : PLift (qB (accepts 6) c5509581 0 2) := PLift.up <| by decide +kernel
+private def batch5509581_2 : PLift (qB (accepts 6) c5509581 2 3) := PLift.up <| by decide +kernel
 private def closed5509581 : PLift (accepts 7 n5509581 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5509581_0.down
-  apply suffixOfSlice13 batch5509581_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5509581_0.down
+  apply qA batch5509581_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch90321_0 : PLift (childSlice13 (accepts 7) c90321 0 5) := PLift.up <| by decide +kernel
-private def batch90321_5 : PLift (childSlice13 (accepts 7) c90321 5 1) := PLift.up <| sliceOne13 (x := n3341877) (by decide +kernel) closed3341877.down
-private def batch90321_6 : PLift (childSlice13 (accepts 7) c90321 6 5) := PLift.up <| by decide +kernel
-private def batch90321_11 : PLift (childSlice13 (accepts 7) c90321 11 1) := PLift.up <| sliceOne13 (x := n4245087) (by decide +kernel) closed4245087.down
-private def batch90321_12 : PLift (childSlice13 (accepts 7) c90321 12 1) := PLift.up <| sliceOne13 (x := n4787013) (by decide +kernel) closed4787013.down
-private def batch90321_13 : PLift (childSlice13 (accepts 7) c90321 13 1) := PLift.up <| sliceOne13 (x := n5328939) (by decide +kernel) closed5328939.down
-private def batch90321_14 : PLift (childSlice13 (accepts 7) c90321 14 1) := PLift.up <| sliceOne13 (x := n5509581) (by decide +kernel) closed5509581.down
-private def batch90321_15 : PLift (childSlice13 (accepts 7) c90321 15 2) := PLift.up <| by decide +kernel
-private def batch90321_17 : PLift (childSlice13 (accepts 7) c90321 17 1) := PLift.up <| by decide +kernel
+private def batch90321_0 : PLift (qB (accepts 7) c90321 0 5) := PLift.up <| by decide +kernel
+private def batch90321_5 : PLift (qB (accepts 7) c90321 5 1) := PLift.up <| qF (x := n3341877) (by decide +kernel) closed3341877.down
+private def batch90321_6 : PLift (qB (accepts 7) c90321 6 5) := PLift.up <| by decide +kernel
+private def batch90321_11 : PLift (qB (accepts 7) c90321 11 1) := PLift.up <| qF (x := n4245087) (by decide +kernel) closed4245087.down
+private def batch90321_12 : PLift (qB (accepts 7) c90321 12 1) := PLift.up <| qF (x := n4787013) (by decide +kernel) closed4787013.down
+private def batch90321_13 : PLift (qB (accepts 7) c90321 13 1) := PLift.up <| qF (x := n5328939) (by decide +kernel) closed5328939.down
+private def batch90321_14 : PLift (qB (accepts 7) c90321 14 1) := PLift.up <| qF (x := n5509581) (by decide +kernel) closed5509581.down
+private def batch90321_15 : PLift (qB (accepts 7) c90321 15 2) := PLift.up <| by decide +kernel
+private def batch90321_17 : PLift (qB (accepts 7) c90321 17 1) := PLift.up <| by decide +kernel
 private def closed90321 : PLift (accepts 8 n90321 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch90321_0.down
-  apply suffixOfSlice13 batch90321_5.down
-  apply suffixOfSlice13 batch90321_6.down
-  apply suffixOfSlice13 batch90321_11.down
-  apply suffixOfSlice13 batch90321_12.down
-  apply suffixOfSlice13 batch90321_13.down
-  apply suffixOfSlice13 batch90321_14.down
-  apply suffixOfSlice13 batch90321_15.down
-  apply suffixOfSlice13 batch90321_17.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch90321_0.down
+  apply qA batch90321_5.down
+  apply qA batch90321_6.down
+  apply qA batch90321_11.down
+  apply qA batch90321_12.down
+  apply qA batch90321_13.down
+  apply qA batch90321_14.down
+  apply qA batch90321_15.down
+  apply qA batch90321_17.down
+  exact qD (i := 18) (by decide +kernel)
 
-private def n113883 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1)],113883,207360,68,primeAtlas.drop 8⟩
-private abbrev c113883 := children 6 n113883
-private def n3530373 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(31,1)],3530373,6635520,68,primeAtlas.drop 9⟩
-private abbrev c3530373 := children 5 n3530373
-private def batch3530373_0 : PLift (childSlice13 (accepts 6) c3530373 0 10) := PLift.up <| by decide +kernel
-private def batch3530373_10 : PLift (childSlice13 (accepts 6) c3530373 10 1) := PLift.up <| by decide +kernel
-private def batch3530373_11 : PLift (childSlice13 (accepts 6) c3530373 11 3) := PLift.up <| by decide +kernel
-private def batch3530373_14 : PLift (childSlice13 (accepts 6) c3530373 14 1) := PLift.up <| by decide +kernel
-private def batch3530373_15 : PLift (childSlice13 (accepts 6) c3530373 15 3) := PLift.up <| by decide +kernel
-private def batch3530373_18 : PLift (childSlice13 (accepts 6) c3530373 18 2) := PLift.up <| by decide +kernel
+private def n113883 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1)],113883,207360,68,qE.drop 8⟩
+private abbrev c113883 := qG 6 n113883
+private def n3530373 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(31,1)],3530373,6635520,68,qE.drop 9⟩
+private abbrev c3530373 := qG 5 n3530373
+private def batch3530373_0 : PLift (qB (accepts 6) c3530373 0 10) := PLift.up <| by decide +kernel
+private def batch3530373_10 : PLift (qB (accepts 6) c3530373 10 1) := PLift.up <| by decide +kernel
+private def batch3530373_11 : PLift (qB (accepts 6) c3530373 11 3) := PLift.up <| by decide +kernel
+private def batch3530373_14 : PLift (qB (accepts 6) c3530373 14 1) := PLift.up <| by decide +kernel
+private def batch3530373_15 : PLift (qB (accepts 6) c3530373 15 3) := PLift.up <| by decide +kernel
+private def batch3530373_18 : PLift (qB (accepts 6) c3530373 18 2) := PLift.up <| by decide +kernel
 private def closed3530373 : PLift (accepts 7 n3530373 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch3530373_0.down
-  apply suffixOfSlice13 batch3530373_10.down
-  apply suffixOfSlice13 batch3530373_11.down
-  apply suffixOfSlice13 batch3530373_14.down
-  apply suffixOfSlice13 batch3530373_15.down
-  apply suffixOfSlice13 batch3530373_18.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch3530373_0.down
+  apply qA batch3530373_10.down
+  apply qA batch3530373_11.down
+  apply qA batch3530373_14.down
+  apply qA batch3530373_15.down
+  apply qA batch3530373_18.down
+  exact qD (i := 20) (by decide +kernel)
 
-private def n4213671 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(37,1)],4213671,7879680,68,primeAtlas.drop 10⟩
-private abbrev c4213671 := children 5 n4213671
-private def n198042537 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(37,1),(47,1)],198042537,378224640,68,primeAtlas.drop 13⟩
-private abbrev c198042537 := children 4 n198042537
-private def batch198042537_0 : PLift (childSlice13 (accepts 5) c198042537 0 12) := PLift.up <| by decide +kernel
-private def batch198042537_12 : PLift (childSlice13 (accepts 5) c198042537 12 3) := PLift.up <| by decide +kernel
+private def n4213671 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(37,1)],4213671,7879680,68,qE.drop 10⟩
+private abbrev c4213671 := qG 5 n4213671
+private def n198042537 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(37,1),(47,1)],198042537,378224640,68,qE.drop 13⟩
+private abbrev c198042537 := qG 4 n198042537
+private def batch198042537_0 : PLift (qB (accepts 5) c198042537 0 12) := PLift.up <| by decide +kernel
+private def batch198042537_12 : PLift (qB (accepts 5) c198042537 12 3) := PLift.up <| by decide +kernel
 private def closed198042537 : PLift (accepts 6 n198042537 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch198042537_0.down
-  apply suffixOfSlice13 batch198042537_12.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch198042537_0.down
+  apply qA batch198042537_12.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def batch4213671_0 : PLift (childSlice13 (accepts 6) c4213671 0 4) := PLift.up <| by decide +kernel
-private def batch4213671_4 : PLift (childSlice13 (accepts 6) c4213671 4 1) := PLift.up <| sliceOne13 (x := n198042537) (by decide +kernel) closed198042537.down
-private def batch4213671_5 : PLift (childSlice13 (accepts 6) c4213671 5 1) := PLift.up <| by decide +kernel
-private def batch4213671_6 : PLift (childSlice13 (accepts 6) c4213671 6 1) := PLift.up <| by decide +kernel
-private def batch4213671_7 : PLift (childSlice13 (accepts 6) c4213671 7 1) := PLift.up <| by decide +kernel
-private def batch4213671_8 : PLift (childSlice13 (accepts 6) c4213671 8 2) := PLift.up <| by decide +kernel
-private def batch4213671_10 : PLift (childSlice13 (accepts 6) c4213671 10 2) := PLift.up <| by decide +kernel
-private def batch4213671_12 : PLift (childSlice13 (accepts 6) c4213671 12 3) := PLift.up <| by decide +kernel
+private def batch4213671_0 : PLift (qB (accepts 6) c4213671 0 4) := PLift.up <| by decide +kernel
+private def batch4213671_4 : PLift (qB (accepts 6) c4213671 4 1) := PLift.up <| qF (x := n198042537) (by decide +kernel) closed198042537.down
+private def batch4213671_5 : PLift (qB (accepts 6) c4213671 5 1) := PLift.up <| by decide +kernel
+private def batch4213671_6 : PLift (qB (accepts 6) c4213671 6 1) := PLift.up <| by decide +kernel
+private def batch4213671_7 : PLift (qB (accepts 6) c4213671 7 1) := PLift.up <| by decide +kernel
+private def batch4213671_8 : PLift (qB (accepts 6) c4213671 8 2) := PLift.up <| by decide +kernel
+private def batch4213671_10 : PLift (qB (accepts 6) c4213671 10 2) := PLift.up <| by decide +kernel
+private def batch4213671_12 : PLift (qB (accepts 6) c4213671 12 3) := PLift.up <| by decide +kernel
 private def closed4213671 : PLift (accepts 7 n4213671 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4213671_0.down
-  apply suffixOfSlice13 batch4213671_4.down
-  apply suffixOfSlice13 batch4213671_5.down
-  apply suffixOfSlice13 batch4213671_6.down
-  apply suffixOfSlice13 batch4213671_7.down
-  apply suffixOfSlice13 batch4213671_8.down
-  apply suffixOfSlice13 batch4213671_10.down
-  apply suffixOfSlice13 batch4213671_12.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4213671_0.down
+  apply qA batch4213671_4.down
+  apply qA batch4213671_5.down
+  apply qA batch4213671_6.down
+  apply qA batch4213671_7.down
+  apply qA batch4213671_8.down
+  apply qA batch4213671_10.down
+  apply qA batch4213671_12.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def n5352501 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(47,1)],5352501,9953280,68,primeAtlas.drop 13⟩
-private abbrev c5352501 := children 5 n5352501
-private def batch5352501_0 : PLift (childSlice13 (accepts 6) c5352501 0 1) := PLift.up <| by decide +kernel
-private def batch5352501_1 : PLift (childSlice13 (accepts 6) c5352501 1 1) := PLift.up <| by decide +kernel
-private def batch5352501_2 : PLift (childSlice13 (accepts 6) c5352501 2 2) := PLift.up <| by decide +kernel
-private def batch5352501_4 : PLift (childSlice13 (accepts 6) c5352501 4 3) := PLift.up <| by decide +kernel
+private def n5352501 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(47,1)],5352501,9953280,68,qE.drop 13⟩
+private abbrev c5352501 := qG 5 n5352501
+private def batch5352501_0 : PLift (qB (accepts 6) c5352501 0 1) := PLift.up <| by decide +kernel
+private def batch5352501_1 : PLift (qB (accepts 6) c5352501 1 1) := PLift.up <| by decide +kernel
+private def batch5352501_2 : PLift (qB (accepts 6) c5352501 2 2) := PLift.up <| by decide +kernel
+private def batch5352501_4 : PLift (qB (accepts 6) c5352501 4 3) := PLift.up <| by decide +kernel
 private def closed5352501 : PLift (accepts 7 n5352501 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5352501_0.down
-  apply suffixOfSlice13 batch5352501_1.down
-  apply suffixOfSlice13 batch5352501_2.down
-  apply suffixOfSlice13 batch5352501_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5352501_0.down
+  apply qA batch5352501_1.down
+  apply qA batch5352501_2.down
+  apply qA batch5352501_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n6035799 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(53,1)],6035799,11197440,68,primeAtlas.drop 14⟩
-private abbrev c6035799 := children 5 n6035799
-private def batch6035799_0 : PLift (childSlice13 (accepts 6) c6035799 0 1) := PLift.up <| by decide +kernel
-private def batch6035799_1 : PLift (childSlice13 (accepts 6) c6035799 1 3) := PLift.up <| by decide +kernel
-private def batch6035799_4 : PLift (childSlice13 (accepts 6) c6035799 4 2) := PLift.up <| by decide +kernel
+private def n6035799 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(29,1),(53,1)],6035799,11197440,68,qE.drop 14⟩
+private abbrev c6035799 := qG 5 n6035799
+private def batch6035799_0 : PLift (qB (accepts 6) c6035799 0 1) := PLift.up <| by decide +kernel
+private def batch6035799_1 : PLift (qB (accepts 6) c6035799 1 3) := PLift.up <| by decide +kernel
+private def batch6035799_4 : PLift (qB (accepts 6) c6035799 4 2) := PLift.up <| by decide +kernel
 private def closed6035799 : PLift (accepts 7 n6035799 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6035799_0.down
-  apply suffixOfSlice13 batch6035799_1.down
-  apply suffixOfSlice13 batch6035799_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6035799_0.down
+  apply qA batch6035799_1.down
+  apply qA batch6035799_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch113883_0 : PLift (childSlice13 (accepts 7) c113883 0 1) := PLift.up <| sliceOne13 (x := n3530373) (by decide +kernel) closed3530373.down
-private def batch113883_1 : PLift (childSlice13 (accepts 7) c113883 1 1) := PLift.up <| by decide +kernel
-private def batch113883_2 : PLift (childSlice13 (accepts 7) c113883 2 1) := PLift.up <| sliceOne13 (x := n4213671) (by decide +kernel) closed4213671.down
-private def batch113883_3 : PLift (childSlice13 (accepts 7) c113883 3 5) := PLift.up <| by decide +kernel
-private def batch113883_8 : PLift (childSlice13 (accepts 7) c113883 8 1) := PLift.up <| sliceOne13 (x := n5352501) (by decide +kernel) closed5352501.down
-private def batch113883_9 : PLift (childSlice13 (accepts 7) c113883 9 1) := PLift.up <| sliceOne13 (x := n6035799) (by decide +kernel) closed6035799.down
-private def batch113883_10 : PLift (childSlice13 (accepts 7) c113883 10 1) := PLift.up <| by decide +kernel
-private def batch113883_11 : PLift (childSlice13 (accepts 7) c113883 11 3) := PLift.up <| by decide +kernel
+private def batch113883_0 : PLift (qB (accepts 7) c113883 0 1) := PLift.up <| qF (x := n3530373) (by decide +kernel) closed3530373.down
+private def batch113883_1 : PLift (qB (accepts 7) c113883 1 1) := PLift.up <| by decide +kernel
+private def batch113883_2 : PLift (qB (accepts 7) c113883 2 1) := PLift.up <| qF (x := n4213671) (by decide +kernel) closed4213671.down
+private def batch113883_3 : PLift (qB (accepts 7) c113883 3 5) := PLift.up <| by decide +kernel
+private def batch113883_8 : PLift (qB (accepts 7) c113883 8 1) := PLift.up <| qF (x := n5352501) (by decide +kernel) closed5352501.down
+private def batch113883_9 : PLift (qB (accepts 7) c113883 9 1) := PLift.up <| qF (x := n6035799) (by decide +kernel) closed6035799.down
+private def batch113883_10 : PLift (qB (accepts 7) c113883 10 1) := PLift.up <| by decide +kernel
+private def batch113883_11 : PLift (qB (accepts 7) c113883 11 3) := PLift.up <| by decide +kernel
 private def closed113883 : PLift (accepts 8 n113883 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch113883_0.down
-  apply suffixOfSlice13 batch113883_1.down
-  apply suffixOfSlice13 batch113883_2.down
-  apply suffixOfSlice13 batch113883_3.down
-  apply suffixOfSlice13 batch113883_8.down
-  apply suffixOfSlice13 batch113883_9.down
-  apply suffixOfSlice13 batch113883_10.down
-  apply suffixOfSlice13 batch113883_11.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch113883_0.down
+  apply qA batch113883_1.down
+  apply qA batch113883_2.down
+  apply qA batch113883_3.down
+  apply qA batch113883_8.down
+  apply qA batch113883_9.down
+  apply qA batch113883_10.down
+  apply qA batch113883_11.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n121737 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1)],121737,221184,68,primeAtlas.drop 9⟩
-private abbrev c121737 := children 6 n121737
-private def n4504269 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(37,1)],4504269,8404992,68,primeAtlas.drop 10⟩
-private abbrev c4504269 := children 5 n4504269
-private def n211700643 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(37,1),(47,1)],211700643,403439616,68,primeAtlas.drop 13⟩
-private abbrev c211700643 := children 4 n211700643
-private def batch211700643_0 : PLift (childSlice13 (accepts 5) c211700643 0 12) := PLift.up <| by decide +kernel
-private def batch211700643_12 : PLift (childSlice13 (accepts 5) c211700643 12 2) := PLift.up <| by decide +kernel
+private def n121737 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1)],121737,221184,68,qE.drop 9⟩
+private abbrev c121737 := qG 6 n121737
+private def n4504269 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(37,1)],4504269,8404992,68,qE.drop 10⟩
+private abbrev c4504269 := qG 5 n4504269
+private def n211700643 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(37,1),(47,1)],211700643,403439616,68,qE.drop 13⟩
+private abbrev c211700643 := qG 4 n211700643
+private def batch211700643_0 : PLift (qB (accepts 5) c211700643 0 12) := PLift.up <| by decide +kernel
+private def batch211700643_12 : PLift (qB (accepts 5) c211700643 12 2) := PLift.up <| by decide +kernel
 private def closed211700643 : PLift (accepts 6 n211700643 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch211700643_0.down
-  apply suffixOfSlice13 batch211700643_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch211700643_0.down
+  apply qA batch211700643_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def batch4504269_0 : PLift (childSlice13 (accepts 6) c4504269 0 4) := PLift.up <| by decide +kernel
-private def batch4504269_4 : PLift (childSlice13 (accepts 6) c4504269 4 1) := PLift.up <| sliceOne13 (x := n211700643) (by decide +kernel) closed211700643.down
-private def batch4504269_5 : PLift (childSlice13 (accepts 6) c4504269 5 1) := PLift.up <| by decide +kernel
-private def batch4504269_6 : PLift (childSlice13 (accepts 6) c4504269 6 1) := PLift.up <| by decide +kernel
-private def batch4504269_7 : PLift (childSlice13 (accepts 6) c4504269 7 2) := PLift.up <| by decide +kernel
-private def batch4504269_9 : PLift (childSlice13 (accepts 6) c4504269 9 4) := PLift.up <| by decide +kernel
-private def batch4504269_13 : PLift (childSlice13 (accepts 6) c4504269 13 1) := PLift.up <| by decide +kernel
+private def batch4504269_0 : PLift (qB (accepts 6) c4504269 0 4) := PLift.up <| by decide +kernel
+private def batch4504269_4 : PLift (qB (accepts 6) c4504269 4 1) := PLift.up <| qF (x := n211700643) (by decide +kernel) closed211700643.down
+private def batch4504269_5 : PLift (qB (accepts 6) c4504269 5 1) := PLift.up <| by decide +kernel
+private def batch4504269_6 : PLift (qB (accepts 6) c4504269 6 1) := PLift.up <| by decide +kernel
+private def batch4504269_7 : PLift (qB (accepts 6) c4504269 7 2) := PLift.up <| by decide +kernel
+private def batch4504269_9 : PLift (qB (accepts 6) c4504269 9 4) := PLift.up <| by decide +kernel
+private def batch4504269_13 : PLift (qB (accepts 6) c4504269 13 1) := PLift.up <| by decide +kernel
 private def closed4504269 : PLift (accepts 7 n4504269 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4504269_0.down
-  apply suffixOfSlice13 batch4504269_4.down
-  apply suffixOfSlice13 batch4504269_5.down
-  apply suffixOfSlice13 batch4504269_6.down
-  apply suffixOfSlice13 batch4504269_7.down
-  apply suffixOfSlice13 batch4504269_9.down
-  apply suffixOfSlice13 batch4504269_13.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4504269_0.down
+  apply qA batch4504269_4.down
+  apply qA batch4504269_5.down
+  apply qA batch4504269_6.down
+  apply qA batch4504269_7.down
+  apply qA batch4504269_9.down
+  apply qA batch4504269_13.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n5721639 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(47,1)],5721639,10616832,68,primeAtlas.drop 13⟩
-private abbrev c5721639 := children 5 n5721639
-private def batch5721639_0 : PLift (childSlice13 (accepts 6) c5721639 0 1) := PLift.up <| by decide +kernel
-private def batch5721639_1 : PLift (childSlice13 (accepts 6) c5721639 1 3) := PLift.up <| by decide +kernel
-private def batch5721639_4 : PLift (childSlice13 (accepts 6) c5721639 4 3) := PLift.up <| by decide +kernel
+private def n5721639 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(31,1),(47,1)],5721639,10616832,68,qE.drop 13⟩
+private abbrev c5721639 := qG 5 n5721639
+private def batch5721639_0 : PLift (qB (accepts 6) c5721639 0 1) := PLift.up <| by decide +kernel
+private def batch5721639_1 : PLift (qB (accepts 6) c5721639 1 3) := PLift.up <| by decide +kernel
+private def batch5721639_4 : PLift (qB (accepts 6) c5721639 4 3) := PLift.up <| by decide +kernel
 private def closed5721639 : PLift (accepts 7 n5721639 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5721639_0.down
-  apply suffixOfSlice13 batch5721639_1.down
-  apply suffixOfSlice13 batch5721639_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5721639_0.down
+  apply qA batch5721639_1.down
+  apply qA batch5721639_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def batch121737_0 : PLift (childSlice13 (accepts 7) c121737 0 1) := PLift.up <| sliceOne13 (x := n4504269) (by decide +kernel) closed4504269.down
-private def batch121737_1 : PLift (childSlice13 (accepts 7) c121737 1 5) := PLift.up <| by decide +kernel
-private def batch121737_6 : PLift (childSlice13 (accepts 7) c121737 6 1) := PLift.up <| sliceOne13 (x := n5721639) (by decide +kernel) closed5721639.down
-private def batch121737_7 : PLift (childSlice13 (accepts 7) c121737 7 1) := PLift.up <| by decide +kernel
-private def batch121737_8 : PLift (childSlice13 (accepts 7) c121737 8 3) := PLift.up <| by decide +kernel
+private def batch121737_0 : PLift (qB (accepts 7) c121737 0 1) := PLift.up <| qF (x := n4504269) (by decide +kernel) closed4504269.down
+private def batch121737_1 : PLift (qB (accepts 7) c121737 1 5) := PLift.up <| by decide +kernel
+private def batch121737_6 : PLift (qB (accepts 7) c121737 6 1) := PLift.up <| qF (x := n5721639) (by decide +kernel) closed5721639.down
+private def batch121737_7 : PLift (qB (accepts 7) c121737 7 1) := PLift.up <| by decide +kernel
+private def batch121737_8 : PLift (qB (accepts 7) c121737 8 3) := PLift.up <| by decide +kernel
 private def closed121737 : PLift (accepts 8 n121737 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch121737_0.down
-  apply suffixOfSlice13 batch121737_1.down
-  apply suffixOfSlice13 batch121737_6.down
-  apply suffixOfSlice13 batch121737_7.down
-  apply suffixOfSlice13 batch121737_8.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch121737_0.down
+  apply qA batch121737_1.down
+  apply qA batch121737_6.down
+  apply qA batch121737_7.down
+  apply qA batch121737_8.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n145299 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(37,1)],145299,262656,68,primeAtlas.drop 10⟩
-private abbrev c145299 := children 6 n145299
-private def n6829053 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(37,1),(47,1)],6829053,12607488,68,primeAtlas.drop 13⟩
-private abbrev c6829053 := children 5 n6829053
-private def batch6829053_0 : PLift (childSlice13 (accepts 6) c6829053 0 1) := PLift.up <| by decide +kernel
-private def batch6829053_1 : PLift (childSlice13 (accepts 6) c6829053 1 3) := PLift.up <| by decide +kernel
-private def batch6829053_4 : PLift (childSlice13 (accepts 6) c6829053 4 1) := PLift.up <| by decide +kernel
+private def n145299 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(37,1)],145299,262656,68,qE.drop 10⟩
+private abbrev c145299 := qG 6 n145299
+private def n6829053 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(17,1),(37,1),(47,1)],6829053,12607488,68,qE.drop 13⟩
+private abbrev c6829053 := qG 5 n6829053
+private def batch6829053_0 : PLift (qB (accepts 6) c6829053 0 1) := PLift.up <| by decide +kernel
+private def batch6829053_1 : PLift (qB (accepts 6) c6829053 1 3) := PLift.up <| by decide +kernel
+private def batch6829053_4 : PLift (qB (accepts 6) c6829053 4 1) := PLift.up <| by decide +kernel
 private def closed6829053 : PLift (accepts 7 n6829053 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6829053_0.down
-  apply suffixOfSlice13 batch6829053_1.down
-  apply suffixOfSlice13 batch6829053_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6829053_0.down
+  apply qA batch6829053_1.down
+  apply qA batch6829053_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch145299_0 : PLift (childSlice13 (accepts 7) c145299 0 4) := PLift.up <| by decide +kernel
-private def batch145299_4 : PLift (childSlice13 (accepts 7) c145299 4 1) := PLift.up <| sliceOne13 (x := n6829053) (by decide +kernel) closed6829053.down
-private def batch145299_5 : PLift (childSlice13 (accepts 7) c145299 5 1) := PLift.up <| by decide +kernel
-private def batch145299_6 : PLift (childSlice13 (accepts 7) c145299 6 2) := PLift.up <| by decide +kernel
+private def batch145299_0 : PLift (qB (accepts 7) c145299 0 4) := PLift.up <| by decide +kernel
+private def batch145299_4 : PLift (qB (accepts 7) c145299 4 1) := PLift.up <| qF (x := n6829053) (by decide +kernel) closed6829053.down
+private def batch145299_5 : PLift (qB (accepts 7) c145299 5 1) := PLift.up <| by decide +kernel
+private def batch145299_6 : PLift (qB (accepts 7) c145299 6 2) := PLift.up <| by decide +kernel
 private def closed145299 : PLift (accepts 8 n145299 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch145299_0.down
-  apply suffixOfSlice13 batch145299_4.down
-  apply suffixOfSlice13 batch145299_5.down
-  apply suffixOfSlice13 batch145299_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch145299_0.down
+  apply qA batch145299_4.down
+  apply qA batch145299_5.down
+  apply qA batch145299_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch3927_0 : PLift (childSlice13 (accepts 8) c3927 0 1) := PLift.up <| sliceOne13 (x := n74613) (by decide +kernel) closed74613.down
-private def batch3927_1 : PLift (childSlice13 (accepts 8) c3927 1 2) := PLift.up <| by decide +kernel
-private def batch3927_3 : PLift (childSlice13 (accepts 8) c3927 3 1) := PLift.up <| sliceOne13 (x := n90321) (by decide +kernel) closed90321.down
-private def batch3927_4 : PLift (childSlice13 (accepts 8) c3927 4 2) := PLift.up <| by decide +kernel
-private def batch3927_6 : PLift (childSlice13 (accepts 8) c3927 6 1) := PLift.up <| sliceOne13 (x := n113883) (by decide +kernel) closed113883.down
-private def batch3927_7 : PLift (childSlice13 (accepts 8) c3927 7 1) := PLift.up <| by decide +kernel
-private def batch3927_8 : PLift (childSlice13 (accepts 8) c3927 8 1) := PLift.up <| sliceOne13 (x := n121737) (by decide +kernel) closed121737.down
-private def batch3927_9 : PLift (childSlice13 (accepts 8) c3927 9 1) := PLift.up <| by decide +kernel
-private def batch3927_10 : PLift (childSlice13 (accepts 8) c3927 10 1) := PLift.up <| sliceOne13 (x := n145299) (by decide +kernel) closed145299.down
-private def batch3927_11 : PLift (childSlice13 (accepts 8) c3927 11 4) := PLift.up <| by decide +kernel
-private def batch3927_15 : PLift (childSlice13 (accepts 8) c3927 15 1) := PLift.up <| by decide +kernel
-private def batch3927_16 : PLift (childSlice13 (accepts 8) c3927 16 1) := PLift.up <| by decide +kernel
+private def batch3927_0 : PLift (qB (accepts 8) c3927 0 1) := PLift.up <| qF (x := n74613) (by decide +kernel) closed74613.down
+private def batch3927_1 : PLift (qB (accepts 8) c3927 1 2) := PLift.up <| by decide +kernel
+private def batch3927_3 : PLift (qB (accepts 8) c3927 3 1) := PLift.up <| qF (x := n90321) (by decide +kernel) closed90321.down
+private def batch3927_4 : PLift (qB (accepts 8) c3927 4 2) := PLift.up <| by decide +kernel
+private def batch3927_6 : PLift (qB (accepts 8) c3927 6 1) := PLift.up <| qF (x := n113883) (by decide +kernel) closed113883.down
+private def batch3927_7 : PLift (qB (accepts 8) c3927 7 1) := PLift.up <| by decide +kernel
+private def batch3927_8 : PLift (qB (accepts 8) c3927 8 1) := PLift.up <| qF (x := n121737) (by decide +kernel) closed121737.down
+private def batch3927_9 : PLift (qB (accepts 8) c3927 9 1) := PLift.up <| by decide +kernel
+private def batch3927_10 : PLift (qB (accepts 8) c3927 10 1) := PLift.up <| qF (x := n145299) (by decide +kernel) closed145299.down
+private def batch3927_11 : PLift (qB (accepts 8) c3927 11 4) := PLift.up <| by decide +kernel
+private def batch3927_15 : PLift (qB (accepts 8) c3927 15 1) := PLift.up <| by decide +kernel
+private def batch3927_16 : PLift (qB (accepts 8) c3927 16 1) := PLift.up <| by decide +kernel
 private def closed3927 : PLift (accepts 9 n3927 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch3927_0.down
-  apply suffixOfSlice13 batch3927_1.down
-  apply suffixOfSlice13 batch3927_3.down
-  apply suffixOfSlice13 batch3927_4.down
-  apply suffixOfSlice13 batch3927_6.down
-  apply suffixOfSlice13 batch3927_7.down
-  apply suffixOfSlice13 batch3927_8.down
-  apply suffixOfSlice13 batch3927_9.down
-  apply suffixOfSlice13 batch3927_10.down
-  apply suffixOfSlice13 batch3927_11.down
-  apply suffixOfSlice13 batch3927_15.down
-  apply suffixOfSlice13 batch3927_16.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch3927_0.down
+  apply qA batch3927_1.down
+  apply qA batch3927_3.down
+  apply qA batch3927_4.down
+  apply qA batch3927_6.down
+  apply qA batch3927_7.down
+  apply qA batch3927_8.down
+  apply qA batch3927_9.down
+  apply qA batch3927_10.down
+  apply qA batch3927_11.down
+  apply qA batch3927_15.down
+  apply qA batch3927_16.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n4389 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1)],4389,7680,50,primeAtlas.drop 6⟩
-private abbrev c4389 := children 7 n4389
-private def n100947 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1)],100947,184320,50,primeAtlas.drop 7⟩
-private abbrev c100947 := children 6 n100947
-private def n2927463 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(29,1)],2927463,5529600,50,primeAtlas.drop 8⟩
-private abbrev c2927463 := children 5 n2927463
-private def batch2927463_0 : PLift (childSlice13 (accepts 6) c2927463 0 12) := PLift.up <| by decide +kernel
-private def batch2927463_12 : PLift (childSlice13 (accepts 6) c2927463 12 12) := PLift.up <| by decide +kernel
+private def n4389 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1)],4389,7680,50,qE.drop 6⟩
+private abbrev c4389 := qG 7 n4389
+private def n100947 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1)],100947,184320,50,qE.drop 7⟩
+private abbrev c100947 := qG 6 n100947
+private def n2927463 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(29,1)],2927463,5529600,50,qE.drop 8⟩
+private abbrev c2927463 := qG 5 n2927463
+private def batch2927463_0 : PLift (qB (accepts 6) c2927463 0 12) := PLift.up <| by decide +kernel
+private def batch2927463_12 : PLift (qB (accepts 6) c2927463 12 12) := PLift.up <| by decide +kernel
 private def closed2927463 : PLift (accepts 7 n2927463 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch2927463_0.down
-  apply suffixOfSlice13 batch2927463_12.down
-  exact suffixEnd13 (i := 24) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch2927463_0.down
+  apply qA batch2927463_12.down
+  exact qD (i := 24) (by decide +kernel)
 
-private def n3129357 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(31,1)],3129357,5898240,50,primeAtlas.drop 9⟩
-private abbrev c3129357 := children 5 n3129357
-private def batch3129357_0 : PLift (childSlice13 (accepts 6) c3129357 0 12) := PLift.up <| by decide +kernel
-private def batch3129357_12 : PLift (childSlice13 (accepts 6) c3129357 12 5) := PLift.up <| by decide +kernel
-private def batch3129357_17 : PLift (childSlice13 (accepts 6) c3129357 17 4) := PLift.up <| by decide +kernel
+private def n3129357 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(31,1)],3129357,5898240,50,qE.drop 9⟩
+private abbrev c3129357 := qG 5 n3129357
+private def batch3129357_0 : PLift (qB (accepts 6) c3129357 0 12) := PLift.up <| by decide +kernel
+private def batch3129357_12 : PLift (qB (accepts 6) c3129357 12 5) := PLift.up <| by decide +kernel
+private def batch3129357_17 : PLift (qB (accepts 6) c3129357 17 4) := PLift.up <| by decide +kernel
 private def closed3129357 : PLift (accepts 7 n3129357 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch3129357_0.down
-  apply suffixOfSlice13 batch3129357_12.down
-  apply suffixOfSlice13 batch3129357_17.down
-  exact suffixEnd13 (i := 21) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch3129357_0.down
+  apply qA batch3129357_12.down
+  apply qA batch3129357_17.down
+  exact qD (i := 21) (by decide +kernel)
 
-private def n4744509 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(47,1)],4744509,8847360,50,primeAtlas.drop 13⟩
-private abbrev c4744509 := children 5 n4744509
-private def batch4744509_0 : PLift (childSlice13 (accepts 6) c4744509 0 1) := PLift.up <| by decide +kernel
-private def batch4744509_1 : PLift (childSlice13 (accepts 6) c4744509 1 1) := PLift.up <| by decide +kernel
-private def batch4744509_2 : PLift (childSlice13 (accepts 6) c4744509 2 1) := PLift.up <| by decide +kernel
-private def batch4744509_3 : PLift (childSlice13 (accepts 6) c4744509 3 1) := PLift.up <| by decide +kernel
-private def batch4744509_4 : PLift (childSlice13 (accepts 6) c4744509 4 2) := PLift.up <| by decide +kernel
-private def batch4744509_6 : PLift (childSlice13 (accepts 6) c4744509 6 2) := PLift.up <| by decide +kernel
+private def n4744509 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(47,1)],4744509,8847360,50,qE.drop 13⟩
+private abbrev c4744509 := qG 5 n4744509
+private def batch4744509_0 : PLift (qB (accepts 6) c4744509 0 1) := PLift.up <| by decide +kernel
+private def batch4744509_1 : PLift (qB (accepts 6) c4744509 1 1) := PLift.up <| by decide +kernel
+private def batch4744509_2 : PLift (qB (accepts 6) c4744509 2 1) := PLift.up <| by decide +kernel
+private def batch4744509_3 : PLift (qB (accepts 6) c4744509 3 1) := PLift.up <| by decide +kernel
+private def batch4744509_4 : PLift (qB (accepts 6) c4744509 4 2) := PLift.up <| by decide +kernel
+private def batch4744509_6 : PLift (qB (accepts 6) c4744509 6 2) := PLift.up <| by decide +kernel
 private def closed4744509 : PLift (accepts 7 n4744509 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4744509_0.down
-  apply suffixOfSlice13 batch4744509_1.down
-  apply suffixOfSlice13 batch4744509_2.down
-  apply suffixOfSlice13 batch4744509_3.down
-  apply suffixOfSlice13 batch4744509_4.down
-  apply suffixOfSlice13 batch4744509_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4744509_0.down
+  apply qA batch4744509_1.down
+  apply qA batch4744509_2.down
+  apply qA batch4744509_3.down
+  apply qA batch4744509_4.down
+  apply qA batch4744509_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n5350191 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(53,1)],5350191,9953280,50,primeAtlas.drop 14⟩
-private abbrev c5350191 := children 5 n5350191
-private def batch5350191_0 : PLift (childSlice13 (accepts 6) c5350191 0 1) := PLift.up <| by decide +kernel
-private def batch5350191_1 : PLift (childSlice13 (accepts 6) c5350191 1 1) := PLift.up <| by decide +kernel
-private def batch5350191_2 : PLift (childSlice13 (accepts 6) c5350191 2 2) := PLift.up <| by decide +kernel
-private def batch5350191_4 : PLift (childSlice13 (accepts 6) c5350191 4 2) := PLift.up <| by decide +kernel
+private def n5350191 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(53,1)],5350191,9953280,50,qE.drop 14⟩
+private abbrev c5350191 := qG 5 n5350191
+private def batch5350191_0 : PLift (qB (accepts 6) c5350191 0 1) := PLift.up <| by decide +kernel
+private def batch5350191_1 : PLift (qB (accepts 6) c5350191 1 1) := PLift.up <| by decide +kernel
+private def batch5350191_2 : PLift (qB (accepts 6) c5350191 2 2) := PLift.up <| by decide +kernel
+private def batch5350191_4 : PLift (qB (accepts 6) c5350191 4 2) := PLift.up <| by decide +kernel
 private def closed5350191 : PLift (accepts 7 n5350191 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5350191_0.down
-  apply suffixOfSlice13 batch5350191_1.down
-  apply suffixOfSlice13 batch5350191_2.down
-  apply suffixOfSlice13 batch5350191_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5350191_0.down
+  apply qA batch5350191_1.down
+  apply qA batch5350191_2.down
+  apply qA batch5350191_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n5955873 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(59,1)],5955873,11059200,50,primeAtlas.drop 15⟩
-private abbrev c5955873 := children 5 n5955873
-private def batch5955873_0 : PLift (childSlice13 (accepts 6) c5955873 0 1) := PLift.up <| by decide +kernel
-private def batch5955873_1 : PLift (childSlice13 (accepts 6) c5955873 1 2) := PLift.up <| by decide +kernel
-private def batch5955873_3 : PLift (childSlice13 (accepts 6) c5955873 3 2) := PLift.up <| by decide +kernel
+private def n5955873 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(23,1),(59,1)],5955873,11059200,50,qE.drop 15⟩
+private abbrev c5955873 := qG 5 n5955873
+private def batch5955873_0 : PLift (qB (accepts 6) c5955873 0 1) := PLift.up <| by decide +kernel
+private def batch5955873_1 : PLift (qB (accepts 6) c5955873 1 2) := PLift.up <| by decide +kernel
+private def batch5955873_3 : PLift (qB (accepts 6) c5955873 3 2) := PLift.up <| by decide +kernel
 private def closed5955873 : PLift (accepts 7 n5955873 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5955873_0.down
-  apply suffixOfSlice13 batch5955873_1.down
-  apply suffixOfSlice13 batch5955873_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5955873_0.down
+  apply qA batch5955873_1.down
+  apply qA batch5955873_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch100947_0 : PLift (childSlice13 (accepts 7) c100947 0 1) := PLift.up <| sliceOne13 (x := n2927463) (by decide +kernel) closed2927463.down
-private def batch100947_1 : PLift (childSlice13 (accepts 7) c100947 1 2) := PLift.up <| by decide +kernel
-private def batch100947_3 : PLift (childSlice13 (accepts 7) c100947 3 1) := PLift.up <| sliceOne13 (x := n3129357) (by decide +kernel) closed3129357.down
-private def batch100947_4 : PLift (childSlice13 (accepts 7) c100947 4 7) := PLift.up <| by decide +kernel
-private def batch100947_11 : PLift (childSlice13 (accepts 7) c100947 11 1) := PLift.up <| sliceOne13 (x := n4744509) (by decide +kernel) closed4744509.down
-private def batch100947_12 : PLift (childSlice13 (accepts 7) c100947 12 1) := PLift.up <| sliceOne13 (x := n5350191) (by decide +kernel) closed5350191.down
-private def batch100947_13 : PLift (childSlice13 (accepts 7) c100947 13 1) := PLift.up <| sliceOne13 (x := n5955873) (by decide +kernel) closed5955873.down
-private def batch100947_14 : PLift (childSlice13 (accepts 7) c100947 14 1) := PLift.up <| by decide +kernel
-private def batch100947_15 : PLift (childSlice13 (accepts 7) c100947 15 2) := PLift.up <| by decide +kernel
+private def batch100947_0 : PLift (qB (accepts 7) c100947 0 1) := PLift.up <| qF (x := n2927463) (by decide +kernel) closed2927463.down
+private def batch100947_1 : PLift (qB (accepts 7) c100947 1 2) := PLift.up <| by decide +kernel
+private def batch100947_3 : PLift (qB (accepts 7) c100947 3 1) := PLift.up <| qF (x := n3129357) (by decide +kernel) closed3129357.down
+private def batch100947_4 : PLift (qB (accepts 7) c100947 4 7) := PLift.up <| by decide +kernel
+private def batch100947_11 : PLift (qB (accepts 7) c100947 11 1) := PLift.up <| qF (x := n4744509) (by decide +kernel) closed4744509.down
+private def batch100947_12 : PLift (qB (accepts 7) c100947 12 1) := PLift.up <| qF (x := n5350191) (by decide +kernel) closed5350191.down
+private def batch100947_13 : PLift (qB (accepts 7) c100947 13 1) := PLift.up <| qF (x := n5955873) (by decide +kernel) closed5955873.down
+private def batch100947_14 : PLift (qB (accepts 7) c100947 14 1) := PLift.up <| by decide +kernel
+private def batch100947_15 : PLift (qB (accepts 7) c100947 15 2) := PLift.up <| by decide +kernel
 private def closed100947 : PLift (accepts 8 n100947 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch100947_0.down
-  apply suffixOfSlice13 batch100947_1.down
-  apply suffixOfSlice13 batch100947_3.down
-  apply suffixOfSlice13 batch100947_4.down
-  apply suffixOfSlice13 batch100947_11.down
-  apply suffixOfSlice13 batch100947_12.down
-  apply suffixOfSlice13 batch100947_13.down
-  apply suffixOfSlice13 batch100947_14.down
-  apply suffixOfSlice13 batch100947_15.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch100947_0.down
+  apply qA batch100947_1.down
+  apply qA batch100947_3.down
+  apply qA batch100947_4.down
+  apply qA batch100947_11.down
+  apply qA batch100947_12.down
+  apply qA batch100947_13.down
+  apply qA batch100947_14.down
+  apply qA batch100947_15.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n127281 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1)],127281,230400,50,primeAtlas.drop 8⟩
-private abbrev c127281 := children 6 n127281
-private def n3945711 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(31,1)],3945711,7372800,50,primeAtlas.drop 9⟩
-private abbrev c3945711 := children 5 n3945711
-private def n185448417 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(31,1),(47,1)],185448417,353894400,50,primeAtlas.drop 13⟩
-private abbrev c185448417 := children 4 n185448417
-private def batch185448417_0 : PLift (childSlice13 (accepts 5) c185448417 0 12) := PLift.up <| by decide +kernel
-private def batch185448417_12 : PLift (childSlice13 (accepts 5) c185448417 12 3) := PLift.up <| by decide +kernel
+private def n127281 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1)],127281,230400,50,qE.drop 8⟩
+private abbrev c127281 := qG 6 n127281
+private def n3945711 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(31,1)],3945711,7372800,50,qE.drop 9⟩
+private abbrev zH := qG 5 n3945711
+private def n185448417 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(31,1),(47,1)],185448417,353894400,50,qE.drop 13⟩
+private abbrev c185448417 := qG 4 n185448417
+private def batch185448417_0 : PLift (qB (accepts 5) c185448417 0 12) := PLift.up <| by decide +kernel
+private def batch185448417_12 : PLift (qB (accepts 5) c185448417 12 3) := PLift.up <| by decide +kernel
 private def closed185448417 : PLift (accepts 6 n185448417 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch185448417_0.down
-  apply suffixOfSlice13 batch185448417_12.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch185448417_0.down
+  apply qA batch185448417_12.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def batch3945711_0 : PLift (childSlice13 (accepts 6) c3945711 0 6) := PLift.up <| by decide +kernel
-private def batch3945711_6 : PLift (childSlice13 (accepts 6) c3945711 6 1) := PLift.up <| sliceOne13 (x := n185448417) (by decide +kernel) closed185448417.down
-private def batch3945711_7 : PLift (childSlice13 (accepts 6) c3945711 7 1) := PLift.up <| by decide +kernel
-private def batch3945711_8 : PLift (childSlice13 (accepts 6) c3945711 8 1) := PLift.up <| by decide +kernel
-private def batch3945711_9 : PLift (childSlice13 (accepts 6) c3945711 9 2) := PLift.up <| by decide +kernel
-private def batch3945711_11 : PLift (childSlice13 (accepts 6) c3945711 11 1) := PLift.up <| by decide +kernel
-private def batch3945711_12 : PLift (childSlice13 (accepts 6) c3945711 12 1) := PLift.up <| by decide +kernel
-private def batch3945711_13 : PLift (childSlice13 (accepts 6) c3945711 13 3) := PLift.up <| by decide +kernel
-private def batch3945711_16 : PLift (childSlice13 (accepts 6) c3945711 16 1) := PLift.up <| by decide +kernel
+private def batch3945711_0 : PLift (qB (accepts 6) zH 0 6) := PLift.up <| by decide +kernel
+private def batch3945711_6 : PLift (qB (accepts 6) zH 6 1) := PLift.up <| qF (x := n185448417) (by decide +kernel) closed185448417.down
+private def batch3945711_7 : PLift (qB (accepts 6) zH 7 1) := PLift.up <| by decide +kernel
+private def batch3945711_8 : PLift (qB (accepts 6) zH 8 1) := PLift.up <| by decide +kernel
+private def batch3945711_9 : PLift (qB (accepts 6) zH 9 2) := PLift.up <| by decide +kernel
+private def batch3945711_11 : PLift (qB (accepts 6) zH 11 1) := PLift.up <| by decide +kernel
+private def batch3945711_12 : PLift (qB (accepts 6) zH 12 1) := PLift.up <| by decide +kernel
+private def batch3945711_13 : PLift (qB (accepts 6) zH 13 3) := PLift.up <| by decide +kernel
+private def batch3945711_16 : PLift (qB (accepts 6) zH 16 1) := PLift.up <| by decide +kernel
 private def closed3945711 : PLift (accepts 7 n3945711 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch3945711_0.down
-  apply suffixOfSlice13 batch3945711_6.down
-  apply suffixOfSlice13 batch3945711_7.down
-  apply suffixOfSlice13 batch3945711_8.down
-  apply suffixOfSlice13 batch3945711_9.down
-  apply suffixOfSlice13 batch3945711_11.down
-  apply suffixOfSlice13 batch3945711_12.down
-  apply suffixOfSlice13 batch3945711_13.down
-  apply suffixOfSlice13 batch3945711_16.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch3945711_0.down
+  apply qA batch3945711_6.down
+  apply qA batch3945711_7.down
+  apply qA batch3945711_8.down
+  apply qA batch3945711_9.down
+  apply qA batch3945711_11.down
+  apply qA batch3945711_12.down
+  apply qA batch3945711_13.down
+  apply qA batch3945711_16.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n5982207 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(47,1)],5982207,11059200,50,primeAtlas.drop 13⟩
-private abbrev c5982207 := children 5 n5982207
-private def batch5982207_0 : PLift (childSlice13 (accepts 6) c5982207 0 1) := PLift.up <| by decide +kernel
-private def batch5982207_1 : PLift (childSlice13 (accepts 6) c5982207 1 1) := PLift.up <| by decide +kernel
-private def batch5982207_2 : PLift (childSlice13 (accepts 6) c5982207 2 2) := PLift.up <| by decide +kernel
-private def batch5982207_4 : PLift (childSlice13 (accepts 6) c5982207 4 2) := PLift.up <| by decide +kernel
+private def n5982207 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(47,1)],5982207,11059200,50,qE.drop 13⟩
+private abbrev c5982207 := qG 5 n5982207
+private def batch5982207_0 : PLift (qB (accepts 6) c5982207 0 1) := PLift.up <| by decide +kernel
+private def batch5982207_1 : PLift (qB (accepts 6) c5982207 1 1) := PLift.up <| by decide +kernel
+private def batch5982207_2 : PLift (qB (accepts 6) c5982207 2 2) := PLift.up <| by decide +kernel
+private def batch5982207_4 : PLift (qB (accepts 6) c5982207 4 2) := PLift.up <| by decide +kernel
 private def closed5982207 : PLift (accepts 7 n5982207 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5982207_0.down
-  apply suffixOfSlice13 batch5982207_1.down
-  apply suffixOfSlice13 batch5982207_2.down
-  apply suffixOfSlice13 batch5982207_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5982207_0.down
+  apply qA batch5982207_1.down
+  apply qA batch5982207_2.down
+  apply qA batch5982207_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n6745893 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(53,1)],6745893,12441600,50,primeAtlas.drop 14⟩
-private abbrev c6745893 := children 5 n6745893
-private def batch6745893_0 : PLift (childSlice13 (accepts 6) c6745893 0 2) := PLift.up <| by decide +kernel
-private def batch6745893_2 : PLift (childSlice13 (accepts 6) c6745893 2 2) := PLift.up <| by decide +kernel
+private def n6745893 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(29,1),(53,1)],6745893,12441600,50,qE.drop 14⟩
+private abbrev c6745893 := qG 5 n6745893
+private def batch6745893_0 : PLift (qB (accepts 6) c6745893 0 2) := PLift.up <| by decide +kernel
+private def batch6745893_2 : PLift (qB (accepts 6) c6745893 2 2) := PLift.up <| by decide +kernel
 private def closed6745893 : PLift (accepts 7 n6745893 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6745893_0.down
-  apply suffixOfSlice13 batch6745893_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6745893_0.down
+  apply qA batch6745893_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch127281_0 : PLift (childSlice13 (accepts 7) c127281 0 1) := PLift.up <| sliceOne13 (x := n3945711) (by decide +kernel) closed3945711.down
-private def batch127281_1 : PLift (childSlice13 (accepts 7) c127281 1 7) := PLift.up <| by decide +kernel
-private def batch127281_8 : PLift (childSlice13 (accepts 7) c127281 8 1) := PLift.up <| sliceOne13 (x := n5982207) (by decide +kernel) closed5982207.down
-private def batch127281_9 : PLift (childSlice13 (accepts 7) c127281 9 1) := PLift.up <| sliceOne13 (x := n6745893) (by decide +kernel) closed6745893.down
-private def batch127281_10 : PLift (childSlice13 (accepts 7) c127281 10 1) := PLift.up <| by decide +kernel
-private def batch127281_11 : PLift (childSlice13 (accepts 7) c127281 11 1) := PLift.up <| by decide +kernel
+private def batch127281_0 : PLift (qB (accepts 7) c127281 0 1) := PLift.up <| qF (x := n3945711) (by decide +kernel) closed3945711.down
+private def batch127281_1 : PLift (qB (accepts 7) c127281 1 7) := PLift.up <| by decide +kernel
+private def batch127281_8 : PLift (qB (accepts 7) c127281 8 1) := PLift.up <| qF (x := n5982207) (by decide +kernel) closed5982207.down
+private def batch127281_9 : PLift (qB (accepts 7) c127281 9 1) := PLift.up <| qF (x := n6745893) (by decide +kernel) closed6745893.down
+private def batch127281_10 : PLift (qB (accepts 7) c127281 10 1) := PLift.up <| by decide +kernel
+private def batch127281_11 : PLift (qB (accepts 7) c127281 11 1) := PLift.up <| by decide +kernel
 private def closed127281 : PLift (accepts 8 n127281 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch127281_0.down
-  apply suffixOfSlice13 batch127281_1.down
-  apply suffixOfSlice13 batch127281_8.down
-  apply suffixOfSlice13 batch127281_9.down
-  apply suffixOfSlice13 batch127281_10.down
-  apply suffixOfSlice13 batch127281_11.down
-  exact suffixEnd13 (i := 12) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch127281_0.down
+  apply qA batch127281_1.down
+  apply qA batch127281_8.down
+  apply qA batch127281_9.down
+  apply qA batch127281_10.down
+  apply qA batch127281_11.down
+  exact qD (i := 12) (by decide +kernel)
 
-private def n136059 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(31,1)],136059,245760,50,primeAtlas.drop 9⟩
-private abbrev c136059 := children 6 n136059
-private def n6394773 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(31,1),(47,1)],6394773,11796480,50,primeAtlas.drop 13⟩
-private abbrev c6394773 := children 5 n6394773
-private def batch6394773_0 : PLift (childSlice13 (accepts 6) c6394773 0 1) := PLift.up <| by decide +kernel
-private def batch6394773_1 : PLift (childSlice13 (accepts 6) c6394773 1 3) := PLift.up <| by decide +kernel
-private def batch6394773_4 : PLift (childSlice13 (accepts 6) c6394773 4 1) := PLift.up <| by decide +kernel
+private def n136059 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(31,1)],136059,245760,50,qE.drop 9⟩
+private abbrev c136059 := qG 6 n136059
+private def n6394773 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(19,1),(31,1),(47,1)],6394773,11796480,50,qE.drop 13⟩
+private abbrev c6394773 := qG 5 n6394773
+private def batch6394773_0 : PLift (qB (accepts 6) c6394773 0 1) := PLift.up <| by decide +kernel
+private def batch6394773_1 : PLift (qB (accepts 6) c6394773 1 3) := PLift.up <| by decide +kernel
+private def batch6394773_4 : PLift (qB (accepts 6) c6394773 4 1) := PLift.up <| by decide +kernel
 private def closed6394773 : PLift (accepts 7 n6394773 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6394773_0.down
-  apply suffixOfSlice13 batch6394773_1.down
-  apply suffixOfSlice13 batch6394773_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6394773_0.down
+  apply qA batch6394773_1.down
+  apply qA batch6394773_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch136059_0 : PLift (childSlice13 (accepts 7) c136059 0 6) := PLift.up <| by decide +kernel
-private def batch136059_6 : PLift (childSlice13 (accepts 7) c136059 6 1) := PLift.up <| sliceOne13 (x := n6394773) (by decide +kernel) closed6394773.down
-private def batch136059_7 : PLift (childSlice13 (accepts 7) c136059 7 1) := PLift.up <| by decide +kernel
-private def batch136059_8 : PLift (childSlice13 (accepts 7) c136059 8 2) := PLift.up <| by decide +kernel
+private def batch136059_0 : PLift (qB (accepts 7) c136059 0 6) := PLift.up <| by decide +kernel
+private def batch136059_6 : PLift (qB (accepts 7) c136059 6 1) := PLift.up <| qF (x := n6394773) (by decide +kernel) closed6394773.down
+private def batch136059_7 : PLift (qB (accepts 7) c136059 7 1) := PLift.up <| by decide +kernel
+private def batch136059_8 : PLift (qB (accepts 7) c136059 8 2) := PLift.up <| by decide +kernel
 private def closed136059 : PLift (accepts 8 n136059 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch136059_0.down
-  apply suffixOfSlice13 batch136059_6.down
-  apply suffixOfSlice13 batch136059_7.down
-  apply suffixOfSlice13 batch136059_8.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch136059_0.down
+  apply qA batch136059_6.down
+  apply qA batch136059_7.down
+  apply qA batch136059_8.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def batch4389_0 : PLift (childSlice13 (accepts 8) c4389 0 1) := PLift.up <| sliceOne13 (x := n100947) (by decide +kernel) closed100947.down
-private def batch4389_1 : PLift (childSlice13 (accepts 8) c4389 1 2) := PLift.up <| by decide +kernel
-private def batch4389_3 : PLift (childSlice13 (accepts 8) c4389 3 1) := PLift.up <| sliceOne13 (x := n127281) (by decide +kernel) closed127281.down
-private def batch4389_4 : PLift (childSlice13 (accepts 8) c4389 4 1) := PLift.up <| by decide +kernel
-private def batch4389_5 : PLift (childSlice13 (accepts 8) c4389 5 1) := PLift.up <| sliceOne13 (x := n136059) (by decide +kernel) closed136059.down
-private def batch4389_6 : PLift (childSlice13 (accepts 8) c4389 6 6) := PLift.up <| by decide +kernel
-private def batch4389_12 : PLift (childSlice13 (accepts 8) c4389 12 1) := PLift.up <| by decide +kernel
+private def batch4389_0 : PLift (qB (accepts 8) c4389 0 1) := PLift.up <| qF (x := n100947) (by decide +kernel) closed100947.down
+private def batch4389_1 : PLift (qB (accepts 8) c4389 1 2) := PLift.up <| by decide +kernel
+private def batch4389_3 : PLift (qB (accepts 8) c4389 3 1) := PLift.up <| qF (x := n127281) (by decide +kernel) closed127281.down
+private def batch4389_4 : PLift (qB (accepts 8) c4389 4 1) := PLift.up <| by decide +kernel
+private def batch4389_5 : PLift (qB (accepts 8) c4389 5 1) := PLift.up <| qF (x := n136059) (by decide +kernel) closed136059.down
+private def batch4389_6 : PLift (qB (accepts 8) c4389 6 6) := PLift.up <| by decide +kernel
+private def batch4389_12 : PLift (qB (accepts 8) c4389 12 1) := PLift.up <| by decide +kernel
 private def closed4389 : PLift (accepts 9 n4389 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch4389_0.down
-  apply suffixOfSlice13 batch4389_1.down
-  apply suffixOfSlice13 batch4389_3.down
-  apply suffixOfSlice13 batch4389_4.down
-  apply suffixOfSlice13 batch4389_5.down
-  apply suffixOfSlice13 batch4389_6.down
-  apply suffixOfSlice13 batch4389_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch4389_0.down
+  apply qA batch4389_1.down
+  apply qA batch4389_3.down
+  apply qA batch4389_4.down
+  apply qA batch4389_5.down
+  apply qA batch4389_6.down
+  apply qA batch4389_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n5313 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1)],5313,9216,248,primeAtlas.drop 7⟩
-private abbrev c5313 := children 7 n5313
-private def n154077 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1)],154077,276480,83,primeAtlas.drop 8⟩
-private abbrev c154077 := children 6 n154077
-private def n4776387 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(31,1)],4776387,8847360,83,primeAtlas.drop 9⟩
-private abbrev c4776387 := children 5 n4776387
-private def n176726319 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(31,1),(37,1)],176726319,336199680,83,primeAtlas.drop 10⟩
-private abbrev c176726319 := children 4 n176726319
-private def batch176726319_0 : PLift (childSlice13 (accepts 5) c176726319 0 12) := PLift.up <| by decide +kernel
-private def batch176726319_12 : PLift (childSlice13 (accepts 5) c176726319 12 8) := PLift.up <| by decide +kernel
+private def n5313 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1)],5313,9216,248,qE.drop 7⟩
+private abbrev c5313 := qG 7 n5313
+private def n154077 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1)],154077,276480,83,qE.drop 8⟩
+private abbrev c154077 := qG 6 n154077
+private def n4776387 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(31,1)],4776387,8847360,83,qE.drop 9⟩
+private abbrev c4776387 := qG 5 n4776387
+private def n176726319 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(31,1),(37,1)],176726319,336199680,83,qE.drop 10⟩
+private abbrev c176726319 := qG 4 n176726319
+private def batch176726319_0 : PLift (qB (accepts 5) c176726319 0 12) := PLift.up <| by decide +kernel
+private def batch176726319_12 : PLift (qB (accepts 5) c176726319 12 8) := PLift.up <| by decide +kernel
 private def closed176726319 : PLift (accepts 6 n176726319 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch176726319_0.down
-  apply suffixOfSlice13 batch176726319_12.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch176726319_0.down
+  apply qA batch176726319_12.down
+  exact qD (i := 20) (by decide +kernel)
 
-private def batch4776387_0 : PLift (childSlice13 (accepts 6) c4776387 0 1) := PLift.up <| sliceOne13 (x := n176726319) (by decide +kernel) closed176726319.down
-private def batch4776387_1 : PLift (childSlice13 (accepts 6) c4776387 1 5) := PLift.up <| by decide +kernel
-private def batch4776387_6 : PLift (childSlice13 (accepts 6) c4776387 6 1) := PLift.up <| by decide +kernel
-private def batch4776387_7 : PLift (childSlice13 (accepts 6) c4776387 7 2) := PLift.up <| by decide +kernel
-private def batch4776387_9 : PLift (childSlice13 (accepts 6) c4776387 9 2) := PLift.up <| by decide +kernel
-private def batch4776387_11 : PLift (childSlice13 (accepts 6) c4776387 11 3) := PLift.up <| by decide +kernel
+private def batch4776387_0 : PLift (qB (accepts 6) c4776387 0 1) := PLift.up <| qF (x := n176726319) (by decide +kernel) closed176726319.down
+private def batch4776387_1 : PLift (qB (accepts 6) c4776387 1 5) := PLift.up <| by decide +kernel
+private def batch4776387_6 : PLift (qB (accepts 6) c4776387 6 1) := PLift.up <| by decide +kernel
+private def batch4776387_7 : PLift (qB (accepts 6) c4776387 7 2) := PLift.up <| by decide +kernel
+private def batch4776387_9 : PLift (qB (accepts 6) c4776387 9 2) := PLift.up <| by decide +kernel
+private def batch4776387_11 : PLift (qB (accepts 6) c4776387 11 3) := PLift.up <| by decide +kernel
 private def closed4776387 : PLift (accepts 7 n4776387 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4776387_0.down
-  apply suffixOfSlice13 batch4776387_1.down
-  apply suffixOfSlice13 batch4776387_6.down
-  apply suffixOfSlice13 batch4776387_7.down
-  apply suffixOfSlice13 batch4776387_9.down
-  apply suffixOfSlice13 batch4776387_11.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4776387_0.down
+  apply qA batch4776387_1.down
+  apply qA batch4776387_6.down
+  apply qA batch4776387_7.down
+  apply qA batch4776387_9.down
+  apply qA batch4776387_11.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n5700849 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(37,1)],5700849,10506240,83,primeAtlas.drop 10⟩
-private abbrev c5700849 := children 5 n5700849
-private def batch5700849_0 : PLift (childSlice13 (accepts 6) c5700849 0 4) := PLift.up <| by decide +kernel
-private def batch5700849_4 : PLift (childSlice13 (accepts 6) c5700849 4 2) := PLift.up <| by decide +kernel
-private def batch5700849_6 : PLift (childSlice13 (accepts 6) c5700849 6 1) := PLift.up <| by decide +kernel
-private def batch5700849_7 : PLift (childSlice13 (accepts 6) c5700849 7 2) := PLift.up <| by decide +kernel
-private def batch5700849_9 : PLift (childSlice13 (accepts 6) c5700849 9 2) := PLift.up <| by decide +kernel
+private def n5700849 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(29,1),(37,1)],5700849,10506240,83,qE.drop 10⟩
+private abbrev c5700849 := qG 5 n5700849
+private def batch5700849_0 : PLift (qB (accepts 6) c5700849 0 4) := PLift.up <| by decide +kernel
+private def batch5700849_4 : PLift (qB (accepts 6) c5700849 4 2) := PLift.up <| by decide +kernel
+private def batch5700849_6 : PLift (qB (accepts 6) c5700849 6 1) := PLift.up <| by decide +kernel
+private def batch5700849_7 : PLift (qB (accepts 6) c5700849 7 2) := PLift.up <| by decide +kernel
+private def batch5700849_9 : PLift (qB (accepts 6) c5700849 9 2) := PLift.up <| by decide +kernel
 private def closed5700849 : PLift (accepts 7 n5700849 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5700849_0.down
-  apply suffixOfSlice13 batch5700849_4.down
-  apply suffixOfSlice13 batch5700849_6.down
-  apply suffixOfSlice13 batch5700849_7.down
-  apply suffixOfSlice13 batch5700849_9.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5700849_0.down
+  apply qA batch5700849_4.down
+  apply qA batch5700849_6.down
+  apply qA batch5700849_7.down
+  apply qA batch5700849_9.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def batch154077_0 : PLift (childSlice13 (accepts 7) c154077 0 1) := PLift.up <| sliceOne13 (x := n4776387) (by decide +kernel) closed4776387.down
-private def batch154077_1 : PLift (childSlice13 (accepts 7) c154077 1 1) := PLift.up <| by decide +kernel
-private def batch154077_2 : PLift (childSlice13 (accepts 7) c154077 2 1) := PLift.up <| sliceOne13 (x := n5700849) (by decide +kernel) closed5700849.down
-private def batch154077_3 : PLift (childSlice13 (accepts 7) c154077 3 5) := PLift.up <| by decide +kernel
-private def batch154077_8 : PLift (childSlice13 (accepts 7) c154077 8 1) := PLift.up <| by decide +kernel
-private def batch154077_9 : PLift (childSlice13 (accepts 7) c154077 9 2) := PLift.up <| by decide +kernel
+private def batch154077_0 : PLift (qB (accepts 7) c154077 0 1) := PLift.up <| qF (x := n4776387) (by decide +kernel) closed4776387.down
+private def batch154077_1 : PLift (qB (accepts 7) c154077 1 1) := PLift.up <| by decide +kernel
+private def batch154077_2 : PLift (qB (accepts 7) c154077 2 1) := PLift.up <| qF (x := n5700849) (by decide +kernel) closed5700849.down
+private def batch154077_3 : PLift (qB (accepts 7) c154077 3 5) := PLift.up <| by decide +kernel
+private def batch154077_8 : PLift (qB (accepts 7) c154077 8 1) := PLift.up <| by decide +kernel
+private def batch154077_9 : PLift (qB (accepts 7) c154077 9 2) := PLift.up <| by decide +kernel
 private def closed154077 : PLift (accepts 8 n154077 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch154077_0.down
-  apply suffixOfSlice13 batch154077_1.down
-  apply suffixOfSlice13 batch154077_2.down
-  apply suffixOfSlice13 batch154077_3.down
-  apply suffixOfSlice13 batch154077_8.down
-  apply suffixOfSlice13 batch154077_9.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch154077_0.down
+  apply qA batch154077_1.down
+  apply qA batch154077_2.down
+  apply qA batch154077_3.down
+  apply qA batch154077_8.down
+  apply qA batch154077_9.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n164703 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(31,1)],164703,294912,21,primeAtlas.drop 9⟩
-private abbrev c164703 := children 6 n164703
-private def n6094011 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(31,1),(37,1)],6094011,11206656,21,primeAtlas.drop 10⟩
-private abbrev c6094011 := children 5 n6094011
-private def batch6094011_0 : PLift (childSlice13 (accepts 6) c6094011 0 5) := PLift.up <| by decide +kernel
-private def batch6094011_5 : PLift (childSlice13 (accepts 6) c6094011 5 2) := PLift.up <| by decide +kernel
-private def batch6094011_7 : PLift (childSlice13 (accepts 6) c6094011 7 4) := PLift.up <| by decide +kernel
+private def n164703 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(31,1)],164703,294912,21,qE.drop 9⟩
+private abbrev c164703 := qG 6 n164703
+private def n6094011 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(23,1),(31,1),(37,1)],6094011,11206656,21,qE.drop 10⟩
+private abbrev c6094011 := qG 5 n6094011
+private def batch6094011_0 : PLift (qB (accepts 6) c6094011 0 5) := PLift.up <| by decide +kernel
+private def batch6094011_5 : PLift (qB (accepts 6) c6094011 5 2) := PLift.up <| by decide +kernel
+private def batch6094011_7 : PLift (qB (accepts 6) c6094011 7 4) := PLift.up <| by decide +kernel
 private def closed6094011 : PLift (accepts 7 n6094011 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6094011_0.down
-  apply suffixOfSlice13 batch6094011_5.down
-  apply suffixOfSlice13 batch6094011_7.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6094011_0.down
+  apply qA batch6094011_5.down
+  apply qA batch6094011_7.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def batch164703_0 : PLift (childSlice13 (accepts 7) c164703 0 1) := PLift.up <| sliceOne13 (x := n6094011) (by decide +kernel) closed6094011.down
-private def batch164703_1 : PLift (childSlice13 (accepts 7) c164703 1 5) := PLift.up <| by decide +kernel
-private def batch164703_6 : PLift (childSlice13 (accepts 7) c164703 6 1) := PLift.up <| by decide +kernel
-private def batch164703_7 : PLift (childSlice13 (accepts 7) c164703 7 2) := PLift.up <| by decide +kernel
+private def batch164703_0 : PLift (qB (accepts 7) c164703 0 1) := PLift.up <| qF (x := n6094011) (by decide +kernel) closed6094011.down
+private def batch164703_1 : PLift (qB (accepts 7) c164703 1 5) := PLift.up <| by decide +kernel
+private def batch164703_6 : PLift (qB (accepts 7) c164703 6 1) := PLift.up <| by decide +kernel
+private def batch164703_7 : PLift (qB (accepts 7) c164703 7 2) := PLift.up <| by decide +kernel
 private def closed164703 : PLift (accepts 8 n164703 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch164703_0.down
-  apply suffixOfSlice13 batch164703_1.down
-  apply suffixOfSlice13 batch164703_6.down
-  apply suffixOfSlice13 batch164703_7.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch164703_0.down
+  apply qA batch164703_1.down
+  apply qA batch164703_6.down
+  apply qA batch164703_7.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def batch5313_0 : PLift (childSlice13 (accepts 8) c5313 0 1) := PLift.up <| sliceOne13 (x := n154077) (by decide +kernel) closed154077.down
-private def batch5313_1 : PLift (childSlice13 (accepts 8) c5313 1 1) := PLift.up <| by decide +kernel
-private def batch5313_2 : PLift (childSlice13 (accepts 8) c5313 2 1) := PLift.up <| sliceOne13 (x := n164703) (by decide +kernel) closed164703.down
-private def batch5313_3 : PLift (childSlice13 (accepts 8) c5313 3 1) := PLift.up <| by decide +kernel
-private def batch5313_4 : PLift (childSlice13 (accepts 8) c5313 4 1) := PLift.up <| by decide +kernel
-private def batch5313_5 : PLift (childSlice13 (accepts 8) c5313 5 3) := PLift.up <| by decide +kernel
+private def batch5313_0 : PLift (qB (accepts 8) c5313 0 1) := PLift.up <| qF (x := n154077) (by decide +kernel) closed154077.down
+private def batch5313_1 : PLift (qB (accepts 8) c5313 1 1) := PLift.up <| by decide +kernel
+private def batch5313_2 : PLift (qB (accepts 8) c5313 2 1) := PLift.up <| qF (x := n164703) (by decide +kernel) closed164703.down
+private def batch5313_3 : PLift (qB (accepts 8) c5313 3 1) := PLift.up <| by decide +kernel
+private def batch5313_4 : PLift (qB (accepts 8) c5313 4 1) := PLift.up <| by decide +kernel
+private def batch5313_5 : PLift (qB (accepts 8) c5313 5 3) := PLift.up <| by decide +kernel
 private def closed5313 : PLift (accepts 9 n5313 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch5313_0.down
-  apply suffixOfSlice13 batch5313_1.down
-  apply suffixOfSlice13 batch5313_2.down
-  apply suffixOfSlice13 batch5313_3.down
-  apply suffixOfSlice13 batch5313_4.down
-  apply suffixOfSlice13 batch5313_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch5313_0.down
+  apply qA batch5313_1.down
+  apply qA batch5313_2.down
+  apply qA batch5313_3.down
+  apply qA batch5313_4.down
+  apply qA batch5313_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n6699 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1)],6699,11520,0,primeAtlas.drop 8⟩
-private abbrev c6699 := children 7 n6699
-private def n207669 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1),(31,1)],207669,368640,28,primeAtlas.drop 9⟩
-private abbrev c207669 := children 6 n207669
-private def n7683753 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1),(31,1),(37,1)],7683753,14008320,28,primeAtlas.drop 10⟩
-private abbrev c7683753 := children 5 n7683753
-private def batch7683753_0 : PLift (childSlice13 (accepts 6) c7683753 0 5) := PLift.up <| by decide +kernel
-private def batch7683753_5 : PLift (childSlice13 (accepts 6) c7683753 5 3) := PLift.up <| by decide +kernel
+private def n6699 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1)],6699,11520,0,qE.drop 8⟩
+private abbrev c6699 := qG 7 n6699
+private def n207669 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1),(31,1)],207669,368640,28,qE.drop 9⟩
+private abbrev c207669 := qG 6 n207669
+private def n7683753 : KernelNode13 := ⟨[(3,1),(7,1),(11,1),(29,1),(31,1),(37,1)],7683753,14008320,28,qE.drop 10⟩
+private abbrev c7683753 := qG 5 n7683753
+private def batch7683753_0 : PLift (qB (accepts 6) c7683753 0 5) := PLift.up <| by decide +kernel
+private def batch7683753_5 : PLift (qB (accepts 6) c7683753 5 3) := PLift.up <| by decide +kernel
 private def closed7683753 : PLift (accepts 7 n7683753 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch7683753_0.down
-  apply suffixOfSlice13 batch7683753_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch7683753_0.down
+  apply qA batch7683753_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch207669_0 : PLift (childSlice13 (accepts 7) c207669 0 1) := PLift.up <| sliceOne13 (x := n7683753) (by decide +kernel) closed7683753.down
-private def batch207669_1 : PLift (childSlice13 (accepts 7) c207669 1 5) := PLift.up <| by decide +kernel
-private def batch207669_6 : PLift (childSlice13 (accepts 7) c207669 6 1) := PLift.up <| by decide +kernel
+private def batch207669_0 : PLift (qB (accepts 7) c207669 0 1) := PLift.up <| qF (x := n7683753) (by decide +kernel) closed7683753.down
+private def batch207669_1 : PLift (qB (accepts 7) c207669 1 5) := PLift.up <| by decide +kernel
+private def batch207669_6 : PLift (qB (accepts 7) c207669 6 1) := PLift.up <| by decide +kernel
 private def closed207669 : PLift (accepts 8 n207669 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch207669_0.down
-  apply suffixOfSlice13 batch207669_1.down
-  apply suffixOfSlice13 batch207669_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch207669_0.down
+  apply qA batch207669_1.down
+  apply qA batch207669_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def batch6699_0 : PLift (childSlice13 (accepts 8) c6699 0 1) := PLift.up <| sliceOne13 (x := n207669) (by decide +kernel) closed207669.down
-private def batch6699_1 : PLift (childSlice13 (accepts 8) c6699 1 5) := PLift.up <| by decide +kernel
+private def batch6699_0 : PLift (qB (accepts 8) c6699 0 1) := PLift.up <| qF (x := n207669) (by decide +kernel) closed207669.down
+private def batch6699_1 : PLift (qB (accepts 8) c6699 1 5) := PLift.up <| by decide +kernel
 private def closed6699 : PLift (accepts 9 n6699 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch6699_0.down
-  apply suffixOfSlice13 batch6699_1.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch6699_0.down
+  apply qA batch6699_1.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch231_0 : PLift (childSlice13 (accepts 9) c231 0 1) := PLift.up <| sliceOne13 (x := n3003) (by decide +kernel) closed3003.down
-private def batch231_1 : PLift (childSlice13 (accepts 9) c231 1 3) := PLift.up <| by decide +kernel
-private def batch231_4 : PLift (childSlice13 (accepts 9) c231 4 1) := PLift.up <| sliceOne13 (x := n3927) (by decide +kernel) closed3927.down
-private def batch231_5 : PLift (childSlice13 (accepts 9) c231 5 2) := PLift.up <| by decide +kernel
-private def batch231_7 : PLift (childSlice13 (accepts 9) c231 7 1) := PLift.up <| sliceOne13 (x := n4389) (by decide +kernel) closed4389.down
-private def batch231_8 : PLift (childSlice13 (accepts 9) c231 8 2) := PLift.up <| by decide +kernel
-private def batch231_10 : PLift (childSlice13 (accepts 9) c231 10 1) := PLift.up <| sliceOne13 (x := n5313) (by decide +kernel) closed5313.down
-private def batch231_11 : PLift (childSlice13 (accepts 9) c231 11 1) := PLift.up <| by decide +kernel
-private def batch231_12 : PLift (childSlice13 (accepts 9) c231 12 1) := PLift.up <| sliceOne13 (x := n6699) (by decide +kernel) closed6699.down
-private def batch231_13 : PLift (childSlice13 (accepts 9) c231 13 1) := PLift.up <| by decide +kernel
-private def batch231_14 : PLift (childSlice13 (accepts 9) c231 14 1) := PLift.up <| by decide +kernel
-private def batch231_15 : PLift (childSlice13 (accepts 9) c231 15 2) := PLift.up <| by decide +kernel
+private def batch231_0 : PLift (qB (accepts 9) c231 0 1) := PLift.up <| qF (x := n3003) (by decide +kernel) closed3003.down
+private def batch231_1 : PLift (qB (accepts 9) c231 1 3) := PLift.up <| by decide +kernel
+private def batch231_4 : PLift (qB (accepts 9) c231 4 1) := PLift.up <| qF (x := n3927) (by decide +kernel) closed3927.down
+private def batch231_5 : PLift (qB (accepts 9) c231 5 2) := PLift.up <| by decide +kernel
+private def batch231_7 : PLift (qB (accepts 9) c231 7 1) := PLift.up <| qF (x := n4389) (by decide +kernel) closed4389.down
+private def batch231_8 : PLift (qB (accepts 9) c231 8 2) := PLift.up <| by decide +kernel
+private def batch231_10 : PLift (qB (accepts 9) c231 10 1) := PLift.up <| qF (x := n5313) (by decide +kernel) closed5313.down
+private def batch231_11 : PLift (qB (accepts 9) c231 11 1) := PLift.up <| by decide +kernel
+private def batch231_12 : PLift (qB (accepts 9) c231 12 1) := PLift.up <| qF (x := n6699) (by decide +kernel) closed6699.down
+private def batch231_13 : PLift (qB (accepts 9) c231 13 1) := PLift.up <| by decide +kernel
+private def batch231_14 : PLift (qB (accepts 9) c231 14 1) := PLift.up <| by decide +kernel
+private def batch231_15 : PLift (qB (accepts 9) c231 15 2) := PLift.up <| by decide +kernel
 private def closed231 : PLift (accepts 10 n231 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch231_0.down
-  apply suffixOfSlice13 batch231_1.down
-  apply suffixOfSlice13 batch231_4.down
-  apply suffixOfSlice13 batch231_5.down
-  apply suffixOfSlice13 batch231_7.down
-  apply suffixOfSlice13 batch231_8.down
-  apply suffixOfSlice13 batch231_10.down
-  apply suffixOfSlice13 batch231_11.down
-  apply suffixOfSlice13 batch231_12.down
-  apply suffixOfSlice13 batch231_13.down
-  apply suffixOfSlice13 batch231_14.down
-  apply suffixOfSlice13 batch231_15.down
-  exact suffixEnd13 (i := 17) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch231_0.down
+  apply qA batch231_1.down
+  apply qA batch231_4.down
+  apply qA batch231_5.down
+  apply qA batch231_7.down
+  apply qA batch231_8.down
+  apply qA batch231_10.down
+  apply qA batch231_11.down
+  apply qA batch231_12.down
+  apply qA batch231_13.down
+  apply qA batch231_14.down
+  apply qA batch231_15.down
+  exact qD (i := 17) (by decide +kernel)
 
-private def n2541 : KernelNode13 := ⟨[(3,1),(7,1),(11,2)],2541,4256,0,primeAtlas.drop 3⟩
-private abbrev c2541 := children 8 n2541
-private def batch2541_0 : PLift (childSlice13 (accepts 9) c2541 0 10) := PLift.up <| by decide +kernel
-private def batch2541_10 : PLift (childSlice13 (accepts 9) c2541 10 3) := PLift.up <| by decide +kernel
+private def n2541 : KernelNode13 := ⟨[(3,1),(7,1),(11,2)],2541,4256,0,qE.drop 3⟩
+private abbrev c2541 := qG 8 n2541
+private def batch2541_0 : PLift (qB (accepts 9) c2541 0 10) := PLift.up <| by decide +kernel
+private def batch2541_10 : PLift (qB (accepts 9) c2541 10 3) := PLift.up <| by decide +kernel
 private def closed2541 : PLift (accepts 10 n2541 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch2541_0.down
-  apply suffixOfSlice13 batch2541_10.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch2541_0.down
+  apply qA batch2541_10.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n273 : KernelNode13 := ⟨[(3,1),(7,1),(13,1)],273,448,0,primeAtlas.drop 4⟩
-private abbrev c273 := children 8 n273
-private def batch273_0 : PLift (childSlice13 (accepts 9) c273 0 6) := PLift.up <| by decide +kernel
-private def batch273_6 : PLift (childSlice13 (accepts 9) c273 6 2) := PLift.up <| by decide +kernel
-private def batch273_8 : PLift (childSlice13 (accepts 9) c273 8 3) := PLift.up <| by decide +kernel
-private def batch273_11 : PLift (childSlice13 (accepts 9) c273 11 1) := PLift.up <| by decide +kernel
+private def n273 : KernelNode13 := ⟨[(3,1),(7,1),(13,1)],273,448,0,qE.drop 4⟩
+private abbrev c273 := qG 8 n273
+private def batch273_0 : PLift (qB (accepts 9) c273 0 6) := PLift.up <| by decide +kernel
+private def batch273_6 : PLift (qB (accepts 9) c273 6 2) := PLift.up <| by decide +kernel
+private def batch273_8 : PLift (qB (accepts 9) c273 8 3) := PLift.up <| by decide +kernel
+private def batch273_11 : PLift (qB (accepts 9) c273 11 1) := PLift.up <| by decide +kernel
 private def closed273 : PLift (accepts 10 n273 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch273_0.down
-  apply suffixOfSlice13 batch273_6.down
-  apply suffixOfSlice13 batch273_8.down
-  apply suffixOfSlice13 batch273_11.down
-  exact suffixEnd13 (i := 12) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch273_0.down
+  apply qA batch273_6.down
+  apply qA batch273_8.down
+  apply qA batch273_11.down
+  exact qD (i := 12) (by decide +kernel)
 
-private def n3549 : KernelNode13 := ⟨[(3,1),(7,1),(13,2)],3549,5856,0,primeAtlas.drop 4⟩
-private abbrev c3549 := children 8 n3549
-private def n81627 : KernelNode13 := ⟨[(3,1),(7,1),(13,2),(23,1)],81627,140544,250,primeAtlas.drop 7⟩
-private abbrev c81627 := children 7 n81627
-private def batch81627_0 : PLift (childSlice13 (accepts 8) c81627 0 1) := PLift.up <| by decide +kernel
-private def batch81627_1 : PLift (childSlice13 (accepts 8) c81627 1 1) := PLift.up <| by decide +kernel
-private def batch81627_2 : PLift (childSlice13 (accepts 8) c81627 2 3) := PLift.up <| by decide +kernel
+private def n3549 : KernelNode13 := ⟨[(3,1),(7,1),(13,2)],3549,5856,0,qE.drop 4⟩
+private abbrev c3549 := qG 8 n3549
+private def n81627 : KernelNode13 := ⟨[(3,1),(7,1),(13,2),(23,1)],81627,140544,250,qE.drop 7⟩
+private abbrev c81627 := qG 7 n81627
+private def batch81627_0 : PLift (qB (accepts 8) c81627 0 1) := PLift.up <| by decide +kernel
+private def batch81627_1 : PLift (qB (accepts 8) c81627 1 1) := PLift.up <| by decide +kernel
+private def batch81627_2 : PLift (qB (accepts 8) c81627 2 3) := PLift.up <| by decide +kernel
 private def closed81627 : PLift (accepts 9 n81627 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch81627_0.down
-  apply suffixOfSlice13 batch81627_1.down
-  apply suffixOfSlice13 batch81627_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch81627_0.down
+  apply qA batch81627_1.down
+  apply qA batch81627_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch3549_0 : PLift (childSlice13 (accepts 9) c3549 0 2) := PLift.up <| by decide +kernel
-private def batch3549_2 : PLift (childSlice13 (accepts 9) c3549 2 2) := PLift.up <| by decide +kernel
-private def batch3549_4 : PLift (childSlice13 (accepts 9) c3549 4 1) := PLift.up <| sliceOne13 (x := n81627) (by decide +kernel) closed81627.down
-private def batch3549_5 : PLift (childSlice13 (accepts 9) c3549 5 1) := PLift.up <| by decide +kernel
-private def batch3549_6 : PLift (childSlice13 (accepts 9) c3549 6 1) := PLift.up <| by decide +kernel
-private def batch3549_7 : PLift (childSlice13 (accepts 9) c3549 7 2) := PLift.up <| by decide +kernel
+private def batch3549_0 : PLift (qB (accepts 9) c3549 0 2) := PLift.up <| by decide +kernel
+private def batch3549_2 : PLift (qB (accepts 9) c3549 2 2) := PLift.up <| by decide +kernel
+private def batch3549_4 : PLift (qB (accepts 9) c3549 4 1) := PLift.up <| qF (x := n81627) (by decide +kernel) closed81627.down
+private def batch3549_5 : PLift (qB (accepts 9) c3549 5 1) := PLift.up <| by decide +kernel
+private def batch3549_6 : PLift (qB (accepts 9) c3549 6 1) := PLift.up <| by decide +kernel
+private def batch3549_7 : PLift (qB (accepts 9) c3549 7 2) := PLift.up <| by decide +kernel
 private def closed3549 : PLift (accepts 10 n3549 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch3549_0.down
-  apply suffixOfSlice13 batch3549_2.down
-  apply suffixOfSlice13 batch3549_4.down
-  apply suffixOfSlice13 batch3549_5.down
-  apply suffixOfSlice13 batch3549_6.down
-  apply suffixOfSlice13 batch3549_7.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch3549_0.down
+  apply qA batch3549_2.down
+  apply qA batch3549_4.down
+  apply qA batch3549_5.down
+  apply qA batch3549_6.down
+  apply qA batch3549_7.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n357 : KernelNode13 := ⟨[(3,1),(7,1),(17,1)],357,576,0,primeAtlas.drop 5⟩
-private abbrev c357 := children 8 n357
-private def n6783 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1)],6783,11520,0,primeAtlas.drop 6⟩
-private abbrev c6783 := children 7 n6783
-private def n156009 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1)],156009,276480,57,primeAtlas.drop 7⟩
-private abbrev c156009 := children 6 n156009
-private def n4524261 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(29,1)],4524261,8294400,57,primeAtlas.drop 8⟩
-private abbrev c4524261 := children 5 n4524261
-private def n140252091 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(29,1),(31,1)],140252091,265420800,57,primeAtlas.drop 9⟩
-private abbrev c140252091 := children 4 n140252091
-private def batch140252091_0 : PLift (childSlice13 (accepts 5) c140252091 0 12) := PLift.up <| by decide +kernel
-private def batch140252091_12 : PLift (childSlice13 (accepts 5) c140252091 12 8) := PLift.up <| by decide +kernel
+private def n357 : KernelNode13 := ⟨[(3,1),(7,1),(17,1)],357,576,0,qE.drop 5⟩
+private abbrev c357 := qG 8 n357
+private def n6783 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1)],6783,11520,0,qE.drop 6⟩
+private abbrev c6783 := qG 7 n6783
+private def n156009 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1)],156009,276480,57,qE.drop 7⟩
+private abbrev c156009 := qG 6 n156009
+private def n4524261 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(29,1)],4524261,8294400,57,qE.drop 8⟩
+private abbrev c4524261 := qG 5 n4524261
+private def n140252091 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(29,1),(31,1)],140252091,265420800,57,qE.drop 9⟩
+private abbrev c140252091 := qG 4 n140252091
+private def batch140252091_0 : PLift (qB (accepts 5) c140252091 0 12) := PLift.up <| by decide +kernel
+private def batch140252091_12 : PLift (qB (accepts 5) c140252091 12 8) := PLift.up <| by decide +kernel
 private def closed140252091 : PLift (accepts 6 n140252091 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch140252091_0.down
-  apply suffixOfSlice13 batch140252091_12.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch140252091_0.down
+  apply qA batch140252091_12.down
+  exact qD (i := 20) (by decide +kernel)
 
-private def batch4524261_0 : PLift (childSlice13 (accepts 6) c4524261 0 1) := PLift.up <| sliceOne13 (x := n140252091) (by decide +kernel) closed140252091.down
-private def batch4524261_1 : PLift (childSlice13 (accepts 6) c4524261 1 5) := PLift.up <| by decide +kernel
-private def batch4524261_6 : PLift (childSlice13 (accepts 6) c4524261 6 2) := PLift.up <| by decide +kernel
-private def batch4524261_8 : PLift (childSlice13 (accepts 6) c4524261 8 2) := PLift.up <| by decide +kernel
-private def batch4524261_10 : PLift (childSlice13 (accepts 6) c4524261 10 2) := PLift.up <| by decide +kernel
-private def batch4524261_12 : PLift (childSlice13 (accepts 6) c4524261 12 2) := PLift.up <| by decide +kernel
+private def batch4524261_0 : PLift (qB (accepts 6) c4524261 0 1) := PLift.up <| qF (x := n140252091) (by decide +kernel) closed140252091.down
+private def batch4524261_1 : PLift (qB (accepts 6) c4524261 1 5) := PLift.up <| by decide +kernel
+private def batch4524261_6 : PLift (qB (accepts 6) c4524261 6 2) := PLift.up <| by decide +kernel
+private def batch4524261_8 : PLift (qB (accepts 6) c4524261 8 2) := PLift.up <| by decide +kernel
+private def batch4524261_10 : PLift (qB (accepts 6) c4524261 10 2) := PLift.up <| by decide +kernel
+private def batch4524261_12 : PLift (qB (accepts 6) c4524261 12 2) := PLift.up <| by decide +kernel
 private def closed4524261 : PLift (accepts 7 n4524261 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4524261_0.down
-  apply suffixOfSlice13 batch4524261_1.down
-  apply suffixOfSlice13 batch4524261_6.down
-  apply suffixOfSlice13 batch4524261_8.down
-  apply suffixOfSlice13 batch4524261_10.down
-  apply suffixOfSlice13 batch4524261_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4524261_0.down
+  apply qA batch4524261_1.down
+  apply qA batch4524261_6.down
+  apply qA batch4524261_8.down
+  apply qA batch4524261_10.down
+  apply qA batch4524261_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n4836279 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(31,1)],4836279,8847360,57,primeAtlas.drop 9⟩
-private abbrev c4836279 := children 5 n4836279
-private def batch4836279_0 : PLift (childSlice13 (accepts 6) c4836279 0 4) := PLift.up <| by decide +kernel
-private def batch4836279_4 : PLift (childSlice13 (accepts 6) c4836279 4 2) := PLift.up <| by decide +kernel
-private def batch4836279_6 : PLift (childSlice13 (accepts 6) c4836279 6 2) := PLift.up <| by decide +kernel
-private def batch4836279_8 : PLift (childSlice13 (accepts 6) c4836279 8 4) := PLift.up <| by decide +kernel
+private def n4836279 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(23,1),(31,1)],4836279,8847360,57,qE.drop 9⟩
+private abbrev c4836279 := qG 5 n4836279
+private def batch4836279_0 : PLift (qB (accepts 6) c4836279 0 4) := PLift.up <| by decide +kernel
+private def batch4836279_4 : PLift (qB (accepts 6) c4836279 4 2) := PLift.up <| by decide +kernel
+private def batch4836279_6 : PLift (qB (accepts 6) c4836279 6 2) := PLift.up <| by decide +kernel
+private def batch4836279_8 : PLift (qB (accepts 6) c4836279 8 4) := PLift.up <| by decide +kernel
 private def closed4836279 : PLift (accepts 7 n4836279 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4836279_0.down
-  apply suffixOfSlice13 batch4836279_4.down
-  apply suffixOfSlice13 batch4836279_6.down
-  apply suffixOfSlice13 batch4836279_8.down
-  exact suffixEnd13 (i := 12) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4836279_0.down
+  apply qA batch4836279_4.down
+  apply qA batch4836279_6.down
+  apply qA batch4836279_8.down
+  exact qD (i := 12) (by decide +kernel)
 
-private def batch156009_0 : PLift (childSlice13 (accepts 7) c156009 0 1) := PLift.up <| sliceOne13 (x := n4524261) (by decide +kernel) closed4524261.down
-private def batch156009_1 : PLift (childSlice13 (accepts 7) c156009 1 1) := PLift.up <| by decide +kernel
-private def batch156009_2 : PLift (childSlice13 (accepts 7) c156009 2 1) := PLift.up <| sliceOne13 (x := n4836279) (by decide +kernel) closed4836279.down
-private def batch156009_3 : PLift (childSlice13 (accepts 7) c156009 3 5) := PLift.up <| by decide +kernel
-private def batch156009_8 : PLift (childSlice13 (accepts 7) c156009 8 1) := PLift.up <| by decide +kernel
-private def batch156009_9 : PLift (childSlice13 (accepts 7) c156009 9 2) := PLift.up <| by decide +kernel
+private def batch156009_0 : PLift (qB (accepts 7) c156009 0 1) := PLift.up <| qF (x := n4524261) (by decide +kernel) closed4524261.down
+private def batch156009_1 : PLift (qB (accepts 7) c156009 1 1) := PLift.up <| by decide +kernel
+private def batch156009_2 : PLift (qB (accepts 7) c156009 2 1) := PLift.up <| qF (x := n4836279) (by decide +kernel) closed4836279.down
+private def batch156009_3 : PLift (qB (accepts 7) c156009 3 5) := PLift.up <| by decide +kernel
+private def batch156009_8 : PLift (qB (accepts 7) c156009 8 1) := PLift.up <| by decide +kernel
+private def batch156009_9 : PLift (qB (accepts 7) c156009 9 2) := PLift.up <| by decide +kernel
 private def closed156009 : PLift (accepts 8 n156009 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch156009_0.down
-  apply suffixOfSlice13 batch156009_1.down
-  apply suffixOfSlice13 batch156009_2.down
-  apply suffixOfSlice13 batch156009_3.down
-  apply suffixOfSlice13 batch156009_8.down
-  apply suffixOfSlice13 batch156009_9.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch156009_0.down
+  apply qA batch156009_1.down
+  apply qA batch156009_2.down
+  apply qA batch156009_3.down
+  apply qA batch156009_8.down
+  apply qA batch156009_9.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n196707 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(29,1)],196707,345600,64,primeAtlas.drop 8⟩
-private abbrev c196707 := children 6 n196707
-private def n6097917 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(29,1),(31,1)],6097917,11059200,64,primeAtlas.drop 9⟩
-private abbrev c6097917 := children 5 n6097917
-private def batch6097917_0 : PLift (childSlice13 (accepts 6) c6097917 0 5) := PLift.up <| by decide +kernel
-private def batch6097917_5 : PLift (childSlice13 (accepts 6) c6097917 5 4) := PLift.up <| by decide +kernel
-private def batch6097917_9 : PLift (childSlice13 (accepts 6) c6097917 9 1) := PLift.up <| by decide +kernel
+private def n196707 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(29,1)],196707,345600,64,qE.drop 8⟩
+private abbrev c196707 := qG 6 n196707
+private def n6097917 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,1),(29,1),(31,1)],6097917,11059200,64,qE.drop 9⟩
+private abbrev c6097917 := qG 5 n6097917
+private def batch6097917_0 : PLift (qB (accepts 6) c6097917 0 5) := PLift.up <| by decide +kernel
+private def batch6097917_5 : PLift (qB (accepts 6) c6097917 5 4) := PLift.up <| by decide +kernel
+private def batch6097917_9 : PLift (qB (accepts 6) c6097917 9 1) := PLift.up <| by decide +kernel
 private def closed6097917 : PLift (accepts 7 n6097917 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6097917_0.down
-  apply suffixOfSlice13 batch6097917_5.down
-  apply suffixOfSlice13 batch6097917_9.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6097917_0.down
+  apply qA batch6097917_5.down
+  apply qA batch6097917_9.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def batch196707_0 : PLift (childSlice13 (accepts 7) c196707 0 1) := PLift.up <| sliceOne13 (x := n6097917) (by decide +kernel) closed6097917.down
-private def batch196707_1 : PLift (childSlice13 (accepts 7) c196707 1 7) := PLift.up <| by decide +kernel
+private def batch196707_0 : PLift (qB (accepts 7) c196707 0 1) := PLift.up <| qF (x := n6097917) (by decide +kernel) closed6097917.down
+private def batch196707_1 : PLift (qB (accepts 7) c196707 1 7) := PLift.up <| by decide +kernel
 private def closed196707 : PLift (accepts 8 n196707 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch196707_0.down
-  apply suffixOfSlice13 batch196707_1.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch196707_0.down
+  apply qA batch196707_1.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch6783_0 : PLift (childSlice13 (accepts 8) c6783 0 1) := PLift.up <| sliceOne13 (x := n156009) (by decide +kernel) closed156009.down
-private def batch6783_1 : PLift (childSlice13 (accepts 8) c6783 1 2) := PLift.up <| by decide +kernel
-private def batch6783_3 : PLift (childSlice13 (accepts 8) c6783 3 1) := PLift.up <| sliceOne13 (x := n196707) (by decide +kernel) closed196707.down
-private def batch6783_4 : PLift (childSlice13 (accepts 8) c6783 4 1) := PLift.up <| by decide +kernel
-private def batch6783_5 : PLift (childSlice13 (accepts 8) c6783 5 1) := PLift.up <| by decide +kernel
-private def batch6783_6 : PLift (childSlice13 (accepts 8) c6783 6 4) := PLift.up <| by decide +kernel
+private def batch6783_0 : PLift (qB (accepts 8) c6783 0 1) := PLift.up <| qF (x := n156009) (by decide +kernel) closed156009.down
+private def batch6783_1 : PLift (qB (accepts 8) c6783 1 2) := PLift.up <| by decide +kernel
+private def batch6783_3 : PLift (qB (accepts 8) c6783 3 1) := PLift.up <| qF (x := n196707) (by decide +kernel) closed196707.down
+private def batch6783_4 : PLift (qB (accepts 8) c6783 4 1) := PLift.up <| by decide +kernel
+private def batch6783_5 : PLift (qB (accepts 8) c6783 5 1) := PLift.up <| by decide +kernel
+private def batch6783_6 : PLift (qB (accepts 8) c6783 6 4) := PLift.up <| by decide +kernel
 private def closed6783 : PLift (accepts 9 n6783 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch6783_0.down
-  apply suffixOfSlice13 batch6783_1.down
-  apply suffixOfSlice13 batch6783_3.down
-  apply suffixOfSlice13 batch6783_4.down
-  apply suffixOfSlice13 batch6783_5.down
-  apply suffixOfSlice13 batch6783_6.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch6783_0.down
+  apply qA batch6783_1.down
+  apply qA batch6783_3.down
+  apply qA batch6783_4.down
+  apply qA batch6783_5.down
+  apply qA batch6783_6.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n128877 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,2)],128877,219456,0,primeAtlas.drop 6⟩
-private abbrev c128877 := children 7 n128877
-private def batch128877_0 : PLift (childSlice13 (accepts 8) c128877 0 2) := PLift.up <| by decide +kernel
-private def batch128877_2 : PLift (childSlice13 (accepts 8) c128877 2 1) := PLift.up <| by decide +kernel
-private def batch128877_3 : PLift (childSlice13 (accepts 8) c128877 3 3) := PLift.up <| by decide +kernel
+private def n128877 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(19,2)],128877,219456,0,qE.drop 6⟩
+private abbrev c128877 := qG 7 n128877
+private def batch128877_0 : PLift (qB (accepts 8) c128877 0 2) := PLift.up <| by decide +kernel
+private def batch128877_2 : PLift (qB (accepts 8) c128877 2 1) := PLift.up <| by decide +kernel
+private def batch128877_3 : PLift (qB (accepts 8) c128877 3 3) := PLift.up <| by decide +kernel
 private def closed128877 : PLift (accepts 9 n128877 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch128877_0.down
-  apply suffixOfSlice13 batch128877_2.down
-  apply suffixOfSlice13 batch128877_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch128877_0.down
+  apply qA batch128877_2.down
+  apply qA batch128877_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n8211 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1)],8211,13824,0,primeAtlas.drop 7⟩
-private abbrev c8211 := children 7 n8211
-private def n238119 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1),(29,1)],238119,414720,67,primeAtlas.drop 8⟩
-private abbrev c238119 := children 6 n238119
-private def n7381689 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1),(29,1),(31,1)],7381689,13271040,67,primeAtlas.drop 9⟩
-private abbrev c7381689 := children 5 n7381689
-private def batch7381689_0 : PLift (childSlice13 (accepts 6) c7381689 0 2) := PLift.up <| by decide +kernel
-private def batch7381689_2 : PLift (childSlice13 (accepts 6) c7381689 2 5) := PLift.up <| by decide +kernel
-private def batch7381689_7 : PLift (childSlice13 (accepts 6) c7381689 7 1) := PLift.up <| by decide +kernel
+private def n8211 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1)],8211,13824,0,qE.drop 7⟩
+private abbrev c8211 := qG 7 n8211
+private def n238119 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1),(29,1)],238119,414720,67,qE.drop 8⟩
+private abbrev c238119 := qG 6 n238119
+private def n7381689 : KernelNode13 := ⟨[(3,1),(7,1),(17,1),(23,1),(29,1),(31,1)],7381689,13271040,67,qE.drop 9⟩
+private abbrev c7381689 := qG 5 n7381689
+private def batch7381689_0 : PLift (qB (accepts 6) c7381689 0 2) := PLift.up <| by decide +kernel
+private def batch7381689_2 : PLift (qB (accepts 6) c7381689 2 5) := PLift.up <| by decide +kernel
+private def batch7381689_7 : PLift (qB (accepts 6) c7381689 7 1) := PLift.up <| by decide +kernel
 private def closed7381689 : PLift (accepts 7 n7381689 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch7381689_0.down
-  apply suffixOfSlice13 batch7381689_2.down
-  apply suffixOfSlice13 batch7381689_7.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch7381689_0.down
+  apply qA batch7381689_2.down
+  apply qA batch7381689_7.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch238119_0 : PLift (childSlice13 (accepts 7) c238119 0 1) := PLift.up <| sliceOne13 (x := n7381689) (by decide +kernel) closed7381689.down
-private def batch238119_1 : PLift (childSlice13 (accepts 7) c238119 1 1) := PLift.up <| by decide +kernel
-private def batch238119_2 : PLift (childSlice13 (accepts 7) c238119 2 2) := PLift.up <| by decide +kernel
-private def batch238119_4 : PLift (childSlice13 (accepts 7) c238119 4 3) := PLift.up <| by decide +kernel
+private def batch238119_0 : PLift (qB (accepts 7) c238119 0 1) := PLift.up <| qF (x := n7381689) (by decide +kernel) closed7381689.down
+private def batch238119_1 : PLift (qB (accepts 7) c238119 1 1) := PLift.up <| by decide +kernel
+private def batch238119_2 : PLift (qB (accepts 7) c238119 2 2) := PLift.up <| by decide +kernel
+private def batch238119_4 : PLift (qB (accepts 7) c238119 4 3) := PLift.up <| by decide +kernel
 private def closed238119 : PLift (accepts 8 n238119 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch238119_0.down
-  apply suffixOfSlice13 batch238119_1.down
-  apply suffixOfSlice13 batch238119_2.down
-  apply suffixOfSlice13 batch238119_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch238119_0.down
+  apply qA batch238119_1.down
+  apply qA batch238119_2.down
+  apply qA batch238119_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def batch8211_0 : PLift (childSlice13 (accepts 8) c8211 0 1) := PLift.up <| sliceOne13 (x := n238119) (by decide +kernel) closed238119.down
-private def batch8211_1 : PLift (childSlice13 (accepts 8) c8211 1 1) := PLift.up <| by decide +kernel
-private def batch8211_2 : PLift (childSlice13 (accepts 8) c8211 2 1) := PLift.up <| by decide +kernel
-private def batch8211_3 : PLift (childSlice13 (accepts 8) c8211 3 3) := PLift.up <| by decide +kernel
+private def batch8211_0 : PLift (qB (accepts 8) c8211 0 1) := PLift.up <| qF (x := n238119) (by decide +kernel) closed238119.down
+private def batch8211_1 : PLift (qB (accepts 8) c8211 1 1) := PLift.up <| by decide +kernel
+private def batch8211_2 : PLift (qB (accepts 8) c8211 2 1) := PLift.up <| by decide +kernel
+private def batch8211_3 : PLift (qB (accepts 8) c8211 3 3) := PLift.up <| by decide +kernel
 private def closed8211 : PLift (accepts 9 n8211 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch8211_0.down
-  apply suffixOfSlice13 batch8211_1.down
-  apply suffixOfSlice13 batch8211_2.down
-  apply suffixOfSlice13 batch8211_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch8211_0.down
+  apply qA batch8211_1.down
+  apply qA batch8211_2.down
+  apply qA batch8211_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch357_0 : PLift (childSlice13 (accepts 9) c357 0 1) := PLift.up <| sliceOne13 (x := n6783) (by decide +kernel) closed6783.down
-private def batch357_1 : PLift (childSlice13 (accepts 9) c357 1 1) := PLift.up <| sliceOne13 (x := n128877) (by decide +kernel) closed128877.down
-private def batch357_2 : PLift (childSlice13 (accepts 9) c357 2 1) := PLift.up <| by decide +kernel
-private def batch357_3 : PLift (childSlice13 (accepts 9) c357 3 1) := PLift.up <| sliceOne13 (x := n8211) (by decide +kernel) closed8211.down
-private def batch357_4 : PLift (childSlice13 (accepts 9) c357 4 1) := PLift.up <| by decide +kernel
-private def batch357_5 : PLift (childSlice13 (accepts 9) c357 5 1) := PLift.up <| by decide +kernel
-private def batch357_6 : PLift (childSlice13 (accepts 9) c357 6 1) := PLift.up <| by decide +kernel
+private def batch357_0 : PLift (qB (accepts 9) c357 0 1) := PLift.up <| qF (x := n6783) (by decide +kernel) closed6783.down
+private def batch357_1 : PLift (qB (accepts 9) c357 1 1) := PLift.up <| qF (x := n128877) (by decide +kernel) closed128877.down
+private def batch357_2 : PLift (qB (accepts 9) c357 2 1) := PLift.up <| by decide +kernel
+private def batch357_3 : PLift (qB (accepts 9) c357 3 1) := PLift.up <| qF (x := n8211) (by decide +kernel) closed8211.down
+private def batch357_4 : PLift (qB (accepts 9) c357 4 1) := PLift.up <| by decide +kernel
+private def batch357_5 : PLift (qB (accepts 9) c357 5 1) := PLift.up <| by decide +kernel
+private def batch357_6 : PLift (qB (accepts 9) c357 6 1) := PLift.up <| by decide +kernel
 private def closed357 : PLift (accepts 10 n357 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch357_0.down
-  apply suffixOfSlice13 batch357_1.down
-  apply suffixOfSlice13 batch357_2.down
-  apply suffixOfSlice13 batch357_3.down
-  apply suffixOfSlice13 batch357_4.down
-  apply suffixOfSlice13 batch357_5.down
-  apply suffixOfSlice13 batch357_6.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch357_0.down
+  apply qA batch357_1.down
+  apply qA batch357_2.down
+  apply qA batch357_3.down
+  apply qA batch357_4.down
+  apply qA batch357_5.down
+  apply qA batch357_6.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n6069 : KernelNode13 := ⟨[(3,1),(7,1),(17,2)],6069,9824,0,primeAtlas.drop 5⟩
-private abbrev c6069 := children 8 n6069
-private def n115311 : KernelNode13 := ⟨[(3,1),(7,1),(17,2),(19,1)],115311,196480,0,primeAtlas.drop 6⟩
-private abbrev c115311 := children 7 n115311
-private def batch115311_0 : PLift (childSlice13 (accepts 8) c115311 0 1) := PLift.up <| by decide +kernel
-private def batch115311_1 : PLift (childSlice13 (accepts 8) c115311 1 1) := PLift.up <| by decide +kernel
-private def batch115311_2 : PLift (childSlice13 (accepts 8) c115311 2 1) := PLift.up <| by decide +kernel
-private def batch115311_3 : PLift (childSlice13 (accepts 8) c115311 3 3) := PLift.up <| by decide +kernel
+private def n6069 : KernelNode13 := ⟨[(3,1),(7,1),(17,2)],6069,9824,0,qE.drop 5⟩
+private abbrev c6069 := qG 8 n6069
+private def n115311 : KernelNode13 := ⟨[(3,1),(7,1),(17,2),(19,1)],115311,196480,0,qE.drop 6⟩
+private abbrev c115311 := qG 7 n115311
+private def batch115311_0 : PLift (qB (accepts 8) c115311 0 1) := PLift.up <| by decide +kernel
+private def batch115311_1 : PLift (qB (accepts 8) c115311 1 1) := PLift.up <| by decide +kernel
+private def batch115311_2 : PLift (qB (accepts 8) c115311 2 1) := PLift.up <| by decide +kernel
+private def batch115311_3 : PLift (qB (accepts 8) c115311 3 3) := PLift.up <| by decide +kernel
 private def closed115311 : PLift (accepts 9 n115311 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch115311_0.down
-  apply suffixOfSlice13 batch115311_1.down
-  apply suffixOfSlice13 batch115311_2.down
-  apply suffixOfSlice13 batch115311_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch115311_0.down
+  apply qA batch115311_1.down
+  apply qA batch115311_2.down
+  apply qA batch115311_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n139587 : KernelNode13 := ⟨[(3,1),(7,1),(17,2),(23,1)],139587,235776,0,primeAtlas.drop 7⟩
-private abbrev c139587 := children 7 n139587
-private def batch139587_0 : PLift (childSlice13 (accepts 8) c139587 0 1) := PLift.up <| by decide +kernel
-private def batch139587_1 : PLift (childSlice13 (accepts 8) c139587 1 2) := PLift.up <| by decide +kernel
+private def n139587 : KernelNode13 := ⟨[(3,1),(7,1),(17,2),(23,1)],139587,235776,0,qE.drop 7⟩
+private abbrev c139587 := qG 7 n139587
+private def batch139587_0 : PLift (qB (accepts 8) c139587 0 1) := PLift.up <| by decide +kernel
+private def batch139587_1 : PLift (qB (accepts 8) c139587 1 2) := PLift.up <| by decide +kernel
 private def closed139587 : PLift (accepts 9 n139587 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch139587_0.down
-  apply suffixOfSlice13 batch139587_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch139587_0.down
+  apply qA batch139587_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch6069_0 : PLift (childSlice13 (accepts 9) c6069 0 1) := PLift.up <| sliceOne13 (x := n115311) (by decide +kernel) closed115311.down
-private def batch6069_1 : PLift (childSlice13 (accepts 9) c6069 1 1) := PLift.up <| by decide +kernel
-private def batch6069_2 : PLift (childSlice13 (accepts 9) c6069 2 1) := PLift.up <| sliceOne13 (x := n139587) (by decide +kernel) closed139587.down
-private def batch6069_3 : PLift (childSlice13 (accepts 9) c6069 3 2) := PLift.up <| by decide +kernel
+private def batch6069_0 : PLift (qB (accepts 9) c6069 0 1) := PLift.up <| qF (x := n115311) (by decide +kernel) closed115311.down
+private def batch6069_1 : PLift (qB (accepts 9) c6069 1 1) := PLift.up <| by decide +kernel
+private def batch6069_2 : PLift (qB (accepts 9) c6069 2 1) := PLift.up <| qF (x := n139587) (by decide +kernel) closed139587.down
+private def batch6069_3 : PLift (qB (accepts 9) c6069 3 2) := PLift.up <| by decide +kernel
 private def closed6069 : PLift (accepts 10 n6069 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch6069_0.down
-  apply suffixOfSlice13 batch6069_1.down
-  apply suffixOfSlice13 batch6069_2.down
-  apply suffixOfSlice13 batch6069_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch6069_0.down
+  apply qA batch6069_1.down
+  apply qA batch6069_2.down
+  apply qA batch6069_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n399 : KernelNode13 := ⟨[(3,1),(7,1),(19,1)],399,640,0,primeAtlas.drop 6⟩
-private abbrev c399 := children 8 n399
-private def n9177 : KernelNode13 := ⟨[(3,1),(7,1),(19,1),(23,1)],9177,15360,0,primeAtlas.drop 7⟩
-private abbrev c9177 := children 7 n9177
-private def n266133 : KernelNode13 := ⟨[(3,1),(7,1),(19,1),(23,1),(29,1)],266133,460800,39,primeAtlas.drop 8⟩
-private abbrev c266133 := children 6 n266133
-private def batch266133_0 : PLift (childSlice13 (accepts 7) c266133 0 1) := PLift.up <| by decide +kernel
-private def batch266133_1 : PLift (childSlice13 (accepts 7) c266133 1 5) := PLift.up <| by decide +kernel
+private def n399 : KernelNode13 := ⟨[(3,1),(7,1),(19,1)],399,640,0,qE.drop 6⟩
+private abbrev c399 := qG 8 n399
+private def n9177 : KernelNode13 := ⟨[(3,1),(7,1),(19,1),(23,1)],9177,15360,0,qE.drop 7⟩
+private abbrev c9177 := qG 7 n9177
+private def n266133 : KernelNode13 := ⟨[(3,1),(7,1),(19,1),(23,1),(29,1)],266133,460800,39,qE.drop 8⟩
+private abbrev c266133 := qG 6 n266133
+private def batch266133_0 : PLift (qB (accepts 7) c266133 0 1) := PLift.up <| by decide +kernel
+private def batch266133_1 : PLift (qB (accepts 7) c266133 1 5) := PLift.up <| by decide +kernel
 private def closed266133 : PLift (accepts 8 n266133 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch266133_0.down
-  apply suffixOfSlice13 batch266133_1.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch266133_0.down
+  apply qA batch266133_1.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch9177_0 : PLift (childSlice13 (accepts 8) c9177 0 1) := PLift.up <| sliceOne13 (x := n266133) (by decide +kernel) closed266133.down
-private def batch9177_1 : PLift (childSlice13 (accepts 8) c9177 1 1) := PLift.up <| by decide +kernel
-private def batch9177_2 : PLift (childSlice13 (accepts 8) c9177 2 4) := PLift.up <| by decide +kernel
+private def batch9177_0 : PLift (qB (accepts 8) c9177 0 1) := PLift.up <| qF (x := n266133) (by decide +kernel) closed266133.down
+private def batch9177_1 : PLift (qB (accepts 8) c9177 1 1) := PLift.up <| by decide +kernel
+private def batch9177_2 : PLift (qB (accepts 8) c9177 2 4) := PLift.up <| by decide +kernel
 private def closed9177 : PLift (accepts 9 n9177 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch9177_0.down
-  apply suffixOfSlice13 batch9177_1.down
-  apply suffixOfSlice13 batch9177_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch9177_0.down
+  apply qA batch9177_1.down
+  apply qA batch9177_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch399_0 : PLift (childSlice13 (accepts 9) c399 0 1) := PLift.up <| sliceOne13 (x := n9177) (by decide +kernel) closed9177.down
-private def batch399_1 : PLift (childSlice13 (accepts 9) c399 1 2) := PLift.up <| by decide +kernel
-private def batch399_3 : PLift (childSlice13 (accepts 9) c399 3 1) := PLift.up <| by decide +kernel
+private def batch399_0 : PLift (qB (accepts 9) c399 0 1) := PLift.up <| qF (x := n9177) (by decide +kernel) closed9177.down
+private def batch399_1 : PLift (qB (accepts 9) c399 1 2) := PLift.up <| by decide +kernel
+private def batch399_3 : PLift (qB (accepts 9) c399 3 1) := PLift.up <| by decide +kernel
 private def closed399 : PLift (accepts 10 n399 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch399_0.down
-  apply suffixOfSlice13 batch399_1.down
-  apply suffixOfSlice13 batch399_3.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch399_0.down
+  apply qA batch399_1.down
+  apply qA batch399_3.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch21_0 : PLift (childSlice13 (accepts 10) c21 0 1) := PLift.up <| sliceOne13 (x := n231) (by decide +kernel) closed231.down
-private def batch21_1 : PLift (childSlice13 (accepts 10) c21 1 1) := PLift.up <| sliceOne13 (x := n2541) (by decide +kernel) closed2541.down
-private def batch21_2 : PLift (childSlice13 (accepts 10) c21 2 2) := PLift.up <| by decide +kernel
-private def batch21_4 : PLift (childSlice13 (accepts 10) c21 4 1) := PLift.up <| by decide +kernel
-private def batch21_5 : PLift (childSlice13 (accepts 10) c21 5 1) := PLift.up <| sliceOne13 (x := n273) (by decide +kernel) closed273.down
-private def batch21_6 : PLift (childSlice13 (accepts 10) c21 6 1) := PLift.up <| sliceOne13 (x := n3549) (by decide +kernel) closed3549.down
-private def batch21_7 : PLift (childSlice13 (accepts 10) c21 7 2) := PLift.up <| by decide +kernel
-private def batch21_9 : PLift (childSlice13 (accepts 10) c21 9 1) := PLift.up <| sliceOne13 (x := n357) (by decide +kernel) closed357.down
-private def batch21_10 : PLift (childSlice13 (accepts 10) c21 10 1) := PLift.up <| sliceOne13 (x := n6069) (by decide +kernel) closed6069.down
-private def batch21_11 : PLift (childSlice13 (accepts 10) c21 11 1) := PLift.up <| by decide +kernel
-private def batch21_12 : PLift (childSlice13 (accepts 10) c21 12 1) := PLift.up <| sliceOne13 (x := n399) (by decide +kernel) closed399.down
-private def batch21_13 : PLift (childSlice13 (accepts 10) c21 13 1) := PLift.up <| by decide +kernel
-private def batch21_14 : PLift (childSlice13 (accepts 10) c21 14 1) := PLift.up <| by decide +kernel
-private def batch21_15 : PLift (childSlice13 (accepts 10) c21 15 1) := PLift.up <| by decide +kernel
+private def batch21_0 : PLift (qB (accepts 10) c21 0 1) := PLift.up <| qF (x := n231) (by decide +kernel) closed231.down
+private def batch21_1 : PLift (qB (accepts 10) c21 1 1) := PLift.up <| qF (x := n2541) (by decide +kernel) closed2541.down
+private def batch21_2 : PLift (qB (accepts 10) c21 2 2) := PLift.up <| by decide +kernel
+private def batch21_4 : PLift (qB (accepts 10) c21 4 1) := PLift.up <| by decide +kernel
+private def batch21_5 : PLift (qB (accepts 10) c21 5 1) := PLift.up <| qF (x := n273) (by decide +kernel) closed273.down
+private def batch21_6 : PLift (qB (accepts 10) c21 6 1) := PLift.up <| qF (x := n3549) (by decide +kernel) closed3549.down
+private def batch21_7 : PLift (qB (accepts 10) c21 7 2) := PLift.up <| by decide +kernel
+private def batch21_9 : PLift (qB (accepts 10) c21 9 1) := PLift.up <| qF (x := n357) (by decide +kernel) closed357.down
+private def batch21_10 : PLift (qB (accepts 10) c21 10 1) := PLift.up <| qF (x := n6069) (by decide +kernel) closed6069.down
+private def batch21_11 : PLift (qB (accepts 10) c21 11 1) := PLift.up <| by decide +kernel
+private def batch21_12 : PLift (qB (accepts 10) c21 12 1) := PLift.up <| qF (x := n399) (by decide +kernel) closed399.down
+private def batch21_13 : PLift (qB (accepts 10) c21 13 1) := PLift.up <| by decide +kernel
+private def batch21_14 : PLift (qB (accepts 10) c21 14 1) := PLift.up <| by decide +kernel
+private def batch21_15 : PLift (qB (accepts 10) c21 15 1) := PLift.up <| by decide +kernel
 private def closed21 : PLift (accepts 11 n21 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch21_0.down
-  apply suffixOfSlice13 batch21_1.down
-  apply suffixOfSlice13 batch21_2.down
-  apply suffixOfSlice13 batch21_4.down
-  apply suffixOfSlice13 batch21_5.down
-  apply suffixOfSlice13 batch21_6.down
-  apply suffixOfSlice13 batch21_7.down
-  apply suffixOfSlice13 batch21_9.down
-  apply suffixOfSlice13 batch21_10.down
-  apply suffixOfSlice13 batch21_11.down
-  apply suffixOfSlice13 batch21_12.down
-  apply suffixOfSlice13 batch21_13.down
-  apply suffixOfSlice13 batch21_14.down
-  apply suffixOfSlice13 batch21_15.down
-  exact suffixEnd13 (i := 16) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch21_0.down
+  apply qA batch21_1.down
+  apply qA batch21_2.down
+  apply qA batch21_4.down
+  apply qA batch21_5.down
+  apply qA batch21_6.down
+  apply qA batch21_7.down
+  apply qA batch21_9.down
+  apply qA batch21_10.down
+  apply qA batch21_11.down
+  apply qA batch21_12.down
+  apply qA batch21_13.down
+  apply qA batch21_14.down
+  apply qA batch21_15.down
+  exact qD (i := 16) (by decide +kernel)
 
-private def n147 : KernelNode13 := ⟨[(3,1),(7,2)],147,228,0,primeAtlas.drop 2⟩
-private abbrev c147 := children 9 n147
-private def n1617 : KernelNode13 := ⟨[(3,1),(7,2),(11,1)],1617,2736,0,primeAtlas.drop 3⟩
-private abbrev c1617 := children 8 n1617
-private def batch1617_0 : PLift (childSlice13 (accepts 9) c1617 0 11) := PLift.up <| by decide +kernel
-private def batch1617_11 : PLift (childSlice13 (accepts 9) c1617 11 1) := PLift.up <| by decide +kernel
-private def batch1617_12 : PLift (childSlice13 (accepts 9) c1617 12 2) := PLift.up <| by decide +kernel
-private def batch1617_14 : PLift (childSlice13 (accepts 9) c1617 14 1) := PLift.up <| by decide +kernel
+private def n147 : KernelNode13 := ⟨[(3,1),(7,2)],147,228,0,qE.drop 2⟩
+private abbrev c147 := qG 9 n147
+private def n1617 : KernelNode13 := ⟨[(3,1),(7,2),(11,1)],1617,2736,0,qE.drop 3⟩
+private abbrev c1617 := qG 8 n1617
+private def batch1617_0 : PLift (qB (accepts 9) c1617 0 11) := PLift.up <| by decide +kernel
+private def batch1617_11 : PLift (qB (accepts 9) c1617 11 1) := PLift.up <| by decide +kernel
+private def batch1617_12 : PLift (qB (accepts 9) c1617 12 2) := PLift.up <| by decide +kernel
+private def batch1617_14 : PLift (qB (accepts 9) c1617 14 1) := PLift.up <| by decide +kernel
 private def closed1617 : PLift (accepts 10 n1617 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1617_0.down
-  apply suffixOfSlice13 batch1617_11.down
-  apply suffixOfSlice13 batch1617_12.down
-  apply suffixOfSlice13 batch1617_14.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1617_0.down
+  apply qA batch1617_11.down
+  apply qA batch1617_12.down
+  apply qA batch1617_14.down
+  exact qD (i := 15) (by decide +kernel)
 
-private def n1911 : KernelNode13 := ⟨[(3,1),(7,2),(13,1)],1911,3192,0,primeAtlas.drop 4⟩
-private abbrev c1911 := children 8 n1911
-private def batch1911_0 : PLift (childSlice13 (accepts 9) c1911 0 9) := PLift.up <| by decide +kernel
-private def batch1911_9 : PLift (childSlice13 (accepts 9) c1911 9 1) := PLift.up <| by decide +kernel
+private def n1911 : KernelNode13 := ⟨[(3,1),(7,2),(13,1)],1911,3192,0,qE.drop 4⟩
+private abbrev c1911 := qG 8 n1911
+private def batch1911_0 : PLift (qB (accepts 9) c1911 0 9) := PLift.up <| by decide +kernel
+private def batch1911_9 : PLift (qB (accepts 9) c1911 9 1) := PLift.up <| by decide +kernel
 private def closed1911 : PLift (accepts 10 n1911 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1911_0.down
-  apply suffixOfSlice13 batch1911_9.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1911_0.down
+  apply qA batch1911_9.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n2499 : KernelNode13 := ⟨[(3,1),(7,2),(17,1)],2499,4104,0,primeAtlas.drop 5⟩
-private abbrev c2499 := children 8 n2499
-private def n57477 : KernelNode13 := ⟨[(3,1),(7,2),(17,1),(23,1)],57477,98496,0,primeAtlas.drop 7⟩
-private abbrev c57477 := children 7 n57477
-private def n1666833 : KernelNode13 := ⟨[(3,1),(7,2),(17,1),(23,1),(29,1)],1666833,2954880,67,primeAtlas.drop 8⟩
-private abbrev c1666833 := children 6 n1666833
-private def batch1666833_0 : PLift (childSlice13 (accepts 7) c1666833 0 2) := PLift.up <| by decide +kernel
-private def batch1666833_2 : PLift (childSlice13 (accepts 7) c1666833 2 3) := PLift.up <| by decide +kernel
-private def batch1666833_5 : PLift (childSlice13 (accepts 7) c1666833 5 1) := PLift.up <| by decide +kernel
+private def n2499 : KernelNode13 := ⟨[(3,1),(7,2),(17,1)],2499,4104,0,qE.drop 5⟩
+private abbrev c2499 := qG 8 n2499
+private def n57477 : KernelNode13 := ⟨[(3,1),(7,2),(17,1),(23,1)],57477,98496,0,qE.drop 7⟩
+private abbrev c57477 := qG 7 n57477
+private def n1666833 : KernelNode13 := ⟨[(3,1),(7,2),(17,1),(23,1),(29,1)],1666833,2954880,67,qE.drop 8⟩
+private abbrev c1666833 := qG 6 n1666833
+private def batch1666833_0 : PLift (qB (accepts 7) c1666833 0 2) := PLift.up <| by decide +kernel
+private def batch1666833_2 : PLift (qB (accepts 7) c1666833 2 3) := PLift.up <| by decide +kernel
+private def batch1666833_5 : PLift (qB (accepts 7) c1666833 5 1) := PLift.up <| by decide +kernel
 private def closed1666833 : PLift (accepts 8 n1666833 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch1666833_0.down
-  apply suffixOfSlice13 batch1666833_2.down
-  apply suffixOfSlice13 batch1666833_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch1666833_0.down
+  apply qA batch1666833_2.down
+  apply qA batch1666833_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch57477_0 : PLift (childSlice13 (accepts 8) c57477 0 1) := PLift.up <| sliceOne13 (x := n1666833) (by decide +kernel) closed1666833.down
-private def batch57477_1 : PLift (childSlice13 (accepts 8) c57477 1 1) := PLift.up <| by decide +kernel
-private def batch57477_2 : PLift (childSlice13 (accepts 8) c57477 2 1) := PLift.up <| by decide +kernel
-private def batch57477_3 : PLift (childSlice13 (accepts 8) c57477 3 2) := PLift.up <| by decide +kernel
+private def batch57477_0 : PLift (qB (accepts 8) c57477 0 1) := PLift.up <| qF (x := n1666833) (by decide +kernel) closed1666833.down
+private def batch57477_1 : PLift (qB (accepts 8) c57477 1 1) := PLift.up <| by decide +kernel
+private def batch57477_2 : PLift (qB (accepts 8) c57477 2 1) := PLift.up <| by decide +kernel
+private def batch57477_3 : PLift (qB (accepts 8) c57477 3 2) := PLift.up <| by decide +kernel
 private def closed57477 : PLift (accepts 9 n57477 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch57477_0.down
-  apply suffixOfSlice13 batch57477_1.down
-  apply suffixOfSlice13 batch57477_2.down
-  apply suffixOfSlice13 batch57477_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch57477_0.down
+  apply qA batch57477_1.down
+  apply qA batch57477_2.down
+  apply qA batch57477_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch2499_0 : PLift (childSlice13 (accepts 9) c2499 0 2) := PLift.up <| by decide +kernel
-private def batch2499_2 : PLift (childSlice13 (accepts 9) c2499 2 1) := PLift.up <| sliceOne13 (x := n57477) (by decide +kernel) closed57477.down
-private def batch2499_3 : PLift (childSlice13 (accepts 9) c2499 3 1) := PLift.up <| by decide +kernel
-private def batch2499_4 : PLift (childSlice13 (accepts 9) c2499 4 1) := PLift.up <| by decide +kernel
-private def batch2499_5 : PLift (childSlice13 (accepts 9) c2499 5 1) := PLift.up <| by decide +kernel
+private def batch2499_0 : PLift (qB (accepts 9) c2499 0 2) := PLift.up <| by decide +kernel
+private def batch2499_2 : PLift (qB (accepts 9) c2499 2 1) := PLift.up <| qF (x := n57477) (by decide +kernel) closed57477.down
+private def batch2499_3 : PLift (qB (accepts 9) c2499 3 1) := PLift.up <| by decide +kernel
+private def batch2499_4 : PLift (qB (accepts 9) c2499 4 1) := PLift.up <| by decide +kernel
+private def batch2499_5 : PLift (qB (accepts 9) c2499 5 1) := PLift.up <| by decide +kernel
 private def closed2499 : PLift (accepts 10 n2499 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch2499_0.down
-  apply suffixOfSlice13 batch2499_2.down
-  apply suffixOfSlice13 batch2499_3.down
-  apply suffixOfSlice13 batch2499_4.down
-  apply suffixOfSlice13 batch2499_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch2499_0.down
+  apply qA batch2499_2.down
+  apply qA batch2499_3.down
+  apply qA batch2499_4.down
+  apply qA batch2499_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch147_0 : PLift (childSlice13 (accepts 10) c147 0 1) := PLift.up <| sliceOne13 (x := n1617) (by decide +kernel) closed1617.down
-private def batch147_1 : PLift (childSlice13 (accepts 10) c147 1 1) := PLift.up <| by decide +kernel
-private def batch147_2 : PLift (childSlice13 (accepts 10) c147 2 2) := PLift.up <| by decide +kernel
-private def batch147_4 : PLift (childSlice13 (accepts 10) c147 4 1) := PLift.up <| sliceOne13 (x := n1911) (by decide +kernel) closed1911.down
-private def batch147_5 : PLift (childSlice13 (accepts 10) c147 5 2) := PLift.up <| by decide +kernel
-private def batch147_7 : PLift (childSlice13 (accepts 10) c147 7 1) := PLift.up <| sliceOne13 (x := n2499) (by decide +kernel) closed2499.down
-private def batch147_8 : PLift (childSlice13 (accepts 10) c147 8 1) := PLift.up <| by decide +kernel
-private def batch147_9 : PLift (childSlice13 (accepts 10) c147 9 1) := PLift.up <| by decide +kernel
-private def batch147_10 : PLift (childSlice13 (accepts 10) c147 10 1) := PLift.up <| by decide +kernel
-private def batch147_11 : PLift (childSlice13 (accepts 10) c147 11 1) := PLift.up <| by decide +kernel
+private def batch147_0 : PLift (qB (accepts 10) c147 0 1) := PLift.up <| qF (x := n1617) (by decide +kernel) closed1617.down
+private def batch147_1 : PLift (qB (accepts 10) c147 1 1) := PLift.up <| by decide +kernel
+private def batch147_2 : PLift (qB (accepts 10) c147 2 2) := PLift.up <| by decide +kernel
+private def batch147_4 : PLift (qB (accepts 10) c147 4 1) := PLift.up <| qF (x := n1911) (by decide +kernel) closed1911.down
+private def batch147_5 : PLift (qB (accepts 10) c147 5 2) := PLift.up <| by decide +kernel
+private def batch147_7 : PLift (qB (accepts 10) c147 7 1) := PLift.up <| qF (x := n2499) (by decide +kernel) closed2499.down
+private def batch147_8 : PLift (qB (accepts 10) c147 8 1) := PLift.up <| by decide +kernel
+private def batch147_9 : PLift (qB (accepts 10) c147 9 1) := PLift.up <| by decide +kernel
+private def batch147_10 : PLift (qB (accepts 10) c147 10 1) := PLift.up <| by decide +kernel
+private def batch147_11 : PLift (qB (accepts 10) c147 11 1) := PLift.up <| by decide +kernel
 private def closed147 : PLift (accepts 11 n147 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch147_0.down
-  apply suffixOfSlice13 batch147_1.down
-  apply suffixOfSlice13 batch147_2.down
-  apply suffixOfSlice13 batch147_4.down
-  apply suffixOfSlice13 batch147_5.down
-  apply suffixOfSlice13 batch147_7.down
-  apply suffixOfSlice13 batch147_8.down
-  apply suffixOfSlice13 batch147_9.down
-  apply suffixOfSlice13 batch147_10.down
-  apply suffixOfSlice13 batch147_11.down
-  exact suffixEnd13 (i := 12) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch147_0.down
+  apply qA batch147_1.down
+  apply qA batch147_2.down
+  apply qA batch147_4.down
+  apply qA batch147_5.down
+  apply qA batch147_7.down
+  apply qA batch147_8.down
+  apply qA batch147_9.down
+  apply qA batch147_10.down
+  apply qA batch147_11.down
+  exact qD (i := 12) (by decide +kernel)
 
-private def n1029 : KernelNode13 := ⟨[(3,1),(7,3)],1029,1600,0,primeAtlas.drop 2⟩
-private abbrev c1029 := children 9 n1029
-private def batch1029_0 : PLift (childSlice13 (accepts 10) c1029 0 1) := PLift.up <| by decide +kernel
-private def batch1029_1 : PLift (childSlice13 (accepts 10) c1029 1 2) := PLift.up <| by decide +kernel
-private def batch1029_3 : PLift (childSlice13 (accepts 10) c1029 3 2) := PLift.up <| by decide +kernel
-private def batch1029_5 : PLift (childSlice13 (accepts 10) c1029 5 1) := PLift.up <| by decide +kernel
-private def batch1029_6 : PLift (childSlice13 (accepts 10) c1029 6 2) := PLift.up <| by decide +kernel
+private def n1029 : KernelNode13 := ⟨[(3,1),(7,3)],1029,1600,0,qE.drop 2⟩
+private abbrev c1029 := qG 9 n1029
+private def batch1029_0 : PLift (qB (accepts 10) c1029 0 1) := PLift.up <| by decide +kernel
+private def batch1029_1 : PLift (qB (accepts 10) c1029 1 2) := PLift.up <| by decide +kernel
+private def batch1029_3 : PLift (qB (accepts 10) c1029 3 2) := PLift.up <| by decide +kernel
+private def batch1029_5 : PLift (qB (accepts 10) c1029 5 1) := PLift.up <| by decide +kernel
+private def batch1029_6 : PLift (qB (accepts 10) c1029 6 2) := PLift.up <| by decide +kernel
 private def closed1029 : PLift (accepts 11 n1029 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch1029_0.down
-  apply suffixOfSlice13 batch1029_1.down
-  apply suffixOfSlice13 batch1029_3.down
-  apply suffixOfSlice13 batch1029_5.down
-  apply suffixOfSlice13 batch1029_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch1029_0.down
+  apply qA batch1029_1.down
+  apply qA batch1029_3.down
+  apply qA batch1029_5.down
+  apply qA batch1029_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n33 : KernelNode13 := ⟨[(3,1),(11,1)],33,48,0,primeAtlas.drop 3⟩
-private abbrev c33 := children 9 n33
-private def n429 : KernelNode13 := ⟨[(3,1),(11,1),(13,1)],429,672,0,primeAtlas.drop 4⟩
-private abbrev c429 := children 8 n429
-private def n7293 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1)],7293,12096,0,primeAtlas.drop 5⟩
-private abbrev c7293 := children 7 n7293
-private def n138567 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1)],138567,241920,39,primeAtlas.drop 6⟩
-private abbrev c138567 := children 6 n138567
-private def n3187041 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1)],3187041,5806080,39,primeAtlas.drop 7⟩
-private abbrev c3187041 := children 5 n3187041
-private def n92424189 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(29,1)],92424189,174182400,39,primeAtlas.drop 8⟩
-private abbrev c92424189 := children 4 n92424189
-private def n2865149859 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(29,1),(31,1)],2865149859,5573836800,39,primeAtlas.drop 9⟩
-private abbrev c2865149859 := children 3 n2865149859
-private def batch2865149859_0 : PLift (childSlice13 (accepts 4) c2865149859 0 12) := PLift.up <| by decide +kernel
-private def batch2865149859_12 : PLift (childSlice13 (accepts 4) c2865149859 12 12) := PLift.up <| by decide +kernel
-private def batch2865149859_24 : PLift (childSlice13 (accepts 4) c2865149859 24 12) := PLift.up <| by decide +kernel
-private def batch2865149859_36 : PLift (childSlice13 (accepts 4) c2865149859 36 3) := PLift.up <| by decide +kernel
+private def n33 : KernelNode13 := ⟨[(3,1),(11,1)],33,48,0,qE.drop 3⟩
+private abbrev c33 := qG 9 n33
+private def n429 : KernelNode13 := ⟨[(3,1),(11,1),(13,1)],429,672,0,qE.drop 4⟩
+private abbrev c429 := qG 8 n429
+private def n7293 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1)],7293,12096,0,qE.drop 5⟩
+private abbrev c7293 := qG 7 n7293
+private def n138567 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1)],138567,241920,39,qE.drop 6⟩
+private abbrev c138567 := qG 6 n138567
+private def n3187041 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1)],3187041,5806080,39,qE.drop 7⟩
+private abbrev c3187041 := qG 5 n3187041
+private def n92424189 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(29,1)],92424189,174182400,39,qE.drop 8⟩
+private abbrev c92424189 := qG 4 n92424189
+private def n2865149859 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(29,1),(31,1)],2865149859,5573836800,39,qE.drop 9⟩
+private abbrev c2865149859 := qG 3 n2865149859
+private def batch2865149859_0 : PLift (qB (accepts 4) c2865149859 0 12) := PLift.up <| by decide +kernel
+private def batch2865149859_12 : PLift (qB (accepts 4) c2865149859 12 12) := PLift.up <| by decide +kernel
+private def batch2865149859_24 : PLift (qB (accepts 4) c2865149859 24 12) := PLift.up <| by decide +kernel
+private def batch2865149859_36 : PLift (qB (accepts 4) c2865149859 36 3) := PLift.up <| by decide +kernel
 private def closed2865149859 : PLift (accepts 5 n2865149859 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 3) (by decide +kernel)
-  apply suffixOfSlice13 batch2865149859_0.down
-  apply suffixOfSlice13 batch2865149859_12.down
-  apply suffixOfSlice13 batch2865149859_24.down
-  apply suffixOfSlice13 batch2865149859_36.down
-  exact suffixEnd13 (i := 39) (by decide +kernel)
+  apply qC (r := 3) (by decide +kernel)
+  apply qA batch2865149859_0.down
+  apply qA batch2865149859_12.down
+  apply qA batch2865149859_24.down
+  apply qA batch2865149859_36.down
+  exact qD (i := 39) (by decide +kernel)
 
-private def batch92424189_0 : PLift (childSlice13 (accepts 5) c92424189 0 1) := PLift.up <| sliceOne13 (x := n2865149859) (by decide +kernel) closed2865149859.down
-private def batch92424189_1 : PLift (childSlice13 (accepts 5) c92424189 1 12) := PLift.up <| by decide +kernel
-private def batch92424189_13 : PLift (childSlice13 (accepts 5) c92424189 13 10) := PLift.up <| by decide +kernel
+private def batch92424189_0 : PLift (qB (accepts 5) c92424189 0 1) := PLift.up <| qF (x := n2865149859) (by decide +kernel) closed2865149859.down
+private def batch92424189_1 : PLift (qB (accepts 5) c92424189 1 12) := PLift.up <| by decide +kernel
+private def batch92424189_13 : PLift (qB (accepts 5) c92424189 13 10) := PLift.up <| by decide +kernel
 private def closed92424189 : PLift (accepts 6 n92424189 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch92424189_0.down
-  apply suffixOfSlice13 batch92424189_1.down
-  apply suffixOfSlice13 batch92424189_13.down
-  exact suffixEnd13 (i := 23) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch92424189_0.down
+  apply qA batch92424189_1.down
+  apply qA batch92424189_13.down
+  exact qD (i := 23) (by decide +kernel)
 
-private def n98798271 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(31,1)],98798271,185794560,39,primeAtlas.drop 9⟩
-private abbrev c98798271 := children 4 n98798271
-private def batch98798271_0 : PLift (childSlice13 (accepts 5) c98798271 0 12) := PLift.up <| by decide +kernel
-private def batch98798271_12 : PLift (childSlice13 (accepts 5) c98798271 12 7) := PLift.up <| by decide +kernel
+private def n98798271 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(23,1),(31,1)],98798271,185794560,39,qE.drop 9⟩
+private abbrev c98798271 := qG 4 n98798271
+private def batch98798271_0 : PLift (qB (accepts 5) c98798271 0 12) := PLift.up <| by decide +kernel
+private def batch98798271_12 : PLift (qB (accepts 5) c98798271 12 7) := PLift.up <| by decide +kernel
 private def closed98798271 : PLift (accepts 6 n98798271 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch98798271_0.down
-  apply suffixOfSlice13 batch98798271_12.down
-  exact suffixEnd13 (i := 19) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch98798271_0.down
+  apply qA batch98798271_12.down
+  exact qD (i := 19) (by decide +kernel)
 
-private def batch3187041_0 : PLift (childSlice13 (accepts 6) c3187041 0 1) := PLift.up <| sliceOne13 (x := n92424189) (by decide +kernel) closed92424189.down
-private def batch3187041_1 : PLift (childSlice13 (accepts 6) c3187041 1 2) := PLift.up <| by decide +kernel
-private def batch3187041_3 : PLift (childSlice13 (accepts 6) c3187041 3 1) := PLift.up <| sliceOne13 (x := n98798271) (by decide +kernel) closed98798271.down
-private def batch3187041_4 : PLift (childSlice13 (accepts 6) c3187041 4 4) := PLift.up <| by decide +kernel
-private def batch3187041_8 : PLift (childSlice13 (accepts 6) c3187041 8 1) := PLift.up <| by decide +kernel
-private def batch3187041_9 : PLift (childSlice13 (accepts 6) c3187041 9 5) := PLift.up <| by decide +kernel
-private def batch3187041_14 : PLift (childSlice13 (accepts 6) c3187041 14 4) := PLift.up <| by decide +kernel
+private def batch3187041_0 : PLift (qB (accepts 6) c3187041 0 1) := PLift.up <| qF (x := n92424189) (by decide +kernel) closed92424189.down
+private def batch3187041_1 : PLift (qB (accepts 6) c3187041 1 2) := PLift.up <| by decide +kernel
+private def batch3187041_3 : PLift (qB (accepts 6) c3187041 3 1) := PLift.up <| qF (x := n98798271) (by decide +kernel) closed98798271.down
+private def batch3187041_4 : PLift (qB (accepts 6) c3187041 4 4) := PLift.up <| by decide +kernel
+private def batch3187041_8 : PLift (qB (accepts 6) c3187041 8 1) := PLift.up <| by decide +kernel
+private def batch3187041_9 : PLift (qB (accepts 6) c3187041 9 5) := PLift.up <| by decide +kernel
+private def batch3187041_14 : PLift (qB (accepts 6) c3187041 14 4) := PLift.up <| by decide +kernel
 private def closed3187041 : PLift (accepts 7 n3187041 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch3187041_0.down
-  apply suffixOfSlice13 batch3187041_1.down
-  apply suffixOfSlice13 batch3187041_3.down
-  apply suffixOfSlice13 batch3187041_4.down
-  apply suffixOfSlice13 batch3187041_8.down
-  apply suffixOfSlice13 batch3187041_9.down
-  apply suffixOfSlice13 batch3187041_14.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch3187041_0.down
+  apply qA batch3187041_1.down
+  apply qA batch3187041_3.down
+  apply qA batch3187041_4.down
+  apply qA batch3187041_8.down
+  apply qA batch3187041_9.down
+  apply qA batch3187041_14.down
+  exact qD (i := 18) (by decide +kernel)
 
-private def n4018443 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(29,1)],4018443,7257600,39,primeAtlas.drop 8⟩
-private abbrev c4018443 := children 5 n4018443
-private def n124571733 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(29,1),(31,1)],124571733,232243200,39,primeAtlas.drop 9⟩
-private abbrev c124571733 := children 4 n124571733
-private def batch124571733_0 : PLift (childSlice13 (accepts 5) c124571733 0 12) := PLift.up <| by decide +kernel
-private def batch124571733_12 : PLift (childSlice13 (accepts 5) c124571733 12 4) := PLift.up <| by decide +kernel
+private def n4018443 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(29,1)],4018443,7257600,39,qE.drop 8⟩
+private abbrev c4018443 := qG 5 n4018443
+private def n124571733 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(29,1),(31,1)],124571733,232243200,39,qE.drop 9⟩
+private abbrev c124571733 := qG 4 n124571733
+private def batch124571733_0 : PLift (qB (accepts 5) c124571733 0 12) := PLift.up <| by decide +kernel
+private def batch124571733_12 : PLift (qB (accepts 5) c124571733 12 4) := PLift.up <| by decide +kernel
 private def closed124571733 : PLift (accepts 6 n124571733 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch124571733_0.down
-  apply suffixOfSlice13 batch124571733_12.down
-  exact suffixEnd13 (i := 16) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch124571733_0.down
+  apply qA batch124571733_12.down
+  exact qD (i := 16) (by decide +kernel)
 
-private def batch4018443_0 : PLift (childSlice13 (accepts 6) c4018443 0 1) := PLift.up <| sliceOne13 (x := n124571733) (by decide +kernel) closed124571733.down
-private def batch4018443_1 : PLift (childSlice13 (accepts 6) c4018443 1 3) := PLift.up <| by decide +kernel
-private def batch4018443_4 : PLift (childSlice13 (accepts 6) c4018443 4 2) := PLift.up <| by decide +kernel
-private def batch4018443_6 : PLift (childSlice13 (accepts 6) c4018443 6 5) := PLift.up <| by decide +kernel
+private def batch4018443_0 : PLift (qB (accepts 6) c4018443 0 1) := PLift.up <| qF (x := n124571733) (by decide +kernel) closed124571733.down
+private def batch4018443_1 : PLift (qB (accepts 6) c4018443 1 3) := PLift.up <| by decide +kernel
+private def batch4018443_4 : PLift (qB (accepts 6) c4018443 4 2) := PLift.up <| by decide +kernel
+private def batch4018443_6 : PLift (qB (accepts 6) c4018443 6 5) := PLift.up <| by decide +kernel
 private def closed4018443 : PLift (accepts 7 n4018443 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4018443_0.down
-  apply suffixOfSlice13 batch4018443_1.down
-  apply suffixOfSlice13 batch4018443_4.down
-  apply suffixOfSlice13 batch4018443_6.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4018443_0.down
+  apply qA batch4018443_1.down
+  apply qA batch4018443_4.down
+  apply qA batch4018443_6.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n4295577 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(31,1)],4295577,7741440,39,primeAtlas.drop 9⟩
-private abbrev c4295577 := children 5 n4295577
-private def batch4295577_0 : PLift (childSlice13 (accepts 6) c4295577 0 4) := PLift.up <| by decide +kernel
-private def batch4295577_4 : PLift (childSlice13 (accepts 6) c4295577 4 5) := PLift.up <| by decide +kernel
+private def n4295577 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,1),(31,1)],4295577,7741440,39,qE.drop 9⟩
+private abbrev c4295577 := qG 5 n4295577
+private def batch4295577_0 : PLift (qB (accepts 6) c4295577 0 4) := PLift.up <| by decide +kernel
+private def batch4295577_4 : PLift (qB (accepts 6) c4295577 4 5) := PLift.up <| by decide +kernel
 private def closed4295577 : PLift (accepts 7 n4295577 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4295577_0.down
-  apply suffixOfSlice13 batch4295577_4.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4295577_0.down
+  apply qA batch4295577_4.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def batch138567_0 : PLift (childSlice13 (accepts 7) c138567 0 1) := PLift.up <| sliceOne13 (x := n3187041) (by decide +kernel) closed3187041.down
-private def batch138567_1 : PLift (childSlice13 (accepts 7) c138567 1 1) := PLift.up <| by decide +kernel
-private def batch138567_2 : PLift (childSlice13 (accepts 7) c138567 2 1) := PLift.up <| by decide +kernel
-private def batch138567_3 : PLift (childSlice13 (accepts 7) c138567 3 1) := PLift.up <| sliceOne13 (x := n4018443) (by decide +kernel) closed4018443.down
-private def batch138567_4 : PLift (childSlice13 (accepts 7) c138567 4 1) := PLift.up <| by decide +kernel
-private def batch138567_5 : PLift (childSlice13 (accepts 7) c138567 5 1) := PLift.up <| sliceOne13 (x := n4295577) (by decide +kernel) closed4295577.down
-private def batch138567_6 : PLift (childSlice13 (accepts 7) c138567 6 3) := PLift.up <| by decide +kernel
-private def batch138567_9 : PLift (childSlice13 (accepts 7) c138567 9 3) := PLift.up <| by decide +kernel
-private def batch138567_12 : PLift (childSlice13 (accepts 7) c138567 12 1) := PLift.up <| by decide +kernel
+private def batch138567_0 : PLift (qB (accepts 7) c138567 0 1) := PLift.up <| qF (x := n3187041) (by decide +kernel) closed3187041.down
+private def batch138567_1 : PLift (qB (accepts 7) c138567 1 1) := PLift.up <| by decide +kernel
+private def batch138567_2 : PLift (qB (accepts 7) c138567 2 1) := PLift.up <| by decide +kernel
+private def batch138567_3 : PLift (qB (accepts 7) c138567 3 1) := PLift.up <| qF (x := n4018443) (by decide +kernel) closed4018443.down
+private def batch138567_4 : PLift (qB (accepts 7) c138567 4 1) := PLift.up <| by decide +kernel
+private def batch138567_5 : PLift (qB (accepts 7) c138567 5 1) := PLift.up <| qF (x := n4295577) (by decide +kernel) closed4295577.down
+private def batch138567_6 : PLift (qB (accepts 7) c138567 6 3) := PLift.up <| by decide +kernel
+private def batch138567_9 : PLift (qB (accepts 7) c138567 9 3) := PLift.up <| by decide +kernel
+private def batch138567_12 : PLift (qB (accepts 7) c138567 12 1) := PLift.up <| by decide +kernel
 private def closed138567 : PLift (accepts 8 n138567 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch138567_0.down
-  apply suffixOfSlice13 batch138567_1.down
-  apply suffixOfSlice13 batch138567_2.down
-  apply suffixOfSlice13 batch138567_3.down
-  apply suffixOfSlice13 batch138567_4.down
-  apply suffixOfSlice13 batch138567_5.down
-  apply suffixOfSlice13 batch138567_6.down
-  apply suffixOfSlice13 batch138567_9.down
-  apply suffixOfSlice13 batch138567_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch138567_0.down
+  apply qA batch138567_1.down
+  apply qA batch138567_2.down
+  apply qA batch138567_3.down
+  apply qA batch138567_4.down
+  apply qA batch138567_5.down
+  apply qA batch138567_6.down
+  apply qA batch138567_9.down
+  apply qA batch138567_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n2632773 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,2)],2632773,4608576,39,primeAtlas.drop 6⟩
-private abbrev c2632773 := children 6 n2632773
-private def batch2632773_0 : PLift (childSlice13 (accepts 7) c2632773 0 1) := PLift.up <| by decide +kernel
-private def batch2632773_1 : PLift (childSlice13 (accepts 7) c2632773 1 3) := PLift.up <| by decide +kernel
-private def batch2632773_4 : PLift (childSlice13 (accepts 7) c2632773 4 4) := PLift.up <| by decide +kernel
+private def n2632773 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(19,2)],2632773,4608576,39,qE.drop 6⟩
+private abbrev c2632773 := qG 6 n2632773
+private def batch2632773_0 : PLift (qB (accepts 7) c2632773 0 1) := PLift.up <| by decide +kernel
+private def batch2632773_1 : PLift (qB (accepts 7) c2632773 1 3) := PLift.up <| by decide +kernel
+private def batch2632773_4 : PLift (qB (accepts 7) c2632773 4 4) := PLift.up <| by decide +kernel
 private def closed2632773 : PLift (accepts 8 n2632773 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch2632773_0.down
-  apply suffixOfSlice13 batch2632773_1.down
-  apply suffixOfSlice13 batch2632773_4.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch2632773_0.down
+  apply qA batch2632773_1.down
+  apply qA batch2632773_4.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n167739 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1)],167739,290304,23,primeAtlas.drop 7⟩
-private abbrev c167739 := children 6 n167739
-private def n4864431 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(29,1)],4864431,8709120,23,primeAtlas.drop 8⟩
-private abbrev c4864431 := children 5 n4864431
-private def n150797361 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(29,1),(31,1)],150797361,278691840,23,primeAtlas.drop 9⟩
-private abbrev c150797361 := children 4 n150797361
-private def batch150797361_0 : PLift (childSlice13 (accepts 5) c150797361 0 12) := PLift.up <| by decide +kernel
-private def batch150797361_12 : PLift (childSlice13 (accepts 5) c150797361 12 2) := PLift.up <| by decide +kernel
+private def n167739 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1)],167739,290304,23,qE.drop 7⟩
+private abbrev c167739 := qG 6 n167739
+private def n4864431 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(29,1)],4864431,8709120,23,qE.drop 8⟩
+private abbrev c4864431 := qG 5 n4864431
+private def n150797361 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(29,1),(31,1)],150797361,278691840,23,qE.drop 9⟩
+private abbrev c150797361 := qG 4 n150797361
+private def batch150797361_0 : PLift (qB (accepts 5) c150797361 0 12) := PLift.up <| by decide +kernel
+private def batch150797361_12 : PLift (qB (accepts 5) c150797361 12 2) := PLift.up <| by decide +kernel
 private def closed150797361 : PLift (accepts 6 n150797361 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 4) (by decide +kernel)
-  apply suffixOfSlice13 batch150797361_0.down
-  apply suffixOfSlice13 batch150797361_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 4) (by decide +kernel)
+  apply qA batch150797361_0.down
+  apply qA batch150797361_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def batch4864431_0 : PLift (childSlice13 (accepts 6) c4864431 0 1) := PLift.up <| sliceOne13 (x := n150797361) (by decide +kernel) closed150797361.down
-private def batch4864431_1 : PLift (childSlice13 (accepts 6) c4864431 1 2) := PLift.up <| by decide +kernel
-private def batch4864431_3 : PLift (childSlice13 (accepts 6) c4864431 3 5) := PLift.up <| by decide +kernel
-private def batch4864431_8 : PLift (childSlice13 (accepts 6) c4864431 8 2) := PLift.up <| by decide +kernel
+private def batch4864431_0 : PLift (qB (accepts 6) c4864431 0 1) := PLift.up <| qF (x := n150797361) (by decide +kernel) closed150797361.down
+private def batch4864431_1 : PLift (qB (accepts 6) c4864431 1 2) := PLift.up <| by decide +kernel
+private def batch4864431_3 : PLift (qB (accepts 6) c4864431 3 5) := PLift.up <| by decide +kernel
+private def batch4864431_8 : PLift (qB (accepts 6) c4864431 8 2) := PLift.up <| by decide +kernel
 private def closed4864431 : PLift (accepts 7 n4864431 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch4864431_0.down
-  apply suffixOfSlice13 batch4864431_1.down
-  apply suffixOfSlice13 batch4864431_3.down
-  apply suffixOfSlice13 batch4864431_8.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch4864431_0.down
+  apply qA batch4864431_1.down
+  apply qA batch4864431_3.down
+  apply qA batch4864431_8.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n5199909 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(31,1)],5199909,9289728,23,primeAtlas.drop 9⟩
-private abbrev c5199909 := children 5 n5199909
-private def batch5199909_0 : PLift (childSlice13 (accepts 6) c5199909 0 2) := PLift.up <| by decide +kernel
-private def batch5199909_2 : PLift (childSlice13 (accepts 6) c5199909 2 4) := PLift.up <| by decide +kernel
-private def batch5199909_6 : PLift (childSlice13 (accepts 6) c5199909 6 2) := PLift.up <| by decide +kernel
+private def n5199909 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,1),(31,1)],5199909,9289728,23,qE.drop 9⟩
+private abbrev c5199909 := qG 5 n5199909
+private def batch5199909_0 : PLift (qB (accepts 6) c5199909 0 2) := PLift.up <| by decide +kernel
+private def batch5199909_2 : PLift (qB (accepts 6) c5199909 2 4) := PLift.up <| by decide +kernel
+private def batch5199909_6 : PLift (qB (accepts 6) c5199909 6 2) := PLift.up <| by decide +kernel
 private def closed5199909 : PLift (accepts 7 n5199909 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5199909_0.down
-  apply suffixOfSlice13 batch5199909_2.down
-  apply suffixOfSlice13 batch5199909_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5199909_0.down
+  apply qA batch5199909_2.down
+  apply qA batch5199909_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch167739_0 : PLift (childSlice13 (accepts 7) c167739 0 1) := PLift.up <| sliceOne13 (x := n4864431) (by decide +kernel) closed4864431.down
-private def batch167739_1 : PLift (childSlice13 (accepts 7) c167739 1 1) := PLift.up <| by decide +kernel
-private def batch167739_2 : PLift (childSlice13 (accepts 7) c167739 2 1) := PLift.up <| sliceOne13 (x := n5199909) (by decide +kernel) closed5199909.down
-private def batch167739_3 : PLift (childSlice13 (accepts 7) c167739 3 1) := PLift.up <| by decide +kernel
-private def batch167739_4 : PLift (childSlice13 (accepts 7) c167739 4 1) := PLift.up <| by decide +kernel
-private def batch167739_5 : PLift (childSlice13 (accepts 7) c167739 5 3) := PLift.up <| by decide +kernel
+private def batch167739_0 : PLift (qB (accepts 7) c167739 0 1) := PLift.up <| qF (x := n4864431) (by decide +kernel) closed4864431.down
+private def batch167739_1 : PLift (qB (accepts 7) c167739 1 1) := PLift.up <| by decide +kernel
+private def batch167739_2 : PLift (qB (accepts 7) c167739 2 1) := PLift.up <| qF (x := n5199909) (by decide +kernel) closed5199909.down
+private def batch167739_3 : PLift (qB (accepts 7) c167739 3 1) := PLift.up <| by decide +kernel
+private def batch167739_4 : PLift (qB (accepts 7) c167739 4 1) := PLift.up <| by decide +kernel
+private def batch167739_5 : PLift (qB (accepts 7) c167739 5 3) := PLift.up <| by decide +kernel
 private def closed167739 : PLift (accepts 8 n167739 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch167739_0.down
-  apply suffixOfSlice13 batch167739_1.down
-  apply suffixOfSlice13 batch167739_2.down
-  apply suffixOfSlice13 batch167739_3.down
-  apply suffixOfSlice13 batch167739_4.down
-  apply suffixOfSlice13 batch167739_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch167739_0.down
+  apply qA batch167739_1.down
+  apply qA batch167739_2.down
+  apply qA batch167739_3.down
+  apply qA batch167739_4.down
+  apply qA batch167739_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n3857997 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,2)],3857997,6689088,23,primeAtlas.drop 7⟩
-private abbrev c3857997 := children 6 n3857997
-private def batch3857997_0 : PLift (childSlice13 (accepts 7) c3857997 0 3) := PLift.up <| by decide +kernel
-private def batch3857997_3 : PLift (childSlice13 (accepts 7) c3857997 3 2) := PLift.up <| by decide +kernel
+private def n3857997 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(23,2)],3857997,6689088,23,qE.drop 7⟩
+private abbrev c3857997 := qG 6 n3857997
+private def batch3857997_0 : PLift (qB (accepts 7) c3857997 0 3) := PLift.up <| by decide +kernel
+private def batch3857997_3 : PLift (qB (accepts 7) c3857997 3 2) := PLift.up <| by decide +kernel
 private def closed3857997 : PLift (accepts 8 n3857997 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch3857997_0.down
-  apply suffixOfSlice13 batch3857997_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch3857997_0.down
+  apply qA batch3857997_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n211497 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(29,1)],211497,362880,39,primeAtlas.drop 8⟩
-private abbrev c211497 := children 6 n211497
-private def n6556407 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(29,1),(31,1)],6556407,11612160,39,primeAtlas.drop 9⟩
-private abbrev c6556407 := children 5 n6556407
-private def batch6556407_0 : PLift (childSlice13 (accepts 6) c6556407 0 2) := PLift.up <| by decide +kernel
-private def batch6556407_2 : PLift (childSlice13 (accepts 6) c6556407 2 4) := PLift.up <| by decide +kernel
+private def n211497 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(29,1)],211497,362880,39,qE.drop 8⟩
+private abbrev c211497 := qG 6 n211497
+private def n6556407 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,1),(29,1),(31,1)],6556407,11612160,39,qE.drop 9⟩
+private abbrev c6556407 := qG 5 n6556407
+private def batch6556407_0 : PLift (qB (accepts 6) c6556407 0 2) := PLift.up <| by decide +kernel
+private def batch6556407_2 : PLift (qB (accepts 6) c6556407 2 4) := PLift.up <| by decide +kernel
 private def closed6556407 : PLift (accepts 7 n6556407 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch6556407_0.down
-  apply suffixOfSlice13 batch6556407_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch6556407_0.down
+  apply qA batch6556407_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch211497_0 : PLift (childSlice13 (accepts 7) c211497 0 1) := PLift.up <| sliceOne13 (x := n6556407) (by decide +kernel) closed6556407.down
-private def batch211497_1 : PLift (childSlice13 (accepts 7) c211497 1 1) := PLift.up <| by decide +kernel
-private def batch211497_2 : PLift (childSlice13 (accepts 7) c211497 2 2) := PLift.up <| by decide +kernel
+private def batch211497_0 : PLift (qB (accepts 7) c211497 0 1) := PLift.up <| qF (x := n6556407) (by decide +kernel) closed6556407.down
+private def batch211497_1 : PLift (qB (accepts 7) c211497 1 1) := PLift.up <| by decide +kernel
+private def batch211497_2 : PLift (qB (accepts 7) c211497 2 2) := PLift.up <| by decide +kernel
 private def closed211497 : PLift (accepts 8 n211497 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch211497_0.down
-  apply suffixOfSlice13 batch211497_1.down
-  apply suffixOfSlice13 batch211497_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch211497_0.down
+  apply qA batch211497_1.down
+  apply qA batch211497_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch7293_0 : PLift (childSlice13 (accepts 8) c7293 0 1) := PLift.up <| sliceOne13 (x := n138567) (by decide +kernel) closed138567.down
-private def batch7293_1 : PLift (childSlice13 (accepts 8) c7293 1 1) := PLift.up <| sliceOne13 (x := n2632773) (by decide +kernel) closed2632773.down
-private def batch7293_2 : PLift (childSlice13 (accepts 8) c7293 2 1) := PLift.up <| by decide +kernel
-private def batch7293_3 : PLift (childSlice13 (accepts 8) c7293 3 1) := PLift.up <| sliceOne13 (x := n167739) (by decide +kernel) closed167739.down
-private def batch7293_4 : PLift (childSlice13 (accepts 8) c7293 4 1) := PLift.up <| sliceOne13 (x := n3857997) (by decide +kernel) closed3857997.down
-private def batch7293_5 : PLift (childSlice13 (accepts 8) c7293 5 1) := PLift.up <| by decide +kernel
-private def batch7293_6 : PLift (childSlice13 (accepts 8) c7293 6 1) := PLift.up <| sliceOne13 (x := n211497) (by decide +kernel) closed211497.down
-private def batch7293_7 : PLift (childSlice13 (accepts 8) c7293 7 3) := PLift.up <| by decide +kernel
+private def batch7293_0 : PLift (qB (accepts 8) c7293 0 1) := PLift.up <| qF (x := n138567) (by decide +kernel) closed138567.down
+private def batch7293_1 : PLift (qB (accepts 8) c7293 1 1) := PLift.up <| qF (x := n2632773) (by decide +kernel) closed2632773.down
+private def batch7293_2 : PLift (qB (accepts 8) c7293 2 1) := PLift.up <| by decide +kernel
+private def batch7293_3 : PLift (qB (accepts 8) c7293 3 1) := PLift.up <| qF (x := n167739) (by decide +kernel) closed167739.down
+private def batch7293_4 : PLift (qB (accepts 8) c7293 4 1) := PLift.up <| qF (x := n3857997) (by decide +kernel) closed3857997.down
+private def batch7293_5 : PLift (qB (accepts 8) c7293 5 1) := PLift.up <| by decide +kernel
+private def batch7293_6 : PLift (qB (accepts 8) c7293 6 1) := PLift.up <| qF (x := n211497) (by decide +kernel) closed211497.down
+private def batch7293_7 : PLift (qB (accepts 8) c7293 7 3) := PLift.up <| by decide +kernel
 private def closed7293 : PLift (accepts 9 n7293 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch7293_0.down
-  apply suffixOfSlice13 batch7293_1.down
-  apply suffixOfSlice13 batch7293_2.down
-  apply suffixOfSlice13 batch7293_3.down
-  apply suffixOfSlice13 batch7293_4.down
-  apply suffixOfSlice13 batch7293_5.down
-  apply suffixOfSlice13 batch7293_6.down
-  apply suffixOfSlice13 batch7293_7.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch7293_0.down
+  apply qA batch7293_1.down
+  apply qA batch7293_2.down
+  apply qA batch7293_3.down
+  apply qA batch7293_4.down
+  apply qA batch7293_5.down
+  apply qA batch7293_6.down
+  apply qA batch7293_7.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n123981 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2)],123981,206304,0,primeAtlas.drop 5⟩
-private abbrev c123981 := children 7 n123981
-private def n2355639 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2),(19,1)],2355639,4126080,39,primeAtlas.drop 6⟩
-private abbrev c2355639 := children 6 n2355639
-private def batch2355639_0 : PLift (childSlice13 (accepts 7) c2355639 0 1) := PLift.up <| by decide +kernel
-private def batch2355639_1 : PLift (childSlice13 (accepts 7) c2355639 1 3) := PLift.up <| by decide +kernel
-private def batch2355639_4 : PLift (childSlice13 (accepts 7) c2355639 4 4) := PLift.up <| by decide +kernel
+private def n123981 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2)],123981,206304,0,qE.drop 5⟩
+private abbrev c123981 := qG 7 n123981
+private def n2355639 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2),(19,1)],2355639,4126080,39,qE.drop 6⟩
+private abbrev c2355639 := qG 6 n2355639
+private def batch2355639_0 : PLift (qB (accepts 7) c2355639 0 1) := PLift.up <| by decide +kernel
+private def batch2355639_1 : PLift (qB (accepts 7) c2355639 1 3) := PLift.up <| by decide +kernel
+private def batch2355639_4 : PLift (qB (accepts 7) c2355639 4 4) := PLift.up <| by decide +kernel
 private def closed2355639 : PLift (accepts 8 n2355639 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch2355639_0.down
-  apply suffixOfSlice13 batch2355639_1.down
-  apply suffixOfSlice13 batch2355639_4.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch2355639_0.down
+  apply qA batch2355639_1.down
+  apply qA batch2355639_4.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n2851563 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2),(23,1)],2851563,4951296,23,primeAtlas.drop 7⟩
-private abbrev c2851563 := children 6 n2851563
-private def batch2851563_0 : PLift (childSlice13 (accepts 7) c2851563 0 2) := PLift.up <| by decide +kernel
-private def batch2851563_2 : PLift (childSlice13 (accepts 7) c2851563 2 3) := PLift.up <| by decide +kernel
+private def n2851563 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(17,2),(23,1)],2851563,4951296,23,qE.drop 7⟩
+private abbrev c2851563 := qG 6 n2851563
+private def batch2851563_0 : PLift (qB (accepts 7) c2851563 0 2) := PLift.up <| by decide +kernel
+private def batch2851563_2 : PLift (qB (accepts 7) c2851563 2 3) := PLift.up <| by decide +kernel
 private def closed2851563 : PLift (accepts 8 n2851563 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch2851563_0.down
-  apply suffixOfSlice13 batch2851563_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch2851563_0.down
+  apply qA batch2851563_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch123981_0 : PLift (childSlice13 (accepts 8) c123981 0 1) := PLift.up <| sliceOne13 (x := n2355639) (by decide +kernel) closed2355639.down
-private def batch123981_1 : PLift (childSlice13 (accepts 8) c123981 1 1) := PLift.up <| by decide +kernel
-private def batch123981_2 : PLift (childSlice13 (accepts 8) c123981 2 1) := PLift.up <| sliceOne13 (x := n2851563) (by decide +kernel) closed2851563.down
-private def batch123981_3 : PLift (childSlice13 (accepts 8) c123981 3 2) := PLift.up <| by decide +kernel
-private def batch123981_5 : PLift (childSlice13 (accepts 8) c123981 5 1) := PLift.up <| by decide +kernel
+private def batch123981_0 : PLift (qB (accepts 8) c123981 0 1) := PLift.up <| qF (x := n2355639) (by decide +kernel) closed2355639.down
+private def batch123981_1 : PLift (qB (accepts 8) c123981 1 1) := PLift.up <| by decide +kernel
+private def batch123981_2 : PLift (qB (accepts 8) c123981 2 1) := PLift.up <| qF (x := n2851563) (by decide +kernel) closed2851563.down
+private def batch123981_3 : PLift (qB (accepts 8) c123981 3 2) := PLift.up <| by decide +kernel
+private def batch123981_5 : PLift (qB (accepts 8) c123981 5 1) := PLift.up <| by decide +kernel
 private def closed123981 : PLift (accepts 9 n123981 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch123981_0.down
-  apply suffixOfSlice13 batch123981_1.down
-  apply suffixOfSlice13 batch123981_2.down
-  apply suffixOfSlice13 batch123981_3.down
-  apply suffixOfSlice13 batch123981_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch123981_0.down
+  apply qA batch123981_1.down
+  apply qA batch123981_2.down
+  apply qA batch123981_3.down
+  apply qA batch123981_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n8151 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1)],8151,13440,0,primeAtlas.drop 6⟩
-private abbrev c8151 := children 7 n8151
-private def n187473 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1),(23,1)],187473,322560,42,primeAtlas.drop 7⟩
-private abbrev c187473 := children 6 n187473
-private def n5436717 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1),(23,1),(29,1)],5436717,9676800,42,primeAtlas.drop 8⟩
-private abbrev c5436717 := children 5 n5436717
-private def batch5436717_0 : PLift (childSlice13 (accepts 6) c5436717 0 1) := PLift.up <| by decide +kernel
-private def batch5436717_1 : PLift (childSlice13 (accepts 6) c5436717 1 6) := PLift.up <| by decide +kernel
-private def batch5436717_7 : PLift (childSlice13 (accepts 6) c5436717 7 3) := PLift.up <| by decide +kernel
+private def n8151 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1)],8151,13440,0,qE.drop 6⟩
+private abbrev c8151 := qG 7 n8151
+private def n187473 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1),(23,1)],187473,322560,42,qE.drop 7⟩
+private abbrev c187473 := qG 6 n187473
+private def n5436717 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,1),(23,1),(29,1)],5436717,9676800,42,qE.drop 8⟩
+private abbrev c5436717 := qG 5 n5436717
+private def batch5436717_0 : PLift (qB (accepts 6) c5436717 0 1) := PLift.up <| by decide +kernel
+private def batch5436717_1 : PLift (qB (accepts 6) c5436717 1 6) := PLift.up <| by decide +kernel
+private def batch5436717_7 : PLift (qB (accepts 6) c5436717 7 3) := PLift.up <| by decide +kernel
 private def closed5436717 : PLift (accepts 7 n5436717 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch5436717_0.down
-  apply suffixOfSlice13 batch5436717_1.down
-  apply suffixOfSlice13 batch5436717_7.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch5436717_0.down
+  apply qA batch5436717_1.down
+  apply qA batch5436717_7.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def batch187473_0 : PLift (childSlice13 (accepts 7) c187473 0 1) := PLift.up <| sliceOne13 (x := n5436717) (by decide +kernel) closed5436717.down
-private def batch187473_1 : PLift (childSlice13 (accepts 7) c187473 1 1) := PLift.up <| by decide +kernel
-private def batch187473_2 : PLift (childSlice13 (accepts 7) c187473 2 1) := PLift.up <| by decide +kernel
-private def batch187473_3 : PLift (childSlice13 (accepts 7) c187473 3 4) := PLift.up <| by decide +kernel
-private def batch187473_7 : PLift (childSlice13 (accepts 7) c187473 7 1) := PLift.up <| by decide +kernel
+private def batch187473_0 : PLift (qB (accepts 7) c187473 0 1) := PLift.up <| qF (x := n5436717) (by decide +kernel) closed5436717.down
+private def batch187473_1 : PLift (qB (accepts 7) c187473 1 1) := PLift.up <| by decide +kernel
+private def batch187473_2 : PLift (qB (accepts 7) c187473 2 1) := PLift.up <| by decide +kernel
+private def batch187473_3 : PLift (qB (accepts 7) c187473 3 4) := PLift.up <| by decide +kernel
+private def batch187473_7 : PLift (qB (accepts 7) c187473 7 1) := PLift.up <| by decide +kernel
 private def closed187473 : PLift (accepts 8 n187473 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch187473_0.down
-  apply suffixOfSlice13 batch187473_1.down
-  apply suffixOfSlice13 batch187473_2.down
-  apply suffixOfSlice13 batch187473_3.down
-  apply suffixOfSlice13 batch187473_7.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch187473_0.down
+  apply qA batch187473_1.down
+  apply qA batch187473_2.down
+  apply qA batch187473_3.down
+  apply qA batch187473_7.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch8151_0 : PLift (childSlice13 (accepts 8) c8151 0 1) := PLift.up <| sliceOne13 (x := n187473) (by decide +kernel) closed187473.down
-private def batch8151_1 : PLift (childSlice13 (accepts 8) c8151 1 1) := PLift.up <| by decide +kernel
-private def batch8151_2 : PLift (childSlice13 (accepts 8) c8151 2 1) := PLift.up <| by decide +kernel
-private def batch8151_3 : PLift (childSlice13 (accepts 8) c8151 3 1) := PLift.up <| by decide +kernel
-private def batch8151_4 : PLift (childSlice13 (accepts 8) c8151 4 3) := PLift.up <| by decide +kernel
+private def batch8151_0 : PLift (qB (accepts 8) c8151 0 1) := PLift.up <| qF (x := n187473) (by decide +kernel) closed187473.down
+private def batch8151_1 : PLift (qB (accepts 8) c8151 1 1) := PLift.up <| by decide +kernel
+private def batch8151_2 : PLift (qB (accepts 8) c8151 2 1) := PLift.up <| by decide +kernel
+private def batch8151_3 : PLift (qB (accepts 8) c8151 3 1) := PLift.up <| by decide +kernel
+private def batch8151_4 : PLift (qB (accepts 8) c8151 4 3) := PLift.up <| by decide +kernel
 private def closed8151 : PLift (accepts 9 n8151 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch8151_0.down
-  apply suffixOfSlice13 batch8151_1.down
-  apply suffixOfSlice13 batch8151_2.down
-  apply suffixOfSlice13 batch8151_3.down
-  apply suffixOfSlice13 batch8151_4.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch8151_0.down
+  apply qA batch8151_1.down
+  apply qA batch8151_2.down
+  apply qA batch8151_3.down
+  apply qA batch8151_4.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n154869 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,2)],154869,256032,0,primeAtlas.drop 6⟩
-private abbrev c154869 := children 7 n154869
-private def n3561987 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,2),(23,1)],3561987,6144768,42,primeAtlas.drop 7⟩
-private abbrev c3561987 := children 6 n3561987
-private def batch3561987_0 : PLift (childSlice13 (accepts 7) c3561987 0 2) := PLift.up <| by decide +kernel
-private def batch3561987_2 : PLift (childSlice13 (accepts 7) c3561987 2 3) := PLift.up <| by decide +kernel
+private def n154869 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,2)],154869,256032,0,qE.drop 6⟩
+private abbrev c154869 := qG 7 n154869
+private def n3561987 : KernelNode13 := ⟨[(3,1),(11,1),(13,1),(19,2),(23,1)],3561987,6144768,42,qE.drop 7⟩
+private abbrev c3561987 := qG 6 n3561987
+private def batch3561987_0 : PLift (qB (accepts 7) c3561987 0 2) := PLift.up <| by decide +kernel
+private def batch3561987_2 : PLift (qB (accepts 7) c3561987 2 3) := PLift.up <| by decide +kernel
 private def closed3561987 : PLift (accepts 8 n3561987 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch3561987_0.down
-  apply suffixOfSlice13 batch3561987_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch3561987_0.down
+  apply qA batch3561987_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch154869_0 : PLift (childSlice13 (accepts 8) c154869 0 1) := PLift.up <| sliceOne13 (x := n3561987) (by decide +kernel) closed3561987.down
-private def batch154869_1 : PLift (childSlice13 (accepts 8) c154869 1 3) := PLift.up <| by decide +kernel
+private def batch154869_0 : PLift (qB (accepts 8) c154869 0 1) := PLift.up <| qF (x := n3561987) (by decide +kernel) closed3561987.down
+private def batch154869_1 : PLift (qB (accepts 8) c154869 1 3) := PLift.up <| by decide +kernel
 private def closed154869 : PLift (accepts 9 n154869 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch154869_0.down
-  apply suffixOfSlice13 batch154869_1.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch154869_0.down
+  apply qA batch154869_1.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch429_0 : PLift (childSlice13 (accepts 9) c429 0 1) := PLift.up <| sliceOne13 (x := n7293) (by decide +kernel) closed7293.down
-private def batch429_1 : PLift (childSlice13 (accepts 9) c429 1 1) := PLift.up <| sliceOne13 (x := n123981) (by decide +kernel) closed123981.down
-private def batch429_2 : PLift (childSlice13 (accepts 9) c429 2 1) := PLift.up <| by decide +kernel
-private def batch429_3 : PLift (childSlice13 (accepts 9) c429 3 1) := PLift.up <| sliceOne13 (x := n8151) (by decide +kernel) closed8151.down
-private def batch429_4 : PLift (childSlice13 (accepts 9) c429 4 1) := PLift.up <| sliceOne13 (x := n154869) (by decide +kernel) closed154869.down
-private def batch429_5 : PLift (childSlice13 (accepts 9) c429 5 1) := PLift.up <| by decide +kernel
-private def batch429_6 : PLift (childSlice13 (accepts 9) c429 6 1) := PLift.up <| by decide +kernel
-private def batch429_7 : PLift (childSlice13 (accepts 9) c429 7 1) := PLift.up <| by decide +kernel
+private def batch429_0 : PLift (qB (accepts 9) c429 0 1) := PLift.up <| qF (x := n7293) (by decide +kernel) closed7293.down
+private def batch429_1 : PLift (qB (accepts 9) c429 1 1) := PLift.up <| qF (x := n123981) (by decide +kernel) closed123981.down
+private def batch429_2 : PLift (qB (accepts 9) c429 2 1) := PLift.up <| by decide +kernel
+private def batch429_3 : PLift (qB (accepts 9) c429 3 1) := PLift.up <| qF (x := n8151) (by decide +kernel) closed8151.down
+private def batch429_4 : PLift (qB (accepts 9) c429 4 1) := PLift.up <| qF (x := n154869) (by decide +kernel) closed154869.down
+private def batch429_5 : PLift (qB (accepts 9) c429 5 1) := PLift.up <| by decide +kernel
+private def batch429_6 : PLift (qB (accepts 9) c429 6 1) := PLift.up <| by decide +kernel
+private def batch429_7 : PLift (qB (accepts 9) c429 7 1) := PLift.up <| by decide +kernel
 private def closed429 : PLift (accepts 10 n429 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch429_0.down
-  apply suffixOfSlice13 batch429_1.down
-  apply suffixOfSlice13 batch429_2.down
-  apply suffixOfSlice13 batch429_3.down
-  apply suffixOfSlice13 batch429_4.down
-  apply suffixOfSlice13 batch429_5.down
-  apply suffixOfSlice13 batch429_6.down
-  apply suffixOfSlice13 batch429_7.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch429_0.down
+  apply qA batch429_1.down
+  apply qA batch429_2.down
+  apply qA batch429_3.down
+  apply qA batch429_4.down
+  apply qA batch429_5.down
+  apply qA batch429_6.down
+  apply qA batch429_7.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n5577 : KernelNode13 := ⟨[(3,1),(11,1),(13,2)],5577,8784,0,primeAtlas.drop 4⟩
-private abbrev c5577 := children 8 n5577
-private def n94809 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1)],94809,158112,0,primeAtlas.drop 5⟩
-private abbrev c94809 := children 7 n94809
-private def n1801371 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(19,1)],1801371,3162240,39,primeAtlas.drop 6⟩
-private abbrev c1801371 := children 6 n1801371
-private def n41431533 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(19,1),(23,1)],41431533,75893760,39,primeAtlas.drop 7⟩
-private abbrev c41431533 := children 5 n41431533
-private def batch41431533_0 : PLift (childSlice13 (accepts 6) c41431533 0 12) := PLift.up <| by decide +kernel
-private def batch41431533_12 : PLift (childSlice13 (accepts 6) c41431533 12 1) := PLift.up <| by decide +kernel
+private def n5577 : KernelNode13 := ⟨[(3,1),(11,1),(13,2)],5577,8784,0,qE.drop 4⟩
+private abbrev c5577 := qG 8 n5577
+private def n94809 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1)],94809,158112,0,qE.drop 5⟩
+private abbrev c94809 := qG 7 n94809
+private def n1801371 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(19,1)],1801371,3162240,39,qE.drop 6⟩
+private abbrev c1801371 := qG 6 n1801371
+private def n41431533 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(19,1),(23,1)],41431533,75893760,39,qE.drop 7⟩
+private abbrev c41431533 := qG 5 n41431533
+private def batch41431533_0 : PLift (qB (accepts 6) c41431533 0 12) := PLift.up <| by decide +kernel
+private def batch41431533_12 : PLift (qB (accepts 6) c41431533 12 1) := PLift.up <| by decide +kernel
 private def closed41431533 : PLift (accepts 7 n41431533 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch41431533_0.down
-  apply suffixOfSlice13 batch41431533_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch41431533_0.down
+  apply qA batch41431533_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def batch1801371_0 : PLift (childSlice13 (accepts 7) c1801371 0 1) := PLift.up <| sliceOne13 (x := n41431533) (by decide +kernel) closed41431533.down
-private def batch1801371_1 : PLift (childSlice13 (accepts 7) c1801371 1 3) := PLift.up <| by decide +kernel
-private def batch1801371_4 : PLift (childSlice13 (accepts 7) c1801371 4 3) := PLift.up <| by decide +kernel
-private def batch1801371_7 : PLift (childSlice13 (accepts 7) c1801371 7 1) := PLift.up <| by decide +kernel
+private def batch1801371_0 : PLift (qB (accepts 7) c1801371 0 1) := PLift.up <| qF (x := n41431533) (by decide +kernel) closed41431533.down
+private def batch1801371_1 : PLift (qB (accepts 7) c1801371 1 3) := PLift.up <| by decide +kernel
+private def batch1801371_4 : PLift (qB (accepts 7) c1801371 4 3) := PLift.up <| by decide +kernel
+private def batch1801371_7 : PLift (qB (accepts 7) c1801371 7 1) := PLift.up <| by decide +kernel
 private def closed1801371 : PLift (accepts 8 n1801371 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch1801371_0.down
-  apply suffixOfSlice13 batch1801371_1.down
-  apply suffixOfSlice13 batch1801371_4.down
-  apply suffixOfSlice13 batch1801371_7.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch1801371_0.down
+  apply qA batch1801371_1.down
+  apply qA batch1801371_4.down
+  apply qA batch1801371_7.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def n2180607 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(23,1)],2180607,3794688,23,primeAtlas.drop 7⟩
-private abbrev c2180607 := children 6 n2180607
-private def batch2180607_0 : PLift (childSlice13 (accepts 7) c2180607 0 2) := PLift.up <| by decide +kernel
-private def batch2180607_2 : PLift (childSlice13 (accepts 7) c2180607 2 2) := PLift.up <| by decide +kernel
-private def batch2180607_4 : PLift (childSlice13 (accepts 7) c2180607 4 2) := PLift.up <| by decide +kernel
+private def n2180607 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(17,1),(23,1)],2180607,3794688,23,qE.drop 7⟩
+private abbrev c2180607 := qG 6 n2180607
+private def batch2180607_0 : PLift (qB (accepts 7) c2180607 0 2) := PLift.up <| by decide +kernel
+private def batch2180607_2 : PLift (qB (accepts 7) c2180607 2 2) := PLift.up <| by decide +kernel
+private def batch2180607_4 : PLift (qB (accepts 7) c2180607 4 2) := PLift.up <| by decide +kernel
 private def closed2180607 : PLift (accepts 8 n2180607 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch2180607_0.down
-  apply suffixOfSlice13 batch2180607_2.down
-  apply suffixOfSlice13 batch2180607_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch2180607_0.down
+  apply qA batch2180607_2.down
+  apply qA batch2180607_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch94809_0 : PLift (childSlice13 (accepts 8) c94809 0 1) := PLift.up <| sliceOne13 (x := n1801371) (by decide +kernel) closed1801371.down
-private def batch94809_1 : PLift (childSlice13 (accepts 8) c94809 1 1) := PLift.up <| by decide +kernel
-private def batch94809_2 : PLift (childSlice13 (accepts 8) c94809 2 1) := PLift.up <| sliceOne13 (x := n2180607) (by decide +kernel) closed2180607.down
-private def batch94809_3 : PLift (childSlice13 (accepts 8) c94809 3 2) := PLift.up <| by decide +kernel
-private def batch94809_5 : PLift (childSlice13 (accepts 8) c94809 5 1) := PLift.up <| by decide +kernel
+private def batch94809_0 : PLift (qB (accepts 8) c94809 0 1) := PLift.up <| qF (x := n1801371) (by decide +kernel) closed1801371.down
+private def batch94809_1 : PLift (qB (accepts 8) c94809 1 1) := PLift.up <| by decide +kernel
+private def batch94809_2 : PLift (qB (accepts 8) c94809 2 1) := PLift.up <| qF (x := n2180607) (by decide +kernel) closed2180607.down
+private def batch94809_3 : PLift (qB (accepts 8) c94809 3 2) := PLift.up <| by decide +kernel
+private def batch94809_5 : PLift (qB (accepts 8) c94809 5 1) := PLift.up <| by decide +kernel
 private def closed94809 : PLift (accepts 9 n94809 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch94809_0.down
-  apply suffixOfSlice13 batch94809_1.down
-  apply suffixOfSlice13 batch94809_2.down
-  apply suffixOfSlice13 batch94809_3.down
-  apply suffixOfSlice13 batch94809_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch94809_0.down
+  apply qA batch94809_1.down
+  apply qA batch94809_2.down
+  apply qA batch94809_3.down
+  apply qA batch94809_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n105963 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(19,1)],105963,175680,0,primeAtlas.drop 6⟩
-private abbrev c105963 := children 7 n105963
-private def n2437149 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(19,1),(23,1)],2437149,4216320,42,primeAtlas.drop 7⟩
-private abbrev c2437149 := children 6 n2437149
-private def batch2437149_0 : PLift (childSlice13 (accepts 7) c2437149 0 2) := PLift.up <| by decide +kernel
-private def batch2437149_2 : PLift (childSlice13 (accepts 7) c2437149 2 3) := PLift.up <| by decide +kernel
+private def n105963 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(19,1)],105963,175680,0,qE.drop 6⟩
+private abbrev c105963 := qG 7 n105963
+private def n2437149 : KernelNode13 := ⟨[(3,1),(11,1),(13,2),(19,1),(23,1)],2437149,4216320,42,qE.drop 7⟩
+private abbrev c2437149 := qG 6 n2437149
+private def batch2437149_0 : PLift (qB (accepts 7) c2437149 0 2) := PLift.up <| by decide +kernel
+private def batch2437149_2 : PLift (qB (accepts 7) c2437149 2 3) := PLift.up <| by decide +kernel
 private def closed2437149 : PLift (accepts 8 n2437149 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch2437149_0.down
-  apply suffixOfSlice13 batch2437149_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch2437149_0.down
+  apply qA batch2437149_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch105963_0 : PLift (childSlice13 (accepts 8) c105963 0 1) := PLift.up <| sliceOne13 (x := n2437149) (by decide +kernel) closed2437149.down
-private def batch105963_1 : PLift (childSlice13 (accepts 8) c105963 1 3) := PLift.up <| by decide +kernel
+private def batch105963_0 : PLift (qB (accepts 8) c105963 0 1) := PLift.up <| qF (x := n2437149) (by decide +kernel) closed2437149.down
+private def batch105963_1 : PLift (qB (accepts 8) c105963 1 3) := PLift.up <| by decide +kernel
 private def closed105963 : PLift (accepts 9 n105963 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch105963_0.down
-  apply suffixOfSlice13 batch105963_1.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch105963_0.down
+  apply qA batch105963_1.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch5577_0 : PLift (childSlice13 (accepts 9) c5577 0 1) := PLift.up <| sliceOne13 (x := n94809) (by decide +kernel) closed94809.down
-private def batch5577_1 : PLift (childSlice13 (accepts 9) c5577 1 1) := PLift.up <| by decide +kernel
-private def batch5577_2 : PLift (childSlice13 (accepts 9) c5577 2 1) := PLift.up <| sliceOne13 (x := n105963) (by decide +kernel) closed105963.down
-private def batch5577_3 : PLift (childSlice13 (accepts 9) c5577 3 2) := PLift.up <| by decide +kernel
+private def batch5577_0 : PLift (qB (accepts 9) c5577 0 1) := PLift.up <| qF (x := n94809) (by decide +kernel) closed94809.down
+private def batch5577_1 : PLift (qB (accepts 9) c5577 1 1) := PLift.up <| by decide +kernel
+private def batch5577_2 : PLift (qB (accepts 9) c5577 2 1) := PLift.up <| qF (x := n105963) (by decide +kernel) closed105963.down
+private def batch5577_3 : PLift (qB (accepts 9) c5577 3 2) := PLift.up <| by decide +kernel
 private def closed5577 : PLift (accepts 10 n5577 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch5577_0.down
-  apply suffixOfSlice13 batch5577_1.down
-  apply suffixOfSlice13 batch5577_2.down
-  apply suffixOfSlice13 batch5577_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch5577_0.down
+  apply qA batch5577_1.down
+  apply qA batch5577_2.down
+  apply qA batch5577_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n561 : KernelNode13 := ⟨[(3,1),(11,1),(17,1)],561,864,0,primeAtlas.drop 5⟩
-private abbrev c561 := children 8 n561
-private def n10659 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1)],10659,17280,0,primeAtlas.drop 6⟩
-private abbrev c10659 := children 7 n10659
-private def n245157 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1),(23,1)],245157,414720,50,primeAtlas.drop 7⟩
-private abbrev c245157 := children 6 n245157
-private def n7109553 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1),(23,1),(29,1)],7109553,12441600,50,primeAtlas.drop 8⟩
-private abbrev c7109553 := children 5 n7109553
-private def batch7109553_0 : PLift (childSlice13 (accepts 6) c7109553 0 4) := PLift.up <| by decide +kernel
-private def batch7109553_4 : PLift (childSlice13 (accepts 6) c7109553 4 2) := PLift.up <| by decide +kernel
+private def n561 : KernelNode13 := ⟨[(3,1),(11,1),(17,1)],561,864,0,qE.drop 5⟩
+private abbrev c561 := qG 8 n561
+private def n10659 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1)],10659,17280,0,qE.drop 6⟩
+private abbrev c10659 := qG 7 n10659
+private def n245157 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1),(23,1)],245157,414720,50,qE.drop 7⟩
+private abbrev c245157 := qG 6 n245157
+private def n7109553 : KernelNode13 := ⟨[(3,1),(11,1),(17,1),(19,1),(23,1),(29,1)],7109553,12441600,50,qE.drop 8⟩
+private abbrev c7109553 := qG 5 n7109553
+private def batch7109553_0 : PLift (qB (accepts 6) c7109553 0 4) := PLift.up <| by decide +kernel
+private def batch7109553_4 : PLift (qB (accepts 6) c7109553 4 2) := PLift.up <| by decide +kernel
 private def closed7109553 : PLift (accepts 7 n7109553 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch7109553_0.down
-  apply suffixOfSlice13 batch7109553_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch7109553_0.down
+  apply qA batch7109553_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch245157_0 : PLift (childSlice13 (accepts 7) c245157 0 1) := PLift.up <| sliceOne13 (x := n7109553) (by decide +kernel) closed7109553.down
-private def batch245157_1 : PLift (childSlice13 (accepts 7) c245157 1 2) := PLift.up <| by decide +kernel
-private def batch245157_3 : PLift (childSlice13 (accepts 7) c245157 3 1) := PLift.up <| by decide +kernel
+private def batch245157_0 : PLift (qB (accepts 7) c245157 0 1) := PLift.up <| qF (x := n7109553) (by decide +kernel) closed7109553.down
+private def batch245157_1 : PLift (qB (accepts 7) c245157 1 2) := PLift.up <| by decide +kernel
+private def batch245157_3 : PLift (qB (accepts 7) c245157 3 1) := PLift.up <| by decide +kernel
 private def closed245157 : PLift (accepts 8 n245157 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch245157_0.down
-  apply suffixOfSlice13 batch245157_1.down
-  apply suffixOfSlice13 batch245157_3.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch245157_0.down
+  apply qA batch245157_1.down
+  apply qA batch245157_3.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch10659_0 : PLift (childSlice13 (accepts 8) c10659 0 1) := PLift.up <| sliceOne13 (x := n245157) (by decide +kernel) closed245157.down
-private def batch10659_1 : PLift (childSlice13 (accepts 8) c10659 1 1) := PLift.up <| by decide +kernel
-private def batch10659_2 : PLift (childSlice13 (accepts 8) c10659 2 2) := PLift.up <| by decide +kernel
+private def batch10659_0 : PLift (qB (accepts 8) c10659 0 1) := PLift.up <| qF (x := n245157) (by decide +kernel) closed245157.down
+private def batch10659_1 : PLift (qB (accepts 8) c10659 1 1) := PLift.up <| by decide +kernel
+private def batch10659_2 : PLift (qB (accepts 8) c10659 2 2) := PLift.up <| by decide +kernel
 private def closed10659 : PLift (accepts 9 n10659 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch10659_0.down
-  apply suffixOfSlice13 batch10659_1.down
-  apply suffixOfSlice13 batch10659_2.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch10659_0.down
+  apply qA batch10659_1.down
+  apply qA batch10659_2.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def batch561_0 : PLift (childSlice13 (accepts 9) c561 0 1) := PLift.up <| sliceOne13 (x := n10659) (by decide +kernel) closed10659.down
-private def batch561_1 : PLift (childSlice13 (accepts 9) c561 1 1) := PLift.up <| by decide +kernel
-private def batch561_2 : PLift (childSlice13 (accepts 9) c561 2 3) := PLift.up <| by decide +kernel
+private def batch561_0 : PLift (qB (accepts 9) c561 0 1) := PLift.up <| qF (x := n10659) (by decide +kernel) closed10659.down
+private def batch561_1 : PLift (qB (accepts 9) c561 1 1) := PLift.up <| by decide +kernel
+private def batch561_2 : PLift (qB (accepts 9) c561 2 3) := PLift.up <| by decide +kernel
 private def closed561 : PLift (accepts 10 n561 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch561_0.down
-  apply suffixOfSlice13 batch561_1.down
-  apply suffixOfSlice13 batch561_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch561_0.down
+  apply qA batch561_1.down
+  apply qA batch561_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch33_0 : PLift (childSlice13 (accepts 10) c33 0 1) := PLift.up <| sliceOne13 (x := n429) (by decide +kernel) closed429.down
-private def batch33_1 : PLift (childSlice13 (accepts 10) c33 1 1) := PLift.up <| sliceOne13 (x := n5577) (by decide +kernel) closed5577.down
-private def batch33_2 : PLift (childSlice13 (accepts 10) c33 2 1) := PLift.up <| by decide +kernel
-private def batch33_3 : PLift (childSlice13 (accepts 10) c33 3 1) := PLift.up <| sliceOne13 (x := n561) (by decide +kernel) closed561.down
-private def batch33_4 : PLift (childSlice13 (accepts 10) c33 4 1) := PLift.up <| by decide +kernel
-private def batch33_5 : PLift (childSlice13 (accepts 10) c33 5 1) := PLift.up <| by decide +kernel
+private def batch33_0 : PLift (qB (accepts 10) c33 0 1) := PLift.up <| qF (x := n429) (by decide +kernel) closed429.down
+private def batch33_1 : PLift (qB (accepts 10) c33 1 1) := PLift.up <| qF (x := n5577) (by decide +kernel) closed5577.down
+private def batch33_2 : PLift (qB (accepts 10) c33 2 1) := PLift.up <| by decide +kernel
+private def batch33_3 : PLift (qB (accepts 10) c33 3 1) := PLift.up <| qF (x := n561) (by decide +kernel) closed561.down
+private def batch33_4 : PLift (qB (accepts 10) c33 4 1) := PLift.up <| by decide +kernel
+private def batch33_5 : PLift (qB (accepts 10) c33 5 1) := PLift.up <| by decide +kernel
 private def closed33 : PLift (accepts 11 n33 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch33_0.down
-  apply suffixOfSlice13 batch33_1.down
-  apply suffixOfSlice13 batch33_2.down
-  apply suffixOfSlice13 batch33_3.down
-  apply suffixOfSlice13 batch33_4.down
-  apply suffixOfSlice13 batch33_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch33_0.down
+  apply qA batch33_1.down
+  apply qA batch33_2.down
+  apply qA batch33_3.down
+  apply qA batch33_4.down
+  apply qA batch33_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n363 : KernelNode13 := ⟨[(3,1),(11,2)],363,532,0,primeAtlas.drop 3⟩
-private abbrev c363 := children 9 n363
-private def n4719 : KernelNode13 := ⟨[(3,1),(11,2),(13,1)],4719,7448,0,primeAtlas.drop 4⟩
-private abbrev c4719 := children 8 n4719
-private def n80223 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1)],80223,134064,0,primeAtlas.drop 5⟩
-private abbrev c80223 := children 7 n80223
-private def n1845129 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1),(23,1)],1845129,3217536,23,primeAtlas.drop 7⟩
-private abbrev c1845129 := children 6 n1845129
-private def n53508741 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1),(23,1),(29,1)],53508741,96526080,23,primeAtlas.drop 8⟩
-private abbrev c53508741 := children 5 n53508741
-private def batch53508741_0 : PLift (childSlice13 (accepts 6) c53508741 0 2) := PLift.up <| by decide +kernel
-private def batch53508741_2 : PLift (childSlice13 (accepts 6) c53508741 2 5) := PLift.up <| by decide +kernel
+private def n363 : KernelNode13 := ⟨[(3,1),(11,2)],363,532,0,qE.drop 3⟩
+private abbrev c363 := qG 9 n363
+private def n4719 : KernelNode13 := ⟨[(3,1),(11,2),(13,1)],4719,7448,0,qE.drop 4⟩
+private abbrev c4719 := qG 8 n4719
+private def n80223 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1)],80223,134064,0,qE.drop 5⟩
+private abbrev c80223 := qG 7 n80223
+private def n1845129 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1),(23,1)],1845129,3217536,23,qE.drop 7⟩
+private abbrev c1845129 := qG 6 n1845129
+private def n53508741 : KernelNode13 := ⟨[(3,1),(11,2),(13,1),(17,1),(23,1),(29,1)],53508741,96526080,23,qE.drop 8⟩
+private abbrev c53508741 := qG 5 n53508741
+private def batch53508741_0 : PLift (qB (accepts 6) c53508741 0 2) := PLift.up <| by decide +kernel
+private def batch53508741_2 : PLift (qB (accepts 6) c53508741 2 5) := PLift.up <| by decide +kernel
 private def closed53508741 : PLift (accepts 7 n53508741 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 5) (by decide +kernel)
-  apply suffixOfSlice13 batch53508741_0.down
-  apply suffixOfSlice13 batch53508741_2.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 5) (by decide +kernel)
+  apply qA batch53508741_0.down
+  apply qA batch53508741_2.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def batch1845129_0 : PLift (childSlice13 (accepts 7) c1845129 0 1) := PLift.up <| sliceOne13 (x := n53508741) (by decide +kernel) closed53508741.down
-private def batch1845129_1 : PLift (childSlice13 (accepts 7) c1845129 1 3) := PLift.up <| by decide +kernel
-private def batch1845129_4 : PLift (childSlice13 (accepts 7) c1845129 4 2) := PLift.up <| by decide +kernel
+private def batch1845129_0 : PLift (qB (accepts 7) c1845129 0 1) := PLift.up <| qF (x := n53508741) (by decide +kernel) closed53508741.down
+private def batch1845129_1 : PLift (qB (accepts 7) c1845129 1 3) := PLift.up <| by decide +kernel
+private def batch1845129_4 : PLift (qB (accepts 7) c1845129 4 2) := PLift.up <| by decide +kernel
 private def closed1845129 : PLift (accepts 8 n1845129 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch1845129_0.down
-  apply suffixOfSlice13 batch1845129_1.down
-  apply suffixOfSlice13 batch1845129_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch1845129_0.down
+  apply qA batch1845129_1.down
+  apply qA batch1845129_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch80223_0 : PLift (childSlice13 (accepts 8) c80223 0 2) := PLift.up <| by decide +kernel
-private def batch80223_2 : PLift (childSlice13 (accepts 8) c80223 2 1) := PLift.up <| sliceOne13 (x := n1845129) (by decide +kernel) closed1845129.down
-private def batch80223_3 : PLift (childSlice13 (accepts 8) c80223 3 2) := PLift.up <| by decide +kernel
-private def batch80223_5 : PLift (childSlice13 (accepts 8) c80223 5 1) := PLift.up <| by decide +kernel
+private def batch80223_0 : PLift (qB (accepts 8) c80223 0 2) := PLift.up <| by decide +kernel
+private def batch80223_2 : PLift (qB (accepts 8) c80223 2 1) := PLift.up <| qF (x := n1845129) (by decide +kernel) closed1845129.down
+private def batch80223_3 : PLift (qB (accepts 8) c80223 3 2) := PLift.up <| by decide +kernel
+private def batch80223_5 : PLift (qB (accepts 8) c80223 5 1) := PLift.up <| by decide +kernel
 private def closed80223 : PLift (accepts 9 n80223 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch80223_0.down
-  apply suffixOfSlice13 batch80223_2.down
-  apply suffixOfSlice13 batch80223_3.down
-  apply suffixOfSlice13 batch80223_5.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch80223_0.down
+  apply qA batch80223_2.down
+  apply qA batch80223_3.down
+  apply qA batch80223_5.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch4719_0 : PLift (childSlice13 (accepts 9) c4719 0 1) := PLift.up <| sliceOne13 (x := n80223) (by decide +kernel) closed80223.down
-private def batch4719_1 : PLift (childSlice13 (accepts 9) c4719 1 2) := PLift.up <| by decide +kernel
-private def batch4719_3 : PLift (childSlice13 (accepts 9) c4719 3 1) := PLift.up <| by decide +kernel
-private def batch4719_4 : PLift (childSlice13 (accepts 9) c4719 4 1) := PLift.up <| by decide +kernel
+private def batch4719_0 : PLift (qB (accepts 9) c4719 0 1) := PLift.up <| qF (x := n80223) (by decide +kernel) closed80223.down
+private def batch4719_1 : PLift (qB (accepts 9) c4719 1 2) := PLift.up <| by decide +kernel
+private def batch4719_3 : PLift (qB (accepts 9) c4719 3 1) := PLift.up <| by decide +kernel
+private def batch4719_4 : PLift (qB (accepts 9) c4719 4 1) := PLift.up <| by decide +kernel
 private def closed4719 : PLift (accepts 10 n4719 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch4719_0.down
-  apply suffixOfSlice13 batch4719_1.down
-  apply suffixOfSlice13 batch4719_3.down
-  apply suffixOfSlice13 batch4719_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch4719_0.down
+  apply qA batch4719_1.down
+  apply qA batch4719_3.down
+  apply qA batch4719_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch363_0 : PLift (childSlice13 (accepts 10) c363 0 1) := PLift.up <| sliceOne13 (x := n4719) (by decide +kernel) closed4719.down
-private def batch363_1 : PLift (childSlice13 (accepts 10) c363 1 1) := PLift.up <| by decide +kernel
-private def batch363_2 : PLift (childSlice13 (accepts 10) c363 2 1) := PLift.up <| by decide +kernel
-private def batch363_3 : PLift (childSlice13 (accepts 10) c363 3 1) := PLift.up <| by decide +kernel
-private def batch363_4 : PLift (childSlice13 (accepts 10) c363 4 2) := PLift.up <| by decide +kernel
+private def batch363_0 : PLift (qB (accepts 10) c363 0 1) := PLift.up <| qF (x := n4719) (by decide +kernel) closed4719.down
+private def batch363_1 : PLift (qB (accepts 10) c363 1 1) := PLift.up <| by decide +kernel
+private def batch363_2 : PLift (qB (accepts 10) c363 2 1) := PLift.up <| by decide +kernel
+private def batch363_3 : PLift (qB (accepts 10) c363 3 1) := PLift.up <| by decide +kernel
+private def batch363_4 : PLift (qB (accepts 10) c363 4 2) := PLift.up <| by decide +kernel
 private def closed363 : PLift (accepts 11 n363 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch363_0.down
-  apply suffixOfSlice13 batch363_1.down
-  apply suffixOfSlice13 batch363_2.down
-  apply suffixOfSlice13 batch363_3.down
-  apply suffixOfSlice13 batch363_4.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch363_0.down
+  apply qA batch363_1.down
+  apply qA batch363_2.down
+  apply qA batch363_3.down
+  apply qA batch363_4.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n3993 : KernelNode13 := ⟨[(3,1),(11,3)],3993,5856,0,primeAtlas.drop 3⟩
-private abbrev c3993 := children 9 n3993
-private def batch3993_0 : PLift (childSlice13 (accepts 10) c3993 0 1) := PLift.up <| by decide +kernel
-private def batch3993_1 : PLift (childSlice13 (accepts 10) c3993 1 1) := PLift.up <| by decide +kernel
-private def batch3993_2 : PLift (childSlice13 (accepts 10) c3993 2 1) := PLift.up <| by decide +kernel
-private def batch3993_3 : PLift (childSlice13 (accepts 10) c3993 3 1) := PLift.up <| by decide +kernel
+private def n3993 : KernelNode13 := ⟨[(3,1),(11,3)],3993,5856,0,qE.drop 3⟩
+private abbrev c3993 := qG 9 n3993
+private def batch3993_0 : PLift (qB (accepts 10) c3993 0 1) := PLift.up <| by decide +kernel
+private def batch3993_1 : PLift (qB (accepts 10) c3993 1 1) := PLift.up <| by decide +kernel
+private def batch3993_2 : PLift (qB (accepts 10) c3993 2 1) := PLift.up <| by decide +kernel
+private def batch3993_3 : PLift (qB (accepts 10) c3993 3 1) := PLift.up <| by decide +kernel
 private def closed3993 : PLift (accepts 11 n3993 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch3993_0.down
-  apply suffixOfSlice13 batch3993_1.down
-  apply suffixOfSlice13 batch3993_2.down
-  apply suffixOfSlice13 batch3993_3.down
-  exact suffixEnd13 (i := 4) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch3993_0.down
+  apply qA batch3993_1.down
+  apply qA batch3993_2.down
+  apply qA batch3993_3.down
+  exact qD (i := 4) (by decide +kernel)
 
-private def n39 : KernelNode13 := ⟨[(3,1),(13,1)],39,56,0,primeAtlas.drop 4⟩
-private abbrev c39 := children 9 n39
-private def n663 : KernelNode13 := ⟨[(3,1),(13,1),(17,1)],663,1008,0,primeAtlas.drop 5⟩
-private abbrev c663 := children 8 n663
-private def n12597 : KernelNode13 := ⟨[(3,1),(13,1),(17,1),(19,1)],12597,20160,0,primeAtlas.drop 6⟩
-private abbrev c12597 := children 7 n12597
-private def batch12597_0 : PLift (childSlice13 (accepts 8) c12597 0 1) := PLift.up <| by decide +kernel
-private def batch12597_1 : PLift (childSlice13 (accepts 8) c12597 1 1) := PLift.up <| by decide +kernel
+private def n39 : KernelNode13 := ⟨[(3,1),(13,1)],39,56,0,qE.drop 4⟩
+private abbrev c39 := qG 9 n39
+private def n663 : KernelNode13 := ⟨[(3,1),(13,1),(17,1)],663,1008,0,qE.drop 5⟩
+private abbrev c663 := qG 8 n663
+private def n12597 : KernelNode13 := ⟨[(3,1),(13,1),(17,1),(19,1)],12597,20160,0,qE.drop 6⟩
+private abbrev c12597 := qG 7 n12597
+private def batch12597_0 : PLift (qB (accepts 8) c12597 0 1) := PLift.up <| by decide +kernel
+private def batch12597_1 : PLift (qB (accepts 8) c12597 1 1) := PLift.up <| by decide +kernel
 private def closed12597 : PLift (accepts 9 n12597 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch12597_0.down
-  apply suffixOfSlice13 batch12597_1.down
-  exact suffixEnd13 (i := 2) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch12597_0.down
+  apply qA batch12597_1.down
+  exact qD (i := 2) (by decide +kernel)
 
-private def batch663_0 : PLift (childSlice13 (accepts 9) c663 0 1) := PLift.up <| sliceOne13 (x := n12597) (by decide +kernel) closed12597.down
-private def batch663_1 : PLift (childSlice13 (accepts 9) c663 1 2) := PLift.up <| by decide +kernel
+private def batch663_0 : PLift (qB (accepts 9) c663 0 1) := PLift.up <| qF (x := n12597) (by decide +kernel) closed12597.down
+private def batch663_1 : PLift (qB (accepts 9) c663 1 2) := PLift.up <| by decide +kernel
 private def closed663 : PLift (accepts 10 n663 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch663_0.down
-  apply suffixOfSlice13 batch663_1.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch663_0.down
+  apply qA batch663_1.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def batch39_0 : PLift (childSlice13 (accepts 10) c39 0 1) := PLift.up <| sliceOne13 (x := n663) (by decide +kernel) closed663.down
-private def batch39_1 : PLift (childSlice13 (accepts 10) c39 1 1) := PLift.up <| by decide +kernel
-private def batch39_2 : PLift (childSlice13 (accepts 10) c39 2 1) := PLift.up <| by decide +kernel
+private def batch39_0 : PLift (qB (accepts 10) c39 0 1) := PLift.up <| qF (x := n663) (by decide +kernel) closed663.down
+private def batch39_1 : PLift (qB (accepts 10) c39 1 1) := PLift.up <| by decide +kernel
+private def batch39_2 : PLift (qB (accepts 10) c39 2 1) := PLift.up <| by decide +kernel
 private def closed39 : PLift (accepts 11 n39 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch39_0.down
-  apply suffixOfSlice13 batch39_1.down
-  apply suffixOfSlice13 batch39_2.down
-  exact suffixEnd13 (i := 3) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch39_0.down
+  apply qA batch39_1.down
+  apply qA batch39_2.down
+  exact qD (i := 3) (by decide +kernel)
 
-private def n507 : KernelNode13 := ⟨[(3,1),(13,2)],507,732,0,primeAtlas.drop 4⟩
-private abbrev c507 := children 9 n507
-private def batch507_0 : PLift (childSlice13 (accepts 10) c507 0 1) := PLift.up <| by decide +kernel
-private def batch507_1 : PLift (childSlice13 (accepts 10) c507 1 1) := PLift.up <| by decide +kernel
+private def n507 : KernelNode13 := ⟨[(3,1),(13,2)],507,732,0,qE.drop 4⟩
+private abbrev c507 := qG 9 n507
+private def batch507_0 : PLift (qB (accepts 10) c507 0 1) := PLift.up <| by decide +kernel
+private def batch507_1 : PLift (qB (accepts 10) c507 1 1) := PLift.up <| by decide +kernel
 private def closed507 : PLift (accepts 11 n507 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch507_0.down
-  apply suffixOfSlice13 batch507_1.down
-  exact suffixEnd13 (i := 2) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch507_0.down
+  apply qA batch507_1.down
+  exact qD (i := 2) (by decide +kernel)
 
-private def batch3_0 : PLift (childSlice13 (accepts 11) c3 0 1) := PLift.up <| sliceOne13 (x := n15) (by decide +kernel) closed15.down
-private def batch3_1 : PLift (childSlice13 (accepts 11) c3 1 1) := PLift.up <| sliceOne13 (x := n75) (by decide +kernel) closed75.down
-private def batch3_2 : PLift (childSlice13 (accepts 11) c3 2 1) := PLift.up <| sliceOne13 (x := n375) (by decide +kernel) closed375.down
-private def batch3_3 : PLift (childSlice13 (accepts 11) c3 3 1) := PLift.up <| sliceOne13 (x := n1875) (by decide +kernel) closed1875.down
-private def batch3_4 : PLift (childSlice13 (accepts 11) c3 4 1) := PLift.up <| by decide +kernel
-private def batch3_5 : PLift (childSlice13 (accepts 11) c3 5 1) := PLift.up <| by decide +kernel
-private def batch3_6 : PLift (childSlice13 (accepts 11) c3 6 2) := PLift.up <| by decide +kernel
-private def batch3_8 : PLift (childSlice13 (accepts 11) c3 8 1) := PLift.up <| sliceOne13 (x := n21) (by decide +kernel) closed21.down
-private def batch3_9 : PLift (childSlice13 (accepts 11) c3 9 1) := PLift.up <| sliceOne13 (x := n147) (by decide +kernel) closed147.down
-private def batch3_10 : PLift (childSlice13 (accepts 11) c3 10 1) := PLift.up <| sliceOne13 (x := n1029) (by decide +kernel) closed1029.down
-private def batch3_11 : PLift (childSlice13 (accepts 11) c3 11 1) := PLift.up <| by decide +kernel
-private def batch3_12 : PLift (childSlice13 (accepts 11) c3 12 1) := PLift.up <| by decide +kernel
-private def batch3_13 : PLift (childSlice13 (accepts 11) c3 13 1) := PLift.up <| sliceOne13 (x := n33) (by decide +kernel) closed33.down
-private def batch3_14 : PLift (childSlice13 (accepts 11) c3 14 1) := PLift.up <| sliceOne13 (x := n363) (by decide +kernel) closed363.down
-private def batch3_15 : PLift (childSlice13 (accepts 11) c3 15 1) := PLift.up <| sliceOne13 (x := n3993) (by decide +kernel) closed3993.down
-private def batch3_16 : PLift (childSlice13 (accepts 11) c3 16 1) := PLift.up <| by decide +kernel
-private def batch3_17 : PLift (childSlice13 (accepts 11) c3 17 1) := PLift.up <| sliceOne13 (x := n39) (by decide +kernel) closed39.down
-private def batch3_18 : PLift (childSlice13 (accepts 11) c3 18 1) := PLift.up <| sliceOne13 (x := n507) (by decide +kernel) closed507.down
-private def batch3_19 : PLift (childSlice13 (accepts 11) c3 19 1) := PLift.up <| by decide +kernel
+private def batch3_0 : PLift (qB (accepts 11) c3 0 1) := PLift.up <| qF (x := n15) (by decide +kernel) closed15.down
+private def batch3_1 : PLift (qB (accepts 11) c3 1 1) := PLift.up <| qF (x := n75) (by decide +kernel) closed75.down
+private def batch3_2 : PLift (qB (accepts 11) c3 2 1) := PLift.up <| qF (x := n375) (by decide +kernel) closed375.down
+private def batch3_3 : PLift (qB (accepts 11) c3 3 1) := PLift.up <| qF (x := n1875) (by decide +kernel) closed1875.down
+private def batch3_4 : PLift (qB (accepts 11) c3 4 1) := PLift.up <| by decide +kernel
+private def batch3_5 : PLift (qB (accepts 11) c3 5 1) := PLift.up <| by decide +kernel
+private def batch3_6 : PLift (qB (accepts 11) c3 6 2) := PLift.up <| by decide +kernel
+private def batch3_8 : PLift (qB (accepts 11) c3 8 1) := PLift.up <| qF (x := n21) (by decide +kernel) closed21.down
+private def batch3_9 : PLift (qB (accepts 11) c3 9 1) := PLift.up <| qF (x := n147) (by decide +kernel) closed147.down
+private def batch3_10 : PLift (qB (accepts 11) c3 10 1) := PLift.up <| qF (x := n1029) (by decide +kernel) closed1029.down
+private def batch3_11 : PLift (qB (accepts 11) c3 11 1) := PLift.up <| by decide +kernel
+private def batch3_12 : PLift (qB (accepts 11) c3 12 1) := PLift.up <| by decide +kernel
+private def batch3_13 : PLift (qB (accepts 11) c3 13 1) := PLift.up <| qF (x := n33) (by decide +kernel) closed33.down
+private def batch3_14 : PLift (qB (accepts 11) c3 14 1) := PLift.up <| qF (x := n363) (by decide +kernel) closed363.down
+private def batch3_15 : PLift (qB (accepts 11) c3 15 1) := PLift.up <| qF (x := n3993) (by decide +kernel) closed3993.down
+private def batch3_16 : PLift (qB (accepts 11) c3 16 1) := PLift.up <| by decide +kernel
+private def batch3_17 : PLift (qB (accepts 11) c3 17 1) := PLift.up <| qF (x := n39) (by decide +kernel) closed39.down
+private def batch3_18 : PLift (qB (accepts 11) c3 18 1) := PLift.up <| qF (x := n507) (by decide +kernel) closed507.down
+private def batch3_19 : PLift (qB (accepts 11) c3 19 1) := PLift.up <| by decide +kernel
 private def closed3 : PLift (accepts 12 n3 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 10) (by decide +kernel)
-  apply suffixOfSlice13 batch3_0.down
-  apply suffixOfSlice13 batch3_1.down
-  apply suffixOfSlice13 batch3_2.down
-  apply suffixOfSlice13 batch3_3.down
-  apply suffixOfSlice13 batch3_4.down
-  apply suffixOfSlice13 batch3_5.down
-  apply suffixOfSlice13 batch3_6.down
-  apply suffixOfSlice13 batch3_8.down
-  apply suffixOfSlice13 batch3_9.down
-  apply suffixOfSlice13 batch3_10.down
-  apply suffixOfSlice13 batch3_11.down
-  apply suffixOfSlice13 batch3_12.down
-  apply suffixOfSlice13 batch3_13.down
-  apply suffixOfSlice13 batch3_14.down
-  apply suffixOfSlice13 batch3_15.down
-  apply suffixOfSlice13 batch3_16.down
-  apply suffixOfSlice13 batch3_17.down
-  apply suffixOfSlice13 batch3_18.down
-  apply suffixOfSlice13 batch3_19.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 10) (by decide +kernel)
+  apply qA batch3_0.down
+  apply qA batch3_1.down
+  apply qA batch3_2.down
+  apply qA batch3_3.down
+  apply qA batch3_4.down
+  apply qA batch3_5.down
+  apply qA batch3_6.down
+  apply qA batch3_8.down
+  apply qA batch3_9.down
+  apply qA batch3_10.down
+  apply qA batch3_11.down
+  apply qA batch3_12.down
+  apply qA batch3_13.down
+  apply qA batch3_14.down
+  apply qA batch3_15.down
+  apply qA batch3_16.down
+  apply qA batch3_17.down
+  apply qA batch3_18.down
+  apply qA batch3_19.down
+  exact qD (i := 20) (by decide +kernel)
 
-lemma row1 : rootRow13 S A R 1 = true := closed3.down
+lemma row1 : qc S A R 1 = true := closed3.down
 
-private def n9 : KernelNode13 := ⟨[(3,2)],9,13,0,primeAtlas.drop 0⟩
-private abbrev c9 := children 10 n9
-private def n45 : KernelNode13 := ⟨[(3,2),(5,1)],45,78,0,primeAtlas.drop 1⟩
-private abbrev c45 := children 9 n45
-private def n585 : KernelNode13 := ⟨[(3,2),(5,1),(13,1)],585,1092,0,primeAtlas.drop 4⟩
-private abbrev c585 := children 8 n585
-private def batch585_0 : PLift (childSlice13 (accepts 9) c585 0 12) := PLift.up <| by decide +kernel
-private def batch585_12 : PLift (childSlice13 (accepts 9) c585 12 2) := PLift.up <| by decide +kernel
+private def n9 : KernelNode13 := ⟨[(3,2)],9,13,0,qE.drop 0⟩
+private abbrev c9 := qG 10 n9
+private def n45 : KernelNode13 := ⟨[(3,2),(5,1)],45,78,0,qE.drop 1⟩
+private abbrev c45 := qG 9 n45
+private def n585 : KernelNode13 := ⟨[(3,2),(5,1),(13,1)],585,1092,0,qE.drop 4⟩
+private abbrev c585 := qG 8 n585
+private def batch585_0 : PLift (qB (accepts 9) c585 0 12) := PLift.up <| by decide +kernel
+private def batch585_12 : PLift (qB (accepts 9) c585 12 2) := PLift.up <| by decide +kernel
 private def closed585 : PLift (accepts 10 n585 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch585_0.down
-  apply suffixOfSlice13 batch585_12.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch585_0.down
+  apply qA batch585_12.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def batch45_0 : PLift (childSlice13 (accepts 10) c45 0 1) := PLift.up <| by decide +kernel
-private def batch45_1 : PLift (childSlice13 (accepts 10) c45 1 1) := PLift.up <| by decide +kernel
-private def batch45_2 : PLift (childSlice13 (accepts 10) c45 2 3) := PLift.up <| by decide +kernel
-private def batch45_5 : PLift (childSlice13 (accepts 10) c45 5 1) := PLift.up <| sliceOne13 (x := n585) (by decide +kernel) closed585.down
-private def batch45_6 : PLift (childSlice13 (accepts 10) c45 6 2) := PLift.up <| by decide +kernel
-private def batch45_8 : PLift (childSlice13 (accepts 10) c45 8 1) := PLift.up <| by decide +kernel
-private def batch45_9 : PLift (childSlice13 (accepts 10) c45 9 2) := PLift.up <| by decide +kernel
-private def batch45_11 : PLift (childSlice13 (accepts 10) c45 11 2) := PLift.up <| by decide +kernel
-private def batch45_13 : PLift (childSlice13 (accepts 10) c45 13 3) := PLift.up <| by decide +kernel
-private def batch45_16 : PLift (childSlice13 (accepts 10) c45 16 2) := PLift.up <| by decide +kernel
+private def batch45_0 : PLift (qB (accepts 10) c45 0 1) := PLift.up <| by decide +kernel
+private def batch45_1 : PLift (qB (accepts 10) c45 1 1) := PLift.up <| by decide +kernel
+private def batch45_2 : PLift (qB (accepts 10) c45 2 3) := PLift.up <| by decide +kernel
+private def batch45_5 : PLift (qB (accepts 10) c45 5 1) := PLift.up <| qF (x := n585) (by decide +kernel) closed585.down
+private def batch45_6 : PLift (qB (accepts 10) c45 6 2) := PLift.up <| by decide +kernel
+private def batch45_8 : PLift (qB (accepts 10) c45 8 1) := PLift.up <| by decide +kernel
+private def batch45_9 : PLift (qB (accepts 10) c45 9 2) := PLift.up <| by decide +kernel
+private def batch45_11 : PLift (qB (accepts 10) c45 11 2) := PLift.up <| by decide +kernel
+private def batch45_13 : PLift (qB (accepts 10) c45 13 3) := PLift.up <| by decide +kernel
+private def batch45_16 : PLift (qB (accepts 10) c45 16 2) := PLift.up <| by decide +kernel
 private def closed45 : PLift (accepts 11 n45 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch45_0.down
-  apply suffixOfSlice13 batch45_1.down
-  apply suffixOfSlice13 batch45_2.down
-  apply suffixOfSlice13 batch45_5.down
-  apply suffixOfSlice13 batch45_6.down
-  apply suffixOfSlice13 batch45_8.down
-  apply suffixOfSlice13 batch45_9.down
-  apply suffixOfSlice13 batch45_11.down
-  apply suffixOfSlice13 batch45_13.down
-  apply suffixOfSlice13 batch45_16.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch45_0.down
+  apply qA batch45_1.down
+  apply qA batch45_2.down
+  apply qA batch45_5.down
+  apply qA batch45_6.down
+  apply qA batch45_8.down
+  apply qA batch45_9.down
+  apply qA batch45_11.down
+  apply qA batch45_13.down
+  apply qA batch45_16.down
+  exact qD (i := 18) (by decide +kernel)
 
-private def n225 : KernelNode13 := ⟨[(3,2),(5,2)],225,403,0,primeAtlas.drop 1⟩
-private abbrev c225 := children 9 n225
-private def batch225_0 : PLift (childSlice13 (accepts 10) c225 0 7) := PLift.up <| by decide +kernel
-private def batch225_7 : PLift (childSlice13 (accepts 10) c225 7 2) := PLift.up <| by decide +kernel
-private def batch225_9 : PLift (childSlice13 (accepts 10) c225 9 4) := PLift.up <| by decide +kernel
+private def n225 : KernelNode13 := ⟨[(3,2),(5,2)],225,403,0,qE.drop 1⟩
+private abbrev c225 := qG 9 n225
+private def batch225_0 : PLift (qB (accepts 10) c225 0 7) := PLift.up <| by decide +kernel
+private def batch225_7 : PLift (qB (accepts 10) c225 7 2) := PLift.up <| by decide +kernel
+private def batch225_9 : PLift (qB (accepts 10) c225 9 4) := PLift.up <| by decide +kernel
 private def closed225 : PLift (accepts 11 n225 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch225_0.down
-  apply suffixOfSlice13 batch225_7.down
-  apply suffixOfSlice13 batch225_9.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch225_0.down
+  apply qA batch225_7.down
+  apply qA batch225_9.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n63 : KernelNode13 := ⟨[(3,2),(7,1)],63,104,0,primeAtlas.drop 2⟩
-private abbrev c63 := children 9 n63
-private def n693 : KernelNode13 := ⟨[(3,2),(7,1),(11,1)],693,1248,0,primeAtlas.drop 3⟩
-private abbrev c693 := children 8 n693
-private def batch693_0 : PLift (childSlice13 (accepts 9) c693 0 12) := PLift.up <| by decide +kernel
-private def batch693_12 : PLift (childSlice13 (accepts 9) c693 12 6) := PLift.up <| by decide +kernel
+private def n63 : KernelNode13 := ⟨[(3,2),(7,1)],63,104,0,qE.drop 2⟩
+private abbrev c63 := qG 9 n63
+private def n693 : KernelNode13 := ⟨[(3,2),(7,1),(11,1)],693,1248,0,qE.drop 3⟩
+private abbrev c693 := qG 8 n693
+private def batch693_0 : PLift (qB (accepts 9) c693 0 12) := PLift.up <| by decide +kernel
+private def batch693_12 : PLift (qB (accepts 9) c693 12 6) := PLift.up <| by decide +kernel
 private def closed693 : PLift (accepts 10 n693 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch693_0.down
-  apply suffixOfSlice13 batch693_12.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch693_0.down
+  apply qA batch693_12.down
+  exact qD (i := 18) (by decide +kernel)
 
-private def n819 : KernelNode13 := ⟨[(3,2),(7,1),(13,1)],819,1456,0,primeAtlas.drop 4⟩
-private abbrev c819 := children 8 n819
-private def batch819_0 : PLift (childSlice13 (accepts 9) c819 0 12) := PLift.up <| by decide +kernel
-private def batch819_12 : PLift (childSlice13 (accepts 9) c819 12 1) := PLift.up <| by decide +kernel
+private def n819 : KernelNode13 := ⟨[(3,2),(7,1),(13,1)],819,1456,0,qE.drop 4⟩
+private abbrev c819 := qG 8 n819
+private def batch819_0 : PLift (qB (accepts 9) c819 0 12) := PLift.up <| by decide +kernel
+private def batch819_12 : PLift (qB (accepts 9) c819 12 1) := PLift.up <| by decide +kernel
 private def closed819 : PLift (accepts 10 n819 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch819_0.down
-  apply suffixOfSlice13 batch819_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch819_0.down
+  apply qA batch819_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def batch63_0 : PLift (childSlice13 (accepts 10) c63 0 1) := PLift.up <| sliceOne13 (x := n693) (by decide +kernel) closed693.down
-private def batch63_1 : PLift (childSlice13 (accepts 10) c63 1 1) := PLift.up <| by decide +kernel
-private def batch63_2 : PLift (childSlice13 (accepts 10) c63 2 2) := PLift.up <| by decide +kernel
-private def batch63_4 : PLift (childSlice13 (accepts 10) c63 4 1) := PLift.up <| sliceOne13 (x := n819) (by decide +kernel) closed819.down
-private def batch63_5 : PLift (childSlice13 (accepts 10) c63 5 2) := PLift.up <| by decide +kernel
-private def batch63_7 : PLift (childSlice13 (accepts 10) c63 7 1) := PLift.up <| by decide +kernel
-private def batch63_8 : PLift (childSlice13 (accepts 10) c63 8 2) := PLift.up <| by decide +kernel
-private def batch63_10 : PLift (childSlice13 (accepts 10) c63 10 3) := PLift.up <| by decide +kernel
-private def batch63_13 : PLift (childSlice13 (accepts 10) c63 13 1) := PLift.up <| by decide +kernel
+private def batch63_0 : PLift (qB (accepts 10) c63 0 1) := PLift.up <| qF (x := n693) (by decide +kernel) closed693.down
+private def batch63_1 : PLift (qB (accepts 10) c63 1 1) := PLift.up <| by decide +kernel
+private def batch63_2 : PLift (qB (accepts 10) c63 2 2) := PLift.up <| by decide +kernel
+private def batch63_4 : PLift (qB (accepts 10) c63 4 1) := PLift.up <| qF (x := n819) (by decide +kernel) closed819.down
+private def batch63_5 : PLift (qB (accepts 10) c63 5 2) := PLift.up <| by decide +kernel
+private def batch63_7 : PLift (qB (accepts 10) c63 7 1) := PLift.up <| by decide +kernel
+private def batch63_8 : PLift (qB (accepts 10) c63 8 2) := PLift.up <| by decide +kernel
+private def batch63_10 : PLift (qB (accepts 10) c63 10 3) := PLift.up <| by decide +kernel
+private def batch63_13 : PLift (qB (accepts 10) c63 13 1) := PLift.up <| by decide +kernel
 private def closed63 : PLift (accepts 11 n63 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch63_0.down
-  apply suffixOfSlice13 batch63_1.down
-  apply suffixOfSlice13 batch63_2.down
-  apply suffixOfSlice13 batch63_4.down
-  apply suffixOfSlice13 batch63_5.down
-  apply suffixOfSlice13 batch63_7.down
-  apply suffixOfSlice13 batch63_8.down
-  apply suffixOfSlice13 batch63_10.down
-  apply suffixOfSlice13 batch63_13.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch63_0.down
+  apply qA batch63_1.down
+  apply qA batch63_2.down
+  apply qA batch63_4.down
+  apply qA batch63_5.down
+  apply qA batch63_7.down
+  apply qA batch63_8.down
+  apply qA batch63_10.down
+  apply qA batch63_13.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n441 : KernelNode13 := ⟨[(3,2),(7,2)],441,741,0,primeAtlas.drop 2⟩
-private abbrev c441 := children 9 n441
-private def batch441_0 : PLift (childSlice13 (accepts 10) c441 0 1) := PLift.up <| by decide +kernel
-private def batch441_1 : PLift (childSlice13 (accepts 10) c441 1 2) := PLift.up <| by decide +kernel
-private def batch441_3 : PLift (childSlice13 (accepts 10) c441 3 2) := PLift.up <| by decide +kernel
-private def batch441_5 : PLift (childSlice13 (accepts 10) c441 5 3) := PLift.up <| by decide +kernel
-private def batch441_8 : PLift (childSlice13 (accepts 10) c441 8 1) := PLift.up <| by decide +kernel
+private def n441 : KernelNode13 := ⟨[(3,2),(7,2)],441,741,0,qE.drop 2⟩
+private abbrev c441 := qG 9 n441
+private def batch441_0 : PLift (qB (accepts 10) c441 0 1) := PLift.up <| by decide +kernel
+private def batch441_1 : PLift (qB (accepts 10) c441 1 2) := PLift.up <| by decide +kernel
+private def batch441_3 : PLift (qB (accepts 10) c441 3 2) := PLift.up <| by decide +kernel
+private def batch441_5 : PLift (qB (accepts 10) c441 5 3) := PLift.up <| by decide +kernel
+private def batch441_8 : PLift (qB (accepts 10) c441 8 1) := PLift.up <| by decide +kernel
 private def closed441 : PLift (accepts 11 n441 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch441_0.down
-  apply suffixOfSlice13 batch441_1.down
-  apply suffixOfSlice13 batch441_3.down
-  apply suffixOfSlice13 batch441_5.down
-  apply suffixOfSlice13 batch441_8.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch441_0.down
+  apply qA batch441_1.down
+  apply qA batch441_3.down
+  apply qA batch441_5.down
+  apply qA batch441_8.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n3087 : KernelNode13 := ⟨[(3,2),(7,3)],3087,5200,0,primeAtlas.drop 2⟩
-private abbrev c3087 := children 9 n3087
-private def batch3087_0 : PLift (childSlice13 (accepts 10) c3087 0 2) := PLift.up <| by decide +kernel
-private def batch3087_2 : PLift (childSlice13 (accepts 10) c3087 2 4) := PLift.up <| by decide +kernel
+private def n3087 : KernelNode13 := ⟨[(3,2),(7,3)],3087,5200,0,qE.drop 2⟩
+private abbrev c3087 := qG 9 n3087
+private def batch3087_0 : PLift (qB (accepts 10) c3087 0 2) := PLift.up <| by decide +kernel
+private def batch3087_2 : PLift (qB (accepts 10) c3087 2 4) := PLift.up <| by decide +kernel
 private def closed3087 : PLift (accepts 11 n3087 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch3087_0.down
-  apply suffixOfSlice13 batch3087_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch3087_0.down
+  apply qA batch3087_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def n99 : KernelNode13 := ⟨[(3,2),(11,1)],99,156,0,primeAtlas.drop 3⟩
-private abbrev c99 := children 9 n99
-private def n1287 : KernelNode13 := ⟨[(3,2),(11,1),(13,1)],1287,2184,0,primeAtlas.drop 4⟩
-private abbrev c1287 := children 8 n1287
-private def batch1287_0 : PLift (childSlice13 (accepts 9) c1287 0 9) := PLift.up <| by decide +kernel
-private def batch1287_9 : PLift (childSlice13 (accepts 9) c1287 9 2) := PLift.up <| by decide +kernel
+private def n99 : KernelNode13 := ⟨[(3,2),(11,1)],99,156,0,qE.drop 3⟩
+private abbrev c99 := qG 9 n99
+private def n1287 : KernelNode13 := ⟨[(3,2),(11,1),(13,1)],1287,2184,0,qE.drop 4⟩
+private abbrev c1287 := qG 8 n1287
+private def batch1287_0 : PLift (qB (accepts 9) c1287 0 9) := PLift.up <| by decide +kernel
+private def batch1287_9 : PLift (qB (accepts 9) c1287 9 2) := PLift.up <| by decide +kernel
 private def closed1287 : PLift (accepts 10 n1287 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1287_0.down
-  apply suffixOfSlice13 batch1287_9.down
-  exact suffixEnd13 (i := 11) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1287_0.down
+  apply qA batch1287_9.down
+  exact qD (i := 11) (by decide +kernel)
 
-private def n1881 : KernelNode13 := ⟨[(3,2),(11,1),(19,1)],1881,3120,0,primeAtlas.drop 6⟩
-private abbrev c1881 := children 8 n1881
-private def n43263 : KernelNode13 := ⟨[(3,2),(11,1),(19,1),(23,1)],43263,74880,75,primeAtlas.drop 7⟩
-private abbrev c43263 := children 7 n43263
-private def n1254627 : KernelNode13 := ⟨[(3,2),(11,1),(19,1),(23,1),(29,1)],1254627,2246400,75,primeAtlas.drop 8⟩
-private abbrev c1254627 := children 6 n1254627
-private def batch1254627_0 : PLift (childSlice13 (accepts 7) c1254627 0 5) := PLift.up <| by decide +kernel
-private def batch1254627_5 : PLift (childSlice13 (accepts 7) c1254627 5 3) := PLift.up <| by decide +kernel
+private def n1881 : KernelNode13 := ⟨[(3,2),(11,1),(19,1)],1881,3120,0,qE.drop 6⟩
+private abbrev c1881 := qG 8 n1881
+private def n43263 : KernelNode13 := ⟨[(3,2),(11,1),(19,1),(23,1)],43263,74880,75,qE.drop 7⟩
+private abbrev c43263 := qG 7 n43263
+private def n1254627 : KernelNode13 := ⟨[(3,2),(11,1),(19,1),(23,1),(29,1)],1254627,2246400,75,qE.drop 8⟩
+private abbrev c1254627 := qG 6 n1254627
+private def batch1254627_0 : PLift (qB (accepts 7) c1254627 0 5) := PLift.up <| by decide +kernel
+private def batch1254627_5 : PLift (qB (accepts 7) c1254627 5 3) := PLift.up <| by decide +kernel
 private def closed1254627 : PLift (accepts 8 n1254627 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 6) (by decide +kernel)
-  apply suffixOfSlice13 batch1254627_0.down
-  apply suffixOfSlice13 batch1254627_5.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 6) (by decide +kernel)
+  apply qA batch1254627_0.down
+  apply qA batch1254627_5.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch43263_0 : PLift (childSlice13 (accepts 8) c43263 0 1) := PLift.up <| sliceOne13 (x := n1254627) (by decide +kernel) closed1254627.down
-private def batch43263_1 : PLift (childSlice13 (accepts 8) c43263 1 1) := PLift.up <| by decide +kernel
-private def batch43263_2 : PLift (childSlice13 (accepts 8) c43263 2 1) := PLift.up <| by decide +kernel
-private def batch43263_3 : PLift (childSlice13 (accepts 8) c43263 3 3) := PLift.up <| by decide +kernel
+private def batch43263_0 : PLift (qB (accepts 8) c43263 0 1) := PLift.up <| qF (x := n1254627) (by decide +kernel) closed1254627.down
+private def batch43263_1 : PLift (qB (accepts 8) c43263 1 1) := PLift.up <| by decide +kernel
+private def batch43263_2 : PLift (qB (accepts 8) c43263 2 1) := PLift.up <| by decide +kernel
+private def batch43263_3 : PLift (qB (accepts 8) c43263 3 3) := PLift.up <| by decide +kernel
 private def closed43263 : PLift (accepts 9 n43263 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 7) (by decide +kernel)
-  apply suffixOfSlice13 batch43263_0.down
-  apply suffixOfSlice13 batch43263_1.down
-  apply suffixOfSlice13 batch43263_2.down
-  apply suffixOfSlice13 batch43263_3.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 7) (by decide +kernel)
+  apply qA batch43263_0.down
+  apply qA batch43263_1.down
+  apply qA batch43263_2.down
+  apply qA batch43263_3.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch1881_0 : PLift (childSlice13 (accepts 9) c1881 0 1) := PLift.up <| sliceOne13 (x := n43263) (by decide +kernel) closed43263.down
-private def batch1881_1 : PLift (childSlice13 (accepts 9) c1881 1 1) := PLift.up <| by decide +kernel
-private def batch1881_2 : PLift (childSlice13 (accepts 9) c1881 2 1) := PLift.up <| by decide +kernel
-private def batch1881_3 : PLift (childSlice13 (accepts 9) c1881 3 2) := PLift.up <| by decide +kernel
+private def batch1881_0 : PLift (qB (accepts 9) c1881 0 1) := PLift.up <| qF (x := n43263) (by decide +kernel) closed43263.down
+private def batch1881_1 : PLift (qB (accepts 9) c1881 1 1) := PLift.up <| by decide +kernel
+private def batch1881_2 : PLift (qB (accepts 9) c1881 2 1) := PLift.up <| by decide +kernel
+private def batch1881_3 : PLift (qB (accepts 9) c1881 3 2) := PLift.up <| by decide +kernel
 private def closed1881 : PLift (accepts 10 n1881 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch1881_0.down
-  apply suffixOfSlice13 batch1881_1.down
-  apply suffixOfSlice13 batch1881_2.down
-  apply suffixOfSlice13 batch1881_3.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch1881_0.down
+  apply qA batch1881_1.down
+  apply qA batch1881_2.down
+  apply qA batch1881_3.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n2277 : KernelNode13 := ⟨[(3,2),(11,1),(23,1)],2277,3744,0,primeAtlas.drop 7⟩
-private abbrev c2277 := children 8 n2277
-private def batch2277_0 : PLift (childSlice13 (accepts 9) c2277 0 1) := PLift.up <| by decide +kernel
-private def batch2277_1 : PLift (childSlice13 (accepts 9) c2277 1 1) := PLift.up <| by decide +kernel
+private def n2277 : KernelNode13 := ⟨[(3,2),(11,1),(23,1)],2277,3744,0,qE.drop 7⟩
+private abbrev c2277 := qG 8 n2277
+private def batch2277_0 : PLift (qB (accepts 9) c2277 0 1) := PLift.up <| by decide +kernel
+private def batch2277_1 : PLift (qB (accepts 9) c2277 1 1) := PLift.up <| by decide +kernel
 private def closed2277 : PLift (accepts 10 n2277 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 8) (by decide +kernel)
-  apply suffixOfSlice13 batch2277_0.down
-  apply suffixOfSlice13 batch2277_1.down
-  exact suffixEnd13 (i := 2) (by decide +kernel)
+  apply qC (r := 8) (by decide +kernel)
+  apply qA batch2277_0.down
+  apply qA batch2277_1.down
+  exact qD (i := 2) (by decide +kernel)
 
-private def batch99_0 : PLift (childSlice13 (accepts 10) c99 0 1) := PLift.up <| sliceOne13 (x := n1287) (by decide +kernel) closed1287.down
-private def batch99_1 : PLift (childSlice13 (accepts 10) c99 1 2) := PLift.up <| by decide +kernel
-private def batch99_3 : PLift (childSlice13 (accepts 10) c99 3 2) := PLift.up <| by decide +kernel
-private def batch99_5 : PLift (childSlice13 (accepts 10) c99 5 1) := PLift.up <| sliceOne13 (x := n1881) (by decide +kernel) closed1881.down
-private def batch99_6 : PLift (childSlice13 (accepts 10) c99 6 1) := PLift.up <| by decide +kernel
-private def batch99_7 : PLift (childSlice13 (accepts 10) c99 7 1) := PLift.up <| sliceOne13 (x := n2277) (by decide +kernel) closed2277.down
-private def batch99_8 : PLift (childSlice13 (accepts 10) c99 8 1) := PLift.up <| by decide +kernel
+private def batch99_0 : PLift (qB (accepts 10) c99 0 1) := PLift.up <| qF (x := n1287) (by decide +kernel) closed1287.down
+private def batch99_1 : PLift (qB (accepts 10) c99 1 2) := PLift.up <| by decide +kernel
+private def batch99_3 : PLift (qB (accepts 10) c99 3 2) := PLift.up <| by decide +kernel
+private def batch99_5 : PLift (qB (accepts 10) c99 5 1) := PLift.up <| qF (x := n1881) (by decide +kernel) closed1881.down
+private def batch99_6 : PLift (qB (accepts 10) c99 6 1) := PLift.up <| by decide +kernel
+private def batch99_7 : PLift (qB (accepts 10) c99 7 1) := PLift.up <| qF (x := n2277) (by decide +kernel) closed2277.down
+private def batch99_8 : PLift (qB (accepts 10) c99 8 1) := PLift.up <| by decide +kernel
 private def closed99 : PLift (accepts 11 n99 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch99_0.down
-  apply suffixOfSlice13 batch99_1.down
-  apply suffixOfSlice13 batch99_3.down
-  apply suffixOfSlice13 batch99_5.down
-  apply suffixOfSlice13 batch99_6.down
-  apply suffixOfSlice13 batch99_7.down
-  apply suffixOfSlice13 batch99_8.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch99_0.down
+  apply qA batch99_1.down
+  apply qA batch99_3.down
+  apply qA batch99_5.down
+  apply qA batch99_6.down
+  apply qA batch99_7.down
+  apply qA batch99_8.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n1089 : KernelNode13 := ⟨[(3,2),(11,2)],1089,1729,0,primeAtlas.drop 3⟩
-private abbrev c1089 := children 9 n1089
-private def batch1089_0 : PLift (childSlice13 (accepts 10) c1089 0 2) := PLift.up <| by decide +kernel
-private def batch1089_2 : PLift (childSlice13 (accepts 10) c1089 2 3) := PLift.up <| by decide +kernel
+private def n1089 : KernelNode13 := ⟨[(3,2),(11,2)],1089,1729,0,qE.drop 3⟩
+private abbrev c1089 := qG 9 n1089
+private def batch1089_0 : PLift (qB (accepts 10) c1089 0 2) := PLift.up <| by decide +kernel
+private def batch1089_2 : PLift (qB (accepts 10) c1089 2 3) := PLift.up <| by decide +kernel
 private def closed1089 : PLift (accepts 11 n1089 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch1089_0.down
-  apply suffixOfSlice13 batch1089_2.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch1089_0.down
+  apply qA batch1089_2.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def n117 : KernelNode13 := ⟨[(3,2),(13,1)],117,182,0,primeAtlas.drop 4⟩
-private abbrev c117 := children 9 n117
-private def batch117_0 : PLift (childSlice13 (accepts 10) c117 0 2) := PLift.up <| by decide +kernel
-private def batch117_2 : PLift (childSlice13 (accepts 10) c117 2 2) := PLift.up <| by decide +kernel
-private def batch117_4 : PLift (childSlice13 (accepts 10) c117 4 1) := PLift.up <| by decide +kernel
+private def n117 : KernelNode13 := ⟨[(3,2),(13,1)],117,182,0,qE.drop 4⟩
+private abbrev c117 := qG 9 n117
+private def batch117_0 : PLift (qB (accepts 10) c117 0 2) := PLift.up <| by decide +kernel
+private def batch117_2 : PLift (qB (accepts 10) c117 2 2) := PLift.up <| by decide +kernel
+private def batch117_4 : PLift (qB (accepts 10) c117 4 1) := PLift.up <| by decide +kernel
 private def closed117 : PLift (accepts 11 n117 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch117_0.down
-  apply suffixOfSlice13 batch117_2.down
-  apply suffixOfSlice13 batch117_4.down
-  exact suffixEnd13 (i := 5) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch117_0.down
+  apply qA batch117_2.down
+  apply qA batch117_4.down
+  exact qD (i := 5) (by decide +kernel)
 
-private def batch9_0 : PLift (childSlice13 (accepts 11) c9 0 1) := PLift.up <| sliceOne13 (x := n45) (by decide +kernel) closed45.down
-private def batch9_1 : PLift (childSlice13 (accepts 11) c9 1 1) := PLift.up <| sliceOne13 (x := n225) (by decide +kernel) closed225.down
-private def batch9_2 : PLift (childSlice13 (accepts 11) c9 2 1) := PLift.up <| by decide +kernel
-private def batch9_3 : PLift (childSlice13 (accepts 11) c9 3 4) := PLift.up <| by decide +kernel
-private def batch9_7 : PLift (childSlice13 (accepts 11) c9 7 1) := PLift.up <| sliceOne13 (x := n63) (by decide +kernel) closed63.down
-private def batch9_8 : PLift (childSlice13 (accepts 11) c9 8 1) := PLift.up <| sliceOne13 (x := n441) (by decide +kernel) closed441.down
-private def batch9_9 : PLift (childSlice13 (accepts 11) c9 9 1) := PLift.up <| sliceOne13 (x := n3087) (by decide +kernel) closed3087.down
-private def batch9_10 : PLift (childSlice13 (accepts 11) c9 10 1) := PLift.up <| by decide +kernel
-private def batch9_11 : PLift (childSlice13 (accepts 11) c9 11 1) := PLift.up <| by decide +kernel
-private def batch9_12 : PLift (childSlice13 (accepts 11) c9 12 1) := PLift.up <| sliceOne13 (x := n99) (by decide +kernel) closed99.down
-private def batch9_13 : PLift (childSlice13 (accepts 11) c9 13 1) := PLift.up <| sliceOne13 (x := n1089) (by decide +kernel) closed1089.down
-private def batch9_14 : PLift (childSlice13 (accepts 11) c9 14 1) := PLift.up <| by decide +kernel
-private def batch9_15 : PLift (childSlice13 (accepts 11) c9 15 1) := PLift.up <| sliceOne13 (x := n117) (by decide +kernel) closed117.down
-private def batch9_16 : PLift (childSlice13 (accepts 11) c9 16 1) := PLift.up <| by decide +kernel
-private def batch9_17 : PLift (childSlice13 (accepts 11) c9 17 1) := PLift.up <| by decide +kernel
-private def batch9_18 : PLift (childSlice13 (accepts 11) c9 18 2) := PLift.up <| by decide +kernel
+private def batch9_0 : PLift (qB (accepts 11) c9 0 1) := PLift.up <| qF (x := n45) (by decide +kernel) closed45.down
+private def batch9_1 : PLift (qB (accepts 11) c9 1 1) := PLift.up <| qF (x := n225) (by decide +kernel) closed225.down
+private def batch9_2 : PLift (qB (accepts 11) c9 2 1) := PLift.up <| by decide +kernel
+private def batch9_3 : PLift (qB (accepts 11) c9 3 4) := PLift.up <| by decide +kernel
+private def batch9_7 : PLift (qB (accepts 11) c9 7 1) := PLift.up <| qF (x := n63) (by decide +kernel) closed63.down
+private def batch9_8 : PLift (qB (accepts 11) c9 8 1) := PLift.up <| qF (x := n441) (by decide +kernel) closed441.down
+private def batch9_9 : PLift (qB (accepts 11) c9 9 1) := PLift.up <| qF (x := n3087) (by decide +kernel) closed3087.down
+private def batch9_10 : PLift (qB (accepts 11) c9 10 1) := PLift.up <| by decide +kernel
+private def batch9_11 : PLift (qB (accepts 11) c9 11 1) := PLift.up <| by decide +kernel
+private def batch9_12 : PLift (qB (accepts 11) c9 12 1) := PLift.up <| qF (x := n99) (by decide +kernel) closed99.down
+private def batch9_13 : PLift (qB (accepts 11) c9 13 1) := PLift.up <| qF (x := n1089) (by decide +kernel) closed1089.down
+private def batch9_14 : PLift (qB (accepts 11) c9 14 1) := PLift.up <| by decide +kernel
+private def batch9_15 : PLift (qB (accepts 11) c9 15 1) := PLift.up <| qF (x := n117) (by decide +kernel) closed117.down
+private def batch9_16 : PLift (qB (accepts 11) c9 16 1) := PLift.up <| by decide +kernel
+private def batch9_17 : PLift (qB (accepts 11) c9 17 1) := PLift.up <| by decide +kernel
+private def batch9_18 : PLift (qB (accepts 11) c9 18 2) := PLift.up <| by decide +kernel
 private def closed9 : PLift (accepts 12 n9 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 10) (by decide +kernel)
-  apply suffixOfSlice13 batch9_0.down
-  apply suffixOfSlice13 batch9_1.down
-  apply suffixOfSlice13 batch9_2.down
-  apply suffixOfSlice13 batch9_3.down
-  apply suffixOfSlice13 batch9_7.down
-  apply suffixOfSlice13 batch9_8.down
-  apply suffixOfSlice13 batch9_9.down
-  apply suffixOfSlice13 batch9_10.down
-  apply suffixOfSlice13 batch9_11.down
-  apply suffixOfSlice13 batch9_12.down
-  apply suffixOfSlice13 batch9_13.down
-  apply suffixOfSlice13 batch9_14.down
-  apply suffixOfSlice13 batch9_15.down
-  apply suffixOfSlice13 batch9_16.down
-  apply suffixOfSlice13 batch9_17.down
-  apply suffixOfSlice13 batch9_18.down
-  exact suffixEnd13 (i := 20) (by decide +kernel)
+  apply qC (r := 10) (by decide +kernel)
+  apply qA batch9_0.down
+  apply qA batch9_1.down
+  apply qA batch9_2.down
+  apply qA batch9_3.down
+  apply qA batch9_7.down
+  apply qA batch9_8.down
+  apply qA batch9_9.down
+  apply qA batch9_10.down
+  apply qA batch9_11.down
+  apply qA batch9_12.down
+  apply qA batch9_13.down
+  apply qA batch9_14.down
+  apply qA batch9_15.down
+  apply qA batch9_16.down
+  apply qA batch9_17.down
+  apply qA batch9_18.down
+  exact qD (i := 20) (by decide +kernel)
 
-lemma row2 : rootRow13 S A R 2 = true := closed9.down
+lemma row2 : qc S A R 2 = true := closed9.down
 
-private def n27 : KernelNode13 := ⟨[(3,3)],27,40,0,primeAtlas.drop 0⟩
-private abbrev c27 := children 10 n27
-private def n135 : KernelNode13 := ⟨[(3,3),(5,1)],135,240,0,primeAtlas.drop 1⟩
-private abbrev c135 := children 9 n135
-private def batch135_0 : PLift (childSlice13 (accepts 10) c135 0 5) := PLift.up <| by decide +kernel
-private def batch135_5 : PLift (childSlice13 (accepts 10) c135 5 3) := PLift.up <| by decide +kernel
-private def batch135_8 : PLift (childSlice13 (accepts 10) c135 8 3) := PLift.up <| by decide +kernel
-private def batch135_11 : PLift (childSlice13 (accepts 10) c135 11 3) := PLift.up <| by decide +kernel
+private def n27 : KernelNode13 := ⟨[(3,3)],27,40,0,qE.drop 0⟩
+private abbrev c27 := qG 10 n27
+private def n135 : KernelNode13 := ⟨[(3,3),(5,1)],135,240,0,qE.drop 1⟩
+private abbrev c135 := qG 9 n135
+private def batch135_0 : PLift (qB (accepts 10) c135 0 5) := PLift.up <| by decide +kernel
+private def batch135_5 : PLift (qB (accepts 10) c135 5 3) := PLift.up <| by decide +kernel
+private def batch135_8 : PLift (qB (accepts 10) c135 8 3) := PLift.up <| by decide +kernel
+private def batch135_11 : PLift (qB (accepts 10) c135 11 3) := PLift.up <| by decide +kernel
 private def closed135 : PLift (accepts 11 n135 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch135_0.down
-  apply suffixOfSlice13 batch135_5.down
-  apply suffixOfSlice13 batch135_8.down
-  apply suffixOfSlice13 batch135_11.down
-  exact suffixEnd13 (i := 14) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch135_0.down
+  apply qA batch135_5.down
+  apply qA batch135_8.down
+  apply qA batch135_11.down
+  exact qD (i := 14) (by decide +kernel)
 
-private def n189 : KernelNode13 := ⟨[(3,3),(7,1)],189,320,0,primeAtlas.drop 2⟩
-private abbrev c189 := children 9 n189
-private def batch189_0 : PLift (childSlice13 (accepts 10) c189 0 1) := PLift.up <| by decide +kernel
-private def batch189_1 : PLift (childSlice13 (accepts 10) c189 1 3) := PLift.up <| by decide +kernel
-private def batch189_4 : PLift (childSlice13 (accepts 10) c189 4 1) := PLift.up <| by decide +kernel
-private def batch189_5 : PLift (childSlice13 (accepts 10) c189 5 2) := PLift.up <| by decide +kernel
-private def batch189_7 : PLift (childSlice13 (accepts 10) c189 7 2) := PLift.up <| by decide +kernel
-private def batch189_9 : PLift (childSlice13 (accepts 10) c189 9 3) := PLift.up <| by decide +kernel
-private def batch189_12 : PLift (childSlice13 (accepts 10) c189 12 1) := PLift.up <| by decide +kernel
+private def n189 : KernelNode13 := ⟨[(3,3),(7,1)],189,320,0,qE.drop 2⟩
+private abbrev c189 := qG 9 n189
+private def batch189_0 : PLift (qB (accepts 10) c189 0 1) := PLift.up <| by decide +kernel
+private def batch189_1 : PLift (qB (accepts 10) c189 1 3) := PLift.up <| by decide +kernel
+private def batch189_4 : PLift (qB (accepts 10) c189 4 1) := PLift.up <| by decide +kernel
+private def batch189_5 : PLift (qB (accepts 10) c189 5 2) := PLift.up <| by decide +kernel
+private def batch189_7 : PLift (qB (accepts 10) c189 7 2) := PLift.up <| by decide +kernel
+private def batch189_9 : PLift (qB (accepts 10) c189 9 3) := PLift.up <| by decide +kernel
+private def batch189_12 : PLift (qB (accepts 10) c189 12 1) := PLift.up <| by decide +kernel
 private def closed189 : PLift (accepts 11 n189 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch189_0.down
-  apply suffixOfSlice13 batch189_1.down
-  apply suffixOfSlice13 batch189_4.down
-  apply suffixOfSlice13 batch189_5.down
-  apply suffixOfSlice13 batch189_7.down
-  apply suffixOfSlice13 batch189_9.down
-  apply suffixOfSlice13 batch189_12.down
-  exact suffixEnd13 (i := 13) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch189_0.down
+  apply qA batch189_1.down
+  apply qA batch189_4.down
+  apply qA batch189_5.down
+  apply qA batch189_7.down
+  apply qA batch189_9.down
+  apply qA batch189_12.down
+  exact qD (i := 13) (by decide +kernel)
 
-private def n1323 : KernelNode13 := ⟨[(3,3),(7,2)],1323,2280,0,primeAtlas.drop 2⟩
-private abbrev c1323 := children 9 n1323
-private def batch1323_0 : PLift (childSlice13 (accepts 10) c1323 0 3) := PLift.up <| by decide +kernel
-private def batch1323_3 : PLift (childSlice13 (accepts 10) c1323 3 2) := PLift.up <| by decide +kernel
-private def batch1323_5 : PLift (childSlice13 (accepts 10) c1323 5 2) := PLift.up <| by decide +kernel
+private def n1323 : KernelNode13 := ⟨[(3,3),(7,2)],1323,2280,0,qE.drop 2⟩
+private abbrev c1323 := qG 9 n1323
+private def batch1323_0 : PLift (qB (accepts 10) c1323 0 3) := PLift.up <| by decide +kernel
+private def batch1323_3 : PLift (qB (accepts 10) c1323 3 2) := PLift.up <| by decide +kernel
+private def batch1323_5 : PLift (qB (accepts 10) c1323 5 2) := PLift.up <| by decide +kernel
 private def closed1323 : PLift (accepts 11 n1323 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch1323_0.down
-  apply suffixOfSlice13 batch1323_3.down
-  apply suffixOfSlice13 batch1323_5.down
-  exact suffixEnd13 (i := 7) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch1323_0.down
+  apply qA batch1323_3.down
+  apply qA batch1323_5.down
+  exact qD (i := 7) (by decide +kernel)
 
-private def n297 : KernelNode13 := ⟨[(3,3),(11,1)],297,480,0,primeAtlas.drop 3⟩
-private abbrev c297 := children 9 n297
-private def batch297_0 : PLift (childSlice13 (accepts 10) c297 0 1) := PLift.up <| by decide +kernel
-private def batch297_1 : PLift (childSlice13 (accepts 10) c297 1 2) := PLift.up <| by decide +kernel
-private def batch297_3 : PLift (childSlice13 (accepts 10) c297 3 3) := PLift.up <| by decide +kernel
-private def batch297_6 : PLift (childSlice13 (accepts 10) c297 6 2) := PLift.up <| by decide +kernel
+private def n297 : KernelNode13 := ⟨[(3,3),(11,1)],297,480,0,qE.drop 3⟩
+private abbrev c297 := qG 9 n297
+private def batch297_0 : PLift (qB (accepts 10) c297 0 1) := PLift.up <| by decide +kernel
+private def batch297_1 : PLift (qB (accepts 10) c297 1 2) := PLift.up <| by decide +kernel
+private def batch297_3 : PLift (qB (accepts 10) c297 3 3) := PLift.up <| by decide +kernel
+private def batch297_6 : PLift (qB (accepts 10) c297 6 2) := PLift.up <| by decide +kernel
 private def closed297 : PLift (accepts 11 n297 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch297_0.down
-  apply suffixOfSlice13 batch297_1.down
-  apply suffixOfSlice13 batch297_3.down
-  apply suffixOfSlice13 batch297_6.down
-  exact suffixEnd13 (i := 8) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch297_0.down
+  apply qA batch297_1.down
+  apply qA batch297_3.down
+  apply qA batch297_6.down
+  exact qD (i := 8) (by decide +kernel)
 
-private def batch27_0 : PLift (childSlice13 (accepts 11) c27 0 1) := PLift.up <| sliceOne13 (x := n135) (by decide +kernel) closed135.down
-private def batch27_1 : PLift (childSlice13 (accepts 11) c27 1 2) := PLift.up <| by decide +kernel
-private def batch27_3 : PLift (childSlice13 (accepts 11) c27 3 4) := PLift.up <| by decide +kernel
-private def batch27_7 : PLift (childSlice13 (accepts 11) c27 7 1) := PLift.up <| sliceOne13 (x := n189) (by decide +kernel) closed189.down
-private def batch27_8 : PLift (childSlice13 (accepts 11) c27 8 1) := PLift.up <| sliceOne13 (x := n1323) (by decide +kernel) closed1323.down
-private def batch27_9 : PLift (childSlice13 (accepts 11) c27 9 1) := PLift.up <| by decide +kernel
-private def batch27_10 : PLift (childSlice13 (accepts 11) c27 10 1) := PLift.up <| by decide +kernel
-private def batch27_11 : PLift (childSlice13 (accepts 11) c27 11 1) := PLift.up <| sliceOne13 (x := n297) (by decide +kernel) closed297.down
-private def batch27_12 : PLift (childSlice13 (accepts 11) c27 12 1) := PLift.up <| by decide +kernel
-private def batch27_13 : PLift (childSlice13 (accepts 11) c27 13 1) := PLift.up <| by decide +kernel
-private def batch27_14 : PLift (childSlice13 (accepts 11) c27 14 1) := PLift.up <| by decide +kernel
-private def batch27_15 : PLift (childSlice13 (accepts 11) c27 15 2) := PLift.up <| by decide +kernel
-private def batch27_17 : PLift (childSlice13 (accepts 11) c27 17 1) := PLift.up <| by decide +kernel
+private def batch27_0 : PLift (qB (accepts 11) c27 0 1) := PLift.up <| qF (x := n135) (by decide +kernel) closed135.down
+private def batch27_1 : PLift (qB (accepts 11) c27 1 2) := PLift.up <| by decide +kernel
+private def batch27_3 : PLift (qB (accepts 11) c27 3 4) := PLift.up <| by decide +kernel
+private def batch27_7 : PLift (qB (accepts 11) c27 7 1) := PLift.up <| qF (x := n189) (by decide +kernel) closed189.down
+private def batch27_8 : PLift (qB (accepts 11) c27 8 1) := PLift.up <| qF (x := n1323) (by decide +kernel) closed1323.down
+private def batch27_9 : PLift (qB (accepts 11) c27 9 1) := PLift.up <| by decide +kernel
+private def batch27_10 : PLift (qB (accepts 11) c27 10 1) := PLift.up <| by decide +kernel
+private def batch27_11 : PLift (qB (accepts 11) c27 11 1) := PLift.up <| qF (x := n297) (by decide +kernel) closed297.down
+private def batch27_12 : PLift (qB (accepts 11) c27 12 1) := PLift.up <| by decide +kernel
+private def batch27_13 : PLift (qB (accepts 11) c27 13 1) := PLift.up <| by decide +kernel
+private def batch27_14 : PLift (qB (accepts 11) c27 14 1) := PLift.up <| by decide +kernel
+private def batch27_15 : PLift (qB (accepts 11) c27 15 2) := PLift.up <| by decide +kernel
+private def batch27_17 : PLift (qB (accepts 11) c27 17 1) := PLift.up <| by decide +kernel
 private def closed27 : PLift (accepts 12 n27 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 10) (by decide +kernel)
-  apply suffixOfSlice13 batch27_0.down
-  apply suffixOfSlice13 batch27_1.down
-  apply suffixOfSlice13 batch27_3.down
-  apply suffixOfSlice13 batch27_7.down
-  apply suffixOfSlice13 batch27_8.down
-  apply suffixOfSlice13 batch27_9.down
-  apply suffixOfSlice13 batch27_10.down
-  apply suffixOfSlice13 batch27_11.down
-  apply suffixOfSlice13 batch27_12.down
-  apply suffixOfSlice13 batch27_13.down
-  apply suffixOfSlice13 batch27_14.down
-  apply suffixOfSlice13 batch27_15.down
-  apply suffixOfSlice13 batch27_17.down
-  exact suffixEnd13 (i := 18) (by decide +kernel)
+  apply qC (r := 10) (by decide +kernel)
+  apply qA batch27_0.down
+  apply qA batch27_1.down
+  apply qA batch27_3.down
+  apply qA batch27_7.down
+  apply qA batch27_8.down
+  apply qA batch27_9.down
+  apply qA batch27_10.down
+  apply qA batch27_11.down
+  apply qA batch27_12.down
+  apply qA batch27_13.down
+  apply qA batch27_14.down
+  apply qA batch27_15.down
+  apply qA batch27_17.down
+  exact qD (i := 18) (by decide +kernel)
 
-lemma row3 : rootRow13 S A R 3 = true := closed27.down
+lemma row3 : qc S A R 3 = true := closed27.down
 
-private def n81 : KernelNode13 := ⟨[(3,4)],81,121,0,primeAtlas.drop 0⟩
-private abbrev c81 := children 10 n81
-private def n405 : KernelNode13 := ⟨[(3,4),(5,1)],405,726,0,primeAtlas.drop 1⟩
-private abbrev c405 := children 9 n405
-private def batch405_0 : PLift (childSlice13 (accepts 10) c405 0 6) := PLift.up <| by decide +kernel
-private def batch405_6 : PLift (childSlice13 (accepts 10) c405 6 3) := PLift.up <| by decide +kernel
-private def batch405_9 : PLift (childSlice13 (accepts 10) c405 9 1) := PLift.up <| by decide +kernel
+private def n81 : KernelNode13 := ⟨[(3,4)],81,121,0,qE.drop 0⟩
+private abbrev c81 := qG 10 n81
+private def n405 : KernelNode13 := ⟨[(3,4),(5,1)],405,726,0,qE.drop 1⟩
+private abbrev c405 := qG 9 n405
+private def batch405_0 : PLift (qB (accepts 10) c405 0 6) := PLift.up <| by decide +kernel
+private def batch405_6 : PLift (qB (accepts 10) c405 6 3) := PLift.up <| by decide +kernel
+private def batch405_9 : PLift (qB (accepts 10) c405 9 1) := PLift.up <| by decide +kernel
 private def closed405 : PLift (accepts 11 n405 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch405_0.down
-  apply suffixOfSlice13 batch405_6.down
-  apply suffixOfSlice13 batch405_9.down
-  exact suffixEnd13 (i := 10) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch405_0.down
+  apply qA batch405_6.down
+  apply qA batch405_9.down
+  exact qD (i := 10) (by decide +kernel)
 
-private def n567 : KernelNode13 := ⟨[(3,4),(7,1)],567,968,0,primeAtlas.drop 2⟩
-private abbrev c567 := children 9 n567
-private def batch567_0 : PLift (childSlice13 (accepts 10) c567 0 2) := PLift.up <| by decide +kernel
-private def batch567_2 : PLift (childSlice13 (accepts 10) c567 2 2) := PLift.up <| by decide +kernel
-private def batch567_4 : PLift (childSlice13 (accepts 10) c567 4 3) := PLift.up <| by decide +kernel
-private def batch567_7 : PLift (childSlice13 (accepts 10) c567 7 2) := PLift.up <| by decide +kernel
+private def n567 : KernelNode13 := ⟨[(3,4),(7,1)],567,968,0,qE.drop 2⟩
+private abbrev c567 := qG 9 n567
+private def batch567_0 : PLift (qB (accepts 10) c567 0 2) := PLift.up <| by decide +kernel
+private def batch567_2 : PLift (qB (accepts 10) c567 2 2) := PLift.up <| by decide +kernel
+private def batch567_4 : PLift (qB (accepts 10) c567 4 3) := PLift.up <| by decide +kernel
+private def batch567_7 : PLift (qB (accepts 10) c567 7 2) := PLift.up <| by decide +kernel
 private def closed567 : PLift (accepts 11 n567 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch567_0.down
-  apply suffixOfSlice13 batch567_2.down
-  apply suffixOfSlice13 batch567_4.down
-  apply suffixOfSlice13 batch567_7.down
-  exact suffixEnd13 (i := 9) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch567_0.down
+  apply qA batch567_2.down
+  apply qA batch567_4.down
+  apply qA batch567_7.down
+  exact qD (i := 9) (by decide +kernel)
 
-private def n891 : KernelNode13 := ⟨[(3,4),(11,1)],891,1452,0,primeAtlas.drop 3⟩
-private abbrev c891 := children 9 n891
-private def batch891_0 : PLift (childSlice13 (accepts 10) c891 0 2) := PLift.up <| by decide +kernel
-private def batch891_2 : PLift (childSlice13 (accepts 10) c891 2 4) := PLift.up <| by decide +kernel
+private def n891 : KernelNode13 := ⟨[(3,4),(11,1)],891,1452,0,qE.drop 3⟩
+private abbrev c891 := qG 9 n891
+private def batch891_0 : PLift (qB (accepts 10) c891 0 2) := PLift.up <| by decide +kernel
+private def batch891_2 : PLift (qB (accepts 10) c891 2 4) := PLift.up <| by decide +kernel
 private def closed891 : PLift (accepts 11 n891 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 9) (by decide +kernel)
-  apply suffixOfSlice13 batch891_0.down
-  apply suffixOfSlice13 batch891_2.down
-  exact suffixEnd13 (i := 6) (by decide +kernel)
+  apply qC (r := 9) (by decide +kernel)
+  apply qA batch891_0.down
+  apply qA batch891_2.down
+  exact qD (i := 6) (by decide +kernel)
 
-private def batch81_0 : PLift (childSlice13 (accepts 11) c81 0 1) := PLift.up <| sliceOne13 (x := n405) (by decide +kernel) closed405.down
-private def batch81_1 : PLift (childSlice13 (accepts 11) c81 1 5) := PLift.up <| by decide +kernel
-private def batch81_6 : PLift (childSlice13 (accepts 11) c81 6 1) := PLift.up <| sliceOne13 (x := n567) (by decide +kernel) closed567.down
-private def batch81_7 : PLift (childSlice13 (accepts 11) c81 7 1) := PLift.up <| by decide +kernel
-private def batch81_8 : PLift (childSlice13 (accepts 11) c81 8 2) := PLift.up <| by decide +kernel
-private def batch81_10 : PLift (childSlice13 (accepts 11) c81 10 1) := PLift.up <| sliceOne13 (x := n891) (by decide +kernel) closed891.down
-private def batch81_11 : PLift (childSlice13 (accepts 11) c81 11 1) := PLift.up <| by decide +kernel
-private def batch81_12 : PLift (childSlice13 (accepts 11) c81 12 1) := PLift.up <| by decide +kernel
-private def batch81_13 : PLift (childSlice13 (accepts 11) c81 13 2) := PLift.up <| by decide +kernel
+private def batch81_0 : PLift (qB (accepts 11) c81 0 1) := PLift.up <| qF (x := n405) (by decide +kernel) closed405.down
+private def batch81_1 : PLift (qB (accepts 11) c81 1 5) := PLift.up <| by decide +kernel
+private def batch81_6 : PLift (qB (accepts 11) c81 6 1) := PLift.up <| qF (x := n567) (by decide +kernel) closed567.down
+private def batch81_7 : PLift (qB (accepts 11) c81 7 1) := PLift.up <| by decide +kernel
+private def batch81_8 : PLift (qB (accepts 11) c81 8 2) := PLift.up <| by decide +kernel
+private def batch81_10 : PLift (qB (accepts 11) c81 10 1) := PLift.up <| qF (x := n891) (by decide +kernel) closed891.down
+private def batch81_11 : PLift (qB (accepts 11) c81 11 1) := PLift.up <| by decide +kernel
+private def batch81_12 : PLift (qB (accepts 11) c81 12 1) := PLift.up <| by decide +kernel
+private def batch81_13 : PLift (qB (accepts 11) c81 13 2) := PLift.up <| by decide +kernel
 private def closed81 : PLift (accepts 12 n81 = true) := PLift.up <| by
-  apply nodeOfSuffix13 (r := 10) (by decide +kernel)
-  apply suffixOfSlice13 batch81_0.down
-  apply suffixOfSlice13 batch81_1.down
-  apply suffixOfSlice13 batch81_6.down
-  apply suffixOfSlice13 batch81_7.down
-  apply suffixOfSlice13 batch81_8.down
-  apply suffixOfSlice13 batch81_10.down
-  apply suffixOfSlice13 batch81_11.down
-  apply suffixOfSlice13 batch81_12.down
-  apply suffixOfSlice13 batch81_13.down
-  exact suffixEnd13 (i := 15) (by decide +kernel)
+  apply qC (r := 10) (by decide +kernel)
+  apply qA batch81_0.down
+  apply qA batch81_1.down
+  apply qA batch81_6.down
+  apply qA batch81_7.down
+  apply qA batch81_8.down
+  apply qA batch81_10.down
+  apply qA batch81_11.down
+  apply qA batch81_12.down
+  apply qA batch81_13.down
+  exact qD (i := 15) (by decide +kernel)
 
-lemma row4 : rootRow13 S A R 4 = true := closed81.down
+lemma row4 : qc S A R 4 = true := closed81.down
 
-lemma row5 : rootRow13 S A R 5 = true := by decide +kernel
+lemma row5 : qc S A R 5 = true := by decide +kernel
 
-lemma row6 : rootRow13 S A R 6 = true := by decide +kernel
+lemma row6 : qc S A R 6 = true := by decide +kernel
 
-lemma row7 : rootRow13 S A R 7 = true := by decide +kernel
+lemma row7 : qc S A R 7 = true := by decide +kernel
 
-lemma row8 : rootRow13 S A R 8 = true := by decide +kernel
+lemma row8 : qc S A R 8 = true := by decide +kernel
 
-lemma row9 : rootRow13 S A R 9 = true := by decide +kernel
+lemma row9 : qc S A R 9 = true := by decide +kernel
 
-lemma row10 : rootRow13 S A R 10 = true := by decide +kernel
+lemma row10 : qc S A R 10 = true := by decide +kernel
 
-lemma row11 : rootRow13 S A R 11 = true := by decide +kernel
+lemma row11 : qc S A R 11 = true := by decide +kernel
 
 end
 

@@ -14,21 +14,21 @@ noncomputable section
 universe u
 variable {Ω : Type u} [MeasurableSpace Ω]
 def Prob (μ : Measure Ω) (s : Set Ω) : ℝ := (μ s).toReal
-def randomPolynomial (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : Polynomial ℂ :=
+def zN (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : Polynomial ℂ :=
   ∑ j ∈ Finset.range (n + 1), Polynomial.monomial j (ξ j ω : ℂ)
 def zeroCount (ξ : ℕ → Ω → ℝ) (n : ℕ) (r : ℝ) (ω : Ω) : ℕ :=
-  ((randomPolynomial ξ n ω).roots.filter (fun z => ‖z‖ ≤ r)).card
-def discrepancy (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
+  ((zN ξ n ω).roots.filter (fun z => ‖z‖ ≤ r)).card
+def qR (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
   (zeroCount ξ n 1 ω : ℝ) - (n : ℝ) / 2
 def IsIID (μ : Measure Ω) (ξ : ℕ → Ω → ℝ) : Prop :=
   (∀ j, AEMeasurable (ξ j) μ) ∧ iIndepFun ξ μ ∧
   ∀ j, IdentDistrib (ξ j) (ξ 0) μ μ
-def rademacherLaw : Measure ℝ :=
+def qS : Measure ℝ :=
   (1 / 2 : ℝ≥0∞) • Measure.dirac (1 : ℝ) +
     (1 / 2 : ℝ≥0∞) • Measure.dirac (-1 : ℝ)
-def IsRademacherSequence (μ : Measure Ω) (ξ : ℕ → Ω → ℝ) : Prop :=
-  IsIID μ ξ ∧ Measure.map (ξ 0) μ = rademacherLaw
-def sineKernel (u : ℝ) : ℝ := Real.sinc (u / 2)
+def qM (μ : Measure Ω) (ξ : ℕ → Ω → ℝ) : Prop :=
+  IsIID μ ξ ∧ Measure.map (ξ 0) μ = qS
+def zq (u : ℝ) : ℝ := Real.sinc (u / 2)
 end
 end Fluctuations
 end
@@ -94,23 +94,23 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory Polynomial
 namespace Fluctuations
-def coefficientPolynomial {R : Type*} [Semiring R] (n : ℕ) (a : Fin (n + 1) → R) :
+def qA {R : Type*} [Semiring R] (n : ℕ) (a : Fin (n + 1) → R) :
     Polynomial R := ∑ j : Fin (n + 1), Polynomial.monomial j.val (a j)
-theorem coefficientPolynomial_natDegree_le {R : Type*} [Semiring R]
-    (n : ℕ) (a : Fin (n + 1) → R) : (coefficientPolynomial n a).natDegree ≤ n := by
+theorem qo {R : Type*} [Semiring R]
+    (n : ℕ) (a : Fin (n + 1) → R) : (qA n a).natDegree ≤ n := by
   classical
   apply Polynomial.natDegree_sum_le_of_forall_le
   intro j _
   exact (Polynomial.natDegree_monomial_le (a j)).trans (Nat.le_of_lt_succ j.isLt)
-theorem map_coefficientPolynomial {R S : Type*} [Semiring R] [Semiring S]
+theorem zH {R S : Type*} [Semiring R] [Semiring S]
     (φ : R →+* S) (n : ℕ) (a : Fin (n + 1) → R) :
-    (coefficientPolynomial n a).map φ = coefficientPolynomial n (fun j => φ (a j)) := by
-  simp only [coefficientPolynomial, Polynomial.map_sum, Polynomial.map_monomial]
-theorem randomPolynomial_eq_map_coefficientPolynomial {Ω : Type*}
+    (qA n a).map φ = qA n (fun j => φ (a j)) := by
+  simp only [qA, Polynomial.map_sum, Polynomial.map_monomial]
+theorem zL {Ω : Type*}
     (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
-    randomPolynomial ξ n ω =
-      (coefficientPolynomial n (fun j => ξ j.val ω)).map (algebraMap ℝ ℂ) := by
-  rw [map_coefficientPolynomial, coefficientPolynomial]
+    zN ξ n ω =
+      (qA n (fun j => ξ j.val ω)).map (algebraMap ℝ ℂ) := by
+  rw [zH, qA]
   exact (Fin.sum_univ_eq_sum_range
     (fun j => Polynomial.monomial j (ξ j ω : ℂ)) (n + 1)).symm
 end Fluctuations
@@ -162,42 +162,42 @@ open Polynomial
 open scoped BigOperators
 namespace Fluctuations
 noncomputable section
-theorem coefficientPolynomial_coeff_fin {R : Type*} [Semiring R]
+theorem qz {R : Type*} [Semiring R]
     (n : ℕ) (a : Fin (n + 1) → R) (j : Fin (n + 1)) :
-    (coefficientPolynomial n a).coeff j.val = a j := by
+    (qA n a).coeff j.val = a j := by
   classical
-  simp [coefficientPolynomial, Polynomial.coeff_monomial,
+  simp [qA, Polynomial.coeff_monomial,
     ← Fin.ext_iff]
-theorem reflect_coefficientPolynomial {R : Type*} [Semiring R]
+theorem zZ {R : Type*} [Semiring R]
     (n : ℕ) (a : Fin (n + 1) → R) :
-    (coefficientPolynomial n a).reflect n = coefficientPolynomial n (fun j => a j.rev) := by
+    (qA n a).reflect n = qA n (fun j => a j.rev) := by
   ext k
   rw [Polynomial.coeff_reflect]
   by_cases hk : k ≤ n
   · rw [Polynomial.revAt_le hk]
     let j : Fin (n + 1) := ⟨k, by omega⟩
     have hrev : j.rev.val = n - k := by simp [j]
-    rw [← hrev, coefficientPolynomial_coeff_fin]
-    change _ = (coefficientPolynomial n (fun i => a i.rev)).coeff j.val
-    rw [coefficientPolynomial_coeff_fin]
+    rw [← hrev, qz]
+    change _ = (qA n (fun i => a i.rev)).coeff j.val
+    rw [qz]
   · have hnk : n < k := by omega
     rw [Polynomial.revAt_eq_self_of_lt hnk,
-      Polynomial.coeff_eq_zero_of_natDegree_lt ((coefficientPolynomial_natDegree_le n a).trans_lt hnk),
+      Polynomial.coeff_eq_zero_of_natDegree_lt ((qo n a).trans_lt hnk),
       Polynomial.coeff_eq_zero_of_natDegree_lt
-        ((coefficientPolynomial_natDegree_le n (fun i => a i.rev)).trans_lt hnk)]
+        ((qo n (fun i => a i.rev)).trans_lt hnk)]
 theorem coefficientPolynomial_natDegree_eq {R : Type*} [Semiring R]
     (n : ℕ) (a : Fin (n + 1) → R) (hn : a (Fin.last n) ≠ 0) :
-    (coefficientPolynomial n a).natDegree = n := by
-  apply le_antisymm (coefficientPolynomial_natDegree_le n a)
+    (qA n a).natDegree = n := by
+  apply le_antisymm (qo n a)
   apply Polynomial.le_natDegree_of_ne_zero
-  have hc : (coefficientPolynomial n a).coeff n = a (Fin.last n) :=
-    coefficientPolynomial_coeff_fin n a (Fin.last n)
+  have hc : (qA n a).coeff n = a (Fin.last n) :=
+    qz n a (Fin.last n)
   rwa [hc]
 theorem reverse_coefficientPolynomial {R : Type*} [Semiring R]
     (n : ℕ) (a : Fin (n + 1) → R) (hn : a (Fin.last n) ≠ 0) :
-    (coefficientPolynomial n a).reverse = coefficientPolynomial n (fun j => a j.rev) := by
+    (qA n a).reverse = qA n (fun j => a j.rev) := by
   rw [Polynomial.reverse, coefficientPolynomial_natDegree_eq n a hn,
-    reflect_coefficientPolynomial]
+    zZ]
 end
 end Fluctuations
 end
@@ -334,26 +334,26 @@ end Erdos522.PolynomialCircle
 open Complex Metric Polynomial Set
 namespace Erdos522.PolynomialCircle
 noncomputable section
-def affineHomotopy (f g : ℂ[X]) (t : ℝ) : ℂ[X] :=
+def zB (f g : ℂ[X]) (t : ℝ) : ℂ[X] :=
   g + C (t : ℂ) * (f - g)
-namespace affineHomotopy
+namespace zB
 @[simp]
-theorem zero (f g : ℂ[X]) : affineHomotopy f g 0 = g := by
-  simp [affineHomotopy]
+theorem zero (f g : ℂ[X]) : zB f g 0 = g := by
+  simp [zB]
 @[simp]
-theorem one (f g : ℂ[X]) : affineHomotopy f g 1 = f := by
-  simp [affineHomotopy]
+theorem one (f g : ℂ[X]) : zB f g 1 = f := by
+  simp [zB]
 @[simp]
 theorem eval (f g : ℂ[X]) (t : ℝ) (z : ℂ) :
-    (affineHomotopy f g t).eval z =
+    (zB f g t).eval z =
       g.eval z + (t : ℂ) * (f.eval z - g.eval z) := by
-  simp [affineHomotopy]
+  simp [zB]
 @[simp]
 theorem derivative (f g : ℂ[X]) (t : ℝ) :
-    (affineHomotopy f g t).derivative =
-      affineHomotopy f.derivative g.derivative t := by
-  simp [affineHomotopy]
-end affineHomotopy
+    (zB f g t).derivative =
+      zB f.derivative g.derivative t := by
+  simp [zB]
+end zB
 end
 end Erdos522.PolynomialCircle
 open Complex Metric Polynomial Set
@@ -414,7 +414,7 @@ end Polynomial
 namespace Fluctuations
 variable {Ω : Type*}
 theorem randomPolynomial_natDegree_le (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
-    (randomPolynomial ξ n ω).natDegree ≤ n := by
+    (zN ξ n ω).natDegree ≤ n := by
   classical
   apply Polynomial.natDegree_sum_le_of_forall_le
   intro j hj
@@ -425,11 +425,11 @@ theorem zeroCount_le (ξ : ℕ → Ω → ℝ) (n : ℕ) (r : ℝ) (ω : Ω) :
   (Polynomial.card_roots_filter_le_natDegree _ _).trans
     (randomPolynomial_natDegree_le ξ n ω)
 theorem abs_discrepancy_le (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
-    |discrepancy ξ n ω| ≤ (n : ℝ) / 2 := by
+    |qR ξ n ω| ≤ (n : ℝ) / 2 := by
   have hcount : (zeroCount ξ n 1 ω : ℝ) ≤ n := by
     exact_mod_cast zeroCount_le ξ n 1 ω
   have hnonneg : (0 : ℝ) ≤ zeroCount ξ n 1 ω := by positivity
-  unfold discrepancy
+  unfold qR
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 end Fluctuations
 end
@@ -458,25 +458,25 @@ section
 open MeasureTheory ProbabilityTheory Polynomial
 namespace Fluctuations
 noncomputable section
-def finiteCoefficientSequence (n k : ℕ) (a : Fin (n + 1) → ℝ) : ℝ :=
+def qT (n k : ℕ) (a : Fin (n + 1) → ℝ) : ℝ :=
   if h : k < n + 1 then a ⟨k, h⟩ else 0
 @[simp]
 theorem finiteCoefficientSequence_fin (n : ℕ) (j : Fin (n + 1))
-    (a : Fin (n + 1) → ℝ) : finiteCoefficientSequence n j.val a = a j := by
-  simp [finiteCoefficientSequence, j.isLt]
-theorem randomPolynomial_finiteCoefficientSequence (n : ℕ) (a : Fin (n + 1) → ℝ) :
-    randomPolynomial (finiteCoefficientSequence n) n a =
-      coefficientPolynomial n (fun j => (a j : ℂ)) := by
-  rw [randomPolynomial_eq_map_coefficientPolynomial, map_coefficientPolynomial]
+    (a : Fin (n + 1) → ℝ) : qT n j.val a = a j := by
+  simp [qT, j.isLt]
+theorem qu (n : ℕ) (a : Fin (n + 1) → ℝ) :
+    zN (qT n) n a =
+      qA n (fun j => (a j : ℂ)) := by
+  rw [zL, zH]
   simp only [finiteCoefficientSequence_fin]
   rfl
-theorem discrepancy_finiteCoefficientSequence {Ω : Type*}
+theorem qh {Ω : Type*}
     (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
-    discrepancy (finiteCoefficientSequence n) n (fun j => ξ j.val ω) =
-      discrepancy ξ n ω := by
-  unfold discrepancy zeroCount
-  rw [randomPolynomial_finiteCoefficientSequence,
-    randomPolynomial_eq_map_coefficientPolynomial, map_coefficientPolynomial]
+    qR (qT n) n (fun j => ξ j.val ω) =
+      qR ξ n ω := by
+  unfold qR zeroCount
+  rw [qu,
+    zL, zH]
   rfl
 end
 end Fluctuations
@@ -489,13 +489,13 @@ namespace Fluctuations
 noncomputable section
 theorem rademacher_ae_all_values {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∀ᵐ ω ∂μ, ∀ j, ξ j ω = 1 ∨ ξ j ω = -1 := by
   apply ae_all_iff.mpr
   intro j
-  have hm : μ.map (ξ j) = rademacherLaw := (hξ.1.2.2 j).map_eq.trans hξ.2
-  have hs : ∀ᵐ x ∂rademacherLaw, x = 1 ∨ x = -1 := by
-    simp [rademacherLaw]
+  have hm : μ.map (ξ j) = qS := (hξ.1.2.2 j).map_eq.trans hξ.2
+  have hs : ∀ᵐ x ∂qS, x = 1 ∨ x = -1 := by
+    simp [qS]
   rw [← hm] at hs
   exact ae_of_ae_map (hξ.1.1 j) hs
 end
@@ -507,27 +507,27 @@ open MeasureTheory ProbabilityTheory Polynomial Classical
 open scoped ENNReal BigOperators
 namespace Fluctuations.SignPolynomialDivisibility
 noncomputable section
-def signVectors (m : ℕ) : Finset (Fin m → ℝ) :=
+def qF (m : ℕ) : Finset (Fin m → ℝ) :=
   Fintype.piFinset (fun _ => {1, -1})
 @[simp] theorem mem_signVectors {m : ℕ} (a : Fin m → ℝ) :
-    a ∈ signVectors m ↔ ∀ j, a j = 1 ∨ a j = -1 := by
-  simp [signVectors, Fintype.mem_piFinset]
+    a ∈ qF m ↔ ∀ j, a j = 1 ∨ a j = -1 := by
+  simp [qF, Fintype.mem_piFinset]
 @[simp] theorem card_signVectors (m : ℕ) :
-    (signVectors m).card = 2 ^ m := by
-  norm_num [signVectors, Fintype.card_piFinset]
-theorem signVector_mass (m : ℕ) (a : Fin m → ℝ) (ha : a ∈ signVectors m) :
-    (Measure.pi (fun _ : Fin m => rademacherLaw)) {a} = (2 : ℝ≥0∞)⁻¹ ^ m := by
-  have : IsProbabilityMeasure rademacherLaw := ⟨by
-    norm_num [rademacherLaw]
+    (qF m).card = 2 ^ m := by
+  norm_num [qF, Fintype.card_piFinset]
+theorem signVector_mass (m : ℕ) (a : Fin m → ℝ) (ha : a ∈ qF m) :
+    (Measure.pi (fun _ : Fin m => qS)) {a} = (2 : ℝ≥0∞)⁻¹ ^ m := by
+  have : IsProbabilityMeasure qS := ⟨by
+    norm_num [qS]
     exact ENNReal.inv_two_add_inv_two⟩
   rw [Measure.pi_singleton]
-  have hcoord : ∀ j, rademacherLaw {a j} = (2 : ℝ≥0∞)⁻¹ := by
+  have hcoord : ∀ j, qS {a j} = (2 : ℝ≥0∞)⁻¹ := by
     intro j
-    rcases (mem_signVectors a).mp ha j with hj | hj <;> norm_num [hj, rademacherLaw, Pi.single_apply]
+    rcases (mem_signVectors a).mp ha j with hj | hj <;> norm_num [hj, qS, Pi.single_apply]
   simp only [hcoord, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 theorem signVector_subset_mass (m : ℕ) (s : Finset (Fin m → ℝ))
-    (hs : s ⊆ signVectors m) :
-    (Measure.pi (fun _ : Fin m => rademacherLaw)) s =
+    (hs : s ⊆ qF m) :
+    (Measure.pi (fun _ : Fin m => qS)) s =
       (s.card : ℝ≥0∞) * (2 : ℝ≥0∞)⁻¹ ^ m := by
   rw [← sum_measure_singleton]
   calc
@@ -536,14 +536,14 @@ theorem signVector_subset_mass (m : ℕ) (s : Finset (Fin m → ℝ))
       intro a ha
       exact signVector_mass m a (hs ha)
     _ = _ := by simp
-theorem finite_sign_event_measure {Ω : Type*} [MeasurableSpace Ω]
+theorem qt {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
+    (hξ : qM μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
     μ {ω | P (fun j => ξ j.val ω)} =
-      ((((signVectors m).filter P).card : ℕ) : ℝ≥0∞) * (2 : ℝ≥0∞)⁻¹ ^ m := by
+      ((((qF m).filter P).card : ℕ) : ℝ≥0∞) * (2 : ℝ≥0∞)⁻¹ ^ m := by
   classical
   let v : Ω → Fin m → ℝ := fun ω j => ξ j.val ω
-  let s := (signVectors m).filter P
+  let s := (qF m).filter P
   have hv : AEMeasurable v μ := aemeasurable_pi_lambda _ (fun j => hξ.1.1 j.val)
   have hae : {ω | P (v ω)} =ᵐ[μ] v ⁻¹' (s : Set (Fin m → ℝ)) := by
     filter_upwards [rademacher_ae_all_values μ ξ hξ] with ω hω
@@ -552,11 +552,11 @@ theorem finite_sign_event_measure {Ω : Type*} [MeasurableSpace Ω]
     exact propext ⟨fun h => ⟨fun j => hω j.val, h⟩, fun h => h.2⟩
   change μ {ω | P (v ω)} = _
   rw [measure_congr hae, ← Measure.map_apply_of_aemeasurable hv s.finite_toSet.measurableSet]
-  have hmap : μ.map v = Measure.pi (fun _ : Fin m => rademacherLaw) := by
+  have hmap : μ.map v = Measure.pi (fun _ : Fin m => qS) := by
     rw [show v = (fun ω j => ξ (Fin.val j) ω) from rfl,
       iid_fin_map_eq_pi μ ξ hξ.1 m Fin.val Fin.val_injective, hξ.2]
   rw [hmap]
-  exact signVector_subset_mass m s (Finset.filter_subset P (signVectors m))
+  exact signVector_subset_mass m s (Finset.filter_subset P (qF m))
 end
 end Fluctuations.SignPolynomialDivisibility
 end
@@ -593,25 +593,25 @@ theorem unequal_sign_pair_fixed (a b c d : ℝ)
     rcases hc with rfl | rfl <;> rcases hd with rfl | rfl <;> norm_num at *
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
-theorem finite_sign_integral {Ω : Type*} [MeasurableSpace Ω]
+theorem qp {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ) (F : (Fin m → ℝ) → ℝ) :
+    (hξ : qM μ ξ) (m : ℕ) (F : (Fin m → ℝ) → ℝ) :
     (∫ ω, F (fun j => ξ j.val ω) ∂μ) =
-      (2:ℝ)⁻¹^m * ∑ a ∈ signVectors m, F a := by
+      (2:ℝ)⁻¹^m * ∑ a ∈ qF m, F a := by
   let v : Ω → Fin m → ℝ := fun ω j => ξ j.val ω
   let ν := μ.map v
   have hv : AEMeasurable v μ := aemeasurable_pi_lambda _ (fun j => hξ.1.1 j.val)
-  have hsupport : ∀ᵐ a ∂ν, a ∈ (signVectors m : Set (Fin m → ℝ)) := by
-    apply (ae_map_iff hv (signVectors m).measurableSet).mpr
+  have hsupport : ∀ᵐ a ∂ν, a ∈ (qF m : Set (Fin m → ℝ)) := by
+    apply (ae_map_iff hv (qF m).measurableSet).mpr
     filter_upwards [rademacher_ae_all_values μ ξ hξ] with ω hω
     exact (mem_signVectors _).mpr (fun j => hω j.val)
-  have hrestrict : ν.restrict (signVectors m : Set (Fin m → ℝ)) = ν :=
+  have hrestrict : ν.restrict (qF m : Set (Fin m → ℝ)) = ν :=
     Measure.restrict_eq_self_of_ae_mem hsupport
   have hF : Integrable F ν := by
-    have hi : IntegrableOn F (signVectors m : Set (Fin m → ℝ)) ν := IntegrableOn.finset
+    have hi : IntegrableOn F (qF m : Set (Fin m → ℝ)) ν := IntegrableOn.finset
     rwa [IntegrableOn, hrestrict] at hi
-  have hmass (a : Fin m → ℝ) (ha : a ∈ signVectors m) : ν.real {a} = (2:ℝ)⁻¹^m := by
-    have hmap : ν = Measure.pi (fun _ : Fin m => rademacherLaw) := by
+  have hmass (a : Fin m → ℝ) (ha : a ∈ qF m) : ν.real {a} = (2:ℝ)⁻¹^m := by
+    have hmap : ν = Measure.pi (fun _ : Fin m => qS) := by
       dsimp [ν,v]
       rw [iid_fin_map_eq_pi μ ξ hξ.1 m Fin.val Fin.val_injective, hξ.2]
     rw [measureReal_def, hmap, signVector_mass m a ha]
@@ -717,15 +717,15 @@ noncomputable section
 open Set
 open scoped NNReal
 namespace Fluctuations.FourierApproximation
-def weightedCosine (k : ℕ) (u t : ℝ) : ℝ :=
+def qd (k : ℕ) (u t : ℝ) : ℝ :=
   (t - 1 / 2) ^ k * Real.cos ((t - 1 / 2) * u)
 def weightedSine (k : ℕ) (u t : ℝ) : ℝ :=
   (t - 1 / 2) ^ k * Real.sin ((t - 1 / 2) * u)
 lemma half_shift_abs_le_one {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     |t - 1 / 2| ≤ 1 := by rw [abs_le]; constructor <;> linarith [ht.1, ht.2]
 lemma weightedCosine_abs_le_one (k : ℕ) (u : ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    |weightedCosine k u t| ≤ 1 := by
-  rw [weightedCosine, abs_mul, abs_pow]
+    |qd k u t| ≤ 1 := by
+  rw [qd, abs_mul, abs_pow]
   have hpow : |t - 1 / 2| ^ k ≤ 1 := pow_le_one₀ (abs_nonneg _) (half_shift_abs_le_one ht)
   simpa using mul_le_mul hpow (Real.abs_cos_le_one _) (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
 lemma weightedSine_abs_le_one (k : ℕ) (u : ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -734,7 +734,7 @@ lemma weightedSine_abs_le_one (k : ℕ) (u : ℝ) {t : ℝ} (ht : t ∈ Icc (0 :
   have hpow : |t - 1 / 2| ^ k ≤ 1 := pow_le_one₀ (abs_nonneg _) (half_shift_abs_le_one ht)
   simpa using mul_le_mul hpow (Real.abs_sin_le_one _) (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
 lemma hasDerivAt_weightedCosine (k : ℕ) (u t : ℝ) :
-    HasDerivAt (weightedCosine k u)
+    HasDerivAt (qd k u)
       ((k : ℝ) * (t - 1 / 2) ^ (k - 1) * Real.cos ((t - 1 / 2) * u) -
         (t - 1 / 2) ^ k * u * Real.sin ((t - 1 / 2) * u)) t := by
   have hd := (((hasDerivAt_id t).sub_const (1 / 2)).pow k).mul
@@ -753,8 +753,8 @@ lemma weightedCosine_deriv_bound (k : ℕ) (u : ℝ) {t : ℝ} (ht : t ∈ Icc (
       abs_mul]
     exact (mul_le_mul_of_nonneg_left (weightedSine_abs_le_one k u ht) (abs_nonneg u)).trans_eq (mul_one _)
   exact (abs_sub _ _).trans (add_le_add hfirst hsecond)
-lemma weightedCosine_lipschitzOn (k : ℕ) (u : ℝ) :
-    LipschitzOnWith ⟨(k : ℝ) + |u|, by positivity⟩ (weightedCosine k u) (Icc 0 1) := by
+lemma zp (k : ℕ) (u : ℝ) :
+    LipschitzOnWith ⟨(k : ℝ) + |u|, by positivity⟩ (qd k u) (Icc 0 1) := by
   apply (convex_Icc (0 : ℝ) 1).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
     (fun t _ => (hasDerivAt_weightedCosine k u t).hasDerivWithinAt)
   intro t ht
@@ -768,37 +768,37 @@ noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology BigOperators
 namespace Fluctuations.SignedCrossings
-def branchArgument (x y : ℝ) : ℝ := Real.arctan (-x / y)
-def angularVelocity (x y dx dy : ℝ) : ℝ := (x * dy - y * dx) / (x ^ 2 + y ^ 2)
-def crossingOrientation (x dy : ℝ) : ℝ :=
+def qe (x y : ℝ) : ℝ := Real.arctan (-x / y)
+def qw (x y dx dy : ℝ) : ℝ := (x * dy - y * dx) / (x ^ 2 + y ^ 2)
+def qG (x dy : ℝ) : ℝ :=
   (SignType.sign x : ℝ) * (SignType.sign dy : ℝ)
 lemma crossingOrientation_eq_real_sign (x dy : ℝ) :
-    crossingOrientation x dy = Real.sign x * Real.sign dy := by
+    qG x dy = Real.sign x * Real.sign dy := by
   rcases lt_trichotomy x 0 with hx | hx | hx <;>
     rcases lt_trichotomy dy 0 with hd | hd | hd <;>
-    simp_all [crossingOrientation, sign_neg, sign_pos, Real.sign_of_neg, Real.sign_of_pos]
+    simp_all [qG, sign_neg, sign_pos, Real.sign_of_neg, Real.sign_of_pos]
 lemma angularVelocity_eq_im_div (x y dx dy : ℝ) :
-    angularVelocity x y dx dy = ((⟨dx, dy⟩ : ℂ) / (⟨x, y⟩ : ℂ)).im := by
-  simp only [angularVelocity, Complex.div_im, Complex.normSq_apply]
+    qw x y dx dy = ((⟨dx, dy⟩ : ℂ) / (⟨x, y⟩ : ℂ)).im := by
+  simp only [qw, Complex.div_im, Complex.normSq_apply]
   ring
-lemma abs_branchArgument_lt (x y : ℝ) : |branchArgument x y| < Real.pi / 2 := by
+lemma abs_branchArgument_lt (x y : ℝ) : |qe x y| < Real.pi / 2 := by
   exact abs_lt.mpr ⟨Real.neg_pi_div_two_lt_arctan _, Real.arctan_lt_pi_div_two _⟩
 lemma hasDerivAt_branchArgument {X Y : ℝ → ℝ} {t dx dy : ℝ}
     (hX : HasDerivAt X dx t) (hY : HasDerivAt Y dy t) (hy : Y t ≠ 0) :
-    HasDerivAt (fun s => branchArgument (X s) (Y s))
-      (angularVelocity (X t) (Y t) dx dy) t := by
+    HasDerivAt (fun s => qe (X s) (Y s))
+      (qw (X t) (Y t) dx dy) t := by
   have h := ((hX.neg).div hY hy).arctan
   convert! h using 1
-  · unfold angularVelocity
+  · unfold qw
     dsimp only [Pi.div_apply, Pi.neg_apply]
     have hs : X t ^ 2 + Y t ^ 2 ≠ 0 := by nlinarith [sq_pos_of_ne_zero hy, sq_nonneg (X t)]
     field_simp
     ring
 lemma branchArgument_eq_atan_sub_sign {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    branchArgument x y = Real.arctan (y / x) -
+    qe x y = Real.arctan (y / x) -
       Real.pi / 2 * (SignType.sign x : ℝ) * (SignType.sign y : ℝ) := by
-  have hform : branchArgument x y = -Real.arctan ((y / x)⁻¹) := by
-    simp [branchArgument, inv_div, neg_div, Real.arctan_neg]
+  have hform : qe x y = -Real.arctan ((y / x)⁻¹) := by
+    simp [qe, inv_div, neg_div, Real.arctan_neg]
   rw [hform]
   rcases hx.lt_or_gt with hx | hx <;> rcases hy.lt_or_gt with hy | hy
   · rw [Real.arctan_inv_of_pos (div_pos_of_neg_of_neg hy hx), sign_neg hx, sign_neg hy]
@@ -809,7 +809,7 @@ lemma branchArgument_eq_atan_sub_sign {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) 
     norm_num
   · rw [Real.arctan_inv_of_pos (div_pos hy hx), sign_pos hx, sign_pos hy]
     norm_num
-lemma eventually_sign_eq_of_continuousAt {X : ℝ → ℝ} {t : ℝ}
+lemma qv {X : ℝ → ℝ} {t : ℝ}
     (hX : ContinuousAt X t) (hx : X t ≠ 0) :
     ∀ᶠ s in 𝓝 t, SignType.sign (X s) = SignType.sign (X t) := by
   rcases hx.lt_or_gt with hx | hx
@@ -822,7 +822,7 @@ lemma intervalIntegrable_angularVelocity
     (hX : ContinuousOn X (Icc a b)) (hY : ContinuousOn Y (Icc a b))
     (hDX : ContinuousOn DX (Icc a b)) (hDY : ContinuousOn DY (Icc a b))
     (hne : ∀ t ∈ Icc a b, X t ≠ 0 ∨ Y t ≠ 0) :
-    IntervalIntegrable (fun t => angularVelocity (X t) (Y t) (DX t) (DY t)) volume a b := by
+    IntervalIntegrable (fun t => qw (X t) (Y t) (DX t) (DY t)) volume a b := by
   apply ContinuousOn.intervalIntegrable_of_Icc hab
   apply ((hX.mul hDY).sub (hY.mul hDX)).div ((hX.pow 2).add (hY.pow 2))
   intro t ht
@@ -837,52 +837,52 @@ open MeasureTheory Polynomial Complex
 open scoped Topology
 noncomputable section
 namespace Fluctuations.PolynomialCircle
-def unitCircleCurve (p : Polynomial ℂ) (t : ℝ) : ℂ :=
+def qY (p : Polynomial ℂ) (t : ℝ) : ℂ :=
   p.eval (circleMap 0 1 t)
-def unitCircleCurveDerivative (p : Polynomial ℂ) (t : ℝ) : ℂ :=
+def qa (p : Polynomial ℂ) (t : ℝ) : ℂ :=
   (circleMap 0 1 t * I) * p.derivative.eval (circleMap 0 1 t)
 lemma unitCircleCurve_eq_exp (p : Polynomial ℂ) (t : ℝ) :
-    unitCircleCurve p t = p.eval (Complex.exp (I * (t : ℂ))) := by
-  simp [unitCircleCurve, circleMap, mul_comm I]
+    qY p t = p.eval (Complex.exp (I * (t : ℂ))) := by
+  simp [qY, circleMap, mul_comm I]
 lemma hasDerivAt_unitCircleCurve (p : Polynomial ℂ) (t : ℝ) :
-    HasDerivAt (unitCircleCurve p) (unitCircleCurveDerivative p t) t := by
+    HasDerivAt (qY p) (qa p t) t := by
   exact (p.hasDerivAt (circleMap 0 1 t)).scomp t (hasDerivAt_circleMap 0 1 t)
 lemma deriv_unitCircleCurve (p : Polynomial ℂ) (t : ℝ) :
-    deriv (unitCircleCurve p) t = unitCircleCurveDerivative p t :=
+    deriv (qY p) t = qa p t :=
   (hasDerivAt_unitCircleCurve p t).deriv
-lemma continuous_unitCircleCurve (p : Polynomial ℂ) : Continuous (unitCircleCurve p) :=
+lemma continuous_unitCircleCurve (p : Polynomial ℂ) : Continuous (qY p) :=
   p.continuous.comp (continuous_circleMap 0 1)
-lemma continuous_unitCircleCurveDerivative (p : Polynomial ℂ) :
-    Continuous (unitCircleCurveDerivative p) :=
+lemma zj (p : Polynomial ℂ) :
+    Continuous (qa p) :=
   ((continuous_circleMap 0 1).mul_const I).mul
     (p.derivative.continuous.comp (continuous_circleMap 0 1))
 lemma unitCircleCurve_ne_zero (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) (t : ℝ) :
-    unitCircleCurve p t ≠ 0 :=
+    qY p t ≠ 0 :=
   hboundary _ (by simp [norm_circleMap_zero])
-lemma continuous_unitCircle_logDerivative (p : Polynomial ℂ)
+lemma zo (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) :
-    Continuous (fun t => unitCircleCurveDerivative p t / unitCircleCurve p t) :=
-  (continuous_unitCircleCurveDerivative p).div (continuous_unitCircleCurve p)
+    Continuous (fun t => qa p t / qY p t) :=
+  (zj p).div (continuous_unitCircleCurve p)
     (unitCircleCurve_ne_zero p hboundary)
 lemma intervalIntegrable_unitCircle_logDerivative (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) (a b : ℝ) :
-    IntervalIntegrable (fun t => unitCircleCurveDerivative p t / unitCircleCurve p t)
+    IntervalIntegrable (fun t => qa p t / qY p t)
       volume a b :=
-  (continuous_unitCircle_logDerivative p hboundary).intervalIntegrable a b
+  (zo p hboundary).intervalIntegrable a b
 lemma circleIntegral_eq_integral_unitCircle_logDerivative (p : Polynomial ℂ) :
     (∮ z in C(0, 1), p.derivative.eval z / p.eval z) =
-      ∫ t in 0..2 * Real.pi, unitCircleCurveDerivative p t / unitCircleCurve p t := by
+      ∫ t in 0..2 * Real.pi, qa p t / qY p t := by
   unfold circleIntegral
   apply intervalIntegral.integral_congr
   intro t _
-  simp only [deriv_circleMap, smul_eq_mul, unitCircleCurveDerivative, unitCircleCurve]
+  simp only [deriv_circleMap, smul_eq_mul, qa, qY]
   ring
 theorem normalized_integral_unitCircle_argumentRate_eq_closedCount
     (p : Polynomial ℂ) (hp : p ≠ 0)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) :
     (2 * Real.pi)⁻¹ *
-      (∫ t in 0..2 * Real.pi, (deriv (unitCircleCurve p) t / unitCircleCurve p t).im) =
+      (∫ t in 0..2 * Real.pi, (deriv (qY p) t / qY p t).im) =
         ((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) := by
   classical
   simp only [deriv_unitCircleCurve]
@@ -897,69 +897,69 @@ theorem normalized_integral_unitCircle_argumentRate_eq_closedCount
   simp only [← mul_assoc, mul_inv_cancel₀ hc, one_mul] at hi
   rw [hi]
   simp [Complex.mul_im, mul_assoc, Real.pi_ne_zero]
-def phaseVelocity (n : ℕ) : ℂ := -(n : ℂ) / 2 * I
-def phaseFactor (n : ℕ) (t : ℝ) : ℂ :=
-  Complex.exp (phaseVelocity n * (t : ℂ))
+def zK (n : ℕ) : ℂ := -(n : ℂ) / 2 * I
+def za (n : ℕ) (t : ℝ) : ℂ :=
+  Complex.exp (zK n * (t : ℂ))
 lemma phaseFactor_eq_exp (n : ℕ) (t : ℝ) :
-    phaseFactor n t = Complex.exp (-I * (n : ℂ) * (t : ℂ) / 2) := by
-  unfold phaseFactor phaseVelocity
+    za n t = Complex.exp (-I * (n : ℂ) * (t : ℂ) / 2) := by
+  unfold za zK
   congr 1
   ring
 lemma hasDerivAt_phaseFactor (n : ℕ) (t : ℝ) :
-    HasDerivAt (phaseFactor n) (phaseFactor n t * phaseVelocity n) t := by
-  simpa only [phaseFactor, ofRealCLM_apply, ofReal_one, mul_one] using!
-    ((ofRealCLM.hasDerivAt (x := t)).const_mul (phaseVelocity n)).cexp
-lemma phaseFactor_ne_zero (n : ℕ) (t : ℝ) : phaseFactor n t ≠ 0 :=
+    HasDerivAt (za n) (za n t * zK n) t := by
+  simpa only [za, ofRealCLM_apply, ofReal_one, mul_one] using!
+    ((ofRealCLM.hasDerivAt (x := t)).const_mul (zK n)).cexp
+lemma phaseFactor_ne_zero (n : ℕ) (t : ℝ) : za n t ≠ 0 :=
   Complex.exp_ne_zero _
-lemma continuous_phaseFactor (n : ℕ) : Continuous (phaseFactor n) :=
+lemma continuous_phaseFactor (n : ℕ) : Continuous (za n) :=
   continuous_iff_continuousAt.mpr (fun t => (hasDerivAt_phaseFactor n t).continuousAt)
-def rotatedCircleCurve (n : ℕ) (p : Polynomial ℂ) (t : ℝ) : ℂ :=
-  phaseFactor n t * unitCircleCurve p t
-def rotatedCircleCurveDerivative (n : ℕ) (p : Polynomial ℂ) (t : ℝ) : ℂ :=
-  phaseFactor n t * (unitCircleCurveDerivative p t + phaseVelocity n * unitCircleCurve p t)
-lemma hasDerivAt_rotatedCircleCurve (n : ℕ) (p : Polynomial ℂ) (t : ℝ) :
-    HasDerivAt (rotatedCircleCurve n p) (rotatedCircleCurveDerivative n p t) t := by
-  unfold rotatedCircleCurve rotatedCircleCurveDerivative
+def qH (n : ℕ) (p : Polynomial ℂ) (t : ℝ) : ℂ :=
+  za n t * qY p t
+def qV (n : ℕ) (p : Polynomial ℂ) (t : ℝ) : ℂ :=
+  za n t * (qa p t + zK n * qY p t)
+lemma zc (n : ℕ) (p : Polynomial ℂ) (t : ℝ) :
+    HasDerivAt (qH n p) (qV n p t) t := by
+  unfold qH qV
   convert! (hasDerivAt_phaseFactor n t).mul (hasDerivAt_unitCircleCurve p t) using 1
   ring
 lemma deriv_rotatedCircleCurve (n : ℕ) (p : Polynomial ℂ) (t : ℝ) :
-    deriv (rotatedCircleCurve n p) t = rotatedCircleCurveDerivative n p t :=
-  (hasDerivAt_rotatedCircleCurve n p t).deriv
-lemma continuous_rotatedCircleCurveDerivative (n : ℕ) (p : Polynomial ℂ) :
-    Continuous (rotatedCircleCurveDerivative n p) :=
-  (continuous_phaseFactor n).mul ((continuous_unitCircleCurveDerivative p).add
-    ((continuous_unitCircleCurve p).const_mul (phaseVelocity n)))
+    deriv (qH n p) t = qV n p t :=
+  (zc n p t).deriv
+lemma zX (n : ℕ) (p : Polynomial ℂ) :
+    Continuous (qV n p) :=
+  (continuous_phaseFactor n).mul ((zj p).add
+    ((continuous_unitCircleCurve p).const_mul (zK n)))
 lemma rotatedCircleCurve_ne_zero (n : ℕ) (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) (t : ℝ) :
-    rotatedCircleCurve n p t ≠ 0 :=
+    qH n p t ≠ 0 :=
   mul_ne_zero (phaseFactor_ne_zero n t) (unitCircleCurve_ne_zero p hboundary t)
 lemma rotatedCircle_logDerivative_eq (n : ℕ) (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) (t : ℝ) :
-    rotatedCircleCurveDerivative n p t / rotatedCircleCurve n p t =
-      unitCircleCurveDerivative p t / unitCircleCurve p t + phaseVelocity n := by
-  unfold rotatedCircleCurveDerivative rotatedCircleCurve
+    qV n p t / qH n p t =
+      qa p t / qY p t + zK n := by
+  unfold qV qH
   field_simp [phaseFactor_ne_zero n t, unitCircleCurve_ne_zero p hboundary t]
 lemma rotatedCircle_argumentRate_eq (n : ℕ) (p : Polynomial ℂ)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) (t : ℝ) :
-    (deriv (rotatedCircleCurve n p) t / rotatedCircleCurve n p t).im =
-      (deriv (unitCircleCurve p) t / unitCircleCurve p t).im - (n : ℝ) / 2 := by
+    (deriv (qH n p) t / qH n p t).im =
+      (deriv (qY p) t / qY p t).im - (n : ℝ) / 2 := by
   rw [deriv_rotatedCircleCurve, deriv_unitCircleCurve,
     rotatedCircle_logDerivative_eq n p hboundary t]
-  simp [phaseVelocity, Complex.mul_im, sub_eq_add_neg, neg_div]
+  simp [zK, Complex.mul_im, sub_eq_add_neg, neg_div]
 theorem normalized_integral_rotated_argumentRate_eq_closedCount_sub
     (n : ℕ) (p : Polynomial ℂ) (hp : p ≠ 0)
     (hboundary : ∀ z : ℂ, ‖z‖ = 1 → p.eval z ≠ 0) :
     (2 * Real.pi)⁻¹ *
       (∫ t in 0..2 * Real.pi,
-        (deriv (rotatedCircleCurve n p) t / rotatedCircleCurve n p t).im) =
+        (deriv (qH n p) t / qH n p t).im) =
         ((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 := by
   classical
   simp_rw [rotatedCircle_argumentRate_eq n p hboundary]
   have hrate : IntervalIntegrable
-      (fun t => (deriv (unitCircleCurve p) t / unitCircleCurve p t).im)
+      (fun t => (deriv (qY p) t / qY p t).im)
       volume 0 (2 * Real.pi) := by
     simp only [deriv_unitCircleCurve]
-    exact (Complex.continuous_im.comp (continuous_unitCircle_logDerivative p hboundary)).intervalIntegrable _ _
+    exact (Complex.continuous_im.comp (zo p hboundary)).intervalIntegrable _ _
   rw [intervalIntegral.integral_sub hrate (continuous_const.intervalIntegrable _ _),
     intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_sub,
     normalized_integral_unitCircle_argumentRate_eq_closedCount p hp hboundary]
@@ -976,38 +976,38 @@ open MeasureTheory ProbabilityTheory Polynomial Complex
 open scoped BigOperators
 namespace Fluctuations
 noncomputable section
-def centeredFrequency (n : ℕ) (j : Fin (n + 1)) : ℝ := (j.val : ℝ) - n / 2
-lemma centeredFrequency_rev (n : ℕ) (j : Fin (n + 1)) :
-    centeredFrequency n j.rev = -centeredFrequency n j := by
+def qB (n : ℕ) (j : Fin (n + 1)) : ℝ := (j.val : ℝ) - n / 2
+lemma qr (n : ℕ) (j : Fin (n + 1)) :
+    qB n j.rev = -qB n j := by
   have hj : j.val ≤ n := Nat.le_of_lt_succ j.isLt
   have hrev : j.rev.val = n - j.val := by simp only [Fin.val_rev]; omega
-  simp only [centeredFrequency, hrev, Nat.cast_sub hj]
+  simp only [qB, hrev, Nat.cast_sub hj]
   ring
-def centeredCosineSum (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) : ℝ :=
-  ∑ j, a j * Real.cos (centeredFrequency n j * t)
-def centeredSineSum (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) : ℝ :=
-  ∑ j, a j * Real.sin (centeredFrequency n j * t)
+def qN (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) : ℝ :=
+  ∑ j, a j * Real.cos (qB n j * t)
+def qQ (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) : ℝ :=
+  ∑ j, a j * Real.sin (qB n j * t)
 lemma centeredCosineSum_reverse (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) :
-    centeredCosineSum n (fun j => a j.rev) t = centeredCosineSum n a t := by
-  unfold centeredCosineSum
+    qN n (fun j => a j.rev) t = qN n a t := by
+  unfold qN
   have h := Equiv.sum_comp (Fin.revPerm : Fin (n + 1) ≃ Fin (n + 1))
-    (fun j => a j * Real.cos (centeredFrequency n j * t))
-  simpa only [Fin.revPerm_apply, centeredFrequency_rev, neg_mul, Real.cos_neg] using h
+    (fun j => a j * Real.cos (qB n j * t))
+  simpa only [Fin.revPerm_apply, qr, neg_mul, Real.cos_neg] using h
 lemma centeredSineSum_reverse (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) :
-    centeredSineSum n (fun j => a j.rev) t = -centeredSineSum n a t := by
-  unfold centeredSineSum
+    qQ n (fun j => a j.rev) t = -qQ n a t := by
+  unfold qQ
   have h := Equiv.sum_comp (Fin.revPerm : Fin (n + 1) ≃ Fin (n + 1))
-    (fun j => a j * Real.sin (centeredFrequency n j * t))
-  simp only [Fin.revPerm_apply, centeredFrequency_rev, neg_mul, Real.sin_neg,
+    (fun j => a j * Real.sin (qB n j * t))
+  simp only [Fin.revPerm_apply, qr, neg_mul, Real.sin_neg,
     mul_neg, Finset.sum_neg_distrib] at h
   linarith
 lemma rotated_randomPolynomial_eq_exp_sum {Ω : Type*}
     (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) (t : ℝ) :
-    PolynomialCircle.rotatedCircleCurve n (randomPolynomial ξ n ω) t =
+    PolynomialCircle.qH n (zN ξ n ω) t =
       ∑ j : Fin (n + 1), (ξ j.val ω : ℂ) *
-        Complex.exp ((centeredFrequency n j * t : ℝ) * I) := by
-  rw [PolynomialCircle.rotatedCircleCurve, PolynomialCircle.unitCircleCurve_eq_exp]
-  simp only [randomPolynomial, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
+        Complex.exp ((qB n j * t : ℝ) * I) := by
+  rw [PolynomialCircle.qH, PolynomialCircle.unitCircleCurve_eq_exp]
+  simp only [zN, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
   rw [← Fin.sum_univ_eq_sum_range, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -1015,17 +1015,17 @@ lemma rotated_randomPolynomial_eq_exp_sum {Ω : Type*}
   change Complex.exp _ * ((ξ j.val ω : ℂ) * Complex.exp _) = _
   rw [mul_left_comm, ← Complex.exp_add]
   congr 2
-  simp only [PolynomialCircle.phaseVelocity, centeredFrequency, Complex.ofReal_mul,
+  simp only [PolynomialCircle.zK, qB, Complex.ofReal_mul,
     Complex.ofReal_sub, Complex.ofReal_natCast, Complex.ofReal_div, Complex.ofReal_ofNat]
   ring
 lemma rotated_randomPolynomial_coordinates {Ω : Type*}
     (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) (t : ℝ) :
-    (PolynomialCircle.rotatedCircleCurve n (randomPolynomial ξ n ω) t).re =
-      centeredCosineSum n (fun j => ξ j.val ω) t ∧
-    (PolynomialCircle.rotatedCircleCurve n (randomPolynomial ξ n ω) t).im =
-      centeredSineSum n (fun j => ξ j.val ω) t := by
+    (PolynomialCircle.qH n (zN ξ n ω) t).re =
+      qN n (fun j => ξ j.val ω) t ∧
+    (PolynomialCircle.qH n (zN ξ n ω) t).im =
+      qQ n (fun j => ξ j.val ω) t := by
   rw [rotated_randomPolynomial_eq_exp_sum]
-  simp only [centeredCosineSum, centeredSineSum, Complex.re_sum, Complex.im_sum, Complex.mul_re,
+  simp only [qN, qQ, Complex.re_sum, Complex.im_sum, Complex.mul_re,
     Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
     Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero]
   trivial
@@ -1038,69 +1038,69 @@ open MeasureTheory ProbabilityTheory
 open scoped BigOperators
 namespace Fluctuations
 noncomputable section
-def centeredDirichletKernel (n : ℕ) (t : ℝ) : ℝ :=
-  ∑ j : Fin (n + 1), Real.cos (centeredFrequency n j * t)
-lemma centeredDirichletKernel_zero (n : ℕ) : centeredDirichletKernel n 0 = n + 1 := by
-  simp [centeredDirichletKernel]
+def qO (n : ℕ) (t : ℝ) : ℝ :=
+  ∑ j : Fin (n + 1), Real.cos (qB n j * t)
+lemma centeredDirichletKernel_zero (n : ℕ) : qO n 0 = n + 1 := by
+  simp [qO]
 lemma sin_mul_centeredDirichletKernel (n : ℕ) (t : ℝ) :
-    Real.sin (t / 2) * centeredDirichletKernel n t = Real.sin ((n + 1 : ℝ) * t / 2) := by
+    Real.sin (t / 2) * qO n t = Real.sin ((n + 1 : ℝ) * t / 2) := by
   have h := Real.sin_mul_sum_cos (n + 1) t (-(n : ℝ) * t / 2)
   rw [← Fin.sum_univ_eq_sum_range] at h
   have he (j : Fin (n + 1)) : t * (j.val : ℝ) + -(n : ℝ) * t / 2 =
-      centeredFrequency n j * t := by unfold centeredFrequency; ring
+      qB n j * t := by unfold qB; ring
   simp_rw [he] at h
   have hh : (((n + 1 : ℕ) : ℝ) - 1) * t / 2 + -(n : ℝ) * t / 2 = 0 := by
     push_cast
     ring
   rw [hh, Real.cos_zero, mul_one] at h
-  simpa only [centeredDirichletKernel, Nat.cast_add, Nat.cast_one] using h
+  simpa only [qO, Nat.cast_add, Nat.cast_one] using h
 lemma centeredDirichletKernel_eq_quotient (n : ℕ) {t : ℝ} (ht : Real.sin (t / 2) ≠ 0) :
-    centeredDirichletKernel n t = Real.sin ((n + 1 : ℝ) * t / 2) / Real.sin (t / 2) := by
+    qO n t = Real.sin ((n + 1 : ℝ) * t / 2) / Real.sin (t / 2) := by
   apply (eq_div_iff ht).mpr
   rw [mul_comm]
   exact sin_mul_centeredDirichletKernel n t
 lemma abs_centeredDirichletKernel_le_inv_sin (n : ℕ) {t : ℝ}
     (ht : Real.sin (t / 2) ≠ 0) :
-    |centeredDirichletKernel n t| ≤ 1 / |Real.sin (t / 2)| := by
+    |qO n t| ≤ 1 / |Real.sin (t / 2)| := by
   rw [centeredDirichletKernel_eq_quotient n ht, abs_div]
   exact div_le_div_of_nonneg_right (Real.abs_sin_le_one _) (abs_nonneg _)
 lemma centeredCosineGram (n : ℕ) (s t : ℝ) :
-    (∑ j : Fin (n + 1), Real.cos (centeredFrequency n j * s) *
-      Real.cos (centeredFrequency n j * t)) =
-    (centeredDirichletKernel n (s - t) + centeredDirichletKernel n (s + t)) / 2 := by
-  unfold centeredDirichletKernel
+    (∑ j : Fin (n + 1), Real.cos (qB n j * s) *
+      Real.cos (qB n j * t)) =
+    (qO n (s - t) + qO n (s + t)) / 2 := by
+  unfold qO
   rw [← Finset.sum_add_distrib, Finset.sum_div]
   apply Finset.sum_congr rfl
   intro j _
   rw [mul_sub, mul_add, Real.cos_sub, Real.cos_add]
   ring
 lemma centeredSineGram (n : ℕ) (s t : ℝ) :
-    (∑ j : Fin (n + 1), Real.sin (centeredFrequency n j * s) *
-      Real.sin (centeredFrequency n j * t)) =
-    (centeredDirichletKernel n (s - t) - centeredDirichletKernel n (s + t)) / 2 := by
-  unfold centeredDirichletKernel
+    (∑ j : Fin (n + 1), Real.sin (qB n j * s) *
+      Real.sin (qB n j * t)) =
+    (qO n (s - t) - qO n (s + t)) / 2 := by
+  unfold qO
   rw [← Finset.sum_sub_distrib, Finset.sum_div]
   apply Finset.sum_congr rfl
   intro j _
   rw [mul_sub, mul_add, Real.cos_sub, Real.cos_add]
   ring
 lemma centeredCosineNormSq (n : ℕ) (t : ℝ) :
-    (∑ j : Fin (n + 1), Real.cos (centeredFrequency n j * t) ^ 2) =
-      ((n + 1 : ℝ) + centeredDirichletKernel n (2 * t)) / 2 := by
+    (∑ j : Fin (n + 1), Real.cos (qB n j * t) ^ 2) =
+      ((n + 1 : ℝ) + qO n (2 * t)) / 2 := by
   simpa only [← pow_two, sub_self, centeredDirichletKernel_zero, ← two_mul] using
     centeredCosineGram n t t
 lemma centeredSineNormSq (n : ℕ) (t : ℝ) :
-    (∑ j : Fin (n + 1), Real.sin (centeredFrequency n j * t) ^ 2) =
-      ((n + 1 : ℝ) - centeredDirichletKernel n (2 * t)) / 2 := by
+    (∑ j : Fin (n + 1), Real.sin (qB n j * t) ^ 2) =
+      ((n + 1 : ℝ) - qO n (2 * t)) / 2 := by
   simpa only [← pow_two, sub_self, centeredDirichletKernel_zero, ← two_mul] using
     centeredSineGram n t t
 lemma centeredTrigNormSq_lower (n : ℕ) {t : ℝ} (ht : Real.sin t ≠ 0)
     (hbulk : 1 / |Real.sin t| ≤ (n + 1 : ℝ) / 2) :
-    (n + 1 : ℝ) / 4 ≤ ∑ j : Fin (n + 1), Real.cos (centeredFrequency n j * t) ^ 2 ∧
-    (n + 1 : ℝ) / 4 ≤ ∑ j : Fin (n + 1), Real.sin (centeredFrequency n j * t) ^ 2 := by
+    (n + 1 : ℝ) / 4 ≤ ∑ j : Fin (n + 1), Real.cos (qB n j * t) ^ 2 ∧
+    (n + 1 : ℝ) / 4 ≤ ∑ j : Fin (n + 1), Real.sin (qB n j * t) ^ 2 := by
   have hh : Real.sin ((2 * t) / 2) ≠ 0 := by simpa using ht
   have h := abs_centeredDirichletKernel_le_inv_sin n hh
-  have hbound : |centeredDirichletKernel n (2 * t)| ≤ (n + 1 : ℝ) / 2 := by
+  have hbound : |qO n (2 * t)| ≤ (n + 1 : ℝ) / 2 := by
     exact h.trans (by simpa using hbulk)
   rw [centeredCosineNormSq, centeredSineNormSq]
   have := abs_le.mp hbound
@@ -1115,47 +1115,47 @@ open MeasureTheory Set
 open scoped BigOperators NNReal
 namespace Fluctuations.FourierApproximation
 lemma weightedCosine_riemann_error (k n : ℕ) (hn : 0 < n) (u : ℝ) :
-    |(∑ j ∈ Finset.range (n + 1), weightedCosine k u ((j : ℝ) / n)) / n -
-      ∫ t in (0 : ℝ)..1, weightedCosine k u t| ≤ ((k : ℝ) + |u| + 1) / n := by
-  apply (uniform_closed_riemann_error (weightedCosine_lipschitzOn k u) n hn).trans
+    |(∑ j ∈ Finset.range (n + 1), qd k u ((j : ℝ) / n)) / n -
+      ∫ t in (0 : ℝ)..1, qd k u t| ≤ ((k : ℝ) + |u| + 1) / n := by
+  apply (uniform_closed_riemann_error (zp k u) n hn).trans
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
   exact add_le_add (le_refl _) (weightedCosine_abs_le_one k u ⟨by norm_num, le_rfl⟩)
 lemma integral_weightedCosine_zero (u : ℝ) :
-    (∫ t in (0 : ℝ)..1, weightedCosine 0 u t) = sineKernel u := by
+    (∫ t in (0 : ℝ)..1, qd 0 u t) = zq u := by
   by_cases hu : u = 0
   · subst u
-    simp [weightedCosine, sineKernel]
+    simp [qd, zq]
   have hd (t : ℝ) : HasDerivAt (fun t => Real.sin ((t - 1 / 2) * u) / u)
-      (weightedCosine 0 u t) t := by
+      (qd 0 u t) t := by
     have h := ((((hasDerivAt_id t).sub_const (1 / 2)).mul_const u).sin).div_const u
-    simpa [weightedCosine, hu] using h
-  have hi : IntervalIntegrable (weightedCosine 0 u) volume 0 1 := by
+    simpa [qd, hu] using h
+  have hi : IntervalIntegrable (qd 0 u) volume 0 1 := by
     apply ContinuousOn.intervalIntegrable
     simpa only [uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using
-      (weightedCosine_lipschitzOn 0 u).continuousOn
+      (zp 0 u).continuousOn
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hd t) hi
-  rw [h, sineKernel, Real.sinc_of_ne_zero (div_ne_zero hu (by norm_num))]
+  rw [h, zq, Real.sinc_of_ne_zero (div_ne_zero hu (by norm_num))]
   rw [show (1 - 1 / 2 : ℝ) * u = u / 2 by ring,
     show (0 - 1 / 2 : ℝ) * u = -(u / 2) by ring, Real.sin_neg]
   ring
 lemma sum_weightedCosine_zero (n : ℕ) (hn : 0 < n) (u : ℝ) :
-    (∑ j ∈ Finset.range (n + 1), weightedCosine 0 u ((j : ℝ) / n)) =
-      centeredDirichletKernel n (u / n) := by
+    (∑ j ∈ Finset.range (n + 1), qd 0 u ((j : ℝ) / n)) =
+      qO n (u / n) := by
   have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   rw [← Fin.sum_univ_eq_sum_range]
-  unfold centeredDirichletKernel
+  unfold qO
   apply Finset.sum_congr rfl
   intro j _
-  simp only [weightedCosine, pow_zero, one_mul, centeredFrequency]
+  simp only [qd, pow_zero, one_mul, qB]
   congr 1
   field_simp
 lemma scaled_centeredDirichletKernel_error_global (n : ℕ) (hn : 0 < n) (u : ℝ) :
-    |(n : ℝ)⁻¹ * centeredDirichletKernel n (u / n) - sineKernel u| ≤
+    |(n : ℝ)⁻¹ * qO n (u / n) - zq u| ≤
       (1 + |u|) / n := by
   have h := weightedCosine_riemann_error 0 n hn u
   rw [sum_weightedCosine_zero n hn u, integral_weightedCosine_zero] at h
   calc
-    _ = |centeredDirichletKernel n (u / n) / (n : ℝ) - sineKernel u| := by congr 1; ring
+    _ = |qO n (u / n) / (n : ℝ) - zq u| := by congr 1; ring
     _ ≤ ((0 : ℝ) + |u| + 1) / n := by simpa only [Nat.cast_zero] using h
     _ = _ := by ring
 end Fluctuations.FourierApproximation
@@ -1248,9 +1248,9 @@ lemma frequency_power_total_variation (k n : ℕ) (hn : 0 < n) :
     exact ⟨by positivity, (div_le_one hn0).mpr (by exact_mod_cast hj)⟩
   have hterm (j : ℕ) (hj : j < n) :
       |(((j + 1 : ℕ) : ℝ) / n - 1 / 2) ^ k - ((j : ℝ) / n - 1 / 2) ^ k| ≤ (k : ℝ) / n := by
-    have h := (weightedCosine_lipschitzOn k 0).dist_le_mul
+    have h := (zp k 0).dist_le_mul
       (((j+1 : ℕ) : ℝ) / n) (hmem (by omega)) ((j : ℝ) / n) (hmem (by omega))
-    simp only [weightedCosine, mul_zero, Real.cos_zero, mul_one, abs_zero, add_zero,
+    simp only [qd, mul_zero, Real.cos_zero, mul_one, abs_zero, add_zero,
       Real.dist_eq] at h
     have he : (((j+1 : ℕ) : ℝ) / n) - ((j : ℝ) / n) = 1 / n := by push_cast; ring
     rw [he, abs_of_pos (by positivity : (0 : ℝ) < 1 / n)] at h
@@ -1272,14 +1272,14 @@ lemma frequency_weighted_sum_bound (g : ℕ → ℝ) (k n : ℕ) (hn : 0 < n) {M
   exact pow_le_one₀ (abs_nonneg _) (by norm_num)
 lemma abs_weightedCosine_sum_decay (k n : ℕ) (hn : 0 < n) (u : ℝ)
     (hu : Real.sin ((u / (n : ℝ)) / 2) ≠ 0) :
-    |(∑ j ∈ Finset.range (n + 1), weightedCosine k u ((j : ℝ) / n)) / n| ≤
+    |(∑ j ∈ Finset.range (n + 1), qd k u ((j : ℝ) / n)) / n| ≤
       ((k : ℝ) + 1) / ((n : ℝ) * |Real.sin ((u / n) / 2)|) := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr hn
-  have heq : (∑ j ∈ Finset.range (n + 1), weightedCosine k u ((j : ℝ) / n)) =
+  have heq : (∑ j ∈ Finset.range (n + 1), qd k u ((j : ℝ) / n)) =
       ∑ j ∈ Finset.range (n+1), ((j : ℝ) / n - 1 / 2) ^ k * Real.cos ((u / n) * j + (-u / 2)) := by
     apply Finset.sum_congr rfl
     intro j _
-    unfold weightedCosine
+    unfold qd
     congr 2
     ring
   rw [heq, abs_div, abs_of_pos hn0]
@@ -1310,7 +1310,7 @@ lemma scaled_sine_denominator_lower (n : ℕ) (hn : 0 < n) {ε u : ℝ}
   exact (div_le_iff₀ hn0).mp hb |>.trans_eq (mul_comm _ _)
 lemma abs_weightedCosine_sum_bulk_decay (k n : ℕ) (hn : 0 < n) {ε u : ℝ}
     (hε : 0 < ε) (hlo : ε ≤ |u|) (hhi : |u| ≤ 2 * Real.pi * n - ε) :
-    |(∑ j ∈ Finset.range (n + 1), weightedCosine k u ((j : ℝ) / n)) / n| ≤
+    |(∑ j ∈ Finset.range (n + 1), qd k u ((j : ℝ) / n)) / n| ≤
       Real.pi * ((k : ℝ) + 1) / ε := by
   have hden := scaled_sine_denominator_lower n hn hε hlo hhi
   have hd : 0 < (n : ℝ) * |Real.sin ((u / n) / 2)| :=
@@ -1333,17 +1333,17 @@ open Set
 open scoped BigOperators
 namespace Fluctuations.NormalizedTrigKernel
 open FourierApproximation
-def scaledDirichlet (n : ℕ) (u : ℝ) : ℝ :=
-  (n : ℝ)⁻¹ * centeredDirichletKernel n (u / n)
+def qb (n : ℕ) (u : ℝ) : ℝ :=
+  (n : ℝ)⁻¹ * qO n (u / n)
 lemma scaledDirichlet_error (n : ℕ) (hn : 0 < n) (u : ℝ) :
-    |scaledDirichlet n u - sineKernel u| ≤ (1 + |u|) / n :=
+    |qb n u - zq u| ≤ (1 + |u|) / n :=
   scaled_centeredDirichletKernel_error_global n hn u
 lemma scaledDirichlet_bulk_bound (n : ℕ) (hn : 0 < n) {ε u : ℝ}
     (hε : 0 < ε) (hlo : ε ≤ |u|) (hhi : |u| ≤ 2 * Real.pi * n - ε) :
-    |scaledDirichlet n u| ≤ Real.pi / ε := by
+    |qb n u| ≤ Real.pi / ε := by
   have h := abs_weightedCosine_sum_bulk_decay 0 n hn hε hlo hhi
   rw [sum_weightedCosine_zero n hn u] at h
-  simpa [scaledDirichlet, div_eq_mul_inv, mul_comm] using h
+  simpa [qb, div_eq_mul_inv, mul_comm] using h
 end Fluctuations.NormalizedTrigKernel
 end
 end
@@ -1355,36 +1355,36 @@ open scoped BigOperators
 namespace Fluctuations.SineEvaluationGram
 open NormalizedTrigKernel
 def offset (i : Fin 8) : ℝ := 2 * Real.pi * (i.val + 1)
-def coefficient (n : ℕ) (x : ℝ) (j : Fin (n+1)) : EuclideanSpace ℝ (Fin 8) :=
-  WithLp.toLp 2 (fun i => Real.sin (centeredFrequency n j * ((x + offset i) / n)))
+def qk (n : ℕ) (x : ℝ) (j : Fin (n+1)) : EuclideanSpace ℝ (Fin 8) :=
+  WithLp.toLp 2 (fun i => Real.sin (qB n j * ((x + offset i) / n)))
 def gram (n : ℕ) (x : ℝ) (i l : Fin 8) : ℝ :=
-  (∑ j, coefficient n x j i * coefficient n x j l) / n
-lemma offset_bounds (i : Fin 8) : 2*Real.pi ≤ offset i ∧ offset i ≤ 16*Real.pi := by
+  (∑ j, qk n x j i * qk n x j l) / n
+lemma zC (i : Fin 8) : 2*Real.pi ≤ offset i ∧ offset i ≤ 16*Real.pi := by
   have hi : (i.val : ℝ) ≤ 7 := by exact_mod_cast (show i.val ≤ 7 by omega)
   have hi0 : (0 : ℝ) ≤ i.val := Nat.cast_nonneg _
   dsimp [offset]
   constructor <;> nlinarith [Real.pi_pos]
 lemma offset_sub_bound (i l : Fin 8) : |offset i - offset l| ≤ 14*Real.pi := by
-  have hi := offset_bounds i
-  have hl := offset_bounds l
+  have hi := zC i
+  have hl := zC l
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 lemma offset_add_bound (i l : Fin 8) : |offset i + offset l| ≤ 32*Real.pi := by
-  have hi := offset_bounds i
-  have hl := offset_bounds l
+  have hi := zC i
+  have hl := zC l
   rw [abs_of_pos (by linarith [Real.pi_pos] : 0 < offset i + offset l)]
   linarith
 lemma sineKernel_two_pi_int (k : ℤ) :
-    sineKernel (2*Real.pi*k) = if k = 0 then 1 else 0 := by
+    zq (2*Real.pi*k) = if k = 0 then 1 else 0 := by
   by_cases hk : k = 0
-  · simp [hk, sineKernel]
+  · simp [hk, zq]
   · have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk
     simp only [hk, ite_false]
-    rw [sineKernel,
+    rw [zq,
       show 2*Real.pi*(k : ℝ)/2 = (k : ℝ)*Real.pi by ring,
       Real.sinc_of_ne_zero (mul_ne_zero hk' Real.pi_ne_zero), Real.sin_int_mul_pi]
     simp
 lemma sineKernel_offset_sub (i l : Fin 8) :
-    sineKernel (offset i - offset l) = if i = l then 1 else 0 := by
+    zq (offset i - offset l) = if i = l then 1 else 0 := by
   have he : offset i - offset l = 2*Real.pi*(((i.val : ℤ)-l.val : ℤ) : ℝ) := by
     dsimp [offset]
     push_cast
@@ -1393,7 +1393,7 @@ lemma sineKernel_offset_sub (i l : Fin 8) :
   have hi : (i.val : ℤ) - l.val = 0 ↔ i = l := by
     rw [sub_eq_zero, Int.natCast_inj, Fin.val_inj]
   simp only [hi]
-lemma sineKernel_offset_add (i l : Fin 8) : sineKernel (offset i + offset l) = 0 := by
+lemma sineKernel_offset_add (i l : Fin 8) : zq (offset i + offset l) = 0 := by
   have he : offset i + offset l = 2*Real.pi*(((i.val : ℤ)+l.val+2 : ℤ) : ℝ) := by
     dsimp [offset]
     push_cast
@@ -1401,31 +1401,31 @@ lemma sineKernel_offset_add (i l : Fin 8) : sineKernel (offset i + offset l) = 0
   rw [he, sineKernel_two_pi_int]
   simp only [show (i.val : ℤ)+l.val+2 ≠ 0 by omega, ite_false]
 lemma scaledDirichlet_two_pi_shift (n : ℕ) (hn : 0 < n) (u : ℝ) :
-    scaledDirichlet n (2*Real.pi*n + u) = (-1 : ℝ)^n * scaledDirichlet n u := by
+    qb n (2*Real.pi*n + u) = (-1 : ℝ)^n * qb n u := by
   have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   have he (j : Fin (n+1)) :
-      centeredFrequency n j * ((2*Real.pi*n+u)/n) =
-        (centeredFrequency n j * (u/n) + j.val*(2*Real.pi)) - n*Real.pi := by
-    dsimp [centeredFrequency]
+      qB n j * ((2*Real.pi*n+u)/n) =
+        (qB n j * (u/n) + j.val*(2*Real.pi)) - n*Real.pi := by
+    dsimp [qB]
     field_simp
     ring
-  simp only [scaledDirichlet, centeredDirichletKernel, he,
+  simp only [qb, qO, he,
     Real.cos_sub_nat_mul_pi, Real.cos_add_nat_mul_two_pi, ← Finset.mul_sum]
   ring
 lemma gram_formula (n : ℕ) (x : ℝ) (i l : Fin 8) :
     gram n x i l =
-      (scaledDirichlet n (offset i-offset l) -
-        scaledDirichlet n (2*x+offset i+offset l))/2 := by
+      (qb n (offset i-offset l) -
+        qb n (2*x+offset i+offset l))/2 := by
   have h := centeredSineGram n ((x+offset i)/n) ((x+offset l)/n)
-  change (∑ j, coefficient n x j i * coefficient n x j l) = _ at h
+  change (∑ j, qk n x j i * qk n x j l) = _ at h
   rw [show (x+offset i)/n - (x+offset l)/n = (offset i-offset l)/n by ring,
     show (x+offset i)/n + (x+offset l)/n = (2*x+offset i+offset l)/n by ring] at h
   unfold gram
-  rw [h, scaledDirichlet, scaledDirichlet]
+  rw [h, qb, qb]
   ring
 lemma coefficient_norm_le (n : ℕ) (x : ℝ) (j : Fin (n+1)) :
-    ‖coefficient n x j‖ ≤ 8 := by
-  have hsq : ‖coefficient n x j‖^2 ≤ 8 := by
+    ‖qk n x j‖ ≤ 8 := by
+  have hsq : ‖qk n x j‖^2 ≤ 8 := by
     rw [EuclideanSpace.norm_sq_eq]
     calc
       _ ≤ ∑ _i : Fin 8, (1 : ℝ) := by
@@ -1434,26 +1434,26 @@ lemma coefficient_norm_le (n : ℕ) (x : ℝ) (j : Fin (n+1)) :
         change |Real.sin _|^2 ≤ 1
         exact pow_le_one₀ (abs_nonneg _) (Real.abs_sin_le_one _)
       _ = 8 := by norm_num
-  nlinarith [norm_nonneg (coefficient n x j)]
+  nlinarith [norm_nonneg (qk n x j)]
 lemma scaledDirichlet_offset_sub_error (n : ℕ) (hn : 0 < n) (i l : Fin 8) :
-    |scaledDirichlet n (offset i-offset l) - (if i=l then 1 else 0)| ≤
+    |qb n (offset i-offset l) - (if i=l then 1 else 0)| ≤
       (1+14*Real.pi)/n := by
   rw [← sineKernel_offset_sub]
   apply (scaledDirichlet_error n hn _).trans
   exact div_le_div_of_nonneg_right
     (add_le_add le_rfl (offset_sub_bound i l)) (Nat.cast_nonneg n)
-lemma scaledDirichlet_offset_add_bound (n : ℕ) (hn : 0 < n) (i l : Fin 8) :
-    |scaledDirichlet n (offset i+offset l)| ≤ (1+32*Real.pi)/n := by
+lemma zu (n : ℕ) (hn : 0 < n) (i l : Fin 8) :
+    |qb n (offset i+offset l)| ≤ (1+32*Real.pi)/n := by
   have h := scaledDirichlet_error n hn (offset i+offset l)
   rw [sineKernel_offset_add, sub_zero] at h
   exact h.trans (div_le_div_of_nonneg_right
     (add_le_add le_rfl (offset_add_bound i l)) (Nat.cast_nonneg n))
 lemma gram_entry_error (n : ℕ) (hn : 0 < n) (x B : ℝ) (i l : Fin 8)
-    (hB : |scaledDirichlet n (2*x+offset i+offset l)| ≤ B) :
+    (hB : |qb n (2*x+offset i+offset l)| ≤ B) :
     |gram n x i l - (if i=l then 1/2 else 0)| ≤ ((1+14*Real.pi)/n+B)/2 := by
   have he : gram n x i l - (if i=l then 1/2 else 0) =
-      ((scaledDirichlet n (offset i-offset l) - (if i=l then 1 else 0)) -
-        scaledDirichlet n (2*x+offset i+offset l))/2 := by
+      ((qb n (offset i-offset l) - (if i=l then 1 else 0)) -
+        qb n (2*x+offset i+offset l))/2 := by
     rw [gram_formula]
     split_ifs <;> ring
   rw [he, abs_div, abs_of_pos (by norm_num : (0 : ℝ)<2)]
@@ -1464,16 +1464,16 @@ lemma gram_bulk_entry_bound (n : ℕ) (hn : 0 < n)
     (hx : x ∈ Set.Icc (256*Real.pi) (Real.pi*n-256*Real.pi)) (i l : Fin 8) :
     |gram n x i l - (if i=l then 1/2 else 0)| ≤ 1/256 := by
   have harg : 0 < 2*x+offset i+offset l := by
-    have hi := offset_bounds i
-    have hl := offset_bounds l
+    have hi := zC i
+    have hl := zC l
     nlinarith [hx.1, Real.pi_pos]
-  have hreflect : |scaledDirichlet n (2*x+offset i+offset l)| ≤ 1/256 := by
+  have hreflect : |qb n (2*x+offset i+offset l)| ≤ 1/256 := by
     have h := scaledDirichlet_bulk_bound n hn (ε := 256*Real.pi)
       (u := 2*x+offset i+offset l) (by positivity) (by
         rw [abs_of_pos harg]
-        nlinarith [hx.1, (offset_bounds i).1, (offset_bounds l).1, Real.pi_pos]) (by
+        nlinarith [hx.1, (zC i).1, (zC l).1, Real.pi_pos]) (by
         rw [abs_of_pos harg]
-        nlinarith [hx.2, (offset_bounds i).2, (offset_bounds l).2, Real.pi_pos])
+        nlinarith [hx.2, (zC i).2, (zC l).2, Real.pi_pos])
     convert! h using 1
     field_simp
   have hnonosc : (1+14*Real.pi)/(n : ℝ) ≤ 1/256 := by
@@ -1485,13 +1485,13 @@ lemma gram_endpoint_entry_bound (n : ℕ) (hn : 0 < n)
     (hlarge : 256*(1+23*Real.pi) ≤ (n : ℝ)) (x : ℝ)
     (hx : x=0 ∨ x=Real.pi*n) (i l : Fin 8) :
     |gram n x i l - (if i=l then 1/2 else 0)| ≤ 1/256 := by
-  have hreflect : |scaledDirichlet n (2*x+offset i+offset l)| ≤ (1+32*Real.pi)/n := by
+  have hreflect : |qb n (2*x+offset i+offset l)| ≤ (1+32*Real.pi)/n := by
     rcases hx with rfl | rfl
-    · simpa using scaledDirichlet_offset_add_bound n hn i l
+    · simpa using zu n hn i l
     · rw [show 2*(Real.pi*(n : ℝ))+offset i+offset l =
         2*Real.pi*n+(offset i+offset l) by ring, scaledDirichlet_two_pi_shift n hn]
       simpa only [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul] using
-        scaledDirichlet_offset_add_bound n hn i l
+        zu n hn i l
   apply (gram_entry_error n hn x ((1+32*Real.pi)/n) i l hreflect).trans
   rw [show ((1+14*Real.pi)/(n : ℝ)+(1+32*Real.pi)/n)/2 =
     (1+23*Real.pi)/n by ring, div_le_iff₀ (Nat.cast_pos.mpr hn)]
@@ -1507,10 +1507,10 @@ lemma gram_entry_bound (n : ℕ) (hn : 0 < n)
   · exact gram_endpoint_entry_bound n hn hlarge x (Or.inr hx) i l
   · exact gram_bulk_entry_bound n hn hlarge x hx i l
 lemma gram_quadratic (n : ℕ) (x : ℝ) (u : EuclideanSpace ℝ (Fin 8)) :
-    (∑ j, (inner ℝ (coefficient n x j) u)^2)/n =
+    (∑ j, (inner ℝ (qk n x j) u)^2)/n =
       ∑ i, ∑ l, u i * gram n x i l * u l := by
-  have hs (j : Fin (n+1)) : (inner ℝ (coefficient n x j) u)^2 =
-      ∑ i, ∑ l, u i * (coefficient n x j i * coefficient n x j l) * u l := by
+  have hs (j : Fin (n+1)) : (inner ℝ (qk n x j) u)^2 =
+      ∑ i, ∑ l, u i * (qk n x j i * qk n x j l) * u l := by
     rw [EuclideanSpace.inner_eq_star_dotProduct]
     simp only [dotProduct, Pi.star_apply, star_trivial, pow_two, sum_mul_sum]
     apply sum_congr rfl
@@ -1532,7 +1532,7 @@ lemma gram_quadratic (n : ℕ) (x : ℝ) (u : EuclideanSpace ℝ (Fin 8)) :
 theorem coefficient_gram_lower (n : ℕ) (hn : 0 < n)
     (hlarge : 256*(1+23*Real.pi) ≤ (n : ℝ)) (x : ℝ)
     (hx : AdmissibleBase n x) (u : EuclideanSpace ℝ (Fin 8)) :
-    (1/4 : ℝ)*n*‖u‖^2 ≤ ∑ j, (inner ℝ (coefficient n x j) u)^2 := by
+    (1/4 : ℝ)*n*‖u‖^2 ≤ ∑ j, (inner ℝ (qk n x j) u)^2 := by
   have hdiag : (∑ i, ∑ l : Fin 8, u i*(if i=l then (1/2 : ℝ) else 0)*u l) =
       ‖u‖^2/2 := by
     rw [EuclideanSpace.norm_sq_eq, sum_div]
@@ -1541,7 +1541,7 @@ theorem coefficient_gram_lower (n : ℕ) (hn : 0 < n)
     apply sum_congr rfl
     intro i _
     ring
-  have heq : (∑ j, (inner ℝ (coefficient n x j) u)^2)/n - ‖u‖^2/2 =
+  have heq : (∑ j, (inner ℝ (qk n x j) u)^2)/n - ‖u‖^2/2 =
       ∑ i, ∑ l, u i*(gram n x i l-(if i=l then (1/2 : ℝ) else 0))*u l := by
     rw [gram_quadratic]
     simp only [mul_sub, sub_mul, sum_sub_distrib]
@@ -1555,7 +1555,7 @@ theorem coefficient_gram_lower (n : ℕ) (hn : 0 < n)
     exact mul_le_mul
       (mul_le_mul hi (gram_entry_bound n hn hlarge x hx i l) (abs_nonneg _) (norm_nonneg _))
       hl (abs_nonneg _) (by positivity)
-  have herr : |(∑ j, (inner ℝ (coefficient n x j) u)^2)/n - ‖u‖^2/2| ≤
+  have herr : |(∑ j, (inner ℝ (qk n x j) u)^2)/n - ‖u‖^2/2| ≤
       ‖u‖^2/4 := by
     rw [heq]
     calc
@@ -1566,7 +1566,7 @@ theorem coefficient_gram_lower (n : ℕ) (hn : 0 < n)
       _ ≤ ∑ _i : Fin 8, ∑ _l : Fin 8, ‖u‖*(1/256)*‖u‖ :=
         sum_le_sum (fun i _ => sum_le_sum (fun l _ => hterm i l))
       _ = _ := by simp; ring
-  have hlow : ‖u‖^2/4 ≤ (∑ j, (inner ℝ (coefficient n x j) u)^2)/n := by
+  have hlow : ‖u‖^2/4 ≤ (∑ j, (inner ℝ (qk n x j) u)^2)/n := by
     have h := (abs_le.mp herr).1
     linarith
   have h := (le_div_iff₀ (Nat.cast_pos.mpr hn)).mp hlow
@@ -2062,13 +2062,13 @@ section
 open Finset
 open scoped BigOperators
 namespace Fluctuations.SignProductChain
-def chainPrefix {q : ℕ} (p : Equiv.Perm (Fin q)) (k : ℕ) : Finset (Fin q) :=
+def ze {q : ℕ} (p : Equiv.Perm (Fin q)) (k : ℕ) : Finset (Fin q) :=
   (univ.filter (fun j => j.val < k)).map p.toEmbedding
-def chainPerms {q : ℕ} (s : Finset (Fin q)) : Finset (Equiv.Perm (Fin q)) :=
-  univ.filter (fun p => chainPrefix p s.card = s)
+def zR {q : ℕ} (s : Finset (Fin q)) : Finset (Equiv.Perm (Fin q)) :=
+  univ.filter (fun p => ze p s.card = s)
 theorem card_chainPrefix {q k : ℕ} (p : Equiv.Perm (Fin q)) (hk : k ≤ q) :
-    (chainPrefix p k).card = k := by
-  rw [chainPrefix, card_map]
+    (ze p k).card = k := by
+  rw [ze, card_map]
   symm
   calc
     k = (univ : Finset (Fin k)).card := (card_fin k).symm
@@ -2081,25 +2081,25 @@ theorem card_chainPrefix {q k : ℕ} (p : Equiv.Perm (Fin q)) (hk : k ≤ q) :
       · intro j hj
         exact ⟨⟨j.val, (mem_filter.mp hj).2⟩, mem_univ _, rfl⟩
 theorem chainPrefix_mono {q : ℕ} (p : Equiv.Perm (Fin q)) {k l : ℕ} (hkl : k ≤ l) :
-    chainPrefix p k ⊆ chainPrefix p l := by
+    ze p k ⊆ ze p l := by
   apply map_subset_map.mpr
   intro j hj
   exact mem_filter.mpr ⟨mem_univ _, lt_of_lt_of_le (mem_filter.mp hj).2 hkl⟩
 theorem comparable_of_mem_chainPerms {q : ℕ} {s t : Finset (Fin q)}
-    {p : Equiv.Perm (Fin q)} (hs : p ∈ chainPerms s) (ht : p ∈ chainPerms t) :
+    {p : Equiv.Perm (Fin q)} (hs : p ∈ zR s) (ht : p ∈ zR t) :
     s ⊆ t ∨ t ⊆ s := by
   obtain h | h := le_total s.card t.card
   · exact Or.inl ((mem_filter.mp hs).2 ▸ (mem_filter.mp ht).2 ▸ chainPrefix_mono p h)
   · exact Or.inr ((mem_filter.mp ht).2 ▸ (mem_filter.mp hs).2 ▸ chainPrefix_mono p h)
 theorem chainPrefix_trans {q : ℕ} (p e : Equiv.Perm (Fin q)) (k : ℕ) :
-    chainPrefix (p.trans e) k = (chainPrefix p k).map e.toEmbedding := by
-  simp [chainPrefix, map_map]
+    ze (p.trans e) k = (ze p k).map e.toEmbedding := by
+  simp [ze, map_map]
 theorem card_chainPerms_eq {q : ℕ} (s t : Finset (Fin q)) (hst : s.card = t.card) :
-    (chainPerms s).card = (chainPerms t).card := by
+    (zR s).card = (zR t).card := by
   obtain ⟨e, he⟩ := Equiv.Perm.exists_map_finset_eq s t hst
   apply card_bij (fun p _ => p.trans e)
   · intro p hp
-    simp only [chainPerms, mem_filter, mem_univ, true_and] at hp ⊢
+    simp only [zR, mem_filter, mem_univ, true_and] at hp ⊢
     rw [chainPrefix_trans, ← hst, hp, he]
   · intro p hp p' hp' h
     apply Equiv.ext
@@ -2107,26 +2107,26 @@ theorem card_chainPerms_eq {q : ℕ} (s t : Finset (Fin q)) (hst : s.card = t.ca
     exact e.injective (Equiv.congr_fun h j)
   · intro p hp
     refine ⟨p.trans e.symm, ?_, ?_⟩
-    · simp only [chainPerms, mem_filter, mem_univ, true_and] at hp ⊢
+    · simp only [zR, mem_filter, mem_univ, true_and] at hp ⊢
       rw [chainPrefix_trans, hst, hp, ← he]
       simp [map_map]
     · ext j
       simp
 theorem chainPerms_mul_choose {q : ℕ} (s : Finset (Fin q)) :
-    (chainPerms s).card * q.choose s.card = q.factorial := by
-  have hcard : ∀ p : Equiv.Perm (Fin q), (chainPrefix p s.card).card = s.card :=
+    (zR s).card * q.choose s.card = q.factorial := by
+  have hcard : ∀ p : Equiv.Perm (Fin q), (ze p s.card).card = s.card :=
     fun p => card_chainPrefix p (by simpa using s.card_le_univ)
   have h := card_eq_sum_card_fiberwise
     (s := (univ : Finset (Equiv.Perm (Fin q))))
     (t := powersetCard s.card (univ : Finset (Fin q)))
-    (f := fun p => chainPrefix p s.card) (by
+    (f := fun p => ze p s.card) (by
       intro p hp
       exact mem_powersetCard.mpr ⟨subset_univ _, hcard p⟩)
   have hsum : (∑ t ∈ powersetCard s.card (univ : Finset (Fin q)),
-      (univ.filter (fun p : Equiv.Perm (Fin q) => chainPrefix p s.card = t)).card) =
-      q.choose s.card * (chainPerms s).card := by
+      (univ.filter (fun p : Equiv.Perm (Fin q) => ze p s.card = t)).card) =
+      q.choose s.card * (zR s).card := by
     calc
-      _ = (powersetCard s.card (univ : Finset (Fin q))).card * (chainPerms s).card := by
+      _ = (powersetCard s.card (univ : Finset (Fin q))).card * (zR s).card := by
         apply sum_const_nat
         intro t ht
         have hts : t.card = s.card := (mem_powersetCard.mp ht).2
@@ -2141,7 +2141,7 @@ theorem product_chain_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
     F.card ≤ ∏ i, (q i).choose (q i / 2) := by
   classical
   let C : (∀ i, Finset (Fin (q i))) → Finset (∀ i, Equiv.Perm (Fin (q i))) :=
-    fun s => Fintype.piFinset (fun i => chainPerms (s i))
+    fun s => Fintype.piFinset (fun i => zR (s i))
   have hdisjoint : (F : Set (∀ i, Finset (Fin (q i)))).PairwiseDisjoint C := by
     intro s hs t ht hst
     apply disjoint_left.mpr
@@ -2151,13 +2151,13 @@ theorem product_chain_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
     intro i
     exact comparable_of_mem_chainPerms
       (Fintype.mem_piFinset.mp hps i) (Fintype.mem_piFinset.mp hpt i)
-  have htotal : (∑ s ∈ F, ∏ i, (chainPerms (s i)).card) ≤ ∏ i, (q i).factorial := by
+  have htotal : (∑ s ∈ F, ∏ i, (zR (s i)).card) ≤ ∏ i, (q i).factorial := by
     have h := (F.biUnion C).card_le_univ
     rw [card_biUnion hdisjoint] at h
     simpa [C, Fintype.card_piFinset, Fintype.card_pi, Fintype.card_perm] using h
   have hpoint (s : ∀ i, Finset (Fin (q i))) :
       (∏ i, (q i).factorial) ≤
-        (∏ i, (chainPerms (s i)).card) * (∏ i, (q i).choose (q i / 2)) := by
+        (∏ i, (zR (s i)).card) * (∏ i, (q i).choose (q i / 2)) := by
     rw [← prod_mul_distrib]
     apply prod_le_prod (fun _ _ => Nat.zero_le _)
     intro i hi
@@ -2167,9 +2167,9 @@ theorem product_chain_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
       (∏ i, (q i).factorial) * (∏ i, (q i).choose (q i / 2)) := by
     calc
       F.card * (∏ i, (q i).factorial) = ∑ _s ∈ F, ∏ i, (q i).factorial := by simp
-      _ ≤ ∑ s ∈ F, (∏ i, (chainPerms (s i)).card) *
+      _ ≤ ∑ s ∈ F, (∏ i, (zR (s i)).card) *
           (∏ i, (q i).choose (q i / 2)) := sum_le_sum (fun s _ => hpoint s)
-      _ = (∑ s ∈ F, ∏ i, (chainPerms (s i)).card) *
+      _ = (∑ s ∈ F, ∏ i, (zR (s i)).card) *
           (∏ i, (q i).choose (q i / 2)) := (sum_mul _ _ _).symm
       _ ≤ _ := Nat.mul_le_mul_right _ htotal
   have hpos : 0 < ∏ i, (q i).factorial := prod_pos (fun i _ => Nat.factorial_pos _)
@@ -2232,7 +2232,7 @@ theorem comparable_sum_error {α : Type*} [DecidableEq α]
   · have h := haux t s hts
     have hc : (t.card : ℝ) ≤ s.card := by exact_mod_cast card_le_card hts
     simpa only [abs_of_nonneg (sub_nonneg.mpr hc)] using h
-def subsetSum {ι : Type*} [Fintype ι] (q : ι → ℕ)
+def zf {ι : Type*} [Fintype ι] (q : ι → ℕ)
     (a : ∀ i, Fin (q i) → ι → ℝ) (s : ∀ i, Finset (Fin (q i))) (l : ι) : ℝ :=
   ∑ i, ∑ j ∈ s i, a i j l
 theorem near_coordinate_separation {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -2241,7 +2241,7 @@ theorem near_coordinate_separation {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ha : ∀ i j l, |a i j l - (if i = l then 1 else 0)| ≤ ε)
     (s t : ∀ i, Finset (Fin (q i))) (hst : s ≠ t)
     (hcomp : ∀ i, s i ⊆ t i ∨ t i ⊆ s i) :
-    ∃ l, 3 / 4 ≤ |subsetSum q a s l - subsetSum q a t l| := by
+    ∃ l, 3 / 4 ≤ |zf q a s l - zf q a t l| := by
   classical
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hst
   have hcards : (s i).card ≠ (t i).card := by
@@ -2263,13 +2263,13 @@ theorem near_coordinate_separation {ι : Type*} [Fintype ι] [DecidableEq ι]
       linarith
   obtain ⟨l, hl, hmax⟩ := exists_max_image univ (fun j => |Δ j|) ⟨i, mem_univ i⟩
   have hD : 1 ≤ |Δ l| := hΔi.trans (hmax i (mem_univ i))
-  have he : |subsetSum q a s l - subsetSum q a t l - Δ l| ≤
+  have he : |zf q a s l - zf q a t l - Δ l| ≤
       ε * (Fintype.card ι) * |Δ l| := by
     calc
       _ = |∑ i, (((∑ j ∈ s i, a i j l) - (∑ j ∈ t i, a i j l)) -
           Δ i * (if i = l then 1 else 0))| := by
         congr 1
-        simp [sum_sub_distrib, subsetSum, mul_ite]
+        simp [sum_sub_distrib, zf, mul_ite]
       _ ≤ ∑ i, |((∑ j ∈ s i, a i j l) - (∑ j ∈ t i, a i j l)) -
           Δ i * (if i = l then 1 else 0)| := abs_sum_le_sum_abs _ _
       _ ≤ ∑ i, ε * |Δ i| := by
@@ -2282,20 +2282,20 @@ theorem near_coordinate_separation {ι : Type*} [Fintype ι] [DecidableEq ι]
         intro i hi
         exact mul_le_mul_of_nonneg_left (hmax i hi) hε
       _ = _ := by simp; ring
-  have he' : |subsetSum q a s l - subsetSum q a t l - Δ l| ≤ |Δ l| / 4 :=
+  have he' : |zf q a s l - zf q a t l - Δ l| ≤ |Δ l| / 4 :=
     he.trans (by nlinarith [mul_le_mul_of_nonneg_right hεr (abs_nonneg (Δ l))])
-  have ht := abs_sub_abs_le_abs_sub (Δ l) (subsetSum q a s l - subsetSum q a t l)
+  have ht := abs_sub_abs_le_abs_sub (Δ l) (zf q a s l - zf q a t l)
   rw [abs_sub_comm (Δ l)] at ht
   exact ⟨l, by linarith⟩
 def signSum {ι : Type*} [Fintype ι] (q : ι → ℕ)
     (a : ∀ i, Fin (q i) → ι → ℝ) (s : ∀ i, Finset (Fin (q i))) (l : ι) : ℝ :=
-  2 * subsetSum q a s l - subsetSum q a (fun _ => univ) l
+  2 * zf q a s l - zf q a (fun _ => univ) l
 theorem signSum_eq_sum_ite {ι : Type*} [Fintype ι] [DecidableEq ι]
     (q : ι → ℕ) (a : ∀ i, Fin (q i) → ι → ℝ)
     (s : ∀ i, Finset (Fin (q i))) (l : ι) :
     signSum q a s l = ∑ i, ∑ j, if j ∈ s i then a i j l else -a i j l := by
   classical
-  simp only [signSum, subsetSum, mul_sum, ← sum_sub_distrib]
+  simp only [signSum, zf, mul_sum, ← sum_sub_distrib]
   apply sum_congr rfl
   intro i hi
   have hsum := sum_add_sum_compl (s i) (fun j => a i j l)
@@ -2318,7 +2318,7 @@ theorem near_coordinate_sign_family_bound {ι : Type*} [Fintype ι] [DecidableEq
   have hs' := abs_le.mp (hF s hs l)
   have ht' := abs_le.mp (hF t ht l)
   simp only [signSum] at hs' ht'
-  have hsmall : |subsetSum q a s l - subsetSum q a t l| ≤ 1 / 2 :=
+  have hsmall : |zf q a s l - zf q a t l| ≤ 1 / 2 :=
     abs_le.mpr ⟨by linarith, by linarith⟩
   linarith
 theorem near_coordinate_sign_small_ball_square {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -2484,7 +2484,7 @@ theorem disjoint_group_sign_small_ball
       ← pow_add, hcard]
   rw [hden, card_image_of_injective _ hinj] at hbound
   exact hbound
-def vectorSignSum [AddCommGroup E] (a : α → E) (S : Finset α) : E :=
+def qc [AddCommGroup E] (a : α → E) (S : Finset α) : E :=
   ∑ j, if j ∈ S then a j else -a j
 theorem exists_bounded_gram_sign_small_ball
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -2495,7 +2495,7 @@ theorem exists_bounded_gram_sign_small_ball
         (m : ℝ) ≤ C0*n → (∀ j, ‖a j‖ ≤ K) →
         (∀ u : E, κ*n*‖u‖^2 ≤ ∑ j, (inner ℝ (a j) u)^2) →
         (((univ : Finset (Finset (Fin m))).filter
-          (fun S => ‖vectorSignSum a S - z‖ ≤ ρ)).card : ℝ) / 2^m ≤
+          (fun S => ‖qc a S - z‖ ≤ ρ)).card : ℝ) / 2^m ≤
           C * n^(-(r : ℝ)/2) := by
   classical
   obtain ⟨c, T, hc, hT, hextract⟩ :=
@@ -2505,23 +2505,23 @@ theorem exists_bounded_gram_sign_small_ball
   intro m n a z hn hm ha hgram
   obtain ⟨J, L, hsize, hdisj, hL, hnear⟩ := hextract m n a hn hm ha hgram
   let F : Finset (Finset (Fin m)) :=
-    univ.filter (fun S => ‖vectorSignSum a S - z‖ ≤ 1/(8*T))
+    univ.filter (fun S => ‖qc a S - z‖ ≤ 1/(8*T))
   have hr' : (0 : ℝ) < r := by exact_mod_cast hr
   have hcoord (S : Finset (Fin m)) (hS : S ∈ F) (l : Fin r) :
       |(∑ j, if j ∈ S then (L (a j)) l else -(L (a j)) l) - (L z) l| ≤ 1/2 := by
     have hnorm := (mem_filter.mp hS).2
     let f : E →L[ℝ] ℝ := (EuclideanSpace.proj l).comp L.toContinuousLinearMap
-    have he : (L (vectorSignSum a S - z)) l =
+    have he : (L (qc a S - z)) l =
         (∑ j, if j ∈ S then (L (a j)) l else -(L (a j)) l) - (L z) l := by
-      change f (vectorSignSum a S - z) = _
-      simp only [map_sub, vectorSignSum, map_sum, apply_ite, map_neg]
+      change f (qc a S - z) = _
+      simp only [map_sub, qc, map_sum, apply_ite, map_neg]
       rfl
-    have hsmall := PiLp.norm_apply_le (L (vectorSignSum a S - z)) l
+    have hsmall := PiLp.norm_apply_le (L (qc a S - z)) l
     rw [he, Real.norm_eq_abs] at hsmall
     apply hsmall.trans
     calc
-      ‖L (vectorSignSum a S - z)‖ ≤
-          ‖L.toContinuousLinearMap‖ * ‖vectorSignSum a S - z‖ :=
+      ‖L (qc a S - z)‖ ≤
+          ‖L.toContinuousLinearMap‖ * ‖qc a S - z‖ :=
         L.toContinuousLinearMap.le_opNorm _
       _ ≤ T * (1/(8*T)) := mul_le_mul hL hnorm (norm_nonneg _) hT.le
       _ ≤ 1/2 := by
@@ -2579,35 +2579,35 @@ lemma norm_trig_sq_le_exp_two_abs_im (z : ℂ) :
   norm_num at hs hc
   exact ⟨hs, hc⟩
 lemma abs_scaledFrequency_le_half {n : ℕ} (hn : 0 < n) (j : Fin (n + 1)) :
-    |centeredFrequency n j / n| ≤ (1 : ℝ) / 2 := by
+    |qB n j / n| ≤ (1 : ℝ) / 2 := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hj : (j.val : ℝ) ≤ (n : ℝ) := by exact_mod_cast Nat.le_of_lt_succ j.isLt
   rw [abs_div, abs_of_pos hn', div_le_iff₀ hn', abs_le]
-  unfold centeredFrequency
+  unfold qB
   constructor <;> nlinarith [show (0 : ℝ) ≤ j.val from Nat.cast_nonneg _]
 lemma norm_scaled_trig_sq_le {n : ℕ} (hn : 0 < n) (j : Fin (n + 1)) (z : ℂ) :
-    ‖Complex.sin ((centeredFrequency n j / n : ℝ) * z)‖ ^ 2 ≤ Real.exp |z.im| ∧
-    ‖Complex.cos ((centeredFrequency n j / n : ℝ) * z)‖ ^ 2 ≤ Real.exp |z.im| := by
-  have hh : 2 * |(((centeredFrequency n j / n : ℝ) : ℂ) * z).im| ≤ |z.im| := by
+    ‖Complex.sin ((qB n j / n : ℝ) * z)‖ ^ 2 ≤ Real.exp |z.im| ∧
+    ‖Complex.cos ((qB n j / n : ℝ) * z)‖ ^ 2 ≤ Real.exp |z.im| := by
+  have hh : 2 * |(((qB n j / n : ℝ) : ℂ) * z).im| ≤ |z.im| := by
     simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, abs_mul]
     have h := mul_le_mul_of_nonneg_right (abs_scaledFrequency_le_half hn j) (abs_nonneg z.im)
     linarith
   exact ⟨(norm_trig_sq_le_exp_two_abs_im _).1.trans (Real.exp_le_exp.mpr hh),
     (norm_trig_sq_le_exp_two_abs_im _).2.trans (Real.exp_le_exp.mpr hh)⟩
-def scaledSineField (n : ℕ) (x : Fin (n + 1) → ℝ) (z : ℂ) : ℂ :=
-  linearForm (fun j => Complex.sin ((centeredFrequency n j / n : ℝ) * z) / (Real.sqrt n : ℂ)) x
-lemma differentiable_scaledSineField (n : ℕ) (x : Fin (n + 1) → ℝ) :
-    Differentiable ℂ (scaledSineField n x) := by
-  unfold scaledSineField linearForm
+def qE (n : ℕ) (x : Fin (n + 1) → ℝ) (z : ℂ) : ℂ :=
+  linearForm (fun j => Complex.sin ((qB n j / n : ℝ) * z) / (Real.sqrt n : ℂ)) x
+lemma qm (n : ℕ) (x : Fin (n + 1) → ℝ) :
+    Differentiable ℂ (qE n x) := by
+  unfold qE linearForm
   fun_prop
-lemma scaledSineField_ofReal (n : ℕ) (x : Fin (n + 1) → ℝ) (t : ℝ) :
-    scaledSineField n x (t : ℂ) = (centeredSineSum n x (t / n) / Real.sqrt n : ℝ) := by
-  simp only [scaledSineField, linearForm, centeredSineSum, Complex.ofReal_div,
+lemma zE (n : ℕ) (x : Fin (n + 1) → ℝ) (t : ℝ) :
+    qE n x (t : ℂ) = (qQ n x (t / n) / Real.sqrt n : ℝ) := by
+  simp only [qE, linearForm, qQ, Complex.ofReal_div,
     Complex.ofReal_sum, Complex.ofReal_mul, Complex.ofReal_sin, Finset.sum_div]
   apply Finset.sum_congr rfl
   intro j _
-  have he : ((centeredFrequency n j / n : ℝ) : ℂ) * (t : ℂ) =
-      (centeredFrequency n j : ℂ) * (t / n) := by push_cast; ring
+  have he : ((qB n j / n : ℝ) : ℂ) * (t : ℂ) =
+      (qB n j : ℂ) * (t / n) := by push_cast; ring
   push_cast at he ⊢
   rw [he]
   ring
@@ -2621,62 +2621,62 @@ open Finset MeasureTheory ProbabilityTheory Classical
 open scoped BigOperators ENNReal
 namespace Fluctuations.SignSineEvaluation
 open SineEvaluationGram SignPolynomialDivisibility
-def signVector {m : ℕ} (S : Finset (Fin m)) (j : Fin m) : ℝ :=
+def zV {m : ℕ} (S : Finset (Fin m)) (j : Fin m) : ℝ :=
   if j ∈ S then 1 else -1
-lemma signVector_injective (m : ℕ) : Function.Injective (@signVector m) := by
+lemma signVector_injective (m : ℕ) : Function.Injective (@zV m) := by
   intro S T h
   ext j
   have he := congrFun h j
-  by_cases hS : j ∈ S <;> by_cases hT : j ∈ T <;> simp_all [signVector] <;> norm_num at he
+  by_cases hS : j ∈ S <;> by_cases hT : j ∈ T <;> simp_all [zV] <;> norm_num at he
 lemma image_signVector (m : ℕ) :
-    (univ : Finset (Finset (Fin m))).image signVector = signVectors m := by
+    (univ : Finset (Finset (Fin m))).image zV = qF m := by
   classical
   ext a
   constructor
   · intro ha
     obtain ⟨S, _, rfl⟩ := mem_image.mp ha
     exact (mem_signVectors _).mpr (fun j => by
-      by_cases hj : j ∈ S <;> simp [signVector, hj])
+      by_cases hj : j ∈ S <;> simp [zV, hj])
   · intro ha
     refine mem_image.mpr ⟨univ.filter (fun j => a j = 1), mem_univ _, ?_⟩
     funext j
-    rcases (mem_signVectors _).mp ha j with hj | hj <;> norm_num [signVector, hj]
+    rcases (mem_signVectors _).mp ha j with hj | hj <;> norm_num [zV, hj]
 lemma card_sign_property (m : ℕ) (P : (Fin m → ℝ) → Prop) :
-    ((signVectors m).filter P).card =
-      ((univ : Finset (Finset (Fin m))).filter (fun S => P (signVector S))).card := by
+    ((qF m).filter P).card =
+      ((univ : Finset (Finset (Fin m))).filter (fun S => P (zV S))).card := by
   classical
   rw [← image_signVector m, filter_image, card_image_of_injective _ (signVector_injective m)]
 theorem finite_sign_probability {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
+    (hξ : qM μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
     Prob μ {ω | P (fun j => ξ j.val ω)} =
       (((univ : Finset (Finset (Fin m))).filter
-        (fun S => P (signVector S))).card : ℝ) / 2^m := by
+        (fun S => P (zV S))).card : ℝ) / 2^m := by
   classical
   unfold Prob
-  rw [finite_sign_event_measure μ ξ hξ m P, card_sign_property]
+  rw [qt μ ξ hξ m P, card_sign_property]
   simp [ENNReal.toReal_mul, ENNReal.toReal_pow, div_eq_mul_inv]
 def evaluation (n : ℕ) (a : Fin (n+1) → ℝ) (x : ℝ) : EuclideanSpace ℝ (Fin 8) :=
-  ∑ j, a j • coefficient n x j
+  ∑ j, a j • qk n x j
 lemma evaluation_apply (n : ℕ) (a : Fin (n+1) → ℝ) (x : ℝ) (i : Fin 8) :
-    evaluation n a x i = centeredSineSum n a ((x+offset i)/n) := by
-  change (EuclideanSpace.proj i) (∑ j, a j • coefficient n x j) = _
+    evaluation n a x i = qQ n a ((x+offset i)/n) := by
+  change (EuclideanSpace.proj i) (∑ j, a j • qk n x j) = _
   rw [map_sum]
-  simp only [map_smul, smul_eq_mul, centeredSineSum]
+  simp only [map_smul, smul_eq_mul, qQ]
   rfl
 lemma vectorSignSum_eq_evaluation (n : ℕ) (x : ℝ) (S : Finset (Fin (n+1))) :
-    BoundedGramSignSmallBall.vectorSignSum (coefficient n x) S =
-      evaluation n (signVector S) x := by
-  unfold BoundedGramSignSmallBall.vectorSignSum evaluation
+    BoundedGramSignSmallBall.qc (qk n x) S =
+      evaluation n (zV S) x := by
+  unfold BoundedGramSignSmallBall.qc evaluation
   apply sum_congr rfl
   intro j _
-  by_cases hj : j ∈ S <;> simp [signVector, hj]
+  by_cases hj : j ∈ S <;> simp [zV, hj]
 lemma evaluation_apply_norm (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     (x : ℝ) (i : Fin 8) :
     |evaluation n a x i| = Real.sqrt n *
-      ‖GaussianComplex.scaledSineField n a ((x+offset i : ℝ) : ℂ)‖ := by
+      ‖GaussianComplex.qE n a ((x+offset i : ℝ) : ℂ)‖ := by
   have hs : Real.sqrt (n : ℝ) ≠ 0 := (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne'
-  rw [evaluation_apply, GaussianComplex.scaledSineField_ofReal,
+  rw [evaluation_apply, GaussianComplex.zE,
     Complex.norm_real, Real.norm_eq_abs, abs_div,
     abs_of_nonneg (Real.sqrt_nonneg _)]
   field_simp
@@ -2697,7 +2697,7 @@ theorem exists_evaluation_small_ball :
       ∀ n : ℕ, 0 < n → 256*(1+23*Real.pi) ≤ (n : ℝ) →
       ∀ x : ℝ, AdmissibleBase n x →
       (((univ : Finset (Finset (Fin (n+1)))).filter
-        (fun S => ‖evaluation n (signVector S) x‖ ≤ ρ)).card : ℝ) / 2^(n+1) ≤
+        (fun S => ‖evaluation n (zV S) x‖ ≤ ρ)).card : ℝ) / 2^(n+1) ≤
           C*(n : ℝ)^(-4 : ℝ) := by
   obtain ⟨ρ, C, hρ, hC, h⟩ := BoundedGramSignSmallBall.exists_bounded_gram_sign_small_ball
     (E := EuclideanSpace ℝ (Fin 8)) 8 (by norm_num) (by simp)
@@ -2705,7 +2705,7 @@ theorem exists_evaluation_small_ball :
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro n hn hlarge x hx
   have hcount : ((n+1 : ℕ) : ℝ) ≤ 2*(n : ℝ) := by exact_mod_cast (show n+1 ≤ 2*n by omega)
-  have h' := h (n+1) n (coefficient n x) 0 (Nat.cast_pos.mpr hn) hcount
+  have h' := h (n+1) n (qk n x) 0 (Nat.cast_pos.mpr hn) hcount
     (coefficient_norm_le n x) (coefficient_gram_lower n hn hlarge x hx)
   simpa only [sub_zero, vectorSignSum_eq_evaluation, Nat.cast_ofNat,
     show -(8 : ℝ)/2 = -4 by norm_num] using h'
@@ -2786,7 +2786,7 @@ open Finset MeasureTheory ProbabilityTheory MeromorphicOn Metric Classical
 open scoped BigOperators ENNReal
 namespace Fluctuations.SignSineOccupancy
 open SineEvaluationGram SignSineEvaluation SignPolynomialDivisibility
-def diskMultiplicity (f : ℂ → ℂ) (c : ℂ) (r : ℝ) : ℤ :=
+def ql (f : ℂ → ℂ) (c : ℂ) (r : ℝ) : ℤ :=
   ∑ᶠ z, divisor f (closedBall c r) z
 lemma divisor_sum_mono {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     {U V : Set ℂ} (hU : IsCompact U) (hV : IsCompact V) (hUV : U ⊆ V) :
@@ -2805,17 +2805,17 @@ lemma divisor_sum_mono {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     exact hfv.divisor_nonneg z
 lemma diskMultiplicity_mono {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     {c d : ℂ} {r R : ℝ} (h : closedBall c r ⊆ closedBall d R) :
-    diskMultiplicity f c r ≤ diskMultiplicity f d R :=
+    ql f c r ≤ ql f d R :=
   divisor_sum_mono hf (isCompact_closedBall c r) (isCompact_closedBall d R) h
 lemma norm_scaledSineField_le (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     (ha : ∀ j, |a j| ≤ 1) (z : ℂ) :
-    ‖GaussianComplex.scaledSineField n a z‖ ≤
+    ‖GaussianComplex.qE n a z‖ ≤
       2*Real.sqrt n*Real.exp (|z.im|/2) := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hs : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hn0
   have htrig (j : Fin (n+1)) :
-      ‖Complex.sin ((centeredFrequency n j / n : ℝ)*z)‖ ≤ Real.exp (|z.im|/2) := by
+      ‖Complex.sin ((qB n j / n : ℝ)*z)‖ ≤ Real.exp (|z.im|/2) := by
     apply (sq_le_sq₀ (norm_nonneg _) (Real.exp_pos _).le).mp
     have he : Real.exp (|z.im|/2)^2 = Real.exp |z.im| := by
       rw [← Real.exp_nat_mul]
@@ -2827,9 +2827,9 @@ lemma norm_scaledSineField_le (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
   have hc : ((n : ℝ)+1)/Real.sqrt n ≤ 2*Real.sqrt n := by
     rw [div_le_iff₀ hs]
     nlinarith [Real.sq_sqrt hn0.le]
-  unfold GaussianComplex.scaledSineField GaussianComplex.linearForm
+  unfold GaussianComplex.qE GaussianComplex.linearForm
   calc
-    _ ≤ ∑ j, ‖Complex.sin ((centeredFrequency n j / n : ℝ)*z) /
+    _ ≤ ∑ j, ‖Complex.sin ((qB n j / n : ℝ)*z) /
           (Real.sqrt n : ℂ) * (a j : ℂ)‖ := norm_sum_le _ _
     _ ≤ ∑ _j : Fin (n+1), Real.exp (|z.im|/2)/Real.sqrt n := by
       apply sum_le_sum
@@ -2841,31 +2841,31 @@ lemma norm_scaledSineField_le (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     _ = (((n : ℝ)+1)/Real.sqrt n)*Real.exp (|z.im|/2) := by simp; ring
     _ ≤ _ := by simpa only [mul_assoc] using
       mul_le_mul_of_nonneg_right hc (Real.exp_pos (|z.im|/2)).le
-def endpointCutoff : ℝ := 256*Real.pi+1
-def evaluationRadius : ℝ := endpointCutoff+16*Real.pi+1
-def jensenScale (n : ℕ) : ℝ := (evaluationRadius+2)*Real.log ((n : ℝ)+2)
-def localThreshold (n : ℕ) : ℝ := 2*jensenScale n/Real.log 2
-lemma evaluationRadius_pos : 0 < evaluationRadius := by
-  dsimp [evaluationRadius, endpointCutoff]
+def qD : ℝ := 256*Real.pi+1
+def qX : ℝ := qD+16*Real.pi+1
+def zn (n : ℕ) : ℝ := (qX+2)*Real.log ((n : ℝ)+2)
+def qf (n : ℕ) : ℝ := 2*zn n/Real.log 2
+lemma zO : 0 < qX := by
+  dsimp [qX, qD]
   positivity
-lemma disk_subset_evaluation_disk (x r : ℝ) (hr : r ≤ endpointCutoff) (i : Fin 8) :
-    closedBall (x : ℂ) r ⊆ closedBall ((x+offset i : ℝ) : ℂ) evaluationRadius := by
+lemma disk_subset_evaluation_disk (x r : ℝ) (hr : r ≤ qD) (i : Fin 8) :
+    closedBall (x : ℂ) r ⊆ closedBall ((x+offset i : ℝ) : ℂ) qX := by
   apply closedBall_subset_closedBall'
   have hd : dist (x : ℂ) ((x+offset i : ℝ) : ℂ) = offset i := by
     rw [dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-    have hi := (offset_bounds i).1
+    have hi := (zC i).1
     rw [show x-(x+offset i) = -(offset i) by ring, abs_neg,
       abs_of_pos (by linarith [Real.pi_pos] : 0 < offset i)]
   rw [hd]
-  dsimp [evaluationRadius]
-  linarith [(offset_bounds i).2]
+  dsimp [qX]
+  linarith [(zC i).2]
 lemma log_degree_lower (n : ℕ) (hn : 0 < n) : 1 ≤ Real.log ((n : ℝ)+2) := by
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have h := Real.log_le_log (Real.exp_pos 1)
     (show Real.exp 1 ≤ (n : ℝ)+2 by linarith [Real.exp_one_lt_three])
   simpa only [Real.log_exp] using h
 lemma majorant_le_exp_jensenScale (n : ℕ) (hn : 0 < n) :
-    2*Real.sqrt n*Real.exp evaluationRadius ≤ Real.exp (jensenScale n) := by
+    2*Real.sqrt n*Real.exp qX ≤ Real.exp (zn n) := by
   have hlog := log_degree_lower n hn
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -2873,69 +2873,69 @@ lemma majorant_le_exp_jensenScale (n : ℕ) (hn : 0 < n) :
     nlinarith [Real.sq_sqrt hn0, Real.sqrt_nonneg (n : ℝ)]
   have htwo : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   calc
-    _ ≤ Real.exp 1*Real.exp (Real.log ((n : ℝ)+2))*Real.exp evaluationRadius := by
+    _ ≤ Real.exp 1*Real.exp (Real.log ((n : ℝ)+2))*Real.exp qX := by
       rw [Real.exp_log (by positivity : 0 < (n : ℝ)+2)]
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul htwo hsqrt (Real.sqrt_nonneg _) (Real.exp_pos _).le) (Real.exp_pos _).le
-    _ = Real.exp (1+Real.log ((n : ℝ)+2)+evaluationRadius) := by rw [Real.exp_add, Real.exp_add]
+    _ = Real.exp (1+Real.log ((n : ℝ)+2)+qX) := by rw [Real.exp_add, Real.exp_add]
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
-      dsimp [jensenScale]
-      nlinarith [mul_nonneg evaluationRadius_pos.le (sub_nonneg.mpr hlog)]
+      dsimp [zn]
+      nlinarith [mul_nonneg zO.le (sub_nonneg.mpr hlog)]
 lemma norm_on_evaluation_sphere (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     (ha : ∀ j, |a j| ≤ 1) (x : ℝ) (i : Fin 8) (z : ℂ)
-    (hz : z ∈ sphere ((x+offset i : ℝ) : ℂ) (2*evaluationRadius)) :
-    ‖GaussianComplex.scaledSineField n a z‖ ≤
-      2*Real.sqrt n*Real.exp evaluationRadius := by
-  have him : |z.im| ≤ 2*evaluationRadius := by
+    (hz : z ∈ sphere ((x+offset i : ℝ) : ℂ) (2*qX)) :
+    ‖GaussianComplex.qE n a z‖ ≤
+      2*Real.sqrt n*Real.exp qX := by
+  have him : |z.im| ≤ 2*qX := by
     have h := Complex.abs_im_le_norm (z-((x+offset i : ℝ) : ℂ))
     simp only [Complex.sub_im, Complex.ofReal_im, sub_zero] at h
-    have hd : ‖z-((x+offset i : ℝ) : ℂ)‖ = 2*evaluationRadius := by
+    have hd : ‖z-((x+offset i : ℝ) : ℂ)‖ = 2*qX := by
       simpa only [mem_sphere, dist_eq_norm] using hz
     exact h.trans_eq hd
   apply (norm_scaledSineField_le n hn a ha z).trans
   exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith)) (by positivity)
 lemma one_le_majorant (n : ℕ) (hn : 0 < n) :
-    1 ≤ 2*Real.sqrt n*Real.exp evaluationRadius := by
+    1 ≤ 2*Real.sqrt n*Real.exp qX := by
   have hs : (1 : ℝ) ≤ Real.sqrt n := by
     have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ n by exact_mod_cast hn)
     simpa only [Real.sqrt_one] using h
-  have he : (1 : ℝ) ≤ Real.exp evaluationRadius :=
-    Real.one_le_exp_iff.mpr evaluationRadius_pos.le
+  have he : (1 : ℝ) ≤ Real.exp qX :=
+    Real.one_le_exp_iff.mpr zO.le
   nlinarith
 lemma small_values_of_overcrowding (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
-    (ha : ∀ j, |a j| ≤ 1) (x r : ℝ) (hr : r ≤ endpointCutoff)
-    (hbad : localThreshold n <
-      (diskMultiplicity (GaussianComplex.scaledSineField n a) (x : ℂ) r : ℝ))
+    (ha : ∀ j, |a j| ≤ 1) (x r : ℝ) (hr : r ≤ qD)
+    (hbad : qf n <
+      (ql (GaussianComplex.qE n a) (x : ℂ) r : ℝ))
     (i : Fin 8) :
-    ‖GaussianComplex.scaledSineField n a ((x+offset i : ℝ) : ℂ)‖ <
-      Real.exp (-jensenScale n) := by
+    ‖GaussianComplex.qE n a ((x+offset i : ℝ) : ℂ)‖ <
+      Real.exp (-zn n) := by
   by_contra hsmall
   have hJ := localJensen_le_of_size_bounds
-    (f := GaussianComplex.scaledSineField n a)
-    (c := ((x+offset i : ℝ) : ℂ)) (r := evaluationRadius) (R := 2*evaluationRadius)
-    (M := 2*Real.sqrt n*Real.exp evaluationRadius) (s := jensenScale n)
-    evaluationRadius_pos (by linarith [evaluationRadius_pos]) (one_le_majorant n hn)
-    (fun z _ => (GaussianComplex.differentiable_scaledSineField n a).analyticAt z)
+    (f := GaussianComplex.qE n a)
+    (c := ((x+offset i : ℝ) : ℂ)) (r := qX) (R := 2*qX)
+    (M := 2*Real.sqrt n*Real.exp qX) (s := zn n)
+    zO (by linarith [zO]) (one_le_majorant n hn)
+    (fun z _ => (GaussianComplex.qm n a).analyticAt z)
     (norm_on_evaluation_sphere n hn a ha x i)
     (majorant_le_exp_jensenScale n hn) (le_of_not_gt hsmall)
-  have hratio : 2*evaluationRadius/evaluationRadius = 2 := by
-    field_simp [evaluationRadius_pos.ne']
+  have hratio : 2*qX/qX = 2 := by
+    field_simp [zO.ne']
   rw [hratio] at hJ
   have hmono := diskMultiplicity_mono
-    (fun z => (GaussianComplex.differentiable_scaledSineField n a).analyticAt z)
+    (fun z => (GaussianComplex.qm n a).analyticAt z)
     (disk_subset_evaluation_disk x r hr i)
-  have hmono' : (diskMultiplicity (GaussianComplex.scaledSineField n a) (x : ℂ) r : ℝ) ≤
-      (diskMultiplicity (GaussianComplex.scaledSineField n a)
-        ((x+offset i : ℝ) : ℂ) evaluationRadius : ℝ) := by exact_mod_cast hmono
+  have hmono' : (ql (GaussianComplex.qE n a) (x : ℂ) r : ℝ) ≤
+      (ql (GaussianComplex.qE n a)
+        ((x+offset i : ℝ) : ℂ) qX : ℝ) := by exact_mod_cast hmono
   exact (not_lt_of_ge (hmono'.trans hJ)) hbad
 def diskBad (n : ℕ) (a : Fin (n+1) → ℝ) (x r : ℝ) : Prop :=
-  GaussianComplex.scaledSineField n a = 0 ∨
-    localThreshold n < (diskMultiplicity (GaussianComplex.scaledSineField n a) (x : ℂ) r : ℝ)
+  GaussianComplex.qE n a = 0 ∨
+    qf n < (ql (GaussianComplex.qE n a) (x : ℂ) r : ℝ)
 lemma evaluation_norm_of_diskBad (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
-    (ha : ∀ j, |a j| ≤ 1) (x r : ℝ) (hr : r ≤ endpointCutoff)
+    (ha : ∀ j, |a j| ≤ 1) (x r : ℝ) (hr : r ≤ qD)
     (hbad : diskBad n a x r) :
-    ‖evaluation n a x‖ ≤ 8*(Real.sqrt n*Real.exp (-jensenScale n)) := by
+    ‖evaluation n a x‖ ≤ 8*(Real.sqrt n*Real.exp (-zn n)) := by
   apply norm_le_eight_mul _ _ (by positivity)
   intro i
   rw [evaluation_apply_norm n hn a x i]
@@ -2946,15 +2946,15 @@ lemma evaluation_norm_of_diskBad (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     exact (Real.exp_pos _).le
   · exact (small_values_of_overcrowding n hn a ha x r hr hcount i).le
 lemma evaluation_scale_le (n : ℕ) (hn : 0 < n) :
-    8*(Real.sqrt n*Real.exp (-jensenScale n)) ≤ 8/Real.sqrt n := by
+    8*(Real.sqrt n*Real.exp (-zn n)) ≤ 8/Real.sqrt n := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hs : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hn0
   have hlog := log_degree_lower n hn
-  have hscale : Real.log ((n : ℝ)+2) ≤ jensenScale n := by
-    dsimp [jensenScale]
-    nlinarith [mul_nonneg evaluationRadius_pos.le (by linarith :
+  have hscale : Real.log ((n : ℝ)+2) ≤ zn n := by
+    dsimp [zn]
+    nlinarith [mul_nonneg zO.le (by linarith :
       0 ≤ Real.log ((n : ℝ)+2))]
-  have he : Real.exp (-jensenScale n) ≤ 1/((n : ℝ)+2) := by
+  have he : Real.exp (-zn n) ≤ 1/((n : ℝ)+2) := by
     have h := Real.exp_le_exp.mpr (neg_le_neg hscale)
     simpa only [Real.exp_neg, Real.exp_log (by positivity : 0 < (n : ℝ)+2),
       one_div] using h
@@ -2967,7 +2967,7 @@ lemma evaluation_scale_le (n : ℕ) (hn : 0 < n) :
       nlinarith [Real.sq_sqrt hn0.le]
 lemma evaluation_norm_le_of_diskBad (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
     (ha : ∀ j, |a j| ≤ 1) (x r ρ : ℝ) (hρ : 0 < ρ)
-    (hr : r ≤ endpointCutoff) (hnρ : 64/ρ^2 ≤ (n : ℝ)) (hbad : diskBad n a x r) :
+    (hr : r ≤ qD) (hnρ : 64/ρ^2 ≤ (n : ℝ)) (hbad : diskBad n a x r) :
     ‖evaluation n a x‖ ≤ ρ := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hs : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hn0
@@ -2978,9 +2978,9 @@ lemma evaluation_norm_le_of_diskBad (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → �
     (evaluation_scale_le n hn)).trans ((div_le_iff₀ hs).mpr hprod)
 theorem exists_disk_bad_bound :
     ∃ C : ℝ, 0 < C ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
-      ∀ x : ℝ, AdmissibleBase n x → ∀ r : ℝ, r ≤ endpointCutoff →
+      ∀ x : ℝ, AdmissibleBase n x → ∀ r : ℝ, r ≤ qD →
       (((univ : Finset (Finset (Fin (n+1)))).filter
-        (fun S => diskBad n (signVector S) x r)).card : ℝ) / 2^(n+1) ≤
+        (fun S => diskBad n (zV S) x r)).card : ℝ) / 2^(n+1) ≤
           C*(n : ℝ)^(-4 : ℝ) := by
   obtain ⟨ρ, C, hρ, hC, hsmall⟩ := exists_evaluation_small_ball
   obtain ⟨n0, hn0⟩ := exists_nat_gt (max (256*(1+23*Real.pi)) (64/ρ^2))
@@ -2998,27 +2998,27 @@ theorem exists_disk_bad_bound :
   apply Nat.cast_le.mpr
   apply card_le_card
   intro S hS
-  exact mem_filter.mpr ⟨mem_univ _, evaluation_norm_le_of_diskBad n hnpos (signVector S)
-    (fun j => by by_cases hj : j ∈ S <;> norm_num [signVector, hj]) x r ρ hρ hr hnρ
+  exact mem_filter.mpr ⟨mem_univ _, evaluation_norm_le_of_diskBad n hnpos (zV S)
+    (fun j => by by_cases hj : j ∈ S <;> norm_num [zV, hj]) x r ρ hρ hr hnρ
     (mem_filter.mp hS).2⟩
-def cellCenter (k : ℕ) : ℝ := k+1/2
-def bulkCells (n : ℕ) : Finset ℕ :=
+def zA (k : ℕ) : ℝ := k+1/2
+def zG (n : ℕ) : Finset ℕ :=
   (range (Nat.ceil (Real.pi*n)+1)).filter (fun k =>
-    cellCenter k ∈ Set.Icc (256*Real.pi) (Real.pi*n-256*Real.pi))
-lemma bulkCells_admissible (n k : ℕ) (hk : k ∈ bulkCells n) :
-    AdmissibleBase n (cellCenter k) := Or.inr (Or.inr (mem_filter.mp hk).2)
+    zA k ∈ Set.Icc (256*Real.pi) (Real.pi*n-256*Real.pi))
+lemma bulkCells_admissible (n k : ℕ) (hk : k ∈ zG n) :
+    AdmissibleBase n (zA k) := Or.inr (Or.inr (mem_filter.mp hk).2)
 lemma bulkCells_card_le (n : ℕ) (hn : 0 < n) :
-    ((bulkCells n).card : ℝ) ≤ (Real.pi+2)*n := by
-  have hc : (bulkCells n).card ≤ Nat.ceil (Real.pi*n)+1 := by
+    ((zG n).card : ℝ) ≤ (Real.pi+2)*n := by
+  have hc : (zG n).card ≤ Nat.ceil (Real.pi*n)+1 := by
     exact (card_le_card (filter_subset _ _)).trans_eq (card_range _)
-  have hc' : ((bulkCells n).card : ℝ) ≤ (Nat.ceil (Real.pi*n) : ℝ)+1 := by exact_mod_cast hc
+  have hc' : ((zG n).card : ℝ) ≤ (Nat.ceil (Real.pi*n) : ℝ)+1 := by exact_mod_cast hc
   have he := Nat.ceil_lt_add_one (by positivity : 0 ≤ Real.pi*(n : ℝ))
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   nlinarith
 lemma floor_mem_bulkCells (n : ℕ) (t : ℝ)
-    (ht : t ∈ Set.Icc endpointCutoff (Real.pi*n-endpointCutoff)) :
-    Nat.floor t ∈ bulkCells n := by
-  have hb : 0 < endpointCutoff := by dsimp [endpointCutoff]; positivity
+    (ht : t ∈ Set.Icc qD (Real.pi*n-qD)) :
+    Nat.floor t ∈ zG n := by
+  have hb : 0 < qD := by dsimp [qD]; positivity
   have ht0 : 0 ≤ t := hb.le.trans ht.1
   have hf := Nat.floor_le ht0
   have hf' := Nat.lt_floor_add_one t
@@ -3028,21 +3028,21 @@ lemma floor_mem_bulkCells (n : ℕ) (t : ℝ)
     exact_mod_cast hh
   apply mem_filter.mpr
   refine ⟨mem_range.mpr (by omega), ?_⟩
-  dsimp [cellCenter, endpointCutoff] at ht ⊢
+  dsimp [zA, qD] at ht ⊢
   constructor <;> linarith [ht.1, ht.2]
 lemma real_cell_subset_disk (k : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (k : ℝ) (k+1)) :
-    (t : ℂ) ∈ closedBall (cellCenter k : ℂ) 1 := by
+    (t : ℂ) ∈ closedBall (zA k : ℂ) 1 := by
   rw [mem_closedBall, dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-  dsimp [cellCenter]
+  dsimp [zA]
   exact abs_le.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩
-def occupancyBad (n : ℕ) (a : Fin (n+1) → ℝ) : Prop :=
-  diskBad n a 0 endpointCutoff ∨ diskBad n a (Real.pi*n) endpointCutoff ∨
-    ∃ k ∈ bulkCells n, diskBad n a (cellCenter k) 1
+def zl (n : ℕ) (a : Fin (n+1) → ℝ) : Prop :=
+  diskBad n a 0 qD ∨ diskBad n a (Real.pi*n) qD ∨
+    ∃ k ∈ zG n, diskBad n a (zA k) 1
 theorem exists_occupancy_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ C : ℝ, 0 < C ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
-      Prob μ {ω | occupancyBad n (fun j => ξ j.val ω)} ≤ C*(n : ℝ)^(-3 : ℝ) := by
+      Prob μ {ω | zl n (fun j => ξ j.val ω)} ≤ C*(n : ℝ)^(-3 : ℝ) := by
   obtain ⟨C, hC, n0, hlocal⟩ := exists_disk_bad_bound
   refine ⟨(Real.pi+4)*C, by positivity, max n0 1, ?_⟩
   intro n hn
@@ -3050,48 +3050,48 @@ theorem exists_occupancy_tail {Ω : Type*} [MeasurableSpace Ω]
   have hnpos : 0 < n := by have := (le_max_right n0 1).trans hn; omega
   have hnreal : (0 : ℝ) < n := Nat.cast_pos.mpr hnpos
   let a (ω : Ω) : Fin (n+1) → ℝ := fun j => ξ j.val ω
-  have hprob (x : ℝ) (hx : AdmissibleBase n x) (r : ℝ) (hr : r ≤ endpointCutoff) :
+  have hprob (x : ℝ) (hx : AdmissibleBase n x) (r : ℝ) (hr : r ≤ qD) :
       Prob μ {ω | diskBad n (a ω) x r} ≤ C*(n : ℝ)^(-4 : ℝ) := by
     rw [finite_sign_probability μ ξ hξ (n+1) (fun v => diskBad n v x r)]
     exact hlocal n hn0 x hx r hr
-  have hzero := hprob 0 (Or.inl rfl) endpointCutoff le_rfl
-  have hpi := hprob (Real.pi*n) (Or.inr (Or.inl rfl)) endpointCutoff le_rfl
-  have hbulk : Prob μ {ω | ∃ k ∈ bulkCells n, diskBad n (a ω) (cellCenter k) 1} ≤
-      (bulkCells n).card*(C*(n : ℝ)^(-4 : ℝ)) := by
-    have he : {ω | ∃ k ∈ bulkCells n, diskBad n (a ω) (cellCenter k) 1} =
-        ⋃ k ∈ bulkCells n, {ω | diskBad n (a ω) (cellCenter k) 1} := by ext; simp
+  have hzero := hprob 0 (Or.inl rfl) qD le_rfl
+  have hpi := hprob (Real.pi*n) (Or.inr (Or.inl rfl)) qD le_rfl
+  have hbulk : Prob μ {ω | ∃ k ∈ zG n, diskBad n (a ω) (zA k) 1} ≤
+      (zG n).card*(C*(n : ℝ)^(-4 : ℝ)) := by
+    have he : {ω | ∃ k ∈ zG n, diskBad n (a ω) (zA k) 1} =
+        ⋃ k ∈ zG n, {ω | diskBad n (a ω) (zA k) 1} := by ext; simp
     rw [he]
-    apply (measureReal_biUnion_finset_le (μ := μ) (bulkCells n)
-      (fun k => {ω | diskBad n (a ω) (cellCenter k) 1})).trans
+    apply (measureReal_biUnion_finset_le (μ := μ) (zG n)
+      (fun k => {ω | diskBad n (a ω) (zA k) 1})).trans
     calc
-      _ ≤ ∑ _k ∈ bulkCells n, C*(n : ℝ)^(-4 : ℝ) := by
+      _ ≤ ∑ _k ∈ zG n, C*(n : ℝ)^(-4 : ℝ) := by
         apply sum_le_sum
         intro k hk
-        exact hprob (cellCenter k) (bulkCells_admissible n k hk) 1
-          (by dsimp [endpointCutoff]; linarith [Real.pi_pos])
+        exact hprob (zA k) (bulkCells_admissible n k hk) 1
+          (by dsimp [qD]; linarith [Real.pi_pos])
       _ = _ := by simp
-  have he : {ω | occupancyBad n (a ω)} =
-      {ω | diskBad n (a ω) 0 endpointCutoff} ∪
-        ({ω | diskBad n (a ω) (Real.pi*n) endpointCutoff} ∪
-          {ω | ∃ k ∈ bulkCells n, diskBad n (a ω) (cellCenter k) 1}) := by
+  have he : {ω | zl n (a ω)} =
+      {ω | diskBad n (a ω) 0 qD} ∪
+        ({ω | diskBad n (a ω) (Real.pi*n) qD} ∪
+          {ω | ∃ k ∈ zG n, diskBad n (a ω) (zA k) 1}) := by
     rfl
-  change Prob μ {ω | occupancyBad n (a ω)} ≤ _
+  change Prob μ {ω | zl n (a ω)} ≤ _
   rw [he]
   have hu := measureReal_union_le (μ := μ)
-    {ω | diskBad n (a ω) 0 endpointCutoff}
-    ({ω | diskBad n (a ω) (Real.pi*n) endpointCutoff} ∪
-      {ω | ∃ k ∈ bulkCells n, diskBad n (a ω) (cellCenter k) 1})
+    {ω | diskBad n (a ω) 0 qD}
+    ({ω | diskBad n (a ω) (Real.pi*n) qD} ∪
+      {ω | ∃ k ∈ zG n, diskBad n (a ω) (zA k) 1})
   have hu' := measureReal_union_le (μ := μ)
-    {ω | diskBad n (a ω) (Real.pi*n) endpointCutoff}
-    {ω | ∃ k ∈ bulkCells n, diskBad n (a ω) (cellCenter k) 1}
+    {ω | diskBad n (a ω) (Real.pi*n) qD}
+    {ω | ∃ k ∈ zG n, diskBad n (a ω) (zA k) 1}
   apply hu.trans
   apply (add_le_add le_rfl hu').trans
   apply (add_le_add hzero (add_le_add hpi hbulk)).trans
-  have hcard : ((bulkCells n).card : ℝ)+2 ≤ (Real.pi+4)*n := by
+  have hcard : ((zG n).card : ℝ)+2 ≤ (Real.pi+4)*n := by
     have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hnpos
     nlinarith [bulkCells_card_le n hnpos]
   calc
-    _ = (((bulkCells n).card : ℝ)+2)*(C*(n : ℝ)^(-4 : ℝ)) := by ring
+    _ = (((zG n).card : ℝ)+2)*(C*(n : ℝ)^(-4 : ℝ)) := by ring
     _ ≤ ((Real.pi+4)*n)*(C*(n : ℝ)^(-4 : ℝ)) :=
       mul_le_mul_of_nonneg_right hcard (by positivity)
     _ = ((Real.pi+4)*C)*((n : ℝ)*(n : ℝ)^(-4 : ℝ)) := by ring
@@ -3100,12 +3100,12 @@ theorem exists_occupancy_tail {Ω : Type*} [MeasurableSpace Ω]
         simpa only [Real.rpow_one, show (1 : ℝ)+(-4) = -3 by norm_num] using
           (Real.rpow_add hnreal 1 (-4)).symm
       rw [hp]
-def realIntervalMultiplicity (f : ℂ → ℂ) (a b : ℝ) : ℤ :=
+def qZ (f : ℂ → ℂ) (a b : ℝ) : ℤ :=
   ∑ᶠ z, divisor f (Complex.ofReal '' Set.Icc a b) z
-lemma realIntervalMultiplicity_le_disk {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
+lemma zP {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     (a b : ℝ) (c : ℂ) (r : ℝ)
     (h : ∀ t ∈ Set.Icc a b, (t : ℂ) ∈ closedBall c r) :
-    realIntervalMultiplicity f a b ≤ diskMultiplicity f c r := by
+    qZ f a b ≤ ql f c r := by
   apply divisor_sum_mono hf (isCompact_Icc.image Complex.continuous_ofReal)
     (isCompact_closedBall c r)
   rintro z ⟨t, ht, rfl⟩
@@ -3122,49 +3122,49 @@ lemma divisor_eq_analyticOrderNatAt {f : ℂ → ℂ} {U : Set ℂ}
     divisor f U z = (analyticOrderNatAt f z : ℤ) := by
   rw [hf.divisor_apply hz]
   cases ho : analyticOrderAt f z <;> simp [analyticOrderNatAt, ho]
-theorem not_occupancyBad_spec (n : ℕ) (a : Fin (n+1) → ℝ) (hg : ¬occupancyBad n a) :
-    GaussianComplex.scaledSineField n a ≠ 0 ∧
-    (∀ k ∈ bulkCells n,
-      (realIntervalMultiplicity (GaussianComplex.scaledSineField n a) k (k+1) : ℝ) ≤
-        localThreshold n) ∧
-    ((realIntervalMultiplicity (GaussianComplex.scaledSineField n a) 0 endpointCutoff +
-      realIntervalMultiplicity (GaussianComplex.scaledSineField n a)
-        (Real.pi*n-endpointCutoff) (Real.pi*n) : ℤ) : ℝ) ≤ 2*localThreshold n := by
-  have hzero : ¬diskBad n a 0 endpointCutoff := fun h => hg (Or.inl h)
-  have hpi : ¬diskBad n a (Real.pi*n) endpointCutoff := fun h => hg (Or.inr (Or.inl h))
-  have han : ∀ z, AnalyticAt ℂ (GaussianComplex.scaledSineField n a) z := fun z =>
-    (GaussianComplex.differentiable_scaledSineField n a).analyticAt z
+theorem not_occupancyBad_spec (n : ℕ) (a : Fin (n+1) → ℝ) (hg : ¬zl n a) :
+    GaussianComplex.qE n a ≠ 0 ∧
+    (∀ k ∈ zG n,
+      (qZ (GaussianComplex.qE n a) k (k+1) : ℝ) ≤
+        qf n) ∧
+    ((qZ (GaussianComplex.qE n a) 0 qD +
+      qZ (GaussianComplex.qE n a)
+        (Real.pi*n-qD) (Real.pi*n) : ℤ) : ℝ) ≤ 2*qf n := by
+  have hzero : ¬diskBad n a 0 qD := fun h => hg (Or.inl h)
+  have hpi : ¬diskBad n a (Real.pi*n) qD := fun h => hg (Or.inr (Or.inl h))
+  have han : ∀ z, AnalyticAt ℂ (GaussianComplex.qE n a) z := fun z =>
+    (GaussianComplex.qm n a).analyticAt z
   refine ⟨(fun h => hzero (Or.inl h)), ?_, ?_⟩
   · intro k hk
-    have hcount : (diskMultiplicity (GaussianComplex.scaledSineField n a) (cellCenter k : ℂ) 1 : ℝ) ≤
-        localThreshold n := le_of_not_gt (fun h => hg (Or.inr (Or.inr ⟨k, hk, Or.inr h⟩)))
-    have hm := realIntervalMultiplicity_le_disk han k (k+1) (cellCenter k : ℂ) 1
+    have hcount : (ql (GaussianComplex.qE n a) (zA k : ℂ) 1 : ℝ) ≤
+        qf n := le_of_not_gt (fun h => hg (Or.inr (Or.inr ⟨k, hk, Or.inr h⟩)))
+    have hm := zP han k (k+1) (zA k : ℂ) 1
       (real_cell_subset_disk k)
-    exact (show (realIntervalMultiplicity (GaussianComplex.scaledSineField n a) k (k+1) : ℝ) ≤
-      (diskMultiplicity (GaussianComplex.scaledSineField n a) (cellCenter k : ℂ) 1 : ℝ) by
+    exact (show (qZ (GaussianComplex.qE n a) k (k+1) : ℝ) ≤
+      (ql (GaussianComplex.qE n a) (zA k : ℂ) 1 : ℝ) by
       exact_mod_cast hm).trans hcount
-  · have h0count : (diskMultiplicity (GaussianComplex.scaledSineField n a) 0 endpointCutoff : ℝ) ≤
-        localThreshold n := le_of_not_gt (fun h => hzero (Or.inr h))
-    have hpicount : (diskMultiplicity (GaussianComplex.scaledSineField n a)
-        ((Real.pi*n : ℝ) : ℂ) endpointCutoff : ℝ) ≤
-        localThreshold n := le_of_not_gt (fun h => hpi (Or.inr h))
-    have h0 := realIntervalMultiplicity_le_disk han 0 endpointCutoff 0 endpointCutoff (by
+  · have h0count : (ql (GaussianComplex.qE n a) 0 qD : ℝ) ≤
+        qf n := le_of_not_gt (fun h => hzero (Or.inr h))
+    have hpicount : (ql (GaussianComplex.qE n a)
+        ((Real.pi*n : ℝ) : ℂ) qD : ℝ) ≤
+        qf n := le_of_not_gt (fun h => hpi (Or.inr h))
+    have h0 := zP han 0 qD 0 qD (by
       intro t ht
       rw [mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht.1]
       exact ht.2)
-    have hp := realIntervalMultiplicity_le_disk han (Real.pi*n-endpointCutoff) (Real.pi*n)
-      ((Real.pi*n : ℝ) : ℂ) endpointCutoff (by
+    have hp := zP han (Real.pi*n-qD) (Real.pi*n)
+      ((Real.pi*n : ℝ) : ℂ) qD (by
         intro t ht
         rw [mem_closedBall, dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
         exact abs_le.mpr ⟨by linarith [ht.1], by
-          have hb : 0 < endpointCutoff := by dsimp [endpointCutoff]; positivity
+          have hb : 0 < qD := by dsimp [qD]; positivity
           linarith [ht.2]⟩)
-    have h0' : (realIntervalMultiplicity (GaussianComplex.scaledSineField n a) 0 endpointCutoff : ℝ) ≤
-        (diskMultiplicity (GaussianComplex.scaledSineField n a) 0 endpointCutoff : ℝ) := by exact_mod_cast h0
-    have hp' : (realIntervalMultiplicity (GaussianComplex.scaledSineField n a)
-        (Real.pi*n-endpointCutoff) (Real.pi*n) : ℝ) ≤
-        (diskMultiplicity (GaussianComplex.scaledSineField n a)
-        ((Real.pi*n : ℝ) : ℂ) endpointCutoff : ℝ) := by exact_mod_cast hp
+    have h0' : (qZ (GaussianComplex.qE n a) 0 qD : ℝ) ≤
+        (ql (GaussianComplex.qE n a) 0 qD : ℝ) := by exact_mod_cast h0
+    have hp' : (qZ (GaussianComplex.qE n a)
+        (Real.pi*n-qD) (Real.pi*n) : ℝ) ≤
+        (ql (GaussianComplex.qE n a)
+        ((Real.pi*n : ℝ) : ℂ) qD : ℝ) := by exact_mod_cast hp
     push_cast
     linarith
 end Fluctuations.SignSineOccupancy
@@ -3177,60 +3177,60 @@ open Finset Classical MeasureTheory ProbabilityTheory
 open scoped BigOperators ENNReal
 namespace Fluctuations.SignActivityFiber
 open SignPolynomialDivisibility SignNoncyclotomicAssembly GaussianComplex
-def freeIndices (n : ℕ) (a : Fin (n+1) → ℝ) : Finset (Fin (n+1)) :=
+def qI (n : ℕ) (a : Fin (n+1) → ℝ) : Finset (Fin (n+1)) :=
   univ.filter (fun j => j ≤ j.rev ∧ a j = a j.rev)
-def sameSineFiber (n : ℕ) (a b : Fin (n+1) → ℝ) : Prop :=
+def qK (n : ℕ) (a b : Fin (n+1) → ℝ) : Prop :=
   ∀ j, b j - b j.rev = a j - a j.rev
-def fillFree (n : ℕ) (a : Fin (n+1) → ℝ)
-    (v : {j // j ∈ freeIndices n a} → ℝ) (j : Fin (n+1)) : ℝ :=
-  if h : j ∈ freeIndices n a then v ⟨j,h⟩
-  else if h : j.rev ∈ freeIndices n a then v ⟨j.rev,h⟩ else a j
-lemma middle_mem_freeIndices (n : ℕ) (a : Fin (n+1) → ℝ)
-    (j : Fin (n+1)) (hj : j = j.rev) : j ∈ freeIndices n a := by
-  simp [freeIndices, ← hj]
+def qg (n : ℕ) (a : Fin (n+1) → ℝ)
+    (v : {j // j ∈ qI n a} → ℝ) (j : Fin (n+1)) : ℝ :=
+  if h : j ∈ qI n a then v ⟨j,h⟩
+  else if h : j.rev ∈ qI n a then v ⟨j.rev,h⟩ else a j
+lemma zm (n : ℕ) (a : Fin (n+1) → ℝ)
+    (j : Fin (n+1)) (hj : j = j.rev) : j ∈ qI n a := by
+  simp [qI, ← hj]
 lemma fillFree_at_free (n : ℕ) (a : Fin (n+1) → ℝ)
-    (v : {j // j ∈ freeIndices n a} → ℝ) (j : {j // j ∈ freeIndices n a}) :
-    fillFree n a v j.val = v j := by
-  simp [fillFree, j.property]
+    (v : {j // j ∈ qI n a} → ℝ) (j : {j // j ∈ qI n a}) :
+    qg n a v j.val = v j := by
+  simp [qg, j.property]
 lemma fillFree_signs (n : ℕ) (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1))
-    (v : {j // j ∈ freeIndices n a} → ℝ) (hv : ∀ j, v j = 1 ∨ v j = -1) :
-    fillFree n a v ∈ signVectors (n+1) := by
+    (ha : a ∈ qF (n+1))
+    (v : {j // j ∈ qI n a} → ℝ) (hv : ∀ j, v j = 1 ∨ v j = -1) :
+    qg n a v ∈ qF (n+1) := by
   apply (mem_signVectors _).mpr
   intro j
-  unfold fillFree
+  unfold qg
   split_ifs
   · exact hv _
   · exact hv _
   · exact (mem_signVectors _).mp ha j
-lemma fillFree_sameSineFiber (n : ℕ) (a : Fin (n+1) → ℝ)
-    (v : {j // j ∈ freeIndices n a} → ℝ) :
-    sameSineFiber n a (fillFree n a v) := by
+lemma zQ (n : ℕ) (a : Fin (n+1) → ℝ)
+    (v : {j // j ∈ qI n a} → ℝ) :
+    qK n a (qg n a v) := by
   intro j
   by_cases hj : j = j.rev
   · simp only [← hj, sub_self]
-  by_cases hfree : j ∈ freeIndices n a
+  by_cases hfree : j ∈ qI n a
   · have haeq := (mem_filter.mp hfree).2.2
-    have hnot : j.rev ∉ freeIndices n a := by
+    have hnot : j.rev ∉ qI n a := by
       intro hr
       exact hj (le_antisymm (mem_filter.mp hfree).2.1
         (by simpa only [Fin.rev_rev] using (mem_filter.mp hr).2.1))
-    simp only [fillFree, hfree, hnot, dite_true, dite_false, Fin.rev_rev, sub_self, haeq]
-  · by_cases hr : j.rev ∈ freeIndices n a
+    simp only [qg, hfree, hnot, dite_true, dite_false, Fin.rev_rev, sub_self, haeq]
+  · by_cases hr : j.rev ∈ qI n a
     · have haeq := (mem_filter.mp hr).2.2
       simp only [Fin.rev_rev] at haeq
-      simp only [fillFree, hfree, hr, dite_true, dite_false, Fin.rev_rev, sub_self, haeq]
-    · simp only [fillFree, hfree, hr, dite_false, Fin.rev_rev]
+      simp only [qg, hfree, hr, dite_true, dite_false, Fin.rev_rev, sub_self, haeq]
+    · simp only [qg, hfree, hr, dite_false, Fin.rev_rev]
 lemma fillFree_injective (n : ℕ) (a : Fin (n+1) → ℝ) :
-    Function.Injective (fillFree n a) := by
+    Function.Injective (qg n a) := by
   intro v w h
   funext j
   simpa only [fillFree_at_free] using congrFun h j.val
 lemma fiber_eq_of_free_eq (n : ℕ) (a b c : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) (hb : b ∈ signVectors (n+1))
-    (hc : c ∈ signVectors (n+1))
-    (hab : sameSineFiber n a b) (hac : sameSineFiber n a c)
-    (he : ∀ j ∈ freeIndices n a, b j = c j) : b = c := by
+    (ha : a ∈ qF (n+1)) (hb : b ∈ qF (n+1))
+    (hc : c ∈ qF (n+1))
+    (hab : qK n a b) (hac : qK n a c)
+    (he : ∀ j ∈ qI n a, b j = c j) : b = c := by
   have ha' := (mem_signVectors a).mp ha
   have hb' := (mem_signVectors b).mp hb
   have hc' := (mem_signVectors c).mp hc
@@ -3239,57 +3239,57 @@ lemma fiber_eq_of_free_eq (n : ℕ) (a b c : Fin (n+1) → ℝ)
   · have hbj : b j = b j.rev := by linarith [hab j]
     have hcj : c j = c j.rev := by linarith [hac j]
     rcases le_total j j.rev with hj | hj
-    · exact he j (by simp [freeIndices, hj, hja])
+    · exact he j (by simp [qI, hj, hja])
     · rw [hbj, hcj]
-      exact he j.rev (by simpa [freeIndices] using And.intro hj hja.symm)
+      exact he j.rev (by simpa [qI] using And.intro hj hja.symm)
   · obtain ⟨hba, _⟩ := unequal_sign_pair_fixed _ _ _ _
       (ha' j) (ha' j.rev) (hb' j) (hb' j.rev) hja (hab j)
     obtain ⟨hca, _⟩ := unequal_sign_pair_fixed _ _ _ _
       (ha' j) (ha' j.rev) (hc' j) (hc' j.rev) hja (hac j)
     exact hba.trans hca.symm
 lemma fillFree_image_eq_fiber (n : ℕ) (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) :
-    (Fintype.piFinset (fun _ : {j // j ∈ freeIndices n a} => ({1,-1} : Finset ℝ))).image
-      (fillFree n a) = (signVectors (n+1)).filter (sameSineFiber n a) := by
+    (ha : a ∈ qF (n+1)) :
+    (Fintype.piFinset (fun _ : {j // j ∈ qI n a} => ({1,-1} : Finset ℝ))).image
+      (qg n a) = (qF (n+1)).filter (qK n a) := by
   ext b
   constructor
   · intro hb
     obtain ⟨v,hv,rfl⟩ := mem_image.mp hb
     apply mem_filter.mpr
     exact ⟨fillFree_signs n a ha v (by simpa [Fintype.mem_piFinset] using hv),
-      fillFree_sameSineFiber n a v⟩
+      zQ n a v⟩
   · intro hb
     obtain ⟨hb,hf⟩ := mem_filter.mp hb
-    let v : {j // j ∈ freeIndices n a} → ℝ := fun j => b j.val
+    let v : {j // j ∈ qI n a} → ℝ := fun j => b j.val
     have hv : ∀ j, v j = 1 ∨ v j = -1 := fun j => (mem_signVectors _).mp hb j.val
     refine mem_image.mpr ⟨v, by simpa [Fintype.mem_piFinset] using hv, ?_⟩
     exact fiber_eq_of_free_eq n a _ b ha (fillFree_signs n a ha v hv) hb
-      (fillFree_sameSineFiber n a v) hf (fun j hj => fillFree_at_free n a v ⟨j,hj⟩)
+      (zQ n a v) hf (fun j hj => fillFree_at_free n a v ⟨j,hj⟩)
 lemma card_sine_fiber (n : ℕ) (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) :
-    ((signVectors (n+1)).filter (sameSineFiber n a)).card =
-      2 ^ (freeIndices n a).card := by
+    (ha : a ∈ qF (n+1)) :
+    ((qF (n+1)).filter (qK n a)).card =
+      2 ^ (qI n a).card := by
   rw [← fillFree_image_eq_fiber n a ha,
     card_image_of_injective _ (fillFree_injective n a)]
   norm_num [Fintype.card_piFinset]
 lemma average_on_sine_fiber (n : ℕ) (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) (g : (Fin (n+1) → ℝ) → ℝ) :
-    (∑ b ∈ (signVectors (n+1)).filter (sameSineFiber n a), g b) /
-        ((signVectors (n+1)).filter (sameSineFiber n a)).card =
-      (∑ v ∈ Fintype.piFinset (fun _ : {j // j ∈ freeIndices n a} =>
-          ({1,-1} : Finset ℝ)), g (fillFree n a v)) / (2 : ℝ)^(freeIndices n a).card := by
+    (ha : a ∈ qF (n+1)) (g : (Fin (n+1) → ℝ) → ℝ) :
+    (∑ b ∈ (qF (n+1)).filter (qK n a), g b) /
+        ((qF (n+1)).filter (qK n a)).card =
+      (∑ v ∈ Fintype.piFinset (fun _ : {j // j ∈ qI n a} =>
+          ({1,-1} : Finset ℝ)), g (qg n a v)) / (2 : ℝ)^(qI n a).card := by
   rw [card_sine_fiber n a ha, ← fillFree_image_eq_fiber n a ha,
     sum_image (fun _ _ _ _ h => fillFree_injective n a h)]
   norm_num
 lemma sameSineFiber_symm (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (h : sameSineFiber n a b) : sameSineFiber n b a := fun j => (h j).symm
+    (h : qK n a b) : qK n b a := fun j => (h j).symm
 lemma freeIndices_eq_of_sameSineFiber (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (hab : sameSineFiber n a b) : freeIndices n a = freeIndices n b := by
+    (hab : qK n a b) : qI n a = qI n b := by
   ext j
   have h : a j = a j.rev ↔ b j = b j.rev := by constructor <;> intro hj <;> linarith [hab j]
-  simp only [freeIndices, mem_filter, mem_univ, true_and, h]
+  simp only [qI, mem_filter, mem_univ, true_and, h]
 lemma antisymmetric_linearForm_eq (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (hab : sameSineFiber n a b) (w : Fin (n+1) → ℂ)
+    (hab : qK n a b) (w : Fin (n+1) → ℂ)
     (hw : ∀ j, w j.rev = -w j) : linearForm w b = linearForm w a := by
   have hrev (c : Fin (n+1) → ℝ) :
       (∑ j, w j * (c j.rev : ℂ)) = -(∑ j, w j * (c j : ℂ)) := by
@@ -3304,17 +3304,17 @@ lemma antisymmetric_linearForm_eq (n : ℕ) (a b : Fin (n+1) → ℝ)
       ∑ j, w j * ((a j-a j.rev : ℝ) : ℂ) := sum_congr rfl (fun j _ => by rw [hab j])
   rw [hd, hd] at he
   exact mul_left_cancel₀ (by norm_num : (2 : ℂ) ≠ 0) he
-lemma scaledSineField_eq_of_sameSineFiber (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (hab : sameSineFiber n a b) : scaledSineField n b = scaledSineField n a := by
+lemma zJ (n : ℕ) (a b : Fin (n+1) → ℝ)
+    (hab : qK n a b) : qE n b = qE n a := by
   funext z
   apply antisymmetric_linearForm_eq n a b hab
   intro j
-  simp only [centeredFrequency_rev, neg_div, Complex.ofReal_neg, neg_mul, Complex.sin_neg]
+  simp only [qr, neg_div, Complex.ofReal_neg, neg_mul, Complex.sin_neg]
 lemma occupancyBad_congr (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (hab : sameSineFiber n a b) :
-    SignSineOccupancy.occupancyBad n b ↔ SignSineOccupancy.occupancyBad n a := by
-  unfold SignSineOccupancy.occupancyBad SignSineOccupancy.diskBad
-  rw [scaledSineField_eq_of_sameSineFiber n a b hab]
+    (hab : qK n a b) :
+    SignSineOccupancy.zl n b ↔ SignSineOccupancy.zl n a := by
+  unfold SignSineOccupancy.zl SignSineOccupancy.diskBad
+  rw [zJ n a b hab]
 end Fluctuations.SignActivityFiber
 end
 end
@@ -3324,14 +3324,14 @@ open MeasureTheory Polynomial Complex
 open scoped BigOperators
 namespace Fluctuations.PolynomialCircle
 noncomputable section
-lemma norm_phaseFactor (n : ℕ) (t : ℝ) : ‖phaseFactor n t‖ = 1 := by
-  simp [phaseFactor, phaseVelocity, Complex.norm_exp, Complex.mul_re]
+lemma norm_phaseFactor (n : ℕ) (t : ℝ) : ‖za n t‖ = 1 := by
+  simp [za, zK, Complex.norm_exp, Complex.mul_re]
 lemma norm_rotatedCircleCurve (n : ℕ) (p : Polynomial ℂ) (t : ℝ) :
-    ‖rotatedCircleCurve n p t‖ = ‖p.eval (circleMap 0 1 t)‖ := by
-  rw [rotatedCircleCurve, norm_mul, norm_phaseFactor, one_mul]
+    ‖qH n p t‖ = ‖p.eval (circleMap 0 1 t)‖ := by
+  rw [qH, norm_mul, norm_phaseFactor, one_mul]
   rfl
 lemma integral_norm_sq_rotatedCircleCurve (n : ℕ) (p : Polynomial ℂ) :
-    (∫ t in 0..2 * Real.pi, ‖rotatedCircleCurve n p t‖ ^ 2) =
+    (∫ t in 0..2 * Real.pi, ‖qH n p t‖ ^ 2) =
       (2 * Real.pi) * ∑ k ∈ p.support, ‖p.coeff k‖ ^ 2 := by
   simp_rw [norm_rotatedCircleCurve]
   have h := p.sum_sq_norm_coeff_eq_circleAverage
@@ -3352,28 +3352,28 @@ lemma sum_sq_norm_coeff_ofFn {N : ℕ} (a : Fin N → ℂ) :
       intro k _
       rw [Polynomial.ofFn_coeff_eq_val_of_lt a k.isLt]
 lemma integral_norm_sq_rotated_ofFn {N : ℕ} (a : Fin N → ℂ) (n : ℕ) :
-    (∫ t in 0..2 * Real.pi, ‖rotatedCircleCurve n (Polynomial.ofFn N a) t‖ ^ 2) =
+    (∫ t in 0..2 * Real.pi, ‖qH n (Polynomial.ofFn N a) t‖ ^ 2) =
       (2 * Real.pi) * ∑ k, ‖a k‖ ^ 2 := by
   rw [integral_norm_sq_rotatedCircleCurve, sum_sq_norm_coeff_ofFn]
-def carrierDerivativePolynomial (n : ℕ) (p : Polynomial ℂ) : Polynomial ℂ :=
+def qq (n : ℕ) (p : Polynomial ℂ) : Polynomial ℂ :=
   Polynomial.C I * (Polynomial.X * p.derivative - Polynomial.C ((n : ℂ) / 2) * p)
 lemma rotatedCircleCurveDerivative_eq (n : ℕ) (p : Polynomial ℂ) (t : ℝ) :
-    rotatedCircleCurveDerivative n p t = rotatedCircleCurve n (carrierDerivativePolynomial n p) t := by
-  simp only [rotatedCircleCurveDerivative, rotatedCircleCurve, unitCircleCurveDerivative,
-    unitCircleCurve, carrierDerivativePolynomial, Polynomial.eval_mul, Polynomial.eval_sub,
-    Polynomial.eval_C, Polynomial.eval_X, phaseVelocity]
+    qV n p t = qH n (qq n p) t := by
+  simp only [qV, qH, qa,
+    qY, qq, Polynomial.eval_mul, Polynomial.eval_sub,
+    Polynomial.eval_C, Polynomial.eval_X, zK]
   ring
 lemma carrierDerivativePolynomial_coeff (n : ℕ) (p : Polynomial ℂ) (k : ℕ) :
-    (carrierDerivativePolynomial n p).coeff k = I * ((k : ℂ) - (n : ℂ) / 2) * p.coeff k := by
+    (qq n p).coeff k = I * ((k : ℂ) - (n : ℂ) / 2) * p.coeff k := by
   cases k with
-  | zero => simp [carrierDerivativePolynomial]; ring
+  | zero => simp [qq]; ring
   | succ k =>
-    simp only [carrierDerivativePolynomial, Polynomial.coeff_C_mul, Polynomial.coeff_sub,
+    simp only [qq, Polynomial.coeff_C_mul, Polynomial.coeff_sub,
       Polynomial.coeff_X_mul, Polynomial.coeff_derivative]
     push_cast
     ring
 lemma carrierDerivativePolynomial_ofFn {N : ℕ} (n : ℕ) (a : Fin N → ℂ) :
-    carrierDerivativePolynomial n (Polynomial.ofFn N a) =
+    qq n (Polynomial.ofFn N a) =
       Polynomial.ofFn N (fun j => I * ((j.val : ℂ) - (n : ℂ) / 2) * a j) := by
   classical
   ext k
@@ -3382,7 +3382,7 @@ lemma carrierDerivativePolynomial_ofFn {N : ℕ} (n : ℕ) (a : Fin N → ℂ) :
   · simp [Polynomial.ofFn_coeff_eq_val_of_lt, hk]
   · simp [Polynomial.ofFn_coeff_eq_zero_of_ge, Nat.le_of_not_gt hk]
 lemma integral_norm_sq_rotated_ofFn_derivative {N : ℕ} (a : Fin N → ℂ) (n : ℕ) :
-    (∫ t in 0..2 * Real.pi, ‖rotatedCircleCurveDerivative n (Polynomial.ofFn N a) t‖ ^ 2) =
+    (∫ t in 0..2 * Real.pi, ‖qV n (Polynomial.ofFn N a) t‖ ^ 2) =
       (2 * Real.pi) * ∑ k, ((k.val : ℝ) - (n : ℝ) / 2) ^ 2 * ‖a k‖ ^ 2 := by
   simp_rw [rotatedCircleCurveDerivative_eq, carrierDerivativePolynomial_ofFn]
   rw [integral_norm_sq_rotated_ofFn]
@@ -3395,51 +3395,51 @@ lemma integral_norm_sq_rotated_ofFn_derivative {N : ℕ} (a : Fin N → ℂ) (n 
   rw [he]
   simp only [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
     mul_pow, sq_abs]
-def scaledRotatedCurve (n : ℕ) (p : Polynomial ℂ) (x : ℝ) : ℂ :=
-  (Real.sqrt n : ℂ)⁻¹ * rotatedCircleCurve n p (x / n)
-def scaledRotatedCurveDerivative (n : ℕ) (p : Polynomial ℂ) (x : ℝ) : ℂ :=
-  (Real.sqrt n : ℂ)⁻¹ * (n : ℂ)⁻¹ * rotatedCircleCurveDerivative n p (x / n)
+def qi (n : ℕ) (p : Polynomial ℂ) (x : ℝ) : ℂ :=
+  (Real.sqrt n : ℂ)⁻¹ * qH n p (x / n)
+def qW (n : ℕ) (p : Polynomial ℂ) (x : ℝ) : ℂ :=
+  (Real.sqrt n : ℂ)⁻¹ * (n : ℂ)⁻¹ * qV n p (x / n)
 lemma hasDerivAt_scaledRotatedCurve (n : ℕ) (p : Polynomial ℂ) (x : ℝ) :
-    HasDerivAt (scaledRotatedCurve n p) (scaledRotatedCurveDerivative n p x) x := by
-  have h := ((hasDerivAt_rotatedCircleCurve n p (x / n)).scomp x
+    HasDerivAt (qi n p) (qW n p x) x := by
+  have h := ((zc n p (x / n)).scomp x
     ((hasDerivAt_id x).div_const (n : ℝ))).const_mul (Real.sqrt n : ℂ)⁻¹
   convert! h using 1
-  · simp only [scaledRotatedCurveDerivative, Complex.real_smul, one_div, ofReal_inv,
+  · simp only [qW, Complex.real_smul, one_div, ofReal_inv,
       ofReal_natCast]
     ring
-lemma continuous_scaledRotatedCurve (n : ℕ) (p : Polynomial ℂ) :
-    Continuous (scaledRotatedCurve n p) :=
+lemma zd (n : ℕ) (p : Polynomial ℂ) :
+    Continuous (qi n p) :=
   continuous_iff_continuousAt.mpr fun x => (hasDerivAt_scaledRotatedCurve n p x).continuousAt
-lemma continuous_scaledRotatedCurveDerivative (n : ℕ) (p : Polynomial ℂ) :
-    Continuous (scaledRotatedCurveDerivative n p) := by
-  exact ((continuous_rotatedCircleCurveDerivative n p).comp
+lemma qx (n : ℕ) (p : Polynomial ℂ) :
+    Continuous (qW n p) := by
+  exact ((zX n p).comp
     (continuous_id.div_const (n : ℝ))).const_mul _
 lemma integral_norm_sq_scaledRotated_ofFn {N n : ℕ} (hn : 0 < n) (a : Fin N → ℂ) :
-    (∫ x in 0..2 * Real.pi * n, ‖scaledRotatedCurve n (Polynomial.ofFn N a) x‖ ^ 2) =
+    (∫ x in 0..2 * Real.pi * n, ‖qi n (Polynomial.ofFn N a) x‖ ^ 2) =
       (2 * Real.pi) * ∑ k, ‖a k‖ ^ 2 := by
   have hn0 : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr hn).ne'
-  simp_rw [scaledRotatedCurve, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs,
+  simp_rw [qi, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (Real.sqrt_nonneg _), mul_pow, inv_pow,
     Real.sq_sqrt (Nat.cast_nonneg n)]
   rw [intervalIntegral.integral_const_mul,
     intervalIntegral.integral_comp_div
-      (fun t => ‖rotatedCircleCurve n (Polynomial.ofFn N a) t‖ ^ 2) hn0]
+      (fun t => ‖qH n (Polynomial.ofFn N a) t‖ ^ 2) hn0]
   simp only [zero_div, mul_div_cancel_right₀ _ hn0, smul_eq_mul,
     integral_norm_sq_rotated_ofFn]
   field_simp
 lemma integral_norm_sq_scaledRotated_ofFn_derivative {N n : ℕ} (hn : 0 < n)
     (a : Fin N → ℂ) :
     (∫ x in 0..2 * Real.pi * n,
-      ‖scaledRotatedCurveDerivative n (Polynomial.ofFn N a) x‖ ^ 2) =
+      ‖qW n (Polynomial.ofFn N a) x‖ ^ 2) =
       (2 * Real.pi) / (n : ℝ) ^ 2 *
         ∑ k, ((k.val : ℝ) - (n : ℝ) / 2) ^ 2 * ‖a k‖ ^ 2 := by
   have hn0 : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr hn).ne'
-  simp_rw [scaledRotatedCurveDerivative, norm_mul, norm_inv, Complex.norm_real,
+  simp_rw [qW, norm_mul, norm_inv, Complex.norm_real,
     Complex.norm_natCast, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
     mul_pow, inv_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
   rw [intervalIntegral.integral_const_mul,
     intervalIntegral.integral_comp_div
-      (fun t => ‖rotatedCircleCurveDerivative n (Polynomial.ofFn N a) t‖ ^ 2) hn0]
+      (fun t => ‖qV n (Polynomial.ofFn N a) t‖ ^ 2) hn0]
   simp only [zero_div, mul_div_cancel_right₀ _ hn0, smul_eq_mul,
     integral_norm_sq_rotated_ofFn_derivative]
   field_simp
@@ -3451,7 +3451,7 @@ lemma centeredFrequency_sq_le (n : ℕ) (k : Fin (n + 1)) :
 lemma integral_norm_sq_scaledRotated_derivative_le {n : ℕ} (hn : 0 < n)
     (a : Fin (n + 1) → ℂ) :
     (∫ x in 0..2 * Real.pi * n,
-      ‖scaledRotatedCurveDerivative n (Polynomial.ofFn (n + 1) a) x‖ ^ 2) ≤
+      ‖qW n (Polynomial.ofFn (n + 1) a) x‖ ^ 2) ≤
       (Real.pi / 2) * ∑ k, ‖a k‖ ^ 2 := by
   rw [integral_norm_sq_scaledRotated_ofFn_derivative hn]
   have hh : (∑ k, ((k.val : ℝ) - (n : ℝ) / 2) ^ 2 * ‖a k‖ ^ 2) ≤
@@ -3469,52 +3469,52 @@ lemma integral_norm_sq_scaledRotated_derivative_le {n : ℕ} (hn : 0 < n)
 lemma integral_scaledRotated_energy_le {n : ℕ} (hn : 0 < n)
     (a : Fin (n + 1) → ℂ) :
     (∫ x in 0..2 * Real.pi * n,
-      ‖scaledRotatedCurve n (Polynomial.ofFn (n + 1) a) x‖ ^ 2 +
-      ‖scaledRotatedCurveDerivative n (Polynomial.ofFn (n + 1) a) x‖ ^ 2) ≤
+      ‖qi n (Polynomial.ofFn (n + 1) a) x‖ ^ 2 +
+      ‖qW n (Polynomial.ofFn (n + 1) a) x‖ ^ 2) ≤
       (5 * Real.pi / 2) * ∑ k, ‖a k‖ ^ 2 := by
   have hI1 : IntervalIntegrable
-      (fun x => ‖scaledRotatedCurve n (Polynomial.ofFn (n + 1) a) x‖ ^ 2)
+      (fun x => ‖qi n (Polynomial.ofFn (n + 1) a) x‖ ^ 2)
       volume 0 (2 * Real.pi * n) :=
-    ((continuous_scaledRotatedCurve n _).norm.pow 2).intervalIntegrable _ _
+    ((zd n _).norm.pow 2).intervalIntegrable _ _
   have hI2 : IntervalIntegrable
-      (fun x => ‖scaledRotatedCurveDerivative n (Polynomial.ofFn (n + 1) a) x‖ ^ 2)
+      (fun x => ‖qW n (Polynomial.ofFn (n + 1) a) x‖ ^ 2)
       volume 0 (2 * Real.pi * n) :=
-    ((continuous_scaledRotatedCurveDerivative n _).norm.pow 2).intervalIntegrable _ _
+    ((qx n _).norm.pow 2).intervalIntegrable _ _
   rw [intervalIntegral.integral_add hI1 hI2, integral_norm_sq_scaledRotated_ofFn hn]
   have h := integral_norm_sq_scaledRotated_derivative_le hn a
   linarith
 lemma hasDerivAt_scaledRotated_projection (φ : ℂ →L[ℝ] ℝ)
     (n : ℕ) (p : Polynomial ℂ) (x : ℝ) :
-    HasDerivAt (fun y => φ (scaledRotatedCurve n p y))
-      (φ (scaledRotatedCurveDerivative n p x)) x :=
+    HasDerivAt (fun y => φ (qi n p y))
+      (φ (qW n p x)) x :=
   φ.hasFDerivAt.comp_hasDerivAt x (hasDerivAt_scaledRotatedCurve n p x)
 lemma integral_scaledRotated_projection_energy_le (φ : ℂ →L[ℝ] ℝ)
     (hφ : ∀ z, |φ z| ≤ ‖z‖) {n : ℕ} (hn : 0 < n) (a : Fin (n + 1) → ℂ) :
     (∫ x in 0..2 * Real.pi * n,
-      φ (scaledRotatedCurve n (Polynomial.ofFn (n + 1) a) x) ^ 2 +
-      φ (scaledRotatedCurveDerivative n (Polynomial.ofFn (n + 1) a) x) ^ 2) ≤
+      φ (qi n (Polynomial.ofFn (n + 1) a) x) ^ 2 +
+      φ (qW n (Polynomial.ofFn (n + 1) a) x) ^ 2) ≤
       (5 * Real.pi / 2) * ∑ k, ‖a k‖ ^ 2 := by
   have hs (z : ℂ) : φ z ^ 2 ≤ ‖z‖ ^ 2 := by
     simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (hφ z) 2
   apply le_trans _ (integral_scaledRotated_energy_le hn a)
   apply intervalIntegral.integral_mono (by positivity)
-    ((((φ.continuous.comp (continuous_scaledRotatedCurve n _)).pow 2).add
-      ((φ.continuous.comp (continuous_scaledRotatedCurveDerivative n _)).pow 2)).intervalIntegrable _ _)
-    ((((continuous_scaledRotatedCurve n _).norm.pow 2).add
-      ((continuous_scaledRotatedCurveDerivative n _).norm.pow 2)).intervalIntegrable _ _)
+    ((((φ.continuous.comp (zd n _)).pow 2).add
+      ((φ.continuous.comp (qx n _)).pow 2)).intervalIntegrable _ _)
+    ((((zd n _).norm.pow 2).add
+      ((qx n _).norm.pow 2)).intervalIntegrable _ _)
   intro x
   exact add_le_add (hs _) (hs _)
 lemma integral_scaledRotated_re_energy_le {n : ℕ} (hn : 0 < n)
     (a : Fin (n + 1) → ℂ) :
     (∫ x in 0..2 * Real.pi * n,
-      (scaledRotatedCurve n (Polynomial.ofFn (n + 1) a) x).re ^ 2 +
-      (scaledRotatedCurveDerivative n (Polynomial.ofFn (n + 1) a) x).re ^ 2) ≤
+      (qi n (Polynomial.ofFn (n + 1) a) x).re ^ 2 +
+      (qW n (Polynomial.ofFn (n + 1) a) x).re ^ 2) ≤
       (5 * Real.pi / 2) * ∑ k, ‖a k‖ ^ 2 :=
   integral_scaledRotated_projection_energy_le Complex.reCLM Complex.abs_re_le_norm hn a
 lemma rotated_ofFn_eq_exp_sum {N : ℕ} (a : Fin N → ℂ) (n : ℕ) (t : ℝ) :
-    rotatedCircleCurve n (Polynomial.ofFn N a) t =
+    qH n (Polynomial.ofFn N a) t =
       ∑ j, a j * Complex.exp ((((j.val : ℝ) - (n : ℝ) / 2) * t : ℝ) * I) := by
-  rw [rotatedCircleCurve, unitCircleCurve_eq_exp, Polynomial.ofFn_eq_sum_monomial]
+  rw [qH, unitCircleCurve_eq_exp, Polynomial.ofFn_eq_sum_monomial]
   simp only [Polynomial.eval_finsetSum, Polynomial.eval_monomial]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -3523,27 +3523,27 @@ lemma rotated_ofFn_eq_exp_sum {N : ℕ} (a : Fin N → ℂ) (n : ℕ) (t : ℝ) 
   change Complex.exp _ * (a j * Complex.exp _) = _
   rw [mul_left_comm, ← Complex.exp_add]
   congr 2
-  simp only [phaseVelocity, Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_natCast,
+  simp only [zK, Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_natCast,
     Complex.ofReal_div, Complex.ofReal_ofNat]
   ring
 lemma rotated_ofFn_real_coordinates (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) :
-    (rotatedCircleCurve n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) t).re =
-      centeredCosineSum n a t ∧
-    (rotatedCircleCurve n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) t).im =
-      centeredSineSum n a t := by
+    (qH n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) t).re =
+      qN n a t ∧
+    (qH n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) t).im =
+      qQ n a t := by
   rw [rotated_ofFn_eq_exp_sum]
-  simp only [centeredCosineSum, centeredSineSum, centeredFrequency, Complex.re_sum,
+  simp only [qN, qQ, qB, Complex.re_sum,
     Complex.im_sum, Complex.mul_re, Complex.mul_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
     sub_zero, add_zero]
   trivial
 lemma scaledRotated_ofFn_real_coordinates (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) :
-    (scaledRotatedCurve n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) x).re =
-      centeredCosineSum n a (x / n) / Real.sqrt n ∧
-    (scaledRotatedCurve n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) x).im =
-      centeredSineSum n a (x / n) / Real.sqrt n := by
+    (qi n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) x).re =
+      qN n a (x / n) / Real.sqrt n ∧
+    (qi n (Polynomial.ofFn (n + 1) (fun j => (a j : ℂ))) x).im =
+      qQ n a (x / n) / Real.sqrt n := by
   have h := rotated_ofFn_real_coordinates n a (x / n)
-  simp only [scaledRotatedCurve, ← Complex.ofReal_inv, Complex.mul_re, Complex.mul_im,
+  simp only [qi, ← Complex.ofReal_inv, Complex.mul_re, Complex.mul_im,
     Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero]
   rw [h.1, h.2]
   constructor <;> ring
@@ -3773,13 +3773,13 @@ lemma normalizedRow_forward_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
     _ ≤ (M * ∑ j, w j ^ 2) / c := div_le_div_of_nonneg_right (hframe w) hc.le
     _ = _ := by ring
 def scaledCosineRow (n : ℕ) (t : ℝ) (j : Fin (n + 1)) : ℝ :=
-  Real.cos (centeredFrequency n j * (t / n)) / Real.sqrt n
+  Real.cos (qB n j * (t / n)) / Real.sqrt n
 lemma scaledCosineRow_eval (n : ℕ) (t : ℝ) (w : Fin (n + 1) → ℝ) :
     (∑ j, scaledCosineRow n t j * w j) =
-      (PolynomialCircle.scaledRotatedCurve n
+      (PolynomialCircle.qi n
         (Polynomial.ofFn (n + 1) (fun j => (w j : ℂ))) t).re := by
   rw [(PolynomialCircle.scaledRotated_ofFn_real_coordinates n w t).1]
-  simp only [scaledCosineRow, centeredCosineSum, div_mul_eq_mul_div, ← Finset.sum_div]
+  simp only [scaledCosineRow, qN, div_mul_eq_mul_div, ← Finset.sum_div]
   congr 1
   apply Finset.sum_congr rfl
   intro j _
@@ -3797,13 +3797,13 @@ lemma scaledCosineRow_sampling_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
     (∑ i, (∑ j, scaledCosineRow n (t i) j * w j) ^ 2) ≤
       (5 * Real.pi * H * K) * ∑ j, w j ^ 2 := by
   let p := Polynomial.ofFn (n + 1) (fun j => (w j : ℂ))
-  let f := fun x => (PolynomialCircle.scaledRotatedCurve n p x).re
-  let g := fun x => (PolynomialCircle.scaledRotatedCurveDerivative n p x).re
+  let f := fun x => (PolynomialCircle.qi n p x).re
+  let g := fun x => (PolynomialCircle.qW n p x).re
   have hsample := SobolevSampling.sum_sq_le_cover_energy f g starts 0
     (2 * Real.pi * n) H K t cell (by positivity)
     (fun x _ => PolynomialCircle.hasDerivAt_scaledRotated_projection Complex.reCLM n p x)
     ((Complex.continuous_re.comp
-      (PolynomialCircle.continuous_scaledRotatedCurveDerivative n p)).continuousOn)
+      (PolynomialCircle.qx n p)).continuousOn)
     hleft hright ht hocc hcover
   have henergy : (∫ x in 0..2 * Real.pi * n, f x ^ 2 + g x ^ 2) ≤
       (5 * Real.pi / 2) * ∑ j, w j ^ 2 := by
@@ -3844,15 +3844,15 @@ open scoped BigOperators
 open Classical
 namespace Fluctuations.SignConditionalRows
 open SignActivityFiber
-def conditionalCosineRow (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ)
-    (j : {j // j ∈ freeIndices n a}) : ℝ :=
+def qU (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ)
+    (j : {j // j ∈ qI n a}) : ℝ :=
   (if j.val = j.val.rev then 1 else 2) * GaussianSampling.scaledCosineRow n x j.val
-def conditionalCosineVariance (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) : ℝ :=
-  ∑ j : {j // j ∈ freeIndices n a}, conditionalCosineRow n a x j ^ 2
+def qP (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) : ℝ :=
+  ∑ j : {j // j ∈ qI n a}, qU n a x j ^ 2
 def maskBad (n : ℕ) (a : Fin (n + 1) → ℝ) : Prop :=
-  ∃ x ∈ Set.Icc SignSineOccupancy.endpointCutoff
-    (Real.pi * n - SignSineOccupancy.endpointCutoff),
-      conditionalCosineVariance n a x < 1 / 8
+  ∃ x ∈ Set.Icc SignSineOccupancy.qD
+    (Real.pi * n - SignSineOccupancy.qD),
+      qP n a x < 1 / 8
 end Fluctuations.SignConditionalRows
 end
 end
@@ -3863,32 +3863,32 @@ open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal BigOperators
 namespace Fluctuations.RademacherConcentration
 lemma integral_exp_mul_rademacher (t : ℝ) :
-    (∫ x : ℝ, Real.exp (t*x) ∂rademacherLaw) = Real.cosh t := by
-  rw [rademacherLaw, integral_add_measure]
+    (∫ x : ℝ, Real.exp (t*x) ∂qS) = Real.cosh t := by
+  rw [qS, integral_add_measure]
   · simp only [integral_smul_measure, integral_dirac, mul_one, mul_neg]
     norm_num
     rw [Real.cosh_eq]
     ring
   · exact (integrable_dirac (by finiteness)).smul_measure (by norm_num)
   · exact (integrable_dirac (by finiteness)).smul_measure (by norm_num)
-lemma rademacher_id_hasSubgaussianMGF : HasSubgaussianMGF (id : ℝ → ℝ) 1 rademacherLaw where
+lemma rademacher_id_hasSubgaussianMGF : HasSubgaussianMGF (id : ℝ → ℝ) 1 qS where
   integrable_exp_mul t := by
-    unfold rademacherLaw
+    unfold qS
     exact ((integrable_dirac (by finiteness)).smul_measure (by norm_num)).add_measure
       ((integrable_dirac (by finiteness)).smul_measure (by norm_num))
   mgf_le t := by
-    change (∫ x : ℝ, Real.exp (t*x) ∂rademacherLaw) ≤ Real.exp ((1:NNReal)*t^2/2)
+    change (∫ x : ℝ, Real.exp (t*x) ∂qS) ≤ Real.exp ((1:NNReal)*t^2/2)
     rw [integral_exp_mul_rademacher]
     simpa using Real.cosh_le_exp_half_sq t
 lemma hasSubgaussianMGF_of_hasLaw {Ω : Type*} [MeasurableSpace Ω]
-    {μ : Measure Ω} {X : Ω → ℝ} (hX : HasLaw X rademacherLaw μ) :
+    {μ : Measure Ω} {X : Ω → ℝ} (hX : HasLaw X qS μ) :
     HasSubgaussianMGF X 1 μ := by
   have h := rademacher_id_hasSubgaussianMGF
   rw [← hX.map_eq] at h
   exact HasSubgaussianMGF.of_map (X := id) (Y := X) hX.aemeasurable h
 lemma finite_sum_hasSubgaussianMGF {Ω ι : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ι → Ω → ℝ}
-    (hX : ∀ i, HasLaw (X i) rademacherLaw μ) (hi : iIndepFun X μ)
+    (hX : ∀ i, HasLaw (X i) qS μ) (hi : iIndepFun X μ)
     (s : Finset ι) (b : ι → ℝ) :
     HasSubgaussianMGF (fun ω => ∑ i ∈ s, b i*X i ω)
       (∑ i ∈ s, Real.toNNReal ((b i)^2)) μ := by
@@ -3905,7 +3905,7 @@ lemma finite_sum_hasSubgaussianMGF {Ω ι : Type*} [MeasurableSpace Ω]
     ring
 lemma finite_sum_abs_tail {Ω ι : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ι → Ω → ℝ}
-    (hX : ∀ i, HasLaw (X i) rademacherLaw μ) (hi : iIndepFun X μ)
+    (hX : ∀ i, HasLaw (X i) qS μ) (hi : iIndepFun X μ)
     (s : Finset ι) (b : ι → ℝ) {u : ℝ} (hu : 0 ≤ u) :
     μ.real {ω | u ≤ |∑ i ∈ s, b i*X i ω|} ≤
       2*Real.exp (-u^2/(2*∑ i ∈ s, (b i)^2)) := by
@@ -3924,20 +3924,20 @@ open Finset MeasureTheory ProbabilityTheory Classical
 open scoped BigOperators
 namespace Fluctuations.SignActivityMask
 open SignPolynomialDivisibility
-lemma sign_square_eq_one {m : ℕ} (a : Fin m → ℝ) (ha : a ∈ signVectors m)
+lemma sign_square_eq_one {m : ℕ} (a : Fin m → ℝ) (ha : a ∈ qF m)
     (j : Fin m) : a j ^ 2 = 1 := by
   rcases (mem_signVectors a).mp ha j with h | h <;> rw [h] <;> norm_num
 theorem pair_product_filter_card (n : ℕ)
     (P : ({j : Fin (n + 1) // j < j.rev} → ℝ) → Prop) :
-    ((signVectors (n + 1)).filter
+    ((qF (n + 1)).filter
       (fun a : Fin (n + 1) → ℝ => P (fun j => a j.val * a j.val.rev))).card =
-    ((signVectors (n + 1)).filter
+    ((qF (n + 1)).filter
       (fun a : Fin (n + 1) → ℝ => P (fun j => a j.val.rev))).card := by
   classical
   let T : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ := fun a j =>
     if j.rev < j then a j * a j.rev else a j
-  have hsign (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1)) :
-      T a ∈ signVectors (n + 1) := by
+  have hsign (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1)) :
+      T a ∈ qF (n + 1) := by
     apply (mem_signVectors _).mpr
     intro j
     by_cases hj : j.rev < j
@@ -3945,7 +3945,7 @@ theorem pair_product_filter_card (n : ℕ)
         rcases (mem_signVectors a).mp ha j.rev with h' | h' <;>
         simp [T, hj, h, h']
     · simpa only [T, hj, ite_false] using (mem_signVectors a).mp ha j
-  have hinvol (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1)) :
+  have hinvol (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1)) :
       T (T a) = a := by
     funext j
     by_cases hj : j.rev < j
@@ -3977,18 +3977,18 @@ theorem pair_product_filter_card (n : ℕ)
     rwa [he]
 theorem pair_product_event_probability {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ)
+    (hξ : qM μ ξ) (n : ℕ)
     (P : ({j : Fin (n + 1) // j < j.rev} → ℝ) → Prop) :
     Prob μ {ω | P (fun j => ξ j.val.val ω * ξ j.val.rev.val ω)} =
       Prob μ {ω | P (fun j => ξ j.val.rev.val ω)} := by
   unfold Prob
-  rw [finite_sign_event_measure μ ξ hξ (n + 1)
+  rw [qt μ ξ hξ (n + 1)
       (fun a => P (fun j => a j.val * a j.val.rev)),
-    finite_sign_event_measure μ ξ hξ (n + 1) (fun a => P (fun j => a j.val.rev)),
+    qt μ ξ hξ (n + 1) (fun a => P (fun j => a j.val.rev)),
     pair_product_filter_card]
 theorem pair_product_sum_abs_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ)
+    (hξ : qM μ ξ) (n : ℕ)
     (b : {j : Fin (n + 1) // j < j.rev} → ℝ) {u : ℝ} (hu : 0 ≤ u) :
     Prob μ {ω | u ≤ |∑ j, b j * (ξ j.val.val ω * ξ j.val.rev.val ω)|} ≤
       2 * Real.exp (-u ^ 2 / (2 * ∑ j, b j ^ 2)) := by
@@ -4000,11 +4000,11 @@ theorem pair_product_sum_abs_tail {Ω : Type*} [MeasurableSpace Ω]
     apply Subtype.ext
     exact Fin.rev_involutive.injective (Fin.val_injective he)
   have hLaw (j : {j : Fin (n + 1) // j < j.rev}) :
-      HasLaw (ξ j.val.rev.val) rademacherLaw μ :=
+      HasLaw (ξ j.val.rev.val) qS μ :=
     ⟨hξ.1.1 _, (hξ.1.2.2 _).map_eq.trans hξ.2⟩
   simpa only [Prob, Measure.real] using RademacherConcentration.finite_sum_abs_tail hLaw
     (hξ.1.2.1.precomp hi) Finset.univ b hu
-lemma sum_symmetric_eq_pairs_middle (n : ℕ) (f : Fin (n + 1) → ℝ)
+lemma zI (n : ℕ) (f : Fin (n + 1) → ℝ)
     (hf : ∀ j, f j.rev = f j) :
     (∑ j, f j) =
       2 * (∑ j : {j : Fin (n + 1) // j < j.rev}, f j.val) +
@@ -4045,7 +4045,7 @@ lemma sum_symmetric_eq_pairs_middle (n : ℕ) (f : Fin (n + 1) → ℝ)
   linarith
 lemma lower_pair_card_le (n : ℕ) :
     (Fintype.card {j : Fin (n + 1) // j < j.rev} : ℝ) ≤ ((n : ℝ) + 1) / 2 := by
-  have he := sum_symmetric_eq_pairs_middle n (fun _ => (1 : ℝ)) (by simp)
+  have he := zI n (fun _ => (1 : ℝ)) (by simp)
   simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
     Nat.cast_add, Nat.cast_one] at he
   have hm : (0 : ℝ) ≤ Fintype.card {j : Fin (n + 1) // j = j.rev} := Nat.cast_nonneg _
@@ -4055,18 +4055,18 @@ lemma equal_sign_activity (x y : ℝ) (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y 
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> norm_num
 theorem actual_mask_deviation_point_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ) (hn : 0 < n) (x : ℝ) :
+    (hξ : qM μ ξ) (n : ℕ) (hn : 0 < n) (x : ℝ) :
     Prob μ {ω | (1 / 16 : ℝ) ≤ |∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
         (ξ j.val.val ω * ξ j.val.rev.val ω)|} ≤ 2 * Real.exp (-(n : ℝ) / 2048) := by
   classical
   let b : {j : Fin (n + 1) // j < j.rev} → ℝ := fun j =>
-    2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2
+    2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hcoeff (j : {j : Fin (n + 1) // j < j.rev}) : |b j| ≤ 2 / n := by
-    have hcos : Real.cos (centeredFrequency n j.val * (x / n)) ^ 2 ≤ 1 := by
-      nlinarith [Real.cos_le_one (centeredFrequency n j.val * (x / n)),
-        Real.neg_one_le_cos (centeredFrequency n j.val * (x / n))]
+    have hcos : Real.cos (qB n j.val * (x / n)) ^ 2 ≤ 1 := by
+      nlinarith [Real.cos_le_one (qB n j.val * (x / n)),
+        Real.neg_one_le_cos (qB n j.val * (x / n))]
     rw [abs_of_nonneg (by dsimp [b]; positivity : 0 ≤ b j)]
     exact (mul_le_mul_of_nonneg_left hcos (by positivity)).trans_eq (mul_one _)
   have hcard : (Fintype.card {j : Fin (n + 1) // j < j.rev} : ℝ) ≤ n := by
@@ -4121,7 +4121,7 @@ lemma sum_eq_pairs_middle (n : ℕ) (f : Fin (n + 1) → ℝ) :
     (∑ j, f j) =
       (∑ j : {j : Fin (n + 1) // j < j.rev}, (f j.val + f j.val.rev)) +
         ∑ j : {j : Fin (n + 1) // j = j.rev}, f j.val := by
-  have he := sum_symmetric_eq_pairs_middle n (fun j => f j + f j.rev)
+  have he := zI n (fun j => f j + f j.rev)
     (by intro j; simp only [Fin.rev_rev, add_comm])
   have hr := Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin (n + 1))) f
   simp only [Fin.revPerm_apply] at hr
@@ -4136,21 +4136,21 @@ lemma sum_eq_pairs_middle (n : ℕ) (f : Fin (n + 1) → ℝ) :
   rw [hm] at he
   linarith
 lemma sum_free_eq_pairs_middle (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (f : {j // j ∈ freeIndices n a} → ℝ) :
+    (f : {j // j ∈ qI n a} → ℝ) :
     (∑ j, f j) =
       (∑ j : {j : Fin (n + 1) // j < j.rev},
         if h : a j.val = a j.val.rev then
-          f ⟨j.val, by simp [freeIndices, j.property.le, h]⟩ else 0) +
+          f ⟨j.val, by simp [qI, j.property.le, h]⟩ else 0) +
       ∑ j : {j : Fin (n + 1) // j = j.rev},
-        f ⟨j.val, middle_mem_freeIndices n a j.val j.property⟩ := by
-  let F : Fin (n + 1) → ℝ := fun j => if h : j ∈ freeIndices n a then f ⟨j,h⟩ else 0
+        f ⟨j.val, zm n a j.val j.property⟩ := by
+  let F : Fin (n + 1) → ℝ := fun j => if h : j ∈ qI n a then f ⟨j,h⟩ else 0
   have hs : (∑ j, f j) = ∑ j : Fin (n + 1), F j := by
     calc
-      _ = ∑ j : {j // j ∈ freeIndices n a}, F j.val := by
+      _ = ∑ j : {j // j ∈ qI n a}, F j.val := by
         apply sum_congr rfl
         intro j _
         simp only [F, j.property, dite_true]
-      _ = ∑ j ∈ freeIndices n a, F j := sum_coe_sort _ _
+      _ = ∑ j ∈ qI n a, F j := sum_coe_sort _ _
       _ = _ := sum_subset (subset_univ _) (by
         intro j _ hj
         simp only [F, hj, dite_false])
@@ -4158,104 +4158,104 @@ lemma sum_free_eq_pairs_middle (n : ℕ) (a : Fin (n + 1) → ℝ)
   congr 1
   · apply sum_congr rfl
     intro j _
-    have hr : j.val.rev ∉ freeIndices n a := by
+    have hr : j.val.rev ∉ qI n a := by
       intro h
       have hh := (mem_filter.mp h).2.1
       simp only [Fin.rev_rev] at hh
       exact (not_le_of_gt j.property) hh
     simp only [F, hr, dite_false, add_zero]
     by_cases hj : a j.val = a j.val.rev
-    · have hf : j.val ∈ freeIndices n a := by simp [freeIndices, j.property.le, hj]
+    · have hf : j.val ∈ qI n a := by simp [qI, j.property.le, hj]
       simp only [hf, hj, dite_true]
-    · have hf : j.val ∉ freeIndices n a := by simp [freeIndices, hj]
+    · have hf : j.val ∉ qI n a := by simp [qI, hj]
       simp only [hf, hj, dite_false]
   · apply sum_congr rfl
     intro j _
-    simp only [F, middle_mem_freeIndices n a j.val j.property, dite_true]
-lemma symmetric_row_fillFree_eval (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1))
+    simp only [F, zm n a j.val j.property, dite_true]
+lemma zk (n : ℕ) (a : Fin (n + 1) → ℝ)
+    (ha : a ∈ qF (n + 1))
     (w : Fin (n + 1) → ℝ) (hw : ∀ j, w j.rev = w j)
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
-    (∑ j, w j * fillFree n a u j) =
-      ∑ j : {j // j ∈ freeIndices n a},
+    (u : {j // j ∈ qI n a} → ℝ) :
+    (∑ j, w j * qg n a u j) =
+      ∑ j : {j // j ∈ qI n a},
         ((if j.val = j.val.rev then 1 else 2) * w j.val) * u j := by
   rw [sum_eq_pairs_middle, sum_free_eq_pairs_middle]
   congr 1
   · apply sum_congr rfl
     intro j _
-    have hr : j.val.rev ∉ freeIndices n a := by
+    have hr : j.val.rev ∉ qI n a := by
       intro h
       have hh := (mem_filter.mp h).2.1
       simp only [Fin.rev_rev] at hh
       exact (not_le_of_gt j.property) hh
     have hm : j.val ≠ j.val.rev := ne_of_lt j.property
     by_cases hj : a j.val = a j.val.rev
-    · have hf : j.val ∈ freeIndices n a := by simp [freeIndices, j.property.le, hj]
-      simp only [fillFree, hf, hr, dite_true, dite_false, Fin.rev_rev, hw, hj,
+    · have hf : j.val ∈ qI n a := by simp [qI, j.property.le, hj]
+      simp only [qg, hf, hr, dite_true, dite_false, Fin.rev_rev, hw, hj,
         hm, ite_false]
       ring
-    · have hf : j.val ∉ freeIndices n a := by simp [freeIndices, hj]
+    · have hf : j.val ∉ qI n a := by simp [qI, hj]
       have hz : a j.val + a j.val.rev = 0 := by
         rcases (mem_signVectors a).mp ha j.val with h | h <;>
           rcases (mem_signVectors a).mp ha j.val.rev with h' | h' <;> simp_all
-      simp only [fillFree, hf, hr, dite_false, Fin.rev_rev, hw, hj]
+      simp only [qg, hf, hr, dite_false, Fin.rev_rev, hw, hj]
       rw [← mul_add, hz, mul_zero]
   · apply sum_congr rfl
     intro j _
-    have hf := middle_mem_freeIndices n a j.val j.property
-    simp only [fillFree, hf, dite_true]
+    have hf := zm n a j.val j.property
+    simp only [qg, hf, dite_true]
     rw [if_pos j.property, one_mul]
 lemma conditionalCosineRow_eval (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (x : ℝ)
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
-    (∑ j, conditionalCosineRow n a x j * u j) =
-      (PolynomialCircle.scaledRotatedCurve n
-        (Polynomial.ofFn (n + 1) (fun j => (fillFree n a u j : ℂ))) x).re := by
+    (ha : a ∈ qF (n + 1)) (x : ℝ)
+    (u : {j // j ∈ qI n a} → ℝ) :
+    (∑ j, qU n a x j * u j) =
+      (PolynomialCircle.qi n
+        (Polynomial.ofFn (n + 1) (fun j => (qg n a u j : ℂ))) x).re := by
   rw [← GaussianSampling.scaledCosineRow_eval]
-  exact (symmetric_row_fillFree_eval n a ha (GaussianSampling.scaledCosineRow n x)
-    (by intro j; simp only [GaussianSampling.scaledCosineRow, centeredFrequency_rev,
+  exact (zk n a ha (GaussianSampling.scaledCosineRow n x)
+    (by intro j; simp only [GaussianSampling.scaledCosineRow, qr,
       neg_mul, Real.cos_neg]) u).symm
-lemma conditionalCosineVariance_pairs (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) :
-    conditionalCosineVariance n a x =
+lemma qy (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) :
+    qP n a x =
       (∑ j : {j : Fin (n + 1) // j < j.rev},
         if a j.val = a j.val.rev then
           4 * GaussianSampling.scaledCosineRow n x j.val ^ 2 else 0) +
       ∑ j : {j : Fin (n + 1) // j = j.rev},
         GaussianSampling.scaledCosineRow n x j.val ^ 2 := by
-  rw [conditionalCosineVariance, sum_free_eq_pairs_middle]
+  rw [qP, sum_free_eq_pairs_middle]
   congr 1
   · apply sum_congr rfl
     intro j _
     by_cases hj : a j.val = a j.val.rev
-    · simp only [hj, dite_true, ite_true, conditionalCosineRow,
+    · simp only [hj, dite_true, ite_true, qU,
         (ne_of_lt j.property), ite_false]
       ring
     · simp only [hj, dite_false, ite_false]
   · apply sum_congr rfl
     intro j _
-    dsimp only [conditionalCosineRow]
+    dsimp only [qU]
     rw [if_pos j.property, one_mul]
 lemma conditionalCosineVariance_deviation (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (x : ℝ) :
-    conditionalCosineVariance n a x -
+    (ha : a ∈ qF (n + 1)) (x : ℝ) :
+    qP n a x -
         (∑ j : Fin (n + 1), GaussianSampling.scaledCosineRow n x j ^ 2) =
       ∑ j : {j : Fin (n + 1) // j < j.rev},
-        (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+        (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
           (a j.val * a j.val.rev) := by
-  have hmean := sum_symmetric_eq_pairs_middle n
+  have hmean := zI n
     (fun j => GaussianSampling.scaledCosineRow n x j ^ 2)
-    (by intro j; simp only [GaussianSampling.scaledCosineRow, centeredFrequency_rev,
+    (by intro j; simp only [GaussianSampling.scaledCosineRow, qr,
       neg_mul, Real.cos_neg])
   have hpair (j : {j : Fin (n + 1) // j < j.rev}) :
       (if a j.val = a j.val.rev then
           4 * GaussianSampling.scaledCosineRow n x j.val ^ 2 else 0) =
         2 * GaussianSampling.scaledCosineRow n x j.val ^ 2 +
-          (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+          (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
             (a j.val * a j.val.rev) := by
     have he := equal_sign_activity (a j.val) (a j.val.rev)
       ((mem_signVectors a).mp ha j.val) ((mem_signVectors a).mp ha j.val.rev)
     have hscale : 2 * GaussianSampling.scaledCosineRow n x j.val ^ 2 =
-        2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2 := by
+        2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2 := by
       simp only [GaussianSampling.scaledCosineRow, div_pow,
         Real.sq_sqrt (Nat.cast_nonneg n)]
       ring
@@ -4267,14 +4267,14 @@ lemma conditionalCosineVariance_deviation (n : ℕ) (a : Fin (n + 1) → ℝ)
       split_ifs <;> ring
     rw [hleft, he]
     ring
-  rw [conditionalCosineVariance_pairs, hmean]
+  rw [qy, hmean]
   simp_rw [hpair]
   rw [sum_add_distrib, ← mul_sum]
   ring
 lemma conditionalCosineVariance_eq_of_sameSineFiber (n : ℕ)
-    (a b : Fin (n + 1) → ℝ) (hab : sameSineFiber n a b) (x : ℝ) :
-    conditionalCosineVariance n b x = conditionalCosineVariance n a x := by
-  rw [conditionalCosineVariance_pairs, conditionalCosineVariance_pairs]
+    (a b : Fin (n + 1) → ℝ) (hab : qK n a b) (x : ℝ) :
+    qP n b x = qP n a x := by
+  rw [qy, qy]
   congr 1
   apply sum_congr rfl
   intro j _
@@ -4282,23 +4282,23 @@ lemma conditionalCosineVariance_eq_of_sameSineFiber (n : ℕ)
     constructor <;> intro h <;> linarith [hab j.val]
   simp only [he]
 lemma maskBad_congr (n : ℕ) (a b : Fin (n + 1) → ℝ)
-    (hab : sameSineFiber n a b) : maskBad n b ↔ maskBad n a := by
+    (hab : qK n a b) : maskBad n b ↔ maskBad n a := by
   unfold maskBad
   simp only [conditionalCosineVariance_eq_of_sameSineFiber n a b hab]
 lemma exists_free_coordinate_lift (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (u : {j // j ∈ freeIndices n a} → ℝ) :
+    (ha : a ∈ qF (n + 1)) (u : {j // j ∈ qI n a} → ℝ) :
     ∃ c : Fin (n + 1) → ℝ,
-      (∀ x, (∑ j, conditionalCosineRow n a x j * u j) =
+      (∀ x, (∑ j, qU n a x j * u j) =
         ∑ j, GaussianSampling.scaledCosineRow n x j * c j) ∧
       (∑ j, c j ^ 2) ≤ 2 * ∑ j, u j ^ 2 := by
-  let c : Fin (n + 1) → ℝ := fun j => fillFree n a u j - fillFree n a (fun _ => 0) j
+  let c : Fin (n + 1) → ℝ := fun j => qg n a u j - qg n a (fun _ => 0) j
   refine ⟨c, ?_, ?_⟩
   · intro x
-    have he := symmetric_row_fillFree_eval n a ha (GaussianSampling.scaledCosineRow n x)
-      (by intro j; simp only [GaussianSampling.scaledCosineRow, centeredFrequency_rev,
+    have he := zk n a ha (GaussianSampling.scaledCosineRow n x)
+      (by intro j; simp only [GaussianSampling.scaledCosineRow, qr,
         neg_mul, Real.cos_neg]) u
-    have hz := symmetric_row_fillFree_eval n a ha (GaussianSampling.scaledCosineRow n x)
-      (by intro j; simp only [GaussianSampling.scaledCosineRow, centeredFrequency_rev,
+    have hz := zk n a ha (GaussianSampling.scaledCosineRow n x)
+      (by intro j; simp only [GaussianSampling.scaledCosineRow, qr,
         neg_mul, Real.cos_neg]) (fun _ => 0)
     simp only [mul_zero, sum_const_zero] at hz
     simp only [c, mul_sub, sum_sub_distrib, hz, sub_zero]
@@ -4307,27 +4307,27 @@ lemma exists_free_coordinate_lift (n : ℕ) (a : Fin (n + 1) → ℝ)
     apply add_le_add
     · apply sum_le_sum
       intro j _
-      have hr : j.val.rev ∉ freeIndices n a := by
+      have hr : j.val.rev ∉ qI n a := by
         intro h
         have hh := (mem_filter.mp h).2.1
         simp only [Fin.rev_rev] at hh
         exact (not_le_of_gt j.property) hh
       by_cases hj : a j.val = a j.val.rev
-      · have hf : j.val ∈ freeIndices n a := by simp [freeIndices, j.property.le, hj]
-        simp only [c, fillFree, hf, hr, dite_true, dite_false, Fin.rev_rev, hj, sub_zero]
+      · have hf : j.val ∈ qI n a := by simp [qI, j.property.le, hj]
+        simp only [c, qg, hf, hr, dite_true, dite_false, Fin.rev_rev, hj, sub_zero]
         exact le_of_eq (by ring)
-      · have hf : j.val ∉ freeIndices n a := by simp [freeIndices, hj]
-        simp only [c, fillFree, hf, hr, dite_false, Fin.rev_rev, hj, sub_self, mul_zero]
+      · have hf : j.val ∉ qI n a := by simp [qI, hj]
+        simp only [c, qg, hf, hr, dite_false, Fin.rev_rev, hj, sub_self, mul_zero]
         norm_num
     · rw [mul_sum]
       apply sum_le_sum
       intro j _
-      have hf := middle_mem_freeIndices n a j.val j.property
-      simp only [c, fillFree, hf, dite_true, sub_zero]
+      have hf := zm n a j.val j.property
+      simp only [c, qg, hf, dite_true, sub_zero]
       nlinarith [sq_nonneg (u ⟨j.val,hf⟩)]
 lemma conditionalCosineRow_sampling_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq κ] {n : ℕ} (hn : 0 < n) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1))
+    (ha : a ∈ qF (n + 1))
     (t : ι → ℝ) (cell : ι → κ) (starts : κ → ℝ) (H K : ℕ)
     (hleft : ∀ j, 0 ≤ starts j)
     (hright : ∀ j, starts j + 1 ≤ 2 * Real.pi * n)
@@ -4335,8 +4335,8 @@ lemma conditionalCosineRow_sampling_bound {ι κ : Type*} [Fintype ι] [Fintype 
     (hocc : ∀ j, (Finset.univ.filter (fun i => cell i = j)).card ≤ H)
     (hcover : ∀ x ∈ Set.Ioc (0 : ℝ) (2 * Real.pi * n),
       (Finset.univ.filter (fun j => x ∈ Set.Ioc (starts j) (starts j + 1))).card ≤ K)
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
-    (∑ i, (∑ j, conditionalCosineRow n a (t i) j * u j) ^ 2) ≤
+    (u : {j // j ∈ qI n a} → ℝ) :
+    (∑ i, (∑ j, qU n a (t i) j * u j) ^ 2) ≤
       (10 * Real.pi * H * K) * ∑ j, u j ^ 2 := by
   obtain ⟨c, he, hc⟩ := exists_free_coordinate_lift n a ha u
   simp_rw [he]
@@ -4348,7 +4348,7 @@ lemma conditionalCosineRow_sampling_bound {ι κ : Type*} [Fintype ι] [Fintype 
         _ = _ := by ring)
 lemma conditionalCosineRow_normalized_sampling_bound {ι κ : Type*}
     [Fintype ι] [Fintype κ] [DecidableEq κ] {n : ℕ} (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1))
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1))
     (t : ι → ℝ) (cell : ι → κ) (starts : κ → ℝ) (H K : ℕ)
     (hleft : ∀ j, 0 ≤ starts j)
     (hright : ∀ j, starts j + 1 ≤ 2 * Real.pi * n)
@@ -4356,23 +4356,23 @@ lemma conditionalCosineRow_normalized_sampling_bound {ι κ : Type*}
     (hocc : ∀ j, (Finset.univ.filter (fun i => cell i = j)).card ≤ H)
     (hcover : ∀ x ∈ Set.Ioc (0 : ℝ) (2 * Real.pi * n),
       (Finset.univ.filter (fun j => x ∈ Set.Ioc (starts j) (starts j + 1))).card ≤ K)
-    (hvar : ∀ i, (1 : ℝ) / 8 ≤ conditionalCosineVariance n a (t i))
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
+    (hvar : ∀ i, (1 : ℝ) / 8 ≤ qP n a (t i))
+    (u : {j // j ∈ qI n a} → ℝ) :
     (∑ i, (∑ j, GaussianSampling.normalizedRow
-      (fun i => conditionalCosineRow n a (t i)) i j * u j) ^ 2) ≤
+      (fun i => qU n a (t i)) i j * u j) ^ 2) ≤
         (80 * Real.pi * H * K) * ∑ j, u j ^ 2 := by
   have he := GaussianSampling.normalizedRow_forward_bound
-    (fun i => conditionalCosineRow n a (t i)) (by norm_num : (0 : ℝ) < 1 / 8)
+    (fun i => qU n a (t i)) (by norm_num : (0 : ℝ) < 1 / 8)
     hvar (conditionalCosineRow_sampling_bound hn a ha t cell starts H K
       hleft hright ht hocc hcover) u
   convert! he using 1
   ring
 lemma conditionalCosineVariance_le_two_normSq (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ) :
-    conditionalCosineVariance n a x ≤
+    qP n a x ≤
       2 * ∑ j : Fin (n + 1), GaussianSampling.scaledCosineRow n x j ^ 2 := by
-  rw [conditionalCosineVariance_pairs,
-    sum_symmetric_eq_pairs_middle n (fun j => GaussianSampling.scaledCosineRow n x j ^ 2)
-      (by intro j; simp only [GaussianSampling.scaledCosineRow, centeredFrequency_rev,
+  rw [qy,
+    zI n (fun j => GaussianSampling.scaledCosineRow n x j ^ 2)
+      (by intro j; simp only [GaussianSampling.scaledCosineRow, qr,
         neg_mul, Real.cos_neg]), mul_add, ← mul_assoc, mul_sum]
   apply add_le_add
   · apply sum_le_sum
@@ -4385,7 +4385,7 @@ lemma conditionalCosineVariance_le_two_normSq (n : ℕ) (a : Fin (n + 1) → ℝ
         GaussianSampling.scaledCosineRow n x j.val ^ 2 := sum_nonneg (fun _ _ => sq_nonneg _)
     linarith
 lemma conditionalCosineVariance_le_four {n : ℕ} (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (x : ℝ) : conditionalCosineVariance n a x ≤ 4 := by
+    (a : Fin (n + 1) → ℝ) (x : ℝ) : qP n a x ≤ 4 := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hmean : (∑ j : Fin (n + 1), GaussianSampling.scaledCosineRow n x j ^ 2) ≤ 2 := by
@@ -4395,26 +4395,26 @@ lemma conditionalCosineVariance_le_four {n : ℕ} (hn : 0 < n)
         intro j _
         simp only [GaussianSampling.scaledCosineRow, div_pow, Real.sq_sqrt hn'.le]
         apply div_le_div_of_nonneg_right _ hn'.le
-        nlinarith [Real.cos_le_one (centeredFrequency n j * (x / n)),
-          Real.neg_one_le_cos (centeredFrequency n j * (x / n))]
+        nlinarith [Real.cos_le_one (qB n j * (x / n)),
+          Real.neg_one_le_cos (qB n j * (x / n))]
       _ = ((n : ℝ) + 1) / n := by simp [div_eq_mul_inv]
       _ ≤ 2 := (div_le_iff₀ hn').mpr (by linarith)
   exact (conditionalCosineVariance_le_two_normSq n a x).trans (by linarith)
 lemma cosine_mean_bulk_lower {n : ℕ} (hn : 0 < n) {x : ℝ}
-    (hx : x ∈ Set.Icc SignSineOccupancy.endpointCutoff
-      (Real.pi * n - SignSineOccupancy.endpointCutoff)) :
+    (hx : x ∈ Set.Icc SignSineOccupancy.qD
+      (Real.pi * n - SignSineOccupancy.qD)) :
     (1 : ℝ) / 4 ≤ ∑ j : Fin (n + 1), GaussianSampling.scaledCosineRow n x j ^ 2 := by
-  have hcut : Real.pi ≤ SignSineOccupancy.endpointCutoff := by
-    dsimp [SignSineOccupancy.endpointCutoff]
+  have hcut : Real.pi ≤ SignSineOccupancy.qD := by
+    dsimp [SignSineOccupancy.qD]
     linarith [Real.pi_pos]
   have hb : x ∈ Set.Icc Real.pi (Real.pi * n - Real.pi) :=
     ⟨hcut.trans hx.1, by linarith [hx.2]⟩
   obtain ⟨hs, hi⟩ := BulkAngles.bulk_sine_inverse_bound hn hb
   exact GaussianSampling.scaledCosineRow_normSq_lower hn hs hi
 lemma not_maskBad_spec (n : ℕ) (a : Fin (n + 1) → ℝ) (hg : ¬maskBad n a)
-    (x : ℝ) (hx : x ∈ Set.Icc SignSineOccupancy.endpointCutoff
-      (Real.pi * n - SignSineOccupancy.endpointCutoff)) :
-    (1 : ℝ) / 8 ≤ conditionalCosineVariance n a x := by
+    (x : ℝ) (hx : x ∈ Set.Icc SignSineOccupancy.qD
+      (Real.pi * n - SignSineOccupancy.qD)) :
+    (1 : ℝ) / 8 ≤ qP n a x := by
   exact le_of_not_gt (fun h => hg ⟨x,hx,h⟩)
 end Fluctuations.SignConditionalRows
 end
@@ -4427,48 +4427,48 @@ open scoped BigOperators ENNReal
 namespace Fluctuations.SignActivityMask
 open SignPolynomialDivisibility SignConditionalRows SignActivityFiber
 lemma scaled_centeredFrequency_abs_le_half {n : ℕ} (hn : 0 < n) (j : Fin (n + 1)) :
-    |centeredFrequency n j / n| ≤ (1 : ℝ) / 2 := by
+    |qB n j / n| ≤ (1 : ℝ) / 2 := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hj : (j.val : ℝ) ≤ n := by exact_mod_cast (Nat.le_of_lt_succ j.isLt)
   have hj0 : (0 : ℝ) ≤ j.val := Nat.cast_nonneg _
   rw [abs_le]
   constructor
   · apply (le_div_iff₀ hn').mpr
-    dsimp [centeredFrequency]
+    dsimp [qB]
     nlinarith
   · apply (div_le_iff₀ hn').mpr
-    dsimp [centeredFrequency]
+    dsimp [qB]
     nlinarith
 lemma scaled_cosine_sq_lipschitz {n : ℕ} (hn : 0 < n) (j : Fin (n + 1)) (x y : ℝ) :
-    |Real.cos (centeredFrequency n j * (x / n)) ^ 2 -
-      Real.cos (centeredFrequency n j * (y / n)) ^ 2| ≤ (1 / 2 : ℝ) * |x - y| := by
-  let u := centeredFrequency n j * (x / n)
-  let v := centeredFrequency n j * (y / n)
+    |Real.cos (qB n j * (x / n)) ^ 2 -
+      Real.cos (qB n j * (y / n)) ^ 2| ≤ (1 / 2 : ℝ) * |x - y| := by
+  let u := qB n j * (x / n)
+  let v := qB n j * (y / n)
   have he : Real.cos u ^ 2 - Real.cos v ^ 2 =
       (Real.cos (2 * u) - Real.cos (2 * v)) / 2 := by
     nlinarith [Real.cos_two_mul u, Real.cos_two_mul v]
   change |Real.cos u ^ 2 - Real.cos v ^ 2| ≤ _
   rw [he, abs_div]
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-  have hd : 2 * u - 2 * v = 2 * (centeredFrequency n j / n) * (x - y) := by
+  have hd : 2 * u - 2 * v = 2 * (qB n j / n) * (x - y) := by
     dsimp [u,v]
     ring
   calc
     _ ≤ |2 * u - 2 * v| / 2 :=
       div_le_div_of_nonneg_right (Real.abs_cos_sub_cos_le (2 * u) (2 * v)) (by norm_num)
-    _ = |centeredFrequency n j / n| * |x - y| := by
+    _ = |qB n j / n| * |x - y| := by
       rw [hd, abs_mul, abs_mul]
       norm_num
       ring
     _ ≤ (1 / 2 : ℝ) * |x - y| :=
       mul_le_mul_of_nonneg_right (scaled_centeredFrequency_abs_le_half hn j) (abs_nonneg _)
 lemma actual_mask_deviation_lipschitz {n : ℕ} (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1)) (x y : ℝ) :
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1)) (x y : ℝ) :
     |(∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
         (a j.val * a j.val.rev)) -
       (∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (y / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (y / n)) ^ 2) *
         (a j.val * a j.val.rev))| ≤ |x - y| := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -4477,9 +4477,9 @@ lemma actual_mask_deviation_lipschitz {n : ℕ} (hn : 0 < n)
   rw [← sum_sub_distrib]
   calc
     _ ≤ ∑ j : {j : Fin (n + 1) // j < j.rev},
-      |(2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+      |(2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
         (a j.val * a j.val.rev) -
-        (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (y / n)) ^ 2) *
+        (2 / (n : ℝ) * Real.cos (qB n j.val * (y / n)) ^ 2) *
           (a j.val * a j.val.rev)| := abs_sum_le_sum_abs _ _
     _ ≤ ∑ _j : {j : Fin (n + 1) // j < j.rev}, (1 / (n : ℝ)) * |x - y| := by
       apply sum_le_sum
@@ -4499,18 +4499,18 @@ lemma actual_mask_deviation_lipschitz {n : ℕ} (hn : 0 < n)
 lemma exists_bulk_mask_net (n : ℕ) :
     ∃ N : ℕ, ∃ t : Fin N → ℝ,
       (N : ℝ) ≤ 128 * Real.pi * n + 1 ∧
-      (∀ k, t k ∈ Set.Icc SignSineOccupancy.endpointCutoff
-        (Real.pi * n - SignSineOccupancy.endpointCutoff)) ∧
-      ∀ x ∈ Set.Icc SignSineOccupancy.endpointCutoff
-        (Real.pi * n - SignSineOccupancy.endpointCutoff),
+      (∀ k, t k ∈ Set.Icc SignSineOccupancy.qD
+        (Real.pi * n - SignSineOccupancy.qD)) ∧
+      ∀ x ∈ Set.Icc SignSineOccupancy.qD
+        (Real.pi * n - SignSineOccupancy.qD),
         ∃ k, |x - t k| ≤ (1 : ℝ) / 128 := by
-  let L := SignSineOccupancy.endpointCutoff
+  let L := SignSineOccupancy.qD
   let R := Real.pi * n - L
   by_cases hb : L ≤ R
   · let N := ⌊128 * (R - L)⌋₊ + 1
     let t : Fin N → ℝ := fun k => L + (k.val : ℝ) / 128
     have hnonneg : 0 ≤ 128 * (R - L) := by linarith
-    have hL : 0 ≤ L := by dsimp [L,SignSineOccupancy.endpointCutoff]; positivity
+    have hL : 0 ≤ L := by dsimp [L,SignSineOccupancy.qD]; positivity
     refine ⟨N,t,?_,?_,?_⟩
     · have hf := Nat.floor_le hnonneg
       dsimp [N,R]
@@ -4545,22 +4545,22 @@ lemma exists_bulk_mask_net (n : ℕ) :
       exact (hb (hx.1.trans hx.2)).elim
 lemma maskBad_implies_net_deviation {n N : ℕ} (hn : 0 < n)
     (t : Fin N → ℝ)
-    (ht : ∀ k, t k ∈ Set.Icc SignSineOccupancy.endpointCutoff
-      (Real.pi * n - SignSineOccupancy.endpointCutoff))
-    (hnet : ∀ x ∈ Set.Icc SignSineOccupancy.endpointCutoff
-      (Real.pi * n - SignSineOccupancy.endpointCutoff),
+    (ht : ∀ k, t k ∈ Set.Icc SignSineOccupancy.qD
+      (Real.pi * n - SignSineOccupancy.qD))
+    (hnet : ∀ x ∈ Set.Icc SignSineOccupancy.qD
+      (Real.pi * n - SignSineOccupancy.qD),
       ∃ k, |x - t k| ≤ (1 : ℝ) / 128)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1))
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1))
     (hbad : maskBad n a) :
     ∃ k, (1 / 16 : ℝ) ≤ |∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (t k / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (t k / n)) ^ 2) *
         (a j.val * a j.val.rev)| := by
   obtain ⟨x,hx,hxv⟩ := hbad
   obtain ⟨k,hk⟩ := hnet x hx
   have hxmean := cosine_mean_bulk_lower hn hx
   have htmean := cosine_mean_bulk_lower hn (ht k)
   have hlarge : (1 / 8 : ℝ) < |∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
         (a j.val * a j.val.rev)| := by
     rw [← conditionalCosineVariance_deviation n a ha x]
     rw [abs_of_neg (by linarith)]
@@ -4570,29 +4570,29 @@ lemma maskBad_implies_net_deviation {n N : ℕ} (hn : 0 < n)
   have hd := actual_mask_deviation_lipschitz hn a ha x (t k)
   have htri := abs_add_le
     ((∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (x / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (x / n)) ^ 2) *
         (a j.val * a j.val.rev)) -
       (∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (t k / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (t k / n)) ^ 2) *
         (a j.val * a j.val.rev)))
     (∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (t k / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (t k / n)) ^ 2) *
         (a j.val * a j.val.rev))
   rw [sub_add_cancel] at htri
   linarith
 theorem actual_mask_bad_probability_le {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ) (hn : 0 < n) :
+    (hξ : qM μ ξ) (n : ℕ) (hn : 0 < n) :
     Prob μ {ω | maskBad n (fun j => ξ j.val ω)} ≤
       2 * (128 * Real.pi * n + 1) * Real.exp (-(n : ℝ) / 2048) := by
   obtain ⟨N,t,hN,ht,hnet⟩ := exists_bulk_mask_net n
   let a : Ω → Fin (n + 1) → ℝ := fun ω j => ξ j.val ω
   have he : Prob μ {ω | maskBad n (a ω)} =
-      Prob μ {ω | a ω ∈ signVectors (n + 1) ∧ maskBad n (a ω)} := by
+      Prob μ {ω | a ω ∈ qF (n + 1) ∧ maskBad n (a ω)} := by
     unfold Prob
-    rw [finite_sign_event_measure μ ξ hξ (n + 1) (maskBad n),
-      finite_sign_event_measure μ ξ hξ (n + 1)
-        (fun v => v ∈ signVectors (n + 1) ∧ maskBad n v)]
+    rw [qt μ ξ hξ (n + 1) (maskBad n),
+      qt μ ξ hξ (n + 1)
+        (fun v => v ∈ qF (n + 1) ∧ maskBad n v)]
     congr 3
     congr 1
     ext v
@@ -4600,9 +4600,9 @@ theorem actual_mask_bad_probability_le {Ω : Type*} [MeasurableSpace Ω]
     tauto
   let E : Fin N → Set Ω := fun k => {ω | (1 / 16 : ℝ) ≤
     |∑ j : {j : Fin (n + 1) // j < j.rev},
-      (2 / (n : ℝ) * Real.cos (centeredFrequency n j.val * (t k / n)) ^ 2) *
+      (2 / (n : ℝ) * Real.cos (qB n j.val * (t k / n)) ^ 2) *
         (ξ j.val.val ω * ξ j.val.rev.val ω)|}
-  have hsub : {ω | a ω ∈ signVectors (n + 1) ∧ maskBad n (a ω)} ⊆ ⋃ k, E k := by
+  have hsub : {ω | a ω ∈ qF (n + 1) ∧ maskBad n (a ω)} ⊆ ⋃ k, E k := by
     intro ω hω
     obtain ⟨k,hk⟩ := maskBad_implies_net_deviation hn t ht hnet (a ω) hω.1 hω.2
     exact Set.mem_iUnion.mpr ⟨k,hk⟩
@@ -4621,7 +4621,7 @@ theorem actual_mask_bad_probability_le {Ω : Type*} [MeasurableSpace Ω]
     _ = _ := by ring
 theorem actual_mask_bad_probability_le_rpow {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ) (hn : 0 < n) :
+    (hξ : qM μ ξ) (n : ℕ) (hn : 0 < n) :
     Prob μ {ω | maskBad n (fun j => ξ j.val ω)} ≤
       (48 * (128 * Real.pi + 1) * 2048 ^ 4) * (n : ℝ) ^ (-3 : ℝ) := by
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
@@ -4663,7 +4663,7 @@ lemma exists_scalar_interval_small_ball :
       0 < n → (m : ℝ) ≤ 2 * n → (∀ j, |b j| ≤ 2) →
       n / 8 ≤ ∑ j, b j ^ 2 → 0 ≤ R →
       (((univ : Finset (Finset (Fin m))).filter
-        (fun S => |vectorSignSum b S - z| ≤ R)).card : ℝ) / 2 ^ m ≤
+        (fun S => |qc b S - z| ≤ R)).card : ℝ) / 2 ^ m ≤
           C * (R + 1) * n ^ (-(1 : ℝ) / 2) := by
   obtain ⟨ρ,C,hρ,hC,hball⟩ := exists_bounded_gram_sign_small_ball (E := ℝ)
     1 (by norm_num) (Module.finrank_self ℝ) 2 2 (1 / 8)
@@ -4671,7 +4671,7 @@ lemma exists_scalar_interval_small_ball :
   refine ⟨C * (2 / ρ + 1), by positivity, ?_⟩
   intro m n b z R hn hm hb hgram hR
   have hpoint (u : ℝ) : (((univ : Finset (Finset (Fin m))).filter
-      (fun S => |vectorSignSum b S - u| ≤ ρ)).card : ℝ) / 2 ^ m ≤
+      (fun S => |qc b S - u| ≤ ρ)).card : ℝ) / 2 ^ m ≤
         C * n ^ (-(1 : ℝ) / 2) := by
     have hg (v : ℝ) : (1 / 8 : ℝ) * n * ‖v‖ ^ 2 ≤
         ∑ j, (inner ℝ (b j) v) ^ 2 := by
@@ -4701,12 +4701,12 @@ lemma exists_scalar_interval_small_ball :
     change |y - (z - R + (⌊(y - (z - R)) / ρ⌋₊ : ℝ) * ρ)| ≤ ρ
     rw [abs_of_nonneg (by linarith)]
     nlinarith
-  let F := (univ : Finset (Finset (Fin m))).filter (fun S => |vectorSignSum b S - z| ≤ R)
+  let F := (univ : Finset (Finset (Fin m))).filter (fun S => |qc b S - z| ≤ R)
   let B : Fin N → Finset (Finset (Fin m)) := fun k =>
-    univ.filter (fun S => |vectorSignSum b S - center k| ≤ ρ)
+    univ.filter (fun S => |qc b S - center k| ≤ ρ)
   have hsub : F ⊆ univ.biUnion B := by
     intro S hS
-    obtain ⟨k,hk⟩ := hcover (vectorSignSum b S) (mem_filter.mp hS).2
+    obtain ⟨k,hk⟩ := hcover (qc b S) (mem_filter.mp hS).2
     exact mem_biUnion.mpr ⟨k,mem_univ k,mem_filter.mpr ⟨mem_univ S,hk⟩⟩
   have hcards : (F.card : ℝ) ≤ ∑ k : Fin N, ((B k).card : ℝ) := by
     exact_mod_cast (card_le_card hsub).trans card_biUnion_le
@@ -4730,67 +4730,67 @@ lemma exists_scalar_interval_small_ball :
           mul_le_mul_of_nonneg_right hh (by positivity)
         _ = _ := by ring
 lemma scaled_conditionalCosineRow_abs_le_two {n : ℕ} (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (x : ℝ) (j : {j // j ∈ freeIndices n a}) :
-    |Real.sqrt n * conditionalCosineRow n a x j| ≤ 2 := by
+    (a : Fin (n + 1) → ℝ) (x : ℝ) (j : {j // j ∈ qI n a}) :
+    |Real.sqrt n * qU n a x j| ≤ 2 := by
   have hs : Real.sqrt (n : ℝ) ≠ 0 := (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne'
-  have he : Real.sqrt n * conditionalCosineRow n a x j =
+  have he : Real.sqrt n * qU n a x j =
       (if j.val = j.val.rev then 1 else 2) *
-        Real.cos (centeredFrequency n j.val * (x / n)) := by
-    simp only [conditionalCosineRow, GaussianSampling.scaledCosineRow]
+        Real.cos (qB n j.val * (x / n)) := by
+    simp only [qU, GaussianSampling.scaledCosineRow]
     field_simp
   rw [he]
   split_ifs
   · simpa only [one_mul] using (Real.abs_cos_le_one _).trans (by norm_num : (1 : ℝ) ≤ 2)
   · rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-    nlinarith [Real.abs_cos_le_one (centeredFrequency n j.val * (x / n))]
+    nlinarith [Real.abs_cos_le_one (qB n j.val * (x / n))]
 lemma free_card_le_two_degree {n : ℕ} (hn : 0 < n) (a : Fin (n + 1) → ℝ) :
-    ((freeIndices n a).card : ℝ) ≤ 2 * n := by
-  have hc : (freeIndices n a).card ≤ n + 1 := by
-    simpa only [Fintype.card_fin] using card_le_univ (freeIndices n a)
-  have hc' : ((freeIndices n a).card : ℝ) ≤ n + 1 := by exact_mod_cast hc
+    ((qI n a).card : ℝ) ≤ 2 * n := by
+  have hc : (qI n a).card ≤ n + 1 := by
+    simpa only [Fintype.card_fin] using card_le_univ (qI n a)
+  have hc' : ((qI n a).card : ℝ) ≤ n + 1 := by exact_mod_cast hc
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   linarith
 lemma scaled_conditionalCosineRow_sq_sum {n m : ℕ} (a : Fin (n + 1) → ℝ)
-    (x : ℝ) (e : Fin m ≃ {j // j ∈ freeIndices n a}) :
-    (∑ j : Fin m, (Real.sqrt n * conditionalCosineRow n a x (e j)) ^ 2) =
-      n * conditionalCosineVariance n a x := by
+    (x : ℝ) (e : Fin m ≃ {j // j ∈ qI n a}) :
+    (∑ j : Fin m, (Real.sqrt n * qU n a x (e j)) ^ 2) =
+      n * qP n a x := by
   simp only [mul_pow, Real.sq_sqrt (Nat.cast_nonneg n), ← mul_sum]
-  rw [Equiv.sum_comp e (fun j => conditionalCosineRow n a x j ^ 2)]
+  rw [Equiv.sum_comp e (fun j => qU n a x j ^ 2)]
   rfl
 lemma exists_normalized_conditional_row_small_ball :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : Fin (n + 1) → ℝ) (x : ℝ)
-      (m : ℕ) (e : Fin m ≃ {j // j ∈ freeIndices n a}) (z r : ℝ),
-      0 < n → (1 : ℝ) / 8 ≤ conditionalCosineVariance n a x → 0 ≤ r →
+      (m : ℕ) (e : Fin m ≃ {j // j ∈ qI n a}) (z r : ℝ),
+      0 < n → (1 : ℝ) / 8 ≤ qP n a x → 0 ≤ r →
       (((univ : Finset (Finset (Fin m))).filter
-        (fun S => |vectorSignSum
-          (fun j => conditionalCosineRow n a x (e j) /
-            Real.sqrt (conditionalCosineVariance n a x)) S - z| ≤ r)).card : ℝ) / 2 ^ m ≤
+        (fun S => |qc
+          (fun j => qU n a x (e j) /
+            Real.sqrt (qP n a x)) S - z| ≤ r)).card : ℝ) / 2 ^ m ≤
           C * (r + (n : ℝ) ^ (-(1 : ℝ) / 2)) := by
   obtain ⟨C,hC,hinterval⟩ := exists_scalar_interval_small_ball
   refine ⟨2*C, by positivity, ?_⟩
   intro n a x m e z r hn hvar hr
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hsn : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hn'
-  have hvpos : 0 < conditionalCosineVariance n a x := lt_of_lt_of_le (by norm_num) hvar
-  have hsv : 0 < Real.sqrt (conditionalCosineVariance n a x) := Real.sqrt_pos.mpr hvpos
-  let scale := Real.sqrt (n : ℝ) * Real.sqrt (conditionalCosineVariance n a x)
-  let b : Fin m → ℝ := fun j => Real.sqrt n * conditionalCosineRow n a x (e j)
-  let v : Fin m → ℝ := fun j => conditionalCosineRow n a x (e j) /
-    Real.sqrt (conditionalCosineVariance n a x)
+  have hvpos : 0 < qP n a x := lt_of_lt_of_le (by norm_num) hvar
+  have hsv : 0 < Real.sqrt (qP n a x) := Real.sqrt_pos.mpr hvpos
+  let scale := Real.sqrt (n : ℝ) * Real.sqrt (qP n a x)
+  let b : Fin m → ℝ := fun j => Real.sqrt n * qU n a x (e j)
+  let v : Fin m → ℝ := fun j => qU n a x (e j) /
+    Real.sqrt (qP n a x)
   have hs : 0 < scale := mul_pos hsn hsv
   have hm : (m : ℝ) ≤ 2 * n := by
-    have he : m = (freeIndices n a).card := by
+    have he : m = (qI n a).card := by
       simpa only [Fintype.card_fin, Fintype.card_coe] using Fintype.card_congr e
     rw [he]
     exact free_card_le_two_degree hn a
   have hb : ∀ j, |b j| ≤ 2 := fun j => scaled_conditionalCosineRow_abs_le_two hn a x (e j)
   have hg : (n : ℝ) / 8 ≤ ∑ j, b j ^ 2 := by
-    change _ ≤ ∑ j, (Real.sqrt n * conditionalCosineRow n a x (e j)) ^ 2
+    change _ ≤ ∑ j, (Real.sqrt n * qU n a x (e j)) ^ 2
     rw [scaled_conditionalCosineRow_sq_sum a x e]
     nlinarith [mul_le_mul_of_nonneg_left hvar hn'.le]
   have hbound := hinterval m n b (scale*z) (scale*r) hn' hm hb hg (mul_nonneg hs.le hr)
-  have heval (S : Finset (Fin m)) : vectorSignSum b S = scale * vectorSignSum v S := by
-    simp only [vectorSignSum, mul_sum]
+  have heval (S : Finset (Fin m)) : qc b S = scale * qc v S := by
+    simp only [qc, mul_sum]
     apply sum_congr rfl
     intro j _
     have he : b j = scale * v j := by
@@ -4800,17 +4800,17 @@ lemma exists_normalized_conditional_row_small_ball :
     · simp only [hj, ite_true, he]
     · simp only [hj, ite_false, he, mul_neg]
   have hf : ((univ : Finset (Finset (Fin m))).filter
-      (fun S => |vectorSignSum b S - scale*z| ≤ scale*r)) =
-      univ.filter (fun S => |vectorSignSum v S-z| ≤ r) := by
+      (fun S => |qc b S - scale*z| ≤ scale*r)) =
+      univ.filter (fun S => |qc v S-z| ≤ r) := by
     apply filter_congr
     intro S _
     rw [heval, ← mul_sub, abs_mul, abs_of_pos hs]
     exact mul_le_mul_iff_right₀ hs
   rw [hf] at hbound
   change (((univ : Finset (Finset (Fin m))).filter
-      (fun S => |vectorSignSum v S-z| ≤ r)).card : ℝ) / 2 ^ m ≤ _
+      (fun S => |qc v S-z| ≤ r)).card : ℝ) / 2 ^ m ≤ _
   apply hbound.trans
-  have hsvupper : Real.sqrt (conditionalCosineVariance n a x) ≤ 2 := by
+  have hsvupper : Real.sqrt (qP n a x) ≤ 2 := by
     exact (Real.sqrt_le_sqrt (conditionalCosineVariance_le_four hn a x)).trans_eq (by norm_num)
   have hscale : scale ≤ 2 * Real.sqrt (n : ℝ) := by
     dsimp [scale]
@@ -4954,7 +4954,7 @@ lemma eventually_sign_right_of_power_factor {Y g : ℝ → ℝ} {t : ℝ} {m : �
     (hY : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * g s) :
     ∀ᶠ s in 𝓝[>] t, SignType.sign (Y s) = SignType.sign (g t) := by
   filter_upwards [hY.filter_mono nhdsWithin_le_nhds,
-    (eventually_sign_eq_of_continuousAt hg hg0).filter_mono nhdsWithin_le_nhds,
+    (qv hg hg0).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with s hs hsg hst
   rw [hs, sign_mul, sign_pow, sign_pos (sub_pos.mpr hst), one_pow, one_mul, hsg]
 lemma eventually_sign_left_of_power_factor {Y g : ℝ → ℝ} {t : ℝ} {m : ℕ}
@@ -4963,7 +4963,7 @@ lemma eventually_sign_left_of_power_factor {Y g : ℝ → ℝ} {t : ℝ} {m : �
     ∀ᶠ s in 𝓝[<] t,
       SignType.sign (Y s) = (-1 : SignType) ^ m * SignType.sign (g t) := by
   filter_upwards [hY.filter_mono nhdsWithin_le_nhds,
-    (eventually_sign_eq_of_continuousAt hg hg0).filter_mono nhdsWithin_le_nhds,
+    (qv hg hg0).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with s hs hsg hst
   rw [hs, sign_mul, sign_pow, sign_neg (sub_neg.mpr hst), hsg]
 lemma exists_real_power_factor {Y : ℝ → ℝ} {t : ℝ}
@@ -4975,44 +4975,44 @@ lemma tendsto_branchArgument_right_of_power_factor {X Y g : ℝ → ℝ} {t : �
     (hX : ContinuousAt X t) (hY : ContinuousAt Y t)
     (hg : ContinuousAt g t) (hx : X t ≠ 0) (hy : Y t = 0) (hg0 : g t ≠ 0)
     (hfactor : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * g s) :
-    Tendsto (fun s => branchArgument (X s) (Y s)) (𝓝[>] t)
-      (𝓝 (-(Real.pi / 2) * crossingOrientation (X t) (g t))) := by
+    Tendsto (fun s => qe (X s) (Y s)) (𝓝[>] t)
+      (𝓝 (-(Real.pi / 2) * qG (X t) (g t))) := by
   have hbase := (Real.continuous_arctan.continuousAt.comp (hY.div hX hx)).tendsto
   simp only [Function.comp_apply, Pi.div_apply] at hbase
   have ht := (hbase.mono_left (nhdsWithin_le_nhds : 𝓝[>] t ≤ 𝓝 t)).sub_const
     (Real.pi / 2 * (SignType.sign (X t) : ℝ) * (SignType.sign (g t) : ℝ))
   simp only [hy, zero_div, Real.arctan_zero, zero_sub] at ht
-  have hsignX := (eventually_sign_eq_of_continuousAt hX hx).filter_mono
+  have hsignX := (qv hX hx).filter_mono
     (nhdsWithin_le_nhds : 𝓝[>] t ≤ 𝓝 t)
   have hsignY := eventually_sign_right_of_power_factor hg hg0 hfactor
   have heq : (fun s => Real.arctan (Y s / X s) -
       Real.pi / 2 * (SignType.sign (X t) : ℝ) * (SignType.sign (g t) : ℝ)) =ᶠ[𝓝[>] t]
-      (fun s => branchArgument (X s) (Y s)) := by
+      (fun s => qe (X s) (Y s)) := by
     filter_upwards [hsignX, hsignY] with s hsX hsY
     have hx' : X s ≠ 0 := sign_ne_zero.mp (by rw [hsX]; exact sign_ne_zero.mpr hx)
     have hy' : Y s ≠ 0 := sign_ne_zero.mp (by rw [hsY]; exact sign_ne_zero.mpr hg0)
     rw [branchArgument_eq_atan_sub_sign hx' hy', hsX, hsY]
   convert! ht.congr' heq using 1
-  simp [crossingOrientation, mul_assoc]
+  simp [qG, mul_assoc]
 lemma tendsto_branchArgument_left_of_power_factor {X Y g : ℝ → ℝ} {t : ℝ} {m : ℕ}
     (hX : ContinuousAt X t) (hY : ContinuousAt Y t)
     (hg : ContinuousAt g t) (hx : X t ≠ 0) (hy : Y t = 0) (hg0 : g t ≠ 0)
     (hfactor : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * g s) :
-    Tendsto (fun s => branchArgument (X s) (Y s)) (𝓝[<] t)
-      (𝓝 (-(Real.pi / 2) * (-1 : ℝ) ^ m * crossingOrientation (X t) (g t))) := by
+    Tendsto (fun s => qe (X s) (Y s)) (𝓝[<] t)
+      (𝓝 (-(Real.pi / 2) * (-1 : ℝ) ^ m * qG (X t) (g t))) := by
   have hbase := (Real.continuous_arctan.continuousAt.comp (hY.div hX hx)).tendsto
   simp only [Function.comp_apply, Pi.div_apply] at hbase
   have ht := (hbase.mono_left (nhdsWithin_le_nhds : 𝓝[<] t ≤ 𝓝 t)).sub_const
     (Real.pi / 2 * (SignType.sign (X t) : ℝ) *
       ((-1 : ℝ) ^ m * (SignType.sign (g t) : ℝ)))
   simp only [hy, zero_div, Real.arctan_zero, zero_sub] at ht
-  have hsignX := (eventually_sign_eq_of_continuousAt hX hx).filter_mono
+  have hsignX := (qv hX hx).filter_mono
     (nhdsWithin_le_nhds : 𝓝[<] t ≤ 𝓝 t)
   have hsignY := eventually_sign_left_of_power_factor hg hg0 hfactor
   have heq : (fun s => Real.arctan (Y s / X s) -
       Real.pi / 2 * (SignType.sign (X t) : ℝ) *
         ((-1 : ℝ) ^ m * (SignType.sign (g t) : ℝ))) =ᶠ[𝓝[<] t]
-      (fun s => branchArgument (X s) (Y s)) := by
+      (fun s => qe (X s) (Y s)) := by
     filter_upwards [hsignX, hsignY] with s hsX hsY
     have hx' : X s ≠ 0 := sign_ne_zero.mp (by rw [hsX]; exact sign_ne_zero.mpr hx)
     have hn : (-1 : SignType) ^ m * SignType.sign (g t) ≠ 0 :=
@@ -5022,20 +5022,20 @@ lemma tendsto_branchArgument_left_of_power_factor {X Y g : ℝ → ℝ} {t : ℝ
       SignType.coe_pow]
     rfl
   convert! ht.congr' heq using 1
-  simp only [crossingOrientation]
+  simp only [qG]
   ring_nf
 lemma finite_order_branch_jump (x a : ℝ) (m : ℕ) :
-    -(Real.pi / 2) * (-1 : ℝ) ^ m * crossingOrientation x a -
-      (-(Real.pi / 2) * crossingOrientation x a) =
-        Real.pi * (if Odd m then crossingOrientation x a else 0) := by
+    -(Real.pi / 2) * (-1 : ℝ) ^ m * qG x a -
+      (-(Real.pi / 2) * qG x a) =
+        Real.pi * (if Odd m then qG x a else 0) := by
   rcases Nat.even_or_odd m with hm | hm
   · rw [hm.neg_one_pow, if_neg (Nat.not_odd_iff_even.mpr hm)]
     ring_nf
   · rw [hm.neg_one_pow, if_pos hm]
     ring_nf
 lemma crossingOrientation_mul_real {r : ℝ} (hr : r ≠ 0) (x a : ℝ) :
-    crossingOrientation (r * x) (r * a) = crossingOrientation x a := by
-  unfold crossingOrientation
+    qG (r * x) (r * a) = qG x a := by
+  unfold qG
   rw [sign_mul, sign_mul, SignType.coe_mul, SignType.coe_mul]
   rcases hr.lt_or_gt with hr | hr
   · rw [sign_neg hr]
@@ -5043,7 +5043,7 @@ lemma crossingOrientation_mul_real {r : ℝ} (hr : r ≠ 0) (x a : ℝ) :
   · rw [sign_pos hr]
     norm_num
 lemma abs_branchArgument_limit_le {X Y : ℝ → ℝ} {l : Filter ℝ} [NeBot l] {a : ℝ}
-    (ha : Tendsto (fun s => branchArgument (X s) (Y s)) l (𝓝 a)) :
+    (ha : Tendsto (fun s => qe (X s) (Y s)) l (𝓝 a)) :
     |a| ≤ Real.pi / 2 := by
   exact le_of_tendsto' ha.abs (fun s => (abs_branchArgument_lt (X s) (Y s)).le)
 private lemma sum_limit_segments (r l : ℕ → ℝ) {n : ℕ} (hn : 1 ≤ n) :
@@ -5059,14 +5059,14 @@ theorem integral_angularVelocity_finite_limits
     (hstep : ∀ i < n, knots i < knots (i + 1))
     (hX : ∀ t, HasDerivAt X (DX t) t) (hY : ∀ t, HasDerivAt Y (DY t) t)
     (hzero : ∀ i < n, ∀ t ∈ Ioo (knots i) (knots (i + 1)), Y t ≠ 0)
-    (hr : ∀ i ≤ n, Tendsto (fun t => branchArgument (X t) (Y t))
+    (hr : ∀ i ≤ n, Tendsto (fun t => qe (X t) (Y t))
       (𝓝[>] (knots i)) (𝓝 (r i)))
-    (hl : ∀ i ≤ n, Tendsto (fun t => branchArgument (X t) (Y t))
+    (hl : ∀ i ≤ n, Tendsto (fun t => qe (X t) (Y t))
       (𝓝[<] (knots i)) (𝓝 (l i)))
     (hint : ∀ i < n, IntervalIntegrable
-      (fun t => angularVelocity (X t) (Y t) (DX t) (DY t)) volume
+      (fun t => qw (X t) (Y t) (DX t) (DY t)) volume
       (knots i) (knots (i + 1))) :
-    (∫ t in knots 0..knots n, angularVelocity (X t) (Y t) (DX t) (DY t)) =
+    (∫ t in knots 0..knots n, qw (X t) (Y t) (DX t) (DY t)) =
       l n - r 0 + ∑ i ∈ Finset.Ico 1 n, (l i - r i) := by
   rw [← intervalIntegral.sum_integral_adjacent_intervals hint]
   calc
@@ -5085,12 +5085,12 @@ theorem abs_integral_div_two_pi_sub_finite_jumps_le_half
     (hDX : Continuous DX) (hDY : Continuous DY)
     (hne : ∀ t ∈ Icc (knots 0) (knots n), X t ≠ 0 ∨ Y t ≠ 0)
     (hzero : ∀ i < n, ∀ t ∈ Ioo (knots i) (knots (i + 1)), Y t ≠ 0)
-    (hr : ∀ i ≤ n, Tendsto (fun t => branchArgument (X t) (Y t))
+    (hr : ∀ i ≤ n, Tendsto (fun t => qe (X t) (Y t))
       (𝓝[>] (knots i)) (𝓝 (r i)))
-    (hl : ∀ i ≤ n, Tendsto (fun t => branchArgument (X t) (Y t))
+    (hl : ∀ i ≤ n, Tendsto (fun t => qe (X t) (Y t))
       (𝓝[<] (knots i)) (𝓝 (l i)))
     (hjump : ∀ i ∈ Finset.Ico 1 n, l i - r i = Real.pi * w i) :
-    |(∫ t in knots 0..knots n, angularVelocity (X t) (Y t) (DX t) (DY t)) /
+    |(∫ t in knots 0..knots n, qw (X t) (Y t) (DX t) (DY t)) /
       (2 * Real.pi) - (1 / 2 : ℝ) * ∑ i ∈ Finset.Ico 1 n, w i| ≤ 1 / 2 := by
   have hmono : ∀ j : ℕ, j ≤ n → ∀ i ≤ j, knots i ≤ knots j := by
     intro j
@@ -5107,7 +5107,7 @@ theorem abs_integral_div_two_pi_sub_finite_jumps_le_half
         exact le_rfl
       · exact (ih (by omega) i (by omega)).trans (hstep j (by omega)).le
   have hint : ∀ i < n, IntervalIntegrable
-      (fun t => angularVelocity (X t) (Y t) (DX t) (DY t)) volume
+      (fun t => qw (X t) (Y t) (DX t) (DY t)) volume
       (knots i) (knots (i + 1)) := by
     intro i hi
     apply intervalIntegrable_angularVelocity X Y DX DY (hstep i hi).le
@@ -5149,21 +5149,21 @@ theorem abs_integral_div_two_pi_sub_finite_order_crossings_le_half
       ContinuousAt (g i) (knots i) ∧ g i (knots i) ≠ 0 ∧
       ∀ᶠ s in 𝓝 (knots i), Y s =
         (s - knots i) ^ analyticOrderNatAt Y (knots i) * g i s) :
-    |(∫ t in knots 0..knots n, angularVelocity (X t) (Y t) (DX t) (DY t)) /
+    |(∫ t in knots 0..knots n, qw (X t) (Y t) (DX t) (DY t)) /
       (2 * Real.pi) - (1 / 2 : ℝ) * ∑ i ∈ Finset.Ico 1 n,
         (if Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i)) then
-          crossingOrientation (X (knots i)) (g i (knots i)) else 0)| ≤ 1 / 2 := by
+          qG (X (knots i)) (g i (knots i)) else 0)| ≤ 1 / 2 := by
   classical
   let r : ℕ → ℝ := fun i => if Y (knots i) = 0 then
-    -(Real.pi / 2) * crossingOrientation (X (knots i)) (g i (knots i))
-    else branchArgument (X (knots i)) (Y (knots i))
+    -(Real.pi / 2) * qG (X (knots i)) (g i (knots i))
+    else qe (X (knots i)) (Y (knots i))
   let l : ℕ → ℝ := fun i => if Y (knots i) = 0 then
     -(Real.pi / 2) * (-1 : ℝ) ^ analyticOrderNatAt Y (knots i) *
-      crossingOrientation (X (knots i)) (g i (knots i))
-    else branchArgument (X (knots i)) (Y (knots i))
+      qG (X (knots i)) (g i (knots i))
+    else qe (X (knots i)) (Y (knots i))
   apply abs_integral_div_two_pi_sub_finite_jumps_le_half X Y DX DY knots r l
     (fun i => if Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i)) then
-      crossingOrientation (X (knots i)) (g i (knots i)) else 0)
+      qG (X (knots i)) (g i (knots i)) else 0)
     hn hstep hX hY hDX hDY hne hzero
   · intro i hi
     by_cases hy : Y (knots i) = 0
@@ -5172,7 +5172,7 @@ theorem abs_integral_div_two_pi_sub_finite_order_crossings_le_half
       simpa only [r, if_pos hy] using
         tendsto_branchArgument_right_of_power_factor (hX _).continuousAt
           (hY _).continuousAt hg hx hy hg0 hf
-    · have hc : ContinuousAt (fun s => branchArgument (X s) (Y s)) (knots i) :=
+    · have hc : ContinuousAt (fun s => qe (X s) (Y s)) (knots i) :=
         Real.continuous_arctan.continuousAt.comp
           ((hX _).continuousAt.neg.div (hY _).continuousAt hy)
       simpa only [r, if_neg hy] using
@@ -5184,7 +5184,7 @@ theorem abs_integral_div_two_pi_sub_finite_order_crossings_le_half
       simpa only [l, if_pos hy] using
         tendsto_branchArgument_left_of_power_factor (hX _).continuousAt
           (hY _).continuousAt hg hx hy hg0 hf
-    · have hc : ContinuousAt (fun s => branchArgument (X s) (Y s)) (knots i) :=
+    · have hc : ContinuousAt (fun s => qe (X s) (Y s)) (knots i) :=
         Real.continuous_arctan.continuousAt.comp
           ((hX _).continuousAt.neg.div (hY _).continuousAt hy)
       simpa only [l, if_neg hy] using
@@ -5210,10 +5210,10 @@ theorem exists_finite_order_crossing_bound
         AnalyticAt ℝ (g i) (knots i) ∧ g i (knots i) ≠ 0 ∧
         ∀ᶠ s in 𝓝 (knots i), Y s =
           (s - knots i) ^ analyticOrderNatAt Y (knots i) * g i s) ∧
-      |(∫ t in knots 0..knots n, angularVelocity (X t) (Y t) (DX t) (DY t)) /
+      |(∫ t in knots 0..knots n, qw (X t) (Y t) (DX t) (DY t)) /
         (2 * Real.pi) - (1 / 2 : ℝ) * ∑ i ∈ Finset.Ico 1 n,
           (if Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i)) then
-            crossingOrientation (X (knots i)) (g i (knots i)) else 0)| ≤ 1 / 2 := by
+            qG (X (knots i)) (g i (knots i)) else 0)| ≤ 1 / 2 := by
   classical
   choose! g hg using fun (i : ℕ) (hi : i ≤ n) (hy : Y (knots i) = 0) =>
     exists_real_power_factor (han i hi hy) (hfinite i hi hy)
@@ -5325,17 +5325,17 @@ lemma rotated_curve_boundary_factorization
     (p q : Polynomial ℂ) (R : Multiset ℂ) (n : ℕ)
     (hR : ∀ z ∈ R, ‖z‖ = 1) (hB : R.card ≤ n)
     (hfactor : p = (R.map (fun z => X - C z)).prod * q) (t : ℝ) :
-    PolynomialCircle.rotatedCircleCurve n p t =
+    PolynomialCircle.qH n p t =
       ((R.map (fun z => Real.sin ((t - Complex.arg z) / 2))).prod : ℂ) *
         ((R.map (fun z => 2 * I * Complex.exp (I * (Complex.arg z : ℂ) / 2))).prod *
-          PolynomialCircle.rotatedCircleCurve (n - R.card) q t) := by
+          PolynomialCircle.qH (n - R.card) q t) := by
   have hphase : Complex.exp (-I * (n : ℂ) * (t : ℂ) / 2) =
       Complex.exp (-I * (R.card : ℂ) * (t : ℂ) / 2) *
         Complex.exp (-I * ((n - R.card : ℕ) : ℂ) * (t : ℂ) / 2) := by
     rw [← Complex.exp_add, Nat.cast_sub hB]
     congr 1
     ring
-  simp only [PolynomialCircle.rotatedCircleCurve, PolynomialCircle.phaseFactor_eq_exp,
+  simp only [PolynomialCircle.qH, PolynomialCircle.phaseFactor_eq_exp,
     PolynomialCircle.unitCircleCurve_eq_exp, hfactor, eval_mul, eval_boundary_product]
   rw [hphase]
   calc
@@ -5348,11 +5348,11 @@ lemma rotated_curve_boundary_factorization
       ring
 lemma logDerivative_const_mul_rotated (m : ℕ) (q : Polynomial ℂ)
     (C₀ : ℂ) (hC : C₀ ≠ 0) (t : ℝ) :
-    deriv (fun s => C₀ * PolynomialCircle.rotatedCircleCurve m q s) t /
-      (C₀ * PolynomialCircle.rotatedCircleCurve m q t) =
-        deriv (PolynomialCircle.rotatedCircleCurve m q) t /
-          PolynomialCircle.rotatedCircleCurve m q t := by
-  rw [((PolynomialCircle.hasDerivAt_rotatedCircleCurve m q t).const_mul C₀).deriv,
+    deriv (fun s => C₀ * PolynomialCircle.qH m q s) t /
+      (C₀ * PolynomialCircle.qH m q t) =
+        deriv (PolynomialCircle.qH m q) t /
+          PolynomialCircle.qH m q t := by
+  rw [((PolynomialCircle.zc m q t).const_mul C₀).deriv,
     PolynomialCircle.deriv_rotatedCircleCurve]
   exact mul_div_mul_left _ _ hC
 theorem normalized_integral_quotient_curve
@@ -5361,8 +5361,8 @@ theorem normalized_integral_quotient_curve
     (C₀ : ℂ) (hC : C₀ ≠ 0) :
     (2 * Real.pi)⁻¹ *
       (∫ t in 0..2 * Real.pi,
-        (deriv (fun s => C₀ * PolynomialCircle.rotatedCircleCurve m q s) t /
-          (C₀ * PolynomialCircle.rotatedCircleCurve m q t)).im) =
+        (deriv (fun s => C₀ * PolynomialCircle.qH m q s) t /
+          (C₀ * PolynomialCircle.qH m q t)).im) =
             ((q.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (m : ℝ) / 2 := by
   simp_rw [logDerivative_const_mul_rotated m q C₀ hC]
   exact PolynomialCircle.normalized_integral_rotated_argumentRate_eq_closedCount_sub
@@ -5450,7 +5450,7 @@ lemma exists_real_power_factors {Y : ℝ → ℝ} (hY : ∀ t, AnalyticAt ℝ Y 
   classical
   have hex (t : ℝ) := exists_real_power_factor (hY t) (real_analytic_order_finite hY hne t)
   exact Classical.axiomOfChoice hex
-lemma power_factor_value_unique {Y g h : ℝ → ℝ} {t : ℝ} {m : ℕ}
+lemma zU {Y g h : ℝ → ℝ} {t : ℝ} {m : ℕ}
     (hg : ContinuousAt g t) (hh : ContinuousAt h t)
     (hfactorG : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * g s)
     (hfactorH : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * h s) : g t = h t := by
@@ -5462,7 +5462,7 @@ lemma power_factor_value_unique {Y g h : ℝ → ℝ} {t : ℝ} {m : ℕ}
   exact tendsto_nhds_unique_of_eventuallyEq
     (hg.tendsto.mono_left nhdsWithin_le_nhds)
     (hh.tendsto.mono_left nhdsWithin_le_nhds) he
-lemma analyticOrderAt_mul_nonzero_real {R Y : ℝ → ℝ} {t : ℝ}
+lemma zv {R Y : ℝ → ℝ} {t : ℝ}
     (hR : AnalyticAt ℝ R t) (hY : AnalyticAt ℝ Y t) (hr : R t ≠ 0) :
     analyticOrderAt (fun s => R s * Y s) t = analyticOrderAt Y t := by
   change analyticOrderAt (R * Y) t = _
@@ -5470,23 +5470,23 @@ lemma analyticOrderAt_mul_nonzero_real {R Y : ℝ → ℝ} {t : ℝ}
 lemma analyticOrderNatAt_mul_nonzero_real {R Y : ℝ → ℝ} {t : ℝ}
     (hR : AnalyticAt ℝ R t) (hY : AnalyticAt ℝ Y t) (hr : R t ≠ 0) :
     analyticOrderNatAt (fun s => R s * Y s) t = analyticOrderNatAt Y t := by
-  simp only [analyticOrderNatAt, analyticOrderAt_mul_nonzero_real hR hY hr]
+  simp only [analyticOrderNatAt, zv hR hY hr]
 lemma crossingOrientation_power_factor_mul_real {Y R g h : ℝ → ℝ}
     {t x : ℝ} {m : ℕ} (hR : ContinuousAt R t) (hg : ContinuousAt g t)
     (hh : ContinuousAt h t) (hr : R t ≠ 0)
     (hfactorG : ∀ᶠ s in 𝓝 t, Y s = (s - t) ^ m * g s)
     (hfactorH : ∀ᶠ s in 𝓝 t, R s * Y s = (s - t) ^ m * h s) :
-    crossingOrientation (R t * x) (h t) = crossingOrientation x (g t) := by
+    qG (R t * x) (h t) = qG x (g t) := by
   have hfactor : ∀ᶠ s in 𝓝 t,
       R s * Y s = (s - t) ^ m * (R s * g s) := by
     filter_upwards [hfactorG] with s hs
     rw [hs]
     ring
-  have he := power_factor_value_unique hh (hR.mul hg) hfactorH hfactor
+  have he := zU hh (hR.mul hg) hfactorH hfactor
   rw [he]
   exact crossingOrientation_mul_real hr x (g t)
-lemma abs_crossingOrientation_le_one (x a : ℝ) : |crossingOrientation x a| ≤ 1 := by
-  unfold crossingOrientation
+lemma abs_crossingOrientation_le_one (x a : ℝ) : |qG x a| ≤ 1 := by
+  unfold qG
   rcases lt_trichotomy x 0 with hx | hx | hx <;>
     rcases lt_trichotomy a 0 with ha | ha | ha <;>
     simp [hx, ha, sign_pos, sign_neg]
@@ -5498,9 +5498,9 @@ lemma finite_order_weight_mul_real {X XG Y YG R gY gG : ℝ → ℝ} {t : ℝ}
     (hfactorG : YG t = 0 → ContinuousAt gG t ∧ gG t ≠ 0 ∧
       ∀ᶠ s in 𝓝 t, YG s = (s - t) ^ analyticOrderNatAt YG t * gG s) :
     (if Y t = 0 ∧ Odd (analyticOrderNatAt Y t) then
-      crossingOrientation (X t) (gY t) else 0) =
+      qG (X t) (gY t) else 0) =
     (if YG t = 0 ∧ Odd (analyticOrderNatAt YG t) then
-      crossingOrientation (XG t) (gG t) else 0) := by
+      qG (XG t) (gG t) else 0) := by
   have horder : analyticOrderNatAt Y t = analyticOrderNatAt YG t := by
     rw [show Y = (fun s => R s * YG s) from funext hprod]
     exact analyticOrderNatAt_mul_nonzero_real hR hYG hr
@@ -5512,8 +5512,8 @@ lemma finite_order_weight_mul_real {X XG Y YG R gY gG : ℝ → ℝ} {t : ℝ}
         R s * YG s = (s - t) ^ analyticOrderNatAt YG t * gY s := by
       filter_upwards [hfY] with s hs
       simpa only [hprod s, horder] using hs
-    have hor : crossingOrientation (X t) (gY t) =
-        crossingOrientation (XG t) (gG t) := by
+    have hor : qG (X t) (gY t) =
+        qG (XG t) (gG t) := by
       rw [hX]
       exact crossingOrientation_power_factor_mul_real hR.continuousAt hgG hgY hr hfG hfor
     simp only [hy, hyG, horder, true_and, hor]
@@ -5523,11 +5523,11 @@ lemma abs_weight_difference_at_real_factor_zero
     {X XG Y YG R : ℝ → ℝ} (aY aG : ℝ) {t : ℝ}
     (hX : X t = R t * XG t) (hr : R t = 0) :
     |(if Y t = 0 ∧ Odd (analyticOrderNatAt Y t) then
-        crossingOrientation (X t) aY else 0) -
+        qG (X t) aY else 0) -
       (if YG t = 0 ∧ Odd (analyticOrderNatAt YG t) then
-        crossingOrientation (XG t) aG else 0)| ≤ 1 := by
+        qG (XG t) aG else 0)| ≤ 1 := by
   have hx : X t = 0 := by rw [hX, hr, zero_mul]
-  simp only [hx, crossingOrientation, sign_zero, SignType.coe_zero, zero_mul,
+  simp only [hx, qG, sign_zero, SignType.coe_zero, zero_mul,
     ite_self, zero_sub, abs_neg]
   split_ifs
   · exact abs_crossingOrientation_le_one (XG t) aG
@@ -5548,9 +5548,9 @@ theorem finite_order_crossing_sum_mul_real {ι : Type*} [DecidableEq ι]
       ∀ᶠ s in 𝓝 (loc i), YG s =
         (s - loc i) ^ analyticOrderNatAt YG (loc i) * gG i s) :
     |(∑ i ∈ S, if Y (loc i) = 0 ∧ Odd (analyticOrderNatAt Y (loc i)) then
-        crossingOrientation (X (loc i)) (gY i (loc i)) else 0) -
+        qG (X (loc i)) (gY i (loc i)) else 0) -
       (∑ i ∈ S, if YG (loc i) = 0 ∧ Odd (analyticOrderNatAt YG (loc i)) then
-        crossingOrientation (XG (loc i)) (gG i (loc i)) else 0)| ≤
+        qG (XG (loc i)) (gG i (loc i)) else 0)| ≤
           ((S.filter (fun i => R (loc i) = 0)).card : ℝ) := by
   classical
   rw [← Finset.sum_sub_distrib]
@@ -5592,8 +5592,8 @@ lemma analyticAt_entire_rotated_curve (m : ℕ) (q : Polynomial ℂ) (z : ℂ) :
     (AnalyticOnNhd.eval_polynomial q) (Complex.exp (I * z)) (mem_univ _)
   exact (by fun_prop : AnalyticAt ℂ (fun w : ℂ => Complex.exp (-I * (m : ℂ) * w / 2)) z).mul
     (hp.comp_of_eq (by fun_prop : AnalyticAt ℂ (fun w : ℂ => Complex.exp (I * w)) z) rfl)
-lemma analyticAt_im_const_mul_rotated (m : ℕ) (q : Polynomial ℂ) (C₀ : ℂ) (t : ℝ) :
-    AnalyticAt ℝ (fun s => (C₀ * rotatedCircleCurve m q s).im) t := by
+lemma zT (m : ℕ) (q : Polynomial ℂ) (C₀ : ℂ) (t : ℝ) :
+    AnalyticAt ℝ (fun s => (C₀ * qH m q s).im) t := by
   have hcomplex := (analyticAt_const (𝕜 := ℂ) (v := C₀)).mul
     (analyticAt_entire_rotated_curve m q (t : ℂ))
   have hreal := hcomplex.restrictScalars.comp (Complex.ofRealCLM.analyticAt t)
@@ -5601,7 +5601,7 @@ lemma analyticAt_im_const_mul_rotated (m : ℕ) (q : Polynomial ℂ) (C₀ : ℂ
     (C₀ * (Complex.exp (-I * (m : ℂ) * (t : ℂ) / 2) * q.eval (Complex.exp (I * (t : ℂ)))))).comp
       (f := fun s : ℝ => C₀ * (Complex.exp (-I * (m : ℂ) * (s : ℂ) / 2) *
         q.eval (Complex.exp (I * (s : ℂ))))) hreal
-  simpa only [Function.comp_def, Complex.imCLM_apply, rotatedCircleCurve,
+  simpa only [Function.comp_def, Complex.imCLM_apply, qH,
     phaseFactor_eq_exp, unitCircleCurve_eq_exp] using him
 lemma sine_product_zero_imp_boundary_eval_zero (R : Multiset ℂ)
     (hR : ∀ z ∈ R, ‖z‖ = 1) {t : ℝ}
@@ -5639,32 +5639,32 @@ lemma card_sine_product_zero_locations_le {ι : Type*} [DecidableEq ι]
     _ ≤ R.card := Multiset.card_le_card (Finset.val_le_iff_val_subset.mpr hsub)
 theorem exists_actual_closed_count_crossing_comparison
     (n : ℕ) (p : Polynomial ℂ) (hp : p ≠ 0) (hdegree : p.natDegree ≤ n)
-    (hY : (fun t : ℝ => (rotatedCircleCurve n p t).im) ≠ 0) :
+    (hY : (fun t : ℝ => (qH n p t).im) ≠ 0) :
     ∃ m : ℕ, ∃ knots : ℕ → ℝ, ∃ g : ℕ → ℝ → ℝ,
       1 ≤ m ∧ knots 0 = 0 ∧ knots m = 2 * Real.pi ∧
       (∀ i < m, knots i < knots (i + 1)) ∧
       (∀ i ≤ m, knots i ∈ Icc 0 (2 * Real.pi)) ∧
       (∀ i < m, ∀ t ∈ Ioo (knots i) (knots (i + 1)),
-        (rotatedCircleCurve n p t).im ≠ 0) ∧
-      (∀ i ≤ m, (rotatedCircleCurve n p (knots i)).im = 0 →
+        (qH n p t).im ≠ 0) ∧
+      (∀ i ≤ m, (qH n p (knots i)).im = 0 →
         AnalyticAt ℝ (g i) (knots i) ∧ g i (knots i) ≠ 0 ∧
-        ∀ᶠ s in 𝓝 (knots i), (rotatedCircleCurve n p s).im =
+        ∀ᶠ s in 𝓝 (knots i), (qH n p s).im =
           (s - knots i) ^
-            analyticOrderNatAt (fun t => (rotatedCircleCurve n p t).im) (knots i) * g i s) ∧
+            analyticOrderNatAt (fun t => (qH n p t).im) (knots i) * g i s) ∧
       |((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
         (1 / 2 : ℝ) * ∑ i ∈ Finset.Ico 1 m,
-          (if (rotatedCircleCurve n p (knots i)).im = 0 ∧
-              Odd (analyticOrderNatAt (fun t => (rotatedCircleCurve n p t).im) (knots i)) then
-            crossingOrientation (rotatedCircleCurve n p (knots i)).re (g i (knots i)) else 0)| ≤
+          (if (qH n p (knots i)).im = 0 ∧
+              Odd (analyticOrderNatAt (fun t => (qH n p t).im) (knots i)) then
+            qG (qH n p (knots i)).re (g i (knots i)) else 0)| ≤
               1 / 2 + ((p.roots.filter (fun z => ‖z‖ = 1)).card : ℝ) := by
   classical
   obtain ⟨q, hq, hpq, _, hboundary, hdeg, hcount⟩ := exists_boundary_root_quotient p hp
   let R := p.roots.filter (fun z => ‖z‖ = 1)
   let C₀ := (R.map (fun z => 2 * I * Complex.exp (I * (Complex.arg z : ℂ) / 2))).prod
   let RF : ℝ → ℝ := fun t => (R.map (fun z => Real.sin ((t - Complex.arg z) / 2))).prod
-  let Z : ℝ → ℂ := rotatedCircleCurve n p
-  let G : ℝ → ℂ := fun t => C₀ * rotatedCircleCurve (n - R.card) q t
-  let DG : ℝ → ℂ := fun t => C₀ * rotatedCircleCurveDerivative (n - R.card) q t
+  let Z : ℝ → ℂ := qH n p
+  let G : ℝ → ℂ := fun t => C₀ * qH (n - R.card) q t
+  let DG : ℝ → ℂ := fun t => C₀ * qV (n - R.card) q t
   have hR : ∀ z ∈ R, ‖z‖ = 1 := fun z hz => (Multiset.mem_filter.mp hz).2
   have hB : R.card ≤ n := (quotient_nominal_degree_bound p q n R.card hdegree hdeg).1
   have hC : C₀ ≠ 0 := boundary_phase_constant_ne_zero R
@@ -5677,9 +5677,9 @@ theorem exists_actual_closed_count_crossing_comparison
     rw [hidentity]
     simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   have hYanalytic (t : ℝ) : AnalyticAt ℝ (fun s => (Z s).im) t := by
-    simpa only [one_mul] using analyticAt_im_const_mul_rotated n p 1 t
+    simpa only [one_mul] using zT n p 1 t
   have hGanalytic (t : ℝ) : AnalyticAt ℝ (fun s => (G s).im) t :=
-    analyticAt_im_const_mul_rotated (n - R.card) q C₀ t
+    zT (n - R.card) q C₀ t
   have hGim : (fun t => (G t).im) ≠ 0 := by
     intro hzero
     apply hY
@@ -5688,9 +5688,9 @@ theorem exists_actual_closed_count_crossing_comparison
     rw [hYprod, congrFun hzero t]
     simp only [Pi.zero_apply, mul_zero]
   have hG (t : ℝ) : HasDerivAt G (DG t) t :=
-    (hasDerivAt_rotatedCircleCurve (n - R.card) q t).const_mul C₀
+    (zc (n - R.card) q t).const_mul C₀
   have hDG : Continuous DG :=
-    continuous_const.mul (continuous_rotatedCircleCurveDerivative (n - R.card) q)
+    continuous_const.mul (zX (n - R.card) q)
   obtain ⟨m, knots, hm, hstart, hend, hstep, hk, hz⟩ :=
     exists_partition_of_finite_zeros (fun t => (Z t).im) (by positivity)
       (real_analytic_zeros_finite hYanalytic hY 0 (2 * Real.pi))
@@ -5753,7 +5753,7 @@ theorem exists_actual_closed_count_crossing_comparison
         ∑ i ∈ Finset.Ico 1 m,
           (if (G (knots i)).im = 0 ∧
               Odd (analyticOrderNatAt (fun t => (G t).im) (knots i)) then
-            crossingOrientation (G (knots i)).re (gG i (knots i)) else 0)| ≤ 1 / 2 := by
+            qG (G (knots i)).re (gG i (knots i)) else 0)| ≤ 1 / 2 := by
     simpa only [hstart, hend, angularVelocity_eq_im_div, Complex.eta, hquot'] using hbound
   refine ⟨m, knots, (fun i => gY (knots i)), hm, hstart, hend, hstep, hk, hz, ?_, ?_⟩
   · intro i _ _
@@ -5763,10 +5763,10 @@ theorem exists_actual_closed_count_crossing_comparison
       (q.roots.filter (fun z => ‖z‖ ≤ 1)).card hB hcount
     let SY := ∑ i ∈ Finset.Ico 1 m,
       if (Z (knots i)).im = 0 ∧ Odd (analyticOrderNatAt (fun t => (Z t).im) (knots i)) then
-        crossingOrientation (Z (knots i)).re (gY (knots i) (knots i)) else 0
+        qG (Z (knots i)).re (gY (knots i) (knots i)) else 0
     let SG := ∑ i ∈ Finset.Ico 1 m,
       if (G (knots i)).im = 0 ∧ Odd (analyticOrderNatAt (fun t => (G t).im) (knots i)) then
-        crossingOrientation (G (knots i)).re (gG i (knots i)) else 0
+        qG (G (knots i)).re (gG i (knots i)) else 0
     change |((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
       (1 / 2 : ℝ) * SY| ≤ 1 / 2 + (R.card : ℝ)
     rw [hshift]
@@ -5802,43 +5802,43 @@ open scoped BigOperators
 namespace Fluctuations.AntiReciprocal
 noncomputable section
 lemma rotated_coefficientPolynomial_coordinates (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) :
-    (PolynomialCircle.rotatedCircleCurve n (coefficientPolynomial n (fun j => (a j : ℂ))) t).re =
-      centeredCosineSum n a t ∧
-    (PolynomialCircle.rotatedCircleCurve n (coefficientPolynomial n (fun j => (a j : ℂ))) t).im =
-      centeredSineSum n a t := by
-  simpa only [randomPolynomial_finiteCoefficientSequence, finiteCoefficientSequence_fin] using
-    rotated_randomPolynomial_coordinates (finiteCoefficientSequence n) n a t
-def antiReciprocalPolynomial (n : ℕ) (a : Fin (n + 1) → ℝ) : Polynomial ℂ :=
-  coefficientPolynomial n (fun j => ((a j - a j.rev : ℝ) : ℂ))
+    (PolynomialCircle.qH n (qA n (fun j => (a j : ℂ))) t).re =
+      qN n a t ∧
+    (PolynomialCircle.qH n (qA n (fun j => (a j : ℂ))) t).im =
+      qQ n a t := by
+  simpa only [qu, finiteCoefficientSequence_fin] using
+    rotated_randomPolynomial_coordinates (qT n) n a t
+def qJ (n : ℕ) (a : Fin (n + 1) → ℝ) : Polynomial ℂ :=
+  qA n (fun j => ((a j - a j.rev : ℝ) : ℂ))
 lemma antiReciprocalPolynomial_eq_sub_reflect (n : ℕ) (a : Fin (n + 1) → ℝ) :
-    antiReciprocalPolynomial n a =
-      coefficientPolynomial n (fun j => (a j : ℂ)) -
-      (coefficientPolynomial n (fun j => (a j : ℂ))).reflect n := by
-  rw [reflect_coefficientPolynomial]
-  simp [antiReciprocalPolynomial, coefficientPolynomial, Polynomial.monomial_sub,
+    qJ n a =
+      qA n (fun j => (a j : ℂ)) -
+      (qA n (fun j => (a j : ℂ))).reflect n := by
+  rw [zZ]
+  simp [qJ, qA, Polynomial.monomial_sub,
     Finset.sum_sub_distrib]
 lemma antiReciprocalPolynomial_natDegree_le (n : ℕ) (a : Fin (n + 1) → ℝ) :
-    (antiReciprocalPolynomial n a).natDegree ≤ n :=
-  coefficientPolynomial_natDegree_le _ _
+    (qJ n a).natDegree ≤ n :=
+  qo _ _
 lemma rotated_antiReciprocalPolynomial (n : ℕ) (a : Fin (n + 1) → ℝ) (t : ℝ) :
-    PolynomialCircle.rotatedCircleCurve n (antiReciprocalPolynomial n a) t =
-      ((2 * centeredSineSum n a t : ℝ) : ℂ) * I := by
+    PolynomialCircle.qH n (qJ n a) t =
+      ((2 * qQ n a t : ℝ) : ℂ) * I := by
   have h := rotated_coefficientPolynomial_coordinates n (fun j => a j - a j.rev) t
   have hR := centeredCosineSum_reverse n a t
   have hI := centeredSineSum_reverse n a t
-  simp only [centeredCosineSum, centeredSineSum, sub_mul, Finset.sum_sub_distrib] at hR hI h
+  simp only [qN, qQ, sub_mul, Finset.sum_sub_distrib] at hR hI h
   apply Complex.ext
   · simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, I_re, I_im,
       mul_zero, zero_mul, sub_self]
-    change (PolynomialCircle.rotatedCircleCurve n
-      (coefficientPolynomial n (fun j => ((a j - a j.rev : ℝ) : ℂ))) t).re = 0
+    change (PolynomialCircle.qH n
+      (qA n (fun j => ((a j - a j.rev : ℝ) : ℂ))) t).re = 0
     rw [h.1, hR, sub_self]
   · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, I_re, I_im,
       mul_one, mul_zero, add_zero]
-    change (PolynomialCircle.rotatedCircleCurve n
-      (coefficientPolynomial n (fun j => ((a j - a j.rev : ℝ) : ℂ))) t).im = _
+    change (PolynomialCircle.qH n
+      (qA n (fun j => ((a j - a j.rev : ℝ) : ℂ))) t).im = _
     rw [h.2, hI]
-    simp only [centeredSineSum]
+    simp only [qQ]
     ring
 end
 end Fluctuations.AntiReciprocal
@@ -5850,30 +5850,30 @@ open Set
 open scoped BigOperators Classical
 namespace Fluctuations.CenteredTrigReflection
 lemma cosine_mode_reflection (n : ℕ) (j : Fin (n+1)) (θ : ℝ) :
-    Real.cos (centeredFrequency n j * (2*Real.pi-θ)) =
-      (-1 : ℝ)^n * Real.cos (centeredFrequency n j*θ) := by
-  have he : centeredFrequency n j * (2*Real.pi-θ) =
-      (j.val : ℝ)*(2*Real.pi) - (centeredFrequency n j*θ + n*Real.pi) := by
-    unfold centeredFrequency
+    Real.cos (qB n j * (2*Real.pi-θ)) =
+      (-1 : ℝ)^n * Real.cos (qB n j*θ) := by
+  have he : qB n j * (2*Real.pi-θ) =
+      (j.val : ℝ)*(2*Real.pi) - (qB n j*θ + n*Real.pi) := by
+    unfold qB
     ring
   rw [he, Real.cos_nat_mul_two_pi_sub, Real.cos_add_nat_mul_pi]
 lemma sine_mode_reflection (n : ℕ) (j : Fin (n+1)) (θ : ℝ) :
-    Real.sin (centeredFrequency n j * (2*Real.pi-θ)) =
-      -((-1 : ℝ)^n * Real.sin (centeredFrequency n j*θ)) := by
-  have he : centeredFrequency n j * (2*Real.pi-θ) =
-      (j.val : ℝ)*(2*Real.pi) - (centeredFrequency n j*θ + n*Real.pi) := by
-    unfold centeredFrequency
+    Real.sin (qB n j * (2*Real.pi-θ)) =
+      -((-1 : ℝ)^n * Real.sin (qB n j*θ)) := by
+  have he : qB n j * (2*Real.pi-θ) =
+      (j.val : ℝ)*(2*Real.pi) - (qB n j*θ + n*Real.pi) := by
+    unfold qB
     ring
   rw [he, Real.sin_nat_mul_two_pi_sub, Real.sin_add_nat_mul_pi]
 lemma cosine_sum_reflection (n : ℕ) (a : Fin (n+1) → ℝ) (θ : ℝ) :
-    centeredCosineSum n a (2*Real.pi-θ) = (-1 : ℝ)^n * centeredCosineSum n a θ := by
-  simp only [centeredCosineSum, cosine_mode_reflection, Finset.mul_sum]
+    qN n a (2*Real.pi-θ) = (-1 : ℝ)^n * qN n a θ := by
+  simp only [qN, cosine_mode_reflection, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
   ring
 lemma sine_sum_reflection (n : ℕ) (a : Fin (n+1) → ℝ) (θ : ℝ) :
-    centeredSineSum n a (2*Real.pi-θ) = -((-1 : ℝ)^n * centeredSineSum n a θ) := by
-  simp only [centeredSineSum, sine_mode_reflection, Finset.mul_sum]
+    qQ n a (2*Real.pi-θ) = -((-1 : ℝ)^n * qQ n a θ) := by
+  simp only [qQ, sine_mode_reflection, Finset.mul_sum]
   rw [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro j _
@@ -5902,7 +5902,7 @@ lemma analyticOrderNatAt_reflection {Y : ℝ → ℝ} {c r t : ℝ}
   have he := analyticOrderAt_comp_of_deriv_ne_zero (f := Y) hmap hderiv
   have hfun : (Y ∘ fun s => c - s) = (fun s => -r * Y s) := funext hreflect
   rw [hfun] at he
-  have he' := analyticOrderAt_mul_nonzero_real
+  have he' := zv
     (R := fun _ : ℝ => -r) analyticAt_const hY (neg_ne_zero.mpr hr)
   rw [he'] at he
   exact congrArg ENat.toNat he.symm
@@ -5923,7 +5923,7 @@ lemma power_factor_value_reflection {Y g₀ g₁ : ℝ → ℝ} {c r t : ℝ} {m
     filter_upwards [hmap.tendsto.eventually hfactor₁] with s hs
     rw [show c - s - (c - t) = -(s - t) by ring, neg_pow] at hs
     simpa only [mul_assoc, mul_comm, mul_left_comm] using hs
-  have he := power_factor_value_unique (continuousAt_const.mul hg₀)
+  have he := zU (continuousAt_const.mul hg₀)
     (continuousAt_const.mul (hg₁.comp hmap)) hleft hright
   rw [hm.neg_one_pow] at he
   change -r * g₀ t = -1 * g₁ (c - t) at he
@@ -5934,9 +5934,9 @@ lemma finite_order_weight_reflection {X Y : ℝ → ℝ} (g : ℝ → ℝ → �
     (hfactor : ∀ u, Y u = 0 → AnalyticAt ℝ (g u) u ∧ g u u ≠ 0 ∧
       ∀ᶠ s in 𝓝 u, Y s = (s - u) ^ analyticOrderNatAt Y u * g u s) :
     (if Y (c - t) = 0 ∧ Odd (analyticOrderNatAt Y (c - t)) then
-      crossingOrientation (X (c - t)) (g (c - t) (c - t)) else 0) =
+      qG (X (c - t)) (g (c - t) (c - t)) else 0) =
     (if Y t = 0 ∧ Odd (analyticOrderNatAt Y t) then
-      crossingOrientation (X t) (g t t) else 0) := by
+      qG (X t) (g t t) else 0) := by
   have hord := analyticOrderNatAt_reflection hY hr hreflect
   by_cases hy : Y t = 0
   · have hyr : Y (c - t) = 0 := by rw [hreflect, hy, mul_zero]
@@ -6125,34 +6125,34 @@ private lemma entire_eq_of_eq_on_real {f g : ℂ → ℂ}
 lemma rotated_antiReciprocalPolynomial_scaled_real (n : ℕ) (hn : 0 < n)
     (a : Fin (n+1) → ℝ) (t : ℝ) :
     Complex.exp (-I*(t : ℂ)/2) *
-      (antiReciprocalPolynomial n a).eval (Complex.exp (I*(t : ℂ)/n)) =
-      (2*(Real.sqrt n : ℂ)*I) * scaledSineField n a t := by
+      (qJ n a).eval (Complex.exp (I*(t : ℂ)/n)) =
+      (2*(Real.sqrt n : ℂ)*I) * qE n a t := by
   have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hs : (Real.sqrt n : ℂ) ≠ 0 := by
     exact_mod_cast (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne'
   have he := rotated_antiReciprocalPolynomial n a (t/n)
-  rw [PolynomialCircle.rotatedCircleCurve, PolynomialCircle.phaseFactor_eq_exp,
+  rw [PolynomialCircle.qH, PolynomialCircle.phaseFactor_eq_exp,
     PolynomialCircle.unitCircleCurve_eq_exp] at he
   simp only [Complex.ofReal_div, Complex.ofReal_natCast] at he
   have hp : -I*(n : ℂ)*((t : ℂ)/n)/2 = -I*(t : ℂ)/2 := by field_simp
   rw [hp] at he
   rw [show I*((t : ℂ)/n) = I*(t : ℂ)/n by ring] at he
-  rw [he, scaledSineField_ofReal]
+  rw [he, zE]
   push_cast
   field_simp
-lemma rotated_antiReciprocalPolynomial_scaled (n : ℕ) (hn : 0 < n)
+lemma zW (n : ℕ) (hn : 0 < n)
     (a : Fin (n+1) → ℝ) (z : ℂ) :
     Complex.exp (-I*z/2) *
-      (antiReciprocalPolynomial n a).eval (Complex.exp (I*z/n)) =
-      (2*(Real.sqrt n : ℂ)*I) * scaledSineField n a z := by
-  have hpoly : AnalyticOnNhd ℂ (fun w => (antiReciprocalPolynomial n a).eval w) Set.univ :=
+      (qJ n a).eval (Complex.exp (I*z/n)) =
+      (2*(Real.sqrt n : ℂ)*I) * qE n a z := by
+  have hpoly : AnalyticOnNhd ℂ (fun w => (qJ n a).eval w) Set.univ :=
     AnalyticOnNhd.eval_polynomial _
-  have hfield : ∀ w, AnalyticAt ℂ (scaledSineField n a) w :=
-    (differentiable_scaledSineField n a).analyticAt
+  have hfield : ∀ w, AnalyticAt ℂ (qE n a) w :=
+    (qm n a).analyticAt
   have he := entire_eq_of_eq_on_real
     (f := fun w => Complex.exp (-I*w/2) *
-      (antiReciprocalPolynomial n a).eval (Complex.exp (I*w/n)))
-    (g := fun w => (2*(Real.sqrt n : ℂ)*I) * scaledSineField n a w)
+      (qJ n a).eval (Complex.exp (I*w/n)))
+    (g := fun w => (2*(Real.sqrt n : ℂ)*I) * qE n a w)
     (fun w => (by
       have hp := hpoly (Complex.exp (I*w/n)) (Set.mem_univ _)
       exact (by fun_prop : AnalyticAt ℂ (fun w => Complex.exp (-I*w/2)) w).mul
@@ -6162,30 +6162,30 @@ lemma rotated_antiReciprocalPolynomial_scaled (n : ℕ) (hn : 0 < n)
     (rotated_antiReciprocalPolynomial_scaled_real n hn a)
   exact congrFun he z
 lemma antiReciprocalPolynomial_ne_zero (n : ℕ) (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (hf : scaledSineField n a ≠ 0) :
-    antiReciprocalPolynomial n a ≠ 0 := by
+    (a : Fin (n+1) → ℝ) (hf : qE n a ≠ 0) :
+    qJ n a ≠ 0 := by
   intro hp
   apply hf
   funext z
-  have he := rotated_antiReciprocalPolynomial_scaled n hn a z
+  have he := zW n hn a z
   rw [hp, eval_zero, mul_zero] at he
   have hs : (Real.sqrt n : ℂ) ≠ 0 := by
     exact_mod_cast (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne'
   exact (mul_eq_zero.mp he.symm).resolve_left (by
     exact mul_ne_zero (mul_ne_zero (by norm_num) hs) I_ne_zero)
-lemma analyticOrderAt_scaledSineField (n : ℕ) (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (hf : scaledSineField n a ≠ 0) (z : ℂ) :
-    analyticOrderAt (scaledSineField n a) z =
-      ((antiReciprocalPolynomial n a).rootMultiplicity (Complex.exp (I*z/n)) : ℕ∞) := by
+lemma zS (n : ℕ) (hn : 0 < n)
+    (a : Fin (n+1) → ℝ) (hf : qE n a ≠ 0) (z : ℂ) :
+    analyticOrderAt (qE n a) z =
+      ((qJ n a).rootMultiplicity (Complex.exp (I*z/n)) : ℕ∞) := by
   have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hs : (Real.sqrt n : ℂ) ≠ 0 := by
     exact_mod_cast (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne'
   have hphase : AnalyticAt ℂ (fun w : ℂ => Complex.exp (-I*w/2)) z := by fun_prop
   have hexp : AnalyticAt ℂ (fun w : ℂ => Complex.exp (I*w/n)) z := by fun_prop
-  have hpoly : AnalyticAt ℂ (fun w => (antiReciprocalPolynomial n a).eval w)
+  have hpoly : AnalyticAt ℂ (fun w => (qJ n a).eval w)
       (Complex.exp (I*z/n)) := (AnalyticOnNhd.eval_polynomial _) _ (Set.mem_univ _)
   have hcomp := hpoly.comp_of_eq hexp rfl
-  have hfield := (differentiable_scaledSineField n a).analyticAt z
+  have hfield := (qm n a).analyticAt z
   have hd : deriv (fun w : ℂ => Complex.exp (I*w/n)) z ≠ 0 := by
     have hd' : HasDerivAt (fun w : ℂ => Complex.exp (I*w/n))
         (Complex.exp (I*z/n)*(I/n)) z := by
@@ -6193,11 +6193,11 @@ lemma analyticOrderAt_scaledSineField (n : ℕ) (hn : 0 < n)
     rw [hd'.deriv]
     exact mul_ne_zero (Complex.exp_ne_zero _) (div_ne_zero I_ne_zero hn0)
   have he := congrArg (fun f : ℂ → ℂ => analyticOrderAt f z)
-    (funext (rotated_antiReciprocalPolynomial_scaled n hn a))
+    (funext (zW n hn a))
   change analyticOrderAt ((fun w => Complex.exp (-I*w/2)) *
-      ((fun w => (antiReciprocalPolynomial n a).eval w) ∘
+      ((fun w => (qJ n a).eval w) ∘
         (fun w => Complex.exp (I*w/n)))) z =
-    analyticOrderAt ((fun _ => 2*(Real.sqrt n : ℂ)*I) * scaledSineField n a) z at he
+    analyticOrderAt ((fun _ => 2*(Real.sqrt n : ℂ)*I) * qE n a) z at he
   rw [analyticOrderAt_mul hphase hcomp,
     analyticOrderAt_mul analyticAt_const hfield,
     hphase.analyticOrderAt_eq_zero.mpr (Complex.exp_ne_zero _),
@@ -6208,10 +6208,10 @@ lemma analyticOrderAt_scaledSineField (n : ℕ) (hn : 0 < n)
       (antiReciprocalPolynomial_ne_zero n hn a hf)] at he
   exact he.symm
 lemma analyticOrderNatAt_scaledSineField (n : ℕ) (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (hf : scaledSineField n a ≠ 0) (z : ℂ) :
-    analyticOrderNatAt (scaledSineField n a) z =
-      (antiReciprocalPolynomial n a).rootMultiplicity (Complex.exp (I*z/n)) := by
-  simp [analyticOrderNatAt, analyticOrderAt_scaledSineField n hn a hf z]
+    (a : Fin (n+1) → ℝ) (hf : qE n a ≠ 0) (z : ℂ) :
+    analyticOrderNatAt (qE n a) z =
+      (qJ n a).rootMultiplicity (Complex.exp (I*z/n)) := by
+  simp [analyticOrderNatAt, zS n hn a hf z]
 lemma scaled_circle_injOn (n : ℕ) (hn : 0 < n) :
     Set.InjOn (fun t : ℝ => Complex.exp (I*(t : ℂ)/n)) (Set.Icc 0 (Real.pi*n)) := by
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr hn
@@ -6230,25 +6230,25 @@ lemma scaled_circle_injOn (n : ℕ) (hn : 0 < n) :
     (by simpa only [← hmap] using he)
   exact (div_left_inj' hn0.ne').mp hd
 lemma sum_real_orders_le_degree (n : ℕ) (hn : 0 < n) (a : Fin (n+1) → ℝ)
-    (hf : scaledSineField n a ≠ 0) (S : Finset ℝ)
+    (hf : qE n a ≠ 0) (S : Finset ℝ)
     (hS : ∀ t ∈ S, t ∈ Set.Icc 0 (Real.pi*n)) :
-    ∑ t ∈ S, analyticOrderNatAt (scaledSineField n a) (t : ℂ) ≤ n := by
+    ∑ t ∈ S, analyticOrderNatAt (qE n a) (t : ℂ) ≤ n := by
   classical
   let g : ℝ → ℂ := fun t => Complex.exp (I*(t : ℂ)/n)
   have hi : Set.InjOn g (S : Set ℝ) := (scaled_circle_injOn n hn).mono (by
     intro t ht
     exact hS t ht)
   calc
-    _ = ∑ z ∈ S.image g, (antiReciprocalPolynomial n a).rootMultiplicity z := by
+    _ = ∑ z ∈ S.image g, (qJ n a).rootMultiplicity z := by
       rw [sum_image hi]
       exact sum_congr rfl (fun t _ => analyticOrderNatAt_scaledSineField n hn a hf t)
-    _ ≤ (antiReciprocalPolynomial n a).natDegree :=
+    _ ≤ (qJ n a).natDegree :=
       PolynomialMultiplicity.sum_rootMultiplicity_le _ _
     _ ≤ n := antiReciprocalPolynomial_natDegree_le n a
 lemma realIntervalMultiplicity_eq_sum {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     (a b : ℝ) (S : Finset ℝ)
     (hS : ∀ t, t ∈ S ↔ t ∈ Set.Icc a b ∧ f (t : ℂ) = 0) :
-    SignSineOccupancy.realIntervalMultiplicity f a b =
+    SignSineOccupancy.qZ f a b =
       ∑ t ∈ S, (analyticOrderNatAt f (t : ℂ) : ℤ) := by
   classical
   let U : Set ℂ := Complex.ofReal '' Set.Icc a b
@@ -6387,59 +6387,59 @@ namespace Fluctuations.SignRetainedZeroSampling
 open GaussianComplex SignSineOccupancy SignSineTotalMultiplicity
 open SignActivityFiber SignConditionalRows
 lemma scaled_sine_order_pos {n : ℕ} (hn : 0 < n) (a : Fin (n + 1) → ℝ)
-    (hf : scaledSineField n a ≠ 0) (t : ℝ) (ht : scaledSineField n a (Complex.ofReal t) = 0) :
-    0 < analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) := by
-  have hfinite : analyticOrderAt (scaledSineField n a) (Complex.ofReal t) ≠ ⊤ := by
-    rw [analyticOrderAt_scaledSineField n hn a hf]
+    (hf : qE n a ≠ 0) (t : ℝ) (ht : qE n a (Complex.ofReal t) = 0) :
+    0 < analyticOrderNatAt (qE n a) (Complex.ofReal t) := by
+  have hfinite : analyticOrderAt (qE n a) (Complex.ofReal t) ≠ ⊤ := by
+    rw [zS n hn a hf]
     simp
   have hcast := Nat.cast_analyticOrderNatAt hfinite
   by_contra h
-  have hz : analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) = 0 :=
+  have hz : analyticOrderNatAt (qE n a) (Complex.ofReal t) = 0 :=
     Nat.eq_zero_of_le_zero (Nat.le_of_not_gt h)
-  have ho : analyticOrderAt (scaledSineField n a) (Complex.ofReal t) = 0 := by
+  have ho : analyticOrderAt (qE n a) (Complex.ofReal t) = 0 := by
     rw [← hcast,hz]
     rfl
-  exact ((differentiable_scaledSineField n a).analyticAt (z := Complex.ofReal t)).analyticOrderAt_eq_zero.mp ho ht
-lemma sum_scaled_sine_orders_le_interval (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (hf : scaledSineField n a ≠ 0) (l r : ℝ) (T : Finset ℝ)
-    (hT : ∀ t ∈ T, t ∈ Icc l r ∧ scaledSineField n a (Complex.ofReal t) = 0) :
-    (∑ t ∈ T, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ)) ≤
-      (realIntervalMultiplicity (scaledSineField n a) l r : ℝ) := by
-  have han : ∀ z, AnalyticAt ℂ (scaledSineField n a) z :=
-    (differentiable_scaledSineField n a).analyticAt
+  exact ((qm n a).analyticAt (z := Complex.ofReal t)).analyticOrderAt_eq_zero.mp ho ht
+lemma zM (n : ℕ) (a : Fin (n + 1) → ℝ)
+    (hf : qE n a ≠ 0) (l r : ℝ) (T : Finset ℝ)
+    (hT : ∀ t ∈ T, t ∈ Icc l r ∧ qE n a (Complex.ofReal t) = 0) :
+    (∑ t ∈ T, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ)) ≤
+      (qZ (qE n a) l r : ℝ) := by
+  have han : ∀ z, AnalyticAt ℂ (qE n a) z :=
+    (qm n a).analyticAt
   have hfin := real_interval_zeros_finite han hf l r
   let U := hfin.toFinset
-  have hU (t : ℝ) : t ∈ U ↔ t ∈ Icc l r ∧ scaledSineField n a (Complex.ofReal t) = 0 :=
+  have hU (t : ℝ) : t ∈ U ↔ t ∈ Icc l r ∧ qE n a (Complex.ofReal t) = 0 :=
     hfin.mem_toFinset
   have hsub : T ⊆ U := fun t ht => (hU t).mpr (hT t ht)
   have he := realIntervalMultiplicity_eq_sum han l r U hU
-  have heR : (realIntervalMultiplicity (scaledSineField n a) l r : ℝ) =
-      ∑ t ∈ U, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) := by
+  have heR : (qZ (qE n a) l r : ℝ) =
+      ∑ t ∈ U, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) := by
     rw [he]
     push_cast
     rfl
   rw [heR]
   exact_mod_cast (sum_le_sum_of_subset hsub :
-    (∑ t ∈ T, analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t)) ≤
-      ∑ t ∈ U, analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t))
+    (∑ t ∈ T, analyticOrderNatAt (qE n a) (Complex.ofReal t)) ≤
+      ∑ t ∈ U, analyticOrderNatAt (qE n a) (Complex.ofReal t))
 lemma repeated_retained_cell_card_le {n N : ℕ}
-    (a : Fin (n + 1) → ℝ) (hg : ¬occupancyBad n a) (T : Finset ℝ)
-    (hT : ∀ t ∈ T, t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) ∧
-      scaledSineField n a (Complex.ofReal t) = 0)
+    (a : Fin (n + 1) → ℝ) (hg : ¬zl n a) (T : Finset ℝ)
+    (hT : ∀ t ∈ T, t ∈ Ioo qD (Real.pi*n-qD) ∧
+      qE n a (Complex.ofReal t) = 0)
     (loc : Fin N → ℝ) (hloc : ∀ i, loc i ∈ T)
     (hsum : ∀ F : ℝ → ℝ, (∑ i, F (loc i)) =
-      ∑ t ∈ T, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) * F t)
+      ∑ t ∈ T, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) * F t)
     (j : IntegerCells.CellIndex (2 * Real.pi * n))
     (hinterior : ∀ i, loc i ≤ 2 * Real.pi * n - 1) :
     (univ.filter (fun i => IntegerCells.assignedCell (loc i) (hinterior i) = j)).card ≤
-      Nat.ceil (localThreshold n) := by
+      Nat.ceil (qf n) := by
   obtain ⟨hf,hcells,_⟩ := not_occupancyBad_spec n a hg
   let A := univ.filter (fun i => IntegerCells.assignedCell (loc i) (hinterior i) = j)
   by_cases hA : A.Nonempty
   · obtain ⟨i,hi⟩ := hA
     have he : Nat.floor (loc i) = j.val := by
       exact congrArg Fin.val (mem_filter.mp hi).2
-    have hj : j.val ∈ bulkCells n := by
+    have hj : j.val ∈ zG n := by
       rw [← he]
       have ht := (hT (loc i) (hloc i)).1
       exact floor_mem_bulkCells n (loc i) ⟨ht.1.le,ht.2.le⟩
@@ -6455,80 +6455,80 @@ lemma repeated_retained_cell_card_le {n N : ℕ}
     rw [hsum (fun t => if Nat.floor t = j.val then (1 : ℝ) else 0)] at hcards
     have hsumcell : (A.card : ℝ) =
         ∑ t ∈ T.filter (fun t => Nat.floor t = j.val),
-          (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) := by
+          (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) := by
       rw [hcards,Finset.sum_filter]
       apply sum_congr rfl
       intro t _
       split_ifs <;> simp only [mul_one,mul_zero]
     have hinc (t : ℝ) (ht : t ∈ T.filter (fun t => Nat.floor t = j.val)) :
-        t ∈ Icc (j.val : ℝ) (j.val+1) ∧ scaledSineField n a (Complex.ofReal t) = 0 := by
+        t ∈ Icc (j.val : ℝ) (j.val+1) ∧ qE n a (Complex.ofReal t) = 0 := by
       obtain ⟨htT,htfloor⟩ := mem_filter.mp ht
       have hbulk := (hT t htT).1
       have hpos : 0 ≤ t := by
-        have hcut : 0 < endpointCutoff := by dsimp [endpointCutoff]; positivity
+        have hcut : 0 < qD := by dsimp [qD]; positivity
         linarith [hbulk.1]
       have hlo := Nat.floor_le hpos
       have hhi := Nat.lt_floor_add_one t
       rw [htfloor] at hlo hhi
       exact ⟨⟨hlo,hhi.le⟩,(hT t htT).2⟩
-    have hbound := sum_scaled_sine_orders_le_interval n a hf j.val (j.val+1)
+    have hbound := zM n a hf j.val (j.val+1)
       (T.filter (fun t => Nat.floor t = j.val)) hinc
     rw [← hsumcell] at hbound
-    have hc := (hbound.trans (hcells j.val hj)).trans (Nat.le_ceil (localThreshold n))
+    have hc := (hbound.trans (hcells j.val hj)).trans (Nat.le_ceil (qf n))
     exact_mod_cast hc
   · have he : A = ∅ := not_nonempty_iff_eq_empty.mp hA
     change A.card ≤ _
     rw [he,Finset.card_empty]
     exact Nat.zero_le _
 lemma exists_actual_retained_row_family (n : ℕ) (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ SignPolynomialDivisibility.signVectors (n + 1))
-    (hg : ¬occupancyBad n a) (hm : ¬maskBad n a) (β : ℝ → ℝ) (hβ : ∀ t, |β t| ≤ 1) :
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ SignPolynomialDivisibility.qF (n + 1))
+    (hg : ¬zl n a) (hm : ¬maskBad n a) (β : ℝ → ℝ) (hβ : ∀ t, |β t| ≤ 1) :
     ∃ S : Finset ℝ, ∃ N : ℕ, ∃ loc b : Fin N → ℝ,
-      (∀ t, t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ scaledSineField n a (Complex.ofReal t) = 0) ∧
-      N = ∑ t ∈ S.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)),
-        analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) ∧
+      (∀ t, t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ qE n a (Complex.ofReal t) = 0) ∧
+      N = ∑ t ∈ S.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD)),
+        analyticOrderNatAt (qE n a) (Complex.ofReal t) ∧
       N ≤ n ∧
-      (∀ i, loc i ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) ∧
-        scaledSineField n a (Complex.ofReal (loc i)) = 0) ∧
+      (∀ i, loc i ∈ Ioo qD (Real.pi*n-qD) ∧
+        qE n a (Complex.ofReal (loc i)) = 0) ∧
       (∀ i, |b i| ≤ 1) ∧
       (∀ F : ℝ → ℝ, (∑ i, F (loc i)) =
-        ∑ t ∈ S.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)),
-          (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) * F t) ∧
+        ∑ t ∈ S.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD)),
+          (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) * F t) ∧
       (∀ F : ℝ → ℝ, (∑ i, b i * F (loc i)) =
-        ∑ t ∈ S.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)), β t * F t) ∧
-      ∀ u : {j // j ∈ freeIndices n a} → ℝ,
+        ∑ t ∈ S.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD)), β t * F t) ∧
+      ∀ u : {j // j ∈ qI n a} → ℝ,
         (∑ i, (∑ j, GaussianSampling.normalizedRow
-          (fun i => conditionalCosineRow n a (loc i)) i j * u j) ^ 2) ≤
-            (80 * Real.pi * Nat.ceil (localThreshold n)) * ∑ j, u j ^ 2 := by
+          (fun i => qU n a (loc i)) i j * u j) ^ 2) ≤
+            (80 * Real.pi * Nat.ceil (qf n)) * ∑ j, u j ^ 2 := by
   have hf := (not_occupancyBad_spec n a hg).1
-  have han : ∀ z, AnalyticAt ℂ (scaledSineField n a) z :=
-    (differentiable_scaledSineField n a).analyticAt
+  have han : ∀ z, AnalyticAt ℂ (qE n a) z :=
+    (qm n a).analyticAt
   have hfin := real_interval_zeros_finite han hf 0 (Real.pi*n)
   let S := hfin.toFinset
-  have hS (t : ℝ) : t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ scaledSineField n a (Complex.ofReal t) = 0 :=
+  have hS (t : ℝ) : t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ qE n a (Complex.ofReal t) = 0 :=
     hfin.mem_toFinset
-  let T := S.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff))
-  have hT (t : ℝ) (ht : t ∈ T) : t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) ∧
-      scaledSineField n a (Complex.ofReal t) = 0 :=
+  let T := S.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD))
+  have hT (t : ℝ) (ht : t ∈ T) : t ∈ Ioo qD (Real.pi*n-qD) ∧
+      qE n a (Complex.ofReal t) = 0 :=
     ⟨(mem_filter.mp ht).2,((hS t).mp (mem_filter.mp ht).1).2⟩
   obtain ⟨N,loc,b,hN,hloc,hb,_,hsum,hbsum⟩ := MultiplicityEnumeration.exists_order_enumeration T
-    (fun t => analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t)) β
+    (fun t => analyticOrderNatAt (qE n a) (Complex.ofReal t)) β
     (fun t ht => scaled_sine_order_pos hn a hf t (hT t ht).2) (fun t _ => hβ t)
   have hNle : N ≤ n := by
     rw [hN]
     exact sum_real_orders_le_degree n hn a hf T (fun t ht => ((hS t).mp (mem_filter.mp ht).1).1)
-  have hbulk (i : Fin N) : loc i ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) :=
+  have hbulk (i : Fin N) : loc i ∈ Ioo qD (Real.pi*n-qD) :=
     (hT (loc i) (hloc i)).1
   have hloc0 (i : Fin N) : 0 ≤ loc i := by
-    have hcut : 0 < endpointCutoff := by dsimp [endpointCutoff]; positivity
+    have hcut : 0 < qD := by dsimp [qD]; positivity
     linarith [(hbulk i).1]
   have hinterior (i : Fin N) : loc i ≤ 2 * Real.pi * n - 1 := by
-    have hcut : 1 ≤ endpointCutoff := by dsimp [endpointCutoff]; linarith [Real.pi_pos]
+    have hcut : 1 ≤ qD := by dsimp [qD]; linarith [Real.pi_pos]
     have hpn : 0 ≤ Real.pi*(n : ℝ) := mul_nonneg Real.pi_pos.le (Nat.cast_nonneg n)
     linarith [(hbulk i).2]
   let cell : Fin N → IntegerCells.CellIndex (2 * Real.pi * n) := fun i =>
     IntegerCells.assignedCell (loc i) (hinterior i)
-  have hH : ∀ j, (univ.filter (fun i => cell i = j)).card ≤ Nat.ceil (localThreshold n) :=
+  have hH : ∀ j, (univ.filter (fun i => cell i = j)).card ≤ Nat.ceil (qf n) :=
     fun j => repeated_retained_cell_card_le a hg T hT loc hloc hsum j hinterior
   have hpn1 : 1 ≤ 2 * Real.pi * n := by
     have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -6536,7 +6536,7 @@ lemma exists_actual_retained_row_family (n : ℕ) (hn : 0 < n)
   refine ⟨S,N,loc,b,hS,hN,hNle,(fun i => hT (loc i) (hloc i)),hb,hsum,hbsum,?_⟩
   intro u
   have he := conditionalCosineRow_normalized_sampling_bound hn a ha loc cell IntegerCells.cellStart
-    (Nat.ceil (localThreshold n)) 1 IntegerCells.cellStart_nonneg
+    (Nat.ceil (qf n)) 1 IntegerCells.cellStart_nonneg
     (IntegerCells.cellStart_add_one_le hpn1)
     (fun i => IntegerCells.mem_assigned_cell (hloc0 i) (hinterior i)) hH
     (fun x _ => IntegerCells.overlap_at_most_one _ x)
@@ -6553,19 +6553,19 @@ open scoped BigOperators
 namespace Fluctuations.SignBoundaryMultiplicityCharging
 open AntiReciprocal SignPolynomialDivisibility SignNoncyclotomicAssembly
 lemma unit_rootMultiplicity_le_antiReciprocal (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (hanti : antiReciprocalPolynomial n a ≠ 0)
+    (ha : a ∈ qF (n + 1)) (hanti : qJ n a ≠ 0)
     (z : ℂ) (hz : ‖z‖ = 1) :
-    (coefficientPolynomial n (fun j => (a j : ℂ))).rootMultiplicity z ≤
-      (antiReciprocalPolynomial n a).rootMultiplicity z := by
-  let p : ℂ[X] := coefficientPolynomial n (fun j => (a j : ℂ))
-  let q : ℝ[X] := coefficientPolynomial n a
+    (qA n (fun j => (a j : ℂ))).rootMultiplicity z ≤
+      (qJ n a).rootMultiplicity z := by
+  let p : ℂ[X] := qA n (fun j => (a j : ℂ))
+  let q : ℝ[X] := qA n a
   have hmap : q.map (algebraMap ℝ ℂ) = p := by
-    rw [map_coefficientPolynomial]
+    rw [zH]
     rfl
   have hlast : (a (Fin.last n) : ℂ) ≠ 0 := by
     rcases (mem_signVectors a).mp ha (Fin.last n) with h | h <;> rw [h] <;> norm_num
   have hreflect : p.reflect n = p.reverse := by
-    rw [reflect_coefficientPolynomial, reverse_coefficientPolynomial n _ hlast]
+    rw [zZ, reverse_coefficientPolynomial n _ hlast]
   have hz0 : z ≠ 0 := by intro h; simp [h] at hz
   have hm : p.reverse.rootMultiplicity z = p.rootMultiplicity z := by
     rw [rootMultiplicity_reverse _ _ hz0, Complex.inv_eq_conj hz, ← hmap,
@@ -6576,15 +6576,15 @@ lemma unit_rootMultiplicity_le_antiReciprocal (n : ℕ) (a : Fin (n + 1) → ℝ
   rw [hreflect, ← hm]
   exact pow_rootMultiplicity_dvd _ _
 lemma boundary_roots_le_antiReciprocal_common (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (hanti : antiReciprocalPolynomial n a ≠ 0) :
-    (coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter (fun z => ‖z‖ = 1) ≤
-      (antiReciprocalPolynomial n a).roots.filter
-        (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧ ‖z‖ = 1) := by
+    (ha : a ∈ qF (n + 1)) (hanti : qJ n a ≠ 0) :
+    (qA n (fun j => (a j : ℂ))).roots.filter (fun z => ‖z‖ = 1) ≤
+      (qJ n a).roots.filter
+        (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧ ‖z‖ = 1) := by
   apply Multiset.le_iff_count.mpr
   intro z
   simp only [Multiset.count_filter]
   by_cases hz : ‖z‖ = 1
-  · by_cases hp : (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0
+  · by_cases hp : (qA n (fun j => (a j : ℂ))).eval z = 0
     · simp only [hz,hp,true_and,ite_true,Polynomial.count_roots]
       exact unit_rootMultiplicity_le_antiReciprocal n a ha hanti z hz
     · simp only [hz,hp,false_and,ite_true,ite_false,Polynomial.count_roots,
@@ -6622,26 +6622,26 @@ lemma conjugation_stable_card_le_two_upper (R : Multiset ℂ)
     (fun z (hz : 0 < z.im) => hz.le))
   omega
 lemma boundary_card_le_two_upper_common (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (ha : a ∈ signVectors (n + 1)) (hanti : antiReciprocalPolynomial n a ≠ 0) :
-    ((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+    (ha : a ∈ qF (n + 1)) (hanti : qJ n a ≠ 0) :
+    ((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card ≤
-    2 * ((antiReciprocalPolynomial n a).roots.filter
-      (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧
+    2 * ((qJ n a).roots.filter
+      (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧
         ‖z‖ = 1 ∧ 0 ≤ z.im)).card := by
-  let q : ℝ[X] := coefficientPolynomial n a
-  have hmap : q.map (algebraMap ℝ ℂ) = coefficientPolynomial n (fun j => (a j : ℂ)) := by
-    rw [map_coefficientPolynomial]
+  let q : ℝ[X] := qA n a
+  have hmap : q.map (algebraMap ℝ ℂ) = qA n (fun j => (a j : ℂ)) := by
+    rw [zH]
     rfl
   have hconj := real_unit_roots_conj q
   rw [hmap] at hconj
   have hhalf := conjugation_stable_card_le_two_upper _ hconj
   have hle := Multiset.card_le_card (Multiset.filter_le_filter (fun z : ℂ => 0 ≤ z.im)
     (boundary_roots_le_antiReciprocal_common n a ha hanti))
-  have he : ((antiReciprocalPolynomial n a).roots.filter
-      (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧ ‖z‖ = 1)).filter
+  have he : ((qJ n a).roots.filter
+      (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧ ‖z‖ = 1)).filter
         (fun z => 0 ≤ z.im) =
-      (antiReciprocalPolynomial n a).roots.filter
-        (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧
+      (qJ n a).roots.filter
+        (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧
           ‖z‖ = 1 ∧ 0 ≤ z.im) := by
     rw [Multiset.filter_filter]
     apply Multiset.filter_congr
@@ -6650,20 +6650,20 @@ lemma boundary_card_le_two_upper_common (n : ℕ) (a : Fin (n + 1) → ℝ)
   rw [he] at hle
   exact hhalf.trans (Nat.mul_le_mul_left 2 hle)
 lemma upper_common_card_le_real_orders (n : ℕ) (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (hf : GaussianComplex.scaledSineField n a ≠ 0)
+    (a : Fin (n + 1) → ℝ) (hf : GaussianComplex.qE n a ≠ 0)
     (S : Finset ℝ) (hS : ∀ t, t ∈ S ↔ t ∈ Set.Icc 0 (Real.pi*n) ∧
-      GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0) :
-    ((antiReciprocalPolynomial n a).roots.filter
-      (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧
+      GaussianComplex.qE n a (Complex.ofReal t) = 0) :
+    ((qJ n a).roots.filter
+      (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧
         ‖z‖ = 1 ∧ 0 ≤ z.im)).card ≤
-    ∑ t ∈ S.filter (fun t : ℝ => (coefficientPolynomial n (fun j => (a j : ℂ))).eval
+    ∑ t ∈ S.filter (fun t : ℝ => (qA n (fun j => (a j : ℂ))).eval
       (Complex.exp (I*(Complex.ofReal t)/n)) = 0),
-        analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t) := by
-  let R := (antiReciprocalPolynomial n a).roots.filter
-    (fun z => (coefficientPolynomial n (fun j => (a j : ℂ))).eval z = 0 ∧
+        analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t) := by
+  let R := (qJ n a).roots.filter
+    (fun z => (qA n (fun j => (a j : ℂ))).eval z = 0 ∧
       ‖z‖ = 1 ∧ 0 ≤ z.im)
   let g : ℝ → ℂ := fun t => Complex.exp (I*(Complex.ofReal t)/n)
-  let T := S.filter (fun t => (coefficientPolynomial n (fun j => (a j : ℂ))).eval (g t) = 0)
+  let T := S.filter (fun t => (qA n (fun j => (a j : ℂ))).eval (g t) = 0)
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hanti := SignSineTotalMultiplicity.antiReciprocalPolynomial_ne_zero n hn a hf
@@ -6683,11 +6683,11 @@ lemma upper_common_card_le_real_orders (n : ℕ) (hn : 0 < n)
       convert! he using 1
       congr 1
       field_simp
-    have hzanti : (antiReciprocalPolynomial n a).eval z = 0 := (mem_roots hanti).mp hzroot
-    have hfield : GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0 := by
-      have he := SignSineTotalMultiplicity.rotated_antiReciprocalPolynomial_scaled n hn a (Complex.ofReal t)
-      change Complex.exp (-I*(Complex.ofReal t)/2) * (antiReciprocalPolynomial n a).eval (g t) =
-        (2*(Real.sqrt n : ℂ)*I) * GaussianComplex.scaledSineField n a (Complex.ofReal t) at he
+    have hzanti : (qJ n a).eval z = 0 := (mem_roots hanti).mp hzroot
+    have hfield : GaussianComplex.qE n a (Complex.ofReal t) = 0 := by
+      have he := SignSineTotalMultiplicity.zW n hn a (Complex.ofReal t)
+      change Complex.exp (-I*(Complex.ofReal t)/2) * (qJ n a).eval (g t) =
+        (2*(Real.sqrt n : ℂ)*I) * GaussianComplex.qE n a (Complex.ofReal t) at he
       rw [hgz,hzanti,mul_zero] at he
       have hc : (2*(Real.sqrt n : ℂ)*I) ≠ 0 := by
         apply mul_ne_zero (mul_ne_zero (by norm_num) _) I_ne_zero
@@ -6701,52 +6701,52 @@ lemma upper_common_card_le_real_orders (n : ℕ) (hn : 0 < n)
       exact ((hS t).mp (Finset.mem_filter.mp ht).1).1)
   change R.card ≤ _
   calc
-    R.card = ∑ z ∈ R.toFinset, (antiReciprocalPolynomial n a).rootMultiplicity z := by
+    R.card = ∑ z ∈ R.toFinset, (qJ n a).rootMultiplicity z := by
       rw [← Multiset.toFinset_sum_count_eq R]
       apply Finset.sum_congr rfl
       intro z hz
       obtain ⟨_,hzp,hzn,hzi⟩ := Multiset.mem_filter.mp (Multiset.mem_toFinset.mp hz)
       simp only [R,Multiset.count_filter,hzp,hzn,hzi,and_self,ite_true,Polynomial.count_roots]
-    _ ≤ ∑ z ∈ T.image g, (antiReciprocalPolynomial n a).rootMultiplicity z :=
+    _ ≤ ∑ z ∈ T.image g, (qJ n a).rootMultiplicity z :=
       Finset.sum_le_sum_of_subset hsub
-    _ = ∑ t ∈ T, analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t) := by
+    _ = ∑ t ∈ T, analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t) := by
       rw [Finset.sum_image hi]
       apply Finset.sum_congr rfl
       intro t _
       exact (SignSineTotalMultiplicity.analyticOrderNatAt_scaledSineField n hn a hf t).symm
 lemma boundary_card_le_two_common_real_orders (n : ℕ) (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1))
-    (hf : GaussianComplex.scaledSineField n a ≠ 0) (S : Finset ℝ)
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1))
+    (hf : GaussianComplex.qE n a ≠ 0) (S : Finset ℝ)
     (hS : ∀ t, t ∈ S ↔ t ∈ Set.Icc 0 (Real.pi*n) ∧
-      GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0) :
-    ((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+      GaussianComplex.qE n a (Complex.ofReal t) = 0) :
+    ((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card ≤
-    2 * ∑ t ∈ S.filter (fun t : ℝ => (coefficientPolynomial n (fun j => (a j : ℂ))).eval
+    2 * ∑ t ∈ S.filter (fun t : ℝ => (qA n (fun j => (a j : ℂ))).eval
       (Complex.exp (I*(Complex.ofReal t)/n)) = 0),
-        analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t) := by
+        analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t) := by
   exact (boundary_card_le_two_upper_common n a ha
     (SignSineTotalMultiplicity.antiReciprocalPolynomial_ne_zero n hn a hf)).trans
     (Nat.mul_le_mul_left 2 (upper_common_card_le_real_orders n hn a hf S hS))
 lemma boundary_card_le_retained_common_add_endpoints (n : ℕ) (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1))
-    (hf : GaussianComplex.scaledSineField n a ≠ 0) (S : Finset ℝ)
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1))
+    (hf : GaussianComplex.qE n a ≠ 0) (S : Finset ℝ)
     (hS : ∀ t, t ∈ S ↔ t ∈ Set.Icc 0 (Real.pi*n) ∧
-      GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0)
-    (hbulk : SignSineOccupancy.endpointCutoff ≤ Real.pi*n-SignSineOccupancy.endpointCutoff) :
-    (((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+      GaussianComplex.qE n a (Complex.ofReal t) = 0)
+    (hbulk : SignSineOccupancy.qD ≤ Real.pi*n-SignSineOccupancy.qD) :
+    (((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card : ℝ) ≤
     2 * (∑ t ∈ S.filter (fun t : ℝ =>
-        t ∈ Set.Ioo SignSineOccupancy.endpointCutoff (Real.pi*n-SignSineOccupancy.endpointCutoff) ∧
-        (coefficientPolynomial n (fun j => (a j : ℂ))).eval (Complex.exp (I*Complex.ofReal t/n)) = 0),
-      (analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t) : ℝ)) +
-    2 * ((SignSineOccupancy.realIntervalMultiplicity (GaussianComplex.scaledSineField n a)
-      0 SignSineOccupancy.endpointCutoff +
-      SignSineOccupancy.realIntervalMultiplicity (GaussianComplex.scaledSineField n a)
-        (Real.pi*n-SignSineOccupancy.endpointCutoff) (Real.pi*n) : ℤ) : ℝ) := by
-  let L := SignSineOccupancy.endpointCutoff
+        t ∈ Set.Ioo SignSineOccupancy.qD (Real.pi*n-SignSineOccupancy.qD) ∧
+        (qA n (fun j => (a j : ℂ))).eval (Complex.exp (I*Complex.ofReal t/n)) = 0),
+      (analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t) : ℝ)) +
+    2 * ((SignSineOccupancy.qZ (GaussianComplex.qE n a)
+      0 SignSineOccupancy.qD +
+      SignSineOccupancy.qZ (GaussianComplex.qE n a)
+        (Real.pi*n-SignSineOccupancy.qD) (Real.pi*n) : ℤ) : ℝ) := by
+  let L := SignSineOccupancy.qD
   let R := Real.pi*n-L
-  let order : ℝ → ℕ := fun t => analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t)
-  let P : ℝ → Prop := fun t => (coefficientPolynomial n (fun j => (a j : ℂ))).eval
+  let order : ℝ → ℕ := fun t => analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t)
+  let P : ℝ → Prop := fun t => (qA n (fun j => (a j : ℂ))).eval
     (Complex.exp (I*Complex.ofReal t/n)) = 0
   have hdecomp : (∑ t ∈ S.filter P, order t) ≤
       (∑ t ∈ S.filter (fun t => t ∈ Set.Ioo L R ∧ P t), order t) +
@@ -6769,18 +6769,18 @@ lemma boundary_card_le_retained_common_add_endpoints (n : ℕ) (hn : 0 < n)
     · simp only [hp,and_false,ite_false,zero_add]
       exact Nat.zero_le _
   have hB := boundary_card_le_two_common_real_orders n hn a ha hf S hS
-  have hBret : ((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+  have hBret : ((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card ≤
       2 * (∑ t ∈ S.filter (fun t => t ∈ Set.Ioo L R ∧ P t), order t) +
       2 * ((∑ t ∈ S.filter (fun t => t ≤ L), order t) +
         ∑ t ∈ S.filter (fun t => R ≤ t), order t) := by
     change _ ≤ 2 * ∑ t ∈ S.filter P, order t at hB
     omega
-  have hL0 : 0 ≤ L := by dsimp [L,SignSineOccupancy.endpointCutoff]; positivity
+  have hL0 : 0 ≤ L := by dsimp [L,SignSineOccupancy.qD]; positivity
   have hLpi : L ≤ Real.pi*n := by change L ≤ R at hbulk; dsimp [R] at hbulk; linarith
   have hR0 : 0 ≤ R := hL0.trans hbulk
   have hleft (t : ℝ) : t ∈ S.filter (fun t => t ≤ L) ↔
-      t ∈ Set.Icc 0 L ∧ GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0 := by
+      t ∈ Set.Icc 0 L ∧ GaussianComplex.qE n a (Complex.ofReal t) = 0 := by
     simp only [Finset.mem_filter,hS,Set.mem_Icc]
     constructor
     · rintro ⟨⟨⟨ht0,_⟩,hz⟩,htL⟩
@@ -6788,44 +6788,44 @@ lemma boundary_card_le_retained_common_add_endpoints (n : ℕ) (hn : 0 < n)
     · rintro ⟨⟨ht0,htL⟩,hz⟩
       exact ⟨⟨⟨ht0,htL.trans hLpi⟩,hz⟩,htL⟩
   have hright (t : ℝ) : t ∈ S.filter (fun t => R ≤ t) ↔
-      t ∈ Set.Icc R (Real.pi*n) ∧ GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0 := by
+      t ∈ Set.Icc R (Real.pi*n) ∧ GaussianComplex.qE n a (Complex.ofReal t) = 0 := by
     simp only [Finset.mem_filter,hS,Set.mem_Icc]
     constructor
     · rintro ⟨⟨⟨_,htpi⟩,hz⟩,htR⟩
       exact ⟨⟨htR,htpi⟩,hz⟩
     · rintro ⟨⟨htR,htpi⟩,hz⟩
       exact ⟨⟨⟨hR0.trans htR,htpi⟩,hz⟩,htR⟩
-  have han : ∀ z, AnalyticAt ℂ (GaussianComplex.scaledSineField n a) z :=
-    (GaussianComplex.differentiable_scaledSineField n a).analyticAt
+  have han : ∀ z, AnalyticAt ℂ (GaussianComplex.qE n a) z :=
+    (GaussianComplex.qm n a).analyticAt
   have hel := SignSineTotalMultiplicity.realIntervalMultiplicity_eq_sum han 0 L
     (S.filter (fun t => t ≤ L)) hleft
   have her := SignSineTotalMultiplicity.realIntervalMultiplicity_eq_sum han R (Real.pi*n)
     (S.filter (fun t => R ≤ t)) hright
-  have hfloat : (((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+  have hfloat : (((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card : ℝ) ≤
       2 * (∑ t ∈ S.filter (fun t => t ∈ Set.Ioo L R ∧ P t), (order t : ℝ)) +
       2 * ((∑ t ∈ S.filter (fun t => t ≤ L), (order t : ℝ)) +
         ∑ t ∈ S.filter (fun t => R ≤ t), (order t : ℝ)) := by
     exact_mod_cast hBret
   change _ ≤ 2 * (∑ t ∈ S.filter (fun t => t ∈ Set.Ioo L R ∧ P t), (order t : ℝ)) +
-    2 * ((SignSineOccupancy.realIntervalMultiplicity (GaussianComplex.scaledSineField n a) 0 L +
-      SignSineOccupancy.realIntervalMultiplicity (GaussianComplex.scaledSineField n a) R (Real.pi*n) : ℤ) : ℝ)
+    2 * ((SignSineOccupancy.qZ (GaussianComplex.qE n a) 0 L +
+      SignSineOccupancy.qZ (GaussianComplex.qE n a) R (Real.pi*n) : ℤ) : ℝ)
   rw [hel,her]
   push_cast
   exact hfloat
 lemma boundary_card_good_le_retained_common (n : ℕ) (hn : 0 < n)
-    (a : Fin (n + 1) → ℝ) (ha : a ∈ signVectors (n + 1))
-    (hg : ¬SignSineOccupancy.occupancyBad n a) (S : Finset ℝ)
+    (a : Fin (n + 1) → ℝ) (ha : a ∈ qF (n + 1))
+    (hg : ¬SignSineOccupancy.zl n a) (S : Finset ℝ)
     (hS : ∀ t, t ∈ S ↔ t ∈ Set.Icc 0 (Real.pi*n) ∧
-      GaussianComplex.scaledSineField n a (Complex.ofReal t) = 0)
-    (hbulk : SignSineOccupancy.endpointCutoff ≤ Real.pi*n-SignSineOccupancy.endpointCutoff) :
-    (((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+      GaussianComplex.qE n a (Complex.ofReal t) = 0)
+    (hbulk : SignSineOccupancy.qD ≤ Real.pi*n-SignSineOccupancy.qD) :
+    (((qA n (fun j => (a j : ℂ))).roots.filter
       (fun z => ‖z‖ = 1)).card : ℝ) ≤
     2 * (∑ t ∈ S.filter (fun t : ℝ =>
-        t ∈ Set.Ioo SignSineOccupancy.endpointCutoff (Real.pi*n-SignSineOccupancy.endpointCutoff) ∧
-        (coefficientPolynomial n (fun j => (a j : ℂ))).eval (Complex.exp (I*Complex.ofReal t/n)) = 0),
-      (analyticOrderNatAt (GaussianComplex.scaledSineField n a) (Complex.ofReal t) : ℝ)) +
-      4 * SignSineOccupancy.localThreshold n := by
+        t ∈ Set.Ioo SignSineOccupancy.qD (Real.pi*n-SignSineOccupancy.qD) ∧
+        (qA n (fun j => (a j : ℂ))).eval (Complex.exp (I*Complex.ofReal t/n)) = 0),
+      (analyticOrderNatAt (GaussianComplex.qE n a) (Complex.ofReal t) : ℝ)) +
+      4 * SignSineOccupancy.qf n := by
   obtain ⟨hf,_,hends⟩ := SignSineOccupancy.not_occupancyBad_spec n a hg
   have hB := boundary_card_le_retained_common_add_endpoints n hn a ha hf S hS hbulk
   linarith
@@ -6842,40 +6842,40 @@ open PolynomialCircle CommonBoundaryCrossings SignedCrossings
 open FiniteOrderCrossings FiniteOrderCrossingComparison FiniteOrderReflection
 theorem exists_reflected_half_comparison (n : ℕ) (p : Polynomial ℂ)
     (hp : p ≠ 0) (hdeg : p.natDegree ≤ n)
-    (hY : (fun t => (rotatedCircleCurve n p t).im) ≠ 0)
-    (hXreflection : ∀ t, (rotatedCircleCurve n p (2 * Real.pi - t)).re =
-      (-1 : ℝ) ^ n * (rotatedCircleCurve n p t).re)
-    (hYreflection : ∀ t, (rotatedCircleCurve n p (2 * Real.pi - t)).im =
-      -((-1 : ℝ) ^ n) * (rotatedCircleCurve n p t).im) :
+    (hY : (fun t => (qH n p t).im) ≠ 0)
+    (hXreflection : ∀ t, (qH n p (2 * Real.pi - t)).re =
+      (-1 : ℝ) ^ n * (qH n p t).re)
+    (hYreflection : ∀ t, (qH n p (2 * Real.pi - t)).im =
+      -((-1 : ℝ) ^ n) * (qH n p t).im) :
     ∃ S : Finset ℝ, ∃ g : ℝ → ℝ → ℝ,
-      (∀ t, t ∈ S ↔ t ∈ Ioo 0 Real.pi ∧ (rotatedCircleCurve n p t).im = 0) ∧
+      (∀ t, t ∈ S ↔ t ∈ Ioo 0 Real.pi ∧ (qH n p t).im = 0) ∧
       (∀ t, AnalyticAt ℝ (g t) t ∧ g t t ≠ 0 ∧
-        ∀ᶠ s in 𝓝 t, (rotatedCircleCurve n p s).im =
-          (s - t) ^ analyticOrderNatAt (fun u => (rotatedCircleCurve n p u).im) t * g t s) ∧
+        ∀ᶠ s in 𝓝 t, (qH n p s).im =
+          (s - t) ^ analyticOrderNatAt (fun u => (qH n p u).im) t * g t s) ∧
       |((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
-        ∑ t ∈ S, (if Odd (analyticOrderNatAt (fun u => (rotatedCircleCurve n p u).im) t) then
-          crossingOrientation (rotatedCircleCurve n p t).re (g t t) else 0)| ≤
+        ∑ t ∈ S, (if Odd (analyticOrderNatAt (fun u => (qH n p u).im) t) then
+          qG (qH n p t).re (g t t) else 0)| ≤
             1 + ((p.roots.filter (fun z => ‖z‖ = 1)).card : ℝ) := by
   classical
-  let Y : ℝ → ℝ := fun t => (rotatedCircleCurve n p t).im
-  let X : ℝ → ℝ := fun t => (rotatedCircleCurve n p t).re
+  let Y : ℝ → ℝ := fun t => (qH n p t).im
+  let X : ℝ → ℝ := fun t => (qH n p t).re
   have han (t : ℝ) : AnalyticAt ℝ Y t := by
-    simpa only [one_mul] using analyticAt_im_const_mul_rotated n p 1 t
+    simpa only [one_mul] using zT n p 1 t
   obtain ⟨g, hg⟩ := exists_real_power_factors han hY
   obtain ⟨m, knots, gk, hm, hstart, hend, hstep, _, hz, hgk, hcomparison⟩ :=
     exists_actual_closed_count_crossing_comparison n p hp hdeg hY
   obtain ⟨T, hT, hsumT⟩ := exists_partition_zero_finset Y knots m hstart hend hstep hz
   let w : ℝ → ℝ := fun t => if Y t = 0 ∧ Odd (analyticOrderNatAt Y t) then
-    crossingOrientation (X t) (g t t) else 0
+    qG (X t) (g t t) else 0
   have hsum : (∑ i ∈ Finset.Ico 1 m,
       if Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i)) then
-        crossingOrientation (X (knots i)) (gk i (knots i)) else 0) = ∑ t ∈ T, w t := by
+        qG (X (knots i)) (gk i (knots i)) else 0) = ∑ t ∈ T, w t := by
     rw [← hsumT w (by intro t ht; simp [w, ht])]
     apply Finset.sum_congr rfl
     intro i hi
     by_cases h : Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i))
     · have hf := hgk i (Finset.mem_Ico.mp hi).2.le h.1
-      have he := power_factor_value_unique hf.1.continuousAt (hg (knots i)).1.continuousAt
+      have he := zU hf.1.continuousAt (hg (knots i)).1.continuousAt
         hf.2.2 (hg (knots i)).2.2
       simp only [w, h, he]
     · simp only [w, h, ite_false]
@@ -6905,7 +6905,7 @@ theorem exists_reflected_half_comparison (n : ℕ) (p : Polynomial ℂ)
     · rintro ⟨⟨h0, hpi⟩, hy⟩
       exact ⟨⟨⟨h0, by linarith [Real.pi_pos]⟩, hy⟩, hpi⟩
   have hSsum : (∑ t ∈ T.filter (fun t => t < (2 * Real.pi) / 2), w t) =
-      ∑ t ∈ S, (if Odd (analyticOrderNatAt Y t) then crossingOrientation (X t) (g t t) else 0) := by
+      ∑ t ∈ S, (if Odd (analyticOrderNatAt Y t) then qG (X t) (g t t) else 0) := by
     simp only [show 2 * Real.pi / 2 = Real.pi by ring]
     apply Finset.sum_congr rfl
     intro t ht
@@ -6913,39 +6913,39 @@ theorem exists_reflected_half_comparison (n : ℕ) (p : Polynomial ℂ)
   change |((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
       (1 / 2 : ℝ) * (∑ i ∈ Finset.Ico 1 m,
         if Y (knots i) = 0 ∧ Odd (analyticOrderNatAt Y (knots i)) then
-          crossingOrientation (X (knots i)) (gk i (knots i)) else 0)| ≤ _ at hcomparison
+          qG (X (knots i)) (gk i (knots i)) else 0)| ≤ _ at hcomparison
   rw [hsum] at hcomparison
   rw [hSsum] at hhalf
   refine ⟨S, g, hS, hg, ?_⟩
   have he : ((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
-      (∑ t ∈ S, if Odd (analyticOrderNatAt Y t) then crossingOrientation (X t) (g t t) else 0) =
+      (∑ t ∈ S, if Odd (analyticOrderNatAt Y t) then qG (X t) (g t t) else 0) =
       (((p.roots.filter (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
         (1 / 2 : ℝ) * ∑ t ∈ T, w t) +
       ((∑ t ∈ T, w t) / 2 - ∑ t ∈ S,
-        if Odd (analyticOrderNatAt Y t) then crossingOrientation (X t) (g t t) else 0) := by ring
+        if Odd (analyticOrderNatAt Y t) then qG (X t) (g t t) else 0) := by ring
   change |_ - ∑ t ∈ S, if Odd (analyticOrderNatAt Y t) then
-    crossingOrientation (X t) (g t t) else 0| ≤ _
+    qG (X t) (g t t) else 0| ≤ _
   rw [he]
   exact (abs_add_le _ _).trans (by linarith)
 theorem exists_actual_half_comparison (n : ℕ) (a : Fin (n + 1) → ℝ)
-    (hp : coefficientPolynomial n (fun j => (a j : ℂ)) ≠ 0)
-    (hY : centeredSineSum n a ≠ 0) :
+    (hp : qA n (fun j => (a j : ℂ)) ≠ 0)
+    (hY : qQ n a ≠ 0) :
     ∃ S : Finset ℝ, ∃ g : ℝ → ℝ → ℝ,
-      (∀ t, t ∈ S ↔ t ∈ Ioo 0 Real.pi ∧ centeredSineSum n a t = 0) ∧
+      (∀ t, t ∈ S ↔ t ∈ Ioo 0 Real.pi ∧ qQ n a t = 0) ∧
       (∀ t, AnalyticAt ℝ (g t) t ∧ g t t ≠ 0 ∧
-        ∀ᶠ s in 𝓝 t, centeredSineSum n a s =
-          (s - t) ^ analyticOrderNatAt (centeredSineSum n a) t * g t s) ∧
-      |(((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+        ∀ᶠ s in 𝓝 t, qQ n a s =
+          (s - t) ^ analyticOrderNatAt (qQ n a) t * g t s) ∧
+      |(((qA n (fun j => (a j : ℂ))).roots.filter
           (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ) / 2 -
-        ∑ t ∈ S, (if Odd (analyticOrderNatAt (centeredSineSum n a) t) then
-          crossingOrientation (centeredCosineSum n a t) (g t t) else 0)| ≤
-            1 + (((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+        ∑ t ∈ S, (if Odd (analyticOrderNatAt (qQ n a) t) then
+          qG (qN n a t) (g t t) else 0)| ≤
+            1 + (((qA n (fun j => (a j : ℂ))).roots.filter
               (fun z => ‖z‖ = 1)).card : ℝ) := by
   have hXcoord (t : ℝ) := (AntiReciprocal.rotated_coefficientPolynomial_coordinates n a t).1
   have hYcoord (t : ℝ) := (AntiReciprocal.rotated_coefficientPolynomial_coordinates n a t).2
   have he := exists_reflected_half_comparison n
-    (coefficientPolynomial n (fun j => (a j : ℂ))) hp
-    (coefficientPolynomial_natDegree_le _ _) (by simpa only [hYcoord] using hY)
+    (qA n (fun j => (a j : ℂ))) hp
+    (qo _ _) (by simpa only [hYcoord] using hY)
     (by simpa only [hXcoord] using CenteredTrigReflection.cosine_sum_reflection n a)
     (by simpa only [hYcoord, neg_mul] using CenteredTrigReflection.sine_sum_reflection n a)
   simpa only [hXcoord, hYcoord] using he
@@ -6962,56 +6962,56 @@ open GaussianComplex SignActivityFiber SignPolynomialDivisibility
 open FiniteOrderCrossings FiniteOrderCrossingComparison HalfFiniteOrderCrossings
 open SignSineTotalMultiplicity SignRetainedZeroSampling SignSineOccupancy
 lemma centeredSineSum_eq_of_sameSineFiber {n : ℕ} (hn : 0 < n)
-    (a b : Fin (n+1) → ℝ) (hab : sameSineFiber n a b) :
-    centeredSineSum n b = centeredSineSum n a := by
+    (a b : Fin (n+1) → ℝ) (hab : qK n a b) :
+    qQ n b = qQ n a := by
   funext t
   have he := congrArg Complex.re (congrFun
-    (scaledSineField_eq_of_sameSineFiber n a b hab) (Complex.ofReal ((n : ℝ)*t)))
-  rw [scaledSineField_ofReal,scaledSineField_ofReal] at he
+    (zJ n a b hab) (Complex.ofReal ((n : ℝ)*t)))
+  rw [zE,zE] at he
   simp only [Complex.ofReal_re,mul_div_cancel_left₀ t
     (Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn))] at he
   exact (div_left_inj' (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne').mp he
 lemma centeredSineSum_ne_zero {n : ℕ} (hn : 0 < n) (a : Fin (n+1) → ℝ)
-    (hf : scaledSineField n a ≠ 0) : centeredSineSum n a ≠ 0 := by
-  have hfinite : analyticOrderAt (scaledSineField n a) (0 : ℂ) ≠ ⊤ := by
-    rw [analyticOrderAt_scaledSineField n hn a hf]
+    (hf : qE n a ≠ 0) : qQ n a ≠ 0 := by
+  have hfinite : analyticOrderAt (qE n a) (0 : ℂ) ≠ ⊤ := by
+    rw [zS n hn a hf]
     simp
   have he := analyticOrderAt_real_restriction
-    ((differentiable_scaledSineField n a).analyticAt (z := (0 : ℂ))) hfinite
-    (fun s => by rw [scaledSineField_ofReal]; exact Complex.ofReal_im _)
+    ((qm n a).analyticAt (z := (0 : ℂ))) hfinite
+    (fun s => by rw [zE]; exact Complex.ofReal_im _)
   intro hz
-  have hreal : (fun s : ℝ => (scaledSineField n a (s : ℂ)).re) = 0 := by
+  have hreal : (fun s : ℝ => (qE n a (s : ℂ)).re) = 0 := by
     funext s
-    rw [scaledSineField_ofReal,hz]
+    rw [zE,hz]
     simp
   rw [hreal] at he
   simp only [Complex.ofReal_zero] at he
   apply hfinite
   rw [← he]
   exact analyticOrderAt_eq_top.mpr (Eventually.of_forall (fun _ => rfl))
-lemma sign_coefficientPolynomial_ne_zero (n : ℕ) (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) : coefficientPolynomial n (fun j => (a j : ℂ)) ≠ 0 := by
+lemma zr (n : ℕ) (a : Fin (n+1) → ℝ)
+    (ha : a ∈ qF (n+1)) : qA n (fun j => (a j : ℂ)) ≠ 0 := by
   intro hp
   have he := congrArg (fun p : Polynomial ℂ => p.coeff (Fin.last n).val) hp
-  rw [coefficientPolynomial_coeff_fin,Polynomial.coeff_zero] at he
+  rw [qz,Polynomial.coeff_zero] at he
   have ha0 : a (Fin.last n) ≠ 0 := by
     rcases (mem_signVectors a).mp ha (Fin.last n) with h | h <;> simp [h]
   exact ha0 (Complex.ofReal_eq_zero.mp he)
 theorem exists_actual_uniform_half_crossing {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1))
-    (hf : scaledSineField n a ≠ 0) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1))
+    (hf : qE n a ≠ 0) :
     ∃ U : Finset ℝ, ∃ β : ℝ → ℝ,
-      (∀ t, t ∈ U ↔ t ∈ Ioo 0 Real.pi ∧ centeredSineSum n a t = 0) ∧
+      (∀ t, t ∈ U ↔ t ∈ Ioo 0 Real.pi ∧ qQ n a t = 0) ∧
       (∀ t, |β t| ≤ 1) ∧
-      ∀ b ∈ signVectors (n+1), sameSineFiber n a b →
-        |(((coefficientPolynomial n (fun j => (b j : ℂ))).roots.filter
+      ∀ b ∈ qF (n+1), qK n a b →
+        |(((qA n (fun j => (b j : ℂ))).roots.filter
             (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 -
-          ∑ t ∈ U, β t * Real.sign (centeredCosineSum n b t)| ≤
-          1 + (((coefficientPolynomial n (fun j => (b j : ℂ))).roots.filter
+          ∑ t ∈ U, β t * Real.sign (qN n b t)| ≤
+          1 + (((qA n (fun j => (b j : ℂ))).roots.filter
             (fun z => ‖z‖ = 1)).card : ℝ) := by
   obtain ⟨U,g,hU,hg,_⟩ := exists_actual_half_comparison n a
-    (sign_coefficientPolynomial_ne_zero n a ha) (centeredSineSum_ne_zero hn a hf)
-  let β : ℝ → ℝ := fun t => if Odd (analyticOrderNatAt (centeredSineSum n a) t)
+    (zr n a ha) (centeredSineSum_ne_zero hn a hf)
+  let β : ℝ → ℝ := fun t => if Odd (analyticOrderNatAt (qQ n a) t)
     then Real.sign (g t t) else 0
   have hβ (t : ℝ) : |β t| ≤ 1 := by
     dsimp only [β]
@@ -7022,16 +7022,16 @@ theorem exists_actual_uniform_half_crossing {n : ℕ} (hn : 0 < n)
   intro b hb hab
   have hY := centeredSineSum_eq_of_sameSineFiber hn a b hab
   obtain ⟨V,h,hV,hh,hcomp⟩ := exists_actual_half_comparison n b
-    (sign_coefficientPolynomial_ne_zero n b hb) (by rw [hY]; exact centeredSineSum_ne_zero hn a hf)
+    (zr n b hb) (by rw [hY]; exact centeredSineSum_ne_zero hn a hf)
   have hVU : V = U := by
     ext t
     rw [hV,hU,hY]
   have hh' : ∀ t, AnalyticAt ℝ (h t) t ∧ h t t ≠ 0 ∧
-      ∀ᶠ s in 𝓝 t, centeredSineSum n a s =
-        (s-t)^analyticOrderNatAt (centeredSineSum n a) t * h t s := by
+      ∀ᶠ s in 𝓝 t, qQ n a s =
+        (s-t)^analyticOrderNatAt (qQ n a) t * h t s := by
     simpa only [hY] using hh
   have hleading (t : ℝ) : h t t = g t t :=
-    power_factor_value_unique (hh' t).1.continuousAt (hg t).1.continuousAt
+    zU (hh' t).1.continuousAt (hg t).1.continuousAt
       (hh' t).2.2 (hg t).2.2
   rw [hVU,hY] at hcomp
   convert! hcomp using 2
@@ -7042,25 +7042,25 @@ theorem exists_actual_uniform_half_crossing {n : ℕ} (hn : 0 < n)
   split_ifs <;> ring
 lemma scaledSineField_eq_zero_iff {n : ℕ} (hn : 0 < n)
     (a : Fin (n+1) → ℝ) (t : ℝ) :
-    scaledSineField n a (Complex.ofReal t) = 0 ↔ centeredSineSum n a (t/n) = 0 := by
-  rw [scaledSineField_ofReal,Complex.ofReal_eq_zero,div_eq_zero_iff]
+    qE n a (Complex.ofReal t) = 0 ↔ qQ n a (t/n) = 0 := by
+  rw [zE,Complex.ofReal_eq_zero,div_eq_zero_iff]
   simp only [(Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne',or_false]
 theorem exists_actual_scaled_uniform_half_crossing {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1))
-    (hf : scaledSineField n a ≠ 0) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1))
+    (hf : qE n a ≠ 0) :
     ∃ T : Finset ℝ, ∃ β : ℝ → ℝ,
-      (∀ t, t ∈ T ↔ t ∈ Ioo 0 (Real.pi*n) ∧ scaledSineField n a (Complex.ofReal t) = 0) ∧
+      (∀ t, t ∈ T ↔ t ∈ Ioo 0 (Real.pi*n) ∧ qE n a (Complex.ofReal t) = 0) ∧
       (∀ t, |β t| ≤ 1) ∧
-      ∀ b ∈ signVectors (n+1), sameSineFiber n a b →
-        |(((coefficientPolynomial n (fun j => (b j : ℂ))).roots.filter
+      ∀ b ∈ qF (n+1), qK n a b →
+        |(((qA n (fun j => (b j : ℂ))).roots.filter
             (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 -
-          ∑ t ∈ T, β t * Real.sign (centeredCosineSum n b (t/n))| ≤
-          1 + (((coefficientPolynomial n (fun j => (b j : ℂ))).roots.filter
+          ∑ t ∈ T, β t * Real.sign (qN n b (t/n))| ≤
+          1 + (((qA n (fun j => (b j : ℂ))).roots.filter
             (fun z => ‖z‖ = 1)).card : ℝ) := by
   obtain ⟨U,β,hU,hβ,hcomp⟩ := exists_actual_uniform_half_crossing hn a ha hf
   have hnR : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   let T := U.image (fun t => (n : ℝ)*t)
-  have hT (t : ℝ) : t ∈ T ↔ t ∈ Ioo 0 (Real.pi*n) ∧ scaledSineField n a (Complex.ofReal t) = 0 := by
+  have hT (t : ℝ) : t ∈ T ↔ t ∈ Ioo 0 (Real.pi*n) ∧ qE n a (Complex.ofReal t) = 0 := by
     rw [scaledSineField_eq_zero_iff hn]
     constructor
     · intro ht
@@ -7074,93 +7074,93 @@ theorem exists_actual_scaled_uniform_half_crossing {n : ℕ} (hn : 0 < n)
       exact mul_div_cancel₀ t hnR.ne'
   refine ⟨T,(fun t => β (t/n)),hT,(fun t => hβ (t/n)),?_⟩
   intro b hb hab
-  have he : (∑ t ∈ T, β (t/n) * Real.sign (centeredCosineSum n b (t/n))) =
-      ∑ s ∈ U, β s * Real.sign (centeredCosineSum n b s) := by
+  have he : (∑ t ∈ T, β (t/n) * Real.sign (qN n b (t/n))) =
+      ∑ s ∈ U, β s * Real.sign (qN n b s) := by
     rw [show T = U.image (fun t => (n : ℝ)*t) from rfl,Finset.sum_image
       (fun s _ t _ h => mul_left_cancel₀ hnR.ne' h)]
     simp only [mul_div_cancel_left₀ _ hnR.ne']
   rw [he]
   exact hcomp b hb hab
 lemma retained_crossing_endpoint_error {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (hf : scaledSineField n a ≠ 0)
+    (a : Fin (n+1) → ℝ) (hf : qE n a ≠ 0)
     (T : Finset ℝ)
-    (hT : ∀ t ∈ T, t ∈ Ioo 0 (Real.pi*n) ∧ scaledSineField n a (Complex.ofReal t) = 0)
+    (hT : ∀ t ∈ T, t ∈ Ioo 0 (Real.pi*n) ∧ qE n a (Complex.ofReal t) = 0)
     (w : ℝ → ℝ) (hw : ∀ t, |w t| ≤ 1) :
-    |(∑ t ∈ T, w t) - ∑ t ∈ T.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)), w t| ≤
-      (realIntervalMultiplicity (scaledSineField n a) 0 endpointCutoff : ℝ) +
-        (realIntervalMultiplicity (scaledSineField n a) (Real.pi*n-endpointCutoff) (Real.pi*n) : ℝ) := by
-  let A := T.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff))
+    |(∑ t ∈ T, w t) - ∑ t ∈ T.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD)), w t| ≤
+      (qZ (qE n a) 0 qD : ℝ) +
+        (qZ (qE n a) (Real.pi*n-qD) (Real.pi*n) : ℝ) := by
+  let A := T.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD))
   let E := T \ A
   have he : (∑ t ∈ T, w t) - ∑ t ∈ A, w t = ∑ t ∈ E, w t := by
     have hs := Finset.sum_sdiff (f := w) (show A ⊆ T from filter_subset _ _)
     change (∑ t ∈ E, w t) + (∑ t ∈ A, w t) = ∑ t ∈ T, w t at hs
     linarith
   have horder (t : ℝ) (ht : t ∈ E) : |w t| ≤
-      (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) := by
+      (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) := by
     have htT := (mem_sdiff.mp ht).1
     have hp := scaled_sine_order_pos hn a hf t (hT t htT).2
     exact (hw t).trans (by exact_mod_cast hp)
-  let EL := E.filter (fun t => t ≤ endpointCutoff)
-  let ER := E.filter (fun t => endpointCutoff < t)
-  have hEL (t : ℝ) (ht : t ∈ EL) : t ∈ Icc 0 endpointCutoff ∧ scaledSineField n a (Complex.ofReal t) = 0 :=
+  let EL := E.filter (fun t => t ≤ qD)
+  let ER := E.filter (fun t => qD < t)
+  have hEL (t : ℝ) (ht : t ∈ EL) : t ∈ Icc 0 qD ∧ qE n a (Complex.ofReal t) = 0 :=
     ⟨⟨(hT t (mem_sdiff.mp (mem_filter.mp ht).1).1).1.1.le,(mem_filter.mp ht).2⟩,
       (hT t (mem_sdiff.mp (mem_filter.mp ht).1).1).2⟩
-  have hER (t : ℝ) (ht : t ∈ ER) : t ∈ Icc (Real.pi*n-endpointCutoff) (Real.pi*n) ∧
-      scaledSineField n a (Complex.ofReal t) = 0 := by
+  have hER (t : ℝ) (ht : t ∈ ER) : t ∈ Icc (Real.pi*n-qD) (Real.pi*n) ∧
+      qE n a (Complex.ofReal t) = 0 := by
     obtain ⟨htE,htL⟩ := mem_filter.mp ht
     obtain ⟨htT,htA⟩ := mem_sdiff.mp htE
-    have htR : Real.pi*n-endpointCutoff ≤ t := by
+    have htR : Real.pi*n-qD ≤ t := by
       by_contra h
       exact htA (mem_filter.mpr ⟨htT,⟨htL,lt_of_not_ge h⟩⟩)
     exact ⟨⟨htR,(hT t htT).1.2.le⟩,(hT t htT).2⟩
-  have hsplit : (∑ t ∈ E, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ)) =
-      (∑ t ∈ EL, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ)) +
-        ∑ t ∈ ER, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) := by
-    simpa only [EL,ER,not_le] using (sum_filter_add_sum_filter_not E (fun t => t ≤ endpointCutoff)
-      (fun t => (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ))).symm
+  have hsplit : (∑ t ∈ E, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ)) =
+      (∑ t ∈ EL, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ)) +
+        ∑ t ∈ ER, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) := by
+    simpa only [EL,ER,not_le] using (sum_filter_add_sum_filter_not E (fun t => t ≤ qD)
+      (fun t => (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ))).symm
   change |_ - ∑ t ∈ A, w t| ≤ _
   rw [he]
   calc
     _ ≤ ∑ t ∈ E, |w t| := abs_sum_le_sum_abs _ _
-    _ ≤ ∑ t ∈ E, (analyticOrderNatAt (scaledSineField n a) (Complex.ofReal t) : ℝ) := sum_le_sum horder
+    _ ≤ ∑ t ∈ E, (analyticOrderNatAt (qE n a) (Complex.ofReal t) : ℝ) := sum_le_sum horder
     _ = _ := hsplit
-    _ ≤ _ := add_le_add (sum_scaled_sine_orders_le_interval n a hf 0 endpointCutoff EL hEL)
-      (sum_scaled_sine_orders_le_interval n a hf (Real.pi*n-endpointCutoff) (Real.pi*n) ER hER)
+    _ ≤ _ := add_le_add (zM n a hf 0 qD EL hEL)
+      (zM n a hf (Real.pi*n-qD) (Real.pi*n) ER hER)
 lemma common_root_cosine_eq_zero (n : ℕ) (a : Fin (n+1) → ℝ) (t : ℝ)
-    (hz : (coefficientPolynomial n (fun j => (a j : ℂ))).eval
+    (hz : (qA n (fun j => (a j : ℂ))).eval
       (Complex.exp (Complex.I*Complex.ofReal t/n)) = 0) :
-    centeredCosineSum n a (t/n) = 0 := by
+    qN n a (t/n) = 0 := by
   have he := (AntiReciprocal.rotated_coefficientPolynomial_coordinates n a (t/n)).1
-  rw [PolynomialCircle.rotatedCircleCurve,PolynomialCircle.unitCircleCurve_eq_exp] at he
+  rw [PolynomialCircle.qH,PolynomialCircle.unitCircleCurve_eq_exp] at he
   have harg : Complex.I*((t/n : ℝ) : ℂ) = Complex.I*Complex.ofReal t/n := by
     push_cast; ring
   rw [harg,hz,mul_zero,Complex.zero_re] at he
   exact he.symm
 theorem exists_actual_fiber_count_rows {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1))
-    (hg : ¬occupancyBad n a) (hm : ¬SignConditionalRows.maskBad n a)
-    (hbulk : endpointCutoff ≤ Real.pi*n-endpointCutoff) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1))
+    (hg : ¬zl n a) (hm : ¬SignConditionalRows.maskBad n a)
+    (hbulk : qD ≤ Real.pi*n-qD) :
     ∃ N : ℕ, ∃ loc b : Fin N → ℝ,
       N ≤ n ∧
-      (∀ i, loc i ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) ∧
-        scaledSineField n a (Complex.ofReal (loc i)) = 0) ∧
+      (∀ i, loc i ∈ Ioo qD (Real.pi*n-qD) ∧
+        qE n a (Complex.ofReal (loc i)) = 0) ∧
       (∀ i, |b i| ≤ 1) ∧
-      (∀ u : {j // j ∈ freeIndices n a} → ℝ,
+      (∀ u : {j // j ∈ qI n a} → ℝ,
         (∑ i, (∑ j, GaussianSampling.normalizedRow
-          (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i j * u j)^2) ≤
-            (80*Real.pi*Nat.ceil (localThreshold n))*∑ j, u j^2) ∧
-      ∀ c ∈ signVectors (n+1), sameSineFiber n a c →
-        |(((coefficientPolynomial n (fun j => (c j : ℂ))).roots.filter
+          (fun i => SignConditionalRows.qU n a (loc i)) i j * u j)^2) ≤
+            (80*Real.pi*Nat.ceil (qf n))*∑ j, u j^2) ∧
+      ∀ c ∈ qF (n+1), qK n a c →
+        |(((qA n (fun j => (c j : ℂ))).roots.filter
           (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 -
-          ∑ i, b i*Real.sign (centeredCosineSum n c (loc i/n))| ≤
-          1+6*localThreshold n+2*∑ i, if centeredCosineSum n c (loc i/n) = 0 then (1 : ℝ) else 0 := by
+          ∑ i, b i*Real.sign (qN n c (loc i/n))| ≤
+          1+6*qf n+2*∑ i, if qN n c (loc i/n) = 0 then (1 : ℝ) else 0 := by
   obtain ⟨hf,_,hends⟩ := not_occupancyBad_spec n a hg
   obtain ⟨T,β,hT,hβ,hcross⟩ := exists_actual_scaled_uniform_half_crossing hn a ha hf
   obtain ⟨S,N,loc,b,hS,_,hN,hloc,hb,hsum,hbsum,hframe⟩ :=
     exists_actual_retained_row_family n hn a ha hg hm β hβ
-  let A := S.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff))
-  have hcut : 0 < endpointCutoff := by dsimp [endpointCutoff]; positivity
-  have hA : A = T.filter (fun t => t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)) := by
+  let A := S.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD))
+  have hcut : 0 < qD := by dsimp [qD]; positivity
+  have hA : A = T.filter (fun t => t ∈ Ioo qD (Real.pi*n-qD)) := by
     ext t
     simp only [A,mem_filter,hS,hT,Set.mem_Icc,Set.mem_Ioo]
     constructor
@@ -7170,14 +7170,14 @@ theorem exists_actual_fiber_count_rows {n : ℕ} (hn : 0 < n)
       exact ⟨⟨⟨ht0.le,htpi.le⟩,hz⟩,htL,htR⟩
   refine ⟨N,loc,b,hN,hloc,hb,hframe,?_⟩
   intro c hc hac
-  have hfield := scaledSineField_eq_of_sameSineFiber n a c hac
-  have hgc : ¬occupancyBad n c := by
+  have hfield := zJ n a c hac
+  have hgc : ¬zl n c := by
     rw [occupancyBad_congr n a c hac]
     exact hg
-  have hSc (t : ℝ) : t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ scaledSineField n c (Complex.ofReal t) = 0 := by
+  have hSc (t : ℝ) : t ∈ S ↔ t ∈ Icc 0 (Real.pi*n) ∧ qE n c (Complex.ofReal t) = 0 := by
     rw [hfield]
     exact hS t
-  let w : ℝ → ℝ := fun t => β t*Real.sign (centeredCosineSum n c (t/n))
+  let w : ℝ → ℝ := fun t => β t*Real.sign (qN n c (t/n))
   have hw (t : ℝ) : |w t| ≤ 1 := by
     dsimp only [w]
     rw [abs_mul]
@@ -7185,31 +7185,31 @@ theorem exists_actual_fiber_count_rows {n : ℕ} (hn : 0 < n)
       (abs_nonneg _) (by norm_num)).trans_eq (one_mul _)
   have hend := retained_crossing_endpoint_error hn a hf T (fun t ht => (hT t).mp ht) w hw
   rw [← hA] at hend
-  have hsigned : (∑ i, b i*Real.sign (centeredCosineSum n c (loc i/n))) = ∑ t ∈ A, w t :=
-    hbsum (fun t => Real.sign (centeredCosineSum n c (t/n)))
+  have hsigned : (∑ i, b i*Real.sign (qN n c (loc i/n))) = ∑ t ∈ A, w t :=
+    hbsum (fun t => Real.sign (qN n c (t/n)))
   have hcomp := hcross c hc hac
-  have hcomp' : |(((coefficientPolynomial n (fun j => (c j : ℂ))).roots.filter
-      (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 - ∑ i, b i*Real.sign (centeredCosineSum n c (loc i/n))| ≤
-      1+(((coefficientPolynomial n (fun j => (c j : ℂ))).roots.filter
-        (fun z => ‖z‖ = 1)).card : ℝ)+2*localThreshold n := by
+  have hcomp' : |(((qA n (fun j => (c j : ℂ))).roots.filter
+      (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 - ∑ i, b i*Real.sign (qN n c (loc i/n))| ≤
+      1+(((qA n (fun j => (c j : ℂ))).roots.filter
+        (fun z => ‖z‖ = 1)).card : ℝ)+2*qf n := by
     rw [hsigned]
-    have htri := abs_sub_le (((coefficientPolynomial n (fun j => (c j : ℂ))).roots.filter
+    have htri := abs_sub_le (((qA n (fun j => (c j : ℂ))).roots.filter
       (fun z => ‖z‖ ≤ 1)).card - (n : ℝ)/2) (∑ t ∈ T, w t) (∑ t ∈ A, w t)
     change |_ - ∑ t ∈ T, w t| ≤ _ at hcomp
     push_cast at hends
     linarith
   have hB := SignBoundaryMultiplicityCharging.boundary_card_good_le_retained_common n hn c hc hgc S hSc hbulk
   have hcommon : (∑ t ∈ S.filter (fun t : ℝ =>
-      t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff) ∧
-      (coefficientPolynomial n (fun j => (c j : ℂ))).eval (Complex.exp (Complex.I*Complex.ofReal t/n)) = 0),
-      (analyticOrderNatAt (scaledSineField n c) (Complex.ofReal t) : ℝ)) ≤
-        ∑ i, if centeredCosineSum n c (loc i/n) = 0 then (1 : ℝ) else 0 := by
-    rw [hsum (fun t => if centeredCosineSum n c (t/n) = 0 then (1 : ℝ) else 0)]
+      t ∈ Ioo qD (Real.pi*n-qD) ∧
+      (qA n (fun j => (c j : ℂ))).eval (Complex.exp (Complex.I*Complex.ofReal t/n)) = 0),
+      (analyticOrderNatAt (qE n c) (Complex.ofReal t) : ℝ)) ≤
+        ∑ i, if qN n c (loc i/n) = 0 then (1 : ℝ) else 0 := by
+    rw [hsum (fun t => if qN n c (t/n) = 0 then (1 : ℝ) else 0)]
     rw [Finset.sum_filter,Finset.sum_filter]
     apply sum_le_sum
     intro t _
-    by_cases ht : t ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)
-    · by_cases hz : (coefficientPolynomial n (fun j => (c j : ℂ))).eval
+    by_cases ht : t ∈ Ioo qD (Real.pi*n-qD)
+    · by_cases hz : (qA n (fun j => (c j : ℂ))).eval
           (Complex.exp (Complex.I*Complex.ofReal t/n)) = 0
       · simp only [ht,hz,and_self,ite_true,common_root_cosine_eq_zero n c t hz,mul_one,hfield]
         exact le_refl _
@@ -7219,56 +7219,56 @@ theorem exists_actual_fiber_count_rows {n : ℕ} (hn : 0 < n)
       exact le_refl _
   linarith
 lemma normalized_free_cosine_sign {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1)) (x : ℝ)
-    (hV : 0 < SignConditionalRows.conditionalCosineVariance n a x)
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1)) (x : ℝ)
+    (hV : 0 < SignConditionalRows.qP n a x)
+    (u : {j // j ∈ qI n a} → ℝ) :
     Real.sign (∑ j, GaussianSampling.normalizedRow
-      (fun t => SignConditionalRows.conditionalCosineRow n a t) x j*u j) =
-      Real.sign (centeredCosineSum n (fillFree n a u) (x/n)) := by
+      (fun t => SignConditionalRows.qU n a t) x j*u j) =
+      Real.sign (qN n (qg n a u) (x/n)) := by
   rw [GaussianSampling.sign_normalizedRow_eval _ x hV,
     SignConditionalRows.conditionalCosineRow_eval n a ha,
-    (PolynomialCircle.scaledRotated_ofFn_real_coordinates n (fillFree n a u) x).1]
+    (PolynomialCircle.scaledRotated_ofFn_real_coordinates n (qg n a u) x).1]
   exact GaussianSampling.real_sign_div_pos _ (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn))
 lemma normalized_free_cosine_zero {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1)) (x : ℝ)
-    (hV : 0 < SignConditionalRows.conditionalCosineVariance n a x)
-    (u : {j // j ∈ freeIndices n a} → ℝ) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1)) (x : ℝ)
+    (hV : 0 < SignConditionalRows.qP n a x)
+    (u : {j // j ∈ qI n a} → ℝ) :
     (∑ j, GaussianSampling.normalizedRow
-      (fun t => SignConditionalRows.conditionalCosineRow n a t) x j*u j) = 0 ↔
-      centeredCosineSum n (fillFree n a u) (x/n) = 0 := by
+      (fun t => SignConditionalRows.qU n a t) x j*u j) = 0 ↔
+      qN n (qg n a u) (x/n) = 0 := by
   rw [GaussianSampling.normalizedRow_eval,SignConditionalRows.conditionalCosineRow_eval n a ha,
-    (PolynomialCircle.scaledRotated_ofFn_real_coordinates n (fillFree n a u) x).1]
-  change (_/Real.sqrt (SignConditionalRows.conditionalCosineVariance n a x)) = 0 ↔ _
+    (PolynomialCircle.scaledRotated_ofFn_real_coordinates n (qg n a u) x).1]
+  change (_/Real.sqrt (SignConditionalRows.qP n a x)) = 0 ↔ _
   rw [div_eq_zero_iff,div_eq_zero_iff]
   simp only [(Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)).ne',
     (Real.sqrt_pos.mpr hV).ne',or_false]
 theorem exists_actual_free_row_count_consumer {n : ℕ} (hn : 0 < n)
-    (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1))
-    (hg : ¬occupancyBad n a) (hm : ¬SignConditionalRows.maskBad n a)
-    (hbulk : endpointCutoff ≤ Real.pi*n-endpointCutoff) :
+    (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1))
+    (hg : ¬zl n a) (hm : ¬SignConditionalRows.maskBad n a)
+    (hbulk : qD ≤ Real.pi*n-qD) :
     ∃ N : ℕ, ∃ loc b : Fin N → ℝ,
       N ≤ n ∧
-      (∀ i, loc i ∈ Ioo endpointCutoff (Real.pi*n-endpointCutoff)) ∧
+      (∀ i, loc i ∈ Ioo qD (Real.pi*n-qD)) ∧
       (∀ i, |b i| ≤ 1) ∧
-      (∀ i, (1 : ℝ)/8 ≤ SignConditionalRows.conditionalCosineVariance n a (loc i)) ∧
-      (∀ u : {j // j ∈ freeIndices n a} → ℝ,
+      (∀ i, (1 : ℝ)/8 ≤ SignConditionalRows.qP n a (loc i)) ∧
+      (∀ u : {j // j ∈ qI n a} → ℝ,
         (∑ i, (∑ j, GaussianSampling.normalizedRow
-          (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i j*u j)^2) ≤
-            (80*Real.pi*Nat.ceil (localThreshold n))*∑ j, u j^2) ∧
-      ∀ u : {j // j ∈ freeIndices n a} → ℝ, (∀ j, u j = 1 ∨ u j = -1) →
-        |(((coefficientPolynomial n (fun j => (fillFree n a u j : ℂ))).roots.filter
+          (fun i => SignConditionalRows.qU n a (loc i)) i j*u j)^2) ≤
+            (80*Real.pi*Nat.ceil (qf n))*∑ j, u j^2) ∧
+      ∀ u : {j // j ∈ qI n a} → ℝ, (∀ j, u j = 1 ∨ u j = -1) →
+        |(((qA n (fun j => (qg n a u j : ℂ))).roots.filter
           (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2 -
           ∑ i, b i*Real.sign (∑ j, GaussianSampling.normalizedRow
-            (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i j*u j)| ≤
-          1+6*localThreshold n+2*∑ i, if (∑ j, GaussianSampling.normalizedRow
-            (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i j*u j) = 0
+            (fun i => SignConditionalRows.qU n a (loc i)) i j*u j)| ≤
+          1+6*qf n+2*∑ i, if (∑ j, GaussianSampling.normalizedRow
+            (fun i => SignConditionalRows.qU n a (loc i)) i j*u j) = 0
               then (1 : ℝ) else 0 := by
   obtain ⟨N,loc,b,hN,hloc,hb,hframe,hcount⟩ := exists_actual_fiber_count_rows hn a ha hg hm hbulk
-  have hV (i : Fin N) : (1 : ℝ)/8 ≤ SignConditionalRows.conditionalCosineVariance n a (loc i) :=
+  have hV (i : Fin N) : (1 : ℝ)/8 ≤ SignConditionalRows.qP n a (loc i) :=
     SignConditionalRows.not_maskBad_spec n a hm (loc i) ⟨(hloc i).1.1.le,(hloc i).1.2.le⟩
   refine ⟨N,loc,b,hN,(fun i => (hloc i).1),hb,hV,hframe,?_⟩
   intro u hu
-  have he := hcount (fillFree n a u) (fillFree_signs n a ha u hu) (fillFree_sameSineFiber n a u)
+  have he := hcount (qg n a u) (fillFree_signs n a ha u hu) (zQ n a u)
   have hsg (i : Fin N) := normalized_free_cosine_sign hn a ha (loc i)
     (lt_of_lt_of_le (by norm_num) (hV i)) u
   have hz (i : Fin N) := normalized_free_cosine_zero hn a ha (loc i)
@@ -7284,12 +7284,12 @@ noncomputable section
 open Finset Classical
 open scoped BigOperators
 namespace Fluctuations.FiniteCubeConvexTransport
-def cubeAverage {m : ℕ} (f : (Fin m → Bool) → ℝ) : ℝ :=
+def qC {m : ℕ} (f : (Fin m → Bool) → ℝ) : ℝ :=
   (Fintype.card (Fin m → Bool) : ℝ)⁻¹ * ∑ x, f x
-def supportedWeight {m : ℕ} (A : Finset (Fin m → Bool))
+def qn {m : ℕ} (A : Finset (Fin m → Bool))
     (w : (Fin m → Bool) → ℝ) : Prop :=
   (∀ y, 0 ≤ w y) ∧ (∑ y, w y) = 1 ∧ (∀ y, y ∉ A → w y = 0)
-def mismatchCost {m : ℕ} (x : Fin m → Bool)
+def qL {m : ℕ} (x : Fin m → Bool)
     (w : (Fin m → Bool) → ℝ) : ℝ :=
   ∑ i, (∑ y, w y * (if x i = y i then 0 else 1)) ^ 2
 end Fluctuations.FiniteCubeConvexTransport
@@ -7425,20 +7425,20 @@ open Finset Classical
 open scoped BigOperators
 namespace Fluctuations.FiniteCubeConvexTransport
 lemma cubeAverage_nonneg {m : ℕ} {f : (Fin m → Bool) → ℝ}
-    (hf : ∀ x, 0 ≤ f x) : 0 ≤ cubeAverage f := by
+    (hf : ∀ x, 0 ≤ f x) : 0 ≤ qC f := by
   exact mul_nonneg (by positivity) (sum_nonneg (fun x _ => hf x))
-lemma cubeAverage_mono {m : ℕ} {f g : (Fin m → Bool) → ℝ}
-    (h : ∀ x, f x ≤ g x) : cubeAverage f ≤ cubeAverage g := by
+lemma zF {m : ℕ} {f g : (Fin m → Bool) → ℝ}
+    (h : ∀ x, f x ≤ g x) : qC f ≤ qC g := by
   exact mul_le_mul_of_nonneg_left (sum_le_sum (fun x _ => h x)) (by positivity)
-lemma cubeAverage_const (m : ℕ) (a : ℝ) :
-    cubeAverage (fun _ : Fin m → Bool => a) = a := by
-  simp [cubeAverage]
+lemma qs (m : ℕ) (a : ℝ) :
+    qC (fun _ : Fin m → Bool => a) = a := by
+  simp [qC]
 lemma cubeAverage_add {m : ℕ} (f g : (Fin m → Bool) → ℝ) :
-    cubeAverage (fun x => f x+g x) = cubeAverage f+cubeAverage g := by
-  simp only [cubeAverage, sum_add_distrib, mul_add]
+    qC (fun x => f x+g x) = qC f+qC g := by
+  simp only [qC, sum_add_distrib, mul_add]
 lemma cubeAverage_mul {m : ℕ} (a : ℝ) (f : (Fin m → Bool) → ℝ) :
-    cubeAverage (fun x => a*f x) = a*cubeAverage f := by
-  simp only [cubeAverage, ← mul_sum]
+    qC (fun x => a*f x) = a*qC f := by
+  simp only [qC, ← mul_sum]
   ring
 lemma cube_sum_cons {m : ℕ} (f : (Fin (m+1) → Bool) → ℝ) :
     (∑ x, f x) = (∑ x, f (Fin.cons false x))+(∑ x, f (Fin.cons true x)) := by
@@ -7446,34 +7446,34 @@ lemma cube_sum_cons {m : ℕ} (f : (Fin (m+1) → Bool) → ℝ) :
   simp only [Fintype.sum_prod_type, Fintype.sum_bool]
   exact add_comm _ _
 lemma cubeAverage_cons {m : ℕ} (f : (Fin (m+1) → Bool) → ℝ) :
-    cubeAverage f = (cubeAverage (fun x => f (Fin.cons false x))+
-      cubeAverage (fun x => f (Fin.cons true x)))/2 := by
-  simp only [cubeAverage, cube_sum_cons, Fintype.card_fun,
+    qC f = (qC (fun x => f (Fin.cons false x))+
+      qC (fun x => f (Fin.cons true x)))/2 := by
+  simp only [qC, cube_sum_cons, Fintype.card_fun,
     Fintype.card_bool, Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat, pow_succ, Nat.cast_mul]
   field_simp
 lemma cubeAverage_exponential_holder {m : ℕ}
     (f g : (Fin m → Bool) → ℝ) {r u v : ℝ}
     (hr : 0 ≤ r) (hr1 : r ≤ 1) (hu : 0 < u) (hv : 0 < v)
-    (hf : cubeAverage (fun x => Real.exp (f x)) ≤ u)
-    (hg : cubeAverage (fun x => Real.exp (g x)) ≤ v) :
-    cubeAverage (fun x => Real.exp ((1-r)*f x+r*g x)) ≤
+    (hf : qC (fun x => Real.exp (f x)) ≤ u)
+    (hg : qC (fun x => Real.exp (g x)) ≤ v) :
+    qC (fun x => Real.exp ((1-r)*f x+r*g x)) ≤
       Real.exp ((1-r)*Real.log u+r*Real.log v) := by
-  rw [cubeAverage, mul_sum]
+  rw [qC, mul_sum]
   apply finite_exponential_holder_bound
     (fun _ => (Fintype.card (Fin m → Bool) : ℝ)⁻¹) f g
     (fun _ => by positivity) hr hr1 hu hv
-  · simpa only [← mul_sum, cubeAverage] using hf
-  · simpa only [← mul_sum, cubeAverage] using hg
+  · simpa only [← mul_sum, qC] using hf
+  · simpa only [← mul_sum, qC] using hg
 lemma mismatchCost_nonneg {m : ℕ} (x : Fin m → Bool)
-    (w : (Fin m → Bool) → ℝ) : 0 ≤ mismatchCost x w := by
+    (w : (Fin m → Bool) → ℝ) : 0 ≤ qL x w := by
   exact sum_nonneg (fun i _ => sq_nonneg _)
 lemma mismatchCost_zero_dimension (x : Fin 0 → Bool)
-    (w : (Fin 0 → Bool) → ℝ) : mismatchCost x w = 0 := by
-  simp [mismatchCost]
-lemma supportedWeight_lift {m : ℕ} (A : Finset (Fin (m+1) → Bool))
+    (w : (Fin 0 → Bool) → ℝ) : qL x w = 0 := by
+  simp [qL]
+lemma zt {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     (B : Finset (Fin m → Bool)) (b : Bool) (w : (Fin m → Bool) → ℝ)
-    (hw : supportedWeight B w) (hA : ∀ y ∈ B, Fin.cons b y ∈ A) :
-    supportedWeight A (fun y => if y 0=b then w (Fin.tail y) else 0) := by
+    (hw : qn B w) (hA : ∀ y ∈ B, Fin.cons b y ∈ A) :
+    qn A (fun y => if y 0=b then w (Fin.tail y) else 0) := by
   refine ⟨?_, ?_, ?_⟩
   · intro y
     dsimp only
@@ -7493,14 +7493,14 @@ lemma supportedWeight_lift {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     · rfl
 lemma mismatchCost_lift {m : ℕ} (b c : Bool) (x : Fin m → Bool)
     (w : (Fin m → Bool) → ℝ) (hw : (∑ y, w y)=1) :
-    mismatchCost (Fin.cons c x) (fun y => if y 0=b then w (Fin.tail y) else 0) =
-      mismatchCost x w + (if c=b then 0 else 1) := by
+    qL (Fin.cons c x) (fun y => if y 0=b then w (Fin.tail y) else 0) =
+      qL x w + (if c=b then 0 else 1) := by
   cases b <;> cases c <;>
-    simp [mismatchCost, Fin.sum_univ_succ, cube_sum_cons, hw, add_comm]
+    simp [qL, Fin.sum_univ_succ, cube_sum_cons, hw, add_comm]
 lemma supportedWeight_mixture {m : ℕ} (A : Finset (Fin m → Bool))
-    (w₀ w₁ : (Fin m → Bool) → ℝ) (h₀ : supportedWeight A w₀)
-    (h₁ : supportedWeight A w₁) {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) :
-    supportedWeight A (fun y => (1-r)*w₀ y+r*w₁ y) := by
+    (w₀ w₁ : (Fin m → Bool) → ℝ) (h₀ : qn A w₀)
+    (h₁ : qn A w₁) {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) :
+    qn A (fun y => (1-r)*w₀ y+r*w₁ y) := by
   refine ⟨fun y => add_nonneg (mul_nonneg (sub_nonneg.mpr hr1) (h₀.1 y))
     (mul_nonneg hr (h₁.1 y)), ?_, ?_⟩
   · simp only [sum_add_distrib, ← mul_sum, h₀.2.1, h₁.2.1]
@@ -7508,25 +7508,25 @@ lemma supportedWeight_mixture {m : ℕ} (A : Finset (Fin m → Bool))
   · intro y hy
     simp only [h₀.2.2 y hy, h₁.2.2 y hy, mul_zero, add_zero]
 lemma cubeAverage_indicator {m : ℕ} (A : Finset (Fin m → Bool)) :
-    cubeAverage (fun y => if y∈A then 1 else 0) =
+    qC (fun y => if y∈A then 1 else 0) =
       (Fintype.card (Fin m → Bool) : ℝ)⁻¹*(A.card : ℝ) := by
-  simp [cubeAverage]
-lemma cubeAverage_indicator_pos {m : ℕ} {A : Finset (Fin m → Bool)}
-    (hA : A.Nonempty) : 0 < cubeAverage (fun y => if y∈A then 1 else 0) := by
+  simp [qC]
+lemma zs {m : ℕ} {A : Finset (Fin m → Bool)}
+    (hA : A.Nonempty) : 0 < qC (fun y => if y∈A then 1 else 0) := by
   rw [cubeAverage_indicator]
   exact mul_pos (by positivity) (Nat.cast_pos.mpr hA.card_pos)
-lemma nonempty_of_cubeAverage_indicator_pos {m : ℕ} {A : Finset (Fin m → Bool)}
-    (hA : 0 < cubeAverage (fun y => if y∈A then 1 else 0)) : A.Nonempty := by
+lemma zg {m : ℕ} {A : Finset (Fin m → Bool)}
+    (hA : 0 < qC (fun y => if y∈A then 1 else 0)) : A.Nonempty := by
   by_contra hn
   have h : A=∅ := not_nonempty_iff_eq_empty.mp hn
-  simp [h, cubeAverage] at hA
+  simp [h, qC] at hA
 lemma mismatchCost_lift_mixture_le {m : ℕ} (b : Bool) (x : Fin m → Bool)
     (w₀ w₁ : (Fin m → Bool) → ℝ) (h₀ : (∑ y, w₀ y)=1)
     (_h₁ : (∑ y, w₁ y)=1) {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) :
-    mismatchCost (Fin.cons (!b) x) (fun y =>
+    qL (Fin.cons (!b) x) (fun y =>
       (1-r)*(if y 0=b then w₀ (Fin.tail y) else 0)+
       r*(if y 0=(!b) then w₁ (Fin.tail y) else 0)) ≤
-      (1-r)*mismatchCost x w₀+r*mismatchCost x w₁+(1-r)^2 := by
+      (1-r)*qL x w₀+r*qL x w₁+(1-r)^2 := by
   have hscale (a : ℝ) (w : (Fin m → Bool) → ℝ) (i : Fin m) :
       (∑ y, if x i=y i then 0 else a*w y) =
         a*(∑ y, if x i=y i then 0 else w y) := by
@@ -7534,24 +7534,24 @@ lemma mismatchCost_lift_mixture_le {m : ℕ} (b : Bool) (x : Fin m → Bool)
     apply sum_congr rfl
     intro y _
     split_ifs <;> simp
-  have he : mismatchCost (Fin.cons (!b) x) (fun y =>
+  have he : qL (Fin.cons (!b) x) (fun y =>
       (1-r)*(if y 0=b then w₀ (Fin.tail y) else 0)+
       r*(if y 0=(!b) then w₁ (Fin.tail y) else 0)) =
       (1-r)^2+∑ i, ((1-r)*(∑ y, w₀ y*(if x i=y i then 0 else 1))+
         r*(∑ y, w₁ y*(if x i=y i then 0 else 1)))^2 := by
-    cases b <;> simp [mismatchCost, Fin.sum_univ_succ, cube_sum_cons,
+    cases b <;> simp [qL, Fin.sum_univ_succ, cube_sum_cons,
       ← mul_sum, h₀, hscale, add_comm]
   rw [he]
   have hsum := sum_le_sum (fun (i : Fin m) (_ : i∈univ) =>
     mixture_square_le (a := ∑ y, w₀ y*(if x i=y i then 0 else 1))
       (b := ∑ y, w₁ y*(if x i=y i then 0 else 1)) hr hr1)
   apply (add_le_add (le_refl ((1-r)^2)) hsum).trans_eq
-  simp only [sum_add_distrib, ← mul_sum, mismatchCost]
+  simp only [sum_add_distrib, ← mul_sum, qL]
   ring
 lemma cubeAverage_cons_bool {m : ℕ} (b : Bool)
     (f : (Fin (m+1) → Bool) → ℝ) :
-    cubeAverage f = (cubeAverage (fun x => f (Fin.cons b x))+
-      cubeAverage (fun x => f (Fin.cons (!b) x)))/2 := by
+    qC f = (qC (fun x => f (Fin.cons b x))+
+      qC (fun x => f (Fin.cons (!b) x)))/2 := by
   cases b
   · exact cubeAverage_cons f
   · rw [cubeAverage_cons]
@@ -7562,23 +7562,23 @@ lemma cubeAverage_lift_mixture_exp_le {m : ℕ} (b : Bool)
     (Q₀ Q₁ : (Fin m → Bool) → (Fin m → Bool) → ℝ)
     (h₀ : ∀ x, (∑ y, Q₀ x y)=1) (h₁ : ∀ x, (∑ y, Q₁ x y)=1)
     {r u v : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) (hu : 0 < u) (hv : 0 < v)
-    (hb₀ : cubeAverage (fun x => Real.exp (mismatchCost x (Q₀ x)/4)) ≤ u)
-    (hb₁ : cubeAverage (fun x => Real.exp (mismatchCost x (Q₁ x)/4)) ≤ v) :
-    cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons (!b) x) (fun y =>
+    (hb₀ : qC (fun x => Real.exp (qL x (Q₀ x)/4)) ≤ u)
+    (hb₁ : qC (fun x => Real.exp (qL x (Q₁ x)/4)) ≤ v) :
+    qC (fun x => Real.exp (qL (Fin.cons (!b) x) (fun y =>
       (1-r)*(if y 0=b then Q₀ x (Fin.tail y) else 0)+
       r*(if y 0=(!b) then Q₁ x (Fin.tail y) else 0))/4)) ≤
     Real.exp ((1-r)^2/4)*Real.exp ((1-r)*Real.log u+r*Real.log v) := by
   calc
-    _ ≤ cubeAverage (fun x => Real.exp ((1-r)^2/4)*
-        Real.exp ((1-r)*(mismatchCost x (Q₀ x)/4)+r*(mismatchCost x (Q₁ x)/4))) := by
-      apply cubeAverage_mono
+    _ ≤ qC (fun x => Real.exp ((1-r)^2/4)*
+        Real.exp ((1-r)*(qL x (Q₀ x)/4)+r*(qL x (Q₁ x)/4))) := by
+      apply zF
       intro x
       rw [← Real.exp_add]
       apply Real.exp_le_exp.mpr
       have h := mismatchCost_lift_mixture_le b x (Q₀ x) (Q₁ x) (h₀ x) (h₁ x) hr hr1
       linarith
-    _ = Real.exp ((1-r)^2/4)*cubeAverage
-        (fun x => Real.exp ((1-r)*(mismatchCost x (Q₀ x)/4)+r*(mismatchCost x (Q₁ x)/4))) :=
+    _ = Real.exp ((1-r)^2/4)*qC
+        (fun x => Real.exp ((1-r)*(qL x (Q₀ x)/4)+r*(qL x (Q₁ x)/4))) :=
       cubeAverage_mul _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (cubeAverage_exponential_holder _ _ hr hr1 hu hv hb₀ hb₁) (Real.exp_pos _).le
@@ -7586,14 +7586,14 @@ lemma transport_step_nonempty {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     (B₀ B₁ : Finset (Fin m → Bool)) (b : Bool)
     (hA₀ : ∀ y∈B₀, Fin.cons b y∈A) (hA₁ : ∀ y∈B₁, Fin.cons (!b) y∈A)
     (Q₀ Q₁ : (Fin m → Bool) → (Fin m → Bool) → ℝ)
-    (hw₀ : ∀ x, supportedWeight B₀ (Q₀ x))
-    (hw₁ : ∀ x, supportedWeight B₁ (Q₁ x))
+    (hw₀ : ∀ x, qn B₀ (Q₀ x))
+    (hw₁ : ∀ x, qn B₁ (Q₁ x))
     {p₀ p₁ : ℝ} (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (hp : p₁ ≤ p₀)
-    (hb₀ : cubeAverage (fun x => Real.exp (mismatchCost x (Q₀ x)/4)) ≤ p₀⁻¹)
-    (hb₁ : cubeAverage (fun x => Real.exp (mismatchCost x (Q₁ x)/4)) ≤ p₁⁻¹) :
+    (hb₀ : qC (fun x => Real.exp (qL x (Q₀ x)/4)) ≤ p₀⁻¹)
+    (hb₁ : qC (fun x => Real.exp (qL x (Q₁ x)/4)) ≤ p₁⁻¹) :
     ∃ Q : (Fin (m+1) → Bool) → (Fin (m+1) → Bool) → ℝ,
-      (∀ x, supportedWeight A (Q x)) ∧
-      cubeAverage (fun x => Real.exp (mismatchCost x (Q x)/4)) ≤ 2/(p₀+p₁) := by
+      (∀ x, qn A (Q x)) ∧
+      qC (fun x => Real.exp (qL x (Q x)/4)) ≤ 2/(p₀+p₁) := by
   let r : ℝ := p₁/p₀
   have hr : 0 ≤ r := (div_pos hp₁ hp₀).le
   have hr1 : r ≤ 1 := (div_le_one hp₀).mpr hp
@@ -7606,23 +7606,23 @@ lemma transport_step_nonempty {m : ℕ} (A : Finset (Fin (m+1) → Bool))
   · intro x
     by_cases hx : x 0=b
     · simp only [Q, hx, ite_true]
-      exact supportedWeight_lift A B₀ b (Q₀ (Fin.tail x)) (hw₀ _) hA₀
+      exact zt A B₀ b (Q₀ (Fin.tail x)) (hw₀ _) hA₀
     · simp only [Q, hx, ite_false]
       exact supportedWeight_mixture A _ _
-        (supportedWeight_lift A B₀ b (Q₀ (Fin.tail x)) (hw₀ _) hA₀)
-        (supportedWeight_lift A B₁ (!b) (Q₁ (Fin.tail x)) (hw₁ _) hA₁) hr hr1
-  · have he₀ : cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons b x) (Q (Fin.cons b x))/4)) ≤ p₀⁻¹ := by
+        (zt A B₀ b (Q₀ (Fin.tail x)) (hw₀ _) hA₀)
+        (zt A B₁ (!b) (Q₁ (Fin.tail x)) (hw₁ _) hA₁) hr hr1
+  · have he₀ : qC (fun x => Real.exp (qL (Fin.cons b x) (Q (Fin.cons b x))/4)) ≤ p₀⁻¹ := by
       simpa only [Q, Fin.cons_zero, ite_true, Fin.tail_cons,
         mismatchCost_lift b b _ _ (hw₀ _).2.1, ite_true, add_zero] using hb₀
-    have he₁ : cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)) ≤
+    have he₁ : qC (fun x => Real.exp (qL (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)) ≤
         Real.exp ((1-r)^2/4)*Real.exp ((1-r)*Real.log (p₀⁻¹)+r*Real.log (p₁⁻¹)) := by
       simp only [Q, Fin.cons_zero, hnot, ite_false, Fin.tail_cons]
       exact cubeAverage_lift_mixture_exp_le b Q₀ Q₁
         (fun x => (hw₀ x).2.1) (fun x => (hw₁ x).2.1) hr hr1
         (inv_pos.mpr hp₀) (inv_pos.mpr hp₁) hb₀ hb₁
     calc
-      _ = (cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons b x) (Q (Fin.cons b x))/4))+
-          cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)))/2 :=
+      _ = (qC (fun x => Real.exp (qL (Fin.cons b x) (Q (Fin.cons b x))/4))+
+          qC (fun x => Real.exp (qL (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)))/2 :=
         cubeAverage_cons_bool b _
       _ ≤ (p₀⁻¹+Real.exp ((1-r)^2/4)*Real.exp ((1-r)*Real.log (p₀⁻¹)+r*Real.log (p₁⁻¹)))/2 := by
         gcongr
@@ -7631,25 +7631,25 @@ lemma transport_step_empty {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     (B : Finset (Fin m → Bool)) (b : Bool)
     (hA : ∀ y∈B, Fin.cons b y∈A)
     (Q₀ : (Fin m → Bool) → (Fin m → Bool) → ℝ)
-    (hw₀ : ∀ x, supportedWeight B (Q₀ x))
+    (hw₀ : ∀ x, qn B (Q₀ x))
     {p : ℝ} (hp : 0 < p)
-    (hb : cubeAverage (fun x => Real.exp (mismatchCost x (Q₀ x)/4)) ≤ p⁻¹) :
+    (hb : qC (fun x => Real.exp (qL x (Q₀ x)/4)) ≤ p⁻¹) :
     ∃ Q : (Fin (m+1) → Bool) → (Fin (m+1) → Bool) → ℝ,
-      (∀ x, supportedWeight A (Q x)) ∧
-      cubeAverage (fun x => Real.exp (mismatchCost x (Q x)/4)) ≤ 2/p := by
+      (∀ x, qn A (Q x)) ∧
+      qC (fun x => Real.exp (qL x (Q x)/4)) ≤ 2/p := by
   have hnot : (!b) ≠ b := by cases b <;> decide
   let Q : (Fin (m+1) → Bool) → (Fin (m+1) → Bool) → ℝ := fun x y =>
     if y 0=b then Q₀ (Fin.tail x) (Fin.tail y) else 0
-  refine ⟨Q, fun x => supportedWeight_lift A B b (Q₀ (Fin.tail x)) (hw₀ _) hA, ?_⟩
-  have he₀ : cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons b x) (Q (Fin.cons b x))/4)) ≤ p⁻¹ := by
+  refine ⟨Q, fun x => zt A B b (Q₀ (Fin.tail x)) (hw₀ _) hA, ?_⟩
+  have he₀ : qC (fun x => Real.exp (qL (Fin.cons b x) (Q (Fin.cons b x))/4)) ≤ p⁻¹ := by
     simpa only [Q, Fin.tail_cons, mismatchCost_lift b b _ _ (hw₀ _).2.1,
       ite_true, add_zero] using hb
-  have he₁ : cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)) ≤
+  have he₁ : qC (fun x => Real.exp (qL (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)) ≤
       Real.exp (1/4 : ℝ)*p⁻¹ := by
     simp only [Q, Fin.tail_cons, mismatchCost_lift b (!b) _ _ (hw₀ _).2.1,
       hnot, ite_false]
-    have he : (fun x => Real.exp ((mismatchCost x (Q₀ x)+1)/4)) =
-        (fun x => Real.exp (1/4 : ℝ)*Real.exp (mismatchCost x (Q₀ x)/4)) := by
+    have he : (fun x => Real.exp ((qL x (Q₀ x)+1)/4)) =
+        (fun x => Real.exp (1/4 : ℝ)*Real.exp (qL x (Q₀ x)/4)) := by
       funext x
       rw [← Real.exp_add]
       congr 1
@@ -7657,8 +7657,8 @@ lemma transport_step_empty {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     rw [he, cubeAverage_mul]
     exact mul_le_mul_of_nonneg_left hb (Real.exp_pos _).le
   calc
-    _ = (cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons b x) (Q (Fin.cons b x))/4))+
-        cubeAverage (fun x => Real.exp (mismatchCost (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)))/2 :=
+    _ = (qC (fun x => Real.exp (qL (Fin.cons b x) (Q (Fin.cons b x))/4))+
+        qC (fun x => Real.exp (qL (Fin.cons (!b) x) (Q (Fin.cons (!b) x))/4)))/2 :=
       cubeAverage_cons_bool b _
     _ ≤ (p⁻¹+Real.exp (1/4 : ℝ)*p⁻¹)/2 := by gcongr
     _ ≤ (p⁻¹+3*p⁻¹)/2 := by
@@ -7667,9 +7667,9 @@ lemma transport_step_empty {m : ℕ} (A : Finset (Fin (m+1) → Bool))
     _ = 2/p := by ring
 theorem cube_transport_kernel (m : ℕ) (A : Finset (Fin m → Bool)) (hA : A.Nonempty) :
     ∃ Q : (Fin m → Bool) → (Fin m → Bool) → ℝ,
-      (∀ x, supportedWeight A (Q x)) ∧
-      cubeAverage (fun x => Real.exp (mismatchCost x (Q x)/4)) ≤
-        (cubeAverage (fun y => if y∈A then 1 else 0))⁻¹ := by
+      (∀ x, qn A (Q x)) ∧
+      qC (fun x => Real.exp (qL x (Q x)/4)) ≤
+        (qC (fun y => if y∈A then 1 else 0))⁻¹ := by
   induction m with
   | zero =>
       have hall (y : Fin 0 → Bool) : y∈A := by
@@ -7686,31 +7686,31 @@ theorem cube_transport_kernel (m : ℕ) (A : Finset (Fin m → Bool)) (hA : A.No
           funext y
           simp only [hall y, ite_true]
         simp only [mismatchCost_zero_dimension, zero_div, Real.exp_zero,
-          hind, cubeAverage_const, inv_one, le_refl]
+          hind, qs, inv_one, le_refl]
   | succ m ih =>
       let B : Bool → Finset (Fin m → Bool) := fun b => univ.filter (fun y => Fin.cons b y∈A)
       have hstep (b : Bool)
-          (hp : cubeAverage (fun y => if y∈B (!b) then 1 else 0) ≤
-            cubeAverage (fun y => if y∈B b then 1 else 0)) :
+          (hp : qC (fun y => if y∈B (!b) then 1 else 0) ≤
+            qC (fun y => if y∈B b then 1 else 0)) :
           ∃ Q : (Fin (m+1) → Bool) → (Fin (m+1) → Bool) → ℝ,
-            (∀ x, supportedWeight A (Q x)) ∧
-            cubeAverage (fun x => Real.exp (mismatchCost x (Q x)/4)) ≤
-              (cubeAverage (fun y => if y∈A then 1 else 0))⁻¹ := by
-        let p₀ : ℝ := cubeAverage (fun y => if y∈B b then 1 else 0)
-        let p₁ : ℝ := cubeAverage (fun y => if y∈B (!b) then 1 else 0)
-        have hmass : cubeAverage (fun y => if y∈A then (1 : ℝ) else 0) = (p₀+p₁)/2 := by
+            (∀ x, qn A (Q x)) ∧
+            qC (fun x => Real.exp (qL x (Q x)/4)) ≤
+              (qC (fun y => if y∈A then 1 else 0))⁻¹ := by
+        let p₀ : ℝ := qC (fun y => if y∈B b then 1 else 0)
+        let p₁ : ℝ := qC (fun y => if y∈B (!b) then 1 else 0)
+        have hmass : qC (fun y => if y∈A then (1 : ℝ) else 0) = (p₀+p₁)/2 := by
           simpa only [p₀, p₁, B, mem_filter, mem_univ, true_and] using
             cubeAverage_cons_bool b (fun y => if y∈A then (1 : ℝ) else 0)
         have hp₀ : 0 < p₀ := by
-          have hpos := cubeAverage_indicator_pos hA
+          have hpos := zs hA
           rw [hmass] at hpos
           change p₁ ≤ p₀ at hp
           linarith
-        obtain ⟨Q₀, hw₀, hb₀⟩ := ih (B b) (nonempty_of_cubeAverage_indicator_pos hp₀)
+        obtain ⟨Q₀, hw₀, hb₀⟩ := ih (B b) (zg hp₀)
         have hA₀ : ∀ y∈B b, Fin.cons b y∈A := fun y hy => (mem_filter.mp hy).2
         have hA₁ : ∀ y∈B (!b), Fin.cons (!b) y∈A := fun y hy => (mem_filter.mp hy).2
         by_cases hB₁ : (B (!b)).Nonempty
-        · have hp₁ : 0 < p₁ := cubeAverage_indicator_pos hB₁
+        · have hp₁ : 0 < p₁ := zs hB₁
           obtain ⟨Q₁, hw₁, hb₁⟩ := ih (B (!b)) hB₁
           obtain ⟨Q, hw, hb⟩ := transport_step_nonempty A (B b) (B (!b)) b hA₀ hA₁
             Q₀ Q₁ hw₀ hw₁ hp₀ hp₁ hp hb₀ hb₁
@@ -7719,12 +7719,12 @@ theorem cube_transport_kernel (m : ℕ) (A : Finset (Fin m → Bool)) (hA : A.No
         · have hp₁ : p₁=0 := by
             have he : B (!b)=∅ := not_nonempty_iff_eq_empty.mp hB₁
             dsimp [p₁]
-            simp [he, cubeAverage_const]
+            simp [he, qs]
           obtain ⟨Q, hw, hb⟩ := transport_step_empty A (B b) b hA₀ Q₀ hw₀ hp₀ hb₀
           refine ⟨Q, hw, hb.trans_eq ?_⟩
           rw [hmass, hp₁, add_zero, inv_div]
-      by_cases hp : cubeAverage (fun y => if y∈B true then (1 : ℝ) else 0) ≤
-          cubeAverage (fun y => if y∈B false then 1 else 0)
+      by_cases hp : qC (fun y => if y∈B true then (1 : ℝ) else 0) ≤
+          qC (fun y => if y∈B false then 1 else 0)
       · exact hstep false hp
       · exact hstep true (le_of_not_ge hp)
 end Fluctuations.FiniteCubeConvexTransport
@@ -7757,7 +7757,7 @@ lemma sign_distance_squared {m : ℕ} (x : Fin m → Bool)
     (w : (Fin m → Bool) → ℝ) (hw : (∑ y, w y)=1) :
     ‖(WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin m))-
       ∑ y, w y • WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)‖^2 =
-      4*mismatchCost x w := by
+      4*qL x w := by
   rw [EuclideanSpace.real_norm_sq_eq]
   have he (i : Fin m) :
       (∑ y, w y • (WithLp.toLp 2 (fun j => if y j then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin m))) i =
@@ -7766,7 +7766,7 @@ lemma sign_distance_squared {m : ℕ} (x : Fin m → Bool)
     rw [WithLp.ofLp_sum]
     simp
   simp only [PiLp.sub_apply, he, sign_coordinate_difference x w hw]
-  rw [mismatchCost, mul_sum]
+  rw [qL, mul_sum]
   apply sum_congr rfl
   intro i _
   cases hxi : x i <;> norm_num <;> ring
@@ -7774,7 +7774,7 @@ lemma sign_distance_eq {m : ℕ} (x : Fin m → Bool)
     (w : (Fin m → Bool) → ℝ) (hw : (∑ y, w y)=1) :
     ‖(WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin m))-
       ∑ y, w y • WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)‖ =
-      2*Real.sqrt (mismatchCost x w) := by
+      2*Real.sqrt (qL x w) := by
   apply (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp
   rw [sign_distance_squared x w hw]
   nlinarith [Real.sq_sqrt (mismatchCost_nonneg x w)]
@@ -7784,9 +7784,9 @@ lemma convex_lipschitz_geometry {m : ℕ}
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖)
     (A : Finset (Fin m → Bool))
     (hA : ∀ y∈A, F (WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)) ≤ a)
-    (x : Fin m → Bool) (w : (Fin m → Bool) → ℝ) (hw : supportedWeight A w) :
+    (x : Fin m → Bool) (w : (Fin m → Bool) → ℝ) (hw : qn A w) :
     F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))-a ≤
-      2*L*Real.sqrt (mismatchCost x w) := by
+      2*L*Real.sqrt (qL x w) := by
   let e : (Fin m → Bool) → EuclideanSpace ℝ (Fin m) :=
     fun y => WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)
   let z : EuclideanSpace ℝ (Fin m) := ∑ y, w y • e y
@@ -7803,7 +7803,7 @@ lemma convex_lipschitz_geometry {m : ℕ}
         · exact mul_le_mul_of_nonneg_left (hA y hy) (hw.1 y)
         · simp only [hw.2.2 y hy, zero_mul, le_refl]
       _ = a := by rw [← sum_mul, hw.2.1, one_mul]
-  have hd : ‖e x-z‖=2*Real.sqrt (mismatchCost x w) := sign_distance_eq x w hw.2.1
+  have hd : ‖e x-z‖=2*Real.sqrt (qL x w) := sign_distance_eq x w hw.2.1
   have hh := (le_abs_self (F (e x)-F z)).trans (hLip (e x) z)
   rw [hd] at hh
   dsimp only [e] at hh
@@ -7814,14 +7814,14 @@ lemma convex_cost_lower {m : ℕ}
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖)
     (A : Finset (Fin m → Bool))
     (hA : ∀ y∈A, F (WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)) ≤ a)
-    (x : Fin m → Bool) (w : (Fin m → Bool) → ℝ) (hw : supportedWeight A w)
+    (x : Fin m → Bool) (w : (Fin m → Bool) → ℝ) (hw : qn A w)
     (hx : a+t ≤ F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))) :
-    t^2/(16*L^2) ≤ mismatchCost x w/4 := by
+    t^2/(16*L^2) ≤ qL x w/4 := by
   have hg := convex_lipschitz_geometry F hF hLip A hA x w hw
-  have hh : t ≤ 2*L*Real.sqrt (mismatchCost x w) := by linarith
-  have hs : t^2 ≤ 4*L^2*mismatchCost x w := by
+  have hh : t ≤ 2*L*Real.sqrt (qL x w) := by linarith
+  have hs : t^2 ≤ 4*L^2*qL x w := by
     calc
-      _ ≤ (2*L*Real.sqrt (mismatchCost x w))^2 := sq_le_sq₀ ht (by positivity) |>.mpr hh
+      _ ≤ (2*L*Real.sqrt (qL x w))^2 := sq_le_sq₀ ht (by positivity) |>.mpr hh
       _ = _ := by
         rw [mul_pow, Real.sq_sqrt (mismatchCost_nonneg x w)]
         ring
@@ -7829,12 +7829,12 @@ lemma convex_cost_lower {m : ℕ}
   nlinarith
 lemma cube_exponential_markov {m : ℕ} (f : (Fin m → Bool) → ℝ)
     (B : Finset (Fin m → Bool)) (t : ℝ) (hB : ∀ x∈B, t ≤ f x) :
-    cubeAverage (fun x => if x∈B then 1 else 0) ≤
-      Real.exp (-t)*cubeAverage (fun x => Real.exp (f x)) := by
-  have hm : Real.exp t*cubeAverage (fun x => if x∈B then 1 else 0) ≤
-      cubeAverage (fun x => Real.exp (f x)) := by
+    qC (fun x => if x∈B then 1 else 0) ≤
+      Real.exp (-t)*qC (fun x => Real.exp (f x)) := by
+  have hm : Real.exp t*qC (fun x => if x∈B then 1 else 0) ≤
+      qC (fun x => Real.exp (f x)) := by
     rw [← cubeAverage_mul]
-    apply cubeAverage_mono
+    apply zF
     intro x
     by_cases hx : x∈B
     · simp only [hx, ite_true, mul_one]
@@ -7842,7 +7842,7 @@ lemma cube_exponential_markov {m : ℕ} (f : (Fin m → Bool) → ℝ)
     · simp only [hx, ite_false, mul_zero]
       exact (Real.exp_pos _).le
   calc
-    _ = Real.exp (-t)*(Real.exp t*cubeAverage (fun x => if x∈B then 1 else 0)) := by
+    _ = Real.exp (-t)*(Real.exp t*qC (fun x => if x∈B then 1 else 0)) := by
       rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_left hm (Real.exp_pos _).le
 theorem convex_sublevel_separation {m : ℕ}
@@ -7852,28 +7852,28 @@ theorem convex_sublevel_separation {m : ℕ}
     (A B : Finset (Fin m → Bool))
     (hA : ∀ y∈A, F (WithLp.toLp 2 (fun i => if y i then (1 : ℝ) else -1)) ≤ a)
     (hB : ∀ x∈B, a+t ≤ F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))) :
-    cubeAverage (fun y => if y∈A then 1 else 0)*
-      cubeAverage (fun x => if x∈B then 1 else 0) ≤ Real.exp (-t^2/(16*L^2)) := by
+    qC (fun y => if y∈A then 1 else 0)*
+      qC (fun x => if x∈B then 1 else 0) ≤ Real.exp (-t^2/(16*L^2)) := by
   by_cases hn : A.Nonempty
   · obtain ⟨Q, hw, hQ⟩ := cube_transport_kernel m A hn
-    have hm := cube_exponential_markov (fun x => mismatchCost x (Q x)/4) B
+    have hm := cube_exponential_markov (fun x => qL x (Q x)/4) B
       (t^2/(16*L^2)) (fun x hx => convex_cost_lower F hF hL ht hLip A hA x (Q x) (hw x) (hB x hx))
     have hh := hm.trans (mul_le_mul_of_nonneg_left hQ (Real.exp_pos _).le)
-    have hp := cubeAverage_indicator_pos hn
+    have hp := zs hn
     calc
-      _ ≤ cubeAverage (fun y => if y∈A then 1 else 0)*
-          (Real.exp (-(t^2/(16*L^2)))*(cubeAverage (fun y => if y∈A then 1 else 0))⁻¹) :=
+      _ ≤ qC (fun y => if y∈A then 1 else 0)*
+          (Real.exp (-(t^2/(16*L^2)))*(qC (fun y => if y∈A then 1 else 0))⁻¹) :=
         mul_le_mul_of_nonneg_left hh hp.le
       _ = _ := by rw [mul_left_comm, mul_inv_cancel₀ hp.ne', mul_one]; congr 1; ring
   · have he : A=∅ := not_nonempty_iff_eq_empty.mp hn
-    simpa [he, cubeAverage_const] using (Real.exp_pos (-t^2/(16*L^2))).le
+    simpa [he, qs] using (Real.exp_pos (-t^2/(16*L^2))).le
 theorem convex_upper_median_tail {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → ℝ) (hF : ConvexOn ℝ Set.univ F)
     {L M t : ℝ} (hL : 0 < L) (ht : 0 ≤ t)
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖)
-    (hMedian : (1/2 : ℝ) ≤ cubeAverage (fun x =>
+    (hMedian : (1/2 : ℝ) ≤ qC (fun x =>
       if F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)) ≤ M then 1 else 0)) :
-    cubeAverage (fun x => if M+t ≤ F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))
+    qC (fun x => if M+t ≤ F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))
       then 1 else 0) ≤ 2*Real.exp (-t^2/(16*L^2)) := by
   let e : (Fin m → Bool) → EuclideanSpace ℝ (Fin m) :=
     fun x => WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)
@@ -7882,7 +7882,7 @@ theorem convex_upper_median_tail {m : ℕ}
   have hs := convex_sublevel_separation F hF hL ht hLip A B
     (fun _ hy => (mem_filter.mp hy).2) (fun _ hx => (mem_filter.mp hx).2)
   simp only [A, B, mem_filter, mem_univ, true_and] at hs
-  have hp : 0 ≤ cubeAverage (fun x => if M+t≤F (e x) then (1 : ℝ) else 0) :=
+  have hp : 0 ≤ qC (fun x => if M+t≤F (e x) then (1 : ℝ) else 0) :=
     cubeAverage_nonneg (fun x => by split_ifs <;> norm_num)
   dsimp only [e] at hs hp
   nlinarith
@@ -7890,9 +7890,9 @@ theorem convex_lower_median_tail {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → ℝ) (hF : ConvexOn ℝ Set.univ F)
     {L M t : ℝ} (hL : 0 < L) (ht : 0 ≤ t)
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖)
-    (hMedian : (1/2 : ℝ) ≤ cubeAverage (fun x =>
+    (hMedian : (1/2 : ℝ) ≤ qC (fun x =>
       if M ≤ F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)) then 1 else 0)) :
-    cubeAverage (fun x => if F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)) ≤ M-t
+    qC (fun x => if F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)) ≤ M-t
       then 1 else 0) ≤ 2*Real.exp (-t^2/(16*L^2)) := by
   let e : (Fin m → Bool) → EuclideanSpace ℝ (Fin m) :=
     fun x => WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)
@@ -7903,46 +7903,46 @@ theorem convex_lower_median_tail {m : ℕ}
       have h := (mem_filter.mp hx).2
       linarith)
   simp only [A, B, mem_filter, mem_univ, true_and] at hs
-  have hp : 0 ≤ cubeAverage (fun x => if F (e x)≤M-t then (1 : ℝ) else 0) :=
+  have hp : 0 ≤ qC (fun x => if F (e x)≤M-t then (1 : ℝ) else 0) :=
     cubeAverage_nonneg (fun x => by split_ifs <;> norm_num)
   dsimp only [e] at hs hp
   nlinarith
 theorem exists_cube_median {m : ℕ} (f : (Fin m → Bool) → ℝ) :
     ∃ M : ℝ,
-      (1/2 : ℝ) ≤ cubeAverage (fun x => if f x≤M then 1 else 0) ∧
-      (1/2 : ℝ) ≤ cubeAverage (fun x => if M≤f x then 1 else 0) := by
+      (1/2 : ℝ) ≤ qC (fun x => if f x≤M then 1 else 0) ∧
+      (1/2 : ℝ) ≤ qC (fun x => if M≤f x then 1 else 0) := by
   let T : Finset (Fin m → Bool) := univ.filter (fun z =>
-    (1/2 : ℝ) ≤ cubeAverage (fun x => if f x≤f z then 1 else 0))
+    (1/2 : ℝ) ≤ qC (fun x => if f x≤f z then 1 else 0))
   obtain ⟨z, _, hz⟩ := exists_max_image (univ : Finset (Fin m → Bool)) f univ_nonempty
   have hzT : z∈T := by
     simp only [T, mem_filter, mem_univ, true_and]
     have he : (fun x => if f x≤f z then (1 : ℝ) else 0) = fun _ => 1 := by
       funext x
       simp [hz x (mem_univ x)]
-    rw [he, cubeAverage_const]
+    rw [he, qs]
     norm_num
   obtain ⟨a, ha, hmin⟩ := exists_min_image T f ⟨z, hzT⟩
   refine ⟨f a, (mem_filter.mp ha).2, ?_⟩
   by_contra hupper
-  have hupper' : cubeAverage (fun x => if f a≤f x then (1 : ℝ) else 0)<1/2 :=
+  have hupper' : qC (fun x => if f a≤f x then (1 : ℝ) else 0)<1/2 :=
     lt_of_not_ge hupper
   let S : Finset (Fin m → Bool) := univ.filter (fun x => f x<f a)
-  have hpartition : cubeAverage (fun x => if x∈S then (1 : ℝ) else 0)+
-      cubeAverage (fun x => if f a≤f x then (1 : ℝ) else 0)=1 := by
+  have hpartition : qC (fun x => if x∈S then (1 : ℝ) else 0)+
+      qC (fun x => if f a≤f x then (1 : ℝ) else 0)=1 := by
     rw [← cubeAverage_add]
     have he : (fun x => (if x∈S then (1 : ℝ) else 0)+
         (if f a≤f x then (1 : ℝ) else 0)) = fun _ => 1 := by
       funext x
       simp only [S, mem_filter, mem_univ, true_and]
       split_ifs <;> linarith
-    rw [he, cubeAverage_const]
-  have hS : (1/2 : ℝ)<cubeAverage (fun x => if x∈S then (1 : ℝ) else 0) := by
+    rw [he, qs]
+  have hS : (1/2 : ℝ)<qC (fun x => if x∈S then (1 : ℝ) else 0) := by
     linarith
   obtain ⟨b, hb, hmax⟩ := exists_max_image S f
-    (nonempty_of_cubeAverage_indicator_pos (by linarith [hS]))
+    (zg (by linarith [hS]))
   have hbT : b∈T := by
     simp only [T, mem_filter, mem_univ, true_and]
-    have hle := cubeAverage_mono (f := fun x => if x∈S then (1 : ℝ) else 0)
+    have hle := zF (f := fun x => if x∈S then (1 : ℝ) else 0)
       (g := fun x => if f x≤f b then (1 : ℝ) else 0) (fun x => by
         by_cases hx : x∈S
         · simp [hx, hmax x hx]
@@ -7956,16 +7956,16 @@ theorem convex_absolute_median_tail {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → ℝ) (hF : ConvexOn ℝ Set.univ F)
     {L M t : ℝ} (hL : 0<L) (ht : 0≤t)
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖)
-    (hLower : (1/2 : ℝ) ≤ cubeAverage (fun x =>
+    (hLower : (1/2 : ℝ) ≤ qC (fun x =>
       if F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))≤M then 1 else 0))
-    (hUpper : (1/2 : ℝ) ≤ cubeAverage (fun x =>
+    (hUpper : (1/2 : ℝ) ≤ qC (fun x =>
       if M≤F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1)) then 1 else 0)) :
-    cubeAverage (fun x => if t≤|F (WithLp.toLp 2
+    qC (fun x => if t≤|F (WithLp.toLp 2
       (fun i => if x i then (1 : ℝ) else -1))-M| then 1 else 0) ≤
       4*Real.exp (-t^2/(16*L^2)) := by
   have hu := convex_upper_median_tail F hF hL ht hLip hLower
   have hl := convex_lower_median_tail F hF hL ht hLip hUpper
-  have hle := cubeAverage_mono (f := fun x => if t≤|F (WithLp.toLp 2
+  have hle := zF (f := fun x => if t≤|F (WithLp.toLp 2
       (fun i => if x i then (1 : ℝ) else -1))-M| then (1 : ℝ) else 0)
     (g := fun x => (if M+t≤F (WithLp.toLp 2
       (fun i => if x i then (1 : ℝ) else -1)) then (1 : ℝ) else 0)+
@@ -8001,22 +8001,22 @@ lemma finite_slab_bound (N : ℕ) {u : ℝ} (hu : u≤(N : ℝ)+1) :
       linarith
 lemma cubeAverage_sum {m : ℕ} {ι : Type*} (s : Finset ι)
     (f : ι → (Fin m → Bool) → ℝ) :
-    cubeAverage (fun x => ∑ i∈s, f i x)=∑ i∈s, cubeAverage (f i) := by
-  unfold cubeAverage
+    qC (fun x => ∑ i∈s, f i x)=∑ i∈s, qC (f i) := by
+  unfold qC
   rw [sum_comm, mul_sum]
 theorem cube_mean_abs_of_median_tail {m : ℕ} (f : (Fin m → Bool) → ℝ)
     {L M : ℝ} (hL : 0<L)
-    (htail : ∀ t : ℝ, 0≤t → cubeAverage (fun x => if t≤|f x-M| then 1 else 0) ≤
+    (htail : ∀ t : ℝ, 0≤t → qC (fun x => if t≤|f x-M| then 1 else 0) ≤
       4*Real.exp (-t^2/(16*L^2))) :
-    cubeAverage (fun x => |f x-M|) ≤ 36*L := by
+    qC (fun x => |f x-M|) ≤ 36*L := by
   let u : (Fin m → Bool) → ℝ := fun x => |f x-M|/(4*L)
   obtain ⟨a, _, ha⟩ := exists_max_image (univ : Finset (Fin m → Bool)) u univ_nonempty
   obtain ⟨N, hN⟩ := exists_nat_ge (u a)
-  have hbound := cubeAverage_mono (f := u)
+  have hbound := zF (f := u)
     (g := fun x => 1+∑ k∈range N, if (k : ℝ)+1≤u x then (1 : ℝ) else 0)
     (fun x => finite_slab_bound N (by have hh := ha x (mem_univ x); linarith))
-  rw [cubeAverage_add, cubeAverage_const, cubeAverage_sum] at hbound
-  have htail' (k : ℕ) : cubeAverage (fun x => if (k : ℝ)+1≤u x then (1 : ℝ) else 0) ≤
+  rw [cubeAverage_add, qs, cubeAverage_sum] at hbound
+  have htail' (k : ℕ) : qC (fun x => if (k : ℝ)+1≤u x then (1 : ℝ) else 0) ≤
       4*(1/2 : ℝ)^k := by
     have hevent (x : Fin m → Bool) : ((k : ℝ)+1≤u x) ↔ 4*L*((k : ℝ)+1)≤|f x-M| := by
       dsimp [u]
@@ -8042,7 +8042,7 @@ theorem cube_mean_abs_of_median_tail {m : ℕ} (f : (Fin m → Bool) → ℝ)
     exact ht.trans (by nlinarith)
   have hsum := sum_le_sum (fun k (_ : k∈range N) => htail' k)
   rw [← mul_sum] at hsum
-  have hu : cubeAverage u≤9 := by
+  have hu : qC u≤9 := by
     have hg := sum_geometric_two_le N
     linarith
   have he : (fun x => |f x-M|) = fun x => (4*L)*u x := by
@@ -8052,30 +8052,30 @@ theorem cube_mean_abs_of_median_tail {m : ℕ} (f : (Fin m → Bool) → ℝ)
   rw [he, cubeAverage_mul]
   nlinarith
 lemma abs_cubeAverage_le {m : ℕ} (f : (Fin m → Bool) → ℝ) :
-    |cubeAverage f|≤cubeAverage (fun x => |f x|) := by
-  unfold cubeAverage
+    |qC f|≤qC (fun x => |f x|) := by
+  unfold qC
   rw [abs_mul, abs_of_nonneg (by positivity)]
   exact mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs _ _) (by positivity)
 lemma cube_mean_median_distance {m : ℕ} (f : (Fin m → Bool) → ℝ)
-    {L M : ℝ} (h : cubeAverage (fun x => |f x-M|)≤36*L) :
-    |cubeAverage f-M|≤36*L := by
-  have he : cubeAverage (fun x => f x-M)=cubeAverage f-M := by
-    simp only [sub_eq_add_neg, cubeAverage_add, cubeAverage_const]
+    {L M : ℝ} (h : qC (fun x => |f x-M|)≤36*L) :
+    |qC f-M|≤36*L := by
+  have he : qC (fun x => f x-M)=qC f-M := by
+    simp only [sub_eq_add_neg, cubeAverage_add, qs]
   rw [← he]
   exact (abs_cubeAverage_le _).trans h
 theorem cube_centered_tail_large {m : ℕ} (f : (Fin m → Bool) → ℝ)
     {L M t : ℝ} (hL : 0<L) (ht : 72*L≤t)
-    (htail : ∀ s : ℝ, 0≤ s → cubeAverage (fun x => if s≤|f x-M| then 1 else 0) ≤
+    (htail : ∀ s : ℝ, 0≤ s → qC (fun x => if s≤|f x-M| then 1 else 0) ≤
       4*Real.exp (-s^2/(16*L^2))) :
-    cubeAverage (fun x => if t≤|f x-cubeAverage f| then 1 else 0) ≤
+    qC (fun x => if t≤|f x-qC f| then 1 else 0) ≤
       4*Real.exp (-t^2/(64*L^2)) := by
   have hmean := cube_mean_median_distance f (cube_mean_abs_of_median_tail f hL htail)
-  have hle := cubeAverage_mono (f := fun x => if t≤|f x-cubeAverage f| then (1 : ℝ) else 0)
+  have hle := zF (f := fun x => if t≤|f x-qC f| then (1 : ℝ) else 0)
     (g := fun x => if t/2≤|f x-M| then (1 : ℝ) else 0) (fun x => by
       split_ifs with hx hy <;> try norm_num
       exfalso
-      have habs := abs_sub_le (f x) M (cubeAverage f)
-      have hsym : |M-cubeAverage f|=|cubeAverage f-M| := abs_sub_comm _ _
+      have habs := abs_sub_le (f x) M (qC f)
+      have hsym : |M-qC f|=|qC f-M| := abs_sub_comm _ _
       rw [hsym] at habs
       linarith)
   have hhalf : 0≤t/2 := by linarith
@@ -8085,26 +8085,26 @@ theorem convex_centered_tail {m : ℕ}
     (F : EuclideanSpace ℝ (Fin m) → ℝ) (hF : ConvexOn ℝ Set.univ F)
     {L t : ℝ} (hL : 0<L) (ht : 0≤t)
     (hLip : ∀ z z', |F z-F z'| ≤ L*‖z-z'‖) :
-    cubeAverage (fun x => if t≤|F (WithLp.toLp 2
+    qC (fun x => if t≤|F (WithLp.toLp 2
       (fun i => if x i then (1 : ℝ) else -1))-
-      cubeAverage (fun y => F (WithLp.toLp 2
+      qC (fun y => F (WithLp.toLp 2
         (fun i => if y i then (1 : ℝ) else -1)))| then 1 else 0) ≤
       (4*Real.exp 81)*Real.exp (-t^2/(64*L^2)) := by
   let f : (Fin m → Bool) → ℝ := fun x =>
     F (WithLp.toLp 2 (fun i => if x i then (1 : ℝ) else -1))
   obtain ⟨M, hlo, hhi⟩ := exists_cube_median f
   have htail (s : ℝ) (hs : 0≤ s) := convex_absolute_median_tail F hF hL hs hLip hlo hhi
-  change cubeAverage (fun x => if t≤|f x-cubeAverage f| then (1 : ℝ) else 0)≤_
+  change qC (fun x => if t≤|f x-qC f| then (1 : ℝ) else 0)≤_
   by_cases hlarge : 72*L≤t
   · have hb := cube_centered_tail_large f hL hlarge htail
     have hexp := Real.one_le_exp (show (0 : ℝ)≤81 by norm_num)
     have hp := Real.exp_pos (-t^2/(64*L^2))
     nlinarith
-  · have hone : cubeAverage (fun x => if t≤|f x-cubeAverage f| then (1 : ℝ) else 0)≤1 := by
+  · have hone : qC (fun x => if t≤|f x-qC f| then (1 : ℝ) else 0)≤1 := by
       calc
-        _ ≤ cubeAverage (fun _ : Fin m → Bool => (1 : ℝ)) :=
-          cubeAverage_mono (fun x => by split_ifs <;> norm_num)
-        _ = 1 := cubeAverage_const m 1
+        _ ≤ qC (fun _ : Fin m → Bool => (1 : ℝ)) :=
+          zF (fun x => by split_ifs <;> norm_num)
+        _ = 1 := qs m 1
     have hden : 0<64*L^2 := by positivity
     have hsquare : t^2≤81*(64*L^2) := by
       have htl : t≤72*L := le_of_not_ge hlarge
@@ -8209,7 +8209,7 @@ lemma weighted_relu_centered_tail {N m : ℕ} (v : Fin N → Fin m → ℝ)
     (δ : ℝ) (hδ : 0 < δ) (t : ℝ) (ht : 0 ≤ t) :
     let f : (Fin m → Bool) → ℝ := fun x =>
       ∑ i, w i*max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+s i)/δ
-    FiniteCubeConvexTransport.cubeAverage (fun x => if t ≤ |f x-FiniteCubeConvexTransport.cubeAverage f|
+    FiniteCubeConvexTransport.qC (fun x => if t ≤ |f x-FiniteCubeConvexTransport.qC f|
       then 1 else 0) ≤ (4*Real.exp 81)*Real.exp (-(t^2*δ^2)/(64*((N : ℝ)+1)*M)) := by
   let F : EuclideanSpace ℝ (Fin m) → ℝ := fun z =>
     ∑ i, w i*max 0 ((∑ j, v i j*z j)+s i)/δ
@@ -8345,7 +8345,7 @@ lemma clipped_count_bound {N : ℕ} (b x : Fin N → ℝ) (hb : ∀ i, |b i| ≤
   linarith
 lemma clipped_linear_cube_mean_zero {N m : ℕ} (v : Fin N → Fin m → ℝ)
     (b : Fin N → ℝ) (δ : ℝ) (hδ : 0 < δ) :
-    FiniteCubeConvexTransport.cubeAverage (fun x : Fin m → Bool => ∑ i,
+    FiniteCubeConvexTransport.qC (fun x : Fin m → Bool => ∑ i,
       b i*((max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ))/δ-1)) = 0 := by
   let e : Equiv.Perm (Fin m → Bool) :=
@@ -8369,13 +8369,13 @@ lemma clipped_linear_cube_mean_zero {N m : ℕ} (v : Fin N → Fin m → ℝ)
   have hs := Equiv.sum_comp e Q
   simp only [hQ,sum_neg_distrib] at hs
   have hz : (∑ x, Q x) = 0 := by linarith
-  change FiniteCubeConvexTransport.cubeAverage Q = 0
-  rw [FiniteCubeConvexTransport.cubeAverage,hz,mul_zero]
+  change FiniteCubeConvexTransport.qC Q = 0
+  rw [FiniteCubeConvexTransport.qC,hz,mul_zero]
 lemma cube_scalar_interval_average {m : ℕ} (b : Fin m → ℝ) (z r : ℝ) :
-    FiniteCubeConvexTransport.cubeAverage (fun x : Fin m → Bool =>
+    FiniteCubeConvexTransport.qC (fun x : Fin m → Bool =>
       if |(∑ j, b j*(if x j then (1 : ℝ) else -1))-z| ≤ r then 1 else 0) =
         (((univ : Finset (Finset (Fin m))).filter
-          (fun S => |BoundedGramSignSmallBall.vectorSignSum b S-z| ≤ r)).card : ℝ)/2^m := by
+          (fun S => |BoundedGramSignSmallBall.qc b S-z| ≤ r)).card : ℝ)/2^m := by
   let e : Finset (Fin m) ≃ (Fin m → Bool) :=
     { toFun := fun S j => decide (j ∈ S)
       invFun := fun x => univ.filter (fun j => x j)
@@ -8384,17 +8384,17 @@ lemma cube_scalar_interval_average {m : ℕ} (b : Fin m → ℝ) (z r : ℝ) :
   let f : (Fin m → Bool) → ℝ := fun x =>
     if |(∑ j, b j*(if x j then (1 : ℝ) else -1))-z| ≤ r then 1 else 0
   have he (S : Finset (Fin m)) : f (e S) =
-      if |BoundedGramSignSmallBall.vectorSignSum b S-z| ≤ r then 1 else 0 := by
+      if |BoundedGramSignSmallBall.qc b S-z| ≤ r then 1 else 0 := by
     have hv : (∑ j, b j*(if e S j then (1 : ℝ) else -1)) =
-        BoundedGramSignSmallBall.vectorSignSum b S := by
-      dsimp only [e,BoundedGramSignSmallBall.vectorSignSum]
+        BoundedGramSignSmallBall.qc b S := by
+      dsimp only [e,BoundedGramSignSmallBall.qc]
       apply sum_congr rfl
       intro j _
       change b j*(if decide (j ∈ S) then (1 : ℝ) else -1) = if j ∈ S then b j else -b j
       by_cases hj : j ∈ S <;> simp [hj]
     change (if |(∑ j, b j*(if e S j then (1 : ℝ) else -1))-z| ≤ r then (1 : ℝ) else 0) = _
     rw [hv]
-  rw [FiniteCubeConvexTransport.cubeAverage,← Equiv.sum_comp e f]
+  rw [FiniteCubeConvexTransport.qC,← Equiv.sum_comp e f]
   simp only [he,Fintype.card_fun,Fintype.card_bool,Fintype.card_fin]
   rw [← Finset.sum_filter]
   simp only [sum_const,nsmul_eq_mul,mul_one]
@@ -8403,11 +8403,11 @@ lemma cube_scalar_interval_average {m : ℕ} (b : Fin m → ℝ) (z r : ℝ) :
   exact mul_comm _ _
 lemma exists_actual_normalized_cube_small_ball :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : Fin (n+1) → ℝ) (x : ℝ)
-      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.freeIndices n a}) (z r : ℝ),
-      0 < n → (1 : ℝ)/8 ≤ SignConditionalRows.conditionalCosineVariance n a x → 0 ≤ r →
-      FiniteCubeConvexTransport.cubeAverage (fun u : Fin m → Bool =>
+      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.qI n a}) (z r : ℝ),
+      0 < n → (1 : ℝ)/8 ≤ SignConditionalRows.qP n a x → 0 ≤ r →
+      FiniteCubeConvexTransport.qC (fun u : Fin m → Bool =>
         if |(∑ j, GaussianSampling.normalizedRow
-          (fun t => SignConditionalRows.conditionalCosineRow n a t) x (e j)*
+          (fun t => SignConditionalRows.qU n a t) x (e j)*
           (if u j then (1 : ℝ) else -1))-z| ≤ r then 1 else 0) ≤
             C*(r+(n : ℝ)^(-(1 : ℝ)/2)) := by
   obtain ⟨C,hC,hsmall⟩ := SignConditionalRows.exists_normalized_conditional_row_small_ball
@@ -8417,27 +8417,27 @@ lemma exists_actual_normalized_cube_small_ball :
   exact hsmall n a x m e z r hn hV hr
 lemma exists_actual_trapezoid_cube_mean_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : Fin (n+1) → ℝ) (N : ℕ) (loc : Fin N → ℝ)
-      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.freeIndices n a}) (δ : ℝ),
+      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.qI n a}) (δ : ℝ),
       0 < n → N ≤ n →
-      (∀ i, (1 : ℝ)/8 ≤ SignConditionalRows.conditionalCosineVariance n a (loc i)) → 0 < δ →
+      (∀ i, (1 : ℝ)/8 ≤ SignConditionalRows.qP n a (loc i)) → 0 < δ →
       let v := fun i j => GaussianSampling.normalizedRow
-        (fun t => SignConditionalRows.conditionalCosineRow n a t) (loc i) (e j)
+        (fun t => SignConditionalRows.qU n a t) (loc i) (e j)
       let k := fun x => (max 0 (x+2*δ)-max 0 (x+δ)-max 0 (x-δ)+max 0 (x-2*δ))/δ
-      FiniteCubeConvexTransport.cubeAverage (fun u : Fin m → Bool =>
+      FiniteCubeConvexTransport.qC (fun u : Fin m → Bool =>
         ∑ i, k (∑ j, v i j*(if u j then (1 : ℝ) else -1))) ≤
           C*((n : ℝ)*δ+Real.sqrt n) := by
   obtain ⟨C,hC,hsmall⟩ := exists_actual_normalized_cube_small_ball
   refine ⟨2*C,by positivity,?_⟩
   intro n a N loc m e δ hn hN hV hδ
   let v := fun i j => GaussianSampling.normalizedRow
-    (fun t => SignConditionalRows.conditionalCosineRow n a t) (loc i) (e j)
+    (fun t => SignConditionalRows.qU n a t) (loc i) (e j)
   let k := fun x => (max 0 (x+2*δ)-max 0 (x+δ)-max 0 (x-δ)+max 0 (x-2*δ))/δ
   have hk (x : ℝ) : k x ≤ if |x| ≤ 2*δ then (1 : ℝ) else 0 := by
     have hp := clipped_scalar_bounds δ x hδ
     split_ifs with hx
     · exact hp.2.1
     · exact le_of_eq (hp.2.2.2.1 (le_of_lt (lt_of_not_ge hx)))
-  have hmean : FiniteCubeConvexTransport.cubeAverage (fun u : Fin m → Bool =>
+  have hmean : FiniteCubeConvexTransport.qC (fun u : Fin m → Bool =>
       ∑ i, k (∑ j, v i j*(if u j then (1 : ℝ) else -1))) ≤
         (N : ℝ)*C*(2*δ+(n : ℝ)^(-(1 : ℝ)/2)) := by
     rw [FiniteCubeConvexTransport.cubeAverage_sum]
@@ -8445,7 +8445,7 @@ lemma exists_actual_trapezoid_cube_mean_bound :
       _ ≤ ∑ _i : Fin N, C*(2*δ+(n : ℝ)^(-(1 : ℝ)/2)) := by
         apply sum_le_sum
         intro i _
-        apply (FiniteCubeConvexTransport.cubeAverage_mono (fun u => hk _)).trans
+        apply (FiniteCubeConvexTransport.zF (fun u => hk _)).trans
         simpa only [sub_zero] using hsmall n a (loc i) m e 0 (2*δ) hn (hV i) (by positivity)
       _ = _ := by simp; ring
   have hnR : (0 : ℝ) < n := Nat.cast_pos.mpr hn
@@ -8454,7 +8454,7 @@ lemma exists_actual_trapezoid_cube_mean_bound :
     rw [show -(1 : ℝ)/2 = -((1 : ℝ)/2) by ring,Real.rpow_neg hnR.le,← Real.sqrt_eq_rpow]
     apply mul_right_cancel₀ (Real.sqrt_pos.mpr hnR).ne'
     rw [mul_assoc,inv_mul_cancel₀ (Real.sqrt_pos.mpr hnR).ne',mul_one,← pow_two,Real.sq_sqrt hnR.le]
-  change FiniteCubeConvexTransport.cubeAverage (fun u => ∑ i, k (∑ j, v i j*(if u j then (1 : ℝ) else -1))) ≤ _
+  change FiniteCubeConvexTransport.qC (fun u => ∑ i, k (∑ j, v i j*(if u j then (1 : ℝ) else -1))) ≤ _
   apply hmean.trans
   have he : (n : ℝ)*C*(2*δ+(n : ℝ)^(-(1 : ℝ)/2)) =
       C*(2*(n : ℝ)*δ+Real.sqrt n) := by linear_combination C*hs
@@ -8464,31 +8464,31 @@ lemma exists_actual_trapezoid_cube_mean_bound :
     _ ≤ _ := by nlinarith [Real.sqrt_nonneg (n : ℝ)]
 lemma finite_piece_centered_tail {r m : ℕ} (hr : 0 < r)
     (f : Fin r → (Fin m → Bool) → ℝ) (c : Fin r → ℝ) (hc : ∀ i, |c i| ≤ 1)
-    (t A : ℝ) (htail : ∀ i, FiniteCubeConvexTransport.cubeAverage
-      (fun x => if t ≤ |f i x-FiniteCubeConvexTransport.cubeAverage (f i)| then 1 else 0) ≤ A) :
+    (t A : ℝ) (htail : ∀ i, FiniteCubeConvexTransport.qC
+      (fun x => if t ≤ |f i x-FiniteCubeConvexTransport.qC (f i)| then 1 else 0) ≤ A) :
     let F := fun x => ∑ i, c i*f i x
-    FiniteCubeConvexTransport.cubeAverage (fun x =>
-      if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.cubeAverage F| then 1 else 0) ≤ r*A := by
+    FiniteCubeConvexTransport.qC (fun x =>
+      if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.qC F| then 1 else 0) ≤ r*A := by
   let F := fun x => ∑ i, c i*f i x
-  have hmean : FiniteCubeConvexTransport.cubeAverage F =
-      ∑ i, c i*FiniteCubeConvexTransport.cubeAverage (f i) := by
+  have hmean : FiniteCubeConvexTransport.qC F =
+      ∑ i, c i*FiniteCubeConvexTransport.qC (f i) := by
     rw [FiniteCubeConvexTransport.cubeAverage_sum]
     simp only [FiniteCubeConvexTransport.cubeAverage_mul]
-  have he (x : Fin m → Bool) : F x-FiniteCubeConvexTransport.cubeAverage F =
-      ∑ i, c i*(f i x-FiniteCubeConvexTransport.cubeAverage (f i)) := by
+  have he (x : Fin m → Bool) : F x-FiniteCubeConvexTransport.qC F =
+      ∑ i, c i*(f i x-FiniteCubeConvexTransport.qC (f i)) := by
     rw [hmean]
     dsimp only [F]
     simp only [mul_sub,sum_sub_distrib]
-  have hpoint (x : Fin m → Bool) : (if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.cubeAverage F|
-      then (1 : ℝ) else 0) ≤ ∑ i, if t ≤ |f i x-FiniteCubeConvexTransport.cubeAverage (f i)|
+  have hpoint (x : Fin m → Bool) : (if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.qC F|
+      then (1 : ℝ) else 0) ≤ ∑ i, if t ≤ |f i x-FiniteCubeConvexTransport.qC (f i)|
       then (1 : ℝ) else 0 := by
-    by_cases hx : (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.cubeAverage F|
+    by_cases hx : (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.qC F|
     · rw [if_pos hx]
-      have hex : ∃ i, t ≤ |f i x-FiniteCubeConvexTransport.cubeAverage (f i)| := by
+      have hex : ∃ i, t ≤ |f i x-FiniteCubeConvexTransport.qC (f i)| := by
         by_contra hn
         push Not at hn
-        have hs : |F x-FiniteCubeConvexTransport.cubeAverage F| ≤
-            ∑ i, |f i x-FiniteCubeConvexTransport.cubeAverage (f i)| := by
+        have hs : |F x-FiniteCubeConvexTransport.qC F| ≤
+            ∑ i, |f i x-FiniteCubeConvexTransport.qC (f i)| := by
           rw [he]
           apply (abs_sum_le_sum_abs _ _).trans
           apply sum_le_sum
@@ -8501,12 +8501,12 @@ lemma finite_piece_centered_tail {r m : ℕ} (hr : 0 < r)
         simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hlt
         linarith
       obtain ⟨i,hi⟩ := hex
-      have hsum := single_le_sum (f := fun j => if t ≤ |f j x-FiniteCubeConvexTransport.cubeAverage (f j)|
+      have hsum := single_le_sum (f := fun j => if t ≤ |f j x-FiniteCubeConvexTransport.qC (f j)|
         then (1 : ℝ) else 0) (fun _ _ => by split_ifs <;> norm_num) (mem_univ i)
       simpa only [hi,ite_true] using hsum
     · rw [if_neg hx]
       exact sum_nonneg (fun _ _ => by split_ifs <;> norm_num)
-  apply (FiniteCubeConvexTransport.cubeAverage_mono hpoint).trans
+  apply (FiniteCubeConvexTransport.zF hpoint).trans
   rw [FiniteCubeConvexTransport.cubeAverage_sum]
   calc
     _ ≤ ∑ _i : Fin r, A := sum_le_sum (fun i _ => htail i)
@@ -8520,8 +8520,8 @@ lemma weighted_relu_piece_sum_tail {r N m : ℕ} (hr : 0 < r)
     let f := fun k (x : Fin m → Bool) =>
       ∑ i, w k i*max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+s k i)/δ
     let F := fun x => ∑ k, c k*f k x
-    FiniteCubeConvexTransport.cubeAverage (fun x =>
-      if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.cubeAverage F| then 1 else 0) ≤
+    FiniteCubeConvexTransport.qC (fun x =>
+      if (r : ℝ)*t ≤ |F x-FiniteCubeConvexTransport.qC F| then 1 else 0) ≤
         ((r : ℝ)*4*Real.exp 81)*Real.exp (-(t^2*δ^2)/(64*((N : ℝ)+1)*M)) := by
   apply (finite_piece_centered_tail hr _ c hc t _
     (fun k => weighted_relu_centered_tail v (w k) (s k) (hw k) M hM hframe δ hδ t ht)).trans_eq
@@ -8533,7 +8533,7 @@ lemma clipped_crossing_cube_tail {N m : ℕ} (v : Fin N → Fin m → ℝ)
     let Q := fun x : Fin m → Bool => ∑ i, b i*
       ((max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ))/δ-1)
-    FiniteCubeConvexTransport.cubeAverage (fun x => if 4*t ≤ |Q x| then 1 else 0) ≤
+    FiniteCubeConvexTransport.qC (fun x => if 4*t ≤ |Q x| then 1 else 0) ≤
       (16*Real.exp 81)*Real.exp (-(t^2*δ^2)/(64*((N : ℝ)+1)*M)) := by
   let Q := fun x : Fin m → Bool => ∑ i, b i*
     ((max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
@@ -8567,12 +8567,12 @@ lemma clipped_crossing_cube_tail {N m : ℕ} (v : Fin N → Fin m → ℝ)
     linear_combination -(max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
       max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ))*hp
   have hQ := clipped_linear_cube_mean_zero v b δ hδ
-  have hmean : FiniteCubeConvexTransport.cubeAverage F = ∑ i, b i := by
+  have hmean : FiniteCubeConvexTransport.qC F = ∑ i, b i := by
     rw [show F = (fun x => Q x+∑ i, b i) from funext hdecomp]
-    rw [FiniteCubeConvexTransport.cubeAverage_add,hQ,FiniteCubeConvexTransport.cubeAverage_const,zero_add]
+    rw [FiniteCubeConvexTransport.cubeAverage_add,hQ,FiniteCubeConvexTransport.qs,zero_add]
   have he := weighted_relu_piece_sum_tail (by norm_num : 0 < 4) v w s hw c hc M hM hframe δ hδ t ht
-  change FiniteCubeConvexTransport.cubeAverage (fun x => if (4 : ℝ)*t ≤
-    |F x-FiniteCubeConvexTransport.cubeAverage F| then 1 else 0) ≤ _ at he
+  change FiniteCubeConvexTransport.qC (fun x => if (4 : ℝ)*t ≤
+    |F x-FiniteCubeConvexTransport.qC F| then 1 else 0) ≤ _ at he
   simp only [hmean,hdecomp,add_sub_cancel_right] at he
   norm_num only [Nat.cast_ofNat] at he
   simpa only [Q,show (4 : ℝ)*4 = 16 by norm_num] using he
@@ -8585,8 +8585,8 @@ lemma trapezoid_cube_centered_tail {N m : ℕ} (v : Fin N → Fin m → ℝ)
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ)+
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-2*δ))/δ
-    FiniteCubeConvexTransport.cubeAverage (fun x => if 4*t ≤
-      |K x-FiniteCubeConvexTransport.cubeAverage K| then 1 else 0) ≤
+    FiniteCubeConvexTransport.qC (fun x => if 4*t ≤
+      |K x-FiniteCubeConvexTransport.qC K| then 1 else 0) ≤
         (16*Real.exp 81)*Real.exp (-(t^2*δ^2)/(64*((N : ℝ)+1)*M)) := by
   let K := fun x : Fin m → Bool => ∑ i,
     (max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+2*δ)-
@@ -8612,8 +8612,8 @@ lemma trapezoid_cube_centered_tail {N m : ℕ} (v : Fin N → Fin m → ℝ)
     ring_nf
   have he := weighted_relu_piece_sum_tail (by norm_num : 0 < 4) v w s
     (by intro _ _; norm_num [w]) c (by intro k; fin_cases k <;> norm_num [c]) M hM hframe δ hδ t ht
-  change FiniteCubeConvexTransport.cubeAverage (fun x => if (4 : ℝ)*t ≤
-    |F x-FiniteCubeConvexTransport.cubeAverage F| then 1 else 0) ≤ _ at he
+  change FiniteCubeConvexTransport.qC (fun x => if (4 : ℝ)*t ≤
+    |F x-FiniteCubeConvexTransport.qC F| then 1 else 0) ≤ _ at he
   rw [hdecomp] at he
   norm_num only [Nat.cast_ofNat] at he
   simpa only [K,show (4 : ℝ)*4 = 16 by norm_num] using he
@@ -8629,8 +8629,8 @@ lemma count_cube_tail_of_actual_rows {N m : ℕ} (v : Fin N → Fin m → ℝ)
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ)+
         max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-2*δ))/δ
-    FiniteCubeConvexTransport.cubeAverage (fun x =>
-      if B+3*FiniteCubeConvexTransport.cubeAverage K+16*t < |D x| then 1 else 0) ≤
+    FiniteCubeConvexTransport.qC (fun x =>
+      if B+3*FiniteCubeConvexTransport.qC K+16*t < |D x| then 1 else 0) ≤
         (32*Real.exp 81)*Real.exp (-(t^2*δ^2)/(64*((N : ℝ)+1)*M)) := by
   let K := fun x : Fin m → Bool => ∑ i,
     (max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+2*δ)-
@@ -8642,64 +8642,64 @@ lemma count_cube_tail_of_actual_rows {N m : ℕ} (v : Fin N → Fin m → ℝ)
       max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ))/δ-1)
   have hbound (x : Fin m → Bool) : |D x| ≤ |Q x|+3*K x+B :=
     clipped_count_bound b _ hb δ (D x) B hδ (hcount x)
-  have hpoint (x : Fin m → Bool) : (if B+3*FiniteCubeConvexTransport.cubeAverage K+16*t < |D x|
+  have hpoint (x : Fin m → Bool) : (if B+3*FiniteCubeConvexTransport.qC K+16*t < |D x|
       then (1 : ℝ) else 0) ≤ (if 4*t ≤ |Q x| then (1 : ℝ) else 0)+
-        (if 4*t ≤ |K x-FiniteCubeConvexTransport.cubeAverage K| then (1 : ℝ) else 0) := by
-    by_cases hD : B+3*FiniteCubeConvexTransport.cubeAverage K+16*t < |D x|
+        (if 4*t ≤ |K x-FiniteCubeConvexTransport.qC K| then (1 : ℝ) else 0) := by
+    by_cases hD : B+3*FiniteCubeConvexTransport.qC K+16*t < |D x|
     · rw [if_pos hD]
       by_cases hQ : 4*t ≤ |Q x|
       · rw [if_pos hQ]
         split_ifs <;> norm_num
       · rw [if_neg hQ,zero_add]
-        by_cases hK : 4*t ≤ |K x-FiniteCubeConvexTransport.cubeAverage K|
+        by_cases hK : 4*t ≤ |K x-FiniteCubeConvexTransport.qC K|
         · rw [if_pos hK]
         · exfalso
           have hq := lt_of_not_ge hQ
           have hk := lt_of_not_ge hK
-          have hdiff := le_abs_self (K x-FiniteCubeConvexTransport.cubeAverage K)
+          have hdiff := le_abs_self (K x-FiniteCubeConvexTransport.qC K)
           linarith [hbound x]
     · rw [if_neg hD]
       split_ifs <;> norm_num
-  apply (FiniteCubeConvexTransport.cubeAverage_mono hpoint).trans
+  apply (FiniteCubeConvexTransport.zF hpoint).trans
   rw [FiniteCubeConvexTransport.cubeAverage_add]
   have hQ := clipped_crossing_cube_tail v b hb M hM hframe δ hδ t ht
   have hK := trapezoid_cube_centered_tail v M hM hframe δ hδ t ht
-  change FiniteCubeConvexTransport.cubeAverage (fun x => if 4*t ≤ |Q x| then (1 : ℝ) else 0) ≤ _ at hQ
-  change FiniteCubeConvexTransport.cubeAverage (fun x => if 4*t ≤
-    |K x-FiniteCubeConvexTransport.cubeAverage K| then (1 : ℝ) else 0) ≤ _ at hK
+  change FiniteCubeConvexTransport.qC (fun x => if 4*t ≤ |Q x| then (1 : ℝ) else 0) ≤ _ at hQ
+  change FiniteCubeConvexTransport.qC (fun x => if 4*t ≤
+    |K x-FiniteCubeConvexTransport.qC K| then (1 : ℝ) else 0) ≤ _ at hK
   nlinarith
 theorem exists_actual_good_fiber_count_tail :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : Fin (n+1) → ℝ)
-      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.freeIndices n a}),
-      0 < n → a ∈ SignPolynomialDivisibility.signVectors (n+1) →
-      ¬SignSineOccupancy.occupancyBad n a → ¬SignConditionalRows.maskBad n a →
-      SignSineOccupancy.endpointCutoff ≤ Real.pi*n-SignSineOccupancy.endpointCutoff →
+      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.qI n a}),
+      0 < n → a ∈ SignPolynomialDivisibility.qF (n+1) →
+      ¬SignSineOccupancy.zl n a → ¬SignConditionalRows.maskBad n a →
+      SignSineOccupancy.qD ≤ Real.pi*n-SignSineOccupancy.qD →
       ∀ (δ t : ℝ), 0 < δ → 0 ≤ t →
-      FiniteCubeConvexTransport.cubeAverage (fun x : Fin m → Bool =>
-        if 1+6*SignSineOccupancy.localThreshold n+3*C*((n : ℝ)*δ+Real.sqrt n)+16*t <
-          |(((coefficientPolynomial n (fun j =>
-            (SignActivityFiber.fillFree n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
+      FiniteCubeConvexTransport.qC (fun x : Fin m → Bool =>
+        if 1+6*SignSineOccupancy.qf n+3*C*((n : ℝ)*δ+Real.sqrt n)+16*t <
+          |(((qA n (fun j =>
+            (SignActivityFiber.qg n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
             (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2| then 1 else 0) ≤
               (32*Real.exp 81)*Real.exp (-(t^2*δ^2)/
-                (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)))) := by
+                (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)))) := by
   obtain ⟨C,hC,hsmall⟩ := exists_actual_trapezoid_cube_mean_bound
   refine ⟨C,hC,?_⟩
   intro n a m e hn ha hg hm hbulk δ t hδ ht
   obtain ⟨N,loc,b,hN,_,hb,hV,hframe,hcount⟩ :=
     SignFiberCrossings.exists_actual_free_row_count_consumer hn a ha hg hm hbulk
   let v : Fin N → Fin m → ℝ := fun i j => GaussianSampling.normalizedRow
-    (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i (e j)
-  let M : ℝ := 80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)
+    (fun i => SignConditionalRows.qU n a (loc i)) i (e j)
+  let M : ℝ := 80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)
   let D : (Fin m → Bool) → ℝ := fun x =>
-    (((coefficientPolynomial n (fun j =>
-      (SignActivityFiber.fillFree n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
+    (((qA n (fun j =>
+      (SignActivityFiber.qg n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
       (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2
   have hM : 0 < M := by dsimp only [M]; positivity
   have hreindex (i : Fin N) (u : Fin m → ℝ) :
       (∑ k, GaussianSampling.normalizedRow
-        (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i k*u (e.symm k)) = ∑ j, v i j*u j := by
+        (fun i => SignConditionalRows.qU n a (loc i)) i k*u (e.symm k)) = ∑ j, v i j*u j := by
     have he := Equiv.sum_comp e (fun k => GaussianSampling.normalizedRow
-      (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i k*u (e.symm k))
+      (fun i => SignConditionalRows.qU n a (loc i)) i k*u (e.symm k))
     simpa only [e.symm_apply_apply,v] using he.symm
   have hframe' (u : Fin m → ℝ) : (∑ i, (∑ j, v i j*u j)^2) ≤ M*∑ j, u j^2 := by
     have he := hframe (fun k => u (e.symm k))
@@ -8712,12 +8712,12 @@ theorem exists_actual_good_fiber_count_tail :
     dsimp only [M]
     nlinarith [Real.pi_pos]
   have hcount' (x : Fin m → Bool) : |D x-∑ i, b i*Real.sign (∑ j, v i j*(if x j then (1 : ℝ) else -1))| ≤
-      (1+6*SignSineOccupancy.localThreshold n)+2*∑ i,
+      (1+6*SignSineOccupancy.qf n)+2*∑ i,
         if (∑ j, v i j*(if x j then (1 : ℝ) else -1)) = 0 then (1 : ℝ) else 0 := by
     have he := hcount (fun k => if x (e.symm k) then (1 : ℝ) else -1)
       (by intro k; split_ifs <;> simp)
     have hr (i : Fin N) : (∑ k, GaussianSampling.normalizedRow
-        (fun i => SignConditionalRows.conditionalCosineRow n a (loc i)) i k*
+        (fun i => SignConditionalRows.qU n a (loc i)) i k*
         (if x (e.symm k) then (1 : ℝ) else -1)) =
         ∑ j, v i j*(if x j then (1 : ℝ) else -1) :=
       hreindex i (fun j => if x j then (1 : ℝ) else -1)
@@ -8727,22 +8727,22 @@ theorem exists_actual_good_fiber_count_tail :
       max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))+δ)-
       max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-δ)+
       max 0 ((∑ j, v i j*(if x j then (1 : ℝ) else -1))-2*δ))/δ
-  have hK : FiniteCubeConvexTransport.cubeAverage K ≤ C*((n : ℝ)*δ+Real.sqrt n) := by
+  have hK : FiniteCubeConvexTransport.qC K ≤ C*((n : ℝ)*δ+Real.sqrt n) := by
     simpa only [K,v,GaussianSampling.normalizedRow,GaussianSampling.rowNormSq] using
       hsmall n a N loc m e δ hn hN hV hδ
   have he := count_cube_tail_of_actual_rows v b hb M hM hframe' D
-    (1+6*SignSineOccupancy.localThreshold n) hcount' δ hδ t ht
-  change FiniteCubeConvexTransport.cubeAverage (fun x =>
-    if 1+6*SignSineOccupancy.localThreshold n+3*FiniteCubeConvexTransport.cubeAverage K+16*t < |D x|
+    (1+6*SignSineOccupancy.qf n) hcount' δ hδ t ht
+  change FiniteCubeConvexTransport.qC (fun x =>
+    if 1+6*SignSineOccupancy.qf n+3*FiniteCubeConvexTransport.qC K+16*t < |D x|
     then (1 : ℝ) else 0) ≤ _ at he
-  have hpoint (x : Fin m → Bool) : (if 1+6*SignSineOccupancy.localThreshold n+
+  have hpoint (x : Fin m → Bool) : (if 1+6*SignSineOccupancy.qf n+
       3*C*((n : ℝ)*δ+Real.sqrt n)+16*t < |D x| then (1 : ℝ) else 0) ≤
-      if 1+6*SignSineOccupancy.localThreshold n+3*FiniteCubeConvexTransport.cubeAverage K+16*t < |D x|
+      if 1+6*SignSineOccupancy.qf n+3*FiniteCubeConvexTransport.qC K+16*t < |D x|
       then (1 : ℝ) else 0 := by
     split_ifs <;> try norm_num
     exfalso
     linarith
-  apply ((FiniteCubeConvexTransport.cubeAverage_mono hpoint).trans he).trans
+  apply ((FiniteCubeConvexTransport.zF hpoint).trans he).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply Real.exp_le_exp.mpr
   have hNR : (N : ℝ) ≤ n := by exact_mod_cast hN
@@ -8855,22 +8855,22 @@ open scoped BigOperators ENNReal
 namespace Fluctuations.SignConditionalCountMoments
 open FiniteCubeConvexTransport
 lemma cubeAverage_eq_uniform_integral {m : ℕ} (f : (Fin m → Bool) → ℝ) :
-    cubeAverage f = ∫ x, f x ∂(PMF.uniformOfFintype (Fin m → Bool)).toMeasure := by
+    qC f = ∫ x, f x ∂(PMF.uniformOfFintype (Fin m → Bool)).toMeasure := by
   rw [PMF.integral_eq_sum]
   simp only [PMF.uniformOfFintype_apply,ENNReal.toReal_inv,ENNReal.toReal_natCast,
     smul_eq_mul,← mul_sum]
   rfl
 lemma uniform_real_event_eq_cubeAverage {m : ℕ} (P : (Fin m → Bool) → Prop) :
     (PMF.uniformOfFintype (Fin m → Bool)).toMeasure.real {x | P x} =
-      cubeAverage (fun x => if P x then 1 else 0) := by
+      qC (fun x => if P x then 1 else 0) := by
   rw [cubeAverage_eq_uniform_integral]
   have hs : MeasurableSet {x : Fin m → Bool | P x} := Set.Finite.measurableSet (Set.toFinite _)
   simpa only [Set.indicator,Set.mem_ofPred_eq,Pi.one_apply] using (integral_indicator_one hs).symm
 lemma cube_second_moment_of_gaussian_tail {m : ℕ} (f : (Fin m → Bool) → ℝ)
     (L A : ℝ) (hL : 0 < L) (hA : 0 ≤ A)
-    (htail : ∀ t : ℝ, 0 ≤ t → cubeAverage (fun x => if t < |f x| then 1 else 0) ≤
+    (htail : ∀ t : ℝ, 0 ≤ t → qC (fun x => if t < |f x| then 1 else 0) ≤
       A*Real.exp (-t^2/L^2)) :
-    cubeAverage (fun x => f x^2) ≤ 2*(1+A)*L^2 := by
+    qC (fun x => f x^2) ≤ 2*(1+A)*L^2 := by
   let μ := (PMF.uniformOfFintype (Fin m → Bool)).toMeasure
   let X : (Fin m → Bool) → ℝ := fun x => f x^2
   have hX : AEMeasurable X μ := (measurable_of_finite X).aemeasurable
@@ -8887,7 +8887,7 @@ lemma cube_second_moment_of_gaussian_tail {m : ℕ} (f : (Fin m → Bool) → �
         rw [if_pos hs]
       · rw [if_neg hx]
         split_ifs <;> norm_num
-    apply (cubeAverage_mono hp).trans
+    apply (zF hp).trans
     simpa only [Real.sq_sqrt hu] using htail (Real.sqrt u) (Real.sqrt_nonneg u)
   obtain ⟨hi,hmean⟩ := ExponentialTailMoment.integrable_exp_and_integral_le_of_exponential_tail
     μ X hX (sq_pos_of_pos hL) hA htailX
@@ -8908,11 +8908,11 @@ lemma cube_second_moment_of_gaussian_tail {m : ℕ} (f : (Fin m → Bool) → �
     _ = _ := by ring
 lemma cube_second_moment_of_shifted_gaussian_tail {m : ℕ} (D : (Fin m → Bool) → ℝ)
     (B L A : ℝ) (hB : 0 ≤ B) (hL : 0 < L) (hA : 0 ≤ A)
-    (htail : ∀ t : ℝ, 0 ≤ t → cubeAverage (fun x => if B+t < |D x| then 1 else 0) ≤
+    (htail : ∀ t : ℝ, 0 ≤ t → qC (fun x => if B+t < |D x| then 1 else 0) ≤
       A*Real.exp (-t^2/L^2)) :
-    cubeAverage (fun x => D x^2) ≤ 2*B^2+4*(1+A)*L^2 := by
+    qC (fun x => D x^2) ≤ 2*B^2+4*(1+A)*L^2 := by
   let E : (Fin m → Bool) → ℝ := fun x => max 0 (|D x|-B)
-  have hE : ∀ t : ℝ, 0 ≤ t → cubeAverage (fun x => if t < |E x| then 1 else 0) ≤
+  have hE : ∀ t : ℝ, 0 ≤ t → qC (fun x => if t < |E x| then 1 else 0) ≤
       A*Real.exp (-t^2/L^2) := by
     intro t ht
     have hp (x : Fin m → Bool) : t < |E x| ↔ B+t < |D x| := by
@@ -8933,47 +8933,47 @@ lemma cube_second_moment_of_shifted_gaussian_tail {m : ℕ} (D : (Fin m → Bool
     have hsq := (sq_le_sq₀ (abs_nonneg (D x)) (add_nonneg hB hn)).mpr he
     rw [sq_abs] at hsq
     nlinarith
-  apply (cubeAverage_mono hpoint).trans
-  rw [cubeAverage_add,cubeAverage_const,cubeAverage_mul]
+  apply (zF hpoint).trans
+  rw [cubeAverage_add,qs,cubeAverage_mul]
   linarith
 theorem exists_actual_good_fiber_count_second_moment :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : Fin (n+1) → ℝ)
-      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.freeIndices n a}),
-      0 < n → a ∈ SignPolynomialDivisibility.signVectors (n+1) →
-      ¬SignSineOccupancy.occupancyBad n a → ¬SignConditionalRows.maskBad n a →
-      SignSineOccupancy.endpointCutoff ≤ Real.pi*n-SignSineOccupancy.endpointCutoff →
+      (m : ℕ) (e : Fin m ≃ {j // j ∈ SignActivityFiber.qI n a}),
+      0 < n → a ∈ SignPolynomialDivisibility.qF (n+1) →
+      ¬SignSineOccupancy.zl n a → ¬SignConditionalRows.maskBad n a →
+      SignSineOccupancy.qD ≤ Real.pi*n-SignSineOccupancy.qD →
       ∀ δ : ℝ, 0 < δ →
-      cubeAverage (fun x : Fin m → Bool =>
-        ((((coefficientPolynomial n (fun j =>
-          (SignActivityFiber.fillFree n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
+      qC (fun x : Fin m → Bool =>
+        ((((qA n (fun j =>
+          (SignActivityFiber.qg n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
           (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2)^2) ≤
-        2*(1+6*SignSineOccupancy.localThreshold n+3*C*((n : ℝ)*δ+Real.sqrt n))^2+
+        2*(1+6*SignSineOccupancy.qf n+3*C*((n : ℝ)*δ+Real.sqrt n))^2+
           (65536*(1+32*Real.exp 81)*80*Real.pi)*((n : ℝ)+1)*
-            ((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2 := by
+            ((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2 := by
   obtain ⟨C,hC,htail⟩ := SignClippedConvexity.exists_actual_good_fiber_count_tail
   refine ⟨C,hC,?_⟩
   intro n a m e hn ha hg hm hbulk δ hδ
-  let M : ℝ := 80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)
-  let B : ℝ := 1+6*SignSineOccupancy.localThreshold n+3*C*((n : ℝ)*δ+Real.sqrt n)
+  let M : ℝ := 80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)
+  let B : ℝ := 1+6*SignSineOccupancy.qf n+3*C*((n : ℝ)*δ+Real.sqrt n)
   let L : ℝ := 128*Real.sqrt (((n : ℝ)+1)*M)/δ
   let D : (Fin m → Bool) → ℝ := fun x =>
-    (((coefficientPolynomial n (fun j =>
-      (SignActivityFiber.fillFree n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
+    (((qA n (fun j =>
+      (SignActivityFiber.qg n a (fun k => if x (e.symm k) then (1 : ℝ) else -1) j : ℂ))).roots.filter
       (fun z => ‖z‖ ≤ 1)).card : ℝ) - (n : ℝ)/2
   have hM : 0 < M := by dsimp only [M]; positivity
   have hL : 0 < L := by dsimp only [L]; positivity
-  have hH : 0 ≤ SignSineOccupancy.localThreshold n := by
+  have hH : 0 ≤ SignSineOccupancy.qf n := by
     have hlog : 0 < Real.log ((n : ℝ)+2) := Real.log_pos (by nlinarith [show (0 : ℝ) ≤ n from Nat.cast_nonneg n])
     have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-    unfold SignSineOccupancy.localThreshold SignSineOccupancy.jensenScale
-    have hrad := SignSineOccupancy.evaluationRadius_pos
+    unfold SignSineOccupancy.qf SignSineOccupancy.zn
+    have hrad := SignSineOccupancy.zO
     positivity
   have hB : 0 ≤ B := by dsimp only [B]; positivity
-  have hraw (u : ℝ) (hu : 0 ≤ u) : cubeAverage (fun x => if B+u < |D x| then 1 else 0) ≤
+  have hraw (u : ℝ) (hu : 0 ≤ u) : qC (fun x => if B+u < |D x| then 1 else 0) ≤
       (32*Real.exp 81)*Real.exp (-u^2/L^2) := by
     have he := htail n a m e hn ha hg hm hbulk δ (u/16) hδ (by positivity)
     have hshift : 16*(u/16) = u := by ring
-    change cubeAverage (fun x => if B+16*(u/16) < |D x| then (1 : ℝ) else 0) ≤ _ at he
+    change qC (fun x => if B+16*(u/16) < |D x| then (1 : ℝ) else 0) ≤ _ at he
     rw [hshift] at he
     have hexp : -((u/16)^2*δ^2)/(64*((n : ℝ)+1)*M) = -u^2/L^2 := by
       dsimp only [L]
@@ -8982,11 +8982,11 @@ theorem exists_actual_good_fiber_count_second_moment :
       ring
     simpa only [M,hexp] using he
   have he := cube_second_moment_of_shifted_gaussian_tail D B L (32*Real.exp 81) hB hL (by positivity) hraw
-  change cubeAverage (fun x => D x^2) ≤ _
+  change qC (fun x => D x^2) ≤ _
   convert! he using 1
   dsimp only [B,L,M]
   rw [div_pow,mul_pow,Real.sq_sqrt (by positivity : 0 ≤ ((n : ℝ)+1)*
-    (80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)))]
+    (80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)))]
   ring
 end Fluctuations.SignConditionalCountMoments
 end
@@ -8999,47 +8999,47 @@ open scoped BigOperators
 namespace Fluctuations.SignFiberAverage
 open SignActivityFiber SignPolynomialDivisibility SignNoncyclotomicAssembly FiniteCubeConvexTransport
 lemma sum_sine_fiber_averages (n : ℕ) (g : (Fin (n+1) → ℝ) → ℝ) :
-    (∑ a ∈ signVectors (n+1),
-      (∑ b ∈ (signVectors (n+1)).filter (sameSineFiber n a), g b)/
-        (((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ)) =
-      ∑ a ∈ signVectors (n+1), g a := by
+    (∑ a ∈ qF (n+1),
+      (∑ b ∈ (qF (n+1)).filter (qK n a), g b)/
+        (((qF (n+1)).filter (qK n a)).card : ℝ)) =
+      ∑ a ∈ qF (n+1), g a := by
   have hexpand (a : Fin (n+1) → ℝ) :
-      (∑ b ∈ (signVectors (n+1)).filter (sameSineFiber n a), g b)/
-        (((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ) =
-      ∑ b ∈ signVectors (n+1), if sameSineFiber n a b then
-        g b/(((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ) else 0 := by
+      (∑ b ∈ (qF (n+1)).filter (qK n a), g b)/
+        (((qF (n+1)).filter (qK n a)).card : ℝ) =
+      ∑ b ∈ qF (n+1), if qK n a b then
+        g b/(((qF (n+1)).filter (qK n a)).card : ℝ) else 0 := by
     rw [sum_div,Finset.sum_filter]
   simp only [hexpand]
   rw [sum_comm]
   apply sum_congr rfl
   intro b hb
-  have hcard (a : Fin (n+1) → ℝ) (ha : a ∈ signVectors (n+1)) (hab : sameSineFiber n a b) :
-      ((signVectors (n+1)).filter (sameSineFiber n a)).card =
-        ((signVectors (n+1)).filter (sameSineFiber n b)).card := by
+  have hcard (a : Fin (n+1) → ℝ) (ha : a ∈ qF (n+1)) (hab : qK n a b) :
+      ((qF (n+1)).filter (qK n a)).card =
+        ((qF (n+1)).filter (qK n b)).card := by
     rw [card_sine_fiber n a ha,card_sine_fiber n b hb,freeIndices_eq_of_sameSineFiber n a b hab]
-  have hrel (a : Fin (n+1) → ℝ) : sameSineFiber n a b ↔ sameSineFiber n b a :=
+  have hrel (a : Fin (n+1) → ℝ) : qK n a b ↔ qK n b a :=
     ⟨sameSineFiber_symm n a b,sameSineFiber_symm n b a⟩
-  have he : (∑ a ∈ signVectors (n+1), if sameSineFiber n a b then
-      g b/(((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ) else 0) =
-      ∑ a ∈ (signVectors (n+1)).filter (sameSineFiber n b),
-        g b/(((signVectors (n+1)).filter (sameSineFiber n b)).card : ℝ) := by
+  have he : (∑ a ∈ qF (n+1), if qK n a b then
+      g b/(((qF (n+1)).filter (qK n a)).card : ℝ) else 0) =
+      ∑ a ∈ (qF (n+1)).filter (qK n b),
+        g b/(((qF (n+1)).filter (qK n b)).card : ℝ) := by
     rw [Finset.sum_filter]
     apply sum_congr rfl
     intro a ha
-    by_cases hab : sameSineFiber n a b
+    by_cases hab : qK n a b
     · rw [if_pos hab,if_pos ((hrel a).mp hab),hcard a ha hab]
     · rw [if_neg hab,if_neg (by simpa only [← hrel a] using hab)]
   rw [he,sum_const,nsmul_eq_mul]
-  have hc : (0 : ℝ) < ((signVectors (n+1)).filter (sameSineFiber n b)).card := by
+  have hc : (0 : ℝ) < ((qF (n+1)).filter (qK n b)).card := by
     rw [card_sine_fiber n b hb]
     positivity
   field_simp
 lemma free_sign_cubeAverage_eq {n m : ℕ} (a : Fin (n+1) → ℝ)
-    (e : Fin m ≃ {j // j ∈ freeIndices n a}) (g : ({j // j ∈ freeIndices n a} → ℝ) → ℝ) :
-    cubeAverage (fun x : Fin m → Bool => g (fun j => if x (e.symm j) then (1 : ℝ) else -1)) =
-      (∑ u ∈ Fintype.piFinset (fun _ : {j // j ∈ freeIndices n a} => ({1,-1} : Finset ℝ)), g u)/
-        (2 : ℝ)^(freeIndices n a).card := by
-  let ψ : (Fin m → Bool) → ({j // j ∈ freeIndices n a} → ℝ) :=
+    (e : Fin m ≃ {j // j ∈ qI n a}) (g : ({j // j ∈ qI n a} → ℝ) → ℝ) :
+    qC (fun x : Fin m → Bool => g (fun j => if x (e.symm j) then (1 : ℝ) else -1)) =
+      (∑ u ∈ Fintype.piFinset (fun _ : {j // j ∈ qI n a} => ({1,-1} : Finset ℝ)), g u)/
+        (2 : ℝ)^(qI n a).card := by
+  let ψ : (Fin m → Bool) → ({j // j ∈ qI n a} → ℝ) :=
     fun x j => if x (e.symm j) then (1 : ℝ) else -1
   have hinj : Function.Injective ψ := by
     intro x y h
@@ -9049,7 +9049,7 @@ lemma free_sign_cubeAverage_eq {n m : ℕ} (a : Fin (n+1) → ℝ)
     cases hx : x j <;> cases hy : y j <;> simp_all
     all_goals norm_num at he
   have himage : (univ : Finset (Fin m → Bool)).image ψ =
-      Fintype.piFinset (fun _ : {j // j ∈ freeIndices n a} => ({1,-1} : Finset ℝ)) := by
+      Fintype.piFinset (fun _ : {j // j ∈ qI n a} => ({1,-1} : Finset ℝ)) := by
     ext u
     constructor
     · intro hu
@@ -9067,124 +9067,124 @@ lemma free_sign_cubeAverage_eq {n m : ℕ} (a : Fin (n+1) → ℝ)
       simp only [e.apply_symm_apply]
       rcases hs j with h | h <;> norm_num [h]
   have hsum : (∑ x : Fin m → Bool, g (ψ x)) =
-      ∑ u ∈ Fintype.piFinset (fun _ : {j // j ∈ freeIndices n a} => ({1,-1} : Finset ℝ)), g u := by
+      ∑ u ∈ Fintype.piFinset (fun _ : {j // j ∈ qI n a} => ({1,-1} : Finset ℝ)), g u := by
     rw [← himage,sum_image (fun _ _ _ _ h => hinj h)]
-  have hm : m = (freeIndices n a).card := by
+  have hm : m = (qI n a).card := by
     have he := Fintype.card_congr e
     simpa only [Fintype.card_fin,Fintype.card_coe] using he
-  rw [cubeAverage]
+  rw [qC]
   change (Fintype.card (Fin m → Bool) : ℝ)⁻¹*(∑ x, g (ψ x)) = _
   rw [hsum]
   simp only [Fintype.card_fun,Fintype.card_bool,Fintype.card_fin,hm,Nat.cast_pow,Nat.cast_ofNat,div_eq_mul_inv]
   exact mul_comm _ _
 lemma sine_fiber_average_eq_cubeAverage {n m : ℕ} (a : Fin (n+1) → ℝ)
-    (ha : a ∈ signVectors (n+1)) (e : Fin m ≃ {j // j ∈ freeIndices n a})
+    (ha : a ∈ qF (n+1)) (e : Fin m ≃ {j // j ∈ qI n a})
     (g : (Fin (n+1) → ℝ) → ℝ) :
-    (∑ b ∈ (signVectors (n+1)).filter (sameSineFiber n a), g b)/
-      (((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ) =
-      cubeAverage (fun x : Fin m → Bool =>
-        g (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) := by
+    (∑ b ∈ (qF (n+1)).filter (qK n a), g b)/
+      (((qF (n+1)).filter (qK n a)).card : ℝ) =
+      qC (fun x : Fin m → Bool =>
+        g (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) := by
   rw [average_on_sine_fiber n a ha g]
-  exact (free_sign_cubeAverage_eq a e (fun u => g (fillFree n a u))).symm
+  exact (free_sign_cubeAverage_eq a e (fun u => g (qg n a u))).symm
 lemma finite_average_le_of_sine_fiber_averages (n : ℕ)
     (g : (Fin (n+1) → ℝ) → ℝ) (K : ℝ)
-    (hK : ∀ a ∈ signVectors (n+1),
-      (∑ b ∈ (signVectors (n+1)).filter (sameSineFiber n a), g b)/
-        (((signVectors (n+1)).filter (sameSineFiber n a)).card : ℝ) ≤ K) :
-    (2 : ℝ)⁻¹^(n+1)*(∑ a ∈ signVectors (n+1), g a) ≤ K := by
+    (hK : ∀ a ∈ qF (n+1),
+      (∑ b ∈ (qF (n+1)).filter (qK n a), g b)/
+        (((qF (n+1)).filter (qK n a)).card : ℝ) ≤ K) :
+    (2 : ℝ)⁻¹^(n+1)*(∑ a ∈ qF (n+1), g a) ≤ K := by
   rw [← sum_sine_fiber_averages n g]
   have hs := sum_le_sum (fun a ha => hK a ha)
-  have hsum : (∑ _a ∈ signVectors (n+1), K) = (2 : ℝ)^(n+1)*K := by
+  have hsum : (∑ _a ∈ qF (n+1), K) = (2 : ℝ)^(n+1)*K := by
     rw [sum_const,nsmul_eq_mul,card_signVectors]
     push_cast
     rfl
   apply (mul_le_mul_of_nonneg_left hs (by positivity : 0 ≤ (2 : ℝ)⁻¹^(n+1))).trans
   rw [hsum,← mul_assoc,← mul_pow,inv_mul_cancel₀ (by norm_num : (2 : ℝ) ≠ 0),one_pow,one_mul]
-lemma finite_sign_event_indicator_integral {Ω : Type*} [MeasurableSpace Ω]
+lemma zi {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
+    (hξ : qM μ ξ) (m : ℕ) (P : (Fin m → ℝ) → Prop) :
     Prob μ {ω | P (fun j => ξ j.val ω)} =
       ∫ ω, if P (fun j => ξ j.val ω) then (1 : ℝ) else 0 ∂μ := by
   unfold Prob
-  rw [finite_sign_event_measure μ ξ hξ m P,finite_sign_integral μ ξ hξ m (fun a => if P a then (1 : ℝ) else 0)]
+  rw [qt μ ξ hξ m P,qp μ ξ hξ m (fun a => if P a then (1 : ℝ) else 0)]
   rw [← sum_filter]
   simp only [sum_const,nsmul_eq_mul,mul_one,ENNReal.toReal_mul,ENNReal.toReal_pow,
     ENNReal.toReal_inv,ENNReal.toReal_natCast,ENNReal.toReal_ofNat]
   exact mul_comm _ _
 lemma finite_sign_integral_mono {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ) (f g : (Fin m → ℝ) → ℝ)
-    (hfg : ∀ a ∈ signVectors m, f a ≤ g a) :
+    (hξ : qM μ ξ) (m : ℕ) (f g : (Fin m → ℝ) → ℝ)
+    (hfg : ∀ a ∈ qF m, f a ≤ g a) :
     (∫ ω, f (fun j => ξ j.val ω) ∂μ) ≤ ∫ ω, g (fun j => ξ j.val ω) ∂μ := by
-  rw [finite_sign_integral μ ξ hξ m f,finite_sign_integral μ ξ hξ m g]
+  rw [qp μ ξ hξ m f,qp μ ξ hξ m g]
   exact mul_le_mul_of_nonneg_left (sum_le_sum hfg) (by positivity)
-lemma integral_on_good_le_of_cube_averages {Ω : Type*} [MeasurableSpace Ω]
+lemma zh {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ)
+    (hξ : qM μ ξ) (n : ℕ)
     (G : (Fin (n+1) → ℝ) → Prop)
-    (hG : ∀ a b, sameSineFiber n a b → (G b ↔ G a))
+    (hG : ∀ a b, qK n a b → (G b ↔ G a))
     (g : (Fin (n+1) → ℝ) → ℝ) (K : ℝ) (hK : 0 ≤ K)
-    (hgood : ∀ a ∈ signVectors (n+1), G a → ∀ (m : ℕ)
-      (e : Fin m ≃ {j // j ∈ freeIndices n a}),
-      cubeAverage (fun x : Fin m → Bool =>
-        g (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) ≤ K) :
+    (hgood : ∀ a ∈ qF (n+1), G a → ∀ (m : ℕ)
+      (e : Fin m ≃ {j // j ∈ qI n a}),
+      qC (fun x : Fin m → Bool =>
+        g (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) ≤ K) :
     (∫ ω, if G (fun j => ξ j.val ω) then g (fun j => ξ j.val ω) else 0 ∂μ) ≤ K := by
-  rw [finite_sign_integral μ ξ hξ (n+1) (fun a => if G a then g a else 0)]
+  rw [qp μ ξ hξ (n+1) (fun a => if G a then g a else 0)]
   apply finite_average_le_of_sine_fiber_averages
   intro a ha
-  let m := Fintype.card {j // j ∈ freeIndices n a}
-  let e : Fin m ≃ {j // j ∈ freeIndices n a} := (Fintype.equivFin _).symm
+  let m := Fintype.card {j // j ∈ qI n a}
+  let e : Fin m ≃ {j // j ∈ qI n a} := (Fintype.equivFin _).symm
   rw [sine_fiber_average_eq_cubeAverage a ha e (fun b => if G b then g b else 0)]
   by_cases hGa : G a
   · have hf : (fun x : Fin m → Bool =>
-        if G (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) then
-          g (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) else 0) =
-        (fun x : Fin m → Bool => g (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) := by
+        if G (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) then
+          g (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) else 0) =
+        (fun x : Fin m → Bool => g (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1))) := by
       funext x
-      rw [if_pos ((hG a _ (fillFree_sameSineFiber n a _)).mpr hGa)]
+      rw [if_pos ((hG a _ (zQ n a _)).mpr hGa)]
     rw [hf]
     exact hgood a ha hGa m e
   · have hf : (fun x : Fin m → Bool =>
-        if G (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) then
-          g (fillFree n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) else 0) = (fun _ => 0) := by
+        if G (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) then
+          g (qg n a (fun j => if x (e.symm j) then (1 : ℝ) else -1)) else 0) = (fun _ => 0) := by
       funext x
       rw [if_neg (by
-        rw [hG a _ (fillFree_sameSineFiber n a _)]
+        rw [hG a _ (zQ n a _)]
         exact hGa)]
-    rw [hf,cubeAverage_const]
+    rw [hf,qs]
     exact hK
 lemma integral_good_bad_split {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ)
+    (hξ : qM μ ξ) (m : ℕ)
     (G : (Fin m → ℝ) → Prop) (g : (Fin m → ℝ) → ℝ) :
     (∫ ω, g (fun j => ξ j.val ω) ∂μ) =
       (∫ ω, if G (fun j => ξ j.val ω) then g (fun j => ξ j.val ω) else 0 ∂μ)+
       ∫ ω, if G (fun j => ξ j.val ω) then 0 else g (fun j => ξ j.val ω) ∂μ := by
-  rw [finite_sign_integral μ ξ hξ m g,finite_sign_integral μ ξ hξ m (fun a => if G a then g a else 0),
-    finite_sign_integral μ ξ hξ m (fun a => if G a then 0 else g a),← mul_add,← sum_add_distrib]
+  rw [qp μ ξ hξ m g,qp μ ξ hξ m (fun a => if G a then g a else 0),
+    qp μ ξ hξ m (fun a => if G a then 0 else g a),← mul_add,← sum_add_distrib]
   congr 1
   apply sum_congr rfl
   intro a _
   split_ifs <;> simp
 lemma integral_bad_bounded_le {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (m : ℕ)
+    (hξ : qM μ ξ) (m : ℕ)
     (G : (Fin m → ℝ) → Prop) (g : (Fin m → ℝ) → ℝ) (R : ℝ)
-    (hbound : ∀ a ∈ signVectors m, g a ≤ R) :
+    (hbound : ∀ a ∈ qF m, g a ≤ R) :
     (∫ ω, if G (fun j => ξ j.val ω) then 0 else g (fun j => ξ j.val ω) ∂μ) ≤
       R*Prob μ {ω | ¬G (fun j => ξ j.val ω)} := by
-  rw [finite_sign_event_indicator_integral μ ξ hξ m (fun a => ¬G a)]
-  have hp (a : Fin m → ℝ) (ha : a ∈ signVectors m) :
+  rw [zi μ ξ hξ m (fun a => ¬G a)]
+  have hp (a : Fin m → ℝ) (ha : a ∈ qF m) :
       (if G a then 0 else g a) ≤ R*(if ¬G a then (1 : ℝ) else 0) := by
     by_cases hGa : G a <;> simp only [hGa,not_true_eq_false,not_false_eq_true,ite_true,ite_false,mul_zero,mul_one]
     · exact le_refl _
     · exact hbound a ha
   apply (finite_sign_integral_mono μ ξ hξ m _ _ hp).trans_eq
-  have hi := finite_sign_integral μ ξ hξ m (fun a => if ¬G a then (1 : ℝ) else 0)
+  have hi := qp μ ξ hξ m (fun a => if ¬G a then (1 : ℝ) else 0)
   change (∫ ω, if ¬G (fun j => ξ j.val ω) then (1 : ℝ) else 0 ∂μ) = _ at hi
-  rw [finite_sign_integral μ ξ hξ m (fun a => R*(if ¬G a then (1 : ℝ) else 0))]
+  rw [qp μ ξ hξ m (fun a => R*(if ¬G a then (1 : ℝ) else 0))]
   calc
-    _ = R*((2 : ℝ)⁻¹^m*∑ a ∈ signVectors m, if ¬G a then (1 : ℝ) else 0) := by
+    _ = R*((2 : ℝ)⁻¹^m*∑ a ∈ qF m, if ¬G a then (1 : ℝ) else 0) := by
       rw [← mul_sum]
       ring
     _ = _ := congrArg (fun r : ℝ => R*r) hi.symm
@@ -9203,47 +9203,47 @@ open scoped BigOperators
 namespace Fluctuations.SignUnconditionalCountEstimates
 open SignFiberAverage SignActivityFiber SignPolynomialDivisibility FiniteCubeConvexTransport
 lemma bulk_overlap_of_large_degree (n : ℕ) (hn : 514 ≤ n) :
-    SignSineOccupancy.endpointCutoff ≤ Real.pi*n-SignSineOccupancy.endpointCutoff := by
+    SignSineOccupancy.qD ≤ Real.pi*n-SignSineOccupancy.qD := by
   have hn' : (514 : ℝ) ≤ n := by exact_mod_cast hn
   have hp := Real.two_le_pi
-  dsimp [SignSineOccupancy.endpointCutoff]
+  dsimp [SignSineOccupancy.qD]
   nlinarith [mul_le_mul_of_nonneg_left hn' Real.pi_pos.le]
 lemma actual_good_fiber_invariant (n : ℕ) (a b : Fin (n+1) → ℝ)
-    (hab : sameSineFiber n a b) :
-    (¬SignSineOccupancy.occupancyBad n b ∧ ¬SignConditionalRows.maskBad n b) ↔
-      (¬SignSineOccupancy.occupancyBad n a ∧ ¬SignConditionalRows.maskBad n a) := by
+    (hab : qK n a b) :
+    (¬SignSineOccupancy.zl n b ∧ ¬SignConditionalRows.maskBad n b) ↔
+      (¬SignSineOccupancy.zl n a ∧ ¬SignConditionalRows.maskBad n a) := by
   rw [occupancyBad_congr n a b hab,SignConditionalRows.maskBad_congr n a b hab]
 lemma actual_finite_discrepancy_eq (n : ℕ) (a : Fin (n+1) → ℝ) :
-    discrepancy (finiteCoefficientSequence n) n a =
-      (((coefficientPolynomial n (fun j => (a j : ℂ))).roots.filter
+    qR (qT n) n a =
+      (((qA n (fun j => (a j : ℂ))).roots.filter
         (fun z => ‖z‖ ≤ 1)).card : ℝ)-(n : ℝ)/2 := by
-  unfold discrepancy zeroCount
-  rw [randomPolynomial_finiteCoefficientSequence]
+  unfold qR zeroCount
+  rw [qu]
 lemma actual_finite_discrepancy_square_le (n : ℕ) (a : Fin (n+1) → ℝ) :
-    discrepancy (finiteCoefficientSequence n) n a ^ 2 ≤ (n : ℝ)^2/4 := by
-  have h := abs_discrepancy_le (finiteCoefficientSequence n) n a
+    qR (qT n) n a ^ 2 ≤ (n : ℝ)^2/4 := by
+  have h := abs_discrepancy_le (qT n) n a
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hs := (sq_le_sq₀ (abs_nonneg _) (by positivity : (0 : ℝ) ≤ n/2)).mpr h
   rw [sq_abs] at hs
   nlinarith
 theorem exists_actual_combined_bad_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ C : ℝ, 0 < C ∧ ∃ n0 : ℕ, 514 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
-      Prob μ {ω | ¬(¬SignSineOccupancy.occupancyBad n (fun j => ξ j.val ω) ∧
+      Prob μ {ω | ¬(¬SignSineOccupancy.zl n (fun j => ξ j.val ω) ∧
         ¬SignConditionalRows.maskBad n (fun j => ξ j.val ω))} ≤ C*(n : ℝ)^(-3 : ℝ) := by
   obtain ⟨C,hC,n0,htail⟩ := SignSineOccupancy.exists_occupancy_tail μ ξ hξ
   refine ⟨C+48*(128*Real.pi+1)*2048^4,by positivity,max n0 514,le_max_right _ _,?_⟩
   intro n hn
   have hn0 : n0 ≤ n := (le_max_left _ _).trans hn
   have hnn : 0 < n := by have := (le_max_right n0 514).trans hn; omega
-  have he : {ω | ¬(¬SignSineOccupancy.occupancyBad n (fun j => ξ j.val ω) ∧
+  have he : {ω | ¬(¬SignSineOccupancy.zl n (fun j => ξ j.val ω) ∧
         ¬SignConditionalRows.maskBad n (fun j => ξ j.val ω))} =
-      {ω | SignSineOccupancy.occupancyBad n (fun j => ξ j.val ω)} ∪
+      {ω | SignSineOccupancy.zl n (fun j => ξ j.val ω)} ∪
         {ω | SignConditionalRows.maskBad n (fun j => ξ j.val ω)} := by ext ω; simp only [Set.mem_union,Set.mem_ofPred_eq]; tauto
   rw [he]
   have hu := measureReal_union_le (μ := μ)
-    {ω | SignSineOccupancy.occupancyBad n (fun j => ξ j.val ω)}
+    {ω | SignSineOccupancy.zl n (fun j => ξ j.val ω)}
     {ω | SignConditionalRows.maskBad n (fun j => ξ j.val ω)}
   apply hu.trans
   have ht := add_le_add (htail n hn0)
@@ -9253,29 +9253,29 @@ theorem exists_actual_combined_bad_tail {Ω : Type*} [MeasurableSpace Ω]
   ring
 theorem exists_actual_unconditional_count_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ Cs Cb : ℝ, 0 < Cs ∧ 0 < Cb ∧ ∃ n0 : ℕ, 514 ≤ n0 ∧
       ∀ n : ℕ, n0 ≤ n → ∀ δ t : ℝ, 0 < δ → 0 ≤ t →
-      Prob μ {ω | 1+6*SignSineOccupancy.localThreshold n+
-        3*Cs*((n : ℝ)*δ+Real.sqrt n)+16*t < |discrepancy ξ n ω|} ≤
+      Prob μ {ω | 1+6*SignSineOccupancy.qf n+
+        3*Cs*((n : ℝ)*δ+Real.sqrt n)+16*t < |qR ξ n ω|} ≤
       (32*Real.exp 81)*Real.exp (-(t^2*δ^2)/
-        (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1))))+
+        (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1))))+
           Cb*(n : ℝ)^(-3 : ℝ) := by
   obtain ⟨Cs,hCs,htail⟩ := SignClippedConvexity.exists_actual_good_fiber_count_tail
   obtain ⟨Cb,hCb,n0,hn0,hbad⟩ := exists_actual_combined_bad_tail μ ξ hξ
   refine ⟨Cs,Cb,hCs,hCb,n0,hn0,?_⟩
   intro n hn δ t hδ ht
   let G : (Fin (n+1) → ℝ) → Prop := fun a =>
-    ¬SignSineOccupancy.occupancyBad n a ∧ ¬SignConditionalRows.maskBad n a
+    ¬SignSineOccupancy.zl n a ∧ ¬SignConditionalRows.maskBad n a
   let : DecidablePred G := fun a => Classical.propDecidable (G a)
-  let T := 1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n)+16*t
+  let T := 1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n)+16*t
   let g : (Fin (n+1) → ℝ) → ℝ := fun a =>
-    if T < |discrepancy (finiteCoefficientSequence n) n a| then 1 else 0
+    if T < |qR (qT n) n a| then 1 else 0
   let K := (32*Real.exp 81)*Real.exp (-(t^2*δ^2)/
-    (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1))))
+    (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1))))
   have hnn : 0 < n := by omega
   have hg : (∫ ω, if G (fun j => ξ j.val ω) then g (fun j => ξ j.val ω) else 0 ∂μ) ≤ K := by
-    apply integral_on_good_le_of_cube_averages μ ξ hξ n G
+    apply zh μ ξ hξ n G
       (actual_good_fiber_invariant n) g K (by dsimp only [K]; positivity)
     intro a ha hGa m e
     have he := htail n a m e hnn ha hGa.1 hGa.2 (bulk_overlap_of_large_degree n (hn0.trans hn)) δ t hδ ht
@@ -9285,39 +9285,39 @@ theorem exists_actual_unconditional_count_tail {Ω : Type*} [MeasurableSpace Ω]
     dsimp only [g]
     split_ifs <;> norm_num)
   have hs := integral_good_bad_split μ ξ hξ (n+1) G g
-  have hf := finite_sign_event_indicator_integral μ ξ hξ (n+1)
-    (fun a => T < |discrepancy (finiteCoefficientSequence n) n a|)
-  have hprob : Prob μ {ω | T < |discrepancy ξ n ω|} = ∫ ω, g (fun j => ξ j.val ω) ∂μ := by
-    simpa only [g,discrepancy_finiteCoefficientSequence] using hf
-  change Prob μ {ω | T < |discrepancy ξ n ω|} ≤ K+Cb*(n : ℝ)^(-3 : ℝ)
+  have hf := zi μ ξ hξ (n+1)
+    (fun a => T < |qR (qT n) n a|)
+  have hprob : Prob μ {ω | T < |qR ξ n ω|} = ∫ ω, g (fun j => ξ j.val ω) ∂μ := by
+    simpa only [g,qh] using hf
+  change Prob μ {ω | T < |qR ξ n ω|} ≤ K+Cb*(n : ℝ)^(-3 : ℝ)
   rw [hprob,hs]
   apply add_le_add hg
   apply hb.trans
   simpa only [G,one_mul] using hbad n hn
 theorem exists_actual_unconditional_count_second_moment {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ Cs Cb : ℝ, 0 < Cs ∧ 0 < Cb ∧ ∃ n0 : ℕ, 514 ≤ n0 ∧
       ∀ n : ℕ, n0 ≤ n → ∀ δ : ℝ, 0 < δ →
-      (∫ ω, discrepancy ξ n ω ^ 2 ∂μ) ≤
-      2*(1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
+      (∫ ω, qR ξ n ω ^ 2 ∂μ) ≤
+      2*(1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
         (65536*(1+32*Real.exp 81)*80*Real.pi)*((n : ℝ)+1)*
-          ((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2+
+          ((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2+
             ((n : ℝ)^2/4)*(Cb*(n : ℝ)^(-3 : ℝ)) := by
   obtain ⟨Cs,hCs,hmoment⟩ := SignConditionalCountMoments.exists_actual_good_fiber_count_second_moment
   obtain ⟨Cb,hCb,n0,hn0,hbad⟩ := exists_actual_combined_bad_tail μ ξ hξ
   refine ⟨Cs,Cb,hCs,hCb,n0,hn0,?_⟩
   intro n hn δ hδ
   let G : (Fin (n+1) → ℝ) → Prop := fun a =>
-    ¬SignSineOccupancy.occupancyBad n a ∧ ¬SignConditionalRows.maskBad n a
+    ¬SignSineOccupancy.zl n a ∧ ¬SignConditionalRows.maskBad n a
   let : DecidablePred G := fun a => Classical.propDecidable (G a)
-  let g : (Fin (n+1) → ℝ) → ℝ := fun a => discrepancy (finiteCoefficientSequence n) n a^2
-  let K := 2*(1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
+  let g : (Fin (n+1) → ℝ) → ℝ := fun a => qR (qT n) n a^2
+  let K := 2*(1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
     (65536*(1+32*Real.exp 81)*80*Real.pi)*((n : ℝ)+1)*
-      ((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2
+      ((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2
   have hnn : 0 < n := by omega
   have hg : (∫ ω, if G (fun j => ξ j.val ω) then g (fun j => ξ j.val ω) else 0 ∂μ) ≤ K := by
-    apply integral_on_good_le_of_cube_averages μ ξ hξ n G
+    apply zh μ ξ hξ n G
       (actual_good_fiber_invariant n) g K (by dsimp only [K]; positivity)
     intro a ha hGa m e
     have he := hmoment n a m e hnn ha hGa.1 hGa.2 (bulk_overlap_of_large_degree n (hn0.trans hn)) δ hδ
@@ -9325,9 +9325,9 @@ theorem exists_actual_unconditional_count_second_moment {Ω : Type*} [Measurable
   have hb := integral_bad_bounded_le μ ξ hξ (n+1) G g ((n : ℝ)^2/4)
     (fun a _ => actual_finite_discrepancy_square_le n a)
   have hs := integral_good_bad_split μ ξ hξ (n+1) G g
-  have he : (∫ ω, discrepancy ξ n ω^2 ∂μ) = ∫ ω, g (fun j => ξ j.val ω) ∂μ := by
-    simp only [g,discrepancy_finiteCoefficientSequence]
-  change (∫ ω, discrepancy ξ n ω^2 ∂μ) ≤ K+((n : ℝ)^2/4)*(Cb*(n : ℝ)^(-3 : ℝ))
+  have he : (∫ ω, qR ξ n ω^2 ∂μ) = ∫ ω, g (fun j => ξ j.val ω) ∂μ := by
+    simp only [g,qh]
+  change (∫ ω, qR ξ n ω^2 ∂μ) ≤ K+((n : ℝ)^2/4)*(Cb*(n : ℝ)^(-3 : ℝ))
   rw [he,hs]
   apply add_le_add hg
   apply hb.trans
@@ -9342,7 +9342,7 @@ open Filter MeasureTheory ProbabilityTheory
 open scoped Topology
 namespace Fluctuations.SignCountOptimization
 open SignUnconditionalCountEstimates
-lemma quartic_scale_identities (x : ℝ) (hx : 0 ≤ x) :
+lemma zY (x : ℝ) (hx : 0 ≤ x) :
     (Real.sqrt (Real.sqrt x))^2 = Real.sqrt x ∧
     (Real.sqrt (Real.sqrt x))^4 = x ∧
     (Real.sqrt (Real.sqrt x))^3 = x^(3/4 : ℝ) ∧
@@ -9365,22 +9365,22 @@ lemma log_shift_le_four_sqrt (x : ℝ) (hx : 1 ≤ x) : Real.log (x+2) ≤ 4*Rea
     rw [mul_pow,Real.sq_sqrt (by linarith : 0 ≤ x)]
     nlinarith
   linarith
-lemma threshold_constant_pos :
-    0 < 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2 := by
-  have hr := SignSineOccupancy.evaluationRadius_pos
+lemma zD :
+    0 < 2*(SignSineOccupancy.qX+2)/Real.log 2 := by
+  have hr := SignSineOccupancy.zO
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
   positivity
 lemma localThreshold_eq_log (n : ℕ) :
-    SignSineOccupancy.localThreshold n =
-      (2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2)*Real.log ((n : ℝ)+2) := by
-  dsimp [SignSineOccupancy.localThreshold,SignSineOccupancy.jensenScale]
+    SignSineOccupancy.qf n =
+      (2*(SignSineOccupancy.qX+2)/Real.log 2)*Real.log ((n : ℝ)+2) := by
+  dsimp [SignSineOccupancy.qf,SignSineOccupancy.zn]
   ring
-lemma localThreshold_and_ceil_bound (n : ℕ) (hlog : 1 ≤ Real.log ((n : ℝ)+2)) :
-    0 ≤ SignSineOccupancy.localThreshold n ∧
-    (Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1 ≤
-      (2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2+2)*Real.log ((n : ℝ)+2) := by
-  have hc := threshold_constant_pos
-  have hH : 0 ≤ SignSineOccupancy.localThreshold n := by rw [localThreshold_eq_log]; positivity
+lemma zb (n : ℕ) (hlog : 1 ≤ Real.log ((n : ℝ)+2)) :
+    0 ≤ SignSineOccupancy.qf n ∧
+    (Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1 ≤
+      (2*(SignSineOccupancy.qX+2)/Real.log 2+2)*Real.log ((n : ℝ)+2) := by
+  have hc := zD
+  have hH : 0 ≤ SignSineOccupancy.qf n := by rw [localThreshold_eq_log]; positivity
   refine ⟨hH,?_⟩
   have hceil := Nat.ceil_lt_add_one hH
   rw [localThreshold_eq_log] at hceil ⊢
@@ -9388,16 +9388,16 @@ lemma localThreshold_and_ceil_bound (n : ℕ) (hlog : 1 ≤ Real.log ((n : ℝ)+
 lemma smoothing_threshold_bound (n : ℕ) (hn : 1 ≤ (n : ℝ))
     (C : ℝ) (hC : 0 ≤ C)
     (s : ℝ) (hs : 1 ≤ s) :
-    1+6*SignSineOccupancy.localThreshold n+
+    1+6*SignSineOccupancy.qf n+
       3*C*((n : ℝ)*(s/Real.sqrt (Real.sqrt n))+Real.sqrt n) ≤
-    (1+24*(2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2)+6*C)*
+    (1+24*(2*(SignSineOccupancy.qX+2)/Real.log 2)+6*C)*
       ((Real.sqrt (Real.sqrt n))^3*s) := by
   let q := Real.sqrt (Real.sqrt (n : ℝ))
   have hq0 : 0 < q := by dsimp [q]; positivity
   have hq : 1 ≤ q := by
     dsimp [q]
     exact Real.one_le_sqrt.mpr (Real.one_le_sqrt.mpr hn)
-  obtain ⟨hq2,hq4,_,_⟩ := quartic_scale_identities (n : ℝ) (by linarith)
+  obtain ⟨hq2,hq4,_,_⟩ := zY (n : ℝ) (by linarith)
   change q^2 = Real.sqrt (n : ℝ) at hq2
   change q^4 = (n : ℝ) at hq4
   have hnd : (n : ℝ)*(s/q) = q^3*s := by rw [← hq4]; field_simp
@@ -9409,9 +9409,9 @@ lemma smoothing_threshold_bound (n : ℕ) (hn : 1 ≤ (n : ℝ))
   have hscale : 1 ≤ q^3*s := by nlinarith [sq_nonneg (q-1)]
   have hlogb := log_shift_le_four_sqrt (n : ℝ) hn
   rw [← hq2] at hlogb
-  have hc := threshold_constant_pos
+  have hc := zD
   rw [localThreshold_eq_log]
-  change 1+6*((2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2)*Real.log ((n : ℝ)+2))+
+  change 1+6*((2*(SignSineOccupancy.qX+2)/Real.log 2)*Real.log ((n : ℝ)+2))+
     3*C*((n : ℝ)*(s/q)+Real.sqrt n) ≤ _
   rw [hnd]
   have hroot : Real.sqrt (n : ℝ) ≤ q^3*s := hq2.symm.trans_le hqscale
@@ -9421,37 +9421,37 @@ lemma smoothing_threshold_bound (n : ℕ) (hn : 1 ≤ (n : ℝ))
   nlinarith
 lemma actual_tail_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
     (hlog : 1 ≤ Real.log ((n : ℝ)+2)) :
-    let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+    let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
     let D := 128*80*Real.pi*(h+2)
     let b := Real.sqrt (3*D)
     let q := Real.sqrt (Real.sqrt (n : ℝ))
     let r := Real.sqrt (Real.log ((n : ℝ)+2))
     Real.exp (-((b*q^3*r)^2*(r/q)^2)/
-      (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)))) ≤
+      (64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)))) ≤
       (n : ℝ)^(-3 : ℝ) := by
   dsimp only
-  let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+  let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
   let D := 128*80*Real.pi*(h+2)
   let b := Real.sqrt (3*D)
   let q := Real.sqrt (Real.sqrt (n : ℝ))
   let r := Real.sqrt (Real.log ((n : ℝ)+2))
   let l := Real.log ((n : ℝ)+2)
-  let d := 64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1))
-  have hh : 0 < h := threshold_constant_pos
+  let d := 64*((n : ℝ)+1)*(80*Real.pi*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1))
+  have hh : 0 < h := zD
   have hD : 0 < D := by dsimp only [D]; positivity
   have hn0 : (0 : ℝ) < n := by linarith
   have hq : 0 < q := by dsimp only [q]; positivity
   have hl : 0 < l := by dsimp only [l]; linarith
   have hr2 : r^2 = l := Real.sq_sqrt hl.le
-  have hq4 : q^4 = (n : ℝ) := (quartic_scale_identities (n : ℝ) hn0.le).2.1
+  have hq4 : q^4 = (n : ℝ) := (zY (n : ℝ) hn0.le).2.1
   have hb2 : b^2 = 3*D := Real.sq_sqrt (by positivity)
   have hd : 0 < d := by dsimp only [d]; positivity
-  have hceil := (localThreshold_and_ceil_bound n hlog).2
-  change (Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1 ≤ (h+2)*l at hceil
+  have hceil := (zb n hlog).2
+  change (Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1 ≤ (h+2)*l at hceil
   have hdl : d ≤ D*(n : ℝ)*l := by
     dsimp only [d,D]
     have hx1 : (n : ℝ)+1 ≤ 2*n := by linarith
-    have h1 := mul_le_mul hx1 hceil (by positivity : 0 ≤ (Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1) (by positivity : (0 : ℝ) ≤ 2*n)
+    have h1 := mul_le_mul hx1 hceil (by positivity : 0 ≤ (Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1) (by positivity : (0 : ℝ) ≤ 2*n)
     nlinarith [mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 64*80*Real.pi)]
   have hnum : (b*q^3*r)^2*(r/q)^2 = 3*D*(n : ℝ)*l^2 := by
     rw [div_pow]
@@ -9470,16 +9470,16 @@ lemma actual_tail_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
   linarith
 theorem exists_eventual_actual_tail {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       Prob μ {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) <
-        |discrepancy ξ n ω|} ≤ C*(n : ℝ)^(-3 : ℝ) := by
+        |qR ξ n ω|} ≤ C*(n : ℝ)^(-3 : ℝ) := by
   obtain ⟨Cs,Cb,hCs,hCb,n0,hn0,htail⟩ := exists_actual_unconditional_count_tail μ ξ hξ
-  let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+  let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
   let D := 128*80*Real.pi*(h+2)
   let b := Real.sqrt (3*D)
   let A := 1+24*h+6*Cs+16*b
-  have hh : 0 < h := threshold_constant_pos
+  have hh : 0 < h := zD
   have hD : 0 < D := by dsimp only [D]; positivity
   have hb : 0 < b := by dsimp only [b]; positivity
   refine ⟨A,32*Real.exp 81+Cb,by dsimp only [A]; positivity,by positivity,?_⟩
@@ -9495,10 +9495,10 @@ theorem exists_eventual_actual_tail {Ω : Type*} [MeasurableSpace Ω]
   have hq : 0 < q := by dsimp only [q]; positivity
   have hr : 0 < r := by dsimp only [r]; positivity
   have hr1 : 1 ≤ r := Real.one_le_sqrt.mpr hlog
-  have hscale := (quartic_scale_identities (n : ℝ) (by linarith)).2.2.1
+  have hscale := (zY (n : ℝ) (by linarith)).2.2.1
   change q^3 = (n : ℝ)^(3/4 : ℝ) at hscale
   have hthreshold := smoothing_threshold_bound n hn1 Cs hCs.le r hr1
-  have hthreshold' : 1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*(r/q)+Real.sqrt n)+16*(b*q^3*r) ≤
+  have hthreshold' : 1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*(r/q)+Real.sqrt n)+16*(b*q^3*r) ≤
       A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) := by
     rw [← hscale]
     dsimp only [A]
@@ -9506,8 +9506,8 @@ theorem exists_eventual_actual_tail {Ω : Type*} [MeasurableSpace Ω]
     change _ ≤ (1+24*h+6*Cs)*(q^3*r) at hthreshold
     nlinarith
   have hp := measureReal_mono (μ := μ) (show
-      {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |discrepancy ξ n ω|} ⊆
-      {ω | 1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*(r/q)+Real.sqrt n)+16*(b*q^3*r) < |discrepancy ξ n ω|} from
+      {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |qR ξ n ω|} ⊆
+      {ω | 1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*(r/q)+Real.sqrt n)+16*(b*q^3*r) < |qR ξ n ω|} from
       fun ω hω => lt_of_le_of_lt hthreshold' hω)
   apply hp.trans
   apply (htail n hn (r/q) (b*q^3*r) (by positivity) (by positivity)).trans
@@ -9518,18 +9518,18 @@ theorem exists_eventual_actual_tail {Ω : Type*} [MeasurableSpace Ω]
 set_option maxHeartbeats 800000 in
 lemma actual_second_moment_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
     (hlog : 1 ≤ Real.log ((n : ℝ)+2)) (Cs Cb : ℝ) (hCs : 0 ≤ Cs) (hCb : 0 ≤ Cb) :
-    let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+    let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
     let B := 1+24*h+6*Cs
     let K := 65536*(1+32*Real.exp 81)*80*Real.pi
     let q := Real.sqrt (Real.sqrt (n : ℝ))
     let r := Real.sqrt (Real.log ((n : ℝ)+2))
     let δ := Real.sqrt r/q
-    2*(1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
-      K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2+
+    2*(1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
+      K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2+
         ((n : ℝ)^2/4)*(Cb*(n : ℝ)^(-3 : ℝ)) ≤
     (2*B^2+2*K*(h+2)+Cb)*((n : ℝ)^(3/2 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) := by
   dsimp only
-  let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+  let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
   let B := 1+24*h+6*Cs
   let K := 65536*(1+32*Real.exp 81)*80*Real.pi
   let q := Real.sqrt (Real.sqrt (n : ℝ))
@@ -9537,7 +9537,7 @@ lemma actual_second_moment_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
   let s := Real.sqrt r
   let δ := s/q
   let l := Real.log ((n : ℝ)+2)
-  have hh : 0 < h := threshold_constant_pos
+  have hh : 0 < h := zD
   have hB : 0 < B := by dsimp only [B]; positivity
   have hK : 0 < K := by dsimp only [K]; positivity
   have hn0 : (0 : ℝ) < n := by linarith
@@ -9549,24 +9549,24 @@ lemma actual_second_moment_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
   have hs2 : s^2 = r := Real.sq_sqrt hr.le
   have hr2 : r^2 = l := Real.sq_sqrt (by linarith)
   have hδ : 0 < δ := by dsimp only [δ]; positivity
-  obtain ⟨_,hq4,_,hq6⟩ := quartic_scale_identities (n : ℝ) hn0.le
+  obtain ⟨_,hq4,_,hq6⟩ := zY (n : ℝ) hn0.le
   change q^4 = (n : ℝ) at hq4
   change q^6 = (n : ℝ)^(3/2 : ℝ) at hq6
   have ht := smoothing_threshold_bound n hn Cs hCs s hs1
-  change 1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n) ≤ B*(q^3*s) at ht
-  have ht0 : 0 ≤ 1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n) := by
-    have hH := (localThreshold_and_ceil_bound n hlog).1
+  change 1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n) ≤ B*(q^3*s) at ht
+  have ht0 : 0 ≤ 1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n) := by
+    have hH := (zb n hlog).1
     positivity
   have hts := (sq_le_sq₀ ht0 (by positivity : 0 ≤ B*(q^3*s))).mpr ht
-  have hts' : (1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2 ≤ B^2*q^6*r := by
+  have hts' : (1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2 ≤ B^2*q^6*r := by
     convert! hts using 1
     rw [mul_pow,mul_pow,hs2]
     ring
-  have hceil := (localThreshold_and_ceil_bound n hlog).2
-  change (Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1 ≤ (h+2)*l at hceil
+  have hceil := (zb n hlog).2
+  change (Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1 ≤ (h+2)*l at hceil
   have hn1 : (n : ℝ)+1 ≤ 2*n := by linarith
-  have hprod := mul_le_mul hn1 hceil (by positivity : 0 ≤ (Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1) (by positivity : (0 : ℝ) ≤ 2*n)
-  have hframe : (((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1))/δ^2 ≤ 2*(h+2)*q^6*r := by
+  have hprod := mul_le_mul hn1 hceil (by positivity : 0 ≤ (Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1) (by positivity : (0 : ℝ) ≤ 2*n)
+  have hframe : (((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1))/δ^2 ≤ 2*(h+2)*q^6*r := by
     apply (div_le_iff₀ (sq_pos_of_pos hδ)).mpr
     apply hprod.trans_eq
     change (2*(n : ℝ))*((h+2)*l) = (2*(h+2)*q^6*r)*(s/q)^2
@@ -9586,12 +9586,12 @@ lemma actual_second_moment_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
     have he := mul_le_mul_of_nonneg_left hbad hCb
     have ht' := mul_le_mul_of_nonneg_left htarg hCb
     nlinarith [mul_nonneg hCb (Real.rpow_nonneg hn0.le (-3 : ℝ))]
-  change 2*(1+6*SignSineOccupancy.localThreshold n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
-    K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2+
+  change 2*(1+6*SignSineOccupancy.qf n+3*Cs*((n : ℝ)*δ+Real.sqrt n))^2+
+    K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2+
     ((n : ℝ)^2/4)*(Cb*(n : ℝ)^(-3 : ℝ)) ≤ (2*B^2+2*K*(h+2)+Cb)*((n : ℝ)^(3/2 : ℝ)*r)
   rw [← hq6]
-  have hfr : K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1)/δ^2 =
-      K*((((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.localThreshold n) : ℝ)+1))/δ^2) := by ring
+  have hfr : K*((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1)/δ^2 =
+      K*((((n : ℝ)+1)*((Nat.ceil (SignSineOccupancy.qf n) : ℝ)+1))/δ^2) := by ring
   rw [hfr]
   calc
     _ ≤ 2*(B^2*q^6*r)+K*(2*(h+2)*q^6*r)+Cb*(q^6*r) :=
@@ -9599,15 +9599,15 @@ lemma actual_second_moment_smoothing_estimate (n : ℕ) (hn : 1 ≤ (n : ℝ))
     _ = _ := by ring
 theorem exists_eventual_actual_second_moment {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      (∫ ω, discrepancy ξ n ω^2 ∂μ) ≤
+      (∫ ω, qR ξ n ω^2 ∂μ) ≤
         C*((n : ℝ)^(3/2 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) := by
   obtain ⟨Cs,Cb,hCs,hCb,n0,hn0,hmoment⟩ := exists_actual_unconditional_count_second_moment μ ξ hξ
-  let h := 2*(SignSineOccupancy.evaluationRadius+2)/Real.log 2
+  let h := 2*(SignSineOccupancy.qX+2)/Real.log 2
   let B := 1+24*h+6*Cs
   let K := 65536*(1+32*Real.exp 81)*80*Real.pi
-  have hh : 0 < h := threshold_constant_pos
+  have hh : 0 < h := zD
   refine ⟨2*B^2+2*K*(h+2)+Cb,by dsimp only [K]; positivity,?_⟩
   have htop : Tendsto (fun n : ℕ => (n : ℝ)+2) atTop atTop :=
     tendsto_atTop_mono (fun n => by linarith : ∀ n : ℕ, (n : ℝ) ≤ (n : ℝ)+2) tendsto_natCast_atTop_atTop
@@ -9639,20 +9639,20 @@ lemma shifted_log_scale_lower_bound (n : ℕ) (hn : 1 ≤ n) (p : ℝ) (hp : 0 �
   exact hs.trans (le_mul_of_one_le_left (Real.sqrt_nonneg _) hr)
 lemma native_second_moment_le_quarter_degree {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) (n : ℕ) :
-    (∫ ω, discrepancy ξ n ω^2 ∂μ) ≤ (n : ℝ)^2/4 := by
+    (hξ : qM μ ξ) (n : ℕ) :
+    (∫ ω, qR ξ n ω^2 ∂μ) ≤ (n : ℝ)^2/4 := by
   have he := finite_sign_integral_mono μ ξ hξ (n+1)
-    (fun a => discrepancy (finiteCoefficientSequence n) n a^2)
+    (fun a => qR (qT n) n a^2)
     (fun _ => (n : ℝ)^2/4)
     (fun a _ => SignUnconditionalCountEstimates.actual_finite_discrepancy_square_le n a)
-  simpa only [discrepancy_finiteCoefficientSequence,integral_const,probReal_univ,one_smul] using he
+  simpa only [qh,integral_const,probReal_univ,one_smul] using he
 theorem exists_actual_all_degree_count_rate {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (ξ : ℕ → Ω → ℝ)
-    (hξ : IsRademacherSequence μ ξ) :
+    (hξ : qM μ ξ) :
     ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ n : ℕ, 1 ≤ n →
       Prob μ {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) <
-        |discrepancy ξ n ω|} ≤ C*(n : ℝ)^(-3 : ℝ) ∧
-      (∫ ω, discrepancy ξ n ω^2 ∂μ) ≤
+        |qR ξ n ω|} ≤ C*(n : ℝ)^(-3 : ℝ) ∧
+      (∫ ω, qR ξ n ω^2 ∂μ) ≤
         C*((n : ℝ)^(3/2 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) := by
   obtain ⟨At,Ct,hAt,hCt,ht⟩ := exists_eventual_actual_tail μ ξ hξ
   obtain ⟨Cm,hCm,hm⟩ := exists_eventual_actual_second_moment μ ξ hξ
@@ -9687,8 +9687,8 @@ theorem exists_actual_all_degree_count_rate {Ω : Type*} [MeasurableSpace Ω]
   · obtain ⟨htn,hmn⟩ := hN n hlarge
     constructor
     · have he := measureReal_mono (μ := μ) (show
-        {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |discrepancy ξ n ω|} ⊆
-        {ω | At*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |discrepancy ξ n ω|} from
+        {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |qR ξ n ω|} ⊆
+        {ω | At*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |qR ξ n ω|} from
         fun ω hω => lt_of_le_of_lt (mul_le_mul_of_nonneg_right hAA (by positivity)) hω)
       exact he.trans (htn.trans (mul_le_mul_of_nonneg_right hCCt (Real.rpow_nonneg hn0.le _)))
     · apply hmn.trans
@@ -9702,7 +9702,7 @@ theorem exists_actual_all_degree_count_rate {Ω : Type*} [MeasurableSpace Ω]
       rw [he] at hm1
       linarith
     constructor
-    · have he : {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |discrepancy ξ n ω|} = ∅ := by
+    · have he : {ω | A*((n : ℝ)^(3/4 : ℝ)*Real.sqrt (Real.log ((n : ℝ)+2))) < |qR ξ n ω|} = ∅ := by
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro ω hω
         have hd := abs_discrepancy_le ξ n ω
@@ -9728,16 +9728,16 @@ open Filter MeasureTheory ProbabilityTheory
 open scoped Topology
 namespace Fluctuations
 variable {Ω : Type*} [MeasurableSpace Ω]
-def signFluctuationScale (n : ℕ) : ℝ :=
+def qj (n : ℕ) : ℝ :=
   Real.rpow (n : ℝ) (3 / 4 : ℝ) * Real.sqrt (Real.log ((n : ℝ) + 2))
 theorem signRate (μ : Measure Ω) [IsProbabilityMeasure μ]
-    (ξ : ℕ → Ω → ℝ) (hξ : IsRademacherSequence μ ξ) :
+    (ξ : ℕ → Ω → ℝ) (hξ : qM μ ξ) :
     ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ n : ℕ, 1 ≤ n →
-      Prob μ {ω | A * signFluctuationScale n < |discrepancy ξ n ω|} ≤
+      Prob μ {ω | A * qj n < |qR ξ n ω|} ≤
         C * Real.rpow (n : ℝ) (-3 : ℝ) ∧
-      (∫ ω, discrepancy ξ n ω ^ 2 ∂μ) ≤
+      (∫ ω, qR ξ n ω ^ 2 ∂μ) ≤
         C * Real.rpow (n : ℝ) (3 / 2 : ℝ) * Real.sqrt (Real.log ((n : ℝ) + 2)) := by
-  simpa only [signFluctuationScale,Real.rpow_eq_pow,mul_assoc] using
+  simpa only [qj,Real.rpow_eq_pow,mul_assoc] using
     SignAllDegreeCountRate.exists_actual_all_degree_count_rate μ ξ hξ
 end Fluctuations
 end
@@ -9750,15 +9750,15 @@ open scoped ENNReal Topology
 namespace Fluctuations
 universe u
 namespace SignsAnyCoupling
-instance isProbabilityMeasure_rademacherLaw : IsProbabilityMeasure rademacherLaw :=
+instance isProbabilityMeasure_rademacherLaw : IsProbabilityMeasure qS :=
   ⟨by
-    norm_num [rademacherLaw]
+    norm_num [qS]
     exact ENNReal.inv_two_add_inv_two⟩
 theorem coordinate_isRademacherSequence :
-    IsRademacherSequence (Measure.infinitePi fun _ : ℕ => rademacherLaw)
+    qM (Measure.infinitePi fun _ : ℕ => qS)
       (fun j (ω : ℕ → ℝ) => ω j) := by
   have hmap (j : ℕ) : Measure.map (fun ω : ℕ → ℝ => ω j)
-      (Measure.infinitePi fun _ : ℕ => rademacherLaw) = rademacherLaw :=
+      (Measure.infinitePi fun _ : ℕ => qS) = qS :=
     Measure.infinitePi_map_eval _ j
   exact ⟨⟨fun j => (measurable_pi_apply j).aemeasurable,
     iIndepFun_infinitePi (X := fun _ x => x) (fun _ => measurable_id),
@@ -9766,14 +9766,14 @@ theorem coordinate_isRademacherSequence :
       by rw [hmap, hmap]⟩⟩, hmap 0⟩
 theorem measure_signVector_mem {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] (n : ℕ) (Y : Fin (n + 1) → Ω → ℝ) (hind : iIndepFun Y μ)
-    (hlaw : ∀ j, HasLaw (Y j) rademacherLaw μ) (T : Set (Fin (n + 1) → ℝ)) :
+    (hlaw : ∀ j, HasLaw (Y j) qS μ) (T : Set (Fin (n + 1) → ℝ)) :
     μ {ω | (fun j => Y j ω) ∈ T} =
-      Measure.pi (fun _ : Fin (n + 1) => rademacherLaw)
-        (T ∩ ↑(SignPolynomialDivisibility.signVectors (n + 1))) := by
-  set S : Set (Fin (n + 1) → ℝ) := ↑(SignPolynomialDivisibility.signVectors (n + 1)) with hSdef
+      Measure.pi (fun _ : Fin (n + 1) => qS)
+        (T ∩ ↑(SignPolynomialDivisibility.qF (n + 1))) := by
+  set S : Set (Fin (n + 1) → ℝ) := ↑(SignPolynomialDivisibility.qF (n + 1)) with hSdef
   have hX : AEMeasurable (fun ω j => Y j ω) μ :=
     aemeasurable_pi_lambda _ fun j => (hlaw j).aemeasurable
-  have hmap : μ.map (fun ω j => Y j ω) = Measure.pi (fun _ : Fin (n + 1) => rademacherLaw) := by
+  have hmap : μ.map (fun ω j => Y j ω) = Measure.pi (fun _ : Fin (n + 1) => qS) := by
     rw [hind.map_fun_eq_pi_map fun j => (hlaw j).aemeasurable]
     congr 1
     funext j
@@ -9781,15 +9781,15 @@ theorem measure_signVector_mem {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
   have hS : ∀ᵐ ω ∂μ, (fun j => Y j ω) ∈ S := by
     have hj : ∀ j, ∀ᵐ ω ∂μ, Y j ω = 1 ∨ Y j ω = -1 := by
       intro j
-      have hs : ∀ᵐ x ∂rademacherLaw, x = 1 ∨ x = -1 := by
-        simp [rademacherLaw]
+      have hs : ∀ᵐ x ∂qS, x = 1 ∨ x = -1 := by
+        simp [qS]
       rw [← (hlaw j).map_eq] at hs
       exact ae_of_ae_map (hlaw j).aemeasurable hs
     filter_upwards [ae_all_iff.mpr hj] with ω hω
     rw [hSdef, Finset.mem_coe, SignPolynomialDivisibility.mem_signVectors]
     exact hω
   have hTS : MeasurableSet (T ∩ S) :=
-    ((SignPolynomialDivisibility.signVectors (n + 1)).finite_toSet.subset
+    ((SignPolynomialDivisibility.qF (n + 1)).finite_toSet.subset
       Set.inter_subset_right).measurableSet
   calc μ {ω | (fun j => Y j ω) ∈ T} = μ ((fun ω j => Y j ω) ⁻¹' (T ∩ S)) := by
         apply measure_congr
@@ -9802,28 +9802,28 @@ theorem sign_tail_uniform : ∃ A C : ℝ, 0 < A ∧ 0 < C ∧
     ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
       (ξ : ℕ → Ω → ℝ) (n : ℕ), 1 ≤ n →
       iIndepFun (fun j : Fin (n + 1) => ξ j) μ →
-      (∀ j, j ≤ n → HasLaw (ξ j) rademacherLaw μ) →
-      Prob μ {ω | A * signFluctuationScale n < |discrepancy ξ n ω|} ≤
+      (∀ j, j ≤ n → HasLaw (ξ j) qS μ) →
+      Prob μ {ω | A * qj n < |qR ξ n ω|} ≤
         C * Real.rpow (n : ℝ) (-3 : ℝ) := by
-  let P₀ : Measure (ℕ → ℝ) := Measure.infinitePi fun _ : ℕ => rademacherLaw
+  let P₀ : Measure (ℕ → ℝ) := Measure.infinitePi fun _ : ℕ => qS
   let ξ₀ : ℕ → (ℕ → ℝ) → ℝ := fun j ω => ω j
-  have hξ₀ : IsRademacherSequence P₀ ξ₀ := coordinate_isRademacherSequence
+  have hξ₀ : qM P₀ ξ₀ := coordinate_isRademacherSequence
   obtain ⟨A, C, hA, hC, hrate⟩ := signRate P₀ ξ₀ hξ₀
   refine ⟨A, C, hA, hC, fun μ _ ξ n hn hind hlaw => ?_⟩
   let T : Set (Fin (n + 1) → ℝ) :=
-    {a | A * signFluctuationScale n < |discrepancy (finiteCoefficientSequence n) n a|}
-  have hevent : {ω | A * signFluctuationScale n < |discrepancy ξ n ω|} =
+    {a | A * qj n < |qR (qT n) n a|}
+  have hevent : {ω | A * qj n < |qR ξ n ω|} =
       {ω | (fun j : Fin (n + 1) => ξ j ω) ∈ T} := by
     ext ω
-    show A * signFluctuationScale n < |discrepancy ξ n ω| ↔
-      A * signFluctuationScale n < |discrepancy (finiteCoefficientSequence n) n (fun j => ξ j ω)|
-    rw [discrepancy_finiteCoefficientSequence]
-  have hevent₀ : {ω | A * signFluctuationScale n < |discrepancy ξ₀ n ω|} =
+    show A * qj n < |qR ξ n ω| ↔
+      A * qj n < |qR (qT n) n (fun j => ξ j ω)|
+    rw [qh]
+  have hevent₀ : {ω | A * qj n < |qR ξ₀ n ω|} =
       {ω | (fun j : Fin (n + 1) => ξ₀ j ω) ∈ T} := by
     ext ω
-    show A * signFluctuationScale n < |discrepancy ξ₀ n ω| ↔
-      A * signFluctuationScale n < |discrepancy (finiteCoefficientSequence n) n (fun j => ξ₀ j ω)|
-    rw [discrepancy_finiteCoefficientSequence]
+    show A * qj n < |qR ξ₀ n ω| ↔
+      A * qj n < |qR (qT n) n (fun j => ξ₀ j ω)|
+    rw [qh]
   have hμ := measure_signVector_mem μ n (fun j => ξ j) hind
     (fun j => hlaw j (Nat.lt_succ_iff.mp j.isLt)) T
   have h₀ := measure_signVector_mem P₀ n (fun j => ξ₀ j)
@@ -9836,7 +9836,7 @@ theorem sign_tail_uniform : ∃ A C : ℝ, 0 < A ∧ 0 < C ∧
 end Fluctuations
 end
 end
-/- Transfer real random-sign bounds to the complex-coefficient model of Erdős 522. -/
+/- Transfer real random-sign bounds to the complex-qk model of Erdős 522. -/
 
 namespace OMA.Yakir522
 
@@ -9908,8 +9908,8 @@ theorem scale (A : ℝ) (hA : 0 < A) : ∀ᶠ n : ℕ in atTop,
     _ < (n:ℝ)^(3/4:ℝ) * (n:ℝ)^(3/20:ℝ) := mul_lt_mul_of_pos_left hroot (by positivity)
     _ = _ := by rw [← Real.rpow_add hpos]; norm_num
 
-/-- The signed discrepancy of the closed disk root count for real coefficient functions. -/
-noncomputable def discrepancy {Ω : Type*} (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
+/-- The signed qR of the closed disk root count for real qk functions. -/
+noncomputable def qR {Ω : Type*} (ξ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
   let p : Polynomial ℂ := ∑ i ∈ Finset.range (n+1), Polynomial.monomial i ((ξ i ω : ℝ) : ℂ)
   ((p.roots.filter fun z => ‖z‖ ≤ 1).card : ℝ) - (n:ℝ)/2
 
@@ -9921,7 +9921,7 @@ theorem from_tail
         iIndepFun (fun j : Fin (n+1) => ξ j) μ →
         (∀ j, j ≤ n → HasLaw (ξ j)
           ((1/2 : ℝ≥0∞) • Measure.dirac (1 : ℝ) + (1/2 : ℝ≥0∞) • Measure.dirac (-1 : ℝ)) μ) →
-        (μ {ω | A * ((n:ℝ)^(3/4:ℝ) * Real.sqrt (Real.log ((n:ℝ)+2))) < |discrepancy ξ n ω|}).toReal ≤
+        (μ {ω | A * ((n:ℝ)^(3/4:ℝ) * Real.sqrt (Real.log ((n:ℝ)+2))) < |qR ξ n ω|}).toReal ≤
           C * (n:ℝ)^(-3:ℝ)) : type_of% @Erdos522.erdos_522.variants.yakir_solution.{u} := by
   obtain ⟨A, C, hA, hC, htail⟩ := ht
   obtain ⟨K, hK⟩ := eventually_atTop.mp (scale A hA)
@@ -9947,9 +9947,9 @@ theorem from_tail
       change (n:ℝ)^(9/10:ℝ) ≤ |((f.roots n ω).countP (· ∈ Metric.closedBall 0 1) : ℝ) - (n:ℝ)/2| at hbad
       have he : (∑ i ∈ Finset.range (n+1), Polynomial.monomial i (((ξ i ω):ℝ):ℂ)) =
           f.polynomial n ω := Finset.sum_congr rfl (fun i _ => congrArg (Polynomial.monomial i) (hω i))
-      change _ < |discrepancy ξ n ω|
+      change _ < |qR ξ n ω|
       apply (hK n hnK).trans_le
-      simpa only [Erdos522.KacCoefficients.roots, discrepancy, he, Multiset.countP_eq_card_filter,
+      simpa only [Erdos522.KacCoefficients.roots, qR, he, Multiset.countP_eq_card_filter,
         Metric.mem_closedBall, dist_zero_right] using hbad
     · simpa [hnK] using (show (ℙ _).toReal ≤ 1 from by
         rw [← ENNReal.toReal_one]; exact ENNReal.toReal_mono (by simp) (prob_le_one))

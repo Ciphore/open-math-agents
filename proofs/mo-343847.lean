@@ -8,19 +8,19 @@ open Finset
 
 namespace OMA.FranelCongruences
 
-private abbrev integralRat (p : ℕ) [Fact p.Prime] : Subring ℚ :=
+private abbrev qB (p : ℕ) [Fact p.Prime] : Subring ℚ :=
   (Rat.padicValuation p).integer
 
 private def Cong (p : ℕ) [Fact p.Prime] (n : ℕ) (a b : ℚ) : Prop :=
-  (a - b) / (p : ℚ) ^ n ∈ integralRat p
+  (a - b) / (p : ℚ) ^ n ∈ qB p
 
 variable {p n m : ℕ} [Fact p.Prime]
 
-private lemma prime_cast_ne_zero : (p : ℚ) ≠ 0 :=
+private lemma qM : (p : ℚ) ≠ 0 :=
   Nat.cast_ne_zero.mpr (Fact.out : Nat.Prime p).ne_zero
 
 private lemma integralRat_iff (a : ℚ) :
-    a ∈ integralRat p ↔ 0 ≤ padicValRat p a := by
+    a ∈ qB p ↔ 0 ≤ padicValRat p a := by
   change Rat.padicValuation p a ≤ 1 ↔ _
   by_cases ha : a = 0
   · simp [ha]
@@ -30,14 +30,14 @@ private lemma congr_iff (a b : ℚ) :
     Cong p n a b ↔ 0 ≤ padicValRat p ((a - b) / (p : ℚ) ^ n) :=
   integralRat_iff _
 
-private lemma integralRat_int (a : ℤ) : (a : ℚ) ∈ integralRat p :=
+private lemma integralRat_int (a : ℤ) : (a : ℚ) ∈ qB p :=
   Int.padicValuation_le_one p a
 
-private lemma integralRat_nat (a : ℕ) : (a : ℚ) ∈ integralRat p :=
+private lemma qA (a : ℕ) : (a : ℚ) ∈ qB p :=
   (integralRat_iff _).mpr (zero_le_padicValRat_of_nat a)
 
-private lemma integralRat_inv_of_val_one {a : ℚ} (ha : Rat.padicValuation p a = 1) :
-    a⁻¹ ∈ integralRat p :=
+private lemma qb {a : ℚ} (ha : Rat.padicValuation p a = 1) :
+    a⁻¹ ∈ qB p :=
   show Rat.padicValuation p a⁻¹ ≤ 1 by rw [map_inv₀, ha, inv_one]
 
 private lemma val_eq_one_of_nat {a : ℕ} (ha : ¬p ∣ a) :
@@ -46,60 +46,60 @@ private lemma val_eq_one_of_nat {a : ℕ} (ha : ¬p ∣ a) :
     Int.natCast_dvd_natCast]
   exact ha
 
-private lemma integralRat_inv_of_lt {a : ℕ} (ha : 0 < a) (hlt : a < p) :
-    ((a : ℚ)⁻¹) ∈ integralRat p :=
-  integralRat_inv_of_val_one (val_eq_one_of_nat (fun h ↦ (Nat.not_dvd_of_pos_of_lt ha hlt) h))
+private lemma qC {a : ℕ} (ha : 0 < a) (hlt : a < p) :
+    ((a : ℚ)⁻¹) ∈ qB p :=
+  qb (val_eq_one_of_nat (fun h ↦ (Nat.not_dvd_of_pos_of_lt ha hlt) h))
 
 private lemma Cong.refl (a : ℚ) : Cong p n a a := by
   simp [Cong]
 
 private lemma Cong.symm {a b : ℚ} (h : Cong p n a b) : Cong p n b a := by
   rw [Cong, ← neg_sub a b, neg_div]
-  exact (integralRat p).neg_mem h
+  exact (qB p).neg_mem h
 
 private lemma Cong.trans {a b c : ℚ} (h₁ : Cong p n a b) (h₂ : Cong p n b c) :
     Cong p n a c := by
   rw [Cong, ← sub_add_sub_cancel a b c, add_div]
-  exact (integralRat p).add_mem h₁ h₂
+  exact (qB p).add_mem h₁ h₂
 
 private lemma Cong.add {a b c d : ℚ} (h₁ : Cong p n a b) (h₂ : Cong p n c d) :
     Cong p n (a + c) (b + d) := by
   rw [Cong, show a + c - (b + d) = (a-b) + (c-d) by ring, add_div]
-  exact (integralRat p).add_mem h₁ h₂
+  exact (qB p).add_mem h₁ h₂
 
 private lemma Cong.neg {a b : ℚ} (h : Cong p n a b) : Cong p n (-a) (-b) := by
   rw [Cong, show -a - -b = -(a - b) by ring, neg_div]
-  exact (integralRat p).neg_mem h
+  exact (qB p).neg_mem h
 
 private lemma Cong.sub {a b c d : ℚ} (h₁ : Cong p n a b) (h₂ : Cong p n c d) :
     Cong p n (a - c) (b - d) := by
   simpa only [sub_eq_add_neg] using h₁.add h₂.neg
 
 private lemma Cong.mul_left {a b t : ℚ} (h : Cong p n a b)
-    (ht : t ∈ integralRat p) : Cong p n (t * a) (t * b) := by
+    (ht : t ∈ qB p) : Cong p n (t * a) (t * b) := by
   rw [Cong, ← mul_sub, mul_div_assoc]
-  exact (integralRat p).mul_mem ht h
+  exact (qB p).mul_mem ht h
 
 private lemma Cong.mul_right {a b t : ℚ} (h : Cong p n a b)
-    (ht : t ∈ integralRat p) : Cong p n (a * t) (b * t) := by
+    (ht : t ∈ qB p) : Cong p n (a * t) (b * t) := by
   simpa only [mul_comm] using h.mul_left ht
 
 private lemma Cong.mul {a b c d : ℚ} (h₁ : Cong p n a b) (h₂ : Cong p n c d)
-    (hb : b ∈ integralRat p) (hc : c ∈ integralRat p) : Cong p n (a * c) (b * d) :=
+    (hb : b ∈ qB p) (hc : c ∈ qB p) : Cong p n (a * c) (b * d) :=
   (h₁.mul_right hc).trans (h₂.mul_left hb)
 
 private lemma Cong.integral_left {a b : ℚ} (h : Cong p n a b)
-    (hb : b ∈ integralRat p) : a ∈ integralRat p := by
-  have hpn := pow_ne_zero n (prime_cast_ne_zero (p := p))
-  have hi := (integralRat p).mul_mem h ((integralRat p).pow_mem (integralRat_nat p) n)
-  change (a - b) / (p : ℚ) ^ n * (p : ℚ) ^ n ∈ integralRat p at hi
+    (hb : b ∈ qB p) : a ∈ qB p := by
+  have hpn := pow_ne_zero n (qM (p := p))
+  have hi := (qB p).mul_mem h ((qB p).pow_mem (qA p) n)
+  change (a - b) / (p : ℚ) ^ n * (p : ℚ) ^ n ∈ qB p at hi
   rw [div_mul_cancel₀ _ hpn] at hi
-  simpa only [sub_add_cancel] using (integralRat p).add_mem hi hb
+  simpa only [sub_add_cancel] using (qB p).add_mem hi hb
 
 private lemma Cong.descend {a b : ℚ} (h : Cong p n a b) (hm : m ≤ n) : Cong p m a b := by
-  have hpn := prime_cast_ne_zero (p := p)
-  have hi := (integralRat p).mul_mem h ((integralRat p).pow_mem (integralRat_nat p) (n - m))
-  change (a-b) / (p : ℚ)^n * (p : ℚ)^(n-m) ∈ integralRat p at hi
+  have hpn := qM (p := p)
+  have hi := (qB p).mul_mem h ((qB p).pow_mem (qA p) (n - m))
+  change (a-b) / (p : ℚ)^n * (p : ℚ)^(n-m) ∈ qB p at hi
   have heq : (a-b) / (p : ℚ)^n * (p : ℚ)^(n-m) = (a-b) / (p : ℚ)^m := by
     have hpw : (p : ℚ)^n = (p : ℚ)^(n-m) * (p : ℚ)^m := by
       rw [← pow_add, Nat.sub_add_cancel hm]
@@ -110,7 +110,7 @@ private lemma Cong.descend {a b : ℚ} (h : Cong p n a b) (hm : m ≤ n) : Cong 
 
 private lemma Cong.mul_prime_pow_iff (a b : ℚ) :
     Cong p (m+n) ((p : ℚ)^m*a) ((p : ℚ)^m*b) ↔ Cong p n a b := by
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   rw [Cong, Cong, ← mul_sub, pow_add]
   field_simp [pow_ne_zero _ hp0]
 
@@ -123,27 +123,27 @@ private lemma Cong.mul_prime_pow {a b : ℚ} (hab : Cong p n a b) (h : ℕ) :
   (Cong.mul_prime_pow_iff a b).mpr hab
 
 private lemma Cong.mul_div {a b t : ℚ} (h : Cong p n a b)
-    (ht : t⁻¹ ∈ integralRat p) : Cong p n (a / t) (b / t) := by
+    (ht : t⁻¹ ∈ qB p) : Cong p n (a / t) (b / t) := by
   simpa only [div_eq_mul_inv] using h.mul_right ht
 
 private lemma Cong.inv {a b : ℚ} (h : Cong p n a b) (ha : a ≠ 0) (hb : b ≠ 0)
-    (hai : a⁻¹ ∈ integralRat p) (hbi : b⁻¹ ∈ integralRat p) : Cong p n a⁻¹ b⁻¹ := by
-  have hc := h.symm.mul_left ((integralRat p).mul_mem hai hbi)
+    (hai : a⁻¹ ∈ qB p) (hbi : b⁻¹ ∈ qB p) : Cong p n a⁻¹ b⁻¹ := by
+  have hc := h.symm.mul_left ((qB p).mul_mem hai hbi)
   convert hc using 1 <;> field_simp
 
 private lemma Cong.div {a b c d : ℚ} (h₁ : Cong p n a b) (h₂ : Cong p n c d)
-    (hb : b ∈ integralRat p) (hc : c ≠ 0) (hd : d ≠ 0)
-    (hci : c⁻¹ ∈ integralRat p) (hdi : d⁻¹ ∈ integralRat p) :
+    (hb : b ∈ qB p) (hc : c ≠ 0) (hd : d ≠ 0)
+    (hci : c⁻¹ ∈ qB p) (hdi : d⁻¹ ∈ qB p) :
     Cong p n (a / c) (b / d) := by
   simpa only [div_eq_mul_inv] using h₁.mul (h₂.inv hc hd hci hdi) hb hci
 
 private lemma Cong.sum {ι : Type*} {s : Finset ι} {a b : ι → ℚ}
     (hab : ∀ i ∈ s, Cong p n (a i) (b i)) : Cong p n (∑ i ∈ s, a i) (∑ i ∈ s, b i) := by
   rw [Cong, ← sum_sub_distrib, sum_div]
-  exact (integralRat p).sum_mem hab
+  exact (qB p).sum_mem hab
 
 private lemma Cong.prod {ι : Type*} {s : Finset ι} {a b : ι → ℚ}
-    (hb : ∀ i ∈ s, b i ∈ integralRat p) (hab : ∀ i ∈ s, Cong p n (a i) (b i)) :
+    (hb : ∀ i ∈ s, b i ∈ qB p) (hab : ∀ i ∈ s, Cong p n (a i) (b i)) :
     Cong p n (∏ i ∈ s, a i) (∏ i ∈ s, b i) := by
   classical
   induction s using Finset.induction_on with
@@ -151,31 +151,31 @@ private lemma Cong.prod {ι : Type*} {s : Finset ι} {a b : ι → ℚ}
   | insert i s his ih =>
     simp only [Finset.prod_insert his]
     have hbi := hb i (Finset.mem_insert_self _ _)
-    have hbs : ∀ j ∈ s, b j ∈ integralRat p :=
+    have hbs : ∀ j ∈ s, b j ∈ qB p :=
       fun j hj ↦ hb j (Finset.mem_insert_of_mem hj)
     have hc := ih hbs (fun j hj ↦ hab j (Finset.mem_insert_of_mem hj))
     have hd := hab i (Finset.mem_insert_self _ _)
     simpa only [mul_comm (∏ j ∈ s, a j), mul_comm (∏ j ∈ s, b j)] using
-      hc.mul hd ((integralRat p).prod_mem hbs) (hd.integral_left hbi)
+      hc.mul hd ((qB p).prod_mem hbs) (hd.integral_left hbi)
 
-private lemma Cong.pow {a b : ℚ} (h : Cong p n a b) (hb : b ∈ integralRat p) (k : ℕ) :
+private lemma Cong.pow {a b : ℚ} (h : Cong p n a b) (hb : b ∈ qB p) (k : ℕ) :
     Cong p n (a ^ k) (b ^ k) := by
   simpa only [Finset.prod_const, Finset.card_range] using
     Cong.prod (s := Finset.range k) (a := fun _ ↦ a) (b := fun _ ↦ b) (fun _ _ ↦ hb) (fun _ _ ↦ h)
 
-private lemma Cong.of_integral {a : ℚ} (h : a ∈ integralRat p) : Cong p 0 a 0 := by
+private lemma Cong.of_integral {a : ℚ} (h : a ∈ qB p) : Cong p 0 a 0 := by
   simpa [Cong] using h
 
 private lemma Cong.of_error {a b t : ℚ} (h : a - b = (p : ℚ) ^ n * t)
-    (ht : t ∈ integralRat p) : Cong p n a b := by
-  rw [Cong, h, mul_div_cancel_left₀ _ (pow_ne_zero _ (prime_cast_ne_zero (p := p)))]
+    (ht : t ∈ qB p) : Cong p n a b := by
+  rw [Cong, h, mul_div_cancel_left₀ _ (pow_ne_zero _ (qM (p := p)))]
   exact ht
 
 private lemma Cong.of_int_dvd {a b : ℤ} (h : (p : ℤ)^n ∣ a-b) :
     Cong p n (a : ℚ) (b : ℚ) := by
   obtain ⟨c, hc⟩ := h
   have hu : (a : ℚ) - (b : ℚ) = (p : ℚ)^n * (c : ℚ) := by exact_mod_cast hc
-  rw [Cong, hu, mul_div_cancel_left₀ _ (pow_ne_zero _ (prime_cast_ne_zero (p := p)))]
+  rw [Cong, hu, mul_div_cancel_left₀ _ (pow_ne_zero _ (qM (p := p)))]
   exact integralRat_int _
 
 private lemma Cong.of_zmod {a b : ℤ} (h : (a : ZMod p) = (b : ZMod p)) :
@@ -195,7 +195,7 @@ namespace OMA.FranelCongruences
 
 open OMA.S_mo_343847
 
-private def harmonic (s n : ℕ) : ℚ :=
+private def qE (s n : ℕ) : ℚ :=
   ∑ k ∈ range n, 1 / ((k + 1 : ℕ) : ℚ) ^ s
 
 private def rise (a : ℚ) (n : ℕ) : ℚ :=
@@ -209,13 +209,13 @@ private def firstSum (p : ℕ) : ℚ :=
 private def secondSum (p : ℕ) : ℚ :=
   ∑ k ∈ Icc 1 (p - 1), (franel k : ℚ) / (k * 8 ^ k)
 
-private def secondWeight (p : ℕ) : ℚ :=
-  ∑ k ∈ Icc 1 (p - 1), (franel k : ℚ) / (k * 8 ^ k) * harmonic 2 (k - 1)
+private def qo (p : ℕ) : ℚ :=
+  ∑ k ∈ Icc 1 (p - 1), (franel k : ℚ) / (k * 8 ^ k) * qE 2 (k - 1)
 
 private def domb (n : ℕ) : ℕ :=
   ∑ k ∈ range (n + 1), (n.choose k) ^ 2 * central k * central (n - k)
 
-private def franelKernel (n j : ℕ) : ℚ :=
+private def qK (n j : ℕ) : ℚ :=
   if 2 * j ≤ n then
     (central j : ℚ) / 16 ^ j * rise (1 / 2) (n - j) ^ 2 /
       (((n - 2 * j).factorial : ℚ) * n.factorial)
@@ -225,8 +225,8 @@ private def endpoint (m j : ℕ) : ℚ :=
   4 * ((central j : ℚ) / 16 ^ j) * rise (1 / 2) (2 * m - j) ^ 2 /
     ((2 * (j : ℚ) + 1) ^ 2 * ((2 * m - 1 - 2 * j).factorial : ℚ) * (2 * m).factorial)
 
-private lemma bernoulli_integral {p j : ℕ} [Fact p.Prime] (h : j + 1 < p) :
-    bernoulli j ∈ integralRat p := by
+private lemma qR {p j : ℕ} [Fact p.Prime] (h : j + 1 < p) :
+    bernoulli j ∈ qB p := by
   induction j using Nat.strong_induction_on with
   | h j ih =>
     by_cases hj : j = 0
@@ -240,12 +240,12 @@ private lemma bernoulli_integral {p j : ℕ} [Fact p.Prime] (h : j + 1 < p) :
       apply (eq_div_iff hden).mpr
       linarith only [he]
     rw [heq, div_eq_mul_inv]
-    apply (integralRat p).mul_mem
-    · refine (integralRat p).neg_mem ((integralRat p).sum_mem fun i hi ↦ ?_)
+    apply (qB p).mul_mem
+    · refine (qB p).neg_mem ((qB p).sum_mem fun i hi ↦ ?_)
       have hi' := mem_range.mp hi
-      exact (integralRat p).mul_mem (integralRat_nat _) (ih i hi' (by omega))
+      exact (qB p).mul_mem (qA _) (ih i hi' (by omega))
     · simpa only [Nat.cast_add, Nat.cast_one] using
-        (integralRat_inv_of_lt (p := p) (a := j + 1) (by omega) h)
+        (qC (p := p) (a := j + 1) (by omega) h)
 
 private lemma faulhaber_first_order {p e : ℕ} [Fact p.Prime] (he : 0 < e) (hp : e + 1 < p) :
     Cong p 2 (∑ k ∈ range p, (k : ℚ) ^ e) ((p : ℚ) * bernoulli e) := by
@@ -254,8 +254,8 @@ private lemma faulhaber_first_order {p e : ℕ} [Fact p.Prime] (he : 0 < e) (hp 
   have he0 : (e : ℚ) + 1 ≠ 0 := by positivity
   rw [show bernoulli e * ((e : ℚ) + 1) * p / ((e : ℚ) + 1) =
     (p : ℚ) * bernoulli e by field_simp]
-  have hden : ((e : ℚ) + 1)⁻¹ ∈ integralRat p := by
-    simpa only [Nat.cast_add, Nat.cast_one] using integralRat_inv_of_lt (by omega : 0 < e + 1) hp
+  have hden : ((e : ℚ) + 1)⁻¹ ∈ qB p := by
+    simpa only [Nat.cast_add, Nat.cast_one] using qC (by omega : 0 < e + 1) hp
   have hz : Cong p 2
       (∑ i ∈ range e, bernoulli i * ((e + 1).choose i : ℚ) *
         (p : ℚ) ^ (e + 1 - i) / ((e : ℚ) + 1))
@@ -263,11 +263,11 @@ private lemma faulhaber_first_order {p e : ℕ} [Fact p.Prime] (he : 0 < e) (hp 
     refine Cong.sum fun i hi ↦ ?_
     have hil := mem_range.mp hi
     have hI : bernoulli i * ((e + 1).choose i : ℚ) *
-        (p : ℚ) ^ (e - 1 - i) / ((e : ℚ) + 1) ∈ integralRat p := by
+        (p : ℚ) ^ (e - 1 - i) / ((e : ℚ) + 1) ∈ qB p := by
       rw [div_eq_mul_inv]
-      exact (integralRat p).mul_mem ((integralRat p).mul_mem
-        ((integralRat p).mul_mem (bernoulli_integral (by omega)) (integralRat_nat _))
-        ((integralRat p).pow_mem (integralRat_nat p) _)) hden
+      exact (qB p).mul_mem ((qB p).mul_mem
+        ((qB p).mul_mem (qR (by omega)) (qA _))
+        ((qB p).pow_mem (qA p) _)) hden
     have hZ := (Cong.of_integral hI).mul_prime_pow 2
     rw [show e + 1 - i = 2 + (e - 1 - i) by omega, pow_add]
     convert hZ using 1 <;> (try simp) <;> ring
@@ -275,7 +275,7 @@ private lemma faulhaber_first_order {p e : ℕ} [Fact p.Prime] (he : 0 < e) (hp 
   simpa using hz.add (Cong.refl ((p : ℚ) * bernoulli e))
 
 private lemma Cong.prime_zero {p : ℕ} [Fact p.Prime] : Cong p 1 (p : ℚ) 0 := by
-  simpa using ((Cong.of_integral ((integralRat p).one_mem)).mul_prime_pow 1)
+  simpa using ((Cong.of_integral ((qB p).one_mem)).mul_prime_pow 1)
 
 private lemma fermat_rat {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
     Cong p 1 ((a : ℚ) ^ (p - 1)) 1 := by
@@ -287,14 +287,14 @@ private lemma fermat_rat {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
       (by simpa only [Nat.cast_pow, Nat.cast_one] using ZMod.pow_card_sub_one_eq_one hz))
 
 private lemma pow_sub_prime {p : ℕ} [Fact p.Prime] {x : ℚ}
-    (hx : x ∈ integralRat p) (e : ℕ) :
+    (hx : x ∈ qB p) (e : ℕ) :
     Cong p 2 ((x - p) ^ (e + 1)) (x ^ (e + 1) - (p : ℚ) * ((e : ℚ) + 1) * x ^ e) := by
   induction e with
   | zero => simpa using (Cong.refl (p := p) (n := 2) (x - p))
   | succ e ih =>
-    let R := integralRat p
-    have hpR : (p : ℚ) ∈ R := integralRat_nat p
-    have heR : (e : ℚ) + 1 ∈ R := R.add_mem (integralRat_nat e) R.one_mem
+    let R := qB p
+    have hpR : (p : ℚ) ∈ R := qA p
+    have heR : (e : ℚ) + 1 ∈ R := R.add_mem (qA e) R.one_mem
     have hpoly : x ^ (e + 1) - (p : ℚ) * ((e : ℚ) + 1) * x ^ e ∈ R :=
       R.sub_mem (R.pow_mem hx _) (R.mul_mem (R.mul_mem hpR heR) (R.pow_mem hx _))
     have h := ih.mul (Cong.refl (x - p)) hpoly (R.sub_mem hx hpR)
@@ -310,7 +310,7 @@ private lemma pow_sub_prime {p : ℕ} [Fact p.Prime] {x : ℚ}
       ring
     · simp [main]
 
-private lemma sum_residue_pairs (f : ℕ → ℚ) (m : ℕ) :
+private lemma zM (f : ℕ → ℚ) (m : ℕ) :
     (∑ k ∈ range (2 * m), f (k + 1)) =
       ∑ k ∈ range m, (f (2 * (k + 1)) + f (2 * k + 1)) := by
   induction m with
@@ -338,15 +338,15 @@ private lemma double_pow_sum {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (e 
           ((2 : ℚ) * ((m + k + 1 : ℕ) : ℚ)) ^ (e + 1) -
           (p : ℚ) * ((e : ℚ) + 1) * ((2 : ℚ) * ((m + k + 1 : ℕ) : ℚ)) ^ e) := by
     rw [hodd, add_sub_assoc]
-    exact (Cong.refl _).add (pow_sub_prime ((integralRat p).mul_mem
-      (by norm_num : (2 : ℚ) ∈ integralRat p) (integralRat_nat _)) e)
+    exact (Cong.refl _).add (pow_sub_prime ((qB p).mul_mem
+      (by norm_num : (2 : ℚ) ∈ qB p) (qA _)) e)
   have hs := Cong.sum (s := range m) (fun k _ ↦ h k)
   have hsplit : (∑ k ∈ range (2 * m), (((k + 1 : ℕ) : ℚ) ^ (e + 1))) =
       (∑ k ∈ range m, (((k + 1 : ℕ) : ℚ) ^ (e + 1))) +
       (∑ k ∈ range m, (((m + k + 1 : ℕ) : ℚ) ^ (e + 1))) := by
     rw [show 2 * m = m + m by omega, sum_range_add]
   convert hs using 1
-  · exact sum_residue_pairs (fun k ↦ (k : ℚ) ^ (e + 1)) m
+  · exact zM (fun k ↦ (k : ℚ) ^ (e + 1)) m
   · simp only [hsplit, sum_sub_distrib, sum_add_distrib, Nat.cast_mul, Nat.cast_ofNat, mul_pow,
       ← mul_sum, mul_assoc]
     ring
@@ -356,44 +356,44 @@ private lemma fermat_inverse_cube {p a : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
     Cong p 1 ((a : ℚ) ^ (p - 4)) (1 / (a : ℚ) ^ 3) := by
   have h := fermat_rat ha hap
   rw [show p - 1 = (p - 4) + 3 by omega, pow_add] at h
-  have hunit : ((a : ℚ) ^ 3)⁻¹ ∈ integralRat p := by
+  have hunit : ((a : ℚ) ^ 3)⁻¹ ∈ qB p := by
     rw [← inv_pow]
-    exact (integralRat p).pow_mem (integralRat_inv_of_lt ha hap) _
+    exact (qB p).pow_mem (qC ha hap) _
   have h' := h.mul_div hunit
   rw [mul_div_cancel_right₀ _ (pow_ne_zero 3 (Nat.cast_ne_zero.mpr ha.ne'))] at h'
   exact h'
 
-private lemma reflect_inverse_cube {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
+private lemma zm {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
     Cong p 1 (1 / ((p - a : ℕ) : ℚ) ^ 3) (-(1 / (a : ℚ) ^ 3)) := by
   have he : Cong p 1 ((p - a : ℕ) : ℚ) (-(a : ℚ)) := by
     rw [Nat.cast_sub (by omega : a ≤ p), ← zero_sub (a : ℚ)]
     exact Cong.prime_zero.sub (Cong.refl _)
-  have hainv := integralRat_inv_of_lt (p := p) ha hap
-  have hbinv := integralRat_inv_of_lt (p := p) (a := p - a) (by omega) (by omega)
+  have hainv := qC (p := p) ha hap
+  have hbinv := qC (p := p) (a := p - a) (by omega) (by omega)
   have ha0 : (a : ℚ) ≠ 0 := by exact_mod_cast ha.ne'
   have hb0 : ((p - a : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (show p - a ≠ 0 by omega)
   have hi := he.inv hb0 (neg_ne_zero.mpr ha0) hbinv
-    (by simpa only [inv_neg] using (integralRat p).neg_mem hainv)
-  have h := hi.pow (by simpa only [inv_neg] using (integralRat p).neg_mem hainv) 3
+    (by simpa only [inv_neg] using (qB p).neg_mem hainv)
+  have h := hi.pow (by simpa only [inv_neg] using (qB p).neg_mem hainv) 3
   simpa only [one_div, ← inv_pow, inv_neg, neg_pow, show (-1 : ℚ) ^ 3 = -1 by norm_num,
     neg_one_mul] using h
 
 private lemma sum_upper_inverse_cubes {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 1 (∑ k ∈ range m, ((m + k + 1 : ℕ) : ℚ) ^ (p - 4)) (-harmonic 3 m) := by
+    Cong p 1 (∑ k ∈ range m, ((m + k + 1 : ℕ) : ℚ) ^ (p - 4)) (-qE 3 m) := by
   rw [← sum_range_reflect (fun k ↦ (((m + k + 1 : ℕ) : ℚ) ^ (p - 4))) m,
-    harmonic, ← sum_neg_distrib]
+    qE, ← sum_neg_distrib]
   refine Cong.sum fun k hk ↦ ?_
   have hk' := mem_range.mp hk
   have hka : 0 < p - (k + 1) := by omega
   have hkp : p - (k + 1) < p := by omega
   rw [show m + (m - 1 - k) + 1 = p - (k + 1) by omega]
-  exact (fermat_inverse_cube h5 hka hkp).trans (reflect_inverse_cube (by omega) (by omega))
+  exact (fermat_inverse_cube h5 hka hkp).trans (zm (by omega) (by omega))
 
-private lemma reciprocal_cubes_half {p m : ℕ} [Fact p.Prime]
+private lemma qS {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 1 (harmonic 3 m) (-2 * bernoulli (p - 3)) := by
-  let R := integralRat p
+    Cong p 1 (qE 3 m) (-2 * bernoulli (p - 3)) := by
+  let R := qB p
   let e := p - 4
   have he : e + 1 = p - 3 := by dsimp [e]; omega
   let S := ∑ k ∈ range (2 * m), (((k + 1 : ℕ) : ℚ) ^ (e + 1))
@@ -411,7 +411,7 @@ private lemma reciprocal_cubes_half {p m : ℕ} [Fact p.Prime]
     exact h
   have hD : Cong p 2 S (d * S - (p : ℚ) * ((e : ℚ) + 1) * t * U) :=
     double_pow_sum hp e
-  have htwo : (2 : ℚ) ∈ R := integralRat_nat 2
+  have htwo : (2 : ℚ) ∈ R := qA 2
   have hD' := hF.symm.trans (hD.trans ((hF.mul_left (R.pow_mem htwo _)).sub (Cong.refl _)))
   have hc : Cong p 1 B (d * B - ((e : ℚ) + 1) * t * U) := by
     apply Cong.of_mul_prime_pow (h := 1)
@@ -428,66 +428,66 @@ private lemma reciprocal_cubes_half {p m : ℕ} [Fact p.Prime]
       exact_mod_cast (show e + 1 + 3 = p by omega)
     rw [show (e : ℚ) + 1 = (p : ℚ) - 3 by linarith only [heq], ← zero_sub (3 : ℚ)]
     exact Cong.prime_zero.sub (Cong.refl _)
-  have hB : B ∈ R := bernoulli_integral (by omega)
+  have hB : B ∈ R := qR (by omega)
   have hL : Cong p 1 (8 * d * B) (2 * B) := by
     convert ((h4.mul_right hB).mul_left htwo) using 1 <;> ring
-  have hminus3 : (-3 : ℚ) ∈ R := R.neg_mem (integralRat_nat 3)
-  have h8t : (8 : ℚ) * t ∈ R := R.mul_mem (integralRat_nat 8) (R.pow_mem htwo _)
-  have hU : U ∈ R := R.sum_mem fun _ _ ↦ R.pow_mem (integralRat_nat _) _
-  have hU' : Cong p 1 U (-harmonic 3 m) := sum_upper_inverse_cubes hp h5
-  have hR : Cong p 1 (8 * ((e : ℚ) + 1) * t * U) (3 * harmonic 3 m) := by
+  have hminus3 : (-3 : ℚ) ∈ R := R.neg_mem (qA 3)
+  have h8t : (8 : ℚ) * t ∈ R := R.mul_mem (qA 8) (R.pow_mem htwo _)
+  have hU : U ∈ R := R.sum_mem fun _ _ ↦ R.pow_mem (qA _) _
+  have hU' : Cong p 1 U (-qE 3 m) := sum_upper_inverse_cubes hp h5
+  have hR : Cong p 1 (8 * ((e : ℚ) + 1) * t * U) (3 * qE 3 m) := by
     have h := (hE.mul h8 hminus3 h8t).mul hU' (R.mul_mem hminus3 R.one_mem) hU
     convert h using 1 <;> ring
   have h8c : Cong p 1 (8 * B) (8 * d * B - 8 * ((e : ℚ) + 1) * t * U) := by
-    convert (hc.mul_left (integralRat_nat 8)) using 1 <;> ring
+    convert (hc.mul_left (qA 8)) using 1 <;> ring
   have hr := h8c.trans (hL.sub hR)
-  have h₃ : Cong p 1 (3 * harmonic 3 m) (-6 * B) := by
-    convert (hr.add (Cong.refl (3 * harmonic 3 m - 8 * B))) using 1 <;> ring
+  have h₃ : Cong p 1 (3 * qE 3 m) (-6 * B) := by
+    convert (hr.add (Cong.refl (3 * qE 3 m - 8 * B))) using 1 <;> ring
   have hunit : (3 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    qC (p := p) (a := 3) (by omega) (by omega)
   convert (h₃.mul_div hunit) using 1 <;> ring
 
-private def upperHarmonic (s m : ℕ) : ℚ :=
+private def qr (s m : ℕ) : ℚ :=
   ∑ k ∈ range m, 1 / ((m + k + 1 : ℕ) : ℚ) ^ s
 
 private lemma harmonic_split {p m : ℕ} (hp : p = 2 * m + 1) (s : ℕ) :
-    harmonic s (p - 1) = harmonic s m + upperHarmonic s m := by
-  unfold harmonic upperHarmonic
+    qE s (p - 1) = qE s m + qr s m := by
+  unfold qE qr
   rw [show p - 1 = m + m by omega, sum_range_add]
 
-private lemma upper_harmonic_reflect {p m : ℕ} (hp : p = 2 * m + 1) (s : ℕ) :
-    upperHarmonic s m = ∑ k ∈ range m, 1 / ((p - (k + 1) : ℕ) : ℚ) ^ s := by
-  unfold upperHarmonic
+private lemma zW {p m : ℕ} (hp : p = 2 * m + 1) (s : ℕ) :
+    qr s m = ∑ k ∈ range m, 1 / ((p - (k + 1) : ℕ) : ℚ) ^ s := by
+  unfold qr
   rw [← sum_range_reflect (fun k ↦ (1 : ℚ) / ((m + k + 1 : ℕ) : ℚ) ^ s) m]
   exact sum_congr rfl fun k hk ↦ by rw [show m + (m - 1 - k) + 1 = p - (k + 1) by
     have := mem_range.mp hk
     omega]
 
 private lemma upper_cubes {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) :
-    Cong p 1 (upperHarmonic 3 m) (-harmonic 3 m) := by
-  rw [upper_harmonic_reflect hp 3, harmonic, ← sum_neg_distrib]
+    Cong p 1 (qr 3 m) (-qE 3 m) := by
+  rw [zW hp 3, qE, ← sum_neg_distrib]
   refine Cong.sum fun k hk ↦ ?_
   have := mem_range.mp hk
-  exact reflect_inverse_cube (by omega) (by omega)
+  exact zm (by omega) (by omega)
 
 private lemma inverse_square_sub {p : ℕ} [Fact p.Prime] {x : ℚ}
-    (hx : x ∈ integralRat p) (hx0 : x ≠ 0) (hu0 : x - p ≠ 0)
-    (hxi : x⁻¹ ∈ integralRat p) (hui : (x - p)⁻¹ ∈ integralRat p) :
+    (hx : x ∈ qB p) (hx0 : x ≠ 0) (hu0 : x - p ≠ 0)
+    (hxi : x⁻¹ ∈ qB p) (hui : (x - p)⁻¹ ∈ qB p) :
     Cong p 2 (1 / (x - p) ^ 2) (1 / x ^ 2 + 2 * (p : ℚ) / x ^ 3) := by
-  let R := integralRat p
+  let R := qB p
   apply Cong.of_error (t := (3 * x - 2 * (p : ℚ)) * (x⁻¹) ^ 3 * ((x - p)⁻¹) ^ 2)
   · field_simp [hx0, hu0]
     <;> ring
   · exact R.mul_mem
-      (R.mul_mem (R.sub_mem (R.mul_mem (integralRat_nat 3) hx)
-        (R.mul_mem (integralRat_nat 2) (integralRat_nat p))) (R.pow_mem hxi 3))
+      (R.mul_mem (R.sub_mem (R.mul_mem (qA 3) hx)
+        (R.mul_mem (qA 2) (qA p))) (R.pow_mem hxi 3))
       (R.pow_mem hui 2)
 
 private lemma reciprocal_squares_double {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 2 (harmonic 2 (p - 1)) (1 / 4 * harmonic 2 (p - 1) + (p : ℚ) / 4 * upperHarmonic 3 m) := by
-  let R := integralRat p
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+    Cong p 2 (qE 2 (p - 1)) (1 / 4 * qE 2 (p - 1) + (p : ℚ) / 4 * qr 3 m) := by
+  let R := qB p
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
   have h (k : ℕ) (hk : k ∈ range m) :
       Cong p 2 (1 / (((2 * (k + 1) : ℕ) : ℚ) ^ 2) + 1 / (((2 * k + 1 : ℕ) : ℚ) ^ 2))
         ((1 / 4 * (1 / ((k + 1 : ℕ) : ℚ)^2) + 1 / 4 * (1 / ((m + k + 1 : ℕ) : ℚ)^2)) +
@@ -497,8 +497,8 @@ private lemma reciprocal_squares_double {p m : ℕ} [Fact p.Prime]
     let x : ℚ := 2 * a
     have ha0 : a ≠ 0 := by dsimp [a]; positivity
     have hx0 : x ≠ 0 := by dsimp [x]; positivity
-    have hxI : x ∈ R := R.mul_mem (integralRat_nat 2) (integralRat_nat _)
-    have hai : a⁻¹ ∈ R := integralRat_inv_of_lt (by omega) (by omega : m + k + 1 < p)
+    have hxI : x ∈ R := R.mul_mem (qA 2) (qA _)
+    have hai : a⁻¹ ∈ R := qC (by omega) (by omega : m + k + 1 < p)
     have hxi : x⁻¹ ∈ R := by
       rw [show x⁻¹ = (2 : ℚ)⁻¹ * a⁻¹ by dsimp only [x]; field_simp]
       exact R.mul_mem h2i hai
@@ -511,7 +511,7 @@ private lemma reciprocal_squares_double {p m : ℕ} [Fact p.Prime]
     have hy0 : x - (p : ℚ) ≠ 0 := by rw [hxy]; positivity
     have hyi : (x - (p : ℚ))⁻¹ ∈ R := by
       rw [hxy]
-      exact integralRat_inv_of_lt (by omega) (by omega : 2 * k + 1 < p)
+      exact qC (by omega) (by omega : 2 * k + 1 < p)
     have he := inverse_square_sub hxI hx0 hy0 hxi hyi
     rw [hxy] at he
     have hs := (Cong.refl (1 / (((2 * (k + 1) : ℕ) : ℚ) ^ 2))).add he
@@ -524,42 +524,42 @@ private lemma reciprocal_squares_double {p m : ℕ} [Fact p.Prime]
     <;> ring
   have hs := Cong.sum h
   convert hs using 1
-  · rw [harmonic, show p - 1 = 2 * m by omega]
-    exact sum_residue_pairs (fun k ↦ 1 / (k : ℚ) ^ 2) m
+  · rw [qE, show p - 1 = 2 * m by omega]
+    exact zM (fun k ↦ 1 / (k : ℚ) ^ 2) m
   · rw [harmonic_split hp 2]
-    simp only [harmonic, upperHarmonic, sum_add_distrib, ← mul_sum]
+    simp only [qE, qr, sum_add_distrib, ← mul_sum]
     ring
 
-private lemma reciprocal_cubes_full {p m : ℕ} [Fact p.Prime]
+private lemma ze {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 1 (harmonic 3 (p - 1)) 0 := by
+    Cong p 1 (qE 3 (p - 1)) 0 := by
   rw [harmonic_split hp 3]
-  simpa only [add_neg_cancel] using (Cong.refl (harmonic 3 m)).add (upper_cubes hp)
+  simpa only [add_neg_cancel] using (Cong.refl (qE 3 m)).add (upper_cubes hp)
 
-private lemma reciprocal_squares_full {p m : ℕ} [Fact p.Prime]
+private lemma qa {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 2 (harmonic 2 (p - 1)) (2 / 3 * (p : ℚ) * bernoulli (p - 3)) := by
-  let R := integralRat p
-  let H := harmonic 2 (p - 1)
-  let U := upperHarmonic 3 m
+    Cong p 2 (qE 2 (p - 1)) (2 / 3 * (p : ℚ) * bernoulli (p - 3)) := by
+  let R := qB p
+  let H := qE 2 (p - 1)
+  let U := qr 3 m
   let B := bernoulli (p - 3)
   have hu : Cong p 1 U (2 * B) := (upper_cubes hp).trans
-    (by simpa only [B, neg_mul, neg_neg] using (reciprocal_cubes_half hp h5).neg)
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+    (by simpa only [B, neg_mul, neg_neg] using (qS hp h5).neg)
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
   have h4i : (1 / 4 : ℚ) ∈ R := by
     convert R.pow_mem h2i 2 using 1 <;> norm_num
   have hP : Cong p 2 ((p : ℚ) / 4 * U) ((p : ℚ) * B / 2) := by
     convert (hu.mul_left h4i).mul_prime_pow 1 using 1 <;> rw [pow_one] <;> ring
   have hsum := (reciprocal_squares_double hp h5).trans ((Cong.refl (1 / 4 * H)).add hP)
   have hthree : Cong p 2 (3 * H) (2 * (p : ℚ) * B) := by
-    convert (hsum.sub (Cong.refl (1 / 4 * H))).mul_left (integralRat_nat 4) using 1 <;> ring
+    convert (hsum.sub (Cong.refl (1 / 4 * H))).mul_left (qA 4) using 1 <;> ring
   have h3i : (3 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (a := 3) (by omega) (by omega)
+    qC (a := 3) (by omega) (by omega)
   convert hthree.mul_div h3i using 1 <;> dsimp [H, B] <;> ring
 
 private lemma harmonic_reflect_all (s p : ℕ) :
-    harmonic s (p - 1) = ∑ k ∈ range (p - 1), 1 / ((p - (k + 1) : ℕ) : ℚ) ^ s := by
-  unfold harmonic
+    qE s (p - 1) = ∑ k ∈ range (p - 1), 1 / ((p - (k + 1) : ℕ) : ℚ) ^ s := by
+  unfold qE
   rw [← sum_range_reflect (fun k ↦ (1 : ℚ) / (((k + 1 : ℕ) : ℚ) ^ s)) (p - 1)]
   exact sum_congr rfl fun k hk ↦ by rw [show (p - 1 - 1 - k) + 1 = p - (k + 1) by
     have := mem_range.mp hk
@@ -569,7 +569,7 @@ private lemma inverse_reflect_third_order {p a : ℕ} [Fact p.Prime]
     (ha : 0 < a) (hp : a < p) :
     Cong p 3 (1 / ((p - a : ℕ) : ℚ))
       (-(1 / (a : ℚ)) - (p : ℚ) / (a : ℚ) ^ 2 - (p : ℚ) ^ 2 / (a : ℚ) ^ 3) := by
-  let R := integralRat p
+  let R := qB p
   have ha0 : (a : ℚ) ≠ 0 := by exact_mod_cast ha.ne'
   have hb0 : ((p - a : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (show p - a ≠ 0 by omega)
   have hpq : ((p - a : ℕ) : ℚ) = (p : ℚ) - a := Nat.cast_sub (le_of_lt hp)
@@ -577,121 +577,121 @@ private lemma inverse_reflect_third_order {p a : ℕ} [Fact p.Prime]
   · rw [hpq] at hb0 ⊢
     field_simp [ha0, hb0]
     <;> ring
-  · exact R.mul_mem (R.pow_mem (integralRat_inv_of_lt ha hp) 3)
-      (integralRat_inv_of_lt (by omega) (by omega))
+  · exact R.mul_mem (R.pow_mem (qC ha hp) 3)
+      (qC (by omega) (by omega))
 
 private lemma inverse_square_reflect {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hp : a < p) :
     Cong p 2 (1 / ((p - a : ℕ) : ℚ) ^ 2)
       (1 / (a : ℚ) ^ 2 + 2 * (p : ℚ) / (a : ℚ) ^ 3) := by
   have he : ((p - a : ℕ) : ℚ) = -((a : ℚ) - p) := by rw [Nat.cast_sub (le_of_lt hp), neg_sub]
-  have hI : ((a : ℚ) - p)⁻¹ ∈ integralRat p := by
+  have hI : ((a : ℚ) - p)⁻¹ ∈ qB p := by
     have h : (a : ℚ) - p = -((p - a : ℕ) : ℚ) := by rw [he, neg_neg]
     rw [h, inv_neg]
-    exact (integralRat p).neg_mem (integralRat_inv_of_lt (by omega) (by omega))
+    exact (qB p).neg_mem (qC (by omega) (by omega))
   have h0 : (a : ℚ) - p ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne)
   rw [he, neg_sq]
-  exact inverse_square_sub (integralRat_nat a) (by exact_mod_cast ha.ne') h0
-    (integralRat_inv_of_lt ha hp) hI
+  exact inverse_square_sub (qA a) (by exact_mod_cast ha.ne') h0
+    (qC ha hp) hI
 
-private lemma reciprocal_sum_full {p m : ℕ} [Fact p.Prime]
+private lemma zv {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 3 (harmonic 1 (p - 1)) (-(p : ℚ) ^ 2 * bernoulli (p - 3) / 3) := by
-  let H := harmonic 1 (p - 1)
+    Cong p 3 (qE 1 (p - 1)) (-(p : ℚ) ^ 2 * bernoulli (p - 3) / 3) := by
+  let H := qE 1 (p - 1)
   let B := bernoulli (p - 3)
-  have href : Cong p 3 H (-H - (p : ℚ) * harmonic 2 (p - 1) - (p : ℚ) ^ 2 * harmonic 3 (p - 1)) := by
+  have href : Cong p 3 H (-H - (p : ℚ) * qE 2 (p - 1) - (p : ℚ) ^ 2 * qE 3 (p - 1)) := by
     have hs := Cong.sum (s := range (p - 1)) (fun k hk ↦
       inverse_reflect_third_order (p := p) (a := k + 1) (by omega) (by
         have := mem_range.mp hk
         omega))
     convert hs using 1
     · simpa only [pow_one] using harmonic_reflect_all 1 p
-    · simp only [H, harmonic, pow_one, sum_sub_distrib, sum_neg_distrib, div_eq_mul_inv, mul_assoc,
+    · simp only [H, qE, pow_one, sum_sub_distrib, sum_neg_distrib, div_eq_mul_inv, mul_assoc,
         ← mul_sum, one_mul]
-  have h2 := (reciprocal_squares_full hp h5).mul_prime_pow 1
+  have h2 := (qa hp h5).mul_prime_pow 1
   rw [pow_one] at h2
-  have h3 := (reciprocal_cubes_full hp h5).mul_prime_pow 2
+  have h3 := (ze hp h5).mul_prime_pow 2
   rw [mul_zero] at h3
   have h := href.trans (((Cong.refl (-H)).sub h2).sub h3)
   have h' : Cong p 3 (2 * H) (-2 / 3 * (p : ℚ) ^ 2 * B) := by
     convert h.add (Cong.refl H) using 1 <;> (try dsimp only [B]) <;> ring
-  have h2i : (2 : ℚ)⁻¹ ∈ integralRat p :=
-    integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have h2i : (2 : ℚ)⁻¹ ∈ qB p :=
+    qC (p := p) (a := 2) (by omega) (by omega)
   convert h'.mul_div h2i using 1 <;> dsimp only [H, B] <;> ring
 
-private lemma reciprocal_squares_half {p m : ℕ} [Fact p.Prime]
+private lemma qs {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 2 (harmonic 2 m) (7 / 3 * (p : ℚ) * bernoulli (p - 3)) := by
+    Cong p 2 (qE 2 m) (7 / 3 * (p : ℚ) * bernoulli (p - 3)) := by
   let B := bernoulli (p - 3)
-  let H := harmonic 2 m
-  have hU : Cong p 2 (upperHarmonic 2 m) (H + 2 * (p : ℚ) * harmonic 3 m) := by
+  let H := qE 2 m
+  have hU : Cong p 2 (qr 2 m) (H + 2 * (p : ℚ) * qE 3 m) := by
     have hs := Cong.sum (s := range m) (fun k hk ↦
       inverse_square_reflect (p := p) (a := k + 1) (by omega) (by
         have := mem_range.mp hk
         omega))
     convert hs using 1
-    · exact upper_harmonic_reflect hp 2
-    · simp only [H, harmonic, sum_add_distrib, div_eq_mul_inv, mul_assoc, ← mul_sum, one_mul]
+    · exact zW hp 2
+    · simp only [H, qE, sum_add_distrib, div_eq_mul_inv, mul_assoc, ← mul_sum, one_mul]
   have h := (Cong.refl H).add hU
-  have hH : Cong p 2 (harmonic 2 (p - 1)) (2 * H + 2 * (p : ℚ) * harmonic 3 m) := by
+  have hH : Cong p 2 (qE 2 (p - 1)) (2 * H + 2 * (p : ℚ) * qE 3 m) := by
     rw [harmonic_split hp 2]
     convert h using 1 <;> ring
-  have h3 := ((reciprocal_cubes_half hp h5).mul_prime_pow 1).mul_left (integralRat_nat 2)
-  have h' : Cong p 2 (harmonic 2 (p - 1)) (2 * H - 4 * (p : ℚ) * B) := by
+  have h3 := ((qS hp h5).mul_prime_pow 1).mul_left (qA 2)
+  have h' : Cong p 2 (qE 2 (p - 1)) (2 * H - 4 * (p : ℚ) * B) := by
     refine hH.trans ?_
     convert (Cong.refl (2 * H)).add h3 using 1 <;> simp only [B, pow_one] <;> ring
-  have h2' := h'.symm.trans (reciprocal_squares_full hp h5)
-  have h2i : (2 : ℚ)⁻¹ ∈ integralRat p :=
-    integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have h2' := h'.symm.trans (qa hp h5)
+  have h2i : (2 : ℚ)⁻¹ ∈ qB p :=
+    qC (p := p) (a := 2) (by omega) (by omega)
   convert (h2'.add (Cong.refl (4 * (p : ℚ) * B))).mul_div h2i using 1 <;>
     dsimp only [H, B] <;> ring
 
-private def logThree (x : ℚ) : ℚ := x - x ^ 2 / 2 + x ^ 3 / 3
+private def qt (x : ℚ) : ℚ := x - x ^ 2 / 2 + x ^ 3 / 3
 
 private lemma log_three_mul {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) {a b : ℚ}
-    (ha : a ∈ integralRat p) (hb : b ∈ integralRat p) :
-    Cong p 4 (logThree ((1 + (p : ℚ) * a) * (1 + (p : ℚ) * b) - 1))
-      (logThree ((p : ℚ) * a) + logThree ((p : ℚ) * b)) := by
-  let R := integralRat p
+    (ha : a ∈ qB p) (hb : b ∈ qB p) :
+    Cong p 4 (qt ((1 + (p : ℚ) * a) * (1 + (p : ℚ) * b) - 1))
+      (qt ((p : ℚ) * a) + qt ((p : ℚ) * b)) := by
+  let R := qB p
   have h2 : (2 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+    qC (p := p) (a := 2) (by omega) (by omega)
   have h3 : (3 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    qC (p := p) (a := 3) (by omega) (by omega)
   have h6 : (6 : ℚ)⁻¹ ∈ R := by
     convert R.mul_mem h2 h3 using 1 <;> norm_num
   apply Cong.of_error (t := a * b *
     (2 * a ^ 2 * b ^ 2 * (p : ℚ) ^ 2 + 6 * a ^ 2 * b * p + 6 * a ^ 2 +
       6 * a * b ^ 2 * p + 9 * a * b + 6 * b ^ 2) / 6)
-  · unfold logThree
+  · unfold qt
     ring
   · rw [div_eq_mul_inv]
     apply R.mul_mem _ h6
     apply R.mul_mem (R.mul_mem ha hb)
-    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, ha, hb, integralRat_nat]
+    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, ha, hb, qA]
 
-private lemma first_order_product {p : ℕ} [Fact p.Prime] {ι : Type*} {s : Finset ι}
-    {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ integralRat p) :
+private lemma zG {p : ℕ} [Fact p.Prime] {ι : Type*} {s : Finset ι}
+    {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ qB p) :
     Cong p 1 (∏ j ∈ s, (1 + (p : ℚ) * a j)) 1 := by
   have h : Cong p 1 (∏ j ∈ s, (1 + (p : ℚ) * a j)) (∏ _j ∈ s, (1 : ℚ)) := by
-    apply Cong.prod (fun _ _ ↦ (integralRat p).one_mem)
+    apply Cong.prod (fun _ _ ↦ (qB p).one_mem)
     intro j hj
     exact Cong.of_error (t := a j) (by rw [pow_one, add_sub_cancel_left]) (ha j hj)
   simpa using h
 
 private lemma log_three_product {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
-    {ι : Type*} {s : Finset ι} {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ integralRat p) :
-    Cong p 4 (logThree ((∏ j ∈ s, (1 + (p : ℚ) * a j)) - 1))
-      (∑ j ∈ s, logThree ((p : ℚ) * a j)) := by
+    {ι : Type*} {s : Finset ι} {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ qB p) :
+    Cong p 4 (qt ((∏ j ∈ s, (1 + (p : ℚ) * a j)) - 1))
+      (∑ j ∈ s, qt ((p : ℚ) * a j)) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [logThree, Cong.refl]
+  | empty => simp [qt, Cong.refl]
   | insert i s his ih =>
     have hi := ha i (mem_insert_self _ _)
-    have hs : ∀ j ∈ s, a j ∈ integralRat p := fun j hj ↦ ha j (mem_insert_of_mem hj)
+    have hs : ∀ j ∈ s, a j ∈ qB p := fun j hj ↦ ha j (mem_insert_of_mem hj)
     let T := ∏ j ∈ s, (1 + (p : ℚ) * a j)
     let b := (T - 1) / (p : ℚ)
-    have hb : b ∈ integralRat p :=
-      by simpa only [Cong, pow_one, b, T] using first_order_product hs
-    have hp0 := prime_cast_ne_zero (p := p)
+    have hb : b ∈ qB p :=
+      by simpa only [Cong, pow_one, b, T] using zG hs
+    have hp0 := qM (p := p)
     have ht : (p : ℚ) * b = T - 1 := by
       dsimp only [b]
       rw [mul_comm, div_mul_cancel₀ _ hp0]
@@ -701,37 +701,37 @@ private lemma log_three_product {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
     exact h.trans ((Cong.refl _).add (ih hs))
 
 private lemma log_terms_sum (p n : ℕ) (c : ℚ) :
-    (∑ k ∈ range n, logThree ((p : ℚ) * (c / ((k + 1 : ℕ) : ℚ)))) =
-      ((p : ℚ) * c) * harmonic 1 n -
-      ((p : ℚ) * c) ^ 2 / 2 * harmonic 2 n +
-      ((p : ℚ) * c) ^ 3 / 3 * harmonic 3 n := by
-  unfold harmonic
+    (∑ k ∈ range n, qt ((p : ℚ) * (c / ((k + 1 : ℕ) : ℚ)))) =
+      ((p : ℚ) * c) * qE 1 n -
+      ((p : ℚ) * c) ^ 2 / 2 * qE 2 n +
+      ((p : ℚ) * c) ^ 3 / 3 * qE 3 n := by
+  unfold qE
   rw [mul_sum, mul_sum, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
   refine sum_congr rfl fun k _ ↦ ?_
-  unfold logThree
+  unfold qt
   rw [pow_one]
   have hk : ((k + 1 : ℕ) : ℚ) ≠ 0 := by positivity
   field_simp [hk]
   <;> ring
 
-private lemma log_three_harmonic {p m : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) (hm : m < p)
-    {c : ℚ} (hc : c ∈ integralRat p) :
-    Cong p 4 (logThree ((∏ k ∈ range m, (1 + (p : ℚ) * (c / ((k + 1 : ℕ) : ℚ)))) - 1))
-      (((p : ℚ) * c) * harmonic 1 m -
-        ((p : ℚ) * c) ^ 2 / 2 * harmonic 2 m +
-        ((p : ℚ) * c) ^ 3 / 3 * harmonic 3 m) := by
+private lemma zX {p m : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) (hm : m < p)
+    {c : ℚ} (hc : c ∈ qB p) :
+    Cong p 4 (qt ((∏ k ∈ range m, (1 + (p : ℚ) * (c / ((k + 1 : ℕ) : ℚ)))) - 1))
+      (((p : ℚ) * c) * qE 1 m -
+        ((p : ℚ) * c) ^ 2 / 2 * qE 2 m +
+        ((p : ℚ) * c) ^ 3 / 3 * qE 3 m) := by
   rw [← log_terms_sum]
   apply log_three_product h5
   intro k hk
   have hk' := mem_range.mp hk
   rw [div_eq_mul_inv]
-  exact (integralRat p).mul_mem hc (integralRat_inv_of_lt (by omega) (by omega))
+  exact (qB p).mul_mem hc (qC (by omega) (by omega))
 
 private lemma rise_succ (a : ℚ) (n : ℕ) :
     rise a (n + 1) = rise a n * (a + n) := by
   simp only [rise, Finset.prod_range_succ]
 
-private lemma half_sub_ne_zero (n j : ℕ) : (n : ℚ) - j - 1 / 2 ≠ 0 := by
+private lemma zI (n j : ℕ) : (n : ℚ) - j - 1 / 2 ≠ 0 := by
   intro h
   have h' : 2 * (n : ℚ) = 2 * (j : ℚ) + 1 := by linarith
   have h'' : 2 * (n : ℤ) = 2 * (j : ℤ) + 1 := by exact_mod_cast h'
@@ -760,7 +760,7 @@ private lemma sum_recurrence
   rw [hb, hc] at hs
   linarith
 
-private lemma choose_cast_top (n j : ℕ) :
+private lemma zL (n j : ℕ) :
     (n.choose j : ℚ) = (n + 1).choose j * ((n : ℚ) + 1 - j) / ((n : ℚ) + 1) := by
   by_cases hj : j ≤ n + 1
   · have h := congrArg (fun k : ℕ ↦ (k : ℚ)) (Nat.choose_mul_succ_eq n j)
@@ -771,7 +771,7 @@ private lemma choose_cast_top (n j : ℕ) :
       Nat.choose_eq_zero_of_lt (by omega : n + 1 < j)]
     simp
 
-private lemma choose_cast_right (n j : ℕ) :
+private lemma zj (n j : ℕ) :
     (n.choose (j + 1) : ℚ) = n.choose j * ((n : ℚ) - j) / ((j : ℚ) + 1) := by
   by_cases hj : j ≤ n
   · have h := congrArg (fun k : ℕ ↦ (k : ℚ)) (Nat.choose_succ_right_eq n j)
@@ -782,7 +782,7 @@ private lemma choose_cast_right (n j : ℕ) :
       Nat.choose_eq_zero_of_lt (by omega : n < j + 1)]
     simp
 
-private def recWeight (N : ℚ) : ℚ := 7 * (N - 1) * N + 2
+private def qp (N : ℚ) : ℚ := 7 * (N - 1) * N + 2
 
 private def cubeCertificate (N x : ℚ) : ℚ :=
   x ^ 3 * (-14 * N ^ 3 + 27 * N ^ 2 * x + 10 * N ^ 2 - 18 * N * x ^ 2 -
@@ -790,15 +790,15 @@ private def cubeCertificate (N x : ℚ) : ℚ :=
 
 private lemma franel_recurrence (n : ℕ) :
     ((n : ℚ) + 2) ^ 2 * franel (n + 2) =
-      recWeight ((n : ℚ) + 2) * franel (n + 1) + 8 * ((n : ℚ) + 1) ^ 2 * franel n := by
+      qp ((n : ℚ) + 2) * franel (n + 1) + 8 * ((n : ℚ) + 1) ^ 2 * franel n := by
   let f (n j : ℕ) : ℚ := (n.choose j : ℚ) ^ 3
   let G (n j : ℕ) : ℚ := cubeCertificate ((n : ℚ) + 2) j * f (n + 2) j
   have hz (n j : ℕ) (h : n < j) : f n j = 0 := by simp [f, Nat.choose_eq_zero_of_lt h]
   have hs (n j : ℕ) (_ : j < n + 3) :
-      ((n : ℚ) + 2) ^ 2 * f (n + 2) j - recWeight ((n : ℚ) + 2) * f (n + 1) j -
+      ((n : ℚ) + 2) ^ 2 * f (n + 2) j - qp ((n : ℚ) + 2) * f (n + 1) j -
         (8 * ((n : ℚ) + 1) ^ 2) * f n j = G n (j + 1) - G n j := by
-    dsimp only [G, f, cubeCertificate, recWeight]
-    rw [choose_cast_right (n + 2) j, choose_cast_top n j, choose_cast_top (n + 1) j]
+    dsimp only [G, f, cubeCertificate, qp]
+    rw [zj (n + 2) j, zL n j, zL (n + 1) j]
     push_cast
     have h₁ : (n : ℚ) + 1 ≠ 0 := by positivity
     have h₂ : (n : ℚ) + 1 + 1 ≠ 0 := by positivity
@@ -813,9 +813,9 @@ private lemma franel_recurrence (n : ℕ) :
   unfold franel
   push_cast
   exact sum_recurrence f G hz (fun n ↦ ((n : ℚ) + 2) ^ 2)
-    (fun n ↦ recWeight ((n : ℚ) + 2)) (fun n ↦ 8 * ((n : ℚ) + 1) ^ 2) hs he n
+    (fun n ↦ qp ((n : ℚ) + 2)) (fun n ↦ 8 * ((n : ℚ) + 1) ^ 2) hs he n
 
-private lemma central_cast_succ (j : ℕ) :
+private lemma zE (j : ℕ) :
     (central (j + 1) : ℚ) = 2 * (2 * (j : ℚ) + 1) * central j / ((j : ℚ) + 1) := by
   have h := congrArg (fun k : ℕ ↦ (k : ℚ)) (Nat.succ_mul_centralBinom_succ j)
   change (((j + 1) * central (j + 1) : ℕ) : ℚ) =
@@ -824,14 +824,14 @@ private lemma central_cast_succ (j : ℕ) :
   exact (eq_div_iff (by positivity)).mpr (by simpa [mul_comm] using h)
 
 private lemma kernel_top (n j : ℕ) :
-    franelKernel n j = ((n : ℚ) + 1) * ((n : ℚ) + 1 - 2 * j) /
-      ((n : ℚ) + 1 - j - 1 / 2) ^ 2 * franelKernel (n + 1) j := by
+    qK n j = ((n : ℚ) + 1) * ((n : ℚ) + 1 - 2 * j) /
+      ((n : ℚ) + 1 - j - 1 / 2) ^ 2 * qK (n + 1) j := by
   by_cases h : 2 * j ≤ n
   · have h' : 2 * j ≤ n + 1 := by omega
     have hnj : j ≤ n := by omega
     have hcal : (n : ℚ) + 1 - j - 1 / 2 ≠ 0 := by
-      exact_mod_cast half_sub_ne_zero (n + 1) j
-    simp only [franelKernel, if_pos h, if_pos h',
+      exact_mod_cast zI (n + 1) j
+    simp only [qK, if_pos h, if_pos h',
       show n + 1 - j = (n - j) + 1 by omega,
       show n + 1 - 2 * j = (n - 2 * j) + 1 by omega, rise_succ, Nat.factorial_succ]
     push_cast [Nat.cast_sub h, Nat.cast_sub hnj]
@@ -849,18 +849,18 @@ private lemma kernel_top (n j : ℕ) :
   · by_cases h' : 2 * j ≤ n + 1
     · have hq : (n : ℚ) + 1 = 2 * (j : ℚ) := by
         exact_mod_cast (show n + 1 = 2 * j by omega)
-      simp [franelKernel, h, hq]
-    · simp [franelKernel, h, h']
+      simp [qK, h, hq]
+    · simp [qK, h, h']
 
 private lemma kernel_right (n j : ℕ) :
-    franelKernel n (j + 1) =
+    qK n (j + 1) =
       (((j : ℚ) + 1 / 2) * ((n : ℚ) - 2 * j) * ((n : ℚ) - 2 * j - 1)) /
-      (4 * ((j : ℚ) + 1) * ((n : ℚ) - j - 1 / 2) ^ 2) * franelKernel n j := by
+      (4 * ((j : ℚ) + 1) * ((n : ℚ) - j - 1 / 2) ^ 2) * qK n j := by
   by_cases h : 2 * (j + 1) ≤ n
   · have h' : 2 * j ≤ n := by omega
     have hj : j + 1 ≤ n := by omega
-    have hcal := half_sub_ne_zero n j
-    simp only [franelKernel, if_pos h, if_pos h', central_cast_succ, pow_succ (16 : ℚ) j]
+    have hcal := zI n j
+    simp only [qK, if_pos h, if_pos h', zE, pow_succ (16 : ℚ) j]
     nth_rw 1 [show n - j = (n - (j + 1)) + 1 by omega]
     rw [show n - 2 * j = ((n - 2 * (j + 1)) + 1) + 1 by omega]
     simp only [rise_succ, Nat.factorial_succ]
@@ -883,34 +883,34 @@ private lemma kernel_right (n j : ℕ) :
   · by_cases h' : 2 * j ≤ n
     · rcases (show n = 2 * j ∨ n = 2 * j + 1 by omega) with hn | hn
       · have hq : (n : ℚ) = 2 * (j : ℚ) := by exact_mod_cast hn
-        simp [franelKernel, h, hq]
+        simp [qK, h, hq]
       · have hq : (n : ℚ) - 2 * (j : ℚ) - 1 = 0 := by exact_mod_cast (show (n : ℤ) - 2 * (j : ℤ) - 1 = 0 by omega)
-        simp [franelKernel, h, hq]
-    · simp [franelKernel, h, h']
+        simp [qK, h, hq]
+    · simp [qK, h, h']
 
 private def kernelCertificate (N x : ℚ) : ℚ :=
   2 * N * x * (2 * x - 1) * (-3 * N + 2 * x + 2) / (N - x - 1 / 2) ^ 2
 
 private lemma kernel_recurrence (n : ℕ) :
-    (8 * ((n : ℚ) + 2) ^ 2) * (∑ j ∈ range (n + 3), franelKernel (n + 2) j) =
-      recWeight ((n : ℚ) + 2) * (∑ j ∈ range (n + 2), franelKernel (n + 1) j) +
-        ((n : ℚ) + 1) ^ 2 * (∑ j ∈ range (n + 1), franelKernel n j) := by
-  let G (n j : ℕ) : ℚ := kernelCertificate ((n : ℚ) + 2) j * franelKernel (n + 2) j
-  have hz (n j : ℕ) (h : n < j) : franelKernel n j = 0 := by
-    simp [franelKernel, show ¬2 * j ≤ n by omega]
+    (8 * ((n : ℚ) + 2) ^ 2) * (∑ j ∈ range (n + 3), qK (n + 2) j) =
+      qp ((n : ℚ) + 2) * (∑ j ∈ range (n + 2), qK (n + 1) j) +
+        ((n : ℚ) + 1) ^ 2 * (∑ j ∈ range (n + 1), qK n j) := by
+  let G (n j : ℕ) : ℚ := kernelCertificate ((n : ℚ) + 2) j * qK (n + 2) j
+  have hz (n j : ℕ) (h : n < j) : qK n j = 0 := by
+    simp [qK, show ¬2 * j ≤ n by omega]
   have hs (n j : ℕ) (_ : j < n + 3) :
-      (8 * ((n : ℚ) + 2) ^ 2) * franelKernel (n + 2) j -
-        recWeight ((n : ℚ) + 2) * franelKernel (n + 1) j -
-        ((n : ℚ) + 1) ^ 2 * franelKernel n j = G n (j + 1) - G n j := by
-    dsimp only [G, kernelCertificate, recWeight]
+      (8 * ((n : ℚ) + 2) ^ 2) * qK (n + 2) j -
+        qp ((n : ℚ) + 2) * qK (n + 1) j -
+        ((n : ℚ) + 1) ^ 2 * qK n j = G n (j + 1) - G n j := by
+    dsimp only [G, kernelCertificate, qp]
     rw [kernel_right (n + 2) j, kernel_top n j, kernel_top (n + 1) j]
     push_cast
     have h₁ : ((n : ℚ) + 1 - j - 1 / 2) ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_one] using half_sub_ne_zero (n + 1) j
+      simpa only [Nat.cast_add, Nat.cast_one] using zI (n + 1) j
     have h₂ : ((n : ℚ) + 1 + 1 - j - 1 / 2) ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_one] using half_sub_ne_zero (n + 1 + 1) j
+      simpa only [Nat.cast_add, Nat.cast_one] using zI (n + 1 + 1) j
     have h₃ : ((n : ℚ) + 2 - j - 1 / 2) ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_ofNat] using half_sub_ne_zero (n + 2) j
+      simpa only [Nat.cast_add, Nat.cast_ofNat] using zI (n + 2) j
     have h₄ : ((n : ℚ) + 2 - ((j : ℚ) + 1) - 1 / 2) ≠ 0 := by
       have h := h₁
       convert h using 1 <;> ring
@@ -924,17 +924,17 @@ private lemma kernel_recurrence (n : ℕ) :
     ring
   have he (n : ℕ) : G n (n + 3) = G n 0 := by
     simp [G, kernelCertificate, hz _ _ (by omega : n + 2 < n + 3)]
-  exact sum_recurrence franelKernel G hz (fun n ↦ 8 * ((n : ℚ) + 2) ^ 2)
-    (fun n ↦ recWeight ((n : ℚ) + 2)) (fun n ↦ ((n : ℚ) + 1) ^ 2) hs he n
+  exact sum_recurrence qK G hz (fun n ↦ 8 * ((n : ℚ) + 2) ^ 2)
+    (fun n ↦ qp ((n : ℚ) + 2)) (fun n ↦ ((n : ℚ) + 1) ^ 2) hs he n
 
 -- Sun's transform in the factorial form of Mao (2.3).
 private lemma franel_transform (n : ℕ) :
-    (franel n : ℚ) / 8 ^ n = ∑ j ∈ range (n + 1), franelKernel n j := by
+    (franel n : ℚ) / 8 ^ n = ∑ j ∈ range (n + 1), qK n j := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     rcases n with _ | _ | n
-    · norm_num [franel, franelKernel, rise, central]
-    · norm_num [franel, franelKernel, rise, central, sum_range_succ]
+    · norm_num [franel, qK, rise, central]
+    · norm_num [franel, qK, rise, central, sum_range_succ]
     · have h₁ := ih (n + 1) (by omega)
       have h₀ := ih n (by omega)
       have hc := kernel_recurrence n
@@ -949,17 +949,17 @@ private lemma franel_transform (n : ℕ) :
       field_simp
       <;> ring
 
-private def columnBoundary (j t : ℕ) : ℚ :=
+private def zK (j t : ℕ) : ℚ :=
   (central j : ℚ) / 16 ^ j * ((t : ℚ) * rise (1 / 2) (t + j) ^ 2) /
     ((t.factorial : ℚ) * (t + 2 * j).factorial)
 
 private lemma column_step (j t : ℕ) :
     ((j : ℚ) + 1 / 2) ^ 2 *
-      (franelKernel (2 * j + t) j / (2 * (j : ℚ) + t + 1)) =
-      columnBoundary j (t + 1) - columnBoundary j t := by
-  rw [franelKernel, if_pos (by omega : 2 * j ≤ 2 * j + t),
+      (qK (2 * j + t) j / (2 * (j : ℚ) + t + 1)) =
+      zK j (t + 1) - zK j t := by
+  rw [qK, if_pos (by omega : 2 * j ≤ 2 * j + t),
     show 2 * j + t - j = t + j by omega, show 2 * j + t - 2 * j = t by omega]
-  unfold columnBoundary
+  unfold zK
   rw [show t + 1 + j = (t + j) + 1 by omega, show t + 1 + 2 * j = (t + 2 * j) + 1 by omega,
     show 2 * j + t = t + 2 * j by omega, rise_succ]
   simp only [Nat.factorial_succ]
@@ -971,9 +971,9 @@ private lemma column_step (j t : ℕ) :
   <;> ring
 
 private lemma sum_kernel_column (j t : ℕ) :
-    (∑ k ∈ range t, franelKernel (2 * j + k) j / (2 * (j : ℚ) + k + 1)) =
-      columnBoundary j t / ((j : ℚ) + 1 / 2) ^ 2 := by
-  have h0 : columnBoundary j 0 = 0 := by simp [columnBoundary]
+    (∑ k ∈ range t, qK (2 * j + k) j / (2 * (j : ℚ) + k + 1)) =
+      zK j t / ((j : ℚ) + 1 / 2) ^ 2 := by
+  have h0 : zK j 0 = 0 := by simp [zK]
   have hden : ((j : ℚ) + 1 / 2) ^ 2 ≠ 0 := by positivity
   apply (eq_div_iff hden).mpr
   rw [mul_comm, mul_sum]
@@ -999,33 +999,33 @@ private lemma first_sum_endpoint (m : ℕ) :
   rw [sum_first_term]
   simp_rw [franel_transform, sum_div]
   have hext :
-      (∑ n ∈ range (2 * m), ∑ j ∈ range (n + 1), franelKernel n j / ((n : ℚ) + 1)) =
-        ∑ n ∈ range (2 * m), ∑ j ∈ range (2 * m), franelKernel n j / ((n : ℚ) + 1) := by
+      (∑ n ∈ range (2 * m), ∑ j ∈ range (n + 1), qK n j / ((n : ℚ) + 1)) =
+        ∑ n ∈ range (2 * m), ∑ j ∈ range (2 * m), qK n j / ((n : ℚ) + 1) := by
     refine sum_congr rfl fun n hn ↦ sum_subset (range_mono (by simpa using hn)) ?_
     intro j _ hj
     simp only [mem_range, not_lt] at hj
-    simp [franelKernel, show ¬2 * j ≤ n by omega]
+    simp [qK, show ¬2 * j ≤ n by omega]
   rw [hext, sum_comm]
   have hrestrict :
-      (∑ j ∈ range m, ∑ n ∈ range (2 * m), franelKernel n j / ((n : ℚ) + 1)) =
-        ∑ j ∈ range (2 * m), ∑ n ∈ range (2 * m), franelKernel n j / ((n : ℚ) + 1) := by
+      (∑ j ∈ range m, ∑ n ∈ range (2 * m), qK n j / ((n : ℚ) + 1)) =
+        ∑ j ∈ range (2 * m), ∑ n ∈ range (2 * m), qK n j / ((n : ℚ) + 1) := by
     refine sum_subset (range_mono (by omega)) fun j _ hj ↦ ?_
     simp only [mem_range, not_lt] at hj
     refine sum_eq_zero fun n hn ↦ ?_
     have := mem_range.mp hn
-    simp [franelKernel, show ¬2 * j ≤ n by omega]
+    simp [qK, show ¬2 * j ≤ n by omega]
   rw [← hrestrict]
   refine sum_congr rfl fun j hj ↦ ?_
   have hjm := mem_range.mp hj
   have hcol :
-      (∑ n ∈ Ico (2 * j) (2 * m), franelKernel n j / ((n : ℚ) + 1)) =
-        ∑ n ∈ range (2 * m), franelKernel n j / ((n : ℚ) + 1) := by
+      (∑ n ∈ Ico (2 * j) (2 * m), qK n j / ((n : ℚ) + 1)) =
+        ∑ n ∈ range (2 * m), qK n j / ((n : ℚ) + 1) := by
     refine sum_subset (fun n hn ↦ mem_range.mpr (mem_Ico.mp hn).2) fun n hn hne ↦ ?_
     have h : ¬2 * j ≤ n := fun h ↦ hne (mem_Ico.mpr ⟨h, mem_range.mp hn⟩)
-    simp [franelKernel, h]
+    simp [qK, h]
   rw [← hcol, sum_Ico_eq_sum_range]
   push_cast
-  rw [sum_kernel_column, columnBoundary, endpoint]
+  rw [sum_kernel_column, zK, endpoint]
   rw [show (2 * m - 2 * j) + j = 2 * m - j by omega,
     show (2 * m - 2 * j) + 2 * j = 2 * m by omega]
   have hf : (2 * m - 2 * j).factorial = (2 * m - 2 * j) * (2 * m - 1 - 2 * j).factorial := by
@@ -1057,29 +1057,29 @@ private lemma rise_half_exact (n : ℕ) :
   induction n with
   | zero => norm_num [rise, central]
   | succ n ih =>
-    rw [rise_succ, ih, central_cast_succ, Nat.factorial_succ, pow_succ]
+    rw [rise_succ, ih, zE, Nat.factorial_succ, pow_succ]
     push_cast
     have h : (n : ℚ) + 1 ≠ 0 := by positivity
     field_simp [h]
     <;> ring
 
-private lemma rise_neg_nat (m j : ℕ) (hj : j ≤ m) :
+private lemma zs (m j : ℕ) (hj : j ≤ m) :
     rise (-(m : ℚ)) j = (-1 : ℚ) ^ j * m.choose j * j.factorial := by
   induction j with
   | zero => norm_num [rise]
   | succ j ih =>
-    rw [rise_succ, ih (by omega), choose_cast_right, Nat.factorial_succ, pow_succ]
+    rw [rise_succ, ih (by omega), zj, Nat.factorial_succ, pow_succ]
     push_cast
     have h : (j : ℚ) + 1 ≠ 0 := by positivity
     field_simp [h]
     <;> ring
 
 private lemma rise_cong {p n : ℕ} [Fact p.Prime] {a b : ℚ} (h : Cong p n a b)
-    (hb : b ∈ integralRat p) (j : ℕ) : Cong p n (rise a j) (rise b j) :=
-  Cong.prod (fun i _ ↦ (integralRat p).add_mem hb (integralRat_nat i))
+    (hb : b ∈ qB p) (j : ℕ) : Cong p n (rise a j) (rise b j) :=
+  Cong.prod (fun i _ ↦ (qB p).add_mem hb (qA i))
     (fun i _ ↦ h.add (Cong.refl (i : ℚ)))
 
-private lemma central_factorial (m : ℕ) :
+private lemma zO (m : ℕ) :
     (central m : ℚ) * (m.factorial : ℚ) ^ 2 = ((2 * m).factorial : ℚ) := by
   have h := Nat.choose_mul_factorial_mul_factorial (by omega : m ≤ 2 * m)
   rw [show 2 * m - m = m by omega] at h
@@ -1087,7 +1087,7 @@ private lemma central_factorial (m : ℕ) :
     rw [pow_two, ← mul_assoc]
     exact h)
 
-private lemma product_shift (u : ℚ) (m : ℕ) :
+private lemma zP (u : ℚ) (m : ℕ) :
     (∏ k ∈ range m, (1 + u / ((k + 1 : ℕ) : ℚ))) = rise (1 + u) m / (m.factorial : ℚ) := by
   unfold rise
   rw [Nat.factorial_eq_prod_range_add_one, Nat.cast_prod, ← prod_div_distrib]
@@ -1110,28 +1110,28 @@ private lemma rise_reflect_half (m : ℕ) :
       ring
     _ = _ := by rw [prod_mul_distrib, prod_const, card_range]
 
-private lemma fermatQuotient_integral {p : ℕ} [Fact p.Prime] (h2 : 2 < p) :
-    fermatQuotient p ∈ integralRat p := by
+private lemma qc {p : ℕ} [Fact p.Prime] (h2 : 2 < p) :
+    fermatQuotient p ∈ qB p := by
   have h := fermat_rat (p := p) (a := 2) (by omega) h2
   simpa only [Cong, pow_one, fermatQuotient, Nat.cast_ofNat] using h
 
 private lemma fermatQuotient_eq {p : ℕ} [Fact p.Prime] :
     (2 : ℚ) ^ (p - 1) = 1 + (p : ℚ) * fermatQuotient p := by
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   unfold fermatQuotient
   field_simp
   <;> ring
 
-private lemma reciprocal_sum_half {p m : ℕ} [Fact p.Prime]
+private lemma zu {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 3 (harmonic 1 m)
+    Cong p 3 (qE 1 m)
       (-2 * fermatQuotient p + (p : ℚ) * fermatQuotient p ^ 2 -
         2 / 3 * (p : ℚ) ^ 2 * fermatQuotient p ^ 3 - 7 / 12 * (p : ℚ) ^ 2 * bernoulli (p - 3)) := by
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
-  let H := harmonic 1 m
-  let H₂ := harmonic 2 m
-  let H₃ := harmonic 3 m
+  let H := qE 1 m
+  let H₂ := qE 2 m
+  let H₃ := qE 3 m
   let B := bernoulli (p - 3)
   let T := ∏ k ∈ range m, (1 + (p : ℚ) * (-1 / ((k + 1 : ℕ) : ℚ)))
   let A := ∏ k ∈ range m, (1 + (p : ℚ) * ((-1 / 2) / ((k + 1 : ℕ) : ℚ)))
@@ -1141,12 +1141,12 @@ private lemma reciprocal_sum_half {p m : ℕ} [Fact p.Prime]
   have hT : T = (-1 : ℚ) ^ m * central m := by
     dsimp only [T]
     simp_rw [← mul_div_assoc, mul_neg_one]
-    rw [product_shift, show (1 : ℚ) + -(p : ℚ) = -((2 * m : ℕ) : ℚ) by
-      rw [hpq]; push_cast; ring, rise_neg_nat _ m (by omega), mul_div_cancel_right₀ _ hf0, central]
+    rw [zP, show (1 : ℚ) + -(p : ℚ) = -((2 * m : ℕ) : ℚ) by
+      rw [hpq]; push_cast; ring, zs _ m (by omega), mul_div_cancel_right₀ _ hf0, central]
   have hA : A = (-1 : ℚ) ^ m * ((central m : ℚ) / 4 ^ m) := by
     dsimp only [A]
     simp_rw [← mul_div_assoc]
-    rw [product_shift, show (1 : ℚ) + (p : ℚ) * (-1) / 2 = 1 / 2 - m by rw [hpq]; ring,
+    rw [zP, show (1 : ℚ) + (p : ℚ) * (-1) / 2 = 1 / 2 - m by rw [hpq]; ring,
       rise_reflect_half, rise_half_exact]
     rw [← mul_assoc, mul_div_cancel_right₀ _ hf0, mul_div_assoc]
   have hU : (2 : ℚ) ^ (p - 1) = 4 ^ m := by
@@ -1156,41 +1156,41 @@ private lemma reciprocal_sum_half {p m : ℕ} [Fact p.Prime]
     rw [← fermatQuotient_eq, hU, hA, hT]
     field_simp
   have hminus1 : (-1 : ℚ) ∈ R := R.neg_mem R.one_mem
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
   have hhalf : (-1 / 2 : ℚ) ∈ R := R.mul_mem hminus1 h2i
   let b := (A - 1) / (p : ℚ)
   have hb : b ∈ R := by
-    have h := first_order_product (p := p) (s := range m)
+    have h := zG (p := p) (s := range m)
       (a := fun k ↦ (-1 / 2) / ((k + 1 : ℕ) : ℚ)) (fun k hk ↦ by
         have := mem_range.mp hk
         rw [div_eq_mul_inv]
-        exact R.mul_mem hhalf (integralRat_inv_of_lt (by omega) (by omega)))
+        exact R.mul_mem hhalf (qC (by omega) (by omega)))
     simpa only [Cong, pow_one, b, A] using h
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   have hb' : (p : ℚ) * b = A - 1 := by
     dsimp only [b]
     rw [mul_comm, div_mul_cancel₀ _ hp0]
-  have hL := log_three_mul h5 (fermatQuotient_integral (p := p) (by omega)) hb
+  have hL := log_three_mul h5 (qc (p := p) (by omega)) hb
   rw [hb', show 1 + (A - 1) = A by ring, hTA] at hL
-  have hTlog : Cong p 4 (logThree (T - 1))
+  have hTlog : Cong p 4 (qt (T - 1))
       (-(p : ℚ) * H - (p : ℚ) ^ 2 / 2 * H₂ - (p : ℚ) ^ 3 / 3 * H₃) := by
-    convert log_three_harmonic h5 hm hminus1 using 1 <;> ring
-  have hAlog : Cong p 4 (logThree (A - 1))
+    convert zX h5 hm hminus1 using 1 <;> ring
+  have hAlog : Cong p 4 (qt (A - 1))
       (-(p : ℚ) / 2 * H - (p : ℚ) ^ 2 / 8 * H₂ - (p : ℚ) ^ 3 / 24 * H₃) := by
-    convert log_three_harmonic h5 hm hhalf using 1 <;> ring
-  have hL' := hTlog.symm.trans (hL.trans ((Cong.refl (logThree ((p : ℚ) * q))).add hAlog))
+    convert zX h5 hm hhalf using 1 <;> ring
+  have hL' := hTlog.symm.trans (hL.trans ((Cong.refl (qt ((p : ℚ) * q))).add hAlog))
   have hMain : Cong p 3 (-1 / 2 * H - 3 / 8 * (p : ℚ) * H₂ - 7 / 24 * (p : ℚ) ^ 2 * H₃)
       (q - (p : ℚ) * q ^ 2 / 2 + (p : ℚ) ^ 2 * q ^ 3 / 3) := by
     apply Cong.of_mul_prime_pow (h := 1)
     convert hL'.sub (Cong.refl (-(p : ℚ) / 2 * H - (p : ℚ) ^ 2 / 8 * H₂ - (p : ℚ) ^ 3 / 24 * H₃))
-      using 1 <;> simp only [logThree, pow_one] <;> ring
+      using 1 <;> simp only [qt, pow_one] <;> ring
   have hM : Cong p 3 (-12 * H - 9 * (p : ℚ) * H₂ - 7 * (p : ℚ) ^ 2 * H₃)
       (24 * q - 12 * (p : ℚ) * q ^ 2 + 8 * (p : ℚ) ^ 2 * q ^ 3) := by
-    convert hMain.mul_left (integralRat_nat 24) using 1 <;> ring
-  have hsq := ((reciprocal_squares_half hp h5).mul_prime_pow 1).mul_left (integralRat_nat 9)
-  have hcb := ((reciprocal_cubes_half hp h5).mul_prime_pow 2).mul_left (integralRat_nat 7)
+    convert hMain.mul_left (qA 24) using 1 <;> ring
+  have hsq := ((qs hp h5).mul_prime_pow 1).mul_left (qA 9)
+  have hcb := ((qS hp h5).mul_prime_pow 2).mul_left (qA 7)
   have h3I : (3 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    qC (p := p) (a := 3) (by omega) (by omega)
   have h12 : (-12 : ℚ)⁻¹ ∈ R := by
     convert R.neg_mem (R.mul_mem (R.pow_mem h2i 2) h3I) using 1 <;> norm_num
   have hmod : Cong p 3 (-12 * H - 7 * (p : ℚ) ^ 2 * B)
@@ -1211,31 +1211,31 @@ private lemma rise_cast_nat (a n : ℕ) : rise (a : ℚ) n = (a.ascFactorial n :
 
 private lemma product_choose_add (p k : ℕ) :
     (∏ j ∈ range k, (1 + (p : ℚ) / ((j + 1 : ℕ) : ℚ))) = ((p + k).choose k : ℚ) := by
-  rw [product_shift, add_comm (1 : ℚ), ← Nat.cast_succ, rise_cast_nat,
+  rw [zP, add_comm (1 : ℚ), ← Nat.cast_succ, rise_cast_nat,
     Nat.ascFactorial_eq_factorial_mul_choose, Nat.cast_mul, mul_comm,
     mul_div_cancel_right₀ _ (by positivity)]
 
 private lemma log_three_linear {p n : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) {x : ℚ}
-    (hx : Cong p n x 0) : Cong p (n + n) (logThree x) x := by
-  let R := integralRat p
+    (hx : Cong p n x 0) : Cong p (n + n) (qt x) x := by
+  let R := qB p
   let a := x / (p : ℚ) ^ n
   have ha : a ∈ R := by simpa only [Cong, sub_zero, a] using hx
   have h : x = (p : ℚ) ^ n * a := by
     dsimp only [a]
-    rw [mul_comm, div_mul_cancel₀ _ (pow_ne_zero _ (prime_cast_ne_zero (p := p)))]
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
-  have h3i : (3 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 3) (by omega) (by omega)
+    rw [mul_comm, div_mul_cancel₀ _ (pow_ne_zero _ (qM (p := p)))]
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
+  have h3i : (3 : ℚ)⁻¹ ∈ R := qC (a := 3) (by omega) (by omega)
   apply Cong.of_error (t := -(a ^ 2) / 2 + (p : ℚ) ^ n * a ^ 3 / 3)
   · conv_lhs => rw [h]
-    rw [logThree, pow_add]
+    rw [qt, pow_add]
     ring
   · simp only [div_eq_mul_inv]
     exact R.add_mem (R.mul_mem (R.neg_mem (R.pow_mem ha 2)) h2i)
-      (R.mul_mem (R.mul_mem (R.pow_mem (integralRat_nat p) n) (R.pow_mem ha 3)) h3i)
+      (R.mul_mem (R.mul_mem (R.pow_mem (qA p) n) (R.pow_mem ha 3)) h3i)
 
 private lemma central_prime {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 4 (central p : ℚ) (2 - 4 / 3 * (p : ℚ) ^ 3 * bernoulli (p - 3)) := by
-  let R := integralRat p
+  let R := qB p
   let C : ℚ := ((2 * p - 1).choose (p - 1) : ℚ)
   let x := C - 1
   let B := bernoulli (p - 3)
@@ -1244,26 +1244,26 @@ private lemma central_prime {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (h5 
     simp_rw [← mul_div_assoc, mul_one]
     rw [product_choose_add, show p + (p - 1) = 2 * p - 1 by omega]
   have hx : Cong p 1 x 0 := by
-    have h := first_order_product (p := p) (s := range (p - 1))
+    have h := zG (p := p) (s := range (p - 1))
       (a := fun j ↦ 1 / ((j + 1 : ℕ) : ℚ)) (fun j hj ↦ by
         rw [one_div]
         have := mem_range.mp hj
-        exact integralRat_inv_of_lt (by omega) (by omega))
+        exact qC (by omega) (by omega))
     rw [hProd] at h
     simpa only [sub_self, x] using h.sub (Cong.refl 1)
-  have hlog := log_three_harmonic h5 hpp (c := 1) R.one_mem
+  have hlog := zX h5 hpp (c := 1) R.one_mem
   rw [hProd, mul_one] at hlog
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
-  have h3i : (3 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 3) (by omega) (by omega)
-  have hfirst := (reciprocal_sum_full hp h5).mul_prime_pow 1
-  have hsecond := ((reciprocal_squares_full hp h5).mul_prime_pow 2).mul_div h2i
-  have hthird := ((reciprocal_cubes_full hp h5).mul_prime_pow 3).mul_div h3i
-  have hmain : Cong p 4 (logThree x) (-2 / 3 * (p : ℚ) ^ 3 * B) := by
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
+  have h3i : (3 : ℚ)⁻¹ ∈ R := qC (a := 3) (by omega) (by omega)
+  have hfirst := (zv hp h5).mul_prime_pow 1
+  have hsecond := ((qa hp h5).mul_prime_pow 2).mul_div h2i
+  have hthird := ((ze hp h5).mul_prime_pow 3).mul_div h3i
+  have hmain : Cong p 4 (qt x) (-2 / 3 * (p : ℚ) ^ 3 * B) := by
     refine hlog.trans ?_
     convert (hfirst.sub hsecond).add hthird using 1 <;> simp only [B, pow_one] <;> ring
-  have hBI : B ∈ R := bernoulli_integral (by omega)
+  have hBI : B ∈ R := qR (by omega)
   have hcoef : -2 / 3 * B ∈ R := R.mul_mem
-    (R.mul_mem (R.neg_mem (integralRat_nat 2)) h3i) hBI
+    (R.mul_mem (R.neg_mem (qA 2)) h3i) hBI
   have hz : Cong p 2 (-2 / 3 * (p : ℚ) ^ 3 * B) 0 := by
     convert (((Cong.of_integral hcoef).mul_prime_pow 3).descend (by omega : 2 ≤ 3)) using 1 <;> ring
   have hx₂ : Cong p 2 x 0 := (log_three_linear h5 hx).symm.trans ((hmain.descend (by omega)).trans hz)
@@ -1273,38 +1273,38 @@ private lemma central_prime {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (h5 
     dsimp only [central, C]
     exact_mod_cast (Nat.choose_mul_right (m := 2) (n := p) (by omega))
   rw [hC]
-  convert (hmod.add (Cong.refl (1 : ℚ))).mul_left (integralRat_nat 2) using 1 <;>
+  convert (hmod.add (Cong.refl (1 : ℚ))).mul_left (qA 2) using 1 <;>
     (try dsimp only [x, B]) <;> ring
 
 private lemma central_reduced {p m j : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (hm : 2 < p)
     (hj : j ≤ m) : Cong p 1 ((central j : ℚ) / 4 ^ j) ((-1 : ℚ) ^ j * m.choose j) := by
-  have hu : (2 : ℚ)⁻¹ ∈ integralRat p := integralRat_inv_of_lt (a := 2) (by omega) hm
+  have hu : (2 : ℚ)⁻¹ ∈ qB p := qC (a := 2) (by omega) hm
   have hpq : (p : ℚ) = 2 * (m : ℚ) + 1 := by exact_mod_cast hp
   have hhalf : Cong p 1 (1 / 2) (-(m : ℚ)) := by
     have h := ((Cong.prime_zero (p := p)).mul_div hu).sub (Cong.refl (m : ℚ))
     convert h using 1 <;> (try rw [hpq]) <;> ring
-  have h := rise_cong hhalf ((integralRat p).neg_mem (integralRat_nat m)) j
-  have huj : (j.factorial : ℚ)⁻¹ ∈ integralRat p :=
-    integralRat_inv_of_val_one (val_eq_one_of_nat (a := j.factorial)
+  have h := rise_cong hhalf ((qB p).neg_mem (qA m)) j
+  have huj : (j.factorial : ℚ)⁻¹ ∈ qB p :=
+    qb (val_eq_one_of_nat (a := j.factorial)
       (fun hn ↦ (show ¬p ≤ j by omega) ((Fact.out : Nat.Prime p).dvd_factorial.mp hn)))
   have hc := h.mul_div huj
   have hj0 : (j.factorial : ℚ) ≠ 0 := by positivity
-  rw [rise_half_exact, rise_neg_nat m j hj, mul_div_cancel_right₀ _ hj0, mul_div_cancel_right₀ _ hj0] at hc
+  rw [rise_half_exact, zs m j hj, mul_div_cancel_right₀ _ hj0, mul_div_cancel_right₀ _ hj0] at hc
   exact hc
 
-private lemma normalized_central_integral {p : ℕ} [Fact p.Prime] (h : 2 < p) (j : ℕ) :
-    (central j : ℚ) / 16 ^ j ∈ integralRat p := by
-  let R := integralRat p
-  have h₂ : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) h
+private lemma zh {p : ℕ} [Fact p.Prime] (h : 2 < p) (j : ℕ) :
+    (central j : ℚ) / 16 ^ j ∈ qB p := by
+  let R := qB p
+  have h₂ : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) h
   have h₁₆ : (16 : ℚ)⁻¹ ∈ R := by
     convert (R.pow_mem h₂ 4) using 1 <;> norm_num
   rw [div_eq_mul_inv, ← inv_pow]
-  exact R.mul_mem (integralRat_nat _) (R.pow_mem h₁₆ _)
+  exact R.mul_mem (qA _) (R.pow_mem h₁₆ _)
 
 private lemma normalized_central {p m j : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1)
     (h2 : 2 < p) (hj : j ≤ m) :
     Cong p 1 ((central j : ℚ) / 16 ^ j) ((-1 : ℚ) ^ m * central (m - j)) := by
-  let R := integralRat p
+  let R := qB p
   let r := m - j
   have hr : r ≤ m := by dsimp [r]; omega
   have hm : j + r = m := by dsimp [r]; omega
@@ -1325,11 +1325,11 @@ private lemma normalized_central {p m j : ℕ} [Fact p.Prime] (hp : p = 2 * m + 
   have hleft := central_reduced hp h2 hj
   have hright := (central_reduced hp h2 hr).mul_left (R.pow_mem hone m)
   rw [hsign] at hright
-  have hfour : (4 : ℚ) ∈ R := integralRat_nat 4
+  have hfour : (4 : ℚ) ∈ R := qA 4
   have ht := (hleft.trans hright.symm).mul_right (R.pow_mem hfour r)
   have hei : (4 : ℚ) ^ r ≠ 0 := by positivity
   rw [← mul_div_assoc, div_mul_cancel₀ _ hei] at ht
-  have hs := (hnu.mul_left (normalized_central_integral h2 j)).symm
+  have hs := (hnu.mul_left (zh h2 j)).symm
   rw [mul_one] at hs
   have he : ((central j : ℚ) / 16 ^ j) * (4 : ℚ) ^ m =
       (central j : ℚ) / 4 ^ j * (4 : ℚ) ^ r := by
@@ -1346,7 +1346,7 @@ private lemma endpoint_factorization {p m j : ℕ} (hp : p = 2 * m + 1) (hm : j 
   have hpq : (p : ℚ) = 2 * (m : ℚ) + 1 := by exact_mod_cast hp
   unfold endpoint
   rw [show 2 * m - j = (m + 1) + (m - 1 - j) by omega, rise_add, rise_succ, rise_half_exact,
-    show 2 * m - 1 - 2 * j = 2 * (m - 1 - j) + 1 by omega, ← central_factorial,
+    show 2 * m - 1 - 2 * j = 2 * (m - 1 - j) + 1 by omega, ← zO,
     show (1 / 2 : ℚ) + ((m + 1 : ℕ) : ℚ) = 1 + (p : ℚ) / 2 by rw [hpq]; push_cast; ring,
     show (1 / 2 : ℚ) + (m : ℚ) = (p : ℚ) / 2 by rw [hpq]; ring,
     show (16 : ℚ) ^ m = (4 : ℚ) ^ m * (4 : ℚ) ^ m by rw [← mul_pow]; norm_num]
@@ -1359,7 +1359,7 @@ private lemma endpoint_factorization {p m j : ℕ} (hp : p = 2 * m + 1) (hm : j 
 private lemma normalize_endpoint {p m j : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (hm : j < m) :
     Cong p 1 (endpoint m j / (p : ℚ) ^ 2) (-4 / (2 * (j : ℚ) + 1) ^ 3) := by
-  let R := integralRat p
+  let R := qB p
   let r := m - 1 - j
   let J : ℚ := 2 * (j : ℚ) + 1
   let A : ℚ := ((2 * r + 1).factorial : ℚ)
@@ -1373,36 +1373,36 @@ private lemma normalize_endpoint {p m j : ℕ} [Fact p.Prime]
   have hs : (-1 : ℚ) ^ m * (-1 : ℚ) ^ m = 1 := by rw [← mul_pow]; norm_num
   have hbprod : Cong p 1 (((central j : ℚ) / 16 ^ j) * ((central m : ℚ) / 16 ^ m))
       (central (r + 1) : ℚ) := by
-    have h := hB.mul hmB (R.mul_mem hsI (integralRat_nat _)) (normalized_central_integral hp2 m)
+    have h := hB.mul hmB (R.mul_mem hsI (qA _)) (zh hp2 m)
     rw [← hr] at h
     convert h using 1
     rw [mul_right_comm, hs, one_mul]
-  have hinv2 : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) hp2
+  have hinv2 : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) hp2
   have hplus : Cong p 1 (1 + (p : ℚ) / 2) 1 := by
     simpa only [zero_div, add_zero] using (Cong.refl (1 : ℚ)).add
       ((Cong.prime_zero (p := p)).mul_div hinv2)
   have hRise : Cong p 1 (rise (1 + (p : ℚ) / 2) r) (r.factorial : ℚ) := by
     simpa only [rise_one] using rise_cong hplus R.one_mem r
-  have hRI := hRise.integral_left (integralRat_nat r.factorial)
+  have hRI := hRise.integral_left (qA r.factorial)
   have hJpos : 0 < J := by dsimp [J]; positivity
   have hJinv : J⁻¹ ∈ R := by
-    have h := integralRat_inv_of_lt (p := p) (a := 2 * j + 1) (by omega) (by omega)
+    have h := qC (p := p) (a := 2 * j + 1) (by omega) (by omega)
     simpa only [J, Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] using h
   have hAinv : A⁻¹ ∈ R := by
-    apply integralRat_inv_of_val_one (val_eq_one_of_nat (a := (2 * r + 1).factorial) ?_)
+    apply qb (val_eq_one_of_nat (a := (2 * r + 1).factorial) ?_)
     rw [(Fact.out : Nat.Prime p).dvd_factorial]
     omega
   have hden : (J ^ 2 * A)⁻¹ ∈ R := by
     have ha0 : A ≠ 0 := by dsimp [A]; positivity
     rw [show (J ^ 2 * A)⁻¹ = A⁻¹ * (J⁻¹) ^ 2 by field_simp [hJpos.ne', ha0] <;> ring]
     exact R.mul_mem hAinv (R.pow_mem hJinv 2)
-  have hnum := (hbprod.mul (hRise.pow (integralRat_nat _) 2) (integralRat_nat _)
+  have hnum := (hbprod.mul (hRise.pow (qA _) 2) (qA _)
     (R.pow_mem hRI 2)).mul_div hden
   rw [endpoint_factorization hp hm]
   change Cong p 1 (((central j : ℚ) / 16 ^ j) * ((central m : ℚ) / 16 ^ m) *
       rise (1 + (p : ℚ) / 2) r ^ 2 / (J ^ 2 * A)) (-4 / J ^ 3)
   refine hnum.trans ?_
-  have hc := central_factorial (r + 1)
+  have hc := zO (r + 1)
   rw [show 2 * (r + 1) = 2 * r + 1 + 1 by omega, Nat.factorial_succ r,
     Nat.factorial_succ (2 * r + 1)] at hc
   push_cast at hc
@@ -1421,12 +1421,12 @@ private lemma normalize_endpoint {p m j : ℕ} [Fact p.Prime]
     rw [show ((2 * (r + 1) : ℕ) : ℚ) = (p : ℚ) - J by linarith only [hpq], ← zero_sub J]
     exact Cong.prime_zero.sub (Cong.refl J)
   have hb0 : ((2 * (r + 1) : ℕ) : ℚ) ≠ 0 := by positivity
-  have hbi := integralRat_inv_of_lt (p := p) (a := 2 * (r + 1)) (by omega) (by omega)
+  have hbi := qC (p := p) (a := 2 * (r + 1)) (by omega) (by omega)
   have hba' := hba.inv hb0 (neg_ne_zero.mpr hJpos.ne')
     hbi (by simpa only [inv_neg] using R.neg_mem hJinv)
   have h4I : 4 / J ^ 2 ∈ R := by
     rw [div_eq_mul_inv, ← inv_pow]
-    exact R.mul_mem (integralRat_nat 4) (R.pow_mem hJinv 2)
+    exact R.mul_mem (qA 4) (R.pow_mem hJinv 2)
   convert hba'.mul_left h4I using 1
   · push_cast
     field_simp [hJpos.ne', hA0, hr0]
@@ -1437,7 +1437,7 @@ private lemma normalize_endpoint {p m j : ℕ} [Fact p.Prime]
 private lemma first_congruence {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 3 (firstSum p) (-(p : ℚ) ^ 2 * bernoulli (p - 3)) := by
-  let R := integralRat p
+  let R := qB p
   let f (j : ℕ) : ℚ := -4 / (2 * (j : ℚ) + 1) ^ 3
   have hFirst := first_sum_endpoint m
   rw [← hp] at hFirst
@@ -1446,21 +1446,21 @@ private lemma first_congruence {p m : ℕ} [Fact p.Prime]
       (∑ j ∈ range m, (p : ℚ) ^ 2 * f j) := by
     refine Cong.sum fun j hj ↦ ?_
     have h := (normalize_endpoint hp (mem_range.mp hj)).mul_prime_pow 2
-    have hp0 := prime_cast_ne_zero (p := p)
+    have hp0 := qM (p := p)
     have hx : (p : ℚ) ^ 2 * (endpoint m j / (p : ℚ) ^ 2) = endpoint m j := by
       field_simp
     rw [hx] at h
     exact h
   rw [← mul_sum] at hs
-  have hf : Cong p 1 (∑ j ∈ range m, f j) ((1 / 2) * harmonic 3 m) := by
-    rw [← sum_range_reflect f m, harmonic, mul_sum]
+  have hf : Cong p 1 (∑ j ∈ range m, f j) ((1 / 2) * qE 3 m) := by
+    rw [← sum_range_reflect f m, qE, mul_sum]
     refine Cong.sum fun k hk ↦ ?_
     have hkm := mem_range.mp hk
-    have h := reflect_inverse_cube (p := p) (a := 2 * (k + 1)) (by omega) (by omega)
+    have h := zm (p := p) (a := 2 * (k + 1)) (by omega) (by omega)
     have hc : (2 * (m - 1 - k) + 1 : ℕ) = p - 2 * (k + 1) := by omega
     have hc' : (2 : ℚ) * ((m - 1 - k : ℕ) : ℚ) + 1 = ((p - 2 * (k + 1) : ℕ) : ℚ) := by
       exact_mod_cast hc
-    have him : (-4 : ℚ) ∈ R := R.neg_mem (integralRat_nat 4)
+    have him : (-4 : ℚ) ∈ R := R.neg_mem (qA 4)
     convert h.mul_left him using 1
     · simp only [f, hc']
       ring
@@ -1470,10 +1470,10 @@ private lemma first_congruence {p m : ℕ} [Fact p.Prime]
       <;> ring
   have h2i : (1 / 2 : ℚ) ∈ R := by
     rw [one_div]
-    exact integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+    exact qC (a := 2) (by omega) (by omega)
   have hf' : Cong p 1 (∑ j ∈ range m, f j) (-bernoulli (p - 3)) :=
     hf.trans (by
-      convert (reciprocal_cubes_half hp h5).mul_left h2i using 1 <;> ring)
+      convert (qS hp h5).mul_left h2i using 1 <;> ring)
   convert (hs.trans (hf'.mul_prime_pow 2)) using 1 <;> ring
 
 -- The exact factorial and Legendre identities used in Mao (2.11) and (2.12).
@@ -1540,32 +1540,32 @@ private lemma strehl (n : ℕ) :
       rw [pow_two, mul_assoc, mul_comm (n.choose k) ((2 * k).choose n), Nat.choose_mul hkn,
         show 2 * k - k = k by omega, central, mul_assoc]
 
-private def dombTerm (n j : ℕ) : ℚ :=
+private def qN (n j : ℕ) : ℚ :=
   (n.choose j : ℚ) ^ 2 * central j * central (n - j)
 
-private lemma dombTerm_zero {n j : ℕ} (h : n < j) : dombTerm n j = 0 := by
-  simp [dombTerm, Nat.choose_eq_zero_of_lt h]
+private lemma zH {n j : ℕ} (h : n < j) : qN n j = 0 := by
+  simp [qN, Nat.choose_eq_zero_of_lt h]
 
-private lemma two_sub_one_ne (n j : ℕ) : 2 * ((n : ℚ) - j) - 1 ≠ 0 := by
-  have h := half_sub_ne_zero n j
+private lemma zk (n j : ℕ) : 2 * ((n : ℚ) - j) - 1 ≠ 0 := by
+  have h := zI n j
   intro hz
   apply h
   linarith only [hz]
 
 private lemma domb_term_top (n j : ℕ) :
-    dombTerm n j =
+    qN n j =
       (((n : ℚ) + 1 - j) ^ 3 / (2 * ((n : ℚ) + 1) ^ 2 * (2 * ((n : ℚ) + 1 - j) - 1))) *
-        dombTerm (n + 1) j := by
+        qN (n + 1) j := by
   by_cases h : j ≤ n
-  · unfold dombTerm
-    rw [choose_cast_top n j, show n + 1 - j = (n - j) + 1 by omega, central_cast_succ]
+  · unfold qN
+    rw [zL n j, show n + 1 - j = (n - j) + 1 by omega, zE]
     push_cast [Nat.cast_sub h]
     have hn : (n : ℚ) + 1 ≠ 0 := by positivity
     have hj : (n : ℚ) - j + 1 ≠ 0 := by
       have hh : (j : ℚ) ≤ n := by exact_mod_cast h
       linarith
     have hNj : 2 * ((n : ℚ) + 1 - j) - 1 ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_one] using two_sub_one_ne (n + 1) j
+      simpa only [Nat.cast_add, Nat.cast_one] using zk (n + 1) j
     rw [show (n : ℚ) - j + 1 = (n : ℚ) + 1 - j by ring,
       show 2 * ((n : ℚ) - j) + 1 = 2 * ((n : ℚ) + 1 - j) - 1 by ring]
     set A := (n : ℚ) + 1 - j
@@ -1576,24 +1576,24 @@ private lemma domb_term_top (n j : ℕ) :
       convert hh using 1 <;> ring
     field_simp [hn, hA, hNj] <;> (dsimp only [B]; ring)
   · by_cases h' : j = n + 1
-    · rw [dombTerm_zero (by omega : n < j), h']
+    · rw [zH (by omega : n < j), h']
       simp
-    · rw [dombTerm_zero (by omega : n < j), dombTerm_zero (by omega : n + 1 < j), mul_zero]
+    · rw [zH (by omega : n < j), zH (by omega : n + 1 < j), mul_zero]
 
 private lemma domb_term_right (n j : ℕ) :
-    dombTerm n (j + 1) =
+    qN n (j + 1) =
       ((n : ℚ) - j) ^ 3 * (2 * (j : ℚ) + 1) /
-        (((j : ℚ) + 1) ^ 3 * (2 * ((n : ℚ) - j) - 1)) * dombTerm n j := by
+        (((j : ℚ) + 1) ^ 3 * (2 * ((n : ℚ) - j) - 1)) * qN n j := by
   by_cases h : j < n
-  · unfold dombTerm
-    rw [choose_cast_right, central_cast_succ j, show n - j = (n - (j + 1)) + 1 by omega,
-      central_cast_succ (n - (j + 1))]
+  · unfold qN
+    rw [zj, zE j, show n - j = (n - (j + 1)) + 1 by omega,
+      zE (n - (j + 1))]
     push_cast [Nat.cast_sub (show j + 1 ≤ n by omega)]
     have hj : (j : ℚ) + 1 ≠ 0 := by positivity
     have hn : (n : ℚ) - ((j : ℚ) + 1) + 1 ≠ 0 := by
       have hh : (j : ℚ) + 1 ≤ n := by exact_mod_cast (show j + 1 ≤ n by omega)
       linarith
-    have hNj := two_sub_one_ne n j
+    have hNj := zk n j
     rw [show (n : ℚ) - ((j : ℚ) + 1) + 1 = (n : ℚ) - j by ring,
       show 2 * ((n : ℚ) - ((j : ℚ) + 1)) + 1 = 2 * ((n : ℚ) - j) - 1 by ring]
     set A := (n : ℚ) - j
@@ -1603,11 +1603,11 @@ private lemma domb_term_right (n j : ℕ) :
       convert hn using 1 <;> ring
     field_simp [hj, hA, hNj] <;> (dsimp only [B]; ring)
   · by_cases h' : j = n
-    · rw [dombTerm_zero (by omega : n < j + 1), h']
+    · rw [zH (by omega : n < j + 1), h']
       simp
-    · rw [dombTerm_zero (by omega : n < j + 1), dombTerm_zero (by omega : n < j), mul_zero]
+    · rw [zH (by omega : n < j + 1), zH (by omega : n < j), mul_zero]
 
-private def dombRecWeight (N : ℚ) : ℚ := 2 * (2 * N - 1) * (5 * N * (N - 1) + 2)
+private def qw (N : ℚ) : ℚ := 2 * (2 * N - 1) * (5 * N * (N - 1) + 2)
 
 private def dombCertificate (N x : ℚ) : ℚ :=
   x ^ 3 * (-12 * N ^ 3 + 26 * N ^ 2 * x + 10 * N ^ 2 - 18 * N * x ^ 2 -
@@ -1615,19 +1615,19 @@ private def dombCertificate (N x : ℚ) : ℚ :=
 
 private lemma domb_recurrence (n : ℕ) :
     ((n : ℚ) + 2) ^ 3 * domb (n + 2) =
-      dombRecWeight ((n : ℚ) + 2) * domb (n + 1) - 64 * ((n : ℚ) + 1) ^ 3 * domb n := by
-  let G (n j : ℕ) : ℚ := dombCertificate ((n : ℚ) + 2) j * dombTerm (n + 2) j
+      qw ((n : ℚ) + 2) * domb (n + 1) - 64 * ((n : ℚ) + 1) ^ 3 * domb n := by
+  let G (n j : ℕ) : ℚ := dombCertificate ((n : ℚ) + 2) j * qN (n + 2) j
   have hs (n j : ℕ) (_ : j < n + 3) :
-      ((n : ℚ) + 2) ^ 3 * dombTerm (n + 2) j -
-        dombRecWeight ((n : ℚ) + 2) * dombTerm (n + 1) j -
-          (-(64 * ((n : ℚ) + 1) ^ 3)) * dombTerm n j = G n (j + 1) - G n j := by
-    dsimp only [G, dombCertificate, dombRecWeight]
+      ((n : ℚ) + 2) ^ 3 * qN (n + 2) j -
+        qw ((n : ℚ) + 2) * qN (n + 1) j -
+          (-(64 * ((n : ℚ) + 1) ^ 3)) * qN n j = G n (j + 1) - G n j := by
+    dsimp only [G, dombCertificate, qw]
     rw [domb_term_right (n + 2) j, domb_term_top n j, domb_term_top (n + 1) j]
     push_cast
     have h₁ : 2 * ((n : ℚ) + 1 - j) - 1 ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_one] using two_sub_one_ne (n + 1) j
+      simpa only [Nat.cast_add, Nat.cast_one] using zk (n + 1) j
     have h₂ : 2 * ((n : ℚ) + 2 - j) - 1 ≠ 0 := by
-      simpa only [Nat.cast_add, Nat.cast_ofNat] using two_sub_one_ne (n + 2) j
+      simpa only [Nat.cast_add, Nat.cast_ofNat] using zk (n + 2) j
     rw [show (n : ℚ) + 1 + 1 = (n : ℚ) + 2 by ring,
       show 2 * ((n : ℚ) + 2 - ((j : ℚ) + 1)) - 1 = 2 * ((n : ℚ) + 1 - j) - 1 by ring]
     set A := 2 * ((n : ℚ) + 2 - j) - 1
@@ -1639,24 +1639,24 @@ private lemma domb_recurrence (n : ℕ) :
     dsimp only [A, B]
     ring
   have he (n : ℕ) : G n (n + 3) = G n 0 := by
-    simp [G, dombCertificate, dombTerm_zero (by omega : n + 2 < n + 3)]
-  have h := sum_recurrence dombTerm G (fun _ _ h ↦ dombTerm_zero h)
-    (fun n ↦ ((n : ℚ) + 2) ^ 3) (fun n ↦ dombRecWeight ((n : ℚ) + 2))
+    simp [G, dombCertificate, zH (by omega : n + 2 < n + 3)]
+  have h := sum_recurrence qN G (fun _ _ h ↦ zH h)
+    (fun n ↦ ((n : ℚ) + 2) ^ 3) (fun n ↦ qw ((n : ℚ) + 2))
     (fun n ↦ -(64 * ((n : ℚ) + 1) ^ 3)) hs he n
   unfold domb
   push_cast
-  simpa only [dombTerm, neg_mul, ← sub_eq_add_neg] using h
+  simpa only [qN, neg_mul, ← sub_eq_add_neg] using h
 
-private def legendreWeight (n j : ℕ) : ℚ := (n.choose j : ℚ) * (n + j).choose j
+private def qJ (n j : ℕ) : ℚ := (n.choose j : ℚ) * (n + j).choose j
 
-private lemma legendre_zero {n j : ℕ} (h : n < j) : legendreWeight n j = 0 := by
-  simp [legendreWeight, Nat.choose_eq_zero_of_lt h]
+private lemma legendre_zero {n j : ℕ} (h : n < j) : qJ n j = 0 := by
+  simp [qJ, Nat.choose_eq_zero_of_lt h]
 
 private lemma legendre_top (n j : ℕ) :
-    legendreWeight n j = legendreWeight (n + 1) j *
+    qJ n j = qJ (n + 1) j *
       ((n : ℚ) + 1 - j) / ((n : ℚ) + 1 + j) := by
-  unfold legendreWeight
-  rw [choose_cast_top n j, choose_cast_top (n + j) j, show n + j + 1 = n + 1 + j by omega]
+  unfold qJ
+  rw [zL n j, zL (n + j) j, show n + j + 1 = n + 1 + j by omega]
   push_cast
   have hn : (n : ℚ) + 1 ≠ 0 := by positivity
   have hj : (n : ℚ) + j + 1 ≠ 0 := by positivity
@@ -1665,7 +1665,7 @@ private lemma legendre_top (n j : ℕ) :
   <;> ring
 
 private lemma legendre_left (n j : ℕ) (hj : j < n) :
-    legendreWeight n j = legendreWeight n (j + 1) *
+    qJ n j = qJ n (j + 1) *
       ((j : ℚ) + 1) ^ 2 / (((n : ℚ) - j) * ((n : ℚ) + j + 1)) := by
   have h := congrArg (fun k : ℕ ↦ (k : ℚ)) (Nat.add_one_mul_choose_eq (n + j) j)
   rw [show n + j + 1 = n + (j + 1) by omega] at h
@@ -1675,53 +1675,53 @@ private lemma legendre_left (n j : ℕ) (hj : j < n) :
       ((n : ℚ) + j + 1) * (n + j).choose j / ((j : ℚ) + 1) := by
     apply (eq_div_iff hj1).mpr
     linear_combination -h
-  unfold legendreWeight
-  rw [h', choose_cast_right]
+  unfold qJ
+  rw [h', zj]
   have hn : (n : ℚ) - j ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast (Nat.ne_of_gt hj))
   have hp : (n : ℚ) + j + 1 ≠ 0 := by positivity
   field_simp [hj1, hn, hp]
 
-private def signedFranel (j : ℕ) : ℚ := (-1 : ℚ) ^ j * (franel j : ℚ) / 8 ^ j
+private def qL (j : ℕ) : ℚ := (-1 : ℚ) ^ j * (franel j : ℚ) / 8 ^ j
 
 private lemma signed_franel_recurrence (j : ℕ) :
-    8 * ((j : ℚ) + 2) ^ 2 * signedFranel (j + 2) +
-      recWeight ((j : ℚ) + 2) * signedFranel (j + 1) -
-      ((j : ℚ) + 1) ^ 2 * signedFranel j = 0 := by
+    8 * ((j : ℚ) + 2) ^ 2 * qL (j + 2) +
+      qp ((j : ℚ) + 2) * qL (j + 1) -
+      ((j : ℚ) + 1) ^ 2 * qL j = 0 := by
   calc
     _ = (-1 : ℚ) ^ j / ((8 : ℚ) ^ j * 8) *
         (((j : ℚ) + 2) ^ 2 * (franel (j + 2) : ℚ) -
-          recWeight ((j : ℚ) + 2) * franel (j + 1) -
+          qp ((j : ℚ) + 2) * franel (j + 1) -
           8 * ((j : ℚ) + 1) ^ 2 * franel j) := by
-      simp only [signedFranel, pow_succ (8 : ℚ) (j + 1), pow_succ (8 : ℚ) j,
+      simp only [qL, pow_succ (8 : ℚ) (j + 1), pow_succ (8 : ℚ) j,
         pow_succ (-1 : ℚ) (j + 1), pow_succ (-1 : ℚ) j]
       field_simp
       <;> ring
     _ = 0 := by rw [franel_recurrence]; ring
 
-private def adjointWeight (n j : ℕ) : ℚ :=
+private def qx (n j : ℕ) : ℚ :=
   (2 * (n : ℚ) - 1) * ((n : ℚ) - j) * ((n : ℚ) - j - 1) *
-    legendreWeight n j / ((j : ℚ) + 1) ^ 2
+    qJ n j / ((j : ℚ) + 1) ^ 2
 
 private def adjointA (n : ℕ) : ℕ → ℚ
   | 0 => 0
   | 1 => 8 * (2 * (n : ℚ) - 1)
-  | j + 2 => 8 * ((j : ℚ) + 2) ^ 2 * adjointWeight n j
+  | j + 2 => 8 * ((j : ℚ) + 2) ^ 2 * qx n j
 
 private def adjointB (n : ℕ) : ℕ → ℚ
   | 0 => 2 * (2 * (n : ℚ) - 1)
-  | j + 1 => recWeight ((j : ℚ) + 2) * adjointWeight n j
+  | j + 1 => qp ((j : ℚ) + 2) * qx n j
 
 private lemma adjoint_coefficient (n j : ℕ) (hj : j ≤ n + 2) :
-    adjointA (n + 2) j + adjointB (n + 2) j - ((j : ℚ) + 1) ^ 2 * adjointWeight (n + 2) j =
-      4 * ((n : ℚ) + 2) ^ 3 * legendreWeight (n + 2) j -
-        (dombRecWeight ((n : ℚ) + 2) / 2) * legendreWeight (n + 1) j +
-        4 * ((n : ℚ) + 1) ^ 3 * legendreWeight n j := by
+    adjointA (n + 2) j + adjointB (n + 2) j - ((j : ℚ) + 1) ^ 2 * qx (n + 2) j =
+      4 * ((n : ℚ) + 2) ^ 3 * qJ (n + 2) j -
+        (qw ((n : ℚ) + 2) / 2) * qJ (n + 1) j +
+        4 * ((n : ℚ) + 1) ^ 3 * qJ n j := by
   rcases j with _ | _ | j
-  · norm_num [adjointA, adjointB, adjointWeight, legendreWeight, recWeight, dombRecWeight]
+  · norm_num [adjointA, adjointB, qx, qJ, qp, qw]
     <;> ring
-  · norm_num [adjointA, adjointB, adjointWeight, legendreWeight, recWeight, dombRecWeight]
+  · norm_num [adjointA, adjointB, qx, qJ, qp, qw]
     <;> ring
-  · dsimp only [adjointA, adjointB, adjointWeight, recWeight, dombRecWeight]
+  · dsimp only [adjointA, adjointB, qx, qp, qw]
     rw [legendre_left (n + 2) j (by omega), legendre_left (n + 2) (j + 1) (by omega),
       legendre_top n (j + 2), legendre_top (n + 1) (j + 2)]
     push_cast
@@ -1738,87 +1738,87 @@ private lemma adjoint_coefficient (n j : ℕ) (hj : j ≤ n + 2) :
     field_simp [h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉]
     <;> ring
 
-private def legendreSum (n : ℕ) : ℚ :=
-  ∑ j ∈ range (n + 1), legendreWeight n j * signedFranel j
+private def zA (n : ℕ) : ℚ :=
+  ∑ j ∈ range (n + 1), qJ n j * qL j
 
 private lemma adjoint_sum (n : ℕ) :
     ∑ j ∈ range (n + 3),
       (adjointA (n + 2) j + adjointB (n + 2) j -
-        ((j : ℚ) + 1) ^ 2 * adjointWeight (n + 2) j) * signedFranel j = 0 := by
-  let W := adjointWeight (n + 2)
+        ((j : ℚ) + 1) ^ 2 * qx (n + 2) j) * qL j = 0 := by
+  let W := qx (n + 2)
   have hA :
-      (∑ j ∈ range (n + 3), adjointA (n + 2) j * signedFranel j) =
-        (∑ j ∈ range (n + 1), 8 * ((j : ℚ) + 2) ^ 2 * W j * signedFranel (j + 2)) +
-          (8 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * signedFranel 1 := by
+      (∑ j ∈ range (n + 3), adjointA (n + 2) j * qL j) =
+        (∑ j ∈ range (n + 1), 8 * ((j : ℚ) + 2) ^ 2 * W j * qL (j + 2)) +
+          (8 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * qL 1 := by
     rw [sum_range_succ', sum_range_succ']
     simp only [adjointA, zero_mul, add_zero, W]
   have hB :
-      (∑ j ∈ range (n + 3), adjointB (n + 2) j * signedFranel j) =
-        (∑ j ∈ range (n + 2), recWeight ((j : ℚ) + 2) * W j * signedFranel (j + 1)) +
-          (2 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * signedFranel 0 := by
+      (∑ j ∈ range (n + 3), adjointB (n + 2) j * qL j) =
+        (∑ j ∈ range (n + 2), qp ((j : ℚ) + 2) * W j * qL (j + 1)) +
+          (2 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * qL 0 := by
     rw [sum_range_succ']
     rfl
   have hw1 : W (n + 1) = 0 := by
-    dsimp only [W, adjointWeight]
+    dsimp only [W, qx]
     push_cast
     rw [show (n : ℚ) + 2 - ((n : ℚ) + 1) - 1 = 0 by ring]
     simp
-  have hw2 : W (n + 2) = 0 := by simp [W, adjointWeight]
+  have hw2 : W (n + 2) = 0 := by simp [W, qx]
   have hB' :
-      (∑ j ∈ range (n + 2), recWeight ((j : ℚ) + 2) * W j * signedFranel (j + 1)) =
-      ∑ j ∈ range (n + 1), recWeight ((j : ℚ) + 2) * W j * signedFranel (j + 1) := by
+      (∑ j ∈ range (n + 2), qp ((j : ℚ) + 2) * W j * qL (j + 1)) =
+      ∑ j ∈ range (n + 1), qp ((j : ℚ) + 2) * W j * qL (j + 1) := by
     rw [sum_range_succ, hw1, mul_zero, zero_mul, add_zero]
   have hC :
-      (∑ j ∈ range (n + 3), ((j : ℚ) + 1) ^ 2 * W j * signedFranel j) =
-      ∑ j ∈ range (n + 1), ((j : ℚ) + 1) ^ 2 * W j * signedFranel j := by
+      (∑ j ∈ range (n + 3), ((j : ℚ) + 1) ^ 2 * W j * qL j) =
+      ∑ j ∈ range (n + 1), ((j : ℚ) + 1) ^ 2 * W j * qL j := by
     rw [sum_range_succ, sum_range_succ, hw1, hw2, mul_zero, zero_mul, mul_zero, zero_mul, add_zero, add_zero]
   have hz :
-      (∑ j ∈ range (n + 1), (8 * ((j : ℚ) + 2) ^ 2 * W j * signedFranel (j + 2) +
-          recWeight ((j : ℚ) + 2) * W j * signedFranel (j + 1) -
-          ((j : ℚ) + 1) ^ 2 * W j * signedFranel j)) = 0 := by
+      (∑ j ∈ range (n + 1), (8 * ((j : ℚ) + 2) ^ 2 * W j * qL (j + 2) +
+          qp ((j : ℚ) + 2) * W j * qL (j + 1) -
+          ((j : ℚ) + 1) ^ 2 * W j * qL j)) = 0 := by
     refine sum_eq_zero fun j _ ↦ ?_
     have h := signed_franel_recurrence j
     linear_combination W j * h
   rw [sum_sub_distrib, sum_add_distrib] at hz
   simp only [add_mul, sub_mul, sum_sub_distrib, sum_add_distrib]
   rw [hA, hB, hB', hC]
-  have hbase : (8 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * signedFranel 1 +
-      (2 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * signedFranel 0 = 0 := by
-    norm_num [signedFranel, franel, sum_range_succ]
+  have hbase : (8 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * qL 1 +
+      (2 * (2 * ((n + 2 : ℕ) : ℚ) - 1)) * qL 0 = 0 := by
+    norm_num [qL, franel, sum_range_succ]
     <;> ring
   linarith only [hz, hbase]
 
 private lemma legendre_recurrence (n : ℕ) :
-    4 * ((n : ℚ) + 2) ^ 3 * legendreSum (n + 2) =
-      (dombRecWeight ((n : ℚ) + 2) / 2) * legendreSum (n + 1) -
-        4 * ((n : ℚ) + 1) ^ 3 * legendreSum n := by
+    4 * ((n : ℚ) + 2) ^ 3 * zA (n + 2) =
+      (qw ((n : ℚ) + 2) / 2) * zA (n + 1) -
+        4 * ((n : ℚ) + 1) ^ 3 * zA n := by
   have hs := adjoint_sum n
   have hp := sum_congr (s₁ := range (n + 3)) rfl (fun j hj ↦
-    congrArg (fun a : ℚ ↦ a * signedFranel j) (adjoint_coefficient n j (by
+    congrArg (fun a : ℚ ↦ a * qL j) (adjoint_coefficient n j (by
       have := mem_range.mp hj
       omega)))
   rw [hp] at hs
   simp only [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, mul_assoc, ← mul_sum] at hs
-  have h1 : (∑ j ∈ range (n + 3), legendreWeight (n + 1) j * signedFranel j) = legendreSum (n + 1) := by
+  have h1 : (∑ j ∈ range (n + 3), qJ (n + 1) j * qL j) = zA (n + 1) := by
     rw [sum_range_succ, legendre_zero (show n + 1 < n + 2 by omega), zero_mul, add_zero]
     rfl
-  have h0 : (∑ j ∈ range (n + 3), legendreWeight n j * signedFranel j) = legendreSum n := by
+  have h0 : (∑ j ∈ range (n + 3), qJ n j * qL j) = zA n := by
     rw [sum_range_succ, sum_range_succ, legendre_zero (show n < n + 1 by omega),
       legendre_zero (show n < n + 2 by omega), zero_mul, zero_mul, add_zero, add_zero]
     rfl
   rw [h1, h0] at hs
-  change 4 * (((n : ℚ) + 2) ^ 3 * legendreSum (n + 2)) -
-      dombRecWeight ((n : ℚ) + 2) / 2 * legendreSum (n + 1) +
-      4 * (((n : ℚ) + 1) ^ 3 * legendreSum n) = 0 at hs
+  change 4 * (((n : ℚ) + 2) ^ 3 * zA (n + 2)) -
+      qw ((n : ℚ) + 2) / 2 * zA (n + 1) +
+      4 * (((n : ℚ) + 1) ^ 3 * zA n) = 0 at hs
   linarith only [hs]
 
 private lemma normalized_domb_transform (n : ℕ) :
-    (domb n : ℚ) / 8 ^ n = legendreSum n := by
+    (domb n : ℚ) / 8 ^ n = zA n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     rcases n with _ | _ | n
-    · norm_num [domb, central, legendreSum, legendreWeight, signedFranel, franel]
-    · norm_num [domb, central, legendreSum, legendreWeight, signedFranel, franel, sum_range_succ]
+    · norm_num [domb, central, zA, qJ, qL, franel]
+    · norm_num [domb, central, zA, qJ, qL, franel, sum_range_succ]
     · have hl := legendre_recurrence n
       have hD := domb_recurrence n
       rw [← ih (n + 1) (by omega), ← ih n (by omega)] at hl
@@ -1837,26 +1837,26 @@ private lemma domb_transform (n : ℕ) :
     (domb n : ℚ) = ∑ k ∈ range (n + 1),
       (n.choose k : ℚ) * (n + k).choose k * 8 ^ (n - k) * (-1) ^ k * franel k := by
   have h := (div_eq_iff (by positivity : (8 : ℚ) ^ n ≠ 0)).mp (normalized_domb_transform n)
-  rw [h, legendreSum, sum_mul]
+  rw [h, zA, sum_mul]
   refine sum_congr rfl fun k hk ↦ ?_
   have hkn : k ≤ n := Nat.le_of_lt_succ (mem_range.mp hk)
-  unfold legendreWeight signedFranel
+  unfold qJ qL
   rw [show (8 : ℚ) ^ n = (8 : ℚ) ^ (n-k) * (8 : ℚ) ^ k by rw [← pow_add, Nat.sub_add_cancel hkn]]
   field_simp
   <;> ring
 
-private lemma choose_prime_sub_one {p k : ℕ} [Fact p.Prime] (hk : k < p) :
+private lemma zC {p k : ℕ} [Fact p.Prime] (hk : k < p) :
     Cong p 1 (((p - 1).choose k : ℕ) : ℚ) ((-1 : ℚ) ^ k) := by
-  let R := integralRat p
+  let R := qB p
   have h : Cong p 1 (∏ j ∈ range k, (1 + (p : ℚ) * (-1 / ((j + 1 : ℕ) : ℚ)))) 1 :=
-    first_order_product (fun j hj ↦ by
+    zG (fun j hj ↦ by
       have := mem_range.mp hj
       rw [div_eq_mul_inv]
-      exact R.mul_mem (R.neg_mem R.one_mem) (integralRat_inv_of_lt (by omega) (by omega)))
+      exact R.mul_mem (R.neg_mem R.one_mem) (qC (by omega) (by omega)))
   simp_rw [← mul_div_assoc, mul_neg_one] at h
   have hp1 : 1 ≤ p := by omega
-  rw [product_shift, show 1 + -(p : ℚ) = -((p - 1 : ℕ) : ℚ) by rw [Nat.cast_sub hp1]; push_cast; ring,
-    rise_neg_nat _ k (by omega), mul_div_cancel_right₀ _ (by positivity)] at h
+  rw [zP, show 1 + -(p : ℚ) = -((p - 1 : ℕ) : ℚ) by rw [Nat.cast_sub hp1]; push_cast; ring,
+    zs _ k (by omega), mul_div_cancel_right₀ _ (by positivity)] at h
   have hs : (-1 : ℚ) ^ k * (-1 : ℚ) ^ k = 1 := by rw [← mul_pow]; norm_num
   have hh := h.mul_left (R.pow_mem (R.neg_mem R.one_mem) k)
   rw [← mul_assoc, hs, one_mul, mul_one] at hh
@@ -1864,13 +1864,13 @@ private lemma choose_prime_sub_one {p k : ℕ} [Fact p.Prime] (hk : k < p) :
 
 private lemma alternating_cubes (p m : ℕ) (hp : p = 2 * m + 1) :
     (∑ k ∈ range (p - 1), (-1 : ℚ) ^ k / ((k + 1 : ℕ) : ℚ) ^ 3) =
-      harmonic 3 (p - 1) - 1 / 4 * harmonic 3 m := by
-  rw [harmonic, harmonic, show p - 1 = 2 * m by omega]
+      qE 3 (p - 1) - 1 / 4 * qE 3 m := by
+  rw [qE, qE, show p - 1 = 2 * m by omega]
   have h :
       (∑ k ∈ range (2 * m), (-1 : ℚ) ^ k / ((k + 1 : ℕ) : ℚ) ^ 3) =
         ∑ k ∈ range m, (-(1 / ((2 * (k + 1) : ℕ) : ℚ) ^ 3) + 1 / ((2 * k + 1 : ℕ) : ℚ) ^ 3) := by
     let f (k : ℕ) : ℚ := (-1 : ℚ) ^ (k - 1) / (k : ℚ) ^ 3
-    have hu := sum_residue_pairs f m
+    have hu := zM f m
     simp only [f, Nat.add_sub_cancel] at hu
     rw [hu]
     refine sum_congr rfl fun k _ ↦ ?_
@@ -1878,7 +1878,7 @@ private lemma alternating_cubes (p m : ℕ) (hp : p = 2 * m + 1) :
       pow_mul]
     norm_num
     <;> ring
-  rw [h, sum_residue_pairs (fun k ↦ 1 / (k : ℚ) ^ 3) m, mul_sum, ← sum_sub_distrib]
+  rw [h, zM (fun k ↦ 1 / (k : ℚ) ^ 3) m, mul_sum, ← sum_sub_distrib]
   refine sum_congr rfl fun k _ ↦ ?_
   push_cast
   have h₁ : (k : ℚ) + 1 ≠ 0 := by positivity
@@ -1889,7 +1889,7 @@ private lemma alternating_cubes (p m : ℕ) (hp : p = 2 * m + 1) :
 private lemma franel_prime {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 4 (franel p : ℚ) (2 + (p : ℚ) ^ 3 * bernoulli (p - 3) / 2) := by
-  let R := integralRat p
+  let R := qB p
   let B := bernoulli (p - 3)
   have hsum :
       (franel p : ℚ) = 2 + ∑ k ∈ range (p - 1), (p.choose (k + 1) : ℚ) ^ 3 := by
@@ -1910,11 +1910,11 @@ private lemma franel_prime {p m : ℕ} [Fact p.Prime]
         (p : ℚ) * (((p - 1).choose k : ℚ) / ((k : ℚ) + 1)) := by
       rw [← mul_div_assoc]
       exact (eq_div_iff hk0).mpr hchoose.symm
-    have hkI : (((k + 1 : ℕ) : ℚ)⁻¹) ∈ R := integralRat_inv_of_lt (by omega) (by omega)
+    have hkI : (((k + 1 : ℕ) : ℚ)⁻¹) ∈ R := qC (by omega) (by omega)
     have hb : (-1 : ℚ) ^ k / ((k + 1 : ℕ) : ℚ) ∈ R := by
       rw [div_eq_mul_inv]
       exact R.mul_mem (R.pow_mem (R.neg_mem R.one_mem) k) hkI
-    have h := (((choose_prime_sub_one (p := p) (k := k) (by omega)).mul_div hkI).pow hb 3).mul_prime_pow 3
+    have h := (((zC (p := p) (k := k) (by omega)).mul_div hkI).pow hb 3).mul_prime_pow 3
     have he : ((-1 : ℚ) ^ k) ^ 3 = (-1 : ℚ) ^ k := by
       rw [← pow_mul, Nat.mul_comm, pow_mul]
       norm_num
@@ -1924,10 +1924,10 @@ private lemma franel_prime {p m : ℕ} [Fact p.Prime]
     · rw [div_pow, he]
   rw [← mul_sum, alternating_cubes p m hp] at hmod
   have huneq : (1 / 4 : ℚ) ∈ R := by
-    have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+    have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
     convert R.pow_mem h2i 2 using 1 <;> norm_num
-  have hsmall : Cong p 1 (harmonic 3 (p - 1) - 1 / 4 * harmonic 3 m) (B / 2) := by
-    convert (reciprocal_cubes_full hp h5).sub ((reciprocal_cubes_half hp h5).mul_left huneq)
+  have hsmall : Cong p 1 (qE 3 (p - 1) - 1 / 4 * qE 3 m) (B / 2) := by
+    convert (ze hp h5).sub ((qS hp h5).mul_left huneq)
       using 1 <;> (try dsimp only [B]) <;> ring
   rw [hsum]
   convert (Cong.refl (2 : ℚ)).add (hmod.trans (hsmall.mul_prime_pow 3)) using 1 <;>
@@ -1945,12 +1945,12 @@ private lemma Cong.to_zmod {p : ℕ} [Fact p.Prime] {a b : ℤ}
   rw [← sub_eq_zero, ← Int.cast_sub, ZMod.intCast_zmod_eq_zero_iff_dvd]
   exact hd
 
-private lemma franel_recurrence_zmod (p n : ℕ) :
+private lemma zb (p n : ℕ) :
     (((n + 2 : ℕ) : ZMod p) ^ 2) * franel (n + 2) =
       (7 * ((n + 1 : ℕ) : ZMod p) * ((n + 2 : ℕ) : ZMod p) + 2) * franel (n + 1) +
         8 * (((n + 1 : ℕ) : ZMod p) ^ 2) * franel n := by
   have h := franel_recurrence n
-  rw [recWeight, show (n : ℚ) + 2 - 1 = (n : ℚ) + 1 by ring] at h
+  rw [qp, show (n : ℚ) + 2 - 1 = (n : ℚ) + 1 by ring] at h
   have hn : (n + 2) ^ 2 * franel (n + 2) =
       (7 * (n + 1) * (n + 2) + 2) * franel (n + 1) + 8 * (n + 1) ^ 2 * franel n := by exact_mod_cast h
   simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
@@ -1967,7 +1967,7 @@ private lemma franel_prime_sub_one_zmod {p m : ℕ} [Fact p.Prime] (hp : p = 2 *
       refine sum_congr rfl fun k hk ↦ ?_
       have hk' : k < p := by have := mem_range.mp hk; omega
       have h : Cong p 1 (((p - 1).choose k : ℤ) : ℚ) (((-1 : ℤ) ^ k : ℤ) : ℚ) := by
-        simpa using choose_prime_sub_one (p := p) hk'
+        simpa using zC (p := p) hk'
       rw [show ((p - 1).choose k : ZMod p) = (-1 : ZMod p) ^ k by
         simpa using h.to_zmod, ← pow_mul, Nat.mul_comm, pow_mul]
       norm_num
@@ -1993,7 +1993,7 @@ private lemma franel_reflect {p m k : ℕ} [Fact p.Prime]
   have hbase := franel_prime_sub_one_zmod hp
   have gf₀ : (franel 0 : ZMod p) = g 0 := by simpa [franel, g] using hbase.symm
   have gf₁ : (franel 1 : ZMod p) = g 1 := by
-    have hr := franel_recurrence_zmod p (p - 2)
+    have hr := zb p (p - 2)
     rw [show p - 2 + 2 = p by omega, show p - 2 + 1 = p - 1 by omega,
       p0, hbase, Nat.cast_sub (by omega : 1 ≤ p), p0] at hr
     simp at hr
@@ -2003,7 +2003,7 @@ private lemma franel_reflect {p m k : ℕ} [Fact p.Prime]
       (((j + 2 : ℕ) : ZMod p) ^ 2) * g (j + 2) =
         (7 * ((j + 1 : ℕ) : ZMod p) * ((j + 2 : ℕ) : ZMod p) + 2) * g (j + 1) +
           8 * (((j + 1 : ℕ) : ZMod p) ^ 2) * g j := by
-    have hr := franel_recurrence_zmod p (p - 3 - j)
+    have hr := zb p (p - 3 - j)
     rw [show p - 3 - j + 2 = p - (j + 1) by omega,
       show p - 3 - j + 1 = p - (j + 2) by omega,
       Nat.cast_sub (by omega : j + 1 ≤ p), Nat.cast_sub (by omega : j + 2 ≤ p), p0] at hr
@@ -2019,7 +2019,7 @@ private lemma franel_reflect {p m k : ℕ} [Fact p.Prime]
       rcases j with _ | _ | j
       · exact gf₀
       · exact gf₁
-      · have hr := franel_recurrence_zmod p j
+      · have hr := zb p j
         rw [ih (j+1) (by omega) (by omega), ih j (by omega) (by omega)] at hr
         have hz : ((j + 2 : ℕ) : ZMod p) ≠ 0 := by
           rw [ne_eq, ZMod.natCast_eq_zero_iff]
@@ -2028,7 +2028,7 @@ private lemma franel_reflect {p m k : ℕ} [Fact p.Prime]
   exact_mod_cast (Cong.of_zmod (p := p) (a := (franel k : ℤ))
     (b := (-8 : ℤ) ^ k * (franel (p - 1 - k) : ℤ)) (by simpa [g] using hmain k hk))
 
-private lemma factorial_zmod_ne_zero {p n : ℕ} [Fact p.Prime] (hn : n < p) :
+private lemma zc {p n : ℕ} [Fact p.Prime] (hn : n < p) :
     (n.factorial : ZMod p) ≠ 0 := by
   rw [ne_eq, ZMod.natCast_eq_zero_iff, (Fact.out : Nat.Prime p).dvd_factorial]
   omega
@@ -2074,7 +2074,7 @@ private lemma complementary_central {p m k : ℕ} [Fact p.Prime]
       rw [← he], mul_assoc]
   have hcp : central (p-k) * (p-k).factorial ^ 2 = p * (A * (p + 1).ascFactorial t) := by
     rw [hfac.symm]
-    exact_mod_cast central_factorial (p-k)
+    exact_mod_cast zO (p-k)
   have hdiv : p ∣ central (p - k) := by
     have hd : p ∣ central (p - k) * (p-k).factorial ^ 2 := by rw [hcp]; exact dvd_mul_right _ _
     rcases (Fact.out : Nat.Prime p).dvd_mul.mp hd with h | h
@@ -2111,11 +2111,11 @@ private lemma complementary_central {p m k : ℕ} [Fact p.Prime]
     change (k : ZMod p) ≠ 0
     rw [ne_eq, ZMod.natCast_eq_zero_iff]
     exact Nat.not_dvd_of_pos_of_lt h0 (by omega)
-  have hF0 : F ≠ 0 := factorial_zmod_ne_zero (by omega : k-1 < p)
-  have hP0 : P ≠ 0 := factorial_zmod_ne_zero (by omega : p-k < p)
-  have hG0 : G ≠ 0 := factorial_zmod_ne_zero (by omega : 2*k-1 < p)
+  have hF0 : F ≠ 0 := zc (by omega : k-1 < p)
+  have hP0 : P ≠ 0 := zc (by omega : p-k < p)
+  have hG0 : G ≠ 0 := zc (by omega : 2*k-1 < p)
   have hc : (central k : K) * ((k : K) * F) ^ 2 = 2 * (k : K) * G := by
-    have hx : central k * k.factorial ^ 2 = (2*k).factorial := by exact_mod_cast central_factorial k
+    have hx : central k * k.factorial ^ 2 = (2*k).factorial := by exact_mod_cast zO k
     have h := congrArg (fun n : ℕ ↦ (n : ZMod p)) hx
     have hk1 : k - 1 + 1 = k := by omega
     have h2k : 2*k - 1 + 1 = 2*k := by omega
@@ -2142,7 +2142,7 @@ private lemma complementary_central {p m k : ℕ} [Fact p.Prime]
     simpa only [Int.cast_natCast, Nat.cast_mul, Int.cast_mul, Int.cast_neg, Int.cast_ofNat] using
       (Cong.of_zmod (p := p) (a := (k * central k * z : ℕ)) (b := -2)
         (by simpa only [Int.cast_natCast, Int.cast_mul, Nat.cast_mul, Int.cast_neg, Int.cast_ofNat, K] using hzmod))
-  have hki := integralRat_inv_of_lt (p := p) h0 (show k < p by omega)
+  have hki := qC (p := p) h0 (show k < p by omega)
   have hk0 : (k : ℚ) ≠ 0 := by exact_mod_cast h0.ne'
   have hrat' : Cong p 1 ((central k : ℚ) * z) (-2 / k) := by
     have h := hrat.mul_div hki
@@ -2155,26 +2155,26 @@ private lemma complementary_central {p m k : ℕ} [Fact p.Prime]
     ring
 
 private lemma domb_term_reflect {n k : ℕ} (hk : k ≤ n) :
-    dombTerm n (n - k) = dombTerm n k := by
-  unfold dombTerm
+    qN n (n - k) = qN n k := by
+  unfold qN
   rw [Nat.choose_symm hk, Nat.sub_sub_self hk]
   ring
 
 private lemma domb_prime_split {p m : ℕ} (hp : p = 2 * m + 1) :
-    (domb p : ℚ) = 2 * central p + 2 * ∑ j ∈ range m, dombTerm p (j + 1) := by
-  have hi : (∑ j ∈ range p, dombTerm p j) =
-      (∑ j ∈ range (p - 1), dombTerm p (j + 1)) + dombTerm p 0 := by
-    have h := sum_range_succ' (dombTerm p) (p - 1)
+    (domb p : ℚ) = 2 * central p + 2 * ∑ j ∈ range m, qN p (j + 1) := by
+  have hi : (∑ j ∈ range p, qN p j) =
+      (∑ j ∈ range (p - 1), qN p (j + 1)) + qN p 0 := by
+    have h := sum_range_succ' (qN p) (p - 1)
     rwa [Nat.sub_add_cancel (by omega : 1 ≤ p)] at h
   unfold domb
   push_cast
-  change (∑ k ∈ range (p + 1), dombTerm p k) = _
+  change (∑ k ∈ range (p + 1), qN p k) = _
   rw [sum_range_succ, hi]
-  have hd₀ : dombTerm p 0 = central p := by norm_num [dombTerm, central]
-  have hd₁ : dombTerm p p = central p := by norm_num [dombTerm, central]
+  have hd₀ : qN p 0 = central p := by norm_num [qN, central]
+  have hd₁ : qN p p = central p := by norm_num [qN, central]
   rw [hd₀, hd₁, show p - 1 = m + m by omega, sum_range_add]
-  have hr : (∑ k ∈ range m, dombTerm p (m + k + 1)) = ∑ k ∈ range m, dombTerm p (k + 1) := by
-    rw [← sum_range_reflect (fun j ↦ dombTerm p (m + j + 1)) m]
+  have hr : (∑ k ∈ range m, qN p (m + k + 1)) = ∑ k ∈ range m, qN p (k + 1) := by
+    rw [← sum_range_reflect (fun j ↦ qN p (m + j + 1)) m]
     refine sum_congr rfl fun k hk ↦ ?_
     have hf := mem_range.mp hk
     rw [show m + (m - 1 - k) + 1 = p - (k + 1) by omega]
@@ -2183,21 +2183,21 @@ private lemma domb_prime_split {p m : ℕ} (hp : p = 2 * m + 1) :
   ring
 
 private lemma domb_prime_term {p m k : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (hk : k < m) :
-    Cong p 4 (dombTerm p (k + 1)) ((p : ℚ) ^ 3 * (-2 / ((k + 1 : ℕ) : ℚ) ^ 3)) := by
-  let R := integralRat p
+    Cong p 4 (qN p (k + 1)) ((p : ℚ) ^ 3 * (-2 / ((k + 1 : ℕ) : ℚ) ^ 3)) := by
+  let R := qB p
   let A : ℚ := ((k + 1 : ℕ) : ℚ)
   let C : ℚ := (central (k + 1) : ℚ) * central (p - (k + 1))
   let d : ℚ := ((p - 1).choose k : ℚ) / A
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   have hA0 : A ≠ 0 := by dsimp [A]; positivity
-  have hAi : A⁻¹ ∈ R := integralRat_inv_of_lt (a := k + 1) (by omega) (by omega)
+  have hAi : A⁻¹ ∈ R := qC (a := k + 1) (by omega) (by omega)
   have hC : Cong p 1 (C / (p : ℚ)) (-2 / A) := by
     apply Cong.of_mul_prime_pow (h := 1)
     convert complementary_central hp (show 0 < k + 1 by omega) (show k + 1 ≤ m by omega) using 1 <;>
       simp only [A, C, pow_one] <;> field_simp [hp0, hA0] <;> ring
-  have hCI := hC.integral_left (R.mul_mem (R.neg_mem (integralRat_nat 2)) hAi)
+  have hCI := hC.integral_left (R.mul_mem (R.neg_mem (qA 2)) hAi)
   have hd : Cong p 1 d ((-1 : ℚ) ^ k / A) :=
-    (choose_prime_sub_one (by omega : k < p)).mul_div hAi
+    (zC (by omega : k < p)).mul_div hAi
   have hdI : (-1 : ℚ) ^ k / A ∈ R := R.mul_mem (R.pow_mem (R.neg_mem R.one_mem) _) hAi
   have he := ((hd.pow hdI 2).mul hC (R.pow_mem hdI 2) hCI).mul_prime_pow 3
   have hchoose := congrArg (fun n : ℕ ↦ (n : ℚ)) (Nat.add_one_mul_choose_eq (p - 1) k)
@@ -2209,7 +2209,7 @@ private lemma domb_prime_term {p m k : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) 
     apply (eq_div_iff hA0).mpr
     simpa only [A, Nat.cast_add, Nat.cast_one] using hchoose.symm
   convert he using 1
-  · rw [dombTerm, hpc]
+  · rw [qN, hpc]
     dsimp only [C]
     field_simp [hp0]
     <;> ring
@@ -2222,19 +2222,19 @@ private lemma domb_prime {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 4 (domb p : ℚ) (4 + 16 / 3 * (p : ℚ) ^ 3 * bernoulli (p - 3)) := by
   have h := Cong.sum (s := range m) (fun k hk ↦ domb_prime_term hp (mem_range.mp hk))
-  have hs : Cong p 4 (∑ j ∈ range m, dombTerm p (j + 1))
-      ((p : ℚ) ^ 3 * (-2 * harmonic 3 m)) := by
+  have hs : Cong p 4 (∑ j ∈ range m, qN p (j + 1))
+      ((p : ℚ) ^ 3 * (-2 * qE 3 m)) := by
     convert h using 1
-    simp only [harmonic, mul_sum]
+    simp only [qE, mul_sum]
     exact sum_congr rfl fun j _ ↦ by ring
-  have hH := ((reciprocal_cubes_half hp h5).mul_left ((integralRat p).neg_mem (integralRat_nat 2))).mul_prime_pow 3
-  have hC := (central_prime hp h5).mul_left (integralRat_nat 2)
-  have hsum := (hs.trans hH).mul_left (integralRat_nat 2)
+  have hH := ((qS hp h5).mul_left ((qB p).neg_mem (qA 2))).mul_prime_pow 3
+  have hC := (central_prime hp h5).mul_left (qA 2)
+  have hsum := (hs.trans hH).mul_left (qA 2)
   rw [domb_prime_split hp]
   convert hC.add hsum using 1 <;> ring
 
-private def weightedKernel (j k : ℕ) : ℚ :=
-  (-1) ^ k * (k.choose j : ℚ) * j.choose (k - j) * harmonic 2 (k + 1) / (k + 1)
+private def qP (j k : ℕ) : ℚ :=
+  (-1) ^ k * (k.choose j : ℚ) * j.choose (k - j) * qE 2 (k + 1) / (k + 1)
 
 section WeightedKernelAlgebra
 
@@ -2245,7 +2245,7 @@ private def rising {R : Type*} [CommRing R] (a : R) (n : ℕ) : R :=
 
 variable {R : Type*} [CommRing R]
 
-private lemma rising_add_count (a : R) (n k : ℕ) :
+private lemma zr (a : R) (n k : ℕ) :
     rising a (n + k) = rising a n * rising (a + (n : R)) k := by
   unfold rising
   rw [prod_range_add]
@@ -2282,7 +2282,7 @@ private lemma rising_vandermonde (a b : R) (n : ℕ) :
       ring
     _ = _ := by rw [← mul_assoc, hsign, one_mul]
 
-private lemma rising_reflect (a : R) (n : ℕ) :
+private lemma zl (a : R) (n : ℕ) :
     rising (1 - a - (n : R)) n = (-1 : R) ^ n * rising a n := by
   unfold rising
   rw [← prod_range_reflect (fun j ↦ 1 - a - (n : R) + (j : R)) n]
@@ -2306,7 +2306,7 @@ private lemma rising_chu (a c : R) (n : ℕ) :
       have hj' : j ≤ n := Nat.le_of_lt_succ (mem_range.mp hj)
       have hr : rising (c + (j : R)) (n - j) =
           (-1 : R) ^ (n - j) * rising (1 - c - (n : R)) (n - j) := by
-        convert (rising_reflect (1 - c - (n : R)) (n - j)) using 2
+        convert (zl (1 - c - (n : R)) (n - j)) using 2
         rw [Nat.cast_sub hj']
         ring
       have he : (-1 : R) ^ j * (-1 : R) ^ (n - j) = (-1 : R) ^ n := by
@@ -2315,7 +2315,7 @@ private lemma rising_chu (a c : R) (n : ℕ) :
       ring
     _ = _ := by
       rw [← rising_vandermonde, show a + (1 - c - (n : R)) = 1 - (c - a) - (n : R) by ring,
-        rising_reflect, ← mul_assoc, ← mul_pow]
+        zl, ← mul_assoc, ← mul_pow]
       simp
 
 private lemma swap_triangular {M : Type*} [AddCommMonoid M] (f : ℕ → ℕ → M) (n : ℕ) :
@@ -2355,7 +2355,7 @@ private lemma rising_column (a c : R) {n k : ℕ} (hk : k ≤ n) :
     have h := Nat.choose_mul (n := n) (Nat.le_add_right k j)
     rw [Nat.add_sub_cancel_left] at h
     simpa only [Nat.cast_mul] using congrArg (fun t : ℕ ↦ (t : R)) h
-  rw [rising_add_count a k j, show n - (k + j) = n - k - j by omega]
+  rw [zr a k j, show n - (k + j) = n - k - j by omega]
   calc
     _ = ((n.choose (k + j) : R) * ((k + j).choose k : R)) *
           (rising a k * (rising (a + (k : R)) j * rising (c - a) (n - k - j))) := by ring
@@ -2374,7 +2374,7 @@ private lemma rising_saalschuetz (a b c : R) (n : ℕ) :
   have hsplit {r k : ℕ} (hk : k ≤ r) (hr : r ≤ n) :
       rising (d + (k : R)) (n - k) = rising (d + (k : R)) (r - k) *
         rising (d + (r : R)) (n - r) := by
-    conv_lhs => rw [show n - k = (r - k) + (n - r) by omega, rising_add_count]
+    conv_lhs => rw [show n - k = (r - k) + (n - r) by omega, zr]
     rw [Nat.cast_sub hk, show d + (k : R) + ((r : R) - k) = d + r by ring]
   have hrow (r : ℕ) (hr : r ≤ n) :
       (∑ k ∈ range (r + 1), T k * (r.choose k : R)) =
@@ -2391,8 +2391,8 @@ private lemma rising_saalschuetz (a b c : R) (n : ℕ) :
       dsimp only [d]
       rw [Nat.cast_sub hr]
       ring
-    rw [hd, rising_reflect]
-    conv_rhs => rw [show n = (n - r) + r by omega, rising_add_count]
+    rw [hd, zl]
+    conv_rhs => rw [show n = (n - r) + r by omega, zr]
     ring
   calc
     _ = ∑ k ∈ range (n + 1), ∑ r ∈ Ico k (n + 1), A r * (T k * (r.choose k : R)) := by
@@ -2421,7 +2421,7 @@ private lemma rising_saalschuetz (a b c : R) (n : ℕ) :
               ((n.choose r : R) * rising a r * rising (d + (r : R)) (n - r)) := by ring
         _ = _ := by rw [hreflect r hrn]; ring
     _ = _ := by
-      rw [rising_chu, show d - a = 1 - (c - b) - (n : R) by dsimp only [d]; ring, rising_reflect]
+      rw [rising_chu, show d - a = 1 - (c - b) - (n : R) by dsimp only [d]; ring, zl]
       ring
 
 
@@ -2429,18 +2429,18 @@ private lemma rising_saalschuetz (a b c : R) (n : ℕ) :
 
 private abbrev DualRat := TrivSqZeroExt ℚ ℚ
 
-private abbrev BivariateDualRat := TrivSqZeroExt DualRat DualRat
+private abbrev qO := TrivSqZeroExt DualRat DualRat
 
-private def coeffs (c x y xy : ℚ) : BivariateDualRat :=
+private def coeffs (c x y xy : ℚ) : qO :=
   ((c, x), (y, xy))
 
-private def constCoeffs : ℚ →+* BivariateDualRat :=
+private def constCoeffs : ℚ →+* qO :=
   (TrivSqZeroExt.inlHom DualRat DualRat).comp (TrivSqZeroExt.inlHom ℚ ℚ)
 
-private lemma constCoeffs_apply (c : ℚ) : constCoeffs c = coeffs c 0 0 0 := rfl
+private lemma zi (c : ℚ) : constCoeffs c = coeffs c 0 0 0 := rfl
 
-private lemma coeffs_natCast (n : ℕ) : coeffs (n : ℚ) 0 0 0 = (n : BivariateDualRat) :=
-  (constCoeffs_apply (n : ℚ)).symm.trans (map_natCast constCoeffs n)
+private lemma zp (n : ℕ) : coeffs (n : ℚ) 0 0 0 = (n : qO) :=
+  (zi (n : ℚ)).symm.trans (map_natCast constCoeffs n)
 
 private lemma coeffs_mul (a aX aY aXY b bX bY bXY : ℚ) :
     coeffs a aX aY aXY * coeffs b bX bY bXY =
@@ -2474,23 +2474,23 @@ private lemma coeffs_prod_affine {ι : Type*} (s : Finset ι) (c x y : ι → �
   induction s using Finset.induction_on with
   | empty =>
     simp only [prod_empty, sum_empty, mul_zero, sub_zero]
-    exact (map_one constCoeffs).symm.trans (constCoeffs_apply 1)
+    exact (map_one constCoeffs).symm.trans (zi 1)
   | insert i s hi ih =>
     have hci := hc i (mem_insert_self i s)
     rw [prod_insert hi, ih (fun j hj ↦ hc j (mem_insert_of_mem hj)), coeffs_mul]
     simp only [prod_insert hi, sum_insert hi]
     congr 1 <;> field_simp [hci] <;> ring
 
-private def reciprocalRise (s : ℕ) (c : ℚ) (n : ℕ) : ℚ :=
+private def qh (s : ℕ) (c : ℚ) (n : ℕ) : ℚ :=
   ∑ i ∈ range n, 1 / (c + (i : ℚ)) ^ s
 
 private lemma rising_coeffs (c x y : ℚ) (n : ℕ) (hc : ∀ i < n, c + (i : ℚ) ≠ 0) :
     let C := rising c n
-    let H := reciprocalRise 1 c n
-    let H2 := reciprocalRise 2 c n
+    let H := qh 1 c n
+    let H2 := qh 2 c n
     rising (coeffs c x y 0) n = coeffs C (C * x * H) (C * y * H) (C * x * y * (H ^ 2 - H2)) := by
-  simp only [rising, reciprocalRise, pow_one]
-  simp_rw [← coeffs_natCast, coeffs_add, add_zero]
+  simp only [rising, qh, pow_one]
+  simp_rw [← zp, coeffs_add, add_zero]
   have h := coeffs_prod_affine (range n) (fun i ↦ c + (i : ℚ)) (fun _ ↦ x) (fun _ ↦ y)
     (fun i hi ↦ hc i (mem_range.mp hi))
   dsimp only at h
@@ -2500,43 +2500,43 @@ private lemma rising_coeffs (c x y : ℚ) (n : ℕ) (hc : ∀ i < n, c + (i : �
 
 
 private lemma coeffs_one : coeffs 1 0 0 0 = 1 :=
-  (constCoeffs_apply 1).symm.trans (map_one constCoeffs)
+  (zi 1).symm.trans (map_one constCoeffs)
 
 private lemma coeffs_sub (a aX aY aXY b bX bY bXY : ℚ) :
     coeffs a aX aY aXY - coeffs b bX bY bXY =
       coeffs (a - b) (aX - bX) (aY - bY) (aXY - bXY) := rfl
 
-private lemma coeffs_sign (n : ℕ) : coeffs ((-1 : ℚ) ^ n) 0 0 0 = (-1 : BivariateDualRat) ^ n := by
-  rw [← constCoeffs_apply, map_pow, map_neg, map_one]
+private lemma coeffs_sign (n : ℕ) : coeffs ((-1 : ℚ) ^ n) 0 0 0 = (-1 : qO) ^ n := by
+  rw [← zi, map_pow, map_neg, map_one]
 
 /-- The three normalized parameters are the two first coefficients and the mixed correction. -/
-private def productCoeffs (c x y z : ℚ) : BivariateDualRat :=
+private def qT (c x y z : ℚ) : qO :=
   coeffs c (c * x) (c * y) (c * (x * y - z))
 
-private lemma productCoeffs_const (c : ℚ) : productCoeffs c 0 0 0 = coeffs c 0 0 0 := by
-  simp [productCoeffs]
+private lemma productCoeffs_const (c : ℚ) : qT c 0 0 0 = coeffs c 0 0 0 := by
+  simp [qT]
 
-private lemma productCoeffs_mul (a aX aY aZ b bX bY bZ : ℚ) :
-    productCoeffs a aX aY aZ * productCoeffs b bX bY bZ =
-      productCoeffs (a * b) (aX + bX) (aY + bY) (aZ + bZ) := by
-  simp only [productCoeffs, coeffs_mul]
+private lemma zg (a aX aY aZ b bX bY bZ : ℚ) :
+    qT a aX aY aZ * qT b bX bY bZ =
+      qT (a * b) (aX + bX) (aY + bY) (aZ + bZ) := by
+  simp only [qT, coeffs_mul]
   congr 1 <;> ring
 
 private lemma rising_productCoeffs (c x y : ℚ) (n : ℕ) (hc : ∀ i < n, c + (i : ℚ) ≠ 0) :
-    rising (coeffs c x y 0) n = productCoeffs (rising c n) (x * reciprocalRise 1 c n)
-      (y * reciprocalRise 1 c n) (x * y * reciprocalRise 2 c n) := by
-  rw [rising_coeffs c x y n hc, productCoeffs]
+    rising (coeffs c x y 0) n = qT (rising c n) (x * qh 1 c n)
+      (y * qh 1 c n) (x * y * qh 2 c n) := by
+  rw [rising_coeffs c x y n hc, qT]
   congr 1 <;> ring
 
 private lemma reciprocalRise_nat (s a n : ℕ) :
-    reciprocalRise s ((a : ℚ) + 1) n = harmonic s (a + n) - harmonic s a := by
-  unfold reciprocalRise harmonic
+    qh s ((a : ℚ) + 1) n = qE s (a + n) - qE s a := by
+  unfold qh qE
   rw [sum_range_add, add_sub_cancel_left]
   exact sum_congr rfl fun i _ ↦ by push_cast; rw [add_right_comm]
 
 private lemma reciprocalRise_negative (s n : ℕ) :
-    reciprocalRise s (-(n : ℚ)) n = ∑ i ∈ range n, 1 / (-((i + 1 : ℕ) : ℚ)) ^ s := by
-  unfold reciprocalRise
+    qh s (-(n : ℚ)) n = ∑ i ∈ range n, 1 / (-((i + 1 : ℕ) : ℚ)) ^ s := by
+  unfold qh
   rw [← sum_range_reflect (fun i ↦ (1 : ℚ) / (-(n : ℚ) + (i : ℚ)) ^ s) n]
   refine sum_congr rfl fun i hi ↦ ?_
   have hn := mem_range.mp hi
@@ -2545,20 +2545,20 @@ private lemma reciprocalRise_negative (s n : ℕ) :
 
 private lemma rising_at_nat_coeffs (a n : ℕ) (x y : ℚ) :
     rising (coeffs ((a : ℚ) + 1) x y 0) n =
-      productCoeffs (rising ((a : ℚ) + 1) n)
-        (x * (harmonic 1 (a + n) - harmonic 1 a)) (y * (harmonic 1 (a + n) - harmonic 1 a))
-        (x * y * (harmonic 2 (a + n) - harmonic 2 a)) := by
+      qT (rising ((a : ℚ) + 1) n)
+        (x * (qE 1 (a + n) - qE 1 a)) (y * (qE 1 (a + n) - qE 1 a))
+        (x * y * (qE 2 (a + n) - qE 2 a)) := by
   rw [rising_productCoeffs _ _ _ _ (fun i _ ↦ by positivity), reciprocalRise_nat, reciprocalRise_nat]
 
 private lemma rising_at_neg_coeffs (n : ℕ) (x y : ℚ) :
     rising (coeffs (-(n : ℚ)) (-x) (-y) 0) n =
-      productCoeffs (rising (-(n : ℚ)) n)
-        (x * harmonic 1 n) (y * harmonic 1 n) (x * y * harmonic 2 n) := by
-  have h₁ : reciprocalRise 1 (-(n : ℚ)) n = -harmonic 1 n := by
-    rw [reciprocalRise_negative, harmonic, ← sum_neg_distrib]
+      qT (rising (-(n : ℚ)) n)
+        (x * qE 1 n) (y * qE 1 n) (x * y * qE 2 n) := by
+  have h₁ : qh 1 (-(n : ℚ)) n = -qE 1 n := by
+    rw [reciprocalRise_negative, qE, ← sum_neg_distrib]
     simp only [pow_one, div_neg]
-  have h₂ : reciprocalRise 2 (-(n : ℚ)) n = harmonic 2 n := by
-    rw [reciprocalRise_negative, harmonic]
+  have h₂ : qh 2 (-(n : ℚ)) n = qE 2 n := by
+    rw [reciprocalRise_negative, qE]
     simp only [neg_sq]
   have hn (i : ℕ) (hi : i < n) : -(n : ℚ) + (i : ℚ) ≠ 0 := by
     have hh : (i : ℚ) < (n : ℚ) := by exact_mod_cast hi
@@ -2570,79 +2570,79 @@ private def saalschuetzTerm (n k : ℕ) : ℚ :=
   (-1) ^ k * (n.choose k : ℚ) * rising ((n : ℚ) + 1) k * rising ((n : ℚ) + 1) k *
     rising ((k : ℚ) + 1) (n - k) * rising (((n + k + 1 : ℕ) : ℚ) + 1) (n - k)
 
-private def saalschuetzValue (n : ℕ) : ℚ :=
+private def zq (n : ℕ) : ℚ :=
   (-1) ^ n * rising (-(n : ℚ)) n * rising (-(n : ℚ)) n
 
-private def saalschuetzPrefix (s n k : ℕ) : ℚ :=
-  harmonic s (n + k) - harmonic s n
+private def qe (s n k : ℕ) : ℚ :=
+  qE s (n + k) - qE s n
 
-private def saalschuetzSuffix (s n k : ℕ) : ℚ :=
-  harmonic s (2 * n + 1) - harmonic s (n + k + 1)
+private def qd (s n k : ℕ) : ℚ :=
+  qE s (2 * n + 1) - qE s (n + k + 1)
 
 private lemma saalschuetz_coeffs (n : ℕ) (aX aY bX bY : ℚ) :
-    (∑ k ∈ range (n + 1), productCoeffs (saalschuetzTerm n k)
-      ((aX + bX) * (saalschuetzPrefix 1 n k + saalschuetzSuffix 1 n k))
-      ((aY + bY) * (saalschuetzPrefix 1 n k + saalschuetzSuffix 1 n k))
-      ((aX * aY + bX * bY) * saalschuetzPrefix 2 n k + (aX + bX) * (aY + bY) * saalschuetzSuffix 2 n k)) =
-      productCoeffs (saalschuetzValue n) ((aX + bX) * harmonic 1 n) ((aY + bY) * harmonic 1 n)
-        ((aX * aY + bX * bY) * harmonic 2 n) := by
+    (∑ k ∈ range (n + 1), qT (saalschuetzTerm n k)
+      ((aX + bX) * (qe 1 n k + qd 1 n k))
+      ((aY + bY) * (qe 1 n k + qd 1 n k))
+      ((aX * aY + bX * bY) * qe 2 n k + (aX + bX) * (aY + bY) * qd 2 n k)) =
+      qT (zq n) ((aX + bX) * qE 1 n) ((aY + bY) * qE 1 n)
+        ((aX * aY + bX * bY) * qE 2 n) := by
   let a := coeffs ((n : ℚ) + 1) aX aY 0
   let b := coeffs ((n : ℚ) + 1) bX bY 0
-  have hd (k : ℕ) : (1 : BivariateDualRat) + a + b - 1 - (n : BivariateDualRat) + (k : BivariateDualRat) =
+  have hd (k : ℕ) : (1 : qO) + a + b - 1 - (n : qO) + (k : qO) =
       coeffs (((n + k + 1 : ℕ) : ℚ) + 1) (aX + bX) (aY + bY) 0 := by
     dsimp only [a, b]
-    rw [← coeffs_natCast n, ← coeffs_natCast k, ← coeffs_one]
+    rw [← zp n, ← zp k, ← coeffs_one]
     simp only [coeffs_add, coeffs_sub, zero_add, sub_zero, add_zero, Nat.cast_add, Nat.cast_one]
     congr 1
     ring
-  have hc (k : ℕ) : (1 : BivariateDualRat) + (k : BivariateDualRat) =
+  have hc (k : ℕ) : (1 : qO) + (k : qO) =
       coeffs ((k : ℚ) + 1) 0 0 0 := by
-    rw [← coeffs_natCast k, ← coeffs_one, coeffs_add, add_comm (1 : ℚ), add_zero]
-  have ha : (1 : BivariateDualRat) - a = coeffs (-(n : ℚ)) (-aX) (-aY) 0 := by
+    rw [← zp k, ← coeffs_one, coeffs_add, add_comm (1 : ℚ), add_zero]
+  have ha : (1 : qO) - a = coeffs (-(n : ℚ)) (-aX) (-aY) 0 := by
     dsimp only [a]
     rw [← coeffs_one, coeffs_sub, zero_sub, zero_sub, sub_zero, show 1 - ((n : ℚ) + 1) = -n by ring]
-  have hb : (1 : BivariateDualRat) - b = coeffs (-(n : ℚ)) (-bX) (-bY) 0 := by
+  have hb : (1 : qO) - b = coeffs (-(n : ℚ)) (-bX) (-bY) 0 := by
     dsimp only [b]
     rw [← coeffs_one, coeffs_sub, zero_sub, zero_sub, sub_zero, show 1 - ((n : ℚ) + 1) = -n by ring]
-  have h := rising_saalschuetz a b (1 : BivariateDualRat) n
+  have h := rising_saalschuetz a b (1 : qO) n
   dsimp only at h
   convert h using 1
   · refine sum_congr rfl fun k hk ↦ ?_
     have hkn := Nat.le_of_lt_succ (mem_range.mp hk)
-    rw [hd, hc, ← coeffs_sign k, ← coeffs_natCast (n.choose k)]
+    rw [hd, hc, ← coeffs_sign k, ← zp (n.choose k)]
     dsimp only [a, b]
     simp only [rising_at_nat_coeffs]
-    simp only [← productCoeffs_const, productCoeffs_mul]
+    simp only [← productCoeffs_const, zg]
     rw [show n + k + 1 + (n - k) = 2 * n + 1 by omega]
-    simp only [saalschuetzTerm, saalschuetzPrefix, saalschuetzSuffix]
+    simp only [saalschuetzTerm, qe, qd]
     congr 1 <;> ring
   · rw [ha, hb, rising_at_neg_coeffs, rising_at_neg_coeffs, ← coeffs_sign]
-    rw [← productCoeffs_const, productCoeffs_mul, productCoeffs_mul]
-    simp only [saalschuetzValue, zero_add]
+    rw [← productCoeffs_const, zg, zg]
+    simp only [zq, zero_add]
     congr 1 <;> ring
 
 
 private lemma rising_factorial_ratio (a n : ℕ) :
     rising ((a : ℚ) + 1) n = ((a + n).factorial : ℚ) / (a.factorial : ℚ) := by
-  have h := rising_add_count (1 : ℚ) a n
+  have h := zr (1 : ℚ) a n
   change rise 1 (a + n) = rise 1 a * rising (1 + (a : ℚ)) n at h
   rw [rise_one, rise_one, add_comm (1 : ℚ)] at h
   exact (eq_div_iff (by positivity)).mpr ((mul_comm _ _).trans h.symm)
 
-private def kernelBase (n k : ℕ) : ℚ :=
+private def zZ (n k : ℕ) : ℚ :=
   (-1) ^ (n + k) * ((n + k).choose n : ℚ) * (n.choose k : ℚ) / ((n + k + 1 : ℕ) : ℚ)
 
-private def kernelMass (n : ℕ) : ℚ :=
+private def zR (n : ℕ) : ℚ :=
   1 / ((central n : ℚ) * (2 * (n : ℚ) + 1))
 
-private def kernelScale (n : ℕ) : ℚ :=
+private def zN (n : ℕ) : ℚ :=
   (-1) ^ n * ((2 * n + 1).factorial : ℚ)
 
-private lemma kernelScale_ne_zero (n : ℕ) : kernelScale n ≠ 0 :=
+private lemma kernelScale_ne_zero (n : ℕ) : zN n ≠ 0 :=
   mul_ne_zero (pow_ne_zero _ (by norm_num)) (by positivity)
 
 private lemma saalschuetzTerm_scaled (n k : ℕ) (hk : k ≤ n) :
-    saalschuetzTerm n k = kernelScale n * kernelBase n k := by
+    saalschuetzTerm n k = zN n * zZ n k := by
   have hc : ((n + k).choose n : ℚ) * (n.factorial : ℚ) * (k.factorial : ℚ) = ((n + k).factorial : ℚ) := by
     have h := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right n k)
     rw [Nat.add_sub_cancel_left] at h
@@ -2652,10 +2652,10 @@ private lemma saalschuetzTerm_scaled (n k : ℕ) (hk : k ≤ n) :
   have hsign : (-1 : ℚ) ^ n * (-1 : ℚ) ^ (n + k) = (-1 : ℚ) ^ k := by
     rw [pow_add, ← mul_assoc, ← mul_pow]
     norm_num
-  have hscaled : kernelScale n * kernelBase n k =
+  have hscaled : zN n * zZ n k =
       (-1 : ℚ)^k * ((2 * n + 1).factorial : ℚ) * ((n + k).choose n : ℚ) * (n.choose k : ℚ) /
         ((n + k + 1 : ℕ) : ℚ) := by
-    unfold kernelScale kernelBase
+    unfold zN zZ
     rw [← hsign]
     ring
   rw [hscaled, saalschuetzTerm]
@@ -2667,14 +2667,14 @@ private lemma saalschuetzTerm_scaled (n k : ℕ) (hk : k ≤ n) :
   have hnk0 : ((n + k + 1 : ℕ) : ℚ) ≠ 0 := by positivity
   field_simp [hn0, hk0, hnk0, hc0] <;> ring
 
-private lemma saalschuetzValue_scaled (n : ℕ) : saalschuetzValue n = kernelScale n * kernelMass n := by
-  have hr := rising_reflect (1 : ℚ) n
+private lemma saalschuetzValue_scaled (n : ℕ) : zq n = zN n * zR n := by
+  have hr := zl (1 : ℚ) n
   change rising (1 - 1 - (n : ℚ)) n = (-1 : ℚ) ^ n * rise 1 n at hr
   rw [sub_self, zero_sub, rise_one] at hr
   have hsig : (-1 : ℚ) ^ n * (-1 : ℚ) ^ n = 1 := by rw [← mul_pow]; norm_num
   have hC : (central n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.centralBinom_ne_zero n)
   have hn : 2 * (n : ℚ) + 1 ≠ 0 := by positivity
-  rw [saalschuetzValue, hr, kernelScale, kernelMass, Nat.factorial_succ, Nat.cast_mul, ← central_factorial]
+  rw [zq, hr, zN, zR, Nat.factorial_succ, Nat.cast_mul, ← zO]
   rw [show (-1 : ℚ) ^ n * ((-1 : ℚ) ^ n * (n.factorial : ℚ)) * ((-1 : ℚ) ^ n * (n.factorial : ℚ)) =
       (-1 : ℚ) ^ n * (n.factorial : ℚ) ^ 2 by
     calc
@@ -2683,54 +2683,54 @@ private lemma saalschuetzValue_scaled (n : ℕ) : saalschuetzValue n = kernelSca
   push_cast
   field_simp [hC, hn]
 
-private def kernelLinear (n k : ℕ) : ℚ :=
-  saalschuetzPrefix 1 n k + saalschuetzSuffix 1 n k
+private def zY (n k : ℕ) : ℚ :=
+  qe 1 n k + qd 1 n k
 
 private lemma kernel_coeffs (n : ℕ) (aX aY bX bY : ℚ) :
-    (∑ k ∈ range (n + 1), productCoeffs (kernelBase n k)
-      ((aX + bX) * kernelLinear n k) ((aY + bY) * kernelLinear n k)
-      ((aX * aY + bX * bY) * saalschuetzPrefix 2 n k + (aX + bX) * (aY + bY) * saalschuetzSuffix 2 n k)) =
-      productCoeffs (kernelMass n) ((aX + bX) * harmonic 1 n) ((aY + bY) * harmonic 1 n)
-        ((aX * aY + bX * bY) * harmonic 2 n) := by
-  have hs : (∑ k ∈ range (n + 1), productCoeffs (kernelScale n * kernelBase n k)
-      ((aX + bX) * kernelLinear n k) ((aY + bY) * kernelLinear n k)
-      ((aX * aY + bX * bY) * saalschuetzPrefix 2 n k + (aX + bX) * (aY + bY) * saalschuetzSuffix 2 n k)) =
-      productCoeffs (kernelScale n * kernelMass n) ((aX + bX) * harmonic 1 n) ((aY + bY) * harmonic 1 n)
-        ((aX * aY + bX * bY) * harmonic 2 n) := by
+    (∑ k ∈ range (n + 1), qT (zZ n k)
+      ((aX + bX) * zY n k) ((aY + bY) * zY n k)
+      ((aX * aY + bX * bY) * qe 2 n k + (aX + bX) * (aY + bY) * qd 2 n k)) =
+      qT (zR n) ((aX + bX) * qE 1 n) ((aY + bY) * qE 1 n)
+        ((aX * aY + bX * bY) * qE 2 n) := by
+  have hs : (∑ k ∈ range (n + 1), qT (zN n * zZ n k)
+      ((aX + bX) * zY n k) ((aY + bY) * zY n k)
+      ((aX * aY + bX * bY) * qe 2 n k + (aX + bX) * (aY + bY) * qd 2 n k)) =
+      qT (zN n * zR n) ((aX + bX) * qE 1 n) ((aY + bY) * qE 1 n)
+        ((aX * aY + bX * bY) * qE 2 n) := by
     rw [← saalschuetzValue_scaled]
     convert saalschuetz_coeffs n aX aY bX bY using 1
     refine sum_congr rfl fun k hk ↦ ?_
-    rw [saalschuetzTerm_scaled n k (Nat.le_of_lt_succ (mem_range.mp hk)), kernelLinear]
-  have h := congrArg (fun t : BivariateDualRat ↦ productCoeffs (kernelScale n)⁻¹ 0 0 0 * t) hs
-  simpa only [mul_sum, productCoeffs_mul, ← mul_assoc, inv_mul_cancel₀ (kernelScale_ne_zero n),
+    rw [saalschuetzTerm_scaled n k (Nat.le_of_lt_succ (mem_range.mp hk)), zY]
+  have h := congrArg (fun t : qO ↦ qT (zN n)⁻¹ 0 0 0 * t) hs
+  simpa only [mul_sum, zg, ← mul_assoc, inv_mul_cancel₀ (kernelScale_ne_zero n),
     one_mul, zero_add] using h
 
 private lemma kernel_harmonic_eval (n : ℕ) :
-    (∑ k ∈ range (n + 1), kernelBase n k * harmonic 2 (n + k + 1)) =
-      kernelMass n * (harmonic 2 n + (2 * harmonic 1 n - harmonic 1 (2 * n + 1)) ^ 2 / 2 +
-        harmonic 2 (2 * n + 1) / 2) := by
-  let M := harmonic 1 (2 * n + 1) - harmonic 1 n
-  let A := harmonic 2 n
-  let B := harmonic 2 (2 * n + 1)
-  let f := kernelLinear n
-  let P := saalschuetzPrefix 2 n
-  let V := saalschuetzSuffix 2 n
-  let w := kernelBase n
+    (∑ k ∈ range (n + 1), zZ n k * qE 2 (n + k + 1)) =
+      zR n * (qE 2 n + (2 * qE 1 n - qE 1 (2 * n + 1)) ^ 2 / 2 +
+        qE 2 (2 * n + 1) / 2) := by
+  let M := qE 1 (2 * n + 1) - qE 1 n
+  let A := qE 2 n
+  let B := qE 2 (2 * n + 1)
+  let f := zY n
+  let P := qe 2 n
+  let V := qd 2 n
+  let w := zZ n
   have hdiag := kernel_coeffs n 0 0 1 1
   have hmix := kernel_coeffs n 1 0 0 1
-  simp only [zero_add, add_zero, mul_zero, zero_mul, one_mul, sub_zero, productCoeffs, coeffs_sum]
+  simp only [zero_add, add_zero, mul_zero, zero_mul, one_mul, sub_zero, qT, coeffs_sum]
     at hdiag hmix
-  have h0 := congrArg (fun t : BivariateDualRat ↦ t.fst.fst) hdiag
-  have h1 := congrArg (fun t : BivariateDualRat ↦ t.fst.snd) hdiag
-  have h2 := congrArg (fun t : BivariateDualRat ↦ t.snd.snd) hdiag
-  have h3 := congrArg (fun t : BivariateDualRat ↦ t.snd.snd) hmix
+  have h0 := congrArg (fun t : qO ↦ t.fst.fst) hdiag
+  have h1 := congrArg (fun t : qO ↦ t.fst.snd) hdiag
+  have h2 := congrArg (fun t : qO ↦ t.snd.snd) hdiag
+  have h3 := congrArg (fun t : qO ↦ t.snd.snd) hmix
   dsimp only [coeffs, TrivSqZeroExt.fst, TrivSqZeroExt.snd] at h0 h1 h2 h3
-  change (∑ k ∈ range (n + 1), w k) = kernelMass n at h0
-  change (∑ k ∈ range (n + 1), w k * f k) = kernelMass n * harmonic 1 n at h1
+  change (∑ k ∈ range (n + 1), w k) = zR n at h0
+  change (∑ k ∈ range (n + 1), w k * f k) = zR n * qE 1 n at h1
   change (∑ k ∈ range (n + 1), w k * (f k * f k - (P k + V k))) =
-    kernelMass n * (harmonic 1 n * harmonic 1 n - A) at h2
+    zR n * (qE 1 n * qE 1 n - A) at h2
   change (∑ k ∈ range (n + 1), w k * (f k * f k - V k)) =
-    kernelMass n * (harmonic 1 n * harmonic 1 n) at h3
+    zR n * (qE 1 n * qE 1 n) at h3
   calc
     _ = (∑ k ∈ range (n + 1), w k * (f k * f k - V k)) -
           (∑ k ∈ range (n + 1), w k * (f k * f k - (P k + V k))) / 2 -
@@ -2738,18 +2738,18 @@ private lemma kernel_harmonic_eval (n : ℕ) :
           ((M ^ 2 + A + B) / 2) * (∑ k ∈ range (n + 1), w k) := by
       simp only [sum_div, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
       refine sum_congr rfl fun k _ ↦ ?_
-      have h (s : ℕ) : harmonic s (n + k + 1) = harmonic s (n + k) + 1 / ((n + k + 1 : ℕ) : ℚ) ^ s := by
-        unfold harmonic
+      have h (s : ℕ) : qE s (n + k + 1) = qE s (n + k) + 1 / ((n + k + 1 : ℕ) : ℚ) ^ s := by
+        unfold qE
         rw [sum_range_succ]
       have hf : f k = M - 1 / ((n + k + 1 : ℕ) : ℚ) := by
-        dsimp only [f, M, kernelLinear, saalschuetzPrefix, saalschuetzSuffix]
+        dsimp only [f, M, zY, qe, qd]
         rw [h 1, pow_one]
         ring
       have hPV : P k + V k = B - A - 1 / ((n + k + 1 : ℕ) : ℚ) ^ 2 := by
-        dsimp only [P, V, A, B, saalschuetzPrefix, saalschuetzSuffix]
+        dsimp only [P, V, A, B, qe, qd]
         rw [h 2]
         ring
-      have hV : V k = B - harmonic 2 (n + k + 1) := rfl
+      have hV : V k = B - qE 2 (n + k + 1) := rfl
       rw [hf, hPV, hV, one_div, one_div, ← inv_pow]
       change w k * _ = _
       ring
@@ -2757,156 +2757,156 @@ private lemma kernel_harmonic_eval (n : ℕ) :
 
 -- The rational identity (2.9) in the second Mao paper.
 private lemma weighted_kernel_sum (j : ℕ) :
-    (central j : ℚ) * (∑ k ∈ Icc j (2 * j), weightedKernel j k) =
-      (harmonic 2 j + (2 * harmonic 1 j - harmonic 1 (2 * j + 1)) ^ 2 / 2 +
-        harmonic 2 (2 * j + 1) / 2) / (2 * (j : ℚ) + 1) := by
+    (central j : ℚ) * (∑ k ∈ Icc j (2 * j), qP j k) =
+      (qE 2 j + (2 * qE 1 j - qE 1 (2 * j + 1)) ^ 2 / 2 +
+        qE 2 (2 * j + 1) / 2) / (2 * (j : ℚ) + 1) := by
   have hI : Icc j (2 * j) = Ico j (2 * j + 1) := by
     ext k
     simp only [mem_Icc, mem_Ico]
     omega
-  have h : (∑ k ∈ Icc j (2 * j), weightedKernel j k) =
-      ∑ k ∈ range (j + 1), kernelBase j k * harmonic 2 (j + k + 1) := by
+  have h : (∑ k ∈ Icc j (2 * j), qP j k) =
+      ∑ k ∈ range (j + 1), zZ j k * qE 2 (j + k + 1) := by
     rw [hI, sum_Ico_eq_sum_range, show 2 * j + 1 - j = j + 1 by omega]
     refine sum_congr rfl fun k _ ↦ ?_
-    simp only [weightedKernel, kernelBase, Nat.add_sub_cancel_left, Nat.cast_add, Nat.cast_one]
+    simp only [qP, zZ, Nat.add_sub_cancel_left, Nat.cast_add, Nat.cast_one]
     ring
   have hc0 : (central j : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.centralBinom_ne_zero j)
   have hk0 : 2 * (j : ℚ) + 1 ≠ 0 := by positivity
-  rw [h, kernel_harmonic_eval, kernelMass]
+  rw [h, kernel_harmonic_eval, zR]
   field_simp [hc0, hk0]
 
 
 end WeightedKernelAlgebra
 
-private lemma reciprocal_pow_integral {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p)
-    (s : ℕ) : 1 / (a : ℚ) ^ s ∈ integralRat p := by
+private lemma qI {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p)
+    (s : ℕ) : 1 / (a : ℚ) ^ s ∈ qB p := by
   rw [one_div, ← inv_pow]
-  exact (integralRat p).pow_mem (integralRat_inv_of_lt ha hap) s
+  exact (qB p).pow_mem (qC ha hap) s
 
-private lemma harmonic_integral {p n : ℕ} [Fact p.Prime] (hn : n < p) (s : ℕ) :
-    harmonic s n ∈ integralRat p := by
-  refine (integralRat p).sum_mem fun i hi ↦ ?_
+private lemma qQ {p n : ℕ} [Fact p.Prime] (hn : n < p) (s : ℕ) :
+    qE s n ∈ qB p := by
+  refine (qB p).sum_mem fun i hi ↦ ?_
   have hin := mem_range.mp hi
-  exact reciprocal_pow_integral (by omega) (by omega) s
+  exact qI (by omega) (by omega) s
 
 private lemma Cong.mul_vanishing {p n m : ℕ} [Fact p.Prime] {a b : ℚ}
     (ha : Cong p n a 0) (hb : Cong p m b 0) : Cong p (n + m) (a * b) 0 := by
-  simpa only [Cong, sub_zero, pow_add, mul_div_mul_comm] using (integralRat p).mul_mem ha hb
+  simpa only [Cong, sub_zero, pow_add, mul_div_mul_comm] using (qB p).mul_mem ha hb
 
 private lemma Cong.prime_multiple {p n : ℕ} [Fact p.Prime] {a : ℚ}
-    (ha : a ∈ integralRat p) : Cong p n ((p : ℚ) ^ n * a) 0 := by
+    (ha : a ∈ qB p) : Cong p n ((p : ℚ) ^ n * a) 0 := by
   simpa only [Nat.add_zero, mul_zero] using (Cong.of_integral ha).mul_prime_pow n
 
 private def expThree (x : ℚ) : ℚ := x + x ^ 2 / 2 + x ^ 3 / 6
 
 private lemma exp_three_cong {p n : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) {x y : ℚ}
-    (h : Cong p n x y) (hy : y ∈ integralRat p) : Cong p n (expThree x) (expThree y) := by
-  let R := integralRat p
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    (h : Cong p n x y) (hy : y ∈ qB p) : Cong p n (expThree x) (expThree y) := by
+  let R := qB p
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₆ : (6 : ℚ)⁻¹ ∈ R := by convert R.mul_mem h₂ h₃ using 1 <;> norm_num
   exact (h.add ((h.pow hy 2).mul_div h₂)).add ((h.pow hy 3).mul_div h₆)
 
 private lemma exp_three_log_three {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) {x : ℚ}
-    (hx : Cong p 1 x 0) : Cong p 4 (expThree (logThree x)) x := by
-  let R := integralRat p
+    (hx : Cong p 1 x 0) : Cong p 4 (expThree (qt x)) x := by
+  let R := qB p
   let a := x / (p : ℚ)
   have ha : a ∈ R := by simpa only [a, Cong, sub_zero, pow_one] using hx
   have hxI : x ∈ R := hx.integral_left R.zero_mem
   have hx' : x = (p : ℚ) * a := by
     dsimp only [a]
-    rw [mul_comm, div_mul_cancel₀ _ (prime_cast_ne_zero (p := p))]
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    rw [mul_comm, div_mul_cancel₀ _ (qM (p := p))]
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have hd : (1296 : ℚ)⁻¹ ∈ R := by convert R.pow_mem (R.mul_mem h₂ h₃) 4 using 1 <;> norm_num
   apply Cong.of_error (t := a^4 * (8*x^5-36*x^4+126*x^3-171*x^2+162*x+270) / 1296)
-  · rw [logThree, expThree, hx']
+  · rw [qt, expThree, hx']
     ring
   · simp only [div_eq_mul_inv]
-    apply_rules [R.mul_mem, R.add_mem, R.sub_mem, R.pow_mem, integralRat_nat, hxI, ha, hd]
+    apply_rules [R.mul_mem, R.add_mem, R.sub_mem, R.pow_mem, qA, hxI, ha, hd]
 
 private lemma exp_three_series {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) {a b c : ℚ}
-    (ha : a ∈ integralRat p) (hb : b ∈ integralRat p) (hc : c ∈ integralRat p) :
+    (ha : a ∈ qB p) (hb : b ∈ qB p) (hc : c ∈ qB p) :
     Cong p 4 (expThree ((p : ℚ) * a + (p : ℚ)^2 * b + (p : ℚ)^3 * c))
       ((p : ℚ)*a + (p : ℚ)^2 * (b + a^2/2) + (p : ℚ)^3 * (c + a*b + a^3/6)) := by
-  let R := integralRat p
+  let R := qB p
   let d := b + (p : ℚ) * c
   let z := a + (p : ℚ) * d
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₆ : (6 : ℚ)⁻¹ ∈ R := by convert R.mul_mem h₂ h₃ using 1 <;> norm_num
-  have hd : d ∈ R := R.add_mem hb (R.mul_mem (integralRat_nat p) hc)
-  have hz : z ∈ R := R.add_mem ha (R.mul_mem (integralRat_nat p) hd)
+  have hd : d ∈ R := R.add_mem hb (R.mul_mem (qA p) hc)
+  have hz : z ∈ R := R.add_mem ha (R.mul_mem (qA p) hd)
   apply Cong.of_error (t := (d^2+2*a*c)/2 + d*(z^2+a*z+a^2)/6)
   · dsimp only [expThree, d, z]
     ring
   · simp only [div_eq_mul_inv]
-    apply_rules [R.mul_mem, R.add_mem, R.pow_mem, integralRat_nat, ha, hb, hc, hd, hz, h₂, h₆]
+    apply_rules [R.mul_mem, R.add_mem, R.pow_mem, qA, ha, hb, hc, hd, hz, h₂, h₆]
 
 private lemma signed_central_product {p m : ℕ} (hp : p = 2 * m + 1) :
     (∏ k ∈ range m, (1 + (p : ℚ) * (-1 / ((k + 1 : ℕ) : ℚ)))) = (-1 : ℚ) ^ m * central m := by
   have hpq : (p : ℚ) = 2 * (m : ℚ) + 1 := by exact_mod_cast hp
   have hf0 : (m.factorial : ℚ) ≠ 0 := by positivity
   simp_rw [← mul_div_assoc, mul_neg_one]
-  rw [product_shift, show (1 : ℚ) + -(p : ℚ) = -((2 * m : ℕ) : ℚ) by
-    rw [hpq]; push_cast; ring, rise_neg_nat _ m (by omega), mul_div_cancel_right₀ _ hf0, central]
+  rw [zP, show (1 : ℚ) + -(p : ℚ) = -((2 * m : ℕ) : ℚ) by
+    rw [hpq]; push_cast; ring, zs _ m (by omega), mul_div_cancel_right₀ _ hf0, central]
 
 private lemma central_midpoint_square {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 4 ((central m : ℚ)^2)
-      (1 - 2 * (p : ℚ) * harmonic 1 m +
-        (p : ℚ)^2 * (2 * harmonic 1 m ^ 2 - harmonic 2 m) +
-        (p : ℚ)^3 * (-2 / 3 * harmonic 3 m + 2 * harmonic 1 m * harmonic 2 m - 4 / 3 * harmonic 1 m ^ 3)) := by
-  let R := integralRat p
+      (1 - 2 * (p : ℚ) * qE 1 m +
+        (p : ℚ)^2 * (2 * qE 1 m ^ 2 - qE 2 m) +
+        (p : ℚ)^3 * (-2 / 3 * qE 3 m + 2 * qE 1 m * qE 2 m - 4 / 3 * qE 1 m ^ 3)) := by
+  let R := qB p
   let T := (-1 : ℚ) ^ m * (central m : ℚ)
-  let a := -2 * harmonic 1 m
-  let b := -harmonic 2 m
-  let c := -2 / 3 * harmonic 3 m
+  let a := -2 * qE 1 m
+  let b := -qE 2 m
+  let c := -2 / 3 * qE 3 m
   have hm : m < p := by omega
   have ht : Cong p 1 T 1 := by
     rw [show T = (-1 : ℚ) ^ m * (central m : ℚ) by rfl, ← signed_central_product hp]
-    apply first_order_product
+    apply zG
     intro i hi
     have hi' := mem_range.mp hi
     rw [neg_div]
-    simpa only [pow_one] using R.neg_mem (reciprocal_pow_integral (by omega) (by omega) 1)
+    simpa only [pow_one] using R.neg_mem (qI (by omega) (by omega) 1)
   have htsq : T ^ 2 = (central m : ℚ)^2 := by
     dsimp only [T]
     rw [mul_pow, ← pow_mul, Nat.mul_comm m, pow_mul]
     norm_num
   have hta : (T - 1) / (p : ℚ) ∈ R := by simpa only [Cong, pow_one] using ht
   have hta' : (p : ℚ) * ((T - 1) / (p : ℚ)) = T - 1 := by
-    rw [mul_comm, div_mul_cancel₀ _ (prime_cast_ne_zero (p := p))]
+    rw [mul_comm, div_mul_cancel₀ _ (qM (p := p))]
   have hmul := log_three_mul h5 hta hta
   rw [hta', show 1 + (T - 1) = T by ring, ← pow_two] at hmul
-  have hlog := log_three_harmonic h5 hm (R.neg_mem R.one_mem)
+  have hlog := zX h5 hm (R.neg_mem R.one_mem)
   rw [signed_central_product hp] at hlog
-  have hseries : Cong p 4 (logThree (T^2 - 1)) ((p : ℚ)*a + (p : ℚ)^2*b + (p : ℚ)^3*c) := by
+  have hseries : Cong p 4 (qt (T^2 - 1)) ((p : ℚ)*a + (p : ℚ)^2*b + (p : ℚ)^3*c) := by
     refine hmul.trans ?_
     convert hlog.add hlog using 1 <;> dsimp only [T,a,b,c] <;> ring
   have xzero : Cong p 1 (T^2 - 1) 0 := by
     simpa only [one_pow, sub_self] using (ht.pow R.one_mem 2).sub (Cong.refl 1)
-  have ha : a ∈ R := R.mul_mem (R.neg_mem (integralRat_nat 2)) (harmonic_integral hm 1)
-  have hb : b ∈ R := R.neg_mem (harmonic_integral hm 2)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
-  have hc : c ∈ R := R.mul_mem (R.mul_mem (R.neg_mem (integralRat_nat 2)) h₃) (harmonic_integral hm 3)
+  have ha : a ∈ R := R.mul_mem (R.neg_mem (qA 2)) (qQ hm 1)
+  have hb : b ∈ R := R.neg_mem (qQ hm 2)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
+  have hc : c ∈ R := R.mul_mem (R.mul_mem (R.neg_mem (qA 2)) h₃) (qQ hm 3)
   have hI : (p : ℚ)*a + (p : ℚ)^2*b + (p : ℚ)^3*c ∈ R := by
-    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, integralRat_nat, ha, hb, hc]
+    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, qA, ha, hb, hc]
   have h := (exp_three_log_three h5 xzero).symm.trans
     ((exp_three_cong h5 hseries hI).trans (exp_three_series h5 ha hb hc))
   rw [htsq] at h
   convert h.add (Cong.refl (1 : ℚ)) using 1 <;> (try dsimp only [a, b, c]) <;> ring
 
 private lemma harmonic_succ (s n : ℕ) :
-    harmonic s (n + 1) = harmonic s n + 1 / ((n + 1 : ℕ) : ℚ)^s := by
-  unfold harmonic
+    qE s (n + 1) = qE s n + 1 / ((n + 1 : ℕ) : ℚ)^s := by
+  unfold qE
   rw [sum_range_succ]
 
 private lemma weighted_midpoint_exact {p m : ℕ} (hp : p = 2*m+1) (hm : 0 < m) :
     let C := (central m : ℚ)
-    let L := 2 * harmonic 1 m - harmonic 1 (p - 1)
-    (p : ℚ)^3 * (C * ∑ k ∈ Icc m (p - 2), weightedKernel m k) =
-      1 - C^2 - (p : ℚ) * L + (p : ℚ)^2 * (harmonic 2 m + L^2/2 + (1/2-C^2)*harmonic 2 (p-1)) := by
+    let L := 2 * qE 1 m - qE 1 (p - 1)
+    (p : ℚ)^3 * (C * ∑ k ∈ Icc m (p - 2), qP m k) =
+      1 - C^2 - (p : ℚ) * L + (p : ℚ)^2 * (qE 2 m + L^2/2 + (1/2-C^2)*qE 2 (p-1)) := by
   dsimp only
   let C := (central m : ℚ)
   have hpq : (2 * (m : ℚ) + 1) = (p : ℚ) := by exact_mod_cast hp.symm
@@ -2917,78 +2917,78 @@ private lemma weighted_midpoint_exact {p m : ℕ} (hp : p = 2*m+1) (hm : 0 < m) 
     omega
   have hn : 2*m ∉ Icc m (p-2) := by simp only [mem_Icc]; omega
   have hsign : (-1 : ℚ) ^ (2*m) = 1 := by rw [pow_mul]; norm_num
-  have hterm : C * weightedKernel m (2*m) = C^2 * harmonic 2 p / (p : ℚ) := by
-    unfold weightedKernel
+  have hterm : C * qP m (2*m) = C^2 * qE 2 p / (p : ℚ) := by
+    unfold qP
     rw [show 2*m-m=m by omega, Nat.choose_self, hsign, one_mul, Nat.cast_one, mul_one, ← hp]
-    change C * (C * harmonic 2 p / ((2 * m : ℕ) + 1 : ℚ)) = _
+    change C * (C * qE 2 p / ((2 * m : ℕ) + 1 : ℚ)) = _
     push_cast
     rw [hpq]
     ring
-  have hsucc (s : ℕ) : harmonic s p = harmonic s (p-1) + 1 / (p : ℚ)^s := by
+  have hsucc (s : ℕ) : qE s p = qE s (p-1) + 1 / (p : ℚ)^s := by
     simpa only [Nat.sub_add_cancel (show 1 ≤ p by omega)] using harmonic_succ s (p-1)
   have h := weighted_kernel_sum m
-  change C * (∑ k ∈ Icc m (2*m), weightedKernel m k) = _ at h
+  change C * (∑ k ∈ Icc m (2*m), qP m k) = _ at h
   rw [hIp, sum_insert hn, mul_add, hterm, ← hp, hpq, hsucc 1, hsucc 2, pow_one] at h
   rw [eq_sub_of_add_eq' h]
   field_simp [hp0]
   <;> ring
 
-private lemma reciprocal_sum_half_mod {p m : ℕ} [Fact p.Prime]
-    (hp : p = 2*m+1) (h5 : 5 ≤ p) : Cong p 1 (harmonic 1 m) (-2 * fermatQuotient p) := by
-  let R := integralRat p
+private lemma zD {p m : ℕ} [Fact p.Prime]
+    (hp : p = 2*m+1) (h5 : 5 ≤ p) : Cong p 1 (qE 1 m) (-2 * fermatQuotient p) := by
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p-3)
-  have hq : q ∈ R := fermatQuotient_integral (by omega)
-  have hB : B ∈ R := bernoulli_integral (by omega)
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  have hq : q ∈ R := qc (by omega)
+  have hB : B ∈ R := qR (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h12 : (12 : ℚ)⁻¹ ∈ R := by convert R.mul_mem (R.pow_mem h₂ 2) h₃ using 1 <;> norm_num
   have hI : q^2 - 2 / 3 * (p : ℚ)*q^3 - 7 / 12 * (p : ℚ)*B ∈ R := by
     simp only [div_eq_mul_inv]
-    apply_rules [R.sub_mem, R.mul_mem, R.pow_mem, integralRat_nat, hq, hB, h₃, h12]
-  refine ((reciprocal_sum_half hp h5).descend (by omega)).trans ?_
+    apply_rules [R.sub_mem, R.mul_mem, R.pow_mem, qA, hq, hB, h₃, h12]
+  refine ((zu hp h5).descend (by omega)).trans ?_
   convert (Cong.refl (-2*q)).add (Cong.prime_multiple (n := 1) hI) using 1 <;>
     simp only [pow_one, add_zero, q, B] <;> ring
 
 private lemma weighted_kernel_boundary {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h7 : 7 ≤ p) :
-    Cong p 1 ((central m : ℚ) * ∑ k ∈ Icc m (p - 2), weightedKernel m k)
+    Cong p 1 ((central m : ℚ) * ∑ k ∈ Icc m (p - 2), qP m k)
       (-32 / 3 * fermatQuotient p ^ 3 + 8 / 3 * bernoulli (p - 3)) := by
-  let R := integralRat p
+  let R := qB p
   let C := (central m : ℚ)
   let q := fermatQuotient p
   let B := bernoulli (p - 3)
-  let H := harmonic 1 m
-  let J := harmonic 2 m
-  let K := harmonic 3 m
-  let F := harmonic 1 (p - 1)
-  let G := harmonic 2 (p - 1)
+  let H := qE 1 m
+  let J := qE 2 m
+  let K := qE 3 m
+  let F := qE 1 (p - 1)
+  let G := qE 2 (p - 1)
   have h5 : 5 ≤ p := by omega
   have hm : m < p := by omega
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
-  have hB : B ∈ R := bernoulli_integral (by omega)
-  have hq : q ∈ R := fermatQuotient_integral (by omega)
-  have hHI : H ∈ R := harmonic_integral hm 1
-  have h2HI : 2 * H ∈ R := by simpa only [Nat.cast_ofNat] using R.mul_mem (integralRat_nat 2) hHI
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
+  have hB : B ∈ R := qR (by omega)
+  have hq : q ∈ R := qc (by omega)
+  have hHI : H ∈ R := qQ hm 1
+  have h2HI : 2 * H ∈ R := by simpa only [Nat.cast_ofNat] using R.mul_mem (qA 2) hHI
   have hPart (a : ℚ) (ha : a ∈ R) (n : ℕ) :
       Cong p n ((p : ℚ)^n * a) 0 := Cong.prime_multiple ha
-  have hF := reciprocal_sum_full hp h5
-  have hG := reciprocal_squares_full hp h5
-  have hJ := reciprocal_squares_half hp h5
-  have hK := reciprocal_cubes_half hp h5
-  have hH := reciprocal_sum_half_mod hp h5
+  have hF := zv hp h5
+  have hG := qa hp h5
+  have hJ := qs hp h5
+  have hK := qS hp h5
+  have hH := zD hp h5
   have hF0 : Cong p 2 F 0 := (hF.descend (by omega)).trans
     (by convert hPart (-(B/3)) (R.neg_mem (R.mul_mem hB h₃)) 2 using 1 <;> ring)
   have hG0 : Cong p 1 G 0 := (hG.descend (by omega)).trans
-    (by convert hPart (2/3*B) (R.mul_mem (R.mul_mem (integralRat_nat 2) h₃) hB) 1 using 1 <;>
+    (by convert hPart (2/3*B) (R.mul_mem (R.mul_mem (qA 2) h₃) hB) 1 using 1 <;>
       rw [pow_one] <;> ring)
   have hJ0 : Cong p 1 J 0 := (hJ.descend (by omega)).trans
-    (by convert hPart (7/3*B) (R.mul_mem (R.mul_mem (integralRat_nat 7) h₃) hB) 1 using 1 <;>
+    (by convert hPart (7/3*B) (R.mul_mem (R.mul_mem (qA 7) h₃) hB) 1 using 1 <;>
       rw [pow_one] <;> ring)
   have hC := central_midpoint_square hp h5
   have hC0 : Cong p 1 (C^2 - 1) 0 := by
-    have hchoose := choose_prime_sub_one (p := p) (k := m) hm
+    have hchoose := zC (p := p) (k := m) hm
     rw [show p-1 = 2*m by omega, ← central] at hchoose
     have hI : (-1 : ℚ)^m ∈ R := R.pow_mem (R.neg_mem R.one_mem) m
     have hs : ((-1 : ℚ)^m)^2 = 1 := by rw [← pow_mul, Nat.mul_comm, pow_mul]; norm_num
@@ -3009,24 +3009,24 @@ private lemma weighted_kernel_boundary {p m : ℕ} [Fact p.Prime]
       (((Cong.refl J).add (hL.add hFG)).mul_prime_pow 2)) using 1 <;>
       dsimp only [C,H,J,K,F,G] <;> ring
   refine hreduced.trans ?_
-  have hh := (hH.pow (R.mul_mem (R.neg_mem (integralRat_nat 2)) hq) 3)
-  have h₄₃ : (4 / 3 : ℚ) ∈ R := R.mul_mem (integralRat_nat 4) h₃
-  have h₂₃ : (2 / 3 : ℚ) ∈ R := R.mul_mem (integralRat_nat 2) h₃
+  have hh := (hH.pow (R.mul_mem (R.neg_mem (qA 2)) hq) 3)
+  have h₄₃ : (4 / 3 : ℚ) ∈ R := R.mul_mem (qA 4) h₃
+  have h₂₃ : (2 / 3 : ℚ) ∈ R := R.mul_mem (qA 2) h₃
   have hHJ : Cong p 1 (2*H*J) 0 := by
     simpa only [mul_zero] using hJ0.mul_left h2HI
   have hlast := (((hK.mul_left h₂₃).sub hHJ).add (hh.mul_left h₄₃)).mul_prime_pow 3
-  have hadd := ((hF.mul_prime_pow 1).add ((hJ.mul_left (integralRat_nat 2)).mul_prime_pow 2)).sub
+  have hadd := ((hF.mul_prime_pow 1).add ((hJ.mul_left (qA 2)).mul_prime_pow 2)).sub
     ((hG.mul_div h₂).mul_prime_pow 2)
   convert hadd.add hlast using 1 <;> simp only [pow_one, H,J,K,F,G,B,q] <;> ring
 
 
-private lemma inverse_reflect_mod {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
+private lemma zF {p a : ℕ} [Fact p.Prime] (ha : 0 < a) (hap : a < p) :
     Cong p 1 (1 / ((p - a : ℕ) : ℚ)) (-(1 / (a : ℚ))) := by
   have ha0 : (a : ℚ) ≠ 0 := by exact_mod_cast ha.ne'
   have hb0 : ((p - a : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (show p - a ≠ 0 by omega)
   refine Cong.of_error (t := (a : ℚ)⁻¹ * ((p - a : ℕ) : ℚ)⁻¹) ?_
-    ((integralRat p).mul_mem (integralRat_inv_of_lt ha hap)
-      (integralRat_inv_of_lt (by omega) (by omega)))
+    ((qB p).mul_mem (qC ha hap)
+      (qC (by omega) (by omega)))
   rw [pow_one]
   field_simp [ha0, hb0]
   rw [Nat.cast_sub hap.le]
@@ -3037,8 +3037,8 @@ private lemma fermat_inverse_power {p a s : ℕ} [Fact p.Prime]
     Cong p 1 (1 / (a : ℚ)^s) ((a : ℚ)^(p - 1 - s)) := by
   have h := fermat_rat ha hap
   rw [show p - 1 = (p-1-s) + s by omega, pow_add] at h
-  have haI : ((a : ℚ)^s)⁻¹ ∈ integralRat p := by
-    simpa only [one_div] using reciprocal_pow_integral ha hap s
+  have haI : ((a : ℚ)^s)⁻¹ ∈ qB p := by
+    simpa only [one_div] using qI ha hap s
   have ha0 : (a : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr ha.ne'
   simpa only [mul_div_cancel_right₀ _ (pow_ne_zero s ha0)] using
     (h.mul_div haI).symm
@@ -3103,17 +3103,17 @@ private lemma prime_weight_three_power_sum {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ 
   simpa only [hd] using power_sum_mod (p := p) ((p-3)+(p-1-k))
 
 private lemma harmonic_full_one_two {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 1 (∑ j ∈ range (p-1), harmonic 1 j / (((j+1 : ℕ) : ℚ)^2)) (bernoulli (p-3)) := by
-  let R := integralRat p
+    Cong p 1 (∑ j ∈ range (p-1), qE 1 j / (((j+1 : ℕ) : ℚ)^2)) (bernoulli (p-3)) := by
+  let R := qB p
   let B := bernoulli (p-3)
   let c (k : ℕ) : ℚ := bernoulli k * ((p-1).choose k : ℚ) / ((p-1 : ℕ) : ℚ)
   let e (k : ℕ) := (p - 3) + (p - 1 - k)
-  have hfirst : Cong p 1 (∑ j ∈ range (p-1), harmonic 1 j / (((j+1 : ℕ) : ℚ)^2))
+  have hfirst : Cong p 1 (∑ j ∈ range (p-1), qE 1 j / (((j+1 : ℕ) : ℚ)^2))
     (∑ j ∈ range (p-1), (∑ i ∈ range (j+1), (i : ℚ)^(p-2)) * (((j+1 : ℕ) : ℚ)^(p-3))) := by
     refine Cong.sum fun j hj ↦ ?_
     have hj' := mem_range.mp hj
-    have hU : Cong p 1 (harmonic 1 j) (∑ i ∈ range (j+1), (i : ℚ)^(p-2)) := by
-      unfold harmonic
+    have hU : Cong p 1 (qE 1 j) (∑ i ∈ range (j+1), (i : ℚ)^(p-2)) := by
+      unfold qE
       rw [sum_range_succ', Nat.cast_zero, zero_pow (by omega : p - 2 ≠ 0), add_zero]
       refine Cong.sum fun i hi ↦ ?_
       have hi' := mem_range.mp hi
@@ -3121,8 +3121,8 @@ private lemma harmonic_full_one_two {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) 
         fermat_inverse_power (p := p) (a := i+1) (s := 1) (by omega) (by omega) (by omega)
     have hV := fermat_inverse_power (p := p) (a := j+1) (s := 2) (by omega) (by omega) (by omega)
     have hUI : (∑ i ∈ range (j+1), (i : ℚ)^(p-2)) ∈ R :=
-      R.sum_mem (fun i _ ↦ R.pow_mem (integralRat_nat i) _)
-    have hVI := reciprocal_pow_integral (p := p) (a := j+1) (by omega) (by omega) 2
+      R.sum_mem (fun i _ ↦ R.pow_mem (qA i) _)
+    have hVI := qI (p := p) (a := j+1) (by omega) (by omega) 2
     simpa only [mul_one_div, show p-1-2=p-3 by omega] using hU.mul hV hUI hVI
   have hreorder : (∑ j ∈ range (p-1), (∑ i ∈ range (j+1), (i : ℚ)^(p-2)) * (((j+1 : ℕ) : ℚ)^(p-3))) =
       ∑ k ∈ range (p-1), c k * (∑ j ∈ range (p-1), (((j+1 : ℕ) : ℚ)^(e k))) := by
@@ -3136,9 +3136,9 @@ private lemma harmonic_full_one_two {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) 
         ring
       _ = _ := by rw [sum_comm]; simp only [mul_sum]
   rw [hreorder] at hfirst
-  have hpi := integralRat_inv_of_lt (p := p) (a := p-1) (by omega) (by omega)
+  have hpi := qC (p := p) (a := p-1) (by omega) (by omega)
   have hci (k : ℕ) (hk : k < p-1) : c k ∈ R := by
-    exact R.mul_mem (R.mul_mem (bernoulli_integral (by omega)) (integralRat_nat _)) hpi
+    exact R.mul_mem (R.mul_mem (qR (by omega)) (qA _)) hpi
   have hs : Cong p 1 (∑ k ∈ range (p-1), c k * (∑ j ∈ range (p-1), (((j+1 : ℕ) : ℚ)^(e k))))
     (∑ k ∈ range (p-1), if k = p-3 then -c k else 0) := by
     refine Cong.sum fun k hk ↦ ?_
@@ -3150,10 +3150,10 @@ private lemma harmonic_full_one_two {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) 
   have hsigned : (-1 : ℚ)^(p-3) = 1 := by
     rw [show p-3=2*(m-1) by omega, pow_mul]
     norm_num
-  have hcp := choose_prime_sub_one (p := p) (k := p-3) (by omega)
+  have hcp := zC (p := p) (k := p-3) (by omega)
   rw [hsigned] at hcp
-  have hB : B ∈ R := bernoulli_integral (by omega)
-  have hInv := inverse_reflect_mod (p := p) (a := 1) (by omega) (by omega)
+  have hB : B ∈ R := qR (by omega)
+  have hInv := zF (p := p) (a := 1) (by omega) (by omega)
   have hInv' : Cong p 1 (1 / ((p-1 : ℕ) : ℚ)) (-1) := by simpa only [Nat.cast_one, div_one] using hInv
   have hc : Cong p 1 (c (p-3)) (-B) := by
     convert ((hcp.mul_left hB).mul hInv' (R.mul_mem hB R.one_mem)
@@ -3177,7 +3177,7 @@ private lemma orderedTriple_succ (f g h : ℕ → ℚ) (n : ℕ) :
     orderedTriple f g h (n + 1) = orderedTriple f g h n + orderedDouble f g n * h n :=
   sum_range_succ _ _
 
-private lemma orderedDouble_stuffle (f g : ℕ → ℚ) (n : ℕ) :
+private lemma qX (f g : ℕ → ℚ) (n : ℕ) :
     (∑ i ∈ range n, f i) * (∑ i ∈ range n, g i) =
       orderedDouble f g n + orderedDouble g f n + ∑ i ∈ range n, f i * g i := by
   induction n with
@@ -3194,7 +3194,7 @@ private lemma orderedTriple_insert (f g : ℕ → ℚ) (n : ℕ) :
   | zero => simp [orderedDouble, orderedTriple]
   | succ n ih =>
     simp only [orderedDouble_succ, orderedTriple_succ, sum_range_succ]
-    have hs := orderedDouble_stuffle f f n
+    have hs := qX f f n
     simp only [← pow_two] at hs
     linear_combination ih + (g n) * hs
 
@@ -3206,7 +3206,7 @@ private lemma orderedTriple_cube (f : ℕ → ℚ) (n : ℕ) :
   | zero => simp [orderedDouble, orderedTriple]
   | succ n ih =>
     simp only [orderedTriple_succ, sum_range_succ]
-    have hs := orderedDouble_stuffle f f n
+    have hs := qX f f n
     simp only [← pow_two] at hs
     linear_combination ih - 3 * (f n) * hs
 
@@ -3252,7 +3252,7 @@ private lemma orderedTriple_by_middle (f g h : ℕ → ℚ) (n : ℕ) :
   simp only [orderedTriple, orderedDouble, sum_mul, mul_sum]
   exact swap_strict_triangular _ _
 
-private lemma orderedDouble_reflect (f g : ℕ → ℚ) (n : ℕ) :
+private lemma zf (f g : ℕ → ℚ) (n : ℕ) :
     orderedDouble f g n =
       orderedDouble (fun i ↦ g (n - 1 - i)) (fun i ↦ f (n - 1 - i)) n := by
   by_cases hn : n = 0
@@ -3310,158 +3310,158 @@ private lemma sum_below_diagonal {M : Type*} [AddCommMonoid M]
 
 private lemma Cong.orderedDouble {p r n : ℕ} [Fact p.Prime] {f f' g g' : ℕ → ℚ}
     (hf : ∀ i < n, Cong p r (f i) (f' i)) (hg : ∀ i < n, Cong p r (g i) (g' i))
-    (hf' : ∀ i < n, f' i ∈ integralRat p) (hgI : ∀ i < n, g i ∈ integralRat p) :
+    (hf' : ∀ i < n, f' i ∈ qB p) (hgI : ∀ i < n, g i ∈ qB p) :
     Cong p r (orderedDouble f g n) (orderedDouble f' g' n) := by
   have houter (j : ℕ) (hj : j ∈ range n) := mem_range.mp hj
   refine Cong.sum fun j hj ↦ ?_
   refine (Cong.sum fun i hi ↦ hf i ((mem_range.mp hi).trans (houter j hj))).mul (hg j (houter j hj)) ?_ (hgI j (houter j hj))
-  exact (integralRat p).sum_mem fun i hi ↦ hf' i ((mem_range.mp hi).trans (houter j hj))
+  exact (qB p).sum_mem fun i hi ↦ hf' i ((mem_range.mp hi).trans (houter j hj))
 
 private lemma Cong.orderedTriple {p r n : ℕ} [Fact p.Prime] {f f' g g' h h' : ℕ → ℚ}
     (hf : ∀ i < n, Cong p r (f i) (f' i)) (hg : ∀ i < n, Cong p r (g i) (g' i)) (hh : ∀ i < n, Cong p r (h i) (h' i))
-    (hf' : ∀ i < n, f' i ∈ integralRat p) (hg' : ∀ i < n, g' i ∈ integralRat p)
-    (hgI : ∀ i < n, g i ∈ integralRat p) (hhI : ∀ i < n, h i ∈ integralRat p) :
+    (hf' : ∀ i < n, f' i ∈ qB p) (hg' : ∀ i < n, g' i ∈ qB p)
+    (hgI : ∀ i < n, g i ∈ qB p) (hhI : ∀ i < n, h i ∈ qB p) :
     Cong p r (orderedTriple f g h n) (orderedTriple f' g' h' n) := by
   refine Cong.sum fun k hk ↦ ?_
   have hkn := mem_range.mp hk
   have hkf := Cong.orderedDouble (n := k) (fun i hi ↦ hf i (hi.trans hkn)) (fun i hi ↦ hg i (hi.trans hkn))
     (fun i hi ↦ hf' i (hi.trans hkn)) (fun i hi ↦ hgI i (hi.trans hkn))
   refine hkf.mul (hh k hkn) ?_ (hhI k hkn)
-  exact (integralRat p).sum_mem (fun j hj ↦
-    (integralRat p).mul_mem ((integralRat p).sum_mem fun i hi ↦ hf' i ((mem_range.mp hi).trans ((mem_range.mp hj).trans hkn)))
+  exact (qB p).sum_mem (fun j hj ↦
+    (qB p).mul_mem ((qB p).sum_mem fun i hi ↦ hf' i ((mem_range.mp hi).trans ((mem_range.mp hj).trans hkn)))
       (hg' j ((mem_range.mp hj).trans hkn)))
 
 
-private def inverseWeight (s i : ℕ) : ℚ := 1 / ((i + 1 : ℕ) : ℚ)^s
+private def qD (s i : ℕ) : ℚ := 1 / ((i + 1 : ℕ) : ℚ)^s
 
-private def orderedHarmonic (s t n : ℕ) : ℚ :=
-  orderedDouble (inverseWeight s) (inverseWeight t) n
+private def qG (s t n : ℕ) : ℚ :=
+  orderedDouble (qD s) (qD t) n
 
 private lemma inverse_weight_mul (s t i : ℕ) :
-    inverseWeight s i * inverseWeight t i = inverseWeight (s+t) i := by
-  simp only [inverseWeight, div_mul_div_comm, one_mul, pow_add]
+    qD s i * qD t i = qD (s+t) i := by
+  simp only [qD, div_mul_div_comm, one_mul, pow_add]
 
-private lemma ordered_harmonic_stuffle (s t n : ℕ) :
-    harmonic s n * harmonic t n =
-      orderedHarmonic s t n + orderedHarmonic t s n + harmonic (s+t) n := by
-  have h := orderedDouble_stuffle (inverseWeight s) (inverseWeight t) n
+private lemma zQ (s t n : ℕ) :
+    qE s n * qE t n =
+      qG s t n + qG t s n + qE (s+t) n := by
+  have h := qX (qD s) (qD t) n
   simp only [inverse_weight_mul] at h
   exact h
 
-private lemma inverse_residue_reflect {p a : ℕ} [Fact p.Prime] (s : ℕ)
+private lemma qu {p a : ℕ} [Fact p.Prime] (s : ℕ)
     (ha : 0 < a) (hap : a < p) :
     Cong p 1 (1 / (((p-a : ℕ) : ℚ)^s)) ((-1 : ℚ)^s * (1 / (a : ℚ)^s)) := by
-  have hI : -(1 / (a : ℚ)) ∈ integralRat p := by
-    simpa only [pow_one] using (integralRat p).neg_mem (reciprocal_pow_integral ha hap 1)
-  have h := (inverse_reflect_mod ha hap).pow hI s
+  have hI : -(1 / (a : ℚ)) ∈ qB p := by
+    simpa only [pow_one] using (qB p).neg_mem (qI ha hap 1)
+  have h := (zF ha hap).pow hI s
   rw [show -(1 / (a : ℚ)) = (-1 : ℚ) * (1 / (a : ℚ)) by ring, mul_pow] at h
   simpa only [div_pow, one_pow] using h
 
-private lemma reciprocal_squares_half_mod {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 1 (harmonic 2 m) 0 := by
-  let R := integralRat p
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+private lemma qk {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
+    Cong p 1 (qE 2 m) 0 := by
+  let R := qB p
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have hI : 7/3*bernoulli (p-3) ∈ R :=
-    R.mul_mem (R.mul_mem (integralRat_nat 7) h₃) (bernoulli_integral (by omega))
-  refine ((reciprocal_squares_half hp h5).descend (by omega)).trans ?_
+    R.mul_mem (R.mul_mem (qA 7) h₃) (qR (by omega))
+  refine ((qs hp h5).descend (by omega)).trans ?_
   convert Cong.prime_multiple (n := 1) hI using 1 <;> simp only [pow_one] <;> ring
 
 private lemma reciprocal_squares_full_mod {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 1 (harmonic 2 (p-1)) 0 := by
-  let R := integralRat p
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    Cong p 1 (qE 2 (p-1)) 0 := by
+  let R := qB p
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have hI : 2/3*bernoulli (p-3) ∈ R :=
-    R.mul_mem (R.mul_mem (integralRat_nat 2) h₃) (bernoulli_integral (by omega))
-  refine ((reciprocal_squares_full hp h5).descend (by omega)).trans ?_
+    R.mul_mem (R.mul_mem (qA 2) h₃) (qR (by omega))
+  refine ((qa hp h5).descend (by omega)).trans ?_
   convert Cong.prime_multiple (n := 1) hI using 1 <;> simp only [pow_one] <;> ring
 
 private lemma harmonic_half_one_two {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 1 (orderedHarmonic 1 2 m) (3/2 * bernoulli (p-3)) ∧
-    Cong p 1 (orderedHarmonic 2 1 m) (bernoulli (p-3)/2) := by
-  let R := integralRat p
+    Cong p 1 (qG 1 2 m) (3/2 * bernoulli (p-3)) ∧
+    Cong p 1 (qG 2 1 m) (bernoulli (p-3)/2) := by
+  let R := qB p
   let B := bernoulli (p-3)
-  have hfull : Cong p 1 (orderedHarmonic 1 2 (m+m)) B := by
-    simpa only [show p-1=m+m by omega, orderedHarmonic, orderedDouble, inverseWeight, harmonic,
+  have hfull : Cong p 1 (qG 1 2 (m+m)) B := by
+    simpa only [show p-1=m+m by omega, qG, orderedDouble, qD, qE,
       mul_one_div] using harmonic_full_one_two hp h5
-  rw [orderedHarmonic, orderedDouble_split] at hfull
+  rw [qG, orderedDouble_split] at hfull
   have hupper : Cong p 1
-      (orderedDouble (fun i ↦ inverseWeight 1 (m+i)) (fun i ↦ inverseWeight 2 (m+i)) m)
-      (-orderedHarmonic 2 1 m) := by
-    rw [orderedDouble_reflect]
+      (orderedDouble (fun i ↦ qD 1 (m+i)) (fun i ↦ qD 2 (m+i)) m)
+      (-qG 2 1 m) := by
+    rw [zf]
     have h₂ (i : ℕ) (hi : i < m) :
-        Cong p 1 (inverseWeight 2 (m + (m-1-i))) (inverseWeight 2 i) := by
-      simpa only [inverseWeight, show m+(m-1-i)+1 = p-(i+1) by omega,
+        Cong p 1 (qD 2 (m + (m-1-i))) (qD 2 i) := by
+      simpa only [qD, show m+(m-1-i)+1 = p-(i+1) by omega,
         show (-1 : ℚ)^2 = 1 by norm_num, one_mul] using
-        inverse_residue_reflect (p := p) (a := i+1) 2 (by omega) (by omega)
+        qu (p := p) (a := i+1) 2 (by omega) (by omega)
     have h₁ (i : ℕ) (hi : i < m) :
-        Cong p 1 (inverseWeight 1 (m + (m-1-i))) (-inverseWeight 1 i) := by
-      simpa only [inverseWeight, show m+(m-1-i)+1 = p-(i+1) by omega, pow_one, neg_one_mul] using
-        inverse_residue_reflect (p := p) (a := i+1) 1 (by omega) (by omega)
+        Cong p 1 (qD 1 (m + (m-1-i))) (-qD 1 i) := by
+      simpa only [qD, show m+(m-1-i)+1 = p-(i+1) by omega, pow_one, neg_one_mul] using
+        qu (p := p) (a := i+1) 1 (by omega) (by omega)
     have hh := Cong.orderedDouble h₂ h₁
-      (fun i hi ↦ reciprocal_pow_integral (by omega : 0 < i+1) (by omega) 2)
-      (fun i hi ↦ reciprocal_pow_integral (by omega : 0 < m+(m-1-i)+1) (by omega) 1)
-    simpa only [orderedDouble, orderedHarmonic, mul_neg, sum_neg_distrib] using hh
-  have hsum : Cong p 1 (upperHarmonic 2 m) (harmonic 2 m) := by
-    rw [upper_harmonic_reflect hp]
+      (fun i hi ↦ qI (by omega : 0 < i+1) (by omega) 2)
+      (fun i hi ↦ qI (by omega : 0 < m+(m-1-i)+1) (by omega) 1)
+    simpa only [orderedDouble, qG, mul_neg, sum_neg_distrib] using hh
+  have hsum : Cong p 1 (qr 2 m) (qE 2 m) := by
+    rw [zW hp]
     refine Cong.sum fun i hi ↦ ?_
     have hi' := mem_range.mp hi
     simpa only [show (-1 : ℚ)^2 = 1 by norm_num, one_mul] using
-      inverse_residue_reflect (p := p) (a := i+1) 2 (by omega) (by omega)
-  have hG := (hsum.trans (reciprocal_squares_half_mod hp h5)).mul_left (harmonic_integral (p := p) (n := m) (by omega) 1)
-  have hcross : Cong p 1 ((∑ i ∈ range m, inverseWeight 1 i) * ∑ i ∈ range m, inverseWeight 2 (m+i)) 0 := by
-    simpa only [mul_zero, harmonic, upperHarmonic, inverseWeight] using hG
-  have hdiff := (((Cong.refl (orderedHarmonic 1 2 m)).add hupper).add hcross).symm.trans hfull
-  have hdiff' : Cong p 1 (orderedHarmonic 1 2 m - orderedHarmonic 2 1 m) B :=
+      qu (p := p) (a := i+1) 2 (by omega) (by omega)
+  have hG := (hsum.trans (qk hp h5)).mul_left (qQ (p := p) (n := m) (by omega) 1)
+  have hcross : Cong p 1 ((∑ i ∈ range m, qD 1 i) * ∑ i ∈ range m, qD 2 (m+i)) 0 := by
+    simpa only [mul_zero, qE, qr, qD] using hG
+  have hdiff := (((Cong.refl (qG 1 2 m)).add hupper).add hcross).symm.trans hfull
+  have hdiff' : Cong p 1 (qG 1 2 m - qG 2 1 m) B :=
     by simpa only [add_zero, sub_eq_add_neg] using hdiff
-  have hprod := (reciprocal_squares_half_mod hp h5).mul_left (harmonic_integral (p := p) (n := m) (by omega) 1)
-  rw [ordered_harmonic_stuffle, mul_zero] at hprod
-  have hpair : Cong p 1 (orderedHarmonic 1 2 m + orderedHarmonic 2 1 m) (2*B) := by
-    convert hprod.sub (reciprocal_cubes_half hp h5) using 1 <;> (try dsimp only [B]) <;> ring
-  have ht := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have hprod := (qk hp h5).mul_left (qQ (p := p) (n := m) (by omega) 1)
+  rw [zQ, mul_zero] at hprod
+  have hpair : Cong p 1 (qG 1 2 m + qG 2 1 m) (2*B) := by
+    convert hprod.sub (qS hp h5) using 1 <;> (try dsimp only [B]) <;> ring
+  have ht := qC (p := p) (a := 2) (by omega) (by omega)
   constructor
   · convert (hpair.add hdiff').mul_div ht using 1 <;> (try dsimp only [B]) <;> ring
   · convert (hpair.sub hdiff').mul_div ht using 1 <;> (try dsimp only [B]) <;> ring
 
-private def evenWeight (s i : ℕ) : ℚ := if i % 2 = 1 then inverseWeight s i else 0
+private def qF (s i : ℕ) : ℚ := if i % 2 = 1 then qD s i else 0
 
-private def oddWeight (s i : ℕ) : ℚ := if i % 2 = 0 then inverseWeight s i else 0
+private def qH (s i : ℕ) : ℚ := if i % 2 = 0 then qD s i else 0
 
-private lemma inverse_weight_split (s i : ℕ) : evenWeight s i + oddWeight s i = inverseWeight s i := by
+private lemma zo (s i : ℕ) : qF s i + qH s i = qD s i := by
   by_cases hi : i % 2 = 0
-  · simp [evenWeight, oddWeight, hi]
+  · simp [qF, qH, hi]
   · have hi' : i % 2 = 1 := by omega
-    simp [evenWeight, oddWeight, hi']
+    simp [qF, qH, hi']
 
-private lemma even_weight_even (s i : ℕ) : evenWeight s (2*i) = 0 := by
-  rw [evenWeight, if_neg (by omega)]
+private lemma even_weight_even (s i : ℕ) : qF s (2*i) = 0 := by
+  rw [qF, if_neg (by omega)]
 
-private lemma odd_weight_odd (s i : ℕ) : oddWeight s (2*i+1) = 0 := by
-  rw [oddWeight, if_neg (by omega)]
+private lemma odd_weight_odd (s i : ℕ) : qH s (2*i+1) = 0 := by
+  rw [qH, if_neg (by omega)]
 
-private lemma even_weight_odd (s i : ℕ) : evenWeight s (2*i+1) = inverseWeight s i / 2^s := by
-  rw [evenWeight, if_pos (by omega)]
-  simp only [inverseWeight, show 2*i+1+1=2*(i+1) by omega, Nat.cast_mul, Nat.cast_ofNat, mul_pow, div_div]
+private lemma even_weight_odd (s i : ℕ) : qF s (2*i+1) = qD s i / 2^s := by
+  rw [qF, if_pos (by omega)]
+  simp only [qD, show 2*i+1+1=2*(i+1) by omega, Nat.cast_mul, Nat.cast_ofNat, mul_pow, div_div]
   rw [mul_comm ((2 : ℚ)^s)]
 
-private lemma odd_weight_even (s i : ℕ) : oddWeight s (2*i) = inverseWeight s (2*i) := by
-  rw [oddWeight, if_pos (by omega)]
+private lemma odd_weight_even (s i : ℕ) : qH s (2*i) = qD s (2*i) := by
+  rw [qH, if_pos (by omega)]
 
-private lemma even_weight_sum (s m : ℕ) : (∑ i ∈ range (2*m), evenWeight s i) = harmonic s m / 2^s := by
+private lemma qn (s m : ℕ) : (∑ i ∈ range (2*m), qF s i) = qE s m / 2^s := by
   induction m with
-  | zero => simp [harmonic]
+  | zero => simp [qE]
   | succ m ih =>
     rw [show 2*(m+1)=2*m+1+1 by omega, sum_range_succ, sum_range_succ, ih,
       even_weight_even, even_weight_odd, harmonic_succ]
-    unfold inverseWeight
+    unfold qD
     ring
 
 private lemma even_weight_sum_next (s m : ℕ) :
-    (∑ i ∈ range (2*m+1), evenWeight s i) = harmonic s m / 2^s := by
-  rw [sum_range_succ, even_weight_even, add_zero, even_weight_sum]
+    (∑ i ∈ range (2*m+1), qF s i) = qE s m / 2^s := by
+  rw [sum_range_succ, even_weight_even, add_zero, qn]
 
 private lemma sum_pairs (f : ℕ → ℚ) (m : ℕ) :
     (∑ i ∈ range (2*m), f i) = ∑ i ∈ range m, (f (2*i) + f (2*i+1)) := by
-  have h := sum_residue_pairs (fun a ↦ f (a-1)) m
+  have h := zM (fun a ↦ f (a-1)) m
   simp only [Nat.add_sub_cancel] at h
   rw [h]
   refine sum_congr rfl fun i _ ↦ ?_
@@ -3469,95 +3469,95 @@ private lemma sum_pairs (f : ℕ → ℚ) (m : ℕ) :
   exact add_comm _ _
 
 private lemma even_weight_pair (s t m : ℕ) :
-    orderedDouble (evenWeight s) (evenWeight t) (2*m) = orderedHarmonic s t m / 2^(s+t) := by
-  unfold orderedHarmonic orderedDouble
+    orderedDouble (qF s) (qF t) (2*m) = qG s t m / 2^(s+t) := by
+  unfold qG orderedDouble
   rw [sum_pairs, sum_div]
   refine sum_congr rfl fun i _ ↦ ?_
   rw [even_weight_even, mul_zero, zero_add, even_weight_odd, even_weight_sum_next, pow_add]
   exact div_mul_div_comm _ _ _ _
 
 
-private lemma even_weight_integral {p i : ℕ} [Fact p.Prime] (hi : i+1 < p) (s : ℕ) :
-    evenWeight s i ∈ integralRat p := by
-  unfold evenWeight
+private lemma qv {p i : ℕ} [Fact p.Prime] (hi : i+1 < p) (s : ℕ) :
+    qF s i ∈ qB p := by
+  unfold qF
   split_ifs
-  · exact reciprocal_pow_integral (by omega) hi s
-  · exact (integralRat p).zero_mem
+  · exact qI (by omega) hi s
+  · exact (qB p).zero_mem
 
-private lemma odd_weight_integral {p i : ℕ} [Fact p.Prime] (hi : i+1 < p) (s : ℕ) :
-    oddWeight s i ∈ integralRat p := by
-  unfold oddWeight
+private lemma qz {p i : ℕ} [Fact p.Prime] (hi : i+1 < p) (s : ℕ) :
+    qH s i ∈ qB p := by
+  unfold qH
   split_ifs
-  · exact reciprocal_pow_integral (by omega) hi s
-  · exact (integralRat p).zero_mem
+  · exact qI (by omega) hi s
+  · exact (qB p).zero_mem
 
 private lemma even_weight_reflect {p m i : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
     (hi : i < 2*m) (s : ℕ) :
-    Cong p 1 (evenWeight s (2*m-1-i)) ((-1 : ℚ)^s * oddWeight s i) := by
-  unfold evenWeight oddWeight
+    Cong p 1 (qF s (2*m-1-i)) ((-1 : ℚ)^s * qH s i) := by
+  unfold qF qH
   by_cases h : i % 2 = 0
   · rw [if_pos (by omega), if_pos h]
-    simpa only [inverseWeight, show 2*m-1-i+1=p-(i+1) by omega] using
-      inverse_residue_reflect (p := p) (a := i+1) s (by omega) (by omega)
+    simpa only [qD, show 2*m-1-i+1=p-(i+1) by omega] using
+      qu (p := p) (a := i+1) s (by omega) (by omega)
   · rw [if_neg (by omega), if_neg h, mul_zero]
     exact Cong.refl _
 
-private lemma odd_weight_reflect {p m i : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
+private lemma zJ {p m i : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
     (hi : i < 2*m) (s : ℕ) :
-    Cong p 1 (oddWeight s (2*m-1-i)) ((-1 : ℚ)^s * evenWeight s i) := by
-  unfold evenWeight oddWeight
+    Cong p 1 (qH s (2*m-1-i)) ((-1 : ℚ)^s * qF s i) := by
+  unfold qF qH
   by_cases h : i % 2 = 1
   · rw [if_pos (by omega), if_pos h]
-    simpa only [inverseWeight, show 2*m-1-i+1=p-(i+1) by omega] using
-      inverse_residue_reflect (p := p) (a := i+1) s (by omega) (by omega)
+    simpa only [qD, show 2*m-1-i+1=p-(i+1) by omega] using
+      qu (p := p) (a := i+1) s (by omega) (by omega)
   · rw [if_neg (by omega), if_neg h, mul_zero]
     exact Cong.refl _
 
-private lemma even_odd_weight_disjoint (s t i : ℕ) : evenWeight s i * oddWeight t i = 0 := by
-  unfold evenWeight oddWeight
+private lemma zS (s t i : ℕ) : qF s i * qH t i = 0 := by
+  unfold qF qH
   by_cases h : i%2=0
   · rw [if_neg (by omega), zero_mul]
   · rw [if_neg h, mul_zero]
 
-private lemma odd_weight_mul (s t i : ℕ) : oddWeight s i * oddWeight t i = oddWeight (s+t) i := by
-  unfold oddWeight
+private lemma odd_weight_mul (s t i : ℕ) : qH s i * qH t i = qH (s+t) i := by
+  unfold qH
   split_ifs
   · exact inverse_weight_mul s t i
   · rw [zero_mul]
 
 private lemma parity_single_sums {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    let E (s : ℕ) := ∑ i ∈ range (2*m), evenWeight s i
-    let O (s : ℕ) := ∑ i ∈ range (2*m), oddWeight s i
+    let E (s : ℕ) := ∑ i ∈ range (2*m), qF s i
+    let O (s : ℕ) := ∑ i ∈ range (2*m), qH s i
     let B := bernoulli (p-3)
     let q := fermatQuotient p
     Cong p 1 (E 1) (-q) ∧ Cong p 1 (E 2) 0 ∧ Cong p 1 (E 3) (-B/4) ∧
       Cong p 1 (O 1) q ∧ Cong p 1 (O 2) 0 ∧ Cong p 1 (O 3) (B/4) := by
   dsimp only
-  let R := integralRat p
+  let R := qB p
   let B := bernoulli (p-3)
   let q := fermatQuotient p
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
   have h₈ (s : ℕ) : ((2 : ℚ)^s)⁻¹ ∈ R := by rw [← inv_pow]; exact R.pow_mem h₂ s
-  have hE₁ : Cong p 1 (∑ i ∈ range (2*m), evenWeight 1 i) (-q) := by
-    rw [even_weight_sum]
-    convert (reciprocal_sum_half_mod hp h5).mul_div (h₈ 1) using 1 <;> dsimp [q] <;> ring
-  have hE₂ : Cong p 1 (∑ i ∈ range (2*m), evenWeight 2 i) 0 := by
-    rw [even_weight_sum]
-    simpa only [zero_div] using (reciprocal_squares_half_mod hp h5).mul_div (h₈ 2)
-  have hE₃ : Cong p 1 (∑ i ∈ range (2*m), evenWeight 3 i) (-B/4) := by
-    rw [even_weight_sum]
-    convert (reciprocal_cubes_half hp h5).mul_div (h₈ 3) using 1 <;> dsimp [B] <;> ring
-  have hO (s : ℕ) : Cong p 1 (∑ i ∈ range (2*m), oddWeight s i) ((-1 : ℚ)^s * ∑ i ∈ range (2*m), evenWeight s i) := by
-    rw [← sum_range_reflect (oddWeight s), mul_sum]
-    exact Cong.sum (fun i hi ↦ odd_weight_reflect hp (mem_range.mp hi) s)
-  have hO₁ : Cong p 1 (∑ i ∈ range (2*m), oddWeight 1 i) q :=
+  have hE₁ : Cong p 1 (∑ i ∈ range (2*m), qF 1 i) (-q) := by
+    rw [qn]
+    convert (zD hp h5).mul_div (h₈ 1) using 1 <;> dsimp [q] <;> ring
+  have hE₂ : Cong p 1 (∑ i ∈ range (2*m), qF 2 i) 0 := by
+    rw [qn]
+    simpa only [zero_div] using (qk hp h5).mul_div (h₈ 2)
+  have hE₃ : Cong p 1 (∑ i ∈ range (2*m), qF 3 i) (-B/4) := by
+    rw [qn]
+    convert (qS hp h5).mul_div (h₈ 3) using 1 <;> dsimp [B] <;> ring
+  have hO (s : ℕ) : Cong p 1 (∑ i ∈ range (2*m), qH s i) ((-1 : ℚ)^s * ∑ i ∈ range (2*m), qF s i) := by
+    rw [← sum_range_reflect (qH s), mul_sum]
+    exact Cong.sum (fun i hi ↦ zJ hp (mem_range.mp hi) s)
+  have hO₁ : Cong p 1 (∑ i ∈ range (2*m), qH 1 i) q :=
     (by simpa only [pow_one, neg_one_mul] using hO 1 : Cong p 1 _ _).trans
       (by simpa only [neg_neg] using hE₁.neg)
-  have hO₂ : Cong p 1 (∑ i ∈ range (2*m), oddWeight 2 i) 0 := by
+  have hO₂ : Cong p 1 (∑ i ∈ range (2*m), qH 2 i) 0 := by
     have h := hO 2
     norm_num at h
     exact h.trans hE₂
-  have hO₃ : Cong p 1 (∑ i ∈ range (2*m), oddWeight 3 i) (B/4) := by
+  have hO₃ : Cong p 1 (∑ i ∈ range (2*m), qH 3 i) (B/4) := by
     have h := hO 3
     norm_num at h
     apply h.trans
@@ -3573,45 +3573,45 @@ private lemma ordered_double_scalars (a b : ℚ) (f g : ℕ → ℚ) (n : ℕ) :
   ring
 
 private lemma odd_pair_reflect {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (s t : ℕ) :
-    Cong p 1 (orderedDouble (oddWeight s) (oddWeight t) (2*m))
-      ((-1 : ℚ)^(s+t) * orderedDouble (evenWeight t) (evenWeight s) (2*m)) := by
-  rw [orderedDouble_reflect (oddWeight s) (oddWeight t)]
-  have h := Cong.orderedDouble (fun _ hi ↦ odd_weight_reflect hp hi t) (fun _ hi ↦ odd_weight_reflect hp hi s)
-    (fun i hi ↦ (integralRat p).mul_mem ((integralRat p).pow_mem ((integralRat p).neg_mem (integralRat p).one_mem) t)
-      (even_weight_integral (by omega) t))
-    (fun i hi ↦ odd_weight_integral (by omega : (2*m-1-i)+1 < p) s)
+    Cong p 1 (orderedDouble (qH s) (qH t) (2*m))
+      ((-1 : ℚ)^(s+t) * orderedDouble (qF t) (qF s) (2*m)) := by
+  rw [zf (qH s) (qH t)]
+  have h := Cong.orderedDouble (fun _ hi ↦ zJ hp hi t) (fun _ hi ↦ zJ hp hi s)
+    (fun i hi ↦ (qB p).mul_mem ((qB p).pow_mem ((qB p).neg_mem (qB p).one_mem) t)
+      (qv (by omega) t))
+    (fun i hi ↦ qz (by omega : (2*m-1-i)+1 < p) s)
   rw [ordered_double_scalars, ← pow_add, Nat.add_comm t s] at h
   exact h
 
 private lemma mixed_pair_reflect {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (s t : ℕ) :
-    Cong p 1 (orderedDouble (evenWeight s) (oddWeight t) (2*m))
-      ((-1 : ℚ)^(s+t) * orderedDouble (evenWeight t) (oddWeight s) (2*m)) := by
-  rw [orderedDouble_reflect (evenWeight s) (oddWeight t)]
-  have h := Cong.orderedDouble (fun _ hi ↦ odd_weight_reflect hp hi t) (fun _ hi ↦ even_weight_reflect hp hi s)
-    (fun i hi ↦ (integralRat p).mul_mem ((integralRat p).pow_mem ((integralRat p).neg_mem (integralRat p).one_mem) t)
-      (even_weight_integral (by omega) t))
-    (fun i hi ↦ even_weight_integral (by omega : (2*m-1-i)+1 < p) s)
+    Cong p 1 (orderedDouble (qF s) (qH t) (2*m))
+      ((-1 : ℚ)^(s+t) * orderedDouble (qF t) (qH s) (2*m)) := by
+  rw [zf (qF s) (qH t)]
+  have h := Cong.orderedDouble (fun _ hi ↦ zJ hp hi t) (fun _ hi ↦ even_weight_reflect hp hi s)
+    (fun i hi ↦ (qB p).mul_mem ((qB p).pow_mem ((qB p).neg_mem (qB p).one_mem) t)
+      (qv (by omega) t))
+    (fun i hi ↦ qv (by omega : (2*m-1-i)+1 < p) s)
   rw [ordered_double_scalars, ← pow_add, Nat.add_comm t s] at h
   exact h
 
-private lemma ordered_harmonic_by_parity (s t m : ℕ) :
-    orderedHarmonic s t (2*m) = orderedDouble (evenWeight s) (evenWeight t) (2*m) +
-      orderedDouble (evenWeight s) (oddWeight t) (2*m) +
-      orderedDouble (oddWeight s) (evenWeight t) (2*m) +
-      orderedDouble (oddWeight s) (oddWeight t) (2*m) := by
-  have hsum (u j : ℕ) : (∑ i ∈ range j, inverseWeight u i) =
-      (∑ i ∈ range j, evenWeight u i) + ∑ i ∈ range j, oddWeight u i := by
+private lemma zn (s t m : ℕ) :
+    qG s t (2*m) = orderedDouble (qF s) (qF t) (2*m) +
+      orderedDouble (qF s) (qH t) (2*m) +
+      orderedDouble (qH s) (qF t) (2*m) +
+      orderedDouble (qH s) (qH t) (2*m) := by
+  have hsum (u j : ℕ) : (∑ i ∈ range j, qD u i) =
+      (∑ i ∈ range j, qF u i) + ∑ i ∈ range j, qH u i := by
     rw [← sum_add_distrib]
-    exact sum_congr rfl fun i _ ↦ (inverse_weight_split u i).symm
-  unfold orderedHarmonic orderedDouble
+    exact sum_congr rfl fun i _ ↦ (zo u i).symm
+  unfold qG orderedDouble
   simp only [← sum_add_distrib]
   refine sum_congr rfl fun j _ ↦ ?_
-  rw [hsum, ← inverse_weight_split t j]
+  rw [hsum, ← zo t j]
   ring
 
-private lemma parity_weight_three_pairs {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    let E := evenWeight
-    let O := oddWeight
+private lemma zt {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
+    let E := qF
+    let O := qH
     let B := bernoulli (p-3)
     Cong p 1 (orderedDouble (E 1) (E 2) (2*m)) (3*B/16) ∧
       Cong p 1 (orderedDouble (E 2) (E 1) (2*m)) (B/16) ∧
@@ -3620,41 +3620,41 @@ private lemma parity_weight_three_pairs {p m : ℕ} [Fact p.Prime] (hp : p = 2*m
       Cong p 1 (orderedDouble (E 1) (O 2) (2*m)) (7*B/16) ∧
       Cong p 1 (orderedDouble (E 2) (O 1) (2*m)) (-7*B/16) := by
   dsimp only
-  let R := integralRat p
+  let R := qB p
   let B := bernoulli (p-3)
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
   have h₈ : (8 : ℚ)⁻¹ ∈ R := by convert R.pow_mem h₂ 3 using 1 <;> norm_num
   have hh := harmonic_half_one_two hp h5
-  have hE₁₂ : Cong p 1 (orderedDouble (evenWeight 1) (evenWeight 2) (2*m)) (3*B/16) := by
+  have hE₁₂ : Cong p 1 (orderedDouble (qF 1) (qF 2) (2*m)) (3*B/16) := by
     rw [even_weight_pair]
     convert hh.1.mul_div h₈ using 1 <;> (try dsimp only [B]) <;> norm_num <;> ring
-  have hE₂₁ : Cong p 1 (orderedDouble (evenWeight 2) (evenWeight 1) (2*m)) (B/16) := by
+  have hE₂₁ : Cong p 1 (orderedDouble (qF 2) (qF 1) (2*m)) (B/16) := by
     rw [even_weight_pair]
     convert hh.2.mul_div h₈ using 1 <;> (try dsimp only [B]) <;> norm_num <;> ring
-  have hO₁₂ : Cong p 1 (orderedDouble (oddWeight 1) (oddWeight 2) (2*m)) (-B/16) := by
+  have hO₁₂ : Cong p 1 (orderedDouble (qH 1) (qH 2) (2*m)) (-B/16) := by
     have h := odd_pair_reflect hp 1 2
     norm_num at h
     exact h.trans (by simpa only [neg_div] using hE₂₁.neg)
-  have hO₂₁ : Cong p 1 (orderedDouble (oddWeight 2) (oddWeight 1) (2*m)) (-3*B/16) := by
+  have hO₂₁ : Cong p 1 (orderedDouble (qH 2) (qH 1) (2*m)) (-3*B/16) := by
     have h := odd_pair_reflect hp 2 1
     norm_num at h
     convert h.trans hE₁₂.neg using 1 <;> ring
-  let X := orderedDouble (evenWeight 1) (oddWeight 2) (2*m)
-  let Y := orderedDouble (evenWeight 2) (oddWeight 1) (2*m)
-  let Z := orderedDouble (oddWeight 1) (evenWeight 2) (2*m)
-  have hAll : Cong p 1 (orderedHarmonic 1 2 (2*m)) B := by
-    simpa only [show p-1=2*m by omega, orderedHarmonic, orderedDouble, inverseWeight, harmonic,
+  let X := orderedDouble (qF 1) (qH 2) (2*m)
+  let Y := orderedDouble (qF 2) (qH 1) (2*m)
+  let Z := orderedDouble (qH 1) (qF 2) (2*m)
+  have hAll : Cong p 1 (qG 1 2 (2*m)) B := by
+    simpa only [show p-1=2*m by omega, qG, orderedDouble, qD, qE,
       mul_one_div] using harmonic_full_one_two hp h5
-  rw [ordered_harmonic_by_parity] at hAll
+  rw [zn] at hAll
   have hXZ : Cong p 1 (X + Z) (7*B/8) := by
     convert (hAll.sub hE₁₂).sub hO₁₂ using 1 <;> (try dsimp only [X,Z]) <;> ring
   have hE₂ := (parity_single_sums hp h5).2.1
-  have hOI : (∑ i ∈ range (2*m), oddWeight 1 i) ∈ R :=
-    R.sum_mem fun i hi ↦ odd_weight_integral (by have := mem_range.mp hi; omega) 1
+  have hOI : (∑ i ∈ range (2*m), qH 1 i) ∈ R :=
+    R.sum_mem fun i hi ↦ qz (by have := mem_range.mp hi; omega) 1
   have hCross := hE₂.mul_right hOI
-  rw [orderedDouble_stuffle, zero_mul] at hCross
+  rw [qX, zero_mul] at hCross
   have hYZ : Cong p 1 (Y+Z) 0 := by
-    simpa only [even_odd_weight_disjoint, sum_const_zero, add_zero, Y, Z] using hCross
+    simpa only [zS, sum_const_zero, add_zero, Y, Z] using hCross
   have hZ : Cong p 1 Z (-Y) := by
     convert hYZ.sub (Cong.refl Y) using 1 <;> ring
   have hXY : Cong p 1 X (-Y) := by
@@ -3669,9 +3669,9 @@ private lemma parity_weight_three_pairs {p m : ℕ} [Fact p.Prime] (hp : p = 2*m
 
 
 private lemma inverse_pair_split (a b : ℕ) :
-    inverseWeight 1 a * inverseWeight 1 b =
-      inverseWeight 1 (a + b + 1) * (inverseWeight 1 a + inverseWeight 1 b) := by
-  simp only [inverseWeight, pow_one, Nat.cast_add, Nat.cast_one]
+    qD 1 a * qD 1 b =
+      qD 1 (a + b + 1) * (qD 1 a + qD 1 b) := by
+  simp only [qD, pow_one, Nat.cast_add, Nat.cast_one]
   have ha : (a : ℚ)+1 ≠ 0 := by positivity
   have hb : (b : ℚ)+1 ≠ 0 := by positivity
   have hab : (a : ℚ)+(b : ℚ)+1+1 ≠ 0 := by positivity
@@ -3679,50 +3679,50 @@ private lemma inverse_pair_split (a b : ℕ) :
   <;> ring
 
 private lemma harmonic_antidiagonal (n : ℕ) :
-    (∑ j ∈ range n, inverseWeight 1 j * inverseWeight 1 (n-1-j)) =
-      2 * inverseWeight 1 n * harmonic 1 n := by
+    (∑ j ∈ range n, qD 1 j * qD 1 (n-1-j)) =
+      2 * qD 1 n * qE 1 n := by
   calc
-    _ = ∑ j ∈ range n, inverseWeight 1 n * (inverseWeight 1 j + inverseWeight 1 (n-1-j)) := by
+    _ = ∑ j ∈ range n, qD 1 n * (qD 1 j + qD 1 (n-1-j)) := by
       refine sum_congr rfl fun j hj ↦ ?_
       have hj' := mem_range.mp hj
       rw [inverse_pair_split, show j+(n-1-j)+1 = n by omega]
     _ = _ := by
-      rw [← mul_sum, sum_add_distrib, sum_range_reflect (inverseWeight 1)]
-      change inverseWeight 1 n * (harmonic 1 n + harmonic 1 n) = _
+      rw [← mul_sum, sum_add_distrib, sum_range_reflect (qD 1)]
+      change qD 1 n * (qE 1 n + qE 1 n) = _
       ring
 
 private lemma harmonic_triangle_two (n : ℕ) :
-    (∑ j ∈ range n, ∑ i ∈ range (n-j), inverseWeight 1 i * inverseWeight 1 j) =
-      2 * orderedHarmonic 1 1 (n+1) := by
-  rw [sum_below_diagonal, orderedHarmonic, orderedDouble, sum_range_succ']
+    (∑ j ∈ range n, ∑ i ∈ range (n-j), qD 1 i * qD 1 j) =
+      2 * qG 1 1 (n+1) := by
+  rw [sum_below_diagonal, qG, orderedDouble, sum_range_succ']
   simp only [sum_range_zero, zero_mul, add_zero, mul_sum]
   refine sum_congr rfl fun k _ ↦ ?_
   have h := harmonic_antidiagonal (k+1)
   rw [Nat.add_sub_cancel] at h
-  convert h using 1 <;> change _ = 2 * inverseWeight 1 (k+1) * harmonic 1 (k+1) <;>
-    change 2 * (harmonic 1 (k+1) * inverseWeight 1 (k+1)) = _ <;> ring
+  convert h using 1 <;> change _ = 2 * qD 1 (k+1) * qE 1 (k+1) <;>
+    change 2 * (qE 1 (k+1) * qD 1 (k+1)) = _ <;> ring
 
-private lemma harmonic_triangle_two_prefix (n : ℕ) :
-    (∑ j ∈ range n, harmonic 1 (n-1-j) * inverseWeight 1 j) =
-      2 * orderedHarmonic 1 1 n := by
+private lemma zd (n : ℕ) :
+    (∑ j ∈ range n, qE 1 (n-1-j) * qD 1 j) =
+      2 * qG 1 1 n := by
   cases n with
-  | zero => simp [orderedHarmonic, orderedDouble]
+  | zero => simp [qG, orderedDouble]
   | succ n =>
-    rw [Nat.succ_sub_one, sum_range_succ, Nat.sub_self, show harmonic 1 0 = 0 by simp [harmonic], zero_mul, add_zero]
-    simp only [harmonic, sum_mul]
+    rw [Nat.succ_sub_one, sum_range_succ, Nat.sub_self, show qE 1 0 = 0 by simp [qE], zero_mul, add_zero]
+    simp only [qE, sum_mul]
     exact harmonic_triangle_two n
 
 private lemma harmonic_antidiagonal_prefix (n : ℕ) :
-    (∑ j ∈ range n, harmonic 1 j * inverseWeight 1 j * inverseWeight 1 (n-1-j)) =
-      3 * inverseWeight 1 n * orderedHarmonic 1 1 n := by
-  have hs : (∑ j ∈ range n, harmonic 1 j * inverseWeight 1 (n-1-j)) =
-      2 * orderedHarmonic 1 1 n := by
-    rw [← sum_range_reflect (fun j ↦ harmonic 1 j * inverseWeight 1 (n-1-j)) n]
+    (∑ j ∈ range n, qE 1 j * qD 1 j * qD 1 (n-1-j)) =
+      3 * qD 1 n * qG 1 1 n := by
+  have hs : (∑ j ∈ range n, qE 1 j * qD 1 (n-1-j)) =
+      2 * qG 1 1 n := by
+    rw [← sum_range_reflect (fun j ↦ qE 1 j * qD 1 (n-1-j)) n]
     exact (sum_congr rfl (fun j hj ↦ by
-      rw [Nat.sub_sub_self (by have := mem_range.mp hj; omega : j ≤ n-1)])).trans (harmonic_triangle_two_prefix n)
+      rw [Nat.sub_sub_self (by have := mem_range.mp hj; omega : j ≤ n-1)])).trans (zd n)
   calc
-    _ = inverseWeight 1 n * ((∑ j ∈ range n, harmonic 1 j * inverseWeight 1 j) +
-          ∑ j ∈ range n, harmonic 1 j * inverseWeight 1 (n-1-j)) := by
+    _ = qD 1 n * ((∑ j ∈ range n, qE 1 j * qD 1 j) +
+          ∑ j ∈ range n, qE 1 j * qD 1 (n-1-j)) := by
       rw [mul_add, mul_sum, mul_sum, ← sum_add_distrib]
       refine sum_congr rfl fun j hj ↦ ?_
       have hj' := mem_range.mp hj
@@ -3730,79 +3730,79 @@ private lemma harmonic_antidiagonal_prefix (n : ℕ) :
       ring
     _ = _ := by
       rw [hs]
-      change inverseWeight 1 n * (orderedHarmonic 1 1 n + 2 * orderedHarmonic 1 1 n) = _
+      change qD 1 n * (qG 1 1 n + 2 * qG 1 1 n) = _
       ring
 
 private lemma harmonic_triangle_three_prefix (n : ℕ) :
-    (∑ j ∈ range n, orderedHarmonic 1 1 (n-1-j) * inverseWeight 1 j) =
-      3 * orderedTriple (inverseWeight 1) (inverseWeight 1) (inverseWeight 1) n := by
+    (∑ j ∈ range n, qG 1 1 (n-1-j) * qD 1 j) =
+      3 * orderedTriple (qD 1) (qD 1) (qD 1) n := by
   cases n with
   | zero => simp [orderedTriple]
   | succ n =>
     rw [Nat.succ_sub_one, sum_range_succ, Nat.sub_self,
-      show orderedHarmonic 1 1 0 = 0 by simp [orderedHarmonic, orderedDouble], zero_mul, add_zero]
-    have hh : (∑ j ∈ range n, orderedHarmonic 1 1 (n-j) * inverseWeight 1 j) =
-        ∑ k ∈ range n, ∑ i ∈ range (k+1), harmonic 1 i * inverseWeight 1 i * inverseWeight 1 (k-i) := by
-      change (∑ j ∈ range n, (∑ i ∈ range (n-j), harmonic 1 i * inverseWeight 1 i) * inverseWeight 1 j) = _
+      show qG 1 1 0 = 0 by simp [qG, orderedDouble], zero_mul, add_zero]
+    have hh : (∑ j ∈ range n, qG 1 1 (n-j) * qD 1 j) =
+        ∑ k ∈ range n, ∑ i ∈ range (k+1), qE 1 i * qD 1 i * qD 1 (k-i) := by
+      change (∑ j ∈ range n, (∑ i ∈ range (n-j), qE 1 i * qD 1 i) * qD 1 j) = _
       simp only [sum_mul]
       exact sum_below_diagonal
-        (fun i j ↦ harmonic 1 i * inverseWeight 1 i * inverseWeight 1 j) n
+        (fun i j ↦ qE 1 i * qD 1 i * qD 1 j) n
     rw [hh, orderedTriple, sum_range_succ']
-    simp only [show orderedDouble (inverseWeight 1) (inverseWeight 1) 0 = 0 by simp [orderedDouble],
+    simp only [show orderedDouble (qD 1) (qD 1) 0 = 0 by simp [orderedDouble],
       zero_mul, add_zero, mul_sum]
     refine sum_congr rfl fun k _ ↦ ?_
     have h := harmonic_antidiagonal_prefix (k+1)
     rw [Nat.add_sub_cancel] at h
     rw [h]
-    change 3 * inverseWeight 1 (k+1) * orderedHarmonic 1 1 (k+1) =
-      3 * (orderedHarmonic 1 1 (k+1) * inverseWeight 1 (k+1))
+    change 3 * qD 1 (k+1) * qG 1 1 (k+1) =
+      3 * (qG 1 1 (k+1) * qD 1 (k+1))
     ring
 
 
-private lemma inverse_weight_pow (s i : ℕ) : inverseWeight 1 i ^ s = inverseWeight s i := by
-  simp only [inverseWeight, div_pow, pow_one, one_pow]
+private lemma qW (s i : ℕ) : qD 1 i ^ s = qD s i := by
+  simp only [qD, div_pow, pow_one, one_pow]
 
 private lemma ordered_harmonic_integral {p n : ℕ} [Fact p.Prime] (hn : n < p) (s t : ℕ) :
-    orderedHarmonic s t n ∈ integralRat p := by
-  unfold orderedHarmonic orderedDouble
-  refine (integralRat p).sum_mem fun j hj ↦ ?_
+    qG s t n ∈ qB p := by
+  unfold qG orderedDouble
+  refine (qB p).sum_mem fun j hj ↦ ?_
   have h := mem_range.mp hj
-  exact (integralRat p).mul_mem (harmonic_integral (by omega) s) (reciprocal_pow_integral (by omega) (by omega) t)
+  exact (qB p).mul_mem (qQ (by omega) s) (qI (by omega) (by omega) t)
 
 private lemma harmonic_half_repeated {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     let q := fermatQuotient p
     let B := bernoulli (p-3)
-    Cong p 1 (orderedHarmonic 1 1 m) (2*q^2) ∧
-      Cong p 1 (orderedTriple (inverseWeight 1) (inverseWeight 1) (inverseWeight 1) m)
+    Cong p 1 (qG 1 1 m) (2*q^2) ∧
+      Cong p 1 (orderedTriple (qD 1) (qD 1) (qD 1) m)
         (-4/3*q^3 - 2/3*B) := by
   dsimp only
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p-3)
-  let H := harmonic 1 m
-  let J := harmonic 2 m
-  let K := harmonic 3 m
-  let P := orderedHarmonic 1 1 m
-  let T := orderedTriple (inverseWeight 1) (inverseWeight 1) (inverseWeight 1) m
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  let H := qE 1 m
+  let J := qE 2 m
+  let K := qE 3 m
+  let P := qG 1 1 m
+  let T := orderedTriple (qD 1) (qD 1) (qD 1) m
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₆ : (6 : ℚ)⁻¹ ∈ R := by convert R.mul_mem h₂ h₃ using 1 <;> norm_num
-  have hq := fermatQuotient_integral (p := p) (by omega)
-  have hq₂ := R.mul_mem (R.neg_mem (integralRat_nat 2)) hq
-  have h1 := reciprocal_sum_half_mod hp h5
-  have h2 := reciprocal_squares_half_mod hp h5
-  have h3 := reciprocal_cubes_half hp h5
-  have hPE := ordered_harmonic_stuffle 1 1 m
+  have hq := qc (p := p) (by omega)
+  have hq₂ := R.mul_mem (R.neg_mem (qA 2)) hq
+  have h1 := zD hp h5
+  have h2 := qk hp h5
+  have h3 := qS hp h5
+  have hPE := zQ 1 1 m
   have hP : 2*P = H^2-J := by
     change H*H = P+P+J at hPE
     linear_combination -hPE
   have hT : 6*T = H^3-3*H*J+2*K := by
-    have h := orderedTriple_cube (inverseWeight 1) m
-    simp only [inverse_weight_pow] at h
+    have h := orderedTriple_cube (qD 1) m
+    simp only [qW] at h
     exact h
   have hP' := (h1.pow hq₂ 2).sub h2
-  have hT' := ((h1.pow hq₂ 3).sub (h2.mul_left (R.mul_mem (integralRat_nat 3)
-    (harmonic_integral (p := p) (n := m) (by omega) 1)))).add (h3.mul_left (integralRat_nat 2))
+  have hT' := ((h1.pow hq₂ 3).sub (h2.mul_left (R.mul_mem (qA 3)
+    (qQ (p := p) (n := m) (by omega) 1)))).add (h3.mul_left (qA 2))
   constructor
   · have h : Cong p 1 (2*P) (4*q^2) := by
       rw [hP]
@@ -3813,46 +3813,46 @@ private lemma harmonic_half_repeated {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
       convert hT' using 1 <;> (try dsimp only [H,J,K,q,B]) <;> ring
     convert h.mul_div h₆ using 1 <;> (try dsimp only [T,q,B]) <;> ring
 
-private lemma odd_reciprocal_weighted_reflect {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
-    {f : ℕ → ℚ} (hf : ∀ k < m, f k ∈ integralRat p) :
-    Cong p 1 (∑ k ∈ range m, f k * inverseWeight 1 (2*k))
-      (-1/2 * ∑ k ∈ range m, f (m-1-k) * inverseWeight 1 k) := by
-  rw [← sum_range_reflect (fun k ↦ f k * inverseWeight 1 (2*k)) m, mul_sum]
+private lemma zT {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
+    {f : ℕ → ℚ} (hf : ∀ k < m, f k ∈ qB p) :
+    Cong p 1 (∑ k ∈ range m, f k * qD 1 (2*k))
+      (-1/2 * ∑ k ∈ range m, f (m-1-k) * qD 1 k) := by
+  rw [← sum_range_reflect (fun k ↦ f k * qD 1 (2*k)) m, mul_sum]
   refine Cong.sum fun k hk ↦ ?_
   have hk' := mem_range.mp hk
-  have h := inverse_reflect_mod (p := p) (a := 2*(k+1)) (by omega) (by omega)
+  have h := zF (p := p) (a := 2*(k+1)) (by omega) (by omega)
   have hleft : p-2*(k+1) = 2*(m-1-k)+1 := by omega
-  have hright : 1 / ((2*(k+1) : ℕ) : ℚ) = inverseWeight 1 k / 2 := by
-    simp only [inverseWeight, pow_one, Nat.cast_mul, Nat.cast_ofNat, div_div]
+  have hright : 1 / ((2*(k+1) : ℕ) : ℚ) = qD 1 k / 2 := by
+    simp only [qD, pow_one, Nat.cast_mul, Nat.cast_ofNat, div_div]
     rw [mul_comm (2 : ℚ)]
   rw [hleft, hright] at h
   have hh := h.mul_left (hf (m-1-k) (by omega))
-  convert hh using 1 <;> simp only [inverseWeight, pow_one] <;> ring
+  convert hh using 1 <;> simp only [qD, pow_one] <;> ring
 
 private lemma parity_even_odd_and_even_even_odd {p m : ℕ} [Fact p.Prime]
     (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    let E := evenWeight 1
-    let O := oddWeight 1
+    let E := qF 1
+    let O := qH 1
     let q := fermatQuotient p
     let B := bernoulli (p-3)
     Cong p 1 (orderedDouble E O (2*m)) (-q^2) ∧
       Cong p 1 (orderedTriple E E O (2*m)) (q^3/2+B/4) := by
   dsimp only
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p-3)
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
   have h₄ : (1/4 : ℚ) ∈ R := by convert R.pow_mem h₂ 2 using 1 <;> norm_num
   have hhh := harmonic_half_repeated hp h5
-  have hEO : orderedDouble (evenWeight 1) (oddWeight 1) (2*m) =
-      1/2 * ∑ k ∈ range m, harmonic 1 k * inverseWeight 1 (2*k) := by
+  have hEO : orderedDouble (qF 1) (qH 1) (2*m) =
+      1/2 * ∑ k ∈ range m, qE 1 k * qD 1 (2*k) := by
     unfold orderedDouble
     rw [sum_pairs, mul_sum]
     refine sum_congr rfl fun i _ ↦ ?_
-    rw [odd_weight_odd, odd_weight_even, even_weight_sum]
+    rw [odd_weight_odd, odd_weight_even, qn]
     ring
-  have hEEO : orderedTriple (evenWeight 1) (evenWeight 1) (oddWeight 1) (2*m) =
-      1/4 * ∑ k ∈ range m, orderedHarmonic 1 1 k * inverseWeight 1 (2*k) := by
+  have hEEO : orderedTriple (qF 1) (qF 1) (qH 1) (2*m) =
+      1/4 * ∑ k ∈ range m, qG 1 1 k * qD 1 (2*k) := by
     unfold orderedTriple
     rw [sum_pairs, mul_sum]
     refine sum_congr rfl fun i _ ↦ ?_
@@ -3860,56 +3860,56 @@ private lemma parity_even_odd_and_even_even_odd {p m : ℕ} [Fact p.Prime]
     ring
   constructor
   · rw [hEO]
-    have h := odd_reciprocal_weighted_reflect hp (f := harmonic 1)
-      (fun k hk ↦ harmonic_integral (by omega) 1)
-    rw [harmonic_triangle_two_prefix] at h
-    have h' : Cong p 1 (1/2 * ∑ k ∈ range m, harmonic 1 k * inverseWeight 1 (2*k))
-      (-1/2 * orderedHarmonic 1 1 m) := by
+    have h := zT hp (f := qE 1)
+      (fun k hk ↦ qQ (by omega) 1)
+    rw [zd] at h
+    have h' : Cong p 1 (1/2 * ∑ k ∈ range m, qE 1 k * qD 1 (2*k))
+      (-1/2 * qG 1 1 m) := by
       convert h.mul_left h₂ using 1 <;> ring
     exact h'.trans (by convert hhh.1.mul_left (R.neg_mem h₂) using 1 <;> ring)
   · rw [hEEO]
-    have h := odd_reciprocal_weighted_reflect hp (f := orderedHarmonic 1 1)
+    have h := zT hp (f := qG 1 1)
       (fun k hk ↦ ordered_harmonic_integral (by omega) 1 1)
     rw [harmonic_triangle_three_prefix] at h
     have h₃₈ : (-3/8 : ℚ) ∈ R := by
-      convert R.mul_mem (R.neg_mem (integralRat_nat 3)) (R.pow_mem h₂ 3) using 1 <;> norm_num
-    have h' : Cong p 1 (1/4 * ∑ k ∈ range m, orderedHarmonic 1 1 k * inverseWeight 1 (2*k))
-      (-3/8 * orderedTriple (inverseWeight 1) (inverseWeight 1) (inverseWeight 1) m) := by
+      convert R.mul_mem (R.neg_mem (qA 3)) (R.pow_mem h₂ 3) using 1 <;> norm_num
+    have h' : Cong p 1 (1/4 * ∑ k ∈ range m, qG 1 1 k * qD 1 (2*k))
+      (-3/8 * orderedTriple (qD 1) (qD 1) (qD 1) m) := by
       convert h.mul_left h₄ using 1 <;> ring
     exact h'.trans (by convert hhh.2.mul_left h₃₈ using 1 <;> ring)
 
 private lemma parity_triple_reflected {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) :
-    let E := evenWeight 1
-    let O := oddWeight 1
+    let E := qF 1
+    let O := qH 1
     Cong p 1 (orderedTriple E O O (2*m)) (-orderedTriple E E O (2*m)) ∧
       Cong p 1 (orderedTriple E O E (2*m)) (-orderedTriple O E O (2*m)) := by
   dsimp only
   have hE (i : ℕ) (hi : i < 2*m) :
-      Cong p 1 (evenWeight 1 (2*m-1-i)) (-oddWeight 1 i) := by
+      Cong p 1 (qF 1 (2*m-1-i)) (-qH 1 i) := by
     simpa only [pow_one, neg_one_mul] using even_weight_reflect hp hi 1
   have hO (i : ℕ) (hi : i < 2*m) :
-      Cong p 1 (oddWeight 1 (2*m-1-i)) (-evenWeight 1 i) := by
-    simpa only [pow_one, neg_one_mul] using odd_weight_reflect hp hi 1
-  let R := integralRat p
-  have hEI (i : ℕ) (hi : i < 2*m) : -evenWeight 1 i ∈ R :=
-    R.neg_mem (even_weight_integral (by omega) 1)
-  have hOI (i : ℕ) (hi : i < 2*m) : -oddWeight 1 i ∈ R :=
-    R.neg_mem (odd_weight_integral (by omega) 1)
-  have hER (i : ℕ) (hi : i < 2*m) : evenWeight 1 (2*m-1-i) ∈ R :=
-    even_weight_integral (by omega) 1
-  have hOR (i : ℕ) (hi : i < 2*m) : oddWeight 1 (2*m-1-i) ∈ R :=
-    odd_weight_integral (by omega) 1
+      Cong p 1 (qH 1 (2*m-1-i)) (-qF 1 i) := by
+    simpa only [pow_one, neg_one_mul] using zJ hp hi 1
+  let R := qB p
+  have hEI (i : ℕ) (hi : i < 2*m) : -qF 1 i ∈ R :=
+    R.neg_mem (qv (by omega) 1)
+  have hOI (i : ℕ) (hi : i < 2*m) : -qH 1 i ∈ R :=
+    R.neg_mem (qz (by omega) 1)
+  have hER (i : ℕ) (hi : i < 2*m) : qF 1 (2*m-1-i) ∈ R :=
+    qv (by omega) 1
+  have hOR (i : ℕ) (hi : i < 2*m) : qH 1 (2*m-1-i) ∈ R :=
+    qz (by omega) 1
   constructor
-  · rw [orderedTriple_reflect (evenWeight 1) (oddWeight 1) (oddWeight 1)]
+  · rw [orderedTriple_reflect (qF 1) (qH 1) (qH 1)]
     simpa only [orderedTriple, orderedDouble, sum_neg_distrib, neg_mul, mul_neg, neg_neg] using
       Cong.orderedTriple hO hO hE hEI hEI hOR hER
-  · rw [orderedTriple_reflect (evenWeight 1) (oddWeight 1) (evenWeight 1)]
+  · rw [orderedTriple_reflect (qF 1) (qH 1) (qF 1)]
     simpa only [orderedTriple, orderedDouble, sum_neg_distrib, neg_mul, mul_neg, neg_neg] using
       Cong.orderedTriple hE hO hE hOI hEI hOR hER
 
 private lemma parity_weight_three_triples {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    let E := evenWeight 1
-    let O := oddWeight 1
+    let E := qF 1
+    let O := qH 1
     let q := fermatQuotient p
     let B := bernoulli (p-3)
     Cong p 1 (orderedTriple E E O (2*m)) (q^3/2+B/4) ∧
@@ -3917,14 +3917,14 @@ private lemma parity_weight_three_triples {p m : ℕ} [Fact p.Prime] (hp : p = 2
       Cong p 1 (orderedTriple O E O (2*m)) (B/16) ∧
       Cong p 1 (orderedTriple O O O (2*m)) (q^3/6+B/12) := by
   dsimp only
-  let R := integralRat p
-  let E := evenWeight 1
-  let O := oddWeight 1
+  let R := qB p
+  let E := qF 1
+  let O := qH 1
   let q := fermatQuotient p
   let B := bernoulli (p-3)
-  have hq : q ∈ R := fermatQuotient_integral (by omega)
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  have hq : q ∈ R := qc (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₆ : (6 : ℚ)⁻¹ ∈ R := by convert R.mul_mem h₂ h₃ using 1 <;> norm_num
   have hsingle := parity_single_sums hp h5
   have hE1 := hsingle.1
@@ -3938,41 +3938,41 @@ private lemma parity_weight_three_triples {p m : ℕ} [Fact p.Prime] (hp : p = 2
     convert hreflect.1.trans hEEO.neg using 1 <;> (try dsimp only [E,O,q,B]) <;> ring
   have hOEO : Cong p 1 (orderedTriple O E O (2*m)) (B/16) := by
     have hP : orderedDouble (fun i ↦ E i ^ 2) O (2*m) =
-        orderedDouble (evenWeight 2) O (2*m) := by
-      have he : (fun i ↦ E i ^ 2) = evenWeight 2 := by
+        orderedDouble (qF 2) O (2*m) := by
+      have he : (fun i ↦ E i ^ 2) = qF 2 := by
         funext i
-        simp only [E, evenWeight]
+        simp only [E, qF]
         split_ifs
-        · exact inverse_weight_pow 2 i
+        · exact qW 2 i
         · norm_num
       rw [he]
     have hZ : orderedDouble E (fun i ↦ E i * O i) (2*m) = 0 := by
-      simp only [E,O,even_odd_weight_disjoint,orderedDouble,mul_zero,sum_const_zero]
+      simp only [E,O,zS,orderedDouble,mul_zero,sum_const_zero]
     have hEq := orderedTriple_insert E O (2*m)
     rw [hP,hZ,add_zero] at hEq
     have hI : orderedDouble E O (2*m) ∈ R := by
       refine R.sum_mem fun j hj ↦ ?_
       have hj' := mem_range.mp hj
-      exact R.mul_mem (R.sum_mem fun i hi ↦ even_weight_integral (by have := mem_range.mp hi; omega) 1)
-        (odd_weight_integral (by omega) 1)
+      exact R.mul_mem (R.sum_mem fun i hi ↦ qv (by have := mem_range.mp hi; omega) 1)
+        (qz (by omega) 1)
     have hProd := hE1.mul hG.1 (R.neg_mem hq) hI
     change Cong p 1 ((∑ i ∈ range (2*m), E i) * orderedDouble E O (2*m)) _ at hProd
     rw [hEq] at hProd
-    have hPair := (parity_weight_three_pairs hp h5).2.2.2.2.2
+    have hPair := (zt hp h5).2.2.2.2.2
     have hEOE : Cong p 1 (orderedTriple E O E (2*m)) (-B/16) := by
-      convert (hProd.sub (hEEO.mul_left (integralRat_nat 2))).sub hPair using 1 <;>
+      convert (hProd.sub (hEEO.mul_left (qA 2))).sub hPair using 1 <;>
         (try dsimp only [E,O,q,B]) <;> ring
     simpa only [neg_div,neg_neg] using (hreflect.2.symm.trans hEOE).neg
   have hOOO : Cong p 1 (orderedTriple O O O (2*m)) (q^3/6+B/12) := by
-    have h22 (i : ℕ) : O i ^ 2 = oddWeight 2 i := by rw [pow_two]; exact odd_weight_mul 1 1 i
-    have h33 (i : ℕ) : O i ^ 3 = oddWeight 3 i := by
+    have h22 (i : ℕ) : O i ^ 2 = qH 2 i := by rw [pow_two]; exact odd_weight_mul 1 1 i
+    have h33 (i : ℕ) : O i ^ 3 = qH 3 i := by
       rw [show 3=2+1 by omega, pow_succ, h22]
       exact odd_weight_mul 2 1 i
     have hEq := orderedTriple_cube O (2*m)
     simp only [h22,h33] at hEq
     have hOI : 3 * (∑ i ∈ range (2*m), O i) ∈ R :=
-      R.mul_mem (integralRat_nat 3) (R.sum_mem fun i hi ↦ odd_weight_integral (by have := mem_range.mp hi; omega) 1)
-    have h := ((hO1.pow hq 3).sub (hO2.mul_left hOI)).add (hO3.mul_left (integralRat_nat 2))
+      R.mul_mem (qA 3) (R.sum_mem fun i hi ↦ qz (by have := mem_range.mp hi; omega) 1)
+    have h := ((hO1.pow hq 3).sub (hO2.mul_left hOI)).add (hO3.mul_left (qA 2))
     have h' : Cong p 1 (6*orderedTriple O O O (2*m)) (q^3+B/2) := by
       rw [hEq]
       convert h using 1 <;> simp only [mul_zero] <;> (try dsimp only [O,q,B]) <;> ring
@@ -3980,165 +3980,165 @@ private lemma parity_weight_three_triples {p m : ℕ} [Fact p.Prime] (hp : p = 2
   exact ⟨hEEO,hEOO,hOEO,hOOO⟩
 
 
-private def oddHarmonicDifference (k : ℕ) : ℚ :=
-  2 * harmonic 1 k - harmonic 1 (2*k+1)
+private def qU (k : ℕ) : ℚ :=
+  2 * qE 1 k - qE 1 (2*k+1)
 
-private def harmonicKernelValue (k : ℕ) : ℚ :=
-  harmonic 2 k + (oddHarmonicDifference k)^2 / 2 + harmonic 2 (2*k+1) / 2
+private def qj (k : ℕ) : ℚ :=
+  qE 2 k + (qU k)^2 / 2 + qE 2 (2*k+1) / 2
 
-private def harmonicKernelSum (m : ℕ) : ℚ :=
-  ∑ k ∈ range m, harmonicKernelValue k * inverseWeight 1 (2*k)
+private def qf (m : ℕ) : ℚ :=
+  ∑ k ∈ range m, qj k * qD 1 (2*k)
 
-private def oddSquareWeighted (m : ℕ) : ℚ :=
-  ∑ k ∈ range m, harmonic 2 k * inverseWeight 1 (2*k)
+private def ql (m : ℕ) : ℚ :=
+  ∑ k ∈ range m, qE 2 k * qD 1 (2*k)
 
-private def oddPrefixPairWeighted (m : ℕ) : ℚ :=
-  ∑ k ∈ range m, (harmonic 1 (2*k)^2 - harmonic 2 (2*k)) * inverseWeight 1 (2*k)
+private def qY (m : ℕ) : ℚ :=
+  ∑ k ∈ range m, (qE 1 (2*k)^2 - qE 2 (2*k)) * qD 1 (2*k)
 
-private lemma harmonic_by_parity (s n : ℕ) :
-    harmonic s n = (∑ i ∈ range n, evenWeight s i) + ∑ i ∈ range n, oddWeight s i := by
+private lemma za (s n : ℕ) :
+    qE s n = (∑ i ∈ range n, qF s i) + ∑ i ∈ range n, qH s i := by
   rw [← sum_add_distrib]
-  exact sum_congr rfl fun i _ ↦ (inverse_weight_split s i).symm
+  exact sum_congr rfl fun i _ ↦ (zo s i).symm
 
-private lemma even_weight_mul (s t i : ℕ) : evenWeight s i * evenWeight t i = evenWeight (s+t) i := by
-  unfold evenWeight
+private lemma even_weight_mul (s t i : ℕ) : qF s i * qF t i = qF (s+t) i := by
+  unfold qF
   split_ifs
   · exact inverse_weight_mul s t i
   · rw [zero_mul]
 
 private lemma odd_summation (f : ℕ → ℚ) (s m : ℕ) :
-    (∑ i ∈ range (2*m), f i * oddWeight s i) =
-      ∑ k ∈ range m, f (2*k) * inverseWeight s (2*k) := by
+    (∑ i ∈ range (2*m), f i * qH s i) =
+      ∑ k ∈ range m, f (2*k) * qD s (2*k) := by
   rw [sum_pairs]
   simp only [odd_weight_even, odd_weight_odd, mul_zero, add_zero]
 
 private lemma odd_weight_sum (s m : ℕ) :
-    (∑ i ∈ range (2*m), oddWeight s i) = ∑ k ∈ range m, inverseWeight s (2*k) := by
+    (∑ i ∈ range (2*m), qH s i) = ∑ k ∈ range m, qD s (2*k) := by
   simpa only [one_mul] using odd_summation (fun _ ↦ 1) s m
 
-private lemma ordered_double_on_odds (f : ℕ → ℚ) (s m : ℕ) :
-    orderedDouble f (oddWeight s) (2*m) =
-      ∑ k ∈ range m, (∑ i ∈ range (2*k), f i) * inverseWeight s (2*k) :=
+private lemma qy (f : ℕ → ℚ) (s m : ℕ) :
+    orderedDouble f (qH s) (2*m) =
+      ∑ k ∈ range m, (∑ i ∈ range (2*k), f i) * qD s (2*k) :=
   odd_summation _ s m
 
 private lemma ordered_triple_on_odds (f g : ℕ → ℚ) (s m : ℕ) :
-    orderedTriple f g (oddWeight s) (2*m) =
-      ∑ k ∈ range m, orderedDouble f g (2*k) * inverseWeight s (2*k) :=
+    orderedTriple f g (qH s) (2*m) =
+      ∑ k ∈ range m, orderedDouble f g (2*k) * qD s (2*k) :=
   odd_summation _ s m
 
 private lemma harmonic_kernel_value_by_parity (k : ℕ) :
-    let E := evenWeight 1
-    let O := oddWeight 1
-    let e s := ∑ i ∈ range (2*k), evenWeight s i
-    let o s := ∑ i ∈ range (2*k), oddWeight s i
-    harmonicKernelValue k = 9 * orderedDouble E E (2*k) + orderedDouble O O (2*k) -
+    let E := qF 1
+    let O := qH 1
+    let e s := ∑ i ∈ range (2*k), qF s i
+    let o s := ∑ i ∈ range (2*k), qH s i
+    qj k = 9 * orderedDouble E E (2*k) + orderedDouble O O (2*k) -
       3*orderedDouble E O (2*k) - 3*orderedDouble O E (2*k) +
-      9*e 2 + o 2 + (-3*e 1 + o 1)*inverseWeight 1 (2*k) + inverseWeight 1 (2*k)^2 := by
+      9*e 2 + o 2 + (-3*e 1 + o 1)*qD 1 (2*k) + qD 1 (2*k)^2 := by
   dsimp only
-  let E := evenWeight 1
-  let O := oddWeight 1
-  let e (s : ℕ) := ∑ i ∈ range (2*k), evenWeight s i
-  let o (s : ℕ) := ∑ i ∈ range (2*k), oddWeight s i
-  let r := inverseWeight 1 (2*k)
-  have hH₁ : harmonic 1 k = 2 * e 1 := by dsimp only [e]; rw [even_weight_sum]; ring
-  have hH₂ : harmonic 2 k = 4 * e 2 := by dsimp only [e]; rw [even_weight_sum]; ring
-  have hpref (s : ℕ) : harmonic s (2*k+1) = e s + o s + inverseWeight s (2*k) := by
-    rw [harmonic_succ, harmonic_by_parity s (2*k)]
+  let E := qF 1
+  let O := qH 1
+  let e (s : ℕ) := ∑ i ∈ range (2*k), qF s i
+  let o (s : ℕ) := ∑ i ∈ range (2*k), qH s i
+  let r := qD 1 (2*k)
+  have hH₁ : qE 1 k = 2 * e 1 := by dsimp only [e]; rw [qn]; ring
+  have hH₂ : qE 2 k = 4 * e 2 := by dsimp only [e]; rw [qn]; ring
+  have hpref (s : ℕ) : qE s (2*k+1) = e s + o s + qD s (2*k) := by
+    rw [harmonic_succ, za s (2*k)]
     rfl
-  have hEE := orderedDouble_stuffle E E (2*k)
+  have hEE := qX E E (2*k)
   simp only [E, even_weight_mul] at hEE
-  have hOO := orderedDouble_stuffle O O (2*k)
+  have hOO := qX O O (2*k)
   simp only [O, odd_weight_mul] at hOO
-  have hEO := orderedDouble_stuffle E O (2*k)
-  simp only [E, O, even_odd_weight_disjoint, sum_const_zero, add_zero] at hEO
+  have hEO := qX E O (2*k)
+  simp only [E, O, zS, sum_const_zero, add_zero] at hEO
   change e 1 * e 1 = orderedDouble E E (2*k) + orderedDouble E E (2*k) + e 2 at hEE
   change o 1 * o 1 = orderedDouble O O (2*k) + orderedDouble O O (2*k) + o 2 at hOO
   change e 1 * o 1 = orderedDouble E O (2*k) + orderedDouble O E (2*k) at hEO
-  rw [harmonicKernelValue, oddHarmonicDifference, hH₁, hH₂, hpref 1, hpref 2, ← inverse_weight_pow 2]
+  rw [qj, qU, hH₁, hH₂, hpref 1, hpref 2, ← qW 2]
   change 4*e 2 + (2*(2*e 1)-(e 1+o 1+r))^2/2 + (e 2+o 2+r^2)/2 = _
   linear_combination (9/2 : ℚ)*hEE + (1/2 : ℚ)*hOO - 3*hEO
 
 private lemma harmonic_kernel_sum_by_parity (m : ℕ) :
-    let E := evenWeight
-    let O := oddWeight
-    harmonicKernelSum m =
+    let E := qF
+    let O := qH
+    qf m =
       9*orderedTriple (E 1) (E 1) (O 1) (2*m) + orderedTriple (O 1) (O 1) (O 1) (2*m) -
       3*orderedTriple (E 1) (O 1) (O 1) (2*m) - 3*orderedTriple (O 1) (E 1) (O 1) (2*m) +
       9*orderedDouble (E 2) (O 1) (2*m) + orderedDouble (O 2) (O 1) (2*m) -
       3*orderedDouble (E 1) (O 2) (2*m) + orderedDouble (O 1) (O 2) (2*m) +
       ∑ i ∈ range (2*m), O 3 i := by
   dsimp only
-  rw [odd_weight_sum 3 m, ordered_double_on_odds (evenWeight 2) 1 m, ordered_double_on_odds (oddWeight 2) 1 m,
-    ordered_double_on_odds (evenWeight 1) 2 m, ordered_double_on_odds (oddWeight 1) 2 m]
-  simp only [harmonicKernelSum, ordered_triple_on_odds,
+  rw [odd_weight_sum 3 m, qy (qF 2) 1 m, qy (qH 2) 1 m,
+    qy (qF 1) 2 m, qy (qH 1) 2 m]
+  simp only [qf, ordered_triple_on_odds,
     mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
   refine sum_congr rfl fun k _ ↦ ?_
-  rw [harmonic_kernel_value_by_parity, ← inverse_weight_pow 2, ← inverse_weight_pow 3]
+  rw [harmonic_kernel_value_by_parity, ← qW 2, ← qW 3]
   dsimp only
   ring
 
 private lemma odd_square_weighted_by_parity (m : ℕ) :
-    oddSquareWeighted m = 4 * orderedDouble (evenWeight 2) (oddWeight 1) (2*m) := by
-  rw [oddSquareWeighted, ordered_double_on_odds, mul_sum]
+    ql m = 4 * orderedDouble (qF 2) (qH 1) (2*m) := by
+  rw [ql, qy, mul_sum]
   refine sum_congr rfl fun k _ ↦ ?_
-  rw [even_weight_sum]
+  rw [qn]
   ring
 
 private lemma odd_prefix_pair_by_parity (m : ℕ) :
-    let E := evenWeight 1
-    let O := oddWeight 1
-    oddPrefixPairWeighted m = 2 * (orderedTriple E E O (2*m) + orderedTriple E O O (2*m) +
+    let E := qF 1
+    let O := qH 1
+    qY m = 2 * (orderedTriple E E O (2*m) + orderedTriple E O O (2*m) +
       orderedTriple O E O (2*m) + orderedTriple O O O (2*m)) := by
   dsimp only
-  simp only [oddPrefixPairWeighted, ordered_triple_on_odds, ← sum_add_distrib, mul_sum]
+  simp only [qY, ordered_triple_on_odds, ← sum_add_distrib, mul_sum]
   refine sum_congr rfl fun k _ ↦ ?_
-  have hk := ordered_harmonic_stuffle 1 1 (2*k)
-  rw [ordered_harmonic_by_parity] at hk
-  linear_combination inverseWeight 1 (2*k) * hk
+  have hk := zQ 1 1 (2*k)
+  rw [zn] at hk
+  linear_combination qD 1 (2*k) * hk
 
-private lemma weighted_harmonic_evaluations {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
+private lemma zU {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     let q := fermatQuotient p
     let B := bernoulli (p-3)
-    Cong p 1 (harmonicKernelSum m) (37/6*q^3-113/48*B) ∧
-      Cong p 1 (oddSquareWeighted m) (-7/4*B) ∧
-      Cong p 1 (oddPrefixPairWeighted m) (q^3/3+7*B/24) := by
+    Cong p 1 (qf m) (37/6*q^3-113/48*B) ∧
+      Cong p 1 (ql m) (-7/4*B) ∧
+      Cong p 1 (qY m) (q^3/3+7*B/24) := by
   dsimp only
   obtain ⟨hEEO,hEOO,hOEO,hOOO⟩ := parity_weight_three_triples hp h5
-  obtain ⟨_,_,hO₁₂,hO₂₁,hE₁O₂,hE₂O₁⟩ := parity_weight_three_pairs hp h5
+  obtain ⟨_,_,hO₁₂,hO₂₁,hE₁O₂,hE₂O₁⟩ := zt hp h5
   have hO₃ := (parity_single_sums hp h5).2.2.2.2.2
   constructor
   · rw [harmonic_kernel_sum_by_parity]
-    have hT := (((hEEO.mul_left (integralRat_nat 9)).add hOOO).sub
-      (hEOO.mul_left (integralRat_nat 3))).sub (hOEO.mul_left (integralRat_nat 3))
-    have hP := (((hE₂O₁.mul_left (integralRat_nat 9)).add hO₂₁).sub
-      (hE₁O₂.mul_left (integralRat_nat 3))).add hO₁₂
+    have hT := (((hEEO.mul_left (qA 9)).add hOOO).sub
+      (hEOO.mul_left (qA 3))).sub (hOEO.mul_left (qA 3))
+    have hP := (((hE₂O₁.mul_left (qA 9)).add hO₂₁).sub
+      (hE₁O₂.mul_left (qA 3))).add hO₁₂
     convert (hT.add hP).add hO₃ using 1 <;> (try dsimp only) <;> ring
   constructor
   · rw [odd_square_weighted_by_parity]
-    convert hE₂O₁.mul_left (integralRat_nat 4) using 1 <;> ring
+    convert hE₂O₁.mul_left (qA 4) using 1 <;> ring
   · rw [odd_prefix_pair_by_parity]
-    convert (((hEEO.add hEOO).add hOEO).add hOOO).mul_left (integralRat_nat 2) using 1 <;> ring
+    convert (((hEEO.add hEOO).add hOEO).add hOOO).mul_left (qA 2) using 1 <;> ring
 
 private lemma weighted_kernel_interior {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h7 : 7 ≤ p) :
-    Cong p 1 (∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), weightedKernel j k)
+    Cong p 1 (∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), qP j k)
       (37 / 6 * fermatQuotient p ^ 3 - 113 / 48 * bernoulli (p - 3)) := by
-  have h := (weighted_harmonic_evaluations hp (by omega)).1
+  have h := (zU hp (by omega)).1
   convert h using 1
-  unfold harmonicKernelSum
+  unfold qf
   refine sum_congr rfl fun j _ ↦ ?_
   rw [weighted_kernel_sum]
-  simp only [harmonicKernelValue, oddHarmonicDifference, inverseWeight, pow_one,
+  simp only [qj, qU, qD, pow_one,
     Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, mul_one_div]
 
 
 private lemma harmonic_square_prefix_reflect {p m a : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) (ha : 0 < a) (hap : a < p) :
-    Cong p 1 (harmonic 2 (p - a - 1)) (-harmonic 2 a) := by
-  let R := integralRat p
+    Cong p 1 (qE 2 (p - a - 1)) (-qE 2 a) := by
+  let R := qB p
   let F (i : ℕ) : ℚ := 1 / ((p - (i + 1) : ℕ) : ℚ) ^ 2
-  have hsplit : harmonic 2 (p - 1) = harmonic 2 (p - a - 1) + ∑ i ∈ range a, F i := by
-    simp only [harmonic]
+  have hsplit : qE 2 (p - 1) = qE 2 (p - a - 1) + ∑ i ∈ range a, F i := by
+    simp only [qE]
     conv_lhs => rw [show p - 1 = (p - a - 1) + a by omega, sum_range_add]
     congr 1
     rw [← sum_range_reflect (fun i ↦ (1 : ℚ) / (((p - a - 1 + i + 1 : ℕ) : ℚ) ^ 2)) a]
@@ -4146,43 +4146,43 @@ private lemma harmonic_square_prefix_reflect {p m a : ℕ} [Fact p.Prime]
     have := mem_range.mp hi
     dsimp only [F]
     rw [show p - a - 1 + (a - 1 - i) + 1 = p - (i + 1) by omega]
-  have hF : Cong p 1 (∑ i ∈ range a, F i) (harmonic 2 a) := by
+  have hF : Cong p 1 (∑ i ∈ range a, F i) (qE 2 a) := by
     refine Cong.sum fun i hi ↦ ?_
     have := mem_range.mp hi
-    have hrec := reciprocal_pow_integral (p := p) (a := i + 1) (by omega) (by omega) 1
+    have hrec := qI (p := p) (a := i + 1) (by omega) (by omega) 1
     rw [pow_one] at hrec
     simpa only [F, div_pow, one_pow, neg_sq] using
-      (inverse_reflect_mod (p := p) (a := i + 1) (by omega) (by omega)).pow (R.neg_mem hrec) 2
+      (zF (p := p) (a := i + 1) (by omega) (by omega)).pow (R.neg_mem hrec) 2
   have hcoef : 2 / 3 * bernoulli (p - 3) ∈ R := by
     rw [div_eq_mul_inv]
-    exact R.mul_mem (R.mul_mem (integralRat_nat 2)
-      (integralRat_inv_of_lt (a := 3) (by omega) (by omega))) (bernoulli_integral (by omega))
+    exact R.mul_mem (R.mul_mem (qA 2)
+      (qC (a := 3) (by omega) (by omega))) (qR (by omega))
   have hzero : Cong p 1 (2 / 3 * (p : ℚ) * bernoulli (p - 3)) 0 :=
     Cong.of_error (t := 2 / 3 * bernoulli (p - 3)) (by rw [pow_one]; ring) hcoef
-  have hfull := ((reciprocal_squares_full hp h5).descend (by omega : 1 ≤ 2)).trans hzero
-  have h := ((Cong.refl (harmonic 2 (p - a - 1))).add hF).symm
+  have hfull := ((qa hp h5).descend (by omega : 1 ≤ 2)).trans hzero
+  have h := ((Cong.refl (qE 2 (p - a - 1))).add hF).symm
   rw [← hsplit] at h
-  convert (h.trans hfull).sub (Cong.refl (harmonic 2 a)) using 1 <;> ring
+  convert (h.trans hfull).sub (Cong.refl (qE 2 a)) using 1 <;> ring
 
 private lemma second_weight_reflected {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 1 (secondWeight p)
-      (∑ k ∈ range (p - 1), (-1 : ℚ) ^ k * (franel k : ℚ) * harmonic 2 (k + 1) / (k + 1)) := by
-  let R := integralRat p
-  let F (k : ℕ) : ℚ := (franel k : ℚ) / (k * 8 ^ k) * harmonic 2 (k - 1)
+    Cong p 1 (qo p)
+      (∑ k ∈ range (p - 1), (-1 : ℚ) ^ k * (franel k : ℚ) * qE 2 (k + 1) / (k + 1)) := by
+  let R := qB p
+  let F (k : ℕ) : ℚ := (franel k : ℚ) / (k * 8 ^ k) * qE 2 (k - 1)
   have hI : Icc 1 (p - 1) = Ico 1 p := by
     ext k
     simp only [mem_Icc, mem_Ico]
     omega
-  have hSum : secondWeight p = ∑ k ∈ range (p - 1), F (p - (k + 1)) := by
-    rw [secondWeight, hI, sum_Ico_eq_sum_range]
+  have hSum : qo p = ∑ k ∈ range (p - 1), F (p - (k + 1)) := by
+    rw [qo, hI, sum_Ico_eq_sum_range]
     change (∑ k ∈ range (p - 1), F (1 + k)) = _
     rw [← sum_range_reflect (fun k ↦ F (1 + k)) (p - 1)]
     exact sum_congr rfl fun k hk ↦ by
       have := mem_range.mp hk
       rw [show 1 + (p - 1 - 1 - k) = p - (k + 1) by omega]
   have h8i : (8 : ℚ)⁻¹ ∈ R := by
-    have hi := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+    have hi := qC (p := p) (a := 2) (by omega) (by omega)
     convert R.pow_mem hi 3 using 1 <;> norm_num
   have hsgnI : (-1 : ℚ) ∈ R := R.neg_mem R.one_mem
   rw [hSum]
@@ -4206,20 +4206,20 @@ private lemma second_weight_reflected {p m : ℕ} [Fact p.Prime]
       norm_num
     rw [he, hs, mul_right_comm, mul_div_cancel_right₀ _ (by positivity)] at h
     exact h
-  have hFI := R.mul_mem (R.pow_mem hsgnI k) (integralRat_nat (franel k))
+  have hFI := R.mul_mem (R.pow_mem hsgnI k) (qA (franel k))
   have hbI : 1 / (b : ℚ) ∈ R := by
-    simpa only [pow_one] using reciprocal_pow_integral hb0 hb 1
-  have h := (hF.mul (inverse_reflect_mod (p := p) (a := k + 1) (by omega) (by omega)) hFI hbI).mul
+    simpa only [pow_one] using qI hb0 hb 1
+  have h := (hF.mul (zF (p := p) (a := k + 1) (by omega) (by omega)) hFI hbI).mul
     (harmonic_square_prefix_reflect hp h5 (a := k + 1) (by omega) (by omega))
     (R.mul_mem hFI (R.neg_mem (by
-      simpa only [pow_one] using reciprocal_pow_integral (p := p) (a := k + 1) (by omega) (by omega) 1)))
-    (harmonic_integral (p := p) (n := b - 1) (by omega) 2)
+      simpa only [pow_one] using qI (p := p) (a := k + 1) (by omega) (by omega) 1)))
+    (qQ (p := p) (n := b - 1) (by omega) 2)
   convert h using 1 <;> simp only [F, b, Nat.cast_add, Nat.cast_one] <;> ring
 
 private lemma weighted_strehl (N : ℕ) :
-    (∑ k ∈ range N, (-1 : ℚ) ^ k * (franel k : ℚ) * harmonic 2 (k + 1) / (k + 1)) =
-      ∑ j ∈ range N, (central j : ℚ) * ∑ k ∈ Icc j (min (2 * j) (N - 1)), weightedKernel j k := by
-  let K (k j : ℕ) : ℚ := (central j : ℚ) * weightedKernel j k
+    (∑ k ∈ range N, (-1 : ℚ) ^ k * (franel k : ℚ) * qE 2 (k + 1) / (k + 1)) =
+      ∑ j ∈ range N, (central j : ℚ) * ∑ k ∈ Icc j (min (2 * j) (N - 1)), qP j k := by
+  let K (k j : ℕ) : ℚ := (central j : ℚ) * qP j k
   calc
     _ = ∑ k ∈ range N, ∑ j ∈ range N, K k j := by
       refine sum_congr rfl fun k hk ↦ ?_
@@ -4227,11 +4227,11 @@ private lemma weighted_strehl (N : ℕ) :
       rw [strehl, Nat.cast_sum, mul_sum, sum_mul, sum_div]
       refine (sum_congr rfl (fun j _ ↦ ?_)).trans
         (sum_subset (range_mono (show k + 1 ≤ N by omega)) (fun j _ hj ↦ ?_))
-      · dsimp only [K, weightedKernel]
+      · dsimp only [K, qP]
         push_cast
         ring
       · have hjk : k < j := by simpa only [mem_range, not_lt, Nat.succ_le_iff] using hj
-        simp only [K, weightedKernel, Nat.choose_eq_zero_of_lt hjk, Nat.cast_zero, mul_zero, zero_mul,
+        simp only [K, qP, Nat.choose_eq_zero_of_lt hjk, Nat.cast_zero, mul_zero, zero_mul,
           zero_div]
     _ = ∑ j ∈ range N, ∑ k ∈ range N, K k j := sum_comm
     _ = _ := by
@@ -4246,17 +4246,17 @@ private lemma weighted_strehl (N : ℕ) :
       · have hkN := mem_range.mp hk
         rw [mem_Icc, le_min_iff] at hn
         by_cases hkj : k < j
-        · simp [weightedKernel, Nat.choose_eq_zero_of_lt hkj]
+        · simp [qP, Nat.choose_eq_zero_of_lt hkj]
         · have hjk : j < k - j := by omega
-          simp [weightedKernel, Nat.choose_eq_zero_of_lt hjk]
+          simp [qP, Nat.choose_eq_zero_of_lt hjk]
 
 private lemma second_weight_reindex {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
-    Cong p 1 (secondWeight p)
-      ((∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), weightedKernel j k) +
-        (central m : ℚ) * ∑ k ∈ Icc m (p - 2), weightedKernel m k) := by
-  let R := integralRat p
-  let S (j : ℕ) : ℚ := ∑ k ∈ Icc j (min (2 * j) (p - 1 - 1)), weightedKernel j k
+    Cong p 1 (qo p)
+      ((∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), qP j k) +
+        (central m : ℚ) * ∑ k ∈ Icc m (p - 2), qP m k) := by
+  let R := qB p
+  let S (j : ℕ) : ℚ := ∑ k ∈ Icc j (min (2 * j) (p - 1 - 1)), qP j k
   have h := second_weight_reflected hp h5
   rw [weighted_strehl] at h
   have htail (j : ℕ) (hj : j < p - 1) (hjm : m < j) : Cong p 1 ((central j : ℚ) * S j) 0 := by
@@ -4266,17 +4266,17 @@ private lemma second_weight_reindex {p m : ℕ} [Fact p.Prime]
     have hc0 : Cong p 1 (central j : ℚ) 0 := by
       apply Cong.of_error (t := (c : ℚ))
       · simp [hc']
-      · exact integralRat_nat c
+      · exact qA c
     have hSI : S j ∈ R := by
       refine R.sum_mem fun k hk ↦ ?_
       have hk' := (le_min_iff.mp (mem_Icc.mp hk).2).2
       have hkP : k + 1 < p := by omega
       have hsgnI : (-1 : ℚ) ∈ R := R.neg_mem R.one_mem
       have hI := R.mul_mem (R.mul_mem (R.mul_mem (R.pow_mem hsgnI k)
-        (integralRat_nat (k.choose j))) (integralRat_nat (j.choose (k - j))))
-        (harmonic_integral hkP 2)
-      simpa only [weightedKernel, Nat.cast_add, Nat.cast_one, div_eq_mul_inv] using
-        R.mul_mem hI (integralRat_inv_of_lt (a := k + 1) (by omega) hkP)
+        (qA (k.choose j))) (qA (j.choose (k - j))))
+        (qQ hkP 2)
+      simpa only [qP, Nat.cast_add, Nat.cast_one, div_eq_mul_inv] using
+        R.mul_mem hI (qC (a := k + 1) (by omega) hkP)
     simpa only [zero_mul] using hc0.mul_right hSI
   have hcut : Cong p 1 (∑ j ∈ range (p - 1), (central j : ℚ) * S j)
       (∑ j ∈ range (p - 1), if j < m + 1 then (central j : ℚ) * S j else 0) := by
@@ -4293,12 +4293,12 @@ private lemma second_weight_reindex {p m : ℕ} [Fact p.Prime]
     rw [if_pos (mem_range.mp hj)]
   rw [← hsub, sum_range_succ] at hcut
   have hf : (∑ j ∈ range m, (central j : ℚ) * S j) =
-      ∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), weightedKernel j k := by
+      ∑ j ∈ range m, (central j : ℚ) * ∑ k ∈ Icc j (2 * j), qP j k := by
     refine sum_congr rfl fun j hj ↦ ?_
     have := mem_range.mp hj
     dsimp only [S]
     rw [min_eq_left (by omega)]
-  have hmid : S m = ∑ k ∈ Icc m (p - 2), weightedKernel m k := by
+  have hmid : S m = ∑ k ∈ Icc m (p - 2), qP m k := by
     dsimp only [S]
     rw [min_eq_right (by omega), show p - 1 - 1 = p - 2 by omega]
   rw [hf, hmid] at hcut
@@ -4306,19 +4306,19 @@ private lemma second_weight_reindex {p m : ℕ} [Fact p.Prime]
 
 private lemma second_weight_mod {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h7 : 7 ≤ p) :
-    Cong p 1 (secondWeight p) (-9 / 2 * fermatQuotient p ^ 3 + 5 / 16 * bernoulli (p - 3)) := by
+    Cong p 1 (qo p) (-9 / 2 * fermatQuotient p ^ 3 + 5 / 16 * bernoulli (p - 3)) := by
   refine (second_weight_reindex hp (by omega)).trans ?_
   convert (weighted_kernel_interior hp h7).add (weighted_kernel_boundary hp h7) using 1 <;> ring
 
 private lemma quadratic_product {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
     {ι : Type*} {s : Finset ι} {a b : ι → ℚ}
-    (ha : ∀ i ∈ s, a i ∈ integralRat p) (hb : ∀ i ∈ s, b i ∈ integralRat p) :
+    (ha : ∀ i ∈ s, a i ∈ qB p) (hb : ∀ i ∈ s, b i ∈ qB p) :
     Cong p 3 (∏ i ∈ s, (1+(p : ℚ)*a i+(p : ℚ)^2*b i))
       (1 + (p : ℚ)*(∑ i ∈ s, a i) +
         (p : ℚ)^2*((∑ i ∈ s, b i) + ((∑ i ∈ s, a i)^2-(∑ i ∈ s, a i^2))/2)) := by
   classical
-  let R := integralRat p
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  let R := qB p
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
   induction s using Finset.induction_on with
   | empty => simp [Cong.refl]
   | insert i s hi ih =>
@@ -4327,7 +4327,7 @@ private lemma quadratic_product {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
     have has : ∀ j ∈ s, a j ∈ R := fun j hj ↦ ha j (mem_insert_of_mem hj)
     have hbs : ∀ j ∈ s, b j ∈ R := fun j hj ↦ hb j (mem_insert_of_mem hj)
     have hfactor : 1+(p : ℚ)*a i+(p : ℚ)^2*b i ∈ R := by
-      apply_rules [R.add_mem, R.one_mem, R.mul_mem, R.pow_mem, integralRat_nat, hai, hbi, mem_insert_self]
+      apply_rules [R.add_mem, R.one_mem, R.mul_mem, R.pow_mem, qA, hai, hbi, mem_insert_self]
     let A := ∑ j ∈ s, a j
     let B := (∑ j ∈ s, b j) + (A^2-(∑ j ∈ s, a j^2))/2
     have hA : A ∈ R := R.sum_mem has
@@ -4339,10 +4339,10 @@ private lemma quadratic_product {p : ℕ} [Fact p.Prime] (h5 : 5 ≤ p)
     apply Cong.of_error (t := a i*B + b i*A + (p : ℚ)*b i*B)
     · dsimp only [A,B]
       ring
-    · apply_rules [R.add_mem, R.mul_mem, integralRat_nat, hA, hB, hai, hbi, mem_insert_self]
+    · apply_rules [R.add_mem, R.mul_mem, qA, hA, hB, hai, hbi, mem_insert_self]
 
 private lemma unit_one_sub_prime {p : ℕ} [Fact p.Prime] {x : ℚ}
-    (hx : x ∈ integralRat p) : Rat.padicValuation p (1-(p : ℚ)*x) = 1 := by
+    (hx : x ∈ qB p) : Rat.padicValuation p (1-(p : ℚ)*x) = 1 := by
   let v := Rat.padicValuation p
   have hv : v x ≤ 1 := hx
   have hp : v (p : ℚ) < 1 := by
@@ -4357,10 +4357,10 @@ private lemma unit_one_sub_prime {p : ℕ} [Fact p.Prime] {x : ℚ}
     _ < 1 := hp
 
 private lemma ratio_quadratic {p : ℕ} [Fact p.Prime] {x y : ℚ}
-    (hx : x ∈ integralRat p) (hy : y ∈ integralRat p) :
+    (hx : x ∈ qB p) (hy : y ∈ qB p) :
     Cong p 3 ((1-(p : ℚ)*x)^3/(1-(p : ℚ)*y))
       (1+(p : ℚ)*(y-3*x)+(p : ℚ)^2*(y^2-3*x*y+3*x^2)) := by
-  let R := integralRat p
+  let R := qB p
   have hv := unit_one_sub_prime hy
   have hne : 1-(p : ℚ)*y ≠ 0 := by
     intro h
@@ -4369,23 +4369,23 @@ private lemma ratio_quadratic {p : ℕ} [Fact p.Prime] {x y : ℚ}
   apply Cong.of_error (t := (y-x)^3*(1-(p : ℚ)*y)⁻¹)
   · field_simp [hne]
     <;> ring
-  · exact R.mul_mem (R.pow_mem (R.sub_mem hy hx) 3) (integralRat_inv_of_val_one hv)
+  · exact R.mul_mem (R.pow_mem (R.sub_mem hy hx) 3) (qb hv)
 
-private def shiftedOddReciprocal (i : ℕ) : ℚ := 2 * inverseWeight 1 (2*i+2)
+private def qm (i : ℕ) : ℚ := 2 * qD 1 (2*i+2)
 
-private def dombRatioProduct (p k : ℕ) : ℚ :=
-  ∏ i ∈ range k, (1-(p : ℚ)*inverseWeight 1 i)^3/(1-(p : ℚ)*shiftedOddReciprocal i)
+private def qi (p k : ℕ) : ℚ :=
+  ∏ i ∈ range k, (1-(p : ℚ)*qD 1 i)^3/(1-(p : ℚ)*qm i)
 
 private lemma domb_previous_term_exact {p k : ℕ} (hp : 1 ≤ p) (hk : k ≤ p-1) :
-    dombTerm (p-1) k = (central (p-1) : ℚ)*inverseWeight 1 (2*k)*dombRatioProduct p k := by
+    qN (p-1) k = (central (p-1) : ℚ)*qD 1 (2*k)*qi p k := by
   induction k with
-  | zero => simp [dombTerm, central, inverseWeight, dombRatioProduct]
+  | zero => simp [qN, central, qD, qi]
   | succ k ih =>
-    have hProd : dombRatioProduct p (k+1) = dombRatioProduct p k *
-        ((1-(p : ℚ)*inverseWeight 1 k)^3/(1-(p : ℚ)*shiftedOddReciprocal k)) := by
-      simp only [dombRatioProduct, prod_range_succ]
+    have hProd : qi p (k+1) = qi p k *
+        ((1-(p : ℚ)*qD 1 k)^3/(1-(p : ℚ)*qm k)) := by
+      simp only [qi, prod_range_succ]
     rw [domb_term_right, ih (by omega), hProd]
-    simp only [shiftedOddReciprocal, inverseWeight, pow_one]
+    simp only [qm, qD, pow_one]
     have hd (i : ℕ) : ((2*i+1 : ℕ) : ℚ) = 2*(i : ℚ)+1 := by push_cast; ring
     rw [hd k, hd (k+1)]
     push_cast [Nat.cast_sub hp]
@@ -4393,7 +4393,7 @@ private lemma domb_previous_term_exact {p k : ℕ} (hp : 1 ≤ p) (hk : k ≤ p-
     have hk2 : 2*(k : ℚ)+1 ≠ 0 := by positivity
     have hk3 : 2*(k : ℚ)+3 ≠ 0 := by positivity
     have hb : 2*((p : ℚ)-1-k)-1 ≠ 0 := by
-      simpa only [Nat.cast_sub hp, Nat.cast_one] using two_sub_one_ne (p-1) k
+      simpa only [Nat.cast_sub hp, Nat.cast_one] using zk (p-1) k
     have hb' : 2*(k : ℚ)+3-2*(p : ℚ) ≠ 0 := by
       intro h
       apply hb
@@ -4407,45 +4407,45 @@ private lemma domb_previous_term_exact {p k : ℕ} (hp : 1 ≤ p) (hk : k ≤ p-
     <;> ring
 
 private lemma domb_previous_split {p m : ℕ} (hp : p = 2*m+1) :
-    (domb (p-1) : ℚ) = (central m : ℚ)^4 + 2*∑ k ∈ range m, dombTerm (p-1) k := by
+    (domb (p-1) : ℚ) = (central m : ℚ)^4 + 2*∑ k ∈ range m, qN (p-1) k := by
   rw [show p-1=2*m by omega]
   unfold domb
   push_cast
-  change (∑ k ∈ range (2*m+1), dombTerm (2*m) k) = _
+  change (∑ k ∈ range (2*m+1), qN (2*m) k) = _
   rw [show 2*m+1=m+(m+1) by omega, sum_range_add]
-  have hr : (∑ j ∈ range (m+1), dombTerm (2*m) (m+j)) =
-      ∑ j ∈ range (m+1), dombTerm (2*m) j := by
-    rw [← sum_range_reflect (fun j ↦ dombTerm (2*m) (m+j)) (m+1)]
+  have hr : (∑ j ∈ range (m+1), qN (2*m) (m+j)) =
+      ∑ j ∈ range (m+1), qN (2*m) j := by
+    rw [← sum_range_reflect (fun j ↦ qN (2*m) (m+j)) (m+1)]
     refine sum_congr rfl fun j hj ↦ ?_
     have hj' := mem_range.mp hj
     rw [show m+((m+1)-1-j)=2*m-j by omega]
     exact domb_term_reflect (by omega)
-  rw [hr, sum_range_succ, show dombTerm (2*m) m = (central m : ℚ)^4 by
-    unfold dombTerm
+  rw [hr, sum_range_succ, show qN (2*m) m = (central m : ℚ)^4 by
+    unfold qN
     rw [show 2*m-m=m by omega, ← central]
     ring]
   ring
 
 private lemma central_previous {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     Cong p 4 (central (p-1) : ℚ) (-(p : ℚ)*(1+2*(p : ℚ)+4*(p : ℚ)^2)) := by
-  let R := integralRat p
+  let R := qB p
   let x : ℚ := 1-2*(p : ℚ)
   have hval : Rat.padicValuation p x = 1 := by
-    convert unit_one_sub_prime (p := p) (integralRat_nat (p := p) 2) using 1 <;> dsimp only [x] <;> ring
-  have hx := integralRat_inv_of_val_one hval
+    convert unit_one_sub_prime (p := p) (qA (p := p) 2) using 1 <;> dsimp only [x] <;> ring
+  have hx := qb hval
   have hx0 : x ≠ 0 := by
     intro h
     rw [h, map_zero] at hval
     exact zero_ne_one hval
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have htail : -4/3*bernoulli (p-3) ∈ R := R.mul_mem
-    (R.mul_mem (R.neg_mem (integralRat_nat 4)) h₃) (bernoulli_integral (by omega))
+    (R.mul_mem (R.neg_mem (qA 4)) h₃) (qR (by omega))
   have hmain : Cong p 3 (central p : ℚ) 2 := ((central_prime hp h5).descend (by omega)).trans (by
     convert (Cong.refl (2 : ℚ)).add (Cong.prime_multiple (n := 3) htail) using 1 <;> ring)
-  have hC := central_cast_succ (p-1)
+  have hC := zE (p-1)
   rw [Nat.sub_add_cancel (show 1 ≤ p by omega), Nat.cast_sub (show 1 ≤ p by omega), Nat.cast_one] at hC
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   have hC' : (central (p-1) : ℚ) = -(p : ℚ) * ((central p : ℚ) / 2 * x⁻¹) := by
     rw [hC, show 2*((p : ℚ)-1)+1 = -x by dsimp only [x]; ring, show (p : ℚ)-1+1=p by ring]
     field_simp [hp0,hx0]
@@ -4455,78 +4455,78 @@ private lemma central_previous {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 :
     have h := ((hmain.mul_div h₂).mul_right hx).neg
     norm_num at h
     exact h
-  have htail := ratio_quadratic (p := p) (x := 0) (y := 2) R.zero_mem (integralRat_nat 2)
+  have htail := ratio_quadratic (p := p) (x := 0) (y := 2) R.zero_mem (qA 2)
   have htail' : Cong p 3 (-x⁻¹) (-(1+2*(p : ℚ)+4*(p : ℚ)^2)) := by
     convert htail.neg using 1 <;> (try dsimp only [x]) <;> ring
   convert (hpre.trans htail').mul_prime_pow 1 using 1 <;> rw [pow_one] <;> ring
 
 
 private lemma shifted_odd_sum (s k : ℕ) :
-    (∑ i ∈ range k, shiftedOddReciprocal i ^ s) =
-      2^s * harmonic s (2*k+1) - harmonic s k - 2^s := by
-  have h := harmonic_by_parity s (2*k+1)
-  have ho : (∑ i ∈ range (2*k+1), oddWeight s i) =
-      (∑ i ∈ range k, inverseWeight s (2*i+2)) + 1 := by
+    (∑ i ∈ range k, qm i ^ s) =
+      2^s * qE s (2*k+1) - qE s k - 2^s := by
+  have h := za s (2*k+1)
+  have ho : (∑ i ∈ range (2*k+1), qH s i) =
+      (∑ i ∈ range k, qD s (2*i+2)) + 1 := by
     rw [sum_range_succ, odd_weight_sum, odd_weight_even]
-    have hh := sum_range_succ' (fun i ↦ inverseWeight s (2*i)) k
+    have hh := sum_range_succ' (fun i ↦ qD s (2*i)) k
     rw [sum_range_succ] at hh
     rw [hh]
-    simp only [inverseWeight, Nat.mul_zero, Nat.zero_add, Nat.cast_one, one_pow, div_one]
+    simp only [qD, Nat.mul_zero, Nat.zero_add, Nat.cast_one, one_pow, div_one]
     refine congrArg (· + 1) (sum_congr rfl fun j _ ↦ ?_)
     rw [show 2*(j+1)=2*j+2 by omega]
   rw [even_weight_sum_next, ho] at h
   have h2 : (2 : ℚ)^s ≠ 0 := by positivity
   have h' := congrArg (fun z : ℚ ↦ (2 : ℚ)^s * z) h
-  rw [mul_add, show (2 : ℚ)^s * (harmonic s k / (2 : ℚ)^s) = harmonic s k by
+  rw [mul_add, show (2 : ℚ)^s * (qE s k / (2 : ℚ)^s) = qE s k by
     rw [mul_comm, div_mul_cancel₀ _ h2]] at h'
-  simp only [shiftedOddReciprocal, mul_pow, inverse_weight_pow, ← mul_sum]
+  simp only [qm, mul_pow, qW, ← mul_sum]
   linear_combination -h'
 
 private lemma domb_ratio_product_integral {p k : ℕ} [Fact p.Prime] (hk : 2*k+1 < p) :
-    dombRatioProduct p k ∈ integralRat p := by
-  unfold dombRatioProduct
-  let R := integralRat p
+    qi p k ∈ qB p := by
+  unfold qi
+  let R := qB p
   refine R.prod_mem fun i hi ↦ ?_
   have hir := mem_range.mp hi
-  have hx : inverseWeight 1 i ∈ R := reciprocal_pow_integral (by omega) (by omega) 1
-  have hy : shiftedOddReciprocal i ∈ R := R.mul_mem (integralRat_nat 2) (reciprocal_pow_integral (by omega) (by omega) 1)
+  have hx : qD 1 i ∈ R := qI (by omega) (by omega) 1
+  have hy : qm i ∈ R := R.mul_mem (qA 2) (qI (by omega) (by omega) 1)
   rw [div_eq_mul_inv]
-  exact R.mul_mem (R.pow_mem (R.sub_mem R.one_mem (R.mul_mem (integralRat_nat p) hx)) 3)
-    (integralRat_inv_of_val_one (unit_one_sub_prime hy))
+  exact R.mul_mem (R.pow_mem (R.sub_mem R.one_mem (R.mul_mem (qA p) hx)) 3)
+    (qb (unit_one_sub_prime hy))
 
 private lemma domb_ratio_cong {p m k : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
     (h5 : 5 ≤ p) (hk : k < m) :
-    Cong p 3 ((1+2*(p : ℚ)+4*(p : ℚ)^2)*dombRatioProduct p k)
-      (1-2*(p : ℚ)*oddHarmonicDifference k +
-        (p : ℚ)^2*(4*harmonicKernelValue k-6*harmonic 2 k)) := by
-  let R := integralRat p
-  let x := inverseWeight 1
-  let y := shiftedOddReciprocal
+    Cong p 3 ((1+2*(p : ℚ)+4*(p : ℚ)^2)*qi p k)
+      (1-2*(p : ℚ)*qU k +
+        (p : ℚ)^2*(4*qj k-6*qE 2 k)) := by
+  let R := qB p
+  let x := qD 1
+  let y := qm
   let a (i : ℕ) := y i - 3*x i
   let b (i : ℕ) := y i ^ 2 - 3*x i*y i + 3*x i^2
-  let L := oddHarmonicDifference k
-  let D := 2*harmonic 2 (2*k+1) - 2*harmonic 2 k - 2
-  have hx (i : ℕ) (hi : i < k) : x i ∈ R := reciprocal_pow_integral (by omega) (by omega) 1
+  let L := qU k
+  let D := 2*qE 2 (2*k+1) - 2*qE 2 k - 2
+  have hx (i : ℕ) (hi : i < k) : x i ∈ R := qI (by omega) (by omega) 1
   have hy (i : ℕ) (hi : i < k) : y i ∈ R :=
-    R.mul_mem (integralRat_nat 2) (reciprocal_pow_integral (by omega) (by omega) 1)
+    R.mul_mem (qA 2) (qI (by omega) (by omega) 1)
   have ha (i : ℕ) (hi : i ∈ range k) : a i ∈ R :=
-    R.sub_mem (hy i (mem_range.mp hi)) (R.mul_mem (integralRat_nat 3) (hx i (mem_range.mp hi)))
+    R.sub_mem (hy i (mem_range.mp hi)) (R.mul_mem (qA 3) (hx i (mem_range.mp hi)))
   have hb (i : ℕ) (hi : i ∈ range k) : b i ∈ R := by
     have h := hx i (mem_range.mp hi)
     have h' := hy i (mem_range.mp hi)
-    exact R.add_mem (R.sub_mem (R.pow_mem h' 2) (R.mul_mem (R.mul_mem (integralRat_nat 3) h) h'))
-      (R.mul_mem (integralRat_nat 3) (R.pow_mem h 2))
+    exact R.add_mem (R.sub_mem (R.pow_mem h' 2) (R.mul_mem (R.mul_mem (qA 3) h) h'))
+      (R.mul_mem (qA 3) (R.pow_mem h 2))
   have hfacI (i : ℕ) (hi : i ∈ range k) : 1+(p : ℚ)*a i+(p : ℚ)^2*b i ∈ R :=
-    R.add_mem (R.add_mem R.one_mem (R.mul_mem (integralRat_nat p) (ha i hi)))
-      (R.mul_mem (R.pow_mem (integralRat_nat p) 2) (hb i hi))
+    R.add_mem (R.add_mem R.one_mem (R.mul_mem (qA p) (ha i hi)))
+      (R.mul_mem (R.pow_mem (qA p) 2) (hb i hi))
   have hprod := (Cong.prod hfacI (fun i hi ↦ ratio_quadratic (hx i (mem_range.mp hi)) (hy i (mem_range.mp hi)))).trans
     (quadratic_product h5 ha hb)
   have hA : (∑ i ∈ range k, a i) = -2*(L+1) := by
-    have hySum : (∑ i ∈ range k, y i) = 2*harmonic 1 (2*k+1)-harmonic 1 k-2 := by
+    have hySum : (∑ i ∈ range k, y i) = 2*qE 1 (2*k+1)-qE 1 k-2 := by
       simpa only [pow_one, y] using shifted_odd_sum 1 k
     simp only [a,sum_sub_distrib, ← mul_sum, hySum]
-    change 2^1*harmonic 1 (2*k+1) - harmonic 1 k - 2^1 - 3*harmonic 1 k = _
-    dsimp only [L,oddHarmonicDifference]
+    change 2^1*qE 1 (2*k+1) - qE 1 k - 2^1 - 3*qE 1 k = _
+    dsimp only [L,qU]
     ring
   have hB : (∑ i ∈ range k, b i) - (∑ i ∈ range k, a i^2)/2 = D := by
     rw [sum_div, ← sum_sub_distrib]
@@ -4538,44 +4538,44 @@ private lemma domb_ratio_cong {p m k : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
       _ = (∑ i ∈ range k, y i^2)/2 - (3/2)*(∑ i ∈ range k, x i^2) := by
         rw [sum_sub_distrib, sum_div, mul_sum]
       _ = _ := by
-        simp only [y,x,shifted_odd_sum,inverse_weight_pow]
-        change (2^2*harmonic 2 (2*k+1)-harmonic 2 k-2^2)/2 - (3/2)*harmonic 2 k = _
+        simp only [y,x,shifted_odd_sum,qW]
+        change (2^2*qE 2 (2*k+1)-qE 2 k-2^2)/2 - (3/2)*qE 2 k = _
         dsimp only [D]
         ring
   rw [show (∑ i ∈ range k, b i) + ((∑ i ∈ range k, a i)^2 - (∑ i ∈ range k, a i^2))/2 =
     (∑ i ∈ range k, a i)^2/2 + ((∑ i ∈ range k, b i)-(∑ i ∈ range k, a i^2)/2) by ring, hA, hB] at hprod
-  have hl : L ∈ R := R.sub_mem (R.mul_mem (integralRat_nat 2) (harmonic_integral (by omega) 1))
-    (harmonic_integral (by omega) 1)
+  have hl : L ∈ R := R.sub_mem (R.mul_mem (qA 2) (qQ (by omega) 1))
+    (qQ (by omega) 1)
   have hD : D ∈ R := R.sub_mem (R.sub_mem
-    (R.mul_mem (integralRat_nat 2) (harmonic_integral (by omega) 2))
-    (R.mul_mem (integralRat_nat 2) (harmonic_integral (by omega) 2))) (integralRat_nat 2)
+    (R.mul_mem (qA 2) (qQ (by omega) 2))
+    (R.mul_mem (qA 2) (qQ (by omega) 2))) (qA 2)
   let A := -2*(L+1)
   let B := 2*(L+1)^2 + D
-  have hA' : A ∈ R := R.mul_mem (R.neg_mem (integralRat_nat 2)) (R.add_mem hl R.one_mem)
-  have hB' : B ∈ R := R.add_mem (R.mul_mem (integralRat_nat 2) (R.pow_mem (R.add_mem hl R.one_mem) 2)) hD
-  have hprod' : Cong p 3 (dombRatioProduct p k) (1+(p : ℚ)*A+(p : ℚ)^2*B) := by
+  have hA' : A ∈ R := R.mul_mem (R.neg_mem (qA 2)) (R.add_mem hl R.one_mem)
+  have hB' : B ∈ R := R.add_mem (R.mul_mem (qA 2) (R.pow_mem (R.add_mem hl R.one_mem) 2)) hD
+  have hprod' : Cong p 3 (qi p k) (1+(p : ℚ)*A+(p : ℚ)^2*B) := by
     convert hprod using 1 <;> (try rfl) <;> (try dsimp only [A,B]) <;> ring
   have hF : (1+2*(p : ℚ)+4*(p : ℚ)^2) ∈ R := by
-    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, R.one_mem, integralRat_nat]
+    apply_rules [R.add_mem, R.mul_mem, R.pow_mem, R.one_mem, qA]
   refine (hprod'.mul_left hF).trans ?_
   apply Cong.of_error (t := 2*B+4*A+4*(p : ℚ)*B)
-  · dsimp only [A,B,L,D,harmonicKernelValue]
+  · dsimp only [A,B,L,D,qj]
     ring
-  · apply_rules [R.add_mem, R.mul_mem, integralRat_nat, hA', hB']
+  · apply_rules [R.add_mem, R.mul_mem, qA, hA', hB']
 
 private lemma domb_previous_term_cong {p m k : ℕ} [Fact p.Prime] (hp : p = 2*m+1)
     (h5 : 5 ≤ p) (hk : k < m) :
-    Cong p 4 (dombTerm (p-1) k)
-      (-(p : ℚ)*inverseWeight 1 (2*k)*(1-2*(p : ℚ)*oddHarmonicDifference k +
-        (p : ℚ)^2*(4*harmonicKernelValue k-6*harmonic 2 k))) := by
-  let R := integralRat p
+    Cong p 4 (qN (p-1) k)
+      (-(p : ℚ)*qD 1 (2*k)*(1-2*(p : ℚ)*qU k +
+        (p : ℚ)^2*(4*qj k-6*qE 2 k))) := by
+  let R := qB p
   let F : ℚ := 1+2*(p : ℚ)+4*(p : ℚ)^2
-  let U := dombRatioProduct p k
-  let a := inverseWeight 1 (2*k)
-  let T := 1-2*(p : ℚ)*oddHarmonicDifference k + (p : ℚ)^2*(4*harmonicKernelValue k-6*harmonic 2 k)
-  have ha : a ∈ R := reciprocal_pow_integral (by omega) (by omega) 1
+  let U := qi p k
+  let a := qD 1 (2*k)
+  let T := 1-2*(p : ℚ)*qU k + (p : ℚ)^2*(4*qj k-6*qE 2 k)
+  have ha : a ∈ R := qI (by omega) (by omega) 1
   have hU : U ∈ R := domb_ratio_product_integral (by omega)
-  have h₁ : Cong p 4 (dombTerm (p-1) k) (-(p : ℚ)*(a*(F*U))) := by
+  have h₁ : Cong p 4 (qN (p-1) k) (-(p : ℚ)*(a*(F*U))) := by
     rw [domb_previous_term_exact (by omega) (by omega)]
     convert (central_previous hp h5).mul_right (R.mul_mem ha hU) using 1 <;>
       (try dsimp only [a,F,U]) <;> ring
@@ -4584,29 +4584,29 @@ private lemma domb_previous_term_cong {p m k : ℕ} [Fact p.Prime] (hp : p = 2*m
       simp only [pow_one] <;> (try dsimp only [a,F,U,T]) <;> ring
   exact h₁.trans h₂
 
-private def oddFirstSum (m : ℕ) : ℚ := ∑ k ∈ range m, inverseWeight 1 (2*k)
+private def qg (m : ℕ) : ℚ := ∑ k ∈ range m, qD 1 (2*k)
 
-private def oddSecondSum (m : ℕ) : ℚ := ∑ k ∈ range m, inverseWeight 2 (2*k)
+private def zB (m : ℕ) : ℚ := ∑ k ∈ range m, qD 2 (2*k)
 
-private def oddDifferenceWeighted (m : ℕ) : ℚ :=
-  ∑ k ∈ range m, oddHarmonicDifference k * inverseWeight 1 (2*k)
+private def qZ (m : ℕ) : ℚ :=
+  ∑ k ∈ range m, qU k * qD 1 (2*k)
 
 private lemma domb_previous_expansion {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 4 (domb (p-1) : ℚ) ((central m : ℚ)^4 - 2*(p : ℚ)*oddFirstSum m +
-      4*(p : ℚ)^2*oddDifferenceWeighted m - 8*(p : ℚ)^3*harmonicKernelSum m + 12*(p : ℚ)^3*oddSquareWeighted m) := by
+    Cong p 4 (domb (p-1) : ℚ) ((central m : ℚ)^4 - 2*(p : ℚ)*qg m +
+      4*(p : ℚ)^2*qZ m - 8*(p : ℚ)^3*qf m + 12*(p : ℚ)^3*ql m) := by
   rw [domb_previous_split hp]
   have h := Cong.sum (s := range m) (fun k hk ↦ domb_previous_term_cong hp h5 (mem_range.mp hk))
-  have hh := (Cong.refl ((central m : ℚ)^4)).add (h.mul_left (integralRat_nat 2))
+  have hh := (Cong.refl ((central m : ℚ)^4)).add (h.mul_left (qA 2))
   simp only [Nat.cast_ofNat] at hh
   convert hh using 1
   let C := (central m : ℚ)^4
-  have hf : C - 2*(p : ℚ)*oddFirstSum m +
-      4*(p : ℚ)^2*oddDifferenceWeighted m - 8*(p : ℚ)^3*harmonicKernelSum m + 12*(p : ℚ)^3*oddSquareWeighted m =
-      C + (-2*(p : ℚ)*oddFirstSum m +
-      4*(p : ℚ)^2*oddDifferenceWeighted m - 8*(p : ℚ)^3*harmonicKernelSum m + 12*(p : ℚ)^3*oddSquareWeighted m) := by ring
+  have hf : C - 2*(p : ℚ)*qg m +
+      4*(p : ℚ)^2*qZ m - 8*(p : ℚ)^3*qf m + 12*(p : ℚ)^3*ql m =
+      C + (-2*(p : ℚ)*qg m +
+      4*(p : ℚ)^2*qZ m - 8*(p : ℚ)^3*qf m + 12*(p : ℚ)^3*ql m) := by ring
   rw [hf]
   apply congrArg (C + ·)
-  simp only [oddFirstSum,oddDifferenceWeighted,harmonicKernelSum,oddSquareWeighted,
+  simp only [qg,qZ,qf,ql,
     mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
   refine sum_congr rfl fun k _ ↦ ?_
   ring
@@ -4632,7 +4632,7 @@ private lemma odd_binomial_quotient_sum {p m : ℕ} (hp : p = 2*m+1) :
 
 private lemma odd_falling_product {p k : ℕ} (hk : 2*k+1 < p) :
     (p.choose (2*k+1) : ℚ)/(p : ℚ) =
-      inverseWeight 1 (2*k) * ∏ i ∈ range (2*k), (1-(p : ℚ)*inverseWeight 1 i) := by
+      qD 1 (2*k) * ∏ i ∈ range (2*k), (1-(p : ℚ)*qD 1 i) := by
   have hp1 : 1 ≤ p := by omega
   have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (show p ≠ 0 by omega)
   have hchoose := congrArg (fun n : ℕ ↦ (n : ℚ)) (Nat.add_one_mul_choose_eq (p-1) (2*k))
@@ -4643,148 +4643,148 @@ private lemma odd_falling_product {p k : ℕ} (hk : 2*k+1 < p) :
     apply (div_eq_div_iff hp0 hden).mpr
     push_cast
     linarith only [hchoose]
-  have hF : (∏ i ∈ range (2*k), (1-(p : ℚ)*inverseWeight 1 i)) =
+  have hF : (∏ i ∈ range (2*k), (1-(p : ℚ)*qD 1 i)) =
       (∏ i ∈ range (2*k), (1 + (-(p : ℚ)) / ((i+1 : ℕ) : ℚ))) := by
     refine prod_congr rfl fun i _ ↦ ?_
-    simp only [inverseWeight,pow_one]
+    simp only [qD,pow_one]
     ring
   have hf0 : ((2*k).factorial : ℚ) ≠ 0 := by positivity
   have hsign : (-1 : ℚ)^(2*k) = 1 := by rw [pow_mul]; norm_num
-  rw [hc,hF,product_shift,show (1 : ℚ)+-(p : ℚ) = -((p-1 : ℕ) : ℚ) by
-    rw [Nat.cast_sub hp1, Nat.cast_one]; ring, rise_neg_nat _ _ (by omega), hsign, one_mul,
+  rw [hc,hF,zP,show (1 : ℚ)+-(p : ℚ) = -((p-1 : ℕ) : ℚ) by
+    rw [Nat.cast_sub hp1, Nat.cast_one]; ring, zs _ _ (by omega), hsign, one_mul,
     mul_div_cancel_right₀ _ hf0]
-  simp only [inverseWeight,pow_one,div_eq_mul_inv,one_mul]
+  simp only [qD,pow_one,div_eq_mul_inv,one_mul]
   ring
 
 private lemma odd_binomial_quotient_mod {p k : ℕ} [Fact p.Prime] (h5 : 5 ≤ p) (hk : 2*k+1 < p) :
     Cong p 3 ((p.choose (2*k+1) : ℚ)/(p : ℚ))
-      (inverseWeight 1 (2*k)*(1-(p : ℚ)*harmonic 1 (2*k)+
-        (p : ℚ)^2*(harmonic 1 (2*k)^2-harmonic 2 (2*k))/2)) := by
+      (qD 1 (2*k)*(1-(p : ℚ)*qE 1 (2*k)+
+        (p : ℚ)^2*(qE 1 (2*k)^2-qE 2 (2*k))/2)) := by
   rw [odd_falling_product hk]
-  let R := integralRat p
-  have hInv : inverseWeight 1 (2*k) ∈ R := reciprocal_pow_integral (by omega) hk 1
-  have ha (i : ℕ) (hi : i ∈ range (2*k)) : -inverseWeight 1 i ∈ R := R.neg_mem
-    (reciprocal_pow_integral (by omega) (by have := mem_range.mp hi; omega) 1)
+  let R := qB p
+  have hInv : qD 1 (2*k) ∈ R := qI (by omega) hk 1
+  have ha (i : ℕ) (hi : i ∈ range (2*k)) : -qD 1 i ∈ R := R.neg_mem
+    (qI (by omega) (by have := mem_range.mp hi; omega) 1)
   have h := quadratic_product h5 ha (fun _ _ ↦ R.zero_mem)
-  simp only [mul_zero,add_zero,mul_neg,← sub_eq_add_neg,sum_const_zero,sum_neg_distrib,neg_sq,inverse_weight_pow] at h
-  convert h.mul_left hInv using 1 <;> (try rfl) <;> simp only [harmonic,inverseWeight] <;> ring
+  simp only [mul_zero,add_zero,mul_neg,← sub_eq_add_neg,sum_const_zero,sum_neg_distrib,neg_sq,qW] at h
+  convert h.mul_left hInv using 1 <;> (try rfl) <;> simp only [qE,qD] <;> ring
 
-private def oddFullPrefixWeighted (m : ℕ) : ℚ :=
-  ∑ k ∈ range m, harmonic 1 (2*k) * inverseWeight 1 (2*k)
+private def qq (m : ℕ) : ℚ :=
+  ∑ k ∈ range m, qE 1 (2*k) * qD 1 (2*k)
 
 private lemma odd_binomial_harmonic {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 3 (fermatQuotient p) (oddFirstSum m - (p : ℚ)*oddFullPrefixWeighted m +
-      (p : ℚ)^2*oddPrefixPairWeighted m/2) := by
+    Cong p 3 (fermatQuotient p) (qg m - (p : ℚ)*qq m +
+      (p : ℚ)^2*qY m/2) := by
   have h (k : ℕ) (hk : k ∈ range m) : Cong p 3 ((p.choose (2*k+1) : ℚ)/(p : ℚ))
-      (inverseWeight 1 (2*k)*(1-(p : ℚ)*harmonic 1 (2*k)+
-        (p : ℚ)^2*(harmonic 1 (2*k)^2-harmonic 2 (2*k))/2)) := by
+      (qD 1 (2*k)*(1-(p : ℚ)*qE 1 (2*k)+
+        (p : ℚ)^2*(qE 1 (2*k)^2-qE 2 (2*k))/2)) := by
     exact odd_binomial_quotient_mod h5 (by have := mem_range.mp hk; omega)
   have hs := Cong.sum h
   rw [odd_binomial_quotient_sum hp] at hs
   convert hs using 1
-  simp only [oddFirstSum,oddFullPrefixWeighted,oddPrefixPairWeighted,mul_sum,sum_div,
+  simp only [qg,qq,qY,mul_sum,sum_div,
     ← sum_add_distrib, ← sum_sub_distrib]
   refine sum_congr rfl fun k _ ↦ ?_
   ring
 
 private lemma odd_difference_exact (m : ℕ) :
-    oddDifferenceWeighted m = 3*oddFullPrefixWeighted m - 2*(oddFirstSum m)^2 + oddSecondSum m := by
-  let f (i : ℕ) := inverseWeight 1 (2*i)
+    qZ m = 3*qq m - 2*(qg m)^2 + zB m := by
+  let f (i : ℕ) := qD 1 (2*i)
   let P := orderedDouble f f m
-  have hP := orderedDouble_stuffle f f m
-  simp only [f,← pow_two,inverse_weight_pow] at hP
-  change (oddFirstSum m)^2 = P+P+oddSecondSum m at hP
-  have hD : 3*oddFullPrefixWeighted m - oddDifferenceWeighted m = 4*P+oddSecondSum m := by
-    simp only [oddFullPrefixWeighted,oddDifferenceWeighted,P,orderedDouble,oddSecondSum,
+  have hP := qX f f m
+  simp only [f,← pow_two,qW] at hP
+  change (qg m)^2 = P+P+zB m at hP
+  have hD : 3*qq m - qZ m = 4*P+zB m := by
+    simp only [qq,qZ,P,orderedDouble,zB,
       mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
     refine sum_congr rfl fun k _ ↦ ?_
-    have hpref : harmonic 1 (2*k) = harmonic 1 k / 2 + ∑ i ∈ range k, f i := by
-      rw [harmonic_by_parity,even_weight_sum,odd_weight_sum,pow_one]
-    rw [oddHarmonicDifference,harmonic_succ,hpref,← inverse_weight_pow 2]
-    simp only [f,inverseWeight,pow_one]
+    have hpref : qE 1 (2*k) = qE 1 k / 2 + ∑ i ∈ range k, f i := by
+      rw [za,qn,odd_weight_sum,pow_one]
+    rw [qU,harmonic_succ,hpref,← qW 2]
+    simp only [f,qD,pow_one]
     ring
   linear_combination -hD + 2*hP
 
 private lemma odd_difference_mod {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
-    Cong p 3 ((p : ℚ)*oddDifferenceWeighted m)
-      (3*(oddFirstSum m - fermatQuotient p) - 2*(p : ℚ)*oddFirstSum m^2 +
-        (p : ℚ)*oddSecondSum m + 3/2*(p : ℚ)^2*oddPrefixPairWeighted m) := by
-  let A := oddFirstSum m
-  let W := oddFullPrefixWeighted m
-  let Z := oddPrefixPairWeighted m
-  let O₂ := oddSecondSum m
+    Cong p 3 ((p : ℚ)*qZ m)
+      (3*(qg m - fermatQuotient p) - 2*(p : ℚ)*qg m^2 +
+        (p : ℚ)*zB m + 3/2*(p : ℚ)^2*qY m) := by
+  let A := qg m
+  let W := qq m
+  let Z := qY m
+  let O₂ := zB m
   let q := fermatQuotient p
   have h := odd_binomial_harmonic hp h5
   have hW : Cong p 3 ((p : ℚ)*W) (A-q+(p : ℚ)^2*Z/2) := by
     convert ((Cong.refl (A+(p : ℚ)^2*Z/2)).sub h).symm using 1 <;> (try dsimp only [A,W,Z,q]) <;> ring
   rw [odd_difference_exact]
-  convert (hW.mul_left (integralRat_nat 3)).add (Cong.refl (-2*(p : ℚ)*A^2+(p : ℚ)*O₂)) using 1 <;>
+  convert (hW.mul_left (qA 3)).add (Cong.refl (-2*(p : ℚ)*A^2+(p : ℚ)*O₂)) using 1 <;>
     (try dsimp only [A,W,Z,O₂,q]) <;> ring
 
 private lemma odd_power_sum_decomp (s m : ℕ) :
-    (∑ k ∈ range m, inverseWeight s (2*k)) = harmonic s (2*m) - harmonic s m/2^s := by
-  have h := harmonic_by_parity s (2*m)
-  rw [even_weight_sum,odd_weight_sum] at h
+    (∑ k ∈ range m, qD s (2*k)) = qE s (2*m) - qE s m/2^s := by
+  have h := za s (2*m)
+  rw [qn,odd_weight_sum] at h
   linear_combination -h
 
 private lemma odd_first_second_mod {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     let q := fermatQuotient p
     let B := bernoulli (p-3)
-    Cong p 3 (oddFirstSum m) (q - (p : ℚ)*q^2/2 + (p : ℚ)^2*q^3/3 - (p : ℚ)^2*B/24) ∧
-      Cong p 2 (oddSecondSum m) ((p : ℚ)*B/12) := by
+    Cong p 3 (qg m) (q - (p : ℚ)*q^2/2 + (p : ℚ)^2*q^3/3 - (p : ℚ)^2*B/24) ∧
+      Cong p 2 (zB m) ((p : ℚ)*B/12) := by
   dsimp only
-  let R := integralRat p
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+  let R := qB p
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
   have h₄ : (4 : ℚ)⁻¹ ∈ R := by convert R.pow_mem h₂ 2 using 1 <;> norm_num
   constructor
-  · rw [oddFirstSum,odd_power_sum_decomp,← show p-1=2*m by omega,pow_one]
-    convert (reciprocal_sum_full hp h5).sub ((reciprocal_sum_half hp h5).mul_div h₂) using 1 <;> ring
-  · rw [oddSecondSum,odd_power_sum_decomp,← show p-1=2*m by omega]
-    convert (reciprocal_squares_full hp h5).sub ((reciprocal_squares_half hp h5).mul_div h₄) using 1 <;> ring
+  · rw [qg,odd_power_sum_decomp,← show p-1=2*m by omega,pow_one]
+    convert (zv hp h5).sub ((zu hp h5).mul_div h₂) using 1 <;> ring
+  · rw [zB,odd_power_sum_decomp,← show p-1=2*m by omega]
+    convert (qa hp h5).sub ((qs hp h5).mul_div h₄) using 1 <;> ring
 
 
 private lemma central_midpoint_fourth {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     Cong p 4 ((central m : ℚ)^4)
       ((1+(p : ℚ)*fermatQuotient p)^8+(p : ℚ)^3*bernoulli (p-3)/3) := by
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p-3)
   let t := (p : ℚ)*q
-  let H := harmonic 1 m
-  let J := harmonic 2 m
-  let K := harmonic 3 m
-  have hq : q ∈ R := fermatQuotient_integral (by omega)
-  have hB : B ∈ R := bernoulli_integral (by omega)
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  let H := qE 1 m
+  let J := qE 2 m
+  let K := qE 3 m
+  have hq : q ∈ R := qc (by omega)
+  have hB : B ∈ R := qR (by omega)
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₆ : (6 : ℚ)⁻¹ ∈ R := by convert R.mul_mem h₂ h₃ using 1 <;> norm_num
   have h₁₂ : (12 : ℚ)⁻¹ ∈ R := by convert R.mul_mem (R.pow_mem h₂ 2) h₃ using 1 <;> norm_num
   have h₃₆ : (36 : ℚ)⁻¹ ∈ R := by convert R.pow_mem h₆ 2 using 1 <;> norm_num
-  have ht : t ∈ R := R.mul_mem (integralRat_nat p) hq
-  have hH := reciprocal_sum_half hp h5
-  have hJ := reciprocal_squares_half hp h5
-  have hK := reciprocal_cubes_half hp h5
+  have ht : t ∈ R := R.mul_mem (qA p) hq
+  have hH := zu hp h5
+  have hJ := qs hp h5
+  have hK := qS hp h5
   let a := -2*q+(p : ℚ)*q^2
-  have ha : a ∈ R := R.add_mem (R.mul_mem (R.neg_mem (integralRat_nat 2)) hq)
-    (R.mul_mem (integralRat_nat p) (R.pow_mem hq 2))
+  have ha : a ∈ R := R.add_mem (R.mul_mem (R.neg_mem (qA 2)) hq)
+    (R.mul_mem (qA p) (R.pow_mem hq 2))
   have hA : Cong p 2 H a := (hH.descend (by omega)).trans (by
     have hI : -2/3*q^3-7/12*B ∈ R := R.sub_mem
-      (R.mul_mem (R.mul_mem (R.neg_mem (integralRat_nat 2)) h₃) (R.pow_mem hq 3))
-      (R.mul_mem (R.mul_mem (integralRat_nat 7) h₁₂) hB)
+      (R.mul_mem (R.mul_mem (R.neg_mem (qA 2)) h₃) (R.pow_mem hq 3))
+      (R.mul_mem (R.mul_mem (qA 7) h₁₂) hB)
     convert (Cong.refl a).add (Cong.prime_multiple (n := 2) hI) using 1 <;>
       (try dsimp only [a,q,B]) <;> ring)
   have hHSq : Cong p 2 (H^2) (4*q^2-4*(p : ℚ)*q^3) := (hA.pow ha 2).trans
     (Cong.of_error (t := q^4) (by dsimp only [a]; ring) (R.pow_mem hq 4))
   have hHC : Cong p 1 (H^3) ((-2*q)^3) :=
-    (reciprocal_sum_half_mod hp h5).pow (R.mul_mem (R.neg_mem (integralRat_nat 2)) hq) 3
+    (zD hp h5).pow (R.mul_mem (R.neg_mem (qA 2)) hq) 3
   have hHJ : Cong p 1 (H*J) 0 := by
-    simpa only [mul_zero] using (reciprocal_squares_half_mod hp h5).mul_left
-      (harmonic_integral (p := p) (n := m) (by omega) 1)
-  have hH1 := (hH.mul_left (R.neg_mem (integralRat_nat 2))).mul_prime_pow 1
-  have hH2 := ((hHSq.mul_left (integralRat_nat 2)).sub hJ).mul_prime_pow 2
-  have hCK : (-2/3 : ℚ) ∈ R := R.mul_mem (R.neg_mem (integralRat_nat 2)) h₃
-  have hCH : (4/3 : ℚ) ∈ R := R.mul_mem (integralRat_nat 4) h₃
-  have hH3 := (((hK.mul_left hCK).add (hHJ.mul_left (integralRat_nat 2))).sub (hHC.mul_left hCH)).mul_prime_pow 3
+    simpa only [mul_zero] using (qk hp h5).mul_left
+      (qQ (p := p) (n := m) (by omega) 1)
+  have hH1 := (hH.mul_left (R.neg_mem (qA 2))).mul_prime_pow 1
+  have hH2 := ((hHSq.mul_left (qA 2)).sub hJ).mul_prime_pow 2
+  have hCK : (-2/3 : ℚ) ∈ R := R.mul_mem (R.neg_mem (qA 2)) h₃
+  have hCH : (4/3 : ℚ) ∈ R := R.mul_mem (qA 4) h₃
+  have hH3 := (((hK.mul_left hCK).add (hHJ.mul_left (qA 2))).sub (hHC.mul_left hCH)).mul_prime_pow 3
   have hs : Cong p 4 ((central m : ℚ)^2)
       (1+4*(p : ℚ)*q+6*(p : ℚ)^2*q^2+4*(p : ℚ)^3*q^3+(p : ℚ)^3*B/6) := by
     refine (central_midpoint_square hp h5).trans ?_
@@ -4794,7 +4794,7 @@ private lemma central_midpoint_fourth {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1
     (Cong.of_error (t := -q^4) (by dsimp only [t]; ring) (R.neg_mem (R.pow_mem hq 4)))
   have hSI : (1+t)^4+(p : ℚ)^3*B/6 ∈ R :=
     R.add_mem (R.pow_mem (R.add_mem R.one_mem ht) 4)
-      (R.mul_mem (R.mul_mem (R.pow_mem (integralRat_nat p) 3) hB) h₆)
+      (R.mul_mem (R.mul_mem (R.pow_mem (qA p) 3) hB) h₆)
   have main := hs'.pow hSI 2
   rw [← pow_mul] at main
   refine main.trans ?_
@@ -4802,40 +4802,40 @@ private lemma central_midpoint_fourth {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1
   · dsimp only [t,q,B]
     ring
   · simp only [div_eq_mul_inv]
-    apply_rules [R.add_mem,R.mul_mem,R.pow_mem,integralRat_nat,hB,hq,ht,h₃,h₃₆]
+    apply_rules [R.add_mem,R.mul_mem,R.pow_mem,qA,hB,hq,ht,h₃,h₃₆]
 
 private lemma domb_previous_reduced {p m : ℕ} [Fact p.Prime] (hp : p = 2*m+1) (h5 : 5 ≤ p) :
     Cong p 4 (domb (p-1) : ℚ)
-      ((central m : ℚ)^4+10*(p : ℚ)*oddFirstSum m-12*(p : ℚ)*fermatQuotient p-
-        8*(p : ℚ)^2*oddFirstSum m^2+4*(p : ℚ)^2*oddSecondSum m+
-        (p : ℚ)^3*(6*oddPrefixPairWeighted m-8*harmonicKernelSum m+12*oddSquareWeighted m)) := by
+      ((central m : ℚ)^4+10*(p : ℚ)*qg m-12*(p : ℚ)*fermatQuotient p-
+        8*(p : ℚ)^2*qg m^2+4*(p : ℚ)^2*zB m+
+        (p : ℚ)^3*(6*qY m-8*qf m+12*ql m)) := by
   refine (domb_previous_expansion hp h5).trans ?_
-  have h := ((odd_difference_mod hp h5).mul_left (integralRat_nat 4)).mul_prime_pow 1
-  convert h.add (Cong.refl ((central m : ℚ)^4-2*(p : ℚ)*oddFirstSum m-
-    8*(p : ℚ)^3*harmonicKernelSum m+12*(p : ℚ)^3*oddSquareWeighted m)) using 1 <;>
+  have h := ((odd_difference_mod hp h5).mul_left (qA 4)).mul_prime_pow 1
+  convert h.add (Cong.refl ((central m : ℚ)^4-2*(p : ℚ)*qg m-
+    8*(p : ℚ)^3*qf m+12*(p : ℚ)^3*ql m)) using 1 <;>
     simp only [pow_one] <;> ring
 
 private lemma domb_prime_sub_one {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h5 : 5 ≤ p) :
     Cong p 4 (domb (p - 1) : ℚ) (64 ^ (p - 1) - (p : ℚ) ^ 3 * bernoulli (p - 3) / 6) := by
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p-3)
   let t := (p : ℚ)*q
-  let A := oddFirstSum m
-  let O₂ := oddSecondSum m
-  have hq : q ∈ R := fermatQuotient_integral (by omega)
-  have hB : B ∈ R := bernoulli_integral (by omega)
-  have ht : t ∈ R := R.mul_mem (integralRat_nat p) hq
-  have h₂ := integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
-  have h₃ := integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+  let A := qg m
+  let O₂ := zB m
+  have hq : q ∈ R := qc (by omega)
+  have hB : B ∈ R := qR (by omega)
+  have ht : t ∈ R := R.mul_mem (qA p) hq
+  have h₂ := qC (p := p) (a := 2) (by omega) (by omega)
+  have h₃ := qC (p := p) (a := 3) (by omega) (by omega)
   have h₄ : (4 : ℚ)⁻¹ ∈ R := by convert R.pow_mem h₂ 2 using 1 <;> norm_num
   have h₂₄ : (24 : ℚ)⁻¹ ∈ R := by convert R.mul_mem (R.pow_mem h₂ 3) h₃ using 1 <;> norm_num
   have h := odd_first_second_mod hp h5
   have hA : Cong p 3 A (q-(p : ℚ)*q^2/2+(p : ℚ)^2*q^3/3-(p : ℚ)^2*B/24) := h.1
   have hO : Cong p 2 O₂ ((p : ℚ)*B/12) := h.2
   let a := q-(p : ℚ)*q^2/2
-  have ha : a ∈ R := R.sub_mem hq (R.mul_mem (R.mul_mem (integralRat_nat p) (R.pow_mem hq 2)) h₂)
+  have ha : a ∈ R := R.sub_mem hq (R.mul_mem (R.mul_mem (qA p) (R.pow_mem hq 2)) h₂)
   have ha₂ : Cong p 2 A a := (hA.descend (by omega)).trans (by
     have hI : q^3/3-B/24 ∈ R := R.sub_mem (R.mul_mem (R.pow_mem hq 3) h₃) (R.mul_mem hB h₂₄)
     convert (Cong.refl a).add (Cong.prime_multiple (n := 2) hI) using 1 <;>
@@ -4843,12 +4843,12 @@ private lemma domb_prime_sub_one {p m : ℕ} [Fact p.Prime]
   have hSq : Cong p 2 (A^2) (q^2-(p : ℚ)*q^3) := (ha₂.pow ha 2).trans
     (Cong.of_error (t := q^4/4) (by dsimp only [a]; ring) (R.mul_mem (R.pow_mem hq 4) h₄))
   have hF := central_midpoint_fourth hp h5
-  obtain ⟨hX,hG,hZ⟩ := weighted_harmonic_evaluations hp h5
-  have hWeight := (((hZ.mul_left (integralRat_nat 6)).sub (hX.mul_left (integralRat_nat 8))).add
-    (hG.mul_left (integralRat_nat 12))).mul_prime_pow 3
-  have hFirst := (hA.mul_left (integralRat_nat 10)).mul_prime_pow 1
-  have hSecond := (hSq.mul_left (integralRat_nat 8)).mul_prime_pow 2
-  have hOdd := (hO.mul_left (integralRat_nat 4)).mul_prime_pow 2
+  obtain ⟨hX,hG,hZ⟩ := zU hp h5
+  have hWeight := (((hZ.mul_left (qA 6)).sub (hX.mul_left (qA 8))).add
+    (hG.mul_left (qA 12))).mul_prime_pow 3
+  have hFirst := (hA.mul_left (qA 10)).mul_prime_pow 1
+  have hSecond := (hSq.mul_left (qA 8)).mul_prime_pow 2
+  have hOdd := (hO.mul_left (qA 4)).mul_prime_pow 2
   have hD : Cong p 4 (domb (p-1) : ℚ) ((1+t)^8-2*t-13*t^2-36*t^3-(p : ℚ)^3*B/6) := by
     refine (domb_previous_reduced hp h5).trans ?_
     have hSum := (((hF.add hFirst).sub (Cong.refl (12*(p : ℚ)*q))).sub hSecond).add hOdd
@@ -4861,23 +4861,23 @@ private lemma domb_prime_sub_one {p m : ℕ} [Fact p.Prime]
   apply Cong.of_error (t := q^4*(t^4+8*t^3+27*t^2+50*t+55))
   · dsimp only [t,q,B]
     ring
-  · apply_rules [R.add_mem,R.mul_mem,R.pow_mem,integralRat_nat,hq,ht]
+  · apply_rules [R.add_mem,R.mul_mem,R.pow_mem,qA,hq,ht]
 
 
-private def legendreProduct (p k : ℕ) : ℚ :=
+private def qV (p k : ℕ) : ℚ :=
   ∏ i ∈ range k, (1 - (p : ℚ) ^ 2 / ((i + 1 : ℕ) : ℚ) ^ 2)
 
 private lemma prime_legendre_product {p k : ℕ} [Fact p.Prime] (hk : k < p) :
-    legendreWeight p k = (p : ℚ) / ((p : ℚ) - k) * (-1) ^ k * legendreProduct p k := by
+    qJ p k = (p : ℚ) / ((p : ℚ) - k) * (-1) ^ k * qV p k := by
   have hp1 : 1 ≤ p := (Fact.out : Nat.Prime p).one_lt.le
   have hP :
-      legendreProduct p k = (-1 : ℚ) ^ k * (((p - 1).choose k : ℚ) * (p + k).choose k) := by
+      qV p k = (-1 : ℚ) ^ k * (((p - 1).choose k : ℚ) * (p + k).choose k) := by
     have hm : (∏ i ∈ range k, (1 - (p : ℚ) / ((i + 1 : ℕ) : ℚ))) =
         (-1 : ℚ) ^ k * ((p - 1).choose k : ℚ) := by
       simp_rw [sub_eq_add_neg, ← neg_div]
-      rw [product_shift, show 1 + -(p : ℚ) = -((p - 1 : ℕ) : ℚ) by rw [Nat.cast_sub hp1]; push_cast; ring,
-        rise_neg_nat _ k (by omega), mul_div_cancel_right₀ _ (by positivity)]
-    unfold legendreProduct
+      rw [zP, show 1 + -(p : ℚ) = -((p - 1 : ℕ) : ℚ) by rw [Nat.cast_sub hp1]; push_cast; ring,
+        zs _ k (by omega), mul_div_cancel_right₀ _ (by positivity)]
+    unfold qV
     calc
       _ = ∏ i ∈ range k, ((1 - (p : ℚ) / ((i + 1 : ℕ) : ℚ)) *
           (1 + (p : ℚ) / ((i + 1 : ℕ) : ℚ))) := by
@@ -4886,32 +4886,32 @@ private lemma prime_legendre_product {p k : ℕ} [Fact p.Prime] (hk : k < p) :
         field_simp [hi]
         <;> ring
       _ = _ := by rw [prod_mul_distrib, hm, product_choose_add]; ring
-  have hT := choose_cast_top (p - 1) k
+  have hT := zL (p - 1) k
   rw [Nat.sub_add_cancel hp1, Nat.cast_sub hp1, Nat.cast_one, sub_add_cancel] at hT
   have hpk : (p : ℚ) - k ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hk.ne')
-  have hp0 := prime_cast_ne_zero (p := p)
+  have hp0 := qM (p := p)
   have hC : (p.choose k : ℚ) = (p : ℚ) / ((p : ℚ) - k) * ((p - 1).choose k : ℚ) := by
     field_simp [hp0, hpk] at hT ⊢
     linear_combination -hT
   have hs : (-1 : ℚ) ^ k * (-1 : ℚ) ^ k = 1 := by rw [← mul_pow]; norm_num
-  rw [legendreWeight, hC, hP]
+  rw [qJ, hC, hP]
   calc
     _ = (p : ℚ) / ((p : ℚ) - k) * ((-1 : ℚ) ^ k * (-1 : ℚ) ^ k) *
         (((p - 1).choose k : ℚ) * (p + k).choose k) := by rw [hs, mul_one]; ring
     _ = _ := by ring
 
 private lemma legendre_product_succ (p k : ℕ) :
-    legendreProduct p (k + 1) =
-      legendreProduct p k * (1 - (p : ℚ) ^ 2 / ((k + 1 : ℕ) : ℚ) ^ 2) := by
-  simp only [legendreProduct, prod_range_succ]
+    qV p (k + 1) =
+      qV p k * (1 - (p : ℚ) ^ 2 / ((k + 1 : ℕ) : ℚ) ^ 2) := by
+  simp only [qV, prod_range_succ]
 
 private lemma legendre_prime_difference {p k : ℕ} [Fact p.Prime] (hk : 0 < k) (hkp : k < p) :
-    legendreWeight (p - 1) k - legendreWeight p k =
-      2 * (p : ℚ) / (k : ℚ) * (-1) ^ k * legendreProduct p (k - 1) := by
+    qJ (p - 1) k - qJ p k =
+      2 * (p : ℚ) / (k : ℚ) * (-1) ^ k * qV p (k - 1) := by
   have hp1 : 1 ≤ p := by omega
   have h := legendre_top (p - 1) k
   rw [Nat.sub_add_cancel hp1, Nat.cast_sub hp1, Nat.cast_one, sub_add_cancel] at h
-  have hprod : legendreProduct p k = legendreProduct p (k - 1) * (1 - (p : ℚ) ^ 2 / (k : ℚ) ^ 2) := by
+  have hprod : qV p k = qV p (k - 1) * (1 - (p : ℚ) ^ 2 / (k : ℚ) ^ 2) := by
     have h := legendre_product_succ p (k - 1)
     rwa [Nat.sub_add_cancel (by omega : 1 ≤ k)] at h
   rw [h, prime_legendre_product hkp, hprod]
@@ -4922,56 +4922,56 @@ private lemma legendre_prime_difference {p k : ℕ} [Fact p.Prime] (hk : 0 < k) 
   <;> ring
 
 private lemma product_order_two {p : ℕ} [Fact p.Prime] {ι : Type*} {s : Finset ι}
-    {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ integralRat p) :
+    {a : ι → ℚ} (ha : ∀ j ∈ s, a j ∈ qB p) :
     Cong p 4 (∏ j ∈ s, (1 + (p : ℚ) ^ 2 * a j)) (1 + (p : ℚ) ^ 2 * ∑ j ∈ s, a j) := by
   classical
-  let R := integralRat p
+  let R := qB p
   induction s using Finset.induction_on with
   | empty => simp [Cong.refl]
   | insert i s his ih =>
     have hi := ha i (mem_insert_self _ _)
     have hs : ∀ j ∈ s, a j ∈ R := fun j hj ↦ ha j (mem_insert_of_mem hj)
     have hI : 1 + (p : ℚ) ^ 2 * a i ∈ R :=
-      R.add_mem R.one_mem (R.mul_mem (R.pow_mem (integralRat_nat p) 2) hi)
+      R.add_mem R.one_mem (R.mul_mem (R.pow_mem (qA p) 2) hi)
     rw [prod_insert his, sum_insert his]
     refine ((ih hs).mul_left hI).trans ?_
     exact Cong.of_error (t := a i * (∑ j ∈ s, a j)) (by ring) (R.mul_mem hi (R.sum_mem hs))
 
-private def dombSummand (n k : ℕ) : ℚ :=
-  legendreWeight n k * 8 ^ (n - k) * (-1) ^ k * franel k
+private def zV (n k : ℕ) : ℚ :=
+  qJ n k * 8 ^ (n - k) * (-1) ^ k * franel k
 
 private lemma domb_split_zero (n : ℕ) :
-    (domb n : ℚ) = 8 ^ n + ∑ k ∈ Icc 1 n, dombSummand n k := by
-  have h : (∑ k ∈ range (n + 1), dombSummand n k) =
-      (∑ k ∈ range 1, dombSummand n k) + ∑ k ∈ Ico 1 (n + 1), dombSummand n k :=
+    (domb n : ℚ) = 8 ^ n + ∑ k ∈ Icc 1 n, zV n k := by
+  have h : (∑ k ∈ range (n + 1), zV n k) =
+      (∑ k ∈ range 1, zV n k) + ∑ k ∈ Ico 1 (n + 1), zV n k :=
     (sum_range_add_sum_Ico _ (show 1 ≤ n + 1 by omega)).symm
   have hs : Icc 1 n = Ico 1 (n + 1) := by
     ext i
     simp only [mem_Icc, mem_Ico]
     omega
   rw [domb_transform, hs]
-  change (∑ k ∈ range (n + 1), dombSummand n k) = _
+  change (∑ k ∈ range (n + 1), zV n k) = _
   rw [h]
-  simp [dombSummand, legendreWeight, franel]
+  simp [zV, qJ, franel]
 
 private lemma domb_difference_exact {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) :
     8 * domb (p - 1) - domb p - (central p : ℚ) * franel p =
       2 * (p : ℚ) * 8 ^ p *
-        (∑ k ∈ Icc 1 (p - 1), ((franel k : ℚ) / (k * 8 ^ k)) * legendreProduct p (k - 1)) := by
+        (∑ k ∈ Icc 1 (p - 1), ((franel k : ℚ) / (k * 8 ^ k)) * qV p (k - 1)) := by
   let I := Icc 1 (p - 1)
   let S (k : ℕ) : ℚ := (8 : ℚ) ^ (p - k) * (-1) ^ k * franel k
   have hp1 : 1 ≤ p := by omega
   have h₀ : 8 * (8 : ℚ) ^ (p - 1) = 8 ^ p := by
     rw [← pow_succ', Nat.sub_add_cancel hp1]
-  have hleft : 8 * (domb (p - 1) : ℚ) = 8 ^ p + ∑ k ∈ I, legendreWeight (p - 1) k * S k := by
+  have hleft : 8 * (domb (p - 1) : ℚ) = 8 ^ p + ∑ k ∈ I, qJ (p - 1) k * S k := by
     rw [domb_split_zero, mul_add, h₀, mul_sum]
     congr 1
     refine sum_congr rfl fun k hk ↦ ?_
     have hkn := (mem_Icc.mp hk).2
-    unfold dombSummand S
+    unfold zV S
     rw [show p - k = p - 1 - k + 1 by omega, pow_succ']
     ring
-  have hright : (domb p : ℚ) = 8 ^ p + (-(central p : ℚ) * franel p + ∑ k ∈ I, legendreWeight p k * S k) := by
+  have hright : (domb p : ℚ) = 8 ^ p + (-(central p : ℚ) * franel p + ∑ k ∈ I, qJ p k * S k) := by
     have hi : Icc 1 p = insert p I := by
       ext k
       dsimp only [I]
@@ -4982,7 +4982,7 @@ private lemma domb_difference_exact {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m +
       have ho : Odd p := ⟨m, by omega⟩
       exact ho.neg_one_pow
     rw [domb_split_zero, hi, sum_insert hni]
-    simp only [dombSummand, legendreWeight, Nat.choose_self, Nat.cast_one, Nat.sub_self,
+    simp only [zV, qJ, Nat.choose_self, Nat.cast_one, Nat.sub_self,
       pow_zero, mul_one, one_mul, hsign, mul_neg_one, neg_mul]
     rw [central, two_mul]
     congr 2
@@ -4991,10 +4991,10 @@ private lemma domb_difference_exact {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m +
     ring
   change 8 * (domb (p - 1) : ℚ) - (domb p : ℚ) - (central p : ℚ) * franel p = _
   rw [hleft, hright]
-  have hdiff : (8 : ℚ) ^ p + (∑ k ∈ I, legendreWeight (p - 1) k * S k) -
-      (8 ^ p + (-(central p : ℚ) * franel p + ∑ k ∈ I, legendreWeight p k * S k)) -
+  have hdiff : (8 : ℚ) ^ p + (∑ k ∈ I, qJ (p - 1) k * S k) -
+      (8 ^ p + (-(central p : ℚ) * franel p + ∑ k ∈ I, qJ p k * S k)) -
       (central p : ℚ) * franel p =
-      (∑ k ∈ I, legendreWeight (p - 1) k * S k) - ∑ k ∈ I, legendreWeight p k * S k := by ring
+      (∑ k ∈ I, qJ (p - 1) k * S k) - ∑ k ∈ I, qJ p k * S k := by ring
   rw [hdiff, ← sum_sub_distrib, mul_sum]
   refine sum_congr rfl fun k hk ↦ ?_
   have hka : 0 < k := (mem_Icc.mp hk).1
@@ -5006,9 +5006,9 @@ private lemma domb_difference_exact {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m +
       mul_div_cancel_right₀ _ (by positivity)]
   have hsign : (-1 : ℚ) ^ k * (-1 : ℚ) ^ k = 1 := by rw [← mul_pow]; norm_num
   rw [hpow]
-  have he : (2 * (p : ℚ) / (k : ℚ) * (-1) ^ k * legendreProduct p (k - 1)) *
+  have he : (2 * (p : ℚ) / (k : ℚ) * (-1) ^ k * qV p (k - 1)) *
       (8 ^ p / 8 ^ k * (-1) ^ k * franel k) =
-      (2 * (p : ℚ) / k * (8 ^ p / 8 ^ k) * franel k * legendreProduct p (k - 1)) *
+      (2 * (p : ℚ) / k * (8 ^ p / 8 ^ k) * franel k * qV p (k - 1)) *
         ((-1 : ℚ) ^ k * (-1 : ℚ) ^ k) := by ring
   rw [he, hsign, mul_one]
   have hk0 : (k : ℚ) ≠ 0 := by exact_mod_cast hka.ne'
@@ -5018,58 +5018,58 @@ private lemma domb_difference_exact {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m +
 private lemma domb_difference {p m : ℕ} [Fact p.Prime]
     (hp : p = 2 * m + 1) (h7 : 7 ≤ p) :
     Cong p 4 (2 * (p : ℚ) * 8 ^ p * secondSum p)
-      (8 * domb (p - 1) - domb p - (central p : ℚ) * franel p + 16 * (p : ℚ) ^ 3 * secondWeight p) := by
-  let R := integralRat p
+      (8 * domb (p - 1) - domb p - (central p : ℚ) * franel p + 16 * (p : ℚ) ^ 3 * qo p) := by
+  let R := qB p
   let w (k : ℕ) : ℚ := (franel k : ℚ) / (k * 8 ^ k)
   let I := Icc 1 (p - 1)
   let E : ℚ := 8 * domb (p - 1) - domb p - (central p : ℚ) * franel p
-  have h2i : (2 : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (a := 2) (by omega) (by omega)
+  have h2i : (2 : ℚ)⁻¹ ∈ R := qC (a := 2) (by omega) (by omega)
   have h8i : (8 : ℚ)⁻¹ ∈ R := by convert R.pow_mem h2i 3 using 1 <;> norm_num
   have hw (k : ℕ) (hk : k ∈ I) : w k ∈ R := by
     have hk' := mem_Icc.mp hk
-    have hki : (k : ℚ)⁻¹ ∈ R := integralRat_inv_of_lt (by omega) (by omega)
+    have hki : (k : ℚ)⁻¹ ∈ R := qC (by omega) (by omega)
     dsimp only [w]
     rw [div_mul_eq_div_div, div_eq_mul_inv, div_eq_mul_inv, ← inv_pow]
-    exact R.mul_mem (R.mul_mem (integralRat_nat _) hki) (R.pow_mem h8i _)
-  have hh (k : ℕ) (hk : k ∈ I) : harmonic 2 (k - 1) ∈ R := by
+    exact R.mul_mem (R.mul_mem (qA _) hki) (R.pow_mem h8i _)
+  have hh (k : ℕ) (hk : k ∈ I) : qE 2 (k - 1) ∈ R := by
     have hk' := mem_Icc.mp hk
     apply R.sum_mem
     intro j hj
     have hj' := mem_range.mp hj
     rw [one_div, ← inv_pow]
-    exact R.pow_mem (integralRat_inv_of_lt (by omega) (by omega)) _
+    exact R.pow_mem (qC (by omega) (by omega)) _
   have hProd (k : ℕ) (hk : k ∈ I) :
-      Cong p 4 (legendreProduct p (k - 1)) (1 - (p : ℚ) ^ 2 * harmonic 2 (k - 1)) := by
+      Cong p 4 (qV p (k - 1)) (1 - (p : ℚ) ^ 2 * qE 2 (k - 1)) := by
     have hk' := mem_Icc.mp hk
     have h := product_order_two (p := p) (s := range (k - 1))
       (a := fun j ↦ -(1 / ((j + 1 : ℕ) : ℚ) ^ 2)) (fun j hj ↦ by
         have hj' := mem_range.mp hj
         rw [one_div, ← inv_pow]
-        exact R.neg_mem (R.pow_mem (integralRat_inv_of_lt (by omega) (by omega)) _))
+        exact R.neg_mem (R.pow_mem (qC (by omega) (by omega)) _))
     convert h using 1
-    · unfold legendreProduct
+    · unfold qV
       exact prod_congr rfl fun _ _ ↦ by ring
-    · rw [harmonic, sum_neg_distrib]
+    · rw [qE, sum_neg_distrib]
       ring
-  have hSum : Cong p 4 (∑ k ∈ I, w k * legendreProduct p (k - 1))
-      (secondSum p - (p : ℚ) ^ 2 * secondWeight p) := by
+  have hSum : Cong p 4 (∑ k ∈ I, w k * qV p (k - 1))
+      (secondSum p - (p : ℚ) ^ 2 * qo p) := by
     have h := Cong.sum (fun k hk ↦ (hProd k hk).mul_left (hw k hk))
     convert h using 1
-    simp only [secondSum, secondWeight, w, I, mul_sub, mul_one, sum_sub_distrib, mul_sum]
+    simp only [secondSum, qo, w, I, mul_sub, mul_one, sum_sub_distrib, mul_sum]
     congr 1
     exact sum_congr rfl fun k _ ↦ by ring
-  have hc : Cong p 4 E (2 * (p : ℚ) * 8 ^ p * (secondSum p - (p : ℚ) ^ 2 * secondWeight p)) := by
+  have hc : Cong p 4 E (2 * (p : ℚ) * 8 ^ p * (secondSum p - (p : ℚ) ^ 2 * qo p)) := by
     dsimp only [E]
     rw [domb_difference_exact hp]
     have hi : (2 : ℚ) * 8 ^ p ∈ R :=
-      R.mul_mem (integralRat_nat 2) (R.pow_mem (integralRat_nat 8) p)
+      R.mul_mem (qA 2) (R.pow_mem (qA 8) p)
     convert ((hSum.mul_left hi).mul_prime_pow 1).descend (m := 4) (by omega) using 1 <;>
       simp only [pow_one, w, I] <;> ring
-  have hW : secondWeight p ∈ R :=
+  have hW : qo p ∈ R :=
     R.sum_mem (fun k hk ↦ R.mul_mem (hw k hk) (hh k hk))
   have h8 : Cong p 1 ((8 : ℚ) ^ p) 8 := by
     have h := ((fermat_rat (p := p) (a := 2) (by omega) (by omega)).pow R.one_mem 3).mul_left
-      (integralRat_nat 8)
+      (qA 8)
     simp only [one_pow, mul_one] at h
     have hpow : (8 : ℚ) ^ p = 8 * (((2 : ℚ) ^ (p - 1)) ^ 3) := by
       rw [← pow_mul, mul_comm (p - 1), pow_mul]
@@ -5078,26 +5078,26 @@ private lemma domb_difference {p m : ℕ} [Fact p.Prime]
       rw [← pow_succ', Nat.sub_add_cancel hp1]
     rw [hpow]
     exact h
-  have hC : Cong p 4 (2 * (p : ℚ) ^ 3 * 8 ^ p * secondWeight p)
-      (16 * (p : ℚ) ^ 3 * secondWeight p) := by
-    convert (((h8.mul_right hW).mul_left (integralRat_nat 2)).mul_prime_pow 3) using 1 <;> ring
+  have hC : Cong p 4 (2 * (p : ℚ) ^ 3 * 8 ^ p * qo p)
+      (16 * (p : ℚ) ^ 3 * qo p) := by
+    convert (((h8.mul_right hW).mul_left (qA 2)).mul_prime_pow 3) using 1 <;> ring
   refine Cong.trans ?_ ((Cong.refl E).add hC)
-  convert hc.symm.add (Cong.refl (2 * (p : ℚ) ^ 3 * 8 ^ p * secondWeight p)) using 1 <;> ring
+  convert hc.symm.add (Cong.refl (2 * (p : ℚ) ^ 3 * 8 ^ p * qo p)) using 1 <;> ring
 
 private lemma second_congruence {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) (h7 : 7 ≤ p) :
     Cong p 3 (secondSum p)
       (3 * fermatQuotient p - 3 / 2 * p * fermatQuotient p ^ 2 +
         (p : ℚ) ^ 2 * fermatQuotient p ^ 3) := by
-  let R := integralRat p
+  let R := qB p
   let q := fermatQuotient p
   let B := bernoulli (p - 3)
   let t : ℚ := (p : ℚ) * q
   let F : ℚ := 3 * q - 3 / 2 * p * q ^ 2 + (p : ℚ) ^ 2 * q ^ 3
   let E : ℚ := 8 * ((1 + t) ^ 6 - 1) - 72 * t ^ 3 + 2 / 3 * (p : ℚ) ^ 6 * B ^ 2
-  have hpq0 := prime_cast_ne_zero (p := p)
+  have hpq0 := qM (p := p)
   have h5 : 5 ≤ p := by omega
-  have hpI : (p : ℚ) ∈ R := integralRat_nat p
-  have hB : B ∈ R := bernoulli_integral (by omega)
+  have hpI : (p : ℚ) ∈ R := qA p
+  have hB : B ∈ R := qR (by omega)
   have hq : q ∈ R := by
     have h := fermat_rat (p := p) (a := 2) (by omega) (by omega)
     simpa only [Cong, pow_one, q, fermatQuotient, Nat.cast_ofNat, R] using h
@@ -5115,13 +5115,13 @@ private lemma second_congruence {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) 
         rw [pow_succ, ← hu, ← pow_mul, mul_comm (p - 1), pow_mul]
         norm_num [mul_comm]
   have h3i : (3 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 3) (by omega) (by omega)
+    qC (p := p) (a := 3) (by omega) (by omega)
   have hcentI : 2 - 4 / 3 * (p : ℚ) ^ 3 * B ∈ R := by
-    exact R.sub_mem (integralRat_nat 2)
-      (R.mul_mem (R.mul_mem (R.mul_mem (integralRat_nat 4) h3i) (R.pow_mem hpI 3)) hB)
-  have hprod := (central_prime hp h5).mul (franel_prime hp h5) hcentI (integralRat_nat _)
-  have hdomb := ((domb_prime_sub_one hp h5).mul_left (integralRat_nat 8)).sub (domb_prime hp h5)
-  have hw := ((second_weight_mod hp h7).mul_prime_pow 3).mul_left (integralRat_nat 16)
+    exact R.sub_mem (qA 2)
+      (R.mul_mem (R.mul_mem (R.mul_mem (qA 4) h3i) (R.pow_mem hpI 3)) hB)
+  have hprod := (central_prime hp h5).mul (franel_prime hp h5) hcentI (qA _)
+  have hdomb := ((domb_prime_sub_one hp h5).mul_left (qA 8)).sub (domb_prime hp h5)
+  have hw := ((second_weight_mod hp h7).mul_prime_pow 3).mul_left (qA 16)
   have hE : Cong p 4 (2 * (p : ℚ) * 8 ^ p * secondSum p) E := by
     apply (domb_difference hp h7).trans
     convert ((hdomb.sub hprod).add hw) using 1 <;>
@@ -5134,16 +5134,16 @@ private lemma second_congruence {p m : ℕ} [Fact p.Prime] (hp : p = 2 * m + 1) 
       dsimp only [E, F, t]
       ring
     · exact R.sub_mem
-        (R.mul_mem (R.mul_mem (integralRat_nat 8) (R.pow_mem hq 4))
-          (R.sub_mem (R.sub_mem (R.pow_mem htI 2) (R.mul_mem (integralRat_nat 3) htI))
-            (integralRat_nat 12)))
-        (R.mul_mem (R.mul_mem (R.mul_mem (integralRat_nat 2) h3i) (R.pow_mem hpI 2)) (R.pow_mem hB 2))
+        (R.mul_mem (R.mul_mem (qA 8) (R.pow_mem hq 4))
+          (R.sub_mem (R.sub_mem (R.pow_mem htI 2) (R.mul_mem (qA 3) htI))
+            (qA 12)))
+        (R.mul_mem (R.mul_mem (R.mul_mem (qA 2) h3i) (R.pow_mem hpI 2)) (R.pow_mem hB 2))
   let d : ℚ := 2 * 8 ^ p
   have hd : Cong p 3 (d * secondSum p) (d * F) := by
     apply Cong.of_mul_prime_pow (h := 1)
     convert hE.trans hF.symm using 1 <;> dsimp only [d] <;> rw [pow_one] <;> ring
   have h2i : (2 : ℚ)⁻¹ ∈ R :=
-    integralRat_inv_of_lt (p := p) (a := 2) (by omega) (by omega)
+    qC (p := p) (a := 2) (by omega) (by omega)
   have h8i : (8 : ℚ)⁻¹ ∈ R := by
     convert R.pow_mem h2i 3 using 1 <;> norm_num
   have hdi : d⁻¹ ∈ R := by

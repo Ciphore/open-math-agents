@@ -166,7 +166,7 @@ private noncomputable def rankPermutation {n : ℕ} (x : Fin n → ℝ) : Equiv.
   exact if h : Injective x then
     (scoreEquiv x h).trans ((scoreImage x).orderIsoOfFin (card_scoreImage h)).symm.toEquiv
   else Equiv.refl _
-theorem rankPermutation_lt_iff {n : ℕ} {x : Fin n → ℝ} (hx : Injective x) (i j : Fin n) :
+theorem zc {n : ℕ} {x : Fin n → ℝ} (hx : Injective x) (i j : Fin n) :
     rankPermutation x i < rankPermutation x j ↔ x i < x j := by
   classical
   unfold rankPermutation
@@ -202,10 +202,10 @@ private theorem rankPermutation_eq_iff {n : ℕ} {x : Fin n → ℝ} (hx : Injec
     (p : Equiv.Perm (Fin n)) : rankPermutation x = p ↔ x ∈ rankChamber p := by
   constructor
   · rintro rfl i j hij
-    exact (rankPermutation_lt_iff hx i j).mp hij
+    exact (zc hx i j).mp hij
   · intro hp
     have hmono : StrictMono (rankPermutation x ∘ p.symm) := fun i j hij ↦
-      (rankPermutation_lt_iff hx (p.symm i) (p.symm j)).mpr <|
+      (zc hx (p.symm i) (p.symm j)).mpr <|
         hp (p.symm i) (p.symm j) (by simpa using hij)
     apply Equiv.ext
     intro i
@@ -229,15 +229,15 @@ theorem measurable_rankPermutation (n : ℕ) :
   rw [hpre]
   exact ((measurableSet_injective_row n).inter (measurableSet_rankChamber p)).union
     ((measurableSet_injective_row n).compl.inter (MeasurableSet.const _))
-private abbrev ScoreProfile (n : ℕ) := (Fin n ⊕ Fin n) → Fin n → ℝ
-private noncomputable def profileOfScores {n : ℕ} (x : ScoreProfile n) : StableMarriage.Profile n :=
+private abbrev qA (n : ℕ) := (Fin n ⊕ Fin n) → Fin n → ℝ
+private noncomputable def profileOfScores {n : ℕ} (x : qA n) : StableMarriage.Profile n :=
   ⟨fun m ↦ rankPermutation (x (.inl m)), fun w ↦ rankPermutation (x (.inr w))⟩
 theorem measurable_profileOfScores (n : ℕ) : Measurable (@profileOfScores n) := by
   let : MeasurableSpace (Equiv.Perm (Fin n)) := ⊤
   let : DiscreteMeasurableSpace (Equiv.Perm (Fin n)) :=
     ⟨fun _ ↦ MeasurableSpace.measurableSet_top⟩
   have hrow (r : Fin n ⊕ Fin n) (p : Equiv.Perm (Fin n)) :
-      MeasurableSet {x : ScoreProfile n | rankPermutation (x r) = p} :=
+      MeasurableSet {x : qA n | rankPermutation (x r) = p} :=
     ((measurable_rankPermutation n).comp (measurable_pi_apply r)) (measurableSet_singleton p)
   apply measurable_to_countable'
   rintro ⟨men, women⟩
@@ -246,25 +246,25 @@ theorem measurable_profileOfScores (n : ℕ) : Measurable (@profileOfScores n) :
     Set.ofPred_forall]
   exact (MeasurableSet.iInter fun m ↦ hrow (.inl m) (men m)).inter
     (MeasurableSet.iInter fun w ↦ hrow (.inr w) (women w))
-private def IsScoreBlockingPair {n : ℕ} (x : ScoreProfile n) (μ : StableMarriage.Matching n)
+private def IsScoreBlockingPair {n : ℕ} (x : qA n) (μ : StableMarriage.Matching n)
     (m w : Fin n) : Prop :=
   μ m ≠ w ∧ x (.inl m) w < x (.inl m) (μ m) ∧ x (.inr w) m < x (.inr w) (μ.symm w)
-private def IsScoreStable {n : ℕ} (x : ScoreProfile n) (μ : StableMarriage.Matching n) : Prop :=
+private def qi {n : ℕ} (x : qA n) (μ : StableMarriage.Matching n) : Prop :=
   ∀ m w, ¬ IsScoreBlockingPair x μ m w
-theorem isBlockingPair_profileOfScores_iff {n : ℕ} {x : ScoreProfile n}
+theorem isBlockingPair_profileOfScores_iff {n : ℕ} {x : qA n}
     (hx : ∀ r, Injective (x r)) (μ : StableMarriage.Matching n) (m w : Fin n) :
     StableMarriage.IsBlockingPair (profileOfScores x) μ m w ↔ IsScoreBlockingPair x μ m w := by
   simp only [StableMarriage.IsBlockingPair, profileOfScores, IsScoreBlockingPair,
-    rankPermutation_lt_iff (hx (.inl m)), rankPermutation_lt_iff (hx (.inr w))]
-theorem isStable_profileOfScores_iff {n : ℕ} {x : ScoreProfile n}
+    zc (hx (.inl m)), zc (hx (.inr w))]
+theorem zP {n : ℕ} {x : qA n}
     (hx : ∀ r, Injective (x r)) (μ : StableMarriage.Matching n) :
-    StableMarriage.IsStable (profileOfScores x) μ ↔ IsScoreStable x μ := by
-  simp only [StableMarriage.IsStable, IsScoreStable, isBlockingPair_profileOfScores_iff hx]
+    StableMarriage.IsStable (profileOfScores x) μ ↔ qi x μ := by
+  simp only [StableMarriage.IsStable, qi, isBlockingPair_profileOfScores_iff hx]
 theorem measurableSet_isScoreStable {n : ℕ} (μ : StableMarriage.Matching n) :
-    MeasurableSet {x : ScoreProfile n | IsScoreStable x μ} := by
-  have hcell (r : Fin n ⊕ Fin n) (a : Fin n) : Measurable (fun x : ScoreProfile n ↦ x r a) :=
+    MeasurableSet {x : qA n | qi x μ} := by
+  have hcell (r : Fin n ⊕ Fin n) (a : Fin n) : Measurable (fun x : qA n ↦ x r a) :=
     (measurable_pi_apply a).comp (measurable_pi_apply r)
-  unfold IsScoreStable
+  unfold qi
   rw [Set.ofPred_forall]
   refine MeasurableSet.iInter fun m ↦ ?_
   rw [Set.ofPred_forall]
@@ -306,7 +306,7 @@ private theorem measurePreserving_rankRowsEquiv (n : ℕ) :
     simp [← Equiv.eq_symm_apply]]
   rw [StableMarriage.uniformProfile, PMF.toMeasure_apply_singleton _ p (measurableSet_singleton _)]
   simp [← Fintype.card_congr (rankRowsEquiv n), ENNReal.inv_pow]
-private noncomputable def continuousScoreLaw (n : ℕ) : Measure (ScoreProfile n) :=
+private noncomputable def continuousScoreLaw (n : ℕ) : Measure (qA n) :=
   Measure.pi fun _ : Fin n ⊕ Fin n ↦ Measure.pi fun _ : Fin n ↦ unitScoreLaw
 private instance (n : ℕ) : IsProbabilityMeasure (continuousScoreLaw n) :=
   inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : Fin n ⊕ Fin n ↦
@@ -320,9 +320,9 @@ theorem measurePreserving_profileOfScores (n : ℕ) :
   (measurePreserving_rankRowsEquiv n).comp
     (measurePreserving_pi _ _ fun _ ↦
       measurePreserving_rank_of_iid unitScoreLaw (measurable_rankPermutation n)
-        (fun _ hx ↦ rankPermutation_lt_iff hx))
-private def scoreMarkEvent (n : ℕ) : Set (ScoreProfile n × StableMarriage.Matching n) :=
-  {z | IsScoreStable z.1 z.2}
+        (fun _ hx ↦ zc hx))
+private def scoreMarkEvent (n : ℕ) : Set (qA n × StableMarriage.Matching n) :=
+  {z | qi z.1 z.2}
 theorem measurePreserving_scoreAndMark (n : ℕ) :
     MeasurePreserving (Prod.map (@profileOfScores n) id)
       ((continuousScoreLaw n).prod (uniformMarkLaw (StableMarriage.Matching n)))
@@ -336,7 +336,7 @@ theorem score_mark_event_ae_eq (n : ℕ) :
   ((Measure.quasiMeasurePreserving_fst
     (μ := continuousScoreLaw n) (ν := uniformMarkLaw (StableMarriage.Matching n))).ae
       (ae_injective_rows n)).mono fun z hz ↦
-    propext (isStable_profileOfScores_iff hz z.2).symm
+    propext (zP hz z.2).symm
 theorem score_mark_event_mass_eq (n : ℕ) :
     ((continuousScoreLaw n).prod (uniformMarkLaw (StableMarriage.Matching n))) (scoreMarkEvent n) =
     ((StableMarriage.uniformProfile n).toMeasure.prod
@@ -345,7 +345,7 @@ theorem score_mark_event_mass_eq (n : ℕ) :
     ((measurePreserving_scoreAndMark n).measure_preimage
       (measurableSet_stableMarkEvent n).nullMeasurableSet)
 private noncomputable def scoreMarkedLaw (n : ℕ) :
-    Measure (ScoreProfile n × StableMarriage.Matching n) :=
+    Measure (qA n × StableMarriage.Matching n) :=
   markedLaw (continuousScoreLaw n) (scoreMarkEvent n)
 private instance (n : ℕ) : IsProbabilityMeasure (scoreMarkedLaw n) :=
   markedLaw_isProbabilityMeasure (continuousScoreLaw n)
@@ -359,15 +359,15 @@ open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal IncomparableLP
 namespace IncomparableLP
 variable {n : ℕ}
-private def maleSpouseScore (x : ScoreProfile n) (μ : Matching n) (i : Fin n) : ℝ :=
+private def maleSpouseScore (x : qA n) (μ : Matching n) (i : Fin n) : ℝ :=
   x (.inl i) (μ i)
-private def femaleSpouseScore (x : ScoreProfile n) (μ : Matching n) (j : Fin n) : ℝ :=
+private def femaleSpouseScore (x : qA n) (μ : Matching n) (j : Fin n) : ℝ :=
   x (.inr j) (μ.symm j)
 private theorem measurable_scoreCoordinate (r : Fin n ⊕ Fin n) (i : Fin n) :
-    Measurable (fun x : ScoreProfile n ↦ x r i) :=
+    Measurable (fun x : qA n ↦ x r i) :=
   (measurable_pi_apply i).comp (measurable_pi_apply r)
 theorem measurable_maleSpouseScore (μ : Matching n) (i : Fin n) :
-    Measurable (fun x : ScoreProfile n ↦ maleSpouseScore x μ i) :=
+    Measurable (fun x : qA n ↦ maleSpouseScore x μ i) :=
   measurable_scoreCoordinate (.inl i) (μ i)
 theorem ae_unitOpen_scores (n : ℕ) :
     ∀ᵐ x ∂continuousScoreLaw n, ∀ r i, x r i ∈ Ioo (0 : ℝ) 1 := by
@@ -386,27 +386,27 @@ section
 open Filter MeasureTheory Set StableMarriage
 open scoped ENNReal BigOperators Topology
 namespace IncomparableLP
-private def scoreSimplex (n : ℕ) (s : ℝ) : Set (Fin n → ℝ) :=
+private def zX (n : ℕ) (s : ℝ) : Set (Fin n → ℝ) :=
   {y | (∀ i, 0 ≤ y i) ∧ ∑ i, y i ≤ s}
 theorem measurableSet_scoreSimplex (n : ℕ) (s : ℝ) :
-    MeasurableSet (scoreSimplex n s) := by
-  unfold scoreSimplex
+    MeasurableSet (zX n s) := by
+  unfold zX
   rw [ofPred_and, ofPred_forall]
   exact (MeasurableSet.iInter fun i ↦ measurableSet_le measurable_const (measurable_pi_apply i)).inter
     (measurableSet_le (Finset.measurable_sum _ fun i _ ↦ measurable_pi_apply i) measurable_const)
 theorem volume_scoreSimplex (n : ℕ) {s : ℝ} (hs : 0 ≤ s) :
-    volume (scoreSimplex n s) = ENNReal.ofReal (s ^ n / (n.factorial : ℝ)) := by
+    volume (zX n s) = ENNReal.ofReal (s ^ n / (n.factorial : ℝ)) := by
   induction n generalizing s with
   | zero =>
-    simp [scoreSimplex, hs, volume_pi]
+    simp [zX, hs, volume_pi]
   | succ n ih =>
     let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ ℝ) 0
     let S : Set (ℝ × (Fin n → ℝ)) :=
-      {a | 0 ≤ a.1 ∧ a.2 ∈ scoreSimplex n (s - a.1)}
-    have heq : e ⁻¹' S = scoreSimplex (n + 1) s := by
+      {a | 0 ≤ a.1 ∧ a.2 ∈ zX n (s - a.1)}
+    have heq : e ⁻¹' S = zX (n + 1) s := by
       ext y
       simp only [e, MeasurableEquiv.piFinSuccAbove_apply, Fin.insertNthEquiv_symm_apply,
-        Fin.removeNth, Fin.succAbove_zero, Set.mem_preimage, S, scoreSimplex, mem_ofPred_eq,
+        Fin.removeNth, Fin.succAbove_zero, Set.mem_preimage, S, zX, mem_ofPred_eq,
         Fin.forall_fin_succ, Fin.sum_univ_succ]
       exact ⟨fun h ↦ ⟨⟨h.1, h.2.1⟩, by linarith [h.2.2]⟩,
         fun h ↦ ⟨h.1.1, h.1.2, by linarith [h.2]⟩⟩
@@ -424,7 +424,7 @@ theorem volume_scoreSimplex (n : ℕ) {s : ℝ} (hs : 0 ≤ s) :
       · rw [indicator_of_mem ht, ← ih (sub_nonneg.mpr ht.2)]
         congr 1
         ext y
-        change (0 ≤ t ∧ y ∈ scoreSimplex n (s - t)) ↔ y ∈ scoreSimplex n (s - t)
+        change (0 ≤ t ∧ y ∈ zX n (s - t)) ↔ y ∈ zX n (s - t)
         exact and_iff_right ht.1
       · rw [indicator_of_notMem ht]
         have hempty : Prod.mk t ⁻¹' S = ∅ := by
@@ -461,7 +461,7 @@ theorem measurable_spouseAngle (n : ℕ) : Measurable (@spouseAngle n) :=
   measurable_pi_iff.2 fun i ↦ (measurable_pi_apply i).div
     (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
 private noncomputable def spouseAngularLaw (n : ℕ) : Measure (Fin n → ℝ) :=
-  (n.factorial : ℝ≥0∞) • Measure.map spouseAngle (volume.restrict (scoreSimplex n 1))
+  (n.factorial : ℝ≥0∞) • Measure.map spouseAngle (volume.restrict (zX n 1))
 theorem isProbabilityMeasure_spouseAngularLaw (n : ℕ) :
     IsProbabilityMeasure (spouseAngularLaw n) := by
   refine ⟨?_⟩
@@ -482,7 +482,7 @@ private instance (n : ℕ) : SigmaFinite (spouseRadialLaw n) := by
 theorem ae_spouseRadialLaw_pos (n : ℕ) :
     ∀ᵐ s ∂(spouseRadialLaw n), 0 < s := by
   exact (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem measurableSet_Ioi)
-private theorem measurable_spouseTotal (n : ℕ) :
+private theorem zv (n : ℕ) :
     Measurable (fun x : Fin n → ℝ ↦ ∑ i, x i) :=
   Finset.measurable_sum _ fun i _ ↦ measurable_pi_apply i
 private theorem measurableSet_spouseOrthant (n : ℕ) :
@@ -491,14 +491,14 @@ private theorem measurableSet_spouseOrthant (n : ℕ) :
   exact MeasurableSet.iInter fun i ↦ measurableSet_le measurable_const (measurable_pi_apply i)
 theorem ae_spouseAngularLaw {n : ℕ} (hn : 0 < n) :
     ∀ᵐ w ∂(spouseAngularLaw n), (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 := by
-  have hs0 : volume (scoreSimplex n 0) = 0 := by
+  have hs0 : volume (zX n 0) = 0 := by
     rw [volume_scoreSimplex n le_rfl, zero_pow hn.ne', zero_div, ENNReal.ofReal_zero]
   have hu := ae_restrict_mem (μ := (volume : Measure (Fin n → ℝ)))
     (measurableSet_scoreSimplex n 1)
-  have hz : ∀ᵐ x ∂((volume : Measure (Fin n → ℝ)).restrict (scoreSimplex n 1)),
-      x ∉ scoreSimplex n 0 := by
+  have hz : ∀ᵐ x ∂((volume : Measure (Fin n → ℝ)).restrict (zX n 1)),
+      x ∉ zX n 0 := by
     rw [ae_iff]
-    change (volume.restrict (scoreSimplex n 1)) {x | ¬ x ∉ scoreSimplex n 0} = 0
+    change (volume.restrict (zX n 1)) {x | ¬ x ∉ zX n 0} = 0
     simp only [not_not, ofPred_mem_eq]
     rw [Measure.restrict_apply (measurableSet_scoreSimplex n 0)]
     exact le_antisymm ((measure_mono inter_subset_left).trans_eq hs0) zero_le
@@ -507,7 +507,7 @@ theorem ae_spouseAngularLaw {n : ℕ} (hn : 0 < n) :
   rw [ae_map_iff (measurable_spouseAngle n).aemeasurable
     (show MeasurableSet {w : Fin n → ℝ | (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1} from
       (measurableSet_spouseOrthant n).inter
-        (measurableSet_eq_fun (measurable_spouseTotal n) measurable_const))]
+        (measurableSet_eq_fun (zv n) measurable_const))]
   · filter_upwards [hu, hz] with x hx hx0
     have hsum : 0 < ∑ i, x i := lt_of_not_ge fun h ↦ hx0 ⟨hx.1, h⟩
     exact ⟨fun i ↦ div_nonneg (hx.1 i) hsum.le, by
@@ -553,7 +553,7 @@ theorem spouseRadialLaw_Iic {n : ℕ} (hn : 0 < n) (u : ℝ) :
   · have hu' : u ≤ 0 := le_of_not_gt hu
     simp [Ioc_eq_empty_of_le hu', max_eq_right hu', zero_pow hn.ne']
 private def angularSector (n : ℕ) (u : ℝ) (t : Set (Fin n → ℝ)) : Set (Fin n → ℝ) :=
-  scoreSimplex n u ∩ spouseAngle ⁻¹' t
+  zX n u ∩ spouseAngle ⁻¹' t
 private theorem measurableSet_angularSector {n : ℕ} (u : ℝ) {t : Set (Fin n → ℝ)}
     (ht : MeasurableSet t) : MeasurableSet (angularSector n u t) :=
   (measurableSet_scoreSimplex n u).inter (ht.preimage (measurable_spouseAngle n))
@@ -573,7 +573,7 @@ private theorem volume_angularSector {n : ℕ} (u : ℝ) (hu : 0 < u)
     spouseAngle_scale x (inv_ne_zero hu.ne')]
   have hmul : ∀ z : ℝ, u⁻¹ * z ≤ 1 ↔ z ≤ u := fun z ↦ by
     rw [inv_mul_eq_div, div_le_iff₀ hu, one_mul]
-  simp only [scoreSimplex, mem_ofPred_eq, ← Finset.mul_sum, hmul]
+  simp only [zX, mem_ofPred_eq, ← Finset.mul_sum, hmul]
   have hsign : ∀ z : ℝ, 0 ≤ u⁻¹ * z ↔ 0 ≤ z := fun z ↦
     (mul_nonneg_iff_of_pos_left (inv_pos.mpr hu))
   simp only [hsign]
@@ -593,9 +593,9 @@ private theorem volume_angularSector_eq_mul {n : ℕ} (hn : 0 < n) (u : ℝ)
     rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity),
       div_mul_cancel₀ _ hnR'.ne']
   · have hu' : u ≤ 0 := le_of_not_gt hu
-    have hsub : angularSector n u t ⊆ scoreSimplex n 0 :=
+    have hsub : angularSector n u t ⊆ zX n 0 :=
       fun _ hx ↦ ⟨hx.1.1, hx.1.2.trans hu'⟩
-    have h0 : volume (scoreSimplex n 0) = 0 := by
+    have h0 : volume (zX n 0) = 0 := by
       rw [volume_scoreSimplex n le_rfl, zero_pow hn.ne', zero_div, ENNReal.ofReal_zero]
     simp only [max_eq_right hu', zero_pow hn.ne', zero_div, ENNReal.ofReal_zero, zero_mul]
     exact le_antisymm ((measure_mono hsub).trans_eq h0) zero_le
@@ -610,11 +610,11 @@ private theorem measure_angularRay_radius {n : ℕ} (hn : 0 < n)
   have hμ (u : ℝ) : μ (Iic u) = volume (angularSector n u t) := by
     change (Measure.map (fun x : Fin n → ℝ ↦ ∑ i, x i)
       (volume.restrict (angularRay t))) (Iic u) = _
-    rw [Measure.map_apply (measurable_spouseTotal n) measurableSet_Iic,
-      Measure.restrict_apply (measurableSet_Iic.preimage (measurable_spouseTotal n))]
+    rw [Measure.map_apply (zv n) measurableSet_Iic,
+      Measure.restrict_apply (measurableSet_Iic.preimage (zv n))]
     congr 1
     ext x
-    simp only [angularRay, angularSector, scoreSimplex, mem_inter_iff, mem_preimage,
+    simp only [angularRay, angularSector, zX, mem_inter_iff, mem_preimage,
       mem_Iic, mem_ofPred_eq]
     tauto
   have hcdf (u : ℝ) : μ (Iic u) = ν (Iic u) := by
@@ -624,7 +624,7 @@ private theorem measure_angularRay_radius {n : ℕ} (hn : 0 < n)
     rw [hμ]
     exact ne_top_of_le_ne_top (by rw [volume_scoreSimplex n (le_max_right u 0)]; simp)
       (measure_mono fun x hx ↦ ⟨hx.1.1, hx.1.2.trans (le_max_left u 0)⟩ :
-        volume (angularSector n u t) ≤ volume (scoreSimplex n (max u 0)))
+        volume (angularSector n u t) ≤ volume (zX n (max u 0)))
   apply Measure.ext_of_Ioc' μ ν
   · intro a b _
     exact ne_top_of_le_ne_top (hfin b) (measure_mono fun _ hx ↦ hx.2)
@@ -643,11 +643,11 @@ private theorem measure_map_spouseRadialAngular {n : ℕ} (hn : 0 < n) :
   apply Measure.prod_eq
   intro s t hs ht
   have hmeas : Measurable (fun x : Fin n → ℝ ↦ (∑ i, x i, spouseAngle x)) :=
-    (measurable_spouseTotal n).prodMk (measurable_spouseAngle n)
+    (zv n).prodMk (measurable_spouseAngle n)
   rw [Measure.map_apply hmeas (hs.prod ht), Measure.restrict_apply ((hs.prod ht).preimage hmeas)]
   rw [← mul_comm, ← smul_eq_mul, ← Measure.smul_apply, ← measure_angularRay_radius hn ht,
-    Measure.map_apply (measurable_spouseTotal n) hs,
-    Measure.restrict_apply (hs.preimage (measurable_spouseTotal n))]
+    Measure.map_apply (zv n) hs,
+    Measure.restrict_apply (hs.preimage (zv n))]
   congr 1
   ext x
   simp only [mem_inter_iff, mem_preimage, mem_prod, mem_ofPred_eq, angularRay]
@@ -659,7 +659,7 @@ theorem lintegral_spouseRadialAngular {n : ℕ} (hn : 0 < n)
   let decode : ℝ × (Fin n → ℝ) → (Fin n → ℝ) := fun p i ↦ p.1 * p.2 i
   have hdecode : Measurable decode := by unfold decode; fun_prop
   have hpair : Measurable (fun x : Fin n → ℝ ↦ (∑ i, x i, spouseAngle x)) :=
-    (measurable_spouseTotal n).prodMk (measurable_spouseAngle n)
+    (zv n).prodMk (measurable_spouseAngle n)
   rw [← lintegral_prod (fun p ↦ f (decode p)) (hf.comp hdecode).aemeasurable,
     ← measure_map_spouseRadialAngular hn]
   change _ = ∫⁻ z, (f ∘ decode) z ∂(Measure.map (fun x : Fin n → ℝ ↦
@@ -706,43 +706,43 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ}
-private def IsEligibleSuccessor (p : Profile n) (μ : Matching n) (m w : Fin n) : Prop :=
+private def zD (p : Profile n) (μ : Matching n) (m w : Fin n) : Prop :=
   p.manRank m (μ m) < p.manRank m w ∧ p.womanRank w m < p.womanRank w (μ.symm w)
 private structure IsSuccessor (p : Profile n) (μ : Matching n) (m w : Fin n) : Prop where
-  eligible : IsEligibleSuccessor p μ m w
-  min_rank : ∀ w', IsEligibleSuccessor p μ m w' → p.manRank m w ≤ p.manRank m w'
+  eligible : zD p μ m w
+  min_rank : ∀ w', zD p μ m w' → p.manRank m w ≤ p.manRank m w'
 private structure IsExposedRotation (p : Profile n) (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : Prop where
   isCycle : ρ.IsCycle
   successor : ∀ m, ρ m ≠ m → IsSuccessor p μ m (μ (ρ m))
-private def eliminateRotation (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : Matching n :=
+private def qD (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : Matching n :=
   ρ.trans μ
 @[simp] theorem eliminateRotation_apply (μ : Matching n) (ρ : Equiv.Perm (Fin n)) (m : Fin n) :
-    eliminateRotation μ ρ m = μ (ρ m) := rfl
+    qD μ ρ m = μ (ρ m) := rfl
 variable {p : Profile n} {μ : Matching n} {ρ : Equiv.Perm (Fin n)}
 theorem IsSuccessor.unique {m w w' : Fin n}
     (h : IsSuccessor p μ m w) (h' : IsSuccessor p μ m w') : w = w' :=
   (p.manRank m).injective <| le_antisymm (h.min_rank w' h'.eligible) (h'.min_rank w h.eligible)
 theorem IsExposedRotation.manRank_lt_eliminate_of_moved (hρ : IsExposedRotation p μ ρ)
     {m : Fin n} (hm : ρ m ≠ m) :
-    p.manRank m (μ m) < p.manRank m (eliminateRotation μ ρ m) :=
+    p.manRank m (μ m) < p.manRank m (qD μ ρ m) :=
   (hρ.successor m hm).eligible.1
 theorem IsExposedRotation.womanRank_eliminate_le (hρ : IsExposedRotation p μ ρ) (w : Fin n) :
-    p.womanRank w ((eliminateRotation μ ρ).symm w) ≤ p.womanRank w (μ.symm w) :=
-  let ⟨m, hm⟩ := (eliminateRotation μ ρ).surjective w
+    p.womanRank w ((qD μ ρ).symm w) ≤ p.womanRank w (μ.symm w) :=
+  let ⟨m, hm⟩ := (qD μ ρ).surjective w
   have hle : p.womanRank (μ (ρ m)) m ≤ p.womanRank (μ (ρ m)) (ρ m) :=
     if h : ρ m = m then
       (congrArg (p.womanRank (μ (ρ m))) h.symm).le
     else by
       simpa only [Equiv.symm_apply_apply] using (hρ.successor m h).eligible.2.le
-  have htarget : p.womanRank (eliminateRotation μ ρ m)
-        ((eliminateRotation μ ρ).symm (eliminateRotation μ ρ m)) ≤
-      p.womanRank (eliminateRotation μ ρ m) (μ.symm (eliminateRotation μ ρ m)) := by
-    have hinv : (eliminateRotation μ ρ).symm (μ (ρ m)) = m :=
-      (eliminateRotation μ ρ).symm_apply_apply m
+  have htarget : p.womanRank (qD μ ρ m)
+        ((qD μ ρ).symm (qD μ ρ m)) ≤
+      p.womanRank (qD μ ρ m) (μ.symm (qD μ ρ m)) := by
+    have hinv : (qD μ ρ).symm (μ (ρ m)) = m :=
+      (qD μ ρ).symm_apply_apply m
     simpa only [eliminateRotation_apply, hinv, Equiv.symm_apply_apply] using hle
   hm ▸ htarget
 theorem IsExposedRotation.isStable_eliminate (hρ : IsExposedRotation p μ ρ)
-    (hμ : IsStable p μ) : IsStable p (eliminateRotation μ ρ) :=
+    (hμ : IsStable p μ) : IsStable p (qD μ ρ) :=
   fun m w hb ↦
     have hwOld : p.womanRank w m < p.womanRank w (μ.symm w) :=
       hb.2.2.trans_le (hρ.womanRank_eliminate_le w)
@@ -764,27 +764,27 @@ section
 open MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private abbrev ScorePairIndex (n : ℕ) := Fin n × Fin n
-private abbrev DiagonalScorePairs (n : ℕ) := {q : ScorePairIndex n // q.1 = q.2} → ℝ × ℝ
-private abbrev OffDiagonalScorePairs (n : ℕ) := {q : ScorePairIndex n // q.1 ≠ q.2} → ℝ × ℝ
+private abbrev qW (n : ℕ) := Fin n × Fin n
+private abbrev qH (n : ℕ) := {q : qW n // q.1 = q.2} → ℝ × ℝ
+private abbrev zY (n : ℕ) := {q : qW n // q.1 ≠ q.2} → ℝ × ℝ
 private noncomputable def unitScorePairLaw : Measure (ℝ × ℝ) :=
   unitScoreLaw.prod unitScoreLaw
 private instance : IsProbabilityMeasure unitScorePairLaw :=
   inferInstanceAs (IsProbabilityMeasure (unitScoreLaw.prod unitScoreLaw))
-private noncomputable def diagonalScoreLaw (n : ℕ) : Measure (DiagonalScorePairs n) :=
+private noncomputable def diagonalScoreLaw (n : ℕ) : Measure (qH n) :=
   Measure.pi fun _ ↦ unitScorePairLaw
 private instance (n : ℕ) : IsProbabilityMeasure (diagonalScoreLaw n) :=
-  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : {q : ScorePairIndex n // q.1 = q.2} ↦
+  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : {q : qW n // q.1 = q.2} ↦
     unitScorePairLaw))
-private noncomputable def offDiagonalScoreLaw (n : ℕ) : Measure (OffDiagonalScorePairs n) :=
+private noncomputable def offDiagonalScoreLaw (n : ℕ) : Measure (zY n) :=
   Measure.pi fun _ ↦ unitScorePairLaw
 private instance (n : ℕ) : IsProbabilityMeasure (offDiagonalScoreLaw n) :=
-  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : {q : ScorePairIndex n // q.1 ≠ q.2} ↦
+  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : {q : qW n // q.1 ≠ q.2} ↦
     unitScorePairLaw))
 private theorem measurePreserving_scoreUncurry (n : ℕ) :
     MeasurePreserving (MeasurableEquiv.curry (Fin n) (Fin n) ℝ).symm
       (Measure.pi fun _ : Fin n ↦ Measure.pi fun _ : Fin n ↦ unitScoreLaw)
-      (Measure.pi fun _ : ScorePairIndex n ↦ unitScoreLaw) := by
+      (Measure.pi fun _ : qW n ↦ unitScoreLaw) := by
   refine ⟨(MeasurableEquiv.curry (Fin n) (Fin n) ℝ).symm.measurable, ?_⟩
   refine (Measure.pi_eq fun s hs ↦ ?_).symm
   rw [MeasurableEquiv.map_apply]
@@ -795,58 +795,58 @@ private theorem measurePreserving_scoreUncurry (n : ℕ) :
   simp_rw [Measure.pi_pi]
   rw [← Finset.prod_product']
   simp
-private def manScoreIndex {n : ℕ} (μ : Matching n) : ScorePairIndex n ≃ ScorePairIndex n :=
+private def manScoreIndex {n : ℕ} (μ : Matching n) : qW n ≃ qW n :=
   Equiv.prodCongr (Equiv.refl _) μ
-private def womanScoreIndex {n : ℕ} (μ : Matching n) : ScorePairIndex n ≃ ScorePairIndex n :=
+private def womanScoreIndex {n : ℕ} (μ : Matching n) : qW n ≃ qW n :=
   (manScoreIndex μ).trans (Equiv.prodComm _ _)
 private def scorePairEquiv {n : ℕ} (μ : Matching n) :
-    ScoreProfile n ≃ᵐ (ScorePairIndex n → ℝ × ℝ) :=
+    qA n ≃ᵐ (qW n → ℝ × ℝ) :=
   ((MeasurableEquiv.sumPiEquivProdPi (fun _ : Fin n ⊕ Fin n ↦ Fin n → ℝ)).trans
     (((MeasurableEquiv.curry (Fin n) (Fin n) ℝ).symm.trans
-      (MeasurableEquiv.piCongrLeft (fun _ : ScorePairIndex n ↦ ℝ) (manScoreIndex μ).symm)).prodCongr
+      (MeasurableEquiv.piCongrLeft (fun _ : qW n ↦ ℝ) (manScoreIndex μ).symm)).prodCongr
     ((MeasurableEquiv.curry (Fin n) (Fin n) ℝ).symm.trans
-      (MeasurableEquiv.piCongrLeft (fun _ : ScorePairIndex n ↦ ℝ)
+      (MeasurableEquiv.piCongrLeft (fun _ : qW n ↦ ℝ)
         (womanScoreIndex μ).symm)))).trans
-    (MeasurableEquiv.arrowProdEquivProdArrow ℝ ℝ (ScorePairIndex n)).symm
-private theorem scorePairEquiv_apply {n : ℕ} (μ : Matching n) (x : ScoreProfile n)
+    (MeasurableEquiv.arrowProdEquivProdArrow ℝ ℝ (qW n)).symm
+private theorem scorePairEquiv_apply {n : ℕ} (μ : Matching n) (x : qA n)
     (i j : Fin n) :
     scorePairEquiv μ x (i,j) = (x (.inl i) (μ j), x (.inr (μ j)) i) := by
-  change ((MeasurableEquiv.piCongrLeft (fun _ : ScorePairIndex n ↦ ℝ)
+  change ((MeasurableEquiv.piCongrLeft (fun _ : qW n ↦ ℝ)
       (manScoreIndex μ).symm) (fun q ↦ x (.inl q.1) q.2) (i,j),
-    (MeasurableEquiv.piCongrLeft (fun _ : ScorePairIndex n ↦ ℝ)
+    (MeasurableEquiv.piCongrLeft (fun _ : qW n ↦ ℝ)
       (womanScoreIndex μ).symm) (fun q ↦ x (.inr q.1) q.2) (i,j)) = _
   simp [MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast,
     manScoreIndex, womanScoreIndex]
 private theorem measurePreserving_scorePairEquiv {n : ℕ} (μ : Matching n) :
     MeasurePreserving (scorePairEquiv μ) (continuousScoreLaw n)
-      (Measure.pi fun _ : ScorePairIndex n ↦ unitScorePairLaw) := by
-  exact ((measurePreserving_arrowProdEquivProdArrow ℝ ℝ (ScorePairIndex n)
+      (Measure.pi fun _ : qW n ↦ unitScorePairLaw) := by
+  exact ((measurePreserving_arrowProdEquivProdArrow ℝ ℝ (qW n)
     (fun _ ↦ unitScoreLaw) (fun _ ↦ unitScoreLaw)).symm).comp
     ((((measurePreserving_piCongrLeft (fun _ ↦ unitScoreLaw) (manScoreIndex μ).symm).comp
       (measurePreserving_scoreUncurry n)).prod
       ((measurePreserving_piCongrLeft (fun _ ↦ unitScoreLaw) (womanScoreIndex μ).symm).comp
         (measurePreserving_scoreUncurry n))).comp
       (measurePreserving_sumPiEquivProdPi (fun _ ↦ Measure.pi fun _ : Fin n ↦ unitScoreLaw)))
-private def splitScorePairs {n : ℕ} (μ : Matching n) :
-    ScoreProfile n ≃ᵐ DiagonalScorePairs n × OffDiagonalScorePairs n :=
+private def qg {n : ℕ} (μ : Matching n) :
+    qA n ≃ᵐ qH n × zY n :=
   (scorePairEquiv μ).trans
-    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : ScorePairIndex n ↦ ℝ × ℝ)
+    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : qW n ↦ ℝ × ℝ)
       fun q ↦ q.1 = q.2)
 theorem measurePreserving_splitScorePairs {n : ℕ} (μ : Matching n) :
-    MeasurePreserving (splitScorePairs μ) (continuousScoreLaw n)
+    MeasurePreserving (qg μ) (continuousScoreLaw n)
       ((diagonalScoreLaw n).prod (offDiagonalScoreLaw n)) :=
   (measurePreserving_piEquivPiSubtypeProd (fun _ ↦ unitScorePairLaw)
-    fun q : ScorePairIndex n ↦ q.1 = q.2).comp
+    fun q : qW n ↦ q.1 = q.2).comp
     (measurePreserving_scorePairEquiv μ)
-private def diagonalPairAt {n : ℕ} (d : DiagonalScorePairs n) (i : Fin n) : ℝ × ℝ :=
+private def qP {n : ℕ} (d : qH n) (i : Fin n) : ℝ × ℝ :=
   d ⟨(i,i), rfl⟩
-theorem diagonalPairAt_splitScorePairs {n : ℕ} (μ : Matching n) (x : ScoreProfile n)
+theorem diagonalPairAt_splitScorePairs {n : ℕ} (μ : Matching n) (x : qA n)
     (i : Fin n) :
-    diagonalPairAt (splitScorePairs μ x).1 i = (x (.inl i) (μ i), x (.inr (μ i)) i) :=
+    qP (qg μ x).1 i = (x (.inl i) (μ i), x (.inr (μ i)) i) :=
   scorePairEquiv_apply μ x i i
-theorem splitScorePairs_offDiagonal_apply {n : ℕ} (μ : Matching n) (x : ScoreProfile n)
-    (q : {q : ScorePairIndex n // q.1 ≠ q.2}) :
-    (splitScorePairs μ x).2 q =
+theorem splitScorePairs_offDiagonal_apply {n : ℕ} (μ : Matching n) (x : qA n)
+    (q : {q : qW n // q.1 ≠ q.2}) :
+    (qg μ x).2 q =
       (x (.inl q.val.1) (μ q.val.2), x (.inr (μ q.val.2)) q.val.1) :=
   scorePairEquiv_apply μ x q.val.1 q.val.2
 theorem unitScoreLaw_Iio_of_mem_Icc {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
@@ -857,17 +857,17 @@ theorem unitScoreLaw_Iio_of_mem_Icc {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
     exact ⟨fun ⟨hlt, hlo, _⟩ ↦ ⟨hlo, hlt⟩,
       fun ⟨hlo, hlt⟩ ↦ ⟨hlt, hlo, hlt.le.trans hx.2⟩⟩]
   rw [Real.volume_Ico, sub_zero]
-private def nonblockingScoreCell (x y : ℝ) : Set (ℝ × ℝ) :=
+private def zi (x y : ℝ) : Set (ℝ × ℝ) :=
   (Set.Iio x ×ˢ Set.Iio y)ᶜ
-private noncomputable def stableScoreRowLaw {n : ℕ} (d : DiagonalScorePairs n) (i : Fin n) :
+private noncomputable def stableScoreRowLaw {n : ℕ} (d : qH n) (i : Fin n) :
     Measure ({j : Fin n // i ≠ j} → ℝ × ℝ) :=
   Measure.pi fun j ↦ unitScorePairLaw.restrict
-    (nonblockingScoreCell (diagonalPairAt d i).1 (diagonalPairAt d j.val).2)
-private instance {n : ℕ} (d : DiagonalScorePairs n) (i : Fin n) :
+    (zi (qP d i).1 (qP d j.val).2)
+private instance {n : ℕ} (d : qH n) (i : Fin n) :
     IsFiniteMeasure (stableScoreRowLaw d i) :=
   inferInstanceAs (IsFiniteMeasure (Measure.pi fun j : {j : Fin n // i ≠ j} ↦
     unitScorePairLaw.restrict
-      (nonblockingScoreCell (diagonalPairAt d i).1 (diagonalPairAt d j.val).2)))
+      (zi (qP d i).1 (qP d j.val).2)))
 end IncomparableLP
 end
 
@@ -876,10 +876,10 @@ section
 open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal Topology
 namespace IncomparableLP
-private def maleSpouseTotal {n : ℕ} (x : ScoreProfile n) (μ : Matching n) : ℝ :=
+private def maleSpouseTotal {n : ℕ} (x : qA n) (μ : Matching n) : ℝ :=
   ∑ i, maleSpouseScore x μ i
 theorem measurable_maleSpouseTotal {n : ℕ} (μ : Matching n) :
-    Measurable (fun x : ScoreProfile n ↦ maleSpouseTotal x μ) :=
+    Measurable (fun x : qA n ↦ maleSpouseTotal x μ) :=
   Finset.measurable_sum _ fun i _ ↦ measurable_maleSpouseScore μ i
 end IncomparableLP
 end
@@ -892,10 +892,10 @@ namespace IncomparableLP
 private def forwardEligibleScoreCell (x y : ℝ) : Set (ℝ × ℝ) :=
   Ioi x ×ˢ Iio y
 private noncomputable def stableScoreCellLaw (x y : ℝ) : Measure (ℝ × ℝ) :=
-  unitScorePairLaw.restrict (nonblockingScoreCell x y)
+  unitScorePairLaw.restrict (zi x y)
 private instance (x y : ℝ) : IsFiniteMeasure (stableScoreCellLaw x y) :=
   inferInstanceAs (IsFiniteMeasure (unitScorePairLaw.restrict _))
-private def forwardScoreCellFlagEvent (x y : ℝ) (b : Bool) : Set (ℝ × ℝ) :=
+private def zu (x y : ℝ) (b : Bool) : Set (ℝ × ℝ) :=
   if b then forwardEligibleScoreCell x y else (forwardEligibleScoreCell x y)ᶜ
 private noncomputable def forwardScoreCellFlagLaw (x y : ℝ) (b : Bool) : Measure (ℝ × ℝ) :=
   if b then (unitScoreLaw.restrict (Ioi x)).prod (unitScoreLaw.restrict (Iio y))
@@ -906,51 +906,51 @@ private instance (x y : ℝ) (b : Bool) : IsFiniteMeasure (forwardScoreCellFlagL
       (IsFiniteMeasure (unitScoreLaw.prod (unitScoreLaw.restrict (Ici y))))
   · exact inferInstanceAs
       (IsFiniteMeasure ((unitScoreLaw.restrict (Ioi x)).prod (unitScoreLaw.restrict (Iio y))))
-private abbrev OffDiagonalCellIndex (n : ℕ) := {q : ScorePairIndex n // q.1 ≠ q.2}
-private def forwardScoreMaskEvent {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) : Set (OffDiagonalScorePairs n) :=
-  univ.pi fun q ↦ forwardScoreCellFlagEvent
-    (diagonalPairAt d q.val.1).1 (diagonalPairAt d q.val.2).2 (flag q)
-private abbrev ForwardActiveCellIndex {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :=
-  {q : OffDiagonalCellIndex n // flag q = true}
-private abbrev ForwardInactiveCellIndex {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :=
-  {q : OffDiagonalCellIndex n // flag q ≠ true}
-private noncomputable def forwardScoreMaskInactiveLaw {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) :
+private abbrev qB (n : ℕ) := {q : qW n // q.1 ≠ q.2}
+private def forwardScoreMaskEvent {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) : Set (zY n) :=
+  univ.pi fun q ↦ zu
+    (qP d q.val.1).1 (qP d q.val.2).2 (flag q)
+private abbrev zB {n : ℕ} (flag : qB n → Bool) :=
+  {q : qB n // flag q = true}
+private abbrev ForwardInactiveCellIndex {n : ℕ} (flag : qB n → Bool) :=
+  {q : qB n // flag q ≠ true}
+private noncomputable def forwardScoreMaskInactiveLaw {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) :
     Measure (ForwardInactiveCellIndex flag → ℝ × ℝ) :=
   Measure.pi fun q ↦
-    unitScoreLaw.prod (unitScoreLaw.restrict (Ici (diagonalPairAt d q.val.val.2).2))
-private instance {n : ℕ} (d : DiagonalScorePairs n) (flag : OffDiagonalCellIndex n → Bool) :
+    unitScoreLaw.prod (unitScoreLaw.restrict (Ici (qP d q.val.val.2).2))
+private instance {n : ℕ} (d : qH n) (flag : qB n → Bool) :
     IsFiniteMeasure (forwardScoreMaskInactiveLaw d flag) := by
   unfold forwardScoreMaskInactiveLaw
   infer_instance
-private def forwardScoreMaskRevealAndInactive {n : ℕ} (flag : OffDiagonalCellIndex n → Bool)
-    (z : OffDiagonalScorePairs n) :
-    (ForwardActiveCellIndex flag → ℝ) × (ForwardInactiveCellIndex flag → ℝ × ℝ) :=
+private def forwardScoreMaskRevealAndInactive {n : ℕ} (flag : qB n → Bool)
+    (z : zY n) :
+    (zB flag → ℝ) × (ForwardInactiveCellIndex flag → ℝ × ℝ) :=
   (fun q ↦ (z q.val).1, fun q ↦ z q.val)
 theorem measurable_forwardScoreMaskRevealAndInactive {n : ℕ}
-    (flag : OffDiagonalCellIndex n → Bool) :
+    (flag : qB n → Bool) :
     Measurable (forwardScoreMaskRevealAndInactive flag) :=
   (measurable_pi_iff.2 fun q ↦ measurable_fst.comp (measurable_pi_apply q.val)).prodMk
     (measurable_pi_iff.2 fun q ↦ measurable_pi_apply q.val)
-private noncomputable def forwardScoreMaskActiveMaleLaw {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) : Measure (ForwardActiveCellIndex flag → ℝ) :=
+private noncomputable def forwardScoreMaskActiveMaleLaw {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) : Measure (zB flag → ℝ) :=
   Measure.pi fun q ↦
-    unitScoreLaw (Iio (diagonalPairAt d q.val.val.2).2) •
-      unitScoreLaw.restrict (Ioi (diagonalPairAt d q.val.val.1).1)
-private instance {n : ℕ} (d : DiagonalScorePairs n) (flag : OffDiagonalCellIndex n → Bool) :
+    unitScoreLaw (Iio (qP d q.val.val.2).2) •
+      unitScoreLaw.restrict (Ioi (qP d q.val.val.1).1)
+private instance {n : ℕ} (d : qH n) (flag : qB n → Bool) :
     IsFiniteMeasure (forwardScoreMaskActiveMaleLaw d flag) := by
-  have (q : ForwardActiveCellIndex flag) : IsFiniteMeasure
-      (unitScoreLaw (Iio (diagonalPairAt d q.val.val.2).2) •
-        unitScoreLaw.restrict (Ioi (diagonalPairAt d q.val.val.1).1)) :=
+  have (q : zB flag) : IsFiniteMeasure
+      (unitScoreLaw (Iio (qP d q.val.val.2).2) •
+        unitScoreLaw.restrict (Ioi (qP d q.val.val.1).1)) :=
     Measure.smul_finite _ (measure_ne_top _ _)
   unfold forwardScoreMaskActiveMaleLaw
   infer_instance
-private abbrev ForwardInactiveColumnIndex {n : ℕ} (flag : OffDiagonalCellIndex n → Bool)
+private abbrev zr {n : ℕ} (flag : qB n → Bool)
     (j : Fin n) := {q : ForwardInactiveCellIndex flag // q.val.val.2 = j}
-private def forwardInactiveColumnsEquiv {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :
+private def forwardInactiveColumnsEquiv {n : ℕ} (flag : qB n → Bool) :
     (ForwardInactiveCellIndex flag → ℝ × ℝ) ≃ᵐ
-      ((j : Fin n) → ForwardInactiveColumnIndex flag j → ℝ × ℝ) where
+      ((j : Fin n) → zr flag j → ℝ × ℝ) where
   toFun z _ q := z q.val
   invFun z q := z q.val.val.2 ⟨q, rfl⟩
   left_inv _ := rfl
@@ -961,14 +961,14 @@ private def forwardInactiveColumnsEquiv {n : ℕ} (flag : OffDiagonalCellIndex n
   measurable_toFun := measurable_pi_iff.2 fun _ ↦
     measurable_pi_iff.2 fun _ ↦ measurable_pi_apply _
   measurable_invFun := measurable_pi_iff.2 fun q ↦
-    (measurable_pi_apply (⟨q, rfl⟩ : ForwardInactiveColumnIndex flag q.val.val.2)).comp
+    (measurable_pi_apply (⟨q, rfl⟩ : zr flag q.val.val.2)).comp
       (measurable_pi_apply q.val.val.2)
-private noncomputable def forwardScoreMaskInactiveColumnLaw {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) :
-    Measure ((j : Fin n) → ForwardInactiveColumnIndex flag j → ℝ × ℝ) :=
-  Measure.pi fun j : Fin n ↦ Measure.pi fun _ : ForwardInactiveColumnIndex flag j ↦
-    unitScoreLaw.prod (unitScoreLaw.restrict (Ici (diagonalPairAt d j).2))
-private instance {n : ℕ} (d : DiagonalScorePairs n) (flag : OffDiagonalCellIndex n → Bool) :
+private noncomputable def forwardScoreMaskInactiveColumnLaw {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) :
+    Measure ((j : Fin n) → zr flag j → ℝ × ℝ) :=
+  Measure.pi fun j : Fin n ↦ Measure.pi fun _ : zr flag j ↦
+    unitScoreLaw.prod (unitScoreLaw.restrict (Ici (qP d j).2))
+private instance {n : ℕ} (d : qH n) (flag : qB n → Bool) :
     IsFiniteMeasure (forwardScoreMaskInactiveColumnLaw d flag) := by
   unfold forwardScoreMaskInactiveColumnLaw
   infer_instance
@@ -980,10 +980,10 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ : Matching n} {ρ : Equiv.Perm (Fin n)}
-private def swapProfile (p : Profile n) : Profile n :=
+private def zZ (p : Profile n) : Profile n :=
   ⟨p.womanRank, p.manRank⟩
-@[simp] theorem swapProfile_swapProfile (p : Profile n) : swapProfile (swapProfile p) = p := rfl
-theorem isStable_swapProfile_iff : IsStable (swapProfile p) μ.symm ↔ IsStable p μ := by
+@[simp] theorem swapProfile_swapProfile (p : Profile n) : zZ (zZ p) = p := rfl
+theorem zk : IsStable (zZ p) μ.symm ↔ IsStable p μ := by
   constructor
   · intro h m w hb
     exact h w m
@@ -991,20 +991,20 @@ theorem isStable_swapProfile_iff : IsStable (swapProfile p) μ.symm ↔ IsStable
   · intro h w m hb
     refine h m w ⟨fun he ↦ hb.1 ?_, hb.2.2, hb.2.1⟩
     simpa only [Equiv.symm_apply_apply] using (congrArg μ.symm he).symm
-private def reverseRotationCycle (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : Equiv.Perm (Fin n) :=
+private def qh (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : Equiv.Perm (Fin n) :=
   μ.symm.trans (ρ.trans μ)
 theorem eliminateRotation_swap_reverseCycle (μ : Matching n) (ρ : Equiv.Perm (Fin n)) :
-    eliminateRotation (eliminateRotation μ ρ).symm (reverseRotationCycle μ ρ) = μ.symm := by
+    qD (qD μ ρ).symm (qh μ ρ) = μ.symm := by
   ext w
-  simp [reverseRotationCycle, eliminateRotation]
+  simp [qh, qD]
 theorem reverseRotationCycle_swap_reverseCycle (μ : Matching n) (ρ : Equiv.Perm (Fin n)) :
-    reverseRotationCycle (eliminateRotation μ ρ).symm (reverseRotationCycle μ ρ) = ρ := by
+    qh (qD μ ρ).symm (qh μ ρ) = ρ := by
   ext m
-  simp [reverseRotationCycle, eliminateRotation]
+  simp [qh, qD]
 theorem IsExposedRotation.isExposedRotation_swap_eliminate
     (hρ : IsExposedRotation p μ ρ) (hμ : IsStable p μ) :
-    IsExposedRotation (swapProfile p) (eliminateRotation μ ρ).symm
-      (reverseRotationCycle μ ρ) := by
+    IsExposedRotation (zZ p) (qD μ ρ).symm
+      (qh μ ρ) := by
   refine ⟨?_, ?_⟩
   · change (μ * ρ * μ⁻¹).IsCycle
     exact hρ.isCycle.conj
@@ -1013,27 +1013,27 @@ theorem IsExposedRotation.isExposedRotation_swap_eliminate
     have hm : ρ m ≠ m := by
       intro he
       apply hw
-      simp [reverseRotationCycle, he]
+      simp [qh, he]
     have hback : ρ (ρ.symm m) ≠ ρ.symm m := by
       intro he
       have he' : m = ρ.symm m := by simpa only [Equiv.apply_symm_apply] using he
       exact hm ((congrArg ρ he').trans (ρ.apply_symm_apply m))
-    have hnew : (eliminateRotation μ ρ).symm (reverseRotationCycle μ ρ (μ m)) = m := by
-      simp [reverseRotationCycle, eliminateRotation]
-    have hcurrent : (eliminateRotation μ ρ).symm (μ m) = ρ.symm m := by
-      simp [eliminateRotation]
+    have hnew : (qD μ ρ).symm (qh μ ρ (μ m)) = m := by
+      simp [qh, qD]
+    have hcurrent : (qD μ ρ).symm (μ m) = ρ.symm m := by
+      simp [qD]
     constructor
     · have hprev := (hρ.successor (ρ.symm m) hback).eligible.2
       have hwlt : p.womanRank (μ m) (ρ.symm m) < p.womanRank (μ m) m := by
         simpa only [Equiv.apply_symm_apply, Equiv.symm_apply_apply] using hprev
-      simp only [IsEligibleSuccessor, swapProfile, hnew, hcurrent, Equiv.symm_symm,
+      simp only [zD, zZ, hnew, hcurrent, Equiv.symm_symm,
         eliminateRotation_apply]
       exact ⟨hwlt, (hρ.successor m hm).eligible.1⟩
     · intro t ht
-      simp only [IsEligibleSuccessor, swapProfile, hcurrent, Equiv.symm_symm,
+      simp only [zD, zZ, hcurrent, Equiv.symm_symm,
         eliminateRotation_apply] at ht
-      change p.womanRank (μ m) ((eliminateRotation μ ρ).symm
-        (reverseRotationCycle μ ρ (μ m))) ≤ p.womanRank (μ m) t
+      change p.womanRank (μ m) ((qD μ ρ).symm
+        (qh μ ρ (μ m))) ≤ p.womanRank (μ m) t
       rw [hnew]
       by_contra hbad
       
@@ -1042,7 +1042,7 @@ theorem IsExposedRotation.isExposedRotation_swap_eliminate
         (ne_of_lt hwbad) (congrArg (p.womanRank (μ m)) (μ.injective he))
       have hnot : ¬ p.manRank t (μ m) < p.manRank t (μ t) := fun ht' ↦
         hμ t (μ m) ⟨hne, ht', by simpa only [Equiv.symm_apply_apply] using hwbad⟩
-      have hf : IsEligibleSuccessor p μ t (μ m) :=
+      have hf : zD p μ t (μ m) :=
         ⟨lt_of_le_of_ne (le_of_not_gt hnot) (fun he ↦ hne ((p.manRank t).injective he)),
           by simpa only [Equiv.symm_apply_apply] using hwbad⟩
       by_cases htfix : ρ t = t
@@ -1126,14 +1126,14 @@ theorem IsExposedRotation.disjoint_moved (hρ : IsExposedRotation p μ ρ)
   exact hne (eq_of_common_moved hρ hσ hm hs)
 theorem IsExposedRotation.persist_eliminate (hρ : IsExposedRotation p μ ρ)
     (hσ : IsExposedRotation p μ σ) (hne : ρ ≠ σ) :
-    IsExposedRotation p (eliminateRotation μ σ) ρ := by
+    IsExposedRotation p (qD μ σ) ρ := by
   refine ⟨hρ.isCycle, fun m hm ↦ ?_⟩
-  let μ' := eliminateRotation μ σ
+  let μ' := qD μ σ
   have hold : μ' m = μ m := congrArg μ (hρ.disjoint_moved hσ hne m hm)
   have hnext : μ' (ρ m) = μ (ρ m) :=
     congrArg μ (hρ.disjoint_moved hσ hne (ρ m) (moved_image hm))
   have hs := hρ.successor m hm
-  have helig : IsEligibleSuccessor p μ' m (μ' (ρ m)) := by
+  have helig : zD p μ' m (μ' (ρ m)) := by
     refine ⟨?_, ?_⟩
     · simpa only [hold, hnext] using hs.eligible.1
     · rw [Equiv.symm_apply_apply, hnext]
@@ -1141,14 +1141,14 @@ theorem IsExposedRotation.persist_eliminate (hρ : IsExposedRotation p μ ρ)
   refine ⟨helig, fun w hw ↦ ?_⟩
   have hman : p.manRank m (μ' m) < p.manRank m w := hw.1
   rw [hold] at hman
-  have hbefore : IsEligibleSuccessor p μ m w :=
+  have hbefore : zD p μ m w :=
     ⟨hman, hw.2.trans_le (hσ.womanRank_eliminate_le w)⟩
   change p.manRank m (μ' (ρ m)) ≤ p.manRank m w
   rw [hnext]
   exact hs.min_rank w hbefore
 theorem IsExposedRotation.eliminate_comm (hρ : IsExposedRotation p μ ρ)
     (hσ : IsExposedRotation p μ σ) (hne : ρ ≠ σ) :
-    eliminateRotation (eliminateRotation μ ρ) σ = eliminateRotation (eliminateRotation μ σ) ρ := by
+    qD (qD μ ρ) σ = qD (qD μ σ) ρ := by
   apply Equiv.ext
   intro m
   simp only [eliminateRotation_apply]
@@ -1169,10 +1169,10 @@ open StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
 variable {n : ℕ}
-private def MenWeaklyPrefer (p : Profile n) (μ ν : Matching n) : Prop :=
+private def qt (p : Profile n) (μ ν : Matching n) : Prop :=
   ∀ m, p.manRank m (μ m) ≤ p.manRank m (ν m)
-private def IsManOptimal (p : Profile n) (μ : Matching n) : Prop :=
-  IsStable p μ ∧ ∀ ν, IsStable p ν → MenWeaklyPrefer p μ ν
+private def qG (p : Profile n) (μ : Matching n) : Prop :=
+  IsStable p μ ∧ ∀ ν, IsStable p ν → qt p μ ν
 private def betterPartner (p : Profile n) (μ ν : Matching n) (m : Fin n) : Fin n :=
   if p.manRank m (μ m) ≤ p.manRank m (ν m) then μ m else ν m
 private theorem betterPartner_spec (p : Profile n) (μ ν : Matching n) (m : Fin n) :
@@ -1230,11 +1230,11 @@ theorem exists_stable_manRank_min {p : Profile n} {μ ν : Matching n}
   have hinj := betterPartner_injective hμ hν
   let τ : Matching n := Equiv.ofBijective (betterPartner p μ ν)
     ⟨hinj, Finite.surjective_of_injective hinj⟩
-  have hleft : MenWeaklyPrefer p τ μ := fun m ↦ (betterPartner_spec p μ ν m).2.1
-  have hright : MenWeaklyPrefer p τ ν := fun m ↦ (betterPartner_spec p μ ν m).2.2
+  have hleft : qt p τ μ := fun m ↦ (betterPartner_spec p μ ν m).2.1
+  have hright : qt p τ ν := fun m ↦ (betterPartner_spec p μ ν m).2.2
   refine ⟨τ, ?_, fun m ↦ ?_⟩
   · intro m w hb
-    have conflict (σ : Matching n) (hσ : IsStable p σ) (hpref : MenWeaklyPrefer p τ σ)
+    have conflict (σ : Matching n) (hσ : IsStable p σ) (hpref : qt p τ σ)
         (hsource : τ (τ.symm w) = σ (τ.symm w)) : False := by
       have hhusband : σ.symm w = τ.symm w :=
         (Equiv.symm_apply_eq σ).2 ((τ.apply_symm_apply w).symm.trans hsource)
@@ -1253,7 +1253,7 @@ theorem exists_stable_manRank_min {p : Profile n} {μ ν : Matching n}
       exact (min_eq_right hle).symm
 theorem exists_stable_menWeaklyPrefer {p : Profile n} {μ ν : Matching n}
     (hμ : IsStable p μ) (hν : IsStable p ν) :
-    ∃ τ, IsStable p τ ∧ MenWeaklyPrefer p τ μ ∧ MenWeaklyPrefer p τ ν := by
+    ∃ τ, IsStable p τ ∧ qt p τ μ ∧ qt p τ ν := by
   obtain ⟨τ, hτ, hmin⟩ := exists_stable_manRank_min hμ hν
   exact ⟨τ, hτ, fun m ↦ (hmin m).le.trans (min_le_left _ _),
     fun m ↦ (hmin m).le.trans (min_le_right _ _)⟩
@@ -1296,7 +1296,7 @@ theorem exists_stable_manRank_max {p : Profile n} {μ ν : Matching n}
 private def manOptimal_totalManRank (p : Profile n) (μ : Matching n) : ℕ :=
   ∑ m : Fin n, (p.manRank m (μ m)).val
 theorem exists_manOptimal_of_exists_stable {p : Profile n}
-    (h : ∃ μ, IsStable p μ) : ∃ μ, IsManOptimal p μ := by
+    (h : ∃ μ, IsStable p μ) : ∃ μ, qG p μ := by
   classical
   let st : Finset (Matching n) := Finset.univ.filter (IsStable p)
   obtain ⟨s, hs⟩ := h
@@ -1369,7 +1369,7 @@ namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ ν : Matching n}
 private theorem target_partner_eligible (hν : IsStable p ν)
     (hle : ∀ i, p.manRank i (μ i) ≤ p.manRank i (ν i))
-    {m : Fin n} (hm : μ m ≠ ν m) : IsEligibleSuccessor p μ m (ν m) :=
+    {m : Fin n} (hm : μ m ≠ ν m) : zD p μ m (ν m) :=
   let j := μ.symm (ν m)
   have hjμ : μ j = ν m := μ.apply_symm_apply _
   have hjm : j ≠ m := fun h ↦ hm ((congrArg μ h).symm.trans hjμ)
@@ -1383,7 +1383,7 @@ private theorem target_partner_eligible (hν : IsStable p ν)
   ⟨lt_of_le_of_ne (hle m) ((p.manRank m).injective.ne hm),
     lt_of_le_of_ne (le_of_not_gt hw) ((p.womanRank (ν m)).injective.ne hjm.symm)⟩
 private theorem successor_husband_moves (hν : IsStable p ν) {m w : Fin n}
-    (hw : IsEligibleSuccessor p μ m w) (hbound : p.manRank m w ≤ p.manRank m (ν m)) :
+    (hw : zD p μ m w) (hbound : p.manRank m w ≤ p.manRank m (ν m)) :
     μ (μ.symm w) ≠ ν (μ.symm w) :=
   let j := μ.symm w
   have hjμ : μ j = w := μ.apply_symm_apply w
@@ -1402,11 +1402,11 @@ theorem exists_successor_towards_target (_hμ : IsStable p μ) (hν : IsStable p
     ∃ j : Fin n, IsSuccessor p μ m (μ j) ∧ μ j ≠ ν j ∧
       p.manRank m (μ j) ≤ p.manRank m (ν m) := by
   classical
-  let candidates := Finset.univ.filter (IsEligibleSuccessor p μ m)
+  let candidates := Finset.univ.filter (zD p μ m)
   have htarget : ν m ∈ candidates :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, target_partner_eligible hν hle hm⟩
   obtain ⟨w, hw, hmin⟩ := candidates.exists_min_image (p.manRank m) ⟨ν m, htarget⟩
-  have heligible : IsEligibleSuccessor p μ m w := (Finset.mem_filter.mp hw).2
+  have heligible : zD p μ m w := (Finset.mem_filter.mp hw).2
   have hsuccessor : IsSuccessor p μ m w :=
     ⟨heligible, fun v hv ↦ hmin v (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv⟩)⟩
   have hbound : p.manRank m w ≤ p.manRank m (ν m) := hmin (ν m) htarget
@@ -1428,7 +1428,7 @@ private inductive RotationSequence (p : Profile n) :
   | nil {μ : Matching n} (hμ : IsStable p μ) : RotationSequence p μ [] μ
   | cons {μ ν : Matching n} {ρ : Equiv.Perm (Fin n)} {rs : List (Equiv.Perm (Fin n))}
       (hμ : IsStable p μ) (hρ : IsExposedRotation p μ ρ)
-      (rest : RotationSequence p (eliminateRotation μ ρ) rs ν) :
+      (rest : RotationSequence p (qD μ ρ) rs ν) :
       RotationSequence p μ (ρ :: rs) ν
 private def totalManRank (p : Profile n) (μ : Matching n) : ℕ :=
   ∑ m : Fin n, (p.manRank m (μ m) : ℕ)
@@ -1438,8 +1438,8 @@ private theorem totalManRank_le {μ ν : Matching n}
   Finset.sum_le_sum fun m _ ↦ hle m
 private theorem totalManRank_lt_eliminate {μ : Matching n} {ρ : Equiv.Perm (Fin n)}
     (hρ : IsExposedRotation p μ ρ) :
-    totalManRank p μ < totalManRank p (eliminateRotation μ ρ) :=
-  have hle (m : Fin n) : p.manRank m (μ m) ≤ p.manRank m (eliminateRotation μ ρ m) :=
+    totalManRank p μ < totalManRank p (qD μ ρ) :=
+  have hle (m : Fin n) : p.manRank m (μ m) ≤ p.manRank m (qD μ ρ m) :=
     if hm : ρ m = m then
       le_of_eq (by simp only [eliminateRotation_apply, hm])
     else (hρ.manRank_lt_eliminate_of_moved hm).le
@@ -1447,8 +1447,8 @@ private theorem totalManRank_lt_eliminate {μ : Matching n} {ρ : Equiv.Perm (Fi
   Finset.sum_lt_sum (fun i _ ↦ hle i)
     ⟨m, Finset.mem_univ m, hρ.manRank_lt_eliminate_of_moved hm⟩
 theorem exists_exposedRotation_towards_target {μ ν : Matching n}
-    (hμ : IsStable p μ) (hν : IsStable p ν) (hle : MenWeaklyPrefer p μ ν) (hne : μ ≠ ν) :
-    ∃ ρ, IsExposedRotation p μ ρ ∧ MenWeaklyPrefer p (eliminateRotation μ ρ) ν := by
+    (hμ : IsStable p μ) (hν : IsStable p ν) (hle : qt p μ ν) (hne : μ ≠ ν) :
+    ∃ ρ, IsExposedRotation p μ ρ ∧ qt p (qD μ ρ) ν := by
   classical
   obtain ⟨m, hm⟩ : ∃ m, μ m ≠ ν m := by
     simpa only [not_forall] using mt (fun h : ∀ i, μ i = ν i ↦ Equiv.ext h) hne
@@ -1472,13 +1472,13 @@ theorem exists_exposedRotation_towards_target {μ ν : Matching n}
     · obtain ⟨ha, hρ⟩ := hedge i hi
       simpa only [eliminateRotation_apply, hρ] using hbound ⟨i, ha⟩
 theorem exists_rotationSequence_of_menWeaklyPrefer {μ ν : Matching n}
-    (hμ : IsStable p μ) (hν : IsStable p ν) (hle : MenWeaklyPrefer p μ ν) :
+    (hμ : IsStable p μ) (hν : IsStable p ν) (hle : qt p μ ν) :
     ∃ rs, RotationSequence p μ rs ν := by
   classical
   let gap := fun σ : Matching n ↦ totalManRank p ν - totalManRank p σ
   refine (measure gap).wf.induction
     (C := fun σ ↦ IsStable p σ →
-      MenWeaklyPrefer p σ ν →
+      qt p σ ν →
       ∃ rs, RotationSequence p σ rs ν) μ ?_ hμ hle
   intro σ ih hσ hσν
   by_cases h : σ = ν
@@ -1486,13 +1486,13 @@ theorem exists_rotationSequence_of_menWeaklyPrefer {μ ν : Matching n}
   · obtain ⟨ρ, hρ, hnext⟩ := exists_exposedRotation_towards_target hσ hν hσν h
     have hinc := totalManRank_lt_eliminate hρ
     have hbound := totalManRank_le hnext
-    have hdrop : gap (eliminateRotation σ ρ) < gap σ := by
+    have hdrop : gap (qD σ ρ) < gap σ := by
       dsimp only [gap]
       omega
     obtain ⟨rs, hrs⟩ := ih _ hdrop (hρ.isStable_eliminate hσ) hnext
     exact ⟨ρ :: rs, .cons hσ hρ hrs⟩
-theorem exists_rotationSequence_of_manOptimal {μ ν : Matching n}
-    (hopt : IsManOptimal p μ) (hν : IsStable p ν) :
+theorem zJ {μ ν : Matching n}
+    (hopt : qG p μ) (hν : IsStable p ν) :
     ∃ rs, RotationSequence p μ rs ν :=
   exists_rotationSequence_of_menWeaklyPrefer hopt.1 hν (hopt.2 ν hν)
 end IncomparableLP
@@ -1506,22 +1506,22 @@ variable {n : ℕ} {p : Profile n}
 private structure RotationLabel (n : ℕ) where
   cycle : Equiv.Perm (Fin n)
   oldPartner : Fin n → Option (Fin n)
-private def rotationLabel (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : RotationLabel n :=
+private def zR (μ : Matching n) (ρ : Equiv.Perm (Fin n)) : RotationLabel n :=
   ⟨ρ, fun m ↦ if ρ m = m then none else some (μ m)⟩
-private def rotationLabels : Matching n → List (Equiv.Perm (Fin n)) → List (RotationLabel n)
+private def qR : Matching n → List (Equiv.Perm (Fin n)) → List (RotationLabel n)
   | _, [] => []
-  | μ, ρ :: rs => rotationLabel μ ρ :: rotationLabels (eliminateRotation μ ρ) rs
+  | μ, ρ :: rs => zR μ ρ :: qR (qD μ ρ) rs
 theorem rotationLabel_eliminate_of_fixes {μ : Matching n} {ρ σ : Equiv.Perm (Fin n)}
     (hfix : ∀ m, ρ m ≠ m → σ m = m) :
-    rotationLabel (eliminateRotation μ σ) ρ = rotationLabel μ ρ := by
-  unfold rotationLabel
+    zR (qD μ σ) ρ = zR μ ρ := by
+  unfold zR
   congr 1
   funext m
   by_cases hm : ρ m = m
   · simp [hm]
   · simp [hm, hfix m hm]
 theorem RotationSequence.menWeaklyPrefer {μ ν : Matching n} {rs : List (Equiv.Perm (Fin n))}
-    (h : RotationSequence p μ rs ν) : MenWeaklyPrefer p μ ν := by
+    (h : RotationSequence p μ rs ν) : qt p μ ν := by
   induction h with
   | nil => exact fun _ ↦ le_rfl
   | @cons μ ν ρ rs hμ hρ rest ih =>
@@ -1531,7 +1531,7 @@ theorem RotationSequence.menWeaklyPrefer {μ ν : Matching n} {rs : List (Equiv.
     · exact (hρ.manRank_lt_eliminate_of_moved hm).le.trans (ih m)
 theorem IsExposedRotation.partner_ne_of_moved_of_rotationSequence {μ ν : Matching n}
     {ρ : Equiv.Perm (Fin n)} {rs : List (Equiv.Perm (Fin n))}
-    (hρ : IsExposedRotation p μ ρ) (hpath : RotationSequence p (eliminateRotation μ ρ) rs ν)
+    (hρ : IsExposedRotation p μ ρ) (hpath : RotationSequence p (qD μ ρ) rs ν)
     {m : Fin n} (hm : ρ m ≠ m) : μ m ≠ ν m :=
   fun he ↦ ((hρ.manRank_lt_eliminate_of_moved hm).trans_le
     (hpath.menWeaklyPrefer m)).ne (congrArg (p.manRank m) he)
@@ -1547,9 +1547,9 @@ theorem RotationSequence.pull_rotation_to_front {μ ν : Matching n}
     {rs : List (Equiv.Perm (Fin n))} (hpath : RotationSequence p μ rs ν)
     {ρ : Equiv.Perm (Fin n)} (hρ : IsExposedRotation p μ ρ)
     {m : Fin n} (hm : ρ m ≠ m) (hend : μ m ≠ ν m) :
-    ∃ ts, RotationSequence p (eliminateRotation μ ρ) ts ν ∧
-      (rotationLabels μ rs).Perm
-        (rotationLabel μ ρ :: rotationLabels (eliminateRotation μ ρ) ts) := by
+    ∃ ts, RotationSequence p (qD μ ρ) ts ν ∧
+      (qR μ rs).Perm
+        (zR μ ρ :: qR (qD μ ρ) ts) := by
   classical
   induction hpath generalizing ρ with
   | nil _ => exact (hend rfl).elim
@@ -1557,23 +1557,23 @@ theorem RotationSequence.pull_rotation_to_front {μ ν : Matching n}
     by_cases h : ρ = σ
     · subst σ
       exact ⟨rs, htail, List.Perm.refl _⟩
-    · have hend' : eliminateRotation μ σ m ≠ ν m := by
+    · have hend' : qD μ σ m ≠ ν m := by
         simpa only [eliminateRotation_apply, hρ.disjoint_moved hσ h m hm] using hend
       obtain ⟨ts, hts, hp⟩ := ih (hρ.persist_eliminate hσ h) hm hend'
       have hc := hρ.eliminate_comm hσ h
-      have hts' : RotationSequence p (eliminateRotation (eliminateRotation μ ρ) σ) ts ν :=
+      have hts' : RotationSequence p (qD (qD μ ρ) σ) ts ν :=
         hc.symm ▸ hts
       have hlρ := rotationLabel_eliminate_of_fixes (μ := μ) (hρ.disjoint_moved hσ h)
       have hrev : σ ≠ ρ := Ne.symm h
       have hlσ := rotationLabel_eliminate_of_fixes (μ := μ) (hσ.disjoint_moved hρ hrev)
       refine ⟨σ :: ts, .cons (hρ.isStable_eliminate hμ) (hσ.persist_eliminate hρ hrev) hts', ?_⟩
-      simp only [rotationLabels, hlσ, hc]
+      simp only [qR, hlσ, hc]
       rw [hlρ] at hp
       exact (List.Perm.cons _ hp).trans (List.Perm.swap _ _ _)
 theorem RotationSequence.rotationLabels_perm {μ ν : Matching n}
     {rs ss : List (Equiv.Perm (Fin n))}
     (h : RotationSequence p μ rs ν) (h' : RotationSequence p μ ss ν) :
-    (rotationLabels μ rs).Perm (rotationLabels μ ss) := by
+    (qR μ rs).Perm (qR μ ss) := by
   induction h generalizing ss with
   | nil _ =>
     cases h' with
@@ -1598,9 +1598,9 @@ private def rotationLabelNewPartner (r : RotationLabel n) (m : Fin n) : Option (
   r.oldPartner (r.cycle m)
 theorem rotationLabelNewPartner_eq {μ : Matching n} {ρ : Equiv.Perm (Fin n)}
     {m : Fin n} (hm : ρ m ≠ m) :
-    rotationLabelNewPartner (rotationLabel μ ρ) m = some (eliminateRotation μ ρ m) := by
+    rotationLabelNewPartner (zR μ ρ) m = some (qD μ ρ m) := by
   have hnext : ρ (ρ m) ≠ ρ m := fun h ↦ hm (ρ.injective h)
-  simp [rotationLabelNewPartner, rotationLabel, eliminateRotation_apply, hnext]
+  simp [rotationLabelNewPartner, zR, eliminateRotation_apply, hnext]
 namespace RotationSequence
 variable {μ ν τ : Matching n} {rs ss : List (Equiv.Perm (Fin n))}
 theorem isStable_end (h : RotationSequence p μ rs ν) : IsStable p ν := by
@@ -1613,12 +1613,12 @@ theorem append (h : RotationSequence p μ rs ν) (k : RotationSequence p ν ss �
   | nil _ => exact k
   | cons hμ hρ _ ih => exact .cons hμ hρ (ih k)
 theorem rotationLabels_append (h : RotationSequence p μ rs ν) :
-    rotationLabels μ (rs ++ ss) = rotationLabels μ rs ++ rotationLabels ν ss := by
+    qR μ (rs ++ ss) = qR μ rs ++ qR ν ss := by
   induction h with
   | nil _ => rfl
-  | cons _ _ _ ih => simp only [List.cons_append, rotationLabels, ih]
+  | cons _ _ _ ih => simp only [List.cons_append, qR, ih]
 theorem label_moves_someone (h : RotationSequence p μ rs ν)
-    {r : RotationLabel n} (hr : r ∈ rotationLabels μ rs) : ∃ m, r.cycle m ≠ m := by
+    {r : RotationLabel n} (hr : r ∈ qR μ rs) : ∃ m, r.cycle m ≠ m := by
   induction h with
   | nil _ => exact (List.not_mem_nil hr).elim
   | cons _ hρ _ ih =>
@@ -1627,7 +1627,7 @@ theorem label_moves_someone (h : RotationSequence p μ rs ν)
       exact ⟨m, hm⟩
     · exact ih hr
 theorem label_rank_bounds (h : RotationSequence p μ rs ν)
-    {r : RotationLabel n} (hr : r ∈ rotationLabels μ rs)
+    {r : RotationLabel n} (hr : r ∈ qR μ rs)
     {m : Fin n} (hm : r.cycle m ≠ m) :
     ∃ old new, r.oldPartner m = some old ∧ rotationLabelNewPartner r m = some new ∧
       p.manRank m (μ m) ≤ p.manRank m old ∧ p.manRank m old < p.manRank m new ∧
@@ -1636,15 +1636,15 @@ theorem label_rank_bounds (h : RotationSequence p μ rs ν)
   | nil _ => exact (List.not_mem_nil hr).elim
   | @cons μ ν ρ rs hμ hρ rest ih =>
     rcases List.mem_cons.mp hr with rfl | hr
-    · refine ⟨μ m, eliminateRotation μ ρ m, ?_, rotationLabelNewPartner_eq hm,
+    · refine ⟨μ m, qD μ ρ m, ?_, rotationLabelNewPartner_eq hm,
         le_rfl, hρ.manRank_lt_eliminate_of_moved hm, rest.menWeaklyPrefer m⟩
-      simp [rotationLabel, show ρ m ≠ m from hm]
+      simp [zR, show ρ m ≠ m from hm]
     · obtain ⟨old, new, hold, hnew, hle, hlt, hend⟩ := ih hr
-      have hstep : RotationSequence p μ [ρ] (eliminateRotation μ ρ) :=
+      have hstep : RotationSequence p μ [ρ] (qD μ ρ) :=
         .cons hμ hρ (.nil (hρ.isStable_eliminate hμ))
       exact ⟨old, new, hold, hnew, (hstep.menWeaklyPrefer m).trans hle, hlt, hend⟩
 theorem partner_eq_or_label_newPartner (h : RotationSequence p μ rs ν) (m : Fin n) :
-    μ m = ν m ∨ ∃ r, r ∈ rotationLabels μ rs ∧ r.cycle m ≠ m ∧
+    μ m = ν m ∨ ∃ r, r ∈ qR μ rs ∧ r.cycle m ≠ m ∧
       rotationLabelNewPartner r m = some (ν m) := by
   induction h with
   | nil _ => exact Or.inl rfl
@@ -1652,28 +1652,28 @@ theorem partner_eq_or_label_newPartner (h : RotationSequence p μ rs ν) (m : Fi
     rcases ih with he | ⟨r, hr, hm, hnew⟩
     · by_cases hm : ρ m = m
       · exact Or.inl (by simpa only [eliminateRotation_apply, hm] using he)
-      · exact Or.inr ⟨rotationLabel μ ρ, List.mem_cons_self, hm,
+      · exact Or.inr ⟨zR μ ρ, List.mem_cons_self, hm,
           (rotationLabelNewPartner_eq hm).trans (congrArg some he)⟩
     · exact Or.inr ⟨r, List.mem_cons_of_mem _ hr, hm, hnew⟩
 theorem separating_prefix (h : RotationSequence p μ rs ν) {a b : RotationLabel n}
-    (hne : a ≠ b) (hmem : a ∈ rotationLabels μ rs ∨ b ∈ rotationLabels μ rs) :
+    (hne : a ≠ b) (hmem : a ∈ qR μ rs ∨ b ∈ qR μ rs) :
     ∃ τ ts, RotationSequence p μ ts τ ∧
-      ((a ∈ rotationLabels μ ts ∧ b ∉ rotationLabels μ ts) ∨
-        (b ∈ rotationLabels μ ts ∧ a ∉ rotationLabels μ ts)) := by
+      ((a ∈ qR μ ts ∧ b ∉ qR μ ts) ∨
+        (b ∈ qR μ ts ∧ a ∉ qR μ ts)) := by
   classical
   induction h with
   | nil _ => exact (hmem.elim (List.not_mem_nil ·) (List.not_mem_nil ·)).elim
   | @cons μ _ ρ _ hμ hρ _ ih =>
-    have hstep : RotationSequence p μ [ρ] (eliminateRotation μ ρ) :=
+    have hstep : RotationSequence p μ [ρ] (qD μ ρ) :=
       .cons hμ hρ (.nil (hρ.isStable_eliminate hμ))
-    by_cases ha : rotationLabel μ ρ = a
-    · exact ⟨_, _, hstep, Or.inl (by simp [rotationLabels, ha, Ne.symm hne])⟩
-    · by_cases hb : rotationLabel μ ρ = b
-      · exact ⟨_, _, hstep, Or.inr (by simp [rotationLabels, hb, hne])⟩
-      · simp only [rotationLabels, List.mem_cons, Ne.symm ha, Ne.symm hb, false_or] at hmem
+    by_cases ha : zR μ ρ = a
+    · exact ⟨_, _, hstep, Or.inl (by simp [qR, ha, Ne.symm hne])⟩
+    · by_cases hb : zR μ ρ = b
+      · exact ⟨_, _, hstep, Or.inr (by simp [qR, hb, hne])⟩
+      · simp only [qR, List.mem_cons, Ne.symm ha, Ne.symm hb, false_or] at hmem
         obtain ⟨τ, ts, hts, hsep⟩ := ih hmem
         exact ⟨τ, ρ :: ts, .cons hμ hρ hts, by
-          simpa only [rotationLabels, List.mem_cons, Ne.symm ha, Ne.symm hb, false_or]⟩
+          simpa only [qR, List.mem_cons, Ne.symm ha, Ne.symm hb, false_or]⟩
 end RotationSequence
 end IncomparableLP
 end
@@ -1683,8 +1683,8 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ : Matching n}
-private def Rotation (p : Profile n) (μ₀ : Matching n) :=
-  {r : RotationLabel n // ∃ ν rs, RotationSequence p μ₀ rs ν ∧ r ∈ rotationLabels μ₀ rs}
+private def qI (p : Profile n) (μ₀ : Matching n) :=
+  {r : RotationLabel n // ∃ ν rs, RotationSequence p μ₀ rs ν ∧ r ∈ qR μ₀ rs}
 private instance : Finite (RotationLabel n) :=
   Finite.of_injective (fun r : RotationLabel n ↦ (r.cycle, r.oldPartner)) (by
     intro a b h
@@ -1692,24 +1692,24 @@ private instance : Finite (RotationLabel n) :=
     cases b
     cases h
     rfl)
-private instance : Finite (Rotation p μ₀) :=
+private instance : Finite (qI p μ₀) :=
   Finite.of_injective Subtype.val Subtype.val_injective
-private def eliminatedRotations (p : Profile n) (μ₀ ν : Matching n) : Set (Rotation p μ₀) :=
-  {r | ∃ rs, RotationSequence p μ₀ rs ν ∧ r.val ∈ rotationLabels μ₀ rs}
+private def qC (p : Profile n) (μ₀ ν : Matching n) : Set (qI p μ₀) :=
+  {r | ∃ rs, RotationSequence p μ₀ rs ν ∧ r.val ∈ qR μ₀ rs}
 theorem RotationSequence.mem_eliminatedRotations_iff {ν : Matching n}
     {rs : List (Equiv.Perm (Fin n))} (h : RotationSequence p μ₀ rs ν)
-    {r : Rotation p μ₀} :
-    r ∈ eliminatedRotations p μ₀ ν ↔ r.val ∈ rotationLabels μ₀ rs :=
+    {r : qI p μ₀} :
+    r ∈ qC p μ₀ ν ↔ r.val ∈ qR μ₀ rs :=
   ⟨fun ⟨_, hs, hr⟩ ↦ (hs.rotationLabels_perm h).mem_iff.mp hr, fun hr ↦ ⟨rs, h, hr⟩⟩
 theorem eliminatedRotations_start (h : IsStable p μ₀) :
-    eliminatedRotations p μ₀ μ₀ = ∅ := by
+    qC p μ₀ μ₀ = ∅ := by
   ext r
-  simp only [(RotationSequence.nil h).mem_eliminatedRotations_iff, rotationLabels,
+  simp only [(RotationSequence.nil h).mem_eliminatedRotations_iff, qR,
     List.not_mem_nil, Set.notMem_empty]
-private def Rotation.IsPrerequisite (r s : Rotation p μ₀) : Prop :=
-  ∀ ν, s ∈ eliminatedRotations p μ₀ ν → r ∈ eliminatedRotations p μ₀ ν
-private instance : PartialOrder (Rotation p μ₀) where
-  le := Rotation.IsPrerequisite
+private def qI.IsPrerequisite (r s : qI p μ₀) : Prop :=
+  ∀ ν, s ∈ qC p μ₀ ν → r ∈ qC p μ₀ ν
+private instance : PartialOrder (qI p μ₀) where
+  le := qI.IsPrerequisite
   le_refl _ _ hr := hr
   le_trans _ _ _ hrs hst ν ht := hrs ν (hst ν ht)
   le_antisymm r s hrs hsr := by
@@ -1725,34 +1725,34 @@ private instance : PartialOrder (Rotation p μ₀) where
         (hrs τ (ht.mem_eliminatedRotations_iff.mpr hs')))
 private theorem RotationSequence.exists_exposed_prefix_of_mem {μ ν : Matching n}
     {rs : List (Equiv.Perm (Fin n))} (h : RotationSequence p μ rs ν)
-    {r : RotationLabel n} (hr : r ∈ rotationLabels μ rs) :
+    {r : RotationLabel n} (hr : r ∈ qR μ rs) :
     ∃ τ ts us, RotationSequence p μ ts τ ∧ IsExposedRotation p τ r.cycle ∧
-      rotationLabel τ r.cycle = r ∧ rs = ts ++ r.cycle :: us := by
+      zR τ r.cycle = r ∧ rs = ts ++ r.cycle :: us := by
   induction h with
   | nil => exact (List.not_mem_nil hr).elim
   | @cons μ ν ρ rs hμ hρ htail ih =>
-    rw [rotationLabels, List.mem_cons] at hr
+    rw [qR, List.mem_cons] at hr
     rcases hr with he | hr
     · subst r
       exact ⟨μ, [], rs, .nil hμ, hρ, rfl, rfl⟩
     · obtain ⟨τ, ts, us, ht, he, hl, hs⟩ := ih hr
       exact ⟨τ, ρ :: ts, us, .cons hμ hρ ht, he, hl, congrArg (ρ :: ·) hs⟩
-theorem Rotation.lt_iff_before_exposure (hopt : IsManOptimal p μ₀)
-    {r s : Rotation p μ₀} (hne : r ≠ s) :
+theorem qI.lt_iff_before_exposure (hopt : qG p μ₀)
+    {r s : qI p μ₀} (hne : r ≠ s) :
     r < s ↔ ∀ ν, IsStable p ν → IsExposedRotation p ν s.val.cycle →
-      rotationLabel ν s.val.cycle = s.val → r ∈ eliminatedRotations p μ₀ ν := by
+      zR ν s.val.cycle = s.val → r ∈ qC p μ₀ ν := by
   rw [lt_iff_le_and_ne]
   constructor
   · rintro ⟨hrs, _⟩ ν hν he hl
-    obtain ⟨ts, ht⟩ := exists_rotationSequence_of_manOptimal hopt hν
-    have hstep : RotationSequence p ν [s.val.cycle] (eliminateRotation ν s.val.cycle) :=
+    obtain ⟨ts, ht⟩ := zJ hopt hν
+    have hstep : RotationSequence p ν [s.val.cycle] (qD ν s.val.cycle) :=
       .cons hν he (.nil (he.isStable_eliminate hν))
     have hnext := ht.append hstep
-    have hs : s ∈ eliminatedRotations p μ₀ (eliminateRotation ν s.val.cycle) := by
+    have hs : s ∈ qC p μ₀ (qD ν s.val.cycle) := by
       apply hnext.mem_eliminatedRotations_iff.mpr
-      simp [ht.rotationLabels_append, rotationLabels, hl]
+      simp [ht.rotationLabels_append, qR, hl]
     have hr := hnext.mem_eliminatedRotations_iff.mp (hrs _ hs)
-    rw [ht.rotationLabels_append, List.mem_append, rotationLabels, rotationLabels, hl,
+    rw [ht.rotationLabels_append, List.mem_append, qR, qR, hl,
       List.mem_singleton] at hr
     exact ht.mem_eliminatedRotations_iff.mpr (hr.resolve_right (fun h ↦ hne (Subtype.ext h)))
   · intro hbefore
@@ -1763,10 +1763,10 @@ theorem Rotation.lt_iff_before_exposure (hopt : IsManOptimal p μ₀)
     refine h.mem_eliminatedRotations_iff.mpr ?_
     rw [hsplit, ht.rotationLabels_append]
     exact List.mem_append_left _ hr
-theorem mem_eliminatedRotations_iff_newRank_le {ν : Matching n} (hopt : IsManOptimal p μ₀)
-    (hν : IsStable p ν) {r : Rotation p μ₀} {m w : Fin n} (hm : r.val.cycle m ≠ m)
+theorem qV {ν : Matching n} (hopt : qG p μ₀)
+    (hν : IsStable p ν) {r : qI p μ₀} {m w : Fin n} (hm : r.val.cycle m ≠ m)
     (hw : rotationLabelNewPartner r.val m = some w) :
-    r ∈ eliminatedRotations p μ₀ ν ↔ p.manRank m w ≤ p.manRank m (ν m) := by
+    r ∈ qC p μ₀ ν ↔ p.manRank m w ≤ p.manRank m (ν m) := by
   constructor
   · rintro ⟨rs, h, hr⟩
     obtain ⟨_, w', _, hw', _, _, hle⟩ := h.label_rank_bounds hr hm
@@ -1775,14 +1775,14 @@ theorem mem_eliminatedRotations_iff_newRank_le {ν : Matching n} (hopt : IsManOp
     obtain ⟨σ, rs, hσ, hr⟩ := r.property
     
     obtain ⟨τ, hτ, hmax⟩ := exists_stable_manRank_max hν hσ.isStable_end
-    obtain ⟨as, ha⟩ := exists_rotationSequence_of_manOptimal hopt hν
+    obtain ⟨as, ha⟩ := zJ hopt hν
     obtain ⟨bs, hb⟩ := exists_rotationSequence_of_menWeaklyPrefer hν hτ (fun i ↦ by
       rw [hmax i]
       exact le_max_left _ _)
     obtain ⟨cs, hc⟩ := exists_rotationSequence_of_menWeaklyPrefer hσ.isStable_end hτ (fun i ↦ by
       rw [hmax i]
       exact le_max_right _ _)
-    have hrc : r.val ∈ rotationLabels μ₀ (rs ++ cs) := by
+    have hrc : r.val ∈ qR μ₀ (rs ++ cs) := by
       rw [hσ.rotationLabels_append]
       exact List.mem_append_left _ hr
     have hra := ((hσ.append hc).rotationLabels_perm (ha.append hb)).mem_iff.mp hrc
@@ -1794,63 +1794,63 @@ theorem mem_eliminatedRotations_iff_newRank_le {ν : Matching n} (hopt : IsManOp
       have heq := Option.some.inj (hw'.symm.trans hw)
       subst w'
       exact ((hstep.trans_le (hle.trans hstart)).false).elim
-private theorem Rotation.exists_newPartner (r : Rotation p μ₀) :
+private theorem qI.exists_newPartner (r : qI p μ₀) :
     ∃ m w, r.val.cycle m ≠ m ∧ rotationLabelNewPartner r.val m = some w := by
   obtain ⟨ν, rs, h, hr⟩ := r.property
   obtain ⟨m, hm⟩ := h.label_moves_someone hr
   obtain ⟨_, w, _, hw, _, _, _⟩ := h.label_rank_bounds hr hm
   exact ⟨m, w, hm, hw⟩
-theorem exists_eliminatedRotations_inter {μ ν : Matching n} (hopt : IsManOptimal p μ₀)
+theorem exists_eliminatedRotations_inter {μ ν : Matching n} (hopt : qG p μ₀)
     (hμ : IsStable p μ) (hν : IsStable p ν) :
     ∃ τ, IsStable p τ ∧
-      eliminatedRotations p μ₀ τ = eliminatedRotations p μ₀ μ ∩ eliminatedRotations p μ₀ ν := by
+      qC p μ₀ τ = qC p μ₀ μ ∩ qC p μ₀ ν := by
   obtain ⟨τ, hτ, hmin⟩ := exists_stable_manRank_min hμ hν
   refine ⟨τ, hτ, Set.ext fun r ↦ ?_⟩
   obtain ⟨m, w, hm, hw⟩ := r.exists_newPartner
-  rw [Set.mem_inter_iff, mem_eliminatedRotations_iff_newRank_le hopt hτ hm hw,
-    mem_eliminatedRotations_iff_newRank_le hopt hμ hm hw,
-    mem_eliminatedRotations_iff_newRank_le hopt hν hm hw, hmin m, le_min_iff]
-theorem exists_eliminatedRotations_union {μ ν : Matching n} (hopt : IsManOptimal p μ₀)
+  rw [Set.mem_inter_iff, qV hopt hτ hm hw,
+    qV hopt hμ hm hw,
+    qV hopt hν hm hw, hmin m, le_min_iff]
+theorem exists_eliminatedRotations_union {μ ν : Matching n} (hopt : qG p μ₀)
     (hμ : IsStable p μ) (hν : IsStable p ν) :
     ∃ τ, IsStable p τ ∧
-      eliminatedRotations p μ₀ τ = eliminatedRotations p μ₀ μ ∪ eliminatedRotations p μ₀ ν := by
+      qC p μ₀ τ = qC p μ₀ μ ∪ qC p μ₀ ν := by
   obtain ⟨τ, hτ, hmax⟩ := exists_stable_manRank_max hμ hν
   refine ⟨τ, hτ, Set.ext fun r ↦ ?_⟩
   obtain ⟨m, w, hm, hw⟩ := r.exists_newPartner
-  rw [Set.mem_union, mem_eliminatedRotations_iff_newRank_le hopt hτ hm hw,
-    mem_eliminatedRotations_iff_newRank_le hopt hμ hm hw,
-    mem_eliminatedRotations_iff_newRank_le hopt hν hm hw, hmax m, le_max_iff]
-theorem eliminatedRotations_subset_iff {μ ν : Matching n} (hopt : IsManOptimal p μ₀)
+  rw [Set.mem_union, qV hopt hτ hm hw,
+    qV hopt hμ hm hw,
+    qV hopt hν hm hw, hmax m, le_max_iff]
+theorem zq {μ ν : Matching n} (hopt : qG p μ₀)
     (hμ : IsStable p μ) (hν : IsStable p ν) :
-    eliminatedRotations p μ₀ μ ⊆ eliminatedRotations p μ₀ ν ↔ MenWeaklyPrefer p μ ν := by
+    qC p μ₀ μ ⊆ qC p μ₀ ν ↔ qt p μ ν := by
   constructor
   · intro hsub m
-    obtain ⟨rs, h⟩ := exists_rotationSequence_of_manOptimal hopt hμ
+    obtain ⟨rs, h⟩ := zJ hopt hμ
     rcases h.partner_eq_or_label_newPartner m with he | ⟨r, hr, hm, hw⟩
     · rw [← he]
       exact hopt.2 ν hν m
-    · let r' : Rotation p μ₀ := ⟨r, μ, rs, h, hr⟩
-      have hmem : r' ∈ eliminatedRotations p μ₀ μ := ⟨rs, h, hr⟩
-      exact (mem_eliminatedRotations_iff_newRank_le hopt hν hm hw).mp (hsub hmem)
+    · let r' : qI p μ₀ := ⟨r, μ, rs, h, hr⟩
+      have hmem : r' ∈ qC p μ₀ μ := ⟨rs, h, hr⟩
+      exact (qV hopt hν hm hw).mp (hsub hmem)
   · intro hle r hr
     obtain ⟨m, w, hm, hw⟩ := r.exists_newPartner
-    exact (mem_eliminatedRotations_iff_newRank_le hopt hν hm hw).mpr
-      (((mem_eliminatedRotations_iff_newRank_le hopt hμ hm hw).mp hr).trans (hle m))
-private def stableMatchingToRotationIdeal (ν : {ν : Matching n // IsStable p ν}) :
-    LowerSet (Rotation p μ₀) :=
-  ⟨eliminatedRotations p μ₀ ν.val, fun _ _ hrs hs ↦ hrs ν.val hs⟩
-theorem stableMatchingToRotationIdeal_bijective (hopt : IsManOptimal p μ₀) :
-    Function.Bijective (stableMatchingToRotationIdeal (p := p) (μ₀ := μ₀)) := by
+    exact (qV hopt hν hm hw).mpr
+      (((qV hopt hμ hm hw).mp hr).trans (hle m))
+private def zK (ν : {ν : Matching n // IsStable p ν}) :
+    LowerSet (qI p μ₀) :=
+  ⟨qC p μ₀ ν.val, fun _ _ hrs hs ↦ hrs ν.val hs⟩
+theorem stableMatchingToRotationIdeal_bijective (hopt : qG p μ₀) :
+    Function.Bijective (zK (p := p) (μ₀ := μ₀)) := by
   constructor
   · intro μ ν h
-    have he : eliminatedRotations p μ₀ μ.val = eliminatedRotations p μ₀ ν.val :=
-      congrArg (fun I : LowerSet (Rotation p μ₀) ↦ I.carrier) h
-    have hμν := (eliminatedRotations_subset_iff hopt μ.property ν.property).mp he.le
-    have hνμ := (eliminatedRotations_subset_iff hopt ν.property μ.property).mp he.ge
+    have he : qC p μ₀ μ.val = qC p μ₀ ν.val :=
+      congrArg (fun I : LowerSet (qI p μ₀) ↦ I.carrier) h
+    have hμν := (zq hopt μ.property ν.property).mp he.le
+    have hνμ := (zq hopt ν.property μ.property).mp he.ge
     exact Subtype.ext (Equiv.ext fun m ↦ (p.manRank m).injective ((hμν m).antisymm (hνμ m)))
   · intro I
     let F := Set.range fun ν : {ν : Matching n // IsStable p ν} ↦
-      eliminatedRotations p μ₀ ν.val
+      qC p μ₀ ν.val
     have hempty : ∅ ∈ F := ⟨⟨μ₀, hopt.1⟩, eliminatedRotations_start hopt.1⟩
     have hinter : ∀ ⦃A B⦄, A ∈ F → B ∈ F → A ∩ B ∈ F := by
       rintro _ _ ⟨μ, rfl⟩ ⟨ν, rfl⟩
@@ -1860,21 +1860,21 @@ theorem stableMatchingToRotationIdeal_bijective (hopt : IsManOptimal p μ₀) :
       rintro _ _ ⟨μ, rfl⟩ ⟨ν, rfl⟩
       obtain ⟨τ, hτ, he⟩ := exists_eliminatedRotations_union hopt μ.property ν.property
       exact ⟨⟨τ, hτ⟩, he⟩
-    have hcover (r : Rotation p μ₀) : ∃ A ∈ F, r ∈ A := by
+    have hcover (r : qI p μ₀) : ∃ A ∈ F, r ∈ A := by
       obtain ⟨ν, rs, h, hr⟩ := r.property
       exact ⟨_, ⟨⟨ν, h.isStable_end⟩, rfl⟩, ⟨rs, h, hr⟩⟩
-    have hdown : ∀ ⦃r s : Rotation p μ₀⦄, (∀ A ∈ F, s ∈ A → r ∈ A) → s ∈ I → r ∈ I := by
+    have hdown : ∀ ⦃r s : qI p μ₀⦄, (∀ A ∈ F, s ∈ A → r ∈ A) → s ∈ I → r ∈ I := by
       intro r s hrs hs
       refine I.lower (show r ≤ s from fun ν hν ↦ ?_) hs
       obtain ⟨rs, h, hmem⟩ := hν
       exact hrs _ ⟨⟨ν, h.isStable_end⟩, rfl⟩ ⟨rs, h, hmem⟩
-    have hI : (I : Set (Rotation p μ₀)) ∈ F :=
+    have hI : (I : Set (qI p μ₀)) ∈ F :=
       mem_family_of_downward_closed hempty hinter hunion hcover hdown
     obtain ⟨ν, hν⟩ := hI
     exact ⟨ν, LowerSet.ext hν⟩
-private noncomputable def stableMatchingEquivRotationIdeals (hopt : IsManOptimal p μ₀) :
-    {ν : Matching n // IsStable p ν} ≃ LowerSet (Rotation p μ₀) :=
-  Equiv.ofBijective stableMatchingToRotationIdeal (stableMatchingToRotationIdeal_bijective hopt)
+private noncomputable def stableMatchingEquivRotationIdeals (hopt : qG p μ₀) :
+    {ν : Matching n // IsStable p ν} ≃ LowerSet (qI p μ₀) :=
+  Equiv.ofBijective zK (stableMatchingToRotationIdeal_bijective hopt)
 end IncomparableLP
 end
 
@@ -1883,20 +1883,20 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ μ : Matching n}
-private def rotationOfExposed (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    {ρ : Equiv.Perm (Fin n)} (hρ : IsExposedRotation p μ ρ) : Rotation p μ₀ :=
-  ⟨rotationLabel μ ρ, by
-    obtain ⟨rs, hrs⟩ := exists_rotationSequence_of_manOptimal hopt hμ
-    have hstep : RotationSequence p μ [ρ] (eliminateRotation μ ρ) :=
+private def rotationOfExposed (hopt : qG p μ₀) (hμ : IsStable p μ)
+    {ρ : Equiv.Perm (Fin n)} (hρ : IsExposedRotation p μ ρ) : qI p μ₀ :=
+  ⟨zR μ ρ, by
+    obtain ⟨rs, hrs⟩ := zJ hopt hμ
+    have hstep : RotationSequence p μ [ρ] (qD μ ρ) :=
       .cons hμ hρ (.nil (hρ.isStable_eliminate hμ))
     refine ⟨_, rs ++ [ρ], hrs.append hstep, ?_⟩
-    simp [hrs.rotationLabels_append, rotationLabels]⟩
-theorem rotationOfExposed_not_mem_eliminatedRotations (hopt : IsManOptimal p μ₀)
+    simp [hrs.rotationLabels_append, qR]⟩
+theorem rotationOfExposed_not_mem_eliminatedRotations (hopt : qG p μ₀)
     (hμ : IsStable p μ) {ρ : Equiv.Perm (Fin n)} (hρ : IsExposedRotation p μ ρ) :
-    rotationOfExposed hopt hμ hρ ∉ eliminatedRotations p μ₀ μ := by
+    rotationOfExposed hopt hμ hρ ∉ qC p μ₀ μ := by
   obtain ⟨m, hm, _⟩ := hρ.isCycle
   exact fun hr ↦ (not_le_of_gt (hρ.manRank_lt_eliminate_of_moved hm))
-    ((mem_eliminatedRotations_iff_newRank_le hopt hμ (m := m) hm
+    ((qV hopt hμ (m := m) hm
       (rotationLabelNewPartner_eq hm)).mp hr)
 end IncomparableLP
 end
@@ -1906,11 +1906,11 @@ section
 open StableMarriage MeasureTheory
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private def RealizesSuccessorPermutation {n : ℕ} (p : Profile n) (M σ : Matching n) : Prop :=
+private def qa {n : ℕ} (p : Profile n) (M σ : Matching n) : Prop :=
   ∀ i ∈ σ.support, IsSuccessor p M i (M (σ i))
 theorem realizesSuccessorPermutation_iff_factors {n : ℕ}
     {p : Profile n} {M σ : Matching n} :
-    RealizesSuccessorPermutation p M σ ↔
+    qa p M σ ↔
       ∀ ρ ∈ σ.cycleFactorsFinset, IsExposedRotation p M ρ := by
   constructor
   · intro h ρ hρ
@@ -1954,13 +1954,13 @@ theorem mem_goodReverseSupportPermutations {n k : ℕ} {A : Finset (Fin n)}
   classical
   simp [goodReverseSupportPermutations]
 private noncomputable def forwardMaskForbiddenTargets {n : ℕ} (μ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (i : Fin n) : Finset (Fin n) := by
+    (flag : qB n → Bool) (i : Fin n) : Finset (Fin n) := by
   classical
-  exact Finset.univ.filter fun j ↦ ¬ ∃ q : ForwardInactiveColumnIndex flag (μ.symm i),
+  exact Finset.univ.filter fun j ↦ ¬ ∃ q : zr flag (μ.symm i),
     q.val.val.val.1 = μ.symm j
-private noncomputable def reverseSpouseWeights {n : ℕ} (μ : Matching n) (d : DiagonalScorePairs n) :
+private noncomputable def reverseSpouseWeights {n : ℕ} (μ : Matching n) (d : qH n) :
     Fin n → ℝ≥0∞ := fun j ↦
-  ENNReal.ofReal ((diagonalPairAt d (μ.symm j)).1 / ∑ i, (diagonalPairAt d i).1)
+  ENNReal.ofReal ((qP d (μ.symm j)).1 / ∑ i, (qP d i).1)
 end IncomparableLP
 end
 
@@ -1969,10 +1969,10 @@ section
 open StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private noncomputable def forwardMaskOmittedMass {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) (j : Fin n) : ℝ :=
+private noncomputable def forwardMaskOmittedMass {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) (j : Fin n) : ℝ :=
   ∑ i : {i : Fin n // i ≠ j}, if flag ⟨(i.val, j), i.property⟩ then
-    (diagonalPairAt d i.val).1 else 0
+    (qP d i.val).1 else 0
 end IncomparableLP
 end
 
@@ -1988,20 +1988,20 @@ private noncomputable def forwardCellFlag (x y : ℝ) (z : ℝ × ℝ) : Bool :=
     forwardCellFlag x y z = true ↔ z ∈ forwardEligibleScoreCell x y := by
   classical
   simp [forwardCellFlag]
-private noncomputable def forwardMaskOfScores {n : ℕ} (d : DiagonalScorePairs n)
-    (z : OffDiagonalScorePairs n) (q : OffDiagonalCellIndex n) : Bool :=
-  forwardCellFlag (diagonalPairAt d q.val.1).1 (diagonalPairAt d q.val.2).2 (z q)
-theorem forwardMaskOfScores_eq_iff {n : ℕ} (d : DiagonalScorePairs n)
-    (z : OffDiagonalScorePairs n) (flag : OffDiagonalCellIndex n → Bool) :
+private noncomputable def forwardMaskOfScores {n : ℕ} (d : qH n)
+    (z : zY n) (q : qB n) : Bool :=
+  forwardCellFlag (qP d q.val.1).1 (qP d q.val.2).2 (z q)
+theorem forwardMaskOfScores_eq_iff {n : ℕ} (d : qH n)
+    (z : zY n) (flag : qB n → Bool) :
     forwardMaskOfScores d z = flag ↔ z ∈ forwardScoreMaskEvent d flag := by
   rw [funext_iff, forwardScoreMaskEvent, mem_univ_pi]
   apply forall_congr'
   intro q
   cases flag q with
   | false =>
-    simp [forwardScoreCellFlagEvent, forwardMaskOfScores, ← Bool.not_eq_true]
+    simp [zu, forwardMaskOfScores, ← Bool.not_eq_true]
   | true =>
-    simp [forwardScoreCellFlagEvent, forwardMaskOfScores]
+    simp [zu, forwardMaskOfScores]
 private noncomputable def normalizedStableScoreCellLaw (x y : ℝ) : Measure (ℝ × ℝ) :=
   ((stableScoreCellLaw x y) univ)⁻¹ • stableScoreCellLaw x y
 private instance (x y : ℝ) : IsFiniteMeasure (normalizedStableScoreCellLaw x y) := by
@@ -2016,15 +2016,15 @@ section
 open MeasureTheory Set
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private abbrev ForwardRevealedMaleScores {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :=
-  ForwardActiveCellIndex flag → ℝ
-private abbrev ForwardInactiveColumns {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :=
-  (i : Fin n) → ForwardInactiveColumnIndex flag i → ℝ × ℝ
-private def forwardRevealWithColumns {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :
-    OffDiagonalScorePairs n → ForwardRevealedMaleScores flag × ForwardInactiveColumns flag :=
+private abbrev zG {n : ℕ} (flag : qB n → Bool) :=
+  zB flag → ℝ
+private abbrev ForwardInactiveColumns {n : ℕ} (flag : qB n → Bool) :=
+  (i : Fin n) → zr flag i → ℝ × ℝ
+private def zl {n : ℕ} (flag : qB n → Bool) :
+    zY n → zG flag × ForwardInactiveColumns flag :=
   Prod.map id (forwardInactiveColumnsEquiv flag) ∘ forwardScoreMaskRevealAndInactive flag
-theorem measurable_forwardRevealWithColumns {n : ℕ} (flag : OffDiagonalCellIndex n → Bool) :
-    Measurable (forwardRevealWithColumns flag) :=
+theorem measurable_forwardRevealWithColumns {n : ℕ} (flag : qB n → Bool) :
+    Measurable (zl flag) :=
   (measurable_id.prodMap (forwardInactiveColumnsEquiv flag).measurable).comp
     (measurable_forwardScoreMaskRevealAndInactive flag)
 end IncomparableLP
@@ -2034,12 +2034,12 @@ end
 section
 open MeasureTheory Set StableMarriage
 namespace IncomparableLP
-private noncomputable def forwardPivotIncrement {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) (ρ : Matching n)
-    (a : ForwardRevealedMaleScores flag) (m : Fin n) : ℝ :=
+private noncomputable def forwardPivotIncrement {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) (ρ : Matching n)
+    (a : zG flag) (m : Fin n) : ℝ :=
   if hm : ρ m ≠ m then
-    let q : OffDiagonalCellIndex n := ⟨(m, ρ m), hm.symm⟩
-    if hq : flag q = true then a ⟨q, hq⟩ - (diagonalPairAt d m).1 else 0
+    let q : qB n := ⟨(m, ρ m), hm.symm⟩
+    if hq : flag q = true then a ⟨q, hq⟩ - (qP d m).1 else 0
   else 0
 end IncomparableLP
 end
@@ -2073,11 +2073,11 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ μ : Matching n}
-private def Rotation.IsExposedAt (r : Rotation p μ₀) (μ : Matching n) : Prop :=
-  IsExposedRotation p μ r.val.cycle ∧ rotationLabel μ r.val.cycle = r.val
-theorem Rotation.isExposedAt_iff_minimal (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    (r : Rotation p μ₀) :
-    r.IsExposedAt μ ↔ Minimal (fun s ↦ s ∉ eliminatedRotations p μ₀ μ) r := by
+private def qI.IsExposedAt (r : qI p μ₀) (μ : Matching n) : Prop :=
+  IsExposedRotation p μ r.val.cycle ∧ zR μ r.val.cycle = r.val
+theorem qI.isExposedAt_iff_minimal (hopt : qG p μ₀) (hμ : IsStable p μ)
+    (r : qI p μ₀) :
+    r.IsExposedAt μ ↔ Minimal (fun s ↦ s ∉ qC p μ₀ μ) r := by
   rw [minimal_iff_forall_lt]
   constructor
   · rintro ⟨he, hl⟩
@@ -2085,12 +2085,12 @@ theorem Rotation.isExposedAt_iff_minimal (hopt : IsManOptimal p μ₀) (hμ : Is
     refine ⟨hr ▸ rotationOfExposed_not_mem_eliminatedRotations hopt hμ he, ?_⟩
     intro s hsr
     exact not_not_intro
-      ((Rotation.lt_iff_before_exposure hopt hsr.ne).mp hsr μ hμ he hl)
+      ((qI.lt_iff_before_exposure hopt hsr.ne).mp hsr μ hμ he hl)
   · classical
     rintro ⟨hr, hbefore⟩
-    let I := stableMatchingToRotationIdeal (μ₀ := μ₀) ⟨μ, hμ⟩
-    let J : LowerSet (Rotation p μ₀) :=
-      ⟨insert r (I : Set (Rotation p μ₀)), by
+    let I := zK (μ₀ := μ₀) ⟨μ, hμ⟩
+    let J : LowerSet (qI p μ₀) :=
+      ⟨insert r (I : Set (qI p μ₀)), by
         intro s t hst ht
         rcases Set.mem_insert_iff.mp ht with rfl | ht
         · rcases eq_or_lt_of_le hst with rfl | hsr
@@ -2099,10 +2099,10 @@ theorem Rotation.isExposedAt_iff_minimal (hopt : IsManOptimal p μ₀) (hμ : Is
         · exact Set.mem_insert_of_mem _ (I.lower hst ht)⟩
     let e := stableMatchingEquivRotationIdeals hopt
     let ν := e.symm J
-    have hν : eliminatedRotations p μ₀ ν.val = (J : Set (Rotation p μ₀)) :=
-      congrArg (fun K : LowerSet (Rotation p μ₀) ↦ (K : Set (Rotation p μ₀)))
+    have hν : qC p μ₀ ν.val = (J : Set (qI p μ₀)) :=
+      congrArg (fun K : LowerSet (qI p μ₀) ↦ (K : Set (qI p μ₀)))
         (e.apply_symm_apply J)
-    have hle : eliminatedRotations p μ₀ μ ⊆ eliminatedRotations p μ₀ ν.val := by
+    have hle : qC p μ₀ μ ⊆ qC p μ₀ ν.val := by
       rw [hν]
       exact fun s hs ↦ Set.mem_insert_of_mem _ hs
     have hne : μ ≠ ν.val := by
@@ -2111,37 +2111,37 @@ theorem Rotation.isExposedAt_iff_minimal (hopt : IsManOptimal p μ₀) (hμ : Is
       rw [h, hν]
       exact Set.mem_insert r _
     obtain ⟨ρ, hρ, hnext⟩ := exists_exposedRotation_towards_target hμ ν.property
-      ((eliminatedRotations_subset_iff hopt hμ ν.property).mp hle) hne
+      ((zq hopt hμ ν.property).mp hle) hne
     let q := rotationOfExposed hopt hμ hρ
-    obtain ⟨rs, hrs⟩ := exists_rotationSequence_of_manOptimal hopt hμ
+    obtain ⟨rs, hrs⟩ := zJ hopt hμ
     have hstable := hρ.isStable_eliminate hμ
-    have hstep : RotationSequence p μ [ρ] (eliminateRotation μ ρ) :=
+    have hstep : RotationSequence p μ [ρ] (qD μ ρ) :=
       .cons hμ hρ (.nil hstable)
-    have hq : q ∈ eliminatedRotations p μ₀ (eliminateRotation μ ρ) := by
+    have hq : q ∈ qC p μ₀ (qD μ ρ) := by
       apply (hrs.append hstep).mem_eliminatedRotations_iff.mpr
-      simp [hrs.rotationLabels_append, rotationLabels, q, rotationOfExposed]
-    have hq' := (eliminatedRotations_subset_iff hopt hstable ν.property).mpr hnext hq
+      simp [hrs.rotationLabels_append, qR, q, rotationOfExposed]
+    have hq' := (zq hopt hstable ν.property).mpr hnext hq
     rw [hν] at hq'
     have hqr : q = r := (Set.mem_insert_iff.mp hq').resolve_right
       (rotationOfExposed_not_mem_eliminatedRotations hopt hμ hρ)
     rw [← hqr]
     exact ⟨hρ, rfl⟩
-private noncomputable def singletonRotationAnchor (hopt : IsManOptimal p μ₀) (r : Rotation p μ₀) :
+private noncomputable def singletonRotationAnchor (hopt : qG p μ₀) (r : qI p μ₀) :
     {ν : Matching n // IsStable p ν} :=
   (stableMatchingEquivRotationIdeals hopt).symm (singletonAnchorIdeal r)
-theorem eliminatedRotations_singletonRotationAnchor
-    (hopt : IsManOptimal p μ₀) (r : Rotation p μ₀) :
-    eliminatedRotations p μ₀ (singletonRotationAnchor hopt r).val = (Set.Ici r)ᶜ :=
-  congrArg (fun I : LowerSet (Rotation p μ₀) ↦ (I : Set (Rotation p μ₀)))
+theorem za
+    (hopt : qG p μ₀) (r : qI p μ₀) :
+    qC p μ₀ (singletonRotationAnchor hopt r).val = (Set.Ici r)ᶜ :=
+  congrArg (fun I : LowerSet (qI p μ₀) ↦ (I : Set (qI p μ₀)))
     ((stableMatchingEquivRotationIdeals hopt).apply_symm_apply (singletonAnchorIdeal r))
-theorem eq_singletonRotationAnchor_iff (hopt : IsManOptimal p μ₀) (r : Rotation p μ₀)
+theorem eq_singletonRotationAnchor_iff (hopt : qG p μ₀) (r : qI p μ₀)
     (ν : {ν : Matching n // IsStable p ν}) :
     ν = singletonRotationAnchor hopt r ↔
-      ∀ s : Rotation p μ₀, s.IsExposedAt ν.val ↔ s = r := by
+      ∀ s : qI p μ₀, s.IsExposedAt ν.val ↔ s = r := by
   let e := stableMatchingEquivRotationIdeals hopt
   change ν = e.symm (singletonAnchorIdeal r) ↔ _
   rw [← e.apply_eq_iff_eq, e.apply_symm_apply, lowerSet_eq_singletonAnchorIdeal_iff]
-  simp only [Rotation.isExposedAt_iff_minimal hopt ν.property]
+  simp only [qI.isExposedAt_iff_minimal hopt ν.property]
   rfl
 end IncomparableLP
 end
@@ -2150,40 +2150,40 @@ end
 section
 open StableMarriage
 namespace IncomparableLP
-variable {n : ℕ} {p : Profile n} {μ₀ μ ν : Matching n} {r : Rotation p μ₀}
-private def Rotation.IsUndoableAt (r : Rotation p μ₀) (ν : Matching n) : Prop :=
-  ∃ μ, IsStable p μ ∧ r.IsExposedAt μ ∧ eliminateRotation μ r.val.cycle = ν
-theorem Rotation.IsExposedAt.eliminatedRotations_eliminate
-    (he : r.IsExposedAt μ) (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ) :
-    eliminatedRotations p μ₀ (eliminateRotation μ r.val.cycle) =
-      insert r (eliminatedRotations p μ₀ μ) := by
-  obtain ⟨rs, hrs⟩ := exists_rotationSequence_of_manOptimal hopt hμ
-  have hstep : RotationSequence p μ [r.val.cycle] (eliminateRotation μ r.val.cycle) :=
+variable {n : ℕ} {p : Profile n} {μ₀ μ ν : Matching n} {r : qI p μ₀}
+private def qI.IsUndoableAt (r : qI p μ₀) (ν : Matching n) : Prop :=
+  ∃ μ, IsStable p μ ∧ r.IsExposedAt μ ∧ qD μ r.val.cycle = ν
+theorem qI.IsExposedAt.eliminatedRotations_eliminate
+    (he : r.IsExposedAt μ) (hopt : qG p μ₀) (hμ : IsStable p μ) :
+    qC p μ₀ (qD μ r.val.cycle) =
+      insert r (qC p μ₀ μ) := by
+  obtain ⟨rs, hrs⟩ := zJ hopt hμ
+  have hstep : RotationSequence p μ [r.val.cycle] (qD μ r.val.cycle) :=
     .cons hμ he.1 (.nil (he.1.isStable_eliminate hμ))
   ext s
   rw [(hrs.append hstep).mem_eliminatedRotations_iff, hrs.rotationLabels_append,
     List.mem_append, ← hrs.mem_eliminatedRotations_iff]
-  simp only [rotationLabels, List.mem_singleton, he.2, Set.mem_insert_iff]
+  simp only [qR, List.mem_singleton, he.2, Set.mem_insert_iff]
   constructor
   · rintro (hs | hs)
     · exact Or.inr hs
     · exact Or.inl (Subtype.ext hs)
   · rintro (hs | hs)
-    · exact Or.inr (congrArg (fun x : Rotation p μ₀ ↦ x.val) hs)
+    · exact Or.inr (congrArg (fun x : qI p μ₀ ↦ x.val) hs)
     · exact Or.inl hs
-theorem Rotation.IsExposedAt.eliminatedRotations_eq_diff
-    (he : r.IsExposedAt μ) (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    (hstep : eliminateRotation μ r.val.cycle = ν) :
-    eliminatedRotations p μ₀ μ = eliminatedRotations p μ₀ ν \ {r} := by
+theorem qI.IsExposedAt.eliminatedRotations_eq_diff
+    (he : r.IsExposedAt μ) (hopt : qG p μ₀) (hμ : IsStable p μ)
+    (hstep : qD μ r.val.cycle = ν) :
+    qC p μ₀ μ = qC p μ₀ ν \ {r} := by
   have hnot := ((r.isExposedAt_iff_minimal hopt hμ).mp he).prop
   rw [← hstep, he.eliminatedRotations_eliminate hopt hμ]
   ext s
   simp only [Set.mem_sdiff, Set.mem_insert_iff, Set.mem_singleton_iff]
   exact ⟨fun hs ↦ ⟨Or.inr hs, fun h ↦ hnot (h ▸ hs)⟩,
     fun ⟨hs, hne⟩ ↦ hs.resolve_left hne⟩
-theorem Rotation.isUndoableAt_iff_maximal (hopt : IsManOptimal p μ₀) (hν : IsStable p ν)
-    (r : Rotation p μ₀) :
-    r.IsUndoableAt ν ↔ Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν) r := by
+theorem qI.isUndoableAt_iff_maximal (hopt : qG p μ₀) (hν : IsStable p ν)
+    (r : qI p μ₀) :
+    r.IsUndoableAt ν ↔ Maximal (fun s ↦ s ∈ qC p μ₀ ν) r := by
   constructor
   · rintro ⟨μ, hμ, he, rfl⟩
     rw [he.eliminatedRotations_eliminate hopt hμ, maximal_iff_forall_gt]
@@ -2191,9 +2191,9 @@ theorem Rotation.isUndoableAt_iff_maximal (hopt : IsManOptimal p μ₀) (hν : I
     have hold := (Set.mem_insert_iff.mp hs).resolve_left hrs.ne.symm
     exact ((r.isExposedAt_iff_minimal hopt hμ).mp he).prop (hrs.le _ hold)
   · intro hmax
-    let I := stableMatchingToRotationIdeal (μ₀ := μ₀) ⟨ν, hν⟩
-    let J : LowerSet (Rotation p μ₀) :=
-      ⟨(I : Set (Rotation p μ₀)) \ {r}, by
+    let I := zK (μ₀ := μ₀) ⟨ν, hν⟩
+    let J : LowerSet (qI p μ₀) :=
+      ⟨(I : Set (qI p μ₀)) \ {r}, by
         intro b a hab hb
         refine ⟨I.lower hab hb.1, ?_⟩
         intro ha
@@ -2202,21 +2202,21 @@ theorem Rotation.isUndoableAt_iff_maximal (hopt : IsManOptimal p μ₀) (hν : I
         exact hb.2 (Set.mem_singleton_iff.mpr ((hmax.2 hb.1 hab).antisymm hab))⟩
     let e := stableMatchingEquivRotationIdeals hopt
     let μ := e.symm J
-    have hμI : eliminatedRotations p μ₀ μ.val = (J : Set (Rotation p μ₀)) :=
-      congrArg (fun K : LowerSet (Rotation p μ₀) ↦ (K : Set (Rotation p μ₀)))
+    have hμI : qC p μ₀ μ.val = (J : Set (qI p μ₀)) :=
+      congrArg (fun K : LowerSet (qI p μ₀) ↦ (K : Set (qI p μ₀)))
         (e.apply_symm_apply J)
     have he : r.IsExposedAt μ.val := by
-      rw [Rotation.isExposedAt_iff_minimal hopt μ.property, minimal_iff_forall_lt, hμI]
+      rw [qI.isExposedAt_iff_minimal hopt μ.property, minimal_iff_forall_lt, hμI]
       refine ⟨fun h ↦ h.2 (Set.mem_singleton r), fun s hsr hn ↦ hn ?_⟩
       exact ⟨I.lower hsr.le hmax.prop, fun h ↦ hsr.ne (Set.mem_singleton_iff.mp h)⟩
-    have hsets : eliminatedRotations p μ₀ (eliminateRotation μ.val r.val.cycle) =
-        eliminatedRotations p μ₀ ν := by
+    have hsets : qC p μ₀ (qD μ.val r.val.cycle) =
+        qC p μ₀ ν := by
       rw [he.eliminatedRotations_eliminate hopt μ.property, hμI]
-      change insert r ((I : Set (Rotation p μ₀)) \ {r}) = (I : Set (Rotation p μ₀))
+      change insert r ((I : Set (qI p μ₀)) \ {r}) = (I : Set (qI p μ₀))
       rw [Set.insert_sdiff_singleton]
       exact Set.insert_eq_of_mem (show r ∈ I from hmax.prop)
     have hstable := he.1.isStable_eliminate μ.property
-    have hmatching : (⟨eliminateRotation μ.val r.val.cycle, hstable⟩ :
+    have hmatching : (⟨qD μ.val r.val.cycle, hstable⟩ :
         {τ : Matching n // IsStable p τ}) = ⟨ν, hν⟩ :=
       (stableMatchingToRotationIdeal_bijective hopt).1 (LowerSet.ext hsets)
     exact ⟨μ.val, μ.property, he, congrArg Subtype.val hmatching⟩
@@ -2228,51 +2228,51 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ ν : Matching n} {σ : Equiv.Perm (Fin n)}
-private def IsReverseExposedRotation (p : Profile n) (ν : Matching n) (σ : Equiv.Perm (Fin n)) : Prop :=
-  IsExposedRotation (swapProfile p) ν.symm σ
-private def undoReverseRotation (ν : Matching n) (σ : Equiv.Perm (Fin n)) : Matching n :=
-  (eliminateRotation ν.symm σ).symm
-theorem IsReverseExposedRotation.undo_stable
-    (hσ : IsReverseExposedRotation p ν σ) (hν : IsStable p ν) :
-    IsStable p (undoReverseRotation ν σ) := by
-  apply isStable_swapProfile_iff.mp
-  simpa only [undoReverseRotation, Equiv.symm_symm] using
-    (show IsExposedRotation (swapProfile p) ν.symm σ from hσ).isStable_eliminate
-      (isStable_swapProfile_iff.mpr hν)
-theorem IsReverseExposedRotation.forward_exposed
-    (hσ : IsReverseExposedRotation p ν σ) (hν : IsStable p ν) :
-    IsExposedRotation p (undoReverseRotation ν σ) (reverseRotationCycle ν.symm σ) := by
-  simpa only [undoReverseRotation, swapProfile_swapProfile] using
-    (show IsExposedRotation (swapProfile p) ν.symm σ from hσ).isExposedRotation_swap_eliminate
-      (isStable_swapProfile_iff.mpr hν)
+private def qK (p : Profile n) (ν : Matching n) (σ : Equiv.Perm (Fin n)) : Prop :=
+  IsExposedRotation (zZ p) ν.symm σ
+private def qF (ν : Matching n) (σ : Equiv.Perm (Fin n)) : Matching n :=
+  (qD ν.symm σ).symm
+theorem qK.undo_stable
+    (hσ : qK p ν σ) (hν : IsStable p ν) :
+    IsStable p (qF ν σ) := by
+  apply zk.mp
+  simpa only [qF, Equiv.symm_symm] using
+    (show IsExposedRotation (zZ p) ν.symm σ from hσ).isStable_eliminate
+      (zk.mpr hν)
+theorem qK.forward_exposed
+    (hσ : qK p ν σ) (hν : IsStable p ν) :
+    IsExposedRotation p (qF ν σ) (qh ν.symm σ) := by
+  simpa only [qF, swapProfile_swapProfile] using
+    (show IsExposedRotation (zZ p) ν.symm σ from hσ).isExposedRotation_swap_eliminate
+      (zk.mpr hν)
 theorem eliminateRotation_undoReverseRotation (ν : Matching n) (σ : Equiv.Perm (Fin n)) :
-    eliminateRotation (undoReverseRotation ν σ) (reverseRotationCycle ν.symm σ) = ν := by
-  simpa only [undoReverseRotation, Equiv.symm_symm] using
+    qD (qF ν σ) (qh ν.symm σ) = ν := by
+  simpa only [qF, Equiv.symm_symm] using
     eliminateRotation_swap_reverseCycle ν.symm σ
-private def reverseExposedRotationLabel (hopt : IsManOptimal p μ₀) (hν : IsStable p ν)
-    (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ}) : Rotation p μ₀ :=
+private def qX (hopt : qG p μ₀) (hν : IsStable p ν)
+    (σ : {σ : Equiv.Perm (Fin n) // qK p ν σ}) : qI p μ₀ :=
   rotationOfExposed hopt (σ.property.undo_stable hν) (σ.property.forward_exposed hν)
-theorem eliminatedRotations_undoReverseRotation (hopt : IsManOptimal p μ₀) (hν : IsStable p ν)
-    (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ}) :
-    eliminatedRotations p μ₀ (undoReverseRotation ν σ.val) =
-      eliminatedRotations p μ₀ ν \ {reverseExposedRotationLabel hopt hν σ} :=
-  (show (reverseExposedRotationLabel hopt hν σ).IsExposedAt (undoReverseRotation ν σ.val)
+theorem zV (hopt : qG p μ₀) (hν : IsStable p ν)
+    (σ : {σ : Equiv.Perm (Fin n) // qK p ν σ}) :
+    qC p μ₀ (qF ν σ.val) =
+      qC p μ₀ ν \ {qX hopt hν σ} :=
+  (show (qX hopt hν σ).IsExposedAt (qF ν σ.val)
     from ⟨σ.property.forward_exposed hν, rfl⟩).eliminatedRotations_eq_diff
       hopt (σ.property.undo_stable hν) (eliminateRotation_undoReverseRotation ν σ.val)
-theorem reverseExposedRotationLabel_maximal (hopt : IsManOptimal p μ₀) (hν : IsStable p ν)
-    (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ}) :
-    Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν)
-      (reverseExposedRotationLabel hopt hν σ) :=
-  (Rotation.isUndoableAt_iff_maximal hopt hν _).mp
-    ⟨undoReverseRotation ν σ.val, σ.property.undo_stable hν,
+theorem reverseExposedRotationLabel_maximal (hopt : qG p μ₀) (hν : IsStable p ν)
+    (σ : {σ : Equiv.Perm (Fin n) // qK p ν σ}) :
+    Maximal (fun s ↦ s ∈ qC p μ₀ ν)
+      (qX hopt hν σ) :=
+  (qI.isUndoableAt_iff_maximal hopt hν _).mp
+    ⟨qF ν σ.val, σ.property.undo_stable hν,
       ⟨σ.property.forward_exposed hν, rfl⟩, eliminateRotation_undoReverseRotation ν σ.val⟩
-private noncomputable def reverseExposedRotationEquivMaximal (hopt : IsManOptimal p μ₀)
+private noncomputable def reverseExposedRotationEquivMaximal (hopt : qG p μ₀)
     (hν : IsStable p ν) :
-    {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ} ≃
-      {r : Rotation p μ₀ // Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν) r} := by
-  let f (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ}) :
-      {r : Rotation p μ₀ // Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν) r} :=
-    ⟨reverseExposedRotationLabel hopt hν σ, reverseExposedRotationLabel_maximal hopt hν σ⟩
+    {σ : Equiv.Perm (Fin n) // qK p ν σ} ≃
+      {r : qI p μ₀ // Maximal (fun s ↦ s ∈ qC p μ₀ ν) r} := by
+  let f (σ : {σ : Equiv.Perm (Fin n) // qK p ν σ}) :
+      {r : qI p μ₀ // Maximal (fun s ↦ s ∈ qC p μ₀ ν) r} :=
+    ⟨qX hopt hν σ, reverseExposedRotationLabel_maximal hopt hν σ⟩
   apply Equiv.ofBijective f
   constructor
   · intro σ τ h
@@ -2280,25 +2280,25 @@ private noncomputable def reverseExposedRotationEquivMaximal (hopt : IsManOptima
     apply Equiv.ext
     intro w
     have he := congrArg
-      (fun r : {r : Rotation p μ₀ //
-          Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν) r} ↦
+      (fun r : {r : qI p μ₀ //
+          Maximal (fun s ↦ s ∈ qC p μ₀ ν) r} ↦
         r.val.val.cycle (ν.symm w)) h
-    change reverseRotationCycle ν.symm σ.val (ν.symm w) =
-      reverseRotationCycle ν.symm τ.val (ν.symm w) at he
-    exact ν.symm.injective (by simpa [reverseRotationCycle] using he)
+    change qh ν.symm σ.val (ν.symm w) =
+      qh ν.symm τ.val (ν.symm w) at he
+    exact ν.symm.injective (by simpa [qh] using he)
   · rintro ⟨r, hr⟩
     obtain ⟨μ, hμ, he, hstep⟩ := (r.isUndoableAt_iff_maximal hopt hν).mpr hr
-    let σ := reverseRotationCycle μ r.val.cycle
-    have hσ : IsReverseExposedRotation p ν σ := by
+    let σ := qh μ r.val.cycle
+    have hσ : qK p ν σ := by
       rw [← hstep]
       exact he.1.isExposedRotation_swap_eliminate hμ
-    have hund : undoReverseRotation ν σ = μ := by
-      rw [← hstep, undoReverseRotation, eliminateRotation_swap_reverseCycle, Equiv.symm_symm]
-    have hcycle : reverseRotationCycle ν.symm σ = r.val.cycle := by
+    have hund : qF ν σ = μ := by
+      rw [← hstep, qF, eliminateRotation_swap_reverseCycle, Equiv.symm_symm]
+    have hcycle : qh ν.symm σ = r.val.cycle := by
       rw [← hstep]
       exact reverseRotationCycle_swap_reverseCycle μ r.val.cycle
     refine ⟨⟨σ, hσ⟩, Subtype.ext (Subtype.ext ?_)⟩
-    change rotationLabel (undoReverseRotation ν σ) (reverseRotationCycle ν.symm σ) = r.val
+    change zR (qF ν σ) (qh ν.symm σ) = r.val
     rw [hund, hcycle]
     exact he.2
 end IncomparableLP
@@ -2311,8 +2311,8 @@ namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {A N : Matching n} {ρ : Equiv.Perm (Fin n)}
 theorem rotationLabel_eq_of_fixed_on_cycle
     (hfixed : ∀ m, ρ m ≠ m → N m = A m) :
-    rotationLabel N ρ = rotationLabel A ρ := by
-  unfold rotationLabel
+    zR N ρ = zR A ρ := by
+  unfold zR
   congr 1
   funext m
   by_cases hm : ρ m = m
@@ -2326,24 +2326,24 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ ρ σ : Matching n}
-theorem RealizesSuccessorPermutation.womanRank_eliminate_le
-    (hσ : RealizesSuccessorPermutation p μ σ) (w : Fin n) :
-    p.womanRank w ((eliminateRotation μ σ).symm w) ≤ p.womanRank w (μ.symm w) :=
-  let ⟨m, hm⟩ := (eliminateRotation μ σ).surjective w
+theorem qa.womanRank_eliminate_le
+    (hσ : qa p μ σ) (w : Fin n) :
+    p.womanRank w ((qD μ σ).symm w) ≤ p.womanRank w (μ.symm w) :=
+  let ⟨m, hm⟩ := (qD μ σ).surjective w
   have hle : p.womanRank (μ (σ m)) m ≤ p.womanRank (μ (σ m)) (σ m) :=
     if he : σ m = m then (congrArg (p.womanRank (μ (σ m))) he.symm).le
     else by simpa only [Equiv.symm_apply_apply] using
       (hσ m (Equiv.Perm.mem_support.mpr he)).eligible.2.le
-  have htarget : p.womanRank (eliminateRotation μ σ m)
-      ((eliminateRotation μ σ).symm (eliminateRotation μ σ m)) ≤
-        p.womanRank (eliminateRotation μ σ m) (μ.symm (eliminateRotation μ σ m)) := by
-    have hinv : (eliminateRotation μ σ).symm (μ (σ m)) = m :=
-      (eliminateRotation μ σ).symm_apply_apply m
+  have htarget : p.womanRank (qD μ σ m)
+      ((qD μ σ).symm (qD μ σ m)) ≤
+        p.womanRank (qD μ σ m) (μ.symm (qD μ σ m)) := by
+    have hinv : (qD μ σ).symm (μ (σ m)) = m :=
+      (qD μ σ).symm_apply_apply m
     simpa only [eliminateRotation_apply, hinv, Equiv.symm_apply_apply] using hle
   hm ▸ htarget
-theorem RealizesSuccessorPermutation.isStable_eliminate
-    (hσ : RealizesSuccessorPermutation p μ σ) (hμ : IsStable p μ) :
-    IsStable p (eliminateRotation μ σ) :=
+theorem qa.isStable_eliminate
+    (hσ : qa p μ σ) (hμ : IsStable p μ) :
+    IsStable p (qD μ σ) :=
   fun m w hb ↦
     have hwOld : p.womanRank w m < p.womanRank w (μ.symm w) :=
       hb.2.2.trans_le (hσ.womanRank_eliminate_le w)
@@ -2357,12 +2357,12 @@ theorem RealizesSuccessorPermutation.isStable_eliminate
       have hbelow : p.manRank m (μ m) < p.manRank m w :=
         lt_of_le_of_ne (le_of_not_gt hnot) (fun he ↦ hne ((p.manRank m).injective he))
       (not_lt_of_ge ((hσ m (Equiv.Perm.mem_support.mpr hm)).min_rank w ⟨hbelow, hwOld⟩)) hb.2.1
-theorem RealizesSuccessorPermutation.undo_stable
-    (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) (hμ : IsStable p μ) :
-    IsStable p (undoReverseRotation μ σ) :=
-  isStable_swapProfile_iff.mp (hσ.isStable_eliminate (isStable_swapProfile_iff.mpr hμ))
+theorem qa.undo_stable
+    (hσ : qa (zZ p) μ.symm σ) (hμ : IsStable p μ) :
+    IsStable p (qF μ σ) :=
+  zk.mp (hσ.isStable_eliminate (zk.mpr hμ))
 theorem undoReverseRotation_symm_apply (μ σ : Matching n) (w : Fin n) :
-    (undoReverseRotation μ σ).symm w = μ.symm (σ w) :=
+    (qF μ σ).symm w = μ.symm (σ w) :=
   rfl
 end IncomparableLP
 end
@@ -2372,38 +2372,38 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ ν : Matching n}
-private abbrev MaximalEliminatedRotation (p : Profile n) (μ₀ ν : Matching n) :=
-  {r : Rotation p μ₀ // Maximal (fun s ↦ s ∈ eliminatedRotations p μ₀ ν) r}
+private abbrev qb (p : Profile n) (μ₀ ν : Matching n) :=
+  {r : qI p μ₀ // Maximal (fun s ↦ s ∈ qC p μ₀ ν) r}
 private def undoMaximalSubsetIdeal (hν : IsStable p ν)
-    (D : Set (MaximalEliminatedRotation p μ₀ ν)) : LowerSet (Rotation p μ₀) :=
-  ⟨eliminatedRotations p μ₀ ν \ (Subtype.val '' D), by
-    let I := stableMatchingToRotationIdeal (μ₀ := μ₀) ⟨ν, hν⟩
+    (D : Set (qb p μ₀ ν)) : LowerSet (qI p μ₀) :=
+  ⟨qC p μ₀ ν \ (Subtype.val '' D), by
+    let I := zK (μ₀ := μ₀) ⟨ν, hν⟩
     intro b a hab hb
     refine ⟨I.lower hab hb.1, ?_⟩
     rintro ⟨r, hr, rfl⟩
     exact hb.2 ⟨r, hr, hab.antisymm (r.property.2 hb.1 hab)⟩⟩
 private theorem mem_undoMaximalSubsetIdeal_iff (hν : IsStable p ν)
-    (D : Set (MaximalEliminatedRotation p μ₀ ν)) (r : MaximalEliminatedRotation p μ₀ ν) :
+    (D : Set (qb p μ₀ ν)) (r : qb p μ₀ ν) :
     r.val ∈ undoMaximalSubsetIdeal hν D ↔ r ∉ D := by
-  change (r.val ∈ eliminatedRotations p μ₀ ν ∧ r.val ∉ Subtype.val '' D) ↔ r ∉ D
+  change (r.val ∈ qC p μ₀ ν ∧ r.val ∉ Subtype.val '' D) ↔ r ∉ D
   rw [and_iff_right r.property.1, Subtype.val_injective.mem_set_image]
 private def undoMaximalSubsetIdealEmbedding (hν : IsStable p ν) :
-    Set (MaximalEliminatedRotation p μ₀ ν) ↪ LowerSet (Rotation p μ₀) :=
+    Set (qb p μ₀ ν) ↪ LowerSet (qI p μ₀) :=
   ⟨undoMaximalSubsetIdeal hν, by
     intro D E h
     ext r
     apply not_iff_not.mp
     rw [← mem_undoMaximalSubsetIdeal_iff hν D r,
       ← mem_undoMaximalSubsetIdeal_iff hν E r, h]⟩
-private noncomputable def undoMaximalSubsetEmbedding (hopt : IsManOptimal p μ₀) (hν : IsStable p ν) :
-    Set (MaximalEliminatedRotation p μ₀ ν) ↪ {μ : Matching n // IsStable p μ} :=
+private noncomputable def undoMaximalSubsetEmbedding (hopt : qG p μ₀) (hν : IsStable p ν) :
+    Set (qb p μ₀ ν) ↪ {μ : Matching n // IsStable p μ} :=
   (undoMaximalSubsetIdealEmbedding hν).trans
     (stableMatchingEquivRotationIdeals hopt).symm.toEmbedding
-theorem eliminatedRotations_undoMaximalSubsetEmbedding (hopt : IsManOptimal p μ₀)
-    (hν : IsStable p ν) (D : Set (MaximalEliminatedRotation p μ₀ ν)) :
-    eliminatedRotations p μ₀ (undoMaximalSubsetEmbedding hopt hν D).val =
-      eliminatedRotations p μ₀ ν \ (Subtype.val '' D) :=
-  congrArg (fun I : LowerSet (Rotation p μ₀) ↦ (I : Set (Rotation p μ₀)))
+theorem zm (hopt : qG p μ₀)
+    (hν : IsStable p ν) (D : Set (qb p μ₀ ν)) :
+    qC p μ₀ (undoMaximalSubsetEmbedding hopt hν D).val =
+      qC p μ₀ ν \ (Subtype.val '' D) :=
+  congrArg (fun I : LowerSet (qI p μ₀) ↦ (I : Set (qI p μ₀)))
     ((stableMatchingEquivRotationIdeals hopt).apply_symm_apply (undoMaximalSubsetIdeal hν D))
 end IncomparableLP
 end
@@ -2430,36 +2430,36 @@ theorem minimal_compl_diff_maximal_iff {α : Type*} [PartialOrder α]
     · exact ⟨fun h ↦ hsI h.1, fun t hts ↦ ⟨hpred hts, fun htD ↦ hcompat t htD hts⟩⟩
 variable {n : ℕ} {p : Profile n} {μ₀ μ : Matching n}
 theorem isExposedAt_undoMaximalSubsetEmbedding_iff
-    (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    (D : Set (MaximalEliminatedRotation p μ₀ μ)) (s : Rotation p μ₀) :
+    (hopt : qG p μ₀) (hμ : IsStable p μ)
+    (D : Set (qb p μ₀ μ)) (s : qI p μ₀) :
     s.IsExposedAt (undoMaximalSubsetEmbedding hopt hμ D).val ↔
       s ∈ Subtype.val '' D ∨ (s.IsExposedAt μ ∧ ∀ t ∈ Subtype.val '' D, ¬ t < s) := by
-  rw [Rotation.isExposedAt_iff_minimal hopt (undoMaximalSubsetEmbedding hopt hμ D).property,
-    Rotation.isExposedAt_iff_minimal hopt hμ,
-    eliminatedRotations_undoMaximalSubsetEmbedding]
-  let I := stableMatchingToRotationIdeal (μ₀ := μ₀) ⟨μ, hμ⟩
+  rw [qI.isExposedAt_iff_minimal hopt (undoMaximalSubsetEmbedding hopt hμ D).property,
+    qI.isExposedAt_iff_minimal hopt hμ,
+    zm]
+  let I := zK (μ₀ := μ₀) ⟨μ, hμ⟩
   apply minimal_compl_diff_maximal_iff I
   rintro _ ⟨t, _, rfl⟩
   exact t.property
-theorem pivot_isExposedAt_undo_iff (hopt : IsManOptimal p μ₀) (r : Rotation p μ₀)
-    (D : Set (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val)) :
+theorem pivot_isExposedAt_undo_iff (hopt : qG p μ₀) (r : qI p μ₀)
+    (D : Set (qb p μ₀ (singletonRotationAnchor hopt r).val)) :
     r.IsExposedAt
       (undoMaximalSubsetEmbedding hopt (singletonRotationAnchor hopt r).property D).val ↔
       ∀ s ∈ Subtype.val '' D, ¬ s < r := by
   let A := singletonRotationAnchor hopt r
   have hA : r.IsExposedAt A.val := ((eq_singletonRotationAnchor_iff hopt r A).mp rfl r).mpr rfl
-  have hrI : r ∉ eliminatedRotations p μ₀ A.val :=
-    ((Rotation.isExposedAt_iff_minimal hopt A.property r).mp hA).prop
+  have hrI : r ∉ qC p μ₀ A.val :=
+    ((qI.isExposedAt_iff_minimal hopt A.property r).mp hA).prop
   have hrD : r ∉ Subtype.val '' D := by
     rintro ⟨s, _, hs⟩
     exact hrI (hs ▸ s.property.prop)
   rw [isExposedAt_undoMaximalSubsetEmbedding_iff hopt A.property D r]
   exact ⟨fun h ↦ (h.resolve_left hrD).2, fun h ↦ Or.inr ⟨hA, h⟩⟩
-theorem isExposedAt_undo_pivot_iff (hopt : IsManOptimal p μ₀) (r : Rotation p μ₀)
-    (D : Set (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val))
+theorem isExposedAt_undo_pivot_iff (hopt : qG p μ₀) (r : qI p μ₀)
+    (D : Set (qb p μ₀ (singletonRotationAnchor hopt r).val))
     (hr : r.IsExposedAt
       (undoMaximalSubsetEmbedding hopt (singletonRotationAnchor hopt r).property D).val)
-    (s : Rotation p μ₀) :
+    (s : qI p μ₀) :
     s.IsExposedAt
       (undoMaximalSubsetEmbedding hopt (singletonRotationAnchor hopt r).property D).val ↔
       s = r ∨ s ∈ Subtype.val '' D := by
@@ -2482,26 +2482,26 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ ν : Matching n} {σ τ : Equiv.Perm (Fin n)}
-theorem IsReverseExposedRotation.persist_undo (hτ : IsReverseExposedRotation p ν τ)
-    (hσ : IsReverseExposedRotation p ν σ) (hne : τ ≠ σ) :
-    IsReverseExposedRotation p (undoReverseRotation ν σ) τ := by
-  simpa only [IsReverseExposedRotation, undoReverseRotation, Equiv.symm_symm] using
-    (show IsExposedRotation (swapProfile p) ν.symm τ from hτ).persist_eliminate hσ hne
-theorem IsReverseExposedRotation.undo_comm (hσ : IsReverseExposedRotation p ν σ)
-    (hτ : IsReverseExposedRotation p ν τ) (hne : σ ≠ τ) :
-    undoReverseRotation (undoReverseRotation ν σ) τ =
-      undoReverseRotation (undoReverseRotation ν τ) σ := by
-  simpa only [undoReverseRotation, Equiv.symm_symm] using
+theorem qK.persist_undo (hτ : qK p ν τ)
+    (hσ : qK p ν σ) (hne : τ ≠ σ) :
+    qK p (qF ν σ) τ := by
+  simpa only [qK, qF, Equiv.symm_symm] using
+    (show IsExposedRotation (zZ p) ν.symm τ from hτ).persist_eliminate hσ hne
+theorem qK.undo_comm (hσ : qK p ν σ)
+    (hτ : qK p ν τ) (hne : σ ≠ τ) :
+    qF (qF ν σ) τ =
+      qF (qF ν τ) σ := by
+  simpa only [qF, Equiv.symm_symm] using
     congrArg (fun μ : Matching n ↦ μ.symm)
-      ((show IsExposedRotation (swapProfile p) ν.symm σ from hσ).eliminate_comm hτ hne)
-theorem reverseExposedRotationLabel_persist_undo (hopt : IsManOptimal p μ₀)
-    (hν : IsStable p ν) (hτ : IsReverseExposedRotation p ν τ)
-    (hσ : IsReverseExposedRotation p ν σ) (hne : τ ≠ σ) :
-    reverseExposedRotationLabel hopt (hσ.undo_stable hν) ⟨τ, hτ.persist_undo hσ hne⟩ =
-      reverseExposedRotationLabel hopt hν ⟨τ, hτ⟩ := by
-  let a := reverseExposedRotationLabel hopt hν ⟨σ, hσ⟩
-  let b := reverseExposedRotationLabel hopt hν ⟨τ, hτ⟩
-  let b' := reverseExposedRotationLabel hopt (hσ.undo_stable hν)
+      ((show IsExposedRotation (zZ p) ν.symm σ from hσ).eliminate_comm hτ hne)
+theorem reverseExposedRotationLabel_persist_undo (hopt : qG p μ₀)
+    (hν : IsStable p ν) (hτ : qK p ν τ)
+    (hσ : qK p ν σ) (hne : τ ≠ σ) :
+    qX hopt (hσ.undo_stable hν) ⟨τ, hτ.persist_undo hσ hne⟩ =
+      qX hopt hν ⟨τ, hτ⟩ := by
+  let a := qX hopt hν ⟨σ, hσ⟩
+  let b := qX hopt hν ⟨τ, hτ⟩
+  let b' := qX hopt (hσ.undo_stable hν)
     ⟨τ, hτ.persist_undo hσ hne⟩
   have hba : b ≠ a := fun he ↦ hne
     (congrArg Subtype.val ((reverseExposedRotationEquivMaximal hopt hν).injective
@@ -2511,16 +2511,16 @@ theorem reverseExposedRotationLabel_persist_undo (hopt : IsManOptimal p μ₀)
   by_contra hne'
   
   have hbmem :
-      b ∈ eliminatedRotations p μ₀ (undoReverseRotation (undoReverseRotation ν σ) τ) := by
-    rw [eliminatedRotations_undoReverseRotation hopt (hσ.undo_stable hν)
+      b ∈ qC p μ₀ (qF (qF ν σ) τ) := by
+    rw [zV hopt (hσ.undo_stable hν)
       ⟨τ, hτ.persist_undo hσ hne⟩,
-      eliminatedRotations_undoReverseRotation hopt hν ⟨σ, hσ⟩]
+      zV hopt hν ⟨σ, hσ⟩]
     exact ⟨⟨hb, fun he ↦ hba (Set.mem_singleton_iff.mp he)⟩,
       fun he ↦ hne' (Set.mem_singleton_iff.mp he).symm⟩
   rw [hσ.undo_comm hτ hne.symm,
-    eliminatedRotations_undoReverseRotation hopt (hτ.undo_stable hν)
+    zV hopt (hτ.undo_stable hν)
       ⟨σ, hσ.persist_undo hτ hne.symm⟩,
-    eliminatedRotations_undoReverseRotation hopt hν ⟨τ, hτ⟩] at hbmem
+    zV hopt hν ⟨τ, hτ⟩] at hbmem
   exact hbmem.1.2 (Set.mem_singleton _)
 end IncomparableLP
 end
@@ -2529,65 +2529,65 @@ end
 section
 open StableMarriage
 namespace IncomparableLP
-variable {n : ℕ} {p : Profile n} {μ₀ μ ν : Matching n} {hopt : IsManOptimal p μ₀}
-private inductive RotationUndoSequence (hopt : IsManOptimal p μ₀) :
-    Matching n → List (Rotation p μ₀) → Matching n → Prop where
+variable {n : ℕ} {p : Profile n} {μ₀ μ ν : Matching n} {hopt : qG p μ₀}
+private inductive RotationUndoSequence (hopt : qG p μ₀) :
+    Matching n → List (qI p μ₀) → Matching n → Prop where
   | nil {ν : Matching n} (hν : IsStable p ν) : RotationUndoSequence hopt ν [] ν
-  | cons {ν τ : Matching n} {r : Rotation p μ₀} {rs : List (Rotation p μ₀)}
+  | cons {ν τ : Matching n} {r : qI p μ₀} {rs : List (qI p μ₀)}
       (hν : IsStable p ν)
-      (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ})
-      (hlabel : reverseExposedRotationLabel hopt hν σ = r)
-      (rest : RotationUndoSequence hopt (undoReverseRotation ν σ.val) rs τ) :
+      (σ : {σ : Equiv.Perm (Fin n) // qK p ν σ})
+      (hlabel : qX hopt hν σ = r)
+      (rest : RotationUndoSequence hopt (qF ν σ.val) rs τ) :
       RotationUndoSequence hopt ν (r :: rs) τ
-theorem RotationUndoSequence.isStable_end {rs : List (Rotation p μ₀)}
+theorem RotationUndoSequence.isStable_end {rs : List (qI p μ₀)}
     (h : RotationUndoSequence hopt ν rs μ) : IsStable p μ := by
   induction h with
   | nil hν => exact hν
   | cons _ _ _ _ ih => exact ih
-theorem RotationUndoSequence.eliminatedRotations_end {rs : List (Rotation p μ₀)}
+theorem RotationUndoSequence.eliminatedRotations_end {rs : List (qI p μ₀)}
     (h : RotationUndoSequence hopt ν rs μ) :
-    eliminatedRotations p μ₀ μ = eliminatedRotations p μ₀ ν \ {r | r ∈ rs} := by
+    qC p μ₀ μ = qC p μ₀ ν \ {r | r ∈ rs} := by
   induction h with
   | nil => simp
   | cons hν σ hlabel _ ih =>
-    rw [ih, eliminatedRotations_undoReverseRotation hopt hν σ, hlabel, Set.sdiff_sdiff]
+    rw [ih, zV hopt hν σ, hlabel, Set.sdiff_sdiff]
     congr 1
     ext r
     simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq, List.mem_cons]
-private theorem exists_aligned_undo_sequences {α : Type*} (hopt : IsManOptimal p μ₀)
+private theorem exists_aligned_undo_sequences {α : Type*} (hopt : qG p μ₀)
     (hν : IsStable p ν) (rs : List α)
-    (cycle : α → Equiv.Perm (Fin n)) (label : α → Rotation p μ₀)
+    (cycle : α → Equiv.Perm (Fin n)) (label : α → qI p μ₀)
     (hnd : (rs.map cycle).Nodup)
-    (he : ∀ x ∈ rs, IsReverseExposedRotation p ν (cycle x))
-    (hl : ∀ x (hx : x ∈ rs), reverseExposedRotationLabel hopt hν
+    (he : ∀ x ∈ rs, qK p ν (cycle x))
+    (hl : ∀ x (hx : x ∈ rs), qX hopt hν
       ⟨cycle x, he x hx⟩ = label x) :
-    ∃ μ, RotationSequence (swapProfile p) ν.symm (rs.map cycle) μ.symm ∧
+    ∃ μ, RotationSequence (zZ p) ν.symm (rs.map cycle) μ.symm ∧
       RotationUndoSequence hopt ν (rs.map label) μ := by
   induction rs generalizing ν with
-  | nil => exact ⟨ν, .nil (isStable_swapProfile_iff.mpr hν), .nil hν⟩
+  | nil => exact ⟨ν, .nil (zk.mpr hν), .nil hν⟩
   | cons a rs ih =>
     have hσ := he a List.mem_cons_self
     have hν' := hσ.undo_stable hν
     have hdistinct (x : α) (hx : x ∈ rs) : cycle x ≠ cycle a := fun heq ↦
       (List.nodup_cons.mp hnd).1 (List.mem_map.mpr ⟨x, hx, heq⟩)
     have hnext (x : α) (hx : x ∈ rs) :
-        IsReverseExposedRotation p (undoReverseRotation ν (cycle a)) (cycle x) :=
+        qK p (qF ν (cycle a)) (cycle x) :=
       (he x (List.mem_cons_of_mem a hx)).persist_undo hσ (hdistinct x hx)
-    have hnextLabel (x : α) (hx : x ∈ rs) : reverseExposedRotationLabel hopt hν'
+    have hnextLabel (x : α) (hx : x ∈ rs) : qX hopt hν'
         ⟨cycle x, hnext x hx⟩ = label x :=
       (reverseExposedRotationLabel_persist_undo hopt hν (he x (List.mem_cons_of_mem a hx))
         hσ (hdistinct x hx)).trans (hl x (List.mem_cons_of_mem a hx))
     obtain ⟨μ, hcycles, hlabels⟩ :=
       ih hν' (List.nodup_cons.mp hnd).2 hnext hnextLabel
-    refine ⟨μ, .cons (isStable_swapProfile_iff.mpr hν) hσ ?_,
+    refine ⟨μ, .cons (zk.mpr hν) hσ ?_,
       .cons hν ⟨cycle a, hσ⟩ (hl a List.mem_cons_self) hlabels⟩
-    simpa only [undoReverseRotation, Equiv.symm_symm] using hcycles
+    simpa only [qF, Equiv.symm_symm] using hcycles
 theorem exists_rotationUndoSequence_of_reverse_cycles
-    (hopt : IsManOptimal p μ₀) (hν : IsStable p ν)
-    (rs : List {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p ν σ}) (hnd : rs.Nodup) :
-    ∃ μ, RotationSequence (swapProfile p) ν.symm (rs.map Subtype.val) μ.symm ∧
-      RotationUndoSequence hopt ν (rs.map (reverseExposedRotationLabel hopt hν)) μ :=
-  exists_aligned_undo_sequences hopt hν rs Subtype.val (reverseExposedRotationLabel hopt hν)
+    (hopt : qG p μ₀) (hν : IsStable p ν)
+    (rs : List {σ : Equiv.Perm (Fin n) // qK p ν σ}) (hnd : rs.Nodup) :
+    ∃ μ, RotationSequence (zZ p) ν.symm (rs.map Subtype.val) μ.symm ∧
+      RotationUndoSequence hopt ν (rs.map (qX hopt hν)) μ :=
+  exists_aligned_undo_sequences hopt hν rs Subtype.val (qX hopt hν)
     (hnd.map Subtype.val_injective) (fun σ _ ↦ σ.property) (fun _ _ ↦ rfl)
 end IncomparableLP
 end
@@ -2597,16 +2597,16 @@ section
 open StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
-variable {n : ℕ} {p : Profile n} {μ₀ ν μ : Matching n} {hopt : IsManOptimal p μ₀}
-private def rotationLength (r : Rotation p μ₀) : ℕ :=
+variable {n : ℕ} {p : Profile n} {μ₀ ν μ : Matching n} {hopt : qG p μ₀}
+private def qn (r : qI p μ₀) : ℕ :=
   r.val.cycle.support.card
-private structure PivotDecoration (hopt : IsManOptimal p μ₀) (K : ℕ) (r : Rotation p μ₀) where
-  removed : Finset (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val)
-  totalLength_le : (∑ s ∈ removed, rotationLength s.val) ≤ K
+private structure PivotDecoration (hopt : qG p μ₀) (K : ℕ) (r : qI p μ₀) where
+  removed : Finset (qb p μ₀ (singletonRotationAnchor hopt r).val)
+  totalLength_le : (∑ s ∈ removed, qn s.val) ≤ K
   pivot_exposed : r.IsExposedAt
     (undoMaximalSubsetEmbedding hopt (singletonRotationAnchor hopt r).property removed).val
 namespace PivotDecoration
-variable {K : ℕ} {r : Rotation p μ₀}
+variable {K : ℕ} {r : qI p μ₀}
 private theorem ext_removed {D E : PivotDecoration hopt K r} (h : D.removed = E.removed) :
     D = E := by
   cases D
@@ -2615,18 +2615,18 @@ private theorem ext_removed {D E : PivotDecoration hopt K r} (h : D.removed = E.
   rfl
 private instance : Finite (PivotDecoration hopt K r) := by
   classical
-  let := Fintype.ofFinite (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val)
+  let := Fintype.ofFinite (qb p μ₀ (singletonRotationAnchor hopt r).val)
   exact Finite.of_injective (fun D ↦ D.removed) fun _ _ ↦ ext_removed
 private noncomputable def matching (D : PivotDecoration hopt K r) : {M : Matching n // IsStable p M} :=
   undoMaximalSubsetEmbedding hopt (singletonRotationAnchor hopt r).property D.removed
-theorem isExposedAt_matching_iff (D : PivotDecoration hopt K r) (s : Rotation p μ₀) :
+theorem isExposedAt_matching_iff (D : PivotDecoration hopt K r) (s : qI p μ₀) :
     s.IsExposedAt D.matching.val ↔ s = r ∨ s ∈ Subtype.val ''
       (↑D.removed :
-        Set (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val)) :=
+        Set (qb p μ₀ (singletonRotationAnchor hopt r).val)) :=
   isExposedAt_undo_pivot_iff hopt r D.removed D.pivot_exposed s
-theorem long_exposed_iff (D : PivotDecoration hopt K r) (hr : K < rotationLength r)
-    (s : Rotation p μ₀) :
-    (s.IsExposedAt D.matching.val ∧ K < rotationLength s) ↔ s = r := by
+theorem long_exposed_iff (D : PivotDecoration hopt K r) (hr : K < qn r)
+    (s : qI p μ₀) :
+    (s.IsExposedAt D.matching.val ∧ K < qn s) ↔ s = r := by
   constructor
   · rintro ⟨he, hl⟩
     rcases (D.isExposedAt_matching_iff s).mp he with hs | ⟨t, ht, rfl⟩
@@ -2638,8 +2638,8 @@ theorem long_exposed_iff (D : PivotDecoration hopt K r) (hr : K < rotationLength
     exact ⟨D.pivot_exposed, hr⟩
 end PivotDecoration
 private abbrev LongPivot (p : Profile n) (μ₀ : Matching n) (K : ℕ) :=
-  {r : Rotation p μ₀ // K < rotationLength r}
-private noncomputable def pivotDecorationEmbedding (hopt : IsManOptimal p μ₀) (K : ℕ) :
+  {r : qI p μ₀ // K < qn r}
+private noncomputable def pivotDecorationEmbedding (hopt : qG p μ₀) (K : ℕ) :
     (Σ r : LongPivot p μ₀ K, PivotDecoration hopt K r.val) ↪
       {M : Matching n // IsStable p M} :=
   ⟨fun a ↦ a.2.matching, by
@@ -2670,27 +2670,27 @@ private theorem RotationSequence.eq_mul_listProd {rs : List (Equiv.Perm (Fin n))
   | nil => simp
   | cons _ _ _ ih =>
     rw [List.prod_cons, ← mul_assoc]
-    simpa only [eliminateRotation, Equiv.Perm.mul_def] using ih
-theorem reverseExposedRotationLabel_length (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    (σ : {σ : Equiv.Perm (Fin n) // IsReverseExposedRotation p μ σ}) :
-    rotationLength (reverseExposedRotationLabel hopt hμ σ) = σ.val.support.card := by
+    simpa only [qD, Equiv.Perm.mul_def] using ih
+theorem reverseExposedRotationLabel_length (hopt : qG p μ₀) (hμ : IsStable p μ)
+    (σ : {σ : Equiv.Perm (Fin n) // qK p μ σ}) :
+    qn (qX hopt hμ σ) = σ.val.support.card := by
   change (μ⁻¹ * σ.val * (μ⁻¹)⁻¹).support.card = _
   exact Equiv.Perm.card_support_conj
 private def reverseFactorEmbedding {σ : Matching n}
-    (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) :
-    (↥σ.cycleFactorsFinset) ↪ {τ : Equiv.Perm (Fin n) // IsReverseExposedRotation p μ τ} :=
+    (hσ : qa (zZ p) μ.symm σ) :
+    (↥σ.cycleFactorsFinset) ↪ {τ : Equiv.Perm (Fin n) // qK p μ τ} :=
   ⟨fun τ ↦ ⟨τ.val, realizesSuccessorPermutation_iff_factors.mp hσ τ.val τ.property⟩,
     fun _ _ h ↦ Subtype.ext (congrArg
-      (fun t : {τ : Equiv.Perm (Fin n) // IsReverseExposedRotation p μ τ} ↦ t.val) h)⟩
-private noncomputable def realizedReverseRemovedLabels (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    {σ : Matching n} (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) :
-    Finset (MaximalEliminatedRotation p μ₀ μ) :=
+      (fun t : {τ : Equiv.Perm (Fin n) // qK p μ τ} ↦ t.val) h)⟩
+private noncomputable def realizedReverseRemovedLabels (hopt : qG p μ₀) (hμ : IsStable p μ)
+    {σ : Matching n} (hσ : qa (zZ p) μ.symm σ) :
+    Finset (qb p μ₀ μ) :=
   σ.cycleFactorsFinset.attach.map
     ((reverseFactorEmbedding hσ).trans (reverseExposedRotationEquivMaximal hopt hμ).toEmbedding)
-theorem realizedReverseRemovedLabels_totalLength (hopt : IsManOptimal p μ₀)
+theorem realizedReverseRemovedLabels_totalLength (hopt : qG p μ₀)
     (hμ : IsStable p μ) {σ : Matching n}
-    (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) :
-    (∑ t ∈ realizedReverseRemovedLabels hopt hμ hσ, rotationLength t.val) =
+    (hσ : qa (zZ p) μ.symm σ) :
+    (∑ t ∈ realizedReverseRemovedLabels hopt hμ hσ, qn t.val) =
       σ.support.card := by
   rw [realizedReverseRemovedLabels, Finset.sum_map, card_support_eq_sum_cycleFactors_support]
   calc
@@ -2699,24 +2699,24 @@ theorem realizedReverseRemovedLabels_totalLength (hopt : IsManOptimal p μ₀)
         (reverseFactorEmbedding hσ t)
     _ = _ := Finset.sum_attach σ.cycleFactorsFinset
       (fun t : Equiv.Perm (Fin n) ↦ t.support.card)
-theorem realizedReverseRemovedLabels_short_card (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
-    {σ : Matching n} (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) (L : ℕ) :
+theorem realizedReverseRemovedLabels_short_card (hopt : qG p μ₀) (hμ : IsStable p μ)
+    {σ : Matching n} (hσ : qa (zZ p) μ.symm σ) (L : ℕ) :
     ((realizedReverseRemovedLabels hopt hμ hσ).filter
-      (fun r ↦ rotationLength r.val ≤ L)).card = (σ.cycleType.filter (· ≤ L)).card := by
+      (fun r ↦ qn r.val ≤ L)).card = (σ.cycleType.filter (· ≤ L)).card := by
   rw [realizedReverseRemovedLabels, Finset.filter_map, Finset.card_map]
   have hlen (t : σ.cycleFactorsFinset) :
-      rotationLength (((reverseFactorEmbedding hσ).trans
+      qn (((reverseFactorEmbedding hσ).trans
         (reverseExposedRotationEquivMaximal hopt hμ).toEmbedding) t).val = t.val.support.card :=
     reverseExposedRotationLabel_length hopt hμ (reverseFactorEmbedding hσ t)
   simp only [Function.comp_def, hlen, Equiv.Perm.cycleType_def, Multiset.filter_map, Multiset.card_map]
   rw [Finset.filter_attach (fun t : Matching n ↦ t.support.card ≤ L), Finset.card_map,
     Finset.card_attach]
   rfl
-theorem undoMaximalSubsetEmbedding_realizedReverseRemovedLabels (hopt : IsManOptimal p μ₀)
+theorem undoMaximalSubsetEmbedding_realizedReverseRemovedLabels (hopt : qG p μ₀)
     (hμ : IsStable p μ) {σ : Matching n}
-    (hσ : RealizesSuccessorPermutation (swapProfile p) μ.symm σ) :
+    (hσ : qa (zZ p) μ.symm σ) :
     (undoMaximalSubsetEmbedding hopt hμ (realizedReverseRemovedLabels hopt hμ hσ)).val =
-      undoReverseRotation μ σ := by
+      qF μ σ := by
   classical
   let S := σ.cycleFactorsFinset
   let f := reverseFactorEmbedding hσ
@@ -2743,17 +2743,17 @@ theorem undoMaximalSubsetEmbedding_realizedReverseRemovedLabels (hopt : IsManOpt
         Finset.noncommProd_congr hset (fun _ _ ↦ rfl) hc
       _ = σ := σ.cycleFactorsFinset_noncommProd
   obtain ⟨M, hseq, hpath⟩ := exists_rotationUndoSequence_of_reverse_cycles hopt hμ rs hnd
-  have hM : M = undoReverseRotation μ σ := by
+  have hM : M = qF μ σ := by
     have he := hseq.eq_mul_listProd
     rw [hprod] at he
-    change M.symm = eliminateRotation μ.symm σ at he
+    change M.symm = qD μ.symm σ at he
     exact congrArg Equiv.symm he
   let D := realizedReverseRemovedLabels hopt hμ hσ
   let N := undoMaximalSubsetEmbedding hopt hμ D
   let e := f.trans (reverseExposedRotationEquivMaximal hopt hμ).toEmbedding
   have hD : D = S.attach.map e := rfl
-  have hlabels : {q | q ∈ rs.map (reverseExposedRotationLabel hopt hμ)} =
-      Subtype.val '' (D : Set (MaximalEliminatedRotation p μ₀ μ)) := by
+  have hlabels : {q | q ∈ rs.map (qX hopt hμ)} =
+      Subtype.val '' (D : Set (qb p μ₀ μ)) := by
     ext q
     constructor
     · intro hq
@@ -2768,37 +2768,37 @@ theorem undoMaximalSubsetEmbedding_realizedReverseRemovedLabels (hopt : IsManOpt
       rw [hD] at ht
       obtain ⟨s, hs, rfl⟩ := Finset.mem_map.mp ht
       exact List.mem_map.mpr ⟨f s, List.mem_map.mpr ⟨s, Finset.mem_toList.mpr hs, rfl⟩, rfl⟩
-  have hMI : eliminatedRotations p μ₀ M = eliminatedRotations p μ₀ N.val := by
-    rw [hpath.eliminatedRotations_end, hlabels, eliminatedRotations_undoMaximalSubsetEmbedding]
+  have hMI : qC p μ₀ M = qC p μ₀ N.val := by
+    rw [hpath.eliminatedRotations_end, hlabels, zm]
   have hMN : M = N.val :=
     congrArg Subtype.val ((stableMatchingToRotationIdeal_bijective hopt).1
-      (LowerSet.ext hMI : stableMatchingToRotationIdeal ⟨M, hpath.isStable_end⟩ =
-        stableMatchingToRotationIdeal N))
+      (LowerSet.ext hMI : zK ⟨M, hpath.isStable_end⟩ =
+        zK N))
   exact hMN.symm.trans hM
-private abbrev IsCompatibleReversePermutation (hopt : IsManOptimal p μ₀) (K : ℕ)
-    (r : Rotation p μ₀) (σ : Matching n) : Prop :=
+private abbrev IsCompatibleReversePermutation (hopt : qG p μ₀) (K : ℕ)
+    (r : qI p μ₀) (σ : Matching n) : Prop :=
   let A := singletonRotationAnchor hopt r
-  RealizesSuccessorPermutation (swapProfile p) A.val.symm σ ∧
+  qa (zZ p) A.val.symm σ ∧
     σ.support.card ≤ K ∧
     (∀ m ∈ r.val.cycle.support, A.val m ∉ σ.support) ∧
-    IsExposedRotation p (undoReverseRotation A.val σ) r.val.cycle
-private abbrev CompatibleReversePermutation (hopt : IsManOptimal p μ₀) (K : ℕ)
-    (r : Rotation p μ₀) :=
+    IsExposedRotation p (qF A.val σ) r.val.cycle
+private abbrev qu (hopt : qG p μ₀) (K : ℕ)
+    (r : qI p μ₀) :=
   {σ : Matching n // IsCompatibleReversePermutation hopt K r σ}
-private noncomputable def compatibleReversePermutationToDecoration (hopt : IsManOptimal p μ₀)
-    (K : ℕ) (r : Rotation p μ₀) (σ : CompatibleReversePermutation hopt K r) :
+private noncomputable def compatibleReversePermutationToDecoration (hopt : qG p μ₀)
+    (K : ℕ) (r : qI p μ₀) (σ : qu hopt K r) :
     PivotDecoration hopt K r := by
   let A := singletonRotationAnchor hopt r
   let D := realizedReverseRemovedLabels hopt A.property σ.property.1
   have hN : (undoMaximalSubsetEmbedding hopt A.property D).val =
-      undoReverseRotation A.val σ.val :=
+      qF A.val σ.val :=
     undoMaximalSubsetEmbedding_realizedReverseRemovedLabels hopt A.property σ.property.1
   have hfix (m : Fin n) (hm : r.val.cycle m ≠ m) :
-      undoReverseRotation A.val σ.val m = A.val m := by
+      qF A.val σ.val m = A.val m := by
     have hsm : σ.val (A.val m) = A.val m := by
       by_contra hn
       exact σ.property.2.2.1 m (Equiv.Perm.mem_support.mpr hm) (Equiv.Perm.mem_support.mpr hn)
-    apply (undoReverseRotation A.val σ.val).symm.injective
+    apply (qF A.val σ.val).symm.injective
     rw [Equiv.symm_apply_apply]
     change m = A.val.symm (σ.val (A.val m))
     rw [hsm, Equiv.symm_apply_apply]
@@ -2808,27 +2808,27 @@ private noncomputable def compatibleReversePermutationToDecoration (hopt : IsMan
   change r.IsExposedAt (undoMaximalSubsetEmbedding hopt A.property D).val
   rw [hN]
   exact ⟨σ.property.2.2.2, (rotationLabel_eq_of_fixed_on_cycle hfix).trans hpivot.2⟩
-theorem compatibleReversePermutationToDecoration_removed (hopt : IsManOptimal p μ₀)
-    (K : ℕ) (r : Rotation p μ₀) (σ : CompatibleReversePermutation hopt K r) :
+theorem compatibleReversePermutationToDecoration_removed (hopt : qG p μ₀)
+    (K : ℕ) (r : qI p μ₀) (σ : qu hopt K r) :
     (compatibleReversePermutationToDecoration hopt K r σ).removed =
       realizedReverseRemovedLabels hopt (singletonRotationAnchor hopt r).property σ.property.1 :=
   rfl
-theorem compatibleReversePermutationToDecoration_matching (hopt : IsManOptimal p μ₀)
-    (K : ℕ) (r : Rotation p μ₀) (σ : CompatibleReversePermutation hopt K r) :
+theorem ql (hopt : qG p μ₀)
+    (K : ℕ) (r : qI p μ₀) (σ : qu hopt K r) :
     (compatibleReversePermutationToDecoration hopt K r σ).matching.val =
-      undoReverseRotation (singletonRotationAnchor hopt r).val σ.val :=
+      qF (singletonRotationAnchor hopt r).val σ.val :=
   undoMaximalSubsetEmbedding_realizedReverseRemovedLabels hopt
     (singletonRotationAnchor hopt r).property σ.property.1
-private noncomputable def compatibleReversePermutationEmbedding (hopt : IsManOptimal p μ₀)
-    (K : ℕ) (r : Rotation p μ₀) :
-    CompatibleReversePermutation hopt K r ↪ PivotDecoration hopt K r :=
+private noncomputable def compatibleReversePermutationEmbedding (hopt : qG p μ₀)
+    (K : ℕ) (r : qI p μ₀) :
+    qu hopt K r ↪ PivotDecoration hopt K r :=
   ⟨compatibleReversePermutationToDecoration hopt K r, by
     intro σ τ h
     have he := congrArg (fun D : PivotDecoration hopt K r ↦ D.matching.val) h
     change (compatibleReversePermutationToDecoration hopt K r σ).matching.val =
       (compatibleReversePermutationToDecoration hopt K r τ).matching.val at he
-    rw [compatibleReversePermutationToDecoration_matching,
-      compatibleReversePermutationToDecoration_matching] at he
+    rw [ql,
+      ql] at he
     apply Subtype.ext
     apply Equiv.ext
     intro w
@@ -2869,15 +2869,15 @@ private lemma sourceExposed_iff {n} (p : Profile n) (μ ρ : Matching n) :
     · exact fun m hm => (sourceSuccessor_iff ..).mpr (hs m hm)
 theorem mem_compatibleReversePermutations {n : ℕ} {S : Finset (Matching n)}
     {p : Profile n} {μ ρ σ : Matching n} : σ ∈ compatibleReversePermutations S p μ ρ ↔
-    σ ∈ S ∧ RealizesSuccessorPermutation (swapProfile p) μ.symm σ ∧
-      IsExposedRotation p (undoReverseRotation μ σ) ρ := by
+    σ ∈ S ∧ qa (zZ p) μ.symm σ ∧
+      IsExposedRotation p (qF μ σ) ρ := by
   apply (MarkedLP.mem_compatibleReversePermutations (S:=S) (p:=p) (μ:=μ) (ρ:=ρ) (σ:=σ)).trans
   apply and_congr_right
   intro _
   refine and_congr ?_ (sourceExposed_iff ..)
   exact forall_congr' fun i => forall_congr' fun _ => sourceSuccessor_iff ..
 private noncomputable def compatibleReverseSupportFamily {n : ℕ} (μ ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (k : ℕ) (p : Profile n) : Finset (Matching n) :=
+    (flag : qB n → Bool) (k : ℕ) (p : Profile n) : Finset (Matching n) :=
   compatibleReversePermutations
     (goodReverseSupportPermutations k (ρ.support.map μ.toEmbedding)
       (forwardMaskForbiddenTargets μ flag)) p μ ρ
@@ -2889,11 +2889,11 @@ section
 open MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private def reverseScoreIncrement {n : ℕ} (x : ScoreProfile n) (μ : Matching n)
+private def reverseScoreIncrement {n : ℕ} (x : qA n) (μ : Matching n)
     (w j : Fin n) : ℝ := x (.inr w) j - x (.inr w) (μ.symm w)
 theorem measurable_reverseScoreIncrement {n : ℕ} (μ : Matching n) (w j : Fin n) :
-    Measurable (fun x : ScoreProfile n ↦ reverseScoreIncrement x μ w j) := by
-  have hrow : Measurable (fun x : ScoreProfile n ↦ x (.inr w)) := measurable_pi_apply _
+    Measurable (fun x : qA n ↦ reverseScoreIncrement x μ w j) := by
+  have hrow : Measurable (fun x : qA n ↦ x (.inr w)) := measurable_pi_apply _
   exact ((measurable_pi_apply j).comp hrow).sub ((measurable_pi_apply (μ.symm w)).comp hrow)
 private noncomputable def reverseIncrementCutoff (n : ℕ) (X : ℝ) : ℝ := 16 * Real.log (n : ℝ) / X
 end IncomparableLP
@@ -2906,11 +2906,11 @@ open scoped BigOperators ENNReal
 namespace IncomparableLP
 private def shortCycleCapBad (L : ℕ) (T : Multiset ℕ) : Prop :=
   (3 / 2 : ℝ) * Real.log (L : ℝ) < ((T.filter (· ≤ L)).card : ℝ)
-private def reverseCollectionIncrementGood {n : ℕ} (x : ScoreProfile n) (μ σ : Matching n)
+private def reverseCollectionIncrementGood {n : ℕ} (x : qA n) (μ σ : Matching n)
     (t : ℝ) : Prop :=
   ∀ w ∈ σ.support, reverseScoreIncrement x μ w (μ.symm (σ w)) ≤ t
 private noncomputable def filteredReverseSupportFamily {n : ℕ} (μ ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (k L : ℕ) (t : ℝ) (x : ScoreProfile n) :
+    (flag : qB n → Bool) (k L : ℕ) (t : ℝ) (x : qA n) :
     Finset (Matching n) := by
   classical
   exact (compatibleReverseSupportFamily μ ρ flag k (profileOfScores x)).filter fun σ ↦
@@ -2935,62 +2935,62 @@ end
 section
 open MeasureTheory Set StableMarriage
 namespace IncomparableLP
-private theorem forwardEligible_iff_flag {n : ℕ} (μ : Matching n) (x : ScoreProfile n)
-    (flag : OffDiagonalCellIndex n → Bool) (ht : ∀ r, Function.Injective (x r))
-    (hmask : (splitScorePairs μ x).2 ∈ forwardScoreMaskEvent (splitScorePairs μ x).1 flag)
+private theorem forwardEligible_iff_flag {n : ℕ} (μ : Matching n) (x : qA n)
+    (flag : qB n → Bool) (ht : ∀ r, Function.Injective (x r))
+    (hmask : (qg μ x).2 ∈ forwardScoreMaskEvent (qg μ x).1 flag)
     (i j : Fin n) (hij : i ≠ j) :
-    IsEligibleSuccessor (profileOfScores x) μ i (μ j) ↔ flag ⟨(i, j), hij⟩ = true := by
-  let q : OffDiagonalCellIndex n := ⟨(i, j), hij⟩
-  let d := (splitScorePairs μ x).1
-  let z := (splitScorePairs μ x).2
-  have he : IsEligibleSuccessor (profileOfScores x) μ i (μ j) ↔
-      z q ∈ forwardEligibleScoreCell (diagonalPairAt d i).1 (diagonalPairAt d j).2 := by
+    zD (profileOfScores x) μ i (μ j) ↔ flag ⟨(i, j), hij⟩ = true := by
+  let q : qB n := ⟨(i, j), hij⟩
+  let d := (qg μ x).1
+  let z := (qg μ x).2
+  have he : zD (profileOfScores x) μ i (μ j) ↔
+      z q ∈ forwardEligibleScoreCell (qP d i).1 (qP d j).2 := by
     dsimp only [z, d]
     rw [splitScorePairs_offDiagonal_apply, diagonalPairAt_splitScorePairs,
       diagonalPairAt_splitScorePairs]
-    simp only [IsEligibleSuccessor, forwardEligibleScoreCell, mem_prod, mem_Ioi, mem_Iio,
-      Equiv.symm_apply_apply, profileOfScores, rankPermutation_lt_iff (ht (.inl i)),
-      rankPermutation_lt_iff (ht (.inr (μ j))), q]
-  have hh : z q ∈ forwardScoreCellFlagEvent (diagonalPairAt d i).1 (diagonalPairAt d j).2
+    simp only [zD, forwardEligibleScoreCell, mem_prod, mem_Ioi, mem_Iio,
+      Equiv.symm_apply_apply, profileOfScores, zc (ht (.inl i)),
+      zc (ht (.inr (μ j))), q]
+  have hh : z q ∈ zu (qP d i).1 (qP d j).2
       (flag q) := mem_pi.mp hmask q (mem_univ _)
   change _ ↔ flag q = true
   rw [he]
   by_cases hq : flag q = true
-  · simp only [hq, forwardScoreCellFlagEvent] at hh
+  · simp only [hq, zu] at hh
     simp only [hq, iff_true]
     exact hh
-  · simp only [forwardScoreCellFlagEvent, if_neg hq, mem_compl_iff] at hh
+  · simp only [zu, if_neg hq, mem_compl_iff] at hh
     exact ⟨fun h ↦ (hh h).elim, fun h ↦ (hq h).elim⟩
 private def forwardRevealExposureEvent {n : ℕ} (ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) : Set (ForwardRevealedMaleScores flag) :=
+    (flag : qB n → Bool) : Set (zG flag) :=
   {v | ρ.IsCycle ∧ ∀ m, ρ m ≠ m →
-    ∃ q : ForwardActiveCellIndex flag, q.val.val = (m, ρ m) ∧
-      ∀ t : ForwardActiveCellIndex flag, t.val.val.1 = m → v q ≤ v t}
+    ∃ q : zB flag, q.val.val = (m, ρ m) ∧
+      ∀ t : zB flag, t.val.val.1 = m → v q ≤ v t}
 theorem isExposedRotation_iff_forwardRevealExposureEvent {n : ℕ} (μ ρ : Matching n)
-    (x : ScoreProfile n) (flag : OffDiagonalCellIndex n → Bool)
+    (x : qA n) (flag : qB n → Bool)
     (ht : ∀ r, Function.Injective (x r))
-    (hmask : (splitScorePairs μ x).2 ∈ forwardScoreMaskEvent (splitScorePairs μ x).1 flag) :
+    (hmask : (qg μ x).2 ∈ forwardScoreMaskEvent (qg μ x).1 flag) :
     IsExposedRotation (profileOfScores x) μ ρ ↔
-      (forwardRevealWithColumns flag (splitScorePairs μ x).2).1 ∈
+      (zl flag (qg μ x).2).1 ∈
         forwardRevealExposureEvent ρ flag := by
-  let v := (forwardRevealWithColumns flag (splitScorePairs μ x).2).1
+  let v := (zl flag (qg μ x).2).1
   let p := profileOfScores x
-  have hscore (q : ForwardActiveCellIndex flag) :
+  have hscore (q : zB flag) :
       v q = x (.inl q.val.val.1) (μ q.val.val.2) :=
     congrArg Prod.fst (splitScorePairs_offDiagonal_apply μ x q.val)
   have hle (m j k : Fin n) :
       p.manRank m (μ j) ≤ p.manRank m (μ k) ↔ x (.inl m) (μ j) ≤ x (.inl m) (μ k) := by
     rw [← not_lt, ← not_lt]
-    exact not_congr (rankPermutation_lt_iff (ht (.inl m)) _ _)
+    exact not_congr (zc (ht (.inl m)) _ _)
   constructor
   · intro h
     refine ⟨h.isCycle, fun m hm ↦ ?_⟩
-    let q₀ : OffDiagonalCellIndex n := ⟨(m, ρ m), hm.symm⟩
-    let q : ForwardActiveCellIndex flag := ⟨q₀,
+    let q₀ : qB n := ⟨(m, ρ m), hm.symm⟩
+    let q : zB flag := ⟨q₀,
       (forwardEligible_iff_flag μ x flag ht hmask m (ρ m) hm.symm).mp (h.successor m hm).eligible⟩
     refine ⟨q, rfl, fun t htm ↦ ?_⟩
     have htne : m ≠ t.val.val.2 := htm.symm ▸ t.val.property
-    have hteq : (⟨(m, t.val.val.2), htne⟩ : OffDiagonalCellIndex n) = t.val :=
+    have hteq : (⟨(m, t.val.val.2), htne⟩ : qB n) = t.val :=
       Subtype.ext (Prod.ext htm.symm rfl)
     have hflag : flag ⟨(m, t.val.val.2), htne⟩ = true := by rw [hteq]; exact t.property
     have htel := (forwardEligible_iff_flag μ x flag ht hmask m t.val.val.2 htne).mpr hflag
@@ -3000,27 +3000,27 @@ theorem isExposedRotation_iff_forwardRevealExposureEvent {n : ℕ} (μ ρ : Matc
   · rintro ⟨hcyc, htest⟩
     refine ⟨hcyc, fun m hm ↦ ?_⟩
     obtain ⟨q, hq, hmin⟩ := htest m hm
-    have hq' : (⟨(m, ρ m), hm.symm⟩ : OffDiagonalCellIndex n) = q.val := Subtype.ext hq.symm
+    have hq' : (⟨(m, ρ m), hm.symm⟩ : qB n) = q.val := Subtype.ext hq.symm
     refine ⟨(forwardEligible_iff_flag μ x flag ht hmask m (ρ m) hm.symm).mpr
       (hq' ▸ q.property), ?_⟩
     intro w hwel
     let j := μ.symm w
     have hjw : μ j = w := μ.apply_symm_apply w
     have hj : m ≠ j := fun h ↦ (lt_irrefl _ (by simpa only [← hjw, ← h] using hwel.1))
-    let t : ForwardActiveCellIndex flag := ⟨⟨(m, j), hj⟩,
+    let t : zB flag := ⟨⟨(m, j), hj⟩,
       (forwardEligible_iff_flag μ x flag ht hmask m j hj).mp (hjw.symm ▸ hwel)⟩
     have h := hmin t rfl
     change v q ≤ v t at h
     rw [hscore q, hscore t, hq] at h
     exact hjw ▸ (hle m (ρ m) j).mpr h
 theorem measurableSet_forwardRevealExposureEvent {n : ℕ} (ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) : MeasurableSet (forwardRevealExposureEvent ρ flag) := by
+    (flag : qB n → Bool) : MeasurableSet (forwardRevealExposureEvent ρ flag) := by
   unfold forwardRevealExposureEvent
   simp only [ofPred_and, ofPred_forall, ofPred_exists]
   refine (MeasurableSet.const _).inter (MeasurableSet.iInter fun (m : Fin n) ↦
     MeasurableSet.iInter fun (_ : ρ m ≠ m) ↦ MeasurableSet.iUnion
-      fun (q : ForwardActiveCellIndex flag) ↦ (MeasurableSet.const _).inter
-        (MeasurableSet.iInter fun (t : ForwardActiveCellIndex flag) ↦
+      fun (q : zB flag) ↦ (MeasurableSet.const _).inter
+        (MeasurableSet.iInter fun (t : zB flag) ↦
           MeasurableSet.iInter fun (_ : t.val.val.1 = m) ↦ ?_))
   exact measurableSet_le (measurable_pi_apply q) (measurable_pi_apply t)
 end IncomparableLP
@@ -3031,18 +3031,18 @@ section
 open StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
-variable {n : ℕ} {p : Profile n} {μ₀ : Matching n} {hopt : IsManOptimal p μ₀}
-  {K : ℕ} {r : Rotation p μ₀}
+variable {n : ℕ} {p : Profile n} {μ₀ : Matching n} {hopt : qG p μ₀}
+  {K : ℕ} {r : qI p μ₀}
 namespace PivotDecoration
-private def removedLabels (D : PivotDecoration hopt K r) : Set (Rotation p μ₀) :=
+private def removedLabels (D : PivotDecoration hopt K r) : Set (qI p μ₀) :=
   Subtype.val '' (↑D.removed :
-    Set (MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val))
+    Set (qb p μ₀ (singletonRotationAnchor hopt r).val))
 theorem matching_eliminated (D : PivotDecoration hopt K r) :
-    eliminatedRotations p μ₀ D.matching.val =
-      eliminatedRotations p μ₀ (singletonRotationAnchor hopt r).val \ D.removedLabels :=
-  eliminatedRotations_undoMaximalSubsetEmbedding hopt
+    qC p μ₀ D.matching.val =
+      qC p μ₀ (singletonRotationAnchor hopt r).val \ D.removedLabels :=
+  zm hopt
     (singletonRotationAnchor hopt r).property D.removed
-private noncomputable def eraseRemovedLabel (D : PivotDecoration hopt K r) (γ : Rotation p μ₀) :
+private noncomputable def eraseRemovedLabel (D : PivotDecoration hopt K r) (γ : qI p μ₀) :
     PivotDecoration hopt K r := by
   classical
   let E := D.removed.filter (fun s ↦ s.val ≠ γ)
@@ -3054,24 +3054,24 @@ private noncomputable def eraseRemovedLabel (D : PivotDecoration hopt K r) (γ :
     rintro _ ⟨s, hs, rfl⟩
     exact (pivot_isExposedAt_undo_iff hopt r D.removed).mp D.pivot_exposed _
       ⟨s, hE hs, rfl⟩
-@[simp] theorem mem_eraseRemovedLabel (D : PivotDecoration hopt K r) (γ : Rotation p μ₀)
-    (s : MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val) :
+@[simp] theorem mem_eraseRemovedLabel (D : PivotDecoration hopt K r) (γ : qI p μ₀)
+    (s : qb p μ₀ (singletonRotationAnchor hopt r).val) :
     s ∈ (D.eraseRemovedLabel γ).removed ↔ s ∈ D.removed ∧ s.val ≠ γ := by
   classical
   exact Finset.mem_filter
 theorem notMem_removedLabels_eraseRemovedLabel (D : PivotDecoration hopt K r)
-    (γ : Rotation p μ₀) : γ ∉ (D.eraseRemovedLabel γ).removedLabels := by
+    (γ : qI p μ₀) : γ ∉ (D.eraseRemovedLabel γ).removedLabels := by
   rintro ⟨s, hs, hsg⟩
   exact ((mem_eraseRemovedLabel D γ s).mp hs).2 hsg
 private theorem mem_removedLabels_iff (D : PivotDecoration hopt K r)
-    (s : MaximalEliminatedRotation p μ₀ (singletonRotationAnchor hopt r).val) :
+    (s : qb p μ₀ (singletonRotationAnchor hopt r).val) :
     s.val ∈ D.removedLabels ↔ s ∈ D.removed := by
   constructor
   · rintro ⟨t, ht, hts⟩
     exact Subtype.ext hts ▸ ht
   · intro hs
     exact ⟨s, hs, rfl⟩
-theorem eq_of_eraseRemovedLabel_eq {D E : PivotDecoration hopt K r} (γ : Rotation p μ₀)
+theorem eq_of_eraseRemovedLabel_eq {D E : PivotDecoration hopt K r} (γ : qI p μ₀)
     (h : D.eraseRemovedLabel γ = E.eraseRemovedLabel γ)
     (hbit : γ ∈ D.removedLabels ↔ γ ∈ E.removedLabels) : D = E := by
   have hsets : D.removed = E.removed := by
@@ -3087,27 +3087,27 @@ theorem eq_of_eraseRemovedLabel_eq {D E : PivotDecoration hopt K r} (γ : Rotati
   cases hsets
   rfl
 end PivotDecoration
-private abbrev PivotCode (hopt : IsManOptimal p μ₀) (K : ℕ) :=
+private abbrev PivotCode (hopt : qG p μ₀) (K : ℕ) :=
   Σ r : LongPivot p μ₀ K, PivotDecoration hopt K r.val
-private structure ResidualPivotPair (hopt : IsManOptimal p μ₀) (K : ℕ) where
+private structure ResidualPivotPair (hopt : qG p μ₀) (K : ℕ) where
   early : PivotCode hopt K
   late : PivotCode hopt K
   pivot_lt : early.1.val < late.1.val
   shared : ∃ γ ∈ late.2.removedLabels,
-    γ ∈ eliminatedRotations p μ₀ (singletonRotationAnchor hopt early.1.val).val
+    γ ∈ qC p μ₀ (singletonRotationAnchor hopt early.1.val).val
 private abbrev IncomparableStableMatchingPair (p : Profile n) (μ₀ : Matching n) :=
   {MN : {M : Matching n // IsStable p M} × {N : Matching n // IsStable p N} //
-    (¬ eliminatedRotations p μ₀ MN.1.val ⊆ eliminatedRotations p μ₀ MN.2.val) ∧
-    (¬ eliminatedRotations p μ₀ MN.2.val ⊆ eliminatedRotations p μ₀ MN.1.val)}
+    (¬ qC p μ₀ MN.1.val ⊆ qC p μ₀ MN.2.val) ∧
+    (¬ qC p μ₀ MN.2.val ⊆ qC p μ₀ MN.1.val)}
 namespace ResidualPivotPair
-private noncomputable def sharedLabel (R : ResidualPivotPair hopt K) : Rotation p μ₀ :=
+private noncomputable def sharedLabel (R : ResidualPivotPair hopt K) : qI p μ₀ :=
   Classical.choose R.shared
 theorem sharedLabel_mem_late (R : ResidualPivotPair hopt K) :
     R.sharedLabel ∈ R.late.2.removedLabels :=
   (Classical.choose_spec R.shared).1
 theorem sharedLabel_mem_early_anchor (R : ResidualPivotPair hopt K) :
     R.sharedLabel ∈
-      eliminatedRotations p μ₀ (singletonRotationAnchor hopt R.early.1.val).val :=
+      qC p μ₀ (singletonRotationAnchor hopt R.early.1.val).val :=
   (Classical.choose_spec R.shared).2
 private noncomputable def toggledEarly (R : ResidualPivotPair hopt K) : PivotCode hopt K :=
   ⟨R.early.1, R.early.2.eraseRemovedLabel R.sharedLabel⟩
@@ -3115,7 +3115,7 @@ private noncomputable def toggleImage (R : ResidualPivotPair hopt K) :
     IncomparableStableMatchingPair p μ₀ := by
   refine ⟨(R.toggledEarly.2.matching, R.late.2.matching), ?_, ?_⟩
   · intro h
-    have he : R.sharedLabel ∈ eliminatedRotations p μ₀ R.toggledEarly.2.matching.val := by
+    have he : R.sharedLabel ∈ qC p μ₀ R.toggledEarly.2.matching.val := by
       rw [PivotDecoration.matching_eliminated]
       exact ⟨R.sharedLabel_mem_early_anchor,
         R.early.2.notMem_removedLabels_eraseRemovedLabel R.sharedLabel⟩
@@ -3123,11 +3123,11 @@ private noncomputable def toggleImage (R : ResidualPivotPair hopt K) :
     rw [PivotDecoration.matching_eliminated] at hl
     exact hl.2 R.sharedLabel_mem_late
   · intro h
-    have hl : R.early.1.val ∈ eliminatedRotations p μ₀ R.late.2.matching.val :=
-      (Rotation.lt_iff_before_exposure hopt R.pivot_lt.ne).mp R.pivot_lt
+    have hl : R.early.1.val ∈ qC p μ₀ R.late.2.matching.val :=
+      (qI.lt_iff_before_exposure hopt R.pivot_lt.ne).mp R.pivot_lt
         _ R.late.2.matching.property R.late.2.pivot_exposed.1 R.late.2.pivot_exposed.2
     have he := h hl
-    rw [PivotDecoration.matching_eliminated, eliminatedRotations_singletonRotationAnchor] at he
+    rw [PivotDecoration.matching_eliminated, za] at he
     apply he.1
     change R.toggledEarly.1.val ≤ R.early.1.val
     exact le_rfl
@@ -3154,7 +3154,7 @@ private theorem eq_of_toggled_codes_and_bit {R S : ResidualPivotPair hopt K}
     (eq_of_heq (Sigma.mk.inj_iff.mp hA).2) hdec
   subst E
   rfl
-private noncomputable def toggleEmbedding (hopt : IsManOptimal p μ₀) (K : ℕ) :
+private noncomputable def toggleEmbedding (hopt : qG p μ₀) (K : ℕ) :
     ResidualPivotPair hopt K ↪ IncomparableStableMatchingPair p μ₀ × Bool :=
   ⟨fun R ↦ (R.toggleImage, R.toggleBit), by
     intro R S h
@@ -3164,7 +3164,7 @@ private noncomputable def toggleEmbedding (hopt : IsManOptimal p μ₀) (K : ℕ
     have hB : R.late = S.late :=
       (pivotDecorationEmbedding hopt K).injective (congrArg Prod.snd hpair)
     exact eq_of_toggled_codes_and_bit hA hB (congrArg Prod.snd h)⟩
-private instance (hopt : IsManOptimal p μ₀) (K : ℕ) : Finite (ResidualPivotPair hopt K) :=
+private instance (hopt : qG p μ₀) (K : ℕ) : Finite (ResidualPivotPair hopt K) :=
   Finite.of_injective (toggleEmbedding hopt K) (toggleEmbedding hopt K).injective
 end ResidualPivotPair
 end IncomparableLP
@@ -3175,20 +3175,20 @@ section
 open MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-variable {n : ℕ} {x : ScoreProfile n} {μ₀ : Matching n}
-  {hopt : IsManOptimal (profileOfScores x) μ₀} {K : ℕ}
-  {r : Rotation (profileOfScores x) μ₀}
+variable {n : ℕ} {x : qA n} {μ₀ : Matching n}
+  {hopt : qG (profileOfScores x) μ₀} {K : ℕ}
+  {r : qI (profileOfScores x) μ₀}
 open scoped Classical in
 private def PivotDecoration.PassesReverseFilters (D : PivotDecoration hopt K r) (L : ℕ) (t : ℝ) : Prop :=
-  ((D.removed.filter (fun s ↦ rotationLength s.val ≤ L)).card : ℝ) ≤
+  ((D.removed.filter (fun s ↦ qn s.val ≤ L)).card : ℝ) ≤
     (3 / 2 : ℝ) * Real.log (L : ℝ) ∧
   ∀ w, femaleSpouseScore x D.matching.val w -
     femaleSpouseScore x (singletonRotationAnchor hopt r).val w ≤ t
-private abbrev FilteredPivotDecoration (hopt : IsManOptimal (profileOfScores x) μ₀) (K : ℕ)
-    (r : Rotation (profileOfScores x) μ₀) (L : ℕ) (t : ℝ) :=
+private abbrev FilteredPivotDecoration (hopt : qG (profileOfScores x) μ₀) (K : ℕ)
+    (r : qI (profileOfScores x) μ₀) (L : ℕ) (t : ℝ) :=
   {D : PivotDecoration hopt K r // D.PassesReverseFilters L t}
 theorem compatibleReversePermutationToDecoration_passesReverseFilters
-    (σ : CompatibleReversePermutation hopt K r) {L : ℕ} {t : ℝ} (ht : 0 ≤ t)
+    (σ : qu hopt K r) {L : ℕ} {t : ℝ} (ht : 0 ≤ t)
     (hcap : ¬ shortCycleCapBad L σ.val.cycleType)
     (hinc : reverseCollectionIncrementGood x (singletonRotationAnchor hopt r).val σ.val t) :
     (compatibleReversePermutationToDecoration hopt K r σ).PassesReverseFilters L t := by
@@ -3198,8 +3198,8 @@ theorem compatibleReversePermutationToDecoration_passesReverseFilters
   · rw [compatibleReversePermutationToDecoration_removed, realizedReverseRemovedLabels_short_card]
     exact not_lt.mp hcap
   · intro w
-    rw [compatibleReversePermutationToDecoration_matching]
-    change x (.inr w) ((undoReverseRotation A.val σ.val).symm w) -
+    rw [ql]
+    change x (.inr w) ((qF A.val σ.val).symm w) -
       x (.inr w) (A.val.symm w) ≤ t
     rw [undoReverseRotation_symm_apply]
     by_cases hw : w ∈ σ.val.support
@@ -3214,16 +3214,16 @@ section
 open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private def reverseDiagonalMaleTotal {n : ℕ} (d : DiagonalScorePairs n) : ℝ :=
-  ∑ i, (diagonalPairAt d i).1
-private def eligiblePivotRevealSet {n : ℕ} (d : DiagonalScorePairs n)
-    (flag : OffDiagonalCellIndex n → Bool) (ρ : Matching n) (D : ℝ) :
-    Set (ForwardRevealedMaleScores flag) :=
+private def reverseDiagonalMaleTotal {n : ℕ} (d : qH n) : ℝ :=
+  ∑ i, (qP d i).1
+private def eligiblePivotRevealSet {n : ℕ} (d : qH n)
+    (flag : qB n → Bool) (ρ : Matching n) (D : ℝ) :
+    Set (zG flag) :=
   {v | (∀ τ : Matching n, v ∈ forwardRevealExposureEvent τ flag ↔ τ = ρ) ∧
     (∀ m ∈ ρ.support, 0 ≤ forwardPivotIncrement d flag ρ v m) ∧
     (∑ m ∈ ρ.support, forwardPivotIncrement d flag ρ v m) ≤ D}
 namespace ReverseMaskGeometry
-variable {n : ℕ} {d : DiagonalScorePairs n} {flag : OffDiagonalCellIndex n → Bool}
+variable {n : ℕ} {d : qH n} {flag : qB n → Bool}
   {μ ρ : Matching n} {s u p : ℝ}
 end ReverseMaskGeometry
 end IncomparableLP
@@ -3234,20 +3234,20 @@ section
 open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private def pivotDiagonalFemaleTotal {n : ℕ} (d : DiagonalScorePairs n) : ℝ :=
-  ∑ i, (diagonalPairAt d i).2
-private def pivotBaseDiagonalBand (n : ℕ) : Set (DiagonalScorePairs n) :=
+private def pivotDiagonalFemaleTotal {n : ℕ} (d : qH n) : ℝ :=
+  ∑ i, (qP d i).2
+private def pivotBaseDiagonalBand (n : ℕ) : Set (qH n) :=
   {d | let X := reverseDiagonalMaleTotal d
        let Y := pivotDiagonalFemaleTotal d
-       (∀ i, (diagonalPairAt d i).1 ∈ Ico 0 1 ∧ (diagonalPairAt d i).2 ∈ Ico 0 1) ∧
+       (∀ i, (qP d i).1 ∈ Ico 0 1 ∧ (qP d i).2 ∈ Ico 0 1) ∧
        2 ≤ Y ∧ Y ≤ (n : ℝ) ^ (2 / 5 : ℝ) ∧ (n : ℝ) / 128 ≤ X * Y ∧
-       (∀ i, (diagonalPairAt d i).2 / Y ≤ 12 * Real.log n / n) ∧
-       ∀ i, (diagonalPairAt d i).1 ≤ 8 * Real.log n / (Y - 1)}
+       (∀ i, (qP d i).2 / Y ≤ 12 * Real.log n / n) ∧
+       ∀ i, (qP d i).1 ≤ 8 * Real.log n / (Y - 1)}
 theorem measurableSet_pivotBaseDiagonalBand (n : ℕ) :
     MeasurableSet (pivotBaseDiagonalBand n) := by
-  have hx (i : Fin n) : Measurable (fun d : DiagonalScorePairs n ↦ (diagonalPairAt d i).1) :=
+  have hx (i : Fin n) : Measurable (fun d : qH n ↦ (qP d i).1) :=
     measurable_fst.comp (measurable_pi_apply _)
-  have hy (i : Fin n) : Measurable (fun d : DiagonalScorePairs n ↦ (diagonalPairAt d i).2) :=
+  have hy (i : Fin n) : Measurable (fun d : qH n ↦ (qP d i).2) :=
     measurable_snd.comp (measurable_pi_apply _)
   have hX : Measurable (@reverseDiagonalMaleTotal n) :=
     Finset.measurable_sum _ fun i _ ↦ hx i
@@ -3271,8 +3271,8 @@ section
 open Filter MeasureTheory Set
 open scoped BigOperators ENNReal
 namespace IncomparableLP
-private noncomputable def forwardSpouseWeight {n : ℕ} (d : DiagonalScorePairs n) (i : Fin n) : ℝ :=
-  (diagonalPairAt d i).2 / ∑ j, (diagonalPairAt d j).2
+private noncomputable def forwardSpouseWeight {n : ℕ} (d : qH n) (i : Fin n) : ℝ :=
+  (qP d i).2 / ∑ j, (qP d j).2
 end IncomparableLP
 end
 
@@ -3293,28 +3293,28 @@ open scoped BigOperators ENNReal Topology
 namespace IncomparableLP
 private def certifiedSet {α : Type} [MeasurableSpace α] {t : Set α} (_ : MeasurableSet t) := t
 private def LocalPivotGeometry {n : ℕ} (b A B : ℝ) (μ ρ : Matching n)
-    (d : DiagonalScorePairs n) (flag : OffDiagonalCellIndex n → Bool) : Prop :=
+    (d : qH n) (flag : qB n → Bool) : Prop :=
   d ∈ certifiedSet (MarkedLP.measurableSet_localPivotGeometry b A B μ ρ flag)
 private theorem LocalPivotGeometry.length_lower {n : ℕ} {b A B : ℝ} {μ ρ : Matching n}
-    {d : DiagonalScorePairs n} {flag : OffDiagonalCellIndex n → Bool}
+    {d : qH n} {flag : qB n → Bool}
     (h : LocalPivotGeometry b A B μ ρ d flag) : b * Real.sqrt (n : ℝ) ≤ (ρ.support.card : ℝ) := by
   obtain ⟨_,_,he,_,_,_,_,_⟩ := h
   exact he
-private noncomputable def localPivotIncrementCap {n : ℕ} (B : ℝ) (d : DiagonalScorePairs n) : ℝ :=
+private noncomputable def localPivotIncrementCap {n : ℕ} (B : ℝ) (d : qH n) : ℝ :=
   B * Real.sqrt (n : ℝ) / pivotDiagonalFemaleTotal d
-private def IsLocallyEligiblePivot {n : ℕ} (b A B : ℝ) (x : ScoreProfile n)
+private def qx {n : ℕ} (b A B : ℝ) (x : qA n)
     (μ ρ : Matching n) : Prop :=
-  let z := splitScorePairs μ x
+  let z := qg μ x
   let flag := forwardMaskOfScores z.1 z.2
   LocalPivotGeometry b A B μ ρ z.1 flag ∧
-    (forwardRevealWithColumns flag z.2).1 ∈
+    (zl flag z.2).1 ∈
       eligiblePivotRevealSet z.1 flag ρ (localPivotIncrementCap B z.1)
-theorem IsLocallyEligiblePivot.isSoleForwardExposed {n : ℕ} {b A B : ℝ}
-    {x : ScoreProfile n} {μ ρ : Matching n}
-    (h : IsLocallyEligiblePivot b A B x μ ρ)
+theorem qx.isSoleForwardExposed {n : ℕ} {b A B : ℝ}
+    {x : qA n} {μ ρ : Matching n}
+    (h : qx b A B x μ ρ)
     (ht : ∀ row, Function.Injective (x row)) :
     IsSoleForwardExposedRotation (profileOfScores x) μ ρ := by
-  let z := splitScorePairs μ x
+  let z := qg μ x
   let flag := forwardMaskOfScores z.1 z.2
   have hmask : z.2 ∈ forwardScoreMaskEvent z.1 flag :=
     (forwardMaskOfScores_eq_iff _ _ _).mp rfl
@@ -3322,10 +3322,10 @@ theorem IsLocallyEligiblePivot.isSoleForwardExposed {n : ℕ} {b A B : ℝ}
     hmask).trans (h.2.1 τ)
   exact ⟨(he ρ).mpr rfl, fun τ hτ ↦ (he τ).mp hτ⟩
 private theorem measurable_diagonalMaleScore {n : ℕ} (i : Fin n) :
-    Measurable (fun d : DiagonalScorePairs n ↦ (diagonalPairAt d i).1) :=
+    Measurable (fun d : qH n ↦ (qP d i).1) :=
   (measurable_pi_apply _).fst
 private theorem measurable_diagonalFemaleScore {n : ℕ} (i : Fin n) :
-    Measurable (fun d : DiagonalScorePairs n ↦ (diagonalPairAt d i).2) :=
+    Measurable (fun d : qH n ↦ (qP d i).2) :=
   (measurable_pi_apply _).snd
 private theorem measurable_reverseDiagonalMaleTotal (n : ℕ) :
     Measurable (@reverseDiagonalMaleTotal n) :=
@@ -3334,31 +3334,31 @@ private theorem measurable_pivotDiagonalFemaleTotal (n : ℕ) :
     Measurable (@pivotDiagonalFemaleTotal n) :=
   Finset.measurable_sum _ fun i _ ↦ measurable_diagonalFemaleScore i
 theorem measurableSet_localPivotGeometry {n : ℕ} (b A B : ℝ) (μ ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) :
-    MeasurableSet {d : DiagonalScorePairs n | LocalPivotGeometry b A B μ ρ d flag} := MarkedLP.measurableSet_localPivotGeometry b A B μ ρ flag
+    (flag : qB n → Bool) :
+    MeasurableSet {d : qH n | LocalPivotGeometry b A B μ ρ d flag} := MarkedLP.measurableSet_localPivotGeometry b A B μ ρ flag
 
 private theorem measurable_jointForwardPivotIncrement {n : ℕ}
-    (flag : OffDiagonalCellIndex n → Bool) (ρ : Matching n) (m : Fin n) :
-    Measurable (fun z : DiagonalScorePairs n × ForwardRevealedMaleScores flag ↦
+    (flag : qB n → Bool) (ρ : Matching n) (m : Fin n) :
+    Measurable (fun z : qH n × zG flag ↦
       forwardPivotIncrement z.1 flag ρ z.2 m) := by
   by_cases hm : ρ m ≠ m
-  · let q : OffDiagonalCellIndex n := ⟨(m, ρ m), hm.symm⟩
+  · let q : qB n := ⟨(m, ρ m), hm.symm⟩
     by_cases hq : flag q = true
-    · have hq' : flag (⟨(m, ρ m), hm.symm⟩ : OffDiagonalCellIndex n) = true := hq
+    · have hq' : flag (⟨(m, ρ m), hm.symm⟩ : qB n) = true := hq
       simp only [forwardPivotIncrement, dif_pos hm, dif_pos hq']
-      exact (((measurable_pi_apply (⟨q, hq⟩ : ForwardActiveCellIndex flag)).comp
-          (measurable_snd : Measurable (@Prod.snd (DiagonalScorePairs n) _))).sub
+      exact (((measurable_pi_apply (⟨q, hq⟩ : zB flag)).comp
+          (measurable_snd : Measurable (@Prod.snd (qH n) _))).sub
           ((measurable_diagonalMaleScore m).comp measurable_fst))
-    · have hq' : flag (⟨(m, ρ m), hm.symm⟩ : OffDiagonalCellIndex n) ≠ true := hq
+    · have hq' : flag (⟨(m, ρ m), hm.symm⟩ : qB n) ≠ true := hq
       simp only [forwardPivotIncrement, dif_pos hm, dif_neg hq']
       exact measurable_const
   · simp only [forwardPivotIncrement, dif_neg hm]
     exact measurable_const
 theorem measurableSet_jointEligiblePivotReveal {n : ℕ}
-    (B : ℝ) (flag : OffDiagonalCellIndex n → Bool) (ρ : Matching n) :
-    MeasurableSet {z : DiagonalScorePairs n × ForwardRevealedMaleScores flag |
+    (B : ℝ) (flag : qB n → Bool) (ρ : Matching n) :
+    MeasurableSet {z : qH n × zG flag |
       z.2 ∈ eligiblePivotRevealSet z.1 flag ρ (localPivotIncrementCap B z.1)} := by
-  have hs : MeasurableSet {v : ForwardRevealedMaleScores flag |
+  have hs : MeasurableSet {v : zG flag |
       ∀ τ : Matching n, v ∈ forwardRevealExposureEvent τ flag ↔ τ = ρ} := by
     rw [ofPred_forall]
     refine MeasurableSet.iInter fun τ ↦ ?_
@@ -3367,47 +3367,47 @@ theorem measurableSet_jointEligiblePivotReveal {n : ℕ}
         measurableSet_forwardRevealExposureEvent ρ flag
     · simpa only [ht, iff_false, ← mem_compl_iff, ofPred_mem_eq] using
         (measurableSet_forwardRevealExposureEvent τ flag).compl
-  have hcap : Measurable (fun z : DiagonalScorePairs n × ForwardRevealedMaleScores flag ↦
+  have hcap : Measurable (fun z : qH n × zG flag ↦
       localPivotIncrementCap B z.1) :=
     measurable_const.div ((measurable_pivotDiagonalFemaleTotal n).comp measurable_fst)
-  have hnonneg : MeasurableSet {z : DiagonalScorePairs n × ForwardRevealedMaleScores flag |
+  have hnonneg : MeasurableSet {z : qH n × zG flag |
       ∀ m ∈ ρ.support, 0 ≤ forwardPivotIncrement z.1 flag ρ z.2 m} := by
     simp only [ofPred_forall]
     exact MeasurableSet.iInter fun m ↦ MeasurableSet.iInter fun _ ↦
       measurableSet_le measurable_const (measurable_jointForwardPivotIncrement flag ρ m)
-  have hsum : MeasurableSet {z : DiagonalScorePairs n × ForwardRevealedMaleScores flag |
+  have hsum : MeasurableSet {z : qH n × zG flag |
       (∑ m ∈ ρ.support, forwardPivotIncrement z.1 flag ρ z.2 m) ≤
         localPivotIncrementCap B z.1} :=
     measurableSet_le (Finset.measurable_sum _ fun m _ ↦
       measurable_jointForwardPivotIncrement flag ρ m) hcap
   exact (measurable_snd hs).inter (hnonneg.inter hsum)
 theorem measurable_jointForwardMaskOfScores (n : ℕ) :
-    Measurable (fun z : DiagonalScorePairs n × OffDiagonalScorePairs n ↦
+    Measurable (fun z : qH n × zY n ↦
       forwardMaskOfScores z.1 z.2) := by
   apply measurable_pi_iff.2
   intro q
   apply measurable_to_bool
-  have hz : Measurable (fun z : DiagonalScorePairs n × OffDiagonalScorePairs n ↦ z.2 q) :=
+  have hz : Measurable (fun z : qH n × zY n ↦ z.2 q) :=
     (measurable_pi_apply q).comp measurable_snd
-  have he : (fun z : DiagonalScorePairs n × OffDiagonalScorePairs n ↦
+  have he : (fun z : qH n × zY n ↦
       forwardMaskOfScores z.1 z.2 q) ⁻¹' {true} =
-      {z | (diagonalPairAt z.1 q.val.1).1 < (z.2 q).1} ∩
-      {z | (z.2 q).2 < (diagonalPairAt z.1 q.val.2).2} := by
+      {z | (qP z.1 q.val.1).1 < (z.2 q).1} ∩
+      {z | (z.2 q).2 < (qP z.1 q.val.2).2} := by
     ext z
     exact forwardCellFlag_eq_true.trans Set.mem_prod
   rw [he]
   exact (measurableSet_lt ((measurable_diagonalMaleScore _).comp measurable_fst) hz.fst).inter
     (measurableSet_lt hz.snd ((measurable_diagonalFemaleScore _).comp measurable_fst))
 theorem measurableSet_isLocallyEligiblePivot {n : ℕ} (b A B : ℝ) (μ ρ : Matching n) :
-    MeasurableSet {x : ScoreProfile n | IsLocallyEligiblePivot b A B x μ ρ} := by
-  let Z := splitScorePairs μ
-  let mask (x : ScoreProfile n) := forwardMaskOfScores (Z x).1 (Z x).2
-  let E (flag : OffDiagonalCellIndex n → Bool) := {x : ScoreProfile n | mask x = flag ∧
+    MeasurableSet {x : qA n | qx b A B x μ ρ} := by
+  let Z := qg μ
+  let mask (x : qA n) := forwardMaskOfScores (Z x).1 (Z x).2
+  let E (flag : qB n → Bool) := {x : qA n | mask x = flag ∧
     LocalPivotGeometry b A B μ ρ (Z x).1 flag ∧
-    (forwardRevealWithColumns flag (Z x).2).1 ∈
+    (zl flag (Z x).2).1 ∈
       eligiblePivotRevealSet (Z x).1 flag ρ (localPivotIncrementCap B (Z x).1)}
   have hmask : Measurable mask := (measurable_jointForwardMaskOfScores n).comp Z.measurable
-  have hE : {x : ScoreProfile n | IsLocallyEligiblePivot b A B x μ ρ} = ⋃ flag, E flag := by
+  have hE : {x : qA n | qx b A B x μ ρ} = ⋃ flag, E flag := by
     ext x
     refine ⟨fun h ↦ mem_iUnion.mpr ⟨mask x, rfl, h.1, h.2⟩, fun h ↦ ?_⟩
     obtain ⟨f, hf, hg, hv⟩ := mem_iUnion.mp h
@@ -3430,26 +3430,26 @@ open scoped BigOperators ENNReal
 namespace IncomparableLP
 variable {n : ℕ}
 private noncomputable def markedFilteredChoices (μ ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (K L : ℕ) (t : ℝ) (x : ScoreProfile n) :
+    (flag : qB n → Bool) (K L : ℕ) (t : ℝ) (x : qA n) :
     Finset (Matching n) := by
   classical
   exact Finset.univ.filter fun σ ↦ σ.support.card ≤ K ∧
     σ ∈ filteredReverseSupportFamily μ ρ flag σ.support.card L t x
-theorem mem_markedFilteredChoices {μ ρ σ : Matching n} {flag : OffDiagonalCellIndex n → Bool}
-    {K L : ℕ} {t : ℝ} {x : ScoreProfile n} :
+theorem mem_markedFilteredChoices {μ ρ σ : Matching n} {flag : qB n → Bool}
+    {K L : ℕ} {t : ℝ} {x : qA n} :
     σ ∈ markedFilteredChoices μ ρ flag K L t x ↔ σ.support.card ≤ K ∧
       σ ∈ filteredReverseSupportFamily μ ρ flag σ.support.card L t x := by
   classical
   simp [markedFilteredChoices]
 theorem measurableSet_mem_markedFilteredChoices (μ ρ σ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (K L : ℕ)
-    {t : ScoreProfile n → ℝ} (ht : Measurable t) :
-    MeasurableSet {x : ScoreProfile n | σ ∈ markedFilteredChoices μ ρ flag K L (t x) x} := by
+    (flag : qB n → Bool) (K L : ℕ)
+    {t : qA n → ℝ} (ht : Measurable t) :
+    MeasurableSet {x : qA n | σ ∈ markedFilteredChoices μ ρ flag K L (t x) x} := by
   classical
   have hinc :
-      MeasurableSet {x : ScoreProfile n | reverseCollectionIncrementGood x μ σ (t x)} := by
-    have he : {x : ScoreProfile n | reverseCollectionIncrementGood x μ σ (t x)} =
-        ⋂ w : σ.support, {x : ScoreProfile n |
+      MeasurableSet {x : qA n | reverseCollectionIncrementGood x μ σ (t x)} := by
+    have he : {x : qA n | reverseCollectionIncrementGood x μ σ (t x)} =
+        ⋂ w : σ.support, {x : qA n |
           reverseScoreIncrement x μ w.val (μ.symm (σ w.val)) ≤ t x} := by
       ext x
       exact ⟨fun h ↦ mem_iInter.mpr fun w ↦ h w.val w.property,
@@ -3457,7 +3457,7 @@ theorem measurableSet_mem_markedFilteredChoices (μ ρ σ : Matching n)
     rw [he]
     exact MeasurableSet.iInter fun w ↦
       measurableSet_le (measurable_reverseScoreIncrement μ w.val (μ.symm (σ w.val))) ht
-  have hcomp : MeasurableSet {x : ScoreProfile n |
+  have hcomp : MeasurableSet {x : qA n |
       σ ∈ compatibleReverseSupportFamily μ ρ flag σ.support.card (profileOfScores x)} :=
     measurable_profileOfScores n (MeasurableSet.of_discrete : MeasurableSet
       {p : Profile n | σ ∈ compatibleReverseSupportFamily μ ρ flag σ.support.card p})
@@ -3465,19 +3465,19 @@ theorem measurableSet_mem_markedFilteredChoices (μ ρ σ : Matching n)
     ofPred_and]
   exact (MeasurableSet.const _).inter (hcomp.inter ((MeasurableSet.const _).inter hinc))
 theorem measurable_card_markedFilteredChoices (μ ρ : Matching n)
-    (flag : OffDiagonalCellIndex n → Bool) (K L : ℕ)
-    {t : ScoreProfile n → ℝ} (ht : Measurable t) :
+    (flag : qB n → Bool) (K L : ℕ)
+    {t : qA n → ℝ} (ht : Measurable t) :
     Measurable (fun x ↦ ((markedFilteredChoices μ ρ flag K L (t x) x).card : ℝ)) := by
   have h := measurable_finsetCard_of_mem (fun x ↦ markedFilteredChoices μ ρ flag K L (t x) x)
     (fun σ ↦ measurableSet_mem_markedFilteredChoices μ ρ σ flag K L ht)
   simpa only [Function.comp_def, ENNReal.toReal_natCast] using
     ENNReal.measurable_toReal.comp h
 private noncomputable def localFilteredDecorationCount (b A B : ℝ) (K L : ℕ) (μ ρ : Matching n)
-    (x : ScoreProfile n) : ℝ := by
+    (x : qA n) : ℝ := by
   classical
-  exact if IsLocallyEligiblePivot b A B x μ ρ then
-    ((markedFilteredChoices μ ρ (forwardMaskOfScores (splitScorePairs μ x).1
-      (splitScorePairs μ x).2) K L (reverseIncrementCutoff n (maleSpouseTotal x μ)) x).card : ℝ)
+  exact if qx b A B x μ ρ then
+    ((markedFilteredChoices μ ρ (forwardMaskOfScores (qg μ x).1
+      (qg μ x).2) K L (reverseIncrementCutoff n (maleSpouseTotal x μ)) x).card : ℝ)
     else 0
 private theorem measurable_mask_switch {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [MeasurableSpace γ] [Countable β] [MeasurableSingletonClass β] {M : α → β}
@@ -3495,26 +3495,26 @@ private theorem measurable_mask_switch {α β γ : Type*} [MeasurableSpace α] [
 theorem measurable_localFilteredDecorationCount (b A B : ℝ) (K L : ℕ) (μ ρ : Matching n) :
     Measurable (localFilteredDecorationCount b A B K L μ ρ) := by
   classical
-  let M (x : ScoreProfile n) :=
-    forwardMaskOfScores (splitScorePairs μ x).1 (splitScorePairs μ x).2
-  let t (x : ScoreProfile n) := reverseIncrementCutoff n (maleSpouseTotal x μ)
-  let f (flag : OffDiagonalCellIndex n → Bool) (x : ScoreProfile n) :=
+  let M (x : qA n) :=
+    forwardMaskOfScores (qg μ x).1 (qg μ x).2
+  let t (x : qA n) := reverseIncrementCutoff n (maleSpouseTotal x μ)
+  let f (flag : qB n → Bool) (x : qA n) :=
     ((markedFilteredChoices μ ρ flag K L (t x) x).card : ℝ)
   have hM : Measurable M :=
-    (measurable_jointForwardMaskOfScores n).comp (splitScorePairs μ).measurable
+    (measurable_jointForwardMaskOfScores n).comp (qg μ).measurable
   have ht : Measurable t := measurable_const.div (measurable_maleSpouseTotal μ)
-  have hf (flag : OffDiagonalCellIndex n → Bool) : Measurable (f flag) :=
+  have hf (flag : qB n → Bool) : Measurable (f flag) :=
     measurable_card_markedFilteredChoices μ ρ flag K L ht
   exact (measurable_mask_switch hM hf).ite (measurableSet_isLocallyEligiblePivot b A B μ ρ)
     measurable_const
 theorem localFilteredDecorationCount_nonneg (b A B : ℝ) (K L : ℕ)
-    (μ ρ : Matching n) (x : ScoreProfile n) :
+    (μ ρ : Matching n) (x : qA n) :
     0 ≤ localFilteredDecorationCount b A B K L μ ρ x := by
   classical
   unfold localFilteredDecorationCount
   split <;> positivity
 theorem localFilteredDecorationCount_le_factorial (b A B : ℝ) (K L : ℕ)
-    (μ ρ : Matching n) (x : ScoreProfile n) :
+    (μ ρ : Matching n) (x : qA n) :
     localFilteredDecorationCount b A B K L μ ρ x ≤ (n.factorial : ℝ) := by
   classical
   unfold localFilteredDecorationCount
@@ -3522,14 +3522,14 @@ theorem localFilteredDecorationCount_le_factorial (b A B : ℝ) (K L : ℕ)
   · apply Nat.cast_le.mpr
     simpa only [Fintype.card_perm, Fintype.card_fin] using
       Finset.card_le_univ (markedFilteredChoices μ ρ
-        (forwardMaskOfScores (splitScorePairs μ x).1 (splitScorePairs μ x).2)
+        (forwardMaskOfScores (qg μ x).1 (qg μ x).2)
         K L (reverseIncrementCutoff n (maleSpouseTotal x μ)) x)
   · positivity
 section MatchingEndpoints
-variable {x : ScoreProfile n} {μ₀ μ ρ σ : Matching n}
-  {flag : OffDiagonalCellIndex n → Bool} {K L : ℕ} {t : ℝ}
-theorem isCompatibleReversePermutation_of_mem_markedFilteredChoices
-    (hopt : IsManOptimal (profileOfScores x) μ₀) (r : Rotation (profileOfScores x) μ₀)
+variable {x : qA n} {μ₀ μ ρ σ : Matching n}
+  {flag : qB n → Bool} {K L : ℕ} {t : ℝ}
+theorem qv
+    (hopt : qG (profileOfScores x) μ₀) (r : qI (profileOfScores x) μ₀)
     (hμ : (singletonRotationAnchor hopt r).val = μ) (hρ : r.val.cycle = ρ)
     (hσ : σ ∈ markedFilteredChoices μ ρ flag K L t x) :
     IsCompatibleReversePermutation hopt K r σ := by
@@ -3537,23 +3537,23 @@ theorem isCompatibleReversePermutation_of_mem_markedFilteredChoices
   obtain ⟨hcap, hm⟩ := mem_markedFilteredChoices.mp hσ
   have hc := mem_compatibleReversePermutations.mp (Finset.mem_filter.mp hm).1
   have hg := (mem_goodReverseSupportPermutations.mp hc.1).2
-  change RealizesSuccessorPermutation (swapProfile (profileOfScores x))
+  change qa (zZ (profileOfScores x))
     (singletonRotationAnchor hopt r).val.symm σ ∧ σ.support.card ≤ K ∧
     (∀ m ∈ r.val.cycle.support, (singletonRotationAnchor hopt r).val m ∉ σ.support) ∧
     IsExposedRotation (profileOfScores x)
-      (undoReverseRotation (singletonRotationAnchor hopt r).val σ) r.val.cycle
+      (qF (singletonRotationAnchor hopt r).val σ) r.val.cycle
   rw [hμ, hρ]
   exact ⟨hc.2.1, hcap, fun m hm hmem ↦ (hg _ hmem).1
     (Finset.mem_map.mpr ⟨m, hm, rfl⟩), hc.2.2⟩
 private noncomputable def markedFilteredChoicesEmbedding
-    (hopt : IsManOptimal (profileOfScores x) μ₀) (r : Rotation (profileOfScores x) μ₀)
+    (hopt : qG (profileOfScores x) μ₀) (r : qI (profileOfScores x) μ₀)
     (hμ : (singletonRotationAnchor hopt r).val = μ) (hρ : r.val.cycle = ρ)
     (ht : 0 ≤ t) :
     (↥(markedFilteredChoices μ ρ flag K L t x)) ↪ FilteredPivotDecoration hopt K r L t := by
   classical
   let f (σ : ↥(markedFilteredChoices μ ρ flag K L t x)) :
-      CompatibleReversePermutation hopt K r :=
-    ⟨σ.val, isCompatibleReversePermutation_of_mem_markedFilteredChoices hopt r hμ hρ
+      qu hopt K r :=
+    ⟨σ.val, qv hopt r hμ hρ
       σ.property⟩
   let e := compatibleReversePermutationEmbedding hopt K r
   refine ⟨fun σ ↦ ⟨e (f σ), ?_⟩, ?_⟩
@@ -3561,69 +3561,69 @@ private noncomputable def markedFilteredChoicesEmbedding
     exact compatibleReversePermutationToDecoration_passesReverseFilters (f σ) ht hf.1
       (by rw [hμ]; exact hf.2)
   · intro σ τ he
-    exact Subtype.ext (congrArg (fun a : CompatibleReversePermutation hopt K r ↦ a.val)
+    exact Subtype.ext (congrArg (fun a : qu hopt K r ↦ a.val)
       (e.injective (congrArg Subtype.val he)))
 end MatchingEndpoints
-theorem exists_singletonRotationAnchor_of_soleForwardExposed {p : Profile n}
-    {μ₀ μ ρ : Matching n} (hopt : IsManOptimal p μ₀) (hμ : IsStable p μ)
+theorem qp {p : Profile n}
+    {μ₀ μ ρ : Matching n} (hopt : qG p μ₀) (hμ : IsStable p μ)
     (hsole : IsSoleForwardExposedRotation p μ ρ) :
-    ∃ r : Rotation p μ₀, (singletonRotationAnchor hopt r).val = μ ∧ r.val.cycle = ρ := by
+    ∃ r : qI p μ₀, (singletonRotationAnchor hopt r).val = μ ∧ r.val.cycle = ρ := by
   let r := rotationOfExposed hopt hμ hsole.1
   refine ⟨r, ?_, rfl⟩
   have hanchor := (eq_singletonRotationAnchor_iff hopt r ⟨μ, hμ⟩).mpr fun s ↦ by
     constructor
     · intro hs
-      exact Subtype.ext (hs.2.symm.trans (congrArg (rotationLabel μ) (hsole.2 _ hs.1)))
+      exact Subtype.ext (hs.2.symm.trans (congrArg (zR μ) (hsole.2 _ hs.1)))
     · rintro rfl
       exact ⟨hsole.1, rfl⟩
   exact (congrArg Subtype.val hanchor).symm
-theorem isStable_undoReverseRotation_of_mem_markedFilteredChoices {x : ScoreProfile n}
-    {μ ρ σ : Matching n} {flag : OffDiagonalCellIndex n → Bool} {K L : ℕ} {t : ℝ}
+theorem zs {x : qA n}
+    {μ ρ σ : Matching n} {flag : qB n → Bool} {K L : ℕ} {t : ℝ}
     (hμ : IsStable (profileOfScores x) μ)
     (hσ : σ ∈ markedFilteredChoices μ ρ flag K L t x) :
-    IsStable (profileOfScores x) (undoReverseRotation μ σ) := by
+    IsStable (profileOfScores x) (qF μ σ) := by
   classical
   have h := mem_compatibleReversePermutations.mp
     (Finset.mem_filter.mp (mem_markedFilteredChoices.mp hσ).2).1
   exact h.2.1.undo_stable hμ
-theorem markedFilteredChoices_endpoint_injective {x : ScoreProfile n}
+theorem markedFilteredChoices_endpoint_injective {x : qA n}
     {μ₀ μ μ' ρ ρ' σ σ' : Matching n}
-    {flag flag' : OffDiagonalCellIndex n → Bool} {K L L' : ℕ} {t t' : ℝ}
-    (hopt : IsManOptimal (profileOfScores x) μ₀)
+    {flag flag' : qB n → Bool} {K L L' : ℕ} {t t' : ℝ}
+    (hopt : qG (profileOfScores x) μ₀)
     (hμ : IsStable (profileOfScores x) μ) (hμ' : IsStable (profileOfScores x) μ')
     (hs : IsSoleForwardExposedRotation (profileOfScores x) μ ρ)
     (hs' : IsSoleForwardExposedRotation (profileOfScores x) μ' ρ')
     (hl : K < ρ.support.card) (hl' : K < ρ'.support.card)
     (hσ : σ ∈ markedFilteredChoices μ ρ flag K L t x)
     (hσ' : σ' ∈ markedFilteredChoices μ' ρ' flag' K L' t' x)
-    (he : undoReverseRotation μ σ = undoReverseRotation μ' σ') :
+    (he : qF μ σ = qF μ' σ') :
     μ = μ' ∧ ρ = ρ' ∧ σ = σ' := by
-  obtain ⟨r, hrμ, hrρ⟩ := exists_singletonRotationAnchor_of_soleForwardExposed hopt hμ hs
+  obtain ⟨r, hrμ, hrρ⟩ := qp hopt hμ hs
   obtain ⟨r', hrμ', hrρ'⟩ :=
-    exists_singletonRotationAnchor_of_soleForwardExposed hopt hμ' hs'
-  let a : CompatibleReversePermutation hopt K r :=
-    ⟨σ, isCompatibleReversePermutation_of_mem_markedFilteredChoices hopt r hrμ hrρ hσ⟩
-  let a' : CompatibleReversePermutation hopt K r' :=
-    ⟨σ', isCompatibleReversePermutation_of_mem_markedFilteredChoices hopt r' hrμ' hrρ' hσ'⟩
+    qp hopt hμ' hs'
+  let a : qu hopt K r :=
+    ⟨σ, qv hopt r hrμ hrρ hσ⟩
+  let a' : qu hopt K r' :=
+    ⟨σ', qv hopt r' hrμ' hrρ' hσ'⟩
   let q : LongPivot (profileOfScores x) μ₀ K :=
-    ⟨r, by simpa only [rotationLength, hrρ] using hl⟩
+    ⟨r, by simpa only [qn, hrρ] using hl⟩
   let q' : LongPivot (profileOfScores x) μ₀ K :=
-    ⟨r', by simpa only [rotationLength, hrρ'] using hl'⟩
+    ⟨r', by simpa only [qn, hrρ'] using hl'⟩
   let f := pivotDecorationEmbedding hopt K
   have hf : f ⟨q, compatibleReversePermutationToDecoration hopt K r a⟩ =
       f ⟨q', compatibleReversePermutationToDecoration hopt K r' a'⟩ := by
     apply Subtype.ext
     change (compatibleReversePermutationToDecoration hopt K r a).matching.val =
       (compatibleReversePermutationToDecoration hopt K r' a').matching.val
-    rw [compatibleReversePermutationToDecoration_matching,
-      compatibleReversePermutationToDecoration_matching, hrμ, hrμ']
+    rw [ql,
+      ql, hrμ, hrμ']
     exact he
   have hr : r = r' :=
     congrArg (fun z : Σ s : LongPivot (profileOfScores x) μ₀ K, PivotDecoration hopt K s.val ↦
       z.1.val) (f.injective hf)
   have hm : μ = μ' :=
     hrμ.symm.trans ((congrArg (fun s ↦ (singletonRotationAnchor hopt s).val) hr).trans hrμ')
-  refine ⟨hm, hrρ.symm.trans ((congrArg (fun s : Rotation (profileOfScores x) μ₀ ↦
+  refine ⟨hm, hrρ.symm.trans ((congrArg (fun s : qI (profileOfScores x) μ₀ ↦
     s.val.cycle) hr).trans hrρ'), ?_⟩
   rw [← hm] at he
   apply Equiv.ext
@@ -3631,8 +3631,8 @@ theorem markedFilteredChoices_endpoint_injective {x : ScoreProfile n}
   exact μ.symm.injective (by
     simpa only [undoReverseRotation_symm_apply] using
       congrArg (fun ν : Matching n ↦ ν.symm w) he)
-theorem IsLocallyEligiblePivot.supportCap_lt {b A B κ : ℝ} {K : ℕ} {x : ScoreProfile n}
-    {μ ρ : Matching n} (h : IsLocallyEligiblePivot b A B x μ ρ)
+theorem qx.supportCap_lt {b A B κ : ℝ} {K : ℕ} {x : qA n}
+    {μ ρ : Matching n} (h : qx b A B x μ ρ)
     (hn : 0 < n) (hκ : κ < b) (hK : (K : ℝ) ≤ κ * Real.sqrt (n : ℝ)) :
     K < ρ.support.card := by
   have hr : (K : ℝ) < (ρ.support.card : ℝ) :=
@@ -3647,40 +3647,40 @@ section
 open StableMarriage
 namespace IncomparableLP
 variable {n : ℕ} {p : Profile n} {μ₀ μ ν : Matching n}
-theorem menWeaklyPrefer_singletonRotationAnchor_iff
-    (hopt : IsManOptimal p μ₀) (r s : Rotation p μ₀) :
-    MenWeaklyPrefer p (singletonRotationAnchor hopt r).val (singletonRotationAnchor hopt s).val
+theorem zt
+    (hopt : qG p μ₀) (r s : qI p μ₀) :
+    qt p (singletonRotationAnchor hopt r).val (singletonRotationAnchor hopt s).val
       ↔ r ≤ s := by
-  rw [← eliminatedRotations_subset_iff hopt (singletonRotationAnchor hopt r).property
+  rw [← zq hopt (singletonRotationAnchor hopt r).property
       (singletonRotationAnchor hopt s).property,
-    eliminatedRotations_singletonRotationAnchor, eliminatedRotations_singletonRotationAnchor]
+    za, za]
   constructor
   · intro h
     by_contra hrs
     exact (h (show s ∈ (Set.Ici r)ᶜ from hrs)) (Set.mem_Ici.mpr le_rfl)
   · exact fun h _ ha hb ↦ ha (h.trans hb)
 section MarkedChoices
-variable {x : ScoreProfile n} {hopt : IsManOptimal (profileOfScores x) μ₀}
+variable {x : qA n} {hopt : qG (profileOfScores x) μ₀}
   {K L : ℕ} {t₁ t₂ : ℝ} {ρ η : Matching n}
-  {flag₁ flag₂ : OffDiagonalCellIndex n → Bool}
+  {flag₁ flag₂ : qB n → Bool}
 theorem markedFilteredChoicesEmbedding_matching
-    (r : Rotation (profileOfScores x) μ₀) (hμ : (singletonRotationAnchor hopt r).val = μ)
+    (r : qI (profileOfScores x) μ₀) (hμ : (singletonRotationAnchor hopt r).val = μ)
     (hρ : r.val.cycle = ρ) (ht₁ : 0 ≤ t₁)
     (σ : ↥(markedFilteredChoices μ ρ flag₁ K L t₁ x)) :
     (markedFilteredChoicesEmbedding hopt r hμ hρ ht₁ σ).val.matching.val =
-      undoReverseRotation μ σ.val := by
-  let a : CompatibleReversePermutation hopt K r :=
+      qF μ σ.val := by
+  let a : qu hopt K r :=
     ⟨σ.val,
-      isCompatibleReversePermutation_of_mem_markedFilteredChoices hopt r hμ hρ σ.property⟩
+      qv hopt r hμ hρ σ.property⟩
   change (compatibleReversePermutationToDecoration hopt K r a).matching.val = _
-  rw [compatibleReversePermutationToDecoration_matching, hμ]
+  rw [ql, hμ]
 end MarkedChoices
 section GlobalMarkedPairs
-variable {x : ScoreProfile n} {K L : ℕ}
-  {flag : Matching n → Matching n → OffDiagonalCellIndex n → Bool}
+variable {x : qA n} {K L : ℕ}
+  {flag : Matching n → Matching n → qB n → Bool}
   {t : Matching n → Matching n → ℝ}
-private structure LongMarkedChoice (x : ScoreProfile n) (K L : ℕ)
-    (flag : Matching n → Matching n → OffDiagonalCellIndex n → Bool)
+private structure LongMarkedChoice (x : qA n) (K L : ℕ)
+    (flag : Matching n → Matching n → qB n → Bool)
     (t : Matching n → Matching n → ℝ) where
   anchor : Matching n
   cycle : Matching n
@@ -3692,20 +3692,20 @@ private structure LongMarkedChoice (x : ScoreProfile n) (K L : ℕ)
   mem_choices : reverse ∈
     markedFilteredChoices anchor cycle (flag anchor cycle) K L (t anchor cycle) x
 namespace LongMarkedChoice
-variable (a : LongMarkedChoice x K L flag t) (hopt : IsManOptimal (profileOfScores x) μ₀)
+variable (a : LongMarkedChoice x K L flag t) (hopt : qG (profileOfScores x) μ₀)
 private noncomputable def pivot : LongPivot (profileOfScores x) μ₀ K := by
-  let h := exists_singletonRotationAnchor_of_soleForwardExposed hopt a.stable a.sole
+  let h := qp hopt a.stable a.sole
   exact ⟨Classical.choose h,
-    by simpa only [rotationLength, (Classical.choose_spec h).2] using a.long⟩
+    by simpa only [qn, (Classical.choose_spec h).2] using a.long⟩
 theorem pivot_anchor : (singletonRotationAnchor hopt (a.pivot hopt).val).val = a.anchor :=
   (Classical.choose_spec
-    (exists_singletonRotationAnchor_of_soleForwardExposed hopt a.stable a.sole)).1
+    (qp hopt a.stable a.sole)).1
 theorem pivot_cycle : (a.pivot hopt).val.val.cycle = a.cycle :=
   (Classical.choose_spec
-    (exists_singletonRotationAnchor_of_soleForwardExposed hopt a.stable a.sole)).2
-theorem eq_of_endpoint_eq (hopt : IsManOptimal (profileOfScores x) μ₀)
+    (qp hopt a.stable a.sole)).2
+theorem eq_of_endpoint_eq (hopt : qG (profileOfScores x) μ₀)
     {a' : LongMarkedChoice x K L flag t}
-    (h : undoReverseRotation a.anchor a.reverse = undoReverseRotation a'.anchor a'.reverse) :
+    (h : qF a.anchor a.reverse = qF a'.anchor a'.reverse) :
     a = a' := by
   obtain ⟨ha, hc, hr⟩ := markedFilteredChoices_endpoint_injective hopt a.stable a'.stable
     a.sole a'.sole a.long a'.long a.mem_choices a'.mem_choices h
@@ -3716,19 +3716,19 @@ theorem eq_of_endpoint_eq (hopt : IsManOptimal (profileOfScores x) μ₀)
   cases hr
   rfl
 end LongMarkedChoice
-private structure ResidualMarkedPair (x : ScoreProfile n) (K L : ℕ)
-    (flag : Matching n → Matching n → OffDiagonalCellIndex n → Bool)
+private structure ResidualMarkedPair (x : qA n) (K L : ℕ)
+    (flag : Matching n → Matching n → qB n → Bool)
     (t : Matching n → Matching n → ℝ) where
   early : LongMarkedChoice x K L flag t
   late : LongMarkedChoice x K L flag t
-  prefer : MenWeaklyPrefer (profileOfScores x) early.anchor late.anchor
+  prefer : qt (profileOfScores x) early.anchor late.anchor
   ne : early.anchor ≠ late.anchor
   shared : ∃ w ∈ late.reverse.support, early.anchor.symm w = late.anchor.symm w
 namespace ResidualMarkedPair
-variable (a : ResidualMarkedPair x K L flag t) (hopt : IsManOptimal (profileOfScores x) μ₀)
+variable (a : ResidualMarkedPair x K L flag t) (hopt : qG (profileOfScores x) μ₀)
 private theorem pivot_lt : (a.early.pivot hopt).val < (a.late.pivot hopt).val := by
   apply lt_of_le_of_ne
-  · apply (menWeaklyPrefer_singletonRotationAnchor_iff hopt _ _).mp
+  · apply (zt hopt _ _).mp
     rw [a.early.pivot_anchor hopt, a.late.pivot_anchor hopt]
     exact a.prefer
   · intro h
@@ -3745,36 +3745,36 @@ open Filter MeasureTheory Set StableMarriage
 open scoped Topology
 namespace IncomparableLP
 variable {n : ℕ}
-private def worsePartnerMen (p : Profile n) (μ ν : Matching n) : Finset (Fin n) :=
+private def qS (p : Profile n) (μ ν : Matching n) : Finset (Fin n) :=
   Finset.univ.filter fun m ↦ p.manRank m (ν m) < p.manRank m (μ m)
-theorem mem_worsePartnerMen_iff_score_lt {x : ScoreProfile n}
+theorem mem_worsePartnerMen_iff_score_lt {x : qA n}
     (hties : ∀ row, Function.Injective (x row)) (μ ν : Matching n) (m : Fin n) :
-    m ∈ worsePartnerMen (profileOfScores x) μ ν ↔
+    m ∈ qS (profileOfScores x) μ ν ↔
       maleSpouseScore x ν m < maleSpouseScore x μ m := by
-  rw [worsePartnerMen, Finset.mem_filter]
+  rw [qS, Finset.mem_filter]
   simp only [Finset.mem_univ, true_and, profileOfScores, maleSpouseScore,
-    rankPermutation_lt_iff (hties (.inl m))]
-private def relativeMenPermutation (μ ν : Matching n) : Matching n := μ.trans ν.symm
+    zc (hties (.inl m))]
+private def qe (μ ν : Matching n) : Matching n := μ.trans ν.symm
 theorem disjoint_worsePartnerMen (p : Profile n) (μ ν : Matching n) :
-    Disjoint (worsePartnerMen p μ ν) (worsePartnerMen p ν μ) := by
+    Disjoint (qS p μ ν) (qS p ν μ) := by
   refine Finset.disjoint_left.mpr fun m hm hm' ↦ ?_
   exact (Finset.mem_filter.mp hm).2.not_gt (Finset.mem_filter.mp hm').2
 theorem union_worsePartnerMen_eq_support (p : Profile n) (μ ν : Matching n) :
-    worsePartnerMen p μ ν ∪ worsePartnerMen p ν μ = (relativeMenPermutation μ ν).support := by
+    qS p μ ν ∪ qS p ν μ = (qe μ ν).support := by
   ext m
-  simp only [worsePartnerMen, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
-    Equiv.Perm.mem_support, relativeMenPermutation, Equiv.trans_apply, ← ne_iff_lt_or_gt]
+  simp only [qS, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
+    Equiv.Perm.mem_support, qe, Equiv.trans_apply, ← ne_iff_lt_or_gt]
   rw [(p.manRank m).injective.ne_iff]
   exact ne_comm.trans (not_congr ν.symm_apply_eq).symm
 namespace IsResidualPairRankGeometry
 variable {b : ℝ} {K L : ℕ} {p : Profile n} {μ ν : Matching n}
 end IsResidualPairRankGeometry
 namespace ResidualPivotPair
-variable {p : Profile n} {μ₀ : Matching n} {K : ℕ} {hopt : IsManOptimal p μ₀}
+variable {p : Profile n} {μ₀ : Matching n} {K : ℕ} {hopt : qG p μ₀}
 end ResidualPivotPair
 namespace ResidualMarkedPair
-variable {x : ScoreProfile n} {μ₀ : Matching n} {K L : ℕ}
-  {flag : Matching n → Matching n → OffDiagonalCellIndex n → Bool}
+variable {x : qA n} {μ₀ : Matching n} {K L : ℕ}
+  {flag : Matching n → Matching n → qB n → Bool}
   {t : Matching n → Matching n → ℝ}
 end ResidualMarkedPair
 end IncomparableLP
@@ -4104,13 +4104,13 @@ end
 section
 open MeasureTheory Set StableMarriage
 namespace IncomparableLP
-variable {n : ℕ} {μ ρ σ : Matching n} {x y : ScoreProfile n}
-  {flag : OffDiagonalCellIndex n → Bool}
-private structure SameReverseReveal (μ : Matching n) (flag : OffDiagonalCellIndex n → Bool)
-    (x y : ScoreProfile n) : Prop where
-  diagonal : (splitScorePairs μ x).1 = (splitScorePairs μ y).1
-  observed : forwardRevealWithColumns flag (splitScorePairs μ x).2 =
-    forwardRevealWithColumns flag (splitScorePairs μ y).2
+variable {n : ℕ} {μ ρ σ : Matching n} {x y : qA n}
+  {flag : qB n → Bool}
+private structure SameReverseReveal (μ : Matching n) (flag : qB n → Bool)
+    (x y : qA n) : Prop where
+  diagonal : (qg μ x).1 = (qg μ y).1
+  observed : zl flag (qg μ x).2 =
+    zl flag (qg μ y).2
 theorem SameReverseReveal.symm (h : SameReverseReveal μ flag x y) :
     SameReverseReveal μ flag y x := ⟨h.diagonal.symm, h.observed.symm⟩
 end IncomparableLP
@@ -4121,15 +4121,15 @@ section
 open MeasureTheory Set StableMarriage
 namespace IncomparableLP
 variable {n : ℕ}
-private def ScoreForwardEligible (x : ScoreProfile n) (A : Matching n) (m w : Fin n) : Prop :=
+private def ScoreForwardEligible (x : qA n) (A : Matching n) (m w : Fin n) : Prop :=
   x (.inl m) (A m) < x (.inl m) w ∧ x (.inr w) m < x (.inr w) (A.symm w)
-private def ScorePairAgrees (x y : ScoreProfile n) (m w : Fin n) : Prop :=
+private def ScorePairAgrees (x y : qA n) (m w : Fin n) : Prop :=
   x (.inl m) w = y (.inl m) w ∧ x (.inr w) m = y (.inr w) m
-private structure FullForwardRevealAgrees (x y : ScoreProfile n) (A : Matching n) : Prop where
+private structure FullForwardRevealAgrees (x y : qA n) (A : Matching n) : Prop where
   spouse : ∀ m, ScorePairAgrees x y m (A m)
   eligible_iff : ∀ m w, ScoreForwardEligible x A m w ↔ ScoreForwardEligible y A m w
   cell : ∀ m w, ScoreForwardEligible x A m w → ScorePairAgrees x y m w
-variable {x y : ScoreProfile n} {A B : Matching n}
+variable {x y : qA n} {A B : Matching n}
 theorem FullForwardRevealAgrees.symm (h : FullForwardRevealAgrees x y A) :
     FullForwardRevealAgrees y x A where
   spouse m := ⟨(h.spouse m).1.symm, (h.spouse m).2.symm⟩
@@ -4151,7 +4151,7 @@ private structure PivotCountParameters where
   geometryBudget : ℝ
   supportCap : ℕ
   shortCutoff : ℕ
-private abbrev PivotMark (n : ℕ) := Matching n × Matching n
+private abbrev zS (n : ℕ) := Matching n × Matching n
 theorem integrable_of_ae_abs_le_real {Ω : Type*} [MeasurableSpace Ω]
     {ν : Measure Ω} [IsFiniteMeasure ν] {f : Ω → ℝ}
     (hf : Measurable f) {C : ℝ} (hC : ∀ᵐ x ∂ν, |f x| ≤ C) : Integrable f ν :=
@@ -4167,30 +4167,30 @@ theorem integrable_mul_of_ae_abs_le_real {Ω : Type*} [MeasurableSpace Ω]
   exact mul_le_mul hx hy (abs_nonneg _) hC
 namespace PivotCountParameters
 variable {n : ℕ}
-private noncomputable def localCount (q : PivotCountParameters) (i : PivotMark n) :
-    ScoreProfile n → ℝ :=
+private noncomputable def localCount (q : PivotCountParameters) (i : zS n) :
+    qA n → ℝ :=
   localFilteredDecorationCount q.lowerLength q.upperLength q.geometryBudget
     q.supportCap q.shortCutoff i.1 i.2
-private noncomputable def onStableMark (i : PivotMark n) (f : ScoreProfile n → ℝ) :
-    ScoreProfile n → ℝ :=
-  {x | IsScoreStable x i.1}.indicator f
-private noncomputable def count (q : PivotCountParameters) (i : PivotMark n) :
-    ScoreProfile n → ℝ :=
+private noncomputable def onStableMark (i : zS n) (f : qA n → ℝ) :
+    qA n → ℝ :=
+  {x | qi x i.1}.indicator f
+private noncomputable def count (q : PivotCountParameters) (i : zS n) :
+    qA n → ℝ :=
   onStableMark i (q.localCount i)
-theorem measurable_localCount (q : PivotCountParameters) (i : PivotMark n) :
+theorem measurable_localCount (q : PivotCountParameters) (i : zS n) :
     Measurable (q.localCount i) :=
   measurable_localFilteredDecorationCount _ _ _ _ _ _ _
-theorem measurable_onStableMark (i : PivotMark n) {f : ScoreProfile n → ℝ} (hf : Measurable f) :
+theorem measurable_onStableMark (i : zS n) {f : qA n → ℝ} (hf : Measurable f) :
     Measurable (onStableMark i f) := hf.indicator (measurableSet_isScoreStable i.1)
-theorem measurable_count (q : PivotCountParameters) (i : PivotMark n) : Measurable (q.count i) :=
+theorem measurable_count (q : PivotCountParameters) (i : zS n) : Measurable (q.count i) :=
   measurable_onStableMark i (q.measurable_localCount i)
-theorem localCount_mem_Icc (q : PivotCountParameters) (i : PivotMark n) (x : ScoreProfile n) :
+theorem localCount_mem_Icc (q : PivotCountParameters) (i : zS n) (x : qA n) :
     q.localCount i x ∈ Icc (0 : ℝ) (n.factorial : ℝ) :=
   ⟨localFilteredDecorationCount_nonneg _ _ _ _ _ _ _ _,
     localFilteredDecorationCount_le_factorial _ _ _ _ _ _ _ _⟩
-theorem count_mem_Icc (q : PivotCountParameters) (i : PivotMark n) (x : ScoreProfile n) :
+theorem count_mem_Icc (q : PivotCountParameters) (i : zS n) (x : qA n) :
     q.count i x ∈ Icc (0 : ℝ) (n.factorial : ℝ) := by
-  by_cases h : x ∈ {y | IsScoreStable y i.1}
+  by_cases h : x ∈ {y | qi y i.1}
   · simpa only [count, onStableMark, indicator_of_mem h] using q.localCount_mem_Icc i x
   · simp [count, onStableMark, h]
 end PivotCountParameters
@@ -4203,12 +4203,12 @@ open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
 variable {n : ℕ}
-private def IncomparableAnchors (p : Profile n) (μ ν : Matching n) : Prop :=
-  ¬ MenWeaklyPrefer p μ ν ∧ ¬ MenWeaklyPrefer p ν μ
+private def zO (p : Profile n) (μ ν : Matching n) : Prop :=
+  ¬ qt p μ ν ∧ ¬ qt p ν μ
 theorem measurableSet_incomparableAnchors (μ ν : Matching n) :
-    MeasurableSet {x : ScoreProfile n | IncomparableAnchors (profileOfScores x) μ ν} :=
+    MeasurableSet {x : qA n | zO (profileOfScores x) μ ν} :=
   measurable_profileOfScores n (MeasurableSet.of_discrete :
-    MeasurableSet {p : Profile n | IncomparableAnchors p μ ν})
+    MeasurableSet {p : Profile n | zO p μ ν})
 namespace PivotCountParameters
 end PivotCountParameters
 end IncomparableLP
@@ -4221,32 +4221,32 @@ open scoped BigOperators
 namespace IncomparableLP
 namespace PivotCountParameters
 variable {n : ℕ}
-private noncomputable def residualChoiceFlag (x : ScoreProfile n) (μ _ : Matching n) :
-    OffDiagonalCellIndex n → Bool :=
-  forwardMaskOfScores (splitScorePairs μ x).1 (splitScorePairs μ x).2
-private noncomputable def residualChoiceCutoff (x : ScoreProfile n) (μ _ : Matching n) : ℝ :=
+private noncomputable def residualChoiceFlag (x : qA n) (μ _ : Matching n) :
+    qB n → Bool :=
+  forwardMaskOfScores (qg μ x).1 (qg μ x).2
+private noncomputable def residualChoiceCutoff (x : qA n) (μ _ : Matching n) : ℝ :=
   reverseIncrementCutoff n (maleSpouseTotal x μ)
-private noncomputable def choices (q : PivotCountParameters) (x : ScoreProfile n)
-    (i : PivotMark n) : Finset (Matching n) :=
+private noncomputable def choices (q : PivotCountParameters) (x : qA n)
+    (i : zS n) : Finset (Matching n) :=
   markedFilteredChoices i.1 i.2 (residualChoiceFlag x i.1 i.2)
     q.supportCap q.shortCutoff (residualChoiceCutoff x i.1 i.2) x
-private noncomputable def eligibleChoices (q : PivotCountParameters) (x : ScoreProfile n)
-    (i : PivotMark n) : Finset (Matching n) := by
+private noncomputable def eligibleChoices (q : PivotCountParameters) (x : qA n)
+    (i : zS n) : Finset (Matching n) := by
   classical
-  exact if IsScoreStable x i.1 ∧
-    IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2
+  exact if qi x i.1 ∧
+    qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2
     then q.choices x i else ∅
-theorem count_eq_card_eligibleChoices (q : PivotCountParameters) (x : ScoreProfile n)
-    (i : PivotMark n) : q.count i x = (q.eligibleChoices x i).card := by
+theorem count_eq_card_eligibleChoices (q : PivotCountParameters) (x : qA n)
+    (i : zS n) : q.count i x = (q.eligibleChoices x i).card := by
   classical
-  by_cases hs : IsScoreStable x i.1 <;>
-    by_cases he : IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 <;>
+  by_cases hs : qi x i.1 <;>
+    by_cases he : qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 <;>
     simp [count, onStableMark, localCount, localFilteredDecorationCount,
       eligibleChoices, choices, residualChoiceFlag, residualChoiceCutoff, hs, he]
-private theorem data_of_eligibleChoices {q : PivotCountParameters} {x : ScoreProfile n}
-    {i : PivotMark n} {a : Matching n} (h : a ∈ q.eligibleChoices x i) :
-    IsScoreStable x i.1 ∧
-      IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 ∧
+private theorem data_of_eligibleChoices {q : PivotCountParameters} {x : qA n}
+    {i : zS n} {a : Matching n} (h : a ∈ q.eligibleChoices x i) :
+    qi x i.1 ∧
+      qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 ∧
       a ∈ q.choices x i := by
   classical
   unfold eligibleChoices at h
@@ -4254,10 +4254,10 @@ private theorem data_of_eligibleChoices {q : PivotCountParameters} {x : ScorePro
   · rename_i hi
     exact ⟨hi.1, hi.2, h⟩
   · exact (Finset.notMem_empty _ h).elim
-theorem eligibleChoices_data {q : PivotCountParameters} {x : ScoreProfile n}
-    {i : PivotMark n} {a : Matching n} (h : a ∈ q.eligibleChoices x i) :
-    IsScoreStable x i.1 ∧
-      IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 ∧
+theorem eligibleChoices_data {q : PivotCountParameters} {x : qA n}
+    {i : zS n} {a : Matching n} (h : a ∈ q.eligibleChoices x i) :
+    qi x i.1 ∧
+      qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 ∧
       a ∈ markedFilteredChoices i.1 i.2 (residualChoiceFlag x i.1 i.2)
         q.supportCap q.shortCutoff (residualChoiceCutoff x i.1 i.2) x :=
   data_of_eligibleChoices h
@@ -4271,63 +4271,63 @@ open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
 variable {n : ℕ}
-private def scoreIncomparablePairEvent (Q : ScoreProfile n → Matching n → Matching n → Prop)
-    (μ ν : Matching n) : Set (ScoreProfile n) :=
-  {x | IsScoreStable x μ ∧ IsScoreStable x ν ∧
-    IncomparableAnchors (profileOfScores x) μ ν ∧ Q x μ ν}
-theorem measurableSet_scoreIncomparablePairEvent
-    {Q : ScoreProfile n → Matching n → Matching n → Prop}
+private def qU (Q : qA n → Matching n → Matching n → Prop)
+    (μ ν : Matching n) : Set (qA n) :=
+  {x | qi x μ ∧ qi x ν ∧
+    zO (profileOfScores x) μ ν ∧ Q x μ ν}
+theorem zU
+    {Q : qA n → Matching n → Matching n → Prop}
     (hQ : ∀ μ ν, MeasurableSet {x | Q x μ ν}) (μ ν : Matching n) :
-    MeasurableSet (scoreIncomparablePairEvent Q μ ν) :=
+    MeasurableSet (qU Q μ ν) :=
   (measurableSet_isScoreStable μ).inter ((measurableSet_isScoreStable ν).inter
     ((measurableSet_incomparableAnchors μ ν).inter (hQ μ ν)))
 private noncomputable def incomparableScorePairs
-    (Q : ScoreProfile n → Matching n → Matching n → Prop)
-    (x : ScoreProfile n) : Finset (Matching n × Matching n) := by
+    (Q : qA n → Matching n → Matching n → Prop)
+    (x : qA n) : Finset (Matching n × Matching n) := by
   classical
-  exact Finset.univ.filter (fun mn ↦ x ∈ scoreIncomparablePairEvent Q mn.1 mn.2)
-theorem mem_incomparableScorePairs {Q : ScoreProfile n → Matching n → Matching n → Prop}
-    {x : ScoreProfile n} {mn : Matching n × Matching n} :
-    mn ∈ incomparableScorePairs Q x ↔ x ∈ scoreIncomparablePairEvent Q mn.1 mn.2 := by
+  exact Finset.univ.filter (fun mn ↦ x ∈ qU Q mn.1 mn.2)
+theorem mem_incomparableScorePairs {Q : qA n → Matching n → Matching n → Prop}
+    {x : qA n} {mn : Matching n × Matching n} :
+    mn ∈ incomparableScorePairs Q x ↔ x ∈ qU Q mn.1 mn.2 := by
   classical
   simp [incomparableScorePairs]
 private noncomputable def incomparableScorePairCount
-    (Q : ScoreProfile n → Matching n → Matching n → Prop) (x : ScoreProfile n) : ℝ :=
+    (Q : qA n → Matching n → Matching n → Prop) (x : qA n) : ℝ :=
   (incomparableScorePairs Q x).card
 theorem incomparableScorePairCount_eq_sum
-    (Q : ScoreProfile n → Matching n → Matching n → Prop) (x : ScoreProfile n) :
+    (Q : qA n → Matching n → Matching n → Prop) (x : qA n) :
     incomparableScorePairCount Q x =
       ∑ mn : Matching n × Matching n,
-        (scoreIncomparablePairEvent Q mn.1 mn.2).indicator (fun _ ↦ (1 : ℝ)) x := by
+        (qU Q mn.1 mn.2).indicator (fun _ ↦ (1 : ℝ)) x := by
   classical
   simp only [incomparableScorePairCount, incomparableScorePairs, indicator_apply]
   rw [← Finset.sum_filter]
   simp
 theorem integrable_incomparableScorePairCount
-    {Q : ScoreProfile n → Matching n → Matching n → Prop}
+    {Q : qA n → Matching n → Matching n → Prop}
     (hQ : ∀ μ ν, MeasurableSet {x | Q x μ ν}) :
     Integrable (incomparableScorePairCount Q) (continuousScoreLaw n) := by
   have h (mn : Matching n × Matching n) :
-      Integrable ((scoreIncomparablePairEvent Q mn.1 mn.2).indicator (fun _ ↦ (1 : ℝ)))
+      Integrable ((qU Q mn.1 mn.2).indicator (fun _ ↦ (1 : ℝ)))
         (continuousScoreLaw n) :=
-    (integrable_const _).indicator (measurableSet_scoreIncomparablePairEvent hQ mn.1 mn.2)
+    (integrable_const _).indicator (zU hQ mn.1 mn.2)
   exact (integrable_finsetSum _ fun mn _ ↦ h mn).congr
     (Eventually.of_forall fun x ↦ (incomparableScorePairCount_eq_sum Q x).symm)
 theorem integral_incomparableScorePairCount
-    {Q : ScoreProfile n → Matching n → Matching n → Prop}
+    {Q : qA n → Matching n → Matching n → Prop}
     (hQ : ∀ μ ν, MeasurableSet {x | Q x μ ν}) :
     (∫ x, incomparableScorePairCount Q x ∂continuousScoreLaw n) =
       ∑ μ : Matching n, ∑ ν : Matching n,
-        (continuousScoreLaw n).real (scoreIncomparablePairEvent Q μ ν) := by
+        (continuousScoreLaw n).real (qU Q μ ν) := by
   simp_rw [incomparableScorePairCount_eq_sum]
   rw [integral_finsetSum _ (fun mn _ ↦ (integrable_const _).indicator
-    (measurableSet_scoreIncomparablePairEvent hQ mn.1 mn.2)), Fintype.sum_prod_type]
+    (zU hQ mn.1 mn.2)), Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun μ _ ↦ Finset.sum_congr rfl fun ν _ ↦ ?_
-  rw [integral_indicator_const _ (measurableSet_scoreIncomparablePairEvent hQ μ ν), smul_eq_mul,
+  rw [integral_indicator_const _ (zU hQ μ ν), smul_eq_mul,
     mul_one]
 namespace PivotCountParameters
-theorem residualChoiceCutoff_nonneg {x : ScoreProfile n}
-    (hx : ∀ r i, 0 ≤ x r i) (i : PivotMark n) :
+theorem residualChoiceCutoff_nonneg {x : qA n}
+    (hx : ∀ r i, 0 ≤ x r i) (i : zS n) :
     0 ≤ residualChoiceCutoff x i.1 i.2 := by
   unfold residualChoiceCutoff reverseIncrementCutoff
   exact div_nonneg (mul_nonneg (by norm_num) (Real.log_natCast_nonneg _))
@@ -4341,44 +4341,44 @@ section
 open Filter MeasureTheory Set StableMarriage
 open scoped BigOperators
 namespace IncomparableLP
-variable {n : ℕ} {p : Profile n} {μ₀ A B : Matching n} {hopt : IsManOptimal p μ₀}
-  {K : ℕ} {r s : Rotation p μ₀}
+variable {n : ℕ} {p : Profile n} {μ₀ A B : Matching n} {hopt : qG p μ₀}
+  {K : ℕ} {r s : qI p μ₀}
 theorem PivotDecoration.mem_matching_eliminated_of_long
-    (D : PivotDecoration hopt K r) (hs : K < rotationLength s) (hrs : ¬ r ≤ s) :
-    s ∈ eliminatedRotations p μ₀ D.matching.val := by
-  rw [D.matching_eliminated, eliminatedRotations_singletonRotationAnchor]
+    (D : PivotDecoration hopt K r) (hs : K < qn s) (hrs : ¬ r ≤ s) :
+    s ∈ qC p μ₀ D.matching.val := by
+  rw [D.matching_eliminated, za]
   refine ⟨hrs, ?_⟩
   rintro ⟨t, ht, rfl⟩
   have hlen := (Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _)
     (show t ∈ D.removed from ht)).trans D.totalLength_le
   exact (not_lt_of_ge hlen) hs
-theorem Rotation.IsExposedAt.support_subset_worsePartnerMen_of_eliminated
-    (hopt : IsManOptimal p μ₀) (hex : r.IsExposedAt A) (hB : IsStable p B)
-    (hmem : r ∈ eliminatedRotations p μ₀ B) :
-    r.val.cycle.support ⊆ worsePartnerMen p B A := by
+theorem qI.IsExposedAt.support_subset_worsePartnerMen_of_eliminated
+    (hopt : qG p μ₀) (hex : r.IsExposedAt A) (hB : IsStable p B)
+    (hmem : r ∈ qC p μ₀ B) :
+    r.val.cycle.support ⊆ qS p B A := by
   intro m hm
   have hmove := Equiv.Perm.mem_support.mp hm
   have hnew := rotationLabelNewPartner_eq (μ := A) hmove
   rw [hex.2] at hnew
-  have hle := (mem_eliminatedRotations_iff_newRank_le hopt hB hmove hnew).mp hmem
+  have hle := (qV hopt hB hmove hnew).mp hmem
   exact Finset.mem_filter.mpr
     ⟨Finset.mem_univ _, (hex.1.manRank_lt_eliminate_of_moved hmove).trans_le hle⟩
 theorem PivotDecoration.supports_subset_worsePartnerMen_of_incomparable
     (D : PivotDecoration hopt K r) (E : PivotDecoration hopt K s)
-    (hr : K < rotationLength r) (hs : K < rotationLength s)
+    (hr : K < qn r) (hs : K < qn s)
     (hrs : ¬ r ≤ s) (hsr : ¬ s ≤ r) :
-    r.val.cycle.support ⊆ worsePartnerMen p E.matching.val D.matching.val ∧
-      s.val.cycle.support ⊆ worsePartnerMen p D.matching.val E.matching.val :=
+    r.val.cycle.support ⊆ qS p E.matching.val D.matching.val ∧
+      s.val.cycle.support ⊆ qS p D.matching.val E.matching.val :=
   ⟨D.pivot_exposed.support_subset_worsePartnerMen_of_eliminated hopt E.matching.property
       (E.mem_matching_eliminated_of_long hr hsr),
     E.pivot_exposed.support_subset_worsePartnerMen_of_eliminated hopt D.matching.property
       (D.mem_matching_eliminated_of_long hs hrs)⟩
 theorem PivotDecoration.incomparable_of_incomparable_pivots
     (D : PivotDecoration hopt K r) (E : PivotDecoration hopt K s)
-    (hr : K < rotationLength r) (hs : K < rotationLength s)
+    (hr : K < qn r) (hs : K < qn s)
     (hrs : ¬ r ≤ s) (hsr : ¬ s ≤ r) :
-    (¬ MenWeaklyPrefer p D.matching.val E.matching.val) ∧
-      (¬ MenWeaklyPrefer p E.matching.val D.matching.val) := by
+    (¬ qt p D.matching.val E.matching.val) ∧
+      (¬ qt p E.matching.val D.matching.val) := by
   obtain ⟨hrsub, hssub⟩ := D.supports_subset_worsePartnerMen_of_incomparable E hr hs hrs hsr
   obtain ⟨m, hm⟩ := Finset.card_pos.mp ((Nat.zero_le K).trans_lt hr)
   obtain ⟨m', hm'⟩ := Finset.card_pos.mp ((Nat.zero_le K).trans_lt hs)
@@ -4386,85 +4386,85 @@ theorem PivotDecoration.incomparable_of_incomparable_pivots
     fun h ↦ (Finset.mem_filter.mp (hrsub hm)).2.not_ge (h m)⟩
 theorem PivotDecoration.rotationLength_le_card_worsePartnerMen_of_incomparable
     (D : PivotDecoration hopt K r) (E : PivotDecoration hopt K s)
-    (hr : K < rotationLength r) (hs : K < rotationLength s)
+    (hr : K < qn r) (hs : K < qn s)
     (hrs : ¬ r ≤ s) (hsr : ¬ s ≤ r) :
-    rotationLength r ≤ (worsePartnerMen p E.matching.val D.matching.val).card ∧
-      rotationLength s ≤ (worsePartnerMen p D.matching.val E.matching.val).card := by
+    qn r ≤ (qS p E.matching.val D.matching.val).card ∧
+      qn s ≤ (qS p D.matching.val E.matching.val).card := by
   obtain ⟨hrsub, hssub⟩ := D.supports_subset_worsePartnerMen_of_incomparable E hr hs hrs hsr
   exact ⟨Finset.card_le_card hrsub, Finset.card_le_card hssub⟩
-private def ScoreTwoLongOrientations (b : ℝ) (x : ScoreProfile n) (μ ν : Matching n) : Prop :=
-  b * Real.sqrt (n : ℝ) ≤ ((worsePartnerMen (profileOfScores x) μ ν).card : ℝ) ∧
-    b * Real.sqrt (n : ℝ) ≤ ((worsePartnerMen (profileOfScores x) ν μ).card : ℝ)
+private def zL (b : ℝ) (x : qA n) (μ ν : Matching n) : Prop :=
+  b * Real.sqrt (n : ℝ) ≤ ((qS (profileOfScores x) μ ν).card : ℝ) ∧
+    b * Real.sqrt (n : ℝ) ≤ ((qS (profileOfScores x) ν μ).card : ℝ)
 theorem measurableSet_scoreTwoLongOrientations (b : ℝ) (μ ν : Matching n) :
-    MeasurableSet {x | ScoreTwoLongOrientations b x μ ν} :=
+    MeasurableSet {x | zL b x μ ν} :=
   measurable_profileOfScores n (MeasurableSet.of_discrete :
     MeasurableSet {p : Profile n |
-      b * Real.sqrt (n : ℝ) ≤ ((worsePartnerMen p μ ν).card : ℝ) ∧
-        b * Real.sqrt (n : ℝ) ≤ ((worsePartnerMen p ν μ).card : ℝ)})
+      b * Real.sqrt (n : ℝ) ≤ ((qS p μ ν).card : ℝ) ∧
+        b * Real.sqrt (n : ℝ) ≤ ((qS p ν μ).card : ℝ)})
 namespace LongMarkedChoice
-variable {x : ScoreProfile n} {L : ℕ}
-  {flag : Matching n → Matching n → OffDiagonalCellIndex n → Bool}
+variable {x : qA n} {L : ℕ}
+  {flag : Matching n → Matching n → qB n → Bool}
   {t : Matching n → Matching n → ℝ}
-  (a d : LongMarkedChoice x K L flag t) (hopt : IsManOptimal (profileOfScores x) μ₀)
+  (a d : LongMarkedChoice x K L flag t) (hopt : qG (profileOfScores x) μ₀)
 private noncomputable def asDecoration : PivotDecoration hopt K (a.pivot hopt).val :=
   (markedFilteredChoicesEmbedding hopt (a.pivot hopt).val (a.pivot_anchor hopt)
     (a.pivot_cycle hopt) a.cutoff_nonneg ⟨a.reverse, a.mem_choices⟩).val
 private theorem asDecoration_matching :
-    (a.asDecoration hopt).matching.val = undoReverseRotation a.anchor a.reverse :=
+    (a.asDecoration hopt).matching.val = qF a.anchor a.reverse :=
   markedFilteredChoicesEmbedding_matching (a.pivot hopt).val (a.pivot_anchor hopt)
     (a.pivot_cycle hopt) a.cutoff_nonneg ⟨a.reverse, a.mem_choices⟩
 theorem incomparableEndpoints_of_incomparableAnchors {b : ℝ}
-    (hoptimal : IsManOptimal (profileOfScores x) μ₀)
-    (hinc : IncomparableAnchors (profileOfScores x) a.anchor d.anchor)
+    (hoptimal : qG (profileOfScores x) μ₀)
+    (hinc : zO (profileOfScores x) a.anchor d.anchor)
     (ha : b * Real.sqrt (n : ℝ) ≤ (a.cycle.support.card : ℝ))
     (hd : b * Real.sqrt (n : ℝ) ≤ (d.cycle.support.card : ℝ)) :
-    IncomparableAnchors (profileOfScores x) (undoReverseRotation a.anchor a.reverse)
-      (undoReverseRotation d.anchor d.reverse) ∧
-    ScoreTwoLongOrientations b x (undoReverseRotation a.anchor a.reverse)
-      (undoReverseRotation d.anchor d.reverse) := by
+    zO (profileOfScores x) (qF a.anchor a.reverse)
+      (qF d.anchor d.reverse) ∧
+    zL b x (qF a.anchor a.reverse)
+      (qF d.anchor d.reverse) := by
   let r := (a.pivot hoptimal).val
   let s := (d.pivot hoptimal).val
-  have hle : MenWeaklyPrefer (profileOfScores x) a.anchor d.anchor ↔ r ≤ s := by
+  have hle : qt (profileOfScores x) a.anchor d.anchor ↔ r ≤ s := by
     rw [← a.pivot_anchor hoptimal, ← d.pivot_anchor hoptimal]
-    exact menWeaklyPrefer_singletonRotationAnchor_iff hoptimal r s
-  have hge : MenWeaklyPrefer (profileOfScores x) d.anchor a.anchor ↔ s ≤ r := by
+    exact zt hoptimal r s
+  have hge : qt (profileOfScores x) d.anchor a.anchor ↔ s ≤ r := by
     rw [← d.pivot_anchor hoptimal, ← a.pivot_anchor hoptimal]
-    exact menWeaklyPrefer_singletonRotationAnchor_iff hoptimal s r
+    exact zt hoptimal s r
   have hrs : ¬ r ≤ s := fun h ↦ hinc.1 (hle.mpr h)
   have hsr : ¬ s ≤ r := fun h ↦ hinc.2 (hge.mpr h)
   rw [← a.asDecoration_matching hoptimal, ← d.asDecoration_matching hoptimal]
   have hl := (a.asDecoration hoptimal).rotationLength_le_card_worsePartnerMen_of_incomparable
     (d.asDecoration hoptimal) (a.pivot hoptimal).property (d.pivot hoptimal).property hrs hsr
-  have hra : b * Real.sqrt (n : ℝ) ≤ (rotationLength r : ℝ) := by
-    simpa only [r, rotationLength, a.pivot_cycle hoptimal] using ha
-  have hsd : b * Real.sqrt (n : ℝ) ≤ (rotationLength s : ℝ) := by
-    simpa only [s, rotationLength, d.pivot_cycle hoptimal] using hd
+  have hra : b * Real.sqrt (n : ℝ) ≤ (qn r : ℝ) := by
+    simpa only [r, qn, a.pivot_cycle hoptimal] using ha
+  have hsd : b * Real.sqrt (n : ℝ) ≤ (qn s : ℝ) := by
+    simpa only [s, qn, d.pivot_cycle hoptimal] using hd
   exact ⟨(a.asDecoration hoptimal).incomparable_of_incomparable_pivots
       (d.asDecoration hoptimal) (a.pivot hoptimal).property (d.pivot hoptimal).property hrs hsr,
     hsd.trans (Nat.cast_le.mpr hl.2), hra.trans (Nat.cast_le.mpr hl.1)⟩
 end LongMarkedChoice
 namespace PivotCountParameters
-private noncomputable def incomparableChoicePairs (q : PivotCountParameters) (x : ScoreProfile n) :
-    Finset (Σ _ : PivotMark n × PivotMark n, Matching n × Matching n) := by
+private noncomputable def incomparableChoicePairs (q : PivotCountParameters) (x : qA n) :
+    Finset (Σ _ : zS n × zS n, Matching n × Matching n) := by
   classical
   exact Finset.univ.sigma fun ij ↦
-    if IncomparableAnchors (profileOfScores x) ij.1.1 ij.2.1 then
+    if zO (profileOfScores x) ij.1.1 ij.2.1 then
       (q.eligibleChoices x ij.1).product (q.eligibleChoices x ij.2)
     else ∅
-private theorem card_incomparableChoicePairs (q : PivotCountParameters) (x : ScoreProfile n) :
+private theorem card_incomparableChoicePairs (q : PivotCountParameters) (x : qA n) :
     ((q.incomparableChoicePairs x).card : ℝ) =
-      ∑ i : PivotMark n, ∑ j : PivotMark n,
-        {x | IncomparableAnchors (profileOfScores x) i.1 j.1}.indicator
+      ∑ i : zS n, ∑ j : zS n,
+        {x | zO (profileOfScores x) i.1 j.1}.indicator
           (q.count i * q.count j) x := by
   classical
   rw [incomparableChoicePairs, Finset.card_sigma, Nat.cast_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-  by_cases h : IncomparableAnchors (profileOfScores x) i.1 j.1 <;>
+  by_cases h : zO (profileOfScores x) i.1 j.1 <;>
     simp [h, Pi.mul_apply, q.count_eq_card_eligibleChoices,
       Finset.product_eq_sprod, Finset.card_product, Nat.cast_mul]
-private theorem incomparableChoicePairs_data (q : PivotCountParameters) (x : ScoreProfile n)
+private theorem incomparableChoicePairs_data (q : PivotCountParameters) (x : qA n)
     (a : ↥(q.incomparableChoicePairs x)) :
-    IncomparableAnchors (profileOfScores x) a.val.1.1.1 a.val.1.2.1 ∧
+    zO (profileOfScores x) a.val.1.1.1 a.val.1.2.1 ∧
       a.val.2.1 ∈ q.eligibleChoices x a.val.1.1 ∧
       a.val.2.2 ∈ q.eligibleChoices x a.val.1.2 := by
   classical
@@ -4473,31 +4473,31 @@ private theorem incomparableChoicePairs_data (q : PivotCountParameters) (x : Sco
   · rename_i h
     exact ⟨h, Finset.mem_product.mp hm⟩
   · exact (Finset.notMem_empty _ hm).elim
-private noncomputable def longChoiceOfEligible (q : PivotCountParameters) {x : ScoreProfile n}
+private noncomputable def longChoiceOfEligible (q : PivotCountParameters) {x : qA n}
     (hties : ∀ row, Function.Injective (x row))
-    (hlong : ∀ i : PivotMark n,
-      IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 →
+    (hlong : ∀ i : zS n,
+      qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 →
         q.supportCap < i.2.support.card)
-    (hcut : ∀ i : PivotMark n, 0 ≤ residualChoiceCutoff x i.1 i.2)
-    (i : PivotMark n) (τ : Matching n) (hτ : τ ∈ q.eligibleChoices x i) :
+    (hcut : ∀ i : zS n, 0 ≤ residualChoiceCutoff x i.1 i.2)
+    (i : zS n) (τ : Matching n) (hτ : τ ∈ q.eligibleChoices x i) :
     LongMarkedChoice x q.supportCap q.shortCutoff (residualChoiceFlag x) (residualChoiceCutoff x) :=
   let h := eligibleChoices_data hτ
-  ⟨i.1, i.2, τ, (isStable_profileOfScores_iff hties _).mpr h.1, h.2.1.isSoleForwardExposed hties,
+  ⟨i.1, i.2, τ, (zP hties _).mpr h.1, h.2.1.isSoleForwardExposed hties,
     hlong i h.2.1, hcut i, h.2.2⟩
 theorem incomparableCountProducts_le_scorePairCount (q : PivotCountParameters)
-    {x : ScoreProfile n} (hties : ∀ row, Function.Injective (x row))
-    (hlong : ∀ i : PivotMark n,
-      IsLocallyEligiblePivot q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 →
+    {x : qA n} (hties : ∀ row, Function.Injective (x row))
+    (hlong : ∀ i : zS n,
+      qx q.lowerLength q.upperLength q.geometryBudget x i.1 i.2 →
         q.supportCap < i.2.support.card)
-    (hcut : ∀ i : PivotMark n, 0 ≤ residualChoiceCutoff x i.1 i.2) :
-    (∑ i : PivotMark n, ∑ j : PivotMark n,
-      {x | IncomparableAnchors (profileOfScores x) i.1 j.1}.indicator
+    (hcut : ∀ i : zS n, 0 ≤ residualChoiceCutoff x i.1 i.2) :
+    (∑ i : zS n, ∑ j : zS n,
+      {x | zO (profileOfScores x) i.1 j.1}.indicator
         (q.count i * q.count j) x) ≤ incomparableScorePairCount
-          (ScoreTwoLongOrientations q.lowerLength) x := by
+          (zL q.lowerLength) x := by
   classical
   rw [← q.card_incomparableChoicePairs x]
   let S := q.incomparableChoicePairs x
-  let C := incomparableScorePairs (ScoreTwoLongOrientations q.lowerLength) x
+  let C := incomparableScorePairs (zL q.lowerLength) x
   change (S.card : ℝ) ≤ (C.card : ℝ)
   apply Nat.cast_le.mpr
   by_cases hS : Nonempty ↥S
@@ -4509,12 +4509,12 @@ theorem incomparableCountProducts_le_scorePairCount (q : PivotCountParameters)
     let e (a : ↥S) : ↥C := by
       let A := first a
       let B := second a
-      refine ⟨(undoReverseRotation A.anchor A.reverse, undoReverseRotation B.anchor B.reverse),
+      refine ⟨(qF A.anchor A.reverse, qF B.anchor B.reverse),
         mem_incomparableScorePairs.mpr ?_⟩
-      exact ⟨(isStable_profileOfScores_iff hties _).mp
-          (isStable_undoReverseRotation_of_mem_markedFilteredChoices A.stable A.mem_choices),
-        (isStable_profileOfScores_iff hties _).mp
-          (isStable_undoReverseRotation_of_mem_markedFilteredChoices B.stable B.mem_choices),
+      exact ⟨(zP hties _).mp
+          (zs A.stable A.mem_choices),
+        (zP hties _).mp
+          (zs B.stable B.mem_choices),
         A.incomparableEndpoints_of_incomparableAnchors B hm₀ (data a).1
           (LocalPivotGeometry.length_lower (eligibleChoices_data (data a).2.1).2.1.1)
           (LocalPivotGeometry.length_lower (eligibleChoices_data (data a).2.2).2.1.1)⟩
@@ -4539,10 +4539,10 @@ theorem ae_incomparableCountProducts_le_scorePairCount (q : PivotCountParameters
     (hn : 0 < n) {κ : ℝ} (hκ : κ < q.lowerLength)
     (hcap : (q.supportCap : ℝ) ≤ κ * Real.sqrt (n : ℝ)) :
     ∀ᵐ x ∂continuousScoreLaw n,
-      (∑ i : PivotMark n, ∑ j : PivotMark n,
-        {x | IncomparableAnchors (profileOfScores x) i.1 j.1}.indicator
+      (∑ i : zS n, ∑ j : zS n,
+        {x | zO (profileOfScores x) i.1 j.1}.indicator
           (q.count i * q.count j) x) ≤ incomparableScorePairCount
-            (ScoreTwoLongOrientations q.lowerLength) x := by
+            (zL q.lowerLength) x := by
   filter_upwards [ae_injective_rows n, ae_unitOpen_scores n] with x ht hx
   exact q.incomparableCountProducts_le_scorePairCount ht
     (fun _ he ↦ he.supportCap_lt hn hκ hcap)
@@ -4550,17 +4550,17 @@ theorem ae_incomparableCountProducts_le_scorePairCount (q : PivotCountParameters
 theorem integral_incomparableCountProducts_le_sum (q : PivotCountParameters)
     (hn : 0 < n) {κ : ℝ} (hκ : κ < q.lowerLength)
     (hcap : (q.supportCap : ℝ) ≤ κ * Real.sqrt (n : ℝ)) :
-    (∫ x, (∑ i : PivotMark n, ∑ j : PivotMark n,
-      {x | IncomparableAnchors (profileOfScores x) i.1 j.1}.indicator
+    (∫ x, (∑ i : zS n, ∑ j : zS n,
+      {x | zO (profileOfScores x) i.1 j.1}.indicator
         (q.count i * q.count j) x) ∂continuousScoreLaw n) ≤
       ∑ μ : Matching n, ∑ ν : Matching n,
         (continuousScoreLaw n).real
-          (scoreIncomparablePairEvent (ScoreTwoLongOrientations q.lowerLength) μ ν) := by
-  let Q := ScoreTwoLongOrientations (n := n) q.lowerLength
+          (qU (zL q.lowerLength) μ ν) := by
+  let Q := zL (n := n) q.lowerLength
   have hQ (μ ν : Matching n) : MeasurableSet {x | Q x μ ν} :=
     measurableSet_scoreTwoLongOrientations _ _ _
   rw [← integral_incomparableScorePairCount hQ]
-  have habs (i : PivotMark n) :
+  have habs (i : zS n) :
       ∀ᵐ x ∂continuousScoreLaw n, |q.count i x| ≤ (n.factorial : ℝ) :=
     Eventually.of_forall fun x ↦ by
       rw [abs_of_nonneg (q.count_mem_Icc i x).1]
@@ -4578,7 +4578,7 @@ end
 section
 open Finset
 namespace IncomparableLP
-private def ValidPairSizes (n : ℕ) (p : ℕ × ℕ) : Prop :=
+private def zA (n : ℕ) (p : ℕ × ℕ) : Prop :=
   2 ≤ p.1 ∧ 2 ≤ p.2 ∧ p.1 + p.2 ≤ n
 private noncomputable def twoStablePairSizeKernel (n : ℕ) (p : ℕ × ℕ) : ℝ :=
   (n : ℝ) ^ 3 / ((↑(n - p.1) : ℝ) * ↑(n - p.2)) *
@@ -4598,7 +4598,7 @@ private theorem cast_factorial_pred {k : ℕ} (hk : 0 < k) :
     (k.factorial : ℝ) = (k : ℝ) * ↑(k - 1).factorial := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
   simp [Nat.factorial_succ]
-theorem twoStablePairSizeKernel_eq_beta_factors {n u v : ℕ} (h : ValidPairSizes n (u, v)) :
+theorem twoStablePairSizeKernel_eq_beta_factors {n u v : ℕ} (h : zA n (u, v)) :
     twoStablePairSizeKernel n (u, v) =
       ((n.factorial : ℝ) ^ 2 / ↑(n - u - v).factorial) *
         (pairSizeBetaFactor n u * pairSizeBetaFactor n v /
@@ -4691,7 +4691,7 @@ theorem sum_mul_twoStablePairSizeKernel_row {n u : ℕ} (hu : 1 ≤ u) (hun : u 
       field_simp
       linear_combination (n:ℝ)^2 * hchoose.symm
 private theorem sum_by_row_le {n : ℕ} (s : Finset (ℕ × ℕ))
-    (hs : ∀ p ∈ s, ValidPairSizes n p) (t : Finset ℕ) (ht : ∀ p ∈ s, p.1 ∈ t)
+    (hs : ∀ p ∈ s, zA n p) (t : Finset ℕ) (ht : ∀ p ∈ s, p.1 ∈ t)
     (g : ℕ → ℝ) (hg : ∀ u ∈ t, 0 ≤ g u)
     (hrow : ∀ u ∈ t, 2 ≤ u → u + 2 ≤ n →
       (∑ p ∈ s.filter (fun p ↦ p.1 = u), twoStablePairSizeKernel n p) ≤ g u) :
@@ -4706,7 +4706,7 @@ private theorem sum_by_row_le {n : ℕ} (s : Finset (ℕ × ℕ))
   subst u
   exact hrow _ hu h₁ (by omega)
 private theorem sum_fiber_le_of_row {n u : ℕ} (s : Finset (ℕ × ℕ))
-    (hs : ∀ p ∈ s, ValidPairSizes n p) (f : ℕ → ℝ) (hf : ∀ v, 0 ≤ f v)
+    (hs : ∀ p ∈ s, zA n p) (f : ℕ → ℝ) (hf : ∀ v, 0 ≤ f v)
     (h : ∀ p ∈ s, p.1 = u → twoStablePairSizeKernel n p ≤ f p.2) :
     (∑ p ∈ s.filter (fun p ↦ p.1 = u), twoStablePairSizeKernel n p) ≤
       ∑ v ∈ Icc 1 (n-u), f v := by
@@ -4737,7 +4737,7 @@ private theorem sum_row_reciprocals {k n : ℕ} (hk : 0 < k) :
   · rw [Icc_eq_empty_of_lt (lt_of_not_ge hkn), sum_empty]
     positivity
 theorem sum_twoStablePairSizeKernel_le_both_long {n : ℕ} (hn : 0 < n)
-    (s : Finset (ℕ × ℕ)) (hs : ∀ p ∈ s, ValidPairSizes n p) {b : ℝ} (hb : 0 < b)
+    (s : Finset (ℕ × ℕ)) (hs : ∀ p ∈ s, zA n p) {b : ℝ} (hb : 0 < b)
     (hl : ∀ p ∈ s, b * Real.sqrt n ≤ (p.1 : ℝ) ∧ b * Real.sqrt n ≤ (p.2 : ℝ)) :
     (∑ p ∈ s, twoStablePairSizeKernel n p) ≤ (n : ℝ) ^ 2 / b ^ 2 := by
   let k := ⌈b * Real.sqrt n⌉₊
@@ -4830,9 +4830,9 @@ open scoped BigOperators ENNReal Topology
 namespace IncomparableLP
 namespace PivotCountParameters
 variable {n : ℕ}
-private noncomputable def incomparableCountProductMass (q : PivotCountParameters) (x : ScoreProfile n) : ℝ :=
-  ∑ i : PivotMark n, ∑ j : PivotMark n,
-    {x | IncomparableAnchors (profileOfScores x) i.1 j.1}.indicator (q.count i * q.count j) x
+private noncomputable def incomparableCountProductMass (q : PivotCountParameters) (x : qA n) : ℝ :=
+  ∑ i : zS n, ∑ j : zS n,
+    {x | zO (profileOfScores x) i.1 j.1}.indicator (q.count i * q.count j) x
 end PivotCountParameters
 variable {n : ℕ}
 namespace PivotCountParameters
@@ -4846,36 +4846,36 @@ open MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
 variable {n : ℕ}
-private def JointSpouseCell (μ ν : Matching n) (q : ScorePairIndex n) : Prop :=
+private def JointSpouseCell (μ ν : Matching n) (q : qW n) : Prop :=
   μ q.1 = q.2 ∨ ν q.1 = q.2
-private instance (μ ν : Matching n) (q : ScorePairIndex n) : Decidable (JointSpouseCell μ ν q) :=
+private instance (μ ν : Matching n) (q : qW n) : Decidable (JointSpouseCell μ ν q) :=
   inferInstanceAs (Decidable (_ ∨ _))
-private abbrev JointSpouseIndex (μ ν : Matching n) := {q : ScorePairIndex n // JointSpouseCell μ ν q}
-private abbrev JointOffSpouseIndex (μ ν : Matching n) := {q : ScorePairIndex n // ¬ JointSpouseCell μ ν q}
-private abbrev JointSpouseScores (μ ν : Matching n) := JointSpouseIndex μ ν → ℝ × ℝ
-private abbrev JointOffSpouseScores (μ ν : Matching n) := JointOffSpouseIndex μ ν → ℝ × ℝ
-private noncomputable def jointSpouseScoreLaw (μ ν : Matching n) : Measure (JointSpouseScores μ ν) :=
+private abbrev qr (μ ν : Matching n) := {q : qW n // JointSpouseCell μ ν q}
+private abbrev zb (μ ν : Matching n) := {q : qW n // ¬ JointSpouseCell μ ν q}
+private abbrev qE (μ ν : Matching n) := qr μ ν → ℝ × ℝ
+private abbrev JointOffSpouseScores (μ ν : Matching n) := zb μ ν → ℝ × ℝ
+private noncomputable def jointSpouseScoreLaw (μ ν : Matching n) : Measure (qE μ ν) :=
   Measure.pi fun _ ↦ unitScorePairLaw
 private instance (μ ν : Matching n) : IsProbabilityMeasure (jointSpouseScoreLaw μ ν) :=
-  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : JointSpouseIndex μ ν ↦
+  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : qr μ ν ↦
     unitScorePairLaw))
 private noncomputable def jointOffSpouseScoreLaw (μ ν : Matching n) :
     Measure (JointOffSpouseScores μ ν) :=
   Measure.pi fun _ ↦ unitScorePairLaw
 private instance (μ ν : Matching n) : IsProbabilityMeasure (jointOffSpouseScoreLaw μ ν) :=
-  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : JointOffSpouseIndex μ ν ↦
+  inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ : zb μ ν ↦
     unitScorePairLaw))
-private def scoresByCell (n : ℕ) : ScoreProfile n ≃ᵐ (ScorePairIndex n → ℝ × ℝ) :=
-  (splitScorePairs (Equiv.refl (Fin n))).trans
-    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : ScorePairIndex n ↦ ℝ × ℝ)
+private def scoresByCell (n : ℕ) : qA n ≃ᵐ (qW n → ℝ × ℝ) :=
+  (qg (Equiv.refl (Fin n))).trans
+    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : qW n ↦ ℝ × ℝ)
       fun q ↦ q.1 = q.2).symm
 private theorem measurePreserving_scoresByCell (n : ℕ) :
     MeasurePreserving (scoresByCell n) (continuousScoreLaw n)
-      (Measure.pi fun _ : ScorePairIndex n ↦ unitScorePairLaw) :=
+      (Measure.pi fun _ : qW n ↦ unitScorePairLaw) :=
   ((measurePreserving_piEquivPiSubtypeProd (fun _ ↦ unitScorePairLaw)
-    fun q : ScorePairIndex n ↦ q.1 = q.2).symm _).comp
+    fun q : qW n ↦ q.1 = q.2).symm _).comp
     (measurePreserving_splitScorePairs (Equiv.refl (Fin n)))
-private theorem scoresByCell_apply (x : ScoreProfile n) (q : ScorePairIndex n) :
+private theorem scoresByCell_apply (x : qA n) (q : qW n) :
     scoresByCell n x q = (x (.inl q.1) q.2, x (.inr q.2) q.1) := by
   classical
   by_cases h : q.1 = q.2
@@ -4883,76 +4883,76 @@ private theorem scoresByCell_apply (x : ScoreProfile n) (q : ScorePairIndex n) :
     change i = j at h
     subst j
     simpa [scoresByCell, MeasurableEquiv.piEquivPiSubtypeProd,
-      Equiv.piEquivPiSubtypeProd, diagonalPairAt] using
+      Equiv.piEquivPiSubtypeProd, qP] using
       diagonalPairAt_splitScorePairs (Equiv.refl (Fin n)) x i
   · simpa [scoresByCell, MeasurableEquiv.piEquivPiSubtypeProd,
       Equiv.piEquivPiSubtypeProd, h] using
       splitScorePairs_offDiagonal_apply (Equiv.refl (Fin n)) x ⟨q, h⟩
-private def splitTwoMatchingScores (μ ν : Matching n) :
-    ScoreProfile n ≃ᵐ JointSpouseScores μ ν × JointOffSpouseScores μ ν :=
+private def qN (μ ν : Matching n) :
+    qA n ≃ᵐ qE μ ν × JointOffSpouseScores μ ν :=
   (scoresByCell n).trans
-    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : ScorePairIndex n ↦ ℝ × ℝ)
+    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : qW n ↦ ℝ × ℝ)
       (JointSpouseCell μ ν))
 theorem measurePreserving_splitTwoMatchingScores (μ ν : Matching n) :
-    MeasurePreserving (splitTwoMatchingScores μ ν) (continuousScoreLaw n)
+    MeasurePreserving (qN μ ν) (continuousScoreLaw n)
       ((jointSpouseScoreLaw μ ν).prod (jointOffSpouseScoreLaw μ ν)) :=
   (measurePreserving_piEquivPiSubtypeProd (fun _ ↦ unitScorePairLaw)
     (JointSpouseCell μ ν)).comp (measurePreserving_scoresByCell n)
-theorem splitTwoMatchingScores_spouse_apply (μ ν : Matching n) (x : ScoreProfile n)
-    (q : JointSpouseIndex μ ν) :
-    (splitTwoMatchingScores μ ν x).1 q = (x (.inl q.val.1) q.val.2, x (.inr q.val.2) q.val.1) :=
+theorem zQ (μ ν : Matching n) (x : qA n)
+    (q : qr μ ν) :
+    (qN μ ν x).1 q = (x (.inl q.val.1) q.val.2, x (.inr q.val.2) q.val.1) :=
   scoresByCell_apply x q.val
-theorem splitTwoMatchingScores_offSpouse_apply (μ ν : Matching n) (x : ScoreProfile n)
-    (q : JointOffSpouseIndex μ ν) :
-    (splitTwoMatchingScores μ ν x).2 q = (x (.inl q.val.1) q.val.2, x (.inr q.val.2) q.val.1) :=
+theorem splitTwoMatchingScores_offSpouse_apply (μ ν : Matching n) (x : qA n)
+    (q : zb μ ν) :
+    (qN μ ν x).2 q = (x (.inl q.val.1) q.val.2, x (.inr q.val.2) q.val.1) :=
   scoresByCell_apply x q.val
-private def jointManSpouseScoreLeft {μ ν : Matching n} (d : JointSpouseScores μ ν) (m : Fin n) : ℝ :=
+private def qY {μ ν : Matching n} (d : qE μ ν) (m : Fin n) : ℝ :=
   (d ⟨(m, μ m), Or.inl rfl⟩).1
-private def jointManSpouseScoreRight {μ ν : Matching n} (d : JointSpouseScores μ ν) (m : Fin n) : ℝ :=
+private def qT {μ ν : Matching n} (d : qE μ ν) (m : Fin n) : ℝ :=
   (d ⟨(m, ν m), Or.inr rfl⟩).1
-private def jointWomanSpouseScoreLeft {μ ν : Matching n} (d : JointSpouseScores μ ν) (w : Fin n) : ℝ :=
+private def qL {μ ν : Matching n} (d : qE μ ν) (w : Fin n) : ℝ :=
   (d ⟨(μ.symm w, w), Or.inl (μ.apply_symm_apply w)⟩).2
-private def jointWomanSpouseScoreRight {μ ν : Matching n} (d : JointSpouseScores μ ν) (w : Fin n) : ℝ :=
+private def qJ {μ ν : Matching n} (d : qE μ ν) (w : Fin n) : ℝ :=
   (d ⟨(ν.symm w, w), Or.inr (ν.apply_symm_apply w)⟩).2
-@[simp] theorem jointManSpouseScoreLeft_split (μ ν : Matching n) (x : ScoreProfile n) (m : Fin n) :
-    jointManSpouseScoreLeft (splitTwoMatchingScores μ ν x).1 m = x (.inl m) (μ m) := by
-  rw [jointManSpouseScoreLeft, splitTwoMatchingScores_spouse_apply]
-@[simp] theorem jointManSpouseScoreRight_split (μ ν : Matching n) (x : ScoreProfile n) (m : Fin n) :
-    jointManSpouseScoreRight (splitTwoMatchingScores μ ν x).1 m = x (.inl m) (ν m) := by
-  rw [jointManSpouseScoreRight, splitTwoMatchingScores_spouse_apply]
-@[simp] theorem jointWomanSpouseScoreLeft_split (μ ν : Matching n) (x : ScoreProfile n) (w : Fin n) :
-    jointWomanSpouseScoreLeft (splitTwoMatchingScores μ ν x).1 w = x (.inr w) (μ.symm w) := by
-  rw [jointWomanSpouseScoreLeft, splitTwoMatchingScores_spouse_apply]
-@[simp] theorem jointWomanSpouseScoreRight_split (μ ν : Matching n) (x : ScoreProfile n) (w : Fin n) :
-    jointWomanSpouseScoreRight (splitTwoMatchingScores μ ν x).1 w = x (.inr w) (ν.symm w) := by
-  rw [jointWomanSpouseScoreRight, splitTwoMatchingScores_spouse_apply]
-private def jointNonblockingScoreCell (x₁ y₁ x₂ y₂ : ℝ) : Set (ℝ × ℝ) :=
-  nonblockingScoreCell x₁ y₁ ∩ nonblockingScoreCell x₂ y₂
+@[simp] theorem jointManSpouseScoreLeft_split (μ ν : Matching n) (x : qA n) (m : Fin n) :
+    qY (qN μ ν x).1 m = x (.inl m) (μ m) := by
+  rw [qY, zQ]
+@[simp] theorem jointManSpouseScoreRight_split (μ ν : Matching n) (x : qA n) (m : Fin n) :
+    qT (qN μ ν x).1 m = x (.inl m) (ν m) := by
+  rw [qT, zQ]
+@[simp] theorem jointWomanSpouseScoreLeft_split (μ ν : Matching n) (x : qA n) (w : Fin n) :
+    qL (qN μ ν x).1 w = x (.inr w) (μ.symm w) := by
+  rw [qL, zQ]
+@[simp] theorem jointWomanSpouseScoreRight_split (μ ν : Matching n) (x : qA n) (w : Fin n) :
+    qJ (qN μ ν x).1 w = x (.inr w) (ν.symm w) := by
+  rw [qJ, zQ]
+private def zT (x₁ y₁ x₂ y₂ : ℝ) : Set (ℝ × ℝ) :=
+  zi x₁ y₁ ∩ zi x₂ y₂
 theorem measurableSet_jointNonblockingScoreCell (x₁ y₁ x₂ y₂ : ℝ) :
-    MeasurableSet (jointNonblockingScoreCell x₁ y₁ x₂ y₂) :=
+    MeasurableSet (zT x₁ y₁ x₂ y₂) :=
   (measurableSet_Iio.prod measurableSet_Iio).compl.inter
     (measurableSet_Iio.prod measurableSet_Iio).compl
-private def jointNonblockingCellAt {μ ν : Matching n} (d : JointSpouseScores μ ν)
-    (q : ScorePairIndex n) : Set (ℝ × ℝ) :=
-  jointNonblockingScoreCell (jointManSpouseScoreLeft d q.1) (jointWomanSpouseScoreLeft d q.2)
-    (jointManSpouseScoreRight d q.1) (jointWomanSpouseScoreRight d q.2)
-private def jointMarkedNonblocking (μ ν : Matching n) : Set (JointSpouseScores μ ν) :=
-  {d | ∀ q : JointSpouseIndex μ ν, d q ∈ jointNonblockingCellAt d q.val}
-private def jointOffSpouseNonblocking {μ ν : Matching n} (d : JointSpouseScores μ ν) :
+private def zM {μ ν : Matching n} (d : qE μ ν)
+    (q : qW n) : Set (ℝ × ℝ) :=
+  zT (qY d q.1) (qL d q.2)
+    (qT d q.1) (qJ d q.2)
+private def jointMarkedNonblocking (μ ν : Matching n) : Set (qE μ ν) :=
+  {d | ∀ q : qr μ ν, d q ∈ zM d q.val}
+private def zF {μ ν : Matching n} (d : qE μ ν) :
     Set (JointOffSpouseScores μ ν) :=
-  univ.pi fun q ↦ jointNonblockingCellAt d q.val
+  univ.pi fun q ↦ zM d q.val
 theorem measurableSet_jointMarkedNonblocking (μ ν : Matching n) :
     MeasurableSet (jointMarkedNonblocking μ ν) := by
   unfold jointMarkedNonblocking
   rw [Set.ofPred_forall]
   refine MeasurableSet.iInter fun q ↦ ?_
-  have hfst (i : JointSpouseIndex μ ν) : Measurable (fun d : JointSpouseScores μ ν ↦ (d i).1) :=
+  have hfst (i : qr μ ν) : Measurable (fun d : qE μ ν ↦ (d i).1) :=
     measurable_fst.comp (measurable_pi_apply i)
-  have hsnd (i : JointSpouseIndex μ ν) : Measurable (fun d : JointSpouseScores μ ν ↦ (d i).2) :=
+  have hsnd (i : qr μ ν) : Measurable (fun d : qE μ ν ↦ (d i).2) :=
     measurable_snd.comp (measurable_pi_apply i)
-  simpa only [jointNonblockingCellAt, jointNonblockingScoreCell, nonblockingScoreCell,
-    jointManSpouseScoreLeft, jointWomanSpouseScoreLeft, jointManSpouseScoreRight,
-    jointWomanSpouseScoreRight, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_prod, Set.mem_Iio,
+  simpa only [zM, zT, zi,
+    qY, qL, qT,
+    qJ, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_prod, Set.mem_Iio,
     ← Set.ofPred_and, Set.compl_ofPred] using
       (((measurableSet_lt (hfst q) (hfst ⟨(q.val.1, μ q.val.1), Or.inl rfl⟩)).inter
         (measurableSet_lt (hsnd q) (hsnd ⟨(μ.symm q.val.2, q.val.2),
@@ -4960,91 +4960,91 @@ theorem measurableSet_jointMarkedNonblocking (μ ν : Matching n) :
       ((measurableSet_lt (hfst q) (hfst ⟨(q.val.1, ν q.val.1), Or.inr rfl⟩)).inter
         (measurableSet_lt (hsnd q) (hsnd ⟨(ν.symm q.val.2, q.val.2),
           Or.inr (ν.apply_symm_apply q.val.2)⟩))).compl)
-theorem measurableSet_jointOffSpouseNonblocking {μ ν : Matching n} (d : JointSpouseScores μ ν) :
-    MeasurableSet (jointOffSpouseNonblocking d) :=
+theorem measurableSet_jointOffSpouseNonblocking {μ ν : Matching n} (d : qE μ ν) :
+    MeasurableSet (zF d) :=
   MeasurableSet.univ_pi fun _ ↦ measurableSet_jointNonblockingScoreCell _ _ _ _
 private theorem isScoreStable_iff_forall_nonblockingScoreCell (μ : Matching n)
-    (x : ScoreProfile n) :
-    IsScoreStable x μ ↔ ∀ q : ScorePairIndex n,
+    (x : qA n) :
+    qi x μ ↔ ∀ q : qW n,
       (x (.inl q.1) q.2, x (.inr q.2) q.1) ∈
-        nonblockingScoreCell (x (.inl q.1) (μ q.1)) (x (.inr q.2) (μ.symm q.2)) := by
-  simp only [nonblockingScoreCell, Set.mem_compl_iff, Set.mem_prod, Set.mem_Iio]
+        zi (x (.inl q.1) (μ q.1)) (x (.inr q.2) (μ.symm q.2)) := by
+  simp only [zi, Set.mem_compl_iff, Set.mem_prod, Set.mem_Iio]
   constructor
   · intro h q hlt
     have hne : μ q.1 ≠ q.2 := fun heq ↦ (lt_irrefl _) (heq ▸ hlt.1)
     exact h q.1 q.2 ⟨hne, hlt.1, hlt.2⟩
   · intro h m w hblock
     exact h (m, w) ⟨hblock.2.1, hblock.2.2⟩
-theorem twoStable_iff_splitTwoMatchingScores (μ ν : Matching n) (x : ScoreProfile n) :
-    IsScoreStable x μ ∧ IsScoreStable x ν ↔
-      (splitTwoMatchingScores μ ν x).1 ∈ jointMarkedNonblocking μ ν ∧
-      (splitTwoMatchingScores μ ν x).2 ∈
-        jointOffSpouseNonblocking (splitTwoMatchingScores μ ν x).1 := by
-  let d := (splitTwoMatchingScores μ ν x).1
-  let v := (splitTwoMatchingScores μ ν x).2
+theorem twoStable_iff_splitTwoMatchingScores (μ ν : Matching n) (x : qA n) :
+    qi x μ ∧ qi x ν ↔
+      (qN μ ν x).1 ∈ jointMarkedNonblocking μ ν ∧
+      (qN μ ν x).2 ∈
+        zF (qN μ ν x).1 := by
+  let d := (qN μ ν x).1
+  let v := (qN μ ν x).2
   have hleft := isScoreStable_iff_forall_nonblockingScoreCell μ x
   have hright := isScoreStable_iff_forall_nonblockingScoreCell ν x
-  have hall : IsScoreStable x μ ∧ IsScoreStable x ν ↔ ∀ q : ScorePairIndex n,
-      (x (.inl q.1) q.2, x (.inr q.2) q.1) ∈ jointNonblockingCellAt d q := by
-    simp only [d, jointNonblockingCellAt, jointNonblockingScoreCell, Set.mem_inter_iff,
+  have hall : qi x μ ∧ qi x ν ↔ ∀ q : qW n,
+      (x (.inl q.1) q.2, x (.inr q.2) q.1) ∈ zM d q := by
+    simp only [d, zM, zT, Set.mem_inter_iff,
       jointManSpouseScoreLeft_split, jointManSpouseScoreRight_split,
       jointWomanSpouseScoreLeft_split, jointWomanSpouseScoreRight_split, hleft, hright, forall_and]
   rw [hall]
-  change _ ↔ d ∈ jointMarkedNonblocking μ ν ∧ v ∈ jointOffSpouseNonblocking d
+  change _ ↔ d ∈ jointMarkedNonblocking μ ν ∧ v ∈ zF d
   constructor
   · intro h
     constructor
     · intro q
-      rw [show d q = _ from splitTwoMatchingScores_spouse_apply μ ν x q]
+      rw [show d q = _ from zQ μ ν x q]
       exact h q.val
     · refine Set.mem_pi.mpr fun q _ ↦ ?_
       rw [show v q = _ from splitTwoMatchingScores_offSpouse_apply μ ν x q]
       exact h q.val
   · rintro ⟨hd, hv⟩ q
     by_cases hq : JointSpouseCell μ ν q
-    · simpa only [d, splitTwoMatchingScores_spouse_apply] using hd ⟨q, hq⟩
+    · simpa only [d, zQ] using hd ⟨q, hq⟩
     · have h := Set.mem_pi.mp hv ⟨q, hq⟩ (Set.mem_univ _)
       simpa only [v, splitTwoMatchingScores_offSpouse_apply] using h
-private noncomputable def jointOffSpouseCellLaw {μ ν : Matching n} (d : JointSpouseScores μ ν)
-    (q : JointOffSpouseIndex μ ν) : Measure (ℝ × ℝ) :=
-  unitScorePairLaw.restrict (jointNonblockingCellAt d q.val)
-private instance {μ ν : Matching n} (d : JointSpouseScores μ ν) (q : JointOffSpouseIndex μ ν) :
+private noncomputable def jointOffSpouseCellLaw {μ ν : Matching n} (d : qE μ ν)
+    (q : zb μ ν) : Measure (ℝ × ℝ) :=
+  unitScorePairLaw.restrict (zM d q.val)
+private instance {μ ν : Matching n} (d : qE μ ν) (q : zb μ ν) :
     IsFiniteMeasure (jointOffSpouseCellLaw d q) :=
-  inferInstanceAs (IsFiniteMeasure (unitScorePairLaw.restrict (jointNonblockingCellAt d q.val)))
-theorem jointOffSpouseScoreLaw_restrict_nonblocking {μ ν : Matching n} (d : JointSpouseScores μ ν) :
-    (jointOffSpouseScoreLaw μ ν).restrict (jointOffSpouseNonblocking d) =
+  inferInstanceAs (IsFiniteMeasure (unitScorePairLaw.restrict (zM d q.val)))
+theorem jointOffSpouseScoreLaw_restrict_nonblocking {μ ν : Matching n} (d : qE μ ν) :
+    (jointOffSpouseScoreLaw μ ν).restrict (zF d) =
       Measure.pi (jointOffSpouseCellLaw d) :=
   Measure.restrict_pi_pi _ _
-theorem jointOffSpouseScoreLaw_nonblocking {μ ν : Matching n} (d : JointSpouseScores μ ν) :
-    jointOffSpouseScoreLaw μ ν (jointOffSpouseNonblocking d) =
-      ∏ q : JointOffSpouseIndex μ ν, unitScorePairLaw (jointNonblockingCellAt d q.val) :=
+theorem jointOffSpouseScoreLaw_nonblocking {μ ν : Matching n} (d : qE μ ν) :
+    jointOffSpouseScoreLaw μ ν (zF d) =
+      ∏ q : zb μ ν, unitScorePairLaw (zM d q.val) :=
   Measure.pi_pi _ _
 private noncomputable def normalizedJointOffSpouseCellLaw {μ ν : Matching n}
-    (d : JointSpouseScores μ ν) (q : JointOffSpouseIndex μ ν) : Measure (ℝ × ℝ) :=
+    (d : qE μ ν) (q : zb μ ν) : Measure (ℝ × ℝ) :=
   (jointOffSpouseCellLaw d q univ)⁻¹ • jointOffSpouseCellLaw d q
-private instance {μ ν : Matching n} (d : JointSpouseScores μ ν) (q : JointOffSpouseIndex μ ν) :
+private instance {μ ν : Matching n} (d : qE μ ν) (q : zb μ ν) :
     IsFiniteMeasure (normalizedJointOffSpouseCellLaw d q) := by
   constructor
   rw [normalizedJointOffSpouseCellLaw, Measure.smul_apply, smul_eq_mul, mul_comm]
   exact (ENNReal.mul_inv_ne_top _).lt_top
-theorem jointManSpouseScoreLeft_eq_right {μ ν : Matching n} (d : JointSpouseScores μ ν)
+theorem jointManSpouseScoreLeft_eq_right {μ ν : Matching n} (d : qE μ ν)
     {m : Fin n} (hm : μ m = ν m) :
-    jointManSpouseScoreLeft d m = jointManSpouseScoreRight d m := by
-  unfold jointManSpouseScoreLeft jointManSpouseScoreRight
-  exact congrArg (fun q : JointSpouseIndex μ ν ↦ (d q).1)
+    qY d m = qT d m := by
+  unfold qY qT
+  exact congrArg (fun q : qr μ ν ↦ (d q).1)
     (Subtype.ext (Prod.ext rfl hm))
 theorem continuousScoreLaw_lintegral_twoStable (μ ν : Matching n)
-    {C : Set (JointSpouseScores μ ν)} (hC : MeasurableSet C)
-    {f : ScoreProfile n → ℝ≥0∞} (hf : Measurable f) :
-    (∫⁻ x in {x | IsScoreStable x μ ∧ IsScoreStable x ν ∧ (splitTwoMatchingScores μ ν x).1 ∈ C},
+    {C : Set (qE μ ν)} (hC : MeasurableSet C)
+    {f : qA n → ℝ≥0∞} (hf : Measurable f) :
+    (∫⁻ x in {x | qi x μ ∧ qi x ν ∧ (qN μ ν x).1 ∈ C},
       f x ∂continuousScoreLaw n) =
-      ∫⁻ d in C ∩ jointMarkedNonblocking μ ν, ∫⁻ v, f ((splitTwoMatchingScores μ ν).symm (d, v))
+      ∫⁻ d in C ∩ jointMarkedNonblocking μ ν, ∫⁻ v, f ((qN μ ν).symm (d, v))
         ∂(Measure.pi (jointOffSpouseCellLaw d)) ∂jointSpouseScoreLaw μ ν := by
-  let e := splitTwoMatchingScores μ ν
-  let S : Set (ScoreProfile n) := {x | IsScoreStable x μ ∧ IsScoreStable x ν ∧ (e x).1 ∈ C}
+  let e := qN μ ν
+  let S : Set (qA n) := {x | qi x μ ∧ qi x ν ∧ (e x).1 ∈ C}
   let T := C ∩ jointMarkedNonblocking μ ν
-  let E : Set (JointSpouseScores μ ν × JointOffSpouseScores μ ν) :=
-    {z | z.1 ∈ T ∧ z.2 ∈ jointOffSpouseNonblocking z.1}
+  let E : Set (qE μ ν × JointOffSpouseScores μ ν) :=
+    {z | z.1 ∈ T ∧ z.2 ∈ zF z.1}
   let f' := f ∘ e.symm
   have hS : MeasurableSet S := (measurableSet_isScoreStable μ).inter
     ((measurableSet_isScoreStable ν).inter ((measurable_fst.comp e.measurable) hC))
@@ -5072,7 +5072,7 @@ theorem continuousScoreLaw_lintegral_twoStable (μ ν : Matching n)
       · rw [Set.indicator_of_mem hd, ← jointOffSpouseScoreLaw_restrict_nonblocking,
           ← lintegral_indicator (measurableSet_jointOffSpouseNonblocking d)]
         refine lintegral_congr fun v ↦ ?_
-        by_cases hv : v ∈ jointOffSpouseNonblocking d <;> simp [E, f', hd, hv, e]
+        by_cases hv : v ∈ zF d <;> simp [E, f', hd, hv, e]
       · rw [Set.indicator_of_notMem hd]
         simp [E, hd]
 end IncomparableLP
@@ -5111,7 +5111,7 @@ private noncomputable def pairLaplace (s : ℝ) : ℝ :=
 private theorem pairLaplace_integrable (s : ℝ) :
     Integrable (fun t ↦ Real.exp (-s * t)) unitScoreLaw :=
   (show Continuous (fun t : ℝ ↦ Real.exp (-s * t)) by fun_prop).integrableOn_Icc
-theorem pairLaplace_nonneg (s : ℝ) : 0 ≤ pairLaplace s :=
+theorem zg (s : ℝ) : 0 ≤ pairLaplace s :=
   integral_nonneg fun _ ↦ (Real.exp_pos _).le
 private theorem pairLaplace_of_ne_zero {s : ℝ} (hs : s ≠ 0) :
     pairLaplace s = (1 - Real.exp (-s)) / s := by
@@ -5180,23 +5180,23 @@ theorem pairLaplace_omission_product {ι : Type*} (I : Finset ι) {s : ℝ}
   by_cases h : s ≤ 12
   · calc
       _ ≤ ∏ i ∈ I, Real.exp (a i) * pairLaplace s :=
-        Finset.prod_le_prod (fun _ _ ↦ pairLaplace_nonneg _)
+        Finset.prod_le_prod (fun _ _ ↦ zg _)
           (fun i hi ↦ pairLaplace_le_exp_mul (ha i hi))
       _ = Real.exp (∑ i ∈ I, a i) * pairLaplace s ^ I.card := by
         rw [Finset.prod_mul_distrib, Real.exp_sum, Finset.prod_const]
       _ ≤ _ := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by linarith))
-        (pow_nonneg (pairLaplace_nonneg s) _)
+        (pow_nonneg (zg s) _)
   · have hs' : 0 < s := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 12) (le_of_not_ge h)
     calc
       _ ≤ ∏ i ∈ I, Real.exp (2 * a i / s) * pairLaplace s :=
-        Finset.prod_le_prod (fun _ _ ↦ pairLaplace_nonneg _)
+        Finset.prod_le_prod (fun _ _ ↦ zg _)
           (fun i hi ↦ pairLaplace_le_exp_relative hs' (ha i hi) (by linarith [hcap i hi]))
       _ = Real.exp (2 * (∑ i ∈ I, a i) / s) * pairLaplace s ^ I.card := by
         rw [Finset.prod_mul_distrib, ← Real.exp_sum, Finset.prod_const, Finset.mul_sum,
           Finset.sum_div]
       _ ≤ _ := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr
           ((div_le_iff₀ hs').mpr (by linarith)))
-        (pow_nonneg (pairLaplace_nonneg s) _)
+        (pow_nonneg (zg s) _)
 private theorem unitScoreLaw_Ico_of_mem_Icc {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ 1) :
     unitScoreLaw (Ico a b) = ENNReal.ofReal (b - a) := by
   have hsub : Ico a b ⊆ Icc 0 1 := fun _ ht ↦ ⟨ha.trans ht.1, ht.2.le.trans hb⟩
@@ -5205,7 +5205,7 @@ private theorem unitScoreLaw_Ico_of_mem_Icc {a b : ℝ} (ha : 0 ≤ a) (hb : b �
 theorem unitScorePairLaw_jointNonblocking_of_le {x₁ y₁ x₂ y₂ : ℝ}
     (hx₁ : x₁ ∈ Icc 0 1) (hx₂ : x₂ ∈ Icc 0 1) (hy₁ : y₁ ∈ Icc 0 1)
     (hy₂ : y₂ ∈ Icc 0 1) (hx : x₁ ≤ x₂) :
-    unitScorePairLaw (jointNonblockingScoreCell x₁ y₁ x₂ y₂) =
+    unitScorePairLaw (zT x₁ y₁ x₂ y₂) =
       1 - ENNReal.ofReal (x₁ * max y₁ y₂ + (x₂ - x₁) * y₂) := by
   let A := Iio x₁ ×ˢ Iio (max y₁ y₂)
   let B := Ico x₁ x₂ ×ˢ Iio y₂
@@ -5215,9 +5215,9 @@ theorem unitScorePairLaw_jointNonblocking_of_le {x₁ y₁ x₂ y₂ : ℝ}
     rw [Set.disjoint_left]
     intro p hp hq
     exact (not_lt_of_ge (show x₁ ≤ p.1 from hq.1.1)) (show p.1 < x₁ from hp.1)
-  have heq : jointNonblockingScoreCell x₁ y₁ x₂ y₂ = (A ∪ B)ᶜ := by
+  have heq : zT x₁ y₁ x₂ y₂ = (A ∪ B)ᶜ := by
     ext p
-    simp only [jointNonblockingScoreCell, nonblockingScoreCell, A, B, Set.mem_inter_iff,
+    simp only [zT, zi, A, B, Set.mem_inter_iff,
       Set.mem_union, Set.mem_compl_iff, Set.mem_prod, Set.mem_Iio, Set.mem_Ico, lt_max_iff]
     constructor
     · rintro ⟨h₁, h₂⟩ (⟨hp, h₃ | h₄⟩ | ⟨⟨_, hq⟩, h₄⟩)
@@ -5242,67 +5242,67 @@ theorem unitScorePairLaw_jointNonblocking_of_le {x₁ y₁ x₂ y₂ : ℝ}
 theorem unitScorePairLaw_jointNonblocking_le_exp_of_le {x₁ y₁ x₂ y₂ : ℝ}
     (hx₁ : x₁ ∈ Icc 0 1) (hx₂ : x₂ ∈ Icc 0 1) (hy₁ : y₁ ∈ Icc 0 1)
     (hy₂ : y₂ ∈ Icc 0 1) (hx : x₁ ≤ x₂) :
-    unitScorePairLaw (jointNonblockingScoreCell x₁ y₁ x₂ y₂) ≤
+    unitScorePairLaw (zT x₁ y₁ x₂ y₂) ≤
       ENNReal.ofReal (Real.exp (-(x₁ * max y₁ y₂ + (x₂ - x₁) * y₂))) := by
   rw [unitScorePairLaw_jointNonblocking_of_le hx₁ hx₂ hy₁ hy₂ hx,
     ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub]
   · exact ENNReal.ofReal_le_ofReal (Real.one_sub_le_exp_neg _)
   · exact add_nonneg (mul_nonneg hx₁.1 (hy₁.1.trans (le_max_left _ _)))
       (mul_nonneg (sub_nonneg.mpr hx) hy₂.1)
-private def jointSpouseOrientation {μ ν : Matching n} (A B : Finset (Fin n)) :
-    Set (JointSpouseScores μ ν) :=
-  {d | (∀ m, if m ∈ A then jointManSpouseScoreLeft d m ≤ jointManSpouseScoreRight d m
-      else jointManSpouseScoreRight d m ≤ jointManSpouseScoreLeft d m) ∧
-    ∀ w, if w ∈ B then jointWomanSpouseScoreRight d w ≤ jointWomanSpouseScoreLeft d w
-      else jointWomanSpouseScoreLeft d w ≤ jointWomanSpouseScoreRight d w}
-private def JointSpouseThresholdsUnit {μ ν : Matching n} (d : JointSpouseScores μ ν) : Prop :=
-  (∀ m, jointManSpouseScoreLeft d m ∈ Icc 0 1 ∧ jointManSpouseScoreRight d m ∈ Icc 0 1) ∧
-  (∀ w, jointWomanSpouseScoreLeft d w ∈ Icc 0 1 ∧ jointWomanSpouseScoreRight d w ∈ Icc 0 1)
-private def jointBetterMaleScore {μ ν : Matching n} (d : JointSpouseScores μ ν) (m : Fin n) : ℝ :=
-  min (jointManSpouseScoreLeft d m) (jointManSpouseScoreRight d m)
-private def jointMaleScoreGap {μ ν : Matching n} (d : JointSpouseScores μ ν) (m : Fin n) : ℝ :=
-  max (jointManSpouseScoreLeft d m) (jointManSpouseScoreRight d m) - jointBetterMaleScore d m
-private def jointWorseFemaleScore {μ ν : Matching n} (d : JointSpouseScores μ ν) (w : Fin n) : ℝ :=
-  max (jointWomanSpouseScoreLeft d w) (jointWomanSpouseScoreRight d w)
-private def jointExtraFemaleThreshold {μ ν : Matching n} (d : JointSpouseScores μ ν)
+private def qf {μ ν : Matching n} (A B : Finset (Fin n)) :
+    Set (qE μ ν) :=
+  {d | (∀ m, if m ∈ A then qY d m ≤ qT d m
+      else qT d m ≤ qY d m) ∧
+    ∀ w, if w ∈ B then qJ d w ≤ qL d w
+      else qL d w ≤ qJ d w}
+private def zh {μ ν : Matching n} (d : qE μ ν) : Prop :=
+  (∀ m, qY d m ∈ Icc 0 1 ∧ qT d m ∈ Icc 0 1) ∧
+  (∀ w, qL d w ∈ Icc 0 1 ∧ qJ d w ∈ Icc 0 1)
+private def ze {μ ν : Matching n} (d : qE μ ν) (m : Fin n) : ℝ :=
+  min (qY d m) (qT d m)
+private def zC {μ ν : Matching n} (d : qE μ ν) (m : Fin n) : ℝ :=
+  max (qY d m) (qT d m) - ze d m
+private def qc {μ ν : Matching n} (d : qE μ ν) (w : Fin n) : ℝ :=
+  max (qL d w) (qJ d w)
+private def qQ {μ ν : Matching n} (d : qE μ ν)
     (A : Finset (Fin n)) (m w : Fin n) : ℝ :=
-  if m ∈ A then jointWomanSpouseScoreRight d w else jointWomanSpouseScoreLeft d w
+  if m ∈ A then qJ d w else qL d w
 theorem jointNonblockingCellAt_mass_le_orientedExp {μ ν : Matching n}
-    {d : JointSpouseScores μ ν} {A B : Finset (Fin n)}
-    (hd : JointSpouseThresholdsUnit d) (ho : d ∈ jointSpouseOrientation A B)
-    (q : ScorePairIndex n) :
-    unitScorePairLaw (jointNonblockingCellAt d q) ≤ ENNReal.ofReal (Real.exp (-
-      (jointBetterMaleScore d q.1 * jointWorseFemaleScore d q.2 +
-        jointMaleScoreGap d q.1 * jointExtraFemaleThreshold d A q.1 q.2))) := by
+    {d : qE μ ν} {A B : Finset (Fin n)}
+    (hd : zh d) (ho : d ∈ qf A B)
+    (q : qW n) :
+    unitScorePairLaw (zM d q) ≤ ENNReal.ofReal (Real.exp (-
+      (ze d q.1 * qc d q.2 +
+        zC d q.1 * qQ d A q.1 q.2))) := by
   have hm := ho.1 q.1
   by_cases h : q.1 ∈ A
-  · have hle : jointManSpouseScoreLeft d q.1 ≤ jointManSpouseScoreRight d q.1 := by
+  · have hle : qY d q.1 ≤ qT d q.1 := by
       simpa only [if_pos h] using hm
-    simpa only [jointNonblockingCellAt, jointBetterMaleScore, jointWorseFemaleScore,
-      jointMaleScoreGap, jointExtraFemaleThreshold, if_pos h, min_eq_left hle, max_eq_right hle]
+    simpa only [zM, ze, qc,
+      zC, qQ, if_pos h, min_eq_left hle, max_eq_right hle]
       using unitScorePairLaw_jointNonblocking_le_exp_of_le (hd.1 q.1).1 (hd.1 q.1).2
         (hd.2 q.2).1 (hd.2 q.2).2 hle
-  · have hle : jointManSpouseScoreRight d q.1 ≤ jointManSpouseScoreLeft d q.1 := by
+  · have hle : qT d q.1 ≤ qY d q.1 := by
       simpa only [if_neg h] using hm
-    have hswap : jointNonblockingCellAt d q =
-        jointNonblockingScoreCell (jointManSpouseScoreRight d q.1)
-          (jointWomanSpouseScoreRight d q.2) (jointManSpouseScoreLeft d q.1)
-          (jointWomanSpouseScoreLeft d q.2) := Set.inter_comm _ _
+    have hswap : zM d q =
+        zT (qT d q.1)
+          (qJ d q.2) (qY d q.1)
+          (qL d q.2) := Set.inter_comm _ _
     rw [hswap]
-    simpa only [jointBetterMaleScore, jointWorseFemaleScore, jointMaleScoreGap,
-      jointExtraFemaleThreshold, if_neg h, min_eq_right hle, max_eq_left hle, max_comm]
+    simpa only [ze, qc, zC,
+      qQ, if_neg h, min_eq_right hle, max_eq_left hle, max_comm]
       using unitScorePairLaw_jointNonblocking_le_exp_of_le (hd.1 q.1).2 (hd.1 q.1).1
         (hd.2 q.2).2 (hd.2 q.2).1 hle
 private def pairOmittedWomen (μ ν : Matching n) (m : Fin n) : Finset (Fin n) := {μ m, ν m}
-private def pairUnmarkedRowSum (μ ν : Matching n) (m : Fin n) (y : Fin n → ℝ) : ℝ :=
+private def qk (μ ν : Matching n) (m : Fin n) (y : Fin n → ℝ) : ℝ :=
   ∑ w ∈ Finset.univ \ pairOmittedWomen μ ν m, y w
 private def pairRowLoss (μ ν : Matching n) (m : Fin n) (y : Fin n → ℝ) : ℝ :=
   ∑ w ∈ pairOmittedWomen μ ν m, y w
 theorem pairUnmarkedRowSum_eq_sub (μ ν : Matching n) (m : Fin n) (y : Fin n → ℝ) :
-    pairUnmarkedRowSum μ ν m y = (∑ w, y w) - pairRowLoss μ ν m y := by
-  rw [pairUnmarkedRowSum, pairRowLoss, Finset.sum_sdiff_eq_sub (Finset.subset_univ _)]
+    qk μ ν m y = (∑ w, y w) - pairRowLoss μ ν m y := by
+  rw [qk, pairRowLoss, Finset.sum_sdiff_eq_sub (Finset.subset_univ _)]
 private def jointOffSpouseByRow (μ ν : Matching n) :
-    JointOffSpouseIndex μ ν ≃
+    zb μ ν ≃
       Σ m : Fin n, {w : Fin n // w ∈ Finset.univ \ pairOmittedWomen μ ν m} where
   toFun q := ⟨q.val.1, q.val.2, by
     simpa [JointSpouseCell, pairOmittedWomen, eq_comm] using q.property⟩
@@ -5313,8 +5313,8 @@ private def jointOffSpouseByRow (μ ν : Matching n) :
   left_inv _ := rfl
   right_inv _ := rfl
 private theorem sum_jointOffSpouseIndex (μ ν : Matching n) (f : Fin n → Fin n → ℝ) :
-    (∑ q : JointOffSpouseIndex μ ν, f q.val.1 q.val.2) =
-      ∑ m, pairUnmarkedRowSum μ ν m (f m) := by
+    (∑ q : zb μ ν, f q.val.1 q.val.2) =
+      ∑ m, qk μ ν m (f m) := by
   calc
     _ = ∑ q : Σ m : Fin n, {w : Fin n // w ∈ Finset.univ \ pairOmittedWomen μ ν m},
         f q.1 q.2.val :=
@@ -5326,16 +5326,16 @@ private theorem sum_jointOffSpouseIndex (μ ν : Matching n) (f : Fin n → Fin 
   exact (Finset.sum_subtype (Finset.univ \ pairOmittedWomen μ ν m)
     (fun _ ↦ Iff.rfl) (f m)).symm
 theorem jointOffSpouseScoreLaw_nonblocking_le_rowExp {μ ν : Matching n}
-    {d : JointSpouseScores μ ν} {A B : Finset (Fin n)}
-    (hd : JointSpouseThresholdsUnit d) (ho : d ∈ jointSpouseOrientation A B) :
-    jointOffSpouseScoreLaw μ ν (jointOffSpouseNonblocking d) ≤ ENNReal.ofReal (Real.exp (-
-      ∑ m, (jointBetterMaleScore d m * pairUnmarkedRowSum μ ν m (jointWorseFemaleScore d) +
-        jointMaleScoreGap d m * pairUnmarkedRowSum μ ν m (jointExtraFemaleThreshold d A m)))) := by
-  let e (m w : Fin n) := jointBetterMaleScore d m * jointWorseFemaleScore d w +
-    jointMaleScoreGap d m * jointExtraFemaleThreshold d A m w
+    {d : qE μ ν} {A B : Finset (Fin n)}
+    (hd : zh d) (ho : d ∈ qf A B) :
+    jointOffSpouseScoreLaw μ ν (zF d) ≤ ENNReal.ofReal (Real.exp (-
+      ∑ m, (ze d m * qk μ ν m (qc d) +
+        zC d m * qk μ ν m (qQ d A m)))) := by
+  let e (m w : Fin n) := ze d m * qc d w +
+    zC d m * qQ d A m w
   rw [jointOffSpouseScoreLaw_nonblocking]
   calc
-    _ ≤ ∏ q : JointOffSpouseIndex μ ν, ENNReal.ofReal (Real.exp (-e q.val.1 q.val.2)) :=
+    _ ≤ ∏ q : zb μ ν, ENNReal.ofReal (Real.exp (-e q.val.1 q.val.2)) :=
       Finset.prod_le_prod (fun _ _ => bot_le) fun q _ ↦ jointNonblockingCellAt_mass_le_orientedExp hd ho q.val
     _ = _ := by
       rw [← ENNReal.ofReal_prod_of_nonneg (fun _ _ ↦ (Real.exp_pos _).le), ← Real.exp_sum]
@@ -5344,7 +5344,7 @@ theorem jointOffSpouseScoreLaw_nonblocking_le_rowExp {μ ν : Matching n}
       congr 3
       apply Finset.sum_congr rfl
       intro m _
-      simp only [pairUnmarkedRowSum, e, Finset.sum_add_distrib, Finset.mul_sum]
+      simp only [qk, e, Finset.sum_add_distrib, Finset.mul_sum]
 private theorem pairRowLoss_le_two_scores (μ ν : Matching n) (m : Fin n)
     {y : Fin n → ℝ} (hy : ∀ w, 0 ≤ y w) :
     pairRowLoss μ ν m y ≤ y (μ m) + y (ν m) := by
@@ -5366,73 +5366,73 @@ private theorem pairRowLoss_sum_le (μ ν : Matching n) (I : Finset (Fin n))
       rw [Finset.sum_add_distrib, Equiv.sum_comp μ y, Equiv.sum_comp ν y, two_mul]
 theorem pairLaplace_unmarkedRowSum_product (μ ν : Matching n) (I : Finset (Fin n))
     {y : Fin n → ℝ} (hy : ∀ w, y w ∈ Icc 0 1) :
-    (∏ m ∈ I, pairLaplace (pairUnmarkedRowSum μ ν m y)) ≤
+    (∏ m ∈ I, pairLaplace (qk μ ν m y)) ≤
       Real.exp 24 * pairLaplace (∑ w, y w) ^ I.card := by
   simp_rw [pairUnmarkedRowSum_eq_sub]
   refine pairLaplace_omission_product I _ (fun m _ ↦ Finset.sum_nonneg fun w _ ↦ (hy w).1)
     (fun m _ ↦ ?_) (pairRowLoss_sum_le μ ν I (fun w ↦ (hy w).1))
   have hm := pairRowLoss_le_two_scores μ ν m (fun w ↦ (hy w).1)
   linarith [(hy (μ m)).2, (hy (ν m)).2]
-private def jointBetterFemaleScore {μ ν : Matching n} (d : JointSpouseScores μ ν) (w : Fin n) : ℝ :=
-  min (jointWomanSpouseScoreLeft d w) (jointWomanSpouseScoreRight d w)
-private def jointFemaleScoreGap {μ ν : Matching n} (d : JointSpouseScores μ ν) (w : Fin n) : ℝ :=
-  jointWorseFemaleScore d w - jointBetterFemaleScore d w
-private def jointFemaleAggregate {μ ν : Matching n} (d : JointSpouseScores μ ν) (B : Finset (Fin n)) :
+private def qm {μ ν : Matching n} (d : qE μ ν) (w : Fin n) : ℝ :=
+  min (qL d w) (qJ d w)
+private def qj {μ ν : Matching n} (d : qE μ ν) (w : Fin n) : ℝ :=
+  qc d w - qm d w
+private def qM {μ ν : Matching n} (d : qE μ ν) (B : Finset (Fin n)) :
     ℝ × ℝ × ℝ :=
-  (∑ w, jointBetterFemaleScore d w,
-    ∑ w ∈ B, jointFemaleScoreGap d w,
-    ∑ w ∈ Finset.univ \ B, jointFemaleScoreGap d w)
+  (∑ w, qm d w,
+    ∑ w ∈ B, qj d w,
+    ∑ w ∈ Finset.univ \ B, qj d w)
 private theorem jointFemale_sum_left_right {μ ν : Matching n}
-    {d : JointSpouseScores μ ν} {A B : Finset (Fin n)} (ho : d ∈ jointSpouseOrientation A B) :
-    (∑ w, jointWomanSpouseScoreLeft d w) =
-        (jointFemaleAggregate d B).1 + (jointFemaleAggregate d B).2.1 ∧
-      (∑ w, jointWomanSpouseScoreRight d w) =
-        (jointFemaleAggregate d B).1 + (jointFemaleAggregate d B).2.2 := by
-  have hL (w : Fin n) : jointWomanSpouseScoreLeft d w = jointBetterFemaleScore d w +
-      if w ∈ B then jointFemaleScoreGap d w else 0 := by
+    {d : qE μ ν} {A B : Finset (Fin n)} (ho : d ∈ qf A B) :
+    (∑ w, qL d w) =
+        (qM d B).1 + (qM d B).2.1 ∧
+      (∑ w, qJ d w) =
+        (qM d B).1 + (qM d B).2.2 := by
+  have hL (w : Fin n) : qL d w = qm d w +
+      if w ∈ B then qj d w else 0 := by
     have h := ho.2 w
     by_cases hw : w ∈ B
     · simp only [if_pos hw] at h ⊢
-      simp [jointFemaleScoreGap, jointBetterFemaleScore, jointWorseFemaleScore,
+      simp [qj, qm, qc,
         min_eq_right h, max_eq_left h]
     · simp only [if_neg hw] at h ⊢
-      simp [jointBetterFemaleScore, min_eq_left h]
-  have hR (w : Fin n) : jointWomanSpouseScoreRight d w = jointBetterFemaleScore d w +
-      if w ∈ Finset.univ \ B then jointFemaleScoreGap d w else 0 := by
+      simp [qm, min_eq_left h]
+  have hR (w : Fin n) : qJ d w = qm d w +
+      if w ∈ Finset.univ \ B then qj d w else 0 := by
     have h := ho.2 w
     by_cases hw : w ∈ B
     · simp only [if_pos hw] at h
-      simp [jointBetterFemaleScore, hw, min_eq_right h]
+      simp [qm, hw, min_eq_right h]
     · simp only [if_neg hw] at h
-      simp [jointFemaleScoreGap, jointBetterFemaleScore, jointWorseFemaleScore, hw,
+      simp [qj, qm, qc, hw,
         min_eq_left h, max_eq_right h]
   constructor
   · simp_rw [hL, Finset.sum_add_distrib, ← Finset.sum_filter]
-    simp [jointFemaleAggregate]
+    simp [qM]
   · simp_rw [hR, Finset.sum_add_distrib, ← Finset.sum_filter]
-    simp [jointFemaleAggregate, Finset.sdiff_eq_filter]
-private theorem jointFemale_sum_worse {μ ν : Matching n} (d : JointSpouseScores μ ν)
+    simp [qM, Finset.sdiff_eq_filter]
+private theorem jointFemale_sum_worse {μ ν : Matching n} (d : qE μ ν)
     (B : Finset (Fin n)) :
-    (∑ w, jointWorseFemaleScore d w) =
-      (jointFemaleAggregate d B).1 + (jointFemaleAggregate d B).2.1 +
-        (jointFemaleAggregate d B).2.2 := by
+    (∑ w, qc d w) =
+      (qM d B).1 + (qM d B).2.1 +
+        (qM d B).2.2 := by
   have h (w : Fin n) :
-      jointWorseFemaleScore d w = jointBetterFemaleScore d w + jointFemaleScoreGap d w := by
-    simp [jointFemaleScoreGap]
-  simp only [h, Finset.sum_add_distrib, jointFemaleAggregate]
+      qc d w = qm d w + qj d w := by
+    simp [qj]
+  simp only [h, Finset.sum_add_distrib, qM]
   rw [Finset.sum_sdiff_eq_sub (Finset.subset_univ B)]
   ring
 private noncomputable def pairAggregateLaplace (n u v : ℕ) (s : ℝ × ℝ × ℝ) : ℝ :=
   pairLaplace (s.1 + s.2.1 + s.2.2) ^ n *
     pairLaplace (s.1 + s.2.2) ^ u * pairLaplace (s.1 + s.2.1) ^ v
-theorem pairLaplace_rows_le_aggregate {μ ν : Matching n} {d : JointSpouseScores μ ν}
-    {A B : Finset (Fin n)} (hd : JointSpouseThresholdsUnit d)
-    (ho : d ∈ jointSpouseOrientation A B) (I J : Finset (Fin n)) :
-    (∏ m, pairLaplace (pairUnmarkedRowSum μ ν m (jointWorseFemaleScore d))) *
-        (∏ m ∈ I, pairLaplace (pairUnmarkedRowSum μ ν m (jointWomanSpouseScoreRight d))) *
-        (∏ m ∈ J, pairLaplace (pairUnmarkedRowSum μ ν m (jointWomanSpouseScoreLeft d))) ≤
-      Real.exp 72 * pairAggregateLaplace n I.card J.card (jointFemaleAggregate d B) := by
-  have hW (w : Fin n) : jointWorseFemaleScore d w ∈ Icc 0 1 :=
+theorem pairLaplace_rows_le_aggregate {μ ν : Matching n} {d : qE μ ν}
+    {A B : Finset (Fin n)} (hd : zh d)
+    (ho : d ∈ qf A B) (I J : Finset (Fin n)) :
+    (∏ m, pairLaplace (qk μ ν m (qc d))) *
+        (∏ m ∈ I, pairLaplace (qk μ ν m (qJ d))) *
+        (∏ m ∈ J, pairLaplace (qk μ ν m (qL d))) ≤
+      Real.exp 72 * pairAggregateLaplace n I.card J.card (qM d B) := by
+  have hW (w : Fin n) : qc d w ∈ Icc 0 1 :=
     ⟨(hd.2 w).1.1.trans (le_max_left _ _), max_le (hd.2 w).1.2 (hd.2 w).2.2⟩
   have h₀ := pairLaplace_unmarkedRowSum_product μ ν Finset.univ hW
   have h₁ := pairLaplace_unmarkedRowSum_product μ ν I (fun w ↦ (hd.2 w).2)
@@ -5441,30 +5441,30 @@ theorem pairLaplace_rows_le_aggregate {μ ν : Matching n} {d : JointSpouseScore
   rw [(jointFemale_sum_left_right ho).2] at h₁
   rw [(jointFemale_sum_left_right ho).1] at h₂
   have hle := mul_le_mul
-    (mul_le_mul h₀ h₁ (Finset.prod_nonneg fun _ _ ↦ pairLaplace_nonneg _)
-      (mul_nonneg (Real.exp_pos _).le (pow_nonneg (pairLaplace_nonneg _) _)))
-    h₂ (Finset.prod_nonneg fun _ _ ↦ pairLaplace_nonneg _)
-    (mul_nonneg (mul_nonneg (Real.exp_pos _).le (pow_nonneg (pairLaplace_nonneg _) _))
-      (mul_nonneg (Real.exp_pos _).le (pow_nonneg (pairLaplace_nonneg _) _)))
+    (mul_le_mul h₀ h₁ (Finset.prod_nonneg fun _ _ ↦ zg _)
+      (mul_nonneg (Real.exp_pos _).le (pow_nonneg (zg _) _)))
+    h₂ (Finset.prod_nonneg fun _ _ ↦ zg _)
+    (mul_nonneg (mul_nonneg (Real.exp_pos _).le (pow_nonneg (zg _) _))
+      (mul_nonneg (Real.exp_pos _).le (pow_nonneg (zg _) _)))
   apply hle.trans_eq
   rw [show (72 : ℝ) = 24 + 24 + 24 by norm_num, Real.exp_add, Real.exp_add,
     pairAggregateLaplace]
   ring
 private theorem measurable_jointManSpouseScoreLeft (μ ν : Matching n) (m : Fin n) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ jointManSpouseScoreLeft d m) :=
+    Measurable (fun d : qE μ ν ↦ qY d m) :=
   measurable_fst.comp (measurable_pi_apply _)
 private theorem measurable_jointManSpouseScoreRight (μ ν : Matching n) (m : Fin n) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ jointManSpouseScoreRight d m) :=
+    Measurable (fun d : qE μ ν ↦ qT d m) :=
   measurable_fst.comp (measurable_pi_apply _)
-private theorem measurable_jointWomanSpouseScoreLeft (μ ν : Matching n) (w : Fin n) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ jointWomanSpouseScoreLeft d w) :=
+private theorem zo (μ ν : Matching n) (w : Fin n) :
+    Measurable (fun d : qE μ ν ↦ qL d w) :=
   measurable_snd.comp (measurable_pi_apply _)
-private theorem measurable_jointWomanSpouseScoreRight (μ ν : Matching n) (w : Fin n) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ jointWomanSpouseScoreRight d w) :=
+private theorem zn (μ ν : Matching n) (w : Fin n) :
+    Measurable (fun d : qE μ ν ↦ qJ d w) :=
   measurable_snd.comp (measurable_pi_apply _)
 theorem measurableSet_jointSpouseOrientation (μ ν : Matching n) (A B : Finset (Fin n)) :
-    MeasurableSet (jointSpouseOrientation (μ := μ) (ν := ν) A B) := by
-  unfold jointSpouseOrientation
+    MeasurableSet (qf (μ := μ) (ν := ν) A B) := by
+  unfold qf
   rw [Set.ofPred_and, Set.ofPred_forall, Set.ofPred_forall]
   refine (MeasurableSet.iInter fun m ↦ ?_).inter (MeasurableSet.iInter fun w ↦ ?_)
   · by_cases hm : m ∈ A
@@ -5473,22 +5473,22 @@ theorem measurableSet_jointSpouseOrientation (μ ν : Matching n) (A B : Finset 
     · simpa only [if_neg hm] using measurableSet_le (measurable_jointManSpouseScoreRight μ ν m)
         (measurable_jointManSpouseScoreLeft μ ν m)
   · by_cases hw : w ∈ B
-    · simpa only [if_pos hw] using measurableSet_le (measurable_jointWomanSpouseScoreRight μ ν w)
-        (measurable_jointWomanSpouseScoreLeft μ ν w)
-    · simpa only [if_neg hw] using measurableSet_le (measurable_jointWomanSpouseScoreLeft μ ν w)
-        (measurable_jointWomanSpouseScoreRight μ ν w)
+    · simpa only [if_pos hw] using measurableSet_le (zn μ ν w)
+        (zo μ ν w)
+    · simpa only [if_neg hw] using measurableSet_le (zo μ ν w)
+        (zn μ ν w)
 theorem measurable_jointFemaleAggregate (μ ν : Matching n) (B : Finset (Fin n)) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ jointFemaleAggregate d B) := by
-  have hL := measurable_jointWomanSpouseScoreLeft μ ν
-  have hR := measurable_jointWomanSpouseScoreRight μ ν
-  have hb (w : Fin n) : Measurable (fun d : JointSpouseScores μ ν ↦ jointBetterFemaleScore d w) :=
+    Measurable (fun d : qE μ ν ↦ qM d B) := by
+  have hL := zo μ ν
+  have hR := zn μ ν
+  have hb (w : Fin n) : Measurable (fun d : qE μ ν ↦ qm d w) :=
     (hL w).min (hR w)
-  have hg (w : Fin n) : Measurable (fun d : JointSpouseScores μ ν ↦ jointFemaleScoreGap d w) :=
+  have hg (w : Fin n) : Measurable (fun d : qE μ ν ↦ qj d w) :=
     ((hL w).max (hR w)).sub (hb w)
   exact (Finset.measurable_sum _ fun w _ ↦ hb w).prodMk
     ((Finset.measurable_sum _ fun w _ ↦ hg w).prodMk (Finset.measurable_sum _ fun w _ ↦ hg w))
 theorem ae_jointSpouseThresholdsUnit (μ ν : Matching n) :
-    ∀ᵐ d ∂jointSpouseScoreLaw μ ν, JointSpouseThresholdsUnit d := by
+    ∀ᵐ d ∂jointSpouseScoreLaw μ ν, zh d := by
   have h : ∀ᵐ p ∂unitScorePairLaw, p ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1 := by
     have h₁ : ∀ᵐ t ∂unitScoreLaw, t ∈ Icc (0 : ℝ) 1 := ae_restrict_mem measurableSet_Icc
     exact (Measure.ae_prod_mem_iff_ae_ae_mem (measurableSet_Icc.prod measurableSet_Icc)).mpr
@@ -5500,38 +5500,38 @@ theorem ae_jointSpouseThresholdsUnit (μ ν : Matching n) :
   exact ⟨fun m ↦ ⟨(h ⟨(m, μ m), Or.inl rfl⟩).1, (h ⟨(m, ν m), Or.inr rfl⟩).1⟩,
     fun w ↦ ⟨(h ⟨(μ.symm w, w), Or.inl (μ.apply_symm_apply w)⟩).2,
       (h ⟨(ν.symm w, w), Or.inr (ν.apply_symm_apply w)⟩).2⟩⟩
-private def twoStableOrientationEvent (μ ν : Matching n) (A B : Finset (Fin n)) : Set (ScoreProfile n) :=
-  {x | IsScoreStable x μ ∧ IsScoreStable x ν ∧
-    (splitTwoMatchingScores μ ν x).1 ∈ jointSpouseOrientation A B}
-private noncomputable def orientedPairRowExp {μ ν : Matching n} (d : JointSpouseScores μ ν)
+private def zE (μ ν : Matching n) (A B : Finset (Fin n)) : Set (qA n) :=
+  {x | qi x μ ∧ qi x ν ∧
+    (qN μ ν x).1 ∈ qf A B}
+private noncomputable def orientedPairRowExp {μ ν : Matching n} (d : qE μ ν)
     (A : Finset (Fin n)) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-
-    ∑ m, (jointBetterMaleScore d m * pairUnmarkedRowSum μ ν m (jointWorseFemaleScore d) +
-      jointMaleScoreGap d m * pairUnmarkedRowSum μ ν m (jointExtraFemaleThreshold d A m))))
+    ∑ m, (ze d m * qk μ ν m (qc d) +
+      zC d m * qk μ ν m (qQ d A m))))
 theorem continuousScoreLaw_lintegral_twoStableOrientation_le_rowExp (μ ν : Matching n)
     (A B : Finset (Fin n)) {g : ℝ × ℝ × ℝ → ℝ≥0∞} (hg : Measurable g) :
-    (∫⁻ x in twoStableOrientationEvent μ ν A B,
-      g (jointFemaleAggregate (splitTwoMatchingScores μ ν x).1 B) ∂continuousScoreLaw n) ≤
-      ∫⁻ d in jointSpouseOrientation A B, g (jointFemaleAggregate d B) * orientedPairRowExp d A
+    (∫⁻ x in zE μ ν A B,
+      g (qM (qN μ ν x).1 B) ∂continuousScoreLaw n) ≤
+      ∫⁻ d in qf A B, g (qM d B) * orientedPairRowExp d A
         ∂jointSpouseScoreLaw μ ν := by
-  let f (x : ScoreProfile n) := g (jointFemaleAggregate (splitTwoMatchingScores μ ν x).1 B)
+  let f (x : qA n) := g (qM (qN μ ν x).1 B)
   have hf : Measurable f := hg.comp ((measurable_jointFemaleAggregate μ ν B).comp
-    (measurable_fst.comp (splitTwoMatchingScores μ ν).measurable))
-  let C := jointSpouseOrientation (μ := μ) (ν := ν) A B
+    (measurable_fst.comp (qN μ ν).measurable))
+  let C := qf (μ := μ) (ν := ν) A B
   have hC : MeasurableSet C := measurableSet_jointSpouseOrientation μ ν A B
   change (∫⁻ x in _, f x ∂continuousScoreLaw n) ≤ _
-  rw [twoStableOrientationEvent, continuousScoreLaw_lintegral_twoStable μ ν hC hf]
-  have heq (d : JointSpouseScores μ ν) :
-      (∫⁻ v, f ((splitTwoMatchingScores μ ν).symm (d, v))
+  rw [zE, continuousScoreLaw_lintegral_twoStable μ ν hC hf]
+  have heq (d : qE μ ν) :
+      (∫⁻ v, f ((qN μ ν).symm (d, v))
         ∂(Measure.pi (jointOffSpouseCellLaw d))) =
-      g (jointFemaleAggregate d B) *
-        jointOffSpouseScoreLaw μ ν (jointOffSpouseNonblocking d) := by
+      g (qM d B) *
+        jointOffSpouseScoreLaw μ ν (zF d) := by
     simp only [f, MeasurableEquiv.apply_symm_apply, lintegral_const]
     rw [← jointOffSpouseScoreLaw_restrict_nonblocking, Measure.restrict_apply_univ]
   simp_rw [heq]
   calc
-    _ ≤ ∫⁻ d in C, g (jointFemaleAggregate d B) *
-        jointOffSpouseScoreLaw μ ν (jointOffSpouseNonblocking d) ∂jointSpouseScoreLaw μ ν :=
+    _ ≤ ∫⁻ d in C, g (qM d B) *
+        jointOffSpouseScoreLaw μ ν (zF d) ∂jointSpouseScoreLaw μ ν :=
       lintegral_mono_set Set.inter_subset_left
     _ ≤ _ := by
       apply lintegral_mono_ae
@@ -5613,7 +5613,7 @@ private theorem pairUnitArrayLaw_lintegral_exp_sum {α : Type*} [Fintype α] (r 
   rw [ProbabilityTheory.lintegral_prod_eq_prod_lintegral_of_indepFun Finset.univ _
     (ProbabilityTheory.iIndepFun_pi fun i ↦ (hk i).aemeasurable)
     (fun i ↦ (hk i).comp (measurable_pi_apply i))]
-  rw [ENNReal.ofReal_prod_of_nonneg (fun _ _ ↦ pairLaplace_nonneg _)]
+  rw [ENNReal.ofReal_prod_of_nonneg (fun _ _ ↦ zg _)]
   exact Finset.prod_congr rfl fun i _ ↦ hcoord i
 theorem pairUnitArrayLaw_lintegral_exp_sums {ι κ : Type*} [Fintype ι] [Fintype κ]
     (a : ι → ℝ) (b : κ → ℝ) :
@@ -5627,39 +5627,39 @@ theorem pairUnitArrayLaw_lintegral_exp_sums {ι κ : Type*} [Fintype ι] [Fintyp
   simp_rw [heq]
   rw [lintegral_prod_mul (measurable_pairExpSum a).aemeasurable (measurable_pairExpSum b).aemeasurable,
     pairUnitArrayLaw_lintegral_exp_sum, pairUnitArrayLaw_lintegral_exp_sum, ENNReal.ofReal_mul]
-  exact Finset.prod_nonneg fun _ _ ↦ pairLaplace_nonneg _
-private abbrev PairMovedMan (μ ν : Matching n) := {m : Fin n // μ m ≠ ν m}
-private def pairBetterSpouseCell (μ ν : Matching n) (A : Finset (Fin n))
-    (m : Fin n) : JointSpouseIndex μ ν :=
+  exact Finset.prod_nonneg fun _ _ ↦ zg _
+private abbrev qw (μ ν : Matching n) := {m : Fin n // μ m ≠ ν m}
+private def qz (μ ν : Matching n) (A : Finset (Fin n))
+    (m : Fin n) : qr μ ν :=
   if m ∈ A then ⟨(m, μ m), Or.inl rfl⟩ else ⟨(m, ν m), Or.inr rfl⟩
-private def pairWorseSpouseCell (μ ν : Matching n) (A : Finset (Fin n))
-    (m : Fin n) : JointSpouseIndex μ ν :=
+private def zW (μ ν : Matching n) (A : Finset (Fin n))
+    (m : Fin n) : qr μ ν :=
   if m ∈ A then ⟨(m, ν m), Or.inr rfl⟩ else ⟨(m, μ m), Or.inl rfl⟩
 private theorem pairBetterSpouseCell_row (μ ν : Matching n) (A : Finset (Fin n)) (m : Fin n) :
-    (pairBetterSpouseCell μ ν A m).val.1 = m := by
-  unfold pairBetterSpouseCell
+    (qz μ ν A m).val.1 = m := by
+  unfold qz
   split <;> rfl
 private theorem pairWorseSpouseCell_row (μ ν : Matching n) (A : Finset (Fin n)) (m : Fin n) :
-    (pairWorseSpouseCell μ ν A m).val.1 = m := by
-  unfold pairWorseSpouseCell
+    (zW μ ν A m).val.1 = m := by
+  unfold zW
   split <;> rfl
 private theorem pairBetterSpouseCell_ne_worse (μ ν : Matching n) (A : Finset (Fin n))
     {m : Fin n} (hm : μ m ≠ ν m) :
-    pairBetterSpouseCell μ ν A m ≠ pairWorseSpouseCell μ ν A m := by
+    qz μ ν A m ≠ zW μ ν A m := by
   by_cases hA : m ∈ A
   · intro h
-    have h' := congrArg (fun q : JointSpouseIndex μ ν ↦ q.val.2) h
-    exact hm (by simpa [pairBetterSpouseCell, pairWorseSpouseCell, hA] using h')
+    have h' := congrArg (fun q : qr μ ν ↦ q.val.2) h
+    exact hm (by simpa [qz, zW, hA] using h')
   · intro h
-    have h' := congrArg (fun q : JointSpouseIndex μ ν ↦ q.val.2) h
-    exact hm (by simpa [pairBetterSpouseCell, pairWorseSpouseCell, hA, eq_comm] using h')
+    have h' := congrArg (fun q : qr μ ν ↦ q.val.2) h
+    exact hm (by simpa [qz, zW, hA, eq_comm] using h')
 private noncomputable def pairSpouseCellByRow (μ ν : Matching n) (A : Finset (Fin n)) :
-    (Fin n ⊕ PairMovedMan μ ν) ≃ JointSpouseIndex μ ν := by
-  let F : Fin n ⊕ PairMovedMan μ ν → JointSpouseIndex μ ν :=
-    Sum.elim (pairBetterSpouseCell μ ν A) (fun m ↦ pairWorseSpouseCell μ ν A m.val)
+    (Fin n ⊕ qw μ ν) ≃ qr μ ν := by
+  let F : Fin n ⊕ qw μ ν → qr μ ν :=
+    Sum.elim (qz μ ν A) (fun m ↦ zW μ ν A m.val)
   refine Equiv.ofBijective F ⟨?_, ?_⟩
   · intro i j hij
-    have h := congrArg (fun q : JointSpouseIndex μ ν ↦ q.val.1) hij
+    have h := congrArg (fun q : qr μ ν ↦ q.val.1) hij
     rcases i with i | i <;> rcases j with j | j
     · simpa only [F, Sum.elim_inl, pairBetterSpouseCell_row, Sum.inl.injEq] using h
     · have h' : i = j.val := by
@@ -5679,18 +5679,18 @@ private noncomputable def pairSpouseCellByRow (μ ν : Matching n) (A : Finset (
     rcases hw with (h : μ m = w) | (h : ν m = w)
     · subst w
       by_cases hm : m ∈ A
-      · exact ⟨.inl m, by simp [F, pairBetterSpouseCell, hm]⟩
+      · exact ⟨.inl m, by simp [F, qz, hm]⟩
       · by_cases heq : μ m = ν m
-        · exact ⟨.inl m, by simp [F, pairBetterSpouseCell, hm, heq]⟩
-        · exact ⟨.inr ⟨m, heq⟩, by simp [F, pairWorseSpouseCell, hm]⟩
+        · exact ⟨.inl m, by simp [F, qz, hm, heq]⟩
+        · exact ⟨.inr ⟨m, heq⟩, by simp [F, zW, hm]⟩
     · subst w
       by_cases hm : m ∈ A
       · by_cases heq : μ m = ν m
-        · exact ⟨.inl m, by simp [F, pairBetterSpouseCell, hm, heq]⟩
-        · exact ⟨.inr ⟨m, heq⟩, by simp [F, pairWorseSpouseCell, hm]⟩
-      · exact ⟨.inl m, by simp [F, pairBetterSpouseCell, hm]⟩
+        · exact ⟨.inl m, by simp [F, qz, hm, heq]⟩
+        · exact ⟨.inr ⟨m, heq⟩, by simp [F, zW, hm]⟩
+      · exact ⟨.inl m, by simp [F, qz, hm]⟩
 private def pairSpouseCellTranspose (μ ν : Matching n) :
-    JointSpouseIndex μ.symm ν.symm ≃ JointSpouseIndex μ ν where
+    qr μ.symm ν.symm ≃ qr μ ν where
   toFun q := ⟨q.val.swap, by
     rcases q.property with h | h
     · exact Or.inl ((μ.symm_apply_eq).mp h).symm
@@ -5701,98 +5701,98 @@ private def pairSpouseCellTranspose (μ ν : Matching n) :
     · exact Or.inr ((ν.symm_apply_eq).mpr h.symm)⟩
   left_inv _ := rfl
   right_inv _ := rfl
-private abbrev PairMovedWoman (μ ν : Matching n) := PairMovedMan μ.symm ν.symm
+private abbrev qd (μ ν : Matching n) := qw μ.symm ν.symm
 private noncomputable def pairSpouseCellByColumn (μ ν : Matching n) (B : Finset (Fin n)) :
-    (Fin n ⊕ PairMovedWoman μ ν) ≃ JointSpouseIndex μ ν :=
+    (Fin n ⊕ qd μ ν) ≃ qr μ ν :=
   (pairSpouseCellByRow μ.symm ν.symm (Finset.univ \ B)).trans (pairSpouseCellTranspose μ ν)
-private abbrev PairOrderedSpouseArrays (n : ℕ) (κ : Type*) := (Fin n → ℝ) × (κ → ℝ)
+private abbrev qZ (n : ℕ) (κ : Type*) := (Fin n → ℝ) × (κ → ℝ)
 private noncomputable def pairSplitSpouseScores (μ ν : Matching n) (A B : Finset (Fin n)) :
-    JointSpouseScores μ ν ≃ᵐ
-      PairOrderedSpouseArrays n (PairMovedMan μ ν) ×
-        PairOrderedSpouseArrays n (PairMovedWoman μ ν) :=
-  let J := JointSpouseIndex μ ν
+    qE μ ν ≃ᵐ
+      qZ n (qw μ ν) ×
+        qZ n (qd μ ν) :=
+  let J := qr μ ν
   (MeasurableEquiv.arrowProdEquivProdArrow ℝ ℝ J).trans <|
     ((MeasurableEquiv.arrowCongr' (pairSpouseCellByRow μ ν A).symm (.refl ℝ)).trans
       (MeasurableEquiv.sumPiEquivProdPi fun _ ↦ ℝ)).prodCongr
     ((MeasurableEquiv.arrowCongr' (pairSpouseCellByColumn μ ν B).symm (.refl ℝ)).trans
       (MeasurableEquiv.sumPiEquivProdPi fun _ ↦ ℝ))
 private noncomputable def pairOrderedSpouseLaw (n : ℕ) (κ : Type*) [Fintype κ] :
-    Measure (PairOrderedSpouseArrays n κ) :=
+    Measure (qZ n κ) :=
   (pairUnitArrayLaw (Fin n)).prod (pairUnitArrayLaw κ)
 private instance (n : ℕ) (κ : Type*) [Fintype κ] : IsProbabilityMeasure (pairOrderedSpouseLaw n κ) :=
   inferInstanceAs (IsProbabilityMeasure ((pairUnitArrayLaw (Fin n)).prod (pairUnitArrayLaw κ)))
 theorem measurePreserving_pairSplitSpouseScores (μ ν : Matching n) (A B : Finset (Fin n)) :
     MeasurePreserving (pairSplitSpouseScores μ ν A B) (jointSpouseScoreLaw μ ν)
-      ((pairOrderedSpouseLaw n (PairMovedMan μ ν)).prod
-        (pairOrderedSpouseLaw n (PairMovedWoman μ ν))) := by
-  let J := JointSpouseIndex μ ν
+      ((pairOrderedSpouseLaw n (qw μ ν)).prod
+        (pairOrderedSpouseLaw n (qd μ ν))) := by
+  let J := qr μ ν
   have hM := (measurePreserving_sumPiEquivProdPi
-    (fun _ : Fin n ⊕ PairMovedMan μ ν ↦ unitScoreLaw)).comp
+    (fun _ : Fin n ⊕ qw μ ν ↦ unitScoreLaw)).comp
       (measurePreserving_arrowCongr' (fun _ ↦ unitScoreLaw)
-        (fun _ : Fin n ⊕ PairMovedMan μ ν ↦ unitScoreLaw)
+        (fun _ : Fin n ⊕ qw μ ν ↦ unitScoreLaw)
         (pairSpouseCellByRow μ ν A).symm (.refl ℝ) (fun _ ↦ MeasurePreserving.id _))
   have hW := (measurePreserving_sumPiEquivProdPi
-    (fun _ : Fin n ⊕ PairMovedWoman μ ν ↦ unitScoreLaw)).comp
+    (fun _ : Fin n ⊕ qd μ ν ↦ unitScoreLaw)).comp
       (measurePreserving_arrowCongr' (fun _ ↦ unitScoreLaw)
-        (fun _ : Fin n ⊕ PairMovedWoman μ ν ↦ unitScoreLaw)
+        (fun _ : Fin n ⊕ qd μ ν ↦ unitScoreLaw)
         (pairSpouseCellByColumn μ ν B).symm (.refl ℝ) (fun _ ↦ MeasurePreserving.id _))
   exact (hM.prod hW).comp (measurePreserving_arrowProdEquivProdArrow ℝ ℝ J
     (fun _ ↦ unitScoreLaw) (fun _ ↦ unitScoreLaw))
 theorem pairSplitSpouseScores_male_first (μ ν : Matching n) (A B : Finset (Fin n))
-    (d : JointSpouseScores μ ν) (m : Fin n) :
+    (d : qE μ ν) (m : Fin n) :
     (pairSplitSpouseScores μ ν A B d).1.1 m =
-      if m ∈ A then jointManSpouseScoreLeft d m else jointManSpouseScoreRight d m := by
-  change (d (pairBetterSpouseCell μ ν A m)).1 = _
-  by_cases h : m ∈ A <;> simp [pairBetterSpouseCell, h, jointManSpouseScoreLeft,
-    jointManSpouseScoreRight]
+      if m ∈ A then qY d m else qT d m := by
+  change (d (qz μ ν A m)).1 = _
+  by_cases h : m ∈ A <;> simp [qz, h, qY,
+    qT]
 theorem pairSplitSpouseScores_male_second (μ ν : Matching n) (A B : Finset (Fin n))
-    (d : JointSpouseScores μ ν) (m : PairMovedMan μ ν) :
+    (d : qE μ ν) (m : qw μ ν) :
     (pairSplitSpouseScores μ ν A B d).1.2 m =
-      if m.val ∈ A then jointManSpouseScoreRight d m.val else jointManSpouseScoreLeft d m.val := by
-  change (d (pairWorseSpouseCell μ ν A m.val)).1 = _
-  by_cases h : m.val ∈ A <;> simp [pairWorseSpouseCell, h, jointManSpouseScoreLeft,
-    jointManSpouseScoreRight]
-theorem pairSplitSpouseScores_female_first (μ ν : Matching n) (A B : Finset (Fin n))
-    (d : JointSpouseScores μ ν) (w : Fin n) :
+      if m.val ∈ A then qT d m.val else qY d m.val := by
+  change (d (zW μ ν A m.val)).1 = _
+  by_cases h : m.val ∈ A <;> simp [zW, h, qY,
+    qT]
+theorem zf (μ ν : Matching n) (A B : Finset (Fin n))
+    (d : qE μ ν) (w : Fin n) :
     (pairSplitSpouseScores μ ν A B d).2.1 w =
-      if w ∈ B then jointWomanSpouseScoreRight d w else jointWomanSpouseScoreLeft d w := by
+      if w ∈ B then qJ d w else qL d w := by
   change (d (pairSpouseCellTranspose μ ν
-    (pairBetterSpouseCell μ.symm ν.symm (Finset.univ \ B) w))).2 = _
-  by_cases h : w ∈ B <;> simp [pairBetterSpouseCell, h, pairSpouseCellTranspose,
-    jointWomanSpouseScoreLeft, jointWomanSpouseScoreRight]
-theorem pairSplitSpouseScores_female_second (μ ν : Matching n) (A B : Finset (Fin n))
-    (d : JointSpouseScores μ ν) (w : PairMovedWoman μ ν) :
+    (qz μ.symm ν.symm (Finset.univ \ B) w))).2 = _
+  by_cases h : w ∈ B <;> simp [qz, h, pairSpouseCellTranspose,
+    qL, qJ]
+theorem zd (μ ν : Matching n) (A B : Finset (Fin n))
+    (d : qE μ ν) (w : qd μ ν) :
     (pairSplitSpouseScores μ ν A B d).2.2 w =
-      if w.val ∈ B then jointWomanSpouseScoreLeft d w.val else jointWomanSpouseScoreRight d w.val := by
+      if w.val ∈ B then qL d w.val else qJ d w.val := by
   change (d (pairSpouseCellTranspose μ ν
-    (pairWorseSpouseCell μ.symm ν.symm (Finset.univ \ B) w.val))).2 = _
-  by_cases h : w.val ∈ B <;> simp [pairWorseSpouseCell, h, pairSpouseCellTranspose,
-    jointWomanSpouseScoreLeft, jointWomanSpouseScoreRight]
-private def pairOrderedArraySet {κ : Type*} (owner : κ → Fin n) :
-    Set (PairOrderedSpouseArrays n κ) :=
+    (zW μ.symm ν.symm (Finset.univ \ B) w.val))).2 = _
+  by_cases h : w.val ∈ B <;> simp [zW, h, pairSpouseCellTranspose,
+    qL, qJ]
+private def qy {κ : Type*} (owner : κ → Fin n) :
+    Set (qZ n κ) :=
   {p | ∀ j, p.1 (owner j) ≤ p.2 j}
 private theorem measurableSet_pairOrderedArraySet {κ : Type*} [Fintype κ]
-    (owner : κ → Fin n) : MeasurableSet (pairOrderedArraySet owner) := by
-  unfold pairOrderedArraySet
+    (owner : κ → Fin n) : MeasurableSet (qy owner) := by
+  unfold qy
   rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun _ ↦ measurableSet_le
     ((measurable_pi_apply _).comp measurable_fst) ((measurable_pi_apply _).comp measurable_snd)
-private theorem jointWomanSpouseScoreLeft_eq_right {μ ν : Matching n} (d : JointSpouseScores μ ν)
+private theorem qs {μ ν : Matching n} (d : qE μ ν)
     {w : Fin n} (hw : μ.symm w = ν.symm w) :
-    jointWomanSpouseScoreLeft d w = jointWomanSpouseScoreRight d w := by
-  unfold jointWomanSpouseScoreLeft jointWomanSpouseScoreRight
-  exact congrArg (fun q : JointSpouseIndex μ ν ↦ (d q).2)
+    qL d w = qJ d w := by
+  unfold qL qJ
+  exact congrArg (fun q : qr μ ν ↦ (d q).2)
     (Subtype.ext (Prod.ext hw rfl))
-private theorem jointSpouseOrientation_iff_pairOrdered {μ ν : Matching n}
-    (A B : Finset (Fin n)) (d : JointSpouseScores μ ν) :
-    d ∈ jointSpouseOrientation A B ↔
+private theorem zj {μ ν : Matching n}
+    (A B : Finset (Fin n)) (d : qE μ ν) :
+    d ∈ qf A B ↔
       (pairSplitSpouseScores μ ν A B d).1 ∈
-        pairOrderedArraySet (fun m : PairMovedMan μ ν ↦ m.val) ∧
+        qy (fun m : qw μ ν ↦ m.val) ∧
       (pairSplitSpouseScores μ ν A B d).2 ∈
-        pairOrderedArraySet (fun w : PairMovedWoman μ ν ↦ w.val) := by
+        qy (fun w : qd μ ν ↦ w.val) := by
   change (_ ∧ _) ↔ (_ ∧ _)
   apply and_congr
-  · change (∀ m, _) ↔ ∀ m : PairMovedMan μ ν, _
+  · change (∀ m, _) ↔ ∀ m : qw μ ν, _
     simp only [pairSplitSpouseScores_male_first, pairSplitSpouseScores_male_second]
     constructor
     · intro h m
@@ -5803,68 +5803,68 @@ private theorem jointSpouseOrientation_iff_pairOrdered {μ ν : Matching n}
       · by_cases hm : m ∈ A
         · simpa only [if_pos hm] using h ⟨m, hne⟩
         · simpa only [if_neg hm] using h ⟨m, hne⟩
-  · change (∀ w, _) ↔ ∀ w : PairMovedWoman μ ν, _
-    simp only [pairSplitSpouseScores_female_first, pairSplitSpouseScores_female_second]
+  · change (∀ w, _) ↔ ∀ w : qd μ ν, _
+    simp only [zf, zd]
     constructor
     · intro h w
       by_cases hw : w.val ∈ B <;> simpa only [hw, ite_true, ite_false] using h w.val
     · intro h w
       by_cases hne : μ.symm w = ν.symm w
-      · simp [jointWomanSpouseScoreLeft_eq_right d hne]
+      · simp [qs d hne]
       · by_cases hw : w ∈ B
         · simpa only [if_pos hw] using h ⟨w, hne⟩
         · simpa only [if_neg hw] using h ⟨w, hne⟩
 private theorem jointBetterMaleScore_pairSplit {μ ν : Matching n}
-    {A B : Finset (Fin n)} {d : JointSpouseScores μ ν} (ho : d ∈ jointSpouseOrientation A B)
+    {A B : Finset (Fin n)} {d : qE μ ν} (ho : d ∈ qf A B)
     (m : Fin n) :
-    jointBetterMaleScore d m = (pairSplitSpouseScores μ ν A B d).1.1 m := by
+    ze d m = (pairSplitSpouseScores μ ν A B d).1.1 m := by
   have h := ho.1 m
-  rw [pairSplitSpouseScores_male_first, jointBetterMaleScore]
+  rw [pairSplitSpouseScores_male_first, ze]
   by_cases hm : m ∈ A
   · simp only [if_pos hm] at h ⊢
     exact min_eq_left h
   · simp only [if_neg hm] at h ⊢
     exact min_eq_right h
 private theorem jointMaleScoreGap_pairSplit {μ ν : Matching n}
-    {A B : Finset (Fin n)} {d : JointSpouseScores μ ν} (ho : d ∈ jointSpouseOrientation A B)
-    (m : PairMovedMan μ ν) :
-    jointMaleScoreGap d m.val =
+    {A B : Finset (Fin n)} {d : qE μ ν} (ho : d ∈ qf A B)
+    (m : qw μ ν) :
+    zC d m.val =
       (pairSplitSpouseScores μ ν A B d).1.2 m - (pairSplitSpouseScores μ ν A B d).1.1 m.val := by
   have h := ho.1 m.val
-  rw [jointMaleScoreGap, jointBetterMaleScore_pairSplit ho, pairSplitSpouseScores_male_second]
+  rw [zC, jointBetterMaleScore_pairSplit ho, pairSplitSpouseScores_male_second]
   by_cases hm : m.val ∈ A
   · simp only [if_pos hm] at h ⊢
     rw [max_eq_right h]
   · simp only [if_neg hm] at h ⊢
     rw [max_eq_left h]
 private theorem jointMaleScoreGap_common {μ ν : Matching n}
-    (d : JointSpouseScores μ ν) {m : Fin n} (hm : μ m = ν m) : jointMaleScoreGap d m = 0 := by
-  simp [jointMaleScoreGap, jointBetterMaleScore, jointManSpouseScoreLeft_eq_right d hm]
-private theorem jointWomanSpouseScores_inverse_congr {μ ν : Matching n}
-    (A B : Finset (Fin n)) (p q : PairOrderedSpouseArrays n (PairMovedMan μ ν))
-    (y : PairOrderedSpouseArrays n (PairMovedWoman μ ν)) (w : Fin n) :
+    (d : qE μ ν) {m : Fin n} (hm : μ m = ν m) : zC d m = 0 := by
+  simp [zC, ze, jointManSpouseScoreLeft_eq_right d hm]
+private theorem zp {μ ν : Matching n}
+    (A B : Finset (Fin n)) (p q : qZ n (qw μ ν))
+    (y : qZ n (qd μ ν)) (w : Fin n) :
     let d := (pairSplitSpouseScores μ ν A B).symm (p, y)
     let d' := (pairSplitSpouseScores μ ν A B).symm (q, y)
-    jointWomanSpouseScoreLeft d w = jointWomanSpouseScoreLeft d' w ∧
-      jointWomanSpouseScoreRight d w = jointWomanSpouseScoreRight d' w := by
+    qL d w = qL d' w ∧
+      qJ d w = qJ d' w := by
   let e := pairSplitSpouseScores μ ν A B
   let d := e.symm (p, y)
   let d' := e.symm (q, y)
-  have h₁ := pairSplitSpouseScores_female_first μ ν A B d w
-  have h₁' := pairSplitSpouseScores_female_first μ ν A B d' w
+  have h₁ := zf μ ν A B d w
+  have h₁' := zf μ ν A B d' w
   change (e (e.symm (p, y))).2.1 w = _ at h₁
   change (e (e.symm (q, y))).2.1 w = _ at h₁'
   rw [MeasurableEquiv.apply_symm_apply] at h₁ h₁'
   by_cases hw : μ.symm w = ν.symm w
-  · rw [jointWomanSpouseScoreLeft_eq_right d hw] at h₁
-    rw [jointWomanSpouseScoreLeft_eq_right d' hw] at h₁'
+  · rw [qs d hw] at h₁
+    rw [qs d' hw] at h₁'
     simp only [ite_self] at h₁ h₁'
-    exact ⟨(jointWomanSpouseScoreLeft_eq_right d hw).trans
-      (h₁.symm.trans (h₁'.trans (jointWomanSpouseScoreLeft_eq_right d' hw).symm)),
+    exact ⟨(qs d hw).trans
+      (h₁.symm.trans (h₁'.trans (qs d' hw).symm)),
       h₁.symm.trans h₁'⟩
-  · let j : PairMovedWoman μ ν := ⟨w, hw⟩
-    have h₂ := pairSplitSpouseScores_female_second μ ν A B d j
-    have h₂' := pairSplitSpouseScores_female_second μ ν A B d' j
+  · let j : qd μ ν := ⟨w, hw⟩
+    have h₂ := zd μ ν A B d j
+    have h₂' := zd μ ν A B d' j
     change (e (e.symm (p, y))).2.2 j = _ at h₂
     change (e (e.symm (q, y))).2.2 j = _ at h₂'
     rw [MeasurableEquiv.apply_symm_apply] at h₂ h₂'
@@ -5873,39 +5873,39 @@ private theorem jointWomanSpouseScores_inverse_congr {μ ν : Matching n}
       exact ⟨h₂.symm.trans h₂', h₁.symm.trans h₁'⟩
     · simp only [j, if_neg hB] at h₁ h₁' h₂ h₂'
       exact ⟨h₁.symm.trans h₁', h₂.symm.trans h₂'⟩
-private theorem sum_jointMaleScoreGap {μ ν : Matching n} (d : JointSpouseScores μ ν)
+private theorem sum_jointMaleScoreGap {μ ν : Matching n} (d : qE μ ν)
     (f : Fin n → ℝ) :
-    (∑ m, jointMaleScoreGap d m * f m) =
-      ∑ m : PairMovedMan μ ν, jointMaleScoreGap d m.val * f m.val := by
-  have h (m : Fin n) : jointMaleScoreGap d m * f m =
-      if μ m ≠ ν m then jointMaleScoreGap d m * f m else 0 := by
+    (∑ m, zC d m * f m) =
+      ∑ m : qw μ ν, zC d m.val * f m.val := by
+  have h (m : Fin n) : zC d m * f m =
+      if μ m ≠ ν m then zC d m * f m else 0 := by
     by_cases hm : μ m = ν m
     · simp [hm, jointMaleScoreGap_common d hm]
     · simp [hm]
   calc
-    _ = ∑ m, if μ m ≠ ν m then jointMaleScoreGap d m * f m else 0 :=
+    _ = ∑ m, if μ m ≠ ν m then zC d m * f m else 0 :=
       Finset.sum_congr rfl fun m _ ↦ h m
     _ = _ := by
       rw [← Finset.sum_filter]
-      exact Finset.sum_subtype _ (by simp) (fun m ↦ jointMaleScoreGap d m * f m)
+      exact Finset.sum_subtype _ (by simp) (fun m ↦ zC d m * f m)
 private theorem pairOrderedSpouseLaw_inner_le {μ ν : Matching n}
-    (A B : Finset (Fin n)) (y : PairOrderedSpouseArrays n (PairMovedWoman μ ν))
-    (hy : y ∈ pairOrderedArraySet (fun w : PairMovedWoman μ ν ↦ w.val)) :
+    (A B : Finset (Fin n)) (y : qZ n (qd μ ν))
+    (hy : y ∈ qy (fun w : qd μ ν ↦ w.val)) :
     let e := pairSplitSpouseScores μ ν A B
     let d₀ := e.symm ((fun _ ↦ 0, fun _ ↦ 0), y)
-    let a m := pairUnmarkedRowSum μ ν m (jointWorseFemaleScore d₀)
-    let b (m : PairMovedMan μ ν) :=
-      pairUnmarkedRowSum μ ν m.val (jointExtraFemaleThreshold d₀ A m.val)
-    (∫⁻ p in pairOrderedArraySet (fun m : PairMovedMan μ ν ↦ m.val),
-      orientedPairRowExp (e.symm (p, y)) A ∂pairOrderedSpouseLaw n (PairMovedMan μ ν)) ≤
+    let a m := qk μ ν m (qc d₀)
+    let b (m : qw μ ν) :=
+      qk μ ν m.val (qQ d₀ A m.val)
+    (∫⁻ p in qy (fun m : qw μ ν ↦ m.val),
+      orientedPairRowExp (e.symm (p, y)) A ∂pairOrderedSpouseLaw n (qw μ ν)) ≤
       ENNReal.ofReal ((∏ m, pairLaplace (a m)) * ∏ m, pairLaplace (b m)) := by
   dsimp only
   let e := pairSplitSpouseScores μ ν A B
   let d₀ := e.symm ((fun _ ↦ 0, fun _ ↦ 0), y)
-  let a m := pairUnmarkedRowSum μ ν m (jointWorseFemaleScore d₀)
-  let b (m : PairMovedMan μ ν) :=
-    pairUnmarkedRowSum μ ν m.val (jointExtraFemaleThreshold d₀ A m.val)
-  let f (p : PairOrderedSpouseArrays n (PairMovedMan μ ν)) :=
+  let a m := qk μ ν m (qc d₀)
+  let b (m : qw μ ν) :=
+    qk μ ν m.val (qQ d₀ A m.val)
+  let f (p : qZ n (qw μ ν)) :=
     ENNReal.ofReal (Real.exp (-(∑ m, p.1 m * a m) - ∑ m, p.2 m * b m))
   have hf : Measurable f := by
     unfold f
@@ -5913,23 +5913,23 @@ private theorem pairOrderedSpouseLaw_inner_le {μ ν : Matching n}
       (Measurable.neg ?_) ?_))
     · exact Finset.measurable_sum _ fun _ _ ↦ ((measurable_pi_apply _).comp measurable_fst).mul_const _
     · exact Finset.measurable_sum _ fun _ _ ↦ ((measurable_pi_apply _).comp measurable_snd).mul_const _
-  have hchange : (∫⁻ p in pairOrderedArraySet (fun m : PairMovedMan μ ν ↦ m.val),
-      orientedPairRowExp (e.symm (p, y)) A ∂pairOrderedSpouseLaw n (PairMovedMan μ ν)) =
-      ∫⁻ p in pairOrderedArraySet (fun m : PairMovedMan μ ν ↦ m.val),
-        f (p.1, fun m ↦ p.2 m - p.1 m.val) ∂pairOrderedSpouseLaw n (PairMovedMan μ ν) := by
+  have hchange : (∫⁻ p in qy (fun m : qw μ ν ↦ m.val),
+      orientedPairRowExp (e.symm (p, y)) A ∂pairOrderedSpouseLaw n (qw μ ν)) =
+      ∫⁻ p in qy (fun m : qw μ ν ↦ m.val),
+        f (p.1, fun m ↦ p.2 m - p.1 m.val) ∂pairOrderedSpouseLaw n (qw μ ν) := by
     apply setLIntegral_congr_fun (measurableSet_pairOrderedArraySet _)
     intro p hp
     let d := e.symm (p, y)
-    have ho : d ∈ jointSpouseOrientation A B := (jointSpouseOrientation_iff_pairOrdered A B d).mpr
+    have ho : d ∈ qf A B := (zj A B d).mpr
       (by simpa only [d, e, MeasurableEquiv.apply_symm_apply] using And.intro hp hy)
-    have hW : jointWorseFemaleScore d = jointWorseFemaleScore d₀ := by
+    have hW : qc d = qc d₀ := by
       funext w
-      have h := jointWomanSpouseScores_inverse_congr A B p (fun _ ↦ 0, fun _ ↦ 0) y w
+      have h := zp A B p (fun _ ↦ 0, fun _ ↦ 0) y w
       exact congrArg₂ max h.1 h.2
-    have hE (m : Fin n) : jointExtraFemaleThreshold d A m = jointExtraFemaleThreshold d₀ A m := by
+    have hE (m : Fin n) : qQ d A m = qQ d₀ A m := by
       funext w
-      have h := jointWomanSpouseScores_inverse_congr A B p (fun _ ↦ 0, fun _ ↦ 0) y w
-      unfold jointExtraFemaleThreshold
+      have h := zp A B p (fun _ ↦ 0, fun _ ↦ 0) y w
+      unfold qQ
       split
       · exact h.2
       · exact h.1
@@ -5940,54 +5940,54 @@ private theorem pairOrderedSpouseLaw_inner_le {μ ν : Matching n}
       hW, hE, d, e, MeasurableEquiv.apply_symm_apply, a, b, neg_add_rev, sub_eq_add_neg]
     exact congrArg (fun s ↦ ENNReal.ofReal (Real.exp s)) (add_comm _ _)
   rw [hchange]
-  exact (pairUnitArrayLaw_lintegral_orderedGap_le (fun m : PairMovedMan μ ν ↦ m.val) hf).trans_eq
+  exact (pairUnitArrayLaw_lintegral_orderedGap_le (fun m : qw μ ν ↦ m.val) hf).trans_eq
     (pairUnitArrayLaw_lintegral_exp_sums a b)
-private def pairOrientedMovedMen (μ ν : Matching n) (A : Finset (Fin n)) : Finset (Fin n) :=
+private def qO (μ ν : Matching n) (A : Finset (Fin n)) : Finset (Fin n) :=
   A.filter fun m ↦ μ m ≠ ν m
-private theorem pairProd_moved_male_gap {μ ν : Matching n} (d : JointSpouseScores μ ν)
+private theorem pairProd_moved_male_gap {μ ν : Matching n} (d : qE μ ν)
     (A : Finset (Fin n)) :
-    (∏ m : PairMovedMan μ ν,
-      pairLaplace (pairUnmarkedRowSum μ ν m.val (jointExtraFemaleThreshold d A m.val))) =
-      (∏ m ∈ pairOrientedMovedMen μ ν A,
-        pairLaplace (pairUnmarkedRowSum μ ν m (jointWomanSpouseScoreRight d))) *
-      (∏ m ∈ pairOrientedMovedMen μ ν (Finset.univ \ A),
-        pairLaplace (pairUnmarkedRowSum μ ν m (jointWomanSpouseScoreLeft d))) := by
-  let F m := pairLaplace (pairUnmarkedRowSum μ ν m (jointExtraFemaleThreshold d A m))
-  have h₀ : (∏ m : PairMovedMan μ ν, F m.val) =
+    (∏ m : qw μ ν,
+      pairLaplace (qk μ ν m.val (qQ d A m.val))) =
+      (∏ m ∈ qO μ ν A,
+        pairLaplace (qk μ ν m (qJ d))) *
+      (∏ m ∈ qO μ ν (Finset.univ \ A),
+        pairLaplace (qk μ ν m (qL d))) := by
+  let F m := pairLaplace (qk μ ν m (qQ d A m))
+  have h₀ : (∏ m : qw μ ν, F m.val) =
       ∏ m ∈ Finset.univ.filter (fun m ↦ μ m ≠ ν m), F m :=
     (Finset.prod_subtype _ (by simp) F).symm
   rw [h₀, ← Finset.prod_filter_mul_prod_filter_not _ (fun m ↦ m ∈ A) F]
   have h₁ : (Finset.univ.filter (fun m ↦ μ m ≠ ν m)).filter (fun m ↦ m ∈ A) =
-      pairOrientedMovedMen μ ν A := by
+      qO μ ν A := by
     ext m
-    simp [pairOrientedMovedMen, and_comm]
+    simp [qO, and_comm]
   have h₂ : (Finset.univ.filter (fun m ↦ μ m ≠ ν m)).filter (fun m ↦ m ∉ A) =
-      pairOrientedMovedMen μ ν (Finset.univ \ A) := by
+      qO μ ν (Finset.univ \ A) := by
     ext m
-    simp [pairOrientedMovedMen, and_comm]
+    simp [qO, and_comm]
   rw [h₁, h₂]
   congr 1
   · apply Finset.prod_congr rfl
     intro m hm
     have h := (Finset.mem_filter.mp hm).1
-    have he : jointExtraFemaleThreshold d A m = jointWomanSpouseScoreRight d := by
+    have he : qQ d A m = qJ d := by
       funext w
-      simp only [jointExtraFemaleThreshold, if_pos h]
+      simp only [qQ, if_pos h]
     simp only [F, he]
   · apply Finset.prod_congr rfl
     intro m hm
     have h := (Finset.mem_sdiff.mp (Finset.mem_filter.mp hm).1).2
-    have he : jointExtraFemaleThreshold d A m = jointWomanSpouseScoreLeft d := by
+    have he : qQ d A m = qL d := by
       funext w
-      simp only [jointExtraFemaleThreshold, if_neg h]
+      simp only [qQ, if_neg h]
     simp only [F, he]
 private theorem pairSplitSpouseScores_thresholdsUnit {μ ν : Matching n}
-    (A B : Finset (Fin n)) (d : JointSpouseScores μ ν)
+    (A B : Finset (Fin n)) (d : qE μ ν)
     (hm₀ : ∀ m, (pairSplitSpouseScores μ ν A B d).1.1 m ∈ Icc 0 1)
     (hm₁ : ∀ m, (pairSplitSpouseScores μ ν A B d).1.2 m ∈ Icc 0 1)
     (hw₀ : ∀ w, (pairSplitSpouseScores μ ν A B d).2.1 w ∈ Icc 0 1)
     (hw₁ : ∀ w, (pairSplitSpouseScores μ ν A B d).2.2 w ∈ Icc 0 1) :
-    JointSpouseThresholdsUnit d := by
+    zh d := by
   constructor
   · intro m
     have h₀ := hm₀ m
@@ -6002,12 +6002,12 @@ private theorem pairSplitSpouseScores_thresholdsUnit {μ ν : Matching n}
       · exact ⟨by simpa only [if_neg h] using h₁, by simpa only [if_neg h] using h₀⟩
   · intro w
     have h₀ := hw₀ w
-    rw [pairSplitSpouseScores_female_first] at h₀
+    rw [zf] at h₀
     by_cases he : μ.symm w = ν.symm w
-    · rw [jointWomanSpouseScoreLeft_eq_right d he, ite_self] at h₀
-      simpa only [jointWomanSpouseScoreLeft_eq_right d he] using And.intro h₀ h₀
+    · rw [qs d he, ite_self] at h₀
+      simpa only [qs d he] using And.intro h₀ h₀
     · have h₁ := hw₁ ⟨w, he⟩
-      rw [pairSplitSpouseScores_female_second] at h₁
+      rw [zd] at h₁
       by_cases h : w ∈ B
       · exact ⟨by simpa only [if_pos h] using h₁, by simpa only [if_pos h] using h₀⟩
       · exact ⟨by simpa only [if_neg h] using h₀, by simpa only [if_neg h] using h₁⟩
@@ -6020,11 +6020,11 @@ private theorem ae_pairOrderedSpouseLaw_unit (n : ℕ) (κ : Type*) [Fintype κ]
     (MeasurableSet.univ_pi fun _ ↦ measurableSet_Icc))).mono fun _ h ↦
       ⟨Set.mem_univ_pi.mp h.1, Set.mem_univ_pi.mp h.2⟩
 private theorem measurable_orientedPairRowExp (μ ν : Matching n) (A : Finset (Fin n)) :
-    Measurable (fun d : JointSpouseScores μ ν ↦ orientedPairRowExp d A) := by
+    Measurable (fun d : qE μ ν ↦ orientedPairRowExp d A) := by
   have hx₁ := measurable_jointManSpouseScoreLeft μ ν
   have hx₂ := measurable_jointManSpouseScoreRight μ ν
-  have hy₁ := measurable_jointWomanSpouseScoreLeft μ ν
-  have hy₂ := measurable_jointWomanSpouseScoreRight μ ν
+  have hy₁ := zo μ ν
+  have hy₂ := zn μ ν
   apply ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp (Measurable.neg ?_))
   refine Finset.measurable_sum _ fun m _ ↦ Measurable.add (Measurable.mul
     ((hx₁ m).min (hx₂ m)) ?_) (Measurable.mul (((hx₁ m).max (hx₂ m)).sub
@@ -6032,43 +6032,43 @@ private theorem measurable_orientedPairRowExp (μ ν : Matching n) (A : Finset (
   · exact Finset.measurable_sum _ fun w _ ↦ (hy₁ w).max (hy₂ w)
   · refine Finset.measurable_sum _ fun w _ ↦ ?_
     by_cases h : m ∈ A
-    · simpa only [jointExtraFemaleThreshold, if_pos h] using hy₂ w
-    · simpa only [jointExtraFemaleThreshold, if_neg h] using hy₁ w
+    · simpa only [qQ, if_pos h] using hy₂ w
+    · simpa only [qQ, if_neg h] using hy₁ w
 private theorem jointFemaleAggregate_inverse_congr {μ ν : Matching n}
-    (A B : Finset (Fin n)) (p q : PairOrderedSpouseArrays n (PairMovedMan μ ν))
-    (y : PairOrderedSpouseArrays n (PairMovedWoman μ ν)) :
-    jointFemaleAggregate ((pairSplitSpouseScores μ ν A B).symm (p, y)) B =
-      jointFemaleAggregate ((pairSplitSpouseScores μ ν A B).symm (q, y)) B := by
-  simp only [jointFemaleAggregate, jointBetterFemaleScore, jointFemaleScoreGap,
-    jointWorseFemaleScore, (jointWomanSpouseScores_inverse_congr A B p q y _).1,
-    (jointWomanSpouseScores_inverse_congr A B p q y _).2]
+    (A B : Finset (Fin n)) (p q : qZ n (qw μ ν))
+    (y : qZ n (qd μ ν)) :
+    qM ((pairSplitSpouseScores μ ν A B).symm (p, y)) B =
+      qM ((pairSplitSpouseScores μ ν A B).symm (q, y)) B := by
+  simp only [qM, qm, qj,
+    qc, (zp A B p q y _).1,
+    (zp A B p q y _).2]
 private noncomputable def pairFemaleAggregateFromOrdered {μ ν : Matching n} (A B : Finset (Fin n))
-    (y : PairOrderedSpouseArrays n (PairMovedWoman μ ν)) : ℝ × ℝ × ℝ :=
-  jointFemaleAggregate ((pairSplitSpouseScores μ ν A B).symm ((fun _ ↦ 0, fun _ ↦ 0), y)) B
+    (y : qZ n (qd μ ν)) : ℝ × ℝ × ℝ :=
+  qM ((pairSplitSpouseScores μ ν A B).symm ((fun _ ↦ 0, fun _ ↦ 0), y)) B
 theorem continuousScoreLaw_lintegral_twoStableOrientation_le_femaleAggregate (μ ν : Matching n)
     (A B : Finset (Fin n)) {g : ℝ × ℝ × ℝ → ℝ≥0∞} (hg : Measurable g) :
-    let u := (pairOrientedMovedMen μ ν A).card
-    let v := (pairOrientedMovedMen μ ν (Finset.univ \ A)).card
-    (∫⁻ x in twoStableOrientationEvent μ ν A B,
-      g (jointFemaleAggregate (splitTwoMatchingScores μ ν x).1 B) ∂continuousScoreLaw n) ≤
-      ∫⁻ y in pairOrderedArraySet (fun w : PairMovedWoman μ ν ↦ w.val),
+    let u := (qO μ ν A).card
+    let v := (qO μ ν (Finset.univ \ A)).card
+    (∫⁻ x in zE μ ν A B,
+      g (qM (qN μ ν x).1 B) ∂continuousScoreLaw n) ≤
+      ∫⁻ y in qy (fun w : qd μ ν ↦ w.val),
         g (pairFemaleAggregateFromOrdered A B y) * ENNReal.ofReal
           (Real.exp 72 * pairAggregateLaplace n u v (pairFemaleAggregateFromOrdered A B y))
-        ∂pairOrderedSpouseLaw n (PairMovedWoman μ ν) := by
+        ∂pairOrderedSpouseLaw n (qd μ ν) := by
   dsimp only
   let e := pairSplitSpouseScores μ ν A B
-  let M := PairMovedMan μ ν
-  let W := PairMovedWoman μ ν
-  let p₀ : PairOrderedSpouseArrays n M := (fun _ ↦ 0, fun _ ↦ 0)
-  let S := pairOrderedArraySet (fun m : M ↦ m.val)
-  let T := pairOrderedArraySet (fun w : W ↦ w.val)
-  let H (z : PairOrderedSpouseArrays n M × PairOrderedSpouseArrays n W) :=
-    g (jointFemaleAggregate (e.symm z) B) * orientedPairRowExp (e.symm z) A
+  let M := qw μ ν
+  let W := qd μ ν
+  let p₀ : qZ n M := (fun _ ↦ 0, fun _ ↦ 0)
+  let S := qy (fun m : M ↦ m.val)
+  let T := qy (fun w : W ↦ w.val)
+  let H (z : qZ n M × qZ n W) :=
+    g (qM (e.symm z) B) * orientedPairRowExp (e.symm z) A
   have hH : Measurable H := ((hg.comp (measurable_jointFemaleAggregate μ ν B)).mul
     (measurable_orientedPairRowExp μ ν A)).comp e.symm.measurable
-  have hST : e ⁻¹' (S ×ˢ T) = jointSpouseOrientation A B := by
+  have hST : e ⁻¹' (S ×ˢ T) = qf A B := by
     ext d
-    exact (jointSpouseOrientation_iff_pairOrdered A B d).symm
+    exact (zj A B d).symm
   have hS : MeasurableSet S := measurableSet_pairOrderedArraySet _
   have hT : MeasurableSet T := measurableSet_pairOrderedArraySet _
   refine (continuousScoreLaw_lintegral_twoStableOrientation_le_rowExp μ ν A B hg).trans ?_
@@ -6084,7 +6084,7 @@ theorem continuousScoreLaw_lintegral_twoStableOrientation_le_femaleAggregate (μ
   filter_upwards [ae_restrict_mem hT,
     ae_restrict_of_ae (ae_pairOrderedSpouseLaw_unit n W)] with y hy hyu
   let d₀ := e.symm (p₀, y)
-  have hunit : JointSpouseThresholdsUnit d₀ := by
+  have hunit : zh d₀ := by
     apply pairSplitSpouseScores_thresholdsUnit A B d₀
     · intro m
       simp [d₀, e, p₀]
@@ -6092,16 +6092,16 @@ theorem continuousScoreLaw_lintegral_twoStableOrientation_le_femaleAggregate (μ
       simp [d₀, e, p₀]
     · simpa only [d₀, e, MeasurableEquiv.apply_symm_apply] using hyu.1
     · simpa only [d₀, e, MeasurableEquiv.apply_symm_apply] using hyu.2
-  have ho₀ : d₀ ∈ jointSpouseOrientation A B := by
-    apply (jointSpouseOrientation_iff_pairOrdered A B d₀).mpr
+  have ho₀ : d₀ ∈ qf A B := by
+    apply (zj A B d₀).mpr
     refine ⟨?_, by simpa only [d₀, e, MeasurableEquiv.apply_symm_apply] using hy⟩
-    simp [d₀, e, p₀, pairOrderedArraySet]
-  have hcongr (p : PairOrderedSpouseArrays n M) :
-      H (p, y) = g (jointFemaleAggregate d₀ B) * orientedPairRowExp (e.symm (p, y)) A := by
+    simp [d₀, e, p₀, qy]
+  have hcongr (p : qZ n M) :
+      H (p, y) = g (qM d₀ B) * orientedPairRowExp (e.symm (p, y)) A := by
     unfold H
     rw [jointFemaleAggregate_inverse_congr A B p p₀ y]
   simp_rw [hcongr]
-  have hmeas : Measurable (fun p : PairOrderedSpouseArrays n M ↦
+  have hmeas : Measurable (fun p : qZ n M ↦
       orientedPairRowExp (e.symm (p, y)) A) :=
     (measurable_orientedPairRowExp μ ν A).comp
       (e.symm.measurable.comp (measurable_id.prodMk measurable_const))
@@ -6111,50 +6111,50 @@ theorem continuousScoreLaw_lintegral_twoStableOrientation_le_femaleAggregate (μ
   apply ENNReal.ofReal_le_ofReal
   rw [pairProd_moved_male_gap d₀ A, ← mul_assoc]
   exact pairLaplace_rows_le_aggregate hunit ho₀ _ _
-private def pairFemaleAggregateFromGaps {μ ν : Matching n} (B : Finset (Fin n))
-    (z : PairOrderedSpouseArrays n (PairMovedWoman μ ν)) : ℝ × ℝ × ℝ :=
+private def qo {μ ν : Matching n} (B : Finset (Fin n))
+    (z : qZ n (qd μ ν)) : ℝ × ℝ × ℝ :=
   (∑ w, z.1 w,
-    ∑ w : PairMovedWoman μ ν with w.val ∈ B, z.2 w,
-    ∑ w : PairMovedWoman μ ν with w.val ∉ B, z.2 w)
+    ∑ w : qd μ ν with w.val ∈ B, z.2 w,
+    ∑ w : qd μ ν with w.val ∉ B, z.2 w)
 theorem measurable_pairFemaleAggregateFromGaps (μ ν : Matching n) (B : Finset (Fin n)) :
-    Measurable (pairFemaleAggregateFromGaps (μ := μ) (ν := ν) B) := by
+    Measurable (qo (μ := μ) (ν := ν) B) := by
   exact (Finset.measurable_sum _ fun w _ ↦ (measurable_pi_apply w).comp measurable_fst).prodMk
     ((Finset.measurable_sum _ fun w _ ↦ (measurable_pi_apply w).comp measurable_snd).prodMk
       (Finset.measurable_sum _ fun w _ ↦ (measurable_pi_apply w).comp measurable_snd))
 private theorem jointBetterFemaleScore_pairSplit {μ ν : Matching n}
-    {A B : Finset (Fin n)} {d : JointSpouseScores μ ν} (ho : d ∈ jointSpouseOrientation A B)
+    {A B : Finset (Fin n)} {d : qE μ ν} (ho : d ∈ qf A B)
     (w : Fin n) :
-    jointBetterFemaleScore d w = (pairSplitSpouseScores μ ν A B d).2.1 w := by
+    qm d w = (pairSplitSpouseScores μ ν A B d).2.1 w := by
   have h := ho.2 w
-  rw [pairSplitSpouseScores_female_first, jointBetterFemaleScore]
+  rw [zf, qm]
   by_cases hw : w ∈ B
   · simp only [if_pos hw] at h ⊢
     exact min_eq_right h
   · simp only [if_neg hw] at h ⊢
     exact min_eq_left h
 private theorem jointFemaleScoreGap_pairSplit {μ ν : Matching n}
-    {A B : Finset (Fin n)} {d : JointSpouseScores μ ν} (ho : d ∈ jointSpouseOrientation A B)
-    (w : PairMovedWoman μ ν) :
-    jointFemaleScoreGap d w.val =
+    {A B : Finset (Fin n)} {d : qE μ ν} (ho : d ∈ qf A B)
+    (w : qd μ ν) :
+    qj d w.val =
       (pairSplitSpouseScores μ ν A B d).2.2 w - (pairSplitSpouseScores μ ν A B d).2.1 w.val := by
   have h := ho.2 w.val
-  rw [jointFemaleScoreGap, jointBetterFemaleScore_pairSplit ho, pairSplitSpouseScores_female_second,
-    jointWorseFemaleScore]
+  rw [qj, jointBetterFemaleScore_pairSplit ho, zd,
+    qc]
   by_cases hw : w.val ∈ B
   · simp only [if_pos hw] at h ⊢
     rw [max_eq_left h]
   · simp only [if_neg hw] at h ⊢
     rw [max_eq_right h]
 private theorem jointFemaleScoreGap_common {μ ν : Matching n}
-    (d : JointSpouseScores μ ν) {w : Fin n} (hw : μ.symm w = ν.symm w) :
-    jointFemaleScoreGap d w = 0 := by
-  simp [jointFemaleScoreGap, jointBetterFemaleScore, jointWorseFemaleScore,
-    jointWomanSpouseScoreLeft_eq_right d hw]
-private theorem jointFemaleScoreGap_sum_filter {μ ν : Matching n} (d : JointSpouseScores μ ν)
+    (d : qE μ ν) {w : Fin n} (hw : μ.symm w = ν.symm w) :
+    qj d w = 0 := by
+  simp [qj, qm, qc,
+    qs d hw]
+private theorem jointFemaleScoreGap_sum_filter {μ ν : Matching n} (d : qE μ ν)
     (I : Finset (Fin n)) :
-    (∑ w ∈ I, jointFemaleScoreGap d w) =
-      ∑ w : PairMovedWoman μ ν with w.val ∈ I, jointFemaleScoreGap d w.val := by
-  let f w := if w ∈ I then jointFemaleScoreGap d w else 0
+    (∑ w ∈ I, qj d w) =
+      ∑ w : qd μ ν with w.val ∈ I, qj d w.val := by
+  let f w := if w ∈ I then qj d w else 0
   have h (w : Fin n) : f w = if μ.symm w ≠ ν.symm w then f w else 0 := by
     by_cases hw : μ.symm w = ν.symm w
     · simp [f, hw, jointFemaleScoreGap_common d hw]
@@ -6167,24 +6167,24 @@ private theorem jointFemaleScoreGap_sum_filter {μ ν : Matching n} (d : JointSp
       conv_lhs => rw [← hI, Finset.sum_filter]
     _ = ∑ w, if μ.symm w ≠ ν.symm w then f w else 0 :=
       Finset.sum_congr rfl fun w _ ↦ h w
-    _ = ∑ w : PairMovedWoman μ ν, f w.val := by
+    _ = ∑ w : qd μ ν, f w.val := by
       rw [← Finset.sum_filter]
       exact Finset.sum_subtype _ (by simp) f
     _ = _ := by rw [Finset.sum_filter]
 private theorem pairFemaleAggregateFromOrdered_eq {μ ν : Matching n} (A B : Finset (Fin n))
-    (y : PairOrderedSpouseArrays n (PairMovedWoman μ ν))
-    (hy : y ∈ pairOrderedArraySet (fun w : PairMovedWoman μ ν ↦ w.val)) :
+    (y : qZ n (qd μ ν))
+    (hy : y ∈ qy (fun w : qd μ ν ↦ w.val)) :
     pairFemaleAggregateFromOrdered A B y =
-      pairFemaleAggregateFromGaps B (y.1, fun w ↦ y.2 w - y.1 w.val) := by
+      qo B (y.1, fun w ↦ y.2 w - y.1 w.val) := by
   let e := pairSplitSpouseScores μ ν A B
   let d := e.symm ((fun _ ↦ 0, fun _ ↦ 0), y)
-  have ho : d ∈ jointSpouseOrientation A B := by
-    apply (jointSpouseOrientation_iff_pairOrdered A B d).mpr
+  have ho : d ∈ qf A B := by
+    apply (zj A B d).mpr
     refine ⟨?_, by simpa only [d, e, MeasurableEquiv.apply_symm_apply] using hy⟩
-    simp [d, e, pairOrderedArraySet]
-  unfold pairFemaleAggregateFromOrdered pairFemaleAggregateFromGaps jointFemaleAggregate
-  change (∑ w, jointBetterFemaleScore d w, ∑ w ∈ B, jointFemaleScoreGap d w,
-    ∑ w ∈ Finset.univ \ B, jointFemaleScoreGap d w) = _
+    simp [d, e, qy]
+  unfold pairFemaleAggregateFromOrdered qo qM
+  change (∑ w, qm d w, ∑ w ∈ B, qj d w,
+    ∑ w ∈ Finset.univ \ B, qj d w) = _
   rw [jointFemaleScoreGap_sum_filter d B, jointFemaleScoreGap_sum_filter d (Finset.univ \ B)]
   simp only [jointBetterFemaleScore_pairSplit ho, jointFemaleScoreGap_pairSplit ho, d, e,
     MeasurableEquiv.apply_symm_apply, Finset.mem_sdiff, Finset.mem_univ, true_and]
@@ -6202,21 +6202,21 @@ private theorem measurable_pairAggregateLaplace (n u v : ℕ) :
     ((measurable_pairLaplace.comp (hp.add hq)).pow_const _)
 theorem continuousScoreLaw_lintegral_twoStableOrientation_le_gapAggregate (μ ν : Matching n)
     (A B : Finset (Fin n)) {g : ℝ × ℝ × ℝ → ℝ≥0∞} (hg : Measurable g) :
-    let u := (pairOrientedMovedMen μ ν A).card
-    let v := (pairOrientedMovedMen μ ν (Finset.univ \ A)).card
-    (∫⁻ x in twoStableOrientationEvent μ ν A B,
-      g (jointFemaleAggregate (splitTwoMatchingScores μ ν x).1 B) ∂continuousScoreLaw n) ≤
-      ∫⁻ z, g (pairFemaleAggregateFromGaps (μ := μ) (ν := ν) B z) * ENNReal.ofReal
-          (Real.exp 72 * pairAggregateLaplace n u v (pairFemaleAggregateFromGaps B z))
-        ∂pairOrderedSpouseLaw n (PairMovedWoman μ ν) := by
+    let u := (qO μ ν A).card
+    let v := (qO μ ν (Finset.univ \ A)).card
+    (∫⁻ x in zE μ ν A B,
+      g (qM (qN μ ν x).1 B) ∂continuousScoreLaw n) ≤
+      ∫⁻ z, g (qo (μ := μ) (ν := ν) B z) * ENNReal.ofReal
+          (Real.exp 72 * pairAggregateLaplace n u v (qo B z))
+        ∂pairOrderedSpouseLaw n (qd μ ν) := by
   dsimp only
-  let u := (pairOrientedMovedMen μ ν A).card
-  let v := (pairOrientedMovedMen μ ν (Finset.univ \ A)).card
-  let W := PairMovedWoman μ ν
-  let T := pairOrderedArraySet (fun w : W ↦ w.val)
-  let F (z : PairOrderedSpouseArrays n W) :=
-    g (pairFemaleAggregateFromGaps (μ := μ) (ν := ν) B z) * ENNReal.ofReal
-      (Real.exp 72 * pairAggregateLaplace n u v (pairFemaleAggregateFromGaps B z))
+  let u := (qO μ ν A).card
+  let v := (qO μ ν (Finset.univ \ A)).card
+  let W := qd μ ν
+  let T := qy (fun w : W ↦ w.val)
+  let F (z : qZ n W) :=
+    g (qo (μ := μ) (ν := ν) B z) * ENNReal.ofReal
+      (Real.exp 72 * pairAggregateLaplace n u v (qo B z))
   have hF : Measurable F :=
     (hg.mul (ENNReal.measurable_ofReal.comp (measurable_const.mul
       (measurable_pairAggregateLaplace n u v)))).comp
@@ -6278,15 +6278,15 @@ theorem pairUniformSumLaw_le_spouseRadialLaw (ι : Type*) [Fintype ι]
     fun z hz ↦ show ∀ i, 0 ≤ z i from fun i ↦ (Set.mem_univ_pi.mp hz i).1
   exact Measure.map_mono (Measure.restrict_mono hsub le_rfl) hs
 private abbrev PairFemaleGapClass (μ ν : Matching n) (B : Finset (Fin n)) :=
-  {w : PairMovedWoman μ ν // w.val ∈ B}
+  {w : qd μ ν // w.val ∈ B}
 private abbrev PairFemaleOtherGapClass (μ ν : Matching n) (B : Finset (Fin n)) :=
-  {w : PairMovedWoman μ ν // w.val ∉ B}
+  {w : qd μ ν // w.val ∉ B}
 theorem map_pairFemaleAggregateFromGaps (μ ν : Matching n) (B : Finset (Fin n)) :
-    (pairOrderedSpouseLaw n (PairMovedWoman μ ν)).map (pairFemaleAggregateFromGaps B) =
+    (pairOrderedSpouseLaw n (qd μ ν)).map (qo B) =
       (pairUniformSumLaw (Fin n)).prod
         ((pairUniformSumLaw (PairFemaleGapClass μ ν B)).prod
           (pairUniformSumLaw (PairFemaleOtherGapClass μ ν B))) := by
-  let W := PairMovedWoman μ ν
+  let W := qd μ ν
   let V := PairFemaleGapClass μ ν B
   let U := PairFemaleOtherGapClass μ ν B
   let e := MeasurableEquiv.piEquivPiSubtypeProd (fun _ : W ↦ ℝ) (fun w ↦ w.val ∈ B)
@@ -6302,9 +6302,9 @@ theorem map_pairFemaleAggregateFromGaps (μ ν : Matching n) (B : Finset (Fin n)
   have hs₂ : Measurable s₂ := Finset.measurable_sum _ fun _ _ ↦ measurable_pi_apply _
   let F := Prod.map s₀ (Prod.map s₁ s₂)
   have hF : Measurable F := hs₀.prodMap (hs₁.prodMap hs₂)
-  have heq : F ∘ E = pairFemaleAggregateFromGaps (μ := μ) (ν := ν) B := by
+  have heq : F ∘ E = qo (μ := μ) (ν := ν) B := by
     funext p
-    unfold pairFemaleAggregateFromGaps
+    unfold qo
     change (∑ w, p.1 w, ∑ w : V, p.2 w.val, ∑ w : U, p.2 w.val) = _
     congr 1
     exact Prod.ext
@@ -6325,11 +6325,11 @@ private theorem measurableSet_pairAggregateCutoff (n : ℕ) :
   apply measurableSet_le _ measurable_const
   exact (measurable_fst.add (measurable_fst.comp measurable_snd)).add
     (measurable_snd.comp measurable_snd)
-theorem jointFemaleAggregate_mem_cutoff {μ ν : Matching n} {d : JointSpouseScores μ ν}
-    (hd : JointSpouseThresholdsUnit d) (B : Finset (Fin n)) :
-    jointFemaleAggregate d B ∈ pairAggregateCutoff n := by
-  change (jointFemaleAggregate d B).1 + (jointFemaleAggregate d B).2.1 +
-    (jointFemaleAggregate d B).2.2 ≤ (n : ℝ)
+theorem jointFemaleAggregate_mem_cutoff {μ ν : Matching n} {d : qE μ ν}
+    (hd : zh d) (B : Finset (Fin n)) :
+    qM d B ∈ pairAggregateCutoff n := by
+  change (qM d B).1 + (qM d B).2.1 +
+    (qM d B).2.2 ≤ (n : ℝ)
   rw [← jointFemale_sum_worse d B]
   calc
     _ ≤ ∑ _w : Fin n, (1 : ℝ) := Finset.sum_le_sum fun w _ ↦ max_le (hd.2 w).1.2 (hd.2 w).2.2
@@ -6341,25 +6341,25 @@ theorem measurable_pairRadialUpperKernel (n u v : ℕ) : Measurable (pairRadialU
     (measurableSet_pairAggregateCutoff n)
 theorem continuousScoreLaw_twoStableOrientation_le_radial (μ ν : Matching n)
     (A B : Finset (Fin n)) {u v : ℕ}
-    (hu : (pairOrientedMovedMen μ ν A).card = u)
-    (hv : (pairOrientedMovedMen μ ν (Finset.univ \ A)).card = v)
+    (hu : (qO μ ν A).card = u)
+    (hv : (qO μ ν (Finset.univ \ A)).card = v)
     (hB : Fintype.card (PairFemaleGapClass μ ν B) = u)
     (hBc : Fintype.card (PairFemaleOtherGapClass μ ν B) = v)
     (hn : 0 < n) (hu₀ : 0 < u) (hv₀ : 0 < v) :
-    continuousScoreLaw n (twoStableOrientationEvent μ ν A B) ≤ ENNReal.ofReal (Real.exp 72) *
+    continuousScoreLaw n (zE μ ν A B) ≤ ENNReal.ofReal (Real.exp 72) *
       ∫⁻ ξ, ∫⁻ η, ∫⁻ ζ, pairRadialUpperKernel n u v (ξ, η, ζ)
         ∂spouseRadialLaw v ∂spouseRadialLaw u ∂spouseRadialLaw n := by
   let g := (pairAggregateCutoff n).indicator (1 : ℝ × ℝ × ℝ → ℝ≥0∞)
   have hg : Measurable g := measurable_const.indicator (measurableSet_pairAggregateCutoff n)
-  let E := twoStableOrientationEvent μ ν A B
-  let G := pairFemaleAggregateFromGaps (μ := μ) (ν := ν) B
+  let E := zE μ ν A B
+  let G := qo (μ := μ) (ν := ν) B
   let F := pairRadialUpperKernel n u v
   have hF : Measurable F := measurable_pairRadialUpperKernel n u v
-  have hpres : MeasurePreserving (fun x ↦ (splitTwoMatchingScores μ ν x).1)
+  have hpres : MeasurePreserving (fun x ↦ (qN μ ν x).1)
       (continuousScoreLaw n) (jointSpouseScoreLaw μ ν) :=
     measurePreserving_fst.comp (measurePreserving_splitTwoMatchingScores μ ν)
   have hL : continuousScoreLaw n E =
-      ∫⁻ x in E, g (jointFemaleAggregate (splitTwoMatchingScores μ ν x).1 B) ∂continuousScoreLaw n := by
+      ∫⁻ x in E, g (qM (qN μ ν x).1 B) ∂continuousScoreLaw n := by
     rw [← setLIntegral_one]
     apply lintegral_congr_ae
     filter_upwards [ae_restrict_of_ae (hpres.quasiMeasurePreserving.ae
@@ -6384,7 +6384,7 @@ theorem continuousScoreLaw_twoStableOrientation_le_radial (μ ν : Matching n)
     hF.comp (measurable_pairFemaleAggregateFromGaps μ ν B)
   rw [lintegral_const_mul _ hmeas]
   apply mul_le_mul_right
-  change (∫⁻ z, F (G z) ∂pairOrderedSpouseLaw n (PairMovedWoman μ ν)) ≤ _
+  change (∫⁻ z, F (G z) ∂pairOrderedSpouseLaw n (qd μ ν)) ≤ _
   rw [← lintegral_map hF (measurable_pairFemaleAggregateFromGaps μ ν B),
     map_pairFemaleAggregateFromGaps]
   rw [lintegral_prod _ hF.aemeasurable]
@@ -6412,7 +6412,7 @@ private theorem pairMoved_iff_movedWoman (μ ν : Matching n) (m : Fin n) :
     rw [he, ν.symm_apply_apply]
 private theorem pairCard_femaleGapClass (μ ν : Matching n) (A B : Finset (Fin n))
     (hAB : ∀ m, μ m ∈ B ↔ m ∈ A) :
-    Fintype.card (PairFemaleGapClass μ ν B) = (pairOrientedMovedMen μ ν A).card := by
+    Fintype.card (PairFemaleGapClass μ ν B) = (qO μ ν A).card := by
   let P (m : Fin n) := μ m ≠ ν m ∧ m ∈ A
   let Q (w : Fin n) := μ.symm w ≠ ν.symm w ∧ w ∈ B
   let e : Subtype P ≃ Subtype Q := μ.subtypeEquiv fun m ↦
@@ -6422,11 +6422,11 @@ private theorem pairCard_femaleGapClass (μ ν : Matching n) (A B : Finset (Fin 
   rw [Fintype.card_congr (f.trans e.symm), Fintype.card_subtype]
   congr 1
   ext m
-  simp [pairOrientedMovedMen, and_comm]
+  simp [qO, and_comm]
 private theorem pairCard_femaleOtherGapClass (μ ν : Matching n) (A B : Finset (Fin n))
     (hAB : ∀ m, μ m ∈ B ↔ m ∈ A) :
     Fintype.card (PairFemaleOtherGapClass μ ν B) =
-      (pairOrientedMovedMen μ ν (Finset.univ \ A)).card := by
+      (qO μ ν (Finset.univ \ A)).card := by
   let P (m : Fin n) := μ m ≠ ν m ∧ m ∉ A
   let Q (w : Fin n) := μ.symm w ≠ ν.symm w ∧ w ∉ B
   let e : Subtype P ≃ Subtype Q := μ.subtypeEquiv fun m ↦
@@ -6437,13 +6437,13 @@ private theorem pairCard_femaleOtherGapClass (μ ν : Matching n) (A B : Finset 
   rw [Fintype.card_congr (f.trans e.symm), Fintype.card_subtype]
   congr 1
   ext m
-  simp [pairOrientedMovedMen, and_comm]
+  simp [qO, and_comm]
 theorem continuousScoreLaw_twoStableOrientation_image_le_radial (μ ν : Matching n)
     (A : Finset (Fin n)) {u v : ℕ}
-    (hu : (pairOrientedMovedMen μ ν A).card = u)
-    (hv : (pairOrientedMovedMen μ ν (Finset.univ \ A)).card = v)
+    (hu : (qO μ ν A).card = u)
+    (hv : (qO μ ν (Finset.univ \ A)).card = v)
     (hn : 0 < n) (hu₀ : 0 < u) (hv₀ : 0 < v) :
-    continuousScoreLaw n (twoStableOrientationEvent μ ν A (A.image μ)) ≤
+    continuousScoreLaw n (zE μ ν A (A.image μ)) ≤
       ENNReal.ofReal (Real.exp 72) *
         ∫⁻ ξ, ∫⁻ η, ∫⁻ ζ, pairRadialUpperKernel n u v (ξ, η, ζ)
           ∂spouseRadialLaw v ∂spouseRadialLaw u ∂spouseRadialLaw n := by
@@ -6472,11 +6472,11 @@ theorem lintegral_pairRadialUpperKernel_eq_closed (n u v : ℕ) :
   have h₂ : 0 < ξ + η := by positivity
   simp only [pairRadialUpperKernel, Set.indicator, pairAggregateCutoff, Set.mem_ofPred_eq,
     pairAggregateLaplace, pairLaplace_of_pos h₀, pairLaplace_of_pos h₁, pairLaplace_of_pos h₂]
-theorem twoStableOrientation_of_male_class {μ ν : Matching n} {x : ScoreProfile n}
-    (hμ : IsScoreStable x μ) (hν : IsScoreStable x ν)
+theorem twoStableOrientation_of_male_class {μ ν : Matching n} {x : qA n}
+    (hμ : qi x μ) (hν : qi x ν)
     (hx : ∀ r, Function.Injective (x r)) (A : Finset (Fin n))
     (hA : ∀ m, μ m ≠ ν m → (m ∈ A ↔ x (.inl m) (μ m) < x (.inl m) (ν m))) :
-    x ∈ twoStableOrientationEvent μ ν A (A.image μ) ∧ A.image μ = A.image ν := by
+    x ∈ zE μ ν A (A.image μ) ∧ A.image μ = A.image ν := by
   have hMleft (m : Fin n) (hm : m ∈ A) :
       x (.inl m) (μ m) ≤ x (.inl m) (ν m) := by
     by_cases he : μ m = ν m
@@ -6710,7 +6710,7 @@ private theorem scaled_pairBetaDensity_eq {n k : ℕ} (hk : 0 < k) (hkn : k < n)
     _ = _ := by
       rw [← pow_add, ← pow_succ', show k - 1 + (n - k - 1) + 1 = n - 1 by omega]
 private theorem twoStableClosedLaplaceAggregateKernel_le_beta {n u v : ℕ}
-    (h : ValidPairSizes n (u, v)) {x y z : ℝ} (hy : 0 < y) (hz : 0 < z)
+    (h : zA n (u, v)) {x y z : ℝ} (hy : 0 < y) (hz : 0 < z)
     (hxyz : y + z < x) :
     twoStableClosedLaplaceAggregateKernel n u v (x - (y + z)) y z ≤
       pairLaplaceClosed x * (x⁻¹ * pairBetaDensity n u (x⁻¹ * y)) *
@@ -6805,7 +6805,7 @@ private noncomputable def pairRadialFactor (n : ℕ) : ℝ → ℝ≥0∞ :=
   (Ioc (0 : ℝ) n).indicator (fun x ↦ ENNReal.ofReal (pairLaplaceClosed x))
 private theorem measurable_pairRadialFactor (n : ℕ) : Measurable (pairRadialFactor n) :=
   measurable_pairLaplaceClosed.ennreal_ofReal.indicator measurableSet_Ioc
-private theorem translatedPairKernel_le {n u v : ℕ} (h : ValidPairSizes n (u, v))
+private theorem translatedPairKernel_le {n u v : ℕ} (h : zA n (u, v))
     (x y z : ℝ) :
     translatedPairKernel n u v (x, y, z) ≤
       (pairRadialFactor n x * pairBetaDilation n u x y) * pairBetaDilation n v x z := by
@@ -6833,7 +6833,7 @@ private theorem translatedPairKernel_le {n u v : ℕ} (h : ValidPairSizes n (u, 
       (twoStableClosedLaplaceAggregateKernel_le_beta h hy hz htri)
   · rw [translatedPairKernel, indicator_of_notMem hp]
     exact zero_le
-private theorem lintegral_pairRadialDilation {n u v : ℕ} (h : ValidPairSizes n (u, v)) :
+private theorem lintegral_pairRadialDilation {n u v : ℕ} (h : zA n (u, v)) :
     (∫⁻ x : ℝ, ∫⁻ y : ℝ, ∫⁻ z : ℝ,
       (pairRadialFactor n x * pairBetaDilation n u x y) * pairBetaDilation n v x z) =
     (∫⁻ x in Ioc (0 : ℝ) n, ENNReal.ofReal (pairLaplaceClosed x)) *
@@ -6862,7 +6862,7 @@ private theorem lintegral_pairRadialDilation {n u v : ℕ} (h : ValidPairSizes n
     lintegral_mul_const _ (measurable_pairRadialFactor n), pairRadialFactor,
     lintegral_indicator measurableSet_Ioc]
 theorem lintegral_twoStableClosedLaplaceAggregate_le {n u v : ℕ}
-    (h : ValidPairSizes n (u, v)) :
+    (h : zA n (u, v)) :
     (∫⁻ y in Ioi (0 : ℝ), ∫⁻ z in Ioi (0 : ℝ), ∫⁻ w in Ioi (0 : ℝ),
       if w + (y + z) ≤ n then
         ENNReal.ofReal (twoStableClosedLaplaceAggregateKernel n u v w y z) else 0) ≤
@@ -6890,7 +6890,7 @@ private theorem lintegral_triple_prod {F : ℝ × ℝ × ℝ → ℝ≥0∞} (hF
   refine lintegral_congr fun x ↦ lintegral_prod _ ?_
   exact (hF.comp (measurable_const.prodMk measurable_id)).aemeasurable
 theorem lintegral_twoStableClosedLaplaceRadial_le {n u v : ℕ}
-    (h : ValidPairSizes n (u, v)) :
+    (h : zA n (u, v)) :
     (∫⁻ w, ∫⁻ y, ∫⁻ z, (if w + y + z ≤ n then ENNReal.ofReal
         (pairLaplaceClosed (w + y + z) ^ n * pairLaplaceClosed (w + z) ^ u *
           pairLaplaceClosed (w + y) ^ v) else 0)
@@ -6988,15 +6988,15 @@ namespace IncomparableLP
 variable {n : ℕ}
 private structure LabeledPairOrientation (μ ν : Matching n) (U V : Finset (Fin n)) : Prop where
   disjoint : Disjoint U V
-  union_support : U ∪ V = (relativeMenPermutation μ ν).support
-  preserves_left : ∀ i, relativeMenPermutation μ ν i ∈ U ↔ i ∈ U
-  preserves_right : ∀ i, relativeMenPermutation μ ν i ∈ V ↔ i ∈ V
+  union_support : U ∪ V = (qe μ ν).support
+  preserves_left : ∀ i, qe μ ν i ∈ U ↔ i ∈ U
+  preserves_right : ∀ i, qe μ ν i ∈ V ↔ i ∈ V
 namespace LabeledPairOrientation
 variable {μ ν : Matching n} {U V : Finset (Fin n)}
 private def leftPerm (h : LabeledPairOrientation μ ν U V) : Perm U :=
-  (relativeMenPermutation μ ν).subtypePerm h.preserves_left
+  (qe μ ν).subtypePerm h.preserves_left
 private def rightPerm (h : LabeledPairOrientation μ ν U V) : Perm V :=
-  (relativeMenPermutation μ ν).subtypePerm h.preserves_right
+  (qe μ ν).subtypePerm h.preserves_right
 theorem leftPerm_apply_ne (h : LabeledPairOrientation μ ν U V) (i : U) :
     h.leftPerm i ≠ i := by
   intro he
@@ -7018,9 +7018,9 @@ theorem card_orientationSideChoices (n u v : ℕ) :
   simp only [Nat.card_eq_finsetCard, card_powersetCard, card_compl, Fintype.card_fin, hcard,
     sum_const, nsmul_eq_mul, card_univ, Fintype.card_coe]
   rfl
-private abbrev RestrictedOrientationPerm (k : ℕ) (P : Multiset ℕ → Prop) :=
+private abbrev qq (k : ℕ) (P : Multiset ℕ → Prop) :=
   {f : Perm (Fin k) // (∀ i, f i ≠ i) ∧ P f.cycleType}
-private abbrev LabeledOrientationPairs (n u v : ℕ) (P Q : Multiset ℕ → Prop) :=
+private abbrev zI (n u v : ℕ) (P Q : Multiset ℕ → Prop) :=
   {z : (Matching n × Matching n) × (Finset (Fin n) × Finset (Fin n)) //
     ∃ h : LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2,
       z.2.1.card = u ∧ z.2.2.card = v ∧ P h.leftPerm.cycleType ∧ Q h.rightPerm.cycleType}
@@ -7042,12 +7042,12 @@ private theorem relabelSide_apply_ne {k : ℕ} {S : Finset (Fin n)}
   apply hp (e j)
   simpa only [Equiv.permCongr_symm_apply, Equiv.apply_symm_apply] using congrArg e he
 private noncomputable def labeledOrientationPairsEmbedding (n u v : ℕ) (P Q : Multiset ℕ → Prop) :
-    LabeledOrientationPairs n u v P Q ↪
+    zI n u v P Q ↪
       Matching n × OrientationSideChoices n u v ×
-        RestrictedOrientationPerm u P × RestrictedOrientationPerm v Q := by
-  let encode (z : LabeledOrientationPairs n u v P Q) :
+        qq u P × qq v Q := by
+  let encode (z : zI n u v P Q) :
       Matching n × OrientationSideChoices n u v ×
-        RestrictedOrientationPerm u P × RestrictedOrientationPerm v Q := by
+        qq u P × qq v Q := by
     let h := z.property.choose
     have hU := z.property.choose_spec.1
     have hV := z.property.choose_spec.2.1
@@ -7074,7 +7074,7 @@ private noncomputable def labeledOrientationPairsEmbedding (n u v : ℕ) (P Q : 
   have hright : hz.choose.rightPerm = hw.choose.rightPerm := by
     have hp := congrArg (fun z ↦ z.2.2.2.val) he
     exact (relabelOrientationSide hz.choose_spec.2.1).permCongr.symm.injective hp
-  have hrel : relativeMenPermutation μ ν = relativeMenPermutation μ ν' := by
+  have hrel : qe μ ν = qe μ ν' := by
     apply Equiv.ext
     intro i
     by_cases hiU : i ∈ U
@@ -7087,14 +7087,14 @@ private noncomputable def labeledOrientationPairsEmbedding (n u v : ℕ) (P Q : 
   have hνsymm : ν.symm = ν'.symm := by
     apply Equiv.ext
     intro i
-    simpa only [relativeMenPermutation, Equiv.trans_apply, Equiv.apply_symm_apply] using
+    simpa only [qe, Equiv.trans_apply, Equiv.apply_symm_apply] using
       congrArg (fun f : Matching n ↦ f (μ.symm i)) hrel
   have hν : ν = ν' := congrArg Equiv.symm hνsymm
   exact Subtype.ext (congrArg (fun m ↦ ((μ, m), U, V)) hν)
 theorem card_labeledOrientationPairs_le (n u v : ℕ) (P Q : Multiset ℕ → Prop) :
-    Nat.card (LabeledOrientationPairs n u v P Q) ≤
+    Nat.card (zI n u v P Q) ≤
       n.factorial * (n.choose u * (n - u).choose v) *
-        (Nat.card (RestrictedOrientationPerm u P) * Nat.card (RestrictedOrientationPerm v Q)) := by
+        (Nat.card (qq u P) * Nat.card (qq v Q)) := by
   have h := Nat.card_le_card_of_injective _ (labeledOrientationPairsEmbedding n u v P Q).injective
   refine h.trans_eq ?_
   rw [Nat.card_prod, Nat.card_prod, Nat.card_prod, card_orientationSideChoices,
@@ -7112,10 +7112,10 @@ private theorem orientationChoices_mul_factorials {n u v : ℕ} :
         (Nat.descFactorial_mul_descFactorial (n := n) (Nat.le_add_right u v))
 theorem card_labeledOrientationPairs_real_le {n u v : ℕ} (h : u + v ≤ n)
     (P Q : Multiset ℕ → Prop) :
-    (Nat.card (LabeledOrientationPairs n u v P Q) : ℝ) ≤
+    (Nat.card (zI n u v P Q) : ℝ) ≤
       ((n.factorial : ℝ) ^ 2 / (n - u - v).factorial) *
-        ((Nat.card (RestrictedOrientationPerm u P) : ℝ) / u.factorial) *
-          ((Nat.card (RestrictedOrientationPerm v Q) : ℝ) / v.factorial) := by
+        ((Nat.card (qq u P) : ℝ) / u.factorial) *
+          ((Nat.card (qq v Q) : ℝ) / v.factorial) := by
   have hdesc : (n.factorial : ℝ) / (n - u - v).factorial =
       (n.descFactorial (u + v) : ℝ) := by
     apply (div_eq_iff (by positivity)).mpr
@@ -7125,8 +7125,8 @@ theorem card_labeledOrientationPairs_real_le {n u v : ℕ} (h : u + v ≤ n)
       (n.descFactorial (u + v) : ℝ) := by exact_mod_cast orientationChoices_mul_factorials
   calc
     _ ≤ (n.factorial : ℝ) * ((n.choose u : ℝ) * (n - u).choose v) *
-        ((Nat.card (RestrictedOrientationPerm u P) : ℝ) *
-          Nat.card (RestrictedOrientationPerm v Q)) := by
+        ((Nat.card (qq u P) : ℝ) *
+          Nat.card (qq v Q)) := by
       exact_mod_cast card_labeledOrientationPairs_le n u v P Q
     _ = _ := by
       rw [pow_two, mul_div_assoc, hdesc, ← hc]
@@ -7135,15 +7135,15 @@ private noncomputable def orientationCycleTypeFraction (k : ℕ) (P : Multiset �
   (Nat.card {f : Perm (Fin k) // P f.cycleType} : ℝ≥0∞) / k.factorial
 theorem card_labeledOrientationPairs_le_cycleTypeFractions {n u v : ℕ} (h : u + v ≤ n)
     (P Q : Multiset ℕ → Prop) :
-    (Nat.card (LabeledOrientationPairs n u v P Q) : ℝ≥0∞) ≤
+    (Nat.card (zI n u v P Q) : ℝ≥0∞) ≤
       ((n.factorial : ℝ≥0∞) ^ 2 / (n - u - v).factorial) *
         orientationCycleTypeFraction u P * orientationCycleTypeFraction v Q := by
   let B (k : ℕ) (F : Multiset ℕ → Prop) := Nat.card {f : Perm (Fin k) // F f.cycleType}
-  have hB (k : ℕ) (F : Multiset ℕ → Prop) : Nat.card (RestrictedOrientationPerm k F) ≤ B k F :=
-    Nat.card_le_card_of_injective (fun f : RestrictedOrientationPerm k F ↦ ⟨f.val, f.property.2⟩)
+  have hB (k : ℕ) (F : Multiset ℕ → Prop) : Nat.card (qq k F) ≤ B k F :=
+    Nat.card_le_card_of_injective (fun f : qq k F ↦ ⟨f.val, f.property.2⟩)
       (fun _ _ he ↦ Subtype.ext (congrArg (fun f : {f : Perm (Fin k) // F f.cycleType} ↦ f.val) he))
   have hr := card_labeledOrientationPairs_real_le h P Q
-  have ht : (Nat.card (LabeledOrientationPairs n u v P Q) : ℝ) ≤
+  have ht : (Nat.card (zI n u v P Q) : ℝ) ≤
       ((n.factorial : ℝ) ^ 2 / (n - u - v).factorial) *
         ((B u P : ℝ) / u.factorial) * ((B v Q : ℝ) / v.factorial) := by
     refine hr.trans ?_
@@ -7163,12 +7163,12 @@ theorem card_labeledOrientationPairs_le_cycleTypeFractions {n u v : ℕ} (h : u 
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
   exact ENNReal.div_self (by positivity) (ENNReal.natCast_ne_top _)
 theorem card_labeledOrientationPairs_unrestricted_le {n u v : ℕ} (h : u + v ≤ n) :
-    (Nat.card (LabeledOrientationPairs n u v (fun _ ↦ True) (fun _ ↦ True)) : ℝ≥0∞) ≤
+    (Nat.card (zI n u v (fun _ ↦ True) (fun _ ↦ True)) : ℝ≥0∞) ≤
       (n.factorial : ℝ≥0∞) ^ 2 / (n - u - v).factorial := by
   simpa only [orientationCycleTypeFraction_true, mul_one] using
     card_labeledOrientationPairs_le_cycleTypeFractions h (fun _ ↦ True) (fun _ ↦ True)
 theorem womanRank_second_lt_first_of_worsePartnerMen {p : Profile n} {μ ν : Matching n}
-    (hν : IsStable p ν) {i : Fin n} (hi : i ∈ worsePartnerMen p ν μ) :
+    (hν : IsStable p ν) {i : Fin n} (hi : i ∈ qS p ν μ) :
     p.womanRank (μ i) (ν.symm (μ i)) < p.womanRank (μ i) i := by
   have hm := (mem_filter.mp hi).2
   have hne : ν i ≠ μ i := fun h ↦ hm.ne (congrArg (p.manRank i) h).symm
@@ -7176,8 +7176,8 @@ theorem womanRank_second_lt_first_of_worsePartnerMen {p : Profile n} {μ ν : Ma
   refine lt_of_le_of_ne (le_of_not_gt ?_) ((p.womanRank (μ i)).injective.ne hj)
   exact fun h ↦ hν i (μ i) ⟨hne, hm, h⟩
 private theorem relativeMenPermutation_maps_worsePartnerMen {p : Profile n} {μ ν : Matching n}
-    (hμ : IsStable p μ) (hν : IsStable p ν) {i : Fin n} (hi : i ∈ worsePartnerMen p ν μ) :
-    relativeMenPermutation μ ν i ∈ worsePartnerMen p ν μ := by
+    (hμ : IsStable p μ) (hν : IsStable p ν) {i : Fin n} (hi : i ∈ qS p ν μ) :
+    qe μ ν i ∈ qS p ν μ := by
   let j := ν.symm (μ i)
   have hνj : ν j = μ i := ν.apply_symm_apply _
   have hw : p.womanRank (μ i) j < p.womanRank (μ i) i :=
@@ -7202,16 +7202,16 @@ private theorem perm_mem_iff_of_maps_finset (f : Matching n) (S : Finset (Fin n)
   exact f.injective heq ▸ hk
 theorem labeledPairOrientation_of_stable {p : Profile n} {μ ν : Matching n}
     (hμ : IsStable p μ) (hν : IsStable p ν) :
-    LabeledPairOrientation μ ν (worsePartnerMen p μ ν) (worsePartnerMen p ν μ) := by
-  have hright := perm_mem_iff_of_maps_finset (relativeMenPermutation μ ν) (worsePartnerMen p ν μ)
+    LabeledPairOrientation μ ν (qS p μ ν) (qS p ν μ) := by
+  have hright := perm_mem_iff_of_maps_finset (qe μ ν) (qS p ν μ)
     (fun _ hi ↦ relativeMenPermutation_maps_worsePartnerMen hμ hν hi)
-  have hleft' := perm_mem_iff_of_maps_finset (relativeMenPermutation ν μ) (worsePartnerMen p μ ν)
+  have hleft' := perm_mem_iff_of_maps_finset (qe ν μ) (qS p μ ν)
     (fun _ hi ↦ relativeMenPermutation_maps_worsePartnerMen hν hμ hi)
   refine ⟨disjoint_worsePartnerMen p μ ν, union_worsePartnerMen_eq_support p μ ν, ?_, hright⟩
   intro i
-  have hi := hleft' (relativeMenPermutation μ ν i)
-  have he : relativeMenPermutation ν μ (relativeMenPermutation μ ν i) = i := by
-    simp only [relativeMenPermutation, Equiv.trans_apply, Equiv.apply_symm_apply,
+  have hi := hleft' (qe μ ν i)
+  have he : qe ν μ (qe μ ν i) = i := by
+    simp only [qe, Equiv.trans_apply, Equiv.apply_symm_apply,
       Equiv.symm_apply_apply]
   rw [he] at hi
   exact hi.symm
@@ -7227,10 +7227,10 @@ private noncomputable def labeledStablePairMassBound (n u v : ℕ) : ℝ :=
   Real.exp 72 * ((1 + Real.log n) * pairSizeBetaFactor n u * pairSizeBetaFactor n v /
     ((↑(n - 1).factorial : ℝ) * ↑(u - 1).factorial * ↑(v - 1).factorial))
 theorem measure_twoStableOrientationEvent_le_labeledStablePairMassBound
-    {n u v : ℕ} (h : ValidPairSizes n (u, v)) (μ ν : Matching n) (A : Finset (Fin n))
-    (hu : (pairOrientedMovedMen μ ν A).card = u)
-    (hv : (pairOrientedMovedMen μ ν (Finset.univ \ A)).card = v) :
-    continuousScoreLaw n (twoStableOrientationEvent μ ν A (A.image μ)) ≤
+    {n u v : ℕ} (h : zA n (u, v)) (μ ν : Matching n) (A : Finset (Fin n))
+    (hu : (qO μ ν A).card = u)
+    (hv : (qO μ ν (Finset.univ \ A)).card = v) :
+    continuousScoreLaw n (zE μ ν A (A.image μ)) ≤
       ENNReal.ofReal (labeledStablePairMassBound n u v) := by
   have hn : 0 < n := by have := h.1; have := h.2.2; omega
   have hu₀ : 0 < u := by have := h.1; omega
@@ -7243,32 +7243,32 @@ theorem measure_twoStableOrientationEvent_le_labeledStablePairMassBound
     (by simpa only [pairLaplaceClosed] using lintegral_twoStableClosedLaplaceRadial_le h) _
 private theorem pairOrientedMovedMen_eq_sides {n : ℕ} {μ ν : Matching n}
     {U V : Finset (Fin n)} (hUV : LabeledPairOrientation μ ν U V) :
-    pairOrientedMovedMen ν μ U = U ∧
-      pairOrientedMovedMen ν μ (Finset.univ \ U) = V := by
+    qO ν μ U = U ∧
+      qO ν μ (Finset.univ \ U) = V := by
   have hm (i : Fin n) : ν i ≠ μ i ↔ i ∈ U ∨ i ∈ V := by
     rw [← Finset.mem_union, hUV.union_support]
-    simp only [relativeMenPermutation, Equiv.Perm.mem_support, Equiv.trans_apply]
+    simp only [qe, Equiv.Perm.mem_support, Equiv.trans_apply]
     exact ne_comm.trans (not_congr ν.symm_apply_eq).symm
   constructor
   · ext i
-    simp only [pairOrientedMovedMen, Finset.mem_filter, hm, and_iff_left_iff_imp]
+    simp only [qO, Finset.mem_filter, hm, and_iff_left_iff_imp]
     exact fun hi ↦ Or.inl hi
   · ext i
-    simp only [pairOrientedMovedMen, Finset.mem_filter, Finset.mem_sdiff,
+    simp only [qO, Finset.mem_filter, Finset.mem_sdiff,
       Finset.mem_univ, true_and, hm]
     exact ⟨fun ⟨hi, h⟩ ↦ h.resolve_left hi,
       fun hi ↦ ⟨fun hj ↦ Finset.disjoint_left.mp hUV.disjoint hj hi, Or.inr hi⟩⟩
 theorem measure_stablePairSector_le_labeledStablePairMassBound {n u v : ℕ}
     {μ ν : Matching n} {U V : Finset (Fin n)}
-    (h : ValidPairSizes n (u, v)) (hUV : LabeledPairOrientation μ ν U V)
+    (h : zA n (u, v)) (hUV : LabeledPairOrientation μ ν U V)
     (hu : U.card = u) (hv : V.card = v)
-    {E : Set (ScoreProfile n)}
+    {E : Set (qA n)}
     (hE : ∀ᵐ x ∂continuousScoreLaw n, x ∈ E →
-      IsScoreStable x μ ∧ IsScoreStable x ν ∧
-        U = worsePartnerMen (profileOfScores x) μ ν) :
+      qi x μ ∧ qi x ν ∧
+        U = qS (profileOfScores x) μ ν) :
     continuousScoreLaw n E ≤ ENNReal.ofReal (labeledStablePairMassBound n u v) := by
   have hsub : continuousScoreLaw n E ≤
-      continuousScoreLaw n (twoStableOrientationEvent ν μ U (U.image ν)) := by
+      continuousScoreLaw n (zE ν μ U (U.image ν)) := by
     apply measure_mono_ae
     filter_upwards [ae_injective_rows n, hE] with x hx hs he
     obtain ⟨hμ, hν, hU⟩ := hs he
@@ -7278,7 +7278,7 @@ theorem measure_stablePairSector_le_labeledStablePairMassBound {n u v : ℕ}
     h ν μ U ((congrArg Finset.card (pairOrientedMovedMen_eq_sides hUV).1).trans hu)
     ((congrArg Finset.card (pairOrientedMovedMen_eq_sides hUV).2).trans hv))
 theorem labeledStablePairMassBound_mul_factorials {n u v : ℕ}
-    (h : ValidPairSizes n (u, v)) :
+    (h : zA n (u, v)) :
     ((n.factorial : ℝ) ^ 2 / ↑(n - u - v).factorial) * labeledStablePairMassBound n u v =
       Real.exp 72 * (1 + Real.log n) * twoStablePairSizeKernel n (u, v) := by
   rw [twoStablePairSizeKernel_eq_beta_factors h, labeledStablePairMassBound]
@@ -7292,41 +7292,41 @@ open Filter Finset MeasureTheory Set StableMarriage
 open scoped BigOperators ENNReal
 namespace IncomparableLP
 variable {n : ℕ}
-private abbrev LabeledMatchingOrientation (n : ℕ) :=
+private abbrev zN (n : ℕ) :=
   (Matching n × Matching n) × (Finset (Fin n) × Finset (Fin n))
-private noncomputable def scorePairOrientationSides (x : ScoreProfile n) (μ ν : Matching n) :
+private noncomputable def scorePairOrientationSides (x : qA n) (μ ν : Matching n) :
     Finset (Fin n) × Finset (Fin n) :=
-  (worsePartnerMen (profileOfScores x) μ ν, worsePartnerMen (profileOfScores x) ν μ)
-private noncomputable def scorePairOrientationSizes (x : ScoreProfile n) (μ ν : Matching n) : ℕ × ℕ :=
+  (qS (profileOfScores x) μ ν, qS (profileOfScores x) ν μ)
+private noncomputable def scorePairOrientationSizes (x : qA n) (μ ν : Matching n) : ℕ × ℕ :=
   ((scorePairOrientationSides x μ ν).1.card, (scorePairOrientationSides x μ ν).2.card)
 theorem measurableSet_scorePairOrientationSides_eq (μ ν : Matching n)
     (uv : Finset (Fin n) × Finset (Fin n)) :
-    MeasurableSet {x : ScoreProfile n | scorePairOrientationSides x μ ν = uv} :=
+    MeasurableSet {x : qA n | scorePairOrientationSides x μ ν = uv} :=
   measurable_profileOfScores n (MeasurableSet.of_discrete :
-    MeasurableSet {p : Profile n | (worsePartnerMen p μ ν, worsePartnerMen p ν μ) = uv})
+    MeasurableSet {p : Profile n | (qS p μ ν, qS p ν μ) = uv})
 theorem measurable_scorePairOrientationSizes (μ ν : Matching n) :
-    Measurable (fun x : ScoreProfile n ↦ scorePairOrientationSizes x μ ν) :=
+    Measurable (fun x : qA n ↦ scorePairOrientationSizes x μ ν) :=
   (Measurable.of_discrete (f := fun p : Profile n ↦
-    ((worsePartnerMen p μ ν).card, (worsePartnerMen p ν μ).card))).comp
+    ((qS p μ ν).card, (qS p ν μ).card))).comp
       (measurable_profileOfScores n)
-private def scoreFixedOrientationPairEvent (R : ScoreProfile n → Matching n → Matching n → Prop)
-    (z : LabeledMatchingOrientation n) : Set (ScoreProfile n) :=
-  scoreIncomparablePairEvent R z.1.1 z.1.2 ∩
+private def zH (R : qA n → Matching n → Matching n → Prop)
+    (z : zN n) : Set (qA n) :=
+  qU R z.1.1 z.1.2 ∩
     {x | scorePairOrientationSides x z.1.1 z.1.2 = z.2}
 theorem scoreFixedOrientationPairEvent_data
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
-    {z : LabeledMatchingOrientation n} {x : ScoreProfile n}
-    (hx : x ∈ scoreFixedOrientationPairEvent R z) :
-    IsScoreStable x z.1.1 ∧ IsScoreStable x z.1.2 ∧
-      z.2.1 = worsePartnerMen (profileOfScores x) z.1.1 z.1.2 ∧
-      z.2.2 = worsePartnerMen (profileOfScores x) z.1.2 z.1.1 := by
+    {R : qA n → Matching n → Matching n → Prop}
+    {z : zN n} {x : qA n}
+    (hx : x ∈ zH R z) :
+    qi x z.1.1 ∧ qi x z.1.2 ∧
+      z.2.1 = qS (profileOfScores x) z.1.1 z.1.2 ∧
+      z.2.2 = qS (profileOfScores x) z.1.2 z.1.1 := by
   have he : scorePairOrientationSides x z.1.1 z.1.2 = z.2 := hx.2
   exact ⟨hx.1.1, hx.1.2.1, (congrArg Prod.fst he).symm, (congrArg Prod.snd he).symm⟩
-private noncomputable def scorePairSizeMass (R : ScoreProfile n → Matching n → Matching n → Prop)
+private noncomputable def scorePairSizeMass (R : qA n → Matching n → Matching n → Prop)
     (s : ℕ × ℕ) : ℝ≥0∞ :=
   ∑ μ : Matching n, ∑ ν : Matching n, continuousScoreLaw n
-    (scoreIncomparablePairEvent R μ ν ∩ {x | scorePairOrientationSizes x μ ν = s})
-theorem scorePairSizeMass_ne_top (R : ScoreProfile n → Matching n → Matching n → Prop)
+    (qU R μ ν ∩ {x | scorePairOrientationSizes x μ ν = s})
+theorem scorePairSizeMass_ne_top (R : qA n → Matching n → Matching n → Prop)
     (s : ℕ × ℕ) : scorePairSizeMass R s ≠ ⊤ :=
   ENNReal.sum_ne_top.mpr fun _ _ ↦ ENNReal.sum_ne_top.mpr fun _ _ ↦ measure_ne_top _ _
 private theorem measure_eq_sum_inter_fibers {Ω α : Type*} [MeasurableSpace Ω]
@@ -7349,30 +7349,30 @@ private noncomputable def orientationSupportsOfSizes (n : ℕ) (s : ℕ × ℕ) 
   classical
   exact univ.filter fun uv ↦ (uv.1.card, uv.2.card) = s
 private noncomputable def fixedOrientationSizeMarks (n : ℕ) (s : ℕ × ℕ) :
-    Finset (LabeledMatchingOrientation n) :=
+    Finset (zN n) :=
   (univ : Finset (Matching n × Matching n)).product (orientationSupportsOfSizes n s)
-private theorem mem_fixedOrientationSizeMarks {z : LabeledMatchingOrientation n} {s : ℕ × ℕ} :
+private theorem mem_fixedOrientationSizeMarks {z : zN n} {s : ℕ × ℕ} :
     z ∈ fixedOrientationSizeMarks n s ↔ (z.2.1.card, z.2.2.card) = s := by
   classical
   simp [fixedOrientationSizeMarks, orientationSupportsOfSizes, product_eq_sprod]
 private theorem scorePairSizeMass_eq_sum_fixedMarks
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
+    {R : qA n → Matching n → Matching n → Prop}
     (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) (s : ℕ × ℕ) :
     scorePairSizeMass R s =
       ∑ z ∈ fixedOrientationSizeMarks n s, continuousScoreLaw n
-        (scoreFixedOrientationPairEvent R z) := by
+        (zH R z) := by
   classical
   unfold scorePairSizeMass fixedOrientationSizeMarks
   rw [product_eq_sprod, sum_product, Fintype.sum_prod_type]
   refine sum_congr rfl fun μ _ ↦ sum_congr rfl fun ν _ ↦ ?_
-  let E := scoreIncomparablePairEvent R μ ν
+  let E := qU R μ ν
   let G := {x | scorePairOrientationSizes x μ ν = s}
-  let f (x : ScoreProfile n) := scorePairOrientationSides x μ ν
+  let f (x : qA n) := scorePairOrientationSides x μ ν
   have hmG : MeasurableSet G :=
     (measurable_scorePairOrientationSizes μ ν) (measurableSet_singleton s)
   have hc : ∀ᵐ x ∂continuousScoreLaw n, x ∈ E ∩ G → f x ∈ orientationSupportsOfSizes n s :=
     Eventually.of_forall fun x hx ↦ mem_filter.mpr ⟨mem_univ _, hx.2⟩
-  rw [measure_eq_sum_inter_fibers ((measurableSet_scoreIncomparablePairEvent hR μ ν).inter hmG)
+  rw [measure_eq_sum_inter_fibers ((zU hR μ ν).inter hmG)
     (measurableSet_scorePairOrientationSides_eq μ ν) _ hc]
   refine sum_congr rfl fun uv huv ↦ congrArg (continuousScoreLaw n) ?_
   have hsize := (mem_filter.mp huv).2
@@ -7382,45 +7382,45 @@ private theorem scorePairSizeMass_eq_sum_fixedMarks
   exact (congrArg (fun uv : Finset (Fin n) × Finset (Fin n) ↦ (uv.1.card, uv.2.card))
     h.2).trans hsize
 theorem ae_scoreFixedOrientationPairEvent_labeled
-    (R : ScoreProfile n → Matching n → Matching n → Prop) (z : LabeledMatchingOrientation n) :
-    ∀ᵐ x ∂continuousScoreLaw n, x ∈ scoreFixedOrientationPairEvent R z →
+    (R : qA n → Matching n → Matching n → Prop) (z : zN n) :
+    ∀ᵐ x ∂continuousScoreLaw n, x ∈ zH R z →
       LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2 := by
   filter_upwards [ae_injective_rows n] with x ht hx
   have hs : IsStable (profileOfScores x) z.1.1 :=
-    (isStable_profileOfScores_iff ht _).mpr hx.1.1
+    (zP ht _).mpr hx.1.1
   have hs' : IsStable (profileOfScores x) z.1.2 :=
-    (isStable_profileOfScores_iff ht _).mpr hx.1.2.1
+    (zP ht _).mpr hx.1.2.1
   have h := labeledPairOrientation_of_stable hs hs'
   have he : scorePairOrientationSides x z.1.1 z.1.2 = z.2 := hx.2
   change LabeledPairOrientation z.1.1 z.1.2
     (scorePairOrientationSides x z.1.1 z.1.2).1 (scorePairOrientationSides x z.1.1 z.1.2).2 at h
   rwa [he] at h
 private noncomputable def labeledOrientationBin (n : ℕ) (s : ℕ × ℕ) (P T : Multiset ℕ → Prop) :
-    Finset (LabeledMatchingOrientation n) := by
+    Finset (zN n) := by
   classical
   exact univ.filter fun z ↦
     ∃ h : LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2,
       z.2.1.card = s.1 ∧ z.2.2.card = s.2 ∧ P h.leftPerm.cycleType ∧ T h.rightPerm.cycleType
 theorem mem_labeledOrientationBin {s : ℕ × ℕ} {P T : Multiset ℕ → Prop}
-    {z : LabeledMatchingOrientation n} :
+    {z : zN n} :
     z ∈ labeledOrientationBin n s P T ↔
       ∃ h : LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2,
         z.2.1.card = s.1 ∧ z.2.2.card = s.2 ∧ P h.leftPerm.cycleType ∧ T h.rightPerm.cycleType := by
   classical
   simp [labeledOrientationBin]
 theorem card_labeledOrientationBin (n : ℕ) (s : ℕ × ℕ) (P T : Multiset ℕ → Prop) :
-    (labeledOrientationBin n s P T).card = Nat.card (LabeledOrientationPairs n s.1 s.2 P T) := by
+    (labeledOrientationBin n s P T).card = Nat.card (zI n s.1 s.2 P T) := by
   rw [← Nat.card_eq_finsetCard]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ mem_labeledOrientationBin)
 theorem scorePairSizeMass_eq_sum_labeled
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
+    {R : qA n → Matching n → Matching n → Prop}
     (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) (s : ℕ × ℕ) (P T : Multiset ℕ → Prop)
-    (hcycle : ∀ (z : LabeledMatchingOrientation n)
+    (hcycle : ∀ (z : zN n)
       (h : LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2),
-      ∀ᵐ x ∂continuousScoreLaw n, x ∈ scoreFixedOrientationPairEvent R z →
+      ∀ᵐ x ∂continuousScoreLaw n, x ∈ zH R z →
         P h.leftPerm.cycleType ∧ T h.rightPerm.cycleType) :
     scorePairSizeMass R s = ∑ z ∈ labeledOrientationBin n s P T,
-      continuousScoreLaw n (scoreFixedOrientationPairEvent R z) := by
+      continuousScoreLaw n (zH R z) := by
   rw [scorePairSizeMass_eq_sum_fixedMarks hR]
   symm
   refine sum_subset (fun z hz ↦ ?_) fun z hz hnot ↦ ?_
@@ -7435,16 +7435,16 @@ theorem scorePairSizeMass_eq_sum_labeled
   · filter_upwards [ae_scoreFixedOrientationPairEvent_labeled R z] with x hx he
     exact h (hx he)
 theorem scorePairSizeMass_le_card_mul
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
+    {R : qA n → Matching n → Matching n → Prop}
     (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) (s : ℕ × ℕ) (P T : Multiset ℕ → Prop)
-    (hcycle : ∀ (z : LabeledMatchingOrientation n)
+    (hcycle : ∀ (z : zN n)
       (h : LabeledPairOrientation z.1.1 z.1.2 z.2.1 z.2.2),
-      ∀ᵐ x ∂continuousScoreLaw n, x ∈ scoreFixedOrientationPairEvent R z →
+      ∀ᵐ x ∂continuousScoreLaw n, x ∈ zH R z →
         P h.leftPerm.cycleType ∧ T h.rightPerm.cycleType)
     {U : ℝ≥0∞}
-    (hU : ∀ z : LabeledOrientationPairs n s.1 s.2 P T,
-      continuousScoreLaw n (scoreFixedOrientationPairEvent R z.val) ≤ U) :
-    scorePairSizeMass R s ≤ (Nat.card (LabeledOrientationPairs n s.1 s.2 P T) : ℝ≥0∞) * U := by
+    (hU : ∀ z : zI n s.1 s.2 P T,
+      continuousScoreLaw n (zH R z.val) ≤ U) :
+    scorePairSizeMass R s ≤ (Nat.card (zI n s.1 s.2 P T) : ℝ≥0∞) * U := by
   rw [scorePairSizeMass_eq_sum_labeled hR s P T hcycle]
   calc
     _ ≤ ∑ _z ∈ labeledOrientationBin n s P T, U :=
@@ -7452,9 +7452,9 @@ theorem scorePairSizeMass_le_card_mul
     _ = _ := by rw [sum_const, nsmul_eq_mul, card_labeledOrientationBin]
 private noncomputable def validPairSizeFinset (n : ℕ) : Finset (ℕ × ℕ) := by
   classical
-  exact ((range (n + 1)).product (range (n + 1))).filter (ValidPairSizes n)
+  exact ((range (n + 1)).product (range (n + 1))).filter (zA n)
 @[simp] theorem mem_validPairSizeFinset {s : ℕ × ℕ} :
-    s ∈ validPairSizeFinset n ↔ ValidPairSizes n s := by
+    s ∈ validPairSizeFinset n ↔ zA n s := by
   classical
   constructor
   · intro h
@@ -7469,56 +7469,56 @@ private theorem two_le_finsetCard_of_fixedPointFree {α : Type*} {s : Finset α}
   exact one_lt_card.mpr ⟨(f ⟨i, hi⟩).val, (f ⟨i, hi⟩).property, i, hi,
     fun h ↦ hf _ (Subtype.ext h)⟩
 private theorem worsePartnerMen_nonempty_of_not_menWeaklyPrefer {p : Profile n} {μ ν : Matching n}
-    (h : ¬ MenWeaklyPrefer p μ ν) : (worsePartnerMen p μ ν).Nonempty := by
+    (h : ¬ qt p μ ν) : (qS p μ ν).Nonempty := by
   by_contra h0
   apply h
   intro m
   exact le_of_not_gt fun hm ↦ h0 ⟨m, mem_filter.mpr ⟨mem_univ _, hm⟩⟩
 theorem LabeledPairOrientation.validPairSizes_of_nonempty {μ ν : Matching n}
     {U V : Finset (Fin n)} (h : LabeledPairOrientation μ ν U V)
-    (hU : U.Nonempty) (hV : V.Nonempty) : ValidPairSizes n (U.card, V.card) := by
+    (hU : U.Nonempty) (hV : V.Nonempty) : zA n (U.card, V.card) := by
   refine ⟨two_le_finsetCard_of_fixedPointFree hU h.leftPerm h.leftPerm_apply_ne,
     two_le_finsetCard_of_fixedPointFree hV h.rightPerm h.rightPerm_apply_ne, ?_⟩
   rw [← card_union_of_disjoint h.disjoint, h.union_support]
   exact (card_le_univ _).trans_eq (Fintype.card_fin n)
 theorem ae_validPairSizes_of_scoreIncomparablePairEvent
-    (R : ScoreProfile n → Matching n → Matching n → Prop) (μ ν : Matching n) :
-    ∀ᵐ x ∂continuousScoreLaw n, x ∈ scoreIncomparablePairEvent R μ ν →
-      ValidPairSizes n (scorePairOrientationSizes x μ ν) := by
+    (R : qA n → Matching n → Matching n → Prop) (μ ν : Matching n) :
+    ∀ᵐ x ∂continuousScoreLaw n, x ∈ qU R μ ν →
+      zA n (scorePairOrientationSizes x μ ν) := by
   filter_upwards [ae_injective_rows n] with x ht hx
   have h := labeledPairOrientation_of_stable
-    ((isStable_profileOfScores_iff ht μ).mpr hx.1)
-    ((isStable_profileOfScores_iff ht ν).mpr hx.2.1)
+    ((zP ht μ).mpr hx.1)
+    ((zP ht ν).mpr hx.2.1)
   exact h.validPairSizes_of_nonempty
     (worsePartnerMen_nonempty_of_not_menWeaklyPrefer hx.2.2.1.1)
     (worsePartnerMen_nonempty_of_not_menWeaklyPrefer hx.2.2.1.2)
 theorem scorePairMass_eq_sum_sizeMass
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
+    {R : qA n → Matching n → Matching n → Prop}
     (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) (S : Finset (ℕ × ℕ))
     (hS : ∀ μ ν : Matching n, ∀ᵐ x ∂continuousScoreLaw n,
-      x ∈ scoreIncomparablePairEvent R μ ν → scorePairOrientationSizes x μ ν ∈ S) :
+      x ∈ qU R μ ν → scorePairOrientationSizes x μ ν ∈ S) :
     (∑ μ : Matching n, ∑ ν : Matching n,
-      continuousScoreLaw n (scoreIncomparablePairEvent R μ ν)) =
+      continuousScoreLaw n (qU R μ ν)) =
         ∑ s ∈ S, scorePairSizeMass R s := by
   let g (μ ν : Matching n) (s : ℕ × ℕ) :=
-    continuousScoreLaw n (scoreIncomparablePairEvent R μ ν ∩
+    continuousScoreLaw n (qU R μ ν ∩
       {x | scorePairOrientationSizes x μ ν = s})
   calc
     _ = ∑ μ : Matching n, ∑ ν : Matching n, ∑ s ∈ S, g μ ν s := by
       refine sum_congr rfl fun μ _ ↦ sum_congr rfl fun ν _ ↦ ?_
-      exact measure_eq_sum_inter_fibers (measurableSet_scoreIncomparablePairEvent hR μ ν)
+      exact measure_eq_sum_inter_fibers (zU hR μ ν)
         (fun s ↦ (measurable_scorePairOrientationSizes μ ν) (measurableSet_singleton s))
         S (hS μ ν)
     _ = ∑ μ : Matching n, ∑ s ∈ S, ∑ ν : Matching n, g μ ν s :=
       sum_congr rfl fun _ _ ↦ sum_comm
     _ = _ := sum_comm
 theorem scorePairMass_real_eq_sum_sizeMass
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
+    {R : qA n → Matching n → Matching n → Prop}
     (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) (S : Finset (ℕ × ℕ))
     (hS : ∀ μ ν : Matching n, ∀ᵐ x ∂continuousScoreLaw n,
-      x ∈ scoreIncomparablePairEvent R μ ν → scorePairOrientationSizes x μ ν ∈ S) :
+      x ∈ qU R μ ν → scorePairOrientationSizes x μ ν ∈ S) :
     (∑ μ : Matching n, ∑ ν : Matching n,
-      (continuousScoreLaw n).real (scoreIncomparablePairEvent R μ ν)) =
+      (continuousScoreLaw n).real (qU R μ ν)) =
         ∑ s ∈ S, (scorePairSizeMass R s).toReal := by
   have h := congrArg ENNReal.toReal (scorePairMass_eq_sum_sizeMass hR S hS)
   rw [ENNReal.toReal_sum (fun _ _ ↦ ENNReal.sum_ne_top.mpr fun _ _ ↦ measure_ne_top _ _),
@@ -7535,7 +7535,7 @@ open scoped ENNReal
 namespace IncomparableLP
 variable {n : ℕ}
 private theorem factorialEnvelope_mul_labeledMass {u v : ℕ}
-    (hs : ValidPairSizes n (u, v)) :
+    (hs : zA n (u, v)) :
     ((n.factorial : ℝ≥0∞) ^ 2 / (n - u - v).factorial) *
         ENNReal.ofReal (labeledStablePairMassBound n u v) =
       ENNReal.ofReal (Real.exp 72 * (1 + Real.log n) * twoStablePairSizeKernel n (u, v)) := by
@@ -7545,8 +7545,8 @@ private theorem factorialEnvelope_mul_labeledMass {u v : ℕ}
       ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
   rw [he, ← ENNReal.ofReal_mul (by positivity), labeledStablePairMassBound_mul_factorials hs]
 private theorem scorePairSizeMass_toReal_le_of_envelope
-    {R : ScoreProfile n → Matching n → Matching n → Prop} {u v : ℕ}
-    (hs : ValidPairSizes n (u, v)) {a : ℝ} (ha : 0 ≤ a)
+    {R : qA n → Matching n → Matching n → Prop} {u v : ℕ}
+    (hs : zA n (u, v)) {a : ℝ} (ha : 0 ≤ a)
     (h : scorePairSizeMass R (u, v) ≤ ENNReal.ofReal a *
       (((n.factorial : ℝ≥0∞) ^ 2 / (n - u - v).factorial) *
         ENNReal.ofReal (labeledStablePairMassBound n u v))) :
@@ -7559,10 +7559,10 @@ private theorem scorePairSizeMass_toReal_le_of_envelope
     positivity
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq (ENNReal.toReal_ofReal hn)
 private theorem scoreFixedOrientationPairEvent_le_labeledMass
-    {R : ScoreProfile n → Matching n → Matching n → Prop} {u v : ℕ}
-    (hs : ValidPairSizes n (u, v)) {P T : Multiset ℕ → Prop}
-    (z : LabeledOrientationPairs n u v P T) :
-    continuousScoreLaw n (scoreFixedOrientationPairEvent R z.val) ≤
+    {R : qA n → Matching n → Matching n → Prop} {u v : ℕ}
+    (hs : zA n (u, v)) {P T : Multiset ℕ → Prop}
+    (z : zI n u v P T) :
+    continuousScoreLaw n (zH R z.val) ≤
       ENNReal.ofReal (labeledStablePairMassBound n u v) := by
   obtain ⟨hor, hu, hv, _, _⟩ := z.property
   apply measure_stablePairSector_le_labeledStablePairMassBound hs hor hu hv
@@ -7570,8 +7570,8 @@ private theorem scoreFixedOrientationPairEvent_le_labeledMass
     ⟨(scoreFixedOrientationPairEvent_data hx).1, (scoreFixedOrientationPairEvent_data hx).2.1,
       (scoreFixedOrientationPairEvent_data hx).2.2.1⟩
 theorem scorePairSizeMass_toReal_le_kernel
-    {R : ScoreProfile n → Matching n → Matching n → Prop}
-    (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) {s : ℕ × ℕ} (hs : ValidPairSizes n s) :
+    {R : qA n → Matching n → Matching n → Prop}
+    (hR : ∀ μ ν, MeasurableSet {x | R x μ ν}) {s : ℕ × ℕ} (hs : zA n s) :
     (scorePairSizeMass R s).toReal ≤
       Real.exp 72 * (1 + Real.log n) * twoStablePairSizeKernel n s := by
   rcases s with ⟨u, v⟩
@@ -7593,16 +7593,16 @@ namespace IncomparableLP
 variable {n : ℕ}
 private theorem sum_scoreTwoLongOrientations_le (hn : 0 < n) {b : ℝ} (hb : 0 < b) :
     (∑ μ : Matching n, ∑ ν : Matching n,
-      (continuousScoreLaw n).real (scoreIncomparablePairEvent (ScoreTwoLongOrientations b) μ ν)) ≤
+      (continuousScoreLaw n).real (qU (zL b) μ ν)) ≤
       longPairEnvelope (Real.exp 72) b n := by
   classical
   let S := (validPairSizeFinset n).filter fun s ↦
     b * Real.sqrt (n : ℝ) ≤ (s.1 : ℝ) ∧ b * Real.sqrt (n : ℝ) ≤ (s.2 : ℝ)
-  have hS (s : ℕ × ℕ) (hs : s ∈ S) : ValidPairSizes n s :=
+  have hS (s : ℕ × ℕ) (hs : s ∈ S) : zA n s :=
     mem_validPairSizeFinset.mp (Finset.mem_filter.mp hs).1
   rw [scorePairMass_real_eq_sum_sizeMass (measurableSet_scoreTwoLongOrientations b) S ?_]
   · exact sum_twoStablePairSizeWeights_le hn S
-      (fun s ↦ (scorePairSizeMass (ScoreTwoLongOrientations b) s).toReal)
+      (fun s ↦ (scorePairSizeMass (zL b) s).toReal)
       (Real.exp_pos 72).le
       (fun s hs ↦ scorePairSizeMass_toReal_le_kernel (measurableSet_scoreTwoLongOrientations b)
         (hS s hs))
@@ -7610,7 +7610,7 @@ private theorem sum_scoreTwoLongOrientations_le (hn : 0 < n) {b : ℝ} (hb : 0 <
         (fun s hs ↦ (Finset.mem_filter.mp hs).2))
   · intro μ ν
     filter_upwards [ae_validPairSizes_of_scoreIncomparablePairEvent
-      (ScoreTwoLongOrientations b) μ ν] with x hx he
+      (zL b) μ ν] with x hx he
     exact Finset.mem_filter.mpr ⟨mem_validPairSizeFinset.mpr (hx he), he.2.2.2⟩
 theorem PivotCountParameters.integral_incomparableCountProductMass_le_envelope
     (q : PivotCountParameters) (hn : 0 < n) {κ : ℝ} (hb : 0 < q.lowerLength)
@@ -7620,7 +7620,7 @@ theorem PivotCountParameters.integral_incomparableCountProductMass_le_envelope
   (q.integral_incomparableCountProducts_le_sum hn hκ hcap).trans
     (sum_scoreTwoLongOrientations_le hn hb)
 private theorem incomparableCountProductMass_nonneg (q : PivotCountParameters)
-    {n : ℕ} (x : ScoreProfile n) : 0 ≤ q.incomparableCountProductMass x := by
+    {n : ℕ} (x : qA n) : 0 ≤ q.incomparableCountProductMass x := by
   apply Finset.sum_nonneg
   intro i _
   apply Finset.sum_nonneg

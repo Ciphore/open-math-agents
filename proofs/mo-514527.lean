@@ -4722,3 +4722,4 @@ theorem OMA.solution : type_of% @OMA.S_mo_514527.main := by
       OMA.P_mo_514527.intCat_matBoolAdd_no_products,
       OMA.P_mo_514527.intCat_matBoolAdd_no_coproducts,
       OMA.P_mo_514527.intCat_matBoolAdd_no_biproducts⟩
+

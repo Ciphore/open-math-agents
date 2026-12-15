@@ -14,10 +14,10 @@ section CastHom
 
 variable {Obj : Type} {Hom : Obj → Obj → Type}
 
-theorem castHom_rfl {A B : Obj} (f : Hom A B) :
+theorem qf {A B : Obj} (f : Hom A B) :
     castHom (rfl : A = A) (rfl : B = B) f = f := rfl
 
-theorem castHom_trans {A₁ A₂ A₃ B₁ B₂ B₃ : Obj}
+theorem qR {A₁ A₂ A₃ B₁ B₂ B₃ : Obj}
     (hA₁ : A₁ = A₂) (hA₂ : A₂ = A₃) (hB₁ : B₁ = B₂) (hB₂ : B₂ = B₃) (f : Hom A₁ B₁) :
     castHom hA₂ hB₂ (castHom hA₁ hB₁ f) = castHom (hA₁.trans hA₂) (hB₁.trans hB₂) f := by
   cases hA₁; cases hA₂; cases hB₁; cases hB₂; rfl
@@ -26,27 +26,27 @@ theorem castHom_inj {A A' B B' : Obj} (hA : A = A') (hB : B = B') {f g : Hom A B
     (h : castHom hA hB f = castHom hA hB g) : f = g := by
   cases hA; cases hB; exact h
 
-theorem castHom_eq_iff {A A' B B' : Obj} (hA : A = A') (hB : B = B')
+theorem zC {A A' B B' : Obj} (hA : A = A') (hB : B = B')
     (f : Hom A B) (g : Hom A' B') :
     castHom hA hB f = g ↔ f = castHom hA.symm hB.symm g := by
   cases hA; cases hB; rfl
 
-theorem castHom_id (C : Cat) {A A' : C.Obj} (h : A = A') :
+theorem zU (C : Cat) {A A' : C.Obj} (h : A = A') :
     castHom h h (C.id A) = C.id A' := by
   cases h; rfl
 
-theorem castHom_comp (C : Cat) {A A' B B' D D' : C.Obj}
+theorem qV (C : Cat) {A A' B B' D D' : C.Obj}
     (hA : A = A') (hB : B = B') (hD : D = D')
     (g : C.Hom B D) (f : C.Hom A B) :
     C.comp (castHom hB hD g) (castHom hA hB f) = castHom hA hD (C.comp g f) := by
   cases hA; cases hB; cases hD; rfl
 
-theorem castHom_comp_left (C : Cat) {A B B' D D' : C.Obj}
+theorem qt (C : Cat) {A B B' D D' : C.Obj}
     (hB : B = B') (hD : D = D') (g : C.Hom B D) (f : C.Hom A B') :
     C.comp (castHom hB hD g) f = castHom rfl hD (C.comp g (castHom rfl hB.symm f)) := by
   cases hB; cases hD; rfl
 
-theorem castHom_comp_right (C : Cat) {A A' B B' D : C.Obj}
+theorem qw (C : Cat) {A A' B B' D : C.Obj}
     (hA : A = A') (hB : B = B') (g : C.Hom B' D) (f : C.Hom A B) :
     C.comp g (castHom hA hB f) = castHom hA rfl (C.comp (castHom hB.symm rfl g) f) := by
   cases hA; cases hB; rfl
@@ -58,21 +58,21 @@ theorem castHom_tensor (C : StrictTracedSMC) {A A' B B' D D' E E' : C.Obj}
       castHom (congrArg₂ C.tensorObj hA hD) (congrArg₂ C.tensorObj hB hE) (C.tensorHom f g) := by
   cases hA; cases hB; cases hD; cases hE; rfl
 
-theorem castHom_tensor_left (C : StrictTracedSMC) {A A' B B' D E : C.Obj}
+theorem qs (C : StrictTracedSMC) {A A' B B' D E : C.Obj}
     (hA : A = A') (hB : B = B') (f : C.Hom A B) (g : C.Hom D E) :
     C.tensorHom (castHom hA hB f) g =
       castHom (congrArg (fun t => C.tensorObj t D) hA)
         (congrArg (fun t => C.tensorObj t E) hB) (C.tensorHom f g) := by
   cases hA; cases hB; rfl
 
-theorem castHom_tensor_right (C : StrictTracedSMC) {A B D D' E E' : C.Obj}
+theorem qx (C : StrictTracedSMC) {A B D D' E E' : C.Obj}
     (hD : D = D') (hE : E = E') (f : C.Hom A B) (g : C.Hom D E) :
     C.tensorHom f (castHom hD hE g) =
       castHom (congrArg (C.tensorObj A) hD)
         (congrArg (C.tensorObj B) hE) (C.tensorHom f g) := by
   cases hD; cases hE; rfl
 
-theorem tensorHom_comp_id_right (C : StrictTracedSMC) {A B D U : C.Obj}
+theorem qX (C : StrictTracedSMC) {A B D U : C.Obj}
     (g : C.Hom B D) (f : C.Hom A B) :
     C.tensorHom (C.comp g f) (C.id U) =
       C.comp (C.tensorHom g (C.id U)) (C.tensorHom f (C.id U)) := by
@@ -97,10 +97,10 @@ def symm23 (A B D : C.Obj) :
   castHom (C.tensor_assoc A B D).symm (C.tensor_assoc A D B).symm
     (C.tensorHom (C.id A) (C.symm B D))
 
-theorem symm23_symm23 (A B D : C.Obj) :
+theorem zB (A B D : C.Obj) :
     C.comp (symm23 C A D B) (symm23 C A B D) = C.id (C.tensorObj (C.tensorObj A B) D) := by
   unfold symm23
-  rw [castHom_comp, C.tensor_comp, C.id_comp, C.symm_symm, C.tensor_id, castHom_id]
+  rw [qV, C.tensor_comp, C.id_comp, C.symm_symm, C.tensor_id, zU]
 
 theorem symm23_nat {A A' B B' D D' : C.Obj}
     (f : C.Hom A A') (g : C.Hom B B') (h : C.Hom D D') :
@@ -110,15 +110,15 @@ theorem symm23_nat {A A' B B' D D' : C.Obj}
   have h1 : C.tensorHom (C.tensorHom f g) h =
       castHom (C.tensor_assoc A B D).symm (C.tensor_assoc A' B' D').symm
         (C.tensorHom f (C.tensorHom g h)) := by
-    rw [← C.tensorHom_assoc, castHom_trans]; rfl
+    rw [← C.tensorHom_assoc, qR]; rfl
   have h2 : C.tensorHom (C.tensorHom f h) g =
       castHom (C.tensor_assoc A D B).symm (C.tensor_assoc A' D' B').symm
         (C.tensorHom f (C.tensorHom h g)) := by
-    rw [← C.tensorHom_assoc, castHom_trans]; rfl
-  rw [h1, h2, castHom_comp, castHom_comp, C.tensor_comp, C.tensor_comp,
+    rw [← C.tensorHom_assoc, qR]; rfl
+  rw [h1, h2, qV, qV, C.tensor_comp, C.tensor_comp,
     C.id_comp, C.comp_id, C.symm_nat]
 
-theorem symm_tensor_left (A B D : C.Obj) :
+theorem qn (A B D : C.Obj) :
     C.comp (C.tensorHom (C.symm A D) (C.id B)) (symm23 C A B D) =
       castHom rfl (C.tensor_assoc D A B).symm (C.symm (C.tensorObj A B) D) := by
   have hR := C.symm_tensor_right D A B
@@ -126,13 +126,13 @@ theorem symm_tensor_left (A B D : C.Obj) :
       (C.comp (C.tensorHom (C.symm A D) (C.id B)) (symm23 C A B D)) =
       C.id (C.tensorObj (C.tensorObj A B) D) := by
     rw [C.assoc, ← C.assoc (C.tensorHom (C.symm D A) (C.id B)),
-      C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, C.id_comp, symm23_symm23]
+      C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, C.id_comp, zB]
   have h3 : C.comp (castHom (C.tensor_assoc D A B).symm rfl (C.symm D (C.tensorObj A B)))
       (C.comp (C.tensorHom (C.symm A D) (C.id B)) (symm23 C A B D)) =
       C.id (C.tensorObj (C.tensorObj A B) D) := by
     rw [← hR]; exact h1
   have h4 := congrArg (C.comp (castHom rfl (C.tensor_assoc D A B).symm (C.symm (C.tensorObj A B) D))) h3
-  rw [← C.assoc, castHom_comp, C.symm_symm, castHom_id, C.id_comp, C.comp_id] at h4
+  rw [← C.assoc, qV, C.symm_symm, zU, C.id_comp, C.comp_id] at h4
   exact h4
 
 theorem symm_unit_right (A : C.Obj) :
@@ -140,22 +140,22 @@ theorem symm_unit_right (A : C.Obj) :
   have h := C.symm_unit_left A
   have h1 : C.comp (castHom (C.tensor_unit A) (C.unit_tensor A) (C.symm A C.unit))
       (castHom (C.unit_tensor A) (C.tensor_unit A) (C.symm C.unit A)) = C.id A := by
-    rw [castHom_comp, C.symm_symm, castHom_id]
+    rw [qV, C.symm_symm, zU]
   rw [h, C.comp_id] at h1
   exact h1
 
 /-- Yang-Baxter / Reidemeister III on `(A ⊗ B) ⊗ D → (D ⊗ B) ⊗ A`. -/
-theorem symm_yang_baxter (A B D : C.Obj) :
+theorem zp (A B D : C.Obj) :
     C.comp (C.tensorHom (C.symm B D) (C.id A))
       (C.comp (symm23 C B A D) (C.tensorHom (C.symm A B) (C.id D))) =
     C.comp (symm23 C D A B)
       (C.comp (C.tensorHom (C.symm A D) (C.id B)) (symm23 C A B D)) := by
-  rw [← C.assoc, symm_tensor_left C B A D, symm_tensor_left C A B D]
+  rw [← C.assoc, qn C B A D, qn C A B D]
   unfold symm23
-  rw [castHom_comp, castHom_comp_left, castHom_rfl, C.symm_nat (C.symm A B) (C.id D)]
+  rw [qV, qt, qf, C.symm_nat (C.symm A B) (C.id D)]
 
 /-- Right superposition of trace: `(Tr^U f) ⊗ id D`. -/
-theorem trace_superpose_right {A B D U : C.Obj}
+theorem zQ {A B D U : C.Obj}
     (f : C.Hom (C.tensorObj A U) (C.tensorObj B U)) :
     C.tensorHom (C.trace f) (C.id D) =
       C.trace (C.comp (symm23 C B U D) (C.comp (C.tensorHom f (C.id D)) (symm23 C A D U))) := by
@@ -170,20 +170,20 @@ theorem trace_superpose_right {A B D U : C.Obj}
         castHom (C.tensor_assoc D B U).symm rfl (C.symm D (C.tensorObj B U)) :=
       C.symm_tensor_right D B U
     have h1 := congrArg (C.comp (symm23 C B U D)) hR
-    rw [← C.assoc, symm23_symm23, C.id_comp] at h1
+    rw [← C.assoc, zB, C.id_comp] at h1
     exact h1
   have hR : C.tensorHom (C.symm A D) (C.id U) =
       C.comp (castHom rfl (C.tensor_assoc D A U).symm (C.symm (C.tensorObj A U) D)) (symm23 C A D U) := by
-    have hS := symm_tensor_left C A U D
+    have hS := qn C A U D
     have h1 := congrArg (fun x => C.comp x (symm23 C A D U)) hS
-    rw [C.assoc, symm23_symm23, C.comp_id] at h1
+    rw [C.assoc, zB, C.comp_id] at h1
     exact h1
   rw [hL, hR, C.assoc]
   congr 1
   rw [← C.assoc (castHom (C.tensor_assoc D B U).symm rfl _),
     ← C.assoc (C.comp (castHom (C.tensor_assoc D B U).symm rfl _) _)]
   congr 1
-  rw [C.assoc, castHom_comp, castHom_comp, castHom_rfl]
+  rw [C.assoc, qV, qV, qf]
   have hsn := C.symm_nat f (C.id D)
   have hsn2 := congrArg (C.comp (C.symm D (C.tensorObj B U))) hsn
   rw [← C.assoc, C.symm_symm, C.id_comp] at hsn2
@@ -201,18 +201,18 @@ def swap34 (A P Q R : C.Obj) :
           (C.tensorObj (C.tensorObj (C.tensorObj A P) R) Q) :=
   symm23 C (C.tensorObj A P) Q R
 
-theorem swap23_swap23 (A P Q R : C.Obj) :
+theorem zo (A P Q R : C.Obj) :
     C.comp (swap23 C A Q P R) (swap23 C A P Q R) =
       C.id (C.tensorObj (C.tensorObj (C.tensorObj A P) Q) R) := by
   unfold swap23
-  rw [C.tensor_comp, symm23_symm23, C.id_comp, C.tensor_id]
+  rw [C.tensor_comp, zB, C.id_comp, C.tensor_id]
 
-theorem swap34_swap34 (A P Q R : C.Obj) :
+theorem zX (A P Q R : C.Obj) :
     C.comp (swap34 C A P R Q) (swap34 C A P Q R) =
       C.id (C.tensorObj (C.tensorObj (C.tensorObj A P) Q) R) :=
-  symm23_symm23 C (C.tensorObj A P) Q R
+  zB C (C.tensorObj A P) Q R
 
-theorem swap34_nat {A A' P P' Q R : C.Obj}
+theorem zg {A A' P P' Q R : C.Obj}
     (f : C.Hom (C.tensorObj A P) (C.tensorObj A' P')) :
     C.comp (swap34 C A' P' Q R) (C.tensorHom (C.tensorHom f (C.id Q)) (C.id R)) =
       C.comp (C.tensorHom (C.tensorHom f (C.id R)) (C.id Q)) (swap34 C A P Q R) :=
@@ -223,7 +223,7 @@ private theorem assoc4 (A X Y Z : C.Obj) :
       C.tensorObj A (C.tensorObj (C.tensorObj X Y) Z) := by
   rw [C.tensor_assoc, C.tensor_assoc, C.tensor_assoc]
 
-private theorem swap23_as_tensorL (A X Y Z : C.Obj) :
+private theorem zD (A X Y Z : C.Obj) :
     swap23 C A X Y Z =
       castHom (assoc4 C A X Y Z).symm (assoc4 C A Y X Z).symm
         (C.tensorHom (C.id A) (C.tensorHom (C.symm X Y) (C.id Z))) := by
@@ -232,9 +232,9 @@ private theorem swap23_as_tensorL (A X Y Z : C.Obj) :
       castHom (C.tensor_assoc A (C.tensorObj X Y) Z) (C.tensor_assoc A (C.tensorObj Y X) Z)
         (C.tensorHom (C.tensorHom (C.id A) (C.symm X Y)) (C.id Z)) :=
     (C.tensorHom_assoc (C.id A) (C.symm X Y) (C.id Z)).symm
-  rw [h1, castHom_trans, castHom_tensor_left]
+  rw [h1, qR, qs]
 
-private theorem swap34_as_tensorL (A X Y Z : C.Obj) :
+private theorem qp (A X Y Z : C.Obj) :
     swap34 C A X Y Z =
       castHom (assoc4 C A X Y Z).symm (assoc4 C A X Z Y).symm
         (C.tensorHom (C.id A) (symm23 C X Y Z)) := by
@@ -243,18 +243,18 @@ private theorem swap34_as_tensorL (A X Y Z : C.Obj) :
       castHom (C.tensor_assoc A X (C.tensorObj Y Z)) (C.tensor_assoc A X (C.tensorObj Z Y))
         (C.tensorHom (C.tensorHom (C.id A) (C.id X)) (C.symm Y Z)) :=
     (C.tensorHom_assoc (C.id A) (C.id X) (C.symm Y Z)).symm
-  rw [castHom_tensor_right, castHom_trans, h1, C.tensor_id, castHom_trans]
+  rw [qx, qR, h1, C.tensor_id, qR]
 
 /-- Yang-Baxter on wires (2, 3, 4) of `((A ⊗ P) ⊗ Q) ⊗ R → ((A ⊗ R) ⊗ Q) ⊗ P`. -/
-theorem swap234_yang_baxter (A P Q R : C.Obj) :
+theorem zK (A P Q R : C.Obj) :
     C.comp (swap23 C A Q R P) (C.comp (swap34 C A Q P R) (swap23 C A P Q R)) =
     C.comp (swap34 C A R P Q) (C.comp (swap23 C A P R Q) (swap34 C A P Q R)) := by
-  rw [swap23_as_tensorL, swap34_as_tensorL, swap23_as_tensorL,
-    swap34_as_tensorL, swap23_as_tensorL, swap34_as_tensorL]
-  rw [castHom_comp, castHom_comp, castHom_comp, castHom_comp]
+  rw [zD, qp, zD,
+    qp, zD, qp]
+  rw [qV, qV, qV, qV]
   rw [C.tensor_comp, C.tensor_comp, C.tensor_comp, C.tensor_comp]
   simp only [C.id_comp]
-  rw [symm_yang_baxter]
+  rw [zp]
 
 /-- Swapping the two trace variables in a double trace `Tr^V (Tr^U f)`. -/
 theorem trace_swap {A B U V : C.Obj}
@@ -263,7 +263,7 @@ theorem trace_swap {A B U V : C.Obj}
       C.trace (C.trace (C.comp (symm23 C B V U) (C.comp f (symm23 C A U V)))) := by
   have h1 : C.trace (C.trace f) =
       C.trace (castHom (C.tensor_assoc A V U) (C.tensor_assoc B V U) f) := by
-    rw [C.trace_vanish_tensor, castHom_trans]; rfl
+    rw [C.trace_vanish_tensor, qR]; rfl
   have h2 : C.trace (castHom (C.tensor_assoc A V U) (C.tensor_assoc B V U) f) =
       C.trace (C.comp (C.tensorHom (C.id B) (C.symm V U))
         (C.comp (castHom (C.tensor_assoc A V U) (C.tensor_assoc B V U) f)
@@ -290,7 +290,7 @@ section IntCatSection
 
 variable (C : StrictTracedSMC)
 
-theorem intComp_id_left {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+theorem qc {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
     intComp C (intId C Y) f = f := by
   dsimp [IntHom] at f
   unfold intComp intId
@@ -298,12 +298,12 @@ theorem intComp_id_left {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
     (C.comp (C.tensorHom (C.id (C.tensorObj Y.1 Y.2)) (C.id X.2))
       (C.comp (symm23 C Y.1 X.2 Y.2)
         (C.comp (C.tensorHom f (C.id Y.2)) (symm23 C X.1 Y.2 Y.2))))) = f
-  rw [C.tensor_id, C.id_comp, ← C.assoc (symm23 C Y.1 Y.2 X.2), symm23_symm23, C.id_comp,
+  rw [C.tensor_id, C.id_comp, ← C.assoc (symm23 C Y.1 Y.2 X.2), zB, C.id_comp,
     C.trace_tight_left]
   unfold symm23
   rw [← C.trace_superpose, C.trace_yank, C.tensor_id, C.comp_id]
 
-theorem intComp_id_right {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+theorem qi {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
     intComp C f (intId C X) = f := by
   dsimp [IntHom] at f
   unfold intComp intId
@@ -312,11 +312,11 @@ theorem intComp_id_right {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
       (C.comp (symm23 C X.1 X.2 Y.2)
         (C.comp (C.tensorHom (C.id (C.tensorObj X.1 X.2)) (C.id Y.2))
           (symm23 C X.1 Y.2 X.2))))) = f
-  rw [C.tensor_id, C.id_comp, symm23_symm23, C.comp_id, C.trace_tight_right]
+  rw [C.tensor_id, C.id_comp, zB, C.comp_id, C.trace_tight_right]
   unfold symm23
   rw [← C.trace_superpose, C.trace_yank, C.tensor_id, C.id_comp]
 
-theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
+theorem qE {X Y Z W : C.Obj × C.Obj}
     (h : IntHom C Z W) (g : IntHom C Y Z) (f : IntHom C X Y) :
     intComp C (intComp C h g) f = intComp C h (intComp C g f) := by
   dsimp [IntHom] at h g f
@@ -342,10 +342,10 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
             (C.comp (C.tensorHom g (C.id W.2)) (symm23 C Y.1 W.2 Z.2)))))) (C.id X.2))
         (C.comp (symm23 C Y.1 X.2 W.2)
           (C.comp (C.tensorHom f (C.id W.2)) (symm23 C X.1 W.2 Y.2))))) = _
-    rw [trace_superpose_right]
+    rw [zQ]
     rw [← C.trace_tight_right, ← C.trace_tight_left]
     congr 1; congr 1
-    simp only [tensorHom_comp_id_right, C.assoc]
+    simp only [qX, C.assoc]
     rfl
   have hRHS : intComp C h (intComp C g f) =
       C.trace (C.trace
@@ -369,10 +369,10 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
               (C.comp (symm23 C Y.1 X.2 Z.2)
                 (C.comp (C.tensorHom f (C.id Z.2)) (symm23 C X.1 Z.2 Y.2)))))) (C.id W.2))
             (symm23 C X.1 W.2 Z.2))))) = _
-    rw [trace_superpose_right]
+    rw [zQ]
     rw [← C.trace_tight_right, ← C.trace_tight_left, ← C.trace_tight_left, ← C.trace_tight_left]
     congr 1; congr 1
-    simp only [tensorHom_comp_id_right, C.assoc]
+    simp only [qX, C.assoc]
     rfl
   rw [hLHS, hRHS]
   refine Eq.trans ?_ (trace_swap C _).symm
@@ -383,7 +383,7 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
         (C.comp (swap23 C W.1 Z.2 X.2 Y.2) (swap34 C W.1 Z.2 Y.2 X.2)) =
       C.comp (swap23 C W.1 Y.2 X.2 Z.2)
         (C.comp (swap34 C W.1 Y.2 Z.2 X.2) (swap23 C W.1 Z.2 Y.2 X.2)) :=
-    (swap234_yang_baxter C W.1 Z.2 Y.2 X.2).symm
+    (zK C W.1 Z.2 Y.2 X.2).symm
   -- Step 2: between `g` and `h`
   have stepGH :
       C.comp (swap23 C Z.1 X.2 W.2 Y.2)
@@ -391,8 +391,8 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
           (C.comp (swap23 C Z.1 Y.2 X.2 W.2) (swap34 C Z.1 Y.2 W.2 X.2))) =
       C.comp (swap34 C Z.1 W.2 Y.2 X.2) (swap23 C Z.1 Y.2 W.2 X.2) := by
     have h0 := congrArg (fun x => C.comp x (swap34 C Z.1 Y.2 W.2 X.2))
-      (swap234_yang_baxter C Z.1 Y.2 X.2 W.2)
-    simp only [C.assoc, swap34_swap34, C.comp_id] at h0
+      (zK C Z.1 Y.2 X.2 W.2)
+    simp only [C.assoc, zX, C.comp_id] at h0
     exact h0
   -- Step 3: between `f` and `g`
   have stepFG :
@@ -400,15 +400,15 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
         (C.comp (swap23 C Y.1 X.2 Z.2 W.2) (swap34 C Y.1 X.2 W.2 Z.2)) =
       C.comp (swap23 C Y.1 W.2 Z.2 X.2)
         (C.comp (swap34 C Y.1 W.2 X.2 Z.2) (swap23 C Y.1 X.2 W.2 Z.2)) :=
-    (swap234_yang_baxter C Y.1 X.2 W.2 Z.2).symm
+    (zK C Y.1 X.2 W.2 Z.2).symm
   -- Step 4: bottom 4 swaps (below `f`)
   have stepBot :
       C.comp (swap23 C X.1 Z.2 Y.2 W.2)
         (C.comp (swap34 C X.1 Z.2 W.2 Y.2)
           (C.comp (swap23 C X.1 W.2 Z.2 Y.2) (swap34 C X.1 W.2 Y.2 Z.2))) =
       C.comp (swap34 C X.1 Y.2 W.2 Z.2) (swap23 C X.1 W.2 Y.2 Z.2) := by
-    rw [← swap234_yang_baxter C X.1 W.2 Y.2 Z.2, ← C.assoc (swap23 C X.1 Z.2 Y.2 W.2),
-      swap23_swap23, C.id_comp]
+    rw [← zK C X.1 W.2 Y.2 Z.2, ← C.assoc (swap23 C X.1 Z.2 Y.2 W.2),
+      zo, C.id_comp]
   -- Chain the 4 steps with `swap34_nat` across `h`, `g`, `f`!
   change _ = C.comp (swap34 C W.1 X.2 Z.2 Y.2) (C.comp _ (swap34 C X.1 W.2 Y.2 Z.2))
   simp only [C.assoc]
@@ -420,19 +420,19 @@ theorem intComp_assoc {X Y Z W : C.Obj × C.Obj}
       C.comp (swap34 C Y.1 X.2 W.2 Z.2)
         (C.comp (C.tensorHom (C.tensorHom f (C.id W.2)) (C.id Z.2))
           (swap23 C X.1 W.2 Y.2 Z.2)) := by
-    rw [stepBot, ← C.assoc, ← swap34_nat, C.assoc]
+    rw [stepBot, ← C.assoc, ← zg, C.assoc]
   -- Pull `swap34` across `g`:
   have hG : C.tensorHom (C.tensorHom g (C.id X.2)) (C.id W.2) =
       C.comp (swap34 C Z.1 Y.2 W.2 X.2)
         (C.comp (C.tensorHom (C.tensorHom g (C.id W.2)) (C.id X.2))
           (swap34 C Y.1 Z.2 X.2 W.2)) := by
-    rw [← C.assoc, swap34_nat C g, C.assoc, swap34_swap34, C.comp_id]
+    rw [← C.assoc, zg C g, C.assoc, zX, C.comp_id]
   -- Pull `swap34` across `h`:
   have hH : C.comp (C.tensorHom (C.tensorHom h (C.id X.2)) (C.id Y.2))
       (swap34 C Z.1 W.2 Y.2 X.2) =
       C.comp (swap34 C W.1 Z.2 Y.2 X.2)
         (C.tensorHom (C.tensorHom h (C.id Y.2)) (C.id X.2)) :=
-    (swap34_nat C h).symm
+    (zg C h).symm
   rw [hBot]
   rw [hG]
   simp only [C.assoc]
@@ -469,9 +469,9 @@ abbrev IntCat (C : StrictTracedSMC) : Cat where
   Hom := IntHom C
   id := intId C
   comp := intComp C
-  assoc := intComp_assoc C
-  id_comp := intComp_id_left C
-  comp_id := intComp_id_right C
+  assoc := qE C
+  id_comp := qc C
+  comp_id := qi C
 
 theorem isIntCat_intCat : IsIntCat C (IntCat C) :=
   ⟨rfl, fun _ _ f => f, fun _ _ f => f, fun _ _ _ => rfl, fun _ _ _ => rfl,
@@ -484,20 +484,20 @@ theorem isIntCat_intCat : IsIntCat C (IntCat C) :=
 abbrev intDual (X : C.Obj × C.Obj) : C.Obj × C.Obj := (X.2, X.1)
 
 /-- Dual morphism `f^* : Y^* → X^*` in `IntCat C`. -/
-def intDualHom {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+def qC {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
     IntHom C (intDual C Y) (intDual C X) :=
   C.comp (C.symm Y.1 X.2) (C.comp f (C.symm Y.2 X.1))
 
-theorem intDualHom_invol {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
-    intDualHom C (intDualHom C f) = f := by
+theorem qb {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+    qC C (qC C f) = f := by
   dsimp [IntHom] at f
   change C.comp (C.symm X.2 Y.1)
     (C.comp (C.comp (C.symm Y.1 X.2) (C.comp f (C.symm Y.2 X.1))) (C.symm X.1 Y.2)) = f
   rw [C.assoc, ← C.assoc (C.symm X.2 Y.1), C.symm_symm, C.id_comp, C.assoc, C.symm_symm, C.comp_id]
 
-theorem intDualHom_id (X : C.Obj × C.Obj) :
-    intDualHom C (intId C X) = intId C (intDual C X) := by
-  unfold intDualHom intId intDual
+theorem zH (X : C.Obj × C.Obj) :
+    qC C (intId C X) = intId C (intDual C X) := by
+  unfold qC intId intDual
   dsimp only
   rw [C.id_comp, C.symm_symm]
 
@@ -506,15 +506,15 @@ private theorem trace_yank_right (U D : C.Obj) :
     C.trace (C.comp (symm23 C U U D)
       (C.comp (C.tensorHom (C.symm U U) (C.id D)) (symm23 C U D U))) =
       C.id (C.tensorObj U D) := by
-  rw [← trace_superpose_right, C.trace_yank, C.tensor_id]
+  rw [← zQ, C.trace_yank, C.tensor_id]
 
 /-- Helper: 3-wire equality `(id Z ⊗ σ_{U, X}) ∘ σ_{U⊗X, Z} = (σ_{X, Z} ⊗ id U) ∘ σ_{U, X⊗Z}`. -/
 private theorem symm_3wire_flip (U X Z : C.Obj) :
     C.comp (symm23 C Z U X) (castHom rfl (C.tensor_assoc Z U X).symm (C.symm (C.tensorObj U X) Z)) =
     C.comp (C.tensorHom (C.symm X Z) (C.id U))
       (castHom (C.tensor_assoc U X Z).symm rfl (C.symm U (C.tensorObj X Z))) := by
-  rw [← symm_tensor_left C U X Z, ← C.symm_tensor_right U X Z]
-  exact (symm_yang_baxter C U X Z).symm
+  rw [← qn C U X Z, ← C.symm_tensor_right U X Z]
+  exact (zp C U X Z).symm
 
 /-- Helper: trace-yank through two spectator wires `X, Z`. -/
 private theorem trace_yank_double (U X Z : C.Obj) :
@@ -530,7 +530,7 @@ private theorem trace_yank_double (U X Z : C.Obj) :
         (C.comp (C.tensorHom (C.symm U U) (C.id (C.tensorObj X Z)))
           (symm23 C U (C.tensorObj X Z) U)))) = C.id (C.tensorObj (C.tensorObj U X) Z) := by
     rw [castHom_trace (C := C) (C.tensor_assoc U X Z).symm (C.tensor_assoc U X Z).symm rfl, hy,
-      castHom_id]
+      zU]
   rw [← C.comp_id (symm23 C U X Z), ← hy', ← C.trace_tight_left]
   congr 1
   have hcod : C.tensorObj U (C.tensorObj Z (C.tensorObj U X)) =
@@ -548,13 +548,13 @@ private theorem trace_yank_double (U X Z : C.Obj) :
           (C.tensorHom (C.symm (C.tensorObj U X) U) (C.id Z))) := by
     have hR := congrArg (castHom rfl (C.tensor_assoc (C.tensorObj U Z) U X).symm)
       (C.symm_tensor_right (C.tensorObj U X) U Z)
-    rw [castHom_trans] at hR
+    rw [qR] at hR
     rw [← hR]
     have hcc : ∀ {P Q₁ Q₂ R₁ R₂ : C.Obj} (hQ : Q₁ = Q₂) (hR : R₁ = R₂)
         (a : C.Hom Q₁ R₁) (b : C.Hom P Q₁),
         castHom rfl hR (C.comp a b) = C.comp (castHom hQ hR a) (castHom rfl hQ b) := by
       intro _ _ _ _ _ hQ hR a b; cases hQ; cases hR; rfl
-    rw [hcc hmid (C.tensor_assoc (C.tensorObj U Z) U X).symm, castHom_trans]
+    rw [hcc hmid (C.tensor_assoc (C.tensorObj U Z) U X).symm, qR]
   have hTop : C.comp (swap34 C U Z U X)
       (castHom ((C.tensor_assoc U (C.tensorObj U X) Z).symm.trans hmid) hcod
         (C.tensorHom (C.id U) (C.symm (C.tensorObj U X) Z))) =
@@ -569,13 +569,13 @@ private theorem trace_yank_double (U X Z : C.Obj) :
           (C.tensorHom (C.id U)
             (C.comp (symm23 C Z U X)
               (castHom rfl (C.tensor_assoc Z U X).symm (C.symm (C.tensorObj U X) Z)))) := by
-      rw [swap34_as_tensorL]
+      rw [qp]
       have hsub : C.tensorHom (C.id U) (C.comp (symm23 C Z U X)
             (castHom rfl (C.tensor_assoc Z U X).symm (C.symm (C.tensorObj U X) Z))) =
           C.comp (C.tensorHom (C.id U) (symm23 C Z U X))
             (C.tensorHom (C.id U) (castHom rfl (C.tensor_assoc Z U X).symm (C.symm (C.tensorObj U X) Z))) := by
         rw [C.tensor_comp, C.id_comp]
-      rw [hsub, castHom_tensor_right]
+      rw [hsub, qx]
       have hcc4 : ∀ {A₁ A₂ B₁ B₂ B₃ D₁ D₂ : C.Obj}
           (hA : A₁ = A₂) (hB₁ : B₁ = B₂) (hB₂ : B₂ = B₃) (hD : D₁ = D₂)
           (a : C.Hom B₂ D₁) (b : C.Hom A₁ B₁),
@@ -592,14 +592,14 @@ private theorem trace_yank_double (U X Z : C.Obj) :
             (C.comp (C.tensorHom (C.symm X Z) (C.id U))
               (castHom (C.tensor_assoc U X Z).symm rfl (C.symm U (C.tensorObj X Z))))) := by
       have hA : C.tensorHom (symm23 C U X Z) (C.id U) = swap23 C U X Z U := rfl
-      rw [hA, swap23_as_tensorL]
+      rw [hA, zD]
       unfold symm23
       have hsub : C.tensorHom (C.id U) (C.comp (C.tensorHom (C.symm X Z) (C.id U))
             (castHom (C.tensor_assoc U X Z).symm rfl (C.symm U (C.tensorObj X Z)))) =
           C.comp (C.tensorHom (C.id U) (C.tensorHom (C.symm X Z) (C.id U)))
             (C.tensorHom (C.id U) (castHom (C.tensor_assoc U X Z).symm rfl (C.symm U (C.tensorObj X Z)))) := by
         rw [C.tensor_comp, C.id_comp]
-      rw [hsub, castHom_tensor_right, castHom_trans]
+      rw [hsub, qx, qR]
       have hcc5 : ∀ {A₁ A₂ A₃ B₁ B₂ D₁ D₂ : C.Obj}
           (hA₁ : A₁ = A₂) (hA₂ : A₂ = A₃) (hB : B₁ = B₂) (hD : D₁ = D₂)
           (a : C.Hom B₁ D₁) (b : C.Hom A₁ B₁),
@@ -619,11 +619,11 @@ private theorem trace_yank_double (U X Z : C.Obj) :
         (symm23 C U (C.tensorObj X Z) U) =
         castHom rfl (C.tensor_assoc U U (C.tensorObj X Z)).symm
           (C.symm (C.tensorObj U (C.tensorObj X Z)) U) :=
-      symm_tensor_left C U (C.tensorObj X Z) U
-    rw [h2, castHom_trans]
+      qn C U (C.tensorObj X Z) U
+    rw [h2, qR]
     have h3 := congrArg (castHom rfl hmid)
-      (symm_tensor_left C (C.tensorObj U X) Z U)
-    rw [castHom_trans] at h3
+      (qn C (C.tensorObj U X) Z U)
+    rw [qR] at h3
     have hcc : ∀ {P Q R R' : C.Obj} (hR : R = R') (a : C.Hom Q R) (b : C.Hom P Q),
         castHom rfl hR (C.comp a b) = C.comp (castHom rfl hR a) b := by
       intro _ _ _ _ hR a b; cases hR; rfl
@@ -634,7 +634,7 @@ private theorem trace_yank_double (U X Z : C.Obj) :
         castHom (congrArg (fun t => C.tensorObj t U) h) (congrArg (C.tensorObj U) h) (C.symm P U) =
           C.symm Q U := by
       intro _ _ h; cases h; rfl
-    rw [← hsym (C.tensor_assoc U X Z).symm, castHom_trans]
+    rw [← hsym (C.tensor_assoc U X Z).symm, qR]
   rw [h1, ← C.assoc (swap34 C U Z U X), ← C.assoc (swap34 C U Z U X), hTop, C.assoc, C.assoc, hBot]
   have hcc2 : ∀ {P₁ P₂ Q₁ Q₂ R₁ R₂ : C.Obj} (hP : P₁ = P₂) (hQ : Q₁ = Q₂) (hR : R₁ = R₂)
       (a : C.Hom Q₁ R₁) (b : C.Hom P₁ Q₁),
@@ -643,7 +643,7 @@ private theorem trace_yank_double (U X Z : C.Obj) :
   rw [hcc2]
 
 /-- Symmetric double-trace body for `intDualHom_comp`. -/
-private def dualCompBody {X Y Z : C.Obj × C.Obj}
+private def zt {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
     C.Hom (C.tensorObj (C.tensorObj (C.tensorObj X.1 Z.2) Y.2) Y.1)
           (C.tensorObj (C.tensorObj (C.tensorObj Z.1 X.2) Y.2) Y.1) :=
@@ -659,12 +659,12 @@ private def dualCompBody {X Y Z : C.Obj × C.Obj}
           (C.symm (C.tensorObj Y.1 X.2) (C.tensorObj Z.1 Y.2))))
   C.comp pout (C.comp (C.tensorHom f g) pin)
 
-private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
+private theorem zf {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
-    C.trace (C.trace (dualCompBody C g f)) = intComp C g f := by
+    C.trace (C.trace (zt C g f)) = intComp C g f := by
   dsimp [IntHom] at f g
   congr 1
-  unfold dualCompBody
+  unfold zt
   have hfg : C.tensorHom f g =
       C.comp (C.tensorHom (C.id (C.tensorObj Y.1 X.2)) g)
         (C.tensorHom f (C.id (C.tensorObj Y.1 Z.2))) := by
@@ -675,7 +675,7 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
       C.comp (castHom rfl (C.tensor_assoc (C.tensorObj Y.1 X.2) Y.1 Z.2)
         (swap34 C Y.1 X.2 Z.2 Y.1))
         (C.tensorHom (C.comp (C.tensorHom f (C.id Z.2)) (symm23 C X.1 Z.2 Y.2)) (C.id Y.1)) := by
-    rw [castHom_comp_right]
+    rw [qw]
     have h1 : C.comp (castHom (C.tensor_assoc (C.tensorObj X.1 Y.2) Y.1 Z.2).symm rfl
         (C.tensorHom f (C.id (C.tensorObj Y.1 Z.2)))) (swap34 C X.1 Y.2 Z.2 Y.1) =
         C.comp (castHom rfl (C.tensor_assoc (C.tensorObj Y.1 X.2) Y.1 Z.2)
@@ -685,15 +685,15 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
           (C.tensor_assoc (C.tensorObj Y.1 X.2) Y.1 Z.2).symm
           (C.tensorHom f (C.id (C.tensorObj Y.1 Z.2))) =
           C.tensorHom (C.tensorHom f (C.id Y.1)) (C.id Z.2) := by
-        rw [← C.tensor_id Y.1 Z.2, ← C.tensorHom_assoc, castHom_trans]; rfl
+        rw [← C.tensor_id Y.1 Z.2, ← C.tensorHom_assoc, qR]; rfl
       have hnat := congrArg (castHom rfl (C.tensor_assoc (C.tensorObj Y.1 X.2) Y.1 Z.2))
-        (swap34_nat C (Q := Z.2) (R := Y.1) f)
+        (zg C (Q := Z.2) (R := Y.1) f)
       have hcc : ∀ {P Q R R' : C.Obj} (hR : R = R') (a : C.Hom Q R) (b : C.Hom P Q),
           castHom rfl hR (C.comp a b) = C.comp (castHom rfl hR a) b := by
         intro _ _ _ _ hR a b; cases hR; rfl
-      rw [hcc, hcc, ← h2, castHom_trans] at hnat
+      rw [hcc, hcc, ← h2, qR] at hnat
       exact hnat.symm
-    rw [← C.assoc, h1, C.assoc, tensorHom_comp_id_right]
+    rw [← C.assoc, h1, C.assoc, qX]
     rfl
   have hOut : C.comp (C.comp (swap23 C Z.1 Y.2 X.2 Y.1)
         (C.comp (swap34 C Z.1 Y.2 Y.1 X.2)
@@ -704,7 +704,7 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
         (C.comp (swap34 C Y.1 Z.2 Y.1 X.2)
           (castHom rfl (C.tensor_assoc (C.tensorObj Y.1 Z.2) Y.1 X.2).symm
             (C.symm (C.tensorObj Y.1 X.2) (C.tensorObj Y.1 Z.2)))) := by
-    rw [C.assoc, C.assoc, castHom_comp_left, castHom_rfl, C.symm_nat]
+    rw [C.assoc, C.assoc, qt, qf, C.symm_nat]
     have h1 : C.comp (swap34 C Z.1 Y.2 Y.1 X.2)
         (castHom rfl (C.tensor_assoc (C.tensorObj Z.1 Y.2) Y.1 X.2).symm
           (C.tensorHom g (C.id (C.tensorObj Y.1 X.2)))) =
@@ -715,14 +715,14 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
           castHom (C.tensor_assoc (C.tensorObj Y.1 Z.2) Y.1 X.2).symm
             (C.tensor_assoc (C.tensorObj Z.1 Y.2) Y.1 X.2).symm
             (C.tensorHom g (C.id (C.tensorObj Y.1 X.2))) := by
-        rw [← C.tensor_id Y.1 X.2, ← C.tensorHom_assoc, castHom_trans]; rfl
-      have hnat := swap34_nat C (Q := Y.1) (R := X.2) g
+        rw [← C.tensor_id Y.1 X.2, ← C.tensorHom_assoc, qR]; rfl
+      have hnat := zg C (Q := Y.1) (R := X.2) g
       rw [h2] at hnat
       have hnat' := congrArg (fun x => castHom (C.tensor_assoc (C.tensorObj Y.1 Z.2) Y.1 X.2) rfl x) hnat
       have hcc : ∀ {P₁ P₂ Q R : C.Obj} (hP : P₁ = P₂) (a : C.Hom Q R) (b : C.Hom P₁ Q),
           castHom hP rfl (C.comp a b) = C.comp a (castHom hP rfl b) := by
         intro _ _ _ _ hP a b; cases hP; rfl
-      rw [hcc, hcc, castHom_trans] at hnat'
+      rw [hcc, hcc, qR] at hnat'
       exact hnat'
     have hcc : ∀ {P Q R R' : C.Obj} (hR : R = R') (a : C.Hom Q R) (b : C.Hom P Q),
         castHom rfl hR (C.comp a b) = C.comp (castHom rfl hR a) b := by
@@ -734,7 +734,7 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
       ← C.assoc (swap23 C Z.1 Y.2 X.2 Y.1)]
     rw [show C.comp (swap23 C Z.1 Y.2 X.2 Y.1) (C.tensorHom (C.tensorHom g (C.id X.2)) (C.id Y.1)) =
       C.tensorHom (C.comp (symm23 C Z.1 Y.2 X.2) (C.tensorHom g (C.id X.2))) (C.id Y.1) from
-      (tensorHom_comp_id_right C _ _).symm]
+      (qX C _ _).symm]
     congr 1
     exact (hcc3 (C.tensor_assoc (C.tensorObj Y.1 Z.2) Y.1 X.2).symm _ _).symm
   dsimp only
@@ -752,7 +752,7 @@ private theorem trace_dualCompBody {X Y Z : C.Obj × C.Obj}
           (C.symm (C.tensorObj Y.1 X.2) (C.tensorObj Y.1 Z.2)))
           (swap34 C Y.1 X.2 Z.2 Y.1)) := by
     congr 1
-    rw [castHom_comp_right]
+    rw [qw]
     rfl
   rw [C.assoc (swap34 C Y.1 Z.2 Y.1 X.2), hmid, trace_yank_double, C.assoc]
   rfl
@@ -773,17 +773,17 @@ private theorem pin_dual_eq (A B D E : C.Obj) :
       castHom rfl (C.tensor_assoc (C.tensorObj E B) A D)
         (C.tensorHom (C.tensorHom (C.symm B E) (C.id A)) (C.id D)) := by
     unfold swap34 symm23
-    rw [castHom_trans, castHom_comp_right, castHom_rfl]
+    rw [qR, qw, qf]
     have h2 : C.comp (C.tensorHom (C.symm B E) (C.symm D A))
         (C.tensorHom (C.id (C.tensorObj B E)) (C.symm A D)) =
         C.tensorHom (C.symm B E) (C.id (C.tensorObj A D)) := by
       rw [C.tensor_comp, C.comp_id, C.symm_symm]
-    rw [h2, ← C.tensor_id A D, ← C.tensorHom_assoc, castHom_trans]
+    rw [h2, ← C.tensor_id A D, ← C.tensorHom_assoc, qR]
   have h2 : C.comp (swap23 C B A E D)
       (C.tensorHom (C.tensorHom (C.symm A B) (C.id E)) (C.id D)) =
       C.tensorHom (castHom (C.tensor_assoc A B E).symm rfl (C.symm A (C.tensorObj B E))) (C.id D) := by
     unfold swap23
-    rw [← tensorHom_comp_id_right]
+    rw [← qX]
     congr 1
     exact C.symm_tensor_right A B E
   have h3 : C.comp (C.tensorHom (C.tensorHom (C.symm B E) (C.id A)) (C.id D))
@@ -791,7 +791,7 @@ private theorem pin_dual_eq (A B D E : C.Obj) :
       C.comp (C.tensorHom (castHom (C.tensor_assoc A E B).symm rfl (C.symm A (C.tensorObj E B))) (C.id D))
         (swap23 C A B E D) := by
     unfold swap23
-    rw [← tensorHom_comp_id_right, ← tensorHom_comp_id_right]
+    rw [← qX, ← qX]
     congr 1
     unfold symm23
     have hsn := C.symm_nat (C.id A) (C.symm B E)
@@ -814,15 +814,15 @@ private theorem pin_dual_eq (A B D E : C.Obj) :
         castHom (C.tensor_assoc (C.tensorObj E B) A D) rfl
           (C.comp (symm23 C A (C.tensorObj E B) D)
             (C.tensorHom (C.symm (C.tensorObj E B) A) (C.id D))) := by
-      rw [← castHom_eq_iff]; exact (C.symm_tensor_right (C.tensorObj E B) A D).symm
+      rw [← zC]; exact (C.symm_tensor_right (C.tensorObj E B) A D).symm
     have hcc : ∀ {P₁ P₂ Q R : C.Obj} (hP : P₁ = P₂) (a : C.Hom Q R) (b : C.Hom P₁ Q),
         C.comp a (castHom hP rfl b) = castHom hP rfl (C.comp a b) := by
       intro _ _ _ _ hP a b; cases hP; rfl
-    rw [hR, castHom_comp, C.assoc, castHom_tensor_left, castHom_comp_right,
-      castHom_comp_left, hcc, hcc, hcc, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id,
-      castHom_comp_right, C.comp_id]
+    rw [hR, qV, C.assoc, qs, qw,
+      qt, hcc, hcc, hcc, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id,
+      qw, C.comp_id]
     unfold symm23
-    repeat rw [castHom_trans]
+    repeat rw [qR]
   have h5 : C.comp (castHom (assoc4 C A E B D).symm (C.tensor_assoc A D (C.tensorObj E B)).symm
         (C.tensorHom (C.id A) (C.symm (C.tensorObj E B) D)))
       (C.comp (swap23 C A B E D) (swap34 C A B D E)) =
@@ -836,12 +836,12 @@ private theorem pin_dual_eq (A B D E : C.Obj) :
       rw [← C.assoc, C.symm_nat (C.symm B E) (C.id D), C.assoc]
       have hcancel : C.comp (C.symm (C.tensorObj B E) D) (symm23 C B D E) =
           castHom rfl (C.tensor_assoc D B E) (C.tensorHom (C.symm B D) (C.id E)) := by
-        have h1 := congrArg (fun x => C.comp x (symm23 C B D E)) (symm_tensor_left C B E D)
-        rw [C.assoc, symm23_symm23, C.comp_id, castHom_comp_left, castHom_rfl] at h1
-        rw [← castHom_eq_iff]; exact h1.symm
+        have h1 := congrArg (fun x => C.comp x (symm23 C B D E)) (qn C B E D)
+        rw [C.assoc, zB, C.comp_id, qt, qf] at h1
+        rw [← zC]; exact h1.symm
       rw [hcancel]
       unfold symm23
-      rw [castHom_comp_right, castHom_rfl]
+      rw [qw, qf]
       have hcc : ∀ {P Q₁ Q₂ R₁ R₂ : C.Obj} (hQ : Q₁ = Q₂) (hR : R₁ = R₂)
           (a : C.Hom Q₂ R₂) (b : C.Hom P Q₁),
           C.comp (castHom hQ.symm rfl a) b = castHom rfl hR (C.comp (castHom hQ.symm hR.symm a) b) := by
@@ -850,10 +850,10 @@ private theorem pin_dual_eq (A B D E : C.Obj) :
     have hLift := congrArg (fun x =>
       castHom (assoc4 C A B D E).symm (C.tensor_assoc A D (C.tensorObj E B)).symm
         (C.tensorHom (C.id A) x)) hInner
-    rw [swap23_as_tensorL, swap34_as_tensorL, swap34_as_tensorL, swap23_as_tensorL]
-    rw [castHom_comp, castHom_comp, castHom_comp, castHom_trans,
+    rw [zD, qp, qp, zD]
+    rw [qV, qV, qV, qR,
       C.tensor_comp, C.tensor_comp, C.tensor_comp, C.id_comp, C.id_comp]
-    rw [castHom_tensor_right (C := C) rfl (C.tensor_assoc D E B), castHom_trans] at hLift
+    rw [qx (C := C) rfl (C.tensor_assoc D E B), qR] at hLift
     exact hLift
   have hcc : ∀ {P Q R R' : C.Obj} (hR : R = R') (a : C.Hom Q R) (b : C.Hom P Q),
       castHom rfl hR (C.comp a b) = C.comp (castHom rfl hR a) b := by
@@ -924,14 +924,14 @@ private theorem pout_dual_eq (A B D E : C.Obj) :
     simp only [C.assoc] at h2'
     rw [h2']
     rw [← C.assoc (castHom rfl _ (C.symm (C.tensorObj E D) (C.tensorObj B A))),
-      castHom_comp_left, castHom_rfl, C.symm_symm,
+      qt, qf, C.symm_symm,
       ← C.assoc (castHom rfl _ (C.id _)), hidCast]
     simp only [C.assoc]
-    rw [← C.assoc (swap34 C B A E D), swap34_swap34, C.id_comp,
-      ← C.assoc (swap23 C B A D E), swap23_swap23, C.id_comp,
+    rw [← C.assoc (swap34 C B A E D), zX, C.id_comp,
+      ← C.assoc (swap23 C B A D E), zo, C.id_comp,
       ← C.assoc (C.tensorHom (C.tensorHom (C.symm B D) (C.id A)) (C.id E)),
-      ← tensorHom_comp_id_right, ← tensorHom_comp_id_right, C.symm_symm,
-      C.tensor_id, C.tensor_id, C.id_comp, swap34_swap34]
+      ← qX, ← qX, C.symm_symm,
+      C.tensor_id, C.tensor_id, C.id_comp, zX]
   have hXL : C.comp (C.comp (C.symm (C.tensorObj D E) (C.tensorObj A B))
         (castHom rfl (C.tensor_assoc (C.tensorObj D E) A B)
           (C.comp (swap34 C D E B A) (swap23 C D B E A))))
@@ -940,10 +940,10 @@ private theorem pout_dual_eq (A B D E : C.Obj) :
           (castHom rfl (C.tensor_assoc (C.tensorObj D E) A B).symm
             (C.symm (C.tensorObj A B) (C.tensorObj D E))))) =
       C.id (C.tensorObj (C.tensorObj A B) (C.tensorObj D E)) := by
-    rw [C.assoc, ← C.assoc (castHom rfl _ _), castHom_comp_left, castHom_rfl,
-      C.assoc (swap34 C D E B A), swap23_swap23, C.comp_id,
-      ← C.assoc (castHom rfl _ (swap34 C D E B A)), castHom_comp_left, castHom_rfl,
-      swap34_swap34, hidCast, C.symm_symm]
+    rw [C.assoc, ← C.assoc (castHom rfl _ _), qt, qf,
+      C.assoc (swap34 C D E B A), zo, C.comp_id,
+      ← C.assoc (castHom rfl _ (swap34 C D E B A)), qt, qf,
+      zX, hidCast, C.symm_symm]
   rw [← hp] at hR
   calc _ = C.comp (C.id _) _ := (C.id_comp _).symm
     _ = C.comp (C.comp _ (C.comp (C.symm (C.tensorObj D E) (C.tensorObj A B))
@@ -955,19 +955,19 @@ private theorem pout_dual_eq (A B D E : C.Obj) :
     _ = _ := by rw [hXL, C.comp_id]
 
 /-- `intDualHom` is contravariant on `intComp`. -/
-theorem intDualHom_comp {X Y Z : C.Obj × C.Obj}
+theorem qW {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
-    intDualHom C (intComp C g f) = intComp C (intDualHom C f) (intDualHom C g) := by
-  suffices h : intComp C g f = intDualHom C (intComp C (intDualHom C f) (intDualHom C g)) by
-    rw [h, intDualHom_invol]
+    qC C (intComp C g f) = intComp C (qC C f) (qC C g) := by
+  suffices h : intComp C g f = qC C (intComp C (qC C f) (qC C g)) by
+    rw [h, qb]
   dsimp [IntHom] at f g
-  rw [← trace_dualCompBody C g f, ← trace_dualCompBody C (intDualHom C f) (intDualHom C g)]
-  unfold intDualHom
+  rw [← zf C g f, ← zf C (qC C f) (qC C g)]
+  unfold qC
   dsimp only
   rw [← C.trace_tight_right, ← C.trace_tight_left, ← C.trace_tight_right, ← C.trace_tight_left]
   refine Eq.trans ?_ (trace_swap C _).symm
   congr 1; congr 1
-  unfold dualCompBody
+  unfold zt
   dsimp only
   have hmid : C.tensorHom (C.comp (C.symm Z.1 Y.2) (C.comp g (C.symm Z.2 Y.1)))
       (C.comp (C.symm Y.1 X.2) (C.comp f (C.symm Y.2 X.1))) =
@@ -995,27 +995,27 @@ theorem intDualHom_comp {X Y Z : C.Obj × C.Obj}
 
 /-! ### Left positive/negative tensor functors and compact closed adjunction -/
 
-abbrev posTensorObj (P : C.Obj) (X : C.Obj × C.Obj) : C.Obj × C.Obj :=
+abbrev qe (P : C.Obj) (X : C.Obj × C.Obj) : C.Obj × C.Obj :=
   (C.tensorObj P X.1, X.2)
 
-abbrev negTensorObj (Q : C.Obj) (X : C.Obj × C.Obj) : C.Obj × C.Obj :=
+abbrev ql (Q : C.Obj) (X : C.Obj × C.Obj) : C.Obj × C.Obj :=
   (X.1, C.tensorObj Q X.2)
 
-def posTensorL (P : C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
-    IntHom C (posTensorObj C P X) (posTensorObj C P Y) :=
+def qo (P : C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+    IntHom C (qe C P X) (qe C P Y) :=
   castHom (Hom := C.Hom) (C.tensor_assoc P X.1 Y.2).symm (C.tensor_assoc P Y.1 X.2).symm
     (C.tensorHom (C.id P) f)
 
 theorem posTensorL_id (P : C.Obj) (X : C.Obj × C.Obj) :
-    posTensorL C P (intId C X) = intId C (posTensorObj C P X) := by
-  unfold posTensorL intId
-  rw [C.tensor_id, castHom_id]
+    qo C P (intId C X) = intId C (qe C P X) := by
+  unfold qo intId
+  rw [C.tensor_id, zU]
 
 theorem posTensorL_comp (P : C.Obj) {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
-    intComp C (posTensorL C P g) (posTensorL C P f) = posTensorL C P (intComp C g f) := by
+    intComp C (qo C P g) (qo C P f) = qo C P (intComp C g f) := by
   dsimp [IntHom] at f g
-  unfold posTensorL intComp
+  unfold qo intComp
   dsimp only
   rw [C.trace_superpose]
   rw [← castHom_trace (C := C) (C.tensor_assoc P X.1 Z.2).symm (C.tensor_assoc P Z.1 X.2).symm rfl]
@@ -1025,85 +1025,85 @@ theorem posTensorL_comp (P : C.Obj) {X Y Z : C.Obj × C.Obj}
         (C.tensorHom (C.id (C.tensorObj P A)) (C.symm B D)) =
       castHom (assoc4 C P A B D).symm (assoc4 C P A D B).symm
         (C.tensorHom (C.id P) (symm23 C A B D)) :=
-    swap34_as_tensorL C P
+    qp C P
   have hT : ∀ {A₁ A₂ B₁ B₂ U : C.Obj} (h : C.Hom (C.tensorObj A₁ B₁) (C.tensorObj A₂ B₂)),
       C.tensorHom (castHom (C.tensor_assoc P A₁ B₁).symm (C.tensor_assoc P A₂ B₂).symm
         (C.tensorHom (C.id P) h)) (C.id U) =
       castHom (assoc4 C P A₁ B₁ U).symm (assoc4 C P A₂ B₂ U).symm
         (C.tensorHom (C.id P) (C.tensorHom h (C.id U))) := by
     intro A₁ A₂ B₁ B₂ U h
-    rw [castHom_tensor_left, ← C.tensorHom_assoc (C.id P) h (C.id U), castHom_trans]
+    rw [qs, ← C.tensorHom_assoc (C.id P) h (C.id U), qR]
   rw [hS, hT, hS, hT, hS]
-  rw [castHom_comp, castHom_comp, castHom_comp, castHom_comp,
+  rw [qV, qV, qV, qV,
     C.tensor_comp, C.tensor_comp, C.tensor_comp, C.tensor_comp,
-    C.id_comp, C.id_comp, C.id_comp, C.id_comp, castHom_trans]
+    C.id_comp, C.id_comp, C.id_comp, C.id_comp, qR]
   rfl
 
-def negTensorL (Q : C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
-    IntHom C (negTensorObj C Q X) (negTensorObj C Q Y) :=
-  intDualHom C (posTensorL C Q (intDualHom C f))
+def qr (Q : C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+    IntHom C (ql C Q X) (ql C Q Y) :=
+  qC C (qo C Q (qC C f))
 
 theorem negTensorL_id (Q : C.Obj) (X : C.Obj × C.Obj) :
-    negTensorL C Q (intId C X) = intId C (negTensorObj C Q X) := by
-  unfold negTensorL
-  rw [intDualHom_id, posTensorL_id, intDualHom_id]
+    qr C Q (intId C X) = intId C (ql C Q X) := by
+  unfold qr
+  rw [zH, posTensorL_id, zH]
 
 theorem negTensorL_comp (Q : C.Obj) {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
-    intComp C (negTensorL C Q g) (negTensorL C Q f) = negTensorL C Q (intComp C g f) := by
-  unfold negTensorL
-  rw [← intDualHom_comp, posTensorL_comp, intDualHom_comp]
+    intComp C (qr C Q g) (qr C Q f) = qr C Q (intComp C g f) := by
+  unfold qr
+  rw [← qW, posTensorL_comp, qW]
 
 /-- Left tensor `A ⊗ X = (A+ ⊗ X+, A- ⊗ X-)` in `IntCat C`. -/
-abbrev intTensorObj (A X : C.Obj × C.Obj) : C.Obj × C.Obj :=
-  posTensorObj C A.1 (negTensorObj C A.2 X)
+abbrev qM (A X : C.Obj × C.Obj) : C.Obj × C.Obj :=
+  qe C A.1 (ql C A.2 X)
 
-def intTensorL (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
-    IntHom C (intTensorObj C A X) (intTensorObj C A Y) :=
-  posTensorL C A.1 (negTensorL C A.2 f)
+def qO (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj} (f : IntHom C X Y) :
+    IntHom C (qM C A X) (qM C A Y) :=
+  qo C A.1 (qr C A.2 f)
 
-theorem intTensorL_id (A X : C.Obj × C.Obj) :
-    intTensorL C A (intId C X) = intId C (intTensorObj C A X) := by
-  unfold intTensorL
+theorem zP (A X : C.Obj × C.Obj) :
+    qO C A (intId C X) = intId C (qM C A X) := by
+  unfold qO
   rw [negTensorL_id, posTensorL_id]
 
-theorem intTensorL_comp (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
+theorem qh (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
     (g : IntHom C Y Z) (f : IntHom C X Y) :
-    intComp C (intTensorL C A g) (intTensorL C A f) = intTensorL C A (intComp C g f) := by
-  unfold intTensorL
+    intComp C (qO C A g) (qO C A f) = qO C A (intComp C g f) := by
+  unfold qO
   rw [posTensorL_comp, negTensorL_comp]
 
 /-- Adjunction `posTensorL P ⊣ negTensorL P`. -/
 def posAdjL (P : C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (posTensorObj C P X) Y) : IntHom C X (negTensorObj C P Y) :=
+    (k : IntHom C (qe C P X) Y) : IntHom C X (ql C P Y) :=
   C.comp k (castHom (C.tensor_assoc X.1 P Y.2) rfl (C.tensorHom (C.symm X.1 P) (C.id Y.2)))
 
-def posAdjLInv (P : C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (negTensorObj C P Y)) : IntHom C (posTensorObj C P X) Y :=
+def zE (P : C.Obj) {X Y : C.Obj × C.Obj}
+    (m : IntHom C X (ql C P Y)) : IntHom C (qe C P X) Y :=
   C.comp m (castHom rfl (C.tensor_assoc X.1 P Y.2) (C.tensorHom (C.symm P X.1) (C.id Y.2)))
 
-theorem posAdjL_inv (P : C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (posTensorObj C P X) Y) :
-    posAdjLInv C P (posAdjL C P k) = k := by
+theorem zm (P : C.Obj) {X Y : C.Obj × C.Obj}
+    (k : IntHom C (qe C P X) Y) :
+    zE C P (posAdjL C P k) = k := by
   dsimp [IntHom] at k
-  unfold posAdjLInv posAdjL
-  rw [C.assoc, castHom_comp, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, castHom_rfl,
+  unfold zE posAdjL
+  rw [C.assoc, qV, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, qf,
     C.comp_id]
 
-theorem posAdjLInv_adj (P : C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (negTensorObj C P Y)) :
-    posAdjL C P (posAdjLInv C P m) = m := by
+theorem za (P : C.Obj) {X Y : C.Obj × C.Obj}
+    (m : IntHom C X (ql C P Y)) :
+    posAdjL C P (zE C P m) = m := by
   dsimp [IntHom] at m
-  unfold posAdjL posAdjLInv
-  rw [C.assoc, castHom_comp, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, castHom_id,
+  unfold posAdjL zE
+  rw [C.assoc, qV, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, zU,
     C.comp_id]
 
 theorem posAdjL_dual (P : C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (posTensorObj C P X) Y) :
-    intDualHom C (posAdjL C P k) =
-      posAdjLInv C P (X := intDual C Y) (Y := intDual C X) (intDualHom C k) := by
+    (k : IntHom C (qe C P X) Y) :
+    qC C (posAdjL C P k) =
+      zE C P (X := intDual C Y) (Y := intDual C X) (qC C k) := by
   dsimp [IntHom] at k
-  unfold intDualHom posAdjL posAdjLInv
+  unfold qC posAdjL zE
   dsimp only
   have h1 : C.comp (castHom (C.tensor_assoc X.1 P Y.2) rfl (C.tensorHom (C.symm X.1 P) (C.id Y.2)))
       (C.symm (C.tensorObj P Y.2) X.1) =
@@ -1118,33 +1118,33 @@ theorem posAdjL_dual (P : C.Obj) {X Y : C.Obj × C.Obj}
       rw [← C.assoc (symm23 C P Y.2 X.1), ← C.assoc (symm23 C P Y.2 X.1)] at h0
       have hss : C.comp (symm23 C P Y.2 X.1)
           (castHom (C.tensor_assoc P X.1 Y.2).symm (C.tensor_assoc P Y.2 X.1).symm
-            (C.tensorHom (C.id P) (C.symm X.1 Y.2))) = C.id _ := symm23_symm23 C P X.1 Y.2
-      rw [hss, C.id_comp, castHom_comp_right, castHom_rfl] at h0
-      rw [castHom_comp, C.symm_symm, castHom_id, C.comp_id] at h0
+            (C.tensorHom (C.id P) (C.symm X.1 Y.2))) = C.id _ := zB C P X.1 Y.2
+      rw [hss, C.id_comp, qw, qf] at h0
+      rw [qV, C.symm_symm, zU, C.comp_id] at h0
       exact h0
     have hR' : C.comp (C.symm Y.2 (C.tensorObj P X.1))
         (castHom rfl (C.tensor_assoc Y.2 P X.1) (C.tensorHom (C.symm P Y.2) (C.id X.1))) =
         symm23 C P Y.2 X.1 := by
       have h0 := congrArg (fun x => C.comp x (C.tensorHom (C.symm P Y.2) (C.id X.1))) hR
       rw [C.assoc, C.tensor_comp, C.symm_symm, C.id_comp, C.tensor_id, C.comp_id] at h0
-      rw [castHom_comp_left, castHom_rfl] at h0
+      rw [qt, qf] at h0
       exact h0.symm
     rw [hL', hR']
   rw [C.assoc, C.assoc, h1, ← C.assoc k]
 
 
 /-- Left naturality of `posAdjL P`. -/
-theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (k : IntHom C (posTensorObj C P Y) Z) (f : IntHom C X Y) :
-    posAdjL C P (intComp C k (posTensorL C P f)) = intComp C (posAdjL C P k) f := by
+theorem zb (P : C.Obj) {X Y Z : C.Obj × C.Obj}
+    (k : IntHom C (qe C P Y) Z) (f : IntHom C X Y) :
+    posAdjL C P (intComp C k (qo C P f)) = intComp C (posAdjL C P k) f := by
   dsimp [IntHom] at k f
-  unfold posAdjL intComp posTensorL
+  unfold posAdjL intComp qo
   dsimp only
   rw [← C.trace_tight_right]
   congr 1
   simp only [C.assoc]
   congr 1
-  rw [tensorHom_comp_id_right, C.assoc (C.tensorHom k (C.id X.2))]
+  rw [qX, C.assoc (C.tensorHom k (C.id X.2))]
   congr 1
   have hMid :
       C.comp (C.tensorHom (castHom (C.tensor_assoc P X.1 Y.2).symm (C.tensor_assoc P Y.1 X.2).symm
@@ -1159,10 +1159,10 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
     have hcc : ∀ {A B D D' : C.Obj} (hD : D = D') (a : C.Hom B D) (b : C.Hom A B),
         castHom rfl hD (C.comp a b) = C.comp (castHom rfl hD a) b := by
       intro _ _ _ _ hD a b; cases hD; rfl
-    rw [← tensorHom_comp_id_right, castHom_comp, ← C.symm_nat f (C.id P),
-      hcc, tensorHom_comp_id_right]
+    rw [← qX, qV, ← C.symm_nat f (C.id P),
+      hcc, qX]
     congr 1
-    rw [← C.tensor_id P Z.2, ← C.tensorHom_assoc f (C.id P) (C.id Z.2), castHom_trans, castHom_rfl]
+    rw [← C.tensor_id P Z.2, ← C.tensorHom_assoc f (C.id P) (C.id Z.2), qR, qf]
   have hPre :
       C.comp (castHom (C.tensor_assoc (C.tensorObj P X.1) Z.2 Y.2).symm
           (C.tensor_assoc (C.tensorObj P X.1) Y.2 Z.2).symm
@@ -1178,15 +1178,15 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
     have hL1 : C.symm (C.tensorObj X.1 Y.2) P =
         castHom rfl (C.tensor_assoc P X.1 Y.2)
           (C.comp (C.tensorHom (C.symm X.1 P) (C.id Y.2)) (symm23 C X.1 Y.2 P)) := by
-      have h := symm_tensor_left C X.1 Y.2 P
-      rw [← castHom_eq_iff] at h; exact h.symm
+      have h := qn C X.1 Y.2 P
+      rw [← zC] at h; exact h.symm
     have hL2 : C.symm (C.tensorObj P Z.2) Y.2 =
         castHom rfl (C.tensor_assoc Y.2 P Z.2)
           (C.comp (C.tensorHom (C.symm P Y.2) (C.id Z.2)) (symm23 C P Z.2 Y.2)) := by
-      have h := symm_tensor_left C P Z.2 Y.2
-      rw [← castHom_eq_iff] at h; exact h.symm
-    rw [hL1, hL2, castHom_trans, castHom_rfl, tensorHom_comp_id_right]
-    rw [castHom_tensor_right, castHom_trans, castHom_trans]
+      have h := qn C P Z.2 Y.2
+      rw [← zC] at h; exact h.symm
+    rw [hL1, hL2, qR, qf, qX]
+    rw [qx, qR, qR]
     rw [← C.id_comp (C.id X.1), ← C.tensor_comp]
     have hSplit :
         castHom (C.tensor_assoc X.1 (C.tensorObj P Z.2) Y.2).symm
@@ -1198,7 +1198,7 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
           (castHom (C.tensor_assoc X.1 (C.tensorObj P Z.2) Y.2).symm
             (assoc4 C X.1 P Y.2 Z.2).symm
             (C.tensorHom (C.id X.1) (symm23 C P Z.2 Y.2))) := by
-      rw [castHom_comp]
+      rw [qV]
     rw [hSplit, C.assoc, ← C.assoc (C.tensorHom (symm23 C X.1 Y.2 P) (C.id Z.2))]
     have hCancel :
         C.comp (C.tensorHom (symm23 C X.1 Y.2 P) (C.id Z.2))
@@ -1206,28 +1206,28 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
             (C.tensorHom (C.id X.1) (C.tensorHom (C.symm P Y.2) (C.id Z.2)))) =
         C.id _ := by
       unfold symm23
-      rw [castHom_tensor_left, ← C.tensorHom_assoc (C.id X.1) (C.symm P Y.2) (C.id Z.2),
-        castHom_trans, castHom_comp, C.tensor_comp, C.tensor_comp, C.id_comp,
-        C.symm_symm, C.tensor_id, C.id_comp, C.tensor_id, castHom_id]
+      rw [qs, ← C.tensorHom_assoc (C.id X.1) (C.symm P Y.2) (C.id Z.2),
+        qR, qV, C.tensor_comp, C.tensor_comp, C.id_comp,
+        C.symm_symm, C.tensor_id, C.id_comp, C.tensor_id, zU]
     rw [hCancel, C.id_comp]
     have hSw : castHom (C.tensor_assoc X.1 (C.tensorObj P Z.2) Y.2).symm
           (assoc4 C X.1 P Y.2 Z.2).symm
           (C.tensorHom (C.id X.1) (symm23 C P Z.2 Y.2)) =
         castHom (congrArg (fun x => C.tensorObj x Y.2) (C.tensor_assoc X.1 P Z.2)) rfl
           (swap34 C X.1 P Z.2 Y.2) := by
-      rw [swap34_as_tensorL, castHom_trans]
+      rw [qp, qR]
     rw [hSw]; unfold swap34 symm23
     have hA1 : C.tensorHom (C.tensorHom (C.symm X.1 P) (C.id Z.2)) (C.id Y.2) =
         castHom (C.tensor_assoc (C.tensorObj X.1 P) Z.2 Y.2).symm
           (C.tensor_assoc (C.tensorObj P X.1) Z.2 Y.2).symm
           (C.tensorHom (C.symm X.1 P) (C.id (C.tensorObj Z.2 Y.2))) := by
-      rw [← C.tensor_id Z.2 Y.2, ← C.tensorHom_assoc, castHom_trans, castHom_rfl]
+      rw [← C.tensor_id Z.2 Y.2, ← C.tensorHom_assoc, qR, qf]
     have hA2 : C.tensorHom (C.tensorHom (C.symm X.1 P) (C.id Y.2)) (C.id Z.2) =
         castHom (C.tensor_assoc (C.tensorObj X.1 P) Y.2 Z.2).symm
           (C.tensor_assoc (C.tensorObj P X.1) Y.2 Z.2).symm
           (C.tensorHom (C.symm X.1 P) (C.id (C.tensorObj Y.2 Z.2))) := by
-      rw [← C.tensor_id Y.2 Z.2, ← C.tensorHom_assoc, castHom_trans, castHom_rfl]
-    rw [castHom_tensor_left, hA1, hA2, castHom_trans, castHom_trans, castHom_comp, castHom_comp,
+      rw [← C.tensor_id Y.2 Z.2, ← C.tensorHom_assoc, qR, qf]
+    rw [qs, hA1, hA2, qR, qR, qV, qV,
       C.tensor_comp, C.tensor_comp, C.id_comp, C.comp_id, C.comp_id, C.id_comp]
   have hPost :
       C.comp (castHom (C.tensor_assoc (C.tensorObj P Y.1) X.2 Z.2).symm
@@ -1244,15 +1244,15 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
     have hL1 : C.symm (C.tensorObj Y.1 X.2) P =
         castHom rfl (C.tensor_assoc P Y.1 X.2)
           (C.comp (C.tensorHom (C.symm Y.1 P) (C.id X.2)) (symm23 C Y.1 X.2 P)) := by
-      have h := symm_tensor_left C Y.1 X.2 P
-      rw [← castHom_eq_iff] at h; exact h.symm
+      have h := qn C Y.1 X.2 P
+      rw [← zC] at h; exact h.symm
     have hR1 : C.symm X.2 (C.tensorObj P Z.2) =
         castHom (C.tensor_assoc X.2 P Z.2) rfl
           (C.comp (symm23 C P X.2 Z.2) (C.tensorHom (C.symm X.2 P) (C.id Z.2))) := by
       have h := C.symm_tensor_right X.2 P Z.2
-      rw [← castHom_eq_iff] at h; exact h.symm
-    rw [hL1, hR1, castHom_trans, castHom_rfl, tensorHom_comp_id_right]
-    rw [castHom_tensor_right, castHom_trans, castHom_trans]
+      rw [← zC] at h; exact h.symm
+    rw [hL1, hR1, qR, qf, qX]
+    rw [qx, qR, qR]
     rw [← C.id_comp (C.id Y.1), ← C.tensor_comp]
     have hSplit :
         castHom (assoc4 C Y.1 X.2 P Z.2).symm
@@ -1265,7 +1265,7 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
           (castHom (assoc4 C Y.1 X.2 P Z.2).symm
             (assoc4 C Y.1 P X.2 Z.2).symm
             (C.tensorHom (C.id Y.1) (C.tensorHom (C.symm X.2 P) (C.id Z.2)))) := by
-      rw [castHom_comp]
+      rw [qV]
     rw [hSplit, ← C.assoc (C.tensorHom (castHom _ _ _) (C.id X.2))]
     have hComm :
         C.comp (castHom (C.tensor_assoc (C.tensorObj P Y.1) X.2 Z.2).symm
@@ -1283,56 +1283,56 @@ theorem posAdjL_nat_left (P : C.Obj) {X Y Z : C.Obj × C.Obj}
             (C.tensorHom (C.id Y.1) (symm23 C P X.2 Z.2)) =
           castHom rfl (congrArg (fun x => C.tensorObj x X.2) (C.tensor_assoc Y.1 P Z.2))
             (swap34 C Y.1 P X.2 Z.2) := by
-        rw [swap34_as_tensorL, castHom_trans]
+        rw [qp, qR]
       rw [hSw]; unfold swap34 symm23
       have hA1 : C.tensorHom (C.tensorHom (C.symm Y.1 P) (C.id X.2)) (C.id Z.2) =
           castHom (C.tensor_assoc (C.tensorObj Y.1 P) X.2 Z.2).symm
             (C.tensor_assoc (C.tensorObj P Y.1) X.2 Z.2).symm
             (C.tensorHom (C.symm Y.1 P) (C.id (C.tensorObj X.2 Z.2))) := by
-        rw [← C.tensor_id X.2 Z.2, ← C.tensorHom_assoc, castHom_trans, castHom_rfl]
+        rw [← C.tensor_id X.2 Z.2, ← C.tensorHom_assoc, qR, qf]
       have hA2 : C.tensorHom (C.tensorHom (C.symm Y.1 P) (C.id Z.2)) (C.id X.2) =
           castHom (C.tensor_assoc (C.tensorObj Y.1 P) Z.2 X.2).symm
             (C.tensor_assoc (C.tensorObj P Y.1) Z.2 X.2).symm
             (C.tensorHom (C.symm Y.1 P) (C.id (C.tensorObj Z.2 X.2))) := by
-        rw [← C.tensor_id Z.2 X.2, ← C.tensorHom_assoc, castHom_trans, castHom_rfl]
-      rw [castHom_tensor_left, hA1, hA2, castHom_trans, castHom_trans, castHom_comp, castHom_comp,
+        rw [← C.tensor_id Z.2 X.2, ← C.tensorHom_assoc, qR, qf]
+      rw [qs, hA1, hA2, qR, qR, qV, qV,
         C.tensor_comp, C.tensor_comp, C.id_comp, C.comp_id, C.comp_id, C.id_comp]
     rw [← C.assoc (castHom _ _ _), hComm, C.assoc, C.assoc]
     have hTail : C.tensorHom (symm23 C Y.1 X.2 P) (C.id Z.2) =
         castHom (assoc4 C Y.1 X.2 P Z.2).symm (assoc4 C Y.1 P X.2 Z.2).symm
           (C.tensorHom (C.id Y.1) (C.tensorHom (C.symm X.2 P) (C.id Z.2))) := by
       unfold symm23
-      rw [castHom_tensor_left, ← C.tensorHom_assoc (C.id Y.1) (C.symm X.2 P) (C.id Z.2),
-        castHom_trans]
+      rw [qs, ← C.tensorHom_assoc (C.id Y.1) (C.symm X.2 P) (C.id Z.2),
+        qR]
     rw [hTail]
   rw [hPre, ← C.assoc (C.tensorHom _ (C.id Z.2)), hMid,
     ← C.assoc (castHom (C.tensor_assoc (C.tensorObj P Y.1) X.2 Z.2).symm _ _),
     ← C.assoc (castHom (C.tensor_assoc (C.tensorObj P Y.1) X.2 Z.2).symm _ _), hPost]
   simp only [C.assoc]
   congr 1
-  rw [castHom_comp, castHom_comp, castHom_rfl]
+  rw [qV, qV, qf]
 
 /-- Right naturality of `posAdjL P` (corollary of `posAdjL_nat_left` + `posAdjL_dual`). -/
-theorem posAdjL_nat_right (P : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (g : IntHom C Y Z) (k : IntHom C (posTensorObj C P X) Y) :
-    posAdjL C P (intComp C g k) = intComp C (negTensorL C P g) (posAdjL C P k) := by
-  have h : intDualHom C (posAdjL C P (intComp C g k)) =
-      intDualHom C (intComp C (negTensorL C P g) (posAdjL C P k)) := by
-    rw [posAdjL_dual, intDualHom_comp, intDualHom_comp]
-    unfold negTensorL
-    rw [intDualHom_invol, posAdjL_dual]
-    have hL : posAdjL C P (posAdjLInv C P (X := intDual C Z) (Y := intDual C X)
-          (intComp C (intDualHom C k) (intDualHom C g))) =
-        posAdjL C P (intComp C (posAdjLInv C P (X := intDual C Y) (Y := intDual C X) (intDualHom C k))
-          (posTensorL C P (intDualHom C g))) := by
-      rw [posAdjLInv_adj, posAdjL_nat_left, posAdjLInv_adj]
-    have hL' := congrArg (posAdjLInv C P (X := intDual C Z) (Y := intDual C X)) hL
-    rwa [posAdjL_inv, posAdjL_inv] at hL'
-  have h' := congrArg (intDualHom C) h
-  rwa [intDualHom_invol, intDualHom_invol] at h'
+theorem zl (P : C.Obj) {X Y Z : C.Obj × C.Obj}
+    (g : IntHom C Y Z) (k : IntHom C (qe C P X) Y) :
+    posAdjL C P (intComp C g k) = intComp C (qr C P g) (posAdjL C P k) := by
+  have h : qC C (posAdjL C P (intComp C g k)) =
+      qC C (intComp C (qr C P g) (posAdjL C P k)) := by
+    rw [posAdjL_dual, qW, qW]
+    unfold qr
+    rw [qb, posAdjL_dual]
+    have hL : posAdjL C P (zE C P (X := intDual C Z) (Y := intDual C X)
+          (intComp C (qC C k) (qC C g))) =
+        posAdjL C P (intComp C (zE C P (X := intDual C Y) (Y := intDual C X) (qC C k))
+          (qo C P (qC C g))) := by
+      rw [za, zb, za]
+    have hL' := congrArg (zE C P (X := intDual C Z) (Y := intDual C X)) hL
+    rwa [zm, zm] at hL'
+  have h' := congrArg (qC C) h
+  rwa [qb, qb] at h'
 
 
-private theorem castHom_op {C : StrictTracedSMC} {A A' B B' : C.Obj}
+private theorem zA {C : StrictTracedSMC} {A A' B B' : C.Obj}
     (hA : A = A') (hB : B = B') (f : C.Hom B A) :
     castHom (Hom := fun X Y => C.Hom Y X) hA hB f = castHom (Hom := C.Hom) hB hA f := by
   cases hA; cases hB; rfl
@@ -1354,144 +1354,144 @@ def opSMC (C : StrictTracedSMC) : StrictTracedSMC where
   tensorHom f g := C.tensorHom f g
   tensor_id := C.tensor_id
   tensor_comp g₁ f₁ g₂ f₂ := C.tensor_comp f₁ g₁ f₂ g₂
-  tensorHom_assoc f g h := by rw [castHom_op]; exact C.tensorHom_assoc f g h
-  tensorHom_unit_left f := by rw [castHom_op]; exact C.tensorHom_unit_left f
-  tensorHom_unit_right f := by rw [castHom_op]; exact C.tensorHom_unit_right f
+  tensorHom_assoc f g h := by rw [zA]; exact C.tensorHom_assoc f g h
+  tensorHom_unit_left f := by rw [zA]; exact C.tensorHom_unit_left f
+  tensorHom_unit_right f := by rw [zA]; exact C.tensorHom_unit_right f
   symm A B := C.symm B A
   symm_symm A B := C.symm_symm A B
   symm_nat f g := (C.symm_nat g f).symm
   symm_unit_left A := by
-    rw [castHom_op]
+    rw [zA]
     exact symm_unit_right C A
   symm_tensor_right A B D := by
-    rw [castHom_op, castHom_op]
-    exact symm_tensor_left C B D A
+    rw [zA, zA]
+    exact qn C B D A
   trace f := C.trace f
   trace_tight_left g f := C.trace_tight_right f g
   trace_tight_right f h := C.trace_tight_left h f
   trace_slide f k := (C.trace_slide f k).symm
-  trace_vanish_unit f := by rw [castHom_op]; exact C.trace_vanish_unit f
-  trace_vanish_tensor f := by rw [castHom_op]; exact C.trace_vanish_tensor f
-  trace_superpose f := by rw [castHom_op]; exact C.trace_superpose f
+  trace_vanish_unit f := by rw [zA]; exact C.trace_vanish_unit f
+  trace_vanish_tensor f := by rw [zA]; exact C.trace_vanish_tensor f
+  trace_superpose f := by rw [zA]; exact C.trace_superpose f
   trace_yank U := C.trace_yank U
 
-theorem intComp_op (C : StrictTracedSMC) {X Y Z : C.Obj × C.Obj}
+theorem zr (C : StrictTracedSMC) {X Y Z : C.Obj × C.Obj}
     (g : IntHom (opSMC C) Y Z) (f : IntHom (opSMC C) X Y) :
     intComp (opSMC C) g f = intComp C (X := Z) (Y := Y) (Z := X) f g := by
   unfold intComp opSMC
   dsimp only
-  simp only [C.assoc, castHom_op]
+  simp only [C.assoc, zA]
   rfl
 
 theorem posTensorL_op (C : StrictTracedSMC) (P : C.Obj) {X Y : C.Obj × C.Obj}
     (f : IntHom (opSMC C) X Y) :
-    posTensorL (opSMC C) P f = posTensorL C P (X := Y) (Y := X) f := by
-  unfold posTensorL opSMC; dsimp only; exact castHom_op _ _ _
+    qo (opSMC C) P f = qo C P (X := Y) (Y := X) f := by
+  unfold qo opSMC; dsimp only; exact zA _ _ _
 
 theorem negTensorL_op (C : StrictTracedSMC) (Q : C.Obj) {X Y : C.Obj × C.Obj}
     (f : IntHom (opSMC C) X Y) :
-    negTensorL (opSMC C) Q f = negTensorL C Q (X := Y) (Y := X) f := by
+    qr (opSMC C) Q f = qr C Q (X := Y) (Y := X) f := by
   dsimp [IntHom, opSMC] at f
-  unfold negTensorL intDualHom posTensorL opSMC
+  unfold qr qC qo opSMC
   dsimp only
-  rw [castHom_op, C.assoc, C.assoc]
+  rw [zA, C.assoc, C.assoc]
 
 /-- Adjunction `negTensorL Q ⊣ posTensorL Q` obtained for free via `opSMC C`! -/
 def negAdjL (Q : C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (negTensorObj C Q X) Y) : IntHom C X (posTensorObj C Q Y) :=
-  posAdjLInv (opSMC C) Q (X := Y) (Y := X) k
+    (k : IntHom C (ql C Q X) Y) : IntHom C X (qe C Q Y) :=
+  zE (opSMC C) Q (X := Y) (Y := X) k
 
-def negAdjLInv (Q : C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (posTensorObj C Q Y)) : IntHom C (negTensorObj C Q X) Y :=
+def zM (Q : C.Obj) {X Y : C.Obj × C.Obj}
+    (m : IntHom C X (qe C Q Y)) : IntHom C (ql C Q X) Y :=
   posAdjL (opSMC C) Q (X := Y) (Y := X) m
 
 theorem negAdjL_inv (Q : C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (negTensorObj C Q X) Y) :
-    negAdjLInv C Q (negAdjL C Q k) = k :=
-  posAdjLInv_adj (opSMC C) Q k
+    (k : IntHom C (ql C Q X) Y) :
+    zM C Q (negAdjL C Q k) = k :=
+  za (opSMC C) Q k
 
-theorem negAdjLInv_adj (Q : C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (posTensorObj C Q Y)) :
-    negAdjL C Q (negAdjLInv C Q m) = m :=
-  posAdjL_inv (opSMC C) Q m
+theorem zh (Q : C.Obj) {X Y : C.Obj × C.Obj}
+    (m : IntHom C X (qe C Q Y)) :
+    negAdjL C Q (zM C Q m) = m :=
+  zm (opSMC C) Q m
 
 theorem negAdjLInv_nat_left (Q : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (m : IntHom C Y (posTensorObj C Q Z)) (f : IntHom C X Y) :
-    negAdjLInv C Q (intComp C m f) = intComp C (negAdjLInv C Q m) (negTensorL C Q f) := by
-  unfold negAdjLInv
-  have h := posAdjL_nat_right (opSMC C) Q (X := Z) (Y := Y) (Z := X) f m
-  have h1 := intComp_op C (X := posTensorObj C Q Z) (Y := Y) (Z := X) f m
-  have h2 := intComp_op C (X := Z) (Y := negTensorObj C Q Y) (Z := negTensorObj C Q X)
-    (negTensorL (opSMC C) Q f) (posAdjL (opSMC C) Q m)
+    (m : IntHom C Y (qe C Q Z)) (f : IntHom C X Y) :
+    zM C Q (intComp C m f) = intComp C (zM C Q m) (qr C Q f) := by
+  unfold zM
+  have h := zl (opSMC C) Q (X := Z) (Y := Y) (Z := X) f m
+  have h1 := zr C (X := qe C Q Z) (Y := Y) (Z := X) f m
+  have h2 := zr C (X := Z) (Y := ql C Q Y) (Z := ql C Q X)
+    (qr (opSMC C) Q f) (posAdjL (opSMC C) Q m)
   have h3 := negTensorL_op C Q (X := Y) (Y := X) f
   exact (congrArg (posAdjL (opSMC C) Q) h1).symm.trans (h.trans (h2.trans (congrArg (intComp C _) h3)))
 
 theorem negAdjLInv_nat_right (Q : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (g : IntHom C Y Z) (m : IntHom C X (posTensorObj C Q Y)) :
-    negAdjLInv C Q (intComp C (posTensorL C Q g) m) = intComp C g (negAdjLInv C Q m) := by
-  unfold negAdjLInv
-  have h := posAdjL_nat_left (opSMC C) Q (X := Z) (Y := Y) (Z := X) m g
-  have h1 := intComp_op C (X := posTensorObj C Q Z) (Y := posTensorObj C Q Y) (Z := X)
-    m (posTensorL (opSMC C) Q g)
-  have h2 := intComp_op C (X := Z) (Y := Y) (Z := negTensorObj C Q X) (posAdjL (opSMC C) Q m) g
+    (g : IntHom C Y Z) (m : IntHom C X (qe C Q Y)) :
+    zM C Q (intComp C (qo C Q g) m) = intComp C g (zM C Q m) := by
+  unfold zM
+  have h := zb (opSMC C) Q (X := Z) (Y := Y) (Z := X) m g
+  have h1 := zr C (X := qe C Q Z) (Y := qe C Q Y) (Z := X)
+    m (qo (opSMC C) Q g)
+  have h2 := zr C (X := Z) (Y := Y) (Z := ql C Q X) (posAdjL (opSMC C) Q m) g
   have h3 := posTensorL_op C Q (X := Z) (Y := Y) g
   exact (congrArg (posAdjL (opSMC C) Q) (h1.trans (congrArg (fun x => intComp C x m) h3))).symm.trans (h.trans h2)
 
 theorem negAdjL_nat_left (Q : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (k : IntHom C (negTensorObj C Q Y) Z) (f : IntHom C X Y) :
-    negAdjL C Q (intComp C k (negTensorL C Q f)) = intComp C (negAdjL C Q k) f := by
+    (k : IntHom C (ql C Q Y) Z) (f : IntHom C X Y) :
+    negAdjL C Q (intComp C k (qr C Q f)) = intComp C (negAdjL C Q k) f := by
   have h := congrArg (negAdjL C Q) (negAdjLInv_nat_left C Q (negAdjL C Q k) f)
-  rw [negAdjL_inv, negAdjLInv_adj] at h
+  rw [negAdjL_inv, zh] at h
   exact h.symm
 
 theorem negAdjL_nat_right (Q : C.Obj) {X Y Z : C.Obj × C.Obj}
-    (g : IntHom C Y Z) (k : IntHom C (negTensorObj C Q X) Y) :
-    negAdjL C Q (intComp C g k) = intComp C (posTensorL C Q g) (negAdjL C Q k) := by
+    (g : IntHom C Y Z) (k : IntHom C (ql C Q X) Y) :
+    negAdjL C Q (intComp C g k) = intComp C (qo C Q g) (negAdjL C Q k) := by
   have h := congrArg (negAdjL C Q) (negAdjLInv_nat_right C Q g (negAdjL C Q k))
-  rw [negAdjL_inv, negAdjLInv_adj] at h
+  rw [negAdjL_inv, zh] at h
   exact h.symm
 
 /-- Full compact closed adjunction `intTensorL A ⊣ intTensorL (intDual C A)`. -/
 def intAdjL (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (intTensorObj C A X) Y) : IntHom C X (intTensorObj C (intDual C A) Y) :=
+    (k : IntHom C (qM C A X) Y) : IntHom C X (qM C (intDual C A) Y) :=
   negAdjL C A.2 (posAdjL C A.1 k)
 
-def intAdjLInv (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (intTensorObj C (intDual C A) Y)) : IntHom C (intTensorObj C A X) Y :=
-  posAdjLInv C A.1 (negAdjLInv C A.2 m)
+def qv (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
+    (m : IntHom C X (qM C (intDual C A) Y)) : IntHom C (qM C A X) Y :=
+  zE C A.1 (zM C A.2 m)
 
-theorem intAdjL_inv (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
-    (k : IntHom C (intTensorObj C A X) Y) :
-    intAdjLInv C A (intAdjL C A k) = k := by
-  unfold intAdjLInv intAdjL
-  rw [negAdjL_inv, posAdjL_inv]
+theorem zZ (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
+    (k : IntHom C (qM C A X) Y) :
+    qv C A (intAdjL C A k) = k := by
+  unfold qv intAdjL
+  rw [negAdjL_inv, zm]
 
 theorem intAdjLInv_adj (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
-    (m : IntHom C X (intTensorObj C (intDual C A) Y)) :
-    intAdjL C A (intAdjLInv C A m) = m := by
-  unfold intAdjL intAdjLInv
-  rw [posAdjLInv_adj, negAdjLInv_adj]
+    (m : IntHom C X (qM C (intDual C A) Y)) :
+    intAdjL C A (qv C A m) = m := by
+  unfold intAdjL qv
+  rw [za, zh]
 
-theorem intAdjL_nat_left (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
-    (k : IntHom C (intTensorObj C A Y) Z) (f : IntHom C X Y) :
-    intAdjL C A (intComp C k (intTensorL C A f)) = intComp C (intAdjL C A k) f := by
-  unfold intAdjL intTensorL
-  rw [posAdjL_nat_left, negAdjL_nat_left]
+theorem zV (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
+    (k : IntHom C (qM C A Y) Z) (f : IntHom C X Y) :
+    intAdjL C A (intComp C k (qO C A f)) = intComp C (intAdjL C A k) f := by
+  unfold intAdjL qO
+  rw [zb, negAdjL_nat_left]
 
-theorem intAdjL_nat_right (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
-    (g : IntHom C Y Z) (k : IntHom C (intTensorObj C A X) Y) :
-    intAdjL C A (intComp C g k) = intComp C (intTensorL C (intDual C A) g) (intAdjL C A k) := by
-  unfold intAdjL intTensorL
-  rw [posAdjL_nat_right, negAdjL_nat_right]
+theorem zn (A : C.Obj × C.Obj) {X Y Z : C.Obj × C.Obj}
+    (g : IntHom C Y Z) (k : IntHom C (qM C A X) Y) :
+    intAdjL C A (intComp C g k) = intComp C (qO C (intDual C A) g) (intAdjL C A k) := by
+  unfold intAdjL qO
+  rw [zl, negAdjL_nat_right]
 
 /-- Monoidal unit `I = (unit, unit)` in `IntCat C` and right unit isomorphism `A ⊗ I ≅ A`. -/
 abbrev intUnit (C : StrictTracedSMC) : C.Obj × C.Obj := (C.unit, C.unit)
 
-theorem intTensorObj_unit_right (A : C.Obj × C.Obj) :
-    intTensorObj C A (intUnit C) = A := by
+theorem qS (A : C.Obj × C.Obj) :
+    qM C A (intUnit C) = A := by
   cases A with
   | mk a1 a2 =>
-    dsimp [intTensorObj, posTensorObj, negTensorObj, intUnit]
+    dsimp [qM, qe, ql, intUnit]
     rw [C.tensor_unit, C.tensor_unit]
 
 end IntCatSection
@@ -1514,19 +1514,19 @@ noncomputable def zeroHomOfZero (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) (A B 
     K.Hom A B :=
   K.comp (hZ.1 B).choose (hZ.2 A).choose
 
-theorem zeroHomOfZero_eq (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B : K.Obj}
+theorem zF (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B : K.Obj}
     (z1 : K.Hom A Z) (z2 : K.Hom Z B) :
     K.comp z2 z1 = zeroHomOfZero K hZ A B := by
   unfold zeroHomOfZero
   rw [(hZ.1 B).choose_spec z2, (hZ.2 A).choose_spec z1]
 
-theorem comp_zeroHomOfZero (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B D : K.Obj}
+theorem zi (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B D : K.Obj}
     (f : K.Hom B D) :
     K.comp f (zeroHomOfZero K hZ A B) = zeroHomOfZero K hZ A D := by
   unfold zeroHomOfZero
   rw [← K.assoc, (hZ.1 D).choose_spec (K.comp f (hZ.1 B).choose)]
 
-theorem zeroHomOfZero_comp (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B D : K.Obj}
+theorem ze (K : Cat) {Z : K.Obj} (hZ : IsZeroObj K Z) {A B D : K.Obj}
     (f : K.Hom A B) :
     K.comp (zeroHomOfZero K hZ B D) f = zeroHomOfZero K hZ A D := by
   unfold zeroHomOfZero
@@ -1538,19 +1538,19 @@ theorem hasFiniteBiproducts_imp_isSemiAdditive (K : Cat) (h : HasFiniteBiproduct
   rcases h with ⟨Z, hZ, hbp⟩
   let z : ∀ {A B : K.Obj}, K.Hom A B := fun {A B} => zeroHomOfZero K hZ A B
   have hcz : ∀ {A B D : K.Obj} (f : K.Hom B D), K.comp f (z (A := A) (B := B)) = z :=
-    fun f => comp_zeroHomOfZero K hZ f
+    fun f => zi K hZ f
   have hzc : ∀ {A B D : K.Obj} (f : K.Hom A B), K.comp (z (A := B) (B := D)) f = z :=
-    fun f => zeroHomOfZero_comp K hZ f
+    fun f => ze K hZ f
   let bp : ∀ A : K.Obj, BinaryBiproduct K Z A A := fun A => Classical.choice (hbp A A)
   -- For a biproduct `B = bp A`, the mixed composites `π₁ ∘ ι₂` and `π₂ ∘ ι₁` are `z`.
   have hπ₁ι₂ : ∀ A, K.comp (bp A).prod.π₁ ((bp A).same_obj.symm ▸ (bp A).coprod.ι₂) = z := by
     intro A
     rcases (bp A).π₁_ι₂ with ⟨z1, z2, heq⟩
-    rw [heq]; exact zeroHomOfZero_eq K hZ z1 z2
+    rw [heq]; exact zF K hZ z1 z2
   have hπ₂ι₁ : ∀ A, K.comp (bp A).prod.π₂ ((bp A).same_obj.symm ▸ (bp A).coprod.ι₁) = z := by
     intro A
     rcases (bp A).π₂_ι₁ with ⟨z1, z2, heq⟩
-    rw [heq]; exact zeroHomOfZero_eq K hZ z1 z2
+    rw [heq]; exact zF K hZ z1 z2
   -- Helper transport of `coprod.ι₁`, `coprod.ι₂`, `coprod.desc` along `same_obj`:
   let ι₁' : ∀ A, K.Hom A (bp A).prod.obj := fun A => (bp A).same_obj.symm ▸ (bp A).coprod.ι₁
   let ι₂' : ∀ A, K.Hom A (bp A).prod.obj := fun A => (bp A).same_obj.symm ▸ (bp A).coprod.ι₂
@@ -1718,163 +1718,163 @@ private theorem intCat_π₂_lift {A B X : C.Obj × C.Obj} (P : BinaryProduct (I
     (f : IntHom C X A) (g : IntHom C X B) : intComp C P.π₂ (P.lift f g) = g := P.π₂_lift f g
 
 private theorem intComp_cast_unit_right {X Y : C.Obj × C.Obj}
-    (f : IntHom C X (intTensorObj C Y (intUnit C))) :
-    intComp C (castHom (Hom := IntHom C) (intTensorObj_unit_right C Y).symm rfl (intId C Y)) f =
-    castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C Y) f := by
+    (f : IntHom C X (qM C Y (intUnit C))) :
+    intComp C (castHom (Hom := IntHom C) (qS C Y).symm rfl (intId C Y)) f =
+    castHom (Hom := IntHom C) rfl (qS C Y) f := by
   have h : ∀ {U V : C.Obj × C.Obj} (hUV : U = V) (g : IntHom C X U),
       intComp C (castHom (Hom := IntHom C) hUV.symm rfl (intId C V)) g =
       castHom (Hom := IntHom C) rfl hUV g := by
-    intro _ _ hUV g; cases hUV; exact intComp_id_left C g
-  exact h (intTensorObj_unit_right C Y) f
+    intro _ _ hUV g; cases hUV; exact qc C g
+  exact h (qS C Y) f
 
 private theorem intComp_cast_unit_cancel (Y : C.Obj × C.Obj) :
-    intComp C (castHom (Hom := IntHom C) (intTensorObj_unit_right C Y).symm rfl (intId C Y))
-      (castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C Y).symm (intId C Y)) = intId C Y := by
+    intComp C (castHom (Hom := IntHom C) (qS C Y).symm rfl (intId C Y))
+      (castHom (Hom := IntHom C) rfl (qS C Y).symm (intId C Y)) = intId C Y := by
   have h : ∀ {U V : C.Obj × C.Obj} (hUV : U = V),
       intComp C (castHom (Hom := IntHom C) hUV.symm rfl (intId C V))
         (castHom (Hom := IntHom C) rfl hUV.symm (intId C V)) = intId C V := by
-    intro _ _ hUV; cases hUV; exact intComp_id_left C (intId C _)
-  exact h (intTensorObj_unit_right C Y)
+    intro _ _ hUV; cases hUV; exact qc C (intId C _)
+  exact h (qS C Y)
 
 /-- `intDual` maps an initial object in `IntCat C` to a terminal object. -/
-theorem intDual_isInitial_to_isTerminal {Z : C.Obj × C.Obj} (hZ : IsInitial (IntCat C) Z) :
+theorem qz {Z : C.Obj × C.Obj} (hZ : IsInitial (IntCat C) Z) :
     IsTerminal (IntCat C) (intDual C Z) := by
   intro A
   rcases hZ (intDual C A) with ⟨f, hf⟩
-  refine ⟨intDualHom C f, fun g => ?_⟩
-  have hg := hf (intDualHom C g)
-  have hg' := congrArg (intDualHom C) hg
-  rw [intDualHom_invol C g] at hg'
+  refine ⟨qC C f, fun g => ?_⟩
+  have hg := hf (qC C g)
+  have hg' := congrArg (qC C) hg
+  rw [qb C g] at hg'
   exact hg'
 
 /-- `intDual` maps a terminal object in `IntCat C` to an initial object. -/
-theorem intDual_isTerminal_to_isInitial {T : C.Obj × C.Obj} (hT : IsTerminal (IntCat C) T) :
+theorem zI {T : C.Obj × C.Obj} (hT : IsTerminal (IntCat C) T) :
     IsInitial (IntCat C) (intDual C T) := by
   intro A
   rcases hT (intDual C A) with ⟨f, hf⟩
-  refine ⟨intDualHom C f, fun g => ?_⟩
-  have hg := hf (intDualHom C g)
-  have hg' := congrArg (intDualHom C) hg
-  rw [intDualHom_invol C g] at hg'
+  refine ⟨qC C f, fun g => ?_⟩
+  have hg := hf (qC C g)
+  have hg' := congrArg (qC C) hg
+  rw [qb C g] at hg'
   exact hg'
 
 /-- `intDual` converts a binary coproduct of `A^*` and `B^*` into a binary product of `A` and `B`. -/
-abbrev intDual_coprod_to_prod {A B : C.Obj × C.Obj}
+abbrev zN {A B : C.Obj × C.Obj}
     (P : BinaryCoproduct (IntCat C) (intDual C A) (intDual C B)) :
     BinaryProduct (IntCat C) A B where
   obj := intDual C P.obj
-  π₁ := intDualHom C P.ι₁
-  π₂ := intDualHom C P.ι₂
-  lift f g := intDualHom C (P.desc (intDualHom C f) (intDualHom C g))
+  π₁ := qC C P.ι₁
+  π₂ := qC C P.ι₂
+  lift f g := qC C (P.desc (qC C f) (qC C g))
   π₁_lift f g := by
-    change intComp C (intDualHom C P.ι₁) (intDualHom C (P.desc (intDualHom C f) (intDualHom C g))) = f
-    rw [← intDualHom_comp, intCat_desc_ι₁ C P, intDualHom_invol]
+    change intComp C (qC C P.ι₁) (qC C (P.desc (qC C f) (qC C g))) = f
+    rw [← qW, intCat_desc_ι₁ C P, qb]
   π₂_lift f g := by
-    change intComp C (intDualHom C P.ι₂) (intDualHom C (P.desc (intDualHom C f) (intDualHom C g))) = g
-    rw [← intDualHom_comp, intCat_desc_ι₂ C P, intDualHom_invol]
+    change intComp C (qC C P.ι₂) (qC C (P.desc (qC C f) (qC C g))) = g
+    rw [← qW, intCat_desc_ι₂ C P, qb]
   uniq f g h h1 h2 := by
-    have h1' : intComp C (intDualHom C h) P.ι₁ = intDualHom C f := by
-      have := congrArg (intDualHom C) h1
-      rwa [intDualHom_comp, intDualHom_invol] at this
-    have h2' : intComp C (intDualHom C h) P.ι₂ = intDualHom C g := by
-      have := congrArg (intDualHom C) h2
-      rwa [intDualHom_comp, intDualHom_invol] at this
-    have hu := P.uniq (intDualHom C f) (intDualHom C g) (intDualHom C h) h1' h2'
-    have hu' := congrArg (intDualHom C) hu
-    rwa [intDualHom_invol] at hu'
+    have h1' : intComp C (qC C h) P.ι₁ = qC C f := by
+      have := congrArg (qC C) h1
+      rwa [qW, qb] at this
+    have h2' : intComp C (qC C h) P.ι₂ = qC C g := by
+      have := congrArg (qC C) h2
+      rwa [qW, qb] at this
+    have hu := P.uniq (qC C f) (qC C g) (qC C h) h1' h2'
+    have hu' := congrArg (qC C) hu
+    rwa [qb] at hu'
 
 /-- `intDual` converts a binary product of `A^*` and `B^*` into a binary coproduct of `A` and `B`. -/
 abbrev intDual_prod_to_coprod {A B : C.Obj × C.Obj}
     (P : BinaryProduct (IntCat C) (intDual C A) (intDual C B)) :
     BinaryCoproduct (IntCat C) A B where
   obj := intDual C P.obj
-  ι₁ := intDualHom C P.π₁
-  ι₂ := intDualHom C P.π₂
-  desc f g := intDualHom C (P.lift (intDualHom C f) (intDualHom C g))
+  ι₁ := qC C P.π₁
+  ι₂ := qC C P.π₂
+  desc f g := qC C (P.lift (qC C f) (qC C g))
   desc_ι₁ f g := by
-    change intComp C (intDualHom C (P.lift (intDualHom C f) (intDualHom C g))) (intDualHom C P.π₁) = f
-    rw [← intDualHom_comp, intCat_π₁_lift C P, intDualHom_invol]
+    change intComp C (qC C (P.lift (qC C f) (qC C g))) (qC C P.π₁) = f
+    rw [← qW, intCat_π₁_lift C P, qb]
   desc_ι₂ f g := by
-    change intComp C (intDualHom C (P.lift (intDualHom C f) (intDualHom C g))) (intDualHom C P.π₂) = g
-    rw [← intDualHom_comp, intCat_π₂_lift C P, intDualHom_invol]
+    change intComp C (qC C (P.lift (qC C f) (qC C g))) (qC C P.π₂) = g
+    rw [← qW, intCat_π₂_lift C P, qb]
   uniq f g h h1 h2 := by
-    have h1' : intComp C P.π₁ (intDualHom C h) = intDualHom C f := by
-      have := congrArg (intDualHom C) h1
-      rwa [intDualHom_comp, intDualHom_invol] at this
-    have h2' : intComp C P.π₂ (intDualHom C h) = intDualHom C g := by
-      have := congrArg (intDualHom C) h2
-      rwa [intDualHom_comp, intDualHom_invol] at this
-    have hu := P.uniq (intDualHom C f) (intDualHom C g) (intDualHom C h) h1' h2'
-    have hu' := congrArg (intDualHom C) hu
-    rwa [intDualHom_invol] at hu'
+    have h1' : intComp C P.π₁ (qC C h) = qC C f := by
+      have := congrArg (qC C) h1
+      rwa [qW, qb] at this
+    have h2' : intComp C P.π₂ (qC C h) = qC C g := by
+      have := congrArg (qC C) h2
+      rwa [qW, qb] at this
+    have hu := P.uniq (qC C f) (qC C g) (qC C h) h1' h2'
+    have hu' := congrArg (qC C) hu
+    rwa [qb] at hu'
 
 /-- `HasFiniteProducts (IntCat C) ↔ HasFiniteCoproducts (IntCat C)` via self-duality. -/
 theorem intCat_prod_iff_coprod :
     HasFiniteProducts (IntCat C) ↔ HasFiniteCoproducts (IntCat C) := by
   constructor
   · rintro ⟨⟨T, hT⟩, hP⟩
-    refine ⟨⟨intDual C T, intDual_isTerminal_to_isInitial C hT⟩, fun A B => ?_⟩
+    refine ⟨⟨intDual C T, zI C hT⟩, fun A B => ?_⟩
     rcases hP (intDual C A) (intDual C B) with ⟨P⟩
     exact ⟨intDual_prod_to_coprod C P⟩
   · rintro ⟨⟨Z, hZ⟩, hC⟩
-    refine ⟨⟨intDual C Z, intDual_isInitial_to_isTerminal C hZ⟩, fun A B => ?_⟩
+    refine ⟨⟨intDual C Z, qz C hZ⟩, fun A B => ?_⟩
     rcases hC (intDual C A) (intDual C B) with ⟨P⟩
-    exact ⟨intDual_coprod_to_prod C P⟩
+    exact ⟨zN C P⟩
 
 /-- `intTensorL A` preserves initial objects (since it is a left adjoint). -/
-theorem intTensorL_preserves_initial (A : C.Obj × C.Obj) {Z : C.Obj × C.Obj}
+theorem qu (A : C.Obj × C.Obj) {Z : C.Obj × C.Obj}
     (hZ : IsInitial (IntCat C) Z) :
-    IsInitial (IntCat C) (intTensorObj C A Z) := by
+    IsInitial (IntCat C) (qM C A Z) := by
   intro Y
-  rcases hZ (intTensorObj C (intDual C A) Y) with ⟨f, hf⟩
-  refine ⟨intAdjLInv C A f, fun g => ?_⟩
+  rcases hZ (qM C (intDual C A) Y) with ⟨f, hf⟩
+  refine ⟨qv C A f, fun g => ?_⟩
   have hg := hf (intAdjL C A g)
-  have hg' := congrArg (intAdjLInv C A) hg
-  rwa [intAdjL_inv] at hg'
+  have hg' := congrArg (qv C A) hg
+  rwa [zZ] at hg'
 
 /-- `intTensorL A` preserves binary coproducts (since it is a left adjoint). -/
-abbrev intTensorL_preserves_coprod (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
+abbrev zR (A : C.Obj × C.Obj) {X Y : C.Obj × C.Obj}
     (P : BinaryCoproduct (IntCat C) X Y) :
-    BinaryCoproduct (IntCat C) (intTensorObj C A X) (intTensorObj C A Y) where
-  obj := intTensorObj C A P.obj
-  ι₁ := intTensorL C A P.ι₁
-  ι₂ := intTensorL C A P.ι₂
-  desc f g := intAdjLInv C A (P.desc (intAdjL C A f) (intAdjL C A g))
+    BinaryCoproduct (IntCat C) (qM C A X) (qM C A Y) where
+  obj := qM C A P.obj
+  ι₁ := qO C A P.ι₁
+  ι₂ := qO C A P.ι₂
+  desc f g := qv C A (P.desc (intAdjL C A f) (intAdjL C A g))
   desc_ι₁ f g := by
-    change intComp C (intAdjLInv C A (P.desc (intAdjL C A f) (intAdjL C A g))) (intTensorL C A P.ι₁) = f
-    have h := congrArg (intAdjLInv C A)
-      (by rw [intAdjL_nat_left, intAdjLInv_adj, intCat_desc_ι₁ C P] :
-        intAdjL C A (intComp C (intAdjLInv C A (P.desc (intAdjL C A f) (intAdjL C A g)))
-          (intTensorL C A P.ι₁)) = intAdjL C A f)
-    rwa [intAdjL_inv, intAdjL_inv] at h
+    change intComp C (qv C A (P.desc (intAdjL C A f) (intAdjL C A g))) (qO C A P.ι₁) = f
+    have h := congrArg (qv C A)
+      (by rw [zV, intAdjLInv_adj, intCat_desc_ι₁ C P] :
+        intAdjL C A (intComp C (qv C A (P.desc (intAdjL C A f) (intAdjL C A g)))
+          (qO C A P.ι₁)) = intAdjL C A f)
+    rwa [zZ, zZ] at h
   desc_ι₂ f g := by
-    change intComp C (intAdjLInv C A (P.desc (intAdjL C A f) (intAdjL C A g))) (intTensorL C A P.ι₂) = g
-    have h := congrArg (intAdjLInv C A)
-      (by rw [intAdjL_nat_left, intAdjLInv_adj, intCat_desc_ι₂ C P] :
-        intAdjL C A (intComp C (intAdjLInv C A (P.desc (intAdjL C A f) (intAdjL C A g)))
-          (intTensorL C A P.ι₂)) = intAdjL C A g)
-    rwa [intAdjL_inv, intAdjL_inv] at h
+    change intComp C (qv C A (P.desc (intAdjL C A f) (intAdjL C A g))) (qO C A P.ι₂) = g
+    have h := congrArg (qv C A)
+      (by rw [zV, intAdjLInv_adj, intCat_desc_ι₂ C P] :
+        intAdjL C A (intComp C (qv C A (P.desc (intAdjL C A f) (intAdjL C A g)))
+          (qO C A P.ι₂)) = intAdjL C A g)
+    rwa [zZ, zZ] at h
   uniq f g h h1 h2 := by
     have h1' : intComp C (intAdjL C A h) P.ι₁ = intAdjL C A f := by
-      rw [← intAdjL_nat_left]; exact congrArg (intAdjL C A) h1
+      rw [← zV]; exact congrArg (intAdjL C A) h1
     have h2' : intComp C (intAdjL C A h) P.ι₂ = intAdjL C A g := by
-      rw [← intAdjL_nat_left]; exact congrArg (intAdjL C A) h2
+      rw [← zV]; exact congrArg (intAdjL C A) h2
     have hu := P.uniq (intAdjL C A f) (intAdjL C A g) (intAdjL C A h) h1' h2'
-    have hu' := congrArg (intAdjLInv C A) hu
-    rwa [intAdjL_inv] at hu'
+    have hu' := congrArg (qv C A) hu
+    rwa [zZ] at hu'
 
 /-- Every initial object in `IntCat C` is also terminal (Houston 2008, Prop 3.1). -/
-theorem intCat_isInitial_imp_isTerminal {Z : C.Obj × C.Obj} (hZ : IsInitial (IntCat C) Z) :
+theorem zJ {Z : C.Obj × C.Obj} (hZ : IsInitial (IntCat C) Z) :
     IsTerminal (IntCat C) Z := by
-  have hT : IsTerminal (IntCat C) (intDual C Z) := intDual_isInitial_to_isTerminal C hZ
-  have hInitZZ : IsInitial (IntCat C) (intTensorObj C (intDual C Z) Z) :=
-    intTensorL_preserves_initial C (intDual C Z) hZ
-  rcases hInitZZ (intTensorObj C Z Z) with ⟨v, _⟩
-  let η : IntHom C (intUnit C) (intTensorObj C (intDual C Z) Z) :=
-    intAdjL C Z (castHom (Hom := IntHom C) (intTensorObj_unit_right C Z).symm rfl (intId C Z))
+  have hT : IsTerminal (IntCat C) (intDual C Z) := qz C hZ
+  have hInitZZ : IsInitial (IntCat C) (qM C (intDual C Z) Z) :=
+    qu C (intDual C Z) hZ
+  rcases hInitZZ (qM C Z Z) with ⟨v, _⟩
+  let η : IntHom C (intUnit C) (qM C (intDual C Z) Z) :=
+    intAdjL C Z (castHom (Hom := IntHom C) (qS C Z).symm rfl (intId C Z))
   let w : IntHom C (intDual C Z) Z :=
-    castHom (Hom := IntHom C) (intTensorObj_unit_right C (intDual C Z)) rfl
-      (intAdjLInv C (intDual C Z) (intComp C v η))
+    castHom (Hom := IntHom C) (qS C (intDual C Z)) rfl
+      (qv C (intDual C Z) (intComp C v η))
   intro A
   rcases hT A with ⟨tA, htA⟩
   refine ⟨intComp C w tA, fun f => ?_⟩
@@ -1882,16 +1882,16 @@ theorem intCat_isInitial_imp_isTerminal {Z : C.Obj × C.Obj} (hZ : IsInitial (In
   rcases hZ Z with ⟨iZ, hiZ⟩
   have hwtZ : intComp C w tZ = intId C Z := by
     rw [hiZ (intComp C w tZ), hiZ (intId C Z)]
-  calc f = intComp C (intId C Z) f := (intComp_id_left C f).symm
+  calc f = intComp C (intId C Z) f := (qc C f).symm
     _ = intComp C (intComp C w tZ) f := by rw [hwtZ]
-    _ = intComp C w (intComp C tZ f) := intComp_assoc C w tZ f
+    _ = intComp C w (intComp C tZ f) := qE C w tZ f
     _ = intComp C w tA := by rw [htA (intComp C tZ f)]
 
 /-- Helper: `intAdjL P (cast g) : I → P^* ⊗ I` equals `cast (intDualHom g)` for `g : P → I`. -/
-theorem intAdjL_unit_eq_intDualHom {P : C.Obj × C.Obj} (g : IntHom C P (intUnit C)) :
-    castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C (intDual C P))
-      (intAdjL C P (castHom (Hom := IntHom C) (intTensorObj_unit_right C P).symm rfl g)) =
-    intDualHom C g := by
+theorem zT {P : C.Obj × C.Obj} (g : IntHom C P (intUnit C)) :
+    castHom (Hom := IntHom C) rfl (qS C (intDual C P))
+      (intAdjL C P (castHom (Hom := IntHom C) (qS C P).symm rfl g)) =
+    qC C g := by
   have hCastInt : ∀ {A₁ A₂ B₁ B₂ : C.Obj × C.Obj} (hA : A₁ = A₂) (hB : B₁ = B₂)
       (f : IntHom C A₁ B₁),
       castHom (Hom := IntHom C) hA hB f =
@@ -1901,16 +1901,16 @@ theorem intAdjL_unit_eq_intDualHom {P : C.Obj × C.Obj} (g : IntHom C P (intUnit
     intro _ _ _ _ hA hB f; cases hA; cases hB; rfl
   rw [hCastInt, hCastInt]
   dsimp [IntHom] at g
-  unfold intAdjL negAdjL posAdjL posAdjLInv intDualHom opSMC
-  dsimp only [intUnit, intDual, intTensorObj, posTensorObj, negTensorObj]
-  rw [castHom_op]
+  unfold intAdjL negAdjL posAdjL zE qC opSMC
+  dsimp only [intUnit, intDual, qM, qe, ql]
+  rw [zA]
   have hu1 : C.tensorHom (C.symm C.unit P.1) (C.id C.unit) =
       castHom (C.tensor_unit _).symm (C.tensor_unit _).symm (C.symm C.unit P.1) := by
-    rw [← castHom_eq_iff]; exact C.tensorHom_unit_right (C.symm C.unit P.1)
+    rw [← zC]; exact C.tensorHom_unit_right (C.symm C.unit P.1)
   have hu2 : C.tensorHom (C.symm C.unit P.2) (C.id C.unit) =
       castHom (C.tensor_unit _).symm (C.tensor_unit _).symm (C.symm C.unit P.2) := by
-    rw [← castHom_eq_iff]; exact C.tensorHom_unit_right (C.symm C.unit P.2)
-  rw [hu1, hu2, castHom_trans, castHom_trans]
+    rw [← zC]; exact C.tensorHom_unit_right (C.symm C.unit P.2)
+  rw [hu1, hu2, qR, qR]
   have hcc1 : ∀ {A₁ A₂ B₁ B₂ D₁ D₂ : C.Obj} (hA : A₁ = A₂) (hB : B₁ = B₂) (hD : D₁ = D₂)
       (a : C.Hom B₁ D₁) (b : C.Hom A₁ B₁),
       C.comp (castHom hB hD a) (castHom hA hB b) = castHom hA hD (C.comp a b) := by
@@ -1918,165 +1918,165 @@ theorem intAdjL_unit_eq_intDualHom {P : C.Obj × C.Obj} (g : IntHom C P (intUnit
   change castHom (Hom := C.Hom) _ _ (C.comp (castHom _ _ (C.symm C.unit P.2))
       (C.comp (castHom _ _ g) (castHom _ _ (C.symm C.unit P.1)))) =
     C.comp (C.symm C.unit P.2) (C.comp g (C.symm C.unit P.1))
-  rw [hcc1 _ _ _ g (C.symm C.unit P.1), hcc1 _ _ _ (C.symm C.unit P.2), castHom_trans, castHom_rfl]
+  rw [hcc1 _ _ _ g (C.symm C.unit P.1), hcc1 _ _ _ (C.symm C.unit P.2), qR, qf]
 
 /-- Garner-Schäppi (2016) Theorem 3 / Prop 5 & 6 for `IntCat C`:
 finite coproducts in `IntCat C` are automatically finite biproducts. -/
-theorem intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts
+theorem qq
     (hC : HasFiniteCoproducts (IntCat C)) :
     HasFiniteBiproducts (IntCat C) := by
   rcases hC with ⟨⟨Z, hZ⟩, hCop⟩
-  have hZTerm : IsTerminal (IntCat C) Z := intCat_isInitial_imp_isTerminal C hZ
+  have hZTerm : IsTerminal (IntCat C) Z := zJ C hZ
   have hZero : IsZeroObj (IntCat C) Z := ⟨hZ, hZTerm⟩
   let z : ∀ {A B : C.Obj × C.Obj}, IntHom C A B := fun {A B} => zeroHomOfZero (IntCat C) hZero A B
   have hcz : ∀ {A B D : C.Obj × C.Obj} (f : IntHom C B D), intComp C f (z (A := A) (B := B)) = z :=
-    fun f => comp_zeroHomOfZero (IntCat C) hZero f
+    fun f => zi (IntCat C) hZero f
   have hzc : ∀ {A B D : C.Obj × C.Obj} (f : IntHom C A B), intComp C (z (A := B) (B := D)) f = z :=
-    fun f => zeroHomOfZero_comp (IntCat C) hZero f
+    fun f => ze (IntCat C) hZero f
   -- Step 1: Construct `δ_I : I → I + I` with `π₁ ∘ δ_I = id_I` and `π₂ ∘ δ_I = id_I`.
   let I := intUnit C
   let PI : BinaryCoproduct (IntCat C) I I := Classical.choice (hCop I I)
   let πI₁ : IntHom C PI.obj I := PI.desc (intId C I) z
   let πI₂ : IntHom C PI.obj I := PI.desc z (intId C I)
   let D := intDual C PI.obj
-  let p₁ : IntHom C D I := intDualHom C PI.ι₁
-  let p₂ : IntHom C D I := intDualHom C PI.ι₂
-  let DP := intTensorL_preserves_coprod C D PI
-  let castD : IntHom C (intTensorObj C D I) D :=
-    castHom (Hom := IntHom C) (intTensorObj_unit_right C D).symm rfl (intId C D)
-  let castDInv : IntHom C D (intTensorObj C D I) :=
-    castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C D).symm (intId C D)
-  have hCastD : ∀ {X : C.Obj × C.Obj} (f : IntHom C X (intTensorObj C D I)),
-      intComp C castD f = castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C D) f :=
+  let p₁ : IntHom C D I := qC C PI.ι₁
+  let p₂ : IntHom C D I := qC C PI.ι₂
+  let DP := zR C D PI
+  let castD : IntHom C (qM C D I) D :=
+    castHom (Hom := IntHom C) (qS C D).symm rfl (intId C D)
+  let castDInv : IntHom C D (qM C D I) :=
+    castHom (Hom := IntHom C) rfl (qS C D).symm (intId C D)
+  have hCastD : ∀ {X : C.Obj × C.Obj} (f : IntHom C X (qM C D I)),
+      intComp C castD f = castHom (Hom := IntHom C) rfl (qS C D) f :=
     fun f => intComp_cast_unit_right C f
-  let ηP : IntHom C I (intTensorObj C D PI.obj) :=
-    intAdjL C PI.obj (castHom (Hom := IntHom C) (intTensorObj_unit_right C PI.obj).symm rfl (intId C PI.obj))
+  let ηP : IntHom C I (qM C D PI.obj) :=
+    intAdjL C PI.obj (castHom (Hom := IntHom C) (qS C PI.obj).symm rfl (intId C PI.obj))
   let δI : IntHom C I PI.obj :=
     intComp C (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD)) (intComp C PI.ι₂ (intComp C p₂ castD))) ηP
   have hπI₁_δI : intComp C πI₁ δI = intId C I := by
     dsimp [δI]
-    refine (intComp_assoc C πI₁ (DP.desc _ _) ηP).symm.trans ?_
+    refine (qE C πI₁ (DP.desc _ _) ηP).symm.trans ?_
     have hEq : intComp C πI₁ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
           (intComp C PI.ι₂ (intComp C p₂ castD))) =
-        intComp C p₁ (intComp C castD (intTensorL C D πI₁)) := by
+        intComp C p₁ (intComp C castD (qO C D πI₁)) := by
       have h1 : intComp C (intComp C πI₁ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
             (intComp C PI.ι₂ (intComp C p₂ castD)))) DP.ι₁ = intComp C p₁ castD := by
-        rw [intComp_assoc, intCat_desc_ι₁ C DP, ← intComp_assoc, intCat_desc_ι₁ C PI, intComp_id_left]
+        rw [qE, intCat_desc_ι₁ C DP, ← qE, intCat_desc_ι₁ C PI, qc]
       have h2 : intComp C (intComp C πI₁ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
             (intComp C PI.ι₂ (intComp C p₂ castD)))) DP.ι₂ = z := by
-        rw [intComp_assoc, intCat_desc_ι₂ C DP, ← intComp_assoc, intCat_desc_ι₂ C PI, hzc]
-      have h3 : intComp C (intComp C p₁ (intComp C castD (intTensorL C D πI₁))) DP.ι₁ =
+        rw [qE, intCat_desc_ι₂ C DP, ← qE, intCat_desc_ι₂ C PI, hzc]
+      have h3 : intComp C (intComp C p₁ (intComp C castD (qO C D πI₁))) DP.ι₁ =
           intComp C p₁ castD := by
-        change intComp C (intComp C p₁ (intComp C castD (intTensorL C D πI₁))) (intTensorL C D PI.ι₁) = _
-        rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₁ C PI, intTensorL_id, intComp_id_right]
-      have h4 : intComp C (intComp C p₁ (intComp C castD (intTensorL C D πI₁))) DP.ι₂ = z := by
-        change intComp C (intComp C p₁ (intComp C castD (intTensorL C D πI₁))) (intTensorL C D PI.ι₂) = _
-        rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₂ C PI]
-        have htz : intTensorL C D (z (A := I) (B := I)) = z := by
+        change intComp C (intComp C p₁ (intComp C castD (qO C D πI₁))) (qO C D PI.ι₁) = _
+        rw [qE, qE, qh, intCat_desc_ι₁ C PI, zP, qi]
+      have h4 : intComp C (intComp C p₁ (intComp C castD (qO C D πI₁))) DP.ι₂ = z := by
+        change intComp C (intComp C p₁ (intComp C castD (qO C D πI₁))) (qO C D PI.ι₂) = _
+        rw [qE, qE, qh, intCat_desc_ι₂ C PI]
+        have htz : qO C D (z (A := I) (B := I)) = z := by
           -- `intTensorL D` preserves zero morphisms since `D ⊗ Z` is initial (and hence zero)!
-          have hInitDZ : IsInitial (IntCat C) (intTensorObj C D Z) :=
-            intTensorL_preserves_initial C D hZ
-          have hZeroDZ : IsZeroObj (IntCat C) (intTensorObj C D Z) :=
-            ⟨hInitDZ, intCat_isInitial_imp_isTerminal C hInitDZ⟩
-          change intTensorL C D (intComp C (hZero.1 I).choose (hZero.2 I).choose) = _
-          rw [← intTensorL_comp]
+          have hInitDZ : IsInitial (IntCat C) (qM C D Z) :=
+            qu C D hZ
+          have hZeroDZ : IsZeroObj (IntCat C) (qM C D Z) :=
+            ⟨hInitDZ, zJ C hInitDZ⟩
+          change qO C D (intComp C (hZero.1 I).choose (hZero.2 I).choose) = _
+          rw [← qh]
           -- Any morphism factoring through `D ⊗ Z` equals `z` (factors through `Z`)!
-          have hz1 : intComp C (intTensorL C D (hZero.1 I).choose) (intTensorL C D (hZero.2 I).choose) =
-              intComp C (intComp C (intTensorL C D (hZero.1 I).choose) (hZero.1 (intTensorObj C D Z)).choose)
-                (intComp C (hZero.2 (intTensorObj C D Z)).choose (intTensorL C D (hZero.2 I).choose)) := by
-            rw [intComp_assoc, ← intComp_assoc C (hZero.1 (intTensorObj C D Z)).choose]
-            have hid : intComp C (hZero.1 (intTensorObj C D Z)).choose (hZero.2 (intTensorObj C D Z)).choose =
-                intId C (intTensorObj C D Z) := by
-              rcases hInitDZ (intTensorObj C D Z) with ⟨u, hu⟩
+          have hz1 : intComp C (qO C D (hZero.1 I).choose) (qO C D (hZero.2 I).choose) =
+              intComp C (intComp C (qO C D (hZero.1 I).choose) (hZero.1 (qM C D Z)).choose)
+                (intComp C (hZero.2 (qM C D Z)).choose (qO C D (hZero.2 I).choose)) := by
+            rw [qE, ← qE C (hZero.1 (qM C D Z)).choose]
+            have hid : intComp C (hZero.1 (qM C D Z)).choose (hZero.2 (qM C D Z)).choose =
+                intId C (qM C D Z) := by
+              rcases hInitDZ (qM C D Z) with ⟨u, hu⟩
               exact (hu _).trans (hu (intId C _)).symm
-            rw [hid, intComp_id_left]
+            rw [hid, qc]
           rw [hz1]
-          exact zeroHomOfZero_eq (IntCat C) hZero _ _
+          exact zF (IntCat C) hZero _ _
         rw [htz, hcz, hcz]
       rw [DP.uniq _ _ _ h1 h2, DP.uniq _ _ _ h3 h4]
-    rw [hEq]; dsimp only [DP]; rw [intComp_assoc, intComp_assoc]
+    rw [hEq]; dsimp only [DP]; rw [qE, qE]
     -- `intComp C (intTensorL C D πI₁) ηP = intAdjL C PI.obj (castHom ... πI₁)`:
-    have hAdj : intComp C (intTensorL C D πI₁) ηP =
-        intAdjL C PI.obj (castHom (Hom := IntHom C) (intTensorObj_unit_right C PI.obj).symm rfl πI₁) := by
+    have hAdj : intComp C (qO C D πI₁) ηP =
+        intAdjL C PI.obj (castHom (Hom := IntHom C) (qS C PI.obj).symm rfl πI₁) := by
       dsimp [ηP, D]
-      rw [← intAdjL_nat_right]
+      rw [← zn]
       congr 1
       have hHelp : ∀ {U V : C.Obj × C.Obj} (hUV : U = V) (f : IntHom C V I),
           intComp C f (castHom (Hom := IntHom C) hUV.symm rfl (intId C V)) =
           castHom (Hom := IntHom C) hUV.symm rfl f := by
-        intro _ _ hUV f; cases hUV; exact intComp_id_right C f
-      exact hHelp (intTensorObj_unit_right C PI.obj) πI₁
-    rw [hAdj, hCastD, intAdjL_unit_eq_intDualHom C πI₁]
+        intro _ _ hUV f; cases hUV; exact qi C f
+      exact hHelp (qS C PI.obj) πI₁
+    rw [hAdj, hCastD, zT C πI₁]
     dsimp [p₁]
-    rw [← intDualHom_comp, intCat_desc_ι₁ C PI, intDualHom_id]
+    rw [← qW, intCat_desc_ι₁ C PI, zH]
   have hπI₂_δI : intComp C πI₂ δI = intId C I := by
     dsimp [δI]
-    refine (intComp_assoc C πI₂ (DP.desc _ _) ηP).symm.trans ?_
+    refine (qE C πI₂ (DP.desc _ _) ηP).symm.trans ?_
     have hEq : intComp C πI₂ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
           (intComp C PI.ι₂ (intComp C p₂ castD))) =
-        intComp C p₂ (intComp C castD (intTensorL C D πI₂)) := by
+        intComp C p₂ (intComp C castD (qO C D πI₂)) := by
       have h1 : intComp C (intComp C πI₂ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
             (intComp C PI.ι₂ (intComp C p₂ castD)))) DP.ι₁ = z := by
-        rw [intComp_assoc, intCat_desc_ι₁ C DP, ← intComp_assoc, intCat_desc_ι₁ C PI, hzc]
+        rw [qE, intCat_desc_ι₁ C DP, ← qE, intCat_desc_ι₁ C PI, hzc]
       have h2 : intComp C (intComp C πI₂ (DP.desc (intComp C PI.ι₁ (intComp C p₁ castD))
             (intComp C PI.ι₂ (intComp C p₂ castD)))) DP.ι₂ = intComp C p₂ castD := by
-        rw [intComp_assoc, intCat_desc_ι₂ C DP, ← intComp_assoc, intCat_desc_ι₂ C PI, intComp_id_left]
-      have h3 : intComp C (intComp C p₂ (intComp C castD (intTensorL C D πI₂))) DP.ι₁ = z := by
-        change intComp C (intComp C p₂ (intComp C castD (intTensorL C D πI₂))) (intTensorL C D PI.ι₁) = _
-        rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₁ C PI]
-        have hInitDZ : IsInitial (IntCat C) (intTensorObj C D Z) :=
-          intTensorL_preserves_initial C D hZ
-        have htz : intTensorL C D (z (A := I) (B := I)) = z := by
-          change intTensorL C D (intComp C (hZero.1 I).choose (hZero.2 I).choose) = _
-          rw [← intTensorL_comp]
-          have hid : intComp C (hZero.1 (intTensorObj C D Z)).choose (hZero.2 (intTensorObj C D Z)).choose =
-              intId C (intTensorObj C D Z) := by
-            rcases hInitDZ (intTensorObj C D Z) with ⟨u, hu⟩
+        rw [qE, intCat_desc_ι₂ C DP, ← qE, intCat_desc_ι₂ C PI, qc]
+      have h3 : intComp C (intComp C p₂ (intComp C castD (qO C D πI₂))) DP.ι₁ = z := by
+        change intComp C (intComp C p₂ (intComp C castD (qO C D πI₂))) (qO C D PI.ι₁) = _
+        rw [qE, qE, qh, intCat_desc_ι₁ C PI]
+        have hInitDZ : IsInitial (IntCat C) (qM C D Z) :=
+          qu C D hZ
+        have htz : qO C D (z (A := I) (B := I)) = z := by
+          change qO C D (intComp C (hZero.1 I).choose (hZero.2 I).choose) = _
+          rw [← qh]
+          have hid : intComp C (hZero.1 (qM C D Z)).choose (hZero.2 (qM C D Z)).choose =
+              intId C (qM C D Z) := by
+            rcases hInitDZ (qM C D Z) with ⟨u, hu⟩
             exact (hu _).trans (hu (intId C _)).symm
-          have hz1 : intComp C (intTensorL C D (hZero.1 I).choose) (intTensorL C D (hZero.2 I).choose) =
-              intComp C (intComp C (intTensorL C D (hZero.1 I).choose) (hZero.1 (intTensorObj C D Z)).choose)
-                (intComp C (hZero.2 (intTensorObj C D Z)).choose (intTensorL C D (hZero.2 I).choose)) := by
-            rw [intComp_assoc, ← intComp_assoc C (hZero.1 (intTensorObj C D Z)).choose, hid, intComp_id_left]
+          have hz1 : intComp C (qO C D (hZero.1 I).choose) (qO C D (hZero.2 I).choose) =
+              intComp C (intComp C (qO C D (hZero.1 I).choose) (hZero.1 (qM C D Z)).choose)
+                (intComp C (hZero.2 (qM C D Z)).choose (qO C D (hZero.2 I).choose)) := by
+            rw [qE, ← qE C (hZero.1 (qM C D Z)).choose, hid, qc]
           rw [hz1]
-          exact zeroHomOfZero_eq (IntCat C) hZero _ _
+          exact zF (IntCat C) hZero _ _
         rw [htz, hcz, hcz]
-      have h4 : intComp C (intComp C p₂ (intComp C castD (intTensorL C D πI₂))) DP.ι₂ =
+      have h4 : intComp C (intComp C p₂ (intComp C castD (qO C D πI₂))) DP.ι₂ =
           intComp C p₂ castD := by
-        change intComp C (intComp C p₂ (intComp C castD (intTensorL C D πI₂))) (intTensorL C D PI.ι₂) = _
-        rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₂ C PI, intTensorL_id, intComp_id_right]
+        change intComp C (intComp C p₂ (intComp C castD (qO C D πI₂))) (qO C D PI.ι₂) = _
+        rw [qE, qE, qh, intCat_desc_ι₂ C PI, zP, qi]
       rw [DP.uniq _ _ _ h1 h2, DP.uniq _ _ _ h3 h4]
-    rw [hEq]; dsimp only [DP]; rw [intComp_assoc, intComp_assoc]
-    have hAdj : intComp C (intTensorL C D πI₂) ηP =
-        intAdjL C PI.obj (castHom (Hom := IntHom C) (intTensorObj_unit_right C PI.obj).symm rfl πI₂) := by
+    rw [hEq]; dsimp only [DP]; rw [qE, qE]
+    have hAdj : intComp C (qO C D πI₂) ηP =
+        intAdjL C PI.obj (castHom (Hom := IntHom C) (qS C PI.obj).symm rfl πI₂) := by
       dsimp [ηP, D]
-      rw [← intAdjL_nat_right]
+      rw [← zn]
       congr 1
       have hHelp : ∀ {U V : C.Obj × C.Obj} (hUV : U = V) (f : IntHom C V I),
           intComp C f (castHom (Hom := IntHom C) hUV.symm rfl (intId C V)) =
           castHom (Hom := IntHom C) hUV.symm rfl f := by
-        intro _ _ hUV f; cases hUV; exact intComp_id_right C f
-      exact hHelp (intTensorObj_unit_right C PI.obj) πI₂
-    rw [hAdj, hCastD, intAdjL_unit_eq_intDualHom C πI₂]
+        intro _ _ hUV f; cases hUV; exact qi C f
+      exact hHelp (qS C PI.obj) πI₂
+    rw [hAdj, hCastD, zT C πI₂]
     dsimp [p₂]
-    rw [← intDualHom_comp, intCat_desc_ι₂ C PI, intDualHom_id]
+    rw [← qW, intCat_desc_ι₂ C PI, zH]
   -- Helper: `intTensorL X` preserves zero morphisms `z`:
   have hTensorZero : ∀ (X A B : C.Obj × C.Obj),
-      intTensorL C X (z (A := A) (B := B)) = z := by
+      qO C X (z (A := A) (B := B)) = z := by
     intro X A B
-    have hInitXZ : IsInitial (IntCat C) (intTensorObj C X Z) :=
-      intTensorL_preserves_initial C X hZ
-    change intTensorL C X (intComp C (hZero.1 B).choose (hZero.2 A).choose) = _
-    rw [← intTensorL_comp]
-    have hid : intComp C (hZero.1 (intTensorObj C X Z)).choose (hZero.2 (intTensorObj C X Z)).choose =
-        intId C (intTensorObj C X Z) := by
-      rcases hInitXZ (intTensorObj C X Z) with ⟨u, hu⟩
+    have hInitXZ : IsInitial (IntCat C) (qM C X Z) :=
+      qu C X hZ
+    change qO C X (intComp C (hZero.1 B).choose (hZero.2 A).choose) = _
+    rw [← qh]
+    have hid : intComp C (hZero.1 (qM C X Z)).choose (hZero.2 (qM C X Z)).choose =
+        intId C (qM C X Z) := by
+      rcases hInitXZ (qM C X Z) with ⟨u, hu⟩
       exact (hu _).trans (hu (intId C _)).symm
-    have hz1 : intComp C (intTensorL C X (hZero.1 B).choose) (intTensorL C X (hZero.2 A).choose) =
-        intComp C (intComp C (intTensorL C X (hZero.1 B).choose) (hZero.1 (intTensorObj C X Z)).choose)
-          (intComp C (hZero.2 (intTensorObj C X Z)).choose (intTensorL C X (hZero.2 A).choose)) := by
-      rw [intComp_assoc, ← intComp_assoc C (hZero.1 (intTensorObj C X Z)).choose, hid, intComp_id_left]
+    have hz1 : intComp C (qO C X (hZero.1 B).choose) (qO C X (hZero.2 A).choose) =
+        intComp C (intComp C (qO C X (hZero.1 B).choose) (hZero.1 (qM C X Z)).choose)
+          (intComp C (hZero.2 (qM C X Z)).choose (qO C X (hZero.2 A).choose)) := by
+      rw [qE, ← qE C (hZero.1 (qM C X Z)).choose, hid, qc]
     rw [hz1]
-    exact zeroHomOfZero_eq (IntCat C) hZero _ _
+    exact zF (IntCat C) hZero _ _
   -- Step 2: For any `A, B`, the canonical comparison morphism `κ : A + B → A × B` has a right inverse `r`!
   have hRightInv : ∀ (A B : C.Obj × C.Obj)
       (S : BinaryCoproduct (IntCat C) A B) (P : BinaryProduct (IntCat C) A B),
@@ -2085,136 +2085,136 @@ theorem intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts
       ∃ r : IntHom C P.obj S.obj, intComp C κ r = intId C P.obj := by
     intro A B S P κ
     let X := P.obj
-    let XP := intTensorL_preserves_coprod C X PI
-    let castX : IntHom C (intTensorObj C X I) X :=
-      castHom (Hom := IntHom C) (intTensorObj_unit_right C X).symm rfl (intId C X)
-    let castXInv : IntHom C X (intTensorObj C X I) :=
-      castHom (Hom := IntHom C) rfl (intTensorObj_unit_right C X).symm (intId C X)
+    let XP := zR C X PI
+    let castX : IntHom C (qM C X I) X :=
+      castHom (Hom := IntHom C) (qS C X).symm rfl (intId C X)
+    let castXInv : IntHom C X (qM C X I) :=
+      castHom (Hom := IntHom C) rfl (qS C X).symm (intId C X)
     have hCastXX : intComp C castX castXInv = intId C X :=
       intComp_cast_unit_cancel C X
-    let δX : IntHom C X (intTensorObj C X PI.obj) :=
-      intComp C (intTensorL C X δI) castXInv
+    let δX : IntHom C X (qM C X PI.obj) :=
+      intComp C (qO C X δI) castXInv
     let r : IntHom C X S.obj :=
       intComp C (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
         (intComp C S.ι₂ (intComp C P.π₂ castX))) δX
     refine ⟨r, ?_⟩
     have hU := P.uniq P.π₁ P.π₂ (intComp C κ r)
-    have hId := P.uniq P.π₁ P.π₂ (intId C P.obj) (intComp_id_right C P.π₁) (intComp_id_right C P.π₂)
+    have hId := P.uniq P.π₁ P.π₂ (intId C P.obj) (qi C P.π₁) (qi C P.π₂)
     rw [hId]; apply hU
     · change intComp C P.π₁ (intComp C κ r) = P.π₁
-      rw [← intComp_assoc C P.π₁ κ r]
+      rw [← qE C P.π₁ κ r]
       have hκ1 : intComp C P.π₁ κ = S.desc (intId C A) z := intCat_π₁_lift C P _ _
       rw [hκ1]
       dsimp [r, δX]
-      refine (intComp_assoc C (S.desc _ _) (XP.desc _ _) _).symm.trans ?_
+      refine (qE C (S.desc _ _) (XP.desc _ _) _).symm.trans ?_
       have hEq : intComp C (S.desc (intId C A) z)
             (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
               (intComp C S.ι₂ (intComp C P.π₂ castX))) =
-          intComp C P.π₁ (intComp C castX (intTensorL C X πI₁)) := by
+          intComp C P.π₁ (intComp C castX (qO C X πI₁)) := by
         have h1 : intComp C (intComp C (S.desc (intId C A) z)
               (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
                 (intComp C S.ι₂ (intComp C P.π₂ castX)))) XP.ι₁ = intComp C P.π₁ castX := by
-          rw [intComp_assoc, intCat_desc_ι₁ C XP, ← intComp_assoc, intCat_desc_ι₁ C S, intComp_id_left]
+          rw [qE, intCat_desc_ι₁ C XP, ← qE, intCat_desc_ι₁ C S, qc]
         have h2 : intComp C (intComp C (S.desc (intId C A) z)
               (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
                 (intComp C S.ι₂ (intComp C P.π₂ castX)))) XP.ι₂ = z := by
-          rw [intComp_assoc, intCat_desc_ι₂ C XP, ← intComp_assoc, intCat_desc_ι₂ C S, hzc]
-        have h3 : intComp C (intComp C P.π₁ (intComp C castX (intTensorL C X πI₁))) XP.ι₁ =
+          rw [qE, intCat_desc_ι₂ C XP, ← qE, intCat_desc_ι₂ C S, hzc]
+        have h3 : intComp C (intComp C P.π₁ (intComp C castX (qO C X πI₁))) XP.ι₁ =
             intComp C P.π₁ castX := by
-          change intComp C (intComp C P.π₁ (intComp C castX (intTensorL C X πI₁))) (intTensorL C X PI.ι₁) = _
-          rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₁ C PI, intTensorL_id, intComp_id_right]
-        have h4 : intComp C (intComp C P.π₁ (intComp C castX (intTensorL C X πI₁))) XP.ι₂ = z := by
-          change intComp C (intComp C P.π₁ (intComp C castX (intTensorL C X πI₁))) (intTensorL C X PI.ι₂) = _
-          rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₂ C PI, hTensorZero, hcz, hcz]
+          change intComp C (intComp C P.π₁ (intComp C castX (qO C X πI₁))) (qO C X PI.ι₁) = _
+          rw [qE, qE, qh, intCat_desc_ι₁ C PI, zP, qi]
+        have h4 : intComp C (intComp C P.π₁ (intComp C castX (qO C X πI₁))) XP.ι₂ = z := by
+          change intComp C (intComp C P.π₁ (intComp C castX (qO C X πI₁))) (qO C X PI.ι₂) = _
+          rw [qE, qE, qh, intCat_desc_ι₂ C PI, hTensorZero, hcz, hcz]
         rw [XP.uniq _ _ _ h1 h2, XP.uniq _ _ _ h3 h4]
-      rw [hEq]; dsimp only [XP]; rw [intComp_assoc, intComp_assoc, ← intComp_assoc C (intTensorL C X πI₁),
-        intTensorL_comp, hπI₁_δI, intTensorL_id, intComp_id_left, hCastXX, intComp_id_right]
+      rw [hEq]; dsimp only [XP]; rw [qE, qE, ← qE C (qO C X πI₁),
+        qh, hπI₁_δI, zP, qc, hCastXX, qi]
     · change intComp C P.π₂ (intComp C κ r) = P.π₂
-      rw [← intComp_assoc C P.π₂ κ r]
+      rw [← qE C P.π₂ κ r]
       have hκ2 : intComp C P.π₂ κ = S.desc z (intId C B) := intCat_π₂_lift C P _ _
       rw [hκ2]
       dsimp [r, δX]
-      refine (intComp_assoc C (S.desc _ _) (XP.desc _ _) _).symm.trans ?_
+      refine (qE C (S.desc _ _) (XP.desc _ _) _).symm.trans ?_
       have hEq : intComp C (S.desc z (intId C B))
             (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
               (intComp C S.ι₂ (intComp C P.π₂ castX))) =
-          intComp C P.π₂ (intComp C castX (intTensorL C X πI₂)) := by
+          intComp C P.π₂ (intComp C castX (qO C X πI₂)) := by
         have h1 : intComp C (intComp C (S.desc z (intId C B))
               (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
                 (intComp C S.ι₂ (intComp C P.π₂ castX)))) XP.ι₁ = z := by
-          rw [intComp_assoc, intCat_desc_ι₁ C XP, ← intComp_assoc, intCat_desc_ι₁ C S, hzc]
+          rw [qE, intCat_desc_ι₁ C XP, ← qE, intCat_desc_ι₁ C S, hzc]
         have h2 : intComp C (intComp C (S.desc z (intId C B))
               (XP.desc (intComp C S.ι₁ (intComp C P.π₁ castX))
                 (intComp C S.ι₂ (intComp C P.π₂ castX)))) XP.ι₂ = intComp C P.π₂ castX := by
-          rw [intComp_assoc, intCat_desc_ι₂ C XP, ← intComp_assoc, intCat_desc_ι₂ C S, intComp_id_left]
-        have h3 : intComp C (intComp C P.π₂ (intComp C castX (intTensorL C X πI₂))) XP.ι₁ = z := by
-          change intComp C (intComp C P.π₂ (intComp C castX (intTensorL C X πI₂))) (intTensorL C X PI.ι₁) = _
-          rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₁ C PI, hTensorZero, hcz, hcz]
-        have h4 : intComp C (intComp C P.π₂ (intComp C castX (intTensorL C X πI₂))) XP.ι₂ =
+          rw [qE, intCat_desc_ι₂ C XP, ← qE, intCat_desc_ι₂ C S, qc]
+        have h3 : intComp C (intComp C P.π₂ (intComp C castX (qO C X πI₂))) XP.ι₁ = z := by
+          change intComp C (intComp C P.π₂ (intComp C castX (qO C X πI₂))) (qO C X PI.ι₁) = _
+          rw [qE, qE, qh, intCat_desc_ι₁ C PI, hTensorZero, hcz, hcz]
+        have h4 : intComp C (intComp C P.π₂ (intComp C castX (qO C X πI₂))) XP.ι₂ =
             intComp C P.π₂ castX := by
-          change intComp C (intComp C P.π₂ (intComp C castX (intTensorL C X πI₂))) (intTensorL C X PI.ι₂) = _
-          rw [intComp_assoc, intComp_assoc, intTensorL_comp, intCat_desc_ι₂ C PI, intTensorL_id, intComp_id_right]
+          change intComp C (intComp C P.π₂ (intComp C castX (qO C X πI₂))) (qO C X PI.ι₂) = _
+          rw [qE, qE, qh, intCat_desc_ι₂ C PI, zP, qi]
         rw [XP.uniq _ _ _ h1 h2, XP.uniq _ _ _ h3 h4]
-      rw [hEq]; dsimp only [XP]; rw [intComp_assoc, intComp_assoc, ← intComp_assoc C (intTensorL C X πI₂),
-        intTensorL_comp, hπI₂_δI, intTensorL_id, intComp_id_left, hCastXX, intComp_id_right]
+      rw [hEq]; dsimp only [XP]; rw [qE, qE, ← qE C (qO C X πI₂),
+        qh, hπI₂_δI, zP, qc, hCastXX, qi]
   -- Step 3: For every `A, B`, construct `BinaryBiproduct (IntCat C) Z A B`!
   refine ⟨Z, hZero, fun A B => ?_⟩
   let S : BinaryCoproduct (IntCat C) A B := Classical.choice (hCop A B)
   let SDual : BinaryCoproduct (IntCat C) (intDual C A) (intDual C B) :=
     Classical.choice (hCop (intDual C A) (intDual C B))
-  let P : BinaryProduct (IntCat C) A B := intDual_coprod_to_prod C SDual
+  let P : BinaryProduct (IntCat C) A B := zN C SDual
   let PDual : BinaryProduct (IntCat C) (intDual C A) (intDual C B) :=
-    intDual_coprod_to_prod C S
+    zN C S
   let κ : IntHom C S.obj P.obj := P.lift (S.desc (intId C A) z) (S.desc z (intId C B))
   let κDual : IntHom C SDual.obj PDual.obj :=
     PDual.lift (SDual.desc (intId C (intDual C A)) z) (SDual.desc z (intId C (intDual C B)))
   -- Key observation: `intDualHom C κDual = κ`!
-  have hκDual : intDualHom C κDual = κ := by
+  have hκDual : qC C κDual = κ := by
     -- Both are `S.obj → P.obj`; check via `P.uniq` and `S.uniq`:
-    have hDualZ : ∀ {U V : C.Obj × C.Obj}, intDualHom C (z (A := U) (B := V)) = z := by
+    have hDualZ : ∀ {U V : C.Obj × C.Obj}, qC C (z (A := U) (B := V)) = z := by
       intro U V
-      change intDualHom C (intComp C (hZero.1 V).choose (hZero.2 U).choose) = _
-      rw [intDualHom_comp]
+      change qC C (intComp C (hZero.1 V).choose (hZero.2 U).choose) = _
+      rw [qW]
       -- Factors through `intDual C Z`, which is also zero!
       have hDZ : IsZeroObj (IntCat C) (intDual C Z) :=
-        ⟨intDual_isTerminal_to_isInitial C hZTerm, intDual_isInitial_to_isTerminal C hZ⟩
+        ⟨zI C hZTerm, qz C hZ⟩
       have hid : intComp C (hZero.1 (intDual C Z)).choose (hZero.2 (intDual C Z)).choose =
           intId C (intDual C Z) := by
         rcases hDZ.1 (intDual C Z) with ⟨u, hu⟩
         exact (hu _).trans (hu (intId C _)).symm
-      have hz1 : intComp C (intDualHom C (hZero.2 U).choose) (intDualHom C (hZero.1 V).choose) =
-          intComp C (intComp C (intDualHom C (hZero.2 U).choose) (hZero.1 (intDual C Z)).choose)
-            (intComp C (hZero.2 (intDual C Z)).choose (intDualHom C (hZero.1 V).choose)) := by
-        rw [intComp_assoc, ← intComp_assoc C (hZero.1 (intDual C Z)).choose, hid, intComp_id_left]
+      have hz1 : intComp C (qC C (hZero.2 U).choose) (qC C (hZero.1 V).choose) =
+          intComp C (intComp C (qC C (hZero.2 U).choose) (hZero.1 (intDual C Z)).choose)
+            (intComp C (hZero.2 (intDual C Z)).choose (qC C (hZero.1 V).choose)) := by
+        rw [qE, ← qE C (hZero.1 (intDual C Z)).choose, hid, qc]
       rw [hz1]
-      exact zeroHomOfZero_eq (IntCat C) hZero _ _
-    have hSI₁ : intDualHom C PDual.π₁ = S.ι₁ := intDualHom_invol C S.ι₁
-    have hSI₂ : intDualHom C PDual.π₂ = S.ι₂ := intDualHom_invol C S.ι₂
-    apply P.uniq (S.desc (intId C A) z) (S.desc z (intId C B)) (intDualHom C κDual)
-    · apply S.uniq (intId C A) z (intComp C P.π₁ (intDualHom C κDual))
-      · change intComp C (intComp C (intDualHom C SDual.ι₁) (intDualHom C κDual)) S.ι₁ = intId C A
-        rw [← intDualHom_comp, ← hSI₁, ← intDualHom_comp, ← intComp_assoc C PDual.π₁ κDual SDual.ι₁,
-          intCat_π₁_lift C PDual, intCat_desc_ι₁ C SDual, intDualHom_id]
-      · change intComp C (intComp C (intDualHom C SDual.ι₁) (intDualHom C κDual)) S.ι₂ = z
-        rw [← intDualHom_comp, ← hSI₂, ← intDualHom_comp, ← intComp_assoc C PDual.π₂ κDual SDual.ι₁,
+      exact zF (IntCat C) hZero _ _
+    have hSI₁ : qC C PDual.π₁ = S.ι₁ := qb C S.ι₁
+    have hSI₂ : qC C PDual.π₂ = S.ι₂ := qb C S.ι₂
+    apply P.uniq (S.desc (intId C A) z) (S.desc z (intId C B)) (qC C κDual)
+    · apply S.uniq (intId C A) z (intComp C P.π₁ (qC C κDual))
+      · change intComp C (intComp C (qC C SDual.ι₁) (qC C κDual)) S.ι₁ = intId C A
+        rw [← qW, ← hSI₁, ← qW, ← qE C PDual.π₁ κDual SDual.ι₁,
+          intCat_π₁_lift C PDual, intCat_desc_ι₁ C SDual, zH]
+      · change intComp C (intComp C (qC C SDual.ι₁) (qC C κDual)) S.ι₂ = z
+        rw [← qW, ← hSI₂, ← qW, ← qE C PDual.π₂ κDual SDual.ι₁,
           intCat_π₂_lift C PDual, intCat_desc_ι₁ C SDual, hDualZ]
-    · apply S.uniq z (intId C B) (intComp C P.π₂ (intDualHom C κDual))
-      · change intComp C (intComp C (intDualHom C SDual.ι₂) (intDualHom C κDual)) S.ι₁ = z
-        rw [← intDualHom_comp, ← hSI₁, ← intDualHom_comp, ← intComp_assoc C PDual.π₁ κDual SDual.ι₂,
+    · apply S.uniq z (intId C B) (intComp C P.π₂ (qC C κDual))
+      · change intComp C (intComp C (qC C SDual.ι₂) (qC C κDual)) S.ι₁ = z
+        rw [← qW, ← hSI₁, ← qW, ← qE C PDual.π₁ κDual SDual.ι₂,
           intCat_π₁_lift C PDual, intCat_desc_ι₂ C SDual, hDualZ]
-      · change intComp C (intComp C (intDualHom C SDual.ι₂) (intDualHom C κDual)) S.ι₂ = intId C B
-        rw [← intDualHom_comp, ← hSI₂, ← intDualHom_comp, ← intComp_assoc C PDual.π₂ κDual SDual.ι₂,
-          intCat_π₂_lift C PDual, intCat_desc_ι₂ C SDual, intDualHom_id]
+      · change intComp C (intComp C (qC C SDual.ι₂) (qC C κDual)) S.ι₂ = intId C B
+        rw [← qW, ← hSI₂, ← qW, ← qE C PDual.π₂ κDual SDual.ι₂,
+          intCat_π₂_lift C PDual, intCat_desc_ι₂ C SDual, zH]
   rcases hRightInv A B S P with ⟨r, hr⟩
   rcases hRightInv (intDual C A) (intDual C B) SDual PDual with ⟨rDual, hrDual⟩
-  have hl : intComp C (intDualHom C rDual) κ = intId C S.obj := by
-    rw [← hκDual, ← intDualHom_comp, hrDual, intDualHom_id]
-  have hlr : intDualHom C rDual = r := by
-    calc intDualHom C rDual = intComp C (intDualHom C rDual) (intId C P.obj) := (intComp_id_right C _).symm
-      _ = intComp C (intDualHom C rDual) (intComp C κ r) := by rw [hr]
-      _ = intComp C (intComp C (intDualHom C rDual) κ) r := (intComp_assoc C _ _ _).symm
+  have hl : intComp C (qC C rDual) κ = intId C S.obj := by
+    rw [← hκDual, ← qW, hrDual, zH]
+  have hlr : qC C rDual = r := by
+    calc qC C rDual = intComp C (qC C rDual) (intId C P.obj) := (qi C _).symm
+      _ = intComp C (qC C rDual) (intComp C κ r) := by rw [hr]
+      _ = intComp C (intComp C (qC C rDual) κ) r := (qE C _ _ _).symm
       _ = intComp C (intId C S.obj) r := by rw [hl]
-      _ = r := intComp_id_left C r
+      _ = r := qc C r
   have hrl : intComp C r κ = intId C S.obj := by rw [← hlr]; exact hl
   -- Now transport `P` along the isomorphism `κ : S.obj ≃ P.obj` to make `S.obj` a `BinaryProduct`!
   let PS : BinaryProduct (IntCat C) A B := {
@@ -2224,18 +2224,18 @@ theorem intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts
     lift := fun f g => intComp C r (P.lift f g)
     π₁_lift := fun f g => by
       change intComp C (intComp C P.π₁ κ) (intComp C r (P.lift f g)) = f
-      rw [intComp_assoc, ← intComp_assoc C κ, hr, intComp_id_left, intCat_π₁_lift C P]
+      rw [qE, ← qE C κ, hr, qc, intCat_π₁_lift C P]
     π₂_lift := fun f g => by
       change intComp C (intComp C P.π₂ κ) (intComp C r (P.lift f g)) = g
-      rw [intComp_assoc, ← intComp_assoc C κ, hr, intComp_id_left, intCat_π₂_lift C P]
+      rw [qE, ← qE C κ, hr, qc, intCat_π₂_lift C P]
     uniq := fun f g h h1 h2 => by
       have hk : intComp C κ h = P.lift f g := by
         apply P.uniq
-        · change intComp C P.π₁ (intComp C κ h) = f; rw [← intComp_assoc]; exact h1
-        · change intComp C P.π₂ (intComp C κ h) = g; rw [← intComp_assoc]; exact h2
-      calc h = intComp C (intId C S.obj) h := (intComp_id_left C h).symm
+        · change intComp C P.π₁ (intComp C κ h) = f; rw [← qE]; exact h1
+        · change intComp C P.π₂ (intComp C κ h) = g; rw [← qE]; exact h2
+      calc h = intComp C (intId C S.obj) h := (qc C h).symm
         _ = intComp C (intComp C r κ) h := by rw [hrl]
-        _ = intComp C r (intComp C κ h) := intComp_assoc C r κ h
+        _ = intComp C r (intComp C κ h) := qE C r κ h
         _ = intComp C r (P.lift f g) := by rw [hk]
   }
   refine ⟨{
@@ -2261,7 +2261,7 @@ theorem intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts
 theorem intCat_coprod_iff_biprod :
     HasFiniteCoproducts (IntCat C) ↔ HasFiniteBiproducts (IntCat C) := by
   constructor
-  · exact intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts C
+  · exact qq C
   · rintro ⟨Z, ⟨hZ, _⟩, hbp⟩
     exact ⟨⟨Z, hZ⟩, fun A B => let ⟨bp⟩ := hbp A B; ⟨bp.coprod⟩⟩
 
@@ -2282,14 +2282,14 @@ def anyFin : (n : Nat) → (Fin n → Bool) → Bool
   | 0, _ => false
   | n + 1, p => p ⟨0, Nat.zero_lt_succ n⟩ || anyFin n (fun i => p ⟨i.1 + 1, Nat.succ_lt_succ i.2⟩)
 
-theorem anyFin_eq_true : ∀ (n : Nat) (p : Fin n → Bool),
+theorem qT : ∀ (n : Nat) (p : Fin n → Bool),
     anyFin n p = true ↔ ∃ i : Fin n, p i = true
   | 0, p => by
     constructor
     · intro h; cases h
     · rintro ⟨i, _⟩; exact Fin.elim0 i
   | n + 1, p => by
-    simp only [anyFin, Bool.or_eq_true, anyFin_eq_true n]
+    simp only [anyFin, Bool.or_eq_true, qT n]
     constructor
     · rintro (h | ⟨i, hi⟩)
       · exact ⟨⟨0, Nat.zero_lt_succ n⟩, h⟩
@@ -2308,7 +2308,7 @@ def finMul {m n : Nat} (i : Fin m) (j : Fin n) : Fin (m * n) :=
     exact Nat.lt_of_lt_of_le h2 h1⟩
 
 /-- First projection `Fin (m * n) → Fin m`. -/
-def finMulFst {m n : Nat} (k : Fin (m * n)) : Fin m :=
+def qD {m n : Nat} (k : Fin (m * n)) : Fin m :=
   ⟨k.1 / n, by
     have hn : 0 < n := by
       cases n with
@@ -2317,7 +2317,7 @@ def finMulFst {m n : Nat} (k : Fin (m * n)) : Fin m :=
     exact (Nat.div_lt_iff_lt_mul hn).mpr k.2⟩
 
 /-- Second projection `Fin (m * n) → Fin n`. -/
-def finMulSnd {m n : Nat} (k : Fin (m * n)) : Fin n :=
+def qJ {m n : Nat} (k : Fin (m * n)) : Fin n :=
   ⟨k.1 % n, by
     have hn : 0 < n := by
       cases n with
@@ -2325,31 +2325,31 @@ def finMulSnd {m n : Nat} (k : Fin (m * n)) : Fin n :=
       | succ n' => exact Nat.zero_lt_succ n'
     exact Nat.mod_lt k.1 hn⟩
 
-theorem finMulFst_finMul {m n : Nat} (i : Fin m) (j : Fin n) :
-    finMulFst (finMul i j) = i := by
+theorem qG {m n : Nat} (i : Fin m) (j : Fin n) :
+    qD (finMul i j) = i := by
   apply Fin.ext
-  dsimp [finMulFst, finMul]
+  dsimp [qD, finMul]
   have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le j.1) j.2
   rw [Nat.mul_comm i.1 n, Nat.mul_add_div hn, Nat.div_eq_of_lt j.2, Nat.add_zero]
 
-theorem finMulSnd_finMul {m n : Nat} (i : Fin m) (j : Fin n) :
-    finMulSnd (finMul i j) = j := by
+theorem qF {m n : Nat} (i : Fin m) (j : Fin n) :
+    qJ (finMul i j) = j := by
   apply Fin.ext
-  dsimp [finMulSnd, finMul]
+  dsimp [qJ, finMul]
   rw [Nat.mul_comm i.1 n, Nat.mul_add_mod, Nat.mod_eq_of_lt j.2]
 
-theorem finMul_eta {m n : Nat} (k : Fin (m * n)) :
-    finMul (finMulFst k) (finMulSnd k) = k := by
+theorem qZ {m n : Nat} (k : Fin (m * n)) :
+    finMul (qD k) (qJ k) = k := by
   apply Fin.ext
-  dsimp [finMul, finMulFst, finMulSnd]
+  dsimp [finMul, qD, qJ]
   rw [Nat.mul_comm (k.1 / n) n]
   exact Nat.div_add_mod k.1 n
 
 theorem finMul_inj {m n : Nat} {i₁ i₂ : Fin m} {j₁ j₂ : Fin n}
     (h : finMul i₁ j₁ = finMul i₂ j₂) : i₁ = i₂ ∧ j₁ = j₂ := by
   constructor
-  · have := congrArg finMulFst h; rwa [finMulFst_finMul, finMulFst_finMul] at this
-  · have := congrArg finMulSnd h; rwa [finMulSnd_finMul, finMulSnd_finMul] at this
+  · have := congrArg qD h; rwa [qG, qG] at this
+  · have := congrArg qJ h; rwa [qF, qF] at this
 
 /-- Cayley-encoded natural numbers so `tensor_assoc`, `unit_tensor`, `tensor_unit` are `rfl`. -/
 abbrev MulObj : Type := { f : Nat → Nat // ∀ x, f x = f 1 * x }
@@ -2361,7 +2361,7 @@ abbrev mulDim (A : MulObj) : Nat := A.1 1
 
 abbrev mulUnit : MulObj := ⟨fun x => x, fun x => (Nat.one_mul x).symm⟩
 
-def mulTensorObj (A B : MulObj) : MulObj :=
+def qB (A B : MulObj) : MulObj :=
   ⟨fun x => A.1 (B.1 x), fun x => by
     dsimp only; rw [A.2 (B.1 x), B.2 x, A.2 (B.1 1), Nat.mul_assoc]⟩
 
@@ -2369,8 +2369,8 @@ theorem mulDim_unit : mulDim mulUnit = 1 := rfl
 
 theorem mulDim_of (n : Nat) : mulDim (mulObjOf n) = n := Nat.mul_one n
 
-theorem mulDim_tensor (A B : MulObj) : mulDim (mulTensorObj A B) = mulDim A * mulDim B := by
-  dsimp [mulDim, mulTensorObj]
+theorem qA (A B : MulObj) : mulDim (qB A B) = mulDim A * mulDim B := by
+  dsimp [mulDim, qB]
   rw [A.2 (B.1 1)]
 
 /-- Cast a `Fin` index along an equality of sizes. -/
@@ -2390,7 +2390,7 @@ theorem finCast_inj {m n : Nat} (h : m = n) {i j : Fin m} (heq : finCast h i = f
     i = j := by
   cases h; exact heq
 
-theorem finCast_symm {m n : Nat} (h : m = n) (x : Fin n) :
+theorem qa {m n : Nat} (h : m = n) (x : Fin n) :
     finCast h (finCast h.symm x) = x := by
   cases h; rfl
 
@@ -2403,33 +2403,33 @@ abbrev MatBoolMul : StrictTracedSMC where
   assoc {A B C D} h g f := by
     funext i l
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true]
+    simp only [qT, Bool.and_eq_true]
     constructor
     · rintro ⟨j, h1, k, h2, h3⟩; exact ⟨k, ⟨j, h1, h2⟩, h3⟩
     · rintro ⟨k, ⟨j, h1, h2⟩, h3⟩; exact ⟨j, h1, k, h2, h3⟩
   id_comp {A B} f := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨k, hk, rfl⟩; exact hk
     · intro h; exact ⟨j, h, rfl⟩
   comp_id {A B} f := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨k, rfl, hk⟩; exact hk
     · intro h; exact ⟨i, rfl, h⟩
   unit := mulUnit
-  tensorObj := mulTensorObj
+  tensorObj := qB
   tensor_assoc _ _ _ := rfl
   unit_tensor _ := rfl
   tensor_unit _ := rfl
   tensorHom {A B C D} f g := fun i j =>
-    let i' := finCast (mulDim_tensor A C) i
-    let j' := finCast (mulDim_tensor B D) j
-    f (finMulFst i') (finMulFst j') && g (finMulSnd i') (finMulSnd j')
+    let i' := finCast (qA A C) i
+    let j' := finCast (qA B D) j
+    f (qD i') (qD j') && g (qJ i') (qJ j')
   tensor_id A B := by
     funext i j
     apply Bool.eq_iff_iff.mpr
@@ -2437,53 +2437,53 @@ abbrev MatBoolMul : StrictTracedSMC where
     constructor
     · rintro ⟨h1, h2⟩
       apply Fin.ext
-      have := congrArg (fun x : Fin _ => x.1) (by rw [← finMul_eta (finCast (mulDim_tensor A B) i),
-        ← finMul_eta (finCast (mulDim_tensor A B) j), h1, h2] :
-        finCast (mulDim_tensor A B) i = finCast (mulDim_tensor A B) j)
+      have := congrArg (fun x : Fin _ => x.1) (by rw [← qZ (finCast (qA A B) i),
+        ← qZ (finCast (qA A B) j), h1, h2] :
+        finCast (qA A B) i = finCast (qA A B) j)
       exact this
     · rintro rfl; exact ⟨rfl, rfl⟩
   tensor_comp {A B C D E F} g₁ f₁ g₂ f₂ := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true]
+    simp only [qT, Bool.and_eq_true]
     constructor
     · rintro ⟨j, ⟨h1, h2⟩, ⟨h3, h4⟩⟩
-      exact ⟨⟨finMulFst (finCast (mulDim_tensor B E) j), h1, h3⟩,
-        ⟨finMulSnd (finCast (mulDim_tensor B E) j), h2, h4⟩⟩
+      exact ⟨⟨qD (finCast (qA B E) j), h1, h3⟩,
+        ⟨qJ (finCast (qA B E) j), h2, h4⟩⟩
     · rintro ⟨⟨j1, h1, h3⟩, ⟨j2, h2, h4⟩⟩
-      refine ⟨finCast (mulDim_tensor B E).symm (finMul j1 j2), ?_⟩
-      have hcf : finCast (mulDim_tensor B E) (finCast (mulDim_tensor B E).symm (finMul j1 j2)) =
+      refine ⟨finCast (qA B E).symm (finMul j1 j2), ?_⟩
+      have hcf : finCast (qA B E) (finCast (qA B E).symm (finMul j1 j2)) =
           finMul j1 j2 := rfl
-      rw [hcf, finMulFst_finMul, finMulSnd_finMul]
+      rw [hcf, qG, qF]
       exact ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩
   tensorHom_assoc {A B C A' B' C'} f g h := by
     funext i j
     dsimp [castHom]
-    have hEq : ∀ (X Y Z : MulObj) (k : Fin (mulDim (mulTensorObj (mulTensorObj X Y) Z))),
-        finMulFst (finCast (mulDim_tensor X Y) (finMulFst (finCast (mulDim_tensor (mulTensorObj X Y) Z) k))) =
-          finMulFst (finCast (mulDim_tensor X (mulTensorObj Y Z)) k) ∧
-        finMulSnd (finCast (mulDim_tensor X Y) (finMulFst (finCast (mulDim_tensor (mulTensorObj X Y) Z) k))) =
-          finMulFst (finCast (mulDim_tensor Y Z) (finMulSnd (finCast (mulDim_tensor X (mulTensorObj Y Z)) k))) ∧
-        finMulSnd (finCast (mulDim_tensor (mulTensorObj X Y) Z) k) =
-          finMulSnd (finCast (mulDim_tensor Y Z) (finMulSnd (finCast (mulDim_tensor X (mulTensorObj Y Z)) k))) := by
+    have hEq : ∀ (X Y Z : MulObj) (k : Fin (mulDim (qB (qB X Y) Z))),
+        qD (finCast (qA X Y) (qD (finCast (qA (qB X Y) Z) k))) =
+          qD (finCast (qA X (qB Y Z)) k) ∧
+        qJ (finCast (qA X Y) (qD (finCast (qA (qB X Y) Z) k))) =
+          qD (finCast (qA Y Z) (qJ (finCast (qA X (qB Y Z)) k))) ∧
+        qJ (finCast (qA (qB X Y) Z) k) =
+          qJ (finCast (qA Y Z) (qJ (finCast (qA X (qB Y Z)) k))) := by
       intro X Y Z k
-      let a := finMulFst (finCast (mulDim_tensor X Y) (finMulFst (finCast (mulDim_tensor (mulTensorObj X Y) Z) k)))
-      let b := finMulSnd (finCast (mulDim_tensor X Y) (finMulFst (finCast (mulDim_tensor (mulTensorObj X Y) Z) k)))
-      let c := finMulSnd (finCast (mulDim_tensor (mulTensorObj X Y) Z) k)
+      let a := qD (finCast (qA X Y) (qD (finCast (qA (qB X Y) Z) k)))
+      let b := qJ (finCast (qA X Y) (qD (finCast (qA (qB X Y) Z) k)))
+      let c := qJ (finCast (qA (qB X Y) Z) k)
       have hkVal : k.1 = a.1 * (mulDim Y * mulDim Z) + (b.1 * mulDim Z + c.1) := by
-        have h1 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor (mulTensorObj X Y) Z) k))
-        have h2 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor X Y) (finMulFst (finCast (mulDim_tensor (mulTensorObj X Y) Z) k))))
+        have h1 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA (qB X Y) Z) k))
+        have h2 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA X Y) (qD (finCast (qA (qB X Y) Z) k))))
         dsimp [finMul, finCast] at h1 h2
         rw [← h1, ← h2, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]; rfl
-      have hkEq : finCast (mulDim_tensor X (mulTensorObj Y Z)) k =
-          finMul a (finCast (mulDim_tensor Y Z).symm (finMul b c)) := by
+      have hkEq : finCast (qA X (qB Y Z)) k =
+          finMul a (finCast (qA Y Z).symm (finMul b c)) := by
         apply Fin.ext
         dsimp [finCast, finMul]
-        rw [mulDim_tensor Y Z]
+        rw [qA Y Z]
         exact hkVal
-      rw [hkEq, finMulFst_finMul, finMulSnd_finMul]
-      have hcf : finCast (mulDim_tensor Y Z) (finCast (mulDim_tensor Y Z).symm (finMul b c)) = finMul b c := rfl
-      rw [hcf, finMulFst_finMul, finMulSnd_finMul]
+      rw [hkEq, qG, qF]
+      have hcf : finCast (qA Y Z) (finCast (qA Y Z).symm (finMul b c)) = finMul b c := rfl
+      rw [hcf, qG, qF]
       exact ⟨rfl, rfl, rfl⟩
     rcases hEq A B C i with ⟨hi1, hi2, hi3⟩
     rcases hEq A' B' C' j with ⟨hj1, hj2, hj3⟩
@@ -2492,12 +2492,12 @@ abbrev MatBoolMul : StrictTracedSMC where
     funext i j
     dsimp [castHom]
     have h1 : ∀ (X : MulObj) (k : Fin (mulDim X)),
-        finMulFst (finCast (mulDim_tensor mulUnit X) k) = ⟨0, Nat.zero_lt_one⟩ ∧
-        finMulSnd (finCast (mulDim_tensor mulUnit X) k) = k := by
+        qD (finCast (qA mulUnit X) k) = ⟨0, Nat.zero_lt_one⟩ ∧
+        qJ (finCast (qA mulUnit X) k) = k := by
       intro X k
-      have hk : finCast (mulDim_tensor mulUnit X) k = finMul ⟨0, Nat.zero_lt_one⟩ k := by
+      have hk : finCast (qA mulUnit X) k = finMul ⟨0, Nat.zero_lt_one⟩ k := by
         apply Fin.ext; dsimp [finCast, finMul]; rw [Nat.zero_mul, Nat.zero_add]
-      rw [hk, finMulFst_finMul, finMulSnd_finMul]; exact ⟨rfl, rfl⟩
+      rw [hk, qG, qF]; exact ⟨rfl, rfl⟩
     rcases h1 A i with ⟨hi1, hi2⟩
     rcases h1 B j with ⟨hj1, hj2⟩
     rw [hi1, hi2, hj1, hj2]; simp
@@ -2505,216 +2505,216 @@ abbrev MatBoolMul : StrictTracedSMC where
     funext i j
     dsimp [castHom]
     have h1 : ∀ (X : MulObj) (k : Fin (mulDim X)),
-        finMulFst (finCast (mulDim_tensor X mulUnit) k) = k ∧
-        finMulSnd (finCast (mulDim_tensor X mulUnit) k) = ⟨0, Nat.zero_lt_one⟩ := by
+        qD (finCast (qA X mulUnit) k) = k ∧
+        qJ (finCast (qA X mulUnit) k) = ⟨0, Nat.zero_lt_one⟩ := by
       intro X k
-      have hk : finCast (mulDim_tensor X mulUnit) k = finMul k ⟨0, Nat.zero_lt_one⟩ := by
+      have hk : finCast (qA X mulUnit) k = finMul k ⟨0, Nat.zero_lt_one⟩ := by
         apply Fin.ext; dsimp [finCast, finMul]; omega
-      rw [hk, finMulFst_finMul, finMulSnd_finMul]; exact ⟨rfl, rfl⟩
+      rw [hk, qG, qF]; exact ⟨rfl, rfl⟩
     rcases h1 A i with ⟨hi1, hi2⟩
     rcases h1 B j with ⟨hj1, hj2⟩
     rw [hi1, hi2, hj1, hj2]; simp
   symm A B := fun i j =>
-    let i' := finCast (mulDim_tensor A B) i
-    let j' := finCast (mulDim_tensor B A) j
-    decide (finMulFst i' = finMulSnd j' ∧ finMulSnd i' = finMulFst j')
+    let i' := finCast (qA A B) i
+    let j' := finCast (qA B A) j
+    decide (qD i' = qJ j' ∧ qJ i' = qD j')
   symm_symm A B := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨j, ⟨h1, h2⟩, ⟨h3, h4⟩⟩
-      apply finCast_inj (mulDim_tensor A B)
-      rw [← finMul_eta (finCast (mulDim_tensor A B) i),
-        ← finMul_eta (finCast (mulDim_tensor A B) k), h1, h2, h3, h4]
+      apply finCast_inj (qA A B)
+      rw [← qZ (finCast (qA A B) i),
+        ← qZ (finCast (qA A B) k), h1, h2, h3, h4]
     · rintro rfl
-      refine ⟨finCast (mulDim_tensor B A).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor A B) i)) (finMulFst (finCast (mulDim_tensor A B) i))), ?_⟩
-      have hcf : finCast (mulDim_tensor B A) (finCast (mulDim_tensor B A).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor A B) i)) (finMulFst (finCast (mulDim_tensor A B) i)))) =
-        finMul (finMulSnd (finCast (mulDim_tensor A B) i)) (finMulFst (finCast (mulDim_tensor A B) i)) := rfl
-      rw [hcf, finMulFst_finMul, finMulSnd_finMul]
+      refine ⟨finCast (qA B A).symm
+        (finMul (qJ (finCast (qA A B) i)) (qD (finCast (qA A B) i))), ?_⟩
+      have hcf : finCast (qA B A) (finCast (qA B A).symm
+        (finMul (qJ (finCast (qA A B) i)) (qD (finCast (qA A B) i)))) =
+        finMul (qJ (finCast (qA A B) i)) (qD (finCast (qA A B) i)) := rfl
+      rw [hcf, qG, qF]
       exact ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
   symm_nat {A B C D} f g := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨j, ⟨h1, h2⟩, ⟨h3, h4⟩⟩
-      refine ⟨finCast (mulDim_tensor C A).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor A C) i)) (finMulFst (finCast (mulDim_tensor A C) i))), ?_⟩
-      have hcf : finCast (mulDim_tensor C A) (finCast (mulDim_tensor C A).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor A C) i)) (finMulFst (finCast (mulDim_tensor A C) i)))) =
-        finMul (finMulSnd (finCast (mulDim_tensor A C) i)) (finMulFst (finCast (mulDim_tensor A C) i)) := rfl
-      rw [hcf, finMulFst_finMul, finMulSnd_finMul, ← h3, ← h4]
+      refine ⟨finCast (qA C A).symm
+        (finMul (qJ (finCast (qA A C) i)) (qD (finCast (qA A C) i))), ?_⟩
+      have hcf : finCast (qA C A) (finCast (qA C A).symm
+        (finMul (qJ (finCast (qA A C) i)) (qD (finCast (qA A C) i)))) =
+        finMul (qJ (finCast (qA A C) i)) (qD (finCast (qA A C) i)) := rfl
+      rw [hcf, qG, qF, ← h3, ← h4]
       exact ⟨⟨rfl, rfl⟩, ⟨h2, h1⟩⟩
     · rintro ⟨j, ⟨h1, h2⟩, ⟨h3, h4⟩⟩
-      refine ⟨finCast (mulDim_tensor B D).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor D B) k)) (finMulFst (finCast (mulDim_tensor D B) k))), ?_⟩
-      have hcf : finCast (mulDim_tensor B D) (finCast (mulDim_tensor B D).symm
-        (finMul (finMulSnd (finCast (mulDim_tensor D B) k)) (finMulFst (finCast (mulDim_tensor D B) k)))) =
-        finMul (finMulSnd (finCast (mulDim_tensor D B) k)) (finMulFst (finCast (mulDim_tensor D B) k)) := rfl
-      rw [hcf, finMulFst_finMul, finMulSnd_finMul, h1, h2]
+      refine ⟨finCast (qA B D).symm
+        (finMul (qJ (finCast (qA D B) k)) (qD (finCast (qA D B) k))), ?_⟩
+      have hcf : finCast (qA B D) (finCast (qA B D).symm
+        (finMul (qJ (finCast (qA D B) k)) (qD (finCast (qA D B) k)))) =
+        finMul (qJ (finCast (qA D B) k)) (qD (finCast (qA D B) k)) := rfl
+      rw [hcf, qG, qF, h1, h2]
       exact ⟨⟨h4, h3⟩, ⟨rfl, rfl⟩⟩
   symm_unit_left A := by
     funext i j
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
     simp only [decide_eq_true_eq]
-    have hL : finCast (mulDim_tensor mulUnit A) i = finMul ⟨0, Nat.zero_lt_one⟩ i := by
+    have hL : finCast (qA mulUnit A) i = finMul ⟨0, Nat.zero_lt_one⟩ i := by
       apply Fin.ext; dsimp [finCast, finMul]; rw [Nat.zero_mul, Nat.zero_add]
-    have hR : finCast (mulDim_tensor A mulUnit) j = finMul j ⟨0, Nat.zero_lt_one⟩ := by
+    have hR : finCast (qA A mulUnit) j = finMul j ⟨0, Nat.zero_lt_one⟩ := by
       apply Fin.ext; dsimp [finCast, finMul]; omega
-    rw [hL, hR, finMulFst_finMul, finMulSnd_finMul, finMulFst_finMul, finMulSnd_finMul]
+    rw [hL, hR, qG, qF, qG, qF]
     exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨rfl, h⟩⟩
   symm_tensor_right A B C := by
     funext i k
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
-    have hAssoc : ∀ (P Q R : MulObj) (x : Fin (mulDim (mulTensorObj (mulTensorObj P Q) R))),
-        let p := finMulFst (finCast (mulDim_tensor P Q) (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x)))
-        let q := finMulSnd (finCast (mulDim_tensor P Q) (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x)))
-        let r := finMulSnd (finCast (mulDim_tensor (mulTensorObj P Q) R) x)
-        finMulFst (finCast (mulDim_tensor P (mulTensorObj Q R)) x) = p ∧
-        finMulFst (finCast (mulDim_tensor Q R) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj Q R)) x))) = q ∧
-        finMulSnd (finCast (mulDim_tensor Q R) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj Q R)) x))) = r := by
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
+    have hAssoc : ∀ (P Q R : MulObj) (x : Fin (mulDim (qB (qB P Q) R))),
+        let p := qD (finCast (qA P Q) (qD (finCast (qA (qB P Q) R) x)))
+        let q := qJ (finCast (qA P Q) (qD (finCast (qA (qB P Q) R) x)))
+        let r := qJ (finCast (qA (qB P Q) R) x)
+        qD (finCast (qA P (qB Q R)) x) = p ∧
+        qD (finCast (qA Q R) (qJ (finCast (qA P (qB Q R)) x))) = q ∧
+        qJ (finCast (qA Q R) (qJ (finCast (qA P (qB Q R)) x))) = r := by
       intro P Q R x
-      let p := finMulFst (finCast (mulDim_tensor P Q) (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x)))
-      let q := finMulSnd (finCast (mulDim_tensor P Q) (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x)))
-      let r := finMulSnd (finCast (mulDim_tensor (mulTensorObj P Q) R) x)
-      have hx : finCast (mulDim_tensor P (mulTensorObj Q R)) x =
-          finMul p (finCast (mulDim_tensor Q R).symm (finMul q r)) := by
+      let p := qD (finCast (qA P Q) (qD (finCast (qA (qB P Q) R) x)))
+      let q := qJ (finCast (qA P Q) (qD (finCast (qA (qB P Q) R) x)))
+      let r := qJ (finCast (qA (qB P Q) R) x)
+      have hx : finCast (qA P (qB Q R)) x =
+          finMul p (finCast (qA Q R).symm (finMul q r)) := by
         apply Fin.ext; dsimp [finCast, finMul]
-        have h1 := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor (mulTensorObj P Q) R) x))
-        have h2 := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor P Q) (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x))))
+        have h1 := congrArg Fin.val (qZ (finCast (qA (qB P Q) R) x))
+        have h2 := congrArg Fin.val (qZ (finCast (qA P Q) (qD (finCast (qA (qB P Q) R) x))))
         dsimp [finCast, finMul] at h1 h2
-        rw [mulDim_tensor Q R]
+        rw [qA Q R]
         calc x.1
-            = (finMulFst (finCast (mulDim_tensor (mulTensorObj P Q) R) x)).1 * mulDim R + r.1 := h1.symm
+            = (qD (finCast (qA (qB P Q) R) x)).1 * mulDim R + r.1 := h1.symm
           _ = (p.1 * mulDim Q + q.1) * mulDim R + r.1 := congrArg (fun a => a * mulDim R + r.1) h2.symm
           _ = p.1 * (mulDim Q * mulDim R) + (q.1 * mulDim R + r.1) := by rw [Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
-      have hfst : finMulFst (finCast (mulDim_tensor P (mulTensorObj Q R)) x) = p := by
-        rw [hx, finMulFst_finMul]
-      have hsnd : finMulSnd (finCast (mulDim_tensor P (mulTensorObj Q R)) x) =
-          finCast (mulDim_tensor Q R).symm (finMul q r) := by
-        rw [hx, finMulSnd_finMul]
+      have hfst : qD (finCast (qA P (qB Q R)) x) = p := by
+        rw [hx, qG]
+      have hsnd : qJ (finCast (qA P (qB Q R)) x) =
+          finCast (qA Q R).symm (finMul q r) := by
+        rw [hx, qF]
       refine ⟨hfst, ?_, ?_⟩
-      · exact (congrArg (fun z => finMulFst (finCast (mulDim_tensor Q R) z)) hsnd).trans (finMulFst_finMul q r)
-      · exact (congrArg (fun z => finMulSnd (finCast (mulDim_tensor Q R) z)) hsnd).trans (finMulSnd_finMul q r)
+      · exact (congrArg (fun z => qD (finCast (qA Q R) z)) hsnd).trans (qG q r)
+      · exact (congrArg (fun z => qJ (finCast (qA Q R) z)) hsnd).trans (qF q r)
     rcases hAssoc A B C i with ⟨hi1, hi2, hi3⟩
     rcases hAssoc B C A k with ⟨hk1, hk2, hk3⟩
     constructor
     · rintro ⟨j, ⟨⟨h1, h2⟩, h3⟩, ⟨h4, h5, h6⟩⟩
       rcases hAssoc B A C j with ⟨hj1, hj2, hj3⟩
       rw [hj1] at h4; rw [hj2] at h5; rw [hj3] at h6
-      have hba : finMulFst (finCast (mulDim_tensor A (mulTensorObj B C)) i) = finMulSnd (finCast (mulDim_tensor (mulTensorObj B C) A) k) := by
+      have hba : qD (finCast (qA A (qB B C)) i) = qJ (finCast (qA (qB B C) A) k) := by
         rw [hi1, h1, h5, hk3]
-      have hbc : finMulSnd (finCast (mulDim_tensor A (mulTensorObj B C)) i) = finMulFst (finCast (mulDim_tensor (mulTensorObj B C) A) k) := by
+      have hbc : qJ (finCast (qA A (qB B C)) i) = qD (finCast (qA (qB B C) A) k) := by
         apply Fin.ext
-        have hL := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B C) (finMulSnd (finCast (mulDim_tensor A (mulTensorObj B C)) i))))
-        have hR := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B C) (finMulFst (finCast (mulDim_tensor (mulTensorObj B C) A) k))))
-        change (finCast (mulDim_tensor B C) (finMulSnd (finCast (mulDim_tensor A (mulTensorObj B C)) i))).1 =
-               (finCast (mulDim_tensor B C) (finMulFst (finCast (mulDim_tensor (mulTensorObj B C) A) k))).1
+        have hL := congrArg Fin.val (qZ (finCast (qA B C) (qJ (finCast (qA A (qB B C)) i))))
+        have hR := congrArg Fin.val (qZ (finCast (qA B C) (qD (finCast (qA (qB B C) A) k))))
+        change (finCast (qA B C) (qJ (finCast (qA A (qB B C)) i))).1 =
+               (finCast (qA B C) (qD (finCast (qA (qB B C) A) k))).1
         rw [← hL, ← hR]
         dsimp only [finMul]
         rw [hi2, hi3, h2, h3, h4, h6, ← hk1, ← hk2]
       exact ⟨hba, hbc⟩
     · rintro ⟨h1, h2⟩
-      let a := finMulFst (finCast (mulDim_tensor A B) (finMulFst (finCast (mulDim_tensor (mulTensorObj A B) C) i)))
-      let b := finMulSnd (finCast (mulDim_tensor A B) (finMulFst (finCast (mulDim_tensor (mulTensorObj A B) C) i)))
-      let c := finMulSnd (finCast (mulDim_tensor (mulTensorObj A B) C) i)
-      let j : Fin (mulDim (mulTensorObj (mulTensorObj B A) C)) :=
-        finCast (mulDim_tensor (mulTensorObj B A) C).symm (finMul (finCast (mulDim_tensor B A).symm (finMul b a)) c)
+      let a := qD (finCast (qA A B) (qD (finCast (qA (qB A B) C) i)))
+      let b := qJ (finCast (qA A B) (qD (finCast (qA (qB A B) C) i)))
+      let c := qJ (finCast (qA (qB A B) C) i)
+      let j : Fin (mulDim (qB (qB B A) C)) :=
+        finCast (qA (qB B A) C).symm (finMul (finCast (qA B A).symm (finMul b a)) c)
       refine ⟨j, ?_, ?_⟩
-      · simp only [j, finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+      · simp only [j, qa, qG, qF]
         exact ⟨⟨rfl, rfl⟩, rfl⟩
       · rcases hAssoc B A C j with ⟨hj1, hj2, hj3⟩
-        simp only [j, finCast_symm, finMulFst_finMul, finMulSnd_finMul] at hj1 hj2 hj3
+        simp only [j, qa, qG, qF] at hj1 hj2 hj3
         rw [hj1, hj2, hj3]
-        have h2' := congrArg (finCast (mulDim_tensor B C)) h2
-        have hb' : b = finMulFst (finCast (mulDim_tensor B C) (finMulFst (finCast (mulDim_tensor (mulTensorObj B C) A) k))) := by
-          dsimp only [b]; rw [← hi2, congrArg finMulFst h2']
-        have hc' : c = finMulSnd (finCast (mulDim_tensor B C) (finMulFst (finCast (mulDim_tensor (mulTensorObj B C) A) k))) := by
-          dsimp only [c]; rw [← hi3, congrArg finMulSnd h2']
-        have ha' : a = finMulSnd (finCast (mulDim_tensor (mulTensorObj B C) A) k) := by
+        have h2' := congrArg (finCast (qA B C)) h2
+        have hb' : b = qD (finCast (qA B C) (qD (finCast (qA (qB B C) A) k))) := by
+          dsimp only [b]; rw [← hi2, congrArg qD h2']
+        have hc' : c = qJ (finCast (qA B C) (qD (finCast (qA (qB B C) A) k))) := by
+          dsimp only [c]; rw [← hi3, congrArg qJ h2']
+        have ha' : a = qJ (finCast (qA (qB B C) A) k) := by
           dsimp only [a]; rw [← hi1, h1]
         exact ⟨hb'.trans hk1.symm, ha'.trans hk3.symm, hc'.trans hk2.symm⟩
   trace f := fun i j => anyFin (mulDim _) (fun u =>
-    f (finCast (mulDim_tensor _ _).symm (finMul i u))
-      (finCast (mulDim_tensor _ _).symm (finMul j u)))
+    f (finCast (qA _ _).symm (finMul i u))
+      (finCast (qA _ _).symm (finMul j u)))
   trace_tight_left {A B C U} g f := by
     funext a c
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨u, bu, h1, h2, h3⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h2 h3
-      refine ⟨finMulFst (finCast (mulDim_tensor B U) bu), ⟨u, ?_⟩, h2⟩
-      have hbu : bu = finCast (mulDim_tensor B U).symm (finMul (finMulFst (finCast (mulDim_tensor B U) bu)) u) := by
+      simp only [qa, qG, qF] at h2 h3
+      refine ⟨qD (finCast (qA B U) bu), ⟨u, ?_⟩, h2⟩
+      have hbu : bu = finCast (qA B U).symm (finMul (qD (finCast (qA B U) bu)) u) := by
         apply Fin.ext
-        have h := (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B U) bu))).symm
+        have h := (congrArg Fin.val (qZ (finCast (qA B U) bu))).symm
         rw [h3] at h
         exact h
       rwa [← hbu]
     · rintro ⟨b, ⟨u, h1⟩, h2⟩
-      refine ⟨u, finCast (mulDim_tensor B U).symm (finMul b u), h1, ?_⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+      refine ⟨u, finCast (qA B U).symm (finMul b u), h1, ?_⟩
+      simp only [qa, qG, qF]
       exact ⟨h2, trivial⟩
   trace_tight_right {A B C U} f h := by
     funext a c
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨u, bu, ⟨h1, h2⟩, h3⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h1 h2
-      refine ⟨finMulFst (finCast (mulDim_tensor B U) bu), h1, ⟨u, ?_⟩⟩
-      have hbu : bu = finCast (mulDim_tensor B U).symm (finMul (finMulFst (finCast (mulDim_tensor B U) bu)) u) := by
+      simp only [qa, qG, qF] at h1 h2
+      refine ⟨qD (finCast (qA B U) bu), h1, ⟨u, ?_⟩⟩
+      have hbu : bu = finCast (qA B U).symm (finMul (qD (finCast (qA B U) bu)) u) := by
         apply Fin.ext
-        have h := (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B U) bu))).symm
+        have h := (congrArg Fin.val (qZ (finCast (qA B U) bu))).symm
         rw [← h2] at h
         exact h
       rwa [← hbu]
     · rintro ⟨b, h1, ⟨u, h2⟩⟩
-      refine ⟨u, finCast (mulDim_tensor B U).symm (finMul b u), ?_, h2⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+      refine ⟨u, finCast (qA B U).symm (finMul b u), ?_, h2⟩
+      simp only [qa, qG, qF]
       exact ⟨h1, trivial⟩
   trace_slide {A B U V} f k := by
     funext a b
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     constructor
     · rintro ⟨u, av, ⟨h1, h2⟩, h3⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h1 h2
-      let v := finMulSnd (finCast (mulDim_tensor A V) av)
-      have hav : av = finCast (mulDim_tensor A V).symm (finMul a v) := by
+      simp only [qa, qG, qF] at h1 h2
+      let v := qJ (finCast (qA A V) av)
+      have hav : av = finCast (qA A V).symm (finMul a v) := by
         apply Fin.ext
-        have h := (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor A V) av))).symm
+        have h := (congrArg Fin.val (qZ (finCast (qA A V) av))).symm
         rw [← h1] at h
         exact h
       rw [hav] at h3
-      refine ⟨v, finCast (mulDim_tensor B U).symm (finMul b u), h3, ?_⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+      refine ⟨v, finCast (qA B U).symm (finMul b u), h3, ?_⟩
+      simp only [qa, qG, qF]
       exact ⟨trivial, h2⟩
     · rintro ⟨v, bu, h1, h2, h3⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h2 h3
-      let u := finMulSnd (finCast (mulDim_tensor B U) bu)
-      have hbu : bu = finCast (mulDim_tensor B U).symm (finMul b u) := by
+      simp only [qa, qG, qF] at h2 h3
+      let u := qJ (finCast (qA B U) bu)
+      have hbu : bu = finCast (qA B U).symm (finMul b u) := by
         apply Fin.ext
-        have h := (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B U) bu))).symm
+        have h := (congrArg Fin.val (qZ (finCast (qA B U) bu))).symm
         rw [h2] at h
         exact h
       rw [hbu] at h1
-      refine ⟨u, finCast (mulDim_tensor A V).symm (finMul a v), ?_, h1⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+      refine ⟨u, finCast (qA A V).symm (finMul a v), ?_, h1⟩
+      simp only [qa, qG, qF]
       exact ⟨trivial, h3⟩
   trace_vanish_unit {A B} f := by
     funext i j
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true]
+    simp only [qT]
     have hEq : ∀ (X : MulObj) (x : Fin (mulDim X)),
-        finCast (mulDim_tensor X mulUnit).symm (finMul x ⟨0, Nat.zero_lt_one⟩) = x := by
+        finCast (qA X mulUnit).symm (finMul x ⟨0, Nat.zero_lt_one⟩) = x := by
       intro X x; apply Fin.ext; dsimp [finCast, finMul]; rw [mulDim_unit]; omega
     constructor
     · rintro ⟨u, hu⟩
@@ -2727,101 +2727,101 @@ abbrev MatBoolMul : StrictTracedSMC where
     funext i j
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true]
+    simp only [qT]
     constructor
     · rintro ⟨uv, huv⟩
-      refine ⟨finMulFst (finCast (mulDim_tensor U V) uv),
-              finMulSnd (finCast (mulDim_tensor U V) uv), ?_⟩
+      refine ⟨qD (finCast (qA U V) uv),
+              qJ (finCast (qA U V) uv), ?_⟩
       have hEq : ∀ (X : MulObj) (x : Fin (mulDim X)),
-          finCast (mulDim_tensor (mulTensorObj X U) V).symm
-            (finMul (finCast (mulDim_tensor X U).symm (finMul x (finMulFst (finCast (mulDim_tensor U V) uv))))
-              (finMulSnd (finCast (mulDim_tensor U V) uv))) =
-          finCast (mulDim_tensor X (mulTensorObj U V)).symm (finMul x uv) := by
+          finCast (qA (qB X U) V).symm
+            (finMul (finCast (qA X U).symm (finMul x (qD (finCast (qA U V) uv))))
+              (qJ (finCast (qA U V) uv))) =
+          finCast (qA X (qB U V)).symm (finMul x uv) := by
         intro X x; apply Fin.ext; dsimp [finCast, finMul]
-        have h1 := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor U V) uv))
+        have h1 := congrArg Fin.val (qZ (finCast (qA U V) uv))
         dsimp [finCast, finMul] at h1
-        have hUV : mulDim (mulTensorObj U V) = mulDim U * mulDim V := mulDim_tensor U V
-        calc (x.1 * mulDim U + (finMulFst (finCast (mulDim_tensor U V) uv)).1) * mulDim V +
-              (finMulSnd (finCast (mulDim_tensor U V) uv)).1
+        have hUV : mulDim (qB U V) = mulDim U * mulDim V := qA U V
+        calc (x.1 * mulDim U + (qD (finCast (qA U V) uv)).1) * mulDim V +
+              (qJ (finCast (qA U V) uv)).1
             = x.1 * (mulDim U * mulDim V) +
-              ((finMulFst (finCast (mulDim_tensor U V) uv)).1 * mulDim V +
-                (finMulSnd (finCast (mulDim_tensor U V) uv)).1) := by
+              ((qD (finCast (qA U V) uv)).1 * mulDim V +
+                (qJ (finCast (qA U V) uv)).1) := by
               rw [Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
           _ = x.1 * (mulDim U * mulDim V) + uv.1 :=
               congrArg (x.1 * (mulDim U * mulDim V) + ·) h1
-          _ = x.1 * mulDim (mulTensorObj U V) + uv.1 :=
+          _ = x.1 * mulDim (qB U V) + uv.1 :=
               congrArg (fun a => x.1 * a + uv.1) hUV.symm
       rw [hEq A i, hEq B j]
       exact huv
     · rintro ⟨u, v, huv⟩
-      refine ⟨finCast (mulDim_tensor U V).symm (finMul u v), ?_⟩
+      refine ⟨finCast (qA U V).symm (finMul u v), ?_⟩
       have hEq : ∀ (X : MulObj) (x : Fin (mulDim X)),
-          finCast (mulDim_tensor X (mulTensorObj U V)).symm
-            (finMul x (finCast (mulDim_tensor U V).symm (finMul u v))) =
-          finCast (mulDim_tensor (mulTensorObj X U) V).symm
-            (finMul (finCast (mulDim_tensor X U).symm (finMul x u)) v) := by
+          finCast (qA X (qB U V)).symm
+            (finMul x (finCast (qA U V).symm (finMul u v))) =
+          finCast (qA (qB X U) V).symm
+            (finMul (finCast (qA X U).symm (finMul x u)) v) := by
         intro X x; apply Fin.ext; dsimp [finCast, finMul]
-        rw [mulDim_tensor U V, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
+        rw [qA U V, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
       rw [hEq A i, hEq B j]
       exact huv
   trace_superpose {A B C U} f := by
     funext i j
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
-    have hEq : ∀ (X : MulObj) (k : Fin (mulDim (mulTensorObj C X))) (u : Fin (mulDim U)),
-        finCast (mulDim_tensor C (mulTensorObj X U))
-          (finCast (mulDim_tensor (mulTensorObj C X) U).symm (finMul k u)) =
-        finMul (finMulFst (finCast (mulDim_tensor C X) k))
-          (finCast (mulDim_tensor X U).symm (finMul (finMulSnd (finCast (mulDim_tensor C X) k)) u)) := by
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
+    have hEq : ∀ (X : MulObj) (k : Fin (mulDim (qB C X))) (u : Fin (mulDim U)),
+        finCast (qA C (qB X U))
+          (finCast (qA (qB C X) U).symm (finMul k u)) =
+        finMul (qD (finCast (qA C X) k))
+          (finCast (qA X U).symm (finMul (qJ (finCast (qA C X) k)) u)) := by
       intro X k u; apply Fin.ext; dsimp [finCast, finMul]
-      have hk := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor C X) k))
+      have hk := congrArg Fin.val (qZ (finCast (qA C X) k))
       dsimp [finCast, finMul] at hk
-      have hXU : mulDim (mulTensorObj X U) = mulDim X * mulDim U := mulDim_tensor X U
+      have hXU : mulDim (qB X U) = mulDim X * mulDim U := qA X U
       calc k.1 * mulDim U + u.1
-          = ((finMulFst (finCast (mulDim_tensor C X) k)).1 * mulDim X +
-              (finMulSnd (finCast (mulDim_tensor C X) k)).1) * mulDim U + u.1 :=
+          = ((qD (finCast (qA C X) k)).1 * mulDim X +
+              (qJ (finCast (qA C X) k)).1) * mulDim U + u.1 :=
             congrArg (fun a => a * mulDim U + u.1) hk.symm
-        _ = (finMulFst (finCast (mulDim_tensor C X) k)).1 * (mulDim X * mulDim U) +
-              ((finMulSnd (finCast (mulDim_tensor C X) k)).1 * mulDim U + u.1) := by
+        _ = (qD (finCast (qA C X) k)).1 * (mulDim X * mulDim U) +
+              ((qJ (finCast (qA C X) k)).1 * mulDim U + u.1) := by
             rw [Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
-        _ = (finMulFst (finCast (mulDim_tensor C X) k)).1 * mulDim (mulTensorObj X U) +
-              ((finMulSnd (finCast (mulDim_tensor C X) k)).1 * mulDim U + u.1) :=
-            congrArg (fun a => (finMulFst (finCast (mulDim_tensor C X) k)).1 * a +
-              ((finMulSnd (finCast (mulDim_tensor C X) k)).1 * mulDim U + u.1)) hXU.symm
+        _ = (qD (finCast (qA C X) k)).1 * mulDim (qB X U) +
+              ((qJ (finCast (qA C X) k)).1 * mulDim U + u.1) :=
+            congrArg (fun a => (qD (finCast (qA C X) k)).1 * a +
+              ((qJ (finCast (qA C X) k)).1 * mulDim U + u.1)) hXU.symm
     constructor
     · rintro ⟨hc, u, hu⟩
       refine ⟨u, ?_⟩
       have hA := hEq A i u
       have hB := hEq B j u
-      change finMulFst (finCast (mulDim_tensor C (mulTensorObj A U)) (finCast (mulDim_tensor (mulTensorObj C A) U).symm (finMul i u))) =
-          finMulFst (finCast (mulDim_tensor C (mulTensorObj B U)) (finCast (mulDim_tensor (mulTensorObj C B) U).symm (finMul j u))) ∧
-        f (finMulSnd (finCast (mulDim_tensor C (mulTensorObj A U)) (finCast (mulDim_tensor (mulTensorObj C A) U).symm (finMul i u))))
-          (finMulSnd (finCast (mulDim_tensor C (mulTensorObj B U)) (finCast (mulDim_tensor (mulTensorObj C B) U).symm (finMul j u)))) = true
-      rw [hA, hB, finMulFst_finMul, finMulSnd_finMul, finMulFst_finMul, finMulSnd_finMul]
+      change qD (finCast (qA C (qB A U)) (finCast (qA (qB C A) U).symm (finMul i u))) =
+          qD (finCast (qA C (qB B U)) (finCast (qA (qB C B) U).symm (finMul j u))) ∧
+        f (qJ (finCast (qA C (qB A U)) (finCast (qA (qB C A) U).symm (finMul i u))))
+          (qJ (finCast (qA C (qB B U)) (finCast (qA (qB C B) U).symm (finMul j u)))) = true
+      rw [hA, hB, qG, qF, qG, qF]
       exact ⟨hc, hu⟩
     · rintro ⟨u, hc, hu⟩
       have hA := hEq A i u
       have hB := hEq B j u
-      change finMulFst (finCast (mulDim_tensor C (mulTensorObj A U)) (finCast (mulDim_tensor (mulTensorObj C A) U).symm (finMul i u))) =
-          finMulFst (finCast (mulDim_tensor C (mulTensorObj B U)) (finCast (mulDim_tensor (mulTensorObj C B) U).symm (finMul j u))) at hc
-      change f (finMulSnd (finCast (mulDim_tensor C (mulTensorObj A U)) (finCast (mulDim_tensor (mulTensorObj C A) U).symm (finMul i u))))
-          (finMulSnd (finCast (mulDim_tensor C (mulTensorObj B U)) (finCast (mulDim_tensor (mulTensorObj C B) U).symm (finMul j u)))) = true at hu
-      rw [hA, hB, finMulFst_finMul, finMulFst_finMul] at hc
-      rw [hA, hB, finMulSnd_finMul, finMulSnd_finMul] at hu
+      change qD (finCast (qA C (qB A U)) (finCast (qA (qB C A) U).symm (finMul i u))) =
+          qD (finCast (qA C (qB B U)) (finCast (qA (qB C B) U).symm (finMul j u))) at hc
+      change f (qJ (finCast (qA C (qB A U)) (finCast (qA (qB C A) U).symm (finMul i u))))
+          (qJ (finCast (qA C (qB B U)) (finCast (qA (qB C B) U).symm (finMul j u)))) = true at hu
+      rw [hA, hB, qG, qG] at hc
+      rw [hA, hB, qF, qF] at hu
       exact ⟨hc, u, hu⟩
   trace_yank U := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, decide_eq_true_eq]
+    simp only [qT, decide_eq_true_eq]
     constructor
     · rintro ⟨u, h1, h2⟩
-      simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h1 h2
+      simp only [qa, qG, qF] at h1 h2
       exact h1.trans h2
     · rintro rfl
       refine ⟨i, ?_⟩
-      have hcf1 : finCast (mulDim_tensor U U) (finCast (mulDim_tensor U U).symm (finMul i i)) = finMul i i := rfl
-      rw [hcf1, finMulFst_finMul, finMulSnd_finMul]
+      have hcf1 : finCast (qA U U) (finCast (qA U U).symm (finMul i i)) = finMul i i := rfl
+      rw [hcf1, qG, qF]
       exact ⟨rfl, rfl⟩
 
 /-- `MatBoolMul` is non-thin: on `mulUnit`, `false ≠ true`. -/
@@ -2840,8 +2840,8 @@ theorem intCat_matBoolMul_isNonThin : IsNonThin (IntCat MatBoolMul) := by
     `((|X⁺|·|X⁻| + |Y⁺|·|Y⁻|), 1)`. -/
 theorem intCat_matBoolMul_hasFiniteCoproducts : HasFiniteCoproducts (IntCat MatBoolMul) := by
   refine ⟨⟨(mulObjOf 0, mulUnit), fun X => ?_⟩, fun X Y => ?_⟩
-  · have h0 : mulDim (mulTensorObj (mulObjOf 0) X.2) = 0 := by
-      rw [mulDim_tensor, mulDim_of, Nat.zero_mul]
+  · have h0 : mulDim (qB (mulObjOf 0) X.2) = 0 := by
+      rw [qA, mulDim_of, Nat.zero_mul]
     refine ⟨fun i _ => Fin.elim0 (finCast h0 i), fun g => ?_⟩
     funext i _; exact Fin.elim0 (finCast h0 i)
   · let dx : Nat := mulDim X.1 * mulDim X.2
@@ -2849,167 +2849,167 @@ theorem intCat_matBoolMul_hasFiniteCoproducts : HasFiniteCoproducts (IntCat MatB
     let S : (IntCat MatBoolMul).Obj := (mulObjOf (dx + dy), mulUnit)
     have hS1 : mulDim S.1 = dx + dy := mulDim_of (dx + dy)
     let ι₁ : IntHom MatBoolMul X S := fun i j =>
-      let x1 := finMulFst (finCast (mulDim_tensor X.1 S.2) i)
-      let j' := finCast (mulDim_tensor S.1 X.2) j
-      let s := finCast hS1 (finMulFst j')
-      let x2 := finMulSnd j'
+      let x1 := qD (finCast (qA X.1 S.2) i)
+      let j' := finCast (qA S.1 X.2) j
+      let s := finCast hS1 (qD j')
+      let x2 := qJ j'
       decide (s.1 = (finMul x1 x2).1)
     let ι₂ : IntHom MatBoolMul Y S := fun i j =>
-      let y1 := finMulFst (finCast (mulDim_tensor Y.1 S.2) i)
-      let j' := finCast (mulDim_tensor S.1 Y.2) j
-      let s := finCast hS1 (finMulFst j')
-      let y2 := finMulSnd j'
+      let y1 := qD (finCast (qA Y.1 S.2) i)
+      let j' := finCast (qA S.1 Y.2) j
+      let s := finCast hS1 (qD j')
+      let y2 := qJ j'
       decide (s.1 = dx + (finMul y1 y2).1)
     let desc : ∀ {W : (IntCat MatBoolMul).Obj},
         IntHom MatBoolMul X W → IntHom MatBoolMul Y W → IntHom MatBoolMul S W :=
       fun {W} f g i j =>
-        let i' := finCast (mulDim_tensor S.1 W.2) i
-        let s := finCast hS1 (finMulFst i')
-        let w2 := finMulSnd i'
-        let w1 := finMulFst (finCast (mulDim_tensor W.1 S.2) j)
+        let i' := finCast (qA S.1 W.2) i
+        let s := finCast hS1 (qD i')
+        let w2 := qJ i'
+        let w1 := qD (finCast (qA W.1 S.2) j)
         if hs : s.1 < dx then
           let x12 : Fin (mulDim X.1 * mulDim X.2) := ⟨s.1, hs⟩
-          f (finCast (mulDim_tensor X.1 W.2).symm (finMul (finMulFst x12) w2))
-            (finCast (mulDim_tensor W.1 X.2).symm (finMul w1 (finMulSnd x12)))
+          f (finCast (qA X.1 W.2).symm (finMul (qD x12) w2))
+            (finCast (qA W.1 X.2).symm (finMul w1 (qJ x12)))
         else
           let y12 : Fin (mulDim Y.1 * mulDim Y.2) := ⟨s.1 - dx, by have := s.2; omega⟩
-          g (finCast (mulDim_tensor Y.1 W.2).symm (finMul (finMulFst y12) w2))
-            (finCast (mulDim_tensor W.1 Y.2).symm (finMul w1 (finMulSnd y12)))
+          g (finCast (qA Y.1 W.2).symm (finMul (qD y12) w2))
+            (finCast (qA W.1 Y.2).symm (finMul w1 (qJ y12)))
     have hComp : ∀ {A B D : (IntCat MatBoolMul).Obj}
         (h : IntHom MatBoolMul B D) (k : IntHom MatBoolMul A B)
         (a1 : Fin (mulDim A.1)) (d2 : Fin (mulDim D.2))
         (d1 : Fin (mulDim D.1)) (a2 : Fin (mulDim A.2)),
         intComp MatBoolMul h k
-          (finCast (mulDim_tensor A.1 D.2).symm (finMul a1 d2))
-          (finCast (mulDim_tensor D.1 A.2).symm (finMul d1 a2)) = true ↔
+          (finCast (qA A.1 D.2).symm (finMul a1 d2))
+          (finCast (qA D.1 A.2).symm (finMul d1 a2)) = true ↔
         ∃ (b1 : Fin (mulDim B.1)) (b2 : Fin (mulDim B.2)),
-          k (finCast (mulDim_tensor A.1 B.2).symm (finMul a1 b2))
-            (finCast (mulDim_tensor B.1 A.2).symm (finMul b1 a2)) = true ∧
-          h (finCast (mulDim_tensor B.1 D.2).symm (finMul b1 d2))
-            (finCast (mulDim_tensor D.1 B.2).symm (finMul d1 b2)) = true := by
+          k (finCast (qA A.1 B.2).symm (finMul a1 b2))
+            (finCast (qA B.1 A.2).symm (finMul b1 a2)) = true ∧
+          h (finCast (qA B.1 D.2).symm (finMul b1 d2))
+            (finCast (qA D.1 B.2).symm (finMul d1 b2)) = true := by
       intro A B D h k a1 d2 d1 a2
       unfold intComp
       dsimp only [MatBoolMul, castHom]
-      simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+      simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
       have hSwap : ∀ (P Q R : MulObj) (p : Fin (mulDim P)) (q : Fin (mulDim Q)) (r : Fin (mulDim R))
-          (y : Fin (mulDim (mulTensorObj (mulTensorObj P R) Q))),
-          (finMulFst (finCast (mulDim_tensor P (mulTensorObj Q R))
-              (finCast (mulDim_tensor (mulTensorObj P Q) R).symm (finMul (finCast (mulDim_tensor P Q).symm (finMul p q)) r))) =
-            finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y) ∧
-           finMulFst (finCast (mulDim_tensor Q R)
-              (finMulSnd (finCast (mulDim_tensor P (mulTensorObj Q R))
-                (finCast (mulDim_tensor (mulTensorObj P Q) R).symm (finMul (finCast (mulDim_tensor P Q).symm (finMul p q)) r))))) =
-            finMulSnd (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y))) ∧
-           finMulSnd (finCast (mulDim_tensor Q R)
-              (finMulSnd (finCast (mulDim_tensor P (mulTensorObj Q R))
-                (finCast (mulDim_tensor (mulTensorObj P Q) R).symm (finMul (finCast (mulDim_tensor P Q).symm (finMul p q)) r))))) =
-            finMulFst (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)))) ↔
-          y = finCast (mulDim_tensor (mulTensorObj P R) Q).symm
-            (finMul (finCast (mulDim_tensor P R).symm (finMul p r)) q) := by
+          (y : Fin (mulDim (qB (qB P R) Q))),
+          (qD (finCast (qA P (qB Q R))
+              (finCast (qA (qB P Q) R).symm (finMul (finCast (qA P Q).symm (finMul p q)) r))) =
+            qD (finCast (qA P (qB R Q)) y) ∧
+           qD (finCast (qA Q R)
+              (qJ (finCast (qA P (qB Q R))
+                (finCast (qA (qB P Q) R).symm (finMul (finCast (qA P Q).symm (finMul p q)) r))))) =
+            qJ (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y))) ∧
+           qJ (finCast (qA Q R)
+              (qJ (finCast (qA P (qB Q R))
+                (finCast (qA (qB P Q) R).symm (finMul (finCast (qA P Q).symm (finMul p q)) r))))) =
+            qD (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y)))) ↔
+          y = finCast (qA (qB P R) Q).symm
+            (finMul (finCast (qA P R).symm (finMul p r)) q) := by
         intro P Q R p q r y
-        have hLHS : finCast (mulDim_tensor P (mulTensorObj Q R))
-              (finCast (mulDim_tensor (mulTensorObj P Q) R).symm (finMul (finCast (mulDim_tensor P Q).symm (finMul p q)) r)) =
-            finMul p (finCast (mulDim_tensor Q R).symm (finMul q r)) := by
+        have hLHS : finCast (qA P (qB Q R))
+              (finCast (qA (qB P Q) R).symm (finMul (finCast (qA P Q).symm (finMul p q)) r)) =
+            finMul p (finCast (qA Q R).symm (finMul q r)) := by
           apply Fin.ext; dsimp [finCast, finMul]
-          rw [mulDim_tensor Q R, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
-        rw [hLHS, finMulFst_finMul, finMulSnd_finMul]
-        have hcf : finCast (mulDim_tensor Q R) (finCast (mulDim_tensor Q R).symm (finMul q r)) = finMul q r := rfl
-        rw [hcf, finMulFst_finMul, finMulSnd_finMul]
+          rw [qA Q R, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
+        rw [hLHS, qG, qF]
+        have hcf : finCast (qA Q R) (finCast (qA Q R).symm (finMul q r)) = finMul q r := rfl
+        rw [hcf, qG, qF]
         constructor
         · rintro ⟨hp, hq, hr⟩
           apply Fin.ext; dsimp [finCast, finMul]
-          have hy1 := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor P (mulTensorObj R Q)) y))
-          have hy2 := congrArg Fin.val (finMul_eta (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y))))
+          have hy1 := congrArg Fin.val (qZ (finCast (qA P (qB R Q)) y))
+          have hy2 := congrArg Fin.val (qZ (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y))))
           dsimp [finCast, finMul] at hy1 hy2
-          have hRQ : mulDim (mulTensorObj R Q) = mulDim R * mulDim Q := mulDim_tensor R Q
-          have hpv : p.1 = (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 := congrArg Fin.val hp
-          have hqv : q.1 = (finMulSnd (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)))).1 := congrArg Fin.val hq
-          have hrv : r.1 = (finMulFst (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)))).1 := congrArg Fin.val hr
+          have hRQ : mulDim (qB R Q) = mulDim R * mulDim Q := qA R Q
+          have hpv : p.1 = (qD (finCast (qA P (qB R Q)) y)).1 := congrArg Fin.val hp
+          have hqv : q.1 = (qJ (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y)))).1 := congrArg Fin.val hq
+          have hrv : r.1 = (qD (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y)))).1 := congrArg Fin.val hr
           calc y.1
-              = (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 * mulDim (mulTensorObj R Q) +
-                  (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 := hy1.symm
-            _ = (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 * (mulDim R * mulDim Q) +
-                  (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 :=
-                congrArg (fun a => (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 * a +
-                  (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1) hRQ
-            _ = (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 * (mulDim R * mulDim Q) +
-                  ((finMulFst (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)))).1 * mulDim Q +
-                    (finMulSnd (finCast (mulDim_tensor R Q) (finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q)) y)))).1) :=
-                congrArg (fun a => (finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q)) y)).1 * (mulDim R * mulDim Q) + a) hy2.symm
+              = (qD (finCast (qA P (qB R Q)) y)).1 * mulDim (qB R Q) +
+                  (qJ (finCast (qA P (qB R Q)) y)).1 := hy1.symm
+            _ = (qD (finCast (qA P (qB R Q)) y)).1 * (mulDim R * mulDim Q) +
+                  (qJ (finCast (qA P (qB R Q)) y)).1 :=
+                congrArg (fun a => (qD (finCast (qA P (qB R Q)) y)).1 * a +
+                  (qJ (finCast (qA P (qB R Q)) y)).1) hRQ
+            _ = (qD (finCast (qA P (qB R Q)) y)).1 * (mulDim R * mulDim Q) +
+                  ((qD (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y)))).1 * mulDim Q +
+                    (qJ (finCast (qA R Q) (qJ (finCast (qA P (qB R Q)) y)))).1) :=
+                congrArg (fun a => (qD (finCast (qA P (qB R Q)) y)).1 * (mulDim R * mulDim Q) + a) hy2.symm
             _ = p.1 * (mulDim R * mulDim Q) + (r.1 * mulDim Q + q.1) := by
                 rw [← hpv, ← hrv, ← hqv]
             _ = (p.1 * mulDim R + r.1) * mulDim Q + q.1 := by
                 rw [Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
         · rintro rfl
-          have hRHS : finCast (mulDim_tensor P (mulTensorObj R Q))
-                (finCast (mulDim_tensor (mulTensorObj P R) Q).symm (finMul (finCast (mulDim_tensor P R).symm (finMul p r)) q)) =
-              finMul p (finCast (mulDim_tensor R Q).symm (finMul r q)) := by
+          have hRHS : finCast (qA P (qB R Q))
+                (finCast (qA (qB P R) Q).symm (finMul (finCast (qA P R).symm (finMul p r)) q)) =
+              finMul p (finCast (qA R Q).symm (finMul r q)) := by
             apply Fin.ext; dsimp [finCast, finMul]
-            rw [mulDim_tensor R Q, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
-          have h1 : finMulFst (finCast (mulDim_tensor P (mulTensorObj R Q))
-              (finCast (mulDim_tensor (mulTensorObj P R) Q).symm (finMul (finCast (mulDim_tensor P R).symm (finMul p r)) q))) = p := by
-            rw [hRHS, finMulFst_finMul]
-          have h2 : finMulSnd (finCast (mulDim_tensor P (mulTensorObj R Q))
-              (finCast (mulDim_tensor (mulTensorObj P R) Q).symm (finMul (finCast (mulDim_tensor P R).symm (finMul p r)) q))) =
-              finCast (mulDim_tensor R Q).symm (finMul r q) := by
-            rw [hRHS, finMulSnd_finMul]
+            rw [qA R Q, Nat.add_mul, Nat.mul_assoc, Nat.add_assoc]
+          have h1 : qD (finCast (qA P (qB R Q))
+              (finCast (qA (qB P R) Q).symm (finMul (finCast (qA P R).symm (finMul p r)) q))) = p := by
+            rw [hRHS, qG]
+          have h2 : qJ (finCast (qA P (qB R Q))
+              (finCast (qA (qB P R) Q).symm (finMul (finCast (qA P R).symm (finMul p r)) q))) =
+              finCast (qA R Q).symm (finMul r q) := by
+            rw [hRHS, qF]
           refine ⟨h1.symm, ?_, ?_⟩
-          · exact ((congrArg (fun z => finMulSnd (finCast (mulDim_tensor R Q) z)) h2).trans (finMulSnd_finMul r q)).symm
-          · exact ((congrArg (fun z => finMulFst (finCast (mulDim_tensor R Q) z)) h2).trans (finMulFst_finMul r q)).symm
+          · exact ((congrArg (fun z => qJ (finCast (qA R Q) z)) h2).trans (qF r q)).symm
+          · exact ((congrArg (fun z => qD (finCast (qA R Q) z)) h2).trans (qG r q)).symm
       constructor
       · rintro ⟨b2, x4, ⟨x3, ⟨x2, ⟨x1, hs1, hk, hx2⟩, hs3⟩, hh, hx4⟩, hs5⟩
         have hs1' := (hSwap A.1 D.2 B.2 a1 d2 b2 x1).mp hs1
         subst hs1'
-        simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at hk hx2
-        let b1 := finMulFst (finCast (mulDim_tensor B.1 A.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2)))
-        let a2' := finMulSnd (finCast (mulDim_tensor B.1 A.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2)))
-        have hx2Eq : x2 = finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2).symm
-            (finMul (finCast (mulDim_tensor B.1 A.2).symm (finMul b1 a2')) d2) := by
+        simp only [qa, qG, qF] at hk hx2
+        let b1 := qD (finCast (qA B.1 A.2) (qD (finCast (qA (qB B.1 A.2) D.2) x2)))
+        let a2' := qJ (finCast (qA B.1 A.2) (qD (finCast (qA (qB B.1 A.2) D.2) x2)))
+        have hx2Eq : x2 = finCast (qA (qB B.1 A.2) D.2).symm
+            (finMul (finCast (qA B.1 A.2).symm (finMul b1 a2')) d2) := by
           apply Fin.ext; dsimp [finCast, finMul]
-          have h1 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2))
-          have h2 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor B.1 A.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2))))
+          have h1 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA (qB B.1 A.2) D.2) x2))
+          have h2 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA B.1 A.2) (qD (finCast (qA (qB B.1 A.2) D.2) x2))))
           dsimp [finCast, finMul] at h1 h2
           rw [← h1, ← h2]; exact congrArg (((b1.1 * mulDim A.2 + a2'.1) * mulDim D.2) + ·) (congrArg Fin.val hx2.symm)
         rw [hx2Eq] at hs3
         have hs3' := (hSwap B.1 A.2 D.2 b1 a2' d2 x3).mp hs3
         subst hs3'
-        simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul] at hh hx4
-        let d1' := finMulFst (finCast (mulDim_tensor D.1 B.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4)))
-        let b2' := finMulSnd (finCast (mulDim_tensor D.1 B.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4)))
-        have hx4Eq : x4 = finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2).symm
-            (finMul (finCast (mulDim_tensor D.1 B.2).symm (finMul d1' b2')) a2') := by
+        simp only [qa, qG, qF] at hh hx4
+        let d1' := qD (finCast (qA D.1 B.2) (qD (finCast (qA (qB D.1 B.2) A.2) x4)))
+        let b2' := qJ (finCast (qA D.1 B.2) (qD (finCast (qA (qB D.1 B.2) A.2) x4)))
+        have hx4Eq : x4 = finCast (qA (qB D.1 B.2) A.2).symm
+            (finMul (finCast (qA D.1 B.2).symm (finMul d1' b2')) a2') := by
           apply Fin.ext; dsimp [finCast, finMul]
-          have h1 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4))
-          have h2 := congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor D.1 B.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4))))
+          have h1 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA (qB D.1 B.2) A.2) x4))
+          have h2 := congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA D.1 B.2) (qD (finCast (qA (qB D.1 B.2) A.2) x4))))
           dsimp [finCast, finMul] at h1 h2
           rw [← h1, ← h2]; exact congrArg (((d1'.1 * mulDim B.2 + b2'.1) * mulDim A.2) + ·) (congrArg Fin.val hx4.symm)
         rw [hx4Eq] at hs5
         have hs5 := (hSwap D.1 B.2 A.2 d1' b2' a2' _).mp hs5
-        have hs5' := finMul_inj (congrArg (finCast (mulDim_tensor (mulTensorObj D.1 A.2) B.2)) hs5)
-        have hda := finMul_inj (congrArg (finCast (mulDim_tensor D.1 A.2)) hs5'.1)
+        have hs5' := finMul_inj (congrArg (finCast (qA (qB D.1 A.2) B.2)) hs5)
+        have hda := finMul_inj (congrArg (finCast (qA D.1 A.2)) hs5'.1)
         rcases hda with ⟨hd1, ha2⟩
         have hb2 : b2' = b2 := hs5'.2.symm
-        have hx2f : finMulFst (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2) =
-            finCast (mulDim_tensor B.1 A.2).symm (finMul b1 a2') := by
-          apply Fin.ext; exact (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor B.1 A.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2) x2))))).symm
-        have hx4f : finMulFst (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4) =
-            finCast (mulDim_tensor D.1 B.2).symm (finMul d1' b2') := by
-          apply Fin.ext; exact (congrArg Fin.val (finMul_eta (finCast (mulDim_tensor D.1 B.2) (finMulFst (finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2) x4))))).symm
+        have hx2f : qD (finCast (qA (qB B.1 A.2) D.2) x2) =
+            finCast (qA B.1 A.2).symm (finMul b1 a2') := by
+          apply Fin.ext; exact (congrArg Fin.val (qZ (finCast (qA B.1 A.2) (qD (finCast (qA (qB B.1 A.2) D.2) x2))))).symm
+        have hx4f : qD (finCast (qA (qB D.1 B.2) A.2) x4) =
+            finCast (qA D.1 B.2).symm (finMul d1' b2') := by
+          apply Fin.ext; exact (congrArg Fin.val (qZ (finCast (qA D.1 B.2) (qD (finCast (qA (qB D.1 B.2) A.2) x4))))).symm
         rw [hx2f, ← ha2] at hk
         rw [hx4f, ← hd1, hb2] at hh
         exact ⟨b1, b2, hk, hh⟩
       · rintro ⟨b1, b2, hk, hh⟩
         refine ⟨b2,
-          finCast (mulDim_tensor (mulTensorObj D.1 B.2) A.2).symm (finMul (finCast (mulDim_tensor D.1 B.2).symm (finMul d1 b2)) a2),
-          ⟨finCast (mulDim_tensor (mulTensorObj B.1 D.2) A.2).symm (finMul (finCast (mulDim_tensor B.1 D.2).symm (finMul b1 d2)) a2),
-            ⟨finCast (mulDim_tensor (mulTensorObj B.1 A.2) D.2).symm (finMul (finCast (mulDim_tensor B.1 A.2).symm (finMul b1 a2)) d2),
-              ⟨finCast (mulDim_tensor (mulTensorObj A.1 B.2) D.2).symm (finMul (finCast (mulDim_tensor A.1 B.2).symm (finMul a1 b2)) d2),
+          finCast (qA (qB D.1 B.2) A.2).symm (finMul (finCast (qA D.1 B.2).symm (finMul d1 b2)) a2),
+          ⟨finCast (qA (qB B.1 D.2) A.2).symm (finMul (finCast (qA B.1 D.2).symm (finMul b1 d2)) a2),
+            ⟨finCast (qA (qB B.1 A.2) D.2).symm (finMul (finCast (qA B.1 A.2).symm (finMul b1 a2)) d2),
+              ⟨finCast (qA (qB A.1 B.2) D.2).symm (finMul (finCast (qA A.1 B.2).symm (finMul a1 b2)) d2),
                 (hSwap A.1 D.2 B.2 a1 d2 b2 _).mpr rfl, ?_⟩,
               (hSwap B.1 A.2 D.2 b1 a2 d2 _).mpr rfl⟩,
             ?_⟩,
           (hSwap D.1 B.2 A.2 d1 b2 a2 _).mpr rfl⟩
-        · simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]; exact ⟨hk, trivial⟩
-        · simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]; exact ⟨hh, trivial⟩
+        · simp only [qa, qG, qF]; exact ⟨hk, trivial⟩
+        · simp only [qa, qG, qF]; exact ⟨hh, trivial⟩
     refine ⟨{
       obj := S
       ι₁ := ι₁
@@ -3017,128 +3017,128 @@ theorem intCat_matBoolMul_hasFiniteCoproducts : HasFiniteCoproducts (IntCat MatB
       desc := desc
       desc_ι₁ := fun {W} f g => by
         funext i j
-        have hi : i = finCast (mulDim_tensor X.1 W.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor X.1 W.2) i)) (finMulSnd (finCast (mulDim_tensor X.1 W.2) i))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor X.1 W.2) i))).symm
-        have hj : j = finCast (mulDim_tensor W.1 X.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor W.1 X.2) j)) (finMulSnd (finCast (mulDim_tensor W.1 X.2) j))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor W.1 X.2) j))).symm
+        have hi : i = finCast (qA X.1 W.2).symm
+            (finMul (qD (finCast (qA X.1 W.2) i)) (qJ (finCast (qA X.1 W.2) i))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA X.1 W.2) i))).symm
+        have hj : j = finCast (qA W.1 X.2).symm
+            (finMul (qD (finCast (qA W.1 X.2) j)) (qJ (finCast (qA W.1 X.2) j))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA W.1 X.2) j))).symm
         rw [hi, hj]
         apply Bool.eq_iff_iff.mpr
         refine (hComp (desc f g) ι₁ _ _ _ _).trans ?_
-        let x1 := finMulFst (finCast (mulDim_tensor X.1 W.2) i)
-        let w2 := finMulSnd (finCast (mulDim_tensor X.1 W.2) i)
-        let w1 := finMulFst (finCast (mulDim_tensor W.1 X.2) j)
-        let x2 := finMulSnd (finCast (mulDim_tensor W.1 X.2) j)
+        let x1 := qD (finCast (qA X.1 W.2) i)
+        let w2 := qJ (finCast (qA X.1 W.2) i)
+        let w1 := qD (finCast (qA W.1 X.2) j)
+        let x2 := qJ (finCast (qA W.1 X.2) j)
         constructor
         · rintro ⟨s, s2, h1, h2⟩
           dsimp [ι₁, desc] at h1 h2
-          simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h1 h2
+          simp only [decide_eq_true_eq, qa, qG, qF] at h1 h2
           have hs : (finCast hS1 s).1 < dx := by rw [h1]; exact (finMul x1 x2).2
           rw [dif_pos hs] at h2
           have hpair : (⟨(finCast hS1 s).1, hs⟩ : Fin (mulDim X.1 * mulDim X.2)) = finMul x1 x2 := Fin.ext h1
-          rw [hpair, finMulFst_finMul, finMulSnd_finMul] at h2
+          rw [hpair, qG, qF] at h2
           exact h2
         · intro hf
           let s : Fin (mulDim S.1) := finCast hS1.symm ⟨(finMul x1 x2).1, Nat.lt_of_lt_of_le (finMul x1 x2).2 (Nat.le_add_right dx dy)⟩
           refine ⟨s, ⟨0, Nat.zero_lt_one⟩, ?_, ?_⟩
-          · dsimp [ι₁]; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul]; rfl
-          · dsimp [desc]; simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+          · dsimp [ι₁]; simp only [decide_eq_true_eq, qa, qG, qF]; rfl
+          · dsimp [desc]; simp only [qa, qG, qF]
             have hs : (finCast hS1 s).1 < dx := (finMul x1 x2).2
             rw [dif_pos hs]
             have hpair : (⟨(finCast hS1 s).1, hs⟩ : Fin (mulDim X.1 * mulDim X.2)) = finMul x1 x2 := rfl
-            rw [hpair, finMulFst_finMul, finMulSnd_finMul]
+            rw [hpair, qG, qF]
             exact hf
       desc_ι₂ := fun {W} f g => by
         funext i j
-        have hi : i = finCast (mulDim_tensor Y.1 W.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor Y.1 W.2) i)) (finMulSnd (finCast (mulDim_tensor Y.1 W.2) i))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor Y.1 W.2) i))).symm
-        have hj : j = finCast (mulDim_tensor W.1 Y.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor W.1 Y.2) j)) (finMulSnd (finCast (mulDim_tensor W.1 Y.2) j))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor W.1 Y.2) j))).symm
+        have hi : i = finCast (qA Y.1 W.2).symm
+            (finMul (qD (finCast (qA Y.1 W.2) i)) (qJ (finCast (qA Y.1 W.2) i))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA Y.1 W.2) i))).symm
+        have hj : j = finCast (qA W.1 Y.2).symm
+            (finMul (qD (finCast (qA W.1 Y.2) j)) (qJ (finCast (qA W.1 Y.2) j))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA W.1 Y.2) j))).symm
         rw [hi, hj]
         apply Bool.eq_iff_iff.mpr
         refine (hComp (desc f g) ι₂ _ _ _ _).trans ?_
-        let y1 := finMulFst (finCast (mulDim_tensor Y.1 W.2) i)
-        let w2 := finMulSnd (finCast (mulDim_tensor Y.1 W.2) i)
-        let w1 := finMulFst (finCast (mulDim_tensor W.1 Y.2) j)
-        let y2 := finMulSnd (finCast (mulDim_tensor W.1 Y.2) j)
+        let y1 := qD (finCast (qA Y.1 W.2) i)
+        let w2 := qJ (finCast (qA Y.1 W.2) i)
+        let w1 := qD (finCast (qA W.1 Y.2) j)
+        let y2 := qJ (finCast (qA W.1 Y.2) j)
         constructor
         · rintro ⟨s, s2, h1, h2⟩
           dsimp [ι₂, desc] at h1 h2
-          simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul] at h1 h2
+          simp only [decide_eq_true_eq, qa, qG, qF] at h1 h2
           have hs : ¬ ((finCast hS1 s).1 < dx) := by rw [h1]; omega
           rw [dif_neg hs] at h2
           have hpair : (⟨(finCast hS1 s).1 - dx, by have := (finCast hS1 s).2; omega⟩ : Fin (mulDim Y.1 * mulDim Y.2)) = finMul y1 y2 := by
             apply Fin.ext; dsimp; rw [h1, Nat.add_sub_cancel_left]
-          rw [hpair, finMulFst_finMul, finMulSnd_finMul] at h2
+          rw [hpair, qG, qF] at h2
           exact h2
         · intro hg
           let s : Fin (mulDim S.1) := finCast hS1.symm ⟨dx + (finMul y1 y2).1, Nat.add_lt_add_left (finMul y1 y2).2 dx⟩
           refine ⟨s, ⟨0, Nat.zero_lt_one⟩, ?_, ?_⟩
-          · dsimp [ι₂]; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul]; rfl
-          · dsimp [desc]; simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+          · dsimp [ι₂]; simp only [decide_eq_true_eq, qa, qG, qF]; rfl
+          · dsimp [desc]; simp only [qa, qG, qF]
             have hs : ¬ ((finCast hS1 s).1 < dx) := by dsimp [s, finCast]; omega
             rw [dif_neg hs]
             have hpair : (⟨(finCast hS1 s).1 - dx, by have := (finCast hS1 s).2; omega⟩ : Fin (mulDim Y.1 * mulDim Y.2)) = finMul y1 y2 := by
               apply Fin.ext; dsimp [s, finCast]; exact Nat.add_sub_cancel_left dx _
-            rw [hpair, finMulFst_finMul, finMulSnd_finMul]
+            rw [hpair, qG, qF]
             exact hg
       uniq := fun {W} f g h h1 h2 => by
         funext i j
-        have hi : i = finCast (mulDim_tensor S.1 W.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor S.1 W.2) i)) (finMulSnd (finCast (mulDim_tensor S.1 W.2) i))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor S.1 W.2) i))).symm
-        have hj : j = finCast (mulDim_tensor W.1 S.2).symm
-            (finMul (finMulFst (finCast (mulDim_tensor W.1 S.2) j)) (finMulSnd (finCast (mulDim_tensor W.1 S.2) j))) := by
-          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (finMul_eta (finCast (mulDim_tensor W.1 S.2) j))).symm
+        have hi : i = finCast (qA S.1 W.2).symm
+            (finMul (qD (finCast (qA S.1 W.2) i)) (qJ (finCast (qA S.1 W.2) i))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA S.1 W.2) i))).symm
+        have hj : j = finCast (qA W.1 S.2).symm
+            (finMul (qD (finCast (qA W.1 S.2) j)) (qJ (finCast (qA W.1 S.2) j))) := by
+          apply Fin.ext; exact (congrArg (fun x : Fin _ => x.1) (qZ (finCast (qA W.1 S.2) j))).symm
         rw [hi, hj]
-        let s := finMulFst (finCast (mulDim_tensor S.1 W.2) i)
-        let w2 := finMulSnd (finCast (mulDim_tensor S.1 W.2) i)
-        let w1 := finMulFst (finCast (mulDim_tensor W.1 S.2) j)
-        let s2 := finMulSnd (finCast (mulDim_tensor W.1 S.2) j)
+        let s := qD (finCast (qA S.1 W.2) i)
+        let w2 := qJ (finCast (qA S.1 W.2) i)
+        let w1 := qD (finCast (qA W.1 S.2) j)
+        let s2 := qJ (finCast (qA W.1 S.2) j)
         have hs20 : s2 = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp s2.2)
-        change h (finCast (mulDim_tensor S.1 W.2).symm (finMul s w2)) (finCast (mulDim_tensor W.1 S.2).symm (finMul w1 s2)) =
-          desc f g (finCast (mulDim_tensor S.1 W.2).symm (finMul s w2)) (finCast (mulDim_tensor W.1 S.2).symm (finMul w1 s2))
+        change h (finCast (qA S.1 W.2).symm (finMul s w2)) (finCast (qA W.1 S.2).symm (finMul w1 s2)) =
+          desc f g (finCast (qA S.1 W.2).symm (finMul s w2)) (finCast (qA W.1 S.2).symm (finMul w1 s2))
         rw [hs20]
         apply Bool.eq_iff_iff.mpr
         dsimp [desc]
-        simp only [finCast_symm, finMulFst_finMul, finMulSnd_finMul]
+        simp only [qa, qG, qF]
         by_cases hs : (finCast hS1 s).1 < dx
         · rw [dif_pos hs]
           let x12 : Fin (mulDim X.1 * mulDim X.2) := ⟨(finCast hS1 s).1, hs⟩
           rw [← h1]
-          refine Iff.trans ?_ (hComp h ι₁ (finMulFst x12) w2 w1 (finMulSnd x12)).symm
+          refine Iff.trans ?_ (hComp h ι₁ (qD x12) w2 w1 (qJ x12)).symm
           constructor
           · intro hh
             refine ⟨s, ⟨0, Nat.zero_lt_one⟩, ?_, hh⟩
-            dsimp [ι₁]; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul, finMul_eta]; rfl
+            dsimp [ι₁]; simp only [decide_eq_true_eq, qa, qG, qF, qZ]; rfl
           · rintro ⟨s', s2', hi1, hh⟩
             have hs2'0 : s2' = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp s2'.2)
             subst hs2'0
-            dsimp [ι₁] at hi1; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul, finMul_eta] at hi1
+            dsimp [ι₁] at hi1; simp only [decide_eq_true_eq, qa, qG, qF, qZ] at hi1
             have hss' : s' = s := Fin.ext hi1
             rwa [hss'] at hh
         · rw [dif_neg hs]
           let y12 : Fin (mulDim Y.1 * mulDim Y.2) := ⟨(finCast hS1 s).1 - dx, by have := (finCast hS1 s).2; omega⟩
           rw [← h2]
-          refine Iff.trans ?_ (hComp h ι₂ (finMulFst y12) w2 w1 (finMulSnd y12)).symm
+          refine Iff.trans ?_ (hComp h ι₂ (qD y12) w2 w1 (qJ y12)).symm
           constructor
           · intro hh
             refine ⟨s, ⟨0, Nat.zero_lt_one⟩, ?_, hh⟩
-            dsimp [ι₂]; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul, finMul_eta]
+            dsimp [ι₂]; simp only [decide_eq_true_eq, qa, qG, qF, qZ]
             dsimp [y12]; omega
           · rintro ⟨s', s2', hi2, hh⟩
             have hs2'0 : s2' = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp s2'.2)
             subst hs2'0
-            dsimp [ι₂] at hi2; simp only [decide_eq_true_eq, finCast_symm, finMulFst_finMul, finMulSnd_finMul, finMul_eta] at hi2
+            dsimp [ι₂] at hi2; simp only [decide_eq_true_eq, qa, qG, qF, qZ] at hi2
             have hss' : s' = s := by apply Fin.ext; dsimp [y12, finCast] at hi2 hs ⊢; omega
             rwa [hss'] at hh
     }⟩
 
 theorem intCat_matBoolMul_hasFiniteBiproducts : HasFiniteBiproducts (IntCat MatBoolMul) :=
-  intCat_hasFiniteCoproducts_imp_hasFiniteBiproducts MatBoolMul intCat_matBoolMul_hasFiniteCoproducts
+  qq MatBoolMul intCat_matBoolMul_hasFiniteCoproducts
 
 end PositiveWitness
 
@@ -3151,16 +3151,16 @@ abbrev AddObj := { f : Nat → Nat // ∀ x, f x = f 0 + x }
 
 abbrev addDim (A : AddObj) : Nat := A.1 0
 
-def addObjOf (n : Nat) : AddObj :=
+def zj (n : Nat) : AddObj :=
   ⟨fun x => n + x, fun _ => (Nat.add_zero n).symm ▸ rfl⟩
 
-theorem addDim_of (n : Nat) : addDim (addObjOf n) = n := Nat.add_zero n
+theorem addDim_of (n : Nat) : addDim (zj n) = n := Nat.add_zero n
 
 abbrev addUnit : AddObj := ⟨id, fun x => (Nat.zero_add x).symm⟩
 
 theorem addDim_unit : addDim addUnit = 0 := rfl
 
-def addTensorObj (A B : AddObj) : AddObj :=
+def qK (A B : AddObj) : AddObj :=
   ⟨fun x => A.1 (B.1 x), fun x => by
     dsimp only
     have hA1 := A.2 (B.1 x)
@@ -3169,8 +3169,8 @@ def addTensorObj (A B : AddObj) : AddObj :=
     have hB0 := B.2 0
     omega⟩
 
-theorem addDim_tensor (A B : AddObj) : addDim (addTensorObj A B) = addDim A + addDim B := by
-  dsimp [addDim, addTensorObj]
+theorem qm (A B : AddObj) : addDim (qK A B) = addDim A + addDim B := by
+  dsimp [addDim, qK]
   exact A.2 (B.1 0)
 
 def finInl {m n : Nat} (i : Fin m) : Fin (m + n) :=
@@ -3195,7 +3195,7 @@ theorem finInl_ne_finInr {m n : Nat} (i : Fin m) (j : Fin n) : finInl i ≠ finI
   have := i.2
   omega
 
-theorem finSum_dichotomy {m n : Nat} (k : Fin (m + n)) :
+theorem zq {m n : Nat} (k : Fin (m + n)) :
     (∃ i : Fin m, k = finInl i) ∨ (∃ j : Fin n, k = finInr j) := by
   by_cases h : k.1 < m
   · exact Or.inl ⟨⟨k.1, h⟩, Fin.ext rfl⟩
@@ -3205,34 +3205,34 @@ theorem finSum_dichotomy {m n : Nat} (k : Fin (m + n)) :
 theorem anyFin_add {m n : Nat} (P : Fin (m + n) → Bool) :
     anyFin (m + n) P = true ↔
       (∃ i : Fin m, P (finInl i) = true) ∨ (∃ j : Fin n, P (finInr j) = true) := by
-  rw [anyFin_eq_true]
+  rw [qT]
   constructor
   · rintro ⟨k, hk⟩
-    rcases finSum_dichotomy k with ⟨i, rfl⟩ | ⟨j, rfl⟩
+    rcases zq k with ⟨i, rfl⟩ | ⟨j, rfl⟩
     · exact Or.inl ⟨i, hk⟩
     · exact Or.inr ⟨j, hk⟩
   · rintro (⟨i, hi⟩ | ⟨j, hj⟩)
     · exact ⟨finInl i, hi⟩
     · exact ⟨finInr j, hj⟩
 
-def addInl {A B : AddObj} (a : Fin (addDim A)) : Fin (addDim (addTensorObj A B)) :=
-  finCast (addDim_tensor A B).symm (finInl a)
+def addInl {A B : AddObj} (a : Fin (addDim A)) : Fin (addDim (qK A B)) :=
+  finCast (qm A B).symm (finInl a)
 
-def addInr {A B : AddObj} (b : Fin (addDim B)) : Fin (addDim (addTensorObj A B)) :=
-  finCast (addDim_tensor A B).symm (finInr b)
+def addInr {A B : AddObj} (b : Fin (addDim B)) : Fin (addDim (qK A B)) :=
+  finCast (qm A B).symm (finInr b)
 
-theorem addInl_inj {A B : AddObj} {a₁ a₂ : Fin (addDim A)}
+theorem zv {A B : AddObj} {a₁ a₂ : Fin (addDim A)}
     (h : addInl (B := B) a₁ = addInl a₂) : a₁ = a₂ :=
-  Fin.ext (congrArg (fun x : Fin (addDim (addTensorObj A B)) => x.1) h)
+  Fin.ext (congrArg (fun x : Fin (addDim (qK A B)) => x.1) h)
 
-theorem addInr_inj {A B : AddObj} {b₁ b₂ : Fin (addDim B)}
+theorem zu {A B : AddObj} {b₁ b₂ : Fin (addDim B)}
     (h : addInr (A := A) b₁ = addInr b₂) : b₁ = b₂ := by
   apply Fin.ext
   have hv := congrArg Fin.val h
   dsimp [addInr, finCast, finInr] at hv
   omega
 
-theorem addInl_ne_addInr {A B : AddObj} (a : Fin (addDim A)) (b : Fin (addDim B)) :
+theorem qy {A B : AddObj} (a : Fin (addDim A)) (b : Fin (addDim B)) :
     addInl a ≠ addInr b := by
   intro h
   have hv := congrArg Fin.val h
@@ -3240,19 +3240,19 @@ theorem addInl_ne_addInr {A B : AddObj} (a : Fin (addDim A)) (b : Fin (addDim B)
   have := a.2
   omega
 
-theorem addSum_dichotomy {A B : AddObj} (k : Fin (addDim (addTensorObj A B))) :
+theorem qN {A B : AddObj} (k : Fin (addDim (qK A B))) :
     (∃ a : Fin (addDim A), k = addInl a) ∨ (∃ b : Fin (addDim B), k = addInr b) := by
-  rcases finSum_dichotomy (finCast (addDim_tensor A B) k) with ⟨a, ha⟩ | ⟨b, hb⟩
+  rcases zq (finCast (qm A B) k) with ⟨a, ha⟩ | ⟨b, hb⟩
   · exact Or.inl ⟨a, Fin.ext (congrArg (fun x : Fin (addDim A + addDim B) => x.1) ha)⟩
   · exact Or.inr ⟨b, Fin.ext (congrArg (fun x : Fin (addDim A + addDim B) => x.1) hb)⟩
 
-theorem anyFin_addObj {A B : AddObj} (P : Fin (addDim (addTensorObj A B)) → Bool) :
-    anyFin (addDim (addTensorObj A B)) P = true ↔
+theorem qY {A B : AddObj} (P : Fin (addDim (qK A B)) → Bool) :
+    anyFin (addDim (qK A B)) P = true ↔
       (∃ a : Fin (addDim A), P (addInl a) = true) ∨ (∃ b : Fin (addDim B), P (addInr b) = true) := by
-  rw [anyFin_eq_true]
+  rw [qT]
   constructor
   · rintro ⟨k, hk⟩
-    rcases addSum_dichotomy k with ⟨a, rfl⟩ | ⟨b, rfl⟩
+    rcases qN k with ⟨a, rfl⟩ | ⟨b, rfl⟩
     · exact Or.inl ⟨a, hk⟩
     · exact Or.inr ⟨b, hk⟩
   · rintro (⟨a, ha⟩ | ⟨b, hb⟩)
@@ -3260,10 +3260,10 @@ theorem anyFin_addObj {A B : AddObj} (P : Fin (addDim (addTensorObj A B)) → Bo
     · exact ⟨addInr b, hb⟩
 
 /-- Block-diagonal direct sum of Boolean matrices. -/
-def addTensorHom {A B C D : AddObj}
+def qU {A B C D : AddObj}
     (f : Fin (addDim A) → Fin (addDim B) → Bool)
     (g : Fin (addDim C) → Fin (addDim D) → Bool) :
-    Fin (addDim (addTensorObj A C)) → Fin (addDim (addTensorObj B D)) → Bool :=
+    Fin (addDim (qK A C)) → Fin (addDim (qK B D)) → Bool :=
   fun i j =>
     if hi : i.1 < addDim A then
       if hj : j.1 < addDim B then
@@ -3274,51 +3274,51 @@ def addTensorHom {A B C D : AddObj}
       if hj : j.1 < addDim B then
         false
       else
-        g ⟨i.1 - addDim A, by have hlt : i.1 < addDim A + addDim C := (addDim_tensor A C) ▸ i.2; omega⟩
-          ⟨j.1 - addDim B, by have hlt : j.1 < addDim B + addDim D := (addDim_tensor B D) ▸ j.2; omega⟩
+        g ⟨i.1 - addDim A, by have hlt : i.1 < addDim A + addDim C := (qm A C) ▸ i.2; omega⟩
+          ⟨j.1 - addDim B, by have hlt : j.1 < addDim B + addDim D := (qm B D) ▸ j.2; omega⟩
 
-theorem addTensorHom_inl_inl {A B C D : AddObj}
+theorem qH {A B C D : AddObj}
     (f : Fin (addDim A) → Fin (addDim B) → Bool)
     (g : Fin (addDim C) → Fin (addDim D) → Bool)
     (a : Fin (addDim A)) (b : Fin (addDim B)) :
-    addTensorHom f g (addInl a) (addInl b) = f a b := by
-  dsimp only [addTensorHom]
+    qU f g (addInl a) (addInl b) = f a b := by
+  dsimp only [qU]
   split
   · split
     · rfl
     · exact absurd b.2 ‹_›
   · exact absurd a.2 ‹_›
 
-theorem addTensorHom_inl_inr {A B C D : AddObj}
+theorem qL {A B C D : AddObj}
     (f : Fin (addDim A) → Fin (addDim B) → Bool)
     (g : Fin (addDim C) → Fin (addDim D) → Bool)
     (a : Fin (addDim A)) (d : Fin (addDim D)) :
-    addTensorHom f g (addInl a) (addInr d) = false := by
-  dsimp only [addTensorHom]
+    qU f g (addInl a) (addInr d) = false := by
+  dsimp only [qU]
   split
   · split
     · rename_i _ h; change addDim B + d.1 < addDim B at h; omega
     · rfl
   · exact absurd a.2 ‹_›
 
-theorem addTensorHom_inr_inl {A B C D : AddObj}
+theorem qP {A B C D : AddObj}
     (f : Fin (addDim A) → Fin (addDim B) → Bool)
     (g : Fin (addDim C) → Fin (addDim D) → Bool)
     (c : Fin (addDim C)) (b : Fin (addDim B)) :
-    addTensorHom f g (addInr c) (addInl b) = false := by
-  dsimp only [addTensorHom]
+    qU f g (addInr c) (addInl b) = false := by
+  dsimp only [qU]
   split
   · rename_i h; change addDim A + c.1 < addDim A at h; omega
   · split
     · rfl
     · exact absurd b.2 ‹_›
 
-theorem addTensorHom_inr_inr {A B C D : AddObj}
+theorem qI {A B C D : AddObj}
     (f : Fin (addDim A) → Fin (addDim B) → Bool)
     (g : Fin (addDim C) → Fin (addDim D) → Bool)
     (c : Fin (addDim C)) (d : Fin (addDim D)) :
-    addTensorHom f g (addInr c) (addInr d) = g c d := by
-  dsimp only [addTensorHom]
+    qU f g (addInr c) (addInr d) = g c d := by
+  dsimp only [qU]
   split
   · rename_i h; change addDim A + c.1 < addDim A at h; omega
   · split
@@ -3327,7 +3327,7 @@ theorem addTensorHom_inr_inr {A B C D : AddObj}
 
 /-- Swap symmetry on `A ⊕ B → B ⊕ A`. -/
 def addSymm (A B : AddObj) :
-    Fin (addDim (addTensorObj A B)) → Fin (addDim (addTensorObj B A)) → Bool :=
+    Fin (addDim (qK A B)) → Fin (addDim (qK B A)) → Bool :=
   fun i j =>
     if i.1 < addDim A then
       if j.1 < addDim B then
@@ -3340,12 +3340,12 @@ def addSymm (A B : AddObj) :
       else
         false
 
-theorem addSymm_inl_inl {A B : AddObj} (a : Fin (addDim A)) (b : Fin (addDim B)) :
+theorem qk {A B : AddObj} (a : Fin (addDim A)) (b : Fin (addDim B)) :
     addSymm A B (addInl a) (addInl b) = false := by
   dsimp [addSymm, addInl, finCast, finInl]
   rw [if_pos a.2, if_pos b.2]
 
-theorem addSymm_inl_inr {A B : AddObj} (a : Fin (addDim A)) (a' : Fin (addDim A)) :
+theorem qg {A B : AddObj} (a : Fin (addDim A)) (a' : Fin (addDim A)) :
     addSymm A B (addInl a) (addInr a') = decide (a = a') := by
   dsimp [addSymm, addInl, addInr, finCast, finInl, finInr]
   rw [if_pos a.2, if_neg (by omega), Nat.add_sub_cancel_left]
@@ -3353,7 +3353,7 @@ theorem addSymm_inl_inr {A B : AddObj} (a : Fin (addDim A)) (a' : Fin (addDim A)
   simp only [decide_eq_true_eq]
   exact ⟨fun h => Fin.ext h, congrArg Fin.val⟩
 
-theorem addSymm_inr_inl {A B : AddObj} (b : Fin (addDim B)) (b' : Fin (addDim B)) :
+theorem qd {A B : AddObj} (b : Fin (addDim B)) (b' : Fin (addDim B)) :
     addSymm A B (addInr b) (addInl b') = decide (b = b') := by
   dsimp [addSymm, addInl, addInr, finCast, finInl, finInr]
   rw [if_neg (by omega), if_pos b'.2, Nat.add_sub_cancel_left]
@@ -3361,7 +3361,7 @@ theorem addSymm_inr_inl {A B : AddObj} (b : Fin (addDim B)) (b' : Fin (addDim B)
   simp only [decide_eq_true_eq]
   exact ⟨fun h => Fin.ext h, congrArg Fin.val⟩
 
-theorem addSymm_inr_inr {A B : AddObj} (b : Fin (addDim B)) (a : Fin (addDim A)) :
+theorem qj {A B : AddObj} (b : Fin (addDim B)) (a : Fin (addDim A)) :
     addSymm A B (addInr b) (addInr a) = false := by
   dsimp [addSymm, addInr, finCast, finInr]
   rw [if_neg (by omega), if_neg (by omega)]
@@ -3382,7 +3382,7 @@ theorem ReachProp.trans {u : Nat} {R : Fin u → Fin u → Bool} {x y z : Fin u}
   | refl => exact h1
   | step _ hstep ih => exact ReachProp.step ih hstep
 
-theorem reach_imp_ReachProp {u : Nat} {R : Fin u → Fin u → Bool} :
+theorem zW {u : Nat} {R : Fin u → Fin u → Bool} :
     ∀ (k : Nat) (x y : Fin u), reach R k x y = true → ReachProp R x y
   | 0, x, y, h => by
     dsimp [reach] at h
@@ -3391,11 +3391,11 @@ theorem reach_imp_ReachProp {u : Nat} {R : Fin u → Fin u → Bool} :
     exact ReachProp.refl x
   | k + 1, x, y, h => by
     dsimp [reach] at h
-    rw [Bool.or_eq_true, anyFin_eq_true] at h
+    rw [Bool.or_eq_true, qT] at h
     rcases h with h | ⟨z, hz⟩
-    · exact reach_imp_ReachProp k x y h
+    · exact zW k x y h
     · rw [Bool.and_eq_true] at hz
-      exact ReachProp.step (reach_imp_ReachProp k x z hz.1) hz.2
+      exact ReachProp.step (zW k x z hz.1) hz.2
 
 theorem reach_mono {u : Nat} {R : Fin u → Fin u → Bool} {k k' : Nat} (hle : k ≤ k')
     {x y : Fin u} (h : reach R k x y = true) : reach R k' x y = true := by
@@ -3406,35 +3406,35 @@ theorem reach_mono {u : Nat} {R : Fin u → Fin u → Bool} {k k' : Nat} (hle : 
     rw [Bool.or_eq_true]
     exact Or.inl ih
 
-def splitFirst {α : Type} [DecidableEq α] (a : α) : List α → Option (List α × List α)
+def zL {α : Type} [DecidableEq α] (a : α) : List α → Option (List α × List α)
   | [] => none
   | x :: xs =>
     if x = a then some ([], xs)
-    else match splitFirst a xs with
+    else match zL a xs with
       | none => none
       | some (pre, post) => some (x :: pre, post)
 
-theorem splitFirst_none {α : Type} [DecidableEq α] (a : α) :
-    ∀ (L : List α), splitFirst a L = none → ∀ x ∈ L, x ≠ a
+theorem zd {α : Type} [DecidableEq α] (a : α) :
+    ∀ (L : List α), zL a L = none → ∀ x ∈ L, x ≠ a
   | [], _, _, hmem => by cases hmem
   | y :: ys, h, x, hmem => by
-    dsimp [splitFirst] at h
+    dsimp [zL] at h
     by_cases hya : y = a
     · rw [if_pos hya] at h; cases h
     · rw [if_neg hya] at h
-      cases hsp : splitFirst a ys with
+      cases hsp : zL a ys with
       | none =>
         cases hmem with
         | head => exact hya
-        | tail _ hmem' => exact splitFirst_none a ys hsp x hmem'
+        | tail _ hmem' => exact zd a ys hsp x hmem'
       | some p => rw [hsp] at h; cases h
 
-theorem splitFirst_some {α : Type} [DecidableEq α] (a : α) :
-    ∀ (L pre post : List α), splitFirst a L = some (pre, post) →
+theorem zc {α : Type} [DecidableEq α] (a : α) :
+    ∀ (L pre post : List α), zL a L = some (pre, post) →
       L = pre ++ a :: post ∧ ∀ x ∈ pre, x ≠ a
   | [], _, _, h => by cases h
   | y :: ys, pre, post, h => by
-    dsimp [splitFirst] at h
+    dsimp [zL] at h
     by_cases hya : y = a
     · rw [if_pos hya] at h
       injection h with hp
@@ -3442,7 +3442,7 @@ theorem splitFirst_some {α : Type} [DecidableEq α] (a : α) :
       subst hpre; subst hpost; subst hya
       exact ⟨rfl, fun _ hm => by cases hm⟩
     · rw [if_neg hya] at h
-      cases hsp : splitFirst a ys with
+      cases hsp : zL a ys with
       | none => rw [hsp] at h; cases h
       | some p =>
         rw [hsp] at h
@@ -3450,7 +3450,7 @@ theorem splitFirst_some {α : Type} [DecidableEq α] (a : α) :
         rcases p with ⟨pre', post'⟩
         injection hp with hpre hpost
         subst hpre; subst hpost
-        rcases splitFirst_some a ys pre' post' hsp with ⟨hL, hnot⟩
+        rcases zc a ys pre' post' hsp with ⟨hL, hnot⟩
         refine ⟨by rw [hL]; rfl, fun x hm => ?_⟩
         cases hm with
         | head => exact hya
@@ -3512,7 +3512,7 @@ theorem insert_preserves_dup {α : Type} {a x : α}
       refine ⟨l1, l2, l3.take m ++ a :: post, ?_⟩
       rw [hpre]; simp only [List.append_assoc, List.cons_append]
 
-def shrinkFinList {u : Nat} : ∀ (L : List (Fin (u + 1))),
+def zO {u : Nat} : ∀ (L : List (Fin (u + 1))),
     (∀ x ∈ L, x ≠ ⟨u, Nat.lt_succ_self u⟩) → List (Fin u)
   | [], _ => []
   | x :: xs, h =>
@@ -3520,64 +3520,64 @@ def shrinkFinList {u : Nat} : ∀ (L : List (Fin (u + 1))),
       have hx := h x (List.Mem.head xs)
       have hlt := x.2
       have hne : x.1 ≠ u := fun heq => hx (Fin.ext heq)
-      omega⟩ :: shrinkFinList xs (fun y hy => h y (List.Mem.tail x hy))
+      omega⟩ :: zO xs (fun y hy => h y (List.Mem.tail x hy))
 
-theorem shrinkFinList_length {u : Nat} : ∀ (L : List (Fin (u + 1))) (h : ∀ x ∈ L, x ≠ ⟨u, Nat.lt_succ_self u⟩),
-    (shrinkFinList L h).length = L.length
+theorem zS {u : Nat} : ∀ (L : List (Fin (u + 1))) (h : ∀ x ∈ L, x ≠ ⟨u, Nat.lt_succ_self u⟩),
+    (zO L h).length = L.length
   | [], _ => rfl
-  | _ :: xs, _ => congrArg Nat.succ (shrinkFinList_length xs _)
+  | _ :: xs, _ => congrArg Nat.succ (zS xs _)
 
-theorem shrinkFinList_map_castSucc {u : Nat} :
+theorem zG {u : Nat} :
     ∀ (L : List (Fin (u + 1))) (h : ∀ x ∈ L, x ≠ ⟨u, Nat.lt_succ_self u⟩),
-      (shrinkFinList L h).map (fun y : Fin u => (⟨y.1, Nat.lt_succ_of_lt y.2⟩ : Fin (u + 1))) = L
+      (zO L h).map (fun y : Fin u => (⟨y.1, Nat.lt_succ_of_lt y.2⟩ : Fin (u + 1))) = L
   | [], _ => rfl
   | x :: xs, _ => by
-    dsimp [shrinkFinList, List.map]
-    exact congrArg (x :: ·) (shrinkFinList_map_castSucc xs _)
+    dsimp [zO, List.map]
+    exact congrArg (x :: ·) (zG xs _)
 
-theorem fin_list_dup : ∀ (u : Nat) (L : List (Fin u)), L.length > u →
+theorem zs : ∀ (u : Nat) (L : List (Fin u)), L.length > u →
     ∃ (l1 l2 l3 : List (Fin u)) (x : Fin u), L = l1 ++ x :: l2 ++ x :: l3
   | 0, [], h => by cases h
   | 0, x :: _, _ => Fin.elim0 x
   | u + 1, L, hlen => by
     let top : Fin (u + 1) := ⟨u, Nat.lt_succ_self u⟩
-    cases hsp1 : splitFirst top L with
+    cases hsp1 : zL top L with
     | none =>
-      have hnot := splitFirst_none top L hsp1
-      let L' := shrinkFinList L hnot
-      have hlen' : L'.length > u := by rw [shrinkFinList_length]; omega
-      rcases fin_list_dup u L' hlen' with ⟨l1', l2', l3', x', hL'⟩
+      have hnot := zd top L hsp1
+      let L' := zO L hnot
+      have hlen' : L'.length > u := by rw [zS]; omega
+      rcases zs u L' hlen' with ⟨l1', l2', l3', x', hL'⟩
       let lift : Fin u → Fin (u + 1) := fun y => ⟨y.1, Nat.lt_succ_of_lt y.2⟩
       refine ⟨l1'.map lift, l2'.map lift, l3'.map lift, lift x', ?_⟩
       have hmap := congrArg (List.map lift) hL'
-      rw [shrinkFinList_map_castSucc] at hmap
+      rw [zG] at hmap
       simpa only [List.map_append, List.map_cons] using hmap
     | some p =>
       rcases p with ⟨pre, post⟩
-      rcases splitFirst_some top L pre post hsp1 with ⟨hL, hnotPre⟩
-      cases hsp2 : splitFirst top post with
+      rcases zc top L pre post hsp1 with ⟨hL, hnotPre⟩
+      cases hsp2 : zL top post with
       | some q =>
         rcases q with ⟨mid, tail⟩
-        rcases splitFirst_some top post mid tail hsp2 with ⟨hpost, _⟩
+        rcases zc top post mid tail hsp2 with ⟨hpost, _⟩
         refine ⟨pre, mid, tail, top, ?_⟩
         rw [hL, hpost, List.append_assoc, List.cons_append]
       | none =>
-        have hnotPost := splitFirst_none top post hsp2
+        have hnotPost := zd top post hsp2
         have hnotBoth : ∀ y ∈ pre ++ post, y ≠ top := by
           intro y hy
           rw [List.mem_append] at hy
           rcases hy with hy | hy
           · exact hnotPre y hy
           · exact hnotPost y hy
-        let M' := shrinkFinList (pre ++ post) hnotBoth
+        let M' := zO (pre ++ post) hnotBoth
         have hlenM : M'.length > u := by
-          rw [shrinkFinList_length, List.length_append]
+          rw [zS, List.length_append]
           rw [hL, List.length_append, List.length_cons] at hlen
           omega
-        rcases fin_list_dup u M' hlenM with ⟨l1', l2', l3', x', hM'⟩
+        rcases zs u M' hlenM with ⟨l1', l2', l3', x', hM'⟩
         let lift : Fin u → Fin (u + 1) := fun y => ⟨y.1, Nat.lt_succ_of_lt y.2⟩
         have hmap := congrArg (List.map lift) hM'
-        rw [shrinkFinList_map_castSucc] at hmap
+        rw [zG] at hmap
         simp only [List.map_append, List.map_cons] at hmap
         rcases insert_preserves_dup (a := top) hmap with ⟨r1, r2, r3, hr⟩
         exact ⟨r1, r2, r3, lift x', hL.trans hr⟩
@@ -3672,19 +3672,19 @@ theorem validPath_imp_reach {u : Nat} {R : Fin u → Fin u → Bool} {x y : Fin 
         intro a b c hab hbc
         dsimp [reach] at hbc ⊢
         rw [decide_eq_true_eq] at hbc; subst hbc
-        rw [Bool.or_eq_true, anyFin_eq_true]
+        rw [Bool.or_eq_true, qT]
         refine Or.inr ⟨a, ?_⟩
         simp only [Bool.and_eq_true, decide_eq_true_eq]
         exact ⟨trivial, hab⟩
       | succ k ihk =>
         intro a b c hab hbc
         dsimp [reach] at hbc
-        rw [Bool.or_eq_true, anyFin_eq_true] at hbc
+        rw [Bool.or_eq_true, qT] at hbc
         rcases hbc with hbc | ⟨w, hw⟩
         · exact reach_mono (Nat.le_succ _) (ihk a b c hab hbc)
         · rw [Bool.and_eq_true] at hw
           dsimp [reach]
-          rw [Bool.or_eq_true, anyFin_eq_true]
+          rw [Bool.or_eq_true, qT]
           refine Or.inr ⟨w, ?_⟩
           rw [Bool.and_eq_true]
           exact ⟨ihk a b w hab hw.1, hw.2⟩
@@ -3692,7 +3692,7 @@ theorem validPath_imp_reach {u : Nat} {R : Fin u → Fin u → Bool} {x y : Fin 
     rw [hsub]
     exact hstepLeft _ x y z hxy ih
 
-theorem validPath_shorten {u : Nat} {R : Fin u → Fin u → Bool} :
+theorem zk {u : Nat} {R : Fin u → Fin u → Bool} :
     ∀ (n : Nat) (x y : Fin u) (L : List (Fin u)), L.length ≤ n → ValidPath R x y L →
       ∃ L', ValidPath R x y L' ∧ L'.length ≤ u + 1
   | 0, _, _, [], _, h => by cases h
@@ -3701,7 +3701,7 @@ theorem validPath_shorten {u : Nat} {R : Fin u → Fin u → Bool} :
     by_cases hle : L.length ≤ u + 1
     · exact ⟨L, hP, hle⟩
     · have hgt : L.length > u := by omega
-      rcases fin_list_dup u L hgt with ⟨l1, l2, l3, m, hL⟩
+      rcases zs u L hgt with ⟨l1, l2, l3, m, hL⟩
       subst hL
       rcases validPath_split hP with ⟨h12, h3⟩
       have h12' : ValidPath R x m (l1 ++ m :: (l2 ++ [m])) := by
@@ -3710,21 +3710,21 @@ theorem validPath_shorten {u : Nat} {R : Fin u → Fin u → Bool} :
       have hshort : ValidPath R x y (l1 ++ m :: l3) := validPath_append h1 h3
       have hlen' : (l1 ++ m :: l3).length ≤ n := by
         simp only [List.length_append, List.length_cons] at hlen ⊢; omega
-      exact validPath_shorten n x y (l1 ++ m :: l3) hlen' hshort
+      exact zk n x y (l1 ++ m :: l3) hlen' hshort
 
 theorem reach_iff_ReachProp {u : Nat} {R : Fin u → Fin u → Bool} (x y : Fin u) :
     reach R u x y = true ↔ ReachProp R x y := by
   constructor
-  · exact reach_imp_ReachProp u x y
+  · exact zW u x y
   · intro h
     rcases reachProp_imp_validPath h with ⟨L, hL⟩
-    rcases validPath_shorten L.length x y L (Nat.le_refl _) hL with ⟨L', hL', hlen'⟩
+    rcases zk L.length x y L (Nat.le_refl _) hL with ⟨L', hL', hlen'⟩
     have hr := validPath_imp_reach hL'
     exact reach_mono (by omega) hr
 
 /-- Kleene-star trace operator on `MatBoolAdd`. -/
-def matAddTrace {A B U : AddObj}
-    (f : Fin (addDim (addTensorObj A U)) → Fin (addDim (addTensorObj B U)) → Bool) :
+def zY {A B U : AddObj}
+    (f : Fin (addDim (qK A U)) → Fin (addDim (qK B U)) → Bool) :
     Fin (addDim A) → Fin (addDim B) → Bool :=
   let fUU : Fin (addDim U) → Fin (addDim U) → Bool :=
     fun u1 u2 => f (addInr u1) (addInr u2)
@@ -3734,17 +3734,17 @@ def matAddTrace {A B U : AddObj}
         anyFin (addDim U) (fun u2 =>
           f (addInl a) (addInr u1) && reach fUU (addDim U) u1 u2 && f (addInr u2) (addInl b)))
 
-theorem matAddTrace_eq_true {A B U : AddObj}
-    (f : Fin (addDim (addTensorObj A U)) → Fin (addDim (addTensorObj B U)) → Bool)
+theorem qQ {A B U : AddObj}
+    (f : Fin (addDim (qK A U)) → Fin (addDim (qK B U)) → Bool)
     (a : Fin (addDim A)) (b : Fin (addDim B)) :
-    matAddTrace f a b = true ↔
+    zY f a b = true ↔
       f (addInl a) (addInl b) = true ∨
       ∃ u1 u2 : Fin (addDim U),
         f (addInl a) (addInr u1) = true ∧
         ReachProp (fun x y => f (addInr x) (addInr y)) u1 u2 ∧
         f (addInr u2) (addInl b) = true := by
-  dsimp [matAddTrace]
-  simp only [Bool.or_eq_true, anyFin_eq_true, Bool.and_eq_true, reach_iff_ReachProp]
+  dsimp [zY]
+  simp only [Bool.or_eq_true, qT, Bool.and_eq_true, reach_iff_ReachProp]
   constructor
   · rintro (h | ⟨u1, u2, ⟨h1, h2⟩, h3⟩)
     · exact Or.inl h
@@ -3762,311 +3762,311 @@ abbrev MatBoolAdd : StrictTracedSMC where
   assoc h g f := by
     funext i l
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true]
+    simp only [qT, Bool.and_eq_true]
     constructor
     · rintro ⟨j, hij, k, hjk, hkl⟩; exact ⟨k, ⟨j, hij, hjk⟩, hkl⟩
     · rintro ⟨k, ⟨j, hij, hjk⟩, hkl⟩; exact ⟨j, hij, k, hjk, hkl⟩
   id_comp f := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨fun ⟨k, h1, h2⟩ => h2 ▸ h1, fun h => ⟨j, h, rfl⟩⟩
   comp_id f := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    simp only [anyFin_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+    simp only [qT, Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨fun ⟨k, h1, h2⟩ => h1 ▸ h2, fun h => ⟨i, rfl, h⟩⟩
   unit := addUnit
-  tensorObj := addTensorObj
+  tensorObj := qK
   tensor_assoc _ _ _ := rfl
   unit_tensor _ := rfl
   tensor_unit _ := rfl
-  tensorHom f g := addTensorHom f g
+  tensorHom f g := qU f g
   tensor_id A B := by
     funext i j
-    rcases addSum_dichotomy i with ⟨a1, rfl⟩ | ⟨b1, rfl⟩ <;>
-      rcases addSum_dichotomy j with ⟨a2, rfl⟩ | ⟨b2, rfl⟩
-    · rw [addTensorHom_inl_inl]
+    rcases qN i with ⟨a1, rfl⟩ | ⟨b1, rfl⟩ <;>
+      rcases qN j with ⟨a2, rfl⟩ | ⟨b2, rfl⟩
+    · rw [qH]
       apply Bool.eq_iff_iff.mpr; simp only [decide_eq_true_eq]
-      exact ⟨fun h => congrArg addInl h, addInl_inj⟩
-    · rw [addTensorHom_inl_inr]
-      exact (decide_eq_false (addInl_ne_addInr a1 b2)).symm
-    · rw [addTensorHom_inr_inl]
-      exact (decide_eq_false (fun h => addInl_ne_addInr a2 b1 h.symm)).symm
-    · rw [addTensorHom_inr_inr]
+      exact ⟨fun h => congrArg addInl h, zv⟩
+    · rw [qL]
+      exact (decide_eq_false (qy a1 b2)).symm
+    · rw [qP]
+      exact (decide_eq_false (fun h => qy a2 b1 h.symm)).symm
+    · rw [qI]
       apply Bool.eq_iff_iff.mpr; simp only [decide_eq_true_eq]
-      exact ⟨fun h => congrArg addInr h, addInr_inj⟩
+      exact ⟨fun h => congrArg addInr h, zu⟩
   tensor_comp f₂ f₁ g₂ g₁ := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    rw [anyFin_addObj]
-    rcases addSum_dichotomy i with ⟨a, rfl⟩ | ⟨d, rfl⟩ <;>
-      rcases addSum_dichotomy k with ⟨c, rfl⟩ | ⟨e, rfl⟩
-    · simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, addTensorHom_inr_inl,
+    rw [qY]
+    rcases qN i with ⟨a, rfl⟩ | ⟨d, rfl⟩ <;>
+      rcases qN k with ⟨c, rfl⟩ | ⟨e, rfl⟩
+    · simp only [qH, qL, qP,
         Bool.and_false, Bool.false_eq_true, exists_false, or_false,
-        anyFin_eq_true, Bool.and_eq_true]
-    · simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, addTensorHom_inr_inr,
+        qT, Bool.and_eq_true]
+    · simp only [qH, qL, qI,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false]
-    · simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, addTensorHom_inl_inl,
+    · simp only [qP, qI, qH,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false]
-    · simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, addTensorHom_inl_inr,
+    · simp only [qP, qI, qL,
         Bool.and_false, Bool.false_eq_true, exists_false, false_or,
-        anyFin_eq_true, Bool.and_eq_true]
+        qT, Bool.and_eq_true]
   tensorHom_assoc f g h := by
     funext i j
     dsimp [castHom]
     have hLL : ∀ {P Q R : AddObj} (p : Fin (addDim P)),
-        addInl (B := R) (addInl (B := Q) p) = addInl (B := addTensorObj Q R) p := fun _ => Fin.ext rfl
+        addInl (B := R) (addInl (B := Q) p) = addInl (B := qK Q R) p := fun _ => Fin.ext rfl
     have hLR : ∀ {P Q R : AddObj} (q : Fin (addDim Q)),
         addInl (B := R) (addInr (A := P) q) = addInr (A := P) (addInl (B := R) q) := fun _ => Fin.ext rfl
     have hRR : ∀ {P Q R : AddObj} (r : Fin (addDim R)),
-        addInr (A := addTensorObj P Q) r = addInr (A := P) (addInr (A := Q) r) := by
+        addInr (A := qK P Q) r = addInr (A := P) (addInr (A := Q) r) := by
       intro P Q R r; apply Fin.ext; dsimp [addInr, finCast, finInr]
-      rw [addDim_tensor P Q, Nat.add_assoc]
-    rcases addSum_dichotomy i with ⟨i1, rfl⟩ | ⟨i23, rfl⟩
-    · rcases addSum_dichotomy j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
-      · rw [addTensorHom_inl_inl, ← hLL, ← hLL, addTensorHom_inl_inl, addTensorHom_inl_inl]
-      · rcases addSum_dichotomy j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
-        · rw [addTensorHom_inl_inr, ← hLL, ← hLR, addTensorHom_inl_inl, addTensorHom_inl_inr]
-        · rw [addTensorHom_inl_inr, ← hLL, ← hRR, addTensorHom_inl_inr]
-    · rcases addSum_dichotomy i23 with ⟨i2, rfl⟩ | ⟨i3, rfl⟩
-      · rcases addSum_dichotomy j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
-        · rw [addTensorHom_inr_inl, ← hLR, ← hLL, addTensorHom_inl_inl, addTensorHom_inr_inl]
-        · rcases addSum_dichotomy j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
-          · rw [addTensorHom_inr_inr, addTensorHom_inl_inl, ← hLR, ← hLR, addTensorHom_inl_inl, addTensorHom_inr_inr]
-          · rw [addTensorHom_inr_inr, addTensorHom_inl_inr, ← hLR, ← hRR, addTensorHom_inl_inr]
-      · rcases addSum_dichotomy j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
-        · rw [addTensorHom_inr_inl, ← hRR, ← hLL, addTensorHom_inr_inl]
-        · rcases addSum_dichotomy j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
-          · rw [addTensorHom_inr_inr, addTensorHom_inr_inl, ← hRR, ← hLR, addTensorHom_inr_inl]
-          · rw [addTensorHom_inr_inr, addTensorHom_inr_inr, ← hRR, ← hRR, addTensorHom_inr_inr]
+      rw [qm P Q, Nat.add_assoc]
+    rcases qN i with ⟨i1, rfl⟩ | ⟨i23, rfl⟩
+    · rcases qN j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
+      · rw [qH, ← hLL, ← hLL, qH, qH]
+      · rcases qN j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
+        · rw [qL, ← hLL, ← hLR, qH, qL]
+        · rw [qL, ← hLL, ← hRR, qL]
+    · rcases qN i23 with ⟨i2, rfl⟩ | ⟨i3, rfl⟩
+      · rcases qN j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
+        · rw [qP, ← hLR, ← hLL, qH, qP]
+        · rcases qN j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
+          · rw [qI, qH, ← hLR, ← hLR, qH, qI]
+          · rw [qI, qL, ← hLR, ← hRR, qL]
+      · rcases qN j with ⟨j1, rfl⟩ | ⟨j23, rfl⟩
+        · rw [qP, ← hRR, ← hLL, qP]
+        · rcases qN j23 with ⟨j2, rfl⟩ | ⟨j3, rfl⟩
+          · rw [qI, qP, ← hRR, ← hLR, qP]
+          · rw [qI, qI, ← hRR, ← hRR, qI]
   tensorHom_unit_left {A B} f := by
     funext i j
     dsimp [castHom]
-    have hi : (i : Fin (addDim (addTensorObj addUnit A))) = addInr (A := addUnit) i :=
+    have hi : (i : Fin (addDim (qK addUnit A))) = addInr (A := addUnit) i :=
       Fin.ext (Nat.zero_add i.1).symm
-    have hj : (j : Fin (addDim (addTensorObj addUnit B))) = addInr (A := addUnit) j :=
+    have hj : (j : Fin (addDim (qK addUnit B))) = addInr (A := addUnit) j :=
       Fin.ext (Nat.zero_add j.1).symm
-    exact (congrFun (congrArg (addTensorHom (fun x y : Fin (addDim addUnit) => decide (x = y)) f) hi) j).trans
-      ((congrArg (addTensorHom (fun x y : Fin (addDim addUnit) => decide (x = y)) f (addInr i)) hj).trans
-        (addTensorHom_inr_inr _ f i j))
+    exact (congrFun (congrArg (qU (fun x y : Fin (addDim addUnit) => decide (x = y)) f) hi) j).trans
+      ((congrArg (qU (fun x y : Fin (addDim addUnit) => decide (x = y)) f (addInr i)) hj).trans
+        (qI _ f i j))
   tensorHom_unit_right {A B} f := by
     funext i j
     dsimp [castHom]
-    have hi : (i : Fin (addDim (addTensorObj A addUnit))) = addInl (B := addUnit) i := Fin.ext rfl
-    have hj : (j : Fin (addDim (addTensorObj B addUnit))) = addInl (B := addUnit) j := Fin.ext rfl
-    exact (congrFun (congrArg (addTensorHom f (fun x y : Fin (addDim addUnit) => decide (x = y))) hi) j).trans
-      ((congrArg (addTensorHom f (fun x y : Fin (addDim addUnit) => decide (x = y)) (addInl i)) hj).trans
-        (addTensorHom_inl_inl f _ i j))
+    have hi : (i : Fin (addDim (qK A addUnit))) = addInl (B := addUnit) i := Fin.ext rfl
+    have hj : (j : Fin (addDim (qK B addUnit))) = addInl (B := addUnit) j := Fin.ext rfl
+    exact (congrFun (congrArg (qU f (fun x y : Fin (addDim addUnit) => decide (x = y))) hi) j).trans
+      ((congrArg (qU f (fun x y : Fin (addDim addUnit) => decide (x = y)) (addInl i)) hj).trans
+        (qH f _ i j))
   symm := addSymm
   symm_symm A B := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    rw [anyFin_addObj]
-    rcases addSum_dichotomy i with ⟨a1, rfl⟩ | ⟨b1, rfl⟩ <;>
-      rcases addSum_dichotomy k with ⟨a2, rfl⟩ | ⟨b2, rfl⟩
-    · simp only [addSymm_inl_inl, addSymm_inl_inr, addSymm_inr_inl,
+    rw [qY]
+    rcases qN i with ⟨a1, rfl⟩ | ⟨b1, rfl⟩ <;>
+      rcases qN k with ⟨a2, rfl⟩ | ⟨b2, rfl⟩
+    · simp only [qk, qg, qd,
         Bool.and_false, Bool.false_eq_true, exists_false, false_or,
         Bool.and_eq_true, decide_eq_true_eq]
-      exact ⟨fun ⟨a, h1, h2⟩ => congrArg addInl (h1.trans h2), fun h => ⟨a1, rfl, addInl_inj h⟩⟩
-    · simp only [addSymm_inl_inl, addSymm_inl_inr, addSymm_inr_inr,
+      exact ⟨fun ⟨a, h1, h2⟩ => congrArg addInl (h1.trans h2), fun h => ⟨a1, rfl, zv h⟩⟩
+    · simp only [qk, qg, qj,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false,
         decide_eq_true_eq]
-      exact ⟨False.elim, fun h => addInl_ne_addInr a1 b2 h⟩
-    · simp only [addSymm_inr_inl, addSymm_inr_inr, addSymm_inl_inl,
+      exact ⟨False.elim, fun h => qy a1 b2 h⟩
+    · simp only [qd, qj, qk,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false,
         decide_eq_true_eq]
-      exact ⟨False.elim, fun h => addInl_ne_addInr a2 b1 h.symm⟩
-    · simp only [addSymm_inr_inl, addSymm_inr_inr, addSymm_inl_inr,
+      exact ⟨False.elim, fun h => qy a2 b1 h.symm⟩
+    · simp only [qd, qj, qg,
         Bool.and_false, Bool.false_eq_true, exists_false, or_false,
         Bool.and_eq_true, decide_eq_true_eq]
-      exact ⟨fun ⟨b, h1, h2⟩ => congrArg addInr (h1.trans h2), fun h => ⟨b1, rfl, addInr_inj h⟩⟩
+      exact ⟨fun ⟨b, h1, h2⟩ => congrArg addInr (h1.trans h2), fun h => ⟨b1, rfl, zu h⟩⟩
   symm_nat f g := by
     funext i k
     apply Bool.eq_iff_iff.mpr
-    rw [anyFin_addObj, anyFin_addObj]
-    rcases addSum_dichotomy i with ⟨a, rfl⟩ | ⟨c, rfl⟩ <;>
-      rcases addSum_dichotomy k with ⟨d, rfl⟩ | ⟨b, rfl⟩
-    · simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, addSymm_inl_inl, addSymm_inl_inr,
-        addTensorHom_inr_inl, addSymm_inr_inl,
+    rw [qY, qY]
+    rcases qN i with ⟨a, rfl⟩ | ⟨c, rfl⟩ <;>
+      rcases qN k with ⟨d, rfl⟩ | ⟨b, rfl⟩
+    · simp only [qH, qL, qk, qg,
+        qP, qd,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false]
-    · simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, addSymm_inl_inl, addSymm_inl_inr,
-        addTensorHom_inr_inr, addSymm_inr_inr,
+    · simp only [qH, qL, qk, qg,
+        qI, qj,
         Bool.and_false, Bool.false_eq_true, exists_false, or_false, false_or,
         Bool.and_eq_true, decide_eq_true_eq]
       exact ⟨fun ⟨b', h1, h2⟩ => h2 ▸ ⟨a, rfl, h1⟩, fun ⟨a', h1, h2⟩ => h1 ▸ ⟨b, h2, rfl⟩⟩
-    · simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, addSymm_inr_inl, addSymm_inr_inr,
-        addTensorHom_inl_inl, addSymm_inl_inl,
+    · simp only [qP, qI, qd, qj,
+        qH, qk,
         Bool.and_false, Bool.false_eq_true, exists_false, or_false, false_or,
         Bool.and_eq_true, decide_eq_true_eq]
       exact ⟨fun ⟨d', h1, h2⟩ => h2 ▸ ⟨c, rfl, h1⟩, fun ⟨c', h1, h2⟩ => h1 ▸ ⟨d, h2, rfl⟩⟩
-    · simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, addSymm_inr_inl, addSymm_inr_inr,
-        addTensorHom_inl_inr, addSymm_inl_inr,
+    · simp only [qP, qI, qd, qj,
+        qL, qg,
         Bool.false_and, Bool.and_false, Bool.false_eq_true, exists_false, or_false]
   symm_unit_left A := by
     funext i j
     dsimp [castHom]
-    have hi : (i : Fin (addDim (addTensorObj addUnit A))) = addInr (A := addUnit) i :=
+    have hi : (i : Fin (addDim (qK addUnit A))) = addInr (A := addUnit) i :=
       Fin.ext (Nat.zero_add i.1).symm
-    have hj : (j : Fin (addDim (addTensorObj A addUnit))) = addInl (B := addUnit) j := Fin.ext rfl
+    have hj : (j : Fin (addDim (qK A addUnit))) = addInl (B := addUnit) j := Fin.ext rfl
     exact (congrFun (congrArg (addSymm addUnit A) hi) j).trans
-      ((congrArg (addSymm addUnit A (addInr i)) hj).trans (addSymm_inr_inl i j))
+      ((congrArg (addSymm addUnit A (addInr i)) hj).trans (qd i j))
   symm_tensor_right A B C := by
     funext i k
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    rw [anyFin_addObj]
+    rw [qY]
     have hLL : ∀ {P Q R : AddObj} (p : Fin (addDim P)),
-        addInl (B := R) (addInl (B := Q) p) = addInl (B := addTensorObj Q R) p := fun _ => Fin.ext rfl
+        addInl (B := R) (addInl (B := Q) p) = addInl (B := qK Q R) p := fun _ => Fin.ext rfl
     have hLR : ∀ {P Q R : AddObj} (q : Fin (addDim Q)),
         addInl (B := R) (addInr (A := P) q) = addInr (A := P) (addInl (B := R) q) := fun _ => Fin.ext rfl
     have hRR : ∀ {P Q R : AddObj} (r : Fin (addDim R)),
-        addInr (A := addTensorObj P Q) r = addInr (A := P) (addInr (A := Q) r) := by
+        addInr (A := qK P Q) r = addInr (A := P) (addInr (A := Q) r) := by
       intro P Q R r; apply Fin.ext; dsimp [addInr, finCast, finInr]
-      rw [addDim_tensor P Q, Nat.add_assoc]
+      rw [qm P Q, Nat.add_assoc]
     -- i : (A ⊕ B) ⊕ C, k : (B ⊕ C) ⊕ A
-    rcases addSum_dichotomy i with ⟨ab, rfl⟩ | ⟨c, rfl⟩
-    · rcases addSum_dichotomy ab with ⟨a, rfl⟩ | ⟨b, rfl⟩
-      · rcases addSum_dichotomy k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
-        · rcases addSum_dichotomy bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
-          · conv => rhs; rw [hLL, addSymm_inl_inl]
+    rcases qN i with ⟨ab, rfl⟩ | ⟨c, rfl⟩
+    · rcases qN ab with ⟨a, rfl⟩ | ⟨b, rfl⟩
+      · rcases qN k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
+        · rcases qN bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
+          · conv => rhs; rw [hLL, qk]
             simp only [Bool.false_eq_true, iff_false, not_or, not_exists]
             refine ⟨fun ba => ?_, fun c1 => ?_⟩
-            · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-              · rw [addTensorHom_inl_inl, addSymm_inl_inl, Bool.false_and]; exact Bool.false_ne_true
-              · rw [addTensorHom_inl_inl, addSymm_inl_inr, hLR, hLL, addTensorHom_inr_inl, Bool.and_false]
+            · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+              · rw [qH, qk, Bool.false_and]; exact Bool.false_ne_true
+              · rw [qH, qg, hLR, hLL, qP, Bool.and_false]
                 exact Bool.false_ne_true
-            · rw [addTensorHom_inl_inr, Bool.false_and]; exact Bool.false_ne_true
-          · conv => rhs; rw [hLL, addSymm_inl_inl]
+            · rw [qL, Bool.false_and]; exact Bool.false_ne_true
+          · conv => rhs; rw [hLL, qk]
             simp only [Bool.false_eq_true, iff_false, not_or, not_exists]
             refine ⟨fun ba => ?_, fun c1 => ?_⟩
-            · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-              · rw [addTensorHom_inl_inl, addSymm_inl_inl, Bool.false_and]; exact Bool.false_ne_true
-              · rw [addTensorHom_inl_inl, addSymm_inl_inr, hLR, hLR, addTensorHom_inr_inr, addSymm_inl_inl, Bool.and_false]
+            · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+              · rw [qH, qk, Bool.false_and]; exact Bool.false_ne_true
+              · rw [qH, qg, hLR, hLR, qI, qk, Bool.and_false]
                 exact Bool.false_ne_true
-            · rw [addTensorHom_inl_inr, Bool.false_and]; exact Bool.false_ne_true
-        · conv => rhs; rw [hLL, addSymm_inl_inr, decide_eq_true_eq]
+            · rw [qL, Bool.false_and]; exact Bool.false_ne_true
+        · conv => rhs; rw [hLL, qg, decide_eq_true_eq]
           constructor
           · rintro (⟨ba, hm⟩ | ⟨c1, hm⟩)
-            · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-              · rw [addTensorHom_inl_inl, addSymm_inl_inl, Bool.false_and] at hm
+            · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+              · rw [qH, qk, Bool.false_and] at hm
                 exact absurd hm Bool.false_ne_true
-              · rw [addTensorHom_inl_inl, addSymm_inl_inr, hLR, hRR, addTensorHom_inr_inr, addSymm_inl_inr,
+              · rw [qH, qg, hLR, hRR, qI, qg,
                   Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at hm
                 exact hm.1.trans hm.2
-            · rw [addTensorHom_inl_inr, Bool.false_and] at hm
+            · rw [qL, Bool.false_and] at hm
               exact absurd hm Bool.false_ne_true
           · rintro rfl
             refine Or.inl ⟨addInr a, ?_⟩
-            rw [addTensorHom_inl_inl, addSymm_inl_inr, hLR, hRR, addTensorHom_inr_inr, addSymm_inl_inr]
+            rw [qH, qg, hLR, hRR, qI, qg]
             simp only [decide_eq_true_eq, Bool.and_self]
-      · rcases addSum_dichotomy k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
-        · rcases addSum_dichotomy bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
-          · conv => rhs; rw [hLR, addSymm_inr_inl, decide_eq_true_eq]
+      · rcases qN k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
+        · rcases qN bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
+          · conv => rhs; rw [hLR, qd, decide_eq_true_eq]
             constructor
             · rintro (⟨ba, hm⟩ | ⟨c1, hm⟩)
-              · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-                · rw [addTensorHom_inl_inl, addSymm_inr_inl, hLL, hLL, addTensorHom_inl_inl,
+              · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+                · rw [qH, qd, hLL, hLL, qH,
                     Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at hm
                   exact congrArg addInl (hm.1.trans hm.2)
-                · rw [addTensorHom_inl_inl, addSymm_inr_inr, Bool.false_and] at hm
+                · rw [qH, qj, Bool.false_and] at hm
                   exact absurd hm Bool.false_ne_true
-              · rw [addTensorHom_inl_inr, Bool.false_and] at hm
+              · rw [qL, Bool.false_and] at hm
                 exact absurd hm Bool.false_ne_true
             · intro hbb
-              have hbb' : b = b' := addInl_inj hbb
+              have hbb' : b = b' := zv hbb
               subst hbb'
               refine Or.inl ⟨addInl b, ?_⟩
-              rw [addTensorHom_inl_inl, addSymm_inr_inl, hLL, hLL, addTensorHom_inl_inl]
+              rw [qH, qd, hLL, hLL, qH]
               simp only [decide_eq_true_eq, Bool.and_self]
-          · conv => rhs; rw [hLR, addSymm_inr_inl, decide_eq_true_eq]
+          · conv => rhs; rw [hLR, qd, decide_eq_true_eq]
             constructor
             · rintro (⟨ba, hm⟩ | ⟨c1, hm⟩)
-              · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-                · rw [addTensorHom_inl_inl, addSymm_inr_inl, hLL, hLR, addTensorHom_inl_inr, Bool.and_false] at hm
+              · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+                · rw [qH, qd, hLL, hLR, qL, Bool.and_false] at hm
                   exact absurd hm Bool.false_ne_true
-                · rw [addTensorHom_inl_inl, addSymm_inr_inr, Bool.false_and] at hm
+                · rw [qH, qj, Bool.false_and] at hm
                   exact absurd hm Bool.false_ne_true
-              · rw [addTensorHom_inl_inr, Bool.false_and] at hm
+              · rw [qL, Bool.false_and] at hm
                 exact absurd hm Bool.false_ne_true
-            · intro h; exact absurd h (addInl_ne_addInr b c')
-        · conv => rhs; rw [hLR, addSymm_inr_inr]
+            · intro h; exact absurd h (qy b c')
+        · conv => rhs; rw [hLR, qj]
           simp only [Bool.false_eq_true, iff_false, not_or, not_exists]
           refine ⟨fun ba => ?_, fun c1 => ?_⟩
-          · rcases addSum_dichotomy ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
-            · rw [addTensorHom_inl_inl, addSymm_inr_inl, hLL, hRR, addTensorHom_inl_inr, Bool.and_false]
+          · rcases qN ba with ⟨b1, rfl⟩ | ⟨a1, rfl⟩
+            · rw [qH, qd, hLL, hRR, qL, Bool.and_false]
               exact Bool.false_ne_true
-            · rw [addTensorHom_inl_inl, addSymm_inr_inr, Bool.false_and]
+            · rw [qH, qj, Bool.false_and]
               exact Bool.false_ne_true
-          · rw [addTensorHom_inl_inr, Bool.false_and]; exact Bool.false_ne_true
-    · rcases addSum_dichotomy k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
-      · rcases addSum_dichotomy bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
-        · conv => rhs; rw [hRR, addSymm_inr_inl, decide_eq_true_eq]
+          · rw [qL, Bool.false_and]; exact Bool.false_ne_true
+    · rcases qN k with ⟨bc', rfl⟩ | ⟨a', rfl⟩
+      · rcases qN bc' with ⟨b', rfl⟩ | ⟨c', rfl⟩
+        · conv => rhs; rw [hRR, qd, decide_eq_true_eq]
           constructor
           · rintro (⟨ba, hm⟩ | ⟨c1, hm⟩)
-            · rw [addTensorHom_inr_inl, Bool.false_and] at hm
+            · rw [qP, Bool.false_and] at hm
               exact absurd hm Bool.false_ne_true
-            · rw [addTensorHom_inr_inr, hRR, hLL, addTensorHom_inr_inl, Bool.and_false] at hm
+            · rw [qI, hRR, hLL, qP, Bool.and_false] at hm
               exact absurd hm Bool.false_ne_true
-          · intro h; exact absurd h.symm (addInl_ne_addInr b' c)
-        · conv => rhs; rw [hRR, addSymm_inr_inl, decide_eq_true_eq]
+          · intro h; exact absurd h.symm (qy b' c)
+        · conv => rhs; rw [hRR, qd, decide_eq_true_eq]
           constructor
           · rintro (⟨ba, hm⟩ | ⟨c1, hm⟩)
-            · rw [addTensorHom_inr_inl, Bool.false_and] at hm
+            · rw [qP, Bool.false_and] at hm
               exact absurd hm Bool.false_ne_true
-            · rw [addTensorHom_inr_inr, hRR, hLR, addTensorHom_inr_inr, addSymm_inr_inl,
+            · rw [qI, hRR, hLR, qI, qd,
                 Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at hm
               exact congrArg addInr (hm.1.trans hm.2)
           · intro hcc
-            have hcc' : c = c' := addInr_inj hcc
+            have hcc' : c = c' := zu hcc
             subst hcc'
             refine Or.inr ⟨c, ?_⟩
-            rw [addTensorHom_inr_inr, hRR, hLR, addTensorHom_inr_inr, addSymm_inr_inl]
+            rw [qI, hRR, hLR, qI, qd]
             simp only [decide_eq_true_eq, Bool.and_self]
-      · conv => rhs; rw [hRR, addSymm_inr_inr]
+      · conv => rhs; rw [hRR, qj]
         simp only [Bool.false_eq_true, iff_false, not_or, not_exists]
         refine ⟨fun ba => ?_, fun c1 => ?_⟩
-        · rw [addTensorHom_inr_inl, Bool.false_and]; exact Bool.false_ne_true
-        · rw [addTensorHom_inr_inr, hRR, hRR, addTensorHom_inr_inr, addSymm_inr_inr, Bool.and_false]
+        · rw [qP, Bool.false_and]; exact Bool.false_ne_true
+        · rw [qI, hRR, hRR, qI, qj, Bool.and_false]
           exact Bool.false_ne_true
-  trace f := matAddTrace f
+  trace f := zY f
   trace_tight_left {A B C U} g f := by
     funext a c
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true]
-    have hComp : ∀ (x : Fin (addDim (addTensorObj A U))) (y : Fin (addDim (addTensorObj C U))),
-        anyFin (addDim (addTensorObj B U)) (fun z => f x z && addTensorHom g (fun i j => decide (i = j)) z y) = true ↔
-        (∃ b : Fin (addDim B), f x (addInl b) = true ∧ addTensorHom g (fun i j => decide (i = j)) (addInl b) y = true) ∨
-        (∃ u : Fin (addDim U), f x (addInr u) = true ∧ addTensorHom g (fun i j => decide (i = j)) (addInr u) y = true) := by
-      intro x y; rw [anyFin_addObj]; simp only [Bool.and_eq_true]
-    have hUU : (fun u1 u2 => anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInr u1) z && addTensorHom g (fun i j => decide (i = j)) z (addInr u2))) =
+    rw [qQ]
+    have hComp : ∀ (x : Fin (addDim (qK A U))) (y : Fin (addDim (qK C U))),
+        anyFin (addDim (qK B U)) (fun z => f x z && qU g (fun i j => decide (i = j)) z y) = true ↔
+        (∃ b : Fin (addDim B), f x (addInl b) = true ∧ qU g (fun i j => decide (i = j)) (addInl b) y = true) ∨
+        (∃ u : Fin (addDim U), f x (addInr u) = true ∧ qU g (fun i j => decide (i = j)) (addInr u) y = true) := by
+      intro x y; rw [qY]; simp only [Bool.and_eq_true]
+    have hUU : (fun u1 u2 => anyFin (addDim (qK B U))
+        (fun z => f (addInr u1) z && qU g (fun i j => decide (i = j)) z (addInr u2))) =
         (fun u1 u2 => f (addInr u1) (addInr u2)) := by
       funext u1 u2; apply Bool.eq_iff_iff.mpr; rw [hComp]
-      simp only [addTensorHom_inl_inr, addTensorHom_inr_inr, Bool.false_eq_true, and_false,
+      simp only [qL, qI, Bool.false_eq_true, and_false,
         exists_false, false_or, decide_eq_true_eq]
       exact ⟨fun ⟨u, hf, hu⟩ => hu ▸ hf, fun hf => ⟨u2, hf, rfl⟩⟩
-    have hAU : ∀ u1, anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInl a) z && addTensorHom g (fun i j => decide (i = j)) z (addInr u1)) = true ↔
+    have hAU : ∀ u1, anyFin (addDim (qK B U))
+        (fun z => f (addInl a) z && qU g (fun i j => decide (i = j)) z (addInr u1)) = true ↔
         f (addInl a) (addInr u1) = true := by
       intro u1; rw [hComp]
-      simp only [addTensorHom_inl_inr, addTensorHom_inr_inr, Bool.false_eq_true, and_false,
+      simp only [qL, qI, Bool.false_eq_true, and_false,
         exists_false, false_or, decide_eq_true_eq]
       exact ⟨fun ⟨u, hf, hu⟩ => hu ▸ hf, fun hf => ⟨u1, hf, rfl⟩⟩
-    have hAA : anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInl a) z && addTensorHom g (fun i j => decide (i = j)) z (addInl c)) = true ↔
+    have hAA : anyFin (addDim (qK B U))
+        (fun z => f (addInl a) z && qU g (fun i j => decide (i = j)) z (addInl c)) = true ↔
         ∃ b : Fin (addDim B), f (addInl a) (addInl b) = true ∧ g b c = true := by
       rw [hComp]
-      simp only [addTensorHom_inl_inl, addTensorHom_inr_inl, Bool.false_eq_true, and_false,
+      simp only [qH, qP, Bool.false_eq_true, and_false,
         exists_false, or_false]
-    have hUA : ∀ u2, anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInr u2) z && addTensorHom g (fun i j => decide (i = j)) z (addInl c)) = true ↔
+    have hUA : ∀ u2, anyFin (addDim (qK B U))
+        (fun z => f (addInr u2) z && qU g (fun i j => decide (i = j)) z (addInl c)) = true ↔
         ∃ b : Fin (addDim B), f (addInr u2) (addInl b) = true ∧ g b c = true := by
       intro u2; rw [hComp]
-      simp only [addTensorHom_inl_inl, addTensorHom_inr_inl, Bool.false_eq_true, and_false,
+      simp only [qH, qP, Bool.false_eq_true, and_false,
         exists_false, or_false]
-    rw [hUU, hAA, anyFin_eq_true]
-    simp only [hAU, hUA, Bool.and_eq_true, matAddTrace_eq_true]
+    rw [hUU, hAA, qT]
+    simp only [hAU, hUA, Bool.and_eq_true, qQ]
     constructor
     · rintro (⟨b, hf, hg⟩ | ⟨u1, u2, hf1, hr, ⟨b, hf2, hg⟩⟩)
       · exact ⟨b, Or.inl hf, hg⟩
@@ -4077,40 +4077,40 @@ abbrev MatBoolAdd : StrictTracedSMC where
   trace_tight_right {A B C U} f h := by
     funext a c
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true]
-    have hComp : ∀ (x : Fin (addDim (addTensorObj A U))) (y : Fin (addDim (addTensorObj C U))),
-        anyFin (addDim (addTensorObj B U)) (fun z => addTensorHom h (fun i j => decide (i = j)) x z && f z y) = true ↔
-        (∃ b : Fin (addDim B), addTensorHom h (fun i j => decide (i = j)) x (addInl b) = true ∧ f (addInl b) y = true) ∨
-        (∃ u : Fin (addDim U), addTensorHom h (fun i j => decide (i = j)) x (addInr u) = true ∧ f (addInr u) y = true) := by
-      intro x y; rw [anyFin_addObj]; simp only [Bool.and_eq_true]
-    have hUU : (fun u1 u2 => anyFin (addDim (addTensorObj B U))
-        (fun z => addTensorHom h (fun i j => decide (i = j)) (addInr u1) z && f z (addInr u2))) =
+    rw [qQ]
+    have hComp : ∀ (x : Fin (addDim (qK A U))) (y : Fin (addDim (qK C U))),
+        anyFin (addDim (qK B U)) (fun z => qU h (fun i j => decide (i = j)) x z && f z y) = true ↔
+        (∃ b : Fin (addDim B), qU h (fun i j => decide (i = j)) x (addInl b) = true ∧ f (addInl b) y = true) ∨
+        (∃ u : Fin (addDim U), qU h (fun i j => decide (i = j)) x (addInr u) = true ∧ f (addInr u) y = true) := by
+      intro x y; rw [qY]; simp only [Bool.and_eq_true]
+    have hUU : (fun u1 u2 => anyFin (addDim (qK B U))
+        (fun z => qU h (fun i j => decide (i = j)) (addInr u1) z && f z (addInr u2))) =
         (fun u1 u2 => f (addInr u1) (addInr u2)) := by
       funext u1 u2; apply Bool.eq_iff_iff.mpr; rw [hComp]
-      simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, Bool.false_eq_true, false_and,
+      simp only [qP, qI, Bool.false_eq_true, false_and,
         exists_false, false_or, decide_eq_true_eq]
       exact ⟨fun ⟨u, hu, hf⟩ => hu ▸ hf, fun hf => ⟨u1, rfl, hf⟩⟩
-    have hUA : ∀ u2, anyFin (addDim (addTensorObj B U))
-        (fun z => addTensorHom h (fun i j => decide (i = j)) (addInr u2) z && f z (addInl c)) = true ↔
+    have hUA : ∀ u2, anyFin (addDim (qK B U))
+        (fun z => qU h (fun i j => decide (i = j)) (addInr u2) z && f z (addInl c)) = true ↔
         f (addInr u2) (addInl c) = true := by
       intro u2; rw [hComp]
-      simp only [addTensorHom_inr_inl, addTensorHom_inr_inr, Bool.false_eq_true, false_and,
+      simp only [qP, qI, Bool.false_eq_true, false_and,
         exists_false, false_or, decide_eq_true_eq]
       exact ⟨fun ⟨u, hu, hf⟩ => hu ▸ hf, fun hf => ⟨u2, rfl, hf⟩⟩
-    have hAA : anyFin (addDim (addTensorObj B U))
-        (fun z => addTensorHom h (fun i j => decide (i = j)) (addInl a) z && f z (addInl c)) = true ↔
+    have hAA : anyFin (addDim (qK B U))
+        (fun z => qU h (fun i j => decide (i = j)) (addInl a) z && f z (addInl c)) = true ↔
         ∃ b : Fin (addDim B), h a b = true ∧ f (addInl b) (addInl c) = true := by
       rw [hComp]
-      simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, Bool.false_eq_true, false_and,
+      simp only [qH, qL, Bool.false_eq_true, false_and,
         exists_false, or_false]
-    have hAU : ∀ u1, anyFin (addDim (addTensorObj B U))
-        (fun z => addTensorHom h (fun i j => decide (i = j)) (addInl a) z && f z (addInr u1)) = true ↔
+    have hAU : ∀ u1, anyFin (addDim (qK B U))
+        (fun z => qU h (fun i j => decide (i = j)) (addInl a) z && f z (addInr u1)) = true ↔
         ∃ b : Fin (addDim B), h a b = true ∧ f (addInl b) (addInr u1) = true := by
       intro u1; rw [hComp]
-      simp only [addTensorHom_inl_inl, addTensorHom_inl_inr, Bool.false_eq_true, false_and,
+      simp only [qH, qL, Bool.false_eq_true, false_and,
         exists_false, or_false]
-    rw [hUU, hAA, anyFin_eq_true]
-    simp only [hAU, hUA, Bool.and_eq_true, matAddTrace_eq_true]
+    rw [hUU, hAA, qT]
+    simp only [hAU, hUA, Bool.and_eq_true, qQ]
     constructor
     · rintro (⟨b, hh, hf⟩ | ⟨u1, u2, ⟨b, hh, hf1⟩, hr, hf2⟩)
       · exact ⟨b, hh, Or.inl hf⟩
@@ -4121,59 +4121,59 @@ abbrev MatBoolAdd : StrictTracedSMC where
   trace_slide {A B U V} f k := by
     funext a b
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true, matAddTrace_eq_true]
+    rw [qQ, qQ]
     let RV : Fin (addDim V) → Fin (addDim V) → Bool :=
-      fun v1 v2 => anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInr v1) z && addTensorHom (fun i j => decide (i = j)) k z (addInr v2))
+      fun v1 v2 => anyFin (addDim (qK B U))
+        (fun z => f (addInr v1) z && qU (fun i j => decide (i = j)) k z (addInr v2))
     let RU : Fin (addDim U) → Fin (addDim U) → Bool :=
-      fun u1 u2 => anyFin (addDim (addTensorObj A V))
-        (fun z => addTensorHom (fun i j => decide (i = j)) k (addInr u1) z && f z (addInr u2))
+      fun u1 u2 => anyFin (addDim (qK A V))
+        (fun z => qU (fun i j => decide (i = j)) k (addInr u1) z && f z (addInr u2))
     have hRV : ∀ v1 v2, RV v1 v2 = true ↔ ∃ u, f (addInr v1) (addInr u) = true ∧ k u v2 = true := by
-      intro v1 v2; dsimp [RV]; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inr, addTensorHom_inr_inr, Bool.false_eq_true,
+      intro v1 v2; dsimp [RV]; rw [qY]
+      simp only [Bool.and_eq_true, qL, qI, Bool.false_eq_true,
         and_false, exists_false, false_or]
     have hRU : ∀ u1 u2, RU u1 u2 = true ↔ ∃ v, k u1 v = true ∧ f (addInr v) (addInr u2) = true := by
-      intro u1 u2; dsimp [RU]; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inr_inl, addTensorHom_inr_inr, Bool.false_eq_true,
+      intro u1 u2; dsimp [RU]; rw [qY]
+      simp only [Bool.and_eq_true, qP, qI, Bool.false_eq_true,
         false_and, exists_false, false_or]
-    have hL_AA : anyFin (addDim (addTensorObj A V))
-        (fun z => addTensorHom (fun i j => decide (i = j)) k (addInl a) z && f z (addInl b)) = true ↔
+    have hL_AA : anyFin (addDim (qK A V))
+        (fun z => qU (fun i j => decide (i = j)) k (addInl a) z && f z (addInl b)) = true ↔
         f (addInl a) (addInl b) = true := by
-      rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inl, addTensorHom_inl_inr, Bool.false_eq_true,
+      rw [qY]
+      simp only [Bool.and_eq_true, qH, qL, Bool.false_eq_true,
         false_and, exists_false, or_false, decide_eq_true_eq]
       exact ⟨fun ⟨a', ha', hf⟩ => ha' ▸ hf, fun hf => ⟨a, rfl, hf⟩⟩
-    have hR_AA : anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInl a) z && addTensorHom (fun i j => decide (i = j)) k z (addInl b)) = true ↔
+    have hR_AA : anyFin (addDim (qK B U))
+        (fun z => f (addInl a) z && qU (fun i j => decide (i = j)) k z (addInl b)) = true ↔
         f (addInl a) (addInl b) = true := by
-      rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inl, addTensorHom_inr_inl, Bool.false_eq_true,
+      rw [qY]
+      simp only [Bool.and_eq_true, qH, qP, Bool.false_eq_true,
         and_false, exists_false, or_false, decide_eq_true_eq]
       exact ⟨fun ⟨b', hf, hb'⟩ => hb' ▸ hf, fun hf => ⟨b, hf, rfl⟩⟩
-    have hL_AU : ∀ u1, anyFin (addDim (addTensorObj A V))
-        (fun z => addTensorHom (fun i j => decide (i = j)) k (addInl a) z && f z (addInr u1)) = true ↔
+    have hL_AU : ∀ u1, anyFin (addDim (qK A V))
+        (fun z => qU (fun i j => decide (i = j)) k (addInl a) z && f z (addInr u1)) = true ↔
         f (addInl a) (addInr u1) = true := by
-      intro u1; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inl, addTensorHom_inl_inr, Bool.false_eq_true,
+      intro u1; rw [qY]
+      simp only [Bool.and_eq_true, qH, qL, Bool.false_eq_true,
         false_and, exists_false, or_false, decide_eq_true_eq]
       exact ⟨fun ⟨a', ha', hf⟩ => ha' ▸ hf, fun hf => ⟨a, rfl, hf⟩⟩
-    have hL_UB : ∀ u2, anyFin (addDim (addTensorObj A V))
-        (fun z => addTensorHom (fun i j => decide (i = j)) k (addInr u2) z && f z (addInl b)) = true ↔
+    have hL_UB : ∀ u2, anyFin (addDim (qK A V))
+        (fun z => qU (fun i j => decide (i = j)) k (addInr u2) z && f z (addInl b)) = true ↔
         ∃ v2, k u2 v2 = true ∧ f (addInr v2) (addInl b) = true := by
-      intro u2; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inr_inl, addTensorHom_inr_inr, Bool.false_eq_true,
+      intro u2; rw [qY]
+      simp only [Bool.and_eq_true, qP, qI, Bool.false_eq_true,
         false_and, exists_false, false_or]
-    have hR_AV : ∀ v1, anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInl a) z && addTensorHom (fun i j => decide (i = j)) k z (addInr v1)) = true ↔
+    have hR_AV : ∀ v1, anyFin (addDim (qK B U))
+        (fun z => f (addInl a) z && qU (fun i j => decide (i = j)) k z (addInr v1)) = true ↔
         ∃ u1, f (addInl a) (addInr u1) = true ∧ k u1 v1 = true := by
-      intro v1; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inr, addTensorHom_inr_inr, Bool.false_eq_true,
+      intro v1; rw [qY]
+      simp only [Bool.and_eq_true, qL, qI, Bool.false_eq_true,
         and_false, exists_false, false_or]
-    have hR_VB : ∀ v2, anyFin (addDim (addTensorObj B U))
-        (fun z => f (addInr v2) z && addTensorHom (fun i j => decide (i = j)) k z (addInl b)) = true ↔
+    have hR_VB : ∀ v2, anyFin (addDim (qK B U))
+        (fun z => f (addInr v2) z && qU (fun i j => decide (i = j)) k z (addInl b)) = true ↔
         f (addInr v2) (addInl b) = true := by
-      intro v2; rw [anyFin_addObj]
-      simp only [Bool.and_eq_true, addTensorHom_inl_inl, addTensorHom_inr_inl, Bool.false_eq_true,
+      intro v2; rw [qY]
+      simp only [Bool.and_eq_true, qH, qP, Bool.false_eq_true,
         and_false, exists_false, or_false, decide_eq_true_eq]
       exact ⟨fun ⟨b', hf, hb'⟩ => hb' ▸ hf, fun hf => ⟨b, hf, rfl⟩⟩
     have hShift1 : ∀ {v1 v2}, ReachProp RV v1 v2 → ∀ u1, k u1 v1 = true →
@@ -4211,7 +4211,7 @@ abbrev MatBoolAdd : StrictTracedSMC where
     funext a b
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true]
+    rw [qQ]
     have ha : addInl (B := addUnit) a = a := Fin.ext rfl
     have hb : addInl (B := addUnit) b = b := Fin.ext rfl
     rw [ha, hb]
@@ -4220,24 +4220,24 @@ abbrev MatBoolAdd : StrictTracedSMC where
     funext a b
     dsimp [castHom]
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true, matAddTrace_eq_true]
+    rw [qQ, qQ]
     have hLL : ∀ {P Q R : AddObj} (p : Fin (addDim P)),
-        addInl (B := R) (addInl (B := Q) p) = addInl (B := addTensorObj Q R) p := fun _ => Fin.ext rfl
+        addInl (B := R) (addInl (B := Q) p) = addInl (B := qK Q R) p := fun _ => Fin.ext rfl
     have hLR : ∀ {P Q R : AddObj} (q : Fin (addDim Q)),
         addInl (B := R) (addInr (A := P) q) = addInr (A := P) (addInl (B := R) q) := fun _ => Fin.ext rfl
     have hRR : ∀ {P Q R : AddObj} (r : Fin (addDim R)),
-        addInr (A := addTensorObj P Q) r = addInr (A := P) (addInr (A := Q) r) := by
+        addInr (A := qK P Q) r = addInr (A := P) (addInr (A := Q) r) := by
       intro P Q R r; apply Fin.ext; dsimp [addInr, finCast, finInr]
-      rw [addDim_tensor P Q, Nat.add_assoc]
+      rw [qm P Q, Nat.add_assoc]
     -- `f'` is `f` viewed with domain `(A ⊕ U) ⊕ V → (B ⊕ U) ⊕ V` (definitionally equal)
-    let f' : Fin (addDim (addTensorObj (addTensorObj A U) V)) →
-             Fin (addDim (addTensorObj (addTensorObj B U) V)) → Bool := f
-    let RUV : Fin (addDim (addTensorObj U V)) → Fin (addDim (addTensorObj U V)) → Bool :=
+    let f' : Fin (addDim (qK (qK A U) V)) →
+             Fin (addDim (qK (qK B U) V)) → Bool := f
+    let RUV : Fin (addDim (qK U V)) → Fin (addDim (qK U V)) → Bool :=
       fun x y => f (addInr x) (addInr y)
     let RV : Fin (addDim V) → Fin (addDim V) → Bool :=
       fun v1 v2 => f' (addInr v1) (addInr v2)
     let RU : Fin (addDim U) → Fin (addDim U) → Bool :=
-      fun u1 u2 => matAddTrace f' (addInr u1) (addInr u2)
+      fun u1 u2 => zY f' (addInr u1) (addInr u2)
     have hRV_to_RUV : ∀ {v1 v2}, ReachProp RV v1 v2 → ReachProp RUV (addInr v1) (addInr v2) := by
       intro v1 v2 hr
       induction hr with
@@ -4248,13 +4248,13 @@ abbrev MatBoolAdd : StrictTracedSMC where
       induction hr with
       | refl => exact ReachProp.refl (addInl u1)
       | @step um u2 _ hstep ih =>
-        have hs := (matAddTrace_eq_true f' (addInr um) (addInr u2)).mp hstep
+        have hs := (qQ f' (addInr um) (addInr u2)).mp hstep
         rcases hs with hdir | ⟨v1, v2, hv1, hrv, hv2⟩
         · exact ReachProp.step ih (by dsimp [RUV]; rw [← hLR, ← hLR]; exact hdir)
         · exact ReachProp.step
             (ReachProp.trans (ReachProp.step ih (by dsimp [RUV]; rw [← hLR, ← hRR]; exact hv1)) (hRV_to_RUV hrv))
             (by dsimp [RUV]; rw [← hRR, ← hLR]; exact hv2)
-    have hDecomp : ∀ {x y : Fin (addDim (addTensorObj U V))}, ReachProp RUV x y →
+    have hDecomp : ∀ {x y : Fin (addDim (qK U V))}, ReachProp RUV x y →
         (∀ u1 u2, x = addInl u1 → y = addInl u2 → ReachProp RU u1 u2) ∧
         (∀ u1 v2, x = addInl u1 → y = addInr v2 →
           ∃ u2 v1, ReachProp RU u1 u2 ∧ f' (addInl (addInr u2)) (addInr v1) = true ∧ ReachProp RV v1 v2) ∧
@@ -4268,23 +4268,23 @@ abbrev MatBoolAdd : StrictTracedSMC where
       induction hr with
       | refl =>
         refine ⟨fun u1 u2 h1 h2 => ?_, fun u1 v2 h1 h2 => ?_, fun v1 u2 h1 h2 => ?_, fun v1 v2 h1 h2 => ?_⟩
-        · rw [addInl_inj (h1.symm.trans h2)]; exact ReachProp.refl u2
-        · exact absurd (h1.symm.trans h2) (addInl_ne_addInr u1 v2)
-        · exact absurd (h2.symm.trans h1) (addInl_ne_addInr u2 v1)
-        · left; rw [addInr_inj (h1.symm.trans h2)]; exact ReachProp.refl v2
+        · rw [zv (h1.symm.trans h2)]; exact ReachProp.refl u2
+        · exact absurd (h1.symm.trans h2) (qy u1 v2)
+        · exact absurd (h2.symm.trans h1) (qy u2 v1)
+        · left; rw [zu (h1.symm.trans h2)]; exact ReachProp.refl v2
       | @step m y _ hmy ih =>
         rcases ih with ⟨ihLL, ihLR, ihRL, ihRR⟩
-        rcases addSum_dichotomy m with ⟨um, rfl⟩ | ⟨vm, rfl⟩
+        rcases qN m with ⟨um, rfl⟩ | ⟨vm, rfl⟩
         · refine ⟨fun u1 u2 hx hy => ?_, fun u1 v2 hx hy => ?_, fun v1 u2 hx hy => ?_, fun v1 v2 hx hy => ?_⟩
           · subst hy
-            have hstep : RU um u2 = true := (matAddTrace_eq_true f' (addInr um) (addInr u2)).mpr
+            have hstep : RU um u2 = true := (qQ f' (addInr um) (addInr u2)).mpr
               (Or.inl (by dsimp [f']; rw [hLR, hLR]; exact hmy))
             exact ReachProp.step (ihLL u1 um hx rfl) hstep
           · subst hy
             exact ⟨um, v2, ihLL u1 um hx rfl, by dsimp [f']; rw [hLR, hRR]; exact hmy, ReachProp.refl v2⟩
           · subst hy
             rcases ihRL v1 um hx rfl with ⟨va, ua, hva, hfa, hua⟩
-            have hstep : RU um u2 = true := (matAddTrace_eq_true f' (addInr um) (addInr u2)).mpr
+            have hstep : RU um u2 = true := (qQ f' (addInr um) (addInr u2)).mpr
               (Or.inl (by dsimp [f']; rw [hLR, hLR]; exact hmy))
             exact ⟨va, ua, hva, hfa, ReachProp.step hua hstep⟩
           · subst hy
@@ -4293,7 +4293,7 @@ abbrev MatBoolAdd : StrictTracedSMC where
         · refine ⟨fun u1 u2 hx hy => ?_, fun u1 v2 hx hy => ?_, fun v1 u2 hx hy => ?_, fun v1 v2 hx hy => ?_⟩
           · subst hy
             rcases ihLR u1 vm hx rfl with ⟨ua, va, hua, hfa, hva⟩
-            have hstep : RU ua u2 = true := (matAddTrace_eq_true f' (addInr ua) (addInr u2)).mpr
+            have hstep : RU ua u2 = true := (qQ f' (addInr ua) (addInr u2)).mpr
               (Or.inr ⟨va, vm, hfa, hva, by dsimp [f']; rw [hRR, hLR]; exact hmy⟩)
             exact ReachProp.step hua hstep
           · subst hy
@@ -4302,7 +4302,7 @@ abbrev MatBoolAdd : StrictTracedSMC where
           · subst hy
             rcases ihRR v1 vm hx rfl with hrv | ⟨v1', ua, ub, v2', hv1, hf1, hu, hf2, hv2⟩
             · exact ⟨vm, u2, hrv, by dsimp [f']; rw [hRR, hLR]; exact hmy, ReachProp.refl u2⟩
-            · have hstep : RU ub u2 = true := (matAddTrace_eq_true f' (addInr ub) (addInr u2)).mpr
+            · have hstep : RU ub u2 = true := (qQ f' (addInr ub) (addInr u2)).mpr
                 (Or.inr ⟨v2', vm, hf2, hv2, by dsimp [f']; rw [hRR, hLR]; exact hmy⟩)
               exact ⟨v1', ua, hv1, hf1, ReachProp.step hu hstep⟩
           · subst hy
@@ -4312,39 +4312,39 @@ abbrev MatBoolAdd : StrictTracedSMC where
     constructor
     · -- LHS `Tr^(U+V)(f)` → RHS `Tr^U(Tr^V(f'))`
       rintro (hdir | ⟨x, y, hx, hxy, hy⟩)
-      · exact Or.inl ((matAddTrace_eq_true f' (addInl a) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLL]; exact hdir)))
+      · exact Or.inl ((qQ f' (addInl a) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLL]; exact hdir)))
       · rcases hDecomp hxy with ⟨hLL', hLR', hRL', hRR'⟩
-        rcases addSum_dichotomy x with ⟨u1, rfl⟩ | ⟨v1, rfl⟩ <;>
-          rcases addSum_dichotomy y with ⟨u2, rfl⟩ | ⟨v2, rfl⟩
+        rcases qN x with ⟨u1, rfl⟩ | ⟨v1, rfl⟩ <;>
+          rcases qN y with ⟨u2, rfl⟩ | ⟨v2, rfl⟩
         · exact Or.inr ⟨u1, u2,
-            (matAddTrace_eq_true f' (addInl a) (addInr u1)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLR]; exact hx)),
+            (qQ f' (addInl a) (addInr u1)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLR]; exact hx)),
             hLL' u1 u2 rfl rfl,
-            (matAddTrace_eq_true f' (addInr u2) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLR, hLL]; exact hy))⟩
+            (qQ f' (addInr u2) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLR, hLL]; exact hy))⟩
         · rcases hLR' u1 v2 rfl rfl with ⟨u2, v1, hru, hf1, hrv⟩
           exact Or.inr ⟨u1, u2,
-            (matAddTrace_eq_true f' (addInl a) (addInr u1)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLR]; exact hx)),
+            (qQ f' (addInl a) (addInr u1)).mpr (Or.inl (by dsimp [f']; rw [hLL, hLR]; exact hx)),
             hru,
-            (matAddTrace_eq_true f' (addInr u2) (addInl b)).mpr (Or.inr ⟨v1, v2, hf1, hrv, by dsimp [f']; rw [hRR, hLL]; exact hy⟩)⟩
+            (qQ f' (addInr u2) (addInl b)).mpr (Or.inr ⟨v1, v2, hf1, hrv, by dsimp [f']; rw [hRR, hLL]; exact hy⟩)⟩
         · rcases hRL' v1 u2 rfl rfl with ⟨v2, u1, hrv, hf1, hru⟩
           exact Or.inr ⟨u1, u2,
-            (matAddTrace_eq_true f' (addInl a) (addInr u1)).mpr (Or.inr ⟨v1, v2, by dsimp [f']; rw [hLL, hRR]; exact hx, hrv, hf1⟩),
+            (qQ f' (addInl a) (addInr u1)).mpr (Or.inr ⟨v1, v2, by dsimp [f']; rw [hLL, hRR]; exact hx, hrv, hf1⟩),
             hru,
-            (matAddTrace_eq_true f' (addInr u2) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLR, hLL]; exact hy))⟩
+            (qQ f' (addInr u2) (addInl b)).mpr (Or.inl (by dsimp [f']; rw [hLR, hLL]; exact hy))⟩
         · rcases hRR' v1 v2 rfl rfl with hrv | ⟨v1', u1, u2, v2', hv1, hf1, hru, hf2, hv2⟩
-          · exact Or.inl ((matAddTrace_eq_true f' (addInl a) (addInl b)).mpr
+          · exact Or.inl ((qQ f' (addInl a) (addInl b)).mpr
               (Or.inr ⟨v1, v2, by dsimp [f']; rw [hLL, hRR]; exact hx, hrv, by dsimp [f']; rw [hRR, hLL]; exact hy⟩))
           · exact Or.inr ⟨u1, u2,
-              (matAddTrace_eq_true f' (addInl a) (addInr u1)).mpr (Or.inr ⟨v1, v1', by dsimp [f']; rw [hLL, hRR]; exact hx, hv1, hf1⟩),
+              (qQ f' (addInl a) (addInr u1)).mpr (Or.inr ⟨v1, v1', by dsimp [f']; rw [hLL, hRR]; exact hx, hv1, hf1⟩),
               hru,
-              (matAddTrace_eq_true f' (addInr u2) (addInl b)).mpr (Or.inr ⟨v2', v2, hf2, hv2, by dsimp [f']; rw [hRR, hLL]; exact hy⟩)⟩
+              (qQ f' (addInr u2) (addInl b)).mpr (Or.inr ⟨v2', v2, hf2, hv2, by dsimp [f']; rw [hRR, hLL]; exact hy⟩)⟩
     · -- RHS `Tr^U(Tr^V(f'))` → LHS `Tr^(U+V)(f)`
       rintro (h | ⟨u1, u2, h1, hru, h2⟩)
-      · replace h := (matAddTrace_eq_true f' (addInl a) (addInl b)).mp h
+      · replace h := (qQ f' (addInl a) (addInl b)).mp h
         rcases h with hdir | ⟨v1, v2, hv1, hrv, hv2⟩
         · exact Or.inl (by rw [← hLL, ← hLL]; exact hdir)
         · exact Or.inr ⟨addInr v1, addInr v2, by rw [← hLL, ← hRR]; exact hv1, hRV_to_RUV hrv, by rw [← hRR, ← hLL]; exact hv2⟩
-      · replace h1 := (matAddTrace_eq_true f' (addInl a) (addInr u1)).mp h1
-        replace h2 := (matAddTrace_eq_true f' (addInr u2) (addInl b)).mp h2
+      · replace h1 := (qQ f' (addInl a) (addInr u1)).mp h1
+        replace h2 := (qQ f' (addInr u2) (addInl b)).mp h2
         rcases h1 with h1dir | ⟨v1, v1', hv1, hrv1, hv1'⟩
         · rcases h2 with h2dir | ⟨v2, v2', hv2, hrv2, hv2'⟩
           · exact Or.inr ⟨addInl u1, addInl u2, by rw [← hLL, ← hLR]; exact h1dir, hRU_to_RUV hru, by rw [← hLR, ← hLL]; exact h2dir⟩
@@ -4364,69 +4364,69 @@ abbrev MatBoolAdd : StrictTracedSMC where
     funext i j
     dsimp [castHom]
     have hLL : ∀ {P Q R : AddObj} (p : Fin (addDim P)),
-        addInl (B := R) (addInl (B := Q) p) = addInl (B := addTensorObj Q R) p := fun _ => Fin.ext rfl
+        addInl (B := R) (addInl (B := Q) p) = addInl (B := qK Q R) p := fun _ => Fin.ext rfl
     have hLR : ∀ {P Q R : AddObj} (q : Fin (addDim Q)),
         addInl (B := R) (addInr (A := P) q) = addInr (A := P) (addInl (B := R) q) := fun _ => Fin.ext rfl
     have hRR : ∀ {P Q R : AddObj} (r : Fin (addDim R)),
-        addInr (A := addTensorObj P Q) r = addInr (A := P) (addInr (A := Q) r) := by
+        addInr (A := qK P Q) r = addInr (A := P) (addInr (A := Q) r) := by
       intro P Q R r; apply Fin.ext; dsimp [addInr, finCast, finInr]
-      rw [addDim_tensor P Q, Nat.add_assoc]
-    let g : Fin (addDim (addTensorObj (addTensorObj C A) U)) →
-            Fin (addDim (addTensorObj (addTensorObj C B) U)) → Bool :=
-      addTensorHom (A := C) (B := C) (C := addTensorObj A U) (D := addTensorObj B U) (fun x y : Fin (addDim C) => decide (x = y)) f
+      rw [qm P Q, Nat.add_assoc]
+    let g : Fin (addDim (qK (qK C A) U)) →
+            Fin (addDim (qK (qK C B) U)) → Bool :=
+      qU (A := C) (B := C) (C := qK A U) (D := qK B U) (fun x y : Fin (addDim C) => decide (x = y)) f
     apply Bool.eq_iff_iff.mpr
-    change addTensorHom (fun x y : Fin (addDim C) => decide (x = y)) (matAddTrace f) i j = true ↔
-      matAddTrace g i j = true
-    rw [matAddTrace_eq_true]
-    rcases addSum_dichotomy i with ⟨c1, rfl⟩ | ⟨a, rfl⟩ <;>
-      rcases addSum_dichotomy j with ⟨c2, rfl⟩ | ⟨b, rfl⟩
-    · rw [addTensorHom_inl_inl]
+    change qU (fun x y : Fin (addDim C) => decide (x = y)) (zY f) i j = true ↔
+      zY g i j = true
+    rw [qQ]
+    rcases qN i with ⟨c1, rfl⟩ | ⟨a, rfl⟩ <;>
+      rcases qN j with ⟨c2, rfl⟩ | ⟨b, rfl⟩
+    · rw [qH]
       have hgLL : g (addInl (addInl c1)) (addInl (addInl c2)) = decide (c1 = c2) := by
-        dsimp [g]; rw [hLL, hLL, addTensorHom_inl_inl]
+        dsimp [g]; rw [hLL, hLL, qH]
       rw [hgLL]
       constructor
       · exact Or.inl
       · rintro (h | ⟨u1, _, h1, _, _⟩)
         · exact h
-        · dsimp [g] at h1; rw [hLL, hRR, addTensorHom_inl_inr] at h1; exact absurd h1 Bool.false_ne_true
-    · rw [addTensorHom_inl_inr]
+        · dsimp [g] at h1; rw [hLL, hRR, qL] at h1; exact absurd h1 Bool.false_ne_true
+    · rw [qL]
       have hgLR : g (addInl (addInl c1)) (addInl (addInr b)) = false := by
-        dsimp [g]; rw [hLL, hLR, addTensorHom_inl_inr]
+        dsimp [g]; rw [hLL, hLR, qL]
       rw [hgLR]
       constructor
       · exact Or.inl
       · rintro (h | ⟨u1, _, h1, _, _⟩)
         · exact h
-        · dsimp [g] at h1; rw [hLL, hRR, addTensorHom_inl_inr] at h1; exact absurd h1 Bool.false_ne_true
-    · rw [addTensorHom_inr_inl]
+        · dsimp [g] at h1; rw [hLL, hRR, qL] at h1; exact absurd h1 Bool.false_ne_true
+    · rw [qP]
       have hgRL : g (addInl (addInr a)) (addInl (addInl c2)) = false := by
-        dsimp [g]; rw [hLR, hLL, addTensorHom_inr_inl]
+        dsimp [g]; rw [hLR, hLL, qP]
       rw [hgRL]
       constructor
       · exact Or.inl
       · rintro (h | ⟨_, u2, _, _, h2⟩)
         · exact h
-        · dsimp [g] at h2; rw [hRR, hLL, addTensorHom_inr_inl] at h2; exact absurd h2 Bool.false_ne_true
-    · rw [addTensorHom_inr_inr, matAddTrace_eq_true]
+        · dsimp [g] at h2; rw [hRR, hLL, qP] at h2; exact absurd h2 Bool.false_ne_true
+    · rw [qI, qQ]
       have hUU : (fun u1 u2 => g (addInr u1) (addInr u2)) = (fun u1 u2 => f (addInr u1) (addInr u2)) := by
-        funext u1 u2; dsimp [g]; rw [hRR, hRR, addTensorHom_inr_inr]
+        funext u1 u2; dsimp [g]; rw [hRR, hRR, qI]
       have hgAA : g (addInl (addInr a)) (addInl (addInr b)) = f (addInl a) (addInl b) := by
-        dsimp [g]; rw [hLR, hLR, addTensorHom_inr_inr]
+        dsimp [g]; rw [hLR, hLR, qI]
       rw [hUU, hgAA]
       constructor
       · rintro (h | ⟨u1, u2, h1, hr, h2⟩)
         · exact Or.inl h
-        · exact Or.inr ⟨u1, u2, by dsimp [g]; rw [hLR, hRR, addTensorHom_inr_inr]; exact h1, hr,
-            by dsimp [g]; rw [hRR, hLR, addTensorHom_inr_inr]; exact h2⟩
+        · exact Or.inr ⟨u1, u2, by dsimp [g]; rw [hLR, hRR, qI]; exact h1, hr,
+            by dsimp [g]; rw [hRR, hLR, qI]; exact h2⟩
       · rintro (h | ⟨u1, u2, h1, hr, h2⟩)
         · exact Or.inl h
-        · dsimp [g] at h1 h2; rw [hLR, hRR, addTensorHom_inr_inr] at h1; rw [hRR, hLR, addTensorHom_inr_inr] at h2
+        · dsimp [g] at h1 h2; rw [hLR, hRR, qI] at h1; rw [hRR, hLR, qI] at h2
           exact Or.inr ⟨u1, u2, h1, hr, h2⟩
   trace_yank U := by
     funext i j
     apply Bool.eq_iff_iff.mpr
-    rw [matAddTrace_eq_true]
-    simp only [addSymm_inl_inl, addSymm_inl_inr, addSymm_inr_inl, addSymm_inr_inr,
+    rw [qQ]
+    simp only [qk, qg, qd, qj,
       Bool.false_eq_true, false_or, decide_eq_true_eq]
     have hRfalse : ∀ {x y : Fin (addDim U)}, ReachProp (fun _ _ => false) x y → x = y := by
       intro x y hr
@@ -4441,7 +4441,7 @@ abbrev MatBoolAdd : StrictTracedSMC where
 
 /-- `MatBoolAdd` is non-thin: on `addObjOf 1`, `false ≠ true`. -/
 theorem matBoolAdd_isNonThin : IsNonThin MatBoolAdd.toCat := by
-  refine ⟨addObjOf 1, addObjOf 1, fun _ _ => false, fun _ _ => true, ?_⟩
+  refine ⟨zj 1, zj 1, fun _ _ => false, fun _ _ => true, ?_⟩
   intro h
   have h0 := congrFun (congrFun h (finCast (addDim_of 1).symm ⟨0, Nat.zero_lt_one⟩))
     (finCast (addDim_of 1).symm ⟨0, Nat.zero_lt_one⟩)
@@ -4452,17 +4452,17 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
   refine ⟨addUnit, ⟨fun X => ⟨fun i _ => Fin.elim0 i, fun g => by funext i _; exact Fin.elim0 i⟩,
                     fun X => ⟨fun _ j => Fin.elim0 j, fun g => by funext _ j; exact Fin.elim0 j⟩⟩,
     fun X Y => ?_⟩
-  let P : AddObj := addTensorObj X Y
+  let P : AddObj := qK X Y
   let p1 : MatBoolAdd.Hom P X := fun i x =>
     if h : i.1 < addDim X then decide (⟨i.1, h⟩ = x) else false
   let p2 : MatBoolAdd.Hom P Y := fun i y =>
     if hi : i.1 < addDim X then false
-    else decide (⟨i.1 - addDim X, by have hlt : i.1 < addDim X + addDim Y := (addDim_tensor X Y) ▸ i.2; omega⟩ = y)
+    else decide (⟨i.1 - addDim X, by have hlt : i.1 < addDim X + addDim Y := (qm X Y) ▸ i.2; omega⟩ = y)
   let i1 : MatBoolAdd.Hom X P := fun x j =>
     if h : j.1 < addDim X then decide (x = ⟨j.1, h⟩) else false
   let i2 : MatBoolAdd.Hom Y P := fun y j =>
     if hj : j.1 < addDim X then false
-    else decide (y = ⟨j.1 - addDim X, by have hlt : j.1 < addDim X + addDim Y := (addDim_tensor X Y) ▸ j.2; omega⟩)
+    else decide (y = ⟨j.1 - addDim X, by have hlt : j.1 < addDim X + addDim Y := (qm X Y) ▸ j.2; omega⟩)
   have hp1L : ∀ x x', p1 (addInl x) x' = decide (x = x') := fun x x' => by
     dsimp only [p1]
     split
@@ -4514,11 +4514,11 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
       π₂ := p2
       lift := fun f g w j =>
         if h : j.1 < addDim X then f w ⟨j.1, h⟩
-        else g w ⟨j.1 - addDim X, by have hlt : j.1 < addDim X + addDim Y := (addDim_tensor X Y) ▸ j.2; omega⟩
+        else g w ⟨j.1 - addDim X, by have hlt : j.1 < addDim X + addDim Y := (qm X Y) ▸ j.2; omega⟩
       π₁_lift := fun f g => by
         funext w x
         apply Bool.eq_iff_iff.mpr
-        rw [anyFin_addObj]
+        rw [qY]
         simp only [Bool.and_eq_true, hp1L, hp1R, Bool.false_eq_true, and_false,
           exists_false, or_false, decide_eq_true_eq]
         constructor
@@ -4534,7 +4534,7 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
       π₂_lift := fun f g => by
         funext w y
         apply Bool.eq_iff_iff.mpr
-        rw [anyFin_addObj]
+        rw [qY]
         simp only [Bool.and_eq_true, hp2L, hp2R, Bool.false_eq_true, and_false,
           exists_false, false_or, decide_eq_true_eq]
         constructor
@@ -4553,11 +4553,11 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
             rwa [hy]
       uniq := fun f g h h1 h2 => by
         funext w j
-        rcases addSum_dichotomy j with ⟨x, rfl⟩ | ⟨y, rfl⟩
+        rcases qN j with ⟨x, rfl⟩ | ⟨y, rfl⟩
         · split
           · rw [← h1]
             apply Bool.eq_iff_iff.mpr
-            rw [anyFin_addObj]
+            rw [qY]
             simp only [Bool.and_eq_true, hp1L, hp1R, Bool.false_eq_true, and_false,
               exists_false, or_false, decide_eq_true_eq]
             exact ⟨fun hh => ⟨x, hh, rfl⟩, fun ⟨x', hh, hx'⟩ => by have : x' = x := hx'; subst this; exact hh⟩
@@ -4568,7 +4568,7 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
               Fin.ext (Nat.add_sub_cancel_left _ _)
             rw [hy, ← h2]
             apply Bool.eq_iff_iff.mpr
-            rw [anyFin_addObj]
+            rw [qY]
             simp only [Bool.and_eq_true, hp2L, hp2R, Bool.false_eq_true, and_false,
               exists_false, false_or, decide_eq_true_eq]
             exact ⟨fun hh => ⟨y, hh, rfl⟩, fun ⟨y', hh, hy'⟩ => hy' ▸ hh⟩
@@ -4579,11 +4579,11 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
       ι₂ := i2
       desc := fun f g i w =>
         if h : i.1 < addDim X then f ⟨i.1, h⟩ w
-        else g ⟨i.1 - addDim X, by have hlt : i.1 < addDim X + addDim Y := (addDim_tensor X Y) ▸ i.2; omega⟩ w
+        else g ⟨i.1 - addDim X, by have hlt : i.1 < addDim X + addDim Y := (qm X Y) ▸ i.2; omega⟩ w
       desc_ι₁ := fun f g => by
         funext x w
         apply Bool.eq_iff_iff.mpr
-        rw [anyFin_addObj]
+        rw [qY]
         simp only [Bool.and_eq_true, hi1L, hi1R, Bool.false_eq_true, false_and,
           exists_false, or_false, decide_eq_true_eq]
         constructor
@@ -4599,7 +4599,7 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
       desc_ι₂ := fun f g => by
         funext y w
         apply Bool.eq_iff_iff.mpr
-        rw [anyFin_addObj]
+        rw [qY]
         simp only [Bool.and_eq_true, hi2L, hi2R, Bool.false_eq_true, false_and,
           exists_false, false_or, decide_eq_true_eq]
         constructor
@@ -4618,11 +4618,11 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
             rwa [hy]
       uniq := fun f g h h1 h2 => by
         funext i w
-        rcases addSum_dichotomy i with ⟨x, rfl⟩ | ⟨y, rfl⟩
+        rcases qN i with ⟨x, rfl⟩ | ⟨y, rfl⟩
         · split
           · rw [← h1]
             apply Bool.eq_iff_iff.mpr
-            rw [anyFin_addObj]
+            rw [qY]
             simp only [Bool.and_eq_true, hi1L, hi1R, Bool.false_eq_true, false_and,
               exists_false, or_false, decide_eq_true_eq]
             exact ⟨fun hh => ⟨x, rfl, hh⟩, fun ⟨x', hx', hh⟩ => by have : x = x' := hx'; subst this; exact hh⟩
@@ -4633,7 +4633,7 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
               Fin.ext (Nat.add_sub_cancel_left _ _)
             rw [hy, ← h2]
             apply Bool.eq_iff_iff.mpr
-            rw [anyFin_addObj]
+            rw [qY]
             simp only [Bool.and_eq_true, hi2L, hi2R, Bool.false_eq_true, false_and,
               exists_false, false_or, decide_eq_true_eq]
             exact ⟨fun hh => ⟨y, rfl, hh⟩, fun ⟨y', hy', hh⟩ => hy' ▸ hh⟩
@@ -4642,28 +4642,28 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
     π₁_ι₁ := by
       funext x1 x2
       apply Bool.eq_iff_iff.mpr
-      rw [anyFin_addObj]
+      rw [qY]
       simp only [Bool.and_eq_true, hi1L, hi1R, hp1L, hp1R, Bool.false_eq_true,
         false_and, exists_false, or_false, decide_eq_true_eq]
       exact ⟨fun ⟨x, h1, h2⟩ => h1.trans h2, fun h => ⟨x1, rfl, h⟩⟩
     π₂_ι₂ := by
       funext y1 y2
       apply Bool.eq_iff_iff.mpr
-      rw [anyFin_addObj]
+      rw [qY]
       simp only [Bool.and_eq_true, hi2L, hi2R, hp2L, hp2R, Bool.false_eq_true,
         false_and, exists_false, false_or, decide_eq_true_eq]
       exact ⟨fun ⟨y, h1, h2⟩ => h1.trans h2, fun h => ⟨y1, rfl, h⟩⟩
     π₁_ι₂ := ⟨fun _ j => Fin.elim0 j, fun i _ => Fin.elim0 i, by
       funext y x
       apply Bool.eq_iff_iff.mpr
-      rw [anyFin_addObj, anyFin_eq_true]
+      rw [qY, qT]
       simp only [Bool.and_eq_true, hi2L, hi2R, hp1L, hp1R, Bool.false_eq_true,
         false_and, and_false, exists_false, or_false, false_iff]
       rintro ⟨z, _⟩; exact Fin.elim0 z⟩
     π₂_ι₁ := ⟨fun _ j => Fin.elim0 j, fun i _ => Fin.elim0 i, by
       funext x y
       apply Bool.eq_iff_iff.mpr
-      rw [anyFin_addObj, anyFin_eq_true]
+      rw [qY, qT]
       simp only [Bool.and_eq_true, hi1L, hi1R, hp2L, hp2R, Bool.false_eq_true,
         false_and, and_false, exists_false, or_false, false_iff]
       rintro ⟨z, _⟩; exact Fin.elim0 z⟩
@@ -4673,15 +4673,15 @@ theorem matBoolAdd_hasFiniteBiproducts : HasFiniteBiproducts MatBoolAdd.toCat :=
     `Hom((1, 1), T) = Mat(1 + t⁻, t⁺ + 1)` has at least two morphisms (`false` and `true`). -/
 theorem intCat_matBoolAdd_no_terminal : ¬ ∃ T : (IntCat MatBoolAdd).Obj, IsTerminal (IntCat MatBoolAdd) T := by
   rintro ⟨T, hT⟩
-  let A : (IntCat MatBoolAdd).Obj := (addObjOf 1, addObjOf 1)
+  let A : (IntCat MatBoolAdd).Obj := (zj 1, zj 1)
   rcases hT A with ⟨u, hu⟩
   have h1 := hu (fun _ _ => false)
   have h2 := hu (fun _ _ => true)
   have heq : (fun _ _ => false : (IntCat MatBoolAdd).Hom A T) = (fun _ _ => true) := h1.trans h2.symm
-  have hpos1 : 0 < addDim (addTensorObj (addObjOf 1) T.2) := by
-    rw [addDim_tensor, addDim_of]; omega
-  have hpos2 : 0 < addDim (addTensorObj T.1 (addObjOf 1)) := by
-    rw [addDim_tensor, addDim_of]; omega
+  have hpos1 : 0 < addDim (qK (zj 1) T.2) := by
+    rw [qm, addDim_of]; omega
+  have hpos2 : 0 < addDim (qK T.1 (zj 1)) := by
+    rw [qm, addDim_of]; omega
   exact Bool.false_ne_true (congrFun (congrFun heq ⟨0, hpos1⟩) ⟨0, hpos2⟩)
 
 theorem intCat_matBoolAdd_no_products : ¬ HasFiniteProducts (IntCat MatBoolAdd) :=

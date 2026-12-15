@@ -7663,3 +7663,4 @@ end
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 30000 in
 theorem OMA.solution : OMA.R_LennonPittel_lennon_pittel_conjecture_R3_H2_R1_H2_R1.H4 := incomparable_estimate
+

@@ -5684,3 +5684,4 @@ theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_variants_dim
   change i.hom (i.inv z) = i.hom 0 at heq
   rw [hid, map_zero] at heq
   exact (one_ne_zero : (1 : ℤ) ≠ 0) (congrArg ULift.down heq)
+

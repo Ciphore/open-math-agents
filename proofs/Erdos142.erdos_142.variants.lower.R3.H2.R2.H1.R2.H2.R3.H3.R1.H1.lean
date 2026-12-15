@@ -125,3 +125,4 @@ theorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R3_H2_R2_H1_R2_H2
     have e2 : (D.card : ℝ) * ((q : ℝ) * (q : ℝ)) = (D.card : ℝ) * ((q : ℝ) * (q : ℝ)) := rfl
     linarith
   exact le_of_mul_le_mul_right hmain (by positivity)
+

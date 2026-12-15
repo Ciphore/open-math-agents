@@ -19,45 +19,45 @@ lemma CatFunctor.ext {A B : SmallCat} {F G : CatFunctor A B}
   subst hm
   rfl
 
-lemma catFunctor_map_heq {A B : SmallCat} {F G : CatFunctor A B} (h : F = G)
+lemma qH {A B : SmallCat} {F G : CatFunctor A B} (h : F = G)
     {x y : A.Obj} (f : A.Hom x y) : HEq (F.map f) (G.map f) := by
   subst h; exact HEq.rfl
 
-lemma catFunctor_obj_eq {A B : SmallCat} {F G : CatFunctor A B} (h : F = G) (x : A.Obj) :
+lemma qG {A B : SmallCat} {F G : CatFunctor A B} (h : F = G) (x : A.Obj) :
     F.obj x = G.obj x := by
   subst h; rfl
 
-lemma catFunctor_id_comp {A B : SmallCat} (F : CatFunctor A B) :
+lemma qB {A B : SmallCat} (F : CatFunctor A B) :
     CatFunctor.comp (CatFunctor.id A) F = F := rfl
 
-lemma catFunctor_comp_id {A B : SmallCat} (F : CatFunctor A B) :
+lemma qC {A B : SmallCat} (F : CatFunctor A B) :
     CatFunctor.comp F (CatFunctor.id B) = F := rfl
 
-lemma catFunctor_comp_assoc {A B C D : SmallCat}
+lemma qA {A B C D : SmallCat}
     (F : CatFunctor A B) (G : CatFunctor B C) (H : CatFunctor C D) :
     CatFunctor.comp (CatFunctor.comp F G) H = CatFunctor.comp F (CatFunctor.comp G H) := rfl
 
-def catIsoRefl (A : SmallCat) : CatIso A A where
+def qv (A : SmallCat) : CatIso A A where
   toFun := CatFunctor.id A
   invFun := CatFunctor.id A
   left_inv := rfl
   right_inv := rfl
 
-def catIsoSymm {A B : SmallCat} (e : CatIso A B) : CatIso B A where
+def qL {A B : SmallCat} (e : CatIso A B) : CatIso B A where
   toFun := e.invFun
   invFun := e.toFun
   left_inv := e.right_inv
   right_inv := e.left_inv
 
-def catIsoTrans {A B C : SmallCat} (e₁ : CatIso A B) (e₂ : CatIso B C) : CatIso A C where
+def qM {A B C : SmallCat} (e₁ : CatIso A B) (e₂ : CatIso B C) : CatIso A C where
   toFun := CatFunctor.comp e₁.toFun e₂.toFun
   invFun := CatFunctor.comp e₂.invFun e₁.invFun
   left_inv := by
-    rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc e₂.toFun, e₂.left_inv,
-      catFunctor_id_comp, e₁.left_inv]
+    rw [qA, ← qA e₂.toFun, e₂.left_inv,
+      qB, e₁.left_inv]
   right_inv := by
-    rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc e₁.invFun, e₁.right_inv,
-      catFunctor_id_comp, e₂.right_inv]
+    rw [qA, ← qA e₁.invFun, e₁.right_inv,
+      qB, e₂.right_inv]
 
 lemma catIso_ext_toFun {A B : SmallCat} {e₁ e₂ : CatIso A B} (h : e₁.toFun = e₂.toFun) :
     e₁.invFun = e₂.invFun := by
@@ -68,7 +68,7 @@ lemma catIso_ext_toFun {A B : SmallCat} {e₁ e₂ : CatIso A B} (h : e₁.toFun
     _ = CatFunctor.comp (CatFunctor.id B) e₂.invFun := by rw [e₁.right_inv]
     _ = e₂.invFun := rfl
 
-lemma catIso_cancel_left {A B C : SmallCat} (e : CatIso A B) {f g : CatFunctor B C}
+lemma qJ {A B C : SmallCat} (e : CatIso A B) {f g : CatFunctor B C}
     (h : CatFunctor.comp e.toFun f = CatFunctor.comp e.toFun g) : f = g := by
   calc f = CatFunctor.comp (CatFunctor.comp e.invFun e.toFun) f := by rw [e.right_inv]; rfl
     _ = CatFunctor.comp e.invFun (CatFunctor.comp e.toFun f) := rfl
@@ -76,7 +76,7 @@ lemma catIso_cancel_left {A B C : SmallCat} (e : CatIso A B) {f g : CatFunctor B
     _ = CatFunctor.comp (CatFunctor.comp e.invFun e.toFun) g := rfl
     _ = g := by rw [e.right_inv]; rfl
 
-lemma catIso_cancel_right {A B C : SmallCat} (e : CatIso B C) {f g : CatFunctor A B}
+lemma qN {A B C : SmallCat} (e : CatIso B C) {f g : CatFunctor A B}
     (h : CatFunctor.comp f e.toFun = CatFunctor.comp g e.toFun) : f = g := by
   calc f = CatFunctor.comp f (CatFunctor.comp e.toFun e.invFun) := by rw [e.left_inv]; rfl
     _ = CatFunctor.comp (CatFunctor.comp f e.toFun) e.invFun := rfl
@@ -85,20 +85,20 @@ lemma catIso_cancel_right {A B C : SmallCat} (e : CatIso B C) {f g : CatFunctor 
     _ = g := by rw [e.left_inv]; rfl
 
 /-- Unique functor to `terminalCat`. -/
-def toTerminal (A : SmallCat) : CatFunctor A terminalCat where
+def qO (A : SmallCat) : CatFunctor A terminalCat where
   obj _ := PUnit.unit
   map _ := PUnit.unit
   map_id _ := rfl
   map_comp _ _ := rfl
 
-lemma toTerminal_unique {A : SmallCat} (F : CatFunctor A terminalCat) :
-    F = toTerminal A := by
+lemma qK {A : SmallCat} (F : CatFunctor A terminalCat) :
+    F = qO A := by
   apply CatFunctor.ext
   · funext x; cases F.obj x; rfl
   · intro x y f; cases F.map f; exact HEq.rfl
 
 /-- Constant object functor `1 → A`. -/
-def constObj (A : SmallCat) (a : A.Obj) : CatFunctor terminalCat A where
+def qF (A : SmallCat) (a : A.Obj) : CatFunctor terminalCat A where
   obj _ := a
   map _ := A.id a
   map_id _ := rfl
@@ -129,7 +129,7 @@ def arrowCat : SmallCat where
 def arrowHom01 : arrowCat.Hom false true := ⟨Or.inl rfl⟩
 
 /-- Functor `2 → A` picking a morphism `f : a → b`. -/
-def constHom (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) : CatFunctor arrowCat A where
+def zq (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) : CatFunctor arrowCat A where
   obj x := match x with | false => a | true => b
   map {x y} m := match x, y, m with
     | false, false, _ => A.id a
@@ -149,7 +149,7 @@ def constHom (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) : CatFunctor arrowCat 
     · exact (A.id_comp (A.id b)).symm
 
 /-- Walking composable pair `3` (poset `Fin 3`). -/
-def path3Cat : SmallCat where
+def zb : SmallCat where
   Obj := Fin 3
   Hom i j := PLift (i.val ≤ j.val)
   id _ := ⟨Nat.le_refl _⟩
@@ -162,7 +162,7 @@ def path3Cat : SmallCat where
 inductive CoprodHom {I : Type} (F : I → SmallCat) : (Σ i, (F i).Obj) → (Σ i, (F i).Obj) → Type
   | mk (i : I) {x y : (F i).Obj} (f : (F i).Hom x y) : CoprodHom F ⟨i, x⟩ ⟨i, y⟩
 
-def coprodCat (I : Type) (F : I → SmallCat) : SmallCat where
+def qW (I : Type) (F : I → SmallCat) : SmallCat where
   Obj := Σ i, (F i).Obj
   Hom := CoprodHom F
   id p := CoprodHom.mk p.1 ((F p.1).id p.2)
@@ -176,33 +176,33 @@ def coprodCat (I : Type) (F : I → SmallCat) : SmallCat where
     cases h with | mk _ h' =>
     exact congrArg (CoprodHom.mk i) ((F i).comp_assoc f' g' h')
 
-def coprodIn {I : Type} (F : I → SmallCat) (i : I) : CatFunctor (F i) (coprodCat I F) where
+def qV {I : Type} (F : I → SmallCat) (i : I) : CatFunctor (F i) (qW I F) where
   obj x := ⟨i, x⟩
   map f := CoprodHom.mk i f
   map_id _ := rfl
   map_comp _ _ := rfl
 
-def coprodDesc {I : Type} {F : I → SmallCat} {C : SmallCat}
-    (g : ∀ i, CatFunctor (F i) C) : CatFunctor (coprodCat I F) C where
+def qr {I : Type} {F : I → SmallCat} {C : SmallCat}
+    (g : ∀ i, CatFunctor (F i) C) : CatFunctor (qW I F) C where
   obj p := (g p.1).obj p.2
   map f := match f with | .mk i f' => (g i).map f'
   map_id p := (g p.1).map_id p.2
   map_comp f h := match f, h with | .mk i f', .mk _ h' => (g i).map_comp f' h'
 
-lemma coprodIn_desc {I : Type} {F : I → SmallCat} {C : SmallCat}
+lemma qR {I : Type} {F : I → SmallCat} {C : SmallCat}
     (g : ∀ i, CatFunctor (F i) C) (i : I) :
-    CatFunctor.comp (coprodIn F i) (coprodDesc g) = g i := rfl
+    CatFunctor.comp (qV F i) (qr g) = g i := rfl
 
-lemma coprod_uniq {I : Type} {F : I → SmallCat} {C : SmallCat}
-    {H₁ H₂ : CatFunctor (coprodCat I F) C}
-    (h : ∀ i, CatFunctor.comp (coprodIn F i) H₁ = CatFunctor.comp (coprodIn F i) H₂) :
+lemma zP {I : Type} {F : I → SmallCat} {C : SmallCat}
+    {H₁ H₂ : CatFunctor (qW I F) C}
+    (h : ∀ i, CatFunctor.comp (qV F i) H₁ = CatFunctor.comp (qV F i) H₂) :
     H₁ = H₂ := by
   apply CatFunctor.ext
   · funext ⟨i, x⟩
-    exact catFunctor_obj_eq (h i) x
+    exact qG (h i) x
   · intro ⟨i, x⟩ ⟨j, y⟩ f
     cases f with | mk _ f' =>
-    exact catFunctor_map_heq (h i) f'
+    exact qH (h i) f'
 
 /-- Coequalizer of two parallel functors `u, v : A → B`. -/
 inductive CoeqObjRel {A B : SmallCat} (u v : CatFunctor A B) : B.Obj → B.Obj → Prop
@@ -269,14 +269,14 @@ def coeqCat {A B : SmallCat} (u v : CatFunctor A B) : SmallCat where
     induction h using Quot.ind with | _ zs =>
     exact congrArg (Quot.mk _) (CoeqPath.append_assoc xs ys zs)
 
-def coeqProj {A B : SmallCat} (u v : CatFunctor A B) : CatFunctor B (coeqCat u v) where
+def qI {A B : SmallCat} (u v : CatFunctor A B) : CatFunctor B (coeqCat u v) where
   obj x := Quot.mk _ x
   map f := Quot.mk _ (.cons (.ofB f) .nil)
   map_id x := Quot.sound (CoeqRel.idB x)
   map_comp f g := (Quot.sound (CoeqRel.compB f g)).symm
 
-lemma coeqProj_eq {A B : SmallCat} (u v : CatFunctor A B) :
-    CatFunctor.comp u (coeqProj u v) = CatFunctor.comp v (coeqProj u v) := by
+lemma zY {A B : SmallCat} (u v : CatFunctor A B) :
+    CatFunctor.comp u (qI u v) = CatFunctor.comp v (qI u v) := by
   apply CatFunctor.ext
   · funext a; exact Quot.sound (CoeqObjRel.mk a)
   · intro a₁ a₂ f
@@ -296,82 +296,82 @@ lemma coeqProj_eq {A B : SmallCat} (u v : CatFunctor A B) :
 abbrev coeqDescObj {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
     (hg : CatFunctor.comp u g = CatFunctor.comp v g) : CoeqObj u v → C.Obj :=
   Quot.lift g.obj (fun _ _ r => by
-    cases r with | mk a => exact catFunctor_obj_eq hg a)
+    cases r with | mk a => exact qG hg a)
 
-def coeqDescPath {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
+def zG {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
     (hg : CatFunctor.comp u g = CatFunctor.comp v g) :
     ∀ {p q : CoeqObj u v}, CoeqPath u v p q → C.Hom (coeqDescObj g hg p) (coeqDescObj g hg q)
   | _, _, .nil => C.id _
-  | _, _, .cons (.ofB f) xs => C.comp (g.map f) (coeqDescPath g hg xs)
+  | _, _, .cons (.ofB f) xs => C.comp (g.map f) (zG g hg xs)
 
-lemma coeqDescPath_append {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
+lemma zX {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
     (hg : CatFunctor.comp u g = CatFunctor.comp v g) {p q r : CoeqObj u v}
     (xs : CoeqPath u v p q) (ys : CoeqPath u v q r) :
-    coeqDescPath g hg (xs.append ys) = C.comp (coeqDescPath g hg xs) (coeqDescPath g hg ys) := by
+    zG g hg (xs.append ys) = C.comp (zG g hg xs) (zG g hg ys) := by
   induction xs with
   | nil => exact (C.id_comp _).symm
   | cons s xs ih =>
     cases s with | ofB f =>
-    dsimp [CoeqPath.append, coeqDescPath]
+    dsimp [CoeqPath.append, zG]
     rw [ih ys, C.comp_assoc]
 
-def coeqDesc {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
+def zr {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
     (hg : CatFunctor.comp u g = CatFunctor.comp v g) : CatFunctor (coeqCat u v) C where
   obj := coeqDescObj g hg
-  map := Quot.lift (coeqDescPath g hg) (fun _ _ r => by
+  map := Quot.lift (zG g hg) (fun _ _ r => by
     induction r with
-    | idB x => dsimp [coeqDescPath]; rw [g.map_id, C.id_comp]
+    | idB x => dsimp [zG]; rw [g.map_id, C.id_comp]
     | compB f₁ f₂ =>
-      dsimp [coeqDescPath]; rw [g.map_comp, C.comp_id, C.comp_id]
+      dsimp [zG]; rw [g.map_comp, C.comp_id, C.comp_id]
     | glue f =>
       rename_i a₁ a₂
       have h1 : Quot.mk (CoeqObjRel u v) (u.obj a₁) = Quot.mk (CoeqObjRel u v) (v.obj a₁) :=
         Quot.sound (CoeqObjRel.mk a₁)
       have h2 : Quot.mk (CoeqObjRel u v) (u.obj a₂) = Quot.mk (CoeqObjRel u v) (v.obj a₂) :=
         Quot.sound (CoeqObjRel.mk a₂)
-      have heq_f : HEq (g.map (u.map f)) (g.map (v.map f)) := catFunctor_map_heq hg f
+      have heq_f : HEq (g.map (u.map f)) (g.map (v.map f)) := qH hg f
       have aux : ∀ {p₁ p₂ q₁ q₂ : CoeqObj u v} (hp : p₁ = p₂) (hq' : q₁ = q₂)
           (x : CoeqPath u v p₁ q₁),
-          HEq (coeqDescPath g hg (cast (by rw [hp, hq']) x : CoeqPath u v p₂ q₂)) (coeqDescPath g hg x) := by
+          HEq (zG g hg (cast (by rw [hp, hq']) x : CoeqPath u v p₂ q₂)) (zG g hg x) := by
         intro p₁ p₂ q₁ q₂ hp hq' x; subst hp; subst hq'; exact HEq.rfl
       apply eq_of_heq
       refine HEq.trans (aux h1 h2 _) ?_
-      dsimp [coeqDescPath]
+      dsimp [zG]
       rw [C.comp_id, C.comp_id]
       exact heq_f
     | append_left xs _ ih =>
-      rw [coeqDescPath_append, coeqDescPath_append, ih]
+      rw [zX, zX, ih]
     | append_right ys _ ih =>
-      rw [coeqDescPath_append, coeqDescPath_append, ih])
+      rw [zX, zX, ih])
   map_id _ := rfl
   map_comp f₁ f₂ := by
     induction f₁ using Quot.ind with | _ xs =>
     induction f₂ using Quot.ind with | _ ys =>
-    exact coeqDescPath_append g hg xs ys
+    exact zX g hg xs ys
 
-lemma coeqProj_desc {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
+lemma qS {A B C : SmallCat} {u v : CatFunctor A B} (g : CatFunctor B C)
     (hg : CatFunctor.comp u g = CatFunctor.comp v g) :
-    CatFunctor.comp (coeqProj u v) (coeqDesc g hg) = g := by
+    CatFunctor.comp (qI u v) (zr g hg) = g := by
   apply CatFunctor.ext
   · funext x; rfl
   · intro x y f
-    dsimp [CatFunctor.comp, coeqProj, coeqDesc, coeqDescPath]
+    dsimp [CatFunctor.comp, qI, zr, zG]
     exact heq_of_eq (C.comp_id (g.map f))
 
-lemma comp_heq {C : SmallCat} {x₁ x₂ y₁ y₂ z₁ z₂ : C.Obj}
+lemma zQ {C : SmallCat} {x₁ x₂ y₁ y₂ z₁ z₂ : C.Obj}
     (hx : x₁ = x₂) (hy : y₁ = y₂) (hz : z₁ = z₂)
     {f₁ : C.Hom x₁ y₁} {f₂ : C.Hom x₂ y₂} {g₁ : C.Hom y₁ z₁} {g₂ : C.Hom y₂ z₂}
     (hf : HEq f₁ f₂) (hg : HEq g₁ g₂) : HEq (C.comp f₁ g₁) (C.comp f₂ g₂) := by
   subst hx; subst hy; subst hz; cases eq_of_heq hf; cases eq_of_heq hg; exact HEq.rfl
 
-lemma coeq_uniq {A B C : SmallCat} {u v : CatFunctor A B}
+lemma zv {A B C : SmallCat} {u v : CatFunctor A B}
     {H₁ H₂ : CatFunctor (coeqCat u v) C}
-    (h : CatFunctor.comp (coeqProj u v) H₁ = CatFunctor.comp (coeqProj u v) H₂) :
+    (h : CatFunctor.comp (qI u v) H₁ = CatFunctor.comp (qI u v) H₂) :
     H₁ = H₂ := by
   have hobj : H₁.obj = H₂.obj := by
     funext p
     induction p using Quot.ind with | _ x =>
-    exact catFunctor_obj_eq h x
+    exact qG h x
   apply CatFunctor.ext hobj
   intro p q m
   induction m using Quot.ind with | _ xs =>
@@ -389,15 +389,15 @@ lemma coeq_uniq {A B C : SmallCat} {u v : CatFunctor A B}
     cases s with | ofB f =>
     rename_i r x y
     have h1 : H₁.map (Quot.mk (@CoeqRel A B u v (Quot.mk _ x) r) (CoeqPath.cons (CoeqStep.ofB f) xs)) =
-        C.comp (H₁.map ((coeqProj u v).map f)) (H₁.map (Quot.mk _ xs)) :=
-      H₁.map_comp ((coeqProj u v).map f) (Quot.mk _ xs)
+        C.comp (H₁.map ((qI u v).map f)) (H₁.map (Quot.mk _ xs)) :=
+      H₁.map_comp ((qI u v).map f) (Quot.mk _ xs)
     have h2 : H₂.map (Quot.mk (@CoeqRel A B u v (Quot.mk _ x) r) (CoeqPath.cons (CoeqStep.ofB f) xs)) =
-        C.comp (H₂.map ((coeqProj u v).map f)) (H₂.map (Quot.mk _ xs)) :=
-      H₂.map_comp ((coeqProj u v).map f) (Quot.mk _ xs)
+        C.comp (H₂.map ((qI u v).map f)) (H₂.map (Quot.mk _ xs)) :=
+      H₂.map_comp ((qI u v).map f) (Quot.mk _ xs)
     rw [h1, h2]
-    have hf : HEq (H₁.map ((coeqProj u v).map f)) (H₂.map ((coeqProj u v).map f)) :=
-      catFunctor_map_heq h f
-    exact comp_heq (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) hf ih
+    have hf : HEq (H₁.map ((qI u v).map f)) (H₂.map ((qI u v).map f)) :=
+      qH h f
+    exact zQ (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) hf ih
 
 
 
@@ -676,21 +676,21 @@ lemma funnyHom_heq {B C : SmallCat} {F₁ F₂ G₁ G₂ : CatFunctor B C}
   subst hF; subst hG
   exact heq_of_eq (funext fun b => eq_of_heq (happ b))
 
-def funnyLeftStep {A B : SmallCat} {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj) :
+def qE {A B : SmallCat} {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj) :
     (funnyProd A B).Hom (a₁, b) (a₂, b) :=
   Quot.mk _ (.cons (.left f b) .nil)
 
-def funnyRightStep {A B : SmallCat} (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) :
+def qD {A B : SmallCat} (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) :
     (funnyProd A B).Hom (a, b₁) (a, b₂) :=
   Quot.mk _ (.cons (.right a g) .nil)
 
 /-- Extensionality for functors out of `funnyProd A B`: determined on objects and left/right steps. -/
-lemma funnyFunctor_ext {A B C : SmallCat} {F G : CatFunctor (funnyProd A B) C}
+lemma qU {A B C : SmallCat} {F G : CatFunctor (funnyProd A B) C}
     (hobj : F.obj = G.obj)
     (hL : ∀ {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj),
-      HEq (F.map (funnyLeftStep f b)) (G.map (funnyLeftStep f b)))
+      HEq (F.map (qE f b)) (G.map (qE f b)))
     (hR : ∀ (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂),
-      HEq (F.map (funnyRightStep a g)) (G.map (funnyRightStep a g))) :
+      HEq (F.map (qD a g)) (G.map (qD a g))) :
     F = G := by
   apply CatFunctor.ext hobj
   intro p q m
@@ -710,55 +710,55 @@ lemma funnyFunctor_ext {A B C : SmallCat} {F G : CatFunctor (funnyProd A B) C}
     | left f b =>
       rename_i r a₁ a₂
       have h1 : F.map (Quot.mk (@FunnyRel A B (a₁, b) r) (FunnyPath.cons (FunnyStep.left f b) xs)) =
-          C.comp (F.map (funnyLeftStep f b)) (F.map (Quot.mk _ xs)) :=
-        F.map_comp (funnyLeftStep f b) (Quot.mk _ xs)
+          C.comp (F.map (qE f b)) (F.map (Quot.mk _ xs)) :=
+        F.map_comp (qE f b) (Quot.mk _ xs)
       have h2 : G.map (Quot.mk (@FunnyRel A B (a₁, b) r) (FunnyPath.cons (FunnyStep.left f b) xs)) =
-          C.comp (G.map (funnyLeftStep f b)) (G.map (Quot.mk _ xs)) :=
-        G.map_comp (funnyLeftStep f b) (Quot.mk _ xs)
+          C.comp (G.map (qE f b)) (G.map (Quot.mk _ xs)) :=
+        G.map_comp (qE f b) (Quot.mk _ xs)
       rw [h1, h2]
-      exact comp_heq (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) (hL f b) ih
+      exact zQ (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) (hL f b) ih
     | right a g =>
       rename_i r b₁ b₂
       have h1 : F.map (Quot.mk (@FunnyRel A B (a, b₁) r) (FunnyPath.cons (FunnyStep.right a g) xs)) =
-          C.comp (F.map (funnyRightStep a g)) (F.map (Quot.mk _ xs)) :=
-        F.map_comp (funnyRightStep a g) (Quot.mk _ xs)
+          C.comp (F.map (qD a g)) (F.map (Quot.mk _ xs)) :=
+        F.map_comp (qD a g) (Quot.mk _ xs)
       have h2 : G.map (Quot.mk (@FunnyRel A B (a, b₁) r) (FunnyPath.cons (FunnyStep.right a g) xs)) =
-          C.comp (G.map (funnyRightStep a g)) (G.map (Quot.mk _ xs)) :=
-        G.map_comp (funnyRightStep a g) (Quot.mk _ xs)
+          C.comp (G.map (qD a g)) (G.map (Quot.mk _ xs)) :=
+        G.map_comp (qD a g) (Quot.mk _ xs)
       rw [h1, h2]
-      exact comp_heq (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) (hR a g) ih
+      exact zQ (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) (hR a g) ih
 
-def funnyLiftPath {A B C : SmallCat}
+def qz {A B C : SmallCat}
     (ob : A.Obj → B.Obj → C.Obj)
     (onL : ∀ {a₁ a₂ : A.Obj}, A.Hom a₁ a₂ → (b : B.Obj) → C.Hom (ob a₁ b) (ob a₂ b))
     (onR : ∀ {b₁ b₂ : B.Obj} (a : A.Obj), B.Hom b₁ b₂ → C.Hom (ob a b₁) (ob a b₂)) :
     ∀ {p q : A.Obj × B.Obj}, FunnyPath A B p q → C.Hom (ob p.1 p.2) (ob q.1 q.2)
   | _, _, .nil => C.id _
-  | _, _, .cons (.left f b) xs => C.comp (onL f b) (funnyLiftPath ob onL onR xs)
-  | _, _, .cons (.right a g) xs => C.comp (onR a g) (funnyLiftPath ob onL onR xs)
+  | _, _, .cons (.left f b) xs => C.comp (onL f b) (qz ob onL onR xs)
+  | _, _, .cons (.right a g) xs => C.comp (onR a g) (qz ob onL onR xs)
 
-lemma funnyLiftPath_append {A B C : SmallCat}
+lemma zV {A B C : SmallCat}
     (ob : A.Obj → B.Obj → C.Obj)
     (onL : ∀ {a₁ a₂ : A.Obj}, A.Hom a₁ a₂ → (b : B.Obj) → C.Hom (ob a₁ b) (ob a₂ b))
     (onR : ∀ {b₁ b₂ : B.Obj} (a : A.Obj), B.Hom b₁ b₂ → C.Hom (ob a b₁) (ob a b₂))
     {p q r : A.Obj × B.Obj} (xs : FunnyPath A B p q) (ys : FunnyPath A B q r) :
-    funnyLiftPath ob onL onR (xs.append ys) =
-      C.comp (funnyLiftPath ob onL onR xs) (funnyLiftPath ob onL onR ys) := by
+    qz ob onL onR (xs.append ys) =
+      C.comp (qz ob onL onR xs) (qz ob onL onR ys) := by
   induction xs with
   | nil => exact (C.id_comp _).symm
   | cons s xs ih =>
     cases s with
     | left f b =>
-      change C.comp (onL f b) (funnyLiftPath ob onL onR (xs.append ys)) =
-        C.comp (C.comp (onL f b) (funnyLiftPath ob onL onR xs)) (funnyLiftPath ob onL onR ys)
+      change C.comp (onL f b) (qz ob onL onR (xs.append ys)) =
+        C.comp (C.comp (onL f b) (qz ob onL onR xs)) (qz ob onL onR ys)
       rw [ih ys, C.comp_assoc]
     | right a g =>
-      change C.comp (onR a g) (funnyLiftPath ob onL onR (xs.append ys)) =
-        C.comp (C.comp (onR a g) (funnyLiftPath ob onL onR xs)) (funnyLiftPath ob onL onR ys)
+      change C.comp (onR a g) (qz ob onL onR (xs.append ys)) =
+        C.comp (C.comp (onR a g) (qz ob onL onR xs)) (qz ob onL onR ys)
       rw [ih ys, C.comp_assoc]
 
 /-- Universal property of `funnyProd A B`: build a functor out of `A □ B` from separate actions. -/
-def funnyLift {A B C : SmallCat}
+def zR {A B C : SmallCat}
     (ob : A.Obj → B.Obj → C.Obj)
     (onL : ∀ {a₁ a₂ : A.Obj}, A.Hom a₁ a₂ → (b : B.Obj) → C.Hom (ob a₁ b) (ob a₂ b))
     (onR : ∀ {b₁ b₂ : B.Obj} (a : A.Obj), B.Hom b₁ b₂ → C.Hom (ob a b₁) (ob a b₂))
@@ -770,7 +770,7 @@ def funnyLift {A B C : SmallCat}
       onR a (B.comp g g') = C.comp (onR a g) (onR a g')) :
     CatFunctor (funnyProd A B) C where
   obj p := ob p.1 p.2
-  map := Quot.lift (funnyLiftPath ob onL onR) (fun _ _ r => by
+  map := Quot.lift (qz ob onL onR) (fun _ _ r => by
     induction r with
     | id_left a b =>
       change C.comp (onL (A.id a) b) (C.id (ob a b)) = C.id (ob a b)
@@ -784,336 +784,336 @@ def funnyLift {A B C : SmallCat}
     | comp_right a g g' =>
       change C.comp (onR a g) (C.comp (onR a g') (C.id _)) = C.comp (onR a (B.comp g g')) (C.id _)
       rw [compR, C.comp_id, C.comp_id]
-    | append_left xs _ ih => rw [funnyLiftPath_append, funnyLiftPath_append, ih]
-    | append_right ys _ ih => rw [funnyLiftPath_append, funnyLiftPath_append, ih])
+    | append_left xs _ ih => rw [zV, zV, ih]
+    | append_right ys _ ih => rw [zV, zV, ih])
   map_id _ := rfl
   map_comp f₁ f₂ := by
     induction f₁ using Quot.ind with | _ xs =>
     induction f₂ using Quot.ind with | _ ys =>
-    exact funnyLiftPath_append ob onL onR xs ys
+    exact zV ob onL onR xs ys
 
-lemma funnyMap_id_left {A B : SmallCat} (a : A.Obj) (b : B.Obj) :
-    funnyLeftStep (A := A) (B := B) (A.id a) b = (funnyProd A B).id (a, b) :=
+lemma qa {A B : SmallCat} (a : A.Obj) (b : B.Obj) :
+    qE (A := A) (B := B) (A.id a) b = (funnyProd A B).id (a, b) :=
   Quot.sound (FunnyRel.id_left a b)
 
-lemma funnyMap_comp_left {A B : SmallCat} {a₁ a₂ a₃ : A.Obj}
+lemma qf {A B : SmallCat} {a₁ a₂ a₃ : A.Obj}
     (f : A.Hom a₁ a₂) (f' : A.Hom a₂ a₃) (b : B.Obj) :
-    funnyLeftStep (A := A) (B := B) (A.comp f f') b =
-      (funnyProd A B).comp (funnyLeftStep f b) (funnyLeftStep f' b) :=
+    qE (A := A) (B := B) (A.comp f f') b =
+      (funnyProd A B).comp (qE f b) (qE f' b) :=
   (Quot.sound (FunnyRel.comp_left f f' b)).symm
 
-lemma funnyMap_id_right {A B : SmallCat} (a : A.Obj) (b : B.Obj) :
-    funnyRightStep (A := A) (B := B) a (B.id b) = (funnyProd A B).id (a, b) :=
+lemma qZ {A B : SmallCat} (a : A.Obj) (b : B.Obj) :
+    qD (A := A) (B := B) a (B.id b) = (funnyProd A B).id (a, b) :=
   Quot.sound (FunnyRel.id_right a b)
 
-lemma funnyMap_comp_right {A B : SmallCat} (a : A.Obj) {b₁ b₂ b₃ : B.Obj}
+lemma qg {A B : SmallCat} (a : A.Obj) {b₁ b₂ b₃ : B.Obj}
     (g : B.Hom b₁ b₂) (g' : B.Hom b₂ b₃) :
-    funnyRightStep (A := A) (B := B) a (B.comp g g') =
-      (funnyProd A B).comp (funnyRightStep a g) (funnyRightStep a g') :=
+    qD (A := A) (B := B) a (B.comp g g') =
+      (funnyProd A B).comp (qD a g) (qD a g') :=
   (Quot.sound (FunnyRel.comp_right a g g')).symm
 
 def funnyMap {A A' B B' : SmallCat} (f : CatFunctor A A') (g : CatFunctor B B') :
     CatFunctor (funnyProd A B) (funnyProd A' B') :=
-  funnyLift
+  zR
     (fun a b => (f.obj a, g.obj b))
-    (fun m b => funnyLeftStep (f.map m) (g.obj b))
-    (fun a n => funnyRightStep (f.obj a) (g.map n))
-    (fun a b => by rw [f.map_id]; exact funnyMap_id_left _ _)
-    (fun m₁ m₂ b => by rw [f.map_comp]; exact funnyMap_comp_left _ _ _)
-    (fun a b => by rw [g.map_id]; exact funnyMap_id_right _ _)
-    (fun a n₁ n₂ => by rw [g.map_comp]; exact funnyMap_comp_right _ _ _)
+    (fun m b => qE (f.map m) (g.obj b))
+    (fun a n => qD (f.obj a) (g.map n))
+    (fun a b => by rw [f.map_id]; exact qa _ _)
+    (fun m₁ m₂ b => by rw [f.map_comp]; exact qf _ _ _)
+    (fun a b => by rw [g.map_id]; exact qZ _ _)
+    (fun a n₁ n₂ => by rw [g.map_comp]; exact qg _ _ _)
 
-lemma funnyMap_left {A A' B B' : SmallCat} (f : CatFunctor A A') (g : CatFunctor B B')
+lemma qb {A A' B B' : SmallCat} (f : CatFunctor A A') (g : CatFunctor B B')
     {a₁ a₂ : A.Obj} (m : A.Hom a₁ a₂) (b : B.Obj) :
-    (funnyMap f g).map (funnyLeftStep m b) = funnyLeftStep (f.map m) (g.obj b) := by
-  exact (funnyProd A' B').comp_id (funnyLeftStep (f.map m) (g.obj b))
+    (funnyMap f g).map (qE m b) = qE (f.map m) (g.obj b) := by
+  exact (funnyProd A' B').comp_id (qE (f.map m) (g.obj b))
 
-lemma funnyMap_right {A A' B B' : SmallCat} (f : CatFunctor A A') (g : CatFunctor B B')
+lemma qc {A A' B B' : SmallCat} (f : CatFunctor A A') (g : CatFunctor B B')
     (a : A.Obj) {b₁ b₂ : B.Obj} (n : B.Hom b₁ b₂) :
-    (funnyMap f g).map (funnyRightStep a n) = funnyRightStep (f.obj a) (g.map n) := by
-  exact (funnyProd A' B').comp_id (funnyRightStep (f.obj a) (g.map n))
+    (funnyMap f g).map (qD a n) = qD (f.obj a) (g.map n) := by
+  exact (funnyProd A' B').comp_id (qD (f.obj a) (g.map n))
 
-def funnyAssocToL (A B C : SmallCat) (c : C.Obj) :
+def zn (A B C : SmallCat) (c : C.Obj) :
     CatFunctor (funnyProd A B) (funnyProd A (funnyProd B C)) :=
-  funnyLift (C := funnyProd A (funnyProd B C))
+  zR (C := funnyProd A (funnyProd B C))
     (fun a b => (a, (b, c)))
-    (fun f b => funnyLeftStep (A := A) (B := funnyProd B C) f (b, c))
-    (fun a g => funnyRightStep (A := A) (B := funnyProd B C) a (funnyLeftStep g c))
-    (fun a b => funnyMap_id_left (A := A) (B := funnyProd B C) a (b, c))
-    (fun f₁ f₂ b => funnyMap_comp_left (A := A) (B := funnyProd B C) f₁ f₂ (b, c))
+    (fun f b => qE (A := A) (B := funnyProd B C) f (b, c))
+    (fun a g => qD (A := A) (B := funnyProd B C) a (qE g c))
+    (fun a b => qa (A := A) (B := funnyProd B C) a (b, c))
+    (fun f₁ f₂ b => qf (A := A) (B := funnyProd B C) f₁ f₂ (b, c))
     (fun a b => by
-      rw [funnyMap_id_left b c]
-      exact funnyMap_id_right (A := A) (B := funnyProd B C) a (b, c))
+      rw [qa b c]
+      exact qZ (A := A) (B := funnyProd B C) a (b, c))
     (fun a g₁ g₂ => by
-      rw [funnyMap_comp_left g₁ g₂ c]
-      exact funnyMap_comp_right (A := A) (B := funnyProd B C) a _ _)
+      rw [qf g₁ g₂ c]
+      exact qg (A := A) (B := funnyProd B C) a _ _)
 
-def funnyAssocTo (A B C : SmallCat) :
+def zj (A B C : SmallCat) :
     CatFunctor (funnyProd (funnyProd A B) C) (funnyProd A (funnyProd B C)) :=
-  funnyLift (C := funnyProd A (funnyProd B C))
+  zR (C := funnyProd A (funnyProd B C))
     (fun p c => (p.1, (p.2, c)))
-    (fun m c => (funnyAssocToL A B C c).map m)
-    (fun p h => funnyRightStep (A := A) (B := funnyProd B C) p.1 (funnyRightStep p.2 h))
-    (fun p c => (funnyAssocToL A B C c).map_id p)
-    (fun m₁ m₂ c => (funnyAssocToL A B C c).map_comp m₁ m₂)
+    (fun m c => (zn A B C c).map m)
+    (fun p h => qD (A := A) (B := funnyProd B C) p.1 (qD p.2 h))
+    (fun p c => (zn A B C c).map_id p)
+    (fun m₁ m₂ c => (zn A B C c).map_comp m₁ m₂)
     (fun p c => by
-      rw [funnyMap_id_right p.2 c]
-      exact funnyMap_id_right (A := A) (B := funnyProd B C) p.1 (p.2, c))
+      rw [qZ p.2 c]
+      exact qZ (A := A) (B := funnyProd B C) p.1 (p.2, c))
     (fun p h₁ h₂ => by
-      rw [funnyMap_comp_right p.2 h₁ h₂]
-      exact funnyMap_comp_right (A := A) (B := funnyProd B C) p.1 _ _)
+      rw [qg p.2 h₁ h₂]
+      exact qg (A := A) (B := funnyProd B C) p.1 _ _)
 
 lemma funnyAssocTo_left {A B C : SmallCat} {p₁ p₂ : (funnyProd A B).Obj}
     (m : (funnyProd A B).Hom p₁ p₂) (c : C.Obj) :
-    (funnyAssocTo A B C).map (funnyLeftStep (A := funnyProd A B) (B := C) m c) =
-      (funnyAssocToL A B C c).map m :=
-  (funnyProd A (funnyProd B C)).comp_id ((funnyAssocToL A B C c).map m)
+    (zj A B C).map (qE (A := funnyProd A B) (B := C) m c) =
+      (zn A B C c).map m :=
+  (funnyProd A (funnyProd B C)).comp_id ((zn A B C c).map m)
 
-lemma funnyAssocTo_left1 {A B C : SmallCat} {a₁ a₂ : A.Obj}
+lemma zS {A B C : SmallCat} {a₁ a₂ : A.Obj}
     (f : A.Hom a₁ a₂) (b : B.Obj) (c : C.Obj) :
-    (funnyAssocTo A B C).map
-        (funnyLeftStep (A := funnyProd A B) (B := C) (funnyLeftStep f b) c) =
-      funnyLeftStep (A := A) (B := funnyProd B C) f (b, c) := by
+    (zj A B C).map
+        (qE (A := funnyProd A B) (B := C) (qE f b) c) =
+      qE (A := A) (B := funnyProd B C) f (b, c) := by
   erw [funnyAssocTo_left]
   exact (funnyProd A (funnyProd B C)).comp_id
-    (funnyLeftStep (A := A) (B := funnyProd B C) f (b, c))
+    (qE (A := A) (B := funnyProd B C) f (b, c))
 
-lemma funnyAssocTo_left2 {A B C : SmallCat} (a : A.Obj) {b₁ b₂ : B.Obj}
+lemma zK {A B C : SmallCat} (a : A.Obj) {b₁ b₂ : B.Obj}
     (g : B.Hom b₁ b₂) (c : C.Obj) :
-    (funnyAssocTo A B C).map
-        (funnyLeftStep (A := funnyProd A B) (B := C) (funnyRightStep a g) c) =
-      funnyRightStep (A := A) (B := funnyProd B C) a (funnyLeftStep g c) := by
+    (zj A B C).map
+        (qE (A := funnyProd A B) (B := C) (qD a g) c) =
+      qD (A := A) (B := funnyProd B C) a (qE g c) := by
   erw [funnyAssocTo_left]
   exact (funnyProd A (funnyProd B C)).comp_id
-    (funnyRightStep (A := A) (B := funnyProd B C) a (funnyLeftStep g c))
+    (qD (A := A) (B := funnyProd B C) a (qE g c))
 
-lemma funnyAssocTo_right {A B C : SmallCat} (p : (funnyProd A B).Obj)
+lemma zJ {A B C : SmallCat} (p : (funnyProd A B).Obj)
     {c₁ c₂ : C.Obj} (h : C.Hom c₁ c₂) :
-    (funnyAssocTo A B C).map (funnyRightStep (A := funnyProd A B) (B := C) p h) =
-      funnyRightStep (A := A) (B := funnyProd B C) p.1 (funnyRightStep p.2 h) :=
+    (zj A B C).map (qD (A := funnyProd A B) (B := C) p h) =
+      qD (A := A) (B := funnyProd B C) p.1 (qD p.2 h) :=
   (funnyProd A (funnyProd B C)).comp_id
-    (funnyRightStep (A := A) (B := funnyProd B C) p.1 (funnyRightStep p.2 h))
+    (qD (A := A) (B := funnyProd B C) p.1 (qD p.2 h))
 
-def funnyAssocInvR (A B C : SmallCat) (a : A.Obj) :
+def zp (A B C : SmallCat) (a : A.Obj) :
     CatFunctor (funnyProd B C) (funnyProd (funnyProd A B) C) :=
-  funnyLift (C := funnyProd (funnyProd A B) C)
+  zR (C := funnyProd (funnyProd A B) C)
     (fun b c => ((a, b), c))
-    (fun g c => funnyLeftStep (A := funnyProd A B) (B := C) (funnyRightStep a g) c)
-    (fun b h => funnyRightStep (A := funnyProd A B) (B := C) (a, b) h)
+    (fun g c => qE (A := funnyProd A B) (B := C) (qD a g) c)
+    (fun b h => qD (A := funnyProd A B) (B := C) (a, b) h)
     (fun b c => by
-      rw [funnyMap_id_right a b]
-      exact funnyMap_id_left (A := funnyProd A B) (B := C) (a, b) c)
+      rw [qZ a b]
+      exact qa (A := funnyProd A B) (B := C) (a, b) c)
     (fun g₁ g₂ c => by
-      rw [funnyMap_comp_right a g₁ g₂]
-      exact funnyMap_comp_left (A := funnyProd A B) (B := C) _ _ c)
-    (fun b c => funnyMap_id_right (A := funnyProd A B) (B := C) (a, b) c)
-    (fun b h₁ h₂ => funnyMap_comp_right (A := funnyProd A B) (B := C) (a, b) h₁ h₂)
+      rw [qg a g₁ g₂]
+      exact qf (A := funnyProd A B) (B := C) _ _ c)
+    (fun b c => qZ (A := funnyProd A B) (B := C) (a, b) c)
+    (fun b h₁ h₂ => qg (A := funnyProd A B) (B := C) (a, b) h₁ h₂)
 
 def funnyAssocInv (A B C : SmallCat) :
     CatFunctor (funnyProd A (funnyProd B C)) (funnyProd (funnyProd A B) C) :=
-  funnyLift (C := funnyProd (funnyProd A B) C)
+  zR (C := funnyProd (funnyProd A B) C)
     (fun a q => ((a, q.1), q.2))
-    (fun f q => funnyLeftStep (A := funnyProd A B) (B := C) (funnyLeftStep f q.1) q.2)
-    (fun a m => (funnyAssocInvR A B C a).map m)
+    (fun f q => qE (A := funnyProd A B) (B := C) (qE f q.1) q.2)
+    (fun a m => (zp A B C a).map m)
     (fun a q => by
-      rw [funnyMap_id_left a q.1]
-      exact funnyMap_id_left (A := funnyProd A B) (B := C) (a, q.1) q.2)
+      rw [qa a q.1]
+      exact qa (A := funnyProd A B) (B := C) (a, q.1) q.2)
     (fun f₁ f₂ q => by
-      rw [funnyMap_comp_left f₁ f₂ q.1]
-      exact funnyMap_comp_left (A := funnyProd A B) (B := C) _ _ q.2)
-    (fun a q => (funnyAssocInvR A B C a).map_id q)
-    (fun a m₁ m₂ => (funnyAssocInvR A B C a).map_comp m₁ m₂)
+      rw [qf f₁ f₂ q.1]
+      exact qf (A := funnyProd A B) (B := C) _ _ q.2)
+    (fun a q => (zp A B C a).map_id q)
+    (fun a m₁ m₂ => (zp A B C a).map_comp m₁ m₂)
 
 lemma funnyAssocInv_left {A B C : SmallCat} {a₁ a₂ : A.Obj}
     (f : A.Hom a₁ a₂) (q : (funnyProd B C).Obj) :
-    (funnyAssocInv A B C).map (funnyLeftStep (A := A) (B := funnyProd B C) f q) =
-      funnyLeftStep (A := funnyProd A B) (B := C) (funnyLeftStep f q.1) q.2 :=
+    (funnyAssocInv A B C).map (qE (A := A) (B := funnyProd B C) f q) =
+      qE (A := funnyProd A B) (B := C) (qE f q.1) q.2 :=
   (funnyProd (funnyProd A B) C).comp_id
-    (funnyLeftStep (A := funnyProd A B) (B := C) (funnyLeftStep f q.1) q.2)
+    (qE (A := funnyProd A B) (B := C) (qE f q.1) q.2)
 
 lemma funnyAssocInv_right {A B C : SmallCat} (a : A.Obj) {q₁ q₂ : (funnyProd B C).Obj}
     (m : (funnyProd B C).Hom q₁ q₂) :
-    (funnyAssocInv A B C).map (funnyRightStep (A := A) (B := funnyProd B C) a m) =
-      (funnyAssocInvR A B C a).map m :=
-  (funnyProd (funnyProd A B) C).comp_id ((funnyAssocInvR A B C a).map m)
+    (funnyAssocInv A B C).map (qD (A := A) (B := funnyProd B C) a m) =
+      (zp A B C a).map m :=
+  (funnyProd (funnyProd A B) C).comp_id ((zp A B C a).map m)
 
 lemma funnyAssocInv_right1 {A B C : SmallCat} (a : A.Obj) {b₁ b₂ : B.Obj}
     (g : B.Hom b₁ b₂) (c : C.Obj) :
     (funnyAssocInv A B C).map
-        (funnyRightStep (A := A) (B := funnyProd B C) a (funnyLeftStep g c)) =
-      funnyLeftStep (A := funnyProd A B) (B := C) (funnyRightStep a g) c := by
+        (qD (A := A) (B := funnyProd B C) a (qE g c)) =
+      qE (A := funnyProd A B) (B := C) (qD a g) c := by
   erw [funnyAssocInv_right]
   exact (funnyProd (funnyProd A B) C).comp_id
-    (funnyLeftStep (A := funnyProd A B) (B := C) (funnyRightStep a g) c)
+    (qE (A := funnyProd A B) (B := C) (qD a g) c)
 
 lemma funnyAssocInv_right2 {A B C : SmallCat} (a : A.Obj) (b : B.Obj)
     {c₁ c₂ : C.Obj} (h : C.Hom c₁ c₂) :
     (funnyAssocInv A B C).map
-        (funnyRightStep (A := A) (B := funnyProd B C) a (funnyRightStep b h)) =
-      funnyRightStep (A := funnyProd A B) (B := C) (a, b) h := by
+        (qD (A := A) (B := funnyProd B C) a (qD b h)) =
+      qD (A := funnyProd A B) (B := C) (a, b) h := by
   erw [funnyAssocInv_right]
   exact (funnyProd (funnyProd A B) C).comp_id
-    (funnyRightStep (A := funnyProd A B) (B := C) (a, b) h)
+    (qD (A := funnyProd A B) (B := C) (a, b) h)
 
 /-- Helper: two functors out of `funnyProd (funnyProd A B) C` are equal if they agree on
     objects and the 3 generating step types. -/
-lemma funnyFunctor3_ext {A B C D : SmallCat}
+lemma zc {A B C D : SmallCat}
     {F G : CatFunctor (funnyProd (funnyProd A B) C) D}
     (hobj : F.obj = G.obj)
     (h1 : ∀ {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj) (c : C.Obj),
-      HEq (F.map (funnyLeftStep (funnyLeftStep f b) c))
-          (G.map (funnyLeftStep (funnyLeftStep f b) c)))
+      HEq (F.map (qE (qE f b) c))
+          (G.map (qE (qE f b) c)))
     (h2 : ∀ (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) (c : C.Obj),
-      HEq (F.map (funnyLeftStep (funnyRightStep a g) c))
-          (G.map (funnyLeftStep (funnyRightStep a g) c)))
+      HEq (F.map (qE (qD a g) c))
+          (G.map (qE (qD a g) c)))
     (h3 : ∀ (a : A.Obj) (b : B.Obj) {c₁ c₂ : C.Obj} (h : C.Hom c₁ c₂),
-      HEq (F.map (funnyRightStep (a, b) h)) (G.map (funnyRightStep (a, b) h))) :
+      HEq (F.map (qD (a, b) h)) (G.map (qD (a, b) h))) :
     F = G := by
-  apply funnyFunctor_ext hobj
+  apply qU hobj
   · intro p q m c
     let emb : CatFunctor (funnyProd A B) (funnyProd (funnyProd A B) C) :=
       { obj := fun r => (r, c)
-        map := fun k => funnyLeftStep k c
-        map_id := fun r => funnyMap_id_left r c
-        map_comp := fun k₁ k₂ => funnyMap_comp_left k₁ k₂ c }
+        map := fun k => qE k c
+        map_id := fun r => qa r c
+        map_comp := fun k₁ k₂ => qf k₁ k₂ c }
     have hE : CatFunctor.comp emb F = CatFunctor.comp emb G := by
-      apply funnyFunctor_ext
+      apply qU
       · funext r; exact congrFun hobj (r, c)
       · intro a₁ a₂ f b; exact h1 f b c
       · intro a b₁ b₂ g; exact h2 a g c
-    exact catFunctor_map_heq hE m
+    exact qH hE m
   · intro ⟨a, b⟩ c₁ c₂ h; exact h3 a b h
 
 lemma funnyFunctor3R_ext {A B C D : SmallCat}
     {F G : CatFunctor (funnyProd A (funnyProd B C)) D}
     (hobj : F.obj = G.obj)
     (h1 : ∀ {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj) (c : C.Obj),
-      HEq (F.map (funnyLeftStep f (b, c)))
-          (G.map (funnyLeftStep f (b, c))))
+      HEq (F.map (qE f (b, c)))
+          (G.map (qE f (b, c))))
     (h2 : ∀ (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) (c : C.Obj),
-      HEq (F.map (funnyRightStep a (funnyLeftStep g c)))
-          (G.map (funnyRightStep a (funnyLeftStep g c))))
+      HEq (F.map (qD a (qE g c)))
+          (G.map (qD a (qE g c))))
     (h3 : ∀ (a : A.Obj) (b : B.Obj) {c₁ c₂ : C.Obj} (h : C.Hom c₁ c₂),
-      HEq (F.map (funnyRightStep a (funnyRightStep b h)))
-          (G.map (funnyRightStep a (funnyRightStep b h)))) :
+      HEq (F.map (qD a (qD b h)))
+          (G.map (qD a (qD b h)))) :
     F = G := by
-  apply funnyFunctor_ext hobj
+  apply qU hobj
   · intro a₁ a₂ f ⟨b, c⟩; exact h1 f b c
   · intro a p q m
     let emb : CatFunctor (funnyProd B C) (funnyProd A (funnyProd B C)) :=
       { obj := fun r => (a, r)
-        map := fun k => funnyRightStep a k
-        map_id := fun r => funnyMap_id_right a r
-        map_comp := fun k₁ k₂ => funnyMap_comp_right a k₁ k₂ }
+        map := fun k => qD a k
+        map_id := fun r => qZ a r
+        map_comp := fun k₁ k₂ => qg a k₁ k₂ }
     have hE : CatFunctor.comp emb F = CatFunctor.comp emb G := by
-      apply funnyFunctor_ext
+      apply qU
       · funext r; exact congrFun hobj (a, r)
       · intro b₁ b₂ g c; exact h2 a g c
       · intro b c₁ c₂ h; exact h3 a b h
-    exact catFunctor_map_heq hE m
+    exact qH hE m
 
-def funnyAssoc (A B C : SmallCat) :
+def qn (A B C : SmallCat) :
     CatIso (funnyProd (funnyProd A B) C) (funnyProd A (funnyProd B C)) where
-  toFun := funnyAssocTo A B C
+  toFun := zj A B C
   invFun := funnyAssocInv A B C
   left_inv := by
-    apply funnyFunctor3_ext
+    apply zc
     · funext ⟨⟨a, b⟩, c⟩; rfl
     · intro a₁ a₂ f b c
-      dsimp [CatFunctor.comp]; erw [funnyAssocTo_left1, funnyAssocInv_left]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [zS, funnyAssocInv_left]; exact HEq.rfl
     · intro a b₁ b₂ g c
-      dsimp [CatFunctor.comp]; erw [funnyAssocTo_left2, funnyAssocInv_right1]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [zK, funnyAssocInv_right1]; exact HEq.rfl
     · intro a b c₁ c₂ h
-      dsimp [CatFunctor.comp]; erw [funnyAssocTo_right, funnyAssocInv_right2]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [zJ, funnyAssocInv_right2]; exact HEq.rfl
   right_inv := by
     apply funnyFunctor3R_ext
     · funext ⟨a, ⟨b, c⟩⟩; rfl
     · intro a₁ a₂ f b c
-      dsimp [CatFunctor.comp]; erw [funnyAssocInv_left, funnyAssocTo_left1]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [funnyAssocInv_left, zS]; exact HEq.rfl
     · intro a b₁ b₂ g c
-      dsimp [CatFunctor.comp]; erw [funnyAssocInv_right1, funnyAssocTo_left2]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [funnyAssocInv_right1, zK]; exact HEq.rfl
     · intro a b c₁ c₂ h
-      dsimp [CatFunctor.comp]; erw [funnyAssocInv_right2, funnyAssocTo_right]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [funnyAssocInv_right2, zJ]; exact HEq.rfl
 
-def funnyLeftUnitorTo (A : SmallCat) : CatFunctor (funnyProd terminalCat A) A :=
-  funnyLift (fun _ a => a) (fun _ a => A.id a) (fun _ f => f)
+def zD (A : SmallCat) : CatFunctor (funnyProd terminalCat A) A :=
+  zR (fun _ a => a) (fun _ a => A.id a) (fun _ f => f)
     (fun _ _ => rfl) (fun _ _ a => (A.id_comp (A.id a)).symm)
     (fun _ _ => rfl) (fun _ _ _ => rfl)
 
-lemma funnyLeftUnitorTo_left (A : SmallCat) (a : A.Obj) :
-    (funnyLeftUnitorTo A).map
-        (funnyLeftStep (A := terminalCat) (B := A) (a₁ := PUnit.unit) (a₂ := PUnit.unit)
+lemma zA (A : SmallCat) (a : A.Obj) :
+    (zD A).map
+        (qE (A := terminalCat) (B := A) (a₁ := PUnit.unit) (a₂ := PUnit.unit)
           PUnit.unit a) =
       A.id a :=
   A.comp_id (A.id a)
 
-lemma funnyLeftUnitorTo_right (A : SmallCat) {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) :
-    (funnyLeftUnitorTo A).map (funnyRightStep (A := terminalCat) (B := A) PUnit.unit f) = f :=
+lemma qp (A : SmallCat) {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) :
+    (zD A).map (qD (A := terminalCat) (B := A) PUnit.unit f) = f :=
   A.comp_id _
 
-def funnyLeftUnitor (A : SmallCat) : CatIso (funnyProd terminalCat A) A where
-  toFun := funnyLeftUnitorTo A
+def qj (A : SmallCat) : CatIso (funnyProd terminalCat A) A where
+  toFun := zD A
   invFun :=
     { obj := fun a => (PUnit.unit, a)
-      map := fun f => funnyRightStep (A := terminalCat) (B := A) PUnit.unit f
-      map_id := fun a => funnyMap_id_right (A := terminalCat) (B := A) PUnit.unit a
-      map_comp := fun f g => funnyMap_comp_right (A := terminalCat) (B := A) PUnit.unit f g }
+      map := fun f => qD (A := terminalCat) (B := A) PUnit.unit f
+      map_id := fun a => qZ (A := terminalCat) (B := A) PUnit.unit a
+      map_comp := fun f g => qg (A := terminalCat) (B := A) PUnit.unit f g }
   left_inv := by
-    apply funnyFunctor_ext
+    apply qU
     · funext ⟨⟨⟩, a⟩; rfl
     · intro ⟨⟩ ⟨⟩ ⟨⟩ a
       dsimp [CatFunctor.comp]
-      rw [funnyLeftUnitorTo_left]
-      exact heq_of_eq ((funnyMap_id_right (A := terminalCat) PUnit.unit a).trans
-        (funnyMap_id_left (A := terminalCat) PUnit.unit a).symm)
+      rw [zA]
+      exact heq_of_eq ((qZ (A := terminalCat) PUnit.unit a).trans
+        (qa (A := terminalCat) PUnit.unit a).symm)
     · intro ⟨⟩ a₁ a₂ f
-      dsimp [CatFunctor.comp]; erw [funnyLeftUnitorTo_right]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [qp]; exact HEq.rfl
   right_inv := by
     apply CatFunctor.ext (by rfl)
     intro a₁ a₂ f
-    change (funnyLeftUnitorTo A).map (funnyRightStep PUnit.unit f) ≍ f; rw [funnyLeftUnitorTo_right]; exact HEq.rfl
+    change (zD A).map (qD PUnit.unit f) ≍ f; rw [qp]; exact HEq.rfl
 
-def funnyRightUnitorTo (A : SmallCat) : CatFunctor (funnyProd A terminalCat) A :=
-  funnyLift (fun a _ => a) (fun f _ => f) (fun a _ => A.id a)
+def qs (A : SmallCat) : CatFunctor (funnyProd A terminalCat) A :=
+  zR (fun a _ => a) (fun f _ => f) (fun a _ => A.id a)
     (fun _ _ => rfl) (fun _ _ _ => rfl)
     (fun _ _ => rfl) (fun a _ _ => (A.id_comp (A.id a)).symm)
 
-lemma funnyRightUnitorTo_left (A : SmallCat) {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) :
-    (funnyRightUnitorTo A).map (funnyLeftStep (A := A) (B := terminalCat) f PUnit.unit) = f :=
+lemma qo (A : SmallCat) {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) :
+    (qs A).map (qE (A := A) (B := terminalCat) f PUnit.unit) = f :=
   A.comp_id _
 
-lemma funnyRightUnitorTo_right (A : SmallCat) (a : A.Obj) :
-    (funnyRightUnitorTo A).map
-        (funnyRightStep (A := A) (B := terminalCat) (b₁ := PUnit.unit) (b₂ := PUnit.unit)
+lemma qt (A : SmallCat) (a : A.Obj) :
+    (qs A).map
+        (qD (A := A) (B := terminalCat) (b₁ := PUnit.unit) (b₂ := PUnit.unit)
           a PUnit.unit) =
       A.id a :=
   A.comp_id (A.id a)
 
-def funnyRightUnitor (A : SmallCat) : CatIso (funnyProd A terminalCat) A where
-  toFun := funnyRightUnitorTo A
+def qe (A : SmallCat) : CatIso (funnyProd A terminalCat) A where
+  toFun := qs A
   invFun :=
     { obj := fun a => (a, PUnit.unit)
-      map := fun f => funnyLeftStep (A := A) (B := terminalCat) f PUnit.unit
-      map_id := fun a => funnyMap_id_left (A := A) (B := terminalCat) a PUnit.unit
-      map_comp := fun f g => funnyMap_comp_left (A := A) (B := terminalCat) f g PUnit.unit }
+      map := fun f => qE (A := A) (B := terminalCat) f PUnit.unit
+      map_id := fun a => qa (A := A) (B := terminalCat) a PUnit.unit
+      map_comp := fun f g => qf (A := A) (B := terminalCat) f g PUnit.unit }
   left_inv := by
-    apply funnyFunctor_ext
+    apply qU
     · funext ⟨a, ⟨⟩⟩; rfl
     · intro a₁ a₂ f ⟨⟩
-      dsimp [CatFunctor.comp]; erw [funnyRightUnitorTo_left]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [qo]; exact HEq.rfl
     · intro a ⟨⟩ ⟨⟩ ⟨⟩
       dsimp [CatFunctor.comp]
-      rw [funnyRightUnitorTo_right]
-      exact heq_of_eq ((funnyMap_id_left (B := terminalCat) a PUnit.unit).trans
-        (funnyMap_id_right (B := terminalCat) a PUnit.unit).symm)
+      rw [qt]
+      exact heq_of_eq ((qa (B := terminalCat) a PUnit.unit).trans
+        (qZ (B := terminalCat) a PUnit.unit).symm)
   right_inv := by
     apply CatFunctor.ext (by rfl)
     intro a₁ a₂ f
-    change (funnyRightUnitorTo A).map (funnyLeftStep f PUnit.unit) ≍ f; rw [funnyRightUnitorTo_left]; exact HEq.rfl
+    change (qs A).map (qE f PUnit.unit) ≍ f; rw [qo]; exact HEq.rfl
 
 def funnyRAdjInv {A B C : SmallCat} (Ψ : CatFunctor A (funnyHom B C)) :
     CatFunctor (funnyProd A B) C :=
-  funnyLift
+  zR
     (fun a b => (Ψ.obj a).obj b)
     (fun f b => Ψ.map f b)
     (fun a g => (Ψ.obj a).map g)
@@ -1127,16 +1127,16 @@ def funnyRAdj (A B C : SmallCat) :
   toFun Φ :=
     { obj := fun a =>
         { obj := fun b => Φ.obj (a, b)
-          map := fun g => Φ.map (funnyRightStep a g)
-          map_id := fun b => by rw [funnyMap_id_right a b]; exact Φ.map_id (a, b)
-          map_comp := fun g₁ g₂ => by rw [funnyMap_comp_right a g₁ g₂]; exact Φ.map_comp _ _ }
-      map := fun f b => Φ.map (funnyLeftStep f b)
-      map_id := fun a => funext fun b => by rw [funnyMap_id_left a b]; exact Φ.map_id (a, b)
+          map := fun g => Φ.map (qD a g)
+          map_id := fun b => by rw [qZ a b]; exact Φ.map_id (a, b)
+          map_comp := fun g₁ g₂ => by rw [qg a g₁ g₂]; exact Φ.map_comp _ _ }
+      map := fun f b => Φ.map (qE f b)
+      map_id := fun a => funext fun b => by rw [qa a b]; exact Φ.map_id (a, b)
       map_comp := fun f₁ f₂ => funext fun b => by
-        rw [funnyMap_comp_left f₁ f₂ b]; exact Φ.map_comp _ _ }
+        rw [qf f₁ f₂ b]; exact Φ.map_comp _ _ }
   invFun := funnyRAdjInv
   left_inv Φ := by
-    apply funnyFunctor_ext (by rfl)
+    apply qU (by rfl)
     · intro a₁ a₂ f b; exact heq_of_eq (C.comp_id _)
     · intro a b₁ b₂ g; exact heq_of_eq (C.comp_id _)
   right_inv Ψ := by
@@ -1147,10 +1147,10 @@ def funnyRAdj (A B C : SmallCat) :
     · intro a₁ a₂ f
       have h1 : ∀ a, (let F : CatFunctor B C :=
           { obj := fun b => (funnyRAdjInv Ψ).obj (a, b)
-            map := fun g => (funnyRAdjInv Ψ).map (funnyRightStep a g)
-            map_id := fun b => by rw [funnyMap_id_right a b]; exact (funnyRAdjInv Ψ).map_id (a, b)
+            map := fun g => (funnyRAdjInv Ψ).map (qD a g)
+            map_id := fun b => by rw [qZ a b]; exact (funnyRAdjInv Ψ).map_id (a, b)
             map_comp := fun g₁ g₂ => by
-              rw [funnyMap_comp_right a g₁ g₂]; exact (funnyRAdjInv Ψ).map_comp _ _ }
+              rw [qg a g₁ g₂]; exact (funnyRAdjInv Ψ).map_comp _ _ }
           F = Ψ.obj a) := fun a => by
         apply CatFunctor.ext (by rfl)
         intro b₁ b₂ g; exact heq_of_eq (C.comp_id _)
@@ -1159,7 +1159,7 @@ def funnyRAdj (A B C : SmallCat) :
 
 def funnyLAdjInv {A B C : SmallCat} (Ψ : CatFunctor B (funnyHom A C)) :
     CatFunctor (funnyProd A B) C :=
-  funnyLift
+  zR
     (fun a b => (Ψ.obj b).obj a)
     (fun f b => (Ψ.obj b).map f)
     (fun a g => Ψ.map g a)
@@ -1173,16 +1173,16 @@ def funnyLAdj (A B C : SmallCat) :
   toFun Φ :=
     { obj := fun b =>
         { obj := fun a => Φ.obj (a, b)
-          map := fun f => Φ.map (funnyLeftStep f b)
-          map_id := fun a => by rw [funnyMap_id_left a b]; exact Φ.map_id (a, b)
-          map_comp := fun f₁ f₂ => by rw [funnyMap_comp_left f₁ f₂ b]; exact Φ.map_comp _ _ }
-      map := fun g a => Φ.map (funnyRightStep a g)
-      map_id := fun b => funext fun a => by rw [funnyMap_id_right a b]; exact Φ.map_id (a, b)
+          map := fun f => Φ.map (qE f b)
+          map_id := fun a => by rw [qa a b]; exact Φ.map_id (a, b)
+          map_comp := fun f₁ f₂ => by rw [qf f₁ f₂ b]; exact Φ.map_comp _ _ }
+      map := fun g a => Φ.map (qD a g)
+      map_id := fun b => funext fun a => by rw [qZ a b]; exact Φ.map_id (a, b)
       map_comp := fun g₁ g₂ => funext fun a => by
-        rw [funnyMap_comp_right a g₁ g₂]; exact Φ.map_comp _ _ }
+        rw [qg a g₁ g₂]; exact Φ.map_comp _ _ }
   invFun := funnyLAdjInv
   left_inv Φ := by
-    apply funnyFunctor_ext (by rfl)
+    apply qU (by rfl)
     · intro a₁ a₂ f b; exact heq_of_eq (C.comp_id _)
     · intro a b₁ b₂ g; exact heq_of_eq (C.comp_id _)
   right_inv Ψ := by
@@ -1193,10 +1193,10 @@ def funnyLAdj (A B C : SmallCat) :
     · intro b₁ b₂ g
       have h1 : ∀ b, (let F : CatFunctor A C :=
           { obj := fun a => (funnyLAdjInv Ψ).obj (a, b)
-            map := fun f => (funnyLAdjInv Ψ).map (funnyLeftStep f b)
-            map_id := fun a => by rw [funnyMap_id_left a b]; exact (funnyLAdjInv Ψ).map_id (a, b)
+            map := fun f => (funnyLAdjInv Ψ).map (qE f b)
+            map_id := fun a => by rw [qa a b]; exact (funnyLAdjInv Ψ).map_id (a, b)
             map_comp := fun f₁ f₂ => by
-              rw [funnyMap_comp_left f₁ f₂ b]; exact (funnyLAdjInv Ψ).map_comp _ _ }
+              rw [qf f₁ f₂ b]; exact (funnyLAdjInv Ψ).map_comp _ _ }
           F = Ψ.obj b) := fun b => by
         apply CatFunctor.ext (by rfl)
         intro a₁ a₂ f; exact heq_of_eq (C.comp_id _)
@@ -1208,106 +1208,106 @@ def M_funny : MonoidalBiclosedCat where
   tensor := funnyProd
   tensorMap := funnyMap
   tensorMap_id A B := by
-    apply funnyFunctor_ext (by rfl)
-    · intro a₁ a₂ f b; exact heq_of_eq (funnyMap_left _ _ f b)
-    · intro a b₁ b₂ g; exact heq_of_eq (funnyMap_right _ _ a g)
+    apply qU (by rfl)
+    · intro a₁ a₂ f b; exact heq_of_eq (qb _ _ f b)
+    · intro a b₁ b₂ g; exact heq_of_eq (qc _ _ a g)
   tensorMap_comp f₁ f₂ g₁ g₂ := by
-    apply funnyFunctor_ext (by rfl)
+    apply qU (by rfl)
     · intro a₁ a₂ m b
-      dsimp [CatFunctor.comp]; erw [funnyMap_left]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [qb]; exact HEq.rfl
     · intro a b₁ b₂ n
-      dsimp [CatFunctor.comp]; erw [funnyMap_right]; exact HEq.rfl
+      dsimp [CatFunctor.comp]; erw [qc]; exact HEq.rfl
   unit := terminalCat
-  assoc := funnyAssoc
+  assoc := qn
   assoc_nat f g h := by
-    apply funnyFunctor3_ext
+    apply zc
     · funext ⟨⟨a, b⟩, c⟩; rfl
     · intro a₁ a₂ m b c
-      dsimp [CatFunctor.comp, funnyAssoc]
-      erw [funnyMap_left, funnyMap_left, funnyAssocTo_left1]
+      dsimp [CatFunctor.comp, qn]
+      erw [qb, qb, zS]
       exact HEq.rfl
     · intro a b₁ b₂ n c
-      dsimp [CatFunctor.comp, funnyAssoc]
-      erw [funnyMap_left, funnyMap_right, funnyAssocTo_left2]
+      dsimp [CatFunctor.comp, qn]
+      erw [qb, qc, zK]
       exact HEq.rfl
     · intro a b c₁ c₂ k
-      dsimp [CatFunctor.comp, funnyAssoc]
-      erw [funnyMap_right, funnyAssocTo_right]
+      dsimp [CatFunctor.comp, qn]
+      erw [qc, zJ]
       exact HEq.rfl
-  leftUnitor := funnyLeftUnitor
+  leftUnitor := qj
   leftUnitor_nat f := by
-    apply funnyFunctor_ext
+    apply qU
     · funext ⟨⟨⟩, a⟩; rfl
     · intro ⟨⟩ ⟨⟩ ⟨⟩ a
-      dsimp [CatFunctor.comp, funnyLeftUnitor]
-      erw [funnyMap_left, funnyLeftUnitorTo_left, funnyLeftUnitorTo_left, f.map_id]
+      dsimp [CatFunctor.comp, qj]
+      erw [qb, zA, zA, f.map_id]
       exact HEq.rfl
     · intro ⟨⟩ a₁ a₂ m
-      dsimp [CatFunctor.comp, funnyLeftUnitor]
-      erw [funnyMap_right, funnyLeftUnitorTo_right, funnyLeftUnitorTo_right]
+      dsimp [CatFunctor.comp, qj]
+      erw [qc, qp, qp]
       exact HEq.rfl
-  rightUnitor := funnyRightUnitor
+  rightUnitor := qe
   rightUnitor_nat f := by
-    apply funnyFunctor_ext
+    apply qU
     · funext ⟨a, ⟨⟩⟩; rfl
     · intro a₁ a₂ m ⟨⟩
-      dsimp [CatFunctor.comp, funnyRightUnitor]
-      erw [funnyMap_left, funnyRightUnitorTo_left, funnyRightUnitorTo_left]
+      dsimp [CatFunctor.comp, qe]
+      erw [qb, qo, qo]
       exact HEq.rfl
     · intro a ⟨⟩ ⟨⟩ ⟨⟩
-      dsimp [CatFunctor.comp, funnyRightUnitor]
-      erw [funnyMap_right, funnyRightUnitorTo_right, funnyRightUnitorTo_right, f.map_id]
+      dsimp [CatFunctor.comp, qe]
+      erw [qc, qt, qt, f.map_id]
       exact HEq.rfl
   pentagon A B C D := by
-    apply funnyFunctor_ext
+    apply qU
     · funext ⟨⟨⟨a, b⟩, c⟩, d⟩; rfl
     · intro p q m d
       let emb : CatFunctor (funnyProd (funnyProd A B) C) (funnyProd (funnyProd (funnyProd A B) C) D) :=
         { obj := fun r => (r, d)
-          map := fun k => funnyLeftStep k d
-          map_id := fun r => funnyMap_id_left r d
-          map_comp := fun k₁ k₂ => funnyMap_comp_left k₁ k₂ d }
+          map := fun k => qE k d
+          map_id := fun r => qa r d
+          map_comp := fun k₁ k₂ => qf k₁ k₂ d }
       have h3 : CatFunctor.comp emb
-          (CatFunctor.comp (funnyMap (funnyAssoc A B C).toFun (CatFunctor.id D))
-            (CatFunctor.comp (funnyAssoc A (funnyProd B C) D).toFun
-              (funnyMap (CatFunctor.id A) (funnyAssoc B C D).toFun))) =
+          (CatFunctor.comp (funnyMap (qn A B C).toFun (CatFunctor.id D))
+            (CatFunctor.comp (qn A (funnyProd B C) D).toFun
+              (funnyMap (CatFunctor.id A) (qn B C D).toFun))) =
           CatFunctor.comp emb
-            (CatFunctor.comp (funnyAssoc (funnyProd A B) C D).toFun
-              (funnyAssoc A B (funnyProd C D)).toFun) := by
-        apply funnyFunctor3_ext
+            (CatFunctor.comp (qn (funnyProd A B) C D).toFun
+              (qn A B (funnyProd C D)).toFun) := by
+        apply zc
         · funext ⟨⟨a, b⟩, c⟩; rfl
         · intro a₁ a₂ f b c
-          dsimp [CatFunctor.comp, CatFunctor.id, emb, funnyAssoc]
-          erw [funnyMap_left]
+          dsimp [CatFunctor.comp, CatFunctor.id, emb, qn]
+          erw [qb]
           exact HEq.rfl
         · intro a b₁ b₂ g c
-          dsimp [CatFunctor.comp, CatFunctor.id, emb, funnyAssoc]
-          erw [funnyMap_left, funnyAssocTo_left2, funnyMap_right, funnyAssocTo_left1]
+          dsimp [CatFunctor.comp, CatFunctor.id, emb, qn]
+          erw [qb, zK, qc, zS]
           exact HEq.rfl
         · intro a b c₁ c₂ k'
-          dsimp [CatFunctor.comp, CatFunctor.id, emb, funnyAssoc]
-          erw [funnyMap_left, funnyAssocTo_right, funnyAssocTo_left2, funnyMap_right]
+          dsimp [CatFunctor.comp, CatFunctor.id, emb, qn]
+          erw [qb, zJ, zK, qc]
           exact HEq.rfl
-      exact catFunctor_map_heq h3 m
+      exact qH h3 m
     · intro ⟨⟨a, b⟩, c⟩ d₁ d₂ k
-      dsimp [CatFunctor.comp, CatFunctor.id, funnyAssoc]
-      erw [funnyMap_right, funnyAssocTo_right]
+      dsimp [CatFunctor.comp, CatFunctor.id, qn]
+      erw [qc, zJ]
       exact HEq.rfl
   triangle A B := by
-    apply funnyFunctor3_ext
-    · funext ⟨⟨a, ⟨⟩⟩, b⟩; dsimp [CatFunctor.comp, funnyMap, funnyLift, funnyAssoc, funnyAssocTo, funnyLeftUnitor, funnyLeftUnitorTo, funnyRightUnitor, funnyRightUnitorTo]; rfl
+    apply zc
+    · funext ⟨⟨a, ⟨⟩⟩, b⟩; dsimp [CatFunctor.comp, funnyMap, zR, qn, zj, qj, zD, qe, qs]; rfl
     · intro a₁ a₂ f ⟨⟩ b
-      dsimp [CatFunctor.comp, funnyAssoc, funnyLeftUnitor, funnyRightUnitor]
-      erw [funnyAssocTo_left1, funnyMap_left, funnyMap_left, funnyRightUnitorTo_left]
+      dsimp [CatFunctor.comp, qn, qj, qe]
+      erw [zS, qb, qb, qo]
       exact HEq.rfl
     · intro a ⟨⟩ ⟨⟩ ⟨⟩ b
-      dsimp [CatFunctor.comp, funnyAssoc, funnyLeftUnitor, funnyRightUnitor]
-      erw [funnyAssocTo_left2, funnyMap_right, funnyLeftUnitorTo_left,
-        funnyMap_left, funnyRightUnitorTo_right]
-      exact heq_of_eq ((funnyMap_id_right a b).trans (funnyMap_id_left a b).symm)
+      dsimp [CatFunctor.comp, qn, qj, qe]
+      erw [zK, qc, zA,
+        qb, qt]
+      exact heq_of_eq ((qZ a b).trans (qa a b).symm)
     · intro a ⟨⟩ b₁ b₂ g
-      dsimp [CatFunctor.comp, funnyAssoc, funnyLeftUnitor, funnyRightUnitor]
-      erw [funnyAssocTo_right, funnyMap_right, funnyLeftUnitorTo_right, funnyMap_right]
+      dsimp [CatFunctor.comp, qn, qj, qe]
+      erw [zJ, qc, qp, qc]
       exact HEq.rfl
   rHom := funnyHom
   rAdj := funnyRAdj
@@ -1316,14 +1316,14 @@ def M_funny : MonoidalBiclosedCat where
     · funext a
       apply CatFunctor.ext (by rfl)
       intro b₁ b₂ m
-      dsimp [funnyRAdj, CatFunctor.comp]; rw [funnyMap_right]; exact HEq.rfl
+      dsimp [funnyRAdj, CatFunctor.comp]; rw [qc]; exact HEq.rfl
     · intro a₁ a₂ m
       have h1 : ∀ a, (funnyRAdj _ _ _ (CatFunctor.comp (funnyMap f (CatFunctor.id _)) g)).obj a =
           (CatFunctor.comp f (funnyRAdj _ _ _ g)).obj a := fun a => by
         apply CatFunctor.ext (by rfl)
-        intro b₁ b₂ k; dsimp [funnyRAdj, CatFunctor.comp]; rw [funnyMap_right]; exact HEq.rfl
+        intro b₁ b₂ k; dsimp [funnyRAdj, CatFunctor.comp]; rw [qc]; exact HEq.rfl
       apply funnyHom_heq (h1 a₁) (h1 a₂)
-      intro b; dsimp [funnyRAdj, CatFunctor.comp]; rw [funnyMap_left]; exact HEq.rfl
+      intro b; dsimp [funnyRAdj, CatFunctor.comp]; rw [qb]; exact HEq.rfl
   lHom := funnyHom
   lAdj := funnyLAdj
   lAdj_nat f g := by
@@ -1331,14 +1331,14 @@ def M_funny : MonoidalBiclosedCat where
     · funext b
       apply CatFunctor.ext (by rfl)
       intro a₁ a₂ m
-      dsimp [funnyLAdj, CatFunctor.comp]; rw [funnyMap_left]; exact HEq.rfl
+      dsimp [funnyLAdj, CatFunctor.comp]; rw [qb]; exact HEq.rfl
     · intro b₁ b₂ m
       have h1 : ∀ b, (funnyLAdj _ _ _ (CatFunctor.comp (funnyMap (CatFunctor.id _) f) g)).obj b =
           (CatFunctor.comp f (funnyLAdj _ _ _ g)).obj b := fun b => by
         apply CatFunctor.ext (by rfl)
-        intro a₁ a₂ k; dsimp [funnyLAdj, CatFunctor.comp]; rw [funnyMap_left]; exact HEq.rfl
+        intro a₁ a₂ k; dsimp [funnyLAdj, CatFunctor.comp]; rw [qb]; exact HEq.rfl
       apply funnyHom_heq (h1 b₁) (h1 b₂)
-      intro a; dsimp [funnyLAdj, CatFunctor.comp]; rw [funnyMap_right]; exact HEq.rfl
+      intro a; dsimp [funnyLAdj, CatFunctor.comp]; rw [qc]; exact HEq.rfl
 
 /-- A 4-object category with two distinct morphisms `(false,false) → (true,true)`,
     separating `funnyProd 2 2` from `cartProd 2 2`. -/
@@ -1367,7 +1367,7 @@ def nonCommSqCat : SmallCat where
   comp_assoc f g h := by cases f <;> cases g <;> cases h <;> rfl
 
 def nonCommSqSep : CatFunctor (funnyProd arrowCat arrowCat) nonCommSqCat :=
-  funnyLift
+  zR
     (fun a b => (a, b))
     (fun {a₁ a₂} f b => match a₁, a₂, f, b with
       | false, false, _, b => NonCommSqHom.id (false, b)
@@ -1398,11 +1398,11 @@ def nonCommSqSep : CatFunctor (funnyProd arrowCat arrowCat) nonCommSqCat :=
 
 lemma funnyProd_arrow_not_comm :
     (funnyProd arrowCat arrowCat).comp
-      (funnyLeftStep (B := arrowCat) arrowHom01 false)
-      (funnyRightStep (A := arrowCat) true arrowHom01) ≠
+      (qE (B := arrowCat) arrowHom01 false)
+      (qD (A := arrowCat) true arrowHom01) ≠
     (funnyProd arrowCat arrowCat).comp
-      (funnyRightStep (A := arrowCat) false arrowHom01)
-      (funnyLeftStep (B := arrowCat) arrowHom01 true) := by
+      (qD (A := arrowCat) false arrowHom01)
+      (qE (B := arrowCat) arrowHom01 true) := by
   intro heq
   have h := congrArg nonCommSqSep.map heq
   change NonCommSqHom.diag false = NonCommSqHom.diag true at h
@@ -1413,19 +1413,19 @@ lemma not_strongMonoidalIso_cart_funny : IsEmpty (StrongMonoidalIsoId M_cart M_f
   let e : CatIso (cartProd arrowCat arrowCat) (funnyProd arrowCat arrowCat) :=
     S.tensorIso arrowCat arrowCat
   let m₁ := (funnyProd arrowCat arrowCat).comp
-    (funnyLeftStep (B := arrowCat) arrowHom01 false)
-    (funnyRightStep (A := arrowCat) true arrowHom01)
+    (qE (B := arrowCat) arrowHom01 false)
+    (qD (A := arrowCat) true arrowHom01)
   let m₂ := (funnyProd arrowCat arrowCat).comp
-    (funnyRightStep (A := arrowCat) false arrowHom01)
-    (funnyLeftStep (B := arrowCat) arrowHom01 true)
+    (qD (A := arrowCat) false arrowHom01)
+    (qE (B := arrowCat) arrowHom01 true)
   have h1 : e.invFun.map m₁ = e.invFun.map m₂ := by
     cases e.invFun.map m₁ with | mk a₁ b₁ =>
     cases e.invFun.map m₂ with | mk a₂ b₂ =>
     cases a₁; cases b₁; cases a₂; cases b₂; rfl
   have h2 : HEq (e.toFun.map (e.invFun.map m₁)) (e.toFun.map (e.invFun.map m₂)) := by
     rw [h1]
-  have h3 : HEq (e.toFun.map (e.invFun.map m₁)) m₁ := catFunctor_map_heq e.right_inv m₁
-  have h4 : HEq (e.toFun.map (e.invFun.map m₂)) m₂ := catFunctor_map_heq e.right_inv m₂
+  have h3 : HEq (e.toFun.map (e.invFun.map m₁)) m₁ := qH e.right_inv m₁
+  have h4 : HEq (e.toFun.map (e.invFun.map m₂)) m₂ := qH e.right_inv m₂
   exact funnyProd_arrow_not_comm (eq_of_heq (h3.symm.trans (h2.trans h4)))
 
 
@@ -1449,7 +1449,7 @@ def LeftAdjointEndo.ofRightTensor (M : MonoidalBiclosedCat) (B : SmallCat) : Lef
   map_id A := M.tensorMap_id A B
   map_comp f g := by
     have h := M.tensorMap_comp f g (CatFunctor.id B) (CatFunctor.id B)
-    rw [catFunctor_id_comp] at h
+    rw [qB] at h
     exact h
   rObj C := M.rHom B C
   adj A C := M.rAdj A B C
@@ -1461,7 +1461,7 @@ def LeftAdjointEndo.ofLeftTensor (M : MonoidalBiclosedCat) (A : SmallCat) : Left
   map_id B := M.tensorMap_id A B
   map_comp f g := by
     have h := M.tensorMap_comp (CatFunctor.id A) (CatFunctor.id A) f g
-    rw [catFunctor_id_comp] at h
+    rw [qB] at h
     exact h
   rObj C := M.lHom A C
   adj B C := M.lAdj A B C
@@ -1476,70 +1476,70 @@ def LeftAdjointEndo.mapIso (L : LeftAdjointEndo) {A B : SmallCat} (e : CatIso A 
 
 /-- Every `LeftAdjointEndo` preserves small coproducts. -/
 def LeftAdjointEndo.coprodIso (L : LeftAdjointEndo) (I : Type) (F : I → SmallCat) :
-    CatIso (coprodCat I (fun i => L.obj (F i))) (L.obj (coprodCat I F)) where
-  toFun := coprodDesc (fun i => L.map (coprodIn F i))
-  invFun := (L.adj (coprodCat I F) (coprodCat I (fun i => L.obj (F i)))).symm
-    (coprodDesc (fun i => L.adj (F i) _ (coprodIn (fun j => L.obj (F j)) i)))
+    CatIso (qW I (fun i => L.obj (F i))) (L.obj (qW I F)) where
+  toFun := qr (fun i => L.map (qV F i))
+  invFun := (L.adj (qW I F) (qW I (fun i => L.obj (F i)))).symm
+    (qr (fun i => L.adj (F i) _ (qV (fun j => L.obj (F j)) i)))
   left_inv := by
-    apply coprod_uniq
+    apply zP
     intro i
-    rw [← catFunctor_comp_assoc, coprodIn_desc, catFunctor_comp_id]
+    rw [← qA, qR, qC]
     apply (L.adj (F i) _).injective
-    rw [L.adj_nat, Equiv.apply_symm_apply, coprodIn_desc]
+    rw [L.adj_nat, Equiv.apply_symm_apply, qR]
   right_inv := by
-    apply (L.adj (coprodCat I F) _).injective
-    apply coprod_uniq
+    apply (L.adj (qW I F) _).injective
+    apply zP
     intro i
-    rw [← L.adj_nat, ← catFunctor_comp_assoc, ← L.adj_nat]
-    have h1 : CatFunctor.comp (L.map (coprodIn F i))
-        ((L.adj (coprodCat I F) (coprodCat I (fun j => L.obj (F j)))).symm
-          (coprodDesc (fun j => L.adj (F j) _ (coprodIn (fun k => L.obj (F k)) j)))) =
-        coprodIn (fun j => L.obj (F j)) i := by
+    rw [← L.adj_nat, ← qA, ← L.adj_nat]
+    have h1 : CatFunctor.comp (L.map (qV F i))
+        ((L.adj (qW I F) (qW I (fun j => L.obj (F j)))).symm
+          (qr (fun j => L.adj (F j) _ (qV (fun k => L.obj (F k)) j)))) =
+        qV (fun j => L.obj (F j)) i := by
       apply (L.adj (F i) _).injective
-      rw [L.adj_nat, Equiv.apply_symm_apply, coprodIn_desc]
-    rw [h1, coprodIn_desc, catFunctor_comp_id]
+      rw [L.adj_nat, Equiv.apply_symm_apply, qR]
+    rw [h1, qR, qC]
 
 /-- Every `LeftAdjointEndo` preserves coequalizers. -/
 def LeftAdjointEndo.coeqIso (L : LeftAdjointEndo) {A B : SmallCat} (u v : CatFunctor A B) :
     CatIso (coeqCat (L.map u) (L.map v)) (L.obj (coeqCat u v)) where
-  toFun := coeqDesc (L.map (coeqProj u v)) (by
-    rw [← L.map_comp, ← L.map_comp, coeqProj_eq])
+  toFun := zr (L.map (qI u v)) (by
+    rw [← L.map_comp, ← L.map_comp, zY])
   invFun := (L.adj (coeqCat u v) (coeqCat (L.map u) (L.map v))).symm
-    (coeqDesc (L.adj B _ (coeqProj (L.map u) (L.map v))) (by
-      rw [← L.adj_nat, ← L.adj_nat, coeqProj_eq]))
+    (zr (L.adj B _ (qI (L.map u) (L.map v))) (by
+      rw [← L.adj_nat, ← L.adj_nat, zY]))
   left_inv := by
-    apply coeq_uniq
-    rw [← catFunctor_comp_assoc, coeqProj_desc, catFunctor_comp_id]
+    apply zv
+    rw [← qA, qS, qC]
     apply (L.adj B _).injective
-    rw [L.adj_nat, Equiv.apply_symm_apply, coeqProj_desc]
+    rw [L.adj_nat, Equiv.apply_symm_apply, qS]
   right_inv := by
     apply (L.adj (coeqCat u v) _).injective
-    apply coeq_uniq
-    rw [← L.adj_nat, ← catFunctor_comp_assoc]
-    have h1 : CatFunctor.comp (L.map (coeqProj u v))
+    apply zv
+    rw [← L.adj_nat, ← qA]
+    have h1 : CatFunctor.comp (L.map (qI u v))
         ((L.adj (coeqCat u v) (coeqCat (L.map u) (L.map v))).symm
-          (coeqDesc (L.adj B _ (coeqProj (L.map u) (L.map v))) (by
-            rw [← L.adj_nat, ← L.adj_nat, coeqProj_eq]))) =
-        coeqProj (L.map u) (L.map v) := by
+          (zr (L.adj B _ (qI (L.map u) (L.map v))) (by
+            rw [← L.adj_nat, ← L.adj_nat, zY]))) =
+        qI (L.map u) (L.map v) := by
       apply (L.adj B _).injective
-      rw [L.adj_nat, Equiv.apply_symm_apply, coeqProj_desc]
-    rw [h1, coeqProj_desc, ← L.adj_nat, catFunctor_comp_id]
+      rw [L.adj_nat, Equiv.apply_symm_apply, qS]
+    rw [h1, qS, ← L.adj_nat, qC]
 
 /-- Functoriality of `coprodCat` on componentwise isomorphisms. -/
 def coprodCatIso {I : Type} {F G : I → SmallCat} (e : ∀ i, CatIso (F i) (G i)) :
-    CatIso (coprodCat I F) (coprodCat I G) where
-  toFun := coprodDesc (fun i => CatFunctor.comp (e i).toFun (coprodIn G i))
-  invFun := coprodDesc (fun i => CatFunctor.comp (e i).invFun (coprodIn F i))
+    CatIso (qW I F) (qW I G) where
+  toFun := qr (fun i => CatFunctor.comp (e i).toFun (qV G i))
+  invFun := qr (fun i => CatFunctor.comp (e i).invFun (qV F i))
   left_inv := by
-    apply coprod_uniq
+    apply zP
     intro i
-    rw [← catFunctor_comp_assoc, coprodIn_desc, catFunctor_comp_assoc, coprodIn_desc,
-      ← catFunctor_comp_assoc, (e i).left_inv, catFunctor_id_comp, catFunctor_comp_id]
+    rw [← qA, qR, qA, qR,
+      ← qA, (e i).left_inv, qB, qC]
   right_inv := by
-    apply coprod_uniq
+    apply zP
     intro i
-    rw [← catFunctor_comp_assoc, coprodIn_desc, catFunctor_comp_assoc, coprodIn_desc,
-      ← catFunctor_comp_assoc, (e i).right_inv, catFunctor_id_comp, catFunctor_comp_id]
+    rw [← qA, qR, qA, qR,
+      ← qA, (e i).right_inv, qB, qC]
 
 /-- Functoriality of `coeqCat` on isomorphisms intertwining parallel pairs. -/
 def coeqCatIso {A₁ B₁ A₂ B₂ : SmallCat}
@@ -1548,28 +1548,28 @@ def coeqCatIso {A₁ B₁ A₂ B₂ : SmallCat}
     (hu : CatFunctor.comp u₁ eB.toFun = CatFunctor.comp eA.toFun u₂)
     (hv : CatFunctor.comp v₁ eB.toFun = CatFunctor.comp eA.toFun v₂) :
     CatIso (coeqCat u₁ v₁) (coeqCat u₂ v₂) where
-  toFun := coeqDesc (CatFunctor.comp eB.toFun (coeqProj u₂ v₂)) (by
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, hu, hv,
-      catFunctor_comp_assoc, catFunctor_comp_assoc, coeqProj_eq])
-  invFun := coeqDesc (CatFunctor.comp eB.invFun (coeqProj u₁ v₁)) (by
+  toFun := zr (CatFunctor.comp eB.toFun (qI u₂ v₂)) (by
+    rw [← qA, ← qA, hu, hv,
+      qA, qA, zY])
+  invFun := zr (CatFunctor.comp eB.invFun (qI u₁ v₁)) (by
     have hu' : CatFunctor.comp u₂ eB.invFun = CatFunctor.comp eA.invFun u₁ := by
-      apply catIso_cancel_left eA
-      rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, eA.left_inv, catFunctor_id_comp]
-      rw [← hu, catFunctor_comp_assoc, eB.left_inv, catFunctor_comp_id]
+      apply qJ eA
+      rw [← qA, ← qA, eA.left_inv, qB]
+      rw [← hu, qA, eB.left_inv, qC]
     have hv' : CatFunctor.comp v₂ eB.invFun = CatFunctor.comp eA.invFun v₁ := by
-      apply catIso_cancel_left eA
-      rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, eA.left_inv, catFunctor_id_comp]
-      rw [← hv, catFunctor_comp_assoc, eB.left_inv, catFunctor_comp_id]
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, hu', hv',
-      catFunctor_comp_assoc, catFunctor_comp_assoc, coeqProj_eq])
+      apply qJ eA
+      rw [← qA, ← qA, eA.left_inv, qB]
+      rw [← hv, qA, eB.left_inv, qC]
+    rw [← qA, ← qA, hu', hv',
+      qA, qA, zY])
   left_inv := by
-    apply coeq_uniq
-    rw [← catFunctor_comp_assoc, coeqProj_desc, catFunctor_comp_assoc, coeqProj_desc,
-      ← catFunctor_comp_assoc, eB.left_inv, catFunctor_id_comp, catFunctor_comp_id]
+    apply zv
+    rw [← qA, qS, qA, qS,
+      ← qA, eB.left_inv, qB, qC]
   right_inv := by
-    apply coeq_uniq
-    rw [← catFunctor_comp_assoc, coeqProj_desc, catFunctor_comp_assoc, coeqProj_desc,
-      ← catFunctor_comp_assoc, eB.right_inv, catFunctor_id_comp, catFunctor_comp_id]
+    apply zv
+    rw [← qA, qS, qA, qS,
+      ← qA, eB.right_inv, qB, qC]
 
 /-- A natural transformation between two `LeftAdjointEndo`s. -/
 structure LeftAdjointNat (L₁ L₂ : LeftAdjointEndo) where
@@ -1580,24 +1580,24 @@ structure LeftAdjointNat (L₁ L₂ : LeftAdjointEndo) where
 lemma LeftAdjointNat.iso_coprod {L₁ L₂ : LeftAdjointEndo} (η : LeftAdjointNat L₁ L₂)
     (I : Type) (F : I → SmallCat)
     (hI : ∀ i, ∃ e : CatIso (L₁.obj (F i)) (L₂.obj (F i)), e.toFun = η.app (F i)) :
-    ∃ e : CatIso (L₁.obj (coprodCat I F)) (L₂.obj (coprodCat I F)),
-      e.toFun = η.app (coprodCat I F) := by
+    ∃ e : CatIso (L₁.obj (qW I F)) (L₂.obj (qW I F)),
+      e.toFun = η.app (qW I F) := by
   let eComp : ∀ i, CatIso (L₁.obj (F i)) (L₂.obj (F i)) := fun i => Classical.choose (hI i)
   have heComp : ∀ i, (eComp i).toFun = η.app (F i) := fun i => Classical.choose_spec (hI i)
   let eC := coprodCatIso eComp
-  let eFull := catIsoTrans (catIsoSymm (L₁.coprodIso I F)) (catIsoTrans eC (L₂.coprodIso I F))
+  let eFull := qM (qL (L₁.coprodIso I F)) (qM eC (L₂.coprodIso I F))
   refine ⟨eFull, ?_⟩
-  apply catIso_cancel_left (L₁.coprodIso I F)
+  apply qJ (L₁.coprodIso I F)
   have hL : CatFunctor.comp (L₁.coprodIso I F).toFun eFull.toFun =
       CatFunctor.comp eC.toFun (L₂.coprodIso I F).toFun := by
-    dsimp [eFull, catIsoTrans, catIsoSymm]
-    rw [← catFunctor_comp_assoc, (L₁.coprodIso I F).left_inv, catFunctor_id_comp]
+    dsimp [eFull, qM, qL]
+    rw [← qA, (L₁.coprodIso I F).left_inv, qB]
   rw [hL]
-  apply coprod_uniq
+  apply zP
   intro i
-  rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc]
+  rw [← qA, ← qA]
   dsimp [eC, coprodCatIso, LeftAdjointEndo.coprodIso]
-  rw [coprodIn_desc, coprodIn_desc, catFunctor_comp_assoc, coprodIn_desc, heComp, η.nat]
+  rw [qR, qR, qA, qR, heComp, η.nat]
 
 lemma LeftAdjointNat.iso_coeq {L₁ L₂ : LeftAdjointEndo} (η : LeftAdjointNat L₁ L₂)
     {A B : SmallCat} (u v : CatFunctor A B)
@@ -1609,18 +1609,18 @@ lemma LeftAdjointNat.iso_coeq {L₁ L₂ : LeftAdjointEndo} (η : LeftAdjointNat
   rcases hB with ⟨eB, heB⟩
   let eC := coeqCatIso (u₁ := L₁.map u) (v₁ := L₁.map v) (u₂ := L₂.map u) (v₂ := L₂.map v) eA eB
     (by rw [heA, heB, η.nat]) (by rw [heA, heB, η.nat])
-  let eFull := catIsoTrans (catIsoSymm (L₁.coeqIso u v)) (catIsoTrans eC (L₂.coeqIso u v))
+  let eFull := qM (qL (L₁.coeqIso u v)) (qM eC (L₂.coeqIso u v))
   refine ⟨eFull, ?_⟩
-  apply catIso_cancel_left (L₁.coeqIso u v)
+  apply qJ (L₁.coeqIso u v)
   have hL : CatFunctor.comp (L₁.coeqIso u v).toFun eFull.toFun =
       CatFunctor.comp eC.toFun (L₂.coeqIso u v).toFun := by
-    dsimp [eFull, catIsoTrans, catIsoSymm]
-    rw [← catFunctor_comp_assoc, (L₁.coeqIso u v).left_inv, catFunctor_id_comp]
+    dsimp [eFull, qM, qL]
+    rw [← qA, (L₁.coeqIso u v).left_inv, qB]
   rw [hL]
-  apply coeq_uniq
-  rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc]
+  apply zv
+  rw [← qA, ← qA]
   dsimp [eC, coeqCatIso, LeftAdjointEndo.coeqIso]
-  rw [coeqProj_desc, coeqProj_desc, catFunctor_comp_assoc, coeqProj_desc, heB, η.nat]
+  rw [qS, qS, qA, qS, heB, η.nat]
 
 /-! ### 2-step colimit presentation of every `A : SmallCat` from `terminalCat` and `arrowCat` -/
 
@@ -1629,37 +1629,37 @@ abbrev ArrIdx (A : SmallCat) : Type := Σ (p : A.Obj × A.Obj), A.Hom p.1 p.2
 abbrev freeDomIdx (A : SmallCat) : Type := ArrIdx A ⊕ ArrIdx A
 abbrev freeCodIdx (A : SmallCat) : Type := A.Obj ⊕ ArrIdx A
 
-abbrev freeCodFam (A : SmallCat) : freeCodIdx A → SmallCat
+abbrev qq (A : SmallCat) : freeCodIdx A → SmallCat
   | Sum.inl _ => terminalCat
   | Sum.inr _ => arrowCat
 
 def freeU (A : SmallCat) :
-    CatFunctor (coprodCat (freeDomIdx A) (fun _ => terminalCat))
-               (coprodCat (freeCodIdx A) (freeCodFam A)) :=
-  coprodDesc fun
-    | Sum.inl ⟨(a, _), _⟩ => coprodIn (freeCodFam A) (Sum.inl a)
-    | Sum.inr ⟨(_, b), _⟩ => coprodIn (freeCodFam A) (Sum.inl b)
+    CatFunctor (qW (freeDomIdx A) (fun _ => terminalCat))
+               (qW (freeCodIdx A) (qq A)) :=
+  qr fun
+    | Sum.inl ⟨(a, _), _⟩ => qV (qq A) (Sum.inl a)
+    | Sum.inr ⟨(_, b), _⟩ => qV (qq A) (Sum.inl b)
 
 def freeV (A : SmallCat) :
-    CatFunctor (coprodCat (freeDomIdx A) (fun _ => terminalCat))
-               (coprodCat (freeCodIdx A) (freeCodFam A)) :=
-  coprodDesc fun
-    | Sum.inl e => CatFunctor.comp (constObj arrowCat false) (coprodIn (freeCodFam A) (Sum.inr e))
-    | Sum.inr e => CatFunctor.comp (constObj arrowCat true) (coprodIn (freeCodFam A) (Sum.inr e))
+    CatFunctor (qW (freeDomIdx A) (fun _ => terminalCat))
+               (qW (freeCodIdx A) (qq A)) :=
+  qr fun
+    | Sum.inl e => CatFunctor.comp (qF arrowCat false) (qV (qq A) (Sum.inr e))
+    | Sum.inr e => CatFunctor.comp (qF arrowCat true) (qV (qq A) (Sum.inr e))
 
 abbrev freeCat (A : SmallCat) : SmallCat := coeqCat (freeU A) (freeV A)
 
 def freeObj (A : SmallCat) (a : A.Obj) : (freeCat A).Obj :=
-  (coeqProj (freeU A) (freeV A)).obj ⟨Sum.inl a, PUnit.unit⟩
+  (qI (freeU A) (freeV A)).obj ⟨Sum.inl a, PUnit.unit⟩
 
 lemma freeSrc_eq (A : SmallCat) (e : ArrIdx A) :
-    (coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr e, false⟩ = freeObj A e.1.1 := by
-  have h := catFunctor_obj_eq (coeqProj_eq (freeU A) (freeV A)) ⟨Sum.inl e, PUnit.unit⟩
+    (qI (freeU A) (freeV A)).obj ⟨Sum.inr e, false⟩ = freeObj A e.1.1 := by
+  have h := qG (zY (freeU A) (freeV A)) ⟨Sum.inl e, PUnit.unit⟩
   exact h.symm
 
 lemma freeTgt_eq (A : SmallCat) (e : ArrIdx A) :
-    (coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr e, true⟩ = freeObj A e.1.2 := by
-  have h := catFunctor_obj_eq (coeqProj_eq (freeU A) (freeV A)) ⟨Sum.inr e, PUnit.unit⟩
+    (qI (freeU A) (freeV A)).obj ⟨Sum.inr e, true⟩ = freeObj A e.1.2 := by
+  have h := qG (zY (freeU A) (freeV A)) ⟨Sum.inr e, PUnit.unit⟩
   exact h.symm
 
 lemma map_eq_rec_hom_heq {C D : SmallCat} (F : CatFunctor C D) {x₁ x₂ y₁ y₂ : C.Obj}
@@ -1667,40 +1667,40 @@ lemma map_eq_rec_hom_heq {C D : SmallCat} (F : CatFunctor C D) {x₁ x₂ y₁ y
     HEq (F.map (hx ▸ hy ▸ f)) (F.map f) := by
   cases hx; cases hy; exact HEq.rfl
 
-def freeArrow (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) :
+def zB (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) :
     (freeCat A).Hom (freeObj A a) (freeObj A b) :=
   let e : ArrIdx A := ⟨(a, b), f⟩
   let m : (freeCat A).Hom
-      ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr e, false⟩)
-      ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr e, true⟩) :=
-    (coeqProj (freeU A) (freeV A)).map (CoprodHom.mk (F := freeCodFam A) (Sum.inr e) arrowHom01)
+      ((qI (freeU A) (freeV A)).obj ⟨Sum.inr e, false⟩)
+      ((qI (freeU A) (freeV A)).obj ⟨Sum.inr e, true⟩) :=
+    (qI (freeU A) (freeV A)).map (CoprodHom.mk (F := qq A) (Sum.inr e) arrowHom01)
   (freeSrc_eq A e) ▸ (freeTgt_eq A e) ▸ m
 
 abbrev relIdx (A : SmallCat) : Type :=
   A.Obj ⊕ (Σ (a b c : A.Obj), A.Hom a b × A.Hom b c)
 
 def relU (A : SmallCat) :
-    CatFunctor (coprodCat (relIdx A) (fun _ => arrowCat)) (freeCat A) :=
-  coprodDesc fun
-    | Sum.inl a => constHom (freeCat A) (freeArrow A (A.id a))
-    | Sum.inr ⟨_, _, _, f, g⟩ => constHom (freeCat A) (freeArrow A (A.comp f g))
+    CatFunctor (qW (relIdx A) (fun _ => arrowCat)) (freeCat A) :=
+  qr fun
+    | Sum.inl a => zq (freeCat A) (zB A (A.id a))
+    | Sum.inr ⟨_, _, _, f, g⟩ => zq (freeCat A) (zB A (A.comp f g))
 
 def relV (A : SmallCat) :
-    CatFunctor (coprodCat (relIdx A) (fun _ => arrowCat)) (freeCat A) :=
-  coprodDesc fun
-    | Sum.inl a => constHom (freeCat A) ((freeCat A).id (freeObj A a))
+    CatFunctor (qW (relIdx A) (fun _ => arrowCat)) (freeCat A) :=
+  qr fun
+    | Sum.inl a => zq (freeCat A) ((freeCat A).id (freeObj A a))
     | Sum.inr ⟨_, _, _, f, g⟩ =>
-        constHom (freeCat A) ((freeCat A).comp (freeArrow A f) (freeArrow A g))
+        zq (freeCat A) ((freeCat A).comp (zB A f) (zB A g))
 
 abbrev presCat (A : SmallCat) : SmallCat := coeqCat (relU A) (relV A)
 
-def evalFree (A : SmallCat) : CatFunctor (freeCat A) A :=
-  coeqDesc
-    (coprodDesc fun
-      | Sum.inl a => constObj A a
-      | Sum.inr ⟨(_, _), f⟩ => constHom A f)
+def zL (A : SmallCat) : CatFunctor (freeCat A) A :=
+  zr
+    (qr fun
+      | Sum.inl a => qF A a
+      | Sum.inr ⟨(_, _), f⟩ => zq A f)
     (by
-      apply coprod_uniq
+      apply zP
       intro i
       cases i with
       | inl e =>
@@ -1714,31 +1714,31 @@ def evalFree (A : SmallCat) : CatFunctor (freeCat A) A :=
         · funext ⟨⟩; rfl
         · intro ⟨⟩ ⟨⟩ ⟨⟩; exact HEq.rfl)
 
-lemma evalFree_arrow (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) :
-    (evalFree A).map (freeArrow A f) = f := by
-  have h1 : HEq ((evalFree A).map (freeArrow A f))
-      ((evalFree A).map
-        ((coeqProj (freeU A) (freeV A)).map
-          (CoprodHom.mk (F := freeCodFam A) (Sum.inr ⟨(a, b), f⟩) arrowHom01))) :=
-    map_eq_rec_hom_heq (evalFree A) (freeSrc_eq A ⟨(a, b), f⟩) (freeTgt_eq A ⟨(a, b), f⟩) _
-  have h2 : (evalFree A).map
-      ((coeqProj (freeU A) (freeV A)).map
-        (CoprodHom.mk (F := freeCodFam A) (i := Sum.inr ⟨(a, b), f⟩) arrowHom01)) = f := by
-    have hcomp := coeqProj_desc (u := freeU A) (v := freeV A)
-      (coprodDesc fun
-        | Sum.inl a => constObj A a
-        | Sum.inr ⟨(_, _), f⟩ => constHom A f)
+lemma zN (A : SmallCat) {a b : A.Obj} (f : A.Hom a b) :
+    (zL A).map (zB A f) = f := by
+  have h1 : HEq ((zL A).map (zB A f))
+      ((zL A).map
+        ((qI (freeU A) (freeV A)).map
+          (CoprodHom.mk (F := qq A) (Sum.inr ⟨(a, b), f⟩) arrowHom01))) :=
+    map_eq_rec_hom_heq (zL A) (freeSrc_eq A ⟨(a, b), f⟩) (freeTgt_eq A ⟨(a, b), f⟩) _
+  have h2 : (zL A).map
+      ((qI (freeU A) (freeV A)).map
+        (CoprodHom.mk (F := qq A) (i := Sum.inr ⟨(a, b), f⟩) arrowHom01)) = f := by
+    have hcomp := qS (u := freeU A) (v := freeV A)
+      (qr fun
+        | Sum.inl a => qF A a
+        | Sum.inr ⟨(_, _), f⟩ => zq A f)
       (by
-        apply coprod_uniq; intro i; cases i with
+        apply zP; intro i; cases i with
         | inl e => rcases e with ⟨⟨a, b⟩, f⟩; apply CatFunctor.ext (by funext ⟨⟩; rfl); intro ⟨⟩ ⟨⟩ ⟨⟩; exact HEq.rfl
         | inr e => rcases e with ⟨⟨a, b⟩, f⟩; apply CatFunctor.ext (by funext ⟨⟩; rfl); intro ⟨⟩ ⟨⟩ ⟨⟩; exact HEq.rfl)
-    exact eq_of_heq (catFunctor_map_heq hcomp
-      (CoprodHom.mk (F := freeCodFam A) (i := Sum.inr ⟨(a, b), f⟩) arrowHom01))
+    exact eq_of_heq (qH hcomp
+      (CoprodHom.mk (F := qq A) (i := Sum.inr ⟨(a, b), f⟩) arrowHom01))
   exact eq_of_heq (h1.trans (heq_of_eq h2))
 
 def evalPres (A : SmallCat) : CatFunctor (presCat A) A :=
-  coeqDesc (evalFree A) (by
-    apply coprod_uniq
+  zr (zL A) (by
+    apply zP
     intro i
     cases i with
     | inl a =>
@@ -1746,10 +1746,10 @@ def evalPres (A : SmallCat) : CatFunctor (presCat A) A :=
       · funext b; cases b <;> rfl
       · intro b₁ b₂ m
         cases b₁ <;> cases b₂
-        · exact heq_of_eq ((evalFree A).map_id (freeObj A a))
-        · exact heq_of_eq ((evalFree_arrow A (A.id a)).trans ((evalFree A).map_id (freeObj A a)).symm)
+        · exact heq_of_eq ((zL A).map_id (freeObj A a))
+        · exact heq_of_eq ((zN A (A.id a)).trans ((zL A).map_id (freeObj A a)).symm)
         · rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
-        · exact heq_of_eq ((evalFree A).map_id (freeObj A a))
+        · exact heq_of_eq ((zL A).map_id (freeObj A a))
     | inr x =>
       rcases x with ⟨a, b, c, f, g⟩
       apply CatFunctor.ext
@@ -1757,72 +1757,72 @@ def evalPres (A : SmallCat) : CatFunctor (presCat A) A :=
       · intro s₁ s₂ m
         cases s₁ <;> cases s₂
         · exact HEq.rfl
-        · change HEq ((evalFree A).map (freeArrow A (A.comp f g)))
-            ((evalFree A).map ((freeCat A).comp (freeArrow A f) (freeArrow A g)))
-          rw [evalFree_arrow, (evalFree A).map_comp, evalFree_arrow, evalFree_arrow]
+        · change HEq ((zL A).map (zB A (A.comp f g)))
+            ((zL A).map ((freeCat A).comp (zB A f) (zB A g)))
+          rw [zN, (zL A).map_comp, zN, zN]
           exact HEq.rfl
         · rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
         · exact HEq.rfl)
 
 def inclPres (A : SmallCat) : CatFunctor A (presCat A) where
-  obj a := (coeqProj (relU A) (relV A)).obj (freeObj A a)
-  map f := (coeqProj (relU A) (relV A)).map (freeArrow A f)
+  obj a := (qI (relU A) (relV A)).obj (freeObj A a)
+  map f := (qI (relU A) (relV A)).map (zB A f)
   map_id a := by
-    have h := catFunctor_map_heq (coeqProj_eq (relU A) (relV A))
+    have h := qH (zY (relU A) (relV A))
       (CoprodHom.mk (F := fun _ => arrowCat) (i := Sum.inl a) arrowHom01)
-    have h' : (coeqProj (relU A) (relV A)).map (freeArrow A (A.id a)) =
-        (coeqProj (relU A) (relV A)).map ((freeCat A).id (freeObj A a)) := eq_of_heq h
-    rw [h', (coeqProj (relU A) (relV A)).map_id]
+    have h' : (qI (relU A) (relV A)).map (zB A (A.id a)) =
+        (qI (relU A) (relV A)).map ((freeCat A).id (freeObj A a)) := eq_of_heq h
+    rw [h', (qI (relU A) (relV A)).map_id]
   map_comp f g := by
-    have h := catFunctor_map_heq (coeqProj_eq (relU A) (relV A))
+    have h := qH (zY (relU A) (relV A))
       (CoprodHom.mk (F := fun _ => arrowCat) (i := Sum.inr ⟨_, _, _, f, g⟩) arrowHom01)
-    have h' : (coeqProj (relU A) (relV A)).map (freeArrow A (A.comp f g)) =
-        (coeqProj (relU A) (relV A)).map ((freeCat A).comp (freeArrow A f) (freeArrow A g)) :=
+    have h' : (qI (relU A) (relV A)).map (zB A (A.comp f g)) =
+        (qI (relU A) (relV A)).map ((freeCat A).comp (zB A f) (zB A g)) :=
       eq_of_heq h
-    rw [h', (coeqProj (relU A) (relV A)).map_comp]
+    rw [h', (qI (relU A) (relV A)).map_comp]
 
 /-- Every small category `A` is isomorphic to its 2-step colimit presentation `presCat A`. -/
 def presCatIso (A : SmallCat) : CatIso (presCat A) A where
   toFun := evalPres A
   invFun := inclPres A
   left_inv := by
-    apply coeq_uniq
-    rw [← catFunctor_comp_assoc, evalPres, coeqProj_desc, catFunctor_comp_id]
-    apply coeq_uniq
-    rw [← catFunctor_comp_assoc]
-    have hEF : CatFunctor.comp (coeqProj (freeU A) (freeV A)) (evalFree A) =
-        coprodDesc (fun
-          | Sum.inl a => constObj A a
-          | Sum.inr ⟨(_, _), f⟩ => constHom A f) := coeqProj_desc _ _
+    apply zv
+    rw [← qA, evalPres, qS, qC]
+    apply zv
+    rw [← qA]
+    have hEF : CatFunctor.comp (qI (freeU A) (freeV A)) (zL A) =
+        qr (fun
+          | Sum.inl a => qF A a
+          | Sum.inr ⟨(_, _), f⟩ => zq A f) := qS _ _
     rw [hEF]
-    apply coprod_uniq
+    apply zP
     intro i
-    rw [← catFunctor_comp_assoc, coprodIn_desc]
+    rw [← qA, qR]
     cases i with
     | inl a =>
       apply CatFunctor.ext
       · funext ⟨⟩; rfl
       · intro ⟨⟩ ⟨⟩ ⟨⟩
-        have h1 : (CatFunctor.comp (constObj A a) (inclPres A)).map (terminalCat.id PUnit.unit) =
-            (presCat A).id ((coeqProj (relU A) (relV A)).obj (freeObj A a)) :=
-          (CatFunctor.comp (constObj A a) (inclPres A)).map_id PUnit.unit
-        have h2 : (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inl a))
-            (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map
+        have h1 : (CatFunctor.comp (qF A a) (inclPres A)).map (terminalCat.id PUnit.unit) =
+            (presCat A).id ((qI (relU A) (relV A)).obj (freeObj A a)) :=
+          (CatFunctor.comp (qF A a) (inclPres A)).map_id PUnit.unit
+        have h2 : (CatFunctor.comp (qV (qq A) (Sum.inl a))
+            (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map
             (terminalCat.id PUnit.unit) =
-            (presCat A).id ((coeqProj (relU A) (relV A)).obj (freeObj A a)) :=
-          (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inl a))
-            (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map_id PUnit.unit
+            (presCat A).id ((qI (relU A) (relV A)).obj (freeObj A a)) :=
+          (CatFunctor.comp (qV (qq A) (Sum.inl a))
+            (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map_id PUnit.unit
         exact heq_of_eq (h1.trans h2.symm)
     | inr e =>
       rcases e with ⟨⟨a, b⟩, f⟩
-      have hsrc : (coeqProj (relU A) (relV A)).obj
-          ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, false⟩) =
-          (coeqProj (relU A) (relV A)).obj (freeObj A a) :=
-        congrArg (coeqProj (relU A) (relV A)).obj (freeSrc_eq A ⟨(a, b), f⟩)
-      have htgt : (coeqProj (relU A) (relV A)).obj
-          ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, true⟩) =
-          (coeqProj (relU A) (relV A)).obj (freeObj A b) :=
-        congrArg (coeqProj (relU A) (relV A)).obj (freeTgt_eq A ⟨(a, b), f⟩)
+      have hsrc : (qI (relU A) (relV A)).obj
+          ((qI (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, false⟩) =
+          (qI (relU A) (relV A)).obj (freeObj A a) :=
+        congrArg (qI (relU A) (relV A)).obj (freeSrc_eq A ⟨(a, b), f⟩)
+      have htgt : (qI (relU A) (relV A)).obj
+          ((qI (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, true⟩) =
+          (qI (relU A) (relV A)).obj (freeObj A b) :=
+        congrArg (qI (relU A) (relV A)).obj (freeTgt_eq A ⟨(a, b), f⟩)
       apply CatFunctor.ext
       · funext s; cases s
         · exact hsrc.symm
@@ -1831,37 +1831,37 @@ def presCatIso (A : SmallCat) : CatIso (presCat A) A where
         cases s₁ <;> cases s₂
         · have hm : m = arrowCat.id false := by cases m; rfl
           dsimp only []; rw [hm]
-          have h1 : (CatFunctor.comp (constHom A f) (inclPres A)).map (arrowCat.id false) =
-              (presCat A).id ((coeqProj (relU A) (relV A)).obj (freeObj A a)) :=
-            (CatFunctor.comp (constHom A f) (inclPres A)).map_id false
-          have h2 : (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inr ⟨(a, b), f⟩))
-              (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map
+          have h1 : (CatFunctor.comp (zq A f) (inclPres A)).map (arrowCat.id false) =
+              (presCat A).id ((qI (relU A) (relV A)).obj (freeObj A a)) :=
+            (CatFunctor.comp (zq A f) (inclPres A)).map_id false
+          have h2 : (CatFunctor.comp (qV (qq A) (Sum.inr ⟨(a, b), f⟩))
+              (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map
               (arrowCat.id false) =
-              (presCat A).id ((coeqProj (relU A) (relV A)).obj
-                ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, false⟩)) :=
-            (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inr ⟨(a, b), f⟩))
-              (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map_id false
+              (presCat A).id ((qI (relU A) (relV A)).obj
+                ((qI (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, false⟩)) :=
+            (CatFunctor.comp (qV (qq A) (Sum.inr ⟨(a, b), f⟩))
+              (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map_id false
           have hid : ∀ {x y : (presCat A).Obj}, x = y → HEq ((presCat A).id x) ((presCat A).id y) :=
             fun h => by cases h; exact HEq.rfl
           have hmid := hid hsrc.symm
           exact (heq_of_eq h1).trans (hmid.trans (heq_of_eq h2).symm)
         · have hm : m = arrowHom01 := by cases m; rfl
           rw [hm]
-          exact map_eq_rec_hom_heq (coeqProj (relU A) (relV A))
+          exact map_eq_rec_hom_heq (qI (relU A) (relV A))
             (freeSrc_eq A ⟨(a, b), f⟩) (freeTgt_eq A ⟨(a, b), f⟩) _
         · rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
         · have hm : m = arrowCat.id true := by cases m; rfl
           dsimp only []; rw [hm]
-          have h1 : (CatFunctor.comp (constHom A f) (inclPres A)).map (arrowCat.id true) =
-              (presCat A).id ((coeqProj (relU A) (relV A)).obj (freeObj A b)) :=
-            (CatFunctor.comp (constHom A f) (inclPres A)).map_id true
-          have h2 : (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inr ⟨(a, b), f⟩))
-              (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map
+          have h1 : (CatFunctor.comp (zq A f) (inclPres A)).map (arrowCat.id true) =
+              (presCat A).id ((qI (relU A) (relV A)).obj (freeObj A b)) :=
+            (CatFunctor.comp (zq A f) (inclPres A)).map_id true
+          have h2 : (CatFunctor.comp (qV (qq A) (Sum.inr ⟨(a, b), f⟩))
+              (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map
               (arrowCat.id true) =
-              (presCat A).id ((coeqProj (relU A) (relV A)).obj
-                ((coeqProj (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, true⟩)) :=
-            (CatFunctor.comp (coprodIn (freeCodFam A) (Sum.inr ⟨(a, b), f⟩))
-              (CatFunctor.comp (coeqProj (freeU A) (freeV A)) (coeqProj (relU A) (relV A)))).map_id true
+              (presCat A).id ((qI (relU A) (relV A)).obj
+                ((qI (freeU A) (freeV A)).obj ⟨Sum.inr ⟨(a, b), f⟩, true⟩)) :=
+            (CatFunctor.comp (qV (qq A) (Sum.inr ⟨(a, b), f⟩))
+              (CatFunctor.comp (qI (freeU A) (freeV A)) (qI (relU A) (relV A)))).map_id true
           have hid : ∀ {x y : (presCat A).Obj}, x = y → HEq ((presCat A).id x) ((presCat A).id y) :=
             fun h => by cases h; exact HEq.rfl
           have hmid := hid htgt.symm
@@ -1869,60 +1869,60 @@ def presCatIso (A : SmallCat) : CatIso (presCat A) A where
   right_inv := by
     apply CatFunctor.ext (by rfl)
     intro a b f
-    change HEq ((evalPres A).map ((coeqProj (relU A) (relV A)).map (freeArrow A f))) f
-    have hcomp := coeqProj_desc (u := relU A) (v := relV A) (evalFree A) (by
-      apply coprod_uniq; intro i; cases i with
+    change HEq ((evalPres A).map ((qI (relU A) (relV A)).map (zB A f))) f
+    have hcomp := qS (u := relU A) (v := relV A) (zL A) (by
+      apply zP; intro i; cases i with
       | inl a =>
         apply CatFunctor.ext (by funext s; cases s <;> rfl)
         intro s₁ s₂ m; cases s₁ <;> cases s₂
-        · exact heq_of_eq ((evalFree A).map_id (freeObj A a))
-        · exact heq_of_eq ((evalFree_arrow A (A.id a)).trans ((evalFree A).map_id (freeObj A a)).symm)
+        · exact heq_of_eq ((zL A).map_id (freeObj A a))
+        · exact heq_of_eq ((zN A (A.id a)).trans ((zL A).map_id (freeObj A a)).symm)
         · rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
-        · exact heq_of_eq ((evalFree A).map_id (freeObj A a))
+        · exact heq_of_eq ((zL A).map_id (freeObj A a))
       | inr x =>
         rcases x with ⟨a, b, c, f, g⟩
         apply CatFunctor.ext (by funext s; cases s <;> rfl)
         intro s₁ s₂ m; cases s₁ <;> cases s₂
         · exact HEq.rfl
-        · change HEq ((evalFree A).map (freeArrow A (A.comp f g)))
-            ((evalFree A).map ((freeCat A).comp (freeArrow A f) (freeArrow A g)))
-          rw [evalFree_arrow, (evalFree A).map_comp, evalFree_arrow, evalFree_arrow]
+        · change HEq ((zL A).map (zB A (A.comp f g)))
+            ((zL A).map ((freeCat A).comp (zB A f) (zB A g)))
+          rw [zN, (zL A).map_comp, zN, zN]
           exact HEq.rfl
         · rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
         · exact HEq.rfl)
-    have h := catFunctor_map_heq hcomp (freeArrow A f)
-    exact h.trans (heq_of_eq (evalFree_arrow A f))
+    have h := qH hcomp (zB A f)
+    exact h.trans (heq_of_eq (zN A f))
 
 /-- Key theorem: any natural transformation between `LeftAdjointEndo`s that is an isomorphism on
     `terminalCat` and `arrowCat` is an isomorphism on every `SmallCat`. -/
-lemma natIso_of_terminal_arrow {L₁ L₂ : LeftAdjointEndo} (η : LeftAdjointNat L₁ L₂)
+lemma zF {L₁ L₂ : LeftAdjointEndo} (η : LeftAdjointNat L₁ L₂)
     (h1 : ∃ e : CatIso (L₁.obj terminalCat) (L₂.obj terminalCat), e.toFun = η.app terminalCat)
     (h2 : ∃ e : CatIso (L₁.obj arrowCat) (L₂.obj arrowCat), e.toFun = η.app arrowCat) :
     ∀ A : SmallCat, ∃ e : CatIso (L₁.obj A) (L₂.obj A), e.toFun = η.app A := by
   intro A
-  have hDom : ∃ e : CatIso (L₁.obj (coprodCat (freeDomIdx A) (fun _ => terminalCat)))
-      (L₂.obj (coprodCat (freeDomIdx A) (fun _ => terminalCat))),
-      e.toFun = η.app (coprodCat (freeDomIdx A) (fun _ => terminalCat)) :=
+  have hDom : ∃ e : CatIso (L₁.obj (qW (freeDomIdx A) (fun _ => terminalCat)))
+      (L₂.obj (qW (freeDomIdx A) (fun _ => terminalCat))),
+      e.toFun = η.app (qW (freeDomIdx A) (fun _ => terminalCat)) :=
     η.iso_coprod (freeDomIdx A) (fun _ => terminalCat) (fun _ => h1)
-  have hCod : ∃ e : CatIso (L₁.obj (coprodCat (freeCodIdx A) (freeCodFam A)))
-      (L₂.obj (coprodCat (freeCodIdx A) (freeCodFam A))),
-      e.toFun = η.app (coprodCat (freeCodIdx A) (freeCodFam A)) :=
-    η.iso_coprod (freeCodIdx A) (freeCodFam A) (fun i => by cases i with | inl _ => exact h1 | inr _ => exact h2)
+  have hCod : ∃ e : CatIso (L₁.obj (qW (freeCodIdx A) (qq A)))
+      (L₂.obj (qW (freeCodIdx A) (qq A))),
+      e.toFun = η.app (qW (freeCodIdx A) (qq A)) :=
+    η.iso_coprod (freeCodIdx A) (qq A) (fun i => by cases i with | inl _ => exact h1 | inr _ => exact h2)
   have hFree : ∃ e : CatIso (L₁.obj (freeCat A)) (L₂.obj (freeCat A)), e.toFun = η.app (freeCat A) :=
     η.iso_coeq (freeU A) (freeV A) hDom hCod
-  have hRel : ∃ e : CatIso (L₁.obj (coprodCat (relIdx A) (fun _ => arrowCat)))
-      (L₂.obj (coprodCat (relIdx A) (fun _ => arrowCat))),
-      e.toFun = η.app (coprodCat (relIdx A) (fun _ => arrowCat)) :=
+  have hRel : ∃ e : CatIso (L₁.obj (qW (relIdx A) (fun _ => arrowCat)))
+      (L₂.obj (qW (relIdx A) (fun _ => arrowCat))),
+      e.toFun = η.app (qW (relIdx A) (fun _ => arrowCat)) :=
     η.iso_coprod (relIdx A) (fun _ => arrowCat) (fun _ => h2)
   rcases η.iso_coeq (relU A) (relV A) hRel hFree with ⟨eP, heP⟩
   let e1 := L₁.mapIso (presCatIso A)
   let e2 := L₂.mapIso (presCatIso A)
-  refine ⟨catIsoTrans (catIsoSymm e1) (catIsoTrans eP e2), ?_⟩
-  apply catIso_cancel_left e1
-  have hL : CatFunctor.comp e1.toFun (catIsoTrans (catIsoSymm e1) (catIsoTrans eP e2)).toFun =
+  refine ⟨qM (qL e1) (qM eP e2), ?_⟩
+  apply qJ e1
+  have hL : CatFunctor.comp e1.toFun (qM (qL e1) (qM eP e2)).toFun =
       CatFunctor.comp eP.toFun e2.toFun := by
-    dsimp [catIsoTrans, catIsoSymm]
-    rw [← catFunctor_comp_assoc, e1.left_inv, catFunctor_id_comp]
+    dsimp [qM, qL]
+    rw [← qA, e1.left_inv, qB]
   rw [hL, heP]
   exact (η.nat (presCatIso A).toFun).symm
 
@@ -1946,7 +1946,7 @@ lemma unit_nonempty (M : MonoidalBiclosedCat) : Nonempty M.unit.Obj := by
       right_inv := CatFunctor.ext (funext fun x => False.elim (hemp x))
         (fun {x} => False.elim (hemp x)) }
   let L := LeftAdjointEndo.ofRightTensor M terminalCat
-  let e0 : CatIso (coprodCat PEmpty PEmpty.elim) emptyCat :=
+  let e0 : CatIso (qW PEmpty PEmpty.elim) emptyCat :=
     { toFun :=
         { obj := fun p => PEmpty.elim p.1
           map := fun {p} => PEmpty.elim p.1
@@ -1959,62 +1959,62 @@ lemma unit_nonempty (M : MonoidalBiclosedCat) : Nonempty M.unit.Obj := by
           map_comp := fun {a} => PEmpty.elim a }
       left_inv := CatFunctor.ext (funext fun p => PEmpty.elim p.1) (fun {p} => PEmpty.elim p.1)
       right_inv := CatFunctor.ext (funext fun a => PEmpty.elim a) (fun {a} => PEmpty.elim a) }
-  let e1 : CatIso (coprodCat PEmpty (fun i => L.obj (PEmpty.elim i))) terminalCat :=
-    catIsoTrans (L.coprodIso PEmpty PEmpty.elim)
-      (catIsoTrans (L.mapIso e0)
-        (catIsoTrans (L.mapIso eEmpty) (M.leftUnitor terminalCat)))
+  let e1 : CatIso (qW PEmpty (fun i => L.obj (PEmpty.elim i))) terminalCat :=
+    qM (L.coprodIso PEmpty PEmpty.elim)
+      (qM (L.mapIso e0)
+        (qM (L.mapIso eEmpty) (M.leftUnitor terminalCat)))
   exact PEmpty.elim (e1.invFun.obj PUnit.unit).1
 
 /-- Every `MonoidalBiclosedCat` has `M.unit ≅ terminalCat`. -/
 noncomputable def unitIsoTerminal (M : MonoidalBiclosedCat) : CatIso M.unit terminalCat := by
   let x₀ : M.unit.Obj := Classical.choice (unit_nonempty M)
-  let i : CatFunctor terminalCat M.unit := constObj M.unit x₀
-  let t : CatFunctor M.unit terminalCat := toTerminal M.unit
-  have hit : CatFunctor.comp i t = CatFunctor.id terminalCat := toTerminal_unique _
+  let i : CatFunctor terminalCat M.unit := qF M.unit x₀
+  let t : CatFunctor M.unit terminalCat := qO M.unit
+  have hit : CatFunctor.comp i t = CatFunctor.id terminalCat := qK _
   let φ : ∀ A, CatFunctor (M.tensor terminalCat A) A :=
     fun A => CatFunctor.comp (M.tensorMap i (CatFunctor.id A)) (M.leftUnitor A).toFun
   let ψ : ∀ A, CatFunctor A (M.tensor terminalCat A) :=
     fun A => CatFunctor.comp (M.leftUnitor A).invFun (M.tensorMap t (CatFunctor.id A))
   have hφψ : ∀ A, CatFunctor.comp (φ A) (ψ A) = CatFunctor.id (M.tensor terminalCat A) := fun A => by
     dsimp [φ, ψ]
-    rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc (M.leftUnitor A).toFun,
-      (M.leftUnitor A).left_inv, catFunctor_id_comp, ← M.tensorMap_comp, hit,
-      catFunctor_id_comp, M.tensorMap_id]
+    rw [qA, ← qA (M.leftUnitor A).toFun,
+      (M.leftUnitor A).left_inv, qB, ← M.tensorMap_comp, hit,
+      qB, M.tensorMap_id]
   have hψφ_nat : ∀ {A B} (f : CatFunctor A B),
       CatFunctor.comp f (CatFunctor.comp (ψ B) (φ B)) =
         CatFunctor.comp (CatFunctor.comp (ψ A) (φ A)) f := fun {A B} f => by
     dsimp [φ, ψ]
     have hlinv : CatFunctor.comp f (M.leftUnitor B).invFun =
         CatFunctor.comp (M.leftUnitor A).invFun (M.tensorMap (CatFunctor.id M.unit) f) := by
-      apply catIso_cancel_right (M.leftUnitor B)
-      rw [catFunctor_comp_assoc, (M.leftUnitor B).right_inv, catFunctor_comp_id,
-        catFunctor_comp_assoc, M.leftUnitor_nat, ← catFunctor_comp_assoc,
-        (M.leftUnitor A).right_inv, catFunctor_id_comp]
+      apply qN (M.leftUnitor B)
+      rw [qA, (M.leftUnitor B).right_inv, qC,
+        qA, M.leftUnitor_nat, ← qA,
+        (M.leftUnitor A).right_inv, qB]
     have hti : CatFunctor.comp (M.tensorMap t (CatFunctor.id A)) (M.tensorMap i (CatFunctor.id A)) =
         M.tensorMap (CatFunctor.comp t i) (CatFunctor.id A) := by
-      rw [← M.tensorMap_comp, catFunctor_id_comp]
+      rw [← M.tensorMap_comp, qB]
     have htiB : CatFunctor.comp (M.tensorMap t (CatFunctor.id B)) (M.tensorMap i (CatFunctor.id B)) =
         M.tensorMap (CatFunctor.comp t i) (CatFunctor.id B) := by
-      rw [← M.tensorMap_comp, catFunctor_id_comp]
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, ← catFunctor_comp_assoc f, hlinv,
-      catFunctor_comp_assoc, catFunctor_comp_assoc, catFunctor_comp_assoc,
-      ← catFunctor_comp_assoc (M.tensorMap t _), htiB,
-      ← catFunctor_comp_assoc (M.tensorMap (CatFunctor.id M.unit) f), ← M.tensorMap_comp,
-      catFunctor_id_comp, catFunctor_comp_id]
-    rw [catFunctor_comp_assoc, catFunctor_comp_assoc,
-      catFunctor_comp_assoc (M.tensorMap i (CatFunctor.id A)),
-      ← catFunctor_comp_assoc (M.tensorMap t (CatFunctor.id A)) (M.tensorMap i (CatFunctor.id A)),
+      rw [← M.tensorMap_comp, qB]
+    rw [← qA, ← qA, ← qA f, hlinv,
+      qA, qA, qA,
+      ← qA (M.tensorMap t _), htiB,
+      ← qA (M.tensorMap (CatFunctor.id M.unit) f), ← M.tensorMap_comp,
+      qB, qC]
+    rw [qA, qA,
+      qA (M.tensorMap i (CatFunctor.id A)),
+      ← qA (M.tensorMap t (CatFunctor.id A)) (M.tensorMap i (CatFunctor.id A)),
       hti, ← M.leftUnitor_nat,
-      ← catFunctor_comp_assoc (M.tensorMap (CatFunctor.comp t i) _), ← M.tensorMap_comp,
-      catFunctor_comp_id, catFunctor_id_comp]
+      ← qA (M.tensorMap (CatFunctor.comp t i) _), ← M.tensorMap_comp,
+      qC, qB]
   have hψφ1 : CatFunctor.comp (ψ terminalCat) (φ terminalCat) = CatFunctor.id terminalCat :=
-    toTerminal_unique _
+    qK _
   have hψφ2 : CatFunctor.comp (ψ arrowCat) (φ arrowCat) = CatFunctor.id arrowCat := by
     let e := CatFunctor.comp (ψ arrowCat) (φ arrowCat)
     have hobj : ∀ b : Bool, e.obj b = b := fun b => by
-      have h := hψφ_nat (constObj arrowCat b)
-      rw [hψφ1, catFunctor_id_comp] at h
-      exact catFunctor_obj_eq h PUnit.unit
+      have h := hψφ_nat (qF arrowCat b)
+      rw [hψφ1, qB] at h
+      exact qG h PUnit.unit
     apply CatFunctor.ext (funext hobj)
     intro b₁ b₂ m
     have hsub : ∀ {x y : Bool} {p q : arrowCat.Hom x y}, p = q := fun {_ _ p q} => by
@@ -2028,40 +2028,40 @@ noncomputable def unitIsoTerminal (M : MonoidalBiclosedCat) : CatIso M.unit term
     { app := fun A => M.tensorMap i (CatFunctor.id A)
       nat := fun f => by
         dsimp [LeftAdjointEndo.ofLeftTensor]
-        rw [← M.tensorMap_comp, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp,
-          catFunctor_id_comp, catFunctor_comp_id] }
+        rw [← M.tensorMap_comp, ← M.tensorMap_comp, qC, qB,
+          qB, qC] }
   have hη1 : ∃ e : CatIso (M.tensor terminalCat terminalCat) (M.tensor M.unit terminalCat),
       e.toFun = η.app terminalCat := by
     let eφ : CatIso (M.tensor terminalCat terminalCat) terminalCat :=
       ⟨φ terminalCat, ψ terminalCat, hφψ terminalCat, hψφ1⟩
-    refine ⟨catIsoTrans eφ (catIsoSymm (M.leftUnitor terminalCat)), ?_⟩
-    dsimp [catIsoTrans, catIsoSymm, eφ, φ, η]
-    rw [catFunctor_comp_assoc, (M.leftUnitor terminalCat).left_inv, catFunctor_comp_id]
+    refine ⟨qM eφ (qL (M.leftUnitor terminalCat)), ?_⟩
+    dsimp [qM, qL, eφ, φ, η]
+    rw [qA, (M.leftUnitor terminalCat).left_inv, qC]
   have hη2 : ∃ e : CatIso (M.tensor terminalCat arrowCat) (M.tensor M.unit arrowCat),
       e.toFun = η.app arrowCat := by
     let eφ : CatIso (M.tensor terminalCat arrowCat) arrowCat :=
       ⟨φ arrowCat, ψ arrowCat, hφψ arrowCat, hψφ2⟩
-    refine ⟨catIsoTrans eφ (catIsoSymm (M.leftUnitor arrowCat)), ?_⟩
-    dsimp [catIsoTrans, catIsoSymm, eφ, φ, η]
-    rw [catFunctor_comp_assoc, (M.leftUnitor arrowCat).left_inv, catFunctor_comp_id]
-  have hηI := natIso_of_terminal_arrow η hη1 hη2 M.unit
+    refine ⟨qM eφ (qL (M.leftUnitor arrowCat)), ?_⟩
+    dsimp [qM, qL, eφ, φ, η]
+    rw [qA, (M.leftUnitor arrowCat).left_inv, qC]
+  have hηI := zF η hη1 hη2 M.unit
   let eI := Classical.choose hηI
   have heI : eI.toFun = η.app M.unit := Classical.choose_spec hηI
-  let e_i := catIsoTrans (catIsoSymm (M.rightUnitor terminalCat))
-    (catIsoTrans eI (M.rightUnitor M.unit))
+  let e_i := qM (qL (M.rightUnitor terminalCat))
+    (qM eI (M.rightUnitor M.unit))
   have he_i : e_i.toFun = i := by
-    apply catIso_cancel_left (M.rightUnitor terminalCat)
+    apply qJ (M.rightUnitor terminalCat)
     have hL : CatFunctor.comp (M.rightUnitor terminalCat).toFun e_i.toFun =
         CatFunctor.comp eI.toFun (M.rightUnitor M.unit).toFun := by
-      dsimp [e_i, catIsoTrans, catIsoSymm]
-      rw [← catFunctor_comp_assoc, (M.rightUnitor terminalCat).left_inv, catFunctor_id_comp]; rfl
+      dsimp [e_i, qM, qL]
+      rw [← qA, (M.rightUnitor terminalCat).left_inv, qB]; rfl
     rw [hL, heI]
     exact M.rightUnitor_nat i
   exact
     { toFun := t
       invFun := i
       left_inv := by
-        have ht : e_i.invFun = t := toTerminal_unique _
+        have ht : e_i.invFun = t := qK _
         rw [← ht, ← he_i]; exact e_i.right_inv
       right_inv := hit }
 
@@ -2069,12 +2069,12 @@ def homCast {C : SmallCat} {x₁ x₂ y₁ y₂ : C.Obj}
     (hx : x₁ = x₂) (hy : y₁ = y₂) (f : C.Hom x₁ y₁) : C.Hom x₂ y₂ :=
   hx ▸ (Eq.rec (motive := fun y _ => C.Hom x₁ y) f hy)
 
-lemma homCast_heq {C : SmallCat} {x₁ x₂ y₁ y₂ : C.Obj}
+lemma qY {C : SmallCat} {x₁ x₂ y₁ y₂ : C.Obj}
     (hx : x₁ = x₂) (hy : y₁ = y₂) (f : C.Hom x₁ y₁) :
     HEq (homCast hx hy f) f := by
   cases hx; cases hy; exact HEq.rfl
 
-lemma map_homCast_heq {C D : SmallCat} (F : CatFunctor C D) {x₁ x₂ y₁ y₂ : C.Obj}
+lemma zm {C D : SmallCat} (F : CatFunctor C D) {x₁ x₂ y₁ y₂ : C.Obj}
     (hx : x₁ = x₂) (hy : y₁ = y₂) (f : C.Hom x₁ y₁) :
     HEq (F.map (homCast hx hy f)) (F.map f) := by
   cases hx; cases hy; exact HEq.rfl
@@ -2083,7 +2083,7 @@ lemma homCast_id {C : SmallCat} {x y : C.Obj} (h : x = y) :
     homCast h h (C.id x) = C.id y := by
   cases h; rfl
 
-lemma homCast_comp {C : SmallCat} {x₁ x₂ y₁ y₂ z₁ z₂ : C.Obj}
+lemma zu {C : SmallCat} {x₁ x₂ y₁ y₂ z₁ z₂ : C.Obj}
     (hx : x₁ = x₂) (hy : y₁ = y₂) (hz : z₁ = z₂)
     (f : C.Hom x₁ y₁) (g : C.Hom y₁ z₁) :
     homCast hx hz (C.comp f g) = C.comp (homCast hx hy f) (homCast hy hz g) := by
@@ -2097,7 +2097,7 @@ lemma prod_heq {α₁ α₂ β₁ β₂ : Type} (hα : α₁ = α₂) (hβ : β�
 
 /-! ## Section 5: Canonical functors `κ, θ`, `path3Cat` pushout, and analysis of `2 ⊗ 2` -/
 
-def tensorMapIso (M : MonoidalBiclosedCat)
+def ql (M : MonoidalBiclosedCat)
     {A A' B B' : SmallCat} (eA : CatIso A A') (eB : CatIso B B') :
     CatIso (M.tensor A B) (M.tensor A' B') where
   toFun := M.tensorMap eA.toFun eB.toFun
@@ -2107,75 +2107,75 @@ def tensorMapIso (M : MonoidalBiclosedCat)
 
 noncomputable def lUnit1 (M : MonoidalBiclosedCat) (A : SmallCat) :
     CatIso (M.tensor terminalCat A) A :=
-  catIsoTrans (tensorMapIso M (catIsoSymm (unitIsoTerminal M)) (catIsoRefl A)) (M.leftUnitor A)
+  qM (ql M (qL (unitIsoTerminal M)) (qv A)) (M.leftUnitor A)
 
 noncomputable def rUnit1 (M : MonoidalBiclosedCat) (A : SmallCat) :
     CatIso (M.tensor A terminalCat) A :=
-  catIsoTrans (tensorMapIso M (catIsoRefl A) (catIsoSymm (unitIsoTerminal M))) (M.rightUnitor A)
+  qM (ql M (qv A) (qL (unitIsoTerminal M))) (M.rightUnitor A)
 
 lemma lUnit1_nat (M : MonoidalBiclosedCat) {A A' : SmallCat} (f : CatFunctor A A') :
     CatFunctor.comp (M.tensorMap (CatFunctor.id terminalCat) f) (lUnit1 M A').toFun =
       CatFunctor.comp (lUnit1 M A).toFun f := by
-  dsimp [lUnit1, catIsoTrans, tensorMapIso, catIsoSymm, catIsoRefl]
-  rw [← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_comp_id,
-    catFunctor_comp_assoc, ← M.leftUnitor_nat, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_comp_id, catFunctor_id_comp]
+  dsimp [lUnit1, qM, ql, qL, qv]
+  rw [← qA, ← M.tensorMap_comp, qB, qC,
+    qA, ← M.leftUnitor_nat, ← qA, ← M.tensorMap_comp,
+    qC, qB]
 
 lemma lUnit1_inv_nat (M : MonoidalBiclosedCat) {A A' : SmallCat} (f : CatFunctor A A') :
     CatFunctor.comp f (lUnit1 M A').invFun =
       CatFunctor.comp (lUnit1 M A).invFun (M.tensorMap (CatFunctor.id terminalCat) f) := by
-  apply catIso_cancel_right (lUnit1 M A')
-  rw [catFunctor_comp_assoc, (lUnit1 M A').right_inv, catFunctor_comp_id,
-    catFunctor_comp_assoc, lUnit1_nat, ← catFunctor_comp_assoc, (lUnit1 M A).right_inv,
-    catFunctor_id_comp]
+  apply qN (lUnit1 M A')
+  rw [qA, (lUnit1 M A').right_inv, qC,
+    qA, lUnit1_nat, ← qA, (lUnit1 M A).right_inv,
+    qB]
 
 lemma rUnit1_nat (M : MonoidalBiclosedCat) {A A' : SmallCat} (f : CatFunctor A A') :
     CatFunctor.comp (M.tensorMap f (CatFunctor.id terminalCat)) (rUnit1 M A').toFun =
       CatFunctor.comp (rUnit1 M A).toFun f := by
-  dsimp [rUnit1, catIsoTrans, tensorMapIso, catIsoSymm, catIsoRefl]
-  rw [← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp,
-    catFunctor_comp_assoc, ← M.rightUnitor_nat, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_id_comp, catFunctor_comp_id]
+  dsimp [rUnit1, qM, ql, qL, qv]
+  rw [← qA, ← M.tensorMap_comp, qC, qB,
+    qA, ← M.rightUnitor_nat, ← qA, ← M.tensorMap_comp,
+    qB, qC]
 
-lemma rUnit1_inv_nat (M : MonoidalBiclosedCat) {A A' : SmallCat} (f : CatFunctor A A') :
+lemma zM (M : MonoidalBiclosedCat) {A A' : SmallCat} (f : CatFunctor A A') :
     CatFunctor.comp f (rUnit1 M A').invFun =
       CatFunctor.comp (rUnit1 M A).invFun (M.tensorMap f (CatFunctor.id terminalCat)) := by
-  apply catIso_cancel_right (rUnit1 M A')
-  rw [catFunctor_comp_assoc, (rUnit1 M A').right_inv, catFunctor_comp_id,
-    catFunctor_comp_assoc, rUnit1_nat, ← catFunctor_comp_assoc, (rUnit1 M A).right_inv,
-    catFunctor_id_comp]
+  apply qN (rUnit1 M A')
+  rw [qA, (rUnit1 M A').right_inv, qC,
+    qA, rUnit1_nat, ← qA, (rUnit1 M A).right_inv,
+    qB]
 
-lemma lUnit1_inv_eq_rUnit1_inv_terminal (M : MonoidalBiclosedCat) :
+lemma qm (M : MonoidalBiclosedCat) :
     (lUnit1 M terminalCat).invFun = (rUnit1 M terminalCat).invFun :=
-  catIso_ext_toFun ((toTerminal_unique _).trans (toTerminal_unique _).symm)
+  catIso_ext_toFun ((qK _).trans (qK _).symm)
 
 noncomputable def proj1 (M : MonoidalBiclosedCat) (A B : SmallCat) :
     CatFunctor (M.tensor A B) A :=
-  CatFunctor.comp (M.tensorMap (CatFunctor.id A) (toTerminal B)) (rUnit1 M A).toFun
+  CatFunctor.comp (M.tensorMap (CatFunctor.id A) (qO B)) (rUnit1 M A).toFun
 
 noncomputable def proj2 (M : MonoidalBiclosedCat) (A B : SmallCat) :
     CatFunctor (M.tensor A B) B :=
-  CatFunctor.comp (M.tensorMap (toTerminal A) (CatFunctor.id B)) (lUnit1 M B).toFun
+  CatFunctor.comp (M.tensorMap (qO A) (CatFunctor.id B)) (lUnit1 M B).toFun
 
 lemma proj1_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
     (f : CatFunctor A A') (g : CatFunctor B B') :
     CatFunctor.comp (M.tensorMap f g) (proj1 M A' B') =
       CatFunctor.comp (proj1 M A B) f := by
   dsimp [proj1]
-  rw [← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id,
-    toTerminal_unique (CatFunctor.comp g (toTerminal B')),
-    catFunctor_comp_assoc, ← rUnit1_nat, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_id_comp, catFunctor_comp_id]
+  rw [← qA, ← M.tensorMap_comp, qC,
+    qK (CatFunctor.comp g (qO B')),
+    qA, ← rUnit1_nat, ← qA, ← M.tensorMap_comp,
+    qB, qC]
 
 lemma proj2_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
     (f : CatFunctor A A') (g : CatFunctor B B') :
     CatFunctor.comp (M.tensorMap f g) (proj2 M A' B') =
       CatFunctor.comp (proj2 M A B) g := by
   dsimp [proj2]
-  rw [← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id,
-    toTerminal_unique (CatFunctor.comp f (toTerminal A')),
-    catFunctor_comp_assoc, ← lUnit1_nat, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_id_comp, catFunctor_comp_id]
+  rw [← qA, ← M.tensorMap_comp, qC,
+    qK (CatFunctor.comp f (qO A')),
+    qA, ← lUnit1_nat, ← qA, ← M.tensorMap_comp,
+    qB, qC]
 
 /-- Canonical natural comparison functor `κ : M.tensor A B → cartProd A B`. -/
 noncomputable def kappa (M : MonoidalBiclosedCat) (A B : SmallCat) :
@@ -2193,66 +2193,66 @@ lemma kappa_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
   have h2 := proj2_nat M f g
   apply CatFunctor.ext
   · funext x
-    exact Prod.ext (catFunctor_obj_eq h1 x) (catFunctor_obj_eq h2 x)
+    exact Prod.ext (qG h1 x) (qG h2 x)
   · intro x y m
-    have hm1 := catFunctor_map_heq h1 m
-    have hm2 := catFunctor_map_heq h2 m
-    have ho1x := catFunctor_obj_eq h1 x
-    have ho1y := catFunctor_obj_eq h1 y
-    have ho2x := catFunctor_obj_eq h2 x
-    have ho2y := catFunctor_obj_eq h2 y
+    have hm1 := qH h1 m
+    have hm2 := qH h2 m
+    have ho1x := qG h1 x
+    have ho1y := qG h1 y
+    have ho2x := qG h2 x
+    have ho2y := qG h2 y
     dsimp [CatFunctor.comp, kappa, cartMap] at ho1x ho1y ho2x ho2y hm1 hm2 ⊢
     exact prod_heq (by rw [ho1x, ho1y]) (by rw [ho2x, ho2y]) hm1 hm2
 
 lemma kappa_terminal_left (M : MonoidalBiclosedCat) (B : SmallCat) :
     ∃ e : CatIso (M.tensor terminalCat B) (cartProd terminalCat B),
       e.toFun = kappa M terminalCat B := by
-  refine ⟨catIsoTrans (lUnit1 M B) (catIsoSymm (cartLeftUnitor B)), ?_⟩
+  refine ⟨qM (lUnit1 M B) (qL (cartLeftUnitor B)), ?_⟩
   apply CatFunctor.ext
   · funext x
     have h2 : (proj2 M terminalCat B).obj x = (lUnit1 M B).toFun.obj x := by
       dsimp [proj2]
-      have h : toTerminal terminalCat = CatFunctor.id terminalCat := toTerminal_unique _
-      rw [h, M.tensorMap_id, catFunctor_id_comp]
+      have h : qO terminalCat = CatFunctor.id terminalCat := qK _
+      rw [h, M.tensorMap_id, qB]
     exact Prod.ext rfl h2.symm
   · intro x y m
     have h : proj2 M terminalCat B = (lUnit1 M B).toFun := by
       dsimp [proj2]
-      rw [show toTerminal terminalCat = CatFunctor.id terminalCat from toTerminal_unique _,
-        M.tensorMap_id, catFunctor_id_comp]
-    dsimp [catIsoTrans, catIsoSymm, cartLeftUnitor, CatFunctor.comp, kappa]
+      rw [show qO terminalCat = CatFunctor.id terminalCat from qK _,
+        M.tensorMap_id, qB]
+    dsimp [qM, qL, cartLeftUnitor, CatFunctor.comp, kappa]
     rw [h]
     exact HEq.rfl
 
 lemma kappa_terminal_right (M : MonoidalBiclosedCat) (A : SmallCat) :
     ∃ e : CatIso (M.tensor A terminalCat) (cartProd A terminalCat),
       e.toFun = kappa M A terminalCat := by
-  refine ⟨catIsoTrans (rUnit1 M A) (catIsoSymm (cartRightUnitor A)), ?_⟩
+  refine ⟨qM (rUnit1 M A) (qL (cartRightUnitor A)), ?_⟩
   apply CatFunctor.ext
   · funext x
     have h1 : (proj1 M A terminalCat).obj x = (rUnit1 M A).toFun.obj x := by
       dsimp [proj1]
-      rw [show toTerminal terminalCat = CatFunctor.id terminalCat from toTerminal_unique _,
-        M.tensorMap_id, catFunctor_id_comp]
+      rw [show qO terminalCat = CatFunctor.id terminalCat from qK _,
+        M.tensorMap_id, qB]
     exact Prod.ext h1.symm rfl
   · intro x y m
     have h : proj1 M A terminalCat = (rUnit1 M A).toFun := by
       dsimp [proj1]
-      rw [show toTerminal terminalCat = CatFunctor.id terminalCat from toTerminal_unique _,
-        M.tensorMap_id, catFunctor_id_comp]
-    dsimp [catIsoTrans, catIsoSymm, cartRightUnitor, CatFunctor.comp, kappa]
+      rw [show qO terminalCat = CatFunctor.id terminalCat from qK _,
+        M.tensorMap_id, qB]
+    dsimp [qM, qL, cartRightUnitor, CatFunctor.comp, kappa]
     rw [h]
     exact HEq.rfl
 
 /-- Horizontal slice `A → M.tensor A B` at `b : B.Obj`. -/
 noncomputable def embL (M : MonoidalBiclosedCat) (A B : SmallCat) (b : B.Obj) :
     CatFunctor A (M.tensor A B) :=
-  CatFunctor.comp (rUnit1 M A).invFun (M.tensorMap (CatFunctor.id A) (constObj B b))
+  CatFunctor.comp (rUnit1 M A).invFun (M.tensorMap (CatFunctor.id A) (qF B b))
 
 /-- Vertical slice `B → M.tensor A B` at `a : A.Obj`. -/
 noncomputable def embR (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) :
     CatFunctor B (M.tensor A B) :=
-  CatFunctor.comp (lUnit1 M B).invFun (M.tensorMap (constObj A a) (CatFunctor.id B))
+  CatFunctor.comp (lUnit1 M B).invFun (M.tensorMap (qF A a) (CatFunctor.id B))
 
 noncomputable def pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     (M.tensor A B).Obj :=
@@ -2261,62 +2261,62 @@ noncomputable def pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b :
 lemma embL_obj_eq_pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     (embL M A B b).obj a = pt M A B a b := rfl
 
-lemma embR_obj_eq_pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
+lemma qP (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     (embR M A B a).obj b = pt M A B a b := by
-  have h1 : CatFunctor.comp (constObj A a) (embL M A B b) =
-      CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj A a) (constObj B b)) := by
+  have h1 : CatFunctor.comp (qF A a) (embL M A B b) =
+      CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF A a) (qF B b)) := by
     dsimp [embL]
-    rw [← catFunctor_comp_assoc, rUnit1_inv_nat, catFunctor_comp_assoc, ← M.tensorMap_comp,
-      catFunctor_comp_id, catFunctor_id_comp]
-  have h2 : CatFunctor.comp (constObj B b) (embR M A B a) =
-      CatFunctor.comp (lUnit1 M terminalCat).invFun (M.tensorMap (constObj A a) (constObj B b)) := by
+    rw [← qA, zM, qA, ← M.tensorMap_comp,
+      qC, qB]
+  have h2 : CatFunctor.comp (qF B b) (embR M A B a) =
+      CatFunctor.comp (lUnit1 M terminalCat).invFun (M.tensorMap (qF A a) (qF B b)) := by
     dsimp [embR]
-    rw [← catFunctor_comp_assoc, lUnit1_inv_nat, catFunctor_comp_assoc, ← M.tensorMap_comp,
-      catFunctor_id_comp, catFunctor_comp_id]
-  have h12 : CatFunctor.comp (constObj B b) (embR M A B a) =
-      CatFunctor.comp (constObj A a) (embL M A B b) := by
-    rw [h1, h2, lUnit1_inv_eq_rUnit1_inv_terminal]
-  exact catFunctor_obj_eq h12 PUnit.unit
+    rw [← qA, lUnit1_inv_nat, qA, ← M.tensorMap_comp,
+      qB, qC]
+  have h12 : CatFunctor.comp (qF B b) (embR M A B a) =
+      CatFunctor.comp (qF A a) (embL M A B b) := by
+    rw [h1, h2, qm]
+  exact qG h12 PUnit.unit
 
 lemma embL_comp_proj1 (M : MonoidalBiclosedCat) (A B : SmallCat) (b : B.Obj) :
     CatFunctor.comp (embL M A B b) (proj1 M A B) = CatFunctor.id A := by
   dsimp [embL, proj1]
-  rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc (M.tensorMap _ _), ← M.tensorMap_comp,
-    catFunctor_id_comp, show CatFunctor.comp (constObj B b) (toTerminal B) = CatFunctor.id terminalCat
-      from toTerminal_unique _, M.tensorMap_id, catFunctor_id_comp, (rUnit1 M A).right_inv]
+  rw [qA, ← qA (M.tensorMap _ _), ← M.tensorMap_comp,
+    qB, show CatFunctor.comp (qF B b) (qO B) = CatFunctor.id terminalCat
+      from qK _, M.tensorMap_id, qB, (rUnit1 M A).right_inv]
 
 lemma embL_comp_proj2 (M : MonoidalBiclosedCat) (A B : SmallCat) (b : B.Obj) :
-    CatFunctor.comp (embL M A B b) (proj2 M A B) = CatFunctor.comp (toTerminal A) (constObj B b) := by
+    CatFunctor.comp (embL M A B b) (proj2 M A B) = CatFunctor.comp (qO A) (qF B b) := by
   dsimp [embL, proj2]
-  rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc (M.tensorMap _ _), ← M.tensorMap_comp,
-    catFunctor_id_comp, catFunctor_comp_id,
-    show M.tensorMap (toTerminal A) (constObj B b) =
-      CatFunctor.comp (M.tensorMap (toTerminal A) (CatFunctor.id terminalCat))
-        (M.tensorMap (CatFunctor.id terminalCat) (constObj B b)) by
-      rw [← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp],
-    catFunctor_comp_assoc, lUnit1_nat, ← catFunctor_comp_assoc, ← catFunctor_comp_assoc,
-    catFunctor_comp_assoc (rUnit1 M A).invFun,
+  rw [qA, ← qA (M.tensorMap _ _), ← M.tensorMap_comp,
+    qB, qC,
+    show M.tensorMap (qO A) (qF B b) =
+      CatFunctor.comp (M.tensorMap (qO A) (CatFunctor.id terminalCat))
+        (M.tensorMap (CatFunctor.id terminalCat) (qF B b)) by
+      rw [← M.tensorMap_comp, qC, qB],
+    qA, lUnit1_nat, ← qA, ← qA,
+    qA (rUnit1 M A).invFun,
     show CatFunctor.comp (rUnit1 M A).invFun
-      (CatFunctor.comp (M.tensorMap (toTerminal A) (CatFunctor.id terminalCat)) (lUnit1 M terminalCat).toFun) =
-      toTerminal A from toTerminal_unique _]
+      (CatFunctor.comp (M.tensorMap (qO A) (CatFunctor.id terminalCat)) (lUnit1 M terminalCat).toFun) =
+      qO A from qK _]
 
-lemma proj1_pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
+lemma zl (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     (proj1 M A B).obj (pt M A B a b) = a :=
-  catFunctor_obj_eq (embL_comp_proj1 M A B b) a
+  qG (embL_comp_proj1 M A B b) a
 
-lemma proj2_pt (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
+lemma zk (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     (proj2 M A B).obj (pt M A B a b) = b :=
-  catFunctor_obj_eq (embL_comp_proj2 M A B b) a
+  qG (embL_comp_proj2 M A B b) a
 
 lemma embL_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
     (f : CatFunctor A A') (g : CatFunctor B B') (b : B.Obj) :
     CatFunctor.comp (embL M A B b) (M.tensorMap f g) =
       CatFunctor.comp f (embL M A' B' (g.obj b)) := by
   dsimp [embL]
-  rw [catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp,
-    ← catFunctor_comp_assoc, rUnit1_inv_nat, catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_comp_id, catFunctor_id_comp]
-  have hc : CatFunctor.comp (constObj B b) g = constObj B' (g.obj b) := by
+  rw [qA, ← M.tensorMap_comp, qB,
+    ← qA, zM, qA, ← M.tensorMap_comp,
+    qC, qB]
+  have hc : CatFunctor.comp (qF B b) g = qF B' (g.obj b) := by
     apply CatFunctor.ext (funext fun (x : terminalCat.Obj) => by cases x; rfl)
     intro ⟨⟩ ⟨⟩ ⟨⟩; exact heq_of_eq (g.map_id b)
   rw [hc]
@@ -2326,10 +2326,10 @@ lemma embR_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
     CatFunctor.comp (embR M A B a) (M.tensorMap f g) =
       CatFunctor.comp g (embR M A' B' (f.obj a)) := by
   dsimp [embR]
-  rw [catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp,
-    ← catFunctor_comp_assoc, lUnit1_inv_nat, catFunctor_comp_assoc, ← M.tensorMap_comp,
-    catFunctor_comp_id, catFunctor_id_comp]
-  have hc : CatFunctor.comp (constObj A a) f = constObj A' (f.obj a) := by
+  rw [qA, ← M.tensorMap_comp, qB,
+    ← qA, lUnit1_inv_nat, qA, ← M.tensorMap_comp,
+    qC, qB]
+  have hc : CatFunctor.comp (qF A a) f = qF A' (f.obj a) := by
     apply CatFunctor.ext (funext fun (x : terminalCat.Obj) => by cases x; rfl)
     intro ⟨⟩ ⟨⟩ ⟨⟩; exact heq_of_eq (f.map_id a)
   rw [hc]
@@ -2338,18 +2338,18 @@ lemma embR_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
 noncomputable def embRMap (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj)
     {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) :
     (M.tensor A B).Hom (pt M A B a b₁) (pt M A B a b₂) :=
-  homCast (embR_obj_eq_pt M A B a b₁) (embR_obj_eq_pt M A B a b₂) ((embR M A B a).map g)
+  homCast (qP M A B a b₁) (qP M A B a b₂) ((embR M A B a).map g)
 
-lemma embRMap_heq (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj)
+lemma zW (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj)
     {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) :
     HEq (embRMap M A B a g) ((embR M A B a).map g) :=
-  homCast_heq (embR_obj_eq_pt M A B a b₁) (embR_obj_eq_pt M A B a b₂) _
+  qY (qP M A B a b₁) (qP M A B a b₂) _
 
 lemma embRMap_id (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj) (b : B.Obj) :
     embRMap M A B a (B.id b) = (M.tensor A B).id (pt M A B a b) := by
   dsimp [embRMap]
   rw [(embR M A B a).map_id b]
-  exact homCast_id (embR_obj_eq_pt M A B a b)
+  exact homCast_id (qP M A B a b)
 
 lemma embRMap_comp (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj)
     {b₁ b₂ b₃ : B.Obj} (g₁ : B.Hom b₁ b₂) (g₂ : B.Hom b₂ b₃) :
@@ -2357,13 +2357,13 @@ lemma embRMap_comp (M : MonoidalBiclosedCat) (A B : SmallCat) (a : A.Obj)
       (M.tensor A B).comp (embRMap M A B a g₁) (embRMap M A B a g₂) := by
   dsimp [embRMap]
   rw [(embR M A B a).map_comp g₁ g₂]
-  exact homCast_comp (embR_obj_eq_pt M A B a b₁) (embR_obj_eq_pt M A B a b₂)
-    (embR_obj_eq_pt M A B a b₃) _ _
+  exact zu (qP M A B a b₁) (qP M A B a b₂)
+    (qP M A B a b₃) _ _
 
 /-- Canonical natural comparison functor `θ : funnyProd A B → M.tensor A B`. -/
 noncomputable def theta (M : MonoidalBiclosedCat) (A B : SmallCat) :
     CatFunctor (funnyProd A B) (M.tensor A B) :=
-  funnyLift
+  zR
     (fun a b => pt M A B a b)
     (fun f b => (embL M A B b).map f)
     (fun a g => embRMap M A B a g)
@@ -2372,53 +2372,53 @@ noncomputable def theta (M : MonoidalBiclosedCat) (A B : SmallCat) :
     (fun a b => embRMap_id M A B a b)
     (fun a g₁ g₂ => embRMap_comp M A B a g₁ g₂)
 
-lemma theta_left (M : MonoidalBiclosedCat) (A B : SmallCat)
+lemma zH (M : MonoidalBiclosedCat) (A B : SmallCat)
     {a₁ a₂ : A.Obj} (f : A.Hom a₁ a₂) (b : B.Obj) :
-    (theta M A B).map (funnyLeftStep f b) = (embL M A B b).map f :=
+    (theta M A B).map (qE f b) = (embL M A B b).map f :=
   (M.tensor A B).comp_id _
 
-lemma theta_right (M : MonoidalBiclosedCat) (A B : SmallCat)
+lemma qx (M : MonoidalBiclosedCat) (A B : SmallCat)
     (a : A.Obj) {b₁ b₂ : B.Obj} (g : B.Hom b₁ b₂) :
-    (theta M A B).map (funnyRightStep a g) = embRMap M A B a g :=
+    (theta M A B).map (qD a g) = embRMap M A B a g :=
   (M.tensor A B).comp_id _
 
 lemma theta_nat (M : MonoidalBiclosedCat) {A A' B B' : SmallCat}
     (f : CatFunctor A A') (g : CatFunctor B B') :
     CatFunctor.comp (funnyMap f g) (theta M A' B') =
       CatFunctor.comp (theta M A B) (M.tensorMap f g) := by
-  apply funnyFunctor_ext
+  apply qU
   · funext ⟨a, b⟩
-    exact (catFunctor_obj_eq (embL_nat M f g b) a).symm
+    exact (qG (embL_nat M f g b) a).symm
   · intro a₁ a₂ m b
     dsimp [CatFunctor.comp]
-    erw [funnyMap_left, theta_left, theta_left]
-    exact (catFunctor_map_heq (embL_nat M f g b) m).symm
+    erw [qb, zH, zH]
+    exact (qH (embL_nat M f g b) m).symm
   · intro a b₁ b₂ n
     dsimp [CatFunctor.comp]
-    erw [funnyMap_right, theta_right, theta_right]
-    have h1 := embRMap_heq M A' B' (f.obj a) (g.map n)
-    have h2 := catFunctor_map_heq (embR_nat M f g a) n
+    erw [qc, qx, qx]
+    have h1 := zW M A' B' (f.obj a) (g.map n)
+    have h2 := qH (embR_nat M f g a) n
     have h3 : HEq ((M.tensorMap f g).map (embRMap M A B a n))
         ((M.tensorMap f g).map ((embR M A B a).map n)) :=
-      map_homCast_heq (M.tensorMap f g) (embR_obj_eq_pt M A B a b₁) (embR_obj_eq_pt M A B a b₂) _
+      zm (M.tensorMap f g) (qP M A B a b₁) (qP M A B a b₂) _
     exact h1.trans (h2.symm.trans h3.symm)
 
 lemma theta_terminal_left (M : MonoidalBiclosedCat) (B : SmallCat) :
     ∃ e : CatIso (funnyProd terminalCat B) (M.tensor terminalCat B),
       e.toFun = theta M terminalCat B := by
-  refine ⟨catIsoTrans (funnyLeftUnitor B) (catIsoSymm (lUnit1 M B)), ?_⟩
-  apply funnyFunctor_ext
+  refine ⟨qM (qj B) (qL (lUnit1 M B)), ?_⟩
+  apply qU
   · funext ⟨⟨⟩, b⟩
     have h : (embR M terminalCat B PUnit.unit) = (lUnit1 M B).invFun := by
       dsimp [embR]
-      have h1 : constObj terminalCat PUnit.unit = CatFunctor.id terminalCat := toTerminal_unique _
-      rw [h1, M.tensorMap_id, catFunctor_comp_id]
-    have hobj := embR_obj_eq_pt M terminalCat B PUnit.unit b
+      have h1 : qF terminalCat PUnit.unit = CatFunctor.id terminalCat := qK _
+      rw [h1, M.tensorMap_id, qC]
+    have hobj := qP M terminalCat B PUnit.unit b
     rw [h] at hobj
     exact hobj
   · intro ⟨⟩ ⟨⟩ ⟨⟩ b
-    dsimp [catIsoTrans, catIsoSymm, funnyLeftUnitor, CatFunctor.comp]
-    erw [funnyLeftUnitorTo_left, theta_left]
+    dsimp [qM, qL, qj, CatFunctor.comp]
+    erw [zA, zH]
     have h1 : (lUnit1 M B).invFun.map (B.id b) = (M.tensor terminalCat B).id ((lUnit1 M B).invFun.obj b) :=
       (lUnit1 M B).invFun.map_id b
     have h2 : (embL M terminalCat B b).map (terminalCat.id PUnit.unit) =
@@ -2427,43 +2427,43 @@ lemma theta_terminal_left (M : MonoidalBiclosedCat) (B : SmallCat) :
     have hobj : (lUnit1 M B).invFun.obj b = pt M terminalCat B PUnit.unit b := by
       have h : (embR M terminalCat B PUnit.unit) = (lUnit1 M B).invFun := by
         dsimp [embR]
-        rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-          M.tensorMap_id, catFunctor_comp_id]
-      rw [← h]; exact embR_obj_eq_pt M terminalCat B PUnit.unit b
+        rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+          M.tensorMap_id, qC]
+      rw [← h]; exact qP M terminalCat B PUnit.unit b
     have hid : ∀ {x y : (M.tensor terminalCat B).Obj}, x = y →
         HEq ((M.tensor terminalCat B).id x) ((M.tensor terminalCat B).id y) :=
       fun h => by cases h; exact HEq.rfl
     exact (heq_of_eq h1).trans ((hid hobj).trans (heq_of_eq h2).symm)
   · intro ⟨⟩ b₁ b₂ g
-    dsimp [catIsoTrans, catIsoSymm, funnyLeftUnitor, CatFunctor.comp]
-    erw [funnyLeftUnitorTo_right, theta_right]
+    dsimp [qM, qL, qj, CatFunctor.comp]
+    erw [qp, qx]
     have h : embR M terminalCat B PUnit.unit = (lUnit1 M B).invFun := by
       dsimp [embR]
-      rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-        M.tensorMap_id, catFunctor_comp_id]
-    have h1 := embRMap_heq M terminalCat B PUnit.unit g
+      rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+        M.tensorMap_id, qC]
+    have h1 := zW M terminalCat B PUnit.unit g
     rw [h] at h1
     exact h1.symm
 
 lemma theta_terminal_right (M : MonoidalBiclosedCat) (A : SmallCat) :
     ∃ e : CatIso (funnyProd A terminalCat) (M.tensor A terminalCat),
       e.toFun = theta M A terminalCat := by
-  refine ⟨catIsoTrans (funnyRightUnitor A) (catIsoSymm (rUnit1 M A)), ?_⟩
+  refine ⟨qM (qe A) (qL (rUnit1 M A)), ?_⟩
   have h : embL M A terminalCat PUnit.unit = (rUnit1 M A).invFun := by
     dsimp [embL]
-    rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-      M.tensorMap_id, catFunctor_comp_id]
-  apply funnyFunctor_ext
+    rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+      M.tensorMap_id, qC]
+  apply qU
   · funext ⟨a, ⟨⟩⟩
-    dsimp [catIsoTrans, catIsoSymm, funnyRightUnitor, funnyRightUnitorTo, CatFunctor.comp, theta, funnyLift, pt]
+    dsimp [qM, qL, qe, qs, CatFunctor.comp, theta, zR, pt]
     rw [h]
   · intro a₁ a₂ f ⟨⟩
-    dsimp [catIsoTrans, catIsoSymm, funnyRightUnitor, CatFunctor.comp]
-    erw [funnyRightUnitorTo_left, theta_left]
-    exact (catFunctor_map_heq h f).symm
+    dsimp [qM, qL, qe, CatFunctor.comp]
+    erw [qo, zH]
+    exact (qH h f).symm
   · intro a ⟨⟩ ⟨⟩ ⟨⟩
-    dsimp [catIsoTrans, catIsoSymm, funnyRightUnitor, CatFunctor.comp]
-    erw [funnyRightUnitorTo_right, theta_right, embRMap_id]
+    dsimp [qM, qL, qe, CatFunctor.comp]
+    erw [qt, qx, embRMap_id]
     have h1 : (rUnit1 M A).invFun.map (A.id a) = (M.tensor A terminalCat).id ((rUnit1 M A).invFun.obj a) :=
       (rUnit1 M A).invFun.map_id a
     have hobj : (rUnit1 M A).invFun.obj a = pt M A terminalCat a PUnit.unit := by
@@ -2475,13 +2475,13 @@ lemma theta_terminal_right (M : MonoidalBiclosedCat) (A : SmallCat) :
 
 /-! ### Pushout presentation of `path3Cat` as `arrowCat ⊔_{terminalCat} arrowCat` -/
 
-def p3U : CatFunctor terminalCat (coprodCat Bool (fun _ => arrowCat)) :=
-  CatFunctor.comp (constObj arrowCat true) (coprodIn (fun _ => arrowCat) false)
+def p3U : CatFunctor terminalCat (qW Bool (fun _ => arrowCat)) :=
+  CatFunctor.comp (qF arrowCat true) (qV (fun _ => arrowCat) false)
 
-def p3V : CatFunctor terminalCat (coprodCat Bool (fun _ => arrowCat)) :=
-  CatFunctor.comp (constObj arrowCat false) (coprodIn (fun _ => arrowCat) true)
+def p3V : CatFunctor terminalCat (qW Bool (fun _ => arrowCat)) :=
+  CatFunctor.comp (qF arrowCat false) (qV (fun _ => arrowCat) true)
 
-def p3In0 : CatFunctor arrowCat path3Cat where
+def p3In0 : CatFunctor arrowCat zb where
   obj b := match b with | false => ⟨0, by decide⟩ | true => ⟨1, by decide⟩
   map {x y} m := match x, y, m with
     | false, false, _ => ⟨Nat.le_refl 0⟩
@@ -2491,7 +2491,7 @@ def p3In0 : CatFunctor arrowCat path3Cat where
   map_id x := by cases x <;> rfl
   map_comp {x y z} m n := rfl
 
-def p3In1 : CatFunctor arrowCat path3Cat where
+def p3In1 : CatFunctor arrowCat zb where
   obj b := match b with | false => ⟨1, by decide⟩ | true => ⟨2, by decide⟩
   map {x y} m := match x, y, m with
     | false, false, _ => ⟨Nat.le_refl 1⟩
@@ -2501,7 +2501,7 @@ def p3In1 : CatFunctor arrowCat path3Cat where
   map_id x := by cases x <;> rfl
   map_comp {x y z} m n := rfl
 
-def p3Comp : CatFunctor arrowCat path3Cat where
+def p3Comp : CatFunctor arrowCat zb where
   obj b := match b with | false => ⟨0, by decide⟩ | true => ⟨2, by decide⟩
   map {x y} m := match x, y, m with
     | false, false, _ => ⟨Nat.le_refl 0⟩
@@ -2511,7 +2511,7 @@ def p3Comp : CatFunctor arrowCat path3Cat where
   map_id x := by cases x <;> rfl
   map_comp {x y z} m n := rfl
 
-def p3Ret0 : CatFunctor path3Cat arrowCat where
+def p3Ret0 : CatFunctor zb arrowCat where
   obj i := match i with | ⟨0, _⟩ => false | ⟨1, _⟩ => true | ⟨2, _⟩ => true
   map {x y} m := match x, y, m with
     | ⟨0, _⟩, ⟨0, _⟩, _ => ⟨Or.inl rfl⟩
@@ -2541,7 +2541,7 @@ def p3Ret0 : CatFunctor path3Cat arrowCat where
     | _, _ + 3, _, _, hj, _ => exact False.elim (Nat.not_lt.mpr (Nat.le_add_left 3 _) hj)
     | _, _, _ + 3, _, _, hk => exact False.elim (Nat.not_lt.mpr (Nat.le_add_left 3 _) hk)
 
-def p3Ret1 : CatFunctor path3Cat arrowCat where
+def p3Ret1 : CatFunctor zb arrowCat where
   obj i := match i with | ⟨0, _⟩ => false | ⟨1, _⟩ => false | ⟨2, _⟩ => true
   map {x y} m := match x, y, m with
     | ⟨0, _⟩, ⟨0, _⟩, _ => ⟨Or.inl rfl⟩
@@ -2604,7 +2604,7 @@ lemma p3In1_ret1 : CatFunctor.comp p3In1 p3Ret1 = CatFunctor.id arrowCat := by
   · cases m; exact HEq.rfl
 
 lemma p3In0_ret1 : CatFunctor.comp p3In0 p3Ret1 =
-    CatFunctor.comp (toTerminal arrowCat) (constObj arrowCat false) := by
+    CatFunctor.comp (qO arrowCat) (qF arrowCat false) := by
   apply CatFunctor.ext (funext fun b => by cases b <;> rfl)
   intro x y m; cases x <;> cases y
   · cases m; exact HEq.rfl
@@ -2613,7 +2613,7 @@ lemma p3In0_ret1 : CatFunctor.comp p3In0 p3Ret1 =
   · cases m; exact HEq.rfl
 
 lemma p3In1_ret0 : CatFunctor.comp p3In1 p3Ret0 =
-    CatFunctor.comp (toTerminal arrowCat) (constObj arrowCat true) := by
+    CatFunctor.comp (qO arrowCat) (qF arrowCat true) := by
   apply CatFunctor.ext (funext fun b => by cases b <;> rfl)
   intro x y m; cases x <;> cases y
   · cases m; exact HEq.rfl
@@ -2622,21 +2622,21 @@ lemma p3In1_ret0 : CatFunctor.comp p3In1 p3Ret0 =
   · cases m; exact HEq.rfl
 
 /-- `path3Cat` is isomorphic to the coequalizer `coeqCat p3U p3V`. -/
-def p3Iso : CatIso (coeqCat p3U p3V) path3Cat := by
-  let hEq : CatFunctor.comp p3U (coprodDesc fun b => match b with | false => p3In0 | true => p3In1) =
-      CatFunctor.comp p3V (coprodDesc fun b => match b with | false => p3In0 | true => p3In1) := by
+def p3Iso : CatIso (coeqCat p3U p3V) zb := by
+  let hEq : CatFunctor.comp p3U (qr fun b => match b with | false => p3In0 | true => p3In1) =
+      CatFunctor.comp p3V (qr fun b => match b with | false => p3In0 | true => p3In1) := by
     apply CatFunctor.ext (funext fun (x : terminalCat.Obj) => by cases x; rfl)
     intro ⟨⟩ ⟨⟩ ⟨⟩; exact HEq.rfl
-  let toF : CatFunctor (coeqCat p3U p3V) path3Cat :=
-    coeqDesc (coprodDesc fun b => match b with | false => p3In0 | true => p3In1) hEq
-  let q := coeqProj p3U p3V
+  let toF : CatFunctor (coeqCat p3U p3V) zb :=
+    zr (qr fun b => match b with | false => p3In0 | true => p3In1) hEq
+  let q := qI p3U p3V
   have hmid : q.obj ⟨false, true⟩ = q.obj ⟨true, false⟩ :=
-    catFunctor_obj_eq (coeqProj_eq p3U p3V) PUnit.unit
+    qG (zY p3U p3V) PUnit.unit
   let e01 : (coeqCat p3U p3V).Hom (q.obj ⟨false, false⟩) (q.obj ⟨false, true⟩) :=
     q.map (CoprodHom.mk (F := fun _ => arrowCat) false arrowHom01)
   let e12 : (coeqCat p3U p3V).Hom (q.obj ⟨false, true⟩) (q.obj ⟨true, true⟩) :=
     hmid.symm ▸ q.map (CoprodHom.mk (F := fun _ => arrowCat) true arrowHom01)
-  let invF : CatFunctor path3Cat (coeqCat p3U p3V) :=
+  let invF : CatFunctor zb (coeqCat p3U p3V) :=
     { obj := fun i => match i with
         | ⟨0, _⟩ => q.obj ⟨false, false⟩
         | ⟨1, _⟩ => q.obj ⟨false, true⟩
@@ -2678,14 +2678,14 @@ def p3Iso : CatIso (coeqCat p3U p3V) path3Cat := by
     { toFun := toF
       invFun := invF
       left_inv := by
-        apply coeq_uniq
-        rw [← catFunctor_comp_assoc, catFunctor_comp_id]
-        have htd : CatFunctor.comp q toF = coprodDesc (fun b => match b with | false => p3In0 | true => p3In1) :=
-          coeqProj_desc _ _
+        apply zv
+        rw [← qA, qC]
+        have htd : CatFunctor.comp q toF = qr (fun b => match b with | false => p3In0 | true => p3In1) :=
+          qS _ _
         rw [htd]
-        apply coprod_uniq
+        apply zP
         intro b
-        rw [← catFunctor_comp_assoc, coprodIn_desc]
+        rw [← qA, qR]
         cases b
         · apply CatFunctor.ext (funext fun s => by cases s <;> rfl)
           intro s₁ s₂ m; cases s₁ <;> cases s₂
@@ -2702,9 +2702,9 @@ def p3Iso : CatIso (coeqCat p3U p3V) path3Cat := by
           intro s₁ s₂ m; cases s₁ <;> cases s₂
           · have hm : m = arrowCat.id false := by cases m; rfl
             rw [hm]
-            have h1 : (CatFunctor.comp (coprodIn (fun _ => arrowCat) true) q).map (arrowCat.id false) =
+            have h1 : (CatFunctor.comp (qV (fun _ => arrowCat) true) q).map (arrowCat.id false) =
                 (coeqCat p3U p3V).id (q.obj ⟨true, false⟩) :=
-              (CatFunctor.comp (coprodIn (fun _ => arrowCat) true) q).map_id false
+              (CatFunctor.comp (qV (fun _ => arrowCat) true) q).map_id false
             have hid : ∀ {x y : (coeqCat p3U p3V).Obj}, x = y →
                 HEq ((coeqCat p3U p3V).id x) ((coeqCat p3U p3V).id y) :=
               fun h => by cases h; exact HEq.rfl
@@ -2725,7 +2725,7 @@ def p3Iso : CatIso (coeqCat p3U p3V) path3Cat := by
           match i, hi with | 0, _ => rfl | 1, _ => rfl | 2, _ => rfl
         · intro x y m
           rcases x with ⟨i, hi⟩; rcases y with ⟨j, hj⟩
-          have hsub : ∀ {p q : path3Cat.Hom ⟨i, hi⟩ ⟨j, hj⟩}, p = q := fun {p q} => by
+          have hsub : ∀ {p q : zb.Hom ⟨i, hi⟩ ⟨j, hj⟩}, p = q := fun {p q} => by
             cases p; cases q; rfl
           match i, j, hi, hj with
           | 0, 0, _, _ => exact heq_of_eq hsub
@@ -2738,29 +2738,29 @@ def p3Iso : CatIso (coeqCat p3U p3V) path3Cat := by
           | 2, 0, _, _ => exact False.elim (Nat.not_succ_le_zero 1 m.down)
           | 2, 1, _, _ => exact False.elim (Nat.not_succ_le_self 1 m.down) }
 
-lemma p3In0_eq : CatFunctor.comp (coprodIn (fun _ => arrowCat) false)
-    (CatFunctor.comp (coeqProj p3U p3V) p3Iso.toFun) = p3In0 := by
-  have h1 : CatFunctor.comp (coeqProj p3U p3V) p3Iso.toFun =
-      coprodDesc (fun b => match b with | false => p3In0 | true => p3In1) :=
-    coeqProj_desc _ _
-  rw [h1, coprodIn_desc]
+lemma p3In0_eq : CatFunctor.comp (qV (fun _ => arrowCat) false)
+    (CatFunctor.comp (qI p3U p3V) p3Iso.toFun) = p3In0 := by
+  have h1 : CatFunctor.comp (qI p3U p3V) p3Iso.toFun =
+      qr (fun b => match b with | false => p3In0 | true => p3In1) :=
+    qS _ _
+  rw [h1, qR]
 
-lemma p3In1_eq : CatFunctor.comp (coprodIn (fun _ => arrowCat) true)
-    (CatFunctor.comp (coeqProj p3U p3V) p3Iso.toFun) = p3In1 := by
-  have h1 : CatFunctor.comp (coeqProj p3U p3V) p3Iso.toFun =
-      coprodDesc (fun b => match b with | false => p3In0 | true => p3In1) :=
-    coeqProj_desc _ _
-  rw [h1, coprodIn_desc]
+lemma p3In1_eq : CatFunctor.comp (qV (fun _ => arrowCat) true)
+    (CatFunctor.comp (qI p3U p3V) p3Iso.toFun) = p3In1 := by
+  have h1 : CatFunctor.comp (qI p3U p3V) p3Iso.toFun =
+      qr (fun b => match b with | false => p3In0 | true => p3In1) :=
+    qS _ _
+  rw [h1, qR]
 
 /-- Foltz–Kelly–Lair's pushout trick: every object of `M.tensor 2 2` is of the form `pt M 2 2 a b`,
     so `(kappa M 2 2).obj` is bijective! -/
-lemma tensor22_obj_eq_pt (M : MonoidalBiclosedCat) (x : (M.tensor arrowCat arrowCat).Obj) :
+lemma qQ (M : MonoidalBiclosedCat) (x : (M.tensor arrowCat arrowCat).Obj) :
     x = pt M arrowCat arrowCat ((proj1 M arrowCat arrowCat).obj x) ((proj2 M arrowCat arrowCat).obj x) := by
   let L := LeftAdjointEndo.ofRightTensor M arrowCat
   let eCop := L.coprodIso Bool (fun _ => arrowCat)
   let eCoeq := L.coeqIso p3U p3V
   let eP3 := L.mapIso p3Iso
-  let eAll := catIsoTrans eCoeq eP3
+  let eAll := qM eCoeq eP3
   have hsurj : ∃ (k : Bool) (y : (M.tensor arrowCat arrowCat).Obj),
       (L.map p3Comp).obj x = (L.map (if k then p3In1 else p3In0)).obj y := by
     generalize hzdef : eAll.invFun.obj ((L.map p3Comp).obj x) = z
@@ -2768,28 +2768,28 @@ lemma tensor22_obj_eq_pt (M : MonoidalBiclosedCat) (x : (M.tensor arrowCat arrow
     | _ w =>
       let p := eCop.invFun.obj w
       refine ⟨p.1, p.2, ?_⟩
-      have hw : eCop.toFun.obj p = w := catFunctor_obj_eq eCop.right_inv w
+      have hw : eCop.toFun.obj p = w := qG eCop.right_inv w
       have hz : eAll.toFun.obj (Quot.mk _ w) = (L.map p3Comp).obj x := by
-        rw [← hzdef]; exact catFunctor_obj_eq eAll.right_inv ((L.map p3Comp).obj x)
+        rw [← hzdef]; exact qG eAll.right_inv ((L.map p3Comp).obj x)
       rw [← hz, ← hw]
       have hcomm : ∀ (k : Bool),
-          CatFunctor.comp (coprodIn (fun _ => L.obj arrowCat) k)
-            (CatFunctor.comp eCop.toFun (CatFunctor.comp (coeqProj (L.map p3U) (L.map p3V)) eAll.toFun)) =
+          CatFunctor.comp (qV (fun _ => L.obj arrowCat) k)
+            (CatFunctor.comp eCop.toFun (CatFunctor.comp (qI (L.map p3U) (L.map p3V)) eAll.toFun)) =
           L.map (if k then p3In1 else p3In0) := fun k => by
-        dsimp [eAll, eCoeq, eP3, eCop, catIsoTrans, LeftAdjointEndo.mapIso, LeftAdjointEndo.coeqIso,
+        dsimp [eAll, eCoeq, eP3, eCop, qM, LeftAdjointEndo.mapIso, LeftAdjointEndo.coeqIso,
           LeftAdjointEndo.coprodIso]
-        rw [← catFunctor_comp_assoc (coeqProj _ _), coeqProj_desc, ← catFunctor_comp_assoc,
-          coprodIn_desc, ← L.map_comp, ← L.map_comp]
+        rw [← qA (qI _ _), qS, ← qA,
+          qR, ← L.map_comp, ← L.map_comp]
         cases k
         · exact congrArg L.map p3In0_eq
         · exact congrArg L.map p3In1_eq
-      exact catFunctor_obj_eq (hcomm p.1) p.2
+      exact qG (hcomm p.1) p.2
   rcases hsurj with ⟨k, y, hky⟩
   cases k
   · change (L.map p3Comp).obj x = (L.map p3In0).obj y at hky
     have hret := congrArg (L.map p3Ret1).obj hky
     have hL : (L.map p3Ret1).obj ((L.map p3Comp).obj x) = x := by
-      have h := catFunctor_obj_eq (by rw [← L.map_comp, p3Comp_ret1, L.map_id] :
+      have h := qG (by rw [← L.map_comp, p3Comp_ret1, L.map_id] :
         CatFunctor.comp (L.map p3Comp) (L.map p3Ret1) = CatFunctor.id (L.obj arrowCat)) x
       exact h
     have hR : (L.map p3Ret1).obj ((L.map p3In0).obj y) =
@@ -2798,16 +2798,16 @@ lemma tensor22_obj_eq_pt (M : MonoidalBiclosedCat) (x : (M.tensor arrowCat arrow
           CatFunctor.comp (proj2 M arrowCat arrowCat) (embR M arrowCat arrowCat false) := by
         rw [← L.map_comp, p3In0_ret1, L.map_comp]
         dsimp [L, LeftAdjointEndo.ofRightTensor, proj2, embR]
-        rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc (lUnit1 M arrowCat).toFun,
-          (lUnit1 M arrowCat).left_inv, catFunctor_id_comp]
-      exact catFunctor_obj_eq h y
+        rw [qA, ← qA (lUnit1 M arrowCat).toFun,
+          (lUnit1 M arrowCat).left_inv, qB]
+      exact qG h y
     have hret' : x = pt M arrowCat arrowCat false ((proj2 M arrowCat arrowCat).obj y) :=
-      hL.symm.trans (hret.trans (hR.trans (embR_obj_eq_pt M arrowCat arrowCat false _)))
-    erw [hret', proj1_pt, proj2_pt]
+      hL.symm.trans (hret.trans (hR.trans (qP M arrowCat arrowCat false _)))
+    erw [hret', zl, zk]
   · change (L.map p3Comp).obj x = (L.map p3In1).obj y at hky
     have hret := congrArg (L.map p3Ret0).obj hky
     have hL : (L.map p3Ret0).obj ((L.map p3Comp).obj x) = x := by
-      have h := catFunctor_obj_eq (by rw [← L.map_comp, p3Comp_ret0, L.map_id] :
+      have h := qG (by rw [← L.map_comp, p3Comp_ret0, L.map_id] :
         CatFunctor.comp (L.map p3Comp) (L.map p3Ret0) = CatFunctor.id (L.obj arrowCat)) x
       exact h
     have hR : (L.map p3Ret0).obj ((L.map p3In1).obj y) =
@@ -2816,11 +2816,11 @@ lemma tensor22_obj_eq_pt (M : MonoidalBiclosedCat) (x : (M.tensor arrowCat arrow
           CatFunctor.comp (proj2 M arrowCat arrowCat) (embR M arrowCat arrowCat true) := by
         rw [← L.map_comp, p3In1_ret0, L.map_comp]
         dsimp [L, LeftAdjointEndo.ofRightTensor, proj2, embR]
-        rw [catFunctor_comp_assoc, ← catFunctor_comp_assoc (lUnit1 M arrowCat).toFun,
-          (lUnit1 M arrowCat).left_inv, catFunctor_id_comp]
-      exact catFunctor_obj_eq h y
-    erw [hL, hR, embR_obj_eq_pt] at hret
-    erw [hret, proj1_pt, proj2_pt]
+        rw [qA, ← qA (lUnit1 M arrowCat).toFun,
+          (lUnit1 M arrowCat).left_inv, qB]
+      exact qG h y
+    erw [hL, hR, qP] at hret
+    erw [hret, zl, zk]
 
 /-! ### Generic pushout `PQCat` for a `SquareSlice` (instantiated twice: right and left) -/
 
@@ -2836,8 +2836,8 @@ structure SquareSlice where
   e1 : CatIso (L.obj terminalCat) arrowCat
   emb : Bool → CatFunctor arrowCat (L.obj arrowCat)
   emb_obj : ∀ a b, (emb a).obj b = pt a b
-  emb_eq : ∀ a, CatFunctor.comp e1.invFun (L.map (constObj arrowCat a)) = emb a
-  p2_eq : CatFunctor.comp (L.map (toTerminal arrowCat)) e1.toFun = p2
+  emb_eq : ∀ a, CatFunctor.comp e1.invFun (L.map (qF arrowCat a)) = emb a
+  p2_eq : CatFunctor.comp (L.map (qO arrowCat)) e1.toFun = p2
 
 abbrev SquareSlice.Q (S : SquareSlice) : SmallCat := S.L.obj arrowCat
 
@@ -2933,7 +2933,7 @@ def pqCopy0 (S : SquareSlice) : CatFunctor S.Q (PQCat S) where
   map_id x := by
     rw [homCast_id (S.obj_eq x)]; exact Quot.sound (PQRel.id0 _ _)
   map_comp {x y z} f g := by
-    rw [homCast_comp (S.obj_eq x) (S.obj_eq y) (S.obj_eq z) f g]; exact Quot.sound (PQRel.comp0 _ _)
+    rw [zu (S.obj_eq x) (S.obj_eq y) (S.obj_eq z) f g]; exact Quot.sound (PQRel.comp0 _ _)
 
 def pqCopy1 (S : SquareSlice) : CatFunctor S.Q (PQCat S) where
   obj x := pqObj1 (S.p1.obj x) (S.p2.obj x)
@@ -2941,7 +2941,7 @@ def pqCopy1 (S : SquareSlice) : CatFunctor S.Q (PQCat S) where
   map_id x := by
     rw [homCast_id (S.obj_eq x)]; exact Quot.sound (PQRel.id1 _ _)
   map_comp {x y z} f g := by
-    rw [homCast_comp (S.obj_eq x) (S.obj_eq y) (S.obj_eq z) f g]; exact Quot.sound (PQRel.comp1 _ _)
+    rw [zu (S.obj_eq x) (S.obj_eq y) (S.obj_eq z) f g]; exact Quot.sound (PQRel.comp1 _ _)
 
 lemma pqStep_c0_heq (S : SquareSlice) {a₁ b₁ a₂ b₂ a₁' b₁' a₂' b₂' : Bool}
     (ha1 : a₁ = a₁') (hb1 : b₁ = b₁') (ha2 : a₂ = a₂') (hb2 : b₂ = b₂')
@@ -2972,130 +2972,130 @@ lemma pqCopy_glue (S : SquareSlice) :
     have hp1f : ∀ b : Bool, S.p1.obj ((S.emb false).obj b) = false := fun b => by erw [S.emb_obj, S.p1_pt]
     have hp2f : ∀ b : Bool, S.p2.obj ((S.emb false).obj b) = b := fun b => by erw [S.emb_obj, S.p2_pt]
     have hL := pqStep_c0_heq S (hp1t b₁) (hp2t b₁) (hp1t b₂) (hp2t b₂)
-      ((homCast_heq (S.obj_eq ((S.emb true).obj b₁)) (S.obj_eq ((S.emb true).obj b₂)) ((S.emb true).map m)).trans
-        (homCast_heq (S.emb_obj true b₁) (S.emb_obj true b₂) ((S.emb true).map m)).symm)
+      ((qY (S.obj_eq ((S.emb true).obj b₁)) (S.obj_eq ((S.emb true).obj b₂)) ((S.emb true).map m)).trans
+        (qY (S.emb_obj true b₁) (S.emb_obj true b₂) ((S.emb true).map m)).symm)
     have hR := pqStep_c1_heq S (hp1f b₁) (hp2f b₁) (hp1f b₂) (hp2f b₂)
-      ((homCast_heq (S.obj_eq ((S.emb false).obj b₁)) (S.obj_eq ((S.emb false).obj b₂)) ((S.emb false).map m)).trans
-        (homCast_heq (S.emb_obj false b₁) (S.emb_obj false b₂) ((S.emb false).map m)).symm)
+      ((qY (S.obj_eq ((S.emb false).obj b₁)) (S.obj_eq ((S.emb false).obj b₂)) ((S.emb false).map m)).trans
+        (qY (S.emb_obj false b₁) (S.emb_obj false b₂) ((S.emb false).map m)).symm)
     exact hL.trans ((heq_of_eq (Quot.sound (PQRel.glue m))).trans hR.symm)
 
 /-- Universal property of `PQCat S`: any pair of functors `F₀, F₁ : Q → C` agreeing on the glued
     edge `S.emb true ≫ F₀ = S.emb false ≫ F₁` descends uniquely to `PQCat S → C`. -/
-def pqDescObj (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C) : PQObj → C.Obj
+def qd (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C) : PQObj → C.Obj
   | (⟨0, _⟩, b) => F₀.obj (S.pt false b)
   | (⟨1, _⟩, b) => F₀.obj (S.pt true b)
   | (⟨2, _⟩, b) => F₁.obj (S.pt true b)
 
-lemma pqDescObj_eq0 (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C) (a b : Bool) :
-    pqDescObj S F₀ F₁ (pqObj0 a b) = F₀.obj (S.pt a b) := by
+lemma qi (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C) (a b : Bool) :
+    qd S F₀ F₁ (pqObj0 a b) = F₀.obj (S.pt a b) := by
   cases a <;> rfl
 
-lemma pqDescObj_eq1 (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+lemma qh (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁) (a b : Bool) :
-    pqDescObj S F₀ F₁ (pqObj1 a b) = F₁.obj (S.pt a b) := by
+    qd S F₀ F₁ (pqObj1 a b) = F₁.obj (S.pt a b) := by
   cases a
-  · have h := catFunctor_obj_eq hglue b
+  · have h := qG hglue b
     dsimp [CatFunctor.comp] at h
     erw [S.emb_obj, S.emb_obj] at h
     exact h
   · rfl
 
-def pqDescStep (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+def qu (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁)
-    {p q : PQObj} : PQStep S p q → C.Hom (pqDescObj S F₀ F₁ p) (pqDescObj S F₀ F₁ q)
+    {p q : PQObj} : PQStep S p q → C.Hom (qd S F₀ F₁ p) (qd S F₀ F₁ q)
   | .c0 (a₁ := a₁) (b₁ := b₁) (a₂ := a₂) (b₂ := b₂) f =>
-      homCast (pqDescObj_eq0 S F₀ F₁ a₁ b₁).symm (pqDescObj_eq0 S F₀ F₁ a₂ b₂).symm (F₀.map f)
+      homCast (qi S F₀ F₁ a₁ b₁).symm (qi S F₀ F₁ a₂ b₂).symm (F₀.map f)
   | .c1 (a₁ := a₁) (b₁ := b₁) (a₂ := a₂) (b₂ := b₂) f =>
-      homCast (pqDescObj_eq1 S F₀ F₁ hglue a₁ b₁).symm (pqDescObj_eq1 S F₀ F₁ hglue a₂ b₂).symm (F₁.map f)
+      homCast (qh S F₀ F₁ hglue a₁ b₁).symm (qh S F₀ F₁ hglue a₂ b₂).symm (F₁.map f)
 
-def pqDescPath (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+def qk (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁)
-    {p q : PQObj} : PQPath S p q → C.Hom (pqDescObj S F₀ F₁ p) (pqDescObj S F₀ F₁ q)
-  | .nil p => C.id (pqDescObj S F₀ F₁ p)
-  | .cons s xs => C.comp (pqDescStep S F₀ F₁ hglue s) (pqDescPath S F₀ F₁ hglue xs)
+    {p q : PQObj} : PQPath S p q → C.Hom (qd S F₀ F₁ p) (qd S F₀ F₁ q)
+  | .nil p => C.id (qd S F₀ F₁ p)
+  | .cons s xs => C.comp (qu S F₀ F₁ hglue s) (qk S F₀ F₁ hglue xs)
 
-lemma pqDescPath_append (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+lemma za (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁)
     {p q r : PQObj} (xs : PQPath S p q) (ys : PQPath S q r) :
-    pqDescPath S F₀ F₁ hglue (xs.append ys) =
-      C.comp (pqDescPath S F₀ F₁ hglue xs) (pqDescPath S F₀ F₁ hglue ys) := by
+    qk S F₀ F₁ hglue (xs.append ys) =
+      C.comp (qk S F₀ F₁ hglue xs) (qk S F₀ F₁ hglue ys) := by
   induction xs with
   | nil => exact (C.id_comp _).symm
   | cons s xs ih =>
-    dsimp [PQPath.append, pqDescPath]
+    dsimp [PQPath.append, qk]
     rw [ih, C.comp_assoc]
 
 def pqDesc (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁) :
     CatFunctor (PQCat S) C where
-  obj := pqDescObj S F₀ F₁
-  map := Quot.lift (pqDescPath S F₀ F₁ hglue) (by
+  obj := qd S F₀ F₁
+  map := Quot.lift (qk S F₀ F₁ hglue) (by
     intro xs ys h
     induction h with
     | id0 a b =>
-      dsimp [pqDescPath, pqDescStep]
+      dsimp [qk, qu]
       rw [C.comp_id, F₀.map_id, homCast_id]
     | comp0 f g =>
-      dsimp [pqDescPath, pqDescStep]
-      rw [C.comp_id, C.comp_id, F₀.map_comp, homCast_comp]
+      dsimp [qk, qu]
+      rw [C.comp_id, C.comp_id, F₀.map_comp, zu]
     | id1 a b =>
-      dsimp [pqDescPath, pqDescStep]
+      dsimp [qk, qu]
       rw [C.comp_id, F₁.map_id, homCast_id]
     | comp1 f g =>
-      dsimp [pqDescPath, pqDescStep]
-      rw [C.comp_id, C.comp_id, F₁.map_comp, homCast_comp]
+      dsimp [qk, qu]
+      rw [C.comp_id, C.comp_id, F₁.map_comp, zu]
     | glue m =>
-      dsimp [pqDescPath, pqDescStep]
+      dsimp [qk, qu]
       erw [C.comp_id, C.comp_id]
-      have h1 := homCast_heq (pqDescObj_eq0 S F₀ F₁ true _).symm (pqDescObj_eq0 S F₀ F₁ true _).symm
+      have h1 := qY (qi S F₀ F₁ true _).symm (qi S F₀ F₁ true _).symm
         (F₀.map (homCast (S.emb_obj true _) (S.emb_obj true _) ((S.emb true).map m)))
-      have h2 := map_homCast_heq F₀ (S.emb_obj true _) (S.emb_obj true _) ((S.emb true).map m)
-      have h3 := catFunctor_map_heq hglue m
-      have h4 := map_homCast_heq F₁ (S.emb_obj false _) (S.emb_obj false _) ((S.emb false).map m)
-      have h5 := homCast_heq (pqDescObj_eq1 S F₀ F₁ hglue false _).symm
-        (pqDescObj_eq1 S F₀ F₁ hglue false _).symm
+      have h2 := zm F₀ (S.emb_obj true _) (S.emb_obj true _) ((S.emb true).map m)
+      have h3 := qH hglue m
+      have h4 := zm F₁ (S.emb_obj false _) (S.emb_obj false _) ((S.emb false).map m)
+      have h5 := qY (qh S F₀ F₁ hglue false _).symm
+        (qh S F₀ F₁ hglue false _).symm
         (F₁.map (homCast (S.emb_obj false _) (S.emb_obj false _) ((S.emb false).map m)))
       exact eq_of_heq (h1.trans (h2.trans (h3.trans (h4.symm.trans h5.symm))))
     | append_left xs _ ih =>
-      rw [pqDescPath_append, pqDescPath_append, ih]
+      rw [za, za, ih]
     | append_right ys _ ih =>
-      rw [pqDescPath_append, pqDescPath_append, ih])
+      rw [za, za, ih])
   map_id _ := rfl
   map_comp f g := by
     induction f using Quot.ind with | _ xs =>
     induction g using Quot.ind with | _ ys =>
-    exact pqDescPath_append S F₀ F₁ hglue xs ys
+    exact za S F₀ F₁ hglue xs ys
 
-lemma pqCopy0_desc (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+lemma zi (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁) :
     CatFunctor.comp (pqCopy0 S) (pqDesc S F₀ F₁ hglue) = F₀ := by
   apply CatFunctor.ext
   · funext x
     dsimp [CatFunctor.comp, pqCopy0, pqDesc]
-    erw [pqDescObj_eq0, ← S.obj_eq x]
+    erw [qi, ← S.obj_eq x]
   · intro x y f
-    dsimp [CatFunctor.comp, pqCopy0, pqDesc, pqDescPath, pqDescStep]
+    dsimp [CatFunctor.comp, pqCopy0, pqDesc, qk, qu]
     rw [C.comp_id]
-    have h1 := homCast_heq (pqDescObj_eq0 S F₀ F₁ (S.p1.obj x) (S.p2.obj x)).symm
-      (pqDescObj_eq0 S F₀ F₁ (S.p1.obj y) (S.p2.obj y)).symm
+    have h1 := qY (qi S F₀ F₁ (S.p1.obj x) (S.p2.obj x)).symm
+      (qi S F₀ F₁ (S.p1.obj y) (S.p2.obj y)).symm
       (F₀.map ((S.obj_eq x) ▸ (S.obj_eq y) ▸ f))
-    have h2 := map_homCast_heq F₀ (S.obj_eq x) (S.obj_eq y) f
+    have h2 := zm F₀ (S.obj_eq x) (S.obj_eq y) f
     exact h1.trans h2
 
-lemma pqCopy1_desc (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
+lemma zh (S : SquareSlice) {C : SmallCat} (F₀ F₁ : CatFunctor S.Q C)
     (hglue : CatFunctor.comp (S.emb true) F₀ = CatFunctor.comp (S.emb false) F₁) :
     CatFunctor.comp (pqCopy1 S) (pqDesc S F₀ F₁ hglue) = F₁ := by
   apply CatFunctor.ext
   · funext x
     dsimp [CatFunctor.comp, pqCopy1, pqDesc]
-    erw [pqDescObj_eq1 S F₀ F₁ hglue, ← S.obj_eq x]
+    erw [qh S F₀ F₁ hglue, ← S.obj_eq x]
   · intro x y f
-    dsimp [CatFunctor.comp, pqCopy1, pqDesc, pqDescPath, pqDescStep]
+    dsimp [CatFunctor.comp, pqCopy1, pqDesc, qk, qu]
     rw [C.comp_id]
-    have h1 := homCast_heq (pqDescObj_eq1 S F₀ F₁ hglue (S.p1.obj x) (S.p2.obj x)).symm
-      (pqDescObj_eq1 S F₀ F₁ hglue (S.p1.obj y) (S.p2.obj y)).symm
+    have h1 := qY (qh S F₀ F₁ hglue (S.p1.obj x) (S.p2.obj x)).symm
+      (qh S F₀ F₁ hglue (S.p1.obj y) (S.p2.obj y)).symm
       (F₁.map ((S.obj_eq x) ▸ (S.obj_eq y) ▸ f))
-    have h2 := map_homCast_heq F₁ (S.obj_eq x) (S.obj_eq y) f
+    have h2 := zm F₁ (S.obj_eq x) (S.obj_eq y) f
     exact h1.trans h2
 
 lemma pq_uniq (S : SquareSlice) {C : SmallCat} {H₁ H₂ : CatFunctor (PQCat S) C}
@@ -3106,13 +3106,13 @@ lemma pq_uniq (S : SquareSlice) {C : SmallCat} {H₁ H₂ : CatFunctor (PQCat S)
     rcases p with ⟨⟨i, hi⟩, b⟩
     match i, hi with
     | 0, _ =>
-      have hx := catFunctor_obj_eq h0 (S.pt false b)
+      have hx := qG h0 (S.pt false b)
       dsimp [CatFunctor.comp, pqCopy0] at hx; rw [S.p1_pt, S.p2_pt] at hx; exact hx
     | 1, _ =>
-      have hx := catFunctor_obj_eq h0 (S.pt true b)
+      have hx := qG h0 (S.pt true b)
       dsimp [CatFunctor.comp, pqCopy0] at hx; rw [S.p1_pt, S.p2_pt] at hx; exact hx
     | 2, _ =>
-      have hx := catFunctor_obj_eq h1 (S.pt true b)
+      have hx := qG h1 (S.pt true b)
       dsimp [CatFunctor.comp, pqCopy1] at hx; rw [S.p1_pt, S.p2_pt] at hx; exact hx
   apply CatFunctor.ext hobj
   intro p q m
@@ -3128,10 +3128,10 @@ lemma pq_uniq (S : SquareSlice) {C : SmallCat} {H₁ H₂ : CatFunctor (PQCat S)
       cases s with
       | c0 f =>
         rename_i a₁ b₁ a₂ b₂
-        have hf := catFunctor_map_heq h0 f
+        have hf := qH h0 f
         dsimp [CatFunctor.comp, pqCopy0] at hf
         have hq := pqStep_c0_heq S (S.p1_pt a₁ b₁) (S.p2_pt a₁ b₁) (S.p1_pt a₂ b₂) (S.p2_pt a₂ b₂)
-          (homCast_heq (S.obj_eq (S.pt a₁ b₁)) (S.obj_eq (S.pt a₂ b₂)) f)
+          (qY (S.obj_eq (S.pt a₁ b₁)) (S.obj_eq (S.pt a₂ b₂)) f)
         have hmap : ∀ {F : CatFunctor (PQCat S) C} {p₁ p₂ q₁ q₂ : PQObj}
             (hp : p₁ = p₂) (hq' : q₁ = q₂) {u : (PQCat S).Hom p₁ q₁} {v : (PQCat S).Hom p₂ q₂},
             HEq u v → HEq (F.map u) (F.map v) := by
@@ -3143,10 +3143,10 @@ lemma pq_uniq (S : SquareSlice) {C : SmallCat} {H₁ H₂ : CatFunctor (PQCat S)
         exact (hmap hp1 hp2 hq).symm.trans (hf.trans (hmap hp1 hp2 hq))
       | c1 f =>
         rename_i a₁ b₁ a₂ b₂
-        have hf := catFunctor_map_heq h1 f
+        have hf := qH h1 f
         dsimp [CatFunctor.comp, pqCopy1] at hf
         have hq := pqStep_c1_heq S (S.p1_pt a₁ b₁) (S.p2_pt a₁ b₁) (S.p1_pt a₂ b₂) (S.p2_pt a₂ b₂)
-          (homCast_heq (S.obj_eq (S.pt a₁ b₁)) (S.obj_eq (S.pt a₂ b₂)) f)
+          (qY (S.obj_eq (S.pt a₁ b₁)) (S.obj_eq (S.pt a₂ b₂)) f)
         have hmap : ∀ {F : CatFunctor (PQCat S) C} {p₁ p₂ q₁ q₂ : PQObj}
             (hp : p₁ = p₂) (hq' : q₁ = q₂) {u : (PQCat S).Hom p₁ q₁} {v : (PQCat S).Hom p₂ q₂},
             HEq u v → HEq (F.map u) (F.map v) := by
@@ -3163,239 +3163,239 @@ lemma pq_uniq (S : SquareSlice) {C : SmallCat} {H₁ H₂ : CatFunctor (PQCat S)
         C.comp (H₂.map (Quot.mk _ (.cons s (.nil _)))) (H₂.map (Quot.mk _ xs)) :=
       H₂.map_comp (Quot.mk _ (.cons s (.nil _))) (Quot.mk _ xs)
     rw [h1', h2']
-    exact comp_heq (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) hstep ih
+    exact zQ (congrFun hobj _) (congrFun hobj _) (congrFun hobj _) hstep ih
 
 /-- Isomorphism `PQCat S ≅ S.L.obj path3Cat`. -/
-def pqIsoPath3 (S : SquareSlice) : CatIso (PQCat S) (S.L.obj path3Cat) := by
+def zI (S : SquareSlice) : CatIso (PQCat S) (S.L.obj zb) := by
   let L := S.L
-  let in0 : CatFunctor S.Q (L.obj path3Cat) := L.map p3In0
-  let in1 : CatFunctor S.Q (L.obj path3Cat) := L.map p3In1
+  let in0 : CatFunctor S.Q (L.obj zb) := L.map p3In0
+  let in1 : CatFunctor S.Q (L.obj zb) := L.map p3In1
   have hglueIn : CatFunctor.comp (S.emb true) in0 = CatFunctor.comp (S.emb false) in1 := by
-    apply catIso_cancel_left S.e1
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc]
-    have ht : CatFunctor.comp S.e1.toFun (S.emb true) = L.map (constObj arrowCat true) := by
+    apply qJ S.e1
+    rw [← qA, ← qA]
+    have ht : CatFunctor.comp S.e1.toFun (S.emb true) = L.map (qF arrowCat true) := by
       have h := S.emb_eq true
-      apply catIso_cancel_left (catIsoSymm S.e1)
-      dsimp [catIsoSymm]
-      rw [← catFunctor_comp_assoc, S.e1.right_inv, catFunctor_id_comp]; exact h.symm
-    have hf : CatFunctor.comp S.e1.toFun (S.emb false) = L.map (constObj arrowCat false) := by
+      apply qJ (qL S.e1)
+      dsimp [qL]
+      rw [← qA, S.e1.right_inv, qB]; exact h.symm
+    have hf : CatFunctor.comp S.e1.toFun (S.emb false) = L.map (qF arrowCat false) := by
       have h := S.emb_eq false
-      apply catIso_cancel_left (catIsoSymm S.e1)
-      dsimp [catIsoSymm]
-      rw [← catFunctor_comp_assoc, S.e1.right_inv, catFunctor_id_comp]; exact h.symm
+      apply qJ (qL S.e1)
+      dsimp [qL]
+      rw [← qA, S.e1.right_inv, qB]; exact h.symm
     rw [ht, hf, ← L.map_comp, ← L.map_comp]
     congr 1
-  let toF : CatFunctor (PQCat S) (L.obj path3Cat) := pqDesc S in0 in1 hglueIn
+  let toF : CatFunctor (PQCat S) (L.obj zb) := pqDesc S in0 in1 hglueIn
   let eCop := L.coprodIso Bool (fun _ => arrowCat)
   let eCoeq := L.coeqIso p3U p3V
   let eP3 := L.mapIso p3Iso
-  let fromCop : CatFunctor (coprodCat Bool (fun _ => L.obj arrowCat)) (PQCat S) :=
-    coprodDesc fun b => match b with
+  let fromCop : CatFunctor (qW Bool (fun _ => L.obj arrowCat)) (PQCat S) :=
+    qr fun b => match b with
       | false => pqCopy0 S
       | true => pqCopy1 S
   have hEqFrom : CatFunctor.comp (L.map p3U) (CatFunctor.comp eCop.invFun fromCop) =
       CatFunctor.comp (L.map p3V) (CatFunctor.comp eCop.invFun fromCop) := by
     have hU : CatFunctor.comp (L.map p3U) eCop.invFun =
-        CatFunctor.comp (L.map (constObj arrowCat true)) (coprodIn (fun _ => L.obj arrowCat) false) := by
-      dsimp [p3U]; rw [L.map_comp, catFunctor_comp_assoc]
-      have hci : CatFunctor.comp (L.map (coprodIn (fun _ => arrowCat) false)) eCop.invFun =
-          coprodIn (fun _ => L.obj arrowCat) false := by
-        apply catIso_cancel_right eCop
-        rw [catFunctor_comp_assoc, eCop.right_inv, catFunctor_comp_id]
-        exact (coprodIn_desc (fun i => L.map (coprodIn (fun _ => arrowCat) i)) false).symm
+        CatFunctor.comp (L.map (qF arrowCat true)) (qV (fun _ => L.obj arrowCat) false) := by
+      dsimp [p3U]; rw [L.map_comp, qA]
+      have hci : CatFunctor.comp (L.map (qV (fun _ => arrowCat) false)) eCop.invFun =
+          qV (fun _ => L.obj arrowCat) false := by
+        apply qN eCop
+        rw [qA, eCop.right_inv, qC]
+        exact (qR (fun i => L.map (qV (fun _ => arrowCat) i)) false).symm
       rw [hci]
     have hV : CatFunctor.comp (L.map p3V) eCop.invFun =
-        CatFunctor.comp (L.map (constObj arrowCat false)) (coprodIn (fun _ => L.obj arrowCat) true) := by
-      dsimp [p3V]; rw [L.map_comp, catFunctor_comp_assoc]
-      have hci : CatFunctor.comp (L.map (coprodIn (fun _ => arrowCat) true)) eCop.invFun =
-          coprodIn (fun _ => L.obj arrowCat) true := by
-        apply catIso_cancel_right eCop
-        rw [catFunctor_comp_assoc, eCop.right_inv, catFunctor_comp_id]
-        exact (coprodIn_desc (fun i => L.map (coprodIn (fun _ => arrowCat) i)) true).symm
+        CatFunctor.comp (L.map (qF arrowCat false)) (qV (fun _ => L.obj arrowCat) true) := by
+      dsimp [p3V]; rw [L.map_comp, qA]
+      have hci : CatFunctor.comp (L.map (qV (fun _ => arrowCat) true)) eCop.invFun =
+          qV (fun _ => L.obj arrowCat) true := by
+        apply qN eCop
+        rw [qA, eCop.right_inv, qC]
+        exact (qR (fun i => L.map (qV (fun _ => arrowCat) i)) true).symm
       rw [hci]
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, hU, hV,
-      catFunctor_comp_assoc, catFunctor_comp_assoc, coprodIn_desc, coprodIn_desc]
+    rw [← qA, ← qA, hU, hV,
+      qA, qA, qR, qR]
     dsimp
-    apply catIso_cancel_left (catIsoSymm S.e1)
-    dsimp [catIsoSymm]
-    rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, S.emb_eq true, S.emb_eq false]
+    apply qJ (qL S.e1)
+    dsimp [qL]
+    rw [← qA, ← qA, S.emb_eq true, S.emb_eq false]
     exact pqCopy_glue S
   let fromCoeq : CatFunctor (coeqCat (L.map p3U) (L.map p3V)) (PQCat S) :=
-    coeqDesc (CatFunctor.comp eCop.invFun fromCop) hEqFrom
-  let invF : CatFunctor (L.obj path3Cat) (PQCat S) :=
+    zr (CatFunctor.comp eCop.invFun fromCop) hEqFrom
+  let invF : CatFunctor (L.obj zb) (PQCat S) :=
     CatFunctor.comp eP3.invFun (CatFunctor.comp eCoeq.invFun fromCoeq)
   have hIn0_inv : CatFunctor.comp in0 invF = pqCopy0 S := by
     dsimp [in0, invF, eP3, eCoeq, LeftAdjointEndo.mapIso]
-    rw [← catFunctor_comp_assoc, ← L.map_comp]
+    rw [← qA, ← L.map_comp]
     have h1 : CatFunctor.comp p3In0 p3Iso.invFun =
-        CatFunctor.comp (coprodIn (fun _ => arrowCat) false) (coeqProj p3U p3V) := by
-      apply catIso_cancel_right p3Iso
-      rw [catFunctor_comp_assoc, p3Iso.right_inv, catFunctor_comp_id, catFunctor_comp_assoc, p3In0_eq]
-    rw [h1, L.map_comp, catFunctor_comp_assoc, ← catFunctor_comp_assoc (L.map (coeqProj p3U p3V))]
-    have h2 : CatFunctor.comp (L.map (coeqProj p3U p3V)) (L.coeqIso p3U p3V).invFun =
-        coeqProj (L.map p3U) (L.map p3V) := by
-      apply catIso_cancel_right (L.coeqIso p3U p3V)
-      rw [catFunctor_comp_assoc, (L.coeqIso p3U p3V).right_inv, catFunctor_comp_id]
-      exact (coeqProj_desc _ _).symm
-    rw [h2, coeqProj_desc, ← catFunctor_comp_assoc]
-    have h3 : CatFunctor.comp (L.map (coprodIn (fun _ => arrowCat) false)) eCop.invFun =
-        coprodIn (fun _ => L.obj arrowCat) false := by
-      apply catIso_cancel_right eCop
-      rw [catFunctor_comp_assoc, eCop.right_inv, catFunctor_comp_id]
-      exact (coprodIn_desc (fun i => L.map (coprodIn (fun _ => arrowCat) i)) false).symm
-    rw [h3, coprodIn_desc]
+        CatFunctor.comp (qV (fun _ => arrowCat) false) (qI p3U p3V) := by
+      apply qN p3Iso
+      rw [qA, p3Iso.right_inv, qC, qA, p3In0_eq]
+    rw [h1, L.map_comp, qA, ← qA (L.map (qI p3U p3V))]
+    have h2 : CatFunctor.comp (L.map (qI p3U p3V)) (L.coeqIso p3U p3V).invFun =
+        qI (L.map p3U) (L.map p3V) := by
+      apply qN (L.coeqIso p3U p3V)
+      rw [qA, (L.coeqIso p3U p3V).right_inv, qC]
+      exact (qS _ _).symm
+    rw [h2, qS, ← qA]
+    have h3 : CatFunctor.comp (L.map (qV (fun _ => arrowCat) false)) eCop.invFun =
+        qV (fun _ => L.obj arrowCat) false := by
+      apply qN eCop
+      rw [qA, eCop.right_inv, qC]
+      exact (qR (fun i => L.map (qV (fun _ => arrowCat) i)) false).symm
+    rw [h3, qR]
   have hIn1_inv : CatFunctor.comp in1 invF = pqCopy1 S := by
     dsimp [in1, invF, eP3, eCoeq, LeftAdjointEndo.mapIso]
-    rw [← catFunctor_comp_assoc, ← L.map_comp]
+    rw [← qA, ← L.map_comp]
     have h1 : CatFunctor.comp p3In1 p3Iso.invFun =
-        CatFunctor.comp (coprodIn (fun _ => arrowCat) true) (coeqProj p3U p3V) := by
-      apply catIso_cancel_right p3Iso
-      rw [catFunctor_comp_assoc, p3Iso.right_inv, catFunctor_comp_id, catFunctor_comp_assoc, p3In1_eq]
-    rw [h1, L.map_comp, catFunctor_comp_assoc, ← catFunctor_comp_assoc (L.map (coeqProj p3U p3V))]
-    have h2 : CatFunctor.comp (L.map (coeqProj p3U p3V)) (L.coeqIso p3U p3V).invFun =
-        coeqProj (L.map p3U) (L.map p3V) := by
-      apply catIso_cancel_right (L.coeqIso p3U p3V)
-      rw [catFunctor_comp_assoc, (L.coeqIso p3U p3V).right_inv, catFunctor_comp_id]
-      exact (coeqProj_desc _ _).symm
-    rw [h2, coeqProj_desc, ← catFunctor_comp_assoc]
-    have h3 : CatFunctor.comp (L.map (coprodIn (fun _ => arrowCat) true)) eCop.invFun =
-        coprodIn (fun _ => L.obj arrowCat) true := by
-      apply catIso_cancel_right eCop
-      rw [catFunctor_comp_assoc, eCop.right_inv, catFunctor_comp_id]
-      exact (coprodIn_desc (fun i => L.map (coprodIn (fun _ => arrowCat) i)) true).symm
-    rw [h3, coprodIn_desc]
+        CatFunctor.comp (qV (fun _ => arrowCat) true) (qI p3U p3V) := by
+      apply qN p3Iso
+      rw [qA, p3Iso.right_inv, qC, qA, p3In1_eq]
+    rw [h1, L.map_comp, qA, ← qA (L.map (qI p3U p3V))]
+    have h2 : CatFunctor.comp (L.map (qI p3U p3V)) (L.coeqIso p3U p3V).invFun =
+        qI (L.map p3U) (L.map p3V) := by
+      apply qN (L.coeqIso p3U p3V)
+      rw [qA, (L.coeqIso p3U p3V).right_inv, qC]
+      exact (qS _ _).symm
+    rw [h2, qS, ← qA]
+    have h3 : CatFunctor.comp (L.map (qV (fun _ => arrowCat) true)) eCop.invFun =
+        qV (fun _ => L.obj arrowCat) true := by
+      apply qN eCop
+      rw [qA, eCop.right_inv, qC]
+      exact (qR (fun i => L.map (qV (fun _ => arrowCat) i)) true).symm
+    rw [h3, qR]
   exact
     { toFun := toF
       invFun := invF
       left_inv := by
         apply pq_uniq S
-        · rw [← catFunctor_comp_assoc, pqCopy0_desc, hIn0_inv, catFunctor_comp_id]
-        · rw [← catFunctor_comp_assoc, pqCopy1_desc, hIn1_inv, catFunctor_comp_id]
+        · rw [← qA, zi, hIn0_inv, qC]
+        · rw [← qA, zh, hIn1_inv, qC]
       right_inv := by
-        apply catIso_cancel_left eP3
-        apply catIso_cancel_left eCoeq
-        apply coeq_uniq
-        rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, ← catFunctor_comp_assoc,
-          ← catFunctor_comp_assoc, catFunctor_comp_id]
-        rw [catFunctor_comp_assoc ((coeqProj (L.map p3U) (L.map p3V)).comp eCoeq.toFun),
-          eP3.left_inv, catFunctor_comp_id, catFunctor_comp_assoc (coeqProj (L.map p3U) (L.map p3V)),
-          ← catFunctor_comp_assoc eCoeq.toFun, eCoeq.left_inv, catFunctor_id_comp, coeqProj_desc]
-        apply catIso_cancel_left eCop
-        rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, eCop.left_inv, catFunctor_id_comp]
-        apply coprod_uniq
+        apply qJ eP3
+        apply qJ eCoeq
+        apply zv
+        rw [← qA, ← qA, ← qA,
+          ← qA, qC]
+        rw [qA ((qI (L.map p3U) (L.map p3V)).comp eCoeq.toFun),
+          eP3.left_inv, qC, qA (qI (L.map p3U) (L.map p3V)),
+          ← qA eCoeq.toFun, eCoeq.left_inv, qB, qS]
+        apply qJ eCop
+        rw [← qA, ← qA, eCop.left_inv, qB]
+        apply zP
         intro b
-        rw [← catFunctor_comp_assoc, coprodIn_desc]
+        rw [← qA, qR]
         cases b
         · dsimp [fromCop, toF]
-          rw [pqCopy0_desc]
+          rw [zi]
           dsimp [in0, eCop, eCoeq, eP3, LeftAdjointEndo.coprodIso, LeftAdjointEndo.coeqIso,
             LeftAdjointEndo.mapIso]
-          rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, coprodIn_desc,
-            catFunctor_comp_assoc, ← catFunctor_comp_assoc (coeqProj _ _), coeqProj_desc,
+          rw [← qA, ← qA, qR,
+            qA, ← qA (qI _ _), qS,
             ← L.map_comp, ← L.map_comp, p3In0_eq]
         · dsimp [fromCop, toF]
-          rw [pqCopy1_desc]
+          rw [zh]
           dsimp [in1, eCop, eCoeq, eP3, LeftAdjointEndo.coprodIso, LeftAdjointEndo.coeqIso,
             LeftAdjointEndo.mapIso]
-          rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, coprodIn_desc,
-            catFunctor_comp_assoc, ← catFunctor_comp_assoc (coeqProj _ _), coeqProj_desc,
+          rw [← qA, ← qA, qR,
+            qA, ← qA (qI _ _), qS,
             ← L.map_comp, ← L.map_comp, p3In1_eq] }
 
 /-- Explicit retractions `pqRetL, pqRetR : PQCat S → S.Q` and `pqComp : S.Q → PQCat S`. -/
-lemma pqRetL_glue (S : SquareSlice) :
+lemma zo (S : SquareSlice) :
     CatFunctor.comp (S.emb true) (CatFunctor.id S.Q) =
     CatFunctor.comp (S.emb false) (CatFunctor.comp S.p2 (S.emb true)) := by
-  rw [catFunctor_comp_id]
+  rw [qC]
   have h : CatFunctor.comp (S.emb false) S.p2 = CatFunctor.id arrowCat := by
     rw [← S.p2_eq]
-    have h1 : CatFunctor.comp S.e1.invFun (S.L.map (constObj arrowCat false)) = S.emb false := S.emb_eq false
-    rw [← h1, catFunctor_comp_assoc, ← catFunctor_comp_assoc (S.L.map _), ← S.L.map_comp,
-      show CatFunctor.comp (constObj arrowCat false) (toTerminal arrowCat) = CatFunctor.id terminalCat
-        from toTerminal_unique _, S.L.map_id, catFunctor_id_comp, S.e1.right_inv]
-  rw [← catFunctor_comp_assoc, h, catFunctor_id_comp]
+    have h1 : CatFunctor.comp S.e1.invFun (S.L.map (qF arrowCat false)) = S.emb false := S.emb_eq false
+    rw [← h1, qA, ← qA (S.L.map _), ← S.L.map_comp,
+      show CatFunctor.comp (qF arrowCat false) (qO arrowCat) = CatFunctor.id terminalCat
+        from qK _, S.L.map_id, qB, S.e1.right_inv]
+  rw [← qA, h, qB]
 
 def pqRetL (S : SquareSlice) : CatFunctor (PQCat S) S.Q :=
-  pqDesc S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S)
+  pqDesc S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S)
 
 lemma pqRetR_glue (S : SquareSlice) :
     CatFunctor.comp (S.emb true) (CatFunctor.comp S.p2 (S.emb false)) =
     CatFunctor.comp (S.emb false) (CatFunctor.id S.Q) := by
-  rw [catFunctor_comp_id]
+  rw [qC]
   have h : CatFunctor.comp (S.emb true) S.p2 = CatFunctor.id arrowCat := by
     rw [← S.p2_eq]
-    have h1 : CatFunctor.comp S.e1.invFun (S.L.map (constObj arrowCat true)) = S.emb true := S.emb_eq true
-    rw [← h1, catFunctor_comp_assoc, ← catFunctor_comp_assoc (S.L.map _), ← S.L.map_comp,
-      show CatFunctor.comp (constObj arrowCat true) (toTerminal arrowCat) = CatFunctor.id terminalCat
-        from toTerminal_unique _, S.L.map_id, catFunctor_id_comp, S.e1.right_inv]
-  rw [← catFunctor_comp_assoc, h, catFunctor_id_comp]
+    have h1 : CatFunctor.comp S.e1.invFun (S.L.map (qF arrowCat true)) = S.emb true := S.emb_eq true
+    rw [← h1, qA, ← qA (S.L.map _), ← S.L.map_comp,
+      show CatFunctor.comp (qF arrowCat true) (qO arrowCat) = CatFunctor.id terminalCat
+        from qK _, S.L.map_id, qB, S.e1.right_inv]
+  rw [← qA, h, qB]
 
 def pqRetR (S : SquareSlice) : CatFunctor (PQCat S) S.Q :=
   pqDesc S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S)
 
 def pqComp (S : SquareSlice) : CatFunctor S.Q (PQCat S) :=
-  CatFunctor.comp (S.L.map p3Comp) (pqIsoPath3 S).invFun
+  CatFunctor.comp (S.L.map p3Comp) (zI S).invFun
 
 lemma pqComp_retL (S : SquareSlice) :
     CatFunctor.comp (pqComp S) (pqRetL S) = CatFunctor.id S.Q := by
-  have hEq : pqRetL S = CatFunctor.comp (pqIsoPath3 S).toFun (S.L.map p3Ret0) := by
+  have hEq : pqRetL S = CatFunctor.comp (zI S).toFun (S.L.map p3Ret0) := by
     apply pq_uniq S
-    · rw [pqRetL, pqCopy0_desc, ← catFunctor_comp_assoc]
-      have h0 : CatFunctor.comp (pqCopy0 S) (pqIsoPath3 S).toFun = (S.L.map p3In0) :=
-        pqCopy0_desc _ _ _ _
+    · rw [pqRetL, zi, ← qA]
+      have h0 : CatFunctor.comp (pqCopy0 S) (zI S).toFun = (S.L.map p3In0) :=
+        zi _ _ _ _
       rw [h0, ← S.L.map_comp, p3In0_ret0, S.L.map_id]
-    · rw [pqRetL, pqCopy1_desc, ← catFunctor_comp_assoc]
-      have h1 : CatFunctor.comp (pqCopy1 S) (pqIsoPath3 S).toFun = (S.L.map p3In1) :=
-        pqCopy1_desc _ _ _ _
+    · rw [pqRetL, zh, ← qA]
+      have h1 : CatFunctor.comp (pqCopy1 S) (zI S).toFun = (S.L.map p3In1) :=
+        zh _ _ _ _
       rw [h1]
-      rw [← S.L.map_comp, p3In1_ret0, S.L.map_comp, ← S.p2_eq, catFunctor_comp_assoc,
-        ← S.emb_eq true, ← catFunctor_comp_assoc S.e1.toFun, S.e1.left_inv, catFunctor_id_comp]
-  rw [hEq, pqComp, catFunctor_comp_assoc, ← catFunctor_comp_assoc (pqIsoPath3 S).invFun,
-    (pqIsoPath3 S).right_inv, catFunctor_id_comp]
+      rw [← S.L.map_comp, p3In1_ret0, S.L.map_comp, ← S.p2_eq, qA,
+        ← S.emb_eq true, ← qA S.e1.toFun, S.e1.left_inv, qB]
+  rw [hEq, pqComp, qA, ← qA (zI S).invFun,
+    (zI S).right_inv, qB]
   rw [← S.L.map_comp, p3Comp_ret0, S.L.map_id]
 
 lemma pqComp_retR (S : SquareSlice) :
     CatFunctor.comp (pqComp S) (pqRetR S) = CatFunctor.id S.Q := by
-  have hEq : pqRetR S = CatFunctor.comp (pqIsoPath3 S).toFun (S.L.map p3Ret1) := by
+  have hEq : pqRetR S = CatFunctor.comp (zI S).toFun (S.L.map p3Ret1) := by
     apply pq_uniq S
-    · rw [pqRetR, pqCopy0_desc, ← catFunctor_comp_assoc]
-      have h0 : CatFunctor.comp (pqCopy0 S) (pqIsoPath3 S).toFun = (S.L.map p3In0) :=
-        pqCopy0_desc _ _ _ _
+    · rw [pqRetR, zi, ← qA]
+      have h0 : CatFunctor.comp (pqCopy0 S) (zI S).toFun = (S.L.map p3In0) :=
+        zi _ _ _ _
       rw [h0]
-      rw [← S.L.map_comp, p3In0_ret1, S.L.map_comp, ← S.p2_eq, catFunctor_comp_assoc,
-        ← S.emb_eq false, ← catFunctor_comp_assoc S.e1.toFun, S.e1.left_inv, catFunctor_id_comp]
-    · rw [pqRetR, pqCopy1_desc, ← catFunctor_comp_assoc]
-      have h1 : CatFunctor.comp (pqCopy1 S) (pqIsoPath3 S).toFun = (S.L.map p3In1) :=
-        pqCopy1_desc _ _ _ _
+      rw [← S.L.map_comp, p3In0_ret1, S.L.map_comp, ← S.p2_eq, qA,
+        ← S.emb_eq false, ← qA S.e1.toFun, S.e1.left_inv, qB]
+    · rw [pqRetR, zh, ← qA]
+      have h1 : CatFunctor.comp (pqCopy1 S) (zI S).toFun = (S.L.map p3In1) :=
+        zh _ _ _ _
       rw [h1, ← S.L.map_comp, p3In1_ret1, S.L.map_id]
-  rw [hEq, pqComp, catFunctor_comp_assoc, ← catFunctor_comp_assoc (pqIsoPath3 S).invFun,
-    (pqIsoPath3 S).right_inv, catFunctor_id_comp]
+  rw [hEq, pqComp, qA, ← qA (zI S).invFun,
+    (zI S).right_inv, qB]
   rw [← S.L.map_comp, p3Comp_ret1, S.L.map_id]
 
 lemma pqComp_obj (S : SquareSlice) (a b : Bool) :
     (pqComp S).obj (S.pt a b) = (if a then ⟨2, by decide⟩ else ⟨0, by decide⟩, b) := by
   have h : CatFunctor.comp (S.emb a) (pqComp S) =
       CatFunctor.comp (S.emb a) (if a then pqCopy1 S else pqCopy0 S) := by
-    apply catIso_cancel_right (pqIsoPath3 S)
-    rw [catFunctor_comp_assoc, catFunctor_comp_assoc, pqComp, catFunctor_comp_assoc,
-      (pqIsoPath3 S).right_inv, catFunctor_comp_id]
+    apply qN (zI S)
+    rw [qA, qA, pqComp, qA,
+      (zI S).right_inv, qC]
     cases a
-    · have h0 : CatFunctor.comp (pqCopy0 S) (pqIsoPath3 S).toFun = (S.L.map p3In0) :=
-        pqCopy0_desc _ _ _ _
-      dsimp; rw [h0]; apply catIso_cancel_left S.e1
-      have hf : CatFunctor.comp S.e1.toFun (S.emb false) = S.L.map (constObj arrowCat false) := by
-        apply catIso_cancel_left (catIsoSymm S.e1); dsimp [catIsoSymm]
-        rw [← catFunctor_comp_assoc, S.e1.right_inv, catFunctor_id_comp]; exact (S.emb_eq false).symm
-      rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, hf, ← S.L.map_comp, ← S.L.map_comp]
+    · have h0 : CatFunctor.comp (pqCopy0 S) (zI S).toFun = (S.L.map p3In0) :=
+        zi _ _ _ _
+      dsimp; rw [h0]; apply qJ S.e1
+      have hf : CatFunctor.comp S.e1.toFun (S.emb false) = S.L.map (qF arrowCat false) := by
+        apply qJ (qL S.e1); dsimp [qL]
+        rw [← qA, S.e1.right_inv, qB]; exact (S.emb_eq false).symm
+      rw [← qA, ← qA, hf, ← S.L.map_comp, ← S.L.map_comp]
       congr 1
-    · have h1 : CatFunctor.comp (pqCopy1 S) (pqIsoPath3 S).toFun = (S.L.map p3In1) :=
-        pqCopy1_desc _ _ _ _
-      dsimp; rw [h1]; apply catIso_cancel_left S.e1
-      have ht : CatFunctor.comp S.e1.toFun (S.emb true) = S.L.map (constObj arrowCat true) := by
-        apply catIso_cancel_left (catIsoSymm S.e1); dsimp [catIsoSymm]
-        rw [← catFunctor_comp_assoc, S.e1.right_inv, catFunctor_id_comp]; exact (S.emb_eq true).symm
-      rw [← catFunctor_comp_assoc, ← catFunctor_comp_assoc, ht, ← S.L.map_comp, ← S.L.map_comp]
+    · have h1 : CatFunctor.comp (pqCopy1 S) (zI S).toFun = (S.L.map p3In1) :=
+        zh _ _ _ _
+      dsimp; rw [h1]; apply qJ S.e1
+      have ht : CatFunctor.comp S.e1.toFun (S.emb true) = S.L.map (qF arrowCat true) := by
+        apply qJ (qL S.e1); dsimp [qL]
+        rw [← qA, S.e1.right_inv, qB]; exact (S.emb_eq true).symm
+      rw [← qA, ← qA, ht, ← S.L.map_comp, ← S.L.map_comp]
       congr 1
-  have hb := catFunctor_obj_eq h b
+  have hb := qG h b
   dsimp [CatFunctor.comp] at hb
   erw [S.emb_obj] at hb
   rw [hb]
@@ -3405,7 +3405,7 @@ lemma pqComp_obj (S : SquareSlice) (a b : Bool) :
 
 /-! ### Path inductions in `PQCat S`: endomorphisms, vertical edges, and diagonal dichotomy -/
 
-lemma pqStep_mono {S : SquareSlice} {p q : PQObj} (s : PQStep S p q) :
+lemma qy {S : SquareSlice} {p q : PQObj} (s : PQStep S p q) :
     p.1.val ≤ q.1.val ∧ (p.2 = true → q.2 = true) := by
   cases s with
   | c0 f =>
@@ -3429,35 +3429,35 @@ lemma pqStep_mono {S : SquareSlice} {p q : PQObj} (s : PQStep S p q) :
       · exact Nat.le_refl 2
     · exact hm.2
 
-lemma pqPath_mono {S : SquareSlice} {p q : PQObj} (xs : PQPath S p q) :
+lemma zC {S : SquareSlice} {p q : PQObj} (xs : PQPath S p q) :
     p.1.val ≤ q.1.val ∧ (p.2 = true → q.2 = true) := by
   induction xs with
   | nil => exact ⟨Nat.le_refl _, id⟩
   | cons s xs ih =>
-    have hs := pqStep_mono s
+    have hs := qy s
     exact ⟨Nat.le_trans hs.1 ih.1, fun h => ih.2 (hs.2 h)⟩
 
 
-def arrowHomOfMono {b₁ b₂ : Bool} (h : b₁ = true → b₂ = true) : arrowCat.Hom b₁ b₂ :=
+def qX {b₁ b₂ : Bool} (h : b₁ = true → b₂ = true) : arrowCat.Hom b₁ b₂ :=
   match b₁, b₂, h with
   | false, false, _ => arrowCat.id false
   | false, true, _ => arrowHom01
   | true, true, _ => arrowCat.id true
   | true, false, h => False.elim (by cases h rfl)
 
-lemma arrowHom_subsingleton {b₁ b₂ : Bool} (f g : arrowCat.Hom b₁ b₂) : f = g := by
+lemma qw {b₁ b₂ : Bool} (f g : arrowCat.Hom b₁ b₂) : f = g := by
   cases f; cases g; rfl
 
-lemma map_arrowHom_heq {C : SmallCat} (F : CatFunctor arrowCat C)
+lemma zt {C : SmallCat} (F : CatFunctor arrowCat C)
     {a₁ a₂ b₁ b₂ : Bool} (ha : a₁ = a₂) (hb : b₁ = b₂)
     (f : arrowCat.Hom a₁ b₁) (g : arrowCat.Hom a₂ b₂) : HEq (F.map f) (F.map g) := by
-  cases ha; cases hb; rw [arrowHom_subsingleton f g]
+  cases ha; cases hb; rw [qw f g]
 
 /-- Helper: value of `(pqRetR S).map` on any path staying strictly in column `0`. -/
 lemma pqRetR_col0 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     (hq : q.1.val = 0) :
     HEq ((pqRetR S).map (Quot.mk _ xs))
-      ((S.emb false).map (arrowHomOfMono (pqPath_mono xs).2)) := by
+      ((S.emb false).map (qX (zC xs).2)) := by
   induction xs with
   | nil p =>
     rcases p with ⟨⟨i, hi⟩, b⟩
@@ -3465,7 +3465,7 @@ lemma pqRetR_col0 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
         S.Q.id ((pqRetR S).obj (⟨i, hi⟩, b)) := (pqRetR S).map_id _
     have hobj : (pqRetR S).obj (⟨i, hi⟩, b) = (S.emb false).obj b := by
       match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 1, _ => cases hq
       | 2, _ => cases hq
     cases b <;> (
@@ -3474,22 +3474,22 @@ lemma pqRetR_col0 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       exact hid hobj)
   | cons s xs ih =>
     rename_i p q r
-    have hqm : q.1.val = 0 := Nat.le_zero.mp (hq ▸ (pqPath_mono xs).1)
+    have hqm : q.1.val = 0 := Nat.le_zero.mp (hq ▸ (zC xs).1)
     have hih := ih hq
     have hstep : HEq ((pqRetR S).map (Quot.mk _ (.cons s (.nil _))))
-        ((S.emb false).map (arrowHomOfMono (pqStep_mono s).2)) := by
+        ((S.emb false).map (qX (qy s).2)) := by
       cases s with
       | c0 f =>
         rename_i a₁ b₁ a₂ b₂
-        dsimp [pqRetR, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetR, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₁ b₁).symm
-          (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₂ b₂).symm
+        have hrec := qY
+          (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₁ b₁).symm
+          (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₂ b₂).symm
           ((S.emb false).map (S.p2.map f))
         have hp2f : HEq ((S.emb false).map (S.p2.map f))
-            ((S.emb false).map (arrowHomOfMono (S.hom_mono f).2)) :=
-          map_arrowHom_heq (S.emb false) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
+            ((S.emb false).map (qX (S.hom_mono f).2)) :=
+          zt (S.emb false) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
         exact hrec.trans hp2f
       | c1 f =>
         rename_i a₁ b₁ a₂ b₂
@@ -3499,22 +3499,22 @@ lemma pqRetR_col0 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       (pqRetR S).map_comp (Quot.mk _ (.cons s (.nil _))) (Quot.mk _ xs)
     rw [hcomp]
     have hobp : (pqRetR S).obj p = (S.emb false).obj p.2 := by
-      have hp0 : p.1.val = 0 := Nat.le_zero.mp (hqm ▸ (pqStep_mono s).1)
+      have hp0 : p.1.val = 0 := Nat.le_zero.mp (hqm ▸ (qy s).1)
       rcases p with ⟨⟨i, hi⟩, b⟩; match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 1, _ => cases hp0
       | 2, _ => cases hp0
     have hobq : (pqRetR S).obj q = (S.emb false).obj q.2 := by
       rcases q with ⟨⟨i, hi⟩, b⟩; match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 1, _ => cases hqm
       | 2, _ => cases hqm
     have hobr : (pqRetR S).obj r = (S.emb false).obj r.2 := by
       rcases r with ⟨⟨i, hi⟩, b⟩; match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 1, _ => cases hq
       | 2, _ => cases hq
-    have hprod := comp_heq hobp hobq hobr hstep hih
+    have hprod := zQ hobp hobq hobr hstep hih
     refine hprod.trans (heq_of_eq ?_)
     erw [← (S.emb false).map_comp]; congr 1
 
@@ -3522,7 +3522,7 @@ lemma pqRetR_col0 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
 lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     (hp : p.1.val = 2) :
     HEq ((pqRetL S).map (Quot.mk _ xs))
-      ((S.emb true).map (arrowHomOfMono (pqPath_mono xs).2)) := by
+      ((S.emb true).map (qX (zC xs).2)) := by
   induction xs with
   | nil p =>
     rcases p with ⟨⟨i, hi⟩, b⟩
@@ -3532,7 +3532,7 @@ lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       match i, hi with
       | 0, _ => cases hp
       | 1, _ => cases hp
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
     cases b <;> (
       erw [h1, (S.emb true).map_id]
       have hid : ∀ {x y : S.Q.Obj}, x = y → HEq (S.Q.id x) (S.Q.id y) := fun h => by cases h; exact HEq.rfl
@@ -3540,7 +3540,7 @@ lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
   | cons s xs ih =>
     rename_i p q r
     have hq2 : q.1.val = 2 := by
-      have h1 := (pqStep_mono s).1; rw [hp] at h1
+      have h1 := (qy s).1; rw [hp] at h1
       rcases q with ⟨⟨j, hj⟩, _⟩
       match j, hj with
       | 0, _ => exact False.elim (Nat.not_succ_le_zero 1 h1)
@@ -3548,22 +3548,22 @@ lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       | 2, _ => rfl
     have hih := ih hq2
     have hstep : HEq ((pqRetL S).map (Quot.mk _ (.cons s (.nil _))))
-        ((S.emb true).map (arrowHomOfMono (pqStep_mono s).2)) := by
+        ((S.emb true).map (qX (qy s).2)) := by
       cases s with
       | c0 f =>
         rename_i a₁ b₁ a₂ b₂
         cases a₁ <;> cases hp
       | c1 f =>
         rename_i a₁ b₁ a₂ b₂
-        dsimp [pqRetL, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetL, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) a₁ b₁).symm
-          (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) a₂ b₂).symm
+        have hrec := qY
+          (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) a₁ b₁).symm
+          (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) a₂ b₂).symm
           ((S.emb true).map (S.p2.map f))
         have hp2f : HEq ((S.emb true).map (S.p2.map f))
-            ((S.emb true).map (arrowHomOfMono (S.hom_mono f).2)) :=
-          map_arrowHom_heq (S.emb true) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
+            ((S.emb true).map (qX (S.hom_mono f).2)) :=
+          zt (S.emb true) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
         exact hrec.trans hp2f
     have hcomp : (pqRetL S).map (Quot.mk _ (.cons s xs)) =
         S.Q.comp ((pqRetL S).map (Quot.mk _ (.cons s (.nil _)))) ((pqRetL S).map (Quot.mk _ xs)) :=
@@ -3573,15 +3573,15 @@ lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       rcases p with ⟨⟨i, hi⟩, b⟩; match i, hi with
       | 0, _ => cases hp
       | 1, _ => cases hp
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
     have hobq : (pqRetL S).obj q = (S.emb true).obj q.2 := by
       rcases q with ⟨⟨i, hi⟩, b⟩; match i, hi with
       | 0, _ => cases hq2
       | 1, _ => cases hq2
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
     have hobr : (pqRetL S).obj r = (S.emb true).obj r.2 := by
       have hr2 : r.1.val = 2 := by
-        have h1 := (pqPath_mono xs).1; rw [hq2] at h1
+        have h1 := (zC xs).1; rw [hq2] at h1
         rcases r with ⟨⟨k, hk⟩, _⟩
         match k, hk with
         | 0, _ => exact False.elim (Nat.not_succ_le_zero 1 h1)
@@ -3590,16 +3590,16 @@ lemma pqRetL_col2 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       rcases r with ⟨⟨k, hk⟩, b⟩; match k, hk with
       | 0, _ => cases hr2
       | 1, _ => cases hr2
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
-    have hprod := comp_heq hobp hobq hobr hstep hih
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
+    have hprod := zQ hobp hobq hobr hstep hih
     refine hprod.trans (heq_of_eq ?_)
     erw [← (S.emb true).map_comp]; congr 1
 
 /-- Every morphism in `S.Q` with `a₁ = a₂ = false` equals `(S.emb false).map _`. -/
 lemma SquareSlice.hom_false_eq (S : SquareSlice) {b₁ b₂ : Bool}
     (f : S.Q.Hom (S.pt false b₁) (S.pt false b₂)) :
-    HEq f ((S.emb false).map (arrowHomOfMono (S.hom_mono f).2)) := by
-  have hf : HEq ((pqRetR S).map ((pqComp S).map f)) f := catFunctor_map_heq (pqComp_retR S) f
+    HEq f ((S.emb false).map (qX (S.hom_mono f).2)) := by
+  have hf : HEq ((pqRetR S).map ((pqComp S).map f)) f := qH (pqComp_retR S) f
   have h1 := pqComp_obj S false b₁
   have h2 := pqComp_obj S false b₂
   generalize hm : (pqComp S).map f = m at hf
@@ -3607,16 +3607,16 @@ lemma SquareSlice.hom_false_eq (S : SquareSlice) {b₁ b₂ : Bool}
   have hxs := pqRetR_col0 S xs (by rw [h2]; rfl)
   have hmatch : ∀ {r₁ r₂ : Bool} (hr1 : r₁ = b₁) (hr2 : r₂ = b₂)
       (hmono1 : r₁ = true → r₂ = true) (hmono2 : b₁ = true → b₂ = true),
-      HEq ((S.emb false).map (arrowHomOfMono hmono1))
-      ((S.emb false).map (arrowHomOfMono hmono2)) := by
+      HEq ((S.emb false).map (qX hmono1))
+      ((S.emb false).map (qX hmono2)) := by
     intro r₁ r₂ hr1 hr2 _ _; cases hr1; cases hr2; exact HEq.rfl
   exact hf.symm.trans (hxs.trans (hmatch (by rw [h1]) (by rw [h2]) _ _))
 
 /-- Every morphism in `S.Q` with `a₁ = a₂ = true` equals `(S.emb true).map _`. -/
 lemma SquareSlice.hom_true_eq (S : SquareSlice) {b₁ b₂ : Bool}
     (f : S.Q.Hom (S.pt true b₁) (S.pt true b₂)) :
-    HEq f ((S.emb true).map (arrowHomOfMono (S.hom_mono f).2)) := by
-  have hf : HEq ((pqRetL S).map ((pqComp S).map f)) f := catFunctor_map_heq (pqComp_retL S) f
+    HEq f ((S.emb true).map (qX (S.hom_mono f).2)) := by
+  have hf : HEq ((pqRetL S).map ((pqComp S).map f)) f := qH (pqComp_retL S) f
   have h1 := pqComp_obj S true b₁
   have h2 := pqComp_obj S true b₂
   generalize hm : (pqComp S).map f = m at hf
@@ -3624,8 +3624,8 @@ lemma SquareSlice.hom_true_eq (S : SquareSlice) {b₁ b₂ : Bool}
   have hxs := pqRetL_col2 S xs (by rw [h1]; rfl)
   have hmatch : ∀ {r₁ r₂ : Bool} (hr1 : r₁ = b₁) (hr2 : r₂ = b₂)
       (hmono1 : r₁ = true → r₂ = true) (hmono2 : b₁ = true → b₂ = true),
-      HEq ((S.emb true).map (arrowHomOfMono hmono1))
-      ((S.emb true).map (arrowHomOfMono hmono2)) := by
+      HEq ((S.emb true).map (qX hmono1))
+      ((S.emb true).map (qX hmono2)) := by
     intro r₁ r₂ hr1 hr2 _ _; cases hr1; cases hr2; exact HEq.rfl
   exact hf.symm.trans (hxs.trans (hmatch (by rw [h1]) (by rw [h2]) _ _))
 
@@ -3682,7 +3682,7 @@ lemma pqPath_split_col1 {S : SquareSlice} {p q : PQObj} (xs : PQPath S p q)
 lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     (hq : q.1.val ≤ 1) :
     HEq ((pqRetR S).map (Quot.mk _ xs))
-      ((S.emb false).map (arrowHomOfMono (pqPath_mono xs).2)) := by
+      ((S.emb false).map (qX (zC xs).2)) := by
   induction xs with
   | nil p =>
     rcases p with ⟨⟨i, hi⟩, b⟩
@@ -3690,8 +3690,8 @@ lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
         S.Q.id ((pqRetR S).obj (⟨i, hi⟩, b)) := (pqRetR S).map_id _
     have hobj : (pqRetR S).obj (⟨i, hi⟩, b) = (S.emb false).obj b := by
       match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
-      | 1, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
+      | 1, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 2, _ => exact False.elim (Nat.not_succ_le_self 1 hq)
     cases b <;> (
       erw [h1, (S.emb false).map_id]
@@ -3699,23 +3699,23 @@ lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
       exact hid hobj)
   | cons s xs ih =>
     rename_i p q r
-    have hq1 : q.1.val ≤ 1 := Nat.le_trans (pqPath_mono xs).1 hq
-    have hp1 : p.1.val ≤ 1 := Nat.le_trans (pqStep_mono s).1 hq1
+    have hq1 : q.1.val ≤ 1 := Nat.le_trans (zC xs).1 hq
+    have hp1 : p.1.val ≤ 1 := Nat.le_trans (qy s).1 hq1
     have hih := ih hq
     have hstep : HEq ((pqRetR S).map (Quot.mk _ (.cons s (.nil _))))
-        ((S.emb false).map (arrowHomOfMono (pqStep_mono s).2)) := by
+        ((S.emb false).map (qX (qy s).2)) := by
       cases s with
       | c0 f =>
         rename_i a₁ b₁ a₂ b₂
-        dsimp [pqRetR, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetR, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₁ b₁).symm
-          (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₂ b₂).symm
+        have hrec := qY
+          (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₁ b₁).symm
+          (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) a₂ b₂).symm
           ((S.emb false).map (S.p2.map f))
         have hp2f : HEq ((S.emb false).map (S.p2.map f))
-            ((S.emb false).map (arrowHomOfMono (S.hom_mono f).2)) :=
-          map_arrowHom_heq (S.emb false) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
+            ((S.emb false).map (qX (S.hom_mono f).2)) :=
+          zt (S.emb false) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
         exact hrec.trans hp2f
       | c1 f =>
         rename_i a₁ b₁ a₂ b₂
@@ -3725,11 +3725,11 @@ lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
           cases a₁ with
           | true => exact False.elim (by have := (S.hom_mono f).1 rfl; cases this)
           | false =>
-            dsimp [pqRetR, pqDesc, pqDescPath, pqDescStep]
+            dsimp [pqRetR, pqDesc, qk, qu]
             rw [S.Q.comp_id]
-            have hrec := homCast_heq
-              (pqDescObj_eq1 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) false b₁).symm
-              (pqDescObj_eq1 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) false b₂).symm f
+            have hrec := qY
+              (qh S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) false b₁).symm
+              (qh S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) false b₂).symm f
             exact hrec.trans (S.hom_false_eq f)
     have hcomp : (pqRetR S).map (Quot.mk _ (.cons s xs)) =
         S.Q.comp ((pqRetR S).map (Quot.mk _ (.cons s (.nil _)))) ((pqRetR S).map (Quot.mk _ xs)) :=
@@ -3737,10 +3737,10 @@ lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     rw [hcomp]
     have hob : ∀ (w : PQObj), w.1.val ≤ 1 → (pqRetR S).obj w = (S.emb false).obj w.2 := fun w hw => by
       rcases w with ⟨⟨i, hi⟩, b⟩; match i, hi with
-      | 0, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
-      | 1, _ => dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 0, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
+      | 1, _ => dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
       | 2, _ => exact False.elim (Nat.not_succ_le_self 1 hw)
-    have hprod := comp_heq (hob p hp1) (hob q hq1) (hob r hq) hstep hih
+    have hprod := zQ (hob p hp1) (hob q hq1) (hob r hq) hstep hih
     refine hprod.trans (heq_of_eq ?_)
     erw [← (S.emb false).map_comp]; congr 1
 
@@ -3748,7 +3748,7 @@ lemma pqRetR_col_le1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
 lemma pqRetL_col_ge1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     (hp : 1 ≤ p.1.val) :
     HEq ((pqRetL S).map (Quot.mk _ xs))
-      ((S.emb true).map (arrowHomOfMono (pqPath_mono xs).2)) := by
+      ((S.emb true).map (qX (zC xs).2)) := by
   induction xs with
   | nil p =>
     rcases p with ⟨⟨i, hi⟩, b⟩
@@ -3757,19 +3757,19 @@ lemma pqRetL_col_ge1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     have hobj : (pqRetL S).obj (⟨i, hi⟩, b) = (S.emb true).obj b := by
       match i, hi with
       | 0, _ => exact False.elim (Nat.not_succ_le_zero 0 hp)
-      | 1, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; exact (S.emb_obj true b).symm
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
+      | 1, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; exact (S.emb_obj true b).symm
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
     cases b <;> (
       erw [h1, (S.emb true).map_id]
       have hid : ∀ {x y : S.Q.Obj}, x = y → HEq (S.Q.id x) (S.Q.id y) := fun h => by cases h; exact HEq.rfl
       exact hid hobj)
   | cons s xs ih =>
     rename_i p q r
-    have hq1 : 1 ≤ q.1.val := Nat.le_trans hp (pqStep_mono s).1
-    have hr1 : 1 ≤ r.1.val := Nat.le_trans hq1 (pqPath_mono xs).1
+    have hq1 : 1 ≤ q.1.val := Nat.le_trans hp (qy s).1
+    have hr1 : 1 ≤ r.1.val := Nat.le_trans hq1 (zC xs).1
     have hih := ih hq1
     have hstep : HEq ((pqRetL S).map (Quot.mk _ (.cons s (.nil _))))
-        ((S.emb true).map (arrowHomOfMono (pqStep_mono s).2)) := by
+        ((S.emb true).map (qX (qy s).2)) := by
       cases s with
       | c0 f =>
         rename_i a₁ b₁ a₂ b₂
@@ -3779,23 +3779,23 @@ lemma pqRetL_col_ge1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
           cases a₂ with
           | false => exact False.elim (by have := (S.hom_mono f).1 rfl; cases this)
           | true =>
-            dsimp [pqRetL, pqDesc, pqDescPath, pqDescStep]
+            dsimp [pqRetL, pqDesc, qk, qu]
             rw [S.Q.comp_id]
-            have hrec := homCast_heq
-              (pqDescObj_eq0 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) true b₁).symm
-              (pqDescObj_eq0 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) true b₂).symm f
+            have hrec := qY
+              (qi S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) true b₁).symm
+              (qi S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) true b₂).symm f
             exact hrec.trans (S.hom_true_eq f)
       | c1 f =>
         rename_i a₁ b₁ a₂ b₂
-        dsimp [pqRetL, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetL, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) a₁ b₁).symm
-          (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) a₂ b₂).symm
+        have hrec := qY
+          (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) a₁ b₁).symm
+          (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) a₂ b₂).symm
           ((S.emb true).map (S.p2.map f))
         have hp2f : HEq ((S.emb true).map (S.p2.map f))
-            ((S.emb true).map (arrowHomOfMono (S.hom_mono f).2)) :=
-          map_arrowHom_heq (S.emb true) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
+            ((S.emb true).map (qX (S.hom_mono f).2)) :=
+          zt (S.emb true) (S.p2_pt a₁ b₁) (S.p2_pt a₂ b₂) (S.p2.map f) _
         exact hrec.trans hp2f
     have hcomp : (pqRetL S).map (Quot.mk _ (.cons s xs)) =
         S.Q.comp ((pqRetL S).map (Quot.mk _ (.cons s (.nil _)))) ((pqRetL S).map (Quot.mk _ xs)) :=
@@ -3804,9 +3804,9 @@ lemma pqRetL_col_ge1 (S : SquareSlice) {p q : PQObj} (xs : PQPath S p q)
     have hob : ∀ (w : PQObj), 1 ≤ w.1.val → (pqRetL S).obj w = (S.emb true).obj w.2 := fun w hw => by
       rcases w with ⟨⟨i, hi⟩, b⟩; match i, hi with
       | 0, _ => exact False.elim (Nat.not_succ_le_zero 0 hw)
-      | 1, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; exact (S.emb_obj true b).symm
-      | 2, _ => dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; rw [S.p2_pt]
-    have hprod := comp_heq (hob p hp) (hob q hq1) (hob r hr1) hstep hih
+      | 1, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; exact (S.emb_obj true b).symm
+      | 2, _ => dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; rw [S.p2_pt]
+    have hprod := zQ (hob p hp) (hob q hq1) (hob r hr1) hstep hih
     refine hprod.trans (heq_of_eq ?_)
     erw [← (S.emb true).map_comp]; congr 1
 
@@ -3831,16 +3831,16 @@ lemma pqRetL_row_false_le1 (S : SquareSlice)
     · intro h1p _; dsimp at h1p; subst h1p; exact heq_of_eq h1
   | cons s xs ih =>
     rename_i p m q
-    have hm1 : m.1.val ≤ 1 := Nat.le_trans (pqPath_mono xs).1 hq
-    have hp1 : p.1.val ≤ 1 := Nat.le_trans (pqStep_mono s).1 hm1
+    have hm1 : m.1.val ≤ 1 := Nat.le_trans (zC xs).1 hq
+    have hp1 : p.1.val ≤ 1 := Nat.le_trans (qy s).1 hm1
     have hrm : m.2 = false := by
       cases hm : m.2
       · rfl
-      · have := (pqPath_mono xs).2 hm; rw [hrq] at this; cases this
+      · have := (zC xs).2 hm; rw [hrq] at this; cases this
     have hrp : p.2 = false := by
       cases hp : p.2
       · rfl
-      · have := (pqStep_mono s).2 hp; rw [hrm] at this; cases this
+      · have := (qy s).2 hp; rw [hrm] at this; cases this
     rcases ih hq hrq with ⟨ih00, ih01, ih11⟩
     have hstep :
         (p.1.val = 0 → m.1.val = 0 → HEq ((pqRetL S).map (Quot.mk _ (.cons s (.nil _)))) (S.Q.id (S.pt false false))) ∧
@@ -3849,11 +3849,11 @@ lemma pqRetL_row_false_le1 (S : SquareSlice)
       cases s with
       | @c0 a₁ b₁ a₂ b₂ f =>
         dsimp [pqObj0] at hrp hrm; subst hrp; subst hrm
-        dsimp [pqRetL, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetL, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq0 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) a₁ false).symm
-          (pqDescObj_eq0 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) a₂ false).symm f
+        have hrec := qY
+          (qi S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) a₁ false).symm
+          (qi S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) a₂ false).symm f
         refine ⟨?_, ?_, ?_⟩
         · intro hp0 hm0
           cases a₁ <;> cases a₂
@@ -3881,11 +3881,11 @@ lemma pqRetL_row_false_le1 (S : SquareSlice)
           cases a₁ with
           | true => exact False.elim (by have := (S.hom_mono f).1 rfl; cases this)
           | false =>
-            dsimp [pqRetL, pqDesc, pqDescPath, pqDescStep]
+            dsimp [pqRetL, pqDesc, qk, qu]
             rw [S.Q.comp_id]
-            have hrec := homCast_heq
-              (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) false false).symm
-              (pqDescObj_eq1 S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (pqRetL_glue S) false false).symm
+            have hrec := qY
+              (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) false false).symm
+              (qh S (CatFunctor.id S.Q) (CatFunctor.comp S.p2 (S.emb true)) (zo S) false false).symm
               ((S.emb true).map (S.p2.map f))
             have hf : (S.emb true).map (S.p2.map f) = S.Q.id ((S.emb true).obj (S.p2.obj (S.pt false false))) := by
               rw [S.endo_eq_id false false f, S.p2.map_id, (S.emb true).map_id]
@@ -3901,26 +3901,26 @@ lemma pqRetL_row_false_le1 (S : SquareSlice)
     rcases p with ⟨⟨ip, hip⟩, bp⟩; rcases m with ⟨⟨im, him⟩, bm⟩; rcases q with ⟨⟨iq, hiq⟩, bq⟩
     dsimp at hp1 hm1 hq hrp hrm hrq hs00 hs01 hs11 ih00 ih01 ih11 ⊢
     subst hrp; subst hrm; subst hrq
-    have hle1 := (pqStep_mono s).1; have hle2 := (pqPath_mono xs).1
+    have hle1 := (qy s).1; have hle2 := (zC xs).1
     dsimp at hle1 hle2
     refine ⟨?_, ?_, ?_⟩
     · intro hp0 hq0; subst hp0; subst hq0
       have hm0 : im = 0 := Nat.le_zero.mp hle2
       subst hm0
-      exact (comp_heq rfl rfl rfl (hs00 rfl rfl) (ih00 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+      exact (zQ rfl rfl rfl (hs00 rfl rfl) (ih00 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
     · intro hp0 hq1; subst hp0; subst hq1
       cases im with
       | zero =>
-        exact (comp_heq rfl rfl rfl (hs00 rfl rfl) (ih01 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+        exact (zQ rfl rfl rfl (hs00 rfl rfl) (ih01 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
       | succ k =>
         cases k with
         | zero =>
-          exact (comp_heq rfl rfl rfl (hs01 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.comp_id _))
+          exact (zQ rfl rfl rfl (hs01 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.comp_id _))
         | succ _ => exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ hm1))
     · intro hp1' hq1'; subst hp1'; subst hq1'
       have hm_eq : im = 1 := Nat.le_antisymm hm1 hle1
       subst hm_eq
-      exact (comp_heq rfl rfl rfl (hs11 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+      exact (zQ rfl rfl rfl (hs11 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
 
 /-- Helper: value of `(pqRetR S).map` on a path in row `true`, columns `{1, 2}`. -/
 lemma pqRetR_row_true_ge1 (S : SquareSlice)
@@ -3940,7 +3940,7 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
     refine ⟨?_, ?_, ?_⟩
     · intro h1p _; dsimp at h1p; subst h1p
       have hob : (pqRetR S).obj (⟨1, by decide⟩, true) = S.pt false true := by
-        dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
+        dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
       rw [h1']
       have hid : ∀ {x y : S.Q.Obj}, x = y → HEq (S.Q.id x) (S.Q.id y) := fun h => by cases h; exact HEq.rfl
       exact hid hob
@@ -3948,10 +3948,10 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
     · intro h2p _; dsimp at h2p; subst h2p; exact heq_of_eq h1'
   | cons s xs ih =>
     rename_i p m q
-    have hm1 : 1 ≤ m.1.val := Nat.le_trans hp (pqStep_mono s).1
-    have hq1 : 1 ≤ q.1.val := Nat.le_trans hm1 (pqPath_mono xs).1
-    have hrm : m.2 = true := (pqStep_mono s).2 hrp
-    have hrq : q.2 = true := (pqPath_mono xs).2 hrm
+    have hm1 : 1 ≤ m.1.val := Nat.le_trans hp (qy s).1
+    have hq1 : 1 ≤ q.1.val := Nat.le_trans hm1 (zC xs).1
+    have hrm : m.2 = true := (qy s).2 hrp
+    have hrq : q.2 = true := (zC xs).2 hrm
     rcases ih hm1 hrm with ⟨ih11, ih12, ih22⟩
     have hstep :
         (p.1.val = 1 → m.1.val = 1 → HEq ((pqRetR S).map (Quot.mk _ (.cons s (.nil _)))) (S.Q.id (S.pt false true))) ∧
@@ -3966,11 +3966,11 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
           cases a₂ with
           | false => exact False.elim (by have := (S.hom_mono f).1 rfl; cases this)
           | true =>
-            dsimp [pqRetR, pqDesc, pqDescPath, pqDescStep]
+            dsimp [pqRetR, pqDesc, qk, qu]
             rw [S.Q.comp_id]
-            have hrec := homCast_heq
-              (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) true true).symm
-              (pqDescObj_eq0 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) true true).symm
+            have hrec := qY
+              (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) true true).symm
+              (qi S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) true true).symm
               ((S.emb false).map (S.p2.map f))
             have hf : (S.emb false).map (S.p2.map f) = S.Q.id ((S.emb false).obj (S.p2.obj (S.pt true true))) := by
               rw [S.endo_eq_id true true f, S.p2.map_id, (S.emb false).map_id]
@@ -3980,11 +3980,11 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
             refine ⟨fun _ _ => hrec.trans ((heq_of_eq hf).trans (hid hob)), fun _ h => (by cases h), fun h _ => (by cases h)⟩
       | @c1 a₁ b₁ a₂ b₂ f =>
         dsimp [pqObj1] at hrp hrm; subst hrp; subst hrm
-        dsimp [pqRetR, pqDesc, pqDescPath, pqDescStep]
+        dsimp [pqRetR, pqDesc, qk, qu]
         rw [S.Q.comp_id]
-        have hrec := homCast_heq
-          (pqDescObj_eq1 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) a₁ true).symm
-          (pqDescObj_eq1 S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) a₂ true).symm f
+        have hrec := qY
+          (qh S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) a₁ true).symm
+          (qh S (CatFunctor.comp S.p2 (S.emb false)) (CatFunctor.id S.Q) (pqRetR_glue S) a₂ true).symm f
         refine ⟨?_, ?_, ?_⟩
         · intro hp1' hm1'
           cases a₁ <;> cases a₂
@@ -4009,25 +4009,25 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
       (pqRetR S).map_comp (Quot.mk _ (.cons s (.nil _))) (Quot.mk _ xs)
     rw [hcomp]
     have hob1 : (pqRetR S).obj (⟨1, by decide⟩, true) = S.pt false true := by
-      dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
+      dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
     rcases hstep with ⟨hs11, hs12, hs22⟩
     rcases p with ⟨⟨ip, hip⟩, bp⟩; rcases m with ⟨⟨im, him⟩, bm⟩; rcases q with ⟨⟨iq, hiq⟩, bq⟩
     dsimp at hp hm1 hq1 hrp hrm hrq hs11 hs12 hs22 ih11 ih12 ih22 ⊢
     subst hrp; subst hrm; subst hrq
-    have hle1 := (pqStep_mono s).1; have hle2 := (pqPath_mono xs).1
+    have hle1 := (qy s).1; have hle2 := (zC xs).1
     dsimp at hle1 hle2
     refine ⟨?_, ?_, ?_⟩
     · intro hp1' hq1'; subst hp1'; subst hq1'
       have hm_eq : im = 1 := Nat.le_antisymm hle2 hle1
       subst hm_eq
-      exact (comp_heq hob1 hob1 hob1 (hs11 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+      exact (zQ hob1 hob1 hob1 (hs11 rfl rfl) (ih11 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
     · intro hp1' hq2'; subst hp1'; subst hq2'
       match im, him with
       | 0, _ => exact False.elim (Nat.not_succ_le_zero 0 hm1)
       | 1, _ =>
-        exact (comp_heq hob1 hob1 rfl (hs11 rfl rfl) (ih12 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+        exact (zQ hob1 hob1 rfl (hs11 rfl rfl) (ih12 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
       | 2, _ =>
-        exact (comp_heq hob1 rfl rfl (hs12 rfl rfl) (ih22 rfl rfl)).trans (heq_of_eq (S.Q.comp_id _))
+        exact (zQ hob1 rfl rfl (hs12 rfl rfl) (ih22 rfl rfl)).trans (heq_of_eq (S.Q.comp_id _))
     · intro hp2' hq2'; subst hp2'; subst hq2'
       have hm_eq : im = 2 := by
         match im, him with
@@ -4035,7 +4035,7 @@ lemma pqRetR_row_true_ge1 (S : SquareSlice)
         | 1, _ => exact False.elim (Nat.not_succ_le_self 1 hle1)
         | 2, _ => rfl
       subst hm_eq
-      exact (comp_heq rfl rfl rfl (hs22 rfl rfl) (ih22 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
+      exact (zQ rfl rfl rfl (hs22 rfl rfl) (ih22 rfl rfl)).trans (heq_of_eq (S.Q.id_comp _))
 
 /-- The diagonal dichotomy in `PQCat S`: every diagonal morphism `(false,false) → (true,true)`
     factors as either `h0 ≫ v1` or `v0 ≫ h1`! -/
@@ -4050,8 +4050,8 @@ lemma SquareSlice.diag_dichotomy (S : SquareSlice)
     (hv1 : HEq v1 ((S.emb true).map arrowHom01))
     (f : S.Q.Hom (S.pt false false) (S.pt true true)) :
     f = S.Q.comp h0 v1 ∨ f = S.Q.comp v0 h1 := by
-  have hfL : HEq ((pqRetL S).map ((pqComp S).map f)) f := catFunctor_map_heq (pqComp_retL S) f
-  have hfR : HEq ((pqRetR S).map ((pqComp S).map f)) f := catFunctor_map_heq (pqComp_retR S) f
+  have hfL : HEq ((pqRetL S).map ((pqComp S).map f)) f := qH (pqComp_retL S) f
+  have hfR : HEq ((pqRetR S).map ((pqComp S).map f)) f := qH (pqComp_retR S) f
   have ho1 := pqComp_obj S false false
   have ho2 := pqComp_obj S true true
   generalize hm : (pqComp S).map f = m at hfL hfR
@@ -4071,15 +4071,15 @@ lemma SquareSlice.diag_dichotomy (S : SquareSlice)
     have hB' : HEq ((pqRetL S).map (Quot.mk _ xs₂)) v1 := by
       have h2' : ((pqComp S).obj (S.pt true true)).2 = true := by rw [ho2]
       have hmatch : ∀ {b : Bool} (hb : b = true) (hm : false = true → b = true),
-          HEq ((S.emb true).map (arrowHomOfMono hm))
+          HEq ((S.emb true).map (qX hm))
           ((S.emb true).map arrowHom01) := fun hb _ => by cases hb; exact HEq.rfl
       exact hB.trans ((hmatch h2' _).trans hv1.symm)
     have hob0 : (pqRetL S).obj ((pqComp S).obj (S.pt false false)) = S.pt false false := by
       rw [ho1]; rfl
     have hob1 : (pqRetL S).obj (⟨1, by decide⟩, false) = S.pt true false := rfl
     have hob2 : (pqRetL S).obj ((pqComp S).obj (S.pt true true)) = S.pt true true := by
-      rw [ho2]; dsimp [pqRetL, pqDesc, pqDescObj, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
-    exact eq_of_heq (hfL.symm.trans (comp_heq hob0 hob1 hob2 hA' hB'))
+      rw [ho2]; dsimp [pqRetL, pqDesc, qd, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
+    exact eq_of_heq (hfL.symm.trans (zQ hob0 hob1 hob2 hA' hB'))
   · right
     have hmc : (pqRetR S).map (Quot.mk (@PQRel S _ _) (xs₁.append xs₂)) =
         S.Q.comp ((pqRetR S).map (Quot.mk _ xs₁)) ((pqRetR S).map (Quot.mk _ xs₂)) :=
@@ -4090,18 +4090,18 @@ lemma SquareSlice.diag_dichotomy (S : SquareSlice)
     have hA' : HEq ((pqRetR S).map (Quot.mk _ xs₁)) v0 := by
       have h0' : ((pqComp S).obj (S.pt false false)).2 = false := by rw [ho1]
       have hmatch : ∀ {b : Bool} (hb : b = false) (hm : b = true → true = true),
-          HEq ((S.emb false).map (arrowHomOfMono hm))
+          HEq ((S.emb false).map (qX hm))
           ((S.emb false).map arrowHom01) := fun hb _ => by cases hb; exact HEq.rfl
       exact hA.trans ((hmatch h0' _).trans hv0.symm)
     have hB' : HEq ((pqRetR S).map (Quot.mk _ xs₂)) h1 :=
       hB rfl (by rw [ho2]; rfl)
     have hob0 : (pqRetR S).obj ((pqComp S).obj (S.pt false false)) = S.pt false false := by
-      rw [ho1]; dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
+      rw [ho1]; dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
     have hob1 : (pqRetR S).obj (⟨1, by decide⟩, true) = S.pt false true := by
-      dsimp [pqRetR, pqDesc, pqDescObj, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
+      dsimp [pqRetR, pqDesc, qd, CatFunctor.comp]; erw [S.p2_pt, S.emb_obj]
     have hob2 : (pqRetR S).obj ((pqComp S).obj (S.pt true true)) = S.pt true true := by
       rw [ho2]; rfl
-    exact eq_of_heq (hfR.symm.trans (comp_heq hob0 hob1 hob2 hA' hB'))
+    exact eq_of_heq (hfR.symm.trans (zQ hob0 hob1 hob2 hA' hB'))
 
 /-! ### Instantiating `SquareSlice` twice for `M.tensor arrowCat arrowCat` -/
 
@@ -4109,13 +4109,13 @@ noncomputable def rightSlice (M : MonoidalBiclosedCat) : SquareSlice where
   p1 := proj1 M arrowCat arrowCat
   p2 := proj2 M arrowCat arrowCat
   pt := pt M arrowCat arrowCat
-  p1_pt := proj1_pt M arrowCat arrowCat
-  p2_pt := proj2_pt M arrowCat arrowCat
-  obj_eq := tensor22_obj_eq_pt M
+  p1_pt := zl M arrowCat arrowCat
+  p2_pt := zk M arrowCat arrowCat
+  obj_eq := qQ M
   L := LeftAdjointEndo.ofRightTensor M arrowCat
   e1 := lUnit1 M arrowCat
   emb := embR M arrowCat arrowCat
-  emb_obj := embR_obj_eq_pt M arrowCat arrowCat
+  emb_obj := qP M arrowCat arrowCat
   emb_eq _ := rfl
   p2_eq := rfl
 
@@ -4123,9 +4123,9 @@ noncomputable def leftSlice (M : MonoidalBiclosedCat) : SquareSlice where
   p1 := proj2 M arrowCat arrowCat
   p2 := proj1 M arrowCat arrowCat
   pt a b := pt M arrowCat arrowCat b a
-  p1_pt a b := proj2_pt M arrowCat arrowCat b a
-  p2_pt a b := proj1_pt M arrowCat arrowCat b a
-  obj_eq := tensor22_obj_eq_pt M
+  p1_pt a b := zk M arrowCat arrowCat b a
+  p2_pt a b := zl M arrowCat arrowCat b a
+  obj_eq := qQ M
   L := LeftAdjointEndo.ofLeftTensor M arrowCat
   e1 := rUnit1 M arrowCat
   emb := embL M arrowCat arrowCat
@@ -4134,7 +4134,7 @@ noncomputable def leftSlice (M : MonoidalBiclosedCat) : SquareSlice where
   p2_eq := rfl
 
 /-- Complete characterization of all hom-sets of `Q = M.tensor arrowCat arrowCat`. -/
-lemma tensor22_endo (M : MonoidalBiclosedCat) (a b : Bool)
+lemma zw (M : MonoidalBiclosedCat) (a b : Bool)
     (f : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat a b) (pt M arrowCat arrowCat a b)) :
     f = (M.tensor arrowCat arrowCat).id (pt M arrowCat arrowCat a b) :=
   (rightSlice M).endo_eq_id a b f
@@ -4142,9 +4142,9 @@ lemma tensor22_endo (M : MonoidalBiclosedCat) (a b : Bool)
 lemma tensor22_vert (M : MonoidalBiclosedCat) (a : Bool)
     (f : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat a false) (pt M arrowCat arrowCat a true)) :
     f = embRMap M arrowCat arrowCat a arrowHom01 :=
-  eq_of_heq (((rightSlice M).vert_eq a f).trans (embRMap_heq M arrowCat arrowCat a arrowHom01).symm)
+  eq_of_heq (((rightSlice M).vert_eq a f).trans (zW M arrowCat arrowCat a arrowHom01).symm)
 
-lemma tensor22_horiz (M : MonoidalBiclosedCat) (b : Bool)
+lemma zd (M : MonoidalBiclosedCat) (b : Bool)
     (f : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat false b) (pt M arrowCat arrowCat true b)) :
     f = (embL M arrowCat arrowCat b).map arrowHom01 :=
   eq_of_heq ((leftSlice M).vert_eq b f)
@@ -4158,17 +4158,17 @@ lemma tensor22_diag (M : MonoidalBiclosedCat)
           (embRMap M arrowCat arrowCat false arrowHom01)
           ((embL M arrowCat arrowCat true).map arrowHom01) :=
   (rightSlice M).diag_dichotomy
-    ((embL M arrowCat arrowCat false).map arrowHom01) (tensor22_horiz M false)
-    ((embL M arrowCat arrowCat true).map arrowHom01) (tensor22_horiz M true)
-    (embRMap M arrowCat arrowCat false arrowHom01) (embRMap_heq M arrowCat arrowCat false arrowHom01)
-    (embRMap M arrowCat arrowCat true arrowHom01) (embRMap_heq M arrowCat arrowCat true arrowHom01)
+    ((embL M arrowCat arrowCat false).map arrowHom01) (zd M false)
+    ((embL M arrowCat arrowCat true).map arrowHom01) (zd M true)
+    (embRMap M arrowCat arrowCat false arrowHom01) (zW M arrowCat arrowCat false arrowHom01)
+    (embRMap M arrowCat arrowCat true arrowHom01) (zW M arrowCat arrowCat true arrowHom01)
     f
 
 /-! ## Section 6: Classification of Monoidal Biclosed Structures on `SmallCat` -/
 
 /-! ### Symmetry of `StrongMonoidalIsoId` and coherence helpers (`triangle1`, `lUnit1_tensor`, `rUnit1_tensor`) -/
 
-lemma map_heq_of_heq {C D : SmallCat} (F : CatFunctor C D)
+lemma ze {C D : SmallCat} (F : CatFunctor C D)
     {x₁ y₁ x₂ y₂ : C.Obj} (hx : x₁ = x₂) (hy : y₁ = y₂)
     {f : C.Hom x₁ y₁} {g : C.Hom x₂ y₂} (h : HEq f g) :
     HEq (F.map f) (F.map g) := by
@@ -4176,15 +4176,15 @@ lemma map_heq_of_heq {C D : SmallCat} (F : CatFunctor C D)
 
 def StrongMonoidalIsoId.symm {M₁ M₂ : MonoidalBiclosedCat}
     (e : StrongMonoidalIsoId M₁ M₂) : StrongMonoidalIsoId M₂ M₁ where
-  unitIso := catIsoSymm e.unitIso
-  tensorIso A B := catIsoSymm (e.tensorIso A B)
+  unitIso := qL e.unitIso
+  tensorIso A B := qL (e.tensorIso A B)
   tensorIso_nat {A A' B B'} f g := by
-    apply catIso_cancel_left (e.tensorIso A B)
-    apply catIso_cancel_right (e.tensorIso A' B')
-    dsimp [catIsoSymm]
-    simp only [catFunctor_comp_assoc]
-    rw [(e.tensorIso A' B').right_inv, catFunctor_comp_id,
-      ← catFunctor_comp_assoc (e.tensorIso A B).toFun, (e.tensorIso A B).left_inv, catFunctor_id_comp]
+    apply qJ (e.tensorIso A B)
+    apply qN (e.tensorIso A' B')
+    dsimp [qL]
+    simp only [qA]
+    rw [(e.tensorIso A' B').right_inv, qC,
+      ← qA (e.tensorIso A B).toFun, (e.tensorIso A B).left_inv, qB]
     exact (e.tensorIso_nat f g).symm
   assoc_coh A B C := by
     let eAB := e.tensorIso A B
@@ -4193,66 +4193,66 @@ def StrongMonoidalIsoId.symm {M₁ M₂ : MonoidalBiclosedCat}
     let eA_BC2 := e.tensorIso A (M₂.tensor B C)
     let eAB_C := e.tensorIso (M₂.tensor A B) C
     let eAB1_C := e.tensorIso (M₁.tensor A B) C
-    apply catIso_cancel_left eAB_C
-    apply catIso_cancel_left (tensorMapIso M₁ eAB (catIsoRefl C))
-    apply catIso_cancel_right eA_BC
-    apply catIso_cancel_right (tensorMapIso M₂ (catIsoRefl A) eBC)
-    dsimp [catIsoSymm, tensorMapIso, catIsoRefl]
-    simp only [catFunctor_comp_assoc]
+    apply qJ eAB_C
+    apply qJ (ql M₁ eAB (qv C))
+    apply qN eA_BC
+    apply qN (ql M₂ (qv A) eBC)
+    dsimp [qL, ql, qv]
+    simp only [qA]
     have hL : CatFunctor.comp (M₁.tensorMap (CatFunctor.id A) eBC.invFun)
         (CatFunctor.comp eA_BC.toFun (M₂.tensorMap (CatFunctor.id A) eBC.toFun)) =
         eA_BC2.toFun := by
-      rw [← catFunctor_comp_assoc, e.tensorIso_nat (CatFunctor.id A) eBC.invFun,
-        catFunctor_comp_assoc, ← M₂.tensorMap_comp, catFunctor_id_comp,
-        eBC.right_inv, M₂.tensorMap_id, catFunctor_comp_id]
+      rw [← qA, e.tensorIso_nat (CatFunctor.id A) eBC.invFun,
+        qA, ← M₂.tensorMap_comp, qB,
+        eBC.right_inv, M₂.tensorMap_id, qC]
     have hR : ∀ {X : SmallCat} (k : CatFunctor (M₁.tensor (M₁.tensor A B) C) X),
         CatFunctor.comp (M₁.tensorMap eAB.toFun (CatFunctor.id C))
           (CatFunctor.comp eAB_C.toFun
             (CatFunctor.comp (M₂.tensorMap eAB.invFun (CatFunctor.id C))
               (CatFunctor.comp eAB1_C.invFun k))) = k := by
       intro X k
-      rw [← catFunctor_comp_assoc (M₁.tensorMap eAB.toFun _), e.tensorIso_nat eAB.toFun (CatFunctor.id C),
-        catFunctor_comp_assoc eAB1_C.toFun, ← catFunctor_comp_assoc (M₂.tensorMap eAB.toFun _),
-        ← M₂.tensorMap_comp, eAB.left_inv, catFunctor_id_comp, M₂.tensorMap_id, catFunctor_id_comp,
-        ← catFunctor_comp_assoc eAB1_C.toFun, eAB1_C.left_inv, catFunctor_id_comp]
-    rw [hL, eA_BC2.right_inv, catFunctor_comp_id, hR]
+      rw [← qA (M₁.tensorMap eAB.toFun _), e.tensorIso_nat eAB.toFun (CatFunctor.id C),
+        qA eAB1_C.toFun, ← qA (M₂.tensorMap eAB.toFun _),
+        ← M₂.tensorMap_comp, eAB.left_inv, qB, M₂.tensorMap_id, qB,
+        ← qA eAB1_C.toFun, eAB1_C.left_inv, qB]
+    rw [hL, eA_BC2.right_inv, qC, hR]
     exact (e.assoc_coh A B C).symm
   leftUnitor_coh A := by
-    apply catIso_cancel_left (e.tensorIso M₂.unit A)
-    apply catIso_cancel_left (tensorMapIso M₁ e.unitIso (catIsoRefl A))
-    dsimp [catIsoSymm, tensorMapIso, catIsoRefl]
+    apply qJ (e.tensorIso M₂.unit A)
+    apply qJ (ql M₁ e.unitIso (qv A))
+    dsimp [qL, ql, qv]
     have h1 : ∀ {X : SmallCat} (k : CatFunctor (M₁.tensor M₁.unit A) X),
         CatFunctor.comp (M₁.tensorMap e.unitIso.toFun (CatFunctor.id A))
           (CatFunctor.comp (e.tensorIso M₂.unit A).toFun
             (CatFunctor.comp (M₂.tensorMap e.unitIso.invFun (CatFunctor.id A))
               (CatFunctor.comp (e.tensorIso M₁.unit A).invFun k))) = k := by
       intro X k
-      rw [← catFunctor_comp_assoc (M₁.tensorMap e.unitIso.toFun _),
+      rw [← qA (M₁.tensorMap e.unitIso.toFun _),
         e.tensorIso_nat e.unitIso.toFun (CatFunctor.id A),
-        catFunctor_comp_assoc (e.tensorIso M₁.unit A).toFun,
-        ← catFunctor_comp_assoc (M₂.tensorMap e.unitIso.toFun _),
-        ← M₂.tensorMap_comp, e.unitIso.left_inv, catFunctor_id_comp, M₂.tensorMap_id,
-        catFunctor_id_comp, ← catFunctor_comp_assoc (e.tensorIso M₁.unit A).toFun,
-        (e.tensorIso M₁.unit A).left_inv, catFunctor_id_comp]
+        qA (e.tensorIso M₁.unit A).toFun,
+        ← qA (M₂.tensorMap e.unitIso.toFun _),
+        ← M₂.tensorMap_comp, e.unitIso.left_inv, qB, M₂.tensorMap_id,
+        qB, ← qA (e.tensorIso M₁.unit A).toFun,
+        (e.tensorIso M₁.unit A).left_inv, qB]
     rw [h1]
     exact (e.leftUnitor_coh A).symm
   rightUnitor_coh A := by
-    apply catIso_cancel_left (e.tensorIso A M₂.unit)
-    apply catIso_cancel_left (tensorMapIso M₁ (catIsoRefl A) e.unitIso)
-    dsimp [catIsoSymm, tensorMapIso, catIsoRefl]
+    apply qJ (e.tensorIso A M₂.unit)
+    apply qJ (ql M₁ (qv A) e.unitIso)
+    dsimp [qL, ql, qv]
     have h1 : ∀ {X : SmallCat} (k : CatFunctor (M₁.tensor A M₁.unit) X),
         CatFunctor.comp (M₁.tensorMap (CatFunctor.id A) e.unitIso.toFun)
           (CatFunctor.comp (e.tensorIso A M₂.unit).toFun
             (CatFunctor.comp (M₂.tensorMap (CatFunctor.id A) e.unitIso.invFun)
               (CatFunctor.comp (e.tensorIso A M₁.unit).invFun k))) = k := by
       intro X k
-      rw [← catFunctor_comp_assoc (M₁.tensorMap (CatFunctor.id A) _),
+      rw [← qA (M₁.tensorMap (CatFunctor.id A) _),
         e.tensorIso_nat (CatFunctor.id A) e.unitIso.toFun,
-        catFunctor_comp_assoc (e.tensorIso A M₁.unit).toFun,
-        ← catFunctor_comp_assoc (M₂.tensorMap (CatFunctor.id A) _),
-        ← M₂.tensorMap_comp, e.unitIso.left_inv, catFunctor_id_comp, M₂.tensorMap_id,
-        catFunctor_id_comp, ← catFunctor_comp_assoc (e.tensorIso A M₁.unit).toFun,
-        (e.tensorIso A M₁.unit).left_inv, catFunctor_id_comp]
+        qA (e.tensorIso A M₁.unit).toFun,
+        ← qA (M₂.tensorMap (CatFunctor.id A) _),
+        ← M₂.tensorMap_comp, e.unitIso.left_inv, qB, M₂.tensorMap_id,
+        qB, ← qA (e.tensorIso A M₁.unit).toFun,
+        (e.tensorIso A M₁.unit).left_inv, qB]
     rw [h1]
     exact (e.rightUnitor_coh A).symm
 
@@ -4260,14 +4260,14 @@ lemma triangle1 (M : MonoidalBiclosedCat) (A B : SmallCat) :
     CatFunctor.comp (M.assoc A terminalCat B).toFun
       (M.tensorMap (CatFunctor.id A) (lUnit1 M B).toFun) =
     M.tensorMap (rUnit1 M A).toFun (CatFunctor.id B) := by
-  dsimp [lUnit1, rUnit1, catIsoTrans, tensorMapIso, catIsoSymm, catIsoRefl]
-  rw [← catFunctor_id_comp (CatFunctor.id A), M.tensorMap_comp, ← catFunctor_comp_assoc]
+  dsimp [lUnit1, rUnit1, qM, ql, qL, qv]
+  rw [← qB (CatFunctor.id A), M.tensorMap_comp, ← qA]
   have hnat := M.assoc_nat (CatFunctor.id A) (unitIsoTerminal M).invFun (CatFunctor.id B)
   have hnat' : CatFunctor.comp (M.assoc A terminalCat B).toFun
       (M.tensorMap (CatFunctor.id A) (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id B))) =
       CatFunctor.comp (M.tensorMap (M.tensorMap (CatFunctor.id A) (unitIsoTerminal M).invFun) (CatFunctor.id B))
         (M.assoc A M.unit B).toFun := hnat.symm
-  rw [hnat', catFunctor_comp_assoc, M.triangle A B, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_id_comp]
+  rw [hnat', qA, M.triangle A B, ← M.tensorMap_comp, qB, qB]
 
 lemma lUnit1_tensor (M : MonoidalBiclosedCat) (A B : SmallCat) :
     CatFunctor.comp (M.assoc terminalCat A B).toFun (lUnit1 M (M.tensor A B)).toFun =
@@ -4276,18 +4276,18 @@ lemma lUnit1_tensor (M : MonoidalBiclosedCat) (A B : SmallCat) :
       (CatFunctor.comp (M.assoc terminalCat A B).toFun (lUnit1 M (M.tensor A B)).toFun) =
       M.tensorMap (CatFunctor.id terminalCat)
         (M.tensorMap (lUnit1 M A).toFun (CatFunctor.id B)) := by
-    apply catIso_cancel_left (M.assoc terminalCat (M.tensor terminalCat A) B)
-    apply catIso_cancel_left (tensorMapIso M (M.assoc terminalCat terminalCat A) (catIsoRefl B))
-    dsimp [tensorMapIso, catIsoRefl]
+    apply qJ (M.assoc terminalCat (M.tensor terminalCat A) B)
+    apply qJ (ql M (M.assoc terminalCat terminalCat A) (qv B))
+    dsimp [ql, qv]
     have hL : CatFunctor.comp (M.tensorMap (M.assoc terminalCat terminalCat A).toFun (CatFunctor.id B))
         (CatFunctor.comp (M.assoc terminalCat (M.tensor terminalCat A) B).toFun
           (M.tensorMap (CatFunctor.id terminalCat)
             (CatFunctor.comp (M.assoc terminalCat A B).toFun (lUnit1 M (M.tensor A B)).toFun))) =
         CatFunctor.comp (M.tensorMap (M.tensorMap (rUnit1 M terminalCat).toFun (CatFunctor.id A)) (CatFunctor.id B))
           (M.assoc terminalCat A B).toFun := by
-      rw [← catFunctor_id_comp (CatFunctor.id terminalCat), M.tensorMap_comp, ← catFunctor_comp_assoc (M.assoc terminalCat (M.tensor terminalCat A) B).toFun,
-        ← catFunctor_comp_assoc (M.tensorMap (M.assoc terminalCat terminalCat A).toFun _),
-        M.pentagon terminalCat terminalCat A B, catFunctor_comp_assoc, triangle1 M terminalCat (M.tensor A B)]
+      rw [← qB (CatFunctor.id terminalCat), M.tensorMap_comp, ← qA (M.assoc terminalCat (M.tensor terminalCat A) B).toFun,
+        ← qA (M.tensorMap (M.assoc terminalCat terminalCat A).toFun _),
+        M.pentagon terminalCat terminalCat A B, qA, triangle1 M terminalCat (M.tensor A B)]
       rw [← M.tensorMap_id A B]; exact (M.assoc_nat (rUnit1 M terminalCat).toFun (CatFunctor.id A) (CatFunctor.id B)).symm
     have hR : CatFunctor.comp (M.tensorMap (M.assoc terminalCat terminalCat A).toFun (CatFunctor.id B))
         (CatFunctor.comp (M.assoc terminalCat (M.tensor terminalCat A) B).toFun
@@ -4296,9 +4296,9 @@ lemma lUnit1_tensor (M : MonoidalBiclosedCat) (A B : SmallCat) :
         CatFunctor.comp (M.tensorMap (M.tensorMap (rUnit1 M terminalCat).toFun (CatFunctor.id A)) (CatFunctor.id B))
           (M.assoc terminalCat A B).toFun := by
       rw [← M.assoc_nat (CatFunctor.id terminalCat) (lUnit1 M A).toFun (CatFunctor.id B),
-        ← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, triangle1 M terminalCat A]
+        ← qA, ← M.tensorMap_comp, qB, triangle1 M terminalCat A]
     exact hL.trans hR.symm
-  apply catIso_cancel_left (lUnit1 M (M.tensor (M.tensor terminalCat A) B))
+  apply qJ (lUnit1 M (M.tensor (M.tensor terminalCat A) B))
   rw [← lUnit1_nat M (CatFunctor.comp (M.assoc terminalCat A B).toFun (lUnit1 M (M.tensor A B)).toFun),
     ← lUnit1_nat M (M.tensorMap (lUnit1 M A).toFun (CatFunctor.id B)), h1]
 
@@ -4311,7 +4311,7 @@ lemma rUnit1_tensor (M : MonoidalBiclosedCat) (A B : SmallCat) :
         (M.tensorMap (CatFunctor.id A) (rUnit1 M B).toFun))
       (CatFunctor.id terminalCat) =
       M.tensorMap (rUnit1 M (M.tensor A B)).toFun (CatFunctor.id terminalCat) := by
-    apply catIso_cancel_right (M.assoc A B terminalCat)
+    apply qN (M.assoc A B terminalCat)
     have hL : CatFunctor.comp
         (M.tensorMap
           (CatFunctor.comp (M.assoc A B terminalCat).toFun
@@ -4321,29 +4321,29 @@ lemma rUnit1_tensor (M : MonoidalBiclosedCat) (A B : SmallCat) :
         CatFunctor.comp (M.assoc (M.tensor A B) terminalCat terminalCat).toFun
           (CatFunctor.comp (M.assoc A B (M.tensor terminalCat terminalCat)).toFun
             (M.tensorMap (CatFunctor.id A) (M.tensorMap (CatFunctor.id B) (lUnit1 M terminalCat).toFun))) := by
-      rw [← catFunctor_id_comp (CatFunctor.id terminalCat), M.tensorMap_comp,
-        catFunctor_comp_assoc, M.assoc_nat (CatFunctor.id A) (rUnit1 M B).toFun (CatFunctor.id terminalCat),
-        ← triangle1 M B terminalCat, ← catFunctor_id_comp (CatFunctor.id A), M.tensorMap_comp,
-        ← catFunctor_comp_assoc (M.assoc A (M.tensor B terminalCat) terminalCat).toFun,
-        ← catFunctor_comp_assoc (M.tensorMap (M.assoc A B terminalCat).toFun _),
-        M.pentagon A B terminalCat terminalCat, catFunctor_comp_assoc, catFunctor_id_comp]
+      rw [← qB (CatFunctor.id terminalCat), M.tensorMap_comp,
+        qA, M.assoc_nat (CatFunctor.id A) (rUnit1 M B).toFun (CatFunctor.id terminalCat),
+        ← triangle1 M B terminalCat, ← qB (CatFunctor.id A), M.tensorMap_comp,
+        ← qA (M.assoc A (M.tensor B terminalCat) terminalCat).toFun,
+        ← qA (M.tensorMap (M.assoc A B terminalCat).toFun _),
+        M.pentagon A B terminalCat terminalCat, qA, qB]
     have hR : CatFunctor.comp (M.tensorMap (rUnit1 M (M.tensor A B)).toFun (CatFunctor.id terminalCat))
         (M.assoc A B terminalCat).toFun =
         CatFunctor.comp (M.assoc (M.tensor A B) terminalCat terminalCat).toFun
           (CatFunctor.comp (M.assoc A B (M.tensor terminalCat terminalCat)).toFun
             (M.tensorMap (CatFunctor.id A) (M.tensorMap (CatFunctor.id B) (lUnit1 M terminalCat).toFun))) := by
-      rw [← triangle1 M (M.tensor A B) terminalCat, catFunctor_comp_assoc,
+      rw [← triangle1 M (M.tensor A B) terminalCat, qA,
         ← M.tensorMap_id A B,
         M.assoc_nat (CatFunctor.id A) (CatFunctor.id B) (lUnit1 M terminalCat).toFun]
     exact hL.trans hR.symm
-  apply catIso_cancel_left (rUnit1 M (M.tensor (M.tensor A B) terminalCat))
+  apply qJ (rUnit1 M (M.tensor (M.tensor A B) terminalCat))
   rw [← rUnit1_nat M (CatFunctor.comp (M.assoc A B terminalCat).toFun
       (M.tensorMap (CatFunctor.id A) (rUnit1 M B).toFun)),
     ← rUnit1_nat M (rUnit1 M (M.tensor A B)).toFun, h1]
 
 /-! ### Case 1: Commutative `2 ⊗ 2` gives `StrongMonoidalIsoId M M_cart` -/
 
-lemma arrowHom_false_of_true_false (m : arrowCat.Hom true false) : False := by
+lemma qT (m : arrowCat.Hom true false) : False := by
   rcases m with ⟨h⟩; cases h with | inl h => cases h | inr h => cases h
 
 noncomputable def kappa22Inv (M : MonoidalBiclosedCat)
@@ -4368,18 +4368,18 @@ noncomputable def kappa22Inv (M : MonoidalBiclosedCat)
         (M.tensor arrowCat arrowCat).comp
           ((embL M arrowCat arrowCat false).map arrowHom01)
           (embRMap M arrowCat arrowCat true arrowHom01)
-    | (true,  _), (false, _), (m1, _) => False.elim (arrowHom_false_of_true_false m1)
-    | (_,  true), (_, false), (_, m2) => False.elim (arrowHom_false_of_true_false m2)
+    | (true,  _), (false, _), (m1, _) => False.elim (qT m1)
+    | (_,  true), (_, false), (_, m2) => False.elim (qT m2)
   map_id p := by rcases p with ⟨a, b⟩; cases a <;> cases b <;> rfl
   map_comp {x y z} m n := by
     rcases x with ⟨a₁, b₁⟩; rcases y with ⟨a₂, b₂⟩; rcases z with ⟨a₃, b₃⟩
     rcases m with ⟨m1, m2⟩; rcases n with ⟨n1, n2⟩
     cases a₁ <;> cases b₁ <;> cases a₂ <;> cases b₂ <;> cases a₃ <;> cases b₃
     all_goals first
-      | exact False.elim (arrowHom_false_of_true_false m1)
-      | exact False.elim (arrowHom_false_of_true_false m2)
-      | exact False.elim (arrowHom_false_of_true_false n1)
-      | exact False.elim (arrowHom_false_of_true_false n2)
+      | exact False.elim (qT m1)
+      | exact False.elim (qT m2)
+      | exact False.elim (qT n1)
+      | exact False.elim (qT n2)
       | rfl
       | exact ((M.tensor arrowCat arrowCat).id_comp _).symm
       | exact ((M.tensor arrowCat arrowCat).comp_id _).symm
@@ -4401,17 +4401,17 @@ lemma kappa22_iso (M : MonoidalBiclosedCat)
     left_inv := by
       apply CatFunctor.ext
       · funext x
-        exact (tensor22_obj_eq_pt M x).symm
+        exact (qQ M x).symm
       · intro x y f
-        have hx := tensor22_obj_eq_pt M x
-        have hy := tensor22_obj_eq_pt M y
+        have hx := qQ M x
+        have hy := qQ M y
         let a₁ : Bool := (proj1 M arrowCat arrowCat).obj x
         let b₁ : Bool := (proj2 M arrowCat arrowCat).obj x
         let a₂ : Bool := (proj1 M arrowCat arrowCat).obj y
         let b₂ : Bool := (proj2 M arrowCat arrowCat).obj y
         let f' : Q.Hom (pt M arrowCat arrowCat a₁ b₁) (pt M arrowCat arrowCat a₂ b₂) :=
           homCast hx hy f
-        have hf' : HEq f' f := homCast_heq hx hy f
+        have hf' : HEq f' f := qY hx hy f
         have hgen : ∀ (u₁ v₁ u₂ v₂ : Bool)
             (m : (cartProd arrowCat arrowCat).Hom (u₁, v₁) (u₂, v₂))
             (g : Q.Hom (pt M arrowCat arrowCat u₁ v₁) (pt M arrowCat arrowCat u₂ v₂)),
@@ -4420,10 +4420,10 @@ lemma kappa22_iso (M : MonoidalBiclosedCat)
           rcases m with ⟨m1, m2⟩
           cases u₁ <;> cases v₁ <;> cases u₂ <;> cases v₂
           all_goals first
-            | exact False.elim (arrowHom_false_of_true_false m1)
-            | exact False.elim (arrowHom_false_of_true_false m2)
-            | exact (tensor22_endo M _ _ g).symm
-            | exact (tensor22_horiz M _ g).symm
+            | exact False.elim (qT m1)
+            | exact False.elim (qT m2)
+            | exact (zw M _ _ g).symm
+            | exact (zd M _ g).symm
             | exact (tensor22_vert M _ g).symm
             | (rcases tensor22_diag M g with h | h
                · exact h.symm
@@ -4434,16 +4434,16 @@ lemma kappa22_iso (M : MonoidalBiclosedCat)
     right_inv := by
       apply CatFunctor.ext
       · funext ⟨a, b⟩
-        exact Prod.ext (proj1_pt M arrowCat arrowCat a b) (proj2_pt M arrowCat arrowCat a b)
+        exact Prod.ext (zl M arrowCat arrowCat a b) (zk M arrowCat arrowCat a b)
       · intro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩ m
         have h1 : ∀ {p₁ p₂ q₁ q₂ : (cartProd arrowCat arrowCat).Obj}
             (hp : p₁ = p₂) (hq : q₁ = q₂)
             (u : (cartProd arrowCat arrowCat).Hom p₁ q₁)
             (v : (cartProd arrowCat arrowCat).Hom p₂ q₂), HEq u v := by
           intro p₁ p₂ q₁ q₂ hp hq u v; subst hp; subst hq
-          exact heq_of_eq (Prod.ext (arrowHom_subsingleton _ _) (arrowHom_subsingleton _ _))
-        exact h1 (Prod.ext (proj1_pt M arrowCat arrowCat a₁ b₁) (proj2_pt M arrowCat arrowCat a₁ b₁))
-                 (Prod.ext (proj1_pt M arrowCat arrowCat a₂ b₂) (proj2_pt M arrowCat arrowCat a₂ b₂)) _ _
+          exact heq_of_eq (Prod.ext (qw _ _) (qw _ _))
+        exact h1 (Prod.ext (zl M arrowCat arrowCat a₁ b₁) (zk M arrowCat arrowCat a₁ b₁))
+                 (Prod.ext (zl M arrowCat arrowCat a₂ b₂) (zk M arrowCat arrowCat a₂ b₂)) _ _
   }, rfl⟩
 
 lemma kappa_iso_all (M : MonoidalBiclosedCat)
@@ -4460,13 +4460,13 @@ lemma kappa_iso_all (M : MonoidalBiclosedCat)
         (LeftAdjointEndo.ofRightTensor M_cart arrowCat) :=
       { app := fun A => kappa M A arrowCat
         nat := fun f => kappa_nat M f (CatFunctor.id arrowCat) }
-    exact natIso_of_terminal_arrow η (kappa_terminal_left M arrowCat) (kappa22_iso M hcomm)
+    exact zF η (kappa_terminal_left M arrowCat) (kappa22_iso M hcomm)
   intro A
   let η : LeftAdjointNat (LeftAdjointEndo.ofLeftTensor M A)
       (LeftAdjointEndo.ofLeftTensor M_cart A) :=
     { app := fun B => kappa M A B
       nat := fun g => kappa_nat M (CatFunctor.id A) g }
-  exact natIso_of_terminal_arrow η (kappa_terminal_right M A) (hB2 A)
+  exact zF η (kappa_terminal_right M A) (hB2 A)
 
 noncomputable def kappaIso (M : MonoidalBiclosedCat)
     (hcomm : (M.tensor arrowCat arrowCat).comp
@@ -4478,7 +4478,7 @@ noncomputable def kappaIso (M : MonoidalBiclosedCat)
     (A B : SmallCat) : CatIso (M.tensor A B) (cartProd A B) :=
   Classical.choose (kappa_iso_all M hcomm A B)
 
-lemma kappaIso_toFun (M : MonoidalBiclosedCat)
+lemma zU (M : MonoidalBiclosedCat)
     (hcomm : (M.tensor arrowCat arrowCat).comp
         ((embL M arrowCat arrowCat false).map arrowHom01)
         (embRMap M arrowCat arrowCat true arrowHom01) =
@@ -4488,13 +4488,13 @@ lemma kappaIso_toFun (M : MonoidalBiclosedCat)
     (A B : SmallCat) : (kappaIso M hcomm A B).toFun = kappa M A B :=
   Classical.choose_spec (kappa_iso_all M hcomm A B)
 
-def cartProj1 (A B : SmallCat) : CatFunctor (cartProd A B) A where
+def zO (A B : SmallCat) : CatFunctor (cartProd A B) A where
   obj p := p.1
   map m := m.1
   map_id _ := rfl
   map_comp _ _ := rfl
 
-def cartProj2 (A B : SmallCat) : CatFunctor (cartProd A B) B where
+def zE (A B : SmallCat) : CatFunctor (cartProd A B) B where
   obj p := p.2
   map m := m.2
   map_id _ := rfl
@@ -4502,36 +4502,36 @@ def cartProj2 (A B : SmallCat) : CatFunctor (cartProd A B) B where
 
 lemma cartProd3_functor_ext {X A B C : SmallCat}
     {F G : CatFunctor X (cartProd A (cartProd B C))}
-    (h1 : CatFunctor.comp F (cartProj1 A (cartProd B C)) =
-          CatFunctor.comp G (cartProj1 A (cartProd B C)))
-    (h2 : CatFunctor.comp F (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj1 B C)) =
-          CatFunctor.comp G (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj1 B C)))
-    (h3 : CatFunctor.comp F (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj2 B C)) =
-          CatFunctor.comp G (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj2 B C))) :
+    (h1 : CatFunctor.comp F (zO A (cartProd B C)) =
+          CatFunctor.comp G (zO A (cartProd B C)))
+    (h2 : CatFunctor.comp F (CatFunctor.comp (zE A (cartProd B C)) (zO B C)) =
+          CatFunctor.comp G (CatFunctor.comp (zE A (cartProd B C)) (zO B C)))
+    (h3 : CatFunctor.comp F (CatFunctor.comp (zE A (cartProd B C)) (zE B C)) =
+          CatFunctor.comp G (CatFunctor.comp (zE A (cartProd B C)) (zE B C))) :
     F = G := by
   apply CatFunctor.ext
   · funext x
-    exact Prod.ext (catFunctor_obj_eq h1 x)
-      (Prod.ext (catFunctor_obj_eq h2 x) (catFunctor_obj_eq h3 x))
+    exact Prod.ext (qG h1 x)
+      (Prod.ext (qG h2 x) (qG h3 x))
   · intro x y f
-    have hx1 : (F.obj x).1 = (G.obj x).1 := catFunctor_obj_eq h1 x
-    have hy1 : (F.obj y).1 = (G.obj y).1 := catFunctor_obj_eq h1 y
-    have hx2 : (F.obj x).2.1 = (G.obj x).2.1 := catFunctor_obj_eq h2 x
-    have hy2 : (F.obj y).2.1 = (G.obj y).2.1 := catFunctor_obj_eq h2 y
-    have hx3 : (F.obj x).2.2 = (G.obj x).2.2 := catFunctor_obj_eq h3 x
-    have hy3 : (F.obj y).2.2 = (G.obj y).2.2 := catFunctor_obj_eq h3 y
+    have hx1 : (F.obj x).1 = (G.obj x).1 := qG h1 x
+    have hy1 : (F.obj y).1 = (G.obj y).1 := qG h1 y
+    have hx2 : (F.obj x).2.1 = (G.obj x).2.1 := qG h2 x
+    have hy2 : (F.obj y).2.1 = (G.obj y).2.1 := qG h2 y
+    have hx3 : (F.obj x).2.2 = (G.obj x).2.2 := qG h3 x
+    have hy3 : (F.obj y).2.2 = (G.obj y).2.2 := qG h3 y
     have hx23 : (F.obj x).2 = (G.obj x).2 := Prod.ext hx2 hx3
     have hy23 : (F.obj y).2 = (G.obj y).2 := Prod.ext hy2 hy3
     exact prod_heq (by erw [hx1, hy1]) (by erw [hx23, hy23])
-      (catFunctor_map_heq h1 f)
+      (qH h1 f)
       (prod_heq (by erw [hx2, hy2]) (by erw [hx3, hy3])
-        (catFunctor_map_heq h2 f) (catFunctor_map_heq h3 f))
+        (qH h2 f) (qH h3 f))
 
-lemma kappa_comp_proj1 (M : MonoidalBiclosedCat) (A B : SmallCat) :
-    CatFunctor.comp (kappa M A B) (cartProj1 A B) = proj1 M A B := rfl
+lemma zg (M : MonoidalBiclosedCat) (A B : SmallCat) :
+    CatFunctor.comp (kappa M A B) (zO A B) = proj1 M A B := rfl
 
-lemma kappa_comp_proj2 (M : MonoidalBiclosedCat) (A B : SmallCat) :
-    CatFunctor.comp (kappa M A B) (cartProj2 A B) = proj2 M A B := rfl
+lemma zf (M : MonoidalBiclosedCat) (A B : SmallCat) :
+    CatFunctor.comp (kappa M A B) (zE A B) = proj2 M A B := rfl
 
 noncomputable def strongMonoidalIsoCart (M : MonoidalBiclosedCat)
     (hcomm : (M.tensor arrowCat arrowCat).comp
@@ -4544,122 +4544,122 @@ noncomputable def strongMonoidalIsoCart (M : MonoidalBiclosedCat)
   unitIso := unitIsoTerminal M
   tensorIso := kappaIso M hcomm
   tensorIso_nat f g := by
-    rw [kappaIso_toFun, kappaIso_toFun]
+    rw [zU, zU]
     exact kappa_nat M f g
   assoc_coh A B C := by
-    rw [kappaIso_toFun, kappaIso_toFun, kappaIso_toFun, kappaIso_toFun]
+    rw [zU, zU, zU, zU]
     apply cartProd3_functor_ext
     · -- Projection to A
       change CatFunctor.comp (M.assoc A B C).toFun
           (CatFunctor.comp (kappa M A (M.tensor B C))
-            (CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C)) (cartProj1 A (cartProd B C)))) =
+            (CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C)) (zO A (cartProd B C)))) =
         CatFunctor.comp (M.tensorMap (kappa M A B) (CatFunctor.id C))
           (CatFunctor.comp (kappa M (cartProd A B) C)
-            (CatFunctor.comp (cartAssoc A B C).toFun (cartProj1 A (cartProd B C))))
-      have hR1 : CatFunctor.comp (cartAssoc A B C).toFun (cartProj1 A (cartProd B C)) =
-          CatFunctor.comp (cartProj1 (cartProd A B) C) (cartProj1 A B) := rfl
-      have hL1 : CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C)) (cartProj1 A (cartProd B C)) =
-          cartProj1 A (M.tensor B C) := rfl
-      rw [hL1, hR1, kappa_comp_proj1,
-        ← catFunctor_comp_assoc (kappa M (cartProd A B) C), kappa_comp_proj1,
-        ← catFunctor_comp_assoc (M.tensorMap (kappa M A B) _), proj1_nat M (kappa M A B) (CatFunctor.id C),
-        catFunctor_comp_assoc, kappa_comp_proj1]
+            (CatFunctor.comp (cartAssoc A B C).toFun (zO A (cartProd B C))))
+      have hR1 : CatFunctor.comp (cartAssoc A B C).toFun (zO A (cartProd B C)) =
+          CatFunctor.comp (zO (cartProd A B) C) (zO A B) := rfl
+      have hL1 : CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C)) (zO A (cartProd B C)) =
+          zO A (M.tensor B C) := rfl
+      rw [hL1, hR1, zg,
+        ← qA (kappa M (cartProd A B) C), zg,
+        ← qA (M.tensorMap (kappa M A B) _), proj1_nat M (kappa M A B) (CatFunctor.id C),
+        qA, zg]
       -- LHS: M.assoc A B C ≫ proj1 M A (M.tensor B C)
       -- RHS: proj1 M (M.tensor A B) C ≫ proj1 M A B
       dsimp [proj1]
-      have hterm : toTerminal (M.tensor B C) =
-          CatFunctor.comp (M.tensorMap (toTerminal B) (toTerminal C)) (lUnit1 M terminalCat).toFun :=
-        toTerminal_unique _
-      rw [hterm, ← catFunctor_id_comp (CatFunctor.id A), M.tensorMap_comp,
-        ← catFunctor_comp_assoc (M.assoc A B C).toFun,
-        ← catFunctor_comp_assoc (M.assoc A B C).toFun,
-        ← M.assoc_nat (CatFunctor.id A) (toTerminal B) (toTerminal C),
-        catFunctor_comp_assoc, catFunctor_comp_assoc,
-        ← catFunctor_comp_assoc (M.assoc A terminalCat terminalCat).toFun,
+      have hterm : qO (M.tensor B C) =
+          CatFunctor.comp (M.tensorMap (qO B) (qO C)) (lUnit1 M terminalCat).toFun :=
+        qK _
+      rw [hterm, ← qB (CatFunctor.id A), M.tensorMap_comp,
+        ← qA (M.assoc A B C).toFun,
+        ← qA (M.assoc A B C).toFun,
+        ← M.assoc_nat (CatFunctor.id A) (qO B) (qO C),
+        qA, qA,
+        ← qA (M.assoc A terminalCat terminalCat).toFun,
         triangle1 M A terminalCat]
-      rw [← catFunctor_comp_assoc (M.tensorMap (M.tensorMap (CatFunctor.id A) (toTerminal B)) (toTerminal C)),
-        ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-      rw [catFunctor_comp_assoc,
-        ← rUnit1_nat M (CatFunctor.comp (M.tensorMap (CatFunctor.id A) (toTerminal B)) (rUnit1 M A).toFun),
-        ← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_comp_id]
+      rw [← qA (M.tensorMap (M.tensorMap (CatFunctor.id A) (qO B)) (qO C)),
+        ← M.tensorMap_comp, qC, qB]
+      rw [qA,
+        ← rUnit1_nat M (CatFunctor.comp (M.tensorMap (CatFunctor.id A) (qO B)) (rUnit1 M A).toFun),
+        ← qA, ← M.tensorMap_comp, qB, qC]
     · -- Projection to B
       have hL1 : CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C))
-          (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj1 B C)) =
-          CatFunctor.comp (cartProj2 A (M.tensor B C)) (proj1 M B C) := rfl
+          (CatFunctor.comp (zE A (cartProd B C)) (zO B C)) =
+          CatFunctor.comp (zE A (M.tensor B C)) (proj1 M B C) := rfl
       have hR1 : CatFunctor.comp (cartAssoc A B C).toFun
-          (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj1 B C)) =
-          CatFunctor.comp (cartProj1 (cartProd A B) C) (cartProj2 A B) := rfl
+          (CatFunctor.comp (zE A (cartProd B C)) (zO B C)) =
+          CatFunctor.comp (zO (cartProd A B) C) (zE A B) := rfl
       dsimp [M_cart]
-      rw [catFunctor_comp_assoc (M.assoc A B C).toFun, catFunctor_comp_assoc (kappa M A _), hL1,
-        ← catFunctor_comp_assoc (kappa M A _), kappa_comp_proj2]
-      rw [catFunctor_comp_assoc (M.tensorMap (kappa M A B) _), catFunctor_comp_assoc (kappa M (cartProd A B) C), hR1,
-        ← catFunctor_comp_assoc (kappa M (cartProd A B) C), kappa_comp_proj1,
-        ← catFunctor_comp_assoc (M.tensorMap (kappa M A B) _), proj1_nat M (kappa M A B) (CatFunctor.id C),
-        catFunctor_comp_assoc, kappa_comp_proj2]
+      rw [qA (M.assoc A B C).toFun, qA (kappa M A _), hL1,
+        ← qA (kappa M A _), zf]
+      rw [qA (M.tensorMap (kappa M A B) _), qA (kappa M (cartProd A B) C), hR1,
+        ← qA (kappa M (cartProd A B) C), zg,
+        ← qA (M.tensorMap (kappa M A B) _), proj1_nat M (kappa M A B) (CatFunctor.id C),
+        qA, zf]
       -- LHS: M.assoc A B C ≫ proj2 M A (M.tensor B C) ≫ proj1 M B C
       -- RHS: proj1 M (M.tensor A B) C ≫ proj2 M A B
       dsimp [proj1, proj2]
-      simp only [catFunctor_comp_assoc]
-      rw [← catFunctor_comp_assoc (M.assoc A B C).toFun, ← M.tensorMap_id B C,
-        ← M.assoc_nat (toTerminal A) (CatFunctor.id B) (CatFunctor.id C),
-        catFunctor_comp_assoc, ← catFunctor_comp_assoc (M.assoc terminalCat B C).toFun,
+      simp only [qA]
+      rw [← qA (M.assoc A B C).toFun, ← M.tensorMap_id B C,
+        ← M.assoc_nat (qO A) (CatFunctor.id B) (CatFunctor.id C),
+        qA, ← qA (M.assoc terminalCat B C).toFun,
         lUnit1_tensor M B C,
-        ← catFunctor_comp_assoc (M.tensorMap (lUnit1 M B).toFun _),
-        ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp,
-        ← catFunctor_comp_assoc (M.tensorMap (M.tensorMap (toTerminal A) (CatFunctor.id B)) _),
-        ← M.tensorMap_comp, catFunctor_id_comp]
-      rw [← rUnit1_nat M (CatFunctor.comp (M.tensorMap (toTerminal A) (CatFunctor.id B)) (lUnit1 M B).toFun),
-        ← catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_comp_id]
+        ← qA (M.tensorMap (lUnit1 M B).toFun _),
+        ← M.tensorMap_comp, qC, qB,
+        ← qA (M.tensorMap (M.tensorMap (qO A) (CatFunctor.id B)) _),
+        ← M.tensorMap_comp, qB]
+      rw [← rUnit1_nat M (CatFunctor.comp (M.tensorMap (qO A) (CatFunctor.id B)) (lUnit1 M B).toFun),
+        ← qA, ← M.tensorMap_comp, qB, qC]
     · -- Projection to C
       have hL1 : CatFunctor.comp (cartMap (CatFunctor.id A) (kappa M B C))
-          (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj2 B C)) =
-          CatFunctor.comp (cartProj2 A (M.tensor B C)) (proj2 M B C) := rfl
+          (CatFunctor.comp (zE A (cartProd B C)) (zE B C)) =
+          CatFunctor.comp (zE A (M.tensor B C)) (proj2 M B C) := rfl
       have hR1 : CatFunctor.comp (cartAssoc A B C).toFun
-          (CatFunctor.comp (cartProj2 A (cartProd B C)) (cartProj2 B C)) =
-          cartProj2 (cartProd A B) C := rfl
+          (CatFunctor.comp (zE A (cartProd B C)) (zE B C)) =
+          zE (cartProd A B) C := rfl
       dsimp [M_cart]
-      rw [catFunctor_comp_assoc (M.assoc A B C).toFun, catFunctor_comp_assoc (kappa M A _), hL1,
-        ← catFunctor_comp_assoc (kappa M A _), kappa_comp_proj2]
-      rw [catFunctor_comp_assoc (M.tensorMap (kappa M A B) _), catFunctor_comp_assoc (kappa M (cartProd A B) C), hR1,
-        kappa_comp_proj2, proj2_nat M (kappa M A B) (CatFunctor.id C), catFunctor_comp_id]
+      rw [qA (M.assoc A B C).toFun, qA (kappa M A _), hL1,
+        ← qA (kappa M A _), zf]
+      rw [qA (M.tensorMap (kappa M A B) _), qA (kappa M (cartProd A B) C), hR1,
+        zf, proj2_nat M (kappa M A B) (CatFunctor.id C), qC]
       -- LHS: M.assoc A B C ≫ proj2 M A (M.tensor B C) ≫ proj2 M B C
       -- RHS: proj2 M (M.tensor A B) C
       dsimp [proj2]
-      have hterm : toTerminal (M.tensor A B) =
-          CatFunctor.comp (M.tensorMap (toTerminal A) (toTerminal B)) (rUnit1 M terminalCat).toFun :=
-        toTerminal_unique _
-      rw [hterm, ← catFunctor_id_comp (CatFunctor.id C), M.tensorMap_comp,
-        catFunctor_comp_assoc, ← triangle1 M terminalCat C,
-        ← catFunctor_comp_assoc (M.tensorMap (M.tensorMap (toTerminal A) (toTerminal B)) _),
-        M.assoc_nat (toTerminal A) (toTerminal B) (CatFunctor.id C),
-        catFunctor_comp_assoc, catFunctor_comp_assoc]
+      have hterm : qO (M.tensor A B) =
+          CatFunctor.comp (M.tensorMap (qO A) (qO B)) (rUnit1 M terminalCat).toFun :=
+        qK _
+      rw [hterm, ← qB (CatFunctor.id C), M.tensorMap_comp,
+        qA, ← triangle1 M terminalCat C,
+        ← qA (M.tensorMap (M.tensorMap (qO A) (qO B)) _),
+        M.assoc_nat (qO A) (qO B) (CatFunctor.id C),
+        qA, qA]
       congr 1
-      rw [catFunctor_id_comp,
-        ← lUnit1_nat M (CatFunctor.comp (M.tensorMap (toTerminal B) (CatFunctor.id C)) (lUnit1 M C).toFun),
-        ← catFunctor_comp_assoc (M.tensorMap (toTerminal A) _),
-        ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp,
-        ← catFunctor_comp_assoc (M.tensorMap (toTerminal A) _),
-        ← M.tensorMap_comp, catFunctor_comp_id]
+      rw [qB,
+        ← lUnit1_nat M (CatFunctor.comp (M.tensorMap (qO B) (CatFunctor.id C)) (lUnit1 M C).toFun),
+        ← qA (M.tensorMap (qO A) _),
+        ← M.tensorMap_comp, qC, qB,
+        ← qA (M.tensorMap (qO A) _),
+        ← M.tensorMap_comp, qC]
   leftUnitor_coh A := by
-    rw [kappaIso_toFun]
+    rw [zU]
     change CatFunctor.comp (M.tensorMap (unitIsoTerminal M).toFun (CatFunctor.id A))
-        (CatFunctor.comp (kappa M terminalCat A) (cartProj2 terminalCat A)) =
+        (CatFunctor.comp (kappa M terminalCat A) (zE terminalCat A)) =
       (M.leftUnitor A).toFun
-    rw [kappa_comp_proj2]
-    dsimp [proj2, lUnit1, catIsoTrans, tensorMapIso, catIsoSymm, catIsoRefl]
-    rw [show toTerminal terminalCat = CatFunctor.id terminalCat from toTerminal_unique _,
-      M.tensorMap_id, catFunctor_id_comp, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-      (unitIsoTerminal M).left_inv, catFunctor_id_comp, M.tensorMap_id, catFunctor_id_comp]
+    rw [zf]
+    dsimp [proj2, lUnit1, qM, ql, qL, qv]
+    rw [show qO terminalCat = CatFunctor.id terminalCat from qK _,
+      M.tensorMap_id, qB, ← qA, ← M.tensorMap_comp,
+      (unitIsoTerminal M).left_inv, qB, M.tensorMap_id, qB]
   rightUnitor_coh A := by
-    rw [kappaIso_toFun]
+    rw [zU]
     change CatFunctor.comp (M.tensorMap (CatFunctor.id A) (unitIsoTerminal M).toFun)
-        (CatFunctor.comp (kappa M A terminalCat) (cartProj1 A terminalCat)) =
+        (CatFunctor.comp (kappa M A terminalCat) (zO A terminalCat)) =
       (M.rightUnitor A).toFun
-    rw [kappa_comp_proj1]
-    dsimp [proj1, rUnit1, catIsoTrans, tensorMapIso, catIsoSymm, catIsoRefl]
-    rw [show toTerminal terminalCat = CatFunctor.id terminalCat from toTerminal_unique _,
-      M.tensorMap_id, catFunctor_id_comp, ← catFunctor_comp_assoc, ← M.tensorMap_comp,
-      (unitIsoTerminal M).left_inv, catFunctor_id_comp, M.tensorMap_id, catFunctor_id_comp]
+    rw [zg]
+    dsimp [proj1, rUnit1, qM, ql, qL, qv]
+    rw [show qO terminalCat = CatFunctor.id terminalCat from qK _,
+      M.tensorMap_id, qB, ← qA, ← M.tensorMap_comp,
+      (unitIsoTerminal M).left_inv, qB, M.tensorMap_id, qB]
 
 /-! ### Case 2: Non-commutative `2 ⊗ 2` gives `StrongMonoidalIsoId M M_funny` -/
 
@@ -4672,21 +4672,21 @@ noncomputable def theta22InvMap (M : MonoidalBiclosedCat)
   | false, true,  false, true,  _ => (funnyProd arrowCat arrowCat).id (false, true)
   | true,  false, true,  false, _ => (funnyProd arrowCat arrowCat).id (true, false)
   | true,  true,  true,  true,  _ => (funnyProd arrowCat arrowCat).id (true, true)
-  | false, false, true,  false, _ => funnyLeftStep (A := arrowCat) (B := arrowCat) arrowHom01 false
-  | false, true,  true,  true,  _ => funnyLeftStep (A := arrowCat) (B := arrowCat) arrowHom01 true
-  | false, false, false, true,  _ => funnyRightStep (A := arrowCat) (B := arrowCat) false arrowHom01
-  | true,  false, true,  true,  _ => funnyRightStep (A := arrowCat) (B := arrowCat) true arrowHom01
+  | false, false, true,  false, _ => qE (A := arrowCat) (B := arrowCat) arrowHom01 false
+  | false, true,  true,  true,  _ => qE (A := arrowCat) (B := arrowCat) arrowHom01 true
+  | false, false, false, true,  _ => qD (A := arrowCat) (B := arrowCat) false arrowHom01
+  | true,  false, true,  true,  _ => qD (A := arrowCat) (B := arrowCat) true arrowHom01
   | false, false, true,  true,  f =>
       open Classical in
       if f = (M.tensor arrowCat arrowCat).comp
           ((embL M arrowCat arrowCat false).map arrowHom01)
           (embRMap M arrowCat arrowCat true arrowHom01)
       then (funnyProd arrowCat arrowCat).comp
-             (funnyLeftStep (A := arrowCat) (B := arrowCat) arrowHom01 false)
-             (funnyRightStep (A := arrowCat) (B := arrowCat) true arrowHom01)
+             (qE (A := arrowCat) (B := arrowCat) arrowHom01 false)
+             (qD (A := arrowCat) (B := arrowCat) true arrowHom01)
       else (funnyProd arrowCat arrowCat).comp
-             (funnyRightStep (A := arrowCat) (B := arrowCat) false arrowHom01)
-             (funnyLeftStep (A := arrowCat) (B := arrowCat) arrowHom01 true)
+             (qD (A := arrowCat) (B := arrowCat) false arrowHom01)
+             (qE (A := arrowCat) (B := arrowCat) arrowHom01 true)
   | true,  b₁, false, b₂, f =>
       False.elim (by
         have h := (rightSlice M).hom_mono f
@@ -4696,7 +4696,7 @@ noncomputable def theta22InvMap (M : MonoidalBiclosedCat)
         have h := (rightSlice M).hom_mono f
         exact Bool.noConfusion (h.2 rfl))
 
-lemma theta22InvMap_id (M : MonoidalBiclosedCat) (a b : Bool) :
+lemma zZ (M : MonoidalBiclosedCat) (a b : Bool) :
     theta22InvMap M ((M.tensor arrowCat arrowCat).id (pt M arrowCat arrowCat a b)) =
       (funnyProd arrowCat arrowCat).id (a, b) := by
   cases a <;> cases b <;> rfl
@@ -4719,10 +4719,10 @@ lemma theta22InvMap_comp (M : MonoidalBiclosedCat)
     | exact False.elim (Bool.noConfusion (((rightSlice M).hom_mono f).2 rfl))
     | exact False.elim (Bool.noConfusion (((rightSlice M).hom_mono g).1 rfl))
     | exact False.elim (Bool.noConfusion (((rightSlice M).hom_mono g).2 rfl))
-    | (rw [tensor22_endo M _ _ f, (M.tensor arrowCat arrowCat).id_comp]; erw [theta22InvMap_id, (funnyProd arrowCat arrowCat).id_comp]; try (rw [tensor22_endo M _ _ g]; erw [theta22InvMap_id]))
-    | (rw [tensor22_endo M _ _ g, (M.tensor arrowCat arrowCat).comp_id]; erw [theta22InvMap_id, (funnyProd arrowCat arrowCat).comp_id])
-    | (dsimp [theta22InvMap]; rw [tensor22_horiz M false f, tensor22_vert M true g]; erw [if_pos rfl])
-    | (dsimp [theta22InvMap]; rw [tensor22_vert M false f, tensor22_horiz M true g]; erw [if_neg hncomm.symm])
+    | (rw [zw M _ _ f, (M.tensor arrowCat arrowCat).id_comp]; erw [zZ, (funnyProd arrowCat arrowCat).id_comp]; try (rw [zw M _ _ g]; erw [zZ]))
+    | (rw [zw M _ _ g, (M.tensor arrowCat arrowCat).comp_id]; erw [zZ, (funnyProd arrowCat arrowCat).comp_id])
+    | (dsimp [theta22InvMap]; rw [zd M false f, tensor22_vert M true g]; erw [if_pos rfl])
+    | (dsimp [theta22InvMap]; rw [tensor22_vert M false f, zd M true g]; erw [if_neg hncomm.symm])
 
 noncomputable def theta22Inv (M : MonoidalBiclosedCat)
     (hncomm : (M.tensor arrowCat arrowCat).comp
@@ -4733,12 +4733,12 @@ noncomputable def theta22Inv (M : MonoidalBiclosedCat)
         ((embL M arrowCat arrowCat true).map arrowHom01)) :
     CatFunctor (M.tensor arrowCat arrowCat) (funnyProd arrowCat arrowCat) where
   obj x := ((proj1 M arrowCat arrowCat).obj x, (proj2 M arrowCat arrowCat).obj x)
-  map {x y} f := theta22InvMap M (homCast (tensor22_obj_eq_pt M x) (tensor22_obj_eq_pt M y) f)
+  map {x y} f := theta22InvMap M (homCast (qQ M x) (qQ M y) f)
   map_id x := by
     rw [homCast_id]
-    exact theta22InvMap_id M _ _
+    exact zZ M _ _
   map_comp {x y z} f g := by
-    rw [homCast_comp (tensor22_obj_eq_pt M x) (tensor22_obj_eq_pt M y) (tensor22_obj_eq_pt M z)]
+    rw [zu (qQ M x) (qQ M y) (qQ M z)]
     exact theta22InvMap_comp M hncomm _ _
 
 lemma theta22_iso (M : MonoidalBiclosedCat)
@@ -4754,27 +4754,27 @@ lemma theta22_iso (M : MonoidalBiclosedCat)
     toFun := theta M arrowCat arrowCat
     invFun := theta22Inv M hncomm
     left_inv := by
-      apply funnyFunctor_ext
+      apply qU
       · funext ⟨a, b⟩
-        exact Prod.ext (proj1_pt M arrowCat arrowCat a b) (proj2_pt M arrowCat arrowCat a b)
+        exact Prod.ext (zl M arrowCat arrowCat a b) (zk M arrowCat arrowCat a b)
       · intro a₁ a₂ f b
         change HEq (theta22InvMap M
-            (homCast (tensor22_obj_eq_pt M _) (tensor22_obj_eq_pt M _)
-              ((theta M arrowCat arrowCat).map (funnyLeftStep f b))))
-          (funnyLeftStep f b)
+            (homCast (qQ M _) (qQ M _)
+              ((theta M arrowCat arrowCat).map (qE f b))))
+          (qE f b)
         have h1 : HEq (theta22InvMap M
-            (homCast (tensor22_obj_eq_pt M _) (tensor22_obj_eq_pt M _)
-              ((theta M arrowCat arrowCat).map (funnyLeftStep f b))))
+            (homCast (qQ M _) (qQ M _)
+              ((theta M arrowCat arrowCat).map (qE f b))))
             (theta22InvMap M
               (homCast rfl rfl ((embL M arrowCat arrowCat b).map f))) := by
           have hp1 : (proj1 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a₁ b) = a₁ :=
-            proj1_pt M arrowCat arrowCat a₁ b
+            zl M arrowCat arrowCat a₁ b
           have hp2 : (proj2 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a₁ b) = b :=
-            proj2_pt M arrowCat arrowCat a₁ b
+            zk M arrowCat arrowCat a₁ b
           have hq1 : (proj1 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a₂ b) = a₂ :=
-            proj1_pt M arrowCat arrowCat a₂ b
+            zl M arrowCat arrowCat a₂ b
           have hq2 : (proj2 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a₂ b) = b :=
-            proj2_pt M arrowCat arrowCat a₂ b
+            zk M arrowCat arrowCat a₂ b
           have hgen : ∀ {x₁ y₁ x₂ y₂ : Bool} (hx1 : x₁ = a₁) (hy1 : y₁ = b)
               (hx2 : x₂ = a₂) (hy2 : y₂ = b)
               (u : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat x₁ y₁) (pt M arrowCat arrowCat x₂ y₂))
@@ -4784,31 +4784,31 @@ lemma theta22_iso (M : MonoidalBiclosedCat)
             subst hx1; subst hy1; subst hx2; subst hy2
             rw [eq_of_heq huv]
           apply hgen hp1 hp2 hq1 hq2
-          exact (homCast_heq _ _ _).trans (heq_of_eq (theta_left M arrowCat arrowCat f b))
+          exact (qY _ _ _).trans (heq_of_eq (zH M arrowCat arrowCat f b))
         refine h1.trans (heq_of_eq ?_)
         dsimp [homCast]
         cases a₁ <;> cases a₂ <;> cases b
         all_goals first
-          | exact False.elim (arrowHom_false_of_true_false f)
-          | (have hf : f = arrowCat.id _ := arrowHom_subsingleton _ _; rw [hf]; erw [(embL _ _ _ _).map_id, theta22InvMap_id]; exact (Quot.sound (FunnyRel.id_left _ _)).symm)
-          | (have hf : f = arrowHom01 := arrowHom_subsingleton _ _; rw [hf]; dsimp [theta22InvMap])
+          | exact False.elim (qT f)
+          | (have hf : f = arrowCat.id _ := qw _ _; rw [hf]; erw [(embL _ _ _ _).map_id, zZ]; exact (Quot.sound (FunnyRel.id_left _ _)).symm)
+          | (have hf : f = arrowHom01 := qw _ _; rw [hf]; dsimp [theta22InvMap])
       · intro a b₁ b₂ g
         change HEq (theta22InvMap M
-            (homCast (tensor22_obj_eq_pt M _) (tensor22_obj_eq_pt M _)
-              ((theta M arrowCat arrowCat).map (funnyRightStep a g))))
-          (funnyRightStep a g)
+            (homCast (qQ M _) (qQ M _)
+              ((theta M arrowCat arrowCat).map (qD a g))))
+          (qD a g)
         have h1 : HEq (theta22InvMap M
-            (homCast (tensor22_obj_eq_pt M _) (tensor22_obj_eq_pt M _)
-              ((theta M arrowCat arrowCat).map (funnyRightStep a g))))
+            (homCast (qQ M _) (qQ M _)
+              ((theta M arrowCat arrowCat).map (qD a g))))
             (theta22InvMap M (embRMap M arrowCat arrowCat a g)) := by
           have hp1 : (proj1 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a b₁) = a :=
-            proj1_pt M arrowCat arrowCat a b₁
+            zl M arrowCat arrowCat a b₁
           have hp2 : (proj2 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a b₁) = b₁ :=
-            proj2_pt M arrowCat arrowCat a b₁
+            zk M arrowCat arrowCat a b₁
           have hq1 : (proj1 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a b₂) = a :=
-            proj1_pt M arrowCat arrowCat a b₂
+            zl M arrowCat arrowCat a b₂
           have hq2 : (proj2 M arrowCat arrowCat).obj (pt M arrowCat arrowCat a b₂) = b₂ :=
-            proj2_pt M arrowCat arrowCat a b₂
+            zk M arrowCat arrowCat a b₂
           have hgen : ∀ {x₁ y₁ x₂ y₂ : Bool} (hx1 : x₁ = a) (hy1 : y₁ = b₁)
               (hx2 : x₂ = a) (hy2 : y₂ = b₂)
               (u : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat x₁ y₁) (pt M arrowCat arrowCat x₂ y₂))
@@ -4818,27 +4818,27 @@ lemma theta22_iso (M : MonoidalBiclosedCat)
             subst hx1; subst hy1; subst hx2; subst hy2
             rw [eq_of_heq huv]
           apply hgen hp1 hp2 hq1 hq2
-          exact (homCast_heq _ _ _).trans (heq_of_eq (theta_right M arrowCat arrowCat a g))
+          exact (qY _ _ _).trans (heq_of_eq (qx M arrowCat arrowCat a g))
         refine h1.trans (heq_of_eq ?_)
         cases a <;> cases b₁ <;> cases b₂
         all_goals first
-          | exact False.elim (arrowHom_false_of_true_false g)
-          | (have hg : g = arrowCat.id _ := arrowHom_subsingleton _ _; rw [hg]; erw [embRMap_id, theta22InvMap_id]; exact (Quot.sound (FunnyRel.id_right _ _)).symm)
-          | (have hg : g = arrowHom01 := arrowHom_subsingleton _ _; rw [hg]; dsimp [theta22InvMap])
+          | exact False.elim (qT g)
+          | (have hg : g = arrowCat.id _ := qw _ _; rw [hg]; erw [embRMap_id, zZ]; exact (Quot.sound (FunnyRel.id_right _ _)).symm)
+          | (have hg : g = arrowHom01 := qw _ _; rw [hg]; dsimp [theta22InvMap])
     right_inv := by
       apply CatFunctor.ext
       · funext x
-        exact (tensor22_obj_eq_pt M x).symm
+        exact (qQ M x).symm
       · intro x y f
-        have hx := tensor22_obj_eq_pt M x
-        have hy := tensor22_obj_eq_pt M y
+        have hx := qQ M x
+        have hy := qQ M y
         let a₁ : Bool := (proj1 M arrowCat arrowCat).obj x
         let b₁ : Bool := (proj2 M arrowCat arrowCat).obj x
         let a₂ : Bool := (proj1 M arrowCat arrowCat).obj y
         let b₂ : Bool := (proj2 M arrowCat arrowCat).obj y
         let f' : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat a₁ b₁) (pt M arrowCat arrowCat a₂ b₂) :=
           homCast hx hy f
-        have hf' : HEq f' f := homCast_heq hx hy f
+        have hf' : HEq f' f := qY hx hy f
         have hgen : ∀ (u₁ v₁ u₂ v₂ : Bool)
             (g : (M.tensor arrowCat arrowCat).Hom (pt M arrowCat arrowCat u₁ v₁) (pt M arrowCat arrowCat u₂ v₂)),
             (theta M arrowCat arrowCat).map (theta22InvMap M g) = g := by
@@ -4847,15 +4847,15 @@ lemma theta22_iso (M : MonoidalBiclosedCat)
           all_goals first
             | exact False.elim (Bool.noConfusion (((rightSlice M).hom_mono g).1 rfl))
             | exact False.elim (Bool.noConfusion (((rightSlice M).hom_mono g).2 rfl))
-            | (dsimp [theta22InvMap]; erw [(theta M arrowCat arrowCat).map_id]; exact (tensor22_endo M _ _ g).symm)
-            | (dsimp [theta22InvMap]; erw [theta_left M arrowCat arrowCat]; exact (tensor22_horiz M _ g).symm)
-            | (dsimp [theta22InvMap]; erw [theta_right M arrowCat arrowCat]; exact (tensor22_vert M _ g).symm)
+            | (dsimp [theta22InvMap]; erw [(theta M arrowCat arrowCat).map_id]; exact (zw M _ _ g).symm)
+            | (dsimp [theta22InvMap]; erw [zH M arrowCat arrowCat]; exact (zd M _ g).symm)
+            | (dsimp [theta22InvMap]; erw [qx M arrowCat arrowCat]; exact (tensor22_vert M _ g).symm)
             | (dsimp [theta22InvMap]
                rcases tensor22_diag M g with h | h
                · erw [if_pos h, (theta M arrowCat arrowCat).map_comp,
-                   theta_left M arrowCat arrowCat, theta_right M arrowCat arrowCat, h]; rfl
+                   zH M arrowCat arrowCat, qx M arrowCat arrowCat, h]; rfl
                · erw [if_neg (by rw [h]; exact hncomm.symm), (theta M arrowCat arrowCat).map_comp,
-                   theta_right M arrowCat arrowCat, theta_left M arrowCat arrowCat, h]; rfl)
+                   qx M arrowCat arrowCat, zH M arrowCat arrowCat, h]; rfl)
         have hgoal : (theta M arrowCat arrowCat).map (theta22InvMap M f') = f' :=
           hgen a₁ b₁ a₂ b₂ f'
         exact (heq_of_eq hgoal).trans hf'
@@ -4875,13 +4875,13 @@ lemma theta_iso_all (M : MonoidalBiclosedCat)
         (LeftAdjointEndo.ofRightTensor M arrowCat) :=
       { app := fun A => theta M A arrowCat
         nat := fun f => theta_nat M f (CatFunctor.id arrowCat) }
-    exact natIso_of_terminal_arrow η (theta_terminal_left M arrowCat) (theta22_iso M hncomm)
+    exact zF η (theta_terminal_left M arrowCat) (theta22_iso M hncomm)
   intro A
   let η : LeftAdjointNat (LeftAdjointEndo.ofLeftTensor M_funny A)
       (LeftAdjointEndo.ofLeftTensor M A) :=
     { app := fun B => theta M A B
       nat := fun g => theta_nat M (CatFunctor.id A) g }
-  exact natIso_of_terminal_arrow η (theta_terminal_right M A) (hB2 A)
+  exact zF η (theta_terminal_right M A) (hB2 A)
 
 noncomputable def thetaIso (M : MonoidalBiclosedCat)
     (hncomm : (M.tensor arrowCat arrowCat).comp
@@ -4893,7 +4893,7 @@ noncomputable def thetaIso (M : MonoidalBiclosedCat)
     (A B : SmallCat) : CatIso (funnyProd A B) (M.tensor A B) :=
   Classical.choose (theta_iso_all M hncomm A B)
 
-lemma thetaIso_toFun (M : MonoidalBiclosedCat)
+lemma zT (M : MonoidalBiclosedCat)
     (hncomm : (M.tensor arrowCat arrowCat).comp
         ((embL M arrowCat arrowCat false).map arrowHom01)
         (embRMap M arrowCat arrowCat true arrowHom01) ≠
@@ -4907,169 +4907,169 @@ lemma embL_embL_assoc (M : MonoidalBiclosedCat) (A B C : SmallCat) (b : B.Obj) (
     CatFunctor.comp (embL M A B b) (CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun) =
     embL M A (M.tensor B C) (pt M B C b c) := by
   dsimp [embL]
-  simp only [catFunctor_comp_assoc]
-  have hr : CatFunctor.comp (M.tensorMap (CatFunctor.id A) (constObj B b))
+  simp only [qA]
+  have hr : CatFunctor.comp (M.tensorMap (CatFunctor.id A) (qF B b))
         (CatFunctor.comp (rUnit1 M (M.tensor A B)).invFun
-          (M.tensorMap (CatFunctor.id (M.tensor A B)) (constObj C c))) =
+          (M.tensorMap (CatFunctor.id (M.tensor A B)) (qF C c))) =
       CatFunctor.comp (rUnit1 M (M.tensor A terminalCat)).invFun
-        (M.tensorMap (M.tensorMap (CatFunctor.id A) (constObj B b)) (constObj C c)) := by
-    rw [← catFunctor_comp_assoc (M.tensorMap (CatFunctor.id A) (constObj B b)),
-      rUnit1_inv_nat M (M.tensorMap (CatFunctor.id A) (constObj B b)),
-      catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-  rw [← catFunctor_comp_assoc (M.tensorMap (CatFunctor.id A) (constObj B b)),
-    ← catFunctor_comp_assoc (CatFunctor.comp (M.tensorMap (CatFunctor.id A) (constObj B b)) _),
-    catFunctor_comp_assoc (M.tensorMap (CatFunctor.id A) (constObj B b)), hr,
-    catFunctor_comp_assoc (rUnit1 M (M.tensor A terminalCat)).invFun,
-    M.assoc_nat (CatFunctor.id A) (constObj B b) (constObj C c)]
+        (M.tensorMap (M.tensorMap (CatFunctor.id A) (qF B b)) (qF C c)) := by
+    rw [← qA (M.tensorMap (CatFunctor.id A) (qF B b)),
+      zM M (M.tensorMap (CatFunctor.id A) (qF B b)),
+      qA, ← M.tensorMap_comp, qC, qB]
+  rw [← qA (M.tensorMap (CatFunctor.id A) (qF B b)),
+    ← qA (CatFunctor.comp (M.tensorMap (CatFunctor.id A) (qF B b)) _),
+    qA (M.tensorMap (CatFunctor.id A) (qF B b)), hr,
+    qA (rUnit1 M (M.tensor A terminalCat)).invFun,
+    M.assoc_nat (CatFunctor.id A) (qF B b) (qF C c)]
   have hmid : CatFunctor.comp (rUnit1 M A).invFun
       (CatFunctor.comp (rUnit1 M (M.tensor A terminalCat)).invFun
         (M.assoc A terminalCat terminalCat).toFun) =
       CatFunctor.comp (rUnit1 M A).invFun
         (M.tensorMap (CatFunctor.id A) (rUnit1 M terminalCat).invFun) := by
-    apply catIso_cancel_right (tensorMapIso M (catIsoRefl A) (rUnit1 M terminalCat))
-    dsimp [tensorMapIso, catIsoRefl]
-    rw [catFunctor_comp_assoc, catFunctor_comp_assoc, rUnit1_tensor M A terminalCat,
-      (rUnit1 M (M.tensor A terminalCat)).right_inv, catFunctor_comp_id,
-      catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp,
-      (rUnit1 M terminalCat).right_inv, M.tensorMap_id, catFunctor_comp_id]
-  rw [← catFunctor_comp_assoc (rUnit1 M (M.tensor A terminalCat)).invFun,
-    ← catFunctor_comp_assoc (rUnit1 M A).invFun, hmid,
-    catFunctor_comp_assoc (rUnit1 M A).invFun, ← M.tensorMap_comp, catFunctor_id_comp]
+    apply qN (ql M (qv A) (rUnit1 M terminalCat))
+    dsimp [ql, qv]
+    rw [qA, qA, rUnit1_tensor M A terminalCat,
+      (rUnit1 M (M.tensor A terminalCat)).right_inv, qC,
+      qA, ← M.tensorMap_comp, qB,
+      (rUnit1 M terminalCat).right_inv, M.tensorMap_id, qC]
+  rw [← qA (rUnit1 M (M.tensor A terminalCat)).invFun,
+    ← qA (rUnit1 M A).invFun, hmid,
+    qA (rUnit1 M A).invFun, ← M.tensorMap_comp, qB]
   congr 2
   apply CatFunctor.ext
   · funext ⟨⟩
-    dsimp [CatFunctor.comp, constObj, pt, embL]
-    rw [← lUnit1_inv_eq_rUnit1_inv_terminal M]
-    have h1 := catFunctor_obj_eq (rUnit1_inv_nat M (constObj B b)) PUnit.unit
+    dsimp [CatFunctor.comp, qF, pt, embL]
+    rw [← qm M]
+    have h1 := qG (zM M (qF B b)) PUnit.unit
     -- Actually `constObj (M.tensor B C) (pt M B C b c)` sends `()` to `pt M B C b c`!
-    dsimp [CatFunctor.comp, constObj] at h1
-    rw [lUnit1_inv_eq_rUnit1_inv_terminal M]
-    have h2 : (M.tensorMap (constObj B b) (constObj C c)).obj ((rUnit1 M terminalCat).invFun.obj PUnit.unit) =
-        (M.tensorMap (CatFunctor.id B) (constObj C c)).obj ((rUnit1 M B).invFun.obj b) := by
-      have hn : CatFunctor.comp (constObj B b) (CatFunctor.comp (rUnit1 M B).invFun
-          (M.tensorMap (CatFunctor.id B) (constObj C c))) =
-          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj B b) (constObj C c)) := by
-        rw [← catFunctor_comp_assoc (constObj B b), rUnit1_inv_nat M (constObj B b),
-          catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-      exact (catFunctor_obj_eq hn PUnit.unit).symm
+    dsimp [CatFunctor.comp, qF] at h1
+    rw [qm M]
+    have h2 : (M.tensorMap (qF B b) (qF C c)).obj ((rUnit1 M terminalCat).invFun.obj PUnit.unit) =
+        (M.tensorMap (CatFunctor.id B) (qF C c)).obj ((rUnit1 M B).invFun.obj b) := by
+      have hn : CatFunctor.comp (qF B b) (CatFunctor.comp (rUnit1 M B).invFun
+          (M.tensorMap (CatFunctor.id B) (qF C c))) =
+          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF B b) (qF C c)) := by
+        rw [← qA (qF B b), zM M (qF B b),
+          qA, ← M.tensorMap_comp, qC, qB]
+      exact (qG hn PUnit.unit).symm
     exact h2
   · intro ⟨⟩ ⟨⟩ ⟨⟩
     have h1 : ∀ {x y : (M.tensor B C).Obj} (h : x = y), HEq ((M.tensor B C).id x) ((M.tensor B C).id y) :=
       fun h => by cases h; exact HEq.rfl
     have h2 : ((CatFunctor.comp (rUnit1 M terminalCat).invFun
-        (M.tensorMap (constObj B b) (constObj C c))).map (terminalCat.id PUnit.unit)) =
+        (M.tensorMap (qF B b) (qF C c))).map (terminalCat.id PUnit.unit)) =
         (M.tensor B C).id _ :=
-      (CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj B b) (constObj C c))).map_id PUnit.unit
+      (CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF B b) (qF C c))).map_id PUnit.unit
     erw [h2]
     apply h1
-    have hn : CatFunctor.comp (constObj B b) (CatFunctor.comp (rUnit1 M B).invFun
-        (M.tensorMap (CatFunctor.id B) (constObj C c))) =
-        CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj B b) (constObj C c)) := by
-      rw [← catFunctor_comp_assoc (constObj B b), rUnit1_inv_nat M (constObj B b),
-        catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-    exact (catFunctor_obj_eq hn PUnit.unit).symm
+    have hn : CatFunctor.comp (qF B b) (CatFunctor.comp (rUnit1 M B).invFun
+        (M.tensorMap (CatFunctor.id B) (qF C c))) =
+        CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF B b) (qF C c)) := by
+      rw [← qA (qF B b), zM M (qF B b),
+        qA, ← M.tensorMap_comp, qC, qB]
+    exact (qG hn PUnit.unit).symm
 
 lemma embR_embL_assoc (M : MonoidalBiclosedCat) (A B C : SmallCat) (a : A.Obj) (c : C.Obj) :
     CatFunctor.comp (embR M A B a) (CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun) =
     CatFunctor.comp (embL M B C c) (embR M A (M.tensor B C) a) := by
   dsimp [embL, embR]
-  simp only [catFunctor_comp_assoc]
-  have h1 : CatFunctor.comp (M.tensorMap (constObj A a) (CatFunctor.id B))
+  simp only [qA]
+  have h1 : CatFunctor.comp (M.tensorMap (qF A a) (CatFunctor.id B))
         (CatFunctor.comp (rUnit1 M (M.tensor A B)).invFun
-          (M.tensorMap (CatFunctor.id (M.tensor A B)) (constObj C c))) =
+          (M.tensorMap (CatFunctor.id (M.tensor A B)) (qF C c))) =
       CatFunctor.comp (rUnit1 M (M.tensor terminalCat B)).invFun
-        (M.tensorMap (M.tensorMap (constObj A a) (CatFunctor.id B)) (constObj C c)) := by
-    rw [← catFunctor_comp_assoc (M.tensorMap (constObj A a) _),
-      rUnit1_inv_nat M (M.tensorMap (constObj A a) (CatFunctor.id B)),
-      catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-  rw [← catFunctor_comp_assoc (M.tensorMap (constObj A a) _),
-    ← catFunctor_comp_assoc (CatFunctor.comp (M.tensorMap (constObj A a) _) _),
-    catFunctor_comp_assoc (M.tensorMap (constObj A a) _), h1,
-    catFunctor_comp_assoc (rUnit1 M (M.tensor terminalCat B)).invFun,
-    M.assoc_nat (constObj A a) (CatFunctor.id B) (constObj C c)]
-  have h2 : CatFunctor.comp (M.tensorMap (CatFunctor.id B) (constObj C c))
+        (M.tensorMap (M.tensorMap (qF A a) (CatFunctor.id B)) (qF C c)) := by
+    rw [← qA (M.tensorMap (qF A a) _),
+      zM M (M.tensorMap (qF A a) (CatFunctor.id B)),
+      qA, ← M.tensorMap_comp, qC, qB]
+  rw [← qA (M.tensorMap (qF A a) _),
+    ← qA (CatFunctor.comp (M.tensorMap (qF A a) _) _),
+    qA (M.tensorMap (qF A a) _), h1,
+    qA (rUnit1 M (M.tensor terminalCat B)).invFun,
+    M.assoc_nat (qF A a) (CatFunctor.id B) (qF C c)]
+  have h2 : CatFunctor.comp (M.tensorMap (CatFunctor.id B) (qF C c))
         (CatFunctor.comp (lUnit1 M (M.tensor B C)).invFun
-          (M.tensorMap (constObj A a) (CatFunctor.id (M.tensor B C)))) =
+          (M.tensorMap (qF A a) (CatFunctor.id (M.tensor B C)))) =
       CatFunctor.comp (lUnit1 M (M.tensor B terminalCat)).invFun
-        (M.tensorMap (constObj A a) (M.tensorMap (CatFunctor.id B) (constObj C c))) := by
-    rw [← catFunctor_comp_assoc (M.tensorMap (CatFunctor.id B) _),
-      lUnit1_inv_nat M (M.tensorMap (CatFunctor.id B) (constObj C c)),
-      catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_comp_id]
+        (M.tensorMap (qF A a) (M.tensorMap (CatFunctor.id B) (qF C c))) := by
+    rw [← qA (M.tensorMap (CatFunctor.id B) _),
+      lUnit1_inv_nat M (M.tensorMap (CatFunctor.id B) (qF C c)),
+      qA, ← M.tensorMap_comp, qB, qC]
   rw [h2]
-  rw [← catFunctor_comp_assoc (rUnit1 M (M.tensor terminalCat B)).invFun,
-    ← catFunctor_comp_assoc (lUnit1 M B).invFun,
-    ← catFunctor_comp_assoc (rUnit1 M B).invFun]
+  rw [← qA (rUnit1 M (M.tensor terminalCat B)).invFun,
+    ← qA (lUnit1 M B).invFun,
+    ← qA (rUnit1 M B).invFun]
   congr 1
   -- Need: (lUnit1 B).inv ≫ (rUnit1 (1⊗B)).inv ≫ assoc 1 B 1 = (rUnit1 B).inv ≫ (lUnit1 (B⊗1)).inv
-  apply catIso_cancel_right (lUnit1 M (M.tensor B terminalCat))
-  apply catIso_cancel_right (rUnit1 M B)
-  simp only [catFunctor_comp_assoc]
-  rw [← catFunctor_comp_assoc (lUnit1 M (M.tensor B terminalCat)).invFun,
-    (lUnit1 M (M.tensor B terminalCat)).right_inv, catFunctor_id_comp, (rUnit1 M B).right_inv]
-  rw [← catFunctor_comp_assoc (M.assoc terminalCat B terminalCat).toFun,
+  apply qN (lUnit1 M (M.tensor B terminalCat))
+  apply qN (rUnit1 M B)
+  simp only [qA]
+  rw [← qA (lUnit1 M (M.tensor B terminalCat)).invFun,
+    (lUnit1 M (M.tensor B terminalCat)).right_inv, qB, (rUnit1 M B).right_inv]
+  rw [← qA (M.assoc terminalCat B terminalCat).toFun,
     lUnit1_tensor M B terminalCat, rUnit1_nat M (lUnit1 M B).toFun,
-    ← catFunctor_comp_assoc (rUnit1 M (M.tensor terminalCat B)).invFun,
-    (rUnit1 M (M.tensor terminalCat B)).right_inv, catFunctor_id_comp, (lUnit1 M B).right_inv]
+    ← qA (rUnit1 M (M.tensor terminalCat B)).invFun,
+    (rUnit1 M (M.tensor terminalCat B)).right_inv, qB, (lUnit1 M B).right_inv]
 
 lemma embR_embR_assoc (M : MonoidalBiclosedCat) (A B C : SmallCat) (a : A.Obj) (b : B.Obj) :
     CatFunctor.comp (embR M (M.tensor A B) C (pt M A B a b)) (M.assoc A B C).toFun =
     CatFunctor.comp (embR M B C b) (embR M A (M.tensor B C) a) := by
   dsimp [embR]
-  simp only [catFunctor_comp_assoc]
-  have h1 : CatFunctor.comp (M.tensorMap (constObj B b) (CatFunctor.id C))
+  simp only [qA]
+  have h1 : CatFunctor.comp (M.tensorMap (qF B b) (CatFunctor.id C))
         (CatFunctor.comp (lUnit1 M (M.tensor B C)).invFun
-          (M.tensorMap (constObj A a) (CatFunctor.id (M.tensor B C)))) =
+          (M.tensorMap (qF A a) (CatFunctor.id (M.tensor B C)))) =
       CatFunctor.comp (lUnit1 M (M.tensor terminalCat C)).invFun
-        (M.tensorMap (constObj A a) (M.tensorMap (constObj B b) (CatFunctor.id C))) := by
-    rw [← catFunctor_comp_assoc (M.tensorMap (constObj B b) _),
-      lUnit1_inv_nat M (M.tensorMap (constObj B b) (CatFunctor.id C)),
-      catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_id_comp, catFunctor_comp_id]
+        (M.tensorMap (qF A a) (M.tensorMap (qF B b) (CatFunctor.id C))) := by
+    rw [← qA (M.tensorMap (qF B b) _),
+      lUnit1_inv_nat M (M.tensorMap (qF B b) (CatFunctor.id C)),
+      qA, ← M.tensorMap_comp, qB, qC]
   rw [h1]
-  have hpt : constObj (M.tensor A B) (pt M A B a b) =
-      CatFunctor.comp (lUnit1 M terminalCat).invFun (M.tensorMap (constObj A a) (constObj B b)) := by
+  have hpt : qF (M.tensor A B) (pt M A B a b) =
+      CatFunctor.comp (lUnit1 M terminalCat).invFun (M.tensorMap (qF A a) (qF B b)) := by
     apply CatFunctor.ext
     · funext ⟨⟩
-      dsimp [CatFunctor.comp, constObj, pt, embL]
-      rw [lUnit1_inv_eq_rUnit1_inv_terminal M]
-      have hn : CatFunctor.comp (constObj A a) (CatFunctor.comp (rUnit1 M A).invFun
-          (M.tensorMap (CatFunctor.id A) (constObj B b))) =
-          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj A a) (constObj B b)) := by
-        rw [← catFunctor_comp_assoc (constObj A a), rUnit1_inv_nat M (constObj A a),
-          catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-      exact catFunctor_obj_eq hn PUnit.unit
+      dsimp [CatFunctor.comp, qF, pt, embL]
+      rw [qm M]
+      have hn : CatFunctor.comp (qF A a) (CatFunctor.comp (rUnit1 M A).invFun
+          (M.tensorMap (CatFunctor.id A) (qF B b))) =
+          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF A a) (qF B b)) := by
+        rw [← qA (qF A a), zM M (qF A a),
+          qA, ← M.tensorMap_comp, qC, qB]
+      exact qG hn PUnit.unit
     · intro ⟨⟩ ⟨⟩ ⟨⟩
       have h2 := (CatFunctor.comp (lUnit1 M terminalCat).invFun
-        (M.tensorMap (constObj A a) (constObj B b))).map_id PUnit.unit
+        (M.tensorMap (qF A a) (qF B b))).map_id PUnit.unit
       erw [h2]
       have h3 : ∀ {x y : (M.tensor A B).Obj} (h : x = y), HEq ((M.tensor A B).id x) ((M.tensor A B).id y) :=
         fun h => by cases h; exact HEq.rfl
       apply h3
-      dsimp [CatFunctor.comp, constObj, pt, embL]
-      rw [lUnit1_inv_eq_rUnit1_inv_terminal M]
-      have hn : CatFunctor.comp (constObj A a) (CatFunctor.comp (rUnit1 M A).invFun
-          (M.tensorMap (CatFunctor.id A) (constObj B b))) =
-          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (constObj A a) (constObj B b)) := by
-        rw [← catFunctor_comp_assoc (constObj A a), rUnit1_inv_nat M (constObj A a),
-          catFunctor_comp_assoc, ← M.tensorMap_comp, catFunctor_comp_id, catFunctor_id_comp]
-      exact catFunctor_obj_eq hn PUnit.unit
-  rw [hpt, ← catFunctor_id_comp (CatFunctor.id C), M.tensorMap_comp,
-    catFunctor_comp_assoc (M.tensorMap (lUnit1 M terminalCat).invFun _),
-    M.assoc_nat (constObj A a) (constObj B b) (CatFunctor.id C),
-    ← catFunctor_comp_assoc (M.tensorMap (lUnit1 M terminalCat).invFun _),
-    ← catFunctor_comp_assoc (lUnit1 M C).invFun,
-    ← catFunctor_comp_assoc (lUnit1 M C).invFun, catFunctor_id_comp,
-    ← catFunctor_comp_assoc (lUnit1 M C).invFun]
+      dsimp [CatFunctor.comp, qF, pt, embL]
+      rw [qm M]
+      have hn : CatFunctor.comp (qF A a) (CatFunctor.comp (rUnit1 M A).invFun
+          (M.tensorMap (CatFunctor.id A) (qF B b))) =
+          CatFunctor.comp (rUnit1 M terminalCat).invFun (M.tensorMap (qF A a) (qF B b)) := by
+        rw [← qA (qF A a), zM M (qF A a),
+          qA, ← M.tensorMap_comp, qC, qB]
+      exact qG hn PUnit.unit
+  rw [hpt, ← qB (CatFunctor.id C), M.tensorMap_comp,
+    qA (M.tensorMap (lUnit1 M terminalCat).invFun _),
+    M.assoc_nat (qF A a) (qF B b) (CatFunctor.id C),
+    ← qA (M.tensorMap (lUnit1 M terminalCat).invFun _),
+    ← qA (lUnit1 M C).invFun,
+    ← qA (lUnit1 M C).invFun, qB,
+    ← qA (lUnit1 M C).invFun]
   congr 1
-  apply catIso_cancel_right (lUnit1 M (M.tensor terminalCat C))
-  apply catIso_cancel_right (lUnit1 M C)
-  simp only [catFunctor_comp_assoc]
-  rw [← catFunctor_comp_assoc (lUnit1 M (M.tensor terminalCat C)).invFun,
-    (lUnit1 M (M.tensor terminalCat C)).right_inv, catFunctor_id_comp, (lUnit1 M C).right_inv]
-  rw [← catFunctor_comp_assoc (M.assoc terminalCat terminalCat C).toFun,
+  apply qN (lUnit1 M (M.tensor terminalCat C))
+  apply qN (lUnit1 M C)
+  simp only [qA]
+  rw [← qA (lUnit1 M (M.tensor terminalCat C)).invFun,
+    (lUnit1 M (M.tensor terminalCat C)).right_inv, qB, (lUnit1 M C).right_inv]
+  rw [← qA (M.assoc terminalCat terminalCat C).toFun,
     lUnit1_tensor M terminalCat C,
-    ← catFunctor_comp_assoc (M.tensorMap (lUnit1 M terminalCat).invFun _),
-    ← M.tensorMap_comp, (lUnit1 M terminalCat).right_inv, catFunctor_id_comp,
-    M.tensorMap_id, catFunctor_id_comp, (lUnit1 M C).right_inv]
+    ← qA (M.tensorMap (lUnit1 M terminalCat).invFun _),
+    ← M.tensorMap_comp, (lUnit1 M terminalCat).right_inv, qB,
+    M.tensorMap_id, qB, (lUnit1 M C).right_inv]
 
 noncomputable def strongMonoidalIsoFunnyInv (M : MonoidalBiclosedCat)
     (hncomm : (M.tensor arrowCat arrowCat).comp
@@ -5079,183 +5079,183 @@ noncomputable def strongMonoidalIsoFunnyInv (M : MonoidalBiclosedCat)
         (embRMap M arrowCat arrowCat false arrowHom01)
         ((embL M arrowCat arrowCat true).map arrowHom01)) :
     StrongMonoidalIsoId M_funny M where
-  unitIso := catIsoSymm (unitIsoTerminal M)
+  unitIso := qL (unitIsoTerminal M)
   tensorIso := thetaIso M hncomm
   tensorIso_nat f g := by
-    rw [thetaIso_toFun, thetaIso_toFun]
+    rw [zT, zT]
     exact theta_nat M f g
   assoc_coh A B C := by
-    rw [thetaIso_toFun, thetaIso_toFun, thetaIso_toFun, thetaIso_toFun]
-    apply funnyFunctor3_ext
+    rw [zT, zT, zT, zT]
+    apply zc
     · funext ⟨⟨a, b⟩, c⟩
-      dsimp [M_funny, funnyAssoc, funnyAssocTo, funnyAssocToL, funnyLift, funnyMap, theta, CatFunctor.comp]
-      have h1 := catFunctor_obj_eq (embL_nat M (CatFunctor.id A) (theta M B C) (b, c)) a
-      dsimp [CatFunctor.comp, theta, funnyLift] at h1
-      have h2 := catFunctor_obj_eq (embL_embL_assoc M A B C b c) a
+      dsimp [M_funny, qn, zj, zn, zR, funnyMap, theta, CatFunctor.comp]
+      have h1 := qG (embL_nat M (CatFunctor.id A) (theta M B C) (b, c)) a
+      dsimp [CatFunctor.comp, theta, zR] at h1
+      have h2 := qG (embL_embL_assoc M A B C b c) a
       dsimp [CatFunctor.comp] at h2
       exact (h1.trans h2.symm)
     · intro a₁ a₂ f b c
-      dsimp [M_funny, funnyAssoc, CatFunctor.comp]
-      erw [funnyAssocTo_left1, theta_left M A (funnyProd B C),
-        funnyMap_left, theta_left M (M.tensor A B) C, theta_left M A B]
+      dsimp [M_funny, qn, CatFunctor.comp]
+      erw [zS, zH M A (funnyProd B C),
+        qb, zH M (M.tensor A B) C, zH M A B]
       have hL : HEq ((M.tensorMap (CatFunctor.id A) (theta M B C)).map
           ((embL M A (funnyProd B C) (b, c)).map f))
           ((embL M A (M.tensor B C) (pt M B C b c)).map f) :=
-        catFunctor_map_heq (embL_nat M (CatFunctor.id A) (theta M B C) (b, c)) f
-      have hR := catFunctor_map_heq (embL_embL_assoc M A B C b c) f
+        qH (embL_nat M (CatFunctor.id A) (theta M B C) (b, c)) f
+      have hR := qH (embL_embL_assoc M A B C b c) f
       exact hL.trans hR.symm
     · intro a b₁ b₂ g c
-      dsimp [M_funny, funnyAssoc, CatFunctor.comp]
-      erw [funnyAssocTo_left2, theta_right M A (funnyProd B C),
-        funnyMap_left, theta_left M (M.tensor A B) C, theta_right M A B]
+      dsimp [M_funny, qn, CatFunctor.comp]
+      erw [zK, qx M A (funnyProd B C),
+        qb, zH M (M.tensor A B) C, qx M A B]
       have hnat := embR_nat M (CatFunctor.id A) (theta M B C) a
-      have hm := catFunctor_map_heq hnat (funnyLeftStep g c)
-      have hl := theta_left M B C g c
-      have h2 := embRMap_heq M A (funnyProd B C) a (funnyLeftStep g c)
+      have hm := qH hnat (qE g c)
+      have hl := zH M B C g c
+      have h2 := zW M A (funnyProd B C) a (qE g c)
       have h4 : HEq ((M.tensorMap (CatFunctor.id A) (theta M B C)).map
-          (embRMap M A (funnyProd B C) a (funnyLeftStep g c)))
+          (embRMap M A (funnyProd B C) a (qE g c)))
           ((M.tensorMap (CatFunctor.id A) (theta M B C)).map
-            ((embR M A (funnyProd B C) a).map (funnyLeftStep g c))) :=
-        map_heq_of_heq (M.tensorMap (CatFunctor.id A) (theta M B C))
-          (embR_obj_eq_pt M A (funnyProd B C) a (b₁, c)).symm
-          (embR_obj_eq_pt M A (funnyProd B C) a (b₂, c)).symm h2
-      have h5 : HEq ((embR M A (M.tensor B C) a).map ((theta M B C).map (funnyLeftStep g c)))
+            ((embR M A (funnyProd B C) a).map (qE g c))) :=
+        ze (M.tensorMap (CatFunctor.id A) (theta M B C))
+          (qP M A (funnyProd B C) a (b₁, c)).symm
+          (qP M A (funnyProd B C) a (b₂, c)).symm h2
+      have h5 : HEq ((embR M A (M.tensor B C) a).map ((theta M B C).map (qE g c)))
           ((embR M A (M.tensor B C) a).map ((embL M B C c).map g)) := by
         rw [hl]; exact HEq.rfl
-      have hR := catFunctor_map_heq (embR_embL_assoc M A B C a c) g
-      have h3 := embRMap_heq M A B a g
+      have hR := qH (embR_embL_assoc M A B C a c) g
+      have h3 := zW M A B a g
       have h6 : HEq ((CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun).map
             (embRMap M A B a g))
           ((CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun).map
             ((embR M A B a).map g)) :=
-        map_heq_of_heq (CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun)
-          (embR_obj_eq_pt M A B a b₁).symm (embR_obj_eq_pt M A B a b₂).symm h3
+        ze (CatFunctor.comp (embL M (M.tensor A B) C c) (M.assoc A B C).toFun)
+          (qP M A B a b₁).symm (qP M A B a b₂).symm h3
       exact h4.trans (hm.trans (h5.trans (hR.symm.trans h6.symm)))
     · intro a b c₁ c₂ h
-      dsimp [M_funny, funnyAssoc, CatFunctor.comp]
-      erw [funnyAssocTo_right, theta_right M A (funnyProd B C),
-        funnyMap_right, theta_right M (M.tensor A B) C]
+      dsimp [M_funny, qn, CatFunctor.comp]
+      erw [zJ, qx M A (funnyProd B C),
+        qc, qx M (M.tensor A B) C]
       have hnat := embR_nat M (CatFunctor.id A) (theta M B C) a
-      have hm := catFunctor_map_heq hnat (funnyRightStep b h)
-      have hr := theta_right M B C b h
-      have h2 := embRMap_heq M A (funnyProd B C) a (funnyRightStep b h)
+      have hm := qH hnat (qD b h)
+      have hr := qx M B C b h
+      have h2 := zW M A (funnyProd B C) a (qD b h)
       have h4 : HEq ((M.tensorMap (CatFunctor.id A) (theta M B C)).map
-          (embRMap M A (funnyProd B C) a (funnyRightStep b h)))
+          (embRMap M A (funnyProd B C) a (qD b h)))
           ((M.tensorMap (CatFunctor.id A) (theta M B C)).map
-            ((embR M A (funnyProd B C) a).map (funnyRightStep b h))) :=
-        map_heq_of_heq (M.tensorMap (CatFunctor.id A) (theta M B C))
-          (embR_obj_eq_pt M A (funnyProd B C) a (b, c₁)).symm
-          (embR_obj_eq_pt M A (funnyProd B C) a (b, c₂)).symm h2
-      have h5 : HEq ((embR M A (M.tensor B C) a).map ((theta M B C).map (funnyRightStep b h)))
+            ((embR M A (funnyProd B C) a).map (qD b h))) :=
+        ze (M.tensorMap (CatFunctor.id A) (theta M B C))
+          (qP M A (funnyProd B C) a (b, c₁)).symm
+          (qP M A (funnyProd B C) a (b, c₂)).symm h2
+      have h5 : HEq ((embR M A (M.tensor B C) a).map ((theta M B C).map (qD b h)))
           ((embR M A (M.tensor B C) a).map (embRMap M B C b h)) := by
         rw [hr]; exact HEq.rfl
-      have h5' := embRMap_heq M B C b h
+      have h5' := zW M B C b h
       have h6 : HEq ((embR M A (M.tensor B C) a).map (embRMap M B C b h))
           ((embR M A (M.tensor B C) a).map ((embR M B C b).map h)) :=
-        map_heq_of_heq (embR M A (M.tensor B C) a)
-          (embR_obj_eq_pt M B C b c₁).symm (embR_obj_eq_pt M B C b c₂).symm h5'
-      have hR := catFunctor_map_heq (embR_embR_assoc M A B C a b) h
-      have h3 := embRMap_heq M (M.tensor A B) C (pt M A B a b) h
+        ze (embR M A (M.tensor B C) a)
+          (qP M B C b c₁).symm (qP M B C b c₂).symm h5'
+      have hR := qH (embR_embR_assoc M A B C a b) h
+      have h3 := zW M (M.tensor A B) C (pt M A B a b) h
       have h7 : HEq ((M.assoc A B C).toFun.map (embRMap M (M.tensor A B) C (pt M A B a b) h))
           ((M.assoc A B C).toFun.map ((embR M (M.tensor A B) C (pt M A B a b)).map h)) :=
-        map_heq_of_heq (M.assoc A B C).toFun
-          (embR_obj_eq_pt M (M.tensor A B) C (pt M A B a b) c₁).symm
-          (embR_obj_eq_pt M (M.tensor A B) C (pt M A B a b) c₂).symm h3
+        ze (M.assoc A B C).toFun
+          (qP M (M.tensor A B) C (pt M A B a b) c₁).symm
+          (qP M (M.tensor A B) C (pt M A B a b) c₂).symm h3
       exact h4.trans (hm.trans (h5.trans (h6.trans (hR.symm.trans h7.symm))))
   leftUnitor_coh A := by
-    rw [thetaIso_toFun]
-    dsimp [M_funny, catIsoSymm]
+    rw [zT]
+    dsimp [M_funny, qL]
     have hnat := theta_nat M (unitIsoTerminal M).invFun (CatFunctor.id A)
-    rw [← catFunctor_comp_assoc, hnat, catFunctor_comp_assoc]
+    rw [← qA, hnat, qA]
     have hL : CatFunctor.comp (theta M terminalCat A)
         (CatFunctor.comp (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id A)) (M.leftUnitor A).toFun) =
-        (funnyLeftUnitor A).toFun := by
+        (qj A).toFun := by
       rcases theta_terminal_left M A with ⟨e, he⟩
       -- Directly: theta_terminal_left says `theta M 1 A = (funnyLeftUnitor A).toFun ≫ (lUnit1 M A).invFun`!
-      apply funnyFunctor_ext
+      apply qU
       · funext ⟨⟨⟩, a⟩
-        dsimp [CatFunctor.comp, funnyLeftUnitor, funnyLeftUnitorTo]
-        have hobj := (embR_obj_eq_pt M terminalCat A PUnit.unit a).symm
+        dsimp [CatFunctor.comp, qj, zD]
+        have hobj := (qP M terminalCat A PUnit.unit a).symm
         have hemb : embR M terminalCat A PUnit.unit = (lUnit1 M A).invFun := by
           dsimp [embR]
-          rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-            M.tensorMap_id, catFunctor_comp_id]
+          rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+            M.tensorMap_id, qC]
         rw [hemb] at hobj
         change (lUnit1 M A).toFun.obj (pt M terminalCat A PUnit.unit a) = a
         rw [hobj]
-        exact catFunctor_obj_eq (lUnit1 M A).right_inv a
+        exact qG (lUnit1 M A).right_inv a
       · intro ⟨⟩ ⟨⟩ ⟨⟩ a
-        dsimp [CatFunctor.comp, funnyLeftUnitor, funnyLeftUnitorTo]
-        erw [theta_left M terminalCat A, (embL M terminalCat A a).map_id,
+        dsimp [CatFunctor.comp, qj, zD]
+        erw [zH M terminalCat A, (embL M terminalCat A a).map_id,
           (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id A)).map_id, (M.leftUnitor A).toFun.map_id,
-          funnyLeftUnitorTo_left]
+          zA]
         have hobj : (lUnit1 M A).toFun.obj (pt M terminalCat A PUnit.unit a) = a := by
-          have h1 := (embR_obj_eq_pt M terminalCat A PUnit.unit a).symm
+          have h1 := (qP M terminalCat A PUnit.unit a).symm
           have hemb : embR M terminalCat A PUnit.unit = (lUnit1 M A).invFun := by
             dsimp [embR]
-            rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-              M.tensorMap_id, catFunctor_comp_id]
-          rw [hemb] at h1; rw [h1]; exact catFunctor_obj_eq (lUnit1 M A).right_inv a
+            rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+              M.tensorMap_id, qC]
+          rw [hemb] at h1; rw [h1]; exact qG (lUnit1 M A).right_inv a
         have hid : ∀ {x y : A.Obj}, x = y → HEq (A.id x) (A.id y) := fun h => by cases h; exact HEq.rfl
         exact hid hobj
       · intro ⟨⟩ a₁ a₂ f
-        dsimp [CatFunctor.comp, funnyLeftUnitor, funnyLeftUnitorTo]
-        erw [theta_right M terminalCat A, funnyLeftUnitorTo_right]
+        dsimp [CatFunctor.comp, qj, zD]
+        erw [qx M terminalCat A, qp]
         have hemb : embR M terminalCat A PUnit.unit = (lUnit1 M A).invFun := by
           dsimp [embR]
-          rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-            M.tensorMap_id, catFunctor_comp_id]
+          rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+            M.tensorMap_id, qC]
         have hcomp : CatFunctor.comp (embR M terminalCat A PUnit.unit)
             (CatFunctor.comp (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id A)) (M.leftUnitor A).toFun) =
             CatFunctor.id A := by
           rw [hemb]; exact (lUnit1 M A).right_inv
-        have h1 := embRMap_heq M terminalCat A PUnit.unit f
+        have h1 := zW M terminalCat A PUnit.unit f
         have h2 : HEq ((CatFunctor.comp (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id A)) (M.leftUnitor A).toFun).map
               (embRMap M terminalCat A PUnit.unit f))
             ((CatFunctor.comp (M.tensorMap (unitIsoTerminal M).invFun (CatFunctor.id A)) (M.leftUnitor A).toFun).map
               ((embR M terminalCat A PUnit.unit).map f)) :=
-          map_heq_of_heq _ (embR_obj_eq_pt M terminalCat A PUnit.unit a₁).symm (embR_obj_eq_pt M terminalCat A PUnit.unit a₂).symm h1
-        exact h2.trans (catFunctor_map_heq hcomp f)
+          ze _ (qP M terminalCat A PUnit.unit a₁).symm (qP M terminalCat A PUnit.unit a₂).symm h1
+        exact h2.trans (qH hcomp f)
     exact hL
   rightUnitor_coh A := by
-    rw [thetaIso_toFun]
-    dsimp [M_funny, catIsoSymm]
+    rw [zT]
+    dsimp [M_funny, qL]
     have hnat := theta_nat M (CatFunctor.id A) (unitIsoTerminal M).invFun
-    rw [← catFunctor_comp_assoc, hnat, catFunctor_comp_assoc]
-    apply funnyFunctor_ext
+    rw [← qA, hnat, qA]
+    apply qU
     · funext ⟨a, ⟨⟩⟩
-      dsimp [CatFunctor.comp, funnyRightUnitor, funnyRightUnitorTo]
+      dsimp [CatFunctor.comp, qe, qs]
       have hemb : embL M A terminalCat PUnit.unit = (rUnit1 M A).invFun := by
         dsimp [embL]
-        rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-          M.tensorMap_id, catFunctor_comp_id]
+        rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+          M.tensorMap_id, qC]
       change (rUnit1 M A).toFun.obj ((embL M A terminalCat PUnit.unit).obj a) = a
       rw [hemb]
-      exact catFunctor_obj_eq (rUnit1 M A).right_inv a
+      exact qG (rUnit1 M A).right_inv a
     · intro a₁ a₂ f ⟨⟩
-      dsimp [CatFunctor.comp, funnyRightUnitor, funnyRightUnitorTo]
-      erw [theta_left M A terminalCat, funnyRightUnitorTo_left]
+      dsimp [CatFunctor.comp, qe, qs]
+      erw [zH M A terminalCat, qo]
       have hemb : embL M A terminalCat PUnit.unit = (rUnit1 M A).invFun := by
         dsimp [embL]
-        rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-          M.tensorMap_id, catFunctor_comp_id]
+        rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+          M.tensorMap_id, qC]
       have hcomp : CatFunctor.comp (embL M A terminalCat PUnit.unit)
           (CatFunctor.comp (M.tensorMap (CatFunctor.id A) (unitIsoTerminal M).invFun) (M.rightUnitor A).toFun) =
           CatFunctor.id A := by
         rw [hemb]; exact (rUnit1 M A).right_inv
-      exact catFunctor_map_heq hcomp f
+      exact qH hcomp f
     · intro a ⟨⟩ ⟨⟩ ⟨⟩
-      dsimp [CatFunctor.comp, funnyRightUnitor, funnyRightUnitorTo]
-      erw [theta_right M A terminalCat, embRMap_id,
+      dsimp [CatFunctor.comp, qe, qs]
+      erw [qx M A terminalCat, embRMap_id,
         (M.tensorMap (CatFunctor.id A) (unitIsoTerminal M).invFun).map_id, (M.rightUnitor A).toFun.map_id,
-        funnyRightUnitorTo_right]
+        qt]
       have hobj : (rUnit1 M A).toFun.obj (pt M A terminalCat a PUnit.unit) = a := by
         have hemb : embL M A terminalCat PUnit.unit = (rUnit1 M A).invFun := by
           dsimp [embL]
-          rw [show constObj terminalCat PUnit.unit = CatFunctor.id terminalCat from toTerminal_unique _,
-            M.tensorMap_id, catFunctor_comp_id]
+          rw [show qF terminalCat PUnit.unit = CatFunctor.id terminalCat from qK _,
+            M.tensorMap_id, qC]
         change (rUnit1 M A).toFun.obj ((embL M A terminalCat PUnit.unit).obj a) = a
-        rw [hemb]; exact catFunctor_obj_eq (rUnit1 M A).right_inv a
+        rw [hemb]; exact qG (rUnit1 M A).right_inv a
       have hid : ∀ {x y : A.Obj}, x = y → HEq (A.id x) (A.id y) := fun h => by cases h; exact HEq.rfl
       exact hid hobj
 

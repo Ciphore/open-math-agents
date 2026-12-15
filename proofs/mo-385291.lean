@@ -31,7 +31,7 @@ noncomputable section
 /- The tensor product keeps the two series variables independent. Its
 injection into iterated power series will detect equality of maps into
 an affine open, even after inverting both chart denominators. -/
-private def powerSeriesTensor (k : Type u) [Field k] :
+private def qQ (k : Type u) [Field k] :
     PowerSeries k ⊗[k] PowerSeries k →ₐ[k] PowerSeries (PowerSeries k) :=
   Algebra.TensorProduct.lift
     ({ toRingHom := PowerSeries.C
@@ -42,18 +42,18 @@ private def powerSeriesTensor (k : Type u) [Field k] :
 
 private theorem coeff_powerSeriesTensor_tmul (k : Type u) [Field k]
     (a b : PowerSeries k) (n : ℕ) :
-    PowerSeries.coeff n (powerSeriesTensor k (a ⊗ₜ[k] b)) =
+    PowerSeries.coeff n (qQ k (a ⊗ₜ[k] b)) =
       PowerSeries.coeff n b • a := by
-  rw [powerSeriesTensor, Algebra.TensorProduct.lift_tmul]
+  rw [qQ, Algebra.TensorProduct.lift_tmul]
   change PowerSeries.coeff n (PowerSeries.C a * PowerSeries.mapAlgHom _ b) = _
   rw [PowerSeries.coeff_C_mul, PowerSeries.mapAlgHom_apply, PowerSeries.coeff_map,
     Algebra.smul_def, mul_comm]
   rfl
 
 private theorem powerSeriesTensor_injective (k : Type u) [Field k] :
-    Function.Injective (powerSeriesTensor k) := by
+    Function.Injective (qQ k) := by
   classical
-  apply (injective_iff_map_eq_zero (powerSeriesTensor k)).2
+  apply (injective_iff_map_eq_zero (qQ k)).2
   intro x hx
   let basis := Module.Free.chooseBasis k (PowerSeries k)
   obtain ⟨v, rfl⟩ := TensorProduct.eq_repr_basis_left basis x
@@ -75,7 +75,7 @@ private theorem powerSeriesTensor_injective (k : Type u) [Field k] :
 
 private def powerSeriesDominant (k : Type u) [Field k] :
     Spec (.of (PowerSeries (PowerSeries k))) ⟶ Spec (.of (PowerSeries k ⊗[k] PowerSeries k)) :=
-  Spec.map (CommRingCat.ofHom (powerSeriesTensor k).toRingHom)
+  Spec.map (CommRingCat.ofHom (qQ k).toRingHom)
 
 private def pullCocone {G F : ℕ ⥤ Scheme.{u}} (α : G ⟶ F) (c : Cocone F) : Cocone G where
   pt := c.pt
@@ -316,7 +316,7 @@ private theorem varIdeal_isMaximal (σ : Type*) (k : Type u) [Field k] :
   exact RingHom.ker_isMaximal_of_surjective MvPolynomial.constantCoeff fun r =>
     ⟨MvPolynomial.C r, MvPolynomial.constantCoeff_C σ r⟩
 
-private def iteratedSeriesEquivCompletion (k : Type u) [Field k] :
+private def qz (k : Type u) [Field k] :
     PowerSeries (PowerSeries k) ≃+*
       AdicCompletion (MvPolynomial.idealOfVars (Option Unit) k) (MvPolynomial (Option Unit) k) :=
   (MvPowerSeries.optionEquivLeft Unit k).toRingEquiv.symm.trans
@@ -328,7 +328,7 @@ private def bivariateAdicDiagram (k : Type u) [Field k] : ℕ ⥤ Scheme.{u} :=
 private def iteratedSeriesColimitIso (k : Type u) [Field k] :
     Scheme.Spec.obj (Opposite.op (.of (AdicCompletion (MvPolynomial.idealOfVars (Option Unit) k)
       (MvPolynomial (Option Unit) k)))) ≅ Spec (.of (PowerSeries (PowerSeries k))) :=
-  Scheme.Spec.mapIso (iteratedSeriesEquivCompletion k).toCommRingCatIso.op
+  Scheme.Spec.mapIso (qz k).toCommRingCatIso.op
 
 private def iteratedSeriesCocone (k : Type u) [Field k] : Cocone (bivariateAdicDiagram k) :=
   let c := Scheme.Spec.mapCocone
@@ -338,7 +338,7 @@ private def iteratedSeriesCocone (k : Type u) [Field k] : Cocone (bivariateAdicD
 private def iteratedSeriesIsColimit (k : Type u) [Field k] :
     IsColimit (iteratedSeriesCocone k) := by
   let I := MvPolynomial.idealOfVars (Option Unit) k
-  let e := iteratedSeriesEquivCompletion k
+  let e := qz k
   letI : I.IsMaximal := varIdeal_isMaximal (Option Unit) k
   letI : IsLocalRing (AdicCompletion I (MvPolynomial (Option Unit) k)) := e.isLocalRing
   let c := Scheme.Spec.mapCocone ((adicCocone I).whisker positiveStages)
@@ -347,7 +347,7 @@ private def iteratedSeriesIsColimit (k : Type u) [Field k] :
 
 set_option maxHeartbeats 1400000 in
 private theorem iteratedSeriesEquivCompletion_outer (k : Type u) [Field k] :
-    iteratedSeriesEquivCompletion k (PowerSeries.X : PowerSeries (PowerSeries k)) =
+    qz k (PowerSeries.X : PowerSeries (PowerSeries k)) =
       AdicCompletion.of (MvPolynomial.idealOfVars (Option Unit) k) (MvPolynomial (Option Unit) k)
         (MvPolynomial.X none) := by
   have hh : (MvPowerSeries.optionEquivLeft Unit k).symm PowerSeries.X = MvPowerSeries.X none := by
@@ -361,7 +361,7 @@ private theorem iteratedSeriesEquivCompletion_outer (k : Type u) [Field k] :
 
 set_option maxHeartbeats 1400000 in
 private theorem iteratedSeriesEquivCompletion_inner (k : Type u) [Field k] :
-    iteratedSeriesEquivCompletion k (PowerSeries.C (PowerSeries.X : PowerSeries k)) =
+    qz k (PowerSeries.C (PowerSeries.X : PowerSeries k)) =
       AdicCompletion.of (MvPolynomial.idealOfVars (Option Unit) k) (MvPolynomial (Option Unit) k)
         (MvPolynomial.X (some ())) := by
   have hh : (MvPowerSeries.optionEquivLeft Unit k).symm
@@ -375,25 +375,25 @@ private theorem iteratedSeriesEquivCompletion_inner (k : Type u) [Field k] :
   simpa only [MvPolynomial.coe_X] using
     (MvPowerSeries.toAdicCompletion_coe (MvPolynomial.X (R := k) (some () : Option Unit)))
 
-private def bivariateTruncation (k : Type u) [Field k] (n : ℕ) :
+private def qe (k : Type u) [Field k] (n : ℕ) :
     PowerSeries (PowerSeries k) →+*
       MvPolynomial (Option Unit) k ⧸ MvPolynomial.idealOfVars (Option Unit) k ^ (n + 1) :=
   (AdicCompletion.evalₐ (MvPolynomial.idealOfVars (Option Unit) k) (n + 1)).toRingHom.comp
-    (iteratedSeriesEquivCompletion k).toRingHom
+    (qz k).toRingHom
 
 private theorem iteratedSeriesCocone_leg (k : Type u) [Field k] (n : ℕ) :
-    (iteratedSeriesCocone k).ι.app n = Spec.map (CommRingCat.ofHom (bivariateTruncation k n)) := by
+    (iteratedSeriesCocone k).ι.app n = Spec.map (CommRingCat.ofHom (qe k n)) := by
   let I := MvPolynomial.idealOfVars (Option Unit) k
-  let e := iteratedSeriesEquivCompletion k
+  let e := qz k
   change Spec.map (CommRingCat.ofHom (AdicCompletion.evalₐ I (n + 1)).toRingHom) ≫
     Spec.map (CommRingCat.ofHom e.toRingHom) = _
   rw [← Spec.map_comp]
   rfl
 
 private theorem bivariateTruncation_outer (k : Type u) [Field k] (n : ℕ) :
-    bivariateTruncation k n ((PowerSeries.X : PowerSeries (PowerSeries k)) ^ (n + 1)) = 0 := by
+    qe k n ((PowerSeries.X : PowerSeries (PowerSeries k)) ^ (n + 1)) = 0 := by
   rw [map_pow]
-  change AdicCompletion.evalₐ _ _ (iteratedSeriesEquivCompletion k PowerSeries.X) ^ _ = 0
+  change AdicCompletion.evalₐ _ _ (qz k PowerSeries.X) ^ _ = 0
   rw [iteratedSeriesEquivCompletion_outer, AdicCompletion.evalₐ_of, ← map_pow,
     Ideal.Quotient.eq_zero_iff_mem]
   have hm : MvPolynomial.X (none : Option Unit) ∈ MvPolynomial.idealOfVars (Option Unit) k :=
@@ -401,9 +401,9 @@ private theorem bivariateTruncation_outer (k : Type u) [Field k] (n : ℕ) :
   exact Ideal.pow_mem_pow hm _
 
 private theorem bivariateTruncation_inner (k : Type u) [Field k] (n : ℕ) :
-    bivariateTruncation k n (PowerSeries.C (PowerSeries.X : PowerSeries k) ^ (n + 1)) = 0 := by
+    qe k n (PowerSeries.C (PowerSeries.X : PowerSeries k) ^ (n + 1)) = 0 := by
   rw [map_pow]
-  change AdicCompletion.evalₐ _ _ (iteratedSeriesEquivCompletion k (PowerSeries.C PowerSeries.X)) ^ _ = 0
+  change AdicCompletion.evalₐ _ _ (qz k (PowerSeries.C PowerSeries.X)) ^ _ = 0
   rw [iteratedSeriesEquivCompletion_inner, AdicCompletion.evalₐ_of, ← map_pow,
     Ideal.Quotient.eq_zero_iff_mem]
   have hm : MvPolynomial.X (some () : Option Unit) ∈ MvPolynomial.idealOfVars (Option Unit) k :=
@@ -542,7 +542,7 @@ private theorem liftCoconeToDouble {F : ℕ ⥤ Scheme.{u}} {Y : Scheme.{u}}
         simp only [Category.assoc, h] }
   exact ⟨s, rfl, Iso.refl _, fun n => by simpa [s] using And.intro (hg₁ n) (hg₂ n)⟩
 
-private def thickeningLegs {X Y : Scheme.{u}} (j : X ⟶ Y) :
+private def qk {X Y : Scheme.{u}} (j : X ⟶ Y) :
     thickenings j ⟶ (Functor.const ℕ).obj Y where
   app n := (j.ker ^ (n + 1)).subschemeι
   naturality n m f := by
@@ -555,7 +555,7 @@ private def thickeningLegs {X Y : Scheme.{u}} (j : X ⟶ Y) :
     simpa only [Category.comp_id] using (Over.w (G.map f))
 
 private theorem range_thickeningLegs {X Y : Scheme.{u}} (j : X ⟶ Y) [IsClosedImmersion j] (n : ℕ) :
-    Set.range ((thickeningLegs j).app n) = Set.range j := by
+    Set.range ((qk j).app n) = Set.range j := by
   change Set.range ((j.ker ^ (n + 1)).subschemeι) = _
   rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_pow_succ,
     Scheme.Hom.support_ker, j.isClosedEmbedding.isClosed_range.closure_eq]
@@ -564,15 +564,15 @@ private theorem doubleThickenings {X Y : Scheme.{u}} (j : X ⟶ Y) [IsClosedImme
     (U : Y.Opens) (a b : Y) (hca : IsClosed ({a} : Set Y)) (hcb : IsClosed ({b} : Set Y))
     (hne : a ≠ b) (hsub : Set.range j \ (U : Set Y) ⊆ {a, b}) :
     ∃ s : Cocone (thickenings j), ∃ e : s.pt ≅ pushout U.ι U.ι,
-      (∀ n, s.ι.app n ≫ e.hom ≫ pushout.desc (𝟙 Y) (𝟙 Y) rfl = (thickeningLegs j).app n) ∧
+      (∀ n, s.ι.app n ≫ e.hom ≫ pushout.desc (𝟙 Y) (𝟙 Y) rfl = (qk j).app n) ∧
       ∀ n x,
-      (((thickeningLegs j).app n) x ≠ b →
-        e.hom (s.ι.app n x) = (pushout.inl U.ι U.ι) (((thickeningLegs j).app n) x)) ∧
-      (((thickeningLegs j).app n) x ≠ a →
-        e.hom (s.ι.app n x) = (pushout.inr U.ι U.ι) (((thickeningLegs j).app n) x)) := by
+      (((qk j).app n) x ≠ b →
+        e.hom (s.ι.app n x) = (pushout.inl U.ι U.ι) (((qk j).app n) x)) ∧
+      (((qk j).app n) x ≠ a →
+        e.hom (s.ι.app n x) = (pushout.inr U.ι U.ι) (((qk j).app n) x)) := by
   let V : Y.Opens := ⟨({b} : Set Y)ᶜ, hcb.isOpen_compl⟩
   let W : Y.Opens := ⟨({a} : Set Y)ᶜ, hca.isOpen_compl⟩
-  let c := thickeningLegs j
+  let c := qk j
   have hcover (n : ℕ) : c.app n ⁻¹ᵁ (V ⊔ W) = ⊤ := by
     apply top_unique
     intro x _
@@ -637,47 +637,47 @@ private def symmetricPowerOne {S : Scheme.{u}} (C : Over S) : SymmetricPower C 1
       change π ≫ g = f at hg
       rw [← hg, ← Category.assoc, hιπ, Category.id_comp]
 
-private abbrev polyGrading (k : Type u) [Field k] (ι : Type v) :=
+private abbrev qA (k : Type u) [Field k] (ι : Type v) :=
   MvPolynomial.homogeneousSubmodule ι k
 
-private instance (k : Type u) [Field k] (ι : Type v) : GradedAlgebra (polyGrading k ι) :=
+private instance (k : Type u) [Field k] (ι : Type v) : GradedAlgebra (qA k ι) :=
   MvPolynomial.gradedAlgebra
 
-private abbrev coordAway (k : Type u) [Field k] {ι : Type v} (i : ι) :=
-  Away (polyGrading k ι) (MvPolynomial.X i)
+private abbrev qI (k : Type u) [Field k] {ι : Type v} (i : ι) :=
+  Away (qA k ι) (MvPolynomial.X i)
 
-private theorem coord_mem (k : Type u) [Field k] {ι : Type v} (i : ι) :
-    (MvPolynomial.X i : MvPolynomial ι k) ∈ polyGrading k ι 1 :=
+private theorem qU (k : Type u) [Field k] {ι : Type v} (i : ι) :
+    (MvPolynomial.X i : MvPolynomial ι k) ∈ qA k ι 1 :=
   MvPolynomial.isHomogeneous_X k i
 
-private def projConstants (k : Type u) [Field k] (ι : Type v) : k →+* polyGrading k ι 0 :=
-  (GradedRing.projZeroRingHom' (polyGrading k ι)).comp MvPolynomial.C
+private def qj (k : Type u) [Field k] (ι : Type v) : k →+* qA k ι 0 :=
+  (GradedRing.projZeroRingHom' (qA k ι)).comp MvPolynomial.C
 
 private theorem projConstants_apply (k : Type u) [Field k] (ι : Type v) (a : k) :
-    (projConstants k ι a : MvPolynomial ι k) = MvPolynomial.C a := by
-  exact congrArg Subtype.val (GradedRing.projZeroRingHom'_apply_coe (polyGrading k ι)
+    (qj k ι a : MvPolynomial ι k) = MvPolynomial.C a := by
+  exact congrArg Subtype.val (GradedRing.projZeroRingHom'_apply_coe (qA k ι)
     ⟨MvPolynomial.C a, MvPolynomial.isHomogeneous_C ι a⟩)
 
 private theorem projConstants_surj (k : Type u) [Field k] (ι : Type v) :
-    Function.Surjective (projConstants k ι) := by
+    Function.Surjective (qj k ι) := by
   intro p
   refine ⟨MvPolynomial.coeff 0 p.1, Subtype.ext ?_⟩
   rw [projConstants_apply]
   exact (MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp
     ((MvPolynomial.totalDegree_zero_iff_isHomogeneous ι).mpr p.2)).symm
 
-private def coordRatio (k : Type u) [Field k] {ι : Type v} (i j : ι) : coordAway k i :=
-  Away.mk _ (coord_mem k i) 1 (MvPolynomial.X j) (by simpa using coord_mem k j)
+private def zY (k : Type u) [Field k] {ι : Type v} (i j : ι) : qI k i :=
+  Away.mk _ (qU k i) 1 (MvPolynomial.X j) (by simpa using qU k j)
 
 private theorem coordRatio_self (k : Type u) [Field k] {ι : Type v} (i : ι) :
-    coordRatio k i i = 1 := by
+    zY k i i = 1 := by
   apply (ext_iff_val _ _).2
-  simp [coordRatio, val_one, ← Localization.mk_one, Localization.mk_eq_mk_iff]
+  simp [zY, val_one, ← Localization.mk_one, Localization.mk_eq_mk_iff]
 
-private def coordFromPoly (k : Type u) [Field k] {ι : Type v} (i : ι) :
-    MvPolynomial { j : ι // j ≠ i } k →+* coordAway k i :=
-  MvPolynomial.eval₂Hom ((algebraMap (polyGrading k ι 0) _).comp (projConstants k ι))
-    (fun j => coordRatio k i j.1)
+private def qo (k : Type u) [Field k] {ι : Type v} (i : ι) :
+    MvPolynomial { j : ι // j ≠ i } k →+* qI k i :=
+  MvPolynomial.eval₂Hom ((algebraMap (qA k ι 0) _).comp (qj k ι))
+    (fun j => zY k i j.1)
 
 private def coordEval (k : Type u) [Field k] {ι : Type v} [DecidableEq ι] (i : ι) :
     MvPolynomial ι k →+* MvPolynomial { j : ι // j ≠ i } k :=
@@ -685,49 +685,49 @@ private def coordEval (k : Type u) [Field k] {ι : Type v} [DecidableEq ι] (i :
     if h : j = i then 1 else MvPolynomial.X ⟨j, h⟩)
 
 private def coordToPoly (k : Type u) [Field k] {ι : Type v} [DecidableEq ι] (i : ι) :
-    coordAway k i →+* MvPolynomial { j : ι // j ≠ i } k :=
+    qI k i →+* MvPolynomial { j : ι // j ≠ i } k :=
   (Localization.awayLift (coordEval k i) (MvPolynomial.X i)
     (isUnit_iff_exists_inv.mpr ⟨1, by simp [coordEval]⟩)).comp (algebraMap _ _)
 
 private theorem coordToPoly_mk (k : Type u) [Field k] {ι : Type v} [DecidableEq ι]
-    (i : ι) (n : ℕ) (p : MvPolynomial ι k) (hp : p ∈ polyGrading k ι (n • 1)) :
-    coordToPoly k i (Away.mk _ (coord_mem k i) n p hp) = coordEval k i p := by
+    (i : ι) (n : ℕ) (p : MvPolynomial ι k) (hp : p ∈ qA k ι (n • 1)) :
+    coordToPoly k i (Away.mk _ (qU k i) n p hp) = coordEval k i p := by
   change Localization.awayLift (coordEval k i) (MvPolynomial.X i)
     (isUnit_iff_exists_inv.mpr ⟨(1 : MvPolynomial { j : ι // j ≠ i } k),
-      by simp [coordEval]⟩) (Away.mk _ (coord_mem k i) n p hp).val = _
+      by simp [coordEval]⟩) (Away.mk _ (qU k i) n p hp).val = _
   rw [Away.val_mk, Localization.awayLift_mk (coordEval k i) (MvPolynomial.X i) p 1 (by simp [coordEval])]
   simp
 
 private theorem coordToPoly_const (k : Type u) [Field k] {ι : Type v} [DecidableEq ι]
     (i : ι) (a : k) :
-    coordToPoly k i (algebraMap (polyGrading k ι 0) (coordAway k i)
-      (projConstants k ι a)) = MvPolynomial.C a := by
+    coordToPoly k i (algebraMap (qA k ι 0) (qI k i)
+      (qj k ι a)) = MvPolynomial.C a := by
   change coordToPoly k i
-    (Away.mk _ (coord_mem k i) 0 (projConstants k ι a).1 _) = _
+    (Away.mk _ (qU k i) 0 (qj k ι a).1 _) = _
   calc
-    _ = coordEval k i (projConstants k ι a).1 := coordToPoly_mk k i 0 _ _
+    _ = coordEval k i (qj k ι a).1 := coordToPoly_mk k i 0 _ _
     _ = _ := by simp [projConstants_apply, coordEval]
 
 private theorem coordToPoly_fromPoly (k : Type u) [Field k] {ι : Type v}
     [DecidableEq ι] (i : ι) :
-    (coordToPoly k i).comp (coordFromPoly k i) = RingHom.id _ := by
+    (coordToPoly k i).comp (qo k i) = RingHom.id _ := by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp only [RingHom.comp_apply, coordFromPoly, MvPolynomial.eval₂Hom_C, RingHom.id_apply]
+    simp only [RingHom.comp_apply, qo, MvPolynomial.eval₂Hom_C, RingHom.id_apply]
     exact coordToPoly_const k i a
   · intro j
-    simp [coordFromPoly, coordRatio, coordToPoly_mk, coordEval, j.2]
+    simp [qo, zY, coordToPoly_mk, coordEval, j.2]
 
 set_option maxHeartbeats 1000000 in
 private theorem coordGenerators (k : Type u) [Field k] (ι : Type v) :
-    Algebra.adjoin (polyGrading k ι 0) (Set.range (MvPolynomial.X : ι → MvPolynomial ι k)) = ⊤ := by
-  let A := Algebra.adjoin (polyGrading k ι 0) (Set.range (MvPolynomial.X : ι → MvPolynomial ι k))
+    Algebra.adjoin (qA k ι 0) (Set.range (MvPolynomial.X : ι → MvPolynomial ι k)) = ⊤ := by
+  let A := Algebra.adjoin (qA k ι 0) (Set.range (MvPolynomial.X : ι → MvPolynomial ι k))
   let S : Subalgebra k (MvPolynomial ι k) :=
     { A.toSubring with
       algebraMap_mem' := fun a => by
         change MvPolynomial.C a ∈ A
         rw [← projConstants_apply k ι a]
-        exact A.algebraMap_mem (projConstants k ι a) }
+        exact A.algebraMap_mem (qj k ι a) }
   have h : Algebra.adjoin k (Set.range (MvPolynomial.X : ι → MvPolynomial ι k)) ≤ S :=
     Algebra.adjoin_le (by
       rintro _ ⟨j, rfl⟩
@@ -741,14 +741,14 @@ private theorem coordGenerators (k : Type u) [Field k] (ι : Type v) :
 
 private theorem coordMonomial (k : Type u) [Field k] {ι : Type v} [Fintype ι]
     (i : ι) (a : ℕ) (e : ι → ℕ) (he : ∑ j, e j • (1 : ℕ) = a • (1 : ℕ)) :
-    Away.mk _ (coord_mem k i) a (∏ j, MvPolynomial.X j ^ e j)
-      (he ▸ SetLike.prod_pow_mem_graded _ _ _ _ (fun j _ => coord_mem k j)) =
-    ∏ j, coordRatio k i j ^ e j := by
+    Away.mk _ (qU k i) a (∏ j, MvPolynomial.X j ^ e j)
+      (he ▸ SetLike.prod_pow_mem_graded _ _ _ _ (fun j _ => qU k j)) =
+    ∏ j, zY k i j ^ e j := by
   apply (ext_iff_val _ _).2
-  simp only [Away.val_mk, val_mul, val_pow, coordRatio,
+  simp only [Away.val_mk, val_mul, val_pow, zY,
     Localization.mk_pow, Localization.mk_prod]
   -- The homomorphism val preserves the product.
-  change _ = (algebraMap (coordAway k i) _) _
+  change _ = (algebraMap (qI k i) _) _
   simp only [map_prod, map_pow, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
     Localization.mk_pow, Localization.mk_prod]
   congr 1
@@ -757,58 +757,58 @@ private theorem coordMonomial (k : Type u) [Field k] {ι : Type v} [Fintype ι]
     congrArg (fun n : ℕ => (MvPolynomial.X i : MvPolynomial ι k) ^ n) he.symm
 
 private theorem coordFromPoly_surj (k : Type u) [Field k] {ι : Type v} [Fintype ι]
-    (i : ι) : Function.Surjective (coordFromPoly k i) := by
+    (i : ι) : Function.Surjective (qo k i) := by
   classical
-  let f := coordFromPoly k i
-  let R : Subalgebra (polyGrading k ι 0) (coordAway k i) :=
+  let f := qo k i
+  let R : Subalgebra (qA k ι 0) (qI k i) :=
     { f.range with
       algebraMap_mem' := fun c => by
         obtain ⟨a, rfl⟩ := projConstants_surj k ι c
-        exact ⟨MvPolynomial.C a, by simp [f, coordFromPoly]⟩ }
-  have hr (j : ι) : coordRatio k i j ∈ R := by
+        exact ⟨MvPolynomial.C a, by simp [f, qo]⟩ }
+  have hr (j : ι) : zY k i j ∈ R := by
     by_cases hj : j = i
     · subst j
       rw [coordRatio_self]
       exact R.one_mem
-    · exact ⟨MvPolynomial.X ⟨j, hj⟩, by simp [f, coordFromPoly]⟩
-  let s : Set (coordAway k i) :=
-    { Away.mk _ (coord_mem k i) a (∏ j, MvPolynomial.X j ^ e j)
-      (he ▸ SetLike.prod_pow_mem_graded _ _ _ _ (fun j _ => coord_mem k j)) |
+    · exact ⟨MvPolynomial.X ⟨j, hj⟩, by simp [f, qo]⟩
+  let s : Set (qI k i) :=
+    { Away.mk _ (qU k i) a (∏ j, MvPolynomial.X j ^ e j)
+      (he ▸ SetLike.prod_pow_mem_graded _ _ _ _ (fun j _ => qU k j)) |
           (a : ℕ) (e : ι → ℕ) (he : ∑ j, e j • (1 : ℕ) = a • (1 : ℕ))
           (_ : ∀ j, e j ≤ 1) }
-  have hs : Algebra.adjoin (polyGrading k ι 0) s ≤ R := Algebra.adjoin_le
+  have hs : Algebra.adjoin (qA k ι 0) s ≤ R := Algebra.adjoin_le
     (by
       rintro _ ⟨a, e, he, hle, rfl⟩
       rw [coordMonomial k i a e he]
       exact R.prod_mem (fun j _ => R.pow_mem (hr j) (e j)))
-  have ht : Algebra.adjoin (polyGrading k ι 0) s = ⊤ :=
-    Away.adjoin_mk_prod_pow_eq_top (coord_mem k i) ι MvPolynomial.X
-      (coordGenerators k ι) (fun _ => 1) (coord_mem k)
+  have ht : Algebra.adjoin (qA k ι 0) s = ⊤ :=
+    Away.adjoin_mk_prod_pow_eq_top (qU k i) ι MvPolynomial.X
+      (coordGenerators k ι) (fun _ => 1) (qU k)
   intro p
   exact show p ∈ R from hs (by simp [ht])
 
 private def coordEquiv (k : Type u) [Field k] {ι : Type v} [DecidableEq ι] [Fintype ι]
-    (i : ι) : MvPolynomial { j : ι // j ≠ i } k ≃+* coordAway k i :=
-  RingEquiv.ofBijective (coordFromPoly k i)
+    (i : ι) : MvPolynomial { j : ι // j ≠ i } k ≃+* qI k i :=
+  RingEquiv.ofBijective (qo k i)
     ⟨Function.LeftInverse.injective (g := coordToPoly k i) (fun a =>
       DFunLike.congr_fun (coordToPoly_fromPoly k i) a), coordFromPoly_surj k i⟩
 
 private theorem coord_cover_eq_top (k : Type u) [Field k] (d : ℕ) :
     (⨆ i : Fin (d + 1),
-      Proj.basicOpen (polyGrading k (Fin (d + 1))) (MvPolynomial.X i)) = ⊤ :=
+      Proj.basicOpen (qA k (Fin (d + 1))) (MvPolynomial.X i)) = ⊤ :=
   Proj.iSup_basicOpen_eq_top' _ MvPolynomial.X
-    (fun i => ⟨1, coord_mem k i⟩) (coordGenerators k _)
+    (fun i => ⟨1, qU k i⟩) (coordGenerators k _)
 
-private def coordCover (k : Type u) [Field k] (d : ℕ) :
+private def zL (k : Type u) [Field k] (d : ℕ) :
     (projectiveSpace k d).left.AffineOpenCover where
   I₀ := Fin (d + 1)
-  X i := .of (coordAway k i)
-  f i := Proj.awayι _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one
+  X i := .of (qI k i)
+  f i := Proj.awayι _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one
   map_prop := by
     intro i
     exact IsOpenImmersion.comp
-      (Proj.basicOpenIsoSpec _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one).inv
-      (Proj.basicOpen (polyGrading k (Fin (d + 1))) (MvPolynomial.X i)).ι
+      (Proj.basicOpenIsoSpec _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one).inv
+      (Proj.basicOpen (qA k (Fin (d + 1))) (MvPolynomial.X i)).ι
   idx x := (TopologicalSpace.Opens.mem_iSup.mp ((coord_cover_eq_top k d).ge (Set.mem_univ x))).choose
   covers x := by
     change x ∈ (Proj.awayι _ _ _ _).opensRange
@@ -819,25 +819,25 @@ private def coordCover (k : Type u) [Field k] (d : ℕ) :
 private theorem projectiveSpace_reduced (k : Type u) [Field k] (d : ℕ) :
     IsReduced (projectiveSpace k d).left := by
   classical
-  apply (IsReduced.iff_of_openCover _ (coordCover k d).openCover).2
+  apply (IsReduced.iff_of_openCover _ (zL k d).openCover).2
   intro i
   change Fin (d + 1) at i
-  change IsReduced (Spec (.of (coordAway k (i : Fin (d + 1)))))
-  letI : _root_.IsReduced (coordAway k (i : Fin (d + 1))) :=
+  change IsReduced (Spec (.of (qI k (i : Fin (d + 1)))))
+  letI : _root_.IsReduced (qI k (i : Fin (d + 1))) :=
     isReduced_of_injective (coordEquiv k i).symm.toRingHom (coordEquiv k i).symm.injective
   infer_instance
 
 private def projectiveGeneric (k : Type u) [Field k] (d : ℕ) :
-    ProjectiveSpectrum (polyGrading k (Fin (d + 1))) where
+    ProjectiveSpectrum (qA k (Fin (d + 1))) where
   asHomogeneousIdeal := ⊥
   isPrime := by simpa using (Ideal.isPrime_bot : (⊥ : Ideal (MvPolynomial (Fin (d + 1)) k)).IsPrime)
   not_irrelevant_le := by
     intro h
     have hx := h (HomogeneousIdeal.mem_irrelevant_of_mem _
-      Nat.zero_lt_one (coord_mem k (0 : Fin (d + 1))))
+      Nat.zero_lt_one (qU k (0 : Fin (d + 1))))
     apply MvPolynomial.X_ne_zero (R := k) (0 : Fin (d + 1))
     change MvPolynomial.X (0 : Fin (d + 1)) ∈
-      (⊥ : HomogeneousIdeal (polyGrading k (Fin (d + 1)))).toIdeal at hx
+      (⊥ : HomogeneousIdeal (qA k (Fin (d + 1)))).toIdeal at hx
     rw [HomogeneousIdeal.toIdeal_bot, Ideal.mem_bot] at hx
     exact hx
 
@@ -877,10 +877,10 @@ private theorem projectiveLine_smooth (k : Type u) [Field k] :
     SmoothOfRelativeDimension 1 (projectiveSpace k 1).hom := by
   classical
   have hchart (i : Fin 2) : SmoothOfRelativeDimension 1
-      (Proj.awayι _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one ≫
+      (Proj.awayι _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one ≫
         (projectiveSpace k 1).hom) := by
     change SmoothOfRelativeDimension 1
-      (Proj.awayι _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one ≫
+      (Proj.awayι _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one ≫
         Proj.toSpecZero _ ≫ Spec.map (CommRingCat.ofHom _))
     rw [← Category.assoc, Proj.awayι_toSpecZero, ← Spec.map_comp,
       HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
@@ -893,47 +893,47 @@ private theorem projectiveLine_smooth (k : Type u) [Field k] :
     rw [hd] at h
     have hh := (RingHom.IsStandardSmoothOfRelativeDimension.equiv (coordEquiv k i)).comp h
     change RingHom.IsStandardSmoothOfRelativeDimension 1
-      ((algebraMap (polyGrading k (Fin 2) 0) (coordAway k i)).comp (projConstants k (Fin 2)))
+      ((algebraMap (qA k (Fin 2) 0) (qI k i)).comp (qj k (Fin 2)))
     change RingHom.IsStandardSmoothOfRelativeDimension (0 + 1)
-      ((coordFromPoly k i).comp MvPolynomial.C) at hh
-    have heq : (coordFromPoly k i).comp MvPolynomial.C =
-        (algebraMap (polyGrading k (Fin 2) 0) (coordAway k i)).comp (projConstants k (Fin 2)) := by
+      ((qo k i).comp MvPolynomial.C) at hh
+    have heq : (qo k i).comp MvPolynomial.C =
+        (algebraMap (qA k (Fin 2) 0) (qI k i)).comp (qj k (Fin 2)) := by
       apply RingHom.ext
       intro a
-      simp [coordFromPoly]
+      simp [qo]
     rw [← heq]
     simpa only [zero_add] using hh
-  letI (i : (coordCover k 1).openCover.I₀) : IsAffine ((coordCover k 1).openCover.X i) :=
-    inferInstanceAs (IsAffine (Spec (.of (coordAway k (i : Fin 2)))))
+  letI (i : (zL k 1).openCover.I₀) : IsAffine ((zL k 1).openCover.X i) :=
+    inferInstanceAs (IsAffine (Spec (.of (qI k (i : Fin 2)))))
   refine HasRingHomProperty.of_source_openCover (P := @SmoothOfRelativeDimension.{u} 1)
-    (f := (projectiveSpace k 1).hom) (coordCover k 1).openCover ?_
+    (f := (projectiveSpace k 1).hom) (zL k 1).openCover ?_
   intro i
   exact HasRingHomProperty.appTop (P := @SmoothOfRelativeDimension.{u} 1) _ (hchart i)
 
 private def coordOrigin (k : Type u) [Field k] {ι : Type v} [DecidableEq ι] [Fintype ι]
-    (i : ι) : coordAway k i →+* k :=
+    (i : ι) : qI k i →+* k :=
   (MvPolynomial.eval (fun _ => 0)).comp (coordEquiv k i).symm.toRingHom
 
 private theorem coordOrigin_constants (k : Type u) [Field k] {ι : Type v}
     [DecidableEq ι] [Fintype ι] (i : ι) :
     (coordOrigin k i).comp
-      ((algebraMap (polyGrading k ι 0) (coordAway k i)).comp (projConstants k ι)) =
+      ((algebraMap (qA k ι 0) (qI k i)).comp (qj k ι)) =
       RingHom.id k := by
   apply RingHom.ext
   intro a
   have h : coordEquiv k i (MvPolynomial.C a) =
-      algebraMap (polyGrading k ι 0) (coordAway k i) (projConstants k ι a) := by
-    change coordFromPoly k i (MvPolynomial.C a) = _
-    simp [coordFromPoly]
+      algebraMap (qA k ι 0) (qI k i) (qj k ι a) := by
+    change qo k i (MvPolynomial.C a) = _
+    simp [qo]
   change MvPolynomial.eval (fun _ => 0)
-    ((coordEquiv k i).symm (algebraMap (polyGrading k ι 0) _ (projConstants k ι a))) = a
+    ((coordEquiv k i).symm (algebraMap (qA k ι 0) _ (qj k ι a))) = a
   rw [← h, RingEquiv.symm_apply_apply, MvPolynomial.eval_C]
 
-private def projectiveLine_zero (k : Type u) [Field k] :
+private def zG (k : Type u) [Field k] :
     Over.mk (𝟙 (Spec (.of k))) ⟶ projectiveSpace k 1 :=
   Over.homMk
     (Spec.map (CommRingCat.ofHom (coordOrigin k (0 : Fin 2))) ≫
-      Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (coord_mem k 0) Nat.zero_lt_one) (by
+      Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (qU k 0) Nat.zero_lt_one) (by
     change (_ ≫ _) ≫ Proj.toSpecZero _ ≫ Spec.map (CommRingCat.ofHom _) = _
     rw [Category.assoc, ← Category.assoc (Proj.awayι _ _ _ _), Proj.awayι_toSpecZero,
       ← Spec.map_comp, ← Spec.map_comp]
@@ -946,8 +946,8 @@ private def projectiveLine_zero (k : Type u) [Field k] :
 private def lastCoordValue (k : Type u) [Field k] : Fin 3 → MvPolynomial (Fin 2) k :=
   Fin.lastCases (motive := fun _ => MvPolynomial (Fin 2) k) 0 MvPolynomial.X
 
-private def dropLastCoord (k : Type u) [Field k] :
-    polyGrading k (Fin 3) →+*ᵍ polyGrading k (Fin 2) where
+private def zb (k : Type u) [Field k] :
+    qA k (Fin 3) →+*ᵍ qA k (Fin 2) where
   __ := (MvPolynomial.aeval (lastCoordValue k)).toRingHom
   map_mem := by
     intro n p hp
@@ -962,7 +962,7 @@ private def dropLastCoord (k : Type u) [Field k] :
     simpa only [one_mul] using hp'.aeval (lastCoordValue k) h
 
 private theorem dropLastCoord_rename (k : Type u) [Field k] (p : MvPolynomial (Fin 2) k) :
-    dropLastCoord k (MvPolynomial.rename Fin.castSucc p) = p := by
+    zb k (MvPolynomial.rename Fin.castSucc p) = p := by
   let f : MvPolynomial (Fin 3) k →ₐ[k] MvPolynomial (Fin 2) k :=
     MvPolynomial.aeval (lastCoordValue k)
   have h : f.comp (MvPolynomial.rename Fin.castSucc) = AlgHom.id k _ := by
@@ -972,36 +972,36 @@ private theorem dropLastCoord_rename (k : Type u) [Field k] (p : MvPolynomial (F
   exact DFunLike.congr_fun h p
 
 private theorem dropLastCoord_homogeneous_surj (k : Type u) [Field k] (n : ℕ)
-    (p : MvPolynomial (Fin 2) k) (hp : p ∈ polyGrading k (Fin 2) n) :
-    ∃ q ∈ polyGrading k (Fin 3) n, dropLastCoord k q = p :=
+    (p : MvPolynomial (Fin 2) k) (hp : p ∈ qA k (Fin 2) n) :
+    ∃ q ∈ qA k (Fin 3) n, zb k q = p :=
   ⟨MvPolynomial.rename Fin.castSucc p, MvPolynomial.IsHomogeneous.rename_isHomogeneous hp,
     dropLastCoord_rename k p⟩
 
 private theorem dropLastCoord_irrelevant (k : Type u) [Field k] :
-    (polyGrading k (Fin 2))₊ ≤ (polyGrading k (Fin 3))₊.map (dropLastCoord k) := by
+    (qA k (Fin 2))₊ ≤ (qA k (Fin 3))₊.map (zb k) := by
   rw [HomogeneousIdeal.irrelevant_le]
   intro n hn p hp
   obtain ⟨q, hq, rfl⟩ := dropLastCoord_homogeneous_surj k n p hp
-  exact Ideal.mem_map_of_mem (dropLastCoord k).toRingHom
+  exact Ideal.mem_map_of_mem (zb k).toRingHom
     (HomogeneousIdeal.mem_irrelevant_of_mem _ hn hq)
 
-private def projectiveLineInPlane (k : Type u) [Field k] :
+private def qV (k : Type u) [Field k] :
     (projectiveSpace k 1).left ⟶ (projectiveSpace k 2).left :=
-  Proj.map (dropLastCoord k) (dropLastCoord_irrelevant k)
+  Proj.map (zb k) (dropLastCoord_irrelevant k)
 
 private theorem dropLastCoord_away_surjective (k : Type u) [Field k]
-    {s : MvPolynomial (Fin 3) k} {n : ℕ} (hs : s ∈ polyGrading k (Fin 3) n) :
-    Function.Surjective (Away.map (dropLastCoord k) s) := by
+    {s : MvPolynomial (Fin 3) k} {n : ℕ} (hs : s ∈ qA k (Fin 3) n) :
+    Function.Surjective (Away.map (zb k) s) := by
   intro x
-  obtain ⟨m, p, hp, rfl⟩ := x.mk_surjective _ ((dropLastCoord k).2 hs)
+  obtain ⟨m, p, hp, rfl⟩ := x.mk_surjective _ ((zb k).2 hs)
   obtain ⟨q, hq, rfl⟩ := dropLastCoord_homogeneous_surj k (m • n) p hp
-  exact ⟨Away.mk _ hs m q hq, Away.map_mk (dropLastCoord k) s hs m q hq⟩
+  exact ⟨Away.mk _ hs m q hq, Away.map_mk (zb k) s hs m q hq⟩
 
 private theorem projectiveLineInPlane_closed (k : Type u) [Field k] :
-    IsClosedImmersion (projectiveLineInPlane k) := by
-  let 𝒜 := polyGrading k (Fin 3)
-  let ℬ := polyGrading k (Fin 2)
-  let f := dropLastCoord k
+    IsClosedImmersion (qV k) := by
+  let 𝒜 := qA k (Fin 3)
+  let ℬ := qA k (Fin 2)
+  let f := zb k
   let hf := dropLastCoord_irrelevant k
   change IsClosedImmersion (Proj.map f hf)
   let U (i : Σ n : PNat, 𝒜 n) := Proj.basicOpen 𝒜 i.2
@@ -1043,13 +1043,13 @@ private theorem projectiveLineInPlane_closed (k : Type u) [Field k] :
 
 private def projectiveLineInPlaneOver (k : Type u) [Field k] :
     projectiveSpace k 1 ⟶ projectiveSpace k 2 :=
-  Over.homMk (projectiveLineInPlane k) (by
-    let 𝒜 := polyGrading k (Fin 3)
-    let ℬ := polyGrading k (Fin 2)
-    let f := dropLastCoord k
+  Over.homMk (qV k) (by
+    let 𝒜 := qA k (Fin 3)
+    let ℬ := qA k (Fin 2)
+    let f := zb k
     let hf := dropLastCoord_irrelevant k
     let c (ι : Type) := CommRingCat.ofHom
-      ((GradedRing.projZeroRingHom' (polyGrading k ι)).comp MvPolynomial.C : k →+* _)
+      ((GradedRing.projZeroRingHom' (qA k ι)).comp MvPolynomial.C : k →+* _)
     change Proj.map f hf ≫ Proj.toSpecZero 𝒜 ≫ Spec.map (c (Fin 3)) =
       Proj.toSpecZero ℬ ≫ Spec.map (c (Fin 2))
     refine (Proj.mapAffineOpenCover f hf).openCover.hom_ext _ _ fun i => ?_
@@ -1067,9 +1067,9 @@ private def projectiveLineInPlaneOver (k : Type u) [Field k] :
     apply RingHom.ext
     intro a
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply]
-    have hC (ι : Type) : ((GradedRing.projZeroRingHom' (polyGrading k ι)).comp
+    have hC (ι : Type) : ((GradedRing.projZeroRingHom' (qA k ι)).comp
         MvPolynomial.C a : MvPolynomial ι k) = MvPolynomial.C a :=
-      congrArg Subtype.val (GradedRing.projZeroRingHom'_apply_coe (polyGrading k ι)
+      congrArg Subtype.val (GradedRing.projZeroRingHom'_apply_coe (qA k ι)
         ⟨MvPolynomial.C a, MvPolynomial.isHomogeneous_C ι a⟩)
     change Away.map f s
         (fromZeroRingHom 𝒜 _ ((GradedRing.projZeroRingHom' 𝒜).comp MvPolynomial.C a)) =
@@ -1092,31 +1092,31 @@ section
 open scoped Polynomial
 open Polynomial
 
-private abbrev branchRing (k : Type u) [Field k] :=
+private abbrev qt (k : Type u) [Field k] :=
   PowerSeries k ⊗[k] PowerSeries k
 
-private def orderedFirst (k : Type u) [Field k] : (PowerSeries k)[X] →+* branchRing k :=
+private def qX (k : Type u) [Field k] : (PowerSeries k)[X] →+* qt k :=
   Polynomial.eval₂RingHom (Algebra.TensorProduct.includeRight (R := k)).toRingHom
     ((PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k))
 
-private def orderedSecond (k : Type u) [Field k] : (PowerSeries k)[X] →+* branchRing k :=
+private def qi (k : Type u) [Field k] : (PowerSeries k)[X] →+* qt k :=
   Polynomial.eval₂RingHom (Algebra.TensorProduct.includeLeft (R := k) (S := k)).toRingHom
     ((1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k))
 
-private def branchEvaluation (k : Type u) [Field k] (a slope : k) :
+private def zI (k : Type u) [Field k] (a slope : k) :
     (PowerSeries k)[X] →+* PowerSeries k :=
   Polynomial.evalRingHom (PowerSeries.C a + PowerSeries.C slope * PowerSeries.X)
 
-private def closedEvaluation (k : Type u) [Field k] (a : k) :
+private def qF (k : Type u) [Field k] (a : k) :
     (PowerSeries k)[X] →+* k :=
   Polynomial.eval₂RingHom PowerSeries.constantCoeff a
 
 private theorem closedEvaluation_branchEvaluation (k : Type u) [Field k] (a slope : k) :
-    PowerSeries.constantCoeff.comp (branchEvaluation k a slope) = closedEvaluation k a := by
+    PowerSeries.constantCoeff.comp (zI k a slope) = qF k a := by
   apply Polynomial.ringHom_ext
   · intro b
-    simp [branchEvaluation, closedEvaluation]
-  · simp [branchEvaluation, closedEvaluation]
+    simp [zI, qF]
+  · simp [zI, qF]
 
 private theorem comp_linear_injective {k : Type u} [Field k] (a c : k) (hc : c ≠ 0) :
     Function.Injective (Polynomial.compRingHom (C a + C c * X)) := by
@@ -1138,10 +1138,10 @@ Laurent series fields over the polynomial ring with these coordinate
 changes gives one prime inducing both evaluation kernels. -/
 private theorem orderedBranchPrime (k : Type u) [Field k] (a b c : k) (hc : c ≠ 0)
     (hab : a + c * b = 0) :
-    ∃ z : PrimeSpectrum (branchRing k),
-      (PrimeSpectrum.comap (orderedFirst k) z).asIdeal = RingHom.ker (branchEvaluation k a c) ∧
-      (PrimeSpectrum.comap (orderedSecond k) z).asIdeal =
-        RingHom.ker (branchEvaluation k b c⁻¹) := by
+    ∃ z : PrimeSpectrum (qt k),
+      (PrimeSpectrum.comap (qX k) z).asIdeal = RingHom.ker (zI k a c) ∧
+      (PrimeSpectrum.comap (qi k) z).asIdeal =
+        RingHom.ker (zI k b c⁻¹) := by
   let A := PowerSeries k
   let F := FractionRing A
   let L := ULift.{0} F
@@ -1180,7 +1180,7 @@ private theorem orderedBranchPrime (k : Type u) [Field k] (a b c : k) (hc : c �
       commutes' := fun r => by
         change fr (inc' (PowerSeries.C r)) = fl (inc (PowerSeries.C r))
         simpa only [hpolC, hpol'C] using (hbalance (C r)).symm }
-  let φ : branchRing k →ₐ[k] B := Algebra.TensorProduct.lift FA FB (fun _ _ => Commute.all _ _)
+  let φ : qt k →ₐ[k] B := Algebra.TensorProduct.lift FA FB (fun _ _ => Commute.all _ _)
   have hX : FA PowerSeries.X = FB (PowerSeries.C a + PowerSeries.C c * PowerSeries.X) := by
     change fl (inc _) = fr (inc' _)
     simpa only [hpolX, hpol'X] using hbalance (X : k[X])
@@ -1199,18 +1199,18 @@ private theorem orderedBranchPrime (k : Type u) [Field k] (a b c : k) (hc : c �
       _ = PowerSeries.C (b + c⁻¹ * a) +
           (PowerSeries.C (c⁻¹ * c)) * PowerSeries.X := by simp only [map_add, map_mul]; ring
       _ = PowerSeries.X := by simp [h, hc]
-  have h₁ : φ.toRingHom.comp (orderedFirst k) =
-      FB.toRingHom.comp (branchEvaluation k a c) := by
+  have h₁ : φ.toRingHom.comp (qX k) =
+      FB.toRingHom.comp (zI k a c) := by
     apply Polynomial.ringHom_ext
     · intro x
-      simp [φ, orderedFirst, branchEvaluation, Algebra.TensorProduct.lift_tmul]
-    · simpa [φ, orderedFirst, branchEvaluation, Algebra.TensorProduct.lift_tmul] using hX
-  have h₂ : φ.toRingHom.comp (orderedSecond k) =
-      FA.toRingHom.comp (branchEvaluation k b c⁻¹) := by
+      simp [φ, qX, zI, Algebra.TensorProduct.lift_tmul]
+    · simpa [φ, qX, zI, Algebra.TensorProduct.lift_tmul] using hX
+  have h₂ : φ.toRingHom.comp (qi k) =
+      FA.toRingHom.comp (zI k b c⁻¹) := by
     apply Polynomial.ringHom_ext
     · intro x
-      simp [φ, orderedSecond, branchEvaluation, Algebra.TensorProduct.lift_tmul]
-    · simpa [φ, orderedSecond, branchEvaluation, Algebra.TensorProduct.lift_tmul] using hX'
+      simp [φ, qi, zI, Algebra.TensorProduct.lift_tmul]
+    · simpa [φ, qi, zI, Algebra.TensorProduct.lift_tmul] using hX'
   obtain ⟨M, hM⟩ := Ideal.exists_maximal B
   letI := hM
   let p : B →+* B ⧸ M := Ideal.Quotient.mk M
@@ -1218,27 +1218,27 @@ private theorem orderedBranchPrime (k : Type u) [Field k] (a b c : k) (hc : c �
   have hg : Function.Injective (p.comp FB.toRingHom) := (p.comp fr).injective.comp hinj'
   refine ⟨PrimeSpectrum.comap φ.toRingHom ⟨M, hM.isPrime⟩, ?_, ?_⟩
   · ext x
-    change φ (orderedFirst k x) ∈ M ↔ branchEvaluation k a c x = 0
+    change φ (qX k x) ∈ M ↔ zI k a c x = 0
     rw [← Ideal.Quotient.eq_zero_iff_mem]
-    change p ((φ.toRingHom.comp (orderedFirst k)) x) = 0 ↔ _
+    change p ((φ.toRingHom.comp (qX k)) x) = 0 ↔ _
     rw [h₁]
     exact map_eq_zero_iff _ hg
   · ext x
-    change φ (orderedSecond k x) ∈ M ↔ branchEvaluation k b c⁻¹ x = 0
+    change φ (qi k x) ∈ M ↔ zI k b c⁻¹ x = 0
     rw [← Ideal.Quotient.eq_zero_iff_mem]
-    change p ((φ.toRingHom.comp (orderedSecond k)) x) = 0 ↔ _
+    change p ((φ.toRingHom.comp (qi k)) x) = 0 ↔ _
     rw [h₂]
     exact map_eq_zero_iff _ hf
 
 private theorem branchSpecializes (k : Type u) [Field k] (a slope : k)
-    (z : PrimeSpectrum (PowerSeries k)[X]) (hz : z.asIdeal = RingHom.ker (branchEvaluation k a slope)) :
-    z ⤳ PrimeSpectrum.comap (closedEvaluation k a) (⊥ : PrimeSpectrum k) := by
+    (z : PrimeSpectrum (PowerSeries k)[X]) (hz : z.asIdeal = RingHom.ker (zI k a slope)) :
+    z ⤳ PrimeSpectrum.comap (qF k a) (⊥ : PrimeSpectrum k) := by
   apply (PrimeSpectrum.le_iff_specializes _ _).mp
   change z.asIdeal ≤ _
   rw [hz]
   intro x hx
-  change branchEvaluation k a slope x = 0 at hx
-  change closedEvaluation k a x ∈ (⊥ : Ideal k)
+  change zI k a slope x = 0 at hx
+  change qF k a x ∈ (⊥ : Ideal k)
   rw [← closedEvaluation_branchEvaluation k a slope, RingHom.comp_apply, hx, map_zero]
   exact Ideal.zero_mem _
 
@@ -1249,66 +1249,66 @@ private theorem orderedLineFactorization {k : Type*} [CommRing k]
   linear_combination (a - (s + t)) * h
 
 private theorem orderedFirst_in_conic (k : Type u) [Field k] (a b c : k) (hab : a + c * b = 0)
-    (z : PrimeSpectrum (branchRing k))
-    (hz : (PrimeSpectrum.comap (orderedFirst k) z).asIdeal =
-      RingHom.ker (branchEvaluation k a c)) :
+    (z : PrimeSpectrum (qt k))
+    (hz : (PrimeSpectrum.comap (qX k) z).asIdeal =
+      RingHom.ker (zI k a c)) :
     let A := PowerSeries k
     let s := (PowerSeries.X : A) ⊗ₜ[k] (1 : A)
     let t := (1 : A) ⊗ₜ[k] (PowerSeries.X : A)
-    let ι := algebraMap k (branchRing k)
+    let ι := algebraMap k (qt k)
     (1 + ι c)^2 * (s * t) - ι c * (s + t - ι a) * (s + t - ι b) ∈ z.asIdeal := by
   dsimp only
-  have e (r : k) : orderedFirst k (C (PowerSeries.C r)) = algebraMap k (branchRing k) r := by
-    simpa [orderedFirst] using (Algebra.TensorProduct.includeRight
+  have e (r : k) : qX k (C (PowerSeries.C r)) = algebraMap k (qt k) r := by
+    simpa [qX] using (Algebra.TensorProduct.includeRight
       (R := k) (A := PowerSeries k) (B := PowerSeries k)).commutes r
   have hlin : X - C (PowerSeries.C a) - C (PowerSeries.C c) * C PowerSeries.X ∈
-      (PrimeSpectrum.comap (orderedFirst k) z).asIdeal := by
+      (PrimeSpectrum.comap (qX k) z).asIdeal := by
     rw [hz, RingHom.mem_ker]
-    simp [branchEvaluation]
-  change orderedFirst k _ ∈ z.asIdeal at hlin
+    simp [zI]
+  change qX k _ ∈ z.asIdeal at hlin
   simp only [map_sub, map_mul, e] at hlin
-  rw [show orderedFirst k X = (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k) by
-      simp [orderedFirst],
-    show orderedFirst k (C PowerSeries.X) = (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k) by
-      simp [orderedFirst, Algebra.TensorProduct.includeRight_apply]] at hlin
-  have h := congrArg (algebraMap k (branchRing k)) hab
+  rw [show qX k X = (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k) by
+      simp [qX],
+    show qX k (C PowerSeries.X) = (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k) by
+      simp [qX, Algebra.TensorProduct.includeRight_apply]] at hlin
+  have h := congrArg (algebraMap k (qt k)) hab
   simp only [map_add, map_mul, map_zero] at h
   rw [← orderedLineFactorization _ _ _ _ _ h]
   exact Ideal.mul_mem_right _ _ hlin
 
-private abbrev bivariateStage (k : Type u) [Field k] (n : ℕ) :=
+private abbrev zf (k : Type u) [Field k] (n : ℕ) :=
   MvPolynomial (Option Unit) k ⧸ MvPolynomial.idealOfVars (Option Unit) k ^ (n + 1)
 
-private def seriesIdeal (k : Type u) [Field k] : Ideal (PowerSeries k) :=
+private def zh (k : Type u) [Field k] : Ideal (PowerSeries k) :=
   Ideal.span {(PowerSeries.X : PowerSeries k)}
 
-private def directionalReduce (k : Type u) [Field k] (n : ℕ) :
-    (PowerSeries k)[X] →+* (PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1))[X] :=
+private def qr (k : Type u) [Field k] (n : ℕ) :
+    (PowerSeries k)[X] →+* (PowerSeries k ⧸ (zh k) ^ (n + 1))[X] :=
   Polynomial.mapRingHom (Ideal.Quotient.mk _)
 
 private def leftSeriesTruncation (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries k →+* bivariateStage k n :=
-  (bivariateTruncation k n).comp PowerSeries.C
+    PowerSeries k →+* zf k n :=
+  (qe k n).comp PowerSeries.C
 
 private def rightSeriesTruncation (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries k →+* bivariateStage k n :=
-  (bivariateTruncation k n).comp (PowerSeries.mapAlgHom (Algebra.ofId k (PowerSeries k))).toRingHom
+    PowerSeries k →+* zf k n :=
+  (qe k n).comp (PowerSeries.mapAlgHom (Algebra.ofId k (PowerSeries k))).toRingHom
 
 private def leftSeriesStage (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1) →+* bivariateStage k n :=
+    PowerSeries k ⧸ (zh k) ^ (n + 1) →+* zf k n :=
   Ideal.Quotient.lift _ (leftSeriesTruncation k n) (by
     intro x hx
-    rw [seriesIdeal, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
+    rw [zh, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
     obtain ⟨y, rfl⟩ := hx
     rw [map_mul, show leftSeriesTruncation k n (PowerSeries.X ^ (n + 1)) = 0 from
       by simpa only [leftSeriesTruncation, RingHom.comp_apply, map_pow] using bivariateTruncation_inner k n,
       zero_mul])
 
 private def rightSeriesStage (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1) →+* bivariateStage k n :=
+    PowerSeries k ⧸ (zh k) ^ (n + 1) →+* zf k n :=
   Ideal.Quotient.lift _ (rightSeriesTruncation k n) (by
     intro x hx
-    rw [seriesIdeal, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
+    rw [zh, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
     obtain ⟨y, rfl⟩ := hx
     rw [map_mul, show rightSeriesTruncation k n (PowerSeries.X ^ (n + 1)) = 0 from
       by simpa only [rightSeriesTruncation, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
@@ -1316,36 +1316,36 @@ private def rightSeriesStage (k : Type u) [Field k] (n : ℕ) :
         using bivariateTruncation_outer k n, zero_mul])
 
 private def bivariateFirstStage (k : Type u) [Field k] (n : ℕ) :
-    (PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1))[X] →+* bivariateStage k n :=
+    (PowerSeries k ⧸ (zh k) ^ (n + 1))[X] →+* zf k n :=
   Polynomial.eval₂RingHom (rightSeriesStage k n)
     (leftSeriesTruncation k n PowerSeries.X)
 
 private def bivariateSecondStage (k : Type u) [Field k] (n : ℕ) :
-    (PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1))[X] →+* bivariateStage k n :=
+    (PowerSeries k ⧸ (zh k) ^ (n + 1))[X] →+* zf k n :=
   Polynomial.eval₂RingHom (leftSeriesStage k n)
     (rightSeriesTruncation k n PowerSeries.X)
 
 private theorem bivariateFirstStage_factor (k : Type u) [Field k] (n : ℕ) :
-    (bivariateFirstStage k n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp (orderedFirst k)) := by
+    (bivariateFirstStage k n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp (qX k)) := by
   apply Polynomial.ringHom_ext
   · intro x
-    simp [bivariateFirstStage, directionalReduce, rightSeriesStage, rightSeriesTruncation,
-      orderedFirst, powerSeriesTensor, Algebra.TensorProduct.lift_tmul,
+    simp [bivariateFirstStage, qr, rightSeriesStage, rightSeriesTruncation,
+      qX, qQ, Algebra.TensorProduct.lift_tmul,
       Algebra.TensorProduct.includeRight_apply]
-  · simp [bivariateFirstStage, directionalReduce, leftSeriesTruncation,
-      orderedFirst, powerSeriesTensor, Algebra.TensorProduct.lift_tmul]
+  · simp [bivariateFirstStage, qr, leftSeriesTruncation,
+      qX, qQ, Algebra.TensorProduct.lift_tmul]
 
 private theorem bivariateSecondStage_factor (k : Type u) [Field k] (n : ℕ) :
-    (bivariateSecondStage k n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp (orderedSecond k)) := by
+    (bivariateSecondStage k n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp (qi k)) := by
   apply Polynomial.ringHom_ext
   · intro x
-    simp [bivariateSecondStage, directionalReduce, leftSeriesStage, leftSeriesTruncation,
-      orderedSecond, powerSeriesTensor, Algebra.TensorProduct.lift_tmul,
+    simp [bivariateSecondStage, qr, leftSeriesStage, leftSeriesTruncation,
+      qi, qQ, Algebra.TensorProduct.lift_tmul,
       Algebra.TensorProduct.includeLeft_apply]
-  · simp [bivariateSecondStage, directionalReduce, rightSeriesTruncation,
-      orderedSecond, powerSeriesTensor, Algebra.TensorProduct.lift_tmul]
+  · simp [bivariateSecondStage, qr, rightSeriesTruncation,
+      qi, qQ, Algebra.TensorProduct.lift_tmul]
 
 private def rationalPoint (k : Type u) [Field k] (a : k) : PrimeSpectrum k[X] :=
   PrimeSpectrum.comap (Polynomial.evalRingHom a) (⊥ : PrimeSpectrum k)
@@ -1374,41 +1374,41 @@ private theorem rationalPoints_in_open (k : Type u) [Field k] [Infinite k]
     hsub ((rationalPoint_mem_basicOpen k a f).2 ha.2),
     hsub ((rationalPoint_mem_basicOpen k b f).2 hb.2.2)⟩
 
-private abbrev pairRing (k : Type u) [Field k] := MvPolynomial (Fin 2) k
+private abbrev zH (k : Type u) [Field k] := MvPolynomial (Fin 2) k
 
 /- On the affine chart the map from ordered roots to coefficients sends
 (s,t) to (s+t,st). Adjoining one root of the universal monic quadratic
 exhibits a free extension of rank two. -/
-private def sumProduct (k : Type u) [Field k] : pairRing k →ₐ[k] pairRing k :=
+private def zX (k : Type u) [Field k] : zH k →ₐ[k] zH k :=
   MvPolynomial.aeval (fun i : Fin 2 =>
     if i = 0 then MvPolynomial.X 0 + MvPolynomial.X 1
     else MvPolynomial.X 0 * MvPolynomial.X 1)
 
-private def rootPolynomial (k : Type u) [Field k] : (pairRing k)[X] :=
+private def qS (k : Type u) [Field k] : (zH k)[X] :=
   Polynomial.X ^ 2 + Polynomial.C (-MvPolynomial.X 0) * Polynomial.X +
     Polynomial.C (MvPolynomial.X 1)
 
 private theorem rootPolynomial_degree (k : Type u) [Field k] :
-    (rootPolynomial k).IsMonicOfDegree 2 :=
+    (qS k).IsMonicOfDegree 2 :=
   Polynomial.isMonicOfDegree_add_add_two _ _
 
 private def rootToOrdered (k : Type u) [Field k] :
-    AdjoinRoot (rootPolynomial k) →ₐ[k] pairRing k :=
-  AdjoinRoot.liftAlgHom _ (sumProduct k) (MvPolynomial.X 0) (by
-    simp [rootPolynomial, sumProduct]
+    AdjoinRoot (qS k) →ₐ[k] zH k :=
+  AdjoinRoot.liftAlgHom _ (zX k) (MvPolynomial.X 0) (by
+    simp [qS, zX]
     ring)
 
 private def orderedToRoot (k : Type u) [Field k] :
-    pairRing k →ₐ[k] AdjoinRoot (rootPolynomial k) :=
+    zH k →ₐ[k] AdjoinRoot (qS k) :=
   MvPolynomial.aeval (fun i : Fin 2 =>
-    if i = 0 then AdjoinRoot.root (rootPolynomial k)
-    else AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 0) - AdjoinRoot.root (rootPolynomial k))
+    if i = 0 then AdjoinRoot.root (qS k)
+    else AdjoinRoot.of (qS k) (MvPolynomial.X 0) - AdjoinRoot.root (qS k))
 
 private theorem root_mul_other (k : Type u) [Field k] :
-    AdjoinRoot.root (rootPolynomial k) *
-      (AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 0) - AdjoinRoot.root (rootPolynomial k)) =
-      AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 1) := by
-  have h := AdjoinRoot.eval₂_root (rootPolynomial k)
+    AdjoinRoot.root (qS k) *
+      (AdjoinRoot.of (qS k) (MvPolynomial.X 0) - AdjoinRoot.root (qS k)) =
+      AdjoinRoot.of (qS k) (MvPolynomial.X 1) := by
+  have h := AdjoinRoot.eval₂_root (qS k)
   change Polynomial.eval₂ _ _
     (Polynomial.X ^ 2 + Polynomial.C (-MvPolynomial.X 0) * Polynomial.X +
       Polynomial.C (MvPolynomial.X 1)) = _ at h
@@ -1416,52 +1416,52 @@ private theorem root_mul_other (k : Type u) [Field k] :
     Polynomial.eval₂_mul, Polynomial.eval₂_neg, Polynomial.eval₂_C, map_neg] at h
   linear_combination -h
 
-private def orderedRootsEquiv (k : Type u) [Field k] :
-    AdjoinRoot (rootPolynomial k) ≃ₐ[k] pairRing k :=
+private def qc (k : Type u) [Field k] :
+    AdjoinRoot (qS k) ≃ₐ[k] zH k :=
   AlgEquiv.ofAlgHom (rootToOrdered k) (orderedToRoot k)
     (by
       apply MvPolynomial.algHom_ext
       intro i
       fin_cases i <;>
-        simp [rootToOrdered, orderedToRoot, sumProduct])
+        simp [rootToOrdered, orderedToRoot, zX])
     (by
       apply AdjoinRoot.algHom_ext'
       · apply MvPolynomial.algHom_ext
         intro i
         fin_cases i <;>
-          simp [rootToOrdered, orderedToRoot, sumProduct, AdjoinRoot.ofAlgHom, root_mul_other]
+          simp [rootToOrdered, orderedToRoot, zX, AdjoinRoot.ofAlgHom, root_mul_other]
       · simp [rootToOrdered, orderedToRoot])
 
-private theorem orderedRootsEquiv_of (k : Type u) [Field k] (p : pairRing k) :
-    orderedRootsEquiv k (AdjoinRoot.of (rootPolynomial k) p) = sumProduct k p :=
-  show rootToOrdered k (AdjoinRoot.of (rootPolynomial k) p) = _
+private theorem orderedRootsEquiv_of (k : Type u) [Field k] (p : zH k) :
+    qc k (AdjoinRoot.of (qS k) p) = zX k p :=
+  show rootToOrdered k (AdjoinRoot.of (qS k) p) = _
   by simp [rootToOrdered]
 
 private theorem sumProduct_faithfullyFlat (k : Type u) [Field k] :
-    (sumProduct k).toRingHom.FaithfullyFlat := by
+    (zX k).toRingHom.FaithfullyFlat := by
   let P := AdjoinRoot.powerBasis' (rootPolynomial_degree k).monic
-  letI : Module.Free (pairRing k) (AdjoinRoot (rootPolynomial k)) :=
+  letI : Module.Free (zH k) (AdjoinRoot (qS k)) :=
     Module.Free.of_basis P.basis
-  letI : Nontrivial (AdjoinRoot (rootPolynomial k)) :=
-    (orderedRootsEquiv k).symm.injective.nontrivial
-  have h₁ : (AdjoinRoot.of (rootPolynomial k)).FaithfullyFlat :=
+  letI : Nontrivial (AdjoinRoot (qS k)) :=
+    (qc k).symm.injective.nontrivial
+  have h₁ : (AdjoinRoot.of (qS k)).FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance
-  have h₂ : (orderedRootsEquiv k).toRingHom.FaithfullyFlat :=
-    RingHom.FaithfullyFlat.of_bijective (orderedRootsEquiv k).bijective
-  have heq : (orderedRootsEquiv k).toRingHom.comp (AdjoinRoot.of (rootPolynomial k)) =
-      (sumProduct k).toRingHom := RingHom.ext (orderedRootsEquiv_of k)
+  have h₂ : (qc k).toRingHom.FaithfullyFlat :=
+    RingHom.FaithfullyFlat.of_bijective (qc k).bijective
+  have heq : (qc k).toRingHom.comp (AdjoinRoot.of (qS k)) =
+      (zX k).toRingHom := RingHom.ext (orderedRootsEquiv_of k)
   rw [← heq]
   exact RingHom.FaithfullyFlat.stableUnderComposition _ _ h₁ h₂
 
 private theorem sumProduct_spec_regularEpi (k : Type u) [Field k] :
-    IsRegularEpi (Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom)) := by
-  let f := CommRingCat.ofHom (sumProduct k).toRingHom
+    IsRegularEpi (Spec.map (CommRingCat.ofHom (zX k).toRingHom)) := by
+  let f := CommRingCat.ofHom (zX k).toRingHom
   have h := (flat_and_surjective_SpecMap_iff f).2 (sumProduct_faithfullyFlat k)
   letI : Flat (Spec.map f) := h.1
   letI : Surjective (Spec.map f) := h.2
   exact isRegularEpi_of_flat_of_surjective_of_isAffine (Spec.map f)
 
-private def graphEvaluation (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
+private def zd (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
     (σ : A →ₐ[R] A) : A ⊗[R] A →ₐ[A] A :=
   Algebra.TensorProduct.lift (Algebra.ofId A A) σ (fun _ _ => Commute.all _ _)
 
@@ -1469,8 +1469,8 @@ private theorem quadratic_kernel_pair_injective
     {R : Type u} {A : Type v} [CommRing R] [CommRing A] [IsDomain A] [Algebra R A]
     (b : Module.Basis (Fin 2) R A) (hb : b 0 = 1)
     (σ : A →ₐ[R] A) (hσ : b 1 ≠ σ (b 1)) :
-    Function.Injective ((graphEvaluation R A (AlgHom.id R A)).toRingHom.prod
-      (graphEvaluation R A σ).toRingHom) := by
+    Function.Injective ((zd R A (AlgHom.id R A)).toRingHom.prod
+      (zd R A σ).toRingHom) := by
   apply (injective_iff_map_eq_zero _).2
   intro z hz
   let t := b.baseChange A
@@ -1480,14 +1480,14 @@ private theorem quadratic_kernel_pair_injective
     simpa only [t, Fin.sum_univ_two, Module.Basis.baseChange_apply] using t.sum_repr z
   have h₁ : a + c * b 1 = 0 := by
     have hz₁ := congrArg Prod.fst hz
-    change graphEvaluation R A (AlgHom.id R A) z = 0 at hz₁
+    change zd R A (AlgHom.id R A) z = 0 at hz₁
     rw [← h] at hz₁
-    simpa [graphEvaluation, Algebra.smul_def, hb] using hz₁
+    simpa [zd, Algebra.smul_def, hb] using hz₁
   have h₂ : a + c * σ (b 1) = 0 := by
     have hz₂ := congrArg Prod.snd hz
-    change graphEvaluation R A σ z = 0 at hz₂
+    change zd R A σ z = 0 at hz₂
     rw [← h] at hz₂
-    simpa [graphEvaluation, Algebra.smul_def, hb] using hz₂
+    simpa [zd, Algebra.smul_def, hb] using hz₂
   have hc : c = 0 := by
     have hm : c * (b 1 - σ (b 1)) = 0 := by
       linear_combination h₁ - h₂
@@ -1595,11 +1595,11 @@ private theorem quadratic_quotient
   letI : IsRegularEpi q := isRegularEpi_of_flat_of_surjective_of_isAffine q
   let e := pullbackSpecIso R A A
   have hk : pullback.fst q q ≫ f = pullback.snd q q ≫ f := by
-    let f₁ := graphEvaluation R A (AlgHom.id R A)
-    let f₂ := graphEvaluation R A σ
-    have surj (τ : A →ₐ[R] A) : Function.Surjective (graphEvaluation R A τ) := by
+    let f₁ := zd R A (AlgHom.id R A)
+    let f₂ := zd R A σ
+    have surj (τ : A →ₐ[R] A) : Function.Surjective (zd R A τ) := by
       intro x
-      exact ⟨x ⊗ₜ[R] 1, by simp [graphEvaluation]⟩
+      exact ⟨x ⊗ₜ[R] 1, by simp [zd]⟩
     let d := Spec.map (CommRingCat.ofHom (f₁.toRingHom.prod f₂.toRingHom))
     letI : Epi d := graph_product_spec_epi _ _ (quadratic_kernel_pair_injective b hb σ hσ)
       (surj _) (surj _)
@@ -1607,20 +1607,20 @@ private theorem quadratic_quotient
       (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] A))
     let r := Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toRingHom)
-    have hl (τ : A →ₐ[R] A) : Spec.map (CommRingCat.ofHom (graphEvaluation R A τ).toRingHom) ≫ l =
+    have hl (τ : A →ₐ[R] A) : Spec.map (CommRingCat.ofHom (zd R A τ).toRingHom) ≫ l =
         𝟙 _ := by
       rw [← Spec.map_comp, ← Spec.map_id]
       congr 1
       apply CommRingCat.hom_ext
       ext x
-      simp [graphEvaluation]
-    have hr (τ : A →ₐ[R] A) : Spec.map (CommRingCat.ofHom (graphEvaluation R A τ).toRingHom) ≫ r =
+      simp [zd]
+    have hr (τ : A →ₐ[R] A) : Spec.map (CommRingCat.ofHom (zd R A τ).toRingHom) ≫ r =
         Spec.map (CommRingCat.ofHom τ.toRingHom) := by
       rw [← Spec.map_comp]
       congr 1
       apply CommRingCat.hom_ext
       ext x
-      simp [graphEvaluation]
+      simp [zd]
     rw [← cancel_epi e.inv, ← Category.assoc, ← Category.assoc]
     rw [pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
     change l ≫ f = r ≫ f
@@ -1648,13 +1648,13 @@ private theorem quadratic_quotient
   exact ⟨g, hg, fun g' hg' => (cancel_epi q).mp (hg'.trans hg.symm)⟩
 
 private def swapRoot (k : Type u) [Field k] :
-    AdjoinRoot (rootPolynomial k) →ₐ[pairRing k] AdjoinRoot (rootPolynomial k) :=
-  AdjoinRoot.liftAlgHom _ (Algebra.ofId (pairRing k) (AdjoinRoot (rootPolynomial k)))
-    (AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 0) - AdjoinRoot.root (rootPolynomial k))
+    AdjoinRoot (qS k) →ₐ[zH k] AdjoinRoot (qS k) :=
+  AdjoinRoot.liftAlgHom _ (Algebra.ofId (zH k) (AdjoinRoot (qS k)))
+    (AdjoinRoot.of (qS k) (MvPolynomial.X 0) - AdjoinRoot.root (qS k))
     (by
-      let z := AdjoinRoot.root (rootPolynomial k)
-      let a := AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 0)
-      let b := AdjoinRoot.of (rootPolynomial k) (MvPolynomial.X 1)
+      let z := AdjoinRoot.root (qS k)
+      let a := AdjoinRoot.of (qS k) (MvPolynomial.X 0)
+      let b := AdjoinRoot.of (qS k) (MvPolynomial.X 1)
       have h : z * (a - z) = b := root_mul_other k
       change Polynomial.eval₂ _ (a - z) (Polynomial.X ^ 2 +
         Polynomial.C (-MvPolynomial.X 0) * Polynomial.X + Polynomial.C (MvPolynomial.X 1)) = 0
@@ -1665,92 +1665,92 @@ private def swapRoot (k : Type u) [Field k] :
       linear_combination -h)
 
 private theorem sumProduct_quotient_on_roots (k : Type u) [Field k]
-    {T : Scheme.{u}} (f : Spec (.of (AdjoinRoot (rootPolynomial k))) ⟶ T)
+    {T : Scheme.{u}} (f : Spec (.of (AdjoinRoot (qS k))) ⟶ T)
     (hf : Spec.map (CommRingCat.ofHom (swapRoot k).toRingHom) ≫ f = f) :
-    ∃! g : Spec (.of (pairRing k)) ⟶ T,
-      Spec.map (CommRingCat.ofHom (AdjoinRoot.of (rootPolynomial k))) ≫ g = f := by
+    ∃! g : Spec (.of (zH k)) ⟶ T,
+      Spec.map (CommRingCat.ofHom (AdjoinRoot.of (qS k))) ≫ g = f := by
   let P := AdjoinRoot.powerBasis' (rootPolynomial_degree k).monic
   have hd : P.dim = 2 := (rootPolynomial_degree k).natDegree_eq
   let b := P.basis.reindex (finCongr hd)
   have hb₀ : b 0 = 1 := by
     rw [Module.Basis.reindex_apply, P.basis_eq_pow]
     exact pow_zero _
-  have hb₁ : b 1 = AdjoinRoot.root (rootPolynomial k) := by
+  have hb₁ : b 1 = AdjoinRoot.root (qS k) := by
     rw [Module.Basis.reindex_apply, P.basis_eq_pow]
     exact pow_one _
-  letI : IsDomain (AdjoinRoot (rootPolynomial k)) :=
-    Function.Injective.isDomain (orderedRootsEquiv k).toRingHom (orderedRootsEquiv k).injective
-  letI : Module.Free (pairRing k) (AdjoinRoot (rootPolynomial k)) := Module.Free.of_basis b
+  letI : IsDomain (AdjoinRoot (qS k)) :=
+    Function.Injective.isDomain (qc k).toRingHom (qc k).injective
+  letI : Module.Free (zH k) (AdjoinRoot (qS k)) := Module.Free.of_basis b
   refine quadratic_quotient b hb₀ (swapRoot k) ?_ f hf
   rw [hb₁]
   intro h
-  have h' := congrArg (orderedRootsEquiv k) h
-  change rootToOrdered k (AdjoinRoot.root (rootPolynomial k)) =
-    rootToOrdered k (swapRoot k (AdjoinRoot.root (rootPolynomial k))) at h'
-  simpa [swapRoot, rootToOrdered, sumProduct] using h'
+  have h' := congrArg (qc k) h
+  change rootToOrdered k (AdjoinRoot.root (qS k)) =
+    rootToOrdered k (swapRoot k (AdjoinRoot.root (qS k))) at h'
+  simpa [swapRoot, rootToOrdered, zX] using h'
 
-private def swapOrdered (k : Type u) [Field k] : pairRing k →ₐ[k] pairRing k :=
+private def zg (k : Type u) [Field k] : zH k →ₐ[k] zH k :=
   MvPolynomial.rename (Equiv.swap (0 : Fin 2) 1)
 
 private theorem orderedRootsEquiv_swap (k : Type u) [Field k] :
-    (orderedRootsEquiv k).toRingHom.comp (swapRoot k).toRingHom =
-      (swapOrdered k).toRingHom.comp (orderedRootsEquiv k).toRingHom := by
+    (qc k).toRingHom.comp (swapRoot k).toRingHom =
+      (zg k).toRingHom.comp (qc k).toRingHom := by
   have h : (rootToOrdered k).comp ((swapRoot k).restrictScalars k) =
-      (swapOrdered k).comp (rootToOrdered k) := by
+      (zg k).comp (rootToOrdered k) := by
     apply AdjoinRoot.algHom_ext'
     · apply MvPolynomial.algHom_ext
       intro i
-      have hfix (r : pairRing k) : swapRoot k (AdjoinRoot.of (rootPolynomial k) r) =
-          AdjoinRoot.of (rootPolynomial k) r := (swapRoot k).commutes r
+      have hfix (r : zH k) : swapRoot k (AdjoinRoot.of (qS k) r) =
+          AdjoinRoot.of (qS k) r := (swapRoot k).commutes r
       fin_cases i <;>
-        simp [rootToOrdered, swapOrdered, sumProduct, AdjoinRoot.ofAlgHom, hfix, add_comm, mul_comm]
-    · simp [swapRoot, rootToOrdered, swapOrdered, sumProduct]
+        simp [rootToOrdered, zg, zX, AdjoinRoot.ofAlgHom, hfix, add_comm, mul_comm]
+    · simp [swapRoot, rootToOrdered, zg, zX]
   apply RingHom.ext
   intro x
   exact DFunLike.congr_fun h x
 
 private theorem sumProduct_quotient (k : Type u) [Field k]
-    {T : Scheme.{u}} (f : Spec (.of (pairRing k)) ⟶ T)
-    (hf : Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) ≫ f = f) :
-    ∃! g : Spec (.of (pairRing k)) ⟶ T,
-      Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom) ≫ g = f := by
-  let e := (Scheme.Spec.mapIso (orderedRootsEquiv k).toCommRingCatIso.op).symm
+    {T : Scheme.{u}} (f : Spec (.of (zH k)) ⟶ T)
+    (hf : Spec.map (CommRingCat.ofHom (zg k).toRingHom) ≫ f = f) :
+    ∃! g : Spec (.of (zH k)) ⟶ T,
+      Spec.map (CommRingCat.ofHom (zX k).toRingHom) ≫ g = f := by
+  let e := (Scheme.Spec.mapIso (qc k).toCommRingCatIso.op).symm
   have hs : Spec.map (CommRingCat.ofHom (swapRoot k).toRingHom) ≫ e.hom =
-      e.hom ≫ Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) := by
+      e.hom ≫ Spec.map (CommRingCat.ofHom (zg k).toRingHom) := by
     change Spec.map (CommRingCat.ofHom (swapRoot k).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (orderedRootsEquiv k).symm.toRingHom) =
-      Spec.map (CommRingCat.ofHom (orderedRootsEquiv k).symm.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom)
+      Spec.map (CommRingCat.ofHom (qc k).symm.toRingHom) =
+      Spec.map (CommRingCat.ofHom (qc k).symm.toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (zg k).toRingHom)
     rw [← Spec.map_comp, ← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro x
-    change swapRoot k ((orderedRootsEquiv k).symm x) =
-      (orderedRootsEquiv k).symm (swapOrdered k x)
-    apply (orderedRootsEquiv k).injective
+    change swapRoot k ((qc k).symm x) =
+      (qc k).symm (zg k x)
+    apply (qc k).injective
     rw [AlgEquiv.apply_symm_apply]
-    have h := DFunLike.congr_fun (orderedRootsEquiv_swap k) ((orderedRootsEquiv k).symm x)
-    change orderedRootsEquiv k (swapRoot k ((orderedRootsEquiv k).symm x)) =
-      swapOrdered k (orderedRootsEquiv k ((orderedRootsEquiv k).symm x)) at h
+    have h := DFunLike.congr_fun (orderedRootsEquiv_swap k) ((qc k).symm x)
+    change qc k (swapRoot k ((qc k).symm x)) =
+      zg k (qc k ((qc k).symm x)) at h
     rwa [AlgEquiv.apply_symm_apply] at h
-  have he : e.hom ≫ Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom) =
-      Spec.map (CommRingCat.ofHom (AdjoinRoot.of (rootPolynomial k))) := by
-    change Spec.map (CommRingCat.ofHom (orderedRootsEquiv k).symm.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom) = _
+  have he : e.hom ≫ Spec.map (CommRingCat.ofHom (zX k).toRingHom) =
+      Spec.map (CommRingCat.ofHom (AdjoinRoot.of (qS k))) := by
+    change Spec.map (CommRingCat.ofHom (qc k).symm.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (zX k).toRingHom) = _
     rw [← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro x
-    change (orderedRootsEquiv k).symm (sumProduct k x) = AdjoinRoot.of (rootPolynomial k) x
-    apply (orderedRootsEquiv k).injective
+    change (qc k).symm (zX k x) = AdjoinRoot.of (qS k) x
+    apply (qc k).injective
     rw [AlgEquiv.apply_symm_apply, orderedRootsEquiv_of]
   obtain ⟨g, hg, hu⟩ := sumProduct_quotient_on_roots k (e.hom ≫ f) (by rw [← Category.assoc, hs, Category.assoc, hf])
   refine ⟨g, ?_, fun g' hg' => hu g' ?_⟩
   · apply (cancel_epi e.hom).mp
     rwa [← Category.assoc, he]
-  · change Spec.map (CommRingCat.ofHom (AdjoinRoot.of (rootPolynomial k))) ≫ g' = e.hom ≫ f
+  · change Spec.map (CommRingCat.ofHom (AdjoinRoot.of (qS k))) ≫ g' = e.hom ≫ f
     rw [← he, Category.assoc, hg']
 
 end
@@ -1762,7 +1762,7 @@ private def factorThickening {W X Y : Scheme.{u}} (j : X ⟶ Y) (n : ℕ)
 
 private theorem factorThickening_comp {W X Y : Scheme.{u}} (j : X ⟶ Y) (n : ℕ)
     (f : W ⟶ Y) (h : j.ker ^ (n + 1) ≤ f.ker) :
-    factorThickening j n f h ≫ (thickeningLegs j).app n = f := by
+    factorThickening j n f h ≫ (qk j).app n = f := by
   change (f.toImage ≫ Scheme.IdealSheafData.inclusion h) ≫
     (j.ker ^ (n + 1)).subschemeι = f
   rw [Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι, Scheme.Hom.toImage_imageι]
@@ -1773,18 +1773,18 @@ private def factorThickeningDiagram {D : ℕ ⥤ Scheme.{u}} {X Y : Scheme.{u}}
     D ⟶ thickenings j where
   app n := factorThickening j n (f.app n) (h n)
   naturality m n a := by
-    let e := (thickeningLegs j).app n
+    let e := (qk j).app n
     let _ : Mono e := inferInstanceAs (Mono (j.ker ^ (n + 1)).subschemeι)
     apply (cancel_mono e).mp
-    have he : (thickenings j).map a ≫ e = (thickeningLegs j).app m := by
-      exact (thickeningLegs j).naturality a |>.trans (Category.comp_id _)
+    have he : (thickenings j).map a ≫ e = (qk j).app m := by
+      exact (qk j).naturality a |>.trans (Category.comp_id _)
     simp only [Category.assoc, he, e, factorThickening_comp]
     simp
 
 private theorem factorThickeningDiagram_comp {D : ℕ ⥤ Scheme.{u}} {X Y : Scheme.{u}}
     (j : X ⟶ Y) (f : D ⟶ (Functor.const ℕ).obj Y)
     (h : ∀ n, j.ker ^ (n + 1) ≤ (f.app n).ker) :
-    factorThickeningDiagram j f h ≫ thickeningLegs j = f := by
+    factorThickeningDiagram j f h ≫ qk j = f := by
   ext n
   apply factorThickening_comp
 
@@ -1814,102 +1814,102 @@ private theorem hom_ext_of_specializations_to_subset {X Y : Scheme.{u}}
   rw [← Scheme.Hom.resLE_comp_ι f inf_le_left,
     ← Scheme.Hom.resLE_comp_ι g inf_le_right, hloc _ _ _ _ hV]
 
-private def tupleEval (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
+private def qL (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) : MvPolynomial (Fin (d + 1)) k →+* R :=
   (MvPolynomial.aeval x).toRingHom
 
 private theorem tupleEval_irrelevant (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤) :
-    ((polyGrading k (Fin (d + 1)))₊).toIdeal.map (tupleEval k d x) = ⊤ := by
+    ((qA k (Fin (d + 1)))₊).toIdeal.map (qL k d x) = ⊤ := by
   apply top_unique
   rw [← hx, Ideal.span_le]
   rintro _ ⟨i, rfl⟩
-  have h := Ideal.mem_map_of_mem (tupleEval k d x)
-    (HomogeneousIdeal.mem_irrelevant_of_mem _ Nat.zero_lt_one (coord_mem k i))
-  simpa [tupleEval] using h
+  have h := Ideal.mem_map_of_mem (qL k d x)
+    (HomogeneousIdeal.mem_irrelevant_of_mem _ Nat.zero_lt_one (qU k i))
+  simpa [qL] using h
 
-private def affineTuple (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
+private def qH (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤) :
     Spec (.of R) ⟶ (projectiveSpace k d).left :=
-  Proj.fromOfGlobalSections _ (((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x))
+  Proj.fromOfGlobalSections _ (((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x))
     (by
       rw [← Ideal.map_map, tupleEval_irrelevant k d x hx, Ideal.map_top])
 
 private theorem affineTuple_over (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤) :
-    affineTuple k d x hx ≫ (projectiveSpace k d).hom =
+    qH k d x hx ≫ (projectiveSpace k d).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
   change Proj.fromOfGlobalSections _ f _ ≫ Proj.toSpecZero _ ≫
-    Spec.map (CommRingCat.ofHom (projConstants k _)) = _
+    Spec.map (CommRingCat.ofHom (qj k _)) = _
   rw [Proj.fromOfGlobalSections_toSpecZero_assoc]
   rw [← Spec.map_comp]
-  have h : (CommRingCat.ofHom (projConstants k (Fin (d + 1))) ≫
+  have h : (CommRingCat.ofHom (qj k (Fin (d + 1))) ≫
       CommRingCat.ofHom (f.comp (algebraMap _ _))) =
       CommRingCat.ofHom (((Scheme.ΓSpecIso (.of R)).inv).hom.comp (algebraMap k R)) := by
     apply CommRingCat.hom_ext
     ext a
-    change f (↑(projConstants k (Fin (d + 1)) a)) = _
+    change f (↑(qj k (Fin (d + 1)) a)) = _
     rw [projConstants_apply]
-    change (Scheme.ΓSpecIso (.of R)).inv (tupleEval k d x (MvPolynomial.C a)) =
+    change (Scheme.ΓSpecIso (.of R)).inv (qL k d x (MvPolynomial.C a)) =
       (Scheme.ΓSpecIso (.of R)).inv (algebraMap k R a)
-    rw [show tupleEval k d x (MvPolynomial.C a) = algebraMap k R a from MvPolynomial.aeval_C _ _]
+    rw [show qL k d x (MvPolynomial.C a) = algebraMap k R a from MvPolynomial.aeval_C _ _]
   rw [h, CommRingCat.ofHom_comp, Spec.map_comp, ← Category.assoc]
   rw [show CommRingCat.ofHom ((Scheme.ΓSpecIso (.of R)).inv).hom = (Scheme.ΓSpecIso (.of R)).inv from rfl]
   rw [toSpecΓ_SpecMap_ΓSpecIso_inv, Category.id_comp]
 
 private theorem affineTuple_preimage (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤) (i : Fin (d + 1)) :
-    affineTuple k d x hx ⁻¹ᵁ Proj.basicOpen (polyGrading k _) (MvPolynomial.X i) =
+    qH k d x hx ⁻¹ᵁ Proj.basicOpen (qA k _) (MvPolynomial.X i) =
       (Spec (.of R)).basicOpen ((Scheme.ΓSpecIso (.of R)).inv (x i)) := by
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
-  change Proj.fromOfGlobalSections (polyGrading k (Fin (d + 1))) f _ ⁻¹ᵁ _ = _
-  rw [Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ Nat.zero_lt_one (coord_mem k i)]
-  simp [f, tupleEval] <;> rfl
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
+  change Proj.fromOfGlobalSections (qA k (Fin (d + 1))) f _ ⁻¹ᵁ _ = _
+  rw [Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ Nat.zero_lt_one (qU k i)]
+  simp [f, qL] <;> rfl
 
-private theorem affineTuple_span_of_unit {R : Type u} [CommRing R] {d : ℕ}
+private theorem qB {R : Type u} [CommRing R] {d : ℕ}
     {x : Fin (d + 1) → R} {i : Fin (d + 1)} (hu : IsUnit (x i)) :
     Ideal.span (Set.range x) = ⊤ :=
   Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span ⟨i, rfl⟩) hu
 
 open scoped TensorProduct
 
-private def coordAlgebra (k : Type u) [Field k] {ι : Type v} (i : ι) :
-    Algebra k (coordAway k i) :=
-  ((algebraMap (polyGrading k ι 0) (coordAway k i)).comp (projConstants k ι)).toAlgebra
+private def zA (k : Type u) [Field k] {ι : Type v} (i : ι) :
+    Algebra k (qI k i) :=
+  ((algebraMap (qA k ι 0) (qI k i)).comp (qj k ι)).toAlgebra
 
 private lemma coordCover_base (k : Type u) [Field k] (d : ℕ) (i : Fin (d + 1)) :
-    letI := coordAlgebra k i
-    (coordCover k d).f i ≫ (projectiveSpace k d).hom =
-      Spec.map (CommRingCat.ofHom (algebraMap k (coordAway k i))) := by
+    letI := zA k i
+    (zL k d).f i ≫ (projectiveSpace k d).hom =
+      Spec.map (CommRingCat.ofHom (algebraMap k (qI k i))) := by
   change (Proj.awayι _ _ _ _) ≫ Proj.toSpecZero _ ≫
-    Spec.map (CommRingCat.ofHom (projConstants k _)) = _
+    Spec.map (CommRingCat.ofHom (qj k _)) = _
   rw [Proj.awayι_toSpecZero_assoc, ← Spec.map_comp]
   rfl
 
-private def linePair (k : Type u) [Field k] :=
+private def qq (k : Type u) [Field k] :=
   pullback (projectiveSpace k 1).hom (projectiveSpace k 1).hom
 
-private def linePairOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
+private def zR (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk (pullback.fst (projectiveSpace k 1).hom (projectiveSpace k 1).hom ≫
     (projectiveSpace k 1).hom)
 
-private def powerTwoIsoLinePair (k : Type u) [Field k] :
-    cartesianPower (projectiveSpace k 1) 2 ≅ linePairOver k := by
+private def zt (k : Type u) [Field k] :
+    cartesianPower (projectiveSpace k 1) 2 ≅ zR k := by
   let C := projectiveSpace k 1
   let P := cartesianPower C 2
   let π (i : Fin 2) := Pi.π (fun _ : Fin 2 => C) i
-  let f : P ⟶ linePairOver k :=
+  let f : P ⟶ zR k :=
     Over.homMk (pullback.lift (π 0).left (π 1).left
         ((Over.w (π 0)).trans (Over.w (π 1)).symm)) (by
           change pullback.lift _ _ _ ≫ pullback.fst C.hom C.hom ≫ C.hom = P.hom
           rw [pullback.lift_fst_assoc]
           exact Over.w (π 0))
-  let f₀ : linePairOver k ⟶ C :=
+  let f₀ : zR k ⟶ C :=
     Over.homMk (pullback.fst C.hom C.hom) rfl
-  let f₁ : linePairOver k ⟶ C :=
+  let f₁ : zR k ⟶ C :=
     Over.homMk (pullback.snd C.hom C.hom) pullback.condition.symm
-  let g : linePairOver k ⟶ P := Pi.lift (fun i => if i = 0 then f₀ else f₁)
+  let g : zR k ⟶ P := Pi.lift (fun i => if i = 0 then f₀ else f₁)
   refine ⟨f, g, ?_, ?_⟩
   · apply Pi.hom_ext
     intro i
@@ -1936,47 +1936,47 @@ private def powerTwoIsoLinePair (k : Type u) [Field k] :
       exact (congrArg (g.left ≫ ·) (pullback.lift_snd _ _ _)).trans
         (h.trans (Category.id_comp _).symm)
 
-private def linePairCover (k : Type u) [Field k] : (linePair k).OpenCover :=
-  Scheme.Pullback.openCoverOfLeftRight (coordCover k 1).openCover (coordCover k 1).openCover
+private def qR (k : Type u) [Field k] : (qq k).OpenCover :=
+  Scheme.Pullback.openCoverOfLeftRight (zL k 1).openCover (zL k 1).openCover
     (projectiveSpace k 1).hom (projectiveSpace k 1).hom
 
-private def normalizedCoord (k : Type u) [Field k] (i r : Fin 2) : coordAway k i :=
-  coordRatio k i r
+private def normalizedCoord (k : Type u) [Field k] (i r : Fin 2) : qI k i :=
+  zY k i r
 
-private def pairCoefficients {R : Type u} [CommRing R] (x y : Fin 2 → R) : Fin 3 → R :=
+private def qN {R : Type u} [CommRing R] (x y : Fin 2 → R) : Fin 3 → R :=
   ![x 0 * y 0, x 0 * y 1 + x 1 * y 0, x 1 * y 1]
 
 private theorem pairCoefficients_span {R : Type u} [CommRing R] (x y : Fin 2 → R)
     (i j : Fin 2) (hi : x i = 1) (hj : y j = 1) :
-    Ideal.span (Set.range (pairCoefficients x y)) = ⊤ := by
-  let I := Ideal.span (Set.range (pairCoefficients x y))
-  have hm (r : Fin 3) : pairCoefficients x y r ∈ I := Ideal.subset_span ⟨r, rfl⟩
+    Ideal.span (Set.range (qN x y)) = ⊤ := by
+  let I := Ideal.span (Set.range (qN x y))
+  have hm (r : Fin 3) : qN x y r ∈ I := Ideal.subset_span ⟨r, rfl⟩
   apply (Ideal.eq_top_iff_one I).mpr
   fin_cases i <;> fin_cases j
   · change x 0 = 1 at hi
     change y 0 = 1 at hj
-    simpa [pairCoefficients, hi, hj] using hm 0
+    simpa [qN, hi, hj] using hm 0
   · change x 0 = 1 at hi
     change y 1 = 1 at hj
-    have h₀ : y 0 ∈ I := by simpa [pairCoefficients, hi] using hm 0
-    have h₁ : 1 + x 1 * y 0 ∈ I := by simpa [pairCoefficients, hi, hj] using hm 1
+    have h₀ : y 0 ∈ I := by simpa [qN, hi] using hm 0
+    have h₁ : 1 + x 1 * y 0 ∈ I := by simpa [qN, hi, hj] using hm 1
     simpa using I.sub_mem h₁ (I.mul_mem_left (x 1) h₀)
   · change x 1 = 1 at hi
     change y 0 = 1 at hj
-    have h₀ : x 0 ∈ I := by simpa [pairCoefficients, hj] using hm 0
-    have h₁ : x 0 * y 1 + 1 ∈ I := by simpa [pairCoefficients, hi, hj] using hm 1
+    have h₀ : x 0 ∈ I := by simpa [qN, hj] using hm 0
+    have h₁ : x 0 * y 1 + 1 ∈ I := by simpa [qN, hi, hj] using hm 1
     rw [mul_comm (x 0) (y 1), add_comm] at h₁
     simpa using I.sub_mem h₁ (I.mul_mem_left (y 1) h₀)
   · change x 1 = 1 at hi
     change y 1 = 1 at hj
-    simpa [pairCoefficients, hi, hj] using hm 2
+    simpa [qN, hi, hj] using hm 2
 
 section
 
 open scoped Polynomial
 open Polynomial
 
-private def linearRoot (k : Type u) [Field k] (a : k) : MvPolynomial (Fin 2) k :=
+private def zO (k : Type u) [Field k] (a : k) : MvPolynomial (Fin 2) k :=
   MvPolynomial.X 1 - MvPolynomial.C a * MvPolynomial.X 0
 
 /- In affine coordinates u = s+t and v = st, the line s = a + c t
@@ -1984,33 +1984,33 @@ maps into (1+c)²v = c(u-a)(u-b) for a + cb = 0. The special line v = 0
 therefore meets this conic at the two selected values of u. -/
 private def branchConic (k : Type u) [Field k] (a b c : k) : MvPolynomial (Fin 3) k :=
   MvPolynomial.C ((1 + c)^2) * (MvPolynomial.X 2 * MvPolynomial.X 0) -
-    MvPolynomial.C c * (MvPolynomial.rename Fin.castSucc (linearRoot k a) *
-      MvPolynomial.rename Fin.castSucc (linearRoot k b))
+    MvPolynomial.C c * (MvPolynomial.rename Fin.castSucc (zO k a) *
+      MvPolynomial.rename Fin.castSucc (zO k b))
 
 private theorem dropLastCoord_conic (k : Type u) [Field k] (a b c : k) :
-    dropLastCoord k (branchConic k a b c) =
-      -(MvPolynomial.C c * (linearRoot k a * linearRoot k b)) := by
+    zb k (branchConic k a b c) =
+      -(MvPolynomial.C c * (zO k a * zO k b)) := by
   simp only [branchConic, map_sub, map_mul, dropLastCoord_rename]
-  have h₂ : dropLastCoord k (MvPolynomial.X 2) = 0 := by
+  have h₂ : zb k (MvPolynomial.X 2) = 0 := by
     change MvPolynomial.aeval (lastCoordValue k) (MvPolynomial.X 2) = _
     rw [MvPolynomial.aeval_X]
     rfl
-  have hC : dropLastCoord k (MvPolynomial.C c) = MvPolynomial.C c := by
+  have hC : zb k (MvPolynomial.C c) = MvPolynomial.C c := by
     change MvPolynomial.aeval (lastCoordValue k) (MvPolynomial.C c) = _
     simp
   rw [h₂, hC, zero_mul, mul_zero, zero_sub]
 
 private theorem branchConic_preimage (k : Type u) [Field k] (a b c : k) (hc : c ≠ 0) :
-    projectiveLineInPlane k ⁻¹ᵁ Proj.basicOpen (polyGrading k (Fin 3)) (branchConic k a b c) =
-      Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a) ⊓
-        Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k b) := by
-  change Proj.map (dropLastCoord k) (dropLastCoord_irrelevant k) ⁻¹ᵁ _ = _
+    qV k ⁻¹ᵁ Proj.basicOpen (qA k (Fin 3)) (branchConic k a b c) =
+      Proj.basicOpen (qA k (Fin 2)) (zO k a) ⊓
+        Proj.basicOpen (qA k (Fin 2)) (zO k b) := by
+  change Proj.map (zb k) (dropLastCoord_irrelevant k) ⁻¹ᵁ _ = _
   rw [Proj.map_preimage_basicOpen, dropLastCoord_conic, ← neg_mul, Proj.basicOpen_mul,
     Proj.basicOpen_mul]
   have hu : IsUnit (-(MvPolynomial.C c : MvPolynomial (Fin 2) k)) :=
     (IsUnit.map MvPolynomial.C (isUnit_iff_ne_zero.mpr hc)).neg
   have htop :
-      Proj.basicOpen (polyGrading k (Fin 2)) (- MvPolynomial.C c) = ⊤ := by
+      Proj.basicOpen (qA k (Fin 2)) (- MvPolynomial.C c) = ⊤ := by
     apply top_unique
     intro x _
     change _ ∉ x.asHomogeneousIdeal.toIdeal
@@ -2019,17 +2019,17 @@ private theorem branchConic_preimage (k : Type u) [Field k] (a b c : k) (hc : c 
 
 private theorem finiteChart_contains_roots (k : Type u) [Field k] (a : k)
     (x : (projectiveSpace k 1).left)
-    (hx : x ∉ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a)) :
-    x ∈ Proj.basicOpen (polyGrading k (Fin 2)) (MvPolynomial.X 0) := by
+    (hx : x ∉ Proj.basicOpen (qA k (Fin 2)) (zO k a)) :
+    x ∈ Proj.basicOpen (qA k (Fin 2)) (MvPolynomial.X 0) := by
   change ¬ (_ ∉ _) at hx
   change _ ∉ _
   intro h₀
-  have hroot : linearRoot k a ∈ x.asHomogeneousIdeal.toIdeal := not_not.mp hx
+  have hroot : zO k a ∈ x.asHomogeneousIdeal.toIdeal := not_not.mp hx
   have h₁ : MvPolynomial.X 1 ∈ x.asHomogeneousIdeal.toIdeal := by
     have h := x.asHomogeneousIdeal.toIdeal.add_mem hroot
       (x.asHomogeneousIdeal.toIdeal.mul_mem_left (MvPolynomial.C a) h₀)
-    simpa [linearRoot] using h
-  have hcover : x ∈ ⨆ i : Fin 2, Proj.basicOpen (polyGrading k (Fin 2)) (MvPolynomial.X i) := by
+    simpa [zO] using h
+  have hcover : x ∈ ⨆ i : Fin 2, Proj.basicOpen (qA k (Fin 2)) (MvPolynomial.X i) := by
     rw [coord_cover_eq_top k 1]
     exact Set.mem_univ x
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hcover
@@ -2038,87 +2038,87 @@ private theorem finiteChart_contains_roots (k : Type u) [Field k] (a : k)
   · exact hi h₁
 
 private theorem linearRoot_homogeneous (k : Type u) [Field k] (a : k) :
-    linearRoot k a ∈ polyGrading k (Fin 2) 1 := by
-  apply (polyGrading k (Fin 2) 1).sub_mem (coord_mem k 1)
+    zO k a ∈ qA k (Fin 2) 1 := by
+  apply (qA k (Fin 2) 1).sub_mem (qU k 1)
   have hm := SetLike.mul_mem_graded (MvPolynomial.isHomogeneous_C (Fin 2) a)
-    (coord_mem k (0 : Fin 2))
+    (qU k (0 : Fin 2))
   simpa using hm
 
 private def lineChartZero (k : Type u) [Field k] :
-    Spec (.of (coordAway k (0 : Fin 2))) ⟶ Proj (polyGrading k (Fin 2)) :=
-  Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (coord_mem k _) Nat.zero_lt_one
+    Spec (.of (qI k (0 : Fin 2))) ⟶ Proj (qA k (Fin 2)) :=
+  Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (qU k _) Nat.zero_lt_one
 
 private instance lineChartZero_open (k : Type u) [Field k] : IsOpenImmersion (lineChartZero k) := by
   unfold lineChartZero
   infer_instance
 
 private theorem affine_chart_linearRoot (k : Type u) [Field k] (a : k) :
-    (lineChartZero k) ⁻¹ᵁ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a) =
+    (lineChartZero k) ⁻¹ᵁ Proj.basicOpen (qA k (Fin 2)) (zO k a) =
       PrimeSpectrum.basicOpen
-        (Away.mk _ (coord_mem k (0 : Fin 2)) 1 (linearRoot k a)
+        (Away.mk _ (qU k (0 : Fin 2)) 1 (zO k a)
           (by simpa using linearRoot_homogeneous k a)) := by
-  change Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (coord_mem k _) Nat.zero_lt_one ⁻¹ᵁ _ = _
+  change Proj.awayι _ (MvPolynomial.X (0 : Fin 2)) (qU k _) Nat.zero_lt_one ⁻¹ᵁ _ = _
   rw [Proj.awayι_preimage_basicOpen _ _ Nat.zero_lt_one (linearRoot_homogeneous k a) Nat.zero_lt_one]
   apply congrArg PrimeSpectrum.basicOpen
   apply (ext_iff_val _ _).2
   simp [Away.isLocalizationElem, Away.mk]
 
-private def finiteChartPolynomial (k : Type u) [Field k] :
-    coordAway k (0 : Fin 2) ≃+* Polynomial k := by
+private def zS (k : Type u) [Field k] :
+    qI k (0 : Fin 2) ≃+* Polynomial k := by
   letI : Unique { j : Fin 2 // j ≠ 0 } :=
     ⟨⟨⟨1, by decide⟩⟩, fun ⟨j, hj⟩ => by apply Subtype.ext; fin_cases j <;> first | exact (hj rfl).elim | rfl⟩
   exact (coordEquiv k (0 : Fin 2)).symm.trans
     (MvPolynomial.uniqueAlgEquiv k {j : Fin 2 // j ≠ 0}).toRingEquiv
 
 private theorem linearRoot_affinePolynomial (k : Type u) [Field k] (a : k) :
-    finiteChartPolynomial k
-      (Away.mk _ (coord_mem k (0 : Fin 2)) 1 (linearRoot k a)
+    zS k
+      (Away.mk _ (qU k (0 : Fin 2)) 1 (zO k a)
         (by simpa using linearRoot_homogeneous k a)) = Polynomial.X - Polynomial.C a := by
-  have h (x : coordAway k (0 : Fin 2)) : (coordEquiv k (0 : Fin 2)).symm x = coordToPoly k 0 x := by
+  have h (x : qI k (0 : Fin 2)) : (coordEquiv k (0 : Fin 2)).symm x = coordToPoly k 0 x := by
     obtain ⟨y, rfl⟩ := coordFromPoly_surj k (0 : Fin 2) x
     exact ((coordEquiv k (0 : Fin 2)).symm_apply_apply y).trans
       (DFunLike.congr_fun (coordToPoly_fromPoly k (0 : Fin 2)) y).symm
-  unfold finiteChartPolynomial
+  unfold zS
   rw [RingEquiv.trans_apply, h, coordToPoly_mk]
-  simp [coordEval, linearRoot]
+  simp [coordEval, zO]
 
 private def finiteChart (k : Type u) [Field k] :
     Spec (.of (Polynomial k)) ⟶ (projectiveSpace k 1).left :=
-  Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom) ≫ (lineChartZero k)
+  Spec.map (CommRingCat.ofHom (zS k).toRingHom) ≫ (lineChartZero k)
 
 private instance finiteChart_open (k : Type u) [Field k] : IsOpenImmersion (finiteChart k) := by
-  let e := (finiteChartPolynomial k).toCommRingCatIso
-  have h : IsIso (Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom)) :=
+  let e := (zS k).toCommRingCatIso
+  have h : IsIso (Spec.map (CommRingCat.ofHom (zS k).toRingHom)) :=
     inferInstanceAs (IsIso (Scheme.Spec.mapIso e.op).hom)
-  change IsOpenImmersion (Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom) ≫
+  change IsOpenImmersion (Spec.map (CommRingCat.ofHom (zS k).toRingHom) ≫
     lineChartZero k)
   exact IsOpenImmersion.comp _ _
 
 private theorem finiteChart_range (k : Type u) [Field k] :
     Set.range (finiteChart k) =
-      (Proj.basicOpen (polyGrading k (Fin 2)) (MvPolynomial.X 0) :
-        Set ↥(Proj (polyGrading k (Fin 2)))) := by
-  let e := (finiteChartPolynomial k).toCommRingCatIso
-  have h : Function.Surjective (Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom)) :=
+      (Proj.basicOpen (qA k (Fin 2)) (MvPolynomial.X 0) :
+        Set ↥(Proj (qA k (Fin 2)))) := by
+  let e := (zS k).toCommRingCatIso
+  have h : Function.Surjective (Spec.map (CommRingCat.ofHom (zS k).toRingHom)) :=
     (fun z => ⟨(Scheme.Spec.mapIso e.op).inv z,
-      congrArg (fun m : Spec (.of (coordAway k (0 : Fin 2))) ⟶ _ => m z)
+      congrArg (fun m : Spec (.of (qI k (0 : Fin 2))) ⟶ _ => m z)
         (Scheme.Spec.mapIso e.op).inv_hom_id⟩)
-  change Set.range ((lineChartZero k) ∘ (Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom))) = _
+  change Set.range ((lineChartZero k) ∘ (Spec.map (CommRingCat.ofHom (zS k).toRingHom))) = _
   rw [Function.Surjective.range_comp h]
   exact congrArg SetLike.coe (Proj.opensRange_awayι _ _ _ _)
 
-private def projectiveLinePoint (k : Type u) [Field k] (a : k) : (projectiveSpace k 1).left :=
+private def qT (k : Type u) [Field k] (a : k) : (projectiveSpace k 1).left :=
   finiteChart k (rationalPoint k a)
 
 set_option maxHeartbeats 800000 in
 private theorem finiteChart_preimage_root (k : Type u) [Field k] (a : k) :
-    finiteChart k ⁻¹ᵁ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a) =
+    finiteChart k ⁻¹ᵁ Proj.basicOpen (qA k (Fin 2)) (zO k a) =
       PrimeSpectrum.basicOpen (X - C a) := by
-  change (Spec.map (CommRingCat.ofHom (finiteChartPolynomial k).toRingHom) ≫
+  change (Spec.map (CommRingCat.ofHom (zS k).toRingHom) ≫
     (lineChartZero k)) ⁻¹ᵁ _ = _
   rw [Scheme.Hom.comp_preimage, affine_chart_linearRoot]
   change TopologicalSpace.Opens.comap ⟨PrimeSpectrum.comap
-    (finiteChartPolynomial k).toRingHom, PrimeSpectrum.continuous_comap _⟩
+    (zS k).toRingHom, PrimeSpectrum.continuous_comap _⟩
     (PrimeSpectrum.basicOpen _) = _
   rw [PrimeSpectrum.comap_basicOpen]
   exact congrArg PrimeSpectrum.basicOpen (linearRoot_affinePolynomial k a)
@@ -2143,33 +2143,33 @@ private theorem finiteChart_unique_root (k : Type u) [Field k] (a : k)
 
 private theorem projectiveLine_root_complement (k : Type u) [Field k] (a : k)
     (x : (projectiveSpace k 1).left) :
-    x ∉ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a) ↔ x = projectiveLinePoint k a := by
+    x ∉ Proj.basicOpen (qA k (Fin 2)) (zO k a) ↔ x = qT k a := by
   constructor
   · intro hx
     obtain ⟨y, rfl⟩ := (show x ∈ Set.range (finiteChart k) by
       rw [finiteChart_range]
       exact finiteChart_contains_roots k a x hx)
-    change y ∉ (finiteChart k ⁻¹ᵁ Proj.basicOpen _ (linearRoot k a)) at hx
+    change y ∉ (finiteChart k ⁻¹ᵁ Proj.basicOpen _ (zO k a)) at hx
     rw [finiteChart_preimage_root] at hx
     have h : (y : PrimeSpectrum (Polynomial k)) = rationalPoint k a :=
       (finiteChart_unique_root k a y).1 hx
     exact congrArg (finiteChart k) h
   · rintro rfl
-    change rationalPoint k a ∉ (finiteChart k ⁻¹ᵁ Proj.basicOpen _ (linearRoot k a))
+    change rationalPoint k a ∉ (finiteChart k ⁻¹ᵁ Proj.basicOpen _ (zO k a))
     rw [finiteChart_preimage_root]
     exact (finiteChart_unique_root k a _).2 rfl
 
 private theorem projectiveLinePoint_closed (k : Type u) [Field k] (a : k) :
-    IsClosed ({projectiveLinePoint k a} : Set (projectiveSpace k 1).left) := by
-  have e : ({projectiveLinePoint k a} : Set (projectiveSpace k 1).left) =
-      (Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a)).carrierᶜ := by
+    IsClosed ({qT k a} : Set (projectiveSpace k 1).left) := by
+  have e : ({qT k a} : Set (projectiveSpace k 1).left) =
+      (Proj.basicOpen (qA k (Fin 2)) (zO k a)).carrierᶜ := by
     ext x
     exact (projectiveLine_root_complement k a x).symm
   rw [e]
   exact (Proj.basicOpen _ _).isOpen.isClosed_compl
 
 private theorem projectiveLinePoint_injective (k : Type u) [Field k] :
-    Function.Injective (projectiveLinePoint k) := by
+    Function.Injective (qT k) := by
   intro a b h
   have h' : rationalPoint k a = rationalPoint k b :=
     (finiteChart k).isOpenEmbedding.injective h
@@ -2182,16 +2182,16 @@ private theorem projectiveLinePoint_injective (k : Type u) [Field k] :
 private theorem projectiveLinePoint_in_open (k : Type u) [Field k] [Infinite k]
     (U : (projectiveSpace k 1).left.Opens) (hU : (U : Set ((projectiveSpace k 1).left)).Nonempty) :
     ∃ a b : k, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧
-      projectiveLinePoint k a ∈ U ∧ projectiveLinePoint k b ∈ U := by
+      qT k a ∈ U ∧ qT k b ∈ U := by
   let g := projectiveGeneric k 1
   obtain ⟨x, hx⟩ := hU
   have hgx : g ⤳ x := specializes_iff_mem_closure.mpr
     ((ProjectiveSpectrum.le_iff_mem_closure _ g x).mp
       (show g.asHomogeneousIdeal ≤ x.asHomogeneousIdeal from bot_le))
   have hgU : g ∈ U := hgx.mem_open U.isOpen hx
-  have hgChart : g ∈ Proj.basicOpen (polyGrading k (Fin 2)) (MvPolynomial.X 0) := by
+  have hgChart : g ∈ Proj.basicOpen (qA k (Fin 2)) (MvPolynomial.X 0) := by
     change MvPolynomial.X (0 : Fin 2) ∉
-      (⊥ : HomogeneousIdeal (polyGrading k (Fin 2))).toIdeal
+      (⊥ : HomogeneousIdeal (qA k (Fin 2))).toIdeal
     rw [HomogeneousIdeal.toIdeal_bot, Ideal.mem_bot]
     exact MvPolynomial.X_ne_zero _
   obtain ⟨y, hy⟩ := (show g ∈ Set.range (finiteChart k) by
@@ -2203,16 +2203,16 @@ private theorem projectiveLinePoint_in_open (k : Type u) [Field k] [Infinite k]
   exact hgU
 
 private theorem conic_meets_line (k : Type u) [Field k] (a b c : k) (hc : c ≠ 0) :
-    Set.range (projectiveLineInPlane k) \
-        (Proj.basicOpen (polyGrading k (Fin 3)) (branchConic k a b c) :
-          Set ↥(Proj (polyGrading k (Fin 3)))) ⊆
-      {projectiveLineInPlane k (projectiveLinePoint k a),
-        projectiveLineInPlane k (projectiveLinePoint k b)} := by
+    Set.range (qV k) \
+        (Proj.basicOpen (qA k (Fin 3)) (branchConic k a b c) :
+          Set ↥(Proj (qA k (Fin 3)))) ⊆
+      {qV k (qT k a),
+        qV k (qT k b)} := by
   rintro _ ⟨⟨x, rfl⟩, hx⟩
-  change x ∉ (projectiveLineInPlane k ⁻¹ᵁ Proj.basicOpen _ (branchConic k a b c)) at hx
+  change x ∉ (qV k ⁻¹ᵁ Proj.basicOpen _ (branchConic k a b c)) at hx
   rw [branchConic_preimage k a b c hc] at hx
-  by_cases ha : x ∈ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k a)
-  · have hb : x ∉ Proj.basicOpen (polyGrading k (Fin 2)) (linearRoot k b) :=
+  by_cases ha : x ∈ Proj.basicOpen (qA k (Fin 2)) (zO k a)
+  · have hb : x ∉ Proj.basicOpen (qA k (Fin 2)) (zO k b) :=
       fun hb => hx ⟨ha, hb⟩
     rw [(projectiveLine_root_complement k b x).1 hb]
     exact Set.mem_insert_of_mem _ rfl
@@ -2220,11 +2220,11 @@ private theorem conic_meets_line (k : Type u) [Field k] (a b c : k) (hc : c ≠ 
     exact Set.mem_insert _ _
 
 private theorem projectiveLinePoint_image_closed (k : Type u) [Field k] (a : k) :
-    IsClosed ({projectiveLineInPlane k (projectiveLinePoint k a)} :
+    IsClosed ({qV k (qT k a)} :
       Set (projectiveSpace k 2).left) := by
   letI := projectiveLineInPlane_closed k
   rw [← Set.image_singleton]
-  exact (projectiveLineInPlane k).isClosedEmbedding.isClosedMap _ (projectiveLinePoint_closed k a)
+  exact (qV k).isClosedEmbedding.isClosedMap _ (projectiveLinePoint_closed k a)
 
 end
 
@@ -2234,46 +2234,46 @@ open scoped Polynomial
 open Polynomial
 
 private def directionalStageChange (k : Type u) [Field k] {m n : ℕ} (h : m ≤ n) :
-    (PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1))[X] →+*
-      (PowerSeries k ⧸ (seriesIdeal k) ^ (m + 1))[X] :=
-  Polynomial.mapRingHom (Ideal.Quotient.factorPow (seriesIdeal k) (Nat.succ_le_succ h))
+    (PowerSeries k ⧸ (zh k) ^ (n + 1))[X] →+*
+      (PowerSeries k ⧸ (zh k) ^ (m + 1))[X] :=
+  Polynomial.mapRingHom (Ideal.Quotient.factorPow (zh k) (Nat.succ_le_succ h))
 
 private theorem directionalStageChange_reduce (k : Type u) [Field k] {m n : ℕ}
     (h : m ≤ n) :
-    (directionalStageChange k h).comp (directionalReduce k n) = directionalReduce k m := by
+    (directionalStageChange k h).comp (qr k n) = qr k m := by
   apply Polynomial.ringHom_ext
   · intro x
-    simp [directionalStageChange, directionalReduce]
-  · simp [directionalStageChange, directionalReduce]
+    simp [directionalStageChange, qr]
+  · simp [directionalStageChange, qr]
 
 private theorem bivariateStageChange_truncation (k : Type u) [Field k] {m n : ℕ}
     (h : m ≤ n) :
     (Ideal.Quotient.factorPow (MvPolynomial.idealOfVars (Option Unit) k)
-        (Nat.succ_le_succ h)).comp (bivariateTruncation k n) = bivariateTruncation k m := by
+        (Nat.succ_le_succ h)).comp (qe k n) = qe k m := by
   apply RingHom.ext
   intro x
   let I := MvPolynomial.idealOfVars (Option Unit) k
   have e := (adicCocone I).w (homOfLE (Nat.succ_le_succ h))
-  exact congrArg (fun f => f.unop.hom (iteratedSeriesEquivCompletion k x)) e
+  exact congrArg (fun f => f.unop.hom (qz k x)) e
 
 private theorem bivariateStage_natural (k : Type u) [Field k]
-    (s : (PowerSeries k)[X] →+* branchRing k)
-    (stage : ∀ n, (PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1))[X] →+* bivariateStage k n)
-    (hs : ∀ n, (stage n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp s))
+    (s : (PowerSeries k)[X] →+* qt k)
+    (stage : ∀ n, (PowerSeries k ⧸ (zh k) ^ (n + 1))[X] →+* zf k n)
+    (hs : ∀ n, (stage n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp s))
     {m n : ℕ} (h : m ≤ n) :
     (Ideal.Quotient.factorPow (MvPolynomial.idealOfVars (Option Unit) k)
         (Nat.succ_le_succ h)).comp (stage n) =
       (stage m).comp (directionalStageChange k h) := by
   apply RingHom.ext
   intro x
-  have hsurj : Function.Surjective (directionalReduce k n) :=
+  have hsurj : Function.Surjective (qr k n) :=
     Polynomial.map_surjective _ Ideal.Quotient.mk_surjective
   obtain ⟨y, rfl⟩ := hsurj x
   have heq :
       ((Ideal.Quotient.factorPow (MvPolynomial.idealOfVars (Option Unit) k)
-        (Nat.succ_le_succ h)).comp (stage n)).comp (directionalReduce k n) =
-          ((stage m).comp (directionalStageChange k h)).comp (directionalReduce k n) := by
+        (Nat.succ_le_succ h)).comp (stage n)).comp (qr k n) =
+          ((stage m).comp (directionalStageChange k h)).comp (qr k n) := by
     rw [RingHom.comp_assoc, RingHom.comp_assoc, hs n, directionalStageChange_reduce k h, hs m,
       ← RingHom.comp_assoc, bivariateStageChange_truncation k h]
   exact DFunLike.congr_fun heq y
@@ -2285,64 +2285,64 @@ section
 open scoped Polynomial
 
 private theorem branchConic_homogeneous (k : Type u) [Field k] (a b c : k) :
-    branchConic k a b c ∈ polyGrading k (Fin 3) 2 := by
-  let 𝒜 := polyGrading k (Fin 3)
-  have root (x : k) : MvPolynomial.rename Fin.castSucc (linearRoot k x) ∈ 𝒜 1 := by
-    have h₁ : MvPolynomial.X ((1 : Fin 2).castSucc) ∈ 𝒜 1 := coord_mem k _
+    branchConic k a b c ∈ qA k (Fin 3) 2 := by
+  let 𝒜 := qA k (Fin 3)
+  have root (x : k) : MvPolynomial.rename Fin.castSucc (zO k x) ∈ 𝒜 1 := by
+    have h₁ : MvPolynomial.X ((1 : Fin 2).castSucc) ∈ 𝒜 1 := qU k _
     have h₂ : MvPolynomial.C x * MvPolynomial.X ((0 : Fin 2).castSucc) ∈ 𝒜 1 :=
       SetLike.mul_mem_graded (MvPolynomial.isHomogeneous_C (Fin 3) x)
-        (coord_mem k ((0 : Fin 2).castSucc))
-    simpa only [linearRoot, map_sub, map_mul, MvPolynomial.rename_C, MvPolynomial.rename_X]
+        (qU k ((0 : Fin 2).castSucc))
+    simpa only [zO, map_sub, map_mul, MvPolynomial.rename_C, MvPolynomial.rename_X]
       using (𝒜 1).sub_mem h₁ h₂
   have h₁ : (MvPolynomial.X (2 : Fin 3) : MvPolynomial (Fin 3) k) * MvPolynomial.X 0 ∈ 𝒜 2 :=
-    SetLike.mul_mem_graded (coord_mem k (2 : Fin 3)) (coord_mem k (0 : Fin 3))
-  have h₂ : MvPolynomial.rename Fin.castSucc (linearRoot k a) *
-      MvPolynomial.rename Fin.castSucc (linearRoot k b) ∈ 𝒜 2 :=
+    SetLike.mul_mem_graded (qU k (2 : Fin 3)) (qU k (0 : Fin 3))
+  have h₂ : MvPolynomial.rename Fin.castSucc (zO k a) *
+      MvPolynomial.rename Fin.castSucc (zO k b) ∈ 𝒜 2 :=
     SetLike.mul_mem_graded (root a) (root b)
   exact (𝒜 2).sub_mem
     (SetLike.mul_mem_graded (MvPolynomial.isHomogeneous_C (Fin 3) ((1 + c)^2)) h₁)
     (SetLike.mul_mem_graded (MvPolynomial.isHomogeneous_C (Fin 3) c) h₂)
 
-private theorem affineTuple_preimage_homogeneous (k : Type u) [Field k]
+private theorem zo (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R] (d : ℕ)
     (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
     {n : ℕ} {r : MvPolynomial (Fin (d + 1)) k} (hn : 0 < n)
-    (hr : r ∈ polyGrading k (Fin (d + 1)) n) :
-    affineTuple k d x hx ⁻¹ᵁ Proj.basicOpen (polyGrading k (Fin (d + 1))) r =
-      PrimeSpectrum.basicOpen (tupleEval k d x r) := by
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
-  change Proj.fromOfGlobalSections (polyGrading k (Fin (d + 1))) f _ ⁻¹ᵁ _ = _
+    (hr : r ∈ qA k (Fin (d + 1)) n) :
+    qH k d x hx ⁻¹ᵁ Proj.basicOpen (qA k (Fin (d + 1))) r =
+      PrimeSpectrum.basicOpen (qL k d x r) := by
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
+  change Proj.fromOfGlobalSections (qA k (Fin (d + 1))) f _ ⁻¹ᵁ _ = _
   rw [Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ hn hr]
   exact basicOpen_eq_of_affine _
 
-private def branchTuple (k : Type u) [Field k] : Fin 3 → branchRing k :=
+private def branchTuple (k : Type u) [Field k] : Fin 3 → qt k :=
   let s := (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k)
   let t := (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k)
   ![1, s + t, s * t]
 
 private def branchTupleMap (k : Type u) [Field k] :
-    Spec (.of (branchRing k)) ⟶ (projectiveSpace k 2).left :=
-  affineTuple k 2 (branchTuple k) (affineTuple_span_of_unit (i := 0) isUnit_one)
+    Spec (.of (qt k)) ⟶ (projectiveSpace k 2).left :=
+  qH k 2 (branchTuple k) (qB (i := 0) isUnit_one)
 
 private theorem finite_branch_prime (k : Type u) [Field k] (a b c : k)
     (hc : c ≠ 0) (hab : a + c * b = 0) :
-    ∃ z : Spec (.of (branchRing k)),
-      (Spec.map (CommRingCat.ofHom (orderedFirst k))) z ⤳
-        (PrimeSpectrum.comap (closedEvaluation k a) (⊥ : PrimeSpectrum k) :
+    ∃ z : Spec (.of (qt k)),
+      (Spec.map (CommRingCat.ofHom (qX k))) z ⤳
+        (PrimeSpectrum.comap (qF k a) (⊥ : PrimeSpectrum k) :
           PrimeSpectrum (PowerSeries k)[X]) ∧
-      (Spec.map (CommRingCat.ofHom (orderedSecond k))) z ⤳
-        (PrimeSpectrum.comap (closedEvaluation k b) (⊥ : PrimeSpectrum k) :
+      (Spec.map (CommRingCat.ofHom (qi k))) z ⤳
+        (PrimeSpectrum.comap (qF k b) (⊥ : PrimeSpectrum k) :
           PrimeSpectrum (PowerSeries k)[X]) ∧
-      branchTupleMap k z ∉ Proj.basicOpen (polyGrading k (Fin 3)) (branchConic k a b c) := by
+      branchTupleMap k z ∉ Proj.basicOpen (qA k (Fin 3)) (branchConic k a b c) := by
   obtain ⟨z, hl, hr⟩ := orderedBranchPrime k a b c hc hab
   refine ⟨z, branchSpecializes k a c _ hl, branchSpecializes k b c⁻¹ _ hr, ?_⟩
   change z ∉ (branchTupleMap k ⁻¹ᵁ Proj.basicOpen _ (branchConic k a b c))
   unfold branchTupleMap
-  rw [affineTuple_preimage_homogeneous k 2 _ _ (by decide) (branchConic_homogeneous k a b c)]
+  rw [zo k 2 _ _ (by decide) (branchConic_homogeneous k a b c)]
   change ¬ _ ∉ z.asIdeal
   apply not_not_intro
   convert orderedFirst_in_conic k a b c hab z hl using 1
-  simp [tupleEval, branchConic, linearRoot, branchTuple, Matrix.cons_val_one, mul_assoc]
+  simp [qL, branchConic, zO, branchTuple, Matrix.cons_val_one, mul_assoc]
 
 end
 
@@ -2352,8 +2352,8 @@ private theorem projectiveSpace_proper (k : Type u) [Field k] (d : ℕ) :
     IsProper (projectiveSpace k d).hom := by
   let ι := Fin (d + 1)
   let A := MvPolynomial ι k
-  let 𝒜 := polyGrading k ι
-  let f : k →+* 𝒜 0 := projConstants k ι
+  let 𝒜 := qA k ι
+  let f : k →+* 𝒜 0 := qj k ι
   have hf : Function.Injective f := by
     intro a b e
     apply MvPolynomial.C_injective (σ := ι)
@@ -2372,15 +2372,15 @@ private theorem projectiveSpace_proper (k : Type u) [Field k] (d : ℕ) :
   change IsProper (Proj.toSpecZero 𝒜 ≫ Spec.map (CommRingCat.ofHom f))
   infer_instance
 
-private abbrev seriesQuotient (k : Type u) [Field k] (n : ℕ) :=
-  PowerSeries k ⧸ (seriesIdeal k) ^ (n + 1)
+private abbrev qE (k : Type u) [Field k] (n : ℕ) :=
+  PowerSeries k ⧸ (zh k) ^ (n + 1)
 
-private abbrev relativeLine (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A] :=
+private abbrev zQ (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A] :=
   pullback (projectiveSpace k 1).hom (Spec.map (CommRingCat.ofHom (algebraMap k A)))
 
-private def relativeLineMap (k : Type u) [Field k]
+private def qG (k : Type u) [Field k]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
-    (f : A →ₐ[k] B) : relativeLine k B ⟶ relativeLine k A :=
+    (f : A →ₐ[k] B) : zQ k B ⟶ zQ k A :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom f.toRingHom)) (by
     have h : Spec.map (CommRingCat.ofHom f.toRingHom) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k A)) =
@@ -2392,39 +2392,39 @@ private def relativeLineMap (k : Type u) [Field k]
 private theorem relativeLineMap_comp (k : Type u) [Field k]
     {A B D : Type u} [CommRing A] [CommRing B] [CommRing D] [Algebra k A] [Algebra k B]
     [Algebra k D] (f : A →ₐ[k] B) (g : B →ₐ[k] D) :
-    relativeLineMap k g ≫ relativeLineMap k f = relativeLineMap k (g.comp f) := by
+    qG k g ≫ qG k f = qG k (g.comp f) := by
   apply pullback.hom_ext
-  · simp only [relativeLineMap, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
-  · simp only [Category.assoc, relativeLineMap, pullback.lift_snd]
+  · simp only [qG, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
+  · simp only [Category.assoc, qG, pullback.lift_snd]
     simp only [pullback.lift_snd_assoc, Category.assoc, ← Spec.map_comp]
     rfl
 
 open scoped Polynomial TensorProduct
 
 private def seriesChange (k : Type u) [Field k] {m n : ℕ} (h : m ≤ n) :
-    seriesQuotient k n →ₐ[k] seriesQuotient k m :=
-  { toRingHom := Ideal.Quotient.factorPow (seriesIdeal k) (Nat.succ_le_succ h)
+    qE k n →ₐ[k] qE k m :=
+  { toRingHom := Ideal.Quotient.factorPow (zh k) (Nat.succ_le_succ h)
     commutes' := fun _ => rfl }
 
-private def seriesReduce (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries k →ₐ[k] seriesQuotient k n :=
+private def qZ (k : Type u) [Field k] (n : ℕ) :
+    PowerSeries k →ₐ[k] qE k n :=
   Ideal.Quotient.mkₐ k _
 
 private theorem seriesChange_reduce (k : Type u) [Field k] {m n : ℕ} (h : m ≤ n) :
-    (seriesChange k h).comp (seriesReduce k n) = seriesReduce k m := by
+    (seriesChange k h).comp (qZ k n) = qZ k m := by
   ext x
   rfl
 
 /- The directional stages are projective lines over the truncated series
 rings. Fixing the second root to be the nilpotent parameter maps the nth
 stage into the nth thickening of the special line. -/
-private def directionalDiagram (k : Type u) [Field k] : ℕ ⥤ Scheme.{u} where
-  obj n := relativeLine k (seriesQuotient k n)
-  map f := relativeLineMap k (seriesChange k f.le)
+private def qD (k : Type u) [Field k] : ℕ ⥤ Scheme.{u} where
+  obj n := zQ k (qE k n)
+  map f := qG k (seriesChange k f.le)
   map_id n := by
     apply pullback.hom_ext
-    · simp only [relativeLineMap, pullback.lift_fst, Category.id_comp]
-    · simp only [relativeLineMap, pullback.lift_snd, Category.id_comp]
+    · simp only [qG, pullback.lift_fst, Category.id_comp]
+    · simp only [qG, pullback.lift_snd, Category.id_comp]
       rw [show (seriesChange k (le_refl n)).toRingHom = RingHom.id _ from by
         apply RingHom.ext
         intro x
@@ -2438,19 +2438,19 @@ private def directionalDiagram (k : Type u) [Field k] : ℕ ⥤ Scheme.{u} where
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
     rfl
 
-private def directionalCocone (k : Type u) [Field k] : Cocone (directionalDiagram k) :=
-  Cocone.mk (relativeLine k (PowerSeries k)) {
-    app n := relativeLineMap k (seriesReduce k n)
+private def qP (k : Type u) [Field k] : Cocone (qD k) :=
+  Cocone.mk (zQ k (PowerSeries k)) {
+    app n := qG k (qZ k n)
     naturality m n f := by
-      change relativeLineMap k (seriesChange k f.le) ≫ relativeLineMap k (seriesReduce k n) =
-        relativeLineMap k (seriesReduce k m) ≫ 𝟙 _
+      change qG k (seriesChange k f.le) ≫ qG k (qZ k n) =
+        qG k (qZ k m) ≫ 𝟙 _
       rw [Category.comp_id, relativeLineMap_comp, seriesChange_reduce] }
 
-private def relativeLinePoint (k : Type u) [Field k]
+private def qg (k : Type u) [Field k]
     {A R : Type u} [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
-    (x : R) (b : A →ₐ[k] R) : Spec (.of R) ⟶ relativeLine k A :=
+    (x : R) (b : A →ₐ[k] R) : Spec (.of R) ⟶ zQ k A :=
   pullback.lift
-    (affineTuple k 1 ![1, x] (affineTuple_span_of_unit (i := 0) isUnit_one))
+    (qH k 1 ![1, x] (qB (i := 0) isUnit_one))
     (Spec.map (CommRingCat.ofHom b.toRingHom))
     (by
       rw [affineTuple_over, ← Spec.map_comp]
@@ -2460,27 +2460,27 @@ private theorem relativeLinePoint_changeBase (k : Type u) [Field k]
     {A B R : Type u} [CommRing A] [CommRing B] [CommRing R]
     [Algebra k A] [Algebra k B] [Algebra k R]
     (x : R) (b : B →ₐ[k] R) (f : A →ₐ[k] B) :
-    relativeLinePoint k x b ≫ relativeLineMap k f = relativeLinePoint k x (b.comp f) := by
+    qg k x b ≫ qG k f = qg k x (b.comp f) := by
   apply pullback.hom_ext
-  · simp only [relativeLineMap, relativeLinePoint, Category.assoc, pullback.lift_fst,
+  · simp only [qG, qg, Category.assoc, pullback.lift_fst,
       pullback.lift_fst_assoc]
-  · simp only [relativeLineMap, relativeLinePoint, Category.assoc, pullback.lift_snd,
+  · simp only [qG, qg, Category.assoc, pullback.lift_snd,
       pullback.lift_snd_assoc, ← Spec.map_comp]
     rfl
 
 private theorem seriesReduce_X_nilpotent (k : Type u) [Field k] (n : ℕ) :
-    seriesReduce k n PowerSeries.X ^ (n + 1) = 0 := by
+    qZ k n PowerSeries.X ^ (n + 1) = 0 := by
   rw [← map_pow]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr
     (Ideal.pow_mem_pow (Ideal.subset_span (Set.mem_singleton _)) _)
 
 private theorem relativeLine_fiber_specializes (k : Type u) [Field k]
-    (x : relativeLine k (PowerSeries k)) :
-    ∃ y : relativeLine k (PowerSeries k),
-      (pullback.snd _ _ : relativeLine k (PowerSeries k) ⟶ Spec (.of (PowerSeries k))) y =
+    (x : zQ k (PowerSeries k)) :
+    ∃ y : zQ k (PowerSeries k),
+      (pullback.snd _ _ : zQ k (PowerSeries k) ⟶ Spec (.of (PowerSeries k))) y =
         IsLocalRing.closedPoint (PowerSeries k) ∧ x ⤳ y := by
   let _ : IsProper (projectiveSpace k 1).hom := projectiveSpace_proper k 1
-  let _ : IsProper (pullback.snd _ _ : relativeLine k (PowerSeries k) ⟶ _) := inferInstance
+  let _ : IsProper (pullback.snd _ _ : zQ k (PowerSeries k) ⟶ _) := inferInstance
   exact specialize_to_fiber (pullback.snd _ _) _ IsLocalRing.specializes_closedPoint x
 
 end
@@ -2489,49 +2489,49 @@ section
 
 open scoped Polynomial
 
-private def polynomialToSeries (k : Type u) [CommRing k] :
+private def zE (k : Type u) [CommRing k] :
     (PowerSeries k)[X] →+* PowerSeries k[X] :=
   Polynomial.eval₂RingHom (PowerSeries.map (Polynomial.C : k →+* k[X]))
     (PowerSeries.C Polynomial.X)
 
-private theorem coeff_polynomialToSeries (k : Type u) [CommRing k]
+private theorem zq (k : Type u) [CommRing k]
     (p : (PowerSeries k)[X]) (n i : ℕ) :
-    (PowerSeries.coeff n (polynomialToSeries k p)).coeff i =
+    (PowerSeries.coeff n (zE k p)).coeff i =
       PowerSeries.coeff n (p.coeff i) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq]
   | monomial j a =>
-    rw [show polynomialToSeries k (Polynomial.monomial j a) =
+    rw [show zE k (Polynomial.monomial j a) =
       PowerSeries.map (Polynomial.C : k →+* k[X]) a * PowerSeries.C (Polynomial.X ^ j) by
-      simp [polynomialToSeries, Polynomial.eval₂_monomial, ← map_pow]]
+      simp [zE, Polynomial.eval₂_monomial, ← map_pow]]
     rw [PowerSeries.coeff_mul_C, PowerSeries.coeff_map, Polynomial.C_mul_X_pow_eq_monomial,
       Polynomial.coeff_monomial, Polynomial.coeff_monomial]
     split <;> simp_all
 
 private theorem polynomialToSeries_injective (k : Type u) [CommRing k] :
-    Function.Injective (polynomialToSeries k) := by
+    Function.Injective (zE k) := by
   intro p q he
   apply Polynomial.ext
   intro i
   apply PowerSeries.ext
   intro n
-  rw [← coeff_polynomialToSeries, ← coeff_polynomialToSeries, he]
+  rw [← zq, ← zq, he]
 
 private theorem polynomialToSeries_image (k : Type u) [CommRing k]
     (f : PowerSeries k[X]) :
-    f ∈ Set.range (polynomialToSeries k) ↔
+    f ∈ Set.range (zE k) ↔
       ∃ D : ℕ, ∀ n : ℕ, (PowerSeries.coeff n f).natDegree ≤ D := by
   constructor
   · rintro ⟨p, rfl⟩
     refine ⟨p.natDegree, fun n => Polynomial.natDegree_le_iff_coeff_eq_zero.mpr ?_⟩
     intro i hi
-    rw [coeff_polynomialToSeries, Polynomial.coeff_eq_zero_of_natDegree_lt hi, map_zero]
+    rw [zq, Polynomial.coeff_eq_zero_of_natDegree_lt hi, map_zero]
   · rintro ⟨D, hD⟩
     let p : (PowerSeries k)[X] :=
       ∑ i ∈ Finset.range (D + 1), Polynomial.monomial i
         (PowerSeries.mk fun n => (PowerSeries.coeff n f).coeff i)
     refine ⟨p, PowerSeries.ext fun n => Polynomial.ext fun i => ?_⟩
-    rw [coeff_polynomialToSeries]
+    rw [zq]
     by_cases hi : i ∈ Finset.range (D + 1)
     · simp [p, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, hi]
     · have hlt : D < i := by
@@ -2713,47 +2713,47 @@ end
 
 section
 
-private def tupleChartHom (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
+private def zB (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (i : Fin (d + 1)) (hi : IsUnit (x i)) :
-    coordAway k i →+* R :=
-  (Localization.awayLift (tupleEval k d x) (MvPolynomial.X i) (by
-    simpa [tupleEval] using hi)).comp (algebraMap _ _)
+    qI k i →+* R :=
+  (Localization.awayLift (qL k d x) (MvPolynomial.X i) (by
+    simpa [qL] using hi)).comp (algebraMap _ _)
 
 set_option maxHeartbeats 1200000 in
 private theorem affineTuple_chart (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
     (i : Fin (d + 1)) (hi : IsUnit (x i)) :
-    affineTuple k d x hx =
-      Spec.map (CommRingCat.ofHom (tupleChartHom k d x i hi)) ≫
-      Proj.awayι _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one := by
+    qH k d x hx =
+      Spec.map (CommRingCat.ofHom (zB k d x i hi)) ≫
+      Proj.awayι _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one := by
   let X := Spec (.of R)
   let t := (MvPolynomial.X i : MvPolynomial (Fin (d+1)) k)
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
   let V := X.basicOpen (f t)
-  let U := Proj.basicOpen (polyGrading k (Fin (d+1))) t
-  let m := affineTuple k d x hx
+  let U := Proj.basicOpen (qA k (Fin (d+1))) t
+  let m := qH k d x hx
   have hpre : m ⁻¹ᵁ U = V :=
-    Proj.fromOfGlobalSections_preimage_basicOpen _ f _ Nat.zero_lt_one (coord_mem k i)
+    Proj.fromOfGlobalSections_preimage_basicOpen _ f _ Nat.zero_lt_one (qU k i)
   have hV : V = ⊤ := by
     change X.basicOpen (f t) = ⊤
-    rw [show f t = (Scheme.ΓSpecIso (.of R)).inv (x i) by simp [f,t,tupleEval]]
+    rw [show f t = (Scheme.ΓSpecIso (.of R)).inv (x i) by simp [f,t,qL]]
     rw [basicOpen_eq_of_affine (R := .of R)]
     apply top_unique
     intro z _
     change x i ∉ z.asIdeal
     intro hz
     exact z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hz hi)
-  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (polyGrading k (Fin (d+1))) f rfl
-      Nat.zero_lt_one (coord_mem k i) ≫ U.ι := by
+  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (qA k (Fin (d+1))) f rfl
+      Nat.zero_lt_one (qU k i) ≫ U.ι := by
     rw [← Scheme.Hom.resLE_comp_ι m hpre.ge]
     congr 1
-    exact Proj.fromOfGlobalSections_resLE _ f _ Nat.zero_lt_one (coord_mem k i)
+    exact Proj.fromOfGlobalSections_resLE _ f _ Nat.zero_lt_one (qU k i)
   have hIso : IsIso V.ι := by
     rw [hV, ← Scheme.topIso_hom]
     infer_instance
   let ΓR := (Scheme.ΓSpecIso (.of R)).hom
   have hunit : IsUnit (ΓR (f t)) := by
-    have he : ΓR (f t) = x i := by simp [ΓR, f, t, tupleEval]
+    have he : ΓR (f t) = x i := by simp [ΓR, f, t, qL]
     rwa [he]
   let L := Localization.Away (f t)
   let b := Localization.awayLift ΓR.hom (f t) hunit
@@ -2779,7 +2779,7 @@ private theorem affineTuple_chart (k : Type u) [Field k] {R : Type u} [CommRing 
   let g : Localization.Away t →+* L := IsLocalization.map (M := Submonoid.powers t)
     (T := Submonoid.powers (f t)) L f (by
       rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers])
-  let h := Localization.awayLift (tupleEval k d x) t (by simpa [t, tupleEval] using hi)
+  let h := Localization.awayLift (qL k d x) t (by simpa [t, qL] using hi)
   have he : b.comp g = h := by
     apply IsLocalization.ringHom_ext (M := Submonoid.powers t)
     rw [RingHom.comp_assoc, IsLocalization.map_comp, ← RingHom.comp_assoc,
@@ -2787,24 +2787,24 @@ private theorem affineTuple_chart (k : Type u) [Field k] {R : Type u} [CommRing 
     apply RingHom.ext
     intro z
     simp only [RingHom.comp_apply, f, ΓR]
-    exact congrArg (fun w : CommRingCat.of R ⟶ CommRingCat.of R => w (tupleEval k d x z))
+    exact congrArg (fun w : CommRingCat.of R ⟶ CommRingCat.of R => w (qL k d x z))
       (Scheme.ΓSpecIso (.of R)).inv_hom_id
   apply (cancel_epi V.ι).1
   change V.ι ≫ m = _
   rw [hf]
   change (a ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap _ _))) ≫
-    (Proj.basicOpenIsoSpec _ t (coord_mem k i) Nat.zero_lt_one).inv) ≫ U.ι = _
-  have hU : (Proj.basicOpenIsoSpec _ t (coord_mem k i) Nat.zero_lt_one).inv ≫ U.ι =
-      Proj.awayι _ t (coord_mem k i) Nat.zero_lt_one :=
+    (Proj.basicOpenIsoSpec _ t (qU k i) Nat.zero_lt_one).inv) ≫ U.ι = _
+  have hU : (Proj.basicOpenIsoSpec _ t (qU k i) Nat.zero_lt_one).inv ≫ U.ι =
+      Proj.awayι _ t (qU k i) Nat.zero_lt_one :=
     Proj.basicOpenIsoSpec_inv_ι _ _ _ _
   rw [Category.assoc _ _ U.ι, Category.assoc _ _ U.ι, hU]
   have hring : CommRingCat.ofHom (g.comp (algebraMap _ _)) ≫ CommRingCat.ofHom b =
-      CommRingCat.ofHom (tupleChartHom k d x i hi) :=
+      CommRingCat.ofHom (zB k d x i hi) :=
     CommRingCat.hom_ext (show b.comp (g.comp (algebraMap _ _)) = h.comp (algebraMap _ _) by
       rw [← RingHom.comp_assoc, he])
   rw [← ha]
   simp only [Category.assoc, ← Spec.map_comp_assoc]
-  change V.ι ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap (coordAway k i) _)) ≫
+  change V.ι ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap (qI k i) _)) ≫
     CommRingCat.ofHom b) ≫ _ = _
   rw [hring]
   rfl
@@ -2815,25 +2815,25 @@ private theorem affineTuple_comp_chart (k : Type u) [Field k] {R S : Type u} [Co
     (φ : R →ₐ[k] S)
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
     (i : Fin (d + 1)) (hi : IsUnit (φ (x i))) :
-    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ affineTuple k d x hx =
-      Spec.map (CommRingCat.ofHom (tupleChartHom k d (φ ∘ x) i hi)) ≫
-      Proj.awayι _ (MvPolynomial.X i) (coord_mem k i) Nat.zero_lt_one := by
+    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ qH k d x hx =
+      Spec.map (CommRingCat.ofHom (zB k d (φ ∘ x) i hi)) ≫
+      Proj.awayι _ (MvPolynomial.X i) (qU k i) Nat.zero_lt_one := by
   let X := Spec (.of R)
   let t := (MvPolynomial.X i : MvPolynomial (Fin (d+1)) k)
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
   let V := X.basicOpen (f t)
-  let U := Proj.basicOpen (polyGrading k (Fin (d+1))) t
-  let m := affineTuple k d x hx
+  let U := Proj.basicOpen (qA k (Fin (d+1))) t
+  let m := qH k d x hx
   have hpre : m ⁻¹ᵁ U = V :=
-    Proj.fromOfGlobalSections_preimage_basicOpen _ f _ Nat.zero_lt_one (coord_mem k i)
-  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (polyGrading k (Fin (d+1))) f rfl
-      Nat.zero_lt_one (coord_mem k i) ≫ U.ι := by
+    Proj.fromOfGlobalSections_preimage_basicOpen _ f _ Nat.zero_lt_one (qU k i)
+  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (qA k (Fin (d+1))) f rfl
+      Nat.zero_lt_one (qU k i) ≫ U.ι := by
     rw [← Scheme.Hom.resLE_comp_ι m hpre.ge]
     congr 1
-    exact Proj.fromOfGlobalSections_resLE _ f _ Nat.zero_lt_one (coord_mem k i)
+    exact Proj.fromOfGlobalSections_resLE _ f _ Nat.zero_lt_one (qU k i)
   let ΓR := (Scheme.ΓSpecIso (.of R)).hom ≫ CommRingCat.ofHom φ.toRingHom
   have hunit : IsUnit (ΓR (f t)) := by
-    have he : ΓR (f t) = φ (x i) := by simp [ΓR, f, t, tupleEval]
+    have he : ΓR (f t) = φ (x i) := by simp [ΓR, f, t, qL]
     rwa [he]
   let L := Localization.Away (f t)
   let b := Localization.awayLift ΓR.hom (f t) hunit
@@ -2867,8 +2867,8 @@ private theorem affineTuple_comp_chart (k : Type u) [Field k] {R S : Type u} [Co
   let g : Localization.Away t →+* L := IsLocalization.map (M := Submonoid.powers t)
     (T := Submonoid.powers (f t)) L f (by
       rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers])
-  let h := Localization.awayLift (tupleEval k d (φ ∘ x)) t
-    (by simpa [t, tupleEval] using hi)
+  let h := Localization.awayLift (qL k d (φ ∘ x)) t
+    (by simpa [t, qL] using hi)
   have he : b.comp g = h := by
     apply IsLocalization.ringHom_ext (M := Submonoid.powers t)
     rw [RingHom.comp_assoc, IsLocalization.map_comp, ← RingHom.comp_assoc,
@@ -2876,95 +2876,95 @@ private theorem affineTuple_comp_chart (k : Type u) [Field k] {R S : Type u} [Co
     apply MvPolynomial.ringHom_ext
     · intro z
       change φ ((Scheme.ΓSpecIso (.of R)).hom (f (MvPolynomial.C z))) = _
-      simp [f, tupleEval, AlgHom.commutes]
+      simp [f, qL, AlgHom.commutes]
     · intro j
       change φ ((Scheme.ΓSpecIso (.of R)).hom (f (MvPolynomial.X j))) = _
-      simp [f, tupleEval]
+      simp [f, qL]
   rw [← hq', Category.assoc, hf]
   change q' ≫ (a ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap _ _))) ≫
-    (Proj.basicOpenIsoSpec _ t (coord_mem k i) Nat.zero_lt_one).inv) ≫ U.ι = _
-  have hU : (Proj.basicOpenIsoSpec _ t (coord_mem k i) Nat.zero_lt_one).inv ≫ U.ι =
-      Proj.awayι _ t (coord_mem k i) Nat.zero_lt_one :=
+    (Proj.basicOpenIsoSpec _ t (qU k i) Nat.zero_lt_one).inv) ≫ U.ι = _
+  have hU : (Proj.basicOpenIsoSpec _ t (qU k i) Nat.zero_lt_one).inv ≫ U.ι =
+      Proj.awayι _ t (qU k i) Nat.zero_lt_one :=
     Proj.basicOpenIsoSpec_inv_ι _ _ _ _
   rw [Category.assoc _ _ U.ι, Category.assoc _ _ U.ι, hU]
   have hring : CommRingCat.ofHom (g.comp (algebraMap _ _)) ≫ CommRingCat.ofHom b =
-      CommRingCat.ofHom (tupleChartHom k d (φ ∘ x) i hi) :=
+      CommRingCat.ofHom (zB k d (φ ∘ x) i hi) :=
     CommRingCat.hom_ext (show b.comp (g.comp (algebraMap _ _)) = h.comp (algebraMap _ _) by
       rw [← RingHom.comp_assoc, he])
   rw [← Category.assoc q' a, hq'a, ← Spec.map_comp_assoc]
-  change Spec.map (CommRingCat.ofHom (g.comp (algebraMap (coordAway k i) _)) ≫
+  change Spec.map (CommRingCat.ofHom (g.comp (algebraMap (qI k i) _)) ≫
     CommRingCat.ofHom b) ≫ _ = _
   rw [hring]
 
-private theorem affineTuple_natural_of_unit (k : Type u) [Field k]
+private theorem zr (k : Type u) [Field k]
     {R S : Type u} [CommRing R] [CommRing S] [Algebra k R] [Algebra k S]
     (φ : R →ₐ[k] S) (d : ℕ) (x : Fin (d + 1) → R)
     (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range (φ ∘ x)) = ⊤)
     (i : Fin (d + 1)) (hi : IsUnit (φ (x i))) :
-    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ affineTuple k d x hx =
-      affineTuple k d (φ ∘ x) hy := by
+    Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ qH k d x hx =
+      qH k d (φ ∘ x) hy := by
   rw [affineTuple_comp_chart k φ d x hx i hi, affineTuple_chart k d (φ ∘ x) hy i hi]
 
 private theorem tupleChartHom_mk (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (i : Fin (d + 1))
     (v : R) (hv : x i * v = 1) (n : ℕ) (p : MvPolynomial (Fin (d + 1)) k)
-    (hp : p ∈ polyGrading k (Fin (d + 1)) (n • 1)) :
-    tupleChartHom k d x i (isUnit_iff_exists_inv.mpr ⟨v, hv⟩)
-        (Away.mk _ (coord_mem k i) n p hp) =
-      tupleEval k d x p * v ^ n := by
-  change Localization.awayLift (tupleEval k d x) (MvPolynomial.X i)
-    (isUnit_iff_exists_inv.mpr ⟨v, by simpa [tupleEval] using hv⟩)
-    (Away.mk _ (coord_mem k i) n p hp).val = _
+    (hp : p ∈ qA k (Fin (d + 1)) (n • 1)) :
+    zB k d x i (isUnit_iff_exists_inv.mpr ⟨v, hv⟩)
+        (Away.mk _ (qU k i) n p hp) =
+      qL k d x p * v ^ n := by
+  change Localization.awayLift (qL k d x) (MvPolynomial.X i)
+    (isUnit_iff_exists_inv.mpr ⟨v, by simpa [qL] using hv⟩)
+    (Away.mk _ (qU k i) n p hp).val = _
   rw [Away.val_mk]
-  exact Localization.awayLift_mk (tupleEval k d x) (MvPolynomial.X i) p v
-    (by simpa [tupleEval] using hv) n
+  exact Localization.awayLift_mk (qL k d x) (MvPolynomial.X i) p v
+    (by simpa [qL] using hv) n
 
 private theorem tupleChartHom_const (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (i : Fin (d + 1))
     (hi : IsUnit (x i)) (r : k) :
-    tupleChartHom k d x i hi
-        (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ r)) =
+    zB k d x i hi
+        (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ r)) =
       algebraMap k R r := by
   obtain ⟨v, hv⟩ := isUnit_iff_exists_inv.mp hi
-  change tupleChartHom k d x i hi
-    (Away.mk _ (coord_mem k i) 0 (projConstants k _ r).val _) = _
+  change zB k d x i hi
+    (Away.mk _ (qU k i) 0 (qj k _ r).val _) = _
   calc
-    _ = tupleEval k d x (projConstants k (Fin (d + 1)) r).val * v ^ 0 :=
+    _ = qL k d x (qj k (Fin (d + 1)) r).val * v ^ 0 :=
       tupleChartHom_mk k d x i v hv 0 _ _
-    _ = _ := by rw [projConstants_apply]; simp [tupleEval]
+    _ = _ := by rw [projConstants_apply]; simp [qL]
 
 private theorem tupleChartHom_ratio (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (i r : Fin (d + 1))
     (v : R) (hv : x i * v = 1) :
-    tupleChartHom k d x i (isUnit_iff_exists_inv.mpr ⟨v, hv⟩) (coordRatio k i r) =
+    zB k d x i (isUnit_iff_exists_inv.mpr ⟨v, hv⟩) (zY k i r) =
       x r * v := by
-  rw [coordRatio, tupleChartHom_mk k d x i v hv]
-  simp [tupleEval]
+  rw [zY, tupleChartHom_mk k d x i v hv]
+  simp [qL]
 
 private theorem tupleChartHom_scale (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x y : Fin (d + 1) → R) (u : Rˣ)
     (h : ∀ j, y j = (u : R) * x j) (i : Fin (d + 1))
     (hx : IsUnit (x i)) (hy : IsUnit (y i)) :
-    tupleChartHom k d x i hx = tupleChartHom k d y i hy := by
+    zB k d x i hx = zB k d y i hy := by
   obtain ⟨v, hv⟩ := isUnit_iff_exists_inv.mp hx
   have hw : y i * (↑u⁻¹ * v) = 1 := by
     rw [h i, mul_mul_mul_comm, Units.mul_inv, one_mul, hv]
   apply RingHom.ext
   intro a
   obtain ⟨p, rfl⟩ := coordFromPoly_surj k i a
-  change ((tupleChartHom k d x i hx).comp (coordFromPoly k i)) p =
-    ((tupleChartHom k d y i hy).comp (coordFromPoly k i)) p
+  change ((zB k d x i hx).comp (qo k i)) p =
+    ((zB k d y i hy).comp (qo k i)) p
   congr 1
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp only [RingHom.comp_apply, coordFromPoly, MvPolynomial.eval₂Hom_C, tupleChartHom_const]
+    simp only [RingHom.comp_apply, qo, MvPolynomial.eval₂Hom_C, tupleChartHom_const]
   · intro j
-    simp only [RingHom.comp_apply, coordFromPoly, MvPolynomial.eval₂Hom_X']
+    simp only [RingHom.comp_apply, qo, MvPolynomial.eval₂Hom_X']
     rw [tupleChartHom_ratio k d x i j.1 v hv, tupleChartHom_ratio k d y i j.1 _ hw,
       h j.1, mul_mul_mul_comm, Units.mul_inv, one_mul]
 end
@@ -3032,39 +3032,39 @@ private theorem relativeLinePoint_natural (k : Type u) [Field k]
     {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
     [Algebra k A] [Algebra k R] [Algebra k S]
     (x : R) (b : A →ₐ[k] R) (f : R →ₐ[k] S) :
-    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ relativeLinePoint k x b =
-      relativeLinePoint k (f x) (f.comp b) := by
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ qg k x b =
+      qg k (f x) (f.comp b) := by
   apply pullback.hom_ext
-  · simp only [relativeLinePoint, Category.assoc, pullback.lift_fst]
+  · simp only [qg, Category.assoc, pullback.lift_fst]
     have h : f ∘ (![1, x] : Fin 2 → R) = ![1, f x] := by
       funext i
       fin_cases i <;> simp
     have hi : IsUnit (f (![1, x] (0 : Fin 2))) := by simp
-    rw [affineTuple_natural_of_unit k f 1 _ _ (affineTuple_span_of_unit hi) 0 hi]
+    rw [zr k f 1 _ _ (qB hi) 0 hi]
     congr 1
-  · simp only [relativeLinePoint, Category.assoc, pullback.lift_snd, ← Spec.map_comp]
+  · simp only [qg, Category.assoc, pullback.lift_snd, ← Spec.map_comp]
     rfl
 
 private theorem seriesIdeal_eq_ker_constantCoeff (k : Type u) [Field k] :
-    seriesIdeal k = RingHom.ker (PowerSeries.constantCoeff (R := k)) := by
+    zh k = RingHom.ker (PowerSeries.constantCoeff (R := k)) := by
   ext x
-  rw [seriesIdeal, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff, RingHom.mem_ker]
+  rw [zh, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff, RingHom.mem_ker]
 
-private def seriesQuotientZero (k : Type u) [Field k] : seriesQuotient k 0 ≃ₐ[k] k :=
+private def ql (k : Type u) [Field k] : qE k 0 ≃ₐ[k] k :=
   let f : PowerSeries k →ₐ[k] k :=
     { toRingHom := PowerSeries.constantCoeff
       commutes' := fun x => by
         change PowerSeries.constantCoeff (algebraMap k (PowerSeries k) x) = _
         rw [PowerSeries.algebraMap_apply, PowerSeries.constantCoeff_C] }
   (Ideal.quotientEquivAlgOfEq k
-    (show (seriesIdeal k) ^ (0 + 1) = RingHom.ker f.toRingHom by
+    (show (zh k) ^ (0 + 1) = RingHom.ker f.toRingHom by
       rw [Nat.zero_add, pow_one]
       exact seriesIdeal_eq_ker_constantCoeff k)).trans
     (Ideal.quotientKerAlgEquivOfSurjective (f := f)
       (fun x => ⟨PowerSeries.C x, PowerSeries.constantCoeff_C x⟩))
 
 private def relativeLineOverField (k : Type u) [Field k] :
-    relativeLine k k ≅ (projectiveSpace k 1).left where
+    zQ k k ≅ (projectiveSpace k 1).left where
   hom := pullback.fst _ _
   inv := pullback.lift (𝟙 _) (projectiveSpace k 1).hom (by
     change 𝟙 _ ≫ _ = _ ≫ Spec.map (𝟙 (CommRingCat.of k))
@@ -3077,44 +3077,44 @@ private def relativeLineOverField (k : Type u) [Field k] :
         (g := Spec.map (𝟙 (CommRingCat.of k))))
   inv_hom_id := pullback.lift_fst _ _ _
 
-private def algebraicPoint (k : Type u) [Field k] {R : Type u}
+private def zC (k : Type u) [Field k] {R : Type u}
     [CommRing R] [Algebra k R] (r : R) :
     Spec (.of R) ⟶ (projectiveSpace k 1).left :=
-  affineTuple k 1 ![1, r] (affineTuple_span_of_unit (i := 0) isUnit_one)
+  qH k 1 ![1, r] (qB (i := 0) isUnit_one)
 
 private theorem algebraicPoint_natural (k : Type u) [Field k]
     {R S : Type u} [CommRing R] [CommRing S] [Algebra k R] [Algebra k S]
     (x : R) (f : R →ₐ[k] S) :
-    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ algebraicPoint k x =
-      algebraicPoint k (f x) := by
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ zC k x =
+      zC k (f x) := by
   have h : f ∘ (![1, x] : Fin 2 → R) = ![1, f x] := by
     funext i
     fin_cases i <;> simp
-  unfold algebraicPoint
+  unfold zC
   have hi : IsUnit (f (![1, x] (0 : Fin 2))) := by simp
-  rw [affineTuple_natural_of_unit k f 1 _ _ (affineTuple_span_of_unit hi) 0 hi]
+  rw [zr k f 1 _ _ (qB hi) 0 hi]
   congr 1
 
-private def directionalPair (k : Type u) [Field k]
+private def qx (k : Type u) [Field k]
     {A : Type u} [CommRing A] [Algebra k A] (x : A) :
-    relativeLine k A ⟶ linePair k :=
-  pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ algebraicPoint k x) (by
-    change _ = pullback.snd _ _ ≫ algebraicPoint k x ≫ (projectiveSpace k 1).hom
-    rw [algebraicPoint, affineTuple_over, pullback.condition])
+    zQ k A ⟶ qq k :=
+  pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ zC k x) (by
+    change _ = pullback.snd _ _ ≫ zC k x ≫ (projectiveSpace k 1).hom
+    rw [zC, affineTuple_over, pullback.condition])
 
 private theorem directionalPair_changeBase (k : Type u) [Field k]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
     (x : A) (f : A →ₐ[k] B) :
-    relativeLineMap k f ≫ directionalPair k x = directionalPair k (f x) := by
+    qG k f ≫ qx k x = qx k (f x) := by
   let C := projectiveSpace k 1
-  let p₁ : linePair k ⟶ C.left := pullback.fst C.hom C.hom
-  let p₂ : linePair k ⟶ C.left := pullback.snd C.hom C.hom
+  let p₁ : qq k ⟶ C.left := pullback.fst C.hom C.hom
+  let p₂ : qq k ⟶ C.left := pullback.snd C.hom C.hom
   have hf₁ {T : Type u} [CommRing T] [Algebra k T] (y : T) :
-      directionalPair k y ≫ p₁ = pullback.fst C.hom (Spec.map (CommRingCat.ofHom (algebraMap k T))) :=
+      qx k y ≫ p₁ = pullback.fst C.hom (Spec.map (CommRingCat.ofHom (algebraMap k T))) :=
     pullback.lift_fst _ _ _
   have hf₂ {T : Type u} [CommRing T] [Algebra k T] (y : T) :
-      directionalPair k y ≫ p₂ =
-        pullback.snd C.hom (Spec.map (CommRingCat.ofHom (algebraMap k T))) ≫ algebraicPoint k y :=
+      qx k y ≫ p₂ =
+        pullback.snd C.hom (Spec.map (CommRingCat.ofHom (algebraMap k T))) ≫ zC k y :=
     pullback.lift_snd _ _ _
   apply pullback.hom_ext
   · change (_ ≫ _) ≫ p₁ = _ ≫ p₁
@@ -3122,47 +3122,47 @@ private theorem directionalPair_changeBase (k : Type u) [Field k]
     exact pullback.lift_fst _ _ _
   · change (_ ≫ _) ≫ p₂ = _ ≫ p₂
     rw [Category.assoc, hf₂, hf₂, ← Category.assoc]
-    have hg : relativeLineMap k f ≫
+    have hg : qG k f ≫
         pullback.snd C.hom (Spec.map (CommRingCat.ofHom (algebraMap k A))) =
           pullback.snd C.hom (Spec.map (CommRingCat.ofHom (algebraMap k B))) ≫
             Spec.map (CommRingCat.ofHom f.toRingHom) := pullback.lift_snd _ _ _
     rw [hg, Category.assoc, algebraicPoint_natural]
 
 private def directionalPairLegs (k : Type u) [Field k] :
-    directionalDiagram k ⟶ (Functor.const ℕ).obj (linePair k) where
-  app n := directionalPair k (seriesReduce k n PowerSeries.X)
+    qD k ⟶ (Functor.const ℕ).obj (qq k) where
+  app n := qx k (qZ k n PowerSeries.X)
   naturality m n a := by
-    change relativeLineMap k (seriesChange k a.le) ≫
-      directionalPair k (seriesReduce k n PowerSeries.X) =
-      directionalPair k (seriesReduce k m PowerSeries.X) ≫ 𝟙 _
+    change qG k (seriesChange k a.le) ≫
+      qx k (qZ k n PowerSeries.X) =
+      qx k (qZ k m PowerSeries.X) ≫ 𝟙 _
     rw [directionalPair_changeBase, Category.comp_id]
-    exact congrArg (directionalPair k) (DFunLike.congr_fun (seriesChange_reduce k a.le) _)
+    exact congrArg (qx k) (DFunLike.congr_fun (seriesChange_reduce k a.le) _)
 
 private theorem directionalPairLegs_comp (k : Type u) [Field k] (n : ℕ) :
-    (directionalCocone k).ι.app n ≫ directionalPair k (PowerSeries.X : PowerSeries k) =
+    (qP k).ι.app n ≫ qx k (PowerSeries.X : PowerSeries k) =
       (directionalPairLegs k).app n :=
-  directionalPair_changeBase k PowerSeries.X (seriesReduce k n)
+  directionalPair_changeBase k PowerSeries.X (qZ k n)
 
-private def relativeLinePolynomialPoint (k : Type u) [Field k]
+private def qC (k : Type u) [Field k]
     {A R : Type u} [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
-    (f : A[X] →ₐ[k] R) : Spec (.of R) ⟶ relativeLine k A :=
-  relativeLinePoint k (f Polynomial.X) (f.comp (IsScalarTower.toAlgHom k A A[X]))
+    (f : A[X] →ₐ[k] R) : Spec (.of R) ⟶ zQ k A :=
+  qg k (f Polynomial.X) (f.comp (IsScalarTower.toAlgHom k A A[X]))
 
-private theorem relativeLinePolynomialPoint_comp (k : Type u) [Field k]
+private theorem zK (k : Type u) [Field k]
     {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
     [Algebra k A] [Algebra k R] [Algebra k S]
     (f : A[X] →ₐ[k] R) (g : R →ₐ[k] S) :
-    Spec.map (CommRingCat.ofHom g.toRingHom) ≫ relativeLinePolynomialPoint k f =
-      relativeLinePolynomialPoint k (g.comp f) :=
+    Spec.map (CommRingCat.ofHom g.toRingHom) ≫ qC k f =
+      qC k (g.comp f) :=
   relativeLinePoint_natural k _ _ _
 
-private theorem relativeLinePolynomialPoint_changeBase (k : Type u) [Field k]
+private theorem zm (k : Type u) [Field k]
     {A B R : Type u} [CommRing A] [CommRing B] [CommRing R]
     [Algebra k A] [Algebra k B] [Algebra k R]
     (f : B[X] →ₐ[k] R) (g : A →ₐ[k] B) :
-    relativeLinePolynomialPoint k f ≫ relativeLineMap k g =
-      relativeLinePolynomialPoint k (f.comp (Polynomial.mapAlgHom g)) := by
-  rw [relativeLinePolynomialPoint, relativeLinePoint_changeBase]
+    qC k f ≫ qG k g =
+      qC k (f.comp (Polynomial.mapAlgHom g)) := by
+  rw [qC, relativeLinePoint_changeBase]
   have hx : (f.comp (Polynomial.mapAlgHom g)) Polynomial.X = f Polynomial.X :=
     congrArg f (Polynomial.map_X g.toRingHom)
   have hc : (f.comp (IsScalarTower.toAlgHom k B B[X])).comp g =
@@ -3171,74 +3171,74 @@ private theorem relativeLinePolynomialPoint_changeBase (k : Type u) [Field k]
     change f (Polynomial.C (g x)) = f (Polynomial.map g.toRingHom (Polynomial.C x))
     rw [Polynomial.map_C]
     rfl
-  rw [relativeLinePolynomialPoint, hx, hc]
+  rw [qC, hx, hc]
 
 private theorem relativeLineMap_id (k : Type u) [Field k] (A : Type u) [CommRing A]
-    [Algebra k A] : relativeLineMap k (AlgHom.id k A) = 𝟙 _ := by
+    [Algebra k A] : qG k (AlgHom.id k A) = 𝟙 _ := by
   apply pullback.hom_ext
-  · simp [relativeLineMap]
-  · simp only [relativeLineMap, pullback.lift_snd, Category.id_comp]
+  · simp [qG]
+  · simp only [qG, pullback.lift_snd, Category.id_comp]
     change pullback.snd _ _ ≫ Spec.map (𝟙 _) = _
     rw [Spec.map_id, Category.comp_id]
 
 private def relativeLineIso (k : Type u) [Field k]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
-    (e : A ≃ₐ[k] B) : relativeLine k B ≅ relativeLine k A where
-  hom := relativeLineMap k e.toAlgHom
-  inv := relativeLineMap k e.symm.toAlgHom
+    (e : A ≃ₐ[k] B) : zQ k B ≅ zQ k A where
+  hom := qG k e.toAlgHom
+  inv := qG k e.symm.toAlgHom
   hom_inv_id := by
     rw [relativeLineMap_comp]
-    exact (congrArg (relativeLineMap k) (AlgHom.ext e.apply_symm_apply)).trans
+    exact (congrArg (qG k) (AlgHom.ext e.apply_symm_apply)).trans
       (relativeLineMap_id k B)
   inv_hom_id := by
     rw [relativeLineMap_comp]
-    exact (congrArg (relativeLineMap k) (AlgHom.ext e.symm_apply_apply)).trans
+    exact (congrArg (qG k) (AlgHom.ext e.symm_apply_apply)).trans
       (relativeLineMap_id k A)
 
-private def directionalZeroIso (k : Type u) [Field k] :
-    (directionalDiagram k).obj 0 ≅ (projectiveSpace k 1).left :=
-  relativeLineIso k (seriesQuotientZero k).symm ≪≫ relativeLineOverField k
+private def qM (k : Type u) [Field k] :
+    (qD k).obj 0 ≅ (projectiveSpace k 1).left :=
+  relativeLineIso k (ql k).symm ≪≫ relativeLineOverField k
 
 end
 
 section
 
-private abbrev coordChart (k : Type u) [Field k] (d : ℕ) (i : Fin (d + 1)) :
-    Spec (.of (coordAway k i)) ⟶ (projectiveSpace k d).left :=
-  (coordCover k d).f i
+private abbrev qb (k : Type u) [Field k] (d : ℕ) (i : Fin (d + 1)) :
+    Spec (.of (qI k i)) ⟶ (projectiveSpace k d).left :=
+  (zL k d).f i
 
-private def chartTuple (k : Type u) [Field k] {R : Type u} [CommRing R]
-    (d : ℕ) (i : Fin (d + 1)) (f : coordAway k i →+* R) (j : Fin (d + 1)) :=
-  f (coordRatio k i j)
+private def zZ (k : Type u) [Field k] {R : Type u} [CommRing R]
+    (d : ℕ) (i : Fin (d + 1)) (f : qI k i →+* R) (j : Fin (d + 1)) :=
+  f (zY k i j)
 
 private theorem chartTuple_one (k : Type u) [Field k] {R : Type u} [CommRing R]
-    (d : ℕ) (i : Fin (d + 1)) (f : coordAway k i →+* R) :
-    chartTuple k d i f i = 1 := by
-  rw [chartTuple, coordRatio_self, map_one]
+    (d : ℕ) (i : Fin (d + 1)) (f : qI k i →+* R) :
+    zZ k d i f i = 1 := by
+  rw [zZ, coordRatio_self, map_one]
 
 private theorem coordRing_hom_ext (k : Type u) [Field k] {R : Type u} [CommRing R]
-    (d : ℕ) (i : Fin (d + 1)) (f g : coordAway k i →+* R)
-    (hc : ∀ c, f (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c)) =
-      g (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c)))
-    (hX : ∀ r, f (coordRatio k i r) = g (coordRatio k i r)) : f = g := by
-  have h : f.comp (coordFromPoly k i) = g.comp (coordFromPoly k i) := by
+    (d : ℕ) (i : Fin (d + 1)) (f g : qI k i →+* R)
+    (hc : ∀ c, f (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c)) =
+      g (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c)))
+    (hX : ∀ r, f (zY k i r) = g (zY k i r)) : f = g := by
+  have h : f.comp (qo k i) = g.comp (qo k i) := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simpa [coordFromPoly] using hc c
+      simpa [qo] using hc c
     · intro r
-      simpa [coordFromPoly] using hX r.1
+      simpa [qo] using hX r.1
   exact RingHom.ext fun x => by
     obtain ⟨p, rfl⟩ := coordFromPoly_surj k i x
     exact DFunLike.congr_fun h p
 
 private theorem chartTuple_map (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
-    (d : ℕ) (i : Fin (d + 1)) (f : coordAway k i →+* R)
-    (hf : ∀ c, f (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c)) =
+    (d : ℕ) (i : Fin (d + 1)) (f : qI k i →+* R)
+    (hf : ∀ c, f (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c)) =
       algebraMap k R c) :
-    affineTuple k d (chartTuple k d i f)
-        (affineTuple_span_of_unit (i := i) (by rw [chartTuple_one]; exact isUnit_one)) =
-      Spec.map (CommRingCat.ofHom f) ≫ coordChart k d i := by
-  let x := chartTuple k d i f
+    qH k d (zZ k d i f)
+        (qB (i := i) (by rw [chartTuple_one]; exact isUnit_one)) =
+      Spec.map (CommRingCat.ofHom f) ≫ qb k d i := by
+  let x := zZ k d i f
   have hxi : x i = 1 := chartTuple_one k d i f
   have hu : x i * 1 = 1 := by simpa using hxi
   rw [affineTuple_chart k d x _ i (isUnit_iff_exists_inv.mpr ⟨1, hu⟩)]
@@ -3246,28 +3246,28 @@ private theorem chartTuple_map (k : Type u) [Field k] {R : Type u} [CommRing R] 
   apply CommRingCat.hom_ext
   apply coordRing_hom_ext
   · intro c
-    change tupleChartHom k d x i (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) _ = f _
+    change zB k d x i (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) _ = f _
     rw [tupleChartHom_const, hf]
   · intro j
-    change tupleChartHom k d x i (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) (coordRatio k i j) = f _
+    change zB k d x i (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) (zY k i j) = f _
     rw [tupleChartHom_ratio k d x i j 1 hu, mul_one]
     rfl
 
 private theorem affineTuple_unit_of_factors (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R] (d : ℕ) (x : Fin (d + 1) → R)
     (hx : Ideal.span (Set.range x) = ⊤) (i : Fin (d + 1))
-    (g : Spec (.of R) ⟶ Spec (.of (coordAway k i)))
-    (h : affineTuple k d x hx = g ≫ coordChart k d i) : IsUnit (x i) := by
-  letI : IsOpenImmersion (coordChart k d i) := (coordCover k d).map_prop i
-  have ht : affineTuple k d x hx ⁻¹ᵁ Proj.basicOpen (polyGrading k _) (MvPolynomial.X i) = ⊤ := by
+    (g : Spec (.of R) ⟶ Spec (.of (qI k i)))
+    (h : qH k d x hx = g ≫ qb k d i) : IsUnit (x i) := by
+  letI : IsOpenImmersion (qb k d i) := (zL k d).map_prop i
+  have ht : qH k d x hx ⁻¹ᵁ Proj.basicOpen (qA k _) (MvPolynomial.X i) = ⊤ := by
     rw [h]
-    change g ⁻¹ᵁ (coordChart k d i ⁻¹ᵁ Proj.basicOpen (polyGrading k _) (MvPolynomial.X i)) = ⊤
-    have htop : coordChart k d i ⁻¹ᵁ
-        Proj.basicOpen (polyGrading k _) (MvPolynomial.X i) = ⊤ := by
+    change g ⁻¹ᵁ (qb k d i ⁻¹ᵁ Proj.basicOpen (qA k _) (MvPolynomial.X i)) = ⊤
+    have htop : qb k d i ⁻¹ᵁ
+        Proj.basicOpen (qA k _) (MvPolynomial.X i) = ⊤ := by
       apply top_unique
       intro z _
-      have hmem : coordChart k d i z ∈ (coordChart k d i).opensRange := ⟨z, rfl⟩
-      rw [show (coordChart k d i).opensRange = _ from Proj.opensRange_awayι _ _ _ _] at hmem
+      have hmem : qb k d i z ∈ (qb k d i).opensRange := ⟨z, rfl⟩
+      rw [show (qb k d i).opensRange = _ from Proj.opensRange_awayι _ _ _ _] at hmem
       exact hmem
     simp [htop]
   rw [affineTuple_preimage, basicOpen_eq_of_affine] at ht
@@ -3281,46 +3281,46 @@ private theorem affineTuple_scale (k : Type u) [Field k] {R : Type u} [CommRing 
     (d : ℕ) (x y : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) (u : Rˣ) (h : ∀ j, y j = (u : R) * x j)
     (i : Fin (d + 1)) (hi : IsUnit (x i)) :
-    affineTuple k d x hx = affineTuple k d y hy := by
+    qH k d x hx = qH k d y hy := by
   have hi' : IsUnit (y i) := h i ▸ u.isUnit.mul hi
   rw [affineTuple_chart k d x hx i hi, affineTuple_chart k d y hy i hi',
     tupleChartHom_scale k d x y u h i hi hi']
 
 private theorem chartTuple_proportional (k : Type u) [Field k]
     {R : Type u} [CommRing R] [Algebra k R] (d : ℕ) (i j : Fin (d + 1))
-    (f : coordAway k i →+* R) (g : coordAway k j →+* R)
-    (hf : ∀ c, f (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c)) =
+    (f : qI k i →+* R) (g : qI k j →+* R)
+    (hf : ∀ c, f (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c)) =
       algebraMap k R c)
-    (hg : ∀ c, g (algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c)) =
+    (hg : ∀ c, g (algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c)) =
       algebraMap k R c)
-    (h : Spec.map (CommRingCat.ofHom f) ≫ coordChart k d i =
-      Spec.map (CommRingCat.ofHom g) ≫ coordChart k d j) :
-    ∃ (u : Rˣ), ∀ r, chartTuple k d j g r =
-      (u : R) * chartTuple k d i f r := by
-  let x := chartTuple k d i f
-  let y := chartTuple k d j g
+    (h : Spec.map (CommRingCat.ofHom f) ≫ qb k d i =
+      Spec.map (CommRingCat.ofHom g) ≫ qb k d j) :
+    ∃ (u : Rˣ), ∀ r, zZ k d j g r =
+      (u : R) * zZ k d i f r := by
+  let x := zZ k d i f
+  let y := zZ k d j g
   have hxi : x i = 1 := chartTuple_one k d i f
   have hyj : y j = 1 := chartTuple_one k d j g
   have hx : Ideal.span (Set.range x) = ⊤ :=
-    affineTuple_span_of_unit (i := i) (by rw [hxi]; exact isUnit_one)
+    qB (i := i) (by rw [hxi]; exact isUnit_one)
   have hy : Ideal.span (Set.range y) = ⊤ :=
-    affineTuple_span_of_unit (i := j) (by rw [hyj]; exact isUnit_one)
+    qB (i := j) (by rw [hyj]; exact isUnit_one)
   have hyi : IsUnit (y i) := affineTuple_unit_of_factors k d y hy i
     (Spec.map (CommRingCat.ofHom f)) ((chartTuple_map k d j g hg).trans h.symm)
   have hv : y i * ↑hyi.unit⁻¹ = 1 :=
     (congrArg (fun r : R => r * ↑hyi.unit⁻¹) hyi.unit_spec.symm).trans (Units.mul_inv _)
-  have he : tupleChartHom k d y i (isUnit_iff_exists_inv.mpr ⟨↑hyi.unit⁻¹, hv⟩) = f := by
+  have he : zB k d y i (isUnit_iff_exists_inv.mpr ⟨↑hyi.unit⁻¹, hv⟩) = f := by
     have he' : Spec.map (CommRingCat.ofHom
-          (tupleChartHom k d y i (isUnit_iff_exists_inv.mpr ⟨↑hyi.unit⁻¹, hv⟩))) ≫ coordChart k d i =
-        Spec.map (CommRingCat.ofHom f) ≫ coordChart k d i := by
+          (zB k d y i (isUnit_iff_exists_inv.mpr ⟨↑hyi.unit⁻¹, hv⟩))) ≫ qb k d i =
+        Spec.map (CommRingCat.ofHom f) ≫ qb k d i := by
       exact (affineTuple_chart k d y hy i
         (isUnit_iff_exists_inv.mpr ⟨↑hyi.unit⁻¹, hv⟩)).symm.trans
         ((chartTuple_map k d j g hg).trans h.symm)
-    letI : IsOpenImmersion (coordChart k d i) := (coordCover k d).map_prop i
+    letI : IsOpenImmersion (qb k d i) := (zL k d).map_prop i
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono _).mp he'))
   refine ⟨hyi.unit, fun r => ?_⟩
   change y r = ↑hyi.unit * x r
-  have hr := DFunLike.congr_fun he (coordRatio k i r)
+  have hr := DFunLike.congr_fun he (zY k i r)
   rw [tupleChartHom_ratio k d y i r _ hv] at hr
   change y r * ↑hyi.unit⁻¹ = x r at hr
   rw [← hr, mul_left_comm, Units.mul_inv, mul_one]
@@ -3349,87 +3349,87 @@ private def specAlgHom (k : Type u) [CommRing k] {R S : Type u}
     exact congrArg (fun a : CommRingCat.of k ⟶ CommRingCat.of S => a c) (Spec.map_injective h)
 
 private def pairChartIso (k : Type u) [Field k] (i j : Fin 2) :
-    letI := coordAlgebra k i
-    letI := coordAlgebra k j
-    (linePairCover k).X (i, j) ≅ Spec (.of (coordAway k i ⊗[k] coordAway k j)) := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
-  change pullback ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-    ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≅ _
+    letI := zA k i
+    letI := zA k j
+    (qR k).X (i, j) ≅ Spec (.of (qI k i ⊗[k] qI k j)) := by
+  letI := zA k i
+  letI := zA k j
+  change pullback ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+    ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≅ _
   exact pullback.congrHom (coordCover_base k 1 i) (coordCover_base k 1 j) ≪≫
     pullbackSpecIso k _ _
 
 private theorem linePairCoverIso_hom_left (k : Type u) [Field k] (i j : Fin 2) :
-    letI := coordAlgebra k i
-    letI := coordAlgebra k j
+    letI := zA k i
+    letI := zA k j
     (pairChartIso k i j).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft (R := k) (S := k)
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) =
-      pullback.fst ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-        ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
-  have hb : (pullbackSpecIso k (coordAway k i) (coordAway k j)).hom ≫
+        (A := qI k i) (B := qI k j)).toRingHom) =
+      pullback.fst ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+        ((zL k 1).f j ≫ (projectiveSpace k 1).hom) := by
+  letI := zA k i
+  letI := zA k j
+  have hb : (pullbackSpecIso k (qI k i) (qI k j)).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft (R := k) (S := k)
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) =
-      pullback.fst _ _ := pullbackSpecIso_hom_fst k (coordAway k i) (coordAway k j)
+        (A := qI k i) (B := qI k j)).toRingHom) =
+      pullback.fst _ _ := pullbackSpecIso_hom_fst k (qI k i) (qI k j)
   change (pullback.congrHom (coordCover_base k 1 i) (coordCover_base k 1 j)).hom ≫
-    (pullbackSpecIso k (coordAway k i) (coordAway k j)).hom ≫
+    (pullbackSpecIso k (qI k i) (qI k j)).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft (R := k) (S := k) 
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) = _
+        (A := qI k i) (B := qI k j)).toRingHom) = _
   refine (congrArg (_ ≫ ·) hb).trans ?_
   exact pullback.lift_fst _ _ _ |>.trans (by simp <;> rfl)
 
 private theorem linePairCoverIso_hom_right (k : Type u) [Field k] (i j : Fin 2) :
-    letI := coordAlgebra k i
-    letI := coordAlgebra k j
+    letI := zA k i
+    letI := zA k j
     (pairChartIso k i j).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := k)
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) =
-      pullback.snd ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-        ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
-  have hb : (pullbackSpecIso k (coordAway k i) (coordAway k j)).hom ≫
+        (A := qI k i) (B := qI k j)).toRingHom) =
+      pullback.snd ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+        ((zL k 1).f j ≫ (projectiveSpace k 1).hom) := by
+  letI := zA k i
+  letI := zA k j
+  have hb : (pullbackSpecIso k (qI k i) (qI k j)).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := k)
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) =
-      pullback.snd _ _ := pullbackSpecIso_hom_snd k (coordAway k i) (coordAway k j)
+        (A := qI k i) (B := qI k j)).toRingHom) =
+      pullback.snd _ _ := pullbackSpecIso_hom_snd k (qI k i) (qI k j)
   change (pullback.congrHom (coordCover_base k 1 i) (coordCover_base k 1 j)).hom ≫
-    (pullbackSpecIso k (coordAway k i) (coordAway k j)).hom ≫
+    (pullbackSpecIso k (qI k i) (qI k j)).hom ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := k) 
-        (A := coordAway k i) (B := coordAway k j)).toRingHom) = _
+        (A := qI k i) (B := qI k j)).toRingHom) = _
   refine (congrArg (_ ≫ ·) hb).trans ?_
   exact pullback.lift_snd _ _ _ |>.trans (by simp <;> rfl)
 
 private theorem linePairCover_fst (k : Type u) [Field k] (i j : Fin 2) :
-    (linePairCover k).f (i,j) ≫ (pullback.fst _ _ : linePair k ⟶ _) =
-      pullback.fst ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-        ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≫ coordChart k 1 i := by
-  unfold linePairCover
+    (qR k).f (i,j) ≫ (pullback.fst _ _ : qq k ⟶ _) =
+      pullback.fst ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+        ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≫ qb k 1 i := by
+  unfold qR
   rw [Scheme.Pullback.openCoverOfLeftRight_f]
   exact pullback.lift_fst _ _ _
 
 private theorem linePairCover_snd (k : Type u) [Field k] (i j : Fin 2) :
-    (linePairCover k).f (i,j) ≫ (pullback.snd _ _ : linePair k ⟶ _) =
-      pullback.snd ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-        ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≫ coordChart k 1 j := by
-  unfold linePairCover
+    (qR k).f (i,j) ≫ (pullback.snd _ _ : qq k ⟶ _) =
+      pullback.snd ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+        ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≫ qb k 1 j := by
+  unfold qR
   rw [Scheme.Pullback.openCoverOfLeftRight_f]
   exact pullback.lift_snd _ _ _
 
 private theorem pairCoefficients_scale {R : Type u} [CommRing R]
     (x y x' y' : Fin 2 → R) (u v : Rˣ)
     (hx : ∀ r, x' r = (u : R) * x r) (hy : ∀ r, y' r = (v : R) * y r) :
-    ∀ r, pairCoefficients x' y' r = (↑(u * v) : R) * pairCoefficients x y r := by
+    ∀ r, qN x' y' r = (↑(u * v) : R) * qN x y r := by
   intro r
   fin_cases r
-  all_goals simp [pairCoefficients, hx, hy] <;> ring
+  all_goals simp [qN, hx, hy] <;> ring
 
 private theorem pairCoefficients_comm {R : Type u} [CommRing R] (x y : Fin 2 → R) :
-    pairCoefficients x y = pairCoefficients y x := by
+    qN x y = qN y x := by
   funext r
   fin_cases r
-  all_goals simp [pairCoefficients] <;> ring
+  all_goals simp [qN] <;> ring
 
 end
 
@@ -3455,27 +3455,27 @@ private theorem spec_hom_ext_away {R : Type u} [CommRing R] {Y : Scheme.{u}} {ι
 private theorem affineTuple_natural (k : Type u) [Field k] {R S : Type u} [CommRing R] [CommRing S]
     [Algebra k R] [Algebra k S] (f : R →ₐ[k] S) (d : ℕ) (x : Fin (d + 1) → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range (f ∘ x)) = ⊤) :
-    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ affineTuple k d x hx =
-      affineTuple k d (f ∘ x) hy := by
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ qH k d x hx =
+      qH k d (f ∘ x) hy := by
   apply spec_hom_ext_away (f ∘ x) hy
   intro i
   let A := Localization.Away (f (x i))
   let a : S →ₐ[k] A := IsScalarTower.toAlgHom k S A
   let b : R →ₐ[k] A := a.comp f
   have hunit : IsUnit (a (f (x i))) := IsLocalization.Away.algebraMap_isUnit (f (x i))
-  have hspan := affineTuple_span_of_unit (x := b ∘ x) (i := i) hunit
+  have hspan := qB (x := b ∘ x) (i := i) hunit
   change Spec.map (CommRingCat.ofHom a.toRingHom) ≫ _ =
     Spec.map (CommRingCat.ofHom a.toRingHom) ≫ _
   rw [← Category.assoc, ← Spec.map_comp]
-  change Spec.map (CommRingCat.ofHom b.toRingHom) ≫ affineTuple k d x hx = _
-  rw [affineTuple_natural_of_unit k b d x hx hspan i hunit,
-    affineTuple_natural_of_unit k a d (f ∘ x) hy hspan i hunit]
+  change Spec.map (CommRingCat.ofHom b.toRingHom) ≫ qH k d x hx = _
+  rw [zr k b d x hx hspan i hunit,
+    zr k a d (f ∘ x) hy hspan i hunit]
   rfl
 
 private theorem affineTuple_scale_global (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x y : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) (u : Rˣ) (h : ∀ j, y j = (u : R) * x j) :
-    affineTuple k d x hx = affineTuple k d y hy := by
+    qH k d x hx = qH k d y hy := by
   apply spec_hom_ext_away x hx
   intro i
   let A := Localization.Away (x i)
@@ -3484,12 +3484,12 @@ private theorem affineTuple_scale_global (k : Type u) [Field k] {R : Type u} [Co
   have hj : IsUnit (a (y i)) := by
     rw [h i, map_mul]
     exact (u.isUnit.map a).mul hi
-  have hx' := affineTuple_span_of_unit (x := a ∘ x) (i := i) hi
-  have hy' := affineTuple_span_of_unit (x := a ∘ y) (i := i) hj
+  have hx' := qB (x := a ∘ x) (i := i) hi
+  have hy' := qB (x := a ∘ y) (i := i) hj
   change Spec.map (CommRingCat.ofHom a.toRingHom) ≫ _ =
     Spec.map (CommRingCat.ofHom a.toRingHom) ≫ _
-  rw [affineTuple_natural_of_unit k a d x hx hx' i hi,
-    affineTuple_natural_of_unit k a d y hy hy' i hj]
+  rw [zr k a d x hx hx' i hi,
+    zr k a d y hy hy' i hj]
   exact affineTuple_scale k d _ _ hx' hy' (Units.map a.toMonoidHom u)
     (fun j => by change a (y j) = _; rw [h j, map_mul]; rfl) i hi
 
@@ -3498,43 +3498,43 @@ end
 noncomputable section
 
 private def pairChartMap (k : Type u) [Field k] (i j : Fin 2) :
-    (linePairCover k).X (i, j) ⟶ (projectiveSpace k 2).left :=
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
+    (qR k).X (i, j) ⟶ (projectiveSpace k 2).left :=
+  letI := zA k i
+  letI := zA k j
   let x := fun r => Algebra.TensorProduct.includeLeft (R := k) (S := k)
-    (B := coordAway k j) (normalizedCoord k i r)
+    (B := qI k j) (normalizedCoord k i r)
   let y := fun r => Algebra.TensorProduct.includeRight (R := k)
-    (A := coordAway k i) (normalizedCoord k j r)
-  (pairChartIso k i j).hom ≫ affineTuple k 2 (pairCoefficients x y)
+    (A := qI k i) (normalizedCoord k j r)
+  (pairChartIso k i j).hom ≫ qH k 2 (qN x y)
     (pairCoefficients_span x y i j (by simp only [x, normalizedCoord, coordRatio_self, map_one])
       (by simp only [y, normalizedCoord, coordRatio_self, map_one]))
 
 private theorem pairCoefficients_map {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (x y : Fin 2 → R) :
-    f ∘ pairCoefficients x y = pairCoefficients (f ∘ x) (f ∘ y) := by
+    f ∘ qN x y = qN (f ∘ x) (f ∘ y) := by
   funext r
-  fin_cases r <;> simp [pairCoefficients, Function.comp_def]
+  fin_cases r <;> simp [qN, Function.comp_def]
 
 private theorem pairChartIso_over (k : Type u) [Field k] (i j : Fin 2) :
-    letI := coordAlgebra k i
-    letI := coordAlgebra k j
+    letI := zA k i
+    letI := zA k j
     (pairChartIso k i j).hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (coordAway k i ⊗[k] coordAway k j))) =
-      (linePairCover k).f (i,j) ≫ (linePairOver k).hom := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
+        Spec.map (CommRingCat.ofHom (algebraMap k (qI k i ⊗[k] qI k j))) =
+      (qR k).f (i,j) ≫ (zR k).hom := by
+  letI := zA k i
+  letI := zA k j
   let l := Algebra.TensorProduct.includeLeft (R := k) (S := k)
-    (A := coordAway k i) (B := coordAway k j)
-  have hl : CommRingCat.ofHom (algebraMap k (coordAway k i)) ≫ CommRingCat.ofHom l.toRingHom =
-      CommRingCat.ofHom (algebraMap k (coordAway k i ⊗[k] coordAway k j)) :=
+    (A := qI k i) (B := qI k j)
+  have hl : CommRingCat.ofHom (algebraMap k (qI k i)) ≫ CommRingCat.ofHom l.toRingHom =
+      CommRingCat.ofHom (algebraMap k (qI k i ⊗[k] qI k j)) :=
     CommRingCat.hom_ext l.comp_algebraMap
   rw [← hl, Spec.map_comp, ← Category.assoc, linePairCoverIso_hom_left]
-  change _ = (linePairCover k).f (i,j) ≫
-    (pullback.fst _ _ : linePair k ⟶ _) ≫ (projectiveSpace k 1).hom
+  change _ = (qR k).f (i,j) ≫
+    (pullback.fst _ _ : qq k ⟶ _) ≫ (projectiveSpace k 1).hom
   calc
-    _ = pullback.fst ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-        ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≫
-        coordChart k 1 i ≫ (projectiveSpace k 1).hom :=
+    _ = pullback.fst ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+        ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≫
+        qb k 1 i ≫ (projectiveSpace k 1).hom :=
       congrArg (_ ≫ ·) (coordCover_base k 1 i).symm
     _ = _ := (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ (projectiveSpace k 1).hom) (linePairCover_fst k i j).symm).trans
@@ -3542,37 +3542,37 @@ private theorem pairChartIso_over (k : Type u) [Field k] (i j : Fin 2) :
 
 private theorem pairChartMap_over (k : Type u) [Field k] (i j : Fin 2) :
     pairChartMap k i j ≫ (projectiveSpace k 2).hom =
-      (linePairCover k).f (i,j) ≫ (linePairOver k).hom := by
-  change (_ ≫ affineTuple k 2 _ _) ≫ (projectiveSpace k 2).hom = _
+      (qR k).f (i,j) ≫ (zR k).hom := by
+  change (_ ≫ qH k 2 _ _) ≫ (projectiveSpace k 2).hom = _
   rw [Category.assoc, affineTuple_over]
   exact pairChartIso_over k i j
 
 private structure PairChartPresentation (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
-    (i j : Fin 2) (m : Spec (.of R) ⟶ (linePairCover k).X (i,j)) where
-  f : coordAway k i →+* R
-  g : coordAway k j →+* R
-  hf : ∀ c, f (algebraMap (polyGrading k (Fin 2) 0) _ (projConstants k _ c)) = algebraMap k R c
-  hg : ∀ c, g (algebraMap (polyGrading k (Fin 2) 0) _ (projConstants k _ c)) = algebraMap k R c
-  left_eq : m ≫ (linePairCover k).f (i,j) ≫ (pullback.fst _ _ : linePair k ⟶ _) =
-    Spec.map (CommRingCat.ofHom f) ≫ coordChart k 1 i
-  right_eq : m ≫ (linePairCover k).f (i,j) ≫ (pullback.snd _ _ : linePair k ⟶ _) =
-    Spec.map (CommRingCat.ofHom g) ≫ coordChart k 1 j
+    (i j : Fin 2) (m : Spec (.of R) ⟶ (qR k).X (i,j)) where
+  f : qI k i →+* R
+  g : qI k j →+* R
+  hf : ∀ c, f (algebraMap (qA k (Fin 2) 0) _ (qj k _ c)) = algebraMap k R c
+  hg : ∀ c, g (algebraMap (qA k (Fin 2) 0) _ (qj k _ c)) = algebraMap k R c
+  left_eq : m ≫ (qR k).f (i,j) ≫ (pullback.fst _ _ : qq k ⟶ _) =
+    Spec.map (CommRingCat.ofHom f) ≫ qb k 1 i
+  right_eq : m ≫ (qR k).f (i,j) ≫ (pullback.snd _ _ : qq k ⟶ _) =
+    Spec.map (CommRingCat.ofHom g) ≫ qb k 1 j
   map_eq : m ≫ pairChartMap k i j =
-    affineTuple k 2 (pairCoefficients (chartTuple k 1 i f) (chartTuple k 1 j g))
+    qH k 2 (qN (zZ k 1 i f) (zZ k 1 j g))
       (pairCoefficients_span _ _ i j (chartTuple_one k 1 i f) (chartTuple_one k 1 j g))
 
 private def pairChartPresentation (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
-    (i j : Fin 2) (m : Spec (.of R) ⟶ (linePairCover k).X (i,j))
-    (hm : m ≫ (linePairCover k).f (i,j) ≫ (linePairOver k).hom =
+    (i j : Fin 2) (m : Spec (.of R) ⟶ (qR k).X (i,j))
+    (hm : m ≫ (qR k).f (i,j) ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R))) :
     PairChartPresentation k i j m := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
-  let A := coordAway k i ⊗[k] coordAway k j
+  letI := zA k i
+  letI := zA k j
+  let A := qI k i ⊗[k] qI k j
   let l := Algebra.TensorProduct.includeLeft (R := k) (S := k)
-    (A := coordAway k i) (B := coordAway k j)
+    (A := qI k i) (B := qI k j)
   let r := Algebra.TensorProduct.includeRight (R := k)
-    (A := coordAway k i) (B := coordAway k j)
+    (A := qI k i) (B := qI k j)
   have hA : (m ≫ (pairChartIso k i j).hom) ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
     rwa [Category.assoc, pairChartIso_over]
@@ -3587,48 +3587,48 @@ private def pairChartPresentation (k : Type u) [Field k] {R : Type u} [CommRing 
     rw [Spec.map_comp, hs]
     calc
       _ = m ≫ ((pairChartIso k i j).hom ≫ Spec.map (CommRingCat.ofHom l.toRingHom)) ≫
-          coordChart k 1 i :=
-        congrArg (fun t => m ≫ t ≫ coordChart k 1 i) (linePairCoverIso_hom_left k i j).symm
+          qb k 1 i :=
+        congrArg (fun t => m ≫ t ≫ qb k 1 i) (linePairCoverIso_hom_left k i j).symm
       _ = _ := by simp only [Category.assoc]
   · rw [linePairCover_snd]
     change _ = Spec.map (CommRingCat.ofHom r.toRingHom ≫ CommRingCat.ofHom s.toRingHom) ≫ _
     rw [Spec.map_comp, hs]
     calc
       _ = m ≫ ((pairChartIso k i j).hom ≫ Spec.map (CommRingCat.ofHom r.toRingHom)) ≫
-          coordChart k 1 j :=
-        congrArg (fun t => m ≫ t ≫ coordChart k 1 j) (linePairCoverIso_hom_right k i j).symm
+          qb k 1 j :=
+        congrArg (fun t => m ≫ t ≫ qb k 1 j) (linePairCoverIso_hom_right k i j).symm
       _ = _ := by simp only [Category.assoc]
   · let x := fun a => l (normalizedCoord k i a)
     let y := fun a => r (normalizedCoord k j a)
-    let b := pairCoefficients x y
-    have hb : s ∘ b = pairCoefficients (chartTuple k 1 i f.toRingHom)
-        (chartTuple k 1 j g.toRingHom) := pairCoefficients_map s.toRingHom x y
+    let b := qN x y
+    have hb : s ∘ b = qN (zZ k 1 i f.toRingHom)
+        (zZ k 1 j g.toRingHom) := pairCoefficients_map s.toRingHom x y
     have hu : Ideal.span (Set.range (s ∘ b)) = ⊤ := by
       rw [hb]
       exact pairCoefficients_span _ _ i j (chartTuple_one k 1 i f.toRingHom)
         (chartTuple_one k 1 j g.toRingHom)
-    change m ≫ (pairChartIso k i j).hom ≫ affineTuple k 2 b _ = _
+    change m ≫ (pairChartIso k i j).hom ≫ qH k 2 b _ = _
     rw [← Category.assoc, ← hs]
     exact (affineTuple_natural k s 2 b _ hu).trans (by congr 1)
 
 private theorem pairChartMap_compare (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
-    (i j i' j' : Fin 2) (m : Spec (.of R) ⟶ (linePairCover k).X (i,j))
-    (n : Spec (.of R) ⟶ (linePairCover k).X (i',j'))
+    (i j i' j' : Fin 2) (m : Spec (.of R) ⟶ (qR k).X (i,j))
+    (n : Spec (.of R) ⟶ (qR k).X (i',j'))
     (P : PairChartPresentation k i j m) (Q : PairChartPresentation k i' j' n)
-    (h₁ : Spec.map (CommRingCat.ofHom P.f) ≫ coordChart k 1 i =
-      Spec.map (CommRingCat.ofHom Q.f) ≫ coordChart k 1 i')
-    (h₂ : Spec.map (CommRingCat.ofHom P.g) ≫ coordChart k 1 j =
-      Spec.map (CommRingCat.ofHom Q.g) ≫ coordChart k 1 j') :
+    (h₁ : Spec.map (CommRingCat.ofHom P.f) ≫ qb k 1 i =
+      Spec.map (CommRingCat.ofHom Q.f) ≫ qb k 1 i')
+    (h₂ : Spec.map (CommRingCat.ofHom P.g) ≫ qb k 1 j =
+      Spec.map (CommRingCat.ofHom Q.g) ≫ qb k 1 j') :
     m ≫ pairChartMap k i j = n ≫ pairChartMap k i' j' := by
   obtain ⟨u, hu⟩ := chartTuple_proportional k 1 i i' P.f Q.f P.hf Q.hf h₁
   obtain ⟨v, hv⟩ := chartTuple_proportional k 1 j j' P.g Q.g P.hg Q.hg h₂
   rw [P.map_eq, Q.map_eq]
   exact affineTuple_scale_global k 2 _ _ _ _ (u * v) (pairCoefficients_scale _ _ _ _ u v hu hv)
 
-private theorem pairChartMap_compatible (k : Type u) [Field k] (a b : (linePairCover k).I₀) :
-    pullback.fst ((linePairCover k).f a) ((linePairCover k).f b) ≫ pairChartMap k a.1 a.2 =
-    pullback.snd ((linePairCover k).f a) ((linePairCover k).f b) ≫ pairChartMap k b.1 b.2 := by
-  let U := linePairCover k
+private theorem pairChartMap_compatible (k : Type u) [Field k] (a b : (qR k).I₀) :
+    pullback.fst ((qR k).f a) ((qR k).f b) ≫ pairChartMap k a.1 a.2 =
+    pullback.snd ((qR k).f a) ((qR k).f b) ≫ pairChartMap k b.1 b.2 := by
+  let U := qR k
   let W := pullback (U.f a) (U.f b)
   let p : W ⟶ U.X a := pullback.fst _ _
   let q : W ⟶ U.X b := pullback.snd _ _
@@ -3640,37 +3640,37 @@ private theorem pairChartMap_compatible (k : Type u) [Field k] (a b : (linePairC
   let t : Spec (.of R) ⟶ W := W.affineOpenCover.f o
   change t ≫ p ≫ pairChartMap k a.1 a.2 = t ≫ q ≫ pairChartMap k b.1 b.2
   refine (Category.assoc _ _ _).symm.trans (Eq.trans ?_ (Category.assoc _ _ _))
-  let F : Spec (.of R) ⟶ Spec (.of k) := (t ≫ p) ≫ U.f a ≫ (linePairOver k).hom
+  let F : Spec (.of R) ⟶ Spec (.of k) := (t ≫ p) ≫ U.f a ≫ (zR k).hom
   letI : Algebra k R := (specRingHom F).toAlgebra
   have hF : F = Spec.map (CommRingCat.ofHom (algebraMap k R)) :=
     (specRingHom_specMap F).symm
   let P := pairChartPresentation k (R := R) a.1 a.2 (t ≫ p) hF
-  have hQ : (t ≫ q) ≫ U.f b ≫ (linePairOver k).hom =
+  have hQ : (t ≫ q) ≫ U.f b ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
     exact (Category.assoc _ _ _).trans
-      ((congrArg (t ≫ · ≫ (linePairOver k).hom) h.symm).trans
+      ((congrArg (t ≫ · ≫ (zR k).hom) h.symm).trans
         ((Category.assoc _ _ _).symm.trans hF))
   let Q := pairChartPresentation k (R := R) b.1 b.2 (t ≫ q) hQ
   apply pairChartMap_compare k (R := R) a.1 a.2 b.1 b.2 (t ≫ p) (t ≫ q) P Q
   · rw [← P.left_eq, ← Q.left_eq]
-    let v : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+    let v : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
     change (t ≫ p) ≫ U.f a ≫ v = (t ≫ q) ≫ U.f b ≫ v
     simpa only [Category.assoc] using congrArg (fun e => t ≫ e ≫ v) h
   · rw [← P.right_eq, ← Q.right_eq]
-    let v : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+    let v : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
     change (t ≫ p) ≫ U.f a ≫ v = (t ≫ q) ≫ U.f b ≫ v
     simpa only [Category.assoc] using congrArg (fun e => t ≫ e ≫ v) h
 
-private def linePairQuotient (k : Type u) [Field k] : linePair k ⟶ (projectiveSpace k 2).left :=
-  (linePairCover k).glueMorphisms (fun a => pairChartMap k a.1 a.2) (pairChartMap_compatible k)
+private def qK (k : Type u) [Field k] : qq k ⟶ (projectiveSpace k 2).left :=
+  (qR k).glueMorphisms (fun a => pairChartMap k a.1 a.2) (pairChartMap_compatible k)
 
 private theorem linePairQuotient_chart (k : Type u) [Field k] (i j : Fin 2) :
-    (linePairCover k).f (i,j) ≫ linePairQuotient k = pairChartMap k i j :=
-  (linePairCover k).ι_glueMorphisms _ _ (i,j)
+    (qR k).f (i,j) ≫ qK k = pairChartMap k i j :=
+  (qR k).ι_glueMorphisms _ _ (i,j)
 
 private theorem linePairQuotient_over (k : Type u) [Field k] :
-    linePairQuotient k ≫ (projectiveSpace k 2).hom = (linePairOver k).hom := by
-  apply (linePairCover k).hom_ext
+    qK k ≫ (projectiveSpace k 2).hom = (zR k).hom := by
+  apply (qR k).hom_ext
   rintro ⟨i, j⟩
   rw [← Category.assoc, linePairQuotient_chart k i j, pairChartMap_over k i j]
 
@@ -3682,21 +3682,21 @@ open scoped Pointwise
 
 private theorem tuple_of_chart (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
-    (i : Fin (d + 1)) (f : coordAway k i →+* R)
-    (h : affineTuple k d x hx = Spec.map (CommRingCat.ofHom f) ≫ coordChart k d i) :
-    ∃ u : Rˣ, ∀ j, x j = (u : R) * chartTuple k d i f j := by
+    (i : Fin (d + 1)) (f : qI k i →+* R)
+    (h : qH k d x hx = Spec.map (CommRingCat.ofHom f) ≫ qb k d i) :
+    ∃ u : Rˣ, ∀ j, x j = (u : R) * zZ k d i f j := by
   have hi := affineTuple_unit_of_factors k d x hx i _ h
   have hv : x i * ↑hi.unit⁻¹ = 1 :=
     (congrArg (fun r : R => r * ↑hi.unit⁻¹) hi.unit_spec.symm).trans (Units.mul_inv _)
   let hi' := isUnit_iff_exists_inv.mpr ⟨_, hv⟩
   have he' := (affineTuple_chart k d x hx i hi').symm.trans h
-  letI : IsOpenImmersion (coordChart k d i) := (coordCover k d).map_prop i
-  have he : tupleChartHom k d x i hi' = f :=
-    congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono (coordChart k d i)).mp he'))
+  letI : IsOpenImmersion (qb k d i) := (zL k d).map_prop i
+  have he : zB k d x i hi' = f :=
+    congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono (qb k d i)).mp he'))
   refine ⟨hi.unit, fun j => ?_⟩
-  have hr := DFunLike.congr_fun he (coordRatio k i j)
+  have hr := DFunLike.congr_fun he (zY k i j)
   rw [tupleChartHom_ratio k d x i j _ hv] at hr
-  change x j * ↑hi.unit⁻¹ = chartTuple k d i f j at hr
+  change x j * ↑hi.unit⁻¹ = zZ k d i f j at hr
   rw [← hr, mul_left_comm, Units.mul_inv, mul_one]
 
 private theorem pairTupleCover_span {R : Type u} [CommRing R] (x y : Fin 2 → R)
@@ -3711,10 +3711,10 @@ private theorem pairTupleCover_span {R : Type u} [CommRing R] (x y : Fin 2 → R
       exact ⟨(i,j), rfl⟩
   rw [h, ← Ideal.span_mul_span, hx, hy, Ideal.top_mul]
 
-private theorem pairCoefficients_span_general {R : Type u} [CommRing R] (x y : Fin 2 → R)
+private theorem zJ {R : Type u} [CommRing R] (x y : Fin 2 → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤) :
-    Ideal.span (Set.range (pairCoefficients x y)) = ⊤ := by
-  let I := Ideal.span (Set.range (pairCoefficients x y))
+    Ideal.span (Set.range (qN x y)) = ⊤ := by
+  let I := Ideal.span (Set.range (qN x y))
   have h₀ : x 0 * y 0 ∈ I := Ideal.subset_span ⟨0, rfl⟩
   have h₁ : x 0 * y 1 + x 1 * y 0 ∈ I := Ideal.subset_span ⟨1, rfl⟩
   have h₂ : x 1 * y 1 ∈ I := Ideal.subset_span ⟨2, rfl⟩
@@ -3740,79 +3740,79 @@ private theorem pairCoefficients_span_general {R : Type u} [CommRing R] (x y : F
   rw [pairTupleCover_span x y hx hy] at hh
   exact Ideal.radical_eq_top.mp (top_unique hh)
 
-private def tuplePair (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
+private def qv (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
-    (hy : Ideal.span (Set.range y) = ⊤) : Spec (.of R) ⟶ linePair k :=
-  pullback.lift (affineTuple k 1 x hx) (affineTuple k 1 y hy)
+    (hy : Ideal.span (Set.range y) = ⊤) : Spec (.of R) ⟶ qq k :=
+  pullback.lift (qH k 1 x hx) (qH k 1 y hy)
     ((affineTuple_over k 1 x hx).trans (affineTuple_over k 1 y hy).symm)
 
 private theorem tuplePair_over (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) :
-    tuplePair k x y hx hy ≫ (linePairOver k).hom =
+    qv k x y hx hy ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
-  change tuplePair k x y hx hy ≫ pullback.fst _ _ ≫ (projectiveSpace k 1).hom = _
+  change qv k x y hx hy ≫ pullback.fst _ _ ≫ (projectiveSpace k 1).hom = _
   calc
-    _ = (tuplePair k x y hx hy ≫ pullback.fst _ _) ≫ (projectiveSpace k 1).hom :=
+    _ = (qv k x y hx hy ≫ pullback.fst _ _) ≫ (projectiveSpace k 1).hom :=
       (Category.assoc _ _ _).symm
-    _ = affineTuple k 1 x hx ≫ (projectiveSpace k 1).hom :=
+    _ = qH k 1 x hx ≫ (projectiveSpace k 1).hom :=
       congrArg (· ≫ (projectiveSpace k 1).hom) (pullback.lift_fst _ _ _)
     _ = _ := affineTuple_over k 1 x hx
 
 private theorem tuplePair_chart_lift (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) (i j : Fin 2) (hi : IsUnit (x i)) (hj : IsUnit (y j)) :
-    ∃ (p : Spec (.of R) ⟶ (linePairCover k).X (i,j)),
-      p ≫ (linePairCover k).f (i,j) = tuplePair k x y hx hy := by
-  let l := Spec.map (CommRingCat.ofHom (tupleChartHom k 1 x i hi))
-  let r := Spec.map (CommRingCat.ofHom (tupleChartHom k 1 y j hj))
-  have hl : affineTuple k 1 x hx = l ≫ coordChart k 1 i := affineTuple_chart k 1 x hx i hi
-  have hr : affineTuple k 1 y hy = r ≫ coordChart k 1 j := affineTuple_chart k 1 y hy j hj
-  have h : l ≫ coordChart k 1 i ≫ (projectiveSpace k 1).hom =
-      r ≫ coordChart k 1 j ≫ (projectiveSpace k 1).hom := by
+    ∃ (p : Spec (.of R) ⟶ (qR k).X (i,j)),
+      p ≫ (qR k).f (i,j) = qv k x y hx hy := by
+  let l := Spec.map (CommRingCat.ofHom (zB k 1 x i hi))
+  let r := Spec.map (CommRingCat.ofHom (zB k 1 y j hj))
+  have hl : qH k 1 x hx = l ≫ qb k 1 i := affineTuple_chart k 1 x hx i hi
+  have hr : qH k 1 y hy = r ≫ qb k 1 j := affineTuple_chart k 1 y hy j hj
+  have h : l ≫ qb k 1 i ≫ (projectiveSpace k 1).hom =
+      r ≫ qb k 1 j ≫ (projectiveSpace k 1).hom := by
     rw [← Category.assoc, ← Category.assoc, ← hl, ← hr, affineTuple_over, affineTuple_over]
   let m := pullback.lift l r h
-  have hl' : (m : Spec (.of R) ⟶ (linePairCover k).X (i,j)) ≫ _ = l := pullback.lift_fst _ _ _
-  have hr' : (m : Spec (.of R) ⟶ (linePairCover k).X (i,j)) ≫ _ = r := pullback.lift_snd _ _ _
+  have hl' : (m : Spec (.of R) ⟶ (qR k).X (i,j)) ≫ _ = l := pullback.lift_fst _ _ _
+  have hr' : (m : Spec (.of R) ⟶ (qR k).X (i,j)) ≫ _ = r := pullback.lift_snd _ _ _
   refine ⟨m, pullback.hom_ext ?_ ?_⟩
-  · let pr : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+  · let pr : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
     calc
-      _ = m ≫ ((linePairCover k).f (i,j) ≫ pr) := Category.assoc _ _ _
-      _ = m ≫ pullback.fst ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-          ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≫ coordChart k 1 i :=
+      _ = m ≫ ((qR k).f (i,j) ≫ pr) := Category.assoc _ _ _
+      _ = m ≫ pullback.fst ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+          ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≫ qb k 1 i :=
         congrArg (m ≫ ·) (linePairCover_fst k i j)
       _ = _ := (Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ coordChart k 1 i) hl').trans
+        ((congrArg (· ≫ qb k 1 i) hl').trans
           (hl.symm.trans (pullback.lift_fst _ _ _).symm))
-  · let pr : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+  · let pr : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
     calc
-      _ = m ≫ ((linePairCover k).f (i,j) ≫ pr) := Category.assoc _ _ _
-      _ = m ≫ pullback.snd ((coordCover k 1).f i ≫ (projectiveSpace k 1).hom)
-          ((coordCover k 1).f j ≫ (projectiveSpace k 1).hom) ≫ coordChart k 1 j :=
+      _ = m ≫ ((qR k).f (i,j) ≫ pr) := Category.assoc _ _ _
+      _ = m ≫ pullback.snd ((zL k 1).f i ≫ (projectiveSpace k 1).hom)
+          ((zL k 1).f j ≫ (projectiveSpace k 1).hom) ≫ qb k 1 j :=
         congrArg (m ≫ ·) (linePairCover_snd k i j)
       _ = _ := (Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ coordChart k 1 j) hr').trans
+        ((congrArg (· ≫ qb k 1 j) hr').trans
           (hr.symm.trans (pullback.lift_snd _ _ _).symm))
 
 private theorem linePairQuotient_eval_units (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤)
-    (hxy : Ideal.span (Set.range (pairCoefficients x y)) = ⊤)
+    (hxy : Ideal.span (Set.range (qN x y)) = ⊤)
     (i j : Fin 2) (hi : IsUnit (x i)) (hj : IsUnit (y j)) :
-    tuplePair k x y hx hy ≫ linePairQuotient k = affineTuple k 2 (pairCoefficients x y) hxy := by
+    qv k x y hx hy ≫ qK k = qH k 2 (qN x y) hxy := by
   obtain ⟨m, hm⟩ := tuplePair_chart_lift k x y hx hy i j hi hj
-  have hbase : m ≫ (linePairCover k).f (i,j) ≫ (linePairOver k).hom =
+  have hbase : m ≫ (qR k).f (i,j) ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
     exact (Category.assoc _ _ _).symm.trans
-      ((congrArg (· ≫ (linePairOver k).hom) hm).trans (tuplePair_over k x y hx hy))
+      ((congrArg (· ≫ (zR k).hom) hm).trans (tuplePair_over k x y hx hy))
   let P := pairChartPresentation k i j m hbase
-  have hl : affineTuple k 1 x hx = Spec.map (CommRingCat.ofHom P.f) ≫ coordChart k 1 i := by
-    let pr : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+  have hl : qH k 1 x hx = Spec.map (CommRingCat.ofHom P.f) ≫ qb k 1 i := by
+    let pr : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
     exact (pullback.lift_fst _ _ _).symm.trans
       ((congrArg (· ≫ pr) hm.symm).trans
         ((Category.assoc _ _ _).trans P.left_eq))
-  have hr : affineTuple k 1 y hy = Spec.map (CommRingCat.ofHom P.g) ≫ coordChart k 1 j := by
-    let pr : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+  have hr : qH k 1 y hy = Spec.map (CommRingCat.ofHom P.g) ≫ qb k 1 j := by
+    let pr : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
     exact (pullback.lift_snd _ _ _).symm.trans
       ((congrArg (· ≫ pr) hm.symm).trans
         ((Category.assoc _ _ _).trans P.right_eq))
@@ -3827,25 +3827,25 @@ section
 
 open scoped Pointwise
 
-private def linePairSwap (k : Type u) [Field k] : linePair k ⟶ linePair k :=
+private def zW (k : Type u) [Field k] : qq k ⟶ qq k :=
   pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
 
 private theorem linePairSwap_tuple (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) :
-    tuplePair k x y hx hy ≫ linePairSwap k = tuplePair k y x hy hx := by
+    qv k x y hx hy ≫ zW k = qv k y x hy hx := by
   apply pullback.hom_ext
   · exact (Category.assoc _ _ _).trans
-      ((congrArg (tuplePair k x y hx hy ≫ ·) (pullback.lift_fst _ _ _)).trans
+      ((congrArg (qv k x y hx hy ≫ ·) (pullback.lift_fst _ _ _)).trans
         ((pullback.lift_snd _ _ _).trans (pullback.lift_fst _ _ _).symm))
   · exact (Category.assoc _ _ _).trans
-      ((congrArg (tuplePair k x y hx hy ≫ ·) (pullback.lift_snd _ _ _)).trans
+      ((congrArg (qv k x y hx hy ≫ ·) (pullback.lift_snd _ _ _)).trans
         ((pullback.lift_fst _ _ _).trans (pullback.lift_snd _ _ _).symm))
 
 private theorem affineTuple_congr (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) {x y : Fin (d + 1) → R} (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤) (h : x = y) :
-    affineTuple k d x hx = affineTuple k d y hy := by
+    qH k d x hx = qH k d y hy := by
   subst y
   rfl
 
@@ -3853,35 +3853,35 @@ private theorem linePairQuotient_swap_on_tuples (k : Type u) [Field k] {R : Type
     [Algebra k R] (x y : Fin 2 → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤)
     (i j : Fin 2) (hi : IsUnit (x i)) (hj : IsUnit (y j)) :
-    tuplePair k x y hx hy ≫ linePairSwap k ≫ linePairQuotient k =
-      tuplePair k x y hx hy ≫ linePairQuotient k := by
+    qv k x y hx hy ≫ zW k ≫ qK k =
+      qv k x y hx hy ≫ qK k := by
   rw [← Category.assoc, linePairSwap_tuple]
-  let hxy := pairCoefficients_span_general x y hx hy
-  let hyx := pairCoefficients_span_general y x hy hx
+  let hxy := zJ x y hx hy
+  let hyx := zJ y x hy hx
   rw [linePairQuotient_eval_units k y x hy hx hyx j i hj hi,
     linePairQuotient_eval_units k x y hx hy hxy i j hi hj]
   exact affineTuple_congr k 2 hyx hxy (pairCoefficients_comm y x)
 
 private theorem linePairQuotient_swap_on_chart (k : Type u) [Field k] {R : Type u} [CommRing R]
-    [Algebra k R] (i j : Fin 2) (m : Spec (.of R) ⟶ (linePairCover k).X (i,j))
-    (hm : m ≫ (linePairCover k).f (i,j) ≫ (linePairOver k).hom =
+    [Algebra k R] (i j : Fin 2) (m : Spec (.of R) ⟶ (qR k).X (i,j))
+    (hm : m ≫ (qR k).f (i,j) ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R))) :
-    (m ≫ (linePairCover k).f (i,j)) ≫ linePairSwap k ≫ linePairQuotient k =
-      (m ≫ (linePairCover k).f (i,j)) ≫ linePairQuotient k := by
+    (m ≫ (qR k).f (i,j)) ≫ zW k ≫ qK k =
+      (m ≫ (qR k).f (i,j)) ≫ qK k := by
   let P := pairChartPresentation k i j m hm
-  let x := chartTuple k 1 i P.f
-  let y := chartTuple k 1 j P.g
+  let x := zZ k 1 i P.f
+  let y := zZ k 1 j P.g
   have hi : IsUnit (x i) := by
-    change IsUnit (chartTuple k 1 i P.f i)
+    change IsUnit (zZ k 1 i P.f i)
     rw [chartTuple_one]
     exact isUnit_one
   have hj : IsUnit (y j) := by
-    change IsUnit (chartTuple k 1 j P.g j)
+    change IsUnit (zZ k 1 j P.g j)
     rw [chartTuple_one]
     exact isUnit_one
-  have hx := affineTuple_span_of_unit hi
-  have hy := affineTuple_span_of_unit hj
-  have hl : m ≫ (linePairCover k).f (i,j) = tuplePair k x y hx hy := by
+  have hx := qB hi
+  have hy := qB hj
+  have hl : m ≫ (qR k).f (i,j) = qv k x y hx hy := by
     apply pullback.hom_ext
     · exact (Category.assoc _ _ _).trans (P.left_eq.trans
         ((chartTuple_map k 1 i P.f P.hf).symm.trans (pullback.lift_fst _ _ _).symm))
@@ -3891,15 +3891,15 @@ private theorem linePairQuotient_swap_on_chart (k : Type u) [Field k] {R : Type 
   exact linePairQuotient_swap_on_tuples k x y hx hy i j hi hj
 
 private theorem linePairQuotient_swap_chart_affine (k : Type u) [Field k] (i j : Fin 2) :
-    (linePairCover k).f (i,j) ≫ linePairSwap k ≫ linePairQuotient k =
-      (linePairCover k).f (i,j) ≫ linePairQuotient k := by
-  letI := coordAlgebra k i
-  letI := coordAlgebra k j
+    (qR k).f (i,j) ≫ zW k ≫ qK k =
+      (qR k).f (i,j) ≫ qK k := by
+  letI := zA k i
+  letI := zA k j
   let e := pairChartIso k i j
-  let f := (linePairCover k).f (i,j)
-  let p := (linePairOver k).hom
+  let f := (qR k).f (i,j)
+  let p := (zR k).hom
   have he := pairChartIso_over k i j
-  let R := coordAway k i ⊗[k] coordAway k j
+  let R := qI k i ⊗[k] qI k j
   let a : Spec (.of R) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k R))
   have h : e.inv ≫ f ≫ p = a :=
     (congrArg (e.inv ≫ ·) he.symm).trans (e.inv_hom_id_assoc a)
@@ -3908,24 +3908,24 @@ private theorem linePairQuotient_swap_chart_affine (k : Type u) [Field k] (i j :
     ((linePairQuotient_swap_on_chart k i j e.inv h).trans (Category.assoc _ _ _))
 
 private theorem linePairQuotient_swap (k : Type u) [Field k] :
-    linePairSwap k ≫ linePairQuotient k = linePairQuotient k := by
-  apply (linePairCover k).hom_ext
+    zW k ≫ qK k = qK k := by
+  apply (qR k).hom_ext
   rintro ⟨i,j⟩
   exact linePairQuotient_swap_chart_affine k i j
 
 private def projectiveLineSquare (k : Type u) [Field k] :
     cartesianPower (projectiveSpace k 1) 2 ⟶ projectiveSpace k 2 :=
-  (powerTwoIsoLinePair k).hom ≫ Over.homMk (linePairQuotient k) (linePairQuotient_over k)
+  (zt k).hom ≫ Over.homMk (qK k) (linePairQuotient_over k)
 
 private theorem projectiveLineSquare_invariant (k : Type u) [Field k] (σ : Equiv.Perm (Fin 2)) :
     permute (projectiveSpace k 1) σ ≫ projectiveLineSquare k = projectiveLineSquare k := by
   let C := projectiveSpace k 1
   let π (i : Fin 2) := Pi.π (fun _ : Fin 2 => C) i
-  let e := powerTwoIsoLinePair k
+  let e := zt k
   have hp (i : Fin 2) : permute C σ ≫ π i = π (σ i) := Pi.lift_π _ _
-  have h₀ : e.hom.left ≫ (pullback.fst _ _ : linePair k ⟶ _) = (π 0).left :=
+  have h₀ : e.hom.left ≫ (pullback.fst _ _ : qq k ⟶ _) = (π 0).left :=
     pullback.lift_fst _ _ _
-  have h₁ : e.hom.left ≫ (pullback.snd _ _ : linePair k ⟶ _) = (π 1).left :=
+  have h₁ : e.hom.left ≫ (pullback.snd _ _ : qq k ⟶ _) = (π 1).left :=
     pullback.lift_snd _ _ _
   have hcases (i : Fin 2) : i = 0 ∨ i = 1 := by
     fin_cases i
@@ -3941,9 +3941,9 @@ private theorem projectiveLineSquare_invariant (k : Type u) [Field k] (σ : Equi
       · exact (hp 0).trans (congrArg π h0)
       · exact (hp 1).trans (congrArg π h1)
     rw [h, Category.id_comp]
-  · let E : (cartesianPower C 2).left ⟶ linePair k := e.hom.left
+  · let E : (cartesianPower C 2).left ⟶ qq k := e.hom.left
     let P := (permute C σ).left
-    have h : P ≫ E = E ≫ linePairSwap k := by
+    have h : P ≫ E = E ≫ zW k := by
       apply pullback.hom_ext
       · exact (Category.assoc _ _ _).trans ((congrArg (P ≫ ·) h₀).trans
           ((congrArg Over.Hom.left ((hp 0).trans (congrArg π h0))).trans
@@ -3954,8 +3954,8 @@ private theorem projectiveLineSquare_invariant (k : Type u) [Field k] (σ : Equi
             (h₀.symm.trans ((congrArg (E ≫ ·) (pullback.lift_snd _ _ _).symm).trans
               (Category.assoc _ _ _).symm))))
     apply Over.OverMorphism.ext
-    change P ≫ E ≫ linePairQuotient k = E ≫ linePairQuotient k
-    exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ linePairQuotient k) h).trans
+    change P ≫ E ≫ qK k = E ≫ qK k
+    exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ qK k) h).trans
       ((Category.assoc _ _ _).trans (congrArg (E ≫ ·) (linePairQuotient_swap k))))
   · exact (by decide : (0 : Fin 2) ≠ 1) (σ.injective (h0.trans h1.symm)) |>.elim
 
@@ -3965,28 +3965,28 @@ section
 
 open scoped Pointwise
 
-private def appendZeroOnLine (k : Type u) [Field k] : (projectiveSpace k 1).left ⟶ linePair k :=
-  pullback.lift (𝟙 _) ((projectiveSpace k 1).hom ≫ (projectiveLine_zero k).left)
+private def appendZeroOnLine (k : Type u) [Field k] : (projectiveSpace k 1).left ⟶ qq k :=
+  pullback.lift (𝟙 _) ((projectiveSpace k 1).hom ≫ (zG k).left)
     ((Category.id_comp _).trans
       (((Category.assoc _ _ _).trans
-        ((congrArg ((projectiveSpace k 1).hom ≫ ·) (Over.w (projectiveLine_zero k))).trans
+        ((congrArg ((projectiveSpace k 1).hom ≫ ·) (Over.w (zG k))).trans
           (Category.comp_id _))).symm))
 
 private theorem appendPoint_zero_under_pair (k : Type u) [Field k] :
-    (appendPoint (projectiveLine_zero k) 1).left ≫ (powerTwoIsoLinePair k).hom.left =
+    (appendPoint (zG k) 1).left ≫ (zt k).hom.left =
       (symmetricPowerOne (projectiveSpace k 1)).quotient.left ≫ appendZeroOnLine k := by
   let C := projectiveSpace k 1
   let π (i : Fin 2) := Pi.π (fun _ : Fin 2 => C) i
-  let a := appendPoint (projectiveLine_zero k) 1
+  let a := appendPoint (zG k) 1
   let q := (symmetricPowerOne C).quotient
-  let E : (cartesianPower C 2).left ⟶ linePair k := (powerTwoIsoLinePair k).hom.left
+  let E : (cartesianPower C 2).left ⟶ qq k := (zt k).hom.left
   change a.left ≫ E = q.left ≫ appendZeroOnLine k
-  have h₀ : E ≫ (pullback.fst _ _ : linePair k ⟶ _) = (π 0).left :=
+  have h₀ : E ≫ (pullback.fst _ _ : qq k ⟶ _) = (π 0).left :=
     pullback.lift_fst _ _ _
-  have h₁ : E ≫ (pullback.snd _ _ : linePair k ⟶ _) = (π 1).left :=
+  have h₁ : E ≫ (pullback.snd _ _ : qq k ⟶ _) = (π 1).left :=
     pullback.lift_snd _ _ _
   have h₀' : a ≫ π 0 = q := Pi.lift_π _ _
-  have h₁' : a ≫ π 1 = Over.homMk (cartesianPower C 1).hom ≫ projectiveLine_zero k :=
+  have h₁' : a ≫ π 1 = Over.homMk (cartesianPower C 1).hom ≫ zG k :=
     Pi.lift_π _ _
   apply pullback.hom_ext
   · exact (Category.assoc _ _ _).trans
@@ -3996,7 +3996,7 @@ private theorem appendPoint_zero_under_pair (k : Type u) [Field k] :
             (Category.assoc _ _ _).symm))))
   · exact (Category.assoc _ _ _).trans
       ((congrArg (a.left ≫ ·) h₁).trans ((congrArg Over.Hom.left h₁').trans
-        ((congrArg (· ≫ (projectiveLine_zero k).left) (Over.w q).symm).trans
+        ((congrArg (· ≫ (zG k).left) (Over.w q).symm).trans
           ((Category.assoc _ _ _).trans
             ((congrArg (q.left ≫ ·) (pullback.lift_snd _ _ _).symm).trans
               (Category.assoc _ _ _).symm)))))
@@ -4006,29 +4006,29 @@ end
 set_option maxHeartbeats 1200000 in
 private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d : ℕ) (x : Fin (d + 1) → R) (hx : Ideal.span (Set.range x) = ⊤)
-    (t : MvPolynomial (Fin (d + 1)) k) (ht : t ∈ polyGrading k (Fin (d + 1)) 1)
-    (hi : IsUnit (tupleEval k d x t)) :
-    affineTuple k d x hx =
-      Spec.map (CommRingCat.ofHom ((Localization.awayLift (tupleEval k d x) t hi).comp
-        (algebraMap (Away (polyGrading k (Fin (d + 1))) t) _))) ≫
+    (t : MvPolynomial (Fin (d + 1)) k) (ht : t ∈ qA k (Fin (d + 1)) 1)
+    (hi : IsUnit (qL k d x t)) :
+    qH k d x hx =
+      Spec.map (CommRingCat.ofHom ((Localization.awayLift (qL k d x) t hi).comp
+        (algebraMap (Away (qA k (Fin (d + 1))) t) _))) ≫
       Proj.awayι _ t ht Nat.zero_lt_one := by
   let X := Spec (.of R)
-  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (tupleEval k d x)
+  let f := ((Scheme.ΓSpecIso (.of R)).inv).hom.comp (qL k d x)
   let V := X.basicOpen (f t)
-  let U := Proj.basicOpen (polyGrading k (Fin (d+1))) t
-  let m := affineTuple k d x hx
+  let U := Proj.basicOpen (qA k (Fin (d+1))) t
+  let m := qH k d x hx
   have hpre : m ⁻¹ᵁ U = V :=
     Proj.fromOfGlobalSections_preimage_basicOpen _ f _ Nat.zero_lt_one ht
   have hV : V = ⊤ := by
     change X.basicOpen (f t) = ⊤
-    rw [show f t = (Scheme.ΓSpecIso (.of R)).inv (tupleEval k d x t) by rfl]
+    rw [show f t = (Scheme.ΓSpecIso (.of R)).inv (qL k d x t) by rfl]
     rw [basicOpen_eq_of_affine (R := .of R)]
     apply top_unique
     intro z _
-    change tupleEval k d x t ∉ z.asIdeal
+    change qL k d x t ∉ z.asIdeal
     intro hz
     exact z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hz hi)
-  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (polyGrading k (Fin (d+1))) f rfl
+  have hf : V.ι ≫ m = Proj.toBasicOpenOfGlobalSections (qA k (Fin (d+1))) f rfl
       Nat.zero_lt_one ht ≫ U.ι := by
     rw [← Scheme.Hom.resLE_comp_ι m hpre.ge]
     congr 1
@@ -4038,7 +4038,7 @@ private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R
     infer_instance
   let ΓR := (Scheme.ΓSpecIso (.of R)).hom
   have hunit : IsUnit (ΓR (f t)) := by
-    have he : ΓR (f t) = tupleEval k d x t := by simp [ΓR, f]
+    have he : ΓR (f t) = qL k d x t := by simp [ΓR, f]
     rwa [he]
   let L := Localization.Away (f t)
   let b := Localization.awayLift ΓR.hom (f t) hunit
@@ -4064,7 +4064,7 @@ private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R
   let g : Localization.Away t →+* L := IsLocalization.map (M := Submonoid.powers t)
     (T := Submonoid.powers (f t)) L f (by
       rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers])
-  let h := Localization.awayLift (tupleEval k d x) t (hi)
+  let h := Localization.awayLift (qL k d x) t (hi)
   have he : b.comp g = h := by
     apply IsLocalization.ringHom_ext (M := Submonoid.powers t)
     rw [RingHom.comp_assoc, IsLocalization.map_comp, ← RingHom.comp_assoc,
@@ -4072,7 +4072,7 @@ private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R
     apply RingHom.ext
     intro z
     simp only [RingHom.comp_apply, f, ΓR]
-    exact congrArg (fun w : CommRingCat.of R ⟶ CommRingCat.of R => w (tupleEval k d x z))
+    exact congrArg (fun w : CommRingCat.of R ⟶ CommRingCat.of R => w (qL k d x z))
       (Scheme.ΓSpecIso (.of R)).inv_hom_id
   apply (cancel_epi V.ι).1
   change V.ι ≫ m = _
@@ -4084,12 +4084,12 @@ private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R
     Proj.basicOpenIsoSpec_inv_ι _ _ _ _
   rw [Category.assoc _ _ U.ι, Category.assoc _ _ U.ι, hU]
   have hring : CommRingCat.ofHom (g.comp (algebraMap _ _)) ≫ CommRingCat.ofHom b =
-      CommRingCat.ofHom (h.comp (algebraMap (Away (polyGrading k (Fin (d + 1))) t) (Localization.Away t))) :=
+      CommRingCat.ofHom (h.comp (algebraMap (Away (qA k (Fin (d + 1))) t) (Localization.Away t))) :=
     CommRingCat.hom_ext (show b.comp (g.comp (algebraMap _ _)) = h.comp (algebraMap _ _) by
       rw [← RingHom.comp_assoc, he])
   rw [← ha]
   simp only [Category.assoc, ← Spec.map_comp_assoc]
-  change V.ι ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap (Away (polyGrading k (Fin (d + 1))) t) _)) ≫
+  change V.ι ≫ Spec.map (CommRingCat.ofHom (g.comp (algebraMap (Away (qA k (Fin (d + 1))) t) _)) ≫
     CommRingCat.ofHom b) ≫ _ = _
   rw [hring]
   rfl
@@ -4097,24 +4097,24 @@ private theorem affineTuple_away (k : Type u) [Field k] {R : Type u} [CommRing R
 private theorem affineTuple_map_graded (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d e : ℕ) (x : Fin (d + 1) → R) (y : Fin (e + 1) → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤)
-    (p : polyGrading k (Fin (e + 1)) →+*ᵍ polyGrading k (Fin (d + 1)))
-    (hp : (polyGrading k (Fin (d + 1)))₊ ≤ (polyGrading k (Fin (e + 1)))₊.map p)
-    (he : (tupleEval k d x).comp p.toRingHom = tupleEval k e y)
+    (p : qA k (Fin (e + 1)) →+*ᵍ qA k (Fin (d + 1)))
+    (hp : (qA k (Fin (d + 1)))₊ ≤ (qA k (Fin (e + 1)))₊.map p)
+    (he : (qL k d x).comp p.toRingHom = qL k e y)
     (i : Fin (e + 1)) (hi : IsUnit (y i)) :
-    affineTuple k d x hx ≫ Proj.map p hp = affineTuple k e y hy := by
+    qH k d x hx ≫ Proj.map p hp = qH k e y hy := by
   let t : MvPolynomial (Fin (e + 1)) k := MvPolynomial.X i
   let t' := p t
-  have ht : t ∈ polyGrading k (Fin (e + 1)) 1 := coord_mem k i
-  have ht' : t' ∈ polyGrading k (Fin (d + 1)) 1 := p.2 ht
-  have hin : IsUnit (tupleEval k e y t) := by simpa [t, tupleEval] using hi
-  have hout : IsUnit (tupleEval k d x t') := by
+  have ht : t ∈ qA k (Fin (e + 1)) 1 := qU k i
+  have ht' : t' ∈ qA k (Fin (d + 1)) 1 := p.2 ht
+  have hin : IsUnit (qL k e y t) := by simpa [t, qL] using hi
+  have hout : IsUnit (qL k d x t') := by
     have h := DFunLike.congr_fun he t
-    change tupleEval k d x t' = tupleEval k e y t at h
+    change qL k d x t' = qL k e y t at h
     rwa [h]
   let A := Localization.Away t
   let B := Localization.Away t'
-  let a := Localization.awayLift (tupleEval k e y) t hin
-  let b := Localization.awayLift (tupleEval k d x) t' hout
+  let a := Localization.awayLift (qL k e y) t hin
+  let b := Localization.awayLift (qL k d x) t' hout
   let v : A →+* B := IsLocalization.map (M := Submonoid.powers t) (T := Submonoid.powers t') B
     p.toRingHom (by rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers]; exact le_rfl)
   have hv : b.comp v = a := by
@@ -4123,8 +4123,8 @@ private theorem affineTuple_map_graded (k : Type u) [Field k] {R : Type u} [Comm
       IsLocalization.Away.lift_comp, IsLocalization.Away.lift_comp]
     exact he
   have hring :
-      (b.comp (algebraMap (Away (polyGrading k (Fin (d + 1))) t') B)).comp
-          (Away.map p t) = a.comp (algebraMap (Away (polyGrading k (Fin (e + 1))) t) A) := by
+      (b.comp (algebraMap (Away (qA k (Fin (d + 1))) t') B)).comp
+          (Away.map p t) = a.comp (algebraMap (Away (qA k (Fin (e + 1))) t) A) := by
     rw [← hv, RingHom.comp_assoc, RingHom.comp_assoc]
     congr 1
     apply RingHom.ext
@@ -4141,7 +4141,7 @@ private theorem affineTuple_map_graded (k : Type u) [Field k] {R : Type u} [Comm
     exact (map_pow p t n).symm
   have h₁ := affineTuple_away k d x hx t' ht' hout
   have h₂ := affineTuple_away k e y hy t ht hin
-  change affineTuple k d x hx ≫ Proj.map p hp = affineTuple k e y hy
+  change qH k d x hx ≫ Proj.map p hp = qH k e y hy
   refine (congrArg (fun m : Spec (.of R) ⟶ (projectiveSpace k d).left =>
     m ≫ Proj.map p hp) h₁).trans (?_ : _ = _)
   refine Eq.trans ?_ h₂.symm
@@ -4151,29 +4151,29 @@ private theorem affineTuple_map_graded (k : Type u) [Field k] {R : Type u} [Comm
   exact congrArg (fun f => Spec.map (CommRingCat.ofHom f) ≫ Proj.awayι _ t ht Nat.zero_lt_one) hring
 
 private theorem projectiveLine_zero_tuple (k : Type u) [Field k] :
-    (projectiveLine_zero k).left = algebraicPoint k (0 : k) := by
-  change Spec.map (CommRingCat.ofHom (coordOrigin k (0 : Fin 2))) ≫ coordChart k 1 0 =
-    affineTuple k 1 (![1, 0] : Fin 2 → k) _
+    (zG k).left = zC k (0 : k) := by
+  change Spec.map (CommRingCat.ofHom (coordOrigin k (0 : Fin 2))) ≫ qb k 1 0 =
+    qH k 1 (![1, 0] : Fin 2 → k) _
   have hu : (![1, 0] : Fin 2 → k) 0 * 1 = 1 := by simp
   rw [affineTuple_chart k 1 _ _ 0 (isUnit_iff_exists_inv.mpr ⟨1, hu⟩)]
   congr 2
   apply CommRingCat.hom_ext
   apply coordRing_hom_ext
   · intro c
-    change coordOrigin k (0 : Fin 2) _ = tupleChartHom k 1 ![1, 0] 0 (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) _
+    change coordOrigin k (0 : Fin 2) _ = zB k 1 ![1, 0] 0 (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) _
     rw [tupleChartHom_const]
     exact DFunLike.congr_fun (coordOrigin_constants k (0 : Fin 2)) c
   · intro j
-    change coordOrigin k (0 : Fin 2) (coordRatio k 0 j) = tupleChartHom k 1 ![1, 0] 0 (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) (coordRatio k 0 j)
+    change coordOrigin k (0 : Fin 2) (zY k 0 j) = zB k 1 ![1, 0] 0 (isUnit_iff_exists_inv.mpr ⟨1, hu⟩) (zY k 0 j)
     rw [tupleChartHom_ratio k 1 _ 0 j 1 hu, mul_one]
     fin_cases j
-    · change coordOrigin k (0 : Fin 2) (coordRatio k 0 0) = 1
+    · change coordOrigin k (0 : Fin 2) (zY k 0 0) = 1
       rw [coordRatio_self, map_one]
-    · change coordOrigin k (0 : Fin 2) (coordRatio k 0 1) = 0
+    · change coordOrigin k (0 : Fin 2) (zY k 0 1) = 0
       have h : coordEquiv k (0 : Fin 2) (MvPolynomial.X ⟨1, by decide⟩) =
-          coordRatio k (0 : Fin 2) 1 := by
-        change coordFromPoly k (0 : Fin 2) (MvPolynomial.X _) = _
-        simp [coordFromPoly]
+          zY k (0 : Fin 2) 1 := by
+        change qo k (0 : Fin 2) (MvPolynomial.X _) = _
+        simp [qo]
       rw [← h]
       change MvPolynomial.eval (fun _ => 0)
         ((coordEquiv k (0 : Fin 2)).symm ((coordEquiv k (0 : Fin 2)) (MvPolynomial.X _))) = 0
@@ -4181,26 +4181,26 @@ private theorem projectiveLine_zero_tuple (k : Type u) [Field k] :
 
 private theorem append_zero_tuple (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤) :
-    affineTuple k 1 x hx ≫ appendZeroOnLine k =
-      tuplePair k x (![1, 0] : Fin 2 → R) hx (affineTuple_span_of_unit (i := 0) isUnit_one) := by
-  let s := affineTuple k 1 x hx
+    qH k 1 x hx ≫ appendZeroOnLine k =
+      qv k x (![1, 0] : Fin 2 → R) hx (qB (i := 0) isUnit_one) := by
+  let s := qH k 1 x hx
   let z := appendZeroOnLine k
   let y : Fin 2 → R := ![1, 0]
-  let hy := affineTuple_span_of_unit (i := 0) (show IsUnit (y 0) from isUnit_one)
-  let L : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
-  let R' : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+  let hy := qB (i := 0) (show IsUnit (y 0) from isUnit_one)
+  let L : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+  let R' : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
   apply pullback.hom_ext
-  · change (s ≫ z) ≫ L = tuplePair k x y hx hy ≫ L
+  · change (s ≫ z) ≫ L = qv k x y hx hy ≫ L
     exact (Category.assoc _ _ _).trans
       ((congrArg (s ≫ ·) (pullback.lift_fst _ _ _)).trans
         ((Category.comp_id _).trans (pullback.lift_fst _ _ _).symm))
-  · change (s ≫ z) ≫ R' = tuplePair k x y hx hy ≫ R'
-    have hn : s ≫ (projectiveSpace k 1).hom ≫ (projectiveLine_zero k).left =
-        algebraicPoint k (0 : R) := by
+  · change (s ≫ z) ≫ R' = qv k x y hx hy ≫ R'
+    have hn : s ≫ (projectiveSpace k 1).hom ≫ (zG k).left =
+        zC k (0 : R) := by
       have h := algebraicPoint_natural k (0 : k) (Algebra.ofId k R)
       rw [map_zero] at h
       exact (Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ (projectiveLine_zero k).left) (affineTuple_over k 1 x hx)).trans
+        ((congrArg (· ≫ (zG k).left) (affineTuple_over k 1 x hx)).trans
           ((congrArg (_ ≫ ·) (projectiveLine_zero_tuple k)).trans h))
     exact (Category.assoc _ _ _).trans
       ((congrArg (s ≫ ·) (pullback.lift_snd _ _ _)).trans
@@ -4209,18 +4209,18 @@ private theorem append_zero_tuple (k : Type u) [Field k] {R : Type u} [CommRing 
 private theorem plane_tuple_drop (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (i : Fin 2) (hi : IsUnit (x i)) :
-    affineTuple k 1 x hx ≫ projectiveLineInPlane k =
-      affineTuple k 2 (![x 0, x 1, 0] : Fin 3 → R)
-        (affineTuple_span_of_unit (i := i.castSucc) (by fin_cases i <;> exact hi)) := by
+    qH k 1 x hx ≫ qV k =
+      qH k 2 (![x 0, x 1, 0] : Fin 3 → R)
+        (qB (i := i.castSucc) (by fin_cases i <;> exact hi)) := by
   let y : Fin 3 → R := ![x 0, x 1, 0]
   have hy : IsUnit (y i.castSucc) := by fin_cases i <;> exact hi
-  change affineTuple k 1 x hx ≫ Proj.map (dropLastCoord k) (dropLastCoord_irrelevant k) =
-    affineTuple k 2 y (affineTuple_span_of_unit hy)
-  refine affineTuple_map_graded k 1 2 x y hx (affineTuple_span_of_unit hy)
-    (dropLastCoord k) (dropLastCoord_irrelevant k) ?_ i.castSucc hy
+  change qH k 1 x hx ≫ Proj.map (zb k) (dropLastCoord_irrelevant k) =
+    qH k 2 y (qB hy)
+  refine affineTuple_map_graded k 1 2 x y hx (qB hy)
+    (zb k) (dropLastCoord_irrelevant k) ?_ i.castSucc hy
   apply MvPolynomial.ringHom_ext
   · intro c
-    simp [tupleEval, dropLastCoord]
+    simp [qL, zb]
   · intro j
     change (MvPolynomial.aeval x) ((MvPolynomial.aeval (lastCoordValue k)) (MvPolynomial.X j)) =
       (MvPolynomial.aeval y) (MvPolynomial.X j)
@@ -4234,52 +4234,52 @@ private theorem plane_tuple_drop (k : Type u) [Field k] {R : Type u} [CommRing R
       fin_cases l <;> rfl
 
 private theorem append_zero_quotient (k : Type u) [Field k] :
-    appendZeroOnLine k ≫ linePairQuotient k = projectiveLineInPlane k := by
-  apply (coordCover k 1).openCover.hom_ext
+    appendZeroOnLine k ≫ qK k = qV k := by
+  apply (zL k 1).openCover.hom_ext
   intro i
   change Fin 2 at i
-  letI := coordAlgebra k i
-  let R := coordAway k i
-  let x : Fin 2 → R := chartTuple k 1 i (RingHom.id R)
+  letI := zA k i
+  let R := qI k i
+  let x : Fin 2 → R := zZ k 1 i (RingHom.id R)
   have hi : IsUnit (x i) := by
-    change IsUnit (chartTuple k 1 i (RingHom.id R) i)
+    change IsUnit (zZ k 1 i (RingHom.id R) i)
     rw [chartTuple_one]
     exact isUnit_one
-  let hx := affineTuple_span_of_unit hi
-  have he : affineTuple k 1 x hx = coordChart k 1 i := by
+  let hx := qB hi
+  have he : qH k 1 x hx = qb k 1 i := by
     rw [chartTuple_map k 1 i (RingHom.id R) (fun _ => rfl)]
     change Spec.map (𝟙 _) ≫ _ = _
     simp
-  change coordChart k 1 i ≫ appendZeroOnLine k ≫ linePairQuotient k =
-    coordChart k 1 i ≫ projectiveLineInPlane k
+  change qb k 1 i ≫ appendZeroOnLine k ≫ qK k =
+    qb k 1 i ≫ qV k
   rw [← he, ← Category.assoc, append_zero_tuple, plane_tuple_drop k x hx i hi]
   let y : Fin 2 → R := ![1, 0]
   have hy : IsUnit (y 0) := isUnit_one
-  rw [linePairQuotient_eval_units k x y hx (affineTuple_span_of_unit hy)
-    (pairCoefficients_span_general _ _ hx (affineTuple_span_of_unit hy)) i 0 hi hy]
+  rw [linePairQuotient_eval_units k x y hx (qB hy)
+    (zJ _ _ hx (qB hy)) i 0 hi hy]
   apply affineTuple_congr
   funext j
-  fin_cases j <;> simp [pairCoefficients, y]
+  fin_cases j <;> simp [qN, y]
 
 private theorem projectiveLineSquare_append (k : Type u) [Field k] :
     (symmetricPowerOne (projectiveSpace k 1)).quotient ≫ projectiveLineInPlaneOver k =
-      appendPoint (projectiveLine_zero k) 1 ≫ projectiveLineSquare k := by
+      appendPoint (zG k) 1 ≫ projectiveLineSquare k := by
   apply Over.OverMorphism.ext
-  change (symmetricPowerOne (projectiveSpace k 1)).quotient.left ≫ projectiveLineInPlane k =
-      (appendPoint (projectiveLine_zero k) 1).left ≫
-        (powerTwoIsoLinePair k).hom.left ≫ linePairQuotient k
+  change (symmetricPowerOne (projectiveSpace k 1)).quotient.left ≫ qV k =
+      (appendPoint (zG k) 1).left ≫
+        (zt k).hom.left ≫ qK k
   let q : (cartesianPower (projectiveSpace k 1) 1).left ⟶ (projectiveSpace k 1).left :=
     (symmetricPowerOne (projectiveSpace k 1)).quotient.left
-  change q ≫ projectiveLineInPlane k = _
+  change q ≫ qV k = _
   exact (congrArg (q ≫ ·) (append_zero_quotient k).symm).trans
     ((Category.assoc _ _ _).symm.trans
-      ((congrArg (· ≫ linePairQuotient k) (appendPoint_zero_under_pair k).symm).trans
+      ((congrArg (· ≫ qK k) (appendPoint_zero_under_pair k).symm).trans
         (Category.assoc _ _ _)))
 
-private def linearGradedMap (k : Type u) [Field k] (d : ℕ)
+private def zv (k : Type u) [Field k] (d : ℕ)
     (x : Fin (d + 1) → MvPolynomial (Fin (d + 1)) k)
-    (hx : ∀ i, x i ∈ polyGrading k _ 1) :
-    polyGrading k (Fin (d + 1)) →+*ᵍ polyGrading k (Fin (d + 1)) where
+    (hx : ∀ i, x i ∈ qA k _ 1) :
+    qA k (Fin (d + 1)) →+*ᵍ qA k (Fin (d + 1)) where
   __ := (MvPolynomial.aeval x).toRingHom
   map_mem := by
     intro n p hp
@@ -4288,9 +4288,9 @@ private def linearGradedMap (k : Type u) [Field k] (d : ℕ)
     simpa only [one_mul] using hp.aeval x hx
 
 private theorem graded_inverse_irrelevant (k : Type u) [Field k] (d : ℕ)
-    (p q : polyGrading k (Fin (d + 1)) →+*ᵍ polyGrading k (Fin (d + 1)))
+    (p q : qA k (Fin (d + 1)) →+*ᵍ qA k (Fin (d + 1)))
     (h : p.comp q = GradedRingHom.id _) :
-    (polyGrading k (Fin (d + 1)))₊ ≤ (polyGrading k (Fin (d + 1)))₊.map p := by
+    (qA k (Fin (d + 1)))₊ ≤ (qA k (Fin (d + 1)))₊.map p := by
   apply (HomogeneousIdeal.toIdeal_irrelevant_le _).mpr
   intro n hn x hx
   have he : p (q x) = x := DFunLike.congr_fun h x
@@ -4299,15 +4299,15 @@ private theorem graded_inverse_irrelevant (k : Type u) [Field k] (d : ℕ)
     (HomogeneousIdeal.mem_irrelevant_of_mem _ hn (q.2 hx))
 
 private theorem graded_map_eq_id (k : Type u) [Field k] (d : ℕ)
-    (p : polyGrading k (Fin (d+1)) →+*ᵍ polyGrading k (Fin (d+1)))
-    (hp : (polyGrading k (Fin (d+1)))₊ ≤ (polyGrading k (Fin (d+1)))₊.map p)
+    (p : qA k (Fin (d+1)) →+*ᵍ qA k (Fin (d+1)))
+    (hp : (qA k (Fin (d+1)))₊ ≤ (qA k (Fin (d+1)))₊.map p)
     (h : p = GradedRingHom.id _) :
-    Proj.map p hp = 𝟙 (Proj (polyGrading k (Fin (d+1)))) := by
+    Proj.map p hp = 𝟙 (Proj (qA k (Fin (d+1)))) := by
   subst p
   exact Proj.map_id
 
 private def gradedProjectiveIso (k : Type u) [Field k] (d : ℕ)
-    (p q : polyGrading k (Fin (d + 1)) →+*ᵍ polyGrading k (Fin (d + 1)))
+    (p q : qA k (Fin (d + 1)) →+*ᵍ qA k (Fin (d + 1)))
     (h : p.comp q = GradedRingHom.id _) (h' : q.comp p = GradedRingHom.id _) :
     (projectiveSpace k d).left ≅ (projectiveSpace k d).left where
   hom := Proj.map p (graded_inverse_irrelevant k d p q h)
@@ -4325,36 +4325,36 @@ private def standardAffineTuple (k : Type u) [Field k] (d : ℕ) :
     Fin (d + 1) → MvPolynomial (Fin d) k :=
   Fin.cases 1 MvPolynomial.X
 
-private def standardAffineChart (k : Type u) [Field k] (d : ℕ) :
+private def qy (k : Type u) [Field k] (d : ℕ) :
     Spec (.of (MvPolynomial (Fin d) k)) ⟶ (projectiveSpace k d).left :=
-  affineTuple k d (standardAffineTuple k d) (affineTuple_span_of_unit (i := 0) isUnit_one)
+  qH k d (standardAffineTuple k d) (qB (i := 0) isUnit_one)
 
-private def standardAffineRingIso (k : Type u) [Field k] (d : ℕ) :
-    coordAway k (0 : Fin (d + 1)) ≃+* MvPolynomial (Fin d) k :=
+private def zs (k : Type u) [Field k] (d : ℕ) :
+    qI k (0 : Fin (d + 1)) ≃+* MvPolynomial (Fin d) k :=
   (coordEquiv k (0 : Fin (d + 1))).symm.trans
     (MvPolynomial.renameEquiv k (finSuccAboveEquiv 0).symm).toRingEquiv
 
 private theorem standardAffineChart_eq (k : Type u) [Field k] (d : ℕ) :
-    standardAffineChart k d =
-      Spec.map (CommRingCat.ofHom (standardAffineRingIso k d).toRingHom) ≫ coordChart k d 0 := by
+    qy k d =
+      Spec.map (CommRingCat.ofHom (zs k d).toRingHom) ≫ qb k d 0 := by
   let x := standardAffineTuple k d
   have h : x 0 * 1 = 1 := one_mul _
-  change affineTuple k d x _ = _
+  change qH k d x _ = _
   rw [affineTuple_chart k d x _ 0 (isUnit_iff_exists_inv.mpr ⟨1, h⟩)]
   congr 2
   apply CommRingCat.hom_ext
   apply coordRing_hom_ext
   · intro c
-    change tupleChartHom k d x 0 (isUnit_iff_exists_inv.mpr ⟨1, h⟩) _ = standardAffineRingIso k d _
+    change zB k d x 0 (isUnit_iff_exists_inv.mpr ⟨1, h⟩) _ = zs k d _
     rw [tupleChartHom_const]
     have hC : coordEquiv k (0 : Fin (d + 1)) (MvPolynomial.C c) =
-        algebraMap (polyGrading k (Fin (d + 1)) 0) _ (projConstants k _ c) := by
-      change coordFromPoly k (0 : Fin (d + 1)) (MvPolynomial.C c) = _
-      simp [coordFromPoly]
+        algebraMap (qA k (Fin (d + 1)) 0) _ (qj k _ c) := by
+      change qo k (0 : Fin (d + 1)) (MvPolynomial.C c) = _
+      simp [qo]
     rw [← hC]
-    simp [standardAffineRingIso, MvPolynomial.algebraMap_eq]
+    simp [zs, MvPolynomial.algebraMap_eq]
   · intro i
-    change tupleChartHom k d x 0 (isUnit_iff_exists_inv.mpr ⟨1, h⟩) (coordRatio k 0 i) = standardAffineRingIso k d (coordRatio k 0 i)
+    change zB k d x 0 (isUnit_iff_exists_inv.mpr ⟨1, h⟩) (zY k 0 i) = zs k d (zY k 0 i)
     rw [tupleChartHom_ratio k d x 0 i 1 h, mul_one]
     refine Fin.cases ?_ (fun j => ?_) i
     · rw [coordRatio_self, map_one]
@@ -4362,48 +4362,48 @@ private theorem standardAffineChart_eq (k : Type u) [Field k] (d : ℕ) :
     · have hj : (finSuccAboveEquiv (0 : Fin (d+1)) j).1 = j.succ := by
         simp [finSuccAboveEquiv]
       have hX : coordEquiv k (0 : Fin (d + 1)) (MvPolynomial.X (finSuccAboveEquiv 0 j)) =
-          coordRatio k (0 : Fin (d + 1)) j.succ := by
-        change coordFromPoly k (0 : Fin (d + 1)) (MvPolynomial.X _) = _
-        simp [coordFromPoly, hj]
+          zY k (0 : Fin (d + 1)) j.succ := by
+        change qo k (0 : Fin (d + 1)) (MvPolynomial.X _) = _
+        simp [qo, hj]
       rw [← hX]
-      simp [standardAffineRingIso, x, standardAffineTuple]
+      simp [zs, x, standardAffineTuple]
 
 private instance standardAffineChart_open (k : Type u) [Field k] (d : ℕ) :
-    IsOpenImmersion (standardAffineChart k d) := by
+    IsOpenImmersion (qy k d) := by
   rw [standardAffineChart_eq]
-  let _ : IsIso (Spec.map (CommRingCat.ofHom (standardAffineRingIso k d).toRingHom)) :=
-    inferInstanceAs (IsIso (Scheme.Spec.mapIso (standardAffineRingIso k d).toCommRingCatIso.op).hom)
-  let _ : IsOpenImmersion (coordChart k d 0) := (coordCover k d).map_prop (0 : Fin (d+1))
+  let _ : IsIso (Spec.map (CommRingCat.ofHom (zs k d).toRingHom)) :=
+    inferInstanceAs (IsIso (Scheme.Spec.mapIso (zs k d).toCommRingCatIso.op).hom)
+  let _ : IsOpenImmersion (qb k d 0) := (zL k d).map_prop (0 : Fin (d+1))
   infer_instance
 
 private theorem standardAffineChart_range (k : Type u) [Field k] (d : ℕ) :
-    (standardAffineChart k d).opensRange =
-      Proj.basicOpen (polyGrading k (Fin (d + 1))) (MvPolynomial.X 0) := by
-  let e := Scheme.Spec.mapIso (standardAffineRingIso k d).toCommRingCatIso.op
+    (qy k d).opensRange =
+      Proj.basicOpen (qA k (Fin (d + 1))) (MvPolynomial.X 0) := by
+  let e := Scheme.Spec.mapIso (zs k d).toCommRingCatIso.op
   have hs : Function.Surjective e.hom := fun z =>
-    ⟨e.inv z, congrArg (fun f : Spec (.of (coordAway k (0 : Fin (d+1)))) ⟶ _ => f z) e.inv_hom_id⟩
+    ⟨e.inv z, congrArg (fun f : Spec (.of (qI k (0 : Fin (d+1)))) ⟶ _ => f z) e.inv_hom_id⟩
   apply SetLike.coe_injective
-  change Set.range (standardAffineChart k d) = _
+  change Set.range (qy k d) = _
   rw [standardAffineChart_eq]
-  exact (Function.Surjective.range_comp hs (coordChart k d 0)).trans (congrArg SetLike.coe (Proj.opensRange_awayι _ _ _ _))
+  exact (Function.Surjective.range_comp hs (qb k d 0)).trans (congrArg SetLike.coe (Proj.opensRange_awayι _ _ _ _))
 
 private theorem changedChart_range (k : Type u) [Field k] (d : ℕ)
-    (p q : polyGrading k (Fin (d + 1)) →+*ᵍ polyGrading k (Fin (d + 1)))
+    (p q : qA k (Fin (d + 1)) →+*ᵍ qA k (Fin (d + 1)))
     (h : p.comp q = GradedRingHom.id _) (h' : q.comp p = GradedRingHom.id _)
     (r : MvPolynomial (Fin (d+1)) k) (hr : p r = MvPolynomial.X 0) :
-    (standardAffineChart k d ≫ (gradedProjectiveIso k d p q h h').hom).opensRange =
-      Proj.basicOpen (polyGrading k (Fin (d + 1))) r := by
+    (qy k d ≫ (gradedProjectiveIso k d p q h h').hom).opensRange =
+      Proj.basicOpen (qA k (Fin (d + 1))) r := by
   let e := gradedProjectiveIso k d p q h h'
-  have he : e.hom ⁻¹ᵁ Proj.basicOpen (polyGrading k (Fin (d+1))) r =
-      (standardAffineChart k d).opensRange := by
+  have he : e.hom ⁻¹ᵁ Proj.basicOpen (qA k (Fin (d+1))) r =
+      (qy k d).opensRange := by
     change Proj.map p _ ⁻¹ᵁ _ = _
     rw [Proj.map_preimage_basicOpen, hr, standardAffineChart_range]
   apply SetLike.coe_injective
-  change Set.range (e.hom ∘ standardAffineChart k d) = _
+  change Set.range (e.hom ∘ qy k d) = _
   ext x
   constructor
   · rintro ⟨z, rfl⟩
-    change standardAffineChart k d z ∈ e.hom ⁻¹ᵁ Proj.basicOpen _ r
+    change qy k d z ∈ e.hom ⁻¹ᵁ Proj.basicOpen _ r
     rw [he]
     exact ⟨z, rfl⟩
   · intro hx
@@ -4413,24 +4413,24 @@ private theorem changedChart_range (k : Type u) [Field k] (d : ℕ)
       change e.hom w ∈ Proj.basicOpen _ r
       rwa [hw]
     rw [he] at hmem
-    change w ∈ Set.range (standardAffineChart k d) at hmem
+    change w ∈ Set.range (qy k d) at hmem
     obtain ⟨z, hz⟩ := hmem
     exact ⟨z, (congrArg e.hom hz).trans hw⟩
 
 set_option maxHeartbeats 1000000 in
 private theorem linePair_descend_of_local_squares (k : Type u) [Field k]
     (𝒰 : (projectiveSpace k 2).left.OpenCover)
-    (e : ∀ i : 𝒰.I₀, Spec (.of (pairRing k)) ≅ pullback (linePairQuotient k) (𝒰.f i))
-    (c : ∀ i : 𝒰.I₀, Spec (.of (pairRing k)) ≅ 𝒰.X i)
-    (h : ∀ i, (e i).hom ≫ pullback.snd (linePairQuotient k) (𝒰.f i) =
-      Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom) ≫ (c i).hom)
-    (hs : ∀ i, Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) ≫ (e i).hom ≫
-      pullback.fst (linePairQuotient k) (𝒰.f i) =
-      (e i).hom ≫ pullback.fst (linePairQuotient k) (𝒰.f i) ≫ linePairSwap k)
-    {T : Scheme.{u}} (f : linePair k ⟶ T) (hf : linePairSwap k ≫ f = f) :
-    ∃! g : (projectiveSpace k 2).left ⟶ T, linePairQuotient k ≫ g = f := by
-  let q := linePairQuotient k
-  let a₀ := CommRingCat.ofHom (sumProduct k).toRingHom
+    (e : ∀ i : 𝒰.I₀, Spec (.of (zH k)) ≅ pullback (qK k) (𝒰.f i))
+    (c : ∀ i : 𝒰.I₀, Spec (.of (zH k)) ≅ 𝒰.X i)
+    (h : ∀ i, (e i).hom ≫ pullback.snd (qK k) (𝒰.f i) =
+      Spec.map (CommRingCat.ofHom (zX k).toRingHom) ≫ (c i).hom)
+    (hs : ∀ i, Spec.map (CommRingCat.ofHom (zg k).toRingHom) ≫ (e i).hom ≫
+      pullback.fst (qK k) (𝒰.f i) =
+      (e i).hom ≫ pullback.fst (qK k) (𝒰.f i) ≫ zW k)
+    {T : Scheme.{u}} (f : qq k ⟶ T) (hf : zW k ≫ f = f) :
+    ∃! g : (projectiveSpace k 2).left ⟶ T, qK k ≫ g = f := by
+  let q := qK k
+  let a₀ := CommRingCat.ofHom (zX k).toRingHom
   let a := Spec.map a₀
   have hff := (flat_and_surjective_SpecMap_iff a₀).2 (sumProduct_faithfullyFlat k)
   letI : Flat a := hff.1
@@ -4446,9 +4446,9 @@ private theorem linePair_descend_of_local_squares (k : Type u) [Field k]
     infer_instance
   · intro i
     let b := pullback.fst q (𝒰.f i)
-    have hi : Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) ≫
+    have hi : Spec.map (CommRingCat.ofHom (zg k).toRingHom) ≫
         ((e i).hom ≫ b ≫ f) = (e i).hom ≫ b ≫ f := by
-      have ht := congrArg (fun m : Spec (.of (pairRing k)) ⟶ linePair k => m ≫ f) (hs i)
+      have ht := congrArg (fun m : Spec (.of (zH k)) ⟶ qq k => m ≫ f) (hs i)
       simpa only [Category.assoc, hf, b, q] using ht
     obtain ⟨t, ht, -⟩ := sumProduct_quotient k ((e i).hom ≫ b ≫ f) hi
     refine ⟨(c i).inv ≫ t, ?_⟩
@@ -4458,19 +4458,19 @@ private theorem linePair_descend_of_local_squares (k : Type u) [Field k]
     exact ht
 
 private theorem powerTwoIso_swap (k : Type u) [Field k] :
-    (permute (projectiveSpace k 1) (Equiv.swap (0 : Fin 2) 1)).left ≫ (powerTwoIsoLinePair k).hom.left =
-      (powerTwoIsoLinePair k).hom.left ≫ linePairSwap k := by
+    (permute (projectiveSpace k 1) (Equiv.swap (0 : Fin 2) 1)).left ≫ (zt k).hom.left =
+      (zt k).hom.left ≫ zW k := by
   let C := projectiveSpace k 1
   let π (i : Fin 2) := Pi.π (fun _ : Fin 2 => C) i
-  let E : (cartesianPower C 2).left ⟶ linePair k := (powerTwoIsoLinePair k).hom.left
+  let E : (cartesianPower C 2).left ⟶ qq k := (zt k).hom.left
   let P := (permute C (Equiv.swap (0 : Fin 2) 1)).left
-  have h₀ : E ≫ (pullback.fst _ _ : linePair k ⟶ _) = (π 0).left :=
+  have h₀ : E ≫ (pullback.fst _ _ : qq k ⟶ _) = (π 0).left :=
     pullback.lift_fst _ _ _
-  have h₁ : E ≫ (pullback.snd _ _ : linePair k ⟶ _) = (π 1).left :=
+  have h₁ : E ≫ (pullback.snd _ _ : qq k ⟶ _) = (π 1).left :=
     pullback.lift_snd _ _ _
   have hp (i : Fin 2) : permute C (Equiv.swap (0 : Fin 2) 1) ≫ π i = π (Equiv.swap (0 : Fin 2) 1 i) :=
     Pi.lift_π _ _
-  change P ≫ E = E ≫ linePairSwap k
+  change P ≫ E = E ≫ zW k
   apply pullback.hom_ext
   · exact (Category.assoc _ _ _).trans ((congrArg (P ≫ ·) h₀).trans
       ((congrArg Over.Hom.left (hp 0)).trans
@@ -4483,40 +4483,40 @@ private theorem powerTwoIso_swap (k : Type u) [Field k] :
 
 set_option maxHeartbeats 1000000 in
 private theorem projectiveLineSquare_descend (k : Type u) [Field k]
-    (h : ∀ (T : Scheme.{u}) (f : linePair k ⟶ T), linePairSwap k ≫ f = f →
-      ∃! g : (projectiveSpace k 2).left ⟶ T, linePairQuotient k ≫ g = f)
+    (h : ∀ (T : Scheme.{u}) (f : qq k ⟶ T), zW k ≫ f = f →
+      ∃! g : (projectiveSpace k 2).left ⟶ T, qK k ≫ g = f)
     (T : Over (Spec (.of k))) (f : cartesianPower (projectiveSpace k 1) 2 ⟶ T)
     (hf : ∀ σ, permute (projectiveSpace k 1) σ ≫ f = f) :
     ∃! g : projectiveSpace k 2 ⟶ T, projectiveLineSquare k ≫ g = f := by
-  let e := powerTwoIsoLinePair k
-  let E : (cartesianPower (projectiveSpace k 1) 2).left ≅ linePair k :=
+  let e := zt k
+  let E : (cartesianPower (projectiveSpace k 1) 2).left ≅ qq k :=
     (Over.forget (Spec (.of k))).mapIso e
-  let a : linePair k ⟶ T.left := E.inv ≫ f.left
-  have hswap : linePairSwap k ≫ a = a := by
+  let a : qq k ⟶ T.left := E.inv ≫ f.left
+  have hswap : zW k ≫ a = a := by
     have he : (permute (projectiveSpace k 1) (Equiv.swap (0 : Fin 2) 1)).left ≫ E.hom =
-        E.hom ≫ linePairSwap k := powerTwoIso_swap k
-    have hc : linePairSwap k ≫ E.inv =
+        E.hom ≫ zW k := powerTwoIso_swap k
+    have hc : zW k ≫ E.inv =
         E.inv ≫ (permute (projectiveSpace k 1) (Equiv.swap (0 : Fin 2) 1)).left := by
       apply (cancel_epi E.hom).mp
       rw [← Category.assoc, ← he, Category.assoc, E.hom_inv_id, Category.comp_id,
         E.hom_inv_id_assoc]
-    change linePairSwap k ≫ E.inv ≫ f.left = _
+    change zW k ≫ E.inv ≫ f.left = _
     rw [← Category.assoc, hc, Category.assoc]
     exact congrArg (E.inv ≫ ·) (congrArg Over.Hom.left (hf (Equiv.swap (0 : Fin 2) 1)))
   obtain ⟨b, hb, hu⟩ := h T.left a hswap
   have hs : b ≫ T.hom = (projectiveSpace k 2).hom := by
-    have ha : linePairQuotient k ≫ (b ≫ T.hom) = (linePairOver k).hom := by
+    have ha : qK k ≫ (b ≫ T.hom) = (zR k).hom := by
       rw [← Category.assoc, hb]
       change (E.inv ≫ f.left) ≫ T.hom = _
       rw [Category.assoc, Over.w f]
       exact Over.w e.inv
-    have hinv : linePairSwap k ≫ (linePairOver k).hom = (linePairOver k).hom := by
+    have hinv : zW k ≫ (zR k).hom = (zR k).hom := by
       rw [← linePairQuotient_over k, ← Category.assoc, linePairQuotient_swap]
-    obtain ⟨d, hd, hdu⟩ := h (Spec (.of k)) (linePairOver k).hom hinv
+    obtain ⟨d, hd, hdu⟩ := h (Spec (.of k)) (zR k).hom hinv
     exact (hdu _ ha).trans (hdu _ (linePairQuotient_over k)).symm
   refine ⟨Over.homMk b hs, ?_, ?_⟩
   · apply Over.OverMorphism.ext
-    change E.hom ≫ linePairQuotient k ≫ b = f.left
+    change E.hom ≫ qK k ≫ b = f.left
     rw [hb]
     change E.hom ≫ E.inv ≫ f.left = f.left
     rw [E.hom_inv_id_assoc]
@@ -4524,7 +4524,7 @@ private theorem projectiveLineSquare_descend (k : Type u) [Field k]
     apply Over.OverMorphism.ext
     apply hu
     have he := congrArg Over.Hom.left hd
-    change (E.hom ≫ linePairQuotient k) ≫ d.left = f.left at he
+    change (E.hom ≫ qK k) ≫ d.left = f.left at he
     rw [Category.assoc] at he
     apply (cancel_epi E.hom).mp
     rw [he]
@@ -4536,19 +4536,19 @@ private theorem tuplePair_natural (k : Type u) [Field k] {R S : Type u}
     (x y : Fin 2 → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤)
     (hf : Ideal.span (Set.range (f ∘ x)) = ⊤) (hg : Ideal.span (Set.range (f ∘ y)) = ⊤) :
-    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ tuplePair k x y hx hy =
-      tuplePair k (f ∘ x) (f ∘ y) hf hg := by
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ qv k x y hx hy =
+      qv k (f ∘ x) (f ∘ y) hf hg := by
   apply pullback.hom_ext
-  · let π : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+  · let π : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
     let p := Spec.map (CommRingCat.ofHom f.toRingHom)
-    change (p ≫ tuplePair k x y hx hy) ≫ π = tuplePair k (f ∘ x) (f ∘ y) hf hg ≫ π
-    exact (Category.assoc p (tuplePair k x y hx hy) π).trans
+    change (p ≫ qv k x y hx hy) ≫ π = qv k (f ∘ x) (f ∘ y) hf hg ≫ π
+    exact (Category.assoc p (qv k x y hx hy) π).trans
       ((congrArg (p ≫ ·) (pullback.lift_fst _ _ _)).trans
         ((affineTuple_natural k f 1 x hx hf).trans (pullback.lift_fst _ _ _).symm))
-  · let π : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+  · let π : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
     let p := Spec.map (CommRingCat.ofHom f.toRingHom)
-    change (p ≫ tuplePair k x y hx hy) ≫ π = tuplePair k (f ∘ x) (f ∘ y) hf hg ≫ π
-    exact (Category.assoc p (tuplePair k x y hx hy) π).trans
+    change (p ≫ qv k x y hx hy) ≫ π = qv k (f ∘ x) (f ∘ y) hf hg ≫ π
+    exact (Category.assoc p (qv k x y hx hy) π).trans
       ((congrArg (p ≫ ·) (pullback.lift_snd _ _ _)).trans
         ((affineTuple_natural k f 1 y hy hg).trans (pullback.lift_snd _ _ _).symm))
 
@@ -4556,8 +4556,8 @@ set_option maxHeartbeats 1000000 in
 private theorem linePairQuotient_eval (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤)
     (hy : Ideal.span (Set.range y) = ⊤)
-    (hxy : Ideal.span (Set.range (pairCoefficients x y)) = ⊤) :
-    tuplePair k x y hx hy ≫ linePairQuotient k = affineTuple k 2 (pairCoefficients x y) hxy := by
+    (hxy : Ideal.span (Set.range (qN x y)) = ⊤) :
+    qv k x y hx hy ≫ qK k = qH k 2 (qN x y) hxy := by
   let a : Fin 2 × Fin 2 → R := fun ij => x ij.1 * y ij.2
   apply spec_hom_ext_away a (pairTupleCover_span x y hx hy)
   intro ij
@@ -4569,14 +4569,14 @@ private theorem linePairQuotient_eval (k : Type u) [Field k] {R : Type u} [CommR
     exact IsLocalization.Away.algebraMap_isUnit (a ij)
   have hi : IsUnit ((f ∘ x) ij.1) := isUnit_of_mul_isUnit_left hunit
   have hj : IsUnit ((f ∘ y) ij.2) := isUnit_of_mul_isUnit_right hunit
-  let hf := affineTuple_span_of_unit hi
-  let hg := affineTuple_span_of_unit hj
-  let hh := pairCoefficients_span_general (f ∘ x) (f ∘ y) hf hg
+  let hf := qB hi
+  let hg := qB hj
+  let hh := zJ (f ∘ x) (f ∘ y) hf hg
   have hn := pairCoefficients_map f.toRingHom x y
-  have hspan : Ideal.span (Set.range (f ∘ pairCoefficients x y)) = ⊤ := by
-    rw [show f ∘ pairCoefficients x y = _ from hn]
+  have hspan : Ideal.span (Set.range (f ∘ qN x y)) = ⊤ := by
+    rw [show f ∘ qN x y = _ from hn]
     exact hh
-  change p ≫ tuplePair k x y hx hy ≫ linePairQuotient k = p ≫ affineTuple k 2 _ hxy
+  change p ≫ qv k x y hx hy ≫ qK k = p ≫ qH k 2 _ hxy
   rw [← Category.assoc, tuplePair_natural k f x y hx hy hf hg,
     linePairQuotient_eval_units k (f ∘ x) (f ∘ y) hf hg hh ij.1 ij.2 hi hj,
     affineTuple_natural k f 2 _ hxy hspan]
@@ -4587,65 +4587,65 @@ section
 open scoped Polynomial
 
 private def bivariateTruncationAlg (k : Type u) [Field k] (n : ℕ) :
-    PowerSeries (PowerSeries k) →ₐ[k] bivariateStage k n :=
+    PowerSeries (PowerSeries k) →ₐ[k] zf k n :=
   ((AdicCompletion.evalₐ (MvPolynomial.idealOfVars (Option Unit) k) (n + 1)).restrictScalars k).comp
     (((MvPowerSeries.toAdicCompletionAlgEquiv (Option Unit) k).toAlgHom.restrictScalars k).comp
       (MvPowerSeries.optionEquivLeft Unit k).symm.toAlgHom)
 
 private def orderedFirstAlg (k : Type u) [Field k] :
-    (PowerSeries k)[X] →ₐ[k] branchRing k where
-  toRingHom := orderedFirst k
+    (PowerSeries k)[X] →ₐ[k] qt k where
+  toRingHom := qX k
   commutes' c := by
-    change orderedFirst k (Polynomial.C (algebraMap k (PowerSeries k) c)) = _
-    simp [orderedFirst]
+    change qX k (Polynomial.C (algebraMap k (PowerSeries k) c)) = _
+    simp [qX]
     change (1 : PowerSeries k) ⊗ₜ[k] (algebraMap k (PowerSeries k) c) =
       (algebraMap k (PowerSeries k) c) ⊗ₜ[k] (1 : PowerSeries k)
     simp only [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
 
 private def orderedSecondAlg (k : Type u) [Field k] :
-    (PowerSeries k)[X] →ₐ[k] branchRing k where
-  toRingHom := orderedSecond k
+    (PowerSeries k)[X] →ₐ[k] qt k where
+  toRingHom := qi k
   commutes' c := by
-    change orderedSecond k (Polynomial.C (algebraMap k (PowerSeries k) c)) = _
-    simp [orderedSecond]
+    change qi k (Polynomial.C (algebraMap k (PowerSeries k) c)) = _
+    simp [qi]
 
 private def directionalComparison (k : Type u) [Field k]
-    (s : (PowerSeries k)[X] →ₐ[k] branchRing k)
-    (stage : ∀ n, (seriesQuotient k n)[X] →+* bivariateStage k n)
-    (hs : ∀ n, (stage n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp s.toRingHom))
-    (n : ℕ) : (seriesQuotient k n)[X] →ₐ[k] bivariateStage k n where
+    (s : (PowerSeries k)[X] →ₐ[k] qt k)
+    (stage : ∀ n, (qE k n)[X] →+* zf k n)
+    (hs : ∀ n, (stage n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp s.toRingHom))
+    (n : ℕ) : (qE k n)[X] →ₐ[k] zf k n where
   toRingHom := stage n
   commutes' c := by
-    have he : (directionalReduce k n) (algebraMap k (PowerSeries k)[X] c) =
-        algebraMap k (seriesQuotient k n)[X] c :=
-      (Polynomial.mapAlgHom (seriesReduce k n)).commutes c
+    have he : (qr k n) (algebraMap k (PowerSeries k)[X] c) =
+        algebraMap k (qE k n)[X] c :=
+      (Polynomial.mapAlgHom (qZ k n)).commutes c
     rw [← he]
     have h := DFunLike.congr_fun (hs n) (algebraMap k (PowerSeries k)[X] c)
-    exact h.trans (((bivariateTruncationAlg k n).comp ((powerSeriesTensor k).comp s)).commutes c)
+    exact h.trans (((bivariateTruncationAlg k n).comp ((qQ k).comp s)).commutes c)
 
 private theorem directionalComparison_fac (k : Type u) [Field k]
-    (s : (PowerSeries k)[X] →ₐ[k] branchRing k)
-    (stage : ∀ n, (seriesQuotient k n)[X] →+* bivariateStage k n)
-    (hs : ∀ n, (stage n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp s.toRingHom))
+    (s : (PowerSeries k)[X] →ₐ[k] qt k)
+    (stage : ∀ n, (qE k n)[X] →+* zf k n)
+    (hs : ∀ n, (stage n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp s.toRingHom))
     (n : ℕ) :
-    relativeLinePolynomialPoint k (directionalComparison k s stage hs n) ≫
-        (directionalCocone k).ι.app n =
+    qC k (directionalComparison k s stage hs n) ≫
+        (qP k).ι.app n =
       (iteratedSeriesCocone k).ι.app n ≫ powerSeriesDominant k ≫
-        relativeLinePolynomialPoint k s := by
+        qC k s := by
   rw [iteratedSeriesCocone_leg]
-  change relativeLinePolynomialPoint k (directionalComparison k s stage hs n) ≫
-      relativeLineMap k (seriesReduce k n) =
-    Spec.map (CommRingCat.ofHom (bivariateTruncation k n)) ≫
-      Spec.map (CommRingCat.ofHom (powerSeriesTensor k).toRingHom) ≫
-        relativeLinePolynomialPoint k s
-  rw [relativeLinePolynomialPoint_changeBase, ← Category.assoc, ← Spec.map_comp]
-  let a := (bivariateTruncationAlg k n).comp (powerSeriesTensor k)
-  have ha : CommRingCat.ofHom (powerSeriesTensor k).toRingHom ≫
-      CommRingCat.ofHom (bivariateTruncation k n) = CommRingCat.ofHom a.toRingHom := rfl
-  rw [ha, relativeLinePolynomialPoint_comp]
-  apply congrArg (relativeLinePolynomialPoint k)
+  change qC k (directionalComparison k s stage hs n) ≫
+      qG k (qZ k n) =
+    Spec.map (CommRingCat.ofHom (qe k n)) ≫
+      Spec.map (CommRingCat.ofHom (qQ k).toRingHom) ≫
+        qC k s
+  rw [zm, ← Category.assoc, ← Spec.map_comp]
+  let a := (bivariateTruncationAlg k n).comp (qQ k)
+  have ha : CommRingCat.ofHom (qQ k).toRingHom ≫
+      CommRingCat.ofHom (qe k n) = CommRingCat.ofHom a.toRingHom := rfl
+  rw [ha, zK]
+  apply congrArg (qC k)
   apply AlgHom.ext
   intro x
   exact DFunLike.congr_fun (hs n) x
@@ -4715,7 +4715,7 @@ private def thickeningLift {X₀ X Z Y : Scheme.{u}} (e : X₀ ⟶ X) [QuasiComp
 private theorem thickeningLift_fac {X₀ X Z Y : Scheme.{u}} (e : X₀ ⟶ X) [QuasiCompact e]
     (f : X ⟶ Y) [QuasiCompact f] (j : Z ⟶ Y) (n : ℕ)
     (he : e.ker ^ (n + 1) = ⊥) (g : X₀ ⟶ Z) (h : e ≫ f = g ≫ j) :
-    thickeningLift e f j n he g h ≫ (thickeningLegs j).app n = f := by
+    thickeningLift e f j n he g h ≫ (qk j).app n = f := by
   let I : Y.IdealSheafData := j.ker ^ (n + 1)
   let _ : IsClosedImmersion I.subschemeι := inferInstance
   change IsClosedImmersion.lift I.subschemeι f _ ≫ I.subschemeι = f
@@ -4734,16 +4734,16 @@ private def thickeningFactorDiagram {X Y : Scheme.{u}} (j : X ⟶ Y)
     exact thickeningLift (G.map (homOfLE (Nat.zero_le n))) (f.app n) j n (he n) g
       ((f.naturality (homOfLE (Nat.zero_le n))).trans
         ((Category.comp_id (f.app 0)).trans hg.symm))
-  have hF (n : ℕ) : F n ≫ (thickeningLegs j).app n = f.app n := by
+  have hF (n : ℕ) : F n ≫ (qk j).app n = f.app n := by
     dsimp only [F]
     apply thickeningLift_fac
   refine ⟨F, ?_⟩
   intro n m a
-  let ι (n : ℕ) : (thickenings j).obj n ⟶ Y := (thickeningLegs j).app n
+  let ι (n : ℕ) : (thickenings j).obj n ⟶ Y := (qk j).app n
   let J : Y.IdealSheafData := j.ker ^ (m + 1)
   letI : Mono (ι m) := inferInstanceAs (Mono J.subschemeι)
   have ha : (thickenings j).map a ≫ ι m = ι n :=
-    ((thickeningLegs j).naturality a).trans (Category.comp_id (ι n))
+    ((qk j).naturality a).trans (Category.comp_id (ι n))
   apply (cancel_mono (ι m)).mp
   calc
     (G.map a ≫ F m) ≫ ι m = G.map a ≫ f.app m :=
@@ -4759,7 +4759,7 @@ private theorem thickeningFactorDiagram_fac {X Y : Scheme.{u}} (j : X ⟶ Y)
     (hqe : ∀ n, QuasiCompact (G.map (homOfLE (Nat.zero_le n))))
     (hqf : ∀ n, QuasiCompact (f.app n))
     (he : ∀ n, (G.map (homOfLE (Nat.zero_le n))).ker ^ (n + 1) = ⊥) :
-    thickeningFactorDiagram j f g hg hqe hqf he ≫ thickeningLegs j = f := by
+    thickeningFactorDiagram j f g hg hqe hqf he ≫ qk j = f := by
   apply NatTrans.ext
   funext n
   let _ := hqe n
@@ -4768,78 +4768,78 @@ private theorem thickeningFactorDiagram_fac {X Y : Scheme.{u}} (j : X ⟶ Y)
     (f.naturality (homOfLE (Nat.zero_le n))).trans
       ((Category.comp_id (f.app 0)).trans hg.symm)
   change thickeningLift (G.map (homOfLE (Nat.zero_le n))) (f.app n) j n (he n) g h ≫
-    (thickeningLegs j).app n = f.app n
+    (qk j).app n = f.app n
   exact thickeningLift_fac _ _ _ _ _ _ _
 
 /- Three affine charts suffice for pairs of roots. Each omits a different
 point of the projective line, so at least one chart contains both roots.
 The corresponding coefficient charts reduce descent to the affine case. -/
-private def rootChartTuple (k : Type u) [Field k] (i : Fin 3) (t : pairRing k) : Fin 2 → pairRing k :=
+private def qu (k : Type u) [Field k] (i : Fin 3) (t : zH k) : Fin 2 → zH k :=
   ![![1, t], ![t, 1], ![1 - t, t]] i
 
-private def coefficientChartTuple (k : Type u) [Field k] (i : Fin 3) : Fin 3 → pairRing k :=
-  let s := (MvPolynomial.X 0 : pairRing k)
-  let p := (MvPolynomial.X 1 : pairRing k)
+private def zT (k : Type u) [Field k] (i : Fin 3) : Fin 3 → zH k :=
+  let s := (MvPolynomial.X 0 : zH k)
+  let p := (MvPolynomial.X 1 : zH k)
   ![![1, s, p], ![p, s, 1], ![1 - s + p, s - 2 * p, p]] i
 
-private theorem rootChartTuple_span (k : Type u) [Field k] (i : Fin 3) (t : pairRing k) :
-    Ideal.span (Set.range (rootChartTuple k i t)) = ⊤ := by
+private theorem zF (k : Type u) [Field k] (i : Fin 3) (t : zH k) :
+    Ideal.span (Set.range (qu k i t)) = ⊤ := by
   fin_cases i
-  · exact affineTuple_span_of_unit (i := 0) isUnit_one
-  · exact affineTuple_span_of_unit (i := 1) isUnit_one
-  · let I := Ideal.span (Set.range (rootChartTuple k 2 t))
+  · exact qB (i := 0) isUnit_one
+  · exact qB (i := 1) isUnit_one
+  · let I := Ideal.span (Set.range (qu k 2 t))
     have h₀ : 1 - t ∈ I := Ideal.subset_span ⟨0, rfl⟩
     have h₁ : t ∈ I := Ideal.subset_span ⟨1, rfl⟩
     exact (Ideal.eq_top_iff_one I).2 (by simpa using I.add_mem h₀ h₁)
 
 private theorem coefficientChartTuple_span (k : Type u) [Field k] (i : Fin 3) :
-    Ideal.span (Set.range (coefficientChartTuple k i)) = ⊤ := by
+    Ideal.span (Set.range (zT k i)) = ⊤ := by
   fin_cases i
-  · exact affineTuple_span_of_unit (i := 0) isUnit_one
-  · exact affineTuple_span_of_unit (i := 2) isUnit_one
-  · let I := Ideal.span (Set.range (coefficientChartTuple k 2))
-    let s := (MvPolynomial.X 0 : pairRing k)
-    let p := (MvPolynomial.X 1 : pairRing k)
+  · exact qB (i := 0) isUnit_one
+  · exact qB (i := 2) isUnit_one
+  · let I := Ideal.span (Set.range (zT k 2))
+    let s := (MvPolynomial.X 0 : zH k)
+    let p := (MvPolynomial.X 1 : zH k)
     have h₀ : 1 - s + p ∈ I := Ideal.subset_span ⟨0, rfl⟩
     have h₁ : s - 2 * p ∈ I := Ideal.subset_span ⟨1, rfl⟩
     have h₂ : p ∈ I := Ideal.subset_span ⟨2, rfl⟩
     have h : (1 - s + p) + (s - 2 * p) + p = 1 := by ring
     exact (Ideal.eq_top_iff_one I).2 (h ▸ I.add_mem (I.add_mem h₀ h₁) h₂)
 
-private def orderedChart (k : Type u) [Field k] (i : Fin 3) : Spec (.of (pairRing k)) ⟶ linePair k :=
-  tuplePair k (rootChartTuple k i (MvPolynomial.X 0)) (rootChartTuple k i (MvPolynomial.X 1))
-    (rootChartTuple_span k i _) (rootChartTuple_span k i _)
+private def orderedChart (k : Type u) [Field k] (i : Fin 3) : Spec (.of (zH k)) ⟶ qq k :=
+  qv k (qu k i (MvPolynomial.X 0)) (qu k i (MvPolynomial.X 1))
+    (zF k i _) (zF k i _)
 
 private def coefficientChart (k : Type u) [Field k] (i : Fin 3) :
-    Spec (.of (pairRing k)) ⟶ (projectiveSpace k 2).left :=
-  affineTuple k 2 (coefficientChartTuple k i) (coefficientChartTuple_span k i)
+    Spec (.of (zH k)) ⟶ (projectiveSpace k 2).left :=
+  qH k 2 (zT k i) (coefficientChartTuple_span k i)
 
 private theorem orderedChart_coefficients (k : Type u) [Field k] (i : Fin 3) :
-    ((sumProduct k) ∘ coefficientChartTuple k i) =
-      pairCoefficients (rootChartTuple k i (MvPolynomial.X 0))
-        (rootChartTuple k i (MvPolynomial.X 1)) := by
+    ((zX k) ∘ zT k i) =
+      qN (qu k i (MvPolynomial.X 0))
+        (qu k i (MvPolynomial.X 1)) := by
   funext j
   fin_cases i <;> fin_cases j <;>
-    simp [sumProduct, coefficientChartTuple, rootChartTuple, pairCoefficients, two_mul] <;> ring
+    simp [zX, zT, qu, qN, two_mul] <;> ring
 
 private theorem orderedChart_quotient (k : Type u) [Field k] (i : Fin 3) :
-    orderedChart k i ≫ linePairQuotient k =
-      Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom) ≫ coefficientChart k i := by
-  let x := rootChartTuple k i (MvPolynomial.X 0)
-  let y := rootChartTuple k i (MvPolynomial.X 1)
-  let hh := pairCoefficients_span_general x y (rootChartTuple_span k i _) (rootChartTuple_span k i _)
-  have ht : Ideal.span (Set.range ((sumProduct k) ∘ coefficientChartTuple k i)) = ⊤ := by
+    orderedChart k i ≫ qK k =
+      Spec.map (CommRingCat.ofHom (zX k).toRingHom) ≫ coefficientChart k i := by
+  let x := qu k i (MvPolynomial.X 0)
+  let y := qu k i (MvPolynomial.X 1)
+  let hh := zJ x y (zF k i _) (zF k i _)
+  have ht : Ideal.span (Set.range ((zX k) ∘ zT k i)) = ⊤ := by
     rw [orderedChart_coefficients]
     exact hh
-  change tuplePair k x y _ _ ≫ linePairQuotient k = _ ≫ affineTuple k 2 (coefficientChartTuple k i) _
-  rw [linePairQuotient_eval k x y _ _ hh, affineTuple_natural k (sumProduct k) 2 _ _ ht]
+  change qv k x y _ _ ≫ qK k = _ ≫ qH k 2 (zT k i) _
+  rw [linePairQuotient_eval k x y _ _ hh, affineTuple_natural k (zX k) 2 _ _ ht]
   exact affineTuple_congr k 2 hh ht (orderedChart_coefficients k i).symm
 
-private def coefficientChartDenominator (k : Type u) [Field k] : Fin 3 → MvPolynomial (Fin 3) k :=
+private def qf (k : Type u) [Field k] : Fin 3 → MvPolynomial (Fin 3) k :=
   ![MvPolynomial.X 0, MvPolynomial.X 2, MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.X 2]
 
 private theorem coefficientChart_covers (k : Type u) [Field k] (x : (projectiveSpace k 2).left) :
-    ∃ i, x ∈ Proj.basicOpen (polyGrading k (Fin 3)) (coefficientChartDenominator k i) := by
+    ∃ i, x ∈ Proj.basicOpen (qA k (Fin 3)) (qf k i) := by
   by_contra h
   push_neg at h
   let I := x.asHomogeneousIdeal.toIdeal
@@ -4859,22 +4859,22 @@ private theorem coefficientChart_covers (k : Type u) [Field k] (x : (projectiveS
 private theorem affineTuple_map_graded_homogeneous (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (d e : ℕ) (x : Fin (d + 1) → R) (y : Fin (e + 1) → R)
     (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤)
-    (p : polyGrading k (Fin (e + 1)) →+*ᵍ polyGrading k (Fin (d + 1)))
-    (hp : (polyGrading k (Fin (d + 1)))₊ ≤ (polyGrading k (Fin (e + 1)))₊.map p)
-    (he : (tupleEval k d x).comp p.toRingHom = tupleEval k e y)
-    (t : MvPolynomial (Fin (e + 1)) k) (ht : t ∈ polyGrading k _ 1)
-    (hin : IsUnit (tupleEval k e y t)) :
-    affineTuple k d x hx ≫ Proj.map p hp = affineTuple k e y hy := by
+    (p : qA k (Fin (e + 1)) →+*ᵍ qA k (Fin (d + 1)))
+    (hp : (qA k (Fin (d + 1)))₊ ≤ (qA k (Fin (e + 1)))₊.map p)
+    (he : (qL k d x).comp p.toRingHom = qL k e y)
+    (t : MvPolynomial (Fin (e + 1)) k) (ht : t ∈ qA k _ 1)
+    (hin : IsUnit (qL k e y t)) :
+    qH k d x hx ≫ Proj.map p hp = qH k e y hy := by
   let t' := p t
-  have ht' : t' ∈ polyGrading k (Fin (d + 1)) 1 := p.2 ht
-  have hout : IsUnit (tupleEval k d x t') := by
+  have ht' : t' ∈ qA k (Fin (d + 1)) 1 := p.2 ht
+  have hout : IsUnit (qL k d x t') := by
     have h := DFunLike.congr_fun he t
-    change tupleEval k d x t' = tupleEval k e y t at h
+    change qL k d x t' = qL k e y t at h
     rwa [h]
   let A := Localization.Away t
   let B := Localization.Away t'
-  let a := Localization.awayLift (tupleEval k e y) t hin
-  let b := Localization.awayLift (tupleEval k d x) t' hout
+  let a := Localization.awayLift (qL k e y) t hin
+  let b := Localization.awayLift (qL k d x) t' hout
   let v : A →+* B := IsLocalization.map (M := Submonoid.powers t) (T := Submonoid.powers t') B
     p.toRingHom (by rw [← Submonoid.map_le_iff_le_comap, Submonoid.map_powers]; exact le_rfl)
   have hv : b.comp v = a := by
@@ -4883,8 +4883,8 @@ private theorem affineTuple_map_graded_homogeneous (k : Type u) [Field k] {R : T
       IsLocalization.Away.lift_comp, IsLocalization.Away.lift_comp]
     exact he
   have hring :
-      (b.comp (algebraMap (Away (polyGrading k (Fin (d + 1))) t') B)).comp
-          (Away.map p t) = a.comp (algebraMap (Away (polyGrading k (Fin (e + 1))) t) A) := by
+      (b.comp (algebraMap (Away (qA k (Fin (d + 1))) t') B)).comp
+          (Away.map p t) = a.comp (algebraMap (Away (qA k (Fin (e + 1))) t) A) := by
     rw [← hv, RingHom.comp_assoc, RingHom.comp_assoc]
     congr 1
     apply RingHom.ext
@@ -4901,7 +4901,7 @@ private theorem affineTuple_map_graded_homogeneous (k : Type u) [Field k] {R : T
     exact (map_pow p t n).symm
   have h₁ := affineTuple_away k d x hx t' ht' hout
   have h₂ := affineTuple_away k e y hy t ht hin
-  change affineTuple k d x hx ≫ Proj.map p hp = affineTuple k e y hy
+  change qH k d x hx ≫ Proj.map p hp = qH k e y hy
   refine (congrArg (fun m : Spec (.of R) ⟶ (projectiveSpace k d).left =>
     m ≫ Proj.map p hp) h₁).trans (?_ : _ = _)
   refine Eq.trans ?_ h₂.symm
@@ -4920,12 +4920,12 @@ private def rootChange (k : Type u) [Field k] (i : Fin 3) (inv : Bool) :
   ![![z, t], ![t, z], ![if inv then z + t else z - t, t]] i
 
 private theorem rootChange_mem (k : Type u) [Field k] (i : Fin 3) (inv : Bool) (r : Fin 2) :
-    rootChange k i inv r ∈ polyGrading k (Fin 2) 1 := by
+    rootChange k i inv r ∈ qA k (Fin 2) 1 := by
   cases inv <;> fin_cases i <;> fin_cases r <;>
     simp only [rootChange, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Bool.false_eq_true, if_false, if_true] <;>
-    first | exact coord_mem k _ | exact (polyGrading k (Fin 2) 1).add_mem (coord_mem k _) (coord_mem k _) |
-      exact (polyGrading k (Fin 2) 1).sub_mem (coord_mem k _) (coord_mem k _)
+    first | exact qU k _ | exact (qA k (Fin 2) 1).add_mem (qU k _) (qU k _) |
+      exact (qA k (Fin 2) 1).sub_mem (qU k _) (qU k _)
 
 private def coefficientChange (k : Type u) [Field k] (i : Fin 3) (inv : Bool) :
     Fin 3 → MvPolynomial (Fin 3) k :=
@@ -4936,11 +4936,11 @@ private def coefficientChange (k : Type u) [Field k] (i : Fin 3) (inv : Bool) :
     if inv then ![z + s + p, s + (p + p), p] else ![z - s + p, s - (p + p), p]] i
 
 private theorem coefficientChange_mem (k : Type u) [Field k] (i : Fin 3) (inv : Bool) (r : Fin 3) :
-    coefficientChange k i inv r ∈ polyGrading k (Fin 3) 1 := by
-  let I := polyGrading k (Fin 3) 1
+    coefficientChange k i inv r ∈ qA k (Fin 3) 1 := by
+  let I := qA k (Fin 3) 1
   have add {a b : MvPolynomial (Fin 3) k} (ha : a ∈ I) (hb : b ∈ I) : a + b ∈ I := I.add_mem ha hb
   have sub {a b : MvPolynomial (Fin 3) k} (ha : a ∈ I) (hb : b ∈ I) : a - b ∈ I := I.sub_mem ha hb
-  have X (i : Fin 3) : MvPolynomial.X i ∈ I := coord_mem k i
+  have X (i : Fin 3) : MvPolynomial.X i ∈ I := qU k i
   cases inv <;> fin_cases i <;> fin_cases r <;>
     simp only [coefficientChange, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Bool.false_eq_true, if_false, if_true] <;>
@@ -4948,9 +4948,9 @@ private theorem coefficientChange_mem (k : Type u) [Field k] (i : Fin 3) (inv : 
 
 private theorem linearGradedMap_inverse (k : Type u) [Field k] (d : ℕ)
     (x y : Fin (d + 1) → MvPolynomial (Fin (d + 1)) k)
-    (hx : ∀ i, x i ∈ polyGrading k _ 1) (hy : ∀ i, y i ∈ polyGrading k _ 1)
+    (hx : ∀ i, x i ∈ qA k _ 1) (hy : ∀ i, y i ∈ qA k _ 1)
     (h : ∀ i, MvPolynomial.aeval x (y i) = MvPolynomial.X i) :
-    (linearGradedMap k d x hx).comp (linearGradedMap k d y hy) = GradedRingHom.id _ := by
+    (zv k d x hx).comp (zv k d y hy) = GradedRingHom.id _ := by
   have e : (MvPolynomial.aeval x).comp (MvPolynomial.aeval y) = AlgHom.id k _ := by
     apply MvPolynomial.algHom_ext
     intro i
@@ -4958,8 +4958,8 @@ private theorem linearGradedMap_inverse (k : Type u) [Field k] (d : ℕ)
   exact GradedRingHom.ext (fun z => DFunLike.congr_fun e z)
 
 private theorem rootChange_inverse (k : Type u) [Field k] (i : Fin 3) (inv : Bool) :
-    (linearGradedMap k 1 (rootChange k i inv) (rootChange_mem k i inv)).comp
-      (linearGradedMap k 1 (rootChange k i (!inv)) (rootChange_mem k i (!inv))) =
+    (zv k 1 (rootChange k i inv) (rootChange_mem k i inv)).comp
+      (zv k 1 (rootChange k i (!inv)) (rootChange_mem k i (!inv))) =
       GradedRingHom.id _ := by
   apply linearGradedMap_inverse
   intro r
@@ -4967,8 +4967,8 @@ private theorem rootChange_inverse (k : Type u) [Field k] (i : Fin 3) (inv : Boo
     simp [rootChange] <;> ring
 
 private theorem coefficientChange_inverse (k : Type u) [Field k] (i : Fin 3) (inv : Bool) :
-    (linearGradedMap k 2 (coefficientChange k i inv) (coefficientChange_mem k i inv)).comp
-      (linearGradedMap k 2 (coefficientChange k i (!inv)) (coefficientChange_mem k i (!inv))) =
+    (zv k 2 (coefficientChange k i inv) (coefficientChange_mem k i inv)).comp
+      (zv k 2 (coefficientChange k i (!inv)) (coefficientChange_mem k i (!inv))) =
       GradedRingHom.id _ := by
   apply linearGradedMap_inverse
   intro r
@@ -4977,19 +4977,19 @@ private theorem coefficientChange_inverse (k : Type u) [Field k] (i : Fin 3) (in
 
 private def rootChartIso (k : Type u) [Field k] (i : Fin 3) :
     (projectiveSpace k 1).left ≅ (projectiveSpace k 1).left :=
-  gradedProjectiveIso k 1 (linearGradedMap k 1 _ (rootChange_mem k i false))
-    (linearGradedMap k 1 _ (rootChange_mem k i true))
+  gradedProjectiveIso k 1 (zv k 1 _ (rootChange_mem k i false))
+    (zv k 1 _ (rootChange_mem k i true))
     (rootChange_inverse k i false) (rootChange_inverse k i true)
 
 private def coefficientChartIso (k : Type u) [Field k] (i : Fin 3) :
     (projectiveSpace k 2).left ≅ (projectiveSpace k 2).left :=
-  gradedProjectiveIso k 2 (linearGradedMap k 2 _ (coefficientChange_mem k i false))
-    (linearGradedMap k 2 _ (coefficientChange_mem k i true))
+  gradedProjectiveIso k 2 (zv k 2 _ (coefficientChange_mem k i false))
+    (zv k 2 _ (coefficientChange_mem k i true))
     (coefficientChange_inverse k i false) (coefficientChange_inverse k i true)
 
 private def rootChart (k : Type u) [Field k] (i : Fin 3) :
     Spec (.of (MvPolynomial (Fin 1) k)) ⟶ (projectiveSpace k 1).left :=
-  standardAffineChart k 1 ≫ (rootChartIso k i).hom
+  qy k 1 ≫ (rootChartIso k i).hom
 
 private instance rootChart_open (k : Type u) [Field k] (i : Fin 3) :
     IsOpenImmersion (rootChart k i) := by
@@ -4997,49 +4997,49 @@ private instance rootChart_open (k : Type u) [Field k] (i : Fin 3) :
   infer_instance
 
 private theorem rootChart_range (k : Type u) [Field k] (i : Fin 3) :
-    (rootChart k i).opensRange = Proj.basicOpen (polyGrading k (Fin 2)) (rootDenominator k i) := by
+    (rootChart k i).opensRange = Proj.basicOpen (qA k (Fin 2)) (rootDenominator k i) := by
   unfold rootChart rootChartIso
   apply changedChart_range
   change MvPolynomial.aeval (rootChange k i false) (rootDenominator k i) = MvPolynomial.X 0
   fin_cases i <;> simp [rootChange, rootDenominator]
 
 private theorem rootDenominator_mem (k : Type u) [Field k] (i : Fin 3) :
-    rootDenominator k i ∈ polyGrading k (Fin 2) 1 := by
+    rootDenominator k i ∈ qA k (Fin 2) 1 := by
   fin_cases i
-  · exact coord_mem k _
-  · exact coord_mem k _
-  · exact (polyGrading k (Fin 2) 1).add_mem (coord_mem k _) (coord_mem k _)
+  · exact qU k _
+  · exact qU k _
+  · exact (qA k (Fin 2) 1).add_mem (qU k _) (qU k _)
 
 private theorem coefficientDenominator_mem (k : Type u) [Field k] (i : Fin 3) :
-    coefficientChartDenominator k i ∈ polyGrading k (Fin 3) 1 := by
+    qf k i ∈ qA k (Fin 3) 1 := by
   fin_cases i
-  · exact coord_mem k _
-  · exact coord_mem k _
-  · exact (polyGrading k (Fin 3) 1).add_mem
-      ((polyGrading k (Fin 3) 1).add_mem (coord_mem k _) (coord_mem k _)) (coord_mem k _)
+  · exact qU k _
+  · exact qU k _
+  · exact (qA k (Fin 3) 1).add_mem
+      ((qA k (Fin 3) 1).add_mem (qU k _) (qU k _)) (qU k _)
 
 @[simp]
 private theorem standardAffineTuple_zero (k : Type u) [Field k] (d : ℕ) :
     standardAffineTuple k d 0 = 1 := rfl
 
 private theorem coefficientChart_eq (k : Type u) [Field k] (i : Fin 3) :
-    coefficientChart k i = standardAffineChart k 2 ≫ (coefficientChartIso k i).hom := by
-  unfold coefficientChart standardAffineChart coefficientChartIso
+    coefficientChart k i = qy k 2 ≫ (coefficientChartIso k i).hom := by
+  unfold coefficientChart qy coefficientChartIso
   symm
   refine affineTuple_map_graded_homogeneous k 2 2 _ _ _ _ _ _ ?_
-    (coefficientChartDenominator k i) (coefficientDenominator_mem k i) ?_
+    (qf k i) (coefficientDenominator_mem k i) ?_
   · apply MvPolynomial.ringHom_ext
     · intro c
-      simp [linearGradedMap, tupleEval]
+      simp [zv, qL]
     · intro r
-      change tupleEval k 2 (standardAffineTuple k 2)
+      change qL k 2 (standardAffineTuple k 2)
         (MvPolynomial.aeval (coefficientChange k i false) (MvPolynomial.X r)) =
-        tupleEval k 2 (coefficientChartTuple k i) (MvPolynomial.X r)
+        qL k 2 (zT k i) (MvPolynomial.X r)
       rw [MvPolynomial.aeval_X]
       fin_cases i <;> fin_cases r <;>
-        simp [tupleEval, coefficientChange, coefficientChartTuple, two_mul] <;> rfl
-  · have h : tupleEval k 2 (coefficientChartTuple k i) (coefficientChartDenominator k i) = 1 := by
-      fin_cases i <;> simp [tupleEval, coefficientChartDenominator, coefficientChartTuple] <;> ring
+        simp [qL, coefficientChange, zT, two_mul] <;> rfl
+  · have h : qL k 2 (zT k i) (qf k i) = 1 := by
+      fin_cases i <;> simp [qL, qf, zT] <;> ring
     rw [h]
     exact isUnit_one
 
@@ -5050,58 +5050,58 @@ private instance coefficientChart_open (k : Type u) [Field k] (i : Fin 3) :
 
 private theorem coefficientChart_range (k : Type u) [Field k] (i : Fin 3) :
     (coefficientChart k i).opensRange =
-      Proj.basicOpen (polyGrading k (Fin 3)) (coefficientChartDenominator k i) := by
-  have h : (standardAffineChart k 2 ≫ (coefficientChartIso k i).hom).opensRange =
-      Proj.basicOpen (polyGrading k (Fin 3)) (coefficientChartDenominator k i) := by
+      Proj.basicOpen (qA k (Fin 3)) (qf k i) := by
+  have h : (qy k 2 ≫ (coefficientChartIso k i).hom).opensRange =
+      Proj.basicOpen (qA k (Fin 3)) (qf k i) := by
     unfold coefficientChartIso
     apply changedChart_range
-    change MvPolynomial.aeval (coefficientChange k i false) (coefficientChartDenominator k i) =
+    change MvPolynomial.aeval (coefficientChange k i false) (qf k i) =
       MvPolynomial.X 0
-    fin_cases i <;> simp [coefficientChange, coefficientChartDenominator] <;> ring
-  have h' : Set.range (standardAffineChart k 2 ≫ (coefficientChartIso k i).hom) =
-      (Proj.basicOpen (polyGrading k (Fin 3)) (coefficientChartDenominator k i)).carrier := congrArg (fun U => U.carrier) h
+    fin_cases i <;> simp [coefficientChange, qf] <;> ring
+  have h' : Set.range (qy k 2 ≫ (coefficientChartIso k i).hom) =
+      (Proj.basicOpen (qA k (Fin 3)) (qf k i)).carrier := congrArg (fun U => U.carrier) h
   apply SetLike.coe_injective
-  exact (congrArg (fun f : Spec (.of (pairRing k)) ⟶ (projectiveSpace k 2).left =>
+  exact (congrArg (fun f : Spec (.of (zH k)) ⟶ (projectiveSpace k 2).left =>
     Set.range f) (coefficientChart_eq k i)).trans h' 
 
 private def coefficientOpenCover (k : Type u) [Field k] : (projectiveSpace k 2).left.OpenCover :=
   Scheme.Cover.mkOfCovers (P := @IsOpenImmersion) (Fin 3)
-    (fun _ => Spec (.of (pairRing k))) (coefficientChart k) (by
+    (fun _ => Spec (.of (zH k))) (coefficientChart k) (by
       intro x
       obtain ⟨i, hi⟩ := coefficientChart_covers k x
       rw [← coefficientChart_range] at hi
       exact ⟨i, hi⟩)
 
-private def rootChartCoordinates (k : Type u) [Field k] (i : Fin 3) :
+private def qs (k : Type u) [Field k] (i : Fin 3) :
     Fin 2 → MvPolynomial (Fin 1) k :=
-  fun r => tupleEval k 1 (standardAffineTuple k 1) (rootChange k i false r)
+  fun r => qL k 1 (standardAffineTuple k 1) (rootChange k i false r)
 
 private theorem rootChartCoordinates_span (k : Type u) [Field k] (i : Fin 3) :
-    Ideal.span (Set.range (rootChartCoordinates k i)) = ⊤ := by
+    Ideal.span (Set.range (qs k i)) = ⊤ := by
   fin_cases i
-  · exact affineTuple_span_of_unit (i := 0) (by simp [rootChartCoordinates, rootChange, tupleEval])
-  · exact affineTuple_span_of_unit (i := 1) (by simp [rootChartCoordinates, rootChange, tupleEval])
-  · let I := Ideal.span (Set.range (rootChartCoordinates k 2))
-    have h0 : rootChartCoordinates k 2 0 ∈ I := Ideal.subset_span ⟨0, rfl⟩
-    have h1 : rootChartCoordinates k 2 1 ∈ I := Ideal.subset_span ⟨1, rfl⟩
+  · exact qB (i := 0) (by simp [qs, rootChange, qL])
+  · exact qB (i := 1) (by simp [qs, rootChange, qL])
+  · let I := Ideal.span (Set.range (qs k 2))
+    have h0 : qs k 2 0 ∈ I := Ideal.subset_span ⟨0, rfl⟩
+    have h1 : qs k 2 1 ∈ I := Ideal.subset_span ⟨1, rfl⟩
     exact (Ideal.eq_top_iff_one I).2 (by
-      simpa [rootChartCoordinates, rootChange, tupleEval] using I.add_mem h0 h1)
+      simpa [qs, rootChange, qL] using I.add_mem h0 h1)
 
 private theorem rootChart_eq (k : Type u) [Field k] (i : Fin 3) :
-    rootChart k i = affineTuple k 1 (rootChartCoordinates k i) (rootChartCoordinates_span k i) := by
-  unfold rootChart standardAffineChart rootChartIso
+    rootChart k i = qH k 1 (qs k i) (rootChartCoordinates_span k i) := by
+  unfold rootChart qy rootChartIso
   refine affineTuple_map_graded_homogeneous k 1 1 _ _ _ _ _ _ ?_
     (rootDenominator k i) (rootDenominator_mem k i) ?_
   · apply MvPolynomial.ringHom_ext
     · intro c
-      simp [linearGradedMap, tupleEval]
+      simp [zv, qL]
     · intro r
-      change tupleEval k 1 (standardAffineTuple k 1)
+      change qL k 1 (standardAffineTuple k 1)
         (MvPolynomial.aeval (rootChange k i false) (MvPolynomial.X r)) =
-        tupleEval k 1 (rootChartCoordinates k i) (MvPolynomial.X r)
-      simp [rootChartCoordinates, tupleEval]
-  · have h : tupleEval k 1 (rootChartCoordinates k i) (rootDenominator k i) = 1 := by
-      fin_cases i <;> simp [tupleEval, rootDenominator, rootChartCoordinates, rootChange]
+        qL k 1 (qs k i) (MvPolynomial.X r)
+      simp [qs, qL]
+  · have h : qL k 1 (qs k i) (rootDenominator k i) = 1 := by
+      fin_cases i <;> simp [qL, rootDenominator, qs, rootChange]
     rw [h]
     exact isUnit_one
 
@@ -5110,17 +5110,17 @@ private theorem rootChart_over (k : Type u) [Field k] (i : Fin 3) :
       Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin 1) k))) := by
   rw [rootChart_eq, affineTuple_over]
 
-private theorem rootChart_eval (k : Type u) [Field k] (i : Fin 3) (t : pairRing k) :
+private theorem rootChart_eval (k : Type u) [Field k] (i : Fin 3) (t : zH k) :
     Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (fun _ : Fin 1 => t)).toRingHom) ≫
-      rootChart k i = affineTuple k 1 (rootChartTuple k i t) (rootChartTuple_span k i t) := by
-  let a : MvPolynomial (Fin 1) k →ₐ[k] pairRing k := MvPolynomial.aeval (fun _ => t)
-  have h : a ∘ rootChartCoordinates k i = rootChartTuple k i t := by
+      rootChart k i = qH k 1 (qu k i t) (zF k i t) := by
+  let a : MvPolynomial (Fin 1) k →ₐ[k] zH k := MvPolynomial.aeval (fun _ => t)
+  have h : a ∘ qs k i = qu k i t := by
     funext r
     fin_cases i <;> fin_cases r <;>
-      simp [rootChartCoordinates, tupleEval, rootChange, rootChartTuple, a, Function.comp_def,
+      simp [qs, qL, rootChange, qu, a, Function.comp_def,
         show standardAffineTuple k 1 (1 : Fin 2) = MvPolynomial.X 0 from rfl]
-  have hs : Ideal.span (Set.range (a ∘ rootChartCoordinates k i)) = ⊤ :=
-    h ▸ rootChartTuple_span k i t
+  have hs : Ideal.span (Set.range (a ∘ qs k i)) = ⊤ :=
+    h ▸ zF k i t
   change Spec.map (CommRingCat.ofHom a.toRingHom) ≫ rootChart k i = _
   rw [rootChart_eq, affineTuple_natural k a 1 _ _ hs]
   exact affineTuple_congr k 1 hs _ h
@@ -5180,7 +5180,7 @@ private theorem openProductMap_range {X Y Z U V : Scheme.{u}} (f : X ⟶ Z) (g :
     exact ⟨pullback.lift A B h ⟨x, hx⟩, congrArg (fun m : W.toScheme ⟶ _ => m ⟨x, hx⟩) e⟩
 
 private def rootTensorEquiv (k : Type u) [Field k] :
-    MvPolynomial (Fin 1) k ⊗[k] MvPolynomial (Fin 1) k ≃ₐ[k] pairRing k :=
+    MvPolynomial (Fin 1) k ⊗[k] MvPolynomial (Fin 1) k ≃ₐ[k] zH k :=
   (MvPolynomial.tensorEquivSum k (Fin 1) (Fin 1) k).trans
     (MvPolynomial.renameEquiv k (finSumFinEquiv : Fin 1 ⊕ Fin 1 ≃ Fin 2))
 
@@ -5212,19 +5212,19 @@ private abbrev rootChartProduct (k : Type u) [Field k] (i : Fin 3) : Scheme.{u} 
   pullback (rootChart k i ≫ (projectiveSpace k 1).hom)
     (rootChart k i ≫ (projectiveSpace k 1).hom)
 
-private def rootChartProductMap (k : Type u) [Field k] (i : Fin 3) :
-    rootChartProduct k i ⟶ linePair k :=
+private def zj (k : Type u) [Field k] (i : Fin 3) :
+    rootChartProduct k i ⟶ qq k :=
   openProductMap (projectiveSpace k 1).hom (projectiveSpace k 1).hom (rootChart k i) (rootChart k i)
 
 private def rootChartProductIso (k : Type u) [Field k] (i : Fin 3) :
-    Spec (.of (pairRing k)) ≅ rootChartProduct k i :=
+    Spec (.of (zH k)) ≅ rootChartProduct k i :=
   Scheme.Spec.mapIso (rootTensorEquiv k).toRingEquiv.toCommRingCatIso.op ≪≫
     (pullbackSpecIso k (MvPolynomial (Fin 1) k) (MvPolynomial (Fin 1) k)).symm ≪≫
     pullback.congrHom (rootChart_over k i).symm (rootChart_over k i).symm
 
 set_option maxHeartbeats 3500000 in
 private theorem orderedChart_eq (k : Type u) [Field k] (i : Fin 3) :
-    orderedChart k i = (rootChartProductIso k i).hom ≫ rootChartProductMap k i := by
+    orderedChart k i = (rootChartProductIso k i).hom ≫ zj k i := by
   let a := rootChart k i ≫ (projectiveSpace k 1).hom
   let A := MvPolynomial (Fin 1) k
   let b := Spec.map (CommRingCat.ofHom (algebraMap k A))
@@ -5234,17 +5234,17 @@ private theorem orderedChart_eq (k : Type u) [Field k] (i : Fin 3) :
   have he₀ : e.hom ≫ pullback.fst a a = pullback.fst b b := pullback.lift_fst _ _ _
   have he₁ : e.hom ≫ pullback.snd a a = pullback.snd b b := pullback.lift_snd _ _ _
   apply pullback.hom_ext
-  · change tuplePair k _ _ _ _ ≫ pullback.fst _ _ =
-      ((T.hom ≫ P.inv ≫ e.hom) ≫ rootChartProductMap k i) ≫ pullback.fst _ _
-    have hleft : tuplePair k (rootChartTuple k i (MvPolynomial.X 0))
-        (rootChartTuple k i (MvPolynomial.X 1)) (rootChartTuple_span k i (MvPolynomial.X 0))
-        (rootChartTuple_span k i (MvPolynomial.X 1)) ≫ pullback.fst
+  · change qv k _ _ _ _ ≫ pullback.fst _ _ =
+      ((T.hom ≫ P.inv ≫ e.hom) ≫ zj k i) ≫ pullback.fst _ _
+    have hleft : qv k (qu k i (MvPolynomial.X 0))
+        (qu k i (MvPolynomial.X 1)) (zF k i (MvPolynomial.X 0))
+        (zF k i (MvPolynomial.X 1)) ≫ pullback.fst
           (projectiveSpace k 1).hom (projectiveSpace k 1).hom =
-      affineTuple k 1 (rootChartTuple k i (MvPolynomial.X 0))
-        (rootChartTuple_span k i (MvPolynomial.X 0)) := pullback.lift_fst _ _ _
+      qH k 1 (qu k i (MvPolynomial.X 0))
+        (zF k i (MvPolynomial.X 0)) := pullback.lift_fst _ _ _
     rw [hleft]
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
-    have hright : rootChartProductMap k i ≫ pullback.fst
+    have hright : zj k i ≫ pullback.fst
         (projectiveSpace k 1).hom (projectiveSpace k 1).hom = pullback.fst a a ≫ rootChart k i :=
       openProductMap_fst _ _ _ _
     rw [hright]
@@ -5254,25 +5254,25 @@ private theorem orderedChart_eq (k : Type u) [Field k] (i : Fin 3) :
     simp only [Category.assoc, reassoc_of% he₀, reassoc_of% hP]
     have h : T.hom ≫ Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeft (R := k) (S := k) (A := A) (B := A)).toRingHom) =
-        Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (fun _ : Fin 1 => (MvPolynomial.X 0 : pairRing k))).toRingHom) := by
+        Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (fun _ : Fin 1 => (MvPolynomial.X 0 : zH k))).toRingHom) := by
       rw [show T.hom = Spec.map (CommRingCat.ofHom (rootTensorEquiv k).toRingHom) from rfl,
         ← Spec.map_comp]
       change Spec.map (CommRingCat.ofHom (((rootTensorEquiv k).toAlgHom).comp
         (Algebra.TensorProduct.includeLeft (R := k) (S := k) (A := A) (B := A))).toRingHom) = _
-      exact congrArg (fun m : A →ₐ[k] pairRing k => Spec.map (CommRingCat.ofHom m.toRingHom))
+      exact congrArg (fun m : A →ₐ[k] zH k => Spec.map (CommRingCat.ofHom m.toRingHom))
         (rootTensorEquiv_left k)
     exact (rootChart_eval k i (MvPolynomial.X 0)).symm.trans ((reassoc_of% h) (rootChart k i)).symm
-  · change tuplePair k _ _ _ _ ≫ pullback.snd _ _ =
-      ((T.hom ≫ P.inv ≫ e.hom) ≫ rootChartProductMap k i) ≫ pullback.snd _ _
-    have hleft : tuplePair k (rootChartTuple k i (MvPolynomial.X 0))
-        (rootChartTuple k i (MvPolynomial.X 1)) (rootChartTuple_span k i (MvPolynomial.X 0))
-        (rootChartTuple_span k i (MvPolynomial.X 1)) ≫ pullback.snd
+  · change qv k _ _ _ _ ≫ pullback.snd _ _ =
+      ((T.hom ≫ P.inv ≫ e.hom) ≫ zj k i) ≫ pullback.snd _ _
+    have hleft : qv k (qu k i (MvPolynomial.X 0))
+        (qu k i (MvPolynomial.X 1)) (zF k i (MvPolynomial.X 0))
+        (zF k i (MvPolynomial.X 1)) ≫ pullback.snd
           (projectiveSpace k 1).hom (projectiveSpace k 1).hom =
-      affineTuple k 1 (rootChartTuple k i (MvPolynomial.X 1))
-        (rootChartTuple_span k i (MvPolynomial.X 1)) := pullback.lift_snd _ _ _
+      qH k 1 (qu k i (MvPolynomial.X 1))
+        (zF k i (MvPolynomial.X 1)) := pullback.lift_snd _ _ _
     rw [hleft]
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
-    have hright : rootChartProductMap k i ≫ pullback.snd
+    have hright : zj k i ≫ pullback.snd
         (projectiveSpace k 1).hom (projectiveSpace k 1).hom = pullback.snd a a ≫ rootChart k i :=
       openProductMap_snd _ _ _ _
     rw [hright]
@@ -5282,122 +5282,122 @@ private theorem orderedChart_eq (k : Type u) [Field k] (i : Fin 3) :
     simp only [Category.assoc, reassoc_of% he₁, reassoc_of% hP]
     have h : T.hom ≫ Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight (R := k) (A := A) (B := A)).toRingHom) =
-        Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (fun _ : Fin 1 => (MvPolynomial.X 1 : pairRing k))).toRingHom) := by
+        Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (fun _ : Fin 1 => (MvPolynomial.X 1 : zH k))).toRingHom) := by
       rw [show T.hom = Spec.map (CommRingCat.ofHom (rootTensorEquiv k).toRingHom) from rfl,
         ← Spec.map_comp]
       change Spec.map (CommRingCat.ofHom (((rootTensorEquiv k).toAlgHom).comp
         (Algebra.TensorProduct.includeRight (R := k) (A := A) (B := A))).toRingHom) = _
-      exact congrArg (fun m : A →ₐ[k] pairRing k => Spec.map (CommRingCat.ofHom m.toRingHom))
+      exact congrArg (fun m : A →ₐ[k] zH k => Spec.map (CommRingCat.ofHom m.toRingHom))
         (rootTensorEquiv_right k)
     exact (rootChart_eval k i (MvPolynomial.X 1)).symm.trans ((reassoc_of% h) (rootChart k i)).symm
 
 private instance orderedChart_open (k : Type u) [Field k] (i : Fin 3) :
     IsOpenImmersion (orderedChart k i) := by
   rw [orderedChart_eq]
-  letI : IsOpenImmersion (rootChartProductMap k i) := openProductMap_open _ _ _ _
+  letI : IsOpenImmersion (zj k i) := openProductMap_open _ _ _ _
   exact IsOpenImmersion.comp _ _
 
 private theorem orderedChart_range (k : Type u) [Field k] (i : Fin 3) :
     (orderedChart k i).opensRange =
-      (pullback.fst _ _ : linePair k ⟶ _) ⁻¹ᵁ (rootChart k i).opensRange ⊓
-      (pullback.snd _ _ : linePair k ⟶ _) ⁻¹ᵁ (rootChart k i).opensRange := by
-  letI : IsOpenImmersion (rootChartProductMap k i) :=
+      (pullback.fst _ _ : qq k ⟶ _) ⁻¹ᵁ (rootChart k i).opensRange ⊓
+      (pullback.snd _ _ : qq k ⟶ _) ⁻¹ᵁ (rootChart k i).opensRange := by
+  letI : IsOpenImmersion (zj k i) :=
     openProductMap_open _ _ _ _
-  have h : ((rootChartProductIso k i).hom ≫ rootChartProductMap k i).opensRange =
-      (rootChartProductMap k i).opensRange := Scheme.Hom.opensRange_comp_of_isIso _ _
-  have h' : (rootChartProductMap k i).opensRange = _ := openProductMap_range _ _ _ _
+  have h : ((rootChartProductIso k i).hom ≫ zj k i).opensRange =
+      (zj k i).opensRange := Scheme.Hom.opensRange_comp_of_isIso _ _
+  have h' : (zj k i).opensRange = _ := openProductMap_range _ _ _ _
   apply SetLike.coe_injective
-  exact (congrArg (fun f : Spec (.of (pairRing k)) ⟶ linePair k => Set.range f)
+  exact (congrArg (fun f : Spec (.of (zH k)) ⟶ qq k => Set.range f)
     (orderedChart_eq k i)).trans (congrArg (fun U => U.carrier) (h.trans h'))
 
 private theorem pairDenominator_eval (k : Type u) [Field k] {R : Type u} [CommRing R] [Algebra k R]
     (x y : Fin 2 → R) (i : Fin 3) :
-    tupleEval k 2 (pairCoefficients x y) (coefficientChartDenominator k i) =
-      tupleEval k 1 x (rootDenominator k i) * tupleEval k 1 y (rootDenominator k i) := by
-  fin_cases i <;> simp [tupleEval, pairCoefficients, coefficientChartDenominator, rootDenominator] <;> ring
+    qL k 2 (qN x y) (qf k i) =
+      qL k 1 x (rootDenominator k i) * qL k 1 y (rootDenominator k i) := by
+  fin_cases i <;> simp [qL, qN, qf, rootDenominator] <;> ring
 
-private theorem tuples_cover_linePair (k : Type u) [Field k] (z : linePair k) :
+private theorem tuples_cover_linePair (k : Type u) [Field k] (z : qq k) :
     ∃ (R : Type u) (hR : CommRing R), letI := hR;
       ∃ (hAlg : Algebra k R), letI := hAlg;
       ∃ (x y : Fin 2 → R) (hx : Ideal.span (Set.range x) = ⊤) (hy : Ideal.span (Set.range y) = ⊤)
-      (w : Spec (.of R)), tuplePair k x y hx hy w = z := by
-  let U := linePairCover k
+      (w : Spec (.of R)), qv k x y hx hy w = z := by
+  let U := qR k
   let ij : Fin 2 × Fin 2 := U.idx z
   obtain ⟨w, hw⟩ := U.covers z
-  letI := coordAlgebra k ij.1
-  letI := coordAlgebra k ij.2
-  let R := coordAway k ij.1 ⊗[k] coordAway k ij.2
+  letI := zA k ij.1
+  letI := zA k ij.2
+  let R := qI k ij.1 ⊗[k] qI k ij.2
   let e := pairChartIso k ij.1 ij.2
   let m := e.inv
-  have hm : m ≫ U.f ij ≫ (linePairOver k).hom =
+  have hm : m ≫ U.f ij ≫ (zR k).hom =
       Spec.map (CommRingCat.ofHom (algebraMap k R)) := by
     have h := pairChartIso_over k ij.1 ij.2
     exact (congrArg (fun g => m ≫ g) h.symm).trans (e.inv_hom_id_assoc _)
   let P := pairChartPresentation k ij.1 ij.2 m hm
-  let x := chartTuple k 1 ij.1 P.f
-  let y := chartTuple k 1 ij.2 P.g
+  let x := zZ k 1 ij.1 P.f
+  let y := zZ k 1 ij.2 P.g
   have hx : Ideal.span (Set.range x) = ⊤ :=
-    affineTuple_span_of_unit (i := ij.1) (by
-      change IsUnit (chartTuple k 1 ij.1 P.f ij.1)
+    qB (i := ij.1) (by
+      change IsUnit (zZ k 1 ij.1 P.f ij.1)
       exact (chartTuple_one k 1 ij.1 P.f).symm ▸ (isUnit_one : IsUnit (1 : R)))
   have hy : Ideal.span (Set.range y) = ⊤ :=
-    affineTuple_span_of_unit (i := ij.2) (by
-      change IsUnit (chartTuple k 1 ij.2 P.g ij.2)
+    qB (i := ij.2) (by
+      change IsUnit (zZ k 1 ij.2 P.g ij.2)
       exact (chartTuple_one k 1 ij.2 P.g).symm ▸ (isUnit_one : IsUnit (1 : R)))
-  have hl : m ≫ U.f ij = tuplePair k x y hx hy := by
+  have hl : m ≫ U.f ij = qv k x y hx hy := by
     apply pullback.hom_ext
     · exact (Category.assoc _ _ _).trans (P.left_eq.trans
         ((chartTuple_map k 1 ij.1 P.f P.hf).symm.trans (pullback.lift_fst _ _ _).symm))
     · exact (Category.assoc _ _ _).trans (P.right_eq.trans
         ((chartTuple_map k 1 ij.2 P.g P.hg).symm.trans (pullback.lift_snd _ _ _).symm))
   refine ⟨R, inferInstance, inferInstance, x, y, hx, hy, e.hom w, ?_⟩
-  change (e.hom ≫ tuplePair k x y hx hy) w = z
-  exact (congrArg (fun f : U.X ij ⟶ linePair k => f w)
+  change (e.hom ≫ qv k x y hx hy) w = z
+  exact (congrArg (fun f : U.X ij ⟶ qq k => f w)
     ((congrArg (e.hom ≫ ·) hl.symm).trans (e.hom_inv_id_assoc (U.f ij)))).trans hw
 
 set_option maxHeartbeats 1200000 in
 private theorem orderedChart_preimage (k : Type u) [Field k] (i : Fin 3) :
-    linePairQuotient k ⁻¹ᵁ (coefficientChart k i).opensRange = (orderedChart k i).opensRange := by
+    qK k ⁻¹ᵁ (coefficientChart k i).opensRange = (orderedChart k i).opensRange := by
   rw [coefficientChart_range, orderedChart_range, rootChart_range]
   apply SetLike.ext
   intro z
   obtain ⟨R, hR, hAlg, x, y, hx, hy, w, rfl⟩ := tuples_cover_linePair k z
   letI := hR
   letI := hAlg
-  let t := tuplePair k x y hx hy
-  let U := Proj.basicOpen (polyGrading k (Fin 3)) (coefficientChartDenominator k i)
-  let V := Proj.basicOpen (polyGrading k (Fin 2)) (rootDenominator k i)
-  let L : linePair k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
-  let M : linePair k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
-  change w ∈ (t ≫ linePairQuotient k) ⁻¹ᵁ U ↔ w ∈ (t ≫ L) ⁻¹ᵁ V ⊓ (t ≫ M) ⁻¹ᵁ V
-  have hf : t ≫ L = affineTuple k 1 x hx := pullback.lift_fst _ _ _
-  have hg : t ≫ M = affineTuple k 1 y hy := pullback.lift_snd _ _ _
-  rw [linePairQuotient_eval k x y hx hy (pairCoefficients_span_general x y hx hy), hf, hg]
+  let t := qv k x y hx hy
+  let U := Proj.basicOpen (qA k (Fin 3)) (qf k i)
+  let V := Proj.basicOpen (qA k (Fin 2)) (rootDenominator k i)
+  let L : qq k ⟶ (projectiveSpace k 1).left := pullback.fst _ _
+  let M : qq k ⟶ (projectiveSpace k 1).left := pullback.snd _ _
+  change w ∈ (t ≫ qK k) ⁻¹ᵁ U ↔ w ∈ (t ≫ L) ⁻¹ᵁ V ⊓ (t ≫ M) ⁻¹ᵁ V
+  have hf : t ≫ L = qH k 1 x hx := pullback.lift_fst _ _ _
+  have hg : t ≫ M = qH k 1 y hy := pullback.lift_snd _ _ _
+  rw [linePairQuotient_eval k x y hx hy (zJ x y hx hy), hf, hg]
   unfold U V
-  rw [affineTuple_preimage_homogeneous k 2 _ _ Nat.zero_lt_one (coefficientDenominator_mem k i),
-    affineTuple_preimage_homogeneous k 1 _ _ Nat.zero_lt_one (rootDenominator_mem k i),
-    affineTuple_preimage_homogeneous k 1 _ _ Nat.zero_lt_one (rootDenominator_mem k i),
+  rw [zo k 2 _ _ Nat.zero_lt_one (coefficientDenominator_mem k i),
+    zo k 1 _ _ Nat.zero_lt_one (rootDenominator_mem k i),
+    zo k 1 _ _ Nat.zero_lt_one (rootDenominator_mem k i),
     pairDenominator_eval, PrimeSpectrum.basicOpen_mul]
   rfl
 
 private theorem orderedChart_swap (k : Type u) [Field k] (i : Fin 3) :
-    Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) ≫ orderedChart k i =
-      orderedChart k i ≫ linePairSwap k := by
-  let x := rootChartTuple k i (MvPolynomial.X 0)
-  let y := rootChartTuple k i (MvPolynomial.X 1)
-  let hx := rootChartTuple_span k i (MvPolynomial.X 0)
-  let hy := rootChartTuple_span k i (MvPolynomial.X 1)
-  have ex : (swapOrdered k) ∘ x = y := by
+    Spec.map (CommRingCat.ofHom (zg k).toRingHom) ≫ orderedChart k i =
+      orderedChart k i ≫ zW k := by
+  let x := qu k i (MvPolynomial.X 0)
+  let y := qu k i (MvPolynomial.X 1)
+  let hx := zF k i (MvPolynomial.X 0)
+  let hy := zF k i (MvPolynomial.X 1)
+  have ex : (zg k) ∘ x = y := by
     funext r
-    fin_cases i <;> fin_cases r <;> simp [swapOrdered, x, y, rootChartTuple]
-  have ey : (swapOrdered k) ∘ y = x := by
+    fin_cases i <;> fin_cases r <;> simp [zg, x, y, qu]
+  have ey : (zg k) ∘ y = x := by
     funext r
-    fin_cases i <;> fin_cases r <;> simp [swapOrdered, x, y, rootChartTuple]
-  have hx' : Ideal.span (Set.range ((swapOrdered k) ∘ x)) = ⊤ := ex ▸ hy
-  have hy' : Ideal.span (Set.range ((swapOrdered k) ∘ y)) = ⊤ := ey ▸ hx
-  change Spec.map (CommRingCat.ofHom (swapOrdered k).toRingHom) ≫ tuplePair k x y hx hy =
-    tuplePair k x y hx hy ≫ linePairSwap k
-  rw [tuplePair_natural k (swapOrdered k) _ _ _ _ hx' hy', linePairSwap_tuple]
+    fin_cases i <;> fin_cases r <;> simp [zg, x, y, qu]
+  have hx' : Ideal.span (Set.range ((zg k) ∘ x)) = ⊤ := ex ▸ hy
+  have hy' : Ideal.span (Set.range ((zg k) ∘ y)) = ⊤ := ey ▸ hx
+  change Spec.map (CommRingCat.ofHom (zg k).toRingHom) ≫ qv k x y hx hy =
+    qv k x y hx hy ≫ zW k
+  rw [tuplePair_natural k (zg k) _ _ _ _ hx' hy', linePairSwap_tuple]
   apply pullback.hom_ext
   · exact (pullback.lift_fst _ _ _).trans ((affineTuple_congr k 1 hx' hy ex).trans
       (pullback.lift_fst _ _ _).symm)
@@ -5405,13 +5405,13 @@ private theorem orderedChart_swap (k : Type u) [Field k] (i : Fin 3) :
       (pullback.lift_snd _ _ _).symm)
 
 private theorem orderedChart_pullback (k : Type u) [Field k] (i : Fin 3) :
-    IsPullback (orderedChart k i) (Spec.map (CommRingCat.ofHom (sumProduct k).toRingHom))
-      (linePairQuotient k) (coefficientChart k i) :=
+    IsPullback (orderedChart k i) (Spec.map (CommRingCat.ofHom (zX k).toRingHom))
+      (qK k) (coefficientChart k i) :=
   (IsOpenImmersion.isPullback _ _ _ _ (orderedChart_quotient k i) (orderedChart_preimage k i)).flip
 
 private theorem linePairQuotient_universal (k : Type u) [Field k]
-    (T : Scheme.{u}) (f : linePair k ⟶ T) (hf : linePairSwap k ≫ f = f) :
-    ∃! g : (projectiveSpace k 2).left ⟶ T, linePairQuotient k ≫ g = f := by
+    (T : Scheme.{u}) (f : qq k ⟶ T) (hf : zW k ≫ f = f) :
+    ∃! g : (projectiveSpace k 2).left ⟶ T, qK k ≫ g = f := by
   let U := coefficientOpenCover k
   let e (i : Fin 3) := (orderedChart_pullback k i).isoPullback
   refine linePair_descend_of_local_squares k U e (fun _ => Iso.refl _) ?_ ?_ f hf
@@ -5422,27 +5422,27 @@ private theorem linePairQuotient_universal (k : Type u) [Field k]
     let j : Fin 3 := i
     have h := (orderedChart_pullback k j).isoPullback_hom_fst
     exact (congrArg (_ ≫ ·) h).trans ((orderedChart_swap k j).trans
-      ((congrArg (· ≫ linePairSwap k) h.symm).trans (Category.assoc _ _ _)))
+      ((congrArg (· ≫ zW k) h.symm).trans (Category.assoc _ _ _)))
 
 section
 
 open scoped Polynomial
 
 private def comparisonNat (k : Type u) [Field k]
-    (s : (PowerSeries k)[X] →ₐ[k] branchRing k)
-    (stage : ∀ n, (seriesQuotient k n)[X] →+* bivariateStage k n)
-    (hs : ∀ n, (stage n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp s.toRingHom)) :
-    bivariateAdicDiagram k ⟶ directionalDiagram k where
-  app n := relativeLinePolynomialPoint k (directionalComparison k s stage hs n)
+    (s : (PowerSeries k)[X] →ₐ[k] qt k)
+    (stage : ∀ n, (qE k n)[X] →+* zf k n)
+    (hs : ∀ n, (stage n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp s.toRingHom)) :
+    bivariateAdicDiagram k ⟶ qD k where
+  app n := qC k (directionalComparison k s stage hs n)
   naturality m n a := by
     let f := (Ideal.Quotient.factorPow (MvPolynomial.idealOfVars (Option Unit) k)
       (Nat.succ_le_succ a.le))
-    let F : bivariateStage k n →ₐ[k] bivariateStage k m := ⟨f, fun _ => rfl⟩
-    change Spec.map (CommRingCat.ofHom F.toRingHom) ≫ relativeLinePolynomialPoint k _ =
-      relativeLinePolynomialPoint k _ ≫ relativeLineMap k (seriesChange k a.le)
-    rw [relativeLinePolynomialPoint_comp, relativeLinePolynomialPoint_changeBase]
-    apply congrArg (relativeLinePolynomialPoint k)
+    let F : zf k n →ₐ[k] zf k m := ⟨f, fun _ => rfl⟩
+    change Spec.map (CommRingCat.ofHom F.toRingHom) ≫ qC k _ =
+      qC k _ ≫ qG k (seriesChange k a.le)
+    rw [zK, zm]
+    apply congrArg (qC k)
     apply AlgHom.ext
     intro x
     exact DFunLike.congr_fun (bivariateStage_natural k s.toRingHom stage hs a.le) x
@@ -5454,95 +5454,95 @@ private def rightComparison (k : Type u) [Field k] :=
   comparisonNat k (orderedSecondAlg k) (bivariateSecondStage k) (bivariateSecondStage_factor k)
 
 private def leftBranch (k : Type u) [Field k] :=
-  relativeLinePolynomialPoint k (A := PowerSeries k) (R := branchRing k) (orderedFirstAlg k)
+  qC k (A := PowerSeries k) (R := qt k) (orderedFirstAlg k)
 
 private def rightBranch (k : Type u) [Field k] :=
-  relativeLinePolynomialPoint k (A := PowerSeries k) (R := branchRing k) (orderedSecondAlg k)
+  qC k (A := PowerSeries k) (R := qt k) (orderedSecondAlg k)
 
-private def directionalQuotient (k : Type u) [Field k] :
-    (directionalCocone k).pt ⟶ (projectiveSpace k 2).left :=
-  directionalPair k (PowerSeries.X : PowerSeries k) ≫ linePairQuotient k
+private def zu (k : Type u) [Field k] :
+    (qP k).pt ⟶ (projectiveSpace k 2).left :=
+  qx k (PowerSeries.X : PowerSeries k) ≫ qK k
 
 private def directionalQuotientLegs (k : Type u) [Field k] :
-    directionalDiagram k ⟶ (Functor.const ℕ).obj (projectiveSpace k 2).left :=
-  directionalPairLegs k ≫ (Functor.const ℕ).map (linePairQuotient k)
+    qD k ⟶ (Functor.const ℕ).obj (projectiveSpace k 2).left :=
+  directionalPairLegs k ≫ (Functor.const ℕ).map (qK k)
 
 private theorem directionalQuotientLegs_fac (k : Type u) [Field k] (n : ℕ) :
-    (directionalCocone k).ι.app n ≫ directionalQuotient k = (directionalQuotientLegs k).app n := by
-  exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ linePairQuotient k) (directionalPairLegs_comp k n))
+    (qP k).ι.app n ≫ zu k = (directionalQuotientLegs k).app n := by
+  exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ qK k) (directionalPairLegs_comp k n))
 
 private theorem relativeLinePolynomialPoint_pair (k : Type u) [Field k] {A R : Type u}
     [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
     (f : A[X] →ₐ[k] R) (t : A) :
-    relativeLinePolynomialPoint k f ≫ directionalPair k t =
-      tuplePair k (![1, f Polynomial.X] : Fin 2 → R)
+    qC k f ≫ qx k t =
+      qv k (![1, f Polynomial.X] : Fin 2 → R)
         (![1, f (Polynomial.C t)] : Fin 2 → R)
-        (affineTuple_span_of_unit (i := 0) isUnit_one)
-        (affineTuple_span_of_unit (i := 0) isUnit_one) := by
+        (qB (i := 0) isUnit_one)
+        (qB (i := 0) isUnit_one) := by
   let a := f.comp (IsScalarTower.toAlgHom k A A[X])
   apply pullback.hom_ext
-  · change (_ ≫ directionalPair k t) ≫ pullback.fst _ _ = _
+  · change (_ ≫ qx k t) ≫ pullback.fst _ _ = _
     refine (Category.assoc _ _ _).trans ?_
     exact (congrArg (_ ≫ ·) (pullback.lift_fst _ _ _)).trans
       ((pullback.lift_fst _ _ _).trans (pullback.lift_fst _ _ _).symm)
-  · change (_ ≫ directionalPair k t) ≫ pullback.snd _ _ = _
+  · change (_ ≫ qx k t) ≫ pullback.snd _ _ = _
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (_ ≫ ·) (pullback.lift_snd _ _ _)).trans ?_
     rw [← Category.assoc]
-    have h : relativeLinePolynomialPoint k f ≫
-        (pullback.snd _ _ : relativeLine k A ⟶ Spec (.of A)) =
+    have h : qC k f ≫
+        (pullback.snd _ _ : zQ k A ⟶ Spec (.of A)) =
         Spec.map (CommRingCat.ofHom a.toRingHom) := pullback.lift_snd _ _ _
     rw [h, algebraicPoint_natural]
     exact (pullback.lift_snd _ _ _).symm
 
 private theorem branchQuotient_left (k : Type u) [Field k] :
-    leftBranch k ≫ directionalQuotient k = branchTupleMap k := by
-  let s : branchRing k := (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k)
-  let t : branchRing k := (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k)
-  change (relativeLinePolynomialPoint k (A := PowerSeries k) (R := branchRing k) (orderedFirstAlg k)) ≫ directionalPair k PowerSeries.X ≫ _ = _
+    leftBranch k ≫ zu k = branchTupleMap k := by
+  let s : qt k := (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k)
+  let t : qt k := (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k)
+  change (qC k (A := PowerSeries k) (R := qt k) (orderedFirstAlg k)) ≫ qx k PowerSeries.X ≫ _ = _
   refine (Category.assoc _ _ _).symm.trans ?_
   rw [relativeLinePolynomialPoint_pair]
   have hs : orderedFirstAlg k Polynomial.X = s := by
-    change orderedFirst k Polynomial.X = _
-    simp [orderedFirst, s]
+    change qX k Polynomial.X = _
+    simp [qX, s]
   have ht : orderedFirstAlg k (Polynomial.C PowerSeries.X) = t := by
-    change orderedFirst k (Polynomial.C PowerSeries.X) = _
-    simp [orderedFirst, t, Algebra.TensorProduct.includeRight_apply]
+    change qX k (Polynomial.C PowerSeries.X) = _
+    simp [qX, t, Algebra.TensorProduct.includeRight_apply]
   refine (linePairQuotient_eval k _ _
-    (affineTuple_span_of_unit (i := 0) isUnit_one)
-    (affineTuple_span_of_unit (i := 0) isUnit_one)
-    (pairCoefficients_span_general _ _ (affineTuple_span_of_unit (i := 0) isUnit_one)
-      (affineTuple_span_of_unit (i := 0) isUnit_one))).trans ?_
+    (qB (i := 0) isUnit_one)
+    (qB (i := 0) isUnit_one)
+    (zJ _ _ (qB (i := 0) isUnit_one)
+      (qB (i := 0) isUnit_one))).trans ?_
   apply affineTuple_congr
   funext i
-  fin_cases i <;> simp [pairCoefficients, branchTuple, hs, ht, s, t, add_comm, mul_comm]
+  fin_cases i <;> simp [qN, branchTuple, hs, ht, s, t, add_comm, mul_comm]
 
 private theorem branchQuotient_right (k : Type u) [Field k] :
-    rightBranch k ≫ directionalQuotient k = branchTupleMap k := by
-  let s : branchRing k := (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k)
-  let t : branchRing k := (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k)
-  change (relativeLinePolynomialPoint k (A := PowerSeries k) (R := branchRing k) (orderedSecondAlg k)) ≫ directionalPair k PowerSeries.X ≫ _ = _
+    rightBranch k ≫ zu k = branchTupleMap k := by
+  let s : qt k := (PowerSeries.X : PowerSeries k) ⊗ₜ[k] (1 : PowerSeries k)
+  let t : qt k := (1 : PowerSeries k) ⊗ₜ[k] (PowerSeries.X : PowerSeries k)
+  change (qC k (A := PowerSeries k) (R := qt k) (orderedSecondAlg k)) ≫ qx k PowerSeries.X ≫ _ = _
   refine (Category.assoc _ _ _).symm.trans ?_
   rw [relativeLinePolynomialPoint_pair]
   have hs : orderedSecondAlg k (Polynomial.C PowerSeries.X) = s := by
-    change orderedSecond k (Polynomial.C PowerSeries.X) = _
-    simp [orderedSecond, s]
+    change qi k (Polynomial.C PowerSeries.X) = _
+    simp [qi, s]
   have ht : orderedSecondAlg k Polynomial.X = t := by
-    change orderedSecond k Polynomial.X = _
-    simp [orderedSecond, t]
+    change qi k Polynomial.X = _
+    simp [qi, t]
   refine (linePairQuotient_eval k _ _
-    (affineTuple_span_of_unit (i := 0) isUnit_one)
-    (affineTuple_span_of_unit (i := 0) isUnit_one)
-    (pairCoefficients_span_general _ _ (affineTuple_span_of_unit (i := 0) isUnit_one)
-      (affineTuple_span_of_unit (i := 0) isUnit_one))).trans ?_
+    (qB (i := 0) isUnit_one)
+    (qB (i := 0) isUnit_one)
+    (zJ _ _ (qB (i := 0) isUnit_one)
+      (qB (i := 0) isUnit_one))).trans ?_
   apply affineTuple_congr
   funext i
-  fin_cases i <;> simp [pairCoefficients, branchTuple, hs, ht, s, t, add_comm, mul_comm]
+  fin_cases i <;> simp [qN, branchTuple, hs, ht, s, t, add_comm, mul_comm]
 
 private theorem relativeLineMap_pullback (k : Type u) [Field k]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
     (f : A →ₐ[k] B) :
-    IsPullback (relativeLineMap k f)
+    IsPullback (qG k f)
       (pullback.snd (projectiveSpace k 1).hom (Spec.map (CommRingCat.ofHom (algebraMap k B))))
       (pullback.snd (projectiveSpace k 1).hom (Spec.map (CommRingCat.ofHom (algebraMap k A))))
       (Spec.map (CommRingCat.ofHom f.toRingHom)) := by
@@ -5553,16 +5553,16 @@ private theorem relativeLineMap_pullback (k : Type u) [Field k]
   have hb : g ≫ a = b := by
     rw [← Spec.map_comp]
     exact congrArg Spec.map (CommRingCat.hom_ext f.comp_algebraMap)
-  have hf : relativeLineMap k f ≫ pullback.fst c a = pullback.fst c b :=
+  have hf : qG k f ≫ pullback.fst c a = pullback.fst c b :=
     pullback.lift_fst _ _ _
-  have hs : relativeLineMap k f ≫ pullback.snd c a = pullback.snd c b ≫ g :=
+  have hs : qG k f ≫ pullback.snd c a = pullback.snd c b ≫ g :=
     pullback.lift_snd _ _ _
   exact IsPullback.of_right (hf.symm ▸ hb.symm ▸ IsPullback.of_hasPullback c b) hs
     (IsPullback.of_hasPullback c a)
 
 private theorem relativeLineMap_closed (k : Type u) [Field k]
     {A B : Type u} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
-    (f : A →ₐ[k] B) (hf : Function.Surjective f) : IsClosedImmersion (relativeLineMap k f) :=
+    (f : A →ₐ[k] B) (hf : Function.Surjective f) : IsClosedImmersion (qG k f) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsClosedImmersion)
     (relativeLineMap_pullback k f).flip
     (IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom f.toRingHom) hf)
@@ -5575,9 +5575,9 @@ private theorem seriesChange_surjective (k : Type u) [Field k] {m n : ℕ} (h : 
 
 private theorem seriesChangeZero_ker (k : Type u) [Field k] (n : ℕ) :
     RingHom.ker (seriesChange k (Nat.zero_le n)).toRingHom =
-      Ideal.span {seriesReduce k n PowerSeries.X} := by
+      Ideal.span {qZ k n PowerSeries.X} := by
   change RingHom.ker (Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.succ_le_succ (Nat.zero_le n)) :
-      seriesIdeal k ^ (n + 1) ≤ seriesIdeal k ^ (0 + 1))) = _
+      zh k ^ (n + 1) ≤ zh k ^ (0 + 1))) = _
   rw [Ideal.Quotient.factor_ker, pow_one]
   change Ideal.map (Ideal.Quotient.mk _) (Ideal.span {PowerSeries.X}) = _
   rw [Ideal.map_span, Set.image_singleton]
@@ -5647,21 +5647,21 @@ private theorem specMap_ker_appTop {A B : CommRingCat.{u}} (p : A ⟶ B) :
     ← CommRingCat.hom_comp, ← CommRingCat.hom_comp, Scheme.ΓSpecIso_naturality]
 
 private theorem directionalStage_closed (k : Type u) [Field k] (n : ℕ) :
-    IsClosedImmersion ((directionalDiagram k).map (homOfLE (Nat.zero_le n))) :=
+    IsClosedImmersion ((qD k).map (homOfLE (Nat.zero_le n))) :=
   relativeLineMap_closed k _ (seriesChange_surjective k _)
 
 private theorem directionalStage_kernel (k : Type u) [Field k] (n : ℕ) :
-    ((directionalDiagram k).map (homOfLE (Nat.zero_le n))).ker ^ (n + 1) = ⊥ := by
+    ((qD k).map (homOfLE (Nat.zero_le n))).ker ^ (n + 1) = ⊥ := by
   with_unfolding_all
     let f := seriesChange k (Nat.zero_le n)
     let p := CommRingCat.ofHom f.toRingHom
     let e := Spec.map p
     letI : IsClosedImmersion e := IsClosedImmersion.spec_of_surjective p (seriesChange_surjective k (Nat.zero_le n))
-    let t := (pullback.snd _ _ : relativeLine k (seriesQuotient k n) ⟶ Spec (.of (seriesQuotient k n)))
+    let t := (pullback.snd _ _ : zQ k (qE k n) ⟶ Spec (.of (qE k n)))
     letI : QuasiCompact t := by
       letI : IsProper (projectiveSpace k 1).hom := projectiveSpace_proper k 1
       exact inferInstanceAs (QuasiCompact (pullback.snd (projectiveSpace k 1).hom
-        (Spec.map (CommRingCat.ofHom (algebraMap k (seriesQuotient k n))))))
+        (Spec.map (CommRingCat.ofHom (algebraMap k (qE k n))))))
     have h : (RingHom.ker p.hom) ^ (n + 1) = ⊥ := by
       change (RingHom.ker f.toRingHom) ^ (n + 1) = ⊥
       rw [seriesChangeZero_ker, Ideal.span_singleton_pow, seriesReduce_X_nilpotent, Ideal.span_singleton_zero]
@@ -5675,122 +5675,122 @@ private theorem directionalStage_kernel (k : Type u) [Field k] (n : ℕ) :
       exact le_antisymm ((Ideal.le_comap_pow (K := RingHom.ker p.hom) (Scheme.ΓSpecIso _).hom.hom (n + 1)).trans (by
         rw [h, ← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp
           (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso _).hom).1])) bot_le
-    have heq : (relativeLineMap k f).ker = (pullback.fst t e).ker := by
-      let hP : IsPullback (relativeLineMap k f) (pullback.snd
-        (projectiveSpace k 1).hom (Spec.map (CommRingCat.ofHom (algebraMap k (seriesQuotient k 0)))))
+    have heq : (qG k f).ker = (pullback.fst t e).ker := by
+      let hP : IsPullback (qG k f) (pullback.snd
+        (projectiveSpace k 1).hom (Spec.map (CommRingCat.ofHom (algebraMap k (qE k 0)))))
         t e := relativeLineMap_pullback k f
       exact (congrArg Scheme.Hom.ker hP.isoPullback_hom_fst.symm).trans
         (Scheme.Hom.ker_comp_of_isIso hP.isoPullback.hom _)
-    change (relativeLineMap k f).ker ^ (n + 1) = ⊥
+    change (qG k f).ker ^ (n + 1) = ⊥
     rw [heq]
     exact nilpotent_ker_fst t e _ he
 
 private theorem directionalQuotientLegs_quasiCompact (k : Type u) [Field k] (n : ℕ) :
     QuasiCompact ((directionalQuotientLegs k).app n) := by
   with_unfolding_all
-    let t := (pullback.snd _ _ : relativeLine k (seriesQuotient k n) ⟶ Spec (.of (seriesQuotient k n)))
+    let t := (pullback.snd _ _ : zQ k (qE k n) ⟶ Spec (.of (qE k n)))
     letI : IsProper (projectiveSpace k 1).hom := projectiveSpace_proper k 1
     letI : IsProper (projectiveSpace k 2).hom := projectiveSpace_proper k 2
     letI : QuasiCompact t := inferInstanceAs (QuasiCompact (pullback.snd (projectiveSpace k 1).hom
-        (Spec.map (CommRingCat.ofHom (algebraMap k (seriesQuotient k n))))))
-    letI : CompactSpace (relativeLine k (seriesQuotient k n)) := QuasiCompact.compactSpace_of_compactSpace t
-    letI : CompactSpace ((directionalDiagram k).obj n) := inferInstanceAs (CompactSpace (relativeLine k (seriesQuotient k n)))
+        (Spec.map (CommRingCat.ofHom (algebraMap k (qE k n))))))
+    letI : CompactSpace (zQ k (qE k n)) := QuasiCompact.compactSpace_of_compactSpace t
+    letI : CompactSpace ((qD k).obj n) := inferInstanceAs (CompactSpace (zQ k (qE k n)))
     exact QuasiCompact.of_comp ((directionalQuotientLegs k).app n) (projectiveSpace k 2).hom
 
 private theorem directionalQuotient_zero (k : Type u) [Field k] :
-    (directionalQuotientLegs k).app 0 = (directionalZeroIso k).hom ≫ projectiveLineInPlane k := by
+    (directionalQuotientLegs k).app 0 = (qM k).hom ≫ qV k := by
   with_unfolding_all
-    have hzero : seriesReduce k 0 PowerSeries.X = 0 := by
+    have hzero : qZ k 0 PowerSeries.X = 0 := by
       simpa using seriesReduce_X_nilpotent k 0
     have hpair : (directionalPairLegs k).app 0 =
-        (directionalZeroIso k).hom ≫ appendZeroOnLine k := by
-      change directionalPair k (seriesReduce k 0 PowerSeries.X) =
-        (directionalZeroIso k).hom ≫ appendZeroOnLine k
+        (qM k).hom ≫ appendZeroOnLine k := by
+      change qx k (qZ k 0 PowerSeries.X) =
+        (qM k).hom ≫ appendZeroOnLine k
       rw [hzero]
       let c := (projectiveSpace k 1).hom
-      let a := Spec.map (CommRingCat.ofHom (algebraMap k (seriesQuotient k 0)))
-      let e := (directionalZeroIso k).hom
+      let a := Spec.map (CommRingCat.ofHom (algebraMap k (qE k 0)))
+      let e := (qM k).hom
       have hp : e = pullback.fst c a := by
-        change relativeLineMap k (seriesQuotientZero k).symm.toAlgHom ≫ pullback.fst _ _ = _
+        change qG k (ql k).symm.toAlgHom ≫ pullback.fst _ _ = _
         exact pullback.lift_fst _ _ _
       let b := appendZeroOnLine k
       have hb₁ : b ≫ pullback.fst c c = 𝟙 _ := pullback.lift_fst _ _ _
-      have hb₂ : b ≫ pullback.snd c c = c ≫ (projectiveLine_zero k).left := pullback.lift_snd _ _ _
-      have hd₁ : directionalPair k (0 : seriesQuotient k 0) ≫ pullback.fst c c =
+      have hb₂ : b ≫ pullback.snd c c = c ≫ (zG k).left := pullback.lift_snd _ _ _
+      have hd₁ : qx k (0 : qE k 0) ≫ pullback.fst c c =
           pullback.fst c a := pullback.lift_fst _ _ _
-      have hd₂ : directionalPair k (0 : seriesQuotient k 0) ≫ pullback.snd c c =
-          pullback.snd c a ≫ algebraicPoint k (0 : seriesQuotient k 0) := pullback.lift_snd _ _ _
+      have hd₂ : qx k (0 : qE k 0) ≫ pullback.snd c c =
+          pullback.snd c a ≫ zC k (0 : qE k 0) := pullback.lift_snd _ _ _
       apply pullback.hom_ext
-      · change directionalPair k (0 : seriesQuotient k 0) ≫ pullback.fst c c =
+      · change qx k (0 : qE k 0) ≫ pullback.fst c c =
           (e ≫ b) ≫ pullback.fst c c
         exact hd₁.trans (hp.symm.trans ((Category.comp_id e).symm.trans
           ((congrArg (e ≫ ·) hb₁.symm).trans (Category.assoc e b (pullback.fst c c)).symm)))
-      · change directionalPair k (0 : seriesQuotient k 0) ≫ pullback.snd c c =
+      · change qx k (0 : qE k 0) ≫ pullback.snd c c =
           (e ≫ b) ≫ pullback.snd c c
-        have ha := algebraicPoint_natural k (0 : k) (Algebra.ofId k (seriesQuotient k 0))
+        have ha := algebraicPoint_natural k (0 : k) (Algebra.ofId k (qE k 0))
         rw [map_zero] at ha
         have hq : pullback.fst c a ≫ c = pullback.snd c a ≫ a := pullback.condition
-        have heq : pullback.snd c a ≫ algebraicPoint k (0 : seriesQuotient k 0) =
-            e ≫ c ≫ (projectiveLine_zero k).left :=
+        have heq : pullback.snd c a ≫ zC k (0 : qE k 0) =
+            e ≫ c ≫ (zG k).left :=
           (congrArg (pullback.snd c a ≫ ·) ha.symm).trans
             ((Category.assoc _ _ _).symm.trans
-            ((congrArg (· ≫ algebraicPoint k (0 : k)) hq.symm).trans
+            ((congrArg (· ≫ zC k (0 : k)) hq.symm).trans
             ((Category.assoc _ _ _).trans (congrArg₂ (· ≫ ·) hp.symm
               (congrArg (c ≫ ·) (projectiveLine_zero_tuple k).symm)))))
         exact hd₂.trans (heq.trans ((congrArg (e ≫ ·) hb₂.symm).trans
           (Category.assoc e b (pullback.snd c c)).symm))
-    change (directionalPairLegs k).app 0 ≫ linePairQuotient k = _
+    change (directionalPairLegs k).app 0 ≫ qK k = _
     rw [hpair, Category.assoc, append_zero_quotient]
 
 private def closedEvaluationAlg (k : Type u) [Field k] (a : k) :
     (PowerSeries k)[X] →ₐ[k] k where
-  toRingHom := closedEvaluation k a
+  toRingHom := qF k a
   commutes' c := by
     rw [IsScalarTower.algebraMap_eq k (PowerSeries k) (PowerSeries k)[X]]
-    change (closedEvaluation k a) (Polynomial.C (algebraMap k (PowerSeries k) c)) = c
-    simp [closedEvaluation, PowerSeries.algebraMap_apply]
+    change (qF k a) (Polynomial.C (algebraMap k (PowerSeries k) c)) = c
+    simp [qF, PowerSeries.algebraMap_apply]
 
 private theorem algebraicPoint_closedPoint (k : Type u) [Field k] (a : k) :
-    algebraicPoint k a (⊥ : PrimeSpectrum k) = projectiveLinePoint k a := by
+    zC k a (⊥ : PrimeSpectrum k) = qT k a := by
   with_unfolding_all
     apply (projectiveLine_root_complement k a _).mp
-    change (⊥ : PrimeSpectrum k) ∉ algebraicPoint k a ⁻¹ᵁ Proj.basicOpen _ (linearRoot k a)
-    unfold algebraicPoint
-    rw [affineTuple_preimage_homogeneous k 1 _ _ Nat.zero_lt_one (linearRoot_homogeneous k a)]
-    simp [tupleEval, linearRoot]
+    change (⊥ : PrimeSpectrum k) ∉ zC k a ⁻¹ᵁ Proj.basicOpen _ (zO k a)
+    unfold zC
+    rw [zo k 1 _ _ Nat.zero_lt_one (linearRoot_homogeneous k a)]
+    simp [qL, zO]
     exact Set.notMem_empty _
 
 private theorem closedEvaluation_closedPoint (k : Type u) [Field k] (a : k) :
-    relativeLinePolynomialPoint k (closedEvaluationAlg k a) (⊥ : PrimeSpectrum k) =
-      (directionalCocone k).ι.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k a)) := by
-  let p : Spec (.of k) ⟶ (directionalDiagram k).obj 0 :=
-    relativeLinePoint k a (seriesQuotientZero k).toAlgHom
-  have hp : p ≫ (directionalZeroIso k).hom = algebraicPoint k a := by
-    change relativeLinePoint k a (seriesQuotientZero k).toAlgHom ≫
-      relativeLineMap k (seriesQuotientZero k).symm.toAlgHom ≫ pullback.fst _ _ = _
+    qC k (closedEvaluationAlg k a) (⊥ : PrimeSpectrum k) =
+      (qP k).ι.app 0 ((qM k).inv (qT k a)) := by
+  let p : Spec (.of k) ⟶ (qD k).obj 0 :=
+    qg k a (ql k).toAlgHom
+  have hp : p ≫ (qM k).hom = zC k a := by
+    change qg k a (ql k).toAlgHom ≫
+      qG k (ql k).symm.toAlgHom ≫ pullback.fst _ _ = _
     rw [← Category.assoc, relativeLinePoint_changeBase]
     exact pullback.lift_fst _ _ _
-  have hpinv : p = algebraicPoint k a ≫ (directionalZeroIso k).inv := by
+  have hpinv : p = zC k a ≫ (qM k).inv := by
     symm
     calc
-      _ = (p ≫ (directionalZeroIso k).hom) ≫ (directionalZeroIso k).inv :=
-        congrArg (· ≫ (directionalZeroIso k).inv) hp.symm
-      _ = p := by rw [Category.assoc, (directionalZeroIso k).hom_inv_id, Category.comp_id]
+      _ = (p ≫ (qM k).hom) ≫ (qM k).inv :=
+        congrArg (· ≫ (qM k).inv) hp.symm
+      _ = p := by rw [Category.assoc, (qM k).hom_inv_id, Category.comp_id]
   have hα : closedEvaluationAlg k a Polynomial.X = a := by
-    change closedEvaluation k a Polynomial.X = _
-    simp [closedEvaluation]
+    change qF k a Polynomial.X = _
+    simp [qF]
   have hβ : (closedEvaluationAlg k a).comp (IsScalarTower.toAlgHom k (PowerSeries k) (PowerSeries k)[X]) =
-       (seriesQuotientZero k).toAlgHom.comp (seriesReduce k 0) := by
+       (ql k).toAlgHom.comp (qZ k 0) := by
     ext x
-    change closedEvaluation k a (Polynomial.C x) = (seriesQuotientZero k) (seriesReduce k 0 x)
+    change qF k a (Polynomial.C x) = (ql k) (qZ k 0 x)
     change Polynomial.eval₂ PowerSeries.constantCoeff a (Polynomial.C x) = _
     rw [Polynomial.eval₂_C]
     rfl
-  have hpl : p ≫ (directionalCocone k).ι.app 0 = relativeLinePolynomialPoint k (closedEvaluationAlg k a) := by
-    change relativeLinePoint k a (seriesQuotientZero k).toAlgHom ≫ relativeLineMap k (seriesReduce k 0) = _
-    rw [relativeLinePoint_changeBase, relativeLinePolynomialPoint, hα, hβ]
+  have hpl : p ≫ (qP k).ι.app 0 = qC k (closedEvaluationAlg k a) := by
+    change qg k a (ql k).toAlgHom ≫ qG k (qZ k 0) = _
+    rw [relativeLinePoint_changeBase, qC, hα, hβ]
   rw [← hpl, hpinv]
-  change (directionalCocone k).ι.app 0 ((directionalZeroIso k).inv (algebraicPoint k a (⊥ : PrimeSpectrum k))) = _
+  change (qP k).ι.app 0 ((qM k).inv (zC k a (⊥ : PrimeSpectrum k))) = _
   rw [algebraicPoint_closedPoint]
 
 end
@@ -5896,7 +5896,7 @@ theorem psStage_change_surj {R : Type u} [CommRing R] {m n : ℕ} (h : m ≤ n) 
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact ⟨Ideal.Quotient.mk _ y, rfl⟩
 
-def psIsColimit (R : Type u) [CommRing R] [IsLocalRing R] : IsColimit (psCocone R) := by
+def qY (R : Type u) [CommRing R] [IsLocalRing R] : IsColimit (psCocone R) := by
   let J := psIdeal R
   have hproper (n : ℕ) : J ^ (n + 1) ≠ ⊤ := by
     change Ideal.span {PowerSeries.X} ^ (n + 1) ≠ ⊤
@@ -5934,52 +5934,52 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial TensorProduct
 
 theorem dirLeg_closed (k : Type u) [Field k] (n : ℕ) :
-    IsClosedImmersion ((directionalCocone k).ι.app n) :=
-  relativeLineMap_closed k (seriesReduce k n) Ideal.Quotient.mk_surjective
+    IsClosedImmersion ((qP k).ι.app n) :=
+  relativeLineMap_closed k (qZ k n) Ideal.Quotient.mk_surjective
 
 abbrev lineBase (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A] :
-    relativeLine k A ⟶ Spec (.of A) := pullback.snd _ _
+    zQ k A ⟶ Spec (.of A) := pullback.snd _ _
 
 /- A compatible map of diagrams lets a cocone on the directional stages
 be evaluated on the spectrum of a complete local ring. We will do this
 both at the generic point and at the closed points of the special line. -/
 structure DirProbe (k : Type u) [Field k] {H : ℕ ⥤ Scheme.{u}} (c : Cocone H) where
-  hom : c.pt ⟶ (directionalCocone k).pt
-  stage (n : ℕ) : H.obj n ⟶ (directionalDiagram k).obj n
-  fac (n : ℕ) : stage n ≫ (directionalCocone k).ι.app n = c.ι.app n ≫ hom
+  hom : c.pt ⟶ (qP k).pt
+  stage (n : ℕ) : H.obj n ⟶ (qD k).obj n
+  fac (n : ℕ) : stage n ≫ (qP k).ι.app n = c.ι.app n ≫ hom
 
 def dirProbe_of_base (k : Type u) [Field k] {H : ℕ ⥤ Scheme.{u}} (c : Cocone H)
-    (q : c.pt ⟶ (directionalCocone k).pt)
-    (b : ∀ n, H.obj n ⟶ Spec (.of (seriesQuotient k n)))
+    (q : c.pt ⟶ (qP k).pt)
+    (b : ∀ n, H.obj n ⟶ Spec (.of (qE k n)))
     (hb : ∀ n, c.ι.app n ≫ q ≫ lineBase k (PowerSeries k) =
-      b n ≫ Spec.map (CommRingCat.ofHom (seriesReduce k n).toRingHom)) :
+      b n ≫ Spec.map (CommRingCat.ofHom (qZ k n).toRingHom)) :
     DirProbe k c where
   hom := q
-  stage n := (relativeLineMap_pullback k (seriesReduce k n)).lift (c.ι.app n ≫ q) (b n)
+  stage n := (relativeLineMap_pullback k (qZ k n)).lift (c.ι.app n ≫ q) (b n)
     ((Category.assoc _ _ _).trans (hb n))
-  fac n := (relativeLineMap_pullback k (seriesReduce k n)).lift_fst _ _ _
+  fac n := (relativeLineMap_pullback k (qZ k n)).lift_fst _ _ _
 
 def DirProbe.toNatTrans {k : Type u} [Field k] {H : ℕ ⥤ Scheme.{u}} {c : Cocone H}
-    (p : DirProbe k c) : H ⟶ directionalDiagram k where
+    (p : DirProbe k c) : H ⟶ qD k where
   app := p.stage
   naturality i j e := by
-    letI : IsClosedImmersion ((directionalCocone k).ι.app j) := dirLeg_closed k j
-    apply (cancel_mono ((directionalCocone k).ι.app j)).mp
-    rw [Category.assoc, p.fac, Category.assoc, (directionalCocone k).w, p.fac,
+    letI : IsClosedImmersion ((qP k).ι.app j) := dirLeg_closed k j
+    apply (cancel_mono ((qP k).ι.app j)).mp
+    rw [Category.assoc, p.fac, Category.assoc, (qP k).w, p.fac,
       ← Category.assoc, c.w]
 
 def DirProbe.desc {k : Type u} [Field k] {H : ℕ ⥤ Scheme.{u}} {c : Cocone H}
-    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (directionalDiagram k)) : c.pt ⟶ s.pt :=
+    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (qD k)) : c.pt ⟶ s.pt :=
   hc.desc (pullCocone p.toNatTrans s)
 
 theorem DirProbe.desc_fac {k : Type u} [Field k] {H : ℕ ⥤ Scheme.{u}} {c : Cocone H}
-    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (directionalDiagram k)) (n : ℕ) :
+    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (qD k)) (n : ℕ) :
     c.ι.app n ≫ p.desc hc s = p.stage n ≫ s.ι.app n :=
   hc.fac (pullCocone p.toNatTrans s) n
 
 theorem DirProbe.desc_natural {k : Type u} [Field k] {H H' : ℕ ⥤ Scheme.{u}}
     {c : Cocone H} {c' : Cocone H'} (p : DirProbe k c) (p' : DirProbe k c')
-    (hc : IsColimit c) (hc' : IsColimit c') (s : Cocone (directionalDiagram k))
+    (hc : IsColimit c) (hc' : IsColimit c') (s : Cocone (qD k))
     (g : c.pt ⟶ c'.pt) (hg : g ≫ p'.hom = p.hom)
     (h : ∀ n, ∃ v : H.obj n ⟶ H'.obj n, v ≫ c'.ι.app n = c.ι.app n ≫ g) :
     g ≫ p'.desc hc' s = p.desc hc s := by
@@ -5987,22 +5987,22 @@ theorem DirProbe.desc_natural {k : Type u} [Field k] {H H' : ℕ ⥤ Scheme.{u}}
   intro n
   obtain ⟨v,hv⟩ := h n
   have he : v ≫ p'.stage n = p.stage n := by
-    letI : IsClosedImmersion ((directionalCocone k).ι.app n) := dirLeg_closed k n
-    apply (cancel_mono ((directionalCocone k).ι.app n)).mp
+    letI : IsClosedImmersion ((qP k).ι.app n) := dirLeg_closed k n
+    apply (cancel_mono ((qP k).ι.app n)).mp
     rw [Category.assoc, p'.fac, ← Category.assoc, hv, Category.assoc, hg, p.fac]
   rw [← Category.assoc, ← hv, Category.assoc, p'.desc_fac, ← Category.assoc, he, p.desc_fac]
 
 theorem DirProbe.desc_cocone {k : Type u} [Field k] {H : ℕ ⥤ Scheme.{u}} {c : Cocone H}
-    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (directionalDiagram k))
-    (g : s.pt ⟶ (directionalCocone k).pt)
-    (h : ∀ n, s.ι.app n ≫ g = (directionalCocone k).ι.app n) :
+    (p : DirProbe k c) (hc : IsColimit c) (s : Cocone (qD k))
+    (g : s.pt ⟶ (qP k).pt)
+    (h : ∀ n, s.ι.app n ≫ g = (qP k).ι.app n) :
     p.desc hc s ≫ g = p.hom := by
   apply hc.hom_ext
   intro n
   rw [← Category.assoc, p.desc_fac, Category.assoc, h, p.fac]
 
 theorem DirProbe.desc_postcomp {k : Type u} [Field k] {H : ℕ ⥤ Scheme.{u}} {c : Cocone H}
-    (p : DirProbe k c) (hc : IsColimit c) (s t : Cocone (directionalDiagram k))
+    (p : DirProbe k c) (hc : IsColimit c) (s t : Cocone (qD k))
     (g : s.pt ⟶ t.pt) (h : ∀ n, s.ι.app n ≫ g = t.ι.app n) :
     p.desc hc s ≫ g = p.desc hc t := by
   apply hc.hom_ext
@@ -6053,7 +6053,7 @@ theorem psCocone_natural {R S : Type u} [CommRing R] [CommRing S]
 def psProbe {k R : Type u} [Field k] [CommRing R] [Algebra k R]
     (a : PowerSeries k →ₐ[k] PowerSeries R)
     (ha : PowerSeries.X ∣ a PowerSeries.X)
-    (q : (psCocone R).pt ⟶ (directionalCocone k).pt)
+    (q : (psCocone R).pt ⟶ (qP k).pt)
     (hq : q ≫ lineBase k (PowerSeries k) = Spec.map (CommRingCat.ofHom a.toRingHom)) :
     DirProbe k (psCocone R) := by
   let b (n : ℕ) := psStageLift ((Ideal.Quotient.mk (psIdeal R ^ (n + 1))).comp a.toRingHom)
@@ -6071,10 +6071,10 @@ def psProbe {k R : Type u} [Field k] [CommRing R] [Algebra k R]
   exact (psStageLift_comp ((Ideal.Quotient.mk (psIdeal R ^ (n + 1))).comp a.toRingHom)
     n (psStage_nilpotent_of_dvd a.toRingHom ha n)).symm
 
-def psAffineProbe (k R : Type u) [Field k] [CommRing R] [Algebra k R]
+def zU (k R : Type u) [Field k] [CommRing R] [Algebra k R]
     (x : PowerSeries R) : DirProbe k (psCocone R) :=
   psProbe (PowerSeries.mapAlgHom (Algebra.ofId k R)) (by rw [PowerSeries.mapAlgHom_apply, PowerSeries.map_X])
-    (relativeLinePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)))
+    (qg k x (PowerSeries.mapAlgHom (Algebra.ofId k R)))
     (pullback.lift_snd _ _ _)
 
 theorem psMapAlgHom_comp_const {k R S : Type u} [Field k] [CommRing R] [CommRing S]
@@ -6093,15 +6093,15 @@ theorem psMapAlgHom_comp_const {k R S : Type u} [Field k] [CommRing R] [CommRing
 
 theorem psAffineProbe_natural (k R S : Type u) [Field k] [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra k R] [Algebra k S]
-    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (directionalDiagram k)) :
+    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (qD k)) :
     Spec.map (CommRingCat.ofHom (PowerSeries.map f.toRingHom)) ≫
-        (psAffineProbe k R x).desc (psIsColimit R) s =
-      (psAffineProbe k S (PowerSeries.map f.toRingHom x)).desc (psIsColimit S) s := by
+        (zU k R x).desc (qY R) s =
+      (zU k S (PowerSeries.map f.toRingHom x)).desc (qY S) s := by
   refine DirProbe.desc_natural
-    (psAffineProbe k S (PowerSeries.map f.toRingHom x)) (psAffineProbe k R x)
-    (psIsColimit S) (psIsColimit R) s _ ?_ ?_
+    (zU k S (PowerSeries.map f.toRingHom x)) (zU k R x)
+    (qY S) (qY R) s _ ?_ ?_
   · change Spec.map (CommRingCat.ofHom (PowerSeries.mapAlgHom f).toRingHom) ≫
-      relativeLinePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) = _
+      qg k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) = _
     rw [relativeLinePoint_natural, psMapAlgHom_comp_const]
     rfl
   · exact psCocone_natural _ (by rw [PowerSeries.map_X])
@@ -6113,17 +6113,17 @@ section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial
 
-theorem localSpec_range_in_open {R : Type u} [CommRing R] [IsLocalRing R]
+theorem zi {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (f : Spec (.of R) ⟶ X) (V : X.Opens)
     (h : f (IsLocalRing.closedPoint R) ∈ V) : Set.range f ⊆ Set.range V.ι := by
   rw [Scheme.Opens.range_ι]
   rintro _ ⟨x,rfl⟩
   exact ((IsLocalRing.specializes_closedPoint x).map f.continuous).mem_open V.2 h
 
-def sectionsToLocal {R : Type u} [CommRing R] [IsLocalRing R]
+def qw {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (f : Spec (.of R) ⟶ X) (V : X.Opens)
     (h : f (IsLocalRing.closedPoint R) ∈ V) : Γ(V.toScheme, ⊤) →+* R :=
-  ((IsOpenImmersion.lift V.ι f (localSpec_range_in_open f V h)).appTop ≫
+  ((IsOpenImmersion.lift V.ι f (zi f V h)).appTop ≫
     (Scheme.ΓSpecIso (.of R)).hom).hom
 
 theorem sectionsToLocal_natural {R S : Type u} [CommRing R] [CommRing S]
@@ -6132,9 +6132,9 @@ theorem sectionsToLocal_natural {R S : Type u} [CommRing R] [CommRing S]
     (f' : Spec (.of S) ⟶ X) (hf : Spec.map (CommRingCat.ofHom g) ≫ f' = f)
     (V : X.Opens) (h : f (IsLocalRing.closedPoint R) ∈ V)
     (h' : f' (IsLocalRing.closedPoint S) ∈ V) :
-    g.comp (sectionsToLocal f' V h') = sectionsToLocal f V h := by
-  let q := IsOpenImmersion.lift V.ι f (localSpec_range_in_open f V h)
-  let q' := IsOpenImmersion.lift V.ι f' (localSpec_range_in_open f' V h')
+    g.comp (qw f' V h') = qw f V h := by
+  let q := IsOpenImmersion.lift V.ι f (zi f V h)
+  let q' := IsOpenImmersion.lift V.ι f' (zi f' V h')
   have he : Spec.map (CommRingCat.ofHom g) ≫ q' = q := by
     apply (cancel_mono V.ι).mp
     simpa only [q, q', Category.assoc, IsOpenImmersion.lift_fac] using hf
@@ -6143,26 +6143,26 @@ theorem sectionsToLocal_natural {R S : Type u} [CommRing R] [CommRing S]
   rw [Category.assoc, ← Scheme.ΓSpecIso_naturality, ← Category.assoc, ← Scheme.Hom.comp_appTop, he]
 
 theorem psProbe_desc_closedPoint {k R : Type u} [Field k] [CommRing R] [IsLocalRing R]
-    (p : DirProbe k (psCocone R)) (s : Cocone (directionalDiagram k))
+    (p : DirProbe k (psCocone R)) (s : Cocone (qD k))
     (a : PrimeSpectrum (psStage R 0))
     (ha : (psCocone R).ι.app 0 a = IsLocalRing.closedPoint (PowerSeries R)) :
-    (p.desc (psIsColimit R) s) (IsLocalRing.closedPoint (PowerSeries R)) =
+    (p.desc (qY R) s) (IsLocalRing.closedPoint (PowerSeries R)) =
       s.ι.app 0 (p.stage 0 a) := by
   rw [← ha]
   exact congrArg (fun q : (psDiagram R ⋙ Scheme.Spec).obj 0 ⟶ s.pt => q a)
-    (p.desc_fac (psIsColimit R) s 0)
+    (p.desc_fac (qY R) s 0)
 
 theorem psAffineProbe_sections_natural (k R S : Type u) [Field k] [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra k R] [Algebra k S]
-    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (directionalDiagram k))
+    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (qD k))
     (V : s.pt.Opens)
-    (h : ((psAffineProbe k R x).desc (psIsColimit R) s) (IsLocalRing.closedPoint _) ∈ V)
-    (h' : ((psAffineProbe k S (PowerSeries.map f.toRingHom x)).desc (psIsColimit S) s)
+    (h : ((zU k R x).desc (qY R) s) (IsLocalRing.closedPoint _) ∈ V)
+    (h' : ((zU k S (PowerSeries.map f.toRingHom x)).desc (qY S) s)
       (IsLocalRing.closedPoint _) ∈ V) :
     (PowerSeries.map f.toRingHom).comp
-      (sectionsToLocal ((psAffineProbe k R x).desc (psIsColimit R) s) V h) =
-        sectionsToLocal ((psAffineProbe k S (PowerSeries.map f.toRingHom x)).desc
-          (psIsColimit S) s) V h' :=
+      (qw ((zU k R x).desc (qY R) s) V h) =
+        qw ((zU k S (PowerSeries.map f.toRingHom x)).desc
+          (qY S) s) V h' :=
   sectionsToLocal_natural _ _ _ (psAffineProbe_natural k R S f x s) V h' h
 
 theorem basicOpen_restriction_fraction {R : Type u} [CommRing R] [IsLocalRing R]
@@ -6175,13 +6175,13 @@ theorem basicOpen_restriction_fraction {R : Type u} [CommRing R] [IsLocalRing R]
     (hd : d ≫ (V.toScheme.basicOpen t).ι ≫ V.ι = f)
     (r : Γ(U.toScheme, ⊤)) :
     ∃ (b : Γ(V.toScheme, ⊤)) (N : ℕ),
-      sectionsToLocal f U hu r * sectionsToLocal f V hv t ^ N =
-        sectionsToLocal f V hv b := by
+      qw f U hu r * qw f V hv t ^ N =
+        qw f V hv b := by
   letI : IsAffine V.toScheme := hV
   let D := V.toScheme.basicOpen t
   let E := d.appTop ≫ (Scheme.ΓSpecIso (.of R)).hom
-  let q := IsOpenImmersion.lift U.ι f (localSpec_range_in_open f U hu)
-  let q' := IsOpenImmersion.lift V.ι f (localSpec_range_in_open f V hv)
+  let q := IsOpenImmersion.lift U.ι f (zi f U hu)
+  let q' := IsOpenImmersion.lift V.ι f (zi f V hv)
   have he : d ≫ a = q := by
     apply (cancel_mono U.ι).mp
     rw [Category.assoc, ha, hd]
@@ -6195,11 +6195,11 @@ theorem basicOpen_restriction_fraction {R : Type u} [CommRing R] [IsLocalRing R]
   have hE' : D.ι.appTop ≫ E = q'.appTop ≫ (Scheme.ΓSpecIso (.of R)).hom := by
     rw [← Scheme.Hom.comp_appTop_assoc, he']
   have hmap (b : Γ(V.toScheme, ⊤)) :
-      E (algebraMap Γ(V.toScheme, ⊤) Γ(D, ⊤) b) = sectionsToLocal f V hv b := by
+      E (algebraMap Γ(V.toScheme, ⊤) Γ(D, ⊤) b) = qw f V hv b := by
     change (D.ι.appTop ≫ E) b = _
     rw [hE']
     rfl
-  have hr : E (a.appTop r) = sectionsToLocal f U hu r := by
+  have hr : E (a.appTop r) = qw f U hu r := by
     change (a.appTop ≫ E) r = _
     rw [hE]
     rfl
@@ -6219,16 +6219,16 @@ open scoped Polynomial BigOperators WithZero Classical
 open PowerSeries Polynomial
 open Multiplicative
 
-def rationalize (k : Type u) [Field k] :
+def qh (k : Type u) [Field k] :
     (PowerSeries k)[X] →+* PowerSeries (RatFunc k) :=
-  (PowerSeries.map (algebraMap k[X] (RatFunc k))).comp (polynomialToSeries k)
+  (PowerSeries.map (algebraMap k[X] (RatFunc k))).comp (zE k)
 
 theorem rationalize_surj_bounded (k : Type u) [Field k]
     (s : PowerSeries (RatFunc k)) (D : ℕ)
     (hreg : ∀ n, coeff n s ∈ Set.range (algebraMap k[X] (RatFunc k)))
     (hdeg : ∀ n, RatFunc.inftyValuation k (coeff n s) ≤
       (WithZero.exp (D : ℤ) : ℤᵐ⁰)) :
-    ∃ P : (PowerSeries k)[X], rationalize k P = s ∧ P.natDegree ≤ D := by
+    ∃ P : (PowerSeries k)[X], qh k P = s ∧ P.natDegree ≤ D := by
   classical
   choose p hp using hreg
   have hpdeg (n : ℕ) : (p n).natDegree ≤ D := by
@@ -6242,12 +6242,12 @@ theorem rationalize_surj_bounded (k : Type u) [Field k]
   refine ⟨P, ?_, ?_⟩
   · apply PowerSeries.ext
     intro n
-    simpa [rationalize, hP, ps] using hp n
+    simpa [qh, hP, ps] using hp n
   · apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
     intro i hi
     apply PowerSeries.ext
     intro n
-    rw [map_zero, ← coeff_polynomialToSeries, hP]
+    rw [map_zero, ← zq, hP]
     simpa [ps] using Polynomial.coeff_eq_zero_of_natDegree_lt ((hpdeg n).trans_lt hi)
 
 theorem coefficients_localize (k : Type u) [Field k]
@@ -6263,11 +6263,11 @@ theorem coefficients_localize (k : Type u) [Field k]
 
 theorem rationalize_bound (k : Type u) [Field k]
     (Q : (PowerSeries k)[X]) (D : ℕ) (hQ : Q.natDegree ≤ D) (n : ℕ) :
-    RatFunc.inftyValuation k (coeff n (rationalize k Q)) ≤
+    RatFunc.inftyValuation k (coeff n (qh k Q)) ≤
       (WithZero.exp (D : ℤ) : ℤᵐ⁰) := by
-  let q := coeff n (polynomialToSeries k Q)
-  rw [show rationalize k Q =
-    PowerSeries.map (algebraMap k[X] (RatFunc k)) (polynomialToSeries k Q) from rfl,
+  let q := coeff n (zE k Q)
+  rw [show qh k Q =
+    PowerSeries.map (algebraMap k[X] (RatFunc k)) (zE k Q) from rfl,
     PowerSeries.coeff_map]
   change RatFunc.inftyValuation k (algebraMap k[X] (RatFunc k) q) ≤ _
   by_cases h : q = 0
@@ -6276,8 +6276,8 @@ theorem rationalize_bound (k : Type u) [Field k]
   have hd : q.natDegree ≤ D := by
     apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
     intro i hi
-    change (coeff n (polynomialToSeries k Q)).coeff i = 0
-    rw [coeff_polynomialToSeries, Polynomial.coeff_eq_zero_of_natDegree_lt (hQ.trans_lt hi),
+    change (coeff n (zE k Q)).coeff i = 0
+    rw [zq, Polynomial.coeff_eq_zero_of_natDegree_lt (hQ.trans_lt hi),
       map_zero]
   exact WithZero.exp_le_exp.mpr (by exact_mod_cast hd)
 
@@ -6285,9 +6285,9 @@ theorem rational_denominator_algebraizes (k : Type u) [Field k]
     (s : PowerSeries (RatFunc k)) (Q : (PowerSeries k)[X])
     (hinfty : ∀ n, RatFunc.inftyValuation k (coeff n s) ≤ 1)
     (hloc : ∀ v : MaximalSpectrum k[X], ∀ n,
-      coeff n (rationalize k Q * s) ∈ Localization.subalgebra.ofField (RatFunc k) _
+      coeff n (qh k Q * s) ∈ Localization.subalgebra.ofField (RatFunc k) _
         v.asIdeal.primeCompl_le_nonZeroDivisors) :
-    ∃ P : (PowerSeries k)[X], rationalize k P = rationalize k Q * s ∧ P.natDegree ≤ Q.natDegree := by
+    ∃ P : (PowerSeries k)[X], qh k P = qh k Q * s ∧ P.natDegree ≤ Q.natDegree := by
   apply rationalize_surj_bounded k _ _ (coefficients_localize k _ hloc)
   intro n
   rw [PowerSeries.coeff_mul]
@@ -6296,18 +6296,18 @@ theorem rational_denominator_algebraizes (k : Type u) [Field k]
   rw [map_mul]
   exact (mul_le_mul' (rationalize_bound k Q _ le_rfl i.1) (hinfty i.2)).trans_eq (mul_one _)
 
-def localRationalFunctions (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
+def zn (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
     Subalgebra k[X] (RatFunc k) :=
   Localization.subalgebra.ofField (RatFunc k) _ v.asIdeal.primeCompl_le_nonZeroDivisors
 
-def locallyRegularSeries (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
+def zV (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
     Subring (PowerSeries (RatFunc k)) :=
-  (PowerSeries.map (localRationalFunctions k v).val.toRingHom).range
+  (PowerSeries.map (zn k v).val.toRingHom).range
 
 theorem mem_locallyRegularSeries (k : Type u) [Field k] (v : MaximalSpectrum k[X])
     (s : PowerSeries (RatFunc k)) :
-    s ∈ locallyRegularSeries k v ↔ ∀ n, coeff n s ∈ localRationalFunctions k v := by
-  change (∃ r, PowerSeries.map (localRationalFunctions k v).val.toRingHom r = s) ↔ _
+    s ∈ zV k v ↔ ∀ n, coeff n s ∈ zn k v := by
+  change (∃ r, PowerSeries.map (zn k v).val.toRingHom r = s) ↔ _
   constructor
   · rintro ⟨r,rfl⟩ n
     rw [PowerSeries.coeff_map]
@@ -6320,22 +6320,22 @@ theorem mem_locallyRegularSeries (k : Type u) [Field k] (v : MaximalSpectrum k[X
     rfl
 
 theorem rationalize_mem_locallyRegularSeries (k : Type u) [Field k] (v : MaximalSpectrum k[X])
-    (Q : (PowerSeries k)[X]) : rationalize k Q ∈ locallyRegularSeries k v := by
+    (Q : (PowerSeries k)[X]) : qh k Q ∈ zV k v := by
   apply (mem_locallyRegularSeries k v _).mpr
   intro n
-  rw [show rationalize k Q =
-    PowerSeries.map (algebraMap k[X] (RatFunc k)) (polynomialToSeries k Q) from rfl,
+  rw [show qh k Q =
+    PowerSeries.map (algebraMap k[X] (RatFunc k)) (zE k Q) from rfl,
     PowerSeries.coeff_map]
-  exact (localRationalFunctions k v).algebraMap_mem _
+  exact (zn k v).algebraMap_mem _
 
 theorem rational_denominators_algebraize (k : Type u) [Field k]
     (s : PowerSeries (RatFunc k)) (E : Finset (MaximalSpectrum k[X]))
     (Q : MaximalSpectrum k[X] → (PowerSeries k)[X])
     (hinfty : ∀ n, RatFunc.inftyValuation k (coeff n s) ≤ 1)
-    (hgood : ∀ v, v ∉ E → s ∈ locallyRegularSeries k v)
-    (hbad : ∀ v, v ∈ E → rationalize k (Q v) * s ∈ locallyRegularSeries k v) :
+    (hgood : ∀ v, v ∉ E → s ∈ zV k v)
+    (hbad : ∀ v, v ∈ E → qh k (Q v) * s ∈ zV k v) :
     ∃ P : (PowerSeries k)[X],
-      rationalize k P = rationalize k (∏ v ∈ E, Q v) * s ∧
+      qh k P = qh k (∏ v ∈ E, Q v) * s ∧
       P.natDegree ≤ (∏ v ∈ E, Q v).natDegree := by
   apply rational_denominator_algebraizes k _ _ hinfty
   intro v
@@ -6543,29 +6543,29 @@ section
 open scoped Polynomial BigOperators WithZero Classical
 open Polynomial PowerSeries
 
-abbrev localPolynomialRing (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :=
+abbrev qW (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :=
   Localization.AtPrime v.asIdeal
 
 def localRationalEquiv (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
-    localPolynomialRing k v ≃ₐ[k[X]] localRationalFunctions k v :=
+    qW k v ≃ₐ[k[X]] zn k v :=
   by
-    unfold localRationalFunctions
+    unfold zn
     exact IsLocalization.algEquiv v.asIdeal.primeCompl _ _
 
-def localRationalInclusion (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
-    localPolynomialRing k v →ₐ[k] RatFunc k :=
-  ((localRationalFunctions k v).val.comp (localRationalEquiv k v).toAlgHom).restrictScalars k
+def zD (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
+    qW k v →ₐ[k] RatFunc k :=
+  ((zn k v).val.comp (localRationalEquiv k v).toAlgHom).restrictScalars k
 
 theorem localRationalInclusion_X (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
-    localRationalInclusion k v (algebraMap k[X] (localPolynomialRing k v) Polynomial.X) =
+    zD k v (algebraMap k[X] (qW k v) Polynomial.X) =
       RatFunc.X := by
-  change ((localRationalFunctions k v).val.comp (localRationalEquiv k v).toAlgHom)
-    (algebraMap k[X] (localPolynomialRing k v) Polynomial.X) = _
+  change ((zn k v).val.comp (localRationalEquiv k v).toAlgHom)
+    (algebraMap k[X] (qW k v) Polynomial.X) = _
   rw [AlgHom.commutes, RatFunc.algebraMap_X]
 
 theorem localSeries_mem (k : Type u) [Field k] (v : MaximalSpectrum k[X])
-    (r : PowerSeries (localPolynomialRing k v)) :
-    PowerSeries.map (localRationalInclusion k v).toRingHom r ∈ locallyRegularSeries k v := by
+    (r : PowerSeries (qW k v)) :
+    PowerSeries.map (zD k v).toRingHom r ∈ zV k v := by
   apply (mem_locallyRegularSeries k v _).mpr
   intro n
   rw [PowerSeries.coeff_map]
@@ -6573,41 +6573,41 @@ theorem localSeries_mem (k : Type u) [Field k] (v : MaximalSpectrum k[X])
 
 theorem localRationalInclusion_eval (k : Type u) [Field k] (v : MaximalSpectrum k[X])
     (P : (PowerSeries k)[X]) :
-    PowerSeries.map (localRationalInclusion k v).toRingHom
-      (P.eval₂ (PowerSeries.map (algebraMap k (localPolynomialRing k v)))
-        (PowerSeries.C (algebraMap k[X] (localPolynomialRing k v) Polynomial.X))) =
-      rationalize k P := by
-  let B := localPolynomialRing k v
-  let j := localRationalInclusion k v
+    PowerSeries.map (zD k v).toRingHom
+      (P.eval₂ (PowerSeries.map (algebraMap k (qW k v)))
+        (PowerSeries.C (algebraMap k[X] (qW k v) Polynomial.X))) =
+      qh k P := by
+  let B := qW k v
+  let j := zD k v
   let f := Polynomial.eval₂RingHom (PowerSeries.map (algebraMap k B))
     (PowerSeries.C (algebraMap k[X] B Polynomial.X))
-  have he : (PowerSeries.map j.toRingHom).comp f = rationalize k := by
+  have he : (PowerSeries.map j.toRingHom).comp f = qh k := by
     apply Polynomial.ringHom_ext
     · intro r
-      simp only [rationalize, RingHom.comp_apply, f, Polynomial.coe_eval₂RingHom,
-        Polynomial.eval₂_C, polynomialToSeries]
+      simp only [qh, RingHom.comp_apply, f, Polynomial.coe_eval₂RingHom,
+        Polynomial.eval₂_C, zE]
       apply PowerSeries.ext
       intro n
       simp only [PowerSeries.coeff_map]
       exact (j.commutes _).trans (IsScalarTower.algebraMap_apply k k[X] (RatFunc k) _)
-    · simp only [f, j, rationalize, polynomialToSeries, RingHom.comp_apply,
+    · simp only [f, j, qh, zE, RingHom.comp_apply,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, PowerSeries.map_C]
-      change PowerSeries.C (localRationalInclusion k v
-        (algebraMap k[X] (localPolynomialRing k v) Polynomial.X)) = _
+      change PowerSeries.C (zD k v
+        (algebraMap k[X] (qW k v) Polynomial.X)) = _
       rw [localRationalInclusion_X, RatFunc.algebraMap_X]
   exact DFunLike.congr_fun he P
 
 theorem local_power_clears (k : Type u) [Field k] (v : MaximalSpectrum k[X])
-    (P : (PowerSeries k)[X]) (h b : PowerSeries (localPolynomialRing k v))
-    (q : (PowerSeries (localPolynomialRing k v))ˣ)
-    (hP : P.eval₂ (PowerSeries.map (algebraMap k (localPolynomialRing k v)))
-      (PowerSeries.C (algebraMap k[X] (localPolynomialRing k v) Polynomial.X)) = h * ↑q)
+    (P : (PowerSeries k)[X]) (h b : PowerSeries (qW k v))
+    (q : (PowerSeries (qW k v))ˣ)
+    (hP : P.eval₂ (PowerSeries.map (algebraMap k (qW k v)))
+      (PowerSeries.C (algebraMap k[X] (qW k v) Polynomial.X)) = h * ↑q)
     (s : PowerSeries (RatFunc k)) (N : ℕ)
-    (hs : s * PowerSeries.map (localRationalInclusion k v).toRingHom h ^ N =
-      PowerSeries.map (localRationalInclusion k v).toRingHom b) :
-    rationalize k (P ^ N) * s ∈ locallyRegularSeries k v := by
-  let F := PowerSeries.map (localRationalInclusion k v).toRingHom
-  have he : rationalize k P = F (h * ↑q) := by
+    (hs : s * PowerSeries.map (zD k v).toRingHom h ^ N =
+      PowerSeries.map (zD k v).toRingHom b) :
+    qh k (P ^ N) * s ∈ zV k v := by
+  let F := PowerSeries.map (zD k v).toRingHom
+  have he : qh k P = F (h * ↑q) := by
     rw [← localRationalInclusion_eval k v P, hP]
   rw [map_pow, he, map_mul, mul_pow]
   change (F h ^ N * F ↑q ^ N) * s ∈ _
@@ -6669,32 +6669,32 @@ open scoped Polynomial BigOperators WithZero Classical
 open Polynomial PowerSeries
 
 theorem rationalize_eq_eval₂ (k : Type u) [Field k] :
-    rationalize k =
+    qh k =
       Polynomial.eval₂RingHom (PowerSeries.map (algebraMap k (RatFunc k)))
         (PowerSeries.C RatFunc.X) := by
   apply Polynomial.ringHom_ext
   · intro a
-    simp only [rationalize, polynomialToSeries, RingHom.comp_apply, Polynomial.coe_eval₂RingHom,
+    simp only [qh, zE, RingHom.comp_apply, Polynomial.coe_eval₂RingHom,
       Polynomial.eval₂_C]
     apply PowerSeries.ext
     intro n
     rw [PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map]
     exact (IsScalarTower.algebraMap_apply k k[X] (RatFunc k) _).symm
-  · simp [rationalize, polynomialToSeries, RatFunc.algebraMap_X]
+  · simp [qh, zE, RatFunc.algebraMap_X]
 
-theorem rationalize_injective (k : Type u) [Field k] : Function.Injective (rationalize k) := by
+theorem rationalize_injective (k : Type u) [Field k] : Function.Injective (qh k) := by
   intro p q h
   apply polynomialToSeries_injective
   apply PowerSeries.ext
   intro n
   apply IsFractionRing.injective k[X] (RatFunc k)
-  simpa [rationalize] using congrArg (PowerSeries.coeff n) h
+  simpa [qh] using congrArg (PowerSeries.coeff n) h
 
 theorem rationalize_constantCoeff (k : Type u) [Field k] (p : (PowerSeries k)[X]) :
-    PowerSeries.constantCoeff (rationalize k p) =
+    PowerSeries.constantCoeff (qh k p) =
       algebraMap k[X] (RatFunc k) (p.map PowerSeries.constantCoeff) := by
   have he :
-      (PowerSeries.constantCoeff (R := RatFunc k)).comp (rationalize k) =
+      (PowerSeries.constantCoeff (R := RatFunc k)).comp (qh k) =
         (algebraMap k[X] (RatFunc k)).comp
           (Polynomial.mapRingHom PowerSeries.constantCoeff) := by
     apply Polynomial.ringHom_ext
@@ -6710,19 +6710,19 @@ theorem rationalize_constantCoeff (k : Type u) [Field k] (p : (PowerSeries k)[X]
   exact DFunLike.congr_fun he p
 
 theorem rationalize_isUnit_of_monic (k : Type u) [Field k]
-    (p : (PowerSeries k)[X]) (hp : p.Monic) : IsUnit (rationalize k p) := by
+    (p : (PowerSeries k)[X]) (hp : p.Monic) : IsUnit (qh k p) := by
   rw [PowerSeries.isUnit_iff_constantCoeff, rationalize_constantCoeff]
   apply isUnit_iff_ne_zero.mpr
   simpa only [map_zero] using (IsFractionRing.injective k[X] (RatFunc k)).ne (hp.map PowerSeries.constantCoeff).ne_zero
 
-def reversedRationalize (k : Type u) [Field k] :
+def qO (k : Type u) [Field k] :
     (PowerSeries k)[X] →+* PowerSeries (RatFunc k) :=
   Polynomial.eval₂RingHom (PowerSeries.map (algebraMap k (RatFunc k)))
     (PowerSeries.C (RatFunc.X⁻¹))
 
 theorem reversedRationalize_reflect (k : Type u) [Field k] (D : ℕ)
     (P : (PowerSeries k)[X]) (hP : P.natDegree ≤ D) :
-    reversedRationalize k (P.reflect D) * (PowerSeries.C RatFunc.X) ^ D = rationalize k P := by
+    qO k (P.reflect D) * (PowerSeries.C RatFunc.X) ^ D = qh k P := by
   let x : (PowerSeries (RatFunc k))ˣ :=
     Units.map PowerSeries.C.toMonoidHom (Units.mk0 RatFunc.X RatFunc.X_ne_zero)
   have hx : (↑x : PowerSeries (RatFunc k)) = PowerSeries.C RatFunc.X := rfl
@@ -6731,12 +6731,12 @@ theorem reversedRationalize_reflect (k : Type u) [Field k] (D : ℕ)
   have hi : ⅟(PowerSeries.C (RatFunc.X : RatFunc k)) = ↑x⁻¹ := by
     apply invOf_eq_right_inv
     exact hx ▸ Units.mul_inv x
-  rw [rationalize_eq_eval₂, reversedRationalize, Polynomial.coe_eval₂RingHom,
+  rw [rationalize_eq_eval₂, qO, Polynomial.coe_eval₂RingHom,
     Polynomial.coe_eval₂RingHom, ← hxi, ← hi]
   exact Polynomial.eval₂_reflect_mul_pow _ _ D P hP
 
 theorem reversedRationalize_injective (k : Type u) [Field k] :
-    Function.Injective (reversedRationalize k) := by
+    Function.Injective (qO k) := by
   apply (injective_iff_map_eq_zero _).mpr
   intro P hP
   have he := reversedRationalize_reflect k P.natDegree P.reverse (reverse_natDegree_le P)
@@ -6746,24 +6746,24 @@ theorem reversedRationalize_injective (k : Type u) [Field k] :
   exact reverse_eq_zero.mp h
 
 theorem reversedRationalize_isUnit_of_monic (k : Type u) [Field k]
-    (P : (PowerSeries k)[X]) (hP : P.Monic) : IsUnit (reversedRationalize k P.reverse) := by
+    (P : (PowerSeries k)[X]) (hP : P.Monic) : IsUnit (qO k P.reverse) := by
   apply isUnit_of_dvd_unit
-    (show reversedRationalize k P.reverse ∣ rationalize k P from
+    (show qO k P.reverse ∣ qh k P from
       ⟨_, (reversedRationalize_reflect k _ P le_rfl).symm⟩)
   exact rationalize_isUnit_of_monic k P hP
 
-def reverseChartMap (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : IsUnit (reversedRationalize k W)) :
+def qa (k : Type u) [Field k] (W : (PowerSeries k)[X])
+    (hW : IsUnit (qO k W)) :
     Localization.Away W →+* PowerSeries (RatFunc k) :=
   IsLocalization.Away.lift W hW
 
 theorem reverseChartMap_injective (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : IsUnit (reversedRationalize k W)) :
-    Function.Injective (reverseChartMap k W hW) := by
+    (hW : IsUnit (qO k W)) :
+    Function.Injective (qa k W hW) := by
   apply (injective_iff_map_eq_zero _).mpr
   intro a ha
   obtain ⟨n,b,hb⟩ := IsLocalization.Away.surj W a
-  have hf := congrArg (reverseChartMap k W hW) hb
+  have hf := congrArg (qa k W hW) hb
   rw [map_mul, ha, zero_mul] at hf
   change 0 = IsLocalization.Away.lift W hW (algebraMap _ (Localization.Away W) b) at hf
   rw [IsLocalization.Away.lift_eq] at hf
@@ -6773,29 +6773,29 @@ theorem reverseChartMap_injective (k : Type u) [Field k] (W : (PowerSeries k)[X]
     (hb.trans (zero_mul _).symm)
 
 theorem reversed_fraction_in_range (k : Type u) [Field k]
-    (W Q P : (PowerSeries k)[X]) (hW : IsUnit (reversedRationalize k W))
+    (W Q P : (PowerSeries k)[X]) (hW : IsUnit (qO k W))
     (hQ : IsUnit (algebraMap _ (Localization.Away W) Q.reverse))
     (hP : P.natDegree ≤ Q.natDegree) (s : PowerSeries (RatFunc k))
-    (hs : rationalize k P = rationalize k Q * s) :
-    s ∈ Set.range (reverseChartMap k W hW) := by
-  let F := reverseChartMap k W hW
+    (hs : qh k P = qh k Q * s) :
+    s ∈ Set.range (qa k W hW) := by
+  let F := qa k W hW
   let L := algebraMap ((PowerSeries k)[X]) (Localization.Away W)
   refine ⟨L (P.reflect Q.natDegree) * (↑hQ.unit⁻¹ : Localization.Away W), ?_⟩
-  have hF (x : (PowerSeries k)[X]) : F (L x) = reversedRationalize k x :=
+  have hF (x : (PowerSeries k)[X]) : F (L x) = qO k x :=
     IsLocalization.Away.lift_eq W hW x
   have hu : IsUnit (F (L Q.reverse)) := hQ.map F
   have h0 : (F (L Q.reverse)) * F (↑hQ.unit⁻¹ : Localization.Away W) = 1 := by
     rw [← map_mul]
     exact (congrArg F ((congrArg (fun q => q * (↑hQ.unit⁻¹ : Localization.Away W))
       hQ.unit_spec).symm.trans (Units.mul_inv _))).trans (map_one _)
-  have he : reversedRationalize k (P.reflect Q.natDegree) =
-      reversedRationalize k Q.reverse * s := by
+  have he : qO k (P.reflect Q.natDegree) =
+      qO k Q.reverse * s := by
     have huX : IsUnit (PowerSeries.C (RatFunc.X : RatFunc k)) :=
       (isUnit_iff_ne_zero.mpr RatFunc.X_ne_zero).map PowerSeries.C
     apply mul_right_cancel₀ (huX.pow Q.natDegree).ne_zero
     rw [reversedRationalize_reflect k _ _ hP, hs, mul_right_comm]
-    rw [show reversedRationalize k Q.reverse * (PowerSeries.C RatFunc.X) ^ Q.natDegree =
-      rationalize k Q from reversedRationalize_reflect k _ Q le_rfl]
+    rw [show qO k Q.reverse * (PowerSeries.C RatFunc.X) ^ Q.natDegree =
+      qh k Q from reversedRationalize_reflect k _ Q le_rfl]
   change F _ = s
   apply mul_right_cancel₀ hu.ne_zero
   rw [map_mul, hF, he, ← hF]
@@ -6804,14 +6804,14 @@ theorem reversed_fraction_in_range (k : Type u) [Field k]
         (s * F (L Q.reverse)) := by ring
     _ = _ := by rw [h0, one_mul]
 
-def chartDenominator {ι : Type*} (k : Type u) [Field k]
+def zN {ι : Type*} (k : Type u) [Field k]
     (E : Finset ι) (Q : ι → (PowerSeries k)[X]) :
     (PowerSeries k)[X] := ∏ v ∈ E, (Q v).reverse
 
-theorem chartDenominator_isUnit {ι : Type*} (k : Type u) [Field k]
+theorem zP {ι : Type*} (k : Type u) [Field k]
     (E : Finset ι) (Q : ι → (PowerSeries k)[X]) (hQ : ∀ v ∈ E, (Q v).Monic) :
-    IsUnit (reversedRationalize k (chartDenominator k E Q)) := by
-  rw [chartDenominator, map_prod]
+    IsUnit (qO k (zN k E Q)) := by
+  rw [zN, map_prod]
   exact IsUnit.prod_iff.mpr fun v hv => reversedRationalize_isUnit_of_monic k (Q v) (hQ v hv)
 
 theorem reverse_prod_of_powers {ι : Type*} (k : Type u) [Field k]
@@ -6829,14 +6829,14 @@ theorem reverse_prod_of_powers {ι : Type*} (k : Type u) [Field k]
 
 theorem invert_chart_factors {ι : Type*} (k : Type u) [Field k]
     (E : Finset ι) (Q : ι → (PowerSeries k)[X]) (N : ι → ℕ) :
-    IsUnit (algebraMap ((PowerSeries k)[X]) (Localization.Away (chartDenominator k E Q))
+    IsUnit (algebraMap ((PowerSeries k)[X]) (Localization.Away (zN k E Q))
       (∏ v ∈ E, Q v ^ N v).reverse) := by
   rw [reverse_prod_of_powers, map_prod]
   apply IsUnit.prod_iff.mpr
   intro v hv
   rw [map_pow]
   apply IsUnit.pow
-  exact IsLocalization.Away.isUnit_of_dvd (x := chartDenominator k E Q)
+  exact IsLocalization.Away.isUnit_of_dvd (x := zN k E Q)
     (Finset.dvd_prod_of_mem _ hv)
 
 theorem algebraize_into_reverseChart (k : Type u) [Field k]
@@ -6844,10 +6844,10 @@ theorem algebraize_into_reverseChart (k : Type u) [Field k]
     (Q : MaximalSpectrum k[X] → (PowerSeries k)[X])
     (N : MaximalSpectrum k[X] → ℕ) (hQ : ∀ v ∈ E, (Q v).Monic)
     (hinfty : ∀ n, RatFunc.inftyValuation k (coeff n s) ≤ 1)
-    (hgood : ∀ v, v ∉ E → s ∈ locallyRegularSeries k v)
-    (hbad : ∀ v, v ∈ E → rationalize k (Q v ^ N v) * s ∈ locallyRegularSeries k v) :
-    s ∈ Set.range (reverseChartMap k (chartDenominator k E Q)
-      (chartDenominator_isUnit k E Q hQ)) := by
+    (hgood : ∀ v, v ∉ E → s ∈ zV k v)
+    (hbad : ∀ v, v ∈ E → qh k (Q v ^ N v) * s ∈ zV k v) :
+    s ∈ Set.range (qa k (zN k E Q)
+      (zP k E Q hQ)) := by
   obtain ⟨P,hP,hdeg⟩ := rational_denominators_algebraize k s E (fun v => Q v ^ N v)
     hinfty hgood hbad
   exact reversed_fraction_in_range k _ _ P _ (invert_chart_factors k E Q N) hdeg s hP
@@ -6864,10 +6864,10 @@ def algebraizeSectionsInReverseChart {S : Type v} [CommRing S]
     (E : Finset (MaximalSpectrum k[X])) (Q : MaximalSpectrum k[X] → (PowerSeries k)[X])
     (hQ : ∀ v ∈ E, (Q v).Monic)
     (h : ∀ r, f r ∈ Set.range
-      (reverseChartMap k (chartDenominator k E Q) (chartDenominator_isUnit k E Q hQ))) :
-    S →+* Localization.Away (chartDenominator k E Q) := by
-  let F := reverseChartMap k (chartDenominator k E Q) (chartDenominator_isUnit k E Q hQ)
-  let hF := reverseChartMap_injective k _ (chartDenominator_isUnit k E Q hQ)
+      (qa k (zN k E Q) (zP k E Q hQ))) :
+    S →+* Localization.Away (zN k E Q) := by
+  let F := qa k (zN k E Q) (zP k E Q hQ)
+  let hF := reverseChartMap_injective k _ (zP k E Q hQ)
   let e := RingEquiv.ofLeftInverse hF.hasLeftInverse.choose_spec
   exact e.symm.toRingHom.comp (f.codRestrict F.range h)
 
@@ -6876,14 +6876,14 @@ theorem algebraizeSectionsInReverseChart_comp {S : Type v} [CommRing S]
     (E : Finset (MaximalSpectrum k[X])) (Q : MaximalSpectrum k[X] → (PowerSeries k)[X])
     (hQ : ∀ v ∈ E, (Q v).Monic)
     (h : ∀ r, f r ∈ Set.range
-      (reverseChartMap k (chartDenominator k E Q) (chartDenominator_isUnit k E Q hQ))) :
-    (reverseChartMap k _ (chartDenominator_isUnit k E Q hQ)).comp
+      (qa k (zN k E Q) (zP k E Q hQ))) :
+    (qa k _ (zP k E Q hQ)).comp
       (algebraizeSectionsInReverseChart k f E Q hQ h) = f := by
   apply RingHom.ext
   intro r
-  let F := reverseChartMap k (chartDenominator k E Q) (chartDenominator_isUnit k E Q hQ)
-  let hF := reverseChartMap_injective k _ (chartDenominator_isUnit k E Q hQ)
-  let e : Localization.Away (chartDenominator k E Q) ≃+* F.range :=
+  let F := qa k (zN k E Q) (zP k E Q hQ)
+  let hF := reverseChartMap_injective k _ (zP k E Q hQ)
+  let e : Localization.Away (zN k E Q) ≃+* F.range :=
     RingEquiv.ofLeftInverse hF.hasLeftInverse.choose_spec
   let a : F.range := ⟨f r,h r⟩
   change F (e.symm a) = f r
@@ -6891,9 +6891,9 @@ theorem algebraizeSectionsInReverseChart_comp {S : Type v} [CommRing S]
 
 theorem chartDenominator_coeff_zero {ι : Type v} (k : Type u) [Field k]
     (E : Finset ι) (Q : ι → (PowerSeries k)[X]) (hQ : ∀ v ∈ E, (Q v).Monic) :
-    (chartDenominator k E Q).coeff 0 = 1 := by
-  change Polynomial.constantCoeff (chartDenominator k E Q) = 1
-  simp only [chartDenominator, map_prod, Polynomial.constantCoeff_apply,
+    (zN k E Q).coeff 0 = 1 := by
+  change Polynomial.constantCoeff (zN k E Q) = 1
+  simp only [zN, map_prod, Polynomial.constantCoeff_apply,
     Polynomial.coeff_zero_reverse]
   exact Finset.prod_eq_one fun v hv => hQ v hv
 
@@ -6904,11 +6904,11 @@ section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial WithZero Classical
 
-def relativeLineReversePoint (k : Type u) [Field k]
+def qd (k : Type u) [Field k]
     {A R : Type u} [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
-    (x : R) (b : A →ₐ[k] R) : Spec (.of R) ⟶ relativeLine k A :=
+    (x : R) (b : A →ₐ[k] R) : Spec (.of R) ⟶ zQ k A :=
   pullback.lift
-    (affineTuple k 1 ![x, 1] (affineTuple_span_of_unit (i := 1) isUnit_one))
+    (qH k 1 ![x, 1] (qB (i := 1) isUnit_one))
     (Spec.map (CommRingCat.ofHom b.toRingHom))
     (by
       rw [affineTuple_over, ← Spec.map_comp]
@@ -6918,62 +6918,62 @@ theorem relativeLineReversePoint_natural (k : Type u) [Field k]
     {A R S : Type u} [CommRing A] [CommRing R] [CommRing S]
     [Algebra k A] [Algebra k R] [Algebra k S]
     (f : R →ₐ[k] S) (x : R) (b : A →ₐ[k] R) :
-    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ relativeLineReversePoint k x b =
-      relativeLineReversePoint k (f x) (f.comp b) := by
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫ qd k x b =
+      qd k (f x) (f.comp b) := by
   apply pullback.hom_ext
-  · simp only [relativeLineReversePoint, Category.assoc, pullback.lift_fst]
+  · simp only [qd, Category.assoc, pullback.lift_fst]
     have h : f ∘ (![x, 1] : Fin 2 → R) = ![f x, 1] := by
       ext i
       fin_cases i <;> simp
-    have hb := affineTuple_span_of_unit (x := (![f x,1] : Fin 2 → S)) (i := 1) isUnit_one
+    have hb := qB (x := (![f x,1] : Fin 2 → S)) (i := 1) isUnit_one
     exact (affineTuple_natural k f 1 _ _ (h.symm ▸ hb)).trans (by congr)
-  · simp only [relativeLineReversePoint, Category.assoc, pullback.lift_snd, ← Spec.map_comp]
+  · simp only [qd, Category.assoc, pullback.lift_snd, ← Spec.map_comp]
     rfl
 
 theorem relativeLineReversePoint_unit (k : Type u) [Field k]
     {A R : Type u} [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
     (x : Rˣ) (b : A →ₐ[k] R) :
-    relativeLineReversePoint k (↑x : R) b = relativeLinePoint k (↑x⁻¹ : R) b := by
+    qd k (↑x : R) b = qg k (↑x⁻¹ : R) b := by
   apply pullback.hom_ext
-  · simp only [relativeLineReversePoint, relativeLinePoint, pullback.lift_fst]
+  · simp only [qd, qg, pullback.lift_fst]
     apply affineTuple_scale_global k 1 _ _ _ _ x⁻¹
     intro i
     fin_cases i <;> simp
-  · simp only [relativeLineReversePoint, relativeLinePoint, pullback.lift_snd]
+  · simp only [qd, qg, pullback.lift_snd]
 
 def psReverseProbe (k R : Type u) [Field k] [CommRing R] [Algebra k R]
     (x : PowerSeries R) : DirProbe k (psCocone R) :=
   psProbe (PowerSeries.mapAlgHom (Algebra.ofId k R)) (by rw [PowerSeries.mapAlgHom_apply, PowerSeries.map_X])
-    (relativeLineReversePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)))
+    (qd k x (PowerSeries.mapAlgHom (Algebra.ofId k R)))
     (pullback.lift_snd _ _ _)
 
 theorem psReverseProbe_natural (k R S : Type u) [Field k] [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra k R] [Algebra k S]
-    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (directionalDiagram k)) :
+    (f : R →ₐ[k] S) (x : PowerSeries R) (s : Cocone (qD k)) :
     Spec.map (CommRingCat.ofHom (PowerSeries.map f.toRingHom)) ≫
-        (psReverseProbe k R x).desc (psIsColimit R) s =
-      (psReverseProbe k S (PowerSeries.map f.toRingHom x)).desc (psIsColimit S) s := by
+        (psReverseProbe k R x).desc (qY R) s =
+      (psReverseProbe k S (PowerSeries.map f.toRingHom x)).desc (qY S) s := by
   refine DirProbe.desc_natural
     (psReverseProbe k S (PowerSeries.map f.toRingHom x)) (psReverseProbe k R x)
-    (psIsColimit S) (psIsColimit R) s _ ?_ ?_
+    (qY S) (qY R) s _ ?_ ?_
   · change Spec.map (CommRingCat.ofHom (PowerSeries.mapAlgHom f).toRingHom) ≫
-      relativeLineReversePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) = _
+      qd k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) = _
     rw [relativeLineReversePoint_natural, psMapAlgHom_comp_const]
     rfl
   · exact psCocone_natural _ (by rw [PowerSeries.map_X])
 
 theorem psProbes_compare (k R : Type u) [Field k] [CommRing R]
     [IsLocalRing R] [Algebra k R] (x : (PowerSeries R)ˣ)
-    (s : Cocone (directionalDiagram k)) :
-    (psReverseProbe k R (↑x : PowerSeries R)).desc (psIsColimit R) s =
-      (psAffineProbe k R (↑x⁻¹ : PowerSeries R)).desc (psIsColimit R) s := by
+    (s : Cocone (qD k)) :
+    (psReverseProbe k R (↑x : PowerSeries R)).desc (qY R) s =
+      (zU k R (↑x⁻¹ : PowerSeries R)).desc (qY R) s := by
   have h : (𝟙 (psCocone R).pt) ≫ (psReverseProbe k R (↑x : PowerSeries R)).hom =
-      (psAffineProbe k R (↑x⁻¹ : PowerSeries R)).hom := by
+      (zU k R (↑x⁻¹ : PowerSeries R)).hom := by
     rw [Category.id_comp]
     exact relativeLineReversePoint_unit _ _ _
   simpa only [Category.id_comp, Category.comp_id] using
-    DirProbe.desc_natural (psAffineProbe k R (↑x⁻¹ : PowerSeries R))
-      (psReverseProbe k R (↑x : PowerSeries R)) (psIsColimit R) (psIsColimit R)
+    DirProbe.desc_natural (zU k R (↑x⁻¹ : PowerSeries R))
+      (psReverseProbe k R (↑x : PowerSeries R)) (qY R) (qY R)
       s (𝟙 _) h (fun n => ⟨𝟙 _, by simp⟩)
 
 abbrev infinityLocal (k : Type u) [Field k] :=
@@ -6999,20 +6999,20 @@ def infinityCoordinate (k : Type u) [Field k] : infinityLocal k :=
     exact WithZero.exp_le_exp.mpr (by norm_num)⟩
 
 theorem infinityProbe_sections_bound (k : Type u) [Field k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h : ((psAffineProbe k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
-      (psIsColimit (infinityLocal k)) s) (IsLocalRing.closedPoint _) ∈ V)
-    (h' : ((psAffineProbe k (RatFunc k) (PowerSeries.C (RatFunc.X⁻¹))).desc
-      (psIsColimit (RatFunc k)) s) (IsLocalRing.closedPoint _) ∈ V)
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h : ((zU k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
+      (qY (infinityLocal k)) s) (IsLocalRing.closedPoint _) ∈ V)
+    (h' : ((zU k (RatFunc k) (PowerSeries.C (RatFunc.X⁻¹))).desc
+      (qY (RatFunc k)) s) (IsLocalRing.closedPoint _) ∈ V)
     (r : Γ(V.toScheme, ⊤)) (n : ℕ) :
     RatFunc.inftyValuation k (PowerSeries.coeff n
-      (sectionsToLocal ((psAffineProbe k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)).desc
-        (psIsColimit (RatFunc k)) s) V h' r)) ≤ 1 := by
+      (qw ((zU k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)).desc
+        (qY (RatFunc k)) s) V h' r)) ≤ 1 := by
   have e : Spec.map (CommRingCat.ofHom (PowerSeries.map (infinityInclusion k).toRingHom)) ≫
-      (psAffineProbe k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
-        (psIsColimit (infinityLocal k)) s =
-      (psAffineProbe k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)).desc
-        (psIsColimit (RatFunc k)) s := by
+      (zU k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
+        (qY (infinityLocal k)) s =
+      (zU k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)).desc
+        (qY (RatFunc k)) s := by
     rw [psAffineProbe_natural, PowerSeries.map_C]
     rfl
   have he := DFunLike.congr_fun (sectionsToLocal_natural _ _ _ e V h' h) r
@@ -7041,22 +7041,22 @@ theorem coeffAlg_map (k R : Type u) [Field k] [CommRing R] [Algebra k R] :
   simp only [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map]
 
 theorem coeffAlg_reduce_zero (k : Type u) [Field k] :
-    (seriesQuotientZero k).toAlgHom.comp (seriesReduce k 0) = coeffAlg k k := rfl
+    (ql k).toAlgHom.comp (qZ k 0) = coeffAlg k k := rfl
 
 def relativeZeroPoint (k R : Type u) [Field k] [CommRing R] [Algebra k R] (x : R) :
-    Spec (.of R) ⟶ (directionalDiagram k).obj 0 :=
-  relativeLinePoint k x ((Algebra.ofId k R).comp (seriesQuotientZero k).toAlgHom)
+    Spec (.of R) ⟶ (qD k).obj 0 :=
+  qg k x ((Algebra.ofId k R).comp (ql k).toAlgHom)
 
-def relativeZeroReversePoint (k R : Type u) [Field k] [CommRing R] [Algebra k R] (x : R) :
-    Spec (.of R) ⟶ (directionalDiagram k).obj 0 :=
-  relativeLineReversePoint k x ((Algebra.ofId k R).comp (seriesQuotientZero k).toAlgHom)
+def zp (k R : Type u) [Field k] [CommRing R] [Algebra k R] (x : R) :
+    Spec (.of R) ⟶ (qD k).obj 0 :=
+  qd k x ((Algebra.ofId k R).comp (ql k).toAlgHom)
 
 theorem psDesc_closedPoint_of {k R : Type u} [Field k] [CommRing R]
-    [IsLocalRing R] [Algebra k R] (s : Cocone (directionalDiagram k))
-    (p : DirProbe k (psCocone R)) (g : Spec (.of R) ⟶ (directionalDiagram k).obj 0)
+    [IsLocalRing R] [Algebra k R] (s : Cocone (qD k))
+    (p : DirProbe k (psCocone R)) (g : Spec (.of R) ⟶ (qD k).obj 0)
     (hg : Spec.map (CommRingCat.ofHom (coeffAlg k R).toRingHom) ≫ p.hom =
-      g ≫ (directionalCocone k).ι.app 0) :
-    p.desc (psIsColimit R) s (IsLocalRing.closedPoint _) =
+      g ≫ (qP k).ι.app 0) :
+    p.desc (qY R) s (IsLocalRing.closedPoint _) =
       s.ι.app 0 (g (IsLocalRing.closedPoint R)) := by
   let v := psStageLift (coeffAlg k R).toRingHom 0 (by
     change PowerSeries.constantCoeff (PowerSeries.X : PowerSeries R) ^ (0 + 1) = 0
@@ -7066,11 +7066,11 @@ theorem psDesc_closedPoint_of {k R : Type u} [Field k] [CommRing R]
     change Spec.map (CommRingCat.ofHom v) ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) = _
     rw [← Spec.map_comp]
     rfl
-  letI : IsClosedImmersion ((directionalCocone k).ι.app 0) := dirLeg_closed k 0
+  letI : IsClosedImmersion ((qP k).ι.app 0) := dirLeg_closed k 0
   have he : Spec.map (CommRingCat.ofHom v) ≫ p.stage 0 = g := by
-    apply (cancel_mono ((directionalCocone k).ι.app 0)).mp
+    apply (cancel_mono ((qP k).ι.app 0)).mp
     erw [Category.assoc, p.fac, ← Category.assoc, hv, hg]
-  have hq : Spec.map (CommRingCat.ofHom (coeffAlg k R).toRingHom) ≫ p.desc (psIsColimit R) s =
+  have hq : Spec.map (CommRingCat.ofHom (coeffAlg k R).toRingHom) ≫ p.desc (qY R) s =
       g ≫ s.ι.app 0 := by
     erw [← hv, Category.assoc, p.desc_fac, ← Category.assoc, he]
   haveI : IsLocalHom (coeffAlg k R).toRingHom :=
@@ -7080,70 +7080,70 @@ theorem psDesc_closedPoint_of {k R : Type u} [Field k] [CommRing R]
   exact hc ▸ congrArg (fun f : Spec (.of R) ⟶ s.pt => f (IsLocalRing.closedPoint R)) hq
 
 theorem psAffineDesc_closedPoint (k R : Type u) [Field k] [CommRing R] [IsLocalRing R]
-    [Algebra k R] (s : Cocone (directionalDiagram k)) (x : PowerSeries R) :
-    (psAffineProbe k R x).desc (psIsColimit R) s (IsLocalRing.closedPoint _) =
+    [Algebra k R] (s : Cocone (qD k)) (x : PowerSeries R) :
+    (zU k R x).desc (qY R) s (IsLocalRing.closedPoint _) =
       s.ι.app 0 (relativeZeroPoint k R (PowerSeries.constantCoeff x) (IsLocalRing.closedPoint R)) := by
   apply psDesc_closedPoint_of
   change Spec.map (CommRingCat.ofHom (coeffAlg k R).toRingHom) ≫
-      relativeLinePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) =
-      relativeLinePoint k (PowerSeries.constantCoeff x) _ ≫ relativeLineMap k (seriesReduce k 0)
+      qg k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) =
+      qg k (PowerSeries.constantCoeff x) _ ≫ qG k (qZ k 0)
   rw [relativeLinePoint_natural, relativeLinePoint_changeBase, coeffAlg_map]
   rfl
 
 theorem relativeLineReversePoint_changeBase (k : Type u) [Field k]
     {A B R : Type u} [CommRing A] [CommRing B] [CommRing R]
     [Algebra k A] [Algebra k B] [Algebra k R] (x : R) (a : B →ₐ[k] R) (b : A →ₐ[k] B) :
-    relativeLineReversePoint k x a ≫ relativeLineMap k b =
-      relativeLineReversePoint k x (a.comp b) := by
+    qd k x a ≫ qG k b =
+      qd k x (a.comp b) := by
   apply pullback.hom_ext
-  · simp only [relativeLineReversePoint, relativeLineMap, Category.assoc, pullback.lift_fst]
-  · simp only [relativeLineReversePoint, relativeLineMap, Category.assoc, pullback.lift_snd]
+  · simp only [qd, qG, Category.assoc, pullback.lift_fst]
+  · simp only [qd, qG, Category.assoc, pullback.lift_snd]
     rw [← Category.assoc, pullback.lift_snd, ← Spec.map_comp]
     rfl
 
 theorem psReverseDesc_closedPoint (k R : Type u) [Field k] [CommRing R] [IsLocalRing R]
-    [Algebra k R] (s : Cocone (directionalDiagram k)) (x : PowerSeries R) :
-    (psReverseProbe k R x).desc (psIsColimit R) s (IsLocalRing.closedPoint _) =
-      s.ι.app 0 (relativeZeroReversePoint k R (PowerSeries.constantCoeff x) (IsLocalRing.closedPoint R)) := by
+    [Algebra k R] (s : Cocone (qD k)) (x : PowerSeries R) :
+    (psReverseProbe k R x).desc (qY R) s (IsLocalRing.closedPoint _) =
+      s.ι.app 0 (zp k R (PowerSeries.constantCoeff x) (IsLocalRing.closedPoint R)) := by
   apply psDesc_closedPoint_of
   change Spec.map (CommRingCat.ofHom (coeffAlg k R).toRingHom) ≫
-      relativeLineReversePoint k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) =
-      relativeLineReversePoint k (PowerSeries.constantCoeff x) _ ≫ relativeLineMap k (seriesReduce k 0)
+      qd k x (PowerSeries.mapAlgHom (Algebra.ofId k R)) =
+      qd k (PowerSeries.constantCoeff x) _ ≫ qG k (qZ k 0)
   rw [relativeLineReversePoint_natural, relativeLineReversePoint_changeBase, coeffAlg_map]
   rfl
 
-def stageZeroChart (k : Type u) [Field k] :
-    Spec (.of k[X]) ⟶ (directionalDiagram k).obj 0 :=
-  relativeZeroReversePoint k k[X] Polynomial.X
+def qp (k : Type u) [Field k] :
+    Spec (.of k[X]) ⟶ (qD k).obj 0 :=
+  zp k k[X] Polynomial.X
 
 theorem stageZeroChart_point (k R : Type u) [Field k] [CommRing R] [Algebra k R]
     (x : R) (p : PrimeSpectrum R) :
-    relativeZeroReversePoint k R x p = stageZeroChart k
+    zp k R x p = qp k
       (PrimeSpectrum.comap (Polynomial.aeval x : k[X] →ₐ[k] R).toRingHom p) := by
-  change relativeZeroReversePoint k R x p =
+  change zp k R x p =
     (Spec.map (CommRingCat.ofHom (Polynomial.aeval x : k[X] →ₐ[k] R).toRingHom) ≫
-      stageZeroChart k) p
-  unfold stageZeroChart relativeZeroReversePoint
+      qp k) p
+  unfold qp zp
   erw [relativeLineReversePoint_natural, Polynomial.aeval_X]
-  have he : (Algebra.ofId k R).comp (seriesQuotientZero k).toAlgHom =
-      (Polynomial.aeval x).comp ((Algebra.ofId k k[X]).comp (seriesQuotientZero k).toAlgHom) :=
+  have he : (Algebra.ofId k R).comp (ql k).toAlgHom =
+      (Polynomial.aeval x).comp ((Algebra.ofId k k[X]).comp (ql k).toAlgHom) :=
     AlgHom.ext fun a => ((Polynomial.aeval x).commutes _).symm
   erw [he]
 
 theorem localPolynomial_center (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
     PrimeSpectrum.comap (Polynomial.aeval
-      (algebraMap k[X] (localPolynomialRing k v) Polynomial.X) :
-      k[X] →ₐ[k] localPolynomialRing k v).toRingHom (IsLocalRing.closedPoint _) =
+      (algebraMap k[X] (qW k v) Polynomial.X) :
+      k[X] →ₐ[k] qW k v).toRingHom (IsLocalRing.closedPoint _) =
         ⟨v.asIdeal, v.isMaximal.isPrime⟩ := by
   have he : (Polynomial.aeval
-      (algebraMap k[X] (localPolynomialRing k v) Polynomial.X) :
-      k[X] →ₐ[k] localPolynomialRing k v).toRingHom =
-        algebraMap k[X] (localPolynomialRing k v) := by
+      (algebraMap k[X] (qW k v) Polynomial.X) :
+      k[X] →ₐ[k] qW k v).toRingHom =
+        algebraMap k[X] (qW k v) := by
     apply Polynomial.ringHom_ext
     · intro b
-      change Polynomial.aeval (algebraMap k[X] (localPolynomialRing k v) Polynomial.X) (Polynomial.C b) = _
+      change Polynomial.aeval (algebraMap k[X] (qW k v) Polynomial.X) (Polynomial.C b) = _
       rw [Polynomial.aeval_C]
-      exact IsScalarTower.algebraMap_apply k k[X] (localPolynomialRing k v) b
+      exact IsScalarTower.algebraMap_apply k k[X] (qW k v) b
     · simp
   rw [he]
   apply PrimeSpectrum.ext
@@ -7167,24 +7167,24 @@ theorem genericReverse_center (k : Type u) [Field k] :
 
 theorem relativeZeroPoint_field (k : Type u) [Field k] (a : k) :
     relativeZeroPoint k k a (⊥ : PrimeSpectrum k) =
-      (directionalZeroIso k).inv (projectiveLinePoint k a) := by
+      (qM k).inv (qT k a) := by
   let p := relativeZeroPoint k k a
-  have hp : p ≫ (directionalZeroIso k).hom = algebraicPoint k a := by
-    change relativeLinePoint k a (seriesQuotientZero k).toAlgHom ≫
-      relativeLineMap k (seriesQuotientZero k).symm.toAlgHom ≫ pullback.fst _ _ = _
+  have hp : p ≫ (qM k).hom = zC k a := by
+    change qg k a (ql k).toAlgHom ≫
+      qG k (ql k).symm.toAlgHom ≫ pullback.fst _ _ = _
     rw [← Category.assoc, relativeLinePoint_changeBase]
     exact pullback.lift_fst _ _ _
-  have he : p = algebraicPoint k a ≫ (directionalZeroIso k).inv := by
+  have he : p = zC k a ≫ (qM k).inv := by
     rw [← hp, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   change p (⊥ : PrimeSpectrum k) = _
   rw [he]
-  change (directionalZeroIso k).inv (algebraicPoint k a (⊥ : PrimeSpectrum k)) = _
+  change (qM k).inv (zC k a (⊥ : PrimeSpectrum k)) = _
   rw [algebraicPoint_closedPoint]
 
 theorem origin_center (k R : Type u) [Field k] [CommRing R] [IsLocalRing R] [Algebra k R]
     (x : R) (hx : x ∈ IsLocalRing.maximalIdeal R) :
     relativeZeroPoint k R x (IsLocalRing.closedPoint R) =
-      (directionalZeroIso k).inv (projectiveLinePoint k 0) := by
+      (qM k).inv (qT k 0) := by
   letI : Field (IsLocalRing.ResidueField R) := inferInstance
   let A := IsLocalRing.ResidueField R
   let φ : R →ₐ[k] A := IsScalarTower.toAlgHom k R A
@@ -7193,8 +7193,8 @@ theorem origin_center (k R : Type u) [Field k] [CommRing R] [IsLocalRing R] [Alg
       Spec.map (CommRingCat.ofHom (Algebra.ofId k A).toRingHom) ≫ relativeZeroPoint k k 0 := by
     unfold relativeZeroPoint
     erw [relativeLinePoint_natural, relativeLinePoint_natural, hh, map_zero]
-    have he : φ.comp ((Algebra.ofId k R).comp (seriesQuotientZero k).toAlgHom) =
-        (Algebra.ofId k A).comp ((Algebra.ofId k k).comp (seriesQuotientZero k).toAlgHom) :=
+    have he : φ.comp ((Algebra.ofId k R).comp (ql k).toAlgHom) =
+        (Algebra.ofId k A).comp ((Algebra.ofId k k).comp (ql k).toAlgHom) :=
       AlgHom.ext fun a => φ.commutes _
     erw [he]
   have hφ : Spec.map (CommRingCat.ofHom φ.toRingHom) (⊥ : PrimeSpectrum A) =
@@ -7204,74 +7204,74 @@ theorem origin_center (k R : Type u) [Field k] [CommRing R] [IsLocalRing R] [Alg
     exact Ideal.mk_ker
   have hk : (Spec.map (CommRingCat.ofHom (Algebra.ofId k A).toRingHom)) (⊥ : PrimeSpectrum A) =
       (⊥ : PrimeSpectrum k) := Subsingleton.elim _ _
-  have h := congrArg (fun f : Spec (.of A) ⟶ (directionalDiagram k).obj 0 => f (⊥ : PrimeSpectrum A)) hf
+  have h := congrArg (fun f : Spec (.of A) ⟶ (qD k).obj 0 => f (⊥ : PrimeSpectrum A)) hf
   change relativeZeroPoint k R x (Spec.map (CommRingCat.ofHom φ.toRingHom) (⊥ : PrimeSpectrum A)) =
     relativeZeroPoint k k 0 (Spec.map (CommRingCat.ofHom (Algebra.ofId k A).toRingHom) (⊥ : PrimeSpectrum A)) at h
   rw [hφ, hk] at h
   exact h.trans (relativeZeroPoint_field k 0)
 
 theorem zeroReverse_rational (k : Type u) [Field k] (a : k) (ha : a ≠ 0) :
-    relativeZeroReversePoint k k a⁻¹ (⊥ : PrimeSpectrum k) =
-      (directionalZeroIso k).inv (projectiveLinePoint k a) := by
+    zp k k a⁻¹ (⊥ : PrimeSpectrum k) =
+      (qM k).inv (qT k a) := by
   let v : kˣ := (Units.mk0 a ha)⁻¹
-  have e : relativeZeroReversePoint k k a⁻¹ = relativeZeroPoint k k a :=
+  have e : zp k k a⁻¹ = relativeZeroPoint k k a :=
     relativeLineReversePoint_unit k v _
   rw [e]
   exact relativeZeroPoint_field k a
 
 theorem generic_stage_mem (k : Type u) [Field k] [Infinite k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
+    (s : Cocone (qD k)) (V : s.pt.Opens)
     (hV : ∃ x, s.ι.app 0 x ∈ V) :
-    s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V := by
+    s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V := by
   obtain ⟨x,hx⟩ := hV
-  let U := (directionalZeroIso k).inv ⁻¹ᵁ (s.ι.app 0 ⁻¹ᵁ V)
-  have hU : (U : Set _).Nonempty := ⟨(directionalZeroIso k).hom x, by
-    change s.ι.app 0 ((directionalZeroIso k).inv ((directionalZeroIso k).hom x)) ∈ V
-    have he := congrArg (fun f : (directionalDiagram k).obj 0 ⟶ _ => f x)
-      (directionalZeroIso k).hom_inv_id
-    rwa [show (directionalZeroIso k).inv ((directionalZeroIso k).hom x) = x from he]⟩
+  let U := (qM k).inv ⁻¹ᵁ (s.ι.app 0 ⁻¹ᵁ V)
+  have hU : (U : Set _).Nonempty := ⟨(qM k).hom x, by
+    change s.ι.app 0 ((qM k).inv ((qM k).hom x)) ∈ V
+    have he := congrArg (fun f : (qD k).obj 0 ⟶ _ => f x)
+      (qM k).hom_inv_id
+    rwa [show (qM k).inv ((qM k).hom x) = x from he]⟩
   obtain ⟨a,b,ha,hb,hab,haU,hbU⟩ := projectiveLinePoint_in_open k U hU
-  change s.ι.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k a)) ∈ V at haU
+  change s.ι.app 0 ((qM k).inv (qT k a)) ∈ V at haU
   rw [← zeroReverse_rational k a ha, stageZeroChart_point] at haU
   exact ((PrimeSpectrum.le_iff_specializes ⊥ _).mp bot_le).mem_open
-    ((stageZeroChart k ≫ s.ι.app 0) ⁻¹ᵁ V).2 haU
+    ((qp k ≫ s.ι.app 0) ⁻¹ᵁ V).2 haU
 
-def genericDirectionalProbe (k : Type u) [Field k] : DirProbe k (psCocone (RatFunc k)) :=
-  psAffineProbe k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)
+def qm (k : Type u) [Field k] : DirProbe k (psCocone (RatFunc k)) :=
+  zU k (RatFunc k) (PowerSeries.C RatFunc.X⁻¹)
 
-theorem genericProbe_matches_reverse (k : Type u) [Field k] (s : Cocone (directionalDiagram k)) :
-    (genericDirectionalProbe k).desc (psIsColimit (RatFunc k)) s =
-      (psReverseProbe k (RatFunc k) (PowerSeries.C RatFunc.X)).desc (psIsColimit _) s :=
+theorem genericProbe_matches_reverse (k : Type u) [Field k] (s : Cocone (qD k)) :
+    (qm k).desc (qY (RatFunc k)) s =
+      (psReverseProbe k (RatFunc k) (PowerSeries.C RatFunc.X)).desc (qY _) s :=
   (psProbes_compare k (RatFunc k)
     (Units.map PowerSeries.C.toMonoidHom (Units.mk0 RatFunc.X RatFunc.X_ne_zero)) s).symm
 
-theorem genericProbe_center (k : Type u) [Field k] (s : Cocone (directionalDiagram k)) :
-    (genericDirectionalProbe k).desc (psIsColimit (RatFunc k)) s (IsLocalRing.closedPoint _) =
-      s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) := by
+theorem genericProbe_center (k : Type u) [Field k] (s : Cocone (qD k)) :
+    (qm k).desc (qY (RatFunc k)) s (IsLocalRing.closedPoint _) =
+      s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) := by
   rw [genericProbe_matches_reverse, psReverseDesc_closedPoint, PowerSeries.constantCoeff_C,
     stageZeroChart_point, genericReverse_center]
 
 def localDirectionalProbe (k : Type u) [Field k] (v : MaximalSpectrum k[X]) :
-    DirProbe k (psCocone (localPolynomialRing k v)) :=
-  psReverseProbe k (localPolynomialRing k v)
-    (PowerSeries.C (algebraMap k[X] (localPolynomialRing k v) Polynomial.X))
+    DirProbe k (psCocone (qW k v)) :=
+  psReverseProbe k (qW k v)
+    (PowerSeries.C (algebraMap k[X] (qW k v) Polynomial.X))
 
 theorem localProbe_center (k : Type u) [Field k] (v : MaximalSpectrum k[X])
-    (s : Cocone (directionalDiagram k)) :
-    (localDirectionalProbe k v).desc (psIsColimit _) s (IsLocalRing.closedPoint _) =
-      s.ι.app 0 (stageZeroChart k ⟨v.asIdeal, v.isMaximal.isPrime⟩) := by
+    (s : Cocone (qD k)) :
+    (localDirectionalProbe k v).desc (qY _) s (IsLocalRing.closedPoint _) =
+      s.ι.app 0 (qp k ⟨v.asIdeal, v.isMaximal.isPrime⟩) := by
   rw [localDirectionalProbe, psReverseDesc_closedPoint, PowerSeries.constantCoeff_C,
     stageZeroChart_point, localPolynomial_center]
 
 theorem localProbe_compare (k : Type u) [Field k] (v : MaximalSpectrum k[X])
-    (s : Cocone (directionalDiagram k)) :
-    Spec.map (CommRingCat.ofHom (PowerSeries.map (localRationalInclusion k v).toRingHom)) ≫
-      (localDirectionalProbe k v).desc (psIsColimit _) s =
-        (genericDirectionalProbe k).desc (psIsColimit _) s := by
+    (s : Cocone (qD k)) :
+    Spec.map (CommRingCat.ofHom (PowerSeries.map (zD k v).toRingHom)) ≫
+      (localDirectionalProbe k v).desc (qY _) s =
+        (qm k).desc (qY _) s := by
   rw [localDirectionalProbe, psReverseProbe_natural, PowerSeries.map_C,
     genericProbe_matches_reverse]
-  change (psReverseProbe k (RatFunc k) (PowerSeries.C (localRationalInclusion k v
-    (algebraMap k[X] _ Polynomial.X)))).desc (psIsColimit _) s = _
+  change (psReverseProbe k (RatFunc k) (PowerSeries.C (zD k v
+    (algebraMap k[X] _ Polynomial.X)))).desc (qY _) s = _
   rw [localRationalInclusion_X]
 
 theorem infinityCoordinate_mem_maximal (k : Type u) [Field k] :
@@ -7288,19 +7288,19 @@ section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial Classical WithZero
 
-def specialPreimage (k : Type u) [Field k] (s : Cocone (directionalDiagram k)) (V : s.pt.Opens) :
+def specialPreimage (k : Type u) [Field k] (s : Cocone (qD k)) (V : s.pt.Opens) :
     (Spec (.of k[X])).Opens :=
-  (stageZeroChart k ≫ s.ι.app 0) ⁻¹ᵁ V
+  (qp k ≫ s.ι.app 0) ⁻¹ᵁ V
 
-def genericSectionMap (k : Type u) [Field k] (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V) : Γ(V.toScheme, ⊤) →+* PowerSeries (RatFunc k) :=
-  sectionsToLocal ((genericDirectionalProbe k).desc (psIsColimit _) s) V
+def genericSectionMap (k : Type u) [Field k] (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V) : Γ(V.toScheme, ⊤) →+* PowerSeries (RatFunc k) :=
+  qw ((qm k).desc (qY _) s) V
     ((genericProbe_center k s).symm ▸ h)
 
 theorem finiteExcludedCenters (k : Type u) [Field k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V) :
-    {v : MaximalSpectrum k[X] | s.ι.app 0 (stageZeroChart k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∉ V}.Finite := by
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V) :
+    {v : MaximalSpectrum k[X] | s.ι.app 0 (qp k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∉ V}.Finite := by
   let U := specialPreimage k s V
   have hu : (⊥ : PrimeSpectrum k[X]) ∈ U := h
   obtain ⟨_, ⟨_, ⟨f, rfl⟩, rfl⟩, hf, hle⟩ :=
@@ -7314,13 +7314,13 @@ theorem finiteExcludedCenters (k : Type u) [Field k]
   exact hv (hle ((PrimeSpectrum.mem_basicOpen f ⟨v.asIdeal,v.isMaximal.isPrime⟩).mpr hn))
 
 theorem goodCenter_section (k : Type u) [Field k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V)
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V)
     (v : MaximalSpectrum k[X])
-    (hv : s.ι.app 0 (stageZeroChart k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∈ V)
+    (hv : s.ι.app 0 (qp k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∈ V)
     (r : Γ(V.toScheme, ⊤)) :
-    genericSectionMap k s V h r ∈ locallyRegularSeries k v := by
-  let d := (localDirectionalProbe k v).desc (psIsColimit _) s
+    genericSectionMap k s V h r ∈ zV k v := by
+  let d := (localDirectionalProbe k v).desc (qY _) s
   have hd : d (IsLocalRing.closedPoint _) ∈ V := (localProbe_center k v s).symm ▸ hv
   have hn := DFunLike.congr_fun
     (sectionsToLocal_natural _ _ _ (localProbe_compare k v s) V
@@ -7328,14 +7328,14 @@ theorem goodCenter_section (k : Type u) [Field k]
   rw [genericSectionMap, ← hn]
   exact localSeries_mem k v _
 
-theorem chosenBasicOpen (k : Type u) [Field k] (s : Cocone (directionalDiagram k))
+theorem chosenBasicOpen (k : Type u) [Field k] (s : Cocone (qD k))
     (V W : s.pt.Opens) (hW : IsAffineOpen W)
-    (hV : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V)
-    (hW' : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ W) :
+    (hV : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V)
+    (hW' : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ W) :
     ∃ f : Γ(W.toScheme, ⊤),
-      s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ Set.range ((W.toScheme.basicOpen f).ι ≫ W.ι) ∧
+      s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ Set.range ((W.toScheme.basicOpen f).ι ≫ W.ι) ∧
       Set.range ((W.toScheme.basicOpen f).ι ≫ W.ι) ⊆ Set.range V.ι := by
-  let z : W.toScheme := ⟨s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])), hW'⟩
+  let z : W.toScheme := ⟨s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])), hW'⟩
   letI : IsAffine W.toScheme := hW
   let U := W.ι ⁻¹ᵁ V
   have hz : z ∈ U := hV
@@ -7347,20 +7347,20 @@ theorem chosenBasicOpen (k : Type u) [Field k] (s : Cocone (directionalDiagram k
   exact hle x.property
 
 theorem badCenter_section (k : Type u) [Field k] [Infinite k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V)
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V)
     (v : MaximalSpectrum k[X]) :
     ∃ Q : (PowerSeries k)[X], Q.Monic ∧ ∀ r : Γ(V.toScheme, ⊤),
-      ∃ N : ℕ, rationalize k (Q ^ N) * genericSectionMap k s V h r ∈
-        locallyRegularSeries k v := by
-  let x := s.ι.app 0 (stageZeroChart k ⟨v.asIdeal,v.isMaximal.isPrime⟩)
+      ∃ N : ℕ, qh k (Q ^ N) * genericSectionMap k s V h r ∈
+        zV k v := by
+  let x := s.ι.app 0 (qp k ⟨v.asIdeal,v.isMaximal.isPrime⟩)
   obtain ⟨W,hW,hxW,_⟩ := exists_isAffineOpen_mem_and_subset (X := s.pt) (U := ⊤) (x := x)
     (by simp)
   have hw := generic_stage_mem k s W ⟨_,hxW⟩
   obtain ⟨f,hf,hfV⟩ := chosenBasicOpen k s V W hW h hw
-  let g := (genericDirectionalProbe k).desc (psIsColimit _) s
-  let b := (localDirectionalProbe k v).desc (psIsColimit _) s
-  let F := PowerSeries.map (localRationalInclusion k v).toRingHom
+  let g := (qm k).desc (qY _) s
+  let b := (localDirectionalProbe k v).desc (qY _) s
+  let F := PowerSeries.map (zD k v).toRingHom
   have hg : g (IsLocalRing.closedPoint _) ∈ V := (genericProbe_center k s).symm ▸ h
   have hgw : g (IsLocalRing.closedPoint _) ∈ W := (genericProbe_center k s).symm ▸ hw
   have hbw : b (IsLocalRing.closedPoint _) ∈ W := (localProbe_center k v s).symm ▸ hxW
@@ -7376,16 +7376,16 @@ theorem badCenter_section (k : Type u) [Field k] [Infinite k]
   let d := IsOpenImmersion.lift j g hgj
   let a := IsOpenImmersion.lift V.ι j hfV
   have hdf : d ≫ j = g := IsOpenImmersion.lift_fac _ _ _
-  have hf_nat : F.comp (sectionsToLocal b W hbw) = sectionsToLocal g W hgw :=
+  have hf_nat : F.comp (qw b W hbw) = qw g W hgw :=
     sectionsToLocal_natural _ _ _ (localProbe_compare k v s) W hgw hbw
-  let c := sectionsToLocal b W hbw f
-  have hunit : IsUnit (sectionsToLocal g W hgw f) := by
+  let c := qw b W hbw f
+  have hunit : IsUnit (qw g W hgw f) := by
     letI : IsAffine W.toScheme := hW
-    let q := IsOpenImmersion.lift W.ι g (localSpec_range_in_open g W hgw)
+    let q := IsOpenImmersion.lift W.ι g (zi g W hgw)
     have hdq : d ≫ D.ι = q := by
       apply (cancel_mono W.ι).mp
       rw [Category.assoc, IsOpenImmersion.lift_fac, IsOpenImmersion.lift_fac]
-    have he : sectionsToLocal g W hgw f =
+    have he : qw g W hgw f =
         (d.appTop ≫ (Scheme.ΓSpecIso (.of (PowerSeries (RatFunc k)))).hom)
           (algebraMap Γ(W.toScheme, ⊤) Γ(D, ⊤) f) := by
       change (q.appTop ≫ _).hom f = (D.ι.appTop ≫ d.appTop ≫ _).hom f
@@ -7397,7 +7397,7 @@ theorem badCenter_section (k : Type u) [Field k] [Infinite k]
     have hh := (PowerSeries.isUnit_iff_constantCoeff.mp ht).ne_zero
     intro hzero
     apply hh
-    change PowerSeries.constantCoeff (PowerSeries.map (localRationalInclusion k v).toRingHom c) = 0
+    change PowerSeries.constantCoeff (PowerSeries.map (zD k v).toRingHom c) = 0
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
       PowerSeries.coeff_zero_eq_constantCoeff_apply, hzero, map_zero]
   obtain ⟨p,hp,hi,hI⟩ := monic_maximal_generator k v
@@ -7405,9 +7405,9 @@ theorem badCenter_section (k : Type u) [Field k] [Infinite k]
   refine ⟨Q,hQ,fun r => ?_⟩
   obtain ⟨z,N,hz⟩ := basicOpen_restriction_fraction g V W hW hg hgw f a
     (IsOpenImmersion.lift_fac _ _ _) d hdf r
-  refine ⟨N,local_power_clears k v Q c (sectionsToLocal b W hbw z) q hq _ N ?_⟩
-  change sectionsToLocal g V hg r * F (sectionsToLocal b W hbw f) ^ N =
-    F (sectionsToLocal b W hbw z)
+  refine ⟨N,local_power_clears k v Q c (qw b W hbw z) q hq _ N ?_⟩
+  change qw g V hg r * F (qw b W hbw f) ^ N =
+    F (qw b W hbw z)
   simpa only [← RingHom.comp_apply, hf_nat] using hz
 
 /- Work in the reversed coordinate, with the special origin at infinity.
@@ -7415,35 +7415,35 @@ The finitely many excluded closed points give a single product of
 denominators. For each section, powers of these factors clear its poles,
 and the bound at infinity bounds the degrees of all its coefficients. -/
 theorem affineSections_algebraize (k : Type u) [Field k] [Infinite k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h₀ : s.ι.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k 0)) ∈ V)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V) :
-    ∃ (W : (PowerSeries k)[X]) (hu : IsUnit (reversedRationalize k W))
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h₀ : s.ι.app 0 ((qM k).inv (qT k 0)) ∈ V)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V) :
+    ∃ (W : (PowerSeries k)[X]) (hu : IsUnit (qO k W))
       (f : Γ(V.toScheme, ⊤) →+* Localization.Away W),
-      W.coeff 0 = 1 ∧ (reverseChartMap k W hu).comp f = genericSectionMap k s V h := by
+      W.coeff 0 = 1 ∧ (qa k W hu).comp f = genericSectionMap k s V h := by
   let E := (finiteExcludedCenters k s V h).toFinset
   have hE (v : MaximalSpectrum k[X]) : v ∈ E ↔
-      s.ι.app 0 (stageZeroChart k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∉ V :=
+      s.ι.app 0 (qp k ⟨v.asIdeal,v.isMaximal.isPrime⟩) ∉ V :=
     Set.Finite.mem_toFinset _
   let g := genericSectionMap k s V h
   have hb (v : MaximalSpectrum k[X]) := badCenter_section k s V h v
   choose Q hQ hN using hb
-  have he (r : Γ(V.toScheme, ⊤)) : ∀ v, ∃ N : ℕ, rationalize k (Q v ^ N) * g r ∈
-      locallyRegularSeries k v := fun v => hN v r
-  have hinfty : ((psAffineProbe k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
-      (psIsColimit (infinityLocal k)) s) (IsLocalRing.closedPoint _) ∈ V := by
+  have he (r : Γ(V.toScheme, ⊤)) : ∀ v, ∃ N : ℕ, qh k (Q v ^ N) * g r ∈
+      zV k v := fun v => hN v r
+  have hinfty : ((zU k (infinityLocal k) (PowerSeries.C (infinityCoordinate k))).desc
+      (qY (infinityLocal k)) s) (IsLocalRing.closedPoint _) ∈ V := by
     rw [psAffineDesc_closedPoint, PowerSeries.constantCoeff_C,
       origin_center k _ _ (infinityCoordinate_mem_maximal k)]
     exact h₀
   have hr (r : Γ(V.toScheme, ⊤)) : g r ∈ Set.range
-      (reverseChartMap k (chartDenominator k E Q) (chartDenominator_isUnit k E Q (fun v _ => hQ v))) := by
+      (qa k (zN k E Q) (zP k E Q (fun v _ => hQ v))) := by
     choose N hN' using he r
     apply algebraize_into_reverseChart k (g r) E Q N (fun v _ => hQ v)
     · exact infinityProbe_sections_bound k s V hinfty ((genericProbe_center k s).symm ▸ h) r
     · intro v hv
       exact goodCenter_section k s V h v (not_not.mp (fun hn => hv ((hE v).mpr hn))) r
     · exact fun v _ => hN' v
-  exact ⟨chartDenominator k E Q, chartDenominator_isUnit k E Q (fun v _ => hQ v),
+  exact ⟨zN k E Q, zP k E Q (fun v _ => hQ v),
     algebraizeSectionsInReverseChart k g E Q (fun v _ => hQ v) hr,
     chartDenominator_coeff_zero k E Q (fun v _ => hQ v),
     algebraizeSectionsInReverseChart_comp k g E Q (fun v _ => hQ v) hr⟩
@@ -7454,52 +7454,52 @@ section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial Classical
 
-def seriesPolyReduce (k : Type u) [Field k] (n : ℕ) :
-    (PowerSeries k)[X] →+* (seriesQuotient k n)[X] :=
-  (Polynomial.mapAlgHom (seriesReduce k n)).toRingHom
+def qJ (k : Type u) [Field k] (n : ℕ) :
+    (PowerSeries k)[X] →+* (qE k n)[X] :=
+  (Polynomial.mapAlgHom (qZ k n)).toRingHom
 
-def finiteLineChart (k A : Type u) [Field k] [CommRing A] [Algebra k A] :
-    Spec (.of A[X]) ⟶ relativeLine k A :=
-  relativeLinePolynomialPoint k (AlgHom.id k A[X])
+def qn (k A : Type u) [Field k] [CommRing A] [Algebra k A] :
+    Spec (.of A[X]) ⟶ zQ k A :=
+  qC k (AlgHom.id k A[X])
 
 theorem finiteLineChart_base (k A B : Type u) [Field k] [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] (f : A →ₐ[k] B) :
-    finiteLineChart k B ≫ relativeLineMap k f =
-      Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom f.toRingHom)) ≫ finiteLineChart k A := by
-  change relativeLinePolynomialPoint k (AlgHom.id k B[X]) ≫ relativeLineMap k f =
+    qn k B ≫ qG k f =
+      Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom f.toRingHom)) ≫ qn k A := by
+  change qC k (AlgHom.id k B[X]) ≫ qG k f =
     Spec.map (CommRingCat.ofHom (Polynomial.mapAlgHom f).toRingHom) ≫
-      relativeLinePolynomialPoint k (AlgHom.id k A[X])
-  rw [relativeLinePolynomialPoint_changeBase, relativeLinePolynomialPoint_comp,
+      qC k (AlgHom.id k A[X])
+  rw [zm, zK,
     AlgHom.id_comp, AlgHom.comp_id]
 
-def chartReduction (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
-    Localization.Away W →+* Localization.Away (seriesPolyReduce k n W) := by
-  exact IsLocalization.Away.map (P := (seriesQuotient k n)[X]) _ _ (seriesPolyReduce k n) W
+def zM (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
+    Localization.Away W →+* Localization.Away (qJ k n W) := by
+  exact IsLocalization.Away.map (P := (qE k n)[X]) _ _ (qJ k n) W
 
 def chartStageInclusion (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
-    CommRingCat.of (seriesQuotient k n)[X] ⟶ CommRingCat.of (Localization.Away (seriesPolyReduce k n W)) :=
+    CommRingCat.of (qE k n)[X] ⟶ CommRingCat.of (Localization.Away (qJ k n W)) :=
   CommRingCat.ofHom (algebraMap _ _)
 
 theorem chartReduction_eval (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ)
     (x : (PowerSeries k)[X]) :
-    chartReduction k W n (algebraMap (PowerSeries k)[X] (Localization.Away W) x) =
-      chartStageInclusion k W n (seriesPolyReduce k n x) := by
-  unfold chartReduction IsLocalization.Away.map chartStageInclusion
+    zM k W n (algebraMap (PowerSeries k)[X] (Localization.Away W) x) =
+      chartStageInclusion k W n (qJ k n x) := by
+  unfold zM IsLocalization.Away.map chartStageInclusion
   exact IsLocalization.map_eq _ _
 
-def chartStageMap (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
-    Spec (.of (Localization.Away (seriesPolyReduce k n W))) ⟶ (directionalDiagram k).obj n :=
-  Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫ finiteLineChart k (seriesQuotient k n)
+def zl (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
+    Spec (.of (Localization.Away (qJ k n W))) ⟶ (qD k).obj n :=
+  Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫ qn k (qE k n)
 
 def chartMap (k : Type u) [Field k] (W : (PowerSeries k)[X]) :
-    Spec (.of (Localization.Away W)) ⟶ (directionalCocone k).pt :=
-  Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫ finiteLineChart k (PowerSeries k)
+    Spec (.of (Localization.Away W)) ⟶ (qP k).pt :=
+  Spec.map (CommRingCat.ofHom (algebraMap _ _)) ≫ qn k (PowerSeries k)
 
 theorem chartStageMap_fac (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : ℕ) :
-    chartStageMap k W n ≫ (directionalCocone k).ι.app n =
-      Spec.map (CommRingCat.ofHom (chartReduction k W n)) ≫ chartMap k W := by
-  change (_ ≫ finiteLineChart k (seriesQuotient k n)) ≫ relativeLineMap k (seriesReduce k n) =
-    _ ≫ _ ≫ finiteLineChart k (PowerSeries k)
+    zl k W n ≫ (qP k).ι.app n =
+      Spec.map (CommRingCat.ofHom (zM k W n)) ≫ chartMap k W := by
+  change (_ ≫ qn k (qE k n)) ≫ qG k (qZ k n) =
+    _ ≫ _ ≫ qn k (PowerSeries k)
   rw [Category.assoc, finiteLineChart_base, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
   congr 2
   apply CommRingCat.hom_ext
@@ -7508,7 +7508,7 @@ theorem chartStageMap_fac (k : Type u) [Field k] (W : (PowerSeries k)[X]) (n : �
   exact (chartReduction_eval k W n x).symm
 
 def genericPolyMap (k : Type u) [Field k] (n : ℕ) :
-    (seriesQuotient k n)[X] →+* psStage (RatFunc k) n :=
+    (qE k n)[X] →+* psStage (RatFunc k) n :=
   let f := PowerSeries.map (algebraMap k (RatFunc k))
   let q := Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))
   Polynomial.eval₂RingHom
@@ -7516,34 +7516,34 @@ def genericPolyMap (k : Type u) [Field k] (n : ℕ) :
     (q (PowerSeries.C RatFunc.X⁻¹))
 
 theorem genericPolyMap_comp (k : Type u) [Field k] (n : ℕ) :
-    (genericPolyMap k n).comp (seriesPolyReduce k n) =
-      (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))).comp (reversedRationalize k) := by
+    (genericPolyMap k n).comp (qJ k n) =
+      (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))).comp (qO k) := by
   apply Polynomial.ringHom_ext
   · intro r
-    rw [RingHom.comp_apply, show seriesPolyReduce k n (Polynomial.C r) =
-      Polynomial.C (seriesReduce k n r) from Polynomial.map_C _]
-    simp only [genericPolyMap, RingHom.comp_apply, reversedRationalize,
+    rw [RingHom.comp_apply, show qJ k n (Polynomial.C r) =
+      Polynomial.C (qZ k n r) from Polynomial.map_C _]
+    simp only [genericPolyMap, RingHom.comp_apply, qO,
       Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
     erw [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
     rfl
-  · simp [genericPolyMap, reversedRationalize, seriesPolyReduce]
+  · simp [genericPolyMap, qO, qJ]
     erw [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
 
 theorem rationalize_coeff (k : Type u) [Field k] (n : ℕ) (p : (PowerSeries k)[X]) :
-    PowerSeries.coeff n (rationalize k p) =
-      algebraMap k[X] (RatFunc k) (PowerSeries.coeff n (polynomialToSeries k p)) := by
-  simp [rationalize]
+    PowerSeries.coeff n (qh k p) =
+      algebraMap k[X] (RatFunc k) (PowerSeries.coeff n (zE k p)) := by
+  simp [qh]
 
 theorem genericPolyMap_injective (k : Type u) [Field k] (n : ℕ) :
     Function.Injective (genericPolyMap k n) := by
   apply (injective_iff_map_eq_zero _).mpr
   intro p hp
-  obtain ⟨q,rfl⟩ := Polynomial.map_surjective (seriesReduce k n).toRingHom
+  obtain ⟨q,rfl⟩ := Polynomial.map_surjective (qZ k n).toRingHom
     Ideal.Quotient.mk_surjective p
-  change ((genericPolyMap k n).comp (seriesPolyReduce k n)) q = 0 at hp
+  change ((genericPolyMap k n).comp (qJ k n)) q = 0 at hp
   rw [genericPolyMap_comp, RingHom.comp_apply, ← map_zero (Ideal.Quotient.mk
     (psIdeal (RatFunc k) ^ (n+1))), psStage_mk_eq] at hp
-  have hq (i : ℕ) (hi : i ≤ n) : PowerSeries.coeff i (rationalize k q.reverse) = 0 := by
+  have hq (i : ℕ) (hi : i ≤ n) : PowerSeries.coeff i (qh k q.reverse) = 0 := by
     have h := congrArg (PowerSeries.coeff i)
       (reversedRationalize_reflect k q.natDegree q.reverse (Polynomial.reverse_natDegree_le q))
     have hrev : q.reverse.reflect q.natDegree = q :=
@@ -7551,56 +7551,56 @@ theorem genericPolyMap_injective (k : Type u) [Field k] (n : ℕ) :
     rw [hrev] at h
     rw [← h, ← map_pow PowerSeries.C, PowerSeries.coeff_mul_C, hp i hi]
     simp
-  have hz : Polynomial.map (seriesReduce k n).toRingHom q.reverse = 0 := by
+  have hz : Polynomial.map (qZ k n).toRingHom q.reverse = 0 := by
     ext i
     rw [Polynomial.coeff_map, Polynomial.coeff_zero]
     change Ideal.Quotient.mk (psIdeal k ^ (n + 1)) _ = 0
     rw [← map_zero (Ideal.Quotient.mk (psIdeal k ^ (n+1))), psStage_mk_eq]
     intro a ha
-    rw [map_zero, ← coeff_polynomialToSeries]
+    rw [map_zero, ← zq]
     have h := hq a ha
     rw [rationalize_coeff, ← map_zero (algebraMap k[X] (RatFunc k))] at h
     rw [(IsFractionRing.injective k[X] (RatFunc k)) h, Polynomial.coeff_zero]
-  have hf : (q.reverse.map (seriesReduce k n).toRingHom).reflect q.natDegree =
-      Polynomial.map (seriesReduce k n).toRingHom q := by
+  have hf : (q.reverse.map (qZ k n).toRingHom).reflect q.natDegree =
+      Polynomial.map (qZ k n).toRingHom q := by
     rw [Polynomial.reflect_map]
     congr 1
     exact Polynomial.reflect_reflect
   rw [hz, Polynomial.reflect_zero] at hf
   exact hf.symm
 
-def genericChartStageMap (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : IsUnit (reversedRationalize k W)) (n : ℕ) :
-    Localization.Away (seriesPolyReduce k n W) →+* psStage (RatFunc k) n :=
-  IsLocalization.Away.lift (g := genericPolyMap k n) (seriesPolyReduce k n W) (show IsUnit ((genericPolyMap k n) (seriesPolyReduce k n W)) from by
-    change IsUnit (((genericPolyMap k n).comp (seriesPolyReduce k n)) W)
+def za (k : Type u) [Field k] (W : (PowerSeries k)[X])
+    (hW : IsUnit (qO k W)) (n : ℕ) :
+    Localization.Away (qJ k n W) →+* psStage (RatFunc k) n :=
+  IsLocalization.Away.lift (g := genericPolyMap k n) (qJ k n W) (show IsUnit ((genericPolyMap k n) (qJ k n W)) from by
+    change IsUnit (((genericPolyMap k n).comp (qJ k n)) W)
     rw [genericPolyMap_comp]
     exact hW.map (Ideal.Quotient.mk _))
 
 theorem genericChartStageMap_comp (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : IsUnit (reversedRationalize k W)) (n : ℕ) :
-    (genericChartStageMap k W hW n).comp (chartReduction k W n) =
-      (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))).comp (reverseChartMap k W hW) := by
+    (hW : IsUnit (qO k W)) (n : ℕ) :
+    (za k W hW n).comp (zM k W n) =
+      (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))).comp (qa k W hW) := by
   apply IsLocalization.ringHom_ext (M := Submonoid.powers W)
   apply RingHom.ext
   intro x
   simp only [RingHom.comp_apply]
-  rw [chartReduction_eval, chartStageInclusion, CommRingCat.ofHom_apply, genericChartStageMap, IsLocalization.Away.lift_eq,
-    reverseChartMap, IsLocalization.Away.lift_eq, ← RingHom.comp_apply, genericPolyMap_comp,
+  rw [chartReduction_eval, chartStageInclusion, CommRingCat.ofHom_apply, za, IsLocalization.Away.lift_eq,
+    qa, IsLocalization.Away.lift_eq, ← RingHom.comp_apply, genericPolyMap_comp,
     RingHom.comp_apply]
 
 theorem genericChartStageMap_injective (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : IsUnit (reversedRationalize k W)) (n : ℕ) :
-    Function.Injective (genericChartStageMap k W hW n) := by
-  let G := genericChartStageMap k W hW n
-  let w := seriesPolyReduce k n W
+    (hW : IsUnit (qO k W)) (n : ℕ) :
+    Function.Injective (za k W hW n) := by
+  let G := za k W hW n
+  let w := qJ k n W
   apply (injective_iff_map_eq_zero G).mpr
   intro a ha
   obtain ⟨m,p,hp⟩ := IsLocalization.Away.surj w a
   have h := congrArg G hp
   rw [map_mul, ha, zero_mul] at h
-  change 0 = genericChartStageMap k W hW n (algebraMap _ _ p) at h
-  rw [genericChartStageMap, IsLocalization.Away.lift_eq, ← map_zero (genericPolyMap k n)] at h
+  change 0 = za k W hW n (algebraMap _ _ p) at h
+  rw [za, IsLocalization.Away.lift_eq, ← map_zero (genericPolyMap k n)] at h
   rw [(genericPolyMap_injective k n) h.symm, map_zero] at hp
   exact ((IsLocalization.Away.algebraMap_isUnit (S := Localization.Away w) w).pow m).mul_right_cancel
     (hp.trans (zero_mul _).symm)
@@ -7612,39 +7612,39 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial Classical
 
 theorem genericChartMap_fac (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hu : IsUnit (reversedRationalize k W)) :
-    Spec.map (CommRingCat.ofHom (reverseChartMap k W hu)) ≫ chartMap k W =
-      (genericDirectionalProbe k).hom := by
-  change _ ≫ _ ≫ relativeLinePolynomialPoint k (AlgHom.id k (PowerSeries k)[X]) =
-    relativeLinePoint k (PowerSeries.C RatFunc.X⁻¹) (PowerSeries.mapAlgHom (Algebra.ofId k (RatFunc k)))
+    (hu : IsUnit (qO k W)) :
+    Spec.map (CommRingCat.ofHom (qa k W hu)) ≫ chartMap k W =
+      (qm k).hom := by
+  change _ ≫ _ ≫ qC k (AlgHom.id k (PowerSeries k)[X]) =
+    qg k (PowerSeries.C RatFunc.X⁻¹) (PowerSeries.mapAlgHom (Algebra.ofId k (RatFunc k)))
   rw [← Spec.map_comp_assoc]
   let f : (PowerSeries k)[X] →ₐ[k] PowerSeries (RatFunc k) :=
-    { toRingHom := reversedRationalize k
+    { toRingHom := qO k
       commutes' := by
         intro a
         rw [IsScalarTower.algebraMap_apply k (PowerSeries k)]
-        simp [reversedRationalize, Polynomial.algebraMap_eq, PowerSeries.algebraMap_apply,
+        simp [qO, Polynomial.algebraMap_eq, PowerSeries.algebraMap_apply,
           IsScalarTower.algebraMap_apply k (RatFunc k)] }
   have he : CommRingCat.ofHom (algebraMap (PowerSeries k)[X] (Localization.Away W)) ≫
-      CommRingCat.ofHom (reverseChartMap k W hu) = CommRingCat.ofHom f.toRingHom :=
+      CommRingCat.ofHom (qa k W hu) = CommRingCat.ofHom f.toRingHom :=
     CommRingCat.hom_ext (IsLocalization.Away.lift_comp W hu)
-  rw [he, relativeLinePolynomialPoint_comp, AlgHom.comp_id]
-  unfold relativeLinePolynomialPoint
+  rw [he, zK, AlgHom.comp_id]
+  unfold qC
   congr 1
-  · simp [f, reversedRationalize]
+  · simp [f, qO]
   · ext a
-    simp [f, reversedRationalize, PowerSeries.mapAlgHom_apply]
+    simp [f, qO, PowerSeries.mapAlgHom_apply]
 set_option maxHeartbeats 450000 in
 theorem genericChartStageMap_fac (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hu : IsUnit (reversedRationalize k W)) (n : ℕ) :
-    Spec.map (CommRingCat.ofHom (genericChartStageMap k W hu n)) ≫ chartStageMap k W n =
-      (genericDirectionalProbe k).stage n := by
+    (hu : IsUnit (qO k W)) (n : ℕ) :
+    Spec.map (CommRingCat.ofHom (za k W hu n)) ≫ zl k W n =
+      (qm k).stage n := by
   letI := dirLeg_closed k n
-  apply (cancel_mono ((directionalCocone k).ι.app n)).mp
-  erw [Category.assoc, chartStageMap_fac, (genericDirectionalProbe k).fac,
+  apply (cancel_mono ((qP k).ι.app n)).mp
+  erw [Category.assoc, chartStageMap_fac, (qm k).fac,
     ← Spec.map_comp_assoc]
-  have he : CommRingCat.ofHom (chartReduction k W n) ≫ CommRingCat.ofHom (genericChartStageMap k W hu n) =
-      CommRingCat.ofHom (reverseChartMap k W hu) ≫
+  have he : CommRingCat.ofHom (zM k W n) ≫ CommRingCat.ofHom (za k W hu n) =
+      CommRingCat.ofHom (qa k W hu) ≫
         CommRingCat.ofHom (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))) :=
     CommRingCat.hom_ext (genericChartStageMap_comp k W hu n)
   erw [he, Spec.map_comp, Category.assoc]
@@ -7685,44 +7685,44 @@ theorem spec_map_cancel_affine {R S : Type u} [CommRing R] [CommRing S]
   exact ha (DFunLike.congr_fun hh x)
 set_option maxHeartbeats 450000 in
 theorem affineCoconeStage (k : Type u) [Field k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens) (hV : IsAffine V.toScheme)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V)
-    (W : (PowerSeries k)[X]) (hu : IsUnit (reversedRationalize k W))
+    (s : Cocone (qD k)) (V : s.pt.Opens) (hV : IsAffine V.toScheme)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V)
+    (W : (PowerSeries k)[X]) (hu : IsUnit (qO k W))
     (f : Γ(V.toScheme, ⊤) →+* Localization.Away W)
-    (hf : (reverseChartMap k W hu).comp f = genericSectionMap k s V h) (n : ℕ)
-    (hn : Set.range (chartStageMap k W n ≫ s.ι.app n) ⊆ Set.range V.ι) :
-    Spec.map (CommRingCat.ofHom (chartReduction k W n)) ≫
-      (@affineFromRing _ _ _ hV f ≫ V.ι) = chartStageMap k W n ≫ s.ι.app n := by
+    (hf : (qa k W hu).comp f = genericSectionMap k s V h) (n : ℕ)
+    (hn : Set.range (zl k W n ≫ s.ι.app n) ⊆ Set.range V.ι) :
+    Spec.map (CommRingCat.ofHom (zM k W n)) ≫
+      (@affineFromRing _ _ _ hV f ≫ V.ι) = zl k W n ≫ s.ι.app n := by
   letI : IsAffine V.toScheme := hV
-  let p := genericDirectionalProbe k
-  let q := IsOpenImmersion.lift V.ι (chartStageMap k W n ≫ s.ι.app n) hn
-  rw [← IsOpenImmersion.lift_fac V.ι (chartStageMap k W n ≫ s.ι.app n) hn, ← Category.assoc]
+  let p := qm k
+  let q := IsOpenImmersion.lift V.ι (zl k W n ≫ s.ι.app n) hn
+  rw [← IsOpenImmersion.lift_fac V.ι (zl k W n ≫ s.ι.app n) hn, ← Category.assoc]
   rw [cancel_mono V.ι]
   apply spec_map_cancel_affine _ (genericChartStageMap_injective k W hu n)
   rw [← Category.assoc, ← Spec.map_comp]
-  have he : CommRingCat.ofHom (chartReduction k W n) ≫ CommRingCat.ofHom (genericChartStageMap k W hu n) =
-      CommRingCat.ofHom (reverseChartMap k W hu) ≫
+  have he : CommRingCat.ofHom (zM k W n) ≫ CommRingCat.ofHom (za k W hu n) =
+      CommRingCat.ofHom (qa k W hu) ≫
         CommRingCat.ofHom (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (n+1))) :=
     CommRingCat.hom_ext (genericChartStageMap_comp k W hu n)
   rw [he, Spec.map_comp, Category.assoc, affineFromRing_natural, hf]
-  let d := (genericDirectionalProbe k).desc (psIsColimit _) s
+  let d := (qm k).desc (qY _) s
   let dl := IsOpenImmersion.lift V.ι d
-    (localSpec_range_in_open d V ((genericProbe_center k s).symm ▸ h))
+    (zi d V ((genericProbe_center k s).symm ▸ h))
   change (psCocone (RatFunc k)).ι.app n ≫
       affineFromRing ((dl.appTop ≫ (Scheme.ΓSpecIso _).hom).hom) = _
   rw [affineFromRing_appTop]
   apply (cancel_mono V.ι).mp
   let u := (psCocone (RatFunc k)).ι.app n
   let t : (psDiagram (RatFunc k) ⋙ Scheme.Spec).obj n ⟶
-      Spec (.of (Localization.Away (seriesPolyReduce k n W))) :=
-    Spec.map (CommRingCat.ofHom (genericChartStageMap k W hu n))
+      Spec (.of (Localization.Away (qJ k n W))) :=
+    Spec.map (CommRingCat.ofHom (za k W hu n))
   have hdl : dl ≫ V.ι = d := IsOpenImmersion.lift_fac _ _ _
-  have hq : q ≫ V.ι = chartStageMap k W n ≫ s.ι.app n := IsOpenImmersion.lift_fac _ _ _
+  have hq : q ≫ V.ι = zl k W n ≫ s.ι.app n := IsOpenImmersion.lift_fac _ _ _
   calc
     (u ≫ dl) ≫ V.ι = u ≫ d :=
       (Category.assoc _ _ _).trans (congrArg (u ≫ ·) hdl)
-    _ = p.stage n ≫ s.ι.app n := p.desc_fac (psIsColimit _) s n
-    _ = (t ≫ chartStageMap k W n) ≫ s.ι.app n :=
+    _ = p.stage n ≫ s.ι.app n := p.desc_fac (qY _) s n
+    _ = (t ≫ zl k W n) ≫ s.ι.app n :=
       congrArg (· ≫ s.ι.app n) (genericChartStageMap_fac k W hu n).symm
     _ = t ≫ q ≫ V.ι :=
       (Category.assoc _ _ _).trans (congrArg (t ≫ ·) hq.symm)
@@ -7735,35 +7735,35 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial Classical
 
 def stageZeroEval (k : Type u) [Field k] (a : k) :
-    (seriesQuotient k 0)[X] →ₐ[k] k where
-  toRingHom := Polynomial.eval₂RingHom (seriesQuotientZero k).toRingEquiv.toRingHom a
+    (qE k 0)[X] →ₐ[k] k where
+  toRingHom := Polynomial.eval₂RingHom (ql k).toRingEquiv.toRingHom a
   commutes' t := by
-    rw [IsScalarTower.algebraMap_eq k (seriesQuotient k 0) (seriesQuotient k 0)[X]]
-    change Polynomial.eval₂ _ a (Polynomial.C (algebraMap k (seriesQuotient k 0) t)) = _
+    rw [IsScalarTower.algebraMap_eq k (qE k 0) (qE k 0)[X]]
+    change Polynomial.eval₂ _ a (Polynomial.C (algebraMap k (qE k 0) t)) = _
     rw [Polynomial.eval₂_C]
-    exact (seriesQuotientZero k).commutes t
+    exact (ql k).commutes t
 
 theorem stageZeroEval_comp (k : Type u) [Field k] (a : k) :
-    (stageZeroEval k a).toRingHom.comp (seriesPolyReduce k 0) = closedEvaluation k a := by
+    (stageZeroEval k a).toRingHom.comp (qJ k 0) = qF k a := by
   apply Polynomial.ringHom_ext
   · intro x
-    rw [RingHom.comp_apply, show seriesPolyReduce k 0 (Polynomial.C x) =
-      Polynomial.C (seriesReduce k 0 x) from Polynomial.map_C _]
+    rw [RingHom.comp_apply, show qJ k 0 (Polynomial.C x) =
+      Polynomial.C (qZ k 0 x) from Polynomial.map_C _]
     change Polynomial.eval₂ _ a (Polynomial.C _) = Polynomial.eval₂ _ a (Polynomial.C x)
     rw [Polynomial.eval₂_C, Polynomial.eval₂_C]
     rfl
-  · simp [stageZeroEval, closedEvaluation, seriesPolyReduce]
+  · simp [stageZeroEval, qF, qJ]
 
 theorem stageZeroEval_point (k : Type u) [Field k] (a : k) :
-    relativeLinePolynomialPoint k (stageZeroEval k a) (⊥ : PrimeSpectrum k) =
-      (directionalZeroIso k).inv (projectiveLinePoint k a) := by
+    qC k (stageZeroEval k a) (⊥ : PrimeSpectrum k) =
+      (qM k).inv (qT k a) := by
   letI := dirLeg_closed k 0
-  apply ((directionalCocone k).ι.app 0).isClosedEmbedding.injective
-  have hE : relativeLinePolynomialPoint k (stageZeroEval k a) ≫ (directionalCocone k).ι.app 0 =
-      relativeLinePolynomialPoint k (closedEvaluationAlg k a) := by
-    change relativeLinePolynomialPoint k _ ≫ relativeLineMap k (seriesReduce k 0) = _
-    rw [relativeLinePolynomialPoint_changeBase]
-    apply congrArg (relativeLinePolynomialPoint k)
+  apply ((qP k).ι.app 0).isClosedEmbedding.injective
+  have hE : qC k (stageZeroEval k a) ≫ (qP k).ι.app 0 =
+      qC k (closedEvaluationAlg k a) := by
+    change qC k _ ≫ qG k (qZ k 0) = _
+    rw [zm]
+    apply congrArg (qC k)
     apply AlgHom.ext
     intro x
     exact DFunLike.congr_fun (stageZeroEval_comp k a) x
@@ -7771,26 +7771,26 @@ theorem stageZeroEval_point (k : Type u) [Field k] (a : k) :
     (closedEvaluation_closedPoint k a)
 
 abbrev stageZeroReduce (k : Type u) [Field k] (n : ℕ) :
-    (seriesQuotient k n)[X] →+* (seriesQuotient k 0)[X] :=
+    (qE k n)[X] →+* (qE k 0)[X] :=
   Polynomial.mapRingHom (seriesChange k (Nat.zero_le n)).toRingHom
 
 theorem stageZeroReduce_comp (k : Type u) [Field k] (n : ℕ) :
-    (stageZeroReduce k n).comp (seriesPolyReduce k n) = seriesPolyReduce k 0 := by
+    (stageZeroReduce k n).comp (qJ k n) = qJ k 0 := by
   change (Polynomial.mapRingHom _).comp (Polynomial.mapRingHom _) = Polynomial.mapRingHom _
   rw [Polynomial.mapRingHom_comp]
   rfl
 
 theorem stageZeroReduce_surjective (k : Type u) [Field k] (n : ℕ) :
-    Function.Surjective (PrimeSpectrum.comap (R := (seriesQuotient k n)[X])
-      (S := (seriesQuotient k 0)[X]) (stageZeroReduce k n)) := by
+    Function.Surjective (PrimeSpectrum.comap (R := (qE k n)[X])
+      (S := (qE k 0)[X]) (stageZeroReduce k n)) := by
   let i := (seriesChange k (Nat.zero_le n)).toRingHom
   have hi : Function.Surjective i := by
     intro x
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-    exact ⟨seriesReduce k n a, rfl⟩
+    exact ⟨qZ k n a, rfl⟩
   have hs : Function.Surjective (stageZeroReduce k n) := Polynomial.map_surjective i hi
   rw [← Set.range_eq_univ]
-  refine (range_comap_of_surjective (R := (seriesQuotient k n)[X]) (seriesQuotient k 0)[X]
+  refine (range_comap_of_surjective (R := (qE k n)[X]) (qE k 0)[X]
     (stageZeroReduce k n) hs).trans ?_
   apply Set.eq_univ_of_forall
   intro x
@@ -7799,100 +7799,100 @@ theorem stageZeroReduce_surjective (k : Type u) [Field k] (n : ℕ) :
   rw [Ideal.map_le_iff_le_comap]
   intro y hy
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
-  have hm : a ∈ seriesIdeal k := by
-    change Ideal.Quotient.mk (seriesIdeal k ^ (0 + 1)) a = 0 at hy
+  have hm : a ∈ zh k := by
+    change Ideal.Quotient.mk (zh k ^ (0 + 1)) a = 0 at hy
     simpa using (Ideal.Quotient.eq_zero_iff_mem.mp hy)
-  have hz : (seriesReduce k n a) ^ (n + 1) = 0 := by
+  have hz : (qZ k n a) ^ (n + 1) = 0 := by
     rw [← map_pow]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.pow_mem_pow hm _)
-  have hh : (Polynomial.C (seriesReduce k n a)) ^ (n + 1) ∈ x.asIdeal := by
+  have hh : (Polynomial.C (qZ k n a)) ^ (n + 1) ∈ x.asIdeal := by
     rw [← map_pow, hz, map_zero]
     exact Ideal.zero_mem _
   exact x.isPrime.mem_of_pow_mem _ hh
 
-theorem chartStageMap_range (k : Type u) [Field k] (s : Cocone (directionalDiagram k))
+theorem chartStageMap_range (k : Type u) [Field k] (s : Cocone (qD k))
     (V : s.pt.Opens) (W : (PowerSeries k)[X])
-    (h : ∀ x : PrimeSpectrum (seriesQuotient k 0)[X], seriesPolyReduce k 0 W ∉ x.asIdeal →
-      s.ι.app 0 (finiteLineChart k (seriesQuotient k 0) x) ∈ V) (n : ℕ) :
-    Set.range (chartStageMap k W n ≫ s.ι.app n) ⊆ Set.range V.ι := by
+    (h : ∀ x : PrimeSpectrum (qE k 0)[X], qJ k 0 W ∉ x.asIdeal →
+      s.ι.app 0 (qn k (qE k 0) x) ∈ V) (n : ℕ) :
+    Set.range (zl k W n ≫ s.ι.app n) ⊆ Set.range V.ι := by
   rw [Scheme.Opens.range_ι]
   rintro _ ⟨x,rfl⟩
   let y := (Spec.map (CommRingCat.ofHom
-    (algebraMap (seriesQuotient k n)[X] (Localization.Away (seriesPolyReduce k n W))))) x
+    (algebraMap (qE k n)[X] (Localization.Away (qJ k n W))))) x
   obtain ⟨z,hz⟩ := stageZeroReduce_surjective k n y
-  have hY : seriesPolyReduce k n W ∉ y.asIdeal := by
-    change algebraMap (seriesQuotient k n)[X] _ (seriesPolyReduce k n W) ∉ x.asIdeal
+  have hY : qJ k n W ∉ y.asIdeal := by
+    change algebraMap (qE k n)[X] _ (qJ k n W) ∉ x.asIdeal
     exact fun hc => x.isPrime.ne_top (x.asIdeal.eq_top_of_isUnit_mem hc
-      (IsLocalization.Away.algebraMap_isUnit (seriesPolyReduce k n W)))
-  have hZ : seriesPolyReduce k 0 W ∉ z.asIdeal := by
+      (IsLocalization.Away.algebraMap_isUnit (qJ k n W)))
+  have hZ : qJ k 0 W ∉ z.asIdeal := by
     intro hm
     apply hY
     rw [← hz]
-    change (stageZeroReduce k n) (seriesPolyReduce k n W) ∈ z.asIdeal
+    change (stageZeroReduce k n) (qJ k n W) ∈ z.asIdeal
     rw [← RingHom.comp_apply, stageZeroReduce_comp]
     exact hm
-  have he : finiteLineChart k (seriesQuotient k n) y =
-      (directionalDiagram k).map (homOfLE (Nat.zero_le n)) (finiteLineChart k (seriesQuotient k 0) z) := by
+  have he : qn k (qE k n) y =
+      (qD k).map (homOfLE (Nat.zero_le n)) (qn k (qE k 0) z) := by
     rw [← hz]
-    exact congrArg (fun q : Spec (.of (seriesQuotient k 0)[X]) ⟶ _ => q z)
+    exact congrArg (fun q : Spec (.of (qE k 0)[X]) ⟶ _ => q z)
       (finiteLineChart_base k _ _ (seriesChange k (Nat.zero_le n))).symm
-  have hs := congrArg (fun q : (directionalDiagram k).obj 0 ⟶ s.pt =>
-    q (finiteLineChart k (seriesQuotient k 0) z)) (s.w (homOfLE (Nat.zero_le n)))
-  change s.ι.app n (finiteLineChart k (seriesQuotient k n) y) ∈ V
-  rw [he, show s.ι.app n ((directionalDiagram k).map (homOfLE (Nat.zero_le n))
-    (finiteLineChart k (seriesQuotient k 0) z)) =
-      s.ι.app 0 (finiteLineChart k (seriesQuotient k 0) z) from hs]
+  have hs := congrArg (fun q : (qD k).obj 0 ⟶ s.pt =>
+    q (qn k (qE k 0) z)) (s.w (homOfLE (Nat.zero_le n)))
+  change s.ι.app n (qn k (qE k n) y) ∈ V
+  rw [he, show s.ι.app n ((qD k).map (homOfLE (Nat.zero_le n))
+    (qn k (qE k 0) z)) =
+      s.ι.app 0 (qn k (qE k 0) z) from hs]
   exact h z hZ
 
 /- Shrink once more using a principal neighborhood on the special line.
 The same choice works at every stage because reduction to stage zero
 induces a surjection on spectra. -/
 theorem refineAffineSections (k : Type u) [Field k] [Infinite k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens)
-    (h₀ : s.ι.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k 0)) ∈ V)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V) :
-    ∃ (W : (PowerSeries k)[X]) (hu : IsUnit (reversedRationalize k W))
+    (s : Cocone (qD k)) (V : s.pt.Opens)
+    (h₀ : s.ι.app 0 ((qM k).inv (qT k 0)) ∈ V)
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V) :
+    ∃ (W : (PowerSeries k)[X]) (hu : IsUnit (qO k W))
       (f : Γ(V.toScheme, ⊤) →+* Localization.Away W),
-      closedEvaluation k 0 W ≠ 0 ∧ (reverseChartMap k W hu).comp f = genericSectionMap k s V h ∧
-      ∀ n, Set.range (chartStageMap k W n ≫ s.ι.app n) ⊆ Set.range V.ι := by
+      qF k 0 W ≠ 0 ∧ (qa k W hu).comp f = genericSectionMap k s V h ∧
+      ∀ n, Set.range (zl k W n ≫ s.ι.app n) ⊆ Set.range V.ι := by
   obtain ⟨W,hW,f,hW₀,hf⟩ := affineSections_algebraize k s V h₀ h
-  let F : CommRingCat.of (seriesQuotient k 0)[X] ⟶ CommRingCat.of k :=
+  let F : CommRingCat.of (qE k 0)[X] ⟶ CommRingCat.of k :=
     CommRingCat.ofHom (stageZeroEval k 0).toRingHom
   let o := Spec.map F (⊥ : PrimeSpectrum k)
-  let U := (finiteLineChart k (seriesQuotient k 0) ≫ s.ι.app 0) ⁻¹ᵁ V
+  let U := (qn k (qE k 0) ≫ s.ι.app 0) ⁻¹ᵁ V
   have ho : o ∈ U := by
-    change s.ι.app 0 (finiteLineChart k (seriesQuotient k 0) o) ∈ V
-    have he : finiteLineChart k (seriesQuotient k 0) o =
-        (directionalZeroIso k).inv (projectiveLinePoint k 0) := by
+    change s.ι.app 0 (qn k (qE k 0) o) ∈ V
+    have he : qn k (qE k 0) o =
+        (qM k).inv (qT k 0) := by
       have hv : Spec.map F ≫
-          finiteLineChart k (seriesQuotient k 0) = relativeLinePolynomialPoint k (stageZeroEval k 0) := by
+          qn k (qE k 0) = qC k (stageZeroEval k 0) := by
         unfold F
-        rw [finiteLineChart, relativeLinePolynomialPoint_comp, AlgHom.comp_id]
+        rw [qn, zK, AlgHom.comp_id]
       exact (congrArg (fun g : Spec (.of k) ⟶ _ => g (⊥ : PrimeSpectrum k)) hv).trans
         (stageZeroEval_point k 0)
     rw [he]
     exact h₀
   obtain ⟨_,⟨_,⟨H,rfl⟩,rfl⟩,hH,hHU⟩ :=
-    (PrimeSpectrum.isBasis_basic_opens (R := (seriesQuotient k 0)[X])).exists_subset_of_mem_open ho U.2
-  obtain ⟨P,hP⟩ := Polynomial.map_surjective (seriesReduce k 0).toRingHom Ideal.Quotient.mk_surjective H
-  have hp : closedEvaluation k 0 P ≠ 0 := by
+    (PrimeSpectrum.isBasis_basic_opens (R := (qE k 0)[X])).exists_subset_of_mem_open ho U.2
+  obtain ⟨P,hP⟩ := Polynomial.map_surjective (qZ k 0).toRingHom Ideal.Quotient.mk_surjective H
+  have hp : qF k 0 P ≠ 0 := by
     intro hc
     apply (PrimeSpectrum.mem_basicOpen _ _).mp hH
     rw [← hP]
-    change (stageZeroEval k 0).toRingHom (seriesPolyReduce k 0 P) ∈ (⊥ : Ideal k)
+    change (stageZeroEval k 0).toRingHom (qJ k 0 P) ∈ (⊥ : Ideal k)
     rw [← RingHom.comp_apply, stageZeroEval_comp, hc]
     exact Ideal.zero_mem _
-  have hWP : closedEvaluation k 0 (W * P) ≠ 0 := by
+  have hWP : qF k 0 (W * P) ≠ 0 := by
     rw [map_mul]
     apply mul_ne_zero _ hp
-    simp [closedEvaluation, Polynomial.eval₂_at_zero, hW₀]
-  have hu : IsUnit (reversedRationalize k (W * P)) := by
+    simp [qF, Polynomial.eval₂_at_zero, hW₀]
+  have hu : IsUnit (qO k (W * P)) := by
     rw [map_mul]
     refine hW.mul (PowerSeries.isUnit_iff_constantCoeff.mpr ?_)
     apply isUnit_iff_ne_zero.mpr
     intro hz
     have h := genericPolyMap_comp k 0
-    have hz' : (genericPolyMap k 0) (seriesPolyReduce k 0 P) = 0 := by
+    have hz' : (genericPolyMap k 0) (qJ k 0 P) = 0 := by
       rw [← RingHom.comp_apply, h, RingHom.comp_apply]
       rw [← map_zero (Ideal.Quotient.mk (psIdeal (RatFunc k) ^ (0+1))), psStage_mk_eq]
       intro i hi
@@ -7900,18 +7900,18 @@ theorem refineAffineSections (k : Type u) [Field k] [Infinite k]
       subst i
       simpa [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hz
     have hP' := (genericPolyMap_injective k 0) (hz'.trans (map_zero _).symm)
-    change seriesPolyReduce k 0 P = H at hP
+    change qJ k 0 P = H at hP
     rw [hP] at hP'
     exact (PrimeSpectrum.mem_basicOpen _ _).mp hH (hP'.symm ▸ Ideal.zero_mem _)
   let g : Localization.Away W →+* Localization.Away (W * P) :=
     IsLocalization.Away.awayToAwayRight W P
-  have hg : (reverseChartMap k (W * P) hu).comp g = reverseChartMap k W hW := by
+  have hg : (qa k (W * P) hu).comp g = qa k W hW := by
     apply IsLocalization.ringHom_ext (M := Submonoid.powers W)
     apply RingHom.ext
     intro x
-    change reverseChartMap k (W * P) hu (g (algebraMap _ _ x)) = reverseChartMap k W hW (algebraMap _ _ x)
+    change qa k (W * P) hu (g (algebraMap _ _ x)) = qa k W hW (algebraMap _ _ x)
     unfold g
-    rw [IsLocalization.Away.awayToAwayRight_eq, reverseChartMap, reverseChartMap,
+    rw [IsLocalization.Away.awayToAwayRight_eq, qa, qa,
       IsLocalization.Away.lift_eq, IsLocalization.Away.lift_eq]
   refine ⟨W * P,hu,g.comp f,hWP,by rw [← RingHom.comp_assoc,hg,hf],fun n => ?_⟩
   apply chartStageMap_range k s V (W * P) _ n
@@ -7920,7 +7920,7 @@ theorem refineAffineSections (k : Type u) [Field k] [Infinite k]
   apply (PrimeSpectrum.mem_basicOpen H x).mpr
   intro hm
   apply hx
-  rw [map_mul, show seriesPolyReduce k 0 P = H from hP]
+  rw [map_mul, show qJ k 0 P = H from hP]
   exact x.asIdeal.mul_mem_left _ hm
 
 end
@@ -7934,13 +7934,13 @@ theorem affineChart_commutes (k : Type u) [Field k]
     (f : A[X] →ₐ[k] R) (W : A[X]) (h : IsUnit (f W)) :
     Spec.map (CommRingCat.ofHom (IsLocalization.Away.lift (S := Localization.Away W)
       (g := f.toRingHom) W h)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A[X] (Localization.Away W))) ≫ finiteLineChart k A =
-      relativeLinePolynomialPoint k f := by
+      Spec.map (CommRingCat.ofHom (algebraMap A[X] (Localization.Away W))) ≫ qn k A =
+      qC k f := by
   rw [← Spec.map_comp_assoc]
   have hh : CommRingCat.ofHom (algebraMap A[X] (Localization.Away W)) ≫
       CommRingCat.ofHom (IsLocalization.Away.lift (S := Localization.Away W) W h) =
       CommRingCat.ofHom f.toRingHom := CommRingCat.hom_ext (IsLocalization.Away.lift_comp W h)
-  rw [hh, finiteLineChart, relativeLinePolynomialPoint_comp, AlgHom.comp_id]
+  rw [hh, qn, zK, AlgHom.comp_id]
 
 theorem isDominant_spec_injective {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Injective f) : IsDominant (Spec.map (CommRingCat.ofHom f)) := by
@@ -7950,16 +7950,16 @@ theorem isDominant_spec_injective {R S : Type u} [CommRing R] [CommRing S]
   rw [Scheme.ΓSpecIso_naturality]
   exact hf.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso _).hom).1
 
-theorem affineExtension_to_plane (k : Type u) [Field k] (s : Cocone (directionalDiagram k))
+theorem affineExtension_to_plane (k : Type u) [Field k] (s : Cocone (qD k))
     (V : s.pt.Opens) (hV : IsAffine V.toScheme)
-    (h : s.ι.app 0 (stageZeroChart k (⊥ : PrimeSpectrum k[X])) ∈ V)
-    (W : (PowerSeries k)[X]) (hu : IsUnit (reversedRationalize k W))
+    (h : s.ι.app 0 (qp k (⊥ : PrimeSpectrum k[X])) ∈ V)
+    (W : (PowerSeries k)[X]) (hu : IsUnit (qO k W))
     (f : Γ(V.toScheme, ⊤) →+* Localization.Away W)
-    (hf : (reverseChartMap k W hu).comp f = genericSectionMap k s V h)
-    (Y : Scheme.{u}) [Y.IsSeparated] (g : s.pt ⟶ Y) (p : (directionalCocone k).pt ⟶ Y)
-    (hg : ∀ n, s.ι.app n ≫ g = (directionalCocone k).ι.app n ≫ p) :
+    (hf : (qa k W hu).comp f = genericSectionMap k s V h)
+    (Y : Scheme.{u}) [Y.IsSeparated] (g : s.pt ⟶ Y) (p : (qP k).pt ⟶ Y)
+    (hg : ∀ n, s.ι.app n ≫ g = (qP k).ι.app n ≫ p) :
     @affineFromRing _ _ _ hV f ≫ V.ι ≫ g = chartMap k W ≫ p := by
-  let F := reverseChartMap k W hu
+  let F := qa k W hu
   have hF := reverseChartMap_injective k W hu
   letI : IsReduced (Spec (.of (Localization.Away W))) := by
     letI : _root_.IsReduced (Localization.Away W) := isReduced_of_injective F hF
@@ -7969,16 +7969,16 @@ theorem affineExtension_to_plane (k : Type u) [Field k] (s : Cocone (directional
   letI : IsAffine V.toScheme := hV
   rw [← Category.assoc, affineFromRing_natural, hf, ← Category.assoc
     (Spec.map (CommRingCat.ofHom F)), genericChartMap_fac]
-  let d := (genericDirectionalProbe k).desc (psIsColimit _) s
+  let d := (qm k).desc (qY _) s
   let dl := IsOpenImmersion.lift V.ι d
-    (localSpec_range_in_open d V ((genericProbe_center k s).symm ▸ h))
+    (zi d V ((genericProbe_center k s).symm ▸ h))
   change affineFromRing ((dl.appTop ≫ (Scheme.ΓSpecIso _).hom).hom) ≫ V.ι ≫ g =
-    (genericDirectionalProbe k).hom ≫ p
+    (qm k).hom ≫ p
   rw [affineFromRing_appTop, ← Category.assoc, IsOpenImmersion.lift_fac]
-  apply (psIsColimit (RatFunc k)).hom_ext
+  apply (qY (RatFunc k)).hom_ext
   intro n
-  rw [← Category.assoc, ← Category.assoc, (genericDirectionalProbe k).desc_fac,
-    Category.assoc, hg, ← Category.assoc, (genericDirectionalProbe k).fac]
+  rw [← Category.assoc, ← Category.assoc, (qm k).desc_fac,
+    Category.assoc, hg, ← Category.assoc, (qm k).fac]
 
 end
 
@@ -7987,11 +7987,11 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial TensorProduct Classical
 
 theorem commonChart_unit (k : Type u) [Field k]
-    (W : (PowerSeries k)[X]) (hW : closedEvaluation k 0 W ≠ 0)
-    (f : (PowerSeries k)[X] →+* branchRing k)
+    (W : (PowerSeries k)[X]) (hW : qF k 0 W ≠ 0)
+    (f : (PowerSeries k)[X] →+* qt k)
     (h : (PowerSeries.constantCoeff.comp PowerSeries.constantCoeff).comp
-      ((powerSeriesTensor k).toRingHom.comp f) = closedEvaluation k 0) :
-    IsUnit (powerSeriesTensor k (f W)) := by
+      ((qQ k).toRingHom.comp f) = qF k 0) :
+    IsUnit (qQ k (f W)) := by
   rw [PowerSeries.isUnit_iff_constantCoeff, PowerSeries.isUnit_iff_constantCoeff, isUnit_iff_ne_zero]
   exact (DFunLike.congr_fun h W).symm ▸ hW
 
@@ -8004,100 +8004,100 @@ theorem tensor_constant_map (k : Type u) [Field k] (a : PowerSeries k) :
 
 theorem commonChart_first (k : Type u) [Field k] :
     (PowerSeries.constantCoeff.comp PowerSeries.constantCoeff).comp
-      ((powerSeriesTensor k).toRingHom.comp (orderedFirst k)) = closedEvaluation k 0 := by
+      ((qQ k).toRingHom.comp (qX k)) = qF k 0 := by
   apply Polynomial.ringHom_ext
   · intro a
-    simp [orderedFirst, closedEvaluation, powerSeriesTensor,
+    simp [qX, qF, qQ,
       Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.lift_tmul,
       tensor_constant_map]
-  · simp [orderedFirst, closedEvaluation, powerSeriesTensor, Algebra.TensorProduct.lift_tmul,
+  · simp [qX, qF, qQ, Algebra.TensorProduct.lift_tmul,
       tensor_constant_map]
 
 theorem commonChart_second (k : Type u) [Field k] :
     (PowerSeries.constantCoeff.comp PowerSeries.constantCoeff).comp
-      ((powerSeriesTensor k).toRingHom.comp (orderedSecond k)) = closedEvaluation k 0 := by
+      ((qQ k).toRingHom.comp (qi k)) = qF k 0 := by
   apply Polynomial.ringHom_ext
   · intro a
-    simp [orderedSecond, closedEvaluation, powerSeriesTensor, Algebra.TensorProduct.lift_tmul,
+    simp [qi, qF, qQ, Algebra.TensorProduct.lift_tmul,
       tensor_constant_map]
-  · simp [orderedSecond, closedEvaluation, powerSeriesTensor, Algebra.TensorProduct.lift_tmul,
+  · simp [qi, qF, qQ, Algebra.TensorProduct.lift_tmul,
       tensor_constant_map]
 
 /- Invert both copies of W to compare the two possible orders of the
 roots on one scheme. Both denominators become units at the formal origin. -/
 abbrev commonDenominator (k : Type u) [Field k] (W : (PowerSeries k)[X]) :=
-  orderedFirst k W * orderedSecond k W
+  qX k W * qi k W
 
-abbrev commonChartRing (k : Type u) [Field k] (W : (PowerSeries k)[X]) :=
+abbrev ze (k : Type u) [Field k] (W : (PowerSeries k)[X]) :=
   Localization.Away (commonDenominator k W)
 
-def commonChartDominant (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : closedEvaluation k 0 W ≠ 0) :
-    commonChartRing k W →+* PowerSeries (PowerSeries k) :=
-  IsLocalization.Away.lift (S := commonChartRing k W) (g := (powerSeriesTensor k).toRingHom)
+def zk (k : Type u) [Field k] (W : (PowerSeries k)[X])
+    (hW : qF k 0 W ≠ 0) :
+    ze k W →+* PowerSeries (PowerSeries k) :=
+  IsLocalization.Away.lift (S := ze k W) (g := (qQ k).toRingHom)
     (commonDenominator k W) (by
-    change IsUnit (powerSeriesTensor k (orderedFirst k W * orderedSecond k W))
+    change IsUnit (qQ k (qX k W * qi k W))
     rw [map_mul]
     exact (commonChart_unit k W hW _ (commonChart_first k)).mul
       (commonChart_unit k W hW _ (commonChart_second k)))
 
 theorem commonChartDominant_injective (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : closedEvaluation k 0 W ≠ 0) : Function.Injective (commonChartDominant k W hW) := by
+    (hW : qF k 0 W ≠ 0) : Function.Injective (zk k W hW) := by
   apply (injective_iff_map_eq_zero _).mpr
   intro a ha
   obtain ⟨n,b,hb⟩ := IsLocalization.Away.surj (commonDenominator k W) a
-  have hf := congrArg (commonChartDominant k W hW) hb
-  rw [map_mul, ha, zero_mul, commonChartDominant, IsLocalization.Away.lift_eq] at hf
+  have hf := congrArg (zk k W hW) hb
+  rw [map_mul, ha, zero_mul, zk, IsLocalization.Away.lift_eq] at hf
   have h := (powerSeriesTensor_injective k) (hf.symm.trans (map_zero _).symm)
   rw [h, map_zero] at hb
   exact IsUnit.mul_right_cancel ((IsLocalization.Away.algebraMap_isUnit
-    (S := commonChartRing k W) (commonDenominator k W)).pow n) (hb.trans (zero_mul _).symm)
+    (S := ze k W) (commonDenominator k W)).pow n) (hb.trans (zero_mul _).symm)
 
 theorem commonChart_coord_unit (k : Type u) [Field k] (W : (PowerSeries k)[X]) :
-    IsUnit (algebraMap (branchRing k) (commonChartRing k W) (orderedFirst k W)) ∧
-    IsUnit (algebraMap (branchRing k) (commonChartRing k W) (orderedSecond k W)) := by
-  have h := IsLocalization.Away.algebraMap_isUnit (S := commonChartRing k W) (commonDenominator k W)
-  change IsUnit (algebraMap (branchRing k) (commonChartRing k W) (orderedFirst k W * orderedSecond k W)) at h
+    IsUnit (algebraMap (qt k) (ze k W) (qX k W)) ∧
+    IsUnit (algebraMap (qt k) (ze k W) (qi k W)) := by
+  have h := IsLocalization.Away.algebraMap_isUnit (S := ze k W) (commonDenominator k W)
+  change IsUnit (algebraMap (qt k) (ze k W) (qX k W * qi k W)) at h
   rw [map_mul] at h
   exact ⟨isUnit_of_mul_isUnit_left h, isUnit_of_mul_isUnit_right h⟩
 
-def commonChartCoord (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (j : Bool) : Localization.Away W →+* commonChartRing k W :=
-  IsLocalization.Away.lift W (g := (algebraMap (branchRing k) (commonChartRing k W)).comp
-    (if j then orderedFirst k else orderedSecond k))
+def zc (k : Type u) [Field k] (W : (PowerSeries k)[X])
+    (j : Bool) : Localization.Away W →+* ze k W :=
+  IsLocalization.Away.lift W (g := (algebraMap (qt k) (ze k W)).comp
+    (if j then qX k else qi k))
     (by cases j
         · exact (commonChart_coord_unit k W).2
         · exact (commonChart_coord_unit k W).1)
 set_option maxHeartbeats 1000000 in
 theorem commonChartStage (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (hW : closedEvaluation k 0 W ≠ 0)
-    (s : Cocone (directionalDiagram k)) (q : Spec (.of (Localization.Away W)) ⟶ s.pt)
-    (hq : ∀ n, Spec.map (CommRingCat.ofHom (chartReduction k W n)) ≫ q =
-      chartStageMap k W n ≫ s.ι.app n)
-    (e : (PowerSeries k)[X] →ₐ[k] branchRing k)
-    (b : ∀ n, (seriesQuotient k n)[X] →+* bivariateStage k n)
-    (hb : ∀ n, (b n).comp (directionalReduce k n) =
-      (bivariateTruncation k n).comp ((powerSeriesTensor k).toRingHom.comp e.toRingHom))
-    (j : Bool) (he : (if j then orderedFirst k else orderedSecond k) = e.toRingHom) (n : ℕ) :
-    (iteratedSeriesCocone k).ι.app n ≫ Spec.map (CommRingCat.ofHom (commonChartDominant k W hW)) ≫
-      Spec.map (CommRingCat.ofHom (commonChartCoord k W j)) ≫ q =
+    (hW : qF k 0 W ≠ 0)
+    (s : Cocone (qD k)) (q : Spec (.of (Localization.Away W)) ⟶ s.pt)
+    (hq : ∀ n, Spec.map (CommRingCat.ofHom (zM k W n)) ≫ q =
+      zl k W n ≫ s.ι.app n)
+    (e : (PowerSeries k)[X] →ₐ[k] qt k)
+    (b : ∀ n, (qE k n)[X] →+* zf k n)
+    (hb : ∀ n, (b n).comp (qr k n) =
+      (qe k n).comp ((qQ k).toRingHom.comp e.toRingHom))
+    (j : Bool) (he : (if j then qX k else qi k) = e.toRingHom) (n : ℕ) :
+    (iteratedSeriesCocone k).ι.app n ≫ Spec.map (CommRingCat.ofHom (zk k W hW)) ≫
+      Spec.map (CommRingCat.ofHom (zc k W j)) ≫ q =
       (comparisonNat k e b hb).app n ≫ s.ι.app n := by
   have heval (x : (PowerSeries k)[X]) :
-      commonChartDominant k W hW (commonChartCoord k W j (algebraMap _ _ x)) =
-        powerSeriesTensor k (e x) := by
-    rw [commonChartCoord, IsLocalization.Away.lift_eq, RingHom.comp_apply, he,
-      commonChartDominant, IsLocalization.Away.lift_eq]
+      zk k W hW (zc k W j (algebraMap _ _ x)) =
+        qQ k (e x) := by
+    rw [zc, IsLocalization.Away.lift_eq, RingHom.comp_apply, he,
+      zk, IsLocalization.Away.lift_eq]
     rfl
-  have hu : IsUnit (b n (seriesPolyReduce k n W)) := by
+  have hu : IsUnit (b n (qJ k n W)) := by
     have h := DFunLike.congr_fun (hb n) W
-    change b n (seriesPolyReduce k n W) = bivariateTruncation k n (powerSeriesTensor k (e W)) at h
+    change b n (qJ k n W) = qe k n (qQ k (e W)) at h
     rw [h, ← heval]
     exact ((IsLocalization.Away.algebraMap_isUnit (S := Localization.Away W) W).map
-      ((commonChartDominant k W hW).comp (commonChartCoord k W j))).map (bivariateTruncation k n)
-  let E := IsLocalization.Away.lift (S := Localization.Away (seriesPolyReduce k n W))
-    (g := b n) (seriesPolyReduce k n W) hu
-  have hring : ((bivariateTruncation k n).comp (commonChartDominant k W hW)).comp
-      (commonChartCoord k W j) = E.comp (chartReduction k W n) := by
+      ((zk k W hW).comp (zc k W j))).map (qe k n)
+  let E := IsLocalization.Away.lift (S := Localization.Away (qJ k n W))
+    (g := b n) (qJ k n W) hu
+  have hring : ((qe k n).comp (zk k W hW)).comp
+      (zc k W j) = E.comp (zM k W n) := by
     apply IsLocalization.ringHom_ext (M := Submonoid.powers W)
     apply RingHom.ext
     intro x
@@ -8107,12 +8107,12 @@ theorem commonChartStage (k : Type u) [Field k] (W : (PowerSeries k)[X])
     rw [IsLocalization.Away.lift_eq]
     exact (DFunLike.congr_fun (hb n) x).symm
   erw [iteratedSeriesCocone_leg, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc,
-    show CommRingCat.ofHom (commonChartCoord k W j) ≫
-        (CommRingCat.ofHom (commonChartDominant k W hW) ≫ CommRingCat.ofHom (bivariateTruncation k n)) =
-        CommRingCat.ofHom (chartReduction k W n) ≫ CommRingCat.ofHom E from CommRingCat.hom_ext hring,
+    show CommRingCat.ofHom (zc k W j) ≫
+        (CommRingCat.ofHom (zk k W hW) ≫ CommRingCat.ofHom (qe k n)) =
+        CommRingCat.ofHom (zM k W n) ≫ CommRingCat.ofHom E from CommRingCat.hom_ext hring,
     Spec.map_comp, Category.assoc, hq n]
   erw [← Category.assoc]
-  exact congrArg (· ≫ s.ι.app n) (affineChart_commutes k (directionalComparison k e b hb n) (seriesPolyReduce k n W) hu)
+  exact congrArg (· ≫ s.ι.app n) (affineChart_commutes k (directionalComparison k e b hb n) (qJ k n W) hu)
 
 end
 
@@ -8121,8 +8121,8 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits OMA.S_mo_385291
 open scoped Polynomial TensorProduct Classical
 
 theorem branchChart_classes (k : Type u) [Field k] [Infinite k]
-    (W : (PowerSeries k)[X]) (hW : closedEvaluation k 0 W ≠ 0) :
-    ∃ a b : k, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ closedEvaluation k a W ≠ 0 ∧ closedEvaluation k b W ≠ 0 := by
+    (W : (PowerSeries k)[X]) (hW : qF k 0 W ≠ 0) :
+    ∃ a b : k, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧ qF k a W ≠ 0 ∧ qF k b W ≠ 0 := by
   let P := W.map PowerSeries.constantCoeff
   have hP : P ≠ 0 := by
     intro he
@@ -8142,21 +8142,21 @@ theorem branchChart_classes (k : Type u) [Field k] [Infinite k]
   simp only [Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_sub, Polynomial.eval_C,
     mul_ne_zero_iff, sub_ne_zero] at ha hb
   refine ⟨a,b,ha.2,hb.1.2,hb.2.symm,?_,?_⟩
-  · simpa [P, closedEvaluation, Polynomial.eval_map] using ha.1
-  · simpa [P, closedEvaluation, Polynomial.eval_map] using hb.1.1
+  · simpa [P, qF, Polynomial.eval_map] using ha.1
+  · simpa [P, qF, Polynomial.eval_map] using hb.1.1
 
 theorem branchChart_member (k : Type u) [Field k]
-    (W : (PowerSeries k)[X]) (z : PrimeSpectrum (branchRing k))
-    (a b : k) (ha : closedEvaluation k a W ≠ 0) (hb : closedEvaluation k b W ≠ 0)
-    (hz₁ : PrimeSpectrum.comap (orderedFirst k) z ⤳ PrimeSpectrum.comap (closedEvaluation k a) (⊥ : PrimeSpectrum k))
-    (hz₂ : PrimeSpectrum.comap (orderedSecond k) z ⤳ PrimeSpectrum.comap (closedEvaluation k b) (⊥ : PrimeSpectrum k)) :
-    ∃ z' : PrimeSpectrum (commonChartRing k W),
-      PrimeSpectrum.comap (algebraMap (branchRing k) (commonChartRing k W)) z' = z := by
-  have h₁ : orderedFirst k W ∉ z.asIdeal := by
+    (W : (PowerSeries k)[X]) (z : PrimeSpectrum (qt k))
+    (a b : k) (ha : qF k a W ≠ 0) (hb : qF k b W ≠ 0)
+    (hz₁ : PrimeSpectrum.comap (qX k) z ⤳ PrimeSpectrum.comap (qF k a) (⊥ : PrimeSpectrum k))
+    (hz₂ : PrimeSpectrum.comap (qi k) z ⤳ PrimeSpectrum.comap (qF k b) (⊥ : PrimeSpectrum k)) :
+    ∃ z' : PrimeSpectrum (ze k W),
+      PrimeSpectrum.comap (algebraMap (qt k) (ze k W)) z' = z := by
+  have h₁ : qX k W ∉ z.asIdeal := by
     intro h
     apply ha
     exact (PrimeSpectrum.le_iff_specializes _ _).mpr hz₁ h
-  have h₂ : orderedSecond k W ∉ z.asIdeal := by
+  have h₂ : qi k W ∉ z.asIdeal := by
     intro h
     apply hb
     exact (PrimeSpectrum.le_iff_specializes _ _).mpr hz₂ h
@@ -8166,67 +8166,67 @@ theorem branchChart_member (k : Type u) [Field k]
 
 theorem localizedBranch_specializes (k : Type u) [Field k] (W : (PowerSeries k)[X])
     (z : PrimeSpectrum (Localization.Away W)) (a : k)
-    (ha : closedEvaluation k a W ≠ 0)
+    (ha : qF k a W ≠ 0)
     (hz : PrimeSpectrum.comap (algebraMap (PowerSeries k)[X] (Localization.Away W)) z ⤳
-      PrimeSpectrum.comap (closedEvaluation k a) (⊥ : PrimeSpectrum k)) :
-    ∃ x : PrimeSpectrum (Localization.Away (seriesPolyReduce k 0 W)),
-      z ⤳ (Spec.map (CommRingCat.ofHom (chartReduction k W 0))) x ∧
-      chartStageMap k W 0 x = (directionalZeroIso k).inv (projectiveLinePoint k a) := by
+      PrimeSpectrum.comap (qF k a) (⊥ : PrimeSpectrum k)) :
+    ∃ x : PrimeSpectrum (Localization.Away (qJ k 0 W)),
+      z ⤳ (Spec.map (CommRingCat.ofHom (zM k W 0))) x ∧
+      zl k W 0 x = (qM k).inv (qT k a) := by
   let F := stageZeroEval k a
   have hF := stageZeroEval_comp k a
-  have hU : IsUnit (F (seriesPolyReduce k 0 W)) :=
-    isUnit_iff_ne_zero.mpr (show (F.toRingHom.comp (seriesPolyReduce k 0)) W ≠ 0 by rw [hF]; exact ha)
-  let G := IsLocalization.Away.lift (S := Localization.Away (seriesPolyReduce k 0 W))
-    (g := F.toRingHom) (seriesPolyReduce k 0 W) hU
+  have hU : IsUnit (F (qJ k 0 W)) :=
+    isUnit_iff_ne_zero.mpr (show (F.toRingHom.comp (qJ k 0)) W ≠ 0 by rw [hF]; exact ha)
+  let G := IsLocalization.Away.lift (S := Localization.Away (qJ k 0 W))
+    (g := F.toRingHom) (qJ k 0 W) hU
   let p := (⊥ : PrimeSpectrum k)
   let x := PrimeSpectrum.comap G p
   refine ⟨x,?_,?_⟩
   · let E := Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k)[X] (Localization.Away W)))
     apply E.isOpenEmbedding.isEmbedding.specializes_iff.mp
-    have he : E ((Spec.map (CommRingCat.ofHom (chartReduction k W 0))) x) =
-        PrimeSpectrum.comap (closedEvaluation k a) p := by
+    have he : E ((Spec.map (CommRingCat.ofHom (zM k W 0))) x) =
+        PrimeSpectrum.comap (qF k a) p := by
       apply PrimeSpectrum.ext
       ext y
-      change (G (chartReduction k W 0 (algebraMap _ _ y)) = 0) ↔ closedEvaluation k a y = 0
+      change (G (zM k W 0 (algebraMap _ _ y)) = 0) ↔ qF k a y = 0
       unfold G
       rw [chartReduction_eval, chartStageInclusion, CommRingCat.ofHom_apply, IsLocalization.Away.lift_eq,
         ← RingHom.comp_apply, hF]
     rw [he]
     exact hz
-  · have hX : chartStageMap k W 0 x = relativeLinePolynomialPoint k F p :=
+  · have hX : zl k W 0 x = qC k F p :=
       congrArg (fun g : Spec (.of k) ⟶ _ => g p) (affineChart_commutes k F _ hU)
     rw [hX]
     exact stageZeroEval_point k a
 
 theorem commonChart_coord_at (k : Type u) [Field k] (W : (PowerSeries k)[X])
-    (x : PrimeSpectrum (commonChartRing k W)) (j : Bool) :
+    (x : PrimeSpectrum (ze k W)) (j : Bool) :
     PrimeSpectrum.comap (algebraMap (PowerSeries k)[X] (Localization.Away W))
-      (PrimeSpectrum.comap (commonChartCoord k W j) x) =
-    PrimeSpectrum.comap (if j then orderedFirst k else orderedSecond k)
-      (PrimeSpectrum.comap (algebraMap (branchRing k) (commonChartRing k W)) x) := by
+      (PrimeSpectrum.comap (zc k W j) x) =
+    PrimeSpectrum.comap (if j then qX k else qi k)
+      (PrimeSpectrum.comap (algebraMap (qt k) (ze k W)) x) := by
   ext r
-  change commonChartCoord k W j (algebraMap _ _ r) ∈ x.asIdeal ↔
-    algebraMap _ _ ((if j then orderedFirst k else orderedSecond k) r) ∈ x.asIdeal
-  rw [commonChartCoord, IsLocalization.Away.lift_eq]
+  change zc k W j (algebraMap _ _ r) ∈ x.asIdeal ↔
+    algebraMap _ _ ((if j then qX k else qi k) r) ∈ x.asIdeal
+  rw [zc, IsLocalization.Away.lift_eq]
   rfl
 
 /- A single point in the common chart gives two specializations, one in
 each open copy of the double. Agreement of the ordered maps would put
 its image in the intersection, although its projection lies on the conic. -/
 theorem branchChart_contradiction (k : Type u) [Field k] [Infinite k]
-    (α : directionalDiagram k ⟶ thickenings (projectiveLineInPlane k))
-    (hα : ∀ n, (directionalCocone k).ι.app n ≫ directionalQuotient k =
-      α.app n ≫ (thickeningLegs (projectiveLineInPlane k)).app n)
-    (x : Cocone (thickenings (projectiveLineInPlane k))) (hx : IsColimit x)
-    (W : (PowerSeries k)[X]) (hW : closedEvaluation k 0 W ≠ 0)
+    (α : qD k ⟶ thickenings (qV k))
+    (hα : ∀ n, (qP k).ι.app n ≫ zu k =
+      α.app n ≫ (qk (qV k)).app n)
+    (x : Cocone (thickenings (qV k))) (hx : IsColimit x)
+    (W : (PowerSeries k)[X]) (hW : qF k 0 W ≠ 0)
     (q : Spec (.of (Localization.Away W)) ⟶ x.pt)
-    (hq : ∀ n, Spec.map (CommRingCat.ofHom (chartReduction k W n)) ≫ q =
-      chartStageMap k W n ≫ α.app n ≫ x.ι.app n)
-    (hqY : q ≫ hx.desc (Cocone.mk _ (thickeningLegs (projectiveLineInPlane k))) =
-      chartMap k W ≫ directionalQuotient k)
-    (hcoincide : Spec.map (CommRingCat.ofHom (commonChartCoord k W true)) ≫ q =
-      Spec.map (CommRingCat.ofHom (commonChartCoord k W false)) ≫ q) : False := by
-  let j := projectiveLineInPlane k
+    (hq : ∀ n, Spec.map (CommRingCat.ofHom (zM k W n)) ≫ q =
+      zl k W n ≫ α.app n ≫ x.ι.app n)
+    (hqY : q ≫ hx.desc (Cocone.mk _ (qk (qV k))) =
+      chartMap k W ≫ zu k)
+    (hcoincide : Spec.map (CommRingCat.ofHom (zc k W true)) ≫ q =
+      Spec.map (CommRingCat.ofHom (zc k W false)) ≫ q) : False := by
+  let j := qV k
   letI : IsClosedImmersion j := projectiveLineInPlane_closed k
   obtain ⟨a,b,ha,hb,hab,haW,hbW⟩ := branchChart_classes k W hW
   let c := -a / b
@@ -8236,17 +8236,17 @@ theorem branchChart_contradiction (k : Type u) [Field k] [Infinite k]
     rw [div_mul_cancel₀ _ hb, add_neg_cancel]
   obtain ⟨z,hzl,hzr,hD⟩ := finite_branch_prime k a b c hc hEq
   obtain ⟨z',hz'⟩ := branchChart_member k W z a b haW hbW hzl hzr
-  let l := PrimeSpectrum.comap (commonChartCoord k W true) z'
-  let r := PrimeSpectrum.comap (commonChartCoord k W false) z'
+  let l := PrimeSpectrum.comap (zc k W true) z'
+  let r := PrimeSpectrum.comap (zc k W false) z'
   have hl := commonChart_coord_at k W z' true
   have hr := commonChart_coord_at k W z' false
   rw [hz'] at hl hr
   obtain ⟨u,hu,hu0⟩ := localizedBranch_specializes k W l a haW (hl.symm ▸ hzl)
   obtain ⟨v,hv,hv0⟩ := localizedBranch_specializes k W r b hbW (hr.symm ▸ hzr)
   let Y := (projectiveSpace k 2).left
-  let D : Y.Opens := Proj.basicOpen (polyGrading k (Fin 3)) (branchConic k a b c)
-  let A := j (projectiveLinePoint k a)
-  let B := j (projectiveLinePoint k b)
+  let D : Y.Opens := Proj.basicOpen (qA k (Fin 3)) (branchConic k a b c)
+  let A := j (qT k a)
+  let B := j (qT k b)
   have hne : A ≠ B := fun h =>
     hab (projectiveLinePoint_injective k (j.isClosedEmbedding.injective h))
   obtain ⟨s,e,hfold,hs⟩ := doubleThickenings j D A B
@@ -8254,22 +8254,22 @@ theorem branchChart_contradiction (k : Type u) [Field k] [Infinite k]
     hne (conic_meets_line k a b c hc)
   let g := hx.desc s ≫ e.hom
   let fold : pushout D.ι D.ι ⟶ Y := pushout.desc (𝟙 Y) (𝟙 Y) rfl
-  have hg : g ≫ fold = hx.desc (Cocone.mk _ (thickeningLegs j)) := by
+  have hg : g ≫ fold = hx.desc (Cocone.mk _ (qk j)) := by
     apply hx.hom_ext
     intro n
     unfold g
     rw [← Category.assoc, ← Category.assoc, hx.fac, Category.assoc, hfold, hx.fac]
-  have hZ (t : k) : (thickeningLegs j).app 0
-      (α.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k t))) =
-      j (projectiveLinePoint k t) := by
-    change (α.app 0 ≫ (thickeningLegs j).app 0) _ = _
+  have hZ (t : k) : (qk j).app 0
+      (α.app 0 ((qM k).inv (qT k t))) =
+      j (qT k t) := by
+    change (α.app 0 ≫ (qk j).app 0) _ = _
     rw [← hα, directionalQuotientLegs_fac, directionalQuotient_zero]
-    exact congrArg j (congrArg (fun f : (projectiveSpace k 1).left ⟶ _ => f (projectiveLinePoint k t))
-      (directionalZeroIso k).inv_hom_id)
-  have hQ (p : PrimeSpectrum (Localization.Away (seriesPolyReduce k 0 W))) :
-      g (q ((Spec.map (CommRingCat.ofHom (chartReduction k W 0))) p)) =
-      e.hom (s.ι.app 0 (α.app 0 (chartStageMap k W 0 p))) := by
-    change (Spec.map (CommRingCat.ofHom (chartReduction k W 0)) ≫ q ≫ g) p = _
+    exact congrArg j (congrArg (fun f : (projectiveSpace k 1).left ⟶ _ => f (qT k t))
+      (qM k).inv_hom_id)
+  have hQ (p : PrimeSpectrum (Localization.Away (qJ k 0 W))) :
+      g (q ((Spec.map (CommRingCat.ofHom (zM k W 0))) p)) =
+      e.hom (s.ι.app 0 (α.app 0 (zl k W 0 p))) := by
+    change (Spec.map (CommRingCat.ofHom (zM k W 0)) ≫ q ≫ g) p = _
     unfold g
     rw [← Category.assoc, hq, Category.assoc, Category.assoc, ← Category.assoc (x.ι.app 0), hx.fac]
     rfl
@@ -8281,41 +8281,41 @@ theorem branchChart_contradiction (k : Type u) [Field k] [Infinite k]
     inferInstanceAs (IsOpenImmersion (colimit.ι (span D.ι D.ι) WalkingSpan.right))
   have hL : g (q l) ∈ L.opensRange := by
     apply (hu.map (q ≫ g).continuous).mem_open L.opensRange.isOpen
-    change g (q ((Spec.map (CommRingCat.ofHom (chartReduction k W 0))) u)) ∈ _
+    change g (q ((Spec.map (CommRingCat.ofHom (zM k W 0))) u)) ∈ _
     rw [hQ, hu0, (hs 0 _).1 (hZ a ▸ hne)]
     exact ⟨_,rfl⟩
   have hR : g (q r) ∈ R.opensRange := by
     apply (hv.map (q ≫ g).continuous).mem_open R.opensRange.isOpen
-    change g (q ((Spec.map (CommRingCat.ofHom (chartReduction k W 0))) v)) ∈ _
+    change g (q ((Spec.map (CommRingCat.ofHom (zM k W 0))) v)) ∈ _
     rw [hQ, hv0, (hs 0 _).2 (hZ b ▸ hne.symm)]
     exact ⟨_,rfl⟩
   obtain ⟨p,hp⟩ := hL
   obtain ⟨p',hp'⟩ := hR
   have hEqu : q l = q r :=
-    congrArg (fun m : Spec (.of (commonChartRing k W)) ⟶ x.pt => m z') hcoincide
+    congrArg (fun m : Spec (.of (ze k W)) ⟶ x.pt => m z') hcoincide
   have hpD : p ∉ D := by
-    have hf : p = (chartMap k W ≫ directionalQuotient k) l := by
+    have hf : p = (chartMap k W ≫ zu k) l := by
       calc
         p = fold (L p) := by
           change p = (L ≫ fold) p
           rw [show L ≫ fold = 𝟙 Y from pushout.inl_desc _ _ _]
           rfl
-        _ = (chartMap k W ≫ directionalQuotient k) l := by
+        _ = (chartMap k W ≫ zu k) l := by
           rw [hp]
           change (q ≫ g ≫ fold) l = _
           rw [hg,hqY]
     have he : chartMap k W l = leftBranch k z := by
-      have h := congrArg (fun y : PrimeSpectrum ((PowerSeries k)[X]) => finiteLineChart k _ y) hl
+      have h := congrArg (fun y : PrimeSpectrum ((PowerSeries k)[X]) => qn k _ y) hl
       change chartMap k W l = _
       rw [show leftBranch k = Spec.map (CommRingCat.ofHom (orderedFirstAlg k).toRingHom) ≫
-          finiteLineChart k (PowerSeries k) from by
-        rw [finiteLineChart, relativeLinePolynomialPoint_comp, AlgHom.comp_id]
+          qn k (PowerSeries k) from by
+        rw [qn, zK, AlgHom.comp_id]
         rfl]
       exact h
     rw [hf]
-    change directionalQuotient k (chartMap k W l) ∉ D
+    change zu k (chartMap k W l) ∉ D
     rw [he]
-    exact (congrArg (fun f : Spec (.of (branchRing k)) ⟶ _ => f z) (branchQuotient_left k)).symm ▸ hD
+    exact (congrArg (fun f : Spec (.of (qt k)) ⟶ _ => f z) (branchQuotient_left k)).symm ▸ hD
   exact double_inl_ne_inr D p p' hpD (hp.trans ((congrArg g hEqu).trans hp'.symm))
 
 end
@@ -8327,14 +8327,14 @@ open scoped Polynomial Classical
 /- Local extension at the special origin. The last clause records uniqueness
 after composition with any compatible map to a separated scheme. -/
 private theorem localDirectionalExtension (k : Type u) [Field k] [Infinite k]
-    (s : Cocone (directionalDiagram k)) (V : s.pt.Opens) (hV : IsAffine V.toScheme)
-    (h₀ : s.ι.app 0 ((directionalZeroIso k).inv (projectiveLinePoint k 0)) ∈ V) :
-    ∃ W : (PowerSeries k)[X], closedEvaluation k 0 W ≠ 0 ∧
+    (s : Cocone (qD k)) (V : s.pt.Opens) (hV : IsAffine V.toScheme)
+    (h₀ : s.ι.app 0 ((qM k).inv (qT k 0)) ∈ V) :
+    ∃ W : (PowerSeries k)[X], qF k 0 W ≠ 0 ∧
       ∃ q : Spec (.of (Localization.Away W)) ⟶ V.toScheme,
-        (∀ n, Spec.map (CommRingCat.ofHom (chartReduction k W n)) ≫ (q ≫ V.ι) =
-          chartStageMap k W n ≫ s.ι.app n) ∧
-        ∀ (Y : Scheme.{u}) [Y.IsSeparated] (g : s.pt ⟶ Y) (p : (directionalCocone k).pt ⟶ Y),
-          (∀ n, s.ι.app n ≫ g = (directionalCocone k).ι.app n ≫ p) →
+        (∀ n, Spec.map (CommRingCat.ofHom (zM k W n)) ≫ (q ≫ V.ι) =
+          zl k W n ≫ s.ι.app n) ∧
+        ∀ (Y : Scheme.{u}) [Y.IsSeparated] (g : s.pt ⟶ Y) (p : (qP k).pt ⟶ Y),
+          (∀ n, s.ι.app n ≫ g = (qP k).ι.app n ≫ p) →
           q ≫ V.ι ≫ g = chartMap k W ≫ p := by
   letI : IsAffine V.toScheme := hV
   have h := generic_stage_mem k s V ⟨_,h₀⟩
@@ -8345,15 +8345,15 @@ private theorem localDirectionalExtension (k : Type u) [Field k] [Infinite k]
     exact affineExtension_to_plane k s V hV h W hu F hF Y g p hg
 set_option maxHeartbeats 1000000 in
 theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
-    (hc : HasColimit (thickenings (projectiveLineInPlane k))) : False := by
+    (hc : HasColimit (thickenings (qV k))) : False := by
   with_unfolding_all
-    let j := projectiveLineInPlane k
-    let D := directionalDiagram k
-    let c := directionalCocone k
+    let j := qV k
+    let D := qD k
+    let c := qP k
     let d := powerSeriesDominant k
     let w := iteratedSeriesCocone k
-    let e := directionalZeroIso k
-    let f := directionalQuotient k
+    let e := qM k
+    let f := zu k
     let l := leftBranch k
     let r := rightBranch k
     let β₁ := leftComparison k
@@ -8365,7 +8365,7 @@ theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
     have hqf (n : ℕ) : QuasiCompact (fs.app n) := directionalQuotientLegs_quasiCompact k n
     have he (n : ℕ) : (D.map (homOfLE (Nat.zero_le n))).ker ^ (n + 1) = ⊥ := directionalStage_kernel k n
     let α := thickeningFactorDiagram j fs e.hom (directionalQuotient_zero k).symm hqe hqf he
-    have hfac (n : ℕ) : c.ι.app n ≫ f = α.app n ≫ (thickeningLegs j).app n := by
+    have hfac (n : ℕ) : c.ι.app n ≫ f = α.app n ≫ (qk j).app n := by
       have ha := NatTrans.congr_app
         (thickeningFactorDiagram_fac j fs e.hom (directionalQuotient_zero k).symm hqe hqf he) n
       exact (directionalQuotientLegs_fac k n).trans ha.symm
@@ -8376,7 +8376,7 @@ theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
     have hcomp : β₁ ≫ α = β₂ ≫ α := by
       apply NatTrans.ext
       funext n
-      let i := (thickeningLegs j).app n
+      let i := (qk j).app n
       haveI : Mono i := by
         change Mono ((j.ker ^ (n + 1)).subschemeι)
         infer_instance
@@ -8397,7 +8397,7 @@ theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
     let x := colimit.cocone (thickenings j)
     let hx := colimit.isColimit (thickenings j)
     let s := pullCocone α x
-    let o := e.inv (projectiveLinePoint k 0)
+    let o := e.inv (qT k 0)
     obtain ⟨V,hV,ho,_⟩ := exists_isAffineOpen_mem_and_subset
       (X := s.pt) (U := ⊤) (x := s.ι.app 0 o) (by trivial)
     obtain ⟨W,hW,q₀,hq,hsep⟩ := localDirectionalExtension k s V hV ho
@@ -8409,7 +8409,7 @@ theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
       constructor
       rw [← terminal.comp_from (projectiveSpace k 2).hom]
       infer_instance
-    let g := hx.desc (Cocone.mk _ (thickeningLegs j))
+    let g := hx.desc (Cocone.mk _ (qk j))
     have hg' (n : ℕ) : s.ι.app n ≫ g = c.ι.app n ≫ f := by
       change (α.app n ≫ x.ι.app n) ≫ g = _
       rw [Category.assoc, hx.fac]
@@ -8418,7 +8418,7 @@ theorem directional_local_obstruction (k : Type u) [Field k] [Infinite k]
       erw [Category.assoc]
       exact hsep Y g f hg'
     apply branchChart_contradiction k α hfac x hx W hW q hq hqY
-    let M := commonChartDominant k W hW
+    let M := zk k W hW
     erw [← Category.assoc, ← Category.assoc]
     apply congrArg (· ≫ V.ι)
     apply spec_map_cancel_affine M (commonChartDominant_injective k W hW)
@@ -8452,4 +8452,4 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_385291.main) := by
   have hp : IsProjective C := ⟨1, 𝟙 C, by
     change IsClosedImmersion (𝟙 C.left)
     infer_instance⟩
-  exact directional_local_obstruction k (hC hi hs hp (projectiveLine_zero k) 1 (symmetricPowerOne C) B j hj heq)
+  exact directional_local_obstruction k (hC hi hs hp (zG k) 1 (symmetricPowerOne C) B j hj heq)

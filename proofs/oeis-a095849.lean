@@ -11,7 +11,7 @@ open OMA.S_oeis_a095849
 open Filter
 open scoped Topology
 
-theorem reciprocal_sigma (k : ℝ) (n : ℕ) :
+theorem zY (k : ℝ) (n : ℕ) :
     sigmaR k n = (n:ℝ)^k * sigmaR (-k) n := by
   unfold sigmaR
   rw [← Nat.sum_div_divisors n (fun d => (d:ℝ)^k), Finset.mul_sum]
@@ -136,7 +136,7 @@ private theorem divisor_product {P : Finset ℕ} (hp : ∀p∈P,p.Prime) (e : �
       have he : e p=0 := by simpa [hmem,hp] using hn
       simp [he]
 
-private theorem indicator_prod (P U : Finset ℕ) (hu : U ⊆ P) (a : ℕ → ℕ) :
+private theorem zo (P U : Finset ℕ) (hu : U ⊆ P) (a : ℕ → ℕ) :
     (∏ p ∈ P,if p∈U then a p else 1) = ∏ p ∈ U,a p := by
   have h := Finset.prod_subset hu (f:=fun p => if p∈U then a p else 1) (fun p _ ho => by simp [ho])
   simpa using h.symm
@@ -153,7 +153,7 @@ theorem trade {n : ℕ} (hn : 0 < n) (U V : Finset ℕ)
   have hold : fromExps P e = n := (Nat.prod_primeFactors_pow_factorization hn.ne').symm
   have hpos : ∀ p∈P, 0 < e p := fun p hq => (hp p hq).factorization_pos_of_dvd hn.ne' (Nat.dvd_of_mem_primeFactors hq)
   have hsize : m*V.prod id = n*U.prod id := by
-    rw [← hold, ← indicator_prod P V hv id, ← indicator_prod P U hu id]
+    rw [← hold, ← zo P V hv id, ← zo P U hu id]
     change (∏ p∈P,p^(b p)) * _ = (∏ p∈P,p^(e p)) * _
     rw [← Finset.prod_mul_distrib,← Finset.prod_mul_distrib]
     apply Finset.prod_congr rfl
@@ -171,9 +171,9 @@ theorem trade {n : ℕ} (hn : 0 < n) (U V : Finset ℕ)
     rw [hsize]
     exact Nat.mul_lt_mul_of_pos_left hcost hn
   have hcount : 3^U.card * n.divisors.card ≤ 2^(U∪V).card * m.divisors.card := by
-    have h₁ := indicator_prod P U hu (fun _ => 3)
+    have h₁ := zo P U hu (fun _ => 3)
     have huv : U∪V ⊆ P := Finset.union_subset hu hv
-    have h₂ := indicator_prod P (U∪V) huv (fun _ => 2)
+    have h₂ := zo P (U∪V) huv (fun _ => 2)
     rw [Finset.prod_const] at h₁ h₂
     have hncount := divisor_product hp e
     rw [hold] at hncount
@@ -715,7 +715,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a095849.main := by
     · simpa using hnegative n hlisted m hm hmn (-k) (neg_pos.mpr hk)
     · rw [at_zero_eq,at_zero_eq]
       exact_mod_cast hh.2 m hm hmn
-    · rw [reciprocal_sigma k m,reciprocal_sigma k n]
+    · rw [zY k m,zY k n]
       have hmpos : (0:ℝ) ≤ sigmaR (-k) m := Finset.sum_nonneg (fun d _ => Real.rpow_nonneg (by positivity) _)
       have hp := Real.rpow_le_rpow (by positivity : (0:ℝ) ≤ m) (by exact_mod_cast hmn.le : (m:ℝ)≤n) hk.le
       exact (mul_le_mul_of_nonneg_right hp hmpos).trans_lt
@@ -831,24 +831,24 @@ namespace OMA.LowellFinite
 
 /-- Compute the divisor count of the small multiple b*s by stripping prime
 factors from s. Failure or exhaustion of the recursion budget returns zero. -/
-def multipleCount (b c : ℕ) : ℕ → ℕ → ℕ
+def zO (b c : ℕ) : ℕ → ℕ → ℕ
   | 0,s => if s=1 then c else 0
   | fuel+1,s =>
     if s=1 then c else
       let p := s.minFac
       let u := s/p
-      extend (b*u) (multipleCount b c fuel u) p 1
+      extend (b*u) (zO b c fuel u) p 1
 
 theorem multipleCount_sound {b c : ℕ} (hb : b.divisors.card=c) (f s : ℕ)
-    (h : 0 < multipleCount b c f s) : (b*s).divisors.card=multipleCount b c f s := by
+    (h : 0 < zO b c f s) : (b*s).divisors.card=zO b c f s := by
   induction f generalizing s with
   | zero =>
-    simp only [multipleCount] at h ⊢
+    simp only [zO] at h ⊢
     split_ifs at h ⊢ with he
     · simpa [he] using hb
     · omega
   | succ f ih =>
-    simp only [multipleCount] at h ⊢
+    simp only [zO] at h ⊢
     split_ifs at h ⊢ with he
     · simpa [he] using hb
     · have hd := Nat.div_mul_cancel (Nat.minFac_dvd s)
@@ -884,24 +884,24 @@ structure Calculation where
   num : ℕ
   den : ℕ
 
-def factorBound : List (ℕ × ℕ × ℕ) → Calculation
+def qq : List (ℕ × ℕ × ℕ) → Calculation
   | [] => ⟨1,0,1,1⟩
   | (p,k,l)::xs =>
-    let z := factorBound xs
+    let z := qq xs
     ⟨z.multiple*p^k,max z.threshold (p^l),z.num*(l+k+1),
       if p.Prime then z.den*(l+1) else 0⟩
 
-theorem factorBound_sound (xs : List (ℕ × ℕ × ℕ)) (j : ℕ) (hh : (factorBound xs).threshold ≤ j)
-    (hd : 0 < (factorBound xs).den) :
-    0 < (factorBound xs).multiple ∧
-    (Nat.lcmUpto j*(factorBound xs).multiple).divisors.card*(factorBound xs).den ≤
-      (Nat.lcmUpto j).divisors.card*(factorBound xs).num := by
+theorem factorBound_sound (xs : List (ℕ × ℕ × ℕ)) (j : ℕ) (hh : (qq xs).threshold ≤ j)
+    (hd : 0 < (qq xs).den) :
+    0 < (qq xs).multiple ∧
+    (Nat.lcmUpto j*(qq xs).multiple).divisors.card*(qq xs).den ≤
+      (Nat.lcmUpto j).divisors.card*(qq xs).num := by
   induction xs with
-  | nil => simp [factorBound]
+  | nil => simp [qq]
   | cons x xs ih =>
     obtain ⟨p,k,l⟩ := x
-    rcases he : factorBound xs with ⟨s,T,A,B⟩
-    simp only [factorBound,he,max_le_iff] at hh hd ⊢
+    rcases he : qq xs with ⟨s,T,A,B⟩
+    simp only [qq,he,max_le_iff] at hh hd ⊢
     split_ifs at hd ⊢ with hp
     · obtain ⟨hs,hb⟩ := ih (by simpa [he] using hh.1) (by simpa [he] using Nat.pos_of_mul_pos_right hd)
       simp only [he] at hs hb
@@ -941,14 +941,14 @@ structure Envelope where
   den_pos : 0 < den
   sound : Uniform J K num den
 
-def emptyEnvelope (J : ℕ) : Envelope := ⟨J,0,0,1,by decide,fun _ _ _ _ _ _ => by omega⟩
+def zR (J : ℕ) : Envelope := ⟨J,0,0,1,by decide,fun _ _ _ _ _ _ => by omega⟩
 
 abbrev FactorRow := List (ℕ × ℕ × ℕ)
 
 def checkRows (J A B : ℕ) : ℕ → List FactorRow → Bool
   | _,[] => true
   | s,fs::rest =>
-    let z := factorBound fs
+    let z := qq fs
     decide (z.multiple=s ∧ z.threshold ≤ max s J ∧ 0 < z.den ∧ z.num*B ≤ A*z.den) &&
       checkRows J A B (s+1) rest
 
@@ -987,14 +987,14 @@ structure Value where
 
 def unitValue : Value := ⟨1,1,by simp⟩
 
-def primeValue (p e n c : ℕ) (hp : p.Prime := by decide +kernel) (hn : p^e=n := by decide +kernel) (hc : e+1=c := by decide +kernel) : Value :=
+def qF (p e n c : ℕ) (hp : p.Prime := by decide +kernel) (hn : p^e=n := by decide +kernel) (hc : e+1=c := by decide +kernel) : Value :=
   ⟨n,c,by rw [← hn,← hc]; simp [Nat.divisors_prime_pow hp]⟩
 
-def mulValue (x y : Value) (m c : ℕ) (hm : x.n*y.n=m) (hc : x.count*y.count=c)
+def qK (x y : Value) (m c : ℕ) (hm : x.n*y.n=m) (hc : x.count*y.count=c)
     (hcop : Nat.gcd x.n y.n=1) : Value :=
   ⟨m,c,by rw [← hm,← hc,(show x.n.Coprime y.n from hcop).card_divisors_mul,x.sound,y.sound]⟩
 
-def productValue (x y : Value) (hcop : Nat.gcd x.n y.n=1 := by decide +kernel) : Value :=
+def qA (x y : Value) (hcop : Nat.gcd x.n y.n=1 := by decide +kernel) : Value :=
   ⟨x.n*y.n,x.count*y.count,by rw [(show x.n.Coprime y.n from hcop).card_divisors_mul,x.sound,y.sound]⟩
 
 end OMA.LowellFinite
@@ -1042,7 +1042,7 @@ def checkGroup (j b c start : ℕ) : Group → Bool
       start+w ≤ env.K+1 ∧ c*env.num ≤ v.count*env.den)
   | .count w v =>
     decide (0 < v.n ∧ v.n < b*start) &&
-    span (fun s => let z := multipleCount b c 10 s; decide (0 < z ∧ z ≤ v.count)) start w
+    span (fun s => let z := zO b c 10 s; decide (0 < z ∧ z ≤ v.count)) start w
 
 theorem group_sound {j b c start s : ℕ} (hb : Nat.lcmUpto j=b) (hsj : s ≤ j)
     (hpos : 0 < s) (hc : b.divisors.card=c) {g : Group}
@@ -1091,12 +1091,12 @@ end OMA.LowellFinite
 namespace OMA.LowellFinite
 open OMA.R_oeis_a095849_R1
 
-def RangeProof (a u b next : ℕ) : Prop := Nat.lcmUpto a=b →
+def qG (a u b next : ℕ) : Prop := Nat.lcmUpto a=b →
   Nat.lcmUpto u=next ∧ ∀ j : ℕ, a ≤ j → j < u → ∀ s : ℕ, 0 < s → s ≤ j →
     Nat.lcmUpto j*s < Nat.lcmUpto (j+1) → good (Nat.lcmUpto j*s)
 
-theorem combine {a b c x y z : ℕ} (hp : RangeProof a b x y) (hq : RangeProof b c y z) :
-    RangeProof a c x z := by
+theorem combine {a b c x y z : ℕ} (hp : qG a b x y) (hq : qG b c y z) :
+    qG a c x z := by
   intro h
   obtain ⟨hy,h₁⟩ := hp h
   obtain ⟨hz,h₂⟩ := hq hy
@@ -1118,7 +1118,7 @@ theorem leaf {a u b next c : ℕ} (xs : List Group)
     (ha : a < u) (hp : span (fun j => b % j == 0) (a+1) (u-(a+1))=true)
     (hv : Nat.lcm u b=next) (hw : next=b*(1+width xs))
     (hc : b.divisors.card=c) (hx : checkGroups (u-1) b c 1 xs=true) :
-    RangeProof a u b next := by
+    qG a u b next := by
   intro hbase
   have flat (j : ℕ) (hl : a ≤ j) (hu : j < u) : Nat.lcmUpto j=b := by
     induction j,hl using Nat.le_induction with
@@ -1141,15 +1141,15 @@ theorem leaf {a u b next c : ℕ} (xs : List Group)
   · rw [flat (j+1) (by omega) (by omega)] at hlt
     exact False.elim ((Nat.le_mul_of_pos_right b hs).not_gt hlt)
 
-theorem certifiedBlock (a u : ℕ) (b : Value) (next : ℕ) (xs : List Group)
+theorem qB (a u : ℕ) (b : Value) (next : ℕ) (xs : List Group)
     (ha : a < u := by decide +kernel)
     (hp : span (fun j => b.n % j == 0) (a+1) (u-(a+1))=true := by decide +kernel)
     (hv : Nat.lcm u b.n=next := by decide +kernel)
     (hw : next=b.n*(1+width xs) := by decide +kernel)
     (hx : checkGroups (u-1) b.n b.count 1 xs=true := by decide +kernel) :
-    RangeProof a u b.n next := leaf xs ha hp hv hw b.sound hx
+    qG a u b.n next := leaf xs ha hp hv hw b.sound hx
 
-theorem to_H1 {z : ℕ} (h : RangeProof 0 1021 1 z) : H1 := by
+theorem to_H1 {z : ℕ} (h : qG 0 1021 1 z) : H1 := by
   have hh := (h (by simp [Nat.lcmUpto])).2
   intro j s hj hs hsj
   dsimp only
@@ -1169,7 +1169,7 @@ private def factorRow (bound : ℕ) : ℕ → ℕ → FactorRow
       let (rest,e) := strip p 10 n
       (p,e,Nat.log p bound) :: factorRow bound fuel rest
 
-private def extendEnvelope (e : Envelope) (K A B : ℕ)
+private def qE (e : Envelope) (K A B : ℕ)
     (xs : List FactorRow := (List.range (K-e.K)).map (fun i =>
       let t := e.K+i+1
       factorRow (max e.J t) 10 t))
@@ -1178,2372 +1178,2372 @@ private def extendEnvelope (e : Envelope) (K A B : ℕ)
     (hx : checkRows e.J A B (e.K+1) xs=true := by decide +kernel) : Envelope :=
   nextEnvelope e K A B xs hk hb hr hx
 
-def env0x1 : Envelope := extendEnvelope (emptyEnvelope 0) 1 1 1
+def env0x1 : Envelope := qE (zR 0) 1 1 1
 
-def env0x3 : Envelope := extendEnvelope env0x1 3 3 2
+def env0x3 : Envelope := qE env0x1 3 3 2
 
-def env0x5 : Envelope := extendEnvelope env0x3 5 5 3
+def env0x5 : Envelope := qE env0x3 5 5 3
 
-def env0x19 : Envelope := extendEnvelope env0x5 19 2 1
+def env0x19 : Envelope := qE env0x5 19 2 1
 
-def env0x23 : Envelope := extendEnvelope env0x19 23 21 10
+def env0x23 : Envelope := qE env0x19 23 21 10
 
-def env0x31 : Envelope := extendEnvelope env0x23 31 32 15
+def env0x31 : Envelope := qE env0x23 31 32 15
 
-def env32x1 : Envelope := extendEnvelope (emptyEnvelope 32) 1 1 1
+def env32x1 : Envelope := qE (zR 32) 1 1 1
 
-def env32x2 : Envelope := extendEnvelope env32x1 2 7 6
+def env32x2 : Envelope := qE env32x1 2 7 6
 
-def env32x3 : Envelope := extendEnvelope env32x2 3 5 4
+def env32x3 : Envelope := qE env32x2 3 5 4
 
-def env32x5 : Envelope := extendEnvelope env32x3 5 4 3
+def env32x5 : Envelope := qE env32x3 5 4 3
 
-def env32x6 : Envelope := extendEnvelope env32x5 6 35 24
+def env32x6 : Envelope := qE env32x5 6 35 24
 
-def env32x9 : Envelope := extendEnvelope env32x6 9 3 2
+def env32x9 : Envelope := qE env32x6 9 3 2
 
-def env32x11 : Envelope := extendEnvelope env32x9 11 14 9
+def env32x11 : Envelope := qE env32x9 11 14 9
 
-def env32x13 : Envelope := extendEnvelope env32x11 13 5 3
+def env32x13 : Envelope := qE env32x11 13 5 3
 
-def env32x19 : Envelope := extendEnvelope env32x13 19 7 4
+def env32x19 : Envelope := qE env32x13 19 7 4
 
-def env32x20 : Envelope := extendEnvelope env32x19 20 16 9
+def env32x20 : Envelope := qE env32x19 20 16 9
 
-def env32x27 : Envelope := extendEnvelope env32x20 27 15 8
+def env32x27 : Envelope := qE env32x20 27 15 8
 
-def env32x41 : Envelope := extendEnvelope env32x27 41 2 1
+def env32x41 : Envelope := qE env32x27 41 2 1
 
-def env32x59 : Envelope := extendEnvelope env32x41 59 35 16
+def env32x59 : Envelope := qE env32x41 59 35 16
 
-def env32x63 : Envelope := extendEnvelope env32x59 63 20 9
+def env32x63 : Envelope := qE env32x59 63 20 9
 
-def env64x1 : Envelope := extendEnvelope (emptyEnvelope 64) 1 1 1
+def env64x1 : Envelope := qE (zR 64) 1 1 1
 
-def env64x2 : Envelope := extendEnvelope env64x1 2 8 7
+def env64x2 : Envelope := qE env64x1 2 8 7
 
-def env64x3 : Envelope := extendEnvelope env64x2 3 5 4
+def env64x3 : Envelope := qE env64x2 3 5 4
 
-def env64x4 : Envelope := extendEnvelope env64x3 4 9 7
+def env64x4 : Envelope := qE env64x3 4 9 7
 
-def env64x5 : Envelope := extendEnvelope env64x4 5 4 3
+def env64x5 : Envelope := qE env64x4 5 4 3
 
-def env64x8 : Envelope := extendEnvelope env64x5 8 10 7
+def env64x8 : Envelope := qE env64x5 8 10 7
 
-def env64x9 : Envelope := extendEnvelope env64x8 9 3 2
+def env64x9 : Envelope := qE env64x8 9 3 2
 
-def env64x11 : Envelope := extendEnvelope env64x9 11 32 21
+def zU : Envelope := qE env64x9 11 32 21
 
-def env64x14 : Envelope := extendEnvelope env64x11 14 45 28
+def zT : Envelope := qE zU 14 45 28
 
-def env64x17 : Envelope := extendEnvelope env64x14 17 5 3
+def env64x17 : Envelope := qE zT 17 5 3
 
-def env64x23 : Envelope := extendEnvelope env64x17 23 12 7
+def zF : Envelope := qE env64x17 23 12 7
 
-def env64x29 : Envelope := extendEnvelope env64x23 29 25 14
+def zE : Envelope := qE zF 29 25 14
 
-def env64x35 : Envelope := extendEnvelope env64x29 35 40 21
+def env64x35 : Envelope := qE zE 35 40 21
 
-def env64x44 : Envelope := extendEnvelope env64x35 44 27 14
+def zJ : Envelope := qE env64x35 44 27 14
 
-def env64x59 : Envelope := extendEnvelope env64x44 59 2 1
+def zD : Envelope := qE zJ 59 2 1
 
-def env64x91 : Envelope := extendEnvelope env64x59 91 15 7
+def env64x91 : Envelope := qE zD 91 15 7
 
-def env64x109 : Envelope := extendEnvelope env64x91 109 15 7
+def zk : Envelope := qE env64x91 109 15 7
 
-def env64x127 : Envelope := extendEnvelope env64x109 127 16 7
+def env64x127 : Envelope := qE zk 127 16 7
 
-def env128x1 : Envelope := extendEnvelope (emptyEnvelope 128) 1 1 1
+def env128x1 : Envelope := qE (zR 128) 1 1 1
 
-def env128x2 : Envelope := extendEnvelope env128x1 2 9 8
+def qk : Envelope := qE env128x1 2 9 8
 
-def env128x3 : Envelope := extendEnvelope env128x2 3 6 5
+def env128x3 : Envelope := qE qk 3 6 5
 
-def env128x5 : Envelope := extendEnvelope env128x3 5 5 4
+def zN : Envelope := qE env128x3 5 5 4
 
-def env128x7 : Envelope := extendEnvelope env128x5 7 27 20
+def zp : Envelope := qE zN 7 27 20
 
-def env128x8 : Envelope := extendEnvelope env128x7 8 11 8
+def env128x8 : Envelope := qE zp 8 11 8
 
-def env128x9 : Envelope := extendEnvelope env128x8 9 7 5
+def env128x9 : Envelope := qE env128x8 9 7 5
 
-def env128x11 : Envelope := extendEnvelope env128x9 11 45 32
+def qo : Envelope := qE env128x9 11 45 32
 
-def env128x17 : Envelope := extendEnvelope env128x11 17 3 2
+def zQ : Envelope := qE qo 17 3 2
 
-def env128x20 : Envelope := extendEnvelope env128x17 20 63 40
+def zP : Envelope := qE zQ 20 63 40
 
-def env128x23 : Envelope := extendEnvelope env128x20 23 8 5
+def env128x23 : Envelope := qE zP 23 8 5
 
-def env128x25 : Envelope := extendEnvelope env128x23 25 33 20
+def env128x25 : Envelope := qE env128x23 25 33 20
 
-def env128x35 : Envelope := extendEnvelope env128x25 35 27 16
+def qe : Envelope := qE env128x25 35 27 16
 
-def env128x38 : Envelope := extendEnvelope env128x35 38 7 4
+def env128x38 : Envelope := qE qe 38 7 4
 
-def env128x51 : Envelope := extendEnvelope env128x38 51 9 5
+def qn : Envelope := qE env128x38 51 9 5
 
-def env128x71 : Envelope := extendEnvelope env128x51 71 15 8
+def env128x71 : Envelope := qE qn 71 15 8
 
-def env128x77 : Envelope := extendEnvelope env128x71 77 77 40
+def qa : Envelope := qE env128x71 77 77 40
 
-def env128x103 : Envelope := extendEnvelope env128x77 103 81 40
+def zX : Envelope := qE qa 103 81 40
 
-def env128x116 : Envelope := extendEnvelope env128x103 116 33 16
+def zI : Envelope := qE zX 116 33 16
 
-def env128x129 : Envelope := extendEnvelope env128x116 129 21 10
+def env128x129 : Envelope := qE zI 129 21 10
 
-def env128x155 : Envelope := extendEnvelope env128x129 155 135 64
+def qR : Envelope := qE env128x129 155 135 64
 
-def env128x187 : Envelope := extendEnvelope env128x155 187 9 4
+def zi : Envelope := qE qR 187 9 4
 
-def env128x219 : Envelope := extendEnvelope env128x187 219 9 4
+def env128x219 : Envelope := qE zi 219 9 4
 
-def env128x251 : Envelope := extendEnvelope env128x219 251 9 4
+def zW : Envelope := qE env128x219 251 9 4
 
-def env128x255 : Envelope := extendEnvelope env128x251 255 9 4
+def env128x255 : Envelope := qE zW 255 9 4
 
-def env256x1 : Envelope := extendEnvelope (emptyEnvelope 256) 1 1 1
+def env256x1 : Envelope := qE (zR 256) 1 1 1
 
-def env256x2 : Envelope := extendEnvelope env256x1 2 10 9
+def env256x2 : Envelope := qE env256x1 2 10 9
 
-def env256x3 : Envelope := extendEnvelope env256x2 3 7 6
+def qW : Envelope := qE env256x2 3 7 6
 
-def env256x4 : Envelope := extendEnvelope env256x3 4 11 9
+def env256x4 : Envelope := qE qW 4 11 9
 
-def env256x5 : Envelope := extendEnvelope env256x4 5 5 4
+def qj : Envelope := qE env256x4 5 5 4
 
-def env256x6 : Envelope := extendEnvelope env256x5 6 35 27
+def env256x6 : Envelope := qE qj 6 35 27
 
-def env256x9 : Envelope := extendEnvelope env256x6 9 4 3
+def env256x9 : Envelope := qE env256x6 9 4 3
 
-def env256x11 : Envelope := extendEnvelope env256x9 11 25 18
+def zB : Envelope := qE env256x9 11 25 18
 
-def env256x13 : Envelope := extendEnvelope env256x11 13 77 54
+def qw : Envelope := qE zB 13 77 54
 
-def env256x16 : Envelope := extendEnvelope env256x13 16 40 27
+def env256x16 : Envelope := qE qw 16 40 27
 
-def env256x19 : Envelope := extendEnvelope env256x16 19 3 2
+def env256x19 : Envelope := qE env256x16 19 3 2
 
-def env256x20 : Envelope := extendEnvelope env256x19 20 55 36
+def za : Envelope := qE env256x19 20 55 36
 
-def env256x27 : Envelope := extendEnvelope env256x20 27 14 9
+def qS : Envelope := qE za 27 14 9
 
-def env256x33 : Envelope := extendEnvelope env256x27 33 44 27
+def env256x33 : Envelope := qE qS 33 44 27
 
-def env256x41 : Envelope := extendEnvelope env256x33 41 5 3
+def zA : Envelope := qE env256x33 41 5 3
 
-def env256x50 : Envelope := extendEnvelope env256x41 50 140 81
+def env256x50 : Envelope := qE zA 50 140 81
 
-def env256x55 : Envelope := extendEnvelope env256x50 55 7 4
+def qv : Envelope := qE env256x50 55 7 4
 
-def env256x59 : Envelope := extendEnvelope env256x55 59 16 9
+def env256x59 : Envelope := qE qv 59 16 9
 
-def env256x67 : Envelope := extendEnvelope env256x59 67 385 216
+def qd : Envelope := qE env256x59 67 385 216
 
-def env256x69 : Envelope := extendEnvelope env256x67 69 11 6
+def env256x69 : Envelope := qE qd 69 11 6
 
-def env256x83 : Envelope := extendEnvelope env256x69 83 50 27
+def zK : Envelope := qE env256x69 83 50 27
 
-def env256x101 : Envelope := extendEnvelope env256x83 101 154 81
+def qc : Envelope := qE zK 101 154 81
 
-def env256x118 : Envelope := extendEnvelope env256x101 118 35 18
+def qm : Envelope := qE qc 118 35 18
 
-def env256x139 : Envelope := extendEnvelope env256x118 139 2 1
+def qh : Envelope := qE qm 139 2 1
 
-def env256x167 : Envelope := extendEnvelope env256x139 167 55 27
+def zH : Envelope := qE qh 167 55 27
 
-def env256x169 : Envelope := extendEnvelope env256x167 169 56 27
+def env256x169 : Envelope := qE zH 169 56 27
 
-def env256x201 : Envelope := extendEnvelope env256x169 201 25 12
+def env256x201 : Envelope := qE env256x169 201 25 12
 
-def env256x203 : Envelope := extendEnvelope env256x201 203 25 12
+def qM : Envelope := qE env256x201 203 25 12
 
-def env256x209 : Envelope := extendEnvelope env256x203 209 77 36
+def env256x209 : Envelope := qE qM 209 77 36
 
-def env256x237 : Envelope := extendEnvelope env256x209 237 175 81
+def qQ : Envelope := qE env256x209 237 175 81
 
-def env256x269 : Envelope := extendEnvelope env256x237 269 20 9
+def env256x269 : Envelope := qE qQ 269 20 9
 
-def env256x301 : Envelope := extendEnvelope env256x269 301 20 9
+def env256x301 : Envelope := qE env256x269 301 20 9
 
-def env256x333 : Envelope := extendEnvelope env256x301 333 20 9
+def env256x333 : Envelope := qE env256x301 333 20 9
 
-def env256x335 : Envelope := extendEnvelope env256x333 335 20 9
+def zM : Envelope := qE env256x333 335 20 9
 
-def env256x367 : Envelope := extendEnvelope env256x335 367 182 81
+def zh : Envelope := qE zM 367 182 81
 
-def env256x399 : Envelope := extendEnvelope env256x367 399 182 81
+def zw : Envelope := qE zh 399 182 81
 
-def env256x431 : Envelope := extendEnvelope env256x399 431 182 81
+def zv : Envelope := qE zw 431 182 81
 
-def env256x459 : Envelope := extendEnvelope env256x431 459 182 81
+def zg : Envelope := qE zv 459 182 81
 
-def env256x491 : Envelope := extendEnvelope env256x459 491 55 24
+def zf : Envelope := qE zg 491 55 24
 
-def env256x511 : Envelope := extendEnvelope env256x491 511 55 24
+def env256x511 : Envelope := qE zf 511 55 24
 
-def env512x1 : Envelope := extendEnvelope (emptyEnvelope 512) 1 1 1
+def env512x1 : Envelope := qE (zR 512) 1 1 1
 
-def env512x2 : Envelope := extendEnvelope env512x1 2 11 10
+def env512x2 : Envelope := qE env512x1 2 11 10
 
-def env512x3 : Envelope := extendEnvelope env512x2 3 7 6
+def env512x3 : Envelope := qE env512x2 3 7 6
 
-def env512x4 : Envelope := extendEnvelope env512x3 4 6 5
+def env512x4 : Envelope := qE env512x3 4 6 5
 
-def env512x5 : Envelope := extendEnvelope env512x4 5 5 4
+def qr : Envelope := qE env512x4 5 5 4
 
-def env512x7 : Envelope := extendEnvelope env512x5 7 77 60
+def env512x7 : Envelope := qE qr 7 77 60
 
-def env512x8 : Envelope := extendEnvelope env512x7 8 13 10
+def qi : Envelope := qE env512x7 8 13 10
 
-def env512x9 : Envelope := extendEnvelope env512x8 9 4 3
+def qV : Envelope := qE qi 9 4 3
 
-def env512x11 : Envelope := extendEnvelope env512x9 11 11 8
+def env512x11 : Envelope := qE qV 11 11 8
 
-def env512x14 : Envelope := extendEnvelope env512x11 14 7 5
+def qz : Envelope := qE env512x11 14 7 5
 
-def env512x17 : Envelope := extendEnvelope env512x14 17 35 24
+def env512x17 : Envelope := qE qz 17 35 24
 
-def env512x19 : Envelope := extendEnvelope env512x17 19 22 15
+def env512x19 : Envelope := qE env512x17 19 22 15
 
-def env512x23 : Envelope := extendEnvelope env512x19 23 3 2
+def env512x23 : Envelope := qE env512x19 23 3 2
 
-def env512x29 : Envelope := extendEnvelope env512x23 29 91 60
+def qY : Envelope := qE env512x23 29 91 60
 
-def env512x39 : Envelope := extendEnvelope env512x29 39 77 48
+def env512x39 : Envelope := qE qY 39 77 48
 
-def env512x44 : Envelope := extendEnvelope env512x39 44 13 8
+def qu : Envelope := qE env512x39 44 13 8
 
-def env512x59 : Envelope := extendEnvelope env512x44 59 5 3
+def qN : Envelope := qE qu 59 5 3
 
-def env512x89 : Envelope := extendEnvelope env512x59 89 7 4
+def ql : Envelope := qE qN 89 7 4
 
-def env512x114 : Envelope := extendEnvelope env512x89 114 11 6
+def qb : Envelope := qE ql 114 11 6
 
-def env512x119 : Envelope := extendEnvelope env512x114 119 15 8
+def zu : Envelope := qE qb 119 15 8
 
-def env512x137 : Envelope := extendEnvelope env512x119 137 91 48
+def env512x137 : Envelope := qE zu 137 91 48
 
-def env512x164 : Envelope := extendEnvelope env512x137 164 77 40
+def env512x164 : Envelope := qE env512x137 164 77 40
 
-def env512x179 : Envelope := extendEnvelope env512x164 179 35 18
+def qZ : Envelope := qE env512x164 179 35 18
 
-def env512x209 : Envelope := extendEnvelope env512x179 209 2 1
+def env512x209 : Envelope := qE qZ 209 2 1
 
-def env512x229 : Envelope := extendEnvelope env512x209 229 385 192
+def qP : Envelope := qE env512x209 229 385 192
 
-def env512x261 : Envelope := extendEnvelope env512x229 261 33 16
+def env512x261 : Envelope := qE qP 261 33 16
 
-def env512x275 : Envelope := extendEnvelope env512x261 275 33 16
+def env512x275 : Envelope := qE env512x261 275 33 16
 
-def env512x307 : Envelope := extendEnvelope env512x275 307 21 10
+def env512x307 : Envelope := qE env512x275 307 21 10
 
-def env512x329 : Envelope := extendEnvelope env512x307 329 21 10
+def qg : Envelope := qE env512x307 329 21 10
 
-def env512x344 : Envelope := extendEnvelope env512x329 344 77 36
+def env512x344 : Envelope := qE qg 344 77 36
 
-def env512x376 : Envelope := extendEnvelope env512x344 376 35 16
+def env512x376 : Envelope := qE env512x344 376 35 16
 
-def env512x408 : Envelope := extendEnvelope env512x376 408 35 16
+def env512x408 : Envelope := qE env512x376 408 35 16
 
-def env512x413 : Envelope := extendEnvelope env512x408 413 35 16
+def zG : Envelope := qE env512x408 413 35 16
 
-def env512x445 : Envelope := extendEnvelope env512x413 445 11 5
+def env512x445 : Envelope := qE zG 445 11 5
 
-def env512x459 : Envelope := extendEnvelope env512x445 459 11 5
+def env512x459 : Envelope := qE env512x445 459 11 5
 
-def env512x491 : Envelope := extendEnvelope env512x459 491 9 4
+def env512x491 : Envelope := qE env512x459 491 9 4
 
-def env512x523 : Envelope := extendEnvelope env512x491 523 9 4
+def env512x523 : Envelope := qE env512x491 523 9 4
 
-def env512x555 : Envelope := extendEnvelope env512x523 555 9 4
+def env512x555 : Envelope := qE env512x523 555 9 4
 
-def env512x587 : Envelope := extendEnvelope env512x555 587 9 4
+def ze : Envelope := qE env512x555 587 9 4
 
-def env512x599 : Envelope := extendEnvelope env512x587 599 9 4
+def env512x599 : Envelope := qE ze 599 9 4
 
-def env512x631 : Envelope := extendEnvelope env512x599 631 91 40
+def zd : Envelope := qE env512x599 631 91 40
 
-def env512x663 : Envelope := extendEnvelope env512x631 663 91 40
+def zc : Envelope := qE zd 663 91 40
 
-def env512x695 : Envelope := extendEnvelope env512x663 695 91 40
+def env512x695 : Envelope := qE zc 695 91 40
 
-def env512x727 : Envelope := extendEnvelope env512x695 727 91 40
+def env512x727 : Envelope := qE env512x695 727 91 40
 
-def env512x759 : Envelope := extendEnvelope env512x727 759 91 40
+def zt : Envelope := qE env512x727 759 91 40
 
-def env512x791 : Envelope := extendEnvelope env512x759 791 91 40
+def env512x791 : Envelope := qE zt 791 91 40
 
-def env512x823 : Envelope := extendEnvelope env512x791 823 91 40
+def zs : Envelope := qE env512x791 823 91 40
 
-def env512x855 : Envelope := extendEnvelope env512x823 855 91 40
+def env512x855 : Envelope := qE zs 855 91 40
 
-def env512x887 : Envelope := extendEnvelope env512x855 887 91 40
+def zV : Envelope := qE env512x855 887 91 40
 
-def env512x919 : Envelope := extendEnvelope env512x887 919 91 40
+def env512x919 : Envelope := qE zV 919 91 40
 
-def env512x923 : Envelope := extendEnvelope env512x919 923 91 40
+def env512x923 : Envelope := qE env512x919 923 91 40
 
-def env512x955 : Envelope := extendEnvelope env512x923 955 16 7
+def zr : Envelope := qE env512x923 955 16 7
 
-def env512x987 : Envelope := extendEnvelope env512x955 987 16 7
+def env512x987 : Envelope := qE zr 987 16 7
 
-def env512x1019 : Envelope := extendEnvelope env512x987 1019 16 7
+def zl : Envelope := qE env512x987 1019 16 7
 
-def env512x1020 : Envelope := extendEnvelope env512x1019 1020 16 7
+def env512x1020 : Envelope := qE zl 1020 16 7
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
-def v1 : Value := primeValue 2 1 2 2
+def v1 : Value := qF 2 1 2 2
 
-def v2 : Value := primeValue 3 1 3 2
+def v2 : Value := qF 3 1 3 2
 
-def v3 := productValue v1 v2
+def v3 := qA v1 v2
 
-def v5 := productValue (primeValue 2 2 4 3) v2
+def v5 := qA (qF 2 2 4 3) v2
 
-def v6 : Value := primeValue 5 1 5 2
+def v6 : Value := qF 5 1 5 2
 
-def v7 := productValue v5 v6
+def v7 := qA v5 v6
 
-def v8 : Value := primeValue 2 4 16 5
+def v8 : Value := qF 2 4 16 5
 
-def v11 : Value := primeValue 7 1 7 2
+def v11 : Value := qF 7 1 7 2
 
-def v12 := productValue v6 v11
+def v12 := qA v6 v11
 
-def v13 := productValue v5 v12
+def v13 := qA v5 v12
 
-def v14 : Value := primeValue 2 3 8 4
+def v14 : Value := qF 2 3 8 4
 
-def v15 : Value := primeValue 3 2 9 3
+def v15 : Value := qF 3 2 9 3
 
-def v16 := productValue v14 v15
+def v16 := qA v14 v15
 
-def v19 := productValue (productValue v14 v2) v12
+def v19 := qA (qA v14 v2) v12
 
-def v20 := productValue v16 v12
+def v20 := qA v16 v12
 
-def v21 : Value := primeValue 2 5 32 6
+def v21 : Value := qF 2 5 32 6
 
-def v22 := productValue v21 v15
+def v22 := qA v21 v15
 
-def v23 := productValue v22 v12
+def v23 := qA v22 v12
 
-def v24 : Value := primeValue 3 3 27 4
+def v24 : Value := qF 3 3 27 4
 
-def v25 := productValue v8 v24
+def v25 := qA v8 v24
 
-def v26 := productValue v25 v12
+def v26 := qA v25 v12
 
-def v27 : Value := primeValue 2 6 64 7
+def v27 : Value := qF 2 6 64 7
 
-def v28 := productValue v27 v15
+def v28 := qA v27 v15
 
-def v29 := productValue v28 v12
+def v29 := qA v28 v12
 
-def v30 : Value := primeValue 11 1 11 2
+def v30 : Value := qF 11 1 11 2
 
-def v31 := productValue v20 v30
+def v31 := qA v20 v30
 
-def v35 : Value := primeValue 5 2 25 3
+def v35 : Value := qF 5 2 25 3
 
-def v36 := productValue v8 v15
+def v36 := qA v8 v15
 
-def v37 := productValue v35 v11
+def v37 := qA v35 v11
 
-def v38 := productValue v36 v37
+def v38 := qA v36 v37
 
-def v40 : Value := primeValue 13 1 13 2
+def v40 : Value := qF 13 1 13 2
 
-def v41 := productValue v30 v40
+def v41 := qA v30 v40
 
-def v42 := productValue v20 v41
+def v42 := qA v20 v41
 
-def v43 := productValue v21 v24
+def v43 := qA v21 v24
 
-def v44 := productValue v43 v12
+def v44 := qA v43 v12
 
-def v46 := productValue v36 v12
+def v46 := qA v36 v12
 
-def v47 := productValue v46 v41
+def v47 := qA v46 v41
 
-def v48 := productValue v44 v41
+def v48 := qA v44 v41
 
-def v49 := productValue v22 v37
+def v49 := qA v22 v37
 
-def v51 := productValue v27 v24
+def v51 := qA v27 v24
 
-def v52 := productValue v51 v12
+def v52 := qA v51 v12
 
-def v53 := productValue v52 v41
+def v53 := qA v52 v41
 
-def v54 := productValue v25 v37
+def v54 := qA v25 v37
 
-def v55 := productValue v54 v41
+def v55 := qA v54 v41
 
-def v56 : Value := primeValue 17 1 17 2
+def v56 : Value := qF 17 1 17 2
 
-def v57 := productValue v41 v56
+def v57 := qA v41 v56
 
-def v58 := productValue v46 v57
+def v58 := qA v46 v57
 
-def v59 := productValue v43 v37
+def v59 := qA v43 v37
 
-def v61 := productValue v51 v37
+def v61 := qA v51 v37
 
-def v63 := productValue v44 v57
+def v63 := qA v44 v57
 
-def v65 := productValue v52 v57
+def v65 := qA v52 v57
 
-def v66 := productValue v54 v57
+def v66 := qA v54 v57
 
-def v67 : Value := primeValue 19 1 19 2
+def v67 : Value := qF 19 1 19 2
 
-def v69 := productValue v41 (productValue v56 v67)
+def v69 := qA v41 (qA v56 v67)
 
-def v70 := productValue v46 v69
+def v70 := qA v46 v69
 
-def v73 : Value := primeValue 3 4 81 5
+def v73 : Value := qF 3 4 81 5
 
-def v74 := productValue v21 v73
+def v74 := qA v21 v73
 
-def v75 := productValue v74 v37
+def v75 := qA v74 v37
 
-def v77 := productValue v44 v69
+def v77 := qA v44 v69
 
-def v79 := productValue v52 v69
+def v79 := qA v52 v69
 
-def v82 := productValue (productValue v28 v37) v69
+def v82 := qA (qA v28 v37) v69
 
-def v83 : Value := primeValue 23 1 23 2
+def v83 : Value := qF 23 1 23 2
 
-def v84 := productValue v67 v83
+def v84 := qA v67 v83
 
-def v85 := productValue v56 v84
+def v85 := qA v56 v84
 
-def v86 := productValue v41 v85
+def v86 := qA v41 v85
 
-def v87 := productValue v46 v86
+def v87 := qA v46 v86
 
-def v88 := productValue v8 v73
+def v88 := qA v8 v73
 
-def v92 := productValue v75 v69
+def v92 := qA v75 v69
 
-def v93 := productValue v38 v86
+def v93 := qA v38 v86
 
-def v94 : Value := primeValue 7 2 49 3
+def v94 : Value := qF 7 2 49 3
 
-def v95 := productValue v35 v94
+def v95 := qA v35 v94
 
-def v96 := productValue v43 v95
+def v96 := qA v43 v95
 
-def v98 := productValue v54 v86
+def v98 := qA v54 v86
 
-def v99 := productValue v61 v86
+def v99 := qA v61 v86
 
-def v101 : Value := primeValue 2 7 128 8
+def v101 : Value := qF 2 7 128 8
 
-def v102 := productValue v101 v24
+def v102 := qA v101 v24
 
-def v104 := productValue (productValue v102 v37) v86
+def v104 := qA (qA v102 v37) v86
 
-def v105 := productValue v27 v73
+def v105 := qA v27 v73
 
-def v107 := productValue (productValue v105 v37) v86
+def v107 := qA (qA v105 v37) v86
 
-def v108 := productValue v96 v86
+def v108 := qA v96 v86
 
-def v110 := productValue (productValue v88 v95) v86
+def v110 := qA (qA v88 v95) v86
 
-def v111 := productValue v101 v73
+def v111 := qA v101 v73
 
-def v113 := productValue (productValue v111 v37) v86
+def v113 := qA (qA v111 v37) v86
 
-def v114 : Value := primeValue 29 1 29 2
+def v114 : Value := qF 29 1 29 2
 
-def v115 := productValue v98 v114
+def v115 := qA v98 v114
 
-def v117 := productValue (productValue v51 v95) v86
+def v117 := qA (qA v51 v95) v86
 
-def v119 := productValue (productValue v102 v95) v86
+def v119 := qA (qA v102 v95) v86
 
-def v120 := productValue v105 v95
+def v120 := qA v105 v95
 
-def v121 := productValue v120 v86
+def v121 := qA v120 v86
 
-def v124 := productValue (productValue v111 v95) v86
+def v124 := qA (qA v111 v95) v86
 
-def v125 := productValue v104 v114
+def v125 := qA v104 v114
 
-def v127 := productValue v108 v114
+def v127 := qA v108 v114
 
-def v128 := productValue v110 v114
+def v128 := qA v110 v114
 
-def v129 := productValue v113 v114
+def v129 := qA v113 v114
 
-def v130 := productValue v117 v114
+def v130 := qA v117 v114
 
-def v131 : Value := primeValue 31 1 31 2
+def v131 : Value := qF 31 1 31 2
 
-def v132 := productValue v114 v131
+def v132 := qA v114 v131
 
-def v133 := productValue v98 v132
+def v133 := qA v98 v132
 
-def v134 := productValue v59 v86
+def v134 := qA v59 v86
 
-def v135 := productValue v134 v132
+def v135 := qA v134 v132
 
-def v144 := productValue (productValue v74 v95) v86
+def v144 := qA (qA v74 v95) v86
 
-def v146 := productValue v119 v132
+def v146 := qA v119 v132
 
-def v147 : Value := primeValue 37 1 37 2
+def v147 : Value := qF 37 1 37 2
 
-def v148 := productValue v132 v147
+def v148 := qA v132 v147
 
-def v149 := productValue v134 v148
+def v149 := qA v134 v148
 
-def v150 : Value := primeValue 5 3 125 4
+def v150 : Value := qF 5 3 125 4
 
-def v151 := productValue v150 v94
+def v151 := qA v150 v94
 
-def v153 := productValue (productValue v51 v151) v86
+def v153 := qA (qA v51 v151) v86
 
-def v157 := productValue (productValue v102 v151) v86
+def v157 := qA (qA v102 v151) v86
 
-def v159 := productValue v105 v151
+def v159 := qA v105 v151
 
-def v160 := productValue v159 v86
+def v160 := qA v159 v86
 
-def v162 : Value := primeValue 3 5 243 6
+def v162 : Value := qF 3 5 243 6
 
-def v163 := productValue v101 v162
+def v163 := qA v101 v162
 
-def v165 := productValue (productValue v163 v95) v86
+def v165 := qA (qA v163 v95) v86
 
-def v167 : Value := primeValue 2 9 512 10
+def v167 : Value := qF 2 9 512 10
 
-def v168 := productValue v167 v73
+def v168 := qA v167 v73
 
-def v169 := productValue v168 v95
+def v169 := qA v168 v95
 
-def v170 := productValue v169 v86
+def v170 := qA v169 v86
 
-def v172 := productValue v111 v151
+def v172 := qA v111 v151
 
-def v173 := productValue v172 v86
+def v173 := qA v172 v86
 
-def v177 := productValue v119 v148
+def v177 := qA v119 v148
 
-def v178 : Value := primeValue 41 1 41 2
+def v178 : Value := qF 41 1 41 2
 
-def v179 := productValue v147 v178
+def v179 := qA v147 v178
 
-def v180 := productValue v132 v179
+def v180 := qA v132 v179
 
-def v181 := productValue v134 v180
+def v181 := qA v134 v180
 
-def v190 : Value := primeValue 2 8 256 9
+def v190 : Value := qF 2 8 256 9
 
-def v191 := productValue v190 v73
+def v191 := qA v190 v73
 
-def v192 := productValue v191 v151
+def v192 := qA v191 v151
 
-def v193 := productValue v192 v86
+def v193 := qA v192 v86
 
-def v196 : Value := primeValue 43 1 43 2
+def v196 : Value := qF 43 1 43 2
 
-def v197 := productValue v180 v196
+def v197 := qA v180 v196
 
-def v198 := productValue v134 v197
+def v198 := qA v134 v197
 
-def v201 := productValue v191 v95
+def v201 := qA v191 v95
 
-def v202 := productValue v201 v86
+def v202 := qA v201 v86
 
-def v209 := productValue v121 v197
+def v209 := qA v121 v197
 
-def v210 : Value := primeValue 47 1 47 2
+def v210 : Value := qF 47 1 47 2
 
-def v211 := productValue v196 v210
+def v211 := qA v196 v210
 
-def v212 := productValue v180 v211
+def v212 := qA v180 v211
 
-def v213 := productValue v134 v212
+def v213 := qA v134 v212
 
-def v216 := productValue v165 v197
+def v216 := qA v165 v197
 
-def v217 := productValue v108 v212
+def v217 := qA v108 v212
 
-def v218 := productValue v27 v162
+def v218 := qA v27 v162
 
-def v219 := productValue v218 v151
+def v219 := qA v218 v151
 
-def v220 := productValue v219 v86
+def v220 := qA v219 v86
 
-def v223 := productValue v163 v151
+def v223 := qA v163 v151
 
-def v224 := productValue v223 v86
+def v224 := qA v223 v86
 
-def v227 := productValue v190 v162
+def v227 := qA v190 v162
 
-def v228 := productValue v227 v151
+def v228 := qA v227 v151
 
-def v229 := productValue v228 v86
+def v229 := qA v228 v86
 
-def v232 := productValue v124 v212
+def v232 := qA v124 v212
 
-def v233 : Value := primeValue 11 2 121 3
+def v233 : Value := qF 11 2 121 3
 
-def v234 := productValue v227 v95
+def v234 := qA v227 v95
 
-def v236 := productValue (productValue v233 v40) v85
+def v236 := qA (qA v233 v40) v85
 
-def v237 := productValue v234 v236
+def v237 := qA v234 v236
 
-def v240 := productValue (productValue v218 v95) v86
+def v240 := qA (qA v218 v95) v86
 
-def v242 := productValue v157 v212
+def v242 := qA v157 v212
 
-def v243 := productValue v202 v212
+def v243 := qA v202 v212
 
-def v244 := productValue v160 v212
+def v244 := qA v160 v212
 
-def v245 := productValue v165 v212
+def v245 := qA v165 v212
 
-def v246 := productValue v170 v212
+def v246 := qA v170 v212
 
-def v247 : Value := primeValue 53 1 53 2
+def v247 : Value := qF 53 1 53 2
 
-def v249 := productValue v180 (productValue v211 v247)
+def v249 := qA v180 (qA v211 v247)
 
-def v250 := productValue v108 v249
+def v250 := qA v108 v249
 
-def v255 := productValue v169 v236
+def v255 := qA v169 v236
 
-def v257 := productValue v124 v249
+def v257 := qA v124 v249
 
-def v258 := productValue v237 v212
+def v258 := qA v237 v212
 
-def v260 := productValue v157 v249
+def v260 := qA v157 v249
 
-def v261 := productValue v202 v249
+def v261 := qA v202 v249
 
-def v262 := productValue v160 v249
+def v262 := qA v160 v249
 
-def v263 := productValue v165 v249
+def v263 := qA v165 v249
 
-def v264 := productValue v170 v249
+def v264 := qA v170 v249
 
-def v265 : Value := primeValue 59 1 59 2
+def v265 : Value := qF 59 1 59 2
 
-def v268 := productValue v180 (productValue v211 (productValue v247 v265))
+def v268 := qA v180 (qA v211 (qA v247 v265))
 
-def v269 := productValue v108 v268
+def v269 := qA v108 v268
 
-def v273 := productValue v159 v236
+def v273 := qA v159 v236
 
-def v277 := productValue v172 v236
+def v277 := qA v172 v236
 
-def v279 := productValue v237 v249
+def v279 := qA v237 v249
 
-def v280 := productValue v219 v236
+def v280 := qA v219 v236
 
-def v282 := productValue v157 v268
+def v282 := qA v157 v268
 
-def v283 := productValue v192 v236
+def v283 := qA v192 v236
 
-def v284 := productValue v283 v249
+def v284 := qA v283 v249
 
-def v285 := productValue v160 v268
+def v285 := qA v160 v268
 
-def v286 := productValue v223 v236
+def v286 := qA v223 v236
 
-def v287 := productValue v286 v249
+def v287 := qA v286 v249
 
-def v288 := productValue v168 v151
+def v288 := qA v168 v151
 
-def v289 := productValue v288 v236
+def v289 := qA v288 v236
 
-def v290 := productValue v289 v249
+def v290 := qA v289 v249
 
-def v291 : Value := primeValue 13 2 169 3
+def v291 : Value := qF 13 2 169 3
 
-def v292 := productValue v233 v291
+def v292 := qA v233 v291
 
-def v293 := productValue v292 v85
+def v293 := qA v292 v85
 
-def v294 := productValue v201 v293
+def v294 := qA v201 v293
 
-def v296 : Value := primeValue 61 1 61 2
+def v296 : Value := qF 61 1 61 2
 
-def v297 := productValue v265 v296
+def v297 := qA v265 v296
 
-def v298 := productValue v247 v297
+def v298 := qA v247 v297
 
-def v299 := productValue v211 v298
+def v299 := qA v211 v298
 
-def v300 := productValue v180 v299
+def v300 := qA v180 v299
 
-def v301 := productValue v108 v300
+def v301 := qA v108 v300
 
-def v303 := productValue v117 v300
+def v303 := qA v117 v300
 
-def v316 := productValue v228 v236
+def v316 := qA v228 v236
 
-def v319 := productValue v193 v300
+def v319 := qA v193 v300
 
-def v320 : Value := primeValue 67 1 67 2
+def v320 : Value := qF 67 1 67 2
 
-def v321 := productValue v303 v320
+def v321 := qA v303 v320
 
-def v324 := productValue v229 v300
+def v324 := qA v229 v300
 
-def v325 := productValue v277 v300
+def v325 := qA v277 v300
 
-def v327 := productValue v283 v300
+def v327 := qA v283 v300
 
-def v328 := productValue v286 v300
+def v328 := qA v286 v300
 
-def v329 := productValue v289 v300
+def v329 := qA v289 v300
 
-def v330 : Value := mulValue v316 v300 2340888430523588089672495968000 15925248 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v330 : Value := qK v316 v300 2340888430523588089672495968000 15925248 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v331 : Value := primeValue 3 6 729 7
+def v331 : Value := qF 3 6 729 7
 
-def v333 := productValue (productValue v101 v331) v151
+def v333 := qA (qA v101 v331) v151
 
-def v335 := productValue (productValue v333 v236) v300
+def v335 := qA (qA v333 v236) v300
 
-def v336 := productValue v167 v162
+def v336 := qA v167 v162
 
-def v337 := productValue v336 v151
+def v337 := qA v336 v151
 
-def v339 := productValue (productValue v337 v236) v300
+def v339 := qA (qA v337 v236) v300
 
-def v341 := productValue v320 (primeValue 71 1 71 2)
+def v341 := qA v320 (qF 71 1 71 2)
 
-def v342 := productValue v303 v341
+def v342 := qA v303 v341
 
-def v344 := productValue (productValue v192 v293) v300
+def v344 := qA (qA v192 v293) v300
 
-def v347 : Value := primeValue 7 3 343 4
+def v347 : Value := qF 7 3 343 4
 
-def v348 := productValue v150 v347
+def v348 := qA v150 v347
 
-def v349 := productValue v163 v348
+def v349 := qA v163 v348
 
-def v351 := productValue (productValue v349 v86) v300
+def v351 := qA (qA v349 v86) v300
 
-def v360 := productValue v341 (primeValue 73 1 73 2)
+def v360 := qA v341 (qF 73 1 73 2)
 
-def v361 := productValue v303 v360
+def v361 := qA v303 v360
 
-def v363 := productValue (productValue v234 v293) v300
+def v363 := qA (qA v234 v293) v300
 
-def v368 := productValue (productValue v228 v293) v300
+def v368 := qA (qA v228 v293) v300
 
-def v379 := productValue v360 (primeValue 79 1 79 2)
+def v379 := qA v360 (qF 79 1 79 2)
 
-def v380 := productValue v303 v379
+def v380 := qA v303 v379
 
-def v383 := productValue v121 v300
+def v383 := qA v121 v300
 
-def v384 := productValue v383 v379
+def v384 := qA v383 v379
 
-def v386 := productValue (productValue v288 v293) v300
+def v386 := qA (qA v288 v293) v300
 
-def v388 : Value := primeValue 2 10 1024 11
+def v388 : Value := qF 2 10 1024 11
 
-def v389 := productValue v388 v73
+def v389 := qA v388 v73
 
-def v390 := productValue v389 v151
+def v390 := qA v389 v151
 
-def v392 := productValue (productValue v390 v293) v300
+def v392 := qA (qA v390 v293) v300
 
-def v402 : Value := primeValue 5 4 625 5
+def v402 : Value := qF 5 4 625 5
 
-def v403 := productValue v402 v94
+def v403 := qA v402 v94
 
-def v404 := productValue v191 v403
+def v404 := qA v191 v403
 
-def v407 := productValue (productValue (productValue v404 v236) v300) v360
+def v407 := qA (qA (qA v404 v236) v300) v360
 
-def v409 := productValue v363 v360
+def v409 := qA v363 v360
 
-def v410 := productValue v190 v331
+def v410 := qA v190 v331
 
-def v411 := productValue v410 v151
+def v411 := qA v410 v151
 
-def v413 := productValue (productValue v411 v236) v300
+def v413 := qA (qA v411 v236) v300
 
-def v416 := productValue (productValue v349 v236) v300
+def v416 := qA (qA v349 v236) v300
 
-def v417 := productValue v416 v360
+def v417 := qA v416 v360
 
-def v418 := productValue v388 v162
+def v418 := qA v388 v162
 
-def v419 := productValue v418 v151
+def v419 := qA v418 v151
 
-def v421 := productValue (productValue v419 v236) v300
+def v421 := qA (qA v419 v236) v300
 
-def v422 := productValue v421 v360
+def v422 := qA v421 v360
 
-def v423 := productValue v344 v360
+def v423 := qA v344 v360
 
-def v424 := productValue v167 v331
+def v424 := qA v167 v331
 
-def v425 := productValue v424 v151
+def v425 := qA v424 v151
 
-def v427 := productValue (productValue v425 v236) v300
+def v427 := qA (qA v425 v236) v300
 
-def v430 := productValue (productValue v223 v293) v300
+def v430 := qA (qA v223 v293) v300
 
-def v431 := productValue v430 v360
+def v431 := qA v430 v360
 
-def v432 := productValue v386 v360
+def v432 := qA v386 v360
 
-def v434 := productValue v379 (primeValue 83 1 83 2)
+def v434 := qA v379 (qF 83 1 83 2)
 
-def v435 := productValue v383 v434
+def v435 := qA v383 v434
 
-def v440 := productValue (productValue v337 v293) v300
+def v440 := qA (qA v337 v293) v300
 
-def v445 := productValue v335 v379
+def v445 := qA v335 v379
 
-def v446 := productValue v336 v403
+def v446 := qA v336 v403
 
-def v448 := productValue (productValue v446 v293) v300
+def v448 := qA (qA v446 v293) v300
 
-def v449 := productValue v448 v360
+def v449 := qA v448 v360
 
-def v452 := productValue v416 v379
+def v452 := qA v416 v379
 
-def v453 := productValue v421 v379
+def v453 := qA v421 v379
 
-def v454 := productValue v344 v379
+def v454 := qA v344 v379
 
-def v456 := productValue v430 v379
+def v456 := qA v430 v379
 
-def v457 := productValue v386 v379
+def v457 := qA v386 v379
 
-def v459 := productValue v434 (primeValue 89 1 89 2)
+def v459 := qA v434 (qF 89 1 89 2)
 
-def v460 := productValue v383 v459
+def v460 := qA v383 v459
 
-def v470 := productValue v421 v434
+def v470 := qA v421 v434
 
-def v473 := productValue v430 v434
+def v473 := qA v430 v434
 
-def v476 := productValue v459 (primeValue 97 1 97 2)
+def v476 := qA v459 (qF 97 1 97 2)
 
-def v477 := productValue v383 v476
+def v477 := qA v383 v476
 
-def v480 : Value := mulValue (productValue v411 v293) v300 91294648790419935497227342752000 27869184 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v480 : Value := qK (qA v411 v293) v300 91294648790419935497227342752000 27869184 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v483 := productValue (productValue v425 v293) v300
+def v483 := qA (qA v425 v293) v300
 
-def v492 := productValue v476 (primeValue 101 1 101 2)
+def v492 := qA v476 (qF 101 1 101 2)
 
-def v493 := productValue v383 v492
+def v493 := qA v383 v492
 
-def v498 : Value := primeValue 17 2 289 3
+def v498 : Value := qF 17 2 289 3
 
-def v500 := productValue v292 (productValue v498 v84)
+def v500 := qA v292 (qA v498 v84)
 
-def v502 := productValue (productValue v228 v500) v300
+def v502 := qA (qA v228 v500) v300
 
-def v509 := productValue v492 (primeValue 103 1 103 2)
+def v509 := qA v492 (qF 103 1 103 2)
 
-def v510 : Value := mulValue v383 v509 725301063514698899942645214354053893901390400 2642411520 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v510 : Value := qK v383 v509 725301063514698899942645214354053893901390400 2642411520 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v513 := productValue (productValue v349 v293) v300
+def v513 := qA (qA v349 v293) v300
 
-def v515 := productValue v227 v348
+def v515 := qA v227 v348
 
-def v517 := productValue (productValue v515 v293) v300
+def v517 := qA (qA v515 v293) v300
 
-def v519 := productValue v336 v348
+def v519 := qA v336 v348
 
-def v521 := productValue (productValue v519 v293) v300
+def v521 := qA (qA v519 v293) v300
 
-def v523 := productValue v418 v348
+def v523 := qA v418 v348
 
-def v525 := productValue (productValue v523 v293) v300
+def v525 := qA (qA v523 v293) v300
 
-def v531 := productValue v509 (primeValue 107 1 107 2)
+def v531 := qA v509 (qF 107 1 107 2)
 
-def v532 := productValue v383 v531
+def v532 := qA v383 v531
 
-def v539 := productValue (productValue v337 v500) v300
+def v539 := qA (qA v337 v500) v300
 
-def v544 := productValue v531 (primeValue 109 1 109 2)
+def v544 := qA v531 (qF 109 1 109 2)
 
-def v545 := productValue v383 v544
+def v545 := qA v383 v544
 
-def v548 := productValue (productValue v419 v293) v300
+def v548 := qA (qA v419 v293) v300
 
-def v554 := productValue v388 v331
+def v554 := qA v388 v331
 
-def v557 := productValue (productValue (productValue v554 v403) v293) v300
+def v557 := qA (qA (qA v554 v403) v293) v300
 
-def v559 := productValue v402 v347
+def v559 := qA v402 v347
 
-def v560 := productValue v336 v559
+def v560 := qA v336 v559
 
-def v562 := productValue (productValue v560 v293) v300
+def v562 := qA (qA v560 v293) v300
 
-def v564 := productValue v418 v559
+def v564 := qA v418 v559
 
-def v566 := productValue (productValue v564 v293) v300
+def v566 := qA (qA v564 v293) v300
 
-def v567 := productValue v566 v509
+def v567 := qA v566 v509
 
-def v569 := productValue v544 (primeValue 113 1 113 2)
+def v569 := qA v544 (qF 113 1 113 2)
 
-def v570 : Value := mulValue v383 v569 955888052326228459513511038256280353796626534577600 21139292160 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v570 : Value := qK v383 v569 955888052326228459513511038256280353796626534577600 21139292160 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v575 := productValue (productValue (productValue v120 v236) v300) v569
+def v575 := qA (qA (qA v120 v236) v300) v569
 
-def v577 := productValue v424 v348
+def v577 := qA v424 v348
 
-def v579 := productValue (productValue v577 v293) v300
+def v579 := qA (qA v577 v293) v300
 
-def v581 := productValue v273 v300
+def v581 := qA v273 v300
 
-def v582 := productValue v581 v569
+def v582 := qA v581 v569
 
-def v593 := productValue v517 v544
+def v593 := qA v517 v544
 
-def v596 := productValue (productValue (productValue v389 v348) v293) v300
+def v596 := qA (qA (qA v389 v348) v293) v300
 
-def v598 := productValue v448 v544
+def v598 := qA v448 v544
 
-def v602 := productValue (productValue (productValue (productValue v554 v151) v293) v300) v544
+def v602 := qA (qA (qA (qA v554 v151) v293) v300) v544
 
-def v604 := productValue v502 v544
+def v604 := qA v502 v544
 
-def v612 := productValue (productValue (productValue (productValue v410 v348) v293) v300) v544
+def v612 := qA (qA (qA (qA v410 v348) v293) v300) v544
 
-def v613 := productValue v525 v544
+def v613 := qA v525 v544
 
-def v614 := productValue v539 v544
+def v614 := qA v539 v544
 
-def v615 := productValue v579 v544
+def v615 := qA v579 v544
 
-def v618 := productValue (productValue (productValue v411 v500) v300) v544
+def v618 := qA (qA (qA v411 v500) v300) v544
 
-def v619 : Value := primeValue 2 11 2048 12
+def v619 : Value := qF 2 11 2048 12
 
-def v620 := productValue v619 v162
+def v620 := qA v619 v162
 
-def v624 := productValue (productValue (productValue (productValue v620 v348) v293) v300) v544
+def v624 := qA (qA (qA (qA v620 v348) v293) v300) v544
 
-def v625 := productValue v557 v544
+def v625 := qA v557 v544
 
-def v627 := productValue (productValue v419 v500) v300
+def v627 := qA (qA v419 v500) v300
 
-def v628 := productValue v627 v544
+def v628 := qA v627 v544
 
-def v629 := productValue v562 v544
+def v629 := qA v562 v544
 
-def v630 := productValue v554 v348
+def v630 := qA v554 v348
 
-def v632 := productValue (productValue v630 v293) v300
+def v632 := qA (qA v630 v293) v300
 
-def v633 := productValue v632 v544
+def v633 := qA v632 v544
 
-def v635 := productValue v569 (primeValue 127 1 127 2)
+def v635 := qA v569 (qF 127 1 127 2)
 
-def v636 := productValue v581 v635
+def v636 := qA v581 v635
 
-def v637 := productValue v325 v635
+def v637 := qA v325 v635
 
-def v639 := productValue (productValue v446 v500) v300
+def v639 := qA (qA v446 v500) v300
 
-def v653 := productValue (productValue v515 v500) v300
+def v653 := qA (qA v515 v500) v300
 
-def v655 := productValue v619 v331
+def v655 := qA v619 v331
 
-def v656 := productValue v655 v348
+def v656 := qA v655 v348
 
-def v660 := productValue v424 v559
+def v660 := qA v424 v559
 
-def v662 := productValue (productValue v660 v293) v300
+def v662 := qA (qA v660 v293) v300
 
-def v663 := productValue v662 v569
+def v663 := qA v662 v569
 
-def v665 := productValue v635 (primeValue 131 1 131 2)
+def v665 := qA v635 (qF 131 1 131 2)
 
-def v666 := productValue v325 v665
+def v666 := qA v325 v665
 
-def v667 := productValue v554 v559
+def v667 := qA v554 v559
 
-def v669 := productValue (productValue v667 v293) v300
+def v669 := qA (qA v667 v293) v300
 
-def v672 := productValue (productValue v577 v500) v300
+def v672 := qA (qA v577 v500) v300
 
-def v678 := productValue (productValue v564 v500) v300
+def v678 := qA (qA v564 v500) v300
 
-def v683 := productValue (productValue v667 v500) v300
+def v683 := qA (qA v667 v500) v300
 
-def v689 := productValue v665 (primeValue 137 1 137 2)
+def v689 := qA v665 (qF 137 1 137 2)
 
-def v690 : Value := mulValue v325 v689 239659860565130545615559086972088925228945148132416695184000 386547056640 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v690 : Value := qK v325 v689 239659860565130545615559086972088925228945148132416695184000 386547056640 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v702 := productValue v689 (primeValue 139 1 139 2)
+def v702 := qA v689 (qF 139 1 139 2)
 
-def v703 := productValue v325 v702
+def v703 := qA v325 v702
 
-def v705 := productValue (productValue v519 v500) v300
+def v705 := qA (qA v519 v500) v300
 
-def v709 := productValue (productValue v630 v500) v300
+def v709 := qA (qA v630 v500) v300
 
-def v712 := productValue (productValue v656 v500) v300
+def v712 := qA (qA v656 v500) v300
 
-def v714 : Value := primeValue 19 2 361 3
+def v714 : Value := qF 19 2 361 3
 
-def v716 := productValue v498 (productValue v714 v83)
+def v716 := qA v498 (qA v714 v83)
 
-def v717 := productValue v292 v716
+def v717 := qA v292 v716
 
-def v719 := productValue (productValue v519 v717) v300
+def v719 := qA (qA v519 v717) v300
 
-def v725 := productValue (productValue v560 v717) v300
+def v725 := qA (qA v560 v717) v300
 
-def v728 := productValue v702 (primeValue 149 1 149 2)
+def v728 := qA v702 (qF 149 1 149 2)
 
-def v729 := productValue v325 v728
+def v729 := qA v325 v728
 
-def v736 := productValue (productValue v523 v717) v300
+def v736 := qA (qA v523 v717) v300
 
-def v739 := productValue (productValue v577 v717) v300
+def v739 := qA (qA v577 v717) v300
 
-def v744 := productValue v728 (primeValue 151 1 151 2)
+def v744 := qA v728 (qF 151 1 151 2)
 
-def v745 := productValue v325 v744
+def v745 := qA v325 v744
 
-def v752 : Value := primeValue 2 12 4096 13
+def v752 : Value := qF 2 12 4096 13
 
-def v753 := productValue v752 v331
+def v753 := qA v752 v331
 
-def v754 := productValue v753 v348
+def v754 := qA v753 v348
 
-def v756 := productValue (productValue v754 v500) v300
+def v756 := qA (qA v754 v500) v300
 
-def v764 := productValue v744 (primeValue 157 1 157 2)
+def v764 := qA v744 (qF 157 1 157 2)
 
-def v765 := productValue v325 v764
+def v765 := qA v325 v764
 
-def v767 := productValue (productValue v564 v717) v300
+def v767 := qA (qA v564 v717) v300
 
-def v770 := productValue (productValue v667 v717) v300
+def v770 := qA (qA v667 v717) v300
 
-def v778 := productValue (productValue (productValue v410 v559) v717) v300
+def v778 := qA (qA (qA v410 v559) v717) v300
 
-def v780 : Value := mulValue v767 v728 17507395052883451168566877685813843896576507479670965904690024179840000 14350559477760 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v780 : Value := qK v767 v728 17507395052883451168566877685813843896576507479670965904690024179840000 14350559477760 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v782 := productValue v764 (primeValue 163 1 163 2)
+def v782 := qA v764 (qF 163 1 163 2)
 
-def v783 := productValue v325 v782
+def v783 := qA v325 v782
 
-def v794 := productValue v782 (primeValue 167 1 167 2)
+def v794 := qA v782 (qF 167 1 167 2)
 
-def v795 := productValue v325 v794
+def v795 := qA v325 v794
 
-def v797 := productValue (productValue v656 v717) v300
+def v797 := qA (qA v656 v717) v300
 
-def v802 := productValue (productValue v172 v293) v300
+def v802 := qA (qA v172 v293) v300
 
-def v803 := productValue v802 v794
+def v803 := qA v802 v794
 
-def v807 := productValue (productValue v630 v717) v300
+def v807 := qA (qA v630 v717) v300
 
-def v810 := productValue v620 v559
+def v810 := qA v620 v559
 
-def v812 := productValue (productValue v810 v717) v300
+def v812 := qA (qA v810 v717) v300
 
-def v816 : Value := primeValue 3 7 2187 8
+def v816 : Value := qF 3 7 2187 8
 
-def v817 := productValue v167 v816
+def v817 := qA v167 v816
 
-def v820 := productValue (productValue (productValue v817 v348) v500) v300
+def v820 := qA (qA (qA v817 v348) v500) v300
 
-def v821 := productValue v820 v782
+def v821 := qA v820 v782
 
-def v823 := productValue (productValue v515 v717) v300
+def v823 := qA (qA v515 v717) v300
 
-def v827 := productValue (productValue v660 v500) v300
+def v827 := qA (qA v660 v500) v300
 
-def v829 := productValue v388 v816
+def v829 := qA v388 v816
 
-def v830 := productValue v829 v348
+def v830 := qA v829 v348
 
-def v832 := productValue (productValue v830 v500) v300
+def v832 := qA (qA v830 v500) v300
 
-def v833 := productValue v832 v782
+def v833 := qA v832 v782
 
-def v834 := productValue v719 v782
+def v834 := qA v719 v782
 
-def v836 := productValue v794 (primeValue 173 1 173 2)
+def v836 := qA v794 (qF 173 1 173 2)
 
-def v837 := productValue v802 v836
+def v837 := qA v802 v836
 
-def v849 := productValue v719 v794
+def v849 := qA v719 v794
 
-def v851 := productValue v836 (primeValue 179 1 179 2)
+def v851 := qA v836 (qF 179 1 179 2)
 
-def v852 := productValue v802 v851
+def v852 := qA v802 v851
 
-def v860 := productValue (productValue (productValue (productValue v752 v162) v559) v717) v300
+def v860 := qA (qA (qA (qA v752 v162) v559) v717) v300
 
-def v865 := productValue v714 (primeValue 23 2 529 3)
+def v865 := qA v714 (qF 23 2 529 3)
 
-def v866 := productValue v498 v865
+def v866 := qA v498 v865
 
-def v867 := productValue v292 v866
+def v867 := qA v292 v866
 
-def v869 := productValue (productValue v560 v867) v300
+def v869 := qA (qA v560 v867) v300
 
-def v871 := productValue v719 v836
+def v871 := qA v719 v836
 
-def v873 := productValue v851 (primeValue 181 1 181 2)
+def v873 := qA v851 (qF 181 1 181 2)
 
-def v874 := productValue v802 v873
+def v874 := qA v802 v873
 
-def v879 := productValue (productValue v754 v717) v300
+def v879 := qA (qA v754 v717) v300
 
-def v882 := productValue v655 v559
+def v882 := qA v655 v559
 
-def v884 := productValue (productValue v882 v717) v300
+def v884 := qA (qA v882 v717) v300
 
-def v886 := productValue v829 v559
+def v886 := qA v829 v559
 
-def v888 := productValue (productValue v886 v717) v300
+def v888 := qA (qA v886 v717) v300
 
-def v891 := productValue (productValue v630 v867) v300
+def v891 := qA (qA v630 v867) v300
 
-def v895 := productValue v873 (primeValue 191 1 191 2)
+def v895 := qA v873 (qF 191 1 191 2)
 
-def v896 := productValue v802 v895
+def v896 := qA v802 v895
 
-def v907 := productValue v619 v816
+def v907 := qA v619 v816
 
-def v908 := productValue v907 v559
+def v908 := qA v907 v559
 
-def v910 := productValue (productValue v908 v717) v300
+def v910 := qA (qA v908 v717) v300
 
-def v913 := productValue v895 (primeValue 193 1 193 2)
+def v913 := qA v895 (qF 193 1 193 2)
 
-def v914 := productValue v802 v913
+def v914 := qA v802 v913
 
-def v916 := productValue (productValue v564 v867) v300
+def v916 := qA (qA v564 v867) v300
 
-def v918 := productValue v667 v867
+def v918 := qA v667 v867
 
-def v919 := productValue v918 v300
+def v919 := qA v918 v300
 
-def v923 := productValue v817 v559
+def v923 := qA v817 v559
 
-def v925 := productValue (productValue v923 v717) v300
+def v925 := qA (qA v923 v717) v300
 
-def v929 : Value := primeValue 7 4 2401 5
+def v929 : Value := qF 7 4 2401 5
 
-def v930 := productValue v402 v929
+def v930 := qA v402 v929
 
-def v931 := productValue v554 v930
+def v931 := qA v554 v930
 
-def v933 := productValue (productValue v931 v717) v300
+def v933 := qA (qA v931 v717) v300
 
-def v936 := productValue v913 (primeValue 197 1 197 2)
+def v936 := qA v913 (qF 197 1 197 2)
 
-def v937 := productValue v802 v936
+def v937 := qA v802 v936
 
-def v947 := productValue v936 (primeValue 199 1 199 2)
+def v947 := qA v936 (qF 199 1 199 2)
 
-def v948 := productValue v802 v947
+def v948 := qA v802 v947
 
-def v950 := productValue (productValue v656 v867) v300
+def v950 := qA (qA v656 v867) v300
 
-def v960 : Value := mulValue v947 (primeValue 211 1 211 2) 14031940177876897042226191132999753517947459302832772843824933 536870912 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v960 : Value := qK v947 (qF 211 1 211 2) 14031940177876897042226191132999753517947459302832772843824933 536870912 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v961 := productValue v802 v960
+def v961 := qA v802 v960
 
-def v967 := productValue v753 v559
+def v967 := qA v753 v559
 
-def v969 := productValue (productValue v967 v717) v300
+def v969 := qA (qA v967 v717) v300
 
-def v973 := productValue v960 (primeValue 223 1 223 2)
+def v973 := qA v960 (qF 223 1 223 2)
 
-def v974 := productValue v802 v973
+def v974 := qA v802 v973
 
-def v975 := productValue v660 v867
+def v975 := qA v660 v867
 
-def v976 := productValue v975 v300
+def v976 := qA v975 v300
 
-def v978 := productValue v882 v867
+def v978 := qA v882 v867
 
-def v979 := productValue v978 v300
+def v979 := qA v978 v300
 
-def v986 := productValue v973 (primeValue 227 1 227 2)
+def v986 := qA v973 (qF 227 1 227 2)
 
-def v987 := productValue v802 v986
+def v987 := qA v802 v986
 
-def v990 := productValue v908 v867
+def v990 := qA v908 v867
 
-def v991 := productValue v990 v300
+def v991 := qA v990 v300
 
-def v997 := productValue v986 (primeValue 229 1 229 2)
+def v997 := qA v986 (qF 229 1 229 2)
 
-def v998 := productValue v802 v997
+def v998 := qA v802 v997
 
-def v1000 := productValue (productValue v830 v867) v300
+def v1000 := qA (qA v830 v867) v300
 
-def v1004 := productValue (productValue v931 v867) v300
+def v1004 := qA (qA v931 v867) v300
 
-def v1010 := productValue v997 (primeValue 233 1 233 2)
+def v1010 := qA v997 (qF 233 1 233 2)
 
-def v1011 := productValue v802 v1010
+def v1011 := qA v802 v1010
 
-def v1019 := productValue v1010 (primeValue 239 1 239 2)
+def v1019 := qA v1010 (qF 239 1 239 2)
 
-def v1020 : Value := mulValue v802 v1019 45942070740263958472221787130251842836869188553971257018827742120147044948642588526644918430507590896000 303992974847508480 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1020 : Value := qK v802 v1019 45942070740263958472221787130251842836869188553971257018827742120147044948642588526644918430507590896000 303992974847508480 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1022 := productValue (productValue v810 v867) v300
+def v1022 := qA (qA v810 v867) v300
 
-def v1024 := productValue v967 v867
+def v1024 := qA v967 v867
 
-def v1025 := productValue v1024 v300
+def v1025 := qA v1024 v300
 
-def v1028 := productValue (productValue v655 v930) v867
+def v1028 := qA (qA v655 v930) v867
 
-def v1034 := productValue v1019 (primeValue 241 1 241 2)
+def v1034 := qA v1019 (qF 241 1 241 2)
 
-def v1035 := productValue v802 v1034
+def v1035 := qA v802 v1034
 
-def v1037 := productValue v430 v1034
+def v1037 := qA v430 v1034
 
-def v1039 : Value := primeValue 2 13 8192 14
+def v1039 : Value := qF 2 13 8192 14
 
-def v1040 := productValue v1039 v331
+def v1040 := qA v1039 v331
 
-def v1041 := productValue v1040 v559
+def v1041 := qA v1040 v559
 
-def v1042 := productValue v1041 v867
+def v1042 := qA v1041 v867
 
-def v1047 : Value := primeValue 11 3 1331 4
+def v1047 : Value := qF 11 3 1331 4
 
-def v1048 := productValue v1047 v291
+def v1048 := qA v1047 v291
 
-def v1049 := productValue v1048 v716
+def v1049 := qA v1048 v716
 
-def v1051 := productValue (productValue v667 v1049) v300
+def v1051 := qA (qA v667 v1049) v300
 
-def v1058 := productValue v1034 (primeValue 251 1 251 2)
+def v1058 := qA v1034 (qF 251 1 251 2)
 
-def v1059 := productValue v430 v1058
+def v1059 := qA v430 v1058
 
-def v1061 := productValue v368 v1058
+def v1061 := qA v368 v1058
 
-def v1063 : Value := primeValue 3 8 6561 9
+def v1063 : Value := qF 3 8 6561 9
 
-def v1064 := productValue v619 v1063
+def v1064 := qA v619 v1063
 
-def v1065 := productValue v1064 v559
+def v1065 := qA v1064 v559
 
-def v1066 := productValue v1065 v867
+def v1066 := qA v1065 v867
 
-def v1067 := productValue v1066 v300
+def v1067 := qA v1066 v300
 
-def v1073 := productValue v1025 v1019
+def v1073 := qA v1025 v1019
 
-def v1075 := productValue v1058 (primeValue 257 1 257 2)
+def v1075 := qA v1058 (qF 257 1 257 2)
 
-def v1076 := productValue v368 v1075
+def v1076 := qA v368 v1075
 
-def v1078 : Value := primeValue 29 2 841 3
+def v1078 : Value := qF 29 2 841 3
 
-def v1081 := productValue (productValue (productValue v1078 v131) v179) v299
+def v1081 := qA (qA (qA v1078 v131) v179) v299
 
-def v1082 := productValue v978 v1081
+def v1082 := qA v978 v1081
 
-def v1086 := productValue (productValue v923 v867) v300
+def v1086 := qA (qA v923 v867) v300
 
-def v1090 := productValue v1075 (primeValue 263 1 263 2)
+def v1090 := qA v1075 (qF 263 1 263 2)
 
-def v1091 := productValue v368 v1090
+def v1091 := qA v368 v1090
 
-def v1092 : Value := primeValue 5 5 3125 6
+def v1092 : Value := qF 5 5 3125 6
 
-def v1093 := productValue v1092 v347
+def v1093 := qA v1092 v347
 
-def v1094 := productValue v554 v1093
+def v1094 := qA v554 v1093
 
-def v1096 := productValue (productValue v1094 v867) v300
+def v1096 := qA (qA v1094 v867) v300
 
-def v1098 := productValue v829 v930
+def v1098 := qA v829 v930
 
-def v1099 := productValue v1098 v867
+def v1099 := qA v1098 v867
 
-def v1100 := productValue v1099 v300
+def v1100 := qA v1099 v300
 
-def v1109 := productValue v1090 (primeValue 269 1 269 2)
+def v1109 := qA v1090 (qF 269 1 269 2)
 
-def v1110 : Value := mulValue v368 v1109 303175241686673266643407992285614451134522684544180602833201209955032564316482964300599638253995866748475105980064000 13132496513412366336 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1110 : Value := qK v368 v1109 303175241686673266643407992285614451134522684544180602833201209955032564316482964300599638253995866748475105980064000 13132496513412366336 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1111 := productValue v1048 v866
+def v1111 := qA v1048 v866
 
-def v1113 := productValue (productValue v660 v1111) v300
+def v1113 := qA (qA v660 v1111) v300
 
-def v1115 := productValue v882 v1111
+def v1115 := qA v882 v1111
 
-def v1116 := productValue v1115 v300
+def v1116 := qA v1115 v300
 
-def v1119 := productValue (productValue v931 v1111) v300
+def v1119 := qA (qA v931 v1111) v300
 
-def v1121 := productValue v1042 v1081
+def v1121 := qA v1042 v1081
 
-def v1126 := productValue v1109 (primeValue 271 1 271 2)
+def v1126 := qA v1109 (qF 271 1 271 2)
 
-def v1127 := productValue v368 v1126
+def v1127 := qA v368 v1126
 
-def v1129 := productValue v886 v1111
+def v1129 := qA v886 v1111
 
-def v1130 := productValue v1129 v300
+def v1130 := qA v1129 v300
 
-def v1136 := productValue v1126 (primeValue 277 1 277 2)
+def v1136 := qA v1126 (qF 277 1 277 2)
 
-def v1137 := productValue v368 v1136
+def v1137 := qA v368 v1136
 
-def v1144 := productValue v1136 (primeValue 281 1 281 2)
+def v1144 := qA v1136 (qF 281 1 281 2)
 
-def v1145 := productValue v368 v1144
+def v1145 := qA v368 v1144
 
-def v1147 := productValue v1040 v1093
+def v1147 := qA v1040 v1093
 
-def v1148 := productValue v1147 v867
+def v1148 := qA v1147 v867
 
-def v1155 := productValue v1144 (primeValue 283 1 283 2)
+def v1155 := qA v1144 (qF 283 1 283 2)
 
-def v1156 := productValue v368 v1155
+def v1156 := qA v368 v1155
 
-def v1158 := productValue v907 v930
+def v1158 := qA v907 v930
 
-def v1159 := productValue v1158 v867
+def v1159 := qA v1158 v867
 
-def v1162 := productValue v502 v1155
+def v1162 := qA v502 v1155
 
-def v1163 := productValue v1024 v1081
+def v1163 := qA v1024 v1081
 
-def v1167 := productValue v752 v816
+def v1167 := qA v752 v816
 
-def v1168 := productValue v1167 v559
+def v1168 := qA v1167 v559
 
-def v1169 := productValue v1168 v867
+def v1169 := qA v1168 v867
 
-def v1170 : Value := mulValue v1169 v300 1139422949051569897358955241231741440000 258785280 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1170 : Value := qK v1169 v300 1139422949051569897358955241231741440000 258785280 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1172 := productValue v918 v1081
+def v1172 := qA v918 v1081
 
-def v1175 := productValue v886 v867
+def v1175 := qA v886 v867
 
-def v1176 := productValue v1175 v1081
+def v1176 := qA v1175 v1081
 
-def v1179 := productValue v1155 (primeValue 293 1 293 2)
+def v1179 := qA v1155 (qF 293 1 293 2)
 
-def v1180 := productValue v502 v1179
+def v1180 := qA v502 v1179
 
-def v1189 := productValue v1179 (primeValue 307 1 307 2)
+def v1189 := qA v1179 (qF 307 1 307 2)
 
-def v1190 := productValue v502 v1189
+def v1190 := qA v502 v1189
 
-def v1191 := productValue v1168 v1111
+def v1191 := qA v1168 v1111
 
-def v1201 := productValue v1189 (primeValue 311 1 311 2)
+def v1201 := qA v1189 (qF 311 1 311 2)
 
-def v1202 := productValue v502 v1201
+def v1202 := qA v502 v1201
 
-def v1207 := productValue v967 v1111
+def v1207 := qA v967 v1111
 
-def v1208 := productValue v1207 v300
+def v1208 := qA v1207 v300
 
-def v1212 := productValue v1201 (primeValue 313 1 313 2)
+def v1212 := qA v1201 (qF 313 1 313 2)
 
-def v1213 := productValue v502 v1212
+def v1213 := qA v502 v1212
 
-def v1221 := productValue v1212 (primeValue 317 1 317 2)
+def v1221 := qA v1212 (qF 317 1 317 2)
 
-def v1222 := productValue v502 v1221
+def v1222 := qA v502 v1221
 
-def v1223 := productValue v829 v1093
+def v1223 := qA v829 v1093
 
-def v1224 := productValue v1223 v1111
+def v1224 := qA v1223 v1111
 
-def v1227 := productValue v753 v930
+def v1227 := qA v753 v930
 
-def v1236 := productValue v1221 (primeValue 331 1 331 2)
+def v1236 := qA v1221 (qF 331 1 331 2)
 
-def v1237 := productValue v502 v1236
+def v1237 := qA v502 v1236
 
-def v1238 := productValue v990 v1081
+def v1238 := qA v990 v1081
 
-def v1240 := productValue v1175 v300
+def v1240 := qA v1175 v300
 
-def v1246 := productValue v1236 (primeValue 337 1 337 2)
+def v1246 := qA v1236 (qF 337 1 337 2)
 
-def v1247 := productValue v502 v1246
+def v1247 := qA v502 v1246
 
-def v1250 := productValue v653 v1246
+def v1250 := qA v653 v1246
 
-def v1253 := productValue v1078 (primeValue 31 2 961 3)
+def v1253 := qA v1078 (qF 31 2 961 3)
 
-def v1255 := productValue (productValue v1253 v179) v299
+def v1255 := qA (qA v1253 v179) v299
 
-def v1256 := productValue v990 v1255
+def v1256 := qA v990 v1255
 
-def v1258 := productValue v1066 v1255
+def v1258 := qA v1066 v1255
 
-def v1264 := productValue v1115 v1081
+def v1264 := qA v1115 v1081
 
-def v1266 := productValue v1129 v1081
+def v1266 := qA v1129 v1081
 
-def v1269 := productValue v1246 (primeValue 347 1 347 2)
+def v1269 := qA v1246 (qF 347 1 347 2)
 
-def v1270 := productValue v653 v1269
+def v1270 := qA v653 v1269
 
-def v1271 := productValue v1207 v1081
+def v1271 := qA v1207 v1081
 
-def v1283 := productValue v1269 (primeValue 349 1 349 2)
+def v1283 := qA v1269 (qF 349 1 349 2)
 
-def v1284 := productValue v653 v1283
+def v1284 := qA v653 v1283
 
-def v1287 := productValue v1094 v1111
+def v1287 := qA v1094 v1111
 
-def v1292 := productValue v1158 v1111
+def v1292 := qA v1158 v1111
 
-def v1293 := productValue v1292 v300
+def v1293 := qA v1292 v300
 
-def v1295 := productValue v1167 v930
+def v1295 := qA v1167 v930
 
-def v1296 := productValue v1295 v1111
+def v1296 := qA v1295 v1111
 
-def v1300 := productValue v1283 (primeValue 353 1 353 2)
+def v1300 := qA v1283 (qF 353 1 353 2)
 
-def v1301 := productValue v653 v1300
+def v1301 := qA v653 v1300
 
-def v1302 := productValue v1287 v1081
+def v1302 := qA v1287 v1081
 
-def v1304 := productValue v753 v1093
+def v1304 := qA v753 v1093
 
-def v1305 := productValue v1304 v1111
+def v1305 := qA v1304 v1111
 
-def v1306 := productValue v1305 v1081
+def v1306 := qA v1305 v1081
 
-def v1308 := productValue v1167 v1093
+def v1308 := qA v1167 v1093
 
-def v1309 := productValue v1308 v1111
+def v1309 := qA v1308 v1111
 
-def v1310 := productValue v1309 v1081
+def v1310 := qA v1309 v1081
 
-def v1312 := productValue v1207 v1255
+def v1312 := qA v1207 v1255
 
-def v1314 := productValue v388 v1063
+def v1314 := qA v388 v1063
 
-def v1322 := productValue v1300 (primeValue 359 1 359 2)
+def v1322 := qA v1300 (qF 359 1 359 2)
 
-def v1323 := productValue v653 v1322
+def v1323 := qA v653 v1322
 
-def v1325 := productValue v1098 v1111
+def v1325 := qA v1098 v1111
 
-def v1326 := productValue v1325 v1081
+def v1326 := qA v1325 v1081
 
-def v1328 := productValue v908 v1111
+def v1328 := qA v908 v1111
 
-def v1329 := productValue v1328 v300
+def v1329 := qA v1328 v300
 
-def v1331 := productValue v823 v1322
+def v1331 := qA v823 v1322
 
-def v1332 := productValue v1129 v1255
+def v1332 := qA v1129 v1255
 
-def v1334 := productValue v1039 v816
+def v1334 := qA v1039 v816
 
-def v1336 := productValue (productValue v1334 v559) v1111
+def v1336 := qA (qA v1334 v559) v1111
 
-def v1342 := productValue (productValue v1041 v1111) v1081
+def v1342 := qA (qA v1041 v1111) v1081
 
-def v1344 := productValue v1191 v1081
+def v1344 := qA v1191 v1081
 
-def v1347 := productValue v1336 v1081
+def v1347 := qA v1336 v1081
 
-def v1349 := productValue v1169 v1255
+def v1349 := qA v1169 v1255
 
-def v1351 := productValue v1028 v1255
+def v1351 := qA v1028 v1255
 
-def v1353 := productValue v1292 v1081
+def v1353 := qA v1292 v1081
 
-def v1356 := productValue (productValue v1304 v867) v1255
+def v1356 := qA (qA v1304 v867) v1255
 
-def v1357 := productValue v1356 v1283
+def v1357 := qA v1356 v1283
 
-def v1361 := productValue v1115 v1255
+def v1361 := qA v1115 v1255
 
-def v1362 := productValue v1361 v1283
+def v1362 := qA v1361 v1283
 
-def v1364 := productValue v1332 v1283
+def v1364 := qA v1332 v1283
 
-def v1366 := productValue v1322 (primeValue 367 1 367 2)
+def v1366 := qA v1322 (qF 367 1 367 2)
 
-def v1367 := productValue v823 v1366
+def v1367 := qA v823 v1366
 
-def v1370 := productValue (productValue (productValue v655 v1093) v1111) v1255
+def v1370 := qA (qA (qA v655 v1093) v1111) v1255
 
-def v1382 := productValue v1361 v1300
+def v1382 := qA v1361 v1300
 
-def v1384 := productValue v1332 v1300
+def v1384 := qA v1332 v1300
 
-def v1386 := productValue v1366 (primeValue 373 1 373 2)
+def v1386 := qA v1366 (qF 373 1 373 2)
 
-def v1387 := productValue v823 v1386
+def v1387 := qA v823 v1386
 
-def v1391 := productValue v1175 v1255
+def v1391 := qA v1175 v1255
 
-def v1396 := productValue (productValue v667 v1111) v1255
+def v1396 := qA (qA v667 v1111) v1255
 
-def v1399 := productValue v1361 v1322
+def v1399 := qA v1361 v1322
 
-def v1403 := productValue v1386 (primeValue 379 1 379 2)
+def v1403 := qA v1386 (qF 379 1 379 2)
 
-def v1404 := productValue v823 v1403
+def v1404 := qA v823 v1403
 
-def v1405 := productValue v1148 v1255
+def v1405 := qA v1148 v1255
 
-def v1415 := productValue v1361 v1366
+def v1415 := qA v1361 v1366
 
-def v1419 := productValue v1403 (primeValue 383 1 383 2)
+def v1419 := qA v1403 (qF 383 1 383 2)
 
-def v1420 := productValue v823 v1419
+def v1420 := qA v823 v1419
 
-def v1423 := productValue v1224 v1255
+def v1423 := qA v1224 v1255
 
-def v1434 := productValue v1047 (primeValue 13 3 2197 4)
+def v1434 := qA v1047 (qF 13 3 2197 4)
 
-def v1435 := productValue v1434 v866
+def v1435 := qA v1434 v866
 
-def v1436 := productValue v908 v1435
+def v1436 := qA v908 v1435
 
-def v1437 := productValue v1436 v1081
+def v1437 := qA v1436 v1081
 
-def v1441 := productValue v1419 (primeValue 389 1 389 2)
+def v1441 := qA v1419 (qF 389 1 389 2)
 
-def v1442 := productValue v823 v1441
+def v1442 := qA v823 v1441
 
-def v1445 := productValue v1147 v1111
+def v1445 := qA v1147 v1111
 
-def v1446 := productValue v1445 v1255
+def v1446 := qA v1445 v1255
 
-def v1450 := productValue v1334 v930
+def v1450 := qA v1334 v930
 
-def v1452 := productValue (productValue v1450 v1111) v1255
+def v1452 := qA (qA v1450 v1111) v1255
 
-def v1462 := productValue v1441 (primeValue 397 1 397 2)
+def v1462 := qA v1441 (qF 397 1 397 2)
 
-def v1463 := productValue v823 v1462
+def v1463 := qA v823 v1462
 
-def v1466 := productValue v1292 v1255
+def v1466 := qA v1292 v1255
 
-def v1469 := productValue (productValue v1334 v1093) v1111
+def v1469 := qA (qA v1334 v1093) v1111
 
-def v1470 : Value := mulValue v1469 v1255 112677535431709747149827083805406911001600000 1003290624 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1470 : Value := qK v1469 v1255 112677535431709747149827083805406911001600000 1003290624 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1482 := productValue v1462 (primeValue 401 1 401 2)
+def v1482 := qA v1462 (qF 401 1 401 2)
 
-def v1483 := productValue v823 v1482
+def v1483 := qA v823 v1482
 
-def v1486 := productValue (productValue v1065 v1111) v1255
+def v1486 := qA (qA v1065 v1111) v1255
 
-def v1489 := productValue v1064 v930
+def v1489 := qA v1064 v930
 
-def v1491 := productValue (productValue v1489 v1111) v1255
+def v1491 := qA (qA v1489 v1111) v1255
 
-def v1493 := productValue v752 v1063
+def v1493 := qA v752 v1063
 
-def v1494 := productValue v1493 v930
+def v1494 := qA v1493 v930
 
-def v1495 := productValue v1494 v1111
+def v1495 := qA v1494 v1111
 
-def v1496 := productValue v1495 v1255
+def v1496 := qA v1495 v1255
 
-def v1498 := productValue v1092 v929
+def v1498 := qA v1092 v929
 
-def v1499 := productValue v1167 v1498
+def v1499 := qA v1167 v1498
 
-def v1500 := productValue v1499 v1111
+def v1500 := qA v1499 v1111
 
-def v1501 := productValue v1500 v1255
+def v1501 := qA v1500 v1255
 
-def v1503 := productValue v1064 v1498
+def v1503 := qA v1064 v1498
 
-def v1504 := productValue v1503 v1111
+def v1504 := qA v1503 v1111
 
-def v1505 := productValue v1504 v1255
+def v1505 := qA v1504 v1255
 
-def v1508 := productValue v1296 v1081
+def v1508 := qA v1296 v1081
 
-def v1511 := productValue v1482 (primeValue 409 1 409 2)
+def v1511 := qA v1482 (qF 409 1 409 2)
 
-def v1512 := productValue v823 v1511
+def v1512 := qA v823 v1511
 
-def v1515 := productValue v1040 v930
+def v1515 := qA v1040 v930
 
-def v1516 := productValue v1515 v1111
+def v1516 := qA v1515 v1111
 
-def v1526 := productValue v1511 (primeValue 419 1 419 2)
+def v1526 := qA v1511 (qF 419 1 419 2)
 
-def v1527 := productValue v823 v1526
+def v1527 := qA v823 v1526
 
-def v1528 := productValue v1168 v1435
+def v1528 := qA v1168 v1435
 
-def v1529 := productValue v1528 v1081
+def v1529 := qA v1528 v1081
 
-def v1535 := productValue v753 v1498
+def v1535 := qA v753 v1498
 
-def v1537 := productValue (productValue v1535 v1111) v1255
+def v1537 := qA (qA v1535 v1111) v1255
 
-def v1539 := productValue v1040 v1498
+def v1539 := qA v1040 v1498
 
-def v1540 := productValue v1539 v1111
+def v1540 := qA v1539 v1111
 
-def v1543 := productValue v1039 v1063
+def v1543 := qA v1039 v1063
 
-def v1544 := productValue v1543 v930
+def v1544 := qA v1543 v930
 
-def v1546 := productValue (productValue v1544 v1111) v1255
+def v1546 := qA (qA v1544 v1111) v1255
 
-def v1551 := productValue v1526 (primeValue 421 1 421 2)
+def v1551 := qA v1526 (qF 421 1 421 2)
 
-def v1552 := productValue v823 v1551
+def v1552 := qA v823 v1551
 
-def v1554 := productValue v1325 v1255
+def v1554 := qA v1325 v1255
 
-def v1558 := productValue (productValue (productValue v655 v1498) v1111) v1255
+def v1558 := qA (qA (qA v655 v1498) v1111) v1255
 
-def v1561 : Value := primeValue 2 14 16384 15
+def v1561 : Value := qF 2 14 16384 15
 
-def v1562 := productValue v1561 v816
+def v1562 := qA v1561 v816
 
-def v1563 := productValue v1562 v930
+def v1563 := qA v1562 v930
 
-def v1565 := productValue (productValue v1563 v1111) v1255
+def v1565 := qA (qA v1563 v1111) v1255
 
-def v1567 := productValue v1158 v1435
+def v1567 := qA v1158 v1435
 
-def v1568 := productValue v1567 v1255
+def v1568 := qA v1567 v1255
 
-def v1573 := productValue v1551 (primeValue 431 1 431 2)
+def v1573 := qA v1551 (qF 431 1 431 2)
 
-def v1574 := productValue v823 v1573
+def v1574 := qA v823 v1573
 
-def v1575 : Value := primeValue 37 2 1369 3
+def v1575 : Value := qF 37 2 1369 3
 
-def v1578 := productValue (productValue v1253 (productValue v1575 v178)) v299
+def v1578 := qA (qA v1253 (qA v1575 v178)) v299
 
-def v1579 := productValue v1309 v1578
+def v1579 := qA v1309 v1578
 
-def v1583 := productValue v1493 v1093
+def v1583 := qA v1493 v1093
 
-def v1588 := productValue (productValue v1227 v1435) v1255
+def v1588 := qA (qA v1227 v1435) v1255
 
-def v1591 := productValue v1295 v1435
+def v1591 := qA v1295 v1435
 
-def v1592 := productValue v1591 v1255
+def v1592 := qA v1591 v1255
 
-def v1595 := productValue v1573 (primeValue 433 1 433 2)
+def v1595 := qA v1573 (qF 433 1 433 2)
 
-def v1596 := productValue v823 v1595
+def v1596 := qA v823 v1595
 
-def v1601 := productValue v907 v1498
+def v1601 := qA v907 v1498
 
-def v1602 := productValue v1601 v1111
+def v1602 := qA v1601 v1111
 
-def v1603 := productValue v1602 v1255
+def v1603 := qA v1602 v1255
 
-def v1606 := productValue v1308 v1435
+def v1606 := qA v1308 v1435
 
-def v1607 := productValue v1606 v1255
+def v1607 := qA v1606 v1255
 
-def v1611 := productValue v1595 (primeValue 439 1 439 2)
+def v1611 := qA v1595 (qF 439 1 439 2)
 
-def v1612 := productValue v823 v1611
+def v1612 := qA v823 v1611
 
-def v1613 := productValue v1328 v1255
+def v1613 := qA v1328 v1255
 
-def v1617 := productValue (productValue (productValue v1493 v559) v1111) v1255
+def v1617 := qA (qA (qA v1493 v559) v1111) v1255
 
-def v1624 := productValue v1611 (primeValue 443 1 443 2)
+def v1624 := qA v1611 (qF 443 1 443 2)
 
-def v1625 := productValue v823 v1624
+def v1625 := qA v823 v1624
 
-def v1630 := productValue v1515 v1435
+def v1630 := qA v1515 v1435
 
-def v1631 := productValue v1630 v1255
+def v1631 := qA v1630 v1255
 
-def v1635 := productValue v1624 (primeValue 449 1 449 2)
+def v1635 := qA v1624 (qF 449 1 449 2)
 
-def v1636 := productValue v823 v1635
+def v1636 := qA v823 v1635
 
-def v1638 := productValue v1500 v1578
+def v1638 := qA v1500 v1578
 
-def v1644 := productValue v1493 v1498
+def v1644 := qA v1493 v1498
 
-def v1645 := productValue v1644 v1111
+def v1645 := qA v1644 v1111
 
-def v1649 := productValue v1635 (primeValue 457 1 457 2)
+def v1649 := qA v1635 (qF 457 1 457 2)
 
-def v1650 : Value := mulValue v823 v1649 12855849710382371987265182037640023099097846684724507826090139502000545453745079036506292582763198879396555057018370107587844464831697056781873906840016507798575990527144480157817285111371139462304000 84605464559910208162637021184 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1650 : Value := qK v823 v1649 12855849710382371987265182037640023099097846684724507826090139502000545453745079036506292582763198879396555057018370107587844464831697056781873906840016507798575990527144480157817285111371139462304000 84605464559910208162637021184 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1658 := productValue v1292 v1578
+def v1658 := qA v1292 v1578
 
-def v1661 := productValue v1649 (primeValue 461 1 461 2)
+def v1661 := qA v1649 (qF 461 1 461 2)
 
-def v1662 := productValue v823 v1661
+def v1662 := qA v823 v1661
 
-def v1670 := productValue v1661 (primeValue 463 1 463 2)
+def v1670 := qA v1661 (qF 463 1 463 2)
 
-def v1671 := productValue v823 v1670
+def v1671 := qA v823 v1670
 
-def v1672 := productValue v1296 v1578
+def v1672 := qA v1296 v1578
 
-def v1675 := productValue v1223 v1435
+def v1675 := qA v1223 v1435
 
-def v1679 := productValue v1334 v1498
+def v1679 := qA v1334 v1498
 
-def v1680 := productValue v1679 v1111
+def v1680 := qA v1679 v1111
 
-def v1685 := productValue v1670 (primeValue 467 1 467 2)
+def v1685 := qA v1670 (qF 467 1 467 2)
 
-def v1686 := productValue v823 v1685
+def v1686 := qA v823 v1685
 
-def v1689 := productValue v1543 v1498
+def v1689 := qA v1543 v1498
 
-def v1691 := productValue (productValue v1689 v1111) v1578
+def v1691 := qA (qA v1689 v1111) v1578
 
-def v1695 := productValue v1672 v1649
+def v1695 := qA v1672 v1649
 
-def v1697 := productValue v1685 (primeValue 479 1 479 2)
+def v1697 := qA v1685 (qF 479 1 479 2)
 
-def v1698 := productValue v823 v1697
+def v1698 := qA v823 v1697
 
-def v1705 := productValue v1697 (primeValue 487 1 487 2)
+def v1705 := qA v1697 (qF 487 1 487 2)
 
-def v1706 := productValue v823 v1705
+def v1706 := qA v823 v1705
 
-def v1707 := productValue v1539 v1435
+def v1707 := qA v1539 v1435
 
-def v1715 := productValue v1705 (primeValue 491 1 491 2)
+def v1715 := qA v1705 (qF 491 1 491 2)
 
-def v1716 := productValue v823 v1715
+def v1716 := qA v823 v1715
 
-def v1717 := productValue v829 v1498
+def v1717 := qA v829 v1498
 
-def v1719 := productValue (productValue v1717 v1111) v1578
+def v1719 := qA (qA v1717 v1111) v1578
 
-def v1721 := productValue v1504 v1578
+def v1721 := qA v1504 v1578
 
-def v1727 := productValue v1715 (primeValue 499 1 499 2)
+def v1727 := qA v1715 (qF 499 1 499 2)
 
-def v1728 := productValue v823 v1727
+def v1728 := qA v823 v1727
 
-def v1735 := productValue v1727 (primeValue 503 1 503 2)
+def v1735 := qA v1727 (qF 503 1 503 2)
 
-def v1736 := productValue v823 v1735
+def v1736 := qA v823 v1735
 
-def v1737 := productValue v1563 v1435
+def v1737 := qA v1563 v1435
 
-def v1740 : Value := mulValue v1606 v1578 27098947271326194189533413655200362095884800000 1863254016 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1740 : Value := qK v1606 v1578 27098947271326194189533413655200362095884800000 1863254016 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1742 := productValue v1494 v1435
+def v1742 := qA v1494 v1435
 
-def v1743 := productValue v1742 v1578
+def v1743 := qA v1742 v1578
 
-def v1745 := productValue v1679 v1435
+def v1745 := qA v1679 v1435
 
-def v1746 := productValue v1745 v1578
+def v1746 := qA v1745 v1578
 
-def v1751 := productValue v1735 (primeValue 509 1 509 2)
+def v1751 := qA v1735 (qF 509 1 509 2)
 
-def v1752 := productValue v823 v1751
+def v1752 := qA v823 v1751
 
-def v1755 := productValue v719 v1751
+def v1755 := qA v719 v1751
 
-def v1756 := productValue v1602 v1578
+def v1756 := qA v1602 v1578
 
-def v1758 := productValue v1717 v1435
+def v1758 := qA v1717 v1435
 
-def v1759 := productValue v1758 v1578
+def v1759 := qA v1758 v1578
 
-def v1766 := productValue v1751 (primeValue 521 1 521 2)
+def v1766 := qA v1751 (qF 521 1 521 2)
 
-def v1767 := productValue v719 v1766
+def v1767 := qA v719 v1766
 
-def v1768 := productValue v1495 v1578
+def v1768 := qA v1495 v1578
 
-def v1775 := productValue v1766 (primeValue 523 1 523 2)
+def v1775 := qA v1766 (qF 523 1 523 2)
 
-def v1776 := productValue v719 v1775
+def v1776 := qA v719 v1775
 
-def v1780 := productValue v1450 v1435
+def v1780 := qA v1450 v1435
 
-def v1781 := productValue v1780 v1578
+def v1781 := qA v1780 v1578
 
-def v1784 := productValue (productValue v519 v867) v300
+def v1784 := qA (qA v519 v867) v300
 
-def v1785 := productValue v1784 v1775
+def v1785 := qA v1784 v1775
 
-def v1786 := productValue v1499 v1435
+def v1786 := qA v1499 v1435
 
-def v1787 := productValue v1786 v1578
+def v1787 := qA v1786 v1578
 
-def v1798 := productValue (productValue (productValue v1314 v1498) v1435) v1578
+def v1798 := qA (qA (qA v1314 v1498) v1435) v1578
 
-def v1801 := productValue v1775 (primeValue 541 1 541 2)
+def v1801 := qA v1775 (qF 541 1 541 2)
 
-def v1802 := productValue v1784 v1801
+def v1802 := qA v1784 v1801
 
-def v1803 := productValue v1544 v1435
+def v1803 := qA v1544 v1435
 
-def v1804 := productValue v1803 v1578
+def v1804 := qA v1803 v1578
 
-def v1806 := productValue v1689 v1435
+def v1806 := qA v1689 v1435
 
-def v1807 := productValue v1806 v1578
+def v1807 := qA v1806 v1578
 
-def v1811 := productValue v1583 v1435
+def v1811 := qA v1583 v1435
 
-def v1816 := productValue v1801 (primeValue 547 1 547 2)
+def v1816 := qA v1801 (qF 547 1 547 2)
 
-def v1817 := productValue v1784 v1816
+def v1817 := qA v1784 v1816
 
-def v1827 := productValue v1816 (primeValue 557 1 557 2)
+def v1827 := qA v1816 (qF 557 1 557 2)
 
-def v1828 := productValue v1784 v1827
+def v1828 := qA v1784 v1827
 
-def v1836 := productValue v1827 (primeValue 563 1 563 2)
+def v1836 := qA v1827 (qF 563 1 563 2)
 
-def v1837 := productValue v1784 v1836
+def v1837 := qA v1784 v1836
 
-def v1838 := productValue v1503 v1435
+def v1838 := qA v1503 v1435
 
-def v1839 := productValue v1838 v1578
+def v1839 := qA v1838 v1578
 
-def v1843 := productValue v1253 (productValue v1575 (primeValue 41 2 1681 3))
+def v1843 := qA v1253 (qA v1575 (qF 41 2 1681 3))
 
-def v1844 := productValue v1843 v299
+def v1844 := qA v1843 v299
 
-def v1847 := productValue v1786 v1844
+def v1847 := qA v1786 v1844
 
-def v1852 := productValue v1836 (primeValue 569 1 569 2)
+def v1852 := qA v1836 (qF 569 1 569 2)
 
-def v1853 := productValue v1784 v1852
+def v1853 := qA v1784 v1852
 
-def v1855 := productValue v1645 v1844
+def v1855 := qA v1645 v1844
 
-def v1862 := productValue v1852 (primeValue 571 1 571 2)
+def v1862 := qA v1852 (qF 571 1 571 2)
 
-def v1863 := productValue v1784 v1862
+def v1863 := qA v1784 v1862
 
-def v1866 := productValue v1803 v1844
+def v1866 := qA v1803 v1844
 
-def v1868 := productValue v1535 v1435
+def v1868 := qA v1535 v1435
 
-def v1869 := productValue v1868 v1578
+def v1869 := qA v1868 v1578
 
-def v1873 := productValue v1862 (primeValue 577 1 577 2)
+def v1873 := qA v1862 (qF 577 1 577 2)
 
-def v1874 := productValue v1784 v1873
+def v1874 := qA v1784 v1873
 
-def v1876 := productValue v1758 v1844
+def v1876 := qA v1758 v1844
 
-def v1882 := productValue v1873 (primeValue 587 1 587 2)
+def v1882 := qA v1873 (qF 587 1 587 2)
 
-def v1883 := productValue v1784 v1882
+def v1883 := qA v1784 v1882
 
-def v1884 : Value := primeValue 3 9 19683 10
+def v1884 : Value := qF 3 9 19683 10
 
-def v1885 := productValue v752 v1884
+def v1885 := qA v752 v1884
 
-def v1887 := productValue (productValue v1885 v930) v1435
+def v1887 := qA (qA v1885 v930) v1435
 
-def v1892 : Value := primeValue 43 2 1849 3
+def v1892 : Value := qF 43 2 1849 3
 
-def v1895 := productValue v1843 (productValue (productValue v1892 v210) v298)
+def v1895 := qA v1843 (qA (qA v1892 v210) v298)
 
-def v1900 := productValue v1882 (primeValue 593 1 593 2)
+def v1900 := qA v1882 (qF 593 1 593 2)
 
-def v1901 := productValue v1784 v1900
+def v1901 := qA v1784 v1900
 
-def v1902 := productValue v1742 v1895
+def v1902 := qA v1742 v1895
 
-def v1904 := productValue v1868 v1844
+def v1904 := qA v1868 v1844
 
-def v1912 := productValue v1900 (primeValue 599 1 599 2)
+def v1912 := qA v1900 (qF 599 1 599 2)
 
-def v1913 := productValue v1784 v1912
+def v1913 := qA v1784 v1912
 
-def v1917 := productValue v1745 v1844
+def v1917 := qA v1745 v1844
 
-def v1921 := productValue v1912 (primeValue 601 1 601 2)
+def v1921 := qA v1912 (qF 601 1 601 2)
 
-def v1922 := productValue v1784 v1921
+def v1922 := qA v1784 v1921
 
-def v1924 := productValue v1806 v1895
+def v1924 := qA v1806 v1895
 
-def v1929 := productValue v1921 (primeValue 607 1 607 2)
+def v1929 := qA v1921 (qF 607 1 607 2)
 
-def v1930 := productValue v1784 v1929
+def v1930 := qA v1784 v1929
 
-def v1934 := productValue v1591 v1895
+def v1934 := qA v1591 v1895
 
-def v1937 := productValue v1929 (primeValue 613 1 613 2)
+def v1937 := qA v1929 (qF 613 1 613 2)
 
-def v1938 := productValue v1784 v1937
+def v1938 := qA v1784 v1937
 
-def v1941 := productValue v1561 v1063
+def v1941 := qA v1561 v1063
 
-def v1943 := productValue (productValue v1941 v930) v1435
+def v1943 := qA (qA v1941 v930) v1435
 
-def v1949 := productValue v1937 (primeValue 617 1 617 2)
+def v1949 := qA v1937 (qF 617 1 617 2)
 
-def v1950 : Value := mulValue v1784 v1949 117633195618356045808226485553688510325261264722627172979679045915909028722707253575859218127488856265133769456731290821614395073359921544996680820593835408829953439111169879542853586946723824805437360413652356410207846852507650911664883211304068885326403068027242944000 4731480512339861676498414780001812480 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1950 : Value := qK v1784 v1949 117633195618356045808226485553688510325261264722627172979679045915909028722707253575859218127488856265133769456731290821614395073359921544996680820593835408829953439111169879542853586946723824805437360413652356410207846852507650911664883211304068885326403068027242944000 4731480512339861676498414780001812480 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1952 := productValue v1601 v1435
+def v1952 := qA v1601 v1435
 
-def v1953 := productValue v1952 v1844
+def v1953 := qA v1952 v1844
 
-def v1955 := productValue v1644 v1435
+def v1955 := qA v1644 v1435
 
-def v1956 := productValue v1955 v1844
+def v1956 := qA v1955 v1844
 
-def v1958 := productValue v1941 v1498
+def v1958 := qA v1941 v1498
 
-def v1959 := productValue v1958 v1435
+def v1959 := qA v1958 v1435
 
-def v1963 := productValue v1949 (primeValue 619 1 619 2)
+def v1963 := qA v1949 (qF 619 1 619 2)
 
-def v1964 := productValue v1784 v1963
+def v1964 := qA v1784 v1963
 
-def v1967 := productValue v869 v1963
+def v1967 := qA v869 v1963
 
-def v1969 := productValue (productValue v1562 v1498) v1435
+def v1969 := qA (qA v1562 v1498) v1435
 
-def v1970 := productValue v1969 v1895
+def v1970 := qA v1969 v1895
 
-def v1976 := productValue v1838 v1895
+def v1976 := qA v1838 v1895
 
-def v1979 := productValue v1963 (primeValue 631 1 631 2)
+def v1979 := qA v1963 (qF 631 1 631 2)
 
-def v1980 : Value := mulValue v869 v1979 229731161216890347880946873829648207797167360633731124334799294326244958098867517334706380745988724398711669391676090753617724786542891981693542825174627892497413419144963660403818198359669560034654865833040301189533363471370554309681375343100224809253772239688463971270080000 23657402561699308382492073900009062400 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v1980 : Value := qK v869 v1979 229731161216890347880946873829648207797167360633731124334799294326244958098867517334706380745988724398711669391676090753617724786542891981693542825174627892497413419144963660403818198359669560034654865833040301189533363471370554309681375343100224809253772239688463971270080000 23657402561699308382492073900009062400 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v1982 := productValue v1887 v1844
+def v1982 := qA v1887 v1844
 
-def v1988 := productValue v1979 (primeValue 641 1 641 2)
+def v1988 := qA v1979 (qF 641 1 641 2)
 
-def v1989 := productValue v869 v1988
+def v1989 := qA v869 v1988
 
-def v1996 := productValue v1988 (primeValue 643 1 643 2)
+def v1996 := qA v1988 (qF 643 1 643 2)
 
-def v1997 := productValue v869 v1996
+def v1997 := qA v869 v1996
 
-def v2000 := productValue v1892 (primeValue 47 2 2209 3)
+def v2000 := qA v1892 (qF 47 2 2209 3)
 
-def v2002 := productValue v1843 (productValue v2000 v298)
+def v2002 := qA v1843 (qA v2000 v298)
 
-def v2003 := productValue v1742 v2002
+def v2003 := qA v1742 v2002
 
-def v2005 := productValue v1955 v2002
+def v2005 := qA v1955 v2002
 
-def v2011 := productValue v1943 v1895
+def v2011 := qA v1943 v1895
 
-def v2014 := productValue v1996 (primeValue 647 1 647 2)
+def v2014 := qA v1996 (qF 647 1 647 2)
 
-def v2015 := productValue v869 v2014
+def v2015 := qA v869 v2014
 
-def v2019 := productValue v1959 v2002
+def v2019 := qA v1959 v2002
 
-def v2023 := productValue v2014 (primeValue 653 1 653 2)
+def v2023 := qA v2014 (qF 653 1 653 2)
 
-def v2024 := productValue v869 v2023
+def v2024 := qA v869 v2023
 
-def v2031 := productValue v2023 (primeValue 659 1 659 2)
+def v2031 := qA v2023 (qF 659 1 659 2)
 
-def v2032 := productValue v869 v2031
+def v2032 := qA v869 v2031
 
-def v2033 := productValue v1504 v2002
+def v2033 := qA v1504 v2002
 
-def v2036 := productValue v1758 v1895
+def v2036 := qA v1758 v1895
 
-def v2041 := productValue v2031 (primeValue 661 1 661 2)
+def v2041 := qA v2031 (qF 661 1 661 2)
 
-def v2042 := productValue v869 v2041
+def v2042 := qA v869 v2041
 
-def v2046 := productValue v1786 v1895
+def v2046 := qA v1786 v1895
 
-def v2048 := productValue v1955 v1895
+def v2048 := qA v1955 v1895
 
-def v2051 := productValue v2041 (primeValue 673 1 673 2)
+def v2051 := qA v2041 (qF 673 1 673 2)
 
-def v2052 := productValue v869 v2051
+def v2052 := qA v869 v2051
 
-def v2059 := productValue v2051 (primeValue 677 1 677 2)
+def v2059 := qA v2051 (qF 677 1 677 2)
 
-def v2060 := productValue v869 v2059
+def v2060 := qA v869 v2059
 
-def v2067 := productValue v2059 (primeValue 683 1 683 2)
+def v2067 := qA v2059 (qF 683 1 683 2)
 
-def v2068 := productValue v869 v2067
+def v2068 := qA v869 v2067
 
-def v2070 : Value := mulValue v1803 v2002 18861745306734622124606996786621880510467727467520000 7936185600 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v2070 : Value := qK v1803 v2002 18861745306734622124606996786621880510467727467520000 7936185600 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v2072 := productValue v1806 v2002
+def v2072 := qA v1806 v2002
 
-def v2076 := productValue v2067 (primeValue 691 1 691 2)
+def v2076 := qA v2067 (qF 691 1 691 2)
 
-def v2077 := productValue v869 v2076
+def v2077 := qA v869 v2076
 
-def v2081 := productValue v1887 v1895
+def v2081 := qA v1887 v1895
 
-def v2084 := productValue v2076 (primeValue 701 1 701 2)
+def v2084 := qA v2076 (qF 701 1 701 2)
 
-def v2085 := productValue v869 v2084
+def v2085 := qA v869 v2084
 
-def v2087 := productValue v1969 v1844
+def v2087 := qA v1969 v1844
 
-def v2092 := productValue v2084 (primeValue 709 1 709 2)
+def v2092 := qA v2084 (qF 709 1 709 2)
 
-def v2093 := productValue v869 v2092
+def v2093 := qA v869 v2092
 
-def v2099 := productValue v2092 (primeValue 719 1 719 2)
+def v2099 := qA v2092 (qF 719 1 719 2)
 
-def v2100 : Value := mulValue v869 v2099 1339025580487488400628371874750212003481946172485388265762202772716928373275878997237571909715322656366872336142398229974721617691127058633833416998833423625681334928166428093462246753064255331087309188329874428925109059210313845525455321886929348500728485687333901791479507738245398934429797898106561465305280000 193801441785440734269375069388874239180800 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v2100 : Value := qK v869 v2099 1339025580487488400628371874750212003481946172485388265762202772716928373275878997237571909715322656366872336142398229974721617691127058633833416998833423625681334928166428093462246753064255331087309188329874428925109059210313845525455321886929348500728485687333901791479507738245398934429797898106561465305280000 193801441785440734269375069388874239180800 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v2108 := productValue v2099 (primeValue 727 1 727 2)
+def v2108 := qA v2099 (qF 727 1 727 2)
 
-def v2109 := productValue v869 v2108
+def v2109 := qA v869 v2108
 
-def v2110 : Value := primeValue 2 15 32768 16
+def v2110 : Value := qF 2 15 32768 16
 
-def v2112 := productValue (productValue v2110 v816) v1498
+def v2112 := qA (qA v2110 v816) v1498
 
-def v2113 := productValue v2112 v1435
+def v2113 := qA v2112 v1435
 
-def v2116 := productValue v976 v2108
+def v2116 := qA v976 v2108
 
-def v2117 := productValue v1952 v2002
+def v2117 := qA v1952 v2002
 
-def v2119 := productValue v1969 v2002
+def v2119 := qA v1969 v2002
 
-def v2124 := productValue v2108 (primeValue 733 1 733 2)
+def v2124 := qA v2108 (qF 733 1 733 2)
 
-def v2125 := productValue v976 v2124
+def v2125 := qA v976 v2124
 
-def v2132 := productValue v2124 (primeValue 739 1 739 2)
+def v2132 := qA v2124 (qF 739 1 739 2)
 
-def v2133 := productValue v976 v2132
+def v2133 := qA v976 v2132
 
-def v2136 := productValue (primeValue 5 6 15625 7) v929
+def v2136 := qA (qF 5 6 15625 7) v929
 
-def v2139 := productValue (productValue (productValue v1167 v2136) v1435) v2002
+def v2139 := qA (qA (qA v1167 v2136) v1435) v2002
 
-def v2144 := productValue v2132 (primeValue 743 1 743 2)
+def v2144 := qA v2132 (qF 743 1 743 2)
 
-def v2145 := productValue v976 v2144
+def v2145 := qA v976 v2144
 
-def v2151 := productValue v2144 (primeValue 751 1 751 2)
+def v2151 := qA v2144 (qF 751 1 751 2)
 
-def v2152 := productValue v976 v2151
+def v2152 := qA v976 v2151
 
-def v2153 := productValue v1543 v2136
+def v2153 := qA v1543 v2136
 
-def v2155 := productValue (productValue v2153 v1435) v1895
+def v2155 := qA (qA v2153 v1435) v1895
 
-def v2161 := productValue v2151 (primeValue 757 1 757 2)
+def v2161 := qA v2151 (qF 757 1 757 2)
 
-def v2162 := productValue v976 v2161
+def v2162 := qA v976 v2161
 
-def v2167 := productValue (productValue (productValue v1561 v1884) v1498) v1435
+def v2167 := qA (qA (qA v1561 v1884) v1498) v1435
 
-def v2168 := productValue v2167 v2002
+def v2168 := qA v2167 v2002
 
-def v2171 := productValue (productValue v1334 v2136) v1435
+def v2171 := qA (qA v1334 v2136) v1435
 
-def v2175 := productValue v2161 (primeValue 761 1 761 2)
+def v2175 := qA v2161 (qF 761 1 761 2)
 
-def v2176 := productValue v976 v2175
+def v2176 := qA v976 v2175
 
-def v2180 := productValue v1092 (primeValue 7 5 16807 6)
+def v2180 := qA v1092 (qF 7 5 16807 6)
 
-def v2182 := productValue (productValue v1543 v2180) v1435
+def v2182 := qA (qA v1543 v2180) v1435
 
-def v2183 := productValue v2182 v2002
+def v2183 := qA v2182 v2002
 
-def v2185 : Value := primeValue 53 2 2809 3
+def v2185 : Value := qF 53 2 2809 3
 
-def v2188 := productValue v1843 (productValue v2000 (productValue v2185 v297))
+def v2188 := qA v1843 (qA v2000 (qA v2185 v297))
 
-def v2189 := productValue v1955 v2188
+def v2189 := qA v1955 v2188
 
-def v2192 := productValue v2175 (primeValue 769 1 769 2)
+def v2192 := qA v2175 (qF 769 1 769 2)
 
-def v2193 := productValue v976 v2192
+def v2193 := qA v976 v2192
 
-def v2196 := productValue v1434 (productValue (primeValue 17 3 4913 4) v865)
+def v2196 := qA v1434 (qA (qF 17 3 4913 4) v865)
 
-def v2197 := productValue v1679 v2196
+def v2197 := qA v1679 v2196
 
-def v2204 := productValue v2192 (primeValue 773 1 773 2)
+def v2204 := qA v2192 (qF 773 1 773 2)
 
-def v2205 := productValue v976 v2204
+def v2205 := qA v976 v2204
 
-def v2206 := productValue v2167 v1895
+def v2206 := qA v2167 v1895
 
-def v2210 := productValue (productValue v1885 v2136) v1435
+def v2210 := qA (qA v1885 v2136) v1435
 
-def v2215 := productValue v2204 (primeValue 787 1 787 2)
+def v2215 := qA v2204 (qF 787 1 787 2)
 
-def v2216 := productValue v976 v2215
+def v2216 := qA v976 v2215
 
-def v2218 := productValue v2113 v2002
+def v2218 := qA v2113 v2002
 
-def v2222 := productValue (productValue v1493 v2136) v1435
+def v2222 := qA (qA v1493 v2136) v1435
 
-def v2226 := productValue v2215 (primeValue 797 1 797 2)
+def v2226 := qA v2215 (qF 797 1 797 2)
 
-def v2227 := productValue v976 v2226
+def v2227 := qA v976 v2226
 
-def v2228 := productValue v1959 v2188
+def v2228 := qA v1959 v2188
 
-def v2232 := productValue v1499 v2196
+def v2232 := qA v1499 v2196
 
-def v2236 := productValue v2226 (primeValue 809 1 809 2)
+def v2236 := qA v2226 (qF 809 1 809 2)
 
-def v2237 := productValue v976 v2236
+def v2237 := qA v976 v2236
 
-def v2239 := productValue v1885 v1498
+def v2239 := qA v1885 v1498
 
-def v2240 := productValue v2239 v1435
+def v2240 := qA v2239 v1435
 
-def v2241 := productValue v2240 v2002
+def v2241 := qA v2240 v2002
 
-def v2243 := productValue v1838 v2188
+def v2243 := qA v1838 v2188
 
-def v2245 := productValue v1806 v2188
+def v2245 := qA v1806 v2188
 
-def v2248 := productValue v2236 (primeValue 811 1 811 2)
+def v2248 := qA v2236 (qF 811 1 811 2)
 
-def v2249 := productValue v976 v2248
+def v2249 := qA v976 v2248
 
-def v2255 := productValue v2248 (primeValue 821 1 821 2)
+def v2255 := qA v2248 (qF 821 1 821 2)
 
-def v2256 := productValue v976 v2255
+def v2256 := qA v976 v2255
 
-def v2257 := productValue v1786 v2002
+def v2257 := qA v1786 v2002
 
-def v2259 := productValue v2222 v2002
+def v2259 := qA v2222 v2002
 
-def v2263 := productValue v2255 (primeValue 823 1 823 2)
+def v2263 := qA v2255 (qF 823 1 823 2)
 
-def v2264 := productValue v976 v2263
+def v2264 := qA v976 v2263
 
-def v2269 := productValue v2263 (primeValue 827 1 827 2)
+def v2269 := qA v2263 (qF 827 1 827 2)
 
-def v2270 := productValue v976 v2269
+def v2270 := qA v976 v2269
 
-def v2276 := productValue v2269 (primeValue 829 1 829 2)
+def v2276 := qA v2269 (qF 829 1 829 2)
 
-def v2277 := productValue v976 v2276
+def v2277 := qA v976 v2276
 
-def v2279 := productValue v2232 v2002
+def v2279 := qA v2232 v2002
 
-def v2281 := productValue v2112 v2196
+def v2281 := qA v2112 v2196
 
-def v2282 := productValue v2281 v2002
+def v2282 := qA v2281 v2002
 
-def v2285 := productValue v2276 (primeValue 839 1 839 2)
+def v2285 := qA v2276 (qF 839 1 839 2)
 
-def v2286 := productValue v976 v2285
+def v2286 := qA v976 v2285
 
-def v2289 := productValue v975 v1081
+def v2289 := qA v975 v1081
 
-def v2290 := productValue v2289 v2285
+def v2290 := qA v2289 v2285
 
-def v2291 := productValue v2197 v2002
+def v2291 := qA v2197 v2002
 
-def v2294 := productValue v2167 v2188
+def v2294 := qA v2167 v2188
 
-def v2298 := productValue v2285 (primeValue 853 1 853 2)
+def v2298 := qA v2285 (qF 853 1 853 2)
 
-def v2299 := productValue v2289 v2298
+def v2299 := qA v2289 v2298
 
-def v2305 := productValue v2298 (primeValue 857 1 857 2)
+def v2305 := qA v2298 (qF 857 1 857 2)
 
-def v2306 := productValue v2289 v2305
+def v2306 := qA v2289 v2305
 
-def v2310 : Value := mulValue v2171 v2002 157181210889455184371724973221849004253897728896000000 9876142080 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v2310 : Value := qK v2171 v2002 157181210889455184371724973221849004253897728896000000 9876142080 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v2313 := productValue v2305 (primeValue 859 1 859 2)
+def v2313 := qA v2305 (qF 859 1 859 2)
 
-def v2314 := productValue v2289 v2313
+def v2314 := qA v2289 v2313
 
-def v2317 := productValue v2182 v2188
+def v2317 := qA v2182 v2188
 
-def v2321 := productValue v2313 (primeValue 863 1 863 2)
+def v2321 := qA v2313 (qF 863 1 863 2)
 
-def v2322 := productValue v2289 v2321
+def v2322 := qA v2289 v2321
 
-def v2329 := productValue v2321 (primeValue 877 1 877 2)
+def v2329 := qA v2321 (qF 877 1 877 2)
 
-def v2330 := productValue v2289 v2329
+def v2330 := qA v2289 v2329
 
-def v2333 := productValue (productValue v2110 v1063) v1498
+def v2333 := qA (qA v2110 v1063) v1498
 
-def v2334 := productValue v2333 v2196
+def v2334 := qA v2333 v2196
 
-def v2335 := productValue v2334 v2002
+def v2335 := qA v2334 v2002
 
-def v2339 : Value := primeValue 59 2 3481 3
+def v2339 : Value := qF 59 2 3481 3
 
-def v2343 := productValue v1843 (productValue v2000 (productValue v2185 (productValue v2339 v296)))
+def v2343 := qA v1843 (qA v2000 (qA v2185 (qA v2339 v296)))
 
-def v2347 := productValue v2329 (primeValue 881 1 881 2)
+def v2347 := qA v2329 (qF 881 1 881 2)
 
-def v2348 := productValue v2289 v2347
+def v2348 := qA v2289 v2347
 
-def v2354 := productValue v2347 (primeValue 883 1 883 2)
+def v2354 := qA v2347 (qF 883 1 883 2)
 
-def v2355 := productValue v2289 v2354
+def v2355 := qA v2289 v2354
 
-def v2356 := productValue v1959 v2343
+def v2356 := qA v1959 v2343
 
-def v2362 := productValue v2354 (primeValue 887 1 887 2)
+def v2362 := qA v2354 (qF 887 1 887 2)
 
-def v2363 := productValue v2289 v2362
+def v2363 := qA v2289 v2362
 
-def v2369 := productValue v2362 (primeValue 907 1 907 2)
+def v2369 := qA v2362 (qF 907 1 907 2)
 
-def v2370 : Value := mulValue v2289 v2369 417036837694617087270905537828844694039421928601794472958260895828933518701199708661235420299532833250939958699085870989780111857311775400638238735766575826541225543835669766279453700671056646556068558328398626617112310842555562470447223213273353727099181887102693799580828209720728157300516311788341809400337182914427201159887986589194730072048929215109839973786097689562378699802548466240000 45520281099240707956502708138129835506007225139200 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def v2370 : Value := qK v2289 v2369 417036837694617087270905537828844694039421928601794472958260895828933518701199708661235420299532833250939958699085870989780111857311775400638238735766575826541225543835669766279453700671056646556068558328398626617112310842555562470447223213273353727099181887102693799580828209720728157300516311788341809400337182914427201159887986589194730072048929215109839973786097689562378699802548466240000 45520281099240707956502708138129835506007225139200 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-def v2374 := productValue (productValue (productValue (primeValue 2 16 65536 17) v1063) v1498) v1435
+def v2374 := qA (qA (qA (qF 2 16 65536 17) v1063) v1498) v1435
 
-def v2375 := productValue v2374 v2002
+def v2375 := qA v2374 v2002
 
-def v2377 := productValue v2153 v2196
+def v2377 := qA v2153 v2196
 
-def v2378 := productValue v2377 v2002
+def v2378 := qA v2377 v2002
 
-def v2383 := productValue (productValue (productValue v1039 v1884) v1498) v1435
+def v2383 := qA (qA (qA v1039 v1884) v1498) v1435
 
-def v2387 := productValue v2369 (primeValue 911 1 911 2)
+def v2387 := qA v2369 (qF 911 1 911 2)
 
-def v2388 := productValue v2289 v2387
+def v2388 := qA v2289 v2387
 
-def v2393 := productValue (productValue (productValue v1941 v2180) v1435) v2188
+def v2393 := qA (qA (qA v1941 v2180) v1435) v2188
 
-def v2395 := productValue v1806 v2343
+def v2395 := qA v1806 v2343
 
-def v2398 := productValue v2387 (primeValue 919 1 919 2)
+def v2398 := qA v2387 (qF 919 1 919 2)
 
-def v2399 := productValue v2289 v2398
+def v2399 := qA v2289 v2398
 
-def v2400 := productValue v1644 v2196
+def v2400 := qA v1644 v2196
 
-def v2401 := productValue v2400 v2002
+def v2401 := qA v2400 v2002
 
-def v2409 := productValue v2398 (primeValue 929 1 929 2)
+def v2409 := qA v2398 (qF 929 1 929 2)
 
-def v2410 := productValue v2289 v2409
+def v2410 := qA v2289 v2409
 
-def v2412 := productValue v2222 v2188
+def v2412 := qA v2222 v2188
 
-def v2415 := productValue v2401 v2362
+def v2415 := qA v2401 v2362
 
-def v2417 := productValue v2409 (primeValue 937 1 937 2)
+def v2417 := qA v2409 (qF 937 1 937 2)
 
-def v2418 := productValue v2289 v2417
+def v2418 := qA v2289 v2417
 
-def v2425 := productValue v2417 (primeValue 941 1 941 2)
+def v2425 := qA v2417 (qF 941 1 941 2)
 
-def v2426 := productValue v2289 v2425
+def v2426 := qA v2289 v2425
 
-def v2429 := productValue (productValue (productValue v1941 v2136) v2196) v2188
+def v2429 := qA (qA (qA v1941 v2136) v2196) v2188
 
-def v2431 := productValue v2232 v2188
+def v2431 := qA v2232 v2188
 
-def v2433 := productValue v2281 v2188
+def v2433 := qA v2281 v2188
 
-def v2436 := productValue v2425 (primeValue 947 1 947 2)
+def v2436 := qA v2425 (qF 947 1 947 2)
 
-def v2437 := productValue v2289 v2436
+def v2437 := qA v2289 v2436
 
-def v2442 := productValue v2436 (primeValue 953 1 953 2)
+def v2442 := qA v2436 (qF 953 1 953 2)
 
-def v2443 := productValue v2289 v2442
+def v2443 := qA v2289 v2442
 
-def v2445 := productValue v2383 v2188
+def v2445 := qA v2383 v2188
 
-def v2447 := productValue v975 v1255
+def v2447 := qA v975 v1255
 
-def v2448 := productValue v2447 v2442
+def v2448 := qA v2447 v2442
 
-def v2451 := productValue v2167 v2343
+def v2451 := qA v2167 v2343
 
-def v2456 := productValue v2442 (primeValue 967 1 967 2)
+def v2456 := qA v2442 (qF 967 1 967 2)
 
-def v2457 := productValue v2447 v2456
+def v2457 := qA v2447 v2456
 
-def v2463 := productValue v2456 (primeValue 971 1 971 2)
+def v2463 := qA v2456 (qF 971 1 971 2)
 
-def v2464 := productValue v2447 v2463
+def v2464 := qA v2447 v2463
 
-def v2466 := productValue v2334 v2188
+def v2466 := qA v2334 v2188
 
-def v2471 := productValue v2463 (primeValue 977 1 977 2)
+def v2471 := qA v2463 (qF 977 1 977 2)
 
-def v2472 := productValue v2447 v2471
+def v2472 := qA v2447 v2471
 
-def v2478 := productValue v2471 (primeValue 983 1 983 2)
+def v2478 := qA v2471 (qF 983 1 983 2)
 
-def v2479 := productValue v2447 v2478
+def v2479 := qA v2447 v2478
 
-def v2485 := productValue v2478 (primeValue 991 1 991 2)
+def v2485 := qA v2478 (qF 991 1 991 2)
 
-def v2486 := productValue v2447 v2485
+def v2486 := qA v2447 v2485
 
-def v2492 := productValue v1959 (productValue v1843 (productValue v2000 (productValue v2185 (productValue v2339 (primeValue 61 2 3721 3)))))
+def v2492 := qA v1959 (qA v1843 (qA v2000 (qA v2185 (qA v2339 (qF 61 2 3721 3)))))
 
-def v2498 := productValue v2485 (primeValue 997 1 997 2)
+def v2498 := qA v2485 (qF 997 1 997 2)
 
-def v2499 := productValue v2447 v2498
+def v2499 := qA v2447 v2498
 
-def v2507 := productValue v2498 (primeValue 1009 1 1009 2)
+def v2507 := qA v2498 (qF 1009 1 1009 2)
 
-def v2508 := productValue v2447 v2507
+def v2508 := qA v2447 v2507
 
-def v2509 := productValue v2374 v2188
+def v2509 := qA v2374 v2188
 
-def v2511 := productValue v2377 v2188
+def v2511 := qA v2377 v2188
 
-def v2514 := productValue (productValue v1958 v2196) v2002
+def v2514 := qA (qA v1958 v2196) v2002
 
-def v2518 := productValue v2507 (primeValue 1013 1 1013 2)
+def v2518 := qA v2507 (qF 1013 1 1013 2)
 
-def v2519 := productValue v2447 v2518
+def v2519 := qA v2447 v2518
 
-def v2526 := productValue v2447 (productValue v2518 (primeValue 1019 1 1019 2))
+def v2526 := qA v2447 (qA v2518 (qF 1019 1 1019 2))
 
-def v2531 := productValue v2445 v2485
+def v2531 := qA v2445 v2485
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
@@ -3551,23 +3551,23 @@ private def data2 : List Group := [
 .known
 ]
 
-theorem cover2 : RangeProof 0 2 unitValue.n v1.n :=
-  certifiedBlock 0 2 unitValue v1.n data2
+theorem cover2 : qG 0 2 unitValue.n v1.n :=
+  qB 0 2 unitValue v1.n data2
 
 private def data3 : List Group := [
 .known,
 .known
 ]
 
-theorem cover3 : RangeProof 2 3 v1.n v3.n :=
-  certifiedBlock 2 3 v1 v3.n data3
+theorem cover3 : qG 2 3 v1.n v3.n :=
+  qB 2 3 v1 v3.n data3
 
 private def data4 : List Group := [
 .known
 ]
 
-theorem cover4 : RangeProof 3 4 v3.n v5.n :=
-  certifiedBlock 3 4 v3 v5.n data4
+theorem cover4 : qG 3 4 v3.n v5.n :=
+  qB 3 4 v3 v5.n data4
 
 private def data5 : List Group := [
 .known,
@@ -3576,35 +3576,35 @@ private def data5 : List Group := [
 .known
 ]
 
-theorem cover5 : RangeProof 4 5 v5.n v7.n :=
-  certifiedBlock 4 5 v5 v7.n data5
+theorem cover5 : qG 4 5 v5.n v7.n :=
+  qB 4 5 v5 v7.n data5
 
 private def data7 : List Group := [
 .known,
 .known,
 .deep 120 8,
 .known,
-.fast 1 (productValue (productValue v8 v2) v6) env0x5,
+.fast 1 (qA (qA v8 v2) v6) env0x5,
 .known
 ]
 
-theorem cover7 : RangeProof 5 7 v7.n v13.n :=
-  certifiedBlock 5 7 v7 v13.n data7
+theorem cover7 : qG 5 7 v7.n v13.n :=
+  qB 5 7 v7 v13.n data7
 
 private def data8 : List Group := [
-.fast 1 (productValue v16 v6) env0x1
+.fast 1 (qA v16 v6) env0x1
 ]
 
-theorem cover8 : RangeProof 7 8 v13.n v19.n :=
-  certifiedBlock 7 8 v13 v19.n data8
+theorem cover8 : qG 7 8 v13.n v19.n :=
+  qB 7 8 v13 v19.n data8
 
 private def data9 : List Group := [
 .known,
 .known
 ]
 
-theorem cover9 : RangeProof 8 9 v19.n v20.n :=
-  certifiedBlock 8 9 v19 v20.n data9
+theorem cover9 : qG 8 9 v19.n v20.n :=
+  qB 8 9 v19 v20.n data9
 
 private def data11 : List Group := [
 .known,
@@ -3619,8 +3619,8 @@ private def data11 : List Group := [
 .known
 ]
 
-theorem cover11 : RangeProof 9 11 v20.n v31.n :=
-  certifiedBlock 9 11 v20 v31.n data11
+theorem cover11 : qG 9 11 v20.n v31.n :=
+  qB 9 11 v20 v31.n data11
 
 end OMA.LowellFinite
 
@@ -3630,25 +3630,25 @@ private def data13 : List Group := [
 .known,
 .deep 55440 16,
 .known,
-.count 1 (productValue v23 v30),
+.count 1 (qA v23 v30),
 .known,
-.count 1 (productValue v26 v30),
+.count 1 (qA v26 v30),
 .deep 166320 27,
-.count 1 (productValue v29 v30),
+.count 1 (qA v29 v30),
 .known,
-.count 1 (productValue v38 v30),
+.count 1 (qA v38 v30),
 .deep 277200 25
 ]
 
-theorem cover13 : RangeProof 11 13 v31.n v42.n :=
-  certifiedBlock 11 13 v31 v42.n data13
+theorem cover13 : qG 11 13 v31.n v42.n :=
+  qB 11 13 v31 v42.n data13
 
 private def data16 : List Group := [
-.fast 1 (productValue v44 v30) env0x1
+.fast 1 (qA v44 v30) env0x1
 ]
 
-theorem cover16 : RangeProof 13 16 v42.n v47.n :=
-  certifiedBlock 13 16 v42 v47.n data16
+theorem cover16 : qG 13 16 v42.n v47.n :=
+  qB 13 16 v42 v47.n data16
 
 private def data17 : List Group := [
 .known,
@@ -3661,7 +3661,7 @@ private def data17 : List Group := [
 .count 1 v48,
 .deep 3603600 25,
 .known,
-.count 1 (productValue v49 v41),
+.count 1 (qA v49 v41),
 .deep 3603600 25,
 .count 1 v53,
 .count 1 v53,
@@ -3669,21 +3669,21 @@ private def data17 : List Group := [
 .fast 1 v55 env0x19
 ]
 
-theorem cover17 : RangeProof 16 17 v47.n v58.n :=
-  certifiedBlock 16 17 v47 v58.n data17
+theorem cover17 : qG 16 17 v47.n v58.n :=
+  qB 16 17 v47 v58.n data17
 
 private def data19 : List Group := [
 .fast 1 v55 env0x1,
-.count 1 (productValue v59 v41),
+.count 1 (qA v59 v41),
 .known,
-.count 1 (productValue v61 v41),
+.count 1 (qA v61 v41),
 .known,
 .deep 61261200 25,
 .count 1 v63,
 .count 1 v63,
 .deep 61261200 25,
 .known,
-.count 1 (productValue v49 v57),
+.count 1 (qA v49 v57),
 .deep 61261200 25,
 .count 1 v65,
 .count 1 v65,
@@ -3691,50 +3691,50 @@ private def data19 : List Group := [
 .fast 3 v66 env0x19
 ]
 
-theorem cover19 : RangeProof 17 19 v58.n v70.n :=
-  certifiedBlock 17 19 v58 v70.n data19
+theorem cover19 : qG 17 19 v58.n v70.n :=
+  qB 17 19 v58 v70.n data19
 
 private def data23 : List Group := [
 .fast 1 v66 env0x1,
-.count 1 (productValue v59 v57),
+.count 1 (qA v59 v57),
 .known,
-.count 1 (productValue v61 v57),
-.count 1 (productValue v75 v57),
+.count 1 (qA v61 v57),
+.count 1 (qA v75 v57),
 .deep 1163962800 25,
 .count 1 v77,
 .count 1 v77,
 .deep 1163962800 25,
 .known,
-.count 1 (productValue v49 v69),
+.count 1 (qA v49 v69),
 .deep 1163962800 25,
 .count 1 v79,
 .count 1 v79,
 .known,
-.fast 4 (productValue v54 v69) env0x19,
+.fast 4 (qA v54 v69) env0x19,
 .deep 3491888400 27,
 .fast 2 v82 env0x23
 ]
 
-theorem cover23 : RangeProof 19 23 v70.n v87.n :=
-  certifiedBlock 19 23 v70 v87.n data23
+theorem cover23 : qG 19 23 v70.n v87.n :=
+  qB 19 23 v70 v87.n data23
 
 private def data25 : List Group := [
 .fast 1 v82 env0x1,
-.count 1 (productValue (productValue v88 v37) v69),
-.count 1 (productValue v61 v69),
+.count 1 (qA (qA v88 v37) v69),
+.count 1 (qA v61 v69),
 .count 1 v92
 ]
 
-theorem cover25 : RangeProof 23 25 v87.n v93.n :=
-  certifiedBlock 23 25 v87 v93.n data25
+theorem cover25 : qG 23 25 v87.n v93.n :=
+  qB 23 25 v87 v93.n data25
 
 private def data27 : List Group := [
 .fast 1 v92 env0x1,
-.count 1 (productValue v96 v69)
+.count 1 (qA v96 v69)
 ]
 
-theorem cover27 : RangeProof 25 27 v93.n v98.n :=
-  certifiedBlock 25 27 v93 v98.n data27
+theorem cover27 : qG 25 27 v93.n v98.n :=
+  qB 25 27 v93 v98.n data27
 
 private def data29 : List Group := [
 .known,
@@ -3743,7 +3743,7 @@ private def data29 : List Group := [
 .known,
 .count 1 v99,
 .deep 321253732800 64,
-.count 1 (productValue v75 v86),
+.count 1 (qA v75 v86),
 .known,
 .count 1 v104,
 .count 1 v104,
@@ -3767,8 +3767,8 @@ private def data29 : List Group := [
 .known
 ]
 
-theorem cover29 : RangeProof 27 29 v98.n v115.n :=
-  certifiedBlock 27 29 v98 v115.n data29
+theorem cover29 : qG 27 29 v98.n v115.n :=
+  qB 27 29 v98 v115.n data29
 
 end OMA.LowellFinite
 
@@ -3778,7 +3778,7 @@ private def data31 : List Group := [
 .count 1 v119,
 .count 1 v121,
 .known,
-.count 1 (productValue v99 v114),
+.count 1 (qA v99 v114),
 .count 1 v124,
 .count 1 v124,
 .known,
@@ -3786,7 +3786,7 @@ private def data31 : List Group := [
 .count 1 v125,
 .count 1 v125,
 .known,
-.count 1 (productValue v107 v114),
+.count 1 (qA v107 v114),
 .known,
 .count 1 v127,
 .count 1 v127,
@@ -3806,129 +3806,129 @@ private def data31 : List Group := [
 .count 1 v130
 ]
 
-theorem cover31 : RangeProof 29 31 v115.n v133.n :=
-  certifiedBlock 29 31 v115 v133.n data31
+theorem cover31 : qG 29 31 v115.n v133.n :=
+  qB 29 31 v115 v133.n data31
 
 private def data32 : List Group := [
 .fast 1 v130 env0x1
 ]
 
-theorem cover32 : RangeProof 31 32 v133.n v135.n :=
-  certifiedBlock 31 32 v133 v135.n data32
+theorem cover32 : qG 31 32 v133.n v135.n :=
+  qB 31 32 v133 v135.n data32
 
 private def data37 : List Group := [
-.fast 1 (productValue v119 v114) env32x1,
+.fast 1 (qA v119 v114) env32x1,
 .known,
-.fast 1 (productValue v124 v114) env32x3,
+.fast 1 (qA v124 v114) env32x3,
 .known,
-.fast 1 (productValue v104 v132) env32x5,
+.fast 1 (qA v104 v132) env32x5,
 .known,
 .known,
-.fast 2 (productValue v108 v132) env32x9,
+.fast 2 (qA v108 v132) env32x9,
 .deep 866421317361600 81,
-.fast 1 (productValue v110 v132) env32x11,
+.fast 1 (qA v110 v132) env32x11,
 .deep 1010824870255200 49,
-.fast 1 (productValue v113 v132) env32x13,
+.fast 1 (qA v113 v132) env32x13,
 .known,
-.fast 5 (productValue v117 v132) env32x19,
+.fast 5 (qA v117 v132) env32x19,
 .deep 866421317361600 81,
 .deep 2021649740510400 64,
-.fast 6 (productValue v144 v132) env32x27,
+.fast 6 (qA v144 v132) env32x27,
 .known,
 .fast 8 v146 env32x41
 ]
 
-theorem cover37 : RangeProof 32 37 v135.n v149.n :=
-  certifiedBlock 32 37 v135 v149.n data37
+theorem cover37 : qG 32 37 v135.n v149.n :=
+  qB 32 37 v135 v149.n data37
 
 private def data41 : List Group := [
 .fast 1 v146 env32x1,
-.fast 1 (productValue v153 v132) env32x2,
-.fast 1 (productValue v124 v132) env32x3,
-.fast 2 (productValue v157 v132) env32x5,
-.fast 1 (productValue v160 v132) env32x6,
-.fast 3 (productValue v165 v132) env32x9,
-.fast 2 (productValue v170 v132) env32x11,
-.fast 2 (productValue v173 v132) env32x13,
+.fast 1 (qA v153 v132) env32x2,
+.fast 1 (qA v124 v132) env32x3,
+.fast 2 (qA v157 v132) env32x5,
+.fast 1 (qA v160 v132) env32x6,
+.fast 3 (qA v165 v132) env32x9,
+.fast 2 (qA v170 v132) env32x11,
+.fast 2 (qA v173 v132) env32x13,
 .known,
-.fast 5 (productValue v117 v148) env32x19,
+.fast 5 (qA v117 v148) env32x19,
 .deep 32057588742379200 81,
 .deep 74801040398884800 64,
-.fast 6 (productValue v144 v148) env32x27,
+.fast 6 (qA v144 v148) env32x27,
 .known,
 .fast 12 v177 env32x41
 ]
 
-theorem cover41 : RangeProof 37 41 v149.n v181.n :=
-  certifiedBlock 37 41 v149 v181.n data41
+theorem cover41 : qG 37 41 v149.n v181.n :=
+  qB 37 41 v149 v181.n data41
 
 private def data43 : List Group := [
 .fast 1 v177 env32x1,
-.fast 1 (productValue v153 v148) env32x2,
-.fast 1 (productValue v124 v148) env32x3,
-.fast 2 (productValue v157 v148) env32x5,
-.fast 1 (productValue v160 v148) env32x6,
-.fast 3 (productValue v165 v148) env32x9,
-.fast 2 (productValue v170 v148) env32x11,
-.fast 2 (productValue v173 v148) env32x13,
+.fast 1 (qA v153 v148) env32x2,
+.fast 1 (qA v124 v148) env32x3,
+.fast 2 (qA v157 v148) env32x5,
+.fast 1 (qA v160 v148) env32x6,
+.fast 3 (qA v165 v148) env32x9,
+.fast 2 (qA v170 v148) env32x11,
+.fast 2 (qA v173 v148) env32x13,
 .known,
-.fast 5 (productValue v117 v180) env32x19,
+.fast 5 (qA v117 v180) env32x19,
 .deep 1314361138437547200 81,
-.fast 7 (productValue v193 v148) env32x27,
+.fast 7 (qA v193 v148) env32x27,
 .known,
-.fast 13 (productValue v119 v180) env32x41,
+.fast 13 (qA v119 v180) env32x41,
 .known
 ]
 
-theorem cover43 : RangeProof 41 43 v181.n v198.n :=
-  certifiedBlock 41 43 v181 v198.n data43
+theorem cover43 : qG 41 43 v181.n v198.n :=
+  qB 41 43 v181 v198.n data43
 
 private def data47 : List Group := [
-.fast 1 (productValue v121 v180) env32x1,
-.fast 2 (productValue v124 v180) env32x3,
-.fast 2 (productValue v202 v180) env32x5,
-.fast 4 (productValue v165 v180) env32x9,
-.fast 4 (productValue v173 v180) env32x13,
+.fast 1 (qA v121 v180) env32x1,
+.fast 2 (qA v124 v180) env32x3,
+.fast 2 (qA v202 v180) env32x5,
+.fast 4 (qA v165 v180) env32x9,
+.fast 4 (qA v173 v180) env32x13,
 .known,
-.fast 5 (productValue v117 v197) env32x19,
-.fast 8 (productValue v193 v180) env32x27,
+.fast 5 (qA v117 v197) env32x19,
+.fast 8 (qA v193 v180) env32x27,
 .known,
-.fast 13 (productValue v119 v197) env32x41,
+.fast 13 (qA v119 v197) env32x41,
 .known,
 .fast 4 v209 env32x59
 ]
 
-theorem cover47 : RangeProof 43 47 v198.n v213.n :=
-  certifiedBlock 43 47 v198 v213.n data47
+theorem cover47 : qG 43 47 v198.n v213.n :=
+  qB 43 47 v198 v213.n data47
 
 private def data49 : List Group := [
 .fast 1 v209 env32x1,
-.fast 2 (productValue v124 v197) env32x3,
-.fast 2 (productValue v202 v197) env32x5,
+.fast 2 (qA v124 v197) env32x3,
+.fast 2 (qA v202 v197) env32x5,
 .fast 1 v216 env32x6
 ]
 
-theorem cover49 : RangeProof 47 49 v213.n v217.n :=
-  certifiedBlock 47 49 v213 v217.n data49
+theorem cover49 : qG 47 49 v213.n v217.n :=
+  qB 47 49 v213 v217.n data49
 
 private def data53 : List Group := [
 .fast 1 v216 env32x1,
-.fast 1 (productValue v220 v197) env32x2,
-.fast 1 (productValue v193 v197) env32x3,
-.fast 2 (productValue v224 v197) env32x5,
+.fast 1 (qA v220 v197) env32x2,
+.fast 1 (qA v193 v197) env32x3,
+.fast 2 (qA v224 v197) env32x5,
 .known,
-.count 1 (productValue v121 v212),
-.fast 2 (productValue v229 v197) env32x9,
+.count 1 (qA v121 v212),
+.fast 2 (qA v229 v197) env32x9,
 .deep 18594267025475980238400 81,
-.fast 1 (productValue v153 v212) env32x11,
+.fast 1 (qA v153 v212) env32x11,
 .known,
 .fast 1 v232 env32x13,
 .count 1 v232,
 .count 1 v232,
 .count 1 v232,
-.count 1 (productValue v237 v197),
+.count 1 (qA v237 v197),
 .deep 37188534050951960476800 128,
-.fast 1 (productValue v240 v212) env32x19,
+.fast 1 (qA v240 v212) env32x19,
 .deep 18594267025475980238400 81,
 .count 1 v242,
 .count 1 v242,
@@ -3958,20 +3958,20 @@ private def data53 : List Group := [
 .count 1 v246
 ]
 
-theorem cover53 : RangeProof 49 53 v217.n v250.n :=
-  certifiedBlock 49 53 v217 v250.n data53
+theorem cover53 : qG 49 53 v217.n v250.n :=
+  qB 49 53 v217 v250.n data53
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data59 : List Group := [
 .fast 1 v246 env32x1,
-.fast 1 (productValue v220 v212) env32x2,
-.fast 1 (productValue v193 v212) env32x3,
-.fast 2 (productValue v224 v212) env32x5,
+.fast 1 (qA v220 v212) env32x2,
+.fast 1 (qA v193 v212) env32x3,
+.fast 2 (qA v224 v212) env32x5,
 .known,
-.fast 3 (productValue v229 v212) env32x9,
-.fast 2 (productValue v255 v212) env32x11,
+.fast 3 (qA v229 v212) env32x9,
+.fast 2 (qA v255 v212) env32x11,
 .known,
 .fast 1 v257 env32x13,
 .count 1 v257,
@@ -3979,7 +3979,7 @@ private def data59 : List Group := [
 .count 1 v258,
 .count 1 v258,
 .deep 1970992304700453905270400 128,
-.fast 1 (productValue v240 v249) env32x19,
+.fast 1 (qA v240 v249) env32x19,
 .deep 985496152350226952635200 81,
 .count 1 v260,
 .count 1 v260,
@@ -4015,22 +4015,22 @@ private def data59 : List Group := [
 .count 1 v264
 ]
 
-theorem cover59 : RangeProof 53 59 v250.n v269.n :=
-  certifiedBlock 53 59 v250 v269.n data59
+theorem cover59 : qG 53 59 v250.n v269.n :=
+  qB 53 59 v250 v269.n data59
 
 private def data61 : List Group := [
 .fast 1 v264 env32x1,
-.fast 1 (productValue v220 v249) env32x2,
-.fast 1 (productValue v193 v249) env32x3,
-.fast 2 (productValue v224 v249) env32x5,
-.fast 1 (productValue v273 v249) env32x6,
-.fast 3 (productValue v229 v249) env32x9,
-.fast 2 (productValue v255 v249) env32x11,
-.fast 2 (productValue v277 v249) env32x13,
+.fast 1 (qA v220 v249) env32x2,
+.fast 1 (qA v193 v249) env32x3,
+.fast 2 (qA v224 v249) env32x5,
+.fast 1 (qA v273 v249) env32x6,
+.fast 3 (qA v229 v249) env32x9,
+.fast 2 (qA v255 v249) env32x11,
+.fast 2 (qA v277 v249) env32x13,
 .count 1 v279,
 .count 1 v279,
 .count 1 v279,
-.fast 3 (productValue v280 v249) env32x19,
+.fast 3 (qA v280 v249) env32x19,
 .deep 58144272988663390205476800 81,
 .count 1 v282,
 .count 1 v282,
@@ -4059,123 +4059,123 @@ private def data61 : List Group := [
 .count 1 v290,
 .count 1 v290,
 .count 1 v290,
-.count 1 (productValue v294 v249),
+.count 1 (qA v294 v249),
 .known
 ]
 
-theorem cover61 : RangeProof 59 61 v269.n v301.n :=
-  certifiedBlock 59 61 v269 v301.n data61
+theorem cover61 : qG 59 61 v269.n v301.n :=
+  qB 59 61 v269 v301.n data61
 
 private def data64 : List Group := [
-.fast 1 (productValue v173 v268) env32x1
+.fast 1 (qA v173 v268) env32x1
 ]
 
-theorem cover64 : RangeProof 61 64 v301.n v303.n :=
-  certifiedBlock 61 64 v301 v303.n data64
+theorem cover64 : qG 61 64 v301.n v303.n :=
+  qB 61 64 v301 v303.n data64
 
 private def data67 : List Group := [
-.fast 1 (productValue v193 v268) env64x1,
-.fast 1 (productValue (productValue v288 v86) v268) env64x2,
-.fast 2 (productValue v229 v268) env64x4,
-.fast 1 (productValue v255 v268) env64x5,
-.fast 3 (productValue v277 v268) env64x8,
-.fast 1 (productValue v280 v268) env64x9,
+.fast 1 (qA v193 v268) env64x1,
+.fast 1 (qA (qA v288 v86) v268) env64x2,
+.fast 2 (qA v229 v268) env64x4,
+.fast 1 (qA v255 v268) env64x5,
+.fast 3 (qA v277 v268) env64x8,
+.fast 1 (qA v280 v268) env64x9,
 .deep 3546800652308466802534084800 81,
-.fast 4 (productValue v283 v268) env64x14,
+.fast 4 (qA v283 v268) zT,
 .known,
-.fast 2 (productValue v160 v300) env64x17,
-.fast 6 (productValue v286 v268) env64x23,
-.fast 6 (productValue v289 v268) env64x29,
+.fast 2 (qA v160 v300) env64x17,
+.fast 6 (qA v286 v268) zF,
+.fast 6 (qA v289 v268) zE,
 .known,
-.fast 5 (productValue v173 v300) env64x35,
-.fast 9 (productValue v316 v268) env64x44,
+.fast 5 (qA v173 v300) env64x35,
+.fast 9 (qA v316 v268) zJ,
 .deep 35468006523084668025340848000 128,
-.fast 14 (productValue v220 v300) env64x59,
+.fast 14 (qA v220 v300) zD,
 .deep 39014807175393134827874932800 121,
 .fast 6 v319 env64x91
 ]
 
-theorem cover67 : RangeProof 64 67 v303.n v321.n :=
-  certifiedBlock 64 67 v303 v321.n data67
+theorem cover67 : qG 64 67 v303.n v321.n :=
+  qB 64 67 v303 v321.n data67
 
 private def data71 : List Group := [
 .fast 1 v319 env64x1,
-.fast 1 (productValue (productValue v201 v236) v300) env64x2,
+.fast 1 (qA (qA v201 v236) v300) env64x2,
 .fast 2 v324 env64x4,
 .fast 4 v325 env64x8,
-.fast 1 (productValue v280 v300) env64x9,
-.fast 5 v327 env64x14,
-.fast 9 v328 env64x23,
-.fast 6 v329 env64x29,
-.fast 15 v330 env64x44,
-.fast 15 v335 env64x59,
+.fast 1 (qA v280 v300) env64x9,
+.fast 5 v327 zT,
+.fast 9 v328 zF,
+.fast 6 v329 zE,
+.fast 15 v330 zJ,
+.fast 15 v335 zD,
 .fast 11 v339 env64x91
 ]
 
-theorem cover71 : RangeProof 67 71 v321.n v342.n :=
-  certifiedBlock 67 71 v321 v342.n data71
+theorem cover71 : qG 67 71 v321.n v342.n :=
+  qB 67 71 v321 v342.n data71
 
 private def data73 : List Group := [
 .fast 1 v339 env64x1,
 .fast 1 v344 env64x2,
-.fast 2 (productValue v324 v320) env64x4,
-.fast 4 (productValue v325 v320) env64x8,
-.fast 3 (productValue v351 v320) env64x11,
-.fast 3 (productValue v327 v320) env64x14,
-.fast 9 (productValue v328 v320) env64x23,
-.fast 6 (productValue v329 v320) env64x29,
-.fast 15 (productValue v330 v320) env64x44,
-.fast 15 (productValue v335 v320) env64x59,
-.fast 13 (productValue v339 v320) env64x91
+.fast 2 (qA v324 v320) env64x4,
+.fast 4 (qA v325 v320) env64x8,
+.fast 3 (qA v351 v320) zU,
+.fast 3 (qA v327 v320) zT,
+.fast 9 (qA v328 v320) zF,
+.fast 6 (qA v329 v320) zE,
+.fast 15 (qA v330 v320) zJ,
+.fast 15 (qA v335 v320) zD,
+.fast 13 (qA v339 v320) env64x91
 ]
 
-theorem cover73 : RangeProof 71 73 v342.n v361.n :=
-  certifiedBlock 71 73 v342 v361.n data73
+theorem cover73 : qG 71 73 v342.n v361.n :=
+  qB 71 73 v342 v361.n data73
 
 private def data79 : List Group := [
-.fast 1 (productValue v363 v320) env64x1,
-.fast 1 (productValue v344 v320) env64x2,
-.fast 2 (productValue v324 v341) env64x4,
-.fast 4 (productValue v368 v320) env64x8,
-.fast 3 (productValue v351 v341) env64x11,
-.fast 3 (productValue v327 v341) env64x14,
-.fast 9 (productValue v328 v341) env64x23,
-.fast 6 (productValue (productValue v294 v300) v341) env64x29,
-.fast 15 (productValue v330 v341) env64x44,
-.fast 15 (productValue v335 v341) env64x59,
-.fast 19 (productValue v339 v341) env64x91
+.fast 1 (qA v363 v320) env64x1,
+.fast 1 (qA v344 v320) env64x2,
+.fast 2 (qA v324 v341) env64x4,
+.fast 4 (qA v368 v320) env64x8,
+.fast 3 (qA v351 v341) zU,
+.fast 3 (qA v327 v341) zT,
+.fast 9 (qA v328 v341) zF,
+.fast 6 (qA (qA v294 v300) v341) zE,
+.fast 15 (qA v330 v341) zJ,
+.fast 15 (qA v335 v341) zD,
+.fast 19 (qA v339 v341) env64x91
 ]
 
-theorem cover79 : RangeProof 73 79 v361.n v380.n :=
-  certifiedBlock 73 79 v361 v380.n data79
+theorem cover79 : qG 73 79 v361.n v380.n :=
+  qB 73 79 v361 v380.n data79
 
 private def data81 : List Group := [
-.fast 1 (productValue v363 v341) env64x1,
-.fast 1 (productValue v344 v341) env64x2
+.fast 1 (qA v363 v341) env64x1,
+.fast 1 (qA v344 v341) env64x2
 ]
 
-theorem cover81 : RangeProof 79 81 v380.n v384.n :=
-  certifiedBlock 79 81 v380 v384.n data81
+theorem cover81 : qG 79 81 v380.n v384.n :=
+  qB 79 81 v380 v384.n data81
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data83 : List Group := [
-.fast 1 (productValue v386 v341) env64x1,
-.fast 1 (productValue v392 v341) env64x2,
-.fast 2 (productValue v327 v360) env64x4,
-.fast 1 (productValue v328 v360) env64x5,
-.fast 3 (productValue v329 v360) env64x8,
-.fast 3 (productValue v330 v360) env64x11,
-.count 1 (productValue (productValue (productValue v390 v236) v300) v360),
-.count 1 (productValue v335 v360),
-.fast 1 v407 env64x14,
+.fast 1 (qA v386 v341) env64x1,
+.fast 1 (qA v392 v341) env64x2,
+.fast 2 (qA v327 v360) env64x4,
+.fast 1 (qA v328 v360) env64x5,
+.fast 3 (qA v329 v360) env64x8,
+.fast 3 (qA v330 v360) zU,
+.count 1 (qA (qA (qA v390 v236) v300) v360),
+.count 1 (qA v335 v360),
+.fast 1 v407 zT,
 .count 1 v407,
 .count 1 v407,
-.fast 7 (productValue v339 v360) env64x23,
+.fast 7 (qA v339 v360) zF,
 .count 1 v409,
 .count 1 v409,
-.fast 4 (productValue v413 v360) env64x29,
+.fast 4 (qA v413 v360) zE,
 .count 1 v417,
 .count 1 v417,
 .count 1 v417,
@@ -4183,14 +4183,14 @@ private def data83 : List Group := [
 .count 1 v422,
 .count 1 v422,
 .count 1 v422,
-.fast 8 v423 env64x44,
+.fast 8 v423 zJ,
 .count 1 v423,
 .count 1 v423,
 .count 1 v423,
 .count 1 v423,
 .count 1 v423,
 .count 1 v423,
-.fast 9 (productValue v427 v360) env64x59,
+.fast 9 (qA v427 v360) zD,
 .count 1 v431,
 .count 1 v431,
 .count 1 v431,
@@ -4207,32 +4207,32 @@ private def data83 : List Group := [
 .fast 10 v432 env64x91
 ]
 
-theorem cover83 : RangeProof 81 83 v384.n v435.n :=
-  certifiedBlock 81 83 v384 v435.n data83
+theorem cover83 : qG 81 83 v384.n v435.n :=
+  qB 81 83 v384 v435.n data83
 
 private def data89 : List Group := [
 .fast 1 v432 env64x1,
-.fast 1 (productValue (productValue (productValue v333 v293) v300) v360) env64x2,
-.fast 2 (productValue v440 v360) env64x4,
-.fast 1 (productValue v328 v379) env64x5,
-.fast 3 (productValue v329 v379) env64x8,
-.fast 3 (productValue v330 v379) env64x11,
+.fast 1 (qA (qA (qA v333 v293) v300) v360) env64x2,
+.fast 2 (qA v440 v360) env64x4,
+.fast 1 (qA v328 v379) env64x5,
+.fast 3 (qA v329 v379) env64x8,
+.fast 3 (qA v330 v379) zU,
 .count 1 v445,
 .count 1 v445,
-.fast 1 v449 env64x14,
+.fast 1 v449 zT,
 .count 1 v449,
-.fast 8 (mulValue v339 v379 128438082648984172330026178330296384000 283115520 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env64x23,
-.fast 6 (productValue v413 v379) env64x29,
+.fast 8 (qK v339 v379 128438082648984172330026178330296384000 283115520 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zF,
+.fast 6 (qA v413 v379) zE,
 .count 1 v452,
 .count 1 v452,
 .count 1 v453,
 .count 1 v453,
 .count 1 v453,
-.fast 10 v454 env64x44,
+.fast 10 v454 zJ,
 .count 1 v454,
 .count 1 v454,
 .count 1 v454,
-.fast 12 (productValue v427 v379) env64x59,
+.fast 12 (qA v427 v379) zD,
 .count 1 v456,
 .count 1 v456,
 .count 1 v456,
@@ -4245,151 +4245,151 @@ private def data89 : List Group := [
 .fast 20 v457 env64x91
 ]
 
-theorem cover89 : RangeProof 83 89 v435.n v460.n :=
-  certifiedBlock 83 89 v435 v460.n data89
+theorem cover89 : qG 83 89 v435.n v460.n :=
+  qB 83 89 v435 v460.n data89
 
 private def data97 : List Group := [
 .fast 1 v457 env64x1,
-.fast 1 (productValue (productValue (productValue v404 v293) v300) v379) env64x2,
-.fast 2 (productValue v440 v379) env64x4,
-.fast 4 (productValue v329 v434) env64x8,
-.fast 3 (productValue v330 v434) env64x11,
-.fast 3 (productValue v448 v379) env64x14,
-.fast 9 (productValue v339 v434) env64x23,
-.fast 6 (productValue v413 v434) env64x29,
+.fast 1 (qA (qA (qA v404 v293) v300) v379) env64x2,
+.fast 2 (qA v440 v379) env64x4,
+.fast 4 (qA v329 v434) env64x8,
+.fast 3 (qA v330 v434) zU,
+.fast 3 (qA v448 v379) zT,
+.fast 9 (qA v339 v434) zF,
+.fast 6 (qA v413 v434) zE,
 .count 1 v470,
 .count 1 v470,
 .count 1 v470,
-.fast 12 (productValue v344 v434) env64x44,
-.fast 15 (productValue v427 v434) env64x59,
+.fast 12 (qA v344 v434) zJ,
+.fast 15 (qA v427 v434) zD,
 .count 1 v473,
 .count 1 v473,
 .count 1 v473,
 .count 1 v473,
 .count 1 v473,
-.fast 32 (productValue v386 v434) env64x109
+.fast 32 (qA v386 v434) zk
 ]
 
-theorem cover97 : RangeProof 89 97 v460.n v477.n :=
-  certifiedBlock 89 97 v460 v477.n data97
+theorem cover97 : qG 89 97 v460.n v477.n :=
+  qB 89 97 v460 v477.n data97
 
 private def data101 : List Group := [
-.fast 2 (productValue v368 v434) env64x2,
-.fast 3 (productValue v480 v434) env64x5,
-.fast 4 (productValue v483 v434) env64x9,
-.fast 5 (productValue v448 v434) env64x14,
-.fast 9 (productValue v339 v459) env64x23,
-.fast 6 (productValue v416 v459) env64x29,
-.fast 15 (productValue v344 v459) env64x44,
-.fast 15 (productValue v430 v459) env64x59,
-.fast 41 (productValue v386 v459) env64x109
+.fast 2 (qA v368 v434) env64x2,
+.fast 3 (qA v480 v434) env64x5,
+.fast 4 (qA v483 v434) env64x9,
+.fast 5 (qA v448 v434) zT,
+.fast 9 (qA v339 v459) zF,
+.fast 6 (qA v416 v459) zE,
+.fast 15 (qA v344 v459) zJ,
+.fast 15 (qA v430 v459) zD,
+.fast 41 (qA v386 v459) zk
 ]
 
-theorem cover101 : RangeProof 97 101 v477.n v493.n :=
-  certifiedBlock 97 101 v477 v493.n data101
+theorem cover101 : qG 97 101 v477.n v493.n :=
+  qB 97 101 v477 v493.n data101
 
 private def data103 : List Group := [
-.fast 2 (productValue v368 v459) env64x2,
-.fast 3 (productValue v480 v459) env64x5,
-.fast 4 (productValue v483 v459) env64x9,
-.fast 5 (productValue v448 v459) env64x14,
-.fast 9 (productValue v502 v459) env64x23,
-.fast 6 (productValue v416 v476) env64x29,
-.fast 15 (productValue v344 v476) env64x44,
-.fast 15 (productValue v430 v476) env64x59,
-.fast 43 (productValue v386 v476) env64x109
+.fast 2 (qA v368 v459) env64x2,
+.fast 3 (qA v480 v459) env64x5,
+.fast 4 (qA v483 v459) env64x9,
+.fast 5 (qA v448 v459) zT,
+.fast 9 (qA v502 v459) zF,
+.fast 6 (qA v416 v476) zE,
+.fast 15 (qA v344 v476) zJ,
+.fast 15 (qA v430 v476) zD,
+.fast 43 (qA v386 v476) zk
 ]
 
-theorem cover103 : RangeProof 101 103 v493.n v510.n :=
-  certifiedBlock 101 103 v493 v510.n data103
+theorem cover103 : qG 101 103 v493.n v510.n :=
+  qB 101 103 v493 v510.n data103
 
 private def data107 : List Group := [
-.fast 2 (productValue v368 v476) env64x2,
-.fast 3 (productValue v513 v476) env64x5,
-.fast 6 (productValue v517 v476) env64x11,
-.fast 12 (productValue v521 v476) env64x23,
-.fast 6 (productValue v525 v476) env64x29,
-.fast 15 (productValue v344 v492) env64x44,
-.fast 15 (productValue v430 v492) env64x59,
-.fast 47 (productValue v386 v492) env64x109
+.fast 2 (qA v368 v476) env64x2,
+.fast 3 (qA v513 v476) env64x5,
+.fast 6 (qA v517 v476) zU,
+.fast 12 (qA v521 v476) zF,
+.fast 6 (qA v525 v476) zE,
+.fast 15 (qA v344 v492) zJ,
+.fast 15 (qA v430 v492) zD,
+.fast 47 (qA v386 v492) zk
 ]
 
-theorem cover107 : RangeProof 103 107 v510.n v532.n :=
-  certifiedBlock 103 107 v510 v532.n data107
+theorem cover107 : qG 103 107 v510.n v532.n :=
+  qB 103 107 v510 v532.n data107
 
 private def data109 : List Group := [
-.fast 2 (productValue v368 v492) env64x2,
-.fast 3 (productValue v513 v492) env64x5,
-.fast 6 (productValue v517 v492) env64x11,
-.fast 12 (productValue v521 v492) env64x23,
-.fast 6 (productValue v525 v492) env64x29,
-.fast 15 (mulValue v539 v492 2054221614063184107682218077003539824552559296000 10192158720 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env64x44,
-.fast 15 (productValue v430 v509) env64x59,
-.fast 49 (productValue v386 v509) env64x109
+.fast 2 (qA v368 v492) env64x2,
+.fast 3 (qA v513 v492) env64x5,
+.fast 6 (qA v517 v492) zU,
+.fast 12 (qA v521 v492) zF,
+.fast 6 (qA v525 v492) zE,
+.fast 15 (qK v539 v492 2054221614063184107682218077003539824552559296000 10192158720 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zJ,
+.fast 15 (qA v430 v509) zD,
+.fast 49 (qA v386 v509) zk
 ]
 
-theorem cover109 : RangeProof 107 109 v532.n v545.n :=
-  certifiedBlock 107 109 v532 v545.n data109
+theorem cover109 : qG 107 109 v532.n v545.n :=
+  qB 107 109 v532 v545.n data109
 
 private def data113 : List Group := [
-.fast 2 (productValue v392 v509) env64x2,
-.fast 3 (productValue v548 v509) env64x5,
-.fast 6 (productValue v517 v509) env64x11,
-.fast 12 (productValue v521 v509) env64x23,
-.fast 6 (productValue v525 v509) env64x29,
-.fast 15 (productValue v539 v509) env64x44,
-.fast 15 (productValue v557 v509) env64x59,
-.fast 50 (productValue v562 v509) env64x109,
+.fast 2 (qA v392 v509) env64x2,
+.fast 3 (qA v548 v509) env64x5,
+.fast 6 (qA v517 v509) zU,
+.fast 12 (qA v521 v509) zF,
+.fast 6 (qA v525 v509) zE,
+.fast 15 (qA v539 v509) zJ,
+.fast 15 (qA v557 v509) zD,
+.fast 50 (qA v562 v509) zk,
 .fast 3 v567 env64x127
 ]
 
-theorem cover113 : RangeProof 109 113 v545.n v570.n :=
-  certifiedBlock 109 113 v545 v570.n data113
+theorem cover113 : qG 109 113 v545.n v570.n :=
+  qB 109 113 v545 v570.n data113
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data121 : List Group := [
 .fast 2 v567 env64x2,
-.fast 3 (productValue v548 v531) env64x5,
-.fast 5 (productValue v517 v531) env64x11
+.fast 3 (qA v548 v531) env64x5,
+.fast 5 (qA v517 v531) zU
 ]
 
-theorem cover121 : RangeProof 113 121 v570.n v575.n :=
-  certifiedBlock 113 121 v570 v575.n data121
+theorem cover121 : qG 113 121 v570.n v575.n :=
+  qB 113 121 v570 v575.n data121
 
 private def data125 : List Group := [
-.fast 2 (productValue v521 v531) env64x2,
-.fast 2 (productValue v579 v531) env64x4
+.fast 2 (qA v521 v531) env64x2,
+.fast 2 (qA v579 v531) env64x4
 ]
 
-theorem cover125 : RangeProof 121 125 v575.n v582.n :=
-  certifiedBlock 121 125 v575 v582.n data125
+theorem cover125 : qG 121 125 v575.n v582.n :=
+  qB 121 125 v575 v582.n data125
 
 private def data127 : List Group := [
-.fast 1 (productValue v562 v531) env64x1,
-.fast 1 (productValue v566 v531) env64x2,
-.fast 2 (productValue v440 v544) env64x4,
-.fast 1 (productValue v513 v544) env64x5,
-.count 1 (productValue v548 v544),
-.fast 2 (productValue (productValue (productValue (productValue v227 v403) v293) v300) v544) env64x8,
-.fast 1 (productValue v483 v544) env64x9,
-.fast 2 v593 env64x11,
+.fast 1 (qA v562 v531) env64x1,
+.fast 1 (qA v566 v531) env64x2,
+.fast 2 (qA v440 v544) env64x4,
+.fast 1 (qA v513 v544) env64x5,
+.count 1 (qA v548 v544),
+.fast 2 (qA (qA (qA (qA v227 v403) v293) v300) v544) env64x8,
+.fast 1 (qA v483 v544) env64x9,
+.fast 2 v593 zU,
 .count 1 v593,
-.count 1 (productValue v596 v544),
-.fast 1 v598 env64x14,
+.count 1 (qA v596 v544),
+.fast 1 v598 zT,
 .count 1 v598,
 .count 1 v598,
 .count 1 v602,
 .count 1 v602,
 .count 1 v602,
-.fast 4 (productValue v521 v544) env64x23,
+.fast 4 (qA v521 v544) zF,
 .count 1 v604,
 .count 1 v604,
 .count 1 v604,
 .count 1 v604,
-.count 1 (productValue (productValue (productValue (productValue v418 v403) v293) v300) v544),
-.fast 1 v612 env64x29,
+.count 1 (qA (qA (qA (qA v418 v403) v293) v300) v544),
+.fast 1 v612 zE,
 .count 1 v612,
 .count 1 v612,
 .count 1 v612,
@@ -4418,7 +4418,7 @@ private def data127 : List Group := [
 .count 1 v614,
 .count 1 v614,
 .count 1 v614,
-.fast 2 v615 env64x59,
+.fast 2 v615 zD,
 .count 1 v615,
 .count 1 v615,
 .count 1 v615,
@@ -4456,7 +4456,7 @@ private def data127 : List Group := [
 .count 1 v628,
 .count 1 v628,
 .count 1 v628,
-.fast 13 v629 env64x109,
+.fast 13 v629 zk,
 .count 1 v629,
 .count 1 v629,
 .count 1 v629,
@@ -4476,167 +4476,167 @@ private def data127 : List Group := [
 .count 1 v633
 ]
 
-theorem cover127 : RangeProof 125 127 v582.n v636.n :=
-  certifiedBlock 125 127 v582 v636.n data127
+theorem cover127 : qG 125 127 v582.n v636.n :=
+  qB 125 127 v582 v636.n data127
 
 private def data128 : List Group := [
 .fast 1 v633 env64x1
 ]
 
-theorem cover128 : RangeProof 127 128 v636.n v637.n :=
-  certifiedBlock 127 128 v636 v637.n data128
+theorem cover128 : qG 127 128 v636.n v637.n :=
+  qB 127 128 v636 v637.n data128
 
 private def data131 : List Group := [
-.fast 1 (productValue v639 v544) env128x1,
-.fast 1 (productValue v480 v569) env128x2,
-.fast 3 (productValue (productValue (productValue (productValue v168 v348) v293) v300) v569) env128x5,
-.fast 3 (productValue v596 v569) env128x8,
-.fast 9 (productValue v521 v569) env128x17,
-.fast 8 (productValue v525 v569) env128x25,
-.fast 13 (productValue v579 v569) env128x38,
-.fast 13 (productValue v557 v569) env128x51,
-.fast 26 (productValue v632 v569) env128x77,
-.fast 26 (productValue v653 v569) env128x103,
-.fast 26 (productValue (productValue (productValue v656 v293) v300) v569) env128x129,
-.fast 1 v663 env128x155
+.fast 1 (qA v639 v544) env128x1,
+.fast 1 (qA v480 v569) qk,
+.fast 3 (qA (qA (qA (qA v168 v348) v293) v300) v569) zN,
+.fast 3 (qA v596 v569) env128x8,
+.fast 9 (qA v521 v569) zQ,
+.fast 8 (qA v525 v569) env128x25,
+.fast 13 (qA v579 v569) env128x38,
+.fast 13 (qA v557 v569) qn,
+.fast 26 (qA v632 v569) qa,
+.fast 26 (qA v653 v569) zX,
+.fast 26 (qA (qA (qA v656 v293) v300) v569) env128x129,
+.fast 1 v663 qR
 ]
 
-theorem cover131 : RangeProof 128 131 v637.n v666.n :=
-  certifiedBlock 128 131 v637 v666.n data131
+theorem cover131 : qG 128 131 v637.n v666.n :=
+  qB 128 131 v637 v666.n data131
 
 private def data137 : List Group := [
 .fast 1 v663 env128x1,
-.fast 2 (productValue v669 v569) env128x3,
-.fast 2 (productValue v672 v569) env128x5,
-.fast 6 (productValue (productValue (productValue v560 v500) v300) v569) env128x11,
-.fast 6 (productValue v678 v569) env128x17,
-.fast 8 (productValue v525 v635) env128x25,
-.fast 13 (productValue v579 v635) env128x38,
-.fast 13 (productValue v683 v569) env128x51,
-.fast 26 (productValue v632 v635) env128x77,
-.fast 26 (productValue v653 v635) env128x103,
-.fast 33 (productValue v639 v635) env128x155
+.fast 2 (qA v669 v569) env128x3,
+.fast 2 (qA v672 v569) zN,
+.fast 6 (qA (qA (qA v560 v500) v300) v569) qo,
+.fast 6 (qA v678 v569) zQ,
+.fast 8 (qA v525 v635) env128x25,
+.fast 13 (qA v579 v635) env128x38,
+.fast 13 (qA v683 v569) qn,
+.fast 26 (qA v632 v635) qa,
+.fast 26 (qA v653 v635) zX,
+.fast 33 (qA v639 v635) qR
 ]
 
-theorem cover137 : RangeProof 131 137 v666.n v690.n :=
-  certifiedBlock 131 137 v666 v690.n data137
+theorem cover137 : qG 131 137 v666.n v690.n :=
+  qB 131 137 v666 v690.n data137
 
 private def data139 : List Group := [
-.fast 1 (productValue v662 v635) env128x1,
-.fast 2 (productValue v669 v635) env128x3,
-.fast 4 (productValue v517 v665) env128x7,
-.fast 10 (productValue v521 v665) env128x17,
-.fast 8 (productValue v525 v665) env128x25,
-.fast 13 (productValue v579 v665) env128x38,
-.fast 13 (productValue v627 v665) env128x51,
-.fast 26 (productValue v632 v665) env128x77,
-.fast 26 (productValue v653 v665) env128x103,
-.fast 35 (productValue v639 v665) env128x155
+.fast 1 (qA v662 v635) env128x1,
+.fast 2 (qA v669 v635) env128x3,
+.fast 4 (qA v517 v665) zp,
+.fast 10 (qA v521 v665) zQ,
+.fast 8 (qA v525 v665) env128x25,
+.fast 13 (qA v579 v665) env128x38,
+.fast 13 (qA v627 v665) qn,
+.fast 26 (qA v632 v665) qa,
+.fast 26 (qA v653 v665) zX,
+.fast 35 (qA v639 v665) qR
 ]
 
-theorem cover139 : RangeProof 137 139 v690.n v703.n :=
-  certifiedBlock 137 139 v690 v703.n data139
+theorem cover139 : qG 137 139 v690.n v703.n :=
+  qB 137 139 v690 v703.n data139
 
 private def data149 : List Group := [
-.fast 2 (productValue v705 v665) env128x2,
-.fast 3 (productValue v672 v665) env128x5,
-.fast 6 (productValue v709 v665) env128x11,
-.fast 9 (productValue v712 v665) env128x20,
-.fast 15 (mulValue v719 v665 617020929774383835965967437375527863876296473493967058821312000 1304596316160 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env128x35,
-.fast 16 (productValue v683 v665) env128x51,
-.fast 26 (productValue v632 v689) env128x77,
-.fast 26 (productValue v653 v689) env128x103,
-.fast 45 (productValue v725 v665) env128x155
+.fast 2 (qA v705 v665) qk,
+.fast 3 (qA v672 v665) zN,
+.fast 6 (qA v709 v665) qo,
+.fast 9 (qA v712 v665) zP,
+.fast 15 (qK v719 v665 617020929774383835965967437375527863876296473493967058821312000 1304596316160 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qe,
+.fast 16 (qA v683 v665) qn,
+.fast 26 (qA v632 v689) qa,
+.fast 26 (qA v653 v689) zX,
+.fast 45 (qA v725 v665) qR
 ]
 
-theorem cover149 : RangeProof 139 149 v703.n v729.n :=
-  certifiedBlock 139 149 v703 v729.n data149
+theorem cover149 : qG 139 149 v703.n v729.n :=
+  qB 139 149 v703 v729.n data149
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data151 : List Group := [
-.fast 2 (productValue v705 v689) env128x2,
-.fast 3 (productValue v672 v689) env128x5,
-.fast 6 (productValue v709 v689) env128x11,
-.fast 9 (productValue v712 v689) env128x20,
-.fast 15 (productValue v719 v689) env128x35,
-.fast 16 (productValue v736 v689) env128x51,
-.fast 26 (productValue v739 v689) env128x77,
-.fast 39 (productValue v566 v702) env128x116,
-.fast 34 (productValue v662 v702) env128x155
+.fast 2 (qA v705 v689) qk,
+.fast 3 (qA v672 v689) zN,
+.fast 6 (qA v709 v689) qo,
+.fast 9 (qA v712 v689) zP,
+.fast 15 (qA v719 v689) qe,
+.fast 16 (qA v736 v689) qn,
+.fast 26 (qA v739 v689) qa,
+.fast 39 (qA v566 v702) zI,
+.fast 34 (qA v662 v702) qR
 ]
 
-theorem cover151 : RangeProof 149 151 v729.n v745.n :=
-  certifiedBlock 149 151 v729 v745.n data151
+theorem cover151 : qG 149 151 v729.n v745.n :=
+  qB 149 151 v729 v745.n data151
 
 private def data157 : List Group := [
-.fast 2 (productValue v705 v702) env128x2,
-.fast 3 (productValue v672 v702) env128x5,
-.fast 6 (productValue v709 v702) env128x11,
-.fast 9 (productValue (mulValue (productValue v446 v717) v300 98293905197685463885348105696320000 74649600 (by decide +kernel) (by decide +kernel) (by decide +kernel)) v702) env128x20,
-.fast 15 (productValue v756 v702) env128x35,
-.fast 16 (productValue v736 v702) env128x51,
-.fast 26 (productValue v739 v702) env128x77,
-.fast 39 (productValue v566 v728) env128x116,
-.fast 39 (productValue v662 v728) env128x155,
-.fast 1 (productValue v705 v728) env128x187
+.fast 2 (qA v705 v702) qk,
+.fast 3 (qA v672 v702) zN,
+.fast 6 (qA v709 v702) qo,
+.fast 9 (qA (qK (qA v446 v717) v300 98293905197685463885348105696320000 74649600 (by decide +kernel) (by decide +kernel) (by decide +kernel)) v702) zP,
+.fast 15 (qA v756 v702) qe,
+.fast 16 (qA v736 v702) qn,
+.fast 26 (qA v739 v702) qa,
+.fast 39 (qA v566 v728) zI,
+.fast 39 (qA v662 v728) qR,
+.fast 1 (qA v705 v728) zi
 ]
 
-theorem cover157 : RangeProof 151 157 v745.n v765.n :=
-  certifiedBlock 151 157 v745 v765.n data157
+theorem cover157 : qG 151 157 v745.n v765.n :=
+  qB 151 157 v745 v765.n data157
 
 private def data163 : List Group := [
-.fast 2 (productValue v767 v702) env128x2,
-.fast 5 (productValue v770 v702) env128x7,
-.fast 10 (productValue v678 v728) env128x17,
-.fast 18 (productValue v719 v728) env128x35,
-.fast 36 (productValue v562 v744) env128x71,
-.fast 45 (productValue v566 v744) env128x116,
-.fast 39 (productValue v778 v728) env128x155,
-.fast 7 v780 env128x187
+.fast 2 (qA v767 v702) qk,
+.fast 5 (qA v770 v702) zp,
+.fast 10 (qA v678 v728) zQ,
+.fast 18 (qA v719 v728) qe,
+.fast 36 (qA v562 v744) env128x71,
+.fast 45 (qA v566 v744) zI,
+.fast 39 (qA v778 v728) qR,
+.fast 7 v780 zi
 ]
 
-theorem cover163 : RangeProof 157 163 v765.n v783.n :=
-  certifiedBlock 157 163 v765 v783.n data163
+theorem cover163 : qG 157 163 v765.n v783.n :=
+  qB 157 163 v765 v783.n data163
 
 private def data167 : List Group := [
-.fast 2 v780 env128x2,
-.fast 5 (productValue v770 v728) env128x7,
-.fast 10 (productValue v678 v744) env128x17,
-.fast 18 (productValue v756 v744) env128x35,
-.fast 36 (productValue (productValue (productValue (productValue v227 v559) v717) v300) v744) env128x71,
-.fast 84 (productValue v725 v744) env128x155,
-.fast 11 (productValue v767 v744) env128x187
+.fast 2 v780 qk,
+.fast 5 (qA v770 v728) zp,
+.fast 10 (qA v678 v744) zQ,
+.fast 18 (qA v756 v744) qe,
+.fast 36 (qA (qA (qA (qA v227 v559) v717) v300) v744) env128x71,
+.fast 84 (qA v725 v744) qR,
+.fast 11 (qA v767 v744) zi
 ]
 
-theorem cover167 : RangeProof 163 167 v783.n v795.n :=
-  certifiedBlock 163 167 v783 v795.n data167
+theorem cover167 : qG 163 167 v783.n v795.n :=
+  qB 163 167 v783 v795.n data167
 
 private def data169 : List Group := [
-.fast 2 (productValue v797 v744) env128x2,
-.fast 5 (productValue v770 v744) env128x7,
-.fast 5 (productValue v678 v764) env128x17
+.fast 2 (qA v797 v744) qk,
+.fast 5 (qA v770 v744) zp,
+.fast 5 (qA v678 v764) zQ
 ]
 
-theorem cover169 : RangeProof 167 169 v795.n v803.n :=
-  certifiedBlock 167 169 v795 v803.n data169
+theorem cover169 : qG 167 169 v795.n v803.n :=
+  qB 167 169 v795 v803.n data169
 
 private def data173 : List Group := [
-.fast 2 (productValue v719 v764) env128x2,
-.fast 3 (productValue v739 v764) env128x5,
-.fast 6 (productValue v807 v764) env128x11,
-.fast 9 (productValue v797 v764) env128x20,
-.fast 15 (productValue v812 v764) env128x35,
-.fast 16 (productValue v770 v764) env128x51,
-.fast 26 (productValue v709 v782) env128x77,
+.fast 2 (qA v719 v764) qk,
+.fast 3 (qA v739 v764) zN,
+.fast 6 (qA v807 v764) qo,
+.fast 9 (qA v797 v764) zP,
+.fast 15 (qA v812 v764) qe,
+.fast 16 (qA v770 v764) qn,
+.fast 26 (qA v709 v782) qa,
 .count 1 v821,
 .count 1 v821,
 .count 1 v821,
 .count 1 v821,
-.fast 22 (productValue v823 v782) env128x103,
-.fast 26 (productValue v712 v782) env128x129,
-.fast 26 (productValue v827 v782) env128x155,
+.fast 22 (qA v823 v782) zX,
+.fast 26 (qA v712 v782) env128x129,
+.fast 26 (qA v827 v782) qR,
 .count 1 v833,
 .count 1 v833,
 .count 1 v833,
@@ -4644,496 +4644,496 @@ private def data173 : List Group := [
 .count 1 v833,
 .count 1 v833,
 .count 1 v833,
-.fast 10 v834 env128x187
+.fast 10 v834 zi
 ]
 
-theorem cover173 : RangeProof 169 173 v803.n v837.n :=
-  certifiedBlock 169 173 v803 v837.n data173
+theorem cover173 : qG 169 173 v803.n v837.n :=
+  qB 169 173 v803 v837.n data173
 
 private def data179 : List Group := [
-.fast 2 v834 env128x2,
-.fast 3 (productValue v739 v782) env128x5,
-.fast 6 (productValue v807 v782) env128x11,
-.fast 9 (mulValue v797 v782 81183352519859280272488847994608368743300839807701455550206340472074921728000 116891829927936 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env128x20,
-.fast 15 (productValue v812 v782) env128x35,
-.fast 16 (productValue v770 v782) env128x51,
-.fast 26 (productValue v709 v794) env128x77,
-.count 1 (productValue v820 v794),
-.fast 25 (productValue v823 v794) env128x103,
-.fast 26 (productValue v712 v794) env128x129,
-.fast 26 (productValue v827 v794) env128x155,
-.count 1 (productValue v832 v794),
-.fast 22 v849 env128x187
+.fast 2 v834 qk,
+.fast 3 (qA v739 v782) zN,
+.fast 6 (qA v807 v782) qo,
+.fast 9 (qK v797 v782 81183352519859280272488847994608368743300839807701455550206340472074921728000 116891829927936 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zP,
+.fast 15 (qA v812 v782) qe,
+.fast 16 (qA v770 v782) qn,
+.fast 26 (qA v709 v794) qa,
+.count 1 (qA v820 v794),
+.fast 25 (qA v823 v794) zX,
+.fast 26 (qA v712 v794) env128x129,
+.fast 26 (qA v827 v794) qR,
+.count 1 (qA v832 v794),
+.fast 22 v849 zi
 ]
 
-theorem cover179 : RangeProof 173 179 v837.n v852.n :=
-  certifiedBlock 173 179 v837 v852.n data179
+theorem cover179 : qG 173 179 v837.n v852.n :=
+  qB 173 179 v837 v852.n data179
 
 private def data181 : List Group := [
-.fast 2 v849 env128x2,
-.fast 3 (productValue v739 v794) env128x5,
-.fast 6 (productValue v807 v794) env128x11,
-.fast 9 (productValue v797 v794) env128x20,
-.fast 15 (productValue v812 v794) env128x35,
-.fast 16 (productValue v860 v794) env128x51,
-.fast 26 (productValue v709 v836) env128x77,
-.fast 26 (productValue v823 v836) env128x103,
-.fast 52 (mulValue v869 v794 129927190428658123136095693811371143476257719042242204486809397397183239315520000 313103115878400 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env128x155,
-.fast 25 v871 env128x187
+.fast 2 v849 qk,
+.fast 3 (qA v739 v794) zN,
+.fast 6 (qA v807 v794) qo,
+.fast 9 (qA v797 v794) zP,
+.fast 15 (qA v812 v794) qe,
+.fast 16 (qA v860 v794) qn,
+.fast 26 (qA v709 v836) qa,
+.fast 26 (qA v823 v836) zX,
+.fast 52 (qK v869 v794 129927190428658123136095693811371143476257719042242204486809397397183239315520000 313103115878400 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qR,
+.fast 25 v871 zi
 ]
 
-theorem cover181 : RangeProof 179 181 v852.n v874.n :=
-  certifiedBlock 179 181 v852 v874.n data181
+theorem cover181 : qG 179 181 v852.n v874.n :=
+  qB 179 181 v852 v874.n data181
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data191 : List Group := [
-.fast 2 v871 env128x2,
-.fast 3 (productValue v739 v836) env128x5,
-.fast 6 (productValue v807 v836) env128x11,
-.fast 9 (productValue v797 v836) env128x20,
-.fast 15 (productValue v879 v836) env128x35,
-.fast 16 (productValue v860 v836) env128x51,
-.fast 26 (productValue v884 v836) env128x77,
-.fast 39 (productValue v888 v836) env128x116,
-.fast 39 (productValue v891 v836) env128x155,
-.fast 35 (productValue v719 v851) env128x219
+.fast 2 v871 qk,
+.fast 3 (qA v739 v836) zN,
+.fast 6 (qA v807 v836) qo,
+.fast 9 (qA v797 v836) zP,
+.fast 15 (qA v879 v836) qe,
+.fast 16 (qA v860 v836) qn,
+.fast 26 (qA v884 v836) qa,
+.fast 39 (qA v888 v836) zI,
+.fast 39 (qA v891 v836) qR,
+.fast 35 (qA v719 v851) env128x219
 ]
 
-theorem cover191 : RangeProof 181 191 v874.n v896.n :=
-  certifiedBlock 181 191 v874 v896.n data191
+theorem cover191 : qG 181 191 v874.n v896.n :=
+  qB 181 191 v874 v896.n data191
 
 private def data193 : List Group := [
-.fast 2 (productValue v756 v851) env128x2,
-.fast 3 (productValue v739 v851) env128x5,
-.fast 6 (productValue v778 v851) env128x11,
-.fast 12 (productValue (productValue (productValue v660 v717) v300) v851) env128x23,
-.fast 28 (productValue v770 v851) env128x51,
-.fast 26 (productValue v884 v851) env128x77,
-.fast 39 (productValue v888 v851) env128x116,
-.fast 39 (productValue v827 v873) env128x155,
-.fast 37 (productValue v910 v851) env128x219
+.fast 2 (qA v756 v851) qk,
+.fast 3 (qA v739 v851) zN,
+.fast 6 (qA v778 v851) qo,
+.fast 12 (qA (qA (qA v660 v717) v300) v851) env128x23,
+.fast 28 (qA v770 v851) qn,
+.fast 26 (qA v884 v851) qa,
+.fast 39 (qA v888 v851) zI,
+.fast 39 (qA v827 v873) qR,
+.fast 37 (qA v910 v851) env128x219
 ]
 
-theorem cover193 : RangeProof 191 193 v896.n v914.n :=
-  certifiedBlock 191 193 v896 v914.n data193
+theorem cover193 : qG 191 193 v896.n v914.n :=
+  qB 191 193 v896 v914.n data193
 
 private def data197 : List Group := [
-.fast 2 (productValue v916 v851) env128x2,
-.fast 5 (productValue v919 v851) env128x7,
-.fast 10 (productValue v767 v873) env128x17,
-.fast 18 (productValue v879 v873) env128x35,
-.fast 36 (productValue v925 v873) env128x71,
-.fast 45 (productValue v888 v873) env128x116,
-.fast 39 (productValue v827 v895) env128x155,
-.fast 41 (productValue v933 v873) env128x219
+.fast 2 (qA v916 v851) qk,
+.fast 5 (qA v919 v851) zp,
+.fast 10 (qA v767 v873) zQ,
+.fast 18 (qA v879 v873) qe,
+.fast 36 (qA v925 v873) env128x71,
+.fast 45 (qA v888 v873) zI,
+.fast 39 (qA v827 v895) qR,
+.fast 41 (qA v933 v873) env128x219
 ]
 
-theorem cover197 : RangeProof 193 197 v914.n v937.n :=
-  certifiedBlock 193 197 v914 v937.n data197
+theorem cover197 : qG 193 197 v914.n v937.n :=
+  qB 193 197 v914 v937.n data197
 
 private def data199 : List Group := [
-.fast 2 (productValue v916 v873) env128x2,
-.fast 5 (productValue v919 v873) env128x7,
-.fast 10 (productValue v767 v895) env128x17,
-.fast 18 (productValue v879 v895) env128x35,
-.fast 36 (productValue v925 v895) env128x71,
-.fast 45 (productValue v888 v895) env128x116,
-.fast 39 (productValue v827 v913) env128x155,
-.fast 43 (productValue v933 v895) env128x219
+.fast 2 (qA v916 v873) qk,
+.fast 5 (qA v919 v873) zp,
+.fast 10 (qA v767 v895) zQ,
+.fast 18 (qA v879 v895) qe,
+.fast 36 (qA v925 v895) env128x71,
+.fast 45 (qA v888 v895) zI,
+.fast 39 (qA v827 v913) qR,
+.fast 43 (qA v933 v895) env128x219
 ]
 
-theorem cover199 : RangeProof 197 199 v937.n v948.n :=
-  certifiedBlock 197 199 v937 v948.n data199
+theorem cover199 : qG 197 199 v937.n v948.n :=
+  qB 197 199 v937 v948.n data199
 
 private def data211 : List Group := [
-.fast 2 (productValue v950 v895) env128x2,
-.fast 5 (productValue v919 v895) env128x7,
-.fast 10 (productValue v767 v913) env128x17,
-.fast 18 (productValue v879 v913) env128x35,
-.fast 36 (productValue v925 v913) env128x71,
-.fast 45 (productValue v888 v913) env128x116,
-.fast 39 (productValue v827 v936) env128x155,
-.fast 55 (productValue v933 v913) env128x219
+.fast 2 (qA v950 v895) qk,
+.fast 5 (qA v919 v895) zp,
+.fast 10 (qA v767 v913) zQ,
+.fast 18 (qA v879 v913) qe,
+.fast 36 (qA v925 v913) env128x71,
+.fast 45 (qA v888 v913) zI,
+.fast 39 (qA v827 v936) qR,
+.fast 55 (qA v933 v913) env128x219
 ]
 
-theorem cover211 : RangeProof 199 211 v948.n v961.n :=
-  certifiedBlock 199 211 v948 v961.n data211
+theorem cover211 : qG 199 211 v948.n v961.n :=
+  qB 199 211 v948 v961.n data211
 
 private def data223 : List Group := [
-.fast 2 (productValue v950 v913) env128x2,
-.fast 5 (productValue v919 v913) env128x7,
-.fast 13 (productValue v797 v936) env128x20,
-.fast 31 (productValue v770 v936) env128x51,
-.fast 26 (productValue v884 v936) env128x77,
-.fast 78 (productValue v969 v936) env128x155,
-.fast 67 (productValue v916 v936) env128x251
+.fast 2 (qA v950 v913) qk,
+.fast 5 (qA v919 v913) zp,
+.fast 13 (qA v797 v936) zP,
+.fast 31 (qA v770 v936) qn,
+.fast 26 (qA v884 v936) qa,
+.fast 78 (qA v969 v936) qR,
+.fast 67 (qA v916 v936) zW
 ]
 
-theorem cover223 : RangeProof 211 223 v961.n v974.n :=
-  certifiedBlock 211 223 v961 v974.n data223
+theorem cover223 : qG 211 223 v961.n v974.n :=
+  qB 211 223 v961 v974.n data223
 
 private def data227 : List Group := [
-.fast 3 (productValue v976 v936) env128x3,
-.fast 8 (productValue v979 v936) env128x11,
-.fast 24 (productValue v812 v947) env128x35,
-.fast 42 (productValue v884 v947) env128x77,
-.fast 78 (productValue v969 v947) env128x155,
-.fast 71 (productValue v916 v947) env128x251
+.fast 3 (qA v976 v936) env128x3,
+.fast 8 (qA v979 v936) qo,
+.fast 24 (qA v812 v947) qe,
+.fast 42 (qA v884 v947) qa,
+.fast 78 (qA v969 v947) qR,
+.fast 71 (qA v916 v947) zW
 ]
 
-theorem cover227 : RangeProof 223 227 v974.n v987.n :=
-  certifiedBlock 223 227 v974 v987.n data227
+theorem cover227 : qG 223 227 v974.n v987.n :=
+  qB 223 227 v974 v987.n data227
 
 private def data229 : List Group := [
-.fast 3 (productValue v976 v947) env128x3,
-.fast 8 (productValue v979 v947) env128x11,
-.fast 24 (productValue v991 v947) env128x35,
-.fast 42 (productValue v884 v960) env128x77,
-.fast 78 (productValue v891 v960) env128x155,
-.fast 73 (productValue v950 v960) env128x251
+.fast 3 (qA v976 v947) env128x3,
+.fast 8 (qA v979 v947) qo,
+.fast 24 (qA v991 v947) qe,
+.fast 42 (qA v884 v960) qa,
+.fast 78 (qA v891 v960) qR,
+.fast 73 (qA v950 v960) zW
 ]
 
-theorem cover229 : RangeProof 227 229 v987.n v998.n :=
-  certifiedBlock 227 229 v987 v998.n data229
+theorem cover229 : qG 227 229 v987.n v998.n :=
+  qB 227 229 v987 v998.n data229
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data233 : List Group := [
-.fast 3 (productValue v1000 v960) env128x3,
-.fast 8 (productValue v979 v960) env128x11,
-.fast 24 (productValue v1004 v960) env128x35,
-.fast 42 (productValue v884 v973) env128x77,
-.fast 78 (productValue v891 v973) env128x155,
-.fast 77 (productValue v950 v973) env128x251
+.fast 3 (qA v1000 v960) env128x3,
+.fast 8 (qA v979 v960) qo,
+.fast 24 (qA v1004 v960) qe,
+.fast 42 (qA v884 v973) qa,
+.fast 78 (qA v891 v973) qR,
+.fast 77 (qA v950 v973) zW
 ]
 
-theorem cover233 : RangeProof 229 233 v998.n v1011.n :=
-  certifiedBlock 229 233 v998 v1011.n data233
+theorem cover233 : qG 229 233 v998.n v1011.n :=
+  qB 229 233 v998 v1011.n data233
 
 private def data239 : List Group := [
-.fast 3 (productValue v1000 v973) env128x3,
-.fast 8 (productValue v979 v973) env128x11,
-.fast 24 (productValue v1004 v973) env128x35,
-.fast 42 (productValue v884 v986) env128x77,
-.fast 78 (productValue v891 v986) env128x155,
-.fast 83 (productValue v950 v986) env128x251
+.fast 3 (qA v1000 v973) env128x3,
+.fast 8 (qA v979 v973) qo,
+.fast 24 (qA v1004 v973) qe,
+.fast 42 (qA v884 v986) qa,
+.fast 78 (qA v891 v986) qR,
+.fast 83 (qA v950 v986) zW
 ]
 
-theorem cover239 : RangeProof 233 239 v1011.n v1020.n :=
-  certifiedBlock 233 239 v1011 v1020.n data239
+theorem cover239 : qG 233 239 v1011.n v1020.n :=
+  qB 233 239 v1011 v1020.n data239
 
 private def data241 : List Group := [
-.fast 5 (productValue v1022 v986) env128x5,
-.fast 15 (productValue v1025 v986) env128x20,
-.fast 31 (productValue (productValue v1028 v300) v986) env128x51,
-.fast 65 (productValue v888 v997) env128x116,
-.fast 124 (productValue v916 v997) env128x251
+.fast 5 (qA v1022 v986) zN,
+.fast 15 (qA v1025 v986) zP,
+.fast 31 (qA (qA v1028 v300) v986) qn,
+.fast 65 (qA v888 v997) zI,
+.fast 124 (qA v916 v997) zW
 ]
 
-theorem cover241 : RangeProof 239 241 v1020.n v1035.n :=
-  certifiedBlock 239 241 v1020 v1035.n data241
+theorem cover241 : qG 239 241 v1020.n v1035.n :=
+  qB 239 241 v1020 v1035.n data241
 
 private def data243 : List Group := [
-.fast 2 (productValue v1022 v997) env128x2
+.fast 2 (qA v1022 v997) qk
 ]
 
-theorem cover243 : RangeProof 241 243 v1035.n v1037.n :=
-  certifiedBlock 241 243 v1035 v1037.n data243
+theorem cover243 : qG 241 243 v1035.n v1037.n :=
+  qB 241 243 v1035 v1037.n data243
 
 private def data251 : List Group := [
-.fast 3 (productValue v979 v997) env128x3,
-.fast 8 (productValue (productValue v1042 v300) v997) env128x11,
-.fast 12 (productValue v884 v1010) env128x23,
-.fast 28 (productValue v891 v1010) env128x51,
-.fast 26 (productValue v1051 v1010) env128x77,
-.fast 78 (productValue v1022 v1010) env128x155,
-.fast 95 (productValue (productValue (productValue v886 v1049) v300) v1010) env128x251
+.fast 3 (qA v979 v997) env128x3,
+.fast 8 (qA (qA v1042 v300) v997) qo,
+.fast 12 (qA v884 v1010) env128x23,
+.fast 28 (qA v891 v1010) qn,
+.fast 26 (qA v1051 v1010) qa,
+.fast 78 (qA v1022 v1010) qR,
+.fast 95 (qA (qA (qA v886 v1049) v300) v1010) zW
 ]
 
-theorem cover251 : RangeProof 243 251 v1037.n v1059.n :=
-  certifiedBlock 243 251 v1037 v1059.n data251
+theorem cover251 : qG 243 251 v1037.n v1059.n :=
+  qB 243 251 v1037 v1059.n data251
 
 private def data256 : List Group := [
-.fast 1 (productValue v979 v1010) env128x1
+.fast 1 (qA v979 v1010) env128x1
 ]
 
-theorem cover256 : RangeProof 251 256 v1059.n v1061.n :=
-  certifiedBlock 251 256 v1059 v1061.n data256
+theorem cover256 : qG 251 256 v1059.n v1061.n :=
+  qB 251 256 v1059 v1061.n data256
 
 private def data257 : List Group := [
-.fast 3 (productValue v1025 v1010) env256x3,
-.fast 8 (productValue v1067 v1010) env256x11,
-.fast 16 (productValue v891 v1019) env256x27,
-.fast 40 (productValue v976 v1019) env256x67,
-.fast 72 (productValue v919 v1019) env256x139,
-.fast 98 (productValue v979 v1019) env256x237,
+.fast 3 (qA v1025 v1010) qW,
+.fast 8 (qA v1067 v1010) zB,
+.fast 16 (qA v891 v1019) qS,
+.fast 40 (qA v976 v1019) qd,
+.fast 72 (qA v919 v1019) qh,
+.fast 98 (qA v979 v1019) qQ,
 .fast 19 v1073 env256x269
 ]
 
-theorem cover257 : RangeProof 256 257 v1061.n v1076.n :=
-  certifiedBlock 256 257 v1061 v1076.n data257
+theorem cover257 : qG 256 257 v1061.n v1076.n :=
+  qB 256 257 v1061 v1076.n data257
 
 private def data263 : List Group := [
-.fast 3 v1073 env256x3,
-.fast 8 (productValue v1067 v1019) env256x11,
-.fast 22 (productValue v1082 v1019) env256x33,
-.fast 50 (productValue v1022 v1034) env256x83,
-.fast 120 (productValue v1086 v1034) env256x203,
-.fast 59 (productValue v1025 v1034) env256x269
+.fast 3 v1073 qW,
+.fast 8 (qA v1067 v1019) zB,
+.fast 22 (qA v1082 v1019) env256x33,
+.fast 50 (qA v1022 v1034) zK,
+.fast 120 (qA v1086 v1034) qM,
+.fast 59 (qA v1025 v1034) env256x269
 ]
 
-theorem cover263 : RangeProof 257 263 v1076.n v1091.n :=
-  certifiedBlock 257 263 v1076 v1091.n data263
+theorem cover263 : qG 257 263 v1076.n v1091.n :=
+  qB 257 263 v1076 v1091.n data263
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data269 : List Group := [
-.fast 3 (productValue v1096 v1034) env256x3,
-.fast 10 (productValue v1100 v1034) env256x13,
-.fast 28 (productValue v910 v1058) env256x41,
-.fast 42 (productValue (productValue (productValue v754 v867) v300) v1058) env256x83,
-.fast 120 (productValue v1086 v1058) env256x203,
-.fast 65 (productValue v1025 v1058) env256x269
+.fast 3 (qA v1096 v1034) qW,
+.fast 10 (qA v1100 v1034) qw,
+.fast 28 (qA v910 v1058) zA,
+.fast 42 (qA (qA (qA v754 v867) v300) v1058) zK,
+.fast 120 (qA v1086 v1058) qM,
+.fast 65 (qA v1025 v1058) env256x269
 ]
 
-theorem cover269 : RangeProof 263 269 v1091.n v1110.n :=
-  certifiedBlock 263 269 v1091 v1110.n data269
+theorem cover269 : qG 263 269 v1091.n v1110.n :=
+  qB 263 269 v1091 v1110.n data269
 
 private def data271 : List Group := [
-.fast 3 (productValue v1113 v1058) env256x3,
-.fast 10 (productValue v1116 v1058) env256x13,
-.fast 28 (productValue v1119 v1058) env256x41,
-.fast 60 (productValue v1121 v1058) env256x101,
-.fast 136 (productValue v979 v1075) env256x237,
-.fast 33 (productValue v1096 v1075) env256x301
+.fast 3 (qA v1113 v1058) qW,
+.fast 10 (qA v1116 v1058) qw,
+.fast 28 (qA v1119 v1058) zA,
+.fast 60 (qA v1121 v1058) qc,
+.fast 136 (qA v979 v1075) qQ,
+.fast 33 (qA v1096 v1075) env256x301
 ]
 
-theorem cover271 : RangeProof 269 271 v1110.n v1127.n :=
-  certifiedBlock 269 271 v1110 v1127.n data271
+theorem cover271 : qG 269 271 v1110.n v1127.n :=
+  qB 269 271 v1110 v1127.n data271
 
 private def data277 : List Group := [
-.fast 5 (productValue v991 v1075) env256x5,
-.fast 15 (productValue v1130 v1075) env256x20,
-.fast 47 (productValue v1051 v1090) env256x67,
-.fast 136 (productValue v1086 v1090) env256x203,
-.fast 73 (productValue v1025 v1090) env256x301
+.fast 5 (qA v991 v1075) qj,
+.fast 15 (qA v1130 v1075) za,
+.fast 47 (qA v1051 v1090) qd,
+.fast 136 (qA v1086 v1090) qM,
+.fast 73 (qA v1025 v1090) env256x301
 ]
 
-theorem cover277 : RangeProof 271 277 v1127.n v1137.n :=
-  certifiedBlock 271 277 v1127 v1137.n data277
+theorem cover277 : qG 271 277 v1127.n v1137.n :=
+  qB 271 277 v1127 v1137.n data277
 
 private def data281 : List Group := [
-.fast 5 (productValue v991 v1090) env256x5,
-.fast 15 (productValue v1130 v1090) env256x20,
-.fast 47 (mulValue v976 v1109 472980662802962096557714374684864249070457494930530716674048875638746753264501907775722489643676411755628528088438045760000 95757787076965171200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x67,
-.fast 136 (productValue v1086 v1109) env256x203,
-.fast 77 (productValue v1025 v1109) env256x301
+.fast 5 (qA v991 v1090) qj,
+.fast 15 (qA v1130 v1090) za,
+.fast 47 (qK v976 v1109 472980662802962096557714374684864249070457494930530716674048875638746753264501907775722489643676411755628528088438045760000 95757787076965171200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qd,
+.fast 136 (qA v1086 v1109) qM,
+.fast 77 (qA v1025 v1109) env256x301
 ]
 
-theorem cover281 : RangeProof 277 281 v1137.n v1145.n :=
-  certifiedBlock 277 281 v1137 v1145.n data281
+theorem cover281 : qG 277 281 v1137.n v1145.n :=
+  qB 277 281 v1137 v1145.n data281
 
 private def data283 : List Group := [
-.fast 5 (productValue v991 v1109) env256x5,
-.fast 15 (productValue (productValue v1148 v300) v1109) env256x20,
-.fast 47 (productValue v976 v1126) env256x67,
-.fast 136 (productValue v1086 v1126) env256x203,
-.fast 79 (productValue v1096 v1126) env256x301
+.fast 5 (qA v991 v1109) qj,
+.fast 15 (qA (qA v1148 v300) v1109) za,
+.fast 47 (qA v976 v1126) qd,
+.fast 136 (qA v1086 v1126) qM,
+.fast 79 (qA v1096 v1126) env256x301
 ]
 
-theorem cover283 : RangeProof 281 283 v1145.n v1156.n :=
-  certifiedBlock 281 283 v1145 v1156.n data283
+theorem cover283 : qG 281 283 v1145.n v1156.n :=
+  qB 281 283 v1145 v1156.n data283
 
 private def data289 : List Group := [
-.fast 5 (productValue v1004 v1126) env256x5,
-.fast 11 (productValue (productValue v1159 v300) v1126) env256x16
+.fast 5 (qA v1004 v1126) qj,
+.fast 11 (qA (qA v1159 v300) v1126) env256x16
 ]
 
-theorem cover289 : RangeProof 283 289 v1156.n v1162.n :=
-  certifiedBlock 283 289 v1156 v1162.n data289
+theorem cover289 : qG 283 289 v1156.n v1162.n :=
+  qB 283 289 v1156 v1162.n data289
 
 private def data293 : List Group := [
-.fast 3 (productValue v1163 v1126) env256x3,
-.fast 8 (productValue v1086 v1136) env256x11,
-.fast 16 (productValue v1096 v1136) env256x27,
-.fast 40 (productValue v1170 v1136) env256x67,
-.fast 72 (productValue v1172 v1136) env256x139,
-.fast 98 (productValue v1082 v1136) env256x237,
-.fast 55 (productValue v1176 v1136) env256x301
+.fast 3 (qA v1163 v1126) qW,
+.fast 8 (qA v1086 v1136) zB,
+.fast 16 (qA v1096 v1136) qS,
+.fast 40 (qA v1170 v1136) qd,
+.fast 72 (qA v1172 v1136) qh,
+.fast 98 (qA v1082 v1136) qQ,
+.fast 55 (qA v1176 v1136) env256x301
 ]
 
-theorem cover293 : RangeProof 289 293 v1162.n v1180.n :=
-  certifiedBlock 289 293 v1162 v1180.n data293
+theorem cover293 : qG 289 293 v1162.n v1180.n :=
+  qB 289 293 v1162 v1180.n data293
 
 private def data307 : List Group := [
-.fast 3 (productValue v1163 v1136) env256x3,
-.fast 8 (productValue v1086 v1144) env256x11,
-.fast 16 (productValue v1096 v1144) env256x27,
-.fast 40 (productValue v1170 v1144) env256x67,
-.fast 72 (productValue v1172 v1144) env256x139,
-.fast 98 (productValue v1082 v1144) env256x237,
-.fast 69 (productValue v1176 v1144) env256x333
+.fast 3 (qA v1163 v1136) qW,
+.fast 8 (qA v1086 v1144) zB,
+.fast 16 (qA v1096 v1144) qS,
+.fast 40 (qA v1170 v1144) qd,
+.fast 72 (qA v1172 v1144) qh,
+.fast 98 (qA v1082 v1144) qQ,
+.fast 69 (qA v1176 v1144) env256x333
 ]
 
-theorem cover307 : RangeProof 293 307 v1180.n v1190.n :=
-  certifiedBlock 293 307 v1180 v1190.n data307
+theorem cover307 : qG 293 307 v1180.n v1190.n :=
+  qB 293 307 v1180 v1190.n data307
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data311 : List Group := [
-.fast 3 (productValue (productValue v1191 v300) v1144) env256x3,
-.fast 8 (productValue (productValue v1066 v1081) v1144) env256x11,
-.fast 16 (productValue v1113 v1155) env256x27,
-.fast 40 (productValue v1170 v1155) env256x67,
-.fast 100 (productValue v1130 v1155) env256x167,
-.fast 143 (productValue v1119 v1155) env256x333
+.fast 3 (qA (qA v1191 v300) v1144) qW,
+.fast 8 (qA (qA v1066 v1081) v1144) zB,
+.fast 16 (qA v1113 v1155) qS,
+.fast 40 (qA v1170 v1155) qd,
+.fast 100 (qA v1130 v1155) zH,
+.fast 143 (qA v1119 v1155) env256x333
 ]
 
-theorem cover311 : RangeProof 307 311 v1190.n v1202.n :=
-  certifiedBlock 307 311 v1190 v1202.n data311
+theorem cover311 : qG 307 311 v1190.n v1202.n :=
+  qB 307 311 v1190 v1202.n data311
 
 private def data313 : List Group := [
-.fast 3 (productValue v976 v1179) env256x3,
-.fast 10 (productValue v979 v1179) env256x13,
-.fast 28 (productValue v1004 v1179) env256x41,
-.fast 60 (productValue v1100 v1179) env256x101,
-.fast 102 (productValue v1208 v1179) env256x203,
-.fast 109 (productValue v1176 v1179) env256x333
+.fast 3 (qA v976 v1179) qW,
+.fast 10 (qA v979 v1179) qw,
+.fast 28 (qA v1004 v1179) zA,
+.fast 60 (qA v1100 v1179) qc,
+.fast 102 (qA v1208 v1179) qM,
+.fast 109 (qA v1176 v1179) env256x333
 ]
 
-theorem cover313 : RangeProof 311 313 v1202.n v1213.n :=
-  certifiedBlock 311 313 v1202 v1213.n data313
+theorem cover313 : qG 311 313 v1202.n v1213.n :=
+  qB 311 313 v1202 v1213.n data313
 
 private def data317 : List Group := [
-.fast 3 (productValue v976 v1189) env256x3,
-.fast 10 (productValue v979 v1189) env256x13,
-.fast 28 (productValue v1004 v1189) env256x41,
-.fast 77 (productValue v1116 v1189) env256x118,
-.fast 119 (productValue v1082 v1189) env256x237,
-.fast 79 (productValue v1163 v1189) env256x333
+.fast 3 (qA v976 v1189) qW,
+.fast 10 (qA v979 v1189) qw,
+.fast 28 (qA v1004 v1189) zA,
+.fast 77 (qA v1116 v1189) qm,
+.fast 119 (qA v1082 v1189) qQ,
+.fast 79 (qA v1163 v1189) env256x333
 ]
 
-theorem cover317 : RangeProof 313 317 v1213.n v1222.n :=
-  certifiedBlock 313 317 v1213 v1222.n data317
+theorem cover317 : qG 313 317 v1213.n v1222.n :=
+  qB 313 317 v1213 v1222.n data317
 
 private def data331 : List Group := [
-.fast 4 (productValue (productValue v1224 v300) v1189) env256x4,
-.fast 9 (mulValue (productValue (productValue v1227 v867) v1081) v1189 412455616288739075783223811927910117215936536296971435451527756809704684893677301385784773481370117761722016517835741955462764054839011840000 14938214784006566707200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x13,
-.fast 28 (productValue v1004 v1201) env256x41,
-.fast 77 (productValue v1116 v1201) env256x118,
-.fast 119 (productValue v1082 v1201) env256x237,
-.fast 93 (productValue v1163 v1201) env256x333
+.fast 4 (qA (qA v1224 v300) v1189) env256x4,
+.fast 9 (qK (qA (qA v1227 v867) v1081) v1189 412455616288739075783223811927910117215936536296971435451527756809704684893677301385784773481370117761722016517835741955462764054839011840000 14938214784006566707200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qw,
+.fast 28 (qA v1004 v1201) zA,
+.fast 77 (qA v1116 v1201) qm,
+.fast 119 (qA v1082 v1201) qQ,
+.fast 93 (qA v1163 v1201) env256x333
 ]
 
-theorem cover331 : RangeProof 317 331 v1222.n v1237.n :=
-  certifiedBlock 317 331 v1222 v1237.n data331
+theorem cover331 : qG 317 331 v1222.n v1237.n :=
+  qB 317 331 v1222 v1237.n data331
 
 private def data337 : List Group := [
-.fast 5 (productValue v1238 v1201) env256x5,
-.fast 15 (productValue v1240 v1212) env256x20,
-.fast 47 (productValue v1170 v1212) env256x67,
-.fast 100 (productValue v1130 v1212) env256x167,
-.fast 169 (productValue v1176 v1212) env256x367
+.fast 5 (qA v1238 v1201) qj,
+.fast 15 (qA v1240 v1212) za,
+.fast 47 (qA v1170 v1212) qd,
+.fast 100 (qA v1130 v1212) zH,
+.fast 169 (qA v1176 v1212) zh
 ]
 
-theorem cover337 : RangeProof 331 337 v1237.n v1247.n :=
-  certifiedBlock 331 337 v1237 v1247.n data337
+theorem cover337 : qG 331 337 v1237.n v1247.n :=
+  qB 331 337 v1237 v1247.n data337
 
 private def data343 : List Group := [
-.fast 5 (productValue v1238 v1212) env256x5,
-.fast 1 (productValue v1240 v1221) env256x6
+.fast 5 (qA v1238 v1212) qj,
+.fast 1 (qA v1240 v1221) env256x6
 ]
 
-theorem cover343 : RangeProof 337 343 v1247.n v1250.n :=
-  certifiedBlock 337 343 v1247 v1250.n data343
+theorem cover343 : qG 337 343 v1247.n v1250.n :=
+  qB 337 343 v1247 v1250.n data343
 
 private def data347 : List Group := [
-.fast 3 (productValue v1025 v1221) env256x3,
-.fast 8 (productValue v1256 v1212) env256x11,
-.fast 16 (productValue v1258 v1212) env256x27,
-.fast 28 (mulValue v1163 v1221 1818206350982446961386762100180863112746834078589097238549586722666755050841265395281210537712007515047077154640704575349583421960098782237790720000 95604574617642026926080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x55,
-.fast 46 (productValue v1121 v1221) env256x101,
-.fast 66 (productValue (productValue v1028 v1081) v1221) env256x167,
-.fast 70 (productValue v1264 v1221) env256x237,
-.fast 109 (productValue v1266 v1221) env256x367
+.fast 3 (qA v1025 v1221) qW,
+.fast 8 (qA v1256 v1212) zB,
+.fast 16 (qA v1258 v1212) qS,
+.fast 28 (qK v1163 v1221 1818206350982446961386762100180863112746834078589097238549586722666755050841265395281210537712007515047077154640704575349583421960098782237790720000 95604574617642026926080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qv,
+.fast 46 (qA v1121 v1221) qc,
+.fast 66 (qA (qA v1028 v1081) v1221) zH,
+.fast 70 (qA v1264 v1221) qQ,
+.fast 109 (qA v1266 v1221) zh
 ]
 
-theorem cover347 : RangeProof 343 347 v1250.n v1270.n :=
-  certifiedBlock 343 347 v1250 v1270.n data347
+theorem cover347 : qG 343 347 v1250.n v1270.n :=
+  qB 343 347 v1250 v1270.n data347
 
 private def data349 : List Group := [
-.fast 3 (productValue v1271 v1221) env256x3,
-.fast 8 (productValue v1256 v1221) env256x11,
-.fast 16 (productValue v1258 v1221) env256x27,
-.fast 28 (productValue v1163 v1236) env256x55,
-.fast 46 (productValue v1121 v1236) env256x101,
-.fast 66 (productValue (productValue (productValue v1223 v867) v1081) v1236) env256x167,
-.fast 70 (productValue v1264 v1236) env256x237,
-.fast 111 (productValue v1266 v1236) env256x367
+.fast 3 (qA v1271 v1221) qW,
+.fast 8 (qA v1256 v1221) zB,
+.fast 16 (qA v1258 v1221) qS,
+.fast 28 (qA v1163 v1236) qv,
+.fast 46 (qA v1121 v1236) qc,
+.fast 66 (qA (qA (qA v1223 v867) v1081) v1236) zH,
+.fast 70 (qA v1264 v1236) qQ,
+.fast 111 (qA v1266 v1236) zh
 ]
 
-theorem cover349 : RangeProof 347 349 v1270.n v1284.n :=
-  certifiedBlock 347 349 v1270 v1284.n data349
+theorem cover349 : qG 347 349 v1270.n v1284.n :=
+  qB 347 349 v1270 v1284.n data349
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data353 : List Group := [
-.fast 3 (productValue v1271 v1236) env256x3,
-.fast 8 (productValue v1256 v1236) env256x11,
-.fast 16 (productValue (productValue v1287 v300) v1246) env256x27,
-.fast 28 (mulValue v1163 v1246 202815463833039011201809151988874737637571100964378029668490750153308525656190631047433191850161302280956315368706673266519981969383138862278841443840000 382418298470568107704320 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x55,
-.fast 46 (productValue v1121 v1246) env256x101,
-.fast 102 (productValue v1293 v1246) env256x203,
-.fast 149 (productValue (productValue v1296 v300) v1246) env256x367
+.fast 3 (qA v1271 v1236) qW,
+.fast 8 (qA v1256 v1236) zB,
+.fast 16 (qA (qA v1287 v300) v1246) qS,
+.fast 28 (qK v1163 v1246 202815463833039011201809151988874737637571100964378029668490750153308525656190631047433191850161302280956315368706673266519981969383138862278841443840000 382418298470568107704320 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qv,
+.fast 46 (qA v1121 v1246) qc,
+.fast 102 (qA v1293 v1246) qM,
+.fast 149 (qA (qA v1296 v300) v1246) zh
 ]
 
-theorem cover353 : RangeProof 349 353 v1284.n v1301.n :=
-  certifiedBlock 349 353 v1284 v1301.n data353
+theorem cover353 : qG 349 353 v1284.n v1301.n :=
+  qB 349 353 v1284 v1301.n data353
 
 private def data359 : List Group := [
-.fast 3 (productValue v1302 v1246) env256x3,
-.fast 8 (productValue v1306 v1246) env256x11,
-.fast 16 (productValue v1310 v1246) env256x27,
-.fast 28 (productValue v1312 v1246) env256x55,
-.fast 46 (productValue (productValue (productValue (productValue v1314 v559) v1111) v1255) v1246) env256x101,
-.fast 102 (productValue v1293 v1269) env256x203,
-.fast 155 (mulValue v1266 v1269 580609969088032429317979149856151155171956669285773204433471895001383981822259729031039369969049268104807691821765028893730078382851580777988753343352960000 986162938180512629391360 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x367
+.fast 3 (qA v1302 v1246) qW,
+.fast 8 (qA v1306 v1246) zB,
+.fast 16 (qA v1310 v1246) qS,
+.fast 28 (qA v1312 v1246) qv,
+.fast 46 (qA (qA (qA (qA v1314 v559) v1111) v1255) v1246) qc,
+.fast 102 (qA v1293 v1269) qM,
+.fast 155 (qK v1266 v1269 580609969088032429317979149856151155171956669285773204433471895001383981822259729031039369969049268104807691821765028893730078382851580777988753343352960000 986162938180512629391360 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zh
 ]
 
-theorem cover359 : RangeProof 353 359 v1301.n v1323.n :=
-  certifiedBlock 353 359 v1301 v1323.n data359
+theorem cover359 : qG 353 359 v1301.n v1323.n :=
+  qB 353 359 v1301 v1323.n data359
 
 private def data361 : List Group := [
-.fast 3 (productValue v1302 v1269) env256x3,
-.fast 10 (productValue v1326 v1269) env256x13,
-.fast 5 (productValue v1329 v1283) env256x19
+.fast 3 (qA v1302 v1269) qW,
+.fast 10 (qA v1326 v1269) qw,
+.fast 5 (qA v1329 v1283) env256x19
 ]
 
-theorem cover361 : RangeProof 359 361 v1323.n v1331.n :=
-  certifiedBlock 359 361 v1323 v1331.n data361
+theorem cover361 : qG 359 361 v1323.n v1331.n :=
+  qB 359 361 v1323 v1331.n data361
 
 private def data367 : List Group := [
-.fast 2 (productValue v1332 v1269) env256x2,
-.fast 4 (productValue (productValue v1336 v300) v1283) env256x6,
-.fast 7 (productValue v1264 v1283) env256x13,
-.fast 14 (productValue v1271 v1283) env256x27,
-.fast 14 (productValue v1342 v1283) env256x41,
-.fast 26 (productValue v1344 v1283) env256x67,
-.fast 16 (productValue v1256 v1283) env256x83,
-.fast 35 (productValue v1347 v1283) env256x118,
-.fast 21 (mulValue v1349 v1283 2284225183841244673742260517197708853747417892728283745005720884370899381576373821231569070434597829682150697388973035491369352008753182704385571789722063360000 2622296903798181309972480 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x139,
-.fast 28 (productValue v1351 v1283) env256x167,
-.fast 36 (productValue v1353 v1283) env256x203,
+.fast 2 (qA v1332 v1269) env256x2,
+.fast 4 (qA (qA v1336 v300) v1283) env256x6,
+.fast 7 (qA v1264 v1283) qw,
+.fast 14 (qA v1271 v1283) qS,
+.fast 14 (qA v1342 v1283) zA,
+.fast 26 (qA v1344 v1283) qd,
+.fast 16 (qA v1256 v1283) zK,
+.fast 35 (qA v1347 v1283) qm,
+.fast 21 (qK v1349 v1283 2284225183841244673742260517197708853747417892728283745005720884370899381576373821231569070434597829682150697388973035491369352008753182704385571789722063360000 2622296903798181309972480 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qh,
+.fast 28 (qA v1351 v1283) zH,
+.fast 36 (qA v1353 v1283) qM,
 .count 1 v1357,
 .count 1 v1357,
-.fast 4 (productValue (productValue v1099 v1255) v1283) env256x209,
-.fast 28 (productValue v1310 v1283) env256x237,
+.fast 4 (qA (qA v1099 v1255) v1283) env256x209,
+.fast 28 (qA v1310 v1283) qQ,
 .count 1 v1362,
 .count 1 v1362,
 .count 1 v1362,
@@ -5150,26 +5150,26 @@ private def data367 : List Group := [
 .count 1 v1362,
 .count 1 v1362,
 .count 1 v1362,
-.fast 82 (productValue v1329 v1300) env256x335,
-.fast 31 v1364 env256x367
+.fast 82 (qA v1329 v1300) zM,
+.fast 31 v1364 zh
 ]
 
-theorem cover367 : RangeProof 361 367 v1331.n v1367.n :=
-  certifiedBlock 361 367 v1331 v1367.n data367
+theorem cover367 : qG 361 367 v1331.n v1367.n :=
+  qB 361 367 v1331 v1367.n data367
 
 private def data373 : List Group := [
 .fast 2 v1364 env256x2,
-.fast 4 (productValue v1370 v1283) env256x6,
-.fast 7 (productValue v1264 v1300) env256x13,
-.fast 14 (productValue v1271 v1300) env256x27,
-.fast 14 (productValue v1342 v1300) env256x41,
-.fast 26 (productValue v1344 v1300) env256x67,
-.fast 16 (productValue v1306 v1300) env256x83,
-.fast 35 (productValue v1347 v1300) env256x118,
-.fast 21 (productValue v1349 v1300) env256x139,
-.fast 28 (productValue v1351 v1300) env256x167,
-.fast 36 (mulValue v1208 v1322 1180646293510991305696214287798314626991968594812587821908320317260059556996410966879993915268304809337571014352293750298799556022301042057977520918856947407360000 5438838022692524198461440 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x203,
-.fast 34 (productValue v1310 v1300) env256x237,
+.fast 4 (qA v1370 v1283) env256x6,
+.fast 7 (qA v1264 v1300) qw,
+.fast 14 (qA v1271 v1300) qS,
+.fast 14 (qA v1342 v1300) zA,
+.fast 26 (qA v1344 v1300) qd,
+.fast 16 (qA v1306 v1300) zK,
+.fast 35 (qA v1347 v1300) qm,
+.fast 21 (qA v1349 v1300) qh,
+.fast 28 (qA v1351 v1300) zH,
+.fast 36 (qK v1208 v1322 1180646293510991305696214287798314626991968594812587821908320317260059556996410966879993915268304809337571014352293750298799556022301042057977520918856947407360000 5438838022692524198461440 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qM,
+.fast 34 (qA v1310 v1300) qQ,
 .count 1 v1382,
 .count 1 v1382,
 .count 1 v1382,
@@ -5181,24 +5181,24 @@ private def data373 : List Group := [
 .count 1 v1382,
 .count 1 v1382,
 .count 1 v1382,
-.fast 87 (productValue v1329 v1322) env256x335,
-.fast 37 v1384 env256x399
+.fast 87 (qA v1329 v1322) zM,
+.fast 37 v1384 zw
 ]
 
-theorem cover373 : RangeProof 367 373 v1367.n v1387.n :=
-  certifiedBlock 367 373 v1367 v1387.n data373
+theorem cover373 : qG 367 373 v1367.n v1387.n :=
+  qB 367 373 v1367 v1387.n data373
 
 private def data379 : List Group := [
 .fast 2 v1384 env256x2,
-.fast 4 (productValue v1370 v1300) env256x6,
-.fast 7 (productValue v1264 v1322) env256x13,
-.fast 14 (productValue v1271 v1322) env256x27,
-.fast 14 (productValue v1391 v1322) env256x41,
-.fast 26 (productValue v1344 v1322) env256x67,
-.fast 34 (productValue v1326 v1322) env256x101,
-.fast 38 (productValue v1396 v1322) env256x139,
-.fast 64 (productValue v1353 v1322) env256x203,
-.fast 34 v1399 env256x237,
+.fast 4 (qA v1370 v1300) env256x6,
+.fast 7 (qA v1264 v1322) qw,
+.fast 14 (qA v1271 v1322) qS,
+.fast 14 (qA v1391 v1322) zA,
+.fast 26 (qA v1344 v1322) qd,
+.fast 34 (qA v1326 v1322) qc,
+.fast 38 (qA v1396 v1322) qh,
+.fast 64 (qA v1353 v1322) qM,
+.fast 34 v1399 qQ,
 .count 1 v1399,
 .count 1 v1399,
 .count 1 v1399,
@@ -5206,1158 +5206,1158 @@ private def data379 : List Group := [
 .count 1 v1399,
 .count 1 v1399,
 .count 1 v1399,
-.fast 91 (productValue v1329 v1366) env256x335,
-.fast 43 (productValue v1332 v1322) env256x399
+.fast 91 (qA v1329 v1366) zM,
+.fast 43 (qA v1332 v1322) zw
 ]
 
-theorem cover379 : RangeProof 373 379 v1387.n v1404.n :=
-  certifiedBlock 373 379 v1387 v1404.n data379
+theorem cover379 : qG 373 379 v1387.n v1404.n :=
+  qB 373 379 v1387 v1404.n data379
 
 private def data383 : List Group := [
-.fast 2 (productValue v1405 v1322) env256x2,
-.fast 4 (productValue v1370 v1322) env256x6,
-.fast 7 (productValue v1264 v1366) env256x13,
-.fast 14 (productValue v1271 v1366) env256x27,
-.fast 14 (mulValue v1391 v1366 26559148197065583713336527405647364079136898254020559398568944129629311123988422241064797666787564363125419373520136403454579585257217025635093005180992901974034560000 17750932887249227329044480 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x41,
-.fast 26 (productValue v1344 v1366) env256x67,
-.fast 34 (productValue v1326 v1366) env256x101,
-.fast 38 (productValue v1396 v1366) env256x139,
-.fast 64 (productValue v1353 v1366) env256x203,
-.fast 34 v1415 env256x237,
+.fast 2 (qA v1405 v1322) env256x2,
+.fast 4 (qA v1370 v1322) env256x6,
+.fast 7 (qA v1264 v1366) qw,
+.fast 14 (qA v1271 v1366) qS,
+.fast 14 (qK v1391 v1366 26559148197065583713336527405647364079136898254020559398568944129629311123988422241064797666787564363125419373520136403454579585257217025635093005180992901974034560000 17750932887249227329044480 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zA,
+.fast 26 (qA v1344 v1366) qd,
+.fast 34 (qA v1326 v1366) qc,
+.fast 38 (qA v1396 v1366) qh,
+.fast 64 (qA v1353 v1366) qM,
+.fast 34 v1415 qQ,
 .count 1 v1415,
 .count 1 v1415,
 .count 1 v1415,
-.fast 95 (productValue v1329 v1386) env256x335,
-.fast 47 (productValue v1332 v1366) env256x399
+.fast 95 (qA v1329 v1386) zM,
+.fast 47 (qA v1332 v1366) zw
 ]
 
-theorem cover383 : RangeProof 379 383 v1404.n v1420.n :=
-  certifiedBlock 379 383 v1404 v1420.n data383
+theorem cover383 : qG 379 383 v1404.n v1420.n :=
+  qB 379 383 v1404 v1420.n data383
 
 private def data389 : List Group := [
-.fast 3 (productValue (productValue v1159 v1255) v1366) env256x3,
-.fast 6 (productValue v1423 v1366) env256x9,
-.fast 11 (productValue v1266 v1386) env256x20,
-.fast 21 (productValue (productValue v1328 v1081) v1386) env256x41,
-.fast 26 (productValue v1344 v1386) env256x67,
-.fast 34 (productValue v1326 v1386) env256x101,
-.fast 38 (productValue v1396 v1386) env256x139,
-.fast 64 (productValue v1353 v1386) env256x203,
-.fast 34 (productValue v1361 v1386) env256x237,
-.fast 98 (productValue v1437 v1386) env256x335,
-.fast 53 (productValue v1332 v1386) env256x399
+.fast 3 (qA (qA v1159 v1255) v1366) qW,
+.fast 6 (qA v1423 v1366) env256x9,
+.fast 11 (qA v1266 v1386) za,
+.fast 21 (qA (qA v1328 v1081) v1386) zA,
+.fast 26 (qA v1344 v1386) qd,
+.fast 34 (qA v1326 v1386) qc,
+.fast 38 (qA v1396 v1386) qh,
+.fast 64 (qA v1353 v1386) qM,
+.fast 34 (qA v1361 v1386) qQ,
+.fast 98 (qA v1437 v1386) zM,
+.fast 53 (qA v1332 v1386) zw
 ]
 
-theorem cover389 : RangeProof 383 389 v1420.n v1442.n :=
-  certifiedBlock 383 389 v1420 v1442.n data389
+theorem cover389 : qG 383 389 v1420.n v1442.n :=
+  qB 383 389 v1420 v1442.n data389
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data397 : List Group := [
-.fast 3 (productValue v1312 v1386) env256x3,
-.fast 6 (productValue v1423 v1386) env256x9,
-.fast 11 (productValue v1446 v1386) env256x20,
-.fast 21 (productValue (productValue v1296 v1255) v1386) env256x41,
-.fast 26 (productValue v1452 v1386) env256x67,
-.fast 34 (productValue (productValue v1042 v1255) v1403) env256x101,
-.fast 38 (productValue v1349 v1403) env256x139,
-.fast 64 (productValue v1353 v1403) env256x203,
-.fast 34 (productValue v1361 v1403) env256x237,
-.fast 98 (productValue v1437 v1403) env256x335,
-.fast 61 (productValue v1405 v1403) env256x399
+.fast 3 (qA v1312 v1386) qW,
+.fast 6 (qA v1423 v1386) env256x9,
+.fast 11 (qA v1446 v1386) za,
+.fast 21 (qA (qA v1296 v1255) v1386) zA,
+.fast 26 (qA v1452 v1386) qd,
+.fast 34 (qA (qA v1042 v1255) v1403) qc,
+.fast 38 (qA v1349 v1403) qh,
+.fast 64 (qA v1353 v1403) qM,
+.fast 34 (qA v1361 v1403) qQ,
+.fast 98 (qA v1437 v1403) zM,
+.fast 61 (qA v1405 v1403) zw
 ]
 
-theorem cover397 : RangeProof 389 397 v1442.n v1463.n :=
-  certifiedBlock 389 397 v1442 v1463.n data397
+theorem cover397 : qG 389 397 v1442.n v1463.n :=
+  qB 389 397 v1442 v1463.n data397
 
 private def data401 : List Group := [
-.fast 3 (productValue v1312 v1403) env256x3,
-.fast 6 (productValue v1423 v1403) env256x9,
-.fast 18 (productValue v1466 v1403) env256x27,
-.fast 28 (productValue v1470 v1403) env256x55,
-.fast 28 (productValue v1256 v1419) env256x83,
-.fast 35 (productValue (productValue (productValue v1227 v1111) v1081) v1419) env256x118,
-.fast 49 (productValue v1351 v1419) env256x167,
-.fast 36 (productValue v1356 v1419) env256x203,
-.fast 34 (productValue v1361 v1419) env256x237,
-.fast 98 (productValue v1437 v1419) env256x335,
-.fast 65 (productValue v1405 v1419) env256x431
+.fast 3 (qA v1312 v1403) qW,
+.fast 6 (qA v1423 v1403) env256x9,
+.fast 18 (qA v1466 v1403) qS,
+.fast 28 (qA v1470 v1403) qv,
+.fast 28 (qA v1256 v1419) zK,
+.fast 35 (qA (qA (qA v1227 v1111) v1081) v1419) qm,
+.fast 49 (qA v1351 v1419) zH,
+.fast 36 (qA v1356 v1419) qM,
+.fast 34 (qA v1361 v1419) qQ,
+.fast 98 (qA v1437 v1419) zM,
+.fast 65 (qA v1405 v1419) zv
 ]
 
-theorem cover401 : RangeProof 397 401 v1463.n v1483.n :=
-  certifiedBlock 397 401 v1463 v1483.n data401
+theorem cover401 : qG 397 401 v1463.n v1483.n :=
+  qB 397 401 v1463 v1483.n data401
 
 private def data409 : List Group := [
-.fast 3 (productValue v1312 v1419) env256x3,
-.fast 8 (productValue v1486 v1419) env256x11,
-.fast 16 (productValue v1271 v1441) env256x27,
-.fast 28 (productValue v1491 v1419) env256x55,
-.fast 46 (productValue v1496 v1419) env256x101,
-.fast 38 (productValue v1501 v1419) env256x139,
-.fast 64 (productValue v1505 v1419) env256x203,
-.fast 34 (productValue v1361 v1441) env256x237,
-.fast 171 (productValue v1508 v1441) env256x431
+.fast 3 (qA v1312 v1419) qW,
+.fast 8 (qA v1486 v1419) zB,
+.fast 16 (qA v1271 v1441) qS,
+.fast 28 (qA v1491 v1419) qv,
+.fast 46 (qA v1496 v1419) qc,
+.fast 38 (qA v1501 v1419) qh,
+.fast 64 (qA v1505 v1419) qM,
+.fast 34 (qA v1361 v1441) qQ,
+.fast 171 (qA v1508 v1441) zv
 ]
 
-theorem cover409 : RangeProof 401 409 v1483.n v1512.n :=
-  certifiedBlock 401 409 v1483 v1512.n data409
+theorem cover409 : qG 401 409 v1483.n v1512.n :=
+  qB 401 409 v1483 v1512.n data409
 
 private def data419 : List Group := [
-.fast 3 (productValue v1312 v1441) env256x3,
-.fast 8 (productValue v1486 v1441) env256x11,
-.fast 16 (productValue (productValue v1516 v1255) v1441) env256x27,
-.fast 28 (productValue v1491 v1441) env256x55,
-.fast 46 (productValue v1496 v1441) env256x101,
-.fast 38 (productValue v1501 v1441) env256x139,
-.fast 64 (productValue v1505 v1441) env256x203,
-.fast 34 (productValue v1361 v1462) env256x237,
-.fast 181 (productValue v1508 v1462) env256x431
+.fast 3 (qA v1312 v1441) qW,
+.fast 8 (qA v1486 v1441) zB,
+.fast 16 (qA (qA v1516 v1255) v1441) qS,
+.fast 28 (qA v1491 v1441) qv,
+.fast 46 (qA v1496 v1441) qc,
+.fast 38 (qA v1501 v1441) qh,
+.fast 64 (qA v1505 v1441) qM,
+.fast 34 (qA v1361 v1462) qQ,
+.fast 181 (qA v1508 v1462) zv
 ]
 
-theorem cover419 : RangeProof 409 419 v1512.n v1527.n :=
-  certifiedBlock 409 419 v1512 v1527.n data419
+theorem cover419 : qG 409 419 v1512.n v1527.n :=
+  qB 409 419 v1512 v1527.n data419
 
 private def data421 : List Group := [
-.fast 3 (mulValue v1529 v1462 4097655100526007800590618295668724102384233651467789275633580517060079470703205561497364239110325077791849580756662508388097941552189251036731428776002542857488808074966321615360000 795624305033877825603502080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x3,
-.fast 8 (productValue (productValue v1305 v1255) v1462) env256x11,
-.fast 16 (productValue (productValue v1309 v1255) v1462) env256x27,
-.fast 28 (productValue v1537 v1462) env256x55,
-.fast 46 (productValue (productValue v1540 v1255) v1462) env256x101,
-.fast 66 (productValue v1546 v1462) env256x167,
-.fast 70 (productValue v1361 v1482) env256x237,
-.fast 183 (productValue v1508 v1482) env256x431
+.fast 3 (qK v1529 v1462 4097655100526007800590618295668724102384233651467789275633580517060079470703205561497364239110325077791849580756662508388097941552189251036731428776002542857488808074966321615360000 795624305033877825603502080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qW,
+.fast 8 (qA (qA v1305 v1255) v1462) zB,
+.fast 16 (qA (qA v1309 v1255) v1462) qS,
+.fast 28 (qA v1537 v1462) qv,
+.fast 46 (qA (qA v1540 v1255) v1462) qc,
+.fast 66 (qA v1546 v1462) zH,
+.fast 70 (qA v1361 v1482) qQ,
+.fast 183 (qA v1508 v1482) zv
 ]
 
-theorem cover421 : RangeProof 419 421 v1527.n v1552.n :=
-  certifiedBlock 419 421 v1527 v1552.n data421
+theorem cover421 : qG 419 421 v1527.n v1552.n :=
+  qB 419 421 v1527 v1552.n data421
 
 private def data431 : List Group := [
-.fast 3 (productValue v1529 v1482) env256x3,
-.fast 10 (productValue v1554 v1482) env256x13,
-.fast 20 (productValue v1558 v1482) env256x33,
-.fast 34 (mulValue v1452 v1482 54856254443457172428306743420646979264179824561503479907354965515848759277258590514587099076102024199109749995185000229601095166161054162686655190430986657204631324962976062769812480000 2409823616208379952549068800 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x67,
-.fast 51 (productValue v1565 v1482) env256x118,
-.fast 85 (productValue v1568 v1482) env256x203,
-.fast 132 (productValue v1437 v1511) env256x335,
-.fast 95 (productValue v1312 v1511) env256x431
+.fast 3 (qA v1529 v1482) qW,
+.fast 10 (qA v1554 v1482) qw,
+.fast 20 (qA v1558 v1482) env256x33,
+.fast 34 (qK v1452 v1482 54856254443457172428306743420646979264179824561503479907354965515848759277258590514587099076102024199109749995185000229601095166161054162686655190430986657204631324962976062769812480000 2409823616208379952549068800 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qd,
+.fast 51 (qA v1565 v1482) qm,
+.fast 85 (qA v1568 v1482) qM,
+.fast 132 (qA v1437 v1511) zM,
+.fast 95 (qA v1312 v1511) zv
 ]
 
-theorem cover431 : RangeProof 421 431 v1552.n v1574.n :=
-  certifiedBlock 421 431 v1552 v1574.n data431
+theorem cover431 : qG 421 431 v1552.n v1574.n :=
+  qB 421 431 v1552 v1574.n data431
 
 private def data433 : List Group := [
-.fast 3 (productValue v1579 v1482) env256x3,
-.fast 10 (productValue v1554 v1511) env256x13,
-.fast 20 (productValue v1558 v1511) env256x33,
-.fast 34 (productValue (productValue (productValue v1583 v1111) v1255) v1511) env256x67,
-.fast 51 (productValue v1588 v1511) env256x118,
-.fast 85 (mulValue v1505 v1511 84135780252652438211915467721417304446435805921205962307905678359933034541495363201747963207971479615384579055114994102150679711099516822020657398323525785487603294661964536273199891200000 5577020368939393604470702080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x203,
-.fast 229 (productValue v1592 v1511) env256x459
+.fast 3 (qA v1579 v1482) qW,
+.fast 10 (qA v1554 v1511) qw,
+.fast 20 (qA v1558 v1511) env256x33,
+.fast 34 (qA (qA (qA v1583 v1111) v1255) v1511) qd,
+.fast 51 (qA v1588 v1511) qm,
+.fast 85 (qK v1505 v1511 84135780252652438211915467721417304446435805921205962307905678359933034541495363201747963207971479615384579055114994102150679711099516822020657398323525785487603294661964536273199891200000 5577020368939393604470702080 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qM,
+.fast 229 (qA v1592 v1511) zg
 ]
 
-theorem cover433 : RangeProof 431 433 v1574.n v1596.n :=
-  certifiedBlock 431 433 v1574 v1596.n data433
+theorem cover433 : qG 431 433 v1574.n v1596.n :=
+  qB 431 433 v1574 v1596.n data433
 
 private def data439 : List Group := [
-.fast 3 (productValue v1579 v1511) env256x3,
-.fast 10 (productValue v1554 v1526) env256x13,
-.fast 28 (productValue (productValue v1436 v1255) v1526) env256x41,
-.fast 42 (productValue v1603 v1526) env256x83,
-.fast 56 (productValue v1501 v1526) env256x139,
-.fast 98 (productValue v1607 v1526) env256x237,
-.fast 201 (productValue v1332 v1551) env256x459
+.fast 3 (qA v1579 v1511) qW,
+.fast 10 (qA v1554 v1526) qw,
+.fast 28 (qA (qA v1436 v1255) v1526) zA,
+.fast 42 (qA v1603 v1526) zK,
+.fast 56 (qA v1501 v1526) qh,
+.fast 98 (qA v1607 v1526) qQ,
+.fast 201 (qA v1332 v1551) zg
 ]
 
-theorem cover439 : RangeProof 433 439 v1596.n v1612.n :=
-  certifiedBlock 433 439 v1596 v1612.n data439
+theorem cover439 : qG 433 439 v1596.n v1612.n :=
+  qB 433 439 v1596 v1612.n data439
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data443 : List Group := [
-.fast 5 (productValue v1613 v1551) env256x5,
-.fast 14 (productValue v1617 v1551) env256x19,
-.fast 36 (productValue v1470 v1551) env256x55,
-.fast 63 (mulValue v1565 v1551 7915449333753406639009960848314821913091642521970565624081202003740707925378794972493407446358912550759586325729722583800148133524396622873398370350331533351588124573373803858163300057487360000 20655630996071828164706304000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x118,
-.fast 85 (productValue v1505 v1551) env256x203,
-.fast 239 (productValue v1592 v1551) env256x459
+.fast 5 (qA v1613 v1551) qj,
+.fast 14 (qA v1617 v1551) env256x19,
+.fast 36 (qA v1470 v1551) qv,
+.fast 63 (qK v1565 v1551 7915449333753406639009960848314821913091642521970565624081202003740707925378794972493407446358912550759586325729722583800148133524396622873398370350331533351588124573373803858163300057487360000 20655630996071828164706304000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qm,
+.fast 85 (qA v1505 v1551) qM,
+.fast 239 (qA v1592 v1551) zg
 ]
 
-theorem cover443 : RangeProof 439 443 v1612.n v1625.n :=
-  certifiedBlock 439 443 v1612 v1625.n data443
+theorem cover443 : qG 439 443 v1612.n v1625.n :=
+  qB 439 443 v1612 v1625.n data443
 
 private def data449 : List Group := [
-.fast 5 (productValue v1613 v1573) env256x5,
-.fast 14 (productValue v1617 v1573) env256x19,
-.fast 36 (productValue v1470 v1573) env256x55,
-.fast 63 (productValue v1565 v1573) env256x118,
-.fast 85 (productValue v1631 v1573) env256x203,
-.fast 245 (productValue v1592 v1573) env256x459
+.fast 5 (qA v1613 v1573) qj,
+.fast 14 (qA v1617 v1573) env256x19,
+.fast 36 (qA v1470 v1573) qv,
+.fast 63 (qA v1565 v1573) qm,
+.fast 85 (qA v1631 v1573) qM,
+.fast 245 (qA v1592 v1573) zg
 ]
 
-theorem cover449 : RangeProof 443 449 v1625.n v1636.n :=
-  certifiedBlock 443 449 v1625 v1636.n data449
+theorem cover449 : qG 443 449 v1625.n v1636.n :=
+  qB 443 449 v1625 v1636.n data449
 
 private def data457 : List Group := [
-.fast 5 (productValue v1613 v1595) env256x5,
-.fast 14 (productValue v1638 v1573) env256x19,
-.fast 36 (productValue v1491 v1595) env256x55,
-.fast 63 (productValue v1565 v1595) env256x118,
-.fast 85 (productValue (productValue v1305 v1578) v1595) env256x203,
-.fast 253 (productValue (productValue v1645 v1255) v1595) env256x459
+.fast 5 (qA v1613 v1595) qj,
+.fast 14 (qA v1638 v1573) env256x19,
+.fast 36 (qA v1491 v1595) qv,
+.fast 63 (qA v1565 v1595) qm,
+.fast 85 (qA (qA v1305 v1578) v1595) qM,
+.fast 253 (qA (qA v1645 v1255) v1595) zg
 ]
 
-theorem cover457 : RangeProof 449 457 v1636.n v1650.n :=
-  certifiedBlock 449 457 v1636 v1650.n data457
+theorem cover457 : qG 449 457 v1636.n v1650.n :=
+  qB 449 457 v1636 v1650.n data457
 
 private def data461 : List Group := [
-.fast 5 (productValue v1613 v1611) env256x5,
-.fast 15 (productValue (productValue (productValue v886 v1435) v1255) v1611) env256x20,
-.fast 35 (productValue v1491 v1611) env256x55,
-.fast 63 (productValue v1588 v1611) env256x118,
-.fast 119 (productValue v1607 v1611) env256x237,
-.fast 223 (productValue v1658 v1611) env256x491
+.fast 5 (qA v1613 v1611) qj,
+.fast 15 (qA (qA (qA v886 v1435) v1255) v1611) za,
+.fast 35 (qA v1491 v1611) qv,
+.fast 63 (qA v1588 v1611) qm,
+.fast 119 (qA v1607 v1611) qQ,
+.fast 223 (qA v1658 v1611) zf
 ]
 
-theorem cover461 : RangeProof 457 461 v1650.n v1662.n :=
-  certifiedBlock 457 461 v1650 v1662.n data461
+theorem cover461 : qG 457 461 v1650.n v1662.n :=
+  qB 457 461 v1650 v1662.n data461
 
 private def data463 : List Group := [
-.fast 5 (productValue v1613 v1624) env256x5,
-.fast 15 (productValue v1446 v1624) env256x20,
-.fast 35 (productValue v1537 v1624) env256x55,
-.fast 63 (productValue v1588 v1624) env256x118,
-.fast 119 (productValue v1607 v1624) env256x237,
-.fast 225 (productValue v1658 v1624) env256x491
+.fast 5 (qA v1613 v1624) qj,
+.fast 15 (qA v1446 v1624) za,
+.fast 35 (qA v1537 v1624) qv,
+.fast 63 (qA v1588 v1624) qm,
+.fast 119 (qA v1607 v1624) qQ,
+.fast 225 (qA v1658 v1624) zf
 ]
 
-theorem cover463 : RangeProof 461 463 v1662.n v1671.n :=
-  certifiedBlock 461 463 v1662 v1671.n data463
+theorem cover463 : qG 461 463 v1662.n v1671.n :=
+  qB 461 463 v1662 v1671.n data463
 
 private def data467 : List Group := [
-.fast 5 (productValue v1672 v1624) env256x5,
-.fast 22 (productValue v1466 v1635) env256x27,
-.fast 42 (productValue (productValue v1675 v1255) v1635) env256x69,
-.fast 70 (productValue v1501 v1635) env256x139,
-.fast 98 (productValue (productValue v1680 v1255) v1635) env256x237,
-.fast 229 (productValue v1658 v1635) env256x491
+.fast 5 (qA v1672 v1624) qj,
+.fast 22 (qA v1466 v1635) qS,
+.fast 42 (qA (qA v1675 v1255) v1635) env256x69,
+.fast 70 (qA v1501 v1635) qh,
+.fast 98 (qA (qA v1680 v1255) v1635) qQ,
+.fast 229 (qA v1658 v1635) zf
 ]
 
-theorem cover467 : RangeProof 463 467 v1671.n v1686.n :=
-  certifiedBlock 463 467 v1671 v1686.n data467
+theorem cover467 : qG 463 467 v1671.n v1686.n :=
+  qB 463 467 v1671 v1686.n data467
 
 private def data479 : List Group := [
-.fast 5 (productValue v1672 v1635) env256x5,
-.fast 22 (productValue v1466 v1649) env256x27,
-.fast 42 (productValue v1691 v1635) env256x69,
-.fast 98 (productValue v1546 v1649) env256x167,
-.fast 292 (productValue v1592 v1649) env256x459,
-.fast 19 v1695 env256x491
+.fast 5 (qA v1672 v1635) qj,
+.fast 22 (qA v1466 v1649) qS,
+.fast 42 (qA v1691 v1635) env256x69,
+.fast 98 (qA v1546 v1649) zH,
+.fast 292 (qA v1592 v1649) zg,
+.fast 19 v1695 zf
 ]
 
-theorem cover479 : RangeProof 467 479 v1686.n v1698.n :=
-  certifiedBlock 467 479 v1686 v1698.n data479
+theorem cover479 : qG 467 479 v1686.n v1698.n :=
+  qB 467 479 v1686 v1698.n data479
 
 private def data487 : List Group := [
-.fast 5 v1695 env256x5,
-.fast 22 (productValue v1466 v1661) env256x27,
-.fast 56 (productValue v1603 v1661) env256x83,
-.fast 120 (productValue v1505 v1661) env256x203,
-.fast 283 (productValue (productValue v1445 v1578) v1661) env256x491
+.fast 5 v1695 qj,
+.fast 22 (qA v1466 v1661) qS,
+.fast 56 (qA v1603 v1661) zK,
+.fast 120 (qA v1505 v1661) qM,
+.fast 283 (qA (qA v1445 v1578) v1661) zf
 ]
 
-theorem cover487 : RangeProof 479 487 v1698.n v1706.n :=
-  certifiedBlock 479 487 v1698 v1706.n data487
+theorem cover487 : qG 479 487 v1698.n v1706.n :=
+  qB 479 487 v1698 v1706.n data487
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data491 : List Group := [
-.fast 5 (productValue (productValue v1707 v1255) v1661) env256x5,
-.fast 22 (mulValue v1466 v1670 1572763627220724654187835125119213095353759701375416798594488267799267441164897689287097307495014386897115889367841833333561067242651868281881789574742359183051304922901390923692106424525307771276327515922727680000 4230273227995510408131851059200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env256x27,
-.fast 56 (productValue v1603 v1670) env256x83,
-.fast 120 (productValue v1505 v1670) env256x203,
-.fast 287 (productValue v1658 v1670) env256x491
+.fast 5 (qA (qA v1707 v1255) v1661) qj,
+.fast 22 (qK v1466 v1670 1572763627220724654187835125119213095353759701375416798594488267799267441164897689287097307495014386897115889367841833333561067242651868281881789574742359183051304922901390923692106424525307771276327515922727680000 4230273227995510408131851059200 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qS,
+.fast 56 (qA v1603 v1670) zK,
+.fast 120 (qA v1505 v1670) qM,
+.fast 287 (qA v1658 v1670) zf
 ]
 
-theorem cover491 : RangeProof 487 491 v1706.n v1716.n :=
-  certifiedBlock 487 491 v1706 v1716.n data491
+theorem cover491 : qG 487 491 v1706.n v1716.n :=
+  qB 487 491 v1706 v1716.n data491
 
 private def data499 : List Group := [
-.fast 5 (productValue v1719 v1670) env256x5,
-.fast 22 (productValue v1721 v1670) env256x27,
-.fast 56 (productValue v1603 v1685) env256x83,
-.fast 120 (productValue v1505 v1685) env256x203,
-.fast 295 (productValue v1658 v1685) env256x511
+.fast 5 (qA v1719 v1670) qj,
+.fast 22 (qA v1721 v1670) qS,
+.fast 56 (qA v1603 v1685) zK,
+.fast 120 (qA v1505 v1685) qM,
+.fast 295 (qA v1658 v1685) env256x511
 ]
 
-theorem cover499 : RangeProof 491 499 v1716.n v1728.n :=
-  certifiedBlock 491 499 v1716 v1728.n data499
+theorem cover499 : qG 491 499 v1716.n v1728.n :=
+  qB 491 499 v1716 v1728.n data499
 
 private def data503 : List Group := [
-.fast 5 (productValue v1719 v1685) env256x5,
-.fast 22 (productValue v1721 v1685) env256x27,
-.fast 56 (productValue v1603 v1697) env256x83,
-.fast 120 (productValue v1631 v1697) env256x203,
-.fast 299 (productValue v1658 v1697) env256x511
+.fast 5 (qA v1719 v1685) qj,
+.fast 22 (qA v1721 v1685) qS,
+.fast 56 (qA v1603 v1697) zK,
+.fast 120 (qA v1631 v1697) qM,
+.fast 299 (qA v1658 v1697) env256x511
 ]
 
-theorem cover503 : RangeProof 499 503 v1728.n v1736.n :=
-  certifiedBlock 499 503 v1728 v1736.n data503
+theorem cover503 : qG 499 503 v1728.n v1736.n :=
+  qB 499 503 v1728 v1736.n data503
 
 private def data509 : List Group := [
-.fast 6 (productValue (productValue v1737 v1255) v1697) env256x6,
-.fast 21 (productValue v1740 v1697) env256x27,
-.fast 74 (productValue v1743 v1697) env256x101,
-.fast 136 (productValue v1746 v1697) env256x237,
-.fast 271 (productValue (productValue v1516 v1578) v1705) env256x511
+.fast 6 (qA (qA v1737 v1255) v1697) env256x6,
+.fast 21 (qA v1740 v1697) qS,
+.fast 74 (qA v1743 v1697) qc,
+.fast 136 (qA v1746 v1697) qQ,
+.fast 271 (qA (qA v1516 v1578) v1705) env256x511
 ]
 
-theorem cover509 : RangeProof 503 509 v1736.n v1752.n :=
-  certifiedBlock 503 509 v1736 v1752.n data509
+theorem cover509 : qG 503 509 v1736.n v1752.n :=
+  qB 503 509 v1736 v1752.n data509
 
 private def data512 : List Group := [
-.fast 1 (productValue (productValue v1469 v1578) v1705) env256x1
+.fast 1 (qA (qA v1469 v1578) v1705) env256x1
 ]
 
-theorem cover512 : RangeProof 509 512 v1752.n v1755.n :=
-  certifiedBlock 509 512 v1752 v1755.n data512
+theorem cover512 : qG 509 512 v1752.n v1755.n :=
+  qB 509 512 v1752 v1755.n data512
 
 private def data521 : List Group := [
-.fast 5 (productValue v1756 v1705) env512x5,
-.fast 24 (productValue v1759 v1705) env512x29,
-.fast 90 (productValue v1568 v1715) env512x119,
-.fast 294 (productValue v1579 v1715) env512x413,
-.fast 107 (productValue (productValue v1675 v1578) v1715) env512x523
+.fast 5 (qA v1756 v1705) qr,
+.fast 24 (qA v1759 v1705) qY,
+.fast 90 (qA v1568 v1715) zu,
+.fast 294 (qA v1579 v1715) zG,
+.fast 107 (qA (qA v1675 v1578) v1715) env512x523
 ]
 
-theorem cover521 : RangeProof 512 521 v1755.n v1767.n :=
-  certifiedBlock 512 521 v1755 v1767.n data521
+theorem cover521 : qG 512 521 v1755.n v1767.n :=
+  qB 512 521 v1755 v1767.n data521
 
 private def data523 : List Group := [
-.fast 7 (productValue v1768 v1715) env512x7,
-.fast 37 (productValue (mulValue v1528 v1255 146480796061222671294775208947028984302080000 1035141120 (by decide +kernel) (by decide +kernel) (by decide +kernel)) v1727) env512x44,
-.fast 135 (productValue v1746 v1715) env512x179,
-.fast 343 (productValue v1672 v1727) env512x523
+.fast 7 (qA v1768 v1715) env512x7,
+.fast 37 (qA (qK v1528 v1255 146480796061222671294775208947028984302080000 1035141120 (by decide +kernel) (by decide +kernel) (by decide +kernel)) v1727) qu,
+.fast 135 (qA v1746 v1715) qZ,
+.fast 343 (qA v1672 v1727) env512x523
 ]
 
-theorem cover523 : RangeProof 521 523 v1767.n v1776.n :=
-  certifiedBlock 521 523 v1767 v1776.n data523
+theorem cover523 : qG 521 523 v1767.n v1776.n :=
+  qB 521 523 v1767 v1776.n data523
 
 private def data529 : List Group := [
-.fast 7 (productValue (productValue (productValue v1098 v1435) v1578) v1727) env512x7,
-.fast 15 (productValue v1781 v1727) env512x23
+.fast 7 (qA (qA (qA v1098 v1435) v1578) v1727) env512x7,
+.fast 15 (qA v1781 v1727) env512x23
 ]
 
-theorem cover529 : RangeProof 523 529 v1776.n v1785.n :=
-  certifiedBlock 523 529 v1776 v1785.n data529
+theorem cover529 : qG 523 529 v1776.n v1785.n :=
+  qB 523 529 v1776 v1785.n data529
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data541 : List Group := [
-.fast 4 (productValue v1787 v1727) env512x4,
-.fast 13 (productValue v1579 v1735) env512x17,
-.fast 42 (productValue v1756 v1735) env512x59,
-.fast 78 (productValue (productValue v1630 v1578) v1735) env512x137,
-.fast 192 (productValue (productValue (productValue v1489 v1435) v1578) v1735) env512x329,
-.fast 211 (productValue v1798 v1735) env512x555
+.fast 4 (qA v1787 v1727) env512x4,
+.fast 13 (qA v1579 v1735) env512x17,
+.fast 42 (qA v1756 v1735) qN,
+.fast 78 (qA (qA v1630 v1578) v1735) env512x137,
+.fast 192 (qA (qA (qA v1489 v1435) v1578) v1735) qg,
+.fast 211 (qA v1798 v1735) env512x555
 ]
 
-theorem cover541 : RangeProof 529 541 v1785.n v1802.n :=
-  certifiedBlock 529 541 v1785 v1802.n data541
+theorem cover541 : qG 529 541 v1785.n v1802.n :=
+  qB 529 541 v1785 v1802.n data541
 
 private def data547 : List Group := [
-.fast 4 (productValue v1804 v1735) env512x4,
-.fast 15 (productValue v1807 v1735) env512x19,
-.fast 40 (productValue v1768 v1751) env512x59,
-.fast 120 (productValue v1740 v1751) env512x179,
-.fast 234 (productValue (productValue v1811 v1578) v1751) env512x413,
-.fast 133 (productValue v1787 v1751) env512x555
+.fast 4 (qA v1804 v1735) env512x4,
+.fast 15 (qA v1807 v1735) env512x19,
+.fast 40 (qA v1768 v1751) qN,
+.fast 120 (qA v1740 v1751) qZ,
+.fast 234 (qA (qA v1811 v1578) v1751) zG,
+.fast 133 (qA v1787 v1751) env512x555
 ]
 
-theorem cover547 : RangeProof 541 547 v1802.n v1817.n :=
-  certifiedBlock 541 547 v1802 v1817.n data547
+theorem cover547 : qG 541 547 v1802.n v1817.n :=
+  qB 541 547 v1802 v1817.n data547
 
 private def data557 : List Group := [
-.fast 4 (productValue v1804 v1751) env512x4,
-.fast 15 (productValue v1807 v1751) env512x19,
-.fast 40 (productValue (productValue v1540 v1578) v1766) env512x59,
-.fast 120 (productValue (productValue v1680 v1578) v1766) env512x179,
-.fast 280 (productValue v1691 v1766) env512x459,
-.fast 97 (productValue v1787 v1766) env512x587
+.fast 4 (qA v1804 v1751) env512x4,
+.fast 15 (qA v1807 v1751) env512x19,
+.fast 40 (qA (qA v1540 v1578) v1766) qN,
+.fast 120 (qA (qA v1680 v1578) v1766) qZ,
+.fast 280 (qA v1691 v1766) env512x459,
+.fast 97 (qA v1787 v1766) ze
 ]
 
-theorem cover557 : RangeProof 547 557 v1817.n v1828.n :=
-  certifiedBlock 547 557 v1817 v1828.n data557
+theorem cover557 : qG 547 557 v1817.n v1828.n :=
+  qB 547 557 v1817 v1828.n data557
 
 private def data563 : List Group := [
-.fast 5 (productValue v1568 v1775) env512x5,
-.fast 24 (mulValue v1672 v1775 216712393642761185995726598242977238617820828958142382020559614115239289426107980495642371059081663079839038070118115192413614568935226888788099200214788542225134058432349174850008336832499866373394273851969452577461692033574093752609280000 3519587325692264659565700081254400 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x29,
-.fast 60 (productValue v1638 v1775) env512x89,
-.fast 140 (productValue (productValue v1645 v1578) v1775) env512x229,
-.fast 333 (productValue v1743 v1775) env512x587
+.fast 5 (qA v1568 v1775) qr,
+.fast 24 (qK v1672 v1775 216712393642761185995726598242977238617820828958142382020559614115239289426107980495642371059081663079839038070118115192413614568935226888788099200214788542225134058432349174850008336832499866373394273851969452577461692033574093752609280000 3519587325692264659565700081254400 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qY,
+.fast 60 (qA v1638 v1775) ql,
+.fast 140 (qA (qA v1645 v1578) v1775) qP,
+.fast 333 (qA v1743 v1775) ze
 ]
 
-theorem cover563 : RangeProof 557 563 v1828.n v1837.n :=
-  certifiedBlock 557 563 v1828 v1837.n data563
+theorem cover563 : qG 557 563 v1828.n v1837.n :=
+  qB 557 563 v1828 v1837.n data563
 
 private def data569 : List Group := [
-.fast 5 (productValue v1839 v1775) env512x5,
-.fast 24 (productValue (productValue v1591 v1844) v1775) env512x29,
-.fast 60 (productValue v1847 v1775) env512x89,
-.fast 186 (productValue v1759 v1801) env512x275,
-.fast 293 (productValue v1798 v1801) env512x587
+.fast 5 (qA v1839 v1775) qr,
+.fast 24 (qA (qA v1591 v1844) v1775) qY,
+.fast 60 (qA v1847 v1775) ql,
+.fast 186 (qA v1759 v1801) env512x275,
+.fast 293 (qA v1798 v1801) ze
 ]
 
-theorem cover569 : RangeProof 563 569 v1837.n v1853.n :=
-  certifiedBlock 563 569 v1837 v1853.n data569
+theorem cover569 : qG 563 569 v1837.n v1853.n :=
+  qB 563 569 v1837 v1853.n data569
 
 private def data571 : List Group := [
-.fast 5 (productValue v1839 v1801) env512x5,
-.fast 24 (productValue v1855 v1801) env512x29,
-.fast 60 (productValue v1847 v1801) env512x89,
-.fast 186 (productValue v1759 v1816) env512x275,
-.fast 295 (mulValue (productValue v1737 v1578) v1816 3334814522703112253384184021988975315207704951457002435578303536166581694503992529894965916900844684131831404986743860676359953364147334150956583265142009904622976818504909301823597688879221773726531258465971738030306319197813003780277132933120000 21658998927337013289635077423104000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x587
+.fast 5 (qA v1839 v1801) qr,
+.fast 24 (qA v1855 v1801) qY,
+.fast 60 (qA v1847 v1801) ql,
+.fast 186 (qA v1759 v1816) env512x275,
+.fast 295 (qK (qA v1737 v1578) v1816 3334814522703112253384184021988975315207704951457002435578303536166581694503992529894965916900844684131831404986743860676359953364147334150956583265142009904622976818504909301823597688879221773726531258465971738030306319197813003780277132933120000 21658998927337013289635077423104000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) ze
 ]
 
-theorem cover571 : RangeProof 569 571 v1853.n v1863.n :=
-  certifiedBlock 569 571 v1853 v1863.n data571
+theorem cover571 : qG 569 571 v1853.n v1863.n :=
+  qB 569 571 v1853 v1863.n data571
 
 private def data577 : List Group := [
-.fast 5 (productValue v1839 v1816) env512x5,
-.fast 24 (productValue v1855 v1816) env512x29,
-.fast 85 (productValue v1866 v1816) env512x114,
-.fast 215 (productValue v1869 v1827) env512x329,
-.fast 247 (productValue v1787 v1827) env512x587
+.fast 5 (qA v1839 v1816) qr,
+.fast 24 (qA v1855 v1816) qY,
+.fast 85 (qA v1866 v1816) qb,
+.fast 215 (qA v1869 v1827) qg,
+.fast 247 (qA v1787 v1827) ze
 ]
 
-theorem cover577 : RangeProof 571 577 v1863.n v1874.n :=
-  certifiedBlock 571 577 v1863 v1874.n data577
+theorem cover577 : qG 571 577 v1863.n v1874.n :=
+  qB 571 577 v1863 v1874.n data577
 
 private def data587 : List Group := [
-.fast 5 (productValue v1839 v1827) env512x5,
-.fast 24 (productValue v1876 v1827) env512x29,
-.fast 85 (productValue v1866 v1827) env512x114,
-.fast 215 (productValue v1869 v1836) env512x329,
-.fast 257 (productValue v1787 v1836) env512x587
+.fast 5 (qA v1839 v1827) qr,
+.fast 24 (qA v1876 v1827) qY,
+.fast 85 (qA v1866 v1827) qb,
+.fast 215 (qA v1869 v1836) qg,
+.fast 257 (qA v1787 v1836) ze
 ]
 
-theorem cover587 : RangeProof 577 587 v1874.n v1883.n :=
-  certifiedBlock 577 587 v1874 v1883.n data587
+theorem cover587 : qG 577 587 v1874.n v1883.n :=
+  qB 577 587 v1874 v1883.n data587
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data593 : List Group := [
-.fast 5 (productValue (productValue v1887 v1578) v1836) env512x5,
-.fast 24 (mulValue v1876 v1836 13398900206421455831465933036631667212788523606477020900560270985190811039565394493479369540850301312189059633427849298296180049860021685379074269378332834108757994019738341727373348980308214201572419755880532586039729170839380151377155106918384809600000 114359514336339430169273208793989120 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x29,
-.fast 85 (productValue v1866 v1836) env512x114,
-.fast 215 (productValue (productValue v1504 v1895) v1836) env512x329,
-.fast 263 (productValue v1787 v1852) env512x599
+.fast 5 (qA (qA v1887 v1578) v1836) qr,
+.fast 24 (qK v1876 v1836 13398900206421455831465933036631667212788523606477020900560270985190811039565394493479369540850301312189059633427849298296180049860021685379074269378332834108757994019738341727373348980308214201572419755880532586039729170839380151377155106918384809600000 114359514336339430169273208793989120 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qY,
+.fast 85 (qA v1866 v1836) qb,
+.fast 215 (qA (qA v1504 v1895) v1836) qg,
+.fast 263 (qA v1787 v1852) env512x599
 ]
 
-theorem cover593 : RangeProof 587 593 v1883.n v1901.n :=
-  certifiedBlock 587 593 v1883 v1901.n data593
+theorem cover593 : qG 587 593 v1883.n v1901.n :=
+  qB 587 593 v1883 v1901.n data593
 
 private def data599 : List Group := [
-.fast 7 (productValue v1902 v1836) env512x7,
-.fast 22 (productValue v1904 v1852) env512x29,
-.fast 90 (productValue (productValue v1567 v1578) v1862) env512x119,
-.fast 294 (productValue v1781 v1862) env512x413,
-.fast 185 (productValue (productValue v1811 v1895) v1852) env512x599
+.fast 7 (qA v1902 v1836) env512x7,
+.fast 22 (qA v1904 v1852) qY,
+.fast 90 (qA (qA v1567 v1578) v1862) zu,
+.fast 294 (qA v1781 v1862) zG,
+.fast 185 (qA (qA v1811 v1895) v1852) env512x599
 ]
 
-theorem cover599 : RangeProof 593 599 v1901.n v1913.n :=
-  certifiedBlock 593 599 v1901 v1913.n data599
+theorem cover599 : qG 593 599 v1901.n v1913.n :=
+  qB 593 599 v1901 v1913.n data599
 
 private def data601 : List Group := [
-.fast 8 (productValue v1746 v1862) env512x8,
-.fast 36 (productValue (productValue v1811 v1844) v1862) env512x44,
-.fast 135 (productValue v1917 v1862) env512x179,
-.fast 421 (productValue v1743 v1873) env512x631
+.fast 8 (qA v1746 v1862) qi,
+.fast 36 (qA (qA v1811 v1844) v1862) qu,
+.fast 135 (qA v1917 v1862) qZ,
+.fast 421 (qA v1743 v1873) zd
 ]
 
-theorem cover601 : RangeProof 599 601 v1913.n v1922.n :=
-  certifiedBlock 599 601 v1913 v1922.n data601
+theorem cover601 : qG 599 601 v1913.n v1922.n :=
+  qB 599 601 v1913 v1922.n data601
 
 private def data607 : List Group := [
-.fast 8 (productValue v1746 v1873) env512x8,
-.fast 36 (productValue v1924 v1862) env512x44,
-.fast 135 (productValue v1917 v1873) env512x179,
-.fast 427 (productValue v1743 v1882) env512x631
+.fast 8 (qA v1746 v1873) qi,
+.fast 36 (qA v1924 v1862) qu,
+.fast 135 (qA v1917 v1873) qZ,
+.fast 427 (qA v1743 v1882) zd
 ]
 
-theorem cover607 : RangeProof 601 607 v1922.n v1930.n :=
-  certifiedBlock 601 607 v1922 v1930.n data607
+theorem cover607 : qG 601 607 v1922.n v1930.n :=
+  qB 601 607 v1922 v1930.n data607
 
 private def data613 : List Group := [
-.fast 8 (productValue v1746 v1882) env512x8,
-.fast 36 (productValue v1924 v1873) env512x44,
-.fast 135 (productValue v1917 v1882) env512x179,
-.fast 433 (productValue v1934 v1882) env512x631
+.fast 8 (qA v1746 v1882) qi,
+.fast 36 (qA v1924 v1873) qu,
+.fast 135 (qA v1917 v1882) qZ,
+.fast 433 (qA v1934 v1882) zd
 ]
 
-theorem cover613 : RangeProof 607 613 v1930.n v1938.n :=
-  certifiedBlock 607 613 v1930 v1938.n data613
+theorem cover613 : qG 607 613 v1930.n v1938.n :=
+  qB 607 613 v1930 v1938.n data613
 
 private def data617 : List Group := [
-.fast 8 (productValue v1746 v1900) env512x8,
-.fast 36 (productValue v1924 v1882) env512x44,
-.fast 135 (productValue (productValue v1943 v1844) v1900) env512x179,
-.fast 437 (productValue (productValue v1707 v1578) v1912) env512x631
+.fast 8 (qA v1746 v1900) qi,
+.fast 36 (qA v1924 v1882) qu,
+.fast 135 (qA (qA v1943 v1844) v1900) qZ,
+.fast 437 (qA (qA v1707 v1578) v1912) zd
 ]
 
-theorem cover617 : RangeProof 613 617 v1938.n v1950.n :=
-  certifiedBlock 613 617 v1938 v1950.n data617
+theorem cover617 : qG 613 617 v1938.n v1950.n :=
+  qB 613 617 v1938 v1950.n data617
 
 private def data619 : List Group := [
-.fast 8 (productValue v1746 v1912) env512x8,
-.fast 51 (productValue v1953 v1912) env512x59,
-.fast 170 (productValue v1956 v1912) env512x229,
-.fast 389 (productValue (productValue v1959 v1844) v1912) env512x631
+.fast 8 (qA v1746 v1912) qi,
+.fast 51 (qA v1953 v1912) qN,
+.fast 170 (qA v1956 v1912) qP,
+.fast 389 (qA (qA v1959 v1844) v1912) zd
 ]
 
-theorem cover619 : RangeProof 617 619 v1950.n v1964.n :=
-  certifiedBlock 617 619 v1950 v1964.n data619
+theorem cover619 : qG 617 619 v1950.n v1964.n :=
+  qB 617 619 v1950 v1964.n data619
 
 private def data625 : List Group := [
-.fast 4 (productValue (productValue v1737 v1895) v1912) env512x4
+.fast 4 (qA (qA v1737 v1895) v1912) env512x4
 ]
 
-theorem cover625 : RangeProof 619 625 v1964.n v1967.n :=
-  certifiedBlock 619 625 v1964 v1967.n data625
+theorem cover625 : qG 619 625 v1964.n v1967.n :=
+  qB 619 625 v1964 v1967.n data625
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data631 : List Group := [
-.fast 5 (productValue v1970 v1912) env512x5,
-.fast 24 (productValue (productValue v1838 v1844) v1921) env512x29,
-.fast 60 (productValue v1934 v1921) env512x89,
-.fast 140 (productValue v1902 v1921) env512x229,
-.fast 401 (productValue v1976 v1921) env512x631
+.fast 5 (qA v1970 v1912) qr,
+.fast 24 (qA (qA v1838 v1844) v1921) qY,
+.fast 60 (qA v1934 v1921) ql,
+.fast 140 (qA v1902 v1921) qP,
+.fast 401 (qA v1976 v1921) zd
 ]
 
-theorem cover631 : RangeProof 625 631 v1967.n v1980.n :=
-  certifiedBlock 625 631 v1967 v1980.n data631
+theorem cover631 : qG 625 631 v1967.n v1980.n :=
+  qB 625 631 v1967 v1980.n data631
 
 private def data641 : List Group := [
-.fast 5 (productValue v1970 v1921) env512x5,
-.fast 24 (productValue v1982 v1929) env512x29,
-.fast 60 (productValue v1934 v1929) env512x89,
-.fast 140 (productValue v1902 v1929) env512x229,
-.fast 411 (productValue v1976 v1929) env512x663
+.fast 5 (qA v1970 v1921) qr,
+.fast 24 (qA v1982 v1929) qY,
+.fast 60 (qA v1934 v1929) ql,
+.fast 140 (qA v1902 v1929) qP,
+.fast 411 (qA v1976 v1929) zc
 ]
 
-theorem cover641 : RangeProof 631 641 v1980.n v1989.n :=
-  certifiedBlock 631 641 v1980 v1989.n data641
+theorem cover641 : qG 631 641 v1980.n v1989.n :=
+  qB 631 641 v1980 v1989.n data641
 
 private def data643 : List Group := [
-.fast 5 (productValue v1970 v1929) env512x5,
-.fast 24 (productValue v1982 v1937) env512x29,
-.fast 60 (productValue v1934 v1937) env512x89,
-.fast 140 (productValue v1902 v1937) env512x229,
-.fast 413 (productValue v1976 v1937) env512x663
+.fast 5 (qA v1970 v1929) qr,
+.fast 24 (qA v1982 v1937) qY,
+.fast 60 (qA v1934 v1937) ql,
+.fast 140 (qA v1902 v1937) qP,
+.fast 413 (qA v1976 v1937) zc
 ]
 
-theorem cover643 : RangeProof 641 643 v1989.n v1997.n :=
-  certifiedBlock 641 643 v1989 v1997.n data643
+theorem cover643 : qG 641 643 v1989.n v1997.n :=
+  qB 641 643 v1989 v1997.n data643
 
 private def data647 : List Group := [
-.fast 5 (productValue v1970 v1937) env512x5,
-.fast 24 (productValue v2003 v1937) env512x29,
-.fast 85 (productValue v2005 v1937) env512x114,
-.fast 215 (mulValue (productValue (productValue (productValue v1543 v1093) v1435) v1895) v1949 10653772441289497851701536353196861284741835642118481027105708977328863510489897695959726905128354517399253649664123453578009916990363976451910316991155540676171917097407218904728935001305376236344957602654812735931473282358785819432153829763979128700888365534662566859438746598400000 201206208787252617793095088519577075712 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x329,
-.fast 317 (productValue v2011 v1949) env512x663
+.fast 5 (qA v1970 v1937) qr,
+.fast 24 (qA v2003 v1937) qY,
+.fast 85 (qA v2005 v1937) qb,
+.fast 215 (qK (qA (qA (qA v1543 v1093) v1435) v1895) v1949 10653772441289497851701536353196861284741835642118481027105708977328863510489897695959726905128354517399253649664123453578009916990363976451910316991155540676171917097407218904728935001305376236344957602654812735931473282358785819432153829763979128700888365534662566859438746598400000 201206208787252617793095088519577075712 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qg,
+.fast 317 (qA v2011 v1949) zc
 ]
 
-theorem cover647 : RangeProof 643 647 v1997.n v2015.n :=
-  certifiedBlock 643 647 v1997 v2015.n data647
+theorem cover647 : qG 643 647 v1997.n v2015.n :=
+  qB 643 647 v1997 v2015.n data647
 
 private def data653 : List Group := [
-.fast 5 (productValue v1904 v1963) env512x5,
-.fast 24 (productValue v1917 v1963) env512x29,
-.fast 85 (productValue v2005 v1949) env512x114,
-.fast 215 (productValue v2019 v1949) env512x329,
-.fast 323 (productValue v2011 v1963) env512x663
+.fast 5 (qA v1904 v1963) qr,
+.fast 24 (qA v1917 v1963) qY,
+.fast 85 (qA v2005 v1949) qb,
+.fast 215 (qA v2019 v1949) qg,
+.fast 323 (qA v2011 v1963) zc
 ]
 
-theorem cover653 : RangeProof 647 653 v2015.n v2024.n :=
-  certifiedBlock 647 653 v2015 v2024.n data653
+theorem cover653 : qG 647 653 v2015.n v2024.n :=
+  qB 647 653 v2015 v2024.n data653
 
 private def data659 : List Group := [
-.fast 5 (productValue v1904 v1979) env512x5,
-.fast 24 (productValue v1917 v1979) env512x29,
-.fast 85 (productValue v2005 v1963) env512x114,
-.fast 215 (productValue v2019 v1963) env512x329,
-.fast 329 (productValue v2011 v1979) env512x663
+.fast 5 (qA v1904 v1979) qr,
+.fast 24 (qA v1917 v1979) qY,
+.fast 85 (qA v2005 v1963) qb,
+.fast 215 (qA v2019 v1963) qg,
+.fast 329 (qA v2011 v1979) zc
 ]
 
-theorem cover659 : RangeProof 653 659 v2024.n v2032.n :=
-  certifiedBlock 653 659 v2024 v2032.n data659
+theorem cover659 : qG 653 659 v2024.n v2032.n :=
+  qB 653 659 v2024 v2032.n data659
 
 private def data661 : List Group := [
-.fast 5 (productValue v2033 v1979) env512x5,
-.fast 24 (productValue v1917 v1988) env512x29,
-.fast 85 (productValue v2036 v1988) env512x114,
-.fast 215 (productValue v2019 v1979) env512x329,
-.fast 331 (productValue v2011 v1988) env512x663
+.fast 5 (qA v2033 v1979) qr,
+.fast 24 (qA v1917 v1988) qY,
+.fast 85 (qA v2036 v1988) qb,
+.fast 215 (qA v2019 v1979) qg,
+.fast 331 (qA v2011 v1988) zc
 ]
 
-theorem cover661 : RangeProof 659 661 v2032.n v2042.n :=
-  certifiedBlock 659 661 v2032 v2042.n data661
+theorem cover661 : qG 659 661 v2032.n v2042.n :=
+  qB 659 661 v2032 v2042.n data661
 
 private def data673 : List Group := [
-.fast 5 (productValue v2033 v1988) env512x5,
-.fast 24 (productValue v1917 v1996) env512x29,
-.fast 85 (productValue v2036 v1996) env512x114,
-.fast 299 (productValue v2046 v1996) env512x413,
-.fast 259 (productValue v2048 v1996) env512x695
+.fast 5 (qA v2033 v1988) qr,
+.fast 24 (qA v1917 v1996) qY,
+.fast 85 (qA v2036 v1996) qb,
+.fast 299 (qA v2046 v1996) zG,
+.fast 259 (qA v2048 v1996) env512x695
 ]
 
-theorem cover673 : RangeProof 661 673 v2042.n v2052.n :=
-  certifiedBlock 661 673 v2042 v2052.n data673
+theorem cover673 : qG 661 673 v2042.n v2052.n :=
+  qB 661 673 v2042 v2052.n data673
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data677 : List Group := [
-.fast 5 (productValue v2033 v1996) env512x5,
-.fast 24 (productValue v1917 v2014) env512x29,
-.fast 85 (productValue v2036 v2014) env512x114,
-.fast 299 (productValue v2046 v2014) env512x413,
-.fast 263 (productValue v2048 v2014) env512x695
+.fast 5 (qA v2033 v1996) qr,
+.fast 24 (qA v1917 v2014) qY,
+.fast 85 (qA v2036 v2014) qb,
+.fast 299 (qA v2046 v2014) zG,
+.fast 263 (qA v2048 v2014) env512x695
 ]
 
-theorem cover677 : RangeProof 673 677 v2052.n v2060.n :=
-  certifiedBlock 673 677 v2052 v2060.n data677
+theorem cover677 : qG 673 677 v2052.n v2060.n :=
+  qB 673 677 v2052 v2060.n data677
 
 private def data683 : List Group := [
-.fast 8 (productValue v1924 v2014) env512x8,
-.fast 36 (productValue v1956 v2023) env512x44,
-.fast 135 (productValue (productValue v1780 v1895) v2023) env512x179,
-.fast 503 (productValue v1976 v2023) env512x695
+.fast 8 (qA v1924 v2014) qi,
+.fast 36 (qA v1956 v2023) qu,
+.fast 135 (qA (qA v1780 v1895) v2023) qZ,
+.fast 503 (qA v1976 v2023) env512x695
 ]
 
-theorem cover683 : RangeProof 677 683 v2060.n v2068.n :=
-  certifiedBlock 677 683 v2060 v2068.n data683
+theorem cover683 : qG 677 683 v2060.n v2068.n :=
+  qB 677 683 v2060 v2068.n data683
 
 private def data691 : List Group := [
-.fast 8 (productValue v1924 v2023) env512x8,
-.fast 36 (productValue v2070 v2023) env512x44,
-.fast 135 (productValue v2072 v2023) env512x179,
-.fast 511 (productValue v1976 v2031) env512x695
+.fast 8 (qA v1924 v2023) qi,
+.fast 36 (qA v2070 v2023) qu,
+.fast 135 (qA v2072 v2023) qZ,
+.fast 511 (qA v1976 v2031) env512x695
 ]
 
-theorem cover691 : RangeProof 683 691 v2068.n v2077.n :=
-  certifiedBlock 683 691 v2068 v2077.n data691
+theorem cover691 : qG 683 691 v2068.n v2077.n :=
+  qB 683 691 v2068 v2077.n data691
 
 private def data701 : List Group := [
-.fast 8 (productValue v1924 v2031) env512x8,
-.fast 36 (productValue v2070 v2031) env512x44,
-.fast 135 (productValue v2072 v2031) env512x179,
-.fast 521 (productValue v2081 v2041) env512x727
+.fast 8 (qA v1924 v2031) qi,
+.fast 36 (qA v2070 v2031) qu,
+.fast 135 (qA v2072 v2031) qZ,
+.fast 521 (qA v2081 v2041) env512x727
 ]
 
-theorem cover701 : RangeProof 691 701 v2077.n v2085.n :=
-  certifiedBlock 691 701 v2077 v2085.n data701
+theorem cover701 : qG 691 701 v2077.n v2085.n :=
+  qB 691 701 v2077 v2085.n data701
 
 private def data709 : List Group := [
-.fast 8 (productValue v1924 v2041) env512x8,
-.fast 51 (productValue v2087 v2051) env512x59,
-.fast 170 (productValue v1902 v2051) env512x229,
-.fast 479 (productValue v2011 v2051) env512x727
+.fast 8 (qA v1924 v2041) qi,
+.fast 51 (qA v2087 v2051) qN,
+.fast 170 (qA v1902 v2051) qP,
+.fast 479 (qA v2011 v2051) env512x727
 ]
 
-theorem cover709 : RangeProof 701 709 v2085.n v2093.n :=
-  certifiedBlock 701 709 v2085 v2093.n data709
+theorem cover709 : qG 701 709 v2085.n v2093.n :=
+  qB 701 709 v2085 v2093.n data709
 
 private def data719 : List Group := [
-.fast 8 (productValue v1924 v2051) env512x8,
-.fast 51 (productValue v2087 v2059) env512x59,
-.fast 170 (productValue v1902 v2059) env512x229,
-.fast 489 (productValue v2011 v2059) env512x727
+.fast 8 (qA v1924 v2051) qi,
+.fast 51 (qA v2087 v2059) qN,
+.fast 170 (qA v1902 v2059) qP,
+.fast 489 (qA v2011 v2059) env512x727
 ]
 
-theorem cover719 : RangeProof 709 719 v2093.n v2100.n :=
-  certifiedBlock 709 719 v2093 v2100.n data719
+theorem cover719 : qG 709 719 v2093.n v2100.n :=
+  qB 709 719 v2093 v2100.n data719
 
 private def data727 : List Group := [
-.fast 9 (productValue v1953 v2067) env512x9,
-.fast 50 (productValue (productValue v1838 v2002) v2059) env512x59,
-.fast 216 (productValue (productValue v1707 v1895) v2067) env512x275,
-.fast 451 (productValue v2048 v2067) env512x727
+.fast 9 (qA v1953 v2067) qV,
+.fast 50 (qA (qA v1838 v2002) v2059) qN,
+.fast 216 (qA (qA v1707 v1895) v2067) env512x275,
+.fast 451 (qA v2048 v2067) env512x727
 ]
 
-theorem cover727 : RangeProof 719 727 v2100.n v2109.n :=
-  certifiedBlock 719 727 v2100 v2109.n data727
+theorem cover727 : qG 719 727 v2100.n v2109.n :=
+  qB 719 727 v2100 v2109.n data727
 
 private def data729 : List Group := [
-.fast 2 (productValue (productValue v2113 v1895) v2067) env512x2
+.fast 2 (qA (qA v2113 v1895) v2067) env512x2
 ]
 
-theorem cover729 : RangeProof 727 729 v2109.n v2116.n :=
-  certifiedBlock 727 729 v2109 v2116.n data729
+theorem cover729 : qG 727 729 v2109.n v2116.n :=
+  qB 727 729 v2109 v2116.n data729
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data733 : List Group := [
-.fast 8 (productValue v2117 v2067) env512x8,
-.fast 36 (productValue v2119 v2067) env512x44,
-.fast 135 (productValue v1976 v2076) env512x179,
-.fast 553 (productValue v1924 v2076) env512x759
+.fast 8 (qA v2117 v2067) qi,
+.fast 36 (qA v2119 v2067) qu,
+.fast 135 (qA v1976 v2076) qZ,
+.fast 553 (qA v1924 v2076) zt
 ]
 
-theorem cover733 : RangeProof 729 733 v2116.n v2125.n :=
-  certifiedBlock 729 733 v2116 v2125.n data733
+theorem cover733 : qG 729 733 v2116.n v2125.n :=
+  qB 729 733 v2116 v2125.n data733
 
 private def data739 : List Group := [
-.fast 8 (productValue v2117 v2076) env512x8,
-.fast 36 (productValue (productValue v1868 v1895) v2084) env512x44,
-.fast 135 (productValue v1976 v2084) env512x179,
-.fast 559 (mulValue v1924 v2084 333054499246118267555953807858217546496117379468844330697278048948767085378249712202992365614044655586888469636285217463876436303071813564613931275940861612130396891238674149742332116073832303569387018955165855063718857244062956546117091152995778154592282294712255107136318523254542407393203560480408336734313318067200000 2060351577981466806201293706440469255290880 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x759
+.fast 8 (qA v2117 v2076) qi,
+.fast 36 (qA (qA v1868 v1895) v2084) qu,
+.fast 135 (qA v1976 v2084) qZ,
+.fast 559 (qK v1924 v2084 333054499246118267555953807858217546496117379468844330697278048948767085378249712202992365614044655586888469636285217463876436303071813564613931275940861612130396891238674149742332116073832303569387018955165855063718857244062956546117091152995778154592282294712255107136318523254542407393203560480408336734313318067200000 2060351577981466806201293706440469255290880 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zt
 ]
 
-theorem cover739 : RangeProof 733 739 v2125.n v2133.n :=
-  certifiedBlock 733 739 v2125 v2133.n data739
+theorem cover739 : qG 733 739 v2125.n v2133.n :=
+  qB 733 739 v2125 v2133.n data739
 
 private def data743 : List Group := [
-.fast 8 (productValue v2003 v2084) env512x8,
-.fast 36 (productValue v2139 v2084) env512x44,
-.fast 135 (productValue v2081 v2092) env512x179,
-.fast 563 (productValue v1924 v2092) env512x759
+.fast 8 (qA v2003 v2084) qi,
+.fast 36 (qA v2139 v2084) qu,
+.fast 135 (qA v2081 v2092) qZ,
+.fast 563 (qA v1924 v2092) zt
 ]
 
-theorem cover743 : RangeProof 739 743 v2133.n v2145.n :=
-  certifiedBlock 739 743 v2133 v2145.n data743
+theorem cover743 : qG 739 743 v2133.n v2145.n :=
+  qB 739 743 v2133 v2145.n data743
 
 private def data751 : List Group := [
-.fast 8 (productValue v2003 v2092) env512x8,
-.fast 36 (productValue v2139 v2092) env512x44,
-.fast 135 (productValue v2081 v2099) env512x179,
-.fast 571 (productValue v1924 v2099) env512x759
+.fast 8 (qA v2003 v2092) qi,
+.fast 36 (qA v2139 v2092) qu,
+.fast 135 (qA v2081 v2099) qZ,
+.fast 571 (qA v1924 v2099) zt
 ]
 
-theorem cover751 : RangeProof 743 751 v2145.n v2152.n :=
-  certifiedBlock 743 751 v2145 v2152.n data751
+theorem cover751 : qG 743 751 v2145.n v2152.n :=
+  qB 743 751 v2145 v2152.n data751
 
 private def data757 : List Group := [
-.fast 8 (productValue v2155 v2099) env512x8,
-.fast 36 (productValue v2139 v2099) env512x44,
-.fast 135 (productValue v2081 v2108) env512x179,
-.fast 577 (productValue v1924 v2108) env512x759
+.fast 8 (qA v2155 v2099) qi,
+.fast 36 (qA v2139 v2099) qu,
+.fast 135 (qA v2081 v2108) qZ,
+.fast 577 (qA v1924 v2108) zt
 ]
 
-theorem cover757 : RangeProof 751 757 v2152.n v2162.n :=
-  certifiedBlock 751 757 v2152 v2162.n data757
+theorem cover757 : qG 751 757 v2152.n v2162.n :=
+  qB 751 757 v2152 v2162.n data757
 
 private def data761 : List Group := [
-.fast 8 (productValue v2155 v2108) env512x8,
-.fast 51 (productValue v2072 v2108) env512x59,
-.fast 170 (productValue v2168 v2108) env512x229,
-.fast 531 (productValue (productValue v2171 v1895) v2124) env512x791
+.fast 8 (qA v2155 v2108) qi,
+.fast 51 (qA v2072 v2108) qN,
+.fast 170 (qA v2168 v2108) qP,
+.fast 531 (qA (qA v2171 v1895) v2124) env512x791
 ]
 
-theorem cover761 : RangeProof 757 761 v2162.n v2176.n :=
-  certifiedBlock 757 761 v2162 v2176.n data761
+theorem cover761 : qG 757 761 v2162.n v2176.n :=
+  qB 757 761 v2162 v2176.n data761
 
 private def data769 : List Group := [
-.fast 8 (productValue v2155 v2124) env512x8,
-.fast 51 (productValue v2072 v2124) env512x59,
-.fast 170 (productValue v2183 v2124) env512x229,
-.fast 539 (mulValue v2189 v2124 112686670678323954983959635216320396468874347819974990806102293303152692645151230421402414671464520472944474301253129509692326245580140178428276905929376559017611957780413964744766934030189271115303683974489401678734425979525608999753896829791523263039663453310981876505598669921303874880716951758199453645688559708105538886437593600000 68874609892523318950157532472438543676866560 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x791
+.fast 8 (qA v2155 v2124) qi,
+.fast 51 (qA v2072 v2124) qN,
+.fast 170 (qA v2183 v2124) qP,
+.fast 539 (qK v2189 v2124 112686670678323954983959635216320396468874347819974990806102293303152692645151230421402414671464520472944474301253129509692326245580140178428276905929376559017611957780413964744766934030189271115303683974489401678734425979525608999753896829791523263039663453310981876505598669921303874880716951758199453645688559708105538886437593600000 68874609892523318950157532472438543676866560 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x791
 ]
 
-theorem cover769 : RangeProof 761 769 v2176.n v2193.n :=
-  certifiedBlock 761 769 v2176 v2193.n data769
+theorem cover769 : qG 761 769 v2176.n v2193.n :=
+  qB 761 769 v2176 v2193.n data769
 
 private def data773 : List Group := [
-.fast 9 (productValue (productValue v2197 v1895) v2132) env512x9,
-.fast 50 (productValue v2072 v2132) env512x59,
-.fast 170 (productValue v2183 v2132) env512x229,
-.fast 543 (productValue v2189 v2132) env512x791
+.fast 9 (qA (qA v2197 v1895) v2132) qV,
+.fast 50 (qA v2072 v2132) qN,
+.fast 170 (qA v2183 v2132) qP,
+.fast 543 (qA v2189 v2132) env512x791
 ]
 
-theorem cover773 : RangeProof 769 773 v2193.n v2205.n :=
-  certifiedBlock 769 773 v2193 v2205.n data773
+theorem cover773 : qG 769 773 v2193.n v2205.n :=
+  qB 769 773 v2193 v2205.n data773
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data787 : List Group := [
-.fast 9 (productValue v2206 v2144) env512x9,
-.fast 50 (productValue v2072 v2144) env512x59,
-.fast 170 (productValue (productValue v2210 v2002) v2144) env512x229,
-.fast 557 (productValue v2189 v2144) env512x791
+.fast 9 (qA v2206 v2144) qV,
+.fast 50 (qA v2072 v2144) qN,
+.fast 170 (qA (qA v2210 v2002) v2144) qP,
+.fast 557 (qA v2189 v2144) env512x791
 ]
 
-theorem cover787 : RangeProof 773 787 v2205.n v2216.n :=
-  certifiedBlock 773 787 v2205 v2216.n data787
+theorem cover787 : qG 773 787 v2205.n v2216.n :=
+  qB 773 787 v2205 v2216.n data787
 
 private def data797 : List Group := [
-.fast 9 (productValue v2206 v2151) env512x9,
-.fast 50 (productValue v2218 v2151) env512x59,
-.fast 270 (mulValue v2048 v2161 14121079205276377375650043485719252644957158554337862546012041358996758262061511168995799703442778534207965289813798247525753754088848165110906009951367446568150659553948303971586496199439513338112356221077606325322421021013948273357101016843424746853672240683930390226302034546357321798596309275020979863276425351487706050030808995913894400000 489775003680165823645564675359562977257717760 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x329,
-.fast 467 (productValue (productValue v2222 v1895) v2161) env512x823
+.fast 9 (qA v2206 v2151) qV,
+.fast 50 (qA v2218 v2151) qN,
+.fast 270 (qK v2048 v2161 14121079205276377375650043485719252644957158554337862546012041358996758262061511168995799703442778534207965289813798247525753754088848165110906009951367446568150659553948303971586496199439513338112356221077606325322421021013948273357101016843424746853672240683930390226302034546357321798596309275020979863276425351487706050030808995913894400000 489775003680165823645564675359562977257717760 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qg,
+.fast 467 (qA (qA v2222 v1895) v2161) zs
 ]
 
-theorem cover797 : RangeProof 787 797 v2216.n v2227.n :=
-  certifiedBlock 787 797 v2216 v2227.n data797
+theorem cover797 : qG 787 797 v2216.n v2227.n :=
+  qB 787 797 v2216 v2227.n data797
 
 private def data809 : List Group := [
-.fast 9 (productValue v2228 v2151) env512x9,
-.fast 50 (productValue v2218 v2161) env512x59,
-.fast 270 (productValue v2048 v2175) env512x329,
-.fast 479 (productValue (productValue v2232 v1895) v2175) env512x823
+.fast 9 (qA v2228 v2151) qV,
+.fast 50 (qA v2218 v2161) qN,
+.fast 270 (qA v2048 v2175) qg,
+.fast 479 (qA (qA v2232 v1895) v2175) zs
 ]
 
-theorem cover809 : RangeProof 797 809 v2227.n v2237.n :=
-  certifiedBlock 797 809 v2227 v2237.n data809
+theorem cover809 : qG 797 809 v2227.n v2237.n :=
+  qB 797 809 v2227 v2237.n data809
 
 private def data811 : List Group := [
-.fast 9 (productValue v2228 v2161) env512x9,
-.fast 80 (productValue v2241 v2175) env512x89,
-.fast 324 (productValue v2243 v2175) env512x413,
-.fast 397 (productValue v2245 v2175) env512x823
+.fast 9 (qA v2228 v2161) qV,
+.fast 80 (qA v2241 v2175) ql,
+.fast 324 (qA v2243 v2175) zG,
+.fast 397 (qA v2245 v2175) zs
 ]
 
-theorem cover811 : RangeProof 809 811 v2237.n v2249.n :=
-  certifiedBlock 809 811 v2237 v2249.n data811
+theorem cover811 : qG 809 811 v2237.n v2249.n :=
+  qB 809 811 v2237 v2249.n data811
 
 private def data821 : List Group := [
-.fast 9 (mulValue v2228 v2175 107074551666245480194113522334988747982662730282756493892841088856894255184940662836072226814524026284599454438403265846881770518769116452162616354681278605817445463736406625488167652427854851595624104731367942032815090923624448233350647598721019859191642546898933312651518712359347213699323569094011181995199275975892085845787812415652679333017600000 2543062519108553315082739660520807766530457600 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x9,
-.fast 80 (productValue v2241 v2192) env512x89,
-.fast 324 (productValue v2243 v2192) env512x413,
-.fast 407 (productValue v2117 v2204) env512x823
+.fast 9 (qK v2228 v2175 107074551666245480194113522334988747982662730282756493892841088856894255184940662836072226814524026284599454438403265846881770518769116452162616354681278605817445463736406625488167652427854851595624104731367942032815090923624448233350647598721019859191642546898933312651518712359347213699323569094011181995199275975892085845787812415652679333017600000 2543062519108553315082739660520807766530457600 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qV,
+.fast 80 (qA v2241 v2192) ql,
+.fast 324 (qA v2243 v2192) zG,
+.fast 407 (qA v2117 v2204) zs
 ]
 
-theorem cover821 : RangeProof 811 821 v2249.n v2256.n :=
-  certifiedBlock 811 821 v2249 v2256.n data821
+theorem cover821 : qG 811 821 v2249.n v2256.n :=
+  qB 811 821 v2249 v2256.n data821
 
 private def data823 : List Group := [
-.fast 14 (productValue v2257 v2204) env512x14,
-.fast 100 (productValue v2259 v2204) env512x114,
-.fast 708 (productValue v1924 v2215) env512x823
+.fast 14 (qA v2257 v2204) qz,
+.fast 100 (qA v2259 v2204) qb,
+.fast 708 (qA v1924 v2215) zs
 ]
 
-theorem cover823 : RangeProof 821 823 v2256.n v2264.n :=
-  certifiedBlock 821 823 v2256 v2264.n data823
+theorem cover823 : qG 821 823 v2256.n v2264.n :=
+  qB 821 823 v2256 v2264.n data823
 
 private def data827 : List Group := [
-.fast 14 (productValue v2257 v2215) env512x14,
-.fast 100 (productValue v2259 v2215) env512x114,
-.fast 712 (productValue v1924 v2226) env512x855
+.fast 14 (qA v2257 v2215) qz,
+.fast 100 (qA v2259 v2215) qb,
+.fast 712 (qA v1924 v2226) env512x855
 ]
 
-theorem cover827 : RangeProof 823 827 v2264.n v2270.n :=
-  certifiedBlock 823 827 v2264 v2270.n data827
+theorem cover827 : qG 823 827 v2264.n v2270.n :=
+  qB 823 827 v2264 v2270.n data827
 
 private def data829 : List Group := [
-.fast 14 (productValue v2257 v2226) env512x14,
-.fast 100 (productValue v2259 v2226) env512x114,
-.fast 714 (productValue (productValue v1943 v2188) v2226) env512x855
+.fast 14 (qA v2257 v2226) qz,
+.fast 100 (qA v2259 v2226) qb,
+.fast 714 (qA (qA v1943 v2188) v2226) env512x855
 ]
 
-theorem cover829 : RangeProof 827 829 v2270.n v2277.n :=
-  certifiedBlock 827 829 v2270 v2277.n data829
+theorem cover829 : qG 827 829 v2270.n v2277.n :=
+  qB 827 829 v2270 v2277.n data829
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data839 : List Group := [
-.fast 14 (productValue v2257 v2236) env512x14,
-.fast 105 (mulValue v2279 v2236 863307431575397654217580664827380354129761000431910582701070867888212528447796376782566733448987866748340347755934480214748371777246995516107754618073740660400529782170901829488217440091088978500146707152313059575482332593868231857364646199363313321931606263652584461626431725126092261452212993801971392387686515746568584281646849767130038628643850976652326400000 55725511529832200379228691952021387634655887360 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x119,
-.fast 719 (productValue v2282 v2236) env512x855
+.fast 14 (qA v2257 v2236) qz,
+.fast 105 (qK v2279 v2236 863307431575397654217580664827380354129761000431910582701070867888212528447796376782566733448987866748340347755934480214748371777246995516107754618073740660400529782170901829488217440091088978500146707152313059575482332593868231857364646199363313321931606263652584461626431725126092261452212993801971392387686515746568584281646849767130038628643850976652326400000 55725511529832200379228691952021387634655887360 (by decide +kernel) (by decide +kernel) (by decide +kernel)) zu,
+.fast 719 (qA v2282 v2236) env512x855
 ]
 
-theorem cover839 : RangeProof 829 839 v2277.n v2286.n :=
-  certifiedBlock 829 839 v2277 v2286.n data839
+theorem cover839 : qG 829 839 v2277.n v2286.n :=
+  qB 829 839 v2277 v2286.n data839
 
 private def data841 : List Group := [
-.fast 14 (productValue v2257 v2248) env512x14,
-.fast 14 (productValue v2279 v2248) env512x29
+.fast 14 (qA v2257 v2248) qz,
+.fast 14 (qA v2279 v2248) qY
 ]
 
-theorem cover841 : RangeProof 839 841 v2286.n v2290.n :=
-  certifiedBlock 839 841 v2286 v2290.n data841
+theorem cover841 : qG 839 841 v2286.n v2290.n :=
+  qB 839 841 v2286 v2290.n data841
 
 private def data853 : List Group := [
-.fast 9 (productValue v2291 v2248) env512x9,
-.fast 50 (productValue v2245 v2248) env512x59,
-.fast 170 (productValue v2294 v2248) env512x229,
-.fast 623 (productValue v2241 v2255) env512x855
+.fast 9 (qA v2291 v2248) qV,
+.fast 50 (qA v2245 v2248) qN,
+.fast 170 (qA v2294 v2248) qP,
+.fast 623 (qA v2241 v2255) env512x855
 ]
 
-theorem cover853 : RangeProof 841 853 v2290.n v2299.n :=
-  certifiedBlock 841 853 v2290 v2299.n data853
+theorem cover853 : qG 841 853 v2290.n v2299.n :=
+  qB 841 853 v2290 v2299.n data853
 
 private def data857 : List Group := [
-.fast 9 (productValue v2291 v2255) env512x9,
-.fast 50 (productValue v2245 v2255) env512x59,
-.fast 170 (productValue v2294 v2255) env512x229,
-.fast 627 (productValue v2241 v2263) env512x887
+.fast 9 (qA v2291 v2255) qV,
+.fast 50 (qA v2245 v2255) qN,
+.fast 170 (qA v2294 v2255) qP,
+.fast 627 (qA v2241 v2263) zV
 ]
 
-theorem cover857 : RangeProof 853 857 v2299.n v2306.n :=
-  certifiedBlock 853 857 v2299 v2306.n data857
+theorem cover857 : qG 853 857 v2299.n v2306.n :=
+  qB 853 857 v2299 v2306.n data857
 
 private def data859 : List Group := [
-.fast 9 (productValue v2168 v2263) env512x9,
-.fast 50 (productValue v2245 v2263) env512x59,
-.fast 170 (productValue v2294 v2263) env512x229,
-.fast 629 (productValue v2310 v2269) env512x887
+.fast 9 (qA v2168 v2263) qV,
+.fast 50 (qA v2245 v2263) qN,
+.fast 170 (qA v2294 v2263) qP,
+.fast 629 (qA v2310 v2269) zV
 ]
 
-theorem cover859 : RangeProof 857 859 v2306.n v2314.n :=
-  certifiedBlock 857 859 v2306 v2314.n data859
+theorem cover859 : qG 857 859 v2306.n v2314.n :=
+  qB 857 859 v2306 v2314.n data859
 
 private def data863 : List Group := [
-.fast 9 (productValue v2168 v2269) env512x9,
-.fast 50 (productValue v2245 v2269) env512x59,
-.fast 170 (productValue v2317 v2269) env512x229,
-.fast 633 (productValue v2310 v2276) env512x887
+.fast 9 (qA v2168 v2269) qV,
+.fast 50 (qA v2245 v2269) qN,
+.fast 170 (qA v2317 v2269) qP,
+.fast 633 (qA v2310 v2276) zV
 ]
 
-theorem cover863 : RangeProof 859 863 v2314.n v2322.n :=
-  certifiedBlock 859 863 v2314 v2322.n data863
+theorem cover863 : qG 859 863 v2314.n v2322.n :=
+  qB 859 863 v2314 v2322.n data863
 
 private def data877 : List Group := [
-.fast 9 (productValue v2168 v2276) env512x9,
-.fast 50 (productValue v2245 v2276) env512x59,
-.fast 170 (productValue (productValue v2210 v2188) v2276) env512x229,
-.fast 647 (productValue v2310 v2285) env512x887
+.fast 9 (qA v2168 v2276) qV,
+.fast 50 (qA v2245 v2276) qN,
+.fast 170 (qA (qA v2210 v2188) v2276) qP,
+.fast 647 (qA v2310 v2285) zV
 ]
 
-theorem cover877 : RangeProof 863 877 v2322.n v2330.n :=
-  certifiedBlock 863 877 v2322 v2330.n data877
+theorem cover877 : qG 863 877 v2322.n v2330.n :=
+  qB 863 877 v2322 v2330.n data877
 
 private def data881 : List Group := [
-.fast 9 (productValue v2168 v2285) env512x9,
-.fast 50 (productValue v2335 v2285) env512x59,
-.fast 170 (productValue (productValue v2281 v1895) v2298) env512x229,
-.fast 651 (productValue (productValue v1955 v2343) v2285) env512x887
+.fast 9 (qA v2168 v2285) qV,
+.fast 50 (qA v2335 v2285) qN,
+.fast 170 (qA (qA v2281 v1895) v2298) qP,
+.fast 651 (qA (qA v1955 v2343) v2285) zV
 ]
 
-theorem cover881 : RangeProof 877 881 v2330.n v2348.n :=
-  certifiedBlock 877 881 v2330 v2348.n data881
+theorem cover881 : qG 877 881 v2330.n v2348.n :=
+  qB 877 881 v2330 v2348.n data881
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data883 : List Group := [
-.fast 9 (productValue v2183 v2298) env512x9,
-.fast 50 (productValue v2335 v2298) env512x59,
-.fast 270 (productValue v2005 v2305) env512x329,
-.fast 553 (productValue v2259 v2305) env512x887
+.fast 9 (qA v2183 v2298) qV,
+.fast 50 (qA v2335 v2298) qN,
+.fast 270 (qA v2005 v2305) qg,
+.fast 553 (qA v2259 v2305) zV
 ]
 
-theorem cover883 : RangeProof 881 883 v2348.n v2355.n :=
-  certifiedBlock 881 883 v2348 v2355.n data883
+theorem cover883 : qG 881 883 v2348.n v2355.n :=
+  qB 881 883 v2348 v2355.n data883
 
 private def data887 : List Group := [
-.fast 9 (productValue v2356 v2298) env512x9,
-.fast 50 (productValue v2335 v2305) env512x59,
-.fast 270 (productValue v2005 v2313) env512x329,
-.fast 557 (productValue v2279 v2313) env512x887
+.fast 9 (qA v2356 v2298) qV,
+.fast 50 (qA v2335 v2305) qN,
+.fast 270 (qA v2005 v2313) qg,
+.fast 557 (qA v2279 v2313) zV
 ]
 
-theorem cover887 : RangeProof 883 887 v2355.n v2363.n :=
-  certifiedBlock 883 887 v2355 v2363.n data887
+theorem cover887 : qG 883 887 v2355.n v2363.n :=
+  qB 883 887 v2355 v2363.n data887
 
 private def data907 : List Group := [
-.fast 9 (productValue v2356 v2305) env512x9,
-.fast 50 (productValue v2335 v2313) env512x59,
-.fast 270 (productValue v2005 v2321) env512x329,
-.fast 577 (productValue v2279 v2321) env512x919
+.fast 9 (qA v2356 v2305) qV,
+.fast 50 (qA v2335 v2313) qN,
+.fast 270 (qA v2005 v2321) qg,
+.fast 577 (qA v2279 v2321) env512x919
 ]
 
-theorem cover907 : RangeProof 887 907 v2363.n v2370.n :=
-  certifiedBlock 887 907 v2363 v2370.n data907
+theorem cover907 : qG 887 907 v2363.n v2370.n :=
+  qB 887 907 v2363 v2370.n data907
 
 private def data911 : List Group := [
-.fast 11 (productValue v2375 v2321) env512x11,
-.fast 78 (productValue v2378 v2321) env512x89,
-.fast 255 (productValue v2119 v2329) env512x344,
-.fast 566 (productValue (productValue v2383 v2002) v2329) env512x919
+.fast 11 (qA v2375 v2321) env512x11,
+.fast 78 (qA v2378 v2321) ql,
+.fast 255 (qA v2119 v2329) env512x344,
+.fast 566 (qA (qA v2383 v2002) v2329) env512x919
 ]
 
-theorem cover911 : RangeProof 907 911 v2370.n v2388.n :=
-  certifiedBlock 907 911 v2370 v2388.n data911
+theorem cover911 : qG 907 911 v2370.n v2388.n :=
+  qB 907 911 v2370 v2388.n data911
 
 private def data919 : List Group := [
-.fast 11 (productValue v2375 v2329) env512x11,
-.fast 78 (productValue v2378 v2329) env512x89,
-.fast 324 (productValue v2393 v2329) env512x413,
-.fast 505 (productValue v2395 v2329) env512x919
+.fast 11 (qA v2375 v2329) env512x11,
+.fast 78 (qA v2378 v2329) ql,
+.fast 324 (qA v2393 v2329) zG,
+.fast 505 (qA v2395 v2329) env512x919
 ]
 
-theorem cover919 : RangeProof 911 919 v2388.n v2399.n :=
-  certifiedBlock 911 919 v2388 v2399.n data919
+theorem cover919 : qG 911 919 v2388.n v2399.n :=
+  qB 911 919 v2388 v2399.n data919
 
 private def data929 : List Group := [
-.fast 14 (productValue v2401 v2347) env512x14,
-.fast 75 (productValue v2228 v2347) env512x89,
-.fast 324 (productValue v2393 v2347) env512x413,
-.fast 515 (productValue (productValue (productValue v2333 v1435) v2002) v2354) env512x955
+.fast 14 (qA v2401 v2347) qz,
+.fast 75 (qA v2228 v2347) ql,
+.fast 324 (qA v2393 v2347) zG,
+.fast 515 (qA (qA (qA v2333 v1435) v2002) v2354) zr
 ]
 
-theorem cover929 : RangeProof 919 929 v2399.n v2410.n :=
-  certifiedBlock 919 929 v2399 v2410.n data929
+theorem cover929 : qG 919 929 v2399.n v2410.n :=
+  qB 919 929 v2399 v2410.n data929
 
 private def data937 : List Group := [
-.fast 14 (productValue v2401 v2354) env512x14,
-.fast 100 (productValue v2412 v2354) env512x114,
-.fast 809 (productValue v2072 v2362) env512x923,
-.fast 13 v2415 env512x955
+.fast 14 (qA v2401 v2354) qz,
+.fast 100 (qA v2412 v2354) qb,
+.fast 809 (qA v2072 v2362) env512x923,
+.fast 13 v2415 zr
 ]
 
-theorem cover937 : RangeProof 929 937 v2410.n v2418.n :=
-  certifiedBlock 929 937 v2410 v2418.n data937
+theorem cover937 : qG 929 937 v2410.n v2418.n :=
+  qB 929 937 v2410 v2418.n data937
 
 private def data941 : List Group := [
-.fast 14 v2415 env512x14,
-.fast 100 (productValue v2412 v2362) env512x114,
-.fast 809 (productValue (productValue (productValue v1689 v2196) v2188) v2362) env512x923,
-.fast 17 (productValue v2401 v2369) env512x955
+.fast 14 v2415 qz,
+.fast 100 (qA v2412 v2362) qb,
+.fast 809 (qA (qA (qA v1689 v2196) v2188) v2362) env512x923,
+.fast 17 (qA v2401 v2369) zr
 ]
 
-theorem cover941 : RangeProof 937 941 v2418.n v2426.n :=
-  certifiedBlock 937 941 v2418 v2426.n data941
+theorem cover941 : qG 937 941 v2418.n v2426.n :=
+  qB 937 941 v2418 v2426.n data941
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data947 : List Group := [
-.fast 14 (mulValue v2429 v2362 283773662057973585391162518836083183362700068952053591727596919552153429336772627580553715743537233017965868657614295046481978171125870209727263324505629811197881730893542049284286500879530300799261685547535501171480294549764372480246848261994169584822330399170838801148144961016236801145784045971936559267148419054426433788353259497809243536661300501957033911537688877059571875161679184492645074752768000000 2074017807584154756268154639543540630242454195404800 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x14,
-.fast 105 (productValue v2431 v2369) env512x119,
-.fast 827 (productValue v2433 v2369) env512x955
+.fast 14 (qK v2429 v2362 283773662057973585391162518836083183362700068952053591727596919552153429336772627580553715743537233017965868657614295046481978171125870209727263324505629811197881730893542049284286500879530300799261685547535501171480294549764372480246848261994169584822330399170838801148144961016236801145784045971936559267148419054426433788353259497809243536661300501957033911537688877059571875161679184492645074752768000000 2074017807584154756268154639543540630242454195404800 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qz,
+.fast 105 (qA v2431 v2369) zu,
+.fast 827 (qA v2433 v2369) zr
 ]
 
-theorem cover947 : RangeProof 941 947 v2426.n v2437.n :=
-  certifiedBlock 941 947 v2426 v2437.n data947
+theorem cover947 : qG 941 947 v2426.n v2437.n :=
+  qB 941 947 v2426 v2437.n data947
 
 private def data953 : List Group := [
-.fast 14 (productValue v2429 v2369) env512x14,
-.fast 105 (productValue v2431 v2387) env512x119,
-.fast 833 (productValue v2433 v2387) env512x955
+.fast 14 (qA v2429 v2369) qz,
+.fast 105 (qA v2431 v2387) zu,
+.fast 833 (qA v2433 v2387) zr
 ]
 
-theorem cover953 : RangeProof 947 953 v2437.n v2443.n :=
-  certifiedBlock 947 953 v2437 v2443.n data953
+theorem cover953 : qG 947 953 v2437.n v2443.n :=
+  qB 947 953 v2437 v2443.n data953
 
 private def data961 : List Group := [
-.fast 14 (productValue v2429 v2387) env512x14,
-.fast 16 (productValue v2445 v2398) env512x39
+.fast 14 (qA v2429 v2387) qz,
+.fast 16 (qA v2445 v2398) env512x39
 ]
 
-theorem cover961 : RangeProof 953 961 v2443.n v2448.n :=
-  certifiedBlock 953 961 v2443 v2448.n data961
+theorem cover961 : qG 953 961 v2443.n v2448.n :=
+  qB 953 961 v2443 v2448.n data961
 
 private def data967 : List Group := [
-.fast 9 (productValue v2294 v2398) env512x9,
-.fast 50 (productValue v2395 v2398) env512x59,
-.fast 170 (productValue v2451 v2398) env512x229,
-.fast 737 (productValue (productValue v2240 v2188) v2409) env512x987
+.fast 9 (qA v2294 v2398) qV,
+.fast 50 (qA v2395 v2398) qN,
+.fast 170 (qA v2451 v2398) qP,
+.fast 737 (qA (qA v2240 v2188) v2409) env512x987
 ]
 
-theorem cover967 : RangeProof 961 967 v2448.n v2457.n :=
-  certifiedBlock 961 967 v2448 v2457.n data967
+theorem cover967 : qG 961 967 v2448.n v2457.n :=
+  qB 961 967 v2448 v2457.n data967
 
 private def data971 : List Group := [
-.fast 9 (productValue v2294 v2409) env512x9,
-.fast 50 (productValue v2395 v2409) env512x59,
-.fast 170 (mulValue v2451 v2409 416853368025905620845569524730189537065780488443147724759414716774605160898313585262125957816200134786055981950566853091258881705505761301891823774131227734689471645723508136152119626952418140096817461414396804126794740948793713216772548668881506371461470301509109113685724299016056360888275576155350934213754602096404923070785003212896685280055722198309130317565018619300990753016057086446323476136260262176650803200000 35554590987156938678882650963603553661299214778368000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x229,
-.fast 741 (productValue v2378 v2417) env512x987
+.fast 9 (qA v2294 v2409) qV,
+.fast 50 (qA v2395 v2409) qN,
+.fast 170 (qK v2451 v2409 416853368025905620845569524730189537065780488443147724759414716774605160898313585262125957816200134786055981950566853091258881705505761301891823774131227734689471645723508136152119626952418140096817461414396804126794740948793713216772548668881506371461470301509109113685724299016056360888275576155350934213754602096404923070785003212896685280055722198309130317565018619300990753016057086446323476136260262176650803200000 35554590987156938678882650963603553661299214778368000 (by decide +kernel) (by decide +kernel) (by decide +kernel)) qP,
+.fast 741 (qA v2378 v2417) env512x987
 ]
 
-theorem cover971 : RangeProof 967 971 v2457.n v2464.n :=
-  certifiedBlock 967 971 v2457 v2464.n data971
+theorem cover971 : qG 967 971 v2457.n v2464.n :=
+  qB 967 971 v2457 v2464.n data971
 
 private def data977 : List Group := [
-.fast 9 (productValue v2294 v2417) env512x9,
-.fast 50 (productValue v2466 v2417) env512x59,
-.fast 170 (productValue v2282 v2425) env512x229,
-.fast 747 (productValue v2378 v2425) env512x987
+.fast 9 (qA v2294 v2417) qV,
+.fast 50 (qA v2466 v2417) qN,
+.fast 170 (qA v2282 v2425) qP,
+.fast 747 (qA v2378 v2425) env512x987
 ]
 
-theorem cover977 : RangeProof 971 977 v2464.n v2472.n :=
-  certifiedBlock 971 977 v2464 v2472.n data977
+theorem cover977 : qG 971 977 v2464.n v2472.n :=
+  qB 971 977 v2464 v2472.n data977
 
 private def data983 : List Group := [
-.fast 9 (productValue v2317 v2425) env512x9,
-.fast 50 (productValue v2466 v2425) env512x59,
-.fast 170 (productValue v2282 v2436) env512x229,
-.fast 753 (productValue v2378 v2436) env512x987
+.fast 9 (qA v2317 v2425) qV,
+.fast 50 (qA v2466 v2425) qN,
+.fast 170 (qA v2282 v2436) qP,
+.fast 753 (qA v2378 v2436) env512x987
 ]
 
-theorem cover983 : RangeProof 977 983 v2472.n v2479.n :=
-  certifiedBlock 977 983 v2472 v2479.n data983
+theorem cover983 : qG 977 983 v2472.n v2479.n :=
+  qB 977 983 v2472 v2479.n data983
 
 private def data991 : List Group := [
-.fast 9 (productValue v2317 v2436) env512x9,
-.fast 50 (productValue v2466 v2436) env512x59,
-.fast 170 (productValue v2282 v2442) env512x229,
-.fast 761 (productValue v2378 v2442) env512x1019
+.fast 9 (qA v2317 v2436) qV,
+.fast 50 (qA v2466 v2436) qN,
+.fast 170 (qA v2282 v2442) qP,
+.fast 761 (qA v2378 v2442) zl
 ]
 
-theorem cover991 : RangeProof 983 991 v2479.n v2486.n :=
-  certifiedBlock 983 991 v2479 v2486.n data991
+theorem cover991 : qG 983 991 v2479.n v2486.n :=
+  qB 983 991 v2479 v2486.n data991
 
 end OMA.LowellFinite
 
 namespace OMA.LowellFinite
 private def data997 : List Group := [
-.fast 9 (productValue v2492 v2436) env512x9,
-.fast 50 (productValue v2466 v2442) env512x59,
-.fast 170 (productValue v2282 v2456) env512x229,
-.fast 767 (productValue v2378 v2456) env512x1019
+.fast 9 (qA v2492 v2436) qV,
+.fast 50 (qA v2466 v2442) qN,
+.fast 170 (qA v2282 v2456) qP,
+.fast 767 (qA v2378 v2456) zl
 ]
 
-theorem cover997 : RangeProof 991 997 v2486.n v2499.n :=
-  certifiedBlock 991 997 v2486 v2499.n data997
+theorem cover997 : qG 991 997 v2486.n v2499.n :=
+  qB 991 997 v2486 v2499.n data997
 
 private def data1009 : List Group := [
-.fast 9 (productValue v2492 v2442) env512x9,
-.fast 50 (productValue v2466 v2456) env512x59,
-.fast 216 (productValue (productValue (productValue v2239 v2196) v2002) v2463) env512x275,
-.fast 733 (productValue v2228 v2463) env512x1019
+.fast 9 (qA v2492 v2442) qV,
+.fast 50 (qA v2466 v2456) qN,
+.fast 216 (qA (qA (qA v2239 v2196) v2002) v2463) env512x275,
+.fast 733 (qA v2228 v2463) zl
 ]
 
-theorem cover1009 : RangeProof 997 1009 v2499.n v2508.n :=
-  certifiedBlock 997 1009 v2499 v2508.n data1009
+theorem cover1009 : qG 997 1009 v2499.n v2508.n :=
+  qB 997 1009 v2499 v2508.n data1009
 
 private def data1013 : List Group := [
-.fast 11 (productValue v2509 v2463) env512x11,
-.fast 78 (productValue v2511 v2463) env512x89,
-.fast 255 (productValue v2514 v2471) env512x344,
-.fast 668 (productValue v2431 v2471) env512x1019
+.fast 11 (qA v2509 v2463) env512x11,
+.fast 78 (qA v2511 v2463) ql,
+.fast 255 (qA v2514 v2471) env512x344,
+.fast 668 (qA v2431 v2471) zl
 ]
 
-theorem cover1013 : RangeProof 1009 1013 v2508.n v2519.n :=
-  certifiedBlock 1009 1013 v2508 v2519.n data1013
+theorem cover1013 : qG 1009 1013 v2508.n v2519.n :=
+  qB 1009 1013 v2508 v2519.n data1013
 
 private def data1019 : List Group := [
-.fast 11 (mulValue v2509 v2471 6876736783158369278575014781962554310842170804737343236219720909801371075113991217963463297906784456852673421420468873026243726445917877319499621280750935131027208379928216613392997503616345711887005550478708072990040571095768816428923367372781351136593948892843877650958688074318417772414701636125461638852133397055547212033541452748841609201858795117079636641346420016477537521766002086120704078992895963305201532798881472865417011200000 3094671599522139942609945939872053310679483654309150720 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x11,
-.fast 78 (productValue v2511 v2471) env512x89,
-.fast 255 (productValue v2514 v2478) env512x344,
-.fast 674 (productValue v2431 v2478) env512x1019
+.fast 11 (qK v2509 v2471 6876736783158369278575014781962554310842170804737343236219720909801371075113991217963463297906784456852673421420468873026243726445917877319499621280750935131027208379928216613392997503616345711887005550478708072990040571095768816428923367372781351136593948892843877650958688074318417772414701636125461638852133397055547212033541452748841609201858795117079636641346420016477537521766002086120704078992895963305201532798881472865417011200000 3094671599522139942609945939872053310679483654309150720 (by decide +kernel) (by decide +kernel) (by decide +kernel)) env512x11,
+.fast 78 (qA v2511 v2471) ql,
+.fast 255 (qA v2514 v2478) env512x344,
+.fast 674 (qA v2431 v2478) zl
 ]
 
-theorem cover1019 : RangeProof 1013 1019 v2519.n v2526.n :=
-  certifiedBlock 1013 1019 v2519 v2526.n data1019
+theorem cover1019 : qG 1013 1019 v2519.n v2526.n :=
+  qB 1013 1019 v2519 v2526.n data1019
 
 private def data1021 : List Group := [
-.fast 14 (productValue (productValue v2400 v2188) v2478) env512x14,
-.fast 75 (productValue v2356 v2478) env512x89,
-.fast 255 (productValue v2514 v2485) env512x344,
+.fast 14 (qA (qA v2400 v2188) v2478) qz,
+.fast 75 (qA v2356 v2478) ql,
+.fast 255 (qA v2514 v2485) env512x344,
 .fast 676 v2531 env512x1020
 ]
 
-theorem cover1021 : RangeProof 1019 1021 v2526.n (v2526.n*1021) :=
-  certifiedBlock 1019 1021 v2526 (v2526.n*1021) data1021
+theorem cover1021 : qG 1019 1021 v2526.n (v2526.n*1021) :=
+  qB 1019 1021 v2526 (v2526.n*1021) data1021
 
 end OMA.LowellFinite
 
@@ -6380,7 +6380,7 @@ theorem intersection_in_list {n : ℕ} (hh : A002182 n) (hd : A095848 n) : n∈l
   · exact (hh.2 m hm hmn).not_ge h
   · exact deep_no_loss hm hmn hd' hfirst hd
 
-theorem universal_in_list {n : ℕ} (h : A095849 n) : n∈listed := by
+theorem zS {n : ℕ} (h : A095849 n) : n∈listed := by
   apply intersection_in_list
   · refine ⟨(h 0).1,fun m hm hmn => ?_⟩
     have hh := (h 0).2 m hm hmn
@@ -6388,18 +6388,18 @@ theorem universal_in_list {n : ℕ} (h : A095849 n) : n∈listed := by
   · exact ⟨0,fun k _ => h k⟩
 
 theorem universal_finite : Set.Finite {n : ℕ | A095849 n} :=
-  listed.finite_toSet.subset (fun _ hn => universal_in_list hn)
+  listed.finite_toSet.subset (fun _ hn => zS hn)
 
 theorem universal_card_le : Set.ncard {n : ℕ | A095849 n} ≤ 74 := by
   have h := Set.ncard_le_ncard (s:={n : ℕ | A095849 n}) (t:={n : ℕ | n∈listed})
-    (fun _ hn => universal_in_list hn) listed.finite_toSet
+    (fun _ hn => zS hn) listed.finite_toSet
   have he : ({n : ℕ | n∈listed} : Set ℕ) = (listed.toFinset : Set ℕ) := by ext; simp
   rw [he,Set.ncard_coe_finset] at h
   exact h.trans (by decide +kernel)
 
 theorem universal_size_le {n : ℕ} (h : A095849 n) : n ≤ 35468006523084668025340848000 := by
   have hh : listed.all (fun k => decide (k ≤ 35468006523084668025340848000)) = true := by decide +kernel
-  exact of_decide_eq_true (List.all_eq_true.mp hh n (universal_in_list h))
+  exact of_decide_eq_true (List.all_eq_true.mp hh n (zS h))
 
 end OMA.LowellFinite
 
@@ -6700,10 +6700,10 @@ noncomputable def horner (z : ℝ) : List ℤ → ℝ
   | [] => 0
   | a::xs => (a:ℝ)+z*horner z xs
 
-def subtractCoeffs : List ℤ → List ℤ → List ℤ
+def qf : List ℤ → List ℤ → List ℤ
   | [],ys => ys.map (-·)
   | xs,[] => xs
-  | a::xs,b::ys => (a-b)::subtractCoeffs xs ys
+  | a::xs,b::ys => (a-b)::qf xs ys
 
 private theorem neg_eval (z : ℝ) (xs : List ℤ) : horner z (xs.map (-·)) = -(horner z xs) := by
   induction xs with
@@ -6711,13 +6711,13 @@ private theorem neg_eval (z : ℝ) (xs : List ℤ) : horner z (xs.map (-·)) = -
   | cons x xs ih => simp [horner,ih]; ring
 
 theorem subtract_eval (z : ℝ) (xs ys : List ℤ) :
-    horner z (subtractCoeffs xs ys)=horner z xs-horner z ys := by
+    horner z (qf xs ys)=horner z xs-horner z ys := by
   induction xs generalizing ys with
-  | nil => simp [subtractCoeffs,neg_eval,horner]
+  | nil => simp [qf,neg_eval,horner]
   | cons x xs ih =>
     cases ys with
-    | nil => simp [subtractCoeffs,horner]
-    | cons y ys => simp only [subtractCoeffs,horner,Int.cast_sub,ih]; ring
+    | nil => simp [qf,horner]
+    | cons y ys => simp only [qf,horner,Int.cast_sub,ih]; ring
 
 private theorem shift_eval (z : ℝ) (k : ℕ) (xs : List ℤ) :
     horner z (List.replicate k 0 ++ xs)=z^k*horner z xs := by
@@ -6725,17 +6725,17 @@ private theorem shift_eval (z : ℝ) (k : ℕ) (xs : List ℤ) :
   | zero => simp
   | succ k ih => simp [List.replicate_succ,horner,ih,pow_succ]; ring
 
-def powerFactors : List ℕ → List ℤ
+def qp : List ℕ → List ℤ
   | [] => [1]
   | k::ks =>
-    let p := powerFactors ks
-    subtractCoeffs p (List.replicate k 0 ++ p)
+    let p := qp ks
+    qf p (List.replicate k 0 ++ p)
 
 theorem powerFactors_eval (z : ℝ) (ks : List ℕ) :
-    horner z (powerFactors ks)=(ks.map (fun k => 1-z^k)).prod := by
+    horner z (qp ks)=(ks.map (fun k => 1-z^k)).prod := by
   induction ks with
-  | nil => simp [powerFactors,horner]
-  | cons x xs ih => simp only [powerFactors,subtract_eval,shift_eval,ih,List.map_cons,List.prod_cons]; ring
+  | nil => simp [qp,horner]
+  | cons x xs ih => simp only [qp,subtract_eval,shift_eval,ih,List.map_cons,List.prod_cons]; ring
 
 def running : ℤ → List ℤ → List ℤ
   | _, [] => []
@@ -6772,16 +6772,16 @@ private theorem positive_eval (z : ℝ) (hz : 0 < z) (xs : List ℤ)
     · exact add_pos_of_pos_of_nonneg (by exact_mod_cast h') (mul_nonneg hz.le (nonnegative_eval _ hz.le _ h.2))
     · exact add_pos_of_nonneg_of_pos (by exact_mod_cast h.1) (mul_pos hz (ih h.2 h'))
 
-def polynomialCheck : ℕ → List ℤ → Bool
+def zC : ℕ → List ℤ → Bool
   | 0,xs => xs.all (fun a => decide (0 ≤ a)) && xs.any (fun a => decide (0 < a))
-  | k+1,xs => decide (0 ≤ xs.sum) && polynomialCheck k (running 0 xs)
+  | k+1,xs => decide (0 ≤ xs.sum) && zC k (running 0 xs)
 
 theorem polynomialCheck_sound {z : ℝ} (hz : 0 < z) (h1 : z < 1) (k : ℕ) (xs : List ℤ)
-    (h : polynomialCheck k xs=true) : 0 < horner z xs := by
+    (h : zC k xs=true) : 0 < horner z xs := by
   induction k generalizing xs with
   | zero => exact positive_eval _ hz xs (Bool.and_eq_true_iff.mp h).1 (Bool.and_eq_true_iff.mp h).2
   | succ k ih =>
-    simp only [polynomialCheck,Bool.and_eq_true,decide_eq_true_eq] at h
+    simp only [zC,Bool.and_eq_true,decide_eq_true_eq] at h
     have hr := running_identity z 0 xs
     simp only [Int.cast_zero,add_zero,zero_add] at hr
     rw [hr]
@@ -6789,7 +6789,7 @@ theorem polynomialCheck_sound {z : ℝ} (hz : 0 < z) (h1 : z < 1) (k : ℕ) (xs 
       (mul_nonneg (by exact_mod_cast h.1) (pow_nonneg hz.le _))
 
 theorem compare_polynomial {z : ℝ} (hz : 0 < z) (h1 : z < 1) (a b : List ℕ) (rounds : ℕ)
-    (h : polynomialCheck rounds (subtractCoeffs (powerFactors a) (powerFactors b))=true) :
+    (h : zC rounds (qf (qp a) (qp b))=true) :
     (b.map (fun e => 1-z^e)).prod < (a.map (fun e => 1-z^e)).prod := by
   have hh := polynomialCheck_sound hz h1 _ _ h
   simpa only [subtract_eval,powerFactors_eval,sub_pos] using hh
@@ -6799,7 +6799,7 @@ end OMA.LowellAnalytic
 namespace OMA.LowellAnalytic
 open Real
 
-theorem transpose_rpow {x : ℝ} (hx : 0 < x) (e : ℕ) (v : ℝ) :
+theorem zm {x : ℝ} (hx : 0 < x) (e : ℕ) (v : ℝ) :
     (x^v)^e=(x^e)^v := by
   rw [← rpow_mul_natCast hx.le,← rpow_natCast_mul hx.le,mul_comm v]
 
@@ -6821,7 +6821,7 @@ theorem grid_lower {t : ℝ} (ht : 0 < t) {A K c : ℕ} (ha : 0 < A) (hK : 0 < K
   have hc : (2:ℝ)^c ≤ (A:ℝ)^K := by exact_mod_cast h
   have hh := rpow_le_rpow_of_nonpos (by positivity : 0 < (2:ℝ)^c) hc
     (show -t/(K:ℝ) ≤ 0 from div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
-  rw [undo_scale (by exact_mod_cast ha) hK,← transpose_rpow (by norm_num : 0 < (2:ℝ))] at hh
+  rw [undo_scale (by exact_mod_cast ha) hK,← zm (by norm_num : 0 < (2:ℝ))] at hh
   exact sub_le_sub_left hh 1
 
 theorem grid_upper {t : ℝ} (ht : 0 < t) {B K d : ℕ} (hb : 0 < B) (hK : 0 < K)
@@ -6829,7 +6829,7 @@ theorem grid_upper {t : ℝ} (ht : 0 < t) {B K d : ℕ} (hb : 0 < B) (hK : 0 < K
   have hc : (B:ℝ)^K ≤ (2:ℝ)^d := by exact_mod_cast h
   have hh := rpow_le_rpow_of_nonpos (pow_pos (by exact_mod_cast hb : 0 < (B:ℝ)) K) hc
     (show -t/(K:ℝ) ≤ 0 from div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
-  rw [undo_scale (by exact_mod_cast hb) hK,← transpose_rpow (by norm_num : 0 < (2:ℝ))] at hh
+  rw [undo_scale (by exact_mod_cast hb) hK,← zm (by norm_num : 0 < (2:ℝ))] at hh
   exact sub_le_sub_left hh 1
 
 noncomputable def realFactors (t : ℝ) (as : List ℕ) : ℝ := (as.map (fun a : ℕ => 1-(a:ℝ)^(-t))).prod
@@ -6882,7 +6882,7 @@ private theorem prod_grid_upper {t : ℝ} (ht : 0 < t) {K : ℕ} (hK : 0 < K) {b
 theorem exceptional_comparison {a b c d : List ℕ} {K : ℕ} (hK : 0 < K)
     (hl : List.Forall₂ (fun v p : ℕ => 0 < p ∧ 2^v ≤ p^K) c a)
     (hu : List.Forall₂ (fun p v : ℕ => 0 < p ∧ p^K ≤ 2^v) b d)
-    {r : ℕ} (h : polynomialCheck r (subtractCoeffs (powerFactors c) (powerFactors d))=true)
+    {r : ℕ} (h : zC r (qf (qp c) (qp d))=true)
     {t : ℝ} (ht : 0 < t) : realFactors t b < realFactors t a := by
   have hz := grid_mem ht hK
   exact (prod_grid_upper ht hK hu).trans_lt ((compare_polynomial hz.1 hz.2 c d r h).trans_le
@@ -6893,41 +6893,41 @@ end OMA.LowellAnalytic
 namespace OMA.LowellAnalytic
 open OMA.S_oeis_a095849 Real
 
-abbrev Signature := List (ℕ × ℕ × ℕ)
+abbrev qX := List (ℕ × ℕ × ℕ)
 
-def number (left : Bool) : Signature → ℕ
+def number (left : Bool) : qX → ℕ
   | [] => 1
   | (p,a,b)::xs => p^(if left then a else b)*number left xs
 
-def thresholds (left : Bool) : Signature → List ℕ
+def qO (left : Bool) : qX → List ℕ
   | [] => []
   | (p,a,b)::xs =>
-    if a=b then thresholds left xs else p^((if left then a else b)+1)::thresholds left xs
+    if a=b then qO left xs else p^((if left then a else b)+1)::qO left xs
 
-def factorChecks : Signature → Bool
+def qT : qX → Bool
   | [] => true
   | (p,_,_)::xs =>
-    decide (p.Prime ∧ number true xs % p ≠ 0 ∧ number false xs % p ≠ 0) && factorChecks xs
+    decide (p.Prime ∧ number true xs % p ≠ 0 ∧ number false xs % p ≠ 0) && qT xs
 
 private theorem primeFactor_ratio {p : ℕ} (hp : p.Prime) (a b : ℕ) {t : ℝ} :
     geom ((p:ℝ)^(-t)) a*(1-((p^(b+1):ℕ):ℝ)^(-t)) =
     geom ((p:ℝ)^(-t)) b*(1-((p^(a+1):ℕ):ℝ)^(-t)) := by
   let z := (p:ℝ)^(-t)
   have hz : 0 < (p:ℝ) := by exact_mod_cast hp.pos
-  simp only [Nat.cast_pow,← transpose_rpow hz]
+  simp only [Nat.cast_pow,← zm hz]
   change geom z a*(1-z^(b+1))=geom z b*(1-z^(a+1))
   rw [← geom_sum_mul_neg z (a+1),← geom_sum_mul_neg z (b+1)]
   unfold geom
   ring
 
-theorem signature_identity (xs : Signature) (h : factorChecks xs=true) {t : ℝ} (ht : 0 < t) :
-    sigmaR (-t) (number true xs)*realFactors t (thresholds false xs) =
-    sigmaR (-t) (number false xs)*realFactors t (thresholds true xs) := by
+theorem signature_identity (xs : qX) (h : qT xs=true) {t : ℝ} (ht : 0 < t) :
+    sigmaR (-t) (number true xs)*realFactors t (qO false xs) =
+    sigmaR (-t) (number false xs)*realFactors t (qO true xs) := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
     obtain ⟨p,a,b⟩ := x
-    simp only [factorChecks,Bool.and_eq_true,decide_eq_true_eq] at h
+    simp only [qT,Bool.and_eq_true,decide_eq_true_eq] at h
     obtain ⟨⟨hp,hna,hnb⟩,hr⟩ := h
     have hc (v : ℕ) (hv : v%p≠0) : p.Coprime v :=
       hp.coprime_iff_not_dvd.mpr (fun hd => hv (Nat.mod_eq_zero_of_dvd hd))
@@ -6935,35 +6935,35 @@ theorem signature_identity (xs : Signature) (h : factorChecks xs=true) {t : ℝ}
     rw [sigma_mul _ ((hc _ hna).pow_left a),sigma_mul _ ((hc _ hnb).pow_left b),sigma_prime _ hp,sigma_prime _ hp]
     by_cases he : a=b
     · subst a
-      simp only [thresholds,if_true]
+      simp only [qO,if_true]
       simpa only [mul_assoc] using congrArg (fun v => geom ((p:ℝ)^(-t)) b*v) (ih hr)
-    · simp only [thresholds,if_neg he,if_true,Bool.false_eq_true,if_false]
+    · simp only [qO,if_neg he,if_true,Bool.false_eq_true,if_false]
       have hxy := primeFactor_ratio (t:=t) hp a b
-      change _ * ((1-((p^(b+1):ℕ):ℝ)^(-t))*realFactors t (thresholds false xs)) =
-        _ * ((1-((p^(a+1):ℕ):ℝ)^(-t))*realFactors t (thresholds true xs))
+      change _ * ((1-((p^(b+1):ℕ):ℝ)^(-t))*realFactors t (qO false xs)) =
+        _ * ((1-((p^(a+1):ℕ):ℝ)^(-t))*realFactors t (qO true xs))
       linear_combination
-        (sigmaR (-t) (number true xs)*realFactors t (thresholds false xs))*hxy +
+        (sigmaR (-t) (number true xs)*realFactors t (qO false xs))*hxy +
         (geom ((p:ℝ)^(-t)) b*(1-((p^(a+1):ℕ):ℝ)^(-t)))*(ih hr)
 
-private theorem threshold_pos (xs : Signature) (h : factorChecks xs=true) (side : Bool) :
-    ∀ k∈thresholds side xs,1 < k := by
+private theorem threshold_pos (xs : qX) (h : qT xs=true) (side : Bool) :
+    ∀ k∈qO side xs,1 < k := by
   induction xs with
-  | nil => simp [thresholds]
+  | nil => simp [qO]
   | cons x xs ih =>
     obtain ⟨p,a,b⟩ := x
-    simp only [factorChecks,Bool.and_eq_true,decide_eq_true_eq] at h
+    simp only [qT,Bool.and_eq_true,decide_eq_true_eq] at h
     by_cases he : a=b
-    · simpa [thresholds,he] using ih h.2
-    · simp only [thresholds,if_neg he]
+    · simpa [qO,he] using ih h.2
+    · simp only [qO,if_neg he]
       intro k hk
       rcases List.mem_cons.mp hk with rfl|hk
       · exact Nat.one_lt_pow (by omega) h.1.1.one_lt
       · exact ih h.2 k hk
 
-theorem signature_compare {xs : Signature} (h : factorChecks xs=true) {t : ℝ} (ht : 0 < t)
-    (hlt : realFactors t (thresholds false xs) < realFactors t (thresholds true xs)) :
+theorem signature_compare {xs : qX} (h : qT xs=true) {t : ℝ} (ht : 0 < t)
+    (hlt : realFactors t (qO false xs) < realFactors t (qO true xs)) :
     sigmaR (-t) (number false xs) < sigmaR (-t) (number true xs) := by
-  have hb : 0 < realFactors t (thresholds false xs) := by
+  have hb : 0 < realFactors t (qO false xs) := by
     unfold realFactors
     apply List.prod_pos
     exact (fun x hx => by
@@ -6975,12 +6975,12 @@ theorem signature_compare {xs : Signature} (h : factorChecks xs=true) {t : ℝ} 
     | nil => decide
     | cons x xs ih =>
       obtain ⟨p,a,b⟩ := x
-      simp only [factorChecks,Bool.and_eq_true,decide_eq_true_eq] at h
+      simp only [qT,Bool.and_eq_true,decide_eq_true_eq] at h
       exact Nat.mul_pos (pow_pos h.1.1.pos _) (ih h.2)
   have hsig : 0 < sigmaR (-t) (number false xs) :=
     Finset.sum_pos' (fun d _ => rpow_nonneg (by positivity) _)
       ⟨1,Nat.mem_divisors.mpr ⟨one_dvd _,hn.ne'⟩,by simp⟩
-  apply lt_of_mul_lt_mul_right (a:=realFactors t (thresholds false xs)) _ hb.le
+  apply lt_of_mul_lt_mul_right (a:=realFactors t (qO false xs)) _ hb.le
   rw [signature_identity xs h ht]
   exact mul_lt_mul_of_pos_left hlt hsig
 
@@ -6994,30 +6994,30 @@ end OMA.LowellAnalytic
 namespace OMA.LowellAnalytic
 open OMA.S_oeis_a095849
 
-def pairChecks (f : ℕ → ℕ → Bool) : List ℕ → List ℕ → Bool
+def zb (f : ℕ → ℕ → Bool) : List ℕ → List ℕ → Bool
   | [],[] => true
-  | a::as_,b::bs => f a b && pairChecks f as_ bs
+  | a::as_,b::bs => f a b && zb f as_ bs
   | _,_ => false
 
 theorem pairChecks_sound {f : ℕ → ℕ → Prop} [DecidableRel f] (as_ bs : List ℕ)
-    (h : pairChecks (fun a b => decide (f a b)) as_ bs=true) : List.Forall₂ f as_ bs := by
+    (h : zb (fun a b => decide (f a b)) as_ bs=true) : List.Forall₂ f as_ bs := by
   induction as_ generalizing bs with
-  | nil => cases bs <;> simp_all [pairChecks]
+  | nil => cases bs <;> simp_all [zb]
   | cons a as_ ih =>
     cases bs with
-    | nil => simp [pairChecks] at h
+    | nil => simp [zb] at h
     | cons b bs =>
-      simp only [pairChecks,Bool.and_eq_true,decide_eq_true_eq] at h
+      simp only [zb,Bool.and_eq_true,decide_eq_true_eq] at h
       exact .cons h.1 (ih _ h.2)
 
-theorem exceptionalSignature (xs : Signature) (c d : List ℕ) (K r : ℕ) (hK : 0 < K)
-    (h : factorChecks xs=true)
-    (hl : pairChecks (fun v p => decide (0 < p ∧ 2^v ≤ p^K)) c (List.insertionSort (· ≤ ·) (thresholds true xs))=true)
-    (hu : pairChecks (fun p v => decide (0 < p ∧ p^K ≤ 2^v)) (List.insertionSort (· ≤ ·) (thresholds false xs)) d=true)
-    (hp : polynomialCheck r (subtractCoeffs (powerFactors c) (powerFactors d))=true) {t : ℝ} (ht : 0 < t) :
+theorem qC (xs : qX) (c d : List ℕ) (K r : ℕ) (hK : 0 < K)
+    (h : qT xs=true)
+    (hl : zb (fun v p => decide (0 < p ∧ 2^v ≤ p^K)) c (List.insertionSort (· ≤ ·) (qO true xs))=true)
+    (hu : zb (fun p v => decide (0 < p ∧ p^K ≤ 2^v)) (List.insertionSort (· ≤ ·) (qO false xs)) d=true)
+    (hp : zC r (qf (qp c) (qp d))=true) {t : ℝ} (ht : 0 < t) :
     sigmaR (-t) (number false xs) < sigmaR (-t) (number true xs) := by
   apply signature_compare h ht
-  rw [← sortedFactors t (thresholds false xs),← sortedFactors t (thresholds true xs)]
+  rw [← sortedFactors t (qO false xs),← sortedFactors t (qO true xs)]
   exact exceptional_comparison hK (pairChecks_sound _ _ hl) (pairChecks_sound _ _ hu) hp ht
 
 end OMA.LowellAnalytic
@@ -7032,572 +7032,572 @@ open OMA.S_oeis_a095849
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair0 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 720 < sigmaR (-t) 840 :=
-  exceptionalSignature [(2,3,4),(3,1,2),(5,1,1),(7,1,0)] [19, 24, 33] [17, 29, 30] 6 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,3,4),(3,1,2),(5,1,1),(7,1,0)] [19, 24, 33] [17, 29, 30] 6 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair1 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 21621600 < sigmaR (-t) 36756720 :=
-  exceptionalSignature [(2,4,5),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [23, 25, 40] [21, 30, 35] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,5),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [23, 25, 40] [21, 30, 35] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair2 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 21621600 < sigmaR (-t) 61261200 :=
-  exceptionalSignature [(2,4,5),(3,2,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [19, 20, 32] [17, 24, 26] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,5),(3,2,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [19, 20, 32] [17, 24, 26] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair3 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 43243200 < sigmaR (-t) 61261200 :=
-  exceptionalSignature [(2,4,6),(3,2,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [38, 40, 65] [33, 51, 56] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,6),(3,2,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] [38, 40, 65] [33, 51, 56] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair4 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 551350800 < sigmaR (-t) 698377680 :=
-  exceptionalSignature [(2,4,4),(3,3,4),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [37, 50, 67] [34, 56, 64] 8 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,4),(3,3,4),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [37, 50, 67] [34, 56, 64] 8 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair5 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 367567200 < sigmaR (-t) 698377680 :=
-  exceptionalSignature [(2,4,5),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [37, 40, 67] [34, 48, 56] 8 9 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,5),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [37, 40, 67] [34, 48, 56] 8 9 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair6 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2205403200 < sigmaR (-t) 2327925600 :=
-  exceptionalSignature [(2,5,6),(3,2,4),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [38, 48, 67] [34, 56, 64] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,6),(3,2,4),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] [38, 48, 67] [34, 56, 64] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair7 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 73329656400 < sigmaR (-t) 80313433200 :=
-  exceptionalSignature [(2,4,4),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,4,4),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair8 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 146659312800 < sigmaR (-t) 160626866400 :=
-  exceptionalSignature [(2,5,5),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,5),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair9 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 293318625600 < sigmaR (-t) 321253732800 :=
-  exceptionalSignature [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair10 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 586637251200 < sigmaR (-t) 642507465600 :=
-  exceptionalSignature [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] [39, 44, 63] [32, 56, 59] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair11 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 963761198400 < sigmaR (-t) 1124388064800 :=
-  exceptionalSignature [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair12 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 1927522396800 < sigmaR (-t) 2248776129600 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair13 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 6746328388800 < sigmaR (-t) 9316358251200 :=
-  exceptionalSignature [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 57, 87] [44, 72, 76] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 57, 87] [44, 72, 76] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair14 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 8995104518400 < sigmaR (-t) 9316358251200 :=
-  exceptionalSignature [(2,6,8),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 63, 87] [44, 76, 81] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 63, 87] [44, 76, 81] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair15 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 13492656777600 < sigmaR (-t) 18632716502400 :=
-  exceptionalSignature [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 57, 87] [44, 72, 76] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 57, 87] [44, 72, 76] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair16 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 26985313555200 < sigmaR (-t) 27949074753600 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 63, 87] [44, 76, 81] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [50, 63, 87] [44, 76, 81] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair17 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 27949074753600 < sigmaR (-t) 32607253879200 :=
-  exceptionalSignature [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair18 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 13492656777600 < sigmaR (-t) 32607253879200 :=
-  exceptionalSignature [(2,5,7),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [6, 6, 9] [5, 8, 8] 1 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,7),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [6, 6, 9] [5, 8, 8] 1 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair19 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 26985313555200 < sigmaR (-t) 32607253879200 :=
-  exceptionalSignature [(2,5,8),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [18, 19, 29] [15, 24, 27] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,8),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] [18, 19, 29] [15, 24, 27] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair20 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 55898149507200 < sigmaR (-t) 65214507758400 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair21 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 195643523275200 < sigmaR (-t) 288807105787200 :=
-  exceptionalSignature [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 44, 69] [35, 56, 59] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 44, 69] [35, 56, 59] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair22 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 130429015516800 < sigmaR (-t) 288807105787200 :=
-  exceptionalSignature [(2,6,7),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [11, 14, 19] [10, 16, 17] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [11, 14, 19] [10, 16, 17] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair23 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 279490747536000 < sigmaR (-t) 288807105787200 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,3),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [57, 62, 63, 89] [45, 72, 72, 84] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,3),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [57, 62, 63, 89] [45, 72, 72, 84] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair24 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 260858031033600 < sigmaR (-t) 288807105787200 :=
-  exceptionalSignature [(2,6,8),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 49, 69] [35, 59, 63] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 49, 69] [35, 59, 63] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair25 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 489108808188000 < sigmaR (-t) 577614211574400 :=
-  exceptionalSignature [(2,7,5),(3,3,4),(5,2,3),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [50, 57, 62, 72, 89] [45, 54, 72, 76, 84] 9 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,5),(3,3,4),(5,2,3),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [50, 57, 62, 72, 89] [45, 54, 72, 76, 84] 9 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair26 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 391287046550400 < sigmaR (-t) 577614211574400 :=
-  exceptionalSignature [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 44, 69] [35, 56, 59] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,3,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 44, 69] [35, 56, 59] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair27 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 558981495072000 < sigmaR (-t) 577614211574400 :=
-  exceptionalSignature [(2,7,8),(3,3,4),(5,2,3),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [38, 41, 48, 59] [30, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,3,4),(5,2,3),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [38, 41, 48, 59] [30, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair28 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 391287046550400 < sigmaR (-t) 866421317361600 :=
-  exceptionalSignature [(2,6,7),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [11, 14, 19] [10, 16, 17] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [11, 14, 19] [10, 16, 17] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair29 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 782574093100800 < sigmaR (-t) 866421317361600 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 49, 69] [35, 59, 63] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [39, 49, 69] [35, 59, 63] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair30 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 866421317361600 < sigmaR (-t) 1010824870255200 :=
-  exceptionalSignature [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] [78, 82, 109] [73, 91, 104] 13 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair31 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 978217616376000 < sigmaR (-t) 1010824870255200 :=
-  exceptionalSignature [(2,5,6),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [90, 95, 104, 148] [75, 105, 119, 140] 15 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,6),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [90, 95, 104, 148] [75, 105, 119, 140] 15 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair32 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 391287046550400 < sigmaR (-t) 1010824870255200 :=
-  exceptionalSignature [(2,5,7),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [6, 6, 9] [5, 8, 8] 1 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,7),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [6, 6, 9] [5, 8, 8] 1 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair33 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 782574093100800 < sigmaR (-t) 1010824870255200 :=
-  exceptionalSignature [(2,5,8),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [18, 19, 29] [15, 24, 27] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,5,8),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [18, 19, 29] [15, 24, 27] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair34 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 1732842634723200 < sigmaR (-t) 2021649740510400 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair35 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 1956435232752000 < sigmaR (-t) 2021649740510400 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [57, 62, 63, 89] [45, 72, 72, 84] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [57, 62, 63, 89] [45, 72, 72, 84] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair36 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 3912870465504000 < sigmaR (-t) 4043299481020800 :=
-  exceptionalSignature [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [38, 41, 48, 59] [30, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] [38, 41, 48, 59] [30, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair37 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 64115177484758400 < sigmaR (-t) 74801040398884800 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair38 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 60649492215312000 < sigmaR (-t) 74801040398884800 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 62, 63, 93] [47, 72, 72, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 62, 63, 93] [47, 72, 72, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair39 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 72779390658374400 < sigmaR (-t) 74801040398884800 :=
-  exceptionalSignature [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 63, 93] [47, 81, 86] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 63, 93] [47, 81, 86] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair40 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 121298984430624000 < sigmaR (-t) 149602080797769600 :=
-  exceptionalSignature [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 62, 72, 93] [47, 72, 81, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] [57, 62, 72, 93] [47, 72, 81, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair41 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2628722276875094400 < sigmaR (-t) 3066842656354276800 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair42 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2244031211966544000 < sigmaR (-t) 3066842656354276800 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [63, 69, 70, 107] [54, 80, 80, 93] 10 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [63, 69, 70, 107] [54, 80, 80, 93] 10 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair43 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2692837454359852800 < sigmaR (-t) 3066842656354276800 :=
-  exceptionalSignature [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [44, 49, 75] [38, 63, 67] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [44, 49, 75] [38, 63, 67] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair44 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2992041615955392000 < sigmaR (-t) 3066842656354276800 :=
-  exceptionalSignature [(2,6,9),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [48, 49, 75] [38, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [48, 49, 75] [38, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair45 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 4488062423933088000 < sigmaR (-t) 6133685312708553600 :=
-  exceptionalSignature [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [57, 62, 72, 96] [49, 72, 81, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [57, 62, 72, 96] [49, 72, 81, 84] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair46 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 5385674908719705600 < sigmaR (-t) 6133685312708553600 :=
-  exceptionalSignature [(2,7,9),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [31, 40, 53] [27, 48, 50] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [31, 40, 53] [27, 48, 50] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair47 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 6732093635899632000 < sigmaR (-t) 9200527969062830400 :=
-  exceptionalSignature [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [34, 35, 39, 53] [27, 40, 47, 48] 5 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [34, 35, 39, 53] [27, 40, 47, 48] 5 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair48 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 8976124847866176000 < sigmaR (-t) 9200527969062830400 :=
-  exceptionalSignature [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [48, 49, 75] [38, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] [48, 49, 75] [38, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair49 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 113035057905629059200 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] [19, 21, 25] [17, 24, 24] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair50 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 92005279690628304000 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [57, 62, 63, 97] [49, 72, 72, 84] 9 9 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [57, 62, 63, 97] [49, 72, 72, 84] 9 9 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair51 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 74053029994895952000 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,7),(3,3,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0),(43,1,0)] [31, 34, 34, 35, 53, 54] [27, 28, 40, 47, 48, 52] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,3,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0),(43,1,0)] [31, 34, 34, 35, 53, 54] [27, 28, 40, 47, 48, 52] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair52 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 61336853127085536000 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,8),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [13, 14, 21] [11, 18, 19] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [13, 14, 21] [11, 18, 19] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair53 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 110406335628753964800 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [44, 49, 75] [38, 63, 67] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [44, 49, 75] [38, 63, 67] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair54 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 122673706254171072000 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,9),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 65] [33, 56, 60] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,3,3),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 65] [33, 56, 60] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair55 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 98737373326527936000 < sigmaR (-t) 131874234223233902400 :=
-  exceptionalSignature [(2,6,9),(3,3,4),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0),(43,1,0)] [38, 41, 41, 42, 64, 65] [33, 33, 48, 56, 60, 63] 6 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,3,4),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0),(43,1,0)] [38, 41, 41, 42, 64, 65] [33, 33, 48, 56, 60, 63] 6 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair56 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 184010559381256608000 < sigmaR (-t) 263748468446467804800 :=
-  exceptionalSignature [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [38, 41, 48, 65] [33, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,3,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [38, 41, 48, 65] [33, 48, 54, 56] 6 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair57 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 220812671257507929600 < sigmaR (-t) 263748468446467804800 :=
-  exceptionalSignature [(2,7,9),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [25, 32, 43] [22, 39, 40] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,3,5),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [25, 32, 43] [22, 39, 40] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair58 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 276015839071884912000 < sigmaR (-t) 395622702669701707200 :=
-  exceptionalSignature [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 47, 65] [33, 48, 56, 58] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 47, 65] [33, 48, 56, 58] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair59 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 184010559381256608000 < sigmaR (-t) 395622702669701707200 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [13, 14, 21] [11, 18, 19] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [13, 14, 21] [11, 18, 19] 2 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair60 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 368021118762513216000 < sigmaR (-t) 395622702669701707200 :=
-  exceptionalSignature [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 65] [33, 56, 60] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] [41, 42, 65] [33, 56, 60] 6 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair61 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 11868681080091051216000 < sigmaR (-t) 18594267025475980238400 :=
-  exceptionalSignature [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 35, 39, 55] [28, 40, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 35, 39, 55] [28, 40, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair62 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 17407398917466875116800 < sigmaR (-t) 18594267025475980238400 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 63, 73] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 63, 73] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair63 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 7912454053394034144000 < sigmaR (-t) 18594267025475980238400 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [20, 21, 33] [17, 27, 28] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [20, 21, 33] [17, 27, 28] 3 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair64 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 15824908106788068288000 < sigmaR (-t) 18594267025475980238400 :=
-  exceptionalSignature [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 66, 70] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair65 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 23737362160182102432000 < sigmaR (-t) 37188534050951960476800 :=
-  exceptionalSignature [(2,7,8),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 39, 40, 55] [28, 45, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 39, 40, 55] [28, 45, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair66 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 34814797834933750233600 < sigmaR (-t) 37188534050951960476800 :=
-  exceptionalSignature [(2,7,9),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 40, 55] [28, 50, 52] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [34, 40, 55] [28, 50, 52] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair67 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 87036994587334375584000 < sigmaR (-t) 92971335127379901192000 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 63, 73] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] [48, 49, 77] [39, 63, 73] 7 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair68 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 681789790934119275408000 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,7),(3,4,3),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 55, 56, 63, 91] [46, 51, 64, 75, 84] 8 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,3),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 55, 56, 63, 91] [46, 51, 64, 75, 84] 8 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair69 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 557828010764279407152000 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 63, 91] [46, 64, 75, 77] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 63, 91] [46, 64, 75, 77] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair70 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 818147749120943130489600 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 91] [46, 72, 84] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 91] [46, 72, 84] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair71 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 371885340509519604768000 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [27, 28, 45] [23, 36, 38] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [27, 28, 45] [23, 36, 38] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair72 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 743770681019039209536000 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [62, 63, 103] [52, 84, 90] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [62, 63, 103] [52, 84, 90] 9 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair73 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 522221967524006253504000 < sigmaR (-t) 985496152350226952635200 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0),(53,1,0)] [34, 34, 35, 39, 55, 57] [28, 29, 47, 48, 50, 52] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0),(53,1,0)] [34, 34, 35, 39, 55, 57] [28, 29, 47, 48, 50, 52] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair74 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 1115656021528558814304000 < sigmaR (-t) 1970992304700453905270400 :=
-  exceptionalSignature [(2,7,8),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 39, 40, 57] [29, 45, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 39, 40, 57] [29, 45, 47, 48] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair75 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 1636295498241886260979200 < sigmaR (-t) 1970992304700453905270400 :=
-  exceptionalSignature [(2,7,9),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 40, 57] [29, 50, 52] 5 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,4,4),(5,2,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 40, 57] [29, 50, 52] 5 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair76 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 3068054059203536739336000 < sigmaR (-t) 3941984609400907810540800 :=
-  exceptionalSignature [(2,8,6),(3,4,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [62, 62, 71, 81, 103] [52, 63, 84, 86, 94] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,8,6),(3,4,5),(5,2,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [62, 62, 71, 81, 103] [52, 63, 84, 86, 94] 9 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair77 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 2231312043057117628608000 < sigmaR (-t) 3941984609400907810540800 :=
-  exceptionalSignature [(2,8,9),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 39, 45, 57] [29, 47, 48, 50] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,8,9),(3,4,5),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [34, 39, 45, 57] [29, 47, 48, 50] 5 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair78 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 4090738745604715652448000 < sigmaR (-t) 4927480761751134763176000 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 91] [46, 72, 84] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [55, 56, 91] [46, 72, 84] 8 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair79 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 4908886494725658782937600 < sigmaR (-t) 4927480761751134763176000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [83, 84, 95, 111, 137] [69, 84, 115, 120, 125] 12 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] [83, 84, 95, 111, 137] [69, 84, 115, 120, 125] 12 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair80 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 162606865137787447184808000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,6),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair81 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 281851899572164908453667200 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,7),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [76, 77, 81, 102, 129] [65, 77, 88, 115, 123] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [76, 77, 81, 102, 129] [65, 77, 88, 115, 123] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair82 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 216809153517049929579744000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [69, 70, 117] [59, 90, 104] 10 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [69, 70, 117] [59, 90, 104] 10 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair83 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 159538811078583910445472000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,8),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0),(59,1,0)] [34, 35, 37, 39, 57, 58] [29, 30, 45, 48, 52, 56] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0),(59,1,0)] [34, 35, 37, 39, 57, 58] [29, 30, 45, 48, 52, 56] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair84 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 260170984220459915495692800 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [76, 77, 87, 102, 129] [65, 77, 105, 110, 115] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [76, 77, 87, 102, 129] [65, 77, 105, 110, 115] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair85 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 118259538282027234316224000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [14, 15, 23] [12, 20, 20] 2 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [14, 15, 23] [12, 20, 20] 2 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair86 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 289078871356066572772992000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,10),(3,4,3),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [55, 56, 63, 94] [48, 51, 84, 88] 8 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,10),(3,4,3),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [55, 56, 63, 94] [48, 51, 84, 88] 8 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair87 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 236519076564054468632448000 < sigmaR (-t) 290721364943316951027384000 :=
-  exceptionalSignature [(2,6,10),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [49, 55, 82] [42, 67, 77] 7 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,10),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [49, 55, 82] [42, 67, 77] 7 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair88 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 325213730275574894369616000 < sigmaR (-t) 581442729886633902054768000 :=
-  exceptionalSignature [(2,7,7),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair89 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 563703799144329816907334400 < sigmaR (-t) 581442729886633902054768000 :=
-  exceptionalSignature [(2,7,8),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [62, 66, 72, 83, 105] [53, 63, 81, 94, 100] 9 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [62, 66, 72, 83, 105] [53, 63, 81, 94, 100] 9 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair90 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 433618307034099859159488000 < sigmaR (-t) 581442729886633902054768000 :=
-  exceptionalSignature [(2,7,9),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 32, 47] [24, 40, 42] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] [27, 32, 47] [24, 40, 42] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair91 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 9593805043129459383903672000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,6),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair92 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 14797224727538657693817528000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,6),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [55, 59, 63, 67, 94, 94] [48, 48, 77, 84, 89, 90] 8 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,6),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [55, 59, 63, 67, 94, 94] [48, 48, 77, 84, 89, 90] 8 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair93 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 16629262074757729598766364800 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,7),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [103, 105, 111, 139, 177] [89, 105, 120, 156, 167] 15 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [103, 105, 111, 139, 177] [89, 105, 120, 156, 167] 15 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair94 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 12683335480747420880415024000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,7),(3,4,6),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 35, 37, 39, 58, 59] [30, 30, 40, 52, 56, 56] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,7),(3,4,6),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 35, 37, 39, 58, 59] [30, 30, 40, 52, 56, 56] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair95 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 12791740057505945845204896000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [103, 105, 177] [89, 135, 156] 15 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [103, 105, 177] [89, 135, 156] 15 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair96 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 8455556987164947253610016000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,8),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 35, 37, 39, 58, 59] [30, 30, 45, 48, 52, 56] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 35, 37, 39, 58, 59] [30, 30, 45, 48, 52, 56] 5 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair97 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 13658976671574145563523872000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,8),(3,4,6),(5,3,3),(7,2,3),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [41, 42, 47, 50, 70, 71] [36, 36, 54, 63, 67, 68] 6 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,8),(3,4,6),(5,3,3),(7,2,3),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [41, 42, 47, 50, 70, 71] [36, 36, 54, 63, 67, 68] 6 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair98 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 16280396436825749257533504000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,9),(3,4,4),(5,3,3),(7,2,3),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [21, 25, 35] [18, 30, 34] 3 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,4),(5,3,3),(7,2,3),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [21, 25, 35] [18, 30, 34] 3 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair99 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 15350088069007135014245875200 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [76, 77, 87, 102, 130] [66, 77, 105, 110, 115] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [76, 77, 87, 102, 130] [66, 77, 105, 110, 115] 11 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair100 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 6977312758639606824657216000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [14, 15, 23] [12, 20, 20] 2 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [14, 15, 23] [12, 20, 20] 2 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair101 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 16911113974329894507220032000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [124, 126, 133, 142, 211, 213] [106, 107, 172, 180, 187, 200] 18 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [124, 126, 133, 142, 211, 213] [106, 107, 172, 180, 187, 200] 18 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair102 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 9105984447716097042349248000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,9),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 28, 31, 33, 47, 47] [24, 24, 39, 40, 42, 45] 4 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,9),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 28, 31, 33, 47, 47] [24, 24, 39, 40, 42, 45] 4 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair103 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 17055653410007927793606528000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,10),(3,4,3),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 49, 55, 83] [42, 45, 73, 77] 7 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,10),(3,4,3),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 49, 55, 83] [42, 45, 73, 77] 7 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair104 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 11274075982886596338146688000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,10),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 28, 29, 47, 47] [24, 24, 42, 44, 45] 4 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,10),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 28, 29, 47, 47] [24, 24, 42, 44, 45] 4 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair105 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 13954625517279213649314432000 < sigmaR (-t) 17734003261542334012670424000 :=
-  exceptionalSignature [(2,6,10),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [35, 39, 59] [30, 48, 55] 5 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,6,10),(3,4,5),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [35, 39, 59] [30, 48, 55] 5 3 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair106 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 19187610086258918767807344000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,7),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 31, 47] [24, 39, 42] 4 5 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair107 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 29594449455077315387635056000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,7),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [55, 59, 63, 67, 94, 94] [48, 48, 77, 84, 89, 90] 8 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,7),(3,4,5),(5,3,3),(7,2,3),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [55, 59, 63, 67, 94, 94] [48, 48, 77, 84, 89, 90] 8 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair108 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 33258524149515459197532729600 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,8),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 51, 56, 65, 83] [42, 49, 63, 73, 78] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,4,4),(5,3,2),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 51, 56, 65, 83] [42, 49, 63, 73, 78] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair109 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 25366670961494841760830048000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,8),(3,4,6),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 37, 39, 40, 58, 59] [30, 30, 45, 52, 56, 56] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,8),(3,4,6),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [34, 37, 39, 40, 58, 59] [30, 30, 45, 52, 56, 56] 5 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair110 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 25583480115011891690409792000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,9),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 32, 47] [24, 40, 42] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,4,4),(5,3,3),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [27, 32, 47] [24, 40, 42] 4 4 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair111 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 16911113974329894507220032000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,9),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 29, 31, 32, 47, 47] [24, 24, 39, 40, 42, 45] 4 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,9),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [27, 29, 31, 32, 47, 47] [24, 24, 39, 40, 42, 45] 4 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair112 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 30700176138014270028491750400 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,10),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 55, 56, 65, 83] [42, 49, 67, 73, 77] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,10),(3,4,5),(5,3,2),(7,2,2),(11,1,2),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] [48, 55, 56, 65, 83] [42, 49, 67, 73, 77] 7 6 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem exceptionalPair113 (t : ℝ) (ht : 0 < t) : sigmaR (-t) 33822227948659789014440064000 < sigmaR (-t) 35468006523084668025340848000 :=
-  exceptionalSignature [(2,7,10),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [62, 66, 71, 72, 105, 106] [53, 54, 86, 94, 99, 100] 9 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
+  qC [(2,7,10),(3,4,5),(5,3,3),(7,2,2),(11,1,2),(13,1,2),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0),(61,1,0)] [62, 66, 71, 72, 105, 106] [53, 54, 86, 94, 99, 100] 9 7 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) ht
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -7645,21 +7645,21 @@ theorem Atom.log_value {v : Atom} (h : v.valid=true) : log v.value=entry v.prime
   have hlog := log_pos (by exact_mod_cast hp : 1 < (v.prime:ℝ))
   rw [Atom.value,mul_assoc,log_mul scale_pos.ne' (mul_pos (by positivity) hlog).ne',entry,add_comm]
 
-def coeffProduct (xs : List Atom) := (xs.map (fun a => a.exponent+1)).prod
-def primesSorted (xs : List Atom) := List.insertionSort (· ≤ ·) (xs.map Atom.prime)
+def zq (xs : List Atom) := (xs.map (fun a => a.exponent+1)).prod
+def zn (xs : List Atom) := List.insertionSort (· ≤ ·) (xs.map Atom.prime)
 
 private theorem prime_product (xs : List Atom) :
     (xs.map Atom.value).prod =
-    (coeffProduct xs : ℝ)*((primesSorted xs).map (fun p : ℕ => scale*log p)).prod := by
+    (zq xs : ℝ)*((zn xs).map (fun p : ℕ => scale*log p)).prod := by
   have perm := ((List.perm_insertionSort (· ≤ ·) (xs.map Atom.prime)).map
     (fun p : ℕ => scale*log p)).prod_eq
-  unfold primesSorted
+  unfold zn
   rw [perm,List.map_map]
   clear perm
   induction xs with
-  | nil => simp [coeffProduct]
+  | nil => simp [zq]
   | cons a xs ih =>
-    simp only [coeffProduct,List.map_cons,List.prod_cons,Nat.cast_mul,Nat.cast_add,Nat.cast_one] at ih ⊢
+    simp only [zq,List.map_cons,List.prod_cons,Nat.cast_mul,Nat.cast_add,Nat.cast_one] at ih ⊢
     rw [ih]
     simp [Atom.value,Function.comp_def]
     ring
@@ -7667,7 +7667,7 @@ private theorem prime_product (xs : List Atom) :
 def prefixOK (strict : Bool) (xs ys : List Atom) : Bool :=
   let cmp := fun a b : ℕ => if strict then decide (b<a) else decide (b≤a)
   cmp (xs.map Atom.lower).prod (ys.map Atom.upper).prod ||
-    (primesSorted xs == primesSorted ys && cmp (coeffProduct xs) (coeffProduct ys))
+    (zn xs == zn ys && cmp (zq xs) (zq ys))
 
 private theorem product_bounds (xs : List Atom) (h : ∀ a∈xs,a.valid=true) :
     ((xs.map Atom.lower).prod:ℝ) ≤ (xs.map Atom.value).prod ∧
@@ -7686,7 +7686,7 @@ theorem prefixOK_sound {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (hy : 
     (strict : Bool) (h : prefixOK strict xs ys=true) :
     if strict then (ys.map Atom.value).prod < (xs.map Atom.value).prod
     else (ys.map Atom.value).prod ≤ (xs.map Atom.value).prod := by
-  have pos : 0 < ((primesSorted xs).map (fun p : ℕ => scale*log p)).prod := by
+  have pos : 0 < ((zn xs).map (fun p : ℕ => scale*log p)).prod := by
     apply List.prod_pos
     intro x hx'
     obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx'
@@ -7743,12 +7743,12 @@ theorem pointSums {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (hy : ∀ a
     have hl := log_lt_log hpos hh
     rwa [sum_logValues _ hy,sum_logValues _ hx,he,add_lt_add_iff_right] at hl
 
-def finalAtom : Atom := ⟨2,256,4096,4096⟩
+def qt : Atom := ⟨2,256,4096,4096⟩
 
-private theorem final_valid : finalAtom.valid=true := by decide +kernel
+private theorem final_valid : qt.valid=true := by decide +kernel
 
 private theorem get_valid (xs : List Atom) (h : ∀ a∈xs,a.valid=true) (i : ℕ) :
-    (xs.getD i finalAtom).valid=true := by
+    (xs.getD i qt).valid=true := by
   by_cases hi : i < xs.length
   · rw [List.getD_eq_getElem _ _ hi]
     exact h _ (List.getElem_mem _)
@@ -7771,25 +7771,25 @@ private theorem take_sum {α : Type} (xs : List α) (d : α) (f : α → ℝ) (i
       simp [add_comm]
       simpa using ih i h
 
-def prefixChecks (xs ys : List Atom) : Bool :=
+def zZ (xs ys : List Atom) : Bool :=
   decide (xs.length=ys.length) &&
-  (List.range xs.length).all (fun k => decide ((xs.getD k finalAtom).limit ≤ (xs.getD (k+1) finalAtom).limit)) &&
+  (List.range xs.length).all (fun k => decide ((xs.getD k qt).limit ≤ (xs.getD (k+1) qt).limit)) &&
   (List.range (xs.length+1)).all (fun k => prefixOK false (xs.take k) (ys.take k)) &&
   prefixOK true xs ys
 
 theorem prefixChecks_sound {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (hy : ∀ a∈ys,a.valid=true)
-    (hc : prefixChecks xs ys=true) {t : ℝ} (ht : 0 < t) :
+    (hc : zZ xs ys=true) {t : ℝ} (ht : 0 < t) :
     (ys.map (fun a => g t a.point)).sum < (xs.map (fun a => g t a.point)).sum := by
-  simp only [prefixChecks,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range] at hc
+  simp only [zZ,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range] at hc
   obtain ⟨⟨⟨he,hord⟩,hweak⟩,hstrict⟩ := hc
-  let x (i : ℕ) := (xs.getD i finalAtom).point
-  let y (i : ℕ) := (ys.getD i finalAtom).point
+  let x (i : ℕ) := (xs.getD i qt).point
+  let y (i : ℕ) := (ys.getD i qt).point
   have sorted (i : ℕ) (hi : i < xs.length) : x i ≤ x (i+1) := by
     have h1 := (of_decide_eq_true (get_valid xs hx i)).1
     have h2 := (of_decide_eq_true (get_valid xs hx (i+1))).1
     change entry _ _ ≤ entry _ _
     rw [entry_eq h1,entry_eq h2]
-    have ha : (1:ℝ) < ((xs.getD i finalAtom).prime:ℝ)^((xs.getD i finalAtom).exponent+1) :=
+    have ha : (1:ℝ) < ((xs.getD i qt).prime:ℝ)^((xs.getD i qt).exponent+1) :=
       one_lt_pow₀ (by exact_mod_cast h1) (by omega)
     exact log_le_log (log_pos ha) (log_le_log (zero_lt_one.trans ha) (by exact_mod_cast hord i hi))
   have weak (i : ℕ) (hi : i ≤ xs.length) : 0 ≤ ∑ j∈Finset.range i,(x j-y j) := by
@@ -7797,14 +7797,14 @@ theorem prefixChecks_sound {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (h
       (fun a ha => hx a (List.mem_of_mem_take ha)) (fun a ha => hy a (List.mem_of_mem_take ha))
       (by simp [he]) false (hweak i (by omega))
     change ((ys.take i).map Atom.point).sum ≤ ((xs.take i).map Atom.point).sum at ht'
-    rw [take_sum _ finalAtom _ i hi,take_sum _ finalAtom _ i (he ▸ hi)] at ht'
+    rw [take_sum _ qt _ i hi,take_sum _ qt _ i (he ▸ hi)] at ht'
     exact (by simpa only [Finset.sum_sub_distrib,sub_nonneg,x,y] using ht')
   have strict := pointSums hx hy he true hstrict
   change (ys.map Atom.point).sum < (xs.map Atom.point).sum at strict
-  have ly (f : Atom → ℝ) : (ys.map f).sum=∑ j∈Finset.range xs.length,f (ys.getD j finalAtom) := by
-    simpa [he] using take_sum ys finalAtom f xs.length he.le
-  have lx (f : Atom → ℝ) : (xs.map f).sum=∑ j∈Finset.range xs.length,f (xs.getD j finalAtom) := by
-    simpa using take_sum xs finalAtom f xs.length le_rfl
+  have ly (f : Atom → ℝ) : (ys.map f).sum=∑ j∈Finset.range xs.length,f (ys.getD j qt) := by
+    simpa [he] using take_sum ys qt f xs.length he.le
+  have lx (f : Atom → ℝ) : (xs.map f).sum=∑ j∈Finset.range xs.length,f (xs.getD j qt) := by
+    simpa using take_sum xs qt f xs.length le_rfl
   rw [ly,lx] at strict
   rw [ly,lx]
   apply prefix_dominates ht x y _ sorted weak
@@ -7829,11 +7829,11 @@ private theorem log_thresholds (t : ℝ) (ht : 0 < t) (xs : List Atom) (hx : ∀
     change 0 < (1-(a.limit:ℝ)^(-t))*realFactors t (xs.map Atom.limit) ∧ _
     refine ⟨mul_pos hv hpos,?_⟩
     change log ((1-(a.limit:ℝ)^(-t))*realFactors t (xs.map Atom.limit)) = g t a.point+_
-    rw [log_mul hv.ne' hpos.ne',hs,Atom.point,g_entry hp,Atom.limit,Nat.cast_pow,← transpose_rpow ha']
+    rw [log_mul hv.ne' hpos.ne',hs,Atom.point,g_entry hp,Atom.limit,Nat.cast_pow,← zm ha']
     rfl
 
 theorem ordinary_factors {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (hy : ∀ a∈ys,a.valid=true)
-    (hc : prefixChecks xs ys=true) {t : ℝ} (ht : 0 < t) :
+    (hc : zZ xs ys=true) {t : ℝ} (ht : 0 < t) :
     realFactors t (ys.map Atom.limit) < realFactors t (xs.map Atom.limit) := by
   obtain ⟨h1,h2⟩ := log_thresholds t ht xs hx
   obtain ⟨h3,h4⟩ := log_thresholds t ht ys hy
@@ -7841,32 +7841,32 @@ theorem ordinary_factors {xs ys : List Atom} (hx : ∀ a∈xs,a.valid=true) (hy 
   rw [h2,h4]
   exact prefixChecks_sound hx hy hc ht
 
-def atomsOf (logs : ℕ → ℕ × ℕ) (side : Bool) : Signature → List Atom
+def atomsOf (logs : ℕ → ℕ × ℕ) (side : Bool) : qX → List Atom
   | [] => []
   | (p,a,b)::rest =>
     if a=b then atomsOf logs side rest
     else ⟨p,if side then a else b,(logs p).1,(logs p).2⟩ :: atomsOf logs side rest
 
-theorem limits_atomsOf (logs : ℕ → ℕ × ℕ) (side : Bool) (xs : Signature) :
-    (atomsOf logs side xs).map Atom.limit=thresholds side xs := by
+theorem limits_atomsOf (logs : ℕ → ℕ × ℕ) (side : Bool) (xs : qX) :
+    (atomsOf logs side xs).map Atom.limit=qO side xs := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
     obtain ⟨p,a,b⟩ := x
-    by_cases he : a=b <;> simp [atomsOf,thresholds,he,Atom.limit,ih]
+    by_cases he : a=b <;> simp [atomsOf,qO,he,Atom.limit,ih]
 
-def orderAtoms (xs : List Atom) := List.insertionSort (fun a b : Atom => a.limit ≤ b.limit) xs
+def zL (xs : List Atom) := List.insertionSort (fun a b : Atom => a.limit ≤ b.limit) xs
 
-theorem ordinarySignature (xs : Signature) (logs : ℕ → ℕ × ℕ) (h : factorChecks xs=true)
+theorem ordinarySignature (xs : qX) (logs : ℕ → ℕ × ℕ) (h : qT xs=true)
     (hx : ∀ side a,a∈atomsOf logs side xs → a.valid=true)
-    (hc : prefixChecks (orderAtoms (atomsOf logs true xs)) (orderAtoms (atomsOf logs false xs))=true)
+    (hc : zZ (zL (atomsOf logs true xs)) (zL (atomsOf logs false xs))=true)
     {t : ℝ} (ht : 0 < t) : sigmaR (-t) (number false xs) < sigmaR (-t) (number true xs) := by
-  have perm (side : Bool) : (orderAtoms (atomsOf logs side xs)).Perm (atomsOf logs side xs) :=
+  have perm (side : Bool) : (zL (atomsOf logs side xs)).Perm (atomsOf logs side xs) :=
     List.perm_insertionSort _ _
-  have hv (side : Bool) : ∀ a∈orderAtoms (atomsOf logs side xs),a.valid=true :=
+  have hv (side : Bool) : ∀ a∈zL (atomsOf logs side xs),a.valid=true :=
     fun a ha => hx side a ((perm side).mem_iff.mp ha)
-  have he (side : Bool) : realFactors t ((orderAtoms (atomsOf logs side xs)).map Atom.limit) =
-      realFactors t (thresholds side xs) := by
+  have he (side : Bool) : realFactors t ((zL (atomsOf logs side xs)).map Atom.limit) =
+      realFactors t (qO side xs) := by
     rw [← limits_atomsOf logs side xs]
     unfold realFactors
     exact (((perm side).map Atom.limit).map (fun a : ℕ => 1-(a:ℝ)^(-t))).prod_eq
@@ -7932,7 +7932,7 @@ end OMA.LowellAnalytic
 namespace OMA.LowellAnalytic
 open OMA.S_oeis_a095849
 
-def primeLogs : ℕ → ℕ × ℕ
+def zj : ℕ → ℕ × ℕ
   | 2 => (4096,4096)
   | 3 => (6492,6493)
   | 5 => (9510,9511)
@@ -7957,10 +7957,10 @@ def primeLogs : ℕ → ℕ × ℕ
   | _ => (0,0)
 
 private theorem certifiedLogs :
-    basis.all (fun p => decide (1 < p ∧ 2^(primeLogs p).1 ≤ p^4096 ∧ p^4096 ≤ 2^(primeLogs p).2))=true := by decide +kernel
+    basis.all (fun p => decide (1 < p ∧ 2^(zj p).1 ≤ p^4096 ∧ p^4096 ≤ 2^(zj p).2))=true := by decide +kernel
 
-private theorem validLogs (xs : Signature) (h : ∀ r∈xs,r.1∈basis) (side : Bool) :
-    ∀ a∈atomsOf primeLogs side xs,a.valid=true := by
+private theorem validLogs (xs : qX) (h : ∀ r∈xs,r.1∈basis) (side : Bool) :
+    ∀ a∈atomsOf zj side xs,a.valid=true := by
   induction xs with
   | nil => simp [atomsOf]
   | cons x xs ih =>
@@ -8108,23 +8108,23 @@ private theorem difficult_sound (xs : List (ℕ × ℕ)) (h : comparisonList xs)
       exact h.1 t ht
     · exact ih h.2 he
 
-def verifyPair (xs : Signature) : Bool :=
-  (factorChecks xs && xs.all (fun r => basis.contains r.1) &&
-    prefixChecks (orderAtoms (atomsOf primeLogs true xs)) (orderAtoms (atomsOf primeLogs false xs))) ||
+def verifyPair (xs : qX) : Bool :=
+  (qT xs && xs.all (fun r => basis.contains r.1) &&
+    zZ (zL (atomsOf zj true xs)) (zL (atomsOf zj false xs))) ||
     difficultPairs.contains (number true xs,number false xs)
 
-theorem verifyPair_sound (xs : Signature) (h : verifyPair xs=true) {t : ℝ} (ht : 0 < t) :
+theorem verifyPair_sound (xs : qX) (h : verifyPair xs=true) {t : ℝ} (ht : 0 < t) :
     sigmaR (-t) (number false xs) < sigmaR (-t) (number true xs) := by
   simp only [verifyPair,Bool.or_eq_true,Bool.and_eq_true,List.all_eq_true,List.contains_iff_mem] at h
   rcases h with ⟨⟨hf,hm⟩,hc⟩|he
-  · exact ordinarySignature xs primeLogs hf (validLogs xs hm) hc ht
+  · exact ordinarySignature xs zj hf (validLogs xs hm) hc ht
   · exact difficult_sound _ verifiedDifficult he ht
 
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
 
-def firstProduct : ℕ → ℕ
+def qU : ℕ → ℕ
   | 2 => 2
   | 3 => 6
   | 5 => 30
@@ -8148,15 +8148,15 @@ def firstProduct : ℕ → ℕ
   | 73 => 40729680599249024150621323470
   | p => (basis.filter (fun q => q≤p)).prod
 
-private theorem firstProduct_eq (p : ℕ) : firstProduct p=(basis.filter (fun q => q≤p)).prod := by
-  unfold firstProduct
+private theorem firstProduct_eq (p : ℕ) : qU p=(basis.filter (fun q => q≤p)).prod := by
+  unfold qU
   split <;> rfl
 
 theorem basis_prime {p : ℕ} (h : p∈basis) : p.Prime :=
   of_decide_eq_true (List.all_eq_true.mp (show basis.all (fun q => decide q.Prime)=true by decide +kernel) p h)
 
-theorem firstProduct_ge {p : ℕ} (h : p∈basis) : 1 < firstProduct p :=
-  of_decide_eq_true (List.all_eq_true.mp (show basis.all (fun q => decide (1 < firstProduct q))=true by decide +kernel) p h)
+theorem firstProduct_ge {p : ℕ} (h : p∈basis) : 1 < qU p :=
+  of_decide_eq_true (List.all_eq_true.mp (show basis.all (fun q => decide (1 < qU q))=true by decide +kernel) p h)
 
 theorem cost_pos (f : ℕ → ℕ) : 0 < cost basis f := by
   apply List.prod_pos
@@ -8203,7 +8203,7 @@ theorem cost_first (ps : List ℕ) (p e : ℕ) :
 def Desc (f : ℕ → ℕ) : Prop := ∀ p∈basis,∀ q∈basis,p≤q → f q ≤ f p
 
 theorem residual_cap {b : ℕ → ℕ} (hb : Desc b) {p : ℕ} (hp : p∈basis) {slack : ℕ}
-    (h : cost basis b ≤ slack) : b p ≤ Nat.log (firstProduct p) slack := by
+    (h : cost basis b ≤ slack) : b p ≤ Nat.log (qU p) slack := by
   apply Nat.le_log_of_pow_le (firstProduct_ge hp)
   rw [firstProduct_eq,← cost_first]
   apply (cost_le basis _ b (fun q hq => (basis_prime hq).pos) _).trans h
@@ -8213,12 +8213,12 @@ theorem residual_cap {b : ℕ → ℕ} (hb : Desc b) {p : ℕ} (hp : p∈basis) 
   · exact Nat.zero_le _
 
 theorem bump_cost (fix : ℕ → ℕ) (p : ℕ) :
-    cost basis (fun q => fix q + if q≤p then 1 else 0)=cost basis fix * firstProduct p := by
+    cost basis (fun q => fix q + if q≤p then 1 else 0)=cost basis fix * qU p := by
   rw [cost_add,cost_first,pow_one,firstProduct_eq]
 
 theorem residual_split (b : ℕ → ℕ) {p : ℕ} (hp : p∈basis) (hpos : 0 < b p) (hb : Desc b)
     (hzero : ∀ q∈basis,p < q → b q=0) :
-    cost basis b = firstProduct p*cost basis (fun q => b q-1) := by
+    cost basis b = qU p*cost basis (fun q => b q-1) := by
   rw [firstProduct_eq,← pow_one (basis.filter (fun q => q≤p)).prod,← cost_first,← cost_add]
   apply cost_eq
   intro q hq
@@ -8237,9 +8237,9 @@ inductive SearchTree where
   | leaf
   | fork (p : ℕ) (lo hi : SearchTree)
 
-def boundExponent (top slack q : ℕ) := if q≤top then Nat.log (firstProduct q) slack else 0
+def boundExponent (top slack q : ℕ) := if q≤top then Nat.log (qU q) slack else 0
 
-def signatureFor (a f : ℕ → ℕ) : Signature := basis.map (fun p => (p,a p,f p))
+def qx (a f : ℕ → ℕ) : qX := basis.map (fun p => (p,a p,f p))
 
 private theorem num_map (ps : List ℕ) (a b : ℕ → ℕ) (side : Bool) :
     number side (ps.map fun p => (p,a p,b p)) = cost ps (if side then a else b) := by
@@ -8248,43 +8248,43 @@ private theorem num_map (ps : List ℕ) (a b : ℕ → ℕ) (side : Bool) :
   | cons p ps ih => cases side <;> simp [cost,number,ih]
 
 def splitOK (top slack p : ℕ) : Bool := basis.contains p && decide (p ≤ top) &&
-  basis.all (fun q => decide (p < q → q ≤ top → slack < firstProduct q))
+  basis.all (fun q => decide (p < q → q ≤ top → slack < qU q))
 
-def divisorCount (side : Bool) : Signature → ℕ
+def qy (side : Bool) : qX → ℕ
   | [] => 1
-  | (_,a,b)::xs => ((if side then a else b)+1)*divisorCount side xs
+  | (_,a,b)::xs => ((if side then a else b)+1)*qy side xs
 
-private theorem count_eq (xs : Signature) (hc : factorChecks xs=true) (side : Bool) :
-    (number side xs).divisors.card=divisorCount side xs := by
+private theorem count_eq (xs : qX) (hc : qT xs=true) (side : Bool) :
+    (number side xs).divisors.card=qy side xs := by
   induction xs with
-  | nil => simp [number,divisorCount]
+  | nil => simp [number,qy]
   | cons row xs ih =>
     obtain ⟨p,a,b⟩ := row
-    simp only [factorChecks,Bool.and_eq_true,decide_eq_true_eq] at hc
+    simp only [qT,Bool.and_eq_true,decide_eq_true_eq] at hc
     obtain ⟨⟨hp,ha,hb⟩,hr⟩ := hc
     have hco (n : ℕ) (h : n%p≠0) : p.Coprime n := hp.coprime_iff_not_dvd.mpr (fun hd => h (Nat.mod_eq_zero_of_dvd hd))
     cases side with
     | false =>
-      simp only [number,divisorCount,Bool.false_eq_true,if_false,(hco _ hb).pow_left b |>.card_divisors_mul]
+      simp only [number,qy,Bool.false_eq_true,if_false,(hco _ hb).pow_left b |>.card_divisors_mul]
       rw [ih hr]
       simp [Nat.divisors_prime_pow hp]
     | true =>
-      simp only [number,divisorCount,if_true,(hco _ ha).pow_left a |>.card_divisors_mul]
+      simp only [number,qy,if_true,(hco _ ha).pow_left a |>.card_divisors_mul]
       rw [ih hr]
       simp [Nat.divisors_prime_pow hp]
 
-def zeroCheck (xs : Signature) := factorChecks xs && decide (divisorCount false xs < divisorCount true xs)
+def zeroCheck (xs : qX) := qT xs && decide (qy false xs < qy true xs)
 
-theorem zeroCheck_sound (xs : Signature) (h : zeroCheck xs=true) :
+theorem zeroCheck_sound (xs : qX) (h : zeroCheck xs=true) :
     sigmaR 0 (number false xs) < sigmaR 0 (number true xs) := by
   simp only [zeroCheck,Bool.and_eq_true,decide_eq_true_eq] at h
   simpa [sigmaR,count_eq _ h.1] using h.2
 
 
 /-- One certificate proves strict comparison at zero and at every negative exponent. -/
-def fullPair (xs : Signature) := zeroCheck xs && verifyPair xs
+def fullPair (xs : qX) := zeroCheck xs && verifyPair xs
 
-theorem fullPair_sound (xs : Signature) (h : fullPair xs=true) {t : ℝ} (ht : 0 ≤ t) :
+theorem qH (xs : qX) (h : fullPair xs=true) {t : ℝ} (ht : 0 ≤ t) :
     sigmaR (-t) (number false xs) < sigmaR (-t) (number true xs) := by
   obtain ⟨hz,hr⟩ := Bool.and_eq_true_iff.mp h
   rcases ht.eq_or_lt with he|hp
@@ -8304,7 +8304,7 @@ private theorem coprime_number {p : ℕ} (ps : List ℕ) (a b : ℕ → ℕ) (si
 
 private theorem checks_of_distinct_primes (ps : List ℕ) (a b : ℕ → ℕ)
     (hp : ∀ p ∈ ps, Nat.Prime p) (hd : ps.Pairwise Nat.Coprime) :
-    factorChecks (ps.map fun q => (q,a q,b q)) = true := by
+    qT (ps.map fun q => (q,a q,b q)) = true := by
   induction ps with
   | nil => rfl
   | cons p qs ih =>
@@ -8313,10 +8313,10 @@ private theorem checks_of_distinct_primes (ps : List ℕ) (a b : ℕ → ℕ)
     have hv (side : Bool) : number side (qs.map fun q => (q,a q,b q)) % p ≠ 0 := by
       intro hz
       exact pp.coprime_iff_not_dvd.mp (coprime_number qs a b side hcop) (Nat.dvd_of_mod_eq_zero hz)
-    simp only [List.map_cons,factorChecks,Bool.and_eq_true,decide_eq_true_eq]
+    simp only [List.map_cons,qT,Bool.and_eq_true,decide_eq_true_eq]
     exact ⟨⟨pp,hv true,hv false⟩,ih (fun q hq => hp q (by simp [hq])) hr⟩
 
-private theorem basisChecks (a b : ℕ → ℕ) : factorChecks (signatureFor a b) = true := by
+private theorem basisChecks (a b : ℕ → ℕ) : qT (qx a b) = true := by
   apply checks_of_distinct_primes
   · have h : basis.all (fun p => decide p.Prime) = true := by decide +kernel
     intro p hp
@@ -8325,30 +8325,30 @@ private theorem basisChecks (a b : ℕ → ℕ) : factorChecks (signatureFor a b
 
 /-- At a tree leaf the primes come from the fixed certified basis. -/
 def canonicalPair (a b : ℕ → ℕ) :=
-  let xs := signatureFor a b
-  decide (divisorCount false xs < divisorCount true xs) &&
-    (prefixChecks (orderAtoms (atomsOf primeLogs true xs)) (orderAtoms (atomsOf primeLogs false xs)) ||
+  let xs := qx a b
+  decide (qy false xs < qy true xs) &&
+    (zZ (zL (atomsOf zj true xs)) (zL (atomsOf zj false xs)) ||
       difficultPairs.contains (number true xs, number false xs))
 
 theorem canonicalPair_sound {a b : ℕ → ℕ} (hc : canonicalPair a b = true) {t : ℝ} (ht : 0 ≤ t) :
-    sigmaR (-t) (number false (signatureFor a b)) < sigmaR (-t) (number true (signatureFor a b)) := by
-  have hb : (signatureFor a b).all (fun r => basis.contains r.1) = true := by
-    simp [signatureFor,List.all_eq_true]
-  apply fullPair_sound _ _ ht
+    sigmaR (-t) (number false (qx a b)) < sigmaR (-t) (number true (qx a b)) := by
+  have hb : (qx a b).all (fun r => basis.contains r.1) = true := by
+    simp [qx,List.all_eq_true]
+  apply qH _ _ ht
   simpa only [canonicalPair,fullPair,zeroCheck,verifyPair,basisChecks,hb,Bool.true_and] using hc
 
 
-def checkTree (n previous : ℕ) (a : ℕ → ℕ) : SearchTree → ℕ → ℕ → (ℕ → ℕ) → Bool
+def qL (n previous : ℕ) (a : ℕ → ℕ) : SearchTree → ℕ → ℕ → (ℕ → ℕ) → Bool
   | .leaf,top,m,f =>
     let high := fun q => f q+boundExponent top ((n-1)/m) q
     decide (cost basis high < previous) || canonicalPair a high
   | .fork p l r,top,m,f =>
-    splitOK top ((n-1)/m) p && checkTree n previous a l (p-1) m f &&
-      checkTree n previous a r p (m*firstProduct p) (fun q => f q+if q≤p then 1 else 0)
+    splitOK top ((n-1)/m) p && qL n previous a l (p-1) m f &&
+      qL n previous a r p (m*qU p) (fun q => f q+if q≤p then 1 else 0)
 
 theorem checkTree_sound {n previous : ℕ} {a : ℕ → ℕ} (ha : cost basis a=n)
     (tree : SearchTree) {top m : ℕ} {f b : ℕ → ℕ} (hm : m=cost basis f)
-    (hc : checkTree n previous a tree top m f=true) (hs : Desc b)
+    (hc : qL n previous a tree top m f=true) (hs : Desc b)
     (outside : ∀ q∈basis,top < q → b q=0) (hlt : m*cost basis b < n)
     {t : ℝ} (ht : 0 ≤ t) (hprev : ∀ v : ℕ,0 < v → v < previous → sigmaR (-t) v < sigmaR (-t) n) :
     sigmaR (-t) (m*cost basis b) < sigmaR (-t) n := by
@@ -8370,12 +8370,12 @@ theorem checkTree_sound {n previous : ℕ} {a : ℕ → ℕ} (ha : cost basis a=
     rcases Bool.or_eq_true_iff.mp hc with hsmall|hwin
     · exact hprev _ (Nat.mul_pos hpos (cost_pos b)) ((Nat.le_of_dvd hu hd').trans_lt (of_decide_eq_true hsmall))
     · have h := canonicalPair_sound hwin ht
-      change sigmaR (-t) (number false (signatureFor a (fun q => f q+e q))) <
-        sigmaR (-t) (number true (signatureFor a (fun q => f q+e q))) at h
-      simp only [signatureFor,num_map,Bool.false_eq_true,if_false,if_true,ha] at h
+      change sigmaR (-t) (number false (qx a (fun q => f q+e q))) <
+        sigmaR (-t) (number true (qx a (fun q => f q+e q))) at h
+      simp only [qx,num_map,Bool.false_eq_true,if_false,if_true,ha] at h
       exact (divisor_monotone hu hd' (-t)).trans_lt h
   | fork p l r il ir =>
-    simp only [checkTree,Bool.and_eq_true,splitOK,List.contains_iff_mem,decide_eq_true_eq,
+    simp only [qL,Bool.and_eq_true,splitOK,List.contains_iff_mem,decide_eq_true_eq,
       List.all_eq_true] at hc
     obtain ⟨⟨⟨⟨hp,hpt⟩,hnxt⟩,hl⟩,hr⟩ := hc
     have hz (q : ℕ) (hq : q∈basis) (h : p < q) : b q=0 := by
@@ -8393,14 +8393,14 @@ theorem checkTree_sound {n previous : ℕ} {a : ℕ → ℕ} (ha : cost basis a=
       · exact hz q hq hh
     · let b' := fun q => b q-1
       have split := residual_split b hp (Nat.pos_of_ne_zero hbp) hs hz
-      have he : m*cost basis b=m*firstProduct p*cost basis b' := by rw [split,Nat.mul_assoc]
+      have he : m*cost basis b=m*qU p*cost basis b' := by rw [split,Nat.mul_assoc]
       rw [he]
       apply ir (by rw [bump_cost,← hm]) hr (fun j hj k hk h => Nat.sub_le_sub_right (hs j hj k hk h) 1)
         (fun q hq hh => by simp [hz q hq hh]) (he ▸ hlt)
       · exact Nat.mul_pos hpos (zero_lt_one.trans (firstProduct_ge hp))
       · apply (Nat.le_div_iff_mul_le (Nat.mul_pos hpos (zero_lt_one.trans (firstProduct_ge hp)))).mpr
         rw [Nat.mul_comm]
-        change m*firstProduct p*cost basis b' ≤ n-1
+        change m*qU p*cost basis b' ≤ n-1
         omega
 
 end OMA.LowellAnalytic
@@ -8408,14 +8408,14 @@ end OMA.LowellAnalytic
 namespace OMA.LowellAnalytic
 open OMA.S_oeis_a095849
 
-def Nonpositive (n : ℕ) : Prop := ∀ t : ℝ,0 ≤ t → ∀ m : ℕ,0 < m → m < n → sigmaR (-t) m < sigmaR (-t) n
+def qD (n : ℕ) : Prop := ∀ t : ℝ,0 ≤ t → ∀ m : ℕ,0 < m → m < n → sigmaR (-t) m < sigmaR (-t) n
 
-theorem one_nonpositive : Nonpositive 1 := fun _ _ _ _ _ => by omega
+theorem one_nonpositive : qD 1 := fun _ _ _ _ _ => by omega
 
-theorem tree_record {n previous : ℕ} (a : ℕ → ℕ) (tree : SearchTree)
+theorem qI {n previous : ℕ} (a : ℕ → ℕ) (tree : SearchTree)
     (ha : cost basis a=n) (hmax : n ≤ 35468006523084668025340848000)
-    (h : checkTree n previous a tree 73 1 (fun _ => 0)=true) (prev : Nonpositive previous)
-    (cross : ∀ t : ℝ,0 ≤ t → sigmaR (-t) previous < sigmaR (-t) n) : Nonpositive n := by
+    (h : qL n previous a tree 73 1 (fun _ => 0)=true) (prev : qD previous)
+    (cross : ∀ t : ℝ,0 ≤ t → sigmaR (-t) previous < sigmaR (-t) n) : qD n := by
   intro t ht
   apply sufficient_canonical ht
   intro m hm hmn hc
@@ -8517,12 +8517,12 @@ private def nodeChunk : ℕ → ℕ
   | 74 => 0x1b94a8e0912930e0c2521eca3ca03b0009462601d28a4401a5106ca1ca10b00051317282db61c0192d83c9fc9ab5
   | _ => 0
 
-def indexedTree : ℕ → ℕ → SearchTree
+def qJ : ℕ → ℕ → SearchTree
   | 0,_ => .leaf
   | d+1,i =>
     if i = 0 then .leaf else
       let w := nodeChunk (i/32) >>> (31*(i%32))
-      .fork (w%128) (indexedTree d ((w >>> 7)%4096)) (indexedTree d ((w >>> 19)%4096))
+      .fork (w%128) (qJ d ((w >>> 7)%4096)) (qJ d ((w >>> 19)%4096))
 
 end OMA.LowellAnalytic
 
@@ -8541,7 +8541,7 @@ structure ComparisonJob where
 namespace ComparisonJob
 
 abbrev valid (x : ComparisonJob) : Prop :=
-  checkTree x.n x.previous x.exponents x.tree x.top x.multiple x.used = true
+  qL x.n x.previous x.exponents x.tree x.top x.multiple x.used = true
 
 def splitValid (x : ComparisonJob) : Bool :=
   match x.tree with
@@ -8552,7 +8552,7 @@ def child (x : ComparisonJob) (right : Bool) : ComparisonJob :=
   match x.tree with
   | .leaf => x
   | .fork p l r => if right then
-      {x with tree := r, top := p, multiple := x.multiple * firstProduct p,
+      {x with tree := r, top := p, multiple := x.multiple * qU p,
               used := fun q => x.used q + if q ≤ p then 1 else 0}
     else {x with tree := l, top := p-1}
 
@@ -8577,9 +8577,9 @@ theorem combine {root : ComparisonJob} {d i : ℕ}
     cases tree with
     | leaf => simp [splitValid] at hs
     | fork p l r =>
-      simpa only [valid,checkTree,Bool.and_eq_true] using
-        (show (splitOK top ((n-1)/m) p = true ∧ checkTree n prev a l (p-1) m f = true) ∧
-          checkTree n prev a r p (m*firstProduct p) (fun q => f q + if q≤p then 1 else 0) = true
+      simpa only [valid,qL,Bool.and_eq_true] using
+        (show (splitOK top ((n-1)/m) p = true ∧ qL n prev a l (p-1) m f = true) ∧
+          qL n prev a r p (m*qU p) (fun q => f q + if q≤p then 1 else 0) = true
           from ⟨⟨hs,hl⟩,hr⟩)
 
 theorem segment {root : ComparisonJob} {d i : ℕ}
@@ -8594,8 +8594,8 @@ def treeFor1 := SearchTree.leaf
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert1 : checkTree 2 1 ex1 treeFor1 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass1 : Nonpositive 1 → Nonpositive 2 := fun h => tree_record ex1 treeFor1 (by decide +kernel) (by decide) cert1 h (fun t ht => fullPair_sound [(2,1,0)] (by decide +kernel) ht)
+theorem cert1 : qL 2 1 ex1 treeFor1 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass1 : qD 1 → qD 2 := fun h => qI ex1 treeFor1 (by decide +kernel) (by decide) cert1 h (fun t ht => qH [(2,1,0)] (by decide +kernel) ht)
 
 def ex2 : ℕ → ℕ
   | 2 => 2
@@ -8604,8 +8604,8 @@ def treeFor2 := SearchTree.leaf
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert2 : checkTree 4 2 ex2 treeFor2 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass2 : Nonpositive 2 → Nonpositive 4 := fun h => tree_record ex2 treeFor2 (by decide +kernel) (by decide) cert2 h (fun t ht => fullPair_sound [(2,2,1)] (by decide +kernel) ht)
+theorem cert2 : qL 4 2 ex2 treeFor2 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass2 : qD 2 → qD 4 := fun h => qI ex2 treeFor2 (by decide +kernel) (by decide) cert2 h (fun t ht => qH [(2,2,1)] (by decide +kernel) ht)
 
 def ex3 : ℕ → ℕ
   | 2 => 1
@@ -8615,19 +8615,19 @@ def treeFor3 := SearchTree.leaf
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert3 : checkTree 6 4 ex3 treeFor3 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass3 : Nonpositive 4 → Nonpositive 6 := fun h => tree_record ex3 treeFor3 (by decide +kernel) (by decide) cert3 h (fun t ht => fullPair_sound [(2,1,2),(3,1,0)] (by decide +kernel) ht)
+theorem cert3 : qL 6 4 ex3 treeFor3 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass3 : qD 4 → qD 6 := fun h => qI ex3 treeFor3 (by decide +kernel) (by decide) cert3 h (fun t ht => qH [(2,1,2),(3,1,0)] (by decide +kernel) ht)
 
 def ex4 : ℕ → ℕ
   | 2 => 2
   | 3 => 1
   | _ => 0
-def treeFor4 := indexedTree 100 1
+def treeFor4 := qJ 100 1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert4 : checkTree 12 6 ex4 treeFor4 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass4 : Nonpositive 6 → Nonpositive 12 := fun h => tree_record ex4 treeFor4 (by decide +kernel) (by decide) cert4 h (fun t ht => fullPair_sound [(2,2,1),(3,1,1)] (by decide +kernel) ht)
+theorem cert4 : qL 12 6 ex4 treeFor4 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass4 : qD 6 → qD 12 := fun h => qI ex4 treeFor4 (by decide +kernel) (by decide) cert4 h (fun t ht => qH [(2,2,1),(3,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8636,47 +8636,47 @@ def ex5 : ℕ → ℕ
   | 2 => 3
   | 3 => 1
   | _ => 0
-def treeFor5 := indexedTree 100 1
+def treeFor5 := qJ 100 1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert5 : checkTree 24 12 ex5 treeFor5 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass5 : Nonpositive 12 → Nonpositive 24 := fun h => tree_record ex5 treeFor5 (by decide +kernel) (by decide) cert5 h (fun t ht => fullPair_sound [(2,3,2),(3,1,1)] (by decide +kernel) ht)
+theorem cert5 : qL 24 12 ex5 treeFor5 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass5 : qD 12 → qD 24 := fun h => qI ex5 treeFor5 (by decide +kernel) (by decide) cert5 h (fun t ht => qH [(2,3,2),(3,1,1)] (by decide +kernel) ht)
 
 def ex6 : ℕ → ℕ
   | 2 => 4
   | 3 => 1
   | _ => 0
-def treeFor6 := indexedTree 100 3
+def treeFor6 := qJ 100 3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert6 : checkTree 48 24 ex6 treeFor6 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass6 : Nonpositive 24 → Nonpositive 48 := fun h => tree_record ex6 treeFor6 (by decide +kernel) (by decide) cert6 h (fun t ht => fullPair_sound [(2,4,3),(3,1,1)] (by decide +kernel) ht)
+theorem cert6 : qL 48 24 ex6 treeFor6 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass6 : qD 24 → qD 48 := fun h => qI ex6 treeFor6 (by decide +kernel) (by decide) cert6 h (fun t ht => qH [(2,4,3),(3,1,1)] (by decide +kernel) ht)
 
 def ex7 : ℕ → ℕ
   | 2 => 2
   | 3 => 1
   | 5 => 1
   | _ => 0
-def treeFor7 := indexedTree 100 3
+def treeFor7 := qJ 100 3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert7 : checkTree 60 48 ex7 treeFor7 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass7 : Nonpositive 48 → Nonpositive 60 := fun h => tree_record ex7 treeFor7 (by decide +kernel) (by decide) cert7 h (fun t ht => fullPair_sound [(2,2,4),(3,1,1),(5,1,0)] (by decide +kernel) ht)
+theorem cert7 : qL 60 48 ex7 treeFor7 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass7 : qD 48 → qD 60 := fun h => qI ex7 treeFor7 (by decide +kernel) (by decide) cert7 h (fun t ht => qH [(2,2,4),(3,1,1),(5,1,0)] (by decide +kernel) ht)
 
 def ex8 : ℕ → ℕ
   | 2 => 3
   | 3 => 1
   | 5 => 1
   | _ => 0
-def treeFor8 := indexedTree 100 3
+def treeFor8 := qJ 100 3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert8 : checkTree 120 60 ex8 treeFor8 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass8 : Nonpositive 60 → Nonpositive 120 := fun h => tree_record ex8 treeFor8 (by decide +kernel) (by decide) cert8 h (fun t ht => fullPair_sound [(2,3,2),(3,1,1),(5,1,1)] (by decide +kernel) ht)
+theorem cert8 : qL 120 60 ex8 treeFor8 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass8 : qD 60 → qD 120 := fun h => qI ex8 treeFor8 (by decide +kernel) (by decide) cert8 h (fun t ht => qH [(2,3,2),(3,1,1),(5,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8686,24 +8686,24 @@ def ex9 : ℕ → ℕ
   | 3 => 1
   | 5 => 1
   | _ => 0
-def treeFor9 := indexedTree 100 6
+def treeFor9 := qJ 100 6
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert9 : checkTree 240 120 ex9 treeFor9 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass9 : Nonpositive 120 → Nonpositive 240 := fun h => tree_record ex9 treeFor9 (by decide +kernel) (by decide) cert9 h (fun t ht => fullPair_sound [(2,4,3),(3,1,1),(5,1,1)] (by decide +kernel) ht)
+theorem cert9 : qL 240 120 ex9 treeFor9 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass9 : qD 120 → qD 240 := fun h => qI ex9 treeFor9 (by decide +kernel) (by decide) cert9 h (fun t ht => qH [(2,4,3),(3,1,1),(5,1,1)] (by decide +kernel) ht)
 
 def ex10 : ℕ → ℕ
   | 2 => 3
   | 3 => 2
   | 5 => 1
   | _ => 0
-def treeFor10 := indexedTree 100 6
+def treeFor10 := qJ 100 6
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert10 : checkTree 360 240 ex10 treeFor10 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass10 : Nonpositive 240 → Nonpositive 360 := fun h => tree_record ex10 treeFor10 (by decide +kernel) (by decide) cert10 h (fun t ht => fullPair_sound [(2,3,4),(3,2,1),(5,1,1)] (by decide +kernel) ht)
+theorem cert10 : qL 360 240 ex10 treeFor10 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass10 : qD 240 → qD 360 := fun h => qI ex10 treeFor10 (by decide +kernel) (by decide) cert10 h (fun t ht => qH [(2,3,4),(3,2,1),(5,1,1)] (by decide +kernel) ht)
 
 def ex11 : ℕ → ℕ
   | 2 => 3
@@ -8711,12 +8711,12 @@ def ex11 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor11 := indexedTree 100 8
+def treeFor11 := qJ 100 8
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert11 : checkTree 840 360 ex11 treeFor11 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass11 : Nonpositive 360 → Nonpositive 840 := fun h => tree_record ex11 treeFor11 (by decide +kernel) (by decide) cert11 h (fun t ht => fullPair_sound [(2,3,3),(3,1,2),(5,1,1),(7,1,0)] (by decide +kernel) ht)
+theorem cert11 : qL 840 360 ex11 treeFor11 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass11 : qD 360 → qD 840 := fun h => qI ex11 treeFor11 (by decide +kernel) (by decide) cert11 h (fun t ht => qH [(2,3,3),(3,1,2),(5,1,1),(7,1,0)] (by decide +kernel) ht)
 
 def ex12 : ℕ → ℕ
   | 2 => 4
@@ -8724,12 +8724,12 @@ def ex12 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor12 := indexedTree 100 10
+def treeFor12 := qJ 100 10
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert12 : checkTree 1680 840 ex12 treeFor12 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass12 : Nonpositive 840 → Nonpositive 1680 := fun h => tree_record ex12 treeFor12 (by decide +kernel) (by decide) cert12 h (fun t ht => fullPair_sound [(2,4,3),(3,1,1),(5,1,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert12 : qL 1680 840 ex12 treeFor12 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass12 : qD 840 → qD 1680 := fun h => qI ex12 treeFor12 (by decide +kernel) (by decide) cert12 h (fun t ht => qH [(2,4,3),(3,1,1),(5,1,1),(7,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8740,12 +8740,12 @@ def ex13 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor13 := indexedTree 100 13
+def treeFor13 := qJ 100 13
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert13 : checkTree 2520 1680 ex13 treeFor13 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass13 : Nonpositive 1680 → Nonpositive 2520 := fun h => tree_record ex13 treeFor13 (by decide +kernel) (by decide) cert13 h (fun t ht => fullPair_sound [(2,3,4),(3,2,1),(5,1,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert13 : qL 2520 1680 ex13 treeFor13 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass13 : qD 1680 → qD 2520 := fun h => qI ex13 treeFor13 (by decide +kernel) (by decide) cert13 h (fun t ht => qH [(2,3,4),(3,2,1),(5,1,1),(7,1,1)] (by decide +kernel) ht)
 
 def ex14 : ℕ → ℕ
   | 2 => 4
@@ -8753,12 +8753,12 @@ def ex14 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor14 := indexedTree 100 17
+def treeFor14 := qJ 100 17
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert14 : checkTree 5040 2520 ex14 treeFor14 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass14 : Nonpositive 2520 → Nonpositive 5040 := fun h => tree_record ex14 treeFor14 (by decide +kernel) (by decide) cert14 h (fun t ht => fullPair_sound [(2,4,3),(3,2,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert14 : qL 5040 2520 ex14 treeFor14 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass14 : qD 2520 → qD 5040 := fun h => qI ex14 treeFor14 (by decide +kernel) (by decide) cert14 h (fun t ht => qH [(2,4,3),(3,2,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
 
 def ex15 : ℕ → ℕ
   | 2 => 5
@@ -8766,12 +8766,12 @@ def ex15 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor15 := indexedTree 100 20
+def treeFor15 := qJ 100 20
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert15 : checkTree 10080 5040 ex15 treeFor15 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass15 : Nonpositive 5040 → Nonpositive 10080 := fun h => tree_record ex15 treeFor15 (by decide +kernel) (by decide) cert15 h (fun t ht => fullPair_sound [(2,5,4),(3,2,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert15 : qL 10080 5040 ex15 treeFor15 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass15 : qD 5040 → qD 10080 := fun h => qI ex15 treeFor15 (by decide +kernel) (by decide) cert15 h (fun t ht => qH [(2,5,4),(3,2,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
 
 def ex16 : ℕ → ℕ
   | 2 => 4
@@ -8779,12 +8779,12 @@ def ex16 : ℕ → ℕ
   | 5 => 1
   | 7 => 1
   | _ => 0
-def treeFor16 := indexedTree 100 23
+def treeFor16 := qJ 100 23
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert16 : checkTree 15120 10080 ex16 treeFor16 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass16 : Nonpositive 10080 → Nonpositive 15120 := fun h => tree_record ex16 treeFor16 (by decide +kernel) (by decide) cert16 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert16 : qL 15120 10080 ex16 treeFor16 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass16 : qD 10080 → qD 15120 := fun h => qI ex16 treeFor16 (by decide +kernel) (by decide) cert16 h (fun t ht => qH [(2,4,5),(3,3,2),(5,1,1),(7,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8795,12 +8795,12 @@ def ex17 : ℕ → ℕ
   | 5 => 2
   | 7 => 1
   | _ => 0
-def treeFor17 := indexedTree 100 26
+def treeFor17 := qJ 100 26
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert17 : checkTree 25200 15120 ex17 treeFor17 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass17 : Nonpositive 15120 → Nonpositive 25200 := fun h => tree_record ex17 treeFor17 (by decide +kernel) (by decide) cert17 h (fun t ht => fullPair_sound [(2,4,4),(3,2,3),(5,2,1),(7,1,1)] (by decide +kernel) ht)
+theorem cert17 : qL 25200 15120 ex17 treeFor17 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass17 : qD 15120 → qD 25200 := fun h => qI ex17 treeFor17 (by decide +kernel) (by decide) cert17 h (fun t ht => qH [(2,4,4),(3,2,3),(5,2,1),(7,1,1)] (by decide +kernel) ht)
 
 def ex18 : ℕ → ℕ
   | 2 => 3
@@ -8809,12 +8809,12 @@ def ex18 : ℕ → ℕ
   | 7 => 1
   | 11 => 1
   | _ => 0
-def treeFor18 := indexedTree 100 31
+def treeFor18 := qJ 100 31
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert18 : checkTree 27720 25200 ex18 treeFor18 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass18 : Nonpositive 25200 → Nonpositive 27720 := fun h => tree_record ex18 treeFor18 (by decide +kernel) (by decide) cert18 h (fun t ht => fullPair_sound [(2,3,4),(3,2,2),(5,1,2),(7,1,1),(11,1,0)] (by decide +kernel) ht)
+theorem cert18 : qL 27720 25200 ex18 treeFor18 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass18 : qD 25200 → qD 27720 := fun h => qI ex18 treeFor18 (by decide +kernel) (by decide) cert18 h (fun t ht => qH [(2,3,4),(3,2,2),(5,1,2),(7,1,1),(11,1,0)] (by decide +kernel) ht)
 
 def ex19 : ℕ → ℕ
   | 2 => 4
@@ -8823,12 +8823,12 @@ def ex19 : ℕ → ℕ
   | 7 => 1
   | 11 => 1
   | _ => 0
-def treeFor19 := indexedTree 100 36
+def treeFor19 := qJ 100 36
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert19 : checkTree 55440 27720 ex19 treeFor19 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass19 : Nonpositive 27720 → Nonpositive 55440 := fun h => tree_record ex19 treeFor19 (by decide +kernel) (by decide) cert19 h (fun t ht => fullPair_sound [(2,4,3),(3,2,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
+theorem cert19 : qL 55440 27720 ex19 treeFor19 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass19 : qD 27720 → qD 55440 := fun h => qI ex19 treeFor19 (by decide +kernel) (by decide) cert19 h (fun t ht => qH [(2,4,3),(3,2,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
 
 def ex20 : ℕ → ℕ
   | 2 => 5
@@ -8837,12 +8837,12 @@ def ex20 : ℕ → ℕ
   | 7 => 1
   | 11 => 1
   | _ => 0
-def treeFor20 := indexedTree 100 39
+def treeFor20 := qJ 100 39
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert20 : checkTree 110880 55440 ex20 treeFor20 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass20 : Nonpositive 55440 → Nonpositive 110880 := fun h => tree_record ex20 treeFor20 (by decide +kernel) (by decide) cert20 h (fun t ht => fullPair_sound [(2,5,4),(3,2,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
+theorem cert20 : qL 110880 55440 ex20 treeFor20 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass20 : qD 55440 → qD 110880 := fun h => qI ex20 treeFor20 (by decide +kernel) (by decide) cert20 h (fun t ht => qH [(2,5,4),(3,2,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8854,12 +8854,12 @@ def ex21 : ℕ → ℕ
   | 7 => 1
   | 11 => 1
   | _ => 0
-def treeFor21 := indexedTree 100 44
+def treeFor21 := qJ 100 44
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert21 : checkTree 166320 110880 ex21 treeFor21 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass21 : Nonpositive 110880 → Nonpositive 166320 := fun h => tree_record ex21 treeFor21 (by decide +kernel) (by decide) cert21 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
+theorem cert21 : qL 166320 110880 ex21 treeFor21 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass21 : qD 110880 → qD 166320 := fun h => qI ex21 treeFor21 (by decide +kernel) (by decide) cert21 h (fun t ht => qH [(2,4,5),(3,3,2),(5,1,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
 
 def ex22 : ℕ → ℕ
   | 2 => 4
@@ -8868,12 +8868,12 @@ def ex22 : ℕ → ℕ
   | 7 => 1
   | 11 => 1
   | _ => 0
-def treeFor22 := indexedTree 100 47
+def treeFor22 := qJ 100 47
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert22 : checkTree 277200 166320 ex22 treeFor22 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass22 : Nonpositive 166320 → Nonpositive 277200 := fun h => tree_record ex22 treeFor22 (by decide +kernel) (by decide) cert22 h (fun t ht => fullPair_sound [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
+theorem cert22 : qL 277200 166320 ex22 treeFor22 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass22 : qD 166320 → qD 277200 := fun h => qI ex22 treeFor22 (by decide +kernel) (by decide) cert22 h (fun t ht => qH [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1)] (by decide +kernel) ht)
 
 def ex23 : ℕ → ℕ
   | 2 => 4
@@ -8883,12 +8883,12 @@ def ex23 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor23 := indexedTree 100 53
+def treeFor23 := qJ 100 53
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem cert23 : checkTree 720720 277200 ex23 treeFor23 73 1 (fun _ => 0)=true := by decide +kernel
-theorem pass23 : Nonpositive 277200 → Nonpositive 720720 := fun h => tree_record ex23 treeFor23 (by decide +kernel) (by decide) cert23 h (fun t ht => fullPair_sound [(2,4,4),(3,2,2),(5,1,2),(7,1,1),(11,1,1),(13,1,0)] (by decide +kernel) ht)
+theorem cert23 : qL 720720 277200 ex23 treeFor23 73 1 (fun _ => 0)=true := by decide +kernel
+theorem pass23 : qD 277200 → qD 720720 := fun h => qI ex23 treeFor23 (by decide +kernel) (by decide) cert23 h (fun t ht => qH [(2,4,4),(3,2,2),(5,1,2),(7,1,1),(11,1,1),(13,1,0)] (by decide +kernel) ht)
 
 def ex24 : ℕ → ℕ
   | 2 => 5
@@ -8898,7 +8898,7 @@ def ex24 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor24 := indexedTree 100 58
+def treeFor24 := qJ 100 58
 
 open ComparisonJob in
 private def job24 : ComparisonJob := ⟨1441440,720720,ex24,treeFor24,73,1,fun _ => 0⟩
@@ -8909,7 +8909,7 @@ set_option maxRecDepth 100000 in
 theorem cert24 : ComparisonJob.Covers job24 0 0 :=
   (combine (combine segment segment) segment)
 
-theorem pass24 : Nonpositive 720720 → Nonpositive 1441440 := fun h => tree_record ex24 treeFor24 (by decide +kernel) (by decide) cert24 h (fun t ht => fullPair_sound [(2,5,4),(3,2,2),(5,1,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
+theorem pass24 : qD 720720 → qD 1441440 := fun h => qI ex24 treeFor24 (by decide +kernel) (by decide) cert24 h (fun t ht => qH [(2,5,4),(3,2,2),(5,1,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -8922,7 +8922,7 @@ def ex25 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor25 := indexedTree 100 65
+def treeFor25 := qJ 100 65
 
 open ComparisonJob in
 private def job25 : ComparisonJob := ⟨2162160,1441440,ex25,treeFor25,73,1,fun _ => 0⟩
@@ -8933,7 +8933,7 @@ set_option maxRecDepth 100000 in
 theorem cert25 : ComparisonJob.Covers job25 0 0 :=
   (combine (combine segment segment) segment)
 
-theorem pass25 : Nonpositive 1441440 → Nonpositive 2162160 := fun h => tree_record ex25 treeFor25 (by decide +kernel) (by decide) cert25 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,1,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
+theorem pass25 : qD 1441440 → qD 2162160 := fun h => qI ex25 treeFor25 (by decide +kernel) (by decide) cert25 h (fun t ht => qH [(2,4,5),(3,3,2),(5,1,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
 
 def ex26 : ℕ → ℕ
   | 2 => 4
@@ -8943,7 +8943,7 @@ def ex26 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor26 := indexedTree 100 68
+def treeFor26 := qJ 100 68
 
 open ComparisonJob in
 private def job26 : ComparisonJob := ⟨3603600,2162160,ex26,treeFor26,73,1,fun _ => 0⟩
@@ -8954,7 +8954,7 @@ set_option maxRecDepth 100000 in
 theorem cert26 : ComparisonJob.Covers job26 0 0 :=
   (combine (combine segment segment) segment)
 
-theorem pass26 : Nonpositive 2162160 → Nonpositive 3603600 := fun h => tree_record ex26 treeFor26 (by decide +kernel) (by decide) cert26 h (fun t ht => fullPair_sound [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
+theorem pass26 : qD 2162160 → qD 3603600 := fun h => qI ex26 treeFor26 (by decide +kernel) (by decide) cert26 h (fun t ht => qH [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
 
 def ex27 : ℕ → ℕ
   | 2 => 5
@@ -8964,7 +8964,7 @@ def ex27 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor27 := indexedTree 100 75
+def treeFor27 := qJ 100 75
 
 open ComparisonJob in
 private def job27 : ComparisonJob := ⟨7207200,3603600,ex27,treeFor27,73,1,fun _ => 0⟩
@@ -8975,7 +8975,7 @@ set_option maxRecDepth 100000 in
 theorem cert27 : ComparisonJob.Covers job27 0 0 :=
   (combine (combine (combine segment segment) segment) segment)
 
-theorem pass27 : Nonpositive 3603600 → Nonpositive 7207200 := fun h => tree_record ex27 treeFor27 (by decide +kernel) (by decide) cert27 h (fun t ht => fullPair_sound [(2,5,4),(3,2,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
+theorem pass27 : qD 3603600 → qD 7207200 := fun h => qI ex27 treeFor27 (by decide +kernel) (by decide) cert27 h (fun t ht => qH [(2,5,4),(3,2,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
 
 def ex28 : ℕ → ℕ
   | 2 => 4
@@ -8985,7 +8985,7 @@ def ex28 : ℕ → ℕ
   | 11 => 1
   | 13 => 1
   | _ => 0
-def treeFor28 := indexedTree 100 83
+def treeFor28 := qJ 100 83
 
 open ComparisonJob in
 private def job28 : ComparisonJob := ⟨10810800,7207200,ex28,treeFor28,73,1,fun _ => 0⟩
@@ -8996,7 +8996,7 @@ set_option maxRecDepth 100000 in
 theorem cert28 : ComparisonJob.Covers job28 0 0 :=
   (combine (combine (combine (combine segment segment) segment) segment) segment)
 
-theorem pass28 : Nonpositive 7207200 → Nonpositive 10810800 := fun h => tree_record ex28 treeFor28 (by decide +kernel) (by decide) cert28 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
+theorem pass28 : qD 7207200 → qD 10810800 := fun h => qI ex28 treeFor28 (by decide +kernel) (by decide) cert28 h (fun t ht => qH [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9010,7 +9010,7 @@ def ex29 : ℕ → ℕ
   | 13 => 1
   | 17 => 1
   | _ => 0
-def treeFor29 := indexedTree 100 95
+def treeFor29 := qJ 100 95
 
 open ComparisonJob in
 private def job29 : ComparisonJob := ⟨36756720,10810800,ex29,treeFor29,73,1,fun _ => 0⟩
@@ -9021,7 +9021,7 @@ set_option maxRecDepth 100000 in
 theorem cert29 : ComparisonJob.Covers job29 0 0 :=
   (combine (combine (combine (combine segment segment) segment) segment) segment)
 
-theorem pass29 : Nonpositive 10810800 → Nonpositive 36756720 := fun h => tree_record ex29 treeFor29 (by decide +kernel) (by decide) cert29 h (fun t ht => fullPair_sound [(2,4,4),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] (by decide +kernel) ht)
+theorem pass29 : qD 10810800 → qD 36756720 := fun h => qI ex29 treeFor29 (by decide +kernel) (by decide) cert29 h (fun t ht => qH [(2,4,4),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,0)] (by decide +kernel) ht)
 
 def ex30 : ℕ → ℕ
   | 2 => 4
@@ -9032,7 +9032,7 @@ def ex30 : ℕ → ℕ
   | 13 => 1
   | 17 => 1
   | _ => 0
-def treeFor30 := indexedTree 100 108
+def treeFor30 := qJ 100 108
 
 open ComparisonJob in
 private def job30 : ComparisonJob := ⟨61261200,36756720,ex30,treeFor30,73,1,fun _ => 0⟩
@@ -9043,7 +9043,7 @@ set_option maxRecDepth 100000 in
 theorem cert30 : ComparisonJob.Covers job30 0 0 :=
   (combine (combine (combine (combine segment segment) segment) segment) segment)
 
-theorem pass30 : Nonpositive 36756720 → Nonpositive 61261200 := fun h => tree_record ex30 treeFor30 (by decide +kernel) (by decide) cert30 h (fun t ht => fullPair_sound [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
+theorem pass30 : qD 36756720 → qD 61261200 := fun h => qI ex30 treeFor30 (by decide +kernel) (by decide) cert30 h (fun t ht => qH [(2,4,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
 
 def ex31 : ℕ → ℕ
   | 2 => 5
@@ -9054,7 +9054,7 @@ def ex31 : ℕ → ℕ
   | 13 => 1
   | 17 => 1
   | _ => 0
-def treeFor31 := indexedTree 100 118
+def treeFor31 := qJ 100 118
 
 open ComparisonJob in
 private def job31 : ComparisonJob := ⟨122522400,61261200,ex31,treeFor31,73,1,fun _ => 0⟩
@@ -9065,7 +9065,7 @@ set_option maxRecDepth 100000 in
 theorem cert31 : ComparisonJob.Covers job31 0 0 :=
   (combine (combine (combine (combine segment segment) segment) segment) segment)
 
-theorem pass31 : Nonpositive 61261200 → Nonpositive 122522400 := fun h => tree_record ex31 treeFor31 (by decide +kernel) (by decide) cert31 h (fun t ht => fullPair_sound [(2,5,4),(3,2,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
+theorem pass31 : qD 61261200 → qD 122522400 := fun h => qI ex31 treeFor31 (by decide +kernel) (by decide) cert31 h (fun t ht => qH [(2,5,4),(3,2,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
 
 def ex32 : ℕ → ℕ
   | 2 => 4
@@ -9076,7 +9076,7 @@ def ex32 : ℕ → ℕ
   | 13 => 1
   | 17 => 1
   | _ => 0
-def treeFor32 := indexedTree 100 128
+def treeFor32 := qJ 100 128
 
 open ComparisonJob in
 private def job32 : ComparisonJob := ⟨183783600,122522400,ex32,treeFor32,73,1,fun _ => 0⟩
@@ -9087,7 +9087,7 @@ set_option maxRecDepth 100000 in
 theorem cert32 : ComparisonJob.Covers job32 0 0 :=
   (combine (combine (combine (combine segment segment) segment) segment) segment)
 
-theorem pass32 : Nonpositive 122522400 → Nonpositive 183783600 := fun h => tree_record ex32 treeFor32 (by decide +kernel) (by decide) cert32 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
+theorem pass32 : qD 122522400 → qD 183783600 := fun h => qI ex32 treeFor32 (by decide +kernel) (by decide) cert32 h (fun t ht => qH [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9102,7 +9102,7 @@ def ex33 : ℕ → ℕ
   | 17 => 1
   | 19 => 1
   | _ => 0
-def treeFor33 := indexedTree 100 140
+def treeFor33 := qJ 100 140
 
 open ComparisonJob in
 private def job33 : ComparisonJob := ⟨698377680,183783600,ex33,treeFor33,73,1,fun _ => 0⟩
@@ -9113,7 +9113,7 @@ set_option maxRecDepth 100000 in
 theorem cert33 : ComparisonJob.Covers job33 0 0 :=
   (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)
 
-theorem pass33 : Nonpositive 183783600 → Nonpositive 698377680 := fun h => tree_record ex33 treeFor33 (by decide +kernel) (by decide) cert33 h (fun t ht => fullPair_sound [(2,4,4),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] (by decide +kernel) ht)
+theorem pass33 : qD 183783600 → qD 698377680 := fun h => qI ex33 treeFor33 (by decide +kernel) (by decide) cert33 h (fun t ht => qH [(2,4,4),(3,3,3),(5,1,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,0)] (by decide +kernel) ht)
 
 def ex34 : ℕ → ℕ
   | 2 => 5
@@ -9125,7 +9125,7 @@ def ex34 : ℕ → ℕ
   | 17 => 1
   | 19 => 1
   | _ => 0
-def treeFor34 := indexedTree 100 157
+def treeFor34 := qJ 100 157
 
 open ComparisonJob in
 private def job34 : ComparisonJob := ⟨2327925600,698377680,ex34,treeFor34,73,1,fun _ => 0⟩
@@ -9136,7 +9136,7 @@ set_option maxRecDepth 100000 in
 theorem cert34 : ComparisonJob.Covers job34 0 0 :=
   (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)
 
-theorem pass34 : Nonpositive 698377680 → Nonpositive 2327925600 := fun h => tree_record ex34 treeFor34 (by decide +kernel) (by decide) cert34 h (fun t ht => fullPair_sound [(2,5,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1)] (by decide +kernel) ht)
+theorem pass34 : qD 698377680 → qD 2327925600 := fun h => qI ex34 treeFor34 (by decide +kernel) (by decide) cert34 h (fun t ht => qH [(2,5,4),(3,2,3),(5,2,1),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1)] (by decide +kernel) ht)
 
 def ex35 : ℕ → ℕ
   | 2 => 4
@@ -9148,7 +9148,7 @@ def ex35 : ℕ → ℕ
   | 17 => 1
   | 19 => 1
   | _ => 0
-def treeFor35 := indexedTree 100 170
+def treeFor35 := qJ 100 170
 
 open ComparisonJob in
 private def job35 : ComparisonJob := ⟨3491888400,2327925600,ex35,treeFor35,73,1,fun _ => 0⟩
@@ -9159,7 +9159,7 @@ set_option maxRecDepth 100000 in
 theorem cert35 : ComparisonJob.Covers job35 0 0 :=
   (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)
 
-theorem pass35 : Nonpositive 2327925600 → Nonpositive 3491888400 := fun h => tree_record ex35 treeFor35 (by decide +kernel) (by decide) cert35 h (fun t ht => fullPair_sound [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1)] (by decide +kernel) ht)
+theorem pass35 : qD 2327925600 → qD 3491888400 := fun h => qI ex35 treeFor35 (by decide +kernel) (by decide) cert35 h (fun t ht => qH [(2,4,5),(3,3,2),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1)] (by decide +kernel) ht)
 
 def ex36 : ℕ → ℕ
   | 2 => 4
@@ -9172,7 +9172,7 @@ def ex36 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor36 := indexedTree 100 193
+def treeFor36 := qJ 100 193
 
 open ComparisonJob in
 private def job36 : ComparisonJob := ⟨80313433200,3491888400,ex36,treeFor36,73,1,fun _ => 0⟩
@@ -9183,7 +9183,7 @@ set_option maxRecDepth 100000 in
 theorem cert36 : ComparisonJob.Covers job36 0 0 :=
   (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)
 
-theorem pass36 : Nonpositive 3491888400 → Nonpositive 80313433200 := fun h => tree_record ex36 treeFor36 (by decide +kernel) (by decide) cert36 h (fun t ht => fullPair_sound [(2,4,4),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] (by decide +kernel) ht)
+theorem pass36 : qD 3491888400 → qD 80313433200 := fun h => qI ex36 treeFor36 (by decide +kernel) (by decide) cert36 h (fun t ht => qH [(2,4,4),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,0)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9199,7 +9199,7 @@ def ex37 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor37 := indexedTree 100 214
+def treeFor37 := qJ 100 214
 
 open ComparisonJob in
 private def job37 : ComparisonJob := ⟨160626866400,80313433200,ex37,treeFor37,73,1,fun _ => 0⟩
@@ -9210,7 +9210,7 @@ set_option maxRecDepth 100000 in
 theorem cert37 : ComparisonJob.Covers job37 0 0 :=
   (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)
 
-theorem pass37 : Nonpositive 80313433200 → Nonpositive 160626866400 := fun h => tree_record ex37 treeFor37 (by decide +kernel) (by decide) cert37 h (fun t ht => fullPair_sound [(2,5,4),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass37 : qD 80313433200 → qD 160626866400 := fun h => qI ex37 treeFor37 (by decide +kernel) (by decide) cert37 h (fun t ht => qH [(2,5,4),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 
 def ex38 : ℕ → ℕ
   | 2 => 6
@@ -9223,7 +9223,7 @@ def ex38 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor38 := indexedTree 100 236
+def treeFor38 := qJ 100 236
 
 open ComparisonJob in
 private def job38 : ComparisonJob := ⟨321253732800,160626866400,ex38,treeFor38,73,1,fun _ => 0⟩
@@ -9234,7 +9234,7 @@ set_option maxRecDepth 100000 in
 theorem cert38 : ComparisonJob.Covers job38 0 0 :=
   (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment)
 
-theorem pass38 : Nonpositive 160626866400 → Nonpositive 321253732800 := fun h => tree_record ex38 treeFor38 (by decide +kernel) (by decide) cert38 h (fun t ht => fullPair_sound [(2,6,5),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass38 : qD 160626866400 → qD 321253732800 := fun h => qI ex38 treeFor38 (by decide +kernel) (by decide) cert38 h (fun t ht => qH [(2,6,5),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 
 def ex39 : ℕ → ℕ
   | 2 => 7
@@ -9247,7 +9247,7 @@ def ex39 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor39 := indexedTree 100 260
+def treeFor39 := qJ 100 260
 
 open ComparisonJob in
 private def job39 : ComparisonJob := ⟨642507465600,321253732800,ex39,treeFor39,73,1,fun _ => 0⟩
@@ -9258,7 +9258,7 @@ set_option maxRecDepth 100000 in
 theorem cert39 : ComparisonJob.Covers job39 0 0 :=
   (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) segment) segment) segment) segment)
 
-theorem pass39 : Nonpositive 321253732800 → Nonpositive 642507465600 := fun h => tree_record ex39 treeFor39 (by decide +kernel) (by decide) cert39 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass39 : qD 321253732800 → qD 642507465600 := fun h => qI ex39 treeFor39 (by decide +kernel) (by decide) cert39 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 
 def ex40 : ℕ → ℕ
   | 2 => 6
@@ -9271,7 +9271,7 @@ def ex40 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor40 := indexedTree 100 279
+def treeFor40 := qJ 100 279
 
 open ComparisonJob in
 private def job40 : ComparisonJob := ⟨963761198400,642507465600,ex40,treeFor40,73,1,fun _ => 0⟩
@@ -9282,7 +9282,7 @@ set_option maxRecDepth 100000 in
 theorem cert40 : ComparisonJob.Covers job40 0 0 :=
   (combine (combine (combine (combine (combine (combine segment segment) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment) segment)
 
-theorem pass40 : Nonpositive 642507465600 → Nonpositive 963761198400 := fun h => tree_record ex40 treeFor40 (by decide +kernel) (by decide) cert40 h (fun t ht => fullPair_sound [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass40 : qD 642507465600 → qD 963761198400 := fun h => qI ex40 treeFor40 (by decide +kernel) (by decide) cert40 h (fun t ht => qH [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9298,7 +9298,7 @@ def ex41 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor41 := indexedTree 100 295
+def treeFor41 := qJ 100 295
 
 open ComparisonJob in
 private def job41 : ComparisonJob := ⟨1124388064800,963761198400,ex41,treeFor41,73,1,fun _ => 0⟩
@@ -9309,7 +9309,7 @@ set_option maxRecDepth 100000 in
 theorem cert41 : ComparisonJob.Covers job41 0 0 :=
   (combine (combine (combine (combine (combine (combine segment segment) (combine (combine (combine segment segment) segment) segment)) (combine segment segment)) segment) segment) segment)
 
-theorem pass41 : Nonpositive 963761198400 → Nonpositive 1124388064800 := fun h => tree_record ex41 treeFor41 (by decide +kernel) (by decide) cert41 h (fun t ht => fullPair_sound [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass41 : qD 963761198400 → qD 1124388064800 := fun h => qI ex41 treeFor41 (by decide +kernel) (by decide) cert41 h (fun t ht => qH [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 
 def ex42 : ℕ → ℕ
   | 2 => 6
@@ -9322,7 +9322,7 @@ def ex42 : ℕ → ℕ
   | 19 => 1
   | 23 => 1
   | _ => 0
-def treeFor42 := indexedTree 100 318
+def treeFor42 := qJ 100 318
 
 open ComparisonJob in
 private def job42 : ComparisonJob := ⟨2248776129600,1124388064800,ex42,treeFor42,73,1,fun _ => 0⟩
@@ -9333,7 +9333,7 @@ set_option maxRecDepth 100000 in
 theorem cert42 : ComparisonJob.Covers job42 0 0 :=
   (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine segment segment)) segment) segment) segment)
 
-theorem pass42 : Nonpositive 1124388064800 → Nonpositive 2248776129600 := fun h => tree_record ex42 treeFor42 (by decide +kernel) (by decide) cert42 h (fun t ht => fullPair_sound [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
+theorem pass42 : qD 1124388064800 → qD 2248776129600 := fun h => qI ex42 treeFor42 (by decide +kernel) (by decide) cert42 h (fun t ht => qH [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1)] (by decide +kernel) ht)
 
 def ex43 : ℕ → ℕ
   | 2 => 6
@@ -9347,7 +9347,7 @@ def ex43 : ℕ → ℕ
   | 23 => 1
   | 29 => 1
   | _ => 0
-def treeFor43 := indexedTree 100 352
+def treeFor43 := qJ 100 352
 
 open ComparisonJob in
 private def job43 : ComparisonJob := ⟨9316358251200,2248776129600,ex43,treeFor43,73,1,fun _ => 0⟩
@@ -9358,7 +9358,7 @@ set_option maxRecDepth 100000 in
 theorem cert43 : ComparisonJob.Covers job43 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment) segment)
 
-theorem pass43 : Nonpositive 2248776129600 → Nonpositive 9316358251200 := fun h => tree_record ex43 treeFor43 (by decide +kernel) (by decide) cert43 h (fun t ht => fullPair_sound [(2,6,6),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] (by decide +kernel) ht)
+theorem pass43 : qD 2248776129600 → qD 9316358251200 := fun h => qI ex43 treeFor43 (by decide +kernel) (by decide) cert43 h (fun t ht => qH [(2,6,6),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,0)] (by decide +kernel) ht)
 
 def ex44 : ℕ → ℕ
   | 2 => 7
@@ -9372,7 +9372,7 @@ def ex44 : ℕ → ℕ
   | 23 => 1
   | 29 => 1
   | _ => 0
-def treeFor44 := indexedTree 100 380
+def treeFor44 := qJ 100 380
 
 open ComparisonJob in
 private def job44 : ComparisonJob := ⟨18632716502400,9316358251200,ex44,treeFor44,73,1,fun _ => 0⟩
@@ -9383,7 +9383,7 @@ set_option maxRecDepth 100000 in
 theorem cert44 : ComparisonJob.Covers job44 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment)
 
-theorem pass44 : Nonpositive 9316358251200 → Nonpositive 18632716502400 := fun h => tree_record ex44 treeFor44 (by decide +kernel) (by decide) cert44 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
+theorem pass44 : qD 9316358251200 → qD 18632716502400 := fun h => qI ex44 treeFor44 (by decide +kernel) (by decide) cert44 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9400,7 +9400,7 @@ def ex45 : ℕ → ℕ
   | 23 => 1
   | 29 => 1
   | _ => 0
-def treeFor45 := indexedTree 100 403
+def treeFor45 := qJ 100 403
 
 open ComparisonJob in
 private def job45 : ComparisonJob := ⟨27949074753600,18632716502400,ex45,treeFor45,73,1,fun _ => 0⟩
@@ -9411,7 +9411,7 @@ set_option maxRecDepth 100000 in
 theorem cert45 : ComparisonJob.Covers job45 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment)
 
-theorem pass45 : Nonpositive 18632716502400 → Nonpositive 27949074753600 := fun h => tree_record ex45 treeFor45 (by decide +kernel) (by decide) cert45 h (fun t ht => fullPair_sound [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
+theorem pass45 : qD 18632716502400 → qD 27949074753600 := fun h => qI ex45 treeFor45 (by decide +kernel) (by decide) cert45 h (fun t ht => qH [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
 
 def ex46 : ℕ → ℕ
   | 2 => 5
@@ -9425,7 +9425,7 @@ def ex46 : ℕ → ℕ
   | 23 => 1
   | 29 => 1
   | _ => 0
-def treeFor46 := indexedTree 100 424
+def treeFor46 := qJ 100 424
 
 open ComparisonJob in
 private def job46 : ComparisonJob := ⟨32607253879200,27949074753600,ex46,treeFor46,73,1,fun _ => 0⟩
@@ -9436,7 +9436,7 @@ set_option maxRecDepth 100000 in
 theorem cert46 : ComparisonJob.Covers job46 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine segment segment)) segment) segment) segment)
 
-theorem pass46 : Nonpositive 27949074753600 → Nonpositive 32607253879200 := fun h => tree_record ex46 treeFor46 (by decide +kernel) (by decide) cert46 h (fun t ht => fullPair_sound [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
+theorem pass46 : qD 27949074753600 → qD 32607253879200 := fun h => qI ex46 treeFor46 (by decide +kernel) (by decide) cert46 h (fun t ht => qH [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
 
 def ex47 : ℕ → ℕ
   | 2 => 6
@@ -9450,7 +9450,7 @@ def ex47 : ℕ → ℕ
   | 23 => 1
   | 29 => 1
   | _ => 0
-def treeFor47 := indexedTree 100 458
+def treeFor47 := qJ 100 458
 
 open ComparisonJob in
 private def job47 : ComparisonJob := ⟨65214507758400,32607253879200,ex47,treeFor47,73,1,fun _ => 0⟩
@@ -9461,7 +9461,7 @@ set_option maxRecDepth 100000 in
 theorem cert47 : ComparisonJob.Covers job47 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass47 : Nonpositive 32607253879200 → Nonpositive 65214507758400 := fun h => tree_record ex47 treeFor47 (by decide +kernel) (by decide) cert47 h (fun t ht => fullPair_sound [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
+theorem pass47 : qD 32607253879200 → qD 65214507758400 := fun h => qI ex47 treeFor47 (by decide +kernel) (by decide) cert47 h (fun t ht => qH [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1)] (by decide +kernel) ht)
 
 def ex48 : ℕ → ℕ
   | 2 => 6
@@ -9476,7 +9476,7 @@ def ex48 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor48 := indexedTree 100 492
+def treeFor48 := qJ 100 492
 
 open ComparisonJob in
 private def job48 : ComparisonJob := ⟨288807105787200,65214507758400,ex48,treeFor48,73,1,fun _ => 0⟩
@@ -9487,7 +9487,7 @@ set_option maxRecDepth 100000 in
 theorem cert48 : ComparisonJob.Covers job48 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass48 : Nonpositive 65214507758400 → Nonpositive 288807105787200 := fun h => tree_record ex48 treeFor48 (by decide +kernel) (by decide) cert48 h (fun t ht => fullPair_sound [(2,6,6),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] (by decide +kernel) ht)
+theorem pass48 : qD 65214507758400 → qD 288807105787200 := fun h => qI ex48 treeFor48 (by decide +kernel) (by decide) cert48 h (fun t ht => qH [(2,6,6),(3,3,3),(5,2,2),(7,1,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,0)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9505,7 +9505,7 @@ def ex49 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor49 := indexedTree 100 521
+def treeFor49 := qJ 100 521
 
 open ComparisonJob in
 private def job49 : ComparisonJob := ⟨577614211574400,288807105787200,ex49,treeFor49,73,1,fun _ => 0⟩
@@ -9516,7 +9516,7 @@ set_option maxRecDepth 100000 in
 theorem cert49 : ComparisonJob.Covers job49 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment)
 
-theorem pass49 : Nonpositive 288807105787200 → Nonpositive 577614211574400 := fun h => tree_record ex49 treeFor49 (by decide +kernel) (by decide) cert49 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
+theorem pass49 : qD 288807105787200 → qD 577614211574400 := fun h => qI ex49 treeFor49 (by decide +kernel) (by decide) cert49 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
 
 def ex50 : ℕ → ℕ
   | 2 => 6
@@ -9531,7 +9531,7 @@ def ex50 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor50 := indexedTree 100 550
+def treeFor50 := qJ 100 550
 
 open ComparisonJob in
 private def job50 : ComparisonJob := ⟨866421317361600,577614211574400,ex50,treeFor50,73,1,fun _ => 0⟩
@@ -9542,7 +9542,7 @@ set_option maxRecDepth 100000 in
 theorem cert50 : ComparisonJob.Covers job50 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment)
 
-theorem pass50 : Nonpositive 577614211574400 → Nonpositive 866421317361600 := fun h => tree_record ex50 treeFor50 (by decide +kernel) (by decide) cert50 h (fun t ht => fullPair_sound [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
+theorem pass50 : qD 577614211574400 → qD 866421317361600 := fun h => qI ex50 treeFor50 (by decide +kernel) (by decide) cert50 h (fun t ht => qH [(2,6,7),(3,4,3),(5,2,2),(7,1,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
 
 def ex51 : ℕ → ℕ
   | 2 => 5
@@ -9557,7 +9557,7 @@ def ex51 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor51 := indexedTree 100 573
+def treeFor51 := qJ 100 573
 
 open ComparisonJob in
 private def job51 : ComparisonJob := ⟨1010824870255200,866421317361600,ex51,treeFor51,73,1,fun _ => 0⟩
@@ -9568,7 +9568,7 @@ set_option maxRecDepth 100000 in
 theorem cert51 : ComparisonJob.Covers job51 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine segment segment)) segment) segment) segment)
 
-theorem pass51 : Nonpositive 866421317361600 → Nonpositive 1010824870255200 := fun h => tree_record ex51 treeFor51 (by decide +kernel) (by decide) cert51 h (fun t ht => fullPair_sound [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
+theorem pass51 : qD 866421317361600 → qD 1010824870255200 := fun h => qI ex51 treeFor51 (by decide +kernel) (by decide) cert51 h (fun t ht => qH [(2,5,6),(3,3,4),(5,2,2),(7,2,1),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
 
 def ex52 : ℕ → ℕ
   | 2 => 6
@@ -9583,7 +9583,7 @@ def ex52 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor52 := indexedTree 100 603
+def treeFor52 := qJ 100 603
 
 open ComparisonJob in
 private def job52 : ComparisonJob := ⟨2021649740510400,1010824870255200,ex52,treeFor52,73,1,fun _ => 0⟩
@@ -9594,7 +9594,7 @@ set_option maxRecDepth 100000 in
 theorem cert52 : ComparisonJob.Covers job52 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass52 : Nonpositive 1010824870255200 → Nonpositive 2021649740510400 := fun h => tree_record ex52 treeFor52 (by decide +kernel) (by decide) cert52 h (fun t ht => fullPair_sound [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
+theorem pass52 : qD 1010824870255200 → qD 2021649740510400 := fun h => qI ex52 treeFor52 (by decide +kernel) (by decide) cert52 h (fun t ht => qH [(2,6,5),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9612,7 +9612,7 @@ def ex53 : ℕ → ℕ
   | 29 => 1
   | 31 => 1
   | _ => 0
-def treeFor53 := indexedTree 100 635
+def treeFor53 := qJ 100 635
 
 open ComparisonJob in
 private def job53 : ComparisonJob := ⟨4043299481020800,2021649740510400,ex53,treeFor53,73,1,fun _ => 0⟩
@@ -9623,7 +9623,7 @@ set_option maxRecDepth 100000 in
 theorem cert53 : ComparisonJob.Covers job53 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass53 : Nonpositive 2021649740510400 → Nonpositive 4043299481020800 := fun h => tree_record ex53 treeFor53 (by decide +kernel) (by decide) cert53 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
+theorem pass53 : qD 2021649740510400 → qD 4043299481020800 := fun h => qI ex53 treeFor53 (by decide +kernel) (by decide) cert53 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1)] (by decide +kernel) ht)
 
 def ex54 : ℕ → ℕ
   | 2 => 6
@@ -9639,7 +9639,7 @@ def ex54 : ℕ → ℕ
   | 31 => 1
   | 37 => 1
   | _ => 0
-def treeFor54 := indexedTree 100 690
+def treeFor54 := qJ 100 690
 
 open ComparisonJob in
 private def job54 : ComparisonJob := ⟨74801040398884800,4043299481020800,ex54,treeFor54,73,1,fun _ => 0⟩
@@ -9650,7 +9650,7 @@ set_option maxRecDepth 100000 in
 theorem cert54 : ComparisonJob.Covers job54 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass54 : Nonpositive 4043299481020800 → Nonpositive 74801040398884800 := fun h => tree_record ex54 treeFor54 (by decide +kernel) (by decide) cert54 h (fun t ht => fullPair_sound [(2,6,7),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] (by decide +kernel) ht)
+theorem pass54 : qD 4043299481020800 → qD 74801040398884800 := fun h => qI ex54 treeFor54 (by decide +kernel) (by decide) cert54 h (fun t ht => qH [(2,6,7),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,0)] (by decide +kernel) ht)
 
 def ex55 : ℕ → ℕ
   | 2 => 7
@@ -9666,7 +9666,7 @@ def ex55 : ℕ → ℕ
   | 31 => 1
   | 37 => 1
   | _ => 0
-def treeFor55 := indexedTree 100 732
+def treeFor55 := qJ 100 732
 
 open ComparisonJob in
 private def job55 : ComparisonJob := ⟨149602080797769600,74801040398884800,ex55,treeFor55,73,1,fun _ => 0⟩
@@ -9677,7 +9677,7 @@ set_option maxRecDepth 100000 in
 theorem cert55 : ComparisonJob.Covers job55 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass55 : Nonpositive 74801040398884800 → Nonpositive 149602080797769600 := fun h => tree_record ex55 treeFor55 (by decide +kernel) (by decide) cert55 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1)] (by decide +kernel) ht)
+theorem pass55 : qD 74801040398884800 → qD 149602080797769600 := fun h => qI ex55 treeFor55 (by decide +kernel) (by decide) cert55 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1)] (by decide +kernel) ht)
 
 def ex56 : ℕ → ℕ
   | 2 => 6
@@ -9694,7 +9694,7 @@ def ex56 : ℕ → ℕ
   | 37 => 1
   | 41 => 1
   | _ => 0
-def treeFor56 := indexedTree 100 793
+def treeFor56 := qJ 100 793
 
 open ComparisonJob in
 private def job56 : ComparisonJob := ⟨3066842656354276800,149602080797769600,ex56,treeFor56,73,1,fun _ => 0⟩
@@ -9705,7 +9705,7 @@ set_option maxRecDepth 100000 in
 theorem cert56 : ComparisonJob.Covers job56 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass56 : Nonpositive 149602080797769600 → Nonpositive 3066842656354276800 := fun h => tree_record ex56 treeFor56 (by decide +kernel) (by decide) cert56 h (fun t ht => fullPair_sound [(2,6,7),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] (by decide +kernel) ht)
+theorem pass56 : qD 149602080797769600 → qD 3066842656354276800 := fun h => qI ex56 treeFor56 (by decide +kernel) (by decide) cert56 h (fun t ht => qH [(2,6,7),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,0)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9725,7 +9725,7 @@ def ex57 : ℕ → ℕ
   | 37 => 1
   | 41 => 1
   | _ => 0
-def treeFor57 := indexedTree 100 860
+def treeFor57 := qJ 100 860
 
 open ComparisonJob in
 private def job57 : ComparisonJob := ⟨6133685312708553600,3066842656354276800,ex57,treeFor57,73,1,fun _ => 0⟩
@@ -9736,7 +9736,7 @@ set_option maxRecDepth 100000 in
 theorem cert57 : ComparisonJob.Covers job57 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass57 : Nonpositive 3066842656354276800 → Nonpositive 6133685312708553600 := fun h => tree_record ex57 treeFor57 (by decide +kernel) (by decide) cert57 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] (by decide +kernel) ht)
+theorem pass57 : qD 3066842656354276800 → qD 6133685312708553600 := fun h => qI ex57 treeFor57 (by decide +kernel) (by decide) cert57 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] (by decide +kernel) ht)
 
 def ex58 : ℕ → ℕ
   | 2 => 6
@@ -9753,7 +9753,7 @@ def ex58 : ℕ → ℕ
   | 37 => 1
   | 41 => 1
   | _ => 0
-def treeFor58 := indexedTree 100 923
+def treeFor58 := qJ 100 923
 
 open ComparisonJob in
 private def job58 : ComparisonJob := ⟨9200527969062830400,6133685312708553600,ex58,treeFor58,73,1,fun _ => 0⟩
@@ -9764,7 +9764,7 @@ set_option maxRecDepth 100000 in
 theorem cert58 : ComparisonJob.Covers job58 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass58 : Nonpositive 6133685312708553600 → Nonpositive 9200527969062830400 := fun h => tree_record ex58 treeFor58 (by decide +kernel) (by decide) cert58 h (fun t ht => fullPair_sound [(2,6,7),(3,4,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] (by decide +kernel) ht)
+theorem pass58 : qD 6133685312708553600 → qD 9200527969062830400 := fun h => qI ex58 treeFor58 (by decide +kernel) (by decide) cert58 h (fun t ht => qH [(2,6,7),(3,4,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1)] (by decide +kernel) ht)
 
 def ex59 : ℕ → ℕ
   | 2 => 6
@@ -9782,7 +9782,7 @@ def ex59 : ℕ → ℕ
   | 41 => 1
   | 43 => 1
   | _ => 0
-def treeFor59 := indexedTree 100 993
+def treeFor59 := qJ 100 993
 
 open ComparisonJob in
 private def job59 : ComparisonJob := ⟨131874234223233902400,9200527969062830400,ex59,treeFor59,73,1,fun _ => 0⟩
@@ -9793,7 +9793,7 @@ set_option maxRecDepth 100000 in
 theorem cert59 : ComparisonJob.Covers job59 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass59 : Nonpositive 9200527969062830400 → Nonpositive 131874234223233902400 := fun h => tree_record ex59 treeFor59 (by decide +kernel) (by decide) cert59 h (fun t ht => fullPair_sound [(2,6,6),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] (by decide +kernel) ht)
+theorem pass59 : qD 9200527969062830400 → qD 131874234223233902400 := fun h => qI ex59 treeFor59 (by decide +kernel) (by decide) cert59 h (fun t ht => qH [(2,6,6),(3,3,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,0)] (by decide +kernel) ht)
 
 def ex60 : ℕ → ℕ
   | 2 => 7
@@ -9811,7 +9811,7 @@ def ex60 : ℕ → ℕ
   | 41 => 1
   | 43 => 1
   | _ => 0
-def treeFor60 := indexedTree 100 1070
+def treeFor60 := qJ 100 1070
 
 open ComparisonJob in
 private def job60 : ComparisonJob := ⟨263748468446467804800,131874234223233902400,ex60,treeFor60,73,1,fun _ => 0⟩
@@ -9822,7 +9822,7 @@ set_option maxRecDepth 100000 in
 theorem cert60 : ComparisonJob.Covers job60 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass60 : Nonpositive 131874234223233902400 → Nonpositive 263748468446467804800 := fun h => tree_record ex60 treeFor60 (by decide +kernel) (by decide) cert60 h (fun t ht => fullPair_sound [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] (by decide +kernel) ht)
+theorem pass60 : qD 131874234223233902400 → qD 263748468446467804800 := fun h => qI ex60 treeFor60 (by decide +kernel) (by decide) cert60 h (fun t ht => qH [(2,7,6),(3,3,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9843,7 +9843,7 @@ def ex61 : ℕ → ℕ
   | 41 => 1
   | 43 => 1
   | _ => 0
-def treeFor61 := indexedTree 100 1136
+def treeFor61 := qJ 100 1136
 
 open ComparisonJob in
 private def job61 : ComparisonJob := ⟨395622702669701707200,263748468446467804800,ex61,treeFor61,73,1,fun _ => 0⟩
@@ -9854,7 +9854,7 @@ set_option maxRecDepth 100000 in
 theorem cert61 : ComparisonJob.Covers job61 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass61 : Nonpositive 263748468446467804800 → Nonpositive 395622702669701707200 := fun h => tree_record ex61 treeFor61 (by decide +kernel) (by decide) cert61 h (fun t ht => fullPair_sound [(2,6,7),(3,4,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] (by decide +kernel) ht)
+theorem pass61 : qD 263748468446467804800 → qD 395622702669701707200 := fun h => qI ex61 treeFor61 (by decide +kernel) (by decide) cert61 h (fun t ht => qH [(2,6,7),(3,4,3),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1)] (by decide +kernel) ht)
 
 def ex62 : ℕ → ℕ
   | 2 => 6
@@ -9873,7 +9873,7 @@ def ex62 : ℕ → ℕ
   | 43 => 1
   | 47 => 1
   | _ => 0
-def treeFor62 := indexedTree 100 1223
+def treeFor62 := qJ 100 1223
 
 open ComparisonJob in
 private def job62 : ComparisonJob := ⟨18594267025475980238400,395622702669701707200,ex62,treeFor62,73,1,fun _ => 0⟩
@@ -9884,7 +9884,7 @@ set_option maxRecDepth 100000 in
 theorem cert62 : ComparisonJob.Covers job62 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass62 : Nonpositive 395622702669701707200 → Nonpositive 18594267025475980238400 := fun h => tree_record ex62 treeFor62 (by decide +kernel) (by decide) cert62 h (fun t ht => fullPair_sound [(2,6,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] (by decide +kernel) ht)
+theorem pass62 : qD 395622702669701707200 → qD 18594267025475980238400 := fun h => qI ex62 treeFor62 (by decide +kernel) (by decide) cert62 h (fun t ht => qH [(2,6,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,0)] (by decide +kernel) ht)
 
 def ex63 : ℕ → ℕ
   | 2 => 7
@@ -9903,7 +9903,7 @@ def ex63 : ℕ → ℕ
   | 43 => 1
   | 47 => 1
   | _ => 0
-def treeFor63 := indexedTree 100 1309
+def treeFor63 := qJ 100 1309
 
 open ComparisonJob in
 private def job63 : ComparisonJob := ⟨37188534050951960476800,18594267025475980238400,ex63,treeFor63,73,1,fun _ => 0⟩
@@ -9914,7 +9914,7 @@ set_option maxRecDepth 100000 in
 theorem cert63 : ComparisonJob.Covers job63 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment (combine segment segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass63 : Nonpositive 18594267025475980238400 → Nonpositive 37188534050951960476800 := fun h => tree_record ex63 treeFor63 (by decide +kernel) (by decide) cert63 h (fun t ht => fullPair_sound [(2,7,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
+theorem pass63 : qD 18594267025475980238400 → qD 37188534050951960476800 := fun h => qI ex63 treeFor63 (by decide +kernel) (by decide) cert63 h (fun t ht => qH [(2,7,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
 
 def ex64 : ℕ → ℕ
   | 2 => 8
@@ -9933,7 +9933,7 @@ def ex64 : ℕ → ℕ
   | 43 => 1
   | 47 => 1
   | _ => 0
-def treeFor64 := indexedTree 100 1396
+def treeFor64 := qJ 100 1396
 
 open ComparisonJob in
 private def job64 : ComparisonJob := ⟨74377068101903920953600,37188534050951960476800,ex64,treeFor64,73,1,fun _ => 0⟩
@@ -9944,7 +9944,7 @@ set_option maxRecDepth 100000 in
 theorem cert64 : ComparisonJob.Covers job64 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass64 : Nonpositive 37188534050951960476800 → Nonpositive 74377068101903920953600 := fun h => tree_record ex64 treeFor64 (by decide +kernel) (by decide) cert64 h (fun t ht => fullPair_sound [(2,8,7),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
+theorem pass64 : qD 37188534050951960476800 → qD 74377068101903920953600 := fun h => qI ex64 treeFor64 (by decide +kernel) (by decide) cert64 h (fun t ht => qH [(2,8,7),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -9966,7 +9966,7 @@ def ex65 : ℕ → ℕ
   | 43 => 1
   | 47 => 1
   | _ => 0
-def treeFor65 := indexedTree 100 1472
+def treeFor65 := qJ 100 1472
 
 open ComparisonJob in
 private def job65 : ComparisonJob := ⟨92971335127379901192000,74377068101903920953600,ex65,treeFor65,73,1,fun _ => 0⟩
@@ -9977,7 +9977,7 @@ set_option maxRecDepth 100000 in
 theorem cert65 : ComparisonJob.Covers job65 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass65 : Nonpositive 74377068101903920953600 → Nonpositive 92971335127379901192000 := fun h => tree_record ex65 treeFor65 (by decide +kernel) (by decide) cert65 h (fun t ht => fullPair_sound [(2,6,8),(3,4,4),(5,3,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
+theorem pass65 : qD 74377068101903920953600 → qD 92971335127379901192000 := fun h => qI ex65 treeFor65 (by decide +kernel) (by decide) cert65 h (fun t ht => qH [(2,6,8),(3,4,4),(5,3,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1)] (by decide +kernel) ht)
 
 def ex66 : ℕ → ℕ
   | 2 => 6
@@ -9997,7 +9997,7 @@ def ex66 : ℕ → ℕ
   | 47 => 1
   | 53 => 1
   | _ => 0
-def treeFor66 := indexedTree 100 1570
+def treeFor66 := qJ 100 1570
 
 open ComparisonJob in
 private def job66 : ComparisonJob := ⟨985496152350226952635200,92971335127379901192000,ex66,treeFor66,73,1,fun _ => 0⟩
@@ -10008,7 +10008,7 @@ set_option maxRecDepth 100000 in
 theorem cert66 : ComparisonJob.Covers job66 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass66 : Nonpositive 92971335127379901192000 → Nonpositive 985496152350226952635200 := fun h => tree_record ex66 treeFor66 (by decide +kernel) (by decide) cert66 h (fun t ht => fullPair_sound [(2,6,6),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] (by decide +kernel) ht)
+theorem pass66 : qD 92971335127379901192000 → qD 985496152350226952635200 := fun h => qI ex66 treeFor66 (by decide +kernel) (by decide) cert66 h (fun t ht => qH [(2,6,6),(3,4,4),(5,2,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,0)] (by decide +kernel) ht)
 
 def ex67 : ℕ → ℕ
   | 2 => 7
@@ -10028,7 +10028,7 @@ def ex67 : ℕ → ℕ
   | 47 => 1
   | 53 => 1
   | _ => 0
-def treeFor67 := indexedTree 100 1661
+def treeFor67 := qJ 100 1661
 
 open ComparisonJob in
 private def job67 : ComparisonJob := ⟨1970992304700453905270400,985496152350226952635200,ex67,treeFor67,73,1,fun _ => 0⟩
@@ -10039,7 +10039,7 @@ set_option maxRecDepth 100000 in
 theorem cert67 : ComparisonJob.Covers job67 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) segment) segment) segment)
 
-theorem pass67 : Nonpositive 985496152350226952635200 → Nonpositive 1970992304700453905270400 := fun h => tree_record ex67 treeFor67 (by decide +kernel) (by decide) cert67 h (fun t ht => fullPair_sound [(2,7,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
+theorem pass67 : qD 985496152350226952635200 → qD 1970992304700453905270400 := fun h => qI ex67 treeFor67 (by decide +kernel) (by decide) cert67 h (fun t ht => qH [(2,7,6),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
 
 def ex68 : ℕ → ℕ
   | 2 => 8
@@ -10059,7 +10059,7 @@ def ex68 : ℕ → ℕ
   | 47 => 1
   | 53 => 1
   | _ => 0
-def treeFor68 := indexedTree 100 1763
+def treeFor68 := qJ 100 1763
 
 open ComparisonJob in
 private def job68 : ComparisonJob := ⟨3941984609400907810540800,1970992304700453905270400,ex68,treeFor68,73,1,fun _ => 0⟩
@@ -10070,7 +10070,7 @@ set_option maxRecDepth 100000 in
 theorem cert68 : ComparisonJob.Covers job68 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass68 : Nonpositive 1970992304700453905270400 → Nonpositive 3941984609400907810540800 := fun h => tree_record ex68 treeFor68 (by decide +kernel) (by decide) cert68 h (fun t ht => fullPair_sound [(2,8,7),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
+theorem pass68 : qD 1970992304700453905270400 → qD 3941984609400907810540800 := fun h => qI ex68 treeFor68 (by decide +kernel) (by decide) cert68 h (fun t ht => qH [(2,8,7),(3,4,4),(5,2,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -10093,7 +10093,7 @@ def ex69 : ℕ → ℕ
   | 47 => 1
   | 53 => 1
   | _ => 0
-def treeFor69 := indexedTree 100 1862
+def treeFor69 := qJ 100 1862
 
 open ComparisonJob in
 private def job69 : ComparisonJob := ⟨4927480761751134763176000,3941984609400907810540800,ex69,treeFor69,73,1,fun _ => 0⟩
@@ -10104,7 +10104,7 @@ set_option maxRecDepth 100000 in
 theorem cert69 : ComparisonJob.Covers job69 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass69 : Nonpositive 3941984609400907810540800 → Nonpositive 4927480761751134763176000 := fun h => tree_record ex69 treeFor69 (by decide +kernel) (by decide) cert69 h (fun t ht => fullPair_sound [(2,6,8),(3,4,4),(5,3,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
+theorem pass69 : qD 3941984609400907810540800 → qD 4927480761751134763176000 := fun h => qI ex69 treeFor69 (by decide +kernel) (by decide) cert69 h (fun t ht => qH [(2,6,8),(3,4,4),(5,3,2),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1)] (by decide +kernel) ht)
 
 def ex70 : ℕ → ℕ
   | 2 => 6
@@ -10125,7 +10125,7 @@ def ex70 : ℕ → ℕ
   | 53 => 1
   | 59 => 1
   | _ => 0
-def treeFor70 := indexedTree 100 1979
+def treeFor70 := qJ 100 1979
 
 open ComparisonJob in
 private def job70 : ComparisonJob := ⟨290721364943316951027384000,4927480761751134763176000,ex70,treeFor70,73,1,fun _ => 0⟩
@@ -10136,7 +10136,7 @@ set_option maxRecDepth 100000 in
 theorem cert70 : ComparisonJob.Covers job70 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine segment segment)) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass70 : Nonpositive 4927480761751134763176000 → Nonpositive 290721364943316951027384000 := fun h => tree_record ex70 treeFor70 (by decide +kernel) (by decide) cert70 h (fun t ht => fullPair_sound [(2,6,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] (by decide +kernel) ht)
+theorem pass70 : qD 4927480761751134763176000 → qD 290721364943316951027384000 := fun h => qI ex70 treeFor70 (by decide +kernel) (by decide) cert70 h (fun t ht => qH [(2,6,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,0)] (by decide +kernel) ht)
 
 def ex71 : ℕ → ℕ
   | 2 => 7
@@ -10157,7 +10157,7 @@ def ex71 : ℕ → ℕ
   | 53 => 1
   | 59 => 1
   | _ => 0
-def treeFor71 := indexedTree 100 2100
+def treeFor71 := qJ 100 2100
 
 open ComparisonJob in
 private def job71 : ComparisonJob := ⟨581442729886633902054768000,290721364943316951027384000,ex71,treeFor71,73,1,fun _ => 0⟩
@@ -10168,7 +10168,7 @@ set_option maxRecDepth 100000 in
 theorem cert71 : ComparisonJob.Covers job71 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment)
 
-theorem pass71 : Nonpositive 290721364943316951027384000 → Nonpositive 581442729886633902054768000 := fun h => tree_record ex71 treeFor71 (by decide +kernel) (by decide) cert71 h (fun t ht => fullPair_sound [(2,7,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1)] (by decide +kernel) ht)
+theorem pass71 : qD 290721364943316951027384000 → qD 581442729886633902054768000 := fun h => qI ex71 treeFor71 (by decide +kernel) (by decide) cert71 h (fun t ht => qH [(2,7,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1)] (by decide +kernel) ht)
 
 def ex72 : ℕ → ℕ
   | 2 => 6
@@ -10190,7 +10190,7 @@ def ex72 : ℕ → ℕ
   | 59 => 1
   | 61 => 1
   | _ => 0
-def treeFor72 := indexedTree 100 2244
+def treeFor72 := qJ 100 2244
 
 open ComparisonJob in
 private def job72 : ComparisonJob := ⟨17734003261542334012670424000,581442729886633902054768000,ex72,treeFor72,73,1,fun _ => 0⟩
@@ -10201,7 +10201,7 @@ set_option maxRecDepth 100000 in
 theorem cert72 : ComparisonJob.Covers job72 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine (combine segment segment) segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine segment segment) segment) segment) segment)) (combine (combine segment segment) segment)) segment) segment)
 
-theorem pass72 : Nonpositive 581442729886633902054768000 → Nonpositive 17734003261542334012670424000 := fun h => tree_record ex72 treeFor72 (by decide +kernel) (by decide) cert72 h (fun t ht => fullPair_sound [(2,6,7),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] (by decide +kernel) ht)
+theorem pass72 : qD 581442729886633902054768000 → qD 17734003261542334012670424000 := fun h => qI ex72 treeFor72 (by decide +kernel) (by decide) cert72 h (fun t ht => qH [(2,6,7),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,0)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -10226,7 +10226,7 @@ def ex73 : ℕ → ℕ
   | 59 => 1
   | 61 => 1
   | _ => 0
-def treeFor73 := indexedTree 100 2379
+def treeFor73 := qJ 100 2379
 
 open ComparisonJob in
 private def job73 : ComparisonJob := ⟨35468006523084668025340848000,17734003261542334012670424000,ex73,treeFor73,73,1,fun _ => 0⟩
@@ -10237,7 +10237,7 @@ set_option maxRecDepth 100000 in
 theorem cert73 : ComparisonJob.Covers job73 0 0 :=
   (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) (combine (combine (combine segment segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine (combine segment segment) (combine segment segment)) segment) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine (combine segment segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine (combine segment (combine segment segment)) (combine (combine segment segment) segment)) segment) segment) segment) segment)) (combine (combine (combine (combine (combine segment segment) segment) segment) segment) segment)) (combine (combine (combine segment segment) segment) segment)) segment) segment)
 
-theorem pass73 : Nonpositive 17734003261542334012670424000 → Nonpositive 35468006523084668025340848000 := fun h => tree_record ex73 treeFor73 (by decide +kernel) (by decide) cert73 h (fun t ht => fullPair_sound [(2,7,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,1)] (by decide +kernel) ht)
+theorem pass73 : qD 17734003261542334012670424000 → qD 35468006523084668025340848000 := fun h => qI ex73 treeFor73 (by decide +kernel) (by decide) cert73 h (fun t ht => qH [(2,7,6),(3,4,4),(5,3,3),(7,2,2),(11,1,1),(13,1,1),(17,1,1),(19,1,1),(23,1,1),(29,1,1),(31,1,1),(37,1,1),(41,1,1),(43,1,1),(47,1,1),(53,1,1),(59,1,1),(61,1,1)] (by decide +kernel) ht)
 end OMA.LowellAnalytic
 
 namespace OMA.LowellAnalytic
@@ -10248,161 +10248,161 @@ private def recordList : List ℕ := [1,2,4,6,12,24,48,60,120,240,360,840,1680,2
 
 private def eachNonpositive : List ℕ → Prop
   | [] => True
-  | n::rest => Nonpositive n ∧ eachNonpositive rest
+  | n::rest => qD n ∧ eachNonpositive rest
 
-private theorem listed0 : Nonpositive 1 := one_nonpositive
+private theorem listed0 : qD 1 := one_nonpositive
 
-private theorem listed1 : Nonpositive 2 := pass1 listed0
+private theorem listed1 : qD 2 := pass1 listed0
 
-private theorem listed2 : Nonpositive 4 := pass2 listed1
+private theorem listed2 : qD 4 := pass2 listed1
 
-private theorem listed3 : Nonpositive 6 := pass3 listed2
+private theorem listed3 : qD 6 := pass3 listed2
 
-private theorem listed4 : Nonpositive 12 := pass4 listed3
+private theorem listed4 : qD 12 := pass4 listed3
 
-private theorem listed5 : Nonpositive 24 := pass5 listed4
+private theorem listed5 : qD 24 := pass5 listed4
 
-private theorem listed6 : Nonpositive 48 := pass6 listed5
+private theorem listed6 : qD 48 := pass6 listed5
 
-private theorem listed7 : Nonpositive 60 := pass7 listed6
+private theorem listed7 : qD 60 := pass7 listed6
 
-private theorem listed8 : Nonpositive 120 := pass8 listed7
+private theorem listed8 : qD 120 := pass8 listed7
 
-private theorem listed9 : Nonpositive 240 := pass9 listed8
+private theorem listed9 : qD 240 := pass9 listed8
 
-private theorem listed10 : Nonpositive 360 := pass10 listed9
+private theorem listed10 : qD 360 := pass10 listed9
 
-private theorem listed11 : Nonpositive 840 := pass11 listed10
+private theorem listed11 : qD 840 := pass11 listed10
 
-private theorem listed12 : Nonpositive 1680 := pass12 listed11
+private theorem listed12 : qD 1680 := pass12 listed11
 
-private theorem listed13 : Nonpositive 2520 := pass13 listed12
+private theorem listed13 : qD 2520 := pass13 listed12
 
-private theorem listed14 : Nonpositive 5040 := pass14 listed13
+private theorem listed14 : qD 5040 := pass14 listed13
 
-private theorem listed15 : Nonpositive 10080 := pass15 listed14
+private theorem listed15 : qD 10080 := pass15 listed14
 
-private theorem listed16 : Nonpositive 15120 := pass16 listed15
+private theorem listed16 : qD 15120 := pass16 listed15
 
-private theorem listed17 : Nonpositive 25200 := pass17 listed16
+private theorem listed17 : qD 25200 := pass17 listed16
 
-private theorem listed18 : Nonpositive 27720 := pass18 listed17
+private theorem listed18 : qD 27720 := pass18 listed17
 
-private theorem listed19 : Nonpositive 55440 := pass19 listed18
+private theorem listed19 : qD 55440 := pass19 listed18
 
-private theorem listed20 : Nonpositive 110880 := pass20 listed19
+private theorem listed20 : qD 110880 := pass20 listed19
 
-private theorem listed21 : Nonpositive 166320 := pass21 listed20
+private theorem listed21 : qD 166320 := pass21 listed20
 
-private theorem listed22 : Nonpositive 277200 := pass22 listed21
+private theorem listed22 : qD 277200 := pass22 listed21
 
-private theorem listed23 : Nonpositive 720720 := pass23 listed22
+private theorem listed23 : qD 720720 := pass23 listed22
 
-private theorem listed24 : Nonpositive 1441440 := pass24 listed23
+private theorem listed24 : qD 1441440 := pass24 listed23
 
-private theorem listed25 : Nonpositive 2162160 := pass25 listed24
+private theorem listed25 : qD 2162160 := pass25 listed24
 
-private theorem listed26 : Nonpositive 3603600 := pass26 listed25
+private theorem listed26 : qD 3603600 := pass26 listed25
 
-private theorem listed27 : Nonpositive 7207200 := pass27 listed26
+private theorem listed27 : qD 7207200 := pass27 listed26
 
-private theorem listed28 : Nonpositive 10810800 := pass28 listed27
+private theorem listed28 : qD 10810800 := pass28 listed27
 
-private theorem listed29 : Nonpositive 36756720 := pass29 listed28
+private theorem listed29 : qD 36756720 := pass29 listed28
 
-private theorem listed30 : Nonpositive 61261200 := pass30 listed29
+private theorem listed30 : qD 61261200 := pass30 listed29
 
-private theorem listed31 : Nonpositive 122522400 := pass31 listed30
+private theorem listed31 : qD 122522400 := pass31 listed30
 
-private theorem listed32 : Nonpositive 183783600 := pass32 listed31
+private theorem listed32 : qD 183783600 := pass32 listed31
 
-private theorem listed33 : Nonpositive 698377680 := pass33 listed32
+private theorem listed33 : qD 698377680 := pass33 listed32
 
-private theorem listed34 : Nonpositive 2327925600 := pass34 listed33
+private theorem listed34 : qD 2327925600 := pass34 listed33
 
-private theorem listed35 : Nonpositive 3491888400 := pass35 listed34
+private theorem listed35 : qD 3491888400 := pass35 listed34
 
-private theorem listed36 : Nonpositive 80313433200 := pass36 listed35
+private theorem listed36 : qD 80313433200 := pass36 listed35
 
-private theorem listed37 : Nonpositive 160626866400 := pass37 listed36
+private theorem listed37 : qD 160626866400 := pass37 listed36
 
-private theorem listed38 : Nonpositive 321253732800 := pass38 listed37
+private theorem listed38 : qD 321253732800 := pass38 listed37
 
-private theorem listed39 : Nonpositive 642507465600 := pass39 listed38
+private theorem listed39 : qD 642507465600 := pass39 listed38
 
-private theorem listed40 : Nonpositive 963761198400 := pass40 listed39
+private theorem listed40 : qD 963761198400 := pass40 listed39
 
-private theorem listed41 : Nonpositive 1124388064800 := pass41 listed40
+private theorem listed41 : qD 1124388064800 := pass41 listed40
 
-private theorem listed42 : Nonpositive 2248776129600 := pass42 listed41
+private theorem listed42 : qD 2248776129600 := pass42 listed41
 
-private theorem listed43 : Nonpositive 9316358251200 := pass43 listed42
+private theorem listed43 : qD 9316358251200 := pass43 listed42
 
-private theorem listed44 : Nonpositive 18632716502400 := pass44 listed43
+private theorem listed44 : qD 18632716502400 := pass44 listed43
 
-private theorem listed45 : Nonpositive 27949074753600 := pass45 listed44
+private theorem listed45 : qD 27949074753600 := pass45 listed44
 
-private theorem listed46 : Nonpositive 32607253879200 := pass46 listed45
+private theorem listed46 : qD 32607253879200 := pass46 listed45
 
-private theorem listed47 : Nonpositive 65214507758400 := pass47 listed46
+private theorem listed47 : qD 65214507758400 := pass47 listed46
 
-private theorem listed48 : Nonpositive 288807105787200 := pass48 listed47
+private theorem listed48 : qD 288807105787200 := pass48 listed47
 
-private theorem listed49 : Nonpositive 577614211574400 := pass49 listed48
+private theorem listed49 : qD 577614211574400 := pass49 listed48
 
-private theorem listed50 : Nonpositive 866421317361600 := pass50 listed49
+private theorem listed50 : qD 866421317361600 := pass50 listed49
 
-private theorem listed51 : Nonpositive 1010824870255200 := pass51 listed50
+private theorem listed51 : qD 1010824870255200 := pass51 listed50
 
-private theorem listed52 : Nonpositive 2021649740510400 := pass52 listed51
+private theorem listed52 : qD 2021649740510400 := pass52 listed51
 
-private theorem listed53 : Nonpositive 4043299481020800 := pass53 listed52
+private theorem listed53 : qD 4043299481020800 := pass53 listed52
 
-private theorem listed54 : Nonpositive 74801040398884800 := pass54 listed53
+private theorem listed54 : qD 74801040398884800 := pass54 listed53
 
-private theorem listed55 : Nonpositive 149602080797769600 := pass55 listed54
+private theorem listed55 : qD 149602080797769600 := pass55 listed54
 
-private theorem listed56 : Nonpositive 3066842656354276800 := pass56 listed55
+private theorem listed56 : qD 3066842656354276800 := pass56 listed55
 
-private theorem listed57 : Nonpositive 6133685312708553600 := pass57 listed56
+private theorem listed57 : qD 6133685312708553600 := pass57 listed56
 
-private theorem listed58 : Nonpositive 9200527969062830400 := pass58 listed57
+private theorem listed58 : qD 9200527969062830400 := pass58 listed57
 
-private theorem listed59 : Nonpositive 131874234223233902400 := pass59 listed58
+private theorem listed59 : qD 131874234223233902400 := pass59 listed58
 
-private theorem listed60 : Nonpositive 263748468446467804800 := pass60 listed59
+private theorem listed60 : qD 263748468446467804800 := pass60 listed59
 
-private theorem listed61 : Nonpositive 395622702669701707200 := pass61 listed60
+private theorem listed61 : qD 395622702669701707200 := pass61 listed60
 
-private theorem listed62 : Nonpositive 18594267025475980238400 := pass62 listed61
+private theorem listed62 : qD 18594267025475980238400 := pass62 listed61
 
-private theorem listed63 : Nonpositive 37188534050951960476800 := pass63 listed62
+private theorem listed63 : qD 37188534050951960476800 := pass63 listed62
 
-private theorem listed64 : Nonpositive 74377068101903920953600 := pass64 listed63
+private theorem listed64 : qD 74377068101903920953600 := pass64 listed63
 
-private theorem listed65 : Nonpositive 92971335127379901192000 := pass65 listed64
+private theorem listed65 : qD 92971335127379901192000 := pass65 listed64
 
-private theorem listed66 : Nonpositive 985496152350226952635200 := pass66 listed65
+private theorem listed66 : qD 985496152350226952635200 := pass66 listed65
 
-private theorem listed67 : Nonpositive 1970992304700453905270400 := pass67 listed66
+private theorem listed67 : qD 1970992304700453905270400 := pass67 listed66
 
-private theorem listed68 : Nonpositive 3941984609400907810540800 := pass68 listed67
+private theorem listed68 : qD 3941984609400907810540800 := pass68 listed67
 
-private theorem listed69 : Nonpositive 4927480761751134763176000 := pass69 listed68
+private theorem listed69 : qD 4927480761751134763176000 := pass69 listed68
 
-private theorem listed70 : Nonpositive 290721364943316951027384000 := pass70 listed69
+private theorem listed70 : qD 290721364943316951027384000 := pass70 listed69
 
-private theorem listed71 : Nonpositive 581442729886633902054768000 := pass71 listed70
+private theorem listed71 : qD 581442729886633902054768000 := pass71 listed70
 
-private theorem listed72 : Nonpositive 17734003261542334012670424000 := pass72 listed71
+private theorem listed72 : qD 17734003261542334012670424000 := pass72 listed71
 
-private theorem listed73 : Nonpositive 35468006523084668025340848000 := pass73 listed72
+private theorem listed73 : qD 35468006523084668025340848000 := pass73 listed72
 
 private theorem allNonpositive : eachNonpositive recordList :=
   ⟨listed0,⟨listed1,⟨listed2,⟨listed3,⟨listed4,⟨listed5,⟨listed6,⟨listed7,⟨listed8,⟨listed9,⟨listed10,⟨listed11,⟨listed12,⟨listed13,⟨listed14,⟨listed15,⟨listed16,⟨listed17,⟨listed18,⟨listed19,⟨listed20,⟨listed21,⟨listed22,⟨listed23,⟨listed24,⟨listed25,⟨listed26,⟨listed27,⟨listed28,⟨listed29,⟨listed30,⟨listed31,⟨listed32,⟨listed33,⟨listed34,⟨listed35,⟨listed36,⟨listed37,⟨listed38,⟨listed39,⟨listed40,⟨listed41,⟨listed42,⟨listed43,⟨listed44,⟨listed45,⟨listed46,⟨listed47,⟨listed48,⟨listed49,⟨listed50,⟨listed51,⟨listed52,⟨listed53,⟨listed54,⟨listed55,⟨listed56,⟨listed57,⟨listed58,⟨listed59,⟨listed60,⟨listed61,⟨listed62,⟨listed63,⟨listed64,⟨listed65,⟨listed66,⟨listed67,⟨listed68,⟨listed69,⟨listed70,⟨listed71,⟨listed72,⟨listed73,True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
-theorem nonpositive_records {n : ℕ} (h : n∈recordList) : Nonpositive n := by
-  have aux (xs : List ℕ) (hx : eachNonpositive xs) (hm : n∈xs) : Nonpositive n := by
+theorem nonpositive_records {n : ℕ} (h : n∈recordList) : qD n := by
+  have aux (xs : List ℕ) (hx : eachNonpositive xs) (hm : n∈xs) : qD n := by
     induction xs with
     | nil => simp at hm
     | cons v vs ih =>
@@ -10423,17 +10423,17 @@ namespace OMA.LowellConclusion
 open OMA.S_oeis_a095849 OMA.R_oeis_a095849_R1 OMA.LowellFinite OMA.LowellAnalytic
 
 theorem exact_membership {n : ℕ} : A095849 n ↔ n∈OMA.LowellAnalytic.recordList := by
-  refine ⟨universal_in_list,?_⟩
+  refine ⟨zS,?_⟩
   intro h
   have hall : OMA.LowellAnalytic.recordList.all (fun k => decide (0 < k))=true := by decide +kernel
   have hn := of_decide_eq_true (List.all_eq_true.mp hall n h)
-  have hnegative : Nonpositive n := nonpositive_records h
+  have hnegative : qD n := nonpositive_records h
   intro k
   refine ⟨hn,fun m hm hmn => ?_⟩
   rcases lt_trichotomy k 0 with hk|rfl|hk
   · simpa using hnegative (-k) (neg_pos.mpr hk).le m hm hmn
   · simpa using hnegative 0 le_rfl m hm hmn
-  · rw [reciprocal_sigma k m,reciprocal_sigma k n]
+  · rw [zY k m,zY k n]
     have hmpos : (0:ℝ) ≤ sigmaR (-k) m := Finset.sum_nonneg fun d _ => Real.rpow_nonneg (by positivity) _
     have hp := Real.rpow_le_rpow (by positivity : (0:ℝ) ≤ m) (by exact_mod_cast hmn.le : (m:ℝ) ≤ n) hk.le
     exact (mul_le_mul_of_nonneg_right hp hmpos).trans_lt

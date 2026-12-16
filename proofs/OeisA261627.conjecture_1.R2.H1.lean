@@ -21,15 +21,15 @@ namespace P8Certificate
 /-- The low `width` bits, all set to one. -/
 def lowMask (width : ℕ) : ℕ := 2 ^ width - 1
 
-theorem testBit_lowMask (width i : ℕ) :
+theorem zq (width i : ℕ) :
     (lowMask width).testBit i = true ↔ i < width := by
   simp [lowMask]
 
-theorem testBit_or_iff (a b i : ℕ) :
+theorem qd (a b i : ℕ) :
     (a ||| b).testBit i = true ↔ a.testBit i = true ∨ b.testBit i = true := by
   simp
 
-theorem testBit_and_iff (a b i : ℕ) :
+theorem zV (a b i : ℕ) :
     (a &&& b).testBit i = true ↔ a.testBit i = true ∧ b.testBit i = true := by
   simp
 
@@ -37,7 +37,7 @@ theorem testBit_shiftRight_iff (a shift i : ℕ) :
     (a >>> shift).testBit i = true ↔ a.testBit (shift + i) = true := by
   rw [Nat.testBit_shiftRight]
 
-theorem testBit_shiftLeft_iff (a shift i : ℕ) :
+theorem qS (a shift i : ℕ) :
     (a <<< shift).testBit i = true ↔ shift ≤ i ∧ a.testBit (i - shift) = true := by
   simp [Nat.testBit_shiftLeft]
 
@@ -46,30 +46,30 @@ theorem testBit_shiftedAnd_iff (a left right i : ℕ) :
       a.testBit (left + i) = true ∧ a.testBit (right + i) = true := by
   simp [Nat.testBit_shiftRight]
 
-theorem testBit_masked_iff (a width i : ℕ) :
+theorem qN (a width i : ℕ) :
     (a &&& lowMask width).testBit i = true ↔ a.testBit i = true ∧ i < width := by
   simp [lowMask, and_comm]
 
-theorem testBit_complement_iff (a width i : ℕ) (hi : i < width) :
+theorem qz (a width i : ℕ) (hi : i < width) :
     (lowMask width ^^^ a).testBit i = true ↔ a.testBit i = false := by
   simp [lowMask, Nat.testBit_xor, hi]
 
-theorem testBit_singleton_iff (shift i : ℕ) :
+theorem qg (shift i : ℕ) :
     (1 <<< shift).testBit i = true ↔ i = shift := by
-  rw [testBit_shiftLeft_iff, Nat.testBit_one_eq_true_iff_self_eq_zero]
+  rw [qS, Nat.testBit_one_eq_true_iff_self_eq_zero]
   omega
 
 /-- Bitwise union, evaluated using the accumulator form needed by the checker. -/
 def orMasks {α : Type*} (f : α → ℕ) (ps : List α) : ℕ :=
   ps.foldl (fun acc p => acc ||| f p) 0
 
-theorem testBit_foldl_or_iff {α : Type*} (f : α → ℕ) (ps : List α) (acc i : ℕ) :
+theorem zm {α : Type*} (f : α → ℕ) (ps : List α) (acc i : ℕ) :
     (ps.foldl (fun acc p => acc ||| f p) acc).testBit i = true ↔
       acc.testBit i = true ∨ ∃ p ∈ ps, (f p).testBit i = true := by
   induction ps generalizing acc with
   | nil => simp
   | cons p ps ih =>
-      simp only [List.foldl_cons, ih, testBit_or_iff, List.mem_cons]
+      simp only [List.foldl_cons, ih, qd, List.mem_cons]
       constructor
       · rintro ((ha | hp) | ⟨q, hq, hbit⟩)
         · exact Or.inl ha
@@ -81,40 +81,40 @@ theorem testBit_foldl_or_iff {α : Type*} (f : α → ℕ) (ps : List α) (acc i
           exact Or.inl (Or.inr hbit)
         · exact Or.inr ⟨q, hq, hbit⟩
 
-theorem testBit_orMasks_iff {α : Type*} (f : α → ℕ) (ps : List α) (i : ℕ) :
+theorem zQ {α : Type*} (f : α → ℕ) (ps : List α) (i : ℕ) :
     (orMasks f ps).testBit i = true ↔ ∃ p ∈ ps, (f p).testBit i = true := by
-  simp [orMasks, testBit_foldl_or_iff]
+  simp [orMasks, zm]
 
-theorem exists_of_testBit_orMasks {α : Type*} {f : α → ℕ} {ps : List α} {i : ℕ}
+theorem qU {α : Type*} {f : α → ℕ} {ps : List α} {i : ℕ}
     (h : (orMasks f ps).testBit i = true) :
     ∃ p ∈ ps, (f p).testBit i = true :=
-  (testBit_orMasks_iff f ps i).mp h
+  (zQ f ps i).mp h
 
-theorem testBit_orMasks_of_mem {α : Type*} {f : α → ℕ} {ps : List α} {p : α} {i : ℕ}
+theorem qn {α : Type*} {f : α → ℕ} {ps : List α} {p : α} {i : ℕ}
     (hp : p ∈ ps) (h : (f p).testBit i = true) :
     (orMasks f ps).testBit i = true :=
-  (testBit_orMasks_iff f ps i).mpr ⟨p, hp, h⟩
+  (zQ f ps i).mpr ⟨p, hp, h⟩
 
 /-- An equality of bit masks certifies every index in a bounded interval at once. -/
-theorem all_testBit_of_mask_eq {a width : ℕ}
+theorem zE {a width : ℕ}
     (h : a &&& lowMask width = lowMask width) {i : ℕ} (hi : i < width) :
     a.testBit i = true := by
   have hb : (a &&& lowMask width).testBit i = true := by
     rw [h]
-    exact (testBit_lowMask width i).mpr hi
-  exact ((testBit_masked_iff a width i).mp hb).1
+    exact (zq width i).mpr hi
+  exact ((qN a width i).mp hb).1
 
-theorem exists_mask_witness_of_cover {α : Type*} {f : α → ℕ} {ps : List α} {width i : ℕ}
+theorem zG {α : Type*} {f : α → ℕ} {ps : List α} {width i : ℕ}
     (h : orMasks f ps &&& lowMask width = lowMask width) (hi : i < width) :
     ∃ p ∈ ps, (f p).testBit i = true := by
-  exact exists_of_testBit_orMasks (all_testBit_of_mask_eq h hi)
+  exact qU (zE h hi)
 
-theorem exists_shifted_pair_of_cover {α : Type*} {a width i : ℕ} {left right : α → ℕ}
+theorem zF {α : Type*} {a width i : ℕ} {left right : α → ℕ}
     {ps : List α}
     (h : orMasks (fun p => (a >>> left p) &&& (a >>> right p)) ps &&& lowMask width =
       lowMask width) (hi : i < width) :
     ∃ p ∈ ps, a.testBit (left p + i) = true ∧ a.testBit (right p + i) = true := by
-  obtain ⟨p, hp, hpair⟩ := exists_mask_witness_of_cover h hi
+  obtain ⟨p, hp, hpair⟩ := zG h hi
   exact ⟨p, hp, (testBit_shiftedAnd_iff a (left p) (right p) i).mp hpair⟩
 
 /-- A geometric bit pattern, assembled by doubling rather than one bit at a time. -/
@@ -129,7 +129,7 @@ def geo (p : ℕ) : ℕ → ℕ → ℕ
 theorem testBit_double_pattern (p m a : ℕ)
     (ha : ∀ t, a.testBit t = true ↔ ∃ j < m, t = j * p) (t : ℕ) :
     (a ||| (a <<< (m * p))).testBit t = true ↔ ∃ j < 2 * m, t = j * p := by
-  rw [testBit_or_iff, testBit_shiftLeft_iff, ha, ha]
+  rw [qd, qS, ha, ha]
   constructor
   · rintro (⟨j, hj, hjt⟩ | ⟨ht, j, hj, hjt⟩)
     · exact ⟨j, by omega, hjt⟩
@@ -167,7 +167,7 @@ theorem testBit_geo (p fuel k t : ℕ) (hk : k < 2 ^ fuel) :
         · rw [hd]
           have hkeq : k = 2 * (k / 2) := by omega
           rw [← hkeq]
-        · rw [testBit_or_iff, hd, testBit_singleton_iff]
+        · rw [qd, hd, qg]
           have hkodd : k = 2 * (k / 2) + 1 := by omega
           constructor
           · rintro (⟨j, hj, hjt⟩ | ht)
@@ -180,20 +180,20 @@ theorem testBit_geo (p fuel k t : ℕ) (hk : k < 2 ^ fuel) :
               exact Or.inr (by simpa [hjeq] using hjt)
 
 /-- A simple specification of the geometric sum, used only in its correctness proof. -/
-def geoSeries (p : ℕ) : ℕ → ℕ
+def qx (p : ℕ) : ℕ → ℕ
   | 0 => 0
-  | k + 1 => 2 ^ p * geoSeries p k + 1
+  | k + 1 => 2 ^ p * qx p k + 1
 
 theorem geoSeries_mul_add_one (p k : ℕ) :
-    (2 ^ p - 1) * geoSeries p k + 1 = 2 ^ (k * p) := by
+    (2 ^ p - 1) * qx        p k + 1 = 2 ^ (k * p) := by
   have hb : 1 ≤ 2 ^ p := Nat.two_pow_pos p
   induction k with
-  | zero => simp [geoSeries]
+  | zero => simp [qx]
   | succ k ih =>
       calc
-        (2 ^ p - 1) * geoSeries p (k + 1) + 1 =
-            2 ^ p * ((2 ^ p - 1) * geoSeries p k + 1) := by
-          simp [geoSeries, Nat.mul_add, Nat.mul_left_comm, Nat.add_assoc,
+        (2 ^ p - 1) * qx p (k + 1) + 1 =
+            2 ^ p * ((2 ^ p - 1) * qx        p k + 1) := by
+          simp [qx, Nat.mul_add, Nat.mul_left_comm, Nat.add_assoc,
             Nat.sub_add_cancel hb]
         _ = 2 ^ p * 2 ^ (k * p) := by rw [ih]
         _ = 2 ^ ((k + 1) * p) := by
@@ -201,12 +201,12 @@ theorem geoSeries_mul_add_one (p k : ℕ) :
           exact Nat.mul_comm _ _
 
 theorem testBit_geoSeries (p k t : ℕ) (hp : 0 < p) :
-    (geoSeries p k).testBit t = true ↔ ∃ j < k, t = j * p := by
+    (qx        p k).testBit t = true ↔ ∃ j < k, t = j * p := by
   have hp2 : 1 < 2 ^ p := Nat.one_lt_two_pow (by omega)
   induction k generalizing t with
-  | zero => simp [geoSeries]
+  | zero => simp [qx]
   | succ k ih =>
-      rw [geoSeries, Nat.testBit_two_pow_mul_add _ hp2]
+      rw [qx, Nat.testBit_two_pow_mul_add _ hp2]
       split_ifs with htp
       · rw [Nat.testBit_one_eq_true_iff_self_eq_zero]
         constructor
@@ -241,14 +241,14 @@ theorem testBit_geoSeries (p k t : ℕ) (hp : 0 < p) :
 def geoDiv (p k : ℕ) : ℕ := (2 ^ (k * p) - 1) / (2 ^ p - 1)
 
 theorem geoDiv_eq_geoSeries (p k : ℕ) (hp : 0 < p) :
-    geoDiv p k = geoSeries p k := by
+    geoDiv p k = qx        p k := by
   have hp2 : 1 < 2 ^ p := Nat.one_lt_two_pow (by omega)
-  have hmul : 2 ^ (k * p) - 1 = geoSeries p k * (2 ^ p - 1) := by
+  have hmul : 2 ^ (k * p) - 1 = qx        p k * (2 ^ p - 1) := by
     rw [← geoSeries_mul_add_one p k]
     simp [Nat.mul_comm]
   exact Nat.div_eq_of_eq_mul_left (by omega) hmul
 
-theorem testBit_geoDiv (p k t : ℕ) (hp : 0 < p) :
+theorem zd (p k t : ℕ) (hp : 0 < p) :
     (geoDiv p k).testBit t = true ↔ ∃ j < k, t = j * p := by
   rw [geoDiv_eq_geoSeries p k hp]
   exact testBit_geoSeries p k t hp
@@ -257,11 +257,11 @@ theorem geoDiv_eq_geo (p fuel k : ℕ) (hp : 0 < p) (hk : k < 2 ^ fuel) :
     geoDiv p k = geo p fuel k := by
   apply Nat.eq_of_testBit_eq
   intro t
-  exact Bool.eq_iff_iff.mpr ((testBit_geoDiv p k t hp).trans (testBit_geo p fuel k t hk).symm)
+  exact Bool.eq_iff_iff.mpr ((zd p k t hp).trans (testBit_geo p fuel k t hk).symm)
 
-theorem testBit_geoDiv_shift (p k off i : ℕ) (hp : 0 < p) :
+theorem zl (p k off i : ℕ) (hp : 0 < p) :
     ((geoDiv p k) <<< off).testBit i = true ↔ ∃ j < k, i = off + j * p := by
-  rw [testBit_shiftLeft_iff, testBit_geoDiv p k (i - off) hp]
+  rw [qS, zd p k (i - off) hp]
   constructor
   · rintro ⟨hoi, j, hj, hji⟩
     refine ⟨j, hj, ?_⟩
@@ -276,7 +276,7 @@ theorem testBit_geoDiv_shift (p k off i : ℕ) (hp : 0 < p) :
 theorem testBit_periodic_window (p width off i : ℕ) (hp : 0 < p) :
     (((geoDiv p (width / p + 1)) <<< off) &&& lowMask width).testBit i = true ↔
       i < width ∧ ∃ j, i = off + j * p := by
-  rw [testBit_masked_iff, testBit_geoDiv_shift p (width / p + 1) off i hp]
+  rw [qN, zl p (width / p + 1) off i hp]
   constructor
   · rintro ⟨⟨j, _, hji⟩, hi⟩
     exact ⟨hi, j, hji⟩
@@ -293,11 +293,11 @@ end P8Certificate
 namespace P8Certificate
 
 /-- A reference list whose equality to an explicit prime table is kernel-checkable. -/
-def referenceOddPrimes (B : ℕ) : List ℕ :=
+def zA (B : ℕ) : List ℕ :=
   (List.range (B + 1)).filter (fun p => decide (p.Prime ∧ p ≠ 2))
 
-theorem mem_referenceOddPrimes {B p : ℕ} :
-    p ∈ referenceOddPrimes B ↔ p ≤ B ∧ p.Prime ∧ p ≠ 2 := by
+theorem zC {B p : ℕ} :
+    p ∈ zA                 B ↔ p ≤ B ∧ p.Prime ∧ p ≠ 2 := by
   constructor
   · intro h
     obtain ⟨hrange, hpred⟩ := List.mem_filter.mp h
@@ -306,17 +306,17 @@ theorem mem_referenceOddPrimes {B p : ℕ} :
     exact List.mem_filter.mpr ⟨List.mem_range.mpr (by omega),
       decide_eq_true ⟨hp, htwo⟩⟩
 
-theorem referenceOddPrimes_odd {B p : ℕ} (hp : p ∈ referenceOddPrimes B) :
+theorem referenceOddPrimes_odd {B p : ℕ} (hp : p ∈ zA B) :
     p % 2 = 1 := by
-  obtain ⟨_, hprime, htwo⟩ := mem_referenceOddPrimes.mp hp
+  obtain ⟨_, hprime, htwo⟩ := zC.mp hp
   exact hprime.eq_two_or_odd.resolve_left htwo
 
 theorem referenceOddPrimes_complete (B p : ℕ) (hp : p.Prime)
-    (hB : p ≤ B) (h2 : p ≠ 2) : p ∈ referenceOddPrimes B :=
-  mem_referenceOddPrimes.mpr ⟨hB, hp, h2⟩
+    (hB : p ≤ B) (h2 : p ≠ 2) : p ∈ zA B :=
+  zC.mpr ⟨hB, hp, h2⟩
 
 /-- Trial division needs only prime divisors through the square root. -/
-theorem prime_of_no_small_prime_divisor {n B : ℕ}
+theorem qe {n B : ℕ}
     (hn : 2 ≤ n) (hB : n < (B + 1) ^ 2)
     (htrial : ∀ p : ℕ, p.Prime → p ≤ B → ¬ p ∣ n) : n.Prime := by
   apply Nat.prime_def_le_sqrt.mpr
@@ -332,7 +332,7 @@ theorem prime_of_odd_trial_list {n B : ℕ} (ps : List ℕ)
     (hn : 2 ≤ n) (hodd : n % 2 = 1) (hB : n < (B + 1) ^ 2)
     (hcomplete : ∀ p : ℕ, p.Prime → p ≤ B → p ≠ 2 → p ∈ ps)
     (htrial : ∀ p ∈ ps, ¬ p ∣ n) : n.Prime := by
-  apply prime_of_no_small_prime_divisor hn hB
+  apply qe hn hB
   intro p hp hpB hpd
   by_cases hp2 : p = 2
   · subst p
@@ -341,24 +341,24 @@ theorem prime_of_odd_trial_list {n B : ℕ} (ps : List ℕ)
   · exact htrial p (hcomplete p hp hpB hp2) hpd
 
 /-- Initial odd-index residue for multiples of an odd divisor. -/
-def strikeOffset (N p : ℕ) : ℕ :=
+def qH (N p : ℕ) : ℕ :=
   ((p - N % p) * ((p + 1) / 2)) % p
 
-theorem strikeOffset_lt {N p : ℕ} (hp : 0 < p) : strikeOffset N p < p :=
+theorem zr {N p : ℕ} (hp : 0 < p) : qH N p < p :=
   Nat.mod_lt _ hp
 
 theorem two_mul_half_succ {p : ℕ} (hp : p % 2 = 1) :
     2 * ((p + 1) / 2) = p + 1 := by omega
 
 theorem cast_strikeOffset (N p : ℕ) (hp : 0 < p) :
-    (strikeOffset N p : ZMod p) = -(N : ZMod p) * (((p + 1) / 2 : ℕ) : ZMod p) := by
-  unfold strikeOffset
+    (qH           N p : ZMod p) = -(N : ZMod p) * (((p + 1) / 2 : ℕ) : ZMod p) := by
+  unfold qH
   rw [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_sub (Nat.mod_lt N hp).le]
   simp only [ZMod.natCast_self, ZMod.natCast_mod, zero_sub]
 
 /-- The residue computed by the sieve is exactly the residue of odd multiples. -/
-theorem dvd_odd_value_iff {N p i : ℕ} (hp : p % 2 = 1) :
-    p ∣ N + 2 * i ↔ i % p = strikeOffset N p := by
+theorem zf {N p i : ℕ} (hp : p % 2 = 1) :
+    p ∣ N + 2 * i ↔ i % p = qH           N p := by
   have hpp : 0 < p := by omega
   have hhalf : (2 : ZMod p) * (((p + 1) / 2 : ℕ) : ZMod p) = 1 := by
     have hc := congrArg (fun x : ℕ => (x : ZMod p)) (two_mul_half_succ hp)
@@ -370,7 +370,7 @@ theorem dvd_odd_value_iff {N p i : ℕ} (hp : p % 2 = 1) :
     have hz : (N : ZMod p) + 2 * (i : ZMod p) = 0 := by
       simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
         (ZMod.natCast_eq_zero_iff (N + 2 * i) p).mpr hd
-    have heq : (i : ZMod p) = (strikeOffset N p : ZMod p) := by
+    have heq : (i : ZMod p) = (qH           N p : ZMod p) := by
       rw [hoff]
       calc
         (i : ZMod p) = (((p + 1) / 2 : ℕ) : ZMod p) *
@@ -378,12 +378,12 @@ theorem dvd_odd_value_iff {N p i : ℕ} (hp : p % 2 = 1) :
             (N : ZMod p) * (((p + 1) / 2 : ℕ) : ZMod p) := by
           linear_combination -(i : ZMod p) * hhalf
         _ = _ := by rw [hz]; simp
-    simpa only [Nat.mod_eq_of_lt (strikeOffset_lt hpp)] using
-      (ZMod.natCast_eq_natCast_iff' i (strikeOffset N p) p).mp heq
+    simpa only [Nat.mod_eq_of_lt (zr hpp)] using
+      (ZMod.natCast_eq_natCast_iff' i (qH N p) p).mp heq
   · intro heq
-    have hc : (i : ZMod p) = (strikeOffset N p : ZMod p) :=
-      (ZMod.natCast_eq_natCast_iff' i (strikeOffset N p) p).mpr
-        (by simpa only [Nat.mod_eq_of_lt (strikeOffset_lt hpp)] using heq)
+    have hc : (i : ZMod p) = (qH N p : ZMod p) :=
+      (ZMod.natCast_eq_natCast_iff' i (qH N p) p).mpr
+        (by simpa only [Nat.mod_eq_of_lt (zr hpp)] using heq)
     apply (ZMod.natCast_eq_zero_iff (N + 2 * i) p).mp
     simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
     rw [hc, hoff]
@@ -392,16 +392,16 @@ theorem dvd_odd_value_iff {N p i : ℕ} (hp : p % 2 = 1) :
 /-- An in-range multiple occurs in the finite progression used by its sieve mask. -/
 theorem divisor_has_strike_index {N W p i : ℕ} (hp : p % 2 = 1)
     (hi : i < W) (hd : p ∣ N + 2 * i) :
-    strikeOffset N p < W ∧
-      ∃ j < (W - 1 - strikeOffset N p) / p + 1,
-        i = strikeOffset N p + j * p := by
+    qH N p < W ∧
+      ∃ j < (W - 1 - qH N p) / p + 1,
+        i = qH           N p + j * p := by
   have hp0 : 0 < p := by omega
-  have hmod := dvd_odd_value_iff hp |>.mp hd
-  have hoff : strikeOffset N p ≤ i := by
+  have hmod := zf hp |>.mp hd
+  have hoff : qH           N p ≤ i := by
     rw [← hmod]
     exact Nat.mod_le i p
   refine ⟨hoff.trans_lt hi, i / p, ?_, ?_⟩
-  · have hmul : i / p * p ≤ W - 1 - strikeOffset N p := by
+  · have hmul : i / p * p ≤ W - 1 - qH           N p := by
       have hdecomp := Nat.mod_add_div i p
       rw [hmod] at hdecomp
       rw [Nat.mul_comm (i / p) p]
@@ -426,30 +426,30 @@ theorem prime_of_surviving_bit {N W B i board : ℕ} (ps : List ℕ)
   contradiction
 
 /-- A strided bit mask positioned at the first divisible odd candidate. -/
-def sieveMarkWith (g : ℕ → ℕ → ℕ) (N W p : ℕ) : ℕ :=
-  let off := strikeOffset N p
+def zi (g : ℕ → ℕ → ℕ) (N W p : ℕ) : ℕ :=
+  let off := qH N p
   if off < W then (g p ((W - 1 - off) / p + 1)) <<< off else 0
 
-def compositeBoardWith (g : ℕ → ℕ → ℕ) (ps : List ℕ) (N W : ℕ) : ℕ :=
-  orMasks (sieveMarkWith g N W) ps
+def zD (g : ℕ → ℕ → ℕ) (ps : List ℕ) (N W : ℕ) : ℕ :=
+  orMasks (zi g N W) ps
 
 def primeBoardWith (g : ℕ → ℕ → ℕ) (ps : List ℕ) (N W : ℕ) : ℕ :=
-  lowMask W ^^^ compositeBoardWith g ps N W
+  lowMask W ^^^ zD g ps N W
 
 theorem sieveMarkWith_covers {g : ℕ → ℕ → ℕ} {N W p i : ℕ}
     (hgeom : ∀ k j : ℕ, k ≤ W → j < k → (g p k).testBit (j * p) = true)
     (hp : p % 2 = 1) (hi : i < W) (hd : p ∣ N + 2 * i) :
-    (sieveMarkWith g N W p).testBit i = true := by
+    (zi            g N W p).testBit i = true := by
   obtain ⟨hoff, j, hj, hij⟩ := divisor_has_strike_index hp hi hd
-  have hcount : (W - 1 - strikeOffset N p) / p + 1 ≤ W := by
-    have := Nat.div_le_self (W - 1 - strikeOffset N p) p
+  have hcount : (W - 1 - qH           N p) / p + 1 ≤ W := by
+    have := Nat.div_le_self (W - 1 - qH N p) p
     omega
-  unfold sieveMarkWith
+  unfold zi
   dsimp only
   rw [if_pos hoff]
-  apply (testBit_shiftLeft_iff _ _ _).mpr
+  apply (qS _ _ _).mpr
   refine ⟨by omega, ?_⟩
-  have hsub : i - strikeOffset N p = j * p := by omega
+  have hsub : i - qH           N p = j * p := by omega
   rw [hsub]
   exact hgeom _ j hcount hj
 
@@ -463,18 +463,18 @@ theorem primeBoardWith_sound {g : ℕ → ℕ → ℕ} {ps : List ℕ} {N W B i 
     (hbound : N + 2 * W ≤ (B + 1) ^ 2)
     (hbit : (primeBoardWith g ps N W).testBit i = true) :
     (N + 2 * i).Prime := by
-  apply prime_of_surviving_bit (board := compositeBoardWith g ps N W)
+  apply prime_of_surviving_bit (board := zD g ps N W)
     ps hN hodd hi hbound hcomplete
   · intro p hp hd
-    apply testBit_orMasks_of_mem hp
+    apply qn hp
     exact sieveMarkWith_covers (hgeom p hp) (hoddps p hp) hi hd
-  · exact (testBit_complement_iff (compositeBoardWith g ps N W) W i hi).mp hbit
+  · exact (qz (zD g ps N W) W i hi).mp hbit
 
 /-- The concrete division-based mask used for the checked computations. -/
-def sieveMark (N W p : ℕ) : ℕ := sieveMarkWith geoDiv N W p
+def sieveMark (N W p : ℕ) : ℕ := zi geoDiv N W p
 
 def compositeBoard (ps : List ℕ) (N W : ℕ) : ℕ :=
-  compositeBoardWith geoDiv ps N W
+  zD geoDiv ps N W
 
 def primeBoard (ps : List ℕ) (N W : ℕ) : ℕ :=
   primeBoardWith geoDiv ps N W
@@ -490,37 +490,37 @@ theorem primeBoard_sound {ps : List ℕ} {N W B i : ℕ}
     hN hodd hi hbound hbit
   intro p hp k j _ hj
   have hp0 : 0 < p := by have := hoddps p hp; omega
-  exact (testBit_geoDiv p k (j * p) hp0).mpr ⟨j, hj, rfl⟩
+  exact (zd p k (j * p) hp0).mpr ⟨j, hj, rfl⟩
 
 /-- Geometric masks independent of the segment origin can be computed once and reused. -/
-def sieveTable (ps : List ℕ) (W : ℕ) : List (ℕ × ℕ) :=
+def zM (ps : List ℕ) (W : ℕ) : List (ℕ × ℕ) :=
   ps.map (fun p => (p, geoDiv p (W / p + 1)))
 
 theorem sieveTable_entry {ps : List ℕ} {W p : ℕ} (hp : p ∈ ps) :
-    (p, geoDiv p (W / p + 1)) ∈ sieveTable ps W := by
+    (p, geoDiv p (W / p + 1)) ∈ zM         ps W := by
   exact List.mem_map.mpr ⟨p, hp, rfl⟩
 
-theorem entries_of_sieveTable_eq {table : List (ℕ × ℕ)} {ps : List ℕ} {W : ℕ}
-    (htable : table = sieveTable ps W) :
+theorem zU {table : List (ℕ × ℕ)} {ps : List ℕ} {W : ℕ}
+    (htable : table = zM ps W) :
     ∀ p ∈ ps, ∃ M : ℕ, (p, M) ∈ table ∧ M = geoDiv p (W / p + 1) := by
   intro p hp
   refine ⟨geoDiv p (W / p + 1), ?_, rfl⟩
   rw [htable]
   exact sieveTable_entry hp
 
-def compositeBoardTable (table : List (ℕ × ℕ)) (N : ℕ) : ℕ :=
-  orMasks (fun pm => pm.2 <<< strikeOffset N pm.1) table
+def qv (table : List (ℕ × ℕ)) (N : ℕ) : ℕ :=
+  orMasks (fun pm => pm.2 <<< qH N pm.1) table
 
 /-- Truncating the complemented board makes every true bit represent an in-range candidate. -/
-def primeBoardTable (table : List (ℕ × ℕ)) (N W : ℕ) : ℕ :=
-  (lowMask W ^^^ compositeBoardTable table N) &&& lowMask W
+def ql (table : List (ℕ × ℕ)) (N W : ℕ) : ℕ :=
+  (lowMask W ^^^ qv table N) &&& lowMask W
 
 theorem cached_strike_covers {N W p i M : ℕ} (hp : p % 2 = 1)
     (hM : M = geoDiv p (W / p + 1)) (hi : i < W) (hd : p ∣ N + 2 * i) :
-    (M <<< strikeOffset N p).testBit i = true := by
+    (M <<< qH           N p).testBit i = true := by
   have hp0 : 0 < p := by omega
-  have hmod := dvd_odd_value_iff hp |>.mp hd
-  have hoff : strikeOffset N p ≤ i := by
+  have hmod := zf hp |>.mp hd
+  have hoff : qH           N p ≤ i := by
     rw [← hmod]
     exact Nat.mod_le i p
   have hdecomp := Nat.mod_add_div i p
@@ -528,26 +528,26 @@ theorem cached_strike_covers {N W p i M : ℕ} (hp : p % 2 = 1)
   have hj : i / p < W / p + 1 := by
     have := Nat.div_le_div_right hi.le (c := p)
     omega
-  apply (testBit_shiftLeft_iff _ _ _).mpr
+  apply (qS _ _ _).mpr
   refine ⟨hoff, ?_⟩
   rw [hM]
-  apply (testBit_geoDiv p (W / p + 1) (i - strikeOffset N p) hp0).mpr
+  apply (zd p (W / p + 1) (i - qH N p) hp0).mpr
   refine ⟨i / p, hj, ?_⟩
   rw [Nat.mul_comm (i / p) p]
   omega
 
 /-- Soundness of a cached table; no assumption about bits outside the segment is needed. -/
-theorem primeBoardTable_sound {table : List (ℕ × ℕ)} {ps : List ℕ} {N W B : ℕ}
+theorem zh {table : List (ℕ × ℕ)} {ps : List ℕ} {N W B : ℕ}
     (hentries : ∀ p ∈ ps, ∃ M : ℕ, (p, M) ∈ table ∧ M = geoDiv p (W / p + 1))
     (hcomplete : ∀ p : ℕ, p.Prime → p ≤ B → p ≠ 2 → p ∈ ps)
     (hN : 2 ≤ N) (hodd : N % 2 = 1)
     (hbound : N + 2 * W ≤ (B + 1) ^ 2)
-    (i : ℕ) (hbit : (primeBoardTable table N W).testBit i = true) :
+    (i : ℕ) (hbit : (ql table N W).testBit i = true) :
     (N + 2 * i).Prime := by
-  obtain ⟨hxor, hi⟩ := (testBit_masked_iff
-    (lowMask W ^^^ compositeBoardTable table N) W i).mp hbit
-  have hsurvive := (testBit_complement_iff (compositeBoardTable table N) W i hi).mp hxor
-  apply prime_of_no_small_prime_divisor (B := B) (by omega) (by omega)
+  obtain ⟨hxor, hi⟩ := (qN
+    (lowMask W ^^^ qv table N) W i).mp hbit
+  have hsurvive := (qz (qv table N) W i hi).mp hxor
+  apply qe                              (B := B) (by omega) (by omega)
   intro p hp hpB hpd
   by_cases hp2 : p = 2
   · subst p
@@ -555,8 +555,8 @@ theorem primeBoardTable_sound {table : List (ℕ × ℕ)} {ps : List ℕ} {N W B
     omega
   · have hpodd := hp.eq_two_or_odd.resolve_left hp2
     obtain ⟨M, hmem, hM⟩ := hentries p (hcomplete p hp hpB hp2)
-    have hm : (compositeBoardTable table N).testBit i = true :=
-      testBit_orMasks_of_mem hmem (cached_strike_covers hpodd hM hi hpd)
+    have hm : (qv table N).testBit i = true :=
+      qn hmem (cached_strike_covers hpodd hM hi hpd)
     rw [hsurvive] at hm
     contradiction
 
@@ -586,15 +586,15 @@ theorem prime_of_bounded_divisor_tests {n B : ℕ} (hn : 2 ≤ n)
   exact htrial ⟨d, hds.trans_lt hsq⟩ hd (Nat.le_sqrt.mp hds)
 
 /-- Reinstate the odd trial primes which the initial sieve strikes out themselves. -/
-def initialPrimeRestoration (ps : List ℕ) : ℕ :=
+def qk (ps : List ℕ) : ℕ :=
   orMasks (fun p => 1 <<< ((p - 3) / 2)) ps
 
-theorem initialPrimeRestoration_sound {ps : List ℕ} {i : ℕ}
+theorem qy {ps : List ℕ} {i : ℕ}
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1)
-    (hbit : (initialPrimeRestoration ps).testBit i = true) :
+    (hbit : (qk ps).testBit i = true) :
     (3 + 2 * i).Prime := by
-  obtain ⟨p, hp, hpi⟩ := exists_of_testBit_orMasks hbit
-  have hip : i = (p - 3) / 2 := (testBit_singleton_iff _ _).mp hpi
+  obtain ⟨p, hp, hpi⟩ := qU hbit
+  have hip : i = (p - 3) / 2 := (qg _ _).mp hpi
   have hp2 := (hprime p hp).two_le
   have hpodd := hodd p hp
   have heq : 3 + 2 * i = p := by omega
@@ -602,41 +602,41 @@ theorem initialPrimeRestoration_sound {ps : List ℕ} {i : ℕ}
   exact hprime p hp
 
 /-- The restored initial table is cropped to its intended interval. -/
-def restoredInitialBoard (bits width : ℕ) (ps : List ℕ) : ℕ :=
-  (bits ||| initialPrimeRestoration ps) &&& lowMask width
+def qb (bits width : ℕ) (ps : List ℕ) : ℕ :=
+  (bits ||| qk ps) &&& lowMask width
 
 theorem restoredInitialBoard_bit_lt {bits width i : ℕ} {ps : List ℕ}
-    (hbit : (restoredInitialBoard bits width ps).testBit i = true) : i < width :=
-  ((testBit_masked_iff _ _ _).mp hbit).2
+    (hbit : (qb bits width ps).testBit i = true) : i < width :=
+  ((qN _ _ _).mp hbit).2
 
-theorem restoredInitialBoard_sound {bits width : ℕ} {ps : List ℕ}
+theorem zN {bits width : ℕ} {ps : List ℕ}
     (hsound : ∀ i : ℕ, bits.testBit i = true → (3 + 2 * i).Prime)
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1) :
-    ∀ i : ℕ, (restoredInitialBoard bits width ps).testBit i = true →
+    ∀ i : ℕ, (qb bits width ps).testBit i = true →
       (3 + 2 * i).Prime := by
   intro i hbit
-  have hmem := ((testBit_masked_iff _ _ _).mp hbit).1
-  rcases (testBit_or_iff _ _ _).mp hmem with hbase | hrestored
+  have hmem := ((qN _ _ _).mp hbit).1
+  rcases (qd _ _ _).mp hmem with hbase | hrestored
   · exact hsound i hbase
-  · exact initialPrimeRestoration_sound hprime hodd hrestored
+  · exact qy hprime hodd hrestored
 
 theorem restoredInitialBoard_sound_of_bounded {bits width : ℕ} {ps : List ℕ}
     (hsound : ∀ i : ℕ, i < width → bits.testBit i = true → (3 + 2 * i).Prime)
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1) :
-    ∀ i : ℕ, (restoredInitialBoard bits width ps).testBit i = true →
+    ∀ i : ℕ, (qb bits width ps).testBit i = true →
       (3 + 2 * i).Prime := by
   intro i hbit
-  obtain ⟨hmem, hi⟩ := (testBit_masked_iff _ _ _).mp hbit
-  rcases (testBit_or_iff _ _ _).mp hmem with hbase | hrestored
+  obtain ⟨hmem, hi⟩ := (qN _ _ _).mp hbit
+  rcases (qd _ _ _).mp hmem with hbase | hrestored
   · exact hsound i hi hbase
-  · exact initialPrimeRestoration_sound hprime hodd hrestored
+  · exact qy hprime hodd hrestored
 
 /-- Cropping turns a bounded soundness statement into an unbounded one. -/
 theorem cropped_prime_table_sound {base bits width : ℕ}
     (hsound : ∀ i : ℕ, i < width → bits.testBit i = true → (base + 2 * i).Prime) :
     ∀ i : ℕ, (bits &&& lowMask width).testBit i = true → (base + 2 * i).Prime := by
   intro i hbit
-  obtain ⟨hmem, hi⟩ := (testBit_masked_iff _ _ _).mp hbit
+  obtain ⟨hmem, hi⟩ := (qN _ _ _).mp hbit
   exact hsound i hi hmem
 
 end P8Certificate
@@ -647,25 +647,25 @@ namespace P8Certificate
 
 /-- Every set bit in a periodic strike mask is a multiple of its odd divisor. -/
 theorem cached_strike_divides {N W p i : ℕ} (hp : p % 2 = 1)
-    (hbit : ((geoDiv p (W / p + 1)) <<< strikeOffset N p).testBit i = true) :
+    (hbit : ((geoDiv p (W / p + 1)) <<< qH N p).testBit i = true) :
     p ∣ N + 2 * i := by
   have hp0 : 0 < p := by omega
-  obtain ⟨j, hj, hji⟩ := (testBit_geoDiv_shift p (W / p + 1)
-    (strikeOffset N p) i hp0).mp hbit
-  apply (dvd_odd_value_iff hp).mpr
+  obtain ⟨j, hj, hji⟩ := (zl p (W / p + 1)
+    (qH N p) i hp0).mp hbit
+  apply (zf hp).mpr
   rw [hji, Nat.add_mul_mod_self_right]
-  exact Nat.mod_eq_of_lt (strikeOffset_lt hp0)
+  exact Nat.mod_eq_of_lt (zr hp0)
 
 /-- A prime not listed among the divisors survives the complete cached sieve. -/
 theorem primeBoardTable_complete {ps : List ℕ} {N W i : ℕ}
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1)
     (hi : i < W) (hq : (N + 2 * i).Prime) (hnot : N + 2 * i ∉ ps) :
-    (primeBoardTable (sieveTable ps W) N W).testBit i = true := by
-  apply (testBit_masked_iff _ _ _).mpr
-  refine ⟨(testBit_complement_iff _ _ _ hi).mpr ?_, hi⟩
+    (ql              (zM         ps W) N W).testBit i = true := by
+  apply (qN _ _ _).mpr
+  refine ⟨(qz _ _ _ hi).mpr ?_, hi⟩
   apply Bool.eq_false_iff.mpr
   intro hbad
-  obtain ⟨pm, hpm, hbit⟩ := exists_of_testBit_orMasks hbad
+  obtain ⟨pm, hpm, hbit⟩ := qU hbad
   obtain ⟨p, hp, hpeq⟩ := List.mem_map.mp hpm
   subst pm
   have hdiv := cached_strike_divides (hodd p hp) hbit
@@ -678,13 +678,13 @@ theorem primeBoardTable_complete {ps : List ℕ} {N W i : ℕ}
 theorem restoredInitialBoard_complete {ps : List ℕ} {W i : ℕ}
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1)
     (hi : i < W) (hq : (3 + 2 * i).Prime) :
-    (restoredInitialBoard (primeBoardTable (sieveTable ps W) 3 W) W ps).testBit i = true := by
-  apply (testBit_masked_iff _ _ _).mpr
-  refine ⟨(testBit_or_iff _ _ _).mpr ?_, hi⟩
+    (qb                   (ql              (zM         ps W) 3 W) W ps).testBit i = true := by
+  apply (qN _ _ _).mpr
+  refine ⟨(qd _ _ _).mpr ?_, hi⟩
   by_cases hmem : 3 + 2 * i ∈ ps
   · apply Or.inr
-    apply testBit_orMasks_of_mem hmem
-    exact (testBit_singleton_iff _ _).mpr (by omega)
+    apply qn hmem
+    exact (qg                    _ _).mpr (by omega)
   · exact Or.inl (primeBoardTable_complete hprime hodd hi hq hmem)
 
 end P8Certificate
@@ -695,24 +695,24 @@ namespace P8Certificate
 
 namespace SmallPrimesData
 
-def tinyPrimes : List ℕ := [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181]
+def zL : List ℕ := [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
-theorem tinyPrimes_eq_reference : tinyPrimes = referenceOddPrimes 181 := by
+theorem qw                      : zL         = zA                 181 := by
   decide +kernel
 
-theorem tinyPrimes_prime (p : ℕ) (hp : p ∈ tinyPrimes) : p.Prime := by
-  rw [tinyPrimes_eq_reference] at hp
-  exact (mem_referenceOddPrimes.mp hp).2.1
+theorem tinyPrimes_prime (p : ℕ) (hp : p ∈ zL        ) : p.Prime := by
+  rw [qw] at hp
+  exact (zC.mp hp).2.1
 
-theorem tinyPrimes_odd (p : ℕ) (hp : p ∈ tinyPrimes) : p % 2 = 1 := by
-  rw [tinyPrimes_eq_reference] at hp
+theorem tinyPrimes_odd (p : ℕ) (hp : p ∈ zL        ) : p % 2 = 1 := by
+  rw [qw] at hp
   exact referenceOddPrimes_odd hp
 
 theorem tinyPrimes_complete (p : ℕ) (hp : p.Prime)
-    (hB : p ≤ 181) (h2 : p ≠ 2) : p ∈ tinyPrimes := by
-  rw [tinyPrimes_eq_reference]
+    (hB : p ≤ 181) (h2 : p ≠ 2) : p ∈ zL         := by
+  rw [qw]
   exact referenceOddPrimes_complete 181 p hp hB h2
 
 /-- The finite sieve contains precisely the odd primes through 32768. -/
@@ -720,23 +720,23 @@ def smallPrimeSieveBits : ℕ := 0x200069024000240821901129800b00149041001824308
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
-theorem smallPrimeSieveBits_eq : smallPrimeSieveBits =
-    restoredInitialBoard (primeBoardTable (sieveTable tinyPrimes 16383) 3 16383)
-      16383 tinyPrimes := by
+theorem ze : smallPrimeSieveBits =
+    qb (ql (zM zL 16383) 3 16383)
+      16383 zL         := by
   decide +kernel
 
 theorem smallPrimeSieveBits_sound (i : ℕ)
     (hbit : smallPrimeSieveBits.testBit i = true) : (3 + 2 * i).Prime := by
-  rw [smallPrimeSieveBits_eq] at hbit
-  have hs : ∀ i, (primeBoardTable (sieveTable tinyPrimes 16383) 3 16383).testBit i = true →
+  rw [ze] at hbit
+  have hs : ∀ i, (ql (zM zL 16383) 3 16383).testBit i = true →
       (3 + 2 * i).Prime :=
-    primeBoardTable_sound (ps := tinyPrimes) (B := 181) (entries_of_sieveTable_eq rfl)
+    zh (ps := zL) (B := 181) (zU rfl)
       tinyPrimes_complete (by decide) (by decide) (by decide)
-  exact restoredInitialBoard_sound hs tinyPrimes_prime tinyPrimes_odd i hbit
+  exact zN hs tinyPrimes_prime tinyPrimes_odd i hbit
 
 theorem smallPrimeSieveBits_complete {i : ℕ} (hi : i < 16383)
     (hq : (3 + 2 * i).Prime) : smallPrimeSieveBits.testBit i = true := by
-  rw [smallPrimeSieveBits_eq]
+  rw [ze]
   exact restoredInitialBoard_complete tinyPrimes_prime tinyPrimes_odd hi hq
 
 def block00 : List ℕ := [
@@ -1068,30 +1068,30 @@ theorem smallPrimes_shape_check :
     smallPrimes.all (fun p => decide (3 ≤ p ∧ p % 2 = 1 ∧ p ≤ 32768)) = true := by
   decide +kernel
 
-theorem smallPrimes_shape (p : ℕ) (hp : p ∈ smallPrimes) :
+theorem qq (p : ℕ) (hp : p ∈ smallPrimes) :
     3 ≤ p ∧ p % 2 = 1 ∧ p ≤ 32768 :=
   of_decide_eq_true (List.all_eq_true.mp smallPrimes_shape_check p hp)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
-theorem smallPrimes_bits : initialPrimeRestoration smallPrimes = smallPrimeSieveBits := by
+theorem smallPrimes_bits : qk                      smallPrimes = smallPrimeSieveBits := by
   decide +kernel
 
 theorem smallPrimes_odd (p : ℕ) (hp : p ∈ smallPrimes) : p % 2 = 1 :=
-  (smallPrimes_shape p hp).2.1
+  (qq p hp).2.1
 
-theorem smallPrimes_prime (p : ℕ) (hp : p ∈ smallPrimes) : p.Prime ∧ p ≠ 2 := by
-  have hshape := smallPrimes_shape p hp
+theorem qr                (p : ℕ) (hp : p ∈ smallPrimes) : p.Prime ∧ p ≠ 2 := by
+  have hshape := qq p hp
   let i := (p - 3) / 2
-  have hbit : (initialPrimeRestoration smallPrimes).testBit i = true :=
-    testBit_orMasks_of_mem hp ((testBit_singleton_iff _ _).mpr rfl)
+  have hbit : (qk smallPrimes).testBit i = true :=
+    qn hp ((qg _ _).mpr rfl)
   rw [smallPrimes_bits] at hbit
   have hprime := smallPrimeSieveBits_sound i hbit
   have heq : 3 + 2 * i = p := by dsimp [i]; omega
   rw [heq] at hprime
   exact ⟨hprime, by omega⟩
 
-theorem smallPrimes_complete (p : ℕ) (hp : p.Prime)
+theorem qs (p : ℕ) (hp : p.Prime)
     (hB : p ≤ 32768) (h2 : p ≠ 2) : p ∈ smallPrimes := by
   have hpodd := hp.eq_two_or_odd.resolve_left h2
   have hp2 := hp.two_le
@@ -1101,9 +1101,9 @@ theorem smallPrimes_complete (p : ℕ) (hp : p.Prime)
   have hbit : smallPrimeSieveBits.testBit i = true :=
     smallPrimeSieveBits_complete hi (heq.symm ▸ hp)
   rw [← smallPrimes_bits] at hbit
-  obtain ⟨q, hq, hqi⟩ := exists_of_testBit_orMasks hbit
-  have hiq := (testBit_singleton_iff _ _).mp hqi
-  have hqshape := smallPrimes_shape q hq
+  obtain ⟨q, hq, hqi⟩ := qU hbit
+  have hiq := (qg _ _).mp hqi
+  have hqshape := qq q hq
   have hqp : q = p := by dsimp [i] at hiq; omega
   simpa only [hqp] using hq
 
@@ -1111,23 +1111,23 @@ theorem smallPrimes_mem_iff {p : ℕ} :
     p ∈ smallPrimes ↔ p ≤ 32768 ∧ p.Prime ∧ p ≠ 2 := by
   constructor
   · intro hp
-    exact ⟨(smallPrimes_shape p hp).2.2, smallPrimes_prime p hp⟩
+    exact ⟨(qq p hp).2.2, qr p hp⟩
   · rintro ⟨hB, hp, h2⟩
-    exact smallPrimes_complete p hp hB h2
+    exact qs p hp hB h2
 
 def allSmallPrimes : List ℕ := 2 :: smallPrimes
 
 theorem allSmallPrimes_prime (p : ℕ) (hp : p ∈ allSmallPrimes) : p.Prime := by
   obtain rfl | hp := List.mem_cons.mp hp
   · exact Nat.prime_two
-  · exact (smallPrimes_prime p hp).1
+  · exact (qr p hp).1
 
 theorem allSmallPrimes_complete (p : ℕ) (hp : p.Prime)
     (hB : p ≤ 32768) : p ∈ allSmallPrimes := by
   by_cases h2 : p = 2
   · subst p
     exact List.mem_cons_self
-  · exact List.mem_cons_of_mem 2 (smallPrimes_complete p hp hB h2)
+  · exact List.mem_cons_of_mem 2 (qs p hp hB h2)
 
 end P8Certificate
 
@@ -1136,7 +1136,7 @@ end P8Certificate
 namespace P8Certificate
 
 /-- An explicit symmetric prime pair contributes to the exact upstream count. -/
-theorem positive_of_prime_pair {n p : ℕ}
+theorem zB {n p : ℕ}
     (hp : p.Prime)
     (hl : (n - (p * (if n % 2 = 1 then 1 else 2) - 1)).Prime)
     (hr : (n + (p * (if n % 2 = 1 then 1 else 2) - 1)).Prime) :
@@ -1153,12 +1153,12 @@ theorem positive_of_prime_pair {n p : ℕ}
     Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hpn, hp, hk, hl, hr⟩⟩
 
 /-- A prime table is sound when every set bit denotes an odd prime in its interval. -/
-def PrimeTableSound (base bits : ℕ) : Prop :=
+def qa (base bits : ℕ) : Prop :=
   ∀ i : ℕ, bits.testBit i = true → (base + 2 * i).Prime
 
 /-- Odd centres use displacement `p - 1`.  The margin prevents truncated subtraction. -/
-theorem positive_odd_center {base bits margin i p : ℕ}
-    (hbase : base % 2 = 1) (hsound : PrimeTableSound base bits)
+theorem zt {base bits margin i p : ℕ}
+    (hbase : base % 2 = 1) (hsound : qa base bits)
     (hp : p.Prime) (hpodd : p % 2 = 1)
     (hmargin : (p - 1) / 2 ≤ margin)
     (hl : bits.testBit (margin - (p - 1) / 2 + i) = true)
@@ -1166,7 +1166,7 @@ theorem positive_odd_center {base bits margin i p : ℕ}
     0 < OeisA261627.a (base + 2 * (margin + i)) := by
   have hparity : (base + 2 * (margin + i)) % 2 = 1 := by omega
   have hpdecomp : p - 1 = 2 * ((p - 1) / 2) := by omega
-  apply positive_of_prime_pair hp
+  apply zB hp
   · simpa only [if_pos hparity, mul_one,
       show base + 2 * (margin + i) - (p - 1) =
         base + 2 * (margin - (p - 1) / 2 + i) by omega] using hsound _ hl
@@ -1175,8 +1175,8 @@ theorem positive_odd_center {base bits margin i p : ℕ}
         base + 2 * (margin + (p - 1) / 2 + i) by omega] using hsound _ hr
 
 /-- Even centres use displacement `2 * p - 1`. -/
-theorem positive_even_center {base bits margin i p : ℕ}
-    (hbase : base % 2 = 1) (hsound : PrimeTableSound base bits)
+theorem zp {base bits margin i p : ℕ}
+    (hbase : base % 2 = 1) (hsound : qa base bits)
     (hp : p.Prime) (hmargin : p ≤ margin)
     (hl : bits.testBit (margin - p + i) = true)
     (hr : bits.testBit (margin + p - 1 + i) = true) :
@@ -1184,7 +1184,7 @@ theorem positive_even_center {base bits margin i p : ℕ}
   have hp2 := hp.two_le
   have hbasepos : 1 ≤ base := by omega
   have hparity : (base + 2 * (margin + i) - 1) % 2 ≠ 1 := by omega
-  apply positive_of_prime_pair hp
+  apply zB hp
   · simpa only [if_neg hparity,
       show base + 2 * (margin + i) - 1 - (p * 2 - 1) =
         base + 2 * (margin - p + i) by omega] using hsound _ hl
@@ -1208,31 +1208,31 @@ def evenPairCoverage (bits margin : ℕ) (ps : List ℕ) : ℕ :=
     (bits >>> (margin - p)) &&& (bits >>> (margin + p - 1))) ps
 
 theorem positive_odd_of_coverage {base bits margin width i : ℕ} {ps : List ℕ}
-    (hbase : base % 2 = 1) (hsound : PrimeTableSound base bits)
+    (hbase : base % 2 = 1) (hsound : qa base bits)
     (hprime : ∀ p ∈ ps, p.Prime)
     (hodd : ∀ p ∈ ps, p % 2 = 1)
     (hmargin : ∀ p ∈ ps, (p - 1) / 2 ≤ margin)
     (hcover : oddPairCoverage bits margin ps &&& lowMask width = lowMask width)
     (hi : i < width) :
     0 < OeisA261627.a (base + 2 * (margin + i)) := by
-  obtain ⟨p, hp, hl, hr⟩ := exists_shifted_pair_of_cover hcover hi
-  exact positive_odd_center hbase hsound (hprime p hp) (hodd p hp)
+  obtain ⟨p, hp, hl, hr⟩ := zF hcover hi
+  exact zt hbase hsound (hprime p hp) (hodd p hp)
     (hmargin p hp) hl hr
 
 theorem positive_even_of_coverage {base bits margin width i : ℕ} {ps : List ℕ}
-    (hbase : base % 2 = 1) (hsound : PrimeTableSound base bits)
+    (hbase : base % 2 = 1) (hsound : qa base bits)
     (hprime : ∀ p ∈ ps, p.Prime)
     (hmargin : ∀ p ∈ ps, p ≤ margin)
     (hcover : evenPairCoverage bits margin ps &&& lowMask width = lowMask width)
     (hi : i < width) :
     0 < OeisA261627.a (base + 2 * (margin + i) - 1) := by
-  obtain ⟨p, hp, hl, hr⟩ := exists_shifted_pair_of_cover hcover hi
-  exact positive_even_center hbase hsound (hprime p hp) (hmargin p hp) hl hr
+  obtain ⟨p, hp, hl, hr⟩ := zF hcover hi
+  exact zp hbase hsound (hprime p hp) (hmargin p hp) hl hr
 
 /-- The two masks certify every natural-number centre in their common interval. -/
 theorem positive_interval_of_coverage {base bits margin width n : ℕ}
     {oddPrimes evenPrimes : List ℕ}
-    (hbase : base % 2 = 1) (hsound : PrimeTableSound base bits)
+    (hbase : base % 2 = 1) (hsound : qa base bits)
     (hoprime : ∀ p ∈ oddPrimes, p.Prime)
     (hoodd : ∀ p ∈ oddPrimes, p % 2 = 1)
     (homargin : ∀ p ∈ oddPrimes, (p - 1) / 2 ≤ margin)
@@ -1254,24 +1254,24 @@ theorem positive_interval_of_coverage {base bits margin width n : ℕ}
     exact positive_even_of_coverage hbase hsound heprime hemargin hecover hi
 
 /-- Initial intervals use left shifts to suppress witnesses beyond the lower boundary. -/
-def initialOddCoverage (bits : ℕ) (ps : List ℕ) : ℕ :=
+def zX (bits : ℕ) (ps : List ℕ) : ℕ :=
   orMasks (fun p =>
     (bits <<< ((p - 1) / 2)) &&& (bits >>> ((p - 1) / 2))) ps ||| lowMask 2
 
-def initialEvenCoverage (bits : ℕ) (ps : List ℕ) : ℕ :=
+def zR (bits : ℕ) (ps : List ℕ) : ℕ :=
   orMasks (fun p => (bits <<< p) &&& (bits >>> (p - 1))) ps ||| lowMask 3
 
 theorem positive_initial_odd_of_coverage {bits width i : ℕ} {ps : List ℕ}
-    (hsound : PrimeTableSound 3 bits)
+    (hsound : qa 3 bits)
     (hprime : ∀ p ∈ ps, p.Prime) (hodd : ∀ p ∈ ps, p % 2 = 1)
-    (hcover : initialOddCoverage bits ps &&& lowMask width = lowMask width)
+    (hcover : zX bits ps &&& lowMask width = lowMask width)
     (hi2 : 2 ≤ i) (hi : i < width) : 0 < OeisA261627.a (3 + 2 * i) := by
-  have hc := all_testBit_of_mask_eq hcover hi
+  have hc := zE hcover hi
   change (orMasks _ ps ||| lowMask 2).testBit i = true at hc
-  rcases (testBit_or_iff _ _ _).mp hc with hc | hc
-  · obtain ⟨p, hp, hpair⟩ := exists_of_testBit_orMasks hc
-    obtain ⟨hl, hr⟩ := (testBit_and_iff _ _ _).mp hpair
-    obtain ⟨hpi, hl⟩ := (testBit_shiftLeft_iff _ _ _).mp hl
+  rcases (qd _ _ _).mp hc with hc | hc
+  · obtain ⟨p, hp, hpair⟩ := qU hc
+    obtain ⟨hl, hr⟩ := (zV _ _ _).mp hpair
+    obtain ⟨hpi, hl⟩ := (qS _ _ _).mp hl
     rw [Nat.testBit_shiftRight] at hr
     have hr' : bits.testBit (i + (p - 1) / 2 + 0) = true := by
       have heq : i + (p - 1) / 2 + 0 = (p - 1) / 2 + i := by omega
@@ -1279,23 +1279,23 @@ theorem positive_initial_odd_of_coverage {bits width i : ℕ} {ps : List ℕ}
       exact hr
     have hl' : bits.testBit (i - (p - 1) / 2 + 0) = true := by
       simpa only [Nat.add_zero] using hl
-    simpa only [Nat.add_zero] using positive_odd_center
+    simpa only [Nat.add_zero] using zt
       (base := 3) (margin := i) (i := 0) (by decide)
       hsound (hprime p hp) (hodd p hp) hpi hl' hr'
-  · have := (testBit_lowMask 2 i).mp hc
+  · have := (zq 2 i).mp hc
     omega
 
 theorem positive_initial_even_of_coverage {bits width i : ℕ} {ps : List ℕ}
-    (hsound : PrimeTableSound 3 bits)
+    (hsound : qa 3 bits)
     (hprime : ∀ p ∈ ps, p.Prime)
-    (hcover : initialEvenCoverage bits ps &&& lowMask width = lowMask width)
+    (hcover : zR bits ps &&& lowMask width = lowMask width)
     (hi3 : 3 ≤ i) (hi : i < width) : 0 < OeisA261627.a (2 + 2 * i) := by
-  have hc := all_testBit_of_mask_eq hcover hi
+  have hc := zE hcover hi
   change (orMasks _ ps ||| lowMask 3).testBit i = true at hc
-  rcases (testBit_or_iff _ _ _).mp hc with hc | hc
-  · obtain ⟨p, hp, hpair⟩ := exists_of_testBit_orMasks hc
-    obtain ⟨hl, hr⟩ := (testBit_and_iff _ _ _).mp hpair
-    obtain ⟨hpi, hl⟩ := (testBit_shiftLeft_iff _ _ _).mp hl
+  rcases (qd _ _ _).mp hc with hc | hc
+  · obtain ⟨p, hp, hpair⟩ := qU hc
+    obtain ⟨hl, hr⟩ := (zV _ _ _).mp hpair
+    obtain ⟨hpi, hl⟩ := (qS _ _ _).mp hl
     rw [Nat.testBit_shiftRight] at hr
     have hp2 := (hprime p hp).two_le
     have hr' : bits.testBit (i + p - 1 + 0) = true := by
@@ -1304,19 +1304,19 @@ theorem positive_initial_even_of_coverage {bits width i : ℕ} {ps : List ℕ}
       exact hr
     have hl' : bits.testBit (i - p + 0) = true := by
       simpa only [Nat.add_zero] using hl
-    have h := positive_even_center (base := 3) (margin := i) (i := 0)
+    have h := zp (base := 3) (margin := i) (i := 0)
       (by decide) hsound (hprime p hp) hpi hl' hr'
     simpa only [Nat.add_zero, show 3 + 2 * i - 1 = 2 + 2 * i by omega] using h
-  · have := (testBit_lowMask 3 i).mp hc
+  · have := (zq 3 i).mp hc
     omega
 
 theorem positive_initial_interval_of_coverage {bits width n : ℕ}
     {oddPrimes evenPrimes : List ℕ}
-    (hsound : PrimeTableSound 3 bits)
+    (hsound : qa 3 bits)
     (hoprime : ∀ p ∈ oddPrimes, p.Prime) (hoodd : ∀ p ∈ oddPrimes, p % 2 = 1)
     (heprime : ∀ p ∈ evenPrimes, p.Prime)
-    (hocover : initialOddCoverage bits oddPrimes &&& lowMask width = lowMask width)
-    (hecover : initialEvenCoverage bits evenPrimes &&& lowMask width = lowMask width)
+    (hocover : zX bits oddPrimes &&& lowMask width = lowMask width)
+    (hecover : zR bits evenPrimes &&& lowMask width = lowMask width)
     (hlo : 6 < n) (hhi : n < 2 + 2 * width) : 0 < OeisA261627.a n := by
   by_cases hn : n % 2 = 1
   · have hi : (n - 3) / 2 < width := by omega
@@ -1337,15 +1337,15 @@ end P8Certificate
 namespace P8Certificate
 
 /-- An inexpensive certificate for a prime witness within the fixed margin. -/
-def boundedOddPrimeCheck (p : ℕ) : Bool :=
+def qj (p : ℕ) : Bool :=
   decide (3 ≤ p ∧ p ≤ 22500 ∧ p % 2 = 1) &&
     SmallPrimesData.smallPrimeSieveBits.testBit ((p - 3) / 2)
 
-theorem boundedOddPrimeCheck_sound {p : ℕ} (h : boundedOddPrimeCheck p = true) :
+theorem zO {p : ℕ} (h : qj p = true) :
     p.Prime ∧ p % 2 = 1 ∧ p ≤ 22500 := by
   have hparts : decide (3 ≤ p ∧ p ≤ 22500 ∧ p % 2 = 1) = true ∧
       SmallPrimesData.smallPrimeSieveBits.testBit ((p - 3) / 2) = true := by
-    simpa only [boundedOddPrimeCheck, Bool.and_eq_true] using h
+    simpa only [qj, Bool.and_eq_true] using h
   obtain ⟨hs, hb⟩ := hparts
   have hs' : 3 ≤ p ∧ p ≤ 22500 ∧ p % 2 = 1 := of_decide_eq_true hs
   have hp := SmallPrimesData.smallPrimeSieveBits_sound ((p - 3) / 2) hb
@@ -1357,22 +1357,22 @@ theorem boundedOddPrimeCheck_sound {p : ℕ} (h : boundedOddPrimeCheck p = true)
 def packedWitnessPool : ℕ := 0x57af57a957a15789577d5777576d5761575f574d57475723571f5713570b57075705570156ff56f356e756d556b156ad569b568f568d5689568356755671566b565f565d564d564b563f56395633562f562356175615560f560b55fd55f355ed55e755d955c955b755b155a9559755855579556f55675563555b5551554f553d5539552b5527551b550d550754fd54f754eb54e954df54d154c554b354a9549d5491548f5471546d546b5461545f5455545354495441543b54375435541954135411540d53ff53fb53f553f353ef53e953db53b953ab539f53995395538f5387538353815363535d534b5347534553415323531d531552ff52eb52e552db52c952c752c352bb52b152ab52a5529d5297529352815273526d5261524b524552435227521f521b521952155213520951f751f551e351df51d351cb51c151b951a751a351a15197518f5189517951715149514751355125512351175111510d510b510750fb50ef50ed50e350d550c950b750a1509f5093508350775071505350475045503f50355029501d501b50034fff4ffd4fdb4fd94fcf4fbb4fb74faf4fa94fa54f914f874f854f814f7b4f754f6d4f674f634f494f3f4f2d4f254f194f094f074efb4ee94ed74ed14ecd4ec14eb54eb34eaf4ea14e9b4e954e914e8b4e854e794e674e5f4e534e4f4e3d4e374e354e2b4e1d4e194e174e0b4e054dfb4df94ded4de14dd74dcf4dc94db34db14d9b4d954d8d4d834d814d6b4d654d594d514d414d334d2f4d294d274d1b4d0f4d054cfd4cf34cf14ce74ce14ccd4c994c934c8d4c7f4c794c734c674c614c574c554c4b4c334c2d4c214c1b4c154c0f4c0d4c074c014bf74bf14be94be54be34bdf4bdd4bd94bcb4bbf4bbb4bb54bb34bad4b854b774b6d4b654b594b494b434b3b4b314b254b1f4b134b0d4b0b4b074aef4aed4adb4ad54ac54ac34ab14a8f4a894a874a814a7d4a6b4a5d4a574a454a414a394a234a1d4a0f4a0349e749e549e149df49d349b549ab49974973496d4969496349554945493d4937492b491f4919490d490348f748ef48e548cd48b948a1489b48974879486d486b485b485948554847483d4831481d48194813480b4807480147fb47ed47e147dd47cb47c347bf47b147a54799478947874783477d4771476f475d4751474d474b47394735472f472947234717470f470546f946e546df46d546d346cf46c946c746b146a9469d468d468b4681467f467b4679465d46454643463d4639463346274625461346094603460145f745f545ef45e345d945c745bb45af45ad45a3458f457f457d4577456145554553454945414531452b45134511450544fb44f944db44d744c944bf44bd44ad44ab44a544a1448f4483446f4465445944534451444b4445443f443b442944234417440b440943f943f143ed43eb43e743e143cf43c743bd43b543af43a943a54393438d438b43694357434f43394337433343274325431f430f430742f142e342dd42d342cb42c542b5429d42974291428942854283427d42734261425b425542534243422f42294223421f42194207420541f941f341ef41e741cb41bf41bd41b741ab4193417b4177416b41654159413f413b41354133412141154111410b410940f940f740eb40df40db40bd40b740b140a940a340914087406d40674061405d40454043403f4031402b40254021401b3ffd3ff13feb3fe93fdd3fd33fcd3fbf3fad3f913f8b3f7d3f793f673f653f5f3f593f413f3d3f3b3f373f0d3f0b3eff3eef3ee73ee13edb3ed73ec93ec53ec33ebf3ebd3eb93ea13e873e813e773e653e633e573e413e333e2f3e293e233e1d3e113e0f3e093e053df33dcf3dc93dc13dbb3db53daf3dab3d9d3d973d913d853d7b3d793d753d733d6f3d433d3f3d373d333d2d3d213d1f3d1b3d193d0d3d033cf73cf13cdf3cdd3cd13cc73cbf3cb53ca73c973c893c853c713c6b3c653c5b3c533c4f3c433c353c293c1f3c173c113c0d3c013bff3bf53be33be13bd73bd13bcb3bc33bb93bb73bad3ba73ba53b9f3b9b3b893b813b7b3b713b5f3b593b533b453b393b2d3b233b213b1b3b113b033afd3af33aeb3ae53ae13ad53acd3ab73aa93aa53a873a793a6d3a673a633a5b3a513a4b3a313a2b3a273a1f3a153a133a0339fb39ef39eb39e539dd39cd39bf39bb39b339af39a739a1399b39953991398b3983397d3979396b395b394d3941393d392f392939253923391d390138ff38e338e138dd38d738d538cf38c938c538b738a73899388f387d3871386f3865385f38573853384b38473841383538333821380b380537f737f337f137df37d537c937ab37a937a3378d377f37753761375d374f37493745373f371b37073703370136f736e936e336d136cd36bb36b936af36ad368f368b366d366b366136593653364f364d363b363736353631362336113607360535ef35e735dd35d535c335bf35bd35b735a1359b3599358f358d3581357d357b35773571356f356535513541353b3533352d351d3517350934ff34f134e134d334c934bb34af34a5349d34973491348b3481346d346934633457345534453437341b34193413340f340133fd33f133eb33d333cb33c133b933ad33a333a13383337f33793373336b3367335f335b334733413335332f332b3325330732f932f332ed32e932d132cf32cb32c932b732b332ad32a7329f3299328d327b32773275326f326b3263325d325932353229321d32173215320931ff31f731ed31db31d531c731c331b131a9319f31993191317f3173316d31673161315d314b314531433139312d3127312131193109310330fd30fb30ef30e530df30d730d130cb30c730bf30b930a930a3309530913085307d307930713067305b30593055303b303730293023300d30012ff92ff52fed2fe72fdd2fdb2fd12fcf2fc32fb32fab2fa52f832f812f7d2f752f6f2f572f512f4d2f4b2f452f412f292f272f112f0b2f092f052eeb2ee72ed32ecd2ec32ec12eb72eb12ea52ea32e9d2e972e932e852e7f2e792e6f2e5b2e572e3f2e392e372e332e2d2e252e1f2e192e0d2e072e032e012ddf2dd32dc72dc52db52db32da92da12d9d2d892d712d652d612d4d2d492d432d3b2d1f2d1d2d072cff2cef2ce92ce32ce12cdb2ccf2ccb2cb72cb32cad2c9f2c932c872c812c772c692c592c572c412c392c352c2f2c232c172c0f2c092bfd2bf92bf32beb2be72bcd2bbd2ba92ba52ba32b992b972b8d2b7b2b6f2b6d2b692b552b4f2b4b2b3f2b3d2b332b312b272b132afb2af12aeb2ae32add2acd2ac52abb2ab92a9d2a972a8b2a892a832a732a6d2a6b2a652a5f2a552a4f2a2f2a252a1d2a132a0129f329ed29e929e329d729d529c329bf29ab29a729a1299b298f298729832975296f29692965295d2947293f2923292129112905290328f728ed28df28db28d928d528c128bd28bb289f28972881287528672861285d285b28512849283f283d28312821281f281b2813280d2807280327ef27e327d127c527c127b927b327af27a7279d279b2795277f27772773276d276b275f27552753274d273727352719271726f526ef26dd26d526cb26c926c326b326ad269f269b268f26832681267b266f2669266526592653264b263f263b2635262926272615260f260b260525f925f725e125d925cf25cd25bd25b125ab259f259d25972593258d25812573254f254b2543253d25312527251925132507250124fb24f724f524df24dd24d924d724cd24cb24c524bb24b524af24a1249b2485247f247d2479246b2467245f244d24432441243d242924192417240b240523f923f323ef23e323dd23d523c923c523bf23b123ad23a72395238f2383236b2363235923532351234523352333232f23292327230b2309230322f722ed22e522e122db22bd22b722a3229f229d229122872285227f2275227322672263224f224b22392231222b22252221221b220f2209220321fb21f521f121e921e521dd21d721c721c121b521b321af21a1219721952185217d2173215f215b2159214f2149214121352113210d20ff20fb20ef20ed20e720e320c520c320b920b120ab20a12089207d2077206920652063205f2051204d20472033202d20292027201d201b20111fff1ff31feb1fe71fe11fd31fbb1fb51faf1fa51f9d1f991f971f911f851f7b1f751f671f511f4b1f491f391f1b1f0f1f0d1f011efd1ef71eef1ee31edd1ecb1ec71ec51ec11ebb1ead1ea11e951e8f1e891e711e6d1e4f1e4d1e491e3d1e2f1e2b1e251e171e131e0b1e071e011df91df51de11ddb1dd71dc51db71db31da71da51d9f1d991d951d891d871d7d1d7b1d751d711d691d631d5d1d531d4b1d411d3f1d391d351d231d211d1b1d091cf91cf31ce11cc91cb71cb51ca51ca31c991c8d1c8b1c811c731c551c4f1c4b1c451c3d1c331c2d1c2b1c271c191c131c091bf71bef1bd91bd71bd11bc51bbf1ba71b9d1b911b831b7f1b731b6b1b651b591b551b4f1b471b411b3b1b371b311b2f1b251b231b051aff1afb1af31ae31ad71ad51acf1ac91ab91ab11aad1aab1aa71a931a891a871a7d1a7b1a6b1a691a511a4d1a3f1a351a2f1a2d1a231a211a171a111a051a0319fd19ed19db19cf19c719b519b119ab19a919a319991997199319811979195b19511949194519331931191b191518fd18f518eb18e518df18d918d718d118c718c118b918b318ad18a7189d189b188f1885187f187d1877187118671855184d18491843183b18371835181d1813180717ff17f517f317e917e117d517cb17c917bf17b917b317a5179f179b1795178d177b17771763175d1741173317271723170f170916f916f716ed16eb16e516e116db16d916d316cf16c316bd16b516af16a9169f169716931675166f166d16691655164f1645163d163916331625161b161916151613160f1609160715f715d715cd15c515c115bb15b5159b15971591158f1583157f157d156b15671565155f154915431541153d1537152b15291525151f15171511150b150514e714e314d514cb14bd14b714b114a1149f1499148d14751471146f146b1459144d1445143b1433142f1421141b13ff13f913f313ed13eb13df13d913d513c313bb13af139f139d13931391138b13871381137b136d13691367135d1357134f1349134513431337132d13271319130d130712fd12df12d112cd12c112bf12b912b512b312af1297128f127d127912731271125f12531247124112371231122b12291223121f121d120d11fb11f511ef11e711d711d111c511c311ab11a711a511a1119b118d11831181116f11691163115f1159114711451139112d11271115110b110510fd10f310f110e710c910c110bb10b110af10a510a3109d1093109110871085107b1079107310691051103f103d1039102b10251021101f100f10030ffd0ffb0fef0fe90fd90fd30fd10fbb0fb50fb30fad0fa70fa30fa10f950f7f0f6b0f670f5b0f590f530f4f0f4d0f470f430f310f290f250f170f0d0f0b0f070ef90eef0eed0edb0ed50ed10ec30eb90eb70eb10e9b0e950e8f0e870e7d0e750e710e6b0e5d0e590e570e4b0e3b0e350e2f0e270e210e1d0e170e090dff0dfd0df30de70de50ddb0dd50dd30dcd0dc90dc70dbd0db70dab0da30d8d0d8b0d870d850d810d790d690d550d4f0d3f0d3d0d2d0d2b0d210d1f0d130d0f0d030d010cfb0cf70cf10ceb0ce50ce30cc70cbb0cb90cb50cb30c9d0c950c910c890c830c770c730c6d0c610c5f0c5b0c410c310c2f0c250c110c0b0c070bfb0bf50be90be10bdd0bcf0bcb0bc30bb90bb70b9b0b990b930b8d0b890b7b0b6f0b650b5d0b570b510b470b3f0b2d0b290b230b1b0b150b110b030af30af10aed0ae70ae50ad90acf0ac10abd0ab50aab0aa90a9f0a990a970a930a8b0a850a810a7f0a7b0a750a6f0a670a630a610a570a490a3d0a390a310a210a1f0a1309fd09f709f509ef09eb09e309d909c709ad09a909a3099b098f0989098509770971096b095f09590955094f094d094909430935092f092b09250923091d0907090508f908f508ef08e908e108dd08db08cb08c308bf08bd08ad08a5089f089b088308710869085f085d0859085308510841083f083308290827082308210815080f080507f707ed07eb07e107db07d307cf07cd07c907c307bb07b5079f079d078d078b07790773076d0761075707550751074f074b074507370727071f0713070906fd06fb06f706f106df06d906d306cd06c506bb06b906ad06a306a1069d06850683067f06790665065b06550653064d064906470641063d062f062b0623061f06170611060d060705fb05f305e705db05d505d105cf05cb05c905bf05b305ad05ab05a7059f059905950593058f058105770565055d05570551052f05290527051b051705150511050b0509050304ff04fd04eb04e104d504cf04cd04c704c104bd04b104a904a3049d0493048b0481047f04690463045d0455044f044904450443043f042d04270425041b0419040f0409040703fd03fb03f503f103e503df03d703d103cb03c703b903b303ad03a903a10397038f038b037703730371036d035f035b035903550347033d033b03370335032b0329031d03130305030102f902f502ef02e702e302dd02d702cf02c502bd02b302ab02a502a102950293028d0287028302810277026b02690265025f025902570251024b0241023b02390233022d0223021d020b020901fd01f701f301eb01e701df01d301cf01cd01c901c101bb01b701b101af01a501a301990191018d0185017f017b0175016f01670161015d015b0151014b013d0139013701330125011b01190115010f010d0107010100fb00f100ef00e900e500e300df00d300c700c500c100bf00b500b300ad00a700a3009d00970095008b00890083007f0071006d006b00670065006100590053004f004900470043003d003b0035002f002b00290025001f001d001700130011000d000b0007000500030002
 
 /-- Index zero and indices outside the table use the harmless prime three. -/
-def packedWitnessLookup (i : ℕ) : ℕ :=
+def qT (i : ℕ) : ℕ :=
   if 0 < i ∧ i < 2511 then (packedWitnessPool >>> (16 * i)) % 65536 else 3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
 theorem packedWitnessPool_checked :
-    (List.range 2511).all (fun i => boundedOddPrimeCheck (packedWitnessLookup i)) = true := by
+    (List.range 2511).all (fun i => qj                   (qT                  i)) = true := by
   decide +kernel
 
-theorem packedWitnessLookup_good (i : ℕ) :
-    (packedWitnessLookup i).Prime ∧ packedWitnessLookup i % 2 = 1 ∧
-      packedWitnessLookup i ≤ 22500 := by
+theorem zT (i : ℕ) :
+    (qT i).Prime ∧ qT i % 2 = 1 ∧
+      qT                  i ≤ 22500 := by
   by_cases hi : i < 2511
-  · apply boundedOddPrimeCheck_sound
+  · apply zO
     exact List.all_eq_true.mp packedWitnessPool_checked i (List.mem_range.mpr hi)
-  · have hval : packedWitnessLookup i = 3 := by simp [packedWitnessLookup, hi]
+  · have hval : qT                  i = 3 := by simp [qT, hi]
     rw [hval]
     exact ⟨by decide, by decide, by decide⟩
 
@@ -1385,20 +1385,20 @@ end P8Certificate
 namespace P8Certificate
 
 /-- Hexadecimal zero skips fifteen indices; a positive digit advances and emits one entry. -/
-def decodeWitnessGaps (lookup : Nat → Nat) : Nat → Nat → Nat → List Nat
+def qY (lookup : Nat → Nat) : Nat → Nat → Nat → List Nat
   | 0, _, _ => []
   | fuel + 1, data, index =>
     if data = 0 then []
     else if data % 16 = 0 then
-      decodeWitnessGaps lookup fuel (data / 16) (index + 15)
+      qY lookup fuel (data / 16) (index + 15)
     else
       lookup (index + data % 16) ::
-        decodeWitnessGaps lookup fuel (data / 16) (index + data % 16)
+        qY lookup fuel (data / 16) (index + data % 16)
 
 /-- The encoding cannot introduce a value outside the certified lookup range. -/
-theorem decodeWitnessGaps_spec {P : Nat → Prop} {lookup : Nat → Nat}
+theorem zg {P : Nat → Prop} {lookup : Nat → Nat}
     (hlookup : ∀ i : Nat, P (lookup i)) :
-    ∀ fuel data index p : Nat, p ∈ decodeWitnessGaps lookup fuel data index → P p := by
+    ∀ fuel data index p : Nat, p ∈ qY                lookup fuel data index → P p := by
   intro fuel
   induction fuel with
   | zero =>
@@ -1407,11 +1407,11 @@ theorem decodeWitnessGaps_spec {P : Nat → Prop} {lookup : Nat → Nat}
   | succ fuel ih =>
     intro data index p hp
     by_cases hd : data = 0
-    · simp only [decodeWitnessGaps, if_pos hd, List.not_mem_nil] at hp
+    · simp only [qY, if_pos hd, List.not_mem_nil] at hp
     · by_cases hz : data % 16 = 0
-      · simp only [decodeWitnessGaps, if_neg hd, if_pos hz] at hp
+      · simp only [qY, if_neg hd, if_pos hz] at hp
         exact ih _ _ p hp
-      · simp only [decodeWitnessGaps, if_neg hd, if_neg hz] at hp
+      · simp only [qY, if_neg hd, if_neg hz] at hp
         obtain rfl | hp := List.mem_cons.mp hp
         · exact hlookup _
         · exact ih _ _ p hp
@@ -1425,24 +1425,24 @@ end P8Certificate
 namespace P8Certificate
 
 /-- An arbitrary prefix of the known odd primes which fit in the chosen margin. -/
-def tiledOddWitnesses (margin limit : ℕ) : List ℕ :=
+def zc (margin limit : ℕ) : List ℕ :=
   (smallPrimes.filter (fun p => decide (p ≤ margin))).take limit
 
-theorem tiledOddWitnesses_spec {margin limit p : ℕ}
-    (hp : p ∈ tiledOddWitnesses margin limit) :
+theorem zb {margin limit p : ℕ}
+    (hp : p ∈ zc margin limit) :
     p.Prime ∧ p % 2 = 1 ∧ p ≤ margin := by
   obtain ⟨hmem, hbound⟩ := List.mem_filter.mp (List.mem_of_mem_take hp)
-  exact ⟨(smallPrimes_prime p hmem).1, smallPrimes_odd p hmem, of_decide_eq_true hbound⟩
+  exact ⟨(qr p hmem).1, smallPrimes_odd p hmem, of_decide_eq_true hbound⟩
 
 /-- The even centres may additionally use the prime two. -/
-def tiledEvenWitnesses (margin limit : ℕ) : List ℕ :=
-  2 :: tiledOddWitnesses margin limit
+def zv (margin limit : ℕ) : List ℕ :=
+  2 :: zc margin limit
 
 theorem tiledEvenWitnesses_spec {margin limit p : ℕ} (hm : 2 ≤ margin)
-    (hp : p ∈ tiledEvenWitnesses margin limit) : p.Prime ∧ p ≤ margin := by
+    (hp : p ∈ zv                 margin limit) : p.Prime ∧ p ≤ margin := by
   obtain rfl | hp := List.mem_cons.mp hp
   · exact ⟨Nat.prime_two, hm⟩
-  · have h := tiledOddWitnesses_spec hp
+  · have h := zb hp
     exact ⟨h.1, h.2.2⟩
 
 end P8Certificate
@@ -1452,23 +1452,23 @@ end P8Certificate
 namespace P8Certificate
 
 /-- Strike index for the progression `base + stride*i`, given a certified inverse. -/
-def linearStrikeOffset (base period inverse : Nat) : Nat :=
+def qF (base period inverse : Nat) : Nat :=
   ((period - base % period) * inverse) % period
 
 theorem linearStrikeOffset_lt {N p inverse : Nat} (hp : 0 < p) :
-    linearStrikeOffset N p inverse < p := Nat.mod_lt _ hp
+    qF N p inverse < p := Nat.mod_lt _ hp
 
 theorem cast_linearStrikeOffset (N p inverse : Nat) (hp : 0 < p) :
-    (linearStrikeOffset N p inverse : ZMod p) =
+    (qF N p inverse : ZMod p) =
       -(N : ZMod p) * (inverse : ZMod p) := by
-  unfold linearStrikeOffset
+  unfold qF
   rw [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_sub (Nat.mod_lt N hp).le]
   simp only [ZMod.natCast_self, ZMod.natCast_mod, zero_sub]
 
 /-- The only inverse fact needed by the sieve is a small modular equality. -/
 theorem dvd_linear_value_iff {N stride p inverse i : Nat}
     (hp : 0 < p) (hinverse : (stride * inverse) % p = 1) :
-    p ∣ N + stride * i ↔ i % p = linearStrikeOffset N p inverse := by
+    p ∣ N + stride * i ↔ i % p = qF                 N p inverse := by
   have hinv : (stride : ZMod p) * (inverse : ZMod p) = 1 := by
     have hc := congrArg (fun x : Nat => (x : ZMod p)) hinverse
     simpa only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_one] using hc
@@ -1479,7 +1479,7 @@ theorem dvd_linear_value_iff {N stride p inverse i : Nat}
     have hz : (N : ZMod p) + (stride : ZMod p) * (i : ZMod p) = 0 := by
       simpa only [Nat.cast_add, Nat.cast_mul] using
         (ZMod.natCast_eq_zero_iff (N + stride * i) p).mpr hd
-    have heq : (i : ZMod p) = (linearStrikeOffset N p inverse : ZMod p) := by
+    have heq : (i : ZMod p) = (qF                 N p inverse : ZMod p) := by
       rw [hoff]
       calc
         (i : ZMod p) = (inverse : ZMod p) *
@@ -1488,10 +1488,10 @@ theorem dvd_linear_value_iff {N stride p inverse i : Nat}
           linear_combination -(i : ZMod p) * hinv
         _ = _ := by rw [hz]; simp
     simpa only [Nat.mod_eq_of_lt hofflt]
-      using (ZMod.natCast_eq_natCast_iff' i (linearStrikeOffset N p inverse) p).mp heq
+      using (ZMod.natCast_eq_natCast_iff' i (qF N p inverse) p).mp heq
   · intro heq
-    have hc : (i : ZMod p) = (linearStrikeOffset N p inverse : ZMod p) :=
-      (ZMod.natCast_eq_natCast_iff' i (linearStrikeOffset N p inverse) p).mpr
+    have hc : (i : ZMod p) = (qF N p inverse : ZMod p) :=
+      (ZMod.natCast_eq_natCast_iff' i (qF N p inverse) p).mpr
         (by simpa only [Nat.mod_eq_of_lt hofflt] using heq)
     apply (ZMod.natCast_eq_zero_iff (N + stride * i) p).mp
     simp only [Nat.cast_add, Nat.cast_mul]
@@ -1503,39 +1503,39 @@ theorem linear_geo_strike_covers {N stride p inverse W fuel i : Nat}
     (hp : 0 < p) (hinverse : (stride * inverse) % p = 1)
     (hfuel : W / p + 1 < 2 ^ fuel)
     (hi : i < W) (hd : p ∣ N + stride * i) :
-    ((geo p fuel (W / p + 1)) <<< linearStrikeOffset N p inverse).testBit i = true := by
+    ((geo p fuel (W / p + 1)) <<< qF                 N p inverse).testBit i = true := by
   have hmod := (dvd_linear_value_iff hp hinverse).mp hd
-  have hoff : linearStrikeOffset N p inverse ≤ i := by
+  have hoff : qF                 N p inverse ≤ i := by
     rw [← hmod]
     exact Nat.mod_le i p
   have hj : i / p < W / p + 1 := by
     have := Nat.div_le_div_right hi.le (c := p)
     omega
-  have hindex : i - linearStrikeOffset N p inverse = (i / p) * p := by
+  have hindex : i - qF                 N p inverse = (i / p) * p := by
     have h := Nat.mod_add_div i p
     rw [hmod] at h
     have hcomm : p * (i / p) = (i / p) * p := Nat.mul_comm _ _
     omega
-  apply (testBit_shiftLeft_iff _ _ _).mpr
+  apply (qS _ _ _).mpr
   exact ⟨hoff, (testBit_geo p fuel (W / p + 1) _ hfuel).mpr
     ⟨i / p, hj, hindex⟩⟩
 
 /-- Primality in a residue row follows from disjointness and coprimality to the stride. -/
-theorem linear_primeBoard_sound
+theorem zZ
     {ps : List Nat} {N stride W B bits fuel : Nat} {inverse : Nat → Nat}
     (hcoprime : Nat.gcd N stride = 1)
     (hinverse : ∀ p ∈ ps, (stride * inverse p) % p = 1)
     (hfuel : ∀ p ∈ ps, W / p + 1 < 2 ^ fuel)
     (hdisjoint : ∀ p ∈ ps,
-      bits &&& ((geo p fuel (W / p + 1)) <<< linearStrikeOffset N p (inverse p)) = 0)
+      bits &&& ((geo p fuel (W / p + 1)) <<< qF N p (inverse p)) = 0)
     (hcomplete : ∀ p : Nat, p.Prime → p ≤ B → ¬ p ∣ stride → p ∈ ps)
     (hN : 2 ≤ N) (hstride : 0 < stride)
     (hbound : N + stride * W ≤ (B + 1) ^ 2)
     (i : Nat) (hbit : (bits &&& lowMask W).testBit i = true) :
     (N + stride * i).Prime := by
-  obtain ⟨hbits, hi⟩ := (testBit_masked_iff bits W i).mp hbit
+  obtain ⟨hbits, hi⟩ := (qN bits W i).mp hbit
   have hslt : stride * i < stride * W := Nat.mul_lt_mul_of_pos_left hi hstride
-  apply prime_of_no_small_prime_divisor (B := B) (by omega) (by omega)
+  apply qe                              (B := B) (by omega) (by omega)
   intro p hp hpB hpd
   by_cases hps : p ∣ stride
   · have hpn : p ∣ N := (Nat.dvd_add_left (Nat.dvd_mul_right_of_dvd hps i)).mp hpd
@@ -1548,8 +1548,8 @@ theorem linear_primeBoard_sound
     have hstrike := linear_geo_strike_covers hp.pos (hinverse p hmem)
       (hfuel p hmem) hi hpd
     have hb : (bits &&& ((geo p fuel (W / p + 1)) <<<
-        linearStrikeOffset N p (inverse p))).testBit i = true :=
-      (testBit_and_iff _ _ _).mpr ⟨hbits, hstrike⟩
+        qF N p (inverse p))).testBit i = true :=
+      (zV _ _ _).mpr ⟨hbits, hstrike⟩
     rw [hdisjoint p hmem] at hb
     simp at hb
 
@@ -1562,87 +1562,87 @@ end P8Certificate
 namespace P8Certificate
 
 /-- Bit i represents the odd integer 3 + 2*i, for i below 75000. -/
-def initialHundredThousandBits : Nat := nat_lit 0x880180810086120092006100104014420182c00800000034010010184430c04980010080590482900422102084020984002020420c84004c304221a00921024000a2034880100932002080086010100584030034004900800120020902820106080420114120480110006004000902004c80102d10100010486000022020080020804000080520010104912880504024080c204020a40041025200204048009800108a40800921044129004200321820101041800108908004060100348008220a00300008928104800840240040201a2004400890020100504c80002000820484026084100122190080084022124020802002012020590086180500d02030004804020002504400906800182404c02012800182080034102c20424510884804420082000014090112000124080800012082010024012420c00424802102010d000044208004121240904220005100020100a4890030004080c02104102c00500022010510804124804010002d80100004000c20024020402900900002000c80000d22424100004084410422030020880802c040844a6092120100120810002002800014806894000020080402800d02000420000000832902100014800d000a0010430106002004180080800010c860244948800200020200920104208200044008004000244900a4086400104180012884410404010c029021000044300a0110802c800104308865028225208100004108061808020140021200104800045201224808860840300a00108120049200804000248000108020b0034006502020120c021820009a05004309109000260248000028029005948020104120a00808240821204240944040104000060a0000084520c00500812110420024020810004910882480806000110826010010800422500180424082900c805200a6900900080000c108800021820104100008200000844008120129024008220068001001140000140204a20804129941000240a0022180900582030020814400900014c000824301205000920064120800044840021224060000b00805001040900048109100001204840029024000804101120025200204940948300804004801040108a4480094106000c20000020004d12106400000894030880030000880c124060300009800205800204129144201844240228168120844a44240028204204840a0810012004120030810902000180000880c12400110820004120020414c02800420c204a4ca2104002004080436080d009060040b00840201a40808021828220040104020820109021844200005001a20040909060004020800821001101a2000400082d20000000094080400120080c00194832400034024810112404090880080002ca01244800048305020004000028021040308020800021260900a0880c00020410406004012080014400810510006084c040164220800208140828000a24840a01048020020148b00804024005900808000001a6100832884120424514020000122d041100200060209004148101808105004848a00040028240800a4000410c00100800084132402130002086000020590424100d20404000c10900420080400412886000ca40200021120000a44a0010180422100010024080c20004500804180122820004000000810182094014080000800124800994c30002100090112800922084404184010d02480014004132080410c041001004801044a09101201000144808060224000208000108009220a04100004001860040b2000812c22190022894010180100812000802ca0400026082900800004c80890020820410896184430100400482802c12000004830002002122580022014400106000c200929208240304a0800530484014080806022182020490004c10000024082002012004010880002910920184002010112426410c24892000ca4500022080102480024004014002100410802982420c80184020012012100400c00102c000020048240108000001904140000200a45204841100020840308040005200201348828108200200004228125000040808b41040020044140108041004a4530800014022c80184004000022106080084902502502110c128024000041040308004020824044141008108045040220104304a04000221069220004200208105300040004308000024005004869848100a05204a00108000800848060808028241040b0000000506580026902000c040204861009121800840100000200a25200821104004004200a28105000200b4412002122024100886000d004205304008849104a01a00020105008021004208904008004048801120108040848001128108800140320849100020808860040220004300001860100a0024026882402900000cb0010100580100494100410d80024030102010082030cb2102800506090820090102100000030010000484084002002c20c04190490110122402024c02010010c264248a01105100020000221824101000008160040324a00800168861108244140a49000105021808a01824204805040108924100044000800005020a4410020104012120004084084820520000804906100c80090086110800980010820184502820430410810030c241a00909004009260200840800004021800200140000841b0010012900004520400180130d02084490000002400014096900820104100c100025100220148a20008301024100240800020044a0024184102880400000802812c001300201901004000208029128000061a04008024109a0010c80182112124014826004c10100180000910030824580000012502002030880184100082110c04090c005000244220004021a04800a2084802d04400810080910126000012104100c804804000008100021b00101104205204100121044208000204a08140000860844021009308000048100801301000300061168328244140869924224000204048024021a2010890010810006100022004000180494c26004010820410804010c025201004128000320a00240020008209001040900860228a24000801844309800a0c809009000000244901000104000900040844100a21000228168004a0400080092900184020824092102082510000012010820580c20116000100084006000400420180082880102020080006116020c000044000009028020b4cb4112402980410c16902010404104ca20020101040044101060200000140048100201824b0404000120080100020012000182194004984022ca04244020108108844840320004100200a04a00048020064840b20044324040308008001120a04104828000120820b4010014500800020012812020006420030900500002404c241000029060000208805125a2100c040800324000900a0180400080014824092122d204240061060100a41000000040101840108a2102820000400800084000102510404800100080480484910810d861040a00004200a0000086004030822504012806100086030884002510520010884804102002010c00184132084480084082002084014c340921025a2400012014c00884104030002000924000010102822820580006804022080180414000022c04404084910d100801140300840200a04344021004205004808908161000040a08120068124040048020940201000000300009028800000008025101020004a01101008a04100008140308260a00820008101a2080814002532000400816004d10480520826882130004000006900020400030890902402522010c149068201001a4032010000982404000000c12020494084080910104400020800000c84024002110902800124800012022c225100100820004a2124c02914000022430430104002400480010800400024500410104902024010420180500182120c040925221a0110404002810086484080104c10000080486080100506084800014c00400520830014900c00124082092c30d040004840801001a00308100800001005048209100120044a48a0080400104090006084d00022020410180000024080004900020100134430090000480404080180c000a4100820102800980000002006902500014090014512100580802102800c200044008820320001308a0816420082100816006430104520c108120108a00104a40068004220100328140220804208101140220800b4086092100802110404814122100024c90000020d20420c22006d00880410012084120020494090000002402410c100801220005200a0080022804000430816422102104000910c101a04200809045000200240a4080c008024000208900101060108000901200a41004a4880900480020cb0084120100414002914400d000840200044008a40940300020008201908840004220021b04240940020804a0482010910c061a40b0082000c80120000982c00802400c120020021804204101049121021140308801005a0180020900122400100004090020080084800980102480414400014430d82020030900000804004080180002c005908b0010430000520824002132c000040060100100840200109864004204008800040205a21204801005020000940160061109221900048005201000008320028004200a44229104100800800809900028825000861040304220800008040121000a08301061009240108a08000121864200109129200000100a2812020882114010014520182120884080010424004492804c12106080084100522d04400012094800086020014080800ca05100a2900100502024000180022120420c16180800120404c92006010006414830100822002104800080c000a6100404880800c20514022810c22c040100101801001801004060100000220048020168009004b4c040001104004900008941005804b0c20004110804130084892012400000890006420480120016880420886104880812112186084c14000820c24000014084130004120c168929020240800201129301021a0084004500120010880092000ca45008200009000a04348021028020044100800044200044b00020808120005a0084102922c00010024910002922000484014c30c80180c00000810822090010102520400404886010900002010024806010484180404000102d041008a00060005a0130480000800884404410816502102004810080d120045948248140101221900100848308205044800000008861a0090116400580024c821020109040a04921100008204200a20025029020000808149205060908028928008040804048109221001b4ca0100120880000816910000c060000100108120064000141020100001848020800300a04100008800008200204200020105840a0c041024004a2020080112800404500c029144009864200340069301260108800109205004004008128120a00b0006100130006020c140104008a0030082084410d00000022912002000414084084402820000030004112080130022102122080420422182c201040b40248940008a0510804902c001220000309044000000300240800025261800820004020244100320141304a0090020112800402034430100020980030084800010522420c800041020824348020821208041848100048000061800101809000840904829008128060000200044021825008148924204860800300069100004044261044301004948000801324000900140800120844100a08108020040a0800806020800420c028824101a0080000802410924484c240020300041000b0810d30500080000802022824504004092020100100084190000420030492016000d80100000900812884014c201801125064800020009020861000120041200a45840a4110830800000090106422d00034084984030102024400804002882084016082500c22110000094d024220000048040208800304a4100112180000484016022120010402812400d845a0820010802926080004080c109025808308008205a6090032114000420084080180c00c02004010090120822004484104c20c040a40b20005000240104020061124005000160809205824b08008820000001b4020800d22882100c209000020800100941068104220a0422014810086000892004d12004404004014400002180002084022c200a04040925300000808909000029004040849808300260844100061000800040120025201201008a0010c125201808020040108840844048804028001200140840020a0420814114c10c801048029005029264048a0186400404180004884510120010436096002084014082800022082004824810400182400490010c00426100802902802020080490180400520100806804502484400806010110c00420004090032904024000016100900510c000044001a6504002900800102020082002922400410834094012082190004902832484400400002400586084090890100822020414980820c820200200140000a20b00000040229004940a2810520020110c101869104000200041821024840148300804028801300068128001240a44008004109a2084c24100032024014012804002084500010812110c00500004102400482120c80112002c224108900920001241200828001109840140241020101200000220000224800104060160128200a04a0910522906100004802000500124412084c20d004a00008045020004a0832000420000504082800900426030036100002c80100026182802504100494110122022104c12092020c02080802004d12004404080002800906084004014c02122130430014932c20024006882800804014894084000882100404106430826080c82106102980400084080800822004014804130402430020880120c801904240008320040048a08804008a2404c068120301a41004121040109a40004021804100201840b20800105801800209020220004000800020100001b0894804500182510002802800000584482012c00106404420000920006110880010100422590c04000032004094024880c10502100480102020400510812192800d20000420100400804000c02004112c00010812000c104041208040009104a05340021101021021048248164221021004001004104821844109104128a00240b2184400802500010080c204041b00320828308804004828908201000a04341140009204308020824001061208828100021020808901808229021100148804021004a0c148000220040004020004128800800340905004a2000086012400c801008101165008020808001869304200940a0884130124580c00804000c205240821028005020240308040021005340120944308044200b0112000804084c02106402800090086010100022020416000922884184080000810900030480014022000024406014400024480030102c001020108140028124200800200809200004a0c04094822080484424980510c02094c30804022480124094014030826084890902c100a0004800106010002014084804910006000036180010c804800a21001100840208841100205001204908124201021200128129100004808040005005045800800008124860100069840100840a4400910530482024020004420120120002002400920404890912502900400c94004502506400800890030120530000910022004410000080c20880110000910500480000884816830c021000021008121a00a4404084030c244948200000104820a0000890102020420084902002804190004880000c821240161920000a20a04021024008800044040008008241100940901120065100329000204a01000a0800d02580184490886422000000884014830c204044220149021224300261824105004808b28800000040000301120224041244028004021801240248004000a0030c10910c10d000808a00004001260944a0180d008061000928905020040a0014012030080124420090d220040944a08841028a0000890106000c00424010800102022424030180020506110806010c121025104108828104a00004a40124209860b0080810122c00524010900c204845000a0106400800434426086902124080884884002004100034086000c20114020110832480020c000921004020348068804009225a44900100020a4090896004c30902100012080420402080c001040220045b00801000109021a48001101004224004829800208805204220061000a20100a00041124040048a00049004064808068141300a05a00200920329800948101144024220100008008205041208021100108200308900044105201948028804120044a04001060120800a04a4982c008060040140040020a0114802804800502100c30004c000a2030830082822c220140008140225240804060940300200a40040821024860900900045008005148860824208000a00800005109800008821801128204008268109004804008309001208040b0022080912006120430812100c02000c801148104240244828104100a4404c82086532400400836080100500480c208168008240b00200004305040008a01824009020300908848200020a4082010100104014010004d20006504084800030080490014814022884014086000520400080490194422422034086004c00020584c001024021044148340021304040808340049021200004309900100a05100a0980c00d00130010806022000414c809820101a2400820812c109060200900001009061840068841304a4030000006820c005100a0110032500094c84082002c20410082800c10084104402002910120010c20104800802480002890512024400820812010c24180006802c300801a0424084420900424892900010084184032010c100224a4420102020402000834894402400190800802800020020402082122006194000182500500414c04094810086024420010510824094c00104020006084032004c200221004161009220005300821801200021104a4000002402420896800010524080010902910084020430082822100490800004902102080806886102880504080002430080194c000120220000240141148104220244101140108220b00820804305000948868001101024b0412910002800080026102400000020cb4880020582110400194420c041208328025029844200801801020000008b68048000a4010022180902c241a0006002010480090810116400000010c80110420020404820804402020420014182012102104884890030000520c22002902404484426892100980010020982002002114096912800d24120420910112180080416082930820110002090c201005a04060869204044a4404190002880090c00884000482114812992810002500c90104102100030432002422000100824810d221825808261028000a0094404900802082124004814102c825208101144100021a00000061008244804041841125041000b40001000a44000000920020a40200a0890c00d04124004006402802510080880020522484c32004410882024424004510004504002090420086500002114010820434406012822000010cb08844201a01204948840005805000809048021a0410092104820104404030890d12026030420190800ca0400002000032c04000080900402ca05048820064100a24840a0004800102024400102d005240000108844224040304060001000201300048908104061348308825229004048040820109a01808b0002802100480c22104010120084002884032120120014194830424084082080d304821008a0912402122004414114420d000a04b09008000024200860049120224108208805000840900308109200200b44848904021041804241064009a0010490180000024000000812c028004b4830100020c20504882010810524010c109001200800104a2082510982130014000020182100480812400d80104002016110880424490180402506400024804c30506080422010020c840844868109320040b0004106120d00000002804c10020004802910402804490030182402c261008840040004a25a0c328901028804244228001029040804b4182420c00004004114430086000490110c02822420494182032026004020014c001a25100200069024000240821901129800b0014904100182430802994820582580002902802106420406006010922590030090422120000010110810c00080480180420d80104014890100480424016102c008a2000000002d100200a4c10002512c245000a6804d10180010c24104812000490022900402086130c208900221200040948824209240000808068108220b00300805001060040120149020061208041121208801a04a49804104020300240041004a0000c94102810102000c820120001064008a0104122c00094002010802122410c34010112404484020110420c841240909900200205000968800100820248220045101200a40a0104c009044840268905305241304328028120204044a01909000060004308960000021108060104001061848209005100a0404896006022100014014894c125065a0002980802404090006000430c02004c00882500c200048008800101a4120c00102410000404034102930104090092004d00480430c06084822080480400992c325820048900024020a01000828840108244844901021100a20a0016182100902490882004d10100020822816020804530484080900c80100c801141220204204908148209825808028100000064a44041804024225008360000225221000241909004a4084080802c020021940840161008201148020848205020200209124100044100801005024221008a00140324041304008820000800144240120308040a08b49124209025048829020008261244a0800d12082024896004000c264000b40948205a21900208008104040804001820124840b04201001009a20244041020104845a0c329108021804808120024320000940148804304a2190420116032000034026100420182024880082420c02400014116c104020000a0106902906030494106502124080804880402084510c02814102424184082010820c000b0c308960009a05348100008104a4580012016800122004012100d109225008120801300045b0806014110880584480880000c020304b4106102080400c101048001064208300160001840144a0086922500084022080c100804a0834092920804414026102c12182084480180122180120880814c104221848020000009204904861001209264848b6810532000020422080910824134006012030080004ca0102402880120410006c100021004000129020224104821044200200800940008301a04208029149020a0114082080d20c020b00a4904420802434c00882030d800200329060109864108041061004064008308809001821800140860328041004209925009041808b48044224a0130000804400d064044008121120200248b2100930100494806094400106410010014120800530082980c105000248900840024a00340929000209821204020009028064800b40000304044940b6800800484030400814920ca01000048925024821b4000014520d821048060844204040a00921141020844a0c20184910c265008908049020821908121128220040a00040825109000944301105220205144929128101020a04b2000c001a64a0404084020c245148300801205804208001900204200a04a40001005840900a01860005000308960168100860044220164009860b4c200809120240840808108104224908029060204001940a0900110882180014914500482520004092800d805244820165128000208260844201205008848804124a01308248809304244944809028228841a00140900208a2430c101120001a24004b2800c009a0014012184832502484014004d224825800041060308a0080082802910006004404990500520410484080c008a41044829140020200b0c201068025061840100109120221800241901324240004221008129060140149045024a20044001808304205a00b00044008204b0886080d12500410082894432004530432006000c000240221901205041904a0910520c02520c00886020906520810000512084090496006c321240900268144021a0080c120941220a40a4024100110982034c001904229000240160864305005008929049128a24048340860221005848820001205065000308908008240b40a4012c30804114810012422c821204009808001060a44120169020824800a00068205205148a00940205064a0c32892110ca0190080900800806030830810002522134090804400c824004208141120a4494c300025101064808b4010c301800a0426184832020104402990d008800108a0180120022124c84892430426484022916002104430882184902522014012000810500480c329941224845000268024229021b4c04000422920014c160164009a41a4492000502102480c82002d008221140900049304a0110406194902c244b04240824200040a0cb4004402980410484996020124404830016902180494806082402122184000890c32186190800806812c041304809801325820040141965008a0434086012810c80124422902c101244a4086106132c24110036880802406030c141949300041b0022890520d00080c200941208a0510c001928104224844029128101a60840a2184d12d24584082880c100265108040029104a04904a69025320060a48b0116022500100886980c10d82420430916912006030092086d204044108348049221821a0034802132ca05144a4110412d841344b4084022480004c169960108264a0892110c009224b4026184c328244940928845005a05a04361821028a45244221128325841a4c90992120182514416894c308a25244b0902d021a6490cb4106c325261940b6894d325a65b7
+def qX : Nat := nat_lit 0x880180810086120092006100104014420182c00800000034010010184430c04980010080590482900422102084020984002020420c84004c304221a00921024000a2034880100932002080086010100584030034004900800120020902820106080420114120480110006004000902004c80102d10100010486000022020080020804000080520010104912880504024080c204020a40041025200204048009800108a40800921044129004200321820101041800108908004060100348008220a00300008928104800840240040201a2004400890020100504c80002000820484026084100122190080084022124020802002012020590086180500d02030004804020002504400906800182404c02012800182080034102c20424510884804420082000014090112000124080800012082010024012420c00424802102010d000044208004121240904220005100020100a4890030004080c02104102c00500022010510804124804010002d80100004000c20024020402900900002000c80000d22424100004084410422030020880802c040844a6092120100120810002002800014806894000020080402800d02000420000000832902100014800d000a0010430106002004180080800010c860244948800200020200920104208200044008004000244900a4086400104180012884410404010c029021000044300a0110802c800104308865028225208100004108061808020140021200104800045201224808860840300a00108120049200804000248000108020b0034006502020120c021820009a05004309109000260248000028029005948020104120a00808240821204240944040104000060a0000084520c00500812110420024020810004910882480806000110826010010800422500180424082900c805200a6900900080000c108800021820104100008200000844008120129024008220068001001140000140204a20804129941000240a0022180900582030020814400900014c000824301205000920064120800044840021224060000b00805001040900048109100001204840029024000804101120025200204940948300804004801040108a4480094106000c20000020004d12106400000894030880030000880c124060300009800205800204129144201844240228168120844a44240028204204840a0810012004120030810902000180000880c12400110820004120020414c02800420c204a4ca2104002004080436080d009060040b00840201a40808021828220040104020820109021844200005001a20040909060004020800821001101a2000400082d20000000094080400120080c00194832400034024810112404090880080002ca01244800048305020004000028021040308020800021260900a0880c00020410406004012080014400810510006084c040164220800208140828000a24840a01048020020148b00804024005900808000001a6100832884120424514020000122d041100200060209004148101808105004848a00040028240800a4000410c00100800084132402130002086000020590424100d20404000c10900420080400412886000ca40200021120000a44a0010180422100010024080c20004500804180122820004000000810182094014080000800124800994c30002100090112800922084404184010d02480014004132080410c041001004801044a09101201000144808060224000208000108009220a04100004001860040b2000812c22190022894010180100812000802ca0400026082900800004c80890020820410896184430100400482802c12000004830002002122580022014400106000c200929208240304a0800530484014080806022182020490004c10000024082002012004010880002910920184002010112426410c24892000ca4500022080102480024004014002100410802982420c80184020012012100400c00102c000020048240108000001904140000200a45204841100020840308040005200201348828108200200004228125000040808b41040020044140108041004a4530800014022c80184004000022106080084902502502110c128024000041040308004020824044141008108045040220104304a04000221069220004200208105300040004308000024005004869848100a05204a00108000800848060808028241040b0000000506580026902000c040204861009121800840100000200a25200821104004004200a28105000200b4412002122024100886000d004205304008849104a01a00020105008021004208904008004048801120108040848001128108800140320849100020808860040220004300001860100a0024026882402900000cb0010100580100494100410d80024030102010082030cb2102800506090820090102100000030010000484084002002c20c04190490110122402024c02010010c264248a01105100020000221824101000008160040324a00800168861108244140a49000105021808a01824204805040108924100044000800005020a4410020104012120004084084820520000804906100c80090086110800980010820184502820430410810030c241a00909004009260200840800004021800200140000841b0010012900004520400180130d02084490000002400014096900820104100c100025100220148a20008301024100240800020044a0024184102880400000802812c001300201901004000208029128000061a04008024109a0010c80182112124014826004c10100180000910030824580000012502002030880184100082110c04090c005000244220004021a04800a2084802d04400810080910126000012104100c804804000008100021b00101104205204100121044208000204a08140000860844021009308000048100801301000300061168328244140869924224000204048024021a2010890010810006100022004000180494c26004010820410804010c025201004128000320a00240020008209001040900860228a24000801844309800a0c809009000000244901000104000900040844100a21000228168004a0400080092900184020824092102082510000012010820580c20116000100084006000400420180082880102020080006116020c000044000009028020b4cb4112402980410c16902010404104ca20020101040044101060200000140048100201824b0404000120080100020012000182194004984022ca04244020108108844840320004100200a04a00048020064840b20044324040308008001120a04104828000120820b4010014500800020012812020006420030900500002404c241000029060000208805125a2100c040800324000900a0180400080014824092122d204240061060100a41000000040101840108a2102820000400800084000102510404800100080480484910810d861040a00004200a0000086004030822504012806100086030884002510520010884804102002010c00184132084480084082002084014c340921025a2400012014c00884104030002000924000010102822820580006804022080180414000022c04404084910d100801140300840200a04344021004205004808908161000040a08120068124040048020940201000000300009028800000008025101020004a01101008a04100008140308260a00820008101a2080814002532000400816004d10480520826882130004000006900020400030890902402522010c149068201001a4032010000982404000000c12020494084080910104400020800000c84024002110902800124800012022c225100100820004a2124c02914000022430430104002400480010800400024500410104902024010420180500182120c040925221a0110404002810086484080104c10000080486080100506084800014c00400520830014900c00124082092c30d040004840801001a00308100800001005048209100120044a48a0080400104090006084d00022020410180000024080004900020100134430090000480404080180c000a4100820102800980000002006902500014090014512100580802102800c200044008820320001308a0816420082100816006430104520c108120108a00104a40068004220100328140220804208101140220800b4086092100802110404814122100024c90000020d20420c22006d00880410012084120020494090000002402410c100801220005200a0080022804000430816422102104000910c101a04200809045000200240a4080c008024000208900101060108000901200a41004a4880900480020cb0084120100414002914400d000840200044008a40940300020008201908840004220021b04240940020804a0482010910c061a40b0082000c80120000982c00802400c120020021804204101049121021140308801005a0180020900122400100004090020080084800980102480414400014430d82020030900000804004080180002c005908b0010430000520824002132c000040060100100840200109864004204008800040205a21204801005020000940160061109221900048005201000008320028004200a44229104100800800809900028825000861040304220800008040121000a08301061009240108a08000121864200109129200000100a2812020882114010014520182120884080010424004492804c12106080084100522d04400012094800086020014080800ca05100a2900100502024000180022120420c16180800120404c92006010006414830100822002104800080c000a6100404880800c20514022810c22c040100101801001801004060100000220048020168009004b4c040001104004900008941005804b0c20004110804130084892012400000890006420480120016880420886104880812112186084c14000820c24000014084130004120c168929020240800201129301021a0084004500120010880092000ca45008200009000a04348021028020044100800044200044b00020808120005a0084102922c00010024910002922000484014c30c80180c00000810822090010102520400404886010900002010024806010484180404000102d041008a00060005a0130480000800884404410816502102004810080d120045948248140101221900100848308205044800000008861a0090116400580024c821020109040a04921100008204200a20025029020000808149205060908028928008040804048109221001b4ca0100120880000816910000c060000100108120064000141020100001848020800300a04100008800008200204200020105840a0c041024004a2020080112800404500c029144009864200340069301260108800109205004004008128120a00b0006100130006020c140104008a0030082084410d00000022912002000414084084402820000030004112080130022102122080420422182c201040b40248940008a0510804902c001220000309044000000300240800025261800820004020244100320141304a0090020112800402034430100020980030084800010522420c800041020824348020821208041848100048000061800101809000840904829008128060000200044021825008148924204860800300069100004044261044301004948000801324000900140800120844100a08108020040a0800806020800420c028824101a0080000802410924484c240020300041000b0810d30500080000802022824504004092020100100084190000420030492016000d80100000900812884014c201801125064800020009020861000120041200a45840a4110830800000090106422d00034084984030102024400804002882084016082500c22110000094d024220000048040208800304a4100112180000484016022120010402812400d845a0820010802926080004080c109025808308008205a6090032114000420084080180c00c02004010090120822004484104c20c040a40b20005000240104020061124005000160809205824b08008820000001b4020800d22882100c209000020800100941068104220a0422014810086000892004d12004404004014400002180002084022c200a04040925300000808909000029004040849808300260844100061000800040120025201201008a0010c125201808020040108840844048804028001200140840020a0420814114c10c801048029005029264048a0186400404180004884510120010436096002084014082800022082004824810400182400490010c00426100802902802020080490180400520100806804502484400806010110c00420004090032904024000016100900510c000044001a6504002900800102020082002922400410834094012082190004902832484400400002400586084090890100822020414980820c820200200140000a20b00000040229004940a2810520020110c101869104000200041821024840148300804028801300068128001240a44008004109a2084c24100032024014012804002084500010812110c00500004102400482120c80112002c224108900920001241200828001109840140241020101200000220000224800104060160128200a04a0910522906100004802000500124412084c20d004a00008045020004a0832000420000504082800900426030036100002c80100026182802504100494110122022104c12092020c02080802004d12004404080002800906084004014c02122130430014932c20024006882800804014894084000882100404106430826080c82106102980400084080800822004014804130402430020880120c801904240008320040048a08804008a2404c068120301a41004121040109a40004021804100201840b20800105801800209020220004000800020100001b0894804500182510002802800000584482012c00106404420000920006110880010100422590c04000032004094024880c10502100480102020400510812192800d20000420100400804000c02004112c00010812000c104041208040009104a05340021101021021048248164221021004001004104821844109104128a00240b2184400802500010080c204041b00320828308804004828908201000a04341140009204308020824001061208828100021020808901808229021100148804021004a0c148000220040004020004128800800340905004a2000086012400c801008101165008020808001869304200940a0884130124580c00804000c205240821028005020240308040021005340120944308044200b0112000804084c02106402800090086010100022020416000922884184080000810900030480014022000024406014400024480030102c001020108140028124200800200809200004a0c04094822080484424980510c02094c30804022480124094014030826084890902c100a0004800106010002014084804910006000036180010c804800a21001100840208841100205001204908124201021200128129100004808040005005045800800008124860100069840100840a4400910530482024020004420120120002002400920404890912502900400c94004502506400800890030120530000910022004410000080c20880110000910500480000884816830c021000021008121a00a4404084030c244948200000104820a0000890102020420084902002804190004880000c821240161920000a20a04021024008800044040008008241100940901120065100329000204a01000a0800d02580184490886422000000884014830c204044220149021224300261824105004808b28800000040000301120224041244028004021801240248004000a0030c10910c10d000808a00004001260944a0180d008061000928905020040a0014012030080124420090d220040944a08841028a0000890106000c00424010800102022424030180020506110806010c121025104108828104a00004a40124209860b0080810122c00524010900c204845000a0106400800434426086902124080884884002004100034086000c20114020110832480020c000921004020348068804009225a44900100020a4090896004c30902100012080420402080c001040220045b00801000109021a48001101004224004829800208805204220061000a20100a00041124040048a00049004064808068141300a05a00200920329800948101144024220100008008205041208021100108200308900044105201948028804120044a04001060120800a04a4982c008060040140040020a0114802804800502100c30004c000a2030830082822c220140008140225240804060940300200a40040821024860900900045008005148860824208000a00800005109800008821801128204008268109004804008309001208040b0022080912006120430812100c02000c801148104240244828104100a4404c82086532400400836080100500480c208168008240b00200004305040008a01824009020300908848200020a4082010100104014010004d20006504084800030080490014814022884014086000520400080490194422422034086004c00020584c001024021044148340021304040808340049021200004309900100a05100a0980c00d00130010806022000414c809820101a2400820812c109060200900001009061840068841304a4030000006820c005100a0110032500094c84082002c20410082800c10084104402002910120010c20104800802480002890512024400820812010c24180006802c300801a0424084420900424892900010084184032010c100224a4420102020402000834894402400190800802800020020402082122006194000182500500414c04094810086024420010510824094c00104020006084032004c200221004161009220005300821801200021104a4000002402420896800010524080010902910084020430082822100490800004902102080806886102880504080002430080194c000120220000240141148104220244101140108220b00820804305000948868001101024b0412910002800080026102400000020cb4880020582110400194420c041208328025029844200801801020000008b68048000a4010022180902c241a0006002010480090810116400000010c80110420020404820804402020420014182012102104884890030000520c22002902404484426892100980010020982002002114096912800d24120420910112180080416082930820110002090c201005a04060869204044a4404190002880090c00884000482114812992810002500c90104102100030432002422000100824810d221825808261028000a0094404900802082124004814102c825208101144100021a00000061008244804041841125041000b40001000a44000000920020a40200a0890c00d04124004006402802510080880020522484c32004410882024424004510004504002090420086500002114010820434406012822000010cb08844201a01204948840005805000809048021a0410092104820104404030890d12026030420190800ca0400002000032c04000080900402ca05048820064100a24840a0004800102024400102d005240000108844224040304060001000201300048908104061348308825229004048040820109a01808b0002802100480c22104010120084002884032120120014194830424084082080d304821008a0912402122004414114420d000a04b09008000024200860049120224108208805000840900308109200200b44848904021041804241064009a0010490180000024000000812c028004b4830100020c20504882010810524010c109001200800104a2082510982130014000020182100480812400d80104002016110880424490180402506400024804c30506080422010020c840844868109320040b0004106120d00000002804c10020004802910402804490030182402c261008840040004a25a0c328901028804244228001029040804b4182420c00004004114430086000490110c02822420494182032026004020014c001a25100200069024000240821901129800b0014904100182430802994820582580002902802106420406006010922590030090422120000010110810c00080480180420d80104014890100480424016102c008a2000000002d100200a4c10002512c245000a6804d10180010c24104812000490022900402086130c208900221200040948824209240000808068108220b00300805001060040120149020061208041121208801a04a49804104020300240041004a0000c94102810102000c820120001064008a0104122c00094002010802122410c34010112404484020110420c841240909900200205000968800100820248220045101200a40a0104c009044840268905305241304328028120204044a01909000060004308960000021108060104001061848209005100a0404896006022100014014894c125065a0002980802404090006000430c02004c00882500c200048008800101a4120c00102410000404034102930104090092004d00480430c06084822080480400992c325820048900024020a01000828840108244844901021100a20a0016182100902490882004d10100020822816020804530484080900c80100c801141220204204908148209825808028100000064a44041804024225008360000225221000241909004a4084080802c020021940840161008201148020848205020200209124100044100801005024221008a00140324041304008820000800144240120308040a08b49124209025048829020008261244a0800d12082024896004000c264000b40948205a21900208008104040804001820124840b04201001009a20244041020104845a0c329108021804808120024320000940148804304a2190420116032000034026100420182024880082420c02400014116c104020000a0106902906030494106502124080804880402084510c02814102424184082010820c000b0c308960009a05348100008104a4580012016800122004012100d109225008120801300045b0806014110880584480880000c020304b4106102080400c101048001064208300160001840144a0086922500084022080c100804a0834092920804414026102c12182084480180122180120880814c104221848020000009204904861001209264848b6810532000020422080910824134006012030080004ca0102402880120410006c100021004000129020224104821044200200800940008301a04208029149020a0114082080d20c020b00a4904420802434c00882030d800200329060109864108041061004064008308809001821800140860328041004209925009041808b48044224a0130000804400d064044008121120200248b2100930100494806094400106410010014120800530082980c105000248900840024a00340929000209821204020009028064800b40000304044940b6800800484030400814920ca01000048925024821b4000014520d821048060844204040a00921141020844a0c20184910c265008908049020821908121128220040a00040825109000944301105220205144929128101020a04b2000c001a64a0404084020c245148300801205804208001900204200a04a40001005840900a01860005000308960168100860044220164009860b4c200809120240840808108104224908029060204001940a0900110882180014914500482520004092800d805244820165128000208260844201205008848804124a01308248809304244944809028228841a00140900208a2430c101120001a24004b2800c009a0014012184832502484014004d224825800041060308a0080082802910006004404990500520410484080c008a41044829140020200b0c201068025061840100109120221800241901324240004221008129060140149045024a20044001808304205a00b00044008204b0886080d12500410082894432004530432006000c000240221901205041904a0910520c02520c00886020906520810000512084090496006c321240900268144021a0080c120941220a40a4024100110982034c001904229000240160864305005008929049128a24048340860221005848820001205065000308908008240b40a4012c30804114810012422c821204009808001060a44120169020824800a00068205205148a00940205064a0c32892110ca0190080900800806030830810002522134090804400c824004208141120a4494c300025101064808b4010c301800a0426184832020104402990d008800108a0180120022124c84892430426484022916002104430882184902522014012000810500480c329941224845000268024229021b4c04000422920014c160164009a41a4492000502102480c82002d008221140900049304a0110406194902c244b04240824200040a0cb4004402980410484996020124404830016902180494806082402122184000890c32186190800806812c041304809801325820040141965008a0434086012810c80124422902c101244a4086106132c24110036880802406030c141949300041b0022890520d00080c200941208a0510c001928104224844029128101a60840a2184d12d24584082880c100265108040029104a04904a69025320060a48b0116022500100886980c10d82420430916912006030092086d204044108348049221821a0034802132ca05144a4110412d841344b4084022480004c169960108264a0892110c009224b4026184c328244940928845005a05a04361821028a45244221128325841a4c90992120182514416894c308a25244b0902d021a6490cb4106c325261940b6894d325a65b7
 
-def initialHundredThousandTrialPrimes : List Nat :=
+def qK : List Nat :=
   smallPrimes.filter (fun p => decide (p ≤ 390))
 
 theorem initialHundredThousandTrialPrimes_prime (p : Nat)
-    (hp : p ∈ initialHundredThousandTrialPrimes) : p.Prime :=
-  (smallPrimes_prime p (List.mem_filter.mp hp).1).1
+    (hp : p ∈ qK) : p.Prime :=
+  (qr p (List.mem_filter.mp hp).1).1
 
 theorem initialHundredThousandTrialPrimes_odd (p : Nat)
-    (hp : p ∈ initialHundredThousandTrialPrimes) : p % 2 = 1 :=
+    (hp : p ∈ qK) : p % 2 = 1 :=
   smallPrimes_odd p (List.mem_filter.mp hp).1
 
 theorem initialHundredThousandTrialPrimes_complete (p : Nat) (hp : p.Prime)
-    (hB : p ≤ 390) (h2 : p ≠ 2) : p ∈ initialHundredThousandTrialPrimes := by
+    (hB : p ≤ 390) (h2 : p ≠ 2) : p ∈ qK                                := by
   exact List.mem_filter.mpr
-    ⟨smallPrimes_complete p hp (hB.trans (by decide)) h2, decide_eq_true hB⟩
+    ⟨qs                   p hp (hB.trans (by decide)) h2, decide_eq_true hB⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
 theorem initialHundredThousandBoard_eq :
-    initialHundredThousandBits =
-      restoredInitialBoard
-        (primeBoardTable (sieveTable initialHundredThousandTrialPrimes 75000) 3 75000)
-        75000 initialHundredThousandTrialPrimes := by
+    qX =
+      qb
+        (ql (zM qK 75000) 3 75000)
+        75000 qK                                := by
   decide +kernel
 
-theorem initialHundredThousandBits_sound : PrimeTableSound 3 initialHundredThousandBits := by
+theorem initialHundredThousandBits_sound : qa              3 qX                         := by
   have hsieve : ∀ i : Nat,
-      (primeBoardTable (sieveTable initialHundredThousandTrialPrimes 75000) 3 75000).testBit i =
+      (ql (zM qK 75000) 3 75000).testBit i =
         true → (3 + 2 * i).Prime :=
-    primeBoardTable_sound (ps := initialHundredThousandTrialPrimes) (B := 390)
-      (entries_of_sieveTable_eq rfl) initialHundredThousandTrialPrimes_complete
+    zh (ps := qK) (B := 390)
+      (zU rfl) initialHundredThousandTrialPrimes_complete
       (by decide) (by decide) (by decide)
   intro i hbit
   rw [initialHundredThousandBoard_eq] at hbit
-  exact restoredInitialBoard_sound hsieve initialHundredThousandTrialPrimes_prime
+  exact zN hsieve initialHundredThousandTrialPrimes_prime
     initialHundredThousandTrialPrimes_odd i hbit
 
 /-- No extra witnesses are needed beyond the verified prefix. -/
-def initialHundredThousandExtraCode : Nat := 0
+def qu : Nat := 0
 
-def initialHundredThousandOddWitnesses : List Nat :=
-  tiledOddWitnesses 22500 368 ++
-    decodeWitnessGaps packedWitnessLookup 2048 initialHundredThousandExtraCode 499
+def qO : List Nat :=
+  zc 22500 368 ++
+    qY qT 2048 qu 499
 
-def initialHundredThousandEvenWitnesses : List Nat := 2 :: initialHundredThousandOddWitnesses
+def qZ : List Nat := 2 :: qO
 
-theorem initialHundredThousandOddWitnesses_good (p : Nat)
-    (hp : p ∈ initialHundredThousandOddWitnesses) : p.Prime ∧ p % 2 = 1 ∧ p ≤ 22500 := by
+theorem qi (p : Nat)
+    (hp : p ∈ qO                                ) : p.Prime ∧ p % 2 = 1 ∧ p ≤ 22500 := by
   obtain hp | hp := List.mem_append.mp hp
-  · exact tiledOddWitnesses_spec hp
-  · exact decodeWitnessGaps_spec
+  · exact zb hp
+  · exact zg
       (P := fun q => q.Prime ∧ q % 2 = 1 ∧ q ≤ 22500)
-      packedWitnessLookup_good 2048 initialHundredThousandExtraCode 499 p hp
+      zT 2048 qu 499 p hp
 
-theorem initialHundredThousandOddWitnesses_prime (p : Nat)
-    (hp : p ∈ initialHundredThousandOddWitnesses) : p.Prime :=
-  (initialHundredThousandOddWitnesses_good p hp).1
+theorem qh (p : Nat)
+    (hp : p ∈ qO) : p.Prime :=
+  (qi p hp).1
 
 theorem initialHundredThousandOddWitnesses_odd (p : Nat)
-    (hp : p ∈ initialHundredThousandOddWitnesses) : p % 2 = 1 :=
-  (initialHundredThousandOddWitnesses_good p hp).2.1
+    (hp : p ∈ qO) : p % 2 = 1 :=
+  (qi p hp).2.1
 
 theorem initialHundredThousandEvenWitnesses_prime (p : Nat)
-    (hp : p ∈ initialHundredThousandEvenWitnesses) : p.Prime := by
+    (hp : p ∈ qZ                                 ) : p.Prime := by
   obtain rfl | hp := List.mem_cons.mp hp
   · exact Nat.prime_two
-  · exact initialHundredThousandOddWitnesses_prime p hp
+  · exact qh p hp
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
 theorem initialHundredThousandOddCoverage_checked :
-    initialOddCoverage initialHundredThousandBits initialHundredThousandOddWitnesses &&& lowMask 50000 =
+    zX qX qO &&& lowMask 50000 =
       lowMask 50000 := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
 theorem initialHundredThousandEvenCoverage_checked :
-    initialEvenCoverage initialHundredThousandBits initialHundredThousandEvenWitnesses &&& lowMask 50000 =
+    zR qX qZ &&& lowMask 50000 =
       lowMask 50000 := by
   decide +kernel
 
@@ -1653,13 +1653,13 @@ end P8Certificate
 namespace P8Certificate
 
 /-- The compact initial certificate supplies the exact upstream conclusion through 100000. -/
-theorem positive_through_100000 (n : ℕ) (hlo : 6 < n) (hhi : n ≤ 100000) :
+theorem zY (n : ℕ) (hlo : 6 < n) (hhi : n ≤ 100000) :
     0 < OeisA261627.a n := by
   exact positive_initial_interval_of_coverage
-    (bits := initialHundredThousandBits) (width := 50000)
-    (oddPrimes := initialHundredThousandOddWitnesses)
-    (evenPrimes := initialHundredThousandEvenWitnesses)
-    initialHundredThousandBits_sound initialHundredThousandOddWitnesses_prime
+    (bits := qX) (width := 50000)
+    (oddPrimes := qO)
+    (evenPrimes := qZ)
+    initialHundredThousandBits_sound qh
     initialHundredThousandOddWitnesses_odd initialHundredThousandEvenWitnesses_prime
     initialHundredThousandOddCoverage_checked initialHundredThousandEvenCoverage_checked hlo
     (by omega)
@@ -1674,11 +1674,11 @@ open P8Certificate
 
 def wheelResidues : List Nat := [1, 7, 11, 13, 17, 19, 23, 29]
 
-def rowWidth : Nat := 33334000
+def qW : Nat := 33334000
 
 def rowBase (r : Nat) : Nat := 30000 + r
 
-def wheelTrialPrimes : List Nat := smallPrimes.filter (fun p => decide (5 < p))
+def qJ : List Nat := smallPrimes.filter (fun p => decide (5 < p))
 
 theorem mem_wheelResidues_iff (r : Nat) :
     r ∈ wheelResidues ↔ r < 30 ∧ r % 2 ≠ 0 ∧ r % 3 ≠ 0 ∧ r % 5 ≠ 0 := by
@@ -1719,7 +1719,7 @@ theorem prime_mod_mem_wheelResidues {p : Nat} (hp : p.Prime) (hgt : 5 < p) :
   omega
 
 /-- The coefficients make `coefficient*p+1` divisible by thirty. -/
-def inverseCoeff30 : Nat → Nat
+def qp : Nat → Nat
   | 1 => 29
   | 7 => 17
   | 11 => 19
@@ -1730,38 +1730,38 @@ def inverseCoeff30 : Nat → Nat
   | 29 => 1
   | _ => 0
 
-def inverse30 (p : Nat) : Nat := (inverseCoeff30 (p % 30) * p + 1) / 30
+def inverse30 (p : Nat) : Nat := (qp (p % 30) * p + 1) / 30
 
 theorem inverseCoeff30_checked :
-    wheelResidues.all (fun r => decide ((inverseCoeff30 r * r + 1) % 30 = 0)) = true := by
+    wheelResidues.all (fun r => decide ((qp             r * r + 1) % 30 = 0)) = true := by
   decide +kernel
 
 theorem inverse30_correct {p : Nat} (hp : p.Prime) (hgt : 5 < p) :
     (30 * inverse30 p) % p = 1 := by
   have hr := prime_mod_mem_wheelResidues hp hgt
-  have hc : (inverseCoeff30 (p % 30) * (p % 30) + 1) % 30 = 0 :=
+  have hc : (qp (p % 30) * (p % 30) + 1) % 30 = 0 :=
     of_decide_eq_true (List.all_eq_true.mp inverseCoeff30_checked (p % 30) hr)
-  have hdiv : 30 ∣ inverseCoeff30 (p % 30) * p + 1 := by
+  have hdiv : 30 ∣ qp             (p % 30) * p + 1 := by
     apply Nat.dvd_of_mod_eq_zero
     simpa only [Nat.add_mod, Nat.mul_mod, Nat.mod_mod] using hc
-  have heq : 30 * inverse30 p = inverseCoeff30 (p % 30) * p + 1 := by
+  have heq : 30 * inverse30 p = qp             (p % 30) * p + 1 := by
     exact Nat.mul_div_cancel' hdiv
   rw [heq]
   simp only [Nat.add_mod, Nat.mul_mod, Nat.mod_self, Nat.mul_zero, Nat.zero_mod,
     Nat.zero_add, Nat.mod_eq_of_lt (by omega : 1 < p)]
 
-theorem wheelTrialPrimes_prime (p : Nat) (hp : p ∈ wheelTrialPrimes) :
+theorem wheelTrialPrimes_prime (p : Nat) (hp : p ∈ qJ) :
     p.Prime ∧ 5 < p ∧ p ≤ 32768 := by
   obtain ⟨hsmall, hgt⟩ := List.mem_filter.mp hp
-  exact ⟨(smallPrimes_prime p hsmall).1, of_decide_eq_true hgt,
-    (smallPrimes_shape p hsmall).2.2⟩
+  exact ⟨(qr p hsmall).1, of_decide_eq_true hgt,
+    (qq p hsmall).2.2⟩
 
 theorem prime_le_five_checked :
     (List.range 6).all (fun p => decide (p.Prime → p ∣ 30)) = true := by
   decide +kernel
 
-theorem wheelTrialPrimes_complete (p : Nat) (hp : p.Prime)
-    (hB : p ≤ 32768) (h30 : ¬ p ∣ 30) : p ∈ wheelTrialPrimes := by
+theorem zP (p : Nat) (hp : p.Prime)
+    (hB : p ≤ 32768) (h30 : ¬ p ∣ 30) : p ∈ qJ               := by
   have hgt : 5 < p := by
     by_contra h
     have hm : p ∈ List.range 6 := List.mem_range.mpr (by omega)
@@ -1769,17 +1769,17 @@ theorem wheelTrialPrimes_complete (p : Nat) (hp : p.Prime)
       of_decide_eq_true (List.all_eq_true.mp prime_le_five_checked p hm)
     exact h30 (hc hp)
   apply List.mem_filter.mpr
-  exact ⟨smallPrimes_complete p hp hB (by omega), decide_eq_true hgt⟩
+  exact ⟨qs                   p hp hB (by omega), decide_eq_true hgt⟩
 
 theorem rowArithmetic_checked :
     wheelResidues.all (fun r => decide
       (Nat.gcd (rowBase r) 30 = 1 ∧ 2 ≤ rowBase r ∧
-        rowBase r + 30 * rowWidth ≤ (32768 + 1) ^ 2)) = true := by
+        rowBase r + 30 * qW       ≤ (32768 + 1) ^ 2)) = true := by
   decide +kernel
 
 theorem rowArithmetic (r : Nat) (hr : r ∈ wheelResidues) :
     Nat.gcd (rowBase r) 30 = 1 ∧ 2 ≤ rowBase r ∧
-      rowBase r + 30 * rowWidth ≤ (32768 + 1) ^ 2 :=
+      rowBase r + 30 * qW ≤ (32768 + 1) ^ 2 :=
   of_decide_eq_true (List.all_eq_true.mp rowArithmetic_checked r hr)
 
 /-- The explicit recursor matches the fastest checked exact-count mask implementation. -/
@@ -1805,40 +1805,40 @@ theorem geoFast_eq (p fuel k : Nat) : geoFast p fuel k = geo p fuel k := by
     rw [ih]
 
 /-- All eight row strikes use the same precomputed mask argument `g`. -/
-def wheelCheck (rows : Nat → Nat) (p inverse g : Nat) : Nat :=
+def qt (rows : Nat → Nat) (p inverse g : Nat) : Nat :=
   Nat.lor
     (Nat.lor
       (Nat.lor
-        (Nat.land (rows 1) (Nat.shiftLeft g (linearStrikeOffset 30001 p inverse)))
-        (Nat.land (rows 7) (Nat.shiftLeft g (linearStrikeOffset 30007 p inverse))))
+        (Nat.land (rows 1) (Nat.shiftLeft g (qF 30001 p inverse)))
+        (Nat.land (rows 7) (Nat.shiftLeft g (qF 30007 p inverse))))
       (Nat.lor
-        (Nat.land (rows 11) (Nat.shiftLeft g (linearStrikeOffset 30011 p inverse)))
-        (Nat.land (rows 13) (Nat.shiftLeft g (linearStrikeOffset 30013 p inverse)))))
+        (Nat.land (rows 11) (Nat.shiftLeft g (qF 30011 p inverse)))
+        (Nat.land (rows 13) (Nat.shiftLeft g (qF 30013 p inverse)))))
     (Nat.lor
       (Nat.lor
-        (Nat.land (rows 17) (Nat.shiftLeft g (linearStrikeOffset 30017 p inverse)))
-        (Nat.land (rows 19) (Nat.shiftLeft g (linearStrikeOffset 30019 p inverse))))
+        (Nat.land (rows 17) (Nat.shiftLeft g (qF 30017 p inverse)))
+        (Nat.land (rows 19) (Nat.shiftLeft g (qF 30019 p inverse))))
       (Nat.lor
-        (Nat.land (rows 23) (Nat.shiftLeft g (linearStrikeOffset 30023 p inverse)))
-        (Nat.land (rows 29) (Nat.shiftLeft g (linearStrikeOffset 30029 p inverse)))))
+        (Nat.land (rows 23) (Nat.shiftLeft g (qF 30023 p inverse)))
+        (Nat.land (rows 29) (Nat.shiftLeft g (qF 30029 p inverse)))))
 
-theorem wheelCheck_eq_zero_iff (rows : Nat → Nat) (p inverse g : Nat) :
-    wheelCheck rows p inverse g = 0 ↔
-      ∀ r ∈ wheelResidues, rows r &&& (g <<< linearStrikeOffset (rowBase r) p inverse) = 0 := by
-  simp [wheelCheck, wheelResidues, rowBase, Nat.or_eq_zero_iff, and_assoc]
+theorem za (rows : Nat → Nat) (p inverse g : Nat) :
+    qt rows p inverse g = 0 ↔
+      ∀ r ∈ wheelResidues, rows r &&& (g <<< qF                 (rowBase r) p inverse) = 0 := by
+  simp [qt, wheelResidues, rowBase, Nat.or_eq_zero_iff, and_assoc]
 
 def primeCheck (rows : Nat → Nat) (p : Nat) : Bool :=
-  wheelCheck rows p (inverse30 p) (geoFast p 30 (rowWidth / p + 1)) == 0
+  qt rows p (inverse30 p) (geoFast p 30 (qW / p + 1)) == 0
 
-def rowsBoundCheck (rows : Nat → Nat) : Bool :=
-  wheelResidues.all (fun r => rows r >>> rowWidth == 0)
+def qo (rows : Nat → Nat) : Bool :=
+  wheelResidues.all (fun r => rows r >>> qW == 0)
 
-theorem rowsBoundCheck_sound {rows : Nat → Nat} (h : rowsBoundCheck rows = true)
-    (r : Nat) (hr : r ∈ wheelResidues) : rows r >>> rowWidth = 0 := by
+theorem zo {rows : Nat → Nat} (h : qo rows = true)
+    (r : Nat) (hr : r ∈ wheelResidues) : rows r >>> qW       = 0 := by
   have hb := List.all_eq_true.mp h r hr
   simpa only [beq_iff_eq] using hb
 
-theorem bit_lt_of_shiftRight_eq_zero {bits width i : Nat}
+theorem zH {bits width i : Nat}
     (hzero : bits >>> width = 0) (hbit : bits.testBit i = true) : i < width := by
   by_contra h
   have hge : width ≤ i := by omega
@@ -1849,44 +1849,44 @@ theorem bit_lt_of_shiftRight_eq_zero {bits width i : Nat}
   simp at hb
 
 theorem cropped_rows_sound_of_checks {rows : Nat → Nat}
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCheck rows p (inverse30 p) (geoFast p 30 (rowWidth / p + 1)) = 0)
+    (hchecks : ∀ p ∈ qJ,
+      qt rows p (inverse30 p) (geoFast p 30 (qW / p + 1)) = 0)
     (r : Nat) (hr : r ∈ wheelResidues) (i : Nat)
-    (hbit : (rows r &&& lowMask rowWidth).testBit i = true) :
+    (hbit : (rows r &&& lowMask qW).testBit i = true) :
     (rowBase r + 30 * i).Prime := by
   obtain ⟨hcoprime, hbase, hbound⟩ := rowArithmetic r hr
-  apply linear_primeBoard_sound (ps := wheelTrialPrimes) (B := 32768)
+  apply zZ (ps := qJ) (B := 32768)
     (inverse := inverse30) (fuel := 30) hcoprime ?_ ?_ ?_
-    wheelTrialPrimes_complete hbase (by decide) hbound i hbit
+    zP                        hbase (by decide) hbound i hbit
   · intro p hp
     have hg := wheelTrialPrimes_prime p hp
     exact inverse30_correct hg.1 hg.2.1
   · intro p _
-    have hdiv := Nat.div_le_self rowWidth p
-    have hW : rowWidth + 1 < 2 ^ 30 := by decide +kernel
+    have hdiv := Nat.div_le_self qW p
+    have hW : qW       + 1 < 2 ^ 30 := by decide +kernel
     omega
   · intro p hp
-    have hc := (wheelCheck_eq_zero_iff rows p (inverse30 p)
-      (geoFast p 30 (rowWidth / p + 1))).mp (hchecks p hp) r hr
+    have hc := (za rows p (inverse30 p)
+      (geoFast p 30 (qW / p + 1))).mp (hchecks p hp) r hr
     rw [geoFast_eq] at hc
     exact hc
 
-theorem rows_sound_of_checks {rows : Nat → Nat}
-    (hbound : rowsBoundCheck rows = true)
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCheck rows p (inverse30 p) (geoFast p 30 (rowWidth / p + 1)) = 0)
+theorem zn {rows : Nat → Nat}
+    (hbound : qo rows = true)
+    (hchecks : ∀ p ∈ qJ,
+      qt rows p (inverse30 p) (geoFast p 30 (qW / p + 1)) = 0)
     (r : Nat) (hr : r ∈ wheelResidues) (i : Nat)
     (hbit : (rows r).testBit i = true) : (30000 + r + 30 * i).Prime := by
-  have hi := bit_lt_of_shiftRight_eq_zero (rowsBoundCheck_sound hbound r hr) hbit
+  have hi := zH (zo hbound r hr) hbit
   exact cropped_rows_sound_of_checks hchecks r hr i
-    ((testBit_masked_iff (rows r) rowWidth i).mpr ⟨hbit, hi⟩)
+    ((qN (rows r) qW i).mpr ⟨hbit, hi⟩)
 
 theorem rows_sound_of_boolean_checks {rows : Nat → Nat}
-    (hbound : rowsBoundCheck rows = true)
-    (hchecks : ∀ p ∈ wheelTrialPrimes, primeCheck rows p = true)
+    (hbound : qo rows = true)
+    (hchecks : ∀ p ∈ qJ, primeCheck rows p = true)
     (r : Nat) (hr : r ∈ wheelResidues) (i : Nat)
     (hbit : (rows r).testBit i = true) : (30000 + r + 30 * i).Prime := by
-  apply rows_sound_of_checks hbound ?_ r hr i hbit
+  apply zn hbound ?_ r hr i hbit
   intro p hp
   have hc := hchecks p hp
   simpa only [primeCheck, beq_iff_eq] using hc
@@ -1906,88 +1906,88 @@ theorem selectRows_zero (b1 b7 b11 b13 b17 b19 b23 b29 r : Nat)
 
 theorem all_rows_sound_of_checks {rows : Nat → Nat}
     (hzero : ∀ r, r ∉ wheelResidues → rows r = 0)
-    (hbound : rowsBoundCheck rows = true)
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCheck rows p (inverse30 p) (geoFast p 30 (rowWidth / p + 1)) = 0) :
+    (hbound : qo rows = true)
+    (hchecks : ∀ p ∈ qJ,
+      qt rows p (inverse30 p) (geoFast p 30 (qW / p + 1)) = 0) :
     ∀ r i : Nat, (rows r).testBit i = true → (30000 + r + 30 * i).Prime := by
   intro r i hbit
   by_cases hr : r ∈ wheelResidues
-  · exact rows_sound_of_checks hbound hchecks r hr i hbit
+  · exact zn hbound hchecks r hr i hbit
   · rw [hzero r hr] at hbit
     simp at hbit
 
 theorem selected_rows_sound (b1 b7 b11 b13 b17 b19 b23 b29 : Nat)
-    (hbound : rowsBoundCheck (selectRows b1 b7 b11 b13 b17 b19 b23 b29) = true)
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCheck (selectRows b1 b7 b11 b13 b17 b19 b23 b29) p (inverse30 p)
-        (geoFast p 30 (rowWidth / p + 1)) = 0) :
+    (hbound : qo (selectRows b1 b7 b11 b13 b17 b19 b23 b29) = true)
+    (hchecks : ∀ p ∈ qJ,
+      qt (selectRows b1 b7 b11 b13 b17 b19 b23 b29) p (inverse30 p)
+        (geoFast p 30 (qW / p + 1)) = 0) :
     ∀ r i : Nat, (selectRows b1 b7 b11 b13 b17 b19 b23 b29 r).testBit i = true →
       (30000 + r + 30 * i).Prime := by
   exact all_rows_sound_of_checks
     (selectRows_zero b1 b7 b11 b13 b17 b19 b23 b29) hbound hchecks
 
 /-- The implementation can certify its own inverse as part of each prime check. -/
-def wheelCertificateCheck (rows : Nat → Nat) (p inverse g : Nat) : Bool :=
-  ((30 * inverse) % p == 1) && (wheelCheck rows p inverse g == 0)
+def qf (rows : Nat → Nat) (p inverse g : Nat) : Bool :=
+  ((30 * inverse) % p == 1) && (qt rows p inverse g == 0)
 
-theorem wheelCertificateCheck_sound {rows : Nat → Nat} {p inverse g : Nat}
-    (h : wheelCertificateCheck rows p inverse g = true) :
-    (30 * inverse) % p = 1 ∧ wheelCheck rows p inverse g = 0 := by
-  simpa only [wheelCertificateCheck, Bool.and_eq_true, beq_iff_eq] using h
+theorem zJ {rows : Nat → Nat} {p inverse g : Nat}
+    (h : qf rows p inverse g = true) :
+    (30 * inverse) % p = 1 ∧ qt         rows p inverse g = 0 := by
+  simpa only [qf, Bool.and_eq_true, beq_iff_eq] using h
 
 theorem cropped_rows_sound_from_certificates
     {rows inverse masks : Nat → Nat}
-    (hmasks : ∀ p ∈ wheelTrialPrimes, masks p = geo p 30 (rowWidth / p + 1))
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCertificateCheck rows p (inverse p) (masks p) = true)
+    (hmasks : ∀ p ∈ qJ, masks p = geo p 30 (qW / p + 1))
+    (hchecks : ∀ p ∈ qJ,
+      qf rows p (inverse p) (masks p) = true)
     (r : Nat) (hr : r ∈ wheelResidues) (i : Nat)
-    (hbit : (rows r &&& lowMask rowWidth).testBit i = true) :
+    (hbit : (rows r &&& lowMask qW).testBit i = true) :
     (rowBase r + 30 * i).Prime := by
   obtain ⟨hcoprime, hbase, hbound⟩ := rowArithmetic r hr
-  apply linear_primeBoard_sound (ps := wheelTrialPrimes) (B := 32768)
+  apply zZ (ps := qJ) (B := 32768)
     (inverse := inverse) (fuel := 30) hcoprime ?_ ?_ ?_
-    wheelTrialPrimes_complete hbase (by decide) hbound i hbit
+    zP                        hbase (by decide) hbound i hbit
   · intro p hp
-    exact (wheelCertificateCheck_sound (hchecks p hp)).1
+    exact (zJ (hchecks p hp)).1
   · intro p _
-    have hdiv := Nat.div_le_self rowWidth p
-    have hW : rowWidth + 1 < 2 ^ 30 := by decide +kernel
+    have hdiv := Nat.div_le_self qW p
+    have hW : qW       + 1 < 2 ^ 30 := by decide +kernel
     omega
   · intro p hp
-    have hc := (wheelCheck_eq_zero_iff rows p (inverse p) (masks p)).mp
-      (wheelCertificateCheck_sound (hchecks p hp)).2 r hr
+    have hc := (za rows p (inverse p) (masks p)).mp
+      (zJ (hchecks p hp)).2 r hr
     rw [hmasks p hp] at hc
     exact hc
 
 theorem rows_sound_from_certificates
     {rows inverse masks : Nat → Nat}
     (hzero : ∀ r, r ∉ wheelResidues → rows r = 0)
-    (hbound : rowsBoundCheck rows = true)
-    (hmasks : ∀ p ∈ wheelTrialPrimes, masks p = geo p 30 (rowWidth / p + 1))
-    (hchecks : ∀ p ∈ wheelTrialPrimes,
-      wheelCertificateCheck rows p (inverse p) (masks p) = true) :
+    (hbound : qo rows = true)
+    (hmasks : ∀ p ∈ qJ, masks p = geo p 30 (qW / p + 1))
+    (hchecks : ∀ p ∈ qJ,
+      qf rows p (inverse p) (masks p) = true) :
     ∀ r i : Nat, (rows r).testBit i = true → (30000 + r + 30 * i).Prime := by
   intro r i hbit
   by_cases hr : r ∈ wheelResidues
-  · have hi := bit_lt_of_shiftRight_eq_zero (rowsBoundCheck_sound hbound r hr) hbit
+  · have hi := zH (zo hbound r hr) hbit
     exact cropped_rows_sound_from_certificates hmasks hchecks r hr i
-      ((testBit_masked_iff (rows r) rowWidth i).mpr ⟨hbit, hi⟩)
+      ((qN (rows r) qW i).mpr ⟨hbit, hi⟩)
   · rw [hzero r hr] at hbit
     simp at hbit
 
 /-- Batching keeps each kernel check small and avoids thousands of source declarations. -/
-def CertifiedBatch (check : Nat → Bool) : Type :=
+def qD (check : Nat → Bool) : Type :=
   { primes : List Nat // primes.all check = true }
 
-def certifiedPrimes {check : Nat → Bool} (batches : List (CertifiedBatch check)) : List Nat :=
+def zs {check : Nat → Bool} (batches : List (qD check)) : List Nat :=
   batches.flatMap (fun batch => batch.1)
 
 theorem certifiedBatches_all {check : Nat → Bool}
-    (batches : List (CertifiedBatch check))
-    (hcover : certifiedPrimes batches = wheelTrialPrimes) :
-    ∀ p ∈ wheelTrialPrimes, check p = true := by
+    (batches : List (qD check))
+    (hcover : zs batches = qJ) :
+    ∀ p ∈ qJ              , check p = true := by
   intro p hp
-  have hp' : p ∈ certifiedPrimes batches := by rw [hcover]; exact hp
+  have hp' : p ∈ zs              batches := by rw [hcover]; exact hp
   obtain ⟨batch, _hbatch, hmem⟩ := List.mem_flatMap.mp hp'
   exact List.all_eq_true.mp batch.2 p hmem
 
@@ -2000,19 +2000,19 @@ end P8WheelMath
 namespace P8Certificate
 
 /-- Every occupied row position represents a prime; unused residue rows may be zero. -/
-def WheelRowsSound (base : ℕ) (rows : ℕ → ℕ) : Prop :=
+def qI (base : ℕ) (rows : ℕ → ℕ) : Prop :=
   ∀ r i : ℕ, (rows r).testBit i = true → (base + r + 30 * i).Prime
 
 /-- A common finite window in every residue row. -/
-def cropWheelRows (rows : ℕ → ℕ) (start width : ℕ) : ℕ → ℕ :=
+def zj (rows : ℕ → ℕ) (start width : ℕ) : ℕ → ℕ :=
   fun r => (rows r >>> start) &&& lowMask width
 
-theorem cropWheelRows_sound {base start width : ℕ} {rows : ℕ → ℕ}
-    (hsound : WheelRowsSound base rows) :
-    WheelRowsSound (base + 30 * start) (cropWheelRows rows start width) := by
+theorem zu {base start width : ℕ} {rows : ℕ → ℕ}
+    (hsound : qI base rows) :
+    qI             (base + 30 * start) (zj            rows start width) := by
   intro r i hi
   have hb : (rows r >>> start).testBit i = true :=
-    ((testBit_masked_iff (rows r >>> start) width i).mp hi).1
+    ((qN (rows r >>> start) width i).mp hi).1
   rw [Nat.testBit_shiftRight] at hb
   have hp := hsound r (start + i) hb
   have hv : base + r + 30 * (start + i) = base + 30 * start + r + 30 * i := by
@@ -2022,46 +2022,46 @@ theorem cropWheelRows_sound {base start width : ℕ} {rows : ℕ → ℕ}
 
 /-- Local windows leave 1500 quotient positions on either side of the centres. -/
 def wheelBlockRows (rows : ℕ → ℕ) (origin qStart width : ℕ) : ℕ → ℕ :=
-  cropWheelRows rows (origin - 2500 + qStart) (width + 3000)
+  zj rows (origin - 2500 + qStart) (width + 3000)
 
 theorem wheelBlockRows_sound {rows : ℕ → ℕ} {origin qStart width : ℕ}
-    (hsound : WheelRowsSound 30000 rows) :
-    WheelRowsSound (30000 + 30 * (origin - 2500 + qStart)) (wheelBlockRows rows origin qStart width) :=
-  cropWheelRows_sound hsound
+    (hsound : qI 30000 rows) :
+    qI (30000 + 30 * (origin - 2500 + qStart)) (wheelBlockRows rows origin qStart width) :=
+  zu hsound
 
 /-- Centre index `i` in class `t` of a block starting at quotient `qStart`. -/
-def wheelCentre (origin qStart i t : ℕ) : ℕ := 30 * (origin + qStart + i) + t
+def qQ (origin qStart i t : ℕ) : ℕ := 30 * (origin + qStart + i) + t
 
 /-- The exact displacement used by the upstream sequence. -/
-def wheelDelta (t p : ℕ) : ℕ := p * (if t % 2 = 1 then 1 else 2) - 1
+def zW (t p : ℕ) : ℕ := p * (if t % 2 = 1 then 1 else 2) - 1
 
-theorem wheelDelta_le {t p : ℕ} (hp : p ≤ 22500) : wheelDelta t p ≤ 45000 := by
-  unfold wheelDelta
+theorem wheelDelta_le {t p : ℕ} (hp : p ≤ 22500) : zW         t p ≤ 45000 := by
+  unfold zW
   split <;> omega
 
 theorem wheelCentre_parity (origin qStart i t : ℕ) :
-    wheelCentre origin qStart i t % 2 = t % 2 := by
-  unfold wheelCentre
+    qQ          origin qStart i t % 2 = t % 2 := by
+  unfold qQ
   omega
 
 theorem wheel_left_geometry (origin qStart i t k : ℕ)
     (horigin : 2500 ≤ origin) (hk : k ≤ 45000) :
-    wheelCentre origin qStart i t - k =
+    qQ origin qStart i t - k =
       (30000 + 30 * (origin - 2500 + qStart)) + (t + 45000 - k) % 30 +
         30 * ((t + 45000 - k) / 30 + i) := by
-  unfold wheelCentre
+  unfold qQ
   omega
 
 theorem wheel_right_geometry (origin qStart i t k : ℕ) (horigin : 2500 ≤ origin) :
-    wheelCentre origin qStart i t + k =
+    qQ origin qStart i t + k =
       (30000 + 30 * (origin - 2500 + qStart)) + (t + k) % 30 +
         30 * (1500 + (t + k) / 30 + i) := by
-  unfold wheelCentre
+  unfold qQ
   omega
 
 /-- The bit mask of one witness, evaluated on already cropped residue rows. -/
-def wheelPairMask (rows : ℕ → ℕ) (t p : ℕ) : ℕ :=
-  let k := wheelDelta t p
+def zS (rows : ℕ → ℕ) (t p : ℕ) : ℕ :=
+  let k := zW t p
   let sL := t + 45000 - k
   let sR := t + k
   (rows (sL % 30) >>> (sL / 30)) &&&
@@ -2069,65 +2069,65 @@ def wheelPairMask (rows : ℕ → ℕ) (t p : ℕ) : ℕ :=
 
 /-- Coverage by any finite list of prime witnesses. -/
 def wheelCoverage (rows : ℕ → ℕ) (t : ℕ) (ps : List ℕ) : ℕ :=
-  orMasks (wheelPairMask rows t) ps
+  orMasks (zS rows t) ps
 
-def wheelCoverageCheck (rows : ℕ → ℕ) (t width : ℕ) (ps : List ℕ) : Bool :=
+def qB (rows : ℕ → ℕ) (t width : ℕ) (ps : List ℕ) : Bool :=
   decide (wheelCoverage rows t ps &&& lowMask width = lowMask width)
 
 theorem wheel_positive_of_pair {rows : ℕ → ℕ} {origin qStart i t p : ℕ}
     (horigin : 2500 ≤ origin)
-    (hsound : WheelRowsSound (30000 + 30 * (origin - 2500 + qStart)) rows)
+    (hsound : qI (30000 + 30 * (origin - 2500 + qStart)) rows)
     (hp : p.Prime) (hpbound : p ≤ 22500)
-    (hpair : (wheelPairMask rows t p).testBit i = true) :
-    0 < OeisA261627.a (wheelCentre origin qStart i t) := by
-  dsimp only [wheelPairMask] at hpair
-  obtain ⟨hl, hr⟩ := (testBit_and_iff _ _ _).mp hpair
+    (hpair : (zS rows t p).testBit i = true) :
+    0 < OeisA261627.a (qQ          origin qStart i t) := by
+  dsimp only [zS] at hpair
+  obtain ⟨hl, hr⟩ := (zV _ _ _).mp hpair
   rw [Nat.testBit_shiftRight] at hl hr
-  have hstep : p * (if wheelCentre origin qStart i t % 2 = 1 then 1 else 2) - 1 =
-      wheelDelta t p := by
+  have hstep : p * (if qQ origin qStart i t % 2 = 1 then 1 else 2) - 1 =
+      zW         t p := by
     rw [wheelCentre_parity]
     rfl
-  apply positive_of_prime_pair (n := wheelCentre origin qStart i t) hp
-  · rw [hstep, wheel_left_geometry origin qStart i t (wheelDelta t p) horigin (wheelDelta_le hpbound)]
+  apply zB (n := qQ origin qStart i t) hp
+  · rw [hstep, wheel_left_geometry origin qStart i t (zW t p) horigin (wheelDelta_le hpbound)]
     exact hsound _ _ hl
-  · rw [hstep, wheel_right_geometry origin qStart i t (wheelDelta t p) horigin]
+  · rw [hstep, wheel_right_geometry origin qStart i t (zW t p) horigin]
     exact hsound _ _ hr
 
 theorem wheel_positive_of_coverage {rows : ℕ → ℕ} {origin qStart width i t : ℕ}
     {ps : List ℕ}
     (horigin : 2500 ≤ origin)
-    (hsound : WheelRowsSound (30000 + 30 * (origin - 2500 + qStart)) rows)
+    (hsound : qI (30000 + 30 * (origin - 2500 + qStart)) rows)
     (hprime : ∀ p ∈ ps, p.Prime) (hbound : ∀ p ∈ ps, p ≤ 22500)
     (hcover : wheelCoverage rows t ps &&& lowMask width = lowMask width)
-    (hi : i < width) : 0 < OeisA261627.a (wheelCentre origin qStart i t) := by
-  obtain ⟨p, hp, hpair⟩ := exists_mask_witness_of_cover
-    (f := wheelPairMask rows t) (ps := ps) hcover hi
+    (hi : i < width) : 0 < OeisA261627.a (qQ          origin qStart i t) := by
+  obtain ⟨p, hp, hpair⟩ := zG
+    (f := zS rows t) (ps := ps) hcover hi
   exact wheel_positive_of_pair horigin hsound (hprime p hp) (hbound p hp) hpair
 
 theorem wheel_positive_of_checked_coverage {rows : ℕ → ℕ} {origin qStart width i t : ℕ}
     {ps : List ℕ}
     (horigin : 2500 ≤ origin)
-    (hsound : WheelRowsSound (30000 + 30 * (origin - 2500 + qStart)) rows)
+    (hsound : qI (30000 + 30 * (origin - 2500 + qStart)) rows)
     (hprime : ∀ p ∈ ps, p.Prime) (hbound : ∀ p ∈ ps, p ≤ 22500)
-    (hcheck : wheelCoverageCheck rows t width ps = true) (hi : i < width) :
-    0 < OeisA261627.a (wheelCentre origin qStart i t) :=
+    (hcheck : qB rows t width ps = true) (hi : i < width) :
+    0 < OeisA261627.a (qQ origin qStart i t) :=
   wheel_positive_of_coverage horigin hsound hprime hbound (of_decide_eq_true hcheck) hi
 
 /-- Thirty classes together cover a finite range beyond any compatible checked prefix. -/
-theorem positive_through_of_wheel_classes {origin prefixBound upper count : ℕ}
+theorem qc {origin prefixBound upper count : ℕ}
     (horigin : 30 * origin ≤ prefixBound + 1)
     (hupper : upper < 30 * (origin + count))
     (hprefix : ∀ n : ℕ, 6 < n → n ≤ prefixBound → 0 < OeisA261627.a n)
     (hclasses : ∀ t : ℕ, t < 30 → ∀ q : ℕ, q < count →
-      0 < OeisA261627.a (wheelCentre origin 0 q t)) :
+      0 < OeisA261627.a (qQ origin 0 q t)) :
     ∀ n : ℕ, 6 < n → n ≤ upper → 0 < OeisA261627.a n := by
   intro n hn hnu
   by_cases hsmall : n ≤ prefixBound
   · exact hprefix n hn hsmall
   · have ht : n % 30 < 30 := Nat.mod_lt n (by decide)
     have hq : n / 30 - origin < count := by omega
-    have heq : n = wheelCentre origin 0 (n / 30 - origin) (n % 30) := by
-      unfold wheelCentre
+    have heq : n = qQ          origin 0 (n / 30 - origin) (n % 30) := by
+      unfold qQ
       omega
     rw [heq]
     exact hclasses (n % 30) ht (n / 30 - origin) hq
@@ -2136,17 +2136,17 @@ theorem positive_through_of_wheel_classes {origin prefixBound upper count : ℕ}
 theorem positive_through_billion_of_small_wheel_classes
     (hprefix : ∀ n : ℕ, 6 < n → n ≤ 100000 → 0 < OeisA261627.a n)
     (hclasses : ∀ t : ℕ, t < 30 → ∀ q : ℕ, q < 33330001 →
-      0 < OeisA261627.a (wheelCentre 3333 0 q t)) :
+      0 < OeisA261627.a (qQ 3333 0 q t)) :
     ∀ n : ℕ, 6 < n → n ≤ 1000000000 → 0 < OeisA261627.a n :=
-  positive_through_of_wheel_classes (by decide) (by decide) hprefix hclasses
+  qc                                (by decide) (by decide) hprefix hclasses
 
 /-- The previous two-million prefix is also compatible with this general assembly. -/
 theorem positive_through_billion_of_wheel_classes
     (hprefix : ∀ n : ℕ, 6 < n → n ≤ 2000000 → 0 < OeisA261627.a n)
     (hclasses : ∀ t : ℕ, t < 30 → ∀ q : ℕ, q < 33266668 →
-      0 < OeisA261627.a (wheelCentre 66666 0 q t)) :
+      0 < OeisA261627.a (qQ 66666 0 q t)) :
     ∀ n : ℕ, 6 < n → n ≤ 1000000000 → 0 < OeisA261627.a n :=
-  positive_through_of_wheel_classes (by decide) (by decide) hprefix hclasses
+  qc                                (by decide) (by decide) hprefix hclasses
 
 end P8Certificate
 
@@ -2157,26 +2157,26 @@ end P8Certificate
 namespace P8Certificate
 
 /-- The final block is shortened so that no certificate asserts coverage beyond the grid. -/
-def wheelLocalWidth (total blockWidth b : ℕ) : ℕ :=
+def qP (total blockWidth b : ℕ) : ℕ :=
   min blockWidth (total - blockWidth * b)
 
 /-- A single Boolean certificate for the thirty centre residue classes. -/
-def wheelBlockCoverageCheck (rows : ℕ → ℕ) (width : ℕ) (witnesses : ℕ → List ℕ) : Bool :=
-  (List.range 30).all (fun t => wheelCoverageCheck rows t width (witnesses t))
+def qG (rows : ℕ → ℕ) (width : ℕ) (witnesses : ℕ → List ℕ) : Bool :=
+  (List.range 30).all (fun t => qB rows t width (witnesses t))
 
 theorem wheelBlockCoverageCheck_class {rows : ℕ → ℕ} {width t : ℕ}
     {witnesses : ℕ → List ℕ}
-    (h : wheelBlockCoverageCheck rows width witnesses = true) (ht : t < 30) :
-    wheelCoverageCheck rows t width (witnesses t) = true :=
+    (h : qG rows width witnesses = true) (ht : t < 30) :
+    qB rows t width (witnesses t) = true :=
   List.all_eq_true.mp h t (List.mem_range.mpr ht)
 
 theorem wheel_classes_of_block_intervals {origin total blockWidth blockCount : ℕ}
     (hwidth : 0 < blockWidth) (hcapacity : total ≤ blockWidth * blockCount)
     (hblocks : ∀ b : ℕ, b < blockCount → ∀ t : ℕ, t < 30 →
-      ∀ i : ℕ, i < wheelLocalWidth total blockWidth b →
-      0 < OeisA261627.a (wheelCentre origin (blockWidth * b) i t)) :
+      ∀ i : ℕ, i < qP total blockWidth b →
+      0 < OeisA261627.a (qQ origin (blockWidth * b) i t)) :
     ∀ t : ℕ, t < 30 → ∀ q : ℕ, q < total →
-      0 < OeisA261627.a (wheelCentre origin 0 q t) := by
+      0 < OeisA261627.a (qQ          origin 0 q t) := by
   intro t ht q hq
   let b := q / blockWidth
   let i := q % blockWidth
@@ -2187,9 +2187,9 @@ theorem wheel_classes_of_block_intervals {origin total blockWidth blockCount : �
   have hiwidth : i < blockWidth := Nat.mod_lt q hwidth
   have hdecomp : q = blockWidth * b + i := (Nat.div_add_mod q blockWidth).symm
   have hitail : i < total - blockWidth * b := by omega
-  have hi : i < wheelLocalWidth total blockWidth b := lt_min hiwidth hitail
-  have heq : wheelCentre origin 0 q t = wheelCentre origin (blockWidth * b) i t := by
-    unfold wheelCentre
+  have hi : i < qP total blockWidth b := lt_min hiwidth hitail
+  have heq : qQ          origin 0 q t = qQ          origin (blockWidth * b) i t := by
+    unfold qQ
     omega
   rw [heq]
   exact hblocks b hb t ht i hi
@@ -2208,10 +2208,10 @@ theorem positive_through_of_wheel_block_certificates
     (hbound : ∀ b : ℕ, b < blockCount → ∀ t : ℕ, t < 30 →
       ∀ p ∈ witnesses b t, p ≤ 22500)
     (hcert : ∀ b : ℕ, b < blockCount → ∃ rows : ℕ → ℕ,
-      WheelRowsSound (30000 + 30 * (origin - 2500 + blockWidth * b)) rows ∧
-      wheelBlockCoverageCheck rows (wheelLocalWidth total blockWidth b) (witnesses b) = true) :
+      qI (30000 + 30 * (origin - 2500 + blockWidth * b)) rows ∧
+      qG rows (qP total blockWidth b) (witnesses b) = true) :
     ∀ n : ℕ, 6 < n → n ≤ upper → 0 < OeisA261627.a n := by
-  apply positive_through_of_wheel_classes
+  apply qc
     (origin := origin) (prefixBound := prefixBound) (upper := upper) (count := total)
     hprefixorigin hupper hprefix
   apply wheel_classes_of_block_intervals
@@ -2223,7 +2223,7 @@ theorem positive_through_of_wheel_block_certificates
     (hbound b hb t ht) (wheelBlockCoverageCheck_class hc ht) hi
 
 /-- Specialization to the complete target with the compact checked prefix. -/
-theorem positive_through_billion_of_wheel_block_certificates
+theorem qV
     {blockWidth blockCount : ℕ} {witnesses : ℕ → ℕ → List ℕ}
     (hwidth : 0 < blockWidth) (hcapacity : 33330001 ≤ blockWidth * blockCount)
     (hprefix : ∀ n : ℕ, 6 < n → n ≤ 100000 → 0 < OeisA261627.a n)
@@ -2232,8 +2232,8 @@ theorem positive_through_billion_of_wheel_block_certificates
     (hbound : ∀ b : ℕ, b < blockCount → ∀ t : ℕ, t < 30 →
       ∀ p ∈ witnesses b t, p ≤ 22500)
     (hcert : ∀ b : ℕ, b < blockCount → ∃ rows : ℕ → ℕ,
-      WheelRowsSound (30000 + 30 * (833 + blockWidth * b)) rows ∧
-      wheelBlockCoverageCheck rows (wheelLocalWidth 33330001 blockWidth b) (witnesses b) = true) :
+      qI (30000 + 30 * (833 + blockWidth * b)) rows ∧
+      qG rows (qP 33330001 blockWidth b) (witnesses b) = true) :
     ∀ n : ℕ, 6 < n → n ≤ 1000000000 → 0 < OeisA261627.a n :=
   positive_through_of_wheel_block_certificates
     (origin := 3333) (prefixBound := 100000) (upper := 1000000000) (total := 33330001)
@@ -2250,35 +2250,35 @@ def wheelCommonRaw : List Nat := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 50000000 in
-theorem wheelCommonRaw_eq : wheelCommonRaw = tiledEvenWitnesses 22500 299 := by
+theorem wheelCommonRaw_eq : wheelCommonRaw = zv                 22500 299 := by
   decide +kernel
 
 /-- Residues outside the wheel cannot contribute to these large centres. -/
 def wheelWitnessAllowed (t p : Nat) : Bool :=
-  let k := wheelDelta t p
+  let k := zW t p
   P8WheelMath.wheelResidues.contains ((t + 45000 - k) % 30) &&
     P8WheelMath.wheelResidues.contains ((t + k) % 30)
 
-def wheelCommonWitnesses (t : Nat) : List Nat :=
+def zk (t : Nat) : List Nat :=
   wheelCommonRaw.filter (wheelWitnessAllowed t)
 
 /-- Every additional index decodes through the separately certified prime pool. -/
-def wheelWitnessesForCode (t code : Nat) : List Nat :=
-  wheelCommonWitnesses t ++ decodeWitnessGaps packedWitnessLookup 2048 code 299
+def qA (t code : Nat) : List Nat :=
+  zk t ++ qY qT 2048 code 299
 
 theorem wheelCommonWitnesses_spec {t p : Nat}
-    (hp : p ∈ wheelCommonWitnesses t) : p.Prime ∧ p ≤ 22500 := by
+    (hp : p ∈ zk                   t) : p.Prime ∧ p ≤ 22500 := by
   have hmem := (List.mem_filter.mp hp).1
   rw [wheelCommonRaw_eq] at hmem
   exact tiledEvenWitnesses_spec (by decide : 2 ≤ 22500) hmem
 
-theorem wheelWitnessesForCode_spec {t code p : Nat}
-    (hp : p ∈ wheelWitnessesForCode t code) : p.Prime ∧ p ≤ 22500 := by
+theorem zK {t code p : Nat}
+    (hp : p ∈ qA                    t code) : p.Prime ∧ p ≤ 22500 := by
   rcases List.mem_append.mp hp with hc | he
   · exact wheelCommonWitnesses_spec hc
-  · have h := decodeWitnessGaps_spec
+  · have h := zg
       (P := fun q => q.Prime ∧ q % 2 = 1 ∧ q ≤ 22500)
-      (lookup := packedWitnessLookup) packedWitnessLookup_good 2048 code 299 p he
+      (lookup := qT) zT 2048 code 299 p he
     exact ⟨h.1, h.2.2⟩
 
 end P8Certificate
@@ -2292,7 +2292,7 @@ theorem foldl_or_eq_orMasks {α : Type*} (f : α → Nat) (ps : List α) (acc : 
   apply Nat.eq_of_testBit_eq
   intro i
   apply Bool.eq_iff_iff.mpr
-  simp only [testBit_foldl_or_iff, testBit_or_iff, testBit_orMasks_iff]
+  simp only [zm, qd, zQ]
 
 theorem orMasks_append {α : Type*} (f : α → Nat) (left right : List α) :
     orMasks f (left ++ right) = orMasks f left ||| orMasks f right := by
@@ -2301,18 +2301,18 @@ theorem orMasks_append {α : Type*} (f : α → Nat) (left right : List α) :
   exact foldl_or_eq_orMasks f right (left.foldl (fun a p => a ||| f p) 0)
 
 /-- Split a known witness list into a balanced OR tree; fuel zero remains exact. -/
-def balancedOrMasks {α : Type*} (f : α → Nat) : Nat → List α → Nat
+def qm {α : Type*} (f : α → Nat) : Nat → List α → Nat
   | 0, ps => orMasks f ps
   | _ + 1, [] => 0
   | _ + 1, [p] => f p
   | fuel + 1, p :: q :: ps =>
       let all := p :: q :: ps
       let half := all.length / 2
-      Nat.lor (balancedOrMasks f fuel (all.take half))
-        (balancedOrMasks f fuel (all.drop half))
+      Nat.lor (qm f fuel (all.take half))
+        (qm f fuel (all.drop half))
 
 theorem balancedOrMasks_eq_orMasks {α : Type*} (f : α → Nat) (fuel : Nat)
-    (ps : List α) : balancedOrMasks f fuel ps = orMasks f ps := by
+    (ps : List α) : qm              f fuel ps = orMasks f ps := by
   induction fuel generalizing ps with
   | zero => rfl
   | succ fuel ih =>
@@ -2320,10 +2320,10 @@ theorem balancedOrMasks_eq_orMasks {α : Type*} (f : α → Nat) (fuel : Nat)
     | nil => rfl
     | cons p ps =>
       cases ps with
-      | nil => simp [balancedOrMasks, orMasks]
+      | nil => simp [qm, orMasks]
       | cons q ps =>
-        change (balancedOrMasks f fuel ((p :: q :: ps).take ((p :: q :: ps).length / 2)) |||
-          balancedOrMasks f fuel ((p :: q :: ps).drop ((p :: q :: ps).length / 2))) = _
+        change (qm f fuel ((p :: q :: ps).take ((p :: q :: ps).length / 2)) |||
+          qm f fuel ((p :: q :: ps).drop ((p :: q :: ps).length / 2))) = _
         rw [ih, ih, ← orMasks_append, List.take_append_drop]
 
 end P8Certificate
@@ -2332,14 +2332,14 @@ end P8Certificate
 
 namespace P8WheelData
 
-def inverseCoeff30 (r : Nat) : Nat :=
+def qp (r : Nat) : Nat :=
   match r with
   | 1 => 29 | 7 => 17 | 11 => 19 | 13 => 23
   | 17 => 7 | 19 => 11 | 23 => 13 | 29 => 1
   | _ => 0
 
 def inverse30 (p : Nat) : Nat :=
-  (inverseCoeff30 (p % 30) * p + 1) / 30
+  (qp (p % 30) * p + 1) / 30
 
 /-- Candidate data only; every mathematical property is checked separately. -/
 def nativeGeo : Nat → Nat → Nat → Nat
@@ -2407,21 +2407,21 @@ noncomputable def geoFast (p : Nat) : Nat → Nat → Nat :=
       let gg := Nat.lor g (Nat.shiftLeft g ((k / 2) * p))
       if k % 2 = 0 then gg else Nat.lor gg (Nat.shiftLeft 1 ((k - 1) * p)))
 
-noncomputable def strikeOffset (r p inverse : Nat) : Nat :=
+noncomputable def qH (r p inverse : Nat) : Nat :=
   ((p - (30000 + r) % p) * inverse) % p
 
 noncomputable def check (p inverse g : Nat) : Nat :=
   Nat.lor
     (Nat.lor
-      (Nat.lor (Nat.land b1 (Nat.shiftLeft g (strikeOffset 1 p inverse)))
-        (Nat.land b7 (Nat.shiftLeft g (strikeOffset 7 p inverse))))
-      (Nat.lor (Nat.land b11 (Nat.shiftLeft g (strikeOffset 11 p inverse)))
-        (Nat.land b13 (Nat.shiftLeft g (strikeOffset 13 p inverse)))))
+      (Nat.lor (Nat.land b1 (Nat.shiftLeft g (qH 1 p inverse)))
+        (Nat.land b7 (Nat.shiftLeft g (qH 7 p inverse))))
+      (Nat.lor (Nat.land b11 (Nat.shiftLeft g (qH 11 p inverse)))
+        (Nat.land b13 (Nat.shiftLeft g (qH 13 p inverse)))))
     (Nat.lor
-      (Nat.lor (Nat.land b17 (Nat.shiftLeft g (strikeOffset 17 p inverse)))
-        (Nat.land b19 (Nat.shiftLeft g (strikeOffset 19 p inverse))))
-      (Nat.lor (Nat.land b23 (Nat.shiftLeft g (strikeOffset 23 p inverse)))
-        (Nat.land b29 (Nat.shiftLeft g (strikeOffset 29 p inverse)))))
+      (Nat.lor (Nat.land b17 (Nat.shiftLeft g (qH 17 p inverse)))
+        (Nat.land b19 (Nat.shiftLeft g (qH 19 p inverse))))
+      (Nat.lor (Nat.land b23 (Nat.shiftLeft g (qH 23 p inverse)))
+        (Nat.land b29 (Nat.shiftLeft g (qH 29 p inverse)))))
 
 noncomputable def primeCheck (p : Nat) : Prop :=
   (30 * inverse30 p) % p = 1 ∧
@@ -2443,13 +2443,13 @@ theorem actual_geoFast_eq (p fuel k : Nat) :
   exact geoFast_eq p fuel k
 
 theorem actual_check_eq (p inverse g : Nat) :
-    P8WheelData.check p inverse g = wheelCheck P8WheelData.rows p inverse g := by
+    P8WheelData.check p inverse g = qt         P8WheelData.rows p inverse g := by
   rfl
 
 theorem actual_primeCheckBool_eq (p : Nat) :
     P8WheelData.primeCheckBool p =
-      wheelCertificateCheck P8WheelData.rows p (P8WheelData.inverse30 p)
-        (P8WheelData.geoFast p 30 (rowWidth / p + 1)) := by
+      qf P8WheelData.rows p (P8WheelData.inverse30 p)
+        (P8WheelData.geoFast p 30 (qW       / p + 1)) := by
   rfl
 
 theorem actual_rows_zero (r : Nat) (hr : r ∉ wheelResidues) :
@@ -2459,20 +2459,20 @@ theorem actual_rows_zero (r : Nat) (hr : r ∉ wheelResidues) :
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-theorem actual_rows_bounds : rowsBoundCheck P8WheelData.rows = true := by
+theorem actual_rows_bounds : qo             P8WheelData.rows = true := by
   decide +kernel
 
 /-- Only the finite trial-prime certificates remain as an input to actual row soundness. -/
 theorem actual_rows_sound
-    (hchecks : ∀ p ∈ wheelTrialPrimes, P8WheelData.primeCheckBool p = true) :
+    (hchecks : ∀ p ∈ qJ, P8WheelData.primeCheckBool p = true) :
     ∀ r i : Nat, (P8WheelData.rows r).testBit i = true →
       (30000 + r + 30 * i).Prime := by
   refine rows_sound_from_certificates
     (rows := P8WheelData.rows) (inverse := P8WheelData.inverse30)
-    (masks := fun p => P8WheelData.geoFast p 30 (rowWidth / p + 1))
+    (masks := fun p => P8WheelData.geoFast p 30 (qW / p + 1))
     actual_rows_zero actual_rows_bounds ?_ ?_
   · intro p _
-    exact actual_geoFast_eq p 30 (rowWidth / p + 1)
+    exact actual_geoFast_eq p 30 (qW / p + 1)
   · intro p hp
     rw [← actual_primeCheckBool_eq]
     exact hchecks p hp
@@ -2487,1115 +2487,1115 @@ open P8WheelData P8WheelMath
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch000 : CertifiedBatch primeCheckBool :=
+noncomputable def batch000 : qD primeCheckBool :=
   ⟨[7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch001 : CertifiedBatch primeCheckBool :=
+noncomputable def batch001 : qD primeCheckBool :=
   ⟨[71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch002 : CertifiedBatch primeCheckBool :=
+noncomputable def batch002 : qD primeCheckBool :=
   ⟨[151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch003 : CertifiedBatch primeCheckBool :=
+noncomputable def batch003 : qD primeCheckBool :=
   ⟨[239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch004 : CertifiedBatch primeCheckBool :=
+noncomputable def batch004 : qD primeCheckBool :=
   ⟨[337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch005 : CertifiedBatch primeCheckBool :=
+noncomputable def batch005 : qD primeCheckBool :=
   ⟨[433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch006 : CertifiedBatch primeCheckBool :=
+noncomputable def batch006 : qD primeCheckBool :=
   ⟨[541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch007 : CertifiedBatch primeCheckBool :=
+noncomputable def batch007 : qD primeCheckBool :=
   ⟨[641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch008 : CertifiedBatch primeCheckBool :=
+noncomputable def batch008 : qD primeCheckBool :=
   ⟨[743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch009 : CertifiedBatch primeCheckBool :=
+noncomputable def batch009 : qD primeCheckBool :=
   ⟨[857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch010 : CertifiedBatch primeCheckBool :=
+noncomputable def batch010 : qD primeCheckBool :=
   ⟨[971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch011 : CertifiedBatch primeCheckBool :=
+noncomputable def batch011 : qD primeCheckBool :=
   ⟨[1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch012 : CertifiedBatch primeCheckBool :=
+noncomputable def batch012 : qD primeCheckBool :=
   ⟨[1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch013 : CertifiedBatch primeCheckBool :=
+noncomputable def batch013 : qD primeCheckBool :=
   ⟨[1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch014 : CertifiedBatch primeCheckBool :=
+noncomputable def batch014 : qD primeCheckBool :=
   ⟨[1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499, 1511, 1523, 1531, 1543], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch015 : CertifiedBatch primeCheckBool :=
+noncomputable def batch015 : qD primeCheckBool :=
   ⟨[1549, 1553, 1559, 1567, 1571, 1579, 1583, 1597, 1601, 1607, 1609, 1613, 1619, 1621, 1627, 1637], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch016 : CertifiedBatch primeCheckBool :=
+noncomputable def batch016 : qD primeCheckBool :=
   ⟨[1657, 1663, 1667, 1669, 1693, 1697, 1699, 1709, 1721, 1723, 1733, 1741, 1747, 1753, 1759, 1777], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch017 : CertifiedBatch primeCheckBool :=
+noncomputable def batch017 : qD primeCheckBool :=
   ⟨[1783, 1787, 1789, 1801, 1811, 1823, 1831, 1847, 1861, 1867, 1871, 1873, 1877, 1879, 1889, 1901], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch018 : CertifiedBatch primeCheckBool :=
+noncomputable def batch018 : qD primeCheckBool :=
   ⟨[1907, 1913, 1931, 1933, 1949, 1951, 1973, 1979, 1987, 1993, 1997, 1999, 2003, 2011, 2017, 2027], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch019 : CertifiedBatch primeCheckBool :=
+noncomputable def batch019 : qD primeCheckBool :=
   ⟨[2029, 2039, 2053, 2063, 2069, 2081, 2083, 2087, 2089, 2099, 2111, 2113, 2129, 2131, 2137, 2141], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch020 : CertifiedBatch primeCheckBool :=
+noncomputable def batch020 : qD primeCheckBool :=
   ⟨[2143, 2153, 2161, 2179, 2203, 2207, 2213, 2221, 2237, 2239, 2243, 2251, 2267, 2269, 2273, 2281], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch021 : CertifiedBatch primeCheckBool :=
+noncomputable def batch021 : qD primeCheckBool :=
   ⟨[2287, 2293, 2297, 2309, 2311, 2333, 2339, 2341, 2347, 2351, 2357, 2371, 2377, 2381, 2383, 2389], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch022 : CertifiedBatch primeCheckBool :=
+noncomputable def batch022 : qD primeCheckBool :=
   ⟨[2393, 2399, 2411, 2417, 2423, 2437, 2441, 2447, 2459, 2467, 2473, 2477, 2503, 2521, 2531, 2539], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch023 : CertifiedBatch primeCheckBool :=
+noncomputable def batch023 : qD primeCheckBool :=
   ⟨[2543, 2549, 2551, 2557, 2579, 2591, 2593, 2609, 2617, 2621, 2633, 2647, 2657, 2659, 2663, 2671], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch024 : CertifiedBatch primeCheckBool :=
+noncomputable def batch024 : qD primeCheckBool :=
   ⟨[2677, 2683, 2687, 2689, 2693, 2699, 2707, 2711, 2713, 2719, 2729, 2731, 2741, 2749, 2753, 2767], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch025 : CertifiedBatch primeCheckBool :=
+noncomputable def batch025 : qD primeCheckBool :=
   ⟨[2777, 2789, 2791, 2797, 2801, 2803, 2819, 2833, 2837, 2843, 2851, 2857, 2861, 2879, 2887, 2897], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch026 : CertifiedBatch primeCheckBool :=
+noncomputable def batch026 : qD primeCheckBool :=
   ⟨[2903, 2909, 2917, 2927, 2939, 2953, 2957, 2963, 2969, 2971, 2999, 3001, 3011, 3019, 3023, 3037], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch027 : CertifiedBatch primeCheckBool :=
+noncomputable def batch027 : qD primeCheckBool :=
   ⟨[3041, 3049, 3061, 3067, 3079, 3083, 3089, 3109, 3119, 3121, 3137, 3163, 3167, 3169, 3181, 3187], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch028 : CertifiedBatch primeCheckBool :=
+noncomputable def batch028 : qD primeCheckBool :=
   ⟨[3191, 3203, 3209, 3217, 3221, 3229, 3251, 3253, 3257, 3259, 3271, 3299, 3301, 3307, 3313, 3319], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch029 : CertifiedBatch primeCheckBool :=
+noncomputable def batch029 : qD primeCheckBool :=
   ⟨[3323, 3329, 3331, 3343, 3347, 3359, 3361, 3371, 3373, 3389, 3391, 3407, 3413, 3433, 3449, 3457], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch030 : CertifiedBatch primeCheckBool :=
+noncomputable def batch030 : qD primeCheckBool :=
   ⟨[3461, 3463, 3467, 3469, 3491, 3499, 3511, 3517, 3527, 3529, 3533, 3539, 3541, 3547, 3557, 3559], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch031 : CertifiedBatch primeCheckBool :=
+noncomputable def batch031 : qD primeCheckBool :=
   ⟨[3571, 3581, 3583, 3593, 3607, 3613, 3617, 3623, 3631, 3637, 3643, 3659, 3671, 3673, 3677, 3691], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch032 : CertifiedBatch primeCheckBool :=
+noncomputable def batch032 : qD primeCheckBool :=
   ⟨[3697, 3701, 3709, 3719, 3727, 3733, 3739, 3761, 3767, 3769, 3779, 3793, 3797, 3803, 3821, 3823], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch033 : CertifiedBatch primeCheckBool :=
+noncomputable def batch033 : qD primeCheckBool :=
   ⟨[3833, 3847, 3851, 3853, 3863, 3877, 3881, 3889, 3907, 3911, 3917, 3919, 3923, 3929, 3931, 3943], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch034 : CertifiedBatch primeCheckBool :=
+noncomputable def batch034 : qD primeCheckBool :=
   ⟨[3947, 3967, 3989, 4001, 4003, 4007, 4013, 4019, 4021, 4027, 4049, 4051, 4057, 4073, 4079, 4091], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch035 : CertifiedBatch primeCheckBool :=
+noncomputable def batch035 : qD primeCheckBool :=
   ⟨[4093, 4099, 4111, 4127, 4129, 4133, 4139, 4153, 4157, 4159, 4177, 4201, 4211, 4217, 4219, 4229], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch036 : CertifiedBatch primeCheckBool :=
+noncomputable def batch036 : qD primeCheckBool :=
   ⟨[4231, 4241, 4243, 4253, 4259, 4261, 4271, 4273, 4283, 4289, 4297, 4327, 4337, 4339, 4349, 4357], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch037 : CertifiedBatch primeCheckBool :=
+noncomputable def batch037 : qD primeCheckBool :=
   ⟨[4363, 4373, 4391, 4397, 4409, 4421, 4423, 4441, 4447, 4451, 4457, 4463, 4481, 4483, 4493, 4507], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch038 : CertifiedBatch primeCheckBool :=
+noncomputable def batch038 : qD primeCheckBool :=
   ⟨[4513, 4517, 4519, 4523, 4547, 4549, 4561, 4567, 4583, 4591, 4597, 4603, 4621, 4637, 4639, 4643], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch039 : CertifiedBatch primeCheckBool :=
+noncomputable def batch039 : qD primeCheckBool :=
   ⟨[4649, 4651, 4657, 4663, 4673, 4679, 4691, 4703, 4721, 4723, 4729, 4733, 4751, 4759, 4783, 4787], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch040 : CertifiedBatch primeCheckBool :=
+noncomputable def batch040 : qD primeCheckBool :=
   ⟨[4789, 4793, 4799, 4801, 4813, 4817, 4831, 4861, 4871, 4877, 4889, 4903, 4909, 4919, 4931, 4933], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch041 : CertifiedBatch primeCheckBool :=
+noncomputable def batch041 : qD primeCheckBool :=
   ⟨[4937, 4943, 4951, 4957, 4967, 4969, 4973, 4987, 4993, 4999, 5003, 5009, 5011, 5021, 5023, 5039], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch042 : CertifiedBatch primeCheckBool :=
+noncomputable def batch042 : qD primeCheckBool :=
   ⟨[5051, 5059, 5077, 5081, 5087, 5099, 5101, 5107, 5113, 5119, 5147, 5153, 5167, 5171, 5179, 5189], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch043 : CertifiedBatch primeCheckBool :=
+noncomputable def batch043 : qD primeCheckBool :=
   ⟨[5197, 5209, 5227, 5231, 5233, 5237, 5261, 5273, 5279, 5281, 5297, 5303, 5309, 5323, 5333, 5347], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch044 : CertifiedBatch primeCheckBool :=
+noncomputable def batch044 : qD primeCheckBool :=
   ⟨[5351, 5381, 5387, 5393, 5399, 5407, 5413, 5417, 5419, 5431, 5437, 5441, 5443, 5449, 5471, 5477], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch045 : CertifiedBatch primeCheckBool :=
+noncomputable def batch045 : qD primeCheckBool :=
   ⟨[5479, 5483, 5501, 5503, 5507, 5519, 5521, 5527, 5531, 5557, 5563, 5569, 5573, 5581, 5591, 5623], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch046 : CertifiedBatch primeCheckBool :=
+noncomputable def batch046 : qD primeCheckBool :=
   ⟨[5639, 5641, 5647, 5651, 5653, 5657, 5659, 5669, 5683, 5689, 5693, 5701, 5711, 5717, 5737, 5741], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch047 : CertifiedBatch primeCheckBool :=
+noncomputable def batch047 : qD primeCheckBool :=
   ⟨[5743, 5749, 5779, 5783, 5791, 5801, 5807, 5813, 5821, 5827, 5839, 5843, 5849, 5851, 5857, 5861], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch048 : CertifiedBatch primeCheckBool :=
+noncomputable def batch048 : qD primeCheckBool :=
   ⟨[5867, 5869, 5879, 5881, 5897, 5903, 5923, 5927, 5939, 5953, 5981, 5987, 6007, 6011, 6029, 6037], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch049 : CertifiedBatch primeCheckBool :=
+noncomputable def batch049 : qD primeCheckBool :=
   ⟨[6043, 6047, 6053, 6067, 6073, 6079, 6089, 6091, 6101, 6113, 6121, 6131, 6133, 6143, 6151, 6163], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch050 : CertifiedBatch primeCheckBool :=
+noncomputable def batch050 : qD primeCheckBool :=
   ⟨[6173, 6197, 6199, 6203, 6211, 6217, 6221, 6229, 6247, 6257, 6263, 6269, 6271, 6277, 6287, 6299], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch051 : CertifiedBatch primeCheckBool :=
+noncomputable def batch051 : qD primeCheckBool :=
   ⟨[6301, 6311, 6317, 6323, 6329, 6337, 6343, 6353, 6359, 6361, 6367, 6373, 6379, 6389, 6397, 6421], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch052 : CertifiedBatch primeCheckBool :=
+noncomputable def batch052 : qD primeCheckBool :=
   ⟨[6427, 6449, 6451, 6469, 6473, 6481, 6491, 6521, 6529, 6547, 6551, 6553, 6563, 6569, 6571, 6577], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch053 : CertifiedBatch primeCheckBool :=
+noncomputable def batch053 : qD primeCheckBool :=
   ⟨[6581, 6599, 6607, 6619, 6637, 6653, 6659, 6661, 6673, 6679, 6689, 6691, 6701, 6703, 6709, 6719], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch054 : CertifiedBatch primeCheckBool :=
+noncomputable def batch054 : qD primeCheckBool :=
   ⟨[6733, 6737, 6761, 6763, 6779, 6781, 6791, 6793, 6803, 6823, 6827, 6829, 6833, 6841, 6857, 6863], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch055 : CertifiedBatch primeCheckBool :=
+noncomputable def batch055 : qD primeCheckBool :=
   ⟨[6869, 6871, 6883, 6899, 6907, 6911, 6917, 6947, 6949, 6959, 6961, 6967, 6971, 6977, 6983, 6991], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch056 : CertifiedBatch primeCheckBool :=
+noncomputable def batch056 : qD primeCheckBool :=
   ⟨[6997, 7001, 7013, 7019, 7027, 7039, 7043, 7057, 7069, 7079, 7103, 7109, 7121, 7127, 7129, 7151], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch057 : CertifiedBatch primeCheckBool :=
+noncomputable def batch057 : qD primeCheckBool :=
   ⟨[7159, 7177, 7187, 7193, 7207, 7211, 7213, 7219, 7229, 7237, 7243, 7247, 7253, 7283, 7297, 7307], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch058 : CertifiedBatch primeCheckBool :=
+noncomputable def batch058 : qD primeCheckBool :=
   ⟨[7309, 7321, 7331, 7333, 7349, 7351, 7369, 7393, 7411, 7417, 7433, 7451, 7457, 7459, 7477, 7481], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch059 : CertifiedBatch primeCheckBool :=
+noncomputable def batch059 : qD primeCheckBool :=
   ⟨[7487, 7489, 7499, 7507, 7517, 7523, 7529, 7537, 7541, 7547, 7549, 7559, 7561, 7573, 7577, 7583], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch060 : CertifiedBatch primeCheckBool :=
+noncomputable def batch060 : qD primeCheckBool :=
   ⟨[7589, 7591, 7603, 7607, 7621, 7639, 7643, 7649, 7669, 7673, 7681, 7687, 7691, 7699, 7703, 7717], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch061 : CertifiedBatch primeCheckBool :=
+noncomputable def batch061 : qD primeCheckBool :=
   ⟨[7723, 7727, 7741, 7753, 7757, 7759, 7789, 7793, 7817, 7823, 7829, 7841, 7853, 7867, 7873, 7877], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch062 : CertifiedBatch primeCheckBool :=
+noncomputable def batch062 : qD primeCheckBool :=
   ⟨[7879, 7883, 7901, 7907, 7919, 7927, 7933, 7937, 7949, 7951, 7963, 7993, 8009, 8011, 8017, 8039], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch063 : CertifiedBatch primeCheckBool :=
+noncomputable def batch063 : qD primeCheckBool :=
   ⟨[8053, 8059, 8069, 8081, 8087, 8089, 8093, 8101, 8111, 8117, 8123, 8147, 8161, 8167, 8171, 8179], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch064 : CertifiedBatch primeCheckBool :=
+noncomputable def batch064 : qD primeCheckBool :=
   ⟨[8191, 8209, 8219, 8221, 8231, 8233, 8237, 8243, 8263, 8269, 8273, 8287, 8291, 8293, 8297, 8311], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch065 : CertifiedBatch primeCheckBool :=
+noncomputable def batch065 : qD primeCheckBool :=
   ⟨[8317, 8329, 8353, 8363, 8369, 8377, 8387, 8389, 8419, 8423, 8429, 8431, 8443, 8447, 8461, 8467], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch066 : CertifiedBatch primeCheckBool :=
+noncomputable def batch066 : qD primeCheckBool :=
   ⟨[8501, 8513, 8521, 8527, 8537, 8539, 8543, 8563, 8573, 8581, 8597, 8599, 8609, 8623, 8627, 8629], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch067 : CertifiedBatch primeCheckBool :=
+noncomputable def batch067 : qD primeCheckBool :=
   ⟨[8641, 8647, 8663, 8669, 8677, 8681, 8689, 8693, 8699, 8707, 8713, 8719, 8731, 8737, 8741, 8747], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch068 : CertifiedBatch primeCheckBool :=
+noncomputable def batch068 : qD primeCheckBool :=
   ⟨[8753, 8761, 8779, 8783, 8803, 8807, 8819, 8821, 8831, 8837, 8839, 8849, 8861, 8863, 8867, 8887], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch069 : CertifiedBatch primeCheckBool :=
+noncomputable def batch069 : qD primeCheckBool :=
   ⟨[8893, 8923, 8929, 8933, 8941, 8951, 8963, 8969, 8971, 8999, 9001, 9007, 9011, 9013, 9029, 9041], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch070 : CertifiedBatch primeCheckBool :=
+noncomputable def batch070 : qD primeCheckBool :=
   ⟨[9043, 9049, 9059, 9067, 9091, 9103, 9109, 9127, 9133, 9137, 9151, 9157, 9161, 9173, 9181, 9187], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch071 : CertifiedBatch primeCheckBool :=
+noncomputable def batch071 : qD primeCheckBool :=
   ⟨[9199, 9203, 9209, 9221, 9227, 9239, 9241, 9257, 9277, 9281, 9283, 9293, 9311, 9319, 9323, 9337], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch072 : CertifiedBatch primeCheckBool :=
+noncomputable def batch072 : qD primeCheckBool :=
   ⟨[9341, 9343, 9349, 9371, 9377, 9391, 9397, 9403, 9413, 9419, 9421, 9431, 9433, 9437, 9439, 9461], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch073 : CertifiedBatch primeCheckBool :=
+noncomputable def batch073 : qD primeCheckBool :=
   ⟨[9463, 9467, 9473, 9479, 9491, 9497, 9511, 9521, 9533, 9539, 9547, 9551, 9587, 9601, 9613, 9619], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch074 : CertifiedBatch primeCheckBool :=
+noncomputable def batch074 : qD primeCheckBool :=
   ⟨[9623, 9629, 9631, 9643, 9649, 9661, 9677, 9679, 9689, 9697, 9719, 9721, 9733, 9739, 9743, 9749], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch075 : CertifiedBatch primeCheckBool :=
+noncomputable def batch075 : qD primeCheckBool :=
   ⟨[9767, 9769, 9781, 9787, 9791, 9803, 9811, 9817, 9829, 9833, 9839, 9851, 9857, 9859, 9871, 9883], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch076 : CertifiedBatch primeCheckBool :=
+noncomputable def batch076 : qD primeCheckBool :=
   ⟨[9887, 9901, 9907, 9923, 9929, 9931, 9941, 9949, 9967, 9973, 10007, 10009, 10037, 10039, 10061, 10067], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch077 : CertifiedBatch primeCheckBool :=
+noncomputable def batch077 : qD primeCheckBool :=
   ⟨[10069, 10079, 10091, 10093, 10099, 10103, 10111, 10133, 10139, 10141, 10151, 10159, 10163, 10169, 10177, 10181], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch078 : CertifiedBatch primeCheckBool :=
+noncomputable def batch078 : qD primeCheckBool :=
   ⟨[10193, 10211, 10223, 10243, 10247, 10253, 10259, 10267, 10271, 10273, 10289, 10301, 10303, 10313, 10321, 10331], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch079 : CertifiedBatch primeCheckBool :=
+noncomputable def batch079 : qD primeCheckBool :=
   ⟨[10333, 10337, 10343, 10357, 10369, 10391, 10399, 10427, 10429, 10433, 10453, 10457, 10459, 10463, 10477, 10487], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch080 : CertifiedBatch primeCheckBool :=
+noncomputable def batch080 : qD primeCheckBool :=
   ⟨[10499, 10501, 10513, 10529, 10531, 10559, 10567, 10589, 10597, 10601, 10607, 10613, 10627, 10631, 10639, 10651], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch081 : CertifiedBatch primeCheckBool :=
+noncomputable def batch081 : qD primeCheckBool :=
   ⟨[10657, 10663, 10667, 10687, 10691, 10709, 10711, 10723, 10729, 10733, 10739, 10753, 10771, 10781, 10789, 10799], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch082 : CertifiedBatch primeCheckBool :=
+noncomputable def batch082 : qD primeCheckBool :=
   ⟨[10831, 10837, 10847, 10853, 10859, 10861, 10867, 10883, 10889, 10891, 10903, 10909, 10937, 10939, 10949, 10957], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch083 : CertifiedBatch primeCheckBool :=
+noncomputable def batch083 : qD primeCheckBool :=
   ⟨[10973, 10979, 10987, 10993, 11003, 11027, 11047, 11057, 11059, 11069, 11071, 11083, 11087, 11093, 11113, 11117], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch084 : CertifiedBatch primeCheckBool :=
+noncomputable def batch084 : qD primeCheckBool :=
   ⟨[11119, 11131, 11149, 11159, 11161, 11171, 11173, 11177, 11197, 11213, 11239, 11243, 11251, 11257, 11261, 11273], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch085 : CertifiedBatch primeCheckBool :=
+noncomputable def batch085 : qD primeCheckBool :=
   ⟨[11279, 11287, 11299, 11311, 11317, 11321, 11329, 11351, 11353, 11369, 11383, 11393, 11399, 11411, 11423, 11437], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch086 : CertifiedBatch primeCheckBool :=
+noncomputable def batch086 : qD primeCheckBool :=
   ⟨[11443, 11447, 11467, 11471, 11483, 11489, 11491, 11497, 11503, 11519, 11527, 11549, 11551, 11579, 11587, 11593], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch087 : CertifiedBatch primeCheckBool :=
+noncomputable def batch087 : qD primeCheckBool :=
   ⟨[11597, 11617, 11621, 11633, 11657, 11677, 11681, 11689, 11699, 11701, 11717, 11719, 11731, 11743, 11777, 11779], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch088 : CertifiedBatch primeCheckBool :=
+noncomputable def batch088 : qD primeCheckBool :=
   ⟨[11783, 11789, 11801, 11807, 11813, 11821, 11827, 11831, 11833, 11839, 11863, 11867, 11887, 11897, 11903, 11909], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch089 : CertifiedBatch primeCheckBool :=
+noncomputable def batch089 : qD primeCheckBool :=
   ⟨[11923, 11927, 11933, 11939, 11941, 11953, 11959, 11969, 11971, 11981, 11987, 12007, 12011, 12037, 12041, 12043], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch090 : CertifiedBatch primeCheckBool :=
+noncomputable def batch090 : qD primeCheckBool :=
   ⟨[12049, 12071, 12073, 12097, 12101, 12107, 12109, 12113, 12119, 12143, 12149, 12157, 12161, 12163, 12197, 12203], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch091 : CertifiedBatch primeCheckBool :=
+noncomputable def batch091 : qD primeCheckBool :=
   ⟨[12211, 12227, 12239, 12241, 12251, 12253, 12263, 12269, 12277, 12281, 12289, 12301, 12323, 12329, 12343, 12347], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch092 : CertifiedBatch primeCheckBool :=
+noncomputable def batch092 : qD primeCheckBool :=
   ⟨[12373, 12377, 12379, 12391, 12401, 12409, 12413, 12421, 12433, 12437, 12451, 12457, 12473, 12479, 12487, 12491], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch093 : CertifiedBatch primeCheckBool :=
+noncomputable def batch093 : qD primeCheckBool :=
   ⟨[12497, 12503, 12511, 12517, 12527, 12539, 12541, 12547, 12553, 12569, 12577, 12583, 12589, 12601, 12611, 12613], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch094 : CertifiedBatch primeCheckBool :=
+noncomputable def batch094 : qD primeCheckBool :=
   ⟨[12619, 12637, 12641, 12647, 12653, 12659, 12671, 12689, 12697, 12703, 12713, 12721, 12739, 12743, 12757, 12763], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch095 : CertifiedBatch primeCheckBool :=
+noncomputable def batch095 : qD primeCheckBool :=
   ⟨[12781, 12791, 12799, 12809, 12821, 12823, 12829, 12841, 12853, 12889, 12893, 12899, 12907, 12911, 12917, 12919], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch096 : CertifiedBatch primeCheckBool :=
+noncomputable def batch096 : qD primeCheckBool :=
   ⟨[12923, 12941, 12953, 12959, 12967, 12973, 12979, 12983, 13001, 13003, 13007, 13009, 13033, 13037, 13043, 13049], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch097 : CertifiedBatch primeCheckBool :=
+noncomputable def batch097 : qD primeCheckBool :=
   ⟨[13063, 13093, 13099, 13103, 13109, 13121, 13127, 13147, 13151, 13159, 13163, 13171, 13177, 13183, 13187, 13217], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch098 : CertifiedBatch primeCheckBool :=
+noncomputable def batch098 : qD primeCheckBool :=
   ⟨[13219, 13229, 13241, 13249, 13259, 13267, 13291, 13297, 13309, 13313, 13327, 13331, 13337, 13339, 13367, 13381], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch099 : CertifiedBatch primeCheckBool :=
+noncomputable def batch099 : qD primeCheckBool :=
   ⟨[13397, 13399, 13411, 13417, 13421, 13441, 13451, 13457, 13463, 13469, 13477, 13487, 13499, 13513, 13523, 13537], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch100 : CertifiedBatch primeCheckBool :=
+noncomputable def batch100 : qD primeCheckBool :=
   ⟨[13553, 13567, 13577, 13591, 13597, 13613, 13619, 13627, 13633, 13649, 13669, 13679, 13681, 13687, 13691, 13693], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch101 : CertifiedBatch primeCheckBool :=
+noncomputable def batch101 : qD primeCheckBool :=
   ⟨[13697, 13709, 13711, 13721, 13723, 13729, 13751, 13757, 13759, 13763, 13781, 13789, 13799, 13807, 13829, 13831], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch102 : CertifiedBatch primeCheckBool :=
+noncomputable def batch102 : qD primeCheckBool :=
   ⟨[13841, 13859, 13873, 13877, 13879, 13883, 13901, 13903, 13907, 13913, 13921, 13931, 13933, 13963, 13967, 13997], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch103 : CertifiedBatch primeCheckBool :=
+noncomputable def batch103 : qD primeCheckBool :=
   ⟨[13999, 14009, 14011, 14029, 14033, 14051, 14057, 14071, 14081, 14083, 14087, 14107, 14143, 14149, 14153, 14159], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch104 : CertifiedBatch primeCheckBool :=
+noncomputable def batch104 : qD primeCheckBool :=
   ⟨[14173, 14177, 14197, 14207, 14221, 14243, 14249, 14251, 14281, 14293, 14303, 14321, 14323, 14327, 14341, 14347], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch105 : CertifiedBatch primeCheckBool :=
+noncomputable def batch105 : qD primeCheckBool :=
   ⟨[14369, 14387, 14389, 14401, 14407, 14411, 14419, 14423, 14431, 14437, 14447, 14449, 14461, 14479, 14489, 14503], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch106 : CertifiedBatch primeCheckBool :=
+noncomputable def batch106 : qD primeCheckBool :=
   ⟨[14519, 14533, 14537, 14543, 14549, 14551, 14557, 14561, 14563, 14591, 14593, 14621, 14627, 14629, 14633, 14639], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch107 : CertifiedBatch primeCheckBool :=
+noncomputable def batch107 : qD primeCheckBool :=
   ⟨[14653, 14657, 14669, 14683, 14699, 14713, 14717, 14723, 14731, 14737, 14741, 14747, 14753, 14759, 14767, 14771], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch108 : CertifiedBatch primeCheckBool :=
+noncomputable def batch108 : qD primeCheckBool :=
   ⟨[14779, 14783, 14797, 14813, 14821, 14827, 14831, 14843, 14851, 14867, 14869, 14879, 14887, 14891, 14897, 14923], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch109 : CertifiedBatch primeCheckBool :=
+noncomputable def batch109 : qD primeCheckBool :=
   ⟨[14929, 14939, 14947, 14951, 14957, 14969, 14983, 15013, 15017, 15031, 15053, 15061, 15073, 15077, 15083, 15091], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch110 : CertifiedBatch primeCheckBool :=
+noncomputable def batch110 : qD primeCheckBool :=
   ⟨[15101, 15107, 15121, 15131, 15137, 15139, 15149, 15161, 15173, 15187, 15193, 15199, 15217, 15227, 15233, 15241], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch111 : CertifiedBatch primeCheckBool :=
+noncomputable def batch111 : qD primeCheckBool :=
   ⟨[15259, 15263, 15269, 15271, 15277, 15287, 15289, 15299, 15307, 15313, 15319, 15329, 15331, 15349, 15359, 15361], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch112 : CertifiedBatch primeCheckBool :=
+noncomputable def batch112 : qD primeCheckBool :=
   ⟨[15373, 15377, 15383, 15391, 15401, 15413, 15427, 15439, 15443, 15451, 15461, 15467, 15473, 15493, 15497, 15511], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch113 : CertifiedBatch primeCheckBool :=
+noncomputable def batch113 : qD primeCheckBool :=
   ⟨[15527, 15541, 15551, 15559, 15569, 15581, 15583, 15601, 15607, 15619, 15629, 15641, 15643, 15647, 15649, 15661], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch114 : CertifiedBatch primeCheckBool :=
+noncomputable def batch114 : qD primeCheckBool :=
   ⟨[15667, 15671, 15679, 15683, 15727, 15731, 15733, 15737, 15739, 15749, 15761, 15767, 15773, 15787, 15791, 15797], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch115 : CertifiedBatch primeCheckBool :=
+noncomputable def batch115 : qD primeCheckBool :=
   ⟨[15803, 15809, 15817, 15823, 15859, 15877, 15881, 15887, 15889, 15901, 15907, 15913, 15919, 15923, 15937, 15959], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch116 : CertifiedBatch primeCheckBool :=
+noncomputable def batch116 : qD primeCheckBool :=
   ⟨[15971, 15973, 15991, 16001, 16007, 16033, 16057, 16061, 16063, 16067, 16069, 16073, 16087, 16091, 16097, 16103], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch117 : CertifiedBatch primeCheckBool :=
+noncomputable def batch117 : qD primeCheckBool :=
   ⟨[16111, 16127, 16139, 16141, 16183, 16187, 16189, 16193, 16217, 16223, 16229, 16231, 16249, 16253, 16267, 16273], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch118 : CertifiedBatch primeCheckBool :=
+noncomputable def batch118 : qD primeCheckBool :=
   ⟨[16301, 16319, 16333, 16339, 16349, 16361, 16363, 16369, 16381, 16411, 16417, 16421, 16427, 16433, 16447, 16451], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch119 : CertifiedBatch primeCheckBool :=
+noncomputable def batch119 : qD primeCheckBool :=
   ⟨[16453, 16477, 16481, 16487, 16493, 16519, 16529, 16547, 16553, 16561, 16567, 16573, 16603, 16607, 16619, 16631], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch120 : CertifiedBatch primeCheckBool :=
+noncomputable def batch120 : qD primeCheckBool :=
   ⟨[16633, 16649, 16651, 16657, 16661, 16673, 16691, 16693, 16699, 16703, 16729, 16741, 16747, 16759, 16763, 16787], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch121 : CertifiedBatch primeCheckBool :=
+noncomputable def batch121 : qD primeCheckBool :=
   ⟨[16811, 16823, 16829, 16831, 16843, 16871, 16879, 16883, 16889, 16901, 16903, 16921, 16927, 16931, 16937, 16943], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch122 : CertifiedBatch primeCheckBool :=
+noncomputable def batch122 : qD primeCheckBool :=
   ⟨[16963, 16979, 16981, 16987, 16993, 17011, 17021, 17027, 17029, 17033, 17041, 17047, 17053, 17077, 17093, 17099], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch123 : CertifiedBatch primeCheckBool :=
+noncomputable def batch123 : qD primeCheckBool :=
   ⟨[17107, 17117, 17123, 17137, 17159, 17167, 17183, 17189, 17191, 17203, 17207, 17209, 17231, 17239, 17257, 17291], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch124 : CertifiedBatch primeCheckBool :=
+noncomputable def batch124 : qD primeCheckBool :=
   ⟨[17293, 17299, 17317, 17321, 17327, 17333, 17341, 17351, 17359, 17377, 17383, 17387, 17389, 17393, 17401, 17417], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch125 : CertifiedBatch primeCheckBool :=
+noncomputable def batch125 : qD primeCheckBool :=
   ⟨[17419, 17431, 17443, 17449, 17467, 17471, 17477, 17483, 17489, 17491, 17497, 17509, 17519, 17539, 17551, 17569], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch126 : CertifiedBatch primeCheckBool :=
+noncomputable def batch126 : qD primeCheckBool :=
   ⟨[17573, 17579, 17581, 17597, 17599, 17609, 17623, 17627, 17657, 17659, 17669, 17681, 17683, 17707, 17713, 17729], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch127 : CertifiedBatch primeCheckBool :=
+noncomputable def batch127 : qD primeCheckBool :=
   ⟨[17737, 17747, 17749, 17761, 17783, 17789, 17791, 17807, 17827, 17837, 17839, 17851, 17863, 17881, 17891, 17903], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch128 : CertifiedBatch primeCheckBool :=
+noncomputable def batch128 : qD primeCheckBool :=
   ⟨[17909, 17911, 17921, 17923, 17929, 17939, 17957, 17959, 17971, 17977, 17981, 17987, 17989, 18013, 18041, 18043], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch129 : CertifiedBatch primeCheckBool :=
+noncomputable def batch129 : qD primeCheckBool :=
   ⟨[18047, 18049, 18059, 18061, 18077, 18089, 18097, 18119, 18121, 18127, 18131, 18133, 18143, 18149, 18169, 18181], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch130 : CertifiedBatch primeCheckBool :=
+noncomputable def batch130 : qD primeCheckBool :=
   ⟨[18191, 18199, 18211, 18217, 18223, 18229, 18233, 18251, 18253, 18257, 18269, 18287, 18289, 18301, 18307, 18311], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch131 : CertifiedBatch primeCheckBool :=
+noncomputable def batch131 : qD primeCheckBool :=
   ⟨[18313, 18329, 18341, 18353, 18367, 18371, 18379, 18397, 18401, 18413, 18427, 18433, 18439, 18443, 18451, 18457], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch132 : CertifiedBatch primeCheckBool :=
+noncomputable def batch132 : qD primeCheckBool :=
   ⟨[18461, 18481, 18493, 18503, 18517, 18521, 18523, 18539, 18541, 18553, 18583, 18587, 18593, 18617, 18637, 18661], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch133 : CertifiedBatch primeCheckBool :=
+noncomputable def batch133 : qD primeCheckBool :=
   ⟨[18671, 18679, 18691, 18701, 18713, 18719, 18731, 18743, 18749, 18757, 18773, 18787, 18793, 18797, 18803, 18839], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch134 : CertifiedBatch primeCheckBool :=
+noncomputable def batch134 : qD primeCheckBool :=
   ⟨[18859, 18869, 18899, 18911, 18913, 18917, 18919, 18947, 18959, 18973, 18979, 19001, 19009, 19013, 19031, 19037], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch135 : CertifiedBatch primeCheckBool :=
+noncomputable def batch135 : qD primeCheckBool :=
   ⟨[19051, 19069, 19073, 19079, 19081, 19087, 19121, 19139, 19141, 19157, 19163, 19181, 19183, 19207, 19211, 19213], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch136 : CertifiedBatch primeCheckBool :=
+noncomputable def batch136 : qD primeCheckBool :=
   ⟨[19219, 19231, 19237, 19249, 19259, 19267, 19273, 19289, 19301, 19309, 19319, 19333, 19373, 19379, 19381, 19387], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch137 : CertifiedBatch primeCheckBool :=
+noncomputable def batch137 : qD primeCheckBool :=
   ⟨[19391, 19403, 19417, 19421, 19423, 19427, 19429, 19433, 19441, 19447, 19457, 19463, 19469, 19471, 19477, 19483], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch138 : CertifiedBatch primeCheckBool :=
+noncomputable def batch138 : qD primeCheckBool :=
   ⟨[19489, 19501, 19507, 19531, 19541, 19543, 19553, 19559, 19571, 19577, 19583, 19597, 19603, 19609, 19661, 19681], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch139 : CertifiedBatch primeCheckBool :=
+noncomputable def batch139 : qD primeCheckBool :=
   ⟨[19687, 19697, 19699, 19709, 19717, 19727, 19739, 19751, 19753, 19759, 19763, 19777, 19793, 19801, 19813, 19819], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch140 : CertifiedBatch primeCheckBool :=
+noncomputable def batch140 : qD primeCheckBool :=
   ⟨[19841, 19843, 19853, 19861, 19867, 19889, 19891, 19913, 19919, 19927, 19937, 19949, 19961, 19963, 19973, 19979], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch141 : CertifiedBatch primeCheckBool :=
+noncomputable def batch141 : qD primeCheckBool :=
   ⟨[19991, 19993, 19997, 20011, 20021, 20023, 20029, 20047, 20051, 20063, 20071, 20089, 20101, 20107, 20113, 20117], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch142 : CertifiedBatch primeCheckBool :=
+noncomputable def batch142 : qD primeCheckBool :=
   ⟨[20123, 20129, 20143, 20147, 20149, 20161, 20173, 20177, 20183, 20201, 20219, 20231, 20233, 20249, 20261, 20269], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch143 : CertifiedBatch primeCheckBool :=
+noncomputable def batch143 : qD primeCheckBool :=
   ⟨[20287, 20297, 20323, 20327, 20333, 20341, 20347, 20353, 20357, 20359, 20369, 20389, 20393, 20399, 20407, 20411], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch144 : CertifiedBatch primeCheckBool :=
+noncomputable def batch144 : qD primeCheckBool :=
   ⟨[20431, 20441, 20443, 20477, 20479, 20483, 20507, 20509, 20521, 20533, 20543, 20549, 20551, 20563, 20593, 20599], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch145 : CertifiedBatch primeCheckBool :=
+noncomputable def batch145 : qD primeCheckBool :=
   ⟨[20611, 20627, 20639, 20641, 20663, 20681, 20693, 20707, 20717, 20719, 20731, 20743, 20747, 20749, 20753, 20759], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch146 : CertifiedBatch primeCheckBool :=
+noncomputable def batch146 : qD primeCheckBool :=
   ⟨[20771, 20773, 20789, 20807, 20809, 20849, 20857, 20873, 20879, 20887, 20897, 20899, 20903, 20921, 20929, 20939], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch147 : CertifiedBatch primeCheckBool :=
+noncomputable def batch147 : qD primeCheckBool :=
   ⟨[20947, 20959, 20963, 20981, 20983, 21001, 21011, 21013, 21017, 21019, 21023, 21031, 21059, 21061, 21067, 21089], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch148 : CertifiedBatch primeCheckBool :=
+noncomputable def batch148 : qD primeCheckBool :=
   ⟨[21101, 21107, 21121, 21139, 21143, 21149, 21157, 21163, 21169, 21179, 21187, 21191, 21193, 21211, 21221, 21227], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch149 : CertifiedBatch primeCheckBool :=
+noncomputable def batch149 : qD primeCheckBool :=
   ⟨[21247, 21269, 21277, 21283, 21313, 21317, 21319, 21323, 21341, 21347, 21377, 21379, 21383, 21391, 21397, 21401], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch150 : CertifiedBatch primeCheckBool :=
+noncomputable def batch150 : qD primeCheckBool :=
   ⟨[21407, 21419, 21433, 21467, 21481, 21487, 21491, 21493, 21499, 21503, 21517, 21521, 21523, 21529, 21557, 21559], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch151 : CertifiedBatch primeCheckBool :=
+noncomputable def batch151 : qD primeCheckBool :=
   ⟨[21563, 21569, 21577, 21587, 21589, 21599, 21601, 21611, 21613, 21617, 21647, 21649, 21661, 21673, 21683, 21701], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch152 : CertifiedBatch primeCheckBool :=
+noncomputable def batch152 : qD primeCheckBool :=
   ⟨[21713, 21727, 21737, 21739, 21751, 21757, 21767, 21773, 21787, 21799, 21803, 21817, 21821, 21839, 21841, 21851], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch153 : CertifiedBatch primeCheckBool :=
+noncomputable def batch153 : qD primeCheckBool :=
   ⟨[21859, 21863, 21871, 21881, 21893, 21911, 21929, 21937, 21943, 21961, 21977, 21991, 21997, 22003, 22013, 22027], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch154 : CertifiedBatch primeCheckBool :=
+noncomputable def batch154 : qD primeCheckBool :=
   ⟨[22031, 22037, 22039, 22051, 22063, 22067, 22073, 22079, 22091, 22093, 22109, 22111, 22123, 22129, 22133, 22147], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch155 : CertifiedBatch primeCheckBool :=
+noncomputable def batch155 : qD primeCheckBool :=
   ⟨[22153, 22157, 22159, 22171, 22189, 22193, 22229, 22247, 22259, 22271, 22273, 22277, 22279, 22283, 22291, 22303], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch156 : CertifiedBatch primeCheckBool :=
+noncomputable def batch156 : qD primeCheckBool :=
   ⟨[22307, 22343, 22349, 22367, 22369, 22381, 22391, 22397, 22409, 22433, 22441, 22447, 22453, 22469, 22481, 22483], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch157 : CertifiedBatch primeCheckBool :=
+noncomputable def batch157 : qD primeCheckBool :=
   ⟨[22501, 22511, 22531, 22541, 22543, 22549, 22567, 22571, 22573, 22613, 22619, 22621, 22637, 22639, 22643, 22651], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch158 : CertifiedBatch primeCheckBool :=
+noncomputable def batch158 : qD primeCheckBool :=
   ⟨[22669, 22679, 22691, 22697, 22699, 22709, 22717, 22721, 22727, 22739, 22741, 22751, 22769, 22777, 22783, 22787], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch159 : CertifiedBatch primeCheckBool :=
+noncomputable def batch159 : qD primeCheckBool :=
   ⟨[22807, 22811, 22817, 22853, 22859, 22861, 22871, 22877, 22901, 22907, 22921, 22937, 22943, 22961, 22963, 22973], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch160 : CertifiedBatch primeCheckBool :=
+noncomputable def batch160 : qD primeCheckBool :=
   ⟨[22993, 23003, 23011, 23017, 23021, 23027, 23029, 23039, 23041, 23053, 23057, 23059, 23063, 23071, 23081, 23087], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch161 : CertifiedBatch primeCheckBool :=
+noncomputable def batch161 : qD primeCheckBool :=
   ⟨[23099, 23117, 23131, 23143, 23159, 23167, 23173, 23189, 23197, 23201, 23203, 23209, 23227, 23251, 23269, 23279], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch162 : CertifiedBatch primeCheckBool :=
+noncomputable def batch162 : qD primeCheckBool :=
   ⟨[23291, 23293, 23297, 23311, 23321, 23327, 23333, 23339, 23357, 23369, 23371, 23399, 23417, 23431, 23447, 23459], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch163 : CertifiedBatch primeCheckBool :=
+noncomputable def batch163 : qD primeCheckBool :=
   ⟨[23473, 23497, 23509, 23531, 23537, 23539, 23549, 23557, 23561, 23563, 23567, 23581, 23593, 23599, 23603, 23609], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch164 : CertifiedBatch primeCheckBool :=
+noncomputable def batch164 : qD primeCheckBool :=
   ⟨[23623, 23627, 23629, 23633, 23663, 23669, 23671, 23677, 23687, 23689, 23719, 23741, 23743, 23747, 23753, 23761], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch165 : CertifiedBatch primeCheckBool :=
+noncomputable def batch165 : qD primeCheckBool :=
   ⟨[23767, 23773, 23789, 23801, 23813, 23819, 23827, 23831, 23833, 23857, 23869, 23873, 23879, 23887, 23893, 23899], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch166 : CertifiedBatch primeCheckBool :=
+noncomputable def batch166 : qD primeCheckBool :=
   ⟨[23909, 23911, 23917, 23929, 23957, 23971, 23977, 23981, 23993, 24001, 24007, 24019, 24023, 24029, 24043, 24049], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch167 : CertifiedBatch primeCheckBool :=
+noncomputable def batch167 : qD primeCheckBool :=
   ⟨[24061, 24071, 24077, 24083, 24091, 24097, 24103, 24107, 24109, 24113, 24121, 24133, 24137, 24151, 24169, 24179], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch168 : CertifiedBatch primeCheckBool :=
+noncomputable def batch168 : qD primeCheckBool :=
   ⟨[24181, 24197, 24203, 24223, 24229, 24239, 24247, 24251, 24281, 24317, 24329, 24337, 24359, 24371, 24373, 24379], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch169 : CertifiedBatch primeCheckBool :=
+noncomputable def batch169 : qD primeCheckBool :=
   ⟨[24391, 24407, 24413, 24419, 24421, 24439, 24443, 24469, 24473, 24481, 24499, 24509, 24517, 24527, 24533, 24547], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch170 : CertifiedBatch primeCheckBool :=
+noncomputable def batch170 : qD primeCheckBool :=
   ⟨[24551, 24571, 24593, 24611, 24623, 24631, 24659, 24671, 24677, 24683, 24691, 24697, 24709, 24733, 24749, 24763], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch171 : CertifiedBatch primeCheckBool :=
+noncomputable def batch171 : qD primeCheckBool :=
   ⟨[24767, 24781, 24793, 24799, 24809, 24821, 24841, 24847, 24851, 24859, 24877, 24889, 24907, 24917, 24919, 24923], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch172 : CertifiedBatch primeCheckBool :=
+noncomputable def batch172 : qD primeCheckBool :=
   ⟨[24943, 24953, 24967, 24971, 24977, 24979, 24989, 25013, 25031, 25033, 25037, 25057, 25073, 25087, 25097, 25111], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch173 : CertifiedBatch primeCheckBool :=
+noncomputable def batch173 : qD primeCheckBool :=
   ⟨[25117, 25121, 25127, 25147, 25153, 25163, 25169, 25171, 25183, 25189, 25219, 25229, 25237, 25243, 25247, 25253], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch174 : CertifiedBatch primeCheckBool :=
+noncomputable def batch174 : qD primeCheckBool :=
   ⟨[25261, 25301, 25303, 25307, 25309, 25321, 25339, 25343, 25349, 25357, 25367, 25373, 25391, 25409, 25411, 25423], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch175 : CertifiedBatch primeCheckBool :=
+noncomputable def batch175 : qD primeCheckBool :=
   ⟨[25439, 25447, 25453, 25457, 25463, 25469, 25471, 25523, 25537, 25541, 25561, 25577, 25579, 25583, 25589, 25601], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch176 : CertifiedBatch primeCheckBool :=
+noncomputable def batch176 : qD primeCheckBool :=
   ⟨[25603, 25609, 25621, 25633, 25639, 25643, 25657, 25667, 25673, 25679, 25693, 25703, 25717, 25733, 25741, 25747], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch177 : CertifiedBatch primeCheckBool :=
+noncomputable def batch177 : qD primeCheckBool :=
   ⟨[25759, 25763, 25771, 25793, 25799, 25801, 25819, 25841, 25847, 25849, 25867, 25873, 25889, 25903, 25913, 25919], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch178 : CertifiedBatch primeCheckBool :=
+noncomputable def batch178 : qD primeCheckBool :=
   ⟨[25931, 25933, 25939, 25943, 25951, 25969, 25981, 25997, 25999, 26003, 26017, 26021, 26029, 26041, 26053, 26083], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch179 : CertifiedBatch primeCheckBool :=
+noncomputable def batch179 : qD primeCheckBool :=
   ⟨[26099, 26107, 26111, 26113, 26119, 26141, 26153, 26161, 26171, 26177, 26183, 26189, 26203, 26209, 26227, 26237], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch180 : CertifiedBatch primeCheckBool :=
+noncomputable def batch180 : qD primeCheckBool :=
   ⟨[26249, 26251, 26261, 26263, 26267, 26293, 26297, 26309, 26317, 26321, 26339, 26347, 26357, 26371, 26387, 26393], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch181 : CertifiedBatch primeCheckBool :=
+noncomputable def batch181 : qD primeCheckBool :=
   ⟨[26399, 26407, 26417, 26423, 26431, 26437, 26449, 26459, 26479, 26489, 26497, 26501, 26513, 26539, 26557, 26561], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch182 : CertifiedBatch primeCheckBool :=
+noncomputable def batch182 : qD primeCheckBool :=
   ⟨[26573, 26591, 26597, 26627, 26633, 26641, 26647, 26669, 26681, 26683, 26687, 26693, 26699, 26701, 26711, 26713], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch183 : CertifiedBatch primeCheckBool :=
+noncomputable def batch183 : qD primeCheckBool :=
   ⟨[26717, 26723, 26729, 26731, 26737, 26759, 26777, 26783, 26801, 26813, 26821, 26833, 26839, 26849, 26861, 26863], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch184 : CertifiedBatch primeCheckBool :=
+noncomputable def batch184 : qD primeCheckBool :=
   ⟨[26879, 26881, 26891, 26893, 26903, 26921, 26927, 26947, 26951, 26953, 26959, 26981, 26987, 26993, 27011, 27017], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch185 : CertifiedBatch primeCheckBool :=
+noncomputable def batch185 : qD primeCheckBool :=
   ⟨[27031, 27043, 27059, 27061, 27067, 27073, 27077, 27091, 27103, 27107, 27109, 27127, 27143, 27179, 27191, 27197], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch186 : CertifiedBatch primeCheckBool :=
+noncomputable def batch186 : qD primeCheckBool :=
   ⟨[27211, 27239, 27241, 27253, 27259, 27271, 27277, 27281, 27283, 27299, 27329, 27337, 27361, 27367, 27397, 27407], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch187 : CertifiedBatch primeCheckBool :=
+noncomputable def batch187 : qD primeCheckBool :=
   ⟨[27409, 27427, 27431, 27437, 27449, 27457, 27479, 27481, 27487, 27509, 27527, 27529, 27539, 27541, 27551, 27581], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch188 : CertifiedBatch primeCheckBool :=
+noncomputable def batch188 : qD primeCheckBool :=
   ⟨[27583, 27611, 27617, 27631, 27647, 27653, 27673, 27689, 27691, 27697, 27701, 27733, 27737, 27739, 27743, 27749], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch189 : CertifiedBatch primeCheckBool :=
+noncomputable def batch189 : qD primeCheckBool :=
   ⟨[27751, 27763, 27767, 27773, 27779, 27791, 27793, 27799, 27803, 27809, 27817, 27823, 27827, 27847, 27851, 27883], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch190 : CertifiedBatch primeCheckBool :=
+noncomputable def batch190 : qD primeCheckBool :=
   ⟨[27893, 27901, 27917, 27919, 27941, 27943, 27947, 27953, 27961, 27967, 27983, 27997, 28001, 28019, 28027, 28031], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch191 : CertifiedBatch primeCheckBool :=
+noncomputable def batch191 : qD primeCheckBool :=
   ⟨[28051, 28057, 28069, 28081, 28087, 28097, 28099, 28109, 28111, 28123, 28151, 28163, 28181, 28183, 28201, 28211], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch192 : CertifiedBatch primeCheckBool :=
+noncomputable def batch192 : qD primeCheckBool :=
   ⟨[28219, 28229, 28277, 28279, 28283, 28289, 28297, 28307, 28309, 28319, 28349, 28351, 28387, 28393, 28403, 28409], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch193 : CertifiedBatch primeCheckBool :=
+noncomputable def batch193 : qD primeCheckBool :=
   ⟨[28411, 28429, 28433, 28439, 28447, 28463, 28477, 28493, 28499, 28513, 28517, 28537, 28541, 28547, 28549, 28559], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch194 : CertifiedBatch primeCheckBool :=
+noncomputable def batch194 : qD primeCheckBool :=
   ⟨[28571, 28573, 28579, 28591, 28597, 28603, 28607, 28619, 28621, 28627, 28631, 28643, 28649, 28657, 28661, 28663], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch195 : CertifiedBatch primeCheckBool :=
+noncomputable def batch195 : qD primeCheckBool :=
   ⟨[28669, 28687, 28697, 28703, 28711, 28723, 28729, 28751, 28753, 28759, 28771, 28789, 28793, 28807, 28813, 28817], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch196 : CertifiedBatch primeCheckBool :=
+noncomputable def batch196 : qD primeCheckBool :=
   ⟨[28837, 28843, 28859, 28867, 28871, 28879, 28901, 28909, 28921, 28927, 28933, 28949, 28961, 28979, 29009, 29017], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch197 : CertifiedBatch primeCheckBool :=
+noncomputable def batch197 : qD primeCheckBool :=
   ⟨[29021, 29023, 29027, 29033, 29059, 29063, 29077, 29101, 29123, 29129, 29131, 29137, 29147, 29153, 29167, 29173], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch198 : CertifiedBatch primeCheckBool :=
+noncomputable def batch198 : qD primeCheckBool :=
   ⟨[29179, 29191, 29201, 29207, 29209, 29221, 29231, 29243, 29251, 29269, 29287, 29297, 29303, 29311, 29327, 29333], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch199 : CertifiedBatch primeCheckBool :=
+noncomputable def batch199 : qD primeCheckBool :=
   ⟨[29339, 29347, 29363, 29383, 29387, 29389, 29399, 29401, 29411, 29423, 29429, 29437, 29443, 29453, 29473, 29483], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch200 : CertifiedBatch primeCheckBool :=
+noncomputable def batch200 : qD primeCheckBool :=
   ⟨[29501, 29527, 29531, 29537, 29567, 29569, 29573, 29581, 29587, 29599, 29611, 29629, 29633, 29641, 29663, 29669], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch201 : CertifiedBatch primeCheckBool :=
+noncomputable def batch201 : qD primeCheckBool :=
   ⟨[29671, 29683, 29717, 29723, 29741, 29753, 29759, 29761, 29789, 29803, 29819, 29833, 29837, 29851, 29863, 29867], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch202 : CertifiedBatch primeCheckBool :=
+noncomputable def batch202 : qD primeCheckBool :=
   ⟨[29873, 29879, 29881, 29917, 29921, 29927, 29947, 29959, 29983, 29989, 30011, 30013, 30029, 30047, 30059, 30071], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch203 : CertifiedBatch primeCheckBool :=
+noncomputable def batch203 : qD primeCheckBool :=
   ⟨[30089, 30091, 30097, 30103, 30109, 30113, 30119, 30133, 30137, 30139, 30161, 30169, 30181, 30187, 30197, 30203], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch204 : CertifiedBatch primeCheckBool :=
+noncomputable def batch204 : qD primeCheckBool :=
   ⟨[30211, 30223, 30241, 30253, 30259, 30269, 30271, 30293, 30307, 30313, 30319, 30323, 30341, 30347, 30367, 30389], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch205 : CertifiedBatch primeCheckBool :=
+noncomputable def batch205 : qD primeCheckBool :=
   ⟨[30391, 30403, 30427, 30431, 30449, 30467, 30469, 30491, 30493, 30497, 30509, 30517, 30529, 30539, 30553, 30557], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch206 : CertifiedBatch primeCheckBool :=
+noncomputable def batch206 : qD primeCheckBool :=
   ⟨[30559, 30577, 30593, 30631, 30637, 30643, 30649, 30661, 30671, 30677, 30689, 30697, 30703, 30707, 30713, 30727], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch207 : CertifiedBatch primeCheckBool :=
+noncomputable def batch207 : qD primeCheckBool :=
   ⟨[30757, 30763, 30773, 30781, 30803, 30809, 30817, 30829, 30839, 30841, 30851, 30853, 30859, 30869, 30871, 30881], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch208 : CertifiedBatch primeCheckBool :=
+noncomputable def batch208 : qD primeCheckBool :=
   ⟨[30893, 30911, 30931, 30937, 30941, 30949, 30971, 30977, 30983, 31013, 31019, 31033, 31039, 31051, 31063, 31069], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch209 : CertifiedBatch primeCheckBool :=
+noncomputable def batch209 : qD primeCheckBool :=
   ⟨[31079, 31081, 31091, 31121, 31123, 31139, 31147, 31151, 31153, 31159, 31177, 31181, 31183, 31189, 31193, 31219], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch210 : CertifiedBatch primeCheckBool :=
+noncomputable def batch210 : qD primeCheckBool :=
   ⟨[31223, 31231, 31237, 31247, 31249, 31253, 31259, 31267, 31271, 31277, 31307, 31319, 31321, 31327, 31333, 31337], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch211 : CertifiedBatch primeCheckBool :=
+noncomputable def batch211 : qD primeCheckBool :=
   ⟨[31357, 31379, 31387, 31391, 31393, 31397, 31469, 31477, 31481, 31489, 31511, 31513, 31517, 31531, 31541, 31543], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch212 : CertifiedBatch primeCheckBool :=
+noncomputable def batch212 : qD primeCheckBool :=
   ⟨[31547, 31567, 31573, 31583, 31601, 31607, 31627, 31643, 31649, 31657, 31663, 31667, 31687, 31699, 31721, 31723], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch213 : CertifiedBatch primeCheckBool :=
+noncomputable def batch213 : qD primeCheckBool :=
   ⟨[31727, 31729, 31741, 31751, 31769, 31771, 31793, 31799, 31817, 31847, 31849, 31859, 31873, 31883, 31891, 31907], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch214 : CertifiedBatch primeCheckBool :=
+noncomputable def batch214 : qD primeCheckBool :=
   ⟨[31957, 31963, 31973, 31981, 31991, 32003, 32009, 32027, 32029, 32051, 32057, 32059, 32063, 32069, 32077, 32083], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch215 : CertifiedBatch primeCheckBool :=
+noncomputable def batch215 : qD primeCheckBool :=
   ⟨[32089, 32099, 32117, 32119, 32141, 32143, 32159, 32173, 32183, 32189, 32191, 32203, 32213, 32233, 32237, 32251], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch216 : CertifiedBatch primeCheckBool :=
+noncomputable def batch216 : qD primeCheckBool :=
   ⟨[32257, 32261, 32297, 32299, 32303, 32309, 32321, 32323, 32327, 32341, 32353, 32359, 32363, 32369, 32371, 32377], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch217 : CertifiedBatch primeCheckBool :=
+noncomputable def batch217 : qD primeCheckBool :=
   ⟨[32381, 32401, 32411, 32413, 32423, 32429, 32441, 32443, 32467, 32479, 32491, 32497, 32503, 32507, 32531, 32533], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch218 : CertifiedBatch primeCheckBool :=
+noncomputable def batch218 : qD primeCheckBool :=
   ⟨[32537, 32561, 32563, 32569, 32573, 32579, 32587, 32603, 32609, 32611, 32621, 32633, 32647, 32653, 32687, 32693], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batch219 : CertifiedBatch primeCheckBool :=
+noncomputable def batch219 : qD primeCheckBool :=
   ⟨[32707, 32713, 32717, 32719, 32749], by decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-noncomputable def batches : List (CertifiedBatch primeCheckBool) :=
+noncomputable def batches : List (qD primeCheckBool) :=
   [batch000, batch001, batch002, batch003, batch004, batch005, batch006, batch007, batch008, batch009, batch010, batch011, batch012, batch013, batch014, batch015, batch016, batch017, batch018, batch019, batch020, batch021, batch022, batch023, batch024, batch025, batch026, batch027, batch028, batch029, batch030, batch031, batch032, batch033, batch034, batch035, batch036, batch037, batch038, batch039, batch040, batch041, batch042, batch043, batch044, batch045, batch046, batch047, batch048, batch049, batch050, batch051, batch052, batch053, batch054, batch055, batch056, batch057, batch058, batch059, batch060, batch061, batch062, batch063, batch064, batch065, batch066, batch067, batch068, batch069, batch070, batch071, batch072, batch073, batch074, batch075, batch076, batch077, batch078, batch079, batch080, batch081, batch082, batch083, batch084, batch085, batch086, batch087, batch088, batch089, batch090, batch091, batch092, batch093, batch094, batch095, batch096, batch097, batch098, batch099, batch100, batch101, batch102, batch103, batch104, batch105, batch106, batch107, batch108, batch109, batch110, batch111, batch112, batch113, batch114, batch115, batch116, batch117, batch118, batch119, batch120, batch121, batch122, batch123, batch124, batch125, batch126, batch127, batch128, batch129, batch130, batch131, batch132, batch133, batch134, batch135, batch136, batch137, batch138, batch139, batch140, batch141, batch142, batch143, batch144, batch145, batch146, batch147, batch148, batch149, batch150, batch151, batch152, batch153, batch154, batch155, batch156, batch157, batch158, batch159, batch160, batch161, batch162, batch163, batch164, batch165, batch166, batch167, batch168, batch169, batch170, batch171, batch172, batch173, batch174, batch175, batch176, batch177, batch178, batch179, batch180, batch181, batch182, batch183, batch184, batch185, batch186, batch187, batch188, batch189, batch190, batch191, batch192, batch193, batch194, batch195, batch196, batch197, batch198, batch199, batch200, batch201, batch202, batch203, batch204, batch205, batch206, batch207, batch208, batch209, batch210, batch211, batch212, batch213, batch214, batch215, batch216, batch217, batch218, batch219]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
-theorem batches_cover : certifiedPrimes batches = wheelTrialPrimes := by
+theorem batches_cover : zs              batches = qJ               := by
   decide +kernel
 
-theorem allTrialChecks : ∀ p ∈ wheelTrialPrimes, primeCheckBool p = true :=
+theorem allTrialChecks : ∀ p ∈ qJ, primeCheckBool p = true :=
   certifiedBatches_all batches batches_cover
 
 theorem rows_prime : ∀ r i : Nat, (P8WheelData.rows r).testBit i = true →
@@ -3609,7 +3609,7 @@ end P8WheelPrimeCertificate
 namespace P8Certificate
 
 /-- Eight residue rows; other residues contribute no occupied positions. -/
-def wheelRowSelect (a1 a7 a11 a13 a17 a19 a23 a29 : Nat) : Nat → Nat
+def qR (a1 a7 a11 a13 a17 a19 a23 a29 : Nat) : Nat → Nat
   | 1 => a1
   | 7 => a7
   | 11 => a11
@@ -3623,20 +3623,20 @@ def wheelRowSelect (a1 a7 a11 a13 a17 a19 a23 a29 : Nat) : Nat → Nat
 /-- Cropping the selector commutes with cropping each of its eight entries. -/
 theorem cropWheelRows_wheelRowSelect
     (a1 a7 a11 a13 a17 a19 a23 a29 start width : Nat) :
-    cropWheelRows (wheelRowSelect a1 a7 a11 a13 a17 a19 a23 a29) start width =
-      wheelRowSelect ((a1 >>> start) &&& lowMask width)
+    zj (qR a1 a7 a11 a13 a17 a19 a23 a29) start width =
+      qR ((a1 >>> start) &&& lowMask width)
         ((a7 >>> start) &&& lowMask width) ((a11 >>> start) &&& lowMask width)
         ((a13 >>> start) &&& lowMask width) ((a17 >>> start) &&& lowMask width)
         ((a19 >>> start) &&& lowMask width) ((a23 >>> start) &&& lowMask width)
         ((a29 >>> start) &&& lowMask width) := by
   funext r
-  simp only [cropWheelRows, wheelRowSelect]
+  simp only [zj, qR]
   split <;> simp_all
 
 /-- Eight scalar crop identities transport global primality to materialized local rows. -/
-theorem wheelRowSelect_crop_sound
+theorem qL
     {base start width a1 a7 a11 a13 a17 a19 a23 a29 c1 c7 c11 c13 c17 c19 c23 c29 : Nat}
-    (hs : WheelRowsSound base (wheelRowSelect a1 a7 a11 a13 a17 a19 a23 a29))
+    (hs : qI base (qR a1 a7 a11 a13 a17 a19 a23 a29))
     (h1 : c1 = (a1 >>> start) &&& lowMask width)
     (h7 : c7 = (a7 >>> start) &&& lowMask width)
     (h11 : c11 = (a11 >>> start) &&& lowMask width)
@@ -3645,9 +3645,9 @@ theorem wheelRowSelect_crop_sound
     (h19 : c19 = (a19 >>> start) &&& lowMask width)
     (h23 : c23 = (a23 >>> start) &&& lowMask width)
     (h29 : c29 = (a29 >>> start) &&& lowMask width) :
-    WheelRowsSound (base + 30 * start) (wheelRowSelect c1 c7 c11 c13 c17 c19 c23 c29) := by
+    qI             (base + 30 * start) (qR             c1 c7 c11 c13 c17 c19 c23 c29) := by
   rw [h1, h7, h11, h13, h17, h19, h23, h29, ← cropWheelRows_wheelRowSelect]
-  exact cropWheelRows_sound hs
+  exact zu hs
 
 end P8Certificate
 
@@ -3656,22 +3656,22 @@ end P8Certificate
 namespace P8Certificate
 
 /-- A cheap independent primality certificate for an arbitrary candidate witness. -/
-def wheelWitnessCheck (p : Nat) : Bool :=
-  (p == 2) || boundedOddPrimeCheck p
+def qM (p : Nat) : Bool :=
+  (p == 2) || qj p
 
-theorem wheelWitnessCheck_sound {p : Nat} (h : wheelWitnessCheck p = true) :
+theorem wheelWitnessCheck_sound {p : Nat} (h : qM p = true) :
     p.Prime ∧ p ≤ 22500 := by
-  have hparts : (p == 2) = true ∨ boundedOddPrimeCheck p = true := by
-    simpa only [wheelWitnessCheck, Bool.or_eq_true] using h
+  have hparts : (p == 2) = true ∨ qj                   p = true := by
+    simpa only [qM, Bool.or_eq_true] using h
   rcases hparts with hp | hp
   · have hp2 : p = 2 := beq_iff_eq.mp hp
     subst p
     exact ⟨by decide, by decide⟩
-  · have hp' := boundedOddPrimeCheck_sound hp
+  · have hp' := zO hp
     exact ⟨hp'.1, hp'.2.2⟩
 
-theorem wheelWitnessListCheck_sound {ps : List Nat}
-    (h : ps.all wheelWitnessCheck = true) :
+theorem zI {ps : List Nat}
+    (h : ps.all qM = true) :
     ∀ p ∈ ps, p.Prime ∧ p ≤ 22500 := by
   intro p hp
   exact wheelWitnessCheck_sound (List.all_eq_true.mp h p hp)
@@ -3680,37 +3680,37 @@ theorem wheelWitnessListCheck_sound {ps : List Nat}
 theorem positive_through_billion_of_witness_certificates
     (witnesses : Nat → Nat → List Nat)
     (hgood : ∀ b : Nat, b < 9 → ∀ t : Nat, t < 30 →
-      (witnesses b t).all wheelWitnessCheck = true)
+      (witnesses b t).all qM = true)
     (hcert : ∀ b : Nat, b < 9 → ∃ rows : Nat → Nat,
-      WheelRowsSound (30000 + 30 * (833 + 4000000 * b)) rows ∧
-      wheelBlockCoverageCheck rows (wheelLocalWidth 33330001 4000000 b)
+      qI (30000 + 30 * (833 + 4000000 * b)) rows ∧
+      qG rows (qP 33330001 4000000 b)
         (witnesses b) = true) :
     ∀ n : Nat, 6 < n → n ≤ 1000000000 → 0 < OeisA261627.a n := by
-  apply positive_through_billion_of_wheel_block_certificates
+  apply qV
     (blockWidth := 4000000) (blockCount := 9) (witnesses := witnesses)
-    (by decide) (by decide) positive_through_100000
+    (by decide) (by decide) zY
   · intro b hb t ht p hp
-    exact (wheelWitnessListCheck_sound (hgood b hb t ht) p hp).1
+    exact (zI (hgood b hb t ht) p hp).1
   · intro b hb t ht p hp
-    exact (wheelWitnessListCheck_sound (hgood b hb t ht) p hp).2
+    exact (zI (hgood b hb t ht) p hp).2
   · exact hcert
 
 /-- Nine certified blocks and the checked short prefix cover the exact target range. -/
 theorem positive_through_billion_of_code_certificates
-    (extraCode : Nat → Nat → Nat)
+    (qE : Nat → Nat → Nat)
     (hcert : ∀ b : Nat, b < 9 → ∃ rows : Nat → Nat,
-      WheelRowsSound (30000 + 30 * (833 + 4000000 * b)) rows ∧
-      wheelBlockCoverageCheck rows (wheelLocalWidth 33330001 4000000 b)
-        (fun t => wheelWitnessesForCode t (extraCode b t)) = true) :
+      qI (30000 + 30 * (833 + 4000000 * b)) rows ∧
+      qG rows (qP 33330001 4000000 b)
+        (fun t => qA t (qE b t)) = true) :
     ∀ n : Nat, 6 < n → n ≤ 1000000000 → 0 < OeisA261627.a n := by
-  apply positive_through_billion_of_wheel_block_certificates
+  apply qV
     (blockWidth := 4000000) (blockCount := 9)
-    (witnesses := fun b t => wheelWitnessesForCode t (extraCode b t))
-    (by decide) (by decide) positive_through_100000
+    (witnesses := fun b t => qA t (qE b t))
+    (by decide) (by decide) zY
   · intro b hb t ht p hp
-    exact (wheelWitnessesForCode_spec hp).1
+    exact (zK hp).1
   · intro b hb t ht p hp
-    exact (wheelWitnessesForCode_spec hp).2
+    exact (zK hp).2
   · exact hcert
 
 end P8Certificate
@@ -3723,9 +3723,9 @@ namespace P8WheelCoverage
 
 open P8Certificate
 
-theorem fromBalanced {rows : Nat → Nat} {t width : Nat} {ps : List Nat}
-    (h : Nat.land (balancedOrMasks (wheelPairMask rows t) 12 ps) (lowMask width) =
-      lowMask width) : wheelCoverageCheck rows t width ps = true := by
+theorem qC {rows : Nat → Nat} {t width : Nat} {ps : List Nat}
+    (h : Nat.land (qm (zS rows t) 12 ps) (lowMask width) =
+      lowMask width) : qB                 rows t width ps = true := by
   apply decide_eq_true
   simpa only [balancedOrMasks_eq_orMasks, wheelCoverage, Nat.land_eq] using h
 
@@ -4017,818 +4017,818 @@ def codes8 : List Nat :=
    0xdbb060200209030010620400102340d7601d07410e0a2c0100990900046b522e30b340400430094042290308063a51700807c06daa030003cb320d095a04030a0d51da0412005f2d30c300a760520604052070676941399a3045106746340fcc524643885706483053c58243c32c6ca522366e27e540901088e4552a43404c774,
    0xfa60560c150004677370080d5000280303300052000998076000509700c6b0f00000f0c8f6032a191ef9b019400b00100f08e00800b10b3000dac42029880203466459701700b20f476d386c080007b7e84c0f0705a000c07c62146e50000001105d6f9714c8b20a102a0b633b271]
 
-def extraCode (b t : Nat) : Nat :=
+def qE (b t : Nat) : Nat :=
   ([codes0, codes1, codes2, codes3, codes4, codes5, codes6, codes7, codes8].getD b []).getD t 0
 
 noncomputable def w0_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 0 0))
+  eval% (qA 0 (qE 0 0))
 
 noncomputable def w0_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 0 1))
+  eval% (qA 1 (qE 0 1))
 
 noncomputable def w0_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 0 2))
+  eval% (qA 2 (qE 0 2))
 
 noncomputable def w0_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 0 3))
+  eval% (qA 3 (qE 0 3))
 
 noncomputable def w0_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 0 4))
+  eval% (qA 4 (qE 0 4))
 
 noncomputable def w0_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 0 5))
+  eval% (qA 5 (qE 0 5))
 
 noncomputable def w0_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 0 6))
+  eval% (qA 6 (qE 0 6))
 
 noncomputable def w0_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 0 7))
+  eval% (qA 7 (qE 0 7))
 
 noncomputable def w0_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 0 8))
+  eval% (qA 8 (qE 0 8))
 
 noncomputable def w0_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 0 9))
+  eval% (qA 9 (qE 0 9))
 
 noncomputable def w0_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 0 10))
+  eval% (qA 10 (qE 0 10))
 
 noncomputable def w0_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 0 11))
+  eval% (qA 11 (qE 0 11))
 
 noncomputable def w0_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 0 12))
+  eval% (qA 12 (qE 0 12))
 
 noncomputable def w0_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 0 13))
+  eval% (qA 13 (qE 0 13))
 
 noncomputable def w0_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 0 14))
+  eval% (qA 14 (qE 0 14))
 
 noncomputable def w0_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 0 15))
+  eval% (qA 15 (qE 0 15))
 
 noncomputable def w0_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 0 16))
+  eval% (qA 16 (qE 0 16))
 
 noncomputable def w0_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 0 17))
+  eval% (qA 17 (qE 0 17))
 
 noncomputable def w0_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 0 18))
+  eval% (qA 18 (qE 0 18))
 
 noncomputable def w0_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 0 19))
+  eval% (qA 19 (qE 0 19))
 
 noncomputable def w0_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 0 20))
+  eval% (qA 20 (qE 0 20))
 
 noncomputable def w0_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 0 21))
+  eval% (qA 21 (qE 0 21))
 
 noncomputable def w0_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 0 22))
+  eval% (qA 22 (qE 0 22))
 
 noncomputable def w0_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 0 23))
+  eval% (qA 23 (qE 0 23))
 
 noncomputable def w0_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 0 24))
+  eval% (qA 24 (qE 0 24))
 
 noncomputable def w0_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 0 25))
+  eval% (qA 25 (qE 0 25))
 
 noncomputable def w0_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 0 26))
+  eval% (qA 26 (qE 0 26))
 
 noncomputable def w0_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 0 27))
+  eval% (qA 27 (qE 0 27))
 
 noncomputable def w0_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 0 28))
+  eval% (qA 28 (qE 0 28))
 
 noncomputable def w0_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 0 29))
+  eval% (qA 29 (qE 0 29))
 
 noncomputable def w1_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 1 0))
+  eval% (qA 0 (qE 1 0))
 
 noncomputable def w1_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 1 1))
+  eval% (qA 1 (qE 1 1))
 
 noncomputable def w1_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 1 2))
+  eval% (qA 2 (qE 1 2))
 
 noncomputable def w1_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 1 3))
+  eval% (qA 3 (qE 1 3))
 
 noncomputable def w1_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 1 4))
+  eval% (qA 4 (qE 1 4))
 
 noncomputable def w1_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 1 5))
+  eval% (qA 5 (qE 1 5))
 
 noncomputable def w1_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 1 6))
+  eval% (qA 6 (qE 1 6))
 
 noncomputable def w1_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 1 7))
+  eval% (qA 7 (qE 1 7))
 
 noncomputable def w1_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 1 8))
+  eval% (qA 8 (qE 1 8))
 
 noncomputable def w1_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 1 9))
+  eval% (qA 9 (qE 1 9))
 
 noncomputable def w1_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 1 10))
+  eval% (qA 10 (qE 1 10))
 
 noncomputable def w1_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 1 11))
+  eval% (qA 11 (qE 1 11))
 
 noncomputable def w1_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 1 12))
+  eval% (qA 12 (qE 1 12))
 
 noncomputable def w1_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 1 13))
+  eval% (qA 13 (qE 1 13))
 
 noncomputable def w1_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 1 14))
+  eval% (qA 14 (qE 1 14))
 
 noncomputable def w1_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 1 15))
+  eval% (qA 15 (qE 1 15))
 
 noncomputable def w1_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 1 16))
+  eval% (qA 16 (qE 1 16))
 
 noncomputable def w1_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 1 17))
+  eval% (qA 17 (qE 1 17))
 
 noncomputable def w1_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 1 18))
+  eval% (qA 18 (qE 1 18))
 
 noncomputable def w1_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 1 19))
+  eval% (qA 19 (qE 1 19))
 
 noncomputable def w1_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 1 20))
+  eval% (qA 20 (qE 1 20))
 
 noncomputable def w1_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 1 21))
+  eval% (qA 21 (qE 1 21))
 
 noncomputable def w1_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 1 22))
+  eval% (qA 22 (qE 1 22))
 
 noncomputable def w1_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 1 23))
+  eval% (qA 23 (qE 1 23))
 
 noncomputable def w1_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 1 24))
+  eval% (qA 24 (qE 1 24))
 
 noncomputable def w1_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 1 25))
+  eval% (qA 25 (qE 1 25))
 
 noncomputable def w1_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 1 26))
+  eval% (qA 26 (qE 1 26))
 
 noncomputable def w1_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 1 27))
+  eval% (qA 27 (qE 1 27))
 
 noncomputable def w1_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 1 28))
+  eval% (qA 28 (qE 1 28))
 
 noncomputable def w1_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 1 29))
+  eval% (qA 29 (qE 1 29))
 
 noncomputable def w2_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 2 0))
+  eval% (qA 0 (qE 2 0))
 
 noncomputable def w2_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 2 1))
+  eval% (qA 1 (qE 2 1))
 
 noncomputable def w2_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 2 2))
+  eval% (qA 2 (qE 2 2))
 
 noncomputable def w2_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 2 3))
+  eval% (qA 3 (qE 2 3))
 
 noncomputable def w2_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 2 4))
+  eval% (qA 4 (qE 2 4))
 
 noncomputable def w2_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 2 5))
+  eval% (qA 5 (qE 2 5))
 
 noncomputable def w2_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 2 6))
+  eval% (qA 6 (qE 2 6))
 
 noncomputable def w2_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 2 7))
+  eval% (qA 7 (qE 2 7))
 
 noncomputable def w2_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 2 8))
+  eval% (qA 8 (qE 2 8))
 
 noncomputable def w2_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 2 9))
+  eval% (qA 9 (qE 2 9))
 
 noncomputable def w2_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 2 10))
+  eval% (qA 10 (qE 2 10))
 
 noncomputable def w2_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 2 11))
+  eval% (qA 11 (qE 2 11))
 
 noncomputable def w2_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 2 12))
+  eval% (qA 12 (qE 2 12))
 
 noncomputable def w2_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 2 13))
+  eval% (qA 13 (qE 2 13))
 
 noncomputable def w2_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 2 14))
+  eval% (qA 14 (qE 2 14))
 
 noncomputable def w2_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 2 15))
+  eval% (qA 15 (qE 2 15))
 
 noncomputable def w2_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 2 16))
+  eval% (qA 16 (qE 2 16))
 
 noncomputable def w2_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 2 17))
+  eval% (qA 17 (qE 2 17))
 
 noncomputable def w2_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 2 18))
+  eval% (qA 18 (qE 2 18))
 
 noncomputable def w2_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 2 19))
+  eval% (qA 19 (qE 2 19))
 
 noncomputable def w2_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 2 20))
+  eval% (qA 20 (qE 2 20))
 
 noncomputable def w2_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 2 21))
+  eval% (qA 21 (qE 2 21))
 
 noncomputable def w2_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 2 22))
+  eval% (qA 22 (qE 2 22))
 
 noncomputable def w2_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 2 23))
+  eval% (qA 23 (qE 2 23))
 
 noncomputable def w2_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 2 24))
+  eval% (qA 24 (qE 2 24))
 
 noncomputable def w2_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 2 25))
+  eval% (qA 25 (qE 2 25))
 
 noncomputable def w2_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 2 26))
+  eval% (qA 26 (qE 2 26))
 
 noncomputable def w2_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 2 27))
+  eval% (qA 27 (qE 2 27))
 
 noncomputable def w2_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 2 28))
+  eval% (qA 28 (qE 2 28))
 
 noncomputable def w2_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 2 29))
+  eval% (qA 29 (qE 2 29))
 
 noncomputable def w3_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 3 0))
+  eval% (qA 0 (qE 3 0))
 
 noncomputable def w3_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 3 1))
+  eval% (qA 1 (qE 3 1))
 
 noncomputable def w3_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 3 2))
+  eval% (qA 2 (qE 3 2))
 
 noncomputable def w3_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 3 3))
+  eval% (qA 3 (qE 3 3))
 
 noncomputable def w3_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 3 4))
+  eval% (qA 4 (qE 3 4))
 
 noncomputable def w3_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 3 5))
+  eval% (qA 5 (qE 3 5))
 
 noncomputable def w3_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 3 6))
+  eval% (qA 6 (qE 3 6))
 
 noncomputable def w3_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 3 7))
+  eval% (qA 7 (qE 3 7))
 
 noncomputable def w3_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 3 8))
+  eval% (qA 8 (qE 3 8))
 
 noncomputable def w3_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 3 9))
+  eval% (qA 9 (qE 3 9))
 
 noncomputable def w3_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 3 10))
+  eval% (qA 10 (qE 3 10))
 
 noncomputable def w3_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 3 11))
+  eval% (qA 11 (qE 3 11))
 
 noncomputable def w3_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 3 12))
+  eval% (qA 12 (qE 3 12))
 
 noncomputable def w3_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 3 13))
+  eval% (qA 13 (qE 3 13))
 
 noncomputable def w3_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 3 14))
+  eval% (qA 14 (qE 3 14))
 
 noncomputable def w3_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 3 15))
+  eval% (qA 15 (qE 3 15))
 
 noncomputable def w3_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 3 16))
+  eval% (qA 16 (qE 3 16))
 
 noncomputable def w3_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 3 17))
+  eval% (qA 17 (qE 3 17))
 
 noncomputable def w3_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 3 18))
+  eval% (qA 18 (qE 3 18))
 
 noncomputable def w3_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 3 19))
+  eval% (qA 19 (qE 3 19))
 
 noncomputable def w3_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 3 20))
+  eval% (qA 20 (qE 3 20))
 
 noncomputable def w3_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 3 21))
+  eval% (qA 21 (qE 3 21))
 
 noncomputable def w3_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 3 22))
+  eval% (qA 22 (qE 3 22))
 
 noncomputable def w3_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 3 23))
+  eval% (qA 23 (qE 3 23))
 
 noncomputable def w3_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 3 24))
+  eval% (qA 24 (qE 3 24))
 
 noncomputable def w3_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 3 25))
+  eval% (qA 25 (qE 3 25))
 
 noncomputable def w3_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 3 26))
+  eval% (qA 26 (qE 3 26))
 
 noncomputable def w3_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 3 27))
+  eval% (qA 27 (qE 3 27))
 
 noncomputable def w3_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 3 28))
+  eval% (qA 28 (qE 3 28))
 
 noncomputable def w3_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 3 29))
+  eval% (qA 29 (qE 3 29))
 
 noncomputable def w4_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 4 0))
+  eval% (qA 0 (qE 4 0))
 
 noncomputable def w4_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 4 1))
+  eval% (qA 1 (qE 4 1))
 
 noncomputable def w4_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 4 2))
+  eval% (qA 2 (qE 4 2))
 
 noncomputable def w4_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 4 3))
+  eval% (qA 3 (qE 4 3))
 
 noncomputable def w4_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 4 4))
+  eval% (qA 4 (qE 4 4))
 
 noncomputable def w4_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 4 5))
+  eval% (qA 5 (qE 4 5))
 
 noncomputable def w4_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 4 6))
+  eval% (qA 6 (qE 4 6))
 
 noncomputable def w4_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 4 7))
+  eval% (qA 7 (qE 4 7))
 
 noncomputable def w4_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 4 8))
+  eval% (qA 8 (qE 4 8))
 
 noncomputable def w4_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 4 9))
+  eval% (qA 9 (qE 4 9))
 
 noncomputable def w4_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 4 10))
+  eval% (qA 10 (qE 4 10))
 
 noncomputable def w4_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 4 11))
+  eval% (qA 11 (qE 4 11))
 
 noncomputable def w4_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 4 12))
+  eval% (qA 12 (qE 4 12))
 
 noncomputable def w4_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 4 13))
+  eval% (qA 13 (qE 4 13))
 
 noncomputable def w4_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 4 14))
+  eval% (qA 14 (qE 4 14))
 
 noncomputable def w4_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 4 15))
+  eval% (qA 15 (qE 4 15))
 
 noncomputable def w4_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 4 16))
+  eval% (qA 16 (qE 4 16))
 
 noncomputable def w4_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 4 17))
+  eval% (qA 17 (qE 4 17))
 
 noncomputable def w4_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 4 18))
+  eval% (qA 18 (qE 4 18))
 
 noncomputable def w4_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 4 19))
+  eval% (qA 19 (qE 4 19))
 
 noncomputable def w4_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 4 20))
+  eval% (qA 20 (qE 4 20))
 
 noncomputable def w4_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 4 21))
+  eval% (qA 21 (qE 4 21))
 
 noncomputable def w4_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 4 22))
+  eval% (qA 22 (qE 4 22))
 
 noncomputable def w4_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 4 23))
+  eval% (qA 23 (qE 4 23))
 
 noncomputable def w4_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 4 24))
+  eval% (qA 24 (qE 4 24))
 
 noncomputable def w4_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 4 25))
+  eval% (qA 25 (qE 4 25))
 
 noncomputable def w4_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 4 26))
+  eval% (qA 26 (qE 4 26))
 
 noncomputable def w4_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 4 27))
+  eval% (qA 27 (qE 4 27))
 
 noncomputable def w4_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 4 28))
+  eval% (qA 28 (qE 4 28))
 
 noncomputable def w4_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 4 29))
+  eval% (qA 29 (qE 4 29))
 
 noncomputable def w5_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 5 0))
+  eval% (qA 0 (qE 5 0))
 
 noncomputable def w5_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 5 1))
+  eval% (qA 1 (qE 5 1))
 
 noncomputable def w5_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 5 2))
+  eval% (qA 2 (qE 5 2))
 
 noncomputable def w5_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 5 3))
+  eval% (qA 3 (qE 5 3))
 
 noncomputable def w5_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 5 4))
+  eval% (qA 4 (qE 5 4))
 
 noncomputable def w5_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 5 5))
+  eval% (qA 5 (qE 5 5))
 
 noncomputable def w5_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 5 6))
+  eval% (qA 6 (qE 5 6))
 
 noncomputable def w5_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 5 7))
+  eval% (qA 7 (qE 5 7))
 
 noncomputable def w5_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 5 8))
+  eval% (qA 8 (qE 5 8))
 
 noncomputable def w5_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 5 9))
+  eval% (qA 9 (qE 5 9))
 
 noncomputable def w5_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 5 10))
+  eval% (qA 10 (qE 5 10))
 
 noncomputable def w5_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 5 11))
+  eval% (qA 11 (qE 5 11))
 
 noncomputable def w5_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 5 12))
+  eval% (qA 12 (qE 5 12))
 
 noncomputable def w5_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 5 13))
+  eval% (qA 13 (qE 5 13))
 
 noncomputable def w5_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 5 14))
+  eval% (qA 14 (qE 5 14))
 
 noncomputable def w5_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 5 15))
+  eval% (qA 15 (qE 5 15))
 
 noncomputable def w5_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 5 16))
+  eval% (qA 16 (qE 5 16))
 
 noncomputable def w5_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 5 17))
+  eval% (qA 17 (qE 5 17))
 
 noncomputable def w5_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 5 18))
+  eval% (qA 18 (qE 5 18))
 
 noncomputable def w5_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 5 19))
+  eval% (qA 19 (qE 5 19))
 
 noncomputable def w5_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 5 20))
+  eval% (qA 20 (qE 5 20))
 
 noncomputable def w5_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 5 21))
+  eval% (qA 21 (qE 5 21))
 
 noncomputable def w5_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 5 22))
+  eval% (qA 22 (qE 5 22))
 
 noncomputable def w5_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 5 23))
+  eval% (qA 23 (qE 5 23))
 
 noncomputable def w5_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 5 24))
+  eval% (qA 24 (qE 5 24))
 
 noncomputable def w5_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 5 25))
+  eval% (qA 25 (qE 5 25))
 
 noncomputable def w5_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 5 26))
+  eval% (qA 26 (qE 5 26))
 
 noncomputable def w5_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 5 27))
+  eval% (qA 27 (qE 5 27))
 
 noncomputable def w5_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 5 28))
+  eval% (qA 28 (qE 5 28))
 
 noncomputable def w5_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 5 29))
+  eval% (qA 29 (qE 5 29))
 
 noncomputable def w6_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 6 0))
+  eval% (qA 0 (qE 6 0))
 
 noncomputable def w6_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 6 1))
+  eval% (qA 1 (qE 6 1))
 
 noncomputable def w6_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 6 2))
+  eval% (qA 2 (qE 6 2))
 
 noncomputable def w6_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 6 3))
+  eval% (qA 3 (qE 6 3))
 
 noncomputable def w6_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 6 4))
+  eval% (qA 4 (qE 6 4))
 
 noncomputable def w6_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 6 5))
+  eval% (qA 5 (qE 6 5))
 
 noncomputable def w6_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 6 6))
+  eval% (qA 6 (qE 6 6))
 
 noncomputable def w6_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 6 7))
+  eval% (qA 7 (qE 6 7))
 
 noncomputable def w6_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 6 8))
+  eval% (qA 8 (qE 6 8))
 
 noncomputable def w6_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 6 9))
+  eval% (qA 9 (qE 6 9))
 
 noncomputable def w6_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 6 10))
+  eval% (qA 10 (qE 6 10))
 
 noncomputable def w6_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 6 11))
+  eval% (qA 11 (qE 6 11))
 
 noncomputable def w6_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 6 12))
+  eval% (qA 12 (qE 6 12))
 
 noncomputable def w6_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 6 13))
+  eval% (qA 13 (qE 6 13))
 
 noncomputable def w6_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 6 14))
+  eval% (qA 14 (qE 6 14))
 
 noncomputable def w6_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 6 15))
+  eval% (qA 15 (qE 6 15))
 
 noncomputable def w6_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 6 16))
+  eval% (qA 16 (qE 6 16))
 
 noncomputable def w6_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 6 17))
+  eval% (qA 17 (qE 6 17))
 
 noncomputable def w6_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 6 18))
+  eval% (qA 18 (qE 6 18))
 
 noncomputable def w6_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 6 19))
+  eval% (qA 19 (qE 6 19))
 
 noncomputable def w6_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 6 20))
+  eval% (qA 20 (qE 6 20))
 
 noncomputable def w6_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 6 21))
+  eval% (qA 21 (qE 6 21))
 
 noncomputable def w6_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 6 22))
+  eval% (qA 22 (qE 6 22))
 
 noncomputable def w6_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 6 23))
+  eval% (qA 23 (qE 6 23))
 
 noncomputable def w6_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 6 24))
+  eval% (qA 24 (qE 6 24))
 
 noncomputable def w6_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 6 25))
+  eval% (qA 25 (qE 6 25))
 
 noncomputable def w6_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 6 26))
+  eval% (qA 26 (qE 6 26))
 
 noncomputable def w6_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 6 27))
+  eval% (qA 27 (qE 6 27))
 
 noncomputable def w6_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 6 28))
+  eval% (qA 28 (qE 6 28))
 
 noncomputable def w6_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 6 29))
+  eval% (qA 29 (qE 6 29))
 
 noncomputable def w7_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 7 0))
+  eval% (qA 0 (qE 7 0))
 
 noncomputable def w7_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 7 1))
+  eval% (qA 1 (qE 7 1))
 
 noncomputable def w7_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 7 2))
+  eval% (qA 2 (qE 7 2))
 
 noncomputable def w7_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 7 3))
+  eval% (qA 3 (qE 7 3))
 
 noncomputable def w7_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 7 4))
+  eval% (qA 4 (qE 7 4))
 
 noncomputable def w7_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 7 5))
+  eval% (qA 5 (qE 7 5))
 
 noncomputable def w7_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 7 6))
+  eval% (qA 6 (qE 7 6))
 
 noncomputable def w7_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 7 7))
+  eval% (qA 7 (qE 7 7))
 
 noncomputable def w7_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 7 8))
+  eval% (qA 8 (qE 7 8))
 
 noncomputable def w7_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 7 9))
+  eval% (qA 9 (qE 7 9))
 
 noncomputable def w7_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 7 10))
+  eval% (qA 10 (qE 7 10))
 
 noncomputable def w7_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 7 11))
+  eval% (qA 11 (qE 7 11))
 
 noncomputable def w7_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 7 12))
+  eval% (qA 12 (qE 7 12))
 
 noncomputable def w7_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 7 13))
+  eval% (qA 13 (qE 7 13))
 
 noncomputable def w7_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 7 14))
+  eval% (qA 14 (qE 7 14))
 
 noncomputable def w7_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 7 15))
+  eval% (qA 15 (qE 7 15))
 
 noncomputable def w7_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 7 16))
+  eval% (qA 16 (qE 7 16))
 
 noncomputable def w7_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 7 17))
+  eval% (qA 17 (qE 7 17))
 
 noncomputable def w7_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 7 18))
+  eval% (qA 18 (qE 7 18))
 
 noncomputable def w7_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 7 19))
+  eval% (qA 19 (qE 7 19))
 
 noncomputable def w7_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 7 20))
+  eval% (qA 20 (qE 7 20))
 
 noncomputable def w7_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 7 21))
+  eval% (qA 21 (qE 7 21))
 
 noncomputable def w7_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 7 22))
+  eval% (qA 22 (qE 7 22))
 
 noncomputable def w7_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 7 23))
+  eval% (qA 23 (qE 7 23))
 
 noncomputable def w7_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 7 24))
+  eval% (qA 24 (qE 7 24))
 
 noncomputable def w7_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 7 25))
+  eval% (qA 25 (qE 7 25))
 
 noncomputable def w7_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 7 26))
+  eval% (qA 26 (qE 7 26))
 
 noncomputable def w7_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 7 27))
+  eval% (qA 27 (qE 7 27))
 
 noncomputable def w7_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 7 28))
+  eval% (qA 28 (qE 7 28))
 
 noncomputable def w7_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 7 29))
+  eval% (qA 29 (qE 7 29))
 
 noncomputable def w8_0 : List Nat :=
-  eval% (wheelWitnessesForCode 0 (extraCode 8 0))
+  eval% (qA 0 (qE 8 0))
 
 noncomputable def w8_1 : List Nat :=
-  eval% (wheelWitnessesForCode 1 (extraCode 8 1))
+  eval% (qA 1 (qE 8 1))
 
 noncomputable def w8_2 : List Nat :=
-  eval% (wheelWitnessesForCode 2 (extraCode 8 2))
+  eval% (qA 2 (qE 8 2))
 
 noncomputable def w8_3 : List Nat :=
-  eval% (wheelWitnessesForCode 3 (extraCode 8 3))
+  eval% (qA 3 (qE 8 3))
 
 noncomputable def w8_4 : List Nat :=
-  eval% (wheelWitnessesForCode 4 (extraCode 8 4))
+  eval% (qA 4 (qE 8 4))
 
 noncomputable def w8_5 : List Nat :=
-  eval% (wheelWitnessesForCode 5 (extraCode 8 5))
+  eval% (qA 5 (qE 8 5))
 
 noncomputable def w8_6 : List Nat :=
-  eval% (wheelWitnessesForCode 6 (extraCode 8 6))
+  eval% (qA 6 (qE 8 6))
 
 noncomputable def w8_7 : List Nat :=
-  eval% (wheelWitnessesForCode 7 (extraCode 8 7))
+  eval% (qA 7 (qE 8 7))
 
 noncomputable def w8_8 : List Nat :=
-  eval% (wheelWitnessesForCode 8 (extraCode 8 8))
+  eval% (qA 8 (qE 8 8))
 
 noncomputable def w8_9 : List Nat :=
-  eval% (wheelWitnessesForCode 9 (extraCode 8 9))
+  eval% (qA 9 (qE 8 9))
 
 noncomputable def w8_10 : List Nat :=
-  eval% (wheelWitnessesForCode 10 (extraCode 8 10))
+  eval% (qA 10 (qE 8 10))
 
 noncomputable def w8_11 : List Nat :=
-  eval% (wheelWitnessesForCode 11 (extraCode 8 11))
+  eval% (qA 11 (qE 8 11))
 
 noncomputable def w8_12 : List Nat :=
-  eval% (wheelWitnessesForCode 12 (extraCode 8 12))
+  eval% (qA 12 (qE 8 12))
 
 noncomputable def w8_13 : List Nat :=
-  eval% (wheelWitnessesForCode 13 (extraCode 8 13))
+  eval% (qA 13 (qE 8 13))
 
 noncomputable def w8_14 : List Nat :=
-  eval% (wheelWitnessesForCode 14 (extraCode 8 14))
+  eval% (qA 14 (qE 8 14))
 
 noncomputable def w8_15 : List Nat :=
-  eval% (wheelWitnessesForCode 15 (extraCode 8 15))
+  eval% (qA 15 (qE 8 15))
 
 noncomputable def w8_16 : List Nat :=
-  eval% (wheelWitnessesForCode 16 (extraCode 8 16))
+  eval% (qA 16 (qE 8 16))
 
 noncomputable def w8_17 : List Nat :=
-  eval% (wheelWitnessesForCode 17 (extraCode 8 17))
+  eval% (qA 17 (qE 8 17))
 
 noncomputable def w8_18 : List Nat :=
-  eval% (wheelWitnessesForCode 18 (extraCode 8 18))
+  eval% (qA 18 (qE 8 18))
 
 noncomputable def w8_19 : List Nat :=
-  eval% (wheelWitnessesForCode 19 (extraCode 8 19))
+  eval% (qA 19 (qE 8 19))
 
 noncomputable def w8_20 : List Nat :=
-  eval% (wheelWitnessesForCode 20 (extraCode 8 20))
+  eval% (qA 20 (qE 8 20))
 
 noncomputable def w8_21 : List Nat :=
-  eval% (wheelWitnessesForCode 21 (extraCode 8 21))
+  eval% (qA 21 (qE 8 21))
 
 noncomputable def w8_22 : List Nat :=
-  eval% (wheelWitnessesForCode 22 (extraCode 8 22))
+  eval% (qA 22 (qE 8 22))
 
 noncomputable def w8_23 : List Nat :=
-  eval% (wheelWitnessesForCode 23 (extraCode 8 23))
+  eval% (qA 23 (qE 8 23))
 
 noncomputable def w8_24 : List Nat :=
-  eval% (wheelWitnessesForCode 24 (extraCode 8 24))
+  eval% (qA 24 (qE 8 24))
 
 noncomputable def w8_25 : List Nat :=
-  eval% (wheelWitnessesForCode 25 (extraCode 8 25))
+  eval% (qA 25 (qE 8 25))
 
 noncomputable def w8_26 : List Nat :=
-  eval% (wheelWitnessesForCode 26 (extraCode 8 26))
+  eval% (qA 26 (qE 8 26))
 
 noncomputable def w8_27 : List Nat :=
-  eval% (wheelWitnessesForCode 27 (extraCode 8 27))
+  eval% (qA 27 (qE 8 27))
 
 noncomputable def w8_28 : List Nat :=
-  eval% (wheelWitnessesForCode 28 (extraCode 8 28))
+  eval% (qA 28 (qE 8 28))
 
 noncomputable def w8_29 : List Nat :=
-  eval% (wheelWitnessesForCode 29 (extraCode 8 29))
+  eval% (qA 29 (qE 8 29))
 
 noncomputable def ws0 : List (List Nat) :=
   [w0_0, w0_1, w0_2, w0_3, w0_4, w0_5, w0_6, w0_7, w0_8, w0_9, w0_10, w0_11, w0_12, w0_13, w0_14, w0_15, w0_16, w0_17, w0_18, w0_19, w0_20, w0_21, w0_22, w0_23, w0_24, w0_25, w0_26, w0_27, w0_28, w0_29]
@@ -4863,59 +4863,59 @@ noncomputable def witnesses (b t : Nat) : List Nat :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good0 :
-    (List.range 30).all (fun t => (witnesses 0 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 0 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good1 :
-    (List.range 30).all (fun t => (witnesses 1 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 1 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good2 :
-    (List.range 30).all (fun t => (witnesses 2 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 2 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good3 :
-    (List.range 30).all (fun t => (witnesses 3 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 3 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good4 :
-    (List.range 30).all (fun t => (witnesses 4 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 4 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good5 :
-    (List.range 30).all (fun t => (witnesses 5 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 5 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good6 :
-    (List.range 30).all (fun t => (witnesses 6 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 6 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good7 :
-    (List.range 30).all (fun t => (witnesses 7 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 7 t).all qM               ) = true := by
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 theorem good8 :
-    (List.range 30).all (fun t => (witnesses 8 t).all wheelWitnessCheck) = true := by
+    (List.range 30).all (fun t => (witnesses 8 t).all qM               ) = true := by
   decide +kernel
 
 theorem allWitnessesGood : ∀ b : Nat, b < 9 → ∀ t : Nat, t < 30 →
-    (witnesses b t).all wheelWitnessCheck = true := by
+    (witnesses b t).all qM                = true := by
   intro b hb t ht
   have hb' : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨ b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8 := by omega
   rcases hb' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -4994,11 +4994,11 @@ theorem e0_29 : c0_29 = (P8WheelData.b29 >>> 833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows0 : Nat → Nat :=
-  wheelRowSelect c0_1 c0_7 c0_11 c0_13 c0_17 c0_19 c0_23 c0_29
+  qR c0_1 c0_7 c0_11 c0_13 c0_17 c0_19 c0_23 c0_29
 
 theorem localRows0_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 0)) localRows0 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 0)) localRows0 := by
+  exact qL
     (base := 30000) (start := 833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -5007,247 +5007,247 @@ theorem localRows0_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_0 :
-    {_token : Nat // wheelCoverageCheck localRows0 0 4000000 (witnesses 0 0) = true} :=
+    {_token : Nat // qB localRows0 0 4000000 (witnesses 0 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_1 :
-    {_token : Nat // wheelCoverageCheck localRows0 1 4000000 (witnesses 0 1) = true} :=
+    {_token : Nat // qB localRows0 1 4000000 (witnesses 0 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_2 :
-    {_token : Nat // wheelCoverageCheck localRows0 2 4000000 (witnesses 0 2) = true} :=
+    {_token : Nat // qB localRows0 2 4000000 (witnesses 0 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_3 :
-    {_token : Nat // wheelCoverageCheck localRows0 3 4000000 (witnesses 0 3) = true} :=
+    {_token : Nat // qB localRows0 3 4000000 (witnesses 0 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_4 :
-    {_token : Nat // wheelCoverageCheck localRows0 4 4000000 (witnesses 0 4) = true} :=
+    {_token : Nat // qB localRows0 4 4000000 (witnesses 0 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_5 :
-    {_token : Nat // wheelCoverageCheck localRows0 5 4000000 (witnesses 0 5) = true} :=
+    {_token : Nat // qB localRows0 5 4000000 (witnesses 0 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_6 :
-    {_token : Nat // wheelCoverageCheck localRows0 6 4000000 (witnesses 0 6) = true} :=
+    {_token : Nat // qB localRows0 6 4000000 (witnesses 0 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_7 :
-    {_token : Nat // wheelCoverageCheck localRows0 7 4000000 (witnesses 0 7) = true} :=
+    {_token : Nat // qB localRows0 7 4000000 (witnesses 0 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_8 :
-    {_token : Nat // wheelCoverageCheck localRows0 8 4000000 (witnesses 0 8) = true} :=
+    {_token : Nat // qB localRows0 8 4000000 (witnesses 0 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_9 :
-    {_token : Nat // wheelCoverageCheck localRows0 9 4000000 (witnesses 0 9) = true} :=
+    {_token : Nat // qB localRows0 9 4000000 (witnesses 0 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_10 :
-    {_token : Nat // wheelCoverageCheck localRows0 10 4000000 (witnesses 0 10) = true} :=
+    {_token : Nat // qB localRows0 10 4000000 (witnesses 0 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_11 :
-    {_token : Nat // wheelCoverageCheck localRows0 11 4000000 (witnesses 0 11) = true} :=
+    {_token : Nat // qB localRows0 11 4000000 (witnesses 0 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_12 :
-    {_token : Nat // wheelCoverageCheck localRows0 12 4000000 (witnesses 0 12) = true} :=
+    {_token : Nat // qB localRows0 12 4000000 (witnesses 0 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_13 :
-    {_token : Nat // wheelCoverageCheck localRows0 13 4000000 (witnesses 0 13) = true} :=
+    {_token : Nat // qB localRows0 13 4000000 (witnesses 0 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_14 :
-    {_token : Nat // wheelCoverageCheck localRows0 14 4000000 (witnesses 0 14) = true} :=
+    {_token : Nat // qB localRows0 14 4000000 (witnesses 0 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_15 :
-    {_token : Nat // wheelCoverageCheck localRows0 15 4000000 (witnesses 0 15) = true} :=
+    {_token : Nat // qB localRows0 15 4000000 (witnesses 0 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_16 :
-    {_token : Nat // wheelCoverageCheck localRows0 16 4000000 (witnesses 0 16) = true} :=
+    {_token : Nat // qB localRows0 16 4000000 (witnesses 0 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_17 :
-    {_token : Nat // wheelCoverageCheck localRows0 17 4000000 (witnesses 0 17) = true} :=
+    {_token : Nat // qB localRows0 17 4000000 (witnesses 0 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_18 :
-    {_token : Nat // wheelCoverageCheck localRows0 18 4000000 (witnesses 0 18) = true} :=
+    {_token : Nat // qB localRows0 18 4000000 (witnesses 0 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_19 :
-    {_token : Nat // wheelCoverageCheck localRows0 19 4000000 (witnesses 0 19) = true} :=
+    {_token : Nat // qB localRows0 19 4000000 (witnesses 0 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_20 :
-    {_token : Nat // wheelCoverageCheck localRows0 20 4000000 (witnesses 0 20) = true} :=
+    {_token : Nat // qB localRows0 20 4000000 (witnesses 0 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_21 :
-    {_token : Nat // wheelCoverageCheck localRows0 21 4000000 (witnesses 0 21) = true} :=
+    {_token : Nat // qB localRows0 21 4000000 (witnesses 0 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_22 :
-    {_token : Nat // wheelCoverageCheck localRows0 22 4000000 (witnesses 0 22) = true} :=
+    {_token : Nat // qB localRows0 22 4000000 (witnesses 0 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_23 :
-    {_token : Nat // wheelCoverageCheck localRows0 23 4000000 (witnesses 0 23) = true} :=
+    {_token : Nat // qB localRows0 23 4000000 (witnesses 0 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_24 :
-    {_token : Nat // wheelCoverageCheck localRows0 24 4000000 (witnesses 0 24) = true} :=
+    {_token : Nat // qB localRows0 24 4000000 (witnesses 0 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_25 :
-    {_token : Nat // wheelCoverageCheck localRows0 25 4000000 (witnesses 0 25) = true} :=
+    {_token : Nat // qB localRows0 25 4000000 (witnesses 0 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_26 :
-    {_token : Nat // wheelCoverageCheck localRows0 26 4000000 (witnesses 0 26) = true} :=
+    {_token : Nat // qB localRows0 26 4000000 (witnesses 0 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_27 :
-    {_token : Nat // wheelCoverageCheck localRows0 27 4000000 (witnesses 0 27) = true} :=
+    {_token : Nat // qB localRows0 27 4000000 (witnesses 0 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_28 :
-    {_token : Nat // wheelCoverageCheck localRows0 28 4000000 (witnesses 0 28) = true} :=
+    {_token : Nat // qB localRows0 28 4000000 (witnesses 0 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked0_29 :
-    {_token : Nat // wheelCoverageCheck localRows0 29 4000000 (witnesses 0 29) = true} :=
+    {_token : Nat // qB localRows0 29 4000000 (witnesses 0 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block0_checked :
-    wheelBlockCoverageCheck localRows0 (wheelLocalWidth 33330001 4000000 0)
+    qG localRows0 (qP 33330001 4000000 0)
       (fun t => witnesses 0 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows0 t 4000000 (witnesses 0 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows0 t 4000000 (witnesses 0 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked0_0.2, checked0_1.2, checked0_2.2, checked0_3.2, checked0_4.2, checked0_5.2, checked0_6.2, checked0_7.2, checked0_8.2, checked0_9.2, checked0_10.2, checked0_11.2, checked0_12.2, checked0_13.2, checked0_14.2, checked0_15.2, checked0_16.2, checked0_17.2, checked0_18.2, checked0_19.2, checked0_20.2, checked0_21.2, checked0_22.2, checked0_23.2, checked0_24.2, checked0_25.2, checked0_26.2, checked0_27.2, checked0_28.2, checked0_29.2, True.intro⟩
 
@@ -5316,11 +5316,11 @@ theorem e1_29 : c1_29 = (P8WheelData.b29 >>> 4000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows1 : Nat → Nat :=
-  wheelRowSelect c1_1 c1_7 c1_11 c1_13 c1_17 c1_19 c1_23 c1_29
+  qR c1_1 c1_7 c1_11 c1_13 c1_17 c1_19 c1_23 c1_29
 
 theorem localRows1_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 1)) localRows1 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 1)) localRows1 := by
+  exact qL
     (base := 30000) (start := 4000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -5329,247 +5329,247 @@ theorem localRows1_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_0 :
-    {_token : Nat // wheelCoverageCheck localRows1 0 4000000 (witnesses 1 0) = true} :=
+    {_token : Nat // qB localRows1 0 4000000 (witnesses 1 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_1 :
-    {_token : Nat // wheelCoverageCheck localRows1 1 4000000 (witnesses 1 1) = true} :=
+    {_token : Nat // qB localRows1 1 4000000 (witnesses 1 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_2 :
-    {_token : Nat // wheelCoverageCheck localRows1 2 4000000 (witnesses 1 2) = true} :=
+    {_token : Nat // qB localRows1 2 4000000 (witnesses 1 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_3 :
-    {_token : Nat // wheelCoverageCheck localRows1 3 4000000 (witnesses 1 3) = true} :=
+    {_token : Nat // qB localRows1 3 4000000 (witnesses 1 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_4 :
-    {_token : Nat // wheelCoverageCheck localRows1 4 4000000 (witnesses 1 4) = true} :=
+    {_token : Nat // qB localRows1 4 4000000 (witnesses 1 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_5 :
-    {_token : Nat // wheelCoverageCheck localRows1 5 4000000 (witnesses 1 5) = true} :=
+    {_token : Nat // qB localRows1 5 4000000 (witnesses 1 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_6 :
-    {_token : Nat // wheelCoverageCheck localRows1 6 4000000 (witnesses 1 6) = true} :=
+    {_token : Nat // qB localRows1 6 4000000 (witnesses 1 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_7 :
-    {_token : Nat // wheelCoverageCheck localRows1 7 4000000 (witnesses 1 7) = true} :=
+    {_token : Nat // qB localRows1 7 4000000 (witnesses 1 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_8 :
-    {_token : Nat // wheelCoverageCheck localRows1 8 4000000 (witnesses 1 8) = true} :=
+    {_token : Nat // qB localRows1 8 4000000 (witnesses 1 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_9 :
-    {_token : Nat // wheelCoverageCheck localRows1 9 4000000 (witnesses 1 9) = true} :=
+    {_token : Nat // qB localRows1 9 4000000 (witnesses 1 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_10 :
-    {_token : Nat // wheelCoverageCheck localRows1 10 4000000 (witnesses 1 10) = true} :=
+    {_token : Nat // qB localRows1 10 4000000 (witnesses 1 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_11 :
-    {_token : Nat // wheelCoverageCheck localRows1 11 4000000 (witnesses 1 11) = true} :=
+    {_token : Nat // qB localRows1 11 4000000 (witnesses 1 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_12 :
-    {_token : Nat // wheelCoverageCheck localRows1 12 4000000 (witnesses 1 12) = true} :=
+    {_token : Nat // qB localRows1 12 4000000 (witnesses 1 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_13 :
-    {_token : Nat // wheelCoverageCheck localRows1 13 4000000 (witnesses 1 13) = true} :=
+    {_token : Nat // qB localRows1 13 4000000 (witnesses 1 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_14 :
-    {_token : Nat // wheelCoverageCheck localRows1 14 4000000 (witnesses 1 14) = true} :=
+    {_token : Nat // qB localRows1 14 4000000 (witnesses 1 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_15 :
-    {_token : Nat // wheelCoverageCheck localRows1 15 4000000 (witnesses 1 15) = true} :=
+    {_token : Nat // qB localRows1 15 4000000 (witnesses 1 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_16 :
-    {_token : Nat // wheelCoverageCheck localRows1 16 4000000 (witnesses 1 16) = true} :=
+    {_token : Nat // qB localRows1 16 4000000 (witnesses 1 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_17 :
-    {_token : Nat // wheelCoverageCheck localRows1 17 4000000 (witnesses 1 17) = true} :=
+    {_token : Nat // qB localRows1 17 4000000 (witnesses 1 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_18 :
-    {_token : Nat // wheelCoverageCheck localRows1 18 4000000 (witnesses 1 18) = true} :=
+    {_token : Nat // qB localRows1 18 4000000 (witnesses 1 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_19 :
-    {_token : Nat // wheelCoverageCheck localRows1 19 4000000 (witnesses 1 19) = true} :=
+    {_token : Nat // qB localRows1 19 4000000 (witnesses 1 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_20 :
-    {_token : Nat // wheelCoverageCheck localRows1 20 4000000 (witnesses 1 20) = true} :=
+    {_token : Nat // qB localRows1 20 4000000 (witnesses 1 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_21 :
-    {_token : Nat // wheelCoverageCheck localRows1 21 4000000 (witnesses 1 21) = true} :=
+    {_token : Nat // qB localRows1 21 4000000 (witnesses 1 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_22 :
-    {_token : Nat // wheelCoverageCheck localRows1 22 4000000 (witnesses 1 22) = true} :=
+    {_token : Nat // qB localRows1 22 4000000 (witnesses 1 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_23 :
-    {_token : Nat // wheelCoverageCheck localRows1 23 4000000 (witnesses 1 23) = true} :=
+    {_token : Nat // qB localRows1 23 4000000 (witnesses 1 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_24 :
-    {_token : Nat // wheelCoverageCheck localRows1 24 4000000 (witnesses 1 24) = true} :=
+    {_token : Nat // qB localRows1 24 4000000 (witnesses 1 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_25 :
-    {_token : Nat // wheelCoverageCheck localRows1 25 4000000 (witnesses 1 25) = true} :=
+    {_token : Nat // qB localRows1 25 4000000 (witnesses 1 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_26 :
-    {_token : Nat // wheelCoverageCheck localRows1 26 4000000 (witnesses 1 26) = true} :=
+    {_token : Nat // qB localRows1 26 4000000 (witnesses 1 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_27 :
-    {_token : Nat // wheelCoverageCheck localRows1 27 4000000 (witnesses 1 27) = true} :=
+    {_token : Nat // qB localRows1 27 4000000 (witnesses 1 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_28 :
-    {_token : Nat // wheelCoverageCheck localRows1 28 4000000 (witnesses 1 28) = true} :=
+    {_token : Nat // qB localRows1 28 4000000 (witnesses 1 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked1_29 :
-    {_token : Nat // wheelCoverageCheck localRows1 29 4000000 (witnesses 1 29) = true} :=
+    {_token : Nat // qB localRows1 29 4000000 (witnesses 1 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block1_checked :
-    wheelBlockCoverageCheck localRows1 (wheelLocalWidth 33330001 4000000 1)
+    qG localRows1 (qP 33330001 4000000 1)
       (fun t => witnesses 1 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows1 t 4000000 (witnesses 1 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows1 t 4000000 (witnesses 1 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked1_0.2, checked1_1.2, checked1_2.2, checked1_3.2, checked1_4.2, checked1_5.2, checked1_6.2, checked1_7.2, checked1_8.2, checked1_9.2, checked1_10.2, checked1_11.2, checked1_12.2, checked1_13.2, checked1_14.2, checked1_15.2, checked1_16.2, checked1_17.2, checked1_18.2, checked1_19.2, checked1_20.2, checked1_21.2, checked1_22.2, checked1_23.2, checked1_24.2, checked1_25.2, checked1_26.2, checked1_27.2, checked1_28.2, checked1_29.2, True.intro⟩
 
@@ -5638,11 +5638,11 @@ theorem e2_29 : c2_29 = (P8WheelData.b29 >>> 8000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows2 : Nat → Nat :=
-  wheelRowSelect c2_1 c2_7 c2_11 c2_13 c2_17 c2_19 c2_23 c2_29
+  qR c2_1 c2_7 c2_11 c2_13 c2_17 c2_19 c2_23 c2_29
 
 theorem localRows2_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 2)) localRows2 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 2)) localRows2 := by
+  exact qL
     (base := 30000) (start := 8000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -5651,247 +5651,247 @@ theorem localRows2_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_0 :
-    {_token : Nat // wheelCoverageCheck localRows2 0 4000000 (witnesses 2 0) = true} :=
+    {_token : Nat // qB localRows2 0 4000000 (witnesses 2 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_1 :
-    {_token : Nat // wheelCoverageCheck localRows2 1 4000000 (witnesses 2 1) = true} :=
+    {_token : Nat // qB localRows2 1 4000000 (witnesses 2 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_2 :
-    {_token : Nat // wheelCoverageCheck localRows2 2 4000000 (witnesses 2 2) = true} :=
+    {_token : Nat // qB localRows2 2 4000000 (witnesses 2 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_3 :
-    {_token : Nat // wheelCoverageCheck localRows2 3 4000000 (witnesses 2 3) = true} :=
+    {_token : Nat // qB localRows2 3 4000000 (witnesses 2 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_4 :
-    {_token : Nat // wheelCoverageCheck localRows2 4 4000000 (witnesses 2 4) = true} :=
+    {_token : Nat // qB localRows2 4 4000000 (witnesses 2 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_5 :
-    {_token : Nat // wheelCoverageCheck localRows2 5 4000000 (witnesses 2 5) = true} :=
+    {_token : Nat // qB localRows2 5 4000000 (witnesses 2 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_6 :
-    {_token : Nat // wheelCoverageCheck localRows2 6 4000000 (witnesses 2 6) = true} :=
+    {_token : Nat // qB localRows2 6 4000000 (witnesses 2 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_7 :
-    {_token : Nat // wheelCoverageCheck localRows2 7 4000000 (witnesses 2 7) = true} :=
+    {_token : Nat // qB localRows2 7 4000000 (witnesses 2 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_8 :
-    {_token : Nat // wheelCoverageCheck localRows2 8 4000000 (witnesses 2 8) = true} :=
+    {_token : Nat // qB localRows2 8 4000000 (witnesses 2 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_9 :
-    {_token : Nat // wheelCoverageCheck localRows2 9 4000000 (witnesses 2 9) = true} :=
+    {_token : Nat // qB localRows2 9 4000000 (witnesses 2 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_10 :
-    {_token : Nat // wheelCoverageCheck localRows2 10 4000000 (witnesses 2 10) = true} :=
+    {_token : Nat // qB localRows2 10 4000000 (witnesses 2 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_11 :
-    {_token : Nat // wheelCoverageCheck localRows2 11 4000000 (witnesses 2 11) = true} :=
+    {_token : Nat // qB localRows2 11 4000000 (witnesses 2 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_12 :
-    {_token : Nat // wheelCoverageCheck localRows2 12 4000000 (witnesses 2 12) = true} :=
+    {_token : Nat // qB localRows2 12 4000000 (witnesses 2 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_13 :
-    {_token : Nat // wheelCoverageCheck localRows2 13 4000000 (witnesses 2 13) = true} :=
+    {_token : Nat // qB localRows2 13 4000000 (witnesses 2 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_14 :
-    {_token : Nat // wheelCoverageCheck localRows2 14 4000000 (witnesses 2 14) = true} :=
+    {_token : Nat // qB localRows2 14 4000000 (witnesses 2 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_15 :
-    {_token : Nat // wheelCoverageCheck localRows2 15 4000000 (witnesses 2 15) = true} :=
+    {_token : Nat // qB localRows2 15 4000000 (witnesses 2 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_16 :
-    {_token : Nat // wheelCoverageCheck localRows2 16 4000000 (witnesses 2 16) = true} :=
+    {_token : Nat // qB localRows2 16 4000000 (witnesses 2 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_17 :
-    {_token : Nat // wheelCoverageCheck localRows2 17 4000000 (witnesses 2 17) = true} :=
+    {_token : Nat // qB localRows2 17 4000000 (witnesses 2 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_18 :
-    {_token : Nat // wheelCoverageCheck localRows2 18 4000000 (witnesses 2 18) = true} :=
+    {_token : Nat // qB localRows2 18 4000000 (witnesses 2 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_19 :
-    {_token : Nat // wheelCoverageCheck localRows2 19 4000000 (witnesses 2 19) = true} :=
+    {_token : Nat // qB localRows2 19 4000000 (witnesses 2 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_20 :
-    {_token : Nat // wheelCoverageCheck localRows2 20 4000000 (witnesses 2 20) = true} :=
+    {_token : Nat // qB localRows2 20 4000000 (witnesses 2 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_21 :
-    {_token : Nat // wheelCoverageCheck localRows2 21 4000000 (witnesses 2 21) = true} :=
+    {_token : Nat // qB localRows2 21 4000000 (witnesses 2 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_22 :
-    {_token : Nat // wheelCoverageCheck localRows2 22 4000000 (witnesses 2 22) = true} :=
+    {_token : Nat // qB localRows2 22 4000000 (witnesses 2 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_23 :
-    {_token : Nat // wheelCoverageCheck localRows2 23 4000000 (witnesses 2 23) = true} :=
+    {_token : Nat // qB localRows2 23 4000000 (witnesses 2 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_24 :
-    {_token : Nat // wheelCoverageCheck localRows2 24 4000000 (witnesses 2 24) = true} :=
+    {_token : Nat // qB localRows2 24 4000000 (witnesses 2 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_25 :
-    {_token : Nat // wheelCoverageCheck localRows2 25 4000000 (witnesses 2 25) = true} :=
+    {_token : Nat // qB localRows2 25 4000000 (witnesses 2 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_26 :
-    {_token : Nat // wheelCoverageCheck localRows2 26 4000000 (witnesses 2 26) = true} :=
+    {_token : Nat // qB localRows2 26 4000000 (witnesses 2 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_27 :
-    {_token : Nat // wheelCoverageCheck localRows2 27 4000000 (witnesses 2 27) = true} :=
+    {_token : Nat // qB localRows2 27 4000000 (witnesses 2 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_28 :
-    {_token : Nat // wheelCoverageCheck localRows2 28 4000000 (witnesses 2 28) = true} :=
+    {_token : Nat // qB localRows2 28 4000000 (witnesses 2 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked2_29 :
-    {_token : Nat // wheelCoverageCheck localRows2 29 4000000 (witnesses 2 29) = true} :=
+    {_token : Nat // qB localRows2 29 4000000 (witnesses 2 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block2_checked :
-    wheelBlockCoverageCheck localRows2 (wheelLocalWidth 33330001 4000000 2)
+    qG localRows2 (qP 33330001 4000000 2)
       (fun t => witnesses 2 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows2 t 4000000 (witnesses 2 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows2 t 4000000 (witnesses 2 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked2_0.2, checked2_1.2, checked2_2.2, checked2_3.2, checked2_4.2, checked2_5.2, checked2_6.2, checked2_7.2, checked2_8.2, checked2_9.2, checked2_10.2, checked2_11.2, checked2_12.2, checked2_13.2, checked2_14.2, checked2_15.2, checked2_16.2, checked2_17.2, checked2_18.2, checked2_19.2, checked2_20.2, checked2_21.2, checked2_22.2, checked2_23.2, checked2_24.2, checked2_25.2, checked2_26.2, checked2_27.2, checked2_28.2, checked2_29.2, True.intro⟩
 
@@ -5960,11 +5960,11 @@ theorem e3_29 : c3_29 = (P8WheelData.b29 >>> 12000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows3 : Nat → Nat :=
-  wheelRowSelect c3_1 c3_7 c3_11 c3_13 c3_17 c3_19 c3_23 c3_29
+  qR c3_1 c3_7 c3_11 c3_13 c3_17 c3_19 c3_23 c3_29
 
 theorem localRows3_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 3)) localRows3 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 3)) localRows3 := by
+  exact qL
     (base := 30000) (start := 12000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -5973,247 +5973,247 @@ theorem localRows3_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_0 :
-    {_token : Nat // wheelCoverageCheck localRows3 0 4000000 (witnesses 3 0) = true} :=
+    {_token : Nat // qB localRows3 0 4000000 (witnesses 3 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_1 :
-    {_token : Nat // wheelCoverageCheck localRows3 1 4000000 (witnesses 3 1) = true} :=
+    {_token : Nat // qB localRows3 1 4000000 (witnesses 3 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_2 :
-    {_token : Nat // wheelCoverageCheck localRows3 2 4000000 (witnesses 3 2) = true} :=
+    {_token : Nat // qB localRows3 2 4000000 (witnesses 3 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_3 :
-    {_token : Nat // wheelCoverageCheck localRows3 3 4000000 (witnesses 3 3) = true} :=
+    {_token : Nat // qB localRows3 3 4000000 (witnesses 3 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_4 :
-    {_token : Nat // wheelCoverageCheck localRows3 4 4000000 (witnesses 3 4) = true} :=
+    {_token : Nat // qB localRows3 4 4000000 (witnesses 3 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_5 :
-    {_token : Nat // wheelCoverageCheck localRows3 5 4000000 (witnesses 3 5) = true} :=
+    {_token : Nat // qB localRows3 5 4000000 (witnesses 3 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_6 :
-    {_token : Nat // wheelCoverageCheck localRows3 6 4000000 (witnesses 3 6) = true} :=
+    {_token : Nat // qB localRows3 6 4000000 (witnesses 3 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_7 :
-    {_token : Nat // wheelCoverageCheck localRows3 7 4000000 (witnesses 3 7) = true} :=
+    {_token : Nat // qB localRows3 7 4000000 (witnesses 3 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_8 :
-    {_token : Nat // wheelCoverageCheck localRows3 8 4000000 (witnesses 3 8) = true} :=
+    {_token : Nat // qB localRows3 8 4000000 (witnesses 3 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_9 :
-    {_token : Nat // wheelCoverageCheck localRows3 9 4000000 (witnesses 3 9) = true} :=
+    {_token : Nat // qB localRows3 9 4000000 (witnesses 3 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_10 :
-    {_token : Nat // wheelCoverageCheck localRows3 10 4000000 (witnesses 3 10) = true} :=
+    {_token : Nat // qB localRows3 10 4000000 (witnesses 3 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_11 :
-    {_token : Nat // wheelCoverageCheck localRows3 11 4000000 (witnesses 3 11) = true} :=
+    {_token : Nat // qB localRows3 11 4000000 (witnesses 3 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_12 :
-    {_token : Nat // wheelCoverageCheck localRows3 12 4000000 (witnesses 3 12) = true} :=
+    {_token : Nat // qB localRows3 12 4000000 (witnesses 3 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_13 :
-    {_token : Nat // wheelCoverageCheck localRows3 13 4000000 (witnesses 3 13) = true} :=
+    {_token : Nat // qB localRows3 13 4000000 (witnesses 3 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_14 :
-    {_token : Nat // wheelCoverageCheck localRows3 14 4000000 (witnesses 3 14) = true} :=
+    {_token : Nat // qB localRows3 14 4000000 (witnesses 3 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_15 :
-    {_token : Nat // wheelCoverageCheck localRows3 15 4000000 (witnesses 3 15) = true} :=
+    {_token : Nat // qB localRows3 15 4000000 (witnesses 3 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_16 :
-    {_token : Nat // wheelCoverageCheck localRows3 16 4000000 (witnesses 3 16) = true} :=
+    {_token : Nat // qB localRows3 16 4000000 (witnesses 3 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_17 :
-    {_token : Nat // wheelCoverageCheck localRows3 17 4000000 (witnesses 3 17) = true} :=
+    {_token : Nat // qB localRows3 17 4000000 (witnesses 3 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_18 :
-    {_token : Nat // wheelCoverageCheck localRows3 18 4000000 (witnesses 3 18) = true} :=
+    {_token : Nat // qB localRows3 18 4000000 (witnesses 3 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_19 :
-    {_token : Nat // wheelCoverageCheck localRows3 19 4000000 (witnesses 3 19) = true} :=
+    {_token : Nat // qB localRows3 19 4000000 (witnesses 3 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_20 :
-    {_token : Nat // wheelCoverageCheck localRows3 20 4000000 (witnesses 3 20) = true} :=
+    {_token : Nat // qB localRows3 20 4000000 (witnesses 3 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_21 :
-    {_token : Nat // wheelCoverageCheck localRows3 21 4000000 (witnesses 3 21) = true} :=
+    {_token : Nat // qB localRows3 21 4000000 (witnesses 3 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_22 :
-    {_token : Nat // wheelCoverageCheck localRows3 22 4000000 (witnesses 3 22) = true} :=
+    {_token : Nat // qB localRows3 22 4000000 (witnesses 3 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_23 :
-    {_token : Nat // wheelCoverageCheck localRows3 23 4000000 (witnesses 3 23) = true} :=
+    {_token : Nat // qB localRows3 23 4000000 (witnesses 3 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_24 :
-    {_token : Nat // wheelCoverageCheck localRows3 24 4000000 (witnesses 3 24) = true} :=
+    {_token : Nat // qB localRows3 24 4000000 (witnesses 3 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_25 :
-    {_token : Nat // wheelCoverageCheck localRows3 25 4000000 (witnesses 3 25) = true} :=
+    {_token : Nat // qB localRows3 25 4000000 (witnesses 3 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_26 :
-    {_token : Nat // wheelCoverageCheck localRows3 26 4000000 (witnesses 3 26) = true} :=
+    {_token : Nat // qB localRows3 26 4000000 (witnesses 3 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_27 :
-    {_token : Nat // wheelCoverageCheck localRows3 27 4000000 (witnesses 3 27) = true} :=
+    {_token : Nat // qB localRows3 27 4000000 (witnesses 3 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_28 :
-    {_token : Nat // wheelCoverageCheck localRows3 28 4000000 (witnesses 3 28) = true} :=
+    {_token : Nat // qB localRows3 28 4000000 (witnesses 3 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked3_29 :
-    {_token : Nat // wheelCoverageCheck localRows3 29 4000000 (witnesses 3 29) = true} :=
+    {_token : Nat // qB localRows3 29 4000000 (witnesses 3 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block3_checked :
-    wheelBlockCoverageCheck localRows3 (wheelLocalWidth 33330001 4000000 3)
+    qG localRows3 (qP 33330001 4000000 3)
       (fun t => witnesses 3 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows3 t 4000000 (witnesses 3 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows3 t 4000000 (witnesses 3 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked3_0.2, checked3_1.2, checked3_2.2, checked3_3.2, checked3_4.2, checked3_5.2, checked3_6.2, checked3_7.2, checked3_8.2, checked3_9.2, checked3_10.2, checked3_11.2, checked3_12.2, checked3_13.2, checked3_14.2, checked3_15.2, checked3_16.2, checked3_17.2, checked3_18.2, checked3_19.2, checked3_20.2, checked3_21.2, checked3_22.2, checked3_23.2, checked3_24.2, checked3_25.2, checked3_26.2, checked3_27.2, checked3_28.2, checked3_29.2, True.intro⟩
 
@@ -6282,11 +6282,11 @@ theorem e4_29 : c4_29 = (P8WheelData.b29 >>> 16000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows4 : Nat → Nat :=
-  wheelRowSelect c4_1 c4_7 c4_11 c4_13 c4_17 c4_19 c4_23 c4_29
+  qR c4_1 c4_7 c4_11 c4_13 c4_17 c4_19 c4_23 c4_29
 
 theorem localRows4_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 4)) localRows4 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 4)) localRows4 := by
+  exact qL
     (base := 30000) (start := 16000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -6295,247 +6295,247 @@ theorem localRows4_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_0 :
-    {_token : Nat // wheelCoverageCheck localRows4 0 4000000 (witnesses 4 0) = true} :=
+    {_token : Nat // qB localRows4 0 4000000 (witnesses 4 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_1 :
-    {_token : Nat // wheelCoverageCheck localRows4 1 4000000 (witnesses 4 1) = true} :=
+    {_token : Nat // qB localRows4 1 4000000 (witnesses 4 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_2 :
-    {_token : Nat // wheelCoverageCheck localRows4 2 4000000 (witnesses 4 2) = true} :=
+    {_token : Nat // qB localRows4 2 4000000 (witnesses 4 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_3 :
-    {_token : Nat // wheelCoverageCheck localRows4 3 4000000 (witnesses 4 3) = true} :=
+    {_token : Nat // qB localRows4 3 4000000 (witnesses 4 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_4 :
-    {_token : Nat // wheelCoverageCheck localRows4 4 4000000 (witnesses 4 4) = true} :=
+    {_token : Nat // qB localRows4 4 4000000 (witnesses 4 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_5 :
-    {_token : Nat // wheelCoverageCheck localRows4 5 4000000 (witnesses 4 5) = true} :=
+    {_token : Nat // qB localRows4 5 4000000 (witnesses 4 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_6 :
-    {_token : Nat // wheelCoverageCheck localRows4 6 4000000 (witnesses 4 6) = true} :=
+    {_token : Nat // qB localRows4 6 4000000 (witnesses 4 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_7 :
-    {_token : Nat // wheelCoverageCheck localRows4 7 4000000 (witnesses 4 7) = true} :=
+    {_token : Nat // qB localRows4 7 4000000 (witnesses 4 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_8 :
-    {_token : Nat // wheelCoverageCheck localRows4 8 4000000 (witnesses 4 8) = true} :=
+    {_token : Nat // qB localRows4 8 4000000 (witnesses 4 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_9 :
-    {_token : Nat // wheelCoverageCheck localRows4 9 4000000 (witnesses 4 9) = true} :=
+    {_token : Nat // qB localRows4 9 4000000 (witnesses 4 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_10 :
-    {_token : Nat // wheelCoverageCheck localRows4 10 4000000 (witnesses 4 10) = true} :=
+    {_token : Nat // qB localRows4 10 4000000 (witnesses 4 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_11 :
-    {_token : Nat // wheelCoverageCheck localRows4 11 4000000 (witnesses 4 11) = true} :=
+    {_token : Nat // qB localRows4 11 4000000 (witnesses 4 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_12 :
-    {_token : Nat // wheelCoverageCheck localRows4 12 4000000 (witnesses 4 12) = true} :=
+    {_token : Nat // qB localRows4 12 4000000 (witnesses 4 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_13 :
-    {_token : Nat // wheelCoverageCheck localRows4 13 4000000 (witnesses 4 13) = true} :=
+    {_token : Nat // qB localRows4 13 4000000 (witnesses 4 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_14 :
-    {_token : Nat // wheelCoverageCheck localRows4 14 4000000 (witnesses 4 14) = true} :=
+    {_token : Nat // qB localRows4 14 4000000 (witnesses 4 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_15 :
-    {_token : Nat // wheelCoverageCheck localRows4 15 4000000 (witnesses 4 15) = true} :=
+    {_token : Nat // qB localRows4 15 4000000 (witnesses 4 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_16 :
-    {_token : Nat // wheelCoverageCheck localRows4 16 4000000 (witnesses 4 16) = true} :=
+    {_token : Nat // qB localRows4 16 4000000 (witnesses 4 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_17 :
-    {_token : Nat // wheelCoverageCheck localRows4 17 4000000 (witnesses 4 17) = true} :=
+    {_token : Nat // qB localRows4 17 4000000 (witnesses 4 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_18 :
-    {_token : Nat // wheelCoverageCheck localRows4 18 4000000 (witnesses 4 18) = true} :=
+    {_token : Nat // qB localRows4 18 4000000 (witnesses 4 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_19 :
-    {_token : Nat // wheelCoverageCheck localRows4 19 4000000 (witnesses 4 19) = true} :=
+    {_token : Nat // qB localRows4 19 4000000 (witnesses 4 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_20 :
-    {_token : Nat // wheelCoverageCheck localRows4 20 4000000 (witnesses 4 20) = true} :=
+    {_token : Nat // qB localRows4 20 4000000 (witnesses 4 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_21 :
-    {_token : Nat // wheelCoverageCheck localRows4 21 4000000 (witnesses 4 21) = true} :=
+    {_token : Nat // qB localRows4 21 4000000 (witnesses 4 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_22 :
-    {_token : Nat // wheelCoverageCheck localRows4 22 4000000 (witnesses 4 22) = true} :=
+    {_token : Nat // qB localRows4 22 4000000 (witnesses 4 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_23 :
-    {_token : Nat // wheelCoverageCheck localRows4 23 4000000 (witnesses 4 23) = true} :=
+    {_token : Nat // qB localRows4 23 4000000 (witnesses 4 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_24 :
-    {_token : Nat // wheelCoverageCheck localRows4 24 4000000 (witnesses 4 24) = true} :=
+    {_token : Nat // qB localRows4 24 4000000 (witnesses 4 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_25 :
-    {_token : Nat // wheelCoverageCheck localRows4 25 4000000 (witnesses 4 25) = true} :=
+    {_token : Nat // qB localRows4 25 4000000 (witnesses 4 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_26 :
-    {_token : Nat // wheelCoverageCheck localRows4 26 4000000 (witnesses 4 26) = true} :=
+    {_token : Nat // qB localRows4 26 4000000 (witnesses 4 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_27 :
-    {_token : Nat // wheelCoverageCheck localRows4 27 4000000 (witnesses 4 27) = true} :=
+    {_token : Nat // qB localRows4 27 4000000 (witnesses 4 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_28 :
-    {_token : Nat // wheelCoverageCheck localRows4 28 4000000 (witnesses 4 28) = true} :=
+    {_token : Nat // qB localRows4 28 4000000 (witnesses 4 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked4_29 :
-    {_token : Nat // wheelCoverageCheck localRows4 29 4000000 (witnesses 4 29) = true} :=
+    {_token : Nat // qB localRows4 29 4000000 (witnesses 4 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block4_checked :
-    wheelBlockCoverageCheck localRows4 (wheelLocalWidth 33330001 4000000 4)
+    qG localRows4 (qP 33330001 4000000 4)
       (fun t => witnesses 4 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows4 t 4000000 (witnesses 4 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows4 t 4000000 (witnesses 4 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked4_0.2, checked4_1.2, checked4_2.2, checked4_3.2, checked4_4.2, checked4_5.2, checked4_6.2, checked4_7.2, checked4_8.2, checked4_9.2, checked4_10.2, checked4_11.2, checked4_12.2, checked4_13.2, checked4_14.2, checked4_15.2, checked4_16.2, checked4_17.2, checked4_18.2, checked4_19.2, checked4_20.2, checked4_21.2, checked4_22.2, checked4_23.2, checked4_24.2, checked4_25.2, checked4_26.2, checked4_27.2, checked4_28.2, checked4_29.2, True.intro⟩
 
@@ -6604,11 +6604,11 @@ theorem e5_29 : c5_29 = (P8WheelData.b29 >>> 20000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows5 : Nat → Nat :=
-  wheelRowSelect c5_1 c5_7 c5_11 c5_13 c5_17 c5_19 c5_23 c5_29
+  qR c5_1 c5_7 c5_11 c5_13 c5_17 c5_19 c5_23 c5_29
 
 theorem localRows5_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 5)) localRows5 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 5)) localRows5 := by
+  exact qL
     (base := 30000) (start := 20000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -6617,247 +6617,247 @@ theorem localRows5_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_0 :
-    {_token : Nat // wheelCoverageCheck localRows5 0 4000000 (witnesses 5 0) = true} :=
+    {_token : Nat // qB localRows5 0 4000000 (witnesses 5 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_1 :
-    {_token : Nat // wheelCoverageCheck localRows5 1 4000000 (witnesses 5 1) = true} :=
+    {_token : Nat // qB localRows5 1 4000000 (witnesses 5 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_2 :
-    {_token : Nat // wheelCoverageCheck localRows5 2 4000000 (witnesses 5 2) = true} :=
+    {_token : Nat // qB localRows5 2 4000000 (witnesses 5 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_3 :
-    {_token : Nat // wheelCoverageCheck localRows5 3 4000000 (witnesses 5 3) = true} :=
+    {_token : Nat // qB localRows5 3 4000000 (witnesses 5 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_4 :
-    {_token : Nat // wheelCoverageCheck localRows5 4 4000000 (witnesses 5 4) = true} :=
+    {_token : Nat // qB localRows5 4 4000000 (witnesses 5 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_5 :
-    {_token : Nat // wheelCoverageCheck localRows5 5 4000000 (witnesses 5 5) = true} :=
+    {_token : Nat // qB localRows5 5 4000000 (witnesses 5 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_6 :
-    {_token : Nat // wheelCoverageCheck localRows5 6 4000000 (witnesses 5 6) = true} :=
+    {_token : Nat // qB localRows5 6 4000000 (witnesses 5 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_7 :
-    {_token : Nat // wheelCoverageCheck localRows5 7 4000000 (witnesses 5 7) = true} :=
+    {_token : Nat // qB localRows5 7 4000000 (witnesses 5 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_8 :
-    {_token : Nat // wheelCoverageCheck localRows5 8 4000000 (witnesses 5 8) = true} :=
+    {_token : Nat // qB localRows5 8 4000000 (witnesses 5 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_9 :
-    {_token : Nat // wheelCoverageCheck localRows5 9 4000000 (witnesses 5 9) = true} :=
+    {_token : Nat // qB localRows5 9 4000000 (witnesses 5 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_10 :
-    {_token : Nat // wheelCoverageCheck localRows5 10 4000000 (witnesses 5 10) = true} :=
+    {_token : Nat // qB localRows5 10 4000000 (witnesses 5 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_11 :
-    {_token : Nat // wheelCoverageCheck localRows5 11 4000000 (witnesses 5 11) = true} :=
+    {_token : Nat // qB localRows5 11 4000000 (witnesses 5 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_12 :
-    {_token : Nat // wheelCoverageCheck localRows5 12 4000000 (witnesses 5 12) = true} :=
+    {_token : Nat // qB localRows5 12 4000000 (witnesses 5 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_13 :
-    {_token : Nat // wheelCoverageCheck localRows5 13 4000000 (witnesses 5 13) = true} :=
+    {_token : Nat // qB localRows5 13 4000000 (witnesses 5 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_14 :
-    {_token : Nat // wheelCoverageCheck localRows5 14 4000000 (witnesses 5 14) = true} :=
+    {_token : Nat // qB localRows5 14 4000000 (witnesses 5 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_15 :
-    {_token : Nat // wheelCoverageCheck localRows5 15 4000000 (witnesses 5 15) = true} :=
+    {_token : Nat // qB localRows5 15 4000000 (witnesses 5 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_16 :
-    {_token : Nat // wheelCoverageCheck localRows5 16 4000000 (witnesses 5 16) = true} :=
+    {_token : Nat // qB localRows5 16 4000000 (witnesses 5 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_17 :
-    {_token : Nat // wheelCoverageCheck localRows5 17 4000000 (witnesses 5 17) = true} :=
+    {_token : Nat // qB localRows5 17 4000000 (witnesses 5 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_18 :
-    {_token : Nat // wheelCoverageCheck localRows5 18 4000000 (witnesses 5 18) = true} :=
+    {_token : Nat // qB localRows5 18 4000000 (witnesses 5 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_19 :
-    {_token : Nat // wheelCoverageCheck localRows5 19 4000000 (witnesses 5 19) = true} :=
+    {_token : Nat // qB localRows5 19 4000000 (witnesses 5 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_20 :
-    {_token : Nat // wheelCoverageCheck localRows5 20 4000000 (witnesses 5 20) = true} :=
+    {_token : Nat // qB localRows5 20 4000000 (witnesses 5 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_21 :
-    {_token : Nat // wheelCoverageCheck localRows5 21 4000000 (witnesses 5 21) = true} :=
+    {_token : Nat // qB localRows5 21 4000000 (witnesses 5 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_22 :
-    {_token : Nat // wheelCoverageCheck localRows5 22 4000000 (witnesses 5 22) = true} :=
+    {_token : Nat // qB localRows5 22 4000000 (witnesses 5 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_23 :
-    {_token : Nat // wheelCoverageCheck localRows5 23 4000000 (witnesses 5 23) = true} :=
+    {_token : Nat // qB localRows5 23 4000000 (witnesses 5 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_24 :
-    {_token : Nat // wheelCoverageCheck localRows5 24 4000000 (witnesses 5 24) = true} :=
+    {_token : Nat // qB localRows5 24 4000000 (witnesses 5 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_25 :
-    {_token : Nat // wheelCoverageCheck localRows5 25 4000000 (witnesses 5 25) = true} :=
+    {_token : Nat // qB localRows5 25 4000000 (witnesses 5 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_26 :
-    {_token : Nat // wheelCoverageCheck localRows5 26 4000000 (witnesses 5 26) = true} :=
+    {_token : Nat // qB localRows5 26 4000000 (witnesses 5 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_27 :
-    {_token : Nat // wheelCoverageCheck localRows5 27 4000000 (witnesses 5 27) = true} :=
+    {_token : Nat // qB localRows5 27 4000000 (witnesses 5 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_28 :
-    {_token : Nat // wheelCoverageCheck localRows5 28 4000000 (witnesses 5 28) = true} :=
+    {_token : Nat // qB localRows5 28 4000000 (witnesses 5 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked5_29 :
-    {_token : Nat // wheelCoverageCheck localRows5 29 4000000 (witnesses 5 29) = true} :=
+    {_token : Nat // qB localRows5 29 4000000 (witnesses 5 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block5_checked :
-    wheelBlockCoverageCheck localRows5 (wheelLocalWidth 33330001 4000000 5)
+    qG localRows5 (qP 33330001 4000000 5)
       (fun t => witnesses 5 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows5 t 4000000 (witnesses 5 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows5 t 4000000 (witnesses 5 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked5_0.2, checked5_1.2, checked5_2.2, checked5_3.2, checked5_4.2, checked5_5.2, checked5_6.2, checked5_7.2, checked5_8.2, checked5_9.2, checked5_10.2, checked5_11.2, checked5_12.2, checked5_13.2, checked5_14.2, checked5_15.2, checked5_16.2, checked5_17.2, checked5_18.2, checked5_19.2, checked5_20.2, checked5_21.2, checked5_22.2, checked5_23.2, checked5_24.2, checked5_25.2, checked5_26.2, checked5_27.2, checked5_28.2, checked5_29.2, True.intro⟩
 
@@ -6926,11 +6926,11 @@ theorem e6_29 : c6_29 = (P8WheelData.b29 >>> 24000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows6 : Nat → Nat :=
-  wheelRowSelect c6_1 c6_7 c6_11 c6_13 c6_17 c6_19 c6_23 c6_29
+  qR c6_1 c6_7 c6_11 c6_13 c6_17 c6_19 c6_23 c6_29
 
 theorem localRows6_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 6)) localRows6 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 6)) localRows6 := by
+  exact qL
     (base := 30000) (start := 24000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -6939,247 +6939,247 @@ theorem localRows6_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_0 :
-    {_token : Nat // wheelCoverageCheck localRows6 0 4000000 (witnesses 6 0) = true} :=
+    {_token : Nat // qB localRows6 0 4000000 (witnesses 6 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_1 :
-    {_token : Nat // wheelCoverageCheck localRows6 1 4000000 (witnesses 6 1) = true} :=
+    {_token : Nat // qB localRows6 1 4000000 (witnesses 6 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_2 :
-    {_token : Nat // wheelCoverageCheck localRows6 2 4000000 (witnesses 6 2) = true} :=
+    {_token : Nat // qB localRows6 2 4000000 (witnesses 6 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_3 :
-    {_token : Nat // wheelCoverageCheck localRows6 3 4000000 (witnesses 6 3) = true} :=
+    {_token : Nat // qB localRows6 3 4000000 (witnesses 6 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_4 :
-    {_token : Nat // wheelCoverageCheck localRows6 4 4000000 (witnesses 6 4) = true} :=
+    {_token : Nat // qB localRows6 4 4000000 (witnesses 6 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_5 :
-    {_token : Nat // wheelCoverageCheck localRows6 5 4000000 (witnesses 6 5) = true} :=
+    {_token : Nat // qB localRows6 5 4000000 (witnesses 6 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_6 :
-    {_token : Nat // wheelCoverageCheck localRows6 6 4000000 (witnesses 6 6) = true} :=
+    {_token : Nat // qB localRows6 6 4000000 (witnesses 6 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_7 :
-    {_token : Nat // wheelCoverageCheck localRows6 7 4000000 (witnesses 6 7) = true} :=
+    {_token : Nat // qB localRows6 7 4000000 (witnesses 6 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_8 :
-    {_token : Nat // wheelCoverageCheck localRows6 8 4000000 (witnesses 6 8) = true} :=
+    {_token : Nat // qB localRows6 8 4000000 (witnesses 6 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_9 :
-    {_token : Nat // wheelCoverageCheck localRows6 9 4000000 (witnesses 6 9) = true} :=
+    {_token : Nat // qB localRows6 9 4000000 (witnesses 6 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_10 :
-    {_token : Nat // wheelCoverageCheck localRows6 10 4000000 (witnesses 6 10) = true} :=
+    {_token : Nat // qB localRows6 10 4000000 (witnesses 6 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_11 :
-    {_token : Nat // wheelCoverageCheck localRows6 11 4000000 (witnesses 6 11) = true} :=
+    {_token : Nat // qB localRows6 11 4000000 (witnesses 6 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_12 :
-    {_token : Nat // wheelCoverageCheck localRows6 12 4000000 (witnesses 6 12) = true} :=
+    {_token : Nat // qB localRows6 12 4000000 (witnesses 6 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_13 :
-    {_token : Nat // wheelCoverageCheck localRows6 13 4000000 (witnesses 6 13) = true} :=
+    {_token : Nat // qB localRows6 13 4000000 (witnesses 6 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_14 :
-    {_token : Nat // wheelCoverageCheck localRows6 14 4000000 (witnesses 6 14) = true} :=
+    {_token : Nat // qB localRows6 14 4000000 (witnesses 6 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_15 :
-    {_token : Nat // wheelCoverageCheck localRows6 15 4000000 (witnesses 6 15) = true} :=
+    {_token : Nat // qB localRows6 15 4000000 (witnesses 6 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_16 :
-    {_token : Nat // wheelCoverageCheck localRows6 16 4000000 (witnesses 6 16) = true} :=
+    {_token : Nat // qB localRows6 16 4000000 (witnesses 6 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_17 :
-    {_token : Nat // wheelCoverageCheck localRows6 17 4000000 (witnesses 6 17) = true} :=
+    {_token : Nat // qB localRows6 17 4000000 (witnesses 6 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_18 :
-    {_token : Nat // wheelCoverageCheck localRows6 18 4000000 (witnesses 6 18) = true} :=
+    {_token : Nat // qB localRows6 18 4000000 (witnesses 6 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_19 :
-    {_token : Nat // wheelCoverageCheck localRows6 19 4000000 (witnesses 6 19) = true} :=
+    {_token : Nat // qB localRows6 19 4000000 (witnesses 6 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_20 :
-    {_token : Nat // wheelCoverageCheck localRows6 20 4000000 (witnesses 6 20) = true} :=
+    {_token : Nat // qB localRows6 20 4000000 (witnesses 6 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_21 :
-    {_token : Nat // wheelCoverageCheck localRows6 21 4000000 (witnesses 6 21) = true} :=
+    {_token : Nat // qB localRows6 21 4000000 (witnesses 6 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_22 :
-    {_token : Nat // wheelCoverageCheck localRows6 22 4000000 (witnesses 6 22) = true} :=
+    {_token : Nat // qB localRows6 22 4000000 (witnesses 6 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_23 :
-    {_token : Nat // wheelCoverageCheck localRows6 23 4000000 (witnesses 6 23) = true} :=
+    {_token : Nat // qB localRows6 23 4000000 (witnesses 6 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_24 :
-    {_token : Nat // wheelCoverageCheck localRows6 24 4000000 (witnesses 6 24) = true} :=
+    {_token : Nat // qB localRows6 24 4000000 (witnesses 6 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_25 :
-    {_token : Nat // wheelCoverageCheck localRows6 25 4000000 (witnesses 6 25) = true} :=
+    {_token : Nat // qB localRows6 25 4000000 (witnesses 6 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_26 :
-    {_token : Nat // wheelCoverageCheck localRows6 26 4000000 (witnesses 6 26) = true} :=
+    {_token : Nat // qB localRows6 26 4000000 (witnesses 6 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_27 :
-    {_token : Nat // wheelCoverageCheck localRows6 27 4000000 (witnesses 6 27) = true} :=
+    {_token : Nat // qB localRows6 27 4000000 (witnesses 6 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_28 :
-    {_token : Nat // wheelCoverageCheck localRows6 28 4000000 (witnesses 6 28) = true} :=
+    {_token : Nat // qB localRows6 28 4000000 (witnesses 6 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked6_29 :
-    {_token : Nat // wheelCoverageCheck localRows6 29 4000000 (witnesses 6 29) = true} :=
+    {_token : Nat // qB localRows6 29 4000000 (witnesses 6 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block6_checked :
-    wheelBlockCoverageCheck localRows6 (wheelLocalWidth 33330001 4000000 6)
+    qG localRows6 (qP 33330001 4000000 6)
       (fun t => witnesses 6 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows6 t 4000000 (witnesses 6 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows6 t 4000000 (witnesses 6 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked6_0.2, checked6_1.2, checked6_2.2, checked6_3.2, checked6_4.2, checked6_5.2, checked6_6.2, checked6_7.2, checked6_8.2, checked6_9.2, checked6_10.2, checked6_11.2, checked6_12.2, checked6_13.2, checked6_14.2, checked6_15.2, checked6_16.2, checked6_17.2, checked6_18.2, checked6_19.2, checked6_20.2, checked6_21.2, checked6_22.2, checked6_23.2, checked6_24.2, checked6_25.2, checked6_26.2, checked6_27.2, checked6_28.2, checked6_29.2, True.intro⟩
 
@@ -7248,11 +7248,11 @@ theorem e7_29 : c7_29 = (P8WheelData.b29 >>> 28000833) &&& lowMask 4003000 := by
   decide +kernel
 
 noncomputable def localRows7 : Nat → Nat :=
-  wheelRowSelect c7_1 c7_7 c7_11 c7_13 c7_17 c7_19 c7_23 c7_29
+  qR c7_1 c7_7 c7_11 c7_13 c7_17 c7_19 c7_23 c7_29
 
 theorem localRows7_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 7)) localRows7 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 7)) localRows7 := by
+  exact qL
     (base := 30000) (start := 28000833) (width := 4003000)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -7261,247 +7261,247 @@ theorem localRows7_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_0 :
-    {_token : Nat // wheelCoverageCheck localRows7 0 4000000 (witnesses 7 0) = true} :=
+    {_token : Nat // qB localRows7 0 4000000 (witnesses 7 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_1 :
-    {_token : Nat // wheelCoverageCheck localRows7 1 4000000 (witnesses 7 1) = true} :=
+    {_token : Nat // qB localRows7 1 4000000 (witnesses 7 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_2 :
-    {_token : Nat // wheelCoverageCheck localRows7 2 4000000 (witnesses 7 2) = true} :=
+    {_token : Nat // qB localRows7 2 4000000 (witnesses 7 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_3 :
-    {_token : Nat // wheelCoverageCheck localRows7 3 4000000 (witnesses 7 3) = true} :=
+    {_token : Nat // qB localRows7 3 4000000 (witnesses 7 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_4 :
-    {_token : Nat // wheelCoverageCheck localRows7 4 4000000 (witnesses 7 4) = true} :=
+    {_token : Nat // qB localRows7 4 4000000 (witnesses 7 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_5 :
-    {_token : Nat // wheelCoverageCheck localRows7 5 4000000 (witnesses 7 5) = true} :=
+    {_token : Nat // qB localRows7 5 4000000 (witnesses 7 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_6 :
-    {_token : Nat // wheelCoverageCheck localRows7 6 4000000 (witnesses 7 6) = true} :=
+    {_token : Nat // qB localRows7 6 4000000 (witnesses 7 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_7 :
-    {_token : Nat // wheelCoverageCheck localRows7 7 4000000 (witnesses 7 7) = true} :=
+    {_token : Nat // qB localRows7 7 4000000 (witnesses 7 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_8 :
-    {_token : Nat // wheelCoverageCheck localRows7 8 4000000 (witnesses 7 8) = true} :=
+    {_token : Nat // qB localRows7 8 4000000 (witnesses 7 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_9 :
-    {_token : Nat // wheelCoverageCheck localRows7 9 4000000 (witnesses 7 9) = true} :=
+    {_token : Nat // qB localRows7 9 4000000 (witnesses 7 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_10 :
-    {_token : Nat // wheelCoverageCheck localRows7 10 4000000 (witnesses 7 10) = true} :=
+    {_token : Nat // qB localRows7 10 4000000 (witnesses 7 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_11 :
-    {_token : Nat // wheelCoverageCheck localRows7 11 4000000 (witnesses 7 11) = true} :=
+    {_token : Nat // qB localRows7 11 4000000 (witnesses 7 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_12 :
-    {_token : Nat // wheelCoverageCheck localRows7 12 4000000 (witnesses 7 12) = true} :=
+    {_token : Nat // qB localRows7 12 4000000 (witnesses 7 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_13 :
-    {_token : Nat // wheelCoverageCheck localRows7 13 4000000 (witnesses 7 13) = true} :=
+    {_token : Nat // qB localRows7 13 4000000 (witnesses 7 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_14 :
-    {_token : Nat // wheelCoverageCheck localRows7 14 4000000 (witnesses 7 14) = true} :=
+    {_token : Nat // qB localRows7 14 4000000 (witnesses 7 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_15 :
-    {_token : Nat // wheelCoverageCheck localRows7 15 4000000 (witnesses 7 15) = true} :=
+    {_token : Nat // qB localRows7 15 4000000 (witnesses 7 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_16 :
-    {_token : Nat // wheelCoverageCheck localRows7 16 4000000 (witnesses 7 16) = true} :=
+    {_token : Nat // qB localRows7 16 4000000 (witnesses 7 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_17 :
-    {_token : Nat // wheelCoverageCheck localRows7 17 4000000 (witnesses 7 17) = true} :=
+    {_token : Nat // qB localRows7 17 4000000 (witnesses 7 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_18 :
-    {_token : Nat // wheelCoverageCheck localRows7 18 4000000 (witnesses 7 18) = true} :=
+    {_token : Nat // qB localRows7 18 4000000 (witnesses 7 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_19 :
-    {_token : Nat // wheelCoverageCheck localRows7 19 4000000 (witnesses 7 19) = true} :=
+    {_token : Nat // qB localRows7 19 4000000 (witnesses 7 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_20 :
-    {_token : Nat // wheelCoverageCheck localRows7 20 4000000 (witnesses 7 20) = true} :=
+    {_token : Nat // qB localRows7 20 4000000 (witnesses 7 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_21 :
-    {_token : Nat // wheelCoverageCheck localRows7 21 4000000 (witnesses 7 21) = true} :=
+    {_token : Nat // qB localRows7 21 4000000 (witnesses 7 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_22 :
-    {_token : Nat // wheelCoverageCheck localRows7 22 4000000 (witnesses 7 22) = true} :=
+    {_token : Nat // qB localRows7 22 4000000 (witnesses 7 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_23 :
-    {_token : Nat // wheelCoverageCheck localRows7 23 4000000 (witnesses 7 23) = true} :=
+    {_token : Nat // qB localRows7 23 4000000 (witnesses 7 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_24 :
-    {_token : Nat // wheelCoverageCheck localRows7 24 4000000 (witnesses 7 24) = true} :=
+    {_token : Nat // qB localRows7 24 4000000 (witnesses 7 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_25 :
-    {_token : Nat // wheelCoverageCheck localRows7 25 4000000 (witnesses 7 25) = true} :=
+    {_token : Nat // qB localRows7 25 4000000 (witnesses 7 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_26 :
-    {_token : Nat // wheelCoverageCheck localRows7 26 4000000 (witnesses 7 26) = true} :=
+    {_token : Nat // qB localRows7 26 4000000 (witnesses 7 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_27 :
-    {_token : Nat // wheelCoverageCheck localRows7 27 4000000 (witnesses 7 27) = true} :=
+    {_token : Nat // qB localRows7 27 4000000 (witnesses 7 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_28 :
-    {_token : Nat // wheelCoverageCheck localRows7 28 4000000 (witnesses 7 28) = true} :=
+    {_token : Nat // qB localRows7 28 4000000 (witnesses 7 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked7_29 :
-    {_token : Nat // wheelCoverageCheck localRows7 29 4000000 (witnesses 7 29) = true} :=
+    {_token : Nat // qB localRows7 29 4000000 (witnesses 7 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block7_checked :
-    wheelBlockCoverageCheck localRows7 (wheelLocalWidth 33330001 4000000 7)
+    qG localRows7 (qP 33330001 4000000 7)
       (fun t => witnesses 7 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows7 t 4000000 (witnesses 7 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows7 t 4000000 (witnesses 7 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked7_0.2, checked7_1.2, checked7_2.2, checked7_3.2, checked7_4.2, checked7_5.2, checked7_6.2, checked7_7.2, checked7_8.2, checked7_9.2, checked7_10.2, checked7_11.2, checked7_12.2, checked7_13.2, checked7_14.2, checked7_15.2, checked7_16.2, checked7_17.2, checked7_18.2, checked7_19.2, checked7_20.2, checked7_21.2, checked7_22.2, checked7_23.2, checked7_24.2, checked7_25.2, checked7_26.2, checked7_27.2, checked7_28.2, checked7_29.2, True.intro⟩
 
@@ -7570,11 +7570,11 @@ theorem e8_29 : c8_29 = (P8WheelData.b29 >>> 32000833) &&& lowMask 1333001 := by
   decide +kernel
 
 noncomputable def localRows8 : Nat → Nat :=
-  wheelRowSelect c8_1 c8_7 c8_11 c8_13 c8_17 c8_19 c8_23 c8_29
+  qR c8_1 c8_7 c8_11 c8_13 c8_17 c8_19 c8_23 c8_29
 
 theorem localRows8_sound :
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * 8)) localRows8 := by
-  exact wheelRowSelect_crop_sound
+    qI             (30000 + 30 * (833 + 4000000 * 8)) localRows8 := by
+  exact qL
     (base := 30000) (start := 32000833) (width := 1333001)
     (a1 := P8WheelData.b1) (a7 := P8WheelData.b7) (a11 := P8WheelData.b11) (a13 := P8WheelData.b13) (a17 := P8WheelData.b17) (a19 := P8WheelData.b19) (a23 := P8WheelData.b23) (a29 := P8WheelData.b29)
     P8WheelPrimeCertificate.rows_prime
@@ -7583,253 +7583,253 @@ theorem localRows8_sound :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_0 :
-    {_token : Nat // wheelCoverageCheck localRows8 0 1330001 (witnesses 8 0) = true} :=
+    {_token : Nat // qB localRows8 0 1330001 (witnesses 8 0) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_1 :
-    {_token : Nat // wheelCoverageCheck localRows8 1 1330001 (witnesses 8 1) = true} :=
+    {_token : Nat // qB localRows8 1 1330001 (witnesses 8 1) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_2 :
-    {_token : Nat // wheelCoverageCheck localRows8 2 1330001 (witnesses 8 2) = true} :=
+    {_token : Nat // qB localRows8 2 1330001 (witnesses 8 2) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_3 :
-    {_token : Nat // wheelCoverageCheck localRows8 3 1330001 (witnesses 8 3) = true} :=
+    {_token : Nat // qB localRows8 3 1330001 (witnesses 8 3) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_4 :
-    {_token : Nat // wheelCoverageCheck localRows8 4 1330001 (witnesses 8 4) = true} :=
+    {_token : Nat // qB localRows8 4 1330001 (witnesses 8 4) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_5 :
-    {_token : Nat // wheelCoverageCheck localRows8 5 1330001 (witnesses 8 5) = true} :=
+    {_token : Nat // qB localRows8 5 1330001 (witnesses 8 5) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_6 :
-    {_token : Nat // wheelCoverageCheck localRows8 6 1330001 (witnesses 8 6) = true} :=
+    {_token : Nat // qB localRows8 6 1330001 (witnesses 8 6) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_7 :
-    {_token : Nat // wheelCoverageCheck localRows8 7 1330001 (witnesses 8 7) = true} :=
+    {_token : Nat // qB localRows8 7 1330001 (witnesses 8 7) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_8 :
-    {_token : Nat // wheelCoverageCheck localRows8 8 1330001 (witnesses 8 8) = true} :=
+    {_token : Nat // qB localRows8 8 1330001 (witnesses 8 8) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_9 :
-    {_token : Nat // wheelCoverageCheck localRows8 9 1330001 (witnesses 8 9) = true} :=
+    {_token : Nat // qB localRows8 9 1330001 (witnesses 8 9) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_10 :
-    {_token : Nat // wheelCoverageCheck localRows8 10 1330001 (witnesses 8 10) = true} :=
+    {_token : Nat // qB localRows8 10 1330001 (witnesses 8 10) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_11 :
-    {_token : Nat // wheelCoverageCheck localRows8 11 1330001 (witnesses 8 11) = true} :=
+    {_token : Nat // qB localRows8 11 1330001 (witnesses 8 11) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_12 :
-    {_token : Nat // wheelCoverageCheck localRows8 12 1330001 (witnesses 8 12) = true} :=
+    {_token : Nat // qB localRows8 12 1330001 (witnesses 8 12) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_13 :
-    {_token : Nat // wheelCoverageCheck localRows8 13 1330001 (witnesses 8 13) = true} :=
+    {_token : Nat // qB localRows8 13 1330001 (witnesses 8 13) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_14 :
-    {_token : Nat // wheelCoverageCheck localRows8 14 1330001 (witnesses 8 14) = true} :=
+    {_token : Nat // qB localRows8 14 1330001 (witnesses 8 14) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_15 :
-    {_token : Nat // wheelCoverageCheck localRows8 15 1330001 (witnesses 8 15) = true} :=
+    {_token : Nat // qB localRows8 15 1330001 (witnesses 8 15) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_16 :
-    {_token : Nat // wheelCoverageCheck localRows8 16 1330001 (witnesses 8 16) = true} :=
+    {_token : Nat // qB localRows8 16 1330001 (witnesses 8 16) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_17 :
-    {_token : Nat // wheelCoverageCheck localRows8 17 1330001 (witnesses 8 17) = true} :=
+    {_token : Nat // qB localRows8 17 1330001 (witnesses 8 17) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_18 :
-    {_token : Nat // wheelCoverageCheck localRows8 18 1330001 (witnesses 8 18) = true} :=
+    {_token : Nat // qB localRows8 18 1330001 (witnesses 8 18) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_19 :
-    {_token : Nat // wheelCoverageCheck localRows8 19 1330001 (witnesses 8 19) = true} :=
+    {_token : Nat // qB localRows8 19 1330001 (witnesses 8 19) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_20 :
-    {_token : Nat // wheelCoverageCheck localRows8 20 1330001 (witnesses 8 20) = true} :=
+    {_token : Nat // qB localRows8 20 1330001 (witnesses 8 20) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_21 :
-    {_token : Nat // wheelCoverageCheck localRows8 21 1330001 (witnesses 8 21) = true} :=
+    {_token : Nat // qB localRows8 21 1330001 (witnesses 8 21) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_22 :
-    {_token : Nat // wheelCoverageCheck localRows8 22 1330001 (witnesses 8 22) = true} :=
+    {_token : Nat // qB localRows8 22 1330001 (witnesses 8 22) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_23 :
-    {_token : Nat // wheelCoverageCheck localRows8 23 1330001 (witnesses 8 23) = true} :=
+    {_token : Nat // qB localRows8 23 1330001 (witnesses 8 23) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_24 :
-    {_token : Nat // wheelCoverageCheck localRows8 24 1330001 (witnesses 8 24) = true} :=
+    {_token : Nat // qB localRows8 24 1330001 (witnesses 8 24) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_25 :
-    {_token : Nat // wheelCoverageCheck localRows8 25 1330001 (witnesses 8 25) = true} :=
+    {_token : Nat // qB localRows8 25 1330001 (witnesses 8 25) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_26 :
-    {_token : Nat // wheelCoverageCheck localRows8 26 1330001 (witnesses 8 26) = true} :=
+    {_token : Nat // qB localRows8 26 1330001 (witnesses 8 26) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_27 :
-    {_token : Nat // wheelCoverageCheck localRows8 27 1330001 (witnesses 8 27) = true} :=
+    {_token : Nat // qB localRows8 27 1330001 (witnesses 8 27) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_28 :
-    {_token : Nat // wheelCoverageCheck localRows8 28 1330001 (witnesses 8 28) = true} :=
+    {_token : Nat // qB localRows8 28 1330001 (witnesses 8 28) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 100000000 in
 noncomputable def checked8_29 :
-    {_token : Nat // wheelCoverageCheck localRows8 29 1330001 (witnesses 8 29) = true} :=
+    {_token : Nat // qB localRows8 29 1330001 (witnesses 8 29) = true} :=
   ⟨0, by
-    apply fromBalanced
+    apply qC
     decide +kernel⟩
 
 theorem block8_checked :
-    wheelBlockCoverageCheck localRows8 (wheelLocalWidth 33330001 4000000 8)
+    qG localRows8 (qP 33330001 4000000 8)
       (fun t => witnesses 8 t) = true := by
-  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => wheelCoverageCheck localRows8 t 1330001 (witnesses 8 t))) = true
+  change ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].all (fun t => qB localRows8 t 1330001 (witnesses 8 t))) = true
   simp only [List.all_cons, List.all_nil, Bool.and_eq_true]
   exact ⟨checked8_0.2, checked8_1.2, checked8_2.2, checked8_3.2, checked8_4.2, checked8_5.2, checked8_6.2, checked8_7.2, checked8_8.2, checked8_9.2, checked8_10.2, checked8_11.2, checked8_12.2, checked8_13.2, checked8_14.2, checked8_15.2, checked8_16.2, checked8_17.2, checked8_18.2, checked8_19.2, checked8_20.2, checked8_21.2, checked8_22.2, checked8_23.2, checked8_24.2, checked8_25.2, checked8_26.2, checked8_27.2, checked8_28.2, checked8_29.2, True.intro⟩
 
 theorem allBlockCertificates : ∀ b : Nat, b < 9 → ∃ rows : Nat → Nat,
-    WheelRowsSound (30000 + 30 * (833 + 4000000 * b)) rows ∧
-    wheelBlockCoverageCheck rows (wheelLocalWidth 33330001 4000000 b)
+    qI (30000 + 30 * (833 + 4000000 * b)) rows ∧
+    qG rows (qP 33330001 4000000 b)
       (fun t => witnesses b t) = true := by
   intro b hb
   have hb' : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨ b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8 := by omega

@@ -39,7 +39,7 @@ namespace OMA.S_mo_325251
 
 variable {R : Type u} [Ring R]
 
-private def RelativeProjective (P : ModuleCat.{u} R → Prop) (A : ModuleCat.{u} R) : Prop :=
+private def qD (P : ModuleCat.{u} R → Prop) (A : ModuleCat.{u} R) : Prop :=
   ∀ (B C : ModuleCat.{u} R) (f : B →ₗ[R] C), P B →
     ∀ g : A →ₗ[R] C, LinearMap.range g ≤ LinearMap.range f →
       ∃ h : A →ₗ[R] B, f.comp h = g
@@ -48,8 +48,8 @@ open scoped DirectSum
 
 private theorem relativeProjective_directSum {I : Type u} [DecidableEq I]
     {P : ModuleCat.{u} R → Prop} (A : I → ModuleCat.{u} R)
-    (hA : ∀ i, RelativeProjective P (A i)) :
-    RelativeProjective P (ModuleCat.of R (⨁ i, A i)) := by
+    (hA : ∀ i, qD P (A i)) :
+    qD                 P (ModuleCat.of R (⨁ i, A i)) := by
   intro B C f hB g hg
   have lifts (i : I) :
       ∃ h : A i →ₗ[R] B, f.comp h = g.comp (DirectSum.lof R I (fun j => A j) i) := by
@@ -133,8 +133,8 @@ private theorem range_le_of_comp_zero {A B C D : Type u}
 private theorem ThreeStep.lift_exists_with {P Q : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (E : YonedaExtension P X Y 2)
     (hmid : ∀ j : Fin 3, Q (E.terms j.succ.castSucc))
-    (h₀ : RelativeProjective Q D.A₀) (h₁ : RelativeProjective Q D.A₁)
-    (h₂ : RelativeProjective Q D.A₂) : Nonempty (D.Lift E) := by
+    (h₀ : qD Q D.A₀) (h₁ : qD Q D.A₁)
+    (h₂ : qD                 Q D.A₂) : Nonempty (D.Lift E) := by
   obtain ⟨f₀, hf₀⟩ := h₀ _ _ E.toX (hmid 2) D.d₀ (by
     rw [LinearMap.range_eq_top.mpr E.toX_surj]
     exact le_top)
@@ -154,8 +154,8 @@ private theorem ThreeStep.lift_exists_with {P Q : ModuleCat.{u} R → Prop}
 
 private theorem ThreeStep.lift_exists {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (E : YonedaExtension P X Y 2)
-    (h₀ : RelativeProjective P D.A₀) (h₁ : RelativeProjective P D.A₁)
-    (h₂ : RelativeProjective P D.A₂) : Nonempty (D.Lift E) :=
+    (h₀ : qD P D.A₀) (h₁ : qD P D.A₁)
+    (h₂ : qD P D.A₂) : Nonempty (D.Lift E) :=
   D.lift_exists_with E E.middle_mem h₀ h₁ h₂
 
 private noncomputable def intoSource {A B C : Type u}
@@ -179,7 +179,7 @@ private theorem intoSource_spec {A B C : Type u}
 private theorem ThreeStep.Lift.cocycle_sub_with {P Q : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (E : YonedaExtension P X Y 2)
     (hmid : ∀ j : Fin 3, Q (E.terms j.succ.castSucc))
-    (h₀ : RelativeProjective Q D.A₀) (h₁ : RelativeProjective Q D.A₁)
+    (h₀ : qD Q D.A₀) (h₁ : qD Q D.A₁)
     (f g : D.Lift E) :
     ∃ a : D.A₂ →ₗ[R] Y, (f.f₂ - g.f₂).comp (LinearMap.ker D.d₂).subtype =
       E.fromY.comp (a.comp (LinearMap.ker D.d₂).subtype) := by
@@ -219,7 +219,7 @@ private def ThreeStep.Killable {P : ModuleCat.{u} R → Prop}
 private theorem ThreeStep.killable_iff_with {P Q : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (E : YonedaExtension P X Y 2)
     (hmid : ∀ j : Fin 3, Q (E.terms j.succ.castSucc))
-    (h₀ : RelativeProjective Q D.A₀) (h₁ : RelativeProjective Q D.A₁)
+    (h₀ : qD Q D.A₀) (h₁ : qD Q D.A₁)
     (f : D.Lift E) :
     D.Killable E ↔ ∃ a : D.A₂ →ₗ[R] Y,
       f.f₂.comp (LinearMap.ker D.d₂).subtype =
@@ -233,7 +233,7 @@ private theorem ThreeStep.killable_iff_with {P Q : ModuleCat.{u} R → Prop}
 
 private theorem ThreeStep.killable_iff {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (E : YonedaExtension P X Y 2)
-    (h₀ : RelativeProjective P D.A₀) (h₁ : RelativeProjective P D.A₁)
+    (h₀ : qD P D.A₀) (h₁ : qD P D.A₁)
     (f : D.Lift E) :
     D.Killable E ↔ ∃ a : D.A₂ →ₗ[R] Y,
       f.f₂.comp (LinearMap.ker D.d₂).subtype =
@@ -272,8 +272,8 @@ private theorem ThreeStep.killable_hasMap_with {P Q : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) {E F : YonedaExtension P X Y 2}
     (hE : ∀ j : Fin 3, Q (E.terms j.succ.castSucc))
     (hF : ∀ j : Fin 3, Q (F.terms j.succ.castSucc))
-    (h₀ : RelativeProjective Q D.A₀) (h₁ : RelativeProjective Q D.A₁)
-    (h₂ : RelativeProjective Q D.A₂) (m : E.hasMap F) :
+    (h₀ : qD Q D.A₀) (h₁ : qD Q D.A₁)
+    (h₂ : qD Q D.A₂) (m : E.hasMap F) :
     D.Killable E ↔ D.Killable F := by
   obtain ⟨f⟩ := D.lift_exists_with E hE h₀ h₁ h₂
   obtain ⟨g, hL, hR, hD⟩ := m
@@ -308,15 +308,15 @@ private theorem ThreeStep.killable_hasMap_with {P Q : ModuleCat.{u} R → Prop}
 
 private theorem ThreeStep.killable_hasMap {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) {E F : YonedaExtension P X Y 2}
-    (h₀ : RelativeProjective P D.A₀) (h₁ : RelativeProjective P D.A₁)
-    (h₂ : RelativeProjective P D.A₂) (m : E.hasMap F) :
+    (h₀ : qD P D.A₀) (h₁ : qD P D.A₁)
+    (h₂ : qD P D.A₂) (m : E.hasMap F) :
     D.Killable E ↔ D.Killable F :=
   D.killable_hasMap_with E.middle_mem F.middle_mem h₀ h₁ h₂ m
 
 private theorem ThreeStep.ext_nonvanishing {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X)
-    (h₀ : RelativeProjective P D.A₀) (h₁ : RelativeProjective P D.A₁)
-    (h₂ : RelativeProjective P D.A₂) (E F : YonedaExtension P X Y 2)
+    (h₀ : qD P D.A₀) (h₁ : qD P D.A₁)
+    (h₂ : qD P D.A₂) (E F : YonedaExtension P X Y 2)
     (hE : D.Killable E) (hF : ¬D.Killable F) : ¬ extVanishes P X Y 3 := by
   intro h
   let detector : Quot (@YonedaExtension.hasMap R _ P X Y 2) → Prop :=
@@ -466,7 +466,7 @@ private def ThreeStep.pushoutCanonicalLift {P : ModuleCat.{u} R → Prop}
 private theorem ThreeStep.killable_pushout_iff {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (c : LinearMap.ker D.d₂ →ₗ[R] Y)
     (h₂ : P (D.pushoutObj c)) (h₁ : P D.A₁) (h₀ : P D.A₀)
-    (p₀ : RelativeProjective P D.A₀) (p₁ : RelativeProjective P D.A₁) :
+    (p₀ : qD P D.A₀) (p₁ : qD P D.A₁) :
     D.Killable (D.pushoutExtension c h₂ h₁ h₀) ↔
       ∃ a : D.A₂ →ₗ[R] Y, a.comp (LinearMap.ker D.d₂).subtype = c := by
   rw [D.killable_iff _ p₀ p₁ (D.pushoutCanonicalLift c h₂ h₁ h₀)]
@@ -546,8 +546,8 @@ private def ThreeStep.zeroLift {P : ModuleCat.{u} R → Prop}
 private theorem ThreeStep.pushout_nonzero {P : ModuleCat.{u} R → Prop}
     {X Y : ModuleCat.{u} R} (D : ThreeStep X) (c : LinearMap.ker D.d₂ →ₗ[R] Y)
     (h₂ : P (D.pushoutObj c)) (h₁ : P D.A₁) (h₀ : P D.A₀)
-    (p₀ : RelativeProjective P D.A₀) (p₁ : RelativeProjective P D.A₁)
-    (p₂ : RelativeProjective P D.A₂)
+    (p₀ : qD P D.A₀) (p₁ : qD P D.A₁)
+    (p₂ : qD P D.A₂)
     (hX : P X) (hY : P Y) (hZ : P (zeroObj R))
     (hc : ¬ ∃ a : D.A₂ →ₗ[R] Y, a.comp (LinearMap.ker D.d₂).subtype = c) :
     ¬ extVanishes P X Y 3 := by
@@ -609,8 +609,8 @@ private theorem ThreeStep.pushout_nonzero_of_compare {P : ModuleCat.{u} R → Pr
     {X Y : ModuleCat.{u} R} {D F : ThreeStep X} (q : D.Hom F)
     (c : LinearMap.ker F.d₂ →ₗ[R] Y)
     (h₂ : P (F.pushoutObj c)) (h₁ : P F.A₁) (h₀ : P F.A₀)
-    (p₀ : RelativeProjective P D.A₀) (p₁ : RelativeProjective P D.A₁)
-    (p₂ : RelativeProjective P D.A₂)
+    (p₀ : qD P D.A₀) (p₁ : qD P D.A₁)
+    (p₂ : qD P D.A₂)
     (hX : P X) (hY : P Y) (hZ : P (zeroObj R))
     (hc : ¬ ∃ a : D.A₂ →ₗ[R] Y,
       a.comp (LinearMap.ker D.d₂).subtype = c.comp q.onSyzygy) :
@@ -709,9 +709,9 @@ private theorem ThreeStep.ext_nonvanishing_of_bounds {P : ModuleCat.{u} R → Pr
     (Qmono : ∀ a b : ℝ, a ≤ b → ∀ M, Q a M → Q b M)
     (hbound : ∀ M, P M → ∃ a, Q a M)
     (base : ℝ) (D : ℝ → ThreeStep X)
-    (p₀ : ∀ a, RelativeProjective (Q a) (D a).A₀)
-    (p₁ : ∀ a, RelativeProjective (Q a) (D a).A₁)
-    (p₂ : ∀ a, RelativeProjective (Q a) (D a).A₂)
+    (p₀ : ∀ a, qD (Q a) (D a).A₀)
+    (p₁ : ∀ a, qD (Q a) (D a).A₁)
+    (p₂ : ∀ a, qD (Q a) (D a).A₂)
     (E F : YonedaExtension P X Y 2)
     (hE : ∀ a ≥ base, (D a).Killable E)
     (hF : ∀ a ≥ base, ¬ (D a).Killable F) :
@@ -770,9 +770,9 @@ private theorem ThreeStep.extVanishes_of_cochains_with_bounds {P : ModuleCat.{u}
     (d₃ : ∀ a, A₃ a →ₗ[R] (D a).A₂) (d₄ : ∀ a, A₄ a →ₗ[R] A₃ a)
     (ex₃ : ∀ a, Function.Exact (d₃ a) (D a).d₂)
     (ex₄ : ∀ a, Function.Exact (d₄ a) (d₃ a))
-    (p₀ : ∀ a, RelativeProjective (Q a) (D a).A₀)
-    (p₁ : ∀ a, RelativeProjective (Q a) (D a).A₁)
-    (p₂ : ∀ a, RelativeProjective (Q a) (D a).A₂)
+    (p₀ : ∀ a, qD (Q a) (D a).A₀)
+    (p₁ : ∀ a, qD (Q a) (D a).A₁)
+    (p₂ : ∀ a, qD (Q a) (D a).A₂)
     (h₀ : ∀ a, P (D a).A₀) (h₁ : ∀ a, P (D a).A₁)
     (h₂ : ∀ a, P ((D a).pushoutObj (0 : LinearMap.ker (D a).d₂ →ₗ[R] Y)))
     (hX : P X) (hY : P Y) (hZ : P (zeroObj R))
@@ -849,25 +849,25 @@ private def cartanAction (M : ModuleCat (U G)) (h : H) : Module.End ℂ M where
       algebraMap ℂ (U G) c • (UniversalEnvelopingAlgebra.ι ℂ (h : G) • x)
     rw [← mul_smul, ← mul_smul, Algebra.commutes]
 
-private def weightPart (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) : Submodule ℂ M :=
+private def qC (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) : Submodule ℂ M :=
   ⨅ h : H, (cartanAction M h).eigenspace (χ h)
 
-private theorem mem_weightPart (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) (m : M) :
-    m ∈ weightPart M χ ↔ ∀ h : H,
+private theorem qY (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) (m : M) :
+    m ∈ qC M χ ↔ ∀ h : H,
       UniversalEnvelopingAlgebra.ι ℂ (h : G) • m = χ h • m := by
-  simp only [weightPart, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
+  simp only [qC, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
   rfl
 
 private theorem weight_spans {d : H} {M : ModuleCat (U G)} (hM : InCategoryO H d M) :
-    (⨆ χ : H →ₗ[ℂ] ℂ, weightPart M χ) = ⊤ := by
+    (⨆ χ : H →ₗ[ℂ] ℂ, qC         M χ) = ⊤ := by
   apply eq_top_iff.mpr
   rw [← hM.2.2]
   apply Submodule.span_le.mpr
   rintro x ⟨χ, hχ⟩
-  exact Submodule.mem_iSup_of_mem χ ((mem_weightPart M χ x).mpr hχ)
+  exact Submodule.mem_iSup_of_mem χ ((qY M χ x).mpr hχ)
 
-private theorem weights_independent (M : ModuleCat (U G)) :
-    iSupIndep (weightPart (H := H) M) := by
+private theorem zi (M : ModuleCat (U G)) :
+    iSupIndep (qC         (H := H) M) := by
   classical
   rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
   intro s
@@ -882,15 +882,15 @@ private theorem weights_independent (M : ModuleCat (U G)) :
       have hT (ξ : H →ₗ[ℂ] ℂ) (hξ : ξ ∈ insert ψ s) :
           T (v ξ) = (ξ h - ψ h) • v ξ := by
         change UniversalEnvelopingAlgebra.ι ℂ (h : G) • v ξ - ψ h • v ξ = _
-        rw [(mem_weightPart M ξ _).mp (hv ξ hξ) h, sub_smul]
+        rw [(qY M ξ _).mp (hv ξ hξ) h, sub_smul]
       have hTs : ∑ ξ ∈ s, T (v ξ) = 0 := by
         have he := congrArg T hz
         rw [Finset.sum_insert hψ, map_add, map_sum, map_zero] at he
         rw [hT ψ (Finset.mem_insert_self _ _), sub_self, zero_smul, zero_add] at he
         exact he
-      have hp (ξ : H →ₗ[ℂ] ℂ) (hξ : ξ ∈ s) : T (v ξ) ∈ weightPart M ξ := by
+      have hp (ξ : H →ₗ[ℂ] ℂ) (hξ : ξ ∈ s) : T (v ξ) ∈ qC         M ξ := by
         rw [hT ξ (Finset.mem_insert_of_mem hξ)]
-        exact (weightPart M ξ).smul_mem _ (hv ξ (Finset.mem_insert_of_mem hξ))
+        exact (qC M ξ).smul_mem _ (hv ξ (Finset.mem_insert_of_mem hξ))
       have hx := ih (T ∘ v) hp hTs χ' hχ'
       change T (v χ') = 0 at hx
       rw [hT χ' (Finset.mem_insert_of_mem hχ')] at hx
@@ -899,9 +899,9 @@ private theorem weights_independent (M : ModuleCat (U G)) :
     · simpa [Finset.sum_insert hψ, Finset.sum_eq_zero vanish] using hz
     · exact vanish χ hs
 
-private theorem weight_map {M N : ModuleCat (U G)} (f : M →ₗ[U G] N)
-    (χ : H →ₗ[ℂ] ℂ) (x : M) (hx : x ∈ weightPart M χ) : f x ∈ weightPart N χ := by
-  rw [mem_weightPart] at hx ⊢
+private theorem zX {M N : ModuleCat (U G)} (f : M →ₗ[U G] N)
+    (χ : H →ₗ[ℂ] ℂ) (x : M) (hx : x ∈ qC         M χ) : f x ∈ qC         N χ := by
+  rw [qY] at hx ⊢
   intro h
   have hh := congrArg f (hx h)
   exact by
@@ -912,62 +912,62 @@ private theorem weight_map {M N : ModuleCat (U G)} (f : M →ₗ[U G] N)
     simpa only [map_smul] using hh
 
 
-private def asComplexLinear {M N : ModuleCat.{v} (U G)}
+private def qx {M N : ModuleCat.{v} (U G)}
     (f : M →ₗ[U G] N) : M →ₗ[ℂ] N where
   toAddHom := f.toAddHom
   map_smul' := fun c x => f.map_smul (algebraMap ℂ (U G) c) x
 
-private def otherWeights (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) : Submodule ℂ M :=
-  ⨆ ψ : H →ₗ[ℂ] ℂ, ⨆ (_ : ψ ≠ χ), weightPart M ψ
+private def qv (M : ModuleCat (U G)) (χ : H →ₗ[ℂ] ℂ) : Submodule ℂ M :=
+  ⨆ ψ : H →ₗ[ℂ] ℂ, ⨆ (_ : ψ ≠ χ), qC M ψ
 
 private theorem weightPart_sup_otherWeights {d : H} {M : ModuleCat (U G)}
     (hM : InCategoryO H d M) (χ : H →ₗ[ℂ] ℂ) :
-    weightPart M χ ⊔ otherWeights M χ = ⊤ := by
+    qC         M χ ⊔ qv           M χ = ⊤ := by
   rw [← weight_spans hM]
   apply le_antisymm
-  · exact sup_le (le_iSup (weightPart M) χ) (iSup₂_le fun ψ _ => le_iSup (weightPart M) ψ)
+  · exact sup_le (le_iSup (qC M) χ) (iSup₂_le fun ψ _ => le_iSup (qC M) ψ)
   · apply iSup_le
     intro ψ
     by_cases h : ψ = χ
     · subst ψ
       exact le_sup_left
-    · exact le_sup_of_le_right (le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => weightPart M ψ) h))
+    · exact le_sup_of_le_right (le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => qC M ψ) h))
 
 private theorem otherWeights_map {M N : ModuleCat.{v} (U G)}
     (f : M →ₗ[U G] N) (χ : H →ₗ[ℂ] ℂ) :
-    (otherWeights M χ).map (asComplexLinear f) ≤ otherWeights N χ := by
-  simp only [otherWeights, Submodule.map_iSup]
+    (qv           M χ).map (qx              f) ≤ qv           N χ := by
+  simp only [qv, Submodule.map_iSup]
   apply iSup₂_le
   intro ψ h
   apply le_iSup_of_le ψ
   apply le_iSup_of_le h
   rintro _ ⟨x, hx, rfl⟩
-  exact weight_map f ψ x hx
+  exact zX f ψ x hx
 
 private theorem lift_weight {d : H} {M N : ModuleCat.{v} (U G)}
     (hM : InCategoryO H d M)
     (f : M →ₗ[U G] N) (χ : H →ₗ[ℂ] ℂ) (v : N)
-    (hv : v ∈ weightPart N χ) (hr : v ∈ LinearMap.range f) :
-    ∃ x : M, x ∈ weightPart M χ ∧ f x = v := by
+    (hv : v ∈ qC N χ) (hr : v ∈ LinearMap.range f) :
+    ∃ x : M, x ∈ qC         M χ ∧ f x = v := by
   obtain ⟨y, rfl⟩ := hr
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp (show y ∈ weightPart M χ ⊔ otherWeights M χ from
+  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp (show y ∈ qC M χ ⊔ qv M χ from
     (weightPart_sup_otherWeights hM χ).symm ▸ Submodule.mem_top)
-  have hfa := weight_map f χ a ha
-  have hfb₁ : f b ∈ weightPart N χ := by
+  have hfa := zX f χ a ha
+  have hfb₁ : f b ∈ qC         N χ := by
     rw [map_add] at hv
-    simpa using (weightPart N χ).sub_mem hv hfa
-  have hfb₂ : f b ∈ otherWeights N χ := otherWeights_map f χ ⟨b, hb, rfl⟩
-  have hz := Submodule.disjoint_def.mp (weights_independent N χ) _ hfb₁ hfb₂
+    simpa using (qC N χ).sub_mem hv hfa
+  have hfb₂ : f b ∈ qv N χ := otherWeights_map f χ ⟨b, hb, rfl⟩
+  have hz := Submodule.disjoint_def.mp (zi N χ) _ hfb₁ hfb₂
   exact ⟨a, ha, by rw [map_add, hz, add_zero]⟩
 
-private def borelOrbit (H : LieSubalgebra ℂ G) (d : H) (M : ModuleCat (U G)) (x : M) :
+private def qd (H : LieSubalgebra ℂ G) (d : H) (M : ModuleCat (U G)) (x : M) :
     Submodule ℂ M :=
   Submodule.span ℂ (Set.range fun b : borelEnveloping H d => (b : U G) • x)
 
 private theorem borelOrbit_map {d : H} {M N : ModuleCat.{v} (U G)}
     (f : M →ₗ[U G] N) (x : M) :
-    (borelOrbit H d M x).map (asComplexLinear f) = borelOrbit H d N (f x) := by
-  unfold borelOrbit
+    (qd         H d M x).map (qx              f) = qd         H d N (f x) := by
+  unfold qd
   rw [Submodule.map_span]
   congr 1
   ext y
@@ -984,22 +984,22 @@ private theorem categoryO_of_surj {d : H} {M N : ModuleCat.{v} (U G)}
   refine ⟨Module.Finite.of_surjective f hf, ?_, ?_⟩
   · intro y
     obtain ⟨x, rfl⟩ := hf y
-    change Module.Finite ℂ (borelOrbit H d N (f x))
+    change Module.Finite ℂ (qd H d N (f x))
     rw [← borelOrbit_map f x]
-    letI : Module.Finite ℂ (borelOrbit H d M x) := hM.2.1 x
-    let g : borelOrbit H d M x →ₗ[ℂ] (borelOrbit H d M x).map (asComplexLinear f) :=
-      ((asComplexLinear f).comp (borelOrbit H d M x).subtype).codRestrict _ fun z =>
+    letI : Module.Finite ℂ (qd H d M x) := hM.2.1 x
+    let g : qd H d M x →ₗ[ℂ] (qd H d M x).map (qx f) :=
+      ((qx f).comp (qd H d M x).subtype).codRestrict _ fun z =>
         ⟨z, z.property, rfl⟩
     apply Module.Finite.of_surjective g
     rintro ⟨y, hy⟩
     obtain ⟨z, hz, rfl⟩ := Submodule.mem_map.mp hy
     exact ⟨⟨z, hz⟩, rfl⟩
-  · have hf' : Function.Surjective (asComplexLinear f) := hf
+  · have hf' : Function.Surjective (qx f) := hf
     apply eq_top_iff.mpr
     rw [← LinearMap.range_eq_top.mpr hf', ← Submodule.map_top, ← hM.2.2, Submodule.map_span]
     apply Submodule.span_mono
     rintro _ ⟨x, ⟨χ, hx⟩, rfl⟩
-    exact ⟨χ, (mem_weightPart N χ _).mp (weight_map f χ x ((mem_weightPart M χ x).mpr hx))⟩
+    exact ⟨χ, (qY N χ _).mp (zX f χ x ((qY M χ x).mpr hx))⟩
 
 private theorem categoryO_prod {d : H} {M N : ModuleCat.{v} (U G)}
     (hM : InCategoryO H d M) (hN : InCategoryO H d N) :
@@ -1011,17 +1011,17 @@ private theorem categoryO_prod {d : H} {M N : ModuleCat.{v} (U G)}
     let P := ModuleCat.of (U G) (M × N)
     let f : P →ₗ[U G] M := LinearMap.fst _ _ _
     let g : P →ₗ[U G] N := LinearMap.snd _ _ _
-    let S := borelOrbit H d P z
-    let T := borelOrbit H d M (f z)
-    let V := borelOrbit H d N (g z)
+    let S := qd H d P z
+    let T := qd H d M (f z)
+    let V := qd H d N (g z)
     let f' : S →ₗ[ℂ] T :=
-      ((asComplexLinear f).comp S.subtype).codRestrict T fun x => by
-        change asComplexLinear f x.val ∈ borelOrbit H d M (f z)
+      ((qx              f).comp S.subtype).codRestrict T fun x => by
+        change qx f x.val ∈ qd H d M (f z)
         rw [← borelOrbit_map f z]
         exact ⟨x, x.property, rfl⟩
     let g' : S →ₗ[ℂ] V :=
-      ((asComplexLinear g).comp S.subtype).codRestrict V fun x => by
-        change asComplexLinear g x.val ∈ borelOrbit H d N (g z)
+      ((qx              g).comp S.subtype).codRestrict V fun x => by
+        change qx g x.val ∈ qd H d N (g z)
         rw [← borelOrbit_map g z]
         exact ⟨x, x.property, rfl⟩
     letI : Module.Finite ℂ T := hM.2.1 _
@@ -1039,16 +1039,16 @@ private theorem categoryO_prod {d : H} {M N : ModuleCat.{v} (U G)}
     change S = ⊤
     let i : M →ₗ[U G] P := LinearMap.inl _ _ _
     let j : N →ₗ[U G] P := LinearMap.inr _ _ _
-    have hi : LinearMap.range (asComplexLinear i) ≤ S := by
+    have hi : LinearMap.range (qx              i) ≤ S := by
       rw [← Submodule.map_top, ← hM.2.2, Submodule.map_span]
       apply Submodule.span_le.mpr
       rintro _ ⟨x, ⟨χ, hx⟩, rfl⟩
-      exact Submodule.subset_span ⟨χ, (mem_weightPart P χ _).mp (weight_map i χ x ((mem_weightPart M χ x).mpr hx))⟩
-    have hj : LinearMap.range (asComplexLinear j) ≤ S := by
+      exact Submodule.subset_span ⟨χ, (qY P χ _).mp (zX i χ x ((qY M χ x).mpr hx))⟩
+    have hj : LinearMap.range (qx              j) ≤ S := by
       rw [← Submodule.map_top, ← hN.2.2, Submodule.map_span]
       apply Submodule.span_le.mpr
       rintro _ ⟨x, ⟨χ, hx⟩, rfl⟩
-      exact Submodule.subset_span ⟨χ, (mem_weightPart P χ _).mp (weight_map j χ x ((mem_weightPart N χ x).mpr hx))⟩
+      exact Submodule.subset_span ⟨χ, (qY P χ _).mp (zX j χ x ((qY N χ x).mpr hx))⟩
     apply eq_top_iff.mpr
     intro z _
     have hz : z = i z.1 + j z.2 := by
@@ -1066,10 +1066,10 @@ private def headKernel {M : ModuleCat.{v} (U G)} (ε : M →ₗ[ℂ] ℂ) :
 
 private theorem headKernel_isCoatom {M : ModuleCat.{v} (U G)}
     (χ : H →ₗ[ℂ] ℂ) (v : M) (ε : M →ₗ[ℂ] ℂ)
-    (hdecomp : weightPart M χ ⊔ otherWeights M χ = ⊤)
+    (hdecomp : qC M χ ⊔ qv M χ = ⊤)
     (hcyc : ∀ x : M, ∃ a : U G, a • v = x)
-    (hχ : ∀ x ∈ weightPart M χ, ∃ c : ℂ, c • v = x)
-    (he : ε v ≠ 0) (hrest : otherWeights M χ ≤ LinearMap.ker ε) :
+    (hχ : ∀ x ∈ qC M χ, ∃ c : ℂ, c • v = x)
+    (he : ε v ≠ 0) (hrest : qv M χ ≤ LinearMap.ker ε) :
     IsCoatom (headKernel ε) := by
   refine ⟨?_, ?_⟩
   · intro hh
@@ -1086,17 +1086,17 @@ private theorem headKernel_isCoatom {M : ModuleCat.{v} (U G)}
     letI : Module ℂ Q := Module.compHom Q (algebraMap ℂ (U G))
     let f : M →ₗ[U G] Q := K.mkQ
     obtain ⟨y, hy, z, hz, heq⟩ := Submodule.mem_sup.mp
-      (show a • x ∈ weightPart M χ ⊔ otherWeights M χ from
+      (show a • x ∈ qC M χ ⊔ qv M χ from
         hdecomp.symm ▸ Submodule.mem_top)
     have hfyz : f y + f z = 0 := by
       rw [← map_add, heq]
       exact (Submodule.Quotient.mk_eq_zero K).mpr hk
     have hfz := otherWeights_map f χ ⟨z, hz, rfl⟩
-    have hfy₀ : f y ∈ otherWeights Q χ := by
+    have hfy₀ : f y ∈ qv           Q χ := by
       rw [eq_neg_of_add_eq_zero_left hfyz]
-      exact (otherWeights Q χ).neg_mem hfz
-    have hfy : f y = 0 := Submodule.disjoint_def.mp (weights_independent Q χ)
-      _ (weight_map f χ y hy) hfy₀
+      exact (qv Q χ).neg_mem hfz
+    have hfy : f y = 0 := Submodule.disjoint_def.mp (zi Q χ)
+      _ (zX f χ y hy) hfy₀
     have hyK : y ∈ K := (Submodule.Quotient.mk_eq_zero K).mp hfy
     obtain ⟨c, hc⟩ := hχ y hy
     have hc₀ : c ≠ 0 := by
@@ -1115,45 +1115,45 @@ private def cartanRelations (χ : H →ₗ[ℂ] ℂ) : Set (U G) :=
   Set.range fun h : H => UniversalEnvelopingAlgebra.ι ℂ (h : G) -
       algebraMap ℂ (U G) (χ h)
 
-private def envelopingWeight (χ : H →ₗ[ℂ] ℂ) (a : U G) : Prop :=
+private def qV (χ : H →ₗ[ℂ] ℂ) (a : U G) : Prop :=
   ∀ h : H, UniversalEnvelopingAlgebra.ι ℂ (h : G) * a -
     a * UniversalEnvelopingAlgebra.ι ℂ (h : G) = algebraMap ℂ (U G) (χ h) * a
 
 private def highRelations (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) : Set (U G) :=
-  {a | ∃ ψ : H →ₗ[ℂ] ℂ, envelopingWeight ψ a ∧ B < ((χ + ψ) d).re}
+  {a | ∃ ψ : H →ₗ[ℂ] ℂ, qV ψ a ∧ B < ((χ + ψ) d).re}
 
-private def weightRelations (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) :
+private def zk (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) :
     Submodule (U G) (U G) :=
   Submodule.span (U G) (cartanRelations χ ∪ highRelations d B χ)
 
 private abbrev weightObj (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) :
     ModuleCat.{u} (U G) :=
-  ModuleCat.of _ (U G ⧸ weightRelations d B χ)
+  ModuleCat.of _ (U G ⧸ zk d B χ)
 
 private def weightGen (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) :
     weightObj d B χ :=
-  (weightRelations d B χ).mkQ 1
+  (zk d B χ).mkQ 1
 
 private theorem weightGen_mem (d : H) (B : WithTop ℝ) (χ : H →ₗ[ℂ] ℂ) :
-    weightGen d B χ ∈ weightPart (weightObj d B χ) χ := by
-  rw [mem_weightPart]
+    weightGen d B χ ∈ qC         (weightObj d B χ) χ := by
+  rw [qY]
   intro h
   apply sub_eq_zero.mp
   change UniversalEnvelopingAlgebra.ι ℂ (h : G) •
-      (weightRelations d B χ).mkQ 1 -
-      algebraMap ℂ (U G) (χ h) • (weightRelations d B χ).mkQ 1 = 0
+      (zk d B χ).mkQ 1 -
+      algebraMap ℂ (U G) (χ h) • (zk d B χ).mkQ 1 = 0
   rw [← sub_smul, ← map_smul, smul_eq_mul, mul_one, Submodule.mkQ_apply,
     Submodule.Quotient.mk_eq_zero]
   exact Submodule.subset_span (Or.inl ⟨h, rfl⟩)
 
-private def heightBound (d : H) (B : WithTop ℝ) (M : ModuleCat (U G)) : Prop :=
-  ∀ (χ : H →ₗ[ℂ] ℂ) (x : M), x ∈ weightPart M χ → B < (χ d).re → x = 0
+private def qS (d : H) (B : WithTop ℝ) (M : ModuleCat (U G)) : Prop :=
+  ∀ (χ : H →ₗ[ℂ] ℂ) (x : M), x ∈ qC M χ → B < (χ d).re → x = 0
 
 private theorem act_weight {M : ModuleCat (U G)}
     {χ ψ : H →ₗ[ℂ] ℂ} {x : M} {a : U G}
-    (hx : x ∈ weightPart M χ) (ha : envelopingWeight ψ a) :
-    a • x ∈ weightPart M (χ + ψ) := by
-  rw [mem_weightPart] at hx ⊢
+    (hx : x ∈ qC M χ) (ha : qV ψ a) :
+    a • x ∈ qC         M (χ + ψ) := by
+  rw [qY] at hx ⊢
   intro h
   have he := congrArg (fun z : U G => z • x) (ha h)
   rw [sub_smul, mul_smul, mul_smul, mul_smul, hx h] at he
@@ -1166,7 +1166,7 @@ private theorem act_weight {M : ModuleCat (U G)}
 
 private theorem eval_eq_smul {d : H} {B : WithTop ℝ} {χ : H →ₗ[ℂ] ℂ}
     {M : ModuleCat (U G)} (f : weightObj d B χ →ₗ[U G] M) (a : U G) :
-    f ((weightRelations d B χ).mkQ a) = a • f (weightGen d B χ) := by
+    f ((zk              d B χ).mkQ a) = a • f (weightGen d B χ) := by
   rw [← map_smul, weightGen, ← map_smul, smul_eq_mul, mul_one]
 
 private theorem weightHom_ext {d : H} {B : WithTop ℝ} {χ : H →ₗ[ℂ] ℂ}
@@ -1174,49 +1174,49 @@ private theorem weightHom_ext {d : H} {B : WithTop ℝ} {χ : H →ₗ[ℂ] ℂ}
     (h : f (weightGen d B χ) = g (weightGen d B χ)) : f = g := by
   apply LinearMap.ext
   intro x
-  obtain ⟨a, rfl⟩ := (weightRelations d B χ).mkQ_surjective x
+  obtain ⟨a, rfl⟩ := (zk d B χ).mkQ_surjective x
   rw [eval_eq_smul, eval_eq_smul, h]
 
 private def weightHom {d : H} {B : WithTop ℝ} {χ : H →ₗ[ℂ] ℂ}
-    {M : ModuleCat (U G)} (hM : heightBound d B M) (x : M) (hx : x ∈ weightPart M χ) :
+    {M : ModuleCat (U G)} (hM : qS d B M) (x : M) (hx : x ∈ qC M χ) :
     weightObj d B χ →ₗ[U G] M :=
-  (weightRelations d B χ).liftQ ((LinearMap.id : U G →ₗ[U G] U G).smulRight x) (by
+  (zk              d B χ).liftQ ((LinearMap.id : U G →ₗ[U G] U G).smulRight x) (by
     apply Submodule.span_le.mpr
     rintro a (⟨h, rfl⟩ | ⟨ψ, ha, hB⟩)
     · change (UniversalEnvelopingAlgebra.ι ℂ (h : G) - algebraMap ℂ (U G) (χ h)) • x = 0
       rw [sub_smul, sub_eq_zero]
-      exact (mem_weightPart M χ x).mp hx h
+      exact (qY M χ x).mp hx h
     · change a • x = 0
       exact hM _ _ (act_weight hx ha) hB)
 
 private theorem weightHom_gen {d : H} {B : WithTop ℝ} {χ : H →ₗ[ℂ] ℂ}
-    {M : ModuleCat (U G)} (hM : heightBound d B M) (x : M) (hx : x ∈ weightPart M χ) :
+    {M : ModuleCat (U G)} (hM : qS d B M) (x : M) (hx : x ∈ qC M χ) :
     weightHom hM x hx (weightGen d B χ) = x := by
   change (1 : U G) • x = x
   exact one_smul _ _
 
 private theorem weightObj_projective {d : H} {B : WithTop ℝ} (χ : H →ₗ[ℂ] ℂ)
     {M N : ModuleCat.{u} (U G)} (f : M →ₗ[U G] N)
-    (hM : InCategoryO H d M) (hB : heightBound d B M)
+    (hM : InCategoryO H d M) (hB : qS d B M)
     (g : weightObj d B χ →ₗ[U G] N) (hg : LinearMap.range g ≤ LinearMap.range f) :
     ∃ k : weightObj d B χ →ₗ[U G] M, f.comp k = g := by
   let a : weightObj d B χ := weightGen d B χ
-  have h : g a ∈ weightPart N χ := weight_map g χ a (weightGen_mem d B χ)
+  have h : g a ∈ qC N χ := zX g χ a (weightGen_mem d B χ)
   have hr : g a ∈ LinearMap.range f := hg (LinearMap.mem_range_self g a)
   obtain ⟨x, hx, hfx⟩ := lift_weight hM f χ (g a) h hr
   refine ⟨weightHom hB x hx, weightHom_ext ?_⟩
   change f (weightHom hB x hx (weightGen d B χ)) = g a
   rw [weightHom_gen, hfx]
 
-private abbrev vermaObj (d : H) (χ : H →ₗ[ℂ] ℂ) : ModuleCat (U G) :=
+private abbrev qI (d : H) (χ : H →ₗ[ℂ] ℂ) : ModuleCat (U G) :=
   ModuleCat.of (U G) (Verma H d χ)
 
-private def vermaGen (d : H) (χ : H →ₗ[ℂ] ℂ) : vermaObj d χ :=
+private def qZ (d : H) (χ : H →ₗ[ℂ] ℂ) : qI d χ :=
   (vermaRelations H d χ).mkQ 1
 
 private theorem vermaGen_weight (d : H) (χ : H →ₗ[ℂ] ℂ) :
-    vermaGen d χ ∈ weightPart (vermaObj d χ) χ := by
-  apply (mem_weightPart (vermaObj d χ) χ _).mpr
+    qZ       d χ ∈ qC         (qI       d χ) χ := by
+  apply (qY (qI d χ) χ _).mpr
   intro h
   apply sub_eq_zero.mp
   change UniversalEnvelopingAlgebra.ι ℂ (h : G) • (vermaRelations H d χ).mkQ 1 -
@@ -1227,46 +1227,46 @@ private theorem vermaGen_weight (d : H) (χ : H →ₗ[ℂ] ℂ) :
 
 private theorem vermaGen_raising (d : H) (χ : H →ₗ[ℂ] ℂ) (a : ℂ) (x : G)
     (ha : 0 < a.re) (hx : x ∈ adjointEigenspace (d : G) a) :
-    UniversalEnvelopingAlgebra.ι ℂ x • vermaGen d χ = 0 := by
+    UniversalEnvelopingAlgebra.ι ℂ x • qZ       d χ = 0 := by
   change UniversalEnvelopingAlgebra.ι ℂ x • (vermaRelations H d χ).mkQ 1 = 0
   rw [← map_smul, smul_eq_mul, mul_one]
   exact (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.subset_span (Or.inr ⟨a, x, ha, hx, rfl⟩))
 
 private def vermaHom {d : H} {χ : H →ₗ[ℂ] ℂ} {M : ModuleCat (U G)}
-    (m : M) (hm : m ∈ weightPart M χ)
+    (m : M) (hm : m ∈ qC M χ)
     (hp : ∀ (a : ℂ) (x : G), 0 < a.re → x ∈ adjointEigenspace (d : G) a →
       UniversalEnvelopingAlgebra.ι ℂ x • m = 0) :
-    vermaObj d χ →ₗ[U G] M :=
+    qI d χ →ₗ[U G] M :=
   (vermaRelations H d χ).liftQ ((LinearMap.id : U G →ₗ[U G] U G).smulRight m) (by
     apply Submodule.span_le.mpr
     rintro _ (⟨h, rfl⟩ | ⟨a, x, ha, hx, rfl⟩)
     · change (UniversalEnvelopingAlgebra.ι ℂ (h : G) - algebraMap ℂ (U G) (χ h)) • m = 0
       rw [sub_smul, sub_eq_zero]
-      exact (mem_weightPart M χ m).mp hm h
+      exact (qY M χ m).mp hm h
     · exact hp a x ha hx)
 
 private theorem vermaHom_gen {d : H} {χ : H →ₗ[ℂ] ℂ} {M : ModuleCat (U G)}
-    (m : M) (hm : m ∈ weightPart M χ)
+    (m : M) (hm : m ∈ qC M χ)
     (hp : ∀ (a : ℂ) (x : G), 0 < a.re → x ∈ adjointEigenspace (d : G) a →
       UniversalEnvelopingAlgebra.ι ℂ x • m = 0) :
-    vermaHom m hm hp (vermaGen d χ) = m := by
+    vermaHom m hm hp (qZ       d χ) = m := by
   change (1 : U G) • m = m
   exact one_smul _ _
 
-private theorem vermaGen_cyclic (d : H) (χ : H →ₗ[ℂ] ℂ) (x : vermaObj d χ) :
-    ∃ a : U G, a • vermaGen d χ = x := by
+private theorem vermaGen_cyclic (d : H) (χ : H →ₗ[ℂ] ℂ) (x : qI d χ) :
+    ∃ a : U G, a • qZ       d χ = x := by
   obtain ⟨a, rfl⟩ := (vermaRelations H d χ).mkQ_surjective x
   refine ⟨a, ?_⟩
   change a • (vermaRelations H d χ).mkQ 1 = _
   rw [← map_smul, smul_eq_mul, mul_one]
 
-private theorem envelopingWeight_one : envelopingWeight (0 : H →ₗ[ℂ] ℂ) (1 : U (G := G)) := by
+private theorem envelopingWeight_one : qV               (0 : H →ₗ[ℂ] ℂ) (1 : U (G := G)) := by
   intro h
   simp
 
 private theorem envelopingWeight_mul {χ ψ : H →ₗ[ℂ] ℂ} {a b : U (G := G)}
-    (ha : envelopingWeight χ a) (hb : envelopingWeight ψ b) :
-    envelopingWeight (χ + ψ) (a * b) := by
+    (ha : qV χ a) (hb : qV ψ b) :
+    qV               (χ + ψ) (a * b) := by
   intro h
   let x := UniversalEnvelopingAlgebra.ι ℂ (h : G)
   calc
@@ -1281,7 +1281,7 @@ private theorem envelopingWeight_mul {χ ψ : H →ₗ[ℂ] ℂ} {a b : U (G := 
 
 private theorem envelopingWeight_ι {χ : H →ₗ[ℂ] ℂ} {x : G}
     (hx : ∀ h : H, ⁅(h : G), x⁆ = χ h • x) :
-    envelopingWeight χ (UniversalEnvelopingAlgebra.ι ℂ x) := by
+    qV               χ (UniversalEnvelopingAlgebra.ι ℂ x) := by
   letI : LieRing (U (G := G)) := LieRing.ofAssociativeRing
   intro h
   have he := LieHom.map_lie (UniversalEnvelopingAlgebra.ι ℂ) (h : G) x
@@ -1303,39 +1303,39 @@ local instance (A : ModuleCat (U G)) : Module ℂ A :=
   Module.compHom A (algebraMap ℂ (U G))
 
 private def underHeight (d : H) (M : ModuleCat (U G)) (B : ℝ) : Submodule ℂ M :=
-  ⨆ (χ : H →ₗ[ℂ] ℂ) (_ : (χ d).re ≤ B), weightPart M χ
+  ⨆ (χ : H →ₗ[ℂ] ℂ) (_ : (χ d).re ≤ B), qC M χ
 
 private theorem underHeight_mono {B C : ℝ} (h : B ≤ C) :
     underHeight d M B ≤ underHeight d M C :=
-  iSup_le fun χ => iSup_le fun hχ => le_iSup_of_le χ (le_iSup (fun _ : (χ d).re ≤ C => weightPart M χ) (hχ.trans h))
+  iSup_le fun χ => iSup_le fun hχ => le_iSup_of_le χ (le_iSup (fun _ : (χ d).re ≤ C => qC M χ) (hχ.trans h))
 
 private theorem underHeight_top_bound {B : ℝ} (h : underHeight d M B = ⊤) :
-    heightBound d (B : WithTop ℝ) M := by
+    qS          d (B : WithTop ℝ) M := by
   intro χ x hx hχ
   have hχ' : B < (χ d).re := WithTop.coe_lt_coe.mp hχ
-  have hl : underHeight d M B ≤ otherWeights M χ := by
+  have hl : underHeight d M B ≤ qv           M χ := by
     apply iSup_le
     intro ψ
     apply iSup_le
     intro hψ
     have hn : ψ ≠ χ := fun he => (not_le_of_gt hχ') (he ▸ hψ)
-    exact le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => weightPart M ψ) hn)
-  exact Submodule.disjoint_def.mp (weights_independent M χ) _ hx
+    exact le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => qC M ψ) hn)
+  exact Submodule.disjoint_def.mp (zi M χ) _ hx
     (hl (by rw [h]; exact Submodule.mem_top))
 
 private theorem span_weights_underHeight (hM : InCategoryO H d M) (x : M) :
     ∃ B : ℝ, x ∈ underHeight d M B := by
   classical
-  obtain ⟨s, hs⟩ := Submodule.exists_finset_of_mem_iSup (weightPart M)
-    (show x ∈ ⨆ χ : H →ₗ[ℂ] ℂ, weightPart M χ from
+  obtain ⟨s, hs⟩ := Submodule.exists_finset_of_mem_iSup (qC M)
+    (show x ∈ ⨆ χ : H →ₗ[ℂ] ℂ, qC M χ from
       (weight_spans hM).symm ▸ Submodule.mem_top)
   let B : ℝ := (insert 0 s).sup' (Finset.insert_nonempty _ _) (fun χ : H →ₗ[ℂ] ℂ => (χ d).re)
   refine ⟨B, ?_⟩
   rw [← Finset.sup_eq_iSup] at hs
-  apply (show s.sup (weightPart M) ≤ underHeight d M B from ?_) hs
+  apply (show s.sup (qC M) ≤ underHeight d M B from ?_) hs
   apply Finset.sup_le
   intro χ hχ
-  exact le_iSup_of_le χ (le_iSup (fun _ : (χ d).re ≤ B => weightPart M χ) (Finset.le_sup' (f := fun ψ => (ψ d).re)
+  exact le_iSup_of_le χ (le_iSup (fun _ : (χ d).re ≤ B => qC M χ) (Finset.le_sup' (f := fun ψ => (ψ d).re)
     (Finset.mem_insert_of_mem hχ)))
 
 private theorem finite_underHeight (hM : InCategoryO H d M) (V : Submodule ℂ M)
@@ -1354,7 +1354,7 @@ private theorem finite_underHeight (hM : InCategoryO H d M) (V : Submodule ℂ M
   exact hsub (Submodule.mem_top (x := (⟨x, hx⟩ : V)))
 
 private theorem underHeight_smul {χ : H →ₗ[ℂ] ℂ} {a : U G} {B : ℝ}
-    (ha : envelopingWeight χ a) (hχ : (χ d).re ≤ 0) :
+    (ha : qV χ a) (hχ : (χ d).re ≤ 0) :
     ∀ x ∈ underHeight d M B, a • x ∈ underHeight d M B := by
   let f : M →ₗ[ℂ] M :=
     { toFun := fun x => a • x
@@ -1379,14 +1379,14 @@ private theorem underHeight_smul {χ : H →ₗ[ℂ] ℂ} {a : U G} {B : ℝ}
 private theorem heightBound_of_triangular
     (hM : InCategoryO H d M)
     (S : Set (U G))
-    (hS : ∀ a ∈ S, ∃ χ : H →ₗ[ℂ] ℂ, envelopingWeight χ a ∧ (χ d).re ≤ 0)
+    (hS : ∀ a ∈ S, ∃ χ : H →ₗ[ℂ] ℂ, qV χ a ∧ (χ d).re ≤ 0)
     (hU : Submodule.span ℂ {a : U G | ∃ l ∈ S, ∃ b : borelEnveloping H d, l * b.val = a} = ⊤) :
-    ∃ B : ℝ, heightBound d (B : WithTop ℝ) M := by
+    ∃ B : ℝ, qS          d (B : WithTop ℝ) M := by
   classical
   letI : Module.Finite (U G) M := hM.1
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := U G) (M := M)
-  have horbit (x : M) : ∃ B : ℝ, borelOrbit H d M x ≤ underHeight d M B := by
-    letI : Module.Finite ℂ (borelOrbit H d M x) := hM.2.1 x
+  have horbit (x : M) : ∃ B : ℝ, qd         H d M x ≤ underHeight d M B := by
+    letI : Module.Finite ℂ (qd H d M x) := hM.2.1 x
     exact finite_underHeight hM _
   choose f hf using horbit
   let B : ℝ := (insert 0 s).sup' (Finset.insert_nonempty _ _) f
@@ -2078,10 +2078,10 @@ private def boundaryWord : List I → V I
   | [] => 0
   | i :: w => cell w - prepend i (boundaryWord w)
 
-private def boundary : Module.End ℂ (V I) := Finsupp.linearCombination ℂ boundaryWord
+private def zc : Module.End ℂ (V I) := Finsupp.linearCombination ℂ boundaryWord
 
-private theorem boundary_cell (w : List I) : boundary (cell w) = boundaryWord w := by
-  simp [boundary, cell, Finsupp.linearCombination_single]
+private theorem boundary_cell (w : List I) : zc       (cell w) = boundaryWord w := by
+  simp [zc, cell, Finsupp.linearCombination_single]
 
 private theorem end_ext_cell {f g : Module.End ℂ (V I)}
     (h : ∀ w, f (cell w) = g (cell w)) : f = g := by
@@ -2090,42 +2090,42 @@ private theorem end_ext_cell {f g : Module.End ℂ (V I)}
   rw [single_eq_smul_cell w c, map_smul, map_smul, h]
 
 private theorem boundary_prepend (i : I) (x : V I) :
-    boundary (prepend i x) = x - prepend i (boundary x) := by
-  have h : boundary.comp (prepend i) = LinearMap.id - (prepend i).comp boundary := by
+    zc       (prepend i x) = x - prepend i (zc       x) := by
+  have h : zc.comp       (prepend i) = LinearMap.id - (prepend i).comp zc       := by
     apply end_ext_cell
     intro w
-    change boundary (prepend i (cell w)) = cell w - prepend i (boundary (cell w))
+    change zc (prepend i (cell w)) = cell w - prepend i (zc (cell w))
     rw [prepend_cell, boundary_cell, boundary_cell]
     rfl
   exact DFunLike.congr_fun h x
 
-private theorem boundary_square (x : V I) : boundary (boundary x) = 0 := by
-  have h : (boundary.comp boundary : Module.End ℂ (V I)) = 0 := by
+private theorem boundary_square (x : V I) : zc       (zc       x) = 0 := by
+  have h : (zc.comp       zc       : Module.End ℂ (V I)) = 0 := by
     apply end_ext_cell
     intro w
-    change boundary (boundary (cell w)) = 0
+    change zc (zc (cell w)) = 0
     rw [boundary_cell]
     induction w with
     | nil => exact map_zero _
     | cons i w ih =>
-      change boundary (cell w - prepend i (boundaryWord w)) = 0
+      change zc (cell w - prepend i (boundaryWord w)) = 0
       rw [map_sub, boundary_prepend, boundary_cell, ih, map_zero, sub_zero, sub_self]
   exact DFunLike.congr_fun h x
 
-private def contraction (p : I) : Module.End ℂ (V I) :=
+private def zJ (p : I) : Module.End ℂ (V I) :=
   Finsupp.linearCombination ℂ fun w => if p ∈ w then 0 else cell (p :: w)
 
 private theorem contraction_cell (p : I) (w : List I) :
-    contraction p (cell w) = if p ∈ w then 0 else cell (p :: w) := by
-  unfold contraction cell
+    zJ          p (cell w) = if p ∈ w then 0 else cell (p :: w) := by
+  unfold zJ cell
   rw [Finsupp.linearCombination_single, one_smul]
 
 private theorem contraction_prepend_self (p : I) (x : V I) :
-    contraction p (prepend p x) = 0 := by
-  have h : (contraction p).comp (prepend p) = 0 := by
+    zJ          p (prepend p x) = 0 := by
+  have h : (zJ          p).comp (prepend p) = 0 := by
     apply end_ext_cell
     intro w
-    change contraction p (prepend p (cell w)) = 0
+    change zJ p (prepend p (cell w)) = 0
     rw [prepend_cell, contraction_cell, if_pos List.mem_cons_self]
   exact DFunLike.congr_fun h x
 
@@ -2152,21 +2152,21 @@ private theorem boundaryWord_avoids {p : I} (w : List I) (hw : p ∉ w) :
       (prepend_avoids hi (ih htail))
 
 private theorem contraction_of_avoids {p : I} {x : V I} (hx : x ∈ avoids p) :
-    contraction p x = prepend p x := by
-  have hh : avoids p ≤ LinearMap.ker (contraction p - prepend p) := by
+    zJ          p x = prepend p x := by
+  have hh : avoids p ≤ LinearMap.ker (zJ          p - prepend p) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨w, hw, rfl⟩
-    change contraction p (cell w) - prepend p (cell w) = 0
+    change zJ p (cell w) - prepend p (cell w) = 0
     rw [contraction_cell, if_neg hw, prepend_cell, sub_self]
   exact sub_eq_zero.mp (hh hx)
 
 private theorem contraction_boundary_cell (p : I) (w : List I)
     (hw : p ∈ w → ∃ v : List I, w = p :: v ∧ p ∉ v) :
-    boundary (contraction p (cell w)) + contraction p (boundary (cell w)) = cell w := by
+    zc       (zJ          p (cell w)) + zJ          p (zc       (cell w)) = cell w := by
   by_cases hp : p ∈ w
   · obtain ⟨v, rfl, hv⟩ := hw hp
     rw [contraction_cell, if_pos List.mem_cons_self, map_zero, zero_add, boundary_cell]
-    change contraction p (cell v - prepend p (boundaryWord v)) = cell (p :: v)
+    change zJ p (cell v - prepend p (boundaryWord v)) = cell (p :: v)
     rw [map_sub, contraction_prepend_self, sub_zero, contraction_cell, if_neg hv]
   · rw [contraction_cell, if_neg hp, boundary_cell, boundary_cell]
     rw [contraction_of_avoids (boundaryWord_avoids w hp)]
@@ -2177,17 +2177,17 @@ private def corner (p : I) : Submodule ℂ (V I) :=
     (p ∈ w → ∃ v : List I, w = p :: v ∧ p ∉ v) ∧ x = cell w}
 
 private theorem contraction_boundary {p : I} {x : V I} (hx : x ∈ corner p) :
-    boundary (contraction p x) + contraction p (boundary x) = x := by
+    zc       (zJ          p x) + zJ          p (zc       x) = x := by
   have hh : corner p ≤ LinearMap.ker
-      ((boundary.comp (contraction p) + (contraction p).comp boundary) - LinearMap.id) := by
+      ((zc.comp       (zJ          p) + (zJ          p).comp zc      ) - LinearMap.id) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨w, hw, rfl⟩
     exact sub_eq_zero.mpr (contraction_boundary_cell p w hw)
   exact sub_eq_zero.mp (hh hx)
 
-private theorem koszul_exact {p : I} {x : V I} (hx : x ∈ corner p) (h : boundary x = 0) :
-    ∃ y : V I, boundary y = x := by
-  refine ⟨contraction p x, ?_⟩
+private theorem koszul_exact {p : I} {x : V I} (hx : x ∈ corner p) (h : zc x = 0) :
+    ∃ y : V I, zc       y = x := by
+  refine ⟨zJ p x, ?_⟩
   simpa only [h, map_zero, add_zero] using contraction_boundary hx
 
 private theorem exact_of_filtered
@@ -2267,10 +2267,10 @@ private def wedgeDegree (s : Finset I) (k : ℕ) : Submodule ℂ (V I) :=
 
 private theorem contraction_degree {s : Finset I} {p : I}
     (hp : p ∈ s) (hmin : ∀ i ∈ s, p ≤ i) (k : ℕ) :
-    wedgeDegree s k ≤ (wedgeDegree s (k + 1)).comap (contraction p) := by
+    wedgeDegree s k ≤ (wedgeDegree s (k + 1)).comap (zJ          p) := by
   apply Submodule.span_le.mpr
   rintro _ ⟨w, hs, hm, hl, rfl⟩
-  change contraction p (cell w) ∈ wedgeDegree s (k + 1)
+  change zJ p (cell w) ∈ wedgeDegree s (k + 1)
   rw [contraction_cell]
   by_cases he : p ∈ w
   · rw [if_pos he]
@@ -2286,10 +2286,10 @@ private theorem contraction_degree {s : Finset I} {p : I}
       · exact hm i hi
 
 private theorem boundary_degree (s : Finset I) (k : ℕ) :
-    wedgeDegree s (k + 1) ≤ (wedgeDegree s k).comap boundary := by
+    wedgeDegree s (k + 1) ≤ (wedgeDegree s k).comap zc       := by
   apply Submodule.span_le.mpr
   rintro _ ⟨w, hs, hm, hl, rfl⟩
-  change boundary (cell w) ∈ wedgeDegree s k
+  change zc (cell w) ∈ wedgeDegree s k
   rw [boundary_cell]
   have he : Submodule.span ℂ {x | ∃ v : List I, v.Sublist w ∧ v.length + 1 = w.length ∧ x = cell v} ≤
       wedgeDegree s k := by
@@ -2305,12 +2305,12 @@ private theorem wedgeDegree_le (s : Finset I) (k : ℕ) :
   exact Submodule.subset_span ⟨w, hs, hm, rfl⟩
 
 private theorem wedgeDegree_exact {s : Finset I} (hs : s.Nonempty) (k : ℕ)
-    {x : V I} (hx : x ∈ wedgeDegree s k) (hd : boundary x = 0) :
-    ∃ y ∈ wedgeDegree s (k + 1), boundary y = x := by
+    {x : V I} (hx : x ∈ wedgeDegree s k) (hd : zc x = 0) :
+    ∃ y ∈ wedgeDegree s (k + 1), zc       y = x := by
   let p := s.min' hs
   have hp : p ∈ s := s.min'_mem hs
   have hmin : ∀ i ∈ s, p ≤ i := fun i hi => s.min'_le i hi
-  refine ⟨contraction p x, contraction_degree hp hmin k hx, ?_⟩
+  refine ⟨zJ p x, contraction_degree hp hmin k hx, ?_⟩
   have hh := contraction_boundary (wedgeBlock_le_corner hmin (wedgeDegree_le s k hx))
   simpa only [hd, map_zero, add_zero] using hh
 
@@ -2342,12 +2342,12 @@ private def totalBoundary : TotalSpace I →ₗ[ℂ] TotalSpace I :=
 
 private def totalContraction : TotalSpace I →ₗ[ℂ] TotalSpace I :=
   Finsupp.linearCombination ℂ fun (t,w) =>
-    if h : t.toFinset.Nonempty then totalIn t (contraction (t.toFinset.min' h) (cell w))
+    if h : t.toFinset.Nonempty then totalIn t (zJ (t.toFinset.min' h) (cell w))
     else 0
 
 private theorem totalBoundary_in (t : Multiset I) :
     (totalBoundary : TotalSpace I →ₗ[ℂ] TotalSpace I).comp (totalIn t) =
-      (totalIn t).comp boundary := by
+      (totalIn t).comp zc       := by
   apply Finsupp.lhom_ext
   intro w c
   rw [single_eq_smul_cell, map_smul, map_smul]
@@ -2356,7 +2356,7 @@ private theorem totalBoundary_in (t : Multiset I) :
 
 private theorem totalContraction_in (t : Multiset I) (h : t.toFinset.Nonempty) :
     (totalContraction : TotalSpace I →ₗ[ℂ] TotalSpace I).comp (totalIn t) =
-      (totalIn t).comp (contraction (t.toFinset.min' h)) := by
+      (totalIn t).comp (zJ          (t.toFinset.min' h)) := by
   apply Finsupp.lhom_ext
   intro w c
   rw [single_eq_smul_cell, map_smul, map_smul]
@@ -2389,10 +2389,10 @@ private theorem totalHomotopy (k n : ℕ) (hn : n ≠ 0) {x : TotalSpace I}
     change totalBoundary (totalContraction (totalCell t w)) +
       totalContraction (totalBoundary (totalCell t w)) - totalCell t w = 0
     rw [← totalIn_cell]
-    have hb' (a : V I) : totalBoundary (totalIn t a) = totalIn t (boundary a) :=
+    have hb' (a : V I) : totalBoundary (totalIn t a) = totalIn t (zc a) :=
       DFunLike.congr_fun (totalBoundary_in t) a
     have hc' (a : V I) : totalContraction (totalIn t a) =
-        totalIn t (contraction (t.toFinset.min' hne) a) :=
+        totalIn t (zJ (t.toFinset.min' hne) a) :=
       DFunLike.congr_fun (totalContraction_in t hne) a
     rw [hc', hb', hb', hc', ← map_add, hh, sub_self]
   exact sub_eq_zero.mp (ht hx)
@@ -2406,7 +2406,7 @@ private theorem totalContraction_degree (k n : ℕ) :
   split
   · rename_i h
     let p := t.toFinset.min' h
-    change totalIn t (contraction p (cell w)) ∈ totalDegree (k + 1) n
+    change totalIn t (zJ p (cell w)) ∈ totalDegree (k + 1) n
     rw [contraction_cell]
     split
     · rw [map_zero]
@@ -2734,11 +2734,11 @@ private theorem definesBorel : DefinesBorel H.{u} d.{u} := by
     subst j
     exact ha (by simpa using heq'.symm)
 
-private def matrixUnit (i j : Idx.{u}) (h : i ≠ j) : G.{u} :=
+private def qT (i j : Idx.{u}) (h : i ≠ j) : G.{u} :=
   LieAlgebra.SpecialLinear.single i j h 1
 
-private theorem matrixUnit_val (i j : Idx.{u}) (h : i ≠ j) :
-    (matrixUnit i j h).val = Matrix.single i j 1 := rfl
+private theorem zD (i j : Idx.{u}) (h : i ≠ j) :
+    (qT i j h).val = Matrix.single i j 1 := rfl
 
 private def last : Idx.{u} := ⟨4⟩
 
@@ -2815,11 +2815,11 @@ private theorem basis_coordinate (p q : Coord.{u}) :
 
 private theorem matrixBasis_offDiag (i j : Idx.{u}) (h : i ≠ j) :
     matrixBasis ⟨(i, j), fun e => h ((congrArg Prod.fst e).trans (congrArg Prod.snd e).symm)⟩ =
-      matrixUnit i j h := by
+      qT         i j h := by
   apply coordinates_inj
   funext q
-  change (matrixBasis _).val q.val.1 q.val.2 = (matrixUnit i j h).val q.val.1 q.val.2
-  rw [basis_coordinate, matrixUnit_val]
+  change (matrixBasis _).val q.val.1 q.val.2 = (qT i j h).val q.val.1 q.val.2
+  rw [basis_coordinate, zD]
   rcases q with ⟨⟨p, q⟩, hpq⟩
   rw [Matrix.single_apply]
   simp [Subtype.ext_iff, Prod.ext_iff, eq_comm]
@@ -2852,35 +2852,35 @@ private noncomputable def envelopingBasis :
   exact OMA.PBW.orderedBasis matrixBasis (LieAlgebra.SpecialLinear.sl Idx ℂ).incl Subtype.val_injective
 
 private def coroot (i j : Idx.{u}) (h : i ≠ j) : G.{u} :=
-  ⁅matrixUnit i j h, matrixUnit j i h.symm⁆
+  ⁅qT i j h, qT j i h.symm⁆
 
 private theorem coroot_val (i j : Idx.{u}) (h : i ≠ j) :
     (coroot i j h).val = Matrix.single i i 1 - Matrix.single j j 1 := by
-  change (matrixUnit i j h).val * (matrixUnit j i h.symm).val -
-    (matrixUnit j i h.symm).val * (matrixUnit i j h).val = _
-  simp [matrixUnit_val]
+  change (qT i j h).val * (qT j i h.symm).val -
+    (qT j i h.symm).val * (qT i j h).val = _
+  simp [zD]
 
 private theorem coroot_lie_unit (i j : Idx.{u}) (h : i ≠ j) :
-    ⁅coroot i j h, matrixUnit i j h⁆ = (2 : ℂ) • matrixUnit i j h := by
+    ⁅coroot i j h, qT         i j h⁆ = (2 : ℂ) • qT         i j h := by
   apply Subtype.ext
-  change (coroot i j h).val * (matrixUnit i j h).val -
-    (matrixUnit i j h).val * (coroot i j h).val = (2 : ℂ) • (matrixUnit i j h).val
-  rw [coroot_val, matrixUnit_val, sub_mul, mul_sub]
+  change (coroot i j h).val * (qT i j h).val -
+    (qT i j h).val * (coroot i j h).val = (2 : ℂ) • (qT i j h).val
+  rw [coroot_val, zD, sub_mul, mul_sub]
   simp [Matrix.single_mul_single_of_ne, h, h.symm, two_smul]
 
 private theorem coroot_lie_reverse (i j : Idx.{u}) (h : i ≠ j) :
-    ⁅coroot i j h, matrixUnit j i h.symm⁆ = (-2 : ℂ) • matrixUnit j i h.symm := by
-  change ⁅⁅matrixUnit i j h, matrixUnit j i h.symm⁆, matrixUnit j i h.symm⁆ = _
-  rw [← lie_skew (matrixUnit i j h) (matrixUnit j i h.symm), neg_lie]
-  change -⁅coroot j i h.symm, matrixUnit j i h.symm⁆ = _
+    ⁅coroot i j h, qT         j i h.symm⁆ = (-2 : ℂ) • qT         j i h.symm := by
+  change ⁅⁅qT i j h, qT j i h.symm⁆, qT j i h.symm⁆ = _
+  rw [← lie_skew (qT i j h) (qT j i h.symm), neg_lie]
+  change -⁅coroot j i h.symm, qT j i h.symm⁆ = _
   rw [coroot_lie_unit, neg_smul]
 
 private theorem matrixUnit_not_radical (i j : Idx.{u}) (h : i ≠ j) :
-    matrixUnit i j h ∉ LieAlgebra.radical ℂ G.{u} := by
+    qT         i j h ∉ LieAlgebra.radical ℂ G.{u} := by
   intro he
   let I := LieAlgebra.radical ℂ G.{u}
-  let e := matrixUnit i j h
-  let f := matrixUnit j i h.symm
+  let e := qT i j h
+  let f := qT j i h.symm
   let t := coroot i j h
   have ht : t ∈ I := lie_mem_left ℂ G.{u} I e f he
   have scale {J : LieIdeal ℂ G.{u}} {x : G.{u}} {c : ℂ} (hc : c ≠ 0)
@@ -2915,29 +2915,29 @@ private theorem matrixUnit_not_radical (i j : Idx.{u}) (h : i ≠ j) :
 
 private def indicator (i p : Idx.{u}) : ℂ := if p = i then 1 else 0
 
-private def projectionDiag (i : Idx.{u}) : G.{u} :=
+private def zm (i : Idx.{u}) : G.{u} :=
   diag (fun p => 5 * indicator i p - 1) (by
     simp [indicator, Finset.sum_sub_distrib, ← Finset.mul_sum])
 
 private theorem projection_entry (i : Idx.{u}) (A : G.{u}) (p q : Idx.{u}) :
-    (⁅projectionDiag i, A⁆ : G.{u}).val p q =
+    (⁅zm i, A⁆ : G.{u}).val p q =
       (5 * (indicator i p - indicator i q)) * A.val p q := by
-  unfold projectionDiag
+  unfold zm
   rw [diag_bracket]
   ring
 
 private theorem select_entry (A : G.{u}) (i j : Idx.{u}) (h : i ≠ j) :
-    let B : G.{u} := ⁅projectionDiag i, ⁅projectionDiag j, A⁆⁆
-    ⁅projectionDiag i, B⁆ + (5 : ℂ) • B =
-      ((-250 : ℂ) * A.val i j) • matrixUnit i j h := by
+    let B : G.{u} := ⁅zm i, ⁅zm j, A⁆⁆
+    ⁅zm i, B⁆ + (5 : ℂ) • B =
+      ((-250 : ℂ) * A.val i j) • qT         i j h := by
   dsimp only
   apply Subtype.ext
   ext p q
-  let B : G.{u} := ⁅projectionDiag i, ⁅projectionDiag j, A⁆⁆
-  change (⁅projectionDiag i, B⁆ : G.{u}).val p q + 5 * B.val p q =
-    (-250 * A.val i j) * (matrixUnit i j h).val p q
+  let B : G.{u} := ⁅zm i, ⁅zm j, A⁆⁆
+  change (⁅zm i, B⁆ : G.{u}).val p q + 5 * B.val p q =
+    (-250 * A.val i j) * (qT i j h).val p q
   dsimp only [B]
-  simp only [projection_entry, matrixUnit_val]
+  simp only [projection_entry, zD]
   by_cases hp : p = i
   · subst p
     by_cases hq : q = j
@@ -2952,12 +2952,12 @@ private theorem select_entry (A : G.{u}) (i j : Idx.{u}) (h : i ≠ j) :
 private theorem radical_entry_zero (A : G.{u}) (hA : A ∈ LieAlgebra.radical ℂ G.{u})
     (i j : Idx.{u}) (h : i ≠ j) : A.val i j = 0 := by
   let I := LieAlgebra.radical ℂ G.{u}
-  let B : G.{u} := ⁅projectionDiag i, ⁅projectionDiag j, A⁆⁆
+  let B : G.{u} := ⁅zm i, ⁅zm j, A⁆⁆
   have hB : B ∈ I := I.lie_mem (I.lie_mem hA)
-  have hC := I.add_mem (I.lie_mem (x := projectionDiag i) hB) (I.smul_mem (5 : ℂ) hB)
-  change ⁅projectionDiag i, B⁆ + (5 : ℂ) • B ∈ I at hC
-  have hs : ⁅projectionDiag i, B⁆ + (5 : ℂ) • B =
-      ((-250 : ℂ) * A.val i j) • matrixUnit i j h := select_entry A i j h
+  have hC := I.add_mem (I.lie_mem (x := zm i) hB) (I.smul_mem (5 : ℂ) hB)
+  change ⁅zm i, B⁆ + (5 : ℂ) • B ∈ I at hC
+  have hs : ⁅zm i, B⁆ + (5 : ℂ) • B =
+      ((-250 : ℂ) * A.val i j) • qT i j h := select_entry A i j h
   rw [hs] at hC
   by_contra hne
   have hn : (-250 : ℂ) * A.val i j ≠ 0 := mul_ne_zero (by norm_num) hne
@@ -2974,10 +2974,10 @@ private theorem trivialRadical : LieAlgebra.HasTrivialRadical ℂ G.{u} := by
     by_cases hij : i = j
     · subst j
       rfl
-    · have hbracket := lie_mem_right ℂ G.{u} (LieAlgebra.radical ℂ G.{u}) (matrixUnit i j hij) A hA
+    · have hbracket := lie_mem_right ℂ G.{u} (LieAlgebra.radical ℂ G.{u}) (qT i j hij) A hA
       have hz := radical_entry_zero _ hbracket i j hij
-      change ((matrixUnit i j hij).val * A.val - A.val * (matrixUnit i j hij).val) i j = 0 at hz
-      rw [Matrix.sub_apply, matrixUnit_val, Matrix.single_mul_apply_same, Matrix.mul_single_apply_same] at hz
+      change ((qT i j hij).val * A.val - A.val * (qT i j hij).val) i j = 0 at hz
+      rw [Matrix.sub_apply, zD, Matrix.single_mul_apply_same, Matrix.mul_single_apply_same] at hz
       simpa only [mul_one, one_mul] using (sub_eq_zero.mp hz).symm
   let j : Idx.{u} := ⟨0⟩
   have htr := trace_zero A
@@ -3036,13 +3036,13 @@ private def compareIndex (x y : Index) : Ordering :=
   | .eq => compareWord x.2 y.2
   | o => o
 
-private def positiveRoots : List Root :=
+private def qN : List Root :=
   (List.range 5).flatMap fun i => ((List.range 5).filter (i < ·)).map (i, ·)
 
 private def negativeRoots : List Root :=
   (List.range 5).flatMap fun i => (List.range i).map (i, ·)
 
-private def removeWeight (w : List Int) (r : Root) : List Int :=
+private def zL (w : List Int) (r : Root) : List Int :=
   w.zipIdx.map fun (a, k) => a - if min r.1 r.2 ≤ k ∧ k < max r.1 r.2 then 1 else 0
 
 private def feasible (w : List Int) : Bool := w.all (0 ≤ ·)
@@ -3050,8 +3050,8 @@ private def feasible (w : List Int) : Bool := w.all (0 ≤ ·)
 private def loweringWords : List Root → List Int → List Word
   | [], w => if w.all (· == 0) then [[]] else []
   | r :: rs, w =>
-      let w₁ := removeWeight w r
-      let w₂ := removeWeight w₁ r
+      let w₁ := zL w r
+      let w₂ := zL w₁ r
       loweringWords rs w ++
         (if feasible w₁ then (loweringWords rs w₁).map (r :: ·) else []) ++
         (if feasible w₂ then (loweringWords rs w₂).map (r :: r :: ·) else [])
@@ -3061,16 +3061,16 @@ private def wedgeWords : List Root → List Int → Nat → List (Word × List I
   | r :: rs, w, k =>
       wedgeWords rs w k ++
         (if k = 0 then [] else
-          let w' := removeWeight w r
+          let w' := zL w r
           if feasible w' then (wedgeWords rs w' (k - 1)).map (fun (l, v) => (r :: l, v))
           else [])
 
 private def indices (k : Nat) : List Index :=
-  ((wedgeWords positiveRoots [1, 1, 2, 2] k).flatMap fun (wedge, w) =>
+  ((wedgeWords qN [1, 1, 2, 2] k).flatMap fun (wedge, w) =>
     (loweringWords negativeRoots w).map (wedge, ·)).mergeSort
       (fun x y => compareIndex x y != Ordering.gt)
 
-private def matrixBracket (x y : Root) : List (Int × Root) :=
+private def qq (x y : Root) : List (Int × Root) :=
   (if x.2 = y.1 then [(1, (x.1, y.2))] else []) ++
     (if x.1 = y.2 then [(-1, (y.1, x.2))] else [])
 
@@ -3080,15 +3080,15 @@ private def firstInversion : Word → List Root → Option (Word × Root × Root
       else firstInversion (y :: rest) (x :: acc)
   | _, _ => none
 
-private def reorderWord : Nat → Word → Monomials
+private def zP : Nat → Word → Monomials
   | 0, w => [(1, w)]
   | n+1, w =>
       match firstInversion w [] with
       | none => [(1, w)]
       | some (before, x, y, after) =>
-          reorderWord n (before ++ y :: x :: after) ++
-            (matrixBracket x y).flatMap fun (c, z) =>
-              (reorderWord n (before ++ z :: after)).map fun (a, v) => (c * a, v)
+          zP n (before ++ y :: x :: after) ++
+            (qq x y).flatMap fun (c, z) =>
+              (zP n (before ++ z :: after)).map fun (a, v) => (c * a, v)
 
 private theorem firstInversion_split {w acc before after : Word} {x y : Root}
     (h : firstInversion w acc = some (before, x, y, after)) :
@@ -3110,17 +3110,17 @@ section
 
 variable {A : Type*} [Ring A] (value : Root → A)
 
-private def evalWord (w : Word) : A := (w.map value).prod
+private def qE (w : Word) : A := (w.map value).prod
 
 private def evalMon (m : Monomials) : A :=
-  (m.map fun (c, v) => c • evalWord value v).sum
+  (m.map fun (c, v) => c • qE value v).sum
 
-private theorem evalWord_cons (r : Root) (w : Word) :
-    evalWord value (r :: w) = value r * evalWord value w := rfl
+private theorem zf (r : Root) (w : Word) :
+    qE value (r :: w) = value r * qE value w := rfl
 
 private theorem evalWord_append (v w : Word) :
-    evalWord value (v ++ w) = evalWord value v * evalWord value w := by
-  simp [evalWord, List.prod_append]
+    qE       value (v ++ w) = qE       value v * qE       value w := by
+  simp [qE, List.prod_append]
 
 private theorem evalMon_append (m n : Monomials) :
     evalMon value (m ++ n) = evalMon value m + evalMon value n := by
@@ -3132,8 +3132,8 @@ private theorem evalMon_scale (m : Monomials) (c : ℤ) :
   | nil => simp [evalMon]
   | cons t m ih =>
     rcases t with ⟨a, v⟩
-    change (c * a) • evalWord value v + evalMon value (m.map _) =
-      c • (a • evalWord value v + evalMon value m)
+    change (c * a) • qE value v + evalMon value (m.map _) =
+      c • (a • qE value v + evalMon value m)
     rw [ih, smul_add, mul_smul]
 
 private theorem evalMon_flatMap {J : Type*} (s : List J) (f : J → Monomials) :
@@ -3155,42 +3155,42 @@ private theorem evalMon_sandwich (m : List (ℤ × Root)) (a b : A) :
 
 private theorem reorderWord_sound
     (hbr : ∀ x y, value x * value y =
-      value y * value x + ((matrixBracket x y).map fun (c, z) => c • value z).sum)
-    (n : ℕ) (w : Word) : evalMon value (reorderWord n w) = evalWord value w := by
+      value y * value x + ((qq x y).map fun (c, z) => c • value z).sum)
+    (n : ℕ) (w : Word) : evalMon value (zP          n w) = qE       value w := by
   induction n generalizing w with
-  | zero => simp [reorderWord, evalMon]
+  | zero => simp [zP, evalMon]
   | succ n ih =>
-    rw [reorderWord]
+    rw [zP]
     split
     · simp [evalMon]
     · rename_i before x y after he
       rw [evalMon_append, ih, evalMon_flatMap]
       have hsum :
-          ((matrixBracket x y).map (fun (c, z) =>
-            evalMon value ((reorderWord n (before ++ z :: after)).map fun (a, v) => (c * a, v)))).sum =
-          ((matrixBracket x y).map fun (c, z) =>
-            c • (evalWord value before * (value z * evalWord value after))).sum := by
+          ((qq x y).map (fun (c, z) =>
+            evalMon value ((zP n (before ++ z :: after)).map fun (a, v) => (c * a, v)))).sum =
+          ((qq x y).map fun (c, z) =>
+            c • (qE       value before * (value z * qE       value after))).sum := by
         congr 1
         apply List.map_congr_left
         rintro ⟨c, z⟩ _
-        change evalMon value ((reorderWord n (before ++ z :: after)).map
+        change evalMon value ((zP n (before ++ z :: after)).map
           (fun (a, v) => (c * a, v))) = _
-        rw [evalMon_scale, ih, evalWord_append, evalWord_cons]
+        rw [evalMon_scale, ih, evalWord_append, zf]
       rw [hsum, evalMon_sandwich]
       have hw := firstInversion_split he
       simp only [List.reverse_nil, List.nil_append] at hw
       rw [hw]
-      simp only [evalWord_append, evalWord_cons]
+      simp only [evalWord_append, zf]
       rw [← mul_add, ← mul_assoc (value y), ← add_mul, ← hbr, mul_assoc]
 
-private def validRoot (x : Root) : Prop := x.1 < 5 ∧ x.2 < 5
+private def qg (x : Root) : Prop := x.1 < 5 ∧ x.2 < 5
 
-private def validWord (w : Word) : Prop := ∀ x ∈ w, validRoot x
+private def zK (w : Word) : Prop := ∀ x ∈ w, qg x
 
 private theorem bracket_valid {x y z : Root} {c : Int}
-    (hx : validRoot x) (hy : validRoot y) (hz : (c, z) ∈ matrixBracket x y) :
-    validRoot z := by
-  unfold matrixBracket at hz
+    (hx : qg x) (hy : qg y) (hz : (c, z) ∈ qq x y) :
+    qg        z := by
+  unfold qq at hz
   rcases List.mem_append.mp hz with h | h
   · split at h
     · simp only [List.mem_singleton, Prod.mk.injEq] at h
@@ -3204,14 +3204,14 @@ private theorem bracket_valid {x y z : Root} {c : Int}
     · simp at h
 
 private theorem reorderWord_sound_valid
-    (hbr : ∀ x y, validRoot x → validRoot y → value x * value y =
-      value y * value x + ((matrixBracket x y).map fun (c, z) => c • value z).sum)
-    (n : ℕ) (w : Word) (hw : validWord w) :
-    evalMon value (reorderWord n w) = evalWord value w := by
+    (hbr : ∀ x y, qg x → qg y → value x * value y =
+      value y * value x + ((qq x y).map fun (c, z) => c • value z).sum)
+    (n : ℕ) (w : Word) (hw : zK w) :
+    evalMon value (zP          n w) = qE       value w := by
   induction n generalizing w with
-  | zero => simp [reorderWord, evalMon]
+  | zero => simp [zP, evalMon]
   | succ n ih =>
-    rw [reorderWord]
+    rw [zP]
     split
     · simp [evalMon]
     · rename_i before x y after he
@@ -3220,43 +3220,43 @@ private theorem reorderWord_sound_valid
       rw [hh] at hw
       have hx := hw x (by simp)
       have hy := hw y (by simp)
-      have swapValid : validWord (before ++ y :: x :: after) := by
+      have swapValid : zK        (before ++ y :: x :: after) := by
         intro r hr
         apply hw
         simpa only [List.mem_append, List.mem_cons, or_left_comm] using hr
       rw [evalMon_append, ih _ swapValid, evalMon_flatMap]
       have hsum :
-          ((matrixBracket x y).map (fun (c, z) =>
-            evalMon value ((reorderWord n (before ++ z :: after)).map fun (a, v) => (c * a, v)))).sum =
-          ((matrixBracket x y).map fun (c, z) =>
-            c • (evalWord value before * (value z * evalWord value after))).sum := by
+          ((qq x y).map (fun (c, z) =>
+            evalMon value ((zP n (before ++ z :: after)).map fun (a, v) => (c * a, v)))).sum =
+          ((qq x y).map fun (c, z) =>
+            c • (qE       value before * (value z * qE       value after))).sum := by
         congr 1
         apply List.map_congr_left
         rintro ⟨c, z⟩ hmem
-        have shortValid : validWord (before ++ z :: after) := by
+        have shortValid : zK        (before ++ z :: after) := by
           intro r hr
           simp only [List.mem_append, List.mem_cons] at hr
           rcases hr with h | rfl | h
           · exact hw _ (List.mem_append_left _ h)
           · exact bracket_valid hx hy hmem
           · exact hw _ (List.mem_append_right _ (by simp [h]))
-        change evalMon value ((reorderWord n (before ++ z :: after)).map
+        change evalMon value ((zP n (before ++ z :: after)).map
           (fun (a, v) => (c * a, v))) = _
-        rw [evalMon_scale, ih _ shortValid, evalWord_append, evalWord_cons]
+        rw [evalMon_scale, ih _ shortValid, evalWord_append, zf]
       rw [hsum, evalMon_sandwich, hh]
-      simp only [evalWord_append, evalWord_cons]
+      simp only [evalWord_append, zf]
       rw [← mul_add, ← mul_assoc (value y), ← add_mul, ← hbr _ _ hx hy, mul_assoc]
 
-private theorem reorderWord_valid (n : Nat) (w : Word) (hw : validWord w) :
-    ∀ t ∈ reorderWord n w, validWord t.2 := by
+private theorem reorderWord_valid (n : Nat) (w : Word) (hw : zK w) :
+    ∀ t ∈ zP          n w, zK        t.2 := by
   induction n generalizing w with
   | zero =>
     intro t ht
-    have h : t = (1, w) := by simpa [reorderWord] using ht
+    have h : t = (1, w) := by simpa [zP] using ht
     subst t
     exact hw
   | succ n ih =>
-    rw [reorderWord]
+    rw [zP]
     split
     · intro t ht
       rw [List.mem_singleton.mp ht]
@@ -3273,7 +3273,7 @@ private theorem reorderWord_valid (n : Nat) (w : Word) (hw : validWord w) :
           (by simpa only [List.mem_append, List.mem_cons, or_left_comm] using hr)) _ h
       · obtain ⟨⟨c,z⟩,hz,h⟩ := List.mem_flatMap.mp h
         obtain ⟨⟨a,v⟩,hv,rfl⟩ := List.mem_map.mp h
-        have hshort : validWord (before ++ z :: after) := by
+        have hshort : zK        (before ++ z :: after) := by
           intro r hr
           simp only [List.mem_append, List.mem_cons] at hr
           rcases hr with h | rfl | h
@@ -3288,8 +3288,8 @@ end
 
 private def highest (i : Nat) : Int := ([-2, -1, -1, 0, 0] : List Int)[i]?.getD 0
 
-private def actOnWord (x : Root) (w : Word) : Monomials :=
-  if x.1 > x.2 then reorderWord 36 (x :: w)
+private def zo (x : Root) (w : Word) : Monomials :=
+  if x.1 > x.2 then zP 36 (x :: w)
   else if x.1 = x.2 then
     [(highest x.1 + (w.map fun y =>
       (if y.1 = x.1 then 1 else 0) - (if y.2 = x.1 then 1 else 0)).sum, w)]
@@ -3297,16 +3297,16 @@ private def actOnWord (x : Root) (w : Word) : Monomials :=
     match w with
     | [] => []
     | y :: rest =>
-        ((actOnWord x rest).filter (·.1 != 0)).flatMap (fun (c, v) =>
-          (reorderWord 36 (y :: v)).map fun (a, v') => (c * a, v')) ++
-        (matrixBracket x y).flatMap fun (c, z) =>
-          (actOnWord z rest).map fun (a, v) => (c * a, v)
+        ((zo x rest).filter (·.1 != 0)).flatMap (fun (c, v) =>
+          (zP 36 (y :: v)).map fun (a, v') => (c * a, v')) ++
+        (qq x y).flatMap fun (c, z) =>
+          (zo z rest).map fun (a, v) => (c * a, v)
 termination_by structural w
 
 private def gramEntry (a b : Word) : Int :=
   match a with
   | [] => if b.isEmpty then 1 else 0
-  | x :: xs => ((actOnWord x.swap b).map fun (c, y) => c * gramEntry xs y).sum
+  | x :: xs => ((zo x.swap b).map fun (c, y) => c * gramEntry xs y).sum
 termination_by structural a
 
 private def sign (i : Nat) : Int := if i % 2 = 0 then 1 else -1
@@ -3316,63 +3316,63 @@ section
 
 variable {A : Type*} [Ring A] (value : Root → A)
 
-private abbrev ChainTerm := Int × Word × Word
+private abbrev qs := Int × Word × Word
 
-private def actionTerms (w : Word) : List ChainTerm :=
+private def actionTerms (w : Word) : List qs :=
   w.zipIdx.map fun (x, i) => (sign i, [x], w.eraseIdx i)
 
-private def bracketTerms (w : Word) : List ChainTerm :=
+private def bracketTerms (w : Word) : List qs :=
   w.zipIdx.flatMap fun (x, i) => w.zipIdx.flatMap fun (y, j) =>
     if i < j then
       let remaining := (w.eraseIdx j).eraseIdx i
-      (matrixBracket x y).filterMap fun (c, z) =>
+      (qq x y).filterMap fun (c, z) =>
         if remaining.contains z then none else some
           (c * sign (i + j + (remaining.filter (compareRoot · z == Ordering.lt)).length),
             [], (z :: remaining).mergeSort (fun x y => compareRoot x y != Ordering.gt))
     else []
 
-private def chainTerms (w : Word) : List ChainTerm := actionTerms w ++ bracketTerms w
+private def zY (w : Word) : List qs := actionTerms w ++ bracketTerms w
 
 private noncomputable def chainCell (w : Word) (a : A) : Word →₀ A := Finsupp.single w a
 
-private noncomputable def evalChain (ts : List ChainTerm) : Word →₀ A :=
-  (ts.map fun (c, a, w) => chainCell w (c • evalWord value a)).sum
+private noncomputable def evalChain (ts : List qs) : Word →₀ A :=
+  (ts.map fun (c, a, w) => chainCell w (c • qE value a)).sum
 
 private noncomputable def ceBoundary : (Word →₀ A) →ₗ[A] (Word →₀ A) :=
-  Finsupp.linearCombination A (fun w => evalChain value (chainTerms w))
+  Finsupp.linearCombination A (fun w => evalChain value (zY w))
 
 private theorem ceBoundary_single (w : Word) (a : A) :
-    ceBoundary value (chainCell w a) = a • evalChain value (chainTerms w) := by
+    ceBoundary value (chainCell w a) = a • evalChain value (zY         w) := by
   rw [ceBoundary, chainCell, Finsupp.linearCombination_single]
 
-private theorem evalChain_append (s t : List ChainTerm) :
+private theorem evalChain_append (s t : List qs) :
     evalChain value (s ++ t) = evalChain value s + evalChain value t := by
   simp [evalChain, List.sum_append]
 
-private theorem evalChain_scale (c : ℤ) (a : Word) (ts : List ChainTerm) :
+private theorem evalChain_scale (c : ℤ) (a : Word) (ts : List qs) :
     evalChain value (ts.map fun (d, b, w) => (c * d, a ++ b, w)) =
-      (c • evalWord value a) • evalChain value ts := by
+      (c • qE       value a) • evalChain value ts := by
   induction ts with
   | nil => simp [evalChain]
   | cons x ts ih =>
     rcases x with ⟨d,b,w⟩
-    change chainCell w ((c*d) • evalWord value (a ++ b)) +
+    change chainCell w ((c*d) • qE value (a ++ b)) +
       evalChain value (ts.map _) =
-      (c • evalWord value a) • (chainCell w (d • evalWord value b) + evalChain value ts)
+      (c • qE value a) • (chainCell w (d • qE value b) + evalChain value ts)
     rw [ih, smul_add, evalWord_append, chainCell, chainCell, Finsupp.smul_single]
     congr 2
-    change (c*d) • (evalWord value a * evalWord value b) =
-      (c • evalWord value a) * (d • evalWord value b)
+    change (c*d) • (qE value a * qE value b) =
+      (c • qE value a) * (d • qE value b)
     simp only [zsmul_eq_mul, Int.cast_mul, mul_assoc]
     congr 1
-    rw [← mul_assoc (↑d : A), (Int.cast_commute d (evalWord value a)).eq, mul_assoc]
+    rw [← mul_assoc (↑d : A), (Int.cast_commute d (qE value a)).eq, mul_assoc]
 
-private def expandBoundary (ts : List ChainTerm) : List ChainTerm :=
-  ts.flatMap fun (c, a, w) => (chainTerms w).map fun (d, b, v) => (c * d, a ++ b, v)
+private def expandBoundary (ts : List qs) : List qs :=
+  ts.flatMap fun (c, a, w) => (zY w).map fun (d, b, v) => (c * d, a ++ b, v)
 
-private theorem chainTerms_valid (w : Word) (hw : validWord w)
-    (t : ChainTerm) (ht : t ∈ chainTerms w) :
-    validWord t.2.1 ∧ validWord t.2.2 := by
+private theorem chainTerms_valid (w : Word) (hw : zK w)
+    (t : qs) (ht : t ∈ zY w) :
+    zK        t.2.1 ∧ zK        t.2.2 := by
   rcases List.mem_append.mp ht with ht | ht
   · obtain ⟨⟨x,i⟩,hx,rfl⟩ := List.mem_map.mp ht
     have hxw : x ∈ w := by
@@ -3393,7 +3393,7 @@ private theorem chainTerms_valid (w : Word) (hw : validWord w)
       · contradiction
       · obtain ⟨rfl⟩ := he.symm
         constructor
-        · simp [validWord]
+        · simp [zK]
         · intro r hr
           rw [List.mem_mergeSort] at hr
           rcases List.mem_cons.mp hr with rfl | hr
@@ -3405,10 +3405,10 @@ private theorem chainTerms_valid (w : Word) (hw : validWord w)
               ((List.eraseIdx_sublist _ _).subset hr))
     · simp at ht
 
-private theorem expandBoundary_valid (ts : List ChainTerm)
-    (h : ∀ t ∈ ts, validWord t.2.1 ∧ validWord t.2.2)
-    (t : ChainTerm) (ht : t ∈ expandBoundary ts) :
-    validWord t.2.1 ∧ validWord t.2.2 := by
+private theorem expandBoundary_valid (ts : List qs)
+    (h : ∀ t ∈ ts, zK t.2.1 ∧ zK t.2.2)
+    (t : qs) (ht : t ∈ expandBoundary ts) :
+    zK        t.2.1 ∧ zK        t.2.2 := by
   obtain ⟨⟨c,a,w⟩,hm,ht⟩ := List.mem_flatMap.mp ht
   obtain ⟨⟨e,b,v⟩,hn,rfl⟩ := List.mem_map.mp ht
   obtain ⟨ha,hw⟩ := h (c,a,w) hm
@@ -3417,18 +3417,18 @@ private theorem expandBoundary_valid (ts : List ChainTerm)
   intro r hr
   exact (List.mem_append.mp hr).elim (ha r) (hb r)
 
-private theorem ceBoundary_evalChain (ts : List ChainTerm) :
+private theorem ceBoundary_evalChain (ts : List qs) :
     ceBoundary value (evalChain value ts) = evalChain value (expandBoundary ts) := by
   induction ts with
   | nil => exact map_zero _
   | cons x ts ih =>
     rcases x with ⟨c,a,w⟩
-    change ceBoundary value (chainCell w (c • evalWord value a) + evalChain value ts) =
+    change ceBoundary value (chainCell w (c • qE value a) + evalChain value ts) =
       evalChain value (_ ++ expandBoundary ts)
     rw [map_add, ceBoundary_single, ih, evalChain_append, evalChain_scale]
 
-private def chainNormalize (ts : List ChainTerm) : List ChainTerm :=
-  ts.flatMap fun (c, a, w) => (reorderWord 1 a).map (fun (d, b) => (c*d, b, w))
+private def chainNormalize (ts : List qs) : List qs :=
+  ts.flatMap fun (c, a, w) => (zP 1 a).map (fun (d, b) => (c*d, b, w))
 
 private theorem evalChain_of_monomials (c : ℤ) (w : Word) (ts : Monomials) :
     evalChain value (ts.map fun (d, b) => (c*d, b, w)) =
@@ -3437,34 +3437,34 @@ private theorem evalChain_of_monomials (c : ℤ) (w : Word) (ts : Monomials) :
   | nil => simp [evalChain, evalMon, chainCell]
   | cons x ts ih =>
     rcases x with ⟨d,b⟩
-    change chainCell w ((c*d) • evalWord value b) + evalChain value (ts.map _) =
-      chainCell w (c • (d • evalWord value b + evalMon value ts))
+    change chainCell w ((c*d) • qE value b) + evalChain value (ts.map _) =
+      chainCell w (c • (d • qE value b + evalMon value ts))
     rw [ih, smul_add, mul_smul, chainCell, chainCell, chainCell, Finsupp.single_add]
 
 private theorem chainNormalize_sound
-    (hbr : ∀ x y, validRoot x → validRoot y → value x * value y =
-      value y * value x + ((matrixBracket x y).map fun (c,z) => c • value z).sum)
-    (ts : List ChainTerm) (hv : ∀ t ∈ ts, validWord t.2.1) :
+    (hbr : ∀ x y, qg x → qg y → value x * value y =
+      value y * value x + ((qq x y).map fun (c,z) => c • value z).sum)
+    (ts : List qs) (hv : ∀ t ∈ ts, zK t.2.1) :
     evalChain value (chainNormalize ts) = evalChain value ts := by
   induction ts with
   | nil => rfl
   | cons x ts ih =>
     rcases x with ⟨c,a,w⟩
     change evalChain value (_ ++ chainNormalize ts) =
-      chainCell w (c • evalWord value a) + evalChain value ts
+      chainCell w (c • qE value a) + evalChain value ts
     rw [evalChain_append, ih (fun t ht => hv t (List.mem_cons_of_mem _ ht)),
       evalChain_of_monomials, reorderWord_sound_valid value hbr _ _ (hv _ List.mem_cons_self)]
 
-private def collectTerm (x : ChainTerm) : List ChainTerm → List ChainTerm
+private def collectTerm (x : qs) : List qs → List qs
   | [] => if x.1 = 0 then [] else [x]
   | y :: ys =>
     if x.2 = y.2 then
       if x.1 + y.1 = 0 then ys else (x.1 + y.1, y.2) :: ys
     else y :: collectTerm x ys
 
-private def collectChain (ts : List ChainTerm) : List ChainTerm := ts.foldr collectTerm []
+private def collectChain (ts : List qs) : List qs := ts.foldr collectTerm []
 
-private theorem collectTerm_sound (x : ChainTerm) (ts : List ChainTerm) :
+private theorem collectTerm_sound (x : qs) (ts : List qs) :
     evalChain value (collectTerm x ts) = evalChain value (x :: ts) := by
   rcases x with ⟨c,a,w⟩
   induction ts with
@@ -3481,22 +3481,22 @@ private theorem collectTerm_sound (x : ChainTerm) (ts : List ChainTerm) :
         subst v
         by_cases hzero : c + d = 0
         · simp only [collectTerm, if_pos rfl, hzero]
-          change evalChain value ts = chainCell w (c • evalWord value a) +
-            (chainCell w (d • evalWord value a) + evalChain value ts)
+          change evalChain value ts = chainCell w (c • qE value a) +
+            (chainCell w (d • qE value a) + evalChain value ts)
           rw [← add_assoc, chainCell, chainCell, ← Finsupp.single_add, ← add_smul,
             hzero, zero_smul, Finsupp.single_zero, zero_add]
         · simp only [collectTerm, if_pos rfl, if_neg hzero]
-          change chainCell w ((c+d) • evalWord value a) + evalChain value ts =
-            chainCell w (c • evalWord value a) + (chainCell w (d • evalWord value a) + _)
+          change chainCell w ((c+d) • qE value a) + evalChain value ts =
+            chainCell w (c • qE value a) + (chainCell w (d • qE value a) + _)
           rw [← add_assoc, add_smul, chainCell, chainCell, chainCell, Finsupp.single_add]
           rfl
     · simp only [collectTerm, if_neg he]
-      change chainCell v (d • evalWord value b) + evalChain value (collectTerm (c,a,w) ts) =
-        chainCell w (c • evalWord value a) + (chainCell v (d • evalWord value b) + _)
+      change chainCell v (d • qE value b) + evalChain value (collectTerm (c,a,w) ts) =
+        chainCell w (c • qE value a) + (chainCell v (d • qE value b) + _)
       rw [ih]
       exact add_left_comm _ _ _
 
-private theorem collectChain_sound (ts : List ChainTerm) :
+private theorem collectChain_sound (ts : List qs) :
     evalChain value (collectChain ts) = evalChain value ts := by
   induction ts with
   | nil => rfl
@@ -3504,17 +3504,17 @@ private theorem collectChain_sound (ts : List ChainTerm) :
     change evalChain value (collectTerm x (collectChain ts)) = _
     rw [collectTerm_sound]
     rcases x with ⟨c,a,w⟩
-    change chainCell w (c • evalWord value a) + evalChain value (collectChain ts) =
-      chainCell w (c • evalWord value a) + evalChain value ts
+    change chainCell w (c • qE value a) + evalChain value (collectChain ts) =
+      chainCell w (c • qE value a) + evalChain value ts
     rw [ih]
 
 private theorem ceBoundary_square_cell
-    (hbr : ∀ x y, validRoot x → validRoot y → value x * value y =
-      value y * value x + ((matrixBracket x y).map fun (c,z) => c • value z).sum)
-    (w : Word) (hw : validWord w)
-    (h : collectChain (chainNormalize (expandBoundary (chainTerms w))) = []) :
+    (hbr : ∀ x y, qg x → qg y → value x * value y =
+      value y * value x + ((qq x y).map fun (c,z) => c • value z).sum)
+    (w : Word) (hw : zK w)
+    (h : collectChain (chainNormalize (expandBoundary (zY w))) = []) :
     ceBoundary value (ceBoundary value (chainCell w 1)) = 0 := by
-  have hv t ht := (expandBoundary_valid (chainTerms w) (chainTerms_valid w hw) t ht).1
+  have hv t ht := (expandBoundary_valid (zY w) (chainTerms_valid w hw) t ht).1
   rw [ceBoundary_single, one_smul, ceBoundary_evalChain,
     ← chainNormalize_sound value hbr _ hv, ← collectChain_sound value, h]
   rfl
@@ -3522,27 +3522,27 @@ private theorem ceBoundary_square_cell
 end
 
 
-private def spliceWedges (rs : Word) : Nat → List Word :=
+private def qa (rs : Word) : Nat → List Word :=
   match rs with
   | [] => fun k => if k = 0 then [[]] else []
   | r :: rs => fun k =>
       if k = 0 then [[]]
-      else (spliceWedges rs (k - 1)).map (r :: ·) ++ spliceWedges rs k
+      else (qa rs (k - 1)).map (r :: ·) ++ qa rs k
 
 private def checkSquare (w : Word) : Bool :=
-  (collectChain (chainNormalize (expandBoundary (chainTerms w)))).isEmpty
+  (collectChain (chainNormalize (expandBoundary (zY w)))).isEmpty
 
 set_option maxRecDepth 15000 in
 set_option maxHeartbeats 4000000 in
-private theorem squareCertificate₂ : (spliceWedges positiveRoots 2).all checkSquare = true := by
+private theorem squareCertificate₂ : (qa           qN            2).all checkSquare = true := by
   cbv
 
 set_option maxRecDepth 15000 in
 set_option maxHeartbeats 8000000 in
-private theorem squareCertificate₃ : (spliceWedges positiveRoots 3).all checkSquare = true := by
+private theorem squareCertificate₃ : (qa           qN            3).all checkSquare = true := by
   cbv
 
-private theorem all_of_split {α : Type*} (p : α → Bool) (l : List α) (n : ℕ)
+private theorem zS {α : Type*} (p : α → Bool) (l : List α) (n : ℕ)
     (ha : (l.take n).all p = true) (hb : (l.drop n).all p = true) : l.all p = true := by
   have h := List.take_append_drop n l
   rw [← h, List.all_append, ha, hb]
@@ -3550,26 +3550,26 @@ private theorem all_of_split {α : Type*} (p : α → Bool) (l : List α) (n : �
 
 set_option maxRecDepth 15000 in
 set_option maxHeartbeats 12000000 in
-private theorem squareCertificate₄ : (spliceWedges positiveRoots 4).all checkSquare = true := by
-  apply all_of_split _ _ 30
+private theorem squareCertificate₄ : (qa           qN            4).all checkSquare = true := by
+  apply zS _ _ 30
   · cbv
-  apply all_of_split _ _ 30
+  apply zS _ _ 30
   · cbv
-  apply all_of_split _ _ 30
+  apply zS _ _ 30
   · cbv
-  apply all_of_split _ _ 30
+  apply zS _ _ 30
   · cbv
-  apply all_of_split _ _ 30
+  apply zS _ _ 30
   · cbv
-  apply all_of_split _ _ 30
+  apply zS _ _ 30
   · cbv
   cbv
 
 private theorem checkSquare_of_mem {k : ℕ} {w : Word} (hk : k = 2 ∨ k = 3 ∨ k = 4)
-    (hw : w ∈ spliceWedges positiveRoots k) :
-    collectChain (chainNormalize (expandBoundary (chainTerms w))) = [] := by
+    (hw : w ∈ qa qN k) :
+    collectChain (chainNormalize (expandBoundary (zY         w))) = [] := by
   apply List.isEmpty_iff.mp
-  have h : (spliceWedges positiveRoots k).all checkSquare = true := by
+  have h : (qa           qN            k).all checkSquare = true := by
     rcases hk with rfl | rfl | rfl
     · exact squareCertificate₂
     · exact squareCertificate₃
@@ -3582,13 +3582,13 @@ private def differentialEntry (out inn : Index) : Int :=
   let tagged := w.zipIdx
   let actionTerm := (tagged.map fun (x, i) =>
     if w.eraseIdx i = v then
-      sign i * (((actOnWord x b).filter (·.2 == a)).map Prod.fst).sum
+      sign i * (((zo x b).filter (·.2 == a)).map Prod.fst).sum
     else 0).sum
   let bracketTerm := if a != b then 0 else
     (tagged.map fun (x, i) => (tagged.map fun (y, j) =>
       if i < j then
         let remaining := (w.eraseIdx j).eraseIdx i
-        ((matrixBracket x y).map fun (c, z) =>
+        ((qq x y).map fun (c, z) =>
           if !(remaining.contains z) &&
               (z :: remaining).mergeSort (fun x y => compareRoot x y != Ordering.gt) == v then
             c * sign (i + j + (remaining.filter (compareRoot · z == Ordering.lt)).length)
@@ -3679,7 +3679,7 @@ private theorem inverseCertificate4 :
   cbv
 
 private def cycle : SparseRow := [(9, 1), (11, -1), (15, 1)]
-private def separatingFunctional : SparseRow := [(15, 1), (18, -1), (35, 1)]
+private def zp : SparseRow := [(15, 1), (18, -1), (35, 1)]
 
 private def denseDot (a b : List Int) : Int :=
   (a.zipWith (· * ·) b).sum
@@ -3692,22 +3692,22 @@ private theorem cycleCertificate :
   cbv
 
 private def separatingRow : List Int :=
-  (indices 3).map fun inn => (separatingFunctional.map fun (i, c) =>
+  (indices 3).map fun inn => (zp.map fun (i, c) =>
     c * gramMatrixEntry ((indices 3)[i]?.getD ([], [])) inn).sum
 
-private def separatingRowSparse : SparseRow := [(15,-1), (17,1), (18,1), (19,-1), (35,-1)]
+private def zW : SparseRow := [(15,-1), (17,1), (18,1), (19,-1), (35,-1)]
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 10000000 in
 private theorem separatingRowCertificate :
     separatingRow = (List.range 36).map (fun i => sparseDot
-      ((List.range 36).map fun j => if i = j then 1 else 0) separatingRowSparse) := by
+      ((List.range 36).map fun j => if i = j then 1 else 0) zW                 ) := by
   cbv
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 10000000 in
 private theorem functionalCertificate :
-    (indices 2).map (fun inn => (separatingRowSparse.map fun (i, c) =>
+    (indices 2).map (fun inn => (zW.map fun (i, c) =>
       c * differentialEntry ((indices 3)[i]?.getD ([], [])) inn).sum) =
       List.replicate 60 0 := by
   cbv
@@ -4035,12 +4035,12 @@ private def borel : LieSubalgebra ℂ G.{u} where
     change (a.val * b.val) i j - (b.val * a.val) i j = 0
     rw [upper_mul_entry a b ha hb i j h, upper_mul_entry b a hb ha i j h, sub_zero]
 
-private def lowCoord (p : Coord.{u}) : Bool := decide (p.val.2.down.val < p.val.1.down.val)
+private def zb (p : Coord.{u}) : Bool := decide (p.val.2.down.val < p.val.1.down.val)
 
 private theorem lowCoord_initial (a b : Coord.{u}) (hab : a ≤ b)
-    (hb : lowCoord b = true) : lowCoord a = true := by
+    (hb : zb       b = true) : zb       a = true := by
   change coordKey a ≤ coordKey b at hab
-  simp only [lowCoord, decide_eq_true_eq] at hb ⊢
+  simp only [zb, decide_eq_true_eq] at hb ⊢
   by_contra ha
   have ca : coordKind a ≥ 1 := by unfold coordKind; split_ifs <;> omega
   have cb : coordKind b = 0 := if_pos hb
@@ -4049,9 +4049,9 @@ private theorem lowCoord_initial (a b : Coord.{u}) (hab : a ≤ b)
   unfold coordKey at hab
   omega
 
-private abbrev UpperCoord := OMA.PBW.High (lowCoord : Coord.{u} → Bool)
+private abbrev qQ := OMA.PBW.High (zb : Coord.{u} → Bool)
 
-private def borelCoordinates : borel.{u} →ₗ[ℂ] (UpperCoord.{u} → ℂ) where
+private def borelCoordinates : borel.{u} →ₗ[ℂ] (qQ.{u} → ℂ) where
   toFun x p := coordinates x.val p.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -4061,16 +4061,16 @@ private theorem borelCoordinates_inj : Function.Injective borelCoordinates.{u} :
   apply Subtype.ext
   apply coordinates_inj
   funext p
-  by_cases hp : lowCoord p = false
+  by_cases hp : zb p = false
   · exact congrFun h ⟨p, hp⟩
   · have ht : p.val.2.down.val < p.val.1.down.val := by
-      simpa [lowCoord] using hp
+      simpa [zb] using hp
     change a.val.val p.val.1 p.val.2 = b.val.val p.val.1 p.val.2
     rw [a.property _ _ ht, b.property _ _ ht]
 
 private theorem borelCoordinates_surj : Function.Surjective borelCoordinates.{u} := by
   intro x
-  let f : Coord.{u} → ℂ := fun p => if h : lowCoord p = false then x ⟨p, h⟩ else 0
+  let f : Coord.{u} → ℂ := fun p => if h : zb p = false then x ⟨p, h⟩ else 0
   obtain ⟨a, ha⟩ := coordinates_surj f
   have hA : upperTriangular a := by
     intro i j h
@@ -4081,79 +4081,79 @@ private theorem borelCoordinates_surj : Function.Surjective borelCoordinates.{u}
       omega
     change coordinates a ⟨(i, j), hp⟩ = 0
     rw [ha]
-    simp [f, lowCoord, h]
+    simp [f, zb, h]
   refine ⟨⟨a, hA⟩, funext fun p => ?_⟩
   change coordinates a p.val = x p
   rw [ha]
   simp [f, p.property]
 
-private def borelCoordinatesEquiv : borel.{u} ≃ₗ[ℂ] (UpperCoord.{u} → ℂ) :=
+private def borelCoordinatesEquiv : borel.{u} ≃ₗ[ℂ] (qQ.{u} → ℂ) :=
   LinearEquiv.ofBijective borelCoordinates ⟨borelCoordinates_inj, borelCoordinates_surj⟩
 
-private def borelBasis : Module.Basis UpperCoord.{u} ℂ borel.{u} :=
-  (Pi.basisFun ℂ UpperCoord.{u}).map borelCoordinatesEquiv.symm
+private def qi : Module.Basis qQ.{u} ℂ borel.{u} :=
+  (Pi.basisFun ℂ qQ.{u}).map borelCoordinatesEquiv.symm
 
-private theorem borelBasis_val (p : UpperCoord.{u}) :
-    (borelBasis p).val = matrixBasis p.val := by
+private theorem borelBasis_val (p : qQ.{u}) :
+    (qi         p).val = matrixBasis p.val := by
   apply coordinates_inj
   funext q
-  change (borelBasis p).val.val q.val.1 q.val.2 = (matrixBasis p.val).val q.val.1 q.val.2
+  change (qi p).val.val q.val.1 q.val.2 = (matrixBasis p.val).val q.val.1 q.val.2
   rw [basis_coordinate]
-  by_cases hq : lowCoord q = false
-  · let q' : UpperCoord := ⟨q, hq⟩
-    change borelCoordinatesEquiv (borelBasis p) q' = _
-    simp [borelBasis, Pi.basisFun_apply, Pi.single_apply, Subtype.ext_iff, eq_comm, q']
-  · have ht : q.val.2.down.val < q.val.1.down.val := by simpa [lowCoord] using hq
-    rw [(borelBasis p).property _ _ ht, if_neg]
+  by_cases hq : zb q = false
+  · let q' : qQ := ⟨q, hq⟩
+    change borelCoordinatesEquiv (qi p) q' = _
+    simp [qi, Pi.basisFun_apply, Pi.single_apply, Subtype.ext_iff, eq_comm, q']
+  · have ht : q.val.2.down.val < q.val.1.down.val := by simpa [zb] using hq
+    rw [(qi p).property _ _ ht, if_neg]
     intro he
     exact hq (he.symm ▸ p.property)
 
 private abbrev UB := UniversalEnvelopingAlgebra ℂ borel.{u}
 
-private def includeBorel : UB.{u} →ₐ[ℂ] U.{u} :=
+private def qA : UB.{u} →ₐ[ℂ] U.{u} :=
   UniversalEnvelopingAlgebra.lift ℂ ((UniversalEnvelopingAlgebra.ι ℂ).comp borel.incl)
 
-private theorem includeBorel_word (w : List UpperCoord.{u}) :
-    includeBorel (OMA.PBW.word borelBasis w) = OMA.PBW.word matrixBasis (w.map Subtype.val) := by
+private theorem includeBorel_word (w : List qQ.{u}) :
+    qA           (OMA.PBW.word qi         w) = OMA.PBW.word matrixBasis (w.map Subtype.val) := by
   induction w with
   | nil => exact map_one _
   | cons a w ih =>
     rw [OMA.PBW.word_cons, map_mul, List.map_cons, OMA.PBW.word_cons, ih,
-      includeBorel, UniversalEnvelopingAlgebra.lift_ι_apply]
-    change UniversalEnvelopingAlgebra.ι ℂ (borelBasis a).val * _ = _
+      qA, UniversalEnvelopingAlgebra.lift_ι_apply]
+    change UniversalEnvelopingAlgebra.ι ℂ (qi a).val * _ = _
     rw [borelBasis_val]
 
-private def borelEnvelopingBasis : Module.Basis (OMA.PBW.Sorted UpperCoord.{u}) ℂ UB.{u} := by
+private def qt                   : Module.Basis (OMA.PBW.Sorted qQ.{u}        ) ℂ UB.{u} := by
   letI : LieRing (Matrix Idx.{u} Idx.{u} ℂ) := LieRing.ofAssociativeRing
-  exact OMA.PBW.orderedBasis borelBasis
+  exact OMA.PBW.orderedBasis qi
     ((LieAlgebra.SpecialLinear.sl Idx ℂ).incl.comp borel.incl)
     (Subtype.val_injective.comp Subtype.val_injective)
 
-private theorem borelEnvelopingBasis_apply (w : OMA.PBW.Sorted UpperCoord.{u}) :
-    borelEnvelopingBasis w = OMA.PBW.word borelBasis w.val :=
+private theorem borelEnvelopingBasis_apply (w : OMA.PBW.Sorted qQ.{u}) :
+    qt w = OMA.PBW.word qi w.val :=
   OMA.PBW.orderedBasis_apply _ _ _ _
 
-private abbrev LowerWord := OMA.PBW.Sorted (OMA.PBW.Low (lowCoord : Coord.{u} → Bool))
+private abbrev qj := OMA.PBW.Sorted (OMA.PBW.Low (zb : Coord.{u} → Bool))
 
-private def lowerValue (w : LowerWord.{u}) : U.{u} :=
+private def qz (w : qj.{u}) : U.{u} :=
   OMA.PBW.word matrixBasis (w.val.map Subtype.val)
 
-private def triangularEquiv : (LowerWord.{u} →₀ UB.{u}) ≃ₗ[ℂ] U.{u} :=
-  (Finsupp.mapRange.linearEquiv borelEnvelopingBasis.repr).trans
+private def zZ : (qj.{u} →₀ UB.{u}) ≃ₗ[ℂ] U.{u} :=
+  (Finsupp.mapRange.linearEquiv qt.repr).trans
     ((Finsupp.curryLinearEquiv ℂ).symm.trans
-    ((Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit lowCoord lowCoord_initial).symm).trans
+    ((Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit zb lowCoord_initial).symm).trans
     envelopingBasis.repr.symm))
 
-private theorem triangularEquiv_basis (l : LowerWord.{u}) (r : OMA.PBW.Sorted UpperCoord.{u}) :
-    triangularEquiv (Finsupp.single l (borelEnvelopingBasis r)) =
-      lowerValue l * includeBorel (borelEnvelopingBasis r) := by
-  rw [borelEnvelopingBasis_apply r, includeBorel_word, lowerValue,
+private theorem triangularEquiv_basis (l : qj.{u}) (r : OMA.PBW.Sorted qQ.{u}) :
+    zZ (Finsupp.single l (qt r)) =
+      qz         l * qA           (qt                   r) := by
+  rw [borelEnvelopingBasis_apply r, includeBorel_word, qz,
     ← OMA.PBW.word_append, ← borelEnvelopingBasis_apply r]
   change envelopingBasis.repr.symm
-    (Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit lowCoord lowCoord_initial).symm
+    (Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit zb lowCoord_initial).symm
       ((Finsupp.curryLinearEquiv ℂ).symm
-        (Finsupp.mapRange.linearEquiv borelEnvelopingBasis.repr
-          (Finsupp.single l (borelEnvelopingBasis r))))) = _
+        (Finsupp.mapRange.linearEquiv qt.repr
+          (Finsupp.single l (qt r))))) = _
   rw [Finsupp.mapRange.linearEquiv_apply, Finsupp.mapRange_single, Module.Basis.repr_self]
   have h : (Finsupp.curryLinearEquiv ℂ).symm (Finsupp.single l (Finsupp.single r (1 : ℂ))) =
       Finsupp.single (l, r) (1 : ℂ) := by
@@ -4164,11 +4164,11 @@ private theorem triangularEquiv_basis (l : LowerWord.{u}) (r : OMA.PBW.Sorted Up
   rw [h, Finsupp.domLCongr_single, Module.Basis.repr_symm_single, one_smul]
   exact OMA.PBW.orderedBasis_apply _ _ _ _
 
-private theorem triangularEquiv_single (l : LowerWord.{u}) (b : UB.{u}) :
-    triangularEquiv (Finsupp.single l b) = lowerValue l * includeBorel b := by
-  let f : UB.{u} →ₗ[ℂ] U.{u} := triangularEquiv.toLinearMap.comp (Finsupp.lsingle l)
-  let g : UB.{u} →ₗ[ℂ] U.{u} := (LinearMap.mulLeft ℂ (lowerValue l)).comp includeBorel.toLinearMap
-  have h : f = g := borelEnvelopingBasis.ext (triangularEquiv_basis l)
+private theorem zR (l : qj.{u}) (b : UB.{u}) :
+    zZ              (Finsupp.single l b) = qz         l * qA           b := by
+  let f : UB.{u} →ₗ[ℂ] U.{u} := zZ.toLinearMap.comp (Finsupp.lsingle l)
+  let g : UB.{u} →ₗ[ℂ] U.{u} := (LinearMap.mulLeft ℂ (qz l)).comp qA.toLinearMap
+  have h : f = g := qt.ext (triangularEquiv_basis l)
   exact DFunLike.congr_fun h b
 
 private theorem diagVal_sub_re (i j : Idx.{u}) :
@@ -4199,12 +4199,12 @@ private theorem borelSubmodule_eq :
   · intro A hA
     let b : borel.{u} := ⟨A, hA⟩
     change b.val ∈ S
-    have hspan : ∀ p : UpperCoord.{u}, (borelBasis p).val ∈ S := by
+    have hspan : ∀ p : qQ.{u}        , (qi         p).val ∈ S := by
       intro p
       rw [borelBasis_val]
       rcases p with ⟨⟨⟨i,j⟩, hp⟩, hu⟩
-      change lowCoord ⟨(i,j), hp⟩ = false at hu
-      have hu' : ¬j.down.val < i.down.val := by simpa [lowCoord] using hu
+      change zb ⟨(i,j), hp⟩ = false at hu
+      have hu' : ¬j.down.val < i.down.val := by simpa [zb] using hu
       by_cases hij : i = j
       · subst j
         refine (le_sup_left : H.{u}.toSubmodule ≤ S) ?_
@@ -4226,20 +4226,20 @@ private theorem borelSubmodule_eq :
           rw [diagVal_sub_re, sub_pos]
           exact_mod_cast hij'
         refine Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hpos ?_)
-        simpa [offDiag, hij, matrixUnit, matrixUnit_val, Matrix.single_apply] using
-          (offDiag_eigen (matrixUnit i j hij) i j)
+        simpa [offDiag, hij, qT, zD, Matrix.single_apply] using
+          (offDiag_eigen (qT i j hij) i j)
     let T : Submodule ℂ borel.{u} := S.comap borel.incl.toLinearMap
     have htop : (⊤ : Submodule ℂ borel.{u}) ≤ T := by
-      rw [← borelBasis.span_eq]
+      rw [← qi.span_eq]
       exact Submodule.span_le.mpr (by rintro _ ⟨p,rfl⟩; exact hspan p)
     exact htop (Submodule.mem_top (x := b))
 
 private theorem includeBorel_ι (x : borel.{u}) :
-    includeBorel (UniversalEnvelopingAlgebra.ι ℂ x) = UniversalEnvelopingAlgebra.ι ℂ x.val :=
+    qA (UniversalEnvelopingAlgebra.ι ℂ x) = UniversalEnvelopingAlgebra.ι ℂ x.val :=
   UniversalEnvelopingAlgebra.lift_ι_apply _ _ x
 
 private theorem borelEnveloping_eq :
-    borelEnveloping H.{u} d.{u} = includeBorel.range := by
+    borelEnveloping H.{u} d.{u} = qA.range           := by
   unfold borelEnveloping
   rw [borelSubmodule_eq]
   apply le_antisymm
@@ -4248,113 +4248,113 @@ private theorem borelEnveloping_eq :
     exact ⟨UniversalEnvelopingAlgebra.ι ℂ (⟨x, hx⟩ : borel.{u}), includeBorel_ι _⟩
   · rintro _ ⟨b, rfl⟩
     let S := Algebra.adjoin ℂ ((UniversalEnvelopingAlgebra.ι ℂ) '' (borel.{u} : Set G.{u}))
-    change includeBorel b ∈ S
-    let T := S.comap includeBorel
+    change qA b ∈ S
+    let T := S.comap qA
     have ht : (⊤ : Submodule ℂ UB.{u}) ≤ T.toSubmodule := by
-      rw [← OMA.PBW.span_words_eq_top borelBasis]
+      rw [← OMA.PBW.span_words_eq_top qi]
       apply Submodule.span_le.mpr
       rintro _ ⟨w, rfl⟩
-      change includeBorel (OMA.PBW.word borelBasis w) ∈ S
+      change qA (OMA.PBW.word qi w) ∈ S
       induction w with
       | nil => simpa [OMA.PBW.word] using S.one_mem
       | cons p w ih =>
         rw [OMA.PBW.word_cons, map_mul, includeBorel_ι]
-        exact S.mul_mem (Algebra.subset_adjoin ⟨(borelBasis p).val, (borelBasis p).property, rfl⟩) ih
+        exact S.mul_mem (Algebra.subset_adjoin ⟨(qi p).val, (qi p).property, rfl⟩) ih
     exact ht (Submodule.mem_top (x := b))
 
 
 open OMA.WeightModules
 
-private def rootWeight (i j : Idx.{u}) : H.{u} →ₗ[ℂ] ℂ where
+private def zH (i j : Idx.{u}) : H.{u} →ₗ[ℂ] ℂ where
   toFun h := h.val.val i i - h.val.val j j
   map_add' a b := by change a.val.val i i + b.val.val i i - (a.val.val j j + b.val.val j j) = _; ring
   map_smul' c h := by change c * h.val.val i i - c * h.val.val j j = c * _; ring
 
 private theorem rootWeight_d_re (i j : Idx.{u}) :
-    (rootWeight i j d.{u}).re = (j.down.val : ℝ) - i.down.val := by
+    (zH         i j d.{u}).re = (j.down.val : ℝ) - i.down.val := by
   change (Matrix.diagonal diagVal i i - Matrix.diagonal diagVal j j).re = _
   rw [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq, diagVal_sub_re]
 
 private theorem matrixUnit_weight (i j : Idx.{u}) (hij : i ≠ j) :
-    envelopingWeight (rootWeight i j) (UniversalEnvelopingAlgebra.ι ℂ (matrixUnit i j hij)) := by
+    qV               (zH         i j) (UniversalEnvelopingAlgebra.ι ℂ (qT         i j hij)) := by
   apply envelopingWeight_ι
   intro h
   have he : h.val = diag (fun i => h.val.val i i) (trace_zero h.val) :=
     Subtype.ext (eq_diagonal h.val h.property)
   apply Subtype.ext
   ext p q
-  change (⁅h.val, matrixUnit i j hij⁆ : G.{u}).val p q =
-    (h.val.val i i - h.val.val j j) * (matrixUnit i j hij).val p q
-  have hbr := congrArg (fun x : G.{u} => (⁅x, matrixUnit i j hij⁆ : G.{u}).val p q) he
-  change (⁅h.val, matrixUnit i j hij⁆ : G.{u}).val p q =
-    (⁅diag _ (trace_zero h.val), matrixUnit i j hij⁆ : G.{u}).val p q at hbr
+  change (⁅h.val, qT i j hij⁆ : G.{u}).val p q =
+    (h.val.val i i - h.val.val j j) * (qT i j hij).val p q
+  have hbr := congrArg (fun x : G.{u} => (⁅x, qT i j hij⁆ : G.{u}).val p q) he
+  change (⁅h.val, qT i j hij⁆ : G.{u}).val p q =
+    (⁅diag _ (trace_zero h.val), qT i j hij⁆ : G.{u}).val p q at hbr
   have he' := diag_bracket (fun i => h.val.val i i)
-    (show ∑ i, h.val.val i i = 0 from trace_zero h.val) (matrixUnit i j hij) p q
+    (show ∑ i, h.val.val i i = 0 from trace_zero h.val) (qT i j hij) p q
   refine (hbr.trans he').trans ?_
-  rw [matrixUnit_val, Matrix.single_apply]
+  rw [zD, Matrix.single_apply]
   by_cases h' : i = p ∧ j = q
   · obtain ⟨rfl, rfl⟩ := h'
     rfl
   · simp [h']
 
-private def lowerWeight (w : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool))) :
+private def ql (w : List (OMA.PBW.Low (zb : Coord.{u} → Bool))) :
     H.{u} →ₗ[ℂ] ℂ :=
-  (w.map fun p => rootWeight p.val.val.1 p.val.val.2).sum
+  (w.map fun p => zH p.val.val.1 p.val.val.2).sum
 
-private theorem lowerValue_hasWeight (w : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool))) :
-    envelopingWeight (lowerWeight w) (OMA.PBW.word matrixBasis (w.map Subtype.val)) := by
+private theorem lowerValue_hasWeight (w : List (OMA.PBW.Low (zb : Coord.{u} → Bool))) :
+    qV               (ql          w) (OMA.PBW.word matrixBasis (w.map Subtype.val)) := by
   induction w with
   | nil => exact envelopingWeight_one
   | cons p w ih =>
-    have hl : p.val.val.2.down.val < p.val.val.1.down.val := by simpa [lowCoord] using p.property
+    have hl : p.val.val.2.down.val < p.val.val.1.down.val := by simpa [zb] using p.property
     have hp : p.val.val.1 ≠ p.val.val.2 := by
       intro e
       rw [e] at hl
       exact (lt_irrefl _) hl
     rw [List.map_cons, OMA.PBW.word_cons]
-    change envelopingWeight (rootWeight p.val.val.1 p.val.val.2 + lowerWeight w) _
+    change qV (zH p.val.val.1 p.val.val.2 + ql w) _
     have he := matrixBasis_offDiag p.val.val.1 p.val.val.2 hp
     change matrixBasis p.val = _ at he
     rw [he]
     exact envelopingWeight_mul (matrixUnit_weight _ _ hp) ih
 
-private theorem lowerWeight_re_le (w : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool))) :
-    (lowerWeight w d.{u}).re ≤ -(w.length : ℝ) := by
+private theorem lowerWeight_re_le (w : List (OMA.PBW.Low (zb : Coord.{u} → Bool))) :
+    (ql          w d.{u}).re ≤ -(w.length : ℝ) := by
   induction w with
-  | nil => simp [lowerWeight]
+  | nil => simp [ql]
   | cons p w ih =>
-    change ((rootWeight p.val.val.1 p.val.val.2 + lowerWeight w) d.{u}).re ≤ -((w.length + 1 : ℕ) : ℝ)
+    change ((zH p.val.val.1 p.val.val.2 + ql w) d.{u}).re ≤ -((w.length + 1 : ℕ) : ℝ)
     rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re, Nat.cast_add, Nat.cast_one]
     have hl : p.val.val.2.down.val + 1 ≤ p.val.val.1.down.val :=
-      Nat.succ_le_of_lt (by simpa [lowCoord] using p.property)
+      Nat.succ_le_of_lt (by simpa [zb] using p.property)
     have hl' : (p.val.val.2.down.val : ℝ) + 1 ≤ p.val.val.1.down.val := by exact_mod_cast hl
     linarith
 
 private theorem concreteHeightBound {M : ModuleCat U.{u}} (hM : InCategoryO H.{u} d.{u} M) :
-    ∃ B : ℝ, heightBound d.{u} (B : WithTop ℝ) M := by
+    ∃ B : ℝ, qS          d.{u} (B : WithTop ℝ) M := by
   classical
-  apply heightBound_of_triangular hM (Set.range lowerValue)
+  apply heightBound_of_triangular hM (Set.range qz)
   · rintro _ ⟨w,rfl⟩
-    refine ⟨lowerWeight w.val, lowerValue_hasWeight w.val, ?_⟩
+    refine ⟨ql w.val, lowerValue_hasWeight w.val, ?_⟩
     have hw := lowerWeight_re_le w.val
     linarith [Nat.cast_nonneg (α := ℝ) w.val.length]
   · apply eq_top_iff.mpr
     intro a _
     let S : Submodule ℂ U.{u} :=
-      Submodule.span ℂ {a : U.{u} | ∃ l ∈ Set.range lowerValue, ∃ b : borelEnveloping H.{u} d.{u}, l * b.val = a}
+      Submodule.span ℂ {a : U.{u} | ∃ l ∈ Set.range qz, ∃ b : borelEnveloping H.{u} d.{u}, l * b.val = a}
     change a ∈ S
-    obtain ⟨f, rfl⟩ := triangularEquiv.surjective a
-    have hS : ∀ f : LowerWord.{u} →₀ UB.{u}, triangularEquiv f ∈ S := by
+    obtain ⟨f, rfl⟩ := zZ.surjective a
+    have hS : ∀ f : qj.{u}        →₀ UB.{u}, zZ              f ∈ S := by
       intro f
       induction f using Finsupp.induction_linear with
       | zero => simpa only [map_zero] using S.zero_mem
       | add f g hf hg => simpa only [map_add] using S.add_mem hf hg
       | single w b =>
-        rw [triangularEquiv_single]
-        have hb : includeBorel b ∈ borelEnveloping H.{u} d.{u} := by
+        rw [zR]
+        have hb : qA           b ∈ borelEnveloping H.{u} d.{u} := by
           rw [borelEnveloping_eq]
           exact ⟨b, rfl⟩
-        exact Submodule.subset_span ⟨lowerValue w, ⟨w, rfl⟩, ⟨includeBorel b, hb⟩, rfl⟩
+        exact Submodule.subset_span ⟨qz w, ⟨w, rfl⟩, ⟨qA b, hb⟩, rfl⟩
     exact hS f
 
 open OMA.WeightModules OMA.EnvelopingInduction
@@ -4364,7 +4364,7 @@ local instance (M : ModuleCat U.{u}) : Module ℂ M :=
 
 local instance : LieRing ℂ := LieRing.ofAssociativeRing
 
-private def cartanProjection : borel.{u} →ₗ[ℂ] H.{u} where
+private def zN : borel.{u} →ₗ[ℂ] H.{u} where
   toFun b := ⟨diagPart b.val, memH_diag _ _⟩
   map_add' a b := by
     apply Subtype.ext
@@ -4389,7 +4389,7 @@ private theorem triangular_diag_mul (a b : borel.{u}) (i : Idx.{u}) :
   · simp
 
 private theorem cartanProjection_lie (a b : borel.{u}) :
-    cartanProjection ⁅a, b⁆ = 0 := by
+    zN               ⁅a, b⁆ = 0 := by
   apply Subtype.ext
   apply Subtype.ext
   ext i j
@@ -4401,28 +4401,28 @@ private theorem cartanProjection_lie (a b : borel.{u}) :
   · exact Matrix.diagonal_apply_ne _ hij
 
 private def characterLie (χ : H.{u} →ₗ[ℂ] ℂ) : borel.{u} →ₗ⁅ℂ⁆ ℂ where
-  toLinearMap := χ.comp cartanProjection
+  toLinearMap := χ.comp zN
   map_lie' := by
     intro a b
-    change χ (cartanProjection ⁅a,b⁆) = χ (cartanProjection a) * χ (cartanProjection b) -
-      χ (cartanProjection b) * χ (cartanProjection a)
+    change χ (zN ⁅a,b⁆) = χ (zN a) * χ (zN b) -
+      χ (zN b) * χ (zN a)
     rw [cartanProjection_lie, map_zero, mul_comm, sub_self]
 
-private def character (χ : H.{u} →ₗ[ℂ] ℂ) : UB.{u} →ₐ[ℂ] ℂ :=
+private def zQ (χ : H.{u} →ₗ[ℂ] ℂ) : UB.{u} →ₐ[ℂ] ℂ :=
   UniversalEnvelopingAlgebra.lift ℂ (characterLie χ)
 
 private theorem character_ι (χ : H.{u} →ₗ[ℂ] ℂ) (b : borel.{u}) :
-    character χ (UniversalEnvelopingAlgebra.ι ℂ b) = χ (cartanProjection b) :=
+    zQ χ (UniversalEnvelopingAlgebra.ι ℂ b) = χ (zN b) :=
   UniversalEnvelopingAlgebra.lift_ι_apply ℂ (characterLie χ) b
 
-private def cartanInBorel (h : H.{u}) : borel.{u} :=
+private def zU (h : H.{u}) : borel.{u} :=
   ⟨h.val, fun i j hij => h.property i j (by
     intro e
     subst j
     omega)⟩
 
 private theorem cartanProjection_in (h : H.{u}) :
-    cartanProjection (cartanInBorel h) = h := by
+    zN               (zU            h) = h := by
   apply Subtype.ext
   apply Subtype.ext
   exact (eq_diagonal h.val h.property).symm
@@ -4447,67 +4447,67 @@ private theorem eigen_diagonal_zero {a : ℂ} {x : G.{u}} (ha : 0 < a.re)
 
 private theorem cartanProjection_eigen {a : ℂ} {x : G.{u}} (ha : 0 < a.re)
     (hx : x ∈ adjointEigenspace (d.{u} : G.{u}) a) :
-    cartanProjection ⟨x, eigenInBorel ha hx⟩ = 0 := by
+    zN               ⟨x, eigenInBorel ha hx⟩ = 0 := by
   apply Subtype.ext
   apply Subtype.ext
   change Matrix.diagonal (fun i => x.val i i) = 0
   rw [show (fun i => x.val i i) = 0 from funext (eigen_diagonal_zero ha hx)]
   exact Matrix.diagonal_zero
 
-private def CharLine (_ : H.{u} →ₗ[ℂ] ℂ) := ℂ
+private def qm (_ : H.{u} →ₗ[ℂ] ℂ) := ℂ
 
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : AddCommGroup (CharLine χ) := inferInstanceAs (AddCommGroup ℂ)
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module ℂ (CharLine χ) := inferInstanceAs (Module ℂ ℂ)
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UB.{u} (CharLine χ) :=
-  Module.compHom ℂ (character χ).toRingHom
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UB.{u} (CharLine χ) :=
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : AddCommGroup (qm χ) := inferInstanceAs (AddCommGroup ℂ)
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module ℂ (qm χ) := inferInstanceAs (Module ℂ ℂ)
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UB.{u} (qm χ) :=
+  Module.compHom ℂ (zQ χ).toRingHom
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UB.{u} (qm χ) :=
   ⟨fun c b x => by
-    change character χ (c • b) * (show ℂ from x) = c * (character χ b * (show ℂ from x))
+    change zQ χ (c • b) * (show ℂ from x) = c * (zQ χ b * (show ℂ from x))
     rw [map_smul, smul_eq_mul, mul_assoc]⟩
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UB.{u} (CharLine χ) :=
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UB.{u} (qm χ) :=
   ⟨fun c b x => by
-    change c * (character χ b * (show ℂ from x)) = character χ b * (c * (show ℂ from x))
+    change c * (zQ χ b * (show ℂ from x)) = zQ χ b * (c * (show ℂ from x))
     ring⟩
 
 section
 variable (χ : H.{u} →ₗ[ℂ] ℂ)
 
-private def charLineEquiv : CharLine χ ≃ₗ[ℂ] ℂ :=
+private def charLineEquiv : qm χ ≃ₗ[ℂ] ℂ :=
   LinearEquiv.refl ℂ ℂ
 
-private theorem character_smul (b : UB.{u}) (z : CharLine χ) :
-    b • z = (show CharLine χ from character χ b * (show ℂ from z)) := rfl
+private theorem character_smul (b : UB.{u}) (z : qm χ) :
+    b • z = (show qm χ from zQ χ b * (show ℂ from z)) := rfl
 
-private def highestTensor : Ind includeBorel.{u} (CharLine χ) := join includeBorel (CharLine χ) 1 (show CharLine χ from (1 : ℂ))
+private def highestTensor : Ind qA.{u} (qm χ) := join qA (qm χ) 1 (show qm χ from (1 : ℂ))
 
 private theorem highestTensor_action (b : UB.{u}) :
-    includeBorel b • highestTensor χ = join includeBorel (CharLine χ) 1 (character χ b) := by
+    qA           b • highestTensor χ = join qA           (qm       χ) 1 (zQ        χ b) := by
   rw [highestTensor, join_smul, mul_one]
-  have he := join_balance includeBorel (CharLine χ) 1 b (show CharLine χ from (1 : ℂ))
+  have he := join_balance qA (qm χ) 1 b (show qm χ from (1 : ℂ))
   rw [one_mul] at he
   rw [he]
   congr 1
-  change character χ b * 1 = character χ b
+  change zQ χ b * 1 = zQ χ b
   exact mul_one _
 
 private theorem highestTensor_scalar (z : ℂ) :
-    join includeBorel (CharLine χ) 1 z =
+    join qA (qm χ) 1 z =
       algebraMap ℂ U.{u} z • highestTensor χ := by
   rw [highestTensor, join_smul, mul_one]
-  change (relations includeBorel (CharLine χ)).mkQ (1 ⊗ₜ[ℂ] z) =
-    (relations includeBorel (CharLine χ)).mkQ (algebraMap ℂ U.{u} z ⊗ₜ[ℂ] (show CharLine χ from (1 : ℂ)))
+  change (relations qA (qm χ)).mkQ (1 ⊗ₜ[ℂ] z) =
+    (relations qA (qm χ)).mkQ (algebraMap ℂ U.{u} z ⊗ₜ[ℂ] (show qm χ from (1 : ℂ)))
   congr 1
   rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
   congr 1
   change z = z * 1
   rw [mul_one]
 
-private def toInd : vermaObj d.{u} χ →ₗ[U.{u}] Ind includeBorel.{u} (CharLine χ) :=
-  vermaHom (M := ModuleCat.of _ (Ind includeBorel.{u} (CharLine χ))) (highestTensor χ)
-    ((mem_weightPart _ _ _).mpr (fun h => by
-      change UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h).val • highestTensor χ =
+private def toInd : qI d.{u} χ →ₗ[U.{u}] Ind qA.{u} (qm χ) :=
+  vermaHom (M := ModuleCat.of _ (Ind qA.{u} (qm χ))) (highestTensor χ)
+    ((qY             _ _ _).mpr (fun h => by
+      change UniversalEnvelopingAlgebra.ι ℂ (zU h).val • highestTensor χ =
         algebraMap ℂ U.{u} (χ h) • highestTensor χ
-      rw [← includeBorel_ι (cartanInBorel h), highestTensor_action, character_ι,
+      rw [← includeBorel_ι (zU h), highestTensor_action, character_ι,
         cartanProjection_in, highestTensor_scalar]))
     (fun a x ha hx => by
       let b : borel.{u} := ⟨x, eigenInBorel ha hx⟩
@@ -4515,41 +4515,41 @@ private def toInd : vermaObj d.{u} χ →ₗ[U.{u}] Ind includeBorel.{u} (CharLi
       rw [← includeBorel_ι b, highestTensor_action, character_ι, cartanProjection_eigen ha hx,
         map_zero, highestTensor_scalar, map_zero, zero_smul])
 
-private theorem toInd_gen : toInd χ (vermaGen d.{u} χ) = highestTensor χ :=
+private theorem toInd_gen : toInd χ (qZ d.{u} χ) = highestTensor χ :=
   vermaHom_gen _ _ _
 
-local instance : IsScalarTower ℂ U.{u} (vermaObj d.{u} χ) :=
+local instance : IsScalarTower ℂ U.{u} (qI d.{u} χ) :=
   ⟨fun c a x => by
     change (algebraMap ℂ U.{u} c * a) • x = algebraMap ℂ U.{u} c • (a • x)
     exact mul_smul _ _ _⟩
 
-local instance : SMulCommClass ℂ U.{u} (vermaObj d.{u} χ) :=
+local instance : SMulCommClass ℂ U.{u} (qI d.{u} χ) :=
   ⟨fun c a x => by
     change algebraMap ℂ U.{u} c • (a • x) = a • (algebraMap ℂ U.{u} c • x)
     rw [← mul_smul, ← mul_smul, Algebra.commutes]⟩
 
-private def genScalar : ℂ →ₗ[ℂ] vermaObj d.{u} χ :=
-  LinearMap.toSpanSingleton ℂ (vermaObj d.{u} χ) (vermaGen d.{u} χ)
+private def genScalar : ℂ →ₗ[ℂ] qI d.{u} χ :=
+  LinearMap.toSpanSingleton ℂ (qI d.{u} χ) (qZ d.{u} χ)
 
 private theorem generator_borel_lie (b : borel.{u}) :
-    UniversalEnvelopingAlgebra.ι ℂ b.val • vermaGen d.{u} χ =
-      χ (cartanProjection b) • vermaGen d.{u} χ := by
-  let V := vermaObj d.{u} χ
+    UniversalEnvelopingAlgebra.ι ℂ b.val • qZ d.{u} χ =
+      χ (zN               b) • qZ       d.{u} χ := by
+  let V := qI d.{u} χ
   let F : borel.{u} →ₗ[ℂ] V :=
-    (((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight (vermaGen d.{u} χ)).restrictScalars ℂ).comp
+    (((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight (qZ d.{u} χ)).restrictScalars ℂ).comp
       ((UniversalEnvelopingAlgebra.ι ℂ).toLinearMap.comp borel.incl.toLinearMap)
   let G' : borel.{u} →ₗ[ℂ] V :=
-    (genScalar χ).comp (χ.comp cartanProjection)
+    (genScalar χ).comp (χ.comp zN)
   change F b = G' b
   suffices F = G' by rw [this]
-  apply borelBasis.ext
+  apply qi.ext
   intro p
-  change UniversalEnvelopingAlgebra.ι ℂ (borelBasis p).val • vermaGen d.{u} χ =
-    χ (cartanProjection (borelBasis p)) • vermaGen d.{u} χ
+  change UniversalEnvelopingAlgebra.ι ℂ (qi p).val • qZ d.{u} χ =
+    χ (zN (qi p)) • qZ d.{u} χ
   rcases p with ⟨⟨⟨i,j⟩, hp⟩, hu⟩
   by_cases hij : i = j
   · subst j
-    have hdiag : (borelBasis ⟨⟨(i,i),hp⟩,hu⟩).val ∈ H.{u} := by
+    have hdiag : (qi         ⟨⟨(i,i),hp⟩,hu⟩).val ∈ H.{u} := by
       rw [borelBasis_val]
       intro a b hab
       have hq : (a,b) ≠ (last,last) := by
@@ -4560,10 +4560,10 @@ private theorem generator_borel_lie (b : borel.{u}) :
       exact hab ((congrArg (fun p : Coord.{u} => p.val.1) e).trans
         (congrArg (fun p : Coord.{u} => p.val.2) e).symm)
     let h : H.{u} := ⟨_, hdiag⟩
-    have he : borelBasis ⟨⟨(i,i),hp⟩,hu⟩ = cartanInBorel h := Subtype.ext rfl
+    have he : qi ⟨⟨(i,i),hp⟩,hu⟩ = zU h := Subtype.ext rfl
     rw [he, cartanProjection_in]
-    exact (mem_weightPart _ _ _).mp (vermaGen_weight d.{u} χ) h
-  · have hu' : ¬j.down.val < i.down.val := by simpa [lowCoord] using hu
+    exact (qY _ _ _).mp (vermaGen_weight d.{u} χ) h
+  · have hu' : ¬j.down.val < i.down.val := by simpa [zb] using hu
     have hij' : i.down.val < j.down.val := by
       apply lt_of_le_of_ne (Nat.le_of_not_gt hu')
       intro e
@@ -4571,28 +4571,28 @@ private theorem generator_borel_lie (b : borel.{u}) :
     have ha : 0 < (diagVal i - diagVal j).re := by
       rw [diagVal_sub_re, sub_pos]
       exact_mod_cast hij'
-    have hx : matrixUnit i j hij ∈ adjointEigenspace (d.{u} : G.{u}) (diagVal i - diagVal j) := by
-      simpa [offDiag, hij, matrixUnit, matrixUnit_val, Matrix.single_apply] using
-        (offDiag_eigen (matrixUnit i j hij) i j)
-    have he : borelBasis ⟨⟨(i,j),hp⟩,hu⟩ = ⟨matrixUnit i j hij, eigenInBorel ha hx⟩ :=
+    have hx : qT         i j hij ∈ adjointEigenspace (d.{u} : G.{u}) (diagVal i - diagVal j) := by
+      simpa [offDiag, hij, qT, zD, Matrix.single_apply] using
+        (offDiag_eigen (qT i j hij) i j)
+    have he : qi ⟨⟨(i,j),hp⟩,hu⟩ = ⟨qT i j hij, eigenInBorel ha hx⟩ :=
       Subtype.ext ((borelBasis_val _).trans (matrixBasis_offDiag i j hij))
     rw [he, cartanProjection_eigen ha hx, map_zero, zero_smul]
     exact vermaGen_raising d.{u} χ _ _ ha hx
 
 private theorem generator_borel (b : UB.{u}) :
-    includeBorel b • vermaGen d.{u} χ = character χ b • vermaGen d.{u} χ := by
-  let V := vermaObj d.{u} χ
+    qA           b • qZ       d.{u} χ = zQ        χ b • qZ       d.{u} χ := by
+  let V := qI d.{u} χ
   let F : UB.{u} →ₗ[ℂ] V :=
-    (((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight (vermaGen d.{u} χ)).restrictScalars ℂ).comp
-      includeBorel.toLinearMap
+    (((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight (qZ d.{u} χ)).restrictScalars ℂ).comp
+      qA.toLinearMap
   let G' : UB.{u} →ₗ[ℂ] V :=
-    (genScalar χ).comp (character χ).toLinearMap
+    (genScalar χ).comp (zQ χ).toLinearMap
   change F b = G' b
   suffices F = G' by rw [this]
-  apply borelEnvelopingBasis.ext
+  apply qt.ext
   intro w
-  change includeBorel (borelEnvelopingBasis w) • vermaGen d.{u} χ =
-    character χ (borelEnvelopingBasis w) • vermaGen d.{u} χ
+  change qA (qt w) • qZ d.{u} χ =
+    zQ χ (qt w) • qZ d.{u} χ
   rw [borelEnvelopingBasis_apply]
   induction w.val with
   | nil => simp [OMA.PBW.word]
@@ -4601,82 +4601,82 @@ private theorem generator_borel (b : UB.{u}) :
       smul_comm, generator_borel_lie]
     exact (mul_smul _ _ _).symm.trans (by rw [mul_comm])
 
-private def fromInd : Ind includeBorel.{u} (CharLine χ) →ₗ[U.{u}] vermaObj d.{u} χ :=
-  desc includeBorel ((genScalar χ).comp
+private def fromInd : Ind qA.{u} (qm χ) →ₗ[U.{u}] qI d.{u} χ :=
+  desc qA ((genScalar χ).comp
     (charLineEquiv χ).toLinearMap) (fun b z => by
-    change (character χ b * (show ℂ from z)) • vermaGen d.{u} χ = includeBorel b • ((show ℂ from z) • vermaGen d.{u} χ)
+    change (zQ χ b * (show ℂ from z)) • qZ d.{u} χ = qA b • ((show ℂ from z) • qZ d.{u} χ)
     rw [smul_comm, generator_borel, ← mul_smul, mul_comm])
 
-private theorem fromInd_join (a : U.{u}) (z : CharLine χ) :
-    fromInd χ (join includeBorel (CharLine χ) a z) = a • ((show ℂ from z) • vermaGen d.{u} χ) :=
-  desc_join includeBorel _ _ a z
+private theorem fromInd_join (a : U.{u}) (z : qm χ) :
+    fromInd χ (join qA (qm χ) a z) = a • ((show ℂ from z) • qZ d.{u} χ) :=
+  desc_join qA _ _ a z
 
-private def vermaIndEquiv : vermaObj d.{u} χ ≃ₗ[U.{u}] Ind includeBorel.{u} (CharLine χ) :=
+private def vermaIndEquiv : qI d.{u} χ ≃ₗ[U.{u}] Ind qA.{u} (qm χ) :=
   LinearEquiv.ofLinearMap (toInd χ) (fromInd χ)
     (by
-      apply ind_ext includeBorel
+      apply ind_ext qA
       intro z
-      change toInd χ (fromInd χ (join includeBorel (CharLine χ) 1 z)) = join includeBorel (CharLine χ) 1 z
+      change toInd χ (fromInd χ (join qA (qm χ) 1 z)) = join qA (qm χ) 1 z
       rw [fromInd_join, one_smul]
       have hz := highestTensor_scalar χ (show ℂ from z)
-      change join includeBorel (CharLine χ) 1 z = _ at hz
+      change join qA (qm χ) 1 z = _ at hz
       rw [hz]
-      change toInd χ (algebraMap ℂ U.{u} (show ℂ from z) • vermaGen d.{u} χ) =
+      change toInd χ (algebraMap ℂ U.{u} (show ℂ from z) • qZ d.{u} χ) =
         algebraMap ℂ U.{u} (show ℂ from z) • highestTensor χ
       rw [map_smul, toInd_gen])
     (by
       apply LinearMap.ext
       intro x
       obtain ⟨a, rfl⟩ := vermaGen_cyclic d.{u} χ x
-      change fromInd χ (toInd χ (a • vermaGen d.{u} χ)) = a • vermaGen d.{u} χ
+      change fromInd χ (toInd χ (a • qZ d.{u} χ)) = a • qZ d.{u} χ
       rw [map_smul, toInd_gen, map_smul, highestTensor, fromInd_join, one_smul, one_smul])
 
-private def vermaCoords : vermaObj d.{u} χ ≃ₗ[ℂ] LowerWord.{u} →₀ ℂ :=
+private def vermaCoords : qI d.{u} χ ≃ₗ[ℂ] qj.{u} →₀ ℂ :=
   (vermaIndEquiv χ).restrictScalars ℂ |>.trans
-    ((coordsEquiv includeBorel lowerValue triangularEquiv triangularEquiv_single).trans
+    ((coordsEquiv qA qz zZ zR).trans
       (Finsupp.mapRange.linearEquiv (charLineEquiv χ)))
 
-private theorem vermaCoords_symm_single (χ : H.{u} →ₗ[ℂ] ℂ) (w : LowerWord.{u}) (z : ℂ) :
-    (vermaCoords χ).symm (Finsupp.single w z) = lowerValue w • (z • vermaGen d.{u} χ) := by
+private theorem vermaCoords_symm_single (χ : H.{u} →ₗ[ℂ] ℂ) (w : qj.{u}) (z : ℂ) :
+    (vermaCoords χ).symm (Finsupp.single w z) = qz         w • (z • qZ       d.{u} χ) := by
   classical
-  change fromInd χ (uncoords includeBorel lowerValue
+  change fromInd χ (uncoords qA qz
     (Finsupp.mapRange (charLineEquiv χ).symm (map_zero _) (Finsupp.single w z))) = _
   rw [Finsupp.mapRange_single, uncoords_single, fromInd_join]
   rfl
 
-private def vermaBasis (χ : H.{u} →ₗ[ℂ] ℂ) :
-    Module.Basis LowerWord.{u} ℂ (vermaObj d.{u} χ) :=
+private def qW (χ : H.{u} →ₗ[ℂ] ℂ) :
+    Module.Basis qj.{u} ℂ (qI d.{u} χ) :=
   Finsupp.basisSingleOne.map (vermaCoords χ).symm
 
-private theorem vermaBasis_apply (χ : H.{u} →ₗ[ℂ] ℂ) (w : LowerWord.{u}) :
-    vermaBasis χ w = lowerValue w • vermaGen d.{u} χ := by
+private theorem vermaBasis_apply (χ : H.{u} →ₗ[ℂ] ℂ) (w : qj.{u}) :
+    qW         χ w = qz         w • qZ       d.{u} χ := by
   classical
   change (vermaCoords χ).symm (Finsupp.single w 1) = _
   rw [vermaCoords_symm_single, one_smul]
 
-private theorem vermaBasis_weight (χ : H.{u} →ₗ[ℂ] ℂ) (w : LowerWord.{u}) :
-    vermaBasis χ w ∈ weightPart (vermaObj d.{u} χ) (χ + lowerWeight w.val) := by
+private theorem vermaBasis_weight (χ : H.{u} →ₗ[ℂ] ℂ) (w : qj.{u}) :
+    qW         χ w ∈ qC         (qI       d.{u} χ) (χ + ql          w.val) := by
   rw [vermaBasis_apply]
   exact act_weight (vermaGen_weight d.{u} χ) (lowerValue_hasWeight w.val)
 
 private theorem verma_weight_span (χ : H.{u} →ₗ[ℂ] ℂ) :
-    Submodule.span ℂ {x : vermaObj d.{u} χ | ∃ ψ : H.{u} →ₗ[ℂ] ℂ,
+    Submodule.span ℂ {x : qI d.{u} χ | ∃ ψ : H.{u} →ₗ[ℂ] ℂ,
       ∀ h : H.{u}, UniversalEnvelopingAlgebra.ι ℂ (h : G.{u}) • x =
         algebraMap ℂ U.{u} (ψ h) • x} = ⊤ := by
   apply top_unique
-  rw [← (vermaBasis χ).span_eq]
+  rw [← (qW χ).span_eq]
   apply Submodule.span_mono
   rintro _ ⟨w,rfl⟩
-  exact ⟨_, (mem_weightPart _ _ _).mp (vermaBasis_weight χ w)⟩
+  exact ⟨_, (qY _ _ _).mp (vermaBasis_weight χ w)⟩
 
-private def emptyLower : LowerWord.{u} := ⟨[], List.Pairwise.nil⟩
+private def emptyLower : qj.{u} := ⟨[], List.Pairwise.nil⟩
 
 private theorem vermaBasis_empty (χ : H.{u} →ₗ[ℂ] ℂ) :
-    vermaBasis χ emptyLower = vermaGen d.{u} χ := by
+    qW         χ emptyLower = qZ       d.{u} χ := by
   rw [vermaBasis_apply]
   exact one_smul _ _
 
-private theorem lowerWeight_eq_zero {w : LowerWord.{u}} (h : lowerWeight w.val = 0) :
+private theorem lowerWeight_eq_zero {w : qj.{u}} (h : ql w.val = 0) :
     w = emptyLower := by
   have hle := lowerWeight_re_le w.val
   rw [h, LinearMap.zero_apply, Complex.zero_re] at hle
@@ -4685,38 +4685,38 @@ private theorem lowerWeight_eq_zero {w : LowerWord.{u}} (h : lowerWeight w.val =
     simpa using le_antisymm (neg_nonneg.mp hle) (Nat.cast_nonneg w.val.length)
   exact Subtype.ext (List.length_eq_zero_iff.mp hl)
 
-private def highestCoefficient (χ : H.{u} →ₗ[ℂ] ℂ) : vermaObj d.{u} χ →ₗ[ℂ] ℂ :=
+private def qO (χ : H.{u} →ₗ[ℂ] ℂ) : qI d.{u} χ →ₗ[ℂ] ℂ :=
   (Finsupp.lapply emptyLower).comp (vermaCoords χ).toLinearMap
 
-private theorem highestCoefficient_basis (χ : H.{u} →ₗ[ℂ] ℂ) (w : LowerWord.{u}) :
-    highestCoefficient χ (vermaBasis χ w) = if w = emptyLower then 1 else 0 := by
+private theorem highestCoefficient_basis (χ : H.{u} →ₗ[ℂ] ℂ) (w : qj.{u}) :
+    qO                 χ (qW         χ w) = if w = emptyLower then 1 else 0 := by
   classical
   change (vermaCoords χ ((vermaCoords χ).symm (Finsupp.single w 1))) emptyLower = _
   rw [LinearEquiv.apply_symm_apply, Finsupp.single_apply]
 
-private theorem verma_splitHighest (χ : H.{u} →ₗ[ℂ] ℂ) (x : vermaObj d.{u} χ) :
-    ∃ c : ℂ, ∃ z ∈ otherWeights (vermaObj d.{u} χ) χ,
-      highestCoefficient χ z = 0 ∧ c • vermaGen d.{u} χ + z = x := by
-  let M := vermaObj d.{u} χ
+private theorem verma_splitHighest (χ : H.{u} →ₗ[ℂ] ℂ) (x : qI d.{u} χ) :
+    ∃ c : ℂ, ∃ z ∈ qv (qI d.{u} χ) χ,
+      qO                 χ z = 0 ∧ c • qZ       d.{u} χ + z = x := by
+  let M := qI d.{u} χ
   let T : Submodule ℂ M := Submodule.span ℂ
-    {x | ∃ w : LowerWord.{u}, w ≠ emptyLower ∧ x = vermaBasis χ w}
-  have hT : T ≤ otherWeights M χ ⊓ LinearMap.ker (highestCoefficient χ) := by
+    {x | ∃ w : qj.{u}, w ≠ emptyLower ∧ x = qW χ w}
+  have hT : T ≤ qv           M χ ⊓ LinearMap.ker (qO                 χ) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨w, hw, rfl⟩
     constructor
-    · have hne : χ + lowerWeight w.val ≠ χ := by
+    · have hne : χ + ql          w.val ≠ χ := by
         intro he
-        have hz : lowerWeight w.val = 0 := by
+        have hz : ql          w.val = 0 := by
           apply add_left_cancel (a := χ)
           simpa using he
         exact hw (lowerWeight_eq_zero hz)
       exact Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hne (vermaBasis_weight χ w))
-    · change highestCoefficient χ (vermaBasis χ w) = 0
+    · change qO χ (qW χ w) = 0
       rw [highestCoefficient_basis, if_neg hw]
-  let S : Submodule ℂ M := Submodule.span ℂ {vermaGen d.{u} χ}
+  let S : Submodule ℂ M := Submodule.span ℂ {qZ d.{u} χ}
   have hST : S ⊔ T = ⊤ := by
     apply top_unique
-    rw [← (vermaBasis χ).span_eq]
+    rw [← (qW χ).span_eq]
     apply Submodule.span_le.mpr
     rintro _ ⟨w,rfl⟩
     by_cases hw : w = emptyLower
@@ -4730,29 +4730,29 @@ private theorem verma_splitHighest (χ : H.{u} →ₗ[ℂ] ℂ) (x : vermaObj d.
   exact ⟨c,z,(hT hz).1,(hT hz).2,rfl⟩
 
 private theorem verma_highestWeight (χ : H.{u} →ₗ[ℂ] ℂ)
-    (x : vermaObj d.{u} χ) (hx : x ∈ weightPart (vermaObj d.{u} χ) χ) :
-    ∃ c : ℂ, c • vermaGen d.{u} χ = x := by
+    (x : qI d.{u} χ) (hx : x ∈ qC (qI d.{u} χ) χ) :
+    ∃ c : ℂ, c • qZ       d.{u} χ = x := by
   obtain ⟨c,z,hz,_,rfl⟩ := verma_splitHighest χ x
-  have hz' := (weightPart (vermaObj d.{u} χ) χ).sub_mem hx
-    ((weightPart _ _).smul_mem c (vermaGen_weight d.{u} χ))
+  have hz' := (qC (qI d.{u} χ) χ).sub_mem hx
+    ((qC _ _).smul_mem c (vermaGen_weight d.{u} χ))
   erw [add_sub_cancel_left] at hz'
-  have hzero := Submodule.disjoint_def.mp (weights_independent (vermaObj d.{u} χ) χ) z hz' hz
+  have hzero := Submodule.disjoint_def.mp (zi (qI d.{u} χ) χ) z hz' hz
   exact ⟨c, by rw [hzero, add_zero]⟩
 
 private theorem highestCoefficient_other (χ : H.{u} →ₗ[ℂ] ℂ) :
-    otherWeights (vermaObj d.{u} χ) χ ≤ LinearMap.ker (highestCoefficient χ) := by
+    qv           (qI       d.{u} χ) χ ≤ LinearMap.ker (qO                 χ) := by
   intro x hx
   obtain ⟨c,z,hz,hε,rfl⟩ := verma_splitHighest χ x
-  have hv := (otherWeights (vermaObj d.{u} χ) χ).sub_mem hx hz
+  have hv := (qv (qI d.{u} χ) χ).sub_mem hx hz
   rw [add_sub_cancel_right] at hv
-  have hzero := Submodule.disjoint_def.mp (weights_independent (vermaObj d.{u} χ) χ)
-    _ ((weightPart _ _).smul_mem c (vermaGen_weight d.{u} χ)) hv
-  change highestCoefficient χ (c • vermaGen d.{u} χ + z) = 0
+  have hzero := Submodule.disjoint_def.mp (zi (qI d.{u} χ) χ)
+    _ ((qC _ _).smul_mem c (vermaGen_weight d.{u} χ)) hv
+  change qO χ (c • qZ d.{u} χ + z) = 0
   erw [hzero, zero_add, hε]
 
 private theorem vermaHead_isCoatom (χ : H.{u} →ₗ[ℂ] ℂ) :
-    IsCoatom (headKernel (highestCoefficient χ)) := by
-  apply headKernel_isCoatom χ (vermaGen d.{u} χ) (highestCoefficient χ)
+    IsCoatom (headKernel (qO                 χ)) := by
+  apply headKernel_isCoatom χ (qZ d.{u} χ) (qO χ)
   · apply top_unique
     intro x _
     obtain ⟨c,z,hz,_,rfl⟩ := verma_splitHighest χ x
@@ -4760,14 +4760,14 @@ private theorem vermaHead_isCoatom (χ : H.{u} →ₗ[ℂ] ℂ) :
       c (vermaGen_weight d.{u} χ), _, hz, rfl⟩
   · exact vermaGen_cyclic d.{u} χ
   · exact verma_highestWeight χ
-  · change highestCoefficient χ (vermaGen d.{u} χ) ≠ 0
+  · change qO χ (qZ d.{u} χ) ≠ 0
     rw [← vermaBasis_empty χ, highestCoefficient_basis, if_pos rfl]
     exact one_ne_zero
   · exact highestCoefficient_other χ
 
 private def toIdx (n : ℕ) : Idx.{u} := ⟨⟨n % 5, Nat.mod_lt _ (by decide)⟩⟩
 
-private theorem toIdx_val {n : ℕ} (h : n < 5) : (toIdx.{u} n).down.val = n :=
+private theorem zB {n : ℕ} (h : n < 5) : (toIdx.{u} n).down.val = n :=
   Nat.mod_eq_of_lt h
 
 private theorem toIdx_eq_iff {i j : ℕ} (hi : i < 5) (hj : j < 5) :
@@ -4775,13 +4775,13 @@ private theorem toIdx_eq_iff {i j : ℕ} (hi : i < 5) (hj : j < 5) :
   constructor
   · intro h
     have e := congrArg (fun p : Idx.{u} => p.down.val) h
-    rwa [toIdx_val hi, toIdx_val hj] at e
+    rwa [zB hi, zB hj] at e
   · rintro rfl
     rfl
 
 private abbrev Mat := Matrix Idx.{u} Idx.{u} ℂ
 
-private def tracelessProjection : Mat.{u} →ₗ[ℂ] G.{u} where
+private def qk : Mat.{u} →ₗ[ℂ] G.{u} where
   toFun A := ⟨A - (Matrix.trace A / 5) • 1, by
     change Matrix.trace (A - (Matrix.trace A / 5) • 1) = 0
     rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one]
@@ -4804,7 +4804,7 @@ private def tracelessProjection : Mat.{u} →ₗ[ℂ] G.{u} where
     ring
 
 private def matrixValueLinear : Mat.{u} →ₗ[ℂ] U.{u} :=
-  (UniversalEnvelopingAlgebra.ι ℂ).toLinearMap.comp tracelessProjection +
+  (UniversalEnvelopingAlgebra.ι ℂ).toLinearMap.comp qk +
     ((Algebra.linearMap ℂ U.{u}).comp
       ((-4 / 5 : ℂ) • Matrix.traceLinearMap Idx.{u} ℂ ℂ))
 
@@ -4814,8 +4814,8 @@ private theorem matrixValue_commutator (A B : Mat.{u}) :
   let ι : G.{u} →ₗ⁅ℂ⁆ U.{u} := UniversalEnvelopingAlgebra.ι ℂ
   have hz : Matrix.trace (A * B - B * A) = 0 := by
     rw [Matrix.trace_sub, Matrix.trace_mul_comm A B, sub_self]
-  have hbr : tracelessProjection (A * B - B * A) =
-      ⁅tracelessProjection A, tracelessProjection B⁆ := by
+  have hbr : qk (A * B - B * A) =
+      ⁅qk                  A, qk                  B⁆ := by
     apply Subtype.ext
     change A * B - B * A - (Matrix.trace (A * B - B * A) / 5) • 1 =
       (A - (Matrix.trace A / 5) • 1) * (B - (Matrix.trace B / 5) • 1) -
@@ -4823,33 +4823,33 @@ private theorem matrixValue_commutator (A B : Mat.{u}) :
     simp only [hz, zero_div, zero_smul, sub_zero, sub_mul, mul_sub, smul_mul_assoc,
       mul_smul_comm, one_mul, mul_one, smul_sub, smul_smul, mul_comm (Matrix.trace B / 5)]
     abel
-  change ι (tracelessProjection (A * B - B * A)) +
+  change ι (qk (A * B - B * A)) +
     algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace (A * B - B * A)) = _
   rw [hz, mul_zero, map_zero, add_zero, hbr, ι.map_lie]
   change
-    ι (tracelessProjection A) * ι (tracelessProjection B) -
-      ι (tracelessProjection B) * ι (tracelessProjection A) = _
+    ι (qk A) * ι (qk B) -
+      ι (qk B) * ι (qk A) = _
   change _ =
-    (ι (tracelessProjection A) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace A)) *
-      (ι (tracelessProjection B) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace B)) -
-    (ι (tracelessProjection B) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace B)) *
-      (ι (tracelessProjection A) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace A))
+    (ι (qk A) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace A)) *
+      (ι (qk B) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace B)) -
+    (ι (qk B) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace B)) *
+      (ι (qk A) + algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace A))
   simp only [add_mul, mul_add]
-  rw [Algebra.commutes _ (ι (tracelessProjection B)),
-    Algebra.commutes _ (ι (tracelessProjection A)),
+  rw [Algebra.commutes _ (ι (qk B)),
+    Algebra.commutes _ (ι (qk A)),
     Algebra.commutes _ (algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace B))]
   abel
 
 private def rootMatrix (x : Root) : Mat.{u} := Matrix.single (toIdx x.1) (toIdx x.2) 1
 
-private def matrixValue (x : Root) : U.{u} := matrixValueLinear (rootMatrix x)
+private def qB (x : Root) : U.{u} := matrixValueLinear (rootMatrix x)
 
-private theorem matrixValue_offDiag (x : Root) (hx : validRoot x) (h : x.1 ≠ x.2) :
-    matrixValue.{u} x = UniversalEnvelopingAlgebra.ι ℂ
-      (matrixUnit (toIdx x.1) (toIdx x.2) (fun e => h ((toIdx_eq_iff hx.1 hx.2).mp e))) := by
+private theorem matrixValue_offDiag (x : Root) (hx : qg x) (h : x.1 ≠ x.2) :
+    qB.{u} x = UniversalEnvelopingAlgebra.ι ℂ
+      (qT         (toIdx x.1) (toIdx x.2) (fun e => h ((toIdx_eq_iff hx.1 hx.2).mp e))) := by
   let neIdx : toIdx.{u} x.1 ≠ toIdx.{u} x.2 := fun e => h ((toIdx_eq_iff hx.1 hx.2).mp e)
   have hz : Matrix.trace (rootMatrix.{u} x) = 0 := Matrix.trace_single_eq_of_ne _ _ _ neIdx
-  change UniversalEnvelopingAlgebra.ι ℂ (tracelessProjection (rootMatrix x)) +
+  change UniversalEnvelopingAlgebra.ι ℂ (qk (rootMatrix x)) +
     algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace (rootMatrix x)) = _
   rw [hz, mul_zero, map_zero, add_zero]
   congr 1
@@ -4858,7 +4858,7 @@ private theorem matrixValue_offDiag (x : Root) (hx : validRoot x) (h : x.1 ≠ x
   rw [hz, zero_div, zero_smul, sub_zero]
   rfl
 
-private theorem rootMatrix_mul (x y : Root) (hx : validRoot x) (hy : validRoot y) :
+private theorem rootMatrix_mul (x y : Root) (hx : qg x) (hy : qg y) :
     rootMatrix.{u} x * rootMatrix y =
       if x.2 = y.1 then rootMatrix (x.1,y.2) else 0 := by
   unfold rootMatrix
@@ -4873,20 +4873,20 @@ private theorem rootMatrix_mul (x y : Root) (hx : validRoot x) (hy : validRoot y
       (toIdx.{u} x.1) (toIdx.{u} x.2) (toIdx.{u} y.1)
       (fun h => he ((toIdx_eq_iff hx.2 hy.1).mp h)) (1 : ℂ)
 
-private theorem matrixValue_bracket (x y : Root) (hx : validRoot x) (hy : validRoot y) :
-    matrixValue.{u} x * matrixValue y = matrixValue y * matrixValue x +
-      ((matrixBracket x y).map fun (c,z) => c • matrixValue z).sum := by
+private theorem matrixValue_bracket (x y : Root) (hx : qg x) (hy : qg y) :
+    qB.{u} x * qB y = qB y * qB x +
+      ((qq            x y).map fun (c,z) => c • qB          z).sum := by
   apply sub_eq_iff_eq_add'.mp
-  rw [matrixValue, matrixValue, ← matrixValue_commutator, rootMatrix_mul x y hx hy,
+  rw [qB, qB, ← matrixValue_commutator, rootMatrix_mul x y hx hy,
     rootMatrix_mul y x hy hx, map_sub]
   by_cases h₁ : x.2 = y.1 <;> by_cases h₂ : x.1 = y.2 <;>
-    simp [matrixBracket, matrixValue, h₁, h₂, eq_comm, sub_eq_add_neg]
+    simp [qq, qB, h₁, h₂, eq_comm, sub_eq_add_neg]
 
 
 open OMA.WeightModules
 
 private noncomputable def diagonalProjection (i : Idx.{u}) : H.{u} :=
-  ⟨tracelessProjection (Matrix.single i i 1), by
+  ⟨qk                  (Matrix.single i i 1), by
     intro p q hpq
     change (Matrix.single i i (1 : ℂ) - (Matrix.trace (Matrix.single i i 1) / 5) • (1 : Mat.{u})) p q = 0
     simp [Matrix.single_apply, Matrix.one_apply, hpq, eq_comm, show ¬ (i = p ∧ i = q) from
@@ -4912,10 +4912,10 @@ private theorem mu_diagonalProjection (i : Idx.{u}) :
   ring
 
 private theorem matrixValue_diagonal_action (i : ℕ) (hi : i < 5) :
-    matrixValue.{u} (i,i) • vermaGen d.{u} mu = (highest i : ℤ) • vermaGen d.{u} mu := by
-  let v := vermaGen d.{u} mu
+    qB.{u}          (i,i) • qZ       d.{u} mu = (highest i : ℤ) • qZ       d.{u} mu := by
+  let v := qZ d.{u} mu
   let h := diagonalProjection (toIdx.{u} i)
-  have hw := (mem_weightPart _ _ _).mp (vermaGen_weight d.{u} mu) h
+  have hw := (qY _ _ _).mp (vermaGen_weight d.{u} mu) h
   change (UniversalEnvelopingAlgebra.ι ℂ h.val +
     algebraMap ℂ U.{u} ((-4 / 5 : ℂ) * Matrix.trace (Matrix.single (toIdx.{u} i) (toIdx i) 1))) • v = _
   rw [add_smul, Matrix.trace_single_eq_same, mul_one]
@@ -4930,59 +4930,59 @@ private theorem matrixValue_diagonal_action (i : ℕ) (hi : i < 5) :
     interval_cases i <;> norm_num [toIdx, highest]
   rw [hc, map_intCast, Int.cast_smul_eq_zsmul U.{u}]
 
-private theorem matrixValue_upper_action (x : Root) (hx : validRoot x) (hup : x.1 < x.2) :
-    matrixValue.{u} x • vermaGen d.{u} mu = 0 := by
+private theorem matrixValue_upper_action (x : Root) (hx : qg x) (hup : x.1 < x.2) :
+    qB.{u}          x • qZ       d.{u} mu = 0 := by
   rw [matrixValue_offDiag x hx (ne_of_lt hup)]
   let i := toIdx.{u} x.1
   let j := toIdx.{u} x.2
   have hn : i ≠ j := fun he => (ne_of_lt hup) ((toIdx_eq_iff hx.1 hx.2).mp he)
-  apply vermaGen_raising d.{u} mu (rootWeight i j d.{u}) (matrixUnit i j hn)
-  · rw [rootWeight_d_re, toIdx_val hx.1, toIdx_val hx.2]
+  apply vermaGen_raising d.{u} mu (zH i j d.{u}) (qT i j hn)
+  · rw [rootWeight_d_re, zB hx.1, zB hx.2]
     exact sub_pos.mpr (by exact_mod_cast hup)
-  · have hval : rootWeight i j d.{u} = diagVal i - diagVal j := by
+  · have hval : zH         i j d.{u} = diagVal i - diagVal j := by
       change Matrix.diagonal diagVal i i - Matrix.diagonal diagVal j j = _
       rw [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq]
     rw [hval]
-    simpa [offDiag, hn, matrixUnit, matrixUnit_val, Matrix.single_apply] using
-      (offDiag_eigen (matrixUnit i j hn) i j)
+    simpa [offDiag, hn, qT, zD, Matrix.single_apply] using
+      (offDiag_eigen (qT i j hn) i j)
 
 private def diagShift (i : ℕ) (y : Root) : Int :=
   (if y.1 = i then 1 else 0) - (if y.2 = i then 1 else 0)
 
-private theorem matrixValue_diag_commute (i : ℕ) (hi : i < 5) (y : Root) (hy : validRoot y) :
-    matrixValue.{u} (i,i) * matrixValue y =
-      matrixValue y * matrixValue (i,i) + diagShift i y • matrixValue y := by
+private theorem matrixValue_diag_commute (i : ℕ) (hi : i < 5) (y : Root) (hy : qg y) :
+    qB.{u} (i,i) * qB y =
+      qB          y * qB          (i,i) + diagShift i y • qB          y := by
   rw [matrixValue_bracket _ _ ⟨hi,hi⟩ hy]
   congr 1
   rcases y with ⟨j,k⟩
-  change ((matrixBracket (i,i) (j,k)).map fun (c,z) => c • matrixValue z).sum =
-    diagShift i (j,k) • matrixValue (j,k)
+  change ((qq (i,i) (j,k)).map fun (c,z) => c • qB z).sum =
+    diagShift i (j,k) • qB (j,k)
   by_cases hj : j = i <;> by_cases hk : k = i
-  · subst j; subst k; simp [matrixBracket, diagShift]
-  · subst j; simp [matrixBracket, diagShift, hk, Ne.symm hk]
-  · subst k; simp [matrixBracket, diagShift, hj, Ne.symm hj]
-  · simp [matrixBracket, diagShift, hj, hk, Ne.symm hj, Ne.symm hk]
+  · subst j; subst k; simp [qq, diagShift]
+  · subst j; simp [qq, diagShift, hk, Ne.symm hk]
+  · subst k; simp [qq, diagShift, hj, Ne.symm hj]
+  · simp [qq, diagShift, hj, hk, Ne.symm hj, Ne.symm hk]
 
-private theorem matrixValue_diag_word (i : ℕ) (hi : i < 5) (w : Word) (hw : validWord w) :
-    matrixValue.{u} (i,i) • (evalWord matrixValue w • vermaGen d.{u} mu) =
+private theorem matrixValue_diag_word (i : ℕ) (hi : i < 5) (w : Word) (hw : zK w) :
+    qB.{u} (i,i) • (qE qB w • qZ d.{u} mu) =
       (highest i + (w.map (diagShift i)).sum) •
-        (evalWord matrixValue w • vermaGen d.{u} mu) := by
+        (qE       qB          w • qZ       d.{u} mu) := by
   induction w with
-  | nil => simpa [evalWord] using matrixValue_diagonal_action.{u} i hi
+  | nil => simpa [qE] using matrixValue_diagonal_action.{u} i hi
   | cons y w ih =>
-    rw [evalWord_cons, mul_smul, ← mul_smul (matrixValue (i,i)) (matrixValue y),
+    rw [zf, mul_smul, ← mul_smul (qB (i,i)) (qB y),
       matrixValue_diag_commute i hi y (hw y List.mem_cons_self), add_smul, mul_smul,
       ih (fun z hz => hw z (List.mem_cons_of_mem _ hz))]
-    simp only [List.map_cons, List.sum_cons, add_zsmul, smul_add, smul_comm (matrixValue y)]
+    simp only [List.map_cons, List.sum_cons, add_zsmul, smul_add, smul_comm (qB y)]
     rw [smul_assoc]
     abel
 
 
-private theorem evalMon_reorderLeft (y : Root) (hy : validRoot y) (l : Monomials)
-    (hl : ∀ t ∈ l, validWord t.2) :
-    evalMon matrixValue.{u} ((l.filter (·.1 != 0)).flatMap fun (c,v) =>
-      (reorderWord 36 (y :: v)).map fun (a,v') => (c * a, v')) =
-      matrixValue y * evalMon matrixValue l := by
+private theorem evalMon_reorderLeft (y : Root) (hy : qg y) (l : Monomials)
+    (hl : ∀ t ∈ l, zK t.2) :
+    evalMon qB.{u} ((l.filter (·.1 != 0)).flatMap fun (c,v) =>
+      (zP 36 (y :: v)).map fun (a,v') => (c * a, v')) =
+      qB          y * evalMon qB          l := by
   induction l with
   | nil => simp [evalMon]
   | cons t l ih =>
@@ -4995,25 +4995,25 @@ private theorem evalMon_reorderLeft (y : Root) (hy : validRoot y) (l : Monomials
     · simp only [List.filter_cons, Prod.fst, bne_iff_ne, if_pos hc,
         List.flatMap_cons]
       rw [evalMon_append, evalMon_scale, htail, reorderWord_sound_valid _ matrixValue_bracket]
-      · change c • (matrixValue y * evalWord matrixValue v) + matrixValue y * evalMon matrixValue l =
-          matrixValue y * (c • evalWord matrixValue v + evalMon matrixValue l)
+      · change c • (qB y * qE qB v) + qB y * evalMon qB l =
+          qB y * (c • qE qB v + evalMon qB l)
         rw [mul_add]
         congr 1
-        exact smul_comm c (matrixValue y) (evalWord matrixValue v)
+        exact smul_comm c (qB y) (qE qB v)
       · intro r hr
         rcases List.mem_cons.mp hr with rfl | hr
         · exact hy
         · exact hv r hr
 
 private theorem evalMon_bracketAction (l : List (ℤ × Root)) (v : Word)
-    (hl : ∀ t ∈ l, validRoot t.2)
-    (h : ∀ z, validRoot z →
-      matrixValue.{u} z • (evalWord matrixValue v • vermaGen d.{u} mu) =
-        evalMon matrixValue (actOnWord z v) • vermaGen d.{u} mu) :
-    ((l.map fun (c,z) => c • matrixValue.{u} z).sum) •
-        (evalWord matrixValue v • vermaGen d.{u} mu) =
-      evalMon matrixValue (l.flatMap fun (c,z) =>
-        (actOnWord z v).map fun (a,w) => (c * a,w)) • vermaGen d.{u} mu := by
+    (hl : ∀ t ∈ l, qg t.2)
+    (h : ∀ z, qg z →
+      qB.{u} z • (qE qB v • qZ d.{u} mu) =
+        evalMon qB (zo z v) • qZ d.{u} mu) :
+    ((l.map fun (c,z) => c • qB.{u} z).sum) •
+        (qE qB v • qZ d.{u} mu) =
+      evalMon qB (l.flatMap fun (c,z) =>
+        (zo        z v).map fun (a,w) => (c * a,w)) • qZ       d.{u} mu := by
   induction l with
   | nil => simp [evalMon]
   | cons t l ih =>
@@ -5022,22 +5022,22 @@ private theorem evalMon_bracketAction (l : List (ℤ × Root)) (v : Word)
     rw [evalMon_append, evalMon_scale, add_smul, add_smul, smul_assoc, smul_assoc,
       h z (hl (c,z) List.mem_cons_self), ih (fun t ht => hl t (List.mem_cons_of_mem _ ht))]
 
-private theorem actOnWord_valid (w' : Word) (hv : validWord w') (x : Root) (hx : validRoot x) :
-    ∀ t ∈ actOnWord x w', validWord t.2 := by
+private theorem actOnWord_valid (w' : Word) (hv : zK w') (x : Root) (hx : qg x) :
+    ∀ t ∈ zo        x w', zK        t.2 := by
   induction w' generalizing x with
     | nil =>
       intro t ht
-      rw [actOnWord] at ht
+      rw [zo] at ht
       split at ht
       · exact reorderWord_valid _ _ (fun r hr => by obtain rfl := List.mem_singleton.mp hr; exact hx) _ ht
       · split at ht
         · simp at ht
           subst t
-          simp [validWord]
+          simp [zK]
         · simp at ht
     | cons z w' ih =>
       intro t ht
-      rw [actOnWord] at ht
+      rw [zo] at ht
       split at ht
       · apply reorderWord_valid _ _ _ _ ht
         intro r hr
@@ -5049,7 +5049,7 @@ private theorem actOnWord_valid (w' : Word) (hv : validWord w') (x : Root) (hx :
           rw [ht]
           exact hv
         · have hz := hv z List.mem_cons_self
-          have hv' : validWord w' := fun r hr => hv r (List.mem_cons_of_mem _ hr)
+          have hv' : zK w' := fun r hr => hv r (List.mem_cons_of_mem _ hr)
           rcases List.mem_append.mp ht with ht | ht
           · obtain ⟨⟨a,v⟩,ha,ht⟩ := List.mem_flatMap.mp ht
             obtain ⟨⟨b,v'⟩,hb,rfl⟩ := List.mem_map.mp ht
@@ -5062,15 +5062,15 @@ private theorem actOnWord_valid (w' : Word) (hv : validWord w') (x : Root) (hx :
             obtain ⟨⟨b,v'⟩,hb,rfl⟩ := List.mem_map.mp ht
             exact ih hv' v (bracket_valid hx hz ha) (b,v') hb
 
-private theorem actOnWord_correct (w : Word) (hw : validWord w) (x : Root) (hx : validRoot x) :
-    matrixValue.{u} x • (evalWord matrixValue w • vermaGen d.{u} mu) =
-      evalMon matrixValue (actOnWord x w) • vermaGen d.{u} mu := by
+private theorem actOnWord_correct (w : Word) (hw : zK w) (x : Root) (hx : qg x) :
+    qB.{u} x • (qE qB w • qZ d.{u} mu) =
+      evalMon qB          (zo        x w) • qZ       d.{u} mu := by
   induction w generalizing x with
   | nil =>
-    rw [actOnWord]
+    rw [zo]
     split
     · rw [reorderWord_sound_valid _ matrixValue_bracket]
-      · simp [evalWord]
+      · simp [qE]
       · intro r hr
         rw [List.mem_singleton.mp hr]
         exact hx
@@ -5079,16 +5079,16 @@ private theorem actOnWord_correct (w : Word) (hw : validWord w) (x : Root) (hx :
         rename_i h
         change i = j at h
         subst j
-        simpa [evalWord, evalMon, Int.cast_smul_eq_zsmul ℂ, Int.cast_smul_eq_zsmul U.{u}] using matrixValue_diagonal_action.{u} i hx.1
+        simpa [qE, evalMon, Int.cast_smul_eq_zsmul ℂ, Int.cast_smul_eq_zsmul U.{u}] using matrixValue_diagonal_action.{u} i hx.1
       · rename_i h₁ h₂
-        simpa [evalWord, evalMon] using matrixValue_upper_action.{u} x hx (by omega)
+        simpa [qE      , evalMon] using matrixValue_upper_action.{u} x hx (by omega)
   | cons y w ih =>
     have hy := hw y List.mem_cons_self
-    have hv : validWord w := fun r hr => hw r (List.mem_cons_of_mem _ hr)
-    rw [actOnWord]
+    have hv : zK w := fun r hr => hw r (List.mem_cons_of_mem _ hr)
+    rw [zo]
     split
     · rw [reorderWord_sound_valid _ matrixValue_bracket]
-      · simp only [evalWord_cons, mul_smul]
+      · simp only [zf, mul_smul]
       · intro r hr
         rcases List.mem_cons.mp hr with rfl | hr
         · exact hx
@@ -5099,14 +5099,14 @@ private theorem actOnWord_correct (w : Word) (hw : validWord w) (x : Root) (hx :
         change i = j at h
         subst j
         have he := matrixValue_diag_word.{u} i hx.1 (y :: w) hw
-        change matrixValue (i,i) • (evalWord matrixValue (y::w) • vermaGen d mu) =
-          evalMon matrixValue [(highest i + ((y::w).map (diagShift i)).sum, y::w)] • vermaGen d mu
+        change qB (i,i) • (qE qB (y::w) • qZ d mu) =
+          evalMon qB [(highest i + ((y::w).map (diagShift i)).sum, y::w)] • qZ d mu
         simp only [evalMon, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
         rw [smul_assoc]
         exact he
-      · rw [evalWord_cons, ← mul_smul, ← mul_assoc, matrixValue_bracket x y hx hy,
-          add_mul, add_smul, mul_smul (matrixValue y * matrixValue x),
-          mul_smul (matrixValue y), ih hv x hx, evalMon_append, add_smul]
+      · rw [zf, ← mul_smul, ← mul_assoc, matrixValue_bracket x y hx hy,
+          add_mul, add_smul, mul_smul (qB y * qB x),
+          mul_smul (qB y), ih hv x hx, evalMon_append, add_smul]
         congr 1
         · rw [evalMon_reorderLeft y hy _]
           · rw [mul_smul]
@@ -5126,15 +5126,15 @@ private theorem matrixBasis_diag_mem (p : Coord.{u}) (hp : p.val.1 = p.val.2) :
   rw [he, hp]
 
 private theorem diagonal_ι_weight (x : H.{u}) :
-    envelopingWeight (0 : H.{u} →ₗ[ℂ] ℂ) (UniversalEnvelopingAlgebra.ι ℂ x.val) := by
+    qV               (0 : H.{u} →ₗ[ℂ] ℂ) (UniversalEnvelopingAlgebra.ι ℂ x.val) := by
   apply envelopingWeight_ι
   intro h
   rw [diag_eq h.val x.val h.property x.property, LinearMap.zero_apply, zero_smul]
 
 private theorem matrixBasis_weight (p : Coord.{u}) :
-    envelopingWeight (rootWeight p.val.1 p.val.2) (UniversalEnvelopingAlgebra.ι ℂ (matrixBasis p)) := by
+    qV               (zH         p.val.1 p.val.2) (UniversalEnvelopingAlgebra.ι ℂ (matrixBasis p)) := by
   by_cases hp : p.val.1 = p.val.2
-  · have he : rootWeight p.val.1 p.val.2 = 0 := by
+  · have he : zH         p.val.1 p.val.2 = 0 := by
       ext h
       change h.val.val p.val.1 p.val.1 - h.val.val p.val.2 p.val.2 = 0
       rw [hp, sub_self]
@@ -5146,29 +5146,29 @@ private theorem matrixBasis_weight (p : Coord.{u}) :
     exact matrixUnit_weight _ _ hp
 
 private def wordWeight (w : List Coord.{u}) : H.{u} →ₗ[ℂ] ℂ :=
-  (w.map fun p => rootWeight p.val.1 p.val.2).sum
+  (w.map fun p => zH p.val.1 p.val.2).sum
 
 private theorem word_hasWeight (w : List Coord.{u}) :
-    envelopingWeight (wordWeight w) (OMA.PBW.word matrixBasis w) := by
+    qV               (wordWeight w) (OMA.PBW.word matrixBasis w) := by
   induction w with
   | nil => exact envelopingWeight_one
   | cons p w ih => exact envelopingWeight_mul (matrixBasis_weight p) ih
 
-private theorem upperWord_re (w : List UpperCoord.{u}) :
+private theorem upperWord_re (w : List qQ.{u}) :
     0 ≤ (wordWeight (w.map Subtype.val) d.{u}).re := by
   induction w with
   | nil => simp [wordWeight]
   | cons p w ih =>
-    change 0 ≤ ((rootWeight p.val.val.1 p.val.val.2 + wordWeight (w.map Subtype.val)) d.{u}).re
+    change 0 ≤ ((zH p.val.val.1 p.val.val.2 + wordWeight (w.map Subtype.val)) d.{u}).re
     rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re]
     have hp : p.val.val.1.down.val ≤ p.val.val.2.down.val := by
       have he := p.property
-      simp only [lowCoord, decide_eq_false_iff_not] at he
+      simp only [zb, decide_eq_false_iff_not] at he
       omega
     linarith [(show (p.val.val.1.down.val : ℝ) ≤ p.val.val.2.down.val by exact_mod_cast hp)]
 
 private theorem span_envelopingWeights :
-    Submodule.span ℂ {a : U.{u} | ∃ χ : H.{u} →ₗ[ℂ] ℂ, envelopingWeight χ a} = ⊤ := by
+    Submodule.span ℂ {a : U.{u} | ∃ χ : H.{u} →ₗ[ℂ] ℂ, qV               χ a} = ⊤ := by
   apply top_unique
   rw [← OMA.PBW.span_words_eq_top matrixBasis]
   apply Submodule.span_le.mpr
@@ -5177,13 +5177,13 @@ private theorem span_envelopingWeights :
 
 private theorem span_includedBorel :
     Submodule.span ℂ
-      {a : U.{u} | ∃ χ : H.{u} →ₗ[ℂ] ℂ, envelopingWeight χ a ∧ 0 ≤ (χ d.{u}).re} ≥
+      {a : U.{u} | ∃ χ : H.{u} →ₗ[ℂ] ℂ, qV χ a ∧ 0 ≤ (χ d.{u}).re} ≥
       (borelEnveloping H.{u} d.{u}).toSubmodule := by
   rw [borelEnveloping_eq]
   rintro a ⟨b,rfl⟩
-  change includeBorel b ∈ _
-  have hb : b ∈ Submodule.span ℂ (Set.range borelEnvelopingBasis) := by
-    rw [borelEnvelopingBasis.span_eq]
+  change qA b ∈ _
+  have hb : b ∈ Submodule.span ℂ (Set.range qt                  ) := by
+    rw [qt.span_eq]
     trivial
   induction hb using Submodule.span_induction with
   | mem x hx =>
@@ -5195,51 +5195,51 @@ private theorem span_includedBorel :
   | add x y _ _ hx hy => simpa only [map_add] using Submodule.add_mem _ hx hy
   | smul c x _ hx => simpa only [map_smul] using Submodule.smul_mem _ c hx
 
-private theorem verma_coordinate_weight (χ ξ : H.{u} →ₗ[ℂ] ℂ) (w : LowerWord.{u})
-    (x : vermaObj d.{u} χ) (hx : x ∈ weightPart (vermaObj d.{u} χ) ξ)
-    (hn : (vermaBasis χ).repr x w ≠ 0) : ξ = χ + lowerWeight w.val := by
+private theorem verma_coordinate_weight (χ ξ : H.{u} →ₗ[ℂ] ℂ) (w : qj.{u})
+    (x : qI d.{u} χ) (hx : x ∈ qC (qI d.{u} χ) ξ)
+    (hn : (qW         χ).repr x w ≠ 0) : ξ = χ + ql          w.val := by
   apply LinearMap.ext
   intro h
-  let c : vermaObj d.{u} χ →ₗ[ℂ] ℂ := (Finsupp.lapply w).comp (vermaBasis χ).repr.toLinearMap
-  have hc : c.comp (cartanAction (vermaObj d.{u} χ) h) = ((χ + lowerWeight w.val) h) • c := by
-    apply (vermaBasis χ).ext
+  let c : qI d.{u} χ →ₗ[ℂ] ℂ := (Finsupp.lapply w).comp (qW χ).repr.toLinearMap
+  have hc : c.comp (cartanAction (qI       d.{u} χ) h) = ((χ + ql          w.val) h) • c := by
+    apply (qW χ).ext
     intro w'
-    change c (UniversalEnvelopingAlgebra.ι ℂ h.val • vermaBasis χ w') =
-      ((χ + lowerWeight w.val) h) * c (vermaBasis χ w')
-    rw [(mem_weightPart _ _ _).mp (vermaBasis_weight χ w') h, map_smul, smul_eq_mul]
-    change ((χ + lowerWeight w'.val) h) * (vermaBasis χ).repr (vermaBasis χ w') w =
-      ((χ + lowerWeight w.val) h) * (vermaBasis χ).repr (vermaBasis χ w') w
+    change c (UniversalEnvelopingAlgebra.ι ℂ h.val • qW χ w') =
+      ((χ + ql w.val) h) * c (qW χ w')
+    rw [(qY _ _ _).mp (vermaBasis_weight χ w') h, map_smul, smul_eq_mul]
+    change ((χ + ql w'.val) h) * (qW χ).repr (qW χ w') w =
+      ((χ + ql w.val) h) * (qW χ).repr (qW χ w') w
     rw [Module.Basis.repr_self, Finsupp.single_apply]
     split
     · subst w'
       rfl
     · simp
   have he := DFunLike.congr_fun hc x
-  change c (UniversalEnvelopingAlgebra.ι ℂ h.val • x) = ((χ + lowerWeight w.val) h) * c x at he
-  rw [(mem_weightPart _ _ _).mp hx h, map_smul, smul_eq_mul] at he
+  change c (UniversalEnvelopingAlgebra.ι ℂ h.val • x) = ((χ + ql w.val) h) * c x at he
+  rw [(qY _ _ _).mp hx h, map_smul, smul_eq_mul] at he
   exact mul_right_cancel₀ hn he
 
 private theorem verma_categoryO (χ : H.{u} →ₗ[ℂ] ℂ) :
-    InCategoryO H.{u} d.{u} (vermaObj d χ) := by
+    InCategoryO H.{u} d.{u} (qI       d χ) := by
   classical
-  let M := vermaObj d.{u} χ
+  let M := qI d.{u} χ
   letI : Module.Finite U.{u} M := Module.Finite.of_surjective (vermaRelations H d χ).mkQ
     (vermaRelations H d χ).mkQ_surjective
   refine ⟨inferInstance, ?_, verma_weight_span χ⟩
-  let good (x : M) : Prop := Module.Finite ℂ (borelOrbit H d M x)
-  have hgood : ∀ w : LowerWord.{u}, good (vermaBasis χ w) := by
+  let good (x : M) : Prop := Module.Finite ℂ (qd H d M x)
+  have hgood : ∀ w : qj.{u}       , good (qW         χ w) := by
     intro w
-    let x := vermaBasis χ w
-    let ψ := χ + lowerWeight w.val
-    have hx : x ∈ weightPart M ψ := vermaBasis_weight χ w
-    let S : Submodule ℂ M := ⨆ ξ : H.{u} →ₗ[ℂ] ℂ, ⨆ (_ : (ψ d).re ≤ (ξ d).re), weightPart M ξ
-    have horbit : borelOrbit H d M x ≤ S := by
+    let x := qW χ w
+    let ψ := χ + ql w.val
+    have hx : x ∈ qC M ψ := vermaBasis_weight χ w
+    let S : Submodule ℂ M := ⨆ ξ : H.{u} →ₗ[ℂ] ℂ, ⨆ (_ : (ψ d).re ≤ (ξ d).re), qC M ξ
+    have horbit : qd         H d M x ≤ S := by
       apply Submodule.span_le.mpr
       rintro _ ⟨b,rfl⟩
       let F : U.{u} →ₗ[ℂ] M :=
         ((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight x).restrictScalars ℂ
       have hl : Submodule.span ℂ {a : U.{u} | ∃ ξ : H.{u} →ₗ[ℂ] ℂ,
-          envelopingWeight ξ a ∧ 0 ≤ (ξ d).re} ≤ S.comap F := by
+          qV               ξ a ∧ 0 ≤ (ξ d).re} ≤ S.comap F := by
         apply Submodule.span_le.mpr
         rintro a ⟨ξ,ha,hpos⟩
         change a • x ∈ S
@@ -5251,59 +5251,59 @@ private theorem verma_categoryO (χ : H.{u} →ₗ[ℂ] ℂ) :
         exact act_weight hx ha
       exact hl (span_includedBorel b.property)
     obtain ⟨n,hn⟩ := exists_nat_gt ((χ d).re - (ψ d).re)
-    let T := {v : LowerWord.{u} // v.val.length ≤ n}
-    have hf : {v : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool)) | v.length ≤ n}.Finite :=
+    let T := {v : qj.{u} // v.val.length ≤ n}
+    have hf : {v : List (OMA.PBW.Low (zb : Coord.{u} → Bool)) | v.length ≤ n}.Finite :=
       List.finite_length_le _ n
     letI := hf.fintype
     letI : Finite T := Finite.of_injective
-      (fun v : T => (⟨v.val.val, v.property⟩ : {v : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool)) | v.length ≤ n}))
+      (fun v : T => (⟨v.val.val, v.property⟩ : {v : List (OMA.PBW.Low (zb : Coord.{u} → Bool)) | v.length ≤ n}))
       (fun a b he => by
         apply Subtype.ext
         apply Subtype.ext
-        exact congrArg (fun z : {v : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool)) | v.length ≤ n} => z.val) he)
-    let V : Submodule ℂ M := Submodule.span ℂ (Set.range fun v : T => vermaBasis χ v.val)
+        exact congrArg (fun z : {v : List (OMA.PBW.Low (zb : Coord.{u} → Bool)) | v.length ≤ n} => z.val) he)
+    let V : Submodule ℂ M := Submodule.span ℂ (Set.range fun v : T => qW χ v.val)
     have hV : S ≤ V := by
       apply iSup₂_le
       intro ξ hξ y hy
-      have belong : ∀ v : LowerWord.{u}, (vermaBasis χ).repr y v ≠ 0 →
+      have belong : ∀ v : qj.{u}, (qW χ).repr y v ≠ 0 →
           v.val.length ≤ n := by
         intro v hv
-        have he : (ξ d).re = (χ d).re + (lowerWeight v.val d).re := by
+        have he : (ξ d).re = (χ d).re + (ql          v.val d).re := by
           rw [verma_coordinate_weight χ ξ v y hy hv, LinearMap.add_apply, Complex.add_re]
         rw [he] at hξ
         have hlen := lowerWeight_re_le v.val
         have hh : (v.val.length : ℝ) ≤ (n : ℝ) := by linarith only [hξ, hlen, hn]
         exact_mod_cast hh
-      have hr : ∑ v ∈ ((vermaBasis χ).repr y).support,
-          (vermaBasis χ).repr y v • vermaBasis χ v = y := by
-        simpa only [Finsupp.linearCombination_apply, Finsupp.sum] using (vermaBasis χ).linearCombination_repr y
+      have hr : ∑ v ∈ ((qW χ).repr y).support,
+          (qW         χ).repr y v • qW         χ v = y := by
+        simpa only [Finsupp.linearCombination_apply, Finsupp.sum] using (qW χ).linearCombination_repr y
       rw [← hr]
       apply Submodule.sum_mem
       intro v hv
       have hnv := belong v (Finsupp.mem_support_iff.mp hv)
       exact V.smul_mem _ (Submodule.subset_span ⟨⟨v,hnv⟩,rfl⟩)
     letI : Module.Finite ℂ V := Module.Finite.span_of_finite ℂ (Set.finite_range _)
-    change FiniteDimensional ℂ (borelOrbit H d M x)
-    let i : borelOrbit H d M x →ₗ[ℂ] V := Submodule.inclusion (horbit.trans hV)
+    change FiniteDimensional ℂ (qd H d M x)
+    let i : qd H d M x →ₗ[ℂ] V := Submodule.inclusion (horbit.trans hV)
     exact FiniteDimensional.of_injective i (Submodule.inclusion_injective _)
   intro x
   change good x
-  have hspan : x ∈ Submodule.span ℂ (Set.range (vermaBasis χ)) := by
-    rw [(vermaBasis χ).span_eq]
+  have hspan : x ∈ Submodule.span ℂ (Set.range (qW         χ)) := by
+    rw [(qW χ).span_eq]
     trivial
   induction hspan using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨w,rfl⟩ := hy
     exact hgood w
   | zero =>
-    change Module.Finite ℂ (borelOrbit H d M 0)
-    have hz : borelOrbit H d M 0 = ⊥ := by simp [borelOrbit]
+    change Module.Finite ℂ (qd H d M 0)
+    have hz : qd         H d M 0 = ⊥ := by simp [qd]
     rw [hz]
     infer_instance
   | add x y _ _ hx hy =>
-    change Module.Finite ℂ (borelOrbit H d M (x + y))
-    let V := borelOrbit H d M x ⊔ borelOrbit H d M y
-    have hV : borelOrbit H d M (x + y) ≤ V := by
+    change Module.Finite ℂ (qd H d M (x + y))
+    let V := qd H d M x ⊔ qd H d M y
+    have hV : qd         H d M (x + y) ≤ V := by
       apply Submodule.span_le.mpr
       rintro _ ⟨b,rfl⟩
       change (b : U.{u}) • (x + y) ∈ V
@@ -5314,25 +5314,25 @@ private theorem verma_categoryO (χ : H.{u} →ₗ[ℂ] ℂ) :
       ((Module.Finite.iff_fg.mp hx).sup (Module.Finite.iff_fg.mp hy))
     exact Module.Finite.of_injective (Submodule.inclusion hV) (Submodule.inclusion_injective _)
   | smul c x _ hx =>
-    change Module.Finite ℂ (borelOrbit H d M (c • x))
-    have he : borelOrbit H d M (c • x) ≤ borelOrbit H d M x := by
+    change Module.Finite ℂ (qd H d M (c • x))
+    have he : qd         H d M (c • x) ≤ qd         H d M x := by
       apply Submodule.span_le.mpr
       rintro _ ⟨b,rfl⟩
       change (b : U.{u}) • (algebraMap ℂ U.{u} c • x) ∈ _
       rw [← mul_smul, ← Algebra.commutes, mul_smul]
       exact Submodule.smul_mem _ c (Submodule.subset_span ⟨b,rfl⟩)
-    letI : Module.Finite ℂ (borelOrbit H d M x) := hx
+    letI : Module.Finite ℂ (qd H d M x) := hx
     exact Module.Finite.of_injective (Submodule.inclusion he) (Submodule.inclusion_injective _)
 
 open OMA.WeightModules
 open scoped DirectSum
 
-private def wedgeWeight (w : Word) : H.{u} →ₗ[ℂ] ℂ :=
-  (w.map fun x => rootWeight (toIdx x.1) (toIdx x.2)).sum
+private def qG (w : Word) : H.{u} →ₗ[ℂ] ℂ :=
+  (w.map fun x => zH (toIdx x.1) (toIdx x.2)).sum
 
 private theorem wedgeWeight_append (v w : Word) :
-    wedgeWeight (v ++ w) = wedgeWeight.{u} v + wedgeWeight w := by
-  simp [wedgeWeight, List.sum_append]
+    qG          (v ++ w) = qG.{u}          v + qG          w := by
+  simp [qG, List.sum_append]
 
 private def wordCoeff (w : Word) (i : ℕ) : ℤ := (w.map (diagShift i)).sum
 
@@ -5344,9 +5344,9 @@ private theorem weight_add (a b : Idx.{u} → ℂ) :
     (∑ i, a i * h.val.val i i) + ∑ i, b i * h.val.val i i
   simp [add_mul, Finset.sum_add_distrib]
 
-private theorem wordCoeff_single (x : Root) (hx : validRoot x) :
+private theorem wordCoeff_single (x : Root) (hx : qg x) :
     weight (fun i : Idx.{u} => (wordCoeff [x] i.down.val : ℂ)) =
-      rootWeight (toIdx x.1) (toIdx x.2) := by
+      zH         (toIdx x.1) (toIdx x.2) := by
   apply LinearMap.ext
   intro h
   have he (n : ℕ) (hn : n < 5) (i : Idx.{u}) :
@@ -5355,9 +5355,9 @@ private theorem wordCoeff_single (x : Root) (hx : validRoot x) :
     · intro e
       apply ULift.ext
       apply Fin.ext
-      exact (toIdx_val.{u} hn).trans e
+      exact (zB.{u} hn).trans e
     · intro e
-      exact (toIdx_val.{u} hn).symm.trans (congrArg (fun j : Idx.{u} => j.down.val) e)
+      exact (zB.{u} hn).symm.trans (congrArg (fun j : Idx.{u} => j.down.val) e)
   change ∑ i : Idx.{u}, ((wordCoeff [x] i.down.val : ℤ) : ℂ) * h.val.val i i =
     h.val.val (toIdx x.1) (toIdx x.1) - h.val.val (toIdx x.2) (toIdx x.2)
   simp only [wordCoeff, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
@@ -5365,8 +5365,8 @@ private theorem wordCoeff_single (x : Root) (hx : validRoot x) :
     Int.cast_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
-private theorem wedgeWeight_eq (w : Word) (hw : validWord w) :
-    wedgeWeight.{u} w = weight (fun i => (wordCoeff w i.down.val : ℂ)) := by
+private theorem wedgeWeight_eq (w : Word) (hw : zK w) :
+    qG.{u}          w = weight (fun i => (wordCoeff w i.down.val : ℂ)) := by
   induction w with
   | nil =>
     apply LinearMap.ext
@@ -5374,7 +5374,7 @@ private theorem wedgeWeight_eq (w : Word) (hw : validWord w) :
     change 0 = ∑ i : Idx.{u}, ((0 : ℤ) : ℂ) * h.val.val i i
     simp
   | cons p w ih =>
-    change rootWeight (toIdx p.1) (toIdx p.2) + wedgeWeight w =
+    change zH (toIdx p.1) (toIdx p.2) + qG w =
       weight (fun i => (wordCoeff (p::w) i.down.val : ℂ))
     rw [ih (fun r hr => hw r (List.mem_cons_of_mem _ hr)), ← wordCoeff_single p (hw p List.mem_cons_self), ← weight_add]
     congr 1
@@ -5382,67 +5382,67 @@ private theorem wedgeWeight_eq (w : Word) (hw : validWord w) :
     simp [wordCoeff, Int.cast_add]
 
 private theorem wedgeWeight_eval (w : Word)
-    (hw : ∀ x ∈ w, validRoot x ∧ x.1 < x.2) :
-    envelopingWeight (wedgeWeight.{u} w) (evalWord matrixValue w) := by
+    (hw : ∀ x ∈ w, qg x ∧ x.1 < x.2) :
+    qV               (qG.{u}          w) (qE       qB          w) := by
   induction w with
   | nil => exact envelopingWeight_one
   | cons p w ih =>
     have hp := hw p List.mem_cons_self
-    rw [evalWord_cons, matrixValue_offDiag p hp.1 (ne_of_lt hp.2)]
+    rw [zf, matrixValue_offDiag p hp.1 (ne_of_lt hp.2)]
     exact envelopingWeight_mul (matrixUnit_weight _ _ _)
       (ih (fun x hx => hw x (List.mem_cons_of_mem _ hx)))
 
-private theorem positiveRoots_spec (x : Root) (hx : x ∈ positiveRoots) :
-    validRoot x ∧ x.1 < x.2 := by
+private theorem zO (x : Root) (hx : x ∈ qN) :
+    qg        x ∧ x.1 < x.2 := by
   obtain ⟨i, hi, h⟩ := List.mem_flatMap.mp hx
   obtain ⟨j, hj, rfl⟩ := List.mem_map.mp h
   have hj' := List.mem_filter.mp hj
   exact ⟨⟨List.mem_range.mp hi, List.mem_range.mp hj'.1⟩, of_decide_eq_true hj'.2⟩
 
-private theorem spliceWedges_mem {w rs : Word} {k : ℕ} (hw : w ∈ spliceWedges rs k) :
+private theorem zv {w rs : Word} {k : ℕ} (hw : w ∈ qa rs k) :
     w.Sublist rs := by
   induction rs generalizing w k with
   | nil =>
-    have hw' : k = 0 ∧ w = [] := by simpa [spliceWedges] using hw
+    have hw' : k = 0 ∧ w = [] := by simpa [qa] using hw
     rw [hw'.2]
   | cons r rs ih =>
     by_cases hk : k = 0
-    · have h : w = [] := by simpa [spliceWedges, hk] using hw
+    · have h : w = [] := by simpa [qa, hk] using hw
       subst w
       exact List.nil_sublist _
-    · simp only [spliceWedges, if_neg hk, List.mem_append] at hw
+    · simp only [qa, if_neg hk, List.mem_append] at hw
       rcases hw with hw | hw
       · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hw
         exact (ih hv).cons₂ r
       · exact (ih hw).cons r
 
-private abbrev Wedge (k : ℕ) := ULift.{u} {w : Word // w ∈ spliceWedges positiveRoots k}
+private abbrev Wedge (k : ℕ) := ULift.{u} {w : Word // w ∈ qa qN k}
 
 private theorem concrete_ce_square_cell {k : ℕ} (hk : k = 2 ∨ k = 3 ∨ k = 4)
     (w : Wedge.{u} k) :
-    ceBoundary matrixValue.{u} (ceBoundary matrixValue (chainCell w.down.val 1)) = 0 := by
-  apply ceBoundary_square_cell matrixValue matrixValue_bracket
-  · exact fun x hx => (positiveRoots_spec x ((spliceWedges_mem w.down.property).subset hx)).1
+    ceBoundary qB.{u}          (ceBoundary qB          (chainCell w.down.val 1)) = 0 := by
+  apply ceBoundary_square_cell qB matrixValue_bracket
+  · exact fun x hx => (zO x ((zv w.down.property).subset hx)).1
   · exact checkSquare_of_mem hk w.down.property
 
 private theorem weightObj_bound (B : WithTop ℝ) (χ : H.{u} →ₗ[ℂ] ℂ) :
-    heightBound d.{u} B (weightObj d.{u} B χ) := by
+    qS          d.{u} B (weightObj d.{u} B χ) := by
   intro ξ x hx hξ
   let M := weightObj d.{u} B χ
-  let p : U.{u} →ₗ[U.{u}] M := (weightRelations d.{u} B χ).mkQ
-  have hs : LinearMap.range (p.restrictScalars ℂ) ≤ otherWeights M ξ := by
+  let p : U.{u} →ₗ[U.{u}] M := (zk d.{u} B χ).mkQ
+  have hs : LinearMap.range (p.restrictScalars ℂ) ≤ qv           M ξ := by
     rintro y ⟨a,rfl⟩
-    have ha : a ∈ Submodule.span ℂ {a : U.{u} | ∃ ψ : H.{u} →ₗ[ℂ] ℂ, envelopingWeight ψ a} := by
+    have ha : a ∈ Submodule.span ℂ {a : U.{u} | ∃ ψ : H.{u} →ₗ[ℂ] ℂ, qV               ψ a} := by
       rw [span_envelopingWeights]
       trivial
     induction ha using Submodule.span_induction with
     | mem a ha =>
       obtain ⟨ψ,hψ⟩ := ha
       by_cases he : χ + ψ = ξ
-      · have hr : a ∈ weightRelations d.{u} B χ :=
+      · have hr : a ∈ zk d.{u} B χ :=
           Submodule.subset_span (Or.inr ⟨ψ, hψ, he.symm ▸ hξ⟩)
         have hz : p a = 0 := (Submodule.Quotient.mk_eq_zero _).mpr hr
-        change p a ∈ otherWeights M ξ
+        change p a ∈ qv M ξ
         rw [hz]
         exact Submodule.zero_mem _
       · apply Submodule.mem_iSup_of_mem (χ + ψ)
@@ -5455,106 +5455,106 @@ private theorem weightObj_bound (B : WithTop ℝ) (χ : H.{u} →ₗ[ℂ] ℂ) :
     | zero => rw [map_zero]; exact Submodule.zero_mem _
     | add a b _ _ ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
     | smul c a _ ha => rw [map_smul]; exact Submodule.smul_mem _ c ha
-  have h : x ∈ LinearMap.range (p.restrictScalars ℂ) := (weightRelations d.{u} B χ).mkQ_surjective x
-  exact Submodule.disjoint_def.mp (weights_independent M ξ) x hx (hs h)
+  have h : x ∈ LinearMap.range (p.restrictScalars ℂ) := (zk d.{u} B χ).mkQ_surjective x
+  exact Submodule.disjoint_def.mp (zi M ξ) x hx (hs h)
 
 private abbrev wedgeTerm (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :=
-  weightObj d.{u} B (lam + wedgeWeight w.down.val)
+  weightObj d.{u} B (lam + qG w.down.val)
 
-private abbrev wedgeModule (B : WithTop ℝ) (k : ℕ) : ModuleCat U.{u} :=
+private abbrev qR (B : WithTop ℝ) (k : ℕ) : ModuleCat U.{u} :=
   ModuleCat.of _ (⨁ w : Wedge.{u} k, wedgeTerm.{u} B k w)
 
-private def wedgeGen (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) : wedgeModule.{u} B k :=
+private def qp (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) : qR.{u} B k :=
   DirectSum.lof U.{u} (Wedge.{u} k) (fun w => (wedgeTerm B k w : Type u)) w (weightGen d.{u} B _)
 
 private theorem wedgeGen_weight (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    wedgeGen.{u} B k w ∈ weightPart (wedgeModule B k) (lam + wedgeWeight w.down.val) :=
-  weight_map (M := wedgeTerm B k w) (N := wedgeModule B k) (DirectSum.lof U.{u} (Wedge.{u} k) (fun w => (wedgeTerm B k w : Type u)) w) _ _ (weightGen_mem _ _ _)
+    qp.{u} B k w ∈ qC (qR B k) (lam + qG w.down.val) :=
+  zX (M := wedgeTerm B k w) (N := qR B k) (DirectSum.lof U.{u} (Wedge.{u} k) (fun w => (wedgeTerm B k w : Type u)) w) _ _ (weightGen_mem _ _ _)
 
 private theorem wedgeModule_bound (B : WithTop ℝ) (k : ℕ) :
-    heightBound d.{u} B (wedgeModule.{u} B k) := by
+    qS          d.{u} B (qR.{u}          B k) := by
   classical
   intro ξ x hx hξ
   apply DFinsupp.ext
   intro w
-  let π : wedgeModule.{u} B k →ₗ[U.{u}] wedgeTerm.{u} B k w :=
+  let π : qR.{u} B k →ₗ[U.{u}] wedgeTerm.{u} B k w :=
     DirectSum.component U.{u} (Wedge.{u} k) (fun w => (wedgeTerm B k w : Type u)) w
-  exact weightObj_bound B _ ξ (π x) (weight_map π ξ x hx) hξ
+  exact weightObj_bound B _ ξ (π x) (zX π ξ x hx) hξ
 
 private theorem wedgeModule_projective (B : WithTop ℝ) (k : ℕ) :
-    RelativeProjective (fun M : ModuleCat U.{u} => InCategoryO H.{u} d.{u} M ∧ heightBound d.{u} B M)
-      (wedgeModule.{u} B k) := by
+    qD (fun M : ModuleCat U.{u} => InCategoryO H.{u} d.{u} M ∧ qS d.{u} B M)
+      (qR.{u}          B k) := by
   exact relativeProjective_directSum (P := fun M : ModuleCat U.{u} =>
-    InCategoryO H.{u} d.{u} M ∧ heightBound d.{u} B M) (wedgeTerm.{u} B k) (by
+    InCategoryO H.{u} d.{u} M ∧ qS          d.{u} B M) (wedgeTerm.{u} B k) (by
     intro w M N f hM g hg
     exact weightObj_projective _ f hM.1 hM.2 g hg)
 
 private def checkWeightedTerm (k : ℕ) (w : Word) : Bool :=
-  (chainTerms w).all fun (_,a,v) =>
-    (a.all fun x => positiveRoots.contains x) &&
-    (spliceWedges positiveRoots (k-1)).contains v &&
+  (zY w).all fun (_,a,v) =>
+    (a.all fun x => qN.contains x) &&
+    (qa qN (k-1)).contains v &&
     (List.range 5).all fun i => wordCoeff (a ++ v) i == wordCoeff w i
 
 set_option maxRecDepth 15000 in
 set_option maxHeartbeats 8000000 in
 private theorem checkWeightedTerm_all {k : ℕ} (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
-    (spliceWedges positiveRoots k).all (checkWeightedTerm k) = true := by
+    (qa           qN            k).all (checkWeightedTerm k) = true := by
   rcases hk with rfl | rfl | rfl | rfl
   · cbv
   · cbv
   · cbv
-  · apply all_of_split _ _ 35
+  · apply zS _ _ 35
     · cbv
-    apply all_of_split _ _ 35
+    apply zS _ _ 35
     · cbv
-    apply all_of_split _ _ 35
+    apply zS _ _ 35
     · cbv
-    apply all_of_split _ _ 35
+    apply zS _ _ 35
     · cbv
-    apply all_of_split _ _ 35
+    apply zS _ _ 35
     · cbv
     cbv
 
 private theorem weightedTerm_spec {k : ℕ} (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4)
-    (w : Wedge.{u} k) {c : ℤ} {a v : Word} (ht : (c,a,v) ∈ chainTerms w.down.val) :
-    (∀ x ∈ a, validRoot x ∧ x.1 < x.2) ∧
-    v ∈ spliceWedges positiveRoots (k-1) ∧
-    wedgeWeight.{u} (a ++ v) = wedgeWeight w.down.val := by
+    (w : Wedge.{u} k) {c : ℤ} {a v : Word} (ht : (c,a,v) ∈ zY w.down.val) :
+    (∀ x ∈ a, qg x ∧ x.1 < x.2) ∧
+    v ∈ qa qN (k-1) ∧
+    qG.{u}          (a ++ v) = qG          w.down.val := by
   have h := List.all_eq_true.mp (checkWeightedTerm_all hk) _ w.down.property
   simp only [checkWeightedTerm] at h
   have ht' := List.all_eq_true.mp h _ ht
   simp only [Bool.and_eq_true, List.contains_iff_mem, List.all_eq_true, beq_iff_eq,
     List.mem_range] at ht'
   obtain ⟨⟨ha,hv⟩,he⟩ := ht'
-  have ha' := fun x hx => positiveRoots_spec x (ha x hx)
+  have ha' := fun x hx => zO x (ha x hx)
   refine ⟨ha', hv, ?_⟩
   rw [wedgeWeight_eq, wedgeWeight_eq]
   · congr 1
     funext i
     rw [he _ i.down.isLt]
-  · exact fun x hx => (positiveRoots_spec x ((spliceWedges_mem w.down.property).subset hx)).1
+  · exact fun x hx => (zO x ((zv w.down.property).subset hx)).1
   · intro x hx
     rcases List.mem_append.mp hx with hx | hx
     · exact (ha' x hx).1
-    · exact (positiveRoots_spec x ((spliceWedges_mem hv).subset hx)).1
+    · exact (zO x ((zv hv).subset hx)).1
 
-private def wedgeCell (B : WithTop ℝ) (k : ℕ) (w : Word) : wedgeModule.{u} B k :=
-  if h : w ∈ spliceWedges positiveRoots k then wedgeGen B k ⟨⟨w,h⟩⟩ else 0
+private def wedgeCell (B : WithTop ℝ) (k : ℕ) (w : Word) : qR.{u} B k :=
+  if h : w ∈ qa qN k then qp B k ⟨⟨w,h⟩⟩ else 0
 
 private theorem wedgeCell_gen (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    wedgeCell.{u} B k w.down.val = wedgeGen B k w := by
+    wedgeCell.{u} B k w.down.val = qp       B k w := by
   rw [wedgeCell, dif_pos w.down.property]
 
-private def collapseWedge (B : WithTop ℝ) (k : ℕ) : (Word →₀ U.{u}) →ₗ[U.{u}] wedgeModule.{u} B k :=
+private def collapseWedge (B : WithTop ℝ) (k : ℕ) : (Word →₀ U.{u}) →ₗ[U.{u}] qR.{u} B k :=
   Finsupp.linearCombination U.{u} (wedgeCell B k)
 
 private theorem collapseWedge_single (B : WithTop ℝ) (k : ℕ) (w : Word) (a : U.{u}) :
     collapseWedge B k (chainCell w a) = a • wedgeCell B k w :=
   Finsupp.linearCombination_single _ _ _
 
-private theorem collapseWedge_terms (B : WithTop ℝ) (k : ℕ) (ts : List ChainTerm) :
-    collapseWedge.{u} B k (evalChain matrixValue ts) =
-      (ts.map fun (c,a,w) => (c • evalWord matrixValue a : U.{u}) • wedgeCell B k w).sum := by
+private theorem collapseWedge_terms (B : WithTop ℝ) (k : ℕ) (ts : List qs) :
+    collapseWedge.{u} B k (evalChain qB ts) =
+      (ts.map fun (c,a,w) => (c • qE       qB          a : U.{u}) • wedgeCell B k w).sum := by
   induction ts with
   | nil => simp [evalChain]
   | cons t ts ih =>
@@ -5564,48 +5564,48 @@ private theorem collapseWedge_terms (B : WithTop ℝ) (k : ℕ) (ts : List Chain
 
 private theorem wedgeImage_weight (B : WithTop ℝ) {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (w : Wedge.{u} k) :
-    collapseWedge B (k-1) (evalChain matrixValue (chainTerms w.down.val)) ∈
-      weightPart (wedgeModule.{u} B (k-1)) (lam + wedgeWeight w.down.val) := by
+    collapseWedge B (k-1) (evalChain qB (zY w.down.val)) ∈
+      qC         (qR.{u}          B (k-1)) (lam + qG          w.down.val) := by
   rw [collapseWedge_terms]
   apply list_sum_mem
   intro x hx
   obtain ⟨⟨c,a,v⟩,ht,rfl⟩ := List.mem_map.mp hx
   obtain ⟨ha,hv,he⟩ := weightedTerm_spec hk w ht
   let v' : Wedge.{u} (k-1) := ⟨⟨v,hv⟩⟩
-  change (c • evalWord matrixValue a) • wedgeCell B (k-1) v ∈ _
+  change (c • qE qB a) • wedgeCell B (k-1) v ∈ _
   rw [show v = v'.down.val from rfl, wedgeCell_gen, smul_assoc]
   have h := act_weight (wedgeGen_weight B (k-1) v') (wedgeWeight_eval a ha)
-  have hχ : lam.{u} + wedgeWeight v + wedgeWeight a = lam + wedgeWeight w.down.val := by
+  have hχ : lam.{u} + qG          v + qG          a = lam + qG          w.down.val := by
     rw [← he, wedgeWeight_append]
     abel
   rw [show v'.down.val = v from rfl, hχ] at h
   rw [← Int.cast_smul_eq_zsmul ℂ]
-  exact (weightPart _ _).smul_mem _ h
+  exact (qC _ _).smul_mem _ h
 
-private def wedgeBoundary (B : WithTop ℝ) {k : ℕ}
+private def qU (B : WithTop ℝ) {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
-    wedgeModule.{u} B k →ₗ[U.{u}] wedgeModule.{u} B (k-1) :=
-  DirectSum.toModule U.{u} (Wedge.{u} k) (wedgeModule.{u} B (k-1)) fun w =>
+    qR.{u} B k →ₗ[U.{u}] qR.{u} B (k-1) :=
+  DirectSum.toModule U.{u} (Wedge.{u} k) (qR.{u} B (k-1)) fun w =>
     weightHom (wedgeModule_bound B (k-1)) _ (wedgeImage_weight B hk w)
 
 private theorem wedgeBoundary_gen (B : WithTop ℝ) {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (w : Wedge.{u} k) :
-    wedgeBoundary B hk (wedgeGen B k w) =
-      collapseWedge B (k-1) (evalChain matrixValue (chainTerms w.down.val)) := by
-  rw [wedgeBoundary, wedgeGen, DirectSum.toModule_lof, weightHom_gen]
+    qU B hk (qp B k w) =
+      collapseWedge B (k-1) (evalChain qB          (zY         w.down.val)) := by
+  rw [qU, qp, DirectSum.toModule_lof, weightHom_gen]
 
 private theorem wedgeLinear_ext (B : WithTop ℝ) (k : ℕ) {Y : ModuleCat U.{u}}
-    {f g : wedgeModule.{u} B k →ₗ[U.{u}] Y}
-    (h : ∀ w, f (wedgeGen B k w) = g (wedgeGen B k w)) : f = g := by
+    {f g : qR.{u} B k →ₗ[U.{u}] Y}
+    (h : ∀ w, f (qp       B k w) = g (qp       B k w)) : f = g := by
   apply DirectSum.linearMap_ext
   intro w
   exact weightHom_ext (h w)
 
 private theorem wedgeBoundary_terms (B : WithTop ℝ) {k : ℕ}
-    (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (ts : List ChainTerm)
-    (ht : ∀ t ∈ ts, t.2.2 ∈ spliceWedges positiveRoots k) :
-    wedgeBoundary B hk (collapseWedge.{u} B k (evalChain matrixValue ts)) =
-      collapseWedge B (k-1) (ceBoundary matrixValue (evalChain matrixValue ts)) := by
+    (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (ts : List qs)
+    (ht : ∀ t ∈ ts, t.2.2 ∈ qa qN k) :
+    qU B hk (collapseWedge.{u} B k (evalChain qB ts)) =
+      collapseWedge B (k-1) (ceBoundary qB          (evalChain qB          ts)) := by
   induction ts with
   | nil => simp [evalChain]
   | cons t ts ih =>
@@ -5621,10 +5621,10 @@ private theorem wedgeBoundary_square (B : WithTop ℝ) {k : ℕ}
     (hk : k = 2 ∨ k = 3 ∨ k = 4)
     (h₁ : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4)
     (h₂ : k-1 = 1 ∨ k-1 = 2 ∨ k-1 = 3 ∨ k-1 = 4) :
-    (wedgeBoundary.{u} B h₂).comp (wedgeBoundary B h₁) = 0 := by
+    (qU.{u}            B h₂).comp (qU            B h₁) = 0 := by
   apply wedgeLinear_ext
   intro w
-  change wedgeBoundary B h₂ (wedgeBoundary B h₁ (wedgeGen B k w)) = _
+  change qU B h₂ (qU B h₁ (qp B k w)) = _
   rw [wedgeBoundary_gen, wedgeBoundary_terms]
   · have h := concrete_ce_square_cell hk w
     rw [ceBoundary_single, one_smul] at h
@@ -5633,92 +5633,92 @@ private theorem wedgeBoundary_square (B : WithTop ℝ) {k : ℕ}
     exact (weightedTerm_spec h₁ w ht).2.1
 
 private def wedgeAug (B : WithTop ℝ)
-    (hB : heightBound d.{u} B (vermaObj d.{u} lam)) :
-    wedgeModule.{u} B 0 →ₗ[U.{u}] vermaObj d.{u} lam :=
-  DirectSum.toModule U.{u} (Wedge.{u} 0) (vermaObj d.{u} lam) fun w =>
-    weightHom hB (vermaGen d.{u} lam) (by
+    (hB : qS d.{u} B (qI d.{u} lam)) :
+    qR.{u} B 0 →ₗ[U.{u}] qI d.{u} lam :=
+  DirectSum.toModule U.{u} (Wedge.{u} 0) (qI d.{u} lam) fun w =>
+    weightHom hB (qZ       d.{u} lam) (by
       have h : w.down.val = [] := by
         have hw := w.down.property
         change w.down.val ∈ [[]] at hw
         exact List.mem_singleton.mp hw
-      rw [h, show wedgeWeight.{u} [] = 0 from rfl, add_zero]
+      rw [h, show qG.{u} [] = 0 from rfl, add_zero]
       exact vermaGen_weight d.{u} lam)
 
 private theorem wedgeAug_gen (B : WithTop ℝ)
-    (hB : heightBound d.{u} B (vermaObj d.{u} lam)) (w : Wedge.{u} 0) :
-    wedgeAug B hB (wedgeGen B 0 w) = vermaGen d.{u} lam := by
-  rw [wedgeAug, wedgeGen, DirectSum.toModule_lof, weightHom_gen]
+    (hB : qS d.{u} B (qI d.{u} lam)) (w : Wedge.{u} 0) :
+    wedgeAug B hB (qp       B 0 w) = qZ       d.{u} lam := by
+  rw [wedgeAug, qp, DirectSum.toModule_lof, weightHom_gen]
 
 private theorem wedgeAug_surjective (B : WithTop ℝ)
-    (hB : heightBound d.{u} B (vermaObj d.{u} lam)) :
+    (hB : qS d.{u} B (qI d.{u} lam)) :
     Function.Surjective (wedgeAug B hB) := by
   intro x
   obtain ⟨a,rfl⟩ := vermaGen_cyclic d.{u} lam x
-  refine ⟨a • wedgeGen B 0 ⟨⟨[], by decide⟩⟩, ?_⟩
+  refine ⟨a • qp       B 0 ⟨⟨[], by decide⟩⟩, ?_⟩
   rw [map_smul, wedgeAug_gen]
 
 private def wedgeCochainEquiv (B : WithTop ℝ) (k : ℕ) (Y : ModuleCat U.{u})
-    (hY : heightBound d.{u} B Y) :
-    (wedgeModule.{u} B k →ₗ[U.{u}] Y) ≃
-      ((w : Wedge.{u} k) → weightPart Y (lam + wedgeWeight w.down.val)) where
-  toFun f w := ⟨f (wedgeGen B k w), weight_map f _ _ (wedgeGen_weight B k w)⟩
+    (hY : qS d.{u} B Y) :
+    (qR.{u} B k →ₗ[U.{u}] Y) ≃
+      ((w : Wedge.{u} k) → qC Y (lam + qG w.down.val)) where
+  toFun f w := ⟨f (qp B k w), zX f _ _ (wedgeGen_weight B k w)⟩
   invFun v := DirectSum.toModule U.{u} (Wedge.{u} k) Y fun w =>
     weightHom hY (v w).val (v w).property
   left_inv f := by
     apply wedgeLinear_ext
     intro w
     change (DirectSum.toModule U.{u} (Wedge.{u} k) Y (fun w' =>
-      weightHom hY (f (wedgeGen B k w')) (weight_map f _ _ (wedgeGen_weight B k w'))))
+      weightHom hY (f (qp B k w')) (zX f _ _ (wedgeGen_weight B k w'))))
       (DirectSum.lof U.{u} (Wedge.{u} k) (fun w' => (wedgeTerm B k w' : Type u)) w
-        (weightGen d.{u} B _)) = f (wedgeGen B k w)
+        (weightGen d.{u} B _)) = f (qp B k w)
     rw [DirectSum.toModule_lof, weightHom_gen]
   right_inv v := by
     funext w
     apply Subtype.ext
     change (DirectSum.toModule U.{u} (Wedge.{u} k) Y (fun w' =>
-      weightHom hY (v w').val (v w').property)) (wedgeGen B k w) = (v w).val
-    rw [wedgeGen, DirectSum.toModule_lof, weightHom_gen]
+      weightHom hY (v w').val (v w').property)) (qp B k w) = (v w).val
+    rw [qp, DirectSum.toModule_lof, weightHom_gen]
 
-private theorem heightBound_mono {B C : WithTop ℝ} (hBC : B ≤ C) {Y : ModuleCat U.{u}}
-    (hY : heightBound d.{u} B Y) : heightBound d.{u} C Y :=
+private theorem za {B C : WithTop ℝ} (hBC : B ≤ C) {Y : ModuleCat U.{u}}
+    (hY : qS d.{u} B Y) : qS d.{u} C Y :=
   fun ξ x hx h => hY ξ x hx (lt_of_le_of_lt hBC h)
 
-private def wedgeCompare {B C : WithTop ℝ} (hBC : B ≤ C) (k : ℕ) :
-    wedgeModule.{u} C k →ₗ[U.{u}] wedgeModule.{u} B k :=
-  (wedgeCochainEquiv C k (wedgeModule B k) (heightBound_mono hBC (wedgeModule_bound B k))).symm
-    (fun w => ⟨wedgeGen B k w, wedgeGen_weight B k w⟩)
+private def qu {B C : WithTop ℝ} (hBC : B ≤ C) (k : ℕ) :
+    qR.{u} C k →ₗ[U.{u}] qR.{u} B k :=
+  (wedgeCochainEquiv C k (qR B k) (za hBC (wedgeModule_bound B k))).symm
+    (fun w => ⟨qp B k w, wedgeGen_weight B k w⟩)
 
 private theorem wedgeCompare_gen {B C : WithTop ℝ} (hBC : B ≤ C) (k : ℕ) (w : Wedge.{u} k) :
-    wedgeCompare hBC k (wedgeGen C k w) = wedgeGen B k w := by
-  have h := congrFun ((wedgeCochainEquiv C k (wedgeModule B k)
-    (heightBound_mono hBC (wedgeModule_bound B k))).apply_symm_apply
-      (fun v => ⟨wedgeGen B k v, wedgeGen_weight B k v⟩)) w
+    qu           hBC k (qp       C k w) = qp       B k w := by
+  have h := congrFun ((wedgeCochainEquiv C k (qR B k)
+    (za hBC (wedgeModule_bound B k))).apply_symm_apply
+      (fun v => ⟨qp B k v, wedgeGen_weight B k v⟩)) w
   exact congrArg Subtype.val h
 
 private theorem wedgeCompare_cell {B C : WithTop ℝ} (hBC : B ≤ C) (k : ℕ) (w : Word) :
-    wedgeCompare.{u} hBC k (wedgeCell C k w) = wedgeCell B k w := by
+    qu.{u}           hBC k (wedgeCell C k w) = wedgeCell B k w := by
   classical
-  by_cases h : w ∈ spliceWedges positiveRoots k
+  by_cases h : w ∈ qa qN k
   · let v : Wedge.{u} k := ⟨⟨w,h⟩⟩
-    change wedgeCompare hBC k (wedgeCell C k v.down.val) = wedgeCell B k v.down.val
+    change qu hBC k (wedgeCell C k v.down.val) = wedgeCell B k v.down.val
     rw [wedgeCell_gen, wedgeCompare_gen, wedgeCell_gen]
   · rw [wedgeCell, wedgeCell, dif_neg h, dif_neg h, map_zero]
 
 private theorem wedgeCompare_boundary {B C : WithTop ℝ} (hBC : B ≤ C) {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
-    (wedgeCompare.{u} hBC (k-1)).comp (wedgeBoundary C hk) =
-      (wedgeBoundary B hk).comp (wedgeCompare hBC k) := by
+    (qu.{u} hBC (k-1)).comp (qU C hk) =
+      (qU            B hk).comp (qu           hBC k) := by
   apply wedgeLinear_ext
   intro w
-  change wedgeCompare hBC (k-1) (wedgeBoundary C hk (wedgeGen C k w)) =
-    wedgeBoundary B hk (wedgeCompare hBC k (wedgeGen C k w))
+  change qu hBC (k-1) (qU C hk (qp C k w)) =
+    qU B hk (qu hBC k (qp C k w))
   rw [wedgeCompare_gen hBC k w, wedgeBoundary_gen, wedgeBoundary_gen]
-  have he (ts : List ChainTerm) :
-      wedgeCompare hBC (k-1) (collapseWedge C (k-1) (evalChain matrixValue ts)) =
-        collapseWedge B (k-1) (evalChain matrixValue ts) := by
+  have he (ts : List qs) :
+      qu hBC (k-1) (collapseWedge C (k-1) (evalChain qB ts)) =
+        collapseWedge B (k-1) (evalChain qB          ts) := by
     induction ts with
     | nil =>
-      change wedgeCompare hBC (k-1) (collapseWedge C (k-1) 0) = collapseWedge B (k-1) 0
+      change qu hBC (k-1) (collapseWedge C (k-1) 0) = collapseWedge B (k-1) 0
       rw [LinearMap.map_zero, LinearMap.map_zero, LinearMap.map_zero]
     | cons t ts ih =>
       obtain ⟨c,a,v⟩ := t
@@ -5727,40 +5727,40 @@ private theorem wedgeCompare_boundary {B C : WithTop ℝ} (hBC : B ≤ C) {k : �
   exact he _
 
 private theorem wedgeCompare_aug {B C : WithTop ℝ} (hBC : B ≤ C)
-    (hB : heightBound d.{u} B (vermaObj d lam)) :
-    (wedgeAug B hB).comp (wedgeCompare hBC 0) =
-      wedgeAug C (heightBound_mono hBC hB) := by
+    (hB : qS d.{u} B (qI d lam)) :
+    (wedgeAug B hB).comp (qu hBC 0) =
+      wedgeAug C (za               hBC hB) := by
   apply wedgeLinear_ext
   intro w
-  change wedgeAug B hB (wedgeCompare hBC 0 (wedgeGen C 0 w)) =
-    wedgeAug C (heightBound_mono hBC hB) (wedgeGen C 0 w)
+  change wedgeAug B hB (qu hBC 0 (qp C 0 w)) =
+    wedgeAug C (za hBC hB) (qp C 0 w)
   rw [wedgeCompare_gen hBC 0 w, wedgeAug_gen, wedgeAug_gen]
 
 private theorem wedgeCompare_cochains {B C : WithTop ℝ} (hBC : B ≤ C) (k : ℕ) {Y : ModuleCat U.{u}}
-    (hY : heightBound d.{u} B Y) :
-    Function.Bijective (fun f : wedgeModule B k →ₗ[U.{u}] Y => f.comp (wedgeCompare hBC k)) := by
+    (hY : qS d.{u} B Y) :
+    Function.Bijective (fun f : qR          B k →ₗ[U.{u}] Y => f.comp (qu           hBC k)) := by
   constructor
   · intro f g h
     apply wedgeLinear_ext
     intro w
-    have he := DFunLike.congr_fun h (wedgeGen C k w)
-    change f (wedgeCompare hBC k (wedgeGen C k w)) =
-      g (wedgeCompare hBC k (wedgeGen C k w)) at he
+    have he := DFunLike.congr_fun h (qp C k w)
+    change f (qu hBC k (qp C k w)) =
+      g (qu hBC k (qp C k w)) at he
     rw [wedgeCompare_gen hBC k w] at he
     exact he
   · intro f
-    let v := wedgeCochainEquiv C k Y (heightBound_mono hBC hY) f
+    let v := wedgeCochainEquiv C k Y (za hBC hY) f
     let g := (wedgeCochainEquiv B k Y hY).symm v
     refine ⟨g, wedgeLinear_ext C k (fun w => ?_)⟩
-    change g (wedgeCompare hBC k (wedgeGen C k w)) = f (wedgeGen C k w)
+    change g (qu hBC k (qp C k w)) = f (qp C k w)
     rw [wedgeCompare_gen]
     exact congrArg Subtype.val (congrFun ((wedgeCochainEquiv B k Y hY).apply_symm_apply v) w)
 
-private def strictUpper (p : UpperCoord.{u}) : Bool :=
+private def qy (p : qQ.{u}) : Bool :=
   decide (p.val.val.1.down.val < p.val.val.2.down.val)
 
-private def upperKey (p : UpperCoord.{u}) : ℕ :=
-  (if strictUpper p then 0 else 25) + 5 * p.val.val.1.down.val + p.val.val.2.down.val
+private def upperKey (p : qQ.{u}) : ℕ :=
+  (if qy p then 0 else 25) + 5 * p.val.val.1.down.val + p.val.val.2.down.val
 
 private theorem upperKey_inj : Function.Injective upperKey.{u} := by
   intro a b h
@@ -5777,46 +5777,46 @@ private theorem upperKey_inj : Function.Injective upperKey.{u} := by
 
 section
 
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 
-private theorem strictUpper_initial (a b : UpperCoord.{u}) (hab : a ≤ b)
-    (hb : strictUpper b = true) : strictUpper a = true := by
+private theorem strictUpper_initial (a b : qQ.{u}) (hab : a ≤ b)
+    (hb : qy          b = true) : qy          a = true := by
   change upperKey a ≤ upperKey b at hab
   by_contra ha
-  have ha' : strictUpper a = false := Bool.eq_false_iff.mpr ha
+  have ha' : qy a = false := Bool.eq_false_iff.mpr ha
   have h₁ := b.val.val.1.down.isLt
   have h₂ := b.val.val.2.down.isLt
   simp only [upperKey, ha', hb, Bool.false_eq_true, if_false, if_true] at hab
   omega
 
-private abbrev CartanCoord := OMA.PBW.High (strictUpper : UpperCoord.{u} → Bool)
-private abbrev NilCoord := OMA.PBW.Low (strictUpper : UpperCoord.{u} → Bool)
+private abbrev CartanCoord := OMA.PBW.High (qy : qQ.{u} → Bool)
+private abbrev qH := OMA.PBW.Low (qy : qQ.{u} → Bool)
 
 private theorem cartanCoord_eq (p : CartanCoord.{u}) :
     p.val.val.val.1 = p.val.val.val.2 := by
   have hp := p.property
   have hq := p.val.property
-  simp only [strictUpper, decide_eq_false_iff_not] at hp
-  simp only [lowCoord, decide_eq_false_iff_not] at hq
+  simp only [qy, decide_eq_false_iff_not] at hp
+  simp only [zb, decide_eq_false_iff_not] at hq
   exact ULift.ext _ _ (Fin.ext (by omega))
 
 private def cartanBasisVector (p : CartanCoord.{u}) : H.{u} :=
-  ⟨(borelBasis p.val).val, by
+  ⟨(qi         p.val).val, by
     rw [borelBasis_val]
     exact matrixBasis_diag_mem p.val.val (cartanCoord_eq p)⟩
 
 private def cartanCoordinates : H.{u} →ₗ[ℂ] (CartanCoord.{u} → ℂ) where
-  toFun h p := borelCoordinates (cartanInBorel h) p.val
+  toFun h p := borelCoordinates (zU h) p.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 private theorem cartanCoordinates_inj : Function.Injective cartanCoordinates.{u} := by
   intro a b e
-  have he : cartanInBorel a = cartanInBorel b := by
+  have he : zU            a = zU            b := by
     apply borelCoordinates_inj
     funext p
-    cases hp : strictUpper p with
+    cases hp : qy p with
     | true =>
       have hi : p.val.val.1.down.val < p.val.val.2.down.val := of_decide_eq_true hp
       have hn : p.val.val.1 ≠ p.val.val.2 :=
@@ -5828,7 +5828,7 @@ private theorem cartanCoordinates_inj : Function.Injective cartanCoordinates.{u}
 
 private theorem cartanCoordinates_basis (p q : CartanCoord.{u}) :
     cartanCoordinates (cartanBasisVector p) q = if p = q then 1 else 0 := by
-  change (borelBasis p.val).val.val q.val.val.val.1 q.val.val.val.2 = _
+  change (qi p.val).val.val q.val.val.val.1 q.val.val.val.2 = _
   rw [borelBasis_val, basis_coordinate]
   simp [Subtype.ext_iff, eq_comm]
 
@@ -5859,7 +5859,7 @@ private theorem cartanBasis_apply (p : CartanCoord.{u}) :
   simp [eq_comm]
 
 private def cartanBorelLie : H.{u} →ₗ⁅ℂ⁆ borel.{u} where
-  toFun := cartanInBorel
+  toFun := zU
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   map_lie' := by intro a b; rfl
@@ -5868,17 +5868,17 @@ private abbrev UH := UniversalEnvelopingAlgebra ℂ H.{u}
 
 local instance : LieRing UB.{u} := LieRing.ofAssociativeRing
 
-private def includeCartan : UH.{u} →ₐ[ℂ] UB.{u} :=
+private def qb : UH.{u} →ₐ[ℂ] UB.{u} :=
   UniversalEnvelopingAlgebra.lift ℂ
     ((UniversalEnvelopingAlgebra.ι ℂ).comp cartanBorelLie)
 
 private theorem includeCartan_ι (h : H.{u}) :
-    includeCartan (UniversalEnvelopingAlgebra.ι ℂ h) =
-      UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h) :=
+    qb (UniversalEnvelopingAlgebra.ι ℂ h) =
+      UniversalEnvelopingAlgebra.ι ℂ (zU h) :=
   UniversalEnvelopingAlgebra.lift_ι_apply _ _ _
 
 private theorem includeCartan_word (w : List CartanCoord.{u}) :
-    includeCartan (OMA.PBW.word cartanBasis w) = OMA.PBW.word borelBasis (w.map Subtype.val) := by
+    qb            (OMA.PBW.word cartanBasis w) = OMA.PBW.word qi         (w.map Subtype.val) := by
   induction w with
   | nil => exact map_one _
   | cons p w ih =>
@@ -5894,9 +5894,9 @@ private def cartanEnvelopingBasis :
     (Subtype.val_injective.comp Subtype.val_injective)
 
 private def upperEnvelopingBasis :
-    Module.Basis (OMA.PBW.Sorted UpperCoord.{u}) ℂ UB.{u} := by
+    Module.Basis (OMA.PBW.Sorted qQ.{u}        ) ℂ UB.{u} := by
   letI : LieRing (Matrix Idx.{u} Idx.{u} ℂ) := LieRing.ofAssociativeRing
-  exact OMA.PBW.orderedBasis borelBasis
+  exact OMA.PBW.orderedBasis qi
     ((LieAlgebra.SpecialLinear.sl Idx ℂ).incl.comp borel.incl)
     (Subtype.val_injective.comp Subtype.val_injective)
 
@@ -5904,28 +5904,28 @@ private theorem cartanEnvelopingBasis_apply (w : OMA.PBW.Sorted CartanCoord.{u})
     cartanEnvelopingBasis w = OMA.PBW.word cartanBasis w.val :=
   OMA.PBW.orderedBasis_apply _ _ _ _
 
-private theorem upperEnvelopingBasis_apply (w : OMA.PBW.Sorted UpperCoord.{u}) :
-    upperEnvelopingBasis w = OMA.PBW.word borelBasis w.val :=
+private theorem upperEnvelopingBasis_apply (w : OMA.PBW.Sorted qQ.{u}) :
+    upperEnvelopingBasis w = OMA.PBW.word qi w.val :=
   OMA.PBW.orderedBasis_apply _ _ _ _
 
-private abbrev NilWord := OMA.PBW.Sorted NilCoord.{u}
+private abbrev NilWord := OMA.PBW.Sorted qH.{u}
 
-private def upperValue (w : NilWord.{u}) : UB.{u} :=
-  OMA.PBW.word borelBasis (w.val.map Subtype.val)
+private def qw (w : NilWord.{u}) : UB.{u} :=
+  OMA.PBW.word qi (w.val.map Subtype.val)
 
 private def borelSplitEquiv : (NilWord.{u} →₀ UH.{u}) ≃ₗ[ℂ] UB.{u} :=
   (Finsupp.mapRange.linearEquiv cartanEnvelopingBasis.repr).trans
     ((Finsupp.curryLinearEquiv ℂ).symm.trans
-    ((Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit strictUpper strictUpper_initial).symm).trans
+    ((Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit qy strictUpper_initial).symm).trans
     upperEnvelopingBasis.repr.symm))
 
 private theorem borelSplitEquiv_basis (l : NilWord.{u}) (r : OMA.PBW.Sorted CartanCoord.{u}) :
     borelSplitEquiv (Finsupp.single l (cartanEnvelopingBasis r)) =
-      upperValue l * includeCartan (cartanEnvelopingBasis r) := by
-  rw [cartanEnvelopingBasis_apply r, includeCartan_word, upperValue,
+      qw         l * qb            (cartanEnvelopingBasis r) := by
+  rw [cartanEnvelopingBasis_apply r, includeCartan_word, qw,
     ← OMA.PBW.word_append, ← cartanEnvelopingBasis_apply r]
   change upperEnvelopingBasis.repr.symm
-    (Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit strictUpper strictUpper_initial).symm
+    (Finsupp.domLCongr (R := ℂ) (OMA.PBW.sortedSplit qy strictUpper_initial).symm
       ((Finsupp.curryLinearEquiv ℂ).symm
         (Finsupp.mapRange.linearEquiv cartanEnvelopingBasis.repr
           (Finsupp.single l (cartanEnvelopingBasis r))))) = _
@@ -5940,115 +5940,115 @@ private theorem borelSplitEquiv_basis (l : NilWord.{u}) (r : OMA.PBW.Sorted Cart
   exact upperEnvelopingBasis_apply _
 
 private theorem borelSplitEquiv_single (l : NilWord.{u}) (b : UH.{u}) :
-    borelSplitEquiv (Finsupp.single l b) = upperValue l * includeCartan b := by
+    borelSplitEquiv (Finsupp.single l b) = qw         l * qb            b := by
   let f : UH.{u} →ₗ[ℂ] UB.{u} := borelSplitEquiv.toLinearMap.comp (Finsupp.lsingle l)
-  let g : UH.{u} →ₗ[ℂ] UB.{u} := (LinearMap.mulLeft ℂ (upperValue l)).comp includeCartan.toLinearMap
+  let g : UH.{u} →ₗ[ℂ] UB.{u} := (LinearMap.mulLeft ℂ (qw l)).comp qb.toLinearMap
   exact DFunLike.congr_fun (show f = g from cartanEnvelopingBasis.ext (borelSplitEquiv_basis l)) b
 
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UH.{u} (CharLine χ) :=
-  Module.compHom (CharLine χ) includeCartan.toRingHom
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UH.{u} (CharLine χ) :=
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UH.{u} (qm χ) :=
+  Module.compHom (qm χ) qb.toRingHom
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UH.{u} (qm χ) :=
   ⟨fun c a z => by
-    change (includeCartan (c • a)) • z = c • ((includeCartan a) • z)
+    change (qb (c • a)) • z = c • ((qb a) • z)
     rw [map_smul, smul_assoc]⟩
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UH.{u} (CharLine χ) :=
-  ⟨fun c a z => smul_comm c (includeCartan a) z⟩
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UH.{u} (qm χ) :=
+  ⟨fun c a z => smul_comm c (qb a) z⟩
 
-private abbrev IndCartan (χ : H.{u} →ₗ[ℂ] ℂ) := Ind includeCartan.{u} (CharLine χ)
+private abbrev IndCartan (χ : H.{u} →ₗ[ℂ] ℂ) := Ind qb.{u} (qm χ)
 
-private def cartanGen (χ : H.{u} →ₗ[ℂ] ℂ) : IndCartan χ :=
-  join includeCartan (CharLine χ) 1 (show CharLine χ from (1 : ℂ))
+private def zn (χ : H.{u} →ₗ[ℂ] ℂ) : IndCartan χ :=
+  join qb (qm χ) 1 (show qm χ from (1 : ℂ))
 
-private def indCartanBasis (χ : H.{u} →ₗ[ℂ] ℂ) :
+private def zE (χ : H.{u} →ₗ[ℂ] ℂ) :
     Module.Basis NilWord.{u} ℂ (IndCartan χ) :=
   Finsupp.basisSingleOne.map
     (((Finsupp.mapRange.linearEquiv (charLineEquiv χ).symm).trans
-      (coordsEquiv includeCartan upperValue borelSplitEquiv borelSplitEquiv_single).symm))
+      (coordsEquiv qb qw borelSplitEquiv borelSplitEquiv_single).symm))
 
 private theorem indCartanBasis_apply (χ : H.{u} →ₗ[ℂ] ℂ) (w : NilWord.{u}) :
-    indCartanBasis χ w = upperValue w • cartanGen χ := by
-  apply (coordsEquiv includeCartan upperValue borelSplitEquiv borelSplitEquiv_single).injective
-  rw [cartanGen, join_smul, mul_one, show upperValue w =
-    upperValue w * includeCartan 1 by rw [map_one, mul_one]]
-  trans Finsupp.single w (show CharLine χ from (1 : ℂ))
-  · simp [indCartanBasis, charLineEquiv]
+    zE             χ w = qw         w • zn        χ := by
+  apply (coordsEquiv qb qw borelSplitEquiv borelSplitEquiv_single).injective
+  rw [zn, join_smul, mul_one, show qw w =
+    qw         w * qb            1 by rw [map_one, mul_one]]
+  trans Finsupp.single w (show qm χ from (1 : ℂ))
+  · simp [zE, charLineEquiv]
     rfl
   · symm
-    exact (coords_join includeCartan upperValue borelSplitEquiv borelSplitEquiv_single w 1 _).trans
+    exact (coords_join qb qw borelSplitEquiv borelSplitEquiv_single w 1 _).trans
       (by rw [one_smul])
 
-private theorem includeBorel_injective : Function.Injective includeBorel.{u} := by
+private theorem includeBorel_injective : Function.Injective qA.{u}           := by
   intro a b h
-  have he : lowerValue (emptyLower : LowerWord.{u}) = 1 := rfl
+  have he : qz (emptyLower : qj.{u}) = 1 := rfl
   have h' : Finsupp.single emptyLower a = Finsupp.single emptyLower b :=
-    triangularEquiv.injective (by
-      rw [triangularEquiv_single, triangularEquiv_single, he, one_mul, one_mul, h])
+    zZ.injective              (by
+      rw [zR, zR, he, one_mul, one_mul, h])
   exact Finsupp.single_injective emptyLower h'
 
-private def borelCartan : LieSubalgebra ℂ borel.{u} :=
+private def zV : LieSubalgebra ℂ borel.{u} :=
   H.comap borel.incl
 
-private def borelCartanIn (h : H.{u}) : borelCartan.{u} :=
-  ⟨cartanInBorel h, h.property⟩
+private def qf (h : H.{u}) : zV.{u} :=
+  ⟨zU h, h.property⟩
 
-private def borelCartanOut : borelCartan.{u} →ₗ[ℂ] H.{u} where
+private def borelCartanOut : zV.{u} →ₗ[ℂ] H.{u} where
   toFun h := ⟨h.val.val, h.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private theorem borelCartan_in_out (h : borelCartan.{u}) :
-    borelCartanIn (borelCartanOut h) = h := by
+private theorem borelCartan_in_out (h : zV.{u}) :
+    qf            (borelCartanOut h) = h := by
   apply Subtype.ext
   apply Subtype.ext
   rfl
 
-private def borelWt (χ : H.{u} →ₗ[ℂ] ℂ) : borelCartan.{u} →ₗ[ℂ] ℂ :=
+private def borelWt (χ : H.{u} →ₗ[ℂ] ℂ) : zV.{u} →ₗ[ℂ] ℂ :=
   χ.comp borelCartanOut
 
 private theorem borelWt_add (χ ψ : H.{u} →ₗ[ℂ] ℂ) :
     borelWt (χ + ψ) = borelWt χ + borelWt ψ := rfl
 
 private theorem borelWt_apply (χ : H.{u} →ₗ[ℂ] ℂ) (h : H.{u}) :
-    borelWt χ (borelCartanIn h) = χ h := rfl
+    borelWt χ (qf h) = χ h := rfl
 
 private theorem borelWt_injective : Function.Injective borelWt.{u} := by
   intro χ ψ h
   apply LinearMap.ext
   intro a
-  exact DFunLike.congr_fun h (borelCartanIn a)
+  exact DFunLike.congr_fun h (qf a)
 
 local instance (M : ModuleCat UB.{u}) : Module ℂ M :=
   Module.compHom M (algebraMap ℂ UB.{u})
 
 private theorem borel_value_weight {a : UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ}
-    (ha : envelopingWeight χ (includeBorel a)) :
-    envelopingWeight (borelWt χ) a := by
+    (ha : qV χ (qA a)) :
+    qV               (borelWt χ) a := by
   intro h
   apply includeBorel_injective
   rw [map_sub, map_mul, map_mul, map_mul, AlgHom.commutes, includeBorel_ι]
   exact ha (borelCartanOut h)
 
 private theorem borel_weightGen (χ : H.{u} →ₗ[ℂ] ℂ) :
-    cartanGen χ ∈ weightPart (ModuleCat.of UB.{u} (IndCartan χ)) (borelWt χ) := by
-  rw [mem_weightPart]
+    zn        χ ∈ qC         (ModuleCat.of UB.{u} (IndCartan χ)) (borelWt χ) := by
+  rw [qY]
   intro h
   let h' := borelCartanOut h
-  change UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h') • cartanGen χ =
-    algebraMap ℂ UB.{u} (χ h') • cartanGen χ
-  rw [← includeCartan_ι, cartanGen, join_smul, join_smul, mul_one, mul_one]
-  have he := join_balance includeCartan (CharLine χ) 1 (UniversalEnvelopingAlgebra.ι ℂ h')
-    (show CharLine χ from (1 : ℂ))
+  change UniversalEnvelopingAlgebra.ι ℂ (zU h') • zn χ =
+    algebraMap ℂ UB.{u} (χ h') • zn χ
+  rw [← includeCartan_ι, zn, join_smul, join_smul, mul_one, mul_one]
+  have he := join_balance qb (qm χ) 1 (UniversalEnvelopingAlgebra.ι ℂ h')
+    (show qm χ from (1 : ℂ))
   rw [one_mul] at he
   rw [he]
-  have hc : (UniversalEnvelopingAlgebra.ι ℂ h' : UH.{u}) • (show CharLine χ from (1 : ℂ)) =
-      (show CharLine χ from χ h') := by
-    change (includeCartan (UniversalEnvelopingAlgebra.ι ℂ h')) •
-      (show CharLine χ from (1 : ℂ)) = (show CharLine χ from χ h')
+  have hc : (UniversalEnvelopingAlgebra.ι ℂ h' : UH.{u}) • (show qm χ from (1 : ℂ)) =
+      (show qm       χ from χ h') := by
+    change (qb (UniversalEnvelopingAlgebra.ι ℂ h')) •
+      (show qm χ from (1 : ℂ)) = (show qm χ from χ h')
     rw [character_smul, includeCartan_ι, character_ι, cartanProjection_in, mul_one]
   rw [hc]
-  change (relations includeCartan (CharLine χ)).mkQ (1 ⊗ₜ[ℂ] (show CharLine χ from χ h')) =
-    (relations includeCartan (CharLine χ)).mkQ
-      (algebraMap ℂ UB.{u} (χ h') ⊗ₜ[ℂ] (show CharLine χ from (1 : ℂ)))
+  change (relations qb (qm χ)).mkQ (1 ⊗ₜ[ℂ] (show qm χ from χ h')) =
+    (relations qb (qm χ)).mkQ
+      (algebraMap ℂ UB.{u} (χ h') ⊗ₜ[ℂ] (show qm χ from (1 : ℂ)))
   congr 1
   rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
   congr 1
@@ -6056,71 +6056,71 @@ private theorem borel_weightGen (χ : H.{u} →ₗ[ℂ] ℂ) :
   rw [mul_one]
 
 private theorem upperValue_weight (w : NilWord.{u}) :
-    envelopingWeight (borelWt (wordWeight ((w.val.map Subtype.val).map Subtype.val)))
-      (upperValue w) := by
+    qV (borelWt (wordWeight ((w.val.map Subtype.val).map Subtype.val)))
+      (qw         w) := by
   apply borel_value_weight
-  rw [upperValue, includeBorel_word]
+  rw [qw, includeBorel_word]
   exact word_hasWeight _
 
 private theorem indCartanBasis_weight (χ : H.{u} →ₗ[ℂ] ℂ) (w : NilWord.{u}) :
-    indCartanBasis χ w ∈ weightPart (ModuleCat.of UB.{u} (IndCartan χ))
+    zE χ w ∈ qC (ModuleCat.of UB.{u} (IndCartan χ))
       (borelWt (χ + wordWeight ((w.val.map Subtype.val).map Subtype.val))) := by
   rw [borelWt_add, indCartanBasis_apply]
   exact act_weight (borel_weightGen χ) (upperValue_weight w)
 
 private theorem indCartan_weight_spans (χ : H.{u} →ₗ[ℂ] ℂ) :
-    (⨆ ψ : borelCartan.{u} →ₗ[ℂ] ℂ,
-      weightPart (ModuleCat.of UB.{u} (IndCartan χ)) ψ) = ⊤ := by
+    (⨆ ψ : zV.{u} →ₗ[ℂ] ℂ,
+      qC         (ModuleCat.of UB.{u} (IndCartan χ)) ψ) = ⊤ := by
   apply top_unique
   calc
-    ⊤ = Submodule.span ℂ (Set.range (indCartanBasis χ)) := (indCartanBasis χ).span_eq.symm
+    ⊤ = Submodule.span ℂ (Set.range (zE χ)) := (zE χ).span_eq.symm
     _ ≤ _ := Submodule.span_le.mpr (by
       rintro _ ⟨w,rfl⟩
       exact Submodule.mem_iSup_of_mem _ (indCartanBasis_weight χ w))
 
 private theorem cartanGen_cyclic (χ : H.{u} →ₗ[ℂ] ℂ) (x : IndCartan χ) :
-    ∃ a : UB.{u}, a • cartanGen χ = x := by
+    ∃ a : UB.{u}, a • zn        χ = x := by
   let f : UB.{u} →ₗ[UB.{u}] IndCartan χ :=
-    (LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (cartanGen χ)
+    (LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (zn χ)
   have ht : LinearMap.range (f.restrictScalars ℂ) = ⊤ := by
     apply top_unique
-    rw [← (indCartanBasis χ).span_eq]
+    rw [← (zE χ).span_eq]
     apply Submodule.span_le.mpr
     rintro _ ⟨w,rfl⟩
-    exact ⟨upperValue w, (indCartanBasis_apply χ w).symm⟩
+    exact ⟨qw w, (indCartanBasis_apply χ w).symm⟩
   have h : x ∈ LinearMap.range (f.restrictScalars ℂ) := ht.symm ▸ Submodule.mem_top
   exact h
 
-private def borelRoot (x : Root) (hx : validRoot x ∧ x.1 < x.2) : borel.{u} :=
-  ⟨matrixUnit (toIdx x.1) (toIdx x.2)
+private def borelRoot (x : Root) (hx : qg x ∧ x.1 < x.2) : borel.{u} :=
+  ⟨qT (toIdx x.1) (toIdx x.2)
     (fun e => (ne_of_lt hx.2) ((toIdx_eq_iff hx.1.1 hx.1.2).mp e)), by
     intro i j hij
-    rw [matrixUnit_val, Matrix.single_apply, if_neg]
+    rw [zD, Matrix.single_apply, if_neg]
     intro he
     obtain ⟨rfl,rfl⟩ := he
-    rw [toIdx_val hx.1.1, toIdx_val hx.1.2] at hij
+    rw [zB hx.1.1, zB hx.1.2] at hij
     omega⟩
 
-private def borelRootValue (x : Root) : UB.{u} := by
+private def qJ             (x : Root) : UB.{u} := by
   classical
-  exact if hx : validRoot x ∧ x.1 < x.2 then UniversalEnvelopingAlgebra.ι ℂ (borelRoot x hx) else 0
+  exact if hx : qg x ∧ x.1 < x.2 then UniversalEnvelopingAlgebra.ι ℂ (borelRoot x hx) else 0
 
-private theorem borelRootValue_include (x : Root) (hx : validRoot x ∧ x.1 < x.2) :
-    includeBorel (borelRootValue x) = matrixValue.{u} x := by
-  rw [borelRootValue, dif_pos hx, includeBorel_ι,
+private theorem borelRootValue_include (x : Root) (hx : qg x ∧ x.1 < x.2) :
+    qA           (qJ             x) = qB.{u}          x := by
+  rw [qJ, dif_pos hx, includeBorel_ι,
     matrixValue_offDiag x hx.1 (ne_of_lt hx.2)]
   rfl
 
-private theorem borelEvalWord_include (w : Word) (hw : ∀ x ∈ w, validRoot x ∧ x.1 < x.2) :
-    includeBorel (evalWord borelRootValue w) = evalWord matrixValue.{u} w := by
+private theorem borelEvalWord_include (w : Word) (hw : ∀ x ∈ w, qg x ∧ x.1 < x.2) :
+    qA           (qE       qJ             w) = qE       qB.{u}          w := by
   induction w with
   | nil => exact map_one _
   | cons x w ih =>
-    rw [evalWord_cons, evalWord_cons, map_mul, borelRootValue_include x (hw x List.mem_cons_self),
+    rw [zf, zf, map_mul, borelRootValue_include x (hw x List.mem_cons_self),
       ih (fun y hy => hw y (List.mem_cons_of_mem _ hy))]
 
-private theorem borelEvalWord_weight (w : Word) (hw : ∀ x ∈ w, validRoot x ∧ x.1 < x.2) :
-    envelopingWeight (borelWt (wedgeWeight.{u} w)) (evalWord borelRootValue w) := by
+private theorem borelEvalWord_weight (w : Word) (hw : ∀ x ∈ w, qg x ∧ x.1 < x.2) :
+    qV               (borelWt (qG.{u}          w)) (qE       qJ             w) := by
   apply borel_value_weight
   rw [borelEvalWord_include w hw]
   exact wedgeWeight_eval w hw
@@ -6129,8 +6129,8 @@ end
 
 section
 
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 
 private def strictlyUpper (A : borel.{u}) : Prop :=
   ∀ i j : Idx.{u}, j.down.val ≤ i.down.val → A.val.val i j = 0
@@ -6160,17 +6160,17 @@ private def nilradical : LieSubalgebra ℂ borel.{u} where
     change (a.val.val * b.val.val) i j - (b.val.val * a.val.val) i j = 0
     rw [strictlyUpper_mul a b ha hb i j h, strictlyUpper_mul b a hb ha i j h, sub_zero]
 
-private def nilBasisVector (p : NilCoord.{u}) : nilradical.{u} :=
-  ⟨borelBasis p.val, by
+private def nilBasisVector (p : qH.{u}) : nilradical.{u} :=
+  ⟨qi         p.val, by
     intro i j hij
     have hp : p.val.val.val.1.down.val < p.val.val.val.2.down.val :=
       of_decide_eq_true p.property
     have hn : p.val.val.val.1 ≠ p.val.val.val.2 := fun he => by rw [he] at hp; omega
-    rw [borelBasis_val, matrixBasis_offDiag _ _ hn, matrixUnit_val, Matrix.single_apply, if_neg]
+    rw [borelBasis_val, matrixBasis_offDiag _ _ hn, zD, Matrix.single_apply, if_neg]
     rintro ⟨rfl,rfl⟩
     omega⟩
 
-private def nilCoordinates : nilradical.{u} →ₗ[ℂ] (NilCoord.{u} → ℂ) where
+private def nilCoordinates : nilradical.{u} →ₗ[ℂ] (qH.{u} → ℂ) where
   toFun h p := borelCoordinates h.val p.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -6180,17 +6180,17 @@ private theorem nilCoordinates_inj : Function.Injective nilCoordinates.{u} := by
   apply Subtype.ext
   apply borelCoordinates_inj
   funext p
-  cases hp : strictUpper p with
-  | true => exact congrFun e (⟨p,hp⟩ : NilCoord.{u})
+  cases hp : qy p with
+  | true => exact congrFun e (⟨p,hp⟩ : qH.{u})
   | false =>
     have hn : p.val.val.2.down.val ≤ p.val.val.1.down.val := by
-      simpa [strictUpper] using hp
+      simpa [qy] using hp
     change a.val.val.val p.val.val.1 p.val.val.2 = b.val.val.val p.val.val.1 p.val.val.2
     rw [a.property _ _ hn, b.property _ _ hn]
 
-private theorem nilCoordinates_basis (p q : NilCoord.{u}) :
+private theorem nilCoordinates_basis (p q : qH.{u}) :
     nilCoordinates (nilBasisVector p) q = if p = q then 1 else 0 := by
-  change (borelBasis p.val).val.val q.val.val.val.1 q.val.val.val.2 = _
+  change (qi p.val).val.val q.val.val.val.1 q.val.val.val.2 = _
   rw [borelBasis_val, basis_coordinate]
   simp [Subtype.ext_iff, eq_comm]
 
@@ -6205,15 +6205,15 @@ private theorem nilCoordinates_surj : Function.Surjective nilCoordinates.{u} := 
     simp [nilCoordinates_basis, h]
   · simp
 
-private def nilBasis : Module.Basis NilCoord.{u} ℂ nilradical.{u} :=
-  (Pi.basisFun ℂ NilCoord.{u}).map
+private def nilBasis : Module.Basis qH.{u} ℂ nilradical.{u} :=
+  (Pi.basisFun ℂ qH.{u}).map
     (LinearEquiv.ofBijective nilCoordinates ⟨nilCoordinates_inj, nilCoordinates_surj⟩).symm
 
-private theorem nilBasis_apply (p : NilCoord.{u}) :
+private theorem nilBasis_apply (p : qH.{u}) :
     nilBasis p = nilBasisVector p := by
   apply nilCoordinates_inj
   funext q
-  have h : nilCoordinates (nilBasis p) = Pi.basisFun ℂ NilCoord.{u} p :=
+  have h : nilCoordinates (nilBasis p) = Pi.basisFun ℂ qH.{u} p :=
     (LinearEquiv.ofBijective nilCoordinates
       ⟨nilCoordinates_inj, nilCoordinates_surj⟩).apply_symm_apply _
   rw [h, nilCoordinates_basis, Pi.basisFun_apply, Pi.single_apply]
@@ -6226,8 +6226,8 @@ local instance : LieRing UB.{u} := LieRing.ofAssociativeRing
 private def includeNil : UN.{u} →ₐ[ℂ] UB.{u} :=
   UniversalEnvelopingAlgebra.lift ℂ ((UniversalEnvelopingAlgebra.ι ℂ).comp nilradical.incl)
 
-private theorem includeNil_word (w : List NilCoord.{u}) :
-    includeNil (OMA.PBW.word nilBasis w) = OMA.PBW.word borelBasis (w.map Subtype.val) := by
+private theorem includeNil_word (w : List qH.{u}) :
+    includeNil (OMA.PBW.word nilBasis w) = OMA.PBW.word qi         (w.map Subtype.val) := by
   induction w with
   | nil => exact map_one _
   | cons p w ih =>
@@ -6238,14 +6238,14 @@ private theorem includeNil_word (w : List NilCoord.{u}) :
     rfl
 
 private def upperLengthSpan (χ : H.{u} →ₗ[ℂ] ℂ) (n : ℕ) : Submodule ℂ (IndCartan χ) :=
-  Submodule.span ℂ {v | ∃ w : NilWord.{u}, w.val.length ≤ n ∧ indCartanBasis χ w = v}
+  Submodule.span ℂ {v | ∃ w : NilWord.{u}, w.val.length ≤ n ∧ zE χ w = v}
 
 private theorem nil_word_perm_action (χ : H.{u} →ₗ[ℂ] ℂ)
-    {w v : List NilCoord.{u}} (p : w.Perm v) {n : ℕ} (hn : w.length ≤ n + 1) :
-    OMA.PBW.word borelBasis (w.map Subtype.val) • cartanGen χ -
-      OMA.PBW.word borelBasis (v.map Subtype.val) • cartanGen χ ∈ upperLengthSpan χ n := by
+    {w v : List qH.{u}} (p : w.Perm v) {n : ℕ} (hn : w.length ≤ n + 1) :
+    OMA.PBW.word qi (w.map Subtype.val) • zn χ -
+      OMA.PBW.word qi         (v.map Subtype.val) • zn        χ ∈ upperLengthSpan χ n := by
   let f : UN.{u} →ₗ[ℂ] IndCartan χ :=
-    (((LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (cartanGen χ)).restrictScalars ℂ).comp
+    (((LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (zn χ)).restrictScalars ℂ).comp
       includeNil.toLinearMap
   have h := OMA.PBW.perm_sub_filtered nilBasis p hn
   rw [OMA.PBW.filtered_eq_sorted] at h
@@ -6254,29 +6254,29 @@ private theorem nil_word_perm_action (χ : H.{u} →ₗ[ℂ] ℂ)
     rintro _ ⟨a,ha,hlen,rfl⟩
     refine Submodule.subset_span ⟨⟨a,ha⟩,hlen,?_⟩
     rw [indCartanBasis_apply]
-    change OMA.PBW.word borelBasis (a.map Subtype.val) • cartanGen χ =
-      includeNil (OMA.PBW.word nilBasis a) • cartanGen χ
+    change OMA.PBW.word qi (a.map Subtype.val) • zn χ =
+      includeNil (OMA.PBW.word nilBasis a) • zn χ
     rw [includeNil_word]
   have hx := hle h
-  change includeNil (OMA.PBW.word nilBasis w - OMA.PBW.word nilBasis v) • cartanGen χ ∈ upperLengthSpan χ n at hx
+  change includeNil (OMA.PBW.word nilBasis w - OMA.PBW.word nilBasis v) • zn χ ∈ upperLengthSpan χ n at hx
   rw [map_sub, sub_smul, includeNil_word, includeNil_word] at hx
   exact hx
 
 end
 
 section
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 local instance (M : ModuleCat UB.{u}) : Module ℂ M :=
   Module.compHom M (algebraMap ℂ UB.{u})
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UH.{u} (CharLine χ) :=
-  Module.compHom (CharLine χ) includeCartan.toRingHom
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UH.{u} (CharLine χ) :=
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : Module UH.{u} (qm χ) :=
+  Module.compHom (qm χ) qb.toRingHom
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : IsScalarTower ℂ UH.{u} (qm χ) :=
   ⟨fun c a z => by
-    change (includeCartan (c • a)) • z = c • ((includeCartan a) • z)
+    change (qb (c • a)) • z = c • ((qb a) • z)
     rw [map_smul, smul_assoc]⟩
-local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UH.{u} (CharLine χ) :=
-  ⟨fun c a z => smul_comm c (includeCartan a) z⟩
+local instance (χ : H.{u} →ₗ[ℂ] ℂ) : SMulCommClass ℂ UH.{u} (qm χ) :=
+  ⟨fun c a z => smul_comm c (qb a) z⟩
 
 local instance (Y : ModuleCat UB.{u}) : IsScalarTower ℂ UB.{u} Y where
   smul_assoc c b y := by
@@ -6289,42 +6289,42 @@ local instance (Y : ModuleCat UB.{u}) : SMulCommClass ℂ UB.{u} Y where
     rw [← mul_smul, ← mul_smul, Algebra.commutes]
 
 private theorem cartanChar_action {Y : ModuleCat UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ}
-    {x : Y} (hx : x ∈ weightPart Y (borelWt χ)) (b : UH.{u}) :
-    includeCartan b • x = (character χ (includeCartan b)) • x := by
+    {x : Y} (hx : x ∈ qC Y (borelWt χ)) (b : UH.{u}) :
+    qb            b • x = (zQ        χ (qb            b)) • x := by
   obtain ⟨b,rfl⟩ := RingCon.mkₐ_surjective (α := ℂ)
     (UniversalEnvelopingAlgebra.ringCon ℂ H.{u}) b
-  let e := includeCartan.comp (UniversalEnvelopingAlgebra.mkAlgHom ℂ H.{u})
-  change e b • x = character χ (e b) • x
+  let e := qb.comp (UniversalEnvelopingAlgebra.mkAlgHom ℂ H.{u})
+  change e b • x = zQ χ (e b) • x
   induction b using TensorAlgebra.induction with
   | algebraMap c =>
-    rw [AlgHom.commutes e, AlgHom.commutes (character χ)]
+    rw [AlgHom.commutes e, AlgHom.commutes (zQ χ)]
     rfl
   | ι h =>
-    change includeCartan (UniversalEnvelopingAlgebra.ι ℂ h) • x =
-      character χ (includeCartan (UniversalEnvelopingAlgebra.ι ℂ h)) • x
+    change qb (UniversalEnvelopingAlgebra.ι ℂ h) • x =
+      zQ χ (qb (UniversalEnvelopingAlgebra.ι ℂ h)) • x
     rw [includeCartan_ι, character_ι, cartanProjection_in]
-    exact (mem_weightPart _ _ _).mp hx (borelCartanIn h)
+    exact (qY _ _ _).mp hx (qf h)
   | mul a b ha hb =>
     rw [map_mul, map_mul, mul_smul, mul_smul, hb, ← smul_comm, ha, smul_comm]
   | add a b ha hb =>
     rw [map_add, map_add, add_smul, add_smul, ha, hb]
 
 private def cartanHom {Y : ModuleCat UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ}
-    (x : Y) (hx : x ∈ weightPart Y (borelWt χ)) : IndCartan χ →ₗ[UB.{u}] Y :=
-  desc includeCartan ((charLineEquiv χ).toLinearMap.smulRight x) (by
+    (x : Y) (hx : x ∈ qC Y (borelWt χ)) : IndCartan χ →ₗ[UB.{u}] Y :=
+  desc qb            ((charLineEquiv χ).toLinearMap.smulRight x) (by
     intro b m
-    change (character χ (includeCartan b) * (show ℂ from m)) • x =
-      includeCartan b • ((show ℂ from m) • x)
-    rw [mul_comm, mul_smul, smul_comm (includeCartan b), cartanChar_action hx])
+    change (zQ χ (qb b) * (show ℂ from m)) • x =
+      qb b • ((show ℂ from m) • x)
+    rw [mul_comm, mul_smul, smul_comm (qb b), cartanChar_action hx])
 
 private theorem cartanHom_gen {Y : ModuleCat UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ}
-    (x : Y) (hx : x ∈ weightPart Y (borelWt χ)) : cartanHom x hx (cartanGen χ) = x := by
-  rw [cartanGen, cartanHom, desc_join, one_smul]
+    (x : Y) (hx : x ∈ qC         Y (borelWt χ)) : cartanHom x hx (zn        χ) = x := by
+  rw [zn, cartanHom, desc_join, one_smul]
   change (1 : ℂ) • x = x
   exact one_smul _ _
 
 private theorem cartanHom_ext {Y : ModuleCat UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ}
-    {f g : IndCartan χ →ₗ[UB.{u}] Y} (h : f (cartanGen χ) = g (cartanGen χ)) :
+    {f g : IndCartan χ →ₗ[UB.{u}] Y} (h : f (zn χ) = g (zn χ)) :
     f = g := by
   apply LinearMap.ext
   intro m
@@ -6332,40 +6332,40 @@ private theorem cartanHom_ext {Y : ModuleCat UB.{u}} {χ : H.{u} →ₗ[ℂ] ℂ
   rw [map_smul, map_smul, h]
 
 private abbrev borelWedgeTerm (k : ℕ) (w : Wedge.{u} k) :=
-  IndCartan (lam + wedgeWeight w.down.val)
+  IndCartan (lam + qG w.down.val)
 
-private abbrev borelWedge (k : ℕ) : ModuleCat UB.{u} :=
+private abbrev qF (k : ℕ) : ModuleCat UB.{u} :=
   by
   letI (w : Wedge.{u} k) : AddCommGroup (borelWedgeTerm k w) :=
-    inferInstanceAs (AddCommGroup (IndCartan (lam + wedgeWeight w.down.val)))
+    inferInstanceAs (AddCommGroup (IndCartan (lam + qG w.down.val)))
   letI (w : Wedge.{u} k) : Module UB.{u} (borelWedgeTerm k w) :=
-    inferInstanceAs (Module UB.{u} (IndCartan (lam + wedgeWeight w.down.val)))
+    inferInstanceAs (Module UB.{u} (IndCartan (lam + qG w.down.val)))
   exact ModuleCat.of UB.{u} (⨁ w : Wedge.{u} k, borelWedgeTerm k w)
 
-private def borelWedgeGen (k : ℕ) (w : Wedge.{u} k) : borelWedge.{u} k :=
-  DirectSum.lof UB.{u} (Wedge.{u} k) (fun w => borelWedgeTerm k w) w (cartanGen _)
+private def qe (k : ℕ) (w : Wedge.{u} k) : qF.{u} k :=
+  DirectSum.lof UB.{u} (Wedge.{u} k) (fun w => borelWedgeTerm k w) w (zn _)
 
 private theorem borelWedgeGen_weight (k : ℕ) (w : Wedge.{u} k) :
-    borelWedgeGen k w ∈ weightPart (borelWedge k) (borelWt (lam + wedgeWeight w.down.val)) :=
-  weight_map (M := ModuleCat.of UB.{u} (borelWedgeTerm k w)) (N := borelWedge k)
+    qe k w ∈ qC (qF k) (borelWt (lam + qG w.down.val)) :=
+  zX (M := ModuleCat.of UB.{u} (borelWedgeTerm k w)) (N := qF k)
     (DirectSum.lof UB.{u} (Wedge.{u} k) (fun w => borelWedgeTerm k w) w) _ _ (borel_weightGen _)
 
-private def borelWedgeCell (k : ℕ) (w : Word) : borelWedge.{u} k :=
-  if hw : w ∈ spliceWedges positiveRoots k then borelWedgeGen k ⟨⟨w, hw⟩⟩ else 0
+private def zF (k : ℕ) (w : Word) : qF.{u} k :=
+  if hw : w ∈ qa qN k then qe k ⟨⟨w, hw⟩⟩ else 0
 
 private theorem borelWedgeCell_gen (k : ℕ) (w : Wedge.{u} k) :
-    borelWedgeCell k w.down.val = borelWedgeGen k w := dif_pos w.down.property
+    zF k w.down.val = qe k w := dif_pos w.down.property
 
-private def borelCollapse (k : ℕ) : (Word →₀ UB.{u}) →ₗ[UB.{u}] borelWedge.{u} k :=
-  Finsupp.linearCombination UB.{u} (borelWedgeCell k)
+private def borelCollapse (k : ℕ) : (Word →₀ UB.{u}) →ₗ[UB.{u}] qF.{u} k :=
+  Finsupp.linearCombination UB.{u} (zF k)
 
 private theorem borelCollapse_single (k : ℕ) (w : Word) (a : UB.{u}) :
-    borelCollapse k (chainCell w a) = a • borelWedgeCell k w :=
+    borelCollapse k (chainCell w a) = a • zF k w :=
   Finsupp.linearCombination_single _ _ _
 
-private theorem borelCollapse_terms (k : ℕ) (ts : List ChainTerm) :
-    borelCollapse.{u} k (evalChain borelRootValue ts) =
-      (ts.map fun (c,a,w) => (c • evalWord borelRootValue a) • borelWedgeCell k w).sum := by
+private theorem borelCollapse_terms (k : ℕ) (ts : List qs) :
+    borelCollapse.{u} k (evalChain qJ ts) =
+      (ts.map fun (c,a,w) => (c • qE       qJ             a) • zF             k w).sum := by
   induction ts with
   | nil => simp [evalChain]
   | cons t ts ih =>
@@ -6375,50 +6375,50 @@ private theorem borelCollapse_terms (k : ℕ) (ts : List ChainTerm) :
 
 private theorem borelImage_weight {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (w : Wedge.{u} k) :
-    borelCollapse (k-1) (evalChain borelRootValue (chainTerms w.down.val)) ∈
-      weightPart (borelWedge.{u} (k-1)) (borelWt (lam + wedgeWeight w.down.val)) := by
+    borelCollapse (k-1) (evalChain qJ (zY w.down.val)) ∈
+      qC         (qF.{u}         (k-1)) (borelWt (lam + qG          w.down.val)) := by
   rw [borelCollapse_terms]
   apply list_sum_mem
   intro x hx
   obtain ⟨⟨c,a,v⟩,ht,rfl⟩ := List.mem_map.mp hx
   obtain ⟨ha,hv,he⟩ := weightedTerm_spec hk w ht
   let v' : Wedge.{u} (k-1) := ⟨⟨v,hv⟩⟩
-  change (c • evalWord borelRootValue a) • borelWedgeCell (k-1) v ∈ _
-  rw [show (c • evalWord borelRootValue a : UB.{u}) = (c : ℂ) •
-    evalWord borelRootValue a from (Int.cast_smul_eq_zsmul ℂ c _).symm]
+  change (c • qE qJ a) • zF (k-1) v ∈ _
+  rw [show (c • qE qJ a : UB.{u}) = (c : ℂ) •
+    qE qJ a from (Int.cast_smul_eq_zsmul ℂ c _).symm]
   rw [show v = v'.down.val from rfl, borelWedgeCell_gen, Algebra.smul_def]
-  have hm := mul_smul (algebraMap ℂ UB.{u} (c : ℂ)) (evalWord borelRootValue a) (borelWedgeGen (k-1) v')
+  have hm := mul_smul (algebraMap ℂ UB.{u} (c : ℂ)) (qE qJ a) (qe (k-1) v')
   rw [hm]
-  change (c : ℂ) • (evalWord borelRootValue a • borelWedgeGen (k-1) v') ∈ _
+  change (c : ℂ) • (qE qJ a • qe (k-1) v') ∈ _
   have h := act_weight (borelWedgeGen_weight (k-1) v') (borelEvalWord_weight a ha)
-  have hχ : lam.{u} + wedgeWeight v + wedgeWeight a = lam + wedgeWeight w.down.val := by
+  have hχ : lam.{u} + qG          v + qG          a = lam + qG          w.down.val := by
     rw [← he, wedgeWeight_append]
     abel
   rw [← borelWt_add, show v'.down.val = v from rfl, hχ] at h
-  exact (weightPart _ _).smul_mem _ h
+  exact (qC _ _).smul_mem _ h
 
-private def borelBoundary {k : ℕ} (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
-    borelWedge.{u} k →ₗ[UB.{u}] borelWedge.{u} (k-1) :=
-  DirectSum.toModule UB.{u} (Wedge.{u} k) (borelWedge.{u} (k-1)) fun w =>
+private def zg {k : ℕ} (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
+    qF.{u} k →ₗ[UB.{u}] qF.{u} (k-1) :=
+  DirectSum.toModule UB.{u} (Wedge.{u} k) (qF.{u} (k-1)) fun w =>
     cartanHom _ (borelImage_weight hk w)
 
 private theorem borelBoundary_gen {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (w : Wedge.{u} k) :
-    borelBoundary hk (borelWedgeGen k w) =
-      borelCollapse (k-1) (evalChain borelRootValue (chainTerms w.down.val)) := by
-  rw [borelBoundary, borelWedgeGen, DirectSum.toModule_lof, cartanHom_gen]
+    zg hk (qe k w) =
+      borelCollapse (k-1) (evalChain qJ             (zY         w.down.val)) := by
+  rw [zg, qe, DirectSum.toModule_lof, cartanHom_gen]
 
-private def borelRetained (B : WithTop ℝ) : Set (borelCartan.{u} →ₗ[ℂ] ℂ) :=
-  {χ | ((χ (borelCartanIn d.{u})).re : WithTop ℝ) ≤ B}
+private def borelRetained (B : WithTop ℝ) : Set (zV.{u} →ₗ[ℂ] ℂ) :=
+  {χ | ((χ (qf d.{u})).re : WithTop ℝ) ≤ B}
 
 private def borelDiscarded (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) : Submodule ℂ M :=
-  OMA.Truncation.weightSum (weightPart M) (borelRetained B)ᶜ
+  OMA.Truncation.weightSum (qC M) (borelRetained B)ᶜ
 
 private theorem borel_span_nonnegative :
-    Submodule.span ℂ {a : UB.{u} | ∃ χ : borelCartan.{u} →ₗ[ℂ] ℂ,
-      envelopingWeight χ a ∧ 0 ≤ (χ (borelCartanIn d.{u})).re} = ⊤ := by
+    Submodule.span ℂ {a : UB.{u} | ∃ χ : zV.{u} →ₗ[ℂ] ℂ,
+      qV               χ a ∧ 0 ≤ (χ (qf            d.{u})).re} = ⊤ := by
   apply eq_top_iff.mpr
-  rw [← borelEnvelopingBasis.span_eq]
+  rw [← qt.span_eq]
   apply Submodule.span_le.mpr
   rintro _ ⟨w,rfl⟩
   refine Submodule.subset_span ⟨borelWt (wordWeight (w.val.map Subtype.val)), ?_, upperWord_re _⟩
@@ -6430,8 +6430,8 @@ private theorem borelDiscarded_smul (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
     (a : UB.{u}) (x : M) (hx : x ∈ borelDiscarded B M) :
     a • x ∈ borelDiscarded B M := by
   let S := borelDiscarded B M
-  have ha : a ∈ Submodule.span ℂ {a : UB.{u} | ∃ χ : borelCartan.{u} →ₗ[ℂ] ℂ,
-      envelopingWeight χ a ∧ 0 ≤ (χ (borelCartanIn d.{u})).re} :=
+  have ha : a ∈ Submodule.span ℂ {a : UB.{u} | ∃ χ : zV.{u} →ₗ[ℂ] ℂ,
+      qV χ a ∧ 0 ≤ (χ (qf d.{u})).re} :=
     borel_span_nonnegative.symm ▸ Submodule.mem_top
   induction ha using Submodule.span_induction with
   | mem a ha =>
@@ -6443,9 +6443,9 @@ private theorem borelDiscarded_smul (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
     have hle : borelDiscarded B M ≤ S.comap f := by
       apply iSup₂_le
       intro ψ hψ y hy
-      have hψ' : B < ((ψ (borelCartanIn d.{u})).re : WithTop ℝ) := lt_of_not_ge hψ
+      have hψ' : B < ((ψ (qf d.{u})).re : WithTop ℝ) := lt_of_not_ge hψ
       have hm : ψ + χ ∈ (borelRetained B)ᶜ := by
-        change ¬ (( (ψ + χ) (borelCartanIn d.{u})).re : WithTop ℝ) ≤ B
+        change ¬ (( (ψ + χ) (qf d.{u})).re : WithTop ℝ) ≤ B
         apply not_le_of_gt
         exact hψ'.trans_le (WithTop.coe_le_coe.mpr (by
           rw [LinearMap.add_apply, Complex.add_re]
@@ -6456,7 +6456,7 @@ private theorem borelDiscarded_smul (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
   | add a b _ _ ha hb => simpa only [add_smul] using S.add_mem ha hb
   | smul c a _ ha => simpa only [smul_assoc] using S.smul_mem c ha
 
-private def borelDiscardedModule (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :
+private def qK (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :
     Submodule UB.{u} M where
   carrier := borelDiscarded B M
   zero_mem' := Submodule.zero_mem _
@@ -6464,49 +6464,49 @@ private def borelDiscardedModule (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :
   smul_mem' a x hx := borelDiscarded_smul B M a x hx
 
 private abbrev borelTrunc (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :=
-  M ⧸ borelDiscardedModule B M
+  M ⧸ qK B M
 
 private theorem borelDiscarded_map (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) :
-    borelDiscardedModule B M ≤ (borelDiscardedModule B N).comap f := by
+    qK                   B M ≤ (qK                   B N).comap f := by
   intro x hx
-  let fℂ : M →ₗ[ℂ] N := asComplexLinear f
-  have he (χ : borelCartan.{u} →ₗ[ℂ] ℂ) :
-      (weightPart M χ).map fℂ ≤ weightPart N χ := by
+  let fℂ : M →ₗ[ℂ] N := qx f
+  have he (χ : zV.{u} →ₗ[ℂ] ℂ) :
+      (qC         M χ).map fℂ ≤ qC         N χ := by
     rintro _ ⟨a,ha,rfl⟩
-    exact weight_map f χ a ha
-  exact OMA.Truncation.sum_map_le (weightPart M) (weightPart N) (borelRetained B)ᶜ
+    exact zX f χ a ha
+  exact OMA.Truncation.sum_map_le (qC M) (qC N) (borelRetained B)ᶜ
     fℂ he ⟨x,hx,rfl⟩
 
 private def borelTruncMap (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}} (f : M →ₗ[UB.{u}] N) :
     borelTrunc B M →ₗ[UB.{u}] borelTrunc B N :=
-  (borelDiscardedModule B M).mapQ (borelDiscardedModule B N) f (borelDiscarded_map B f)
+  (qK B M).mapQ (qK B N) f (borelDiscarded_map B f)
 
 set_option maxHeartbeats 800000 in
 private theorem borelTrunc_exact (B : WithTop ℝ) {M N P : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) (g : N →ₗ[UB.{u}] P) (he : Function.Exact f g)
-    (hN : (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart N χ) = ⊤) :
+    (hN : (⨆ χ : zV.{u} →ₗ[ℂ] ℂ, qC N χ) = ⊤) :
     Function.Exact (borelTruncMap B f) (borelTruncMap B g) := by
-  let fℂ : M →ₗ[ℂ] N := asComplexLinear f
-  let gℂ : N →ₗ[ℂ] P := asComplexLinear g
-  have hw {A D : ModuleCat.{u} UB.{u}} (m : A →ₗ[UB.{u}] D) (χ : borelCartan.{u} →ₗ[ℂ] ℂ) :
-      (weightPart A χ).map (show A →ₗ[ℂ] D from asComplexLinear m) ≤ weightPart D χ := by
+  let fℂ : M →ₗ[ℂ] N := qx f
+  let gℂ : N →ₗ[ℂ] P := qx g
+  have hw {A D : ModuleCat.{u} UB.{u}} (m : A →ₗ[UB.{u}] D) (χ : zV.{u} →ₗ[ℂ] ℂ) :
+      (qC         A χ).map (show A →ₗ[ℂ] D from qx              m) ≤ qC         D χ := by
     rintro _ ⟨a,ha,rfl⟩
-    exact weight_map m χ a ha
-  exact OMA.Truncation.quotientExact (weightPart M) (weightPart N) (weightPart P)
+    exact zX m χ a ha
+  exact OMA.Truncation.quotientExact (qC M) (qC N) (qC P)
     (borelRetained B) fℂ gℂ (hw f) (hw g) hN
-    (weights_independent P) he
+    (zi P) he
 
 private theorem borelTrunc_surj (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) (hf : Function.Surjective f) :
     Function.Surjective (borelTruncMap B f) := by
   intro q
-  obtain ⟨a,rfl⟩ := (borelDiscardedModule B N).mkQ_surjective q
+  obtain ⟨a,rfl⟩ := (qK B N).mkQ_surjective q
   obtain ⟨b,rfl⟩ := hf a
-  exact ⟨(borelDiscardedModule B M).mkQ b, rfl⟩
+  exact ⟨(qK B M).mkQ b, rfl⟩
 
 private def includeChain : (Word →₀ UB.{u}) →ₗ[ℂ] (Word →₀ U.{u}) :=
-  Finsupp.mapRange.linearMap includeBorel.toLinearMap
+  Finsupp.mapRange.linearMap qA.toLinearMap
 
 private theorem includeChain_injective : Function.Injective includeChain.{u} := by
   intro a b h
@@ -6514,9 +6514,9 @@ private theorem includeChain_injective : Function.Injective includeChain.{u} := 
   apply includeBorel_injective
   exact congrArg (fun x : Word →₀ U.{u} => x w) h
 
-private theorem includeChain_eval (ts : List ChainTerm)
-    (ht : ∀ t ∈ ts, ∀ x ∈ t.2.1, validRoot x ∧ x.1 < x.2) :
-    includeChain (evalChain borelRootValue ts) = evalChain matrixValue ts := by
+private theorem includeChain_eval (ts : List qs)
+    (ht : ∀ t ∈ ts, ∀ x ∈ t.2.1, qg x ∧ x.1 < x.2) :
+    includeChain (evalChain qJ             ts) = evalChain qB          ts := by
   induction ts with
   | nil => exact map_zero _
   | cons t ts ih =>
@@ -6524,20 +6524,20 @@ private theorem includeChain_eval (ts : List ChainTerm)
     simp only [evalChain, List.map_cons, List.sum_cons, map_add] at ih ⊢
     rw [ih (fun t ht' => ht t (List.mem_cons_of_mem _ ht'))]
     congr 1
-    change Finsupp.mapRange includeBorel (map_zero includeBorel)
-      (Finsupp.single w (c • evalWord borelRootValue a)) =
-      Finsupp.single w (c • evalWord matrixValue a)
+    change Finsupp.mapRange qA (map_zero qA)
+      (Finsupp.single w (c • qE qJ a)) =
+      Finsupp.single w (c • qE qB a)
     rw [Finsupp.mapRange_single, map_zsmul, borelEvalWord_include a
       (ht (c,a,w) List.mem_cons_self)]
 
 private theorem borel_ce_square_cell {k : ℕ} (hk : k = 2 ∨ k = 3 ∨ k = 4)
     (w : Wedge.{u} k) :
-    ceBoundary borelRootValue.{u} (ceBoundary borelRootValue.{u} (chainCell w.down.val 1)) = 0 := by
+    ceBoundary qJ.{u}             (ceBoundary qJ.{u}             (chainCell w.down.val 1)) = 0 := by
   have hk₁ : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := Or.inr hk
   have hk₂ : k - 1 = 1 ∨ k - 1 = 2 ∨ k - 1 = 3 ∨ k - 1 = 4 := by
     rcases hk with h | h | h <;> subst k <;> decide
-  have hp : ∀ t ∈ expandBoundary (chainTerms w.down.val),
-      ∀ x ∈ t.2.1, validRoot x ∧ x.1 < x.2 := by
+  have hp : ∀ t ∈ expandBoundary (zY w.down.val),
+      ∀ x ∈ t.2.1, qg        x ∧ x.1 < x.2 := by
     intro t ht
     obtain ⟨⟨c,a,v⟩,ha,ht⟩ := List.mem_flatMap.mp ht
     obtain ⟨⟨e,b,z⟩,hb,rfl⟩ := List.mem_map.mp ht
@@ -6554,31 +6554,31 @@ private theorem borel_ce_square_cell {k : ℕ} (hk : k = 2 ∨ k = 3 ∨ k = 4)
 
 end
 private theorem mem_spliceWedges_iff {rs w : Word} {k : ℕ} :
-    w ∈ spliceWedges rs k ↔ w.Sublist rs ∧ w.length = k := by
+    w ∈ qa           rs k ↔ w.Sublist rs ∧ w.length = k := by
   induction rs generalizing w k with
   | nil =>
     cases k with
-    | zero => simp [spliceWedges]
-    | succ k => cases w <;> simp [spliceWedges]
+    | zero => simp [qa]
+    | succ k => cases w <;> simp [qa]
   | cons r rs ih =>
     constructor
     · intro h
-      refine ⟨spliceWedges_mem h, ?_⟩
+      refine ⟨zv h, ?_⟩
       cases k with
       | zero =>
-        have hw : w = [] := by simpa [spliceWedges] using h
+        have hw : w = [] := by simpa [qa] using h
         simp [hw]
       | succ k =>
-        simp only [spliceWedges, Nat.succ_ne_zero, if_false, Nat.succ_sub_one, List.mem_append] at h
+        simp only [qa, Nat.succ_ne_zero, if_false, Nat.succ_sub_one, List.mem_append] at h
         rcases h with h | h
         · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp h
           simpa only [List.length_cons] using congrArg Nat.succ (ih.mp hv).2
         · exact (ih.mp h).2
     · rintro ⟨h,rfl⟩
       cases w with
-      | nil => simp [spliceWedges]
+      | nil => simp [qa]
       | cons w ws =>
-        simp only [spliceWedges, List.length_cons, Nat.succ_ne_zero, if_false, Nat.succ_sub_one]
+        simp only [qa, List.length_cons, Nat.succ_ne_zero, if_false, Nat.succ_sub_one]
         rcases List.cons_sublist_cons'.mp h with hh | ⟨rfl,hh⟩
         · exact List.mem_append_right _ (ih.mpr ⟨hh,rfl⟩)
         · exact List.mem_append_left _ (List.mem_map.mpr ⟨ws,ih.mpr ⟨hh,rfl⟩,rfl⟩)
@@ -6586,29 +6586,29 @@ private theorem mem_spliceWedges_iff {rs w : Word} {k : ℕ} :
 
 section
 
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 
-local instance : LT UpperCoord.{u} := ⟨fun a b => upperKey a < upperKey b⟩
-local instance : LT NilCoord.{u} := ⟨fun a b => a.val < b.val⟩
+local instance : LT qQ.{u} := ⟨fun a b => upperKey a < upperKey b⟩
+local instance : LT qH.{u} := ⟨fun a b => a.val < b.val⟩
 
-private def nilRoot (p : NilCoord.{u}) : Root :=
+private def nilRoot (p : qH.{u}) : Root :=
   (p.val.val.val.1.down.val, p.val.val.val.2.down.val)
 
-private theorem nilRoot_mem (p : NilCoord.{u}) : nilRoot p ∈ positiveRoots := by
+private theorem nilRoot_mem (p : qH.{u}      ) : nilRoot p ∈ qN            := by
   have hlt : p.val.val.val.1.down.val < p.val.val.val.2.down.val := of_decide_eq_true p.property
   exact List.mem_flatMap.mpr ⟨_,List.mem_range.mpr p.val.val.val.1.down.isLt,
     List.mem_map.mpr ⟨_,List.mem_filter.mpr ⟨List.mem_range.mpr p.val.val.val.2.down.isLt,
       decide_eq_true hlt⟩,rfl⟩⟩
 
-private theorem nilRoot_injective : Function.Injective (nilRoot : NilCoord.{u} → Root) := by
+private theorem nilRoot_injective : Function.Injective (nilRoot : qH.{u}       → Root) := by
   intro a b h
   exact Subtype.ext (Subtype.ext (Subtype.ext (Prod.ext
     (ULift.ext _ _ (Fin.ext (congrArg Prod.fst h)))
     (ULift.ext _ _ (Fin.ext (congrArg Prod.snd h))))))
 
-private def ofNilRoot (x : Root) (h : x ∈ positiveRoots) : NilCoord.{u} := by
-  have hp := positiveRoots_spec x h
+private def ofNilRoot (x : Root) (h : x ∈ qN           ) : qH.{u}       := by
+  have hp := zO x h
   have hi := hp.1.1
   have hj := hp.1.2
   have hlt := hp.2
@@ -6616,69 +6616,69 @@ private def ofNilRoot (x : Root) (h : x ∈ positiveRoots) : NilCoord.{u} := by
     (ne_of_lt hlt) ((toIdx_eq_iff hi hj).mp he)
   let p : Coord.{u} := ⟨(toIdx x.1,toIdx x.2), fun he => hne
     ((congrArg Prod.fst he).trans (congrArg Prod.snd he).symm)⟩
-  have hp : lowCoord p = false := by
+  have hp : zb       p = false := by
     change decide ((toIdx.{u} x.2).down.val < (toIdx.{u} x.1).down.val) = false
-    rw [toIdx_val hi,toIdx_val hj]
+    rw [zB hi,zB hj]
     exact decide_eq_false (not_lt_of_ge (le_of_lt hlt))
   refine ⟨⟨p,hp⟩,?_⟩
   change decide ((toIdx.{u} x.1).down.val < (toIdx.{u} x.2).down.val) = true
-  rw [toIdx_val hi,toIdx_val hj]
+  rw [zB hi,zB hj]
   exact decide_eq_true hlt
 
-private theorem nilRoot_ofNilRoot (x : Root) (h : x ∈ positiveRoots) :
-    nilRoot (ofNilRoot x h : NilCoord.{u}) = x := by
-  obtain ⟨⟨hi,hj⟩,_⟩ := positiveRoots_spec x h
-  exact Prod.ext (toIdx_val.{u} hi) (toIdx_val.{u} hj)
+private theorem nilRoot_ofNilRoot (x : Root) (h : x ∈ qN) :
+    nilRoot (ofNilRoot x h : qH.{u}      ) = x := by
+  obtain ⟨⟨hi,hj⟩,_⟩ := zO x h
+  exact Prod.ext (zB.{u} hi) (zB.{u} hj)
 
-private def rootNilEquiv : {x : Root // x ∈ positiveRoots} ≃ NilCoord.{u} where
+private def rootNilEquiv : {x : Root // x ∈ qN} ≃ qH.{u} where
   toFun x := ofNilRoot x.val x.property
   invFun p := ⟨nilRoot p,nilRoot_mem p⟩
   left_inv x := Subtype.ext (nilRoot_ofNilRoot.{u} x.val x.property)
   right_inv p := nilRoot_injective (nilRoot_ofNilRoot.{u} _ _)
 
-private def upperRootList : List NilCoord.{u} :=
-  positiveRoots.attach.map rootNilEquiv
+private def upperRootList : List qH.{u} :=
+  qN.attach.map rootNilEquiv
 
-private theorem nil_lt_iff_key (a b : NilCoord.{u}) :
+private theorem nil_lt_iff_key (a b : qH.{u}) :
     a < b ↔ 5 * (nilRoot a).1 + (nilRoot a).2 < 5 * (nilRoot b).1 + (nilRoot b).2 := by
   change upperKey.{u} a.val < upperKey.{u} b.val ↔ _
   simp only [upperKey, a.property, b.property, if_true, zero_add, nilRoot]
 
 private theorem upperRootList_pairwise :
-    (upperRootList : List NilCoord.{u}).Pairwise (· < ·) := by
+    (upperRootList : List qH.{u}      ).Pairwise (· < ·) := by
   simp only [upperRootList, List.pairwise_map, nil_lt_iff_key]
-  have h : positiveRoots.Pairwise
+  have h : qN.Pairwise
       (fun a b => 5 * a.1 + a.2 < 5 * b.1 + b.2) := by decide
-  have he (x : {x : Root // x ∈ positiveRoots}) : nilRoot (rootNilEquiv x : NilCoord.{u}) = x.val :=
+  have he (x : {x : Root // x ∈ qN}) : nilRoot (rootNilEquiv x : qH.{u}) = x.val :=
     nilRoot_ofNilRoot x.val x.property
   simp only [he]
-  have hh : (positiveRoots.attach.map Subtype.val).Pairwise
+  have hh : (qN.attach.map Subtype.val).Pairwise
       (fun (a b : Root) => 5 * a.1 + a.2 < 5 * b.1 + b.2) := by
     rwa [List.attach_map_subtype_val]
   rw [List.pairwise_map] at hh
   exact hh
 
-private theorem mem_upperRootList (p : NilCoord.{u}) :
+private theorem mem_upperRootList (p : qH.{u}) :
     p ∈ upperRootList := by
   exact List.mem_map.mpr ⟨rootNilEquiv.symm p,List.mem_attach _ _,rootNilEquiv.apply_symm_apply p⟩
 
 private abbrev SortedWedge (k : ℕ) :=
-  {w : List NilCoord.{u} // w.length = k ∧ w.Pairwise (· < ·)}
+  {w : List qH.{u} // w.length = k ∧ w.Pairwise (· < ·)}
 
-private def sortedWedgeEquiv (k : ℕ) : Wedge.{u} k ≃ SortedWedge.{u} k := by
-  have he (x : {x : Root // x ∈ positiveRoots}) :
+private def qn               (k : ℕ) : Wedge.{u} k ≃ SortedWedge.{u} k := by
+  have he (x : {x : Root // x ∈ qN}) :
       nilRoot.{u} (rootNilEquiv x) = x.val := nilRoot_ofNilRoot.{u} x.val x.property
-  have hf {w : Word} (h : w.Sublist positiveRoots) :
-      ∃ v : List NilCoord.{u}, v.Sublist upperRootList ∧ v.map nilRoot = w := by
-    have hm : (upperRootList.map nilRoot : Word) = positiveRoots := by
+  have hf {w : Word} (h : w.Sublist qN) :
+      ∃ v : List qH.{u}      , v.Sublist upperRootList ∧ v.map nilRoot = w := by
+    have hm : (upperRootList.map nilRoot : Word) = qN            := by
       rw [upperRootList, List.map_map]
-      exact (List.map_congr_left (fun x _ => he x)).trans (List.attach_map_subtype_val positiveRoots)
-    have hs : w.Sublist ((upperRootList : List NilCoord.{u}).map nilRoot) := hm ▸ h
+      exact (List.map_congr_left (fun x _ => he x)).trans (List.attach_map_subtype_val qN)
+    have hs : w.Sublist ((upperRootList : List qH.{u}).map nilRoot) := hm ▸ h
     obtain ⟨v,hv,he⟩ := List.sublist_map_iff.mp hs
     exact ⟨v,hv,he.symm⟩
-  have hm : (upperRootList.map nilRoot : Word) = positiveRoots := by
+  have hm : (upperRootList.map nilRoot : Word) = qN            := by
     rw [upperRootList, List.map_map]
-    exact (List.map_congr_left (fun x _ => he x)).trans (List.attach_map_subtype_val positiveRoots)
+    exact (List.map_congr_left (fun x _ => he x)).trans (List.attach_map_subtype_val qN)
   have hs (v : SortedWedge.{u} k) : v.val.Sublist upperRootList :=
     List.sublist_of_subperm_of_pairwise
       (List.subperm_of_subset v.property.2.nodup (fun p _ => mem_upperRootList p))
@@ -6699,12 +6699,12 @@ private def sortedWedgeEquiv (k : ℕ) : Wedge.{u} k ≃ SortedWedge.{u} k := by
     exact ⟨⟨v,hl',upperRootList_pairwise.sublist hv⟩,
       ULift.ext _ _ (Subtype.ext hm)⟩
 
-private def totalWedgeEquiv (k : ℕ) :
+private def zl (k : ℕ) :
     (NilWord.{u} × SortedWedge.{u} k) ≃
-      {p : Multiset NilCoord.{u} × SortedWedge.{u} k //
-        (↑p.2.val : Multiset NilCoord.{u}) ≤ p.1} where
-  toFun p := ⟨((↑p.1.val : Multiset NilCoord.{u}) + p.2.val,p.2), Multiset.le_add_left _ _⟩
-  invFun p := (⟨(p.val.1 - (↑p.val.2.val : Multiset NilCoord.{u})).sort (· ≤ ·),
+      {p : Multiset qH.{u} × SortedWedge.{u} k //
+        (↑p.2.val : Multiset qH.{u}) ≤ p.1} where
+  toFun p := ⟨((↑p.1.val : Multiset qH.{u}) + p.2.val,p.2), Multiset.le_add_left _ _⟩
+  invFun p := (⟨(p.val.1 - (↑p.val.2.val : Multiset qH.{u})).sort (· ≤ ·),
     Multiset.pairwise_sort _ _⟩, p.val.2)
   left_inv p := by
     apply Prod.ext
@@ -6716,7 +6716,7 @@ private def totalWedgeEquiv (k : ℕ) :
   right_inv p := by
     apply Subtype.ext
     apply Prod.ext
-    · exact (congrArg (fun a : Multiset NilCoord.{u} => a + p.val.2.val)
+    · exact (congrArg (fun a : Multiset qH.{u} => a + p.val.2.val)
         (Multiset.sort_eq _ _)).trans (Multiset.sub_add_cancel p.property)
     · rfl
 
@@ -6726,18 +6726,18 @@ end
 section
 
 private theorem borelLinear_ext (k : ℕ) {Y : ModuleCat UB.{u}}
-    {f g : borelWedge.{u} k →ₗ[UB.{u}] Y}
-    (h : ∀ w, f (borelWedgeGen k w) = g (borelWedgeGen k w)) : f = g := by
+    {f g : qF.{u} k →ₗ[UB.{u}] Y}
+    (h : ∀ w, f (qe            k w) = g (qe            k w)) : f = g := by
   apply DirectSum.linearMap_ext
   intro w
   exact cartanHom_ext (h w)
 
 set_option maxHeartbeats 1200000 in
 private theorem borelBoundary_terms {k : ℕ}
-    (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (ts : List ChainTerm)
-    (ht : ∀ t ∈ ts, t.2.2 ∈ spliceWedges positiveRoots k) :
-    borelBoundary hk (borelCollapse.{u} k (evalChain borelRootValue.{u} ts)) =
-      borelCollapse (k-1) (ceBoundary borelRootValue.{u} (evalChain borelRootValue.{u} ts)) := by
+    (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) (ts : List qs)
+    (ht : ∀ t ∈ ts, t.2.2 ∈ qa qN k) :
+    zg hk (borelCollapse.{u} k (evalChain qJ.{u} ts)) =
+      borelCollapse (k-1) (ceBoundary qJ.{u}             (evalChain qJ.{u}             ts)) := by
   induction ts with
   | nil => simp [evalChain]
   | cons t ts ih =>
@@ -6748,13 +6748,13 @@ private theorem borelBoundary_terms {k : ℕ}
     simp only [evalChain, List.map_cons, List.sum_cons, map_add] at h ⊢
     rw [h]
     congr 1
-    let a' : UB.{u} := c • evalWord borelRootValue a
-    change borelBoundary hk (borelCollapse k (chainCell w a')) =
-      borelCollapse (k-1) (ceBoundary borelRootValue.{u} (chainCell w a'))
+    let a' : UB.{u} := c • qE qJ a
+    change zg hk (borelCollapse k (chainCell w a')) =
+      borelCollapse (k-1) (ceBoundary qJ.{u} (chainCell w a'))
     calc
-      _ = a' • borelBoundary hk (borelWedgeGen k w') := by
-        rw [borelCollapse_single, map_smul (borelBoundary hk)]
-        exact congrArg (fun x => a' • borelBoundary hk x) (borelWedgeCell_gen k w')
+      _ = a' • zg            hk (qe            k w') := by
+        rw [borelCollapse_single, map_smul (zg hk)]
+        exact congrArg (fun x => a' • zg hk x) (borelWedgeCell_gen k w')
       _ = _ := by
         rw [ceBoundary_single, map_smul (borelCollapse (k-1)), borelBoundary_gen]
 
@@ -6763,10 +6763,10 @@ private theorem borelBoundary_square {k : ℕ}
     (hk : k = 2 ∨ k = 3 ∨ k = 4)
     (h₁ : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4)
     (h₂ : k-1 = 1 ∨ k-1 = 2 ∨ k-1 = 3 ∨ k-1 = 4) :
-    (borelBoundary.{u} h₂).comp (borelBoundary h₁) = 0 := by
+    (zg.{u}            h₂).comp (zg            h₁) = 0 := by
   apply borelLinear_ext
   intro w
-  change borelBoundary h₂ (borelBoundary h₁ (borelWedgeGen k w)) = _
+  change zg h₂ (zg h₁ (qe k w)) = _
   rw [borelBoundary_gen, borelBoundary_terms]
   · have h := borel_ce_square_cell hk w
     rw [ceBoundary_single, one_smul] at h
@@ -6778,27 +6778,27 @@ end
 
 section
 
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
-local instance : LT UpperCoord.{u} := ⟨fun a b => upperKey a < upperKey b⟩
-local instance : LT NilCoord.{u} := ⟨fun a b => a.val < b.val⟩
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LT qQ.{u} := ⟨fun a b => upperKey a < upperKey b⟩
+local instance : LT qH.{u} := ⟨fun a b => a.val < b.val⟩
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 local instance (M : ModuleCat UB.{u}) : Module ℂ M :=
   Module.compHom M (algebraMap ℂ UB.{u})
 
-local instance (priority := 2000) (k : ℕ) : Module ℂ (borelWedge.{u} k) :=
-  Module.compHom (borelWedge.{u} k) (algebraMap ℂ UB.{u})
+local instance (priority := 2000) (k : ℕ) : Module ℂ (qF.{u} k) :=
+  Module.compHom (qF.{u} k) (algebraMap ℂ UB.{u})
 
 private abbrev ChainIndex (k : ℕ) := Wedge.{u} k × NilWord.{u}
 
-private def wedgeNil {k : ℕ} (w : Wedge.{u} k) : List NilCoord.{u} :=
-  (sortedWedgeEquiv k w).val
+private def wedgeNil {k : ℕ} (w : Wedge.{u} k) : List qH.{u} :=
+  (qn k w).val
 
-private def chainTotal {k : ℕ} (q : ChainIndex.{u} k) : Multiset NilCoord.{u} :=
-  (q.2.val : Multiset NilCoord.{u}) + wedgeNil q.1
+private def chainTotal {k : ℕ} (q : ChainIndex.{u} k) : Multiset qH.{u} :=
+  (q.2.val : Multiset qH.{u}) + wedgeNil q.1
 
 private theorem wedgeNil_map {k : ℕ} (w : Wedge.{u} k) :
     (wedgeNil w).map nilRoot = w.down.val := by
-  have h := (sortedWedgeEquiv k).symm_apply_apply w
+  have h := (qn k).symm_apply_apply w
   exact congrArg (fun w : Wedge.{u} k => w.down.val) h
 
 private theorem sign_succ (i : ℕ) : sign (i+1) = -sign i := by
@@ -6827,7 +6827,7 @@ private theorem koszulBoundary_zipIdx {I : Type*} [DecidableEq I] (w : List I) :
     simp only [Function.comp_apply, Prod.map, id_eq, List.eraseIdx_cons_succ, sign_succ,
       map_zsmul, OMA.Koszul.prepend_cell, neg_zsmul]
 
-private theorem totalBoundary_zipIdx (t : Multiset NilCoord.{u}) (w : List NilCoord.{u}) :
+private theorem totalBoundary_zipIdx (t : Multiset qH.{u}) (w : List qH.{u}) :
     OMA.Koszul.totalBoundary (OMA.Koszul.totalCell t w) =
       (w.zipIdx.map fun (x,i) => sign i • OMA.Koszul.totalCell t (w.eraseIdx i)).sum := by
   rw [← OMA.Koszul.totalIn_cell]
@@ -6846,10 +6846,10 @@ private theorem word_append {I L : Type*} [LieRing L] [LieAlgebra ℂ L]
   | nil => simp [OMA.PBW.word]
   | cons x v ih => rw [List.cons_append,OMA.PBW.word_cons,ih,OMA.PBW.word_cons,mul_assoc]
 
-private theorem borelRootValue_nilRoot (p : NilCoord.{u}) :
-    borelRootValue (nilRoot p) = UniversalEnvelopingAlgebra.ι ℂ (borelBasis p.val) := by
-  have hp := positiveRoots_spec _ (nilRoot_mem p)
-  rw [borelRootValue,dif_pos hp]
+private theorem borelRootValue_nilRoot (p : qH.{u}) :
+    qJ             (nilRoot p) = UniversalEnvelopingAlgebra.ι ℂ (qi         p.val) := by
+  have hp := zO _ (nilRoot_mem p)
+  rw [qJ,dif_pos hp]
   congr 1
   apply Subtype.ext
   rw [borelBasis_val]
@@ -6857,58 +6857,58 @@ private theorem borelRootValue_nilRoot (p : NilCoord.{u}) :
     intro h
     exact (ne_of_lt hp.2) (congrArg (fun q : Idx.{u} => q.down.val) h)
   rw [matrixBasis_offDiag _ _ he]
-  change matrixUnit (toIdx (nilRoot p).1) (toIdx (nilRoot p).2) _ = _
+  change qT (toIdx (nilRoot p).1) (toIdx (nilRoot p).2) _ = _
   have hi : toIdx.{u} (nilRoot p).1 = p.val.val.val.1 :=
-    ULift.ext _ _ (Fin.ext (toIdx_val.{u} hp.1.1))
+    ULift.ext _ _ (Fin.ext (zB.{u} hp.1.1))
   have hj : toIdx.{u} (nilRoot p).2 = p.val.val.val.2 :=
-    ULift.ext _ _ (Fin.ext (toIdx_val.{u} hp.1.2))
+    ULift.ext _ _ (Fin.ext (zB.{u} hp.1.2))
   apply Subtype.ext
-  rw [matrixUnit_val,matrixUnit_val,hi,hj]
+  rw [zD,zD,hi,hj]
 
-private def nilValue (w : List NilCoord.{u}) : UB.{u} :=
-  OMA.PBW.word borelBasis (w.map Subtype.val)
+private def nilValue (w : List qH.{u}) : UB.{u} :=
+  OMA.PBW.word qi (w.map Subtype.val)
 
-private theorem eval_nilValue (w : List NilCoord.{u}) :
-    evalWord borelRootValue (w.map nilRoot) = nilValue w := by
+private theorem eval_nilValue (w : List qH.{u}) :
+    qE       qJ             (w.map nilRoot) = nilValue w := by
   induction w with
   | nil => rfl
   | cons p w ih =>
-    rw [List.map_cons,evalWord_cons,borelRootValue_nilRoot,ih]
+    rw [List.map_cons,zf,borelRootValue_nilRoot,ih]
     rfl
 
-private def sortNil (w : List NilCoord.{u}) : NilWord.{u} :=
-  ⟨(w : Multiset NilCoord.{u}).sort (· ≤ ·),Multiset.pairwise_sort _ _⟩
+private def sortNil (w : List qH.{u}) : NilWord.{u} :=
+  ⟨(w : Multiset qH.{u}).sort (· ≤ ·),Multiset.pairwise_sort _ _⟩
 
-private theorem sortNil_perm (w : List NilCoord.{u}) : (sortNil w).val.Perm w :=
+private theorem sortNil_perm (w : List qH.{u}) : (sortNil w).val.Perm w :=
   Multiset.coe_eq_coe.mp
-    (Multiset.sort_eq (w : Multiset NilCoord.{u}) (fun a b : NilCoord.{u} => a ≤ b))
+    (Multiset.sort_eq (w : Multiset qH.{u}) (fun a b : qH.{u} => a ≤ b))
 
-private theorem sortNil_length (w : List NilCoord.{u}) : (sortNil w).val.length = w.length :=
+private theorem sortNil_length (w : List qH.{u}) : (sortNil w).val.length = w.length :=
   (sortNil_perm w).length_eq
 
 private abbrev CEAllowed (k : ℕ) : Prop := k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4
 
 private abbrev borelD (k : ℕ) (hk : CEAllowed (k+1)) :
-    borelWedge.{u} (k+1) →ₗ[UB.{u}] borelWedge.{u} k :=
-  borelBoundary hk
+    qF.{u} (k+1) →ₗ[UB.{u}] qF.{u} k :=
+  zg hk
 
 private abbrev characterLineModule (χ : H.{u} →ₗ[ℂ] ℂ) : Module UB.{u} (ULift.{u} ℂ) :=
-  Module.compHom (ULift.{u} ℂ) (character χ).toRingHom
+  Module.compHom (ULift.{u} ℂ) (zQ χ).toRingHom
 
 private def borelLine : ModuleCat.{u} UB.{u} :=
   @ModuleCat.of UB.{u} _ (ULift.{u} ℂ) _ (characterLineModule lam.{u})
 
 private def lineOne : borelLine.{u} := ⟨1⟩
 
-private theorem lineOne_weight : lineOne.{u} ∈ weightPart borelLine (borelWt lam) := by
-  rw [mem_weightPart]
+private theorem lineOne_weight : lineOne.{u} ∈ qC         borelLine (borelWt lam) := by
+  rw [qY]
   intro h
   let a := borelCartanOut h
-  have he : borelCartanIn a = h := borelCartan_in_out h
+  have he : qf a = h := borelCartan_in_out h
   rw [← he]
   apply ULift.ext
-  change character lam (UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel a)) * 1 =
-    character lam (algebraMap ℂ UB.{u} (borelWt lam (borelCartanIn a))) * 1
+  change zQ lam (UniversalEnvelopingAlgebra.ι ℂ (zU a)) * 1 =
+    zQ lam (algebraMap ℂ UB.{u} (borelWt lam (qf a))) * 1
   rw [character_ι, cartanProjection_in, AlgHom.commutes, borelWt_apply]
   rfl
 
@@ -6919,22 +6919,22 @@ private theorem zeroWedge_nil (w : Wedge.{u} 0) : w.down.val = [] := by
 
 private def emptyWedge : Wedge.{u} 0 := ⟨⟨[],by decide⟩⟩
 
-private def borelAug : borelWedge.{u} 0 →ₗ[UB.{u}] borelLine.{u} :=
+private def borelAug : qF.{u} 0 →ₗ[UB.{u}] borelLine.{u} :=
   DirectSum.toModule UB.{u} (Wedge.{u} 0) borelLine fun w =>
     cartanHom lineOne (by
-      rw [zeroWedge_nil w, show wedgeWeight.{u} [] = 0 from rfl, add_zero]
+      rw [zeroWedge_nil w, show qG.{u} [] = 0 from rfl, add_zero]
       exact lineOne_weight)
 
 private theorem borelAug_gen (w : Wedge.{u} 0) :
-    borelAug (borelWedgeGen 0 w) = lineOne := by
-  rw [borelAug, borelWedgeGen, DirectSum.toModule_lof, cartanHom_gen]
+    borelAug (qe            0 w) = lineOne := by
+  rw [borelAug, qe, DirectSum.toModule_lof, cartanHom_gen]
 
 private theorem borelAug_surjective : Function.Surjective borelAug.{u} := by
   intro x
-  refine ⟨(algebraMap ℂ UB.{u} (show ULift.{u} ℂ from x).down) • borelWedgeGen 0 emptyWedge,?_⟩
+  refine ⟨(algebraMap ℂ UB.{u} (show ULift.{u} ℂ from x).down) • qe 0 emptyWedge,?_⟩
   rw [map_smul,borelAug_gen]
   apply ULift.ext
-  change character lam (algebraMap ℂ UB.{u} (show ULift.{u} ℂ from x).down) * 1 = _
+  change zQ lam (algebraMap ℂ UB.{u} (show ULift.{u} ℂ from x).down) * 1 = _
   rw [AlgHom.commutes]
   exact mul_one _
 
@@ -6946,18 +6946,18 @@ private theorem borelAug_boundary :
   intro w
   have h := w.down.property
   obtain ⟨x,he⟩ := List.length_eq_one_iff.mp (mem_spliceWedges_iff.mp h).2
-  have hx := (spliceWedges_mem h).subset (he.symm ▸ List.mem_singleton_self x)
-  have hx' := positiveRoots_spec x hx
-  change borelAug (borelBoundary (Or.inl rfl) (borelWedgeGen 1 w)) = 0
-  rw [borelBoundary_gen,he,show chainTerms [x] = [(1,[x],[])] from rfl,borelCollapse_terms]
+  have hx := (zv h).subset (he.symm ▸ List.mem_singleton_self x)
+  have hx' := zO x hx
+  change borelAug (zg (Or.inl rfl) (qe 1 w)) = 0
+  rw [borelBoundary_gen,he,show zY [x] = [(1,[x],[])] from rfl,borelCollapse_terms]
   simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero,one_zsmul]
-  rw [evalWord_cons,show evalWord borelRootValue [] = 1 from rfl,mul_one,
+  rw [zf,show qE qJ [] = 1 from rfl,mul_one,
     show ([] : Word) = emptyWedge.down.val from rfl,borelWedgeCell_gen]
-  rw [map_smul,borelAug_gen,borelRootValue,dif_pos hx']
+  rw [map_smul,borelAug_gen,qJ,dif_pos hx']
   apply ULift.ext
-  change character lam (UniversalEnvelopingAlgebra.ι ℂ (borelRoot x hx')) * 1 = 0
+  change zQ lam (UniversalEnvelopingAlgebra.ι ℂ (borelRoot x hx')) * 1 = 0
   rw [character_ι]
-  have hdiag : cartanProjection (borelRoot x hx') = (0 : H.{u}) := by
+  have hdiag : zN               (borelRoot x hx') = (0 : H.{u}) := by
     apply Subtype.ext
     apply Subtype.ext
     ext a b
@@ -6965,8 +6965,8 @@ private theorem borelAug_boundary :
     by_cases hab : a = b
     · subst b
       rw [Matrix.diagonal_apply_eq]
-      change (matrixUnit (toIdx x.1) (toIdx x.2) _).val a a = 0
-      rw [matrixUnit_val, Matrix.single_apply, if_neg]
+      change (qT (toIdx x.1) (toIdx x.2) _).val a a = 0
+      rw [zD, Matrix.single_apply, if_neg]
       rintro ⟨ha,hb⟩
       exact (ne_of_lt hx'.2) ((toIdx_eq_iff hx'.1.1 hx'.1.2).mp (ha.trans hb.symm))
     · exact Matrix.diagonal_apply_ne _ hab
@@ -6983,30 +6983,30 @@ local instance (Y : ModuleCat.{u} UB.{u}) : SMulCommClass ℂ UB.{u} Y where
     change algebraMap ℂ UB.{u} c • (b • y) = b • (algebraMap ℂ UB.{u} c • y)
     rw [← mul_smul, ← mul_smul, Algebra.commutes]
 
-private def truncateObj (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) : ModuleCat.{u} UB.{u} :=
+private def qX (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) : ModuleCat.{u} UB.{u} :=
   ModuleCat.of UB.{u} (borelTrunc B M)
 
-private def inducedTrunc (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) : ModuleCat.{u} U.{u} :=
-  ModuleCat.of U.{u} (Ind includeBorel (truncateObj B M))
+private def qc (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) : ModuleCat.{u} U.{u} :=
+  ModuleCat.of U.{u} (Ind qA (qX B M))
 
-private def inducedTruncMap (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
-    (f : M →ₗ[UB.{u}] N) : inducedTrunc B M →ₗ[U.{u}] inducedTrunc B N :=
-  inducedMap includeBorel
-    (show truncateObj B M →ₗ[UB.{u}] truncateObj B N from borelTruncMap B f)
+private def zA (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
+    (f : M →ₗ[UB.{u}] N) : qc B M →ₗ[U.{u}] qc B N :=
+  inducedMap qA
+    (show qX B M →ₗ[UB.{u}] qX B N from borelTruncMap B f)
 
 private theorem inducedTrunc_exact (B : WithTop ℝ) {M N P : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) (g : N →ₗ[UB.{u}] P) (he : Function.Exact f g)
-    (hN : (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart N χ) = ⊤) :
-    Function.Exact (inducedTruncMap B f) (inducedTruncMap B g) := by
+    (hN : (⨆ χ : zV.{u} →ₗ[ℂ] ℂ, qC N χ) = ⊤) :
+    Function.Exact (zA              B f) (zA              B g) := by
   classical
-  exact inducedMap_exact includeBorel lowerValue triangularEquiv triangularEquiv_single
+  exact inducedMap_exact qA qz zZ zR
     _ _ (borelTrunc_exact B f g he hN)
 
 private theorem inducedTrunc_surj (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) (hf : Function.Surjective f) :
-    Function.Surjective (inducedTruncMap B f) := by
+    Function.Surjective (zA              B f) := by
   classical
-  exact inducedMap_surjective includeBorel lowerValue triangularEquiv triangularEquiv_single
+  exact inducedMap_surjective qA qz zZ zR
     _ (borelTrunc_surj B f hf)
 
 
@@ -7016,16 +7016,16 @@ section
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' upperKey upperKey_inj
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' upperKey upperKey_inj
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance : LT UpperCoord.{u} := ⟨fun a b => upperKey a < upperKey b⟩
+local instance : LT qQ.{u} := ⟨fun a b => upperKey a < upperKey b⟩
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance : LT NilCoord.{u} := ⟨fun a b => a.val < b.val⟩
+local instance : LT qH.{u} := ⟨fun a b => a.val < b.val⟩
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 local instance (M : ModuleCat UB.{u}) : Module ℂ M :=
@@ -7033,17 +7033,17 @@ local instance (M : ModuleCat UB.{u}) : Module ℂ M :=
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance (priority := 2000) borelWedgeComplexModule (k : ℕ) : Module ℂ (borelWedge.{u} k) :=
-  Module.compHom (borelWedge.{u} k) (algebraMap ℂ UB.{u})
+local instance (priority := 2000) borelWedgeComplexModule (k : ℕ) : Module ℂ (qF.{u} k) :=
+  Module.compHom (qF.{u} k) (algebraMap ℂ UB.{u})
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance (priority := 2100) wedgeGroup (k : ℕ) : AddCommGroup (borelWedge.{u} k) :=
-  (borelWedge.{u} k).isAddCommGroup
+local instance (priority := 2100) wedgeGroup (k : ℕ) : AddCommGroup (qF.{u} k) :=
+  (qF.{u} k).isAddCommGroup
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-local instance (priority := 2100) wedgeSub (k : ℕ) : Sub (borelWedge.{u} k) :=
+local instance (priority := 2100) wedgeSub (k : ℕ) : Sub (qF.{u} k) :=
   (wedgeGroup k).toSubNegMonoid.toSub
 
 set_option maxHeartbeats 1200000 in
@@ -7060,8 +7060,8 @@ set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def borelWedgeScalarEquiv (k : ℕ) :
     @LinearEquiv ℂ ℂ _ _ (RingHom.id ℂ) (RingHom.id ℂ) _ _
-      (⨁ w : Wedge.{u} k, IndCartan (lam + wedgeWeight w.down.val)) (borelWedge.{u} k)
-      _ _ (DFinsupp.module (β := fun w : Wedge.{u} k => IndCartan (lam + wedgeWeight w.down.val))) (borelWedgeComplexModule k) where
+      (⨁ w : Wedge.{u} k, IndCartan (lam + qG w.down.val)) (qF.{u} k)
+      _ _ (DFinsupp.module (β := fun w : Wedge.{u} k => IndCartan (lam + qG w.down.val))) (borelWedgeComplexModule k) where
   toFun x := x
   invFun x := x
   left_inv _ := rfl
@@ -7076,60 +7076,60 @@ private def borelWedgeScalarEquiv (k : ℕ) :
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private abbrev chainWeight {k : ℕ} (w : Wedge.{u} k) : H.{u} →ₗ[ℂ] ℂ :=
-  lam + wedgeWeight w.down.val
+private abbrev zh {k : ℕ} (w : Wedge.{u} k) : H.{u} →ₗ[ℂ] ℂ :=
+  lam + qG w.down.val
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def borelChainBasis (k : ℕ) : Module.Basis (ChainIndex.{u} k) ℂ (borelWedge k) :=
-  ((DFinsupp.basis (fun w : Wedge.{u} k => indCartanBasis (chainWeight w))).reindex
+private def qM (k : ℕ) : Module.Basis (ChainIndex.{u} k) ℂ (qF k) :=
+  ((DFinsupp.basis (fun w : Wedge.{u} k => zE (zh w))).reindex
     (Equiv.sigmaEquivProd _ _)).map (borelWedgeScalarEquiv k)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelChainBasis_apply {k : ℕ} (w : Wedge.{u} k) (p : NilWord.{u}) :
-    borelChainBasis k (w,p) = upperValue p • borelWedgeGen k w := by
-  have h : DFinsupp.basis (fun v : Wedge.{u} k => indCartanBasis (chainWeight v)) ⟨w,p⟩ =
-      DFinsupp.single w (indCartanBasis (chainWeight w) p) := by
-    apply (DFinsupp.basis (fun v : Wedge.{u} k => indCartanBasis (chainWeight v))).repr.injective
+    qM              k (w,p) = qw         p • qe            k w := by
+  have h : DFinsupp.basis (fun v : Wedge.{u} k => zE (zh v)) ⟨w,p⟩ =
+      DFinsupp.single w (zE             (zh          w) p) := by
+    apply (DFinsupp.basis (fun v : Wedge.{u} k => zE (zh v))).repr.injective
     rw [Module.Basis.repr_self]
     change Finsupp.single ⟨w,p⟩ 1 =
       (sigmaFinsuppLequivDFinsupp ℂ).symm
-        (DFinsupp.mapRange (fun v => ⇑(indCartanBasis (chainWeight v)).repr)
-          (fun v => (indCartanBasis (chainWeight v)).repr.map_zero) (DFinsupp.single w (indCartanBasis (chainWeight w) p)))
+        (DFinsupp.mapRange (fun v => ⇑(zE (zh v)).repr)
+          (fun v => (zE (zh v)).repr.map_zero) (DFinsupp.single w (zE (zh w) p)))
     rw [DFinsupp.mapRange_single, Module.Basis.repr_self]
     apply (sigmaFinsuppLequivDFinsupp ℂ).injective
     rw [LinearEquiv.apply_symm_apply]
     exact sigmaFinsuppEquivDFinsupp_single _ _
   have he := congrArg (⇑(borelWedgeScalarEquiv k)) h
   refine Eq.trans ?_ (Eq.trans he ?_)
-  · let b := DFinsupp.basis (fun v : Wedge.{u} k => indCartanBasis (chainWeight v))
+  · let b := DFinsupp.basis (fun v : Wedge.{u} k => zE (zh v))
     let e := Equiv.sigmaEquivProd (Wedge.{u} k) (NilWord.{u})
     exact (Module.Basis.map_apply (b.reindex e) (borelWedgeScalarEquiv k) (w,p)).trans
       (congrArg (⇑(borelWedgeScalarEquiv k)) (Module.Basis.reindex_apply b e (w,p)))
   · change DirectSum.lof UB.{u} (Wedge.{u} k) (fun v => borelWedgeTerm k v) w
-      (indCartanBasis (chainWeight w) p) = _
-    rw [indCartanBasis_apply, borelWedgeGen, map_smul]
+      (zE (zh w) p) = _
+    rw [indCartanBasis_apply, qe, map_smul]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def chainFiltration (k n : ℕ) : Submodule ℂ (borelWedge.{u} k) :=
-  Submodule.span ℂ {x | ∃ q : ChainIndex.{u} k, q.2.val.length + k ≤ n ∧ borelChainBasis k q = x}
+private def qL (k n : ℕ) : Submodule ℂ (qF.{u} k) :=
+  Submodule.span ℂ {x | ∃ q : ChainIndex.{u} k, q.2.val.length + k ≤ n ∧ qM k q = x}
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem chainFiltration_mono (k : ℕ) {n m : ℕ} (h : n ≤ m) :
-    chainFiltration.{u} k n ≤ chainFiltration k m := by
+    qL.{u}              k n ≤ qL              k m := by
   apply Submodule.span_mono
   rintro _ ⟨q,hq,rfl⟩
   exact ⟨q,hq.trans h,rfl⟩
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem chainFiltration_exhaustive {k : ℕ} (x : borelWedge.{u} k) :
-    ∃ n, x ∈ chainFiltration k n := by
-  have h : x ∈ Submodule.span ℂ (Set.range (borelChainBasis k)) :=
-    (borelChainBasis k).span_eq.symm ▸ Submodule.mem_top
+private theorem chainFiltration_exhaustive {k : ℕ} (x : qF.{u} k) :
+    ∃ n, x ∈ qL              k n := by
+  have h : x ∈ Submodule.span ℂ (Set.range (qM k)) :=
+    (qM k).span_eq.symm ▸ Submodule.mem_top
   induction h using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨q,rfl⟩ := hy
@@ -7138,17 +7138,17 @@ private theorem chainFiltration_exhaustive {k : ℕ} (x : borelWedge.{u} k) :
   | add y z _ _ hy hz =>
     obtain ⟨n,hn⟩ := hy
     obtain ⟨m,hm⟩ := hz
-    exact ⟨max n m, (chainFiltration k (max n m)).add_mem
+    exact ⟨max n m, (qL k (max n m)).add_mem
       (chainFiltration_mono k (le_max_left _ _) hn) (chainFiltration_mono k (le_max_right _ _) hm)⟩
   | smul c y _ hy =>
     obtain ⟨n,hn⟩ := hy
-    exact ⟨n,(chainFiltration k n).smul_mem c hn⟩
+    exact ⟨n,(qL k n).smul_mem c hn⟩
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem chainFiltration_zero {k : ℕ} (hk : 0 < k)
-    {x : borelWedge.{u} k} (hx : x ∈ chainFiltration k 0) : x = 0 := by
-  suffices chainFiltration.{u} k 0 ≤ ⊥ from (Submodule.mem_bot (R := ℂ)).mp (this hx)
+    {x : qF.{u}         k} (hx : x ∈ qL              k 0) : x = 0 := by
+  suffices qL.{u} k 0 ≤ ⊥ from (Submodule.mem_bot (R := ℂ)).mp (this hx)
   apply Submodule.span_le.mpr
   rintro _ ⟨q,hq,rfl⟩
   omega
@@ -7158,151 +7158,151 @@ set_option synthInstance.maxHeartbeats 150000 in
 private theorem chainTotal_card {k : ℕ} (q : ChainIndex.{u} k) :
     (chainTotal q).card = q.2.val.length + k := by
   rw [chainTotal, Multiset.card_add, Multiset.coe_card, Multiset.coe_card]
-  exact congrArg (q.2.val.length + ·) (sortedWedgeEquiv k q.1).property.1
+  exact congrArg (q.2.val.length + ·) (qn k q.1).property.1
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def encodeChain (k : ℕ) : borelWedge.{u} k →ₗ[ℂ] OMA.Koszul.TotalSpace NilCoord.{u} :=
+private def encodeChain (k : ℕ) : qF.{u} k →ₗ[ℂ] OMA.Koszul.TotalSpace qH.{u} :=
   (Finsupp.linearCombination ℂ (fun q : ChainIndex.{u} k =>
-    OMA.Koszul.totalCell (chainTotal q) (wedgeNil q.1))).comp (borelChainBasis k).repr.toLinearMap
+    OMA.Koszul.totalCell (chainTotal q) (wedgeNil q.1))).comp (qM k).repr.toLinearMap
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def decodeChainCell (k : ℕ) (p : Multiset NilCoord.{u} × List NilCoord.{u}) :
-    borelWedge.{u} k :=
-  if h : p.2.length = k ∧ p.2.Pairwise (· < ·) ∧ (p.2 : Multiset NilCoord.{u}) ≤ p.1 then
-    let q := (totalWedgeEquiv k).symm ⟨(p.1,⟨p.2,h.1,h.2.1⟩),h.2.2⟩
-    borelChainBasis k ((sortedWedgeEquiv k).symm q.2,q.1)
+private def decodeChainCell (k : ℕ) (p : Multiset qH.{u} × List qH.{u}) :
+    qF.{u} k :=
+  if h : p.2.length = k ∧ p.2.Pairwise (· < ·) ∧ (p.2 : Multiset qH.{u}) ≤ p.1 then
+    let q := (zl k).symm ⟨(p.1,⟨p.2,h.1,h.2.1⟩),h.2.2⟩
+    qM k ((qn k).symm q.2,q.1)
   else 0
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def decodeChain (k : ℕ) : OMA.Koszul.TotalSpace NilCoord.{u} →ₗ[ℂ] borelWedge k :=
+private def decodeChain (k : ℕ) : OMA.Koszul.TotalSpace qH.{u} →ₗ[ℂ] qF k :=
   Finsupp.linearCombination ℂ (decodeChainCell k)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem decodeChain_cell {k : ℕ} (t : Multiset NilCoord.{u}) (w : List NilCoord.{u})
-    (hl : w.length = k) (hw : w.Pairwise (· < ·)) (hle : (w : Multiset NilCoord.{u}) ≤ t) :
+private theorem decodeChain_cell {k : ℕ} (t : Multiset qH.{u}) (w : List qH.{u})
+    (hl : w.length = k) (hw : w.Pairwise (· < ·)) (hle : (w : Multiset qH.{u}) ≤ t) :
     decodeChain k (OMA.Koszul.totalCell t w) =
-      borelChainBasis k ((sortedWedgeEquiv k).symm ⟨w,hl,hw⟩,
-        ((totalWedgeEquiv k).symm ⟨(t,⟨w,hl,hw⟩),hle⟩).1) := by
-  have h : w.length = k ∧ w.Pairwise (· < ·) ∧ (w : Multiset NilCoord.{u}) ≤ t := ⟨hl,hw,hle⟩
+      qM k ((qn k).symm ⟨w,hl,hw⟩,
+        ((zl              k).symm ⟨(t,⟨w,hl,hw⟩),hle⟩).1) := by
+  have h : w.length = k ∧ w.Pairwise (· < ·) ∧ (w : Multiset qH.{u}) ≤ t := ⟨hl,hw,hle⟩
   simp only [decodeChain, OMA.Koszul.totalCell, Finsupp.linearCombination_single, one_smul,
     decodeChainCell, dif_pos h]
   let v : SortedWedge.{u} k := ⟨w,hl,hw⟩
-  have he := congrArg (fun p => p.val.2) ((totalWedgeEquiv k).apply_symm_apply ⟨(t,v),hle⟩)
-  change ((totalWedgeEquiv k).symm ⟨(t,v),hle⟩).2 = v at he
-  change borelChainBasis k ((sortedWedgeEquiv k).symm
-      ((totalWedgeEquiv k).symm ⟨(t,v),hle⟩).2, ((totalWedgeEquiv k).symm ⟨(t,v),hle⟩).1) = _
+  have he := congrArg (fun p => p.val.2) ((zl k).apply_symm_apply ⟨(t,v),hle⟩)
+  change ((zl k).symm ⟨(t,v),hle⟩).2 = v at he
+  change qM k ((qn k).symm
+      ((zl k).symm ⟨(t,v),hle⟩).2, ((zl k).symm ⟨(t,v),hle⟩).1) = _
   rw [he]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem encodeChain_basis {k : ℕ} (p : ChainIndex.{u} k) :
-    encodeChain k (borelChainBasis k p) = OMA.Koszul.totalCell (chainTotal p) (wedgeNil p.1) := by
+    encodeChain k (qM              k p) = OMA.Koszul.totalCell (chainTotal p) (wedgeNil p.1) := by
   simp only [encodeChain, LinearMap.comp_apply, LinearEquiv.coe_coe, Module.Basis.repr_self,
     Finsupp.linearCombination_single, one_smul]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem decode_encode_basis {k : ℕ} (p : ChainIndex.{u} k) :
-    decodeChain k (encodeChain k (borelChainBasis k p)) = borelChainBasis k p := by
+    decodeChain k (encodeChain k (qM              k p)) = qM              k p := by
   obtain ⟨w,p⟩ := p
   rw [encodeChain_basis (w,p)]
-  let d := sortedWedgeEquiv k w
+  let d := qn k w
   change decodeChain k (OMA.Koszul.totalCell
-    ((p.val : Multiset NilCoord.{u}) + (d.val : Multiset NilCoord.{u})) d.val) = _
+    ((p.val : Multiset qH.{u}) + (d.val : Multiset qH.{u})) d.val) = _
   rw [decodeChain_cell _ _ d.property.1 d.property.2 (Multiset.le_add_left _ _)]
-  change borelChainBasis k ((sortedWedgeEquiv k).symm (sortedWedgeEquiv k w),
-    ((totalWedgeEquiv k).symm ((totalWedgeEquiv k) (p,sortedWedgeEquiv k w))).1) = _
+  change qM k ((qn k).symm (qn k w),
+    ((zl k).symm ((zl k) (p,qn k w))).1) = _
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem encode_decode_cell {k : ℕ}
-    {t : Multiset NilCoord.{u}} {w : List NilCoord.{u}}
-    (hl : w.length = k) (hw : w.Pairwise (· < ·)) (hle : (w : Multiset NilCoord.{u}) ≤ t) :
+    {t : Multiset qH.{u}} {w : List qH.{u}}
+    (hl : w.length = k) (hw : w.Pairwise (· < ·)) (hle : (w : Multiset qH.{u}) ≤ t) :
     encodeChain k (decodeChain k (OMA.Koszul.totalCell t w)) = OMA.Koszul.totalCell t w := by
   rw [decodeChain_cell _ _ hl hw hle, encodeChain_basis]
   let q : SortedWedge.{u} k := ⟨w,hl,hw⟩
-  let r := (totalWedgeEquiv k).symm ⟨(t,q),hle⟩
-  have hr := (totalWedgeEquiv k).apply_symm_apply ⟨(t,q),hle⟩
-  change OMA.Koszul.totalCell ((r.1.val : Multiset NilCoord.{u}) +
-    ((sortedWedgeEquiv k ((sortedWedgeEquiv k).symm q)).val : Multiset NilCoord.{u}))
-    (sortedWedgeEquiv k ((sortedWedgeEquiv k).symm q)).val = _
+  let r := (zl k).symm ⟨(t,q),hle⟩
+  have hr := (zl k).apply_symm_apply ⟨(t,q),hle⟩
+  change OMA.Koszul.totalCell ((r.1.val : Multiset qH.{u}) +
+    ((qn k ((qn k).symm q)).val : Multiset qH.{u}))
+    (qn k ((qn k).symm q)).val = _
   rw [Equiv.apply_symm_apply]
-  exact congrArg (fun v : {p : Multiset NilCoord.{u} × SortedWedge.{u} k //
-      (↑p.2.val : Multiset NilCoord.{u}) ≤ p.1} => OMA.Koszul.totalCell v.val.1 v.val.2.val) hr
+  exact congrArg (fun v : {p : Multiset qH.{u} × SortedWedge.{u} k //
+      (↑p.2.val : Multiset qH.{u}) ≤ p.1} => OMA.Koszul.totalCell v.val.1 v.val.2.val) hr
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def leadingProjection (n : ℕ) :
-    OMA.Koszul.TotalSpace NilCoord.{u} →ₗ[ℂ] OMA.Koszul.TotalSpace NilCoord.{u} :=
+    OMA.Koszul.TotalSpace qH.{u} →ₗ[ℂ] OMA.Koszul.TotalSpace qH.{u} :=
   Finsupp.linearCombination ℂ fun q => if q.1.card = n then OMA.Koszul.totalCell q.1 q.2 else 0
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingProjection_cell (n : ℕ) (t : Multiset NilCoord.{u}) (w : List NilCoord.{u}) :
+private theorem leadingProjection_cell (n : ℕ) (t : Multiset qH.{u}) (w : List qH.{u}) :
     leadingProjection n (OMA.Koszul.totalCell t w) =
       if t.card = n then OMA.Koszul.totalCell t w else 0 := by
   simp only [leadingProjection, OMA.Koszul.totalCell, Finsupp.linearCombination_single, one_smul]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def leadingChain (k n : ℕ) := (leadingProjection.{u} n).comp (encodeChain k)
+private def qo (k n : ℕ) := (leadingProjection.{u} n).comp (encodeChain k)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem leadingChain_basis {k n : ℕ} (p : ChainIndex.{u} k) :
-    leadingChain k n (borelChainBasis k p) =
+    qo k n (qM k p) =
       if p.2.val.length + k = n then OMA.Koszul.totalCell (chainTotal p) (wedgeNil p.1) else 0 := by
-  change leadingProjection n (encodeChain k (borelChainBasis k p)) = _
+  change leadingProjection n (encodeChain k (qM k p)) = _
   rw [encodeChain_basis, leadingProjection_cell, chainTotal_card]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingChain_mem (k n : ℕ) (x : borelWedge.{u} k) :
-    leadingChain k n x ∈ OMA.Koszul.totalDegree k n := by
-  suffices (⊤ : Submodule ℂ (borelWedge.{u} k)) ≤ (OMA.Koszul.totalDegree (I := NilCoord.{u}) k n).comap (leadingChain k n) from
+private theorem leadingChain_mem (k n : ℕ) (x : qF.{u} k) :
+    qo           k n x ∈ OMA.Koszul.totalDegree k n := by
+  suffices (⊤ : Submodule ℂ (qF.{u} k)) ≤ (OMA.Koszul.totalDegree (I := qH.{u}) k n).comap (qo k n) from
     this (Submodule.mem_top (x := x))
-  rw [← (borelChainBasis k).span_eq]
+  rw [← (qM k).span_eq]
   apply Submodule.span_le.mpr
   rintro _ ⟨p,rfl⟩
-  change leadingChain k n (borelChainBasis k p) ∈ OMA.Koszul.totalDegree k n
+  change qo k n (qM k p) ∈ OMA.Koszul.totalDegree k n
   rw [leadingChain_basis]
   split
   · rename_i hn
-    exact Submodule.subset_span ⟨_,_,(chainTotal_card p).trans hn,(sortedWedgeEquiv k p.1).property.1,
-      (sortedWedgeEquiv k p.1).property.2,Multiset.le_add_left _ _,rfl⟩
+    exact Submodule.subset_span ⟨_,_,(chainTotal_card p).trans hn,(qn k p.1).property.1,
+      (qn k p.1).property.2,Multiset.le_add_left _ _,rfl⟩
   · exact Submodule.zero_mem _
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingChain_lower {k n : ℕ} {x : borelWedge.{u} k}
-    (hx : x ∈ chainFiltration k n) : leadingChain k (n+1) x = 0 := by
-  suffices chainFiltration.{u} k n ≤ LinearMap.ker (leadingChain k (n+1)) from this hx
+private theorem leadingChain_lower {k n : ℕ} {x : qF.{u} k}
+    (hx : x ∈ qL              k n) : qo           k (n+1) x = 0 := by
+  suffices qL.{u} k n ≤ LinearMap.ker (qo k (n+1)) from this hx
   apply Submodule.span_le.mpr
   rintro _ ⟨p,hp,rfl⟩
-  change leadingChain k (n+1) (borelChainBasis k p) = 0
+  change qo k (n+1) (qM k p) = 0
   rw [leadingChain_basis,if_neg (by omega)]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingChain_lift {k n : ℕ} {x : OMA.Koszul.TotalSpace NilCoord.{u}}
+private theorem leadingChain_lift {k n : ℕ} {x : OMA.Koszul.TotalSpace qH.{u}}
     (hx : x ∈ OMA.Koszul.totalDegree k n) :
-    decodeChain k x ∈ chainFiltration k n ∧ leadingChain k n (decodeChain k x) = x := by
-  let S := (chainFiltration.{u} k n).comap (decodeChain k) ⊓
-    LinearMap.ker ((leadingChain k n).comp (decodeChain k) - LinearMap.id)
+    decodeChain k x ∈ qL              k n ∧ qo           k n (decodeChain k x) = x := by
+  let S := (qL.{u} k n).comap (decodeChain k) ⊓
+    LinearMap.ker ((qo k n).comp (decodeChain k) - LinearMap.id)
   suffices OMA.Koszul.totalDegree k n ≤ S from ⟨(this hx).1,sub_eq_zero.mp (this hx).2⟩
   apply Submodule.span_le.mpr
   rintro _ ⟨t,w,ht,hl,hw,hle,rfl⟩
   refine ⟨?_,?_⟩
-  · change decodeChain k (OMA.Koszul.totalCell t w) ∈ chainFiltration k n
-    let q := (totalWedgeEquiv k).symm ⟨(t,⟨w,hl,hw⟩),hle⟩
-    have he := congrArg (fun p => p.val.1) ((totalWedgeEquiv k).apply_symm_apply
+  · change decodeChain k (OMA.Koszul.totalCell t w) ∈ qL k n
+    let q := (zl k).symm ⟨(t,⟨w,hl,hw⟩),hle⟩
+    have he := congrArg (fun p => p.val.1) ((zl k).apply_symm_apply
       ⟨(t,⟨w,hl,hw⟩),hle⟩)
-    change (q.1.val : Multiset NilCoord.{u}) + (w : Multiset NilCoord.{u}) = t at he
+    change (q.1.val : Multiset qH.{u}) + (w : Multiset qH.{u}) = t at he
     have hh := congrArg Multiset.card he
     simp only [Multiset.card_add,Multiset.coe_card,ht,hl] at hh
     rw [decodeChain_cell _ _ hl hw hle]
@@ -7313,15 +7313,15 @@ private theorem leadingChain_lift {k n : ℕ} {x : OMA.Koszul.TotalSpace NilCoor
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingChain_reduce {k n : ℕ} {x : borelWedge.{u} k}
-    (hx : x ∈ chainFiltration k (n+1)) (hz : leadingChain k (n+1) x = 0) :
-    x ∈ chainFiltration k n := by
-  have he : chainFiltration.{u} k (n+1) ≤ (chainFiltration k n).comap
-      ((LinearMap.id : borelWedge.{u} k →ₗ[ℂ] borelWedge.{u} k) -
-        (decodeChain k).comp (leadingChain k (n+1))) := by
+private theorem leadingChain_reduce {k n : ℕ} {x : qF.{u} k}
+    (hx : x ∈ qL k (n+1)) (hz : qo k (n+1) x = 0) :
+    x ∈ qL              k n := by
+  have he : qL.{u} k (n+1) ≤ (qL k n).comap
+      ((LinearMap.id : qF.{u} k →ₗ[ℂ] qF.{u} k) -
+        (decodeChain k).comp (qo           k (n+1))) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨p,hp,rfl⟩
-    change borelChainBasis k p - decodeChain k (leadingChain k (n+1) (borelChainBasis k p)) ∈ chainFiltration k n
+    change qM k p - decodeChain k (qo k (n+1) (qM k p)) ∈ qL k n
     rw [leadingChain_basis]
     split
     · have hh := decode_encode_basis p
@@ -7332,111 +7332,111 @@ private theorem leadingChain_reduce {k n : ℕ} {x : borelWedge.{u} k}
       rw [map_zero,sub_zero]
       exact Submodule.subset_span ⟨p,by omega,rfl⟩
   have h := he hx
-  change x - decodeChain k (leadingChain k (n+1) x) ∈ chainFiltration k n at h
+  change x - decodeChain k (qo k (n+1) x) ∈ qL k n at h
   simpa only [hz,map_zero,sub_zero] using h
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem nilAction_filtration (k : ℕ) (w : Wedge.{u} k)
-    (v : List NilCoord.{u}) {n : ℕ} (hkn : k ≤ n) (hn : v.length + k ≤ n + 1) :
-    nilValue v • borelWedgeGen k w - borelChainBasis k (w,sortNil v) ∈ chainFiltration k n := by
+    (v : List qH.{u}) {n : ℕ} (hkn : k ≤ n) (hn : v.length + k ≤ n + 1) :
+    nilValue v • qe            k w - qM              k (w,sortNil v) ∈ qL              k n := by
   rw [borelChainBasis_apply]
   let g := DirectSum.lof UB.{u} (Wedge.{u} k) (fun w => borelWedgeTerm k w) w
-  let f : IndCartan (chainWeight w) →ₗ[ℂ] borelWedge.{u} k :=
+  let f : IndCartan (zh w) →ₗ[ℂ] qF.{u} k :=
     { toAddHom := g.toAddHom
       map_smul' := fun c x => by
         change g (c • x) = (algebraMap ℂ UB.{u} c) • g x
         rw [IsScalarTower.algebraMap_smul UB.{u} c x |>.symm]
         exact g.map_smul _ _ }
-  have ht : upperLengthSpan (chainWeight w) (n-k) ≤ (chainFiltration k n).comap f := by
+  have ht : upperLengthSpan (zh          w) (n-k) ≤ (qL              k n).comap f := by
     apply Submodule.span_le.mpr
     rintro _ ⟨p,hp,rfl⟩
-    change f (indCartanBasis (chainWeight w) p) ∈ chainFiltration k n
-    rw [show f (indCartanBasis (chainWeight w) p) = borelChainBasis k (w,p) from by
+    change f (zE (zh w) p) ∈ qL k n
+    rw [show f (zE             (zh          w) p) = qM              k (w,p) from by
       rw [borelChainBasis_apply,indCartanBasis_apply]
       exact map_smul (DirectSum.lof UB.{u} _ (fun w => borelWedgeTerm k w) w) _ _]
     exact Submodule.subset_span ⟨(w,p),by dsimp; omega,rfl⟩
   have hk : v.length ≤ (n-k) + 1 := by omega
-  have hp := ht (nil_word_perm_action (chainWeight w) (sortNil_perm v).symm hk)
-  change f (nilValue v • cartanGen (chainWeight w) -
-    upperValue (sortNil v) • cartanGen (chainWeight w)) ∈ chainFiltration k n at hp
+  have hp := ht (nil_word_perm_action (zh w) (sortNil_perm v).symm hk)
+  change f (nilValue v • zn (zh w) -
+    qw (sortNil v) • zn (zh w)) ∈ qL k n at hp
   rw [map_sub] at hp
-  change g (nilValue v • cartanGen (chainWeight w)) -
-    g (upperValue (sortNil v) • cartanGen (chainWeight w)) ∈ _ at hp
+  change g (nilValue v • zn (zh w)) -
+    g (qw (sortNil v) • zn (zh w)) ∈ _ at hp
   rw [g.map_smul, g.map_smul] at hp
   exact hp
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem nilAction_mem (k : ℕ) (w : Wedge.{u} k) (v : List NilCoord.{u})
+private theorem nilAction_mem (k : ℕ) (w : Wedge.{u} k) (v : List qH.{u})
     {n : ℕ} (hkn : k ≤ n) (hn : v.length + k ≤ n + 1) :
-    nilValue v • borelWedgeGen k w ∈ chainFiltration k (n+1) := by
+    nilValue v • qe            k w ∈ qL              k (n+1) := by
   have h := chainFiltration_mono k (Nat.le_succ n) (nilAction_filtration k w v hkn hn)
-  have hv : borelChainBasis k (w,sortNil v) ∈ chainFiltration k (n+1) :=
+  have hv : qM k (w,sortNil v) ∈ qL k (n+1) :=
     Submodule.subset_span ⟨_,by simpa only [sortNil_length] using hn,rfl⟩
-  simpa only [sub_add_cancel] using (chainFiltration k (n+1)).add_mem h hv
+  simpa only [sub_add_cancel] using (qL k (n+1)).add_mem h hv
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem leadingChain_nilAction (k : ℕ) (w : Wedge.{u} k) (v : List NilCoord.{u})
+private theorem leadingChain_nilAction (k : ℕ) (w : Wedge.{u} k) (v : List qH.{u})
     {n : ℕ} (hkn : k ≤ n) (hn : v.length + k ≤ n + 1) :
-    leadingChain k (n+1) (nilValue v • borelWedgeGen k w) =
+    qo k (n+1) (nilValue v • qe k w) =
       if v.length+k = n+1 then
-        OMA.Koszul.totalCell ((v : Multiset NilCoord.{u}) + (wedgeNil w : Multiset NilCoord.{u})) (wedgeNil w)
+        OMA.Koszul.totalCell ((v : Multiset qH.{u}) + (wedgeNil w : Multiset qH.{u})) (wedgeNil w)
       else 0 := by
   have h := leadingChain_lower (nilAction_filtration k w v hkn hn)
   rw [map_sub,sub_eq_zero] at h
   rw [h,leadingChain_basis,sortNil_length]
   change (if v.length+k = n+1 then OMA.Koszul.totalCell
-    (((sortNil v).val : Multiset NilCoord.{u}) + (wedgeNil w : Multiset NilCoord.{u})) (wedgeNil w) else 0) = _
+    (((sortNil v).val : Multiset qH.{u}) + (wedgeNil w : Multiset qH.{u})) (wedgeNil w) else 0) = _
   rw [Multiset.coe_eq_coe.mpr (sortNil_perm v)]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def complexD (k : ℕ) (hk : CEAllowed (k+1)) :
-    borelWedge.{u} (k+1) →ₗ[ℂ] borelWedge.{u} k where
+    qF.{u} (k+1) →ₗ[ℂ] qF.{u} k where
   toAddHom := (borelD k hk).toAddHom
   map_smul' c x := (borelD k hk).map_smul (algebraMap ℂ UB.{u} c) x
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def actTerm (k : ℕ) (p : NilWord.{u}) (t : ChainTerm) : borelWedge.{u} k :=
-  t.1 • ((upperValue p * evalWord borelRootValue t.2.1) • borelWedgeCell k t.2.2)
+private def actTerm (k : ℕ) (p : NilWord.{u}) (t : qs) : qF.{u} k :=
+  t.1 • ((qw p * qE qJ t.2.1) • zF k t.2.2)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelD_basis (k : ℕ) (hk : CEAllowed (k+1))
     (w : Wedge.{u} (k+1)) (p : NilWord.{u}) :
-    borelD k hk (borelChainBasis (k+1) (w,p)) =
+    borelD k hk (qM (k+1) (w,p)) =
       ((actionTerms w.down.val).map (actTerm k p)).sum +
       ((bracketTerms w.down.val).map (actTerm k p)).sum := by
   rw [borelChainBasis_apply,map_smul,borelBoundary_gen,borelCollapse_terms,
-    chainTerms,List.map_append,List.sum_append]
+    zY,List.map_append,List.sum_append]
   simp only [Nat.add_sub_cancel]
-  rw [(borelWedge.{u} k).isModule.toDistribMulAction.smul_add]
-  let f : borelWedge.{u} k →+ borelWedge.{u} k :=
-    { toFun := fun x => upperValue p • x
-      map_zero' := (borelWedge.{u} k).isModule.toDistribMulAction.smul_zero (upperValue p)
-      map_add' := fun x y => (borelWedge.{u} k).isModule.toDistribMulAction.smul_add (upperValue p) x y }
-  have hf (l : List (borelWedge.{u} k)) : upperValue p • l.sum = (l.map f).sum :=
+  rw [(qF.{u} k).isModule.toDistribMulAction.smul_add]
+  let f : qF.{u} k →+ qF.{u} k :=
+    { toFun := fun x => qw p • x
+      map_zero' := (qF.{u} k).isModule.toDistribMulAction.smul_zero (qw p)
+      map_add' := fun x y => (qF.{u} k).isModule.toDistribMulAction.smul_add (qw p) x y }
+  have hf (l : List (qF.{u} k)) : qw p • l.sum = (l.map f).sum :=
     map_list_sum f l
   congr 1 <;> rw [hf,List.map_map] <;> apply congrArg List.sum <;>
     apply List.map_congr_left <;> rintro ⟨c,a,v⟩ _
   all_goals
-    change upperValue p • ((c • evalWord borelRootValue a) • borelWedgeCell k v) = _
-    let g : UB.{u} →ₗ[ℤ] borelWedge.{u} k :=
-      (((LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (borelWedgeCell k v)).restrictScalars ℤ)
-    change upperValue p • g (c • evalWord borelRootValue a) = _
+    change qw p • ((c • qE qJ a) • zF k v) = _
+    let g : UB.{u} →ₗ[ℤ] qF.{u} k :=
+      (((LinearMap.id : UB.{u} →ₗ[UB.{u}] UB.{u}).smulRight (zF k v)).restrictScalars ℤ)
+    change qw p • g (c • qE qJ a) = _
     rw [map_smul]
-    rw [smul_comm (upperValue p) c]
-    change c • (upperValue p • (evalWord borelRootValue a • borelWedgeCell k v)) =
-      c • ((upperValue p * evalWord borelRootValue a) • borelWedgeCell k v)
+    rw [smul_comm (qw p) c]
+    change c • (qw p • (qE qJ a • zF k v)) =
+      c • ((qw p * qE qJ a) • zF k v)
     exact congrArg (c • ·)
-      ((borelWedge.{u} k).isModule.toMulAction.mul_smul _ _ _).symm
+      ((qF.{u} k).isModule.toMulAction.mul_smul _ _ _).symm
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem bracketTerms_word_empty (w : Word) (t : ChainTerm)
+private theorem bracketTerms_word_empty (w : Word) (t : qs)
     (ht : t ∈ bracketTerms w) : t.2.1 = [] := by
   unfold bracketTerms at ht
   obtain ⟨⟨x,i⟩,_,he⟩ := List.mem_flatMap.mp ht
@@ -7454,9 +7454,9 @@ private theorem bracketTerms_word_empty (w : Word) (t : ChainTerm)
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem actTerm_bracket (k : ℕ) (hk : CEAllowed (k+1))
-    (w : Wedge.{u} (k+1)) (p : NilWord.{u}) (t : ChainTerm)
+    (w : Wedge.{u} (k+1)) (p : NilWord.{u}) (t : qs)
     (ht : t ∈ bracketTerms w.down.val) :
-    ∃ v : Wedge.{u} k, actTerm k p t = t.1 • borelChainBasis k (v,p) := by
+    ∃ v : Wedge.{u} k, actTerm k p t = t.1 • qM              k (v,p) := by
   have ha := bracketTerms_word_empty _ _ ht
   obtain ⟨c,a,v⟩ := t
   change a = [] at ha
@@ -7464,39 +7464,39 @@ private theorem actTerm_bracket (k : ℕ) (hk : CEAllowed (k+1))
   have hm := (weightedTerm_spec hk w (List.mem_append_right _ ht)).2.1
   let v' : Wedge.{u} k := ⟨⟨v,hm⟩⟩
   refine ⟨v',?_⟩
-  change c • ((upperValue p * 1) • borelWedgeCell k v'.down.val) = c • borelChainBasis k (v',p)
+  change c • ((qw p * 1) • zF k v'.down.val) = c • qM k (v',p)
   rw [mul_one,borelWedgeCell_gen,borelChainBasis_apply]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem actTerm_delete (k : ℕ) (w : Wedge.{u} (k+1)) (p : NilWord.{u})
-    (x : NilCoord.{u}) (i : ℕ) (hi : i < (wedgeNil w).length) :
+    (x : qH.{u}) (i : ℕ) (hi : i < (wedgeNil w).length) :
     ∃ v : Wedge.{u} k, wedgeNil v = (wedgeNil w).eraseIdx i ∧
       actTerm k p (sign i, [nilRoot x], w.down.val.eraseIdx i) =
-        sign i • (nilValue (p.val ++ [x]) • borelWedgeGen k v) := by
+        sign i • (nilValue (p.val ++ [x]) • qe            k v) := by
   let l := (wedgeNil w).eraseIdx i
   have hl : l.length = k := by
     change ((wedgeNil w).eraseIdx i).length = k
     rw [List.length_eraseIdx_of_lt hi,show (wedgeNil w).length = k+1 from
-      (sortedWedgeEquiv (k+1) w).property.1]
+      (qn (k+1) w).property.1]
     rfl
   have hs : l.Pairwise (· < ·) :=
-    (sortedWedgeEquiv (k+1) w).property.2.sublist (List.eraseIdx_sublist _ _)
-  let v := (sortedWedgeEquiv k).symm ⟨l,hl,hs⟩
+    (qn (k+1) w).property.2.sublist (List.eraseIdx_sublist _ _)
+  let v := (qn k).symm ⟨l,hl,hs⟩
   have hv : wedgeNil v = l :=
-    congrArg Subtype.val ((sortedWedgeEquiv k).apply_symm_apply ⟨l,hl,hs⟩)
+    congrArg Subtype.val ((qn k).apply_symm_apply ⟨l,hl,hs⟩)
   refine ⟨v,hv,?_⟩
   have he : w.down.val.eraseIdx i = v.down.val := by
     rw [← wedgeNil_map w,List.eraseIdx_map]
     change l.map nilRoot = _
     rw [← hv,wedgeNil_map]
-  have ha : nilValue (p.val ++ [x]) = upperValue p * nilValue [x] := by
+  have ha : nilValue (p.val ++ [x]) = qw         p * nilValue [x] := by
     simp only [nilValue,List.map_append,word_append]
     rfl
-  have hb := eval_nilValue ([x] : List NilCoord.{u})
-  change evalWord borelRootValue [nilRoot x] = nilValue [x] at hb
-  change sign i • ((upperValue p * evalWord borelRootValue [nilRoot x]) •
-    borelWedgeCell k (w.down.val.eraseIdx i)) = _
+  have hb := eval_nilValue ([x] : List qH.{u})
+  change qE qJ [nilRoot x] = nilValue [x] at hb
+  change sign i • ((qw p * qE qJ [nilRoot x]) •
+    zF k (w.down.val.eraseIdx i)) = _
   rw [he,borelWedgeCell_gen,hb,ha]
 
 set_option maxHeartbeats 1200000 in
@@ -7508,22 +7508,22 @@ private theorem zipIdx_wedgeNil {k : ℕ} (w : Wedge.{u} k) :
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem total_delete (k : ℕ) (w : Wedge.{u} (k+1)) (p : NilWord.{u})
-    {x : NilCoord.{u}} {i : ℕ} (h : (x,i) ∈ (wedgeNil w).zipIdx) :
-    ((p.val ++ [x] : List NilCoord.{u}) : Multiset NilCoord.{u}) + (wedgeNil w).eraseIdx i =
+    {x : qH.{u}} {i : ℕ} (h : (x,i) ∈ (wedgeNil w).zipIdx) :
+    ((p.val ++ [x] : List qH.{u}) : Multiset qH.{u}) + (wedgeNil w).eraseIdx i =
       chainTotal (w,p) := by
   have hi := List.mem_zipIdx' h
   have hx := List.getElem_cons_eraseIdx_perm (n := i) hi.1
   have hm := Multiset.coe_eq_coe.mpr (hi.2.symm ▸ hx)
-  change ((p.val ++ [x] : List NilCoord.{u}) : Multiset NilCoord.{u}) +
-    ((wedgeNil w).eraseIdx i : Multiset NilCoord.{u}) = (p.val : Multiset NilCoord.{u}) + _
+  change ((p.val ++ [x] : List qH.{u}) : Multiset qH.{u}) +
+    ((wedgeNil w).eraseIdx i : Multiset qH.{u}) = (p.val : Multiset qH.{u}) + _
   rw [← Multiset.coe_add,add_assoc,Multiset.coe_add,← Multiset.coe_add]
-  exact congrArg ((p.val : Multiset NilCoord.{u}) + ·) hm
+  exact congrArg ((p.val : Multiset qH.{u}) + ·) hm
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelD_filtered_basis (k : ℕ) (hk : CEAllowed (k+1))
     (w : Wedge.{u} (k+1)) (p : NilWord.{u}) {n : ℕ} (hn : p.val.length + (k+1) ≤ n+1) :
-    borelD k hk (borelChainBasis (k+1) (w,p)) ∈ chainFiltration k (n+1) := by
+    borelD k hk (qM              (k+1) (w,p)) ∈ qL              k (n+1) := by
   rw [borelD_basis k hk w p]
   apply Submodule.add_mem
   · rw [actionTerms,zipIdx_wedgeNil,List.map_map,List.map_map]
@@ -7545,7 +7545,7 @@ private theorem borelD_filtered_basis (k : ℕ) (hk : CEAllowed (k+1))
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelD_filtered (k n : ℕ) (hk : CEAllowed (k+1)) :
-    chainFiltration.{u} (k+1) (n+1) ≤ (chainFiltration k (n+1)).comap (complexD k hk) := by
+    qL.{u}              (k+1) (n+1) ≤ (qL              k (n+1)).comap (complexD k hk) := by
   apply Submodule.span_le.mpr
   rintro _ ⟨⟨w,p⟩,hp,rfl⟩
   exact borelD_filtered_basis k hk w p hp
@@ -7554,10 +7554,10 @@ set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem leadingChain_boundary_basis (k : ℕ) (hk : CEAllowed (k+1))
     (w : Wedge.{u} (k+1)) (p : NilWord.{u}) {n : ℕ} (hn : p.val.length + (k+1) ≤ n+1) :
-    leadingChain k (n+1) (borelD k hk (borelChainBasis (k+1) (w,p))) =
-      OMA.Koszul.totalBoundary (leadingChain (k+1) (n+1) (borelChainBasis (k+1) (w,p))) := by
+    qo k (n+1) (borelD k hk (qM (k+1) (w,p))) =
+      OMA.Koszul.totalBoundary (qo           (k+1) (n+1) (qM              (k+1) (w,p))) := by
   rw [borelD_basis k hk w p,leadingChain_basis,map_add,map_list_sum,map_list_sum]
-  have hb : (((bracketTerms w.down.val).map (actTerm k p)).map (leadingChain k (n+1))).sum = 0 := by
+  have hb : (((bracketTerms w.down.val).map (actTerm k p)).map (qo           k (n+1))).sum = 0 := by
     apply List.sum_eq_zero
     intro a ha
     obtain ⟨b,hb,rfl⟩ := List.mem_map.mp ha
@@ -7571,7 +7571,7 @@ private theorem leadingChain_boundary_basis (k : ℕ) (hk : CEAllowed (k+1))
     apply List.map_congr_left
     rintro ⟨x,i⟩ hi
     obtain ⟨v,he,hv⟩ := actTerm_delete k w p x i (List.mem_zipIdx' hi).1
-    change leadingChain k (n+1) (actTerm k p (sign i,[nilRoot x],w.down.val.eraseIdx i)) = _
+    change qo k (n+1) (actTerm k p (sign i,[nilRoot x],w.down.val.eraseIdx i)) = _
     rw [hv,map_zsmul,leadingChain_nilAction k v _ (by omega)
       (by simp only [List.length_append,List.length_singleton]; omega),
       if_pos (by simp only [List.length_append,List.length_singleton]; omega),he,total_delete k w p hi]
@@ -7580,7 +7580,7 @@ private theorem leadingChain_boundary_basis (k : ℕ) (hk : CEAllowed (k+1))
     intro a ha
     obtain ⟨⟨x,i⟩,hi,rfl⟩ := List.mem_map.mp ha
     obtain ⟨v,_,hv⟩ := actTerm_delete k w p x i (List.mem_zipIdx' hi).1
-    change leadingChain k (n+1) (actTerm k p (sign i,[nilRoot x],w.down.val.eraseIdx i)) = 0
+    change qo k (n+1) (actTerm k p (sign i,[nilRoot x],w.down.val.eraseIdx i)) = 0
     rw [hv,map_zsmul,leadingChain_nilAction k v _ (by omega)
       (by simp only [List.length_append,List.length_singleton]; omega),
       if_neg (by simp only [List.length_append,List.length_singleton]; omega),zsmul_zero]
@@ -7588,12 +7588,12 @@ private theorem leadingChain_boundary_basis (k : ℕ) (hk : CEAllowed (k+1))
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem leadingChain_boundary (k : ℕ) (hk : CEAllowed (k+1)) {n : ℕ}
-    {x : borelWedge.{u} (k+1)} (hx : x ∈ chainFiltration (k+1) (n+1)) :
-    leadingChain k (n+1) (borelD k hk x) =
-      OMA.Koszul.totalBoundary (leadingChain (k+1) (n+1) x) := by
-  suffices chainFiltration.{u} (k+1) (n+1) ≤ LinearMap.ker
-    ((leadingChain k (n+1)).comp (complexD k hk) -
-      OMA.Koszul.totalBoundary.comp (leadingChain (k+1) (n+1))) from sub_eq_zero.mp (this hx)
+    {x : qF.{u} (k+1)} (hx : x ∈ qL (k+1) (n+1)) :
+    qo k (n+1) (borelD k hk x) =
+      OMA.Koszul.totalBoundary (qo           (k+1) (n+1) x) := by
+  suffices qL.{u} (k+1) (n+1) ≤ LinearMap.ker
+    ((qo k (n+1)).comp (complexD k hk) -
+      OMA.Koszul.totalBoundary.comp (qo (k+1) (n+1))) from sub_eq_zero.mp (this hx)
   apply Submodule.span_le.mpr
   rintro _ ⟨⟨w,p⟩,hp,rfl⟩
   exact sub_eq_zero.mpr (leadingChain_boundary_basis k hk w p hp)
@@ -7609,14 +7609,14 @@ private theorem borelD_exact_positive (k : ℕ) (hk₁ : CEAllowed (k+1))
     exact DFunLike.congr_fun hsq x
   change Function.Exact (complexD (k+1) hk₂) (complexD k hk₁)
   refine OMA.Koszul.exact_of_filtered (complexD (k+1) hk₂) (complexD k hk₁)
-    (chainFiltration (k+1)) hsqℂ chainFiltration_exhaustive
+    (qL (k+1)) hsqℂ chainFiltration_exhaustive
     (fun x hx _ => ⟨0,by rw [map_zero,chainFiltration_zero (Nat.succ_pos _) hx]⟩) ?_
   intro n x hx hdx
-  let z := leadingChain (k+1) (n+1) x
+  let z := qo (k+1) (n+1) x
   have hz := leadingChain_mem (k+1) (n+1) x
   have hd : OMA.Koszul.totalBoundary z = 0 := by
     rw [← leadingChain_boundary k hk₁ hx]
-    change leadingChain k (n+1) (complexD k hk₁ x) = 0
+    change qo k (n+1) (complexD k hk₁ x) = 0
     rw [hdx,map_zero]
   have hh := OMA.Koszul.totalHomotopy (k+1) (n+1) (Nat.succ_ne_zero _) hz
   rw [hd,map_zero,add_zero] at hh
@@ -7625,50 +7625,50 @@ private theorem borelD_exact_positive (k : ℕ) (hk₁ : CEAllowed (k+1))
   have hf := borelD_filtered (k+1) n hk₂ hy
   refine ⟨y,leadingChain_reduce (Submodule.sub_mem _ hx hf) ?_⟩
   rw [map_sub,sub_eq_zero]
-  change z = leadingChain (k+1) (n+1) (borelD (k+1) hk₂ y)
+  change z = qo (k+1) (n+1) (borelD (k+1) hk₂ y)
   rw [leadingChain_boundary (k+1) hk₂ hy,hlead,hh]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def complexBorelAug : borelWedge.{u} 0 →ₗ[ℂ] borelLine.{u} where
+private def complexBorelAug : qF.{u} 0 →ₗ[ℂ] borelLine.{u} where
   toAddHom := borelAug.toAddHom
   map_smul' c x := borelAug.map_smul (algebraMap ℂ UB.{u} c) x
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem borelAug_filtration_zero {x : borelWedge.{u} 0}
-    (hx : x ∈ chainFiltration 0 0) (ha : borelAug x = 0) : x = 0 := by
-  let f : borelLine.{u} →ₗ[ℂ] borelWedge.{u} 0 :=
-    { toFun := fun z => (show ULift.{u} ℂ from z).down • borelWedgeGen 0 emptyWedge
+private theorem borelAug_filtration_zero {x : qF.{u} 0}
+    (hx : x ∈ qL              0 0) (ha : borelAug x = 0) : x = 0 := by
+  let f : borelLine.{u} →ₗ[ℂ] qF.{u} 0 :=
+    { toFun := fun z => (show ULift.{u} ℂ from z).down • qe 0 emptyWedge
       map_add' := fun a b => add_smul (show ULift.{u} ℂ from a).down (show ULift.{u} ℂ from b).down _
       map_smul' := fun c z => by
         have h : (show ULift.{u} ℂ from c • z).down = c * (show ULift.{u} ℂ from z).down := by
-          change (character lam (algebraMap ℂ UB.{u} c)) * _ = _
+          change (zQ lam (algebraMap ℂ UB.{u} c)) * _ = _
           rw [AlgHom.commutes]
           rfl
         change (show ULift.{u} ℂ from c • z).down • _ = c • _
         rw [h]
         exact mul_smul c (show ULift.{u} ℂ from z).down _ }
-  have hh : chainFiltration.{u} 0 0 ≤ LinearMap.ker
+  have hh : qL.{u} 0 0 ≤ LinearMap.ker
       (LinearMap.id - f.comp complexBorelAug) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨⟨w,p⟩,hp,rfl⟩
     have hp' : p.val = [] := List.length_eq_zero_iff.mp (by dsimp at hp; omega)
     have hw : w = emptyWedge := ULift.ext _ _ (Subtype.ext (zeroWedge_nil w))
     subst w
-    change borelChainBasis 0 (emptyWedge,p) -
-      f (borelAug (borelChainBasis 0 (emptyWedge,p))) = 0
-    have h1 : upperValue p = 1 := by
-      change OMA.PBW.word borelBasis (p.val.map Subtype.val) = 1
+    change qM 0 (emptyWedge,p) -
+      f (borelAug (qM 0 (emptyWedge,p))) = 0
+    have h1 : qw         p = 1 := by
+      change OMA.PBW.word qi (p.val.map Subtype.val) = 1
       rw [hp']
       rfl
     rw [borelChainBasis_apply,h1,
-      show (1 : UB.{u}) • borelWedgeGen 0 emptyWedge = borelWedgeGen 0 emptyWedge from
-        (borelWedge.{u} 0).isModule.toDistribMulAction.one_smul _,borelAug_gen]
-    change borelWedgeGen 0 emptyWedge - (1 : ℂ) • borelWedgeGen 0 emptyWedge = 0
-    have hone : (1 : ℂ) • borelWedgeGen 0 emptyWedge = borelWedgeGen 0 emptyWedge := by
+      show (1 : UB.{u}) • qe 0 emptyWedge = qe 0 emptyWedge from
+        (qF.{u} 0).isModule.toDistribMulAction.one_smul _,borelAug_gen]
+    change qe 0 emptyWedge - (1 : ℂ) • qe 0 emptyWedge = 0
+    have hone : (1 : ℂ) • qe            0 emptyWedge = qe            0 emptyWedge := by
       rw [← IsScalarTower.algebraMap_smul UB.{u}, map_one]
-      exact (borelWedge.{u} 0).isModule.toDistribMulAction.one_smul _
+      exact (qF.{u} 0).isModule.toDistribMulAction.one_smul _
     rw [hone,sub_self]
   have hf := hh hx
   change x - f (borelAug x) = 0 at hf
@@ -7677,9 +7677,9 @@ private theorem borelAug_filtration_zero {x : borelWedge.{u} 0}
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem totalBoundary_degree_zero (n : ℕ)
-    {x : OMA.Koszul.TotalSpace NilCoord.{u}} (hx : x ∈ OMA.Koszul.totalDegree 0 n) :
+    {x : OMA.Koszul.TotalSpace qH.{u}} (hx : x ∈ OMA.Koszul.totalDegree 0 n) :
     OMA.Koszul.totalBoundary x = 0 := by
-  suffices OMA.Koszul.totalDegree (I := NilCoord.{u}) 0 n ≤
+  suffices OMA.Koszul.totalDegree (I := qH.{u}) 0 n ≤
       LinearMap.ker OMA.Koszul.totalBoundary from this hx
   apply Submodule.span_le.mpr
   rintro _ ⟨t,w,_,hl,_,_,rfl⟩
@@ -7697,10 +7697,10 @@ private theorem borelD_exact_zero :
     exact DFunLike.congr_fun borelAug_boundary x
   change Function.Exact (complexD 0 (Or.inl rfl)) complexBorelAug
   refine OMA.Koszul.exact_of_filtered (complexD 0 (Or.inl rfl)) complexBorelAug
-    (chainFiltration 0) hsq chainFiltration_exhaustive
+    (qL 0) hsq chainFiltration_exhaustive
     (fun x hx ha => ⟨0,by rw [map_zero,borelAug_filtration_zero hx ha]⟩) ?_
   intro n x hx _
-  let z := leadingChain 0 (n+1) x
+  let z := qo 0 (n+1) x
   have hz := leadingChain_mem 0 (n+1) x
   have hh := OMA.Koszul.totalHomotopy 0 (n+1) (Nat.succ_ne_zero _) hz
   rw [totalBoundary_degree_zero _ hz,map_zero,add_zero] at hh
@@ -7709,7 +7709,7 @@ private theorem borelD_exact_zero :
   have hf := borelD_filtered 0 n (Or.inl rfl) hy
   refine ⟨y,leadingChain_reduce (Submodule.sub_mem _ hx hf) ?_⟩
   rw [map_sub,sub_eq_zero]
-  change z = leadingChain 0 (n+1) (borelD 0 (Or.inl rfl) y)
+  change z = qo 0 (n+1) (borelD 0 (Or.inl rfl) y)
   rw [leadingChain_boundary 0 (Or.inl rfl) hy,hlead,hh]
 
 set_option maxHeartbeats 1200000 in
@@ -7724,9 +7724,9 @@ private theorem borelD_exact (k : ℕ) (hk : k ≤ 2) :
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelWedge_weight_spans (k : ℕ) :
-    (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart (borelWedge k) χ) = ⊤ := by
+    (⨆ χ : zV.{u}          →ₗ[ℂ] ℂ, qC         (qF         k) χ) = ⊤ := by
   apply eq_top_iff.mpr
-  rw [← (borelChainBasis k).span_eq]
+  rw [← (qM k).span_eq]
   apply Submodule.span_le.mpr
   rintro _ ⟨⟨w,p⟩,rfl⟩
   rw [borelChainBasis_apply]
@@ -7754,89 +7754,89 @@ local instance (Y : ModuleCat.{u} U.{u}) : Module ℂ Y :=
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def joinQuotient (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) (l : LowerWord.{u}) :
-    M →ₗ[ℂ] inducedTrunc B M :=
-  let q : M →ₗ[ℂ] truncateObj B M :=
-    asComplexLinear ((borelDiscardedModule B M).mkQ)
-  let Q : ModuleCat.{u} U.{u} := ModuleCat.of U.{u} (TensorProduct ℂ U.{u} (truncateObj B M))
-  let r : Q →ₗ[U.{u}] inducedTrunc B M := (relations includeBorel (truncateObj B M)).mkQ
-  (asComplexLinear r).comp ((TensorProduct.mk ℂ U.{u} (truncateObj B M) (lowerValue l)).comp q)
+private def joinQuotient (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) (l : qj.{u}) :
+    M →ₗ[ℂ] qc B M :=
+  let q : M →ₗ[ℂ] qX B M :=
+    qx ((qK B M).mkQ)
+  let Q : ModuleCat.{u} U.{u} := ModuleCat.of U.{u} (TensorProduct ℂ U.{u} (qX B M))
+  let r : Q →ₗ[U.{u}] qc B M := (relations qA (qX B M)).mkQ
+  (qx r).comp ((TensorProduct.mk ℂ U.{u} (qX B M) (qz l)).comp q)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem joinQuotient_zero_high (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
-    (l : LowerWord.{u}) (χ : borelCartan.{u} →ₗ[ℂ] ℂ) {x : M}
-    (hx : x ∈ weightPart M χ) (h : B < ((χ (borelCartanIn d.{u})).re : WithTop ℝ)) :
+    (l : qj.{u}) (χ : zV.{u} →ₗ[ℂ] ℂ) {x : M}
+    (hx : x ∈ qC M χ) (h : B < ((χ (qf d.{u})).re : WithTop ℝ)) :
     joinQuotient B M l x = 0 := by
-  have hq : (borelDiscardedModule B M).mkQ x = 0 := by
+  have hq : (qK                   B M).mkQ x = 0 := by
     apply (Submodule.Quotient.mk_eq_zero _).mpr
-    change x ∈ OMA.Truncation.weightSum (weightPart M) (borelRetained B)ᶜ
+    change x ∈ OMA.Truncation.weightSum (qC M) (borelRetained B)ᶜ
     exact Submodule.mem_iSup_of_mem χ (Submodule.mem_iSup_of_mem (not_le.mpr h) hx)
-  change join includeBorel (truncateObj B M) (lowerValue l) ((borelDiscardedModule B M).mkQ x) = 0
+  change join qA (qX B M) (qz l) ((qK B M).mkQ x) = 0
   rw [hq]
-  change (relations includeBorel (truncateObj B M)).mkQ
-    (TensorProduct.tmul ℂ (lowerValue l) (0 : truncateObj B M)) = 0
+  change (relations qA (qX B M)).mkQ
+    (TensorProduct.tmul ℂ (qz l) (0 : qX B M)) = 0
   rw [TensorProduct.tmul_zero,map_zero]
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def fromBorelWeight (χ : borelCartan.{u} →ₗ[ℂ] ℂ) : H.{u} →ₗ[ℂ] ℂ where
-  toFun h := χ (borelCartanIn h)
-  map_add' a b := (congrArg χ (show borelCartanIn (a+b) = borelCartanIn a + borelCartanIn b
+private def fromBorelWeight (χ : zV.{u} →ₗ[ℂ] ℂ) : H.{u} →ₗ[ℂ] ℂ where
+  toFun h := χ (qf h)
+  map_add' a b := (congrArg χ (show qf (a+b) = qf a + qf b
     from Subtype.ext (Subtype.ext rfl))).trans (map_add χ _ _)
-  map_smul' c a := (congrArg χ (show borelCartanIn (c • a) = c • borelCartanIn a
+  map_smul' c a := (congrArg χ (show qf (c • a) = c • qf a
     from Subtype.ext (Subtype.ext rfl))).trans (map_smul χ _ _)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem joinQuotient_weight (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
-    (l : LowerWord.{u}) (χ : borelCartan.{u} →ₗ[ℂ] ℂ) {x : M}
-    (hx : x ∈ weightPart M χ) :
-    joinQuotient B M l x ∈ weightPart (inducedTrunc B M)
-      (fromBorelWeight χ + lowerWeight l.val) := by
-  let q : truncateObj B M := (borelDiscardedModule B M).mkQ x
-  have hq := weight_map (M := M) (N := truncateObj B M)
-    (borelDiscardedModule B M).mkQ χ x hx
-  have he : join includeBorel (truncateObj B M) 1 q ∈
-      weightPart (inducedTrunc B M) (fromBorelWeight χ) := by
-    apply (mem_weightPart _ _ _).mpr
+    (l : qj.{u}) (χ : zV.{u} →ₗ[ℂ] ℂ) {x : M}
+    (hx : x ∈ qC M χ) :
+    joinQuotient B M l x ∈ qC (qc B M)
+      (fromBorelWeight χ + ql          l.val) := by
+  let q : qX B M := (qK B M).mkQ x
+  have hq := zX (M := M) (N := qX B M)
+    (qK B M).mkQ χ x hx
+  have he : join qA (qX B M) 1 q ∈
+      qC         (qc           B M) (fromBorelWeight χ) := by
+    apply (qY _ _ _).mpr
     intro h
-    have hi := (mem_weightPart _ _ _).mp hq (borelCartanIn h)
-    change (UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h).val : U.{u}) •
-      join includeBorel (truncateObj B M) 1 q =
-      algebraMap ℂ U.{u} (χ (borelCartanIn h)) • join includeBorel (truncateObj B M) 1 q
-    rw [← includeBorel_ι (cartanInBorel h), ← AlgHom.commutes includeBorel, join_smul, join_smul,
-      mul_one, mul_one, ← one_mul (includeBorel (UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h))),
-      ← one_mul (includeBorel (algebraMap ℂ UB.{u} (χ (borelCartanIn h)))),
+    have hi := (qY _ _ _).mp hq (qf h)
+    change (UniversalEnvelopingAlgebra.ι ℂ (zU h).val : U.{u}) •
+      join qA (qX B M) 1 q =
+      algebraMap ℂ U.{u} (χ (qf h)) • join qA (qX B M) 1 q
+    rw [← includeBorel_ι (zU h), ← AlgHom.commutes qA, join_smul, join_smul,
+      mul_one, mul_one, ← one_mul (qA (UniversalEnvelopingAlgebra.ι ℂ (zU h))),
+      ← one_mul (qA (algebraMap ℂ UB.{u} (χ (qf h)))),
       join_balance,join_balance]
-    exact congrArg (join includeBorel (truncateObj B M) 1) hi
+    exact congrArg (join qA (qX B M) 1) hi
   have h := act_weight he (lowerValue_hasWeight l.val)
-  change lowerValue l • join includeBorel (truncateObj B M) 1 q ∈ _ at h
+  change qz l • join qA (qX B M) 1 q ∈ _ at h
   rw [join_smul,mul_one] at h
   exact h
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTrunc_span (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
-    (hM : (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart M χ) = ⊤) :
+    (hM : (⨆ χ : zV.{u} →ₗ[ℂ] ℂ, qC M χ) = ⊤) :
     (⨆ (χ : H.{u} →ₗ[ℂ] ℂ) (_ : ((χ d.{u}).re : WithTop ℝ) ≤ B),
-      weightPart (inducedTrunc B M) χ) = ⊤ := by
+      qC         (qc           B M) χ) = ⊤ := by
   classical
-  let S : Submodule ℂ (inducedTrunc B M) :=
+  let S : Submodule ℂ (qc B M) :=
     ⨆ (χ : H.{u} →ₗ[ℂ] ℂ) (_ : ((χ d.{u}).re : WithTop ℝ) ≤ B),
-      weightPart (inducedTrunc B M) χ
+      qC (qc B M) χ
   suffices h : S = ⊤ from h
-  have hjoin (l : LowerWord.{u}) (x : M) : joinQuotient B M l x ∈ S := by
-    have hle : (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart M χ) ≤
+  have hjoin (l : qj.{u}       ) (x : M) : joinQuotient B M l x ∈ S := by
+    have hle : (⨆ χ : zV.{u} →ₗ[ℂ] ℂ, qC M χ) ≤
         S.comap (joinQuotient B M l) := by
       apply iSup_le
       intro χ x hx
-      by_cases hh : ((χ (borelCartanIn d.{u})).re : WithTop ℝ) ≤ B
+      by_cases hh : ((χ (qf d.{u})).re : WithTop ℝ) ≤ B
       · have hw := joinQuotient_weight B M l χ hx
-        have hh' : (((fromBorelWeight χ + lowerWeight l.val) d.{u}).re : WithTop ℝ) ≤ B := by
+        have hh' : (((fromBorelWeight χ + ql          l.val) d.{u}).re : WithTop ℝ) ≤ B := by
           apply le_trans _ hh
           rw [WithTop.coe_le_coe, LinearMap.add_apply, Complex.add_re]
-          change (χ (borelCartanIn d.{u})).re + _ ≤ _
+          change (χ (qf d.{u})).re + _ ≤ _
           have hl := lowerWeight_re_le l.val
           linarith [Nat.cast_nonneg (α := ℝ) l.val.length]
         exact Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hh' hw)
@@ -7848,35 +7848,35 @@ private theorem inducedTrunc_span (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
   apply eq_top_iff.mpr
   intro y hy
   clear hy
-  let e := coordsEquiv (M := truncateObj B M)
-    includeBorel lowerValue triangularEquiv triangularEquiv_single
+  let e := coordsEquiv (M := qX B M)
+    qA qz zZ zR
   obtain ⟨p,rfl⟩ := e.symm.surjective y
   induction p using Finsupp.induction_linear with
   | zero => rw [map_zero]; exact S.zero_mem
   | add p q hp hq => rw [map_add]; exact S.add_mem hp hq
   | single l z =>
-    obtain ⟨x,rfl⟩ := (borelDiscardedModule B M).mkQ_surjective z
-    change uncoords includeBorel lowerValue (Finsupp.single l ((borelDiscardedModule B M).mkQ x)) ∈ S
+    obtain ⟨x,rfl⟩ := (qK B M).mkQ_surjective z
+    change uncoords qA qz (Finsupp.single l ((qK B M).mkQ x)) ∈ S
     rw [uncoords_single]
     exact hjoin l x
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTrunc_borelD_exact (B : WithTop ℝ) (k : ℕ) (hk : k ≤ 2) :
-    Function.Exact (inducedTruncMap B (borelD.{u} (k+1) (by unfold CEAllowed; omega)))
-      (inducedTruncMap B (borelD.{u} k (by unfold CEAllowed; omega))) :=
+    Function.Exact (zA              B (borelD.{u} (k+1) (by unfold CEAllowed; omega)))
+      (zA              B (borelD.{u} k (by unfold CEAllowed; omega))) :=
   inducedTrunc_exact B _ _ (borelD_exact k hk) (borelWedge_weight_spans (k+1))
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTrunc_borelAug_exact (B : WithTop ℝ) :
-    Function.Exact (inducedTruncMap B (borelD.{u} 0 (Or.inl rfl))) (inducedTruncMap B borelAug.{u}) :=
+    Function.Exact (zA B (borelD.{u} 0 (Or.inl rfl))) (zA B borelAug.{u}) :=
   inducedTrunc_exact B _ _ borelD_exact_zero (borelWedge_weight_spans 0)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTrunc_borelAug_surjective (B : WithTop ℝ) :
-    Function.Surjective (inducedTruncMap B borelAug.{u}) :=
+    Function.Surjective (zA B borelAug.{u}) :=
   inducedTrunc_surj B _ borelAug_surjective
 
 set_option maxHeartbeats 1200000 in
@@ -7895,151 +7895,151 @@ local instance (Y : ModuleCat.{u} U.{u}) : SMulCommClass ℂ U.{u} Y where
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def restrictBorel (Y : ModuleCat.{u} U.{u}) : ModuleCat.{u} UB.{u} :=
-  @ModuleCat.of UB.{u} _ Y Y.isAddCommGroup (Module.compHom Y includeBorel.toRingHom)
+private def zG (Y : ModuleCat.{u} U.{u}) : ModuleCat.{u} UB.{u} :=
+  @ModuleCat.of UB.{u} _ Y Y.isAddCommGroup (Module.compHom Y qA.toRingHom)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem restricted_weight {Y : ModuleCat.{u} U.{u}} {χ : H.{u} →ₗ[ℂ] ℂ} {y : Y}
-    (hy : y ∈ weightPart Y χ) :
-    (show restrictBorel Y from y) ∈ weightPart (restrictBorel Y) (borelWt χ) := by
-  apply (mem_weightPart _ _ _).mpr
+    (hy : y ∈ qC Y χ) :
+    (show zG            Y from y) ∈ qC         (zG            Y) (borelWt χ) := by
+  apply (qY _ _ _).mpr
   intro h
   rw [← borelCartan_in_out h]
-  change includeBorel (UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel (borelCartanOut h))) • y =
-    includeBorel (algebraMap ℂ UB.{u} (borelWt χ (borelCartanIn (borelCartanOut h)))) • y
+  change qA (UniversalEnvelopingAlgebra.ι ℂ (zU (borelCartanOut h))) • y =
+    qA (algebraMap ℂ UB.{u} (borelWt χ (qf (borelCartanOut h)))) • y
   rw [includeBorel_ι, AlgHom.commutes, borelWt_apply]
-  exact (mem_weightPart _ _ _).mp hy _
+  exact (qY _ _ _).mp hy _
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem unrestricted_weight {Y : ModuleCat.{u} U.{u}}
-    {χ : borelCartan.{u} →ₗ[ℂ] ℂ} {y : restrictBorel Y}
-    (hy : y ∈ weightPart (restrictBorel Y) χ) :
-    (show Y from y) ∈ weightPart Y (fromBorelWeight χ) := by
-  apply (mem_weightPart _ _ _).mpr
+    {χ : zV.{u} →ₗ[ℂ] ℂ} {y : zG Y}
+    (hy : y ∈ qC (zG Y) χ) :
+    (show Y from y) ∈ qC         Y (fromBorelWeight χ) := by
+  apply (qY _ _ _).mpr
   intro h
-  have hh := (mem_weightPart _ _ _).mp hy (borelCartanIn h)
-  change includeBorel (UniversalEnvelopingAlgebra.ι ℂ (cartanInBorel h)) • (show Y from y) =
-    includeBorel (algebraMap ℂ UB.{u} (χ (borelCartanIn h))) • (show Y from y) at hh
+  have hh := (qY _ _ _).mp hy (qf h)
+  change qA (UniversalEnvelopingAlgebra.ι ℂ (zU h)) • (show Y from y) =
+    qA (algebraMap ℂ UB.{u} (χ (qf h))) • (show Y from y) at hh
   rw [includeBorel_ι, AlgHom.commutes] at hh
   exact hh
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def truncInclude (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :
-    M →ₗ[UB.{u}] restrictBorel (inducedTrunc B M) where
-  toFun x := join includeBorel (truncateObj B M) 1 ((borelDiscardedModule B M).mkQ x)
+private def zj (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u}) :
+    M →ₗ[UB.{u}] zG (qc B M) where
+  toFun x := join qA (qX B M) 1 ((qK B M).mkQ x)
   map_add' x y := by
-    let q : M →ₗ[UB.{u}] truncateObj B M := (borelDiscardedModule B M).mkQ
-    change join includeBorel (truncateObj B M) 1 (q (x+y)) =
-      join includeBorel (truncateObj B M) 1 (q x) + join includeBorel (truncateObj B M) 1 (q y)
+    let q : M →ₗ[UB.{u}] qX B M := (qK B M).mkQ
+    change join qA (qX B M) 1 (q (x+y)) =
+      join qA (qX B M) 1 (q x) + join qA (qX B M) 1 (q y)
     rw [map_add]
     simp only [join, TensorProduct.tmul_add, map_add]
   map_smul' a x := by
-    let q : M →ₗ[UB.{u}] truncateObj B M := (borelDiscardedModule B M).mkQ
-    change join includeBorel (truncateObj B M) 1 (q (a • x)) =
-      includeBorel a • join includeBorel (truncateObj B M) 1 (q x)
+    let q : M →ₗ[UB.{u}] qX B M := (qK B M).mkQ
+    change join qA (qX B M) 1 (q (a • x)) =
+      qA a • join qA (qX B M) 1 (q x)
     rw [map_smul, join_smul, mul_one]
-    exact (join_balance includeBorel (truncateObj B M) 1 a (q x)).symm.trans
-      (congrArg (fun b => join includeBorel (truncateObj B M) b (q x)) (one_mul _))
+    exact (join_balance qA (qX B M) 1 a (q x)).symm.trans
+      (congrArg (fun b => join qA (qX B M) b (q x)) (one_mul _))
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem truncInd_ext {B : WithTop ℝ} {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    {f g : inducedTrunc B M →ₗ[U.{u}] Y}
-    (h : ∀ x : M, f (truncInclude B M x) = g (truncInclude B M x)) : f = g := by
-  apply ind_ext includeBorel
+    {f g : qc B M →ₗ[U.{u}] Y}
+    (h : ∀ x : M, f (zj           B M x) = g (zj           B M x)) : f = g := by
+  apply ind_ext qA
   intro z
-  obtain ⟨x,rfl⟩ := (borelDiscardedModule B M).mkQ_surjective z
+  obtain ⟨x,rfl⟩ := (qK B M).mkQ_surjective z
   exact h x
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem indTruncDesc_ker (B : WithTop ℝ) {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    (hY : heightBound d.{u} B Y) (f : M →ₗ[UB.{u}] restrictBorel Y) :
-    borelDiscardedModule B M ≤ LinearMap.ker f := by
-  let f' : M →ₗ[ℂ] restrictBorel Y := asComplexLinear f
+    (hY : qS d.{u} B Y) (f : M →ₗ[UB.{u}] zG Y) :
+    qK                   B M ≤ LinearMap.ker f := by
+  let f' : M →ₗ[ℂ] zG Y := qx f
   suffices borelDiscarded B M ≤ LinearMap.ker f' by exact this
   apply iSup₂_le
   intro χ hχ x hx
-  have hi : B < ((χ (borelCartanIn d.{u})).re : WithTop ℝ) := lt_of_not_ge hχ
+  have hi : B < ((χ (qf d.{u})).re : WithTop ℝ) := lt_of_not_ge hχ
   exact hY (fromBorelWeight χ) (f x)
-    (unrestricted_weight (weight_map f χ x hx)) hi
+    (unrestricted_weight (zX f χ x hx)) hi
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def truncDescComplex (B : WithTop ℝ) {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    (hY : heightBound d.{u} B Y) (f : M →ₗ[UB.{u}] restrictBorel Y) :
-    truncateObj B M →ₗ[ℂ] Y :=
-  let g : truncateObj B M →ₗ[UB.{u}] restrictBorel Y :=
-    (borelDiscardedModule B M).liftQ f (indTruncDesc_ker B hY f)
+    (hY : qS d.{u} B Y) (f : M →ₗ[UB.{u}] zG Y) :
+    qX B M →ₗ[ℂ] Y :=
+  let g : qX B M →ₗ[UB.{u}] zG Y :=
+    (qK B M).liftQ f (indTruncDesc_ker B hY f)
   { toFun := g
     map_add' := g.map_add
     map_smul' := fun c m => by
       change (show Y from g (algebraMap ℂ UB.{u} c • m)) = algebraMap ℂ U.{u} c • (show Y from g m)
       rw [g.map_smul]
-      change includeBorel (algebraMap ℂ UB.{u} c) • (show Y from g m) = _
+      change qA (algebraMap ℂ UB.{u} c) • (show Y from g m) = _
       rw [AlgHom.commutes] }
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem truncDesc_balanced (B : WithTop ℝ)
     {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    (hY : heightBound d.{u} B Y) (f : M →ₗ[UB.{u}] restrictBorel Y)
-    (b : UB.{u}) (m : truncateObj B M) :
-    truncDescComplex B hY f (b • m) = includeBorel b • truncDescComplex B hY f m := by
-  let g : truncateObj B M →ₗ[UB.{u}] restrictBorel Y :=
-    (borelDiscardedModule B M).liftQ f (indTruncDesc_ker B hY f)
+    (hY : qS d.{u} B Y) (f : M →ₗ[UB.{u}] zG Y)
+    (b : UB.{u}) (m : qX B M) :
+    truncDescComplex B hY f (b • m) = qA           b • truncDescComplex B hY f m := by
+  let g : qX B M →ₗ[UB.{u}] zG Y :=
+    (qK B M).liftQ f (indTruncDesc_ker B hY f)
   exact g.map_smul b m
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def truncDesc (B : WithTop ℝ) {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    (hY : heightBound d.{u} B Y) (f : M →ₗ[UB.{u}] restrictBorel Y) :
-    inducedTrunc B M →ₗ[U.{u}] Y :=
-  desc includeBorel (truncDescComplex B hY f) (truncDesc_balanced B hY f)
+    (hY : qS d.{u} B Y) (f : M →ₗ[UB.{u}] zG Y) :
+    qc B M →ₗ[U.{u}] Y :=
+  desc qA (truncDescComplex B hY f) (truncDesc_balanced B hY f)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem truncDesc_include {B : WithTop ℝ} {M : ModuleCat.{u} UB.{u}} {Y : ModuleCat.{u} U.{u}}
-    (hY : heightBound d.{u} B Y) (f : M →ₗ[UB.{u}] restrictBorel Y) (x : M) :
-    truncDesc B hY f (truncInclude B M x) = f x := by
-  let z : truncateObj B M := (borelDiscardedModule B M).mkQ x
-  change truncDesc B hY f (join includeBorel (truncateObj B M) 1 z) = _
-  exact (desc_join includeBorel (truncDescComplex B hY f) (truncDesc_balanced B hY f) 1 z).trans
+    (hY : qS d.{u} B Y) (f : M →ₗ[UB.{u}] zG Y) (x : M) :
+    truncDesc B hY f (zj           B M x) = f x := by
+  let z : qX B M := (qK B M).mkQ x
+  change truncDesc B hY f (join qA (qX B M) 1 z) = _
+  exact (desc_join qA (truncDescComplex B hY f) (truncDesc_balanced B hY f) 1 z).trans
     (one_smul U.{u} (show Y from f x))
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTrunc_bound (B : WithTop ℝ) (M : ModuleCat.{u} UB.{u})
-    (hM : (⨆ χ : borelCartan.{u} →ₗ[ℂ] ℂ, weightPart M χ) = ⊤) :
-    heightBound d.{u} B (inducedTrunc B M) := by
+    (hM : (⨆ χ : zV.{u} →ₗ[ℂ] ℂ, qC M χ) = ⊤) :
+    qS          d.{u} B (qc           B M) := by
   intro χ x hx hχ
   have hl : (⨆ (ψ : H.{u} →ₗ[ℂ] ℂ) (_ : ((ψ d.{u}).re : WithTop ℝ) ≤ B),
-      weightPart (inducedTrunc B M) ψ) ≤ otherWeights (inducedTrunc B M) χ := by
+      qC         (qc           B M) ψ) ≤ qv           (qc           B M) χ := by
     apply iSup₂_le
     intro ψ hψ
     have hn : ψ ≠ χ := fun e => (not_le_of_gt hχ) (e ▸ hψ)
-    exact le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => weightPart (inducedTrunc B M) ψ) hn)
+    exact le_iSup_of_le ψ (le_iSup (fun _ : ψ ≠ χ => qC (qc B M) ψ) hn)
   rw [inducedTrunc_span B M hM] at hl
-  exact Submodule.disjoint_def.mp (weights_independent _ _) x hx (hl Submodule.mem_top)
+  exact Submodule.disjoint_def.mp (zi _ _) x hx (hl Submodule.mem_top)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def indWedgeGen (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    inducedTrunc B (borelWedge.{u} k) := truncInclude B _ (borelWedgeGen k w)
+    qc B (qF.{u} k) := zj B _ (qe k w)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem indWedgeGen_weight (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    indWedgeGen B k w ∈ weightPart (inducedTrunc B (borelWedge.{u} k)) (lam + wedgeWeight w.down.val) := by
-  have h := unrestricted_weight (weight_map (truncInclude B (borelWedge k)) _ _
+    indWedgeGen B k w ∈ qC         (qc           B (qF.{u}         k)) (lam + qG          w.down.val) := by
+  have h := unrestricted_weight (zX (zj B (qF k)) _ _
     (borelWedgeGen_weight k w))
-  have hh : fromBorelWeight (borelWt (lam + wedgeWeight w.down.val)) =
-      lam + wedgeWeight w.down.val := by
+  have hh : fromBorelWeight (borelWt (lam + qG w.down.val)) =
+      lam + qG          w.down.val := by
     ext a
-    change borelWt (lam + wedgeWeight w.down.val) (borelCartanIn a) = _
+    change borelWt (lam + qG w.down.val) (qf a) = _
     exact borelWt_apply _ _
   rw [hh] at h
   exact h
@@ -8047,52 +8047,52 @@ private theorem indWedgeGen_weight (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k)
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem indWedge_ext {B : WithTop ℝ} {k : ℕ} {Y : ModuleCat.{u} U.{u}}
-    {f g : inducedTrunc B (borelWedge.{u} k) →ₗ[U.{u}] Y}
+    {f g : qc B (qF.{u} k) →ₗ[U.{u}] Y}
     (h : ∀ w, f (indWedgeGen B k w) = g (indWedgeGen B k w)) : f = g := by
-  let res (a : inducedTrunc B (borelWedge.{u} k) →ₗ[U.{u}] Y) :
-      restrictBorel (inducedTrunc B (borelWedge.{u} k)) →ₗ[UB.{u}] restrictBorel Y :=
+  let res (a : qc B (qF.{u} k) →ₗ[U.{u}] Y) :
+      zG (qc B (qF.{u} k)) →ₗ[UB.{u}] zG Y :=
     { toAddHom := a.toAddHom
-      map_smul' := fun b x => a.map_smul (includeBorel b) x }
-  have he := borelLinear_ext k (f := (res f).comp (truncInclude B _))
-    (g := (res g).comp (truncInclude B _)) h
+      map_smul' := fun b x => a.map_smul (qA b) x }
+  have he := borelLinear_ext k (f := (res f).comp (zj B _))
+    (g := (res g).comp (zj B _)) h
   exact truncInd_ext (DFunLike.congr_fun he)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def wedgeFromInd (B : WithTop ℝ) (k : ℕ) :
-    inducedTrunc B (borelWedge.{u} k) →ₗ[U.{u}] wedgeModule B k :=
+    qc B (qF.{u} k) →ₗ[U.{u}] qR B k :=
   truncDesc B (wedgeModule_bound B k) (DirectSum.toModule UB.{u} (Wedge.{u} k)
-    (restrictBorel (wedgeModule B k)) fun w =>
-      cartanHom (wedgeGen B k w) (restricted_weight (wedgeGen_weight B k w)))
+    (zG (qR B k)) fun w =>
+      cartanHom (qp B k w) (restricted_weight (wedgeGen_weight B k w)))
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeFromInd_gen (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    wedgeFromInd B k (indWedgeGen B k w) = wedgeGen B k w := by
-  rw [wedgeFromInd, indWedgeGen, truncDesc_include, borelWedgeGen, DirectSum.toModule_lof]
-  exact cartanHom_gen (Y := restrictBorel (wedgeModule B k)) _ _
+    wedgeFromInd B k (indWedgeGen B k w) = qp       B k w := by
+  rw [wedgeFromInd, indWedgeGen, truncDesc_include, qe, DirectSum.toModule_lof]
+  exact cartanHom_gen (Y := zG (qR B k)) _ _
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def wedgeToInd (B : WithTop ℝ) (k : ℕ) :
-    wedgeModule.{u} B k →ₗ[U.{u}] inducedTrunc B (borelWedge k) :=
+    qR.{u} B k →ₗ[U.{u}] qc B (qF k) :=
   (wedgeCochainEquiv B k _ (inducedTrunc_bound B _ (borelWedge_weight_spans k))).symm
     (fun w => ⟨indWedgeGen B k w, indWedgeGen_weight B k w⟩)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeToInd_gen (B : WithTop ℝ) (k : ℕ) (w : Wedge.{u} k) :
-    wedgeToInd B k (wedgeGen B k w) = indWedgeGen B k w :=
+    wedgeToInd B k (qp B k w) = indWedgeGen B k w :=
   congrArg Subtype.val (congrFun ((wedgeCochainEquiv B k _
     (inducedTrunc_bound B _ (borelWedge_weight_spans k))).apply_symm_apply _) w)
 
 set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def wedgeIndEquiv (B : WithTop ℝ) (k : ℕ) :
-    inducedTrunc B (borelWedge.{u} k) ≃ₗ[U.{u}] wedgeModule B k :=
+    qc B (qF.{u} k) ≃ₗ[U.{u}] qR B k :=
   LinearEquiv.ofLinearMap (wedgeFromInd B k) (wedgeToInd B k)
     (wedgeLinear_ext B k fun w => by
-      change wedgeFromInd B k (wedgeToInd B k (wedgeGen B k w)) = _
+      change wedgeFromInd B k (wedgeToInd B k (qp B k w)) = _
       rw [wedgeToInd_gen, wedgeFromInd_gen]
       rfl)
     (indWedge_ext fun w => by
@@ -8104,10 +8104,10 @@ set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedTruncMap_include (B : WithTop ℝ) {M N : ModuleCat.{u} UB.{u}}
     (f : M →ₗ[UB.{u}] N) (x : M) :
-    inducedTruncMap B f (truncInclude B M x) = truncInclude B N (f x) := by
-  let q : M →ₗ[UB.{u}] truncateObj B M := (borelDiscardedModule B M).mkQ
-  let g : truncateObj B M →ₗ[UB.{u}] truncateObj B N := borelTruncMap B f
-  change inducedMap includeBorel g (join includeBorel (truncateObj B M) 1 (q x)) = _
+    zA              B f (zj           B M x) = zj           B N (f x) := by
+  let q : M →ₗ[UB.{u}] qX B M := (qK B M).mkQ
+  let g : qX B M →ₗ[UB.{u}] qX B N := borelTruncMap B f
+  change inducedMap qA g (join qA (qX B M) 1 (q x)) = _
   rw [inducedMap_join]
   rfl
 
@@ -8115,44 +8115,44 @@ set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeFromInd_boundary (B : WithTop ℝ) {k : ℕ}
     (hk : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) :
-    (wedgeFromInd.{u} B (k-1)).comp (inducedTruncMap B (borelBoundary hk)) =
-      (wedgeBoundary B hk).comp (wedgeFromInd B k) := by
+    (wedgeFromInd.{u} B (k-1)).comp (zA B (zg hk)) =
+      (qU            B hk).comp (wedgeFromInd B k) := by
   apply indWedge_ext
   intro w
-  change wedgeFromInd B (k-1) (inducedTruncMap B (borelBoundary hk)
-    (indWedgeGen B k w)) = wedgeBoundary B hk (wedgeFromInd B k (indWedgeGen B k w))
+  change wedgeFromInd B (k-1) (zA B (zg hk)
+    (indWedgeGen B k w)) = qU B hk (wedgeFromInd B k (indWedgeGen B k w))
   rw [wedgeFromInd_gen, wedgeBoundary_gen, indWedgeGen, inducedTruncMap_include, borelBoundary_gen]
-  have hcell (v : Word) : wedgeFromInd B (k-1) (truncInclude B (borelWedge (k-1))
-      (borelWedgeCell (k-1) v)) = wedgeCell B (k-1) v := by
-    by_cases hv : v ∈ spliceWedges positiveRoots (k-1)
+  have hcell (v : Word) : wedgeFromInd B (k-1) (zj B (qF (k-1))
+      (zF             (k-1) v)) = wedgeCell B (k-1) v := by
+    by_cases hv : v ∈ qa qN (k-1)
     · let p : Wedge.{u} (k-1) := ⟨⟨v,hv⟩⟩
       change _ = wedgeCell B (k-1) p.down.val
       rw [show v = p.down.val from rfl, borelWedgeCell_gen, wedgeCell_gen]
       exact wedgeFromInd_gen B _ p
-    · rw [borelWedgeCell, dif_neg hv, map_zero]
+    · rw [zF, dif_neg hv, map_zero]
       change wedgeFromInd B (k-1) 0 = _
       rw [map_zero, wedgeCell, dif_neg hv]
-  have hv : ∀ t ∈ chainTerms w.down.val, ∀ x ∈ t.2.1, validRoot x ∧ x.1 < x.2 :=
+  have hv : ∀ t ∈ zY w.down.val, ∀ x ∈ t.2.1, qg x ∧ x.1 < x.2 :=
     fun t ht => (weightedTerm_spec hk w ht).1
-  generalize chainTerms w.down.val = ts at hv ⊢
+  generalize zY w.down.val = ts at hv ⊢
   rw [borelCollapse_terms, collapseWedge_terms]
-  let T := truncInclude B (borelWedge.{u} (k-1))
+  let T := zj B (qF.{u} (k-1))
   let F := wedgeFromInd B (k-1)
-  have hadd (x y : borelWedge.{u} (k-1)) : F (T (x + y)) = F (T x) + F (T y) := by
-    exact (congrArg (fun x : restrictBorel (inducedTrunc B (borelWedge (k-1))) => F x)
+  have hadd (x y : qF.{u}         (k-1)) : F (T (x + y)) = F (T x) + F (T y) := by
+    exact (congrArg (fun x : zG (qc B (qF (k-1))) => F x)
       (T.map_add x y)).trans (F.map_add (T x) (T y))
   induction ts with
   | nil => simp; exact map_zero _
   | cons t ts ih =>
     obtain ⟨c,a,v⟩ := t
     simp only [List.map_cons, List.sum_cons]
-    change F (T (((c • evalWord borelRootValue a) • borelWedgeCell (k-1) v) + _)) = _
+    change F (T (((c • qE qJ a) • zF (k-1) v) + _)) = _
     rw [hadd, ih (fun t ht => hv t (List.mem_cons_of_mem _ ht))]
     congr 1
-    have hs := T.map_smul (c • evalWord borelRootValue a) (borelWedgeCell (k-1) v)
-    let b : inducedTrunc B (borelWedge.{u} (k-1)) := T (borelWedgeCell (k-1) v)
-    change T ((c • evalWord borelRootValue a) • borelWedgeCell (k-1) v) =
-      includeBorel (c • evalWord borelRootValue a) • b at hs
+    have hs := T.map_smul (c • qE qJ a) (zF (k-1) v)
+    let b : qc B (qF.{u} (k-1)) := T (zF (k-1) v)
+    change T ((c • qE qJ a) • zF (k-1) v) =
+      qA (c • qE qJ a) • b at hs
     rw [hs, F.map_smul, show F b = _ from hcell v, map_zsmul,
       borelEvalWord_include a (hv _ List.mem_cons_self)]
 
@@ -8161,53 +8161,53 @@ set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelLine_cyclic (z : borelLine.{u}) :
     (algebraMap ℂ UB.{u} (show ULift.{u} ℂ from z).down) • lineOne = z := by
   apply ULift.ext
-  change character lam (algebraMap ℂ UB.{u} (show ULift.{u} ℂ from z).down) * 1 = _
+  change zQ lam (algebraMap ℂ UB.{u} (show ULift.{u} ℂ from z).down) * 1 = _
   rw [AlgHom.commutes, mul_one]
   rfl
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def lineToVerma :
-    borelLine.{u} →ₗ[UB.{u}] restrictBorel (vermaObj d.{u} lam) where
-  toFun z := (show ULift.{u} ℂ from z).down • vermaGen d.{u} lam
+    borelLine.{u} →ₗ[UB.{u}] zG (qI d.{u} lam) where
+  toFun z := (show ULift.{u} ℂ from z).down • qZ d.{u} lam
   map_add' z w := by
     change ((show ULift.{u} ℂ from z).down + (show ULift.{u} ℂ from w).down) •
-      vermaGen d.{u} lam = _
+      qZ d.{u} lam = _
     rw [add_smul]
     rfl
   map_smul' b z := by
-    change (character lam b * (show ULift.{u} ℂ from z).down) • vermaGen d.{u} lam =
-      includeBorel b • ((show ULift.{u} ℂ from z).down • vermaGen d.{u} lam)
-    rw [smul_comm (includeBorel b), generator_borel, mul_comm, mul_smul]
+    change (zQ lam b * (show ULift.{u} ℂ from z).down) • qZ d.{u} lam =
+      qA b • ((show ULift.{u} ℂ from z).down • qZ d.{u} lam)
+    rw [smul_comm (qA b), generator_borel, mul_comm, mul_smul]
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem lineToVerma_one : lineToVerma (lineOne.{u}) = vermaGen d.{u} lam := by
-  change (1 : ℂ) • vermaGen d.{u} lam = _
+private theorem lineToVerma_one : lineToVerma (lineOne.{u}) = qZ       d.{u} lam := by
+  change (1 : ℂ) • qZ d.{u} lam = _
   rw [← IsScalarTower.algebraMap_smul U.{u}, map_one]
-  exact (vermaObj d.{u} lam).isModule.toDistribMulAction.one_smul _
+  exact (qI d.{u} lam).isModule.toDistribMulAction.one_smul _
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def indLineGen (B : WithTop ℝ) : inducedTrunc B borelLine.{u} :=
-  truncInclude B borelLine lineOne
+private def indLineGen (B : WithTop ℝ) : qc B borelLine.{u} :=
+  zj B borelLine lineOne
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem truncLine_action (B : WithTop ℝ) (a : UB.{u}) :
-    includeBorel a • indLineGen B = truncInclude B borelLine (a • lineOne) :=
-  ((truncInclude B borelLine).map_smul a lineOne).symm
+    qA a • indLineGen B = zj B borelLine (a • lineOne) :=
+  ((zj B borelLine).map_smul a lineOne).symm
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def vermaToIndLine (B : WithTop ℝ) :
-    vermaObj d.{u} lam →ₗ[U.{u}] inducedTrunc B borelLine.{u} :=
+    qI d.{u} lam →ₗ[U.{u}] qc B borelLine.{u} :=
   vermaHom (indLineGen B)
     (by
-      have h := unrestricted_weight (weight_map (truncInclude B borelLine) _ _ lineOne_weight)
+      have h := unrestricted_weight (zX (zj B borelLine) _ _ lineOne_weight)
       have hh : fromBorelWeight (borelWt lam.{u}) = lam := by
         ext a
-        change borelWt lam (borelCartanIn a) = _
+        change borelWt lam (qf a) = _
         exact borelWt_apply _ _
       rw [hh] at h
       exact h)
@@ -8217,7 +8217,7 @@ private def vermaToIndLine (B : WithTop ℝ) :
       rw [← includeBorel_ι b, truncLine_action]
       have hh : (UniversalEnvelopingAlgebra.ι ℂ b : UB.{u}) • lineOne = 0 := by
         apply ULift.ext
-        change character lam (UniversalEnvelopingAlgebra.ι ℂ b) * 1 = 0
+        change zQ lam (UniversalEnvelopingAlgebra.ι ℂ b) * 1 = 0
         rw [character_ι, cartanProjection_eigen ha hx, map_zero, zero_mul]
       rw [hh, map_zero]
       rfl)
@@ -8225,40 +8225,40 @@ private def vermaToIndLine (B : WithTop ℝ) :
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem vermaToIndLine_gen (B : WithTop ℝ) :
-    vermaToIndLine B (vermaGen d.{u} lam) = indLineGen B :=
+    vermaToIndLine B (qZ d.{u} lam) = indLineGen B :=
   vermaHom_gen _ _ _
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def inducedLineEquiv (B : WithTop ℝ)
-    (hB : heightBound d.{u} B (vermaObj d.{u} lam)) :
-    inducedTrunc B borelLine.{u} ≃ₗ[U.{u}] vermaObj d.{u} lam :=
+    (hB : qS d.{u} B (qI d.{u} lam)) :
+    qc B borelLine.{u} ≃ₗ[U.{u}] qI d.{u} lam :=
   LinearEquiv.ofLinearMap (truncDesc B hB lineToVerma) (vermaToIndLine B)
     (by
       apply LinearMap.ext
       intro x
       obtain ⟨a,rfl⟩ := vermaGen_cyclic d.{u} lam x
-      change truncDesc B hB lineToVerma (vermaToIndLine B (a • vermaGen d.{u} lam)) =
-        a • vermaGen d.{u} lam
+      change truncDesc B hB lineToVerma (vermaToIndLine B (a • qZ d.{u} lam)) =
+        a • qZ d.{u} lam
       rw [map_smul, vermaToIndLine_gen, map_smul, indLineGen, truncDesc_include]
       rw [lineToVerma_one])
     (by
       apply truncInd_ext
       intro z
       obtain hz := borelLine_cyclic z
-      change vermaToIndLine B (truncDesc B hB lineToVerma (truncInclude B borelLine z)) = _
+      change vermaToIndLine B (truncDesc B hB lineToVerma (zj B borelLine z)) = _
       rw [← hz, ← truncLine_action, map_smul, map_smul, indLineGen,
         truncDesc_include, lineToVerma_one, vermaToIndLine_gen]
       rfl)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem wedgeInd_aug (B : WithTop ℝ) (hB : heightBound d.{u} B (vermaObj d.{u} lam)) :
-    (inducedLineEquiv B hB).toLinearMap.comp (inducedTruncMap B borelAug.{u}) =
+private theorem wedgeInd_aug (B : WithTop ℝ) (hB : qS d.{u} B (qI d.{u} lam)) :
+    (inducedLineEquiv B hB).toLinearMap.comp (zA B borelAug.{u}) =
       (wedgeAug B hB).comp (wedgeIndEquiv B 0).toLinearMap := by
   apply indWedge_ext
   intro w
-  change truncDesc B hB lineToVerma (inducedTruncMap B borelAug (indWedgeGen B 0 w)) =
+  change truncDesc B hB lineToVerma (zA B borelAug (indWedgeGen B 0 w)) =
     wedgeAug B hB (wedgeFromInd B 0 (indWedgeGen B 0 w))
   rw [wedgeFromInd_gen, wedgeAug_gen, indWedgeGen, inducedTruncMap_include,
     borelAug_gen,truncDesc_include,lineToVerma_one]
@@ -8290,15 +8290,15 @@ private theorem exact_of_linear_equiv_diagram
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeBoundary_exact (B : WithTop ℝ) (k : ℕ) (hk : k ≤ 2) :
-    Function.Exact (wedgeBoundary.{u} B (k := k+2) (by omega))
-      (wedgeBoundary B (k := k+1) (by omega)) := by
+    Function.Exact (qU.{u}            B (k := k+2) (by omega))
+      (qU            B (k := k+1) (by omega)) := by
   have h₁ : CEAllowed (k+1) := by unfold CEAllowed; omega
   have h₂ : CEAllowed (k+2) := by unfold CEAllowed; omega
   refine exact_of_linear_equiv_diagram
-    (f := inducedTruncMap B (borelD (k+1) h₂))
-    (g := inducedTruncMap B (borelD k h₁))
-    (f' := wedgeBoundary B (k := k+2) h₂)
-    (g' := wedgeBoundary B (k := k+1) h₁)
+    (f := zA B (borelD (k+1) h₂))
+    (g := zA B (borelD k h₁))
+    (f' := qU B (k := k+2) h₂)
+    (g' := qU B (k := k+1) h₁)
     (wedgeIndEquiv B (k+2)) (wedgeIndEquiv B (k+1)) (wedgeIndEquiv B k) ?_ ?_ ?_
   · exact wedgeFromInd_boundary B (k := k+2) h₂
   · exact wedgeFromInd_boundary B (k := k+1) h₁
@@ -8307,12 +8307,12 @@ private theorem wedgeBoundary_exact (B : WithTop ℝ) (k : ℕ) (hk : k ≤ 2) :
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeAug_exact (B : WithTop ℝ)
-    (hB : heightBound d.{u} B (vermaObj d.{u} lam)) :
-    Function.Exact (wedgeBoundary.{u} B (Or.inl rfl)) (wedgeAug B hB) := by
+    (hB : qS d.{u} B (qI d.{u} lam)) :
+    Function.Exact (qU.{u}            B (Or.inl rfl)) (wedgeAug B hB) := by
   refine exact_of_linear_equiv_diagram
-    (f := inducedTruncMap B (borelD 0 (Or.inl rfl)))
-    (g := inducedTruncMap B borelAug)
-    (f' := wedgeBoundary B (k := 1) (Or.inl rfl))
+    (f := zA B (borelD 0 (Or.inl rfl)))
+    (g := zA B borelAug)
+    (f' := qU B (k := 1) (Or.inl rfl))
     (g' := wedgeAug B hB)
     (wedgeIndEquiv B 1) (wedgeIndEquiv B 0) (inducedLineEquiv B hB) ?_ ?_ ?_
   · exact wedgeFromInd_boundary B (k := 1) (Or.inl rfl)
@@ -8321,26 +8321,26 @@ private theorem wedgeAug_exact (B : WithTop ℝ)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def wedgeBasisWeight (k : ℕ) (p : ChainIndex.{u} k) : H.{u} →ₗ[ℂ] ℂ :=
-  (lam + wedgeWeight p.1.down.val) +
+private def zu (k : ℕ) (p : ChainIndex.{u} k) : H.{u} →ₗ[ℂ] ℂ :=
+  (lam + qG p.1.down.val) +
     wordWeight ((p.2.val.map Subtype.val).map Subtype.val)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem borelChainBasis_weight (k : ℕ) (p : ChainIndex.{u} k) :
-    borelChainBasis k p ∈ weightPart (borelWedge k) (borelWt (wedgeBasisWeight k p)) := by
-  rw [borelChainBasis_apply, wedgeBasisWeight, borelWt_add]
+    qM              k p ∈ qC         (qF         k) (borelWt (zu               k p)) := by
+  rw [borelChainBasis_apply, zu, borelWt_add]
   exact act_weight (borelWedgeGen_weight k p.1) (upperValue_weight p.2)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem nilWord_height (ps : List NilCoord.{u}) :
+private theorem nilWord_height (ps : List qH.{u}) :
     (ps.length : ℝ) ≤ (wordWeight ((ps.map Subtype.val).map Subtype.val) d.{u}).re := by
   induction ps with
   | nil => simp [wordWeight]
   | cons p ps ih =>
     change ((ps.length+1 : ℕ) : ℝ) ≤
-      ((rootWeight p.val.val.val.1 p.val.val.val.2 +
+      ((zH p.val.val.val.1 p.val.val.val.2 +
         wordWeight ((ps.map Subtype.val).map Subtype.val)) d.{u}).re
     rw [Nat.cast_add, Nat.cast_one, LinearMap.add_apply, Complex.add_re, rootWeight_d_re]
     have h := p.property
@@ -8352,50 +8352,50 @@ private theorem nilWord_height (ps : List NilCoord.{u}) :
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeWord_height (w : Word)
-    (hw : ∀ x ∈ w, validRoot x ∧ x.1 < x.2) :
-    0 ≤ (wedgeWeight.{u} w d.{u}).re := by
+    (hw : ∀ x ∈ w, qg x ∧ x.1 < x.2) :
+    0 ≤ (qG.{u}          w d.{u}).re := by
   induction w with
-  | nil => simp [wedgeWeight]
+  | nil => simp [qG]
   | cons x w ih =>
     have hx := hw x List.mem_cons_self
     have h := ih (fun y hy => hw y (List.mem_cons_of_mem _ hy))
-    change 0 ≤ ((rootWeight (toIdx x.1) (toIdx x.2) + wedgeWeight w) d).re
-    rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re, toIdx_val hx.1.1, toIdx_val hx.1.2]
+    change 0 ≤ ((zH (toIdx x.1) (toIdx x.2) + qG w) d).re
+    rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re, zB hx.1.1, zB hx.1.2]
     have hh : (x.1 : ℝ) ≤ x.2 := by exact_mod_cast hx.2.le
     linarith
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeBasisWeight_height (k : ℕ) (p : ChainIndex.{u} k) :
-    (lam d.{u}).re + (p.2.val.length : ℝ) ≤ (wedgeBasisWeight k p d).re := by
-  simp only [wedgeBasisWeight, LinearMap.add_apply, Complex.add_re]
+    (lam d.{u}).re + (p.2.val.length : ℝ) ≤ (zu               k p d).re := by
+  simp only [zu, LinearMap.add_apply, Complex.add_re]
   have h₁ := nilWord_height p.2.val
-  have h₂ : 0 ≤ (wedgeWeight.{u} p.1.down.val d).re := wedgeWord_height _
-    (fun x hx => positiveRoots_spec _ ((spliceWedges_mem p.1.down.property).subset hx))
+  have h₂ : 0 ≤ (qG.{u} p.1.down.val d).re := wedgeWord_height _
+    (fun x hx => zO _ ((zv p.1.down.property).subset hx))
   linarith
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def inducedWedgeVector (B : WithTop ℝ) (k : ℕ)
-    (q : LowerWord.{u} × ChainIndex.{u} k) : inducedTrunc B (borelWedge.{u} k) :=
-  joinQuotient B (borelWedge k) q.1 (borelChainBasis k q.2)
+private def ze (B : WithTop ℝ) (k : ℕ)
+    (q : qj.{u} × ChainIndex.{u} k) : qc B (qF.{u} k) :=
+  joinQuotient B (qF k) q.1 (qM k q.2)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def inducedWedgeWeight (k : ℕ) (q : LowerWord.{u} × ChainIndex.{u} k) :
+private def inducedWedgeWeight (k : ℕ) (q : qj.{u} × ChainIndex.{u} k) :
     H.{u} →ₗ[ℂ] ℂ :=
-  wedgeBasisWeight k q.2 + lowerWeight q.1.val
+  zu k q.2 + ql q.1.val
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedWedgeVector_weight (B : WithTop ℝ) (k : ℕ)
-    (q : LowerWord.{u} × ChainIndex.{u} k) :
-    inducedWedgeVector B k q ∈ weightPart _ (inducedWedgeWeight k q) := by
-  have h := joinQuotient_weight B (borelWedge k) q.1 _
+    (q : qj.{u} × ChainIndex.{u} k) :
+    ze                 B k q ∈ qC         _ (inducedWedgeWeight k q) := by
+  have h := joinQuotient_weight B (qF k) q.1 _
     (borelChainBasis_weight k q.2)
-  have hh : fromBorelWeight (borelWt (wedgeBasisWeight k q.2)) = wedgeBasisWeight k q.2 := by
+  have hh : fromBorelWeight (borelWt (zu               k q.2)) = zu               k q.2 := by
     ext a
-    change borelWt (wedgeBasisWeight k q.2) (borelCartanIn a) = _
+    change borelWt (zu k q.2) (qf a) = _
     exact borelWt_apply _ _
   rw [hh] at h
   exact h
@@ -8403,8 +8403,8 @@ private theorem inducedWedgeVector_weight (B : WithTop ℝ) (k : ℕ)
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedWedgeVector_zero_high (B : ℝ) (k : ℕ)
-    (q : LowerWord.{u} × ChainIndex.{u} k) (h : B < (wedgeBasisWeight k q.2 d).re) :
-    inducedWedgeVector (B : WithTop ℝ) k q = 0 := by
+    (q : qj.{u} × ChainIndex.{u} k) (h : B < (zu k q.2 d).re) :
+    ze                 (B : WithTop ℝ) k q = 0 := by
   apply joinQuotient_zero_high _ _ _ _ (borelChainBasis_weight k q.2)
   apply WithTop.coe_lt_coe.mpr
   rw [borelWt_apply]
@@ -8413,14 +8413,14 @@ private theorem inducedWedgeVector_zero_high (B : ℝ) (k : ℕ)
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedWedgeVector_spans (B : WithTop ℝ) (k : ℕ) :
-    Submodule.span ℂ (Set.range (inducedWedgeVector.{u} B k)) = ⊤ := by
+    Submodule.span ℂ (Set.range (ze.{u}                 B k)) = ⊤ := by
   classical
-  let M := borelWedge.{u} k
-  let S := Submodule.span ℂ (Set.range (inducedWedgeVector.{u} B k))
-  have hjoin (l : LowerWord.{u}) (x : M) : joinQuotient B M l x ∈ S := by
+  let M := qF.{u} k
+  let S := Submodule.span ℂ (Set.range (ze.{u} B k))
+  have hjoin (l : qj.{u}       ) (x : M) : joinQuotient B M l x ∈ S := by
     suffices (⊤ : Submodule ℂ M) ≤ S.comap (joinQuotient B M l) from
       this Submodule.mem_top
-    rw [← (borelChainBasis k).span_eq]
+    rw [← (qM k).span_eq]
     apply Submodule.span_le.mpr
     rintro _ ⟨p,rfl⟩
     exact Submodule.subset_span ⟨(l,p),rfl⟩
@@ -8428,17 +8428,17 @@ private theorem inducedWedgeVector_spans (B : WithTop ℝ) (k : ℕ) :
   intro y hy
   clear hy
   change y ∈ S
-  let e := coordsEquiv (M := truncateObj B M)
-    includeBorel lowerValue triangularEquiv triangularEquiv_single
+  let e := coordsEquiv (M := qX B M)
+    qA qz zZ zR
   obtain ⟨p,rfl⟩ := e.symm.surjective y
   induction p using Finsupp.induction_linear with
   | zero => rw [map_zero]; exact S.zero_mem
   | add p q hp hq => rw [map_add]; exact S.add_mem hp hq
   | single l z =>
-    let q : M →ₗ[UB] truncateObj B M := (borelDiscardedModule B M).mkQ
-    have hq : Function.Surjective q := (borelDiscardedModule B M).mkQ_surjective
-    obtain ⟨x,hx⟩ := hq (show truncateObj B M from z)
-    change uncoords includeBorel lowerValue (Finsupp.single l (show truncateObj B M from z)) ∈ S
+    let q : M →ₗ[UB] qX B M := (qK B M).mkQ
+    have hq : Function.Surjective q := (qK B M).mkQ_surjective
+    obtain ⟨x,hx⟩ := hq (show qX B M from z)
+    change uncoords qA qz (Finsupp.single l (show qX B M from z)) ∈ S
     rw [← hx, uncoords_single]
     exact hjoin l x
 
@@ -8446,17 +8446,17 @@ set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedWedge_band_finite (B L : ℝ) (k : ℕ) :
     Module.Finite ℂ (⨆ (χ : H.{u} →ₗ[ℂ] ℂ) (_ : L ≤ (χ d).re),
-      weightPart (inducedTrunc (B : WithTop ℝ) (borelWedge k)) χ :
-      Submodule ℂ (inducedTrunc (B : WithTop ℝ) (borelWedge k))) := by
+      qC (qc (B : WithTop ℝ) (qF k)) χ :
+      Submodule ℂ (qc           (B : WithTop ℝ) (qF         k))) := by
   classical
-  let M := inducedTrunc (B : WithTop ℝ) (borelWedge.{u} k)
+  let M := qc (B : WithTop ℝ) (qF.{u} k)
   obtain ⟨n,hn⟩ := exists_nat_gt (max (B - L) (B - (lam d.{u}).re))
-  let T := {q : LowerWord.{u} × ChainIndex.{u} k // q.1.val.length ≤ n ∧ q.2.2.val.length ≤ n}
-  let I := {w : List (OMA.PBW.Low (lowCoord : Coord.{u} → Bool)) // w.length ≤ n}
-  let J := {w : List NilCoord.{u} // w.length ≤ n}
+  let T := {q : qj.{u} × ChainIndex.{u} k // q.1.val.length ≤ n ∧ q.2.2.val.length ≤ n}
+  let I := {w : List (OMA.PBW.Low (zb : Coord.{u} → Bool)) // w.length ≤ n}
+  let J := {w : List qH.{u} // w.length ≤ n}
   letI : Fintype I := (List.finite_length_le _ n).fintype
   letI : Fintype J := (List.finite_length_le _ n).fintype
-  letI := (List.finite_toSet (spliceWedges positiveRoots k)).fintype
+  letI := (List.finite_toSet (qa qN k)).fintype
   letI : Finite (Wedge.{u} k) := Finite.of_injective ULift.down
     (fun _ _ h => ULift.ext _ _ h)
   letI : Finite T := Finite.of_injective
@@ -8469,29 +8469,29 @@ private theorem inducedWedge_band_finite (B L : ℝ) (k : ℕ) :
         · exact congrArg (fun z : I × Wedge.{u} k × J => z.2.1) h
         · exact Subtype.ext (congrArg (fun z : I × Wedge.{u} k × J => z.2.2.val) h))
   let V : Submodule ℂ M := Submodule.span ℂ (Set.range fun t : T =>
-    inducedWedgeVector (B : WithTop ℝ) k t.val)
-  let S : Submodule ℂ M := ⨆ (χ : H.{u} →ₗ[ℂ] ℂ) (_ : L ≤ (χ d).re), weightPart M χ
+    ze (B : WithTop ℝ) k t.val)
+  let S : Submodule ℂ M := ⨆ (χ : H.{u} →ₗ[ℂ] ℂ) (_ : L ≤ (χ d).re), qC M χ
   have hs : S ≤ V := by
     apply iSup₂_le
     intro χ hχ y hy
     let V' : Submodule ℂ M := Submodule.span ℂ (Set.range fun t : {t : T //
-      inducedWedgeWeight k t.val = χ} => inducedWedgeVector (B : WithTop ℝ) k t.val.val)
-    have hv' : V' ≤ weightPart M χ := by
+      inducedWedgeWeight k t.val = χ} => ze (B : WithTop ℝ) k t.val.val)
+    have hv' : V' ≤ qC         M χ := by
       apply Submodule.span_le.mpr
       rintro _ ⟨t,rfl⟩
-      change inducedWedgeVector (B : WithTop ℝ) k t.val.val ∈ weightPart M χ
+      change ze (B : WithTop ℝ) k t.val.val ∈ qC M χ
       simpa only [t.property] using inducedWedgeVector_weight (B : WithTop ℝ) k t.val.val
     have hvv : V' ≤ V := Submodule.span_mono (by
       rintro _ ⟨t,rfl⟩
       exact ⟨t.val,rfl⟩)
-    have htop : V' ⊔ otherWeights M χ = ⊤ := by
+    have htop : V' ⊔ qv           M χ = ⊤ := by
       apply top_unique
       rw [← inducedWedgeVector_spans (B : WithTop ℝ) k]
       apply Submodule.span_le.mpr
       rintro _ ⟨q,rfl⟩
-      by_cases hB : (wedgeBasisWeight k q.2 d).re ≤ B
+      by_cases hB : (zu k q.2 d).re ≤ B
       · by_cases hq : inducedWedgeWeight k q = χ
-        · refine (show V' ≤ V' ⊔ otherWeights M χ from le_sup_left) ?_
+        · refine (show V' ≤ V' ⊔ qv M χ from le_sup_left) ?_
           apply Submodule.subset_span
           have hp := wedgeBasisWeight_height k q.2
           have hl := lowerWeight_re_le q.1.val
@@ -8502,18 +8502,18 @@ private theorem inducedWedge_band_finite (B L : ℝ) (k : ℕ) :
           have hx : (q.1.val.length : ℝ) ≤ n := by linarith
           have hy : (q.2.2.val.length : ℝ) ≤ n := by linarith
           exact ⟨⟨⟨q, by exact_mod_cast hx, by exact_mod_cast hy⟩, hq⟩,rfl⟩
-        · refine (show otherWeights M χ ≤ V' ⊔ otherWeights M χ from le_sup_right) ?_
+        · refine (show qv M χ ≤ V' ⊔ qv M χ from le_sup_right) ?_
           exact Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hq
             (inducedWedgeVector_weight _ _ _))
       · rw [inducedWedgeVector_zero_high B k q (lt_of_not_ge hB)]
         exact Submodule.zero_mem _
-    obtain ⟨v,hv,w,hw,he⟩ := Submodule.mem_sup.mp (show y ∈ V' ⊔ otherWeights M χ from
+    obtain ⟨v,hv,w,hw,he⟩ := Submodule.mem_sup.mp (show y ∈ V' ⊔ qv M χ from
       htop.symm ▸ Submodule.mem_top)
-    have hw' : w ∈ weightPart M χ := by
+    have hw' : w ∈ qC         M χ := by
       have hwe : w = y - v := by rw [← he, add_sub_cancel_left]
       rw [hwe]
       exact Submodule.sub_mem _ hy (hv' hv)
-    have hz := Submodule.disjoint_def.mp (weights_independent M χ) w hw' hw
+    have hz := Submodule.disjoint_def.mp (zi M χ) w hw' hw
     rw [hz, add_zero] at he
     exact he ▸ hvv hv
   letI : Module.Finite ℂ V := Module.Finite.span_of_finite ℂ (Set.finite_range _)
@@ -8522,41 +8522,41 @@ private theorem inducedWedge_band_finite (B L : ℝ) (k : ℕ) :
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeModule_finite (B : WithTop ℝ) (k : ℕ) :
-    Module.Finite U.{u} (wedgeModule.{u} B k) := by
+    Module.Finite U.{u} (qR.{u}          B k) := by
   classical
-  letI := (List.finite_toSet (spliceWedges positiveRoots k)).fintype
+  letI := (List.finite_toSet (qa qN k)).fintype
   letI : Finite (Wedge.{u} k) := Finite.of_injective ULift.down
     (fun _ _ h => ULift.ext _ _ h)
   letI (w : Wedge.{u} k) : Module.Finite U.{u}
-      (weightObj d B (lam + wedgeWeight w.down.val)) :=
-    Module.Finite.of_surjective (weightRelations d B (lam + wedgeWeight w.down.val)).mkQ
-      (weightRelations d B (lam + wedgeWeight w.down.val)).mkQ_surjective
-  change Module.Finite U.{u} (⨁ w : Wedge.{u} k, weightObj d B (lam + wedgeWeight w.down.val))
+      (weightObj d B (lam + qG w.down.val)) :=
+    Module.Finite.of_surjective (zk d B (lam + qG w.down.val)).mkQ
+      (zk d B (lam + qG w.down.val)).mkQ_surjective
+  change Module.Finite U.{u} (⨁ w : Wedge.{u} k, weightObj d B (lam + qG w.down.val))
   infer_instance
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem inducedWedge_categoryO (B : ℝ) (k : ℕ) :
-    InCategoryO H.{u} d.{u} (inducedTrunc (B : WithTop ℝ) (borelWedge k)) := by
+    InCategoryO H.{u} d.{u} (qc           (B : WithTop ℝ) (qF         k)) := by
   classical
-  let M := inducedTrunc (B : WithTop ℝ) (borelWedge.{u} k)
+  let M := qc (B : WithTop ℝ) (qF.{u} k)
   let e := wedgeIndEquiv.{u} (B : WithTop ℝ) k
-  letI : Module.Finite U.{u} (wedgeModule.{u} B k) := wedgeModule_finite _ _
+  letI : Module.Finite U.{u} (qR.{u} B k) := wedgeModule_finite _ _
   refine ⟨Module.Finite.of_surjective e.symm.toLinearMap e.symm.surjective, ?_, ?_⟩
-  · let good (x : M) : Prop := Module.Finite ℂ (borelOrbit H d M x)
-    have hgood (q : LowerWord.{u} × ChainIndex.{u} k) :
-        good (inducedWedgeVector (B : WithTop ℝ) k q) := by
-      let x := inducedWedgeVector (B : WithTop ℝ) k q
+  · let good (x : M) : Prop := Module.Finite ℂ (qd H d M x)
+    have hgood (q : qj.{u} × ChainIndex.{u} k) :
+        good (ze                 (B : WithTop ℝ) k q) := by
+      let x := ze (B : WithTop ℝ) k q
       let ψ := inducedWedgeWeight k q
-      have hx : x ∈ weightPart M ψ := inducedWedgeVector_weight _ _ _
-      let S : Submodule ℂ M := ⨆ ξ : H.{u} →ₗ[ℂ] ℂ, ⨆ (_ : (ψ d).re ≤ (ξ d).re), weightPart M ξ
-      have horbit : borelOrbit H d M x ≤ S := by
+      have hx : x ∈ qC M ψ := inducedWedgeVector_weight _ _ _
+      let S : Submodule ℂ M := ⨆ ξ : H.{u} →ₗ[ℂ] ℂ, ⨆ (_ : (ψ d).re ≤ (ξ d).re), qC M ξ
+      have horbit : qd         H d M x ≤ S := by
         apply Submodule.span_le.mpr
         rintro _ ⟨b,rfl⟩
         let F : U.{u} →ₗ[ℂ] M :=
           ((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight x).restrictScalars ℂ
         have hl : Submodule.span ℂ {a : U.{u} | ∃ ξ : H.{u} →ₗ[ℂ] ℂ,
-            envelopingWeight ξ a ∧ 0 ≤ (ξ d).re} ≤ S.comap F := by
+            qV               ξ a ∧ 0 ≤ (ξ d).re} ≤ S.comap F := by
           apply Submodule.span_le.mpr
           rintro a ⟨ξ,ha,hpos⟩
           change a • x ∈ S
@@ -8571,21 +8571,21 @@ private theorem inducedWedge_categoryO (B : ℝ) (k : ℕ) :
       exact Module.Finite.of_injective (Submodule.inclusion horbit) (Submodule.inclusion_injective _)
     intro x
     change good x
-    have hspan : x ∈ Submodule.span ℂ (Set.range (inducedWedgeVector.{u} (B : WithTop ℝ) k)) :=
+    have hspan : x ∈ Submodule.span ℂ (Set.range (ze.{u} (B : WithTop ℝ) k)) :=
       (inducedWedgeVector_spans _ _).symm ▸ Submodule.mem_top
     induction hspan using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨q,rfl⟩ := hy
       exact hgood q
     | zero =>
-      change Module.Finite ℂ (borelOrbit H d M 0)
-      have hz : borelOrbit H d M 0 = ⊥ := by simp [borelOrbit]
+      change Module.Finite ℂ (qd H d M 0)
+      have hz : qd         H d M 0 = ⊥ := by simp [qd]
       rw [hz]
       infer_instance
     | add x y _ _ hx hy =>
-      change Module.Finite ℂ (borelOrbit H d M (x + y))
-      let V := borelOrbit H d M x ⊔ borelOrbit H d M y
-      have hV : borelOrbit H d M (x + y) ≤ V := by
+      change Module.Finite ℂ (qd H d M (x + y))
+      let V := qd H d M x ⊔ qd H d M y
+      have hV : qd         H d M (x + y) ≤ V := by
         apply Submodule.span_le.mpr
         rintro _ ⟨b,rfl⟩
         change (b : U.{u}) • (x + y) ∈ V
@@ -8596,25 +8596,25 @@ private theorem inducedWedge_categoryO (B : ℝ) (k : ℕ) :
         ((Module.Finite.iff_fg.mp hx).sup (Module.Finite.iff_fg.mp hy))
       exact Module.Finite.of_injective (Submodule.inclusion hV) (Submodule.inclusion_injective _)
     | smul c x _ hx =>
-      change Module.Finite ℂ (borelOrbit H d M (c • x))
-      have he : borelOrbit H d M (c • x) ≤ borelOrbit H d M x := by
+      change Module.Finite ℂ (qd H d M (c • x))
+      have he : qd         H d M (c • x) ≤ qd         H d M x := by
         apply Submodule.span_le.mpr
         rintro _ ⟨b,rfl⟩
         change (b : U.{u}) • (algebraMap ℂ U.{u} c • x) ∈ _
         rw [← mul_smul, ← Algebra.commutes, mul_smul]
         exact Submodule.smul_mem _ c (Submodule.subset_span ⟨b,rfl⟩)
-      letI : Module.Finite ℂ (borelOrbit H d M x) := hx
+      letI : Module.Finite ℂ (qd H d M x) := hx
       exact Module.Finite.of_injective (Submodule.inclusion he) (Submodule.inclusion_injective _)
   · apply eq_top_iff.mpr
     rw [← inducedWedgeVector_spans (B : WithTop ℝ) k]
     apply Submodule.span_le.mpr
     rintro _ ⟨q,rfl⟩
-    exact Submodule.subset_span ⟨_, (mem_weightPart _ _ _).mp (inducedWedgeVector_weight _ _ _)⟩
+    exact Submodule.subset_span ⟨_, (qY _ _ _).mp (inducedWedgeVector_weight _ _ _)⟩
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem wedgeModule_categoryO (B : ℝ) (k : ℕ) :
-    InCategoryO H.{u} d.{u} (wedgeModule (B : WithTop ℝ) k) :=
+    InCategoryO H.{u} d.{u} (qR (B : WithTop ℝ) k) :=
   categoryO_of_surj (inducedWedge_categoryO B k) _ (wedgeIndEquiv (B : WithTop ℝ) k).surjective
 
 end
@@ -8622,10 +8622,10 @@ end
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem verma_heightBound (χ : H.{u} →ₗ[ℂ] ℂ) :
-    heightBound d.{u} ((χ d).re : WithTop ℝ) (vermaObj d χ) := by
+    qS          d.{u} ((χ d).re : WithTop ℝ) (qI       d χ) := by
   intro ξ x hx hξ
   classical
-  apply (vermaBasis χ).repr.injective
+  apply (qW χ).repr.injective
   ext w
   rw [map_zero, Finsupp.zero_apply]
   by_contra hn
@@ -8636,109 +8636,109 @@ private theorem verma_heightBound (χ : H.{u} →ₗ[ℂ] ℂ) :
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def cupBound (a : ℝ) : WithTop ℝ :=
+private def zM (a : ℝ) : WithTop ℝ :=
   (max a (lam.{u} d.{u}).re : ℝ)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem le_cupBound (a : ℝ) : (a : WithTop ℝ) ≤ cupBound.{u} a :=
+private theorem le_cupBound (a : ℝ) : (a : WithTop ℝ) ≤ zM.{u} a :=
   WithTop.coe_le_coe.mpr (le_max_left _ _)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private theorem cupBound_mono {a b : ℝ} (h : a ≤ b) : cupBound.{u} a ≤ cupBound b :=
+private theorem qr {a b : ℝ} (h : a ≤ b) : zM.{u} a ≤ zM b :=
   WithTop.coe_le_coe.mpr (max_le_max_right _ h)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem lam_cupBound (a : ℝ) :
-    heightBound d.{u} (cupBound.{u} a) (vermaObj d.{u} lam) :=
-  heightBound_mono (WithTop.coe_le_coe.mpr (le_max_right _ _)) (verma_heightBound lam)
+    qS d.{u} (zM.{u} a) (qI d.{u} lam) :=
+  za (WithTop.coe_le_coe.mpr (le_max_right _ _)) (verma_heightBound lam)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
-private def concreteThreeStep (a : ℝ) : ThreeStep (vermaObj d.{u} lam) where
-  A₀ := wedgeModule (cupBound.{u} a) 0
-  A₁ := wedgeModule (cupBound.{u} a) 1
-  A₂ := wedgeModule (cupBound.{u} a) 2
-  d₀ := wedgeAug (cupBound.{u} a) (lam_cupBound a)
-  d₁ := wedgeBoundary (cupBound.{u} a) (Or.inl rfl)
-  d₂ := wedgeBoundary (cupBound.{u} a) (Or.inr (Or.inl rfl))
-  surj := wedgeAug_surjective (cupBound.{u} a) _
+private def qh (a : ℝ) : ThreeStep (qI d.{u} lam) where
+  A₀ := qR (zM.{u} a) 0
+  A₁ := qR (zM.{u} a) 1
+  A₂ := qR (zM.{u} a) 2
+  d₀ := wedgeAug (zM.{u} a) (lam_cupBound a)
+  d₁ := qU (zM.{u} a) (Or.inl rfl)
+  d₂ := qU (zM.{u} a) (Or.inr (Or.inl rfl))
+  surj := wedgeAug_surjective (zM.{u} a) _
   ex₁ := wedgeAug_exact _ _
-  ex₂ := wedgeBoundary_exact (cupBound.{u} a) 0 (by decide)
+  ex₂ := wedgeBoundary_exact (zM.{u}       a) 0 (by decide)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def concreteD₃ (a : ℝ) :
-    wedgeModule (cupBound.{u} a) 3 →ₗ[U.{u}] (concreteThreeStep.{u} a).A₂ :=
-  wedgeBoundary _ (k := 3) (by decide)
+    qR (zM.{u} a) 3 →ₗ[U.{u}] (qh.{u} a).A₂ :=
+  qU            _ (k := 3) (by decide)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def concreteD₄ (a : ℝ) :
-    wedgeModule (cupBound.{u} a) 4 →ₗ[U.{u}] wedgeModule (cupBound.{u} a) 3 :=
-  wedgeBoundary _ (k := 4) (by decide)
+    qR (zM.{u} a) 4 →ₗ[U.{u}] qR (zM.{u} a) 3 :=
+  qU            _ (k := 4) (by decide)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concreteEx₃ (a : ℝ) :
-    Function.Exact (concreteD₃.{u} a) (concreteThreeStep.{u} a).d₂ :=
-  wedgeBoundary_exact (cupBound.{u} a) 1 (by decide)
+    Function.Exact (concreteD₃.{u} a) (qh.{u} a).d₂ :=
+  wedgeBoundary_exact (zM.{u}       a) 1 (by decide)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concreteEx₄ (a : ℝ) :
     Function.Exact (concreteD₄.{u} a) (concreteD₃.{u} a) :=
-  wedgeBoundary_exact (cupBound.{u} a) 2 (by decide)
+  wedgeBoundary_exact (zM.{u}       a) 2 (by decide)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def boundedO (a : ℝ) (Y : ModuleCat U.{u}) : Prop :=
-  InCategoryO H.{u} d.{u} Y ∧ heightBound d.{u} (cupBound.{u} a) Y
+  InCategoryO H.{u} d.{u} Y ∧ qS d.{u} (zM.{u} a) Y
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem boundedO_mono (a b : ℝ) (h : a ≤ b) (Y : ModuleCat U.{u}) :
     boundedO a Y → boundedO b Y :=
-  fun ⟨hY,hBd⟩ => ⟨hY,heightBound_mono (cupBound_mono h) hBd⟩
+  fun ⟨hY,hBd⟩ => ⟨hY,za (qr h) hBd⟩
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem boundedO_exists (Y : ModuleCat U.{u}) (hY : InCategoryO H.{u} d.{u} Y) :
     ∃ a, boundedO a Y := by
   obtain ⟨a,ha⟩ := concreteHeightBound hY
-  exact ⟨a,hY,heightBound_mono (le_cupBound a) ha⟩
+  exact ⟨a,hY,za (le_cupBound a) ha⟩
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private def concreteCompare {a b : ℝ} (hab : a ≤ b) :
-    (concreteThreeStep.{u} b).Hom (concreteThreeStep.{u} a) where
-  a₀ := wedgeCompare (cupBound_mono hab) 0
-  a₁ := wedgeCompare (cupBound_mono hab) 1
-  a₂ := wedgeCompare (cupBound_mono hab) 2
-  c₀ := wedgeCompare_aug (cupBound_mono hab) (lam_cupBound a)
-  c₁ := (wedgeCompare_boundary (cupBound_mono hab) (k := 1) (by decide)).symm
-  c₂ := (wedgeCompare_boundary (cupBound_mono hab) (k := 2) (by decide)).symm
+    (qh.{u} b).Hom (qh.{u} a) where
+  a₀ := qu (qr hab) 0
+  a₁ := qu (qr hab) 1
+  a₂ := qu (qr hab) 2
+  c₀ := wedgeCompare_aug (qr hab) (lam_cupBound a)
+  c₁ := (wedgeCompare_boundary (qr            hab) (k := 1) (by decide)).symm
+  c₂ := (wedgeCompare_boundary (qr            hab) (k := 2) (by decide)).symm
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concretePushoutO (a : ℝ) {Y : ModuleCat U.{u}}
     (hY : InCategoryO H.{u} d.{u} Y)
-    (c : LinearMap.ker (concreteThreeStep.{u} a).d₂ →ₗ[U.{u}] Y) :
-    InCategoryO H.{u} d.{u} ((concreteThreeStep.{u} a).pushoutObj c) := by
-  let T := (concreteThreeStep.{u} a).pushoutRelations c
-  let q : ModuleCat.of U.{u} (Y × (concreteThreeStep.{u} a).A₂) →ₗ[U.{u}]
-      (concreteThreeStep.{u} a).pushoutObj c := T.mkQ
+    (c : LinearMap.ker (qh.{u} a).d₂ →ₗ[U.{u}] Y) :
+    InCategoryO H.{u} d.{u} ((qh.{u}                a).pushoutObj c) := by
+  let T := (qh.{u} a).pushoutRelations c
+  let q : ModuleCat.of U.{u} (Y × (qh.{u} a).A₂) →ₗ[U.{u}]
+      (qh.{u} a).pushoutObj c := T.mkQ
   exact categoryO_of_surj (categoryO_prod hY (wedgeModule_categoryO _ 2)) q T.mkQ_surjective
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concretePushoutBound (base : ℝ) {Y : ModuleCat U.{u}}
-    (hY : InCategoryO H.{u} d.{u} Y) (hBd : heightBound d.{u} (cupBound.{u} base) Y)
-    (c : LinearMap.ker (concreteThreeStep.{u} base).d₂ →ₗ[U.{u}] Y) :
-    heightBound d.{u} (cupBound.{u} base) ((concreteThreeStep.{u} base).pushoutObj c) := by
-  let D := concreteThreeStep.{u} base
+    (hY : InCategoryO H.{u} d.{u} Y) (hBd : qS d.{u} (zM.{u} base) Y)
+    (c : LinearMap.ker (qh.{u} base).d₂ →ₗ[U.{u}] Y) :
+    qS          d.{u} (zM.{u}       base) ((qh.{u}                base).pushoutObj c) := by
+  let D := qh.{u} base
   let M := ModuleCat.of U.{u} (Y × D.A₂)
   let q : M →ₗ[U.{u}] D.pushoutObj c := (D.pushoutRelations c).mkQ
   let p₁ : M →ₗ[U.{u}] Y := LinearMap.fst _ _ _
@@ -8748,40 +8748,40 @@ private theorem concretePushoutBound (base : ℝ) {Y : ModuleCat U.{u}}
   obtain ⟨y,hy,rfl⟩ := lift_weight (M := M) (N := D.pushoutObj c)
     (categoryO_prod hY (wedgeModule_categoryO _ 2)) q ξ x hx
     (hq x)
-  have hy₁ := hBd ξ (p₁ y) (weight_map p₁ ξ y hy) hξ
-  have hy₂ := wedgeModule_bound (cupBound.{u} base) 2 ξ (p₂ y) (weight_map p₂ ξ y hy) hξ
+  have hy₁ := hBd ξ (p₁ y) (zX p₁ ξ y hy) hξ
+  have hy₂ := wedgeModule_bound (zM.{u} base) 2 ξ (p₂ y) (zX p₂ ξ y hy) hξ
   have hzero : y = 0 := Prod.ext hy₁ hy₂
   exact (congrArg q hzero).trans q.map_zero
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem zero_categoryO : InCategoryO H.{u} d.{u} (zeroObj U.{u}) := by
-  apply categoryO_of_surj (verma_categoryO lam) (0 : vermaObj d.{u} lam →ₗ[U.{u}] zeroObj U.{u})
+  apply categoryO_of_surj (verma_categoryO lam) (0 : qI d.{u} lam →ₗ[U.{u}] zeroObj U.{u})
   intro x
   exact ⟨0,Subsingleton.elim _ _⟩
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concreteExt_iff (base : ℝ) {Y : ModuleCat U.{u}}
-    (hY : InCategoryO H.{u} d.{u} Y) (hBd : heightBound d.{u} (cupBound.{u} base) Y) :
-    extVanishes (InCategoryO H.{u} d.{u}) (vermaObj d.{u} lam) Y 3 ↔
-      ∀ g : wedgeModule (cupBound.{u} base) 3 →ₗ[U.{u}] Y,
+    (hY : InCategoryO H.{u} d.{u} Y) (hBd : qS d.{u} (zM.{u} base) Y) :
+    extVanishes (InCategoryO H.{u} d.{u}) (qI d.{u} lam) Y 3 ↔
+      ∀ g : qR (zM.{u} base) 3 →ₗ[U.{u}] Y,
         g.comp (concreteD₄ base) = 0 →
-        ∃ f : (concreteThreeStep.{u} base).A₂ →ₗ[U.{u}] Y, f.comp (concreteD₃ base) = g := by
+        ∃ f : (qh.{u}                base).A₂ →ₗ[U.{u}] Y, f.comp (concreteD₃ base) = g := by
   classical
-  let X := vermaObj d.{u} lam
+  let X := qI d.{u} lam
   let hX := verma_categoryO lam.{u}
   let hZ := zero_categoryO.{u}
-  have p₀ (a : ℝ) : RelativeProjective (boundedO a) (concreteThreeStep.{u} a).A₀ :=
+  have p₀ (a : ℝ) : qD (boundedO a) (qh.{u} a).A₀ :=
     wedgeModule_projective _ 0
-  have p₁ (a : ℝ) : RelativeProjective (boundedO a) (concreteThreeStep.{u} a).A₁ :=
+  have p₁ (a : ℝ) : qD (boundedO a) (qh.{u} a).A₁ :=
     wedgeModule_projective _ 1
-  have p₂ (a : ℝ) : RelativeProjective (boundedO a) (concreteThreeStep.{u} a).A₂ :=
+  have p₂ (a : ℝ) : qD (boundedO a) (qh.{u} a).A₂ :=
     wedgeModule_projective _ 2
   constructor
   · intro he g hg
     by_contra hn
-    let F := concreteThreeStep.{u} base
+    let F := qh.{u} base
     obtain ⟨c,hc⟩ := F.cocycle_factors (concreteD₃ base) (concreteD₄ base)
       (concreteEx₃ base) (concreteEx₄ base) g hg
     let E₀ := zeroExtension hX hY hZ
@@ -8790,26 +8790,26 @@ private theorem concreteExt_iff (base : ℝ) {Y : ModuleCat U.{u}}
     let h₀ := wedgeModule_categoryO (max base (lam.{u} d.{u}).re) 0
     let E := F.pushoutExtension c h₂ h₁ h₀
     refine ThreeStep.ext_nonvanishing_of_bounds boundedO boundedO_mono boundedO_exists
-      base concreteThreeStep p₀ p₁ p₂ E₀ E ?_ ?_ he
+      base qh p₀ p₁ p₂ E₀ E ?_ ?_ he
     · intro a _
-      exact ⟨(concreteThreeStep a).zeroLift hX hY hZ, 0, by ext x; rfl⟩
+      exact ⟨(qh                a).zeroLift hX hY hZ, 0, by ext x; rfl⟩
     · intro a ha hk
-      let D := concreteThreeStep.{u} a
+      let D := qh.{u} a
       let q := concreteCompare.{u} ha
       let lift := q.pullLift (F.pushoutCanonicalLift c h₂ h₁ h₀)
       have hn' := q.not_extend_of_compare (concreteD₃ a) (concreteD₃ base)
-        (wedgeCompare (cupBound_mono ha) 3)
+        (qu (qr ha) 3)
         (concreteEx₃ a) (concreteEx₃ base)
-        (wedgeCompare_boundary (cupBound_mono ha) (k := 3) (by decide))
-        (wedgeCompare_cochains (cupBound_mono ha) 2 hBd).surjective
-        (wedgeCompare_cochains (cupBound_mono ha) 3 hBd).injective c g hc
+        (wedgeCompare_boundary (qr            ha) (k := 3) (by decide))
+        (wedgeCompare_cochains (qr ha) 2 hBd).surjective
+        (wedgeCompare_cochains (qr ha) 3 hBd).injective c g hc
         hn
       obtain ⟨f,hf⟩ := (D.killable_iff_with E (by
         intro j
         fin_cases j
-        · exact ⟨h₂,heightBound_mono (cupBound_mono ha) (concretePushoutBound base hY hBd c)⟩
-        · exact ⟨h₁,heightBound_mono (cupBound_mono ha) (wedgeModule_bound _ 1)⟩
-        · exact ⟨h₀,heightBound_mono (cupBound_mono ha) (wedgeModule_bound _ 0)⟩)
+        · exact ⟨h₂,za (qr ha) (concretePushoutBound base hY hBd c)⟩
+        · exact ⟨h₁,za (qr ha) (wedgeModule_bound _ 1)⟩
+        · exact ⟨h₀,za (qr ha) (wedgeModule_bound _ 0)⟩)
         (p₀ a) (p₁ a) lift).mp hk
       apply hn'
       refine ⟨f,?_⟩
@@ -8821,8 +8821,8 @@ private theorem concreteExt_iff (base : ℝ) {Y : ModuleCat U.{u}}
   · intro hex
     let b (a : ℝ) := max base a
     apply ThreeStep.extVanishes_of_cochains_with_bounds (fun a => boundedO (b a)) _
-      (fun a => concreteThreeStep (b a)) (fun a => wedgeModule (cupBound.{u} (b a)) 3)
-      (fun a => wedgeModule (cupBound.{u} (b a)) 4)
+      (fun a => qh (b a)) (fun a => qR (zM.{u} (b a)) 3)
+      (fun a => qR (zM.{u} (b a)) 4)
       (fun a => concreteD₃ (b a)) (fun a => concreteD₄ (b a))
       (fun a => concreteEx₃ (b a)) (fun a => concreteEx₄ (b a))
       (fun a => p₀ (b a)) (fun a => p₁ (b a)) (fun a => p₂ (b a))
@@ -8842,40 +8842,40 @@ private theorem concreteExt_iff (base : ℝ) {Y : ModuleCat U.{u}}
       · exact (le_max_right _ _).trans (le_max_right _ _)
     · intro a g hg
       have hba : base ≤ b a := le_max_left _ _
-      let q₃ := wedgeCompare.{u} (cupBound_mono hba) 3
-      let q₄ := wedgeCompare.{u} (cupBound_mono hba) 4
-      obtain ⟨g',hg'⟩ := (wedgeCompare_cochains (cupBound_mono hba) 3 hBd).surjective g
+      let q₃ := qu.{u} (qr hba) 3
+      let q₄ := qu.{u} (qr hba) 4
+      obtain ⟨g',hg'⟩ := (wedgeCompare_cochains (qr hba) 3 hBd).surjective g
       change g'.comp q₃ = g at hg'
       have hg'₀ : g'.comp (concreteD₄ base) = 0 := by
-        apply (wedgeCompare_cochains (cupBound_mono hba) 4 hBd).injective
+        apply (wedgeCompare_cochains (qr hba) 4 hBd).injective
         change (g'.comp (concreteD₄ base)).comp q₄ =
-          (0 : wedgeModule (cupBound base) 4 →ₗ[U] Y).comp q₄
+          (0 : qR (zM base) 4 →ₗ[U] Y).comp q₄
         rw [LinearMap.zero_comp, LinearMap.comp_assoc]
-        change g'.comp ((wedgeBoundary (cupBound base) (k := 4) (by decide)).comp q₄) = _
-        rw [← wedgeCompare_boundary (cupBound_mono hba) (k := 4) (by decide),
+        change g'.comp ((qU            (zM       base) (k := 4) (by decide)).comp q₄) = _
+        rw [← wedgeCompare_boundary (qr            hba) (k := 4) (by decide),
           ← LinearMap.comp_assoc, hg']
         exact hg
       obtain ⟨f',hf'⟩ := hex g' hg'₀
-      refine ⟨f'.comp (wedgeCompare (cupBound_mono hba) 2),?_⟩
-      change wedgeModule (cupBound base) 2 →ₗ[U] Y at f'
-      change (f'.comp (wedgeCompare (cupBound_mono hba) 2)).comp
-        (wedgeBoundary (cupBound (b a)) (k := 3) (by decide)) = g
+      refine ⟨f'.comp (qu (qr hba) 2),?_⟩
+      change qR (zM base) 2 →ₗ[U] Y at f'
+      change (f'.comp (qu (qr hba) 2)).comp
+        (qU            (zM       (b a)) (k := 3) (by decide)) = g
       rw [LinearMap.comp_assoc]
-      change f'.comp ((wedgeCompare (cupBound_mono hba) 2).comp
-        (wedgeBoundary (cupBound (b a)) (k := 3) (by decide))) = g
-      rw [wedgeCompare_boundary (cupBound_mono hba) (k := 3) (by decide),
+      change f'.comp ((qu (qr hba) 2).comp
+        (qU            (zM       (b a)) (k := 3) (by decide))) = g
+      rw [wedgeCompare_boundary (qr            hba) (k := 3) (by decide),
         ← LinearMap.comp_assoc]
-      change f'.comp (wedgeBoundary (cupBound base) (k := 3) (by decide)) = g' at hf'
-      change (f'.comp (wedgeBoundary (cupBound base) (k := 3) (by decide))).comp q₃ = g
-      exact (congrArg (fun f : wedgeModule (cupBound base) 3 →ₗ[U] Y => f.comp q₃)
+      change f'.comp (qU            (zM       base) (k := 3) (by decide)) = g' at hf'
+      change (f'.comp (qU            (zM       base) (k := 3) (by decide))).comp q₃ = g
+      exact (congrArg (fun f : qR (zM base) 3 →ₗ[U] Y => f.comp q₃)
         hf').trans hg'
 
-private def lowerRoot (x : Root) : Prop := validRoot x ∧ x.2 < x.1
+private def lowerRoot (x : Root) : Prop := qg x ∧ x.2 < x.1
 
 private def allLower (w : Word) : Prop := ∀ x ∈ w, lowerRoot x
 
 private theorem lower_bracket {x y z : Root} {c : ℤ}
-    (hx : lowerRoot x) (hy : lowerRoot y) (hz : (c,z) ∈ matrixBracket x y) :
+    (hx : lowerRoot x) (hy : lowerRoot y) (hz : (c,z) ∈ qq x y) :
     lowerRoot z := by
   have hx' := hx.2
   have hy' := hy.2
@@ -8885,7 +8885,7 @@ private theorem lower_bracket {x y z : Root} {c : ℤ}
     · simp only [he, if_true, List.mem_singleton] at h
       cases h
       omega
-    · simp [matrixBracket, he] at h
+    · simp [qq, he] at h
   · by_cases he : x.1 = y.2
     · simp only [he, if_true, List.mem_singleton] at h
       cases h
@@ -8893,15 +8893,15 @@ private theorem lower_bracket {x y z : Root} {c : ℤ}
     · simp [he] at h
 
 private theorem reorderWord_lower (n : ℕ) (v : Word) (hv : allLower v) :
-    ∀ t ∈ reorderWord n v, allLower t.2 := by
+    ∀ t ∈ zP          n v, allLower t.2 := by
   induction n generalizing v with
   | zero =>
     rintro t ht
-    simp [reorderWord] at ht
+    simp [zP] at ht
     exact ht.symm ▸ hv
   | succ n ih =>
     intro t ht
-    rw [reorderWord] at ht
+    rw [zP] at ht
     split at ht
     · simp at ht
       exact ht.symm ▸ hv
@@ -8932,12 +8932,12 @@ private theorem reorderWord_lower (n : ℕ) (v : Word) (hv : allLower v) :
           · exact lower_bracket hx hy hz
           · exact hafter r hr) (a,w) hw
 
-private theorem actOnWord_lower (w : Word) (hw : allLower w) (x : Root) (hx : validRoot x) :
-    ∀ t ∈ actOnWord x w, allLower t.2 := by
+private theorem actOnWord_lower (w : Word) (hw : allLower w) (x : Root) (hx : qg x) :
+    ∀ t ∈ zo        x w, allLower t.2 := by
   induction w generalizing x with
   | nil =>
     intro t ht
-    rw [actOnWord] at ht
+    rw [zo] at ht
     split at ht
     · rename_i h
       exact reorderWord_lower _ _ (by
@@ -8953,7 +8953,7 @@ private theorem actOnWord_lower (w : Word) (hw : allLower w) (x : Root) (hx : va
     have hy := hw y List.mem_cons_self
     have hw' : allLower w := fun r hr => hw r (List.mem_cons_of_mem _ hr)
     intro t ht
-    rw [actOnWord] at ht
+    rw [zo] at ht
     split at ht
     · rename_i h
       exact reorderWord_lower _ _ (by
@@ -8978,54 +8978,54 @@ private theorem actOnWord_lower (w : Word) (hw : allLower w) (x : Root) (hx : va
           exact ih hw' z (bracket_valid hx hy.1 hz) (a,v) hv
 
 private theorem wordLower_weight (v : Word) (hv : allLower v) :
-    envelopingWeight (wedgeWeight.{u} v) (evalWord matrixValue v) := by
+    qV               (qG.{u}          v) (qE       qB          v) := by
   induction v with
   | nil => exact envelopingWeight_one
   | cons x v ih =>
     obtain ⟨hx,hl⟩ := hv x List.mem_cons_self
-    rw [evalWord_cons, matrixValue_offDiag x hx (ne_of_gt hl)]
+    rw [zf, matrixValue_offDiag x hx (ne_of_gt hl)]
     exact envelopingWeight_mul (matrixUnit_weight _ _ _)
       (ih (fun r hr => hv r (List.mem_cons_of_mem _ hr)))
 
 private theorem wordLower_height (v : Word) (hv : allLower v) :
-    (wedgeWeight.{u} v d.{u}).re ≤ -(v.length : ℝ) := by
+    (qG.{u}          v d.{u}).re ≤ -(v.length : ℝ) := by
   induction v with
-  | nil => simp [wedgeWeight]
+  | nil => simp [qG]
   | cons x v ih =>
     obtain ⟨hx,hl⟩ := hv x List.mem_cons_self
     have hr := ih (fun r hr => hv r (List.mem_cons_of_mem _ hr))
-    change ((rootWeight (toIdx x.1) (toIdx x.2) + wedgeWeight v) d).re ≤ _
-    rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re, toIdx_val hx.1, toIdx_val hx.2]
+    change ((zH (toIdx x.1) (toIdx x.2) + qG v) d).re ≤ _
+    rw [LinearMap.add_apply, Complex.add_re, rootWeight_d_re, zB hx.1, zB hx.2]
     have he : (x.2 : ℝ) + 1 ≤ x.1 := by exact_mod_cast hl
     simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
     linarith
 
 private theorem highestCoefficient_evalLower (v : Word) (hv : allLower v) :
-    highestCoefficient mu.{u} (evalWord matrixValue v • vermaGen d mu) =
+    qO mu.{u} (qE qB v • qZ d mu) =
       if v.isEmpty then 1 else 0 := by
   cases v with
   | nil =>
-    rw [show evalWord matrixValue.{u} [] = 1 from rfl, one_smul, ← vermaBasis_empty mu,
+    rw [show qE qB.{u} [] = 1 from rfl, one_smul, ← vermaBasis_empty mu,
       highestCoefficient_basis, if_pos rfl]
     rfl
   | cons x v =>
     simp only [List.isEmpty_cons, Bool.false_eq_true, if_false]
     apply highestCoefficient_other mu
-    have hn : mu + wedgeWeight (x::v) ≠ mu := by
+    have hn : mu + qG          (x::v) ≠ mu := by
       intro he
-      have hz : wedgeWeight.{u} (x::v) = 0 :=
+      have hz : qG.{u} (x::v) = 0 :=
         add_left_cancel (he.trans (add_zero mu).symm)
       have h := wordLower_height (x::v) hv
       rw [hz, LinearMap.zero_apply, Complex.zero_re] at h
       simp only [List.length_cons, Nat.cast_add, Nat.cast_one] at h
       linarith [Nat.cast_nonneg (α := ℝ) v.length]
-    exact Submodule.mem_iSup_of_mem (mu + wedgeWeight (x::v))
+    exact Submodule.mem_iSup_of_mem (mu + qG (x::v))
       (Submodule.mem_iSup_of_mem hn
         (act_weight (vermaGen_weight d mu) (wordLower_weight (x::v) hv)))
 
 private theorem linearEvalMon (f : U.{u} →ₗ[ℂ] ℂ) (l : Monomials) :
-    f (evalMon matrixValue l) =
-      (l.map fun (c,w) => (c : ℂ) * f (evalWord matrixValue w)).sum := by
+    f (evalMon qB l) =
+      (l.map fun (c,w) => (c : ℂ) * f (qE       qB          w)).sum := by
   induction l with
   | nil => simp [evalMon]
   | cons t l ih =>
@@ -9034,29 +9034,29 @@ private theorem linearEvalMon (f : U.{u} →ₗ[ℂ] ℂ) (l : Monomials) :
     rw [ih, ← Int.cast_smul_eq_zsmul ℂ]
     rfl
 
-private theorem gramEntry_correct (a b : Word) (ha : validWord a) (hb : allLower b) :
+private theorem gramEntry_correct (a b : Word) (ha : zK a) (hb : allLower b) :
     (gramEntry a b : ℂ) =
-      highestCoefficient mu.{u} (evalWord matrixValue (a.reverse.map Prod.swap) •
-        (evalWord matrixValue b • vermaGen d mu)) := by
+      qO mu.{u} (qE qB (a.reverse.map Prod.swap) •
+        (qE       qB          b • qZ       d mu)) := by
   induction a generalizing b with
   | nil =>
-    rw [List.reverse_nil, List.map_nil, show evalWord matrixValue.{u} [] = 1 from rfl,
+    rw [List.reverse_nil, List.map_nil, show qE qB.{u} [] = 1 from rfl,
       one_smul, gramEntry]
     rw [highestCoefficient_evalLower b hb]
     split <;> norm_num
   | cons x a ih =>
     have hx := ha x List.mem_cons_self
-    have hx' : validRoot x.swap := ⟨hx.2,hx.1⟩
-    have ha' : validWord a := fun r hr => ha r (List.mem_cons_of_mem _ hr)
+    have hx' : qg x.swap := ⟨hx.2,hx.1⟩
+    have ha' : zK a := fun r hr => ha r (List.mem_cons_of_mem _ hr)
     simp only [gramEntry, List.reverse_cons, List.map_append, List.map_cons, List.map_nil,
-      evalWord_append, show evalWord matrixValue.{u} [x.swap] = matrixValue x.swap by
-        simp [evalWord], mul_smul]
+      evalWord_append, show qE       qB.{u}          [x.swap] = qB          x.swap by
+        simp [qE], mul_smul]
     rw [actOnWord_correct b (fun r hr => (hb r hr).1) x.swap hx']
-    let v := vermaGen d.{u} mu
-    let p := evalWord matrixValue.{u} (a.reverse.map Prod.swap)
+    let v := qZ d.{u} mu
+    let p := qE qB.{u} (a.reverse.map Prod.swap)
     have key (l : Monomials) (hl : ∀ t ∈ l, allLower t.2) :
         (((l.map fun (c,w) => c * gramEntry a w).sum : ℤ) : ℂ) =
-          highestCoefficient mu (p • (evalMon matrixValue l • v)) := by
+          qO                 mu (p • (evalMon qB          l • v)) := by
       induction l with
       | nil => simp [evalMon]
       | cons t l ih' =>
@@ -9069,23 +9069,23 @@ private theorem gramEntry_correct (a b : Word) (ha : validWord a) (hb : allLower
         exact ih' (fun t ht => hl t (List.mem_cons_of_mem _ ht))
     exact key _ (actOnWord_lower b hb x.swap hx')
 
-private theorem lowerValue_highest_zero (χ : H.{u} →ₗ[ℂ] ℂ) (l : LowerWord.{u})
-    (hl : l ≠ emptyLower) (y : vermaObj d.{u} χ) :
-    highestCoefficient χ (lowerValue l • y) = 0 := by
-  let g : vermaObj d.{u} χ →ₗ[ℂ] vermaObj d.{u} χ :=
-    { toFun := fun z => lowerValue l • z
+private theorem lowerValue_highest_zero (χ : H.{u} →ₗ[ℂ] ℂ) (l : qj.{u})
+    (hl : l ≠ emptyLower) (y : qI d.{u} χ) :
+    qO                 χ (qz         l • y) = 0 := by
+  let g : qI d.{u} χ →ₗ[ℂ] qI d.{u} χ :=
+    { toFun := fun z => qz l • z
       map_add' := fun a b => smul_add _ _ _
-      map_smul' := fun c z => (smul_comm c (lowerValue l) z).symm }
-  let f := (highestCoefficient χ).comp g
+      map_smul' := fun c z => (smul_comm c (qz l) z).symm }
+  let f := (qO χ).comp g
   suffices f = 0 by exact DFunLike.congr_fun this y
-  apply (vermaBasis χ).ext
+  apply (qW χ).ext
   intro w
-  change highestCoefficient χ (lowerValue l • vermaBasis χ w) = 0
-  let ψ := χ + lowerWeight w.val + lowerWeight l.val
+  change qO χ (qz l • qW χ w) = 0
+  let ψ := χ + ql w.val + ql l.val
   have hψ : ψ ≠ χ := by
     intro he
     have hh := congrArg (fun ζ : H.{u} →ₗ[ℂ] ℂ => (ζ d).re) he
-    change ((χ d + lowerWeight w.val d) + lowerWeight l.val d).re = (χ d).re at hh
+    change ((χ d + ql w.val d) + ql l.val d).re = (χ d).re at hh
     simp only [Complex.add_re] at hh
     have h₁ := lowerWeight_re_le w.val
     have h₂ := lowerWeight_re_le l.val
@@ -9096,27 +9096,27 @@ private theorem lowerValue_highest_zero (χ : H.{u} →ₗ[ℂ] ℂ) (l : LowerW
     (Submodule.mem_iSup_of_mem ψ (Submodule.mem_iSup_of_mem hψ
       (act_weight (vermaBasis_weight χ w) (lowerValue_hasWeight l.val))))
 
-private theorem mem_headKernel_iff_borel (χ : H.{u} →ₗ[ℂ] ℂ) (x : vermaObj d.{u} χ) :
-    x ∈ headKernel (highestCoefficient χ) ↔
-      ∀ b : UB.{u}, highestCoefficient χ (includeBorel b • x) = 0 := by
+private theorem mem_headKernel_iff_borel (χ : H.{u} →ₗ[ℂ] ℂ) (x : qI d.{u} χ) :
+    x ∈ headKernel (qO χ) ↔
+      ∀ b : UB.{u}, qO                 χ (qA           b • x) = 0 := by
   constructor
   · intro hx b
-    exact hx (includeBorel b)
+    exact hx (qA b)
   · intro hx a
     let f : U.{u} →ₗ[ℂ] ℂ :=
-      (highestCoefficient χ).comp
+      (qO χ).comp
         (((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight x).restrictScalars ℂ)
-    obtain ⟨r,rfl⟩ := triangularEquiv.surjective a
-    change f (triangularEquiv r) = 0
+    obtain ⟨r,rfl⟩ := zZ.surjective a
+    change f (zZ r) = 0
     induction r using Finsupp.induction_linear with
     | zero => simp
     | add r s hr hs => rw [map_add, map_add, hr, hs, add_zero]
     | single l b =>
-      rw [triangularEquiv_single]
-      change highestCoefficient χ ((lowerValue l * includeBorel b) • x) = 0
+      rw [zR]
+      change qO χ ((qz l * qA b) • x) = 0
       by_cases hl : l = emptyLower
       · subst l
-        rw [show lowerValue (emptyLower : LowerWord.{u}) = 1 by rfl, one_mul]
+        rw [show qz         (emptyLower : qj.{u}       ) = 1 by rfl, one_mul]
         exact hx b
       · rw [mul_smul]
         exact lowerValue_highest_zero χ l hl _
@@ -9135,7 +9135,7 @@ private def deltaMatrix (k m n : Nat) : Matrix (Fin m) (Fin n) ℂ :=
   fun i j => (differentialEntry ((indices k)[i.val]?.getD ([], []))
     ((indices (k - 1))[j.val]?.getD ([], [])) : ℂ)
 
-private def deltaLinear (k m n : Nat) : (Fin n → ℂ) →ₗ[ℂ] (Fin m → ℂ) :=
+private def zI (k m n : Nat) : (Fin n → ℂ) →ₗ[ℂ] (Fin m → ℂ) :=
   Matrix.toLin' (deltaMatrix k m n)
 
 private def unitVec (n : Nat) (i : Nat) : Fin n → ℂ :=
@@ -9191,10 +9191,10 @@ private theorem rank_of_list_inverse {k m n d : Nat}
     (hd : rows.length = d) (hv : inv.length = d)
     (h : (minor k (rows.map Fin.val) (cols.map Fin.val)).map
       (fun row => inv.map (sparseDot row)) = diagonalTwo d) :
-    d ≤ Module.finrank ℂ (LinearMap.range (deltaLinear k m n)) := by
+    d ≤ Module.finrank ℂ (LinearMap.range (zI          k m n)) := by
   classical
   let q := projectCols m rows
-  let D := deltaLinear k m n
+  let D := zI k m n
   let r : (Fin rows.length → ℂ) →ₗ[ℂ] (Fin n → ℂ) :=
     (Pi.basisFun ℂ (Fin rows.length)).constr ℂ fun i =>
       expandSparse n (cols.map Fin.val) (inv[i.val]'(by simpa [hv, ← hd] using i.isLt))
@@ -9249,14 +9249,14 @@ private def rankRows₄ : List (Fin 10) := [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
 private def rankCols₄ : List (Fin 36) := [0, 1, 3, 9, 6, 11, 22, 15, 29]
 
-private theorem vermaRank₃ : 27 ≤ Module.finrank ℂ (LinearMap.range (deltaLinear 3 36 60)) :=
+private theorem vermaRank₃ : 27 ≤ Module.finrank ℂ (LinearMap.range (zI 3 36 60)) :=
   rank_of_list_inverse rankRows₃ rankCols₃ inverseNumerator3 rfl rfl inverseCertificate3
 
-private theorem vermaRank₄ : 9 ≤ Module.finrank ℂ (LinearMap.range (deltaLinear 4 10 36)) :=
+private theorem vermaRank₄ : 9 ≤ Module.finrank ℂ (LinearMap.range (zI 4 10 36)) :=
   rank_of_list_inverse rankRows₄ rankCols₄ inverseNumerator4 rfl rfl inverseCertificate4
 
-private theorem vermaMatrixExact (h : (deltaLinear 4 10 36).comp (deltaLinear 3 36 60) = 0) :
-    Function.Exact (deltaLinear 3 36 60) (deltaLinear 4 10 36) :=
+private theorem vermaMatrixExact (h : (zI 4 10 36).comp (zI 3 36 60) = 0) :
+    Function.Exact (zI 3 36 60) (zI 4 10 36) :=
   OMA.Rank.exact_of_rank_lower_bounds _ _ h 27 9 vermaRank₃ vermaRank₄ (by
     rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin])
 
@@ -9426,7 +9426,7 @@ private theorem cycle_valid : ∀ i c, (i,c) ∈ cycle → i < 36 := by
   exact of_decide_eq_true (List.all_eq_true.mp h (i,c) hi)
 
 private theorem cycle_zero :
-    gramLinear 4 10 (deltaLinear 4 10 36 (applySparse 36 cycle)) = 0 := by
+    gramLinear 4 10 (zI          4 10 36 (applySparse 36 cycle)) = 0 := by
   funext i
   let l := (differentialRows 4).map (fun t => sparseDot t cycle)
   let r := (gramRows 4)[i.val]?.getD []
@@ -9435,8 +9435,8 @@ private theorem cycle_zero :
   have hl : l.length = 10 := by simp [l, differentialRows, indicesLength₄]
   have hr : r.length = 10 := by
     simp [r, gramRows, List.getElem?_map, List.getElem?_eq_getElem hi, indicesLength₄]
-  have hd (j : Fin 10) : deltaLinear 4 10 36 (applySparse 36 cycle) j = (l[j.val]?.getD 0 : ℂ) := by
-    rw [show deltaLinear 4 10 36 = Matrix.toLin' (deltaMatrix 4 10 36) from rfl,
+  have hd (j : Fin 10) : zI          4 10 36 (applySparse 36 cycle) j = (l[j.val]?.getD 0 : ℂ) := by
+    rw [show zI 4 10 36 = Matrix.toLin' (deltaMatrix 4 10 36) from rfl,
       sparse_apply_matrix _ _ (deltaMatrix_int_of_length 4 10 36 indicesLength₄ indicesLength₃)
         _ cycle_valid]
     have hj : j.val < (differentialRows 4).length := by
@@ -9453,27 +9453,27 @@ private theorem cycle_zero :
   simp only [hd, gram_row_int 4 10 indicesLength₄, ← Int.cast_mul, ← Int.cast_sum]
   exact_mod_cast (denseDot_as_sum r l hr hl).symm.trans hz
 
-private theorem separatingFunctional_valid : ∀ i c, (i,c) ∈ separatingFunctional → i < 36 := by
-  have h : (separatingFunctional.all fun p => p.1 < 36) = true := by cbv
+private theorem separatingFunctional_valid : ∀ i c, (i,c) ∈ zp                   → i < 36 := by
+  have h : (zp.all                   fun p => p.1 < 36) = true := by cbv
   intro i c hi
   exact of_decide_eq_true (List.all_eq_true.mp h (i,c) hi)
 
-private theorem separatingRowSparse_valid : ∀ i c, (i,c) ∈ separatingRowSparse → i < 36 := by
-  have h : (separatingRowSparse.all fun p => p.1 < 36) = true := by cbv
+private theorem separatingRowSparse_valid : ∀ i c, (i,c) ∈ zW                  → i < 36 := by
+  have h : (zW.all                  fun p => p.1 < 36) = true := by cbv
   intro i c hi
   exact of_decide_eq_true (List.all_eq_true.mp h (i,c) hi)
 
-private theorem separatingRow_eq : separatingRow = densify 36 separatingRowSparse := by cbv
+private theorem separatingRow_eq : separatingRow = densify 36 zW                  := by cbv
 
 private theorem separatingRow_postGram :
-    (sparseRow 36 separatingFunctional).comp (gramLinear 3 36) = sparseRow 36 separatingRowSparse := by
+    (sparseRow 36 zp                  ).comp (gramLinear 3 36) = sparseRow 36 zW                  := by
   apply (Pi.basisFun ℂ (Fin 36)).ext
   intro j
-  change sparseRow 36 separatingFunctional (Matrix.toLin' (gramMatrix 3 36)
-      (Pi.basisFun ℂ (Fin 36) j)) = sparseRow 36 separatingRowSparse (Pi.basisFun ℂ (Fin 36) j)
+  change sparseRow 36 zp (Matrix.toLin' (gramMatrix 3 36)
+      (Pi.basisFun ℂ (Fin 36) j)) = sparseRow 36 zW (Pi.basisFun ℂ (Fin 36) j)
   rw [denseDotRow_column _ _ (fun i => gramMatrixEntry ((indices 3)[i]?.getD ([], []))
       ((indices 3)[j.val]?.getD ([], []))) _ (fun _ => rfl) separatingFunctional_valid]
-  rw [show (separatingFunctional.map (fun (i,c) => c *
+  rw [show (zp.map (fun (i,c) => c *
       gramMatrixEntry ((indices 3)[i]?.getD ([], [])) ((indices 3)[j.val]?.getD ([], [])))).sum =
       separatingRow[j.val]?.getD 0 from by
     have hj : j.val < (indices 3).length := by rw [indicesLength₃]; exact j.isLt
@@ -9488,10 +9488,10 @@ private theorem separatingRow_postGram :
   · simp
 
 private theorem separatingRow_annihilates :
-    (sparseRow 36 separatingRowSparse).comp (deltaLinear 3 36 60) = 0 := by
+    (sparseRow 36 zW                 ).comp (zI          3 36 60) = 0 := by
   apply (Pi.basisFun ℂ (Fin 60)).ext
   intro j
-  change sparseRow 36 separatingRowSparse (Matrix.toLin' (deltaMatrix 3 36 60)
+  change sparseRow 36 zW (Matrix.toLin' (deltaMatrix 3 36 60)
     (Pi.basisFun ℂ (Fin 60) j)) = 0
   rw [denseDotRow_column _ _ (fun i => differentialEntry ((indices 3)[i]?.getD ([], []))
       ((indices 2)[j.val]?.getD ([], []))) _ (fun _ => rfl) separatingRowSparse_valid]
@@ -9502,7 +9502,7 @@ private theorem separatingRow_annihilates :
   exact_mod_cast h
 
 private theorem separatingRow_detects :
-    sparseRow 36 separatingRowSparse (applySparse 36 cycle) ≠ 0 := by
+    sparseRow 36 zW                  (applySparse 36 cycle) ≠ 0 := by
   rw [sparseRow_eq_dotRow, ← separatingRow_eq]
   have hlen : separatingRow.length = 36 := by simp [separatingRow, indicesLength₃]
   rw [applySparse_eq_sum]
@@ -9531,13 +9531,13 @@ private theorem separatingRow_detects :
 
 private theorem matrixQuotientWitness :
     ∃ (x : Fin 36 → ℂ) (f : (Fin 36 → ℂ) →ₗ[ℂ] ℂ),
-      gramLinear 4 10 (deltaLinear 4 10 36 x) = 0 ∧
-      f.comp ((gramLinear 3 36).comp (deltaLinear 3 36 60)) = 0 ∧
+      gramLinear 4 10 (zI 4 10 36 x) = 0 ∧
+      f.comp ((gramLinear 3 36).comp (zI 3 36 60)) = 0 ∧
       f (gramLinear 3 36 x) ≠ 0 := by
-  refine ⟨applySparse 36 cycle, sparseRow 36 separatingFunctional, cycle_zero, ?_, ?_⟩
+  refine ⟨applySparse 36 cycle, sparseRow 36 zp, cycle_zero, ?_, ?_⟩
   · rw [← LinearMap.comp_assoc, separatingRow_postGram]
     exact separatingRow_annihilates
-  · change ((sparseRow 36 separatingFunctional).comp (gramLinear 3 36)) (applySparse 36 cycle) ≠ 0
+  · change ((sparseRow 36 zp).comp (gramLinear 3 36)) (applySparse 36 cycle) ≠ 0
     rw [separatingRow_postGram]
     exact separatingRow_detects
 
@@ -9545,77 +9545,77 @@ section
 
 open OMA.WeightModules OMA.EnvelopingInduction
 
-private abbrev LowCoord := OMA.PBW.Low (lowCoord : Coord.{u} → Bool)
+private abbrev LowCoord := OMA.PBW.Low (zb : Coord.{u} → Bool)
 
-private def loweringRoot (p : LowCoord.{u}) : Root :=
+private def qP (p : LowCoord.{u}) : Root :=
   (p.val.val.1.down.val, p.val.val.2.down.val)
 
 private theorem loweringRoot_spec (p : LowCoord.{u}) :
-    validRoot (loweringRoot p) ∧ (loweringRoot p).2 < (loweringRoot p).1 :=
+    qg (qP p) ∧ (qP p).2 < (qP p).1 :=
   ⟨⟨p.val.val.1.down.isLt, p.val.val.2.down.isLt⟩, of_decide_eq_true p.property⟩
 
-private theorem loweringRoot_injective : Function.Injective loweringRoot.{u} := by
+private theorem loweringRoot_injective : Function.Injective qP.{u}           := by
   intro a b h
   exact Subtype.ext (Subtype.ext (Prod.ext
     (ULift.ext _ _ (Fin.ext (congrArg Prod.fst h)))
     (ULift.ext _ _ (Fin.ext (congrArg Prod.snd h)))))
 
-private def toLowerCoord (x : Root) (hx : validRoot x ∧ x.2 < x.1) : LowCoord.{u} :=
+private def toLowerCoord (x : Root) (hx : qg x ∧ x.2 < x.1) : LowCoord.{u} :=
   ⟨⟨(toIdx x.1, toIdx x.2), fun h => (ne_of_gt hx.2) ((toIdx_eq_iff hx.1.1 hx.1.2).mp
         ((congrArg Prod.fst h).trans (congrArg Prod.snd h).symm))⟩, by
     change decide ((toIdx.{u} x.2).down.val < (toIdx.{u} x.1).down.val) = true
-    rw [toIdx_val hx.1.1,toIdx_val hx.1.2,decide_eq_true hx.2]⟩
+    rw [zB hx.1.1,zB hx.1.2,decide_eq_true hx.2]⟩
 
-private theorem loweringRoot_toLowerCoord (x : Root) (hx : validRoot x ∧ x.2 < x.1) :
-    loweringRoot (toLowerCoord.{u} x hx) = x :=
-  Prod.ext (toIdx_val.{u} hx.1.1) (toIdx_val.{u} hx.1.2)
+private theorem loweringRoot_toLowerCoord (x : Root) (hx : qg x ∧ x.2 < x.1) :
+    qP (toLowerCoord.{u} x hx) = x :=
+  Prod.ext (zB.{u} hx.1.1) (zB.{u} hx.1.2)
 
 private def rootKey (x : Root) : ℕ := 5 * x.1 + x.2
 
 private theorem lowerCoord_key (p : LowCoord.{u}) :
-    coordKey p.val = rootKey (loweringRoot p) := by
-  unfold coordKey coordKind rootKey loweringRoot
+    coordKey p.val = rootKey (qP           p) := by
+  unfold coordKey coordKind rootKey qP
   rw [if_pos (of_decide_eq_true p.property)]
   simp only [mul_zero,zero_add]
 
-private theorem lowerValue_eq_eval (w : LowerWord.{u}) :
-    lowerValue w = evalWord matrixValue (w.val.map loweringRoot) := by
+private theorem lowerValue_eq_eval (w : qj.{u}) :
+    qz         w = qE       qB          (w.val.map qP          ) := by
   change OMA.PBW.word matrixBasis (w.val.map Subtype.val) =
-    evalWord matrixValue (w.val.map loweringRoot)
+    qE qB (w.val.map qP)
   induction w.val with
   | nil => rfl
   | cons p w ih =>
-    rw [List.map_cons,List.map_cons,OMA.PBW.word_cons,evalWord_cons,ih]
+    rw [List.map_cons,List.map_cons,OMA.PBW.word_cons,zf,ih]
     congr 1
     have hp := loweringRoot_spec p
     rw [matrixValue_offDiag _ hp.1 (ne_of_gt hp.2)]
-    have hi : toIdx.{u} (loweringRoot p).1 = p.val.val.1 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val hp.1.1))
-    have hj : toIdx.{u} (loweringRoot p).2 = p.val.val.2 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val hp.1.2))
+    have hi : toIdx.{u} (qP p).1 = p.val.val.1 :=
+      ULift.ext _ _ (Fin.ext (zB hp.1.1))
+    have hj : toIdx.{u} (qP p).2 = p.val.val.2 :=
+      ULift.ext _ _ (Fin.ext (zB hp.1.2))
     congr 1
     rw [matrixBasis_offDiag _ _ (fun h => (ne_of_gt hp.2)
       (congrArg (fun q : Idx.{u} => q.down.val) h))]
     apply Subtype.ext
-    rw [matrixUnit_val,matrixUnit_val,hi,hj]
+    rw [zD,zD,hi,hj]
 
 private theorem lowerWeight_eq_wedge (w : List LowCoord.{u}) :
-    lowerWeight w = wedgeWeight (w.map loweringRoot) := by
+    ql          w = qG          (w.map qP          ) := by
   induction w with
   | nil => rfl
   | cons p w ih =>
-    change rootWeight p.val.val.1 p.val.val.2 + lowerWeight w =
-      rootWeight (toIdx (loweringRoot p).1) (toIdx (loweringRoot p).2) +
-      wedgeWeight (w.map loweringRoot)
+    change zH p.val.val.1 p.val.val.2 + ql w =
+      zH (toIdx (qP p).1) (toIdx (qP p).2) +
+      qG (w.map qP)
     have hp := loweringRoot_spec p
-    have hi : toIdx.{u} (loweringRoot p).1 = p.val.val.1 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val hp.1.1))
-    have hj : toIdx.{u} (loweringRoot p).2 = p.val.val.2 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val hp.1.2))
+    have hi : toIdx.{u} (qP p).1 = p.val.val.1 :=
+      ULift.ext _ _ (Fin.ext (zB hp.1.1))
+    have hj : toIdx.{u} (qP p).2 = p.val.val.2 :=
+      ULift.ext _ _ (Fin.ext (zB hp.1.2))
     rw [hi,hj,ih]
 
 private theorem negativeRoots_iff (x : Root) :
-    x ∈ negativeRoots ↔ validRoot x ∧ x.2 < x.1 := by
+    x ∈ negativeRoots ↔ qg        x ∧ x.2 < x.1 := by
   constructor
   · intro hx
     obtain ⟨i,hi,h⟩ := List.mem_flatMap.mp hx
@@ -9627,8 +9627,8 @@ private theorem negativeRoots_iff (x : Root) :
     exact List.mem_flatMap.mpr ⟨x.1,List.mem_range.mpr hx.1.1,List.mem_map.mpr
       ⟨x.2,List.mem_range.mpr hx.2,rfl⟩⟩
 
-private theorem lowerWord_root_sorted (w : LowerWord.{u}) :
-    (w.val.map loweringRoot).Pairwise (fun x y => rootKey x ≤ rootKey y) := by
+private theorem lowerWord_root_sorted (w : qj.{u}) :
+    (w.val.map qP          ).Pairwise (fun x y => rootKey x ≤ rootKey y) := by
   apply List.pairwise_map.mpr
   apply w.property.imp
   intro x y h
@@ -9636,16 +9636,16 @@ private theorem lowerWord_root_sorted (w : LowerWord.{u}) :
   exact h
 
 private theorem lowerWord_root_injective :
-    Function.Injective (fun w : LowerWord.{u} => w.val.map loweringRoot) := by
+    Function.Injective (fun w : qj.{u}        => w.val.map qP          ) := by
   intro x y h
   exact Subtype.ext (List.map_injective_iff.mpr loweringRoot_injective h)
 
 private theorem lowerWord_exists (w : Word)
     (hw : ∀ x ∈ w, x ∈ negativeRoots)
     (hs : w.Pairwise (fun x y => rootKey x ≤ rootKey y)) :
-    ∃ l : LowerWord.{u}, l.val.map loweringRoot = w := by
+    ∃ l : qj.{u}       , l.val.map qP           = w := by
   let v : List LowCoord.{u} := w.attach.map fun x => toLowerCoord x.val ((negativeRoots_iff _).mp (hw _ x.property))
-  have hv : v.map loweringRoot = w := by
+  have hv : v.map qP           = w := by
     rw [List.map_map]
     refine (List.map_congr_left fun x _ => loweringRoot_toLowerCoord x.val _).trans
       w.attach_map_subtype_val
@@ -9660,35 +9660,35 @@ private def crossesCut (r : Root) (k : ℕ) : ℤ :=
 private def cutCount (rs : Word) (k : ℕ) : ℤ :=
   (rs.map fun r => crossesCut r k).sum
 
-private def consumeCuts (rs : Word) (v : List ℤ) : List ℤ :=
-  rs.foldl removeWeight v
+private def zT (rs : Word) (v : List ℤ) : List ℤ :=
+  rs.foldl zL v
 
 private theorem removeWeight_length (v : List ℤ) (r : Root) :
-    (removeWeight v r).length = v.length := by simp [removeWeight]
+    (zL           v r).length = v.length := by simp [zL]
 
 private theorem removeWeight_get (v : List ℤ) (r : Root) (k : ℕ) (hk : k < v.length) :
-    (removeWeight v r)[k]'(by simpa [removeWeight_length] using hk) =
+    (zL           v r)[k]'(by simpa [removeWeight_length] using hk) =
       v[k] - crossesCut r k := by
-  simp [removeWeight, crossesCut, List.getElem_zipIdx]
+  simp [zL, crossesCut, List.getElem_zipIdx]
 
-private theorem consumeCuts_length (rs : Word) (v : List ℤ) :
-    (consumeCuts rs v).length = v.length := by
+private theorem zs (rs : Word) (v : List ℤ) :
+    (zT          rs v).length = v.length := by
   induction rs generalizing v with
   | nil => rfl
   | cons r rs ih =>
-    change (consumeCuts rs (removeWeight v r)).length = v.length
+    change (zT rs (zL v r)).length = v.length
     rw [ih, removeWeight_length]
 
 private theorem consumeCuts_get (rs : Word) (v : List ℤ) (k : ℕ) (hk : k < v.length) :
-    (consumeCuts rs v)[k]'(by simpa [consumeCuts_length] using hk) =
+    (zT          rs v)[k]'(by simpa [zs] using hk) =
       v[k] - cutCount rs k := by
   induction rs generalizing v with
-  | nil => simp [consumeCuts,cutCount]
+  | nil => simp [zT,cutCount]
   | cons r rs ih =>
-    have hk' : k < (removeWeight v r).length := by simpa [removeWeight_length] using hk
-    change (consumeCuts rs (removeWeight v r))[k]'(by simpa [consumeCuts_length] using hk') =
+    have hk' : k < (zL           v r).length := by simpa [removeWeight_length] using hk
+    change (zT          rs (zL           v r))[k]'(by simpa [zs] using hk') =
       v[k] - (crossesCut r k + cutCount rs k)
-    rw [ih (removeWeight v r) hk', removeWeight_get v r k hk]
+    rw [ih (zL v r) hk', removeWeight_get v r k hk]
     omega
 
 private theorem cutCount_nonneg (rs : Word) (k : ℕ) : 0 ≤ cutCount rs k := by
@@ -9708,26 +9708,26 @@ private theorem feasible_iff_get (v : List ℤ) :
     exact h k hk
 
 private theorem feasible_before_consume (rs : Word) (v : List ℤ)
-    (h : feasible (consumeCuts rs v) = true) : feasible v = true := by
+    (h : feasible (zT          rs v) = true) : feasible v = true := by
   apply (feasible_iff_get v).mpr
   intro k hk
-  have hp := (feasible_iff_get _).mp h k (by simpa only [consumeCuts_length] using hk)
+  have hp := (feasible_iff_get _).mp h k (by simpa only [zs] using hk)
   rw [consumeCuts_get rs v k hk] at hp
   have hn := cutCount_nonneg rs k
   omega
 
 private theorem wedgeWords_complete {rs w : Word} (hs : w.Sublist rs) (v : List ℤ)
-    (hv : feasible (consumeCuts w v) = true) :
-    (w, consumeCuts w v) ∈ wedgeWords rs v w.length := by
+    (hv : feasible (zT w v) = true) :
+    (w, zT          w v) ∈ wedgeWords rs v w.length := by
   induction hs generalizing v with
-  | slnil => simp [wedgeWords, consumeCuts]
+  | slnil => simp [wedgeWords, zT]
   | cons r h ih =>
     exact List.mem_append_left _ (ih v hv)
   | cons_cons r h ih =>
-    have he : feasible (removeWeight v r) = true := feasible_before_consume _ _ hv
+    have he : feasible (zL v r) = true := feasible_before_consume _ _ hv
     simp only [wedgeWords, List.length_cons, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false,
       if_false, he, if_true, Nat.add_sub_cancel, List.mem_append]
-    exact Or.inr (List.mem_map.mpr ⟨_, ih (removeWeight v r) hv, rfl⟩)
+    exact Or.inr (List.mem_map.mpr ⟨_, ih (zL v r) hv, rfl⟩)
 
 private theorem cutCount_cons (r : Root) (rs : Word) (k : ℕ) :
     cutCount (r :: rs) k = crossesCut r k + cutCount rs k := rfl
@@ -9737,7 +9737,7 @@ private theorem cutCount_append (v w : Word) (k : ℕ) :
   simp [cutCount, List.sum_append]
 
 private theorem consumeCuts_feasible_of_zero {w : Word} {v : List ℤ}
-    (h : consumeCuts w v = List.replicate 4 0) :
+    (h : zT w v = List.replicate 4 0) :
     feasible v = true := by
   apply feasible_before_consume w
   rw [h]
@@ -9751,7 +9751,7 @@ private theorem consumeCuts_zero_of_get {v : List ℤ} (hv : v.length = 4)
 
 private theorem residual_le_two {v : List ℤ}
     (hv : ∀ k (hk : k < v.length), v[k] ≤ 2) (r : Root) :
-    ∀ k (hk : k < (removeWeight v r).length), (removeWeight v r)[k] ≤ 2 := by
+    ∀ k (hk : k < (zL           v r).length), (zL           v r)[k] ≤ 2 := by
   intro k hk
   have hk' : k < v.length := by simpa [removeWeight_length] using hk
   rw [removeWeight_get v r k hk']
@@ -9780,11 +9780,11 @@ private theorem lower_block {r : Root} {rs w : Word}
 
 private theorem loweringWords_complete {rs w : Word}
     (hr : rs.Pairwise fun a b => rootKey a < rootKey b)
-    (hroots : ∀ x ∈ rs, validRoot x ∧ x.2 < x.1)
+    (hroots : ∀ x ∈ rs, qg x ∧ x.2 < x.1)
     (hs : w.Pairwise fun a b => rootKey a ≤ rootKey b)
     (hm : ∀ x ∈ w, x ∈ rs) (v : List ℤ) (hv : v.length = 4)
     (hcap : ∀ k (hk : k < v.length), v[k] ≤ 2)
-    (hz : consumeCuts w v = List.replicate 4 0) :
+    (hz : zT w v = List.replicate 4 0) :
     w ∈ loweringWords rs v := by
   induction rs generalizing w v with
   | nil =>
@@ -9796,7 +9796,7 @@ private theorem loweringWords_complete {rs w : Word}
   | cons r rs ih =>
     have ⟨hmin, hr'⟩ := List.pairwise_cons.mp hr
     have hroot := hroots r List.mem_cons_self
-    have hroots' : ∀ x ∈ rs, validRoot x ∧ x.2 < x.1 :=
+    have hroots' : ∀ x ∈ rs, qg x ∧ x.2 < x.1 :=
       fun x hx => hroots x (List.mem_cons_of_mem _ hx)
     rcases lower_block hmin hs hm with h | ⟨w,rfl⟩
     · exact List.mem_append_left _ (List.mem_append_left _
@@ -9804,9 +9804,9 @@ private theorem loweringWords_complete {rs w : Word}
     · have hs' := (List.pairwise_cons.mp hs).2
       have hm' : ∀ x ∈ w, x ∈ r :: rs := fun x hx => hm x (List.mem_cons_of_mem _ hx)
       rcases lower_block hmin hs' hm' with h | ⟨w,rfl⟩
-      · have hz' : consumeCuts w (removeWeight v r) = List.replicate 4 0 := hz
+      · have hz' : zT w (zL v r) = List.replicate 4 0 := hz
         have he := consumeCuts_feasible_of_zero hz'
-        have hw := ih hr' hroots' hs' h (removeWeight v r)
+        have hw := ih hr' hroots' hs' h (zL v r)
           ((removeWeight_length _ _).trans hv) (residual_le_two hcap _) hz'
         apply List.mem_append_left
         apply List.mem_append_right
@@ -9815,7 +9815,7 @@ private theorem loweringWords_complete {rs w : Word}
       · have hs'' := (List.pairwise_cons.mp hs').2
         have hm'' : ∀ x ∈ w, x ∈ r :: rs := fun x hx => hm' x (List.mem_cons_of_mem _ hx)
         rcases lower_block hmin hs'' hm'' with h | ⟨w,rfl⟩
-        · have hz' : consumeCuts w (removeWeight (removeWeight v r) r) =
+        · have hz' : zT w (zL (zL v r) r) =
             List.replicate 4 0 := hz
           have he := consumeCuts_feasible_of_zero hz'
           have hw := ih hr' hroots' hs'' h _ (by simpa [removeWeight_length] using hv)
@@ -9827,25 +9827,25 @@ private theorem loweringWords_complete {rs w : Word}
           have hc : crossesCut r r.2 = 1 := by
             simp [crossesCut, min_eq_right hroot.2.le, max_eq_left hroot.2.le, hroot.2]
           have h := consumeCuts_get (r :: r :: r :: w) v r.2 hk
-          have hz₀ : (consumeCuts (r :: r :: r :: w) v)[r.2]'(by
-            simpa [consumeCuts_length] using hk) = 0 := by
+          have hz₀ : (zT          (r :: r :: r :: w) v)[r.2]'(by
+            simpa [zs                ] using hk) = 0 := by
             rw [List.getElem_of_eq hz, List.getElem_replicate]
           rw [hz₀, cutCount_cons, cutCount_cons, cutCount_cons, hc] at h
           have hn := cutCount_nonneg w r.2
           have hb := hcap r.2 hk
           omega
 
-private theorem spliceWedges_length {rs w : Word} {k : ℕ} (hw : w ∈ spliceWedges rs k) :
+private theorem spliceWedges_length {rs w : Word} {k : ℕ} (hw : w ∈ qa rs k) :
     w.length = k := by
   induction rs generalizing w k with
   | nil =>
-    by_cases hk : k = 0 <;> simp [spliceWedges, hk] at hw
+    by_cases hk : k = 0 <;> simp [qa, hk] at hw
     simp [hw, hk]
   | cons r rs ih =>
     by_cases hk : k = 0
-    · have he : w = [] := by simpa [spliceWedges, hk] using hw
+    · have he : w = [] := by simpa [qa, hk] using hw
       simp [he, hk]
-    · simp only [spliceWedges, if_neg hk, List.mem_append] at hw
+    · simp only [qa, if_neg hk, List.mem_append] at hw
       rcases hw with hw | hw
       · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
         have h := ih hv
@@ -9853,29 +9853,29 @@ private theorem spliceWedges_length {rs w : Word} {k : ℕ} (hw : w ∈ spliceWe
         omega
       · exact ih hw
 
-private theorem indices_complete {k : ℕ} (w : Wedge.{u} k) (b : LowerWord.{u})
+private theorem indices_complete {k : ℕ} (w : Wedge.{u} k) (b : qj.{u})
     (h : ∀ j (hj : j < ([1, 1, 2, 2] : List ℤ).length),
-      cutCount w.down.val j + cutCount (b.val.map loweringRoot) j =
+      cutCount w.down.val j + cutCount (b.val.map qP) j =
         ([1, 1, 2, 2] : List ℤ)[j]) :
-    (w.down.val, b.val.map loweringRoot) ∈ indices k := by
+    (w.down.val, b.val.map qP          ) ∈ indices k := by
   let v : List ℤ := [1, 1, 2, 2]
   let a := w.down.val
-  let l := b.val.map loweringRoot
-  have hz : consumeCuts l (consumeCuts a v) = List.replicate 4 0 := by
-    apply consumeCuts_zero_of_get (by simp [consumeCuts_length, v])
+  let l := b.val.map qP
+  have hz : zT          l (zT          a v) = List.replicate 4 0 := by
+    apply consumeCuts_zero_of_get (by simp [zs, v])
     intro j hj
-    have hj' : j < v.length := by simpa [consumeCuts_length] using hj
-    have hk : j < (consumeCuts a v).length := by simpa [consumeCuts_length] using hj'
+    have hj' : j < v.length := by simpa [zs] using hj
+    have hk : j < (zT          a v).length := by simpa [zs] using hj'
     rw [consumeCuts_get l _ j hk, consumeCuts_get a v j hj']
     have he := h j hj'
     change cutCount a j + cutCount l j = v[j] at he
     omega
-  have hw := wedgeWords_complete (spliceWedges_mem w.down.property) v
+  have hw := wedgeWords_complete (zv w.down.property) v
     (consumeCuts_feasible_of_zero hz)
   rw [spliceWedges_length w.down.property] at hw
-  have hcap : ∀ j (hj : j < (consumeCuts a v).length), (consumeCuts a v)[j] ≤ 2 := by
+  have hcap : ∀ j (hj : j < (zT          a v).length), (zT          a v)[j] ≤ 2 := by
     intro j hj
-    have hj' : j < v.length := by simpa [consumeCuts_length] using hj
+    have hj' : j < v.length := by simpa [zs] using hj
     rw [consumeCuts_get a v j hj']
     have hb : v[j] ≤ 2 := by
       have hm := List.getElem_mem (l := v) hj'
@@ -9889,9 +9889,9 @@ private theorem indices_complete {k : ℕ} (w : Wedge.{u} k) (b : LowerWord.{u})
     (fun x hx => by
       obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
       exact (negativeRoots_iff _).mpr (loweringRoot_spec p))
-    (consumeCuts a v) (by simp [consumeCuts_length, v]) hcap hz
+    (zT          a v) (by simp [zs, v]) hcap hz
   apply List.mem_mergeSort.mpr
-  exact List.mem_flatMap.mpr ⟨(a, consumeCuts a v), hw, List.mem_map.mpr ⟨l,hl,rfl⟩⟩
+  exact List.mem_flatMap.mpr ⟨(a, zT a v), hw, List.mem_map.mpr ⟨l,hl,rfl⟩⟩
 
 private def cutDiagCoeff (j : Fin 4) (i : Idx.{u}) : ℂ :=
   if i.down.val ≤ j.val then 5 - ((j.val : ℂ) + 1) else -((j.val : ℂ) + 1)
@@ -9908,12 +9908,12 @@ private theorem cutDiagEntry (j : Fin 4) (i : Idx.{u}) :
   change Matrix.diagonal (cutDiagCoeff j) i i = _
   simp
 
-private theorem rootWeight_cut_pos (j : Fin 4) (x : Root) (hx : validRoot x) (hp : x.1 < x.2) :
-    rootWeight (toIdx.{u} x.1) (toIdx x.2) (cutDiag j) = 5 * (crossesCut x j : ℂ) := by
+private theorem rootWeight_cut_pos (j : Fin 4) (x : Root) (hx : qg x) (hp : x.1 < x.2) :
+    zH         (toIdx.{u} x.1) (toIdx x.2) (cutDiag j) = 5 * (crossesCut x j : ℂ) := by
   change (cutDiag.{u} j).val.val (toIdx x.1) (toIdx x.1) -
     (cutDiag.{u} j).val.val (toIdx x.2) (toIdx x.2) = _
   rw [cutDiagEntry, cutDiagEntry]
-  simp only [cutDiagCoeff, toIdx_val hx.1, toIdx_val hx.2, crossesCut,
+  simp only [cutDiagCoeff, zB hx.1, zB hx.2, crossesCut,
     min_eq_left hp.le, max_eq_right hp.le]
   by_cases h₁ : x.1 ≤ j.val <;> by_cases h₂ : x.2 ≤ j.val
   · simp only [if_pos h₁, if_pos h₂, if_neg (not_and_of_not_right _ (not_lt_of_ge h₂))]
@@ -9927,8 +9927,8 @@ private theorem rootWeight_cut_pos (j : Fin 4) (x : Root) (hx : validRoot x) (hp
     push_cast
     ring
 
-private theorem rootWeight_cut_neg (j : Fin 4) (x : Root) (hx : validRoot x) (hn : x.2 < x.1) :
-    rootWeight (toIdx.{u} x.1) (toIdx x.2) (cutDiag j) = -(5 * (crossesCut x j : ℂ)) := by
+private theorem rootWeight_cut_neg (j : Fin 4) (x : Root) (hx : qg x) (hn : x.2 < x.1) :
+    zH         (toIdx.{u} x.1) (toIdx x.2) (cutDiag j) = -(5 * (crossesCut x j : ℂ)) := by
   have h := rootWeight_cut_pos.{u} j x.swap ⟨hx.2, hx.1⟩ hn
   change (cutDiag.{u} j).val.val (toIdx x.2) (toIdx x.2) -
     (cutDiag.{u} j).val.val (toIdx x.1) (toIdx x.1) = _ at h
@@ -9939,14 +9939,14 @@ private theorem rootWeight_cut_neg (j : Fin 4) (x : Root) (hx : validRoot x) (hn
   linear_combination -h
 
 private theorem wedgeWeight_cut (j : Fin 4) (w : Word) (pos : Bool)
-    (h : ∀ x ∈ w, validRoot x ∧ (if pos then x.1 < x.2 else x.2 < x.1)) :
-    wedgeWeight.{u} w (cutDiag j) = (if pos then 5 else -5) * (cutCount w j : ℂ) := by
+    (h : ∀ x ∈ w, qg x ∧ (if pos then x.1 < x.2 else x.2 < x.1)) :
+    qG.{u}          w (cutDiag j) = (if pos then 5 else -5) * (cutCount w j : ℂ) := by
   induction w with
-  | nil => simp [wedgeWeight, cutCount]
+  | nil => simp [qG, cutCount]
   | cons x w ih =>
     have hx := h x List.mem_cons_self
     have ht := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
-    change (rootWeight (toIdx x.1) (toIdx x.2) + wedgeWeight w) (cutDiag j) = _
+    change (zH (toIdx x.1) (toIdx x.2) + qG w) (cutDiag j) = _
     rw [LinearMap.add_apply, ht, cutCount_cons, Int.cast_add, mul_add]
     congr 1
     cases pos with
@@ -9965,25 +9965,25 @@ private theorem mu_lam_cut (j : Fin 4) :
   fin_cases j <;> norm_num [cutDiagCoeff, Fin.sum_univ_succ, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.head_cons, Matrix.cons_val_succ]
 
-private theorem weight_index_mem {k : ℕ} (w : Wedge.{u} k) (b : LowerWord.{u})
-    (h : mu + lowerWeight b.val = lam + wedgeWeight w.down.val) :
-    (w.down.val, b.val.map loweringRoot) ∈ indices k := by
+private theorem weight_index_mem {k : ℕ} (w : Wedge.{u} k) (b : qj.{u})
+    (h : mu + ql b.val = lam + qG w.down.val) :
+    (w.down.val, b.val.map qP          ) ∈ indices k := by
   apply indices_complete
   intro j hj
   let i : Fin 4 := ⟨j, hj⟩
   have ha := wedgeWeight_cut.{u} i w.down.val true
-    (fun x hx => positiveRoots_spec x ((spliceWedges_mem w.down.property).subset hx))
-  have hb := wedgeWeight_cut.{u} i (b.val.map loweringRoot) false (fun x hx => by
+    (fun x hx => zO x ((zv w.down.property).subset hx))
+  have hb := wedgeWeight_cut.{u} i (b.val.map qP          ) false (fun x hx => by
     obtain ⟨p,_,rfl⟩ := List.mem_map.mp hx
     exact loweringRoot_spec p)
   rw [lowerWeight_eq_wedge] at h
   have he := DFunLike.congr_fun h (cutDiag.{u} i)
   simp only [LinearMap.add_apply, ha, hb, Bool.false_eq_true, if_false, if_true] at he
   have hc := mu_lam_cut.{u} i
-  have hh : ((cutCount w.down.val j + cutCount (b.val.map loweringRoot) j : ℤ) : ℂ) =
+  have hh : ((cutCount w.down.val j + cutCount (b.val.map qP) j : ℤ) : ℂ) =
       (([1, 1, 2, 2] : List ℤ)[j] : ℂ) := by
     push_cast
-    change (cutCount w.down.val i : ℂ) + (cutCount (b.val.map loweringRoot) i : ℂ) = _
+    change (cutCount w.down.val i : ℂ) + (cutCount (b.val.map qP) i : ℂ) = _
     linear_combination (-1 / 5 : ℂ) * he + (1 / 5 : ℂ) * hc
   exact_mod_cast hh
 
@@ -10007,31 +10007,31 @@ private theorem mu_coeff :
   fin_cases i <;> norm_num [muCoeff]
 
 private def checkIndex (k : ℕ) (p : Index) : Bool :=
-  (spliceWedges positiveRoots k).contains p.1 &&
+  (qa qN k).contains p.1 &&
     p.2.all negativeRoots.contains &&
     decide (p.2.Pairwise (fun a b => rootKey a ≤ rootKey b)) &&
     (List.finRange 5).all (fun i =>
       muCoeff i + wordCoeff p.2 i.val == lamCoeff i + wordCoeff p.1 i.val)
 
-private abbrev MatrixDegree (k : ℕ) : Prop := k = 2 ∨ k = 3 ∨ k = 4
+private abbrev zd (k : ℕ) : Prop := k = 2 ∨ k = 3 ∨ k = 4
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 15000 in
-private theorem indices_checked {k : ℕ} (hk : MatrixDegree k) :
+private theorem indices_checked {k : ℕ} (hk : zd k) :
     (indices k).all (checkIndex k) = true := by
   rcases hk with rfl | rfl | rfl <;> cbv
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 15000 in
-private theorem indices_nodup {k : ℕ} (hk : MatrixDegree k) : (indices k).Nodup := by
+private theorem indices_nodup {k : ℕ} (hk : zd           k) : (indices k).Nodup := by
   rcases hk with rfl | rfl | rfl <;> apply of_decide_eq_true <;> cbv
 
-private def IndexWeight (k : ℕ) :=
-  { p : Wedge.{u} k × LowerWord.{u} //
-    mu + lowerWeight p.2.val = lam + wedgeWeight p.1.down.val }
+private def zq (k : ℕ) :=
+  { p : Wedge.{u} k × qj.{u} //
+    mu + ql p.2.val = lam + qG p.1.down.val }
 
-private def rawIndex {k : ℕ} (p : IndexWeight.{u} k) : Index :=
-  (p.val.1.down.val, p.val.2.val.map loweringRoot)
+private def rawIndex {k : ℕ} (p : zq.{u} k) : Index :=
+  (p.val.1.down.val, p.val.2.val.map qP)
 
 private theorem rawIndex_injective (k : ℕ) : Function.Injective (rawIndex.{u} (k := k)) := by
   intro p q h
@@ -10039,26 +10039,26 @@ private theorem rawIndex_injective (k : ℕ) : Function.Injective (rawIndex.{u} 
   exact Prod.ext (ULift.ext _ _ (Subtype.ext (congrArg Prod.fst h)))
     (lowerWord_root_injective (congrArg Prod.snd h))
 
-private theorem rawIndex_exists {k : ℕ} (hk : MatrixDegree k) (p : Index)
-    (hp : p ∈ indices k) : ∃ q : IndexWeight.{u} k, rawIndex q = p := by
+private theorem rawIndex_exists {k : ℕ} (hk : zd k) (p : Index)
+    (hp : p ∈ indices k) : ∃ q : zq.{u}          k, rawIndex q = p := by
   have hh := List.all_eq_true.mp (indices_checked hk) p hp
   simp only [checkIndex, Bool.and_eq_true, List.contains_iff_mem, List.all_eq_true,
     decide_eq_true_eq, beq_iff_eq, List.mem_finRange, forall_true_left] at hh
   obtain ⟨⟨⟨hw, hb⟩, hs⟩, hχ⟩ := hh
   obtain ⟨b,he⟩ := lowerWord_exists p.2 hb hs
   let w : Wedge.{u} k := ⟨⟨p.1, hw⟩⟩
-  have ht : mu.{u} + lowerWeight b.val = lam + wedgeWeight w.down.val := by
+  have ht : mu.{u} + ql          b.val = lam + qG          w.down.val := by
     rw [lowerWeight_eq_wedge, he, mu_coeff, lam_coeff, wedgeWeight_eq, wedgeWeight_eq,
       ← weight_add, ← weight_add]
     · congr 1
       funext i
       exact_mod_cast hχ i.down
-    · exact fun x hx => (positiveRoots_spec x ((spliceWedges_mem hw).subset hx)).1
+    · exact fun x hx => (zO x ((zv hw).subset hx)).1
     · exact fun x hx => ((negativeRoots_iff x).mp (hb x hx)).1
   exact ⟨⟨(w,b),ht⟩,Prod.ext rfl he⟩
 
-private def rawIndexEquiv {k : ℕ} (hk : MatrixDegree k) :
-    IndexWeight.{u} k ≃ {p : Index // p ∈ indices k} :=
+private def rawIndexEquiv {k : ℕ} (hk : zd k) :
+    zq.{u} k ≃ {p : Index // p ∈ indices k} :=
   Equiv.ofBijective (fun p => ⟨rawIndex p,
     weight_index_mem p.val.1 p.val.2 p.property⟩) (by
     constructor
@@ -10068,8 +10068,8 @@ private def rawIndexEquiv {k : ℕ} (hk : MatrixDegree k) :
       obtain ⟨q,hq⟩ := rawIndex_exists hk p hp
       exact ⟨q, Subtype.ext hq⟩)
 
-private def indexEquiv {k n : ℕ} (hk : MatrixDegree k) (hn : (indices k).length = n) :
-    Fin n ≃ IndexWeight.{u} k := by
+private def zr {k n : ℕ} (hk : zd k) (hn : (indices k).length = n) :
+    Fin n ≃ zq.{u}          k := by
   let e : Fin n ≃ {p : Index // p ∈ indices k} :=
     Equiv.ofBijective (fun j => ⟨(indices k)[j.val]'(hn ▸ j.isLt),
       List.getElem_mem (hn ▸ j.isLt)⟩) (by
@@ -10083,8 +10083,8 @@ private def indexEquiv {k n : ℕ} (hk : MatrixDegree k) (hn : (indices k).lengt
           exact ⟨⟨i,hn ▸ hi⟩, Subtype.ext he⟩)
   exact e.trans (rawIndexEquiv hk).symm
 
-private theorem rawIndex_indexEquiv {k n : ℕ} (hk : MatrixDegree k) (hn : (indices k).length = n)
-    (j : Fin n) : rawIndex (indexEquiv.{u} hk hn j) =
+private theorem rawIndex_indexEquiv {k n : ℕ} (hk : zd k) (hn : (indices k).length = n)
+    (j : Fin n) : rawIndex (zr.{u} hk hn j) =
       (indices k)[j.val]?.getD ([], []) := by
   have hj : j.val < (indices k).length := hn ▸ j.isLt
   rw [List.getElem?_eq_getElem hj, Option.getD_some]
@@ -10095,7 +10095,7 @@ private theorem rawIndex_indexEquiv {k n : ℕ} (hk : MatrixDegree k) (hn : (ind
 local instance (Y : ModuleCat U.{u}) : Module ℂ Y :=
   Module.compHom Y (algebraMap ℂ U.{u})
 
-local instance (k : ℕ) : DecidableEq (IndexWeight.{u} k) :=
+local instance (k : ℕ) : DecidableEq (zq.{u} k) :=
   Classical.decEq _
 
 local instance (Y : ModuleCat.{u} U.{u}) : SMulCommClass ℂ U.{u} Y where
@@ -10104,70 +10104,70 @@ local instance (Y : ModuleCat.{u} U.{u}) : SMulCommClass ℂ U.{u} Y where
     rw [← mul_smul, ← mul_smul, Algebra.commutes]
 
 private abbrev VermaCochain (B : WithTop ℝ) (k : ℕ) :=
-  wedgeModule.{u} B k →ₗ[U.{u}] vermaObj d.{u} mu
+  qR.{u} B k →ₗ[U.{u}] qI d.{u} mu
 
-private def cochainCoordinate {B : WithTop ℝ} {k : ℕ} (p : IndexWeight.{u} k) :
+private def cochainCoordinate {B : WithTop ℝ} {k : ℕ} (p : zq.{u} k) :
     VermaCochain.{u} B k →ₗ[ℂ] ℂ where
-  toFun f := (vermaBasis mu).repr (f (wedgeGen B k p.val.1)) p.val.2
+  toFun f := (qW mu).repr (f (qp B k p.val.1)) p.val.2
   map_add' f g := by
-    change (vermaBasis mu).repr (f (wedgeGen B k p.val.1) + g (wedgeGen B k p.val.1)) p.val.2 = _
+    change (qW mu).repr (f (qp B k p.val.1) + g (qp B k p.val.1)) p.val.2 = _
     rw [map_add, Finsupp.add_apply]
   map_smul' c f := by
-    change (vermaBasis mu).repr (c • f (wedgeGen B k p.val.1)) p.val.2 = _
+    change (qW mu).repr (c • f (qp B k p.val.1)) p.val.2 = _
     rw [map_smul, Finsupp.smul_apply]
     rfl
 
-private def cochainCoords {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n) :
+private def zC {B : WithTop ℝ} {k n : ℕ}
+    (hk : zd k) (hn : (indices k).length = n) :
     VermaCochain.{u} B k →ₗ[ℂ] (Fin n → ℂ) :=
-  LinearMap.pi fun j => cochainCoordinate (indexEquiv hk hn j)
+  LinearMap.pi fun j => cochainCoordinate (zr hk hn j)
 
 private theorem cochainCoords_injective {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n) :
-    Function.Injective (cochainCoords.{u} (B := B) hk hn) := by
+    (hk : zd k) (hn : (indices k).length = n) :
+    Function.Injective (zC.{u}            (B := B) hk hn) := by
   intro f g he
   apply wedgeLinear_ext
   intro w
-  apply (vermaBasis mu).repr.injective
+  apply (qW mu).repr.injective
   apply Finsupp.ext
   intro b
-  by_cases hp : mu + lowerWeight b.val = lam + wedgeWeight w.down.val
-  · obtain ⟨j,hj⟩ := (indexEquiv.{u} hk hn).surjective ⟨(w,b),hp⟩
+  by_cases hp : mu + ql b.val = lam + qG w.down.val
+  · obtain ⟨j,hj⟩ := (zr.{u} hk hn).surjective ⟨(w,b),hp⟩
     have h := congrFun he j
-    change cochainCoordinate (indexEquiv hk hn j) f = cochainCoordinate (indexEquiv hk hn j) g at h
+    change cochainCoordinate (zr hk hn j) f = cochainCoordinate (zr hk hn j) g at h
     rw [hj] at h
     exact h
   · have hz (a : VermaCochain.{u} B k) :
-        (vermaBasis mu).repr (a (wedgeGen B k w)) b = 0 := by
+        (qW         mu).repr (a (qp       B k w)) b = 0 := by
       by_contra h
-      exact hp (verma_coordinate_weight mu _ b _ (weight_map a _ _ (wedgeGen_weight B k w)) h).symm
+      exact hp (verma_coordinate_weight mu _ b _ (zX a _ _ (wedgeGen_weight B k w)) h).symm
     rw [hz f, hz g]
 
-private def basisCochain (B : WithTop ℝ) {k : ℕ}
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (p : IndexWeight.{u} k) :
+private def zt (B : WithTop ℝ) {k : ℕ}
+    (hB : qS d.{u} B (qI d.{u} mu)) (p : zq.{u} k) :
     VermaCochain.{u} B k := by
   classical
-  refine (wedgeCochainEquiv B k (vermaObj d mu) hB).symm fun w =>
-    ⟨if w = p.val.1 then vermaBasis mu p.val.2 else 0, ?_⟩
+  refine (wedgeCochainEquiv B k (qI d mu) hB).symm fun w =>
+    ⟨if w = p.val.1 then qW mu p.val.2 else 0, ?_⟩
   split
   · rename_i he
     simpa only [he, p.property] using vermaBasis_weight mu p.val.2
   · exact Submodule.zero_mem _
 
 private theorem basisCochain_gen {B : WithTop ℝ} {k : ℕ}
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (p : IndexWeight.{u} k) (w : Wedge.{u} k) :
-    basisCochain B hB p (wedgeGen B k w) =
-      if w = p.val.1 then vermaBasis mu p.val.2 else 0 := by
+    (hB : qS d.{u} B (qI d.{u} mu)) (p : zq.{u} k) (w : Wedge.{u} k) :
+    zt B hB p (qp B k w) =
+      if w = p.val.1 then qW         mu p.val.2 else 0 := by
   classical
-  unfold basisCochain
+  unfold zt
   exact congrArg Subtype.val (congrFun ((wedgeCochainEquiv B k _ hB).apply_symm_apply _) w)
 
 private theorem basisCochain_cell {B : WithTop ℝ} {k : ℕ}
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (p : IndexWeight.{u} k) (w : Word) :
-    basisCochain B hB p (wedgeCell B k w) =
-      if w = p.val.1.down.val then vermaBasis mu p.val.2 else 0 := by
+    (hB : qS d.{u} B (qI d.{u} mu)) (p : zq.{u} k) (w : Word) :
+    zt B hB p (wedgeCell B k w) =
+      if w = p.val.1.down.val then qW         mu p.val.2 else 0 := by
   classical
-  by_cases hw : w ∈ spliceWedges positiveRoots k
+  by_cases hw : w ∈ qa qN k
   · let w' : Wedge.{u} k := ⟨⟨w,hw⟩⟩
     rw [show w = w'.down.val from rfl, wedgeCell_gen, basisCochain_gen]
     congr 1
@@ -10177,38 +10177,38 @@ private theorem basisCochain_cell {B : WithTop ℝ} {k : ℕ}
     exact fun he => hw (he.symm ▸ p.val.1.down.property)
 
 private theorem cochainCoordinate_basis {B : WithTop ℝ} {k : ℕ}
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (p q : IndexWeight.{u} k) :
-    cochainCoordinate q (basisCochain B hB p) = if p = q then 1 else 0 := by
+    (hB : qS d.{u} B (qI d.{u} mu)) (p q : zq.{u} k) :
+    cochainCoordinate q (zt           B hB p) = if p = q then 1 else 0 := by
   classical
-  change (vermaBasis mu).repr (basisCochain B hB p (wedgeGen B k q.val.1)) q.val.2 = _
+  change (qW mu).repr (zt B hB p (qp B k q.val.1)) q.val.2 = _
   rw [basisCochain_gen]
   by_cases hw : q.val.1 = p.val.1
   · rw [if_pos hw, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hb : p.val.2 = q.val.2
     · have he : p = q := Subtype.ext (Prod.ext hw.symm hb)
       simp [hb, he]
-    · have he : p ≠ q := fun he => hb (congrArg (fun x : IndexWeight.{u} k => x.val.2) he)
+    · have he : p ≠ q := fun he => hb (congrArg (fun x : zq.{u} k => x.val.2) he)
       simp [hb, Ne.symm hb, he]
-  · have he : p ≠ q := fun he => hw (congrArg (fun x : IndexWeight.{u} k => x.val.1) he.symm)
+  · have he : p ≠ q := fun he => hw (congrArg (fun x : zq.{u} k => x.val.1) he.symm)
     simp [hw, he]
 
 private theorem cochainCoords_basis {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n)
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (j : Fin n) :
-    cochainCoords hk hn (basisCochain B hB (indexEquiv hk hn j)) = Pi.basisFun ℂ (Fin n) j := by
+    (hk : zd k) (hn : (indices k).length = n)
+    (hB : qS d.{u} B (qI d.{u} mu)) (j : Fin n) :
+    zC            hk hn (zt           B hB (zr         hk hn j)) = Pi.basisFun ℂ (Fin n) j := by
   classical
   funext i
-  change cochainCoordinate (indexEquiv hk hn i) (basisCochain B hB (indexEquiv hk hn j)) = _
+  change cochainCoordinate (zr hk hn i) (zt B hB (zr hk hn j)) = _
   rw [cochainCoordinate_basis]
-  simp [Pi.basisFun_apply, Pi.single_apply, (indexEquiv.{u} hk hn).injective.eq_iff, eq_comm]
+  simp [Pi.basisFun_apply, Pi.single_apply, (zr.{u} hk hn).injective.eq_iff, eq_comm]
 
 private def cochainEquiv {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n)
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) :
+    (hk : zd k) (hn : (indices k).length = n)
+    (hB : qS d.{u} B (qI d.{u} mu)) :
     VermaCochain.{u} B k ≃ₗ[ℂ] (Fin n → ℂ) :=
-  LinearEquiv.ofBijective (cochainCoords hk hn) ⟨cochainCoords_injective hk hn, by
-    let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => basisCochain B hB (indexEquiv hk hn j)
-    have h : (cochainCoords hk hn).comp r = LinearMap.id := by
+  LinearEquiv.ofBijective (zC            hk hn) ⟨cochainCoords_injective hk hn, by
+    let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => zt B hB (zr hk hn j)
+    have h : (zC            hk hn).comp r = LinearMap.id := by
       apply (Pi.basisFun ℂ (Fin n)).ext
       intro j
       rw [LinearMap.comp_apply, Module.Basis.constr_basis, LinearMap.id_apply, cochainCoords_basis]
@@ -10216,7 +10216,7 @@ private def cochainEquiv {B : WithTop ℝ} {k n : ℕ}
     exact ⟨r z, DFunLike.congr_fun h z⟩⟩
 
 private def checkActionSorted (p : Index) : Bool :=
-  positiveRoots.all fun x => (actOnWord x p.2).all fun t =>
+  qN.all fun x => (zo x p.2).all fun t =>
     t.2.all negativeRoots.contains &&
     decide (t.2.Pairwise (fun a b => rootKey a ≤ rootKey b))
 
@@ -10225,30 +10225,30 @@ set_option maxHeartbeats 8000000 in
 private theorem actionSorted_checked (k : ℕ) (hk : k = 2 ∨ k = 3) :
     (indices k).all checkActionSorted = true := by
   rcases hk with rfl | rfl
-  · apply all_of_split _ _ 10
+  · apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
     cbv
-  · apply all_of_split _ _ 10
+  · apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
-    apply all_of_split _ _ 10
+    apply zS _ _ 10
     · cbv
     cbv
 
-private theorem lowerCoordinate_word (a : LowerWord.{u}) (v : Word)
+private theorem lowerCoordinate_word (a : qj.{u}) (v : Word)
     (hv : ∀ x ∈ v, x ∈ negativeRoots)
     (hs : v.Pairwise (fun x y => rootKey x ≤ rootKey y)) :
-    (vermaBasis mu).repr (evalWord matrixValue v • vermaGen d mu) a =
-      if v = a.val.map loweringRoot then 1 else 0 := by
+    (qW mu).repr (qE qB v • qZ d mu) a =
+      if v = a.val.map qP           then 1 else 0 := by
   classical
   obtain ⟨b,rfl⟩ := lowerWord_exists v hv hs
   rw [← lowerValue_eq_eval, ← vermaBasis_apply, Module.Basis.repr_self, Finsupp.single_apply]
@@ -10258,24 +10258,24 @@ private theorem lowerCoordinate_word (a : LowerWord.{u}) (v : Word)
   · rw [if_neg h, if_neg (fun he => h (lowerWord_root_injective he))]
 
 private theorem lowerCoordinate_action {k : ℕ} (hk : k = 2 ∨ k = 3)
-    (a : LowerWord.{u}) (p : IndexWeight.{u} k) (x : Root) (hx : x ∈ positiveRoots) :
-    (vermaBasis mu).repr (matrixValue x • vermaBasis mu p.val.2) a =
-    ((((actOnWord x (rawIndex p).2).filter (·.2 == a.val.map loweringRoot)).map Prod.fst).sum : ℂ) := by
+    (a : qj.{u}) (p : zq.{u} k) (x : Root) (hx : x ∈ qN) :
+    (qW mu).repr (qB x • qW mu p.val.2) a =
+    ((((zo        x (rawIndex p).2).filter (·.2 == a.val.map qP          )).map Prod.fst).sum : ℂ) := by
   classical
   have hp := weight_index_mem p.val.1 p.val.2 p.property
   have hs := List.all_eq_true.mp (actionSorted_checked k hk) (rawIndex p) hp
   have ht := List.all_eq_true.mp hs x hx
-  let v := p.val.2.val.map loweringRoot
-  have hv : validWord v := by
+  let v := p.val.2.val.map qP
+  have hv : zK        v := by
     intro y hy
     obtain ⟨z,_,rfl⟩ := List.mem_map.mp hy
     exact (loweringRoot_spec z).1
-  rw [vermaBasis_apply, lowerValue_eq_eval, actOnWord_correct _ hv _ (positiveRoots_spec x hx).1]
-  change (vermaBasis mu).repr (evalMon matrixValue (actOnWord x v) • vermaGen d mu) a = _
-  change (actOnWord x v).all _ = true at ht
-  change ((vermaBasis mu).repr (evalMon matrixValue (actOnWord x v) • vermaGen d mu)) a =
-    (((((actOnWord x v).filter (·.2 == a.val.map loweringRoot)).map Prod.fst).sum : ℤ) : ℂ)
-  generalize actOnWord x v = ts at ht ⊢
+  rw [vermaBasis_apply, lowerValue_eq_eval, actOnWord_correct _ hv _ (zO x hx).1]
+  change (qW mu).repr (evalMon qB (zo x v) • qZ d mu) a = _
+  change (zo x v).all _ = true at ht
+  change ((qW mu).repr (evalMon qB (zo x v) • qZ d mu)) a =
+    (((((zo x v).filter (·.2 == a.val.map qP)).map Prod.fst).sum : ℤ) : ℂ)
+  generalize zo x v = ts at ht ⊢
   induction ts with
   | nil => simp [evalMon]
   | cons t ts ih =>
@@ -10287,15 +10287,15 @@ private theorem lowerCoordinate_action {k : ℕ} (hk : k = 2 ∨ k = 3)
     simp only [evalMon, List.map_cons, List.sum_cons, add_smul, smul_assoc,
       map_add, Finsupp.add_apply, map_zsmul, Finsupp.smul_apply] at ih ⊢
     rw [ih ht.2, lowerCoordinate_word a w hw.1 hw.2]
-    by_cases he : w = a.val.map loweringRoot
+    by_cases he : w = a.val.map qP
     · simp [he, List.filter_cons, ← Int.cast_smul_eq_zsmul ℂ]
     · simp [he, List.filter_cons]
 
-private def termEntry (out inn : Index) (t : ChainTerm) : ℤ :=
+private def termEntry (out inn : Index) (t : qs) : ℤ :=
   if t.2.2 = inn.1 then t.1 *
     (match t.2.1 with
       | [] => if out.2 = inn.2 then 1 else 0
-      | [x] => (((actOnWord x inn.2).filter (·.2 == out.2)).map Prod.fst).sum
+      | [x] => (((zo x inn.2).filter (·.2 == out.2)).map Prod.fst).sum
       | _ => 0)
   else 0
 
@@ -10317,8 +10317,8 @@ private theorem list_sum_map_flatMap {α β : Type*} (l : List α) (f : α → L
       List.map_cons, List.sum_cons, ih]
 
 private theorem differentialEntry_terms (out inn : Index) :
-    ((chainTerms out.1).map (termEntry out inn)).sum = differentialEntry out inn := by
-  simp only [chainTerms, List.map_append, List.sum_append, differentialEntry]
+    ((zY         out.1).map (termEntry out inn)).sum = differentialEntry out inn := by
+  simp only [zY, List.map_append, List.sum_append, differentialEntry]
   congr 1
   · simp only [actionTerms, List.map_map, Function.comp_def, termEntry]
   · simp only [bracketTerms, list_sum_map_flatMap]
@@ -10360,28 +10360,28 @@ private theorem differentialEntry_terms (out inn : Index) :
 
 private theorem boundaryCoordinate_basis {B : WithTop ℝ} {k : ℕ}
     (hk : k = 3 ∨ k = 4) (hK : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4)
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu))
-    (p : IndexWeight.{u} (k-1)) (q : IndexWeight.{u} k) :
-    cochainCoordinate q ((basisCochain B hB p).comp (wedgeBoundary B hK)) =
+    (hB : qS d.{u} B (qI d.{u} mu))
+    (p : zq.{u} (k-1)) (q : zq.{u} k) :
+    cochainCoordinate q ((zt B hB p).comp (qU B hK)) =
       (differentialEntry (rawIndex q) (rawIndex p) : ℂ) := by
   classical
   let w := q.val.1
   let a := q.val.2
-  let f := basisCochain B hB p
-  let coord := (Finsupp.lapply a).comp (vermaBasis mu).repr.toLinearMap
-  change coord (f (wedgeBoundary B hK (wedgeGen B k w))) = _
+  let f := zt B hB p
+  let coord := (Finsupp.lapply a).comp (qW mu).repr.toLinearMap
+  change coord (f (qU B hK (qp B k w))) = _
   rw [wedgeBoundary_gen, collapseWedge_terms, ← differentialEntry_terms]
-  let ts := chainTerms w.down.val
-  have ht (t : ChainTerm) (hm : t ∈ ts) :
-      t.2.1 = [] ∨ ∃ x ∈ positiveRoots, t.2.1 = [x] := by
+  let ts := zY w.down.val
+  have ht (t : qs) (hm : t ∈ ts) :
+      t.2.1 = [] ∨ ∃ x ∈ qN           , t.2.1 = [x] := by
     change t ∈ actionTerms w.down.val ++ bracketTerms w.down.val at hm
     rcases List.mem_append.mp hm with ha | hb
     · obtain ⟨⟨x,i⟩,hx,rfl⟩ := List.mem_map.mp ha
-      exact Or.inr ⟨x,(spliceWedges_mem w.down.property).subset (List.fst_mem_of_mem_zipIdx hx),rfl⟩
+      exact Or.inr ⟨x,(zv w.down.property).subset (List.fst_mem_of_mem_zipIdx hx),rfl⟩
     · unfold bracketTerms at hb
       obtain ⟨⟨x,i⟩,_,hb⟩ := List.mem_flatMap.mp hb
       obtain ⟨⟨y,j⟩,_,hb⟩ := List.mem_flatMap.mp hb
-      change t ∈ (if i < j then (matrixBracket x y).filterMap _ else []) at hb
+      change t ∈ (if i < j then (qq x y).filterMap _ else []) at hb
       by_cases hij : i < j
       · rw [if_pos hij] at hb
         obtain ⟨⟨c,z⟩,_,hb⟩ := List.mem_filterMap.mp hb
@@ -10390,40 +10390,40 @@ private theorem boundaryCoordinate_basis {B : WithTop ℝ} {k : ℕ}
         · rw [if_pos hh] at hb
           contradiction
         · rw [if_neg hh] at hb
-          exact Or.inl (congrArg (fun t : ChainTerm => t.2.1) (Option.some.inj hb)).symm
+          exact Or.inl (congrArg (fun t : qs => t.2.1) (Option.some.inj hb)).symm
       · rw [if_neg hij] at hb
         exact False.elim (List.not_mem_nil hb)
   have hk' : k-1 = 2 ∨ k-1 = 3 := by rcases hk with rfl | rfl <;> decide
-  have hf (t : ChainTerm) (hm : t.2.1 = [] ∨ ∃ x ∈ positiveRoots, t.2.1 = [x]) :
-      coord (f ((t.1 • evalWord matrixValue t.2.1 : U.{u}) • wedgeCell B (k-1) t.2.2)) =
+  have hf (t : qs) (hm : t.2.1 = [] ∨ ∃ x ∈ qN, t.2.1 = [x]) :
+      coord (f ((t.1 • qE qB t.2.1 : U.{u}) • wedgeCell B (k-1) t.2.2)) =
         (termEntry (rawIndex q) (rawIndex p) t : ℂ) := by
     obtain ⟨c,v,r⟩ := t
-    change coord (f ((c • evalWord matrixValue v : U.{u}) • wedgeCell B (k-1) r)) = _
+    change coord (f ((c • qE qB v : U.{u}) • wedgeCell B (k-1) r)) = _
     rw [map_smul, smul_assoc]
     have he : f (wedgeCell B (k-1) r) =
-        if r = p.val.1.down.val then vermaBasis mu p.val.2 else 0 := basisCochain_cell hB p r
+        if r = p.val.1.down.val then qW mu p.val.2 else 0 := basisCochain_cell hB p r
     rw [he]
     by_cases hr : r = p.val.1.down.val
     · rw [if_pos hr, ← Int.cast_smul_eq_zsmul ℂ, map_smul, smul_eq_mul]
-      change (c : ℂ) * (vermaBasis mu).repr
-        (evalWord matrixValue v • vermaBasis mu p.val.2) a = _
+      change (c : ℂ) * (qW mu).repr
+        (qE qB v • qW mu p.val.2) a = _
       simp only [termEntry, rawIndex, hr, if_true, Int.cast_mul]
       congr 1
       rcases hm with hv | ⟨x,hx,hv⟩
       · change v = [] at hv
         subst v
-        rw [show evalWord matrixValue.{u} [] = 1 from rfl, one_smul,
+        rw [show qE qB.{u} [] = 1 from rfl, one_smul,
           Module.Basis.repr_self, Finsupp.single_apply]
         change _ = Int.cast (R := ℂ)
-          (if a.val.map loweringRoot = p.val.2.val.map loweringRoot then (1 : ℤ) else 0)
+          (if a.val.map qP = p.val.2.val.map qP then (1 : ℤ) else 0)
         by_cases hh : p.val.2 = a
-        · rw [if_pos hh, if_pos (congrArg (fun w : LowerWord.{u} => w.val.map loweringRoot) hh.symm)]
+        · rw [if_pos hh, if_pos (congrArg (fun w : qj.{u} => w.val.map qP) hh.symm)]
           norm_num
         · rw [if_neg hh, if_neg (fun he => hh (lowerWord_root_injective he).symm)]
           norm_num
       · change v = [x] at hv
         subst v
-        rw [show evalWord matrixValue.{u} [x] = matrixValue x by simp [evalWord]]
+        rw [show qE       qB.{u}          [x] = qB          x by simp [qE]]
         exact lowerCoordinate_action hk' a p x hx
     · simp [hr, termEntry, rawIndex]
   change coord (f ((ts.map _).sum)) = ((ts.map _).sum : ℤ)
@@ -10444,42 +10444,42 @@ private theorem matrix_on_basis {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ)
 private theorem cochainCoords_boundary {B : WithTop ℝ} {k m n : ℕ}
     (hk : k = 3 ∨ k = 4) (hK : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4)
     (hm : (indices k).length = m) (hn : (indices (k-1)).length = n)
-    (hM : MatrixDegree k) (hN : MatrixDegree (k-1))
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (f : VermaCochain.{u} B (k-1)) :
-    cochainCoords hM hm (f.comp (wedgeBoundary B hK)) =
-      deltaLinear k m n (cochainCoords hN hn f) := by
-  let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => basisCochain B hB (indexEquiv hN hn j)
+    (hM : zd k) (hN : zd (k-1))
+    (hB : qS d.{u} B (qI d.{u} mu)) (f : VermaCochain.{u} B (k-1)) :
+    zC hM hm (f.comp (qU B hK)) =
+      zI          k m n (zC            hN hn f) := by
+  let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => zt B hB (zr hN hn j)
   let pre : VermaCochain.{u} B (k-1) →ₗ[ℂ] VermaCochain.{u} B k :=
-    { toFun := fun g => g.comp (wedgeBoundary B hK)
+    { toFun := fun g => g.comp (qU B hK)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  have hr : (cochainCoords hN hn).comp r = LinearMap.id := by
+  have hr : (zC            hN hn).comp r = LinearMap.id := by
     apply (Pi.basisFun ℂ (Fin n)).ext
     intro j
     rw [LinearMap.comp_apply, Module.Basis.constr_basis, LinearMap.id_apply, cochainCoords_basis]
-  have he : (cochainCoords hM hm).comp (pre.comp r) = deltaLinear k m n := by
+  have he : (zC            hM hm).comp (pre.comp r) = zI          k m n := by
     apply (Pi.basisFun ℂ (Fin n)).ext
     intro j
     funext i
     simp only [LinearMap.comp_apply, r, Module.Basis.constr_basis]
-    change cochainCoordinate (indexEquiv hM hm i)
-      ((basisCochain B hB (indexEquiv hN hn j)).comp (wedgeBoundary B hK)) =
+    change cochainCoordinate (zr hM hm i)
+      ((zt B hB (zr hN hn j)).comp (qU B hK)) =
       Matrix.toLin' (deltaMatrix k m n) (Pi.basisFun ℂ (Fin n) j) i
     rw [boundaryCoordinate_basis hk hK hB, matrix_on_basis, rawIndex_indexEquiv,
       rawIndex_indexEquiv]
     rfl
-  have hi : r (cochainCoords hN hn f) = f := cochainCoords_injective hN hn
-    (DFunLike.congr_fun hr (cochainCoords hN hn f))
-  have hg := DFunLike.congr_fun he (cochainCoords hN hn f)
-  change cochainCoords hM hm ((r (cochainCoords hN hn f)).comp (wedgeBoundary B hK)) = _ at hg
+  have hi : r (zC hN hn f) = f := cochainCoords_injective hN hn
+    (DFunLike.congr_fun hr (zC hN hn f))
+  have hg := DFunLike.congr_fun he (zC hN hn f)
+  change zC hM hm ((r (zC hN hn f)).comp (qU B hK)) = _ at hg
   rw [hi] at hg
   exact hg
 
-private def upperRoot (p : UpperCoord.{u}) : Root :=
+private def upperRoot (p : qQ.{u}) : Root :=
   (p.val.val.1.down.val, p.val.val.2.down.val)
 
-private def adjointKey (p : UpperCoord.{u}) : ℕ :=
-  if strictUpper p then 25 - rootKey (upperRoot p).swap else 25 + rootKey (upperRoot p)
+private def adjointKey (p : qQ.{u}) : ℕ :=
+  if qy p then 25 - rootKey (upperRoot p).swap else 25 + rootKey (upperRoot p)
 
 private theorem adjointKey_injective : Function.Injective adjointKey.{u} := by
   intro a b h
@@ -10489,7 +10489,7 @@ private theorem adjointKey_injective : Function.Injective adjointKey.{u} := by
   have hb₂ := b.val.val.2.down.isLt
   have he : a.val.val.1.down.val = b.val.val.1.down.val ∧
       a.val.val.2.down.val = b.val.val.2.down.val := by
-    by_cases ha : strictUpper a = true <;> by_cases hb : strictUpper b = true
+    by_cases ha : qy a = true <;> by_cases hb : qy b = true
     · simp only [adjointKey, if_pos ha, if_pos hb, rootKey, upperRoot, Prod.swap_prod_mk] at h
       omega
     · have ha' : a.val.val.1.down.val < a.val.val.2.down.val := of_decide_eq_true ha
@@ -10505,13 +10505,13 @@ private theorem adjointKey_injective : Function.Injective adjointKey.{u} := by
 
 section
 
-local instance : LinearOrder UpperCoord.{u} := LinearOrder.lift' adjointKey adjointKey_injective
-local instance : LE UpperCoord.{u} := (inferInstance : LinearOrder UpperCoord.{u}).toLE
+local instance : LinearOrder qQ.{u} := LinearOrder.lift' adjointKey adjointKey_injective
+local instance : LE qQ.{u} := (inferInstance : LinearOrder qQ.{u}).toLE
 
-private theorem adjointKey_initial (a b : UpperCoord.{u}) (hab : a ≤ b)
-    (hb : strictUpper b = true) : strictUpper a = true := by
+private theorem adjointKey_initial (a b : qQ.{u}) (hab : a ≤ b)
+    (hb : qy          b = true) : qy          a = true := by
   change adjointKey a ≤ adjointKey b at hab
-  cases ha : strictUpper a
+  cases ha : qy a
   · have hb₁ := b.val.val.1.down.isLt
     have hb₂ := b.val.val.2.down.isLt
     have hp : b.val.val.1.down.val < b.val.val.2.down.val := of_decide_eq_true hb
@@ -10520,44 +10520,44 @@ private theorem adjointKey_initial (a b : UpperCoord.{u}) (hab : a ≤ b)
     omega
   · rfl
 
-private def adjointBorelBasis : Module.Basis (OMA.PBW.Sorted UpperCoord.{u}) ℂ UB.{u} := by
+private def adjointBorelBasis : Module.Basis (OMA.PBW.Sorted qQ.{u}        ) ℂ UB.{u} := by
   letI : LieRing (Matrix Idx.{u} Idx.{u} ℂ) := LieRing.ofAssociativeRing
-  exact OMA.PBW.orderedBasis borelBasis
+  exact OMA.PBW.orderedBasis qi
     ((LieAlgebra.SpecialLinear.sl Idx ℂ).incl.comp borel.incl)
     (Subtype.val_injective.comp Subtype.val_injective)
 
-private theorem adjointBorelBasis_apply (w : OMA.PBW.Sorted UpperCoord.{u}) :
-    adjointBorelBasis w = OMA.PBW.word borelBasis w.val :=
+private theorem adjointBorelBasis_apply (w : OMA.PBW.Sorted qQ.{u}) :
+    adjointBorelBasis w = OMA.PBW.word qi w.val :=
   OMA.PBW.orderedBasis_apply _ _ _ _
 
-private theorem eval_upperWord (v : List UpperCoord.{u}) (hv : ∀ x ∈ v, strictUpper x = true) :
-    includeBorel (OMA.PBW.word borelBasis v) = evalWord matrixValue (v.map upperRoot) := by
+private theorem eval_upperWord (v : List qQ.{u}) (hv : ∀ x ∈ v, qy x = true) :
+    qA           (OMA.PBW.word qi         v) = qE       qB          (v.map upperRoot) := by
   rw [includeBorel_word]
   induction v with
   | nil => rfl
   | cons p v ih =>
-    rw [List.map_cons, OMA.PBW.word_cons, List.map_cons, evalWord_cons,
+    rw [List.map_cons, OMA.PBW.word_cons, List.map_cons, zf,
       ih (fun x hx => hv x (List.mem_cons_of_mem _ hx))]
     have hp : p.val.val.1.down.val < p.val.val.2.down.val := of_decide_eq_true (hv p List.mem_cons_self)
     have hi : toIdx.{u} (upperRoot p).1 = p.val.val.1 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val p.val.val.1.down.isLt))
+      ULift.ext _ _ (Fin.ext (zB p.val.val.1.down.isLt))
     have hj : toIdx.{u} (upperRoot p).2 = p.val.val.2 :=
-      ULift.ext _ _ (Fin.ext (toIdx_val p.val.val.2.down.isLt))
+      ULift.ext _ _ (Fin.ext (zB p.val.val.2.down.isLt))
     rw [matrixValue_offDiag _ ⟨p.val.val.1.down.isLt,p.val.val.2.down.isLt⟩ hp.ne,
       matrixBasis_offDiag _ _ (fun h => hp.ne (congrArg (fun i : Idx.{u} => i.down.val) h))]
     congr 2
     apply Subtype.ext
-    rw [matrixUnit_val, matrixUnit_val, hi, hj]
+    rw [zD, zD, hi, hj]
 
-private theorem upperWord_root_valid (v : List UpperCoord.{u}) :
-    validWord (v.map upperRoot) := by
+private theorem upperWord_root_valid (v : List qQ.{u}) :
+    zK        (v.map upperRoot) := by
   intro x hx
   obtain ⟨p,_,rfl⟩ := List.mem_map.mp hx
   exact ⟨p.val.val.1.down.isLt,p.val.val.2.down.isLt⟩
 
-private theorem upperWord_adjoint_exists (v : List UpperCoord.{u})
-    (hv : ∀ x ∈ v, strictUpper x = true) (hs : v.Pairwise (· ≤ ·)) :
-    ∃ a : LowerWord.{u}, a.val.map loweringRoot = (v.reverse.map upperRoot).map Prod.swap := by
+private theorem upperWord_adjoint_exists (v : List qQ.{u})
+    (hv : ∀ x ∈ v, qy x = true) (hs : v.Pairwise (· ≤ ·)) :
+    ∃ a : qj.{u}       , a.val.map qP           = (v.reverse.map upperRoot).map Prod.swap := by
   apply lowerWord_exists
   · intro x hx
     obtain ⟨z,hz,he⟩ := List.mem_map.mp hx
@@ -10579,9 +10579,9 @@ private theorem upperWord_adjoint_exists (v : List UpperCoord.{u})
     omega
 
 private theorem eval_diagonalWord_scalar (ξ : H.{u} →ₗ[ℂ] ℂ)
-    (y : vermaObj d.{u} mu) (hy : y ∈ weightPart (vermaObj d.{u} mu) ξ)
-    (v : List UpperCoord.{u}) (hv : ∀ x ∈ v, strictUpper x = false) :
-    ∃ c : ℂ, includeBorel (OMA.PBW.word borelBasis v) • y = c • y := by
+    (y : qI d.{u} mu) (hy : y ∈ qC (qI d.{u} mu) ξ)
+    (v : List qQ.{u}) (hv : ∀ x ∈ v, qy x = false) :
+    ∃ c : ℂ, qA           (OMA.PBW.word qi         v) • y = c • y := by
   induction v with
   | nil => exact ⟨1, by simp [OMA.PBW.word]⟩
   | cons p v ih =>
@@ -10592,19 +10592,19 @@ private theorem eval_diagonalWord_scalar (ξ : H.{u} →ₗ[ℂ] ℂ)
       ← includeBorel_word, hc]
     have hh : h.val = matrixBasis p.val := borelBasis_val p
     rw [← hh]
-    rw [← smul_comm c, (mem_weightPart _ _ _).mp hy h, mul_smul]
+    rw [← smul_comm c, (qY _ _ _).mp hy h, mul_smul]
     rfl
 
 private theorem wedgeWeight_adjoint (w : Word) :
-    wedgeWeight.{u} (w.reverse.map Prod.swap) = -wedgeWeight w := by
+    qG.{u}          (w.reverse.map Prod.swap) = -qG          w := by
   induction w with
-  | nil => simp [wedgeWeight]
+  | nil => simp [qG]
   | cons x w ih =>
     rw [List.reverse_cons, List.map_append, wedgeWeight_append, ih]
-    change -wedgeWeight w + (rootWeight (toIdx x.2) (toIdx x.1) + 0) =
-      -(rootWeight (toIdx x.1) (toIdx x.2) + wedgeWeight w)
-    have h : rootWeight (toIdx.{u} x.2) (toIdx x.1) =
-        -rootWeight (toIdx x.1) (toIdx x.2) := by
+    change -qG w + (zH (toIdx x.2) (toIdx x.1) + 0) =
+      -(zH (toIdx x.1) (toIdx x.2) + qG w)
+    have h : zH (toIdx.{u} x.2) (toIdx x.1) =
+        -zH         (toIdx x.1) (toIdx x.2) := by
       ext q
       change q.val.val (toIdx x.2) (toIdx x.2) - q.val.val (toIdx x.1) (toIdx x.1) =
         -(q.val.val (toIdx x.1) (toIdx x.1) - q.val.val (toIdx x.2) (toIdx x.2))
@@ -10617,47 +10617,47 @@ private theorem evalWordAdjoint_involution (w : Word) :
   simp [List.map_reverse, List.map_map, Function.comp_def]
 
 private theorem mem_headKernel_iff_adjoint (ξ : H.{u} →ₗ[ℂ] ℂ)
-    (y : vermaObj d.{u} mu) (hy : y ∈ weightPart (vermaObj d.{u} mu) ξ) :
-    y ∈ headKernel (highestCoefficient mu) ↔
-      ∀ a : LowerWord.{u}, mu + lowerWeight a.val = ξ →
-        highestCoefficient mu
-          (evalWord matrixValue ((a.val.map loweringRoot).reverse.map Prod.swap) • y) = 0 := by
+    (y : qI d.{u} mu) (hy : y ∈ qC (qI d.{u} mu) ξ) :
+    y ∈ headKernel (qO mu) ↔
+      ∀ a : qj.{u}, mu + ql a.val = ξ →
+        qO mu
+          (qE       qB          ((a.val.map qP          ).reverse.map Prod.swap) • y) = 0 := by
   constructor
   · intro h a _
     exact h _
   · intro h
     rw [mem_headKernel_iff_borel]
     let f : UB.{u} →ₗ[ℂ] ℂ :=
-      (highestCoefficient mu).comp
+      (qO mu).comp
         ((((LinearMap.id : U.{u} →ₗ[U.{u}] U.{u}).smulRight y).restrictScalars ℂ).comp
-          includeBorel.toLinearMap)
+          qA.toLinearMap)
     suffices f = 0 by
       intro b
       exact DFunLike.congr_fun this b
     apply adjointBorelBasis.ext
     intro w
-    change highestCoefficient mu (includeBorel (adjointBorelBasis w) • y) = 0
-    let v := w.val.filter strictUpper
-    let r := w.val.filter (fun x => !strictUpper x)
-    have hv : ∀ x ∈ v, strictUpper x = true := fun x hx => (List.mem_filter.mp hx).2
-    have hr : ∀ x ∈ r, strictUpper x = false := fun x hx =>
+    change qO mu (qA (adjointBorelBasis w) • y) = 0
+    let v := w.val.filter qy
+    let r := w.val.filter (fun x => !qy x)
+    have hv : ∀ x ∈ v, qy x = true := fun x hx => (List.mem_filter.mp hx).2
+    have hr : ∀ x ∈ r, qy x = false := fun x hx =>
       by simpa only [Bool.not_eq_true'] using (List.mem_filter.mp hx).2
     have hs : v.Pairwise (· ≤ ·) := w.property.sublist List.filter_sublist
     have hwr : w.val = v ++ r := OMA.PBW.sorted_initial_partition
-      strictUpper adjointKey_initial w.val w.property
+      qy adjointKey_initial w.val w.property
     obtain ⟨a,ha⟩ := upperWord_adjoint_exists v hv hs
     obtain ⟨c,hc⟩ := eval_diagonalWord_scalar ξ y hy r hr
     rw [adjointBorelBasis_apply, hwr, OMA.PBW.word_append, map_mul, mul_smul, hc,
       ← smul_comm c, map_smul, eval_upperWord v hv]
-    suffices hz : highestCoefficient mu (evalWord matrixValue (v.map upperRoot) • y) = 0 by
+    suffices hz : qO                 mu (qE       qB          (v.map upperRoot) • y) = 0 by
       rw [hz, smul_zero]
-    have ha' : (a.val.map loweringRoot).reverse.map Prod.swap = v.map upperRoot := by
+    have ha' : (a.val.map qP          ).reverse.map Prod.swap = v.map upperRoot := by
       rw [ha]
       simpa only [List.map_reverse] using evalWordAdjoint_involution (v.map upperRoot)
-    by_cases hξ : mu + lowerWeight a.val = ξ
+    by_cases hξ : mu + ql a.val = ξ
     · rw [← ha']
       exact h a hξ
-    · have he : ξ + wedgeWeight (v.map upperRoot) ≠ mu := by
+    · have he : ξ + qG          (v.map upperRoot) ≠ mu := by
         intro he
         apply hξ
         rw [lowerWeight_eq_wedge, ha, List.map_reverse, wedgeWeight_adjoint, ← he]
@@ -10671,11 +10671,11 @@ private theorem mem_headKernel_iff_adjoint (ξ : H.{u} →ₗ[ℂ] ℂ)
 
 end
 
-private def headProbe {B : WithTop ℝ} {k : ℕ} (p : IndexWeight.{u} k) :
+private def headProbe {B : WithTop ℝ} {k : ℕ} (p : zq.{u} k) :
     VermaCochain.{u} B k →ₗ[ℂ] ℂ where
-  toFun f := highestCoefficient mu
-    (evalWord matrixValue ((p.val.2.val.map loweringRoot).reverse.map Prod.swap) •
-      f (wedgeGen B k p.val.1))
+  toFun f := qO mu
+    (qE qB ((p.val.2.val.map qP).reverse.map Prod.swap) •
+      f (qp B k p.val.1))
   map_add' f g := by
     simp only [LinearMap.add_apply, smul_add, map_add]
   map_smul' c f := by
@@ -10683,12 +10683,12 @@ private def headProbe {B : WithTop ℝ} {k : ℕ} (p : IndexWeight.{u} k) :
     rw [← smul_comm c, map_smul]
 
 private theorem headProbe_basis {B : WithTop ℝ} {k : ℕ}
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (p q : IndexWeight.{u} k) :
-    headProbe p (basisCochain B hB q) = (gramMatrixEntry (rawIndex p) (rawIndex q) : ℂ) := by
+    (hB : qS d.{u} B (qI d.{u} mu)) (p q : zq.{u} k) :
+    headProbe p (zt           B hB q) = (gramMatrixEntry (rawIndex p) (rawIndex q) : ℂ) := by
   classical
-  change highestCoefficient mu
-    (evalWord matrixValue ((p.val.2.val.map loweringRoot).reverse.map Prod.swap) •
-      basisCochain B hB q (wedgeGen B k p.val.1)) =
+  change qO mu
+    (qE qB ((p.val.2.val.map qP).reverse.map Prod.swap) •
+      zt B hB q (qp B k p.val.1)) =
     (gramMatrixEntry (rawIndex p) (rawIndex q) : ℂ)
   rw [basisCochain_gen]
   have he : p.val.1.down.val = q.val.1.down.val ↔ p.val.1 = q.val.1 :=
@@ -10696,7 +10696,7 @@ private theorem headProbe_basis {B : WithTop ℝ} {k : ℕ}
   simp only [gramMatrixEntry, rawIndex, he]
   by_cases hw : p.val.1 = q.val.1
   · rw [if_pos hw, if_pos hw, vermaBasis_apply, lowerValue_eq_eval]
-    have h (a : LowerWord.{u}) : allLower (a.val.map loweringRoot) := by
+    have h (a : qj.{u}       ) : allLower (a.val.map qP          ) := by
       intro x hx
       obtain ⟨v,_,rfl⟩ := List.mem_map.mp hx
       exact loweringRoot_spec v
@@ -10704,104 +10704,104 @@ private theorem headProbe_basis {B : WithTop ℝ} {k : ℕ}
   · rw [if_neg hw, if_neg hw, smul_zero, map_zero, Int.cast_zero]
 
 private theorem gramLinear_cochain {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n)
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (f : VermaCochain.{u} B k) (i : Fin n) :
-    gramLinear k n (cochainCoords hk hn f) i = headProbe (indexEquiv hk hn i) f := by
-  let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => basisCochain B hB (indexEquiv hk hn j)
-  have hr : (cochainCoords hk hn).comp r = LinearMap.id := by
+    (hk : zd k) (hn : (indices k).length = n)
+    (hB : qS d.{u} B (qI d.{u} mu)) (f : VermaCochain.{u} B k) (i : Fin n) :
+    gramLinear k n (zC            hk hn f) i = headProbe (zr         hk hn i) f := by
+  let r := (Pi.basisFun ℂ (Fin n)).constr ℂ fun j => zt B hB (zr hk hn j)
+  have hr : (zC            hk hn).comp r = LinearMap.id := by
     apply (Pi.basisFun ℂ (Fin n)).ext
     intro j
     rw [LinearMap.comp_apply, Module.Basis.constr_basis, LinearMap.id_apply, cochainCoords_basis]
   have he : (LinearMap.proj i).comp (gramLinear k n) =
-      (headProbe (indexEquiv hk hn i)).comp r := by
+      (headProbe (zr         hk hn i)).comp r := by
     apply (Pi.basisFun ℂ (Fin n)).ext
     intro j
     simp only [LinearMap.comp_apply, r, Module.Basis.constr_basis, LinearMap.proj_apply]
     rw [headProbe_basis hB, rawIndex_indexEquiv, rawIndex_indexEquiv]
     exact matrix_on_basis (gramMatrix k n) i j
-  have hi : r (cochainCoords hk hn f) = f := cochainCoords_injective hk hn
-    (DFunLike.congr_fun hr (cochainCoords hk hn f))
-  have h := DFunLike.congr_fun he (cochainCoords hk hn f)
-  change _ = headProbe (indexEquiv hk hn i) (r (cochainCoords hk hn f)) at h
+  have hi : r (zC hk hn f) = f := cochainCoords_injective hk hn
+    (DFunLike.congr_fun hr (zC hk hn f))
+  have h := DFunLike.congr_fun he (zC hk hn f)
+  change _ = headProbe (zr hk hn i) (r (zC hk hn f)) at h
   rw [hi] at h
   exact h
 
-private def headSubmodule := headKernel (highestCoefficient mu.{u})
+private def headSubmodule := headKernel (qO mu.{u})
 
-private abbrev headObj := ModuleCat.of U.{u} (vermaObj d.{u} mu ⧸ headSubmodule.{u})
+private abbrev headObj := ModuleCat.of U.{u} (qI d.{u} mu ⧸ headSubmodule.{u})
 
-private def headQ : vermaObj d.{u} mu →ₗ[U.{u}] headObj.{u} := headSubmodule.mkQ
+private def headQ : qI d.{u} mu →ₗ[U.{u}] headObj.{u} := headSubmodule.mkQ
 
 private theorem gramLinear_zero_iff {B : WithTop ℝ} {k n : ℕ}
-    (hk : MatrixDegree k) (hn : (indices k).length = n)
-    (hB : heightBound d.{u} B (vermaObj d.{u} mu)) (f : VermaCochain.{u} B k) :
-    gramLinear k n (cochainCoords hk hn f) = 0 ↔ headQ.comp f = 0 := by
+    (hk : zd k) (hn : (indices k).length = n)
+    (hB : qS d.{u} B (qI d.{u} mu)) (f : VermaCochain.{u} B k) :
+    gramLinear k n (zC            hk hn f) = 0 ↔ headQ.comp f = 0 := by
   constructor
   · intro h
     apply wedgeLinear_ext
     intro w
-    change headQ (f (wedgeGen B k w)) = 0
+    change headQ (f (qp B k w)) = 0
     apply (Submodule.Quotient.mk_eq_zero _).mpr
-    apply (mem_headKernel_iff_adjoint _ _ (weight_map f _ _ (wedgeGen_weight B k w))).mpr
+    apply (mem_headKernel_iff_adjoint _ _ (zX f _ _ (wedgeGen_weight B k w))).mpr
     intro a ha
-    obtain ⟨i,hi⟩ := (indexEquiv.{u} hk hn).surjective ⟨(w,a),ha⟩
+    obtain ⟨i,hi⟩ := (zr.{u} hk hn).surjective ⟨(w,a),ha⟩
     have hz := congrFun h i
     rw [gramLinear_cochain hk hn hB, hi] at hz
     exact hz
   · intro h
     funext i
     rw [gramLinear_cochain hk hn hB]
-    let p := indexEquiv.{u} hk hn i
-    have hz := DFunLike.congr_fun h (wedgeGen B k p.val.1)
-    change headQ (f (wedgeGen B k p.val.1)) = 0 at hz
-    have hm : f (wedgeGen B k p.val.1) ∈ headSubmodule.{u} :=
+    let p := zr.{u} hk hn i
+    have hz := DFunLike.congr_fun h (qp B k p.val.1)
+    change headQ (f (qp B k p.val.1)) = 0 at hz
+    have hm : f (qp B k p.val.1) ∈ headSubmodule.{u} :=
       (Submodule.Quotient.mk_eq_zero _).mp hz
     exact hm _
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 150000 in
 private theorem concreteCounterexample :
-    extVanishes (InCategoryO H.{u} d.{u}) (vermaObj d.{u} lam) (vermaObj d.{u} mu) 3 ∧
-      ¬ extVanishes (InCategoryO H.{u} d.{u}) (vermaObj d.{u} lam) headObj.{u} 3 := by
+    extVanishes (InCategoryO H.{u} d.{u}) (qI d.{u} lam) (qI d.{u} mu) 3 ∧
+      ¬ extVanishes (InCategoryO H.{u} d.{u}) (qI       d.{u} lam) headObj.{u} 3 := by
   let base := (mu.{u} d).re
-  let B := cupBound.{u} base
+  let B := zM.{u} base
   have hV := verma_categoryO mu.{u}
-  have hB : heightBound d.{u} B (vermaObj d.{u} mu) :=
-    heightBound_mono (le_cupBound base) (verma_heightBound mu)
+  have hB : qS d.{u} B (qI d.{u} mu) :=
+    za (le_cupBound base) (verma_heightBound mu)
   have hs : Function.Surjective headQ.{u} := headSubmodule.mkQ_surjective
   have hL := categoryO_of_surj hV headQ hs
-  have hBL : heightBound d.{u} B headObj.{u} := by
+  have hBL : qS          d.{u} B headObj.{u} := by
     intro ξ x hx hξ
     obtain ⟨y,hy,he⟩ := lift_weight hV headQ ξ x hx (hs x)
     rw [← he, hB ξ y hy hξ, map_zero]
-  have h₂ : MatrixDegree 2 := by decide
-  have h₃ : MatrixDegree 3 := by decide
-  have h₄ : MatrixDegree 4 := by decide
+  have h₂ : zd           2 := by decide
+  have h₃ : zd           3 := by decide
+  have h₄ : zd           4 := by decide
   have n₂ := indicesLength₂
   have n₃ := indicesLength₃
   have n₄ := indicesLength₄
   let e₂ := cochainEquiv (B := B) h₂ n₂ hB
   let e₃ := cochainEquiv (B := B) h₃ n₃ hB
   let e₄ := cochainEquiv (B := B) h₄ n₄ hB
-  let D₃ : wedgeModule.{u} B 3 →ₗ[U.{u}] wedgeModule.{u} B 2 :=
-    wedgeBoundary B (k := 3) (by decide)
-  let D₄ : wedgeModule.{u} B 4 →ₗ[U.{u}] wedgeModule.{u} B 3 :=
-    wedgeBoundary B (k := 4) (by decide)
-  have equiv₃ (f : VermaCochain.{u} B 2) : e₃ (f.comp D₃) = deltaLinear 3 36 60 (e₂ f) :=
+  let D₃ : qR.{u} B 3 →ₗ[U.{u}] qR.{u} B 2 :=
+    qU            B (k := 3) (by decide)
+  let D₄ : qR.{u} B 4 →ₗ[U.{u}] qR.{u} B 3 :=
+    qU            B (k := 4) (by decide)
+  have equiv₃ (f : VermaCochain.{u} B 2) : e₃ (f.comp D₃) = zI 3 36 60 (e₂ f) :=
     cochainCoords_boundary (Or.inl rfl) (by decide) n₃ n₂ h₃ h₂ hB f
-  have equiv₄ (g : VermaCochain.{u} B 3) : e₄ (g.comp D₄) = deltaLinear 4 10 36 (e₃ g) :=
+  have equiv₄ (g : VermaCochain.{u} B 3) : e₄ (g.comp D₄) = zI 4 10 36 (e₃ g) :=
     cochainCoords_boundary (Or.inr rfl) (by decide) n₄ n₃ h₄ h₃ hB g
   have hSq : D₃.comp D₄ = 0 := wedgeBoundary_square B (Or.inr (Or.inr rfl)) (by decide) (by decide)
-  have hSq' : (deltaLinear 4 10 36).comp (deltaLinear 3 36 60) = 0 := by
+  have hSq' : (zI          4 10 36).comp (zI          3 36 60) = 0 := by
     apply LinearMap.ext
     intro y
     obtain ⟨f,rfl⟩ := e₂.surjective y
-    change deltaLinear 4 10 36 (deltaLinear 3 36 60 (e₂ f)) = 0
+    change zI 4 10 36 (zI 3 36 60 (e₂ f)) = 0
     rw [← equiv₃, ← equiv₄, LinearMap.comp_assoc, hSq, LinearMap.comp_zero, map_zero]
   constructor
   · apply (concreteExt_iff base hV hB).mpr
     intro g hg
-    have hz : deltaLinear 4 10 36 (e₃ g) = 0 := by
+    have hz : zI          4 10 36 (e₃ g) = 0 := by
       rw [← equiv₄]
       change g.comp D₄ = 0 at hg
       rw [hg, map_zero]
@@ -10819,9 +10819,9 @@ private theorem concreteCounterexample :
       rw [equiv₄, hg]
       exact hx
     obtain ⟨f₀,hf₀⟩ := (concreteExt_iff base hL hBL).mp he g' hc
-    let f' : wedgeModule.{u} B 2 →ₗ[U.{u}] headObj.{u} := f₀
+    let f' : qR.{u} B 2 →ₗ[U.{u}] headObj.{u} := f₀
     have hf' : f'.comp D₃ = g' := hf₀
-    have hLift := wedgeModule_projective.{u} B 2 (vermaObj d.{u} mu) headObj.{u}
+    have hLift := wedgeModule_projective.{u} B 2 (qI d.{u} mu) headObj.{u}
       headQ ⟨hV,hB⟩ f' (by rw [LinearMap.range_eq_top.mpr hs]; exact le_top)
     obtain ⟨f,hf⟩ := hLift
     have hp : headQ.comp (g - f.comp D₃) = 0 := by

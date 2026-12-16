@@ -236,7 +236,7 @@ section
 /- GaloisCohomology.Cyclic.IntegralRepUniverse -/
 section
  
-abbrev IntegralRepGroupType := Type 0
+abbrev qt := Type 0
 end
 
 /- GaloisCohomology.Cyclic.NormKernelVanishing -/
@@ -249,7 +249,7 @@ universe u
 
 
 
-abbrev extensionSubgroup {G : Type u} [Group G] [TopologicalSpace G]
+abbrev qD {G : Type u} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (_hLK : L.toSubgroup ≤ K.toSubgroup) :
     Subgroup K.toSubgroup :=
   L.toSubgroup.subgroupOf K.toSubgroup
@@ -545,10 +545,10 @@ private def zHatDiagonal : ℤ →+* ZHatAmbient where
   map_mul' a b := by
     funext i
     exact Int.cast_mul a b
-private def zHatIntegerSubring : Subring ZHatAmbient :=
+private def zK : Subring ZHatAmbient :=
   zHatDiagonal.range
 private abbrev ZHatClosureModel : Type 0 :=
-  zHatIntegerSubring.topologicalClosure
+  zK.topologicalClosure
  
 
 
@@ -575,9 +575,9 @@ instance : T2Space ZHat := by
  
 instance : CompactSpace ZHat :=
   Topology.IsClosedEmbedding.compactSpace
-    (Subring.isClosed_topologicalClosure zHatIntegerSubring).isClosedEmbedding_subtypeVal
+    (Subring.isClosed_topologicalClosure zK).isClosedEmbedding_subtypeVal
  
-def zHatReduction (n : ℕ) (hn : 0 < n) :
+def qT (n : ℕ) (hn : 0 < n) :
     ContinuousAddMonoidHom ZHat (ZMod n) where
   toFun x := (show ZHatClosureModel from x).1 (zHatIndex n hn)
   map_zero' := rfl
@@ -590,12 +590,12 @@ def zHatReduction (n : ℕ) (hn : 0 < n) :
 
 
 @[simp] theorem zHatReduction_intCast (n : ℕ) (hn : 0 < n) (a : ℤ) :
-    zHatReduction n hn (a : ZHat) = (a : ZMod n) :=
+    qT n hn (a : ZHat) = (a : ZMod n) :=
   rfl
 namespace ZHat
  
 theorem ext {x y : ZHat}
-    (h : ∀ n (hn : 0 < n), zHatReduction n hn x = zHatReduction n hn y) :
+    (h : ∀ n (hn : 0 < n), qT n hn x = qT n hn y) :
     x = y := by
   apply Subtype.ext
   funext i
@@ -605,13 +605,13 @@ end ZHat
  
 theorem zHatReduction_transition {m n : ℕ}
     (hm : 0 < m) (hn : 0 < n) (hmn : m ∣ n) (x : ZHat) :
-    ZMod.castHom hmn (ZMod m) (zHatReduction n hn x) =
-      zHatReduction m hm x := by
+    ZMod.castHom hmn (ZMod m) (qT n hn x) =
+      qT            m hm x := by
   let f : ZHatAmbient → ZMod m :=
     fun z => ZMod.castHom hmn (ZMod m) (z (zHatIndex n hn))
   let g : ZHatAmbient → ZMod m :=
     fun z => z (zHatIndex m hm)
-  have hfg : Set.EqOn f g (zHatIntegerSubring : Set ZHatAmbient) := by
+  have hfg : Set.EqOn f g (zK                 : Set ZHatAmbient) := by
     rintro _ ⟨a, rfl⟩
     exact map_intCast (ZMod.castHom hmn (ZMod m)) a
   have hf : Continuous f :=
@@ -623,22 +623,22 @@ theorem zHatReduction_transition {m n : ℕ}
 theorem denseRange_intCast_zHat :
     DenseRange (Int.castRingHom ZHat) := by
   have hinclusion : DenseRange
-      (Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring)) := by
+      (Set.inclusion (Subring.le_topologicalClosure zK                )) := by
     apply (denseRange_inclusion_iff
-      (Subring.le_topologicalClosure zHatIntegerSubring)).2
-    change closure (zHatIntegerSubring : Set ZHatAmbient) ⊆
-      closure (zHatIntegerSubring : Set ZHatAmbient)
+      (Subring.le_topologicalClosure zK)).2
+    change closure (zK : Set ZHatAmbient) ⊆
+      closure (zK : Set ZHatAmbient)
     exact Set.Subset.rfl
   have hdiagonal : DenseRange zHatDiagonal.rangeRestrict :=
     zHatDiagonal.rangeRestrict_surjective.denseRange
   have hcomp : DenseRange
-      (Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring) ∘
+      (Set.inclusion (Subring.le_topologicalClosure zK) ∘
         zHatDiagonal.rangeRestrict) :=
     hinclusion.comp hdiagonal
       (continuous_inclusion
-        (Subring.le_topologicalClosure zHatIntegerSubring))
+        (Subring.le_topologicalClosure zK))
   have heq :
-      Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring) ∘
+      Set.inclusion (Subring.le_topologicalClosure zK) ∘
           zHatDiagonal.rangeRestrict =
         (fun a : ℤ => Int.castRingHom ZHat a) := by
     funext a
@@ -668,13 +668,13 @@ theorem isClosed_zHatMulNat_range (n : ℕ) :
  
 @[simp]
 theorem zHatReduction_int (n : ℕ) (hn : 0 < n) (a : ℤ) :
-    zHatReduction n hn
+    qT n hn
         ((Int.castRingHom ZHat) a) =
       (a : ZMod n) :=
   rfl
  
 theorem zHatReduction_surjective (n : ℕ) (hn : 0 < n) :
-    Function.Surjective (zHatReduction n hn) := by
+    Function.Surjective (qT            n hn) := by
   intro a
   rcases ZMod.intCast_surjective a with ⟨a, rfl⟩
   exact ⟨(Int.castRingHom ZHat) a, rfl⟩
@@ -691,25 +691,25 @@ theorem zHatMulNat_int (n : ℕ) (a : ℤ) :
   change n • (a : ZMod m) = (((n : ℤ) * a : ℤ) : ZMod m)
   simp [nsmul_eq_mul]
  
-theorem zHatMulNat_range_eq_ker_reduction (n : ℕ) (hn : 0 < n) :
+theorem zw (n : ℕ) (hn : 0 < n) :
     (zHatMulNat n).toAddMonoidHom.range =
-      (zHatReduction n hn).toAddMonoidHom.ker := by
+      (qT            n hn).toAddMonoidHom.ker := by
   apply AddSubgroup.ext
   intro y
   constructor
   · rintro ⟨x, rfl⟩
-    change zHatReduction n hn (zHatMulNat n x) = 0
-    change n • zHatReduction n hn x = 0
+    change qT n hn (zHatMulNat n x) = 0
+    change n • qT n hn x = 0
     simp [nsmul_eq_mul]
   · intro hy
     let K : Set ZHat :=
-      ((zHatReduction n hn).toAddMonoidHom.ker : Set ZHat)
+      ((qT n hn).toAddMonoidHom.ker : Set ZHat)
     let D : Set ZHat :=
       Set.range (Int.castRingHom ZHat)
     have hKopen : IsOpen K := by
-      change IsOpen ((zHatReduction n hn) ⁻¹' ({0} : Set (ZMod n)))
+      change IsOpen ((qT n hn) ⁻¹' ({0} : Set (ZMod n)))
       have hzeroOpen : IsOpen ({0} : Set (ZMod n)) := isOpen_discrete _
-      exact hzeroOpen.preimage (map_continuous (zHatReduction n hn))
+      exact hzeroOpen.preimage (map_continuous (qT n hn))
     have hDdense : Dense D := by
       exact denseRange_intCast_zHat
     have hKD : K ∩ D ⊆
@@ -729,10 +729,10 @@ theorem zHatMulNat_range_eq_ker_reduction (n : ℕ) (hn : 0 < n) :
 theorem zHatMulNat_range_index (n : ℕ) (hn : 0 < n) :
     (zHatMulNat n).toAddMonoidHom.range.index = n := by
   let : NeZero n := ⟨hn.ne'⟩
-  rw [zHatMulNat_range_eq_ker_reduction n hn,
+  rw [zw n hn,
     AddSubgroup.index_ker]
   rw [AddMonoidHom.range_eq_top_of_surjective
-    (zHatReduction n hn).toAddMonoidHom (zHatReduction_surjective n hn)]
+    (qT n hn).toAddMonoidHom (zHatReduction_surjective n hn)]
   calc
     Nat.card (↑(⊤ : AddSubgroup (ZMod n))) = Nat.card (ZMod n) :=
       Nat.card_congr
@@ -766,17 +766,17 @@ structure DegreeData (G : Type*) [Group G] [TopologicalSpace G] where
 variable {G : Type u} [Group G] [TopologicalSpace G]
  
 
-def baseField (G : Type u) [Group G] [TopologicalSpace G] : ClosedSubgroup G where
+def qY (G : Type u) [Group G] [TopologicalSpace G] : ClosedSubgroup G where
   toSubgroup := ⊤
   isClosed' := isClosed_univ
  
 @[simp]
 theorem baseField_toSubgroup (G : Type u) [Group G] [TopologicalSpace G] :
-    (baseField G).toSubgroup = ⊤ :=
+    (qY G).toSubgroup = ⊤ :=
   rfl
  
-theorem le_baseField (K : ClosedSubgroup G) :
-    K.toSubgroup ≤ (baseField G).toSubgroup :=
+theorem qj (K : ClosedSubgroup G) :
+    K.toSubgroup ≤ (qY G).toSubgroup :=
   le_top
 namespace DegreeData
  
@@ -896,7 +896,7 @@ structure FiniteAbstractExtension (G : Type*) [Group G] [TopologicalSpace G]
   finiteQuotient :
     Finite
       (toAbstractExtension.base.toSubgroup ⧸
-        extensionSubgroup toAbstractExtension.base toAbstractExtension.field
+        qD toAbstractExtension.base toAbstractExtension.field
           toAbstractExtension.below)
 namespace FiniteAbstractExtension
 variable (E : FiniteAbstractExtension G)
@@ -905,12 +905,12 @@ variable (E : FiniteAbstractExtension G)
 instance representedQuotientFinite :
     Finite
       (E.base.toSubgroup ⧸
-        extensionSubgroup E.base E.field E.below) :=
+        qD E.base E.field E.below) :=
   E.finiteQuotient
 private theorem degreeCardinal_lt_aleph0 :
     E.toAbstractExtension.degreeCardinal < Cardinal.aleph0 := by
   change Cardinal.mk
-      (E.base.toSubgroup ⧸ extensionSubgroup E.base E.field E.below) <
+      (E.base.toSubgroup ⧸ qD E.base E.field E.below) <
     Cardinal.aleph0
   exact Cardinal.lt_aleph0_of_finite _
 private theorem relativeDegreeCardinals_lt_aleph0 (D : DegreeData G) :
@@ -959,21 +959,21 @@ structure FiniteAbstractField (G : Type u) [Group G] [TopologicalSpace G] where
    
   field : ClosedSubgroup G
    
-  finite : Finite ((baseField G).toSubgroup ⧸
-    extensionSubgroup (baseField G) field (le_baseField field))
+  finite : Finite ((qY G).toSubgroup ⧸
+    qD (qY G) field (qj field))
 namespace FiniteAbstractField
  
 
 def toFiniteAbstractExtension (K : FiniteAbstractField G) :
     DegreeData.FiniteAbstractExtension G where
   field := K.field
-  base := baseField G
-  below := le_baseField K.field
+  base := qY G
+  below := qj K.field
   finiteQuotient := K.finite
  
 instance (K : FiniteAbstractField G) :
-    Finite ((baseField G).toSubgroup ⧸
-      extensionSubgroup (baseField G) K.field (le_baseField K.field)) :=
+    Finite ((qY G).toSubgroup ⧸
+      qD (qY G) K.field (qj K.field)) :=
   K.finite
  
 
@@ -989,7 +989,7 @@ noncomputable abbrev toFiniteResidueAbstractField
         (⊤ : Subgroup ZHatMul) < Cardinal.aleph0
     rw [D.fieldImage_eq_map]
     have htop :
-        (baseField G).toSubgroup.map D.degree.toMonoidHom = ⊤ := by
+        (qY        G).toSubgroup.map D.degree.toMonoidHom = ⊤ := by
       rw [baseField_toSubgroup]
       exact Subgroup.map_top_of_surjective _ D.degree_surjective
     rw [← htop]
@@ -1036,7 +1036,7 @@ section
 namespace KummerTheory
 open CyclicCohomology
 noncomputable section
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 @[simp]
@@ -1044,7 +1044,7 @@ theorem mem_extensionSubgroup_iff
     {G : Type*} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (hLK : L.toSubgroup ≤ K.toSubgroup)
     (k : K.toSubgroup) :
-    k ∈ extensionSubgroup (G := G) K L hLK ↔ (k : G) ∈ L :=
+    k ∈ qD (G := G) K L hLK ↔ (k : G) ∈ L :=
   Iff.rfl
 end
 end KummerTheory
@@ -1055,10 +1055,10 @@ section
 namespace KummerTheory
 open CyclicCohomology
 noncomputable section
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
-def ambientFixedAddSubgroup (A : Rep ℤ G) (H : ClosedSubgroup G) :
+def qK (A : Rep ℤ G) (H : ClosedSubgroup G) :
     AddSubgroup A.V := by
   exact
     { carrier := {a | ∀ h : H.toSubgroup, A.ρ h.1 a = a}
@@ -1074,7 +1074,7 @@ def ambientFixedAddSubgroup (A : Rep ℤ G) (H : ClosedSubgroup G) :
 @[simp]
 theorem mem_ambientFixedAddSubgroup_iff
     (A : Rep ℤ G) (H : ClosedSubgroup G) (a : A.V) :
-    a ∈ ambientFixedAddSubgroup A H ↔
+    a ∈ qK A H ↔
       ∀ h : H.toSubgroup, A.ρ h.1 a = a :=
   Iff.rfl
 end
@@ -1088,18 +1088,18 @@ open KummerTheory
 open CyclicCohomology
 noncomputable section
 open scoped BigOperators
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 
-def relativeCosetAction
+def qc
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (a : ambientFixedAddSubgroup A L)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) : A.V :=
+    (a : qK A L)
+    (q : K.toSubgroup ⧸ qD K L hLK) : A.V :=
   Quotient.liftOn' q (fun k : K.toSubgroup => A.ρ k.1 a.1) (by
     intro x y hxy
-    have hmem : x⁻¹ * y ∈ extensionSubgroup K L hLK :=
+    have hmem : x⁻¹ * y ∈ qD K L hLK :=
       QuotientGroup.leftRel_apply.mp hxy
     let l : L.toSubgroup := ⟨(x⁻¹ * y).1, hmem⟩
     have hy : y = x * ⟨l.1, hLK l.2⟩ := by
@@ -1115,8 +1115,8 @@ def relativeCosetAction
 theorem relativeCosetAction_mk
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (a : ambientFixedAddSubgroup A L) (k : K.toSubgroup) :
-    relativeCosetAction A K L hLK a (QuotientGroup.mk k) = A.ρ k.1 a.1 :=
+    (a : qK A L) (k : K.toSubgroup) :
+    qc A K L hLK a (QuotientGroup.mk k) = A.ρ k.1 a.1 :=
   rfl
  
 def leftMulCosetEquiv {G : Type*} [Group G]
@@ -1131,22 +1131,22 @@ def leftMulCosetEquiv {G : Type*} [Group G]
     leftMulCosetEquiv H g (QuotientGroup.mk x) = QuotientGroup.mk (g * x) :=
   rfl
  
-def relativeNormValue
+def zn
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    [Finite (K.toSubgroup ⧸ extensionSubgroup K L hLK)]
-    (a : ambientFixedAddSubgroup A L) : A.V := by
-  letI := Fintype.ofFinite (K.toSubgroup ⧸ extensionSubgroup K L hLK)
-  exact ∑ q, relativeCosetAction A K L hLK a q
+    [Finite (K.toSubgroup ⧸ qD K L hLK)]
+    (a : qK                      A L) : A.V := by
+  letI := Fintype.ofFinite (K.toSubgroup ⧸ qD K L hLK)
+  exact ∑ q, qc A K L hLK a q
  
 theorem relativeCosetAction_add
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (a b : ambientFixedAddSubgroup A L)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) :
-    relativeCosetAction A K L hLK (a + b) q =
-      relativeCosetAction A K L hLK a q +
-        relativeCosetAction A K L hLK b q := by
+    (a b : qK A L)
+    (q : K.toSubgroup ⧸ qD K L hLK) :
+    qc A K L hLK (a + b) q =
+      qc A K L hLK a q +
+        qc                  A K L hLK b q := by
   refine Quotient.inductionOn' q ?_
   intro k
   simp only [relativeCosetAction_mk]
@@ -1156,8 +1156,8 @@ theorem relativeCosetAction_add
 theorem relativeCosetAction_zero
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) :
-    relativeCosetAction A K L hLK 0 q = 0 := by
+    (q : K.toSubgroup ⧸ qD K L hLK) :
+    qc                  A K L hLK 0 q = 0 := by
   refine Quotient.inductionOn' q ?_
   intro k
   simp only [relativeCosetAction_mk]
@@ -1166,15 +1166,15 @@ theorem relativeCosetAction_zero
 theorem relativeNormValue_fixed
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    [Finite (K.toSubgroup ⧸ extensionSubgroup K L hLK)]
-    (a : ambientFixedAddSubgroup A L) (k : K.toSubgroup) :
-    A.ρ k.1 (relativeNormValue A K L hLK a) =
-      relativeNormValue A K L hLK a := by
-  let := Fintype.ofFinite (K.toSubgroup ⧸ extensionSubgroup K L hLK)
-  have hterm : ∀ q : K.toSubgroup ⧸ extensionSubgroup K L hLK,
-      A.ρ k.1 (relativeCosetAction A K L hLK a q) =
-        relativeCosetAction A K L hLK a
-          (leftMulCosetEquiv (extensionSubgroup K L hLK) k q) := by
+    [Finite (K.toSubgroup ⧸ qD K L hLK)]
+    (a : qK A L) (k : K.toSubgroup) :
+    A.ρ k.1 (zn A K L hLK a) =
+      zn                A K L hLK a := by
+  let := Fintype.ofFinite (K.toSubgroup ⧸ qD K L hLK)
+  have hterm : ∀ q : K.toSubgroup ⧸ qD K L hLK,
+      A.ρ k.1 (qc A K L hLK a q) =
+        qc A K L hLK a
+          (leftMulCosetEquiv (qD                K L hLK) k q) := by
     intro q
     refine Quotient.inductionOn' q ?_
     intro x
@@ -1182,10 +1182,10 @@ theorem relativeNormValue_fixed
     change A.ρ k.1 (A.ρ x.1 a.1) = A.ρ (k.1 * x.1) a.1
     rw [map_mul]
     rfl
-  rw [relativeNormValue]
+  rw [zn]
   simp_rw [map_sum, hterm]
-  exact (leftMulCosetEquiv (extensionSubgroup K L hLK) k).sum_comp
-    (relativeCosetAction A K L hLK a)
+  exact (leftMulCosetEquiv (qD K L hLK) k).sum_comp
+    (qc A K L hLK a)
  
 
 
@@ -1194,18 +1194,18 @@ theorem relativeNormValue_fixed
 def relativeNorm
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    [Finite (K.toSubgroup ⧸ extensionSubgroup K L hLK)] :
-    ambientFixedAddSubgroup A L →+ ambientFixedAddSubgroup A K where
-  toFun a := ⟨relativeNormValue A K L hLK a,
+    [Finite (K.toSubgroup ⧸ qD K L hLK)] :
+    qK A L →+ qK A K where
+  toFun a := ⟨zn A K L hLK a,
     relativeNormValue_fixed A K L hLK a⟩
   map_zero' := by
     apply Subtype.ext
-    let := Fintype.ofFinite (K.toSubgroup ⧸ extensionSubgroup K L hLK)
-    simp [relativeNormValue]
+    let := Fintype.ofFinite (K.toSubgroup ⧸ qD K L hLK)
+    simp [zn]
   map_add' a b := by
     apply Subtype.ext
-    let := Fintype.ofFinite (K.toSubgroup ⧸ extensionSubgroup K L hLK)
-    simp only [AddSubgroup.coe_add, relativeNormValue]
+    let := Fintype.ofFinite (K.toSubgroup ⧸ qD K L hLK)
+    simp only [AddSubgroup.coe_add, zn]
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro q _
@@ -1221,14 +1221,14 @@ open KummerTheory
 open CyclicCohomology
 noncomputable section
 universe u
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 def normToBase (A : Rep ℤ G) (K : ClosedSubgroup G)
-    [Finite ((baseField G).toSubgroup ⧸
-      extensionSubgroup (baseField G) K (le_baseField K))] :
-    ambientFixedAddSubgroup A K →+
-      ambientFixedAddSubgroup A (baseField G) :=
-  relativeNorm A (baseField G) K (le_baseField K)
+    [Finite ((qY G).toSubgroup ⧸
+      qD (qY G) K (qj K))] :
+    qK A K →+
+      qK A (qY G) :=
+  relativeNorm A (qY G) K (qj K)
  
 def nsmulOnAddSubgroup (Z : AddSubgroup ZHat) (n : ℕ) : Z →+ Z where
   toFun z := ⟨n • z.1, Z.nsmul_mem z.2 n⟩
@@ -1252,7 +1252,7 @@ theorem mem_nsmulImage_iff (Z : AddSubgroup ZHat) (n : ℕ) (z : ZHat) :
  
 def valueGroupReduction (Z : AddSubgroup ZHat) (n : ℕ) (hn : 0 < n) :
     Z →+ ZMod n :=
-  (zHatReduction n hn).toAddMonoidHom.comp Z.subtype
+  (qT n hn).toAddMonoidHom.comp Z.subtype
  
 
 
@@ -1262,7 +1262,7 @@ def canonicalValueQuotientMap (Z : AddSubgroup ZHat)
     (n : ℕ) (hn : 0 < n) : (Z ⧸ nsmulWithin Z n) →+ ZMod n :=
   QuotientAddGroup.lift (nsmulWithin Z n) (valueGroupReduction Z n hn) (by
     rintro _ ⟨z, rfl⟩
-    change zHatReduction n hn (n • (z : ZHat)) = 0
+    change qT n hn (n • (z : ZHat)) = 0
     rw [map_nsmul]
     simp [nsmul_eq_mul])
  
@@ -1271,7 +1271,7 @@ def canonicalValueQuotientMap (Z : AddSubgroup ZHat)
 
 structure ValuationData (D : DegreeData G) (A : Rep ℤ G) where
    
-  toAddMonoidHom : ambientFixedAddSubgroup A (baseField G) →+ ZHat
+  toAddMonoidHom : qK A (qY G) →+ ZHat
    
   integers_mem : ∀ m : ℤ,
     (Int.castRingHom ZHat) m ∈
@@ -1432,7 +1432,7 @@ theorem idempotentPolynomial_derivative_eval_isUnit_of_quotient_idempotent
 
 
 
-theorem exists_idempotent_lift_of_surjective_henselianRing_ker
+theorem zV
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (hf : Function.Surjective f)
     [HenselianRing R (RingHom.ker f)]
@@ -1557,7 +1557,7 @@ theorem mem_map_algebraMap_pow_smul_top_iff
       (R := R) (S := S) I n (x := x))
  
 
-theorem smodEq_map_algebraMap_pow_smul_top_iff
+theorem zJ
     {S : Type*} [CommRing S] [Algebra R S] (I : Ideal R)
     {x y : S} (n : ℕ) :
     x ≡ y [SMOD ((I.map (algebraMap R S)) ^ n • ⊤ : Submodule S S)] ↔
@@ -1577,23 +1577,23 @@ theorem isPrecomplete_map_algebraMap_iff
           f m ≡ f n
             [SMOD ((I.map (algebraMap R S)) ^ m • ⊤ : Submodule S S)] := by
       intro m n hmn
-      exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) m).mpr (hf hmn)
+      exact (zJ (I := I) m).mpr (hf hmn)
     obtain ⟨L, hL⟩ := IsPrecomplete.prec h hfS
     refine ⟨L, fun n => ?_⟩
-    exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) n).mp (hL n)
+    exact (zJ (I := I) n).mp (hL n)
   · intro h
     refine ⟨fun f hf => ?_⟩
     have hfR :
         ∀ {m n : ℕ}, m ≤ n →
           f m ≡ f n [SMOD (I ^ m • ⊤ : Submodule R S)] := by
       intro m n hmn
-      exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) m).mp (hf hmn)
+      exact (zJ (I := I) m).mp (hf hmn)
     obtain ⟨L, hL⟩ := IsPrecomplete.prec h hfR
     refine ⟨L, fun n => ?_⟩
-    exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) n).mpr (hL n)
+    exact (zJ (I := I) n).mpr (hL n)
  
 
-theorem isAdicComplete_map_algebraMap_iff
+theorem zx
     {S : Type*} [CommRing S] [Algebra R S] (I : Ideal R) :
     IsAdicComplete (I.map (algebraMap R S)) S ↔ IsAdicComplete I S := by
   constructor
@@ -1882,7 +1882,7 @@ namespace ValuedExtension
 
 
 
-theorem primeSpectrum_subsingleton_of_isArtinianRing_of_idempotents_trivial
+theorem qz
     {A : Type u} [CommRing A] [IsArtinianRing A]
     (hidempotent : ∀ e : A, IsIdempotentElem e → e = 0 ∨ e = 1) :
     Subsingleton (PrimeSpectrum A) := by
@@ -1930,7 +1930,7 @@ theorem maximalIdeal_fiber_includeRight_surjective
 
 
 
-theorem maximalIdeal_fiber_includeRight_ker_eq_maximalIdeal_map
+theorem zU
     {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S]
     [Algebra R S] :
     RingHom.ker ((Algebra.TensorProduct.includeRight :
@@ -1972,16 +1972,16 @@ variable [Algebra K L] [FiniteDimensional K L]
 variable (base : CompleteDVF.{u, v} K) (target : CompleteDVF.{w, x} L)
 variable [base.valuation.HasExtension target.valuation]
  
-theorem base_valuationSubring_isFractionRing (base : CompleteDVF.{u, v} K) :
+theorem qe (base : CompleteDVF.{u, v} K) :
     IsFractionRing base.toDVF.valuationSubring K :=
   (Valuation.valuationSubring.integers (v := base.valuation)).isFractionRing
  
-theorem base_valuationSubring_isIntegrallyClosed
+theorem qr
     (base : CompleteDVF.{u, v} K) :
     IsIntegrallyClosed base.toDVF.valuationSubring := by
   exact inferInstanceAs (IsIntegrallyClosed base.valuation.valuationSubring)
  
-theorem base_valuationSubring_isNoetherianRing
+theorem qn
     (base : CompleteDVF.{u, v} K) :
     IsNoetherianRing base.toDVF.valuationSubring := by
   have : IsDiscreteValuationRing base.toDVF.valuationSubring :=
@@ -1998,21 +1998,21 @@ theorem moduleFinite_target_valuationSubring_of_isIntegralClosure
     [IsIntegralClosure target.toDVF.valuationSubring base.toDVF.valuationSubring L] :
     Module.Finite base.toDVF.valuationSubring target.toDVF.valuationSubring := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsIntegrallyClosed base.toDVF.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    qr (K := K) base
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    qn (K := K) base
   exact IsIntegralClosure.finite base.toDVF.valuationSubring K L target.toDVF.valuationSubring
  
 
-abbrev integralClosureIntegers (base : CompleteDVF.{u, v} K)
+abbrev qA (base : CompleteDVF.{u, v} K)
     (_target : CompleteDVF.{w, x} L) : Type _ :=
   integralClosure base.toDVF.valuationSubring L
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
  
 theorem integralClosure_isIntegral :
-    Algebra.IsIntegral base.toDVF.valuationSubring (integralClosureIntegers base target) := by
+    Algebra.IsIntegral base.toDVF.valuationSubring (qA                      base target) := by
   exact inferInstanceAs
     (Algebra.IsIntegral base.toDVF.valuationSubring
       (integralClosure base.toDVF.valuationSubring L))
@@ -2021,30 +2021,30 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_algebraMap_injective :
     Function.Injective
-      (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target)) := by
+      (algebraMap base.toDVF.valuationSubring (qA                      base target)) := by
   intro x y hxy
   apply Subtype.ext
   apply FaithfulSMul.algebraMap_injective K L
-  exact congrArg (fun z : (integralClosureIntegers base target) => (z : L)) hxy
+  exact congrArg (fun z : (qA base target) => (z : L)) hxy
 omit [base.valuation.HasExtension target.valuation] in
  
 theorem integralClosure_faithfulSMul :
-    FaithfulSMul base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+    FaithfulSMul base.toDVF.valuationSubring (qA base target) :=
   (faithfulSMul_iff_algebraMap_injective
-    base.toDVF.valuationSubring (integralClosureIntegers base target)).mpr
+    base.toDVF.valuationSubring (qA base target)).mpr
     (integralClosure_algebraMap_injective base target)
 omit [base.valuation.HasExtension target.valuation] in
  
 
 theorem moduleFinite_integralClosureIntegers
     [Algebra.IsSeparable K L] :
-    Module.Finite base.toDVF.valuationSubring (integralClosureIntegers base target) := by
+    Module.Finite base.toDVF.valuationSubring (qA                      base target) := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsIntegrallyClosed base.toDVF.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    qr (K := K) base
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    qn (K := K) base
   exact
     (show Module.Finite base.toDVF.valuationSubring
         (integralClosure base.toDVF.valuationSubring L) from
@@ -2055,8 +2055,8 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_quasiFinite
     [Algebra.IsSeparable K L] :
-    Algebra.QuasiFinite base.toDVF.valuationSubring (integralClosureIntegers base target) := by
-  let : Module.Finite base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+    Algebra.QuasiFinite base.toDVF.valuationSubring (qA                      base target) := by
+  let : Module.Finite base.toDVF.valuationSubring (qA base target) :=
     (moduleFinite_integralClosureIntegers base target)
   infer_instance
 omit [base.valuation.HasExtension target.valuation] in
@@ -2064,8 +2064,8 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_base_maximal_fiber_isArtinianRing
     [Algebra.IsSeparable K L] :
-    IsArtinianRing (base.maximalIdeal.Fiber (integralClosureIntegers base target)) := by
-  let : Algebra.QuasiFinite base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+    IsArtinianRing (base.maximalIdeal.Fiber (qA                      base target)) := by
+  let : Algebra.QuasiFinite base.toDVF.valuationSubring (qA base target) :=
     (integralClosure_quasiFinite base target)
   infer_instance
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
@@ -2075,15 +2075,15 @@ theorem integralClosure_base_maximal_fiber_includeRight_ker_eq_maximalIdeal_map
      :
     RingHom.ker
         ((Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) :
-          (integralClosureIntegers base target) →+*
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) =
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)) :
+          (qA base target) →+*
+            base.maximalIdeal.Fiber (qA base target)) =
       base.maximalIdeal.map
-        (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target)) := by
+        (algebraMap base.toDVF.valuationSubring (qA                      base target)) := by
   simpa using
-    (maximalIdeal_fiber_includeRight_ker_eq_maximalIdeal_map
-      (R := base.toDVF.valuationSubring) (S := (integralClosureIntegers base target)))
+    (zU
+      (R := base.toDVF.valuationSubring) (S := (qA base target)))
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
  
 
@@ -2092,10 +2092,10 @@ omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
 
 
 theorem integralClosure_idempotent_eq_zero_or_one
-    (e : (integralClosureIntegers base target))
+    (e : (qA base target))
     (he : IsIdempotentElem e) :
     e = 0 ∨ e = 1 := by
-  let : IsDomain (integralClosureIntegers base target) := by
+  let : IsDomain (qA                      base target) := by
     exact inferInstanceAs
       (IsDomain (integralClosure base.toDVF.valuationSubring L))
   exact IsIdempotentElem.iff_eq_zero_or_one.mp he
@@ -2109,17 +2109,17 @@ omit [base.valuation.HasExtension target.valuation] in
 theorem integralClosure_base_maximal_fiber_subsingleton_of_idempotents_lift
     [Algebra.IsSeparable K L]
     (hlift :
-      ∀ e : base.maximalIdeal.Fiber (integralClosureIntegers base target),
+      ∀ e : base.maximalIdeal.Fiber (qA base target),
         IsIdempotentElem e →
-          ∃ b : (integralClosureIntegers base target),
+          ∃ b : (qA base target),
             IsIdempotentElem b ∧
               Algebra.TensorProduct.includeRight b = e) :
     Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target))) := by
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA                      base target))) := by
   let : IsArtinianRing
-      (base.maximalIdeal.Fiber (integralClosureIntegers base target)) :=
+      (base.maximalIdeal.Fiber (qA base target)) :=
     (integralClosure_base_maximal_fiber_isArtinianRing base target)
-  refine primeSpectrum_subsingleton_of_isArtinianRing_of_idempotents_trivial ?_
+  refine qz ?_
   intro e he
   rcases hlift e he with ⟨b, hbidem, hbmap⟩
   rcases (integralClosure_idempotent_eq_zero_or_one base target) b hbidem with rfl | rfl
@@ -2129,8 +2129,8 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_idempotents_lift
   · right
     rw [← hbmap]
     exact (Algebra.TensorProduct.includeRight :
-      (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-        base.maximalIdeal.Fiber (integralClosureIntegers base target)).map_one
+      (qA base target) →ₐ[base.toDVF.valuationSubring]
+        base.maximalIdeal.Fiber (qA base target)).map_one
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
  
 
@@ -2144,29 +2144,29 @@ integralClosure_base_maximal_fiber_idempotents_lift_of_includeRight_surjective_h
     (hsurj :
       Function.Surjective
         (Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)))
-    [HenselianRing (integralClosureIntegers base target)
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)))
+    [HenselianRing (qA base target)
       (RingHom.ker
         ((Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) :
-          (integralClosureIntegers base target) →+*
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
-    ∀ e : base.maximalIdeal.Fiber (integralClosureIntegers base target),
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)) :
+          (qA base target) →+*
+            base.maximalIdeal.Fiber (qA base target)))] :
+    ∀ e : base.maximalIdeal.Fiber (qA base target),
       IsIdempotentElem e →
-        ∃ b : (integralClosureIntegers base target),
+        ∃ b : (qA base target),
           IsIdempotentElem b ∧
             Algebra.TensorProduct.includeRight b = e := by
   intro e he
-  let φ : (integralClosureIntegers base target) →+*
-      base.maximalIdeal.Fiber (integralClosureIntegers base target) :=
+  let φ : (qA base target) →+*
+      base.maximalIdeal.Fiber (qA base target) :=
     (Algebra.TensorProduct.includeRight :
-      (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-        base.maximalIdeal.Fiber (integralClosureIntegers base target))
+      (qA base target) →ₐ[base.toDVF.valuationSubring]
+        base.maximalIdeal.Fiber (qA base target))
   have hsurjφ : Function.Surjective φ := by
     simpa [φ] using hsurj
-  rcases exists_idempotent_lift_of_surjective_henselianRing_ker
+  rcases zV
       φ hsurjφ e he with
     ⟨b, hbidem, hbmap⟩
   exact ⟨b, hbidem, by simpa [φ] using hbmap⟩
@@ -2177,16 +2177,16 @@ omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
 
 
 theorem integralClosure_base_maximal_fiber_idempotents_lift_of_includeRight_henselianRing_ker
-    [HenselianRing (integralClosureIntegers base target)
+    [HenselianRing (qA base target)
       (RingHom.ker
         ((Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) :
-          (integralClosureIntegers base target) →+*
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
-    ∀ e : base.maximalIdeal.Fiber (integralClosureIntegers base target),
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)) :
+          (qA base target) →+*
+            base.maximalIdeal.Fiber (qA base target)))] :
+    ∀ e : base.maximalIdeal.Fiber (qA base target),
       IsIdempotentElem e →
-        ∃ b : (integralClosureIntegers base target),
+        ∃ b : (qA base target),
           IsIdempotentElem b ∧
             Algebra.TensorProduct.includeRight b = e := by
   refine (
@@ -2194,21 +2194,21 @@ integralClosure_base_maximal_fiber_idempotents_lift_of_includeRight_surjective_h
     base target) ?_
   simpa using
     (maximalIdeal_fiber_includeRight_surjective
-      (R := base.toDVF.valuationSubring) (S := (integralClosureIntegers base target)))
+      (R := base.toDVF.valuationSubring) (S := (qA base target)))
 omit [base.valuation.HasExtension target.valuation] in
  
 
 theorem integralClosure_base_maximal_fiber_subsingleton_of_includeRight_henselianRing_ker
     [Algebra.IsSeparable K L]
-    [HenselianRing (integralClosureIntegers base target)
+    [HenselianRing (qA base target)
       (RingHom.ker
         ((Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) :
-          (integralClosureIntegers base target) →+*
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)) :
+          (qA base target) →+*
+            base.maximalIdeal.Fiber (qA base target)))] :
     Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target))) := by
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA                      base target))) := by
   refine
     (integralClosure_base_maximal_fiber_subsingleton_of_idempotents_lift base target) ?_
   exact
@@ -2219,18 +2219,18 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_base_maximal_fiber_subsingleton_of_henselianRing_maximalIdeal_map
     [Algebra.IsSeparable K L]
-    [HenselianRing (integralClosureIntegers base target)
+    [HenselianRing (qA base target)
       (base.maximalIdeal.map
-        (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target)))] :
+        (algebraMap base.toDVF.valuationSubring (qA base target)))] :
     Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target))) := by
-  let : HenselianRing (integralClosureIntegers base target)
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA                      base target))) := by
+  let : HenselianRing (qA base target)
       (RingHom.ker
         ((Algebra.TensorProduct.includeRight :
-          (integralClosureIntegers base target) →ₐ[base.toDVF.valuationSubring]
-            base.maximalIdeal.Fiber (integralClosureIntegers base target)) :
-          (integralClosureIntegers base target) →+*
-            base.maximalIdeal.Fiber (integralClosureIntegers base target))) := by
+          (qA base target) →ₐ[base.toDVF.valuationSubring]
+            base.maximalIdeal.Fiber (qA base target)) :
+          (qA base target) →+*
+            base.maximalIdeal.Fiber (qA                      base target))) := by
     rw [(integralClosure_base_maximal_fiber_includeRight_ker_eq_maximalIdeal_map base target)]
     infer_instance
   exact
@@ -2243,25 +2243,25 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_base_maximal_map_henselianRing
     [Algebra.IsSeparable K L] :
-    HenselianRing (integralClosureIntegers base target)
+    HenselianRing (qA base target)
       (base.maximalIdeal.map
-        (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))) := by
+        (algebraMap base.toDVF.valuationSubring (qA                      base target))) := by
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
-  let : Module.Finite base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+    qn (K := K) base
+  let : Module.Finite base.toDVF.valuationSubring (qA base target) :=
     (moduleFinite_integralClosureIntegers base target)
   have : IsAdicComplete base.maximalIdeal base.toDVF.valuationSubring :=
     base.isAdicComplete
-  have hcomplete : IsAdicComplete base.maximalIdeal (integralClosureIntegers base target) :=
+  have hcomplete : IsAdicComplete base.maximalIdeal (qA base target) :=
     ValuationTheory.DiscreteValuationField.isAdicComplete_of_moduleFinite
       (I := base.maximalIdeal)
   have hmapComplete :
       IsAdicComplete
         (base.maximalIdeal.map
-          (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target)))
-        (integralClosureIntegers base target) :=
-    (isAdicComplete_map_algebraMap_iff
-      (I := base.maximalIdeal) (S := (integralClosureIntegers base target))).mpr hcomplete
+          (algebraMap base.toDVF.valuationSubring (qA base target)))
+        (qA base target) :=
+    (zx
+      (I := base.maximalIdeal) (S := (qA base target))).mpr hcomplete
   have := hmapComplete
   infer_instance
 omit [base.valuation.HasExtension target.valuation] in
@@ -2269,13 +2269,13 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_primesOver_base_maximal_nonempty
      :
-    Nonempty (Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target)) := by
-  let : Algebra.IsIntegral base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+    Nonempty (Ideal.primesOver base.maximalIdeal (qA                      base target)) := by
+  let : Algebra.IsIntegral base.toDVF.valuationSubring (qA base target) :=
     (integralClosure_isIntegral base target)
-  let : FaithfulSMul base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+  let : FaithfulSMul base.toDVF.valuationSubring (qA base target) :=
     (integralClosure_faithfulSMul base target)
   rcases Ideal.exists_maximal_ideal_liesOver_of_isIntegral
-      (S := (integralClosureIntegers base target)) base.maximalIdeal with
+      (S := (qA base target)) base.maximalIdeal with
     ⟨P, hPmax, hPover⟩
   exact ⟨⟨P, hPmax.isPrime, hPover⟩⟩
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
@@ -2283,13 +2283,13 @@ omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_primesOver_base_maximal_subsingleton_of_fiber_subsingleton
     [Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA base target)))] :
     Subsingleton
-      (Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target)) := by
+      (Ideal.primesOver base.maximalIdeal (qA                      base target)) := by
   constructor
   intro P Q
   let e := PrimeSpectrum.primesOverOrderIsoFiber
-    base.toDVF.valuationSubring (integralClosureIntegers base target) base.maximalIdeal
+    base.toDVF.valuationSubring (qA base target) base.maximalIdeal
   exact e.injective (Subsingleton.elim (e P) (e Q))
 omit [base.valuation.HasExtension target.valuation] in
  
@@ -2297,11 +2297,11 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_primesOver_base_maximal_eq_singleton_of_fiber_subsingleton
     [Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
-    ∃ P : Ideal (integralClosureIntegers base target),
-      Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target) = {P} := by
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA base target)))] :
+    ∃ P : Ideal (qA base target),
+      Ideal.primesOver base.maximalIdeal (qA                      base target) = {P} := by
   let : Subsingleton
-      (Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target)) :=
+      (Ideal.primesOver base.maximalIdeal (qA base target)) :=
     (integralClosure_primesOver_base_maximal_subsingleton_of_fiber_subsingleton base target)
   rcases (integralClosure_primesOver_base_maximal_nonempty base target) with ⟨P⟩
   refine ⟨P, Set.eq_singleton_iff_unique_mem.mpr ⟨P.2, ?_⟩⟩
@@ -2309,14 +2309,14 @@ theorem integralClosure_primesOver_base_maximal_eq_singleton_of_fiber_subsinglet
   exact congrArg Subtype.val
     (Subsingleton.elim
       (⟨Q, hQ⟩ :
-        Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target)) P)
+        Ideal.primesOver base.maximalIdeal (qA base target)) P)
 omit [base.valuation.HasExtension target.valuation] in
  
 
 theorem integralClosure_isFractionRing :
-    IsFractionRing (integralClosureIntegers base target) L := by
+    IsFractionRing (qA                      base target) L := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   exact
     (show IsFractionRing (integralClosure base.toDVF.valuationSubring L) L from
       integralClosure.isFractionRing_of_finite_extension K L)
@@ -2328,15 +2328,15 @@ omit [base.valuation.HasExtension target.valuation] in
 
 
 theorem integralClosure_mem_or_inv_of_integralClosure_valuationRing
-    [ValuationRing (integralClosureIntegers base target)] :
+    [ValuationRing (qA base target)] :
     ∀ z : L,
       z ∈ (integralClosure base.toDVF.valuationSubring L).toSubring ∨
         z⁻¹ ∈ (integralClosure base.toDVF.valuationSubring L).toSubring := by
-  let : IsFractionRing (integralClosureIntegers base target) L :=
+  let : IsFractionRing (qA base target) L :=
     (integralClosure_isFractionRing base target)
   intro z
   rcases ValuationRing.isInteger_or_isInteger
-      (R := (integralClosureIntegers base target)) (K := L) z with hz | hz
+      (R := (qA base target)) (K := L) z with hz | hz
   · left
     rcases hz with ⟨y, hy⟩
     rw [← hy]
@@ -2350,7 +2350,7 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_isDedekindDomain
     [IsFractionRing base.toDVF.valuationSubring K] [Algebra.IsSeparable K L] :
-    IsDedekindDomain (integralClosureIntegers base target) := by
+    IsDedekindDomain (qA                      base target) := by
   exact
     (show IsDedekindDomain (integralClosure base.toDVF.valuationSubring L) from
       integralClosure.isDedekindDomain base.toDVF.valuationSubring K L)
@@ -2363,45 +2363,45 @@ omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
 
 
 theorem integralClosure_isLocalRing_of_primesOver_base_maximal_eq_singleton
-    (P : Ideal (integralClosureIntegers base target))
+    (P : Ideal (qA base target))
     (hP :
-      Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target) = {P}) :
-    IsLocalRing (integralClosureIntegers base target) := by
-  let : Algebra.IsIntegral base.toDVF.valuationSubring (integralClosureIntegers base target) :=
+      Ideal.primesOver base.maximalIdeal (qA base target) = {P}) :
+    IsLocalRing (qA                      base target) := by
+  let : Algebra.IsIntegral base.toDVF.valuationSubring (qA base target) :=
     (integralClosure_isIntegral base target)
-  have hPmem : P ∈ Ideal.primesOver base.maximalIdeal (integralClosureIntegers base target) := by
+  have hPmem : P ∈ Ideal.primesOver base.maximalIdeal (qA                      base target) := by
     rw [hP]
     exact Set.mem_singleton P
-  let : Nonempty (MaximalSpectrum (integralClosureIntegers base target)) :=
+  let : Nonempty (MaximalSpectrum (qA base target)) :=
     ⟨⟨P, Ideal.isMaximal_of_mem_primesOver hPmem⟩⟩
   have hsub :
-      Subsingleton (MaximalSpectrum (integralClosureIntegers base target)) := by
+      Subsingleton (MaximalSpectrum (qA                      base target)) := by
     constructor
     intro M N
     apply MaximalSpectrum.ext
     have hMcomap :
         (M.asIdeal.comap
-            (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))) =
+            (algebraMap base.toDVF.valuationSubring (qA base target))) =
           base.maximalIdeal :=
       IsLocalRing.eq_maximalIdeal
         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
           (R := base.toDVF.valuationSubring)
-          (S := (integralClosureIntegers base target)) M.asIdeal)
+          (S := (qA base target)) M.asIdeal)
     have hNcomap :
         (N.asIdeal.comap
-            (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))) =
+            (algebraMap base.toDVF.valuationSubring (qA base target))) =
           base.maximalIdeal :=
       IsLocalRing.eq_maximalIdeal
         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
           (R := base.toDVF.valuationSubring)
-          (S := (integralClosureIntegers base target)) N.asIdeal)
+          (S := (qA base target)) N.asIdeal)
     have hMmem :
         M.asIdeal ∈ Ideal.primesOver base.maximalIdeal
-          (integralClosureIntegers base target) :=
+          (qA base target) :=
       ⟨M.isMaximal.isPrime, ⟨hMcomap.symm⟩⟩
     have hNmem :
         N.asIdeal ∈ Ideal.primesOver base.maximalIdeal
-          (integralClosureIntegers base target) :=
+          (qA base target) :=
       ⟨N.isMaximal.isPrime, ⟨hNcomap.symm⟩⟩
     have hMeq : M.asIdeal = P := by
       simpa [hP] using hMmem
@@ -2414,8 +2414,8 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_isLocalRing_of_base_maximal_fiber_subsingleton
     [Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
-    IsLocalRing (integralClosureIntegers base target) := by
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA base target)))] :
+    IsLocalRing (qA                      base target) := by
   rcases
       (integralClosure_primesOver_base_maximal_eq_singleton_of_fiber_subsingleton
         base target) with
@@ -2431,33 +2431,33 @@ omit [base.valuation.HasExtension target.valuation] in
 
 theorem integralClosure_valuationRing_of_isLocalRing
     [Algebra.IsSeparable K L]
-    [IsLocalRing (integralClosureIntegers base target)] :
-    ValuationRing (integralClosureIntegers base target) := by
+    [IsLocalRing (qA base target)] :
+    ValuationRing (qA                      base target) := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsIntegrallyClosed base.toDVF.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    qr (K := K) base
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
-  let : IsDomain (integralClosureIntegers base target) := by
+    qn (K := K) base
+  let : IsDomain (qA                      base target) := by
     exact inferInstanceAs
       (IsDomain (integralClosure base.toDVF.valuationSubring L))
-  let : IsDedekindDomain (integralClosureIntegers base target) :=
+  let : IsDedekindDomain (qA base target) :=
     (integralClosure_isDedekindDomain base target)
   exact
     ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
-      (integralClosureIntegers base target)).out 2 1).mp
-      (show IsDedekindDomain (integralClosureIntegers base target) from inferInstance)
+      (qA base target)).out 2 1).mp
+      (show IsDedekindDomain (qA base target) from inferInstance)
 omit [base.valuation.HasExtension target.valuation] in
  
 
 theorem integralClosure_mem_or_inv_of_isLocalRing
     [Algebra.IsSeparable K L]
-    [IsLocalRing (integralClosureIntegers base target)] :
+    [IsLocalRing (qA base target)] :
     ∀ z : L,
       z ∈ (integralClosure base.toDVF.valuationSubring L).toSubring ∨
         z⁻¹ ∈ (integralClosure base.toDVF.valuationSubring L).toSubring := by
-  let : ValuationRing (integralClosureIntegers base target) :=
+  let : ValuationRing (qA base target) :=
     (integralClosure_valuationRing_of_isLocalRing base target)
   exact (integralClosure_mem_or_inv_of_integralClosure_valuationRing base target)
 end ValuedExtension
@@ -2633,7 +2633,7 @@ theorem valuationSubring_pullback_of_hasExtension_valuation
  
 
 
-theorem integralClosure_mem_valuationSubring_of_hasExtension
+theorem zc
     {ΓL : Type x} [LinearOrderedCommGroupWithZero ΓL]
     (vK : _root_.Valuation K ΓK) (vL : _root_.Valuation L ΓL)
     [vK.HasExtension vL] (z : integralClosure vK.valuationSubring L) :
@@ -2652,7 +2652,7 @@ theorem integralClosure_mem_valuationSubring_of_hasExtension
 
 
 
-theorem algebraMap_mem_integralClosure_valuationSubring_iff
+theorem ze
     (vK : _root_.Valuation K ΓK) (a : K) :
     algebraMap K L a ∈ (integralClosure vK.valuationSubring L).toSubring ↔
       a ∈ vK.valuationSubring := by
@@ -2705,7 +2705,7 @@ def integralClosureValuationSubringOfMemOrInv
   ValuationSubring.mem_ofSubring _ _ z
  
 
-theorem integralClosureValuationSubringOfMemOrInv_pullback
+theorem zf
     (vK : _root_.Valuation K ΓK)
     (hval :
       ∀ z : L,
@@ -2716,11 +2716,11 @@ theorem integralClosureValuationSubringOfMemOrInv_pullback
         integralClosureValuationSubringOfMemOrInv (L := L) vK hval ↔
       a ∈ vK.valuationSubring := by
   rw [mem_integralClosureValuationSubringOfMemOrInv]
-  exact algebraMap_mem_integralClosure_valuationSubring_iff (L := L) vK a
+  exact ze (L := L) vK a
  
 
 
-theorem integralClosureValuationSubringOfMemOrInv_hasExtension
+theorem qw
     (vK : _root_.Valuation K ΓK)
     (hval :
       ∀ z : L,
@@ -2730,7 +2730,7 @@ theorem integralClosureValuationSubringOfMemOrInv_hasExtension
       (integralClosureValuationSubringOfMemOrInv (L := L) vK hval).valuation := by
   exact hasExtension_valuation_of_valuationSubring_pullback vK
     (integralClosureValuationSubringOfMemOrInv (L := L) vK hval)
-    (integralClosureValuationSubringOfMemOrInv_pullback (L := L) vK hval)
+    (zf (L := L) vK hval)
  
 
 
@@ -2747,11 +2747,11 @@ theorem integralClosureValuationSubringOfMemOrInv_isIntegralClosure
           z⁻¹ ∈ (integralClosure vK.valuationSubring L).toSubring) :
     let B := integralClosureValuationSubringOfMemOrInv (L := L) vK hval
     letI : vK.HasExtension B.valuation :=
-      integralClosureValuationSubringOfMemOrInv_hasExtension (L := L) vK hval
+      qw (L := L) vK hval
     IsIntegralClosure B vK.valuationSubring L := by
   let B := integralClosureValuationSubringOfMemOrInv (L := L) vK hval
   let : vK.HasExtension B.valuation :=
-    integralClosureValuationSubringOfMemOrInv_hasExtension (L := L) vK hval
+    qw (L := L) vK hval
   change IsIntegralClosure B vK.valuationSubring L
   refine
     { algebraMap_injective := Subtype.coe_injective
@@ -2786,7 +2786,7 @@ theorem integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExte
     exact
       (mem_integralClosureValuationSubringOfMemOrInv
         (L := L) vK hval z).1 hz
-  exact integralClosure_mem_valuationSubring_of_hasExtension
+  exact zc
     (L := L) vK vL ⟨z, hz_integral⟩
  
 
@@ -2834,7 +2834,7 @@ def integralClosureToValuationSubringOfHasExtension
     integralClosure vK.valuationSubring L →+* vL.valuationSubring where
   toFun z :=
     ⟨(z : L),
-      integralClosure_mem_valuationSubring_of_hasExtension
+      zc
         (L := L) vK vL z⟩
   map_zero' := by ext; simp
   map_one' := by ext; simp
@@ -2969,7 +2969,7 @@ variable [base.valuation.HasExtension target.valuation]
 
 
 
-def integralClosureValuationSubringIntegerMapOfMemOrInv
+def qN
     (base : CompleteDVF.{u, v} K)
     (hval :
       ∀ z : L,
@@ -2980,7 +2980,7 @@ def integralClosureValuationSubringIntegerMapOfMemOrInv
         (L := L) base.valuation hval where
   toFun a :=
     ⟨algebraMap K L (a : K),
-      (integralClosureValuationSubringOfMemOrInv_pullback
+      (zf
         (L := L) base.valuation hval (a : K)).2 a.2⟩
   map_zero' := by ext; simp
   map_one' := by ext; simp
@@ -2998,7 +2998,7 @@ theorem integralClosureValuationSubringIntegerMapOfMemOrInv_injective
         z ∈ (integralClosure base.valuationSubring L).toSubring ∨
           z⁻¹ ∈ (integralClosure base.valuationSubring L).toSubring) :
     Function.Injective
-      (integralClosureValuationSubringIntegerMapOfMemOrInv
+      (qN
         (K := K) (L := L) base hval) := by
   intro a b hab
   apply Subtype.ext
@@ -3019,7 +3019,7 @@ omit [FiniteDimensional K L] in
 
 
 
-theorem idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+theorem qv
     {ΓL : Type x} [LinearOrderedCommGroupWithZero ΓL]
     (base : CompleteDVF.{u, v} K) (vL : _root_.Valuation L ΓL)
     [base.valuation.HasExtension vL]
@@ -3034,7 +3034,7 @@ theorem idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdea
       integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExtension
         (L := L) base.valuation vL hval
     (ValuationSubring.idealOfLE B vL.valuationSubring hvL_le).comap
-        (integralClosureValuationSubringIntegerMapOfMemOrInv
+        (qN
           (K := K) (L := L) base hval) =
       base.maximalIdeal := by
   let B :=
@@ -3044,7 +3044,7 @@ theorem idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdea
     integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExtension
       (L := L) base.valuation vL hval
   let i : base.valuationSubring →+* B :=
-    integralClosureValuationSubringIntegerMapOfMemOrInv
+    qN
       (K := K) (L := L) base hval
   apply Ideal.ext
   intro a
@@ -3088,7 +3088,7 @@ theorem prime_eq_maximalIdeal_of_comap_integralClosureValuationSubringIntegerMap
     (hP : P.IsPrime)
     (hcomap :
       P.comap
-          (integralClosureValuationSubringIntegerMapOfMemOrInv
+          (qN
             (K := K) (L := L) base hval) =
         base.maximalIdeal) :
     P =
@@ -3099,13 +3099,13 @@ theorem prime_eq_maximalIdeal_of_comap_integralClosureValuationSubringIntegerMap
     integralClosureValuationSubringOfMemOrInv
       (L := L) base.valuation hval
   let i : base.valuationSubring →+* B :=
-    integralClosureValuationSubringIntegerMapOfMemOrInv
+    qN
       (K := K) (L := L) base hval
   let : base.valuation.HasExtension B.valuation :=
-    integralClosureValuationSubringOfMemOrInv_hasExtension
+    qw
       (L := L) base.valuation hval
   let : IsFractionRing base.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsDiscreteValuationRing base.valuationSubring :=
     base.valuationSubring_isDiscreteValuationRing
   let : IsDedekindDomain base.valuationSubring := inferInstance
@@ -3198,7 +3198,7 @@ variable [Algebra K L] [FiniteDimensional K L]
 variable (base : CompleteDVF.{u, v} K) (target : CompleteDVF.{w, x} L)
 variable [base.valuation.HasExtension target.valuation]
  
-def HasUniqueValuationExtension (base : CompleteDVF.{u, v} K)
+def qZ (base : CompleteDVF.{u, v} K)
     (target : CompleteDVF.{w, x} L) : Prop :=
   ∀ {Gamma' : Type y} [LinearOrderedCommGroupWithZero Gamma']
     (v' : _root_.Valuation L Gamma') [base.valuation.HasExtension v'],
@@ -3242,7 +3242,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_forall_cent
             IsLocalRing.maximalIdeal
               (ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
                 (L := L) base.valuation hval)) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qZ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let B :=
     ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
       (L := L) base.valuation hval
@@ -3285,21 +3285,21 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
         ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
           (L := L) base.valuation hval
       let i : base.valuationSubring →+* B :=
-        integralClosureValuationSubringIntegerMapOfMemOrInv
+        qN
           (K := K) (L := L) base hval
       ∀ P : Ideal B, P.IsPrime → P.comap i = base.maximalIdeal →
         P = IsLocalRing.maximalIdeal B) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qZ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let B :=
     ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
       (L := L) base.valuation hval
   let i : base.valuationSubring →+* B :=
-    integralClosureValuationSubringIntegerMapOfMemOrInv
+    qN
       (K := K) (L := L) base hval
   refine
     (hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_forall_center_eq_maximalIdeal
       (K := K) (L := L) (base := base) (target := target)  hval ?_ ?_ :
-        HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target))
+        qZ.{u, v, w, x, y} (base := base) (target := target))
   · let htarget_le : B ≤ target.valuation.valuationSubring :=
       ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExtension
         (L := L) base.valuation target.valuation hval
@@ -3308,7 +3308,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
       (by infer_instance)
       (by
         simpa [B, htarget_le, i] using
-          idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+          qv
             (K := K) (L := L) base target.valuation hval)
   · intro Gamma' _ v' hExt
     let : base.valuation.HasExtension v' := hExt
@@ -3320,7 +3320,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
       (by infer_instance)
       (by
         simpa [B, hv_le, i] using
-          idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+          qv
             (K := K) (L := L) base v' hval)
  
 
@@ -3336,7 +3336,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv
       ∀ z : L,
         z ∈ (integralClosure base.valuationSubring L).toSubring ∨
           z⁻¹ ∈ (integralClosure base.valuationSubring L).toSubring) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) :=
+    qZ.{u, v, w, x, y} (base := base) (target := target) :=
   (hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_primes_over_base_maximal base target)
     hval
     (by
@@ -3344,7 +3344,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv
         ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
           (L := L) base.valuation hval
       let i : base.valuationSubring →+* B :=
-        integralClosureValuationSubringIntegerMapOfMemOrInv
+        qN
           (K := K) (L := L) base hval
       change ∀ P : Ideal B, P.IsPrime → P.comap i = base.maximalIdeal →
         P = IsLocalRing.maximalIdeal B
@@ -3361,8 +3361,8 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv
 theorem hasUniqueValuationExtension_of_integralClosure_isLocalRing
 
     [Algebra.IsSeparable K L]
-    [IsLocalRing (integralClosureIntegers base target)] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) :=
+    [IsLocalRing (qA base target)] :
+    qZ.{u, v, w, x, y} (base := base) (target := target) :=
   (hasUniqueValuationExtension_of_integralClosure_mem_or_inv base target)
     (integralClosure_mem_or_inv_of_isLocalRing base target)
  
@@ -3376,14 +3376,14 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_fiber_subsin
 
     [Algebra.IsSeparable K L]
     [Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target)))] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
-  let : IsLocalRing (integralClosureIntegers base target) :=
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA base target)))] :
+    qZ.{u, v, w, x, y}                          (base := base) (target := target) := by
+  let : IsLocalRing (qA base target) :=
     (integralClosure_isLocalRing_of_base_maximal_fiber_subsingleton base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_isLocalRing
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qZ.{u, v, w, x, y}
           (base := base) (target := target))
  
 
@@ -3394,17 +3394,17 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_fiber_subsin
 theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselianRing
 
     [Algebra.IsSeparable K L]
-    [HenselianRing (integralClosureIntegers base target)
+    [HenselianRing (qA base target)
       (base.maximalIdeal.map
-        (algebraMap base.valuationSubring (integralClosureIntegers base target)))] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+        (algebraMap base.valuationSubring (qA base target)))] :
+    qZ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let : Subsingleton
-      (PrimeSpectrum (base.maximalIdeal.Fiber (integralClosureIntegers base target))) :=
+      (PrimeSpectrum (base.maximalIdeal.Fiber (qA base target))) :=
     (integralClosure_base_maximal_fiber_subsingleton_of_henselianRing_maximalIdeal_map base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_base_maximal_fiber_subsingleton
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qZ.{u, v, w, x, y}
           (base := base) (target := target))
  
 
@@ -3416,21 +3416,21 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselia
 theorem hasUniqueValuationExtension_of_finite_separable
 
     [Algebra.IsSeparable K L] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
-  let : HenselianRing (integralClosureIntegers base target)
+    qZ.{u, v, w, x, y}                          (base := base) (target := target) := by
+  let : HenselianRing (qA base target)
       (base.maximalIdeal.map
-        (algebraMap base.valuationSubring (integralClosureIntegers base target))) :=
+        (algebraMap base.valuationSubring (qA base target))) :=
     (integralClosure_base_maximal_map_henselianRing base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselianRing
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qZ.{u, v, w, x, y}
           (base := base) (target := target))
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
  
 
 theorem target_valuationSubring_eq_of_hasUniqueValuationExtension
-    (huniq : HasUniqueValuationExtension.{u, v, w, x, w}
+    (huniq : qZ.{u, v, w, x, w}
       (base := base) (target := target))
     (B : ValuationSubring L) [base.valuation.HasExtension B.valuation] :
     target.valuation.valuationSubring = B := by
@@ -3451,7 +3451,7 @@ theorem target_valuationSubring_eq_of_finite_separable
   exact target_valuationSubring_eq_of_hasUniqueValuationExtension
     (K := K) (L := L) (base := base) (target := target)
     ((hasUniqueValuationExtension_of_finite_separable base target) :
-      HasUniqueValuationExtension.{u, v, w, x, w}
+      qZ.{u, v, w, x, w}
         (base := base) (target := target)) B
 end ValuedExtension
 end DiscreteValuationField
@@ -3495,14 +3495,14 @@ namespace ValuationSubring
 variable (K : Type u) {L : Type v} [Field K] [Field L] [Algebra K L]
  
 
-abbrev decompositionGroup (A : _root_.ValuationSubring L) :
+abbrev qH (A : _root_.ValuationSubring L) :
     Subgroup (L ≃ₐ[K] L) :=
   A.decompositionSubgroup K
  
 
-abbrev decompositionField (A : _root_.ValuationSubring L) :
+abbrev zM (A : _root_.ValuationSubring L) :
     IntermediateField K L :=
-  IntermediateField.fixedField (decompositionGroup K A)
+  IntermediateField.fixedField (qH K A)
 section IntermediateFieldFunctoriality
 variable {M : Type*} [Field M] [Algebra K M] [Algebra M L]
   [IsScalarTower K M L]
@@ -3521,12 +3521,12 @@ universe u v w
 variable (K : Type u) (L : Type v)
 variable [Field K] [Field L] [Algebra K L]
  
-def normUnits : Lˣ →* Kˣ :=
+def zD : Lˣ →* Kˣ :=
   Units.map (Algebra.norm K)
  
 @[simp]
 theorem normUnits_apply_coe (x : Lˣ) :
-    ((normUnits K L x : Kˣ) : K) = Algebra.norm K (x : L) :=
+    ((zD K L x : Kˣ) : K) = Algebra.norm K (x : L) :=
   rfl
 end
 end LocalFieldTheory
@@ -3721,16 +3721,16 @@ theorem v_zpow (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
         (-(((n + 1 : Nat) : Int))) * v K (Additive.ofMul x)
       ring
  
-def integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K] : ((ValuativeRel.valuation (K)).integer)ˣ →* Kˣ :=
+def qW (K : Type u) [Field K] [ValuativeRel K] : ((ValuativeRel.valuation (K)).integer)ˣ →* Kˣ :=
   Units.map (algebraMap ((ValuativeRel.valuation (K)).integer) K).toMonoidHom
  
 @[simp]
 theorem v_integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] (x : ((ValuativeRel.valuation (K)).integer)ˣ) :
-    v K (Additive.ofMul (integerUnitsToFieldUnits K x)) = 0 := by
+    v K (Additive.ofMul (qW                       K x)) = 0 := by
   have hxv :
-      ValuativeRel.valuation K ((integerUnitsToFieldUnits K x : Kˣ) : K) = 1 := by
-    simpa [integerUnitsToFieldUnits] using
+      ValuativeRel.valuation K ((qW                       K x : Kˣ) : K) = 1 := by
+    simpa [qW] using
       (Valuation.Integers.valuation_unit
         (Valuation.integer.integers (ValuativeRel.valuation K)) x)
   rw [v_apply]
@@ -3738,7 +3738,7 @@ theorem v_integerUnitsToFieldUnits (K : Type u) [Field K] [ValuativeRel K]
   change
     (_root_.IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K)
         (ValuativeRel.valuation K
-          ((integerUnitsToFieldUnits K x : Kˣ) : K)) =
+          ((qW K x : Kˣ) : K)) =
       ((Multiplicative.ofAdd (0 : Int) : Multiplicative Int) :
         WithZero (Multiplicative Int))
   rw [hxv, map_one]
@@ -3769,15 +3769,15 @@ lemma algebraNorm_mem_integers_of_mem_integers [ValuativeRel K] [ValuativeRel L]
     (Valuation.integer.integers (ValuativeRel.valuation K))
     (Algebra.isIntegral_norm K (LocalFieldTheory.ValuativeExtension.integer_isIntegral x))
  
-def normIntegerUnitsValue [ValuativeRel K] [ValuativeRel L]
+def zQ [ValuativeRel K] [ValuativeRel L]
     [LocalFieldTheory.ValuativeExtension K L] (x : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (K)).integer) :=
   ⟨Algebra.norm K (((x : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer)) : L),
     algebraNorm_mem_integers_of_mem_integers ((x : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer))⟩
  
 lemma normIntegerUnitsValue_mul_inv [ValuativeRel K] [ValuativeRel L]
     [LocalFieldTheory.ValuativeExtension K L] (x : ((ValuativeRel.valuation (L)).integer)ˣ) :
-    normIntegerUnitsValue (K := K) (L := L) x *
-      normIntegerUnitsValue (K := K) (L := L) x⁻¹ = 1 := by
+    zQ (K := K) (L := L) x *
+      zQ                    (K := K) (L := L) x⁻¹ = 1 := by
   ext
   change Algebra.norm K (((x : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer)) : L) *
       Algebra.norm K (((x⁻¹ : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer)) : L) = 1
@@ -3790,8 +3790,8 @@ lemma normIntegerUnitsValue_mul_inv [ValuativeRel K] [ValuativeRel L]
  
 lemma normIntegerUnitsValue_inv_mul [ValuativeRel K] [ValuativeRel L]
     [LocalFieldTheory.ValuativeExtension K L] (x : ((ValuativeRel.valuation (L)).integer)ˣ) :
-    normIntegerUnitsValue (K := K) (L := L) x⁻¹ *
-      normIntegerUnitsValue (K := K) (L := L) x = 1 := by
+    zQ (K := K) (L := L) x⁻¹ *
+      zQ                    (K := K) (L := L) x = 1 := by
   ext
   change Algebra.norm K (((x⁻¹ : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer)) : L) *
       Algebra.norm K (((x : ((ValuativeRel.valuation (L)).integer)ˣ) : ((ValuativeRel.valuation (L)).integer)) : L) = 1
@@ -3807,18 +3807,18 @@ def normIntegerUnits
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L] [LocalFieldTheory.ValuativeExtension K L] : ((ValuativeRel.valuation (L)).integer)ˣ →* ((ValuativeRel.valuation (K)).integer)ˣ where
   toFun := fun x => {
-    val := normIntegerUnitsValue (K := K) (L := L) x
-    inv := normIntegerUnitsValue (K := K) (L := L) x⁻¹
+    val := zQ (K := K) (L := L) x
+    inv := zQ (K := K) (L := L) x⁻¹
     val_inv := normIntegerUnitsValue_mul_inv (K := K) (L := L) x
     inv_val := normIntegerUnitsValue_inv_mul (K := K) (L := L) x
   }
   map_one' := by
     ext
-    simp [normIntegerUnitsValue]
+    simp [zQ]
   map_mul' := by
     intro x y
     ext
-    simp [normIntegerUnitsValue]
+    simp [zQ]
 end UnitNorm
 section Valuation
 variable [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -3856,42 +3856,42 @@ universe u
 open scoped ValuativeRel
  
 
-def chosenIntegerRingUniformizer
+def qP
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : ((ValuativeRel.valuation (K)).integer) :=
   Classical.choose (IsDiscreteValuationRing.exists_irreducible ((ValuativeRel.valuation (K)).integer))
  
-theorem chosenIntegerRingUniformizer_irreducible
+theorem qq
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
-    Irreducible (chosenIntegerRingUniformizer K) :=
+    Irreducible (qP K) :=
   Classical.choose_spec (IsDiscreteValuationRing.exists_irreducible ((ValuativeRel.valuation (K)).integer))
  
 theorem chosenIntegerRingUniformizer_maximalIdeal_eq
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
-    (𝓂[K] : Ideal ((ValuativeRel.valuation (K)).integer)) = Ideal.span ({chosenIntegerRingUniformizer K} : Set ((ValuativeRel.valuation (K)).integer)) :=
-  (chosenIntegerRingUniformizer_irreducible K).maximalIdeal_eq
+    (𝓂[K] : Ideal ((ValuativeRel.valuation (K)).integer)) = Ideal.span ({qP K} : Set ((ValuativeRel.valuation (K)).integer)) :=
+  (qq K).maximalIdeal_eq
  
 
 
 
 
-def integerRingUniformizerFieldUnit
+def qg
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : Kˣ :=
-  Units.mk0 (((chosenIntegerRingUniformizer K : ((ValuativeRel.valuation (K)).integer)) : K)) (by
+  Units.mk0 (((qP                           K : ((ValuativeRel.valuation (K)).integer)) : K)) (by
     intro h
-    exact (chosenIntegerRingUniformizer_irreducible K).ne_zero (Subtype.ext h))
+    exact (qq K).ne_zero (Subtype.ext h))
  
 
 
 
 
-def inverseIntegerRingUniformizerFieldUnit
+def qs
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : Kˣ :=
-  (integerRingUniformizerFieldUnit K)⁻¹
+  (qg K)⁻¹
 private lemma withZeroMultiplicativeInt_le_of_lt_one
     (δ : WithZero (Multiplicative Int)) (hδ : δ < 1) :
     δ ≤ ((Multiplicative.ofAdd (-1 : Int) : Multiplicative Int) :
@@ -4029,10 +4029,10 @@ theorem v_integerRingUniformizerFieldUnit
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
     LocalFieldTheory.IsNonarchimedeanLocalField.v K
-      (Additive.ofMul (integerRingUniformizerFieldUnit K)) = -1 := by
+      (Additive.ofMul (qg                              K)) = -1 := by
   exact v_integerRingIrreducibleFieldUnit K
-    (chosenIntegerRingUniformizer K) (chosenIntegerRingUniformizer_irreducible K)
-    (integerRingUniformizerFieldUnit K) rfl
+    (qP K) (qq K)
+    (qg K) rfl
  
 
 
@@ -4040,11 +4040,11 @@ theorem v_inverseIntegerRingUniformizerFieldUnit
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
     LocalFieldTheory.IsNonarchimedeanLocalField.v K
-      (Additive.ofMul (inverseIntegerRingUniformizerFieldUnit K)) = 1 := by
-  rw [inverseIntegerRingUniformizerFieldUnit]
+      (Additive.ofMul (qs                                     K)) = 1 := by
+  rw [qs]
   exact v_integerRingIrreducibleFieldUnit_inv K
-    (chosenIntegerRingUniformizer K) (chosenIntegerRingUniformizer_irreducible K)
-    (integerRingUniformizerFieldUnit K) rfl
+    (qP K) (qq K)
+    (qg K) rfl
  
 
 theorem maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible
@@ -4057,9 +4057,9 @@ theorem maximalIdeal_pow_eq_span_uniformizer_pow
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : Nat) :
     (𝓂[K] ^ n : Ideal ((ValuativeRel.valuation (K)).integer)) =
-      Ideal.span ({chosenIntegerRingUniformizer K ^ n} : Set ((ValuativeRel.valuation (K)).integer)) :=
+      Ideal.span ({qP K ^ n} : Set ((ValuativeRel.valuation (K)).integer)) :=
   maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K
-    (chosenIntegerRingUniformizer K) (chosenIntegerRingUniformizer_irreducible K) n
+    (qP K) (qq K) n
 end
 end LocalFieldTheory
 end
@@ -4155,7 +4155,7 @@ def integerUnitOfValuationMapZero (K : Type u)
 theorem integerUnitOfValuationMapZero_spec (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (x : Kˣ) (hx : valuationMap K (Additive.ofMul x) = 0) :
-    integerUnitsToFieldUnits K (integerUnitOfValuationMapZero K x hx) = x := by
+    qW                       K (integerUnitOfValuationMapZero K x hx) = x := by
   ext
   rfl
  
@@ -4180,7 +4180,7 @@ noncomputable def uniformizerUnitFactor (K : Type u)
 theorem integerUnitsToFieldUnits_uniformizerUnitFactor (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (ϖ : Kˣ) (hϖ : valuationMap K (Additive.ofMul ϖ) = 1) (x : Kˣ) :
-    integerUnitsToFieldUnits K (uniformizerUnitFactor K ϖ hϖ x) =
+    qW K (uniformizerUnitFactor K ϖ hϖ x) =
       x / ϖ ^ valuationMap K (Additive.ofMul x) :=
   integerUnitOfValuationMapZero_spec K
     (x / ϖ ^ valuationMap K (Additive.ofMul x))
@@ -4189,7 +4189,7 @@ theorem integerUnitsToFieldUnits_uniformizerUnitFactor (K : Type u)
 theorem uniformizerUnitFactor_mul_uniformizer_zpow (K : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (ϖ : Kˣ) (hϖ : valuationMap K (Additive.ofMul ϖ) = 1) (x : Kˣ) :
-    integerUnitsToFieldUnits K (uniformizerUnitFactor K ϖ hϖ x) *
+    qW K (uniformizerUnitFactor K ϖ hϖ x) *
         ϖ ^ valuationMap K (Additive.ofMul x) = x := by
   rw [integerUnitsToFieldUnits_uniformizerUnitFactor]
   simp [div_eq_mul_inv, mul_assoc]
@@ -4491,11 +4491,11 @@ noncomputable section
 variable (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω]
  
 
-abbrev galoisAmbientUnitsRep : Rep ℤ (Gal(Ω / K)) :=
+abbrev qF : Rep ℤ (Gal(Ω / K)) :=
   Rep.ofAlgebraAutOnUnits K Ω
  
 
-def intermediateFieldUnitsToGaloisAmbient
+def qk
     (E : IntermediateField K Ω) :
     Additive Eˣ →+ Additive Ωˣ :=
   MonoidHom.toAdditive (Units.map E.val.toRingHom)
@@ -4503,7 +4503,7 @@ def intermediateFieldUnitsToGaloisAmbient
 @[simp]
 theorem intermediateFieldUnitsToGaloisAmbient_apply
     (E : IntermediateField K Ω) (x : Eˣ) :
-    intermediateFieldUnitsToGaloisAmbient K Ω E (Additive.ofMul x) =
+    qk K Ω E (Additive.ofMul x) =
       Additive.ofMul (Units.map E.val.toRingHom x) :=
   rfl
 variable [IsGalois K Ω]
@@ -4512,12 +4512,12 @@ variable [IsGalois K Ω]
 theorem mem_galoisAmbientUnits_fixed_iff
     (E : IntermediateField K Ω)
     (x : Additive Ωˣ) :
-    x ∈ ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω)
+    x ∈ qK (qF K Ω)
         (closedFixingSubgroup K Ω E) ↔
       ((Additive.toMul x : Ωˣ) : Ω) ∈ E := by
   change
-    (show galoisAmbientUnitsRep K Ω from x) ∈
-        ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω)
+    (show qF K Ω from x) ∈
+        qK (qF K Ω)
           (closedFixingSubgroup K Ω E) ↔
       ((Additive.toMul x : Ωˣ) : Ω) ∈ E
   rw [mem_ambientFixedAddSubgroup_iff]
@@ -4560,17 +4560,17 @@ theorem mem_galoisAmbientUnits_fixed_iff
 
 theorem intermediateFieldUnitsToGaloisAmbient_range
     (E : IntermediateField K Ω) :
-    (intermediateFieldUnitsToGaloisAmbient K Ω E).range =
-      ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω)
+    (qk K Ω E).range =
+      qK (qF K Ω)
         (closedFixingSubgroup K Ω E) := by
   apply AddSubgroup.ext
   intro x
   constructor
   · rintro ⟨y, rfl⟩
     change
-      (show galoisAmbientUnitsRep K Ω from
-        intermediateFieldUnitsToGaloisAmbient K Ω E y) ∈
-        ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω)
+      (show qF K Ω from
+        qk K Ω E y) ∈
+        qK (qF K Ω)
           (closedFixingSubgroup K Ω E)
     apply (mem_galoisAmbientUnits_fixed_iff K Ω E _).2
     rw [← ofMul_toMul y, intermediateFieldUnitsToGaloisAmbient_apply,
@@ -4598,12 +4598,12 @@ theorem intermediateFieldUnitsToGaloisAmbient_range
     rfl
  
 
-def intermediateFieldUnitsEquivGaloisFixed
+def qR
     (E : IntermediateField K Ω) :
-    Additive Eˣ ≃+ ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω)
+    Additive Eˣ ≃+ qK (qF K Ω)
       (closedFixingSubgroup K Ω E) := by
   let eRange : Additive Eˣ ≃+
-      (intermediateFieldUnitsToGaloisAmbient K Ω E).range :=
+      (qk K Ω E).range :=
     AddMonoidHom.ofInjective (by
       intro x y hxy
       apply Additive.toMul.injective
@@ -4615,8 +4615,8 @@ def intermediateFieldUnitsEquivGaloisFixed
 @[simp]
 theorem intermediateFieldUnitsEquivGaloisFixed_coe
     (E : IntermediateField K Ω) (x : Additive Eˣ) :
-    (intermediateFieldUnitsEquivGaloisFixed K Ω E x).1 =
-        intermediateFieldUnitsToGaloisAmbient K Ω E x :=
+    (qR K Ω E x).1 =
+        qk K Ω E x :=
   rfl
 end
 end LocalClassFieldTheory
@@ -4633,14 +4633,14 @@ variable (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω] [IsGalois K Ω]
 
 theorem closedFixingSubgroup_bot_eq_baseField :
     closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω) =
-      baseField (Gal(Ω / K)) := by
+      qY        (Gal(Ω / K)) := by
   ext σ
   change σ ∈ (⊥ : IntermediateField K Ω).fixingSubgroup ↔
     σ ∈ (⊤ : Subgroup (Gal(Ω / K)))
   rw [IntermediateField.fixingSubgroup_bot]
  
 
-theorem fixingSubgroupLeBase
+theorem qd
     (E : IntermediateField K Ω) :
     (closedFixingSubgroup K Ω E).toSubgroup ≤
       (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω)).toSubgroup :=
@@ -4662,15 +4662,15 @@ variable (K : Type) (Ω : Type) [Field K] [Field Ω] [Algebra K Ω]
  
 
 def baseUnitsEquivGaloisAmbientFixed :
-    Additive Kˣ ≃+ ambientFixedAddSubgroup
-      (galoisAmbientUnitsRep K Ω)
+    Additive Kˣ ≃+ qK
+      (qF K Ω)
       (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω)) := by
   let eBot : Additive Kˣ ≃+
       Additive (⊥ : IntermediateField K Ω)ˣ :=
     MulEquiv.toAdditive
       (Units.mapEquiv (IntermediateField.botEquiv K Ω).symm.toMulEquiv)
   exact eBot.trans
-    (intermediateFieldUnitsEquivGaloisFixed K Ω ⊥)
+    (qR K Ω ⊥)
  
 @[simp]
 theorem baseUnitsEquivGaloisAmbientFixed_val (x : Kˣ) :
@@ -4698,16 +4698,16 @@ open ClassFormation
 noncomputable section
 variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
  
-abbrev abstractFixedField (H : ClosedSubgroup (Gal(Ω / k))) :
+abbrev qC (H : ClosedSubgroup (Gal(Ω / k))) :
     IntermediateField k Ω :=
   IntermediateField.fixedField H.toSubgroup
  
 
 theorem closedFixingSubgroup_abstractFixedField_eq
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    closedFixingSubgroup k Ω (abstractFixedField k Ω H) = H := by
+    closedFixingSubgroup k Ω (qC                 k Ω H) = H := by
   ext σ
-  change σ ∈ (abstractFixedField k Ω H).fixingSubgroup ↔ σ ∈ H
+  change σ ∈ (qC k Ω H).fixingSubgroup ↔ σ ∈ H
   rw [InfiniteGalois.fixingSubgroup_fixedField H]
   rfl
 omit [IsGalois k Ω] in
@@ -4715,25 +4715,25 @@ omit [IsGalois k Ω] in
 
 theorem ambientQuotientFiniteOfAbstractFinite
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+    (hfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) H (qj H))) :
     Finite (Gal(Ω / k) ⧸ H.toSubgroup) := by
   apply Nat.finite_of_card_ne_zero
   change H.toSubgroup.index ≠ 0
   rw [← Subgroup.relIndex_top_right]
-  change (extensionSubgroup (baseField (Gal(Ω / k))) H
-    (le_baseField H)).index ≠ 0
+  change (qD (qY (Gal(Ω / k))) H
+    (qj H)).index ≠ 0
   exact @Subgroup.index_ne_zero_of_finite
-    (baseField (Gal(Ω / k))).toSubgroup _
-    (extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))
+    (qY (Gal(Ω / k))).toSubgroup _
+    (qD (qY (Gal(Ω / k))) H (qj H))
     hfinite
 omit [IsGalois k Ω] in
  
 
 theorem abstractFiniteClosedSubgroup_isOpen
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+    (hfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) H (qj H))) :
     IsOpen H.carrier := by
   let : Finite (Gal(Ω / k) ⧸ H.toSubgroup) :=
     ambientQuotientFiniteOfAbstractFinite k Ω H hfinite
@@ -4742,23 +4742,23 @@ theorem abstractFiniteClosedSubgroup_isOpen
   exact Subgroup.isOpen_of_isClosed_of_finiteIndex H.toSubgroup H.isClosed'
  
 
-theorem abstractFixedField_finiteDimensional
+theorem zl
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
-    FiniteDimensional k (abstractFixedField k Ω H) := by
+    (hfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) H (qj H))) :
+    FiniteDimensional k (qC                 k Ω H) := by
   apply (InfiniteGalois.isOpen_iff_finite
-    (K := Ω) (abstractFixedField k Ω H)).1
+    (K := Ω) (qC k Ω H)).1
   rw [InfiniteGalois.fixingSubgroup_fixedField H]
   exact abstractFiniteClosedSubgroup_isOpen k Ω H hfinite
  
 
-def abstractSubgroupEquivGaloisGroup
+def qJ
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    H.toSubgroup ≃* Gal(Ω / abstractFixedField k Ω H) :=
+    H.toSubgroup ≃* Gal(Ω / qC k Ω H) :=
   (MulEquiv.subgroupCongr
       (InfiniteGalois.fixingSubgroup_fixedField H).symm).trans
-    (IntermediateField.fixingSubgroupEquiv (abstractFixedField k Ω H))
+    (IntermediateField.fixingSubgroupEquiv (qC k Ω H))
 end
 end LocalClassFieldTheory
 end
@@ -4774,32 +4774,32 @@ open CategoryTheory
 variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
  
 
-def abstractFixedFieldUnitsEquivGaloisFixed
+def qL
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    Additive (abstractFixedField k Ω H)ˣ ≃+
-      ambientFixedAddSubgroup (galoisAmbientUnitsRep k Ω) H where
-  toFun x := ⟨intermediateFieldUnitsToGaloisAmbient k Ω
-      (abstractFixedField k Ω H) x, by
+    Additive (qC k Ω H)ˣ ≃+
+      qK (qF k Ω) H where
+  toFun x := ⟨qk k Ω
+      (qC                 k Ω H) x, by
     intro σ
     apply Additive.ext
     apply Units.ext
     exact (IntermediateField.mem_fixedField_iff H.toSubgroup
-      ((Additive.toMul x : (abstractFixedField k Ω H)ˣ) : Ω)).1
-        (Additive.toMul x : (abstractFixedField k Ω H)ˣ).1.property σ.1 σ.2⟩
+      ((Additive.toMul x : (qC k Ω H)ˣ) : Ω)).1
+        (Additive.toMul x : (qC k Ω H)ˣ).1.property σ.1 σ.2⟩
   invFun a := by
     have ha : ((Additive.toMul a.1 : Ωˣ) : Ω) ∈
-        abstractFixedField k Ω H := by
+        qC                 k Ω H := by
       rw [IntermediateField.mem_fixedField_iff]
       intro σ hσ
       have hfixed := a.2 ⟨σ, hσ⟩
       exact congrArg
         (fun z : Additive Ωˣ => ((Additive.toMul z : Ωˣ) : Ω)) hfixed
-    let y₀ : abstractFixedField k Ω H :=
+    let y₀ : qC k Ω H :=
       ⟨((Additive.toMul a.1 : Ωˣ) : Ω), ha⟩
     have hy₀ : y₀ ≠ 0 := by
       intro h
       have h' : ((Additive.toMul a.1 : Ωˣ) : Ω) = 0 :=
-        congrArg (abstractFixedField k Ω H).val h
+        congrArg (qC k Ω H).val h
       exact (Additive.toMul a.1 : Ωˣ).ne_zero h'
     exact Additive.ofMul (Units.mk0 y₀ hy₀)
   left_inv x := by
@@ -4819,11 +4819,11 @@ omit [IsGalois k Ω] in
 @[simp]
 theorem abstractFixedFieldUnitsEquivGaloisFixed_coe
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (x : Additive (abstractFixedField k Ω H)ˣ) :
-    ((abstractFixedFieldUnitsEquivGaloisFixed k Ω H x).1 :
+    (x : Additive (qC k Ω H)ˣ) :
+    ((qL k Ω H x).1 :
         Additive Ωˣ) =
-      intermediateFieldUnitsToGaloisAmbient k Ω
-        (abstractFixedField k Ω H) x :=
+      qk k Ω
+        (qC k Ω H) x :=
   rfl
 end
 end LocalClassFieldTheory
@@ -4893,7 +4893,7 @@ theorem v_normUnits_integerRingUniformizerFieldUnit_of_isSeparable
       (ValuativeRel.valuation L)]
     [IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L] :
     v K (Additive.ofMul
-        (normUnits K L (integerRingUniformizerFieldUnit L))) =
+        (zD K L (qg L))) =
       -(LocalFieldTheory.valuationResidueDegree K (L) : Int) := by
   let : Module.Finite ((ValuativeRel.valuation (K)).integer) ((ValuativeRel.valuation (L)).integer) :=
     IsIntegralClosure.finite ((ValuativeRel.valuation (K)).integer) K L ((ValuativeRel.valuation (L)).integer)
@@ -4901,41 +4901,41 @@ theorem v_normUnits_integerRingUniformizerFieldUnit_of_isSeparable
   have hspan :
       Ideal.span
           ({Algebra.intNorm ((ValuativeRel.valuation (K)).integer) ((ValuativeRel.valuation (L)).integer)
-            (chosenIntegerRingUniformizer L)} : Set ((ValuativeRel.valuation (K)).integer)) =
-        Ideal.span ({chosenIntegerRingUniformizer K ^ f} : Set ((ValuativeRel.valuation (K)).integer)) := by
+            (qP L)} : Set ((ValuativeRel.valuation (K)).integer)) =
+        Ideal.span ({qP                           K ^ f} : Set ((ValuativeRel.valuation (K)).integer)) := by
     calc
       Ideal.span
           ({Algebra.intNorm ((ValuativeRel.valuation (K)).integer) ((ValuativeRel.valuation (L)).integer)
-            (chosenIntegerRingUniformizer L)} : Set ((ValuativeRel.valuation (K)).integer)) =
+            (qP L)} : Set ((ValuativeRel.valuation (K)).integer)) =
           Ideal.relNorm ((ValuativeRel.valuation (K)).integer)
-            (Ideal.span ({chosenIntegerRingUniformizer L} : Set ((ValuativeRel.valuation (L)).integer))) := by
+            (Ideal.span ({qP                           L} : Set ((ValuativeRel.valuation (L)).integer))) := by
         exact (Ideal.spanNorm_singleton (R := ((ValuativeRel.valuation (K)).integer))
-          (r := chosenIntegerRingUniformizer L)).symm
+          (r := qP L)).symm
       _ = Ideal.relNorm ((ValuativeRel.valuation (K)).integer) (𝓂[L] : Ideal ((ValuativeRel.valuation (L)).integer)) := by
         rw [chosenIntegerRingUniformizer_maximalIdeal_eq L]
       _ = (𝓂[K] : Ideal ((ValuativeRel.valuation (K)).integer)) ^ f := by
         simpa [f] using relNorm_maximalIdeal_eq_pow_residue_finrank K L
-      _ = Ideal.span ({chosenIntegerRingUniformizer K ^ f} : Set ((ValuativeRel.valuation (K)).integer)) :=
+      _ = Ideal.span ({qP K ^ f} : Set ((ValuativeRel.valuation (K)).integer)) :=
         maximalIdeal_pow_eq_span_uniformizer_pow K f
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.mp hspan
   have hfieldUnits :
-      normUnits K L (integerRingUniformizerFieldUnit L) *
-        integerUnitsToFieldUnits K u =
-      integerRingUniformizerFieldUnit K ^ f := by
+      zD K L (qg L) *
+        qW K u =
+      qg                              K ^ f := by
     apply Units.ext
     have huField := congrArg (algebraMap ((ValuativeRel.valuation (K)).integer) K) hu
     rw [map_mul, Algebra.algebraMap_intNorm (K := K) (L := L)] at huField
     change
-      Algebra.norm K (algebraMap ((ValuativeRel.valuation (L)).integer) L (chosenIntegerRingUniformizer L)) *
+      Algebra.norm K (algebraMap ((ValuativeRel.valuation (L)).integer) L (qP L)) *
           algebraMap ((ValuativeRel.valuation (K)).integer) K (u : ((ValuativeRel.valuation (K)).integer)) =
-        algebraMap ((ValuativeRel.valuation (K)).integer) K (chosenIntegerRingUniformizer K) ^ f
+        algebraMap ((ValuativeRel.valuation (K)).integer) K (qP K) ^ f
     exact huField
   have hvalue := congrArg
     (fun z : Kˣ => v K (Additive.ofMul z)) hfieldUnits
   change v K (Additive.ofMul
-      (normUnits K L (integerRingUniformizerFieldUnit L) *
-        integerUnitsToFieldUnits K u)) =
-    v K (Additive.ofMul (integerRingUniformizerFieldUnit K ^ f)) at hvalue
+      (zD K L (qg L) *
+        qW K u)) =
+    v K (Additive.ofMul (qg K ^ f)) at hvalue
   rw [v_mul, v_integerUnitsToFieldUnits, add_zero, v_pow,
     v_integerRingUniformizerFieldUnit] at hvalue
   simpa [f] using hvalue
@@ -4952,15 +4952,15 @@ theorem v_normUnits_inverseIntegerRingUniformizerFieldUnit_of_isSeparable
       (ValuativeRel.valuation L)]
     [IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L] :
     v K (Additive.ofMul
-        (normUnits K L (inverseIntegerRingUniformizerFieldUnit L))) =
+        (zD K L (qs L))) =
       (LocalFieldTheory.valuationResidueDegree K (L) : Int) := by
-  rw [inverseIntegerRingUniformizerFieldUnit, map_inv, v_inv,
+  rw [qs, map_inv, v_inv,
     v_normUnits_integerRingUniformizerFieldUnit_of_isSeparable]
   simp only [neg_neg]
  
 
 
-theorem v_normUnits_eq_residue_finrank_mul_of_isSeparable
+theorem zh
     (K : Type u) (L : Type v)
     [Field K] [CharZero K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K]
@@ -4971,34 +4971,34 @@ theorem v_normUnits_eq_residue_finrank_mul_of_isSeparable
       (ValuativeRel.valuation L)]
     [IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L]
     (x : Lˣ) :
-    v K (Additive.ofMul (normUnits K L x)) =
+    v K (Additive.ofMul (zD K L x)) =
       (LocalFieldTheory.valuationResidueDegree K (L) : Int) *
         v L (Additive.ofMul x) := by
-  let ϖ : Lˣ := inverseIntegerRingUniformizerFieldUnit L
+  let ϖ : Lˣ := qs L
   have hϖ : v L (Additive.ofMul ϖ) = 1 :=
     v_inverseIntegerRingUniformizerFieldUnit L
   let n : Int := v L (Additive.ofMul x)
   let a : ((ValuativeRel.valuation (L)).integer)ˣ := uniformizerUnitFactor L ϖ hϖ x
   have haNorm :
-      normUnits K L (integerUnitsToFieldUnits L a) =
-        integerUnitsToFieldUnits K (normIntegerUnits K L a) := by
+      zD K L (qW L a) =
+        qW                       K (normIntegerUnits K L a) := by
     apply Units.ext
     rfl
-  have hx : integerUnitsToFieldUnits L a * ϖ ^ n = x := by
+  have hx : qW                       L a * ϖ ^ n = x := by
     exact uniformizerUnitFactor_mul_uniformizer_zpow L ϖ hϖ x
   have hxNorm :
-      normUnits K L x =
-        integerUnitsToFieldUnits K (normIntegerUnits K L a) *
-          (normUnits K L ϖ) ^ n := by
+      zD K L x =
+        qW K (normIntegerUnits K L a) *
+          (zD        K L ϖ) ^ n := by
     calc
-      normUnits K L x =
-          normUnits K L (integerUnitsToFieldUnits L a * ϖ ^ n) :=
-        congrArg (normUnits K L) hx.symm
-      _ = normUnits K L (integerUnitsToFieldUnits L a) *
-          (normUnits K L ϖ) ^ n := by
+      zD K L x =
+          zD K L (qW L a * ϖ ^ n) :=
+        congrArg (zD K L) hx.symm
+      _ = zD K L (qW L a) *
+          (zD        K L ϖ) ^ n := by
         simp only [map_mul, map_zpow]
-      _ = integerUnitsToFieldUnits K (normIntegerUnits K L a) *
-          (normUnits K L ϖ) ^ n := by rw [haNorm]
+      _ = qW K (normIntegerUnits K L a) *
+          (zD        K L ϖ) ^ n := by rw [haNorm]
   rw [hxNorm, v_mul, v_integerUnitsToFieldUnits, zero_add, v_zpow,
     v_normUnits_inverseIntegerRingUniformizerFieldUnit_of_isSeparable]
   simp only [n]
@@ -5018,21 +5018,21 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 private abbrev G := Gal(SeparableClosure K / K)
 private abbrev A : Rep ℤ (G K) :=
-  galoisAmbientUnitsRep K (SeparableClosure K)
+  qF K (SeparableClosure K)
  
 
-def baseFieldUnitsEquiv :
-    Additive Kˣ ≃+ ambientFixedAddSubgroup (A K) (baseField (G K)) :=
+def zF :
+    Additive Kˣ ≃+ qK (A K) (qY (G K)) :=
   (baseUnitsEquivGaloisAmbientFixed K (SeparableClosure K)).trans
     (AddEquiv.addSubgroupCongr
-      (congrArg (ambientFixedAddSubgroup (A K))
+      (congrArg (qK (A K))
         (closedFixingSubgroup_bot_eq_baseField K (SeparableClosure K))))
 omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
  
 @[simp]
 theorem baseFieldUnitsEquiv_val (x : Kˣ) :
     ((Additive.toMul
-      ((baseFieldUnitsEquiv K (Additive.ofMul x)).1 :
+      ((zF K (Additive.ofMul x)).1 :
         Additive (SeparableClosure K)ˣ) : (SeparableClosure K)ˣ) :
       SeparableClosure K) = algebraMap K (SeparableClosure K) (x : K) := by
   change
@@ -5044,58 +5044,58 @@ theorem baseFieldUnitsEquiv_val (x : Kˣ) :
   exact baseUnitsEquivGaloisAmbientFixed_val K (SeparableClosure K) x
  
 
-def localBaseValuation :
-    ambientFixedAddSubgroup (A K) (baseField (G K)) →+ ZHat :=
+def qh :
+    qK (A K) (qY (G K)) →+ ZHat :=
   (Int.castRingHom ZHat).toAddMonoidHom.comp
     ((LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K).comp
-      (baseFieldUnitsEquiv K).symm.toAddMonoidHom)
+      (zF K).symm.toAddMonoidHom)
  
 @[simp]
 theorem localBaseValuation_baseFieldUnitsEquiv (x : Additive Kˣ) :
-    localBaseValuation K (baseFieldUnitsEquiv K x) =
+    qh K (zF K x) =
       Int.castRingHom ZHat
         (LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K x) := by
-  simp [localBaseValuation]
+  simp [qh]
  
 
 theorem localBaseValuation_range :
-    (localBaseValuation K).range =
+    (qh K).range =
       (Int.castRingHom ZHat).toAddMonoidHom.range := by
   apply le_antisymm
   · rintro z ⟨x, rfl⟩
     exact ⟨IsNonarchimedeanLocalField.valuationMap K
-      ((baseFieldUnitsEquiv K).symm x), rfl⟩
+      ((zF K).symm x), rfl⟩
   · rintro z ⟨m, rfl⟩
     obtain ⟨x, hx⟩ :=
       LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap_surjective K m
-    refine ⟨baseFieldUnitsEquiv K x, ?_⟩
+    refine ⟨zF K x, ?_⟩
     rw [localBaseValuation_baseFieldUnitsEquiv, hx]
     rfl
  
-theorem intToProCInteger_mem_localBaseValuation_range (m : ℤ) :
+theorem qu (m : ℤ) :
     Int.castRingHom ZHat m ∈
-      (localBaseValuation K).range := by
+      (qh                 K).range := by
   rw [localBaseValuation_range]
   exact ⟨m, rfl⟩
  
-def localValueGroupReduction (n : ℕ) (hn : 0 < n) :
-    (localBaseValuation K).range →+ ZMod n :=
-  (zHatReduction n hn).toAddMonoidHom.comp
-    (localBaseValuation K).range.subtype
+def zY (n : ℕ) (hn : 0 < n) :
+    (qh K).range →+ ZMod n :=
+  (qT n hn).toAddMonoidHom.comp
+    (qh K).range.subtype
  
 theorem localValueGroupReduction_surjective (n : ℕ) (hn : 0 < n) :
-    Function.Surjective (localValueGroupReduction K n hn) := by
+    Function.Surjective (zY                       K n hn) := by
   intro a
   obtain ⟨m, rfl⟩ := ZMod.intCast_surjective a
-  let z : (localBaseValuation K).range :=
+  let z : (qh K).range :=
     ⟨Int.castRingHom ZHat m,
-      intToProCInteger_mem_localBaseValuation_range K m⟩
+      qu K m⟩
   refine ⟨z, ?_⟩
   exact zHatReduction_int n hn m
  
 theorem localValueGroupReduction_ker (n : ℕ) (hn : 0 < n) :
-    (localValueGroupReduction K n hn).ker =
-      nsmulWithin (localBaseValuation K).range n := by
+    (zY K n hn).ker =
+      nsmulWithin (qh                 K).range n := by
   apply le_antisymm
   · intro z hz
     have hzInt : (z : ZHat) ∈
@@ -5105,16 +5105,16 @@ theorem localValueGroupReduction_ker (n : ℕ) (hn : 0 < n) :
     obtain ⟨m, hm⟩ := hzInt
     change Int.castRingHom ZHat m = (z : ZHat) at hm
     have hmod : (m : ZMod n) = 0 := by
-      have hz0 : localValueGroupReduction K n hn z = 0 := hz
-      change zHatReduction n hn (z : ZHat) = 0 at hz0
+      have hz0 : zY K n hn z = 0 := hz
+      change qT n hn (z : ZHat) = 0 at hz0
       rw [← hm, zHatReduction_int] at hz0
       exact hz0
     have hdiv : (n : ℤ) ∣ m := by
       rwa [ZMod.intCast_zmod_eq_zero_iff_dvd] at hmod
     obtain ⟨k, hk⟩ := hdiv
-    let w : (localBaseValuation K).range :=
+    let w : (qh K).range :=
       ⟨Int.castRingHom ZHat k,
-        intToProCInteger_mem_localBaseValuation_range K k⟩
+        qu K k⟩
     refine ⟨w, ?_⟩
     apply Subtype.ext
     change n • Int.castRingHom ZHat k = (z : ZHat)
@@ -5123,14 +5123,14 @@ theorem localValueGroupReduction_ker (n : ℕ) (hn : 0 < n) :
       simpa [nsmul_eq_mul] using hk.symm
     rw [hnk, hm]
   · rintro z ⟨w, rfl⟩
-    change zHatReduction n hn (n • (w : ZHat)) = 0
+    change qT n hn (n • (w : ZHat)) = 0
     rw [map_nsmul]
     simp [nsmul_eq_mul]
  
 
 theorem localCanonicalValueQuotientMap_bijective (n : ℕ) (hn : 0 < n) :
     Function.Bijective
-      (canonicalValueQuotientMap (localBaseValuation K).range n hn) := by
+      (canonicalValueQuotientMap (qh                 K).range n hn) := by
   constructor
   · intro q₁ q₂
     refine Quotient.inductionOn' q₁ ?_
@@ -5139,15 +5139,15 @@ theorem localCanonicalValueQuotientMap_bijective (n : ℕ) (hn : 0 < n) :
     intro z₂ h
     apply QuotientAddGroup.eq_iff_sub_mem.mpr
     rw [← localValueGroupReduction_ker K n hn]
-    change localValueGroupReduction K n hn (z₁ - z₂) = 0
+    change zY K n hn (z₁ - z₂) = 0
     rw [map_sub]
-    change localValueGroupReduction K n hn z₁ =
-      localValueGroupReduction K n hn z₂ at h
+    change zY K n hn z₁ =
+      zY K n hn z₂ at h
     rw [h, sub_self]
   · intro a
     obtain ⟨z, hz⟩ := localValueGroupReduction_surjective K n hn a
     refine ⟨QuotientAddGroup.mk'
-      (nsmulWithin (localBaseValuation K).range n) z, ?_⟩
+      (nsmulWithin (qh K).range n) z, ?_⟩
     exact hz
 end
 end LocalClassFieldTheory
@@ -5240,23 +5240,23 @@ variable (E : IntermediateField K Ω)
 
 def baseFixingCosetToAlgHom :
     ((closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω)).toSubgroup ⧸
-      extensionSubgroup
+      qD
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)) →
+        (closedFixingSubgroup K Ω E) (qd K Ω E)) →
       (E →ₐ[K] Ω) := fun q =>
   Quotient.liftOn' q
     (fun σ => σ.1.toAlgHom.comp E.val)
     (by
       intro σ τ hστ
       have hmem : σ⁻¹ * τ ∈
-          extensionSubgroup
+          qD
             (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-            (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E) :=
+            (closedFixingSubgroup K Ω E) (qd K Ω E) :=
         QuotientGroup.leftRel_apply.mp hστ
       let η : (closedFixingSubgroup K Ω E).toSubgroup :=
         ⟨(σ⁻¹ * τ).1, hmem⟩
       have hτ : τ = σ * Subgroup.inclusion
-          (fixingSubgroupLeBase K Ω E) η := by
+          (qd                   K Ω E) η := by
         apply Subtype.ext
         change τ.1 = σ.1 * η.1
         simp [η]
@@ -5309,7 +5309,7 @@ private theorem baseFixingCosetToAlgHom_injective :
   apply QuotientGroup.leftRel_apply.mpr
   apply (mem_extensionSubgroup_iff
     (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-    (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
+    (closedFixingSubgroup K Ω E) (qd K Ω E)
     ((Quotient.out q)⁻¹ * Quotient.out r)).2
   change (Quotient.out q).1⁻¹ * (Quotient.out r).1 ∈ E.fixingSubgroup
   rw [IntermediateField.mem_fixingSubgroup_iff]
@@ -5326,9 +5326,9 @@ private theorem baseFixingCosetToAlgHom_injective :
 def baseFixingCosetEquivAlgHom
     [FiniteDimensional K E] [Algebra.IsSeparable K E] :
     ((closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω)).toSubgroup ⧸
-      extensionSubgroup
+      qD
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)) ≃
+        (closedFixingSubgroup K Ω E) (qd K Ω E)) ≃
       (E →ₐ[K] Ω) :=
   Equiv.ofBijective (baseFixingCosetToAlgHom K Ω E)
     ⟨baseFixingCosetToAlgHom_injective K Ω E,
@@ -5338,9 +5338,9 @@ noncomputable instance baseFixingExtensionQuotient_finite_of_isSeparable
     [FiniteDimensional K E] [Algebra.IsSeparable K E] :
     Finite
       ((closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω)).toSubgroup ⧸
-        extensionSubgroup
+        qD
           (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-          (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)) :=
+          (closedFixingSubgroup K Ω E) (qd K Ω E)) :=
   (baseFixingCosetEquivAlgHom K Ω E).finite_iff.mpr inferInstance
 end CosetsAndEmbeddings
 section NormAsProduct
@@ -5359,14 +5359,14 @@ theorem relativeCosetAction_intermediateFieldUnit_val_of_isSeparable
     (x : Eˣ)
     (q : (closedFixingSubgroup K Ω
         (⊥ : IntermediateField K Ω)).toSubgroup ⧸
-      extensionSubgroup
+      qD
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)) :
+        (closedFixingSubgroup K Ω E) (qd K Ω E)) :
     ((Additive.toMul
-      (relativeCosetAction (galoisAmbientUnitsRep K Ω)
+      (qc (qF K Ω)
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-        (intermediateFieldUnitsEquivGaloisFixed K Ω E
+        (closedFixingSubgroup K Ω E) (qd K Ω E)
+        (qR K Ω E
           (Additive.ofMul x)) q) : Ωˣ) : Ω) =
       baseFixingCosetToAlgHom K Ω E q (x : E) := by
   refine Quotient.inductionOn' q ?_
@@ -5376,49 +5376,49 @@ theorem relativeCosetAction_intermediateFieldUnit_val_of_isSeparable
 
 theorem relativeNorm_intermediateFieldUnit_val_of_isSeparable (x : Eˣ) :
     ((Additive.toMul
-      ((relativeNorm (galoisAmbientUnitsRep K Ω)
+      ((relativeNorm (qF K Ω)
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-        (intermediateFieldUnitsEquivGaloisFixed K Ω E
+        (closedFixingSubgroup K Ω E) (qd K Ω E)
+        (qR K Ω E
           (Additive.ofMul x))).1 : Additive Ωˣ) : Ωˣ) : Ω) =
       algebraMap K Ω (Algebra.norm K (x : E)) := by
   let Q := (closedFixingSubgroup K Ω
       (⊥ : IntermediateField K Ω)).toSubgroup ⧸
-    extensionSubgroup
+    qD
       (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-      (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
+      (closedFixingSubgroup K Ω E) (qd K Ω E)
   let := Fintype.ofFinite Q
   change
     ((Additive.toMul
-      (relativeNormValue (galoisAmbientUnitsRep K Ω)
+      (zn (qF K Ω)
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-        (intermediateFieldUnitsEquivGaloisFixed K Ω E
+        (closedFixingSubgroup K Ω E) (qd K Ω E)
+        (qR K Ω E
           (Additive.ofMul x))) : Ωˣ) : Ω) = _
-  rw [relativeNormValue]
+  rw [zn]
   change
     (↑(Additive.toMul (∑ q : Q,
-      relativeCosetAction (galoisAmbientUnitsRep K Ω)
+      qc (qF K Ω)
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-        (intermediateFieldUnitsEquivGaloisFixed K Ω E
+        (closedFixingSubgroup K Ω E) (qd K Ω E)
+        (qR K Ω E
           (Additive.ofMul x)) q) : Ωˣ) : Ω) = _
 
   change (Units.coeHom Ω) (∏ q : Q,
     Additive.toMul
-      (relativeCosetAction (galoisAmbientUnitsRep K Ω)
+      (qc (qF K Ω)
         (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-        (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-        (intermediateFieldUnitsEquivGaloisFixed K Ω E
+        (closedFixingSubgroup K Ω E) (qd K Ω E)
+        (qR K Ω E
           (Additive.ofMul x)) q)) = _
   rw [map_prod]
   change
     (∏ q : Q,
       ((Additive.toMul
-        (relativeCosetAction (galoisAmbientUnitsRep K Ω)
+        (qc (qF K Ω)
           (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-          (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-          (intermediateFieldUnitsEquivGaloisFixed K Ω E
+          (closedFixingSubgroup K Ω E) (qd K Ω E)
+          (qR K Ω E
             (Additive.ofMul x)) q) : Ωˣ) : Ω)) = _
   calc
     _ = ∏ σ : E →ₐ[K] Ω, σ (x : E) := by
@@ -5426,10 +5426,10 @@ theorem relativeNorm_intermediateFieldUnit_val_of_isSeparable (x : Eˣ) :
         (baseFixingCosetEquivAlgHom K Ω E)
         (fun q : Q =>
           ((Additive.toMul
-            (relativeCosetAction (galoisAmbientUnitsRep K Ω)
+            (qc (qF K Ω)
               (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-              (closedFixingSubgroup K Ω E) (fixingSubgroupLeBase K Ω E)
-              (intermediateFieldUnitsEquivGaloisFixed K Ω E
+              (closedFixingSubgroup K Ω E) (qd K Ω E)
+              (qR K Ω E
                 (Additive.ofMul x)) q) : Ωˣ) : Ω))
         (fun σ : E →ₐ[K] Ω => σ (x : E))
         (relativeCosetAction_intermediateFieldUnit_val_of_isSeparable
@@ -5462,16 +5462,16 @@ theorem relativeNorm_coe_eq_of_closedSubgroup_eq
     (hCB : C.toSubgroup ≤ B.toSubgroup)
     (hC'B' : C'.toSubgroup ≤ B'.toSubgroup)
     [hfinite : Finite
-      (B.toSubgroup ⧸ extensionSubgroup B C hCB)]
+      (B.toSubgroup ⧸ qD B C hCB)]
     [hfinite' : Finite
-      (B'.toSubgroup ⧸ extensionSubgroup B' C' hC'B')]
+      (B'.toSubgroup ⧸ qD B' C' hC'B')]
     (hB : B = B') (hC : C = C')
-    (x : ambientFixedAddSubgroup A C)
-    (x' : ambientFixedAddSubgroup A C')
+    (x : qK A C)
+    (x' : qK A C')
     (hx : x.1 = x'.1) :
-    ((relativeNorm A B C hCB x : ambientFixedAddSubgroup A B) : A.V) =
+    ((relativeNorm A B C hCB x : qK A B) : A.V) =
       ((relativeNorm A B' C' hC'B' x' :
-        ambientFixedAddSubgroup A B') : A.V) := by
+        qK                      A B') : A.V) := by
   subst B'
   subst C'
   have hle : hCB = hC'B' := Subsingleton.elim _ _
@@ -5486,21 +5486,21 @@ theorem relativeNorm_coe_eq_of_closedSubgroup_eq
 
 theorem normToBase_abstractFixedFieldUnit_val_of_isSeparable
     (H : ClosedSubgroup (Gal(Ω / K)))
-    [Finite ((baseField (Gal(Ω / K))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / K))) H (le_baseField H))]
-    [FiniteDimensional K (abstractFixedField K Ω H)]
-    [Algebra.IsSeparable K (abstractFixedField K Ω H)]
-    (x : (abstractFixedField K Ω H)ˣ) :
+    [Finite ((qY (Gal(Ω / K))).toSubgroup ⧸
+      qD (qY (Gal(Ω / K))) H (qj H))]
+    [FiniteDimensional K (qC K Ω H)]
+    [Algebra.IsSeparable K (qC K Ω H)]
+    (x : (qC K Ω H)ˣ) :
     ((Additive.toMul
-      ((normToBase (galoisAmbientUnitsRep K Ω) H
-        (abstractFixedFieldUnitsEquivGaloisFixed K Ω H
+      ((normToBase (qF K Ω) H
+        (qL K Ω H
           (Additive.ofMul x))).1 : Additive Ωˣ) : Ωˣ) : Ω) =
       algebraMap K Ω (Algebra.norm K
-        (x : abstractFixedField K Ω H)) := by
-  let E := abstractFixedField K Ω H
-  let y : ambientFixedAddSubgroup (galoisAmbientUnitsRep K Ω) H :=
-    abstractFixedFieldUnitsEquivGaloisFixed K Ω H (Additive.ofMul x)
-  let yE := intermediateFieldUnitsEquivGaloisFixed K Ω E (Additive.ofMul x)
+        (x : qC                 K Ω H)) := by
+  let E := qC K Ω H
+  let y : qK (qF K Ω) H :=
+    qL K Ω H (Additive.ofMul x)
+  let yE := qR K Ω E (Additive.ofMul x)
   have hy : yE.1 = y.1 := by
     rw [intermediateFieldUnitsEquivGaloisFixed_coe]
     exact (abstractFixedFieldUnitsEquivGaloisFixed_coe
@@ -5508,11 +5508,11 @@ theorem normToBase_abstractFixedFieldUnit_val_of_isSeparable
   have hnorm :=
     relativeNorm_intermediateFieldUnit_val_of_isSeparable K Ω E x
   have htransport := relativeNorm_coe_eq_of_closedSubgroup_eq
-    (galoisAmbientUnitsRep K Ω)
+    (qF K Ω)
     (closedFixingSubgroup K Ω (⊥ : IntermediateField K Ω))
-    (baseField (Gal(Ω / K)))
+    (qY (Gal(Ω / K)))
     (closedFixingSubgroup K Ω E) H
-    (fixingSubgroupLeBase K Ω E) (le_baseField H)
+    (qd K Ω E) (qj H)
     (closedFixingSubgroup_bot_eq_baseField K Ω)
     (closedFixingSubgroup_abstractFixedField_eq K Ω H)
     yE y hy
@@ -5520,47 +5520,47 @@ theorem normToBase_abstractFixedFieldUnit_val_of_isSeparable
     (fun z : Additive Ωˣ => ((Additive.toMul z : Ωˣ) : Ω)) htransport
   change
     ((Additive.toMul
-      ((normToBase (galoisAmbientUnitsRep K Ω) H y).1 :
+      ((normToBase (qF K Ω) H y).1 :
         Additive Ωˣ) : Ωˣ) : Ω) = _
   exact htransport'.symm.trans hnorm
  
 
-theorem localBaseValuation_normToBase_abstractFixedFieldUnit
+theorem zb
     (K : Type) [Field K] [CharZero K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K]
     (H : ClosedSubgroup (Gal(SeparableClosure K / K)))
-    [Finite ((baseField (Gal(SeparableClosure K / K))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(SeparableClosure K / K))) H
-        (le_baseField H))]
+    [Finite ((qY (Gal(SeparableClosure K / K))).toSubgroup ⧸
+      qD (qY (Gal(SeparableClosure K / K))) H
+        (qj H))]
     [FiniteDimensional K
-      (abstractFixedField K (SeparableClosure K) H)]
-    (x : (abstractFixedField K (SeparableClosure K) H)ˣ) :
-    localBaseValuation K
+      (qC K (SeparableClosure K) H)]
+    (x : (qC K (SeparableClosure K) H)ˣ) :
+    qh K
         (normToBase
-          (galoisAmbientUnitsRep K (SeparableClosure K)) H
-          (abstractFixedFieldUnitsEquivGaloisFixed
+          (qF K (SeparableClosure K)) H
+          (qL
             K (SeparableClosure K) H (Additive.ofMul x))) =
       Int.castRingHom ZHat
         (LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K
           (Additive.ofMul
-            (normUnits K (abstractFixedField K (SeparableClosure K) H) x))) := by
-  let E := abstractFixedField K (SeparableClosure K) H
+            (zD        K (qC                 K (SeparableClosure K) H) x))) := by
+  let E := qC K (SeparableClosure K) H
   let a := normToBase
-    (galoisAmbientUnitsRep K (SeparableClosure K)) H
-    (abstractFixedFieldUnitsEquivGaloisFixed
+    (qF K (SeparableClosure K)) H
+    (qL
       K (SeparableClosure K) H (Additive.ofMul x))
-  have ha : (baseFieldUnitsEquiv K).symm a =
-      Additive.ofMul (normUnits K E x) := by
-    apply (baseFieldUnitsEquiv K).injective
-    rw [(baseFieldUnitsEquiv K).apply_symm_apply]
+  have ha : (zF K).symm a =
+      Additive.ofMul (zD        K E x) := by
+    apply (zF K).injective
+    rw [(zF K).apply_symm_apply]
     apply Subtype.ext
     apply Additive.ext
     apply Units.ext
     calc
       ((Additive.toMul
           ((normToBase
-            (galoisAmbientUnitsRep K (SeparableClosure K)) H
-            (abstractFixedFieldUnitsEquivGaloisFixed
+            (qF K (SeparableClosure K)) H
+            (qL
               K (SeparableClosure K) H (Additive.ofMul x))).1 :
               Additive (SeparableClosure K)ˣ) :
             (SeparableClosure K)ˣ) : SeparableClosure K) =
@@ -5569,22 +5569,22 @@ theorem localBaseValuation_normToBase_abstractFixedFieldUnit
         normToBase_abstractFixedFieldUnit_val_of_isSeparable
           K (SeparableClosure K) H x
       _ = algebraMap K (SeparableClosure K)
-          ((normUnits K E x : Kˣ) : K) := by
+          ((zD        K E x : Kˣ) : K) := by
         rw [LocalFieldTheory.normUnits_apply_coe]
       _ =
           ((Additive.toMul
-            ((baseFieldUnitsEquiv K
-              (Additive.ofMul (normUnits K E x))).1 :
+            ((zF K
+              (Additive.ofMul (zD K E x))).1 :
                 Additive (SeparableClosure K)ˣ) :
               (SeparableClosure K)ˣ) : SeparableClosure K) :=
-        (baseFieldUnitsEquiv_val K (normUnits K E x)).symm
+        (baseFieldUnitsEquiv_val K (zD K E x)).symm
   rw [show normToBase
-      (galoisAmbientUnitsRep K (SeparableClosure K)) H
-      (abstractFixedFieldUnitsEquivGaloisFixed
+      (qF K (SeparableClosure K)) H
+      (qL
         K (SeparableClosure K) H (Additive.ofMul x)) = a from rfl]
   change Int.castRingHom ZHat
       (LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K
-        ((baseFieldUnitsEquiv K).symm a)) = _
+        ((zF K).symm a)) = _
   rw [ha]
  
 
@@ -5593,65 +5593,65 @@ theorem localBaseValuation_comp_normToBase_range_eq_residueFinrank
     (K : Type) [Field K] [CharZero K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K]
     (H : ClosedSubgroup (Gal(SeparableClosure K / K)))
-    [Finite ((baseField (Gal(SeparableClosure K / K))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(SeparableClosure K / K))) H
-        (le_baseField H))]
+    [Finite ((qY (Gal(SeparableClosure K / K))).toSubgroup ⧸
+      qD (qY (Gal(SeparableClosure K / K))) H
+        (qj H))]
     [FiniteDimensional K
-      (abstractFixedField K (SeparableClosure K) H)]
-    [ValuativeRel (abstractFixedField K (SeparableClosure K) H)]
-    [TopologicalSpace (abstractFixedField K (SeparableClosure K) H)]
+      (qC K (SeparableClosure K) H)]
+    [ValuativeRel (qC K (SeparableClosure K) H)]
+    [TopologicalSpace (qC K (SeparableClosure K) H)]
     [IsNonarchimedeanLocalField
-      (abstractFixedField K (SeparableClosure K) H)]
+      (qC K (SeparableClosure K) H)]
     [Valuation.HasExtension (ValuativeRel.valuation K)
       (ValuativeRel.valuation
-        (abstractFixedField K (SeparableClosure K) H))]
+        (qC K (SeparableClosure K) H))]
     [hIntegralClosure : IsIntegralClosure
-      ((ValuativeRel.valuation (abstractFixedField K (SeparableClosure K) H)).integer) ((ValuativeRel.valuation (K)).integer)
-      (abstractFixedField K (SeparableClosure K) H)] :
-    ((localBaseValuation K).comp
+      ((ValuativeRel.valuation (qC K (SeparableClosure K) H)).integer) ((ValuativeRel.valuation (K)).integer)
+      (qC K (SeparableClosure K) H)] :
+    ((qh K).comp
       (normToBase
-        (galoisAmbientUnitsRep K (SeparableClosure K)) H)).range =
-      nsmulImage (localBaseValuation K).range
-        (LocalFieldTheory.valuationResidueDegree K (abstractFixedField K (SeparableClosure K) H)) := by
-  let f := LocalFieldTheory.valuationResidueDegree K (abstractFixedField K (SeparableClosure K) H)
+        (qF K (SeparableClosure K)) H)).range =
+      nsmulImage (qh K).range
+        (LocalFieldTheory.valuationResidueDegree K (qC                 K (SeparableClosure K) H)) := by
+  let f := LocalFieldTheory.valuationResidueDegree K (qC K (SeparableClosure K) H)
   ext z
   constructor
   · rintro ⟨a, rfl⟩
     let x : Additive
-        (abstractFixedField K (SeparableClosure K) H)ˣ :=
-      (abstractFixedFieldUnitsEquivGaloisFixed
+        (qC K (SeparableClosure K) H)ˣ :=
+      (qL
         K (SeparableClosure K) H).symm a
-    have hxa : abstractFixedFieldUnitsEquivGaloisFixed
+    have hxa : qL
         K (SeparableClosure K) H x = a :=
-      (abstractFixedFieldUnitsEquivGaloisFixed
+      (qL
         K (SeparableClosure K) H).apply_symm_apply a
     rw [← hxa]
-    change localBaseValuation K
-      (normToBase (galoisAmbientUnitsRep K (SeparableClosure K)) H
-        (abstractFixedFieldUnitsEquivGaloisFixed
+    change qh K
+      (normToBase (qF K (SeparableClosure K)) H
+        (qL
           K (SeparableClosure K) H
             (Additive.ofMul (Additive.toMul x)))) ∈ _
-    rw [localBaseValuation_normToBase_abstractFixedFieldUnit]
+    rw [zb]
     have hnorm :=
-      @v_normUnits_eq_residue_finrank_mul_of_isSeparable
-        K (abstractFixedField K (SeparableClosure K) H)
+      @zh
+        K (qC K (SeparableClosure K) H)
           _ _ _ _ _ _ _ _ _ _ _ _ _ hIntegralClosure (Additive.toMul x)
     have hnorm' :
         LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K
             (Additive.ofMul
-              (normUnits K
-                (abstractFixedField K (SeparableClosure K) H)
+              (zD K
+                (qC K (SeparableClosure K) H)
                 (Additive.toMul x))) =
           (f : Int) *
             LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap
-              (abstractFixedField K (SeparableClosure K) H) x := by
+              (qC                 K (SeparableClosure K) H) x := by
       simp only [LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap_apply,f]
       exact hnorm
     rw [hnorm', mem_nsmulImage_iff]
     refine ⟨Int.castRingHom ZHat
         (LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap
-          (abstractFixedField K (SeparableClosure K) H) x),
-      intToProCInteger_mem_localBaseValuation_range K _, ?_⟩
+          (qC K (SeparableClosure K) H) x),
+      qu K _, ?_⟩
     rw [← map_nsmul]
     congr 1
   · rw [mem_nsmulImage_iff]
@@ -5660,28 +5660,28 @@ theorem localBaseValuation_comp_normToBase_range_eq_residueFinrank
     obtain ⟨m, rfl⟩ := hw
     obtain ⟨x, hx⟩ :=
       LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap_surjective
-        (abstractFixedField K (SeparableClosure K) H) m
-    refine ⟨abstractFixedFieldUnitsEquivGaloisFixed
+        (qC K (SeparableClosure K) H) m
+    refine ⟨qL
       K (SeparableClosure K) H x, ?_⟩
-    change localBaseValuation K
-      (normToBase (galoisAmbientUnitsRep K (SeparableClosure K)) H
-        (abstractFixedFieldUnitsEquivGaloisFixed
+    change qh K
+      (normToBase (qF K (SeparableClosure K)) H
+        (qL
           K (SeparableClosure K) H
             (Additive.ofMul (Additive.toMul x)))) = z
-    rw [localBaseValuation_normToBase_abstractFixedFieldUnit]
+    rw [zb]
     have hnorm :=
-      @v_normUnits_eq_residue_finrank_mul_of_isSeparable
-        K (abstractFixedField K (SeparableClosure K) H)
+      @zh
+        K (qC K (SeparableClosure K) H)
           _ _ _ _ _ _ _ _ _ _ _ _ _ hIntegralClosure (Additive.toMul x)
     have hnorm' :
         LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap K
             (Additive.ofMul
-              (normUnits K
-                (abstractFixedField K (SeparableClosure K) H)
+              (zD K
+                (qC K (SeparableClosure K) H)
                 (Additive.toMul x))) =
           (f : Int) *
             LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap
-              (abstractFixedField K (SeparableClosure K) H) x := by
+              (qC                 K (SeparableClosure K) H) x := by
       simp only [LocalFieldTheory.IsNonarchimedeanLocalField.valuationMap_apply,f]
       exact hnorm
     rw [hnorm', hx]
@@ -5705,14 +5705,14 @@ universe u v w
 variable (k : Type u) (L : Type v)
   [Field k] [Fintype k] [Field L] [Finite L] [Algebra k L]
  
-private def finiteResidueFrobeniusIntegerPowers :
+private def zp :
     ℤ →+ Additive (L ≃ₐ[k] L) :=
   zmultiplesHom (Additive (L ≃ₐ[k] L)) (Additive.ofMul
     (FiniteField.frobeniusAlgEquivOfAlgebraic k L))
  
 
-private theorem finiteResidueFrobeniusIntegerPowers_degree_eq_zero :
-    finiteResidueFrobeniusIntegerPowers k L (Module.finrank k L) = 0 := by
+private theorem zg :
+    zp                                  k L (Module.finrank k L) = 0 := by
   apply Additive.ext
   change (FiniteField.frobeniusAlgEquivOfAlgebraic k L) ^
       (Module.finrank k L : ℤ) = 1
@@ -5720,22 +5720,22 @@ private theorem finiteResidueFrobeniusIntegerPowers_degree_eq_zero :
   rw [zpow_natCast, pow_orderOf_eq_one]
  
 
-def finiteResidueFrobeniusExponentHom :
+def qQ :
     Multiplicative (ZMod (Module.finrank k L)) →* (L ≃ₐ[k] L) :=
   AddMonoidHom.toMultiplicative
     (ZMod.lift (Module.finrank k L)
-      ⟨finiteResidueFrobeniusIntegerPowers k L,
-        finiteResidueFrobeniusIntegerPowers_degree_eq_zero k L⟩)
+      ⟨zp k L,
+        zg k L⟩)
  
 @[simp]
-theorem finiteResidueFrobeniusExponentHom_intCast (m : ℤ) :
-    finiteResidueFrobeniusExponentHom k L
+theorem zC (m : ℤ) :
+    qQ k L
         (Multiplicative.ofAdd (m : ZMod (Module.finrank k L))) =
       (FiniteField.frobeniusAlgEquivOfAlgebraic k L) ^ m := by
   change
     (ZMod.lift (Module.finrank k L)
-      ⟨finiteResidueFrobeniusIntegerPowers k L,
-        finiteResidueFrobeniusIntegerPowers_degree_eq_zero k L⟩)
+      ⟨zp k L,
+        zg k L⟩)
       (m : ZMod (Module.finrank k L)) =
         Additive.ofMul ((FiniteField.frobeniusAlgEquivOfAlgebraic k L) ^ m)
   rw [ZMod.lift_coe]
@@ -5743,69 +5743,69 @@ theorem finiteResidueFrobeniusExponentHom_intCast (m : ℤ) :
  
 @[simp]
 theorem finiteResidueFrobeniusExponentHom_one :
-    finiteResidueFrobeniusExponentHom k L
+    qQ k L
         (Multiplicative.ofAdd (1 : ZMod (Module.finrank k L))) =
       FiniteField.frobeniusAlgEquivOfAlgebraic k L := by
-  simpa using finiteResidueFrobeniusExponentHom_intCast k L 1
+  simpa using zC k L 1
  
 
-theorem finiteResidueFrobeniusExponentHom_surjective :
-    Function.Surjective (finiteResidueFrobeniusExponentHom k L) := by
+theorem zt :
+    Function.Surjective (qQ                                k L) := by
   intro sigma
   obtain ⟨m, hm⟩ :=
     (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow k L).2 sigma
   refine ⟨Multiplicative.ofAdd
     ((m.1 : ℤ) : ZMod (Module.finrank k L)), ?_⟩
-  rw [finiteResidueFrobeniusExponentHom_intCast]
+  rw [zC]
   simpa [zpow_natCast] using hm
  
 theorem finiteResidueFrobeniusExponentHom_injective :
-    Function.Injective (finiteResidueFrobeniusExponentHom k L) := by
+    Function.Injective (qQ                                k L) := by
   let : NeZero (Module.finrank k L) := ⟨Module.finrank_pos.ne'⟩
   have hcard :
       Nat.card (Multiplicative (ZMod (Module.finrank k L))) =
         Nat.card (L ≃ₐ[k] L) := by
     rw [Nat.card_congr Multiplicative.toAdd,
       Nat.card_zmod, IsGalois.card_aut_eq_finrank]
-  exact ((finiteResidueFrobeniusExponentHom_surjective k L).bijective_of_nat_card_le
+  exact ((zt k L).bijective_of_nat_card_le
     hcard.le).1
  
-def finiteResidueFrobeniusExponentEquiv :
+def zq :
     Multiplicative (ZMod (Module.finrank k L)) ≃* (L ≃ₐ[k] L) :=
-  MulEquiv.ofBijective (finiteResidueFrobeniusExponentHom k L)
+  MulEquiv.ofBijective (qQ k L)
     ⟨finiteResidueFrobeniusExponentHom_injective k L,
-      finiteResidueFrobeniusExponentHom_surjective k L⟩
+      zt k L⟩
  
 
-def finiteResidueFrobeniusFromZHat :
+def qb :
     ZHatMul →ₜ* (L ≃ₐ[k] L) where
-  toFun z := finiteResidueFrobeniusExponentHom k L
+  toFun z := qQ k L
     (Multiplicative.ofAdd
-      (zHatReduction (Module.finrank k L) Module.finrank_pos z.toAdd))
+      (qT (Module.finrank k L) Module.finrank_pos z.toAdd))
   map_one' := by
-    apply (finiteResidueFrobeniusExponentHom k L).map_one
+    apply (qQ k L).map_one
   map_mul' x y := by
-    apply (finiteResidueFrobeniusExponentHom k L).map_mul
+    apply (qQ k L).map_mul
   continuous_toFun := by
     apply continuous_of_discreteTopology.comp
     exact continuous_ofAdd.comp
-      ((zHatReduction (Module.finrank k L) Module.finrank_pos).continuous_toFun.comp
+      ((qT (Module.finrank k L) Module.finrank_pos).continuous_toFun.comp
         continuous_toAdd)
  
 @[simp]
-theorem finiteResidueFrobeniusFromZHat_apply (z : ZHatMul) :
-    finiteResidueFrobeniusFromZHat k L z =
-      finiteResidueFrobeniusExponentHom k L
+theorem qp (z : ZHatMul) :
+    qb k L z =
+      qQ k L
         (Multiplicative.ofAdd
-          (zHatReduction (Module.finrank k L) Module.finrank_pos z.toAdd)) :=
+          (qT (Module.finrank k L) Module.finrank_pos z.toAdd)) :=
   rfl
  
 @[simp]
 theorem finiteResidueFrobeniusFromZHat_one :
-    finiteResidueFrobeniusFromZHat k L
+    qb k L
         (Multiplicative.ofAdd (1 : ZHat)) =
       FiniteField.frobeniusAlgEquivOfAlgebraic k L := by
-  rw [finiteResidueFrobeniusFromZHat_apply]
+  rw [qp]
   exact finiteResidueFrobeniusExponentHom_one k L
 section Tower
 variable {E : Type v} {F : Type w}
@@ -5839,8 +5839,8 @@ theorem restrictNormalHom_finiteResidueFrobenius :
 theorem restrictNormalHom_finiteResidueFrobeniusExponentHom
     (z : Multiplicative (ZMod (Module.finrank k F))) :
     AlgEquiv.restrictNormalHom E
-        (finiteResidueFrobeniusExponentHom k F z) =
-      finiteResidueFrobeniusExponentHom k E
+        (qQ k F z) =
+      qQ k E
         (Multiplicative.ofAdd
           (ZMod.castHom
             (show Module.finrank k E ∣ Module.finrank k F from
@@ -5855,7 +5855,7 @@ theorem restrictNormalHom_finiteResidueFrobeniusExponentHom
   subst z
   apply AlgEquiv.ext
   intro x
-  rw [finiteResidueFrobeniusExponentHom_intCast]
+  rw [zC]
   simp only [toAdd_ofAdd]
   have hred :
       ZMod.castHom
@@ -5866,7 +5866,7 @@ theorem restrictNormalHom_finiteResidueFrobeniusExponentHom
           (m : ZMod (Module.finrank k F)) =
         (m : ZMod (Module.finrank k E)) := by
     exact map_intCast _ m
-  rw [hred, finiteResidueFrobeniusExponentHom_intCast]
+  rw [hred, zC]
   have hfrob := restrictNormalHom_finiteResidueFrobenius
     (k := k) (E := E) (F := F)
   have hpow := congrArg (fun sigma : E ≃ₐ[k] E => sigma ^ m) hfrob
@@ -5876,11 +5876,11 @@ theorem restrictNormalHom_finiteResidueFrobeniusExponentHom
 
 theorem restrictNormalHom_finiteResidueFrobeniusFromZHat (z : ZHatMul) :
     AlgEquiv.restrictNormalHom E
-        (finiteResidueFrobeniusFromZHat k F z) =
-      finiteResidueFrobeniusFromZHat k E z := by
-  rw [finiteResidueFrobeniusFromZHat_apply,
+        (qb k F z) =
+      qb                             k E z := by
+  rw [qp,
     restrictNormalHom_finiteResidueFrobeniusExponentHom,
-    finiteResidueFrobeniusFromZHat_apply]
+    qp]
   congr 2
   apply Multiplicative.ext
   exact zHatReduction_transition
@@ -5908,16 +5908,16 @@ variable (k : Type u) (Omega : Type v)
   [IsGalois k Omega]
  
 
-def finiteResidueFrobeniusIntermediate
+def qi
     (E : FiniteGaloisIntermediateField k Omega) :
     ZHatMul →ₜ* (E ≃ₐ[k] E) := by
   letI : Finite E := Module.finite_of_finite k
-  exact finiteResidueFrobeniusFromZHat k E
+  exact qb k E
  
 
 private def residueFrobeniusLimitPoint (z : ZHatMul) :
     limit (InfiniteGalois.asProfiniteGaloisGroupFunctor k Omega) where
-  val := fun E => finiteResidueFrobeniusIntermediate k Omega E.unop z
+  val := fun E => qi k Omega E.unop z
   property := by
     intro E F f
     algebraize [Subsemiring.inclusion <| leOfHom f.1]
@@ -5926,8 +5926,8 @@ private def residueFrobeniusLimitPoint (z : ZHatMul) :
     let : Finite F.unop := Module.finite_of_finite k
     let : Finite E.unop := Module.finite_of_finite k
     change AlgEquiv.restrictNormalHom F.unop
-        (finiteResidueFrobeniusFromZHat k E.unop z) =
-      finiteResidueFrobeniusFromZHat k F.unop z
+        (qb k E.unop z) =
+      qb k F.unop z
     exact restrictNormalHom_finiteResidueFrobeniusFromZHat
       (k := k) (E := F.unop) (F := E.unop) z
  
@@ -5938,17 +5938,17 @@ def residueFrobeniusToLimit :
   map_one' := by
     apply Subtype.ext
     funext E
-    exact (finiteResidueFrobeniusIntermediate k Omega E.unop).map_one
+    exact (qi k Omega E.unop).map_one
   map_mul' x y := by
     apply Subtype.ext
     funext E
-    exact (finiteResidueFrobeniusIntermediate k Omega E.unop).map_mul x y
+    exact (qi k Omega E.unop).map_mul x y
   continuous_toFun := by
     have hcontinuous (E : (FiniteGaloisIntermediateField k Omega)ᵒᵖ) :
         @Continuous ZHatMul (E.unop ≃ₐ[k] E.unop)
           inferInstance (krullTopology k E.unop)
-          (finiteResidueFrobeniusIntermediate k Omega E.unop) :=
-      (finiteResidueFrobeniusIntermediate k Omega E.unop).continuous_toFun
+          (qi k Omega E.unop) :=
+      (qi k Omega E.unop).continuous_toFun
     let (E : (FiniteGaloisIntermediateField k Omega)ᵒᵖ) :
         TopologicalSpace (E.unop ≃ₐ[k] E.unop) :=
       ((InfiniteGalois.asProfiniteGaloisGroupFunctor k Omega).obj E).toProfinite.toTop.str
@@ -5956,7 +5956,7 @@ def residueFrobeniusToLimit :
     exact continuous_pi fun E => by
       change @Continuous ZHatMul (E.unop ≃ₐ[k] E.unop)
         inferInstance inferInstance
-        (finiteResidueFrobeniusIntermediate k Omega E.unop)
+        (qi k Omega E.unop)
       rw [show
         (inferInstance : TopologicalSpace (E.unop ≃ₐ[k] E.unop)) =
           krullTopology k E.unop by
@@ -5965,16 +5965,16 @@ def residueFrobeniusToLimit :
       exact hcontinuous E
  
 
-def residueAbsoluteFrobenius : ZHatMul →ₜ* (Omega ≃ₐ[k] Omega) :=
+def qV : ZHatMul →ₜ* (Omega ≃ₐ[k] Omega) :=
   (ContinuousMonoidHom.toContinuousMonoidHom
     (InfiniteGalois.continuousMulEquivToLimit k Omega).symm).comp
     (residueFrobeniusToLimit k Omega)
  
 
-theorem restrictNormalHom_residueAbsoluteFrobenius
+theorem qo
     (z : ZHatMul) (E : FiniteGaloisIntermediateField k Omega) :
-    AlgEquiv.restrictNormalHom E (residueAbsoluteFrobenius k Omega z) =
-      finiteResidueFrobeniusIntermediate k Omega E z := by
+    AlgEquiv.restrictNormalHom E (qV k Omega z) =
+      qi                                 k Omega E z := by
   have hcomponent := congrArg (fun q => q.val (op E))
     ((InfiniteGalois.continuousMulEquivToLimit k Omega).apply_symm_apply
       (residueFrobeniusToLimit k Omega z))
@@ -5984,10 +5984,10 @@ theorem restrictNormalHom_residueAbsoluteFrobenius
 theorem restrictNormalHom_residueAbsoluteFrobenius_one
     (E : FiniteGaloisIntermediateField k Omega) :
     AlgEquiv.restrictNormalHom E
-        (residueAbsoluteFrobenius k Omega
+        (qV k Omega
           (Multiplicative.ofAdd (1 : ZHat))) =
       FiniteField.frobeniusAlgEquivOfAlgebraic k E := by
-  rw [restrictNormalHom_residueAbsoluteFrobenius]
+  rw [qo]
   let : Finite E := Module.finite_of_finite k
   exact finiteResidueFrobeniusFromZHat_one k E
  
@@ -6016,14 +6016,14 @@ theorem restrictNormalHom_frobeniusAlgEquivOfAlgebraic
 
 @[simp]
 theorem residueAbsoluteFrobenius_one :
-    residueAbsoluteFrobenius k Omega
+    qV k Omega
         (Multiplicative.ofAdd (1 : ZHat)) =
       FiniteField.frobeniusAlgEquivOfAlgebraic k Omega := by
   apply (InfiniteGalois.continuousMulEquivToLimit k Omega).injective
   apply Subtype.ext
   funext E
   change AlgEquiv.restrictNormalHom E.unop
-      (residueAbsoluteFrobenius k Omega
+      (qV k Omega
         (Multiplicative.ofAdd (1 : ZHat))) =
     AlgEquiv.restrictNormalHom E.unop
       (FiniteField.frobeniusAlgEquivOfAlgebraic k Omega)
@@ -6177,8 +6177,8 @@ theorem finrank_finiteResidueGaloisIntermediateFieldIn
  
 
 
-theorem residueAbsoluteFrobenius_isAlgClosure_injective :
-    Function.Injective (residueAbsoluteFrobenius k Omega) := by
+theorem zm :
+    Function.Injective (qV                       k Omega) := by
   intro z w hzw
   apply Multiplicative.ext
   apply ZHat.ext
@@ -6186,21 +6186,21 @@ theorem residueAbsoluteFrobenius_isAlgClosure_injective :
   let : NeZero n := ⟨Nat.ne_of_gt hn⟩
   let E := finiteResidueGaloisIntermediateFieldIn k Omega n
   have hrestriction := congrArg (AlgEquiv.restrictNormalHom E) hzw
-  rw [restrictNormalHom_residueAbsoluteFrobenius (z := z) (E := E),
-    restrictNormalHom_residueAbsoluteFrobenius (z := w) (E := E)] at hrestriction
+  rw [qo (z := z) (E := E),
+    qo (z := w) (E := E)] at hrestriction
   let : Finite E := Module.finite_of_finite k
-  change finiteResidueFrobeniusFromZHat k E z =
-    finiteResidueFrobeniusFromZHat k E w at hrestriction
-  rw [finiteResidueFrobeniusFromZHat_apply,
-    finiteResidueFrobeniusFromZHat_apply] at hrestriction
+  change qb k E z =
+    qb k E w at hrestriction
+  rw [qp,
+    qp] at hrestriction
   have hcoordinate := congrArg Multiplicative.toAdd
     (finiteResidueFrobeniusExponentHom_injective k E hrestriction)
   have hdegree : Module.finrank k E = n := by
     exact finrank_finiteResidueGaloisIntermediateFieldIn
       k Omega n
   simp only [toAdd_ofAdd] at hcoordinate
-  change zHatReduction (Module.finrank k E) Module.finrank_pos z.toAdd =
-    zHatReduction (Module.finrank k E) Module.finrank_pos w.toAdd at hcoordinate
+  change qT (Module.finrank k E) Module.finrank_pos z.toAdd =
+    qT (Module.finrank k E) Module.finrank_pos w.toAdd at hcoordinate
   have hdiv : n ∣ Module.finrank k E := by simp [hdegree]
   have hcast := congrArg (ZMod.castHom hdiv (ZMod n)) hcoordinate
   rw [zHatReduction_transition hn Module.finrank_pos hdiv z.toAdd,
@@ -6235,11 +6235,11 @@ theorem mem_range_algebraMap_iff_frobenius_fixed_in
  
 noncomputable def residueAbsoluteFrobeniusRangeIn :
     ClosedSubgroup (Omega ≃ₐ[k] Omega) where
-  toSubgroup := (residueAbsoluteFrobenius k Omega).toMonoidHom.range
+  toSubgroup := (qV k Omega).toMonoidHom.range
   isClosed' := by
-    change IsClosed (Set.range (residueAbsoluteFrobenius k Omega))
+    change IsClosed (Set.range (qV k Omega))
     exact (isCompact_range
-      (residueAbsoluteFrobenius k Omega).continuous_toFun).isClosed
+      (qV k Omega).continuous_toFun).isClosed
  
 theorem fixedField_residueAbsoluteFrobeniusRangeIn :
     IntermediateField.fixedField
@@ -6250,7 +6250,7 @@ theorem fixedField_residueAbsoluteFrobeniusRangeIn :
         FiniteField.frobeniusAlgEquivOfAlgebraic k Omega ∈
           residueAbsoluteFrobeniusRangeIn k Omega := by
       change FiniteField.frobeniusAlgEquivOfAlgebraic k Omega ∈
-        (residueAbsoluteFrobenius k Omega).toMonoidHom.range
+        (qV k Omega).toMonoidHom.range
       exact ⟨Multiplicative.ofAdd (1 : ZHat),
         residueAbsoluteFrobenius_one k Omega⟩
     rw [IntermediateField.mem_fixedField_iff] at hx
@@ -6270,8 +6270,8 @@ theorem residueAbsoluteFrobeniusRangeIn_eq_top :
     IntermediateField.fixingSubgroup_bot] at hfixed
   exact hfixed.symm
  
-theorem residueAbsoluteFrobenius_isAlgClosure_surjective :
-    Function.Surjective (residueAbsoluteFrobenius k Omega) := by
+theorem zj :
+    Function.Surjective (qV                       k Omega) := by
   intro sigma
   have hsigma : sigma ∈
       (residueAbsoluteFrobeniusRangeIn k Omega).toSubgroup := by
@@ -6283,17 +6283,17 @@ theorem residueAbsoluteFrobenius_isAlgClosure_surjective :
 noncomputable def residueAbsoluteFrobeniusEquivIn :
     ZHatMul ≃ₜ* (Omega ≃ₐ[k] Omega) where
   toMulEquiv := MulEquiv.ofBijective
-    (residueAbsoluteFrobenius k Omega).toMonoidHom
-    ⟨residueAbsoluteFrobenius_isAlgClosure_injective k Omega,
-      residueAbsoluteFrobenius_isAlgClosure_surjective k Omega⟩
-  continuous_toFun := (residueAbsoluteFrobenius k Omega).continuous_toFun
+    (qV k Omega).toMonoidHom
+    ⟨zm k Omega,
+      zj k Omega⟩
+  continuous_toFun := (qV k Omega).continuous_toFun
   continuous_invFun :=
     Continuous.continuous_symm_of_equiv_compact_to_t2
       (f := (MulEquiv.ofBijective
-        (residueAbsoluteFrobenius k Omega).toMonoidHom
-        ⟨residueAbsoluteFrobenius_isAlgClosure_injective k Omega,
-          residueAbsoluteFrobenius_isAlgClosure_surjective k Omega⟩).toEquiv)
-      (residueAbsoluteFrobenius k Omega).continuous_toFun
+        (qV k Omega).toMonoidHom
+        ⟨zm k Omega,
+          zj k Omega⟩).toEquiv)
+      (qV k Omega).continuous_toFun
  
 
 noncomputable def residueAbsoluteDegreeIn :
@@ -6305,18 +6305,18 @@ theorem finiteResidueFrobeniusExponentEquiv_symm_restrict_in
     (sigma : Omega ≃ₐ[k] Omega)
     (E : FiniteGaloisIntermediateField k Omega) :
     letI : Finite E := Module.finite_of_finite k
-    (finiteResidueFrobeniusExponentEquiv k E).symm
+    (zq k E).symm
         (AlgEquiv.restrictNormalHom E sigma) =
       Multiplicative.ofAdd
-        (zHatReduction (Module.finrank k E) Module.finrank_pos
+        (qT (Module.finrank k E) Module.finrank_pos
           (residueAbsoluteDegreeIn k Omega sigma).toAdd) := by
   let : Finite E := Module.finite_of_finite k
-  apply (finiteResidueFrobeniusExponentEquiv k E).injective
-  rw [(finiteResidueFrobeniusExponentEquiv k E).apply_symm_apply]
+  apply (zq k E).injective
+  rw [(zq k E).apply_symm_apply]
   change AlgEquiv.restrictNormalHom E sigma =
-    finiteResidueFrobeniusIntermediate k Omega E
+    qi k Omega E
       (residueAbsoluteDegreeIn k Omega sigma)
-  rw [← restrictNormalHom_residueAbsoluteFrobenius]
+  rw [← qo]
   congr 1
   exact ((residueAbsoluteFrobeniusEquivIn k Omega).apply_symm_apply sigma).symm
 end
@@ -6380,7 +6380,7 @@ section PurelyInseparableComap
 variable {F Omega : Type u} [Field F] [Field Omega] [Algebra F Omega]
  
 
-def valuationSubringComapMap (A : ValuationSubring Omega) :
+def zX (A : ValuationSubring Omega) :
     A.comap (algebraMap F Omega) →+* A where
   toFun x := ⟨algebraMap F Omega x, x.property⟩
   map_one' := by ext; simp
@@ -6389,15 +6389,15 @@ def valuationSubringComapMap (A : ValuationSubring Omega) :
   map_add' x y := by ext; simp
  
 theorem valuationSubringComapMap_isLocalHom (A : ValuationSubring Omega) :
-    IsLocalHom (valuationSubringComapMap (F := F) A) := by
+    IsLocalHom (zX                       (F := F) A) := by
   constructor
   intro x hx
   obtain ⟨u, hu⟩ := hx
   have hx0 : (x : F) ≠ 0 := by
     intro hzero
-    have hmapZero : valuationSubringComapMap (F := F) A x = 0 := by
+    have hmapZero : zX                       (F := F) A x = 0 := by
       apply Subtype.ext
-      simp [valuationSubringComapMap, hzero]
+      simp [zX, hzero]
     exact Units.ne_zero u (hu.trans hmapZero)
   let xinv : A.comap (algebraMap F Omega) :=
     ⟨(x : F)⁻¹, by
@@ -6426,16 +6426,16 @@ noncomputable def valuationSubringComapResidueMap
     (A : ValuationSubring Omega) :
     IsLocalRing.ResidueField (A.comap (algebraMap F Omega)) →+*
       IsLocalRing.ResidueField A := by
-  letI : IsLocalHom (valuationSubringComapMap (F := F) A) :=
+  letI : IsLocalHom (zX (F := F) A) :=
     valuationSubringComapMap_isLocalHom (F := F) A
-  exact IsLocalRing.ResidueField.map (valuationSubringComapMap (F := F) A)
+  exact IsLocalRing.ResidueField.map (zX (F := F) A)
  
 @[simp] theorem valuationSubringComapResidueMap_residue
     (A : ValuationSubring Omega)
     (x : A.comap (algebraMap F Omega)) :
     valuationSubringComapResidueMap (F := F) A
         (IsLocalRing.residue (A.comap (algebraMap F Omega)) x) =
-      IsLocalRing.residue A (valuationSubringComapMap (F := F) A x) :=
+      IsLocalRing.residue A (zX (F := F) A x) :=
   rfl
  
 
@@ -6526,7 +6526,7 @@ noncomputable def residueDatumIn : DegreeData (Omega ≃ₐ[k] Omega) where
   degree := residueAbsoluteDegreeIn k Omega
   degree_surjective := (residueAbsoluteFrobeniusEquivIn k Omega).symm.surjective
 omit [Fintype k] [Algebra.IsAlgebraic k Omega] [IsAlgClosed Omega] in
-private theorem mem_fixingSubgroup_iff_restrictNormalHom_eq_one
+private theorem zo
     (E : FiniteGaloisIntermediateField k Omega)
     (sigma : Omega ≃ₐ[k] Omega) :
     sigma ∈ E.toIntermediateField.fixingSubgroup ↔
@@ -6561,12 +6561,12 @@ theorem residueDatumIn_fieldImage_closedFixingSubgroup
   · rintro ⟨sigma, rfl⟩
     change (residueAbsoluteDegreeIn k Omega sigma.1).toAdd ∈
       (zHatMulNat (Module.finrank k E)).toAddMonoidHom.range
-    rw [zHatMulNat_range_eq_ker_reduction
+    rw [zw
       (Module.finrank k E) Module.finrank_pos]
-    change zHatReduction (Module.finrank k E) Module.finrank_pos
+    change qT (Module.finrank k E) Module.finrank_pos
       (residueAbsoluteDegreeIn k Omega sigma.1).toAdd = 0
     have hrestrict : AlgEquiv.restrictNormalHom E sigma.1 = 1 :=
-      (mem_fixingSubgroup_iff_restrictNormalHom_eq_one
+      (zo
         k Omega E sigma.1).1 sigma.2
     have hcoordinate :=
       finiteResidueFrobeniusExponentEquiv_symm_restrict_in
@@ -6576,18 +6576,18 @@ theorem residueDatumIn_fieldImage_closedFixingSubgroup
   · intro hz
     change z.toAdd ∈
       (zHatMulNat (Module.finrank k E)).toAddMonoidHom.range at hz
-    rw [zHatMulNat_range_eq_ker_reduction
+    rw [zw
       (Module.finrank k E) Module.finrank_pos] at hz
-    refine ⟨⟨residueAbsoluteFrobenius k Omega z, ?_⟩, ?_⟩
-    · apply (mem_fixingSubgroup_iff_restrictNormalHom_eq_one
-        k Omega E (residueAbsoluteFrobenius k Omega z)).2
-      rw [restrictNormalHom_residueAbsoluteFrobenius]
-      change finiteResidueFrobeniusFromZHat k E z = 1
-      rw [finiteResidueFrobeniusFromZHat_apply]
-      change finiteResidueFrobeniusExponentHom k E
+    refine ⟨⟨qV k Omega z, ?_⟩, ?_⟩
+    · apply (zo
+        k Omega E (qV k Omega z)).2
+      rw [qo]
+      change qb k E z = 1
+      rw [qp]
+      change qQ k E
         (Multiplicative.ofAdd
-          (zHatReduction (Module.finrank k E) Module.finrank_pos z.toAdd)) = 1
-      rw [show zHatReduction (Module.finrank k E) Module.finrank_pos z.toAdd = 0
+          (qT (Module.finrank k E) Module.finrank_pos z.toAdd)) = 1
+      rw [show qT (Module.finrank k E) Module.finrank_pos z.toAdd = 0
         from hz]
       simp
     · exact (residueAbsoluteFrobeniusEquivIn k Omega).symm_apply_apply z
@@ -6618,7 +6618,7 @@ variable [Algebra.IsAlgebraic K L]
 omit [Algebra.IsAlgebraic K L] in
 private theorem mem_decompositionGroup_iff_apply_mem
     (A : _root_.ValuationSubring L) (sigma : L ≃ₐ[K] L) :
-    sigma ∈ decompositionGroup K A ↔
+    sigma ∈ qH K A ↔
       ∀ x : L, sigma x ∈ A ↔ x ∈ A := by
   change sigma • A = A ↔ _
   constructor
@@ -6638,7 +6638,7 @@ private theorem mem_decompositionGroup_iff_apply_mem
 
 theorem decompositionGroup_isClosed
     (A : _root_.ValuationSubring L) :
-    IsClosed (decompositionGroup K A : Set (L ≃ₐ[K] L)) where
+    IsClosed (qH K A : Set (L ≃ₐ[K] L)) where
   isOpen_compl := isOpen_iff_mem_nhds.mpr fun sigma hsigma => by
     rw [Set.mem_compl_iff, SetLike.mem_coe,
       mem_decompositionGroup_iff_apply_mem] at hsigma
@@ -6758,42 +6758,42 @@ variable (K : Type u) {L : Type v} [Field K] [Field L] [Algebra K L]
 variable [IsGalois K L]
  
 
-abbrev decompositionFixedSubring (A : _root_.ValuationSubring L) : Subring A :=
-  FixedPoints.subring A (decompositionGroup K A)
+abbrev qO (A : _root_.ValuationSubring L) : Subring A :=
+  FixedPoints.subring A (qH K A)
  
-abbrev decompositionFixedMaximalIdeal (A : _root_.ValuationSubring L) :
-    Ideal (decompositionFixedSubring K A) :=
-  (IsLocalRing.maximalIdeal A).comap (decompositionFixedSubring K A).subtype
+abbrev qS (A : _root_.ValuationSubring L) :
+    Ideal (qO K A) :=
+  (IsLocalRing.maximalIdeal A).comap (qO K A).subtype
  
-abbrev decompositionResidueField (A : _root_.ValuationSubring L) :=
-  decompositionFixedSubring K A ⧸ decompositionFixedMaximalIdeal K A
+abbrev qG (A : _root_.ValuationSubring L) :=
+  qO K A ⧸ qS K A
  
-abbrev selectedResidueField (A : _root_.ValuationSubring L) :=
+abbrev qI (A : _root_.ValuationSubring L) :=
   IsLocalRing.ResidueField A
  
-abbrev decompositionFieldValuationSubring
+abbrev zT
     (A : _root_.ValuationSubring L) :
-    _root_.ValuationSubring (decompositionField K A) :=
-  A.comap (decompositionField K A).val
+    _root_.ValuationSubring (zM K A) :=
+  A.comap (zM K A).val
  
 
-def decompositionFieldValuationSubringEquivFixedSubring
+def zd
     (A : _root_.ValuationSubring L) :
-    decompositionFieldValuationSubring K A ≃+*
-      decompositionFixedSubring K A where
+    zT K A ≃+*
+      qO K A where
   toFun z :=
-    ⟨⟨((z : decompositionField K A) : L), z.property⟩, by
+    ⟨⟨((z : zM                 K A) : L), z.property⟩, by
       intro sigma
       apply Subtype.ext
-      change ((sigma : decompositionGroup K A) : L ≃ₐ[K] L)
-          ((z : decompositionField K A) : L) =
-        ((z : decompositionField K A) : L)
+      change ((sigma : qH K A) : L ≃ₐ[K] L)
+          ((z : zM K A) : L) =
+        ((z : zM K A) : L)
       exact (IntermediateField.mem_fixedField_iff
-        (H := decompositionGroup K A) ((z : decompositionField K A) : L)).mp
-          (z : decompositionField K A).property
+        (H := qH K A) ((z : zM K A) : L)).mp
+          (z : zM K A).property
           (sigma : L ≃ₐ[K] L) sigma.property⟩
   invFun r := by
-    let z : decompositionField K A :=
+    let z : zM K A :=
       ⟨((r : A) : L), by
         rw [IntermediateField.mem_fixedField_iff]
         intro sigma hsigma
@@ -6805,21 +6805,21 @@ def decompositionFieldValuationSubringEquivFixedSubring
   map_add' _ _ := by ext; rfl
   map_mul' _ _ := by ext; rfl
  
-instance decompositionFixedSubring.instIsLocalRing
+instance qO.instIsLocalRing
     (A : _root_.ValuationSubring L) :
-    IsLocalRing (decompositionFixedSubring K A) :=
-  (decompositionFieldValuationSubringEquivFixedSubring (K := K) A).isLocalRing
+    IsLocalRing (qO K A) :=
+  (zd (K := K) A).isLocalRing
 private theorem decompositionGroup_action_locallyConstant
     (A : _root_.ValuationSubring L) (a : A) :
-    IsLocallyConstant (fun g : decompositionGroup K A ↦ g • a) := by
+    IsLocallyConstant (fun g : qH                 K A ↦ g • a) := by
   rw [IsLocallyConstant.iff_exists_open]
   intro sigma
   let E : IntermediateField K L := IntermediateField.adjoin K {(a : L)}
   let : FiniteDimensional K E :=
     IntermediateField.adjoin.finiteDimensional
       (Algebra.IsIntegral.isIntegral (a : L))
-  let U : Set (decompositionGroup K A) :=
-    ((↑) : decompositionGroup K A → (L ≃ₐ[K] L)) ⁻¹'
+  let U : Set (qH K A) :=
+    ((↑) : qH K A → (L ≃ₐ[K] L)) ⁻¹'
       (((sigma : L ≃ₐ[K] L)) • (E.fixingSubgroup : Set (L ≃ₐ[K] L)))
   refine ⟨U, E.fixingSubgroup_isOpen.smul
       (sigma : L ≃ₐ[K] L) |>.preimage continuous_subtype_val, ?_, ?_⟩
@@ -6830,14 +6830,14 @@ private theorem decompositionGroup_action_locallyConstant
       (IntermediateField.mem_fixingSubgroup_iff E g).mp hg (a : L)
         (IntermediateField.subset_adjoin (F := K) (S := {(a : L)}) (by simp))
     apply Subtype.ext
-    change (((tau : decompositionGroup K A) : L ≃ₐ[K] L) (a : L)) =
-      (((sigma : decompositionGroup K A) : L ≃ₐ[K] L) (a : L))
+    change (((tau : qH K A) : L ≃ₐ[K] L) (a : L)) =
+      (((sigma : qH K A) : L ≃ₐ[K] L) (a : L))
     rw [← heq]
     simp [AlgEquiv.mul_apply, hga]
-private theorem decompositionGroup_continuousSMul
+private theorem zy
     (A : _root_.ValuationSubring L) :
     letI : TopologicalSpace A := ⊥
-    ContinuousSMul (decompositionGroup K A) A := by
+    ContinuousSMul (qH                 K A) A := by
   let : TopologicalSpace A := ⊥
   let : DiscreteTopology A := ⟨rfl⟩
   constructor
@@ -6846,101 +6846,101 @@ private theorem decompositionGroup_continuousSMul
   exact (decompositionGroup_action_locallyConstant (K := K) A a).continuous
 private theorem decompositionGroup_compactSpace
     (A : _root_.ValuationSubring L) :
-    CompactSpace (decompositionGroup K A) := by
-  have hc : IsCompact (decompositionGroup K A : Set (L ≃ₐ[K] L)) :=
+    CompactSpace (qH                 K A) := by
+  have hc : IsCompact (qH K A : Set (L ≃ₐ[K] L)) :=
     (decompositionGroup_isClosed K A).isCompact
   exact isCompact_iff_compactSpace.mp hc
 omit [IsGalois K L] in
-private theorem decompositionFixedSubring_smulCommClass
+private theorem zH
     (A : _root_.ValuationSubring L) :
-    SMulCommClass (decompositionGroup K A)
-      (decompositionFixedSubring K A) A := by
+    SMulCommClass (qH K A)
+      (qO                        K A) A := by
   constructor
   intro g r x
   change g • ((r : A) * x) = (r : A) * (g • x)
   rw [smul_mul', r.property g]
 omit [IsGalois K L] in
-private theorem decompositionFixedSubring_isInvariant
+private theorem zi
     (A : _root_.ValuationSubring L) :
-    Algebra.IsInvariant (decompositionFixedSubring K A) A
-      (decompositionGroup K A) := by
+    Algebra.IsInvariant (qO K A) A
+      (qH                 K A) := by
   constructor
   intro x hx
   exact ⟨⟨x, hx⟩, rfl⟩
  
-instance decompositionFixedSubring.instSMulCommClass
+instance qO.instSMulCommClass
     (A : _root_.ValuationSubring L) :
-    SMulCommClass (decompositionGroup K A)
-      (decompositionFixedSubring K A) A :=
-  decompositionFixedSubring_smulCommClass (K := K) A
+    SMulCommClass (qH K A)
+      (qO K A) A :=
+  zH (K := K) A
 private theorem decompositionFixedMaximalIdeal_isMaximal
     (A : _root_.ValuationSubring L) :
-    (decompositionFixedMaximalIdeal K A).IsMaximal := by
+    (qS                             K A).IsMaximal := by
   let : TopologicalSpace A := ⊥
   let : DiscreteTopology A := ⟨rfl⟩
-  let : CompactSpace (decompositionGroup K A) :=
+  let : CompactSpace (qH K A) :=
     decompositionGroup_compactSpace (K := K) A
-  let : ContinuousSMul (decompositionGroup K A) A :=
-    decompositionGroup_continuousSMul (K := K) A
-  let : SMulCommClass (decompositionGroup K A)
-      (decompositionFixedSubring K A) A :=
-    decompositionFixedSubring_smulCommClass (K := K) A
-  let : Algebra.IsInvariant (decompositionFixedSubring K A) A
-      (decompositionGroup K A) :=
-    decompositionFixedSubring_isInvariant (K := K) A
-  let : Algebra.IsIntegral (decompositionFixedSubring K A) A :=
+  let : ContinuousSMul (qH K A) A :=
+    zy (K := K) A
+  let : SMulCommClass (qH K A)
+      (qO K A) A :=
+    zH (K := K) A
+  let : Algebra.IsInvariant (qO K A) A
+      (qH K A) :=
+    zi (K := K) A
+  let : Algebra.IsIntegral (qO K A) A :=
     Algebra.IsInvariant.isIntegral_of_profinite
-      (G := decompositionGroup K A)
+      (G := qH K A)
   exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
     (IsLocalRing.maximalIdeal A)
  
-instance decompositionFixedMaximalIdeal.instIsMaximal
+instance qS.instIsMaximal
     (A : _root_.ValuationSubring L) :
-    (decompositionFixedMaximalIdeal K A).IsMaximal :=
+    (qS K A).IsMaximal :=
   decompositionFixedMaximalIdeal_isMaximal (K := K) A
  
 
 theorem decompositionFixedMaximalIdeal_eq_maximalIdeal
     (A : _root_.ValuationSubring L) :
-    decompositionFixedMaximalIdeal K A =
-      IsLocalRing.maximalIdeal (decompositionFixedSubring K A) :=
+    qS K A =
+      IsLocalRing.maximalIdeal (qO K A) :=
   IsLocalRing.eq_maximalIdeal
-    (decompositionFixedMaximalIdeal.instIsMaximal (K := K) A)
+    (qS.instIsMaximal (K := K) A)
  
 
 def decompositionFieldResidueEquiv
     (A : _root_.ValuationSubring L) :
-    IsLocalRing.ResidueField (decompositionFieldValuationSubring K A) ≃+*
-      decompositionResidueField K A :=
+    IsLocalRing.ResidueField (zT K A) ≃+*
+      qG K A :=
   (IsLocalRing.ResidueField.mapEquiv
-      (decompositionFieldValuationSubringEquivFixedSubring (K := K) A)).trans
+      (zd (K := K) A)).trans
     (Ideal.quotientEquivAlgOfEq ℤ
       (decompositionFixedMaximalIdeal_eq_maximalIdeal (K := K) A).symm).toRingEquiv
  
 instance selectedMaximalIdeal.instLiesOver
     (A : _root_.ValuationSubring L) :
     (IsLocalRing.maximalIdeal A).LiesOver
-      (decompositionFixedMaximalIdeal K A) := by
+      (qS                             K A) := by
   constructor
   rfl
  
-noncomputable instance decompositionResidueField.instField
+noncomputable instance qG.instField
     (A : _root_.ValuationSubring L) :
-    Field (decompositionResidueField K A) :=
-  Ideal.Quotient.field (decompositionFixedMaximalIdeal K A)
+    Field (qG K A) :=
+  Ideal.Quotient.field (qS K A)
  
-noncomputable instance selectedResidueField.instAlgebra
+noncomputable instance qI.instAlgebra
     (A : _root_.ValuationSubring L) :
-    Algebra (decompositionResidueField K A) (selectedResidueField A) :=
+    Algebra (qG K A) (qI A) :=
   Ideal.Quotient.algebraQuotientOfLEComap
     (le_of_eq ((IsLocalRing.maximalIdeal A).over_def
-      (decompositionFixedMaximalIdeal K A)))
+      (qS K A)))
 omit [IsGalois K L] in
  
 
 theorem decompositionGroup_maximalIdeal_stabilizer_eq_top
     (A : _root_.ValuationSubring L) :
-    MulAction.stabilizer (decompositionGroup K A)
+    MulAction.stabilizer (qH K A)
         (IsLocalRing.maximalIdeal A) = ⊤ := by
   apply top_unique
   intro sigma _hsigma
@@ -6953,17 +6953,17 @@ theorem decompositionGroup_maximalIdeal_stabilizer_eq_top
   · intro hnonunit hx
     apply hnonunit
     simpa using hx.map (MulSemiringAction.toRingAut
-      (decompositionGroup K A) A sigma⁻¹)
+      (qH K A) A sigma⁻¹)
   · intro hnonunit hx
     apply hnonunit
     simpa using hx.map (MulSemiringAction.toRingAut
-      (decompositionGroup K A) A sigma)
+      (qH K A) A sigma)
  
 
-def decompositionGroupToMaximalIdealStabilizer
+def zS
     (A : _root_.ValuationSubring L) :
-    decompositionGroup K A →*
-      MulAction.stabilizer (decompositionGroup K A)
+    qH K A →*
+      MulAction.stabilizer (qH K A)
         (IsLocalRing.maximalIdeal A) where
   toFun sigma := ⟨sigma, by
     rw [decompositionGroup_maximalIdeal_stabilizer_eq_top (K := K) A]
@@ -6973,14 +6973,14 @@ def decompositionGroupToMaximalIdealStabilizer
  
 def decompositionGroupResidueAction
     (A : _root_.ValuationSubring L) :
-    decompositionGroup K A →*
-      (selectedResidueField A ≃ₐ[decompositionResidueField K A]
-        selectedResidueField A) :=
+    qH K A →*
+      (qI A ≃ₐ[qG K A]
+        qI A) :=
   (Ideal.Quotient.stabilizerHom
       (IsLocalRing.maximalIdeal A)
-      (decompositionFixedMaximalIdeal K A)
-      (decompositionGroup K A)).comp
-    (decompositionGroupToMaximalIdealStabilizer (K := K) A)
+      (qS K A)
+      (qH K A)).comp
+    (zS (K := K) A)
  
 
 theorem decompositionGroupResidueAction_surjective
@@ -6988,55 +6988,55 @@ theorem decompositionGroupResidueAction_surjective
     Function.Surjective (decompositionGroupResidueAction (K := K) A) := by
   let : TopologicalSpace A := ⊥
   let : DiscreteTopology A := ⟨rfl⟩
-  let : CompactSpace (decompositionGroup K A) :=
+  let : CompactSpace (qH K A) :=
     decompositionGroup_compactSpace (K := K) A
-  let : ContinuousSMul (decompositionGroup K A) A :=
-    decompositionGroup_continuousSMul (K := K) A
-  let : SMulCommClass (decompositionGroup K A)
-      (decompositionFixedSubring K A) A :=
-    decompositionFixedSubring_smulCommClass (K := K) A
-  let : Algebra.IsInvariant (decompositionFixedSubring K A) A
-      (decompositionGroup K A) :=
-    decompositionFixedSubring_isInvariant (K := K) A
+  let : ContinuousSMul (qH K A) A :=
+    zy (K := K) A
+  let : SMulCommClass (qH K A)
+      (qO K A) A :=
+    zH (K := K) A
+  let : Algebra.IsInvariant (qO K A) A
+      (qH K A) :=
+    zi (K := K) A
   intro sigma
   obtain ⟨tau, htau⟩ :=
     Ideal.Quotient.stabilizerHom_surjective_of_profinite
-      (G := decompositionGroup K A)
-      (decompositionFixedMaximalIdeal K A)
+      (G := qH K A)
+      (qS K A)
       (IsLocalRing.maximalIdeal A) sigma
   refine ⟨tau.1, ?_⟩
   have htau_eq :
-      decompositionGroupToMaximalIdealStabilizer (K := K) A tau.1 = tau := by
+      zS                                         (K := K) A tau.1 = tau := by
     apply Subtype.ext
     rfl
   change
     Ideal.Quotient.stabilizerHom
         (IsLocalRing.maximalIdeal A)
-        (decompositionFixedMaximalIdeal K A)
-        (decompositionGroup K A)
-        (decompositionGroupToMaximalIdealStabilizer (K := K) A tau.1) =
+        (qS K A)
+        (qH K A)
+        (zS (K := K) A tau.1) =
       sigma
   rw [htau_eq]
   exact htau
  
 instance decompositionResidueExtension_normal
     (A : _root_.ValuationSubring L) :
-    Normal (decompositionResidueField K A) (selectedResidueField A) := by
+    Normal (qG                        K A) (qI                   A) := by
   let : TopologicalSpace A := ⊥
   let : DiscreteTopology A := ⟨rfl⟩
-  let : CompactSpace (decompositionGroup K A) :=
+  let : CompactSpace (qH K A) :=
     decompositionGroup_compactSpace (K := K) A
-  let : ContinuousSMul (decompositionGroup K A) A :=
-    decompositionGroup_continuousSMul (K := K) A
-  let : SMulCommClass (decompositionGroup K A)
-      (decompositionFixedSubring K A) A :=
-    decompositionFixedSubring_smulCommClass (K := K) A
-  let : Algebra.IsInvariant (decompositionFixedSubring K A) A
-      (decompositionGroup K A) :=
-    decompositionFixedSubring_isInvariant (K := K) A
+  let : ContinuousSMul (qH K A) A :=
+    zy (K := K) A
+  let : SMulCommClass (qH K A)
+      (qO K A) A :=
+    zH (K := K) A
+  let : Algebra.IsInvariant (qO K A) A
+      (qH K A) :=
+    zi (K := K) A
   exact RamificationTheory.Ideal.Quotient.normal_of_profinite
-    (G := decompositionGroup K A)
-    (decompositionFixedMaximalIdeal K A)
+    (G := qH K A)
+    (qS K A)
     (IsLocalRing.maximalIdeal A)
 end ValuationSubring
 end HilbertRamification
@@ -7061,8 +7061,8 @@ variable (K : Type u) {L : Type v} [Field K] [Field L] [Algebra K L]
 
 noncomputable def toDecompositionGroupOfEqTop
     (A : _root_.ValuationSubring L)
-    (hA : decompositionGroup K A = ⊤) :
-    (L ≃ₐ[K] L) →* decompositionGroup K A where
+    (hA : qH K A = ⊤) :
+    (L ≃ₐ[K] L) →* qH K A where
   toFun sigma := ⟨sigma, by rw [hA]; exact Subgroup.mem_top sigma⟩
   map_one' := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -7070,16 +7070,16 @@ noncomputable def toDecompositionGroupOfEqTop
 
 noncomputable def residueAlgActionOfEqTop
     (A : _root_.ValuationSubring L)
-    (hA : decompositionGroup K A = ⊤) :
+    (hA : qH K A = ⊤) :
     (L ≃ₐ[K] L) →*
-      (selectedResidueField A ≃ₐ[decompositionResidueField K A]
-        selectedResidueField A) :=
+      (qI A ≃ₐ[qG K A]
+        qI A) :=
   (decompositionGroupResidueAction (K := K) A).comp
     (toDecompositionGroupOfEqTop K A hA)
  
 theorem residueAlgActionOfEqTop_surjective
     (A : _root_.ValuationSubring L)
-    (hA : decompositionGroup K A = ⊤) :
+    (hA : qH K A = ⊤) :
     Function.Surjective (residueAlgActionOfEqTop K A hA) := by
   intro tau
   obtain ⟨sigma, hsigma⟩ :=
@@ -7149,7 +7149,7 @@ theorem CanonicalIntegralClosure.faithfulSMul
     (CanonicalIntegralClosure.algebraMap_injective (K := K) (L := L) base)
  
 
-theorem integralClosure_base_maximal_map_isAdicComplete_of_finite_separable
+theorem zA
     (base : CompleteDVF.{u, v} K)
     [Algebra.IsSeparable K L] :
     IsAdicComplete
@@ -7158,11 +7158,11 @@ theorem integralClosure_base_maximal_map_isAdicComplete_of_finite_separable
           (integralClosure base.valuationSubring L)))
       (integralClosure base.valuationSubring L) := by
   let : IsNoetherianRing base.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    qn (K := K) base
   let : IsFractionRing base.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsIntegrallyClosed base.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    qr (K := K) base
   let : Module.Finite base.valuationSubring
       (integralClosure base.valuationSubring L) :=
     IsIntegralClosure.finite base.valuationSubring K L
@@ -7175,7 +7175,7 @@ theorem integralClosure_base_maximal_map_isAdicComplete_of_finite_separable
     ValuationTheory.DiscreteValuationField.isAdicComplete_of_moduleFinite
       (I := base.maximalIdeal)
   exact
-    (isAdicComplete_map_algebraMap_iff
+    (zx
       (I := base.maximalIdeal)
       (S := integralClosure base.valuationSubring L)).mpr hcomplete
  
@@ -7198,7 +7198,7 @@ theorem integralClosure_henselianRing_of_finite_separable
           (algebraMap base.valuationSubring
             (integralClosure base.valuationSubring L)))
         (integralClosure base.valuationSubring L) :=
-    integralClosure_base_maximal_map_isAdicComplete_of_finite_separable
+    zA
       (K := K) (L := L) base
   infer_instance
  
@@ -7214,18 +7214,18 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_finite_separable
         (base.maximalIdeal.Fiber (integralClosure base.valuationSubring L))) := by
   let B := integralClosure base.valuationSubring L
   let : IsNoetherianRing base.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    qn (K := K) base
   let : IsFractionRing base.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsIntegrallyClosed base.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    qr (K := K) base
   let : Module.Finite base.valuationSubring B :=
     IsIntegralClosure.finite base.valuationSubring K L B
   let : Algebra.QuasiFinite base.valuationSubring B := by
     infer_instance
   let : IsArtinianRing (base.maximalIdeal.Fiber B) := by
     infer_instance
-  refine primeSpectrum_subsingleton_of_isArtinianRing_of_idempotents_trivial ?_
+  refine qz ?_
   intro e he
   let : HenselianRing B
       (base.maximalIdeal.map (algebraMap base.valuationSubring B)) :=
@@ -7235,7 +7235,7 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_finite_separable
         ((Algebra.TensorProduct.includeRight :
           B →ₐ[base.valuationSubring] base.maximalIdeal.Fiber B) :
           B →+* base.maximalIdeal.Fiber B)) := by
-    rw [maximalIdeal_fiber_includeRight_ker_eq_maximalIdeal_map
+    rw [zU
       (R := base.valuationSubring) (S := B)]
     infer_instance
   let φ : B →+* base.maximalIdeal.Fiber B :=
@@ -7245,7 +7245,7 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_finite_separable
     simpa [φ] using
       (maximalIdeal_fiber_includeRight_surjective
         (R := base.valuationSubring) (S := B))
-  rcases exists_idempotent_lift_of_surjective_henselianRing_ker
+  rcases zV
       φ hsurj e he with
     ⟨b, hbidem, hbmap⟩
   let : IsDomain B := by
@@ -7266,7 +7266,7 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_finite_separable
 
 
 
-theorem integralClosure_isLocalRing_of_finite_separable
+theorem qX
     (base : CompleteDVF.{u, v} K)
     [Algebra.IsSeparable K L] :
     IsLocalRing (integralClosure base.valuationSubring L) := by
@@ -7340,7 +7340,7 @@ noncomputable def CanonicalIntegralClosure.maximalIdeal
     [Algebra.IsSeparable K L] :
     Ideal (integralClosure base.valuationSubring L) :=
   letI : IsLocalRing (integralClosure base.valuationSubring L) :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   IsLocalRing.maximalIdeal (integralClosure base.valuationSubring L)
  
 
@@ -7353,7 +7353,7 @@ theorem integralClosure_base_maximal_map_le_maximalIdeal_of_finite_separable
       CanonicalIntegralClosure.maximalIdeal (K := K) (L := L) base := by
   let B := integralClosure base.valuationSubring L
   let : IsLocalRing B :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   change
     base.maximalIdeal.map (algebraMap base.valuationSubring B) ≤
       IsLocalRing.maximalIdeal B
@@ -7403,14 +7403,14 @@ theorem integralClosure_not_isField_of_finite_separable
   exact IsDiscreteValuationRing.not_isField base.valuationSubring hbase
  
 
-theorem integralClosure_isDiscreteValuationRing_of_finite_separable
+theorem zR
     (base : CompleteDVF.{u, v} K)
     [Algebra.IsSeparable K L] :
     IsDiscreteValuationRing (integralClosure base.valuationSubring L) := by
   let : IsLocalRing (integralClosure base.valuationSubring L) :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   let : IsFractionRing base.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qe (K := K) base
   let : IsDomain (integralClosure base.valuationSubring L) := by
     infer_instance
   let : IsDedekindDomain (integralClosure base.valuationSubring L) := by
@@ -7438,7 +7438,7 @@ theorem exists_integralClosure_base_maximal_map_eq_maximalIdeal_pow
         CanonicalIntegralClosure.maximalIdeal (K := K) (L := L) base ^ n := by
   let B := integralClosure base.valuationSubring L
   let : IsLocalRing B :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   change
     ∃ n : ℕ,
       base.maximalIdeal.map (algebraMap base.valuationSubring B) =
@@ -7447,7 +7447,7 @@ theorem exists_integralClosure_base_maximal_map_eq_maximalIdeal_pow
     change IsDomain (integralClosure base.valuationSubring L)
     infer_instance
   let : IsDiscreteValuationRing B :=
-    integralClosure_isDiscreteValuationRing_of_finite_separable
+    zR
       (K := K) (L := L) base
   have hI :
       base.maximalIdeal.map
@@ -7472,7 +7472,7 @@ theorem exists_integralClosure_base_maximal_map_eq_maximalIdeal_pow_pos
           CanonicalIntegralClosure.maximalIdeal (K := K) (L := L) base ^ n := by
   let B := integralClosure base.valuationSubring L
   let : IsLocalRing B :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   change
     ∃ n : ℕ,
       0 < n ∧
@@ -7507,7 +7507,7 @@ theorem integralClosure_maximalIdeal_isAdicComplete_of_finite_separable
       (integralClosure base.valuationSubring L) := by
   let B := integralClosure base.valuationSubring L
   let : IsLocalRing B :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   change IsAdicComplete (IsLocalRing.maximalIdeal B) B
   obtain ⟨n, hnpos, hn⟩ :=
     exists_integralClosure_base_maximal_map_eq_maximalIdeal_pow_pos
@@ -7515,7 +7515,7 @@ theorem integralClosure_maximalIdeal_isAdicComplete_of_finite_separable
   have hmap :
       IsAdicComplete
         (base.maximalIdeal.map (algebraMap base.valuationSubring B)) B :=
-    integralClosure_base_maximal_map_isAdicComplete_of_finite_separable
+    zA
       (K := K) (L := L) base
   let :
       IsAdicComplete ((IsLocalRing.maximalIdeal B) ^ n) B := by
@@ -7541,12 +7541,12 @@ theorem exists_integralClosure_standard_completeDVF
             True := by
   let B := integralClosure base.valuationSubring L
   let : IsLocalRing B :=
-    integralClosure_isLocalRing_of_finite_separable (K := K) (L := L) base
+    qX (K := K) (L := L) base
   let : IsDomain B := by
     change IsDomain (integralClosure base.valuationSubring L)
     infer_instance
   let : IsDiscreteValuationRing B :=
-    integralClosure_isDiscreteValuationRing_of_finite_separable
+    zR
       (K := K) (L := L) base
   let : IsFractionRing B L := by
     change IsFractionRing (integralClosure base.valuationSubring L) L
@@ -7579,7 +7579,7 @@ theorem exists_integralClosure_standard_completeDVF
         ((IsLocalRing.maximalIdeal B).map
           (algebraMap B vL.valuationSubring))
         vL.valuationSubring :=
-    (isAdicComplete_map_algebraMap_iff
+    (zx
       (I := IsLocalRing.maximalIdeal B)
       (S := vL.valuationSubring)).2 hcompleteAsB
   have hmem (x : B) :
@@ -7670,7 +7670,7 @@ theorem exists_integralClosure_standard_fundamental_identity
       algebraMap K L a ∈ target.valuation.valuationSubring ↔
         a ∈ base.valuation.valuationSubring
     rw [hmem]
-    exact algebraMap_mem_integralClosure_valuationSubring_iff
+    exact ze
       (L := L) base.valuation a
   refine ⟨target, hExt, ?_⟩
   let : base.valuation.HasExtension target.valuation := hExt
@@ -7910,7 +7910,7 @@ noncomputable def localSeparableValuationSubring :
   (localAbsoluteValuationSubring K).comap
     (algebraMap (SeparableClosure K) (AlgebraicClosure K))
  
-theorem localSeparableValuationSubring_pullback (x : K) :
+theorem zG (x : K) :
     algebraMap K (SeparableClosure K) x ∈
         localSeparableValuationSubring K ↔
       x ∈ (localCompleteDVF K).valuation.valuationSubring := by
@@ -7926,7 +7926,7 @@ noncomputable instance localSeparableValuationHasExtension :
       (localSeparableValuationSubring K).valuation :=
   ValuationTheory.DiscreteValuationField.Valuation.hasExtension_valuation_of_valuationSubring_pullback
     (localCompleteDVF K).valuation (localSeparableValuationSubring K)
-      (localSeparableValuationSubring_pullback K)
+      (zG K)
  
 
 
@@ -7971,8 +7971,8 @@ theorem localSeparableValuationSubring_eq_of_hasExtension
   rw [hAB]
  
 
-theorem localSeparableDecompositionGroup_eq_top :
-    decompositionGroup K (localSeparableValuationSubring K) = ⊤ := by
+theorem qf :
+    qH                 K (localSeparableValuationSubring K) = ⊤ := by
   apply top_unique
   intro sigma _hsigma
   change sigma • localSeparableValuationSubring K =
@@ -7987,13 +7987,13 @@ theorem localSeparableDecompositionGroup_eq_top :
 
 private noncomputable def localBaseValuationSubringEquivDecompositionField :
     (localCompleteDVF K).valuationSubring ≃+*
-      decompositionFieldValuationSubring K
+      zT K
         (localSeparableValuationSubring K) := by
   let A := localSeparableValuationSubring K
-  let Z := decompositionField K A
+  let Z := zM K A
   have hZ : Z = ⊥ := by
-    change IntermediateField.fixedField (decompositionGroup K A) = ⊥
-    rw [localSeparableDecompositionGroup_eq_top K]
+    change IntermediateField.fixedField (qH K A) = ⊥
+    rw [qf K]
     simpa using
       (InfiniteGalois.fixedField_fixingSubgroup
         (⊥ : IntermediateField K (SeparableClosure K)))
@@ -8020,10 +8020,10 @@ private noncomputable def localBaseValuationSubringEquivDecompositionField :
         algebraMap K (SeparableClosure K) (x : K) := by
       rfl
     rw [he]
-    exact (localSeparableValuationSubring_pullback K (x : K)).2 x.property
+    exact (zG K (x : K)).2 x.property
   · change eKZ.symm (z : Z) ∈
       (localCompleteDVF K).valuation.valuationSubring
-    apply (localSeparableValuationSubring_pullback K (eKZ.symm (z : Z))).1
+    apply (zG K (eKZ.symm (z : Z))).1
     have he : algebraMap K (SeparableClosure K) (eKZ.symm (z : Z)) =
         ((z : Z) : SeparableClosure K) := by
       exact congrArg Subtype.val (eKZ.apply_symm_apply (z : Z))
@@ -8033,7 +8033,7 @@ private noncomputable def localBaseValuationSubringEquivDecompositionField :
 
 noncomputable def localBaseResidueEquivDecompositionResidue :
     (localCompleteDVF K).residueField ≃+*
-      decompositionResidueField K (localSeparableValuationSubring K) :=
+      qG K (localSeparableValuationSubring K) :=
   (IsLocalRing.ResidueField.mapEquiv
       (localBaseValuationSubringEquivDecompositionField K)).trans
     (decompositionFieldResidueEquiv (K := K)
@@ -8045,18 +8045,18 @@ noncomputable def localBaseResidueEquivDecompositionResidue :
 theorem localBaseResidueEquivDecompositionResidue_algebraMap
     (x : (localCompleteDVF K).valuationSubring) :
     algebraMap
-        (decompositionResidueField K (localSeparableValuationSubring K))
-        (selectedResidueField (localSeparableValuationSubring K))
+        (qG K (localSeparableValuationSubring K))
+        (qI (localSeparableValuationSubring K))
         (localBaseResidueEquivDecompositionResidue K
           (IsLocalRing.residue (localCompleteDVF K).valuationSubring x)) =
       IsLocalRing.residue (localSeparableValuationSubring K)
         (⟨algebraMap K (SeparableClosure K) (x : K),
-          (localSeparableValuationSubring_pullback K (x : K)).2
+          (zG K (x : K)).2
             x.property⟩ : localSeparableValuationSubring K) := by
   rfl
  
 noncomputable instance localDecompositionResidueFinite :
-    Finite (decompositionResidueField K
+    Finite (qG K
       (localSeparableValuationSubring K)) := by
   have : Finite (localCompleteDVF K).residueField := by
     change Finite (IsLocalRing.ResidueField ((ValuativeRel.valuation (K)).integer))
@@ -8065,51 +8065,51 @@ noncomputable instance localDecompositionResidueFinite :
     (localBaseResidueEquivDecompositionResidue K).toEquiv
  
 noncomputable instance localDecompositionResidueFintype :
-    Fintype (decompositionResidueField K
+    Fintype (qG K
       (localSeparableValuationSubring K)) :=
   Fintype.ofFinite _
  
 instance localSelectedResidueIsAlgClosed :
-    IsAlgClosed (selectedResidueField
+    IsAlgClosed (qI
       (localSeparableValuationSubring K)) := by
   let A := localAbsoluteValuationSubring K
   let B := localSeparableValuationSubring K
   let barI := valuationSubringComapResidueMap
     (F := SeparableClosure K) A
-  let : Algebra (selectedResidueField B) (selectedResidueField A) :=
+  let : Algebra (qI B) (qI A) :=
     barI.toAlgebra
   let : IsPurelyInseparable (SeparableClosure K) (AlgebraicClosure K) :=
     separableClosure.isPurelyInseparable K (AlgebraicClosure K)
-  let : IsPurelyInseparable (selectedResidueField B)
-      (selectedResidueField A) :=
+  let : IsPurelyInseparable (qI B)
+      (qI A) :=
     valuationSubring_comap_residueField_isPurelyInseparable
       (F := SeparableClosure K) A
-  let : PerfectField (decompositionResidueField K B) := inferInstance
-  let : Algebra.IsAlgebraic (decompositionResidueField K B)
-      (selectedResidueField B) := inferInstance
-  let : PerfectField (selectedResidueField B) :=
+  let : PerfectField (qG K B) := inferInstance
+  let : Algebra.IsAlgebraic (qG K B)
+      (qI B) := inferInstance
+  let : PerfectField (qI B) :=
     Algebra.IsAlgebraic.perfectField
-      (K := decompositionResidueField K B)
-      (L := selectedResidueField B)
-  let : Algebra.IsSeparable (selectedResidueField B)
-      (selectedResidueField A) := inferInstance
+      (K := qG K B)
+      (L := qI B)
+  let : Algebra.IsSeparable (qI B)
+      (qI A) := inferInstance
   have hsurjective : Function.Surjective barI :=
     IsPurelyInseparable.surjective_algebraMap_of_isSeparable
-      (selectedResidueField B) (selectedResidueField A)
-  let e : selectedResidueField B ≃+* selectedResidueField A :=
+      (qI B) (qI A)
+  let e : qI B ≃+* qI A :=
     RingEquiv.ofBijective barI ⟨barI.injective, hsurjective⟩
-  let : IsAlgClosed (selectedResidueField A) :=
+  let : IsAlgClosed (qI A) :=
     valuationSubring_residueField_isAlgClosed A
-  exact IsAlgClosed.of_ringEquiv (selectedResidueField A)
-    (selectedResidueField B) e.symm
+  exact IsAlgClosed.of_ringEquiv (qI A)
+    (qI B) e.symm
  
 private noncomputable def localSelectedResidueLift
-    (x : selectedResidueField (localSeparableValuationSubring K)) :
+    (x : qI (localSeparableValuationSubring K)) :
     localSeparableValuationSubring K :=
   Classical.choose (IsLocalRing.residue_surjective x)
 @[simp]
 private theorem localSelectedResidueLift_residue
-    (x : selectedResidueField (localSeparableValuationSubring K)) :
+    (x : qI (localSeparableValuationSubring K)) :
     IsLocalRing.residue (localSeparableValuationSubring K)
         (localSelectedResidueLift K x) = x :=
   Classical.choose_spec (IsLocalRing.residue_surjective x)
@@ -8121,12 +8121,12 @@ private theorem localSeparableResidueAlgAction_continuous :
     Continuous
       (residueAlgActionOfEqTop K
         (localSeparableValuationSubring K)
-        (localSeparableDecompositionGroup_eq_top K)) := by
+        (qf                                      K)) := by
   classical
   let A := localSeparableValuationSubring K
-  let k : Type := decompositionResidueField K A
-  let Omega : Type := selectedResidueField A
-  let hA := localSeparableDecompositionGroup_eq_top K
+  let k : Type := qG K A
+  let Omega : Type := qI A
+  let hA := qf K
   let rho := residueAlgActionOfEqTop K A hA
   refine continuous_of_continuousAt_one rho ?_
   rw [ContinuousAt, MonoidHom.map_one, Filter.Tendsto]
@@ -8176,20 +8176,20 @@ private theorem localSeparableResidueAlgAction_continuous :
  
 noncomputable def localSeparableResidueAlgAction :
     Gal(SeparableClosure K / K) →ₜ*
-      (selectedResidueField (localSeparableValuationSubring K) ≃ₐ[
-        decompositionResidueField K (localSeparableValuationSubring K)]
-          selectedResidueField (localSeparableValuationSubring K)) where
+      (qI (localSeparableValuationSubring K) ≃ₐ[
+        qG K (localSeparableValuationSubring K)]
+          qI (localSeparableValuationSubring K)) where
   toMonoidHom :=
     residueAlgActionOfEqTop K
       (localSeparableValuationSubring K)
-      (localSeparableDecompositionGroup_eq_top K)
+      (qf K)
   continuous_toFun := localSeparableResidueAlgAction_continuous K
  
 theorem localSeparableResidueAlgAction_surjective :
     Function.Surjective (localSeparableResidueAlgAction K) :=
   residueAlgActionOfEqTop_surjective K
     (localSeparableValuationSubring K)
-    (localSeparableDecompositionGroup_eq_top K)
+    (qf K)
  
 
 
@@ -8197,13 +8197,13 @@ noncomputable def localResidueDegree :
     Gal(SeparableClosure K / K) →ₜ* ZHatMul where
   toMonoidHom :=
     (residueAbsoluteDegreeIn
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField (localSeparableValuationSubring K))).toMonoidHom.comp
+      (qG K (localSeparableValuationSubring K))
+      (qI (localSeparableValuationSubring K))).toMonoidHom.comp
         (localSeparableResidueAlgAction K).toMonoidHom
   continuous_toFun :=
     (residueAbsoluteDegreeIn
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField
+      (qG K (localSeparableValuationSubring K))
+      (qI
         (localSeparableValuationSubring K))).continuous_toFun.comp
       (localSeparableResidueAlgAction K).continuous_toFun
  
@@ -8212,15 +8212,15 @@ theorem localResidueDegree_surjective :
   intro z
   obtain ⟨tau, htau⟩ :=
     (residueDatumIn
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField
+      (qG K (localSeparableValuationSubring K))
+      (qI
         (localSeparableValuationSubring K))).degree_surjective z
   obtain ⟨sigma, hsigma⟩ :=
     localSeparableResidueAlgAction_surjective K tau
   refine ⟨sigma, ?_⟩
   change residueAbsoluteDegreeIn
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField (localSeparableValuationSubring K))
+      (qG K (localSeparableValuationSubring K))
+      (qI (localSeparableValuationSubring K))
         (localSeparableResidueAlgAction K sigma) = z
   rw [hsigma]
   simpa [residueDatumIn] using htau
@@ -8253,13 +8253,13 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
 noncomputable def localAbstractFixedResidueIntermediateField
     (H : ClosedSubgroup (Gal(SeparableClosure K / K))) :
     IntermediateField
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField (localSeparableValuationSubring K)) := by
-  let E := abstractFixedField K (SeparableClosure K) H
+      (qG K (localSeparableValuationSubring K))
+      (qI                   (localSeparableValuationSubring K)) := by
+  let E := qC K (SeparableClosure K) H
   let A := localSeparableValuationSubring K
-  let k := decompositionResidueField K A
-  let Omega := selectedResidueField A
-  let kE := decompositionResidueField E A
+  let k := qG K A
+  let Omega := qI A
+  let kE := qG E A
   exact IntermediateField.adjoin k
     (Set.range (algebraMap kE Omega))
  
@@ -8268,31 +8268,31 @@ noncomputable def localAbstractFixedResidueIntermediateField
 noncomputable local instance localAbstractFixedResidueIntermediateFieldAlgebra
     (H : ClosedSubgroup (Gal(SeparableClosure K / K))) :
     Algebra
-      (decompositionResidueField K (localSeparableValuationSubring K))
+      (qG K (localSeparableValuationSubring K))
       (localAbstractFixedResidueIntermediateField K H) :=
   (localAbstractFixedResidueIntermediateField K H).algebra
 noncomputable local instance localAbstractFixedResidueIntermediateFieldModule
     (H : ClosedSubgroup (Gal(SeparableClosure K / K))) :
     Module
-      (decompositionResidueField K (localSeparableValuationSubring K))
+      (qG K (localSeparableValuationSubring K))
       (localAbstractFixedResidueIntermediateField K H) :=
   @Algebra.toModule _ _ _ _
     (localAbstractFixedResidueIntermediateFieldAlgebra K H)
  
 
 
-theorem localAbstractFixedDecompositionGroup_eq_top
+theorem qx
     (H : ClosedSubgroup (Gal(SeparableClosure K / K))) :
-    decompositionGroup (abstractFixedField K (SeparableClosure K) H)
+    qH (qC K (SeparableClosure K) H)
       (localSeparableValuationSubring K) = ⊤ := by
-  let E := abstractFixedField K (SeparableClosure K) H
+  let E := qC K (SeparableClosure K) H
   let A := localSeparableValuationSubring K
   apply top_unique
   intro tau _htau
   let sigma : Gal(SeparableClosure K / K) := tau.restrictScalars K
   have hsigma : sigma • A = A := by
-    change sigma ∈ decompositionGroup K A
-    rw [localSeparableDecompositionGroup_eq_top K]
+    change sigma ∈ qH K A
+    rw [qf K]
     exact Subgroup.mem_top sigma
   change tau • A = A
   exact hsigma
@@ -8302,39 +8302,39 @@ theorem localAbstractFixedDecompositionGroup_eq_top
 theorem localAbstractFixedResidueAction_apply
     (H : ClosedSubgroup (Gal(SeparableClosure K / K)))
     (sigma : H.toSubgroup)
-    (x : selectedResidueField (localSeparableValuationSubring K)) :
+    (x : qI (localSeparableValuationSubring K)) :
     localSeparableResidueAlgAction K sigma.1 x =
       residueAlgActionOfEqTop
-        (abstractFixedField K (SeparableClosure K) H)
+        (qC K (SeparableClosure K) H)
         (localSeparableValuationSubring K)
-        (localAbstractFixedDecompositionGroup_eq_top K H)
-        (abstractSubgroupEquivGaloisGroup K (SeparableClosure K) H sigma) x := by
+        (qx K H)
+        (qJ                               K (SeparableClosure K) H sigma) x := by
   let A := localSeparableValuationSubring K
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
   change IsLocalRing.residue A
       ((toDecompositionGroupOfEqTop K A
-        (localSeparableDecompositionGroup_eq_top K) sigma.1) • a) =
+        (qf K) sigma.1) • a) =
     IsLocalRing.residue A
       ((toDecompositionGroupOfEqTop
-        (abstractFixedField K (SeparableClosure K) H) A
-        (localAbstractFixedDecompositionGroup_eq_top K H)
-        (abstractSubgroupEquivGaloisGroup K (SeparableClosure K) H sigma)) • a)
+        (qC K (SeparableClosure K) H) A
+        (qx K H)
+        (qJ K (SeparableClosure K) H sigma)) • a)
   congr 1
  
 
 
 
-theorem localAbstractFixedResidueAction_map_eq_fixingSubgroup
+theorem zZ
     (H : ClosedSubgroup (Gal(SeparableClosure K / K))) :
     H.toSubgroup.map (localSeparableResidueAlgAction K).toMonoidHom =
       (localAbstractFixedResidueIntermediateField K H).fixingSubgroup := by
-  let E := abstractFixedField K (SeparableClosure K) H
+  let E := qC K (SeparableClosure K) H
   let A := localSeparableValuationSubring K
-  let k := decompositionResidueField K A
-  let Omega := selectedResidueField A
-  let kE := decompositionResidueField E A
+  let k := qG K A
+  let Omega := qI A
+  let kE := qG E A
   let rhoK := localSeparableResidueAlgAction K
-  let hE := localAbstractFixedDecompositionGroup_eq_top K H
+  let hE := qx K H
   let rhoE := residueAlgActionOfEqTop E A hE
   let F := localAbstractFixedResidueIntermediateField K H
   ext tau
@@ -8371,7 +8371,7 @@ theorem localAbstractFixedResidueAction_map_eq_fixingSubgroup
       have hbase : rhoK sigma (algebraMap kE Omega z) =
           algebraMap kE Omega z := by
         rw [localAbstractFixedResidueAction_apply K H sigmaH]
-        exact (rhoE (abstractSubgroupEquivGaloisGroup
+        exact (rhoE (qJ
           K (SeparableClosure K) H sigmaH)).commutes z
       change rhoK sigma (algebraMap kE Omega z) =
         algebraMap kE Omega z
@@ -8395,15 +8395,15 @@ theorem localAbstractFixedResidueAction_map_eq_fixingSubgroup
     obtain ⟨sigmaE, hsigmaE⟩ :=
       residueAlgActionOfEqTop_surjective E A hE tauE
     let sigmaH : H.toSubgroup :=
-      (abstractSubgroupEquivGaloisGroup K (SeparableClosure K) H).symm sigmaE
+      (qJ K (SeparableClosure K) H).symm sigmaE
     refine ⟨sigmaH.1, sigmaH.2, ?_⟩
     apply AlgEquiv.ext
     intro x
     change localSeparableResidueAlgAction K sigmaH.1 x = tau x
     rw [localAbstractFixedResidueAction_apply K H sigmaH]
-    have hsigmaH : abstractSubgroupEquivGaloisGroup
+    have hsigmaH : qJ
         K (SeparableClosure K) H sigmaH = sigmaE :=
-      (abstractSubgroupEquivGaloisGroup
+      (qJ
         K (SeparableClosure K) H).apply_symm_apply sigmaE
     rw [hsigmaH, hsigmaE]
     rfl
@@ -8411,20 +8411,20 @@ theorem localAbstractFixedResidueAction_map_eq_fixingSubgroup
 
 
 
-theorem localAbstractFixedResidueIntermediateField_finiteDimensional
+theorem zP
     (H : ClosedSubgroup (Gal(SeparableClosure K / K)))
     [Finite
-      ((baseField (Gal(SeparableClosure K / K))).toSubgroup ⧸
-        extensionSubgroup
-          (baseField (Gal(SeparableClosure K / K))) H
-          (le_baseField H))] :
+      ((qY (Gal(SeparableClosure K / K))).toSubgroup ⧸
+        qD
+          (qY (Gal(SeparableClosure K / K))) H
+          (qj H))] :
     FiniteDimensional
-      (decompositionResidueField K (localSeparableValuationSubring K))
+      (qG K (localSeparableValuationSubring K))
       (localAbstractFixedResidueIntermediateField K H) := by
   let G := Gal(SeparableClosure K / K)
   let A := localSeparableValuationSubring K
-  let k := decompositionResidueField K A
-  let Omega := selectedResidueField A
+  let k := qG K A
+  let Omega := qI A
   let rho := (localSeparableResidueAlgAction K).toMonoidHom
   let F := localAbstractFixedResidueIntermediateField K H
   let : Finite (G ⧸ H.toSubgroup) :=
@@ -8443,7 +8443,7 @@ theorem localAbstractFixedResidueIntermediateField_finiteDimensional
     (Subgroup.index_ne_zero_iff_finite (H := H.toSubgroup.map rho)).mp
       hmapIndex
   have himage : H.toSubgroup.map rho = F.fixingSubgroup :=
-    localAbstractFixedResidueAction_map_eq_fixingSubgroup K H
+    zZ K H
   let : Finite ((Omega ≃ₐ[k] Omega) ⧸ F.fixingSubgroup) := by
     rw [← himage]
     infer_instance
@@ -8457,20 +8457,20 @@ theorem localAbstractFixedResidueIntermediateField_finiteDimensional
 noncomputable def localAbstractFixedResidueFiniteGaloisIntermediateField
     (H : ClosedSubgroup (Gal(SeparableClosure K / K)))
     [Finite
-      ((baseField (Gal(SeparableClosure K / K))).toSubgroup ⧸
-        extensionSubgroup
-          (baseField (Gal(SeparableClosure K / K))) H
-          (le_baseField H))] :
+      ((qY (Gal(SeparableClosure K / K))).toSubgroup ⧸
+        qD
+          (qY (Gal(SeparableClosure K / K))) H
+          (qj H))] :
     FiniteGaloisIntermediateField
-      (decompositionResidueField K (localSeparableValuationSubring K))
-      (selectedResidueField (localSeparableValuationSubring K)) := by
+      (qG K (localSeparableValuationSubring K))
+      (qI                   (localSeparableValuationSubring K)) := by
   let A := localSeparableValuationSubring K
-  let k := decompositionResidueField K A
-  let Omega := selectedResidueField A
+  let k := qG K A
+  let Omega := qI A
   let F := localAbstractFixedResidueIntermediateField K H
   letI : Algebra k F := F.algebra
   letI : FiniteDimensional k F :=
-    localAbstractFixedResidueIntermediateField_finiteDimensional K H
+    zP K H
   letI : Finite F := Module.finite_of_finite k
   letI : Fintype F := Fintype.ofFinite F
   letI : IsGalois k F := by
@@ -8491,16 +8491,16 @@ theorem localResidueDatum_residueDegree_eq_selectedResidueFinrank
     (H : FiniteAbstractField (Gal(SeparableClosure K / K))) :
     (H.residueDegree (localResidueDatum K) : ℕ) =
       Module.finrank
-        (decompositionResidueField K (localSeparableValuationSubring K))
+        (qG K (localSeparableValuationSubring K))
         (localAbstractFixedResidueIntermediateField K H.field) := by
   let A := localSeparableValuationSubring K
-  let k := decompositionResidueField K A
-  let Omega := selectedResidueField A
+  let k := qG K A
+  let Omega := qI A
   let rho := (localSeparableResidueAlgAction K).toMonoidHom
   let R := localAbstractFixedResidueIntermediateField K H.field
   let : Algebra k R := R.algebra
   let : FiniteDimensional k R :=
-    localAbstractFixedResidueIntermediateField_finiteDimensional K H.field
+    zP K H.field
   let F := localAbstractFixedResidueFiniteGaloisIntermediateField K H.field
   let HR := H.toFiniteResidueAbstractField (localResidueDatum K)
   let : Finite ((localResidueDatum K).residueQuotient H.field) :=
@@ -8510,7 +8510,7 @@ theorem localResidueDatum_residueDegree_eq_selectedResidueFinrank
     change H.field.toSubgroup.map
         (localSeparableResidueAlgAction K).toMonoidHom =
       (localAbstractFixedResidueIntermediateField K H.field).fixingSubgroup
-    exact localAbstractFixedResidueAction_map_eq_fixingSubgroup K H.field
+    exact zZ K H.field
   have hindex :
       ((localResidueDatum K).fieldImage HR.field).index =
         Module.finrank k R := by
@@ -8599,11 +8599,11 @@ noncomputable def valuationSubringEquivDecompositionFieldOfEqTop
     [IsGalois F Omega]
     (A : ValuationSubring Omega) (C : ValuationSubring F)
     (hC : A.comap (algebraMap F Omega) = C)
-    (hA : decompositionGroup F A = ⊤) :
-    C ≃+* decompositionFieldValuationSubring F A := by
-  let Z := decompositionField F A
+    (hA : qH F A = ⊤) :
+    C ≃+* zT                                 F A := by
+  let Z := zM F A
   have hZ : Z = ⊥ := by
-    change IntermediateField.fixedField (decompositionGroup F A) = ⊥
+    change IntermediateField.fixedField (qH F A) = ⊥
     rw [hA]
     simpa using
       (InfiniteGalois.fixedField_fixingSubgroup
@@ -8651,8 +8651,8 @@ noncomputable def residueFieldEquivDecompositionResidueOfEqTop
     [IsGalois F Omega]
     (A : ValuationSubring Omega) (C : ValuationSubring F)
     (hC : A.comap (algebraMap F Omega) = C)
-    (hA : decompositionGroup F A = ⊤) :
-    IsLocalRing.ResidueField C ≃+* decompositionResidueField F A :=
+    (hA : qH F A = ⊤) :
+    IsLocalRing.ResidueField C ≃+* qG F A :=
   (IsLocalRing.ResidueField.mapEquiv
       (valuationSubringEquivDecompositionFieldOfEqTop A C hC hA)).trans
     (decompositionFieldResidueEquiv (K := F) A)
@@ -8663,8 +8663,8 @@ theorem residueFieldEquivDecompositionResidueOfEqTop_algebraMap
     [IsGalois F Omega]
     (A : ValuationSubring Omega) (C : ValuationSubring F)
     (hC : A.comap (algebraMap F Omega) = C)
-    (hA : decompositionGroup F A = ⊤) (x : C) :
-    algebraMap (decompositionResidueField F A) (selectedResidueField A)
+    (hA : qH F A = ⊤) (x : C) :
+    algebraMap (qG F A) (qI A)
         (residueFieldEquivDecompositionResidueOfEqTop A C hC hA
           (IsLocalRing.residue C x)) =
       IsLocalRing.residue A
@@ -8685,26 +8685,26 @@ set_option maxHeartbeats 1500000 in
 theorem localResidueDatum_residueDegree_eq_residueFinrank
     (H : FiniteAbstractField (Gal(SeparableClosure K / K)))
     [FiniteDimensional K
-      (abstractFixedField K (SeparableClosure K) H.field)]
-    [ValuativeRel (abstractFixedField K (SeparableClosure K) H.field)]
-    [TopologicalSpace (abstractFixedField K (SeparableClosure K) H.field)]
+      (qC K (SeparableClosure K) H.field)]
+    [ValuativeRel (qC K (SeparableClosure K) H.field)]
+    [TopologicalSpace (qC K (SeparableClosure K) H.field)]
     [IsNonarchimedeanLocalField
-      (abstractFixedField K (SeparableClosure K) H.field)]
+      (qC K (SeparableClosure K) H.field)]
     [Valuation.HasExtension (ValuativeRel.valuation K)
       (ValuativeRel.valuation
-        (abstractFixedField K (SeparableClosure K) H.field))] :
+        (qC K (SeparableClosure K) H.field))] :
     (H.residueDegree (localResidueDatum K) : ℕ) =
-      LocalFieldTheory.valuationResidueDegree K (abstractFixedField K (SeparableClosure K) H.field) := by
-  let E := abstractFixedField K (SeparableClosure K) H.field
+      LocalFieldTheory.valuationResidueDegree K (qC                 K (SeparableClosure K) H.field) := by
+  let E := qC K (SeparableClosure K) H.field
   let A := localSeparableValuationSubring K
   let C := (ValuativeRel.valuation E).valuationSubring
   let V := (localCompleteDVF K).valuation.valuationSubring
   let kK := IsLocalRing.ResidueField
     V
   let kE := IsLocalRing.ResidueField C
-  let k₀ := decompositionResidueField K A
-  let kE' := decompositionResidueField E A
-  let Omega := selectedResidueField A
+  let k₀ := qG K A
+  let kE' := qG E A
+  let Omega := qI A
   let F := localAbstractFixedResidueIntermediateField K H.field
   let : Algebra kK kE := LocalFieldTheory.valuationResidueAlgebra K E
   suffices hc : (H.residueDegree (localResidueDatum K) : ℕ) = Module.finrank kK kE by
@@ -8739,9 +8739,9 @@ theorem localResidueDatum_residueDegree_eq_residueFinrank
     simpa only [RamificationTheory.ValuationSubring.restrictIntermediateField_eq_comap] using
       (ValuationSubring.restrictIntermediateField_eq_of_finite_separable
         (localCompleteDVF K) A
-        (abstractFixedField K (SeparableClosure K) H.field) C)
-  have htop : decompositionGroup E A = ⊤ :=
-    localAbstractFixedDecompositionGroup_eq_top K H.field
+        (qC K (SeparableClosure K) H.field) C)
+  have htop : qH E A = ⊤ :=
+    qx K H.field
 
   let eK : kK ≃+* k₀ :=
     localBaseResidueEquivDecompositionResidue K
@@ -8839,19 +8839,19 @@ noncomputable def localHenselianValuation
     (K : Type) [Field K] [CharZero K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
     ValuationData (localResidueDatum K)
-      (galoisAmbientUnitsRep K (SeparableClosure K)) := by
+      (qF                    K (SeparableClosure K)) := by
   refine
-    { toAddMonoidHom := localBaseValuation K
-      integers_mem := intToProCInteger_mem_localBaseValuation_range K
+    { toAddMonoidHom := qh K
+      integers_mem := qu K
       canonical_value_quotient_bijective :=
         localCanonicalValueQuotientMap_bijective K
       norm_range := ?_ }
   intro F
   let H := F.field
   let := F.finite
-  let E := abstractFixedField K (SeparableClosure K) H
+  let E := qC K (SeparableClosure K) H
   let : FiniteDimensional K E :=
-    abstractFixedField_finiteDimensional K (SeparableClosure K) H F.finite
+    zl K (SeparableClosure K) H F.finite
 
   let : UniformSpace K := IsTopologicalAddGroup.rightUniformSpace K
   let : IsUniformAddGroup K := isUniformAddGroup_of_addCommGroup
@@ -9012,7 +9012,7 @@ theorem finitePlaceCompletionBaseMap_norm
     FinitePlace.norm_embedding]
   rfl
  
-theorem finitePlaceCompletionBaseMap_isometry
+theorem zO
     (v : HeightOneSpectrum (𝓞 K)) :
     Isometry (finitePlaceCompletionBaseMap v) :=
   AddMonoidHomClass.isometry_of_norm _
@@ -9022,7 +9022,7 @@ noncomputable def finitePlaceCompletionRingHom
     (v : HeightOneSpectrum (𝓞 K)) :
     (NumberField.HeightOneSpectrum.adicAbv K v).Completion →+*
       v.adicCompletion K :=
-  (finitePlaceCompletionBaseMap_isometry v).extensionHom
+  (zO v).extensionHom
 @[simp]
 theorem finitePlaceCompletionRingHom_coe
     (v : HeightOneSpectrum (𝓞 K))
@@ -9032,11 +9032,11 @@ theorem finitePlaceCompletionRingHom_coe
         (x :
           (NumberField.HeightOneSpectrum.adicAbv K v).Completion) =
       finitePlaceCompletionBaseMap v x :=
-  (finitePlaceCompletionBaseMap_isometry v).extensionHom_coe x
-theorem finitePlaceCompletionRingHom_isometry
+  (zO v).extensionHom_coe x
+theorem zN
     (v : HeightOneSpectrum (𝓞 K)) :
     Isometry (finitePlaceCompletionRingHom v) :=
-  (finitePlaceCompletionBaseMap_isometry v).completion_extension
+  (zO v).completion_extension
  
 
 theorem finitePlaceCompletionRingHom_surjective
@@ -9044,7 +9044,7 @@ theorem finitePlaceCompletionRingHom_surjective
     Function.Surjective (finitePlaceCompletionRingHom v) := by
   let f := finitePlaceCompletionRingHom v
   have hrangeClosed : IsClosed (Set.range f) :=
-    (finitePlaceCompletionRingHom_isometry v).isClosedEmbedding.isClosed_range
+    (zN v).isClosedEmbedding.isClosed_range
   have hdense :
       DenseRange (algebraMap K (v.adicCompletion K)) :=
     v.denseRange_algebraMap K
@@ -9075,7 +9075,7 @@ noncomputable def finitePlaceCompletionRingEquiv
     (NumberField.HeightOneSpectrum.adicAbv K v).Completion ≃+*
       v.adicCompletion K :=
   RingEquiv.ofBijective (finitePlaceCompletionRingHom v)
-    ⟨(finitePlaceCompletionRingHom_isometry v).injective,
+    ⟨(zN v).injective,
       finitePlaceCompletionRingHom_surjective v⟩
  
 noncomputable def finitePlaceCompletionContinuousMulEquiv
@@ -9084,9 +9084,9 @@ noncomputable def finitePlaceCompletionContinuousMulEquiv
       v.adicCompletion K where
   __ := (finitePlaceCompletionRingEquiv v).toMulEquiv
   continuous_toFun :=
-    (finitePlaceCompletionRingHom_isometry v).continuous
+    (zN v).continuous
   continuous_invFun :=
-    ((finitePlaceCompletionRingHom_isometry v).right_inv
+    ((zN v).right_inv
       (finitePlaceCompletionRingEquiv v).right_inv).continuous
 end
 
@@ -9112,7 +9112,7 @@ noncomputable instance chosenFinitePlaceBaseLocallyCompactSpace
     LocallyCompactSpace
       (ChosenFinitePlaceBaseCompletion (K := K) w₀) :=
   AbsoluteValue.Completion.locallyCompactSpace
-    (finitePlaceCompletionBaseMap_isometry w₀)
+    (zO w₀)
 end
 
 /- TunnellProfiniteCoordinate -/
@@ -9123,9 +9123,9 @@ open scoped Classical
 noncomputable section
 abbrev R := ∀ n:ℕ+,ZMod (n:ℕ)
 abbrev Z := (Int.castRingHom R).range.topologicalClosure
-def evalHom : ZHat →+ R := AddMonoidHom.pi (fun n:ℕ+ => (zHatReduction n n.property).toAddMonoidHom)
+def evalHom : ZHat →+ R := AddMonoidHom.pi (fun n:ℕ+ => (qT n n.property).toAddMonoidHom)
 theorem eval_cont : Continuous evalHom :=
-  continuous_pi (fun n => (zHatReduction n n.property).continuous)
+  continuous_pi (fun n => (qT n n.property).continuous)
 theorem eval_int (z:ℤ) : evalHom (z:ZHat) = (Int.castRingHom R) z := by ext n; exact zHatReduction_intCast n n.property z
 theorem inRange (x:ZHat) : evalHom x ∈ Z := by
   have dense : DenseRange (Int.cast : ℤ → ZHat) := denseRange_intCast_zHat
@@ -9167,15 +9167,15 @@ abbrev B (A : Rep ℤ G) (H : ClosedSubgroup G) :=
 abbrev N (A : Rep ℤ G) (H J : ClosedSubgroup G) (a : A.V) :=
   ∃ b : B A J, ∑ᶠ q : U H ⧸ M H J, A.ρ q.out.val b.val = a
 theorem native_norm (A : Rep ℤ G) (H J : ClosedSubgroup G) (h : J ≤ H)
-    [Finite (U H ⧸ M H J)] (a : ambientFixedAddSubgroup A H) :
+    [Finite (U H ⧸ M H J)] (a : qK A H) :
     N A H J a.val ↔ a ∈ (relativeNorm A H J h).range := by
   letI : Fintype (U H ⧸ M H J) := Fintype.ofFinite _
-  have sum (b : ambientFixedAddSubgroup A J) :
+  have sum (b : qK A J) :
       ∑ᶠ q : U H ⧸ M H J, A.ρ q.out.val b.val = (relativeNorm A H J h b).val := by
     rw [finsum_eq_sum_of_fintype]
     apply Finset.sum_congr rfl
     intro q _
-    exact congrArg (relativeCosetAction A H J h b) (Quotient.out_eq' q)
+    exact congrArg (qc A H J h b) (Quotient.out_eq' q)
   constructor
   · rintro ⟨b,hb⟩
     exact ⟨b, Subtype.ext ((sum b).symm.trans hb)⟩
@@ -9205,7 +9205,7 @@ set_option maxHeartbeats 1600000 in
 theorem divides_iff {P : Type} [AddCommGroup P] (v : P →+ ZHat)
     (integers : ∀ m : ℤ, (m : ZHat) ∈ v.range) (n : ℕ+) :
     Function.Bijective (canonicalValueQuotientMap v.range n n.property) ↔
-      ∀ x : P, zHatReduction n n.property (v x) = 0 → ∃ y : P, (n : ℕ) • v y = v x := by
+      ∀ x : P, qT            n n.property (v x) = 0 → ∃ y : P, (n : ℕ) • v y = v x := by
   let q := QuotientAddGroup.mk' (nsmulWithin v.range n)
   let c := canonicalValueQuotientMap v.range n n.property
   constructor
@@ -9224,9 +9224,9 @@ theorem divides_iff {P : Type} [AddCommGroup P] (v : P →+ ZHat)
       intro h
       apply QuotientAddGroup.eq_iff_sub_mem.mpr
       obtain ⟨x,hx⟩ := (a - b).property
-      have h0 : zHatReduction n n.property (v x) = 0 := by
+      have h0 : qT            n n.property (v x) = 0 := by
         rw [hx]
-        change zHatReduction n n.property (a.val - b.val) = 0
+        change qT n n.property (a.val - b.val) = 0
         rw [map_sub]
         exact sub_eq_zero.mpr h
       obtain ⟨y,hy⟩ := hdiv x h0
@@ -9234,7 +9234,7 @@ theorem divides_iff {P : Type} [AddCommGroup P] (v : P →+ ZHat)
     · intro z
       let a : v.range := ⟨((z.val : ℤ) : ZHat), integers z.val⟩
       refine ⟨q a, ?_⟩
-      change zHatReduction n n.property ((z.val : ℤ) : ZHat) = z
+      change qT n n.property ((z.val : ℤ) : ZHat) = z
       exact (zHatReduction_intCast n n.property (z.val : ℤ)).trans (by simp)
 variable {G : Type} [Group G] [TopologicalSpace G]
 theorem index_degree (D : DegreeData G) (H : FiniteAbstractField G) :
@@ -9251,34 +9251,34 @@ theorem index_coord (d : G →* Multiplicative ZHat) (H : ClosedSubgroup G) :
   index_equiv d e (U H)
 set_option maxHeartbeats 1600000 in
 theorem value_norm_iff (A : Rep ℤ G) (D : DegreeData G)
-    (v : ambientFixedAddSubgroup A (baseField G) →+ ZHat)
+    (v : qK A (qY G) →+ ZHat)
     (H : FiniteAbstractField G) :
     (v.comp (normToBase A H.field)).range = nsmulImage v.range (H.residueDegree D : ℕ) ↔
-      ∀ z : Z, (∃ x : B A (baseField G), N A (baseField G) H.field x.val ∧ I (v x) = z) ↔
+      ∀ z : Z, (∃ x : B A (qY G), N A (qY G) H.field x.val ∧ I (v x) = z) ↔
         ∃ x, ((U H.field).map (e.toMonoidHom.comp D.degree.toMonoidHom)).index • I (v x) = z := by
   rw [index_coord, index_degree]
   constructor
   · intro hr z
     constructor
     · rintro ⟨a,ha,rfl⟩
-      obtain ⟨b,hb⟩ := (native_norm A _ _ (le_baseField H.field) a).mp ha
+      obtain ⟨b,hb⟩ := (native_norm A _ _ (qj H.field) a).mp ha
       obtain ⟨_,⟨x,rfl⟩,hx⟩ := hr.le (show v a ∈ (v.comp (normToBase A H.field)).range from
         ⟨b,congrArg v hb⟩)
       exact ⟨x, (map_nsmul I _ _).symm.trans (congrArg I hx)⟩
     · rintro ⟨x,rfl⟩
       obtain ⟨b,hb⟩ := hr.ge (show (H.residueDegree D : ℕ) • v x ∈ nsmulImage v.range _ from
         ⟨_,⟨x,rfl⟩,rfl⟩)
-      refine ⟨_,(native_norm A _ _ (le_baseField H.field) _).mpr ⟨b,rfl⟩,?_⟩
+      refine ⟨_,(native_norm A _ _ (qj H.field) _).mpr ⟨b,rfl⟩,?_⟩
       exact (congrArg I hb).trans (map_nsmul I _ _)
   · intro h
     ext z
     constructor
     · rintro ⟨b,rfl⟩
-      obtain ⟨x,hx⟩ := (h _).mp ⟨_,(native_norm A _ _ (le_baseField H.field) _).mpr ⟨b,rfl⟩,rfl⟩
+      obtain ⟨x,hx⟩ := (h _).mp ⟨_,(native_norm A _ _ (qj H.field) _).mpr ⟨b,rfl⟩,rfl⟩
       exact ⟨_,⟨x,rfl⟩, I.injective ((map_nsmul I _ _).trans hx)⟩
     · rintro ⟨_,⟨x,rfl⟩,rfl⟩
       obtain ⟨a,ha,hv⟩ := (h _).mpr ⟨x,rfl⟩
-      obtain ⟨b,hb⟩ := (native_norm A _ _ (le_baseField H.field) a).mp ha
+      obtain ⟨b,hb⟩ := (native_norm A _ _ (qj H.field) a).mp ha
       exact ⟨b,(congrArg v hb).trans (I.injective (hv.trans (map_nsmul I _ _).symm))⟩
 end
 end TunnellAbstractValueCoordinates
@@ -9324,7 +9324,7 @@ theorem actual : TunnellGroupedPart1.Statement := by
   let k := p.adicCompletion ℚ
   letI : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ k).injective
   let Ω := SeparableClosure k
-  let A := galoisAmbientUnitsRep k Ω
+  let A := qF k Ω
   let D := localResidueDatum k
   let V := localHenselianValuation k
   let i := TunnellProfiniteCoordinate.equiv
@@ -9736,11 +9736,11 @@ theorem isCyclic_of_generator {G : Type} [Group G] (g : G)
 noncomputable def extensionFixedRepresentation {G : Type} [Group G]
     [TopologicalSpace G] (A : Rep.{0} ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    Rep ℤ (K.toSubgroup ⧸ extensionSubgroup K L hLK) := by
+    (hnormal : (qD K L hLK).Normal) :
+    Rep ℤ (K.toSubgroup ⧸ qD                K L hLK) := by
   exact Rep.quotientToInvariants
     (Rep.res K.toSubgroup.subtype A)
-    (extensionSubgroup K L hLK)
+    (qD K L hLK)
 end
 end CyclicCohomology
 end
@@ -9785,7 +9785,7 @@ namespace FiniteAbstractExtension
 variable (E : FiniteAbstractExtension G)
  
 def subgroup : Subgroup E.base.toSubgroup :=
-  extensionSubgroup E.base E.field E.below
+  qD E.base E.field E.below
  
 def quotient : Type u :=
   E.base.toSubgroup ⧸ E.subgroup
@@ -9796,7 +9796,7 @@ def quotient : Type u :=
 def ofInclusion (field base : ClosedSubgroup G)
     (below : field.toSubgroup ≤ base.toSubgroup)
     [hfinite : Finite
-      (base.toSubgroup ⧸ extensionSubgroup base field below)] :
+      (base.toSubgroup ⧸ qD base field below)] :
     FiniteAbstractExtension G where
   field := field
   base := base
@@ -9819,7 +9819,7 @@ def degree : ℕ+ :=
  
 
 @[simp] theorem extensionSubgroup_index_eq_degree :
-    (extensionSubgroup E.base E.field E.below).index = (E.degree : ℕ) := by
+    (qD                E.base E.field E.below).index = (E.degree : ℕ) := by
   rw [Subgroup.index, E.degree_coe]
   rfl
 end FiniteAbstractExtension
@@ -9849,7 +9849,7 @@ section
 namespace KummerTheory
 open CyclicCohomology
 noncomputable section
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 end
@@ -9861,7 +9861,7 @@ section
 namespace KummerTheory
 open CyclicCohomology
 noncomputable section
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 end
@@ -9875,7 +9875,7 @@ open KummerTheory
 open CyclicCohomology
 noncomputable section
 open scoped BigOperators
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 
@@ -9902,12 +9902,12 @@ structure FiniteCyclicSubextension (K : FiniteAbstractField G) where
    
   below : field.toSubgroup ≤ K.field.toSubgroup
    
-  normal : (extensionSubgroup K.field field below).Normal
+  normal : (qD K.field field below).Normal
    
   finite : Finite (K.field.toSubgroup ⧸
-    extensionSubgroup K.field field below)
+    qD K.field field below)
    
-  generator : K.field.toSubgroup ⧸ extensionSubgroup K.field field below
+  generator : K.field.toSubgroup ⧸ qD K.field field below
    
   generates : ∀ x, x ∈ Subgroup.zpowers generator
 namespace FiniteCyclicSubextension
@@ -9922,19 +9922,19 @@ abbrev toFiniteAbstractExtension (E : FiniteCyclicSubextension K) :
   finiteQuotient := E.finite
  
 instance (E : FiniteCyclicSubextension K) :
-    (extensionSubgroup K.field E.field E.below).Normal :=
+    (qD K.field E.field E.below).Normal :=
   E.normal
  
 instance (E : FiniteCyclicSubextension K) :
-    Finite (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Finite (K.field.toSubgroup ⧸ qD K.field E.field E.below) :=
   E.finite
  
 noncomputable instance (E : FiniteCyclicSubextension K) :
-    Fintype (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Fintype (K.field.toSubgroup ⧸ qD K.field E.field E.below) :=
   Fintype.ofFinite _
 end FiniteCyclicSubextension
 end Generic
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
 
 namespace FiniteUnramifiedCyclicExtension
 variable {K : FiniteAbstractField G}
@@ -9945,7 +9945,7 @@ variable {K : FiniteAbstractField G}
 
 noncomputable def fixedRepresentation (E : FiniteCyclicSubextension K)
     (A : Rep ℤ G) :
-    Rep ℤ (K.field.toSubgroup ⧸ extensionSubgroup K.field E.field E.below) :=
+    Rep ℤ (K.field.toSubgroup ⧸ qD K.field E.field E.below) :=
   extensionFixedRepresentation A K.field E.field E.below E.normal
 end FiniteCyclicSubextension
 namespace ValuationData
@@ -9965,7 +9965,7 @@ namespace ClassFormation
 open CyclicCohomology
 noncomputable section
 open CategoryTheory
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
 structure ClassFieldAxiomCohomologyData (A : Rep ℤ G)
@@ -9989,12 +9989,12 @@ structure ClassFieldAxiomCohomologyData (A : Rep ℤ G)
 
 
 
-def SatisfiesClassFieldAxiom (A : Rep ℤ G) : Prop :=
+def zs (A : Rep ℤ G) : Prop :=
   ∀ (K : FiniteAbstractField G) (E : FiniteCyclicSubextension K),
     ClassFieldAxiomCohomologyData A K E
-namespace SatisfiesClassFieldAxiom
+namespace zs
 variable {A : Rep ℤ G}
-end SatisfiesClassFieldAxiom
+end zs
 end
 end ClassFormation
 end
@@ -10006,15 +10006,15 @@ open KummerTheory
 open CyclicCohomology
 noncomputable section
 open scoped BigOperators
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
  
 
-def extensionFixedRepresentationEquiv
+def zW
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qD K L hLK).Normal) :
     (extensionFixedRepresentation A K L hLK hnormal).V ≃+
-      ambientFixedAddSubgroup A L where
+      qK A L where
   toFun x := ⟨x.1, by
     intro l
     exact x.2 ⟨⟨l.1, hLK l.2⟩, l.2⟩⟩
@@ -10037,12 +10037,12 @@ def extensionFixedRepresentationEquiv
 theorem extensionFixedRepresentation_action_coe
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK)
+    (hnormal : (qD K L hLK).Normal)
+    (q : K.toSubgroup ⧸ qD K L hLK)
     (a : (extensionFixedRepresentation A K L hLK hnormal).V) :
     ((extensionFixedRepresentation A K L hLK hnormal).ρ q a).1 =
-      relativeCosetAction A K L hLK
-        (extensionFixedRepresentationEquiv A K L hLK hnormal a) q := by
+      qc A K L hLK
+        (zW                                A K L hLK hnormal a) q := by
   let := hnormal
   refine Quotient.inductionOn' q ?_
   intro k
@@ -10069,26 +10069,26 @@ theorem finite_extension_trans
     (hPL : P.toSubgroup ≤ L.toSubgroup)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     [hPLfinite : Finite
-      (L.toSubgroup ⧸ extensionSubgroup L P hPL)]
+      (L.toSubgroup ⧸ qD L P hPL)]
     [hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)] :
-    Finite (K.toSubgroup ⧸ extensionSubgroup K P (hPL.trans hLK)) := by
+      (K.toSubgroup ⧸ qD K L hLK)] :
+    Finite (K.toSubgroup ⧸ qD                K P (hPL.trans hLK)) := by
   have hPL0 : P.toSubgroup.relIndex L.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite L.toSubgroup _
-      (extensionSubgroup L P hPL) hPLfinite
+      (qD L P hPL) hPLfinite
   have hLK0 : L.toSubgroup.relIndex K.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite K.toSubgroup _
-      (extensionSubgroup K L hLK) hLKfinite
+      (qD K L hLK) hLKfinite
   apply Nat.finite_of_card_ne_zero
-  change (extensionSubgroup K P (hPL.trans hLK)).index ≠ 0
+  change (qD K P (hPL.trans hLK)).index ≠ 0
   simpa [Subgroup.relIndex] using
     Subgroup.relIndex_ne_zero_trans hPL0 hLK0
 end FiniteGaloisSubextension
 end GroupOnly
 section Representation
-variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
+variable {G : qt} [Group G] [TopologicalSpace G]
 namespace FiniteGaloisSubextension
 variable {K : ClosedSubgroup G}
 end FiniteGaloisSubextension
@@ -10102,12 +10102,12 @@ section
 namespace CyclicCohomology
 noncomputable section
  
-def unitsInvariantSubmodule (K L : Type) [Field K] [Field L] [Algebra K L] :
+def qU (K L : Type) [Field K] [Field L] [Algebra K L] :
     Submodule ℤ (Additive Lˣ) :=
   (Rep.ofAlgebraAutOnUnits K L).ρ.invariants
 private noncomputable def invariantUnitToBaseUnit (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) : Kˣ := by
+    (x : qU                      K L) : Kˣ := by
   classical
   let y : Lˣ := Additive.toMul (x : Additive Lˣ)
   have hfixed : ∀ σ : Gal(L/K), σ (y : L) = (y : L) := by
@@ -10129,9 +10129,9 @@ private noncomputable def invariantUnitToBaseUnit (K L : Type)
     intro hzero
     exact y.ne_zero (by rw [← ha, hzero, map_zero])
   exact ⟨a, a⁻¹, by simp [ha0], by simp [ha0]⟩
-private lemma invariantUnitToBaseUnit_spec (K L : Type)
+private lemma zI (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qU K L) :
     algebraMap K L (invariantUnitToBaseUnit K L x : K) =
       ((Additive.toMul (x : Additive Lˣ) : Lˣ) : L) := by
   classical
@@ -10152,7 +10152,7 @@ private lemma invariantUnitToBaseUnit_spec (K L : Type)
   change algebraMap K L (Classical.choose hmem) = (y : L)
   exact Classical.choose_spec hmem
 private noncomputable def baseUnitToInvariantUnit (K L : Type)
-    [Field K] [Field L] [Algebra K L] (x : Kˣ) : unitsInvariantSubmodule K L where
+    [Field K] [Field L] [Algebra K L] (x : Kˣ) : qU K L where
   val := Additive.ofMul (Units.map (algebraMap K L).toMonoidHom x)
   property := by
     intro σ
@@ -10169,20 +10169,20 @@ private lemma invariantUnitToBaseUnit_baseUnitToInvariantUnit (K L : Type)
     invariantUnitToBaseUnit K L (baseUnitToInvariantUnit K L x) = x := by
   ext
   apply FaithfulSMul.algebraMap_injective K L
-  rw [invariantUnitToBaseUnit_spec]
+  rw [zI]
   rfl
 private lemma baseUnitToInvariantUnit_invariantUnitToBaseUnit (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qU K L) :
     baseUnitToInvariantUnit K L (invariantUnitToBaseUnit K L x) = x := by
   apply Subtype.ext
   apply Additive.ofMul.injective
   ext
-  exact invariantUnitToBaseUnit_spec K L x
+  exact zI K L x
  
 noncomputable def invariantsUnitsAddEquivBaseUnits (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L] :
-    unitsInvariantSubmodule K L ≃+ Additive Kˣ where
+    qU K L ≃+ Additive Kˣ where
   toFun := fun x => Additive.ofMul (invariantUnitToBaseUnit K L x)
   invFun := fun x => baseUnitToInvariantUnit K L (Additive.toMul x)
   left_inv := baseUnitToInvariantUnit_invariantUnitToBaseUnit K L
@@ -10203,23 +10203,23 @@ noncomputable def invariantsUnitsAddEquivBaseUnits (K L : Type)
         algebraMap K L
           ((invariantUnitToBaseUnit K L x : K) *
             (invariantUnitToBaseUnit K L y : K))
-    rw [map_mul, invariantUnitToBaseUnit_spec,
-      invariantUnitToBaseUnit_spec, invariantUnitToBaseUnit_spec]
+    rw [map_mul, zI,
+      zI, zI]
     rfl
  
 noncomputable def invariantsUnitsEquivBaseUnits (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L] :
-    unitsInvariantSubmodule K L ≃ₗ[ℤ] Additive Kˣ :=
+    qU K L ≃ₗ[ℤ] Additive Kˣ :=
   (invariantsUnitsAddEquivBaseUnits K L).toIntLinearEquiv
  
 
 lemma invariantsUnitsAddEquivBaseUnits_spec (K L : Type)
     [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
-    (x : unitsInvariantSubmodule K L) :
+    (x : qU K L) :
     algebraMap K L
         ((Additive.toMul (invariantsUnitsAddEquivBaseUnits K L x) : Kˣ) : K) =
       ((Additive.toMul (x : Additive Lˣ) : Lˣ) : L) := by
-  exact invariantUnitToBaseUnit_spec K L x
+  exact zI K L x
 end
 end CyclicCohomology
 end
@@ -10242,26 +10242,26 @@ namespace LocalFieldTheory
 noncomputable section
 universe u v
  
-def localNormSubgroup (K L : Type u) [Field K] [Field L] [Algebra K L] : Subgroup Kˣ :=
-  (normUnits K L).range
+def za (K L : Type u) [Field K] [Field L] [Algebra K L] : Subgroup Kˣ :=
+  (zD K L).range
  
 def NormQuotient (K L : Type u) [Field K] [Field L] [Algebra K L] : Type u :=
-  Kˣ ⧸ localNormSubgroup K L
+  Kˣ ⧸ za K L
  
 instance normQuotientCommGroup (K L : Type u) [Field K] [Field L] [Algebra K L] :
     CommGroup (NormQuotient K L) := by
-  change CommGroup (Kˣ ⧸ localNormSubgroup K L)
+  change CommGroup (Kˣ ⧸ za K L)
   infer_instance
  
 def normClass (K L : Type u) [Field K] [Field L] [Algebra K L] :
     Kˣ →* NormQuotient K L := by
-  change Kˣ →* Kˣ ⧸ localNormSubgroup K L
-  let N := localNormSubgroup K L
+  change Kˣ →* Kˣ ⧸ za K L
+  let N := za K L
   exact QuotientGroup.mk' N
  
 theorem normClass_eq_one_iff (K L : Type u) [Field K] [Field L]
     [Algebra K L] (x : Kˣ) :
-    normClass K L x = 1 ↔ ∃ y : Lˣ, normUnits K L y = x := by
+    normClass K L x = 1 ↔ ∃ y : Lˣ, zD        K L y = x := by
   rw [← MonoidHom.mem_range]
   exact QuotientGroup.eq_one_iff x
 end
@@ -10282,37 +10282,37 @@ def unitsNormLinearMap (K L : Type) [Field K] [Field L] [Algebra K L]
  
 lemma unitsNorm_mem_invariants (K L : Type) [Field K] [Field L] [Algebra K L]
     [Fintype Gal(L/K)] (x : Additive Lˣ) :
-    unitsNormLinearMap K L x ∈ unitsInvariantSubmodule K L := by
+    unitsNormLinearMap K L x ∈ qU                      K L := by
   intro σ
   exact Representation.self_norm_apply (Rep.ofAlgebraAutOnUnits K L).ρ σ x
  
-def unitsNormToInvariantsLinearMap (K L : Type) [Field K] [Field L] [Algebra K L]
-    [Fintype Gal(L/K)] : Additive Lˣ →ₗ[ℤ] unitsInvariantSubmodule K L :=
-  (unitsNormLinearMap K L).codRestrict (unitsInvariantSubmodule K L)
+def qy (K L : Type) [Field K] [Field L] [Algebra K L]
+    [Fintype Gal(L/K)] : Additive Lˣ →ₗ[ℤ] qU K L :=
+  (unitsNormLinearMap K L).codRestrict (qU K L)
     (unitsNorm_mem_invariants K L)
  
-def unitsTateH0NormSubmodule (K L : Type) [Field K] [Field L] [Algebra K L]
-    [Fintype Gal(L/K)] : Submodule ℤ (unitsInvariantSubmodule K L) :=
-  LinearMap.range (unitsNormToInvariantsLinearMap K L)
+def zL (K L : Type) [Field K] [Field L] [Algebra K L]
+    [Fintype Gal(L/K)] : Submodule ℤ (qU K L) :=
+  LinearMap.range (qy K L)
  
 
 def tateUnitsH0IsoInvariantsQuotient (K L : Type)
     [Field K] [Field L] [Algebra K L] [Fintype Gal(L/K)] :
     tateCohomology (Rep.ofAlgebraAutOnUnits K L) 0 ≅
       ModuleCat.of ℤ
-        (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) := by
+        (qU                      K L ⧸ zL                       K L) := by
   let A := Rep.ofAlgebraAutOnUnits K L
   let S : ShortComplex (ModuleCat ℤ) :=
     .mk A.norm.toModuleCatHom (groupCohomology.d₀₁ A)
       (Rep.norm_comp_d_eq_zero A)
   have hker :
-      LinearMap.ker S.g.hom = unitsInvariantSubmodule K L := by
+      LinearMap.ker S.g.hom = qU                      K L := by
     exact groupCohomology.d₀₁_ker_eq_invariants A
-  let eK : LinearMap.ker S.g.hom ≃ₗ[ℤ] unitsInvariantSubmodule K L :=
+  let eK : LinearMap.ker S.g.hom ≃ₗ[ℤ] qU K L :=
     LinearEquiv.ofEq _ _ hker
   have hboundary :
       (LinearMap.range S.moduleCatToCycles).map eK.toLinearMap =
-        unitsTateH0NormSubmodule K L := by
+        zL                       K L := by
     ext x
     constructor
     · rintro ⟨y, ⟨z, rfl⟩, rfl⟩
@@ -10326,7 +10326,7 @@ def tateUnitsH0IsoInvariantsQuotient (K L : Type)
   let eQ :
       S.moduleCatLeftHomologyData.H ≅
         ModuleCat.of ℤ
-          (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) :=
+          (qU K L ⧸ zL K L) :=
     (Submodule.Quotient.equiv _ _ eK hboundary).toModuleIso
   exact TateCohomology.isoZeroBoundary A ≪≫
     S.moduleCatHomologyIso ≪≫ eQ
@@ -10344,16 +10344,16 @@ theorem unitsNormLinearMap_apply_val (K L : Type) [Field K] [Field L] [Algebra K
   rw [← groupCohomology.norm_ofAlgebraAutOnUnits_eq (K := K) (L := L) x]
   rfl
  
-def additiveNormSubgroup (K L : Type u) [Field K] [Field L] [Algebra K L] :
+def zu (K L : Type u) [Field K] [Field L] [Algebra K L] :
     AddSubgroup (Additive Kˣ) :=
-  (localNormSubgroup K L).toAddSubgroup
+  (za K L).toAddSubgroup
  
 lemma additiveNormSubgroup_eq_ker_quotient_map (K L : Type u)
     [Field K] [Field L] [Algebra K L] :
-    additiveNormSubgroup K L =
+    zu K L =
       (MonoidHom.toAdditive (normClass K L)).ker := by
   ext x
-  change Additive.toMul x ∈ localNormSubgroup K L ↔
+  change Additive.toMul x ∈ za K L ↔
     Additive.ofMul (normClass K L (Additive.toMul x)) = 0
   constructor
   · intro hx
@@ -10365,13 +10365,13 @@ lemma additiveNormSubgroup_eq_ker_quotient_map (K L : Type u)
       ((normClass_eq_one_iff K L (Additive.toMul x)).mp
         (Additive.ofMul.injective hx))
  
-lemma invariantsUnitsAddEquivBaseUnits_unitsNorm_apply (K L : Type)
+lemma zk (K L : Type)
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
     (x : Lˣ) :
     (letI := AlgEquiv.fintype K L
      invariantsUnitsAddEquivBaseUnits K L
-        (unitsNormToInvariantsLinearMap K L (Additive.ofMul x))) =
-      Additive.ofMul (normUnits K L x) := by
+        (qy K L (Additive.ofMul x))) =
+      Additive.ofMul (zD        K L x) := by
   let := AlgEquiv.fintype K L
   apply Additive.toMul.injective
   ext
@@ -10382,9 +10382,9 @@ lemma invariantsUnitsAddEquivBaseUnits_unitsNorm_apply (K L : Type)
 lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L] :
     (letI := AlgEquiv.fintype K L
-     (unitsTateH0NormSubmodule K L).toAddSubgroup.map
+     (zL K L).toAddSubgroup.map
         (invariantsUnitsAddEquivBaseUnits K L).toAddMonoidHom) =
-      additiveNormSubgroup K L := by
+      zu                   K L := by
   let := AlgEquiv.fintype K L
   ext y
   constructor
@@ -10392,35 +10392,35 @@ lemma invariantsUnitsAddEquivBaseUnits_map_tateNormSubgroup (K L : Type)
     rcases hx with ⟨z, rfl⟩
     change Additive.toMul
         (invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L z)) ∈ localNormSubgroup K L
+          (qy K L z)) ∈ za K L
     let a : Lˣ := Additive.toMul z
     rw [show z = Additive.ofMul a by cases z; rfl]
     have hmap :=
       congrArg Additive.toMul
-        (invariantsUnitsAddEquivBaseUnits_unitsNorm_apply K L a)
+        (zk K L a)
     rw [hmap]
     exact ⟨a, rfl⟩
   · intro hy
-    change Additive.toMul y ∈ localNormSubgroup K L at hy
+    change Additive.toMul y ∈ za K L at hy
     rcases hy with ⟨x, hx⟩
-    refine ⟨unitsNormToInvariantsLinearMap K L (Additive.ofMul x), ⟨Additive.ofMul x, rfl⟩, ?_⟩
+    refine ⟨qy K L (Additive.ofMul x), ⟨Additive.ofMul x, rfl⟩, ?_⟩
     change
       invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L (Additive.ofMul x)) = y
+          (qy K L (Additive.ofMul x)) = y
     calc
       invariantsUnitsAddEquivBaseUnits K L
-          (unitsNormToInvariantsLinearMap K L (Additive.ofMul x))
-          = Additive.ofMul (normUnits K L x) :=
-            invariantsUnitsAddEquivBaseUnits_unitsNorm_apply K L x
+          (qy K L (Additive.ofMul x))
+          = Additive.ofMul (zD K L x) :=
+            zk K L x
       _ = Additive.ofMul (Additive.toMul y) := congrArg Additive.ofMul hx
       _ = y := by cases y; rfl
  
 lemma invariantsUnitsEquivBaseUnits_map_tateNormSubmodule (K L : Type)
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L] :
     (letI := AlgEquiv.fintype K L
-     (unitsTateH0NormSubmodule K L).map
-        (invariantsUnitsEquivBaseUnits K L : unitsInvariantSubmodule K L →ₗ[ℤ] Additive Kˣ)) =
-      (additiveNormSubgroup K L).toIntSubmodule := by
+     (zL K L).map
+        (invariantsUnitsEquivBaseUnits K L : qU K L →ₗ[ℤ] Additive Kˣ)) =
+      (zu                   K L).toIntSubmodule := by
   let := AlgEquiv.fintype K L
   apply Submodule.toAddSubgroup_injective
   rw [Submodule.map_toAddSubgroup]
@@ -10443,22 +10443,22 @@ def H0TateUnitsIsoNormQuotient (K L : Type)
       (ModuleCat.of Int (Additive (NormQuotient K L))) := by
   letI := AlgEquiv.fintype K L
   let eInv :
-      (unitsInvariantSubmodule K L ⧸ unitsTateH0NormSubmodule K L) ≃ₗ[Int]
-        (Additive Kˣ ⧸ (additiveNormSubgroup K L).toIntSubmodule) :=
+      (qU K L ⧸ zL K L) ≃ₗ[Int]
+        (Additive Kˣ ⧸ (zu K L).toIntSubmodule) :=
     Submodule.Quotient.equiv
-      (unitsTateH0NormSubmodule K L)
-      ((additiveNormSubgroup K L).toIntSubmodule)
+      (zL K L)
+      ((zu K L).toIntSubmodule)
       (invariantsUnitsEquivBaseUnits K L)
       (invariantsUnitsEquivBaseUnits_map_tateNormSubmodule K L)
   let eNorm :
-      (Additive Kˣ ⧸ (additiveNormSubgroup K L).toIntSubmodule) ≃+
+      (Additive Kˣ ⧸ (zu K L).toIntSubmodule) ≃+
         Additive (NormQuotient K L) :=
     (QuotientAddGroup.quotientAddEquivOfEq
         (additiveNormSubgroup_eq_ker_quotient_map K L)).trans
       (QuotientAddGroup.quotientKerEquivOfSurjective
         (MonoidHom.toAdditive (normClass K L)) (by
           change Function.Surjective
-            (QuotientGroup.mk' (localNormSubgroup K L))
+            (QuotientGroup.mk' (za K L))
           exact QuotientGroup.mk'_surjective _))
   exact tateUnitsH0IsoInvariantsQuotient K L ≪≫
     eInv.toModuleIso ≪≫ eNorm.toIntLinearEquiv.toModuleIso
@@ -10620,7 +10620,7 @@ omit [IsGalois k Ω] in
 
 theorem abstractFixedField_le {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    abstractFixedField k Ω K ≤ abstractFixedField k Ω L :=
+    qC k Ω K ≤ qC k Ω L :=
   IntermediateField.fixedField_le hLK
  
 
@@ -10628,23 +10628,23 @@ theorem abstractFixedField_le {K L : ClosedSubgroup (Gal(Ω / k))}
 @[simp]
 theorem abstractSubgroupEquivGaloisGroup_apply
     (H : ClosedSubgroup (Gal(Ω / k))) (σ : H.toSubgroup) (x : Ω) :
-    abstractSubgroupEquivGaloisGroup k Ω H σ x = σ.1 x :=
+    qJ k Ω H σ x = σ.1 x :=
   rfl
  
 
-abbrev abstractRelativeFixedField
+abbrev qE
     {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    IntermediateField (abstractFixedField k Ω K) Ω :=
+    IntermediateField (qC k Ω K) Ω :=
   IntermediateField.extendScalars (abstractFixedField_le k Ω hLK)
  
 
 theorem map_extensionSubgroup_abstractSubgroupEquiv
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    (extensionSubgroup K L hLK).map
-        (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom =
-      (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    (qD K L hLK).map
+        (qJ k Ω K).toMonoidHom =
+      (qE                         k Ω hLK).fixingSubgroup := by
   ext τ
   constructor
   · rintro ⟨σ, hσ, rfl⟩
@@ -10652,44 +10652,44 @@ theorem map_extensionSubgroup_abstractSubgroupEquiv
     intro x hx
     have hσL : (σ.1 : Gal(Ω / k)) ∈ L :=
       (mem_extensionSubgroup_iff K L hLK σ).1 hσ
-    have hfix : ∀ y ∈ abstractFixedField k Ω L, σ.1 y = y := by
-      have hσfix : σ.1 ∈ (abstractFixedField k Ω L).fixingSubgroup := by
+    have hfix : ∀ y ∈ qC                 k Ω L, σ.1 y = y := by
+      have hσfix : σ.1 ∈ (qC                 k Ω L).fixingSubgroup := by
         rw [InfiniteGalois.fixingSubgroup_fixedField L]
         exact hσL
       exact (IntermediateField.mem_fixingSubgroup_iff
-        (abstractFixedField k Ω L) σ.1).1 hσfix
+        (qC k Ω L) σ.1).1 hσfix
     exact hfix x hx
   · intro hτ
     let σ : K.toSubgroup :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).symm τ
-    refine ⟨σ, ?_, (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ⟩
+      (qJ k Ω K).symm τ
+    refine ⟨σ, ?_, (qJ k Ω K).apply_symm_apply τ⟩
     apply (mem_extensionSubgroup_iff K L hLK σ).2
     have hσfix : (σ.1 : Gal(Ω / k)) ∈
-        (abstractFixedField k Ω L).fixingSubgroup := by
+        (qC                 k Ω L).fixingSubgroup := by
       rw [IntermediateField.mem_fixingSubgroup_iff]
       intro x hx
       have hτfix := (IntermediateField.mem_fixingSubgroup_iff
-        (abstractRelativeFixedField k Ω hLK) τ).1 hτ x hx
+        (qE k Ω hLK) τ).1 hτ x hx
       calc
-        σ.1 x = abstractSubgroupEquivGaloisGroup k Ω K σ x :=
+        σ.1 x = qJ k Ω K σ x :=
           (abstractSubgroupEquivGaloisGroup_apply k Ω K σ x).symm
         _ = τ x := by
-          rw [show abstractSubgroupEquivGaloisGroup k Ω K σ = τ by
-            exact (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ]
+          rw [show qJ                               k Ω K σ = τ by
+            exact (qJ k Ω K).apply_symm_apply τ]
         _ = x := hτfix
     rw [InfiniteGalois.fixingSubgroup_fixedField L] at hσfix
     exact hσfix
  
 
-theorem abstractRelativeFixingSubgroup_normal
+theorem qM
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal := by
-  have hmap : ((extensionSubgroup K L hLK).map
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom).Normal :=
-    hnormal.map (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
-      (abstractSubgroupEquivGaloisGroup k Ω K).surjective
+    (hnormal : (qD K L hLK).Normal) :
+    (qE                         k Ω hLK).fixingSubgroup.Normal := by
+  have hmap : ((qD K L hLK).map
+      (qJ k Ω K).toMonoidHom).Normal :=
+    hnormal.map (qJ k Ω K).toMonoidHom
+      (qJ k Ω K).surjective
   rw [map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK] at hmap
   exact hmap
  
@@ -10697,49 +10697,49 @@ theorem abstractRelativeFixingSubgroup_normal
 theorem abstractRelativeFixedField_isGalois
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    IsGalois (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
+    (hnormal : (qD K L hLK).Normal) :
+    IsGalois (qC k Ω K)
+      (qE                         k Ω hLK) := by
   apply (InfiniteGalois.normal_iff_isGalois
-    (abstractRelativeFixedField k Ω hLK)).1
-  exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (qE k Ω hLK)).1
+  exact qM k Ω K L hLK hnormal
  
 
 def abstractRelativeToAmbientQuotient
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qD K L hLK).Normal) :
+    letI := qM k Ω K L hLK hnormal
     K.toSubgroup →*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      Gal(Ω / qC k Ω K) ⧸
+        (qE                         k Ω hLK).fixingSubgroup := by
+  letI : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
   exact (QuotientGroup.mk'
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup).comp
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
+    (qE k Ω hLK).fixingSubgroup).comp
+      (qJ k Ω K).toMonoidHom
  
 
 theorem abstractRelativeToAmbientQuotient_ker
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qD K L hLK).Normal) :
+    letI := qM k Ω K L hLK hnormal
     (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal).ker =
-      extensionSubgroup K L hLK := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      qD                K L hLK := by
+  let : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
   ext σ
   change
-    QuotientGroup.mk' (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-        (abstractSubgroupEquivGaloisGroup k Ω K σ) = 1 ↔
-      σ ∈ extensionSubgroup K L hLK
+    QuotientGroup.mk' (qE k Ω hLK).fixingSubgroup
+        (qJ k Ω K σ) = 1 ↔
+      σ ∈ qD K L hLK
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
   rw [← map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK]
   constructor
   · rintro ⟨τ, hτ, hτσ⟩
     have : τ = σ :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).injective hτσ
+      (qJ k Ω K).injective hτσ
     simpa [this] using hτ
   · intro hσ
     exact ⟨σ, hσ, rfl⟩
@@ -10747,36 +10747,36 @@ theorem abstractRelativeToAmbientQuotient_ker
 theorem abstractRelativeToAmbientQuotient_surjective
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qD K L hLK).Normal) :
+    letI := qM k Ω K L hLK hnormal
     Function.Surjective
       (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal) := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+  let : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
   intro q
   refine Quotient.inductionOn' q ?_
   intro τ
-  refine ⟨(abstractSubgroupEquivGaloisGroup k Ω K).symm τ, ?_⟩
+  refine ⟨(qJ k Ω K).symm τ, ?_⟩
   change QuotientGroup.mk
-    (abstractSubgroupEquivGaloisGroup k Ω K
-      ((abstractSubgroupEquivGaloisGroup k Ω K).symm τ)) =
+    (qJ k Ω K
+      ((qJ k Ω K).symm τ)) =
       QuotientGroup.mk τ
-  rw [(abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply]
+  rw [(qJ k Ω K).apply_symm_apply]
  
 
 
 def abstractExtensionQuotientEquivAmbient
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qD K L hLK).Normal) :
     letI := hnormal
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    letI := qM k Ω K L hLK hnormal
+    K.toSubgroup ⧸ qD K L hLK ≃*
+      Gal(Ω / qC k Ω K) ⧸
+        (qE                         k Ω hLK).fixingSubgroup := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+  letI : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
   exact (QuotientGroup.quotientMulEquivOfEq
       (abstractRelativeToAmbientQuotient_ker
         k Ω K L hLK hnormal).symm).trans
@@ -10786,80 +10786,80 @@ def abstractExtensionQuotientEquivAmbient
         k Ω K L hLK hnormal))
  
 
-def abstractExtensionQuotientEquivGaloisGroup
+def qa
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qD K L hLK).Normal) :
     letI := hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(abstractRelativeFixedField k Ω hLK / abstractFixedField k Ω K) := by
+    K.toSubgroup ⧸ qD K L hLK ≃*
+      Gal(qE                         k Ω hLK / qC                 k Ω K) := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  letI : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qC k Ω K)) :=
+    closedFixingSubgroup (qC k Ω K) Ω
+      (qE k Ω hLK)
   letI : H.toSubgroup.Normal := by
-    exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    exact qM k Ω K L hLK hnormal
   exact (abstractExtensionQuotientEquivAmbient
       k Ω K L hLK hnormal).trans
     ((InfiniteGalois.normalAutEquivQuotient H).trans
       (AlgEquiv.autCongr
         (IntermediateField.equivOfEq
           (InfiniteGalois.fixedField_fixingSubgroup
-            (abstractRelativeFixedField k Ω hLK)))))
+            (qE k Ω hLK)))))
  
 
 theorem abstractFixedField_relativeFiniteDimensional
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+    (hKfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) K (qj K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    letI : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qD K L hLK)) :
+    letI : Algebra (qC k Ω K) (qC k Ω L) :=
       RingHom.toAlgebra
         (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+    FiniteDimensional (qC k Ω K)
+      (qC                 k Ω L) := by
+  let : Algebra (qC k Ω K) (qC k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : IsScalarTower k (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : IsScalarTower k (qC k Ω K)
+      (qC k Ω L) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)) :=
+  let : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) K (qj K)) :=
     hKfinite
   let : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK) := hLKfinite
-  let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) L (le_baseField L)) :=
-    FiniteGaloisSubextension.finite_extension_trans hLK (le_baseField K)
-  let : FiniteDimensional k (abstractFixedField k Ω L) :=
-    abstractFixedField_finiteDimensional k Ω L inferInstance
+      (K.toSubgroup ⧸ qD K L hLK) := hLKfinite
+  let : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) L (qj L)) :=
+    FiniteGaloisSubextension.finite_extension_trans hLK (qj K)
+  let : FiniteDimensional k (qC k Ω L) :=
+    zl k Ω L inferInstance
   exact FiniteDimensional.right k
-    (abstractFixedField k Ω K) (abstractFixedField k Ω L)
+    (qC k Ω K) (qC k Ω L)
  
 
-theorem abstractRelativeFixedField_finiteDimensional
+theorem zv
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+    (hKfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) K (qj K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qD K L hLK)) :
+    FiniteDimensional (qC k Ω K)
+      (qE                         k Ω hLK) := by
+  let : Algebra (qC k Ω K) (qC k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : FiniteDimensional (qC k Ω K)
+      (qC k Ω L) :=
     abstractFixedField_relativeFiniteDimensional
       k Ω K L hLK hKfinite hLKfinite
-  let e : abstractFixedField k Ω L ≃ₗ[abstractFixedField k Ω K]
-      abstractRelativeFixedField k Ω hLK :=
+  let e : qC k Ω L ≃ₗ[qC k Ω K]
+      qE k Ω hLK :=
     { toFun := fun x => ⟨x.1, x.2⟩
       invFun := fun x => ⟨x.1, x.2⟩
       left_inv := fun _ => rfl
@@ -10872,40 +10872,40 @@ theorem abstractRelativeFixedField_finiteDimensional
 theorem finiteAbstractExtension_degree_eq_finrank
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+    (hnormal : (qD K L hLK).Normal)
+    (hKfinite : Finite ((qY (Gal(Ω / k))).toSubgroup ⧸
+      qD (qY (Gal(Ω / k))) K (qj K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
+      (K.toSubgroup ⧸ qD K L hLK)) :
     ((DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).degree : ℕ) =
-      Module.finrank (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK) := by
+      Module.finrank (qC k Ω K)
+        (qE                         k Ω hLK) := by
   let := hnormal
   let : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK) := hLKfinite
-  let : FiniteDimensional (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) :=
-    abstractRelativeFixedField_finiteDimensional
+      (K.toSubgroup ⧸ qD K L hLK) := hLKfinite
+  let : FiniteDimensional (qC k Ω K)
+      (qE k Ω hLK) :=
+    zv
       k Ω K L hLK hKfinite hLKfinite
-  let : IsGalois (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) :=
+  let : IsGalois (qC k Ω K)
+      (qE k Ω hLK) :=
     abstractRelativeFixedField_isGalois k Ω K L hLK hnormal
   calc
     ((DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).degree : ℕ) =
-        (extensionSubgroup K L hLK).index :=
+        (qD K L hLK).index :=
       (DegreeData.FiniteAbstractExtension.ofInclusion L K hLK).extensionSubgroup_index_eq_degree.symm
     _ = Nat.card
-        (K.toSubgroup ⧸ extensionSubgroup K L hLK) :=
-      Subgroup.index_eq_card (extensionSubgroup K L hLK)
-    _ = Nat.card (Gal(abstractRelativeFixedField k Ω hLK / abstractFixedField k Ω K)) :=
+        (K.toSubgroup ⧸ qD K L hLK) :=
+      Subgroup.index_eq_card (qD K L hLK)
+    _ = Nat.card (Gal(qE k Ω hLK / qC k Ω K)) :=
       Nat.card_congr
-        (abstractExtensionQuotientEquivGaloisGroup
+        (qa
           k Ω K L hLK hnormal).toEquiv
-    _ = Module.finrank (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK) :=
+    _ = Module.finrank (qC k Ω K)
+        (qE k Ω hLK) :=
       IsGalois.card_aut_eq_finrank
-        (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK)
+        (qC k Ω K)
+        (qE k Ω hLK)
 end
 end LocalClassFieldTheory
 end
@@ -11062,87 +11062,87 @@ variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
 
  
 
-def abstractRelativeFixedFieldUnitsEquivGaloisFixed
+def ql
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    Additive (abstractRelativeFixedField k Ω hLK)ˣ ≃+
-      ambientFixedAddSubgroup (galoisAmbientUnitsRep k Ω) L := by
-  change Additive (abstractFixedField k Ω L)ˣ ≃+ _
-  exact abstractFixedFieldUnitsEquivGaloisFixed k Ω L
+    Additive (qE k Ω hLK)ˣ ≃+
+      qK                      (qF                    k Ω) L := by
+  change Additive (qC k Ω L)ˣ ≃+ _
+  exact qL k Ω L
  
 
-def abstractExtensionFixedRepresentationUnitsEquiv
+def qm
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qD K L hLK).Normal) :
+    (extensionFixedRepresentation (qF k Ω)
         K L hLK hnormal).V ≃+
-      Additive (abstractRelativeFixedField k Ω hLK)ˣ :=
-  (extensionFixedRepresentationEquiv (galoisAmbientUnitsRep k Ω)
+      Additive (qE k Ω hLK)ˣ :=
+  (zW (qF k Ω)
       K L hLK hnormal).trans
-    (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+    (ql
       k Ω K L hLK).symm
 omit [IsGalois k Ω] in
  
 @[simp]
-theorem abstractRelativeUnitsEquiv_extensionUnitsEquiv
+theorem zr
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (x : (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qD K L hLK).Normal)
+    (x : (extensionFixedRepresentation (qF k Ω)
       K L hLK hnormal).V) :
-    abstractRelativeFixedFieldUnitsEquivGaloisFixed k Ω K L hLK
-        (abstractExtensionFixedRepresentationUnitsEquiv
+    ql k Ω K L hLK
+        (qm
           k Ω K L hLK hnormal x) =
-      extensionFixedRepresentationEquiv
-        (galoisAmbientUnitsRep k Ω) K L hLK hnormal x := by
-  exact (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+      zW
+        (qF                    k Ω) K L hLK hnormal x := by
+  exact (ql
     k Ω K L hLK).apply_symm_apply
-      (extensionFixedRepresentationEquiv
-        (galoisAmbientUnitsRep k Ω) K L hLK hnormal x)
+      (zW
+        (qF k Ω) K L hLK hnormal x)
  
 
 theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
+    (hnormal : (qD K L hLK).Normal)
     (σ : K.toSubgroup)
-    (x : abstractRelativeFixedField k Ω hLK) :
+    (x : qE k Ω hLK) :
     letI := hnormal
     σ.1 (x : Ω) =
-      (((abstractExtensionQuotientEquivGaloisGroup
+      (((qa
           k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ)) x :
-        abstractRelativeFixedField k Ω hLK) : Ω) := by
+          (QuotientGroup.mk' (qD K L hLK) σ)) x :
+        qE                         k Ω hLK) : Ω) := by
   let := hnormal
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  let : (qE k Ω hLK).fixingSubgroup.Normal :=
+    qM k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qC k Ω K)) :=
+    closedFixingSubgroup (qC k Ω K) Ω
+      (qE k Ω hLK)
   let : H.toSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    qM k Ω K L hLK hnormal
   have hq :
       abstractExtensionQuotientEquivAmbient k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ) =
+          (QuotientGroup.mk' (qD K L hLK) σ) =
         QuotientGroup.mk'
-          (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-          (abstractSubgroupEquivGaloisGroup k Ω K σ) := by
+          (qE k Ω hLK).fixingSubgroup
+          (qJ                               k Ω K σ) := by
     rfl
-  rw [abstractExtensionQuotientEquivGaloisGroup, MulEquiv.trans_apply, hq,
+  rw [qa, MulEquiv.trans_apply, hq,
     MulEquiv.trans_apply]
   change σ.1 (x : Ω) =
     ((((IntermediateField.equivOfEq
       (InfiniteGalois.fixedField_fixingSubgroup
-        (abstractRelativeFixedField k Ω hLK))).autCongr
+        (qE k Ω hLK))).autCongr
       (InfiniteGalois.normalAutEquivQuotient
-        (closedFixingSubgroup (abstractFixedField k Ω K) Ω
-          (abstractRelativeFixedField k Ω hLK))
-        ((abstractSubgroupEquivGaloisGroup k Ω K σ :
-            Gal(Ω / abstractFixedField k Ω K)) :
-          Gal(Ω / abstractFixedField k Ω K) ⧸
-            (abstractRelativeFixedField k Ω hLK).fixingSubgroup))) x :
-      abstractRelativeFixedField k Ω hLK) : Ω)
+        (closedFixingSubgroup (qC k Ω K) Ω
+          (qE k Ω hLK))
+        ((qJ k Ω K σ :
+            Gal(Ω / qC k Ω K)) :
+          Gal(Ω / qC k Ω K) ⧸
+            (qE k Ω hLK).fixingSubgroup))) x :
+      qE k Ω hLK) : Ω)
   rw [InfiniteGalois.normalAutEquivQuotient_apply,
     AlgEquiv.autCongr_apply]
   simp only [AlgEquiv.trans_apply, IntermediateField.equivOfEq_symm,
@@ -11150,7 +11150,7 @@ theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
   change σ.1 (x : Ω) =
     (((AlgEquiv.restrictNormalHom
       (IntermediateField.fixedField H.toSubgroup)
-      (abstractSubgroupEquivGaloisGroup k Ω K σ))
+      (qJ k Ω K σ))
       ⟨(x : Ω), _⟩ : IntermediateField.fixedField H.toSubgroup) : Ω)
   rw [AlgEquiv.restrictNormalHom_apply]
   rfl
@@ -11159,70 +11159,70 @@ theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
 theorem relativeCosetAction_abstractRelativeFixedFieldUnit_val
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (x : Additive (abstractRelativeFixedField k Ω hLK)ˣ)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK) :
+    (hnormal : (qD K L hLK).Normal)
+    (x : Additive (qE k Ω hLK)ˣ)
+    (q : K.toSubgroup ⧸ qD K L hLK) :
     letI := hnormal
     ((Additive.toMul
-      (relativeCosetAction (galoisAmbientUnitsRep k Ω)
+      (qc (qF k Ω)
         K L hLK
-        (abstractRelativeFixedFieldUnitsEquivGaloisFixed
+        (ql
           k Ω K L hLK x) q) : Ωˣ) : Ω) =
       (((Additive.toMul
-        ((Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-          (abstractRelativeFixedField k Ω hLK)).ρ
-            (abstractExtensionQuotientEquivGaloisGroup
+        ((Rep.ofAlgebraAutOnUnits (qC k Ω K)
+          (qE k Ω hLK)).ρ
+            (qa
               k Ω K L hLK hnormal q) x) :
-          (abstractRelativeFixedField k Ω hLK)ˣ) :
-        abstractRelativeFixedField k Ω hLK) : Ω) := by
+          (qE k Ω hLK)ˣ) :
+        qE                         k Ω hLK) : Ω) := by
   let := hnormal
   refine Quotient.inductionOn' q ?_
   intro σ
   rw [relativeCosetAction_mk]
   change σ.1 ((Additive.toMul x :
-      (abstractRelativeFixedField k Ω hLK)ˣ) : Ω) = _
+      (qE k Ω hLK)ˣ) : Ω) = _
   exact abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
     k Ω K L hLK hnormal σ
-      (Additive.toMul x : (abstractRelativeFixedField k Ω hLK)ˣ)
+      (Additive.toMul x : (qE k Ω hLK)ˣ)
  
 
 theorem abstractExtensionFixedRepresentationUnitsEquiv_action
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
-    (q : K.toSubgroup ⧸ extensionSubgroup K L hLK)
-    (x : (extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    (hnormal : (qD K L hLK).Normal)
+    (q : K.toSubgroup ⧸ qD K L hLK)
+    (x : (extensionFixedRepresentation (qF k Ω)
       K L hLK hnormal).V) :
     letI := hnormal
-    abstractExtensionFixedRepresentationUnitsEquiv k Ω K L hLK hnormal
-        ((extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    qm k Ω K L hLK hnormal
+        ((extensionFixedRepresentation (qF k Ω)
           K L hLK hnormal).ρ q x) =
-      (Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-        (abstractRelativeFixedField k Ω hLK)).ρ
-          (abstractExtensionQuotientEquivGaloisGroup
+      (Rep.ofAlgebraAutOnUnits (qC k Ω K)
+        (qE k Ω hLK)).ρ
+          (qa
             k Ω K L hLK hnormal q)
-          (abstractExtensionFixedRepresentationUnitsEquiv
+          (qm
             k Ω K L hLK hnormal x) := by
   let := hnormal
-  let eFixed := abstractRelativeFixedFieldUnitsEquivGaloisFixed
+  let eFixed := ql
     k Ω K L hLK
   apply eFixed.injective
-  rw [abstractRelativeUnitsEquiv_extensionUnitsEquiv]
+  rw [zr]
   apply Subtype.ext
   apply Additive.ext
   apply Units.ext
   have haction := extensionFixedRepresentation_action_coe
-    (galoisAmbientUnitsRep k Ω) K L hLK hnormal q x
+    (qF k Ω) K L hLK hnormal q x
   change
     ((Additive.toMul
-      ((extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+      ((extensionFixedRepresentation (qF k Ω)
         K L hLK hnormal).ρ q x).1 : Ωˣ) : Ω) = _
   rw [haction]
-  rw [← abstractRelativeUnitsEquiv_extensionUnitsEquiv
+  rw [← zr
     k Ω K L hLK hnormal x]
   exact relativeCosetAction_abstractRelativeFixedFieldUnit_val
     k Ω K L hLK hnormal
-      (abstractExtensionFixedRepresentationUnitsEquiv
+      (qm
         k Ω K L hLK hnormal x) q
  
 
@@ -11230,17 +11230,17 @@ theorem abstractExtensionFixedRepresentationUnitsEquiv_action
 def abstractExtensionFixedRepresentationIsoUnitsRes
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qD K L hLK).Normal) :
     letI := hnormal
-    extensionFixedRepresentation (galoisAmbientUnitsRep k Ω)
+    extensionFixedRepresentation (qF k Ω)
         K L hLK hnormal ≅
       Rep.res
-        (abstractExtensionQuotientEquivGaloisGroup
+        (qa
           k Ω K L hLK hnormal).toMonoidHom
-        (Rep.ofAlgebraAutOnUnits (abstractFixedField k Ω K)
-          (abstractRelativeFixedField k Ω hLK)) := by
+        (Rep.ofAlgebraAutOnUnits (qC k Ω K)
+          (qE                         k Ω hLK)) := by
   letI := hnormal
-  let e := abstractExtensionFixedRepresentationUnitsEquiv
+  let e := qm
     k Ω K L hLK hnormal
   refine Rep.mkIso (Representation.Equiv.mk e.toIntLinearEquiv ?_)
   intro q
@@ -11302,14 +11302,14 @@ theorem finite_index (H : FiniteAbstractField G) : (U H.field).FiniteIndex := by
   letI := H.finite
   constructor
   rw [← Subgroup.relIndex_top_right]
-  exact Subgroup.index_ne_zero_of_finite (H := extensionSubgroup (baseField G) H.field (le_baseField _))
+  exact Subgroup.index_ne_zero_of_finite (H := qD (qY G) H.field (qj _))
 abbrev Tate (A : Rep ℤ G) : Prop :=
   ∀ (H J : ClosedSubgroup G) [(U H).FiniteIndex], J ≤ H → ∀ [(M H J).Normal] [Fintype (U H ⧸ M H J)]
     [IsCyclic (U H ⧸ M H J)],
     let P := (Rep.res (U H).subtype A).quotientToInvariants (M H J)
     Nat.card (tateCohomology P 0) = Nat.card (U H ⧸ M H J) ∧
       Subsingleton (tateCohomology P (-1))
-theorem tate_iff (A : Rep ℤ G) : Tate A ↔ SatisfiesClassFieldAxiom A := by
+theorem tate_iff (A : Rep ℤ G) : Tate A ↔ zs                       A := by
   constructor
   · intro hc K E
     letI := finite_index K
@@ -11385,25 +11385,25 @@ noncomputable section
 theorem ambient
     (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
     (hi:TunnellLocalCyclicNormIndex.CyclicIndex k) :
-    SatisfiesClassFieldAxiom (galoisAmbientUnitsRep k Ω) := by
+    zs                       (qF                    k Ω) := by
   rintro ⟨K, hKfinite⟩
   rintro ⟨L, hLK, hnormal, hfinite, g, hg⟩
   let := hKfinite
   let := hnormal
   let := hfinite
-  let Q := K.toSubgroup ⧸ extensionSubgroup K L hLK
+  let Q := K.toSubgroup ⧸ qD K L hLK
   let : Fintype Q := Fintype.ofFinite Q
-  let F := abstractFixedField k Ω K
-  let E := abstractRelativeFixedField k Ω hLK
+  let F := qC k Ω K
+  let E := qE k Ω hLK
   let : FiniteDimensional k F :=
-    abstractFixedField_finiteDimensional k Ω K hKfinite
+    zl k Ω K hKfinite
   let : FiniteDimensional F E :=
-    abstractRelativeFixedField_finiteDimensional
+    zv
       k Ω K L hLK hKfinite hfinite
   let : IsGalois F E :=
     abstractRelativeFixedField_isGalois k Ω K L hLK hnormal
   let eQ : Q ≃* Gal(E / F) :=
-    abstractExtensionQuotientEquivGaloisGroup k Ω K L hLK hnormal
+    qa k Ω K L hLK hnormal
   let g' : Gal(E / F) := eQ g
   have hg' : ∀ σ : Gal(E / F), σ ∈ Subgroup.zpowers g' :=
     map_cyclicGenerator eQ g hg
@@ -11415,7 +11415,7 @@ theorem ambient
     CyclicCohomology.isCyclic_of_generator g' hg'
   let : CommGroup (Gal(E / F)) := IsCyclic.commGroup
   let M := extensionFixedRepresentation
-    (galoisAmbientUnitsRep k Ω) K L hLK hnormal
+    (qF k Ω) K L hLK hnormal
   let U := Rep.ofAlgebraAutOnUnits F E
   let eM : M ≅
       Rep.res eQ.toMonoidHom U :=
@@ -11490,8 +11490,8 @@ theorem ambient
 
 theorem separableClosureUnits_isClassFormation
     (k : Type) [Field k] (hi:TunnellLocalCyclicNormIndex.CyclicIndex k) :
-    SatisfiesClassFieldAxiom
-      (galoisAmbientUnitsRep k (SeparableClosure k)) :=
+    zs
+      (qF k (SeparableClosure k)) :=
   ambient k (SeparableClosure k) hi
 end
 end TunnellConditionedLocalFormation

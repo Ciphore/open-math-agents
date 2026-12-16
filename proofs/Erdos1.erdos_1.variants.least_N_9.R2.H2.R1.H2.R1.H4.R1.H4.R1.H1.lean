@@ -2659,3 +2659,4 @@ end OMA.SumDistinct9Fast
 theorem OMA.solution : OMA.R_Erdos1_erdos_1_variants_least_N_9_R2_H2_R1_H2_R1_H4_R1_H4_R1.H1 := by
   intro A hA hNA hMA hMle hc _ _ _
   exact OMA.SumDistinct9Fast.solve_M_156 hA hNA (Finset.mem_erase.mpr ⟨by decide, hMA⟩) hMle hc
+

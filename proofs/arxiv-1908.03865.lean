@@ -17,67 +17,67 @@ open scoped EuclideanGeometry
 private def cross3 (u v : E) : E :=
   !₂[u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
 
-private theorem vec3_ext {u v : E} (h0 : u 0 = v 0) (h1 : u 1 = v 1) (h2 : u 2 = v 2) : u = v := by
+private theorem qC {u v : E} (h0 : u 0 = v 0) (h1 : u 1 = v 1) (h2 : u 2 = v 2) : u = v := by
   exact PiLp.ext fun i => match i with | 0 => h0 | 1 => h1 | 2 => h2
 
-private theorem inner_eq_sum3 (u v : E) :
+private theorem qc (u v : E) :
     inner ℝ u v = u 0 * v 0 + u 1 * v 1 + u 2 * v 2 := by
   rw [PiLp.inner_apply, Fin.sum_univ_three]
   simp [mul_comm]
 
-private theorem inner_cross3_left (u v : E) : inner ℝ (cross3 u v) u = 0 := by
-  rw [inner_eq_sum3]
+private theorem zV (u v : E) : inner ℝ (cross3 u v) u = 0 := by
+  rw [qc]
   simp only [cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private theorem inner_cross3_right (u v : E) : inner ℝ (cross3 u v) v = 0 := by
-  rw [inner_eq_sum3]
+private theorem zi (u v : E) : inner ℝ (cross3 u v) v = 0 := by
+  rw [qc]
   simp only [cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private theorem cross3_norm_sq (u v : E) :
+private theorem zW (u v : E) :
     inner ℝ (cross3 u v) (cross3 u v) =
       inner ℝ u u * inner ℝ v v - inner ℝ u v ^ 2 := by
-  simp only [inner_eq_sum3, cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  simp only [qc, cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private theorem cross3_anticomm (u v : E) : cross3 u v = -cross3 v u := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+private theorem zG (u v : E) : cross3 u v = -cross3 v u := by
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.neg_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
-private theorem cross3_add_right (u v w : E) :
+private theorem zA (u v w : E) :
     cross3 u (v + w) = cross3 u v + cross3 u w := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
 private theorem cross3_add_left (u v w : E) :
     cross3 (u + v) w = cross3 u w + cross3 v w := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
-private theorem cross3_smul_right (r : ℝ) (u v : E) :
+private theorem qv (r : ℝ) (u v : E) :
     cross3 u (r • v) = r • cross3 u v := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
 private theorem cross3_smul_left (r : ℝ) (u v : E) :
     cross3 (r • u) v = r • cross3 u v := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
 private theorem cross3_self (u : E) : cross3 u u = 0 := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [cross3, PiLp.zero_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val] <;> ring
 
-private theorem inner_cross3_cycle (u v w : E) :
+private theorem zR (u v w : E) :
     inner ℝ (cross3 u v) w = inner ℝ (cross3 v w) u := by
-  simp only [inner_eq_sum3, cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  simp only [qc, cross3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
 private theorem fin2_cases (i : Fin 2) : i = 0 ∨ i = 1 :=
@@ -85,21 +85,21 @@ private theorem fin2_cases (i : Fin 2) : i = 0 ∨ i = 1 :=
   | ⟨0, _⟩ => Or.inl rfl
   | ⟨1, _⟩ => Or.inr rfl
 
-private theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 :=
+private theorem qV (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 :=
   match i with | 0 => Or.inl rfl | 1 => Or.inr (Or.inl rfl) | 2 => Or.inr (Or.inr rfl)
 
-private theorem real_four_pos : (0 : ℝ) < 4 := by
+private theorem qe : (0 : ℝ) < 4 := by
   rw [show (4 : ℝ) = 2 + 2 from by ring]; exact add_pos zero_lt_two zero_lt_two
 
-private theorem half_pos_one : (0 : ℝ) < 1 / 2 := div_pos zero_lt_one zero_lt_two
+private theorem qa : (0 : ℝ) < 1 / 2 := div_pos zero_lt_one zero_lt_two
 
-private theorem half_lt_one' : (1 / 2 : ℝ) < 1 := half_lt_self zero_lt_one
+private theorem zE' : (1 / 2 : ℝ) < 1 := half_lt_self zero_lt_one
 private theorem neg_one_lt_zero' : (-1 : ℝ) < 0 := neg_neg_of_pos zero_lt_one
-private theorem neg_two_lt_neg_one : (-2 : ℝ) < -1 := neg_lt_neg one_lt_two
+private theorem zD : (-2 : ℝ) < -1 := neg_lt_neg one_lt_two
 private theorem neg_half_pos : (-1 / 2 : ℝ) < 0 := by
-  rw [neg_div]; exact neg_neg_of_pos half_pos_one
+  rw [neg_div]; exact neg_neg_of_pos qa
 private theorem neg_one_lt_neg_half : (-1 : ℝ) < -1 / 2 := by
-  rw [neg_div]; exact neg_lt_neg half_lt_one'
+  rw [neg_div]; exact neg_lt_neg zE'
 private theorem two_lt_three : (2 : ℝ) < 3 := by
   rw [show (3 : ℝ) = 2 + 1 by ring]; exact lt_add_of_pos_right 2 zero_lt_one
 private theorem zero_le_three : (0 : ℝ) ≤ 3 := (zero_lt_two.trans two_lt_three).le
@@ -149,7 +149,7 @@ private theorem add2_neg {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a +
 private theorem abs2_add_one_pos (a b : ℝ) : 0 < |a| + |b| + 1 :=
   add_pos_of_nonneg_of_pos (add_nonneg (abs_nonneg a) (abs_nonneg b)) zero_lt_one
 
-private theorem two_abs2_add_one_pos (a b : ℝ) : 0 < 2 * (|a| + |b| + 1) :=
+private theorem za (a b : ℝ) : 0 < 2 * (|a| + |b| + 1) :=
   mul_pos zero_lt_two (abs2_add_one_pos a b)
 
 private theorem one_sub_div_mul_add (u v : ℝ) (h : u - v ≠ 0) :
@@ -161,10 +161,10 @@ private theorem div_mul_cancel_mid (a b c d : ℝ) (hd : d ≠ 0) :
     a * d / b * (c / d) = a * c / b := by
   rw [show a * d / b * (c / d) = a * (c / d * d) / b by ring, div_mul_cancel₀ c hd]
 
-private theorem half_div_mul_cancel (a b : ℝ) (hb : b ≠ 0) : a / (2 * b) * b = a / 2 := by
+private theorem zf (a b : ℝ) (hb : b ≠ 0) : a / (2 * b) * b = a / 2 := by
   rw [← div_div, div_mul_cancel₀ _ hb]
 
-private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
+private theorem qD (A B C : E) :
     AffineIndependent ℝ ![A, B, C] ↔ cross3 (B - A) (C - A) ≠ 0 := by
   rw [affineIndependent_iff_linearIndependent_vsub ℝ ![A, B, C] (0 : Fin 3)]
   constructor
@@ -175,7 +175,7 @@ private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
       exact h1 (by simpa [vsub_eq_sub] using h0)
     have hsq : inner ℝ (B - A) (B - A) * inner ℝ (C - A) (C - A) =
         inner ℝ (B - A) (C - A) ^ 2 := by
-      have := cross3_norm_sq (B - A) (C - A)
+      have := zW (B - A) (C - A)
       rw [hc, inner_zero_left] at this
       linarith
     set uu := inner ℝ (B - A) (B - A)
@@ -185,7 +185,7 @@ private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
     have hw0 : inner ℝ w w = 0 := by
       have : inner ℝ w w =
           uu * (uu * inner ℝ (C - A) (C - A)) - 2 * uu * uv * uv + uv * uv * uu := by
-        simp only [w, uu, uv, inner_eq_sum3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+        simp only [w, uu, uv, qc, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
         ring
       rw [this, hsq]
       ring
@@ -197,7 +197,7 @@ private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
     have hsum : ∑ i : {x : Fin 3 // x ≠ 0}, g i • (![A, B, C] i.1 -ᵥ A) = 0 := by
       have huniv : (Finset.univ : Finset {x : Fin 3 // x ≠ 0}) = {p1, p2} := by
         refine Finset.ext fun ⟨k, hk⟩ => ?_
-        rcases fin3_cases k with rfl | rfl | rfl
+        rcases qV k with rfl | rfl | rfl
         · exact (hk rfl).elim
         · simp [p1]
         · simp [p2]
@@ -218,7 +218,7 @@ private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
     let p2 : {x : Fin 3 // x ≠ 0} := ⟨2, fun h => by cases h⟩
     have huniv : (Finset.univ : Finset {x : Fin 3 // x ≠ 0}) = {p1, p2} := by
       refine Finset.ext fun ⟨k, hk⟩ => ?_
-      rcases fin3_cases k with rfl | rfl | rfl
+      rcases qV k with rfl | rfl | rfl
       · exact (hk rfl).elim
       · simp [p1]
       · simp [p2]
@@ -232,15 +232,15 @@ private theorem affIndep3_iff_cross3_ne_zero (A B C : E) :
       by_contra h2
       have hcr : cross3 (B - A) (r1 • (B - A) + r2 • (C - A)) = 0 := by
         rw [hlin]; simp [cross3]
-      rw [cross3_add_right, cross3_smul_right, cross3_self, smul_zero, zero_add,
-        cross3_smul_right, smul_eq_zero] at hcr
+      rw [zA, qv, cross3_self, smul_zero, zero_add,
+        qv, smul_eq_zero] at hcr
       exact hc (hcr.resolve_left h2)
     have hr1 : r1 = 0 := by
       rw [hr2, zero_smul, add_zero, smul_eq_zero] at hlin
       refine hlin.resolve_right fun h0 => hc ?_
       rw [h0]; simp [cross3]
     rintro ⟨k, hk⟩
-    rcases fin3_cases k with rfl | rfl | rfl
+    rcases qV k with rfl | rfl | rfl
     · exact (hk rfl).elim
     · exact hr1
     · exact hr2
@@ -265,16 +265,16 @@ private theorem mem_line_iff_smul (A B x : E) :
       Submodule.smul_mem _ r (AffineSubspace.vsub_mem_direction hB hA)
     simpa [vadd_eq_add, add_comm] using AffineSubspace.vadd_mem_of_mem_direction hd hA
 
-private theorem not_mem_line_iff_affIndep3 {A B C' : E} (hAB : A ≠ B) :
+private theorem qU {A B C' : E} (hAB : A ≠ B) :
     C' ∉ line[ℝ, A, B] ↔ AffineIndependent ℝ ![A, B, C'] := by
-  rw [affIndep3_iff_cross3_ne_zero]
+  rw [qD]
   constructor
   · intro hnot hc
     apply hnot
     rw [mem_line_iff_smul]
     have hsq : inner ℝ (B - A) (B - A) * inner ℝ (C' - A) (C' - A) =
         inner ℝ (B - A) (C' - A) ^ 2 := by
-      have := cross3_norm_sq (B - A) (C' - A)
+      have := zW (B - A) (C' - A)
       rw [hc, inner_zero_left] at this
       linarith
     have huu : 0 < inner ℝ (B - A) (B - A) := real_inner_self_pos.mpr (sub_ne_zero.mpr hAB.symm)
@@ -284,7 +284,7 @@ private theorem not_mem_line_iff_affIndep3 {A B C' : E} (hAB : A ≠ B) :
       have hexp : inner ℝ (C' - A - r • (B - A)) (C' - A - r • (B - A)) =
           inner ℝ (C' - A) (C' - A) - 2 * r * inner ℝ (B - A) (C' - A) +
             r ^ 2 * inner ℝ (B - A) (B - A) := by
-        simp only [inner_eq_sum3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+        simp only [qc, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
       rw [hexp]; refine mul_right_cancel₀ huu.ne' ?_
       have hr : r * inner ℝ (B - A) (B - A) = inner ℝ (B - A) (C' - A) :=
         div_mul_cancel₀ _ huu.ne'
@@ -298,45 +298,45 @@ private theorem not_mem_line_iff_affIndep3 {A B C' : E} (hAB : A ≠ B) :
     rw [← heq, add_sub_cancel]
   · intro hc hmem
     rcases (mem_line_iff_smul A B C').mp hmem with ⟨r, rfl⟩
-    exact hc (by simp [cross3_smul_right, cross3_self])
+    exact hc (by simp [qv, cross3_self])
 
-private theorem affIndep3_perm {A B C : E} (h : AffineIndependent ℝ ![A, B, C]) :
+private theorem qF {A B C : E} (h : AffineIndependent ℝ ![A, B, C]) :
     AffineIndependent ℝ ![A, C, B] ∧ AffineIndependent ℝ ![B, A, C] ∧
     AffineIndependent ℝ ![B, C, A] ∧ AffineIndependent ℝ ![C, A, B] ∧
     AffineIndependent ℝ ![C, B, A] := by
-  rw [affIndep3_iff_cross3_ne_zero] at h
+  rw [qD] at h
   have h1 : cross3 (C - A) (B - A) ≠ 0 := by
-    rw [cross3_anticomm, neg_ne_zero]; exact h
+    rw [zG, neg_ne_zero]; exact h
   have h2 : cross3 (A - B) (C - B) ≠ 0 := by
     have : cross3 (A - B) (C - B) = -cross3 (B - A) (C - A) := by
       have hc : C - B = (C - A) + (A - B) := (sub_add_sub_cancel C A B).symm
       have ha : A - B = -(1 : ℝ) • (B - A) := by simp
-      rw [hc, cross3_add_right, cross3_self, add_zero, ha, cross3_smul_left]; simp
+      rw [hc, zA, cross3_self, add_zero, ha, cross3_smul_left]; simp
     rw [this, neg_ne_zero]; exact h
-  have h3 : cross3 (C - B) (A - B) ≠ 0 := by rw [cross3_anticomm, neg_ne_zero]; exact h2
+  have h3 : cross3 (C - B) (A - B) ≠ 0 := by rw [zG, neg_ne_zero]; exact h2
   have h4 : cross3 (A - C) (B - C) ≠ 0 := by
     have : cross3 (A - C) (B - C) = cross3 (B - A) (C - A) := by
       have hb : B - C = (B - A) + (A - C) := (sub_add_sub_cancel B A C).symm
       have ha : A - C = -(1 : ℝ) • (C - A) := by simp
-      rw [hb, cross3_add_right, cross3_self, add_zero, ha, cross3_smul_left,
-        cross3_anticomm (C - A) (B - A)]; simp
+      rw [hb, zA, cross3_self, add_zero, ha, cross3_smul_left,
+        zG (C - A) (B - A)]; simp
     rw [this]; exact h
-  have h5 : cross3 (B - C) (A - C) ≠ 0 := by rw [cross3_anticomm, neg_ne_zero]; exact h4
-  simp only [affIndep3_iff_cross3_ne_zero]
+  have h5 : cross3 (B - C) (A - C) ≠ 0 := by rw [zG, neg_ne_zero]; exact h4
+  simp only [qD]
   exact ⟨h1, h2, h3, h4, h5⟩
 
-private theorem affIndep3_ne {A B C : E} (h : AffineIndependent ℝ ![A, B, C]) :
+private theorem qm {A B C : E} (h : AffineIndependent ℝ ![A, B, C]) :
     A ≠ B ∧ B ≠ C ∧ C ≠ A := by
   refine ⟨?_, ?_, ?_⟩
   · intro heq; subst heq
-    exact (affIndep3_iff_cross3_ne_zero A A C).mp h (by
+    exact (qD A A C).mp h (by
       simp [cross3])
   · intro heq; subst heq
-    exact (affIndep3_iff_cross3_ne_zero B B A).mp (affIndep3_perm h).2.2.1 (by simp [cross3])
+    exact (qD B B A).mp (qF h).2.2.1 (by simp [cross3])
   · intro heq; subst heq
-    exact (affIndep3_iff_cross3_ne_zero C C B).mp (affIndep3_perm h).2.2.2.1 (by simp [cross3])
+    exact (qD C C B).mp (qF h).2.2.2.1 (by simp [cross3])
 
-private theorem outline_perm (A B C : E) :
+private theorem qJ (A B C : E) :
     outline A C B = outline A B C ∧ outline B A C = outline A B C ∧
     outline B C A = outline A B C ∧ outline C A B = outline A B C ∧
     outline C B A = outline A B C := by
@@ -353,7 +353,7 @@ private theorem outline_perm (A B C : E) :
       Set.union_comm (segment ℝ C A), ← Set.union_assoc]
   · dsimp only [outline]; rw [hs C B, hs B A, hs A C, Set.union_comm (segment ℝ B C)]
 
-private theorem mem_convexHull3_iff (A B C x : E) :
+private theorem qE (A B C x : E) :
     x ∈ convexHull ℝ ({A, B, C} : Set E) ↔
       ∃ a b c : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ a + b + c = 1 ∧
         x = a • A + b • B + c • C := by
@@ -403,7 +403,7 @@ private theorem outline_subset_convexHull3 (A B C : E) :
   · exact segment_subset_convexHull hB hC hx
   · exact segment_subset_convexHull hC hA hx
 
-private theorem vertices_subset_outline (A B C : E) :
+private theorem qH (A B C : E) :
     ({A, B, C} : Set E) ⊆ outline A B C := by
   intro x hx
   rcases hx with rfl | rfl | rfl
@@ -411,14 +411,14 @@ private theorem vertices_subset_outline (A B C : E) :
   · exact Or.inl (Or.inr (left_mem_segment ℝ x C))
   · exact Or.inr (left_mem_segment ℝ x A)
 
-private theorem convexHull_outline (A B C : E) :
+private theorem qY (A B C : E) :
     convexHull ℝ (outline A B C) = convexHull ℝ ({A, B, C} : Set E) :=
   le_antisymm (convexHull_min (outline_subset_convexHull3 A B C) (convex_convexHull ℝ _))
-    (convexHull_mono (vertices_subset_outline A B C))
+    (convexHull_mono (qH A B C))
 
 private theorem affineSpan_outline (A B C : E) :
     affineSpan ℝ (outline A B C) = affineSpan ℝ ({A, B, C} : Set E) := by
-  refine le_antisymm ?_ (affineSpan_mono ℝ (vertices_subset_outline A B C))
+  refine le_antisymm ?_ (affineSpan_mono ℝ (qH A B C))
   rw [affineSpan_le]
   exact (outline_subset_convexHull3 A B C).trans (subset_affineSpan ℝ ({A, B, C} : Set E) |>
     fun h => convexHull_min h (affineSpan ℝ ({A, B, C} : Set E)).convex)
@@ -455,18 +455,18 @@ private theorem bary_unique {A B C : E} (h : AffineIndependent ℝ ![A, B, C])
       _ = -((b1 - b2) • A) + -((c1 - c2) • A) + (b1 - b2) • B + (c1 - c2) • C := by
             rw [← add_assoc, add_assoc (-((b1 - b2) • A)),
               add_comm ((b1 - b2) • B) (-((c1 - c2) • A)), ← add_assoc]
-  have hc := (affIndep3_iff_cross3_ne_zero A B C).mp h
+  have hc := (qD A B C).mp h
   have hcr : (c1 - c2) • cross3 (B - A) (C - A) = 0 := by
     have : cross3 (B - A) ((b1 - b2) • (B - A) + (c1 - c2) • (C - A)) = 0 := by
       rw [hlin]; simp [cross3]
-    simpa [cross3_add_right, cross3_smul_right, cross3_self] using this
+    simpa [zA, qv, cross3_self] using this
   have hc0 : c1 = c2 := sub_eq_zero.mp ((smul_eq_zero.mp hcr).resolve_right hc)
   have hb0 : b1 = b2 := by
     rw [hc0, sub_self, zero_smul, add_zero, smul_eq_zero] at hlin
-    exact sub_eq_zero.mp (hlin.resolve_right (sub_ne_zero.mpr (affIndep3_ne h).1.symm))
+    exact sub_eq_zero.mp (hlin.resolve_right (sub_ne_zero.mpr (qm h).1.symm))
   exact ⟨by linarith, hb0, hc0⟩
 
-private theorem mem_affineSpan3_iff_bary {A B C : E} (h : AffineIndependent ℝ ![A, B, C])
+private theorem zZ {A B C : E} (h : AffineIndependent ℝ ![A, B, C])
     (x : E) :
     x ∈ affineSpan ℝ ({A, B, C} : Set E) ↔
       ∃ a b c : ℝ, a + b + c = 1 ∧ x = a • A + b • B + c • C := by
@@ -507,19 +507,19 @@ private theorem mem_affineSpan3_iff_bary {A B C : E} (h : AffineIndependent ℝ 
       exact Submodule.add_mem _ (Submodule.smul_mem _ s hBA) (Submodule.smul_mem _ t hCA)
     simpa [vadd_eq_add] using AffineSubspace.vadd_mem_of_mem_direction hdir_mem hA
 
-private theorem mem_affineSpan3_iff_inner {A B C : E} (h : AffineIndependent ℝ ![A, B, C])
+private theorem qZ {A B C : E} (h : AffineIndependent ℝ ![A, B, C])
     (x : E) :
     x ∈ affineSpan ℝ ({A, B, C} : Set E) ↔
       inner ℝ (cross3 (B - A) (C - A)) (x - A) = 0 := by
-  rw [mem_affineSpan3_iff_bary h]
+  rw [zZ h]
   set n := cross3 (B - A) (C - A)
-  have hn : n ≠ 0 := (affIndep3_iff_cross3_ne_zero A B C).mp h
+  have hn : n ≠ 0 := (qD A B C).mp h
   constructor
   · rintro ⟨a, b, c, hs, rfl⟩
     have : (a • A + b • B + c • C) - A = b • (B - A) + c • (C - A) :=
       vec_bary_sub A B C hs
     rw [this, inner_add_right, inner_smul_right, inner_smul_right,
-      inner_cross3_left, inner_cross3_right, mul_zero, mul_zero, add_zero]
+      zV, zi, mul_zero, mul_zero, add_zero]
   · intro h0
     set u := B - A
     set v := C - A
@@ -533,12 +533,12 @@ private theorem mem_affineSpan3_iff_inner {A B C : E} (h : AffineIndependent ℝ
       ((eq_add_of_sub_eq' (vec_bary_sub A B C hst)).trans (by rw [← hdiff]; exact add_sub_cancel A x)).symm
     set d := w - s • u - t • v
     have hdn : inner ℝ n d = 0 := by
-      have hnu : inner ℝ n u = 0 := inner_cross3_left u v
-      have hnv : inner ℝ n v = 0 := inner_cross3_right u v
+      have hnu : inner ℝ n u = 0 := zV u v
+      have hnv : inner ℝ n v = 0 := zi u v
       simp only [d, inner_sub_right, inner_smul_right, h0, hnu, hnv, mul_zero, sub_zero]
     have hdu : inner ℝ (cross3 d v) n = 0 := by
       have hcd : cross3 d v = cross3 w v - s • cross3 u v := by
-        refine vec3_ext ?_ ?_ ?_ <;>
+        refine qC ?_ ?_ ?_ <;>
           simp only [d, cross3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
             Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;> ring
       have hneq : cross3 u v = n := rfl
@@ -546,7 +546,7 @@ private theorem mem_affineSpan3_iff_inner {A B C : E} (h : AffineIndependent ℝ
       simp only [s, div_mul_cancel₀ _ hnn.ne', sub_self]
     have hdv : inner ℝ (cross3 u d) n = 0 := by
       have hcd : cross3 u d = cross3 u w - t • cross3 u v := by
-        refine vec3_ext ?_ ?_ ?_ <;>
+        refine qC ?_ ?_ ?_ <;>
           simp only [d, cross3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
             Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;> ring
       have hneq : cross3 u v = n := rfl
@@ -555,12 +555,12 @@ private theorem mem_affineSpan3_iff_inner {A B C : E} (h : AffineIndependent ℝ
     have hdd : inner ℝ d d = 0 := by
       have hlag : inner ℝ d d * inner ℝ n n =
           inner ℝ n d ^ 2 + inner ℝ (cross3 n d) (cross3 n d) := by
-        have := cross3_norm_sq n d; linarith
+        have := zW n d; linarith
       have hnd1 : inner ℝ (cross3 n d) u = 0 := by
-        rw [inner_cross3_cycle, cross3_anticomm d u, inner_neg_left, hdv, neg_zero]
+        rw [zR, zG d u, inner_neg_left, hdv, neg_zero]
       have hnd2 : inner ℝ (cross3 n d) v = 0 := by
-        rw [inner_cross3_cycle, hdu]
-      have hnd3 : inner ℝ (cross3 n d) n = 0 := inner_cross3_left n d
+        rw [zR, hdu]
+      have hnd3 : inner ℝ (cross3 n d) n = 0 := zV n d
       have hnd0 : cross3 n d = 0 := by
         set q := cross3 n d
         have hqn : inner ℝ q q * inner ℝ n n = 0 := by
@@ -568,7 +568,7 @@ private theorem mem_affineSpan3_iff_inner {A B C : E} (h : AffineIndependent ℝ
               inner ℝ q (cross3 u v) ^ 2 +
                 inner ℝ v v * inner ℝ q u ^ 2 + inner ℝ u u * inner ℝ q v ^ 2 -
                 2 * inner ℝ u v * inner ℝ q u * inner ℝ q v := by
-            simp only [inner_eq_sum3, cross3, Matrix.cons_val_zero, Matrix.cons_val_one,
+            simp only [qc, cross3, Matrix.cons_val_zero, Matrix.cons_val_one,
               Matrix.cons_val]
             ring
           have hneq : cross3 u v = n := rfl
@@ -589,7 +589,7 @@ private theorem sOppSide_plane_iff {A B C : E} (h : AffineIndependent ℝ ![A, B
   rw [affineSpan_outline]
   set P := affineSpan ℝ ({A, B, C} : Set E)
   set n := cross3 (B - A) (C - A)
-  have hP : ∀ x, x ∈ P ↔ inner ℝ n (x - A) = 0 := mem_affineSpan3_iff_inner h
+  have hP : ∀ x, x ∈ P ↔ inner ℝ n (x - A) = 0 := qZ h
   constructor
   · rintro ⟨⟨p1, hp1, p2, hp2, hray⟩, hU, hV⟩
     have hUn : inner ℝ n (U - A) ≠ 0 := fun h0 => hU ((hP U).mpr h0)
@@ -656,13 +656,13 @@ private theorem planar_seg_hits_outline {A B C x y : E} (h : AffineIndependent �
     (hy_out : y ∉ convexHull ℝ ({A, B, C} : Set E)) :
     ¬ Disjoint (segment ℝ x y) (outline A B C) := by
   rw [Set.not_disjoint_iff]
-  rcases (mem_convexHull3_iff A B C x).mp hx with ⟨a1, b1, c1, ha1, hb1, hc1, hs1, rfl⟩
-  rcases (mem_affineSpan3_iff_bary h y).mp hy_plane with ⟨a2, b2, c2, hs2, rfl⟩
+  rcases (qE A B C x).mp hx with ⟨a1, b1, c1, ha1, hb1, hc1, hs1, rfl⟩
+  rcases (zZ h y).mp hy_plane with ⟨a2, b2, c2, hs2, rfl⟩
   have hneg : a2 < 0 ∨ b2 < 0 ∨ c2 < 0 := by
     by_contra hnn
     rcases not_or.mp hnn with ⟨h1, h23⟩
     rcases not_or.mp h23 with ⟨h2, h3⟩
-    exact hy_out ((mem_convexHull3_iff A B C _).mpr
+    exact hy_out ((qE A B C _).mpr
       ⟨a2, b2, c2, le_of_not_gt h1, le_of_not_gt h2, le_of_not_gt h3, hs2, rfl⟩)
   let ratio (u v : ℝ) : ℝ := if v < 0 then u / (u - v) else 1
   have hr_ge0 : ∀ u v, 0 ≤ u → 0 ≤ ratio u v := by
@@ -735,12 +735,12 @@ private theorem isCompact_seg (A B : E) : IsCompact (segment ℝ A B) := by
       (continuous_id.smul continuous_const)
   exact isCompact_Icc.image hc
 
-private theorem isCompact_outline (A B C : E) : IsCompact (outline A B C) :=
+private theorem zJ (A B C : E) : IsCompact (outline A B C) :=
   ((isCompact_seg A B).union (isCompact_seg B C)).union (isCompact_seg C A)
 
-private theorem isCompact_of_isTriangle {S : Set E} (hS : IsTriangle S) : IsCompact S := by
+private theorem zc {S : Set E} (hS : IsTriangle S) : IsCompact S := by
   rcases hS with ⟨A, B, C, _, rfl⟩
-  exact isCompact_outline A B C
+  exact zJ A B C
 
 private theorem exists_pos_sep {S T : Set E} (hS : IsCompact S) (hT : IsCompact T)
     (hSne : S.Nonempty) (hdisj : Disjoint S T) :
@@ -756,11 +756,11 @@ private theorem exists_pos_sep {S T : Set E} (hS : IsCompact S) (hT : IsCompact 
     rw [← dist_eq_norm]
     exact (hmin hx).trans (Metric.infDist_le_dist_of_mem hy)
 
-private theorem elementaryMove_right_isTriangleSet {n : ℕ} {L L' : Fin n → Set E}
+private theorem qQ {n : ℕ} {L L' : Fin n → Set E}
     (h : ElementaryMove L L') : IsTriangleSet L' := by
   rcases h with ⟨⟨htri, hdisj⟩, j, A, B, C, C', hABC, hLj, hC', hmiss, rfl⟩
   have hABC' : AffineIndependent ℝ ![A, B, C'] :=
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mp hC'
+    (qU (qm hABC).1).mp hC'
   have hsub : outline A B C' ⊆
       L j ∪ (convexHull ℝ ({A, C, C'} : Set E) ∪ convexHull ℝ ({B, C, C'} : Set E)) := by
     rintro x ((hx | hx) | hx)
@@ -786,12 +786,12 @@ private theorem elementaryMove_right_isTriangleSet {n : ℕ} {L L' : Fin n → S
 /-- Every elementary single-vertex move is reversible by a single elementary move. -/
 theorem elementaryMove_symm {n : ℕ} {L L' : Fin n → Set E}
     (h : ElementaryMove L L') : ElementaryMove L' L := by
-  have hL' : IsTriangleSet L' := elementaryMove_right_isTriangleSet h
+  have hL' : IsTriangleSet L' := qQ h
   rcases h with ⟨_, j, A, B, C, C', hABC, hLj, hC', hmiss, rfl⟩
   have hABC' : AffineIndependent ℝ ![A, B, C'] :=
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mp hC'
+    (qU (qm hABC).1).mp hC'
   have hC : C ∉ line[ℝ, A, B] :=
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mpr hABC
+    (qU (qm hABC).1).mpr hABC
   refine ⟨hL', j, A, B, C', C, hABC', by simp, hC, fun i hij => ?_, ?_⟩
   · simp only [Function.update_of_ne hij]
     have h1 : ({A, C', C} : Set E) = {A, C, C'} := by rw [Set.pair_comm C' C]
@@ -809,25 +809,25 @@ private theorem reflTransGen_elementaryMove_symm {n : ℕ} {L M : Fin n → Set 
   | refl => exact .refl
   | tail _ hstep ih => exact .head (elementaryMove_symm hstep) ih
 
-private theorem combIsotopic_iff_rtg {n : ℕ} {L M : Fin n → Set E} :
+private theorem zr {n : ℕ} {L M : Fin n → Set E} :
     CombIsotopic L M ↔ Relation.ReflTransGen ElementaryMove L M :=
   ⟨fun h => h.elim id reflTransGen_elementaryMove_symm, Or.inl⟩
 
 /-- Ordered combinatorial isotopy is an equivalence relation on `n`-tuples of triangles. -/
-theorem combIsotopic_equivalence (n : ℕ) : Equivalence (@CombIsotopic n) where
+theorem zO (n : ℕ) : Equivalence (@CombIsotopic n) where
   refl _ := Or.inl .refl
   symm h := h.symm
-  trans h1 h2 := Or.inl ((combIsotopic_iff_rtg.mp h1).trans (combIsotopic_iff_rtg.mp h2))
+  trans h1 h2 := Or.inl ((zr.mp h1).trans (zr.mp h2))
 
-private def triSweep (A B C C' : E) : Set E :=
+private def qx (A B C C' : E) : Set E :=
   convexHull ℝ ({A, C, C'} : Set E) ∪ convexHull ℝ ({B, C, C'} : Set E)
 
-private theorem isCompact_triSweep (A B C C' : E) : IsCompact (triSweep A B C C') :=
+private theorem isCompact_triSweep (A B C C' : E) : IsCompact (qx A B C C') :=
   ((((Set.finite_singleton C').insert C).insert A).isCompact_convexHull ℝ).union
     ((((Set.finite_singleton C').insert C).insert B).isCompact_convexHull ℝ)
 
 private theorem outline_disjoint_of_triSweep {A B C C' : E} {K : Set E}
-    (hKd : Disjoint (outline A B C) K) (hsw : Disjoint (triSweep A B C C') K) :
+    (hKd : Disjoint (outline A B C) K) (hsw : Disjoint (qx A B C C') K) :
     Disjoint (outline A B C') K := by
   refine Set.disjoint_left.mpr fun p hp hpK => ?_
   rcases hp with (hp | hp) | hp
@@ -845,17 +845,17 @@ private theorem cross3_perturb_affIndep {A B C C' : E} (hABC : AffineIndependent
     (hlt0 : ‖C' - C‖ < ‖cross3 (B - A) (C - A)‖ / (4 * ‖B - A‖)) :
     AffineIndependent ℝ ![A, B, C'] := by
   set nrm := cross3 (B - A) (C - A)
-  have hnrm : 0 < ‖nrm‖ := norm_pos_iff.mpr ((affIndep3_iff_cross3_ne_zero A B C).mp hABC)
-  have hBA : 0 < ‖B - A‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (affIndep3_ne hABC).1.symm)
-  rw [affIndep3_iff_cross3_ne_zero]; intro h0
+  have hnrm : 0 < ‖nrm‖ := norm_pos_iff.mpr ((qD A B C).mp hABC)
+  have hBA : 0 < ‖B - A‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (qm hABC).1.symm)
+  rw [qD]; intro h0
   have hsp : nrm = cross3 (B - A) (C - C') := by
     rw [show nrm = cross3 (B - A) (C - A) from rfl,
       show C - A = (C' - A) + (C - C') from
         ((add_comm _ _).trans (sub_add_sub_cancel C C' A)).symm,
-      cross3_add_right, h0, zero_add]
+      zA, h0, zero_add]
   have hcs : ‖cross3 (B - A) (C - C')‖ ≤ ‖B - A‖ * ‖C - C'‖ := by
     rw [← sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)), mul_pow,
-      ← real_inner_self_eq_norm_sq, cross3_norm_sq, real_inner_self_eq_norm_sq,
+      ← real_inner_self_eq_norm_sq, zW, real_inner_self_eq_norm_sq,
       real_inner_self_eq_norm_sq]
     exact sub_le_self _ (sq_nonneg _)
   rw [norm_sub_rev] at hlt0
@@ -868,24 +868,24 @@ private theorem small_perturb_avoid_compact {A B C : E} {K : Set E}
     (hABC : AffineIndependent ℝ ![A, B, C]) (hKc : IsCompact K)
     (hKd : Disjoint (outline A B C) K) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ C' : E, ‖C' - C‖ < ε →
-      AffineIndependent ℝ ![A, B, C'] ∧ Disjoint (triSweep A B C C') K ∧
+      AffineIndependent ℝ ![A, B, C'] ∧ Disjoint (qx A B C C') K ∧
         Disjoint (outline A B C') K := by
   have hnrm : 0 < ‖cross3 (B - A) (C - A)‖ :=
-    norm_pos_iff.mpr ((affIndep3_iff_cross3_ne_zero A B C).mp hABC)
-  have hBA : 0 < ‖B - A‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (affIndep3_ne hABC).1.symm)
+    norm_pos_iff.mpr ((qD A B C).mp hABC)
+  have hBA : 0 < ‖B - A‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (qm hABC).1.symm)
   set ε0 : ℝ := ‖cross3 (B - A) (C - A)‖ / (4 * ‖B - A‖)
-  have hε0 : 0 < ε0 := div_pos hnrm (mul_pos real_four_pos hBA)
-  rcases exists_pos_sep (isCompact_outline A B C) hKc
-    ⟨A, vertices_subset_outline A B C (Set.mem_insert _ _)⟩ hKd with ⟨ε1, hε1, hsep⟩
+  have hε0 : 0 < ε0 := div_pos hnrm (mul_pos qe hBA)
+  rcases exists_pos_sep (zJ A B C) hKc
+    ⟨A, qH A B C (Set.mem_insert _ _)⟩ hKd with ⟨ε1, hε1, hsep⟩
   refine ⟨min ε0 ε1, lt_min hε0 hε1, fun C' hC' => ?_⟩
   have hlt1 : ‖C' - C‖ < ε1 := hC'.trans_le (min_le_right _ _)
-  have hsw : Disjoint (triSweep A B C C') K := by
+  have hsw : Disjoint (qx A B C C') K := by
     refine Set.disjoint_left.mpr fun p hp hpK => ?_
     have hnear : ∀ X : E,
         (∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 → a • X + b • C ∈ outline A B C) →
         p ∈ convexHull ℝ ({X, C, C'} : Set E) → False := by
       intro X hseg hpx
-      rcases (mem_convexHull3_iff X C C' p).mp hpx with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
+      rcases (qE X C C' p).mp hpx with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
       have hq := hseg a (b + c) ha (add_nonneg hb hc) ((add_assoc a b c).symm.trans hs)
       have hd : ‖(a • X + b • C + c • C') - (a • X + (b + c) • C)‖ ≤ ‖C' - C‖ := by
         have hdif : (a • X + b • C + c • C') - (a • X + (b + c) • C) = c • (C' - C) := by
@@ -906,10 +906,10 @@ private theorem small_perturb_move {n : ℕ} {L : Fin n → Set E} (hL : IsTrian
       ElementaryMove L (Function.update L j (outline A B C')) := by
   set U : Set E := ⋃ i ∈ ({i : Fin n | i ≠ j} : Set (Fin n)), L i
   rcases small_perturb_avoid_compact hABC
-    ((Set.toFinite _).isCompact_biUnion fun i _ => isCompact_of_isTriangle (hL.1 i))
+    ((Set.toFinite _).isCompact_biUnion fun i _ => zc (hL.1 i))
     (hLj ▸ Set.disjoint_iUnion₂_right.mpr fun i hi => hL.2 j i (Ne.symm hi)) with ⟨ε, hε, hmv⟩
   exact ⟨ε, hε, fun C' hC' => ⟨hL, j, A, B, C, C', hABC, hLj,
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mpr (hmv C' hC').1,
+    (qU (qm hABC).1).mpr (hmv C' hC').1,
     fun i hij => (hmv C' hC').2.1.mono_right (Set.subset_biUnion_of_mem hij), rfl⟩⟩
 
 private theorem affineEquiv_apply_comb (Φ : E ≃ᵃ[ℝ] E) {a b : ℝ} (hs : a + b = 1) (A B : E) :
@@ -931,28 +931,28 @@ private theorem affineEquiv_segment (Φ : E ≃ᵃ[ℝ] E) (A B : E) :
   · rintro ⟨a, b, ha, hb, hs, rfl⟩
     exact ⟨a • A + b • B, ⟨a, b, ha, hb, hs, rfl⟩, affineEquiv_apply_comb Φ hs A B⟩
 
-private theorem affineEquiv_outline (Φ : E ≃ᵃ[ℝ] E) (A B C : E) :
+private theorem qL (Φ : E ≃ᵃ[ℝ] E) (A B C : E) :
     Φ '' outline A B C = outline (Φ A) (Φ B) (Φ C) := by
   simp only [outline, Set.image_union, affineEquiv_segment]
 
-private theorem affineEquiv_convexHull (Φ : E ≃ᵃ[ℝ] E) (S : Set E) :
+private theorem qG (Φ : E ≃ᵃ[ℝ] E) (S : Set E) :
     Φ '' convexHull ℝ S = convexHull ℝ (Φ '' S) :=
   (Φ : E →ᵃ[ℝ] E).image_convexHull S
 
-private theorem affineEquiv_affIndep3 (Φ : E ≃ᵃ[ℝ] E) {A B C : E}
+private theorem qP (Φ : E ≃ᵃ[ℝ] E) {A B C : E}
     (hABC : AffineIndependent ℝ ![A, B, C]) :
     AffineIndependent ℝ ![Φ A, Φ B, Φ C] := by
   have hcomp : ![Φ A, Φ B, Φ C] = (Φ : E →ᵃ[ℝ] E) ∘ ![A, B, C] := by
-    funext i; rcases fin3_cases i with rfl | rfl | rfl <;> rfl
+    funext i; rcases qV i with rfl | rfl | rfl <;> rfl
   rw [hcomp]
   exact ((Φ : E →ᵃ[ℝ] E).affineIndependent_iff Φ.injective).mpr hABC
 
 private theorem affineEquiv_isTriangle (Φ : E ≃ᵃ[ℝ] E) {S : Set E} (hS : IsTriangle S) :
     IsTriangle (Φ '' S) := by
   rcases hS with ⟨A, B, C, hABC, rfl⟩
-  exact ⟨Φ A, Φ B, Φ C, affineEquiv_affIndep3 Φ hABC, affineEquiv_outline Φ A B C⟩
+  exact ⟨Φ A, Φ B, Φ C, qP Φ hABC, qL Φ A B C⟩
 
-private theorem affineEquiv_isTriangleSet {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L : Fin n → Set E}
+private theorem qb {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L : Fin n → Set E}
     (hL : IsTriangleSet L) : IsTriangleSet (fun i => Φ '' L i) :=
   ⟨fun i => affineEquiv_isTriangle Φ (hL.1 i),
     fun i j hij => (Set.disjoint_image_iff Φ.injective).mpr (hL.2 i j hij)⟩
@@ -962,30 +962,30 @@ private theorem affineEquiv_elementaryMove {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L L
     ElementaryMove (fun i => Φ '' L i) (fun i => Φ '' L' i) := by
   rcases h with ⟨hL, j, A, B, C, C', hABC, hLj, hC', hmiss, rfl⟩
   have hABC' : AffineIndependent ℝ ![A, B, C'] :=
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mp hC'
-  have hΦABC := affineEquiv_affIndep3 Φ hABC
-  have hΦABC' := affineEquiv_affIndep3 Φ hABC'
-  refine ⟨affineEquiv_isTriangleSet Φ hL, j, Φ A, Φ B, Φ C, Φ C', hΦABC,
-    by dsimp only; rw [hLj, affineEquiv_outline],
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hΦABC).1).mpr hΦABC',
+    (qU (qm hABC).1).mp hC'
+  have hΦABC := qP Φ hABC
+  have hΦABC' := qP Φ hABC'
+  refine ⟨qb Φ hL, j, Φ A, Φ B, Φ C, Φ C', hΦABC,
+    by dsimp only; rw [hLj, qL],
+    (qU (qm hΦABC).1).mpr hΦABC',
     fun i hij => ?_, ?_⟩
   · have hset : ∀ X Y Z : E, Φ '' ({X, Y, Z} : Set E) = {Φ X, Φ Y, Φ Z} := by
       intro X Y Z; refine Set.ext fun _ => ?_; simp [eq_comm]
     have himg : convexHull ℝ ({Φ A, Φ C, Φ C'} : Set E) ∪
         convexHull ℝ ({Φ B, Φ C, Φ C'} : Set E) =
         Φ '' (convexHull ℝ ({A, C, C'} : Set E) ∪ convexHull ℝ ({B, C, C'} : Set E)) := by
-      rw [Set.image_union, affineEquiv_convexHull, affineEquiv_convexHull, hset, hset]
+      rw [Set.image_union, qG, qG, hset, hset]
     rw [himg]
     exact (Set.disjoint_image_iff Φ.injective).mpr (hmiss i hij)
   · funext i; refine Set.ext fun x => ?_
     by_cases hi : i = j
-    · subst hi; simp [affineEquiv_outline]
+    · subst hi; simp [qL]
     · simp [hi]
 
-private theorem affineEquiv_combIsotopic {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L M : Fin n → Set E}
+private theorem qs {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L M : Fin n → Set E}
     (h : CombIsotopic L M) :
     CombIsotopic (fun i => Φ '' L i) (fun i => Φ '' M i) := by
-  rw [combIsotopic_iff_rtg] at h ⊢
+  rw [zr] at h ⊢
   induction h with
   | refl => exact .refl
   | tail _ hstep ih => exact ih.tail (affineEquiv_elementaryMove Φ hstep)
@@ -994,23 +994,23 @@ private theorem affineEquiv_uCombIsotopic {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L M 
     (h : UCombIsotopic L M) :
     UCombIsotopic (fun i => Φ '' L i) (fun i => Φ '' M i) := by
   rcases h with ⟨σ, hσ⟩
-  exact ⟨σ, affineEquiv_combIsotopic Φ hσ⟩
+  exact ⟨σ, qs Φ hσ⟩
 
-private theorem affineEquiv_isTrivial {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L : Fin n → Set E}
+private theorem zl {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) {L : Fin n → Set E}
     (h : IsTrivial L) : IsTrivial (fun i => Φ '' L i) := by
   rcases h with ⟨M, hM, hdisj, hiso⟩
-  refine ⟨fun i => Φ '' M i, affineEquiv_isTriangleSet Φ hM, fun i j hij => ?_,
+  refine ⟨fun i => Φ '' M i, qb Φ hM, fun i j hij => ?_,
     affineEquiv_uCombIsotopic Φ hiso⟩
-  simp only [← affineEquiv_convexHull]
+  simp only [← qG]
   exact (Set.disjoint_image_iff Φ.injective).mpr (hdisj i j hij)
 
-private theorem affineEquiv_isLinkedOrd (Φ : E ≃ᵃ[ℝ] E) {Δ₁ Δ₂ : Set E}
+private theorem zS (Φ : E ≃ᵃ[ℝ] E) {Δ₁ Δ₂ : Set E}
     (h : IsLinkedOrd Δ₁ Δ₂) : IsLinkedOrd (Φ '' Δ₁) (Φ '' Δ₂) := by
   rcases h with ⟨P, hP, A, B, C, hABC, rfl, hside⟩
-  have hΦABC := affineEquiv_affIndep3 Φ hABC
+  have hΦABC := qP Φ hABC
   have hinter : Φ '' outline A B C ∩ convexHull ℝ (Φ '' Δ₂) = {Φ P} := by
-    rw [← affineEquiv_convexHull, ← Set.image_inter Φ.injective, hP, Set.image_singleton]
-  refine ⟨Φ P, hinter, Φ A, Φ B, Φ C, hΦABC, affineEquiv_outline Φ A B C, ?_⟩
+    rw [← qG, ← Set.image_inter Φ.injective, hP, Set.image_singleton]
+  refine ⟨Φ P, hinter, Φ A, Φ B, Φ C, hΦABC, qL Φ A B C, ?_⟩
   have hspan : affineSpan ℝ (Φ '' Δ₂) = (affineSpan ℝ Δ₂).map (Φ : E →ᵃ[ℝ] E) :=
     (AffineSubspace.map_span (Φ : E →ᵃ[ℝ] E) Δ₂).symm
   have hsopp : ∀ U V : E, (affineSpan ℝ Δ₂).SOppSide U V →
@@ -1022,20 +1022,20 @@ private theorem affineEquiv_isLinkedOrd (Φ : E ≃ᵃ[ℝ] E) {Δ₁ Δ₂ : Se
   · exact Or.inl ⟨rfl, hsopp B C hBC⟩
   · exact Or.inr ⟨⟨a, b, ha, hb, hs, (affineEquiv_apply_comb Φ hs A B).symm⟩, hsopp A B hAB⟩
 
-private theorem affineEquiv_isLinkedPair (Φ : E ≃ᵃ[ℝ] E) {Δ₁ Δ₂ : Set E} :
+private theorem qj (Φ : E ≃ᵃ[ℝ] E) {Δ₁ Δ₂ : Set E} :
     IsLinkedPair (Φ '' Δ₁) (Φ '' Δ₂) ↔ IsLinkedPair Δ₁ Δ₂ := by
   constructor
   · intro ⟨h1, h2⟩
     have hpre : ∀ S : Set E, Φ.symm '' (Φ '' S) = S := fun S => Set.image_image Φ.symm Φ S ▸
       by simp
-    exact ⟨hpre Δ₁ ▸ hpre Δ₂ ▸ affineEquiv_isLinkedOrd Φ.symm h1,
-      hpre Δ₂ ▸ hpre Δ₁ ▸ affineEquiv_isLinkedOrd Φ.symm h2⟩
-  · exact fun ⟨h1, h2⟩ => ⟨affineEquiv_isLinkedOrd Φ h1, affineEquiv_isLinkedOrd Φ h2⟩
+    exact ⟨hpre Δ₁ ▸ hpre Δ₂ ▸ zS Φ.symm h1,
+      hpre Δ₂ ▸ hpre Δ₁ ▸ zS Φ.symm h2⟩
+  · exact fun ⟨h1, h2⟩ => ⟨zS Φ h1, zS Φ h2⟩
 
 private theorem restrict_combIsotopic {n m : ℕ} {L M : Fin n → Set E}
     (h : CombIsotopic L M) (f : Fin m ↪ Fin n) :
     CombIsotopic (L ∘ f) (M ∘ f) := by
-  rw [combIsotopic_iff_rtg] at h ⊢
+  rw [zr] at h ⊢
   induction h with
   | refl => exact .refl
   | @tail P Q _ hstep ih =>
@@ -1055,11 +1055,11 @@ private theorem restrict_combIsotopic {n m : ℕ} {L M : Fin n → Set E}
         simp [hne]
       rw [heq]; exact ih
 
-private theorem uCombIsotopic_equivalence (n : ℕ) : Equivalence (@UCombIsotopic n) where
+private theorem zm (n : ℕ) : Equivalence (@UCombIsotopic n) where
   refl _ := ⟨Equiv.refl _, Or.inl .refl⟩
   symm := by
     rintro L M ⟨σ, h⟩
-    have hr := restrict_combIsotopic ((combIsotopic_equivalence n).symm h) σ.symm.toEmbedding
+    have hr := restrict_combIsotopic ((zO n).symm h) σ.symm.toEmbedding
     have heq : (M ∘ σ) ∘ σ.symm.toEmbedding = M :=
       funext fun i => congrArg M (σ.apply_symm_apply i)
     rw [heq] at hr; exact ⟨σ.symm, hr⟩
@@ -1067,20 +1067,20 @@ private theorem uCombIsotopic_equivalence (n : ℕ) : Equivalence (@UCombIsotopi
     rintro L M N ⟨σ, h1⟩ ⟨τ, h2⟩
     have hr : CombIsotopic (M ∘ σ) (N ∘ σ.trans τ) :=
       restrict_combIsotopic h2 σ.toEmbedding
-    exact ⟨σ.trans τ, (combIsotopic_equivalence n).trans h1 hr⟩
+    exact ⟨σ.trans τ, (zO n).trans h1 hr⟩
 
-private theorem isTrivial_uCombIsotopic_iff {n : ℕ} {L M : Fin n → Set E}
+private theorem qW {n : ℕ} {L M : Fin n → Set E}
     (h : UCombIsotopic L M) : IsTrivial L ↔ IsTrivial M := by
   constructor
   · rintro ⟨N, hN, hdisj, hLN⟩
-    exact ⟨N, hN, hdisj, (uCombIsotopic_equivalence n).trans
-      ((uCombIsotopic_equivalence n).symm h) hLN⟩
+    exact ⟨N, hN, hdisj, (zm n).trans
+      ((zm n).symm h) hLN⟩
   · rintro ⟨N, hN, hdisj, hMN⟩
-    exact ⟨N, hN, hdisj, (uCombIsotopic_equivalence n).trans h hMN⟩
+    exact ⟨N, hN, hdisj, (zm n).trans h hMN⟩
 
 private theorem isTrivialPair_symm {Δ₁ Δ₂ : Set E} (h : IsTrivialPair Δ₁ Δ₂) :
     IsTrivialPair Δ₂ Δ₁ := by
-  refine (isTrivial_uCombIsotopic_iff ⟨Equiv.swap 0 1, ?_⟩).mp h
+  refine (qW ⟨Equiv.swap 0 1, ?_⟩).mp h
   have : (![Δ₂, Δ₁] : Fin 2 → Set E) ∘ Equiv.swap 0 1 = ![Δ₁, Δ₂] := by
     funext i; rcases fin2_cases i with rfl | rfl <;> simp
   rw [this]; exact Or.inl .refl
@@ -1101,7 +1101,7 @@ private theorem planeEval_comb (P Q R U V : E) {a b : ℝ} (hs : a + b = 1) :
   have : (a • U + b • V) - P = a • (U - P) + b • (V - P) := vec_seg_sub P U V hs
   rw [this, inner_add_right, inner_smul_right, inner_smul_right]
 
-private theorem planeCrossPt_symm (P Q R U V : E) :
+private theorem zT (P Q R U V : E) :
     planeCrossPt P Q R V U = planeCrossPt P Q R U V := by
   simp only [planeCrossPt]
   set u := planeEval P Q R U
@@ -1120,7 +1120,7 @@ private theorem planeCrossPt_symm (P Q R U V : E) :
       rw [hv, div_neg, neg_div]
   rw [h1, h2, add_comm]
 
-private theorem planeCrossPt_mem_seg {P Q R U V : E}
+private theorem qd {P Q R U V : E}
     (hu : planeEval P Q R U ≤ 0) (hv : 0 < planeEval P Q R V) :
     planeCrossPt P Q R U V ∈ segment ℝ U V ∧
       planeEval P Q R (planeCrossPt P Q R U V) = 0 := by
@@ -1137,7 +1137,7 @@ private theorem planeCrossPt_mem_seg {P Q R U V : E}
   change (-v / (u - v)) * u + (u / (u - v)) * v = 0
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, show -v * u + u * v = 0 by ring, zero_div]
 
-private theorem planeCrossPt_unique {P Q R U V x : E}
+private theorem qh {P Q R U V x : E}
     (hu : planeEval P Q R U ≤ 0) (hv : 0 < planeEval P Q R V)
     (hx : x ∈ segment ℝ U V) (hx0 : planeEval P Q R x = 0) :
     x = planeCrossPt P Q R U V := by
@@ -1160,11 +1160,11 @@ private noncomputable def segSign (P Q R U V : E) : ℤ :=
       planeCrossPt P Q R U V ∈ convexHull ℝ ({P, Q, R} : Set E) then -1
   else 0
 
-private theorem segSign_swap (P Q R U V : E) :
+private theorem qr (P Q R U V : E) :
     segSign P Q R V U = -segSign P Q R U V := by
   classical
   simp only [segSign]
-  rw [planeCrossPt_symm P Q R U V]
+  rw [zT P Q R U V]
   by_cases h1 : planeEval P Q R U ≤ 0 ∧ 0 < planeEval P Q R V ∧
       planeCrossPt P Q R U V ∈ convexHull ℝ ({P, Q, R} : Set E)
   · have h2 : ¬ (planeEval P Q R V ≤ 0 ∧ 0 < planeEval P Q R U ∧
@@ -1176,21 +1176,21 @@ private theorem segSign_swap (P Q R U V : E) :
     · rw [if_pos h2, if_neg h1, if_pos h2]; ring
     · rw [if_neg h2, if_neg h1, if_neg h1, if_neg h2, neg_zero]
 
-private theorem segSign_same_nonpos {P Q R U V : E}
+private theorem qX {P Q R U V : E}
     (hU : planeEval P Q R U ≤ 0) (hV : planeEval P Q R V ≤ 0) :
     segSign P Q R U V = 0 := by
   classical
   simp only [segSign]
   rw [if_neg (fun h => by linarith [h.2.1]), if_neg (fun h => by linarith [h.2.1])]
 
-private theorem segSign_same_pos {P Q R U V : E}
+private theorem ql {P Q R U V : E}
     (hU : 0 < planeEval P Q R U) (hV : 0 < planeEval P Q R V) :
     segSign P Q R U V = 0 := by
   classical
   simp only [segSign]
   rw [if_neg (fun h => by linarith [h.1]), if_neg (fun h => by linarith [h.1])]
 
-private theorem segSign_of_nonpos_pos {P Q R U V : E}
+private theorem qS {P Q R U V : E}
     (hU : planeEval P Q R U ≤ 0) (hV : 0 < planeEval P Q R V) :
     segSign P Q R U V =
       (open scoped Classical in
@@ -1201,7 +1201,7 @@ private theorem segSign_of_nonpos_pos {P Q R U V : E}
   · simp [hU, hV, hm]
   · rw [if_neg (fun h => hm h.2.2), if_neg (fun h => by linarith [h.1]), if_neg hm]
 
-private theorem planar_mem_iff_of_seg_disjoint {P Q R x y : E}
+private theorem zY {P Q R x y : E}
     (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hx0 : planeEval P Q R x = 0) (hy0 : planeEval P Q R y = 0)
     (hdisj : Disjoint (segment ℝ x y) (outline P Q R)) :
@@ -1209,18 +1209,18 @@ private theorem planar_mem_iff_of_seg_disjoint {P Q R x y : E}
   constructor
   · intro hx
     by_contra hy
-    exact planar_seg_hits_outline hPQR hx ((mem_affineSpan3_iff_inner hPQR y).mpr hy0) hy hdisj
+    exact planar_seg_hits_outline hPQR hx ((qZ hPQR y).mpr hy0) hy hdisj
   · intro hy
     by_contra hx
     rw [segment_symm ℝ x y] at hdisj
-    exact planar_seg_hits_outline hPQR hy ((mem_affineSpan3_iff_inner hPQR x).mpr hx0) hx hdisj
+    exact planar_seg_hits_outline hPQR hy ((qZ hPQR x).mpr hx0) hx hdisj
 
 private theorem segSign_tri_12 {P Q R A B C : E} (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hd : Disjoint (convexHull ℝ ({A, B, C} : Set E)) (outline P Q R))
     (hA : planeEval P Q R A ≤ 0) (hB : planeEval P Q R B ≤ 0) (hC : 0 < planeEval P Q R C) :
     segSign P Q R A B + segSign P Q R B C + segSign P Q R C A = 0 := by
-  obtain ⟨hmBC, h0BC⟩ := planeCrossPt_mem_seg hB hC
-  obtain ⟨hmAC, h0AC⟩ := planeCrossPt_mem_seg hA hC
+  obtain ⟨hmBC, h0BC⟩ := qd hB hC
+  obtain ⟨hmAC, h0AC⟩ := qd hA hC
   have hA0 : A ∈ ({A, B, C} : Set E) := Set.mem_insert A {B, C}
   have hB0 : B ∈ ({A, B, C} : Set E) := Set.mem_insert_of_mem A (Set.mem_insert B {C})
   have hC0 : C ∈ ({A, B, C} : Set E) :=
@@ -1229,9 +1229,9 @@ private theorem segSign_tri_12 {P Q R A B C : E} (hPQR : AffineIndependent ℝ !
       convexHull ℝ ({A, B, C} : Set E) :=
     (convex_convexHull ℝ _).segment_subset
       (segment_subset_convexHull hB0 hC0 hmBC) (segment_subset_convexHull hA0 hC0 hmAC)
-  have hiff := planar_mem_iff_of_seg_disjoint hPQR h0BC h0AC (Disjoint.mono_left hseg_sub hd)
-  rw [segSign_same_nonpos hA hB, segSign_swap P Q R A C,
-    segSign_of_nonpos_pos hB hC, segSign_of_nonpos_pos hA hC]
+  have hiff := zY hPQR h0BC h0AC (Disjoint.mono_left hseg_sub hd)
+  rw [qX hA hB, qr P Q R A C,
+    qS hB hC, qS hA hC]
   by_cases h : planeCrossPt P Q R B C ∈ convexHull ℝ ({P, Q, R} : Set E)
   · rw [if_pos h, if_pos (hiff.mp h), zero_add, add_neg_cancel]
   · rw [if_neg h, if_neg (mt hiff.mpr h), zero_add, neg_zero, add_zero]
@@ -1240,8 +1240,8 @@ private theorem segSign_tri_21 {P Q R A B C : E} (hPQR : AffineIndependent ℝ !
     (hd : Disjoint (convexHull ℝ ({A, B, C} : Set E)) (outline P Q R))
     (hA : planeEval P Q R A ≤ 0) (hB : 0 < planeEval P Q R B) (hC : 0 < planeEval P Q R C) :
     segSign P Q R A B + segSign P Q R B C + segSign P Q R C A = 0 := by
-  obtain ⟨hmAB, h0AB⟩ := planeCrossPt_mem_seg hA hB
-  obtain ⟨hmAC, h0AC⟩ := planeCrossPt_mem_seg hA hC
+  obtain ⟨hmAB, h0AB⟩ := qd hA hB
+  obtain ⟨hmAC, h0AC⟩ := qd hA hC
   have hA0 : A ∈ ({A, B, C} : Set E) := Set.mem_insert A {B, C}
   have hB0 : B ∈ ({A, B, C} : Set E) := Set.mem_insert_of_mem A (Set.mem_insert B {C})
   have hC0 : C ∈ ({A, B, C} : Set E) :=
@@ -1250,9 +1250,9 @@ private theorem segSign_tri_21 {P Q R A B C : E} (hPQR : AffineIndependent ℝ !
       convexHull ℝ ({A, B, C} : Set E) :=
     (convex_convexHull ℝ _).segment_subset
       (segment_subset_convexHull hA0 hB0 hmAB) (segment_subset_convexHull hA0 hC0 hmAC)
-  have hiff := planar_mem_iff_of_seg_disjoint hPQR h0AB h0AC (Disjoint.mono_left hseg_sub hd)
-  rw [segSign_same_pos hB hC, segSign_swap P Q R A C,
-    segSign_of_nonpos_pos hA hB, segSign_of_nonpos_pos hA hC]
+  have hiff := zY hPQR h0AB h0AC (Disjoint.mono_left hseg_sub hd)
+  rw [ql hB hC, qr P Q R A C,
+    qS hA hB, qS hA hC]
   by_cases h : planeCrossPt P Q R A B ∈ convexHull ℝ ({P, Q, R} : Set E)
   · rw [if_pos h, if_pos (hiff.mp h), add_zero, add_neg_cancel]
   · rw [if_neg h, if_neg (mt hiff.mpr h), add_zero, neg_zero, add_zero]
@@ -1273,19 +1273,19 @@ private theorem segSign_triangle_zero {P Q R : E} (hPQR : AffineIndependent ℝ 
   rcases le_or_gt (planeEval P Q R X) 0 with hX | hX <;>
     rcases le_or_gt (planeEval P Q R Y) 0 with hY | hY <;>
     rcases le_or_gt (planeEval P Q R Z) 0 with hZ | hZ
-  · simp [segSign_same_nonpos hX hY, segSign_same_nonpos hY hZ, segSign_same_nonpos hZ hX]
+  · simp [qX hX hY, qX hY hZ, qX hZ hX]
   · exact h12 hdisj hX hY hZ
   · have := h12 (hcyc2 ▸ hdisj) hZ hX hY; linarith
   · exact h21 hdisj hX hY hZ
   · have := h12 (hcyc1 ▸ hdisj) hY hZ hX; linarith
   · have := h21 (hcyc1 ▸ hdisj) hY hZ hX; linarith
   · have := h21 (hcyc2 ▸ hdisj) hZ hX hY; linarith
-  · simp [segSign_same_pos hX hY, segSign_same_pos hY hZ, segSign_same_pos hZ hX]
+  · simp [ql hX hY, ql hY hZ, ql hZ hX]
 
 private noncomputable def oriLink (A B C P Q R : E) : ℤ :=
   segSign P Q R A B + segSign P Q R B C + segSign P Q R C A
 
-private theorem oriLink_cycle1 (A B C P Q R : E) :
+private theorem qu (A B C P Q R : E) :
     oriLink B C A P Q R = oriLink A B C P Q R := by
   simp only [oriLink]; ring
 
@@ -1296,25 +1296,25 @@ private theorem oriLink_move1 {A B C C' P Q R : E} (hPQR : AffineIndependent ℝ
   have h1 := segSign_triangle_zero hPQR (Disjoint.mono_left Set.subset_union_left hmiss)
   have h2 := segSign_triangle_zero hPQR (Disjoint.mono_left Set.subset_union_right hmiss)
   simp only [oriLink]
-  have hs1 := segSign_swap P Q R A C
-  have hs2 := segSign_swap P Q R C' A
-  have hs3 := segSign_swap P Q R B C'
+  have hs1 := qr P Q R A C
+  have hs2 := qr P Q R C' A
+  have hs3 := qr P Q R B C'
   linarith
 
 private theorem oriLink_swap1 (A B C P Q R : E) :
     oriLink A C B P Q R = -oriLink A B C P Q R := by
-  simp only [oriLink, segSign_swap P Q R C A, segSign_swap P Q R B C, segSign_swap P Q R A B]
+  simp only [oriLink, qr P Q R C A, qr P Q R B C, qr P Q R A B]
   ring
 
-private theorem vertex_mem_of_outline_eq {A B C A' B' C' : E}
+private theorem zs {A B C A' B' C' : E}
     (h : AffineIndependent ℝ ![A, B, C]) (heq : outline A B C = outline A' B' C') :
     A ∈ ({A', B', C'} : Set E) := by
   have hch : convexHull ℝ ({A, B, C} : Set E) = convexHull ℝ ({A', B', C'} : Set E) := by
-    rw [← convexHull_outline, heq, convexHull_outline]
+    rw [← qY, heq, qY]
   have hmem : ∀ X : E, X ∈ ({A', B', C'} : Set E) → X = A ∨
       ∃ a b c : ℝ, a + b + c = 1 ∧ a < 1 ∧ X = a • A + b • B + c • C := fun X hX => by
     have hXc : X ∈ convexHull ℝ ({A, B, C} : Set E) := hch.symm ▸ subset_convexHull ℝ _ hX
-    rcases (mem_convexHull3_iff A B C X).mp hXc with ⟨a, b, c, _, hb, hc, hs, hXe⟩
+    rcases (qE A B C X).mp hXc with ⟨a, b, c, _, hb, hc, hs, hXe⟩
     rcases lt_or_eq_of_le (show a ≤ 1 by linarith) with hlt | rfl
     · exact Or.inr ⟨a, b, c, hs, hlt, hXe⟩
     · have hb0 : b = 0 := le_antisymm (by linarith) hb
@@ -1328,7 +1328,7 @@ private theorem vertex_mem_of_outline_eq {A B C A' B' C' : E}
   rcases (hmem C' (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl))).resolve_left (fun e => hnot (e.symm ▸ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))) with
     ⟨a3, b3, c3, hs3, hlt3, hC'⟩
   have hAc : A ∈ convexHull ℝ ({A', B', C'} : Set E) := hch ▸ subset_convexHull ℝ _ (Set.mem_insert _ _)
-  rcases (mem_convexHull3_iff A' B' C' A).mp hAc with ⟨u, v, w, hu, hv, hw, hsu, hAe⟩
+  rcases (qE A' B' C' A).mp hAc with ⟨u, v, w, hu, hv, hw, hsu, hAe⟩
   have hlin : (u * a1 + v * a2 + w * a3) • A + (u * b1 + v * b2 + w * b3) • B +
       (u * c1 + v * c2 + w * c3) • C = (1 : ℝ) • A + (0 : ℝ) • B + (0 : ℝ) • C := by
     rw [one_smul, zero_smul, zero_smul, add_zero, add_zero]
@@ -1349,12 +1349,12 @@ private theorem abs_oriLink_perm1 {A B C A' B' C' : E}
     (h : AffineIndependent ℝ ![A, B, C]) (_h' : AffineIndependent ℝ ![A', B', C'])
     (heq : outline A B C = outline A' B' C') (P Q R : E) :
     |oriLink A B C P Q R| = |oriLink A' B' C' P Q R| := by
-  have hA : A ∈ ({A', B', C'} : Set E) := vertex_mem_of_outline_eq h heq
+  have hA : A ∈ ({A', B', C'} : Set E) := zs h heq
   have hB : B ∈ ({A', B', C'} : Set E) :=
-    vertex_mem_of_outline_eq (affIndep3_perm h).2.2.1 ((outline_perm A B C).2.2.1.trans heq)
+    zs (qF h).2.2.1 ((qJ A B C).2.2.1.trans heq)
   have hC : C ∈ ({A', B', C'} : Set E) :=
-    vertex_mem_of_outline_eq (affIndep3_perm h).2.2.2.1 ((outline_perm A B C).2.2.2.1.trans heq)
-  have hne1 := affIndep3_ne h
+    zs (qF h).2.2.2.1 ((qJ A B C).2.2.2.1.trans heq)
+  have hne1 := qm h
   rcases hA with rfl | rfl | rfl <;> rcases hB with rfl | rfl | rfl <;>
     rcases hC with rfl | rfl | rfl
   all_goals try exact (hne1.1 rfl).elim
@@ -1362,19 +1362,19 @@ private theorem abs_oriLink_perm1 {A B C A' B' C' : E}
   all_goals try exact (hne1.2.2 rfl).elim
   · rfl
   · rw [oriLink_swap1, abs_neg]
-  · rw [← oriLink_cycle1, oriLink_swap1, oriLink_cycle1, abs_neg]
-  · rw [oriLink_cycle1]
-  · rw [oriLink_cycle1, oriLink_cycle1]
-  · rw [oriLink_cycle1, oriLink_swap1, abs_neg]
+  · rw [← qu, oriLink_swap1, qu, abs_neg]
+  · rw [qu]
+  · rw [qu, qu]
+  · rw [qu, oriLink_swap1, abs_neg]
 
-private theorem oriLink_of_isLinkedOrd {A B C P Q R : E}
+private theorem zg {A B C P Q R : E}
     (hABC : AffineIndependent ℝ ![A, B, C]) (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hlink : IsLinkedOrd (outline A B C) (outline P Q R)) :
     |oriLink A B C P Q R| = 1 := by
   classical
   rcases hlink with ⟨X, hX, A', B', C', hABC', heq, hcases⟩
   rw [abs_oriLink_perm1 hABC hABC' heq]
-  rw [heq, convexHull_outline] at hX
+  rw [heq, qY] at hX
   have hXmem : X ∈ outline A' B' C' ∧ X ∈ convexHull ℝ ({P, Q, R} : Set E) := by
     have : X ∈ outline A' B' C' ∩ convexHull ℝ ({P, Q, R} : Set E) := hX.symm ▸ rfl
     exact this
@@ -1383,9 +1383,9 @@ private theorem oriLink_of_isLinkedOrd {A B C P Q R : E}
     have : y ∈ ({X} : Set E) := hX ▸ ⟨hy1, hy2⟩
     simpa using this
   have hX0 : planeEval P Q R X = 0 :=
-    (mem_affineSpan3_iff_inner hPQR X).mp
+    (qZ hPQR X).mp
       (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex hXmem.2)
-  have hne := affIndep3_ne hABC'
+  have hne := qm hABC'
   rcases hcases with ⟨rfl, hBC⟩ | ⟨hopen, hAB⟩
   · rw [sOppSide_plane_iff hPQR] at hBC
     change planeEval P Q R B' * planeEval P Q R C' < 0 at hBC
@@ -1393,38 +1393,38 @@ private theorem oriLink_of_isLinkedOrd {A B C P Q R : E}
       simp only [segSign]
       rw [if_neg, if_neg]
       · rintro ⟨hC, hB, hm⟩
-        have hxs := (planeCrossPt_mem_seg hC hB).1
-        rw [planeCrossPt_symm, segment_symm ℝ C' B'] at hxs
+        have hxs := (qd hC hB).1
+        rw [zT, segment_symm ℝ C' B'] at hxs
         have heqX := hXuniq _ (Or.inl (Or.inr hxs)) hm
         have hA_in : X ∈ line[ℝ, B', C'] :=
           segment_subset_convexHull (left_mem_affineSpan_pair ℝ B' C')
             (right_mem_affineSpan_pair ℝ B' C') (heqX ▸ hxs) |>
             fun k => convexHull_min (fun _ hz => hz) (line[ℝ, B', C']).convex k
-        exact ((not_mem_line_iff_affIndep3 hne.2.1).mpr (affIndep3_perm hABC').2.2.1) hA_in
+        exact ((qU hne.2.1).mpr (qF hABC').2.2.1) hA_in
       · rintro ⟨hB, hC, hm⟩
-        have hxs := (planeCrossPt_mem_seg hB hC).1
+        have hxs := (qd hB hC).1
         have heqX := hXuniq _ (Or.inl (Or.inr hxs)) hm
         have hA_in : X ∈ line[ℝ, B', C'] :=
           convexHull_min (fun _ hz => hz) (line[ℝ, B', C']).convex
             (segment_subset_convexHull (left_mem_affineSpan_pair ℝ B' C')
               (right_mem_affineSpan_pair ℝ B' C') (heqX ▸ hxs))
-        exact ((not_mem_line_iff_affIndep3 hne.2.1).mpr (affIndep3_perm hABC').2.2.1) hA_in
+        exact ((qU hne.2.1).mpr (qF hABC').2.2.1) hA_in
     rcases lt_or_gt_of_ne (show planeEval P Q R B' ≠ 0 from fun h0 => by simp [h0] at hBC)
       with hB | hB
     · have hC : 0 < planeEval P Q R C' := by nlinarith
-      have hAB0 : segSign P Q R X B' = 0 := segSign_same_nonpos hX0.le hB.le
+      have hAB0 : segSign P Q R X B' = 0 := qX hX0.le hB.le
       have hCA1 : segSign P Q R C' X = -1 := by
-        rw [segSign_swap, segSign_of_nonpos_pos hX0.le hC]
+        rw [qr, qS hX0.le hC]
         have hpt : X = planeCrossPt P Q R X C' :=
-          planeCrossPt_unique hX0.le hC (left_mem_segment ℝ X C') hX0
+          qh hX0.le hC (left_mem_segment ℝ X C') hX0
         rw [← hpt, if_pos hXmem.2]
       simp [oriLink, hAB0, hsegBC, hCA1]
     · have hC : planeEval P Q R C' < 0 := by nlinarith
-      have hCA0 : segSign P Q R C' X = 0 := segSign_same_nonpos hC.le hX0.le
+      have hCA0 : segSign P Q R C' X = 0 := qX hC.le hX0.le
       have hAB1 : segSign P Q R X B' = 1 := by
-        rw [segSign_of_nonpos_pos hX0.le hB]
+        rw [qS hX0.le hB]
         have hpt : X = planeCrossPt P Q R X B' :=
-          planeCrossPt_unique hX0.le hB (left_mem_segment ℝ X B') hX0
+          qh hX0.le hB (left_mem_segment ℝ X B') hX0
         rw [← hpt, if_pos hXmem.2]
       simp [oriLink, hAB1, hsegBC, hCA0]
   · rw [sOppSide_plane_iff hPQR] at hAB
@@ -1449,38 +1449,38 @@ private theorem oriLink_of_isLinkedOrd {A B C P Q R : E}
     have hsegBC : segSign P Q R B' C' = 0 := by
       simp only [segSign]; rw [if_neg, if_neg]
       · rintro ⟨hC, hB, hm⟩
-        have hxs := (planeCrossPt_mem_seg hC hB).1
-        rw [planeCrossPt_symm, segment_symm ℝ C' B'] at hxs
+        have hxs := (qd hC hB).1
+        rw [zT, segment_symm ℝ C' B'] at hxs
         exact hXnotBC (hXuniq _ (Or.inl (Or.inr hxs)) hm ▸ hxs)
       · rintro ⟨hB, hC, hm⟩
-        have hxs := (planeCrossPt_mem_seg hB hC).1
+        have hxs := (qd hB hC).1
         exact hXnotBC (hXuniq _ (Or.inl (Or.inr hxs)) hm ▸ hxs)
     have hsegCA : segSign P Q R C' A' = 0 := by
       simp only [segSign]; rw [if_neg, if_neg]
       · rintro ⟨hA, hC, hm⟩
-        have hxs := (planeCrossPt_mem_seg hA hC).1
-        rw [planeCrossPt_symm, segment_symm ℝ A' C'] at hxs
+        have hxs := (qd hA hC).1
+        rw [zT, segment_symm ℝ A' C'] at hxs
         exact hXnotCA (hXuniq _ (Or.inr hxs) hm ▸ hxs)
       · rintro ⟨hC, hA, hm⟩
-        have hxs := (planeCrossPt_mem_seg hC hA).1
+        have hxs := (qd hC hA).1
         exact hXnotCA (hXuniq _ (Or.inr hxs) hm ▸ hxs)
     rcases lt_or_gt_of_ne (show planeEval P Q R A' ≠ 0 from fun h0 => by simp [h0] at hAB)
       with hA | hA
     · have hB : 0 < planeEval P Q R B' := by nlinarith
-      have hpt := planeCrossPt_unique hA.le hB hXseg hX0
+      have hpt := qh hA.le hB hXseg hX0
       have hAB1 : segSign P Q R A' B' = 1 := by
-        rw [segSign_of_nonpos_pos hA.le hB, ← hpt, if_pos hXmem.2]
+        rw [qS hA.le hB, ← hpt, if_pos hXmem.2]
       simp [oriLink, hAB1, hsegBC, hsegCA]
     · have hB : planeEval P Q R B' < 0 := by nlinarith
       rw [segment_symm ℝ A' B'] at hXseg
-      have hpt := planeCrossPt_unique hB.le hA hXseg hX0
+      have hpt := qh hB.le hA hXseg hX0
       have hAB1 : segSign P Q R A' B' = -1 := by
-        rw [segSign_swap, segSign_of_nonpos_pos hB.le hA, ← hpt, if_pos hXmem.2]
+        rw [qr, qS hB.le hA, ← hpt, if_pos hXmem.2]
       simp [oriLink, hAB1, hsegBC, hsegCA]
 
-private theorem planeEval_swap23 (P Q R x : E) :
+private theorem qz (P Q R x : E) :
     planeEval P R Q x = -planeEval P Q R x := by
-  simp only [planeEval, cross3_anticomm (R - P) (Q - P), inner_neg_left]
+  simp only [planeEval, zG (R - P) (Q - P), inner_neg_left]
 
 private theorem segSign_swap23_of_ne {P Q R U V : E}
     (hU : planeEval P Q R U ≠ 0) (hV : planeEval P Q R V ≠ 0) :
@@ -1503,23 +1503,23 @@ private theorem segSign_swap23_of_ne {P Q R U V : E}
         (planeEval P R Q U / (planeEval P R Q U - planeEval P R Q V)) • V =
       (-planeEval P Q R V / (planeEval P Q R U - planeEval P Q R V)) • U +
         (planeEval P Q R U / (planeEval P Q R U - planeEval P Q R V)) • V
-    rw [planeEval_swap23 P Q R U, planeEval_swap23 P Q R V, h1, h2]
+    rw [qz P Q R U, qz P Q R V, h1, h2]
   have hset : ({P, R, Q} : Set E) = {P, Q, R} := by rw [Set.pair_comm R Q]
   rcases lt_or_gt_of_ne hU with hu | hu <;> rcases lt_or_gt_of_ne hV with hv | hv
-  · rw [segSign_same_nonpos hu.le hv.le,
-      segSign_same_pos (by rw [planeEval_swap23]; linarith) (by rw [planeEval_swap23]; linarith),
+  · rw [qX hu.le hv.le,
+      ql (by rw [qz]; linarith) (by rw [qz]; linarith),
       neg_zero]
-  · rw [segSign_swap P R Q V U, segSign_of_nonpos_pos hu.le hv,
-      segSign_of_nonpos_pos (by rw [planeEval_swap23]; linarith)
-        (by rw [planeEval_swap23]; linarith),
-      planeCrossPt_symm P R Q U V, hpt, hset]
-  · rw [segSign_swap P Q R V U, neg_neg, segSign_of_nonpos_pos hv.le hu,
-      segSign_of_nonpos_pos (by rw [planeEval_swap23]; linarith)
-        (by rw [planeEval_swap23]; linarith),
-      planeCrossPt_symm P Q R U V, hpt, hset]
-  · rw [segSign_same_pos hu hv,
-      segSign_same_nonpos (by rw [planeEval_swap23]; linarith)
-        (by rw [planeEval_swap23]; linarith), neg_zero]
+  · rw [qr P R Q V U, qS hu.le hv,
+      qS (by rw [qz]; linarith)
+        (by rw [qz]; linarith),
+      zT P R Q U V, hpt, hset]
+  · rw [qr P Q R V U, neg_neg, qS hv.le hu,
+      qS (by rw [qz]; linarith)
+        (by rw [qz]; linarith),
+      zT P Q R U V, hpt, hset]
+  · rw [ql hu hv,
+      qX (by rw [qz]; linarith)
+        (by rw [qz]; linarith), neg_zero]
 
 private theorem segSign_pos_scale {P Q R U V : E} {c : ℝ} (hc : 0 < c)
     (φ : E → ℝ) (hφ : ∀ x, φ x = c * planeEval P Q R x) :
@@ -1555,7 +1555,7 @@ private theorem affineEquiv_sub (Φ : E ≃ᵃ[ℝ] E) (u v : E) :
 
 private theorem vec3_decomp (u : E) :
     u = u 0 • (!₂[1, 0, 0] : E) + u 1 • (!₂[0, 1, 0] : E) + u 2 • (!₂[0, 0, 1] : E) := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp
+  refine qC ?_ ?_ ?_ <;> simp
 
 private noncomputable def mkBasisFun (n1 n2 n0 v : E) : E :=
   !₂[inner ℝ n1 v, inner ℝ n2 v, inner ℝ n0 v]
@@ -1566,19 +1566,19 @@ private noncomputable def mkBasisInv (n1 n2 n0 w : E) : E :=
 
 private theorem mkBasisFun_add (n1 n2 n0 u v : E) :
     mkBasisFun n1 n2 n0 (u + v) = mkBasisFun n1 n2 n0 u + mkBasisFun n1 n2 n0 v := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp [mkBasisFun, inner_add_right]
+  refine qC ?_ ?_ ?_ <;> simp [mkBasisFun, inner_add_right]
 
 private theorem mkBasisFun_smul (n1 n2 n0 : E) (c : ℝ) (u : E) :
     mkBasisFun n1 n2 n0 (c • u) = c • mkBasisFun n1 n2 n0 u := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp [mkBasisFun, inner_smul_right]
+  refine qC ?_ ?_ ?_ <;> simp [mkBasisFun, inner_smul_right]
 
 private theorem mkBasis_left_inv {n1 n2 n0 : E} (hdet : inner ℝ (cross3 n1 n2) n0 ≠ 0) (v : E) :
     mkBasisInv n1 n2 n0 (mkBasisFun n1 n2 n0 v) = v := by
   set d := inner ℝ (cross3 n1 n2) n0
   have hid : inner ℝ n1 v • cross3 n2 n0 + inner ℝ n2 v • cross3 n0 n1 +
       inner ℝ n0 v • cross3 n1 n2 = d • v := by
-    refine vec3_ext ?_ ?_ ?_ <;>
-      simp only [d, inner_eq_sum3, cross3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    refine qC ?_ ?_ ?_ <;>
+      simp only [d, qc, cross3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;> ring
   have hsc := congrArg ((d⁻¹ : ℝ) • ·) hid
   rw [smul_smul, inv_mul_cancel₀ hdet, one_smul] at hsc
@@ -1591,13 +1591,13 @@ private theorem mkBasis_right_inv {n1 n2 n0 : E} (hdet : inner ℝ (cross3 n1 n2
   have hd : ∀ a b c : E, inner ℝ a (cross3 b c) = inner ℝ (cross3 b c) a :=
     fun a b c => real_inner_comm (cross3 b c) a
   have h1 : inner ℝ (cross3 n2 n0) n1 = inner ℝ (cross3 n1 n2) n0 :=
-    (inner_cross3_cycle n1 n2 n0).symm
+    (zR n1 n2 n0).symm
   have h2 : inner ℝ (cross3 n0 n1) n2 = inner ℝ (cross3 n1 n2) n0 :=
-    inner_cross3_cycle n0 n1 n2
-  refine vec3_ext ?_ ?_ ?_ <;>
+    zR n0 n1 n2
+  refine qC ?_ ?_ ?_ <;>
     simp only [mkBasisFun, mkBasisInv, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, inner_add_right, inner_smul_right, hd, inner_cross3_left,
-      inner_cross3_right, h1, h2, mul_zero, add_zero, zero_add, div_mul_cancel₀ _ hdet]
+      Matrix.cons_val, inner_add_right, inner_smul_right, hd, zV,
+      zi, h1, h2, mul_zero, add_zero, zero_add, div_mul_cancel₀ _ hdet]
 
 private noncomputable def mkBasisAffineEquiv (n1 n2 n0 A1 A2 A0 : E)
     (hdet : inner ℝ (cross3 n1 n2) n0 ≠ 0) : E ≃ᵃ[ℝ] E :=
@@ -1611,23 +1611,23 @@ private noncomputable def mkBasisAffineEquiv (n1 n2 n0 A1 A2 A0 : E)
   eL.toAffineEquiv.trans
     (AffineEquiv.constVAdd ℝ E !₂[-inner ℝ n1 A1, -inner ℝ n2 A2, -inner ℝ n0 A0])
 
-private theorem mkBasisAffineEquiv_apply (n1 n2 n0 A1 A2 A0 : E)
+private theorem zN (n1 n2 n0 A1 A2 A0 : E)
     (hdet : inner ℝ (cross3 n1 n2) n0 ≠ 0) (p : E) :
     mkBasisAffineEquiv n1 n2 n0 A1 A2 A0 hdet p =
       !₂[inner ℝ n1 (p - A1), inner ℝ n2 (p - A2), inner ℝ n0 (p - A0)] := by
-  refine vec3_ext ?_ ?_ ?_ <;>
+  refine qC ?_ ?_ ?_ <;>
     simp only [mkBasisAffineEquiv, mkBasisFun, AffineEquiv.trans_apply,
       LinearEquiv.coe_toAffineEquiv, AffineEquiv.constVAdd_apply, vadd_eq_add, PiLp.add_apply,
       LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val, inner_sub_right] <;> ring
 
-private theorem planeEval_xzero {P Q R : E} (hP : P 0 = 0) (hQ : Q 0 = 0) (hR : R 0 = 0) (x : E) :
+private theorem ze {P Q R : E} (hP : P 0 = 0) (hQ : Q 0 = 0) (hR : R 0 = 0) (x : E) :
     planeEval P Q R x = (cross3 (Q - P) (R - P)) 0 * x 0 := by
-  simp only [planeEval, inner_eq_sum3, cross3, PiLp.sub_apply, hP, hQ, hR,
+  simp only [planeEval, qc, cross3, PiLp.sub_apply, hP, hQ, hR,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-private theorem axis_interval_two_one {U V W : E}
+private theorem zk {U V W : E}
     (hUz : U 2 = 0) (hVz : V 2 = 0) (hWz : W 2 = 0)
     (hUx : U 0 < 0) (hVx : 0 < V 0) (hWx : 0 < W 0)
     (hor : 0 < (cross3 (V - U) (W - U)) 2) :
@@ -1648,14 +1648,14 @@ private theorem axis_interval_two_one {U V W : E}
         (-U 0) * ((V 0 - U 0) * (W 1 - U 1) - (V 1 - U 1) * (W 0 - U 0)) := by ring
     linarith [mul_pos hUneg hor2]
   have hcpt : (V 0 / (V 0 - U 0)) • U + (-U 0 / (V 0 - U 0)) • V = !₂[0, c, 0] := by
-    refine vec3_ext ?_ ?_ ?_ <;>
+    refine qC ?_ ?_ ?_ <;>
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, hUz, hVz, c]
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, show V 0 * U 0 + -U 0 * V 0 = 0 by ring, zero_div]
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div]; congr 1; ring
     · ring
   have hdpt : (W 0 / (W 0 - U 0)) • U + (-U 0 / (W 0 - U 0)) • W = !₂[0, d, 0] := by
-    refine vec3_ext ?_ ?_ ?_ <;>
+    refine qC ?_ ?_ ?_ <;>
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, hUz, hWz, d]
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, show W 0 * U 0 + -U 0 * W 0 = 0 by ring, zero_div]
@@ -1671,7 +1671,7 @@ private theorem axis_interval_two_one {U V W : E}
   · refine Set.ext fun y => ?_
     constructor
     · intro hy
-      rcases (mem_convexHull3_iff U V W !₂[0, y, 0]).mp hy with ⟨a, b, e, _, hb, he, hs, heq⟩
+      rcases (qE U V W !₂[0, y, 0]).mp hy with ⟨a, b, e, _, hb, he, hs, heq⟩
       have hx0 : a * U 0 + b * V 0 + e * W 0 = 0 := by
         have := congrArg (fun p : E => p 0) heq
         simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero] at this
@@ -1723,7 +1723,7 @@ private theorem axis_interval_two_one {U V W : E}
         rw [this]; exact div_nonneg (sub_nonneg.mpr hyd) hdcd.le
       have hm := convex_convexHull ℝ ({U, V, W} : Set E) h1 h2 ht1 ht0 (sub_add_cancel 1 t)
       have hpt : (1 - t) • (!₂[0, c, 0] : E) + t • (!₂[0, d, 0] : E) = !₂[0, y, 0] := by
-        refine vec3_ext ?_ ?_ ?_ <;>
+        refine qC ?_ ?_ ?_ <;>
           simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, mul_zero, add_zero, t]
         rw [eq_comm, ← sub_eq_zero]; calc y - ((1 - (y - c) / (d - c)) * c + (y - c) / (d - c) * d)
@@ -1772,18 +1772,18 @@ private theorem axis_interval_one_two {U V W : E}
   let neg : E → E := fun p => !₂[-p 0, -p 1, p 2]
   let eNeg : E ≃ₗ[ℝ] E :=
     { toFun := neg
-      map_add' := fun u v => by refine vec3_ext ?_ ?_ ?_ <;> simp [neg] <;> ring
-      map_smul' := fun s u => by refine vec3_ext ?_ ?_ ?_ <;> simp [neg]
+      map_add' := fun u v => by refine qC ?_ ?_ ?_ <;> simp [neg] <;> ring
+      map_smul' := fun s u => by refine qC ?_ ?_ ?_ <;> simp [neg]
       invFun := neg
-      left_inv := fun u => by refine vec3_ext ?_ ?_ ?_ <;> simp [neg]
-      right_inv := fun u => by refine vec3_ext ?_ ?_ ?_ <;> simp [neg] }
+      left_inv := fun u => by refine qC ?_ ?_ ?_ <;> simp [neg]
+      right_inv := fun u => by refine qC ?_ ?_ ?_ <;> simp [neg] }
   let Φ : E ≃ᵃ[ℝ] E := eNeg.toAffineEquiv
   have hcr_neg : 0 < (cross3 (neg V - neg U) (neg W - neg U)) 2 := by
     have : (cross3 (neg V - neg U) (neg W - neg U)) 2 = (cross3 (V - U) (W - U)) 2 := by
       simp only [neg, cross3, PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val]; ring
     linarith
-  rcases axis_interval_two_one (U := neg U) (V := neg V) (W := neg W)
+  rcases zk (U := neg U) (V := neg V) (W := neg W)
     hUz hVz hWz (by simp [neg, hUx]) (by simp [neg, hVx]) (by simp [neg, hWx]) hcr_neg
     with ⟨c', d', hc'd', hch', hout'⟩
   have hΦch : ∀ (X Y Z : E) (y : ℝ),
@@ -1791,14 +1791,14 @@ private theorem axis_interval_one_two {U V W : E}
         !₂[0, -y, 0] ∈ convexHull ℝ ({X, Y, Z} : Set E) := by
     intro X Y Z y
     have hset : ({neg X, neg Y, neg Z} : Set E) = Φ '' {X, Y, Z} := by refine Set.ext fun _ => ?_; simp [Φ, eNeg, eq_comm]
-    have hpt : (!₂[0, y, 0] : E) = Φ !₂[0, -y, 0] := by refine vec3_ext ?_ ?_ ?_ <;> simp [Φ, eNeg, neg]
-    rw [hset, ← affineEquiv_convexHull, hpt, Φ.injective.mem_set_image]
+    have hpt : (!₂[0, y, 0] : E) = Φ !₂[0, -y, 0] := by refine qC ?_ ?_ ?_ <;> simp [Φ, eNeg, neg]
+    rw [hset, ← qG, hpt, Φ.injective.mem_set_image]
   have hΦout : ∀ y : ℝ,
       !₂[0, y, 0] ∈ outline (neg U) (neg V) (neg W) ↔ !₂[0, -y, 0] ∈ outline U V W := by
     intro y
-    have hpt : (!₂[0, y, 0] : E) = Φ !₂[0, -y, 0] := by refine vec3_ext ?_ ?_ ?_ <;> simp [Φ, eNeg, neg]
+    have hpt : (!₂[0, y, 0] : E) = Φ !₂[0, -y, 0] := by refine qC ?_ ?_ ?_ <;> simp [Φ, eNeg, neg]
     change !₂[0, y, 0] ∈ outline (Φ U) (Φ V) (Φ W) ↔ _
-    rw [← affineEquiv_outline, hpt, Φ.injective.mem_set_image]
+    rw [← qL, hpt, Φ.injective.mem_set_image]
   refine ⟨-d', -c', neg_lt_neg hc'd', ?_, ?_⟩
   · refine Set.ext fun y => ?_
     change !₂[0, y, 0] ∈ convexHull ℝ ({U, V, W} : Set E) ↔ y ∈ Set.Icc (-d') (-c')
@@ -1830,21 +1830,21 @@ private theorem axis_interval_coord {A B C : E}
     rcases lt_or_gt_of_ne hBx with hB | hB <;>
     rcases lt_or_gt_of_ne hCx with hC | hC
   · refine Or.inl fun p hp => ?_
-    rcases (mem_convexHull3_iff A B C p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
+    rcases (qE A B C p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
     have hlt : a * A 0 + b * B 0 + c * C 0 < 0 := add3_neg ha hb hc hs hA hB hC
     simpa using hlt.ne
   · rcases axis_interval_one_two hCz hAz hBz hC hA hB (hcr2 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
-    exact Or.inr ⟨c, d, hcd, by rwa [hset2] at h1, by rwa [(outline_perm A B C).2.2.2.1] at h2⟩
+    exact Or.inr ⟨c, d, hcd, by rwa [hset2] at h1, by rwa [(qJ A B C).2.2.2.1] at h2⟩
   · rcases axis_interval_one_two hBz hCz hAz hB hC hA (hcr1 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
-    exact Or.inr ⟨c, d, hcd, by rwa [hset1] at h1, by rwa [(outline_perm A B C).2.2.1] at h2⟩
-  · exact Or.inr (axis_interval_two_one hAz hBz hCz hA hB hC hpos)
+    exact Or.inr ⟨c, d, hcd, by rwa [hset1] at h1, by rwa [(qJ A B C).2.2.1] at h2⟩
+  · exact Or.inr (zk hAz hBz hCz hA hB hC hpos)
   · exact Or.inr (axis_interval_one_two hAz hBz hCz hA hB hC hpos)
-  · rcases axis_interval_two_one hBz hCz hAz hB hC hA (hcr1 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
-    exact Or.inr ⟨c, d, hcd, by rwa [hset1] at h1, by rwa [(outline_perm A B C).2.2.1] at h2⟩
-  · rcases axis_interval_two_one hCz hAz hBz hC hA hB (hcr2 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
-    exact Or.inr ⟨c, d, hcd, by rwa [hset2] at h1, by rwa [(outline_perm A B C).2.2.2.1] at h2⟩
+  · rcases zk hBz hCz hAz hB hC hA (hcr1 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
+    exact Or.inr ⟨c, d, hcd, by rwa [hset1] at h1, by rwa [(qJ A B C).2.2.1] at h2⟩
+  · rcases zk hCz hAz hBz hC hA hB (hcr2 ▸ hpos) with ⟨c, d, hcd, h1, h2⟩
+    exact Or.inr ⟨c, d, hcd, by rwa [hset2] at h1, by rwa [(qJ A B C).2.2.2.1] at h2⟩
   · refine Or.inl fun p hp => ?_
-    rcases (mem_convexHull3_iff A B C p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
+    rcases (qE A B C p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
     have hgt : 0 < a * A 0 + b * B 0 + c * C 0 := add3_pos ha hb hc hs hA hB hC
     simpa using hgt.ne'
 
@@ -1854,24 +1854,24 @@ private theorem axis_interval_coord {A B C : E}
 -- ============================================================================
 
 private theorem combIsotopic_refl {n : ℕ} (L : Fin n → Set E) : CombIsotopic L L :=
-  (combIsotopic_equivalence n).refl L
+  (zO n).refl L
 
 private theorem combIsotopic_symm {n : ℕ} {L M : Fin n → Set E} (h : CombIsotopic L M) :
     CombIsotopic M L :=
-  (combIsotopic_equivalence n).symm h
+  (zO n).symm h
 
-private theorem combIsotopic_trans {n : ℕ} {L M K : Fin n → Set E}
+private theorem qO {n : ℕ} {L M K : Fin n → Set E}
     (h1 : CombIsotopic L M) (h2 : CombIsotopic M K) : CombIsotopic L K :=
-  (combIsotopic_equivalence n).trans h1 h2
+  (zO n).trans h1 h2
 
-private theorem outline_subset_convexHull (A B C : E) :
+private theorem qN (A B C : E) :
     outline A B C ⊆ convexHull ℝ ({A, B, C} : Set E) := by
-  rw [← convexHull_outline]; exact subset_convexHull ℝ _
+  rw [← qY]; exact subset_convexHull ℝ _
 
 private theorem cross3_zero_right (u : E) : cross3 u 0 = 0 := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp [cross3]
+  refine qC ?_ ?_ ?_ <;> simp [cross3]
 
-private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
+private theorem zI {A B C P Q R : E}
     (hABC : AffineIndependent ℝ ![A, B, C]) (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hdisj : Disjoint (outline A B C) (outline P Q R))
     (hne : oriLink A B C P Q R ≠ 0) :
@@ -1886,9 +1886,9 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
     set v := planeEval P Q R Y
     set w := planeEval P Q R Z
     have hch : convexHull ℝ (outline P Q R) = convexHull ℝ ({P, Q, R} : Set E) :=
-      convexHull_outline P Q R
+      qY P Q R
     have hmem_zero : ∀ q ∈ convexHull ℝ ({P, Q, R} : Set E), planeEval P Q R q = 0 := fun q hq =>
-      (mem_affineSpan3_iff_inner hPQR q).mp
+      (qZ hPQR q).mp
         (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex hq)
     have hopen_cross : ∀ {U V : E}, planeEval P Q R U < 0 → 0 < planeEval P Q R V →
         planeCrossPt P Q R U V ∈ openSegment ℝ U V ∧
@@ -1900,7 +1900,7 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
           planeEval P Q R U / (planeEval P Q R U - planeEval P Q R V),
           div_pos_of_neg_of_neg (neg_neg_of_pos hV) hdUV, div_pos_of_neg_of_neg hU hdUV,
           by rw [← add_div, neg_add_eq_sub (planeEval P Q R V) (planeEval P Q R U), div_self hdUV.ne], rfl⟩,
-        fun q hq hq0 => planeCrossPt_unique hU.le hV hq hq0, ?_⟩
+        fun q hq hq0 => qh hU.le hV hq hq0, ?_⟩
       rw [sOppSide_plane_iff hPQR]
       exact mul_neg_of_neg_of_pos hU hV
     have hseg_same : ∀ {U V : E},
@@ -1914,8 +1914,8 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
       · exact (add2_pos ha hb hs h1 h2).ne'
     have hseg_zpos : ∀ {U V : E}, planeEval P Q R U = 0 → 0 < planeEval P Q R V →
         ∀ q ∈ segment ℝ U V, planeEval P Q R q = 0 → q = U := fun hU hV q hq hq0 =>
-      (planeCrossPt_unique hU.le hV hq hq0).trans
-        (planeCrossPt_unique hU.le hV (left_mem_segment ℝ _ _) hU).symm
+      (qh hU.le hV hq hq0).trans
+        (qh hU.le hV (left_mem_segment ℝ _ _) hU).symm
     have hseg_negz : ∀ {U V : E}, planeEval P Q R U < 0 → planeEval P Q R V = 0 →
         ∀ q ∈ segment ℝ U V, planeEval P Q R q = 0 → q = V := by
       intro U V hU hV q ⟨a, b, _, _, hs, hq⟩ hq0
@@ -1949,29 +1949,29 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
       by_contra hnw
       have hw0 : w ≤ 0 := le_of_not_gt hnw
       exact ho (by simp [oriLink,
-        segSign_same_nonpos (hXY.trans (hYZ.trans hw0)) (hYZ.trans hw0),
-        segSign_same_nonpos (hYZ.trans hw0) hw0,
-        segSign_same_nonpos hw0 (hXY.trans (hYZ.trans hw0))])
+        qX (hXY.trans (hYZ.trans hw0)) (hYZ.trans hw0),
+        qX (hYZ.trans hw0) hw0,
+        qX hw0 (hXY.trans (hYZ.trans hw0))])
     have hu : u ≤ 0 := by
       by_contra hnu
       have hu0 : 0 < u := lt_of_not_ge hnu
-      exact ho (by simp [oriLink, segSign_same_pos hu0 (hu0.trans_le hXY),
-        segSign_same_pos (hu0.trans_le hXY) (hu0.trans_le (hXY.trans hYZ)),
-        segSign_same_pos (hu0.trans_le (hXY.trans hYZ)) hu0])
+      exact ho (by simp [oriLink, ql hu0 (hu0.trans_le hXY),
+        ql (hu0.trans_le hXY) (hu0.trans_le (hXY.trans hYZ)),
+        ql (hu0.trans_le (hXY.trans hYZ)) hu0])
     rcases eq_or_lt_of_le hu with hu0 | hun
     · rcases lt_or_eq_of_le (hu0 ▸ hXY : 0 ≤ v) with hvp | hv0
-      · have hp1 := (planeCrossPt_unique hu0.le hvp (left_mem_segment ℝ X Y) hu0).symm
-        have hp2 := (planeCrossPt_unique hu0.le hw (left_mem_segment ℝ X Z) hu0).symm
-        rw [oriLink, segSign_of_nonpos_pos hu0.le hvp, segSign_same_pos hvp hw,
-          segSign_swap P Q R X Z, segSign_of_nonpos_pos hu0.le hw, hp1, hp2] at ho
+      · have hp1 := (qh hu0.le hvp (left_mem_segment ℝ X Y) hu0).symm
+        have hp2 := (qh hu0.le hw (left_mem_segment ℝ X Z) hu0).symm
+        rw [oriLink, qS hu0.le hvp, ql hvp hw,
+          qr P Q R X Z, qS hu0.le hw, hp1, hp2] at ho
         exact (ho (by ring)).elim
-      · have hp1 := (planeCrossPt_unique hv0.symm.le hw (left_mem_segment ℝ Y Z) hv0.symm).symm
-        have hp2 := (planeCrossPt_unique hu0.le hw (left_mem_segment ℝ X Z) hu0).symm
-        have hiff := planar_mem_iff_of_seg_disjoint hPQR hu0 hv0.symm
+      · have hp1 := (qh hv0.symm.le hw (left_mem_segment ℝ Y Z) hv0.symm).symm
+        have hp2 := (qh hu0.le hw (left_mem_segment ℝ X Z) hu0).symm
+        have hiff := zY hPQR hu0 hv0.symm
           (Disjoint.mono_left (fun _ h => Or.inl (Or.inl h)) hd)
-        rw [oriLink, segSign_same_nonpos hu0.le hv0.symm.le,
-          segSign_of_nonpos_pos hv0.symm.le hw, segSign_swap P Q R X Z,
-          segSign_of_nonpos_pos hu0.le hw, hp1, hp2] at ho
+        rw [oriLink, qX hu0.le hv0.symm.le,
+          qS hv0.symm.le hw, qr P Q R X Z,
+          qS hu0.le hw, hp1, hp2] at ho
         by_cases hm : X ∈ convexHull ℝ ({P, Q, R} : Set E)
         · exact (ho (by simp [hm, hiff.mp hm])).elim
         · have hmY : Y ∉ convexHull ℝ ({P, Q, R} : Set E) := fun k => hm (hiff.mpr k)
@@ -1979,8 +1979,8 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
     · rcases lt_trichotomy v 0 with hvn | hv0 | hvp
       · obtain ⟨ho1, hu1, hs1⟩ := hopen_cross hvn hw
         obtain ⟨ho2, hu2, hs2⟩ := hopen_cross hun hw
-        rw [oriLink, segSign_same_nonpos hun.le hvn.le, segSign_of_nonpos_pos hvn.le hw,
-          segSign_swap P Q R X Z, segSign_of_nonpos_pos hun.le hw, zero_add,
+        rw [oriLink, qX hun.le hvn.le, qS hvn.le hw,
+          qr P Q R X Z, qS hun.le hw, zero_add,
           ← sub_eq_add_neg] at ho
         have hiff : ∀ q, q ∈ outline X Y Z ∧ q ∈ convexHull ℝ ({P, Q, R} : Set E) ↔
             (q = planeCrossPt P Q R Y Z ∨ q = planeCrossPt P Q R X Z) ∧
@@ -1995,14 +1995,14 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
             · refine ⟨Or.inr ?_, hq⟩
               rw [segment_symm ℝ Z X]; exact openSegment_subset_segment ℝ X Z ho2
         rcases htwo_pts hiff ho with h1 | h2
-        · exact ⟨_, h1, Y, Z, X, (affIndep3_perm hXYZ).2.2.1,
-            ((outline_perm X Y Z).2.2.1).symm, Or.inr ⟨ho1, hs1⟩⟩
-        · exact ⟨_, h2, Z, X, Y, (affIndep3_perm hXYZ).2.2.2.1,
-            ((outline_perm X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
+        · exact ⟨_, h1, Y, Z, X, (qF hXYZ).2.2.1,
+            ((qJ X Y Z).2.2.1).symm, Or.inr ⟨ho1, hs1⟩⟩
+        · exact ⟨_, h2, Z, X, Y, (qF hXYZ).2.2.2.1,
+            ((qJ X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
       · obtain ⟨ho2, hu2, hs2⟩ := hopen_cross hun hw
-        have hp1 := (planeCrossPt_unique hv0.le hw (left_mem_segment ℝ Y Z) hv0).symm
-        rw [oriLink, segSign_same_nonpos hun.le hv0.le, segSign_of_nonpos_pos hv0.le hw, hp1,
-          segSign_swap P Q R X Z, segSign_of_nonpos_pos hun.le hw, zero_add,
+        have hp1 := (qh hv0.le hw (left_mem_segment ℝ Y Z) hv0).symm
+        rw [oriLink, qX hun.le hv0.le, qS hv0.le hw, hp1,
+          qr P Q R X Z, qS hun.le hw, zero_add,
           ← sub_eq_add_neg] at ho
         have hiff : ∀ q, q ∈ outline X Y Z ∧ q ∈ convexHull ℝ ({P, Q, R} : Set E) ↔
             (q = Y ∨ q = planeCrossPt P Q R X Z) ∧ q ∈ convexHull ℝ ({P, Q, R} : Set E) := by
@@ -2016,14 +2016,14 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
             · refine ⟨Or.inr ?_, hq⟩
               rw [segment_symm ℝ Z X]; exact openSegment_subset_segment ℝ X Z ho2
         rcases htwo_pts hiff ho with h1 | h2
-        · exact ⟨Y, h1, Y, Z, X, (affIndep3_perm hXYZ).2.2.1,
-            ((outline_perm X Y Z).2.2.1).symm, Or.inl ⟨rfl, hs2.symm⟩⟩
-        · exact ⟨_, h2, Z, X, Y, (affIndep3_perm hXYZ).2.2.2.1,
-            ((outline_perm X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
+        · exact ⟨Y, h1, Y, Z, X, (qF hXYZ).2.2.1,
+            ((qJ X Y Z).2.2.1).symm, Or.inl ⟨rfl, hs2.symm⟩⟩
+        · exact ⟨_, h2, Z, X, Y, (qF hXYZ).2.2.2.1,
+            ((qJ X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
       · obtain ⟨ho1, hu1, hs1⟩ := hopen_cross hun hvp
         obtain ⟨ho2, hu2, hs2⟩ := hopen_cross hun hw
-        rw [oriLink, segSign_of_nonpos_pos hun.le hvp, segSign_same_pos hvp hw,
-          segSign_swap P Q R X Z, segSign_of_nonpos_pos hun.le hw, add_zero,
+        rw [oriLink, qS hun.le hvp, ql hvp hw,
+          qr P Q R X Z, qS hun.le hw, add_zero,
           ← sub_eq_add_neg] at ho
         have hiff : ∀ q, q ∈ outline X Y Z ∧ q ∈ convexHull ℝ ({P, Q, R} : Set E) ↔
             (q = planeCrossPt P Q R X Y ∨ q = planeCrossPt P Q R X Z) ∧
@@ -2039,10 +2039,10 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
               rw [segment_symm ℝ Z X]; exact openSegment_subset_segment ℝ X Z ho2
         rcases htwo_pts hiff ho with h1 | h2
         · exact ⟨_, h1, X, Y, Z, hXYZ, rfl, Or.inr ⟨ho1, hs1⟩⟩
-        · exact ⟨_, h2, Z, X, Y, (affIndep3_perm hXYZ).2.2.2.1,
-            ((outline_perm X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
-  have hp := affIndep3_perm hABC
-  have hop := outline_perm A B C
+        · exact ⟨_, h2, Z, X, Y, (qF hXYZ).2.2.2.1,
+            ((qJ X Y Z).2.2.2.1).symm, Or.inr ⟨by rwa [openSegment_symm], hs2.symm⟩⟩
+  have hp := qF hABC
+  have hop := qJ A B C
   have htry : ∀ {X Y Z : E}, AffineIndependent ℝ ![X, Y, Z] → outline X Y Z = outline A B C →
       planeEval P Q R X ≤ planeEval P Q R Y → planeEval P Q R Y ≤ planeEval P Q R Z →
       IsLinkedOrd (outline A B C) (outline P Q R) := by
@@ -2066,22 +2066,22 @@ private theorem isLinkedOrd_of_oriLink_ne_zero {A B C P Q R : E}
 private theorem permLin_add (σ : Fin 3 → Fin 3) (u v : E) :
     (!₂[(u + v) (σ 0), (u + v) (σ 1), (u + v) (σ 2)] : E) =
       !₂[u (σ 0), u (σ 1), u (σ 2)] + !₂[v (σ 0), v (σ 1), v (σ 2)] := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp
+  refine qC ?_ ?_ ?_ <;> simp
 
 private theorem permLin_smul (σ : Fin 3 → Fin 3) (c : ℝ) (u : E) :
     (!₂[(c • u) (σ 0), (c • u) (σ 1), (c • u) (σ 2)] : E) =
       c • !₂[u (σ 0), u (σ 1), u (σ 2)] := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp
+  refine qC ?_ ?_ ?_ <;> simp
 
 private theorem permLin_inv (σ : Equiv.Perm (Fin 3)) (u : E) :
     (!₂[(!₂[u (σ 0), u (σ 1), u (σ 2)] : E) (σ.symm 0),
         (!₂[u (σ 0), u (σ 1), u (σ 2)] : E) (σ.symm 1),
         (!₂[u (σ 0), u (σ 1), u (σ 2)] : E) (σ.symm 2)] : E) = u := by
   have h : ∀ i : Fin 3, (!₂[u (σ 0), u (σ 1), u (σ 2)] : E) i = u (σ i) := fun i => by
-    rcases fin3_cases i with rfl | rfl | rfl <;> rfl
-  exact vec3_ext ((h _).trans (by simp)) ((h _).trans (by simp)) ((h _).trans (by simp))
+    rcases qV i with rfl | rfl | rfl <;> rfl
+  exact qC ((h _).trans (by simp)) ((h _).trans (by simp)) ((h _).trans (by simp))
 
-private def permCoordEquiv (σ : Equiv.Perm (Fin 3)) : E ≃ᵃ[ℝ] E :=
+private def zM (σ : Equiv.Perm (Fin 3)) : E ≃ᵃ[ℝ] E :=
   LinearEquiv.toAffineEquiv
     { toFun := fun u => !₂[u (σ 0), u (σ 1), u (σ 2)]
       map_add' := permLin_add σ
@@ -2090,31 +2090,31 @@ private def permCoordEquiv (σ : Equiv.Perm (Fin 3)) : E ≃ᵃ[ℝ] E :=
       left_inv := permLin_inv σ
       right_inv := permLin_inv σ.symm }
 
-private def cycEquiv : E ≃ᵃ[ℝ] E := permCoordEquiv (Equiv.addRight (1 : Fin 3))
-private def swapXYEquiv : E ≃ᵃ[ℝ] E := permCoordEquiv (Equiv.swap (0 : Fin 3) 1)
-private def rotXZEquiv : E ≃ᵃ[ℝ] E := permCoordEquiv (Equiv.swap (0 : Fin 3) 2)
+private def qA : E ≃ᵃ[ℝ] E := zM (Equiv.addRight (1 : Fin 3))
+private def qT : E ≃ᵃ[ℝ] E := zM (Equiv.swap (0 : Fin 3) 1)
+private def qR : E ≃ᵃ[ℝ] E := zM (Equiv.swap (0 : Fin 3) 2)
 
 private theorem diag_add (s0 s1 s2 : ℝ) (u v : E) :
     (!₂[s0 * (u + v) 0, s1 * (u + v) 1, s2 * (u + v) 2] : E) =
       !₂[s0 * u 0, s1 * u 1, s2 * u 2] + !₂[s0 * v 0, s1 * v 1, s2 * v 2] := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp [mul_add]
+  refine qC ?_ ?_ ?_ <;> simp [mul_add]
 
 private theorem diag_smul (s0 s1 s2 c : ℝ) (u : E) :
     (!₂[s0 * (c • u) 0, s1 * (c • u) 1, s2 * (c • u) 2] : E) =
       c • !₂[s0 * u 0, s1 * u 1, s2 * u 2] := by
-  refine vec3_ext ?_ ?_ ?_ <;> simp [mul_left_comm]
+  refine qC ?_ ?_ ?_ <;> simp [mul_left_comm]
 
 private theorem diag_linv {s0 s1 s2 : ℝ} (h0 : s0 ≠ 0) (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) (u : E) :
     (!₂[s0⁻¹ * (!₂[s0 * u 0, s1 * u 1, s2 * u 2] : E) 0,
         s1⁻¹ * (!₂[s0 * u 0, s1 * u 1, s2 * u 2] : E) 1,
         s2⁻¹ * (!₂[s0 * u 0, s1 * u 1, s2 * u 2] : E) 2] : E) = u := by
-  exact vec3_ext (inv_mul_cancel_left₀ h0 _) (inv_mul_cancel_left₀ h1 _) (inv_mul_cancel_left₀ h2 _)
+  exact qC (inv_mul_cancel_left₀ h0 _) (inv_mul_cancel_left₀ h1 _) (inv_mul_cancel_left₀ h2 _)
 
 private theorem diag_rinv {s0 s1 s2 : ℝ} (h0 : s0 ≠ 0) (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) (u : E) :
     (!₂[s0 * (!₂[s0⁻¹ * u 0, s1⁻¹ * u 1, s2⁻¹ * u 2] : E) 0,
         s1 * (!₂[s0⁻¹ * u 0, s1⁻¹ * u 1, s2⁻¹ * u 2] : E) 1,
         s2 * (!₂[s0⁻¹ * u 0, s1⁻¹ * u 1, s2⁻¹ * u 2] : E) 2] : E) = u := by
-  exact vec3_ext (mul_inv_cancel_left₀ h0 _) (mul_inv_cancel_left₀ h1 _) (mul_inv_cancel_left₀ h2 _)
+  exact qC (mul_inv_cancel_left₀ h0 _) (mul_inv_cancel_left₀ h1 _) (mul_inv_cancel_left₀ h2 _)
 
 private noncomputable def diagEquiv (s0 s1 s2 : ℝ)
     (h0 : s0 ≠ 0) (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) : E ≃ᵃ[ℝ] E :=
@@ -2129,25 +2129,25 @@ private noncomputable def diagEquiv (s0 s1 s2 : ℝ)
 private noncomputable def reflXEquiv : E ≃ᵃ[ℝ] E :=
   diagEquiv (-1) 1 1 (neg_ne_zero.mpr one_ne_zero) one_ne_zero one_ne_zero
 
-private def cycTriple (L : Fin 3 → Set E) : Fin 3 → Set E := fun i => cycEquiv '' L (i + 1)
-private def uncycTriple (L : Fin 3 → Set E) : Fin 3 → Set E := fun i => cycEquiv.symm '' L (i - 1)
-private def swapTriple (L : Fin 3 → Set E) : Fin 3 → Set E :=
-  fun i => swapXYEquiv '' L (Equiv.swap (1 : Fin 3) 2 i)
+private def qB (L : Fin 3 → Set E) : Fin 3 → Set E := fun i => qA '' L (i + 1)
+private def qf (L : Fin 3 → Set E) : Fin 3 → Set E := fun i => qA.symm '' L (i - 1)
+private def zX (L : Fin 3 → Set E) : Fin 3 → Set E :=
+  fun i => qT '' L (Equiv.swap (1 : Fin 3) 2 i)
 
-private theorem uncyc_cycTriple (L : Fin 3 → Set E) : uncycTriple (cycTriple L) = L := by
-  funext i; refine Set.ext fun p => ?_; simp [uncycTriple, cycTriple]
+private theorem zn (L : Fin 3 → Set E) : qf (qB L) = L := by
+  funext i; refine Set.ext fun p => ?_; simp [qf, qB]
 
-private theorem cyc_uncycTriple (L : Fin 3 → Set E) : cycTriple (uncycTriple L) = L := by
-  funext i; refine Set.ext fun p => ?_; simp only [uncycTriple, cycTriple, Set.mem_image]
+private theorem zo (L : Fin 3 → Set E) : qB (qf L) = L := by
+  funext i; refine Set.ext fun p => ?_; simp only [qf, qB, Set.mem_image]
   exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa using hq,
-    fun hp => ⟨cycEquiv.symm p, ⟨p, by simpa using hp, rfl⟩, by simp⟩⟩
+    fun hp => ⟨qA.symm p, ⟨p, by simpa using hp, rfl⟩, by simp⟩⟩
 
-private theorem cycTriple_three (L : Fin 3 → Set E) :
-    cycTriple (cycTriple (cycTriple L)) = L := by
+private theorem zP (L : Fin 3 → Set E) :
+    qB (qB (qB L)) = L := by
   funext i; refine Set.ext fun p => ?_
-  have hi : i + 1 + 1 + 1 = i := by rcases fin3_cases i with rfl | rfl | rfl <;> rfl
-  have hc : ∀ q : E, cycEquiv (cycEquiv (cycEquiv q)) = q := fun _ => vec3_ext rfl rfl rfl
-  simp only [cycTriple, hi, Set.mem_image]
+  have hi : i + 1 + 1 + 1 = i := by rcases qV i with rfl | rfl | rfl <;> rfl
+  have hc : ∀ q : E, qA (qA (qA q)) = q := fun _ => qC rfl rfl rfl
+  simp only [qB, hi, Set.mem_image]
   exact ⟨by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; rwa [hc],
     fun hp => ⟨_, ⟨_, ⟨p, hp, rfl⟩, rfl⟩, hc p⟩⟩
 
@@ -2170,104 +2170,104 @@ private theorem perm_combIsotopic {n : ℕ} (σ : Equiv.Perm (Fin n)) {L M : Fin
     | tail _ hs ih => exact ih.tail (hmv hs)
   exact h.elim (fun hr => Or.inl (hrtg hr)) (fun hr => Or.inr (hrtg hr))
 
-private theorem uncycTriple_combIsotopic {L M : Fin 3 → Set E} (h : CombIsotopic L M) :
-    CombIsotopic (uncycTriple L) (uncycTriple M) :=
-  affineEquiv_combIsotopic cycEquiv.symm (perm_combIsotopic (Equiv.subRight (1 : Fin 3)) h)
+private theorem qi {L M : Fin 3 → Set E} (h : CombIsotopic L M) :
+    CombIsotopic (qf L) (qf M) :=
+  qs qA.symm (perm_combIsotopic (Equiv.subRight (1 : Fin 3)) h)
 
 private theorem perm_affine_isTrivial {n : ℕ} (Φ : E ≃ᵃ[ℝ] E) (σ : Equiv.Perm (Fin n))
     {L : Fin n → Set E} (h : IsTrivial (fun i => Φ '' L (σ i))) : IsTrivial L := by
   have h1 : IsTrivial (L ∘ σ) := by
-    have h2 := affineEquiv_isTrivial Φ.symm h
+    have h2 := zl Φ.symm h
     have heq : (fun i => Φ.symm '' (Φ '' L (σ i))) = L ∘ σ := funext fun i => Set.ext fun p => ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (Φ.symm_apply_apply q).symm ▸ hq, fun hp => ⟨Φ p, ⟨p, hp, rfl⟩, Φ.symm_apply_apply p⟩⟩
     rwa [heq] at h2
-  refine (isTrivial_uCombIsotopic_iff ⟨σ.symm, Or.inl ?_⟩).mpr h1
+  refine (qW ⟨σ.symm, Or.inl ?_⟩).mpr h1
   have heq : (L ∘ σ) ∘ σ.symm = L := funext fun i => congrArg L (σ.apply_symm_apply i)
   rw [heq]
 
-private theorem cycTriple_isTrivial {L : Fin 3 → Set E} (h : IsTrivial (cycTriple L)) :
+private theorem zt {L : Fin 3 → Set E} (h : IsTrivial (qB L)) :
     IsTrivial L :=
-  perm_affine_isTrivial cycEquiv (Equiv.addRight (1 : Fin 3)) h
+  perm_affine_isTrivial qA (Equiv.addRight (1 : Fin 3)) h
 
-private theorem swapTriple_isTrivial {L : Fin 3 → Set E} (h : IsTrivial (swapTriple L)) :
+private theorem swapTriple_isTrivial {L : Fin 3 → Set E} (h : IsTrivial (zX L)) :
     IsTrivial L :=
-  perm_affine_isTrivial swapXYEquiv (Equiv.swap (1 : Fin 3) 2) h
+  perm_affine_isTrivial qT (Equiv.swap (1 : Fin 3) 2) h
 
-private def CoordPlanes (L : Fin 3 → Set E) : Prop :=
+private def qg (L : Fin 3 → Set E) : Prop :=
   IsTriangleSet L ∧ (∀ p ∈ L 0, p 2 = 0) ∧ (∀ p ∈ L 1, p 0 = 0) ∧ (∀ p ∈ L 2, p 1 = 0)
 
-private theorem coord_convexHull_zero {S : Set E} {k : Fin 3} (h : ∀ p ∈ S, p k = 0) :
+private theorem qI {S : Set E} {k : Fin 3} (h : ∀ p ∈ S, p k = 0) :
     ∀ p ∈ convexHull ℝ S, p k = 0 :=
   convexHull_min (s := S) (t := {p : E | p k = 0}) h fun u hu v hv a b _ _ _ => by
     change a * u k + b * v k = 0; rw [hu, hv]; ring
 
-private theorem cycTriple_coordPlanes {L : Fin 3 → Set E} (h : CoordPlanes L) :
-    CoordPlanes (cycTriple L) := by
-  refine ⟨affineEquiv_isTriangleSet cycEquiv
+private theorem qn {L : Fin 3 → Set E} (h : qg L) :
+    qg (qB L) := by
+  refine ⟨qb qA
     ⟨fun i => h.1.1 (i + 1), fun i j hij => h.1.2 _ _ ((Equiv.addRight 1).injective.ne hij)⟩,
     ?_, ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.2.1 p hp
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.2.2 p hp
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.1 p hp
 
-private theorem swapTriple_coordPlanes {L : Fin 3 → Set E} (h : CoordPlanes L) :
-    CoordPlanes (swapTriple L) := by
+private theorem swapTriple_coordPlanes {L : Fin 3 → Set E} (h : qg L) :
+    qg (zX L) := by
   let σ := Equiv.swap (1 : Fin 3) 2
-  refine ⟨affineEquiv_isTriangleSet swapXYEquiv
+  refine ⟨qb qT
     ⟨fun i => h.1.1 (σ i), fun i j hij => h.1.2 _ _ (σ.injective.ne hij)⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.1 p hp
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.2.2 p hp
   · rintro _ ⟨p, hp, rfl⟩; exact h.2.2.1 p hp
 
-private def OffAxes0 (S : Set E) : Prop :=
+private def zB (S : Set E) : Prop :=
   ∃ A B C : E, AffineIndependent ℝ ![A, B, C] ∧ S = outline A B C ∧
     A 2 = 0 ∧ B 2 = 0 ∧ C 2 = 0 ∧
     A 0 ≠ 0 ∧ B 0 ≠ 0 ∧ C 0 ≠ 0 ∧
     A 1 ≠ 0 ∧ B 1 ≠ 0 ∧ C 1 ≠ 0 ∧
     (0 : E) ∉ S
 
-private def CoordGenPos (L : Fin 3 → Set E) : Prop :=
-  CoordPlanes L ∧ OffAxes0 (L 0) ∧ OffAxes0 (cycTriple L 0) ∧
-    OffAxes0 (cycTriple (cycTriple L) 0)
+private def qo (L : Fin 3 → Set E) : Prop :=
+  qg L ∧ zB (L 0) ∧ zB (qB L 0) ∧
+    zB (qB (qB L) 0)
 
-private theorem cycTriple_coordGenPos {L : Fin 3 → Set E} (h : CoordGenPos L) :
-    CoordGenPos (cycTriple L) :=
-  ⟨cycTriple_coordPlanes h.1, h.2.2.1, h.2.2.2, by rw [cycTriple_three]; exact h.2.1⟩
+private theorem cycTriple_coordGenPos {L : Fin 3 → Set E} (h : qo L) :
+    qo (qB L) :=
+  ⟨qn h.1, h.2.2.1, h.2.2.2, by rw [zP]; exact h.2.1⟩
 
-private theorem swapXY_offAxes0 {S : Set E} (h : OffAxes0 S) : OffAxes0 (swapXYEquiv '' S) := by
+private theorem swapXY_offAxes0 {S : Set E} (h : zB S) : zB (qT '' S) := by
   rcases h with ⟨A, B, C, hABC, rfl, hAz, hBz, hCz, hAx, hBx, hCx, hAy, hBy, hCy, hn0⟩
-  refine ⟨swapXYEquiv A, swapXYEquiv B, swapXYEquiv C, affineEquiv_affIndep3 swapXYEquiv hABC,
-    affineEquiv_outline swapXYEquiv A B C, hAz, hBz, hCz, hAy, hBy, hCy, hAx, hBx, hCx, ?_⟩
+  refine ⟨qT A, qT B, qT C, qP qT hABC,
+    qL qT A B C, hAz, hBz, hCz, hAy, hBy, hCy, hAx, hBx, hCx, ?_⟩
   rintro ⟨p, hp, hp0⟩
-  have hz : swapXYEquiv 0 = 0 := vec3_ext rfl rfl rfl
-  exact hn0 (swapXYEquiv.injective (hp0.trans hz.symm) ▸ hp)
+  have hz : qT 0 = 0 := qC rfl rfl rfl
+  exact hn0 (qT.injective (hp0.trans hz.symm) ▸ hp)
 
 private theorem swapTriple_cyc1 (L : Fin 3 → Set E) :
-    cycTriple (swapTriple L) 0 = swapXYEquiv '' (cycTriple (cycTriple L) 0) := by
-  change cycEquiv '' (swapXYEquiv '' L 2) = swapXYEquiv '' (cycEquiv '' (cycEquiv '' L 2))
+    qB (zX L) 0 = qT '' (qB (qB L) 0) := by
+  change qA '' (qT '' L 2) = qT '' (qA '' (qA '' L 2))
   refine Set.ext fun p => ?_; simp only [Set.mem_image]
-  exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, vec3_ext rfl rfl rfl⟩,
-    by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
+  exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, qC rfl rfl rfl⟩,
+    by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩⟩
 
 private theorem swapTriple_cyc2 (L : Fin 3 → Set E) :
-    cycTriple (cycTriple (swapTriple L)) 0 = swapXYEquiv '' (cycTriple L 0) := by
-  change cycEquiv '' (cycEquiv '' (swapXYEquiv '' L 1)) = swapXYEquiv '' (cycEquiv '' L 1)
+    qB (qB (zX L)) 0 = qT '' (qB L 0) := by
+  change qA '' (qA '' (qT '' L 1)) = qT '' (qA '' L 1)
   refine Set.ext fun p => ?_; simp only [Set.mem_image]
-  exact ⟨by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩,
-    by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
+  exact ⟨by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩,
+    by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, qC rfl rfl rfl⟩⟩
 
-private theorem swapTriple_coordGenPos {L : Fin 3 → Set E} (h : CoordGenPos L) :
-    CoordGenPos (swapTriple L) :=
+private theorem swapTriple_coordGenPos {L : Fin 3 → Set E} (h : qo L) :
+    qo (zX L) :=
   ⟨swapTriple_coordPlanes h.1, swapXY_offAxes0 h.2.1,
     (swapTriple_cyc1 L).symm ▸ swapXY_offAxes0 h.2.2.2,
     (swapTriple_cyc2 L).symm ▸ swapXY_offAxes0 h.2.2.1⟩
 
 private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
     ∃ (Φ : E ≃ᵃ[ℝ] E) (L1 : Fin 3 → Set E),
-      CombIsotopic (fun i => Φ '' L i) L1 ∧ CoordPlanes L1 := by
+      CombIsotopic (fun i => Φ '' L i) L1 ∧ qg L1 := by
   rcases hL.1 0 with ⟨A0, B0, C0, h0, hL0⟩
   rcases hL.1 1 with ⟨A1, B1, C1, h1, hL1⟩
   set n0 := cross3 (B0 - A0) (C0 - A0)
-  have hn0 : n0 ≠ 0 := (affIndep3_iff_cross3_ne_zero A0 B0 C0).mp h0
+  have hn0 : n0 ≠ 0 := (qD A0 B0 C0).mp h0
   have hn0p : 0 < ‖n0‖ := norm_pos_iff.mpr hn0
   have hstep1 : ∃ (La : Fin 3 → Set E) (C1' : E),
       CombIsotopic L La ∧ IsTriangleSet La ∧ La 0 = L 0 ∧
@@ -2277,17 +2277,17 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
     · exact ⟨L, C1, combIsotopic_refl L, hL, rfl, h1, hL1, hcr⟩
     · have hcr0 : cross3 n0 (cross3 (B1 - A1) (C1 - A1)) = 0 := not_not.mp hcr
       set n1 := cross3 (B1 - A1) (C1 - A1)
-      have hn1 : n1 ≠ 0 := (affIndep3_iff_cross3_ne_zero A1 B1 C1).mp h1
-      have hu : B1 - A1 ≠ 0 := sub_ne_zero.mpr (affIndep3_ne h1).1.symm
+      have hn1 : n1 ≠ 0 := (qD A1 B1 C1).mp h1
+      have hu : B1 - A1 ≠ 0 := sub_ne_zero.mpr (qm h1).1.symm
       have hun0 : inner ℝ (B1 - A1) n0 = 0 := by
         have hsq : inner ℝ n0 n0 * inner ℝ n1 n1 = inner ℝ n0 n1 ^ 2 := by
-          have := cross3_norm_sq n0 n1; rw [hcr0, inner_zero_left] at this; linarith
+          have := zW n0 n1; rw [hcr0, inner_zero_left] at this; linarith
         set c := inner ℝ n0 n1 / inner ℝ n1 n1
         have hn1p : 0 < inner ℝ n1 n1 := real_inner_self_pos.mpr hn1
         have h00 : inner ℝ (n0 - c • n1) (n0 - c • n1) = 0 := by
           have hexp : inner ℝ (n0 - c • n1) (n0 - c • n1) =
               inner ℝ n0 n0 - 2 * c * inner ℝ n0 n1 + c ^ 2 * inner ℝ n1 n1 := by
-            simp only [inner_eq_sum3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+            simp only [qc, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
           rw [hexp]; exact mul_right_cancel₀ hn1p.ne' (by
             have hc : c * inner ℝ n1 n1 = inner ℝ n0 n1 := div_mul_cancel₀ _ hn1p.ne'
             calc (inner ℝ n0 n0 - 2 * c * inner ℝ n0 n1 + c ^ 2 * inner ℝ n1 n1) * inner ℝ n1 n1
@@ -2295,14 +2295,14 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
                   (c * inner ℝ n1 n1) ^ 2 := by ring
               _ = 0 * inner ℝ n1 n1 := by rw [hc, zero_mul]; linarith)
         rw [sub_eq_zero.mp (inner_self_eq_zero.mp h00), inner_smul_right,
-          real_inner_comm, inner_cross3_left, mul_zero]
+          real_inner_comm, zV, mul_zero]
       have hucr : cross3 (B1 - A1) n0 ≠ 0 := fun h00 => by
-        have := cross3_norm_sq (B1 - A1) n0; rw [h00, inner_zero_left, hun0] at this
+        have := zW (B1 - A1) n0; rw [h00, inner_zero_left, hun0] at this
         nlinarith [real_inner_self_pos.mpr hu, real_inner_self_pos.mpr hn0]
       have hnew : cross3 n0 (cross3 (B1 - A1) n0) ≠ 0 := fun h00 => by
-        have := cross3_norm_sq n0 (cross3 (B1 - A1) n0)
+        have := zW n0 (cross3 (B1 - A1) n0)
         have h0c : inner ℝ n0 (cross3 (B1 - A1) n0) = 0 := by
-          rw [real_inner_comm]; exact inner_cross3_right _ _
+          rw [real_inner_comm]; exact zi _ _
         rw [h00, inner_zero_left, h0c] at this
         nlinarith [real_inner_self_pos.mpr hn0, real_inner_self_pos.mpr hucr]
       rcases small_perturb_move hL 1 h1 hL1 with ⟨ε, hε, hmv⟩
@@ -2312,17 +2312,17 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
       have hdist : ‖C1' - C1‖ < ε := by
         have : ‖C1' - C1‖ = ε / 2 := by
           simp only [C1', add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hr.le, r]
-          exact half_div_mul_cancel ε ‖n0‖ hn0p.ne'
+          exact zf ε ‖n0‖ hn0p.ne'
         rw [this]; exact half_lt_self hε
       have hem := hmv C1' hdist
-      have hLa := elementaryMove_right_isTriangleSet hem
+      have hLa := qQ hem
       have hcr' : cross3 n0 (cross3 (B1 - A1) (C1' - A1)) ≠ 0 := by
         rw [show C1' - A1 = (C1 - A1) + r • n0 from add_sub_right_comm C1 (r • n0) A1,
-          cross3_add_right, cross3_add_right, hcr0, zero_add,
-          cross3_smul_right, cross3_smul_right]
+          zA, zA, hcr0, zero_add,
+          qv, qv]
         exact smul_ne_zero hr.ne' hnew
       have h1' : AffineIndependent ℝ ![A1, B1, C1'] :=
-        (affIndep3_iff_cross3_ne_zero _ _ _).mpr fun k => hcr' (by rw [k, cross3_zero_right])
+        (qD _ _ _).mpr fun k => hcr' (by rw [k, cross3_zero_right])
       exact ⟨_, C1', Or.inl (.single hem), hLa, by simp, h1', by simp, hcr'⟩
   rcases hstep1 with ⟨La, C1', hiso1, hLa, hLa0, h1', hLa1, hcr01⟩
   set n1 := cross3 (B1 - A1) (C1' - A1)
@@ -2336,8 +2336,8 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
     · exact ⟨La, A2, B2, C2, combIsotopic_refl La, hLa, rfl, rfl, h2, hLa2, hdet⟩
     · have hdet0 : inner ℝ (cross3 (B2 - A2) (C2 - A2)) w = 0 := not_not.mp hdet
       have hmem : A2 + w ∈ affineSpan ℝ ({A2, B2, C2} : Set E) :=
-        (mem_affineSpan3_iff_inner h2 (A2 + w)).mpr (by simpa using hdet0)
-      rcases (mem_affineSpan3_iff_bary h2 (A2 + w)).mp hmem with ⟨a, b, c, hs, heq⟩
+        (qZ h2 (A2 + w)).mpr (by simpa using hdet0)
+      rcases (zZ h2 (A2 + w)).mp hmem with ⟨a, b, c, hs, heq⟩
       have hw_eq : w = b • (B2 - A2) + c • (C2 - A2) := by
         rw [show w = (A2 + w) - A2 from (add_sub_cancel_left A2 w).symm, heq]; exact vec_bary_sub A2 B2 C2 hs
       have hbc : c ≠ 0 ∨ b ≠ 0 := by
@@ -2352,7 +2352,7 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
             inner ℝ (cross3 (V - U) (W' - U)) w ≠ 0 := by
         intro U V W β γ hUVW hL2 hw' hγ hz
         set n2 := cross3 (V - U) (W - U)
-        have hn2 : n2 ≠ 0 := (affIndep3_iff_cross3_ne_zero U V W).mp hUVW
+        have hn2 : n2 ≠ 0 := (qD U V W).mp hUVW
         have hn2p : 0 < ‖n2‖ := norm_pos_iff.mpr hn2
         rcases small_perturb_move hLa 2 hUVW hL2 with ⟨ε, hε, hmv⟩
         set r := ε / (2 * ‖n2‖)
@@ -2361,55 +2361,55 @@ private theorem to_coordPlanes {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
         have hdist : ‖W' - W‖ < ε := by
           have : ‖W' - W‖ = ε / 2 := by
             simp only [W', add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hr.le, r]
-            exact half_div_mul_cancel ε ‖n2‖ hn2p.ne'
+            exact zf ε ‖n2‖ hn2p.ne'
           rw [this]; exact half_lt_self hε
         have hem := hmv W' hdist
-        have hLb := elementaryMove_right_isTriangleSet hem
+        have hLb := qQ hem
         have hnz : inner ℝ (cross3 (V - U) (W' - U)) w ≠ 0 := by
           rw [show W' - U = (W - U) + r • n2 from add_sub_right_comm W (r • n2) U,
-            cross3_add_right, inner_add_left, hz, zero_add, cross3_smul_right,
+            zA, inner_add_left, hz, zero_add, qv,
             inner_smul_left, conj_trivial, hw', inner_add_right, inner_smul_right,
-            inner_smul_right, inner_cross3_left, mul_zero, zero_add]
+            inner_smul_right, zV, mul_zero, zero_add]
           have hterm : inner ℝ (cross3 (V - U) n2) (W - U) = -inner ℝ n2 n2 := by
-            rw [cross3_anticomm (V - U) n2, inner_neg_left, inner_cross3_cycle]
+            rw [zG (V - U) n2, inner_neg_left, zR]
           rw [hterm]
           exact mul_ne_zero hr.ne'
             (mul_ne_zero hγ (neg_ne_zero.mpr (real_inner_self_pos.mpr hn2).ne'))
         have hUVW' : AffineIndependent ℝ ![U, V, W'] :=
-          (affIndep3_iff_cross3_ne_zero _ _ _).mpr fun k => hnz (by rw [k, inner_zero_left])
+          (qD _ _ _).mpr fun k => hnz (by rw [k, inner_zero_left])
         exact ⟨_, W', Or.inl (.single hem), hLb, by simp, by simp, hUVW', by simp, hnz⟩
       rcases hbc with hc | hb
       · rcases hone A2 B2 C2 b c h2 hLa2 hw_eq hc hdet0 with
           ⟨Lb, C2', hi, hs, e0, e1, h2', e2, hnz⟩
         exact ⟨Lb, A2, B2, C2', hi, hs, e0, e1, h2', e2, hnz⟩
-      · rcases hone A2 C2 B2 c b (affIndep3_perm h2).1
-          (hLa2.trans ((outline_perm A2 B2 C2).1).symm) (by rw [hw_eq, add_comm]) hb
-          (by rw [cross3_anticomm, inner_neg_left, hdet0, neg_zero]) with
+      · rcases hone A2 C2 B2 c b (qF h2).1
+          (hLa2.trans ((qJ A2 B2 C2).1).symm) (by rw [hw_eq, add_comm]) hb
+          (by rw [zG, inner_neg_left, hdet0, neg_zero]) with
           ⟨Lb, B2', hi, hs, e0, e1, h2', e2, hnz⟩
         exact ⟨Lb, A2, C2, B2', hi, hs, e0, e1, h2', e2, hnz⟩
   rcases hstep2 with ⟨Lb, A2', B2', C2', hiso2, hLb, hLb0, hLb1, h2', hLb2, hdet2⟩
   set n2 := cross3 (B2' - A2') (C2' - A2')
   have hdet : inner ℝ (cross3 n1 n2) n0 ≠ 0 := by
-    rwa [← inner_cross3_cycle n0 n1 n2, real_inner_comm]
+    rwa [← zR n0 n1 n2, real_inner_comm]
   let Φ := mkBasisAffineEquiv n1 n2 n0 A1 A2' A0 hdet
   refine ⟨Φ, fun i => Φ '' Lb i,
-    affineEquiv_combIsotopic Φ (combIsotopic_trans hiso1 hiso2),
-    affineEquiv_isTriangleSet Φ hLb, ?_, ?_, ?_⟩
+    qs Φ (qO hiso1 hiso2),
+    qb Φ hLb, ?_, ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩; rw [hLb0, hLa0, hL0] at hp
-    simp only [Φ, mkBasisAffineEquiv_apply, Matrix.cons_val]
-    exact (mem_affineSpan3_iff_inner h0 p).mp
+    simp only [Φ, zN, Matrix.cons_val]
+    exact (qZ h0 p).mp
       (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex
-        (outline_subset_convexHull A0 B0 C0 hp))
+        (qN A0 B0 C0 hp))
   · rintro _ ⟨p, hp, rfl⟩; rw [hLb1, hLa1] at hp
-    simp only [Φ, mkBasisAffineEquiv_apply, Matrix.cons_val_zero]
-    exact (mem_affineSpan3_iff_inner h1' p).mp
+    simp only [Φ, zN, Matrix.cons_val_zero]
+    exact (qZ h1' p).mp
       (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex
-        (outline_subset_convexHull A1 B1 C1' hp))
+        (qN A1 B1 C1' hp))
   · rintro _ ⟨p, hp, rfl⟩; rw [hLb2] at hp
-    simp only [Φ, mkBasisAffineEquiv_apply, Matrix.cons_val_one]
-    exact (mem_affineSpan3_iff_inner h2' p).mp
+    simp only [Φ, zN, Matrix.cons_val_one]
+    exact (qZ h2' p).mp
       (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex
-        (outline_subset_convexHull A2' B2' C2' hp))
+        (qN A2' B2' C2' hp))
 
 private theorem exists_pos_lt_avoid4 (bound r1 r2 r3 r4 : ℝ) (hb : 0 < bound) :
     ∃ t : ℝ, 0 < t ∧ t < bound ∧ t ≠ r1 ∧ t ≠ r2 ∧ t ≠ r3 ∧ t ≠ r4 := by
@@ -2436,18 +2436,18 @@ private theorem perturb_z_avoid {A B C : E} {K : Set E}
     ∃ A' B' C' : E,
       AffineIndependent ℝ ![A, B, C'] ∧ AffineIndependent ℝ ![C', A, B'] ∧
       AffineIndependent ℝ ![B', C', A'] ∧
-      OffAxes0 (outline A' B' C') ∧
+      zB (outline A' B' C') ∧
       A' 2 = 0 ∧ B' 2 = 0 ∧ C' 2 = 0 ∧
       A' 0 ≠ 0 ∧ B' 0 ≠ 0 ∧ C' 0 ≠ 0 ∧
       A' 1 ≠ 0 ∧ B' 1 ≠ 0 ∧ C' 1 ≠ 0 ∧
       Disjoint (outline A' B' C') K ∧
-      Disjoint (triSweep A B C C') K ∧
-      Disjoint (triSweep C' A B B') K ∧
-      Disjoint (triSweep B' C' A A') K := by
+      Disjoint (qx A B C C') K ∧
+      Disjoint (qx C' A B B') K ∧
+      Disjoint (qx B' C' A A') K := by
   have hone : ∀ (U V W : E), AffineIndependent ℝ ![U, V, W] →
       U 2 = 0 → V 2 = 0 → W 2 = 0 → Disjoint (outline U V W) K →
       ∃ W' : E, AffineIndependent ℝ ![U, V, W'] ∧
-        Disjoint (triSweep U V W W') K ∧ Disjoint (outline U V W') K ∧
+        Disjoint (qx U V W W') K ∧ Disjoint (outline U V W') K ∧
         W' 2 = 0 ∧ W' 0 ≠ 0 ∧ W' 1 ≠ 0 ∧
         (U 0 ≠ 0 → (0 : E) ∉ segment ℝ U W') ∧
         (V 0 ≠ 0 → (0 : E) ∉ segment ℝ V W') := by
@@ -2495,13 +2495,13 @@ private theorem perturb_z_avoid {A B C : E} {K : Set E}
       fun hU => hnot0 U hU (hsl U V hU rfl) hn3,
       fun hV => hnot0 V hV (hsl V U hV (by dsimp only [m]; ring)) hn4⟩
   rcases hone A B C hABC hAz hBz hCz hKd with ⟨C', h1, d1, hd1, hC'z, hC'0, hC'1, _, _⟩
-  rcases hone C' A B (affIndep3_perm h1).2.2.2.1 hC'z hAz hBz
-    ((outline_perm A B C').2.2.2.1 ▸ hd1) with ⟨B', h2, d2, hd2, hB'z, hB'0, hB'1, hnCB, _⟩
-  rcases hone B' C' A (affIndep3_perm h2).2.2.2.1 hB'z hC'z hAz
-    ((outline_perm C' A B').2.2.2.1 ▸ hd2) with ⟨A', h3, d3, hd3, hA'z, hA'0, hA'1, hnBA, hnCA⟩
-  have heq : outline B' C' A' = outline A' B' C' := (outline_perm A' B' C').2.2.1
+  rcases hone C' A B (qF h1).2.2.2.1 hC'z hAz hBz
+    ((qJ A B C').2.2.2.1 ▸ hd1) with ⟨B', h2, d2, hd2, hB'z, hB'0, hB'1, hnCB, _⟩
+  rcases hone B' C' A (qF h2).2.2.2.1 hB'z hC'z hAz
+    ((qJ C' A B').2.2.2.1 ▸ hd2) with ⟨A', h3, d3, hd3, hA'z, hA'0, hA'1, hnBA, hnCA⟩
+  have heq : outline B' C' A' = outline A' B' C' := (qJ A' B' C').2.2.1
   refine ⟨A', B', C', h1, h2, h3,
-    ⟨A', B', C', (affIndep3_perm h3).2.2.2.1, rfl, hA'z, hB'z, hC'z,
+    ⟨A', B', C', (qF h3).2.2.2.1, rfl, hA'z, hB'z, hC'z,
       hA'0, hB'0, hC'0, hA'1, hB'1, hC'1, ?_⟩,
     hA'z, hB'z, hC'z, hA'0, hB'0, hC'0, hA'1, hB'1, hC'1, heq ▸ hd3, d1, d2, d3⟩
   rw [← heq]; rintro ((h | h) | h)
@@ -2509,86 +2509,86 @@ private theorem perturb_z_avoid {A B C : E} {K : Set E}
   · exact hnCA hC'0 h
   · rw [segment_symm ℝ A' B'] at h; exact hnBA hB'0 h
 
-private theorem perturb_offAxes0 {L : Fin 3 → Set E} (hL : CoordPlanes L) :
-    ∃ L' : Fin 3 → Set E, CombIsotopic L L' ∧ CoordPlanes L' ∧ OffAxes0 (L' 0) ∧
+private theorem perturb_offAxes0 {L : Fin 3 → Set E} (hL : qg L) :
+    ∃ L' : Fin 3 → Set E, CombIsotopic L L' ∧ qg L' ∧ zB (L' 0) ∧
       L' 1 = L 1 ∧ L' 2 = L 2 := by
   rcases hL.1.1 0 with ⟨A, B, C, hABC, hL0⟩
   have hKc : IsCompact (L 1 ∪ L 2) :=
-    (isCompact_of_isTriangle (hL.1.1 1)).union (isCompact_of_isTriangle (hL.1.1 2))
+    (zc (hL.1.1 1)).union (zc (hL.1.1 2))
   have hKd : Disjoint (outline A B C) (L 1 ∪ L 2) := hL0 ▸
     (hL.1.2 0 1 (fun k => by cases k)).union_right (hL.1.2 0 2 (fun k => by cases k))
   rcases perturb_z_avoid hABC
-    (hL.2.1 A (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert _ _)))
-    (hL.2.1 B (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _))))
-    (hL.2.1 C (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))) hKc hKd
+    (hL.2.1 A (hL0 ▸ qH A B C (Set.mem_insert _ _)))
+    (hL.2.1 B (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _))))
+    (hL.2.1 C (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))) hKc hKd
     with ⟨A', B', C', h1, h2, h3, ho, hA'z, hB'z, hC'z, _, _, _, _, _, _, _, d1, d2, d3⟩
   have hstep : ∀ {M : Fin 3 → Set E} {U V W W' : E}, IsTriangleSet M → M 1 = L 1 → M 2 = L 2 →
       AffineIndependent ℝ ![U, V, W] → M 0 = outline U V W → AffineIndependent ℝ ![U, V, W'] →
-      Disjoint (triSweep U V W W') (L 1 ∪ L 2) →
+      Disjoint (qx U V W W') (L 1 ∪ L 2) →
       ElementaryMove M (Function.update M 0 (outline U V W')) := by
     intro M U V W W' hM e1 e2 hU hM0 hU' hd
-    refine ⟨hM, 0, U, V, W, W', hU, hM0, (not_mem_line_iff_affIndep3 (affIndep3_ne hU).1).mpr hU',
+    refine ⟨hM, 0, U, V, W, W', hU, hM0, (qU (qm hU).1).mpr hU',
       fun i hi => ?_, rfl⟩
-    rcases fin3_cases i with rfl | rfl | rfl
+    rcases qV i with rfl | rfl | rfl
     · exact (hi rfl).elim
     · exact e1.symm ▸ hd.mono_right Set.subset_union_left
     · exact e2.symm ▸ hd.mono_right Set.subset_union_right
   have em1 := hstep hL.1 rfl rfl hABC hL0 h1 d1
-  have em2 := hstep (elementaryMove_right_isTriangleSet em1) rfl rfl (affIndep3_perm h1).2.2.2.1
-    ((outline_perm A B C').2.2.2.1).symm h2 d2
-  have em3 := hstep (elementaryMove_right_isTriangleSet em2) rfl rfl (affIndep3_perm h2).2.2.2.1
-    ((outline_perm C' A B').2.2.2.1).symm h3 d3
-  have hM3 := elementaryMove_right_isTriangleSet em3
-  have heq : outline B' C' A' = outline A' B' C' := (outline_perm A' B' C').2.2.1
+  have em2 := hstep (qQ em1) rfl rfl (qF h1).2.2.2.1
+    ((qJ A B C').2.2.2.1).symm h2 d2
+  have em3 := hstep (qQ em2) rfl rfl (qF h2).2.2.2.1
+    ((qJ C' A B').2.2.2.1).symm h3 d3
+  have hM3 := qQ em3
+  have heq : outline B' C' A' = outline A' B' C' := (qJ A' B' C').2.2.1
   have hup : Function.update (Function.update (Function.update L 0 (outline A B C'))
       0 (outline C' A B')) 0 (outline B' C' A') = Function.update L 0 (outline A' B' C') := by
     simp only [Function.update_idem, heq]
   refine ⟨Function.update L 0 (outline A' B' C'),
-    hup ▸ combIsotopic_trans (combIsotopic_trans (Or.inl (.single em1))
+    hup ▸ qO (qO (Or.inl (.single em1))
       (Or.inl (.single em2))) (Or.inl (.single em3)),
     ⟨hup ▸ hM3, fun p hp => ?_, hL.2.2.1, hL.2.2.2⟩, by simpa using ho, rfl, rfl⟩
   simp only [Function.update_self] at hp
-  exact coord_convexHull_zero (S := {A', B', C'})
+  exact qI (S := {A', B', C'})
     (by rintro q (rfl | rfl | rfl); exacts [hA'z, hB'z, hC'z])
-    p (outline_subset_convexHull A' B' C' hp)
+    p (qN A' B' C' hp)
 
 private theorem to_coordGenPos {L : Fin 3 → Set E} (hL : IsTriangleSet L) :
     ∃ (Φ : E ≃ᵃ[ℝ] E) (L' : Fin 3 → Set E),
-      CombIsotopic (fun i => Φ '' L i) L' ∧ CoordGenPos L' := by
+      CombIsotopic (fun i => Φ '' L i) L' ∧ qo L' := by
   rcases to_coordPlanes hL with ⟨Φ, L0, hi0, hcp0⟩
   rcases perturb_offAxes0 hcp0 with ⟨L1, hi1, hcp1, ho0, _, _⟩
-  rcases perturb_offAxes0 (cycTriple_coordPlanes hcp1) with ⟨M2, hi2, hcp2, ho1, _, e22⟩
-  rcases perturb_offAxes0 (cycTriple_coordPlanes hcp2) with ⟨M3, hi3, hcp3, ho2, e31, e32⟩
-  have heq : cycTriple M3 = uncycTriple (uncycTriple M3) := by
-    rw [← cycTriple_three (uncycTriple (uncycTriple M3)), cyc_uncycTriple, cyc_uncycTriple]
-  refine ⟨Φ, cycTriple M3, ?_, cycTriple_coordPlanes hcp3, ?_, ?_, ?_⟩
+  rcases perturb_offAxes0 (qn hcp1) with ⟨M2, hi2, hcp2, ho1, _, e22⟩
+  rcases perturb_offAxes0 (qn hcp2) with ⟨M3, hi3, hcp3, ho2, e31, e32⟩
+  have heq : qB M3 = qf (qf M3) := by
+    rw [← zP (qf (qf M3)), zo, zo]
+  refine ⟨Φ, qB M3, ?_, qn hcp3, ?_, ?_, ?_⟩
   · rw [heq]
-    have h2 : CombIsotopic L1 (uncycTriple M2) := by
-      rw [← uncyc_cycTriple L1]; exact uncycTriple_combIsotopic hi2
-    have h3 : CombIsotopic M2 (uncycTriple M3) := by
-      rw [← uncyc_cycTriple M2]; exact uncycTriple_combIsotopic hi3
-    exact combIsotopic_trans (combIsotopic_trans hi0 hi1)
-      (combIsotopic_trans h2 (uncycTriple_combIsotopic h3))
-  · have e : cycTriple M3 0 = L1 0 := by
-      change cycEquiv '' M3 1 = L1 0; rw [e31]
-      change cycEquiv '' (cycEquiv '' M2 2) = L1 0; rw [e22]
-      exact congrFun (cycTriple_three L1) 0
+    have h2 : CombIsotopic L1 (qf M2) := by
+      rw [← zn L1]; exact qi hi2
+    have h3 : CombIsotopic M2 (qf M3) := by
+      rw [← zn M2]; exact qi hi3
+    exact qO (qO hi0 hi1)
+      (qO h2 (qi h3))
+  · have e : qB M3 0 = L1 0 := by
+      change qA '' M3 1 = L1 0; rw [e31]
+      change qA '' (qA '' M2 2) = L1 0; rw [e22]
+      exact congrFun (zP L1) 0
     rwa [e]
-  · have e : cycTriple (cycTriple M3) 0 = M2 0 := by
-      change cycEquiv '' (cycEquiv '' M3 2) = M2 0; rw [e32]
-      exact congrFun (cycTriple_three M2) 0
+  · have e : qB (qB M3) 0 = M2 0 := by
+      change qA '' (qA '' M3 2) = M2 0; rw [e32]
+      exact congrFun (zP M2) 0
     rwa [e]
-  · rwa [cycTriple_three]
+  · rwa [zP]
 
-private def AxisInterval (S : Set E) (c d : ℝ) : Prop :=
+private def qM (S : Set E) (c d : ℝ) : Prop :=
   c < d ∧ {y : ℝ | !₂[0, y, 0] ∈ convexHull ℝ S} = Set.Icc c d ∧
     {y : ℝ | !₂[0, y, 0] ∈ S} = {c, d}
 
-private def AxisNest (S0 S1 : Set E) : Prop :=
+private def qk (S0 S1 : Set E) : Prop :=
   ∃ c0 d0 a1 b1 : ℝ, a1 < c0 ∧ c0 < d0 ∧ d0 < b1 ∧
-    AxisInterval S0 c0 d0 ∧ AxisInterval S1 a1 b1
+    qM S0 c0 d0 ∧ qM S1 a1 b1
 
-private theorem axisNest_asymm {S0 S1 : Set E} (h1 : AxisNest S0 S1) (h2 : AxisNest S1 S0) :
+private theorem axisNest_asymm {S0 S1 : Set E} (h1 : qk S0 S1) (h2 : qk S1 S0) :
     False := by
   rcases h1 with ⟨c0, d0, a1, b1, hlt1, hcd0, hlt2, hi0, hi1⟩
   rcases h2 with ⟨a1', b1', c0', d0', k1, hab1', k2, hi1', hi0'⟩
@@ -2600,88 +2600,88 @@ private theorem axisNest_asymm {S0 S1 : Set E} (h1 : AxisNest S0 S1) (h2 : AxisN
       ((Set.ext_iff.mp hi1.2.1 a1).mpr ⟨le_rfl, (hlt1.trans (hcd0.trans hlt2)).le⟩)))).1
   linarith
 
-private theorem axisNest_disjoint {S0 S1 : Set E} (h0z : ∀ p ∈ S0, p 2 = 0)
-    (h1x : ∀ p ∈ S1, p 0 = 0) (hn : AxisNest S0 S1) :
+private theorem zK {S0 S1 : Set E} (h0z : ∀ p ∈ S0, p 2 = 0)
+    (h1x : ∀ p ∈ S1, p 0 = 0) (hn : qk S0 S1) :
     Disjoint (convexHull ℝ S0) S1 := by
   rcases hn with ⟨c0, d0, a1, b1, h1, _, h2, hi0, hi1⟩
   refine Set.disjoint_left.mpr fun p hp0 hp1 => ?_
-  have hp : p = !₂[0, p 1, 0] := vec3_ext (h1x p hp1) rfl (coord_convexHull_zero h0z p hp0)
+  have hp : p = !₂[0, p 1, 0] := qC (h1x p hp1) rfl (qI h0z p hp0)
   have hm0 : p 1 ∈ Set.Icc c0 d0 := (Set.ext_iff.mp hi0.2.1 (p 1)).mp (hp ▸ hp0)
   have hm1 : p 1 ∈ ({a1, b1} : Set ℝ) := (Set.ext_iff.mp hi1.2.2 (p 1)).mp (hp ▸ hp1)
   rw [Set.mem_Icc] at hm0; rcases hm1 with rfl | rfl <;> linarith
 
-private theorem axisNest_disjoint_rev {S0 S1 : Set E} (h0z : ∀ p ∈ S0, p 2 = 0)
-    (h1x : ∀ p ∈ S1, p 0 = 0) (hn : AxisNest S1 S0) :
+private theorem zL {S0 S1 : Set E} (h0z : ∀ p ∈ S0, p 2 = 0)
+    (h1x : ∀ p ∈ S1, p 0 = 0) (hn : qk S1 S0) :
     Disjoint (convexHull ℝ S1) S0 := by
   rcases hn with ⟨a1, b1, c0, d0, h1, _, h2, hi1, hi0⟩
   refine Set.disjoint_left.mpr fun p hp1 hp0 => ?_
-  have hp : p = !₂[0, p 1, 0] := vec3_ext (coord_convexHull_zero h1x p hp1) rfl (h0z p hp0)
+  have hp : p = !₂[0, p 1, 0] := qC (qI h1x p hp1) rfl (h0z p hp0)
   have hm1 : p 1 ∈ Set.Icc a1 b1 := (Set.ext_iff.mp hi1.2.1 (p 1)).mp (hp ▸ hp1)
   have hm0 : p 1 ∈ ({c0, d0} : Set ℝ) := (Set.ext_iff.mp hi0.2.2 (p 1)).mp (hp ▸ hp0)
   rw [Set.mem_Icc] at hm1; rcases hm0 with rfl | rfl <;> linarith
 
-private theorem axisInterval_x_of_cyc2 {S : Set E} {a b : ℝ}
-    (h : AxisInterval (cycEquiv '' (cycEquiv '' S)) a b) :
+private theorem qw {S : Set E} {a b : ℝ}
+    (h : qM (qA '' (qA '' S)) a b) :
     {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ S} = Set.Icc a b ∧
       {x : ℝ | !₂[x, 0, 0] ∈ S} = {a, b} := by
-  let Ψ : E ≃ᵃ[ℝ] E := cycEquiv.trans cycEquiv
-  have himg : cycEquiv '' (cycEquiv '' S) = Ψ '' S := by refine Set.ext fun p => ?_; simp [Ψ]
-  have hpt : ∀ x : ℝ, Ψ !₂[x, 0, 0] = !₂[0, x, 0] := fun _ => vec3_ext rfl rfl rfl
+  let Ψ : E ≃ᵃ[ℝ] E := qA.trans qA
+  have himg : qA '' (qA '' S) = Ψ '' S := by refine Set.ext fun p => ?_; simp [Ψ]
+  have hpt : ∀ x : ℝ, Ψ !₂[x, 0, 0] = !₂[0, x, 0] := fun _ => qC rfl rfl rfl
   refine ⟨?_, ?_⟩
   · rw [← h.2.1]; refine Set.ext fun x => ?_
-    change !₂[x, 0, 0] ∈ convexHull ℝ S ↔ !₂[0, x, 0] ∈ convexHull ℝ (cycEquiv '' (cycEquiv '' S))
-    rw [himg, ← affineEquiv_convexHull, ← hpt x, Ψ.injective.mem_set_image]
+    change !₂[x, 0, 0] ∈ convexHull ℝ S ↔ !₂[0, x, 0] ∈ convexHull ℝ (qA '' (qA '' S))
+    rw [himg, ← qG, ← hpt x, Ψ.injective.mem_set_image]
   · rw [← h.2.2]; refine Set.ext fun x => ?_
-    change !₂[x, 0, 0] ∈ S ↔ !₂[0, x, 0] ∈ cycEquiv '' (cycEquiv '' S)
+    change !₂[x, 0, 0] ∈ S ↔ !₂[0, x, 0] ∈ qA '' (qA '' S)
     rw [himg, ← hpt x, Ψ.injective.mem_set_image]
 
 private theorem axisNest_rev_to_swap {L : Fin 3 → Set E}
-    (h0 : AxisNest (L 1) (L 0))
-    (h1 : AxisNest (cycTriple L 1) (cycTriple L 0))
-    (h2 : AxisNest (cycTriple (cycTriple L) 1) (cycTriple (cycTriple L) 0)) :
-    AxisNest (swapTriple L 0) (swapTriple L 1) ∧
-      AxisNest (cycTriple (swapTriple L) 0) (cycTriple (swapTriple L) 1) ∧
-      AxisNest (cycTriple (cycTriple (swapTriple L)) 0)
-        (cycTriple (cycTriple (swapTriple L)) 1) := by
-  have hsw : ∀ {S : Set E} {u v : ℝ}, AxisInterval (cycEquiv '' (cycEquiv '' S)) u v →
-      AxisInterval (swapXYEquiv '' S) u v := by
+    (h0 : qk (L 1) (L 0))
+    (h1 : qk (qB L 1) (qB L 0))
+    (h2 : qk (qB (qB L) 1) (qB (qB L) 0)) :
+    qk (zX L 0) (zX L 1) ∧
+      qk (qB (zX L) 0) (qB (zX L) 1) ∧
+      qk (qB (qB (zX L)) 0)
+        (qB (qB (zX L)) 1) := by
+  have hsw : ∀ {S : Set E} {u v : ℝ}, qM (qA '' (qA '' S)) u v →
+      qM (qT '' S) u v := by
     intro S u v hi
-    obtain ⟨hch, hout⟩ := axisInterval_x_of_cyc2 hi
-    have hpt : ∀ x : ℝ, swapXYEquiv !₂[x, 0, 0] = !₂[0, x, 0] := fun _ => vec3_ext rfl rfl rfl
+    obtain ⟨hch, hout⟩ := qw hi
+    have hpt : ∀ x : ℝ, qT !₂[x, 0, 0] = !₂[0, x, 0] := fun _ => qC rfl rfl rfl
     refine ⟨hi.1, ?_, ?_⟩
     · rw [← hch]; refine Set.ext fun x => ?_
-      change !₂[0, x, 0] ∈ convexHull ℝ (swapXYEquiv '' S) ↔ !₂[x, 0, 0] ∈ convexHull ℝ S
-      rw [← affineEquiv_convexHull, ← hpt x, swapXYEquiv.injective.mem_set_image]
+      change !₂[0, x, 0] ∈ convexHull ℝ (qT '' S) ↔ !₂[x, 0, 0] ∈ convexHull ℝ S
+      rw [← qG, ← hpt x, qT.injective.mem_set_image]
     · rw [← hout]; refine Set.ext fun x => ?_
-      change !₂[0, x, 0] ∈ swapXYEquiv '' S ↔ !₂[x, 0, 0] ∈ S
-      rw [← hpt x, swapXYEquiv.injective.mem_set_image]
-  have hcs : ∀ {S : Set E} {u v : ℝ}, AxisInterval (cycEquiv '' S) u v →
-      AxisInterval (cycEquiv '' (swapXYEquiv '' S)) u v := by
+      change !₂[0, x, 0] ∈ qT '' S ↔ !₂[x, 0, 0] ∈ S
+      rw [← hpt x, qT.injective.mem_set_image]
+  have hcs : ∀ {S : Set E} {u v : ℝ}, qM (qA '' S) u v →
+      qM (qA '' (qT '' S)) u v := by
     intro S u v hi
-    let Ψ : E ≃ᵃ[ℝ] E := cycEquiv.symm.trans (swapXYEquiv.trans cycEquiv)
-    have himg : cycEquiv '' (swapXYEquiv '' S) = Ψ '' (cycEquiv '' S) := by refine Set.ext fun p => ?_; simp [Ψ]
-    have hpt : ∀ y : ℝ, Ψ !₂[0, y, 0] = !₂[0, y, 0] := fun _ => vec3_ext rfl rfl rfl
+    let Ψ : E ≃ᵃ[ℝ] E := qA.symm.trans (qT.trans qA)
+    have himg : qA '' (qT '' S) = Ψ '' (qA '' S) := by refine Set.ext fun p => ?_; simp [Ψ]
+    have hpt : ∀ y : ℝ, Ψ !₂[0, y, 0] = !₂[0, y, 0] := fun _ => qC rfl rfl rfl
     refine ⟨hi.1, ?_, ?_⟩
     · rw [← hi.2.1]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ convexHull ℝ (cycEquiv '' (swapXYEquiv '' S)) ↔
-        !₂[0, y, 0] ∈ convexHull ℝ (cycEquiv '' S)
-      rw [himg, ← affineEquiv_convexHull, ← hpt y, Ψ.injective.mem_set_image, hpt]
+      change !₂[0, y, 0] ∈ convexHull ℝ (qA '' (qT '' S)) ↔
+        !₂[0, y, 0] ∈ convexHull ℝ (qA '' S)
+      rw [himg, ← qG, ← hpt y, Ψ.injective.mem_set_image, hpt]
     · rw [← hi.2.2]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ cycEquiv '' (swapXYEquiv '' S) ↔ !₂[0, y, 0] ∈ cycEquiv '' S
+      change !₂[0, y, 0] ∈ qA '' (qT '' S) ↔ !₂[0, y, 0] ∈ qA '' S
       rw [himg, ← hpt y, Ψ.injective.mem_set_image, hpt]
-  have hc2s : ∀ {S : Set E} {u v : ℝ}, AxisInterval S u v →
-      AxisInterval (cycEquiv '' (cycEquiv '' (swapXYEquiv '' S))) u v := by
+  have hc2s : ∀ {S : Set E} {u v : ℝ}, qM S u v →
+      qM (qA '' (qA '' (qT '' S))) u v := by
     intro S u v hi
-    let Ψ : E ≃ᵃ[ℝ] E := swapXYEquiv.trans (cycEquiv.trans cycEquiv)
-    have himg : cycEquiv '' (cycEquiv '' (swapXYEquiv '' S)) = Ψ '' S := by refine Set.ext fun p => ?_; simp [Ψ]
-    have hpt : ∀ y : ℝ, Ψ !₂[0, y, 0] = !₂[0, y, 0] := fun _ => vec3_ext rfl rfl rfl
+    let Ψ : E ≃ᵃ[ℝ] E := qT.trans (qA.trans qA)
+    have himg : qA '' (qA '' (qT '' S)) = Ψ '' S := by refine Set.ext fun p => ?_; simp [Ψ]
+    have hpt : ∀ y : ℝ, Ψ !₂[0, y, 0] = !₂[0, y, 0] := fun _ => qC rfl rfl rfl
     refine ⟨hi.1, ?_, ?_⟩
     · rw [← hi.2.1]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ convexHull ℝ (cycEquiv '' (cycEquiv '' (swapXYEquiv '' S))) ↔
+      change !₂[0, y, 0] ∈ convexHull ℝ (qA '' (qA '' (qT '' S))) ↔
         !₂[0, y, 0] ∈ convexHull ℝ S
-      rw [himg, ← affineEquiv_convexHull, ← hpt y, Ψ.injective.mem_set_image, hpt]
+      rw [himg, ← qG, ← hpt y, Ψ.injective.mem_set_image, hpt]
     · rw [← hi.2.2]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ cycEquiv '' (cycEquiv '' (swapXYEquiv '' S)) ↔ !₂[0, y, 0] ∈ S
+      change !₂[0, y, 0] ∈ qA '' (qA '' (qT '' S)) ↔ !₂[0, y, 0] ∈ S
       rw [himg, ← hpt y, Ψ.injective.mem_set_image, hpt]
   refine ⟨?_, ?_, ?_⟩
   · rcases h2 with ⟨a0, b0, c2, d2, k1, k2, k3, hi0, hi2⟩
@@ -2691,63 +2691,63 @@ private theorem axisNest_rev_to_swap {L : Fin 3 → Set E}
   · rcases h0 with ⟨a1, b1, c0, d0, k1, k2, k3, hi1, hi0⟩
     exact ⟨a1, b1, c0, d0, k1, k2, k3, hc2s hi1, hc2s hi0⟩
 
-private theorem offAxes0_axisInterval {S : Set E} (h : OffAxes0 S) :
-    (∀ p ∈ convexHull ℝ S, p 0 ≠ 0) ∨ ∃ c d : ℝ, AxisInterval S c d := by
+private theorem offAxes0_axisInterval {S : Set E} (h : zB S) :
+    (∀ p ∈ convexHull ℝ S, p 0 ≠ 0) ∨ ∃ c d : ℝ, qM S c d := by
   rcases h with ⟨A, B, C, hABC, rfl, hAz, hBz, hCz, hAx, hBx, hCx, _, _, _, _⟩
   have hcr : (cross3 (B - A) (C - A)) 2 ≠ 0 := fun h0 =>
-    (affIndep3_iff_cross3_ne_zero A B C).mp hABC
-      (vec3_ext (by simp [cross3, hAz, hBz, hCz]) (by simp [cross3, hAz, hBz, hCz]) h0)
+    (qD A B C).mp hABC
+      (qC (by simp [cross3, hAz, hBz, hCz]) (by simp [cross3, hAz, hBz, hCz]) h0)
   rcases lt_or_gt_of_ne hcr with hneg | hpos
-  · have hpos' : 0 < (cross3 (C - A) (B - A)) 2 := by rw [cross3_anticomm]; simp [hneg]
+  · have hpos' : 0 < (cross3 (C - A) (B - A)) 2 := by rw [zG]; simp [hneg]
     have hset : ({A, C, B} : Set E) = {A, B, C} := by rw [Set.pair_comm C B]
     rcases axis_interval_coord hAz hCz hBz hAx hCx hBx hpos'
       with hno | ⟨c, d, hcd, h1, h2⟩
-    · exact Or.inl fun p hp => hno p (by rwa [convexHull_outline, ← hset] at hp)
-    · exact Or.inr ⟨c, d, hcd, by rwa [convexHull_outline, ← hset],
-        by rwa [← (outline_perm A B C).1]⟩
+    · exact Or.inl fun p hp => hno p (by rwa [qY, ← hset] at hp)
+    · exact Or.inr ⟨c, d, hcd, by rwa [qY, ← hset],
+        by rwa [← (qJ A B C).1]⟩
   · rcases axis_interval_coord hAz hBz hCz hAx hBx hCx hpos
       with hno | ⟨c, d, hcd, h1, h2⟩
-    · exact Or.inl fun p hp => hno p (by rwa [convexHull_outline] at hp)
-    · exact Or.inr ⟨c, d, hcd, by rwa [convexHull_outline], h2⟩
+    · exact Or.inl fun p hp => hno p (by rwa [qY] at hp)
+    · exact Or.inr ⟨c, d, hcd, by rwa [qY], h2⟩
 
-private theorem offAxes1_axisInterval {S : Set E} (h : OffAxes0 (cycEquiv '' S)) :
-    (∀ p ∈ convexHull ℝ S, p 2 ≠ 0) ∨ ∃ a b : ℝ, AxisInterval S a b := by
-  have hrot : OffAxes0 (rotXZEquiv '' S) := by
+private theorem offAxes1_axisInterval {S : Set E} (h : zB (qA '' S)) :
+    (∀ p ∈ convexHull ℝ S, p 2 ≠ 0) ∨ ∃ a b : ℝ, qM S a b := by
+  have hrot : zB (qR '' S) := by
     rcases h with ⟨A, B, C, hABC, heq, hAz, hBz, hCz, hAx, hBx, hCx, hAy, hBy, hCy, hn0⟩
-    let Ψ : E ≃ᵃ[ℝ] E := cycEquiv.symm.trans rotXZEquiv
-    have hΨS : rotXZEquiv '' S = Ψ '' (cycEquiv '' S) := by refine Set.ext fun p => ?_; simp [Ψ]
+    let Ψ : E ≃ᵃ[ℝ] E := qA.symm.trans qR
+    have hΨS : qR '' S = Ψ '' (qA '' S) := by refine Set.ext fun p => ?_; simp [Ψ]
     rw [hΨS, heq]
-    refine ⟨Ψ A, Ψ B, Ψ C, affineEquiv_affIndep3 Ψ hABC, affineEquiv_outline Ψ A B C,
+    refine ⟨Ψ A, Ψ B, Ψ C, qP Ψ hABC, qL Ψ A B C,
       hAz, hBz, hCz, hAy, hBy, hCy, hAx, hBx, hCx, ?_⟩
     rintro ⟨p, hp, hp0⟩
-    have hz : Ψ 0 = 0 := vec3_ext rfl rfl rfl
+    have hz : Ψ 0 = 0 := qC rfl rfl rfl
     have hpz : p = 0 := Ψ.injective (hp0.trans hz.symm)
     rw [heq] at hn0; exact hn0 (hpz ▸ hp)
-  have hfix : ∀ y : ℝ, rotXZEquiv !₂[0, y, 0] = !₂[0, y, 0] := fun _ => vec3_ext rfl rfl rfl
+  have hfix : ∀ y : ℝ, qR !₂[0, y, 0] = !₂[0, y, 0] := fun _ => qC rfl rfl rfl
   rcases offAxes0_axisInterval hrot with hno | ⟨a, b, hab, h1, h2⟩
   · exact Or.inl fun p hp =>
-      hno (rotXZEquiv p) (by rw [← affineEquiv_convexHull]; exact ⟨p, hp, rfl⟩)
+      hno (qR p) (by rw [← qG]; exact ⟨p, hp, rfl⟩)
   · refine Or.inr ⟨a, b, hab, ?_, ?_⟩
     · rw [← h1]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ convexHull ℝ S ↔ !₂[0, y, 0] ∈ convexHull ℝ (rotXZEquiv '' S)
-      rw [← affineEquiv_convexHull, ← hfix y, rotXZEquiv.injective.mem_set_image, hfix]
+      change !₂[0, y, 0] ∈ convexHull ℝ S ↔ !₂[0, y, 0] ∈ convexHull ℝ (qR '' S)
+      rw [← qG, ← hfix y, qR.injective.mem_set_image, hfix]
     · rw [← h2]; refine Set.ext fun y => ?_
-      change !₂[0, y, 0] ∈ S ↔ !₂[0, y, 0] ∈ rotXZEquiv '' S
-      rw [← hfix y, rotXZEquiv.injective.mem_set_image, hfix]
+      change !₂[0, y, 0] ∈ S ↔ !₂[0, y, 0] ∈ qR '' S
+      rw [← hfix y, qR.injective.mem_set_image, hfix]
 
 private theorem axis_pair_cases_ord {S0 S1 : Set E} (h1 : IsTriangle S1)
     (hdisj : Disjoint S0 S1) (h0z : ∀ p ∈ S0, p 2 = 0) (h1x : ∀ p ∈ S1, p 0 = 0)
-    (ho0 : OffAxes0 S0) (ho1 : OffAxes0 (cycEquiv '' S1))
+    (ho0 : zB S0) (ho1 : zB (qA '' S1))
     (hunl : ¬ IsLinkedOrd S0 S1) :
     (Disjoint (convexHull ℝ S0) S1 ∧ Disjoint (convexHull ℝ S1) S0) ∨
-    AxisNest S0 S1 ∨ AxisNest S1 S0 := by
+    qk S0 S1 ∨ qk S1 S0 := by
   rcases offAxes0_axisInterval ho0 with hno0 | ⟨c0, d0, hi0⟩
   · exact Or.inl ⟨Set.disjoint_left.mpr fun p hp0 hp1 => hno0 p hp0 (h1x p hp1),
       Set.disjoint_left.mpr fun p hp1 hp0 =>
-        hno0 p (subset_convexHull ℝ _ hp0) (coord_convexHull_zero h1x p hp1)⟩
+        hno0 p (subset_convexHull ℝ _ hp0) (qI h1x p hp1)⟩
   · rcases offAxes1_axisInterval ho1 with hno1 | ⟨a1, b1, hi1⟩
     · exact Or.inl ⟨Set.disjoint_left.mpr fun p hp0 hp1 =>
-          hno1 p (subset_convexHull ℝ _ hp1) (coord_convexHull_zero h0z p hp0),
+          hno1 p (subset_convexHull ℝ _ hp1) (qI h0z p hp0),
         Set.disjoint_left.mpr fun p hp1 hp0 => hno1 p hp1 (h0z p hp0)⟩
     · have hne : ∀ u ∈ ({c0, d0} : Set ℝ), ∀ v ∈ ({a1, b1} : Set ℝ), u ≠ v := by
         rintro u hu v hv rfl
@@ -2757,17 +2757,17 @@ private theorem axis_pair_cases_ord {S0 S1 : Set E} (h1 : IsTriangle S1)
         intro y0 hy0
         rcases ho0 with ⟨A, B, C, hABC, hL0, _, _, _, hAx, hBx, hCx, _, _, _, _⟩
         rcases h1 with ⟨P, Q, R, hPQR, hL1⟩
-        have hPx : P 0 = 0 := h1x P (hL1 ▸ vertices_subset_outline P Q R (Set.mem_insert _ _))
-        have hQx : Q 0 = 0 := h1x Q (hL1 ▸ vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-        have hRx : R 0 = 0 := h1x R (hL1 ▸ vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+        have hPx : P 0 = 0 := h1x P (hL1 ▸ qH P Q R (Set.mem_insert _ _))
+        have hQx : Q 0 = 0 := h1x Q (hL1 ▸ qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+        have hRx : R 0 = 0 := h1x R (hL1 ▸ qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
         have hcr1 : (cross3 (Q - P) (R - P)) 0 ≠ 0 := fun k =>
-          (affIndep3_iff_cross3_ne_zero P Q R).mp hPQR
-            (vec3_ext k (by simp [cross3, hPx, hQx, hRx]) (by simp [cross3, hPx, hQx, hRx]))
+          (qD P Q R).mp hPQR
+            (qC k (by simp [cross3, hPx, hQx, hRx]) (by simp [cross3, hPx, hQx, hRx]))
         have hint : S0 ∩ convexHull ℝ S1 = {!₂[0, y0, 0]} := by
           refine Set.ext fun p => ?_; constructor
           · rintro ⟨hp0, hp1⟩
             have hp : p = !₂[0, p 1, 0] :=
-              vec3_ext (coord_convexHull_zero h1x p hp1) rfl (h0z p hp0)
+              qC (qI h1x p hp1) rfl (h0z p hp0)
             have hm : p 1 ∈ ({y0} : Set ℝ) := hy0 ▸
               ⟨(Set.ext_iff.mp hi0.2.2 (p 1)).mp (hp ▸ hp0),
                (Set.ext_iff.mp hi1.2.1 (p 1)).mp (hp ▸ hp1)⟩
@@ -2796,24 +2796,24 @@ private theorem axis_pair_cases_ord {S0 S1 : Set E} (h1 : IsTriangle S1)
           refine ⟨!₂[0, y0, 0], hint, U, V, W, hUVW, hU0, Or.inr ⟨⟨a, b, ha', hb', hs, heq⟩, ?_⟩⟩
           rw [hL1, sOppSide_plane_iff hPQR]
           change planeEval P Q R U * planeEval P Q R V < 0
-          rw [planeEval_xzero hPx hQx hRx, planeEval_xzero hPx hQx hRx,
+          rw [ze hPx hQx hRx, ze hPx hQx hRx,
             show (cross3 (Q - P) (R - P)) 0 * U 0 * ((cross3 (Q - P) (R - P)) 0 * V 0) =
               (cross3 (Q - P) (R - P)) 0 ^ 2 * (U 0 * V 0) by ring]
           exact mul_neg_of_pos_of_neg (sq_pos_of_ne_zero hcr1) huv
         rcases hmem0 with (hs | hs) | hs
         · exact hunl (hedge A B C hABC hL0 hAx hBx hs)
-        · exact hunl (hedge B C A (affIndep3_perm hABC).2.2.1
-            (hL0.trans ((outline_perm A B C).2.2.1).symm) hBx hCx hs)
-        · exact hunl (hedge C A B (affIndep3_perm hABC).2.2.2.1
-            (hL0.trans ((outline_perm A B C).2.2.2.1).symm) hCx hAx hs)
+        · exact hunl (hedge B C A (qF hABC).2.2.1
+            (hL0.trans ((qJ A B C).2.2.1).symm) hBx hCx hs)
+        · exact hunl (hedge C A B (qF hABC).2.2.2.1
+            (hL0.trans ((qJ A B C).2.2.2.1).symm) hCx hAx hs)
       have hdisj_of : Disjoint (Set.Icc c0 d0) (Set.Icc a1 b1) →
           Disjoint (convexHull ℝ S0) S1 ∧ Disjoint (convexHull ℝ S1) S0 :=
         fun hd => ⟨Set.disjoint_left.mpr fun p hp0 hp1 => by
-            have hp : p = !₂[0, p 1, 0] := vec3_ext (h1x p hp1) rfl (coord_convexHull_zero h0z p hp0)
+            have hp : p = !₂[0, p 1, 0] := qC (h1x p hp1) rfl (qI h0z p hp0)
             exact Set.disjoint_left.mp hd ((Set.ext_iff.mp hi0.2.1 (p 1)).mp (hp ▸ hp0))
               ((Set.ext_iff.mp hi1.2.1 (p 1)).mp (subset_convexHull ℝ _ (hp ▸ hp1))),
           Set.disjoint_left.mpr fun p hp1 hp0 => by
-            have hp : p = !₂[0, p 1, 0] := vec3_ext (coord_convexHull_zero h1x p hp1) rfl (h0z p hp0)
+            have hp : p = !₂[0, p 1, 0] := qC (qI h1x p hp1) rfl (h0z p hp0)
             exact Set.disjoint_left.mp hd
               ((Set.ext_iff.mp hi0.2.1 (p 1)).mp (subset_convexHull ℝ _ (hp ▸ hp0)))
               ((Set.ext_iff.mp hi1.2.1 (p 1)).mp (hp ▸ hp1))⟩
@@ -2838,22 +2838,22 @@ private theorem axis_pair_cases_ord {S0 S1 : Set E} (h1 : IsTriangle S1)
         · exact Or.inl (hdisj_of (Set.disjoint_left.mpr fun _ hx1 hx2 => by
             rw [Set.mem_Icc] at hx1 hx2; linarith))
 
-private theorem oriLink_eq_zero_of_affineEquiv {A B C P Q R : E}
+private theorem zH {A B C P Q R : E}
     (hABC : AffineIndependent ℝ ![A, B, C]) (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hdisj : Disjoint (outline A B C) (outline P Q R))
     (Φ : E ≃ᵃ[ℝ] E) (h0 : oriLink A B C P Q R = 0) :
     oriLink (Φ A) (Φ B) (Φ C) (Φ P) (Φ Q) (Φ R) = 0 := by
   by_contra hne
   have hd' : Disjoint (outline (Φ A) (Φ B) (Φ C)) (outline (Φ P) (Φ Q) (Φ R)) := by
-    rw [← affineEquiv_outline, ← affineEquiv_outline]
+    rw [← qL, ← qL]
     exact Set.disjoint_image_of_injective Φ.injective hdisj
-  have hlo := isLinkedOrd_of_oriLink_ne_zero (affineEquiv_affIndep3 Φ hABC)
-    (affineEquiv_affIndep3 Φ hPQR) hd' hne
-  rw [← affineEquiv_outline, ← affineEquiv_outline] at hlo
+  have hlo := zI (qP Φ hABC)
+    (qP Φ hPQR) hd' hne
+  rw [← qL, ← qL] at hlo
   have hlo' : IsLinkedOrd (outline A B C) (outline P Q R) := by
     simpa only [← Set.image_comp, Function.comp_def, AffineEquiv.symm_apply_apply, Set.image_id']
-      using affineEquiv_isLinkedOrd Φ.symm hlo
-  have habs := oriLink_of_isLinkedOrd hABC hPQR hlo'
+      using zS Φ.symm hlo
+  have habs := zg hABC hPQR hlo'
   rw [h0, abs_zero] at habs; exact zero_ne_one habs
 
 private theorem planar_conv4_mem {P Q R R' q : E}
@@ -2864,8 +2864,8 @@ private theorem planar_conv4_mem {P Q R R' q : E}
     (hn2 : q ∉ convexHull ℝ ({Q, R, R'} : Set E)) :
     q ∈ convexHull ℝ ({P, Q, R'} : Set E) := by
   classical
-  rcases (mem_convexHull3_iff P Q R q).mp hq with ⟨u, v, w, hu, hv, hw, hsu, rfl⟩
-  rcases (mem_affineSpan3_iff_bary hPQR R').mp hR' with ⟨a, b, c, hsa, hReq⟩
+  rcases (qE P Q R q).mp hq with ⟨u, v, w, hu, hv, hw, hsu, rfl⟩
+  rcases (zZ hPQR R').mp hR' with ⟨a, b, c, hsa, hReq⟩
   set m1 : ℝ := if 0 < a then u / a else 0 with hm1
   set m2 : ℝ := if 0 < b then v / b else 0 with hm2
   set m3 : ℝ := if 0 < c then w / c else 0 with hm3
@@ -2922,17 +2922,17 @@ private theorem planar_conv4_mem {P Q R R' q : E}
       (u - s * a) • P + (v - s * b) • Q + (w - s * c) • R + s • R' := by
     rw [hReq]; simp only [sub_smul, smul_add, smul_smul]; exact PiLp.ext fun _i => by dsimp; ring
   rcases min_choice (f u a) (min (f v b) (f w c)) with e1 | e23
-  · exact (hn2 ((mem_convexHull3_iff Q R R' _).mpr ⟨v - s * b, w - s * c, s, hv', hw', hs0,
+  · exact (hn2 ((qE Q R R' _).mpr ⟨v - s * b, w - s * c, s, hv', hw', hs0,
       by linarith [hzero e1], by rw [hdec, hzero e1, zero_smul, zero_add]⟩)).elim
   · rcases min_choice (f v b) (f w c) with e2 | e3
-    · exact (hn1 ((mem_convexHull3_iff P R R' _).mpr ⟨u - s * a, w - s * c, s, hu', hw', hs0,
+    · exact (hn1 ((qE P R R' _).mpr ⟨u - s * a, w - s * c, s, hu', hw', hs0,
         by linarith [hzero (e23.trans e2)],
         by rw [hdec, hzero (e23.trans e2), zero_smul, add_zero]⟩)).elim
-    · exact (mem_convexHull3_iff P Q R' _).mpr ⟨u - s * a, v - s * b, s, hu', hv', hs0,
+    · exact (qE P Q R' _).mpr ⟨u - s * a, v - s * b, s, hu', hv', hs0,
         by linarith [hzero (e23.trans e3)],
         by rw [hdec, hzero (e23.trans e3), zero_smul, add_zero]⟩
 
-private theorem segSign_xzero_pos {P Q R P' Q' R' U V : E}
+private theorem zb {P Q R P' Q' R' U V : E}
     (hPx : P 0 = 0) (hQx : Q 0 = 0) (hRx : R 0 = 0)
     (hP'x : P' 0 = 0) (hQ'x : Q' 0 = 0) (hR'x : R' 0 = 0)
     {k : ℝ} (hk : 0 < k)
@@ -2943,7 +2943,7 @@ private theorem segSign_xzero_pos {P Q R P' Q' R' U V : E}
     segSign P' Q' R' U V = segSign P Q R U V := by
   classical
   have hφ : ∀ x : E, planeEval P' Q' R' x = k * planeEval P Q R x := fun x => by
-    rw [planeEval_xzero hP'x hQ'x hR'x, planeEval_xzero hPx hQx hRx, hcr, mul_assoc]
+    rw [ze hP'x hQ'x hR'x, ze hPx hQx hRx, hcr, mul_assoc]
   have hq : (planeEval P' Q' R' U ≤ 0 ∧ 0 < planeEval P' Q' R' V) ∨
       (planeEval P' Q' R' V ≤ 0 ∧ 0 < planeEval P' Q' R' U) →
       (planeCrossPt P' Q' R' U V ∈ convexHull ℝ ({P', Q', R'} : Set E) ↔
@@ -2951,9 +2951,9 @@ private theorem segSign_xzero_pos {P Q R P' Q' R' U V : E}
     have hms : planeCrossPt P' Q' R' U V ∈ segment ℝ U V ∧
         planeEval P' Q' R' (planeCrossPt P' Q' R' U V) = 0 := by
       rcases hside with ⟨h1, h2⟩ | ⟨h1, h2⟩
-      · exact planeCrossPt_mem_seg h1 h2
-      · rw [planeCrossPt_symm, segment_symm]; exact planeCrossPt_mem_seg h1 h2
-    rw [hφ, planeEval_xzero hPx hQx hRx] at hms
+      · exact qd h1 h2
+      · rw [zT, segment_symm]; exact qd h1 h2
+    rw [hφ, ze hPx hQx hRx] at hms
     exact hiff _ hms.1
       ((mul_eq_zero.mp ((mul_eq_zero.mp hms.2).resolve_left hk.ne')).resolve_left hc0)
   rw [← segSign_pos_scale hk (planeEval P' Q' R') hφ]
@@ -2990,8 +2990,8 @@ private theorem oriLink_eq_zero_xzero_congr {A B C P Q R P' Q' R' : E}
     oriLink A B C P Q R = 0 ↔ oriLink A B C P' Q' R' = 0 := by
   have hnz : ∀ {U V W : E}, AffineIndependent ℝ ![U, V, W] →
       U 0 = 0 → V 0 = 0 → W 0 = 0 → (cross3 (V - U) (W - U)) 0 ≠ 0 :=
-    fun h u0 v0 w0 k => (affIndep3_iff_cross3_ne_zero _ _ _).mp h
-      (vec3_ext k (by simp [cross3, u0, v0, w0]) (by simp [cross3, u0, v0, w0]))
+    fun h u0 v0 w0 k => (qD _ _ _).mp h
+      (qC k (by simp [cross3, u0, v0, w0]) (by simp [cross3, u0, v0, w0]))
   have hc := hnz hPQR hPx hQx hRx
   have hc' := hnz hP'Q'R' hP'x hQ'x hR'x
   set k := (cross3 (Q' - P') (R' - P')) 0 / (cross3 (Q - P) (R - P)) 0
@@ -3002,15 +3002,15 @@ private theorem oriLink_eq_zero_xzero_congr {A B C P Q R P' Q' R' : E}
   have hCA : ∀ q ∈ segment ℝ C A, q ∈ outline A B C := fun _ h => Or.inr h
   rcases lt_or_gt_of_ne (div_ne_zero hc' hc : k ≠ 0) with hk | hk
   · have hcr2 : (cross3 (R' - P') (Q' - P')) 0 = (-k) * (cross3 (Q - P) (R - P)) 0 := by
-      rw [cross3_anticomm, PiLp.neg_apply, hcr, neg_mul]
+      rw [zG, PiLp.neg_apply, hcr, neg_mul]
     have hset : ({P', R', Q'} : Set E) = {P', Q', R'} := by rw [Set.pair_comm R' Q']
     have hpe : ∀ {U : E}, U 0 ≠ 0 → planeEval P' Q' R' U ≠ 0 := fun hU => by
-      rw [planeEval_xzero hP'x hQ'x hR'x]; exact mul_ne_zero hc' hU
-    have e1 := segSign_xzero_pos hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
+      rw [ze hP'x hQ'x hR'x]; exact mul_ne_zero hc' hU
+    have e1 := zb hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
       fun q hq hq0 => by rw [hset]; exact hiff q (hAB q hq) hq0
-    have e2 := segSign_xzero_pos hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
+    have e2 := zb hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
       fun q hq hq0 => by rw [hset]; exact hiff q (hBC q hq) hq0
-    have e3 := segSign_xzero_pos hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
+    have e3 := zb hPx hQx hRx hP'x hR'x hQ'x (neg_pos.mpr hk) hcr2 hc
       fun q hq hq0 => by rw [hset]; exact hiff q (hCA q hq) hq0
     have hneg : oriLink A B C P' Q' R' = -oriLink A B C P Q R := by
       rw [oriLink, oriLink, ← e1, ← e2, ← e3,
@@ -3020,25 +3020,25 @@ private theorem oriLink_eq_zero_xzero_congr {A B C P Q R P' Q' R' : E}
     rw [hneg, neg_eq_zero]
   · have heq : oriLink A B C P' Q' R' = oriLink A B C P Q R := by
       simp only [oriLink,
-        segSign_xzero_pos hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hAB q hq)),
-        segSign_xzero_pos hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hBC q hq)),
-        segSign_xzero_pos hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hCA q hq))]
+        zb hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hAB q hq)),
+        zb hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hBC q hq)),
+        zb hPx hQx hRx hP'x hQ'x hR'x hk hcr hc (fun q hq => hiff q (hCA q hq))]
     rw [heq]
 
-private theorem oriLink_eq_zero_xzero_step {A B C P Q R R' : E}
+private theorem qt {A B C P Q R R' : E}
     (hAx : A 0 ≠ 0) (hBx : B 0 ≠ 0) (hCx : C 0 ≠ 0)
     (hPQR : AffineIndependent ℝ ![P, Q, R]) (hPQR' : AffineIndependent ℝ ![P, Q, R'])
     (hPx : P 0 = 0) (hQx : Q 0 = 0) (hRx : R 0 = 0) (hR'x : R' 0 = 0)
-    (hsw : Disjoint (triSweep P Q R R') (outline A B C)) :
+    (hsw : Disjoint (qx P Q R R') (outline A B C)) :
     oriLink A B C P Q R = 0 ↔ oriLink A B C R' P Q = 0 := by
   have hmem : ∀ {U V W X : E}, AffineIndependent ℝ ![U, V, W] →
       U 0 = 0 → V 0 = 0 → W 0 = 0 → X 0 = 0 → X ∈ affineSpan ℝ ({U, V, W} : Set E) :=
-    fun h u0 v0 w0 x0 => (mem_affineSpan3_iff_inner h _).mpr
-      (by change planeEval _ _ _ _ = 0; rw [planeEval_xzero u0 v0 w0, x0, mul_zero])
+    fun h u0 v0 w0 x0 => (qZ h _).mpr
+      (by change planeEval _ _ _ _ = 0; rw [ze u0 v0 w0, x0, mul_zero])
   have hset1 : ({P, R', R} : Set E) = {P, R, R'} := by rw [Set.pair_comm R' R]
   have hset2 : ({Q, R', R} : Set E) = {Q, R, R'} := by rw [Set.pair_comm R' R]
   have hset3 : ({R', P, Q} : Set E) = {P, Q, R'} := by rw [Set.insert_comm R' P, Set.pair_comm R' Q]
-  exact oriLink_eq_zero_xzero_congr hAx hBx hCx hPQR (affIndep3_perm hPQR').2.2.2.1
+  exact oriLink_eq_zero_xzero_congr hAx hBx hCx hPQR (qF hPQR').2.2.2.1
     hPx hQx hRx hR'x hPx hQx fun q hq _ => by
       rw [hset3]
       have hn1 : q ∉ convexHull ℝ ({P, R, R'} : Set E) := fun k =>
@@ -3051,16 +3051,16 @@ private theorem oriLink_eq_zero_xzero_step {A B C P Q R R' : E}
 
 private theorem oriLink_chain3_left {A B C A' B' C' P Q R : E}
     (hPQR : AffineIndependent ℝ ![P, Q, R])
-    (d1 : Disjoint (triSweep A B C C') (outline P Q R))
-    (d2 : Disjoint (triSweep C' A B B') (outline P Q R))
-    (d3 : Disjoint (triSweep B' C' A A') (outline P Q R)) :
+    (d1 : Disjoint (qx A B C C') (outline P Q R))
+    (d2 : Disjoint (qx C' A B B') (outline P Q R))
+    (d3 : Disjoint (qx B' C' A A') (outline P Q R)) :
     oriLink A' B' C' P Q R = oriLink A B C P Q R := by
   calc oriLink A' B' C' P Q R
-      = oriLink B' C' A' P Q R := (oriLink_cycle1 A' B' C' P Q R).symm
+      = oriLink B' C' A' P Q R := (qu A' B' C' P Q R).symm
     _ = oriLink B' C' A P Q R := oriLink_move1 hPQR d3
-    _ = oriLink C' A B' P Q R := (oriLink_cycle1 B' C' A P Q R).symm
+    _ = oriLink C' A B' P Q R := (qu B' C' A P Q R).symm
     _ = oriLink C' A B P Q R := oriLink_move1 hPQR d2
-    _ = oriLink A B C' P Q R := (oriLink_cycle1 C' A B P Q R).symm
+    _ = oriLink A B C' P Q R := (qu C' A B P Q R).symm
     _ = oriLink A B C P Q R := oriLink_move1 hPQR d1
 
 private theorem oriLink_eq_zero_of_disj_hull {A B C P Q R : E}
@@ -3068,7 +3068,7 @@ private theorem oriLink_eq_zero_of_disj_hull {A B C P Q R : E}
     (hd : Disjoint (outline P Q R) (convexHull ℝ (outline A B C))) :
     oriLink P Q R A B C = 0 := by
   by_contra hne
-  rcases isLinkedOrd_of_oriLink_ne_zero hPQR hABC
+  rcases zI hPQR hABC
     (hd.mono_right (subset_convexHull ℝ _)) hne with ⟨p, hp, _⟩
   have hm := (Set.ext_iff.mp hp p).mpr rfl
   exact Set.disjoint_left.mp hd hm.1 hm.2
@@ -3078,33 +3078,33 @@ private theorem oriLink_eq_zero_symm_offAxes {A B C P Q R : E}
     (hdisj : Disjoint (outline A B C) (outline P Q R))
     (h0z : ∀ p ∈ outline A B C, p 2 = 0) (h1x : ∀ p ∈ outline P Q R, p 0 = 0)
     (hPz : P 2 ≠ 0)
-    (ho0 : OffAxes0 (outline A B C)) (ho1 : OffAxes0 (cycEquiv '' outline P Q R))
+    (ho0 : zB (outline A B C)) (ho1 : zB (qA '' outline P Q R))
     (h0 : oriLink A B C P Q R = 0) :
     oriLink P Q R A B C = 0 := by
   have hunl : ¬ IsLinkedOrd (outline A B C) (outline P Q R) := fun hl => by
-    have h := oriLink_of_isLinkedOrd hABC hPQR hl; simp [h0] at h
+    have h := zg hABC hPQR hl; simp [h0] at h
   have hd : Disjoint (convexHull ℝ (outline A B C)) (outline P Q R) ∨
       Disjoint (convexHull ℝ (outline P Q R)) (outline A B C) := by
     rcases axis_pair_cases_ord ⟨P, Q, R, hPQR, rfl⟩ hdisj h0z h1x ho0 ho1 hunl with
       ⟨d, _⟩ | hn | hn
     · exact Or.inl d
-    · exact Or.inl (axisNest_disjoint h0z h1x hn)
-    · exact Or.inr (axisNest_disjoint_rev h0z h1x hn)
+    · exact Or.inl (zK h0z h1x hn)
+    · exact Or.inr (zL h0z h1x hn)
   rcases hd with hd | hd
   · exact oriLink_eq_zero_of_disj_hull hABC hPQR hd.symm
   · set D := |Q 2 - P 2| + |R 2 - P 2| + 1
     have hDp : 0 < D := abs2_add_one_pos _ _
     set δ := min (1 / 2 : ℝ) (|P 2| / (2 * D))
-    have hδ0 : 0 < δ := lt_min half_pos_one (div_pos (abs_pos.mpr hPz) (mul_pos zero_lt_two hDp))
+    have hδ0 : 0 < δ := lt_min qa (div_pos (abs_pos.mpr hPz) (mul_pos zero_lt_two hDp))
     have h1δ : 0 ≤ 1 - δ := by linarith [min_le_left (1 / 2 : ℝ) (|P 2| / (2 * D))]
     set Q' := (1 - δ) • P + δ • Q
     set R' := (1 - δ) • P + δ • R
     have hP : P ∈ convexHull ℝ (outline P Q R) :=
-      subset_convexHull ℝ _ (vertices_subset_outline P Q R (Set.mem_insert _ _))
+      subset_convexHull ℝ _ (qH P Q R (Set.mem_insert _ _))
     have hQ : Q ∈ convexHull ℝ (outline P Q R) :=
-      subset_convexHull ℝ _ (vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+      subset_convexHull ℝ _ (qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
     have hR : R ∈ convexHull ℝ (outline P Q R) :=
-      subset_convexHull ℝ _ (vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+      subset_convexHull ℝ _ (qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
     have hQ' : Q' ∈ convexHull ℝ (outline P Q R) :=
       convex_convexHull ℝ _ hP hQ h1δ hδ0.le (sub_add_cancel 1 δ)
     have hR' : R' ∈ convexHull ℝ (outline P Q R) :=
@@ -3119,16 +3119,16 @@ private theorem oriLink_eq_zero_symm_offAxes {A B C P Q R : E}
     have hm2 : oriLink R' P Q' A B C = oriLink R' P Q A B C :=
       oriLink_move1 hABC ((hsub hR' hQ hQ').union_left (hsub hP hQ hQ'))
     have hPQ'R' : AffineIndependent ℝ ![P, Q', R'] := by
-      rw [affIndep3_iff_cross3_ne_zero,
+      rw [qD,
         show Q' - P = δ • (Q - P) from vec_shrink_sub P Q δ,
         show R' - P = δ • (R - P) from vec_shrink_sub P R δ,
-        cross3_smul_left, cross3_smul_right]
+        cross3_smul_left, qv]
       exact smul_ne_zero hδ0.ne'
-        (smul_ne_zero hδ0.ne' ((affIndep3_iff_cross3_ne_zero P Q R).mp hPQR))
+        (smul_ne_zero hδ0.ne' ((qD P Q R).mp hPQR))
     have hd' : Disjoint (outline P Q' R') (convexHull ℝ (outline A B C)) := by
       refine Set.disjoint_left.mpr fun q hq hq0 => ?_
-      have hqz : q 2 = 0 := coord_convexHull_zero h0z q hq0
-      rcases (mem_convexHull3_iff P Q' R' q).mp (outline_subset_convexHull P Q' R' hq)
+      have hqz : q 2 = 0 := qI h0z q hq0
+      rcases (qE P Q' R' q).mp (qN P Q' R' hq)
         with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
       have hdiff : ((u • P + v • Q' + w • R') 2 - P 2) =
           v * δ * (Q 2 - P 2) + w * δ * (R 2 - P 2) := by
@@ -3152,11 +3152,11 @@ private theorem oriLink_eq_zero_symm_offAxes {A B C P Q R : E}
               have k4 : 0 ≤ v * δ * |R 2 - P 2| := mul_nonneg (mul_nonneg hv hδ0.le) (abs_nonneg _)
               dsimp only [D]; linarith
       have hbd := mul_le_mul_of_nonneg_right (min_le_right (1 / 2) _ : δ ≤ |P 2| / (2 * D)) hDp.le
-      rw [half_div_mul_cancel _ _ hDp.ne'] at hbd
+      rw [zf _ _ hDp.ne'] at hbd
       rw [hqz, zero_sub, abs_neg] at habs
       linarith [abs_pos.mpr hPz]
-    rw [← hm1, ← oriLink_cycle1 P Q R' A B C, ← oriLink_cycle1 Q R' P A B C,
-      ← hm2, oriLink_cycle1 Q' R' P A B C, oriLink_cycle1 P Q' R' A B C]
+    rw [← hm1, ← qu P Q R' A B C, ← qu Q R' P A B C,
+      ← hm2, qu Q' R' P A B C, qu P Q' R' A B C]
     exact oriLink_eq_zero_of_disj_hull hABC hPQ'R' hd'
 
 private theorem oriLink_eq_zero_symm {A B C P Q R : E}
@@ -3166,16 +3166,16 @@ private theorem oriLink_eq_zero_symm {A B C P Q R : E}
     oriLink P Q R A B C = 0 := by
   set n0 := cross3 (B - A) (C - A)
   set n1 := cross3 (Q - P) (R - P)
-  have hn1 : n1 ≠ 0 := (affIndep3_iff_cross3_ne_zero P Q R).mp hPQR
+  have hn1 : n1 ≠ 0 := (qD P Q R).mp hPQR
   by_cases hcr : cross3 n0 n1 = 0
   · set c := inner ℝ n0 n1 / inner ℝ n1 n1
     have hn1p : 0 < inner ℝ n1 n1 := real_inner_self_pos.mpr hn1
     have hsq : inner ℝ n0 n0 * inner ℝ n1 n1 = inner ℝ n0 n1 ^ 2 := by
-      have := cross3_norm_sq n0 n1; rw [hcr, inner_zero_left] at this; linarith
+      have := zW n0 n1; rw [hcr, inner_zero_left] at this; linarith
     have hn0eq : n0 = c • n1 := sub_eq_zero.mp (inner_self_eq_zero.mp (by
       have hexp : inner ℝ (n0 - c • n1) (n0 - c • n1) =
           inner ℝ n0 n0 - 2 * c * inner ℝ n0 n1 + c ^ 2 * inner ℝ n1 n1 := by
-        simp only [inner_eq_sum3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+        simp only [qc, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
       rw [hexp]; exact mul_right_cancel₀ hn1p.ne' (by
         have hc : c * inner ℝ n1 n1 = inner ℝ n0 n1 := div_mul_cancel₀ _ hn1p.ne'
         calc (inner ℝ n0 n0 - 2 * c * inner ℝ n0 n1 + c ^ 2 * inner ℝ n1 n1) * inner ℝ n1 n1
@@ -3190,173 +3190,173 @@ private theorem oriLink_eq_zero_symm {A B C P Q R : E}
           inner_add_right, add_eq_left, hn0eq, real_inner_smul_left,
           real_inner_comm (X - P) n1, hX, mul_zero]
     have hQ : planeEval A B C Q = planeEval A B C P := hpe (by
-      rw [real_inner_comm]; exact inner_cross3_left (Q - P) (R - P))
+      rw [real_inner_comm]; exact zV (Q - P) (R - P))
     have hR : planeEval A B C R = planeEval A B C P := hpe (by
-      rw [real_inner_comm]; exact inner_cross3_right (Q - P) (R - P))
+      rw [real_inner_comm]; exact zi (Q - P) (R - P))
     rcases le_or_gt (planeEval A B C P) 0 with hv | hv
-    · simp only [oriLink, segSign_same_nonpos hv (hQ ▸ hv),
-        segSign_same_nonpos (hQ ▸ hv) (hR ▸ hv), segSign_same_nonpos (hR ▸ hv) hv, add_zero]
-    · simp only [oriLink, segSign_same_pos hv (hQ ▸ hv),
-        segSign_same_pos (hQ ▸ hv) (hR ▸ hv), segSign_same_pos (hR ▸ hv) hv, add_zero]
+    · simp only [oriLink, qX hv (hQ ▸ hv),
+        qX (hQ ▸ hv) (hR ▸ hv), qX (hR ▸ hv) hv, add_zero]
+    · simp only [oriLink, ql hv (hQ ▸ hv),
+        ql (hQ ▸ hv) (hR ▸ hv), ql (hR ▸ hv) hv, add_zero]
   · set w := cross3 n0 n1
     have hdet : inner ℝ (cross3 n1 w) n0 ≠ 0 := by
-      rw [← inner_cross3_cycle n0 n1 w, real_inner_comm]
+      rw [← zR n0 n1 w, real_inner_comm]
       exact (real_inner_self_pos.mpr hcr).ne'
     let Φ := mkBasisAffineEquiv n1 w n0 P 0 A hdet
     set A0 := Φ A; set B0 := Φ B; set C0 := Φ C
     set P0 := Φ P; set Q0 := Φ Q; set R0 := Φ R
-    have hA0i := affineEquiv_affIndep3 Φ hABC
-    have hP0i := affineEquiv_affIndep3 Φ hPQR
+    have hA0i := qP Φ hABC
+    have hP0i := qP Φ hPQR
     have hd0 : Disjoint (outline A0 B0 C0) (outline P0 Q0 R0) := by
-      rw [← affineEquiv_outline, ← affineEquiv_outline]
+      rw [← qL, ← qL]
       exact Set.disjoint_image_of_injective Φ.injective hdisj
     have h0' : oriLink A0 B0 C0 P0 Q0 R0 = 0 :=
-      oriLink_eq_zero_of_affineEquiv hABC hPQR hdisj Φ h0
+      zH hABC hPQR hdisj Φ h0
     have hz0 : ∀ X ∈ outline A B C, (Φ X) 2 = 0 := fun X hX => by
-      simp only [Φ, mkBasisAffineEquiv_apply, Matrix.cons_val]
-      exact (mem_affineSpan3_iff_inner hABC X).mp
+      simp only [Φ, zN, Matrix.cons_val]
+      exact (qZ hABC X).mp
         (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex
-          (outline_subset_convexHull A B C hX))
+          (qN A B C hX))
     have hx0 : ∀ X ∈ outline P Q R, (Φ X) 0 = 0 := fun X hX => by
-      simp only [Φ, mkBasisAffineEquiv_apply, Matrix.cons_val_zero]
-      exact (mem_affineSpan3_iff_inner hPQR X).mp
+      simp only [Φ, zN, Matrix.cons_val_zero]
+      exact (qZ hPQR X).mp
         (convexHull_min (subset_affineSpan ℝ _) (affineSpan ℝ _).convex
-          (outline_subset_convexHull P Q R hX))
-    have hA0z := hz0 A (vertices_subset_outline A B C (Set.mem_insert _ _))
-    have hB0z := hz0 B (vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-    have hC0z := hz0 C (vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
-    have hP0x := hx0 P (vertices_subset_outline P Q R (Set.mem_insert _ _))
-    have hQ0x := hx0 Q (vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-    have hR0x := hx0 R (vertices_subset_outline P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
-    rcases perturb_z_avoid hA0i hA0z hB0z hC0z (isCompact_outline P0 Q0 R0) hd0
+          (qN P Q R hX))
+    have hA0z := hz0 A (qH A B C (Set.mem_insert _ _))
+    have hB0z := hz0 B (qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    have hC0z := hz0 C (qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+    have hP0x := hx0 P (qH P Q R (Set.mem_insert _ _))
+    have hQ0x := hx0 Q (qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    have hR0x := hx0 R (qH P Q R (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+    rcases perturb_z_avoid hA0i hA0z hB0z hC0z (zJ P0 Q0 R0) hd0
       with ⟨A1, B1, C1, ha1, ha2, ha3, hoA, hA1z, hB1z, hC1z, hA1x, hB1x, hC1x, _, _, _,
         hdA1, dA1, dA2, dA3⟩
-    have hA1i : AffineIndependent ℝ ![A1, B1, C1] := (affIndep3_perm ha3).2.2.2.1
+    have hA1i : AffineIndependent ℝ ![A1, B1, C1] := (qF ha3).2.2.2.1
     have ho1 : oriLink A1 B1 C1 P0 Q0 R0 = 0 :=
       (oriLink_chain3_left hP0i dA1 dA2 dA3).trans h0'
     set K : Set E := outline A0 B0 C0 ∪ outline A1 B1 C1 ∪
-      (triSweep A0 B0 C0 C1 ∪ triSweep C1 A0 B0 B1 ∪ triSweep B1 C1 A0 A1)
-    have hKc : IsCompact (cycEquiv '' K) :=
-      (((isCompact_outline A0 B0 C0).union (isCompact_outline A1 B1 C1)).union
+      (qx A0 B0 C0 C1 ∪ qx C1 A0 B0 B1 ∪ qx B1 C1 A0 A1)
+    have hKc : IsCompact (qA '' K) :=
+      (((zJ A0 B0 C0).union (zJ A1 B1 C1)).union
         (((isCompact_triSweep _ _ _ _).union (isCompact_triSweep _ _ _ _)).union
-          (isCompact_triSweep _ _ _ _))).image cycEquiv.continuous_of_finiteDimensional
-    have hKd : Disjoint (outline (cycEquiv P0) (cycEquiv Q0) (cycEquiv R0)) (cycEquiv '' K) := by
-      rw [← affineEquiv_outline]
-      exact Set.disjoint_image_of_injective cycEquiv.injective
+          (isCompact_triSweep _ _ _ _))).image qA.continuous_of_finiteDimensional
+    have hKd : Disjoint (outline (qA P0) (qA Q0) (qA R0)) (qA '' K) := by
+      rw [← qL]
+      exact Set.disjoint_image_of_injective qA.injective
         ((hd0.symm.union_right hdA1.symm).union_right
           ((dA1.symm.union_right dA2.symm).union_right dA3.symm))
-    rcases perturb_z_avoid (affineEquiv_affIndep3 cycEquiv hP0i) hP0x hQ0x hR0x hKc hKd
+    rcases perturb_z_avoid (qP qA hP0i) hP0x hQ0x hR0x hKc hKd
       with ⟨P1', Q1', R1', hp1', hp2', hp3', hoP', hP1'z, hQ1'z, hR1'z, _, _, _,
         hP1'y, hQ1'y, hR1'y, hdP1', dP1', dP2', dP3'⟩
-    set P1 := cycEquiv.symm P1'; set Q1 := cycEquiv.symm Q1'; set R1 := cycEquiv.symm R1'
+    set P1 := qA.symm P1'; set Q1 := qA.symm Q1'; set R1 := qA.symm R1'
     have hpull_sw : ∀ {U V W W' : E},
-        Disjoint (triSweep (cycEquiv U) (cycEquiv V) (cycEquiv W) (cycEquiv W')) (cycEquiv '' K) →
-        Disjoint (triSweep U V W W') K := fun hd => by
+        Disjoint (qx (qA U) (qA V) (qA W) (qA W')) (qA '' K) →
+        Disjoint (qx U V W W') K := fun hd => by
       refine Set.disjoint_left.mpr fun q hq hqK => Set.disjoint_left.mp hd ?_ ⟨q, hqK, rfl⟩
       have hmap : ∀ {X Y Z : E}, q ∈ convexHull ℝ ({X, Y, Z} : Set E) →
-          cycEquiv q ∈ convexHull ℝ ({cycEquiv X, cycEquiv Y, cycEquiv Z} : Set E) := fun h => by
-        have := Set.mem_image_of_mem cycEquiv h
-        rwa [affineEquiv_convexHull, Set.image_insert_eq, Set.image_insert_eq,
+          qA q ∈ convexHull ℝ ({qA X, qA Y, qA Z} : Set E) := fun h => by
+        have := Set.mem_image_of_mem qA h
+        rwa [qG, Set.image_insert_eq, Set.image_insert_eq,
           Set.image_singleton] at this
       exact hq.imp hmap hmap
-    have eP : cycEquiv P1 = P1' := cycEquiv.apply_symm_apply P1'
-    have eQ : cycEquiv Q1 = Q1' := cycEquiv.apply_symm_apply Q1'
-    have eR : cycEquiv R1 = R1' := cycEquiv.apply_symm_apply R1'
-    have dP1 : Disjoint (triSweep P0 Q0 R0 R1) K := hpull_sw (by rwa [eR])
-    have dP2 : Disjoint (triSweep R1 P0 Q0 Q1) K := hpull_sw (by rwa [eR, eQ])
-    have dP3 : Disjoint (triSweep Q1 R1 P0 P1) K := hpull_sw (by rwa [eQ, eR, eP])
+    have eP : qA P1 = P1' := qA.apply_symm_apply P1'
+    have eQ : qA Q1 = Q1' := qA.apply_symm_apply Q1'
+    have eR : qA R1 = R1' := qA.apply_symm_apply R1'
+    have dP1 : Disjoint (qx P0 Q0 R0 R1) K := hpull_sw (by rwa [eR])
+    have dP2 : Disjoint (qx R1 P0 Q0 Q1) K := hpull_sw (by rwa [eR, eQ])
+    have dP3 : Disjoint (qx Q1 R1 P0 P1) K := hpull_sw (by rwa [eQ, eR, eP])
     have hdP1 : Disjoint (outline P1 Q1 R1) K := by
-      have : cycEquiv '' outline P1 Q1 R1 = outline P1' Q1' R1' := by
-        rw [affineEquiv_outline, eP, eQ, eR]
+      have : qA '' outline P1 Q1 R1 = outline P1' Q1' R1' := by
+        rw [qL, eP, eQ, eR]
       exact Set.disjoint_left.mpr fun q hq hqK =>
         Set.disjoint_left.mp hdP1' (this ▸ ⟨q, hq, rfl⟩) ⟨q, hqK, rfl⟩
     have hpull_ai : ∀ {U V W : E},
-        AffineIndependent ℝ ![cycEquiv U, cycEquiv V, cycEquiv W] →
+        AffineIndependent ℝ ![qA U, qA V, qA W] →
         AffineIndependent ℝ ![U, V, W] := fun hai => by
-      have := affineEquiv_affIndep3 cycEquiv.symm hai
+      have := qP qA.symm hai
       simpa only [AffineEquiv.symm_apply_apply] using this
     have hp1 : AffineIndependent ℝ ![P0, Q0, R1] := hpull_ai (by rwa [eR])
     have hp2 : AffineIndependent ℝ ![R1, P0, Q1] := hpull_ai (by rwa [eR, eQ])
     have hp3 : AffineIndependent ℝ ![Q1, R1, P1] := hpull_ai (by rwa [eQ, eR, eP])
-    have hP1i : AffineIndependent ℝ ![P1, Q1, R1] := (affIndep3_perm hp3).2.2.2.1
+    have hP1i : AffineIndependent ℝ ![P1, Q1, R1] := (qF hp3).2.2.2.1
     have hsubA0 : outline A0 B0 C0 ⊆ K := Set.subset_union_left.trans Set.subset_union_left
     have hsubA1 : outline A1 B1 C1 ⊆ K := Set.subset_union_right.trans Set.subset_union_left
     have ho2 : oriLink A1 B1 C1 P1 Q1 R1 = 0 :=
-      (((oriLink_eq_zero_xzero_step hA1x hB1x hC1x hP0i hp1 hP0x hQ0x hR0x hR1'z
+      (((qt hA1x hB1x hC1x hP0i hp1 hP0x hQ0x hR0x hR1'z
         (dP1.mono_right hsubA1)).trans
-        (oriLink_eq_zero_xzero_step hA1x hB1x hC1x (affIndep3_perm hp1).2.2.2.1 hp2
+        (qt hA1x hB1x hC1x (qF hp1).2.2.2.1 hp2
           hR1'z hP0x hQ0x hQ1'z (dP2.mono_right hsubA1))).trans
-        (oriLink_eq_zero_xzero_step hA1x hB1x hC1x (affIndep3_perm hp2).2.2.2.1 hp3
+        (qt hA1x hB1x hC1x (qF hp2).2.2.2.1 hp3
           hQ1'z hR1'z hP0x hP1'z (dP3.mono_right hsubA1))).mp ho1
     have ho3 : oriLink P1 Q1 R1 A1 B1 C1 = 0 :=
       oriLink_eq_zero_symm_offAxes hA1i hP1i (hdP1.mono_right hsubA1).symm
-        (fun p hp => coord_convexHull_zero (S := {A1, B1, C1})
+        (fun p hp => qI (S := {A1, B1, C1})
           (by rintro _ (rfl | rfl | rfl); exacts [hA1z, hB1z, hC1z])
-          p (outline_subset_convexHull A1 B1 C1 hp))
-        (fun p hp => coord_convexHull_zero (S := {P1, Q1, R1})
+          p (qN A1 B1 C1 hp))
+        (fun p hp => qI (S := {P1, Q1, R1})
           (by rintro _ (rfl | rfl | rfl); exacts [hP1'z, hQ1'z, hR1'z])
-          p (outline_subset_convexHull P1 Q1 R1 hp))
-        hP1'y hoA (by rwa [affineEquiv_outline, eP, eQ, eR]) ho2
-    have ho3r : oriLink (rotXZEquiv P1) (rotXZEquiv Q1) (rotXZEquiv R1)
-        (rotXZEquiv A1) (rotXZEquiv B1) (rotXZEquiv C1) = 0 :=
-      oriLink_eq_zero_of_affineEquiv hP1i hA1i (hdP1.mono_right hsubA1) rotXZEquiv ho3
-    have hrot_sw : ∀ {U V W W' : E}, triSweep U V W W' ⊆ K →
-        Disjoint (triSweep (rotXZEquiv U) (rotXZEquiv V) (rotXZEquiv W) (rotXZEquiv W'))
-          (outline (rotXZEquiv P1) (rotXZEquiv Q1) (rotXZEquiv R1)) := fun hsub => by
-      rw [← affineEquiv_outline]
+          p (qN P1 Q1 R1 hp))
+        hP1'y hoA (by rwa [qL, eP, eQ, eR]) ho2
+    have ho3r : oriLink (qR P1) (qR Q1) (qR R1)
+        (qR A1) (qR B1) (qR C1) = 0 :=
+      zH hP1i hA1i (hdP1.mono_right hsubA1) qR ho3
+    have hrot_sw : ∀ {U V W W' : E}, qx U V W W' ⊆ K →
+        Disjoint (qx (qR U) (qR V) (qR W) (qR W'))
+          (outline (qR P1) (qR Q1) (qR R1)) := fun hsub => by
+      rw [← qL]
       have hd := (hdP1.mono_right hsub).symm
       refine Set.disjoint_left.mpr fun _ hq hmem => ?_
       rcases hmem with ⟨p, hp, rfl⟩
       refine Set.disjoint_left.mp hd ?_ hp
       have hmap : ∀ {X Y Z : E},
-          rotXZEquiv p ∈ convexHull ℝ ({rotXZEquiv X, rotXZEquiv Y, rotXZEquiv Z} : Set E) →
+          qR p ∈ convexHull ℝ ({qR X, qR Y, qR Z} : Set E) →
           p ∈ convexHull ℝ ({X, Y, Z} : Set E) := fun h => by
         rw [← Set.image_singleton, ← Set.image_insert_eq, ← Set.image_insert_eq,
-          ← affineEquiv_convexHull] at h
-        exact (rotXZEquiv.injective.mem_set_image).mp h
+          ← qG] at h
+        exact (qR.injective.mem_set_image).mp h
       exact hq.imp hmap hmap
-    have ho4r : oriLink (rotXZEquiv P1) (rotXZEquiv Q1) (rotXZEquiv R1)
-        (rotXZEquiv A0) (rotXZEquiv B0) (rotXZEquiv C0) = 0 :=
-      (((oriLink_eq_zero_xzero_step hP1'y hQ1'y hR1'y (affineEquiv_affIndep3 rotXZEquiv hA0i)
-          (affineEquiv_affIndep3 rotXZEquiv ha1) hA0z hB0z hC0z hC1z
+    have ho4r : oriLink (qR P1) (qR Q1) (qR R1)
+        (qR A0) (qR B0) (qR C0) = 0 :=
+      (((qt hP1'y hQ1'y hR1'y (qP qR hA0i)
+          (qP qR ha1) hA0z hB0z hC0z hC1z
           (hrot_sw ((Set.subset_union_left.trans Set.subset_union_left).trans
             Set.subset_union_right))).trans
-        (oriLink_eq_zero_xzero_step hP1'y hQ1'y hR1'y
-          (affIndep3_perm (affineEquiv_affIndep3 rotXZEquiv ha1)).2.2.2.1
-          (affineEquiv_affIndep3 rotXZEquiv ha2) hC1z hA0z hB0z hB1z
+        (qt hP1'y hQ1'y hR1'y
+          (qF (qP qR ha1)).2.2.2.1
+          (qP qR ha2) hC1z hA0z hB0z hB1z
           (hrot_sw ((Set.subset_union_right.trans Set.subset_union_left).trans
             Set.subset_union_right)))).trans
-        (oriLink_eq_zero_xzero_step hP1'y hQ1'y hR1'y
-          (affIndep3_perm (affineEquiv_affIndep3 rotXZEquiv ha2)).2.2.2.1
-          (affineEquiv_affIndep3 rotXZEquiv ha3) hB1z hC1z hA0z hA1z
+        (qt hP1'y hQ1'y hR1'y
+          (qF (qP qR ha2)).2.2.2.1
+          (qP qR ha3) hB1z hC1z hA0z hA1z
           (hrot_sw (Set.subset_union_right.trans Set.subset_union_right)))).mpr ho3r
     have ho4 : oriLink P1 Q1 R1 A0 B0 C0 = 0 := by
-      have := oriLink_eq_zero_of_affineEquiv (affineEquiv_affIndep3 rotXZEquiv hP1i)
-        (affineEquiv_affIndep3 rotXZEquiv hA0i)
-        (by rw [← affineEquiv_outline rotXZEquiv P1 Q1 R1,
-                ← affineEquiv_outline rotXZEquiv A0 B0 C0]
-            exact (Set.disjoint_image_iff rotXZEquiv.injective).mpr (hdP1.mono_right hsubA0))
-        rotXZEquiv.symm ho4r
+      have := zH (qP qR hP1i)
+        (qP qR hA0i)
+        (by rw [← qL qR P1 Q1 R1,
+                ← qL qR A0 B0 C0]
+            exact (Set.disjoint_image_iff qR.injective).mpr (hdP1.mono_right hsubA0))
+        qR.symm ho4r
       simpa only [AffineEquiv.symm_apply_apply] using this
     have ho5 : oriLink P0 Q0 R0 A0 B0 C0 = 0 :=
       (oriLink_chain3_left hA0i (dP1.mono_right hsubA0) (dP2.mono_right hsubA0)
         (dP3.mono_right hsubA0)).symm.trans ho4
-    have ho6 := oriLink_eq_zero_of_affineEquiv hP0i hA0i hd0.symm Φ.symm ho5
+    have ho6 := zH hP0i hA0i hd0.symm Φ.symm ho5
     simpa only [A0, B0, C0, P0, Q0, R0, AffineEquiv.symm_apply_apply] using ho6
 
-private theorem isLinkedPair_iff_oriLink_ne_zero {A B C P Q R : E}
+private theorem zU {A B C P Q R : E}
     (hABC : AffineIndependent ℝ ![A, B, C]) (hPQR : AffineIndependent ℝ ![P, Q, R])
     (hdisj : Disjoint (outline A B C) (outline P Q R)) :
     IsLinkedPair (outline A B C) (outline P Q R) ↔ oriLink A B C P Q R ≠ 0 :=
-  ⟨fun ⟨h1, _⟩ h0 => by have h := oriLink_of_isLinkedOrd hABC hPQR h1; simp [h0] at h,
-   fun hne => ⟨isLinkedOrd_of_oriLink_ne_zero hABC hPQR hdisj hne,
-     isLinkedOrd_of_oriLink_ne_zero hPQR hABC hdisj.symm
+  ⟨fun ⟨h1, _⟩ h0 => by have h := zg hABC hPQR h1; simp [h0] at h,
+   fun hne => ⟨zI hABC hPQR hdisj hne,
+     zI hPQR hABC hdisj.symm
        fun h0 => hne (oriLink_eq_zero_symm hPQR hABC hdisj.symm h0)⟩⟩
 
-private theorem axis_pair_cases {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem axis_pair_cases {L : Fin 3 → Set E} (h : qo L)
     (hunl : ¬ IsLinkedPair (L 0) (L 1)) :
     (Disjoint (convexHull ℝ (L 0)) (L 1) ∧ Disjoint (convexHull ℝ (L 1)) (L 0)) ∨
-    AxisNest (L 0) (L 1) ∨ AxisNest (L 1) (L 0) :=
+    qk (L 0) (L 1) ∨ qk (L 1) (L 0) :=
   axis_pair_cases_ord (h.1.1.1 1) (h.1.1.2 0 1 (fun k => by cases k))
     h.1.2.1 h.1.2.2.1 h.2.1 h.2.2.1 fun hlo => by
       rcases h.1.1.1 0 with ⟨A, B, C, hABC, h0⟩
@@ -3364,34 +3364,34 @@ private theorem axis_pair_cases {L : Fin 3 → Set E} (h : CoordGenPos L)
       have hd : Disjoint (outline A B C) (outline P Q R) :=
         h0 ▸ h1 ▸ h.1.1.2 0 1 (fun k => by cases k)
       rw [h0, h1] at hlo hunl
-      exact hunl ((isLinkedPair_iff_oriLink_ne_zero hABC hPQR hd).mpr fun hz => by
-        have e := oriLink_of_isLinkedOrd hABC hPQR hlo; simp [hz] at e)
+      exact hunl ((zU hABC hPQR hd).mpr fun hz => by
+        have e := zg hABC hPQR hlo; simp [hz] at e)
 
 private theorem isLinkedPair_elemMove_left {n : ℕ} {L M : Fin n → Set E}
     (hL : IsTriangleSet L) (hM : IsTriangleSet M)
     {k v : Fin n} {A B C C' : E} (huv : k ≠ v)
     (hABC : AffineIndependent ℝ ![A, B, C]) (hLk : L k = outline A B C)
     (hnl : C' ∉ line[ℝ, A, B])
-    (hsw : ∀ r, r ≠ k → Disjoint (triSweep A B C C') (L r))
+    (hsw : ∀ r, r ≠ k → Disjoint (qx A B C C') (L r))
     (hMeq : M = Function.update L k (outline A B C')) :
     IsLinkedPair (L k) (L v) ↔ IsLinkedPair (M k) (M v) := by
   have hABC' : AffineIndependent ℝ ![A, B, C'] :=
-    (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mp hnl
+    (qU (qm hABC).1).mp hnl
   rcases hL.1 v with ⟨P, Q, R, hPQR, hLv⟩
   have hMu : M k = outline A B C' := by rw [hMeq, Function.update_self]
   have hMv : M v = outline P Q R := by rw [hMeq, Function.update_of_ne huv.symm, hLv]
   have hd1 : Disjoint (outline A B C) (outline P Q R) := by rw [← hLk, ← hLv]; exact hL.2 k v huv
   have hd2 : Disjoint (outline A B C') (outline P Q R) := by rw [← hMu, ← hMv]; exact hM.2 k v huv
-  have hd3 : Disjoint (triSweep A B C C') (outline P Q R) := by rw [← hLv]; exact hsw v huv.symm
-  have he1 := isLinkedPair_iff_oriLink_ne_zero hABC hPQR hd1
-  have he2 := isLinkedPair_iff_oriLink_ne_zero hABC' hPQR hd2
+  have hd3 : Disjoint (qx A B C C') (outline P Q R) := by rw [← hLv]; exact hsw v huv.symm
+  have he1 := zU hABC hPQR hd1
+  have he2 := zU hABC' hPQR hd2
   have he3 := oriLink_move1 hPQR hd3
   rw [hLk, hLv, hMu, hMv, he1, he2, he3]
 
 private theorem isLinkedPair_elemMove_iff {n : ℕ} {L M : Fin n → Set E}
     (hem : ElementaryMove L M) {i j : Fin n} (hij : i ≠ j) :
     IsLinkedPair (L i) (L j) ↔ IsLinkedPair (M i) (M j) := by
-  have hM := elementaryMove_right_isTriangleSet hem
+  have hM := qQ hem
   rcases hem with ⟨hL, k, A, B, C, C', hABC, hLk, hnl, hsw, hMeq⟩
   by_cases hki : k = i
   · subst hki; exact isLinkedPair_elemMove_left hL hM hij hABC hLk hnl hsw hMeq
@@ -3402,7 +3402,7 @@ private theorem isLinkedPair_elemMove_iff {n : ℕ} {L M : Fin n → Set E}
         fun h => ⟨(hji.mpr ⟨h.2, h.1⟩).2, (hji.mpr ⟨h.2, h.1⟩).1⟩⟩
     · rw [hMeq, Function.update_of_ne (Ne.symm hki), Function.update_of_ne (Ne.symm hkj)]
 
-private theorem isLinkedPair_combIsotopic_iff {n : ℕ} {L M : Fin n → Set E}
+private theorem zv {n : ℕ} {L M : Fin n → Set E}
     (_hL : IsTriangleSet L) (h : CombIsotopic L M) {i j : Fin n} (hij : i ≠ j) :
     IsLinkedPair (L i) (L j) ↔ IsLinkedPair (M i) (M j) := by
   have haux : ∀ {A B : Fin n → Set E}, Relation.ReflTransGen ElementaryMove A B →
@@ -3426,7 +3426,7 @@ private theorem shrink_to_vertex {n : ℕ} {L : Fin n → Set E} (hL : IsTriangl
   set B' := (1 - δ) • A + δ • B
   set C' := (1 - δ) • A + δ • C
   have hsub : convexHull ℝ (L j) = convexHull ℝ ({A, B, C} : Set E) := by
-    rw [hLj, convexHull_outline]
+    rw [hLj, qY]
   have hA : A ∈ convexHull ℝ ({A, B, C} : Set E) := subset_convexHull ℝ _ (Set.mem_insert _ _)
   have hB : B ∈ convexHull ℝ ({A, B, C} : Set E) := subset_convexHull ℝ _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
   have hC : C ∈ convexHull ℝ ({A, B, C} : Set E) := subset_convexHull ℝ _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl))
@@ -3435,12 +3435,12 @@ private theorem shrink_to_vertex {n : ℕ} {L : Fin n → Set E} (hL : IsTriangl
   have hC' : C' ∈ convexHull ℝ ({A, B, C} : Set E) :=
     convex_convexHull ℝ _ hA hC (sub_nonneg.mpr hδ1.le) hδ0.le (sub_add_cancel 1 δ)
   have hABC' : AffineIndependent ℝ ![A, B, C'] := by
-    rw [affIndep3_iff_cross3_ne_zero,
-      show C' - A = δ • (C - A) from vec_shrink_sub A C δ, cross3_smul_right]
-    exact smul_ne_zero hδ0.ne' ((affIndep3_iff_cross3_ne_zero A B C).mp hABC)
+    rw [qD,
+      show C' - A = δ • (C - A) from vec_shrink_sub A C δ, qv]
+    exact smul_ne_zero hδ0.ne' ((qD A B C).mp hABC)
   have hm1 : ElementaryMove L (Function.update L j (outline A B C')) := by
     refine ⟨hL, j, A, B, C, C', hABC, hLj,
-      (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mpr hABC', fun i hij => ?_, rfl⟩
+      (qU (qm hABC).1).mpr hABC', fun i hij => ?_, rfl⟩
     refine Disjoint.mono_left ?_ (hsub ▸ hfree i hij)
     rintro p (hp | hp)
     · exact convexHull_min (by rintro q (rfl | rfl | rfl); exacts [hA, hC, hC'])
@@ -3449,15 +3449,15 @@ private theorem shrink_to_vertex {n : ℕ} {L : Fin n → Set E} (hL : IsTriangl
         (convex_convexHull ℝ _) hp
   set L1 := Function.update L j (outline A B C')
   have hAC'B' : AffineIndependent ℝ ![A, C', B'] := by
-    rw [affIndep3_iff_cross3_ne_zero,
-      show B' - A = δ • (B - A) from vec_shrink_sub A B δ, cross3_smul_right]
+    rw [qD,
+      show B' - A = δ • (B - A) from vec_shrink_sub A B δ, qv]
     exact smul_ne_zero hδ0.ne'
-      ((affIndep3_iff_cross3_ne_zero A C' B).mp (affIndep3_perm hABC').1)
+      ((qD A C' B).mp (qF hABC').1)
   have hm2 : ElementaryMove L1 (Function.update L j (outline A B' C')) := by
-    refine ⟨elementaryMove_right_isTriangleSet hm1, j, A, C', B, B', (affIndep3_perm hABC').1,
-      by simp [L1, (outline_perm A B C').1],
-      (not_mem_line_iff_affIndep3 (affIndep3_ne (affIndep3_perm hABC').1).1).mpr hAC'B',
-      fun i hij => ?_, by simp only [L1, Function.update_idem, (outline_perm A B' C').1]⟩
+    refine ⟨qQ hm1, j, A, C', B, B', (qF hABC').1,
+      by simp [L1, (qJ A B C').1],
+      (qU (qm (qF hABC').1).1).mpr hAC'B',
+      fun i hij => ?_, by simp only [L1, Function.update_idem, (qJ A B' C').1]⟩
     simp only [L1, Function.update_of_ne hij]
     refine Disjoint.mono_left ?_ (hsub ▸ hfree i hij)
     rintro p (hp | hp)
@@ -3465,14 +3465,14 @@ private theorem shrink_to_vertex {n : ℕ} {L : Fin n → Set E} (hL : IsTriangl
         (convex_convexHull ℝ _) hp
     · exact convexHull_min (by rintro q (rfl | rfl | rfl); exacts [hC', hB, hB'])
         (convex_convexHull ℝ _) hp
-  refine ⟨combIsotopic_trans (Or.inl (.single hm1)) (Or.inl (.single hm2)),
-    elementaryMove_right_isTriangleSet hm2, ?_, ?_⟩
-  · rw [convexHull_outline, hsub]
+  refine ⟨qO (Or.inl (.single hm1)) (Or.inl (.single hm2)),
+    qQ hm2, ?_, ?_⟩
+  · rw [qY, hsub]
     exact convexHull_min (by rintro q (rfl | rfl | rfl); exacts [hA, hB', hC'])
       (convex_convexHull ℝ _)
   · intro k hAk hle p hp hp0
-    rw [convexHull_outline] at hp
-    rcases (mem_convexHull3_iff A B' C' p).mp hp with ⟨a, b, c, _, hb, hc, hs, heq⟩
+    rw [qY] at hp
+    rcases (qE A B' C' p).mp hp with ⟨a, b, c, _, hb, hc, hs, heq⟩
     have hdiff : p k - A k = δ * (b * (B k - A k) + c * (C k - A k)) := by
       rw [heq]; simp only [B', C', PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
       rw [sub3_1 hs]; ring
@@ -3494,8 +3494,8 @@ private theorem shrink_to_vertex {n : ℕ} {L : Fin n → Set E} (hL : IsTriangl
           ≤ |A k| / (2 * (|B k - A k| + |C k - A k| + 1)) * (|B k - A k| + |C k - A k|) :=
             mul_le_mul_of_nonneg_right hle (add_nonneg (abs_nonneg _) (abs_nonneg _))
         _ < |A k| / (2 * (|B k - A k| + |C k - A k| + 1)) * (|B k - A k| + |C k - A k| + 1) :=
-            mul_lt_mul_of_pos_left (lt_add_of_pos_right _ zero_lt_one) (div_pos (abs_pos.mpr hAk) (two_abs2_add_one_pos _ _))
-        _ = |A k| / 2 := half_div_mul_cancel _ _ hden.ne'
+            mul_lt_mul_of_pos_left (lt_add_of_pos_right _ zero_lt_one) (div_pos (abs_pos.mpr hAk) (za _ _))
+        _ = |A k| / 2 := zf _ _ hden.ne'
     linarith [abs_pos.mpr hAk]
 
 private theorem shrink0_and_finish {L : Fin 3 → Set E} (hL : IsTriangleSet L)
@@ -3503,29 +3503,29 @@ private theorem shrink0_and_finish {L : Fin 3 → Set E} (hL : IsTriangleSet L)
     {A B C : E} (hABC : AffineIndependent ℝ ![A, B, C]) (hL0 : L 0 = outline A B C)
     (hAx : A 0 ≠ 0) (hAy : A 1 ≠ 0)
     (hd01 : Disjoint (convexHull ℝ (L 0)) (L 1)) (hd02 : Disjoint (convexHull ℝ (L 0)) (L 2))
-    (h12 : (OffAxes0 (cycEquiv '' L 1) ∧ Disjoint (convexHull ℝ (L 1)) (L 2)) ∨
-      (OffAxes0 (cycEquiv '' (cycEquiv '' L 2)) ∧ Disjoint (convexHull ℝ (L 2)) (L 1))) :
+    (h12 : (zB (qA '' L 1) ∧ Disjoint (convexHull ℝ (L 1)) (L 2)) ∨
+      (zB (qA '' (qA '' L 2)) ∧ Disjoint (convexHull ℝ (L 2)) (L 1))) :
     IsTrivial L := by
   set r0 := |A 0| / (2 * (|B 0 - A 0| + |C 0 - A 0| + 1))
   set r1 := |A 1| / (2 * (|B 1 - A 1| + |C 1 - A 1| + 1))
   set δ := min (1 / 2 : ℝ) (min r0 r1)
-  have hδ0 : 0 < δ := lt_min half_pos_one
-    (lt_min (div_pos (abs_pos.mpr hAx) (two_abs2_add_one_pos _ _))
-            (div_pos (abs_pos.mpr hAy) (two_abs2_add_one_pos _ _)))
-  have hδ1 : δ < 1 := (min_le_left _ _).trans_lt half_lt_one'
+  have hδ0 : 0 < δ := lt_min qa
+    (lt_min (div_pos (abs_pos.mpr hAx) (za _ _))
+            (div_pos (abs_pos.mpr hAy) (za _ _)))
+  have hδ1 : δ < 1 := (min_le_left _ _).trans_lt zE'
   have hfree0 : ∀ i : Fin 3, i ≠ 0 → Disjoint (convexHull ℝ (L 0)) (L i) := fun i hi => by
-    rcases fin3_cases i with rfl | rfl | rfl; exacts [(hi rfl).elim, hd01, hd02]
+    rcases qV i with rfl | rfl | rfl; exacts [(hi rfl).elim, hd01, hd02]
   obtain ⟨hi0, hset1, _, hnz0⟩ := shrink_to_vertex hL 0 hABC hL0 hfree0 hδ0 hδ1
   set S0' := outline A ((1 - δ) • A + δ • B) ((1 - δ) • A + δ • C)
   set L1 := Function.update L 0 S0'
   have hc01 : Disjoint (convexHull ℝ S0') (convexHull ℝ (L 1)) :=
     Set.disjoint_left.mpr fun p hp0 hp1 =>
       hnz0 0 hAx ((min_le_right _ _).trans (min_le_left _ _)) p hp0
-        (coord_convexHull_zero h1x p hp1)
+        (qI h1x p hp1)
   have hc02 : Disjoint (convexHull ℝ S0') (convexHull ℝ (L 2)) :=
     Set.disjoint_left.mpr fun p hp0 hp2 =>
       hnz0 1 hAy ((min_le_right _ _).trans (min_le_right _ _)) p hp0
-        (coord_convexHull_zero h2y p hp2)
+        (qI h2y p hp2)
   have hstep2 : ∀ (j o k : Fin 3), j ≠ 0 → o ≠ 0 → j ≠ o →
       (∀ x : Fin 3, x = 0 ∨ x = j ∨ x = o) → (∀ p ∈ L o, p k = 0) →
       (∃ P Q R : E, AffineIndependent ℝ ![P, Q, R] ∧ L j = outline P Q R ∧ P k ≠ 0) →
@@ -3535,8 +3535,8 @@ private theorem shrink0_and_finish {L : Fin 3 → Set E} (hL : IsTriangleSet L)
       IsTrivial L1 := by
     intro j o k hj0 ho0 hjo hcases hok ⟨P, Q, R, hPQR, hLj, hPk⟩ hdjo hcj hco
     set η := min (1 / 2 : ℝ) (|P k| / (2 * (|Q k - P k| + |R k - P k| + 1)))
-    have hη0 : 0 < η := lt_min half_pos_one (div_pos (abs_pos.mpr hPk) (two_abs2_add_one_pos _ _))
-    have hη1 : η < 1 := (min_le_left _ _).trans_lt half_lt_one'
+    have hη0 : 0 < η := lt_min qa (div_pos (abs_pos.mpr hPk) (za _ _))
+    have hη1 : η < 1 := (min_le_left _ _).trans_lt zE'
     have hfreej : ∀ i : Fin 3, i ≠ j → Disjoint (convexHull ℝ (L1 j)) (L1 i) := by
       intro i hij
       rcases hcases i with rfl | rfl | rfl
@@ -3550,7 +3550,7 @@ private theorem shrink0_and_finish {L : Fin 3 → Set E} (hL : IsTriangleSet L)
     dsimp only [L1] at hsubj; rw [Function.update_of_ne hj0] at hsubj
     have hcjo : Disjoint (convexHull ℝ Sj') (convexHull ℝ (L o)) :=
       Set.disjoint_left.mpr fun p hpj hpo =>
-        hnzj k hPk (min_le_right _ _) p hpj (coord_convexHull_zero hok p hpo)
+        hnzj k hPk (min_le_right _ _) p hpj (qI hok p hpo)
     have hc0j' : Disjoint (convexHull ℝ S0') (convexHull ℝ Sj') :=
       Disjoint.mono_right hsubj hcj
     refine ⟨Function.update L1 j Sj', hset2, fun u v huv => ?_, ⟨Equiv.refl _, hij⟩⟩
@@ -3562,47 +3562,47 @@ private theorem shrink0_and_finish {L : Fin 3 → Set E} (hL : IsTriangleSet L)
     · simpa [L1, hj0, hj0.symm, ho0, hjo, hjo.symm] using hcjo
     · simpa [L1, hj0, hj0.symm, ho0, ho0.symm, hjo, hjo.symm] using hco.symm
     · simpa [L1, ho0, hjo, hjo.symm] using hcjo.symm
-  refine (isTrivial_uCombIsotopic_iff (L := L) (M := L1) ⟨Equiv.refl _, hi0⟩).mpr ?_
+  refine (qW (L := L) (M := L1) ⟨Equiv.refl _, hi0⟩).mpr ?_
   rcases h12 with ⟨h1off, hd12⟩ | ⟨h2off, hd21⟩
   · rcases h1off with ⟨A', B', C', h', heq, _, _, _, hAx', _, _, _, _, _, _⟩
     refine hstep2 1 2 1 (fun k => by cases k) (fun k => by cases k) (fun k => by cases k)
-      fin3_cases h2y
-      ⟨cycEquiv.symm A', cycEquiv.symm B', cycEquiv.symm C',
-        affineEquiv_affIndep3 cycEquiv.symm h', ?_, hAx'⟩ hd12 hc01 hc02
-    rw [← affineEquiv_outline, ← heq]; refine Set.ext fun p => ?_; simp
+      qV h2y
+      ⟨qA.symm A', qA.symm B', qA.symm C',
+        qP qA.symm h', ?_, hAx'⟩ hd12 hc01 hc02
+    rw [← qL, ← heq]; refine Set.ext fun p => ?_; simp
   · rcases h2off with ⟨A', B', C', h', heq, _, _, _, _, _, _, hAy', _, _, _⟩
-    let Ψ := (cycEquiv.trans cycEquiv).symm
+    let Ψ := (qA.trans qA).symm
     refine hstep2 2 1 0 (fun k => by cases k) (fun k => by cases k) (fun k => by cases k)
-      (fun x => (fin3_cases x).imp_right Or.symm) h1x
-      ⟨Ψ A', Ψ B', Ψ C', affineEquiv_affIndep3 Ψ h', ?_, hAy'⟩ hd21 hc02 hc01
-    rw [← affineEquiv_outline, ← heq]
+      (fun x => (qV x).imp_right Or.symm) h1x
+      ⟨Ψ A', Ψ B', Ψ C', qP Ψ h', ?_, hAy'⟩ hd21 hc02 hc01
+    rw [← qL, ← heq]
     refine Set.ext fun p => ?_; simp only [Ψ, Set.mem_image]
-    have hcan : ∀ q : E, Ψ (cycEquiv (cycEquiv q)) = q := fun q => by
-      exact (cycEquiv.symm_apply_apply (cycEquiv q)).symm ▸ cycEquiv.symm_apply_apply q
-    exact ⟨fun hp => ⟨cycEquiv (cycEquiv p), ⟨cycEquiv p, ⟨p, hp, rfl⟩, rfl⟩, hcan p⟩,
+    have hcan : ∀ q : E, Ψ (qA (qA q)) = q := fun q => by
+      exact (qA.symm_apply_apply (qA q)).symm ▸ qA.symm_apply_apply q
+    exact ⟨fun hp => ⟨qA (qA p), ⟨qA p, ⟨p, hp, rfl⟩, rfl⟩, hcan p⟩,
       by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩; rwa [hcan]⟩
 
 private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
     (h1 : IsTriangle Δ₁) (h2 : IsTriangle Δ₂) (hdisj : Disjoint Δ₁ Δ₂)
     (hunl : ¬ IsLinkedPair Δ₁ Δ₂) : IsTrivialPair Δ₁ Δ₂ := by
-  have hc1 : IsCompact Δ₁ := by rcases h1 with ⟨A, B, C, _, rfl⟩; exact isCompact_outline A B C
-  have hc2 : IsCompact Δ₂ := by rcases h2 with ⟨A, B, C, _, rfl⟩; exact isCompact_outline A B C
+  have hc1 : IsCompact Δ₁ := by rcases h1 with ⟨A, B, C, _, rfl⟩; exact zJ A B C
+  have hc2 : IsCompact Δ₂ := by rcases h2 with ⟨A, B, C, _, rfl⟩; exact zJ A B C
   rcases (hc1.union hc2).isBounded.exists_pos_norm_le with ⟨R, _, hbd⟩
   set M := R + 1
   set Δ₃ := outline (!₂[M, 0, 0] : E) !₂[M + 1, 0, 0] !₂[M, 1, 0]
-  have h3 : IsTriangle Δ₃ := ⟨_, _, _, (affIndep3_iff_cross3_ne_zero _ _ _).mpr fun h0 => by
+  have h3 : IsTriangle Δ₃ := ⟨_, _, _, (qD _ _ _).mpr fun h0 => by
     have := congrArg (fun v : E => v 2) h0; simp [cross3] at this, rfl⟩
   have hMlt : ∀ p ∈ Δ₃, R < ‖p‖ := by
     intro p hp
-    rcases (mem_convexHull3_iff (!₂[M, 0, 0] : E) !₂[M + 1, 0, 0] !₂[M, 1, 0] p).mp
-      (outline_subset_convexHull _ _ _ hp) with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
+    rcases (qE (!₂[M, 0, 0] : E) !₂[M + 1, 0, 0] !₂[M, 1, 0] p).mp
+      (qN _ _ _ hp) with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
     set q := a • (!₂[M, 0, 0] : E) + b • !₂[M + 1, 0, 0] + c • !₂[M, 1, 0]
     have hx : R < q 0 := by
       simp only [q, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, M]
       nlinarith
     have hle : |q 0| ≤ ‖q‖ := by
       rw [← sq_le_sq₀ (abs_nonneg _) (norm_nonneg _), sq_abs, ← real_inner_self_eq_norm_sq,
-        inner_eq_sum3]
+        qc]
       nlinarith [sq_nonneg (q 1), sq_nonneg (q 2)]
     linarith [le_abs_self (q 0)]
   have hd13 : Disjoint Δ₁ Δ₃ := Set.disjoint_left.mpr fun p hp1 hp3 =>
@@ -3611,15 +3611,15 @@ private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
     lt_irrefl R ((hMlt p hp3).trans_le (hbd p (Or.inr hp2)))
   let L : Fin 3 → Set E := ![Δ₁, Δ₂, Δ₃]
   have hL : IsTriangleSet L :=
-    ⟨fun i => by rcases fin3_cases i with rfl | rfl | rfl; exacts [h1, h2, h3],
+    ⟨fun i => by rcases qV i with rfl | rfl | rfl; exacts [h1, h2, h3],
      fun i j hij => by
-      rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl
+      rcases qV i with rfl | rfl | rfl <;> rcases qV j with rfl | rfl | rfl
       all_goals try exact (hij rfl).elim
       exacts [hdisj, hd13, hdisj.symm, hd23, hd13.symm, hd23.symm]⟩
   rcases to_coordGenPos hL with ⟨Φ, L', hiso, hgp⟩
   have hunl' : ¬ IsLinkedPair (L' 0) (L' 1) := fun hl' =>
-    hunl ((affineEquiv_isLinkedPair Φ).mp
-      ((isLinkedPair_combIsotopic_iff (affineEquiv_isTriangleSet Φ hL) hiso
+    hunl ((qj Φ).mp
+      ((zv (qb Φ hL) hiso
         (fun h => by cases h)).mpr hl'))
   have hpair_shrink : ∀ {S0 S1 : Set E} (k : Fin 3),
       IsTriangle S0 → IsTriangle S1 → Disjoint S0 S1 → (∀ p ∈ S1, p k = 0) →
@@ -3632,15 +3632,15 @@ private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
        fun i j hij => by
         match i, j with | 0, 0 => exact (hij rfl).elim | 0, 1 => exact hdS | 1, 0 => exact hdS.symm | 1, 1 => exact (hij rfl).elim⟩
     set δ := min (1 / 2 : ℝ) (|A k| / (2 * (|B k - A k| + |C k - A k| + 1)))
-    have hδ0 : 0 < δ := lt_min half_pos_one (div_pos (abs_pos.mpr hAk) (two_abs2_add_one_pos _ _))
-    have hδ1 : δ < 1 := (min_le_left _ _).trans_lt half_lt_one'
+    have hδ0 : 0 < δ := lt_min qa (div_pos (abs_pos.mpr hAk) (za _ _))
+    have hδ1 : δ < 1 := (min_le_left _ _).trans_lt zE'
     obtain ⟨hi, hset, _, hnz⟩ := shrink_to_vertex hP 0 hABC hS0eq
       (fun i hi => by rcases fin2_cases i with rfl | rfl; exacts [(hi rfl).elim, hfree]) hδ0 hδ1
     have hcd : Disjoint
         (convexHull ℝ (outline A ((1 - δ) • A + δ • B) ((1 - δ) • A + δ • C)))
         (convexHull ℝ S1) :=
       Set.disjoint_left.mpr fun p hp0 hp1 =>
-        hnz k hAk (min_le_right _ _) p hp0 (coord_convexHull_zero h1k p hp1)
+        hnz k hAk (min_le_right _ _) p hp0 (qI h1k p hp1)
     refine ⟨_, hset, fun i j hij => ?_, ⟨Equiv.refl _, hi⟩⟩
     rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl
     exacts [(hij rfl).elim, by simpa [P] using hcd, by simpa [P] using hcd.symm, (hij rfl).elim]
@@ -3648,8 +3648,8 @@ private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
     have hd01 : Disjoint (convexHull ℝ (L' 0)) (L' 1) ∨ Disjoint (convexHull ℝ (L' 1)) (L' 0) := by
       rcases axis_pair_cases hgp hunl' with ⟨h0, _⟩ | hn01 | hn10
       · exact Or.inl h0
-      · exact Or.inl (axisNest_disjoint hgp.1.2.1 hgp.1.2.2.1 hn01)
-      · exact Or.inr (axisNest_disjoint_rev hgp.1.2.1 hgp.1.2.2.1 hn10)
+      · exact Or.inl (zK hgp.1.2.1 hgp.1.2.2.1 hn01)
+      · exact Or.inr (zL hgp.1.2.1 hgp.1.2.2.1 hn10)
     rcases hd01 with hd | hd
     · rcases hgp.2.1 with ⟨A, B, C, hABC, heq, _, _, _, hAx, _, _, _, _, _, _⟩
       exact hpair_shrink 0 (hgp.1.1.1 0) (hgp.1.1.1 1)
@@ -3657,10 +3657,10 @@ private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
     · rcases hgp.2.2.1 with ⟨A', B', C', hABC', heq, _, _, _, _, _, _, hAy', _, _, _⟩
       refine isTrivialPair_symm (hpair_shrink 2 (hgp.1.1.1 1) (hgp.1.1.1 0)
         (hgp.1.1.2 1 0 (fun h => by cases h)) hgp.1.2.1
-        ⟨cycEquiv.symm A', cycEquiv.symm B', cycEquiv.symm C',
-          affineEquiv_affIndep3 cycEquiv.symm hABC', ?_, hAy'⟩ hd)
-      rw [← affineEquiv_outline, ← heq]
-      exact Set.ext fun p => ⟨fun hp => ⟨cycEquiv p, ⟨p, hp, rfl⟩, cycEquiv.symm_apply_apply p⟩, by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (cycEquiv.symm_apply_apply q).symm ▸ hq⟩
+        ⟨qA.symm A', qA.symm B', qA.symm C',
+          qP qA.symm hABC', ?_, hAy'⟩ hd)
+      rw [← qL, ← heq]
+      exact Set.ext fun p => ⟨fun hp => ⟨qA p, ⟨p, hp, rfl⟩, qA.symm_apply_apply p⟩, by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (qA.symm_apply_apply q).symm ▸ hq⟩
   have hf23 : Function.Injective (![0, 1] : Fin 2 → Fin 3) := by
     intro i j hij
     rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl <;>
@@ -3673,32 +3673,32 @@ private theorem pair_linked_or_trivial {Δ₁ Δ₂ : Set E}
       funext i; refine Set.ext fun p => ?_; rcases fin2_cases i with rfl | rfl <;> rfl
     rwa [eL, eR] at hr
   have htrivΦ : IsTrivialPair (Φ '' Δ₁) (Φ '' Δ₂) :=
-    (isTrivial_uCombIsotopic_iff (L := ![Φ '' Δ₁, Φ '' Δ₂]) (M := ![L' 0, L' 1])
+    (qW (L := ![Φ '' Δ₁, Φ '' Δ₂]) (M := ![L' 0, L' 1])
       ⟨Equiv.refl _, hres2⟩).mpr htriv'
-  have hback := affineEquiv_isTrivial Φ.symm htrivΦ
+  have hback := zl Φ.symm htrivΦ
   have heq2 : (fun i : Fin 2 => Φ.symm '' (![Φ '' Δ₁, Φ '' Δ₂] i)) = ![Δ₁, Δ₂] := by
     funext i; refine Set.ext fun p => ?_; rcases fin2_cases i with rfl | rfl <;> simp
   rwa [heq2] at hback
 
-private theorem free0_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem free0_isTrivial {L : Fin 3 → Set E} (h : qo L)
     (hd01 : Disjoint (convexHull ℝ (L 0)) (L 1)) (hd02 : Disjoint (convexHull ℝ (L 0)) (L 2))
     (hunl12 : ¬ IsLinkedPair (L 1) (L 2)) : IsTrivial L := by
-  have hunl' : ¬ IsLinkedPair (cycTriple L 0) (cycTriple L 1) := fun k =>
-    hunl12 ((affineEquiv_isLinkedPair cycEquiv).mp k)
+  have hunl' : ¬ IsLinkedPair (qB L 0) (qB L 1) := fun k =>
+    hunl12 ((qj qA).mp k)
   have hcg := cycTriple_coordGenPos h
-  have h12' : Disjoint (convexHull ℝ (cycTriple L 0)) (cycTriple L 1) ∨
-      Disjoint (convexHull ℝ (cycTriple L 1)) (cycTriple L 0) := by
+  have h12' : Disjoint (convexHull ℝ (qB L 0)) (qB L 1) ∨
+      Disjoint (convexHull ℝ (qB L 1)) (qB L 0) := by
     rcases axis_pair_cases hcg hunl' with ⟨k, _⟩ | hn01 | hn10
     · exact Or.inl k
-    · exact Or.inl (axisNest_disjoint hcg.1.2.1 hcg.1.2.2.1 hn01)
-    · exact Or.inr (axisNest_disjoint_rev hcg.1.2.1 hcg.1.2.2.1 hn10)
+    · exact Or.inl (zK hcg.1.2.1 hcg.1.2.2.1 hn01)
+    · exact Or.inr (zL hcg.1.2.1 hcg.1.2.2.1 hn10)
   have h12 : Disjoint (convexHull ℝ (L 1)) (L 2) ∨ Disjoint (convexHull ℝ (L 2)) (L 1) := by
     rcases h12' with k | k
-    · change Disjoint (convexHull ℝ (cycEquiv '' L 1)) (cycEquiv '' L 2) at k
-      rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective] at k
+    · change Disjoint (convexHull ℝ (qA '' L 1)) (qA '' L 2) at k
+      rw [← qG, Set.disjoint_image_iff qA.injective] at k
       exact Or.inl k
-    · change Disjoint (convexHull ℝ (cycEquiv '' L 2)) (cycEquiv '' L 1) at k
-      rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective] at k
+    · change Disjoint (convexHull ℝ (qA '' L 2)) (qA '' L 1) at k
+      rw [← qG, Set.disjoint_image_iff qA.injective] at k
       exact Or.inr k
   rcases h.2.1 with ⟨A, B, C, hABC, hL0, _, _, _, hAx, _, _, hAy, _, _, _⟩
   exact shrink0_and_finish h.1.1 h.1.2.2.1 h.1.2.2.2 hABC hL0 hAx hAy hd01 hd02
@@ -3708,7 +3708,7 @@ private theorem free0_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
 -- Section 4: Non-concurrent cyclic unlinking (Subcase 2A)
 -- ============================================================================
 
-private theorem move0_step {L : Fin 3 → Set E} (hL : IsTriangleSet L)
+private theorem zQ {L : Fin 3 → Set E} (hL : IsTriangleSet L)
     {A B C C' : E} (hABC : AffineIndependent ℝ ![A, B, C]) (hL0 : L 0 = outline A B C)
     (hABC' : AffineIndependent ℝ ![A, B, C'])
     (hmiss1 : ∀ p ∈ convexHull ℝ ({A, C, C'} : Set E) ∪ convexHull ℝ ({B, C, C'} : Set E),
@@ -3719,19 +3719,19 @@ private theorem move0_step {L : Fin 3 → Set E} (hL : IsTriangleSet L)
       IsTriangleSet (Function.update L 0 (outline A B C')) := by
   have hem : ElementaryMove L (Function.update L 0 (outline A B C')) :=
     ⟨hL, 0, A, B, C, C', hABC, hL0,
-      (not_mem_line_iff_affIndep3 (affIndep3_ne hABC).1).mpr hABC',
+      (qU (qm hABC).1).mpr hABC',
       fun i hi => by
-        rcases fin3_cases i with rfl | rfl | rfl
+        rcases qV i with rfl | rfl | rfl
         exacts [(hi rfl).elim, Set.disjoint_left.mpr hmiss1, Set.disjoint_left.mpr hmiss2], rfl⟩
-  exact ⟨Or.inl (.single hem), elementaryMove_right_isTriangleSet hem⟩
+  exact ⟨Or.inl (.single hem), qQ hem⟩
 
-private theorem zplane_affIndep {A B C : E}
+private theorem qp {A B C : E}
     (hdet : (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0) :
     AffineIndependent ℝ ![A, B, C] :=
-  (affIndep3_iff_cross3_ne_zero A B C).mpr fun h0 =>
+  (qD A B C).mpr fun h0 =>
     hdet (by simpa [cross3] using congrArg (fun v : E => v 2) h0)
 
-private theorem zplane_vertices_order {S : Set E} (hoff : OffAxes0 S)
+private theorem zplane_vertices_order {S : Set E} (hoff : zB S)
     {a0 b0 : ℝ} (hab : a0 < b0) (hout : {x : ℝ | !₂[x, 0, 0] ∈ S} = {a0, b0}) :
     ∃ A B C : E, AffineIndependent ℝ ![A, B, C] ∧ S = outline A B C ∧
       A 2 = 0 ∧ B 2 = 0 ∧ C 2 = 0 ∧ A 0 ≠ 0 ∧ B 0 ≠ 0 ∧ C 0 ≠ 0 ∧
@@ -3741,15 +3741,15 @@ private theorem zplane_vertices_order {S : Set E} (hoff : OffAxes0 S)
   have hsame_false : (0 < U 1 ∧ 0 < V 1 ∧ 0 < W 1) ∨ (U 1 < 0 ∧ V 1 < 0 ∧ W 1 < 0) → False := by
     intro hsame
     have hm : !₂[a0, 0, 0] ∈ convexHull ℝ ({U, V, W} : Set E) :=
-      outline_subset_convexHull U V W ((Set.ext_iff.mp hout a0).mpr (Set.mem_insert _ _))
-    rcases (mem_convexHull3_iff U V W !₂[a0, 0, 0]).mp hm with ⟨a, b, c, ha, hb, hc, hs, heq⟩
+      qN U V W ((Set.ext_iff.mp hout a0).mpr (Set.mem_insert _ _))
+    rcases (qE U V W !₂[a0, 0, 0]).mp hm with ⟨a, b, c, ha, hb, hc, hs, heq⟩
     have hy : a * U 1 + b * V 1 + c * W 1 = 0 := (congrArg (fun p : E => p 1) heq).symm
     exact hsame.elim (fun ⟨h1, h2, h3⟩ => (add3_pos ha hb hc hs h1 h2 h3).ne' hy)
       (fun ⟨h1, h2, h3⟩ => (add3_neg ha hb hc hs h1 h2 h3).ne hy)
   have htwo1 : ∃ P Q R : E, AffineIndependent ℝ ![P, Q, R] ∧ outline U V W = outline P Q R ∧
       P 2 = 0 ∧ Q 2 = 0 ∧ R 2 = 0 ∧ P 0 ≠ 0 ∧ Q 0 ≠ 0 ∧ R 0 ≠ 0 ∧
       ((0 < P 1 ∧ 0 < Q 1 ∧ R 1 < 0) ∨ (P 1 < 0 ∧ Q 1 < 0 ∧ 0 < R 1)) := by
-    have hp := affIndep3_perm hUVW; have ho := outline_perm U V W
+    have hp := qF hUVW; have ho := qJ U V W
     rcases lt_or_gt_of_ne hUy with h1 | h1 <;>
       rcases lt_or_gt_of_ne hVy with h2 | h2 <;>
       rcases lt_or_gt_of_ne hWy with h3 | h3
@@ -3805,12 +3805,12 @@ private theorem zplane_vertices_order {S : Set E} (hoff : OffAxes0 S)
   rcases hma with ha | ha <;> rcases hmb with hb | hb
   · exact (hab.ne (huniq Q a0 b0 hQR ha hb)).elim
   · exact ⟨P, Q, R, hPQR, heq, hPz, hQz, hRz, hPx, hQx, hRx, hsgn, hb, ha⟩
-  · exact ⟨Q, P, R, (affIndep3_perm hPQR).2.1, heq.trans ((outline_perm P Q R).2.1).symm,
+  · exact ⟨Q, P, R, (qF hPQR).2.1, heq.trans ((qJ P Q R).2.1).symm,
       hQz, hPz, hRz, hQx, hPx, hRx,
       hsgn.imp (fun ⟨k1, k2, k3⟩ => ⟨k2, k1, k3⟩) (fun ⟨k1, k2, k3⟩ => ⟨k2, k1, k3⟩), hb, ha⟩
   · exact (hab.ne (huniq P a0 b0 hPR ha hb)).elim
 
-private theorem seg_xint_eq {U V : E} {x0 : ℝ} (h : !₂[x0, 0, 0] ∈ segment ℝ U V) :
+private theorem zC {U V : E} {x0 : ℝ} (h : !₂[x0, 0, 0] ∈ segment ℝ U V) :
     U 0 * V 1 - U 1 * V 0 = x0 * (V 1 - U 1) := by
   rcases h with ⟨a, b, _, _, hs, hq⟩
   have hx : a * U 0 + b * V 0 = x0 := congrArg (fun p : E => p 0) hq
@@ -3822,60 +3822,60 @@ private theorem seg_xint_eq {U V : E} {x0 : ℝ} (h : !₂[x0, 0, 0] ∈ segment
           (V 0 - U 0) * ((1 - b) * U 1 + b * V 1) := by ring
     _ = ((1 - b) * U 0 + b * V 0) * (V 1 - U 1) := by rw [hy, mul_zero, sub_zero]
 
-private theorem pos_cycle_both_pos {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_both_pos {L : Fin 3 → Set E} (h : qo L)
     {c1 d1 a2 b2 c2 d2 a0 b0 : ℝ} {B C : E}
     (h1z : a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2 ∧ d2 < b0)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1)
-    (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1z : qM (qB L 0) c1 d1)
+    (hi2z : qM (qB L 1) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 2)} = Set.Icc c2 d2)
     (hBz : B 2 = 0) (hCz : C 2 = 0) (hBCmul : B 1 * C 1 < 0)
     (hBa0 : !₂[a0, 0, 0] ∈ segment ℝ B C) (hboth : 0 < B 0 ∧ 0 < C 0)
     (hL1 : IsTriangleSet (Function.update L 0 (outline B C !₂[b0, 0, 0]))) :
-    IsTrivial (cycTriple (Function.update L 0 (outline B C !₂[b0, 0, 0]))) := by
+    IsTrivial (qB (Function.update L 0 (outline B C !₂[b0, 0, 0]))) := by
   set A1 : E := !₂[b0, 0, 0]
   set L1 := Function.update L 0 (outline B C A1)
   have h1x := h.1.2.2.1; have h2y := h.1.2.2.2
   have hb0p : 0 < b0 := h2x.1.trans (h2x.2.1.trans (h2x.2.2.1.trans h2x.2.2.2))
   have hL10pos : ∀ p ∈ L1 0, 0 < p 0 := by
     intro p hp; change p ∈ outline B C A1 at hp
-    rcases (mem_convexHull3_iff B C A1 p).mp (outline_subset_convexHull B C A1 hp)
+    rcases (qE B C A1 p).mp (qN B C A1 hp)
       with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
     change 0 < a * B 0 + b * C 0 + c * b0
     exact add3_pos ha hb hc hs hboth.1 hboth.2 hb0p
-  have hcyc1 : IsTriangleSet (cycTriple L1) :=
-    ⟨fun i => (affineEquiv_isTriangleSet cycEquiv hL1).1 (i + 1),
-      fun i j hij => (affineEquiv_isTriangleSet cycEquiv hL1).2 (i + 1) (j + 1)
+  have hcyc1 : IsTriangleSet (qB L1) :=
+    ⟨fun i => (qb qA hL1).1 (i + 1),
+      fun i j hij => (qb qA hL1).2 (i + 1) (j + 1)
         ((Equiv.addRight (1 : Fin 3)).injective.ne hij)⟩
-  have hc0z : ∀ p ∈ cycTriple L1 0, p 2 = 0 := by rintro _ ⟨p, hp, rfl⟩; exact h1x p hp
-  have hc1x : ∀ p ∈ cycTriple L1 1, p 0 = 0 := by rintro _ ⟨p, hp, rfl⟩; exact h2y p hp
-  have hc2y : ∀ p ∈ cycTriple L1 2, p 1 = 0 := by
+  have hc0z : ∀ p ∈ qB L1 0, p 2 = 0 := by rintro _ ⟨p, hp, rfl⟩; exact h1x p hp
+  have hc1x : ∀ p ∈ qB L1 1, p 0 = 0 := by rintro _ ⟨p, hp, rfl⟩; exact h2y p hp
+  have hc2y : ∀ p ∈ qB L1 2, p 1 = 0 := by
     rintro _ ⟨p, hp, rfl⟩; change p ∈ outline B C A1 at hp
-    refine coord_convexHull_zero (k := 2) ?_ p (outline_subset_convexHull B C A1 hp)
+    refine qI (k := 2) ?_ p (qN B C A1 hp)
     intro q hq; rcases hq with rfl | rfl | rfl; exacts [hBz, hCz, rfl]
-  have hd10 : Disjoint (convexHull ℝ (cycTriple L1 0)) (cycTriple L1 1) :=
-    axisNest_disjoint hc0z hc1x ⟨c1, d1, a2, b2, h1z.1, h1z.2.1, h1z.2.2, hi1z, hi2z⟩
-  have hd12 : Disjoint (convexHull ℝ (cycTriple L1 0)) (cycTriple L1 2) := by
-    change Disjoint (convexHull ℝ (cycEquiv '' L 1)) (cycEquiv '' L1 0)
-    rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]
+  have hd10 : Disjoint (convexHull ℝ (qB L1 0)) (qB L1 1) :=
+    zK hc0z hc1x ⟨c1, d1, a2, b2, h1z.1, h1z.2.1, h1z.2.2, hi1z, hi2z⟩
+  have hd12 : Disjoint (convexHull ℝ (qB L1 0)) (qB L1 2) := by
+    change Disjoint (convexHull ℝ (qA '' L 1)) (qA '' L1 0)
+    rw [← qG, Set.disjoint_image_iff qA.injective]
     exact Set.disjoint_left.mpr fun p hp1 hp0 =>
-      (hL10pos p hp0).ne' (coord_convexHull_zero h1x p hp1)
-  have hBCint := seg_xint_eq hBa0
-  have hd20 : Disjoint (convexHull ℝ (cycTriple L1 1)) (cycTriple L1 2) := by
-    change Disjoint (convexHull ℝ (cycEquiv '' L 2)) (cycEquiv '' L1 0)
-    rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]
+      (hL10pos p hp0).ne' (qI h1x p hp1)
+  have hBCint := zC hBa0
+  have hd20 : Disjoint (convexHull ℝ (qB L1 1)) (qB L1 2) := by
+    change Disjoint (convexHull ℝ (qA '' L 2)) (qA '' L1 0)
+    rw [← qG, Set.disjoint_image_iff qA.injective]
     refine Set.disjoint_left.mpr fun p hp2 hp0 => ?_
     simp only [L1, Function.update_self] at hp0
-    have hpz : p 2 = 0 := coord_convexHull_zero (k := 2)
+    have hpz : p 2 = 0 := qI (k := 2)
       (fun q hq => by rcases hq with rfl | rfl | rfl; exacts [hBz, hCz, rfl])
-      p (outline_subset_convexHull B C A1 hp0)
-    have hp : p = !₂[p 0, 0, 0] := vec3_ext rfl (coord_convexHull_zero h2y p hp2) hpz
+      p (qN B C A1 hp0)
+    have hp : p = !₂[p 0, 0, 0] := qC rfl (qI h2y p hp2) hpz
     have hm2 : c2 ≤ p 0 ∧ p 0 ≤ d2 := Set.mem_Icc.mp ((Set.ext_iff.mp h2chx (p 0)).mp (hp ▸ hp2))
     have hp0' : !₂[p 0, 0, 0] ∈ outline B C A1 := hp ▸ hp0
     rcases hp0' with (hs | hs) | hs
     · have hne : C 1 - B 1 ≠ 0 := fun k => by
         rw [sub_eq_zero.mp k] at hBCmul; exact not_lt_of_ge (mul_self_nonneg _) hBCmul
-      have : p 0 = a0 := mul_right_cancel₀ hne ((seg_xint_eq hs).symm.trans hBCint)
+      have : p 0 = a0 := mul_right_cancel₀ hne ((zC hs).symm.trans hBCint)
       linarith
     · rcases hs with ⟨u, v, _, _, huv, hq⟩
       have hy : u * C 1 + v * 0 = 0 := congrArg (fun q : E => q 1) hq
@@ -3891,7 +3891,7 @@ private theorem pos_cycle_both_pos {L : Fin 3 → Set E} (h : CoordGenPos L)
       have hx : u * b0 + v * B 0 = p 0 := congrArg (fun q : E => q 0) hq
       rw [hv0, zero_mul, add_zero, show u = 1 by linarith, one_mul] at hx
       linarith
-  rcases (show OffAxes0 (cycTriple L1 0) from h.2.2.1) with
+  rcases (show zB (qB L1 0) from h.2.2.1) with
     ⟨U1, V1, W1, hU1, h1eq, _, _, _, hU1x, _, _, hU1y, _, _, _⟩
   exact shrink0_and_finish hcyc1 hc1x hc2y hU1 h1eq hU1x hU1y hd10 hd12
     (Or.inl ⟨h.2.2.2, hd20⟩)
@@ -3907,8 +3907,8 @@ private theorem pos_cycle_d7_1 {S1 : Set E} (h1x : ∀ p ∈ S1, p 0 = 0)
     (hslab1 : ∀ p, p 0 = 0 → c0' ≤ p 1 → p 1 ≤ B1y → |p 2| < ε1 → p ∉ S1) :
     Disjoint (convexHull ℝ (outline B2 !₂[N 0, N 1, -Z] !₂[xR, -η, -Z])) S1 := by
   refine Set.disjoint_left.mpr fun p hp0 hp1 => ?_
-  rw [convexHull_outline] at hp0
-  rcases (mem_convexHull3_iff B2 !₂[N 0, N 1, -Z] !₂[xR, -η, -Z] p).mp hp0
+  rw [qY] at hp0
+  rcases (qE B2 !₂[N 0, N 1, -Z] !₂[xR, -η, -Z] p).mp hp0
     with ⟨u, v, w, _, hv, hw, hs, rfl⟩
   have hmNx : 0 < min (N 0) xR := lt_min hNx hxR_pos
   have hx0 : u * B2 0 + v * N 0 + w * xR = 0 := h1x _ hp1
@@ -3978,14 +3978,14 @@ private theorem pos_cycle_ray_col {N X Y : E} {c0' a0 r : ℝ} (hNx : 0 < N 0) (
     _ = (1 - r) * (c0' * N 0) + r * (c0' * (N 0 - X 0)) := by rw [ha0c, ha, ← hc]
     _ = c0' * (N 0 - ((1 - r) * 0 + r * X 0)) := by ring
 
-private theorem miss1_zplane {S1 : Set E} {a1 b1 : ℝ} (h1x : ∀ p ∈ S1, p 0 = 0)
+private theorem zq {S1 : Set E} {a1 b1 : ℝ} (h1x : ∀ p ∈ S1, p 0 = 0)
     (h1out : {y : ℝ | !₂[0, y, 0] ∈ S1} = {a1, b1}) {X Y Z : E}
     (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0)
     (hy : ∀ y : ℝ, !₂[0, y, 0] ∈ convexHull ℝ ({X, Y, Z} : Set E) → a1 < y ∧ y < b1) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ S1 := fun p hp hp1 => by
-  have hz := coord_convexHull_zero (k := 2)
+  have hz := qI (k := 2)
     (fun q hq => by rcases hq with rfl | rfl | rfl; exacts [hX, hY, hZ]) p hp
-  have hpe : p = !₂[0, p 1, 0] := vec3_ext (h1x p hp1) rfl hz
+  have hpe : p = !₂[0, p 1, 0] := qC (h1x p hp1) rfl hz
   have hk := hy (p 1) (hpe ▸ hp)
   rcases (Set.ext_iff.mp h1out (p 1)).mp (hpe ▸ hp1) with e | e <;> (change p 1 = _ at e; linarith)
 
@@ -3994,9 +3994,9 @@ private theorem miss2_zplane {S2 : Set E} {c2 d2 : ℝ} (h2y : ∀ p ∈ S2, p 1
     (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0)
     (hx : ∀ x : ℝ, !₂[x, 0, 0] ∈ convexHull ℝ ({X, Y, Z} : Set E) → x < c2 ∨ d2 < x) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ S2 := fun p hp hp2 => by
-  have hz := coord_convexHull_zero (k := 2)
+  have hz := qI (k := 2)
     (fun q hq => by rcases hq with rfl | rfl | rfl; exacts [hX, hY, hZ]) p hp
-  have hpe : p = !₂[p 0, 0, 0] := vec3_ext rfl (h2y p hp2) hz
+  have hpe : p = !₂[p 0, 0, 0] := qC rfl (h2y p hp2) hz
   have hk := hx (p 0) (hpe ▸ hp)
   rcases (Set.ext_iff.mp h2out (p 0)).mp (hpe ▸ hp2) with e | e <;>
     (change p 0 = _ at e; rcases hk with k | k <;> linarith)
@@ -4017,7 +4017,7 @@ private theorem q4_miss_helper {L1 L2 : Set E} {R2 xR : ℝ}
     (X Y : E) (hx1 : 0 < X 0) (hx2 : 0 < Y 0) (hy1 : X 1 < 0) (hy2 : Y 1 < 0) :
     ∀ p ∈ convexHull ℝ ({X, Y, (!₂[xR, 0, 0] : E)} : Set E), p ∉ L1 ∧ p ∉ L2 := by
   intro p hp
-  rcases (mem_convexHull3_iff X Y !₂[xR, 0, 0] p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+  rcases (qE X Y !₂[xR, 0, 0] p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
   refine ⟨fun hp1 => (add3_pos hu hv hw hs hx1 hx2 hxR_pos).ne' (by simpa using h1x _ hp1),
     fun hp2 => ?_⟩
   obtain ⟨hu0, hv0⟩ := eq0_of_add_mul_neg hu hv hy1 hy2 (by simpa using h2y _ hp2)
@@ -4027,15 +4027,15 @@ private theorem q4_miss_helper {L1 L2 : Set E} {R2 xR : ℝ}
 
 private theorem pos_cycle_L5_ray2 {L2 : Set E} {a2 b2 c2 d2 a0 : ℝ}
     (h1z_pos : 0 < a2) (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2)
-    (hi2z : AxisInterval (cycEquiv '' L2) a2 b2)
+    (hi2z : qM (qA '' L2) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ L2} = Set.Icc c2 d2) :
     ∀ z : ℝ, z ≤ 0 → !₂[a0, 0, z] ∉ L2 := fun z hz hp2 => by
-  have hm : !₂[0, a2, 0] ∈ convexHull ℝ (cycEquiv '' L2) :=
+  have hm : !₂[0, a2, 0] ∈ convexHull ℝ (qA '' L2) :=
     (Set.ext_iff.mp hi2z.2.1 a2).mpr ⟨le_rfl, hi2z.1.le⟩
-  rw [← affineEquiv_convexHull] at hm
+  rw [← qG] at hm
   rcases hm with ⟨q, hq, hqe⟩
   have hqa : !₂[0, 0, a2] ∈ convexHull ℝ (L2) := by
-    have hqe' : q = !₂[0, 0, a2] := cycEquiv.injective (hqe.trans (vec3_ext rfl rfl rfl))
+    have hqe' : q = !₂[0, 0, a2] := qA.injective (hqe.trans (qC rfl rfl rfl))
     rwa [← hqe']
   have hd : 0 < a2 - z := sub_pos.mpr (lt_of_le_of_lt hz h1z_pos)
   set t := a2 / (a2 - z)
@@ -4044,7 +4044,7 @@ private theorem pos_cycle_L5_ray2 {L2 : Set E} {a2 b2 c2 d2 a0 : ℝ}
   have hmc := convex_convexHull ℝ (L2) hqa (subset_convexHull ℝ _ hp2)
     (sub_nonneg.mpr ht1) ht0.le (sub_add_cancel 1 t)
   have hpt : (1 - t) • (!₂[0, 0, a2] : E) + t • !₂[a0, 0, z] = !₂[t * a0, 0, 0] :=
-    vec3_ext (by simp) (by simp) (by
+    qC (by simp) (by simp) (by
       change (1 - t) * a2 + t * z = 0
       exact mul_right_cancel₀ hd.ne' (by
         rw [zero_mul, add_mul, sub_mul, one_mul, sub_mul, mul_right_comm t a2,
@@ -4053,12 +4053,12 @@ private theorem pos_cycle_L5_ray2 {L2 : Set E} {a2 b2 c2 d2 a0 : ℝ}
     (by change !₂[t * a0, 0, 0] ∈ convexHull ℝ L2; rwa [← hpt]))
   nlinarith [h2x.1, h2x.2.1]
 
-private theorem pos_cycle_from_L7 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_L7 {L : Fin 3 → Set E} (h : qo L)
     {c1 d1 a2 b2 c0' R2 xR η Mny Z ε1 : ℝ} {B1 B2 N : E}
     (hc0pos : 0 < c0') (hη : 0 < η) (hMny : 0 < Mny) (hZ : 0 < Z)
     (hMny_eq : Mny = max (-N 1) η) (hZ_eq : Z = (c0' + Mny) / c0' * (R2 + 1))
     (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2coord : ∀ p ∈ convexHull ℝ (L 2), p 0 ≤ R2 ∧ -R2 ≤ p 2)
     (hNx : 0 < N 0) (hxR_pos : 0 < xR)
     (hB2z : B2 2 = 0) (hB2x : B2 0 < 0) (hB2y_lo : c0' < B2 1) (hB2y_hi : B2 1 ≤ B1 1)
@@ -4081,8 +4081,8 @@ private theorem pos_cycle_from_L7 {L : Fin 3 → Set E} (h : CoordGenPos L)
       hNx hxR_pos hZ hB2_zbd hB2_eq hyA3 hslab1
   have hd7_2 : Disjoint (convexHull ℝ (L7 0)) (L 2) := by
     refine Set.disjoint_left.mpr fun p hp0 hp2 => ?_
-    simp only [L7, Function.update_self, convexHull_outline] at hp0
-    rcases (mem_convexHull3_iff B2 N' A3' p).mp hp0 with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+    simp only [L7, Function.update_self, qY] at hp0
+    rcases (qE B2 N' A3' p).mp hp0 with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
     have hy0 : u * B2 1 = v * (-N 1) + w * η := by
       have := h2y _ hp2; simp [N', A3'] at this; linarith
     have hle : (1 - (v + w)) * c0' ≤ (v + w) * Mny :=
@@ -4108,21 +4108,21 @@ private theorem pos_cycle_from_L7 {L : Fin 3 → Set E} (h : CoordGenPos L)
   have hd12 : Disjoint (convexHull ℝ (L7 1)) (L7 2) := by
     simp only [L7, Function.update_of_ne (fun k : (1 : Fin 3) = 0 => by cases k),
       Function.update_of_ne (fun k : (2 : Fin 3) = 0 => by cases k)]
-    have hd' := axisNest_disjoint (cycTriple_coordPlanes h.1).2.1
-      (cycTriple_coordPlanes h.1).2.2.1
+    have hd' := zK (qn h.1).2.1
+      (qn h.1).2.2.1
       ⟨c1, d1, a2, b2, h1z.2.1, h1z.2.2.1, h1z.2.2.2, hi1z, hi2z⟩
-    change Disjoint (convexHull ℝ (cycEquiv '' L 1)) (cycEquiv '' L 2) at hd'
-    rwa [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective] at hd'
+    change Disjoint (convexHull ℝ (qA '' L 1)) (qA '' L 2) at hd'
+    rwa [← qG, Set.disjoint_image_iff qA.injective] at hd'
   exact shrink0_and_finish hL7 (by simpa [L7] using h1x) (by simpa [L7] using h2y)
-    (affIndep3_perm hB2N'A3').2.2.2.1 (by simp [L7, (outline_perm B2 N' A3').2.2.2.1])
+    (qF hB2N'A3').2.2.2.1 (by simp [L7, (qJ B2 N' A3').2.2.2.1])
     hxR_pos.ne' (neg_ne_zero.mpr hη.ne')
     (by simpa [L7] using hd7_1) (by simpa [L7] using hd7_2)
-    (Or.inl ⟨by simpa [L7, cycTriple] using h.2.2.1, hd12⟩)
+    (Or.inl ⟨by simpa [L7, qB] using h.2.2.1, hd12⟩)
 
-private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : qo L)
     {c1 d1 a2 b2 d2 a0 c0' R2 xR ε1 : ℝ} {B1 B2 N : E}
     (hc0pos : 0 < c0') {c2 : ℝ} (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2) (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2coord : ∀ p ∈ convexHull ℝ (L 2), p 0 ≤ R2 ∧ -R2 ≤ p 2)
     (hNx : 0 < N 0) (hNy : N 1 < 0)
     (hxR_pos : 0 < xR) (hxR_R2 : max d2 R2 < xR / 2) (hxR_B2x : 2 * (-B2 0) < xR)
@@ -4142,7 +4142,7 @@ private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
   have h1x := h.1.2.2.1; have h2y := h.1.2.2.2
   set A2 : E := !₂[xR, 0, 0]
   set η := c0' / 4
-  have hη : 0 < η := div_pos hc0pos real_four_pos
+  have hη : 0 < η := div_pos hc0pos qe
   set Mny := max (-N 1) η
   have hMny : 0 < Mny := lt_of_lt_of_le hη (le_max_right _ _)
   set Z := (c0' + Mny) / c0' * (R2 + 1)
@@ -4178,7 +4178,7 @@ private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
     have : 4 * η < B2 1 := by dsimp only [η]; linarith
     nlinarith
   have hB2N'A3' : AffineIndependent ℝ ![B2, N', A3'] :=
-    (affIndep3_iff_cross3_ne_zero B2 N' A3').mpr fun h0 => by
+    (qD B2 N' A3').mpr fun h0 => by
       have hz0 : (N 0 - B2 0) * (-η - B2 1) - (N 1 - B2 1) * (xR - B2 0) = 0 := by
         simpa [cross3, N', A3'] using congrArg (fun q : E => q 2) h0
       have hid : B2 1 * ((N 1 - B2 1) * (xR - B2 0) - (N 0 - B2 0) * (-η - B2 1)) =
@@ -4205,12 +4205,12 @@ private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
       IsTriangleSet (Function.update L 0 (outline B2 N' A3')) := by
     have h1e : L6 1 = L 1 := Function.update_of_ne (fun k : (1 : Fin 3) = 0 => by cases k) ..
     have h2e : L6 2 = L 2 := Function.update_of_ne (fun k : (2 : Fin 3) = 0 => by cases k) ..
-    have hm := move0_step hL6 (affIndep3_perm hA2B2N').2.2.1
-      ((Function.update_self 0 (outline A2 B2 N') L).trans (outline_perm A2 B2 N').2.2.1.symm)
+    have hm := zQ hL6 (qF hA2B2N').2.2.1
+      ((Function.update_self 0 (outline A2 B2 N') L).trans (qJ A2 B2 N').2.2.1.symm)
       hB2N'A3'
       (fun p hp => by
         rw [h1e]; rcases hp with hp | hp
-        · rcases (mem_convexHull3_iff B2 A2 A3' p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        · rcases (qE B2 A2 A3' p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
           intro hp1
           have hx0 : u * B2 0 + (v + w) * xR = 0 := by
             have := h1x _ hp1; simp [A2, A3'] at this; linarith
@@ -4226,7 +4226,7 @@ private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
           exact (hQ4A2 A3' N' hxR_pos hNx (neg_lt_zero.mpr hη) hNy p hp).1)
       (fun p hp => by
         rw [h2e]; rcases hp with hp | hp
-        · rcases (mem_convexHull3_iff B2 A2 A3' p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        · rcases (qE B2 A2 A3' p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
           intro hp2
           have hw_eq : w * η = u * B2 1 := by
             have := h2y _ hp2; simp [A2, A3'] at this; linarith
@@ -4262,16 +4262,16 @@ private theorem pos_cycle_from_L6 {L : Fin 3 → Set E} (h : CoordGenPos L)
         (xR * B2 1 + B2 0 * η) / (xR - B2 0) := by
       rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, neg_mul_neg]
     exact ⟨he ▸ k1, he ▸ k2⟩
-  exact (isTrivial_uCombIsotopic_iff (L := L6)
+  exact (qW (L := L6)
       (M := Function.update L 0 (outline B2 N' A3')) ⟨Equiv.refl _, hmv7.1⟩).mpr
     (pos_cycle_from_L7 h hc0pos hη hMny hZ rfl rfl h1z hi1z hi2z h2coord hNx hxR_pos
       hB2z hB2x hB2y_lo hB2y_hi hB2_eq hB2_zbd hyA3 hslab1 hB2N'A3' hmv7.2)
 
-private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : qo L)
     {c1 d1 a2 b2 c2 d2 a0 c0' R2 xR ε1 : ℝ} {B1 B2 N : E}
     (hc0pos : 0 < c0') (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 2)} = Set.Icc c2 d2)
     (h2coord : ∀ p ∈ convexHull ℝ (L 2), p 0 ≤ R2 ∧ -R2 ≤ p 2)
     (hNz : N 2 = 0) (hNx : 0 < N 0) (hNy : N 1 < 0)
@@ -4289,7 +4289,7 @@ private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
   have h1x := h.1.2.2.1; have h2y := h.1.2.2.2
   set A2 : E := !₂[xR, 0, 0]
   set η := c0' / 4
-  have hη : 0 < η := div_pos hc0pos real_four_pos
+  have hη : 0 < η := div_pos hc0pos qe
   set Mny := max (-N 1) η
   have hMny : 0 < Mny := lt_of_lt_of_le hη (le_max_right _ _)
   set Z := (c0' + Mny) / c0' * (R2 + 1)
@@ -4310,7 +4310,7 @@ private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
       (div_le_div_of_nonneg_left (mul_nonneg (neg_nonneg.mpr hB2x.le) hZ.le) hmNx hmd) hB2_zbd)
   set N' : E := !₂[N 0, N 1, -Z]
   have hA2B2N' : AffineIndependent ℝ ![A2, B2, N'] :=
-    (affIndep3_iff_cross3_ne_zero A2 B2 N').mpr fun h0 => by
+    (qD A2 B2 N').mpr fun h0 => by
       have : B2 1 * (-Z) = 0 := by
         have h1 := congrArg (fun q : E => q 0) h0
         change (B2 1 - 0) * (-Z - 0) - (B2 2 - 0) * (N 1 - 0) = 0 at h1
@@ -4320,14 +4320,14 @@ private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
       IsTriangleSet (Function.update L 0 (outline A2 B2 N')) := by
     have h1e : L5 1 = L 1 := Function.update_of_ne (fun k : (1 : Fin 3) = 0 => by cases k) ..
     have h2e : L5 2 = L 2 := Function.update_of_ne (fun k : (2 : Fin 3) = 0 => by cases k) ..
-    have hm := move0_step hL5 (affIndep3_perm hNA2B2).2.2.1
-      ((Function.update_self 0 (outline N A2 B2) L).trans (outline_perm N A2 B2).2.2.1.symm)
+    have hm := zQ hL5 (qF hNA2B2).2.2.1
+      ((Function.update_self 0 (outline N A2 B2) L).trans (qJ N A2 B2).2.2.1.symm)
       hA2B2N'
       (fun p hp => by
         rw [h1e]; rcases hp with hp | hp
         · rw [Set.pair_comm N N', Set.insert_comm A2 N', Set.pair_comm A2 N] at hp
           exact (hQ4A2 N' N hNx hNx hNy hNy p hp).1
-        · rcases (mem_convexHull3_iff B2 N N' p).mp hp with ⟨u, v, w, _, hv, hw, hs, rfl⟩
+        · rcases (qE B2 N N' p).mp hp with ⟨u, v, w, _, hv, hw, hs, rfl⟩
           intro hp1
           have hx0 : u * B2 0 + (1 - u) * N 0 = 0 := by
             have : u * B2 0 + v * N 0 + w * N 0 = 0 := by simpa [N'] using h1x _ hp1
@@ -4353,7 +4353,7 @@ private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
         rw [h2e]; rcases hp with hp | hp
         · rw [Set.pair_comm N N', Set.insert_comm A2 N', Set.pair_comm A2 N] at hp
           exact (hQ4A2 N' N hNx hNx hNy hNy p hp).2
-        · rcases (mem_convexHull3_iff B2 N N' p).mp hp with ⟨u, v, w, _, _, hw, hs, rfl⟩
+        · rcases (qE B2 N N' p).mp hp with ⟨u, v, w, _, _, hw, hs, rfl⟩
           intro hp2
           have hy0 : u * B2 1 + (1 - u) * N 1 = 0 := by
             have : u * B2 1 + v * N 1 + w * N 1 = 0 := by simpa [N'] using h2y _ hp2
@@ -4367,23 +4367,23 @@ private theorem pos_cycle_from_L5 {L : Fin 3 → Set E} (h : CoordGenPos L)
               _ = N 0 * B2 1 - B2 0 * N 1 + (B2 0 - N 0) * (u * B2 1 + (1 - u) * N 1) := by ring
               _ = N 0 * B2 1 - B2 0 * N 1 := by rw [hy0, mul_zero, add_zero]
           have hpeq : u • B2 + v • N + w • N' = !₂[a0, 0, -(w * Z)] :=
-            vec3_ext hx_eq (h2y _ hp2) (by simp [hB2z, hNz, N'])
+            qC hx_eq (h2y _ hp2) (by simp [hB2z, hNz, N'])
           exact hray2 (-(w * Z)) (neg_nonpos.mpr (mul_nonneg hw hZ.le)) (hpeq ▸ hp2))
     dsimp only [L5] at hm; rwa [Function.update_idem] at hm
-  exact (isTrivial_uCombIsotopic_iff ⟨Equiv.refl _, hmv6.1⟩).mpr
+  exact (qW ⟨Equiv.refl _, hmv6.1⟩).mpr
     (pos_cycle_from_L6 (B1 := B1) h hc0pos h1z h2x hi1z hi2z h2coord hNx hNy
     hxR_pos hxR_R2 hxR_B2x hB2z hB2x hB2y_lo hB2y_hi hB2_eq hB2a0_eq hxR_slope2 hB2_zbd hR2
     hslab1 hA2B2N' hmv6.2)
 
 private theorem pos_cycle_L3_slab {L1 : Set E} {a1 b1 c0' B1y : ℝ}
-    (hi1y : AxisInterval L1 a1 b1) (hc0a : a1 < c0') (hB1y_lo : c0' < B1y) (hB1y_hi : B1y < b1)
+    (hi1y : qM L1 a1 b1) (hc0a : a1 < c0') (hB1y_lo : c0' < B1y) (hB1y_hi : B1y < b1)
     (hL1comp : IsCompact L1) :
     ∃ ε1 > (0 : ℝ), ∀ p : E, p 0 = 0 → c0' ≤ p 1 → p 1 ≤ B1y → |p 2| < ε1 → p ∉ L1 := by
   set P0 : E := !₂[0, c0', 0]
   have hKdisj : Disjoint (segment ℝ P0 !₂[0, B1y, 0]) L1 :=
     Set.disjoint_left.mpr fun p ⟨u, v, hu, hv, hs, hq⟩ hp1 => by
       have hy : p 1 = u * c0' + v * B1y := by simpa [P0] using (congrArg (fun q : E => q 1) hq).symm
-      have hp : p = !₂[0, p 1, 0] := by rw [← hq]; refine vec3_ext ?_ ?_ ?_ <;> simp [P0]
+      have hp : p = !₂[0, p 1, 0] := by rw [← hq]; refine qC ?_ ?_ ?_ <;> simp [P0]
       rcases (Set.ext_iff.mp hi1y.2.2 (p 1)).mp (hp ▸ hp1) with e | e <;> change p 1 = _ at e
       · linarith [mul_le_mul_of_nonneg_left hB1y_lo.le hv, show (u + v) * c0' = c0' by rw [hs, one_mul]]
       · linarith [mul_le_mul_of_nonneg_left hB1y_lo.le hu, show (u + v) * B1y = B1y by rw [hs, one_mul]]
@@ -4396,13 +4396,13 @@ private theorem pos_cycle_L3_slab {L1 : Set E} {a1 b1 c0' B1y : ℝ}
     ⟨(B1y - p 1) / (B1y - c0'), (p 1 - c0') / (B1y - c0'),
       div_nonneg (sub_nonneg.mpr hhi) hd.le, div_nonneg (sub_nonneg.mpr hlo) hd.le,
       by rw [← add_div, show B1y - p 1 + (p 1 - c0') = B1y - c0' by ring, div_self hd.ne'],
-      vec3_ext (by simp [P0, q]) (by
+      qC (by simp [P0, q]) (by
         change (B1y - p 1) / (B1y - c0') * c0' + (p 1 - c0') / (B1y - c0') * B1y = p 1
         rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hd.ne']; ring)
         (by simp [P0, q])⟩
   have hnm : ‖q - p‖ = |p 2| := by
     rw [← sq_eq_sq₀ (norm_nonneg _) (abs_nonneg _), sq_abs, ← real_inner_self_eq_norm_sq,
-      inner_eq_sum3]; simp [q, hp0]; ring
+      qc]; simp [q, hp0]; ring
   linarith [hsep1 q hq p hp1]
 
 private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : ℝ} {B1 B2 N : E}
@@ -4427,7 +4427,7 @@ private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : 
   set A2 : E := !₂[xR, 0, 0]
   refine ⟨?_, ?_⟩
   · rintro p (hp | hp)
-    · refine miss1_zplane h1x h1out hNz hB1z hB2z (fun y hy => ?_) p hp
+    · refine zq h1x h1out hNz hB1z hB2z (fun y hy => ?_) p hp
       have hs' : !₂[0, y, 0] ∈ segment ℝ B1 N := convexHull_min
         (fun q hq => by
           rcases hq with e | e | e <;> rw [e]
@@ -4444,8 +4444,8 @@ private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : 
           _ = N 0 * B1 1 - B1 0 * N 1 + (N 1 - B1 1) * (u * B1 0 + (1 - u) * N 0) := by ring
           _ = c0' * (N 0 - B1 0) := by rw [hx, mul_zero, add_zero, hB1_eq])
       exact ⟨by linarith, by linarith⟩
-    · refine miss1_zplane h1x h1out rfl hB1z hB2z (fun y hy => ?_) p hp
-      rcases (mem_convexHull3_iff A2 B1 B2 !₂[0, y, 0]).mp hy
+    · refine zq h1x h1out rfl hB1z hB2z (fun y hy => ?_) p hp
+      rcases (qE A2 B1 B2 !₂[0, y, 0]).mp hy
         with ⟨u, v, w, hu, hv, hw, hsu, hq⟩
       have hux : u * xR = -(v + w * s) * B1 0 := by
         have := congrArg (fun q : E => q 0) hq; simp [A2, hB2x_eq] at this; linarith
@@ -4463,7 +4463,7 @@ private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : 
           _ = (v + w * s) * (xR * (B1 1 - c0') + B1 0 * c0') := by rw [hB2y_eq, hux]; ring
       have hcoef : 0 ≤ xR * (B1 1 - c0') + B1 0 * c0' := by
         have hpos : 0 < (-B1 0) * (c0' / 4) :=
-          mul_pos (neg_pos.mpr hB1x) (div_pos hc0pos real_four_pos)
+          mul_pos (neg_pos.mpr hB1x) (div_pos hc0pos qe)
         linarith [show (-B1 0) * (c0' + c0' / 4) = -(B1 0 * c0') + (-B1 0) * (c0' / 4) by ring]
       have hlo : 0 ≤ y - c0' := nonneg_of_mul_nonneg_left
         (hid ▸ mul_nonneg (add_nonneg hv (mul_nonneg hw hs0.le)) hcoef) hxR_pos
@@ -4476,10 +4476,10 @@ private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : 
           exacts [right_mem_segment ℝ B1 N, left_mem_segment ℝ B1 N, hB2_seg1])
         (convex_segment B1 N) hx
       have : x = a0 := mul_right_cancel₀ (sub_neg.mpr (hNy.trans (hc0pos.trans hB1y_lo))).ne
-        (by linarith [seg_xint_eq hs', hB1a0_eq])
+        (by linarith [zC hs', hB1a0_eq])
       linarith [h2x.2.1]
     · refine miss2_zplane h2y h2x.2.2 h2out rfl hB1z hB2z (fun x hx => Or.inr ?_) p hp
-      rcases (mem_convexHull3_iff A2 B1 B2 !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hsu, hq⟩
+      rcases (qE A2 B1 B2 !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hsu, hq⟩
       have hy : v * B1 1 + w * B2 1 = 0 := by
         simpa [A2] using (congrArg (fun q : E => q 1) hq).symm
       obtain ⟨hv0, hw0⟩ := eq0_of_add_mul_neg hv hw
@@ -4489,12 +4489,12 @@ private theorem pos_cycle_L3_miss {L1 L2 : Set E} {a1 b1 c2 d2 a0 c0' R2 xR s : 
         simpa [A2, hv0, hw0, show u = 1 by linarith] using congrArg (fun q : E => q 0) hq
       linarith [le_max_left d2 R2]
 
-private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : qo L)
     {a1 b1 c1 d1 a2 b2 c2 d2 a0 c0' R2 xR : ℝ} {B1 N : E}
     (ha1 : 0 < a1) (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2)
-    (hi1y : AxisInterval (L 1) a1 b1)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1y : qM (L 1) a1 b1)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 2)} = Set.Icc c2 d2)
     (h2outx : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     (hNz : N 2 = 0) (hNx : 0 < N 0) (hNy : N 1 < 0) (hc0a : a1 < c0')
@@ -4511,14 +4511,14 @@ private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
   set A2 : E := !₂[xR, 0, 0]
   have hc0pos : 0 < c0' := ha1.trans hc0a
   set Z := (c0' + max (-N 1) (c0' / 4)) / c0' * (R2 + 1)
-  have hZ : 0 < Z := mul_pos (div_pos (add_pos hc0pos (lt_of_lt_of_le (div_pos hc0pos real_four_pos) (le_max_right _ _))) hc0pos) (add_pos hR2 zero_lt_one)
-  rcases pos_cycle_L3_slab hi1y hc0a hB1y_lo hB1y_hi (isCompact_of_isTriangle (h.1.1.1 1))
+  have hZ : 0 < Z := mul_pos (div_pos (add_pos hc0pos (lt_of_lt_of_le (div_pos hc0pos qe) (le_max_right _ _))) hc0pos) (add_pos hR2 zero_lt_one)
+  rcases pos_cycle_L3_slab hi1y hc0a hB1y_lo hB1y_hi (zc (h.1.1.1 1))
     with ⟨ε1, hε1, hslab1⟩
   set mNx := min (N 0) xR
   have hmNx : 0 < mNx := lt_min hNx hxR_pos
   obtain ⟨s, hs_def⟩ : ∃ s : ℝ, s = min (1 / 2 : ℝ) (ε1 * mNx / (2 * (-B1 0) * Z)) := ⟨_, rfl⟩
-  have hs0 : 0 < s := hs_def ▸ lt_min half_pos_one (div_pos (mul_pos hε1 hmNx) (mul_pos (mul_pos zero_lt_two (neg_pos.mpr hB1x)) hZ))
-  have hs1 : s < 1 := hs_def ▸ (min_le_left _ _).trans_lt half_lt_one'
+  have hs0 : 0 < s := hs_def ▸ lt_min qa (div_pos (mul_pos hε1 hmNx) (mul_pos (mul_pos zero_lt_two (neg_pos.mpr hB1x)) hZ))
+  have hs1 : s < 1 := hs_def ▸ (min_le_left _ _).trans_lt zE'
   obtain ⟨B2, hB2⟩ : ∃ B2 : E, B2 = (1 - s) • P0 + s • B1 := ⟨_, rfl⟩
   have hB2z : B2 2 = 0 := by
     rw [hB2]; change (1 - s) * 0 + s * B1 2 = 0; rw [hB1z, mul_zero, mul_zero, add_zero]
@@ -4545,7 +4545,7 @@ private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
     ⟨N 0 / (N 0 - B1 0), -B1 0 / (N 0 - B1 0), div_nonneg hNx.le hd1.le,
       div_nonneg (neg_nonneg.mpr hB1x.le) hd1.le,
       by rw [← add_div, ← sub_eq_add_neg, div_self hd1.ne'],
-      vec3_ext (by change N 0 / _ * B1 0 + -B1 0 / _ * N 0 = 0
+      qC       (by change N 0 / _ * B1 0 + -B1 0 / _ * N 0 = 0
                    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div,
                      show N 0 * B1 0 + -B1 0 * N 0 = 0 by ring, zero_div])
         (by change N 0 / _ * B1 1 + -B1 0 / _ * N 1 = c0'
@@ -4555,7 +4555,7 @@ private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
   have hB2_seg1 : B2 ∈ segment ℝ B1 N :=
     (convex_segment B1 N).segment_subset hP0_seg1 (left_mem_segment ℝ B1 N)
       ⟨1 - s, s, sub_nonneg.mpr hs1.le, hs0.le, sub_add_cancel 1 s, hB2.symm⟩
-  have hNA2B2 : AffineIndependent ℝ ![N, A2, B2] := (affIndep3_perm (zplane_affIndep (by
+  have hNA2B2 : AffineIndependent ℝ ![N, A2, B2] := (qF (qp (by
     have : (N 0 - B2 0) * (A2 1 - B2 1) - (N 1 - B2 1) * (A2 0 - B2 0) =
         (xR - a0) * (B2 1 - N 1) := by
       simp only [A2, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [hB2a0_eq]
@@ -4570,11 +4570,11 @@ private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
     obtain ⟨hmiss1, hmiss2⟩ := pos_cycle_L3_miss h.1.2.2.1 h.1.2.2.2 hi1y.2.2 h2outx h2x
       hc0pos hc0a hNz hNx hNy hB1z hB1x hB1y_lo hB1y_hi hB1_eq hB1a0_eq hxR_pos hxR_R2
       hxR_slope hs0 hB2z hB2x_eq hB2y_eq hB2y_lo hB2y_hi hB2_seg1
-    have hm := move0_step hL3 (affIndep3_perm hB1NA2).2.2.1
-      ((Function.update_self 0 (outline B1 N A2) L).trans (outline_perm B1 N A2).2.2.1.symm)
+    have hm := zQ hL3 (qF hB1NA2).2.2.1
+      ((Function.update_self 0 (outline B1 N A2) L).trans (qJ B1 N A2).2.2.1.symm)
       hNA2B2 (fun p hp => h1eq.symm ▸ hmiss1 p hp) (fun p hp => h2eq.symm ▸ hmiss2 p hp)
     rwa [Function.update_idem] at hm
-  exact (isTrivial_uCombIsotopic_iff ⟨Equiv.refl _, hmv5.1⟩).mpr
+  exact (qW ⟨Equiv.refl _, hmv5.1⟩).mpr
     (pos_cycle_from_L5 (B1 := B1) h hc0pos h1z h2x hi1z hi2z h2chx h2coord hNz hNx hNy
       hxR_pos hxR_R2
       (by rw [hB2x_eq, show 2 * -(s * B1 0) = s * (2 * -B1 0) by ring]
@@ -4585,12 +4585,12 @@ private theorem pos_cycle_from_L3 {L : Fin 3 → Set E} (h : CoordGenPos L)
           exact mul_le_mul_of_nonneg_left hxR_slope.le hs0.le)
       hB2_zbd hR2 hslab1 hNA2B2 hmv5.2)
 
-private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : qo L)
     {a1 b1 c1 d1 a2 b2 c2 d2 a0 b0 c0' : ℝ} {B1 N : E}
     (ha1 : 0 < a1) (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2 ∧ d2 < b0)
-    (hi1y : AxisInterval (L 1) a1 b1)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi1y : qM (L 1) a1 b1)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 2)} = Set.Icc c2 d2)
     (h2outx : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     (hNz : N 2 = 0) (hNx : 0 < N 0) (hNy : N 1 < 0) (hc0a : a1 < c0')
@@ -4607,12 +4607,12 @@ private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
     rcases h.1.1.1 2 with ⟨U, V, W, _, heq⟩
     have hc : IsCompact (convexHull ℝ ({U, V, W} : Set E)) :=
       (((Set.finite_singleton W).insert V).insert U).isCompact_convexHull ℝ
-    rwa [heq, convexHull_outline U V W]
+    rwa [heq, qY U V W]
   rcases h2comp.isBounded.exists_pos_norm_le with ⟨R2, hR2, hR2bd⟩
   have h2coord : ∀ p ∈ convexHull ℝ (L 2), p 0 ≤ R2 ∧ -R2 ≤ p 2 := by
     intro p hp
     have hsq : ‖p‖ ^ 2 ≤ R2 ^ 2 := (sq_le_sq₀ (norm_nonneg _) hR2.le).mpr (hR2bd p hp)
-    rw [← real_inner_self_eq_norm_sq, inner_eq_sum3] at hsq
+    rw [← real_inner_self_eq_norm_sq, qc] at hsq
     have h0 : |p 0| ≤ R2 := by
       rw [← sq_le_sq₀ (abs_nonneg _) hR2.le, sq_abs]; nlinarith [sq_nonneg (p 1), sq_nonneg (p 2)]
     have h2 : |p 2| ≤ R2 := by
@@ -4631,24 +4631,24 @@ private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
       dsimp only [s0]
       rw [add_mul, one_mul, div_mul_cancel₀ _ (sub_pos.mpr hB1y_lo).ne']; linarith
     have hm : s0 ≤ max m1 m2 := (le_max_right _ s0).trans (le_max_right m1 m2)
-    have hη : 0 < c0' / 4 := div_pos (ha1.trans hc0a) real_four_pos
+    have hη : 0 < c0' / 4 := div_pos (ha1.trans hc0a) qe
     nlinarith [mul_le_mul_of_nonneg_right hm (sub_pos.mpr hB1y_lo).le]
   rcases hxR_ex with ⟨xR, hxR_b0, hxR_R2, hxR_B1x, hxR_slope⟩
   have hxR_pos : 0 < xR := (h2x.1.trans (h2x.2.1.trans (h2x.2.2.1.trans h2x.2.2.2))).trans hxR_b0
   set A2 : E := !₂[xR, 0, 0]
-  have hB1NA2 : AffineIndependent ℝ ![B1, N, A2] := zplane_affIndep (by
+  have hB1NA2 : AffineIndependent ℝ ![B1, N, A2] := qp (by
     have : (N 0 - B1 0) * (A2 1 - B1 1) - (N 1 - B1 1) * (A2 0 - B1 0) =
         (xR - a0) * (B1 1 - N 1) := by
       simp only [A2, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [hB1a0_eq]
     rw [this]; exact mul_ne_zero (by linarith) (by linarith))
   have hmv3 : CombIsotopic L2 (Function.update L 0 (outline B1 N A2)) ∧
       IsTriangleSet (Function.update L 0 (outline B1 N A2)) := by
-    have hm := move0_step hmv2.2 (affIndep3_perm hNA1B1).2.2.2.1
-      ((Function.update_self ..).trans ((outline_perm N A1 B1).2.2.2.1).symm) hB1NA2
+    have hm := zQ hmv2.2 (qF hNA1B1).2.2.2.1
+      ((Function.update_self ..).trans ((qJ N A1 B1).2.2.2.1).symm) hB1NA2
       (by
         rintro p (hp | hp)
-        · refine miss1_zplane h.1.2.2.1 hi1y.2.2 hB1z rfl rfl (fun y hy => ?_) p hp
-          rcases (mem_convexHull3_iff B1 A1 A2 !₂[0, y, 0]).mp hy
+        · refine zq h.1.2.2.1 hi1y.2.2 hB1z rfl rfl (fun y hy => ?_) p hp
+          rcases (qE B1 A1 A2 !₂[0, y, 0]).mp hy
             with ⟨u, v, w, _, hv, hw, hs, hq⟩
           have hx : u * B1 0 + v * b0 + w * xR = 0 := by
             simpa [A1, A2] using (congrArg (fun q : E => q 0) hq).symm
@@ -4671,8 +4671,8 @@ private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
           have hlo : c0' < y := lt_of_mul_lt_mul_left
             (show (b0 - B1 0) * c0' < (b0 - B1 0) * y by rw [← hy']; nlinarith) (by linarith)
           exact ⟨by linarith, hhi⟩
-        · refine miss1_zplane h.1.2.2.1 hi1y.2.2 hNz rfl rfl (fun y hy => ?_) p hp
-          rcases (mem_convexHull3_iff N A1 A2 !₂[0, y, 0]).mp hy
+        · refine zq h.1.2.2.1 hi1y.2.2 hNz rfl rfl (fun y hy => ?_) p hp
+          rcases (qE N A1 A2 !₂[0, y, 0]).mp hy
             with ⟨u, v, w, hu, hv, hw, hs, hq⟩
           have hx : u * N 0 + v * b0 + w * xR = 0 := by
             simpa [A1, A2] using (congrArg (fun q : E => q 0) hq).symm
@@ -4682,7 +4682,7 @@ private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
         have hmx : ∀ {X : E}, X 2 = 0 → X 1 ≠ 0 →
             ∀ p ∈ convexHull ℝ ({X, A1, A2} : Set E), p ∉ L 2 := fun hXz hXy =>
           miss2_zplane h.1.2.2.2 h2x.2.2.1 h2outx hXz rfl rfl fun x hx => Or.inr (by
-            rcases (mem_convexHull3_iff _ A1 A2 !₂[x, 0, 0]).mp hx
+            rcases (qE _ A1 A2 !₂[x, 0, 0]).mp hx
               with ⟨u, v, w, _, hv, hw, hs, hq⟩
             have hu0 : u = 0 := (mul_eq_zero.mp
               (by simpa [A1, A2] using (congrArg (fun q : E => q 1) hq).symm)).resolve_right hXy
@@ -4696,16 +4696,16 @@ private theorem pos_cycle_from_L2 {L : Fin 3 → Set E} (h : CoordGenPos L)
     have hup : Function.update L2 0 (outline B1 N A2) = Function.update L 0 (outline B1 N A2) :=
       Function.update_idem ..
     exact ⟨hup ▸ hm.1, hup ▸ hm.2⟩
-  exact (isTrivial_uCombIsotopic_iff ⟨Equiv.refl _, hmv3.1⟩).mpr
+  exact (qW ⟨Equiv.refl _, hmv3.1⟩).mpr
     (pos_cycle_from_L3 h ha1 h1z ⟨h2x.1, h2x.2.1, h2x.2.2.1⟩ hi1y hi1z hi2z h2chx h2outx
       hNz hNx hNy hc0a hB1z hB1x hB1y_lo hB1y_hi hB1_eq hB1a0_eq hR2 h2coord hxR_R2
       hxR_B1x hxR_slope hxR_pos hB1NA2 hmv3.2)
 
-private theorem pos_cycle_mv2 {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_mv2 {L : Fin 3 → Set E} (h : qo L)
     {c0 d0 a1 b1 c2 d2 a0 b0 : ℝ} {P N B1 : E}
     (h0y : 0 < a1 ∧ a1 < c0 ∧ c0 < d0 ∧ d0 < b1)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2 ∧ d2 < b0)
-    (hi0y : AxisInterval (L 0) c0 d0) (hi1y : AxisInterval (L 1) a1 b1)
+    (hi0y : qM (L 0) c0 d0) (hi1y : qM (L 1) a1 b1)
     (h2outx : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     (hL1 : IsTriangleSet (Function.update L 0 (outline P N !₂[b0, 0, 0])))
     (hPNA1 : AffineIndependent ℝ ![P, N, !₂[b0, 0, 0]])
@@ -4731,12 +4731,12 @@ private theorem pos_cycle_mv2 {L : Fin 3 → Set E} (h : CoordGenPos L)
       p ∉ L1 1 := by
     rw [show L1 1 = L 1 from Function.update_of_ne (fun k : (1 : Fin 3) = 0 => by cases k) ..]
     rintro p (hp | hp)
-    · refine miss1_zplane h.1.2.2.1 hi1y.2.2 hNz hPz hB1z (fun y hy => ?_) p hp
+    · refine zq h.1.2.2.1 hi1y.2.2 hNz hPz hB1z (fun y hy => ?_) p hp
       have := (Set.ext_iff.mp hi0y.2.1 y).mp (hsub1 (convexHull_min
         (by rintro q (rfl | rfl | rfl); exacts [hNch, hPch, hB1ch])
         (convex_convexHull ℝ _) hy))
       rw [Set.mem_Icc] at this; exact ⟨by linarith, by linarith⟩
-    · refine miss1_zplane h.1.2.2.1 hi1y.2.2 rfl hPz hB1z (fun y hy => ?_) p hp
+    · refine zq h.1.2.2.1 hi1y.2.2 rfl hPz hB1z (fun y hy => ?_) p hp
       have := (Set.ext_iff.mp hi0y.2.1 y).mp (hsub1 (convexHull_min
         (by rintro q (rfl | rfl | rfl); exacts [hAch, hPch, hB1ch])
         (convex_convexHull ℝ _) hy))
@@ -4753,10 +4753,10 @@ private theorem pos_cycle_mv2 {L : Fin 3 → Set E} (h : CoordGenPos L)
           · exact left_mem_segment ℝ q N
           · exact hB1_seg) (convex_segment P N) hx
       have : x = a0 := mul_right_cancel₀ (sub_neg.mpr (hNy.trans hPy)).ne
-        (by linarith [seg_xint_eq hs', hPa0_eq])
+        (by linarith [zC hs', hPa0_eq])
       linarith
     · refine miss2_zplane h.1.2.2.2 h2x.2.2.1 h2outx rfl hPz hB1z (fun x hx => Or.inr ?_) p hp
-      rcases (mem_convexHull3_iff A1 P B1 !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
+      rcases (qE A1 P B1 !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
       have hy : v * P 1 + w * B1 1 = 0 := by
         have := (congrArg (fun q : E => q 1) hq).symm
         change u * 0 + v * P 1 + w * B1 1 = 0 at this
@@ -4770,19 +4770,19 @@ private theorem pos_cycle_mv2 {L : Fin 3 → Set E} (h : CoordGenPos L)
           hv0, hw0, hu1, one_mul, zero_mul, add_zero] at this
         exact this
       linarith
-  have hm := move0_step hL1 (affIndep3_perm hPNA1).2.2.1
-    ((Function.update_self ..).trans ((outline_perm P N A1).2.2.1).symm) hNA1B1 hm1 hm2
+  have hm := zQ hL1 (qF hPNA1).2.2.1
+    ((Function.update_self ..).trans ((qJ P N A1).2.2.1).symm) hNA1B1 hm1 hm2
   have hupd : Function.update L1 0 (outline N A1 B1) = Function.update L 0 (outline N A1 B1) :=
     Function.update_idem ..
   exact ⟨hupd ▸ hm.1, hupd ▸ hm.2⟩
 
-private theorem pos_cycle_from_PN {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_from_PN {L : Fin 3 → Set E} (h : qo L)
     {c0 d0 a1 b1 c1 d1 a2 b2 c2 d2 a0 b0 c0' : ℝ} {P N : E}
     (h0y : 0 < a1 ∧ a1 < c0 ∧ c0 < d0 ∧ d0 < b1)
     (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2 ∧ d2 < b0)
-    (hi0y : AxisInterval (L 0) c0 d0) (hi1y : AxisInterval (L 1) a1 b1)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
+    (hi0y : qM (L 0) c0 d0) (hi1y : qM (L 1) a1 b1)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
     (h2chx : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 2)} = Set.Icc c2 d2)
     (h2outx : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     (hL1 : IsTriangleSet (Function.update L 0 (outline P N !₂[b0, 0, 0])))
@@ -4809,10 +4809,10 @@ private theorem pos_cycle_from_PN {L : Fin 3 → Set E} (h : CoordGenPos L)
     (show 0 < (P 1 - c0') * (N 0 - P 0) by
       rw [show (P 1 - c0') * (N 0 - P 0) = (-P 0) * (P 1 - N 1) by linarith [hP0_eq]]; nlinarith)
     (by linarith))
-  have hPa0_eq : a0 * (P 1 - N 1) = N 0 * P 1 - P 0 * N 1 := by linarith [seg_xint_eq hPa0]
+  have hPa0_eq : a0 * (P 1 - N 1) = N 0 * P 1 - P 0 * N 1 := by linarith [zC hPa0]
   set t1 := min (1 / 2 : ℝ) ((b1 - c0') / (2 * (P 1 - c0')))
-  have ht1pos : 0 < t1 := lt_min half_pos_one (div_pos (sub_pos.mpr hc0b) (mul_pos zero_lt_two (sub_pos.mpr hc0ltP)))
-  have ht1lt : t1 < 1 := (min_le_left _ _).trans_lt half_lt_one'
+  have ht1pos : 0 < t1 := lt_min qa (div_pos (sub_pos.mpr hc0b) (mul_pos zero_lt_two (sub_pos.mpr hc0ltP)))
+  have ht1lt : t1 < 1 := (min_le_left _ _).trans_lt zE'
   obtain ⟨B1, hB1⟩ : ∃ B1 : E, B1 = (1 - t1) • P0 + t1 • P := ⟨_, rfl⟩
   have hB1z : B1 2 = 0 := by
     rw [hB1]; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hPz, mul_zero, add_zero]
@@ -4832,68 +4832,68 @@ private theorem pos_cycle_from_PN {L : Fin 3 → Set E} (h : CoordGenPos L)
     (convex_segment P N).segment_subset hPc0 (left_mem_segment ℝ P N)
       ⟨1 - t1, t1, sub_nonneg.mpr ht1lt.le, ht1pos.le, sub_add_cancel 1 t1, hB1.symm⟩
   obtain ⟨hB1_eq, hB1a0_eq⟩ := pos_cycle_ray_col hNx hPx hP0_eq hPa0_eq hB1
-  have hNA1B1 : AffineIndependent ℝ ![N, A1, B1] := zplane_affIndep (by
+  have hNA1B1 : AffineIndependent ℝ ![N, A1, B1] := qp (by
     have : (A1 0 - N 0) * (B1 1 - N 1) - (A1 1 - N 1) * (B1 0 - N 0) =
         (b0 - a0) * (B1 1 - N 1) := by
       simp only [A1, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [hB1a0_eq]
     rw [this]; exact mul_ne_zero (by linarith) (by linarith))
   obtain ⟨hmv2i, hmv2s⟩ := pos_cycle_mv2 h h0y h2x hi0y hi1y h2outx hL1 hPNA1 hNA1B1
     hPz hNz hB1z hPy hNy (hc0pos.trans hB1y_lo) hB1_seg hPa0_eq hsub1
-  exact (isTrivial_uCombIsotopic_iff ⟨Equiv.refl _, hmv2i⟩).mpr
+  exact (qW ⟨Equiv.refl _, hmv2i⟩).mpr
     (pos_cycle_from_L2 h h0y.1 h1z h2x hi1y hi1z hi2z h2chx h2outx hNz hNx hNy hc0a
       hB1z hB1x hB1y_lo hB1y_hi hB1_eq hB1a0_eq hNA1B1 hmv2s)
 
-private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : qo L)
     {c0 d0 a1 b1 c1 d1 a2 b2 c2 d2 a0 b0 : ℝ}
     (h0y : 0 < a1 ∧ a1 < c0 ∧ c0 < d0 ∧ d0 < b1)
     (h1z : 0 < a2 ∧ a2 < c1 ∧ c1 < d1 ∧ d1 < b2)
     (h2x : 0 < a0 ∧ a0 < c2 ∧ c2 < d2 ∧ d2 < b0)
-    (hi0y : AxisInterval (L 0) c0 d0) (hi1y : AxisInterval (L 1) a1 b1)
-    (hi1z : AxisInterval (cycTriple L 0) c1 d1) (hi2z : AxisInterval (cycTriple L 1) a2 b2)
-    (hi2x : AxisInterval (cycTriple (cycTriple L) 0) c2 d2)
-    (hi0x : AxisInterval (cycTriple (cycTriple L) 1) a0 b0) :
+    (hi0y : qM (L 0) c0 d0) (hi1y : qM (L 1) a1 b1)
+    (hi1z : qM (qB L 0) c1 d1) (hi2z : qM (qB L 1) a2 b2)
+    (hi2x : qM (qB (qB L) 0) c2 d2)
+    (hi0x : qM (qB (qB L) 1) a0 b0) :
     IsTrivial L := by
-  obtain ⟨h2chx, h2outx⟩ := axisInterval_x_of_cyc2 hi2x
+  obtain ⟨h2chx, h2outx⟩ := qw hi2x
   obtain ⟨_, h0outx⟩ : {x : ℝ | !₂[x, 0, 0] ∈ convexHull ℝ (L 0)} = Set.Icc a0 b0 ∧
       {x : ℝ | !₂[x, 0, 0] ∈ L 0} = {a0, b0} :=
-    axisInterval_x_of_cyc2 (show AxisInterval (cycEquiv '' (cycEquiv '' L 0)) a0 b0 from hi0x)
+    qw (show qM (qA '' (qA '' L 0)) a0 b0 from hi0x)
   have h1x : ∀ p ∈ L 1, p 0 = 0 := h.1.2.2.1
   have h2y : ∀ p ∈ L 2, p 1 = 0 := h.1.2.2.2
   have hmiss1_z : ∀ {S : Set E}, (∀ p ∈ S, p 2 = 0) →
       (∀ y : ℝ, !₂[0, y, 0] ∈ S → a1 < y ∧ y < b1) → ∀ p ∈ S, p ∉ L 1 := by
     intro S hSz hy p hpS hp1
-    have hp : p = !₂[0, p 1, 0] := vec3_ext (h1x p hp1) rfl (hSz p hpS)
+    have hp : p = !₂[0, p 1, 0] := qC (h1x p hp1) rfl (hSz p hpS)
     obtain ⟨k1, k2⟩ := hy (p 1) (hp ▸ hpS)
     rcases (Set.ext_iff.mp hi1y.2.2 (p 1)).mp (hp ▸ hp1) with rfl | rfl <;> linarith
   have hmiss2_z : ∀ {S : Set E}, (∀ p ∈ S, p 2 = 0) →
       (∀ x : ℝ, !₂[x, 0, 0] ∈ S → x < c2 ∨ d2 < x) → ∀ p ∈ S, p ∉ L 2 := by
     intro S hSz hx p hpS hp2
-    have hp : p = !₂[p 0, 0, 0] := vec3_ext rfl (h2y p hp2) (hSz p hpS)
+    have hp : p = !₂[p 0, 0, 0] := qC rfl (h2y p hp2) (hSz p hpS)
     have hk := hx (p 0) (hp ▸ hpS)
     rcases (Set.ext_iff.mp h2outx (p 0)).mp (hp ▸ hp2) with rfl | rfl <;>
       rcases hk with k | k <;> linarith
   have hz3 : ∀ {X Y Z : E}, X 2 = 0 → Y 2 = 0 → Z 2 = 0 →
       ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p 2 = 0 := fun hX hY hZ =>
-    coord_convexHull_zero (by rintro q (rfl | rfl | rfl); exacts [hX, hY, hZ])
+    qI (by rintro q (rfl | rfl | rfl); exacts [hX, hY, hZ])
   obtain ⟨A, B, C, hABC, hL0, hAz, hBz, hCz, _, hBx, hCx, hsgn, hAb0, hBa0⟩ :=
     zplane_vertices_order h.2.1 (h2x.2.1.trans (h2x.2.2.1.trans h2x.2.2.2)) h0outx
   set A1 : E := !₂[b0, 0, 0]
   have hA1_ch : A1 ∈ convexHull ℝ (L 0) := by
-    rw [hL0, convexHull_outline]
-    exact outline_subset_convexHull A B C (Or.inr (by rwa [segment_symm ℝ C A]))
+    rw [hL0, qY]
+    exact qN A B C (Or.inr (by rwa [segment_symm ℝ C A]))
   have hsub_L0 : ∀ {X Y Z : E}, X ∈ convexHull ℝ (L 0) → Y ∈ convexHull ℝ (L 0) →
       Z ∈ convexHull ℝ (L 0) → convexHull ℝ ({X, Y, Z} : Set E) ⊆ convexHull ℝ (L 0) :=
     fun hX hY hZ => convexHull_min (by rintro q (rfl | rfl | rfl); exacts [hX, hY, hZ])
       (convex_convexHull ℝ _)
   have hA_ch : A ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert _ _))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert _ _))
   have hB_ch : B ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
   have hC_ch : C ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
   have hBCmul : B 1 * C 1 < 0 := by rcases hsgn with ⟨_, k2, k3⟩ | ⟨_, k2, k3⟩ <;> nlinarith
-  have hBCint := seg_xint_eq hBa0
-  have hBCA1 : AffineIndependent ℝ ![B, C, A1] := zplane_affIndep (by
+  have hBCint := zC hBa0
+  have hBCA1 : AffineIndependent ℝ ![B, C, A1] := qp (by
     have : (C 0 - B 0) * (A1 1 - B 1) - (C 1 - B 1) * (A1 0 - B 0) =
         (b0 - a0) * (B 1 - C 1) := by
       simp only [A1, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [hBCint]
@@ -4901,20 +4901,20 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
       rw [sub_eq_zero.mp h0] at hBCmul; nlinarith [sq_nonneg (C 1)])
   have hmv1 : CombIsotopic L (Function.update L 0 (outline B C A1)) ∧
       IsTriangleSet (Function.update L 0 (outline B C A1)) :=
-    move0_step h.1.1 (affIndep3_perm hABC).2.2.1
-      (hL0.trans ((outline_perm A B C).2.2.1).symm) hBCA1
+    zQ h.1.1 (qF hABC).2.2.1
+      (hL0.trans ((qJ A B C).2.2.1).symm) hBCA1
       (by
         rintro p (hp | hp)
-        · exact miss1_zplane h.1.2.2.1 hi1y.2.2 hBz hAz rfl (fun y hy => by
+        · exact zq h.1.2.2.1 hi1y.2.2 hBz hAz rfl (fun y hy => by
             have hm := (Set.ext_iff.mp hi0y.2.1 y).mp (hsub_L0 hB_ch hA_ch hA1_ch hy)
             rw [Set.mem_Icc] at hm; exact ⟨by linarith, by linarith⟩) p hp
-        · exact miss1_zplane h.1.2.2.1 hi1y.2.2 hCz hAz rfl (fun y hy => by
+        · exact zq h.1.2.2.1 hi1y.2.2 hCz hAz rfl (fun y hy => by
             have hm := (Set.ext_iff.mp hi0y.2.1 y).mp (hsub_L0 hC_ch hA_ch hA1_ch hy)
             rw [Set.mem_Icc] at hm; exact ⟨by linarith, by linarith⟩) p hp)
       (by
         rintro p (hp | hp)
         · refine miss2_zplane h.1.2.2.2 h2x.2.2.1 h2outx hBz hAz rfl (fun x hx => Or.inr ?_) p hp
-          rcases (mem_convexHull3_iff B A A1 !₂[x, 0, 0]).mp hx with ⟨a, b, c, ha, hb, _, hs, hq⟩
+          rcases (qE B A A1 !₂[x, 0, 0]).mp hx with ⟨a, b, c, ha, hb, _, hs, hq⟩
           have hy : a * B 1 + b * A 1 = 0 := by simpa [A1] using (congrArg (fun q : E => q 1) hq).symm
           have hab0 : a = 0 ∧ b = 0 := by
             rcases hsgn with ⟨k1, k2, _⟩ | ⟨k1, k2, _⟩ <;> exact ⟨by nlinarith, by nlinarith⟩
@@ -4932,13 +4932,13 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
           have hACmul : A 1 * C 1 < 0 := by rcases hsgn with ⟨k1, _, k3⟩ | ⟨k1, _, k3⟩ <;> nlinarith
           have hne : C 1 - A 1 ≠ 0 := fun h0 => by
             rw [sub_eq_zero.mp h0] at hACmul; nlinarith [sq_nonneg (C 1)]
-          have : x = b0 := mul_right_cancel₀ hne ((seg_xint_eq (hseg hx)).symm.trans (seg_xint_eq hAb0))
+          have : x = b0 := mul_right_cancel₀ hne ((zC (hseg hx)).symm.trans (zC hAb0))
           linarith)
   set L1 := Function.update L 0 (outline B C A1)
   have hBCmul : B 1 * C 1 < 0 := by rcases hsgn with ⟨_, k2, k3⟩ | ⟨_, k2, k3⟩ <;> nlinarith
   by_cases hboth : 0 < B 0 ∧ 0 < C 0
-  · exact (isTrivial_uCombIsotopic_iff (L := L) (M := L1) ⟨Equiv.refl _, hmv1.1⟩).mpr
-      (cycTriple_isTrivial (pos_cycle_both_pos h h1z.2 h2x hi1z hi2z h2chx
+  · exact (qW (L := L) (M := L1) ⟨Equiv.refl _, hmv1.1⟩).mpr
+      (zt (pos_cycle_both_pos h h1z.2 h2x hi1z hi2z h2chx
         hBz hCz hBCmul hBa0 hboth hmv1.2))
   have hPN : ∃ (P N : E) (c0' : ℝ),
       AffineIndependent ℝ ![P, N, A1] ∧ L1 0 = outline P N A1 ∧
@@ -4951,7 +4951,7 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
         0 < P 1 → N 1 < 0 → !₂[a0, 0, 0] ∈ segment ℝ P N →
         P 0 < 0 ∧ 0 < N 0 ∧ ∃ c0' : ℝ, a1 < c0' ∧ c0' < b1 ∧ !₂[0, c0', 0] ∈ segment ℝ P N := by
       intro P N hPch hNch hPz hNz hPx hNx hnb hPy hNy ha0s
-      have hint := seg_xint_eq ha0s
+      have hint := zC ha0s
       have hPN' : P 0 < 0 ∧ 0 < N 0 := by
         rcases lt_or_gt_of_ne hPx with hP | hP <;> rcases lt_or_gt_of_ne hNx with hN | hN
         · rcases ha0s with ⟨u, v, hu, hv, _, hq⟩
@@ -4962,7 +4962,7 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
           set t := P 0 / (P 0 - N 0)
           set y := (1 - t) * P 1 + t * N 1
           have hpt : (1 - t) • P + t • N = !₂[0, y, 0] := by
-            refine vec3_ext ?_ ?_ ?_ <;>
+            refine qC ?_ ?_ ?_ <;>
               simp [PiLp.add_apply, PiLp.smul_apply, hPz, hNz, t, y]
             exact one_sub_div_mul_add (P 0) (N 0) hd.ne'
           have hm : !₂[0, y, 0] ∈ convexHull ℝ (L 0) := hpt ▸
@@ -4983,7 +4983,7 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
       have hd : 0 < N 0 - P 0 := sub_pos.mpr (hPN'.1.trans hPN'.2)
       set c0' := (N 0 * P 1 - P 0 * N 1) / (N 0 - P 0)
       have hpt : (N 0 / (N 0 - P 0)) • P + (-P 0 / (N 0 - P 0)) • N = !₂[0, c0', 0] := by
-        refine vec3_ext ?_ ?_ ?_ <;>
+        refine qC ?_ ?_ ?_ <;>
           simp [PiLp.add_apply, PiLp.smul_apply, hPz, hNz, c0']
         · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, show N 0 * P 0 + -P 0 * N 0 = 0 by ring, zero_div]
         · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div]; congr 1; ring
@@ -5003,45 +5003,45 @@ private theorem pos_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
     · have hCa0 : !₂[a0, 0, 0] ∈ segment ℝ C B := by rwa [segment_symm ℝ C B]
       obtain ⟨hCn, hBp, c0', hc1, hc2, hcs⟩ :=
         hmk C B hC_ch hB_ch hCz hBz hCx hBx (fun ⟨k1, k2⟩ => hboth ⟨k2, k1⟩) hCy hBy hCa0
-      exact ⟨C, B, c0', (affIndep3_perm hBCA1).2.1, by simp [L1, (outline_perm B C A1).2.1],
+      exact ⟨C, B, c0', (qF hBCA1).2.1, by simp [L1, (qJ B C A1).2.1],
         hCz, hBz, hCn, hCy, hBp, hBy, hc1, hc2, hcs, hCa0, hsub_L0 hC_ch hB_ch hA1_ch⟩
   rcases hPN with ⟨P, N, c0', hPNA1, hL10, hPz, hNz, hPx, hPy, hNx, hNy,
     hc0a, hc0b, hPc0, hPa0, hsub1⟩
   have hL1_eq : L1 = Function.update L 0 (outline P N A1) := by
-    funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl
+    funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl
     · change p ∈ L1 0 ↔ p ∈ outline P N A1; rw [hL10]
     · rfl
     · rfl
-  exact (isTrivial_uCombIsotopic_iff (L := L) (M := Function.update L 0 (outline P N A1))
+  exact (qW (L := L) (M := Function.update L 0 (outline P N A1))
     ⟨Equiv.refl _, hL1_eq ▸ hmv1.1⟩).mpr
     (pos_cycle_from_PN h h0y h1z h2x hi0y hi1y hi1z hi2z h2chx h2outx
       (hL1_eq ▸ hmv1.2) hPNA1 hPz hNz hPx hPy hNx hNy hc0a hc0b hPc0 hPa0 hsub1)
 
-private theorem diag_axisInterval {S : Set E} {c d s0 s1 s2 : ℝ}
+private theorem zd {S : Set E} {c d s0 s1 s2 : ℝ}
     (h0 : s0 ≠ 0) (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) (hs1 : s1 = 1 ∨ s1 = -1)
-    (hi : AxisInterval S c d) :
-    AxisInterval (diagEquiv s0 s1 s2 h0 h1 h2 '' S)
+    (hi : qM S c d) :
+    qM (diagEquiv s0 s1 s2 h0 h1 h2 '' S)
       (if s1 = 1 then c else -d) (if s1 = 1 then d else -c) := by
   let Φ := diagEquiv s0 s1 s2 h0 h1 h2
   rcases hs1 with rfl | rfl
   · have hpt : ∀ y : ℝ, Φ !₂[0, y, 0] = !₂[0, y, 0] := fun y => by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [Φ, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [Φ, diagEquiv]
     simp only [↓reduceIte]
     refine ⟨hi.1, ?_, ?_⟩
     · rw [← hi.2.1]; refine Set.ext fun y => ?_
       change !₂[0, y, 0] ∈ convexHull ℝ (Φ '' S) ↔ !₂[0, y, 0] ∈ convexHull ℝ S
-      rw [← affineEquiv_convexHull, ← hpt y, Φ.injective.mem_set_image, hpt]
+      rw [← qG, ← hpt y, Φ.injective.mem_set_image, hpt]
     · rw [← hi.2.2]; refine Set.ext fun y => ?_
       change !₂[0, y, 0] ∈ Φ '' S ↔ !₂[0, y, 0] ∈ S
       rw [← hpt y, Φ.injective.mem_set_image, hpt]
   · have hne : (-1 : ℝ) ≠ 1 := (lt_trans neg_one_lt_zero' zero_lt_one).ne
     have hpt : ∀ y : ℝ, Φ !₂[0, -y, 0] = !₂[0, y, 0] := fun y => by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [Φ, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [Φ, diagEquiv]
     simp only [hne, ↓reduceIte]
     refine ⟨by linarith [hi.1], ?_, ?_⟩
     · refine Set.ext fun y => ?_
       change !₂[0, y, 0] ∈ convexHull ℝ (Φ '' S) ↔ y ∈ Set.Icc (-d) (-c)
-      rw [← affineEquiv_convexHull, ← hpt y, Φ.injective.mem_set_image]
+      rw [← qG, ← hpt y, Φ.injective.mem_set_image]
       change (-y) ∈ {z : ℝ | !₂[0, z, 0] ∈ convexHull ℝ S} ↔ y ∈ Set.Icc (-d) (-c)
       rw [hi.2.1, Set.mem_Icc, Set.mem_Icc]
       exact ⟨fun ⟨k1, k2⟩ => ⟨neg_le.mp k2, le_neg.mp k1⟩,
@@ -5054,32 +5054,32 @@ private theorem diag_axisInterval {S : Set E} {c d s0 s1 s2 : ℝ}
       exact ⟨fun k => k.elim (fun e => Or.inr (neg_eq_iff_eq_neg.mp e)) (fun e => Or.inl (neg_eq_iff_eq_neg.mp e)),
         fun k => k.elim (fun e => Or.inr (neg_eq_iff_eq_neg.mpr e)) (fun e => Or.inl (neg_eq_iff_eq_neg.mpr e))⟩
 
-private theorem nonconcurrent_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGenPos L)
-    (hn0 : AxisNest (L 0) (L 1))
-    (hn1 : AxisNest (cycTriple L 0) (cycTriple L 1))
-    (hn2 : AxisNest (cycTriple (cycTriple L) 0) (cycTriple (cycTriple L) 1))
+private theorem nonconcurrent_cycle_isTrivial {L : Fin 3 → Set E} (h : qo L)
+    (hn0 : qk (L 0) (L 1))
+    (hn1 : qk (qB L 0) (qB L 1))
+    (hn2 : qk (qB (qB L) 0) (qB (qB L) 1))
     (hnot0 : (0 : E) ∉ convexHull ℝ (L 0)) : IsTrivial L := by
-  have hz0 : (!₂[0, 0, 0] : E) = 0 := vec3_ext rfl rfl rfl
-  have hcz : cycEquiv 0 = 0 := vec3_ext rfl rfl rfl
+  have hz0 : (!₂[0, 0, 0] : E) = 0 := qC rfl rfl rfl
+  have hcz : qA 0 = 0 := qC rfl rfl rfl
   rcases hn0 with ⟨c0, d0, a1, b1, h0a, h0b, h0c, hi0y, hi1y⟩
   rcases hn1 with ⟨c1, d1, a2, b2, h1a, h1b, h1c, hi1z, hi2z⟩
   rcases hn2 with ⟨c2, d2, a0, b0, h2a, h2b, h2c, hi2x, hi0x⟩
   have hnot_cyc : ∀ {S : Set E}, (0 : E) ∉ convexHull ℝ S →
-      (0 : E) ∉ convexHull ℝ (cycEquiv '' S) := fun hn hm => by
-    rw [← affineEquiv_convexHull] at hm
+      (0 : E) ∉ convexHull ℝ (qA '' S) := fun hn hm => by
+    rw [← qG] at hm
     rcases hm with ⟨p, hp, hp0⟩
-    exact hn (cycEquiv.injective (hp0.trans hcz.symm) ▸ hp)
+    exact hn (qA.injective (hp0.trans hcz.symm) ▸ hp)
   have hnot2 : (0 : E) ∉ convexHull ℝ (L 2) := fun hm => by
     have h0in := (Set.ext_iff.mp hi2x.2.1 0).mp (by
-      change !₂[0, 0, 0] ∈ convexHull ℝ (cycEquiv '' (cycEquiv '' L 2))
-      rw [hz0, ← affineEquiv_convexHull, ← affineEquiv_convexHull]
+      change !₂[0, 0, 0] ∈ convexHull ℝ (qA '' (qA '' L 2))
+      rw [hz0, ← qG, ← qG]
       exact ⟨0, ⟨0, hm, hcz⟩, hcz⟩)
     rw [Set.mem_Icc] at h0in
     exact hnot_cyc (hnot_cyc hnot0) (hz0 ▸ (Set.ext_iff.mp hi0x.2.1 0).mpr ⟨h2a.le.trans h0in.1, h0in.2.trans h2c.le⟩)
   have hnot1 : (0 : E) ∉ convexHull ℝ (L 1) := fun hm => by
     have h0in := (Set.ext_iff.mp hi1z.2.1 0).mp (by
-      change !₂[0, 0, 0] ∈ convexHull ℝ (cycEquiv '' L 1)
-      rw [hz0, ← affineEquiv_convexHull]; exact ⟨0, hm, hcz⟩)
+      change !₂[0, 0, 0] ∈ convexHull ℝ (qA '' L 1)
+      rw [hz0, ← qG]; exact ⟨0, hm, hcz⟩)
     rw [Set.mem_Icc] at h0in
     exact hnot_cyc hnot2 (hz0 ▸ (Set.ext_iff.mp hi2z.2.1 0).mpr ⟨h1a.le.trans h0in.1, h0in.2.trans h1c.le⟩)
   have ha1_ne : 0 ∉ Set.Icc a1 b1 := fun k => hnot1 (hz0 ▸ (Set.ext_iff.mp hi1y.2.1 0).mpr k)
@@ -5108,32 +5108,32 @@ private theorem nonconcurrent_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGe
   let Φ := diagEquiv s0 s1 s2 hnz0 hnz1 hnz2
   let M : Fin 3 → Set E := fun i => Φ '' L i
   have hdoff : ∀ {S : Set E} {u0 u1 u2 : ℝ} (k0 : u0 ≠ 0) (k1 : u1 ≠ 0) (k2 : u2 ≠ 0),
-      OffAxes0 S → OffAxes0 (diagEquiv u0 u1 u2 k0 k1 k2 '' S) := by
+      zB S → zB (diagEquiv u0 u1 u2 k0 k1 k2 '' S) := by
     rintro S u0 u1 u2 k0 k1 k2 ⟨A, B, C, hA, rfl, az, bz, cz, ax, bx, cx, ay, by', cy, n0⟩
     let D := diagEquiv u0 u1 u2 k0 k1 k2
-    have hDz : D 0 = 0 := by refine vec3_ext ?_ ?_ ?_ <;> simp [D, diagEquiv]
-    refine ⟨D A, D B, D C, affineEquiv_affIndep3 D hA, affineEquiv_outline D A B C,
+    have hDz : D 0 = 0 := by refine qC ?_ ?_ ?_ <;> simp [D, diagEquiv]
+    refine ⟨D A, D B, D C, qP D hA, qL D A B C,
       by simp [D, diagEquiv, az], by simp [D, diagEquiv, bz], by simp [D, diagEquiv, cz],
       mul_ne_zero k0 ax, mul_ne_zero k0 bx, mul_ne_zero k0 cx,
       mul_ne_zero k1 ay, mul_ne_zero k1 by', mul_ne_zero k1 cy, ?_⟩
     rintro ⟨p, hp, hp0⟩; exact n0 (D.injective (hp0.trans hDz.symm) ▸ hp)
-  have hcyc1_eq : ∀ S : Set E, cycEquiv '' (Φ '' S) =
-      diagEquiv s1 s2 s0 hnz1 hnz2 hnz0 '' (cycEquiv '' S) := fun S => by
+  have hcyc1_eq : ∀ S : Set E, qA '' (Φ '' S) =
+      diagEquiv s1 s2 s0 hnz1 hnz2 hnz0 '' (qA '' S) := fun S => by
     refine Set.ext fun p => ?_; simp only [Set.mem_image]
-    exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩,
-      by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
-  have hcyc2_eq : ∀ S : Set E, cycEquiv '' (cycEquiv '' (Φ '' S)) =
-      diagEquiv s2 s0 s1 hnz2 hnz0 hnz1 '' (cycEquiv '' (cycEquiv '' S)) := fun S => by
+    exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩,
+      by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩⟩
+  have hcyc2_eq : ∀ S : Set E, qA '' (qA '' (Φ '' S)) =
+      diagEquiv s2 s0 s1 hnz2 hnz0 hnz1 '' (qA '' (qA '' S)) := fun S => by
     refine Set.ext fun p => ?_; simp only [Set.mem_image]
     exact ⟨by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩
-              exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, vec3_ext rfl rfl rfl⟩,
+              exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, qC rfl rfl rfl⟩,
       by rintro ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩
-         exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
-  have hMgp : CoordGenPos M := by
-    refine ⟨⟨affineEquiv_isTriangleSet Φ h.1.1, ?_, ?_, ?_⟩,
+         exact ⟨_, ⟨_, ⟨q, hq, rfl⟩, rfl⟩, qC rfl rfl rfl⟩⟩
+  have hMgp : qo M := by
+    refine ⟨⟨qb Φ h.1.1, ?_, ?_, ?_⟩,
       hdoff hnz0 hnz1 hnz2 h.2.1,
-      by change OffAxes0 (cycEquiv '' (Φ '' L 1)); rw [hcyc1_eq]; exact hdoff hnz1 hnz2 hnz0 h.2.2.1,
-      by change OffAxes0 (cycEquiv '' (cycEquiv '' (Φ '' L 2))); rw [hcyc2_eq]
+      by change zB (qA '' (Φ '' L 1)); rw [hcyc1_eq]; exact hdoff hnz1 hnz2 hnz0 h.2.2.1,
+      by change zB (qA '' (qA '' (Φ '' L 2))); rw [hcyc2_eq]
          exact hdoff hnz2 hnz0 hnz1 h.2.2.2⟩
     · rintro _ ⟨p, hp, rfl⟩; simp [Φ, diagEquiv, h.1.2.1 p hp]
     · rintro _ ⟨p, hp, rfl⟩; simp [Φ, diagEquiv, h.1.2.2.1 p hp]
@@ -5155,17 +5155,17 @@ private theorem nonconcurrent_cycle_isTrivial {L : Fin 3 → Set E} (h : CoordGe
     (hord h0a h0b h0c (hside ha1_ne))
     (hord h1a h1b h1c (hside ha2_ne))
     (hord h2a h2b h2c (hside ha0_ne))
-    (diag_axisInterval hnz0 hnz1 hnz2 hs1 hi0y)
-    (diag_axisInterval hnz0 hnz1 hnz2 hs1 hi1y)
-    (by change AxisInterval (cycEquiv '' (Φ '' L 1)) _ _; rw [hcyc1_eq]
-        exact diag_axisInterval hnz1 hnz2 hnz0 hs2 hi1z)
-    (by change AxisInterval (cycEquiv '' (Φ '' L 2)) _ _; rw [hcyc1_eq]
-        exact diag_axisInterval hnz1 hnz2 hnz0 hs2 hi2z)
-    (by change AxisInterval (cycEquiv '' (cycEquiv '' (Φ '' L 2))) _ _; rw [hcyc2_eq]
-        exact diag_axisInterval hnz2 hnz0 hnz1 hs0 hi2x)
-    (by change AxisInterval (cycEquiv '' (cycEquiv '' (Φ '' L 0))) _ _; rw [hcyc2_eq]
-        exact diag_axisInterval hnz2 hnz0 hnz1 hs0 hi0x)
-  have hback := affineEquiv_isTrivial Φ.symm hMtriv
+    (zd hnz0 hnz1 hnz2 hs1 hi0y)
+    (zd hnz0 hnz1 hnz2 hs1 hi1y)
+    (by change qM (qA '' (Φ '' L 1)) _ _; rw [hcyc1_eq]
+        exact zd hnz1 hnz2 hnz0 hs2 hi1z)
+    (by change qM (qA '' (Φ '' L 2)) _ _; rw [hcyc1_eq]
+        exact zd hnz1 hnz2 hnz0 hs2 hi2z)
+    (by change qM (qA '' (qA '' (Φ '' L 2))) _ _; rw [hcyc2_eq]
+        exact zd hnz2 hnz0 hnz1 hs0 hi2x)
+    (by change qM (qA '' (qA '' (Φ '' L 0))) _ _; rw [hcyc2_eq]
+        exact zd hnz2 hnz0 hnz1 hs0 hi0x)
+  have hback := zl Φ.symm hMtriv
   have hMe : (fun i => Φ.symm '' M i) = L := by funext i; refine Set.ext fun p => ?_; simp [M]
   rwa [hMe] at hback
 
@@ -5179,14 +5179,14 @@ private noncomputable def stdTri0 (R h : ℝ) : Set E :=
 
 private theorem stdTri0_affIndep {R h : ℝ} (hR : 0 < R) (hh : 0 < h) :
     AffineIndependent ℝ ![(!₂[R, 0, 0] : E), !₂[-R, h, 0], !₂[-R, -h, 0]] :=
-  zplane_affIndep (by simp; nlinarith)
+  qp (by simp; nlinarith)
 
 private theorem stdTri0_z {R h : ℝ} : ∀ p ∈ stdTri0 R h, p 2 = 0 := fun p hp =>
-  coord_convexHull_zero (S := {(!₂[R, 0, 0] : E), !₂[-R, h, 0], !₂[-R, -h, 0]})
+  qI (S := {(!₂[R, 0, 0] : E), !₂[-R, h, 0], !₂[-R, -h, 0]})
     (by rintro q (rfl | rfl | rfl) <;> rfl) p
-    (outline_subset_convexHull _ _ _ hp)
+    (qN _ _ _ hp)
 
-private theorem stdTri0_axes {R h : ℝ} (hR : 0 < R) (hh : 0 < h) :
+private theorem zp {R h : ℝ} (hR : 0 < R) (hh : 0 < h) :
     {y : ℝ | !₂[0, y, 0] ∈ stdTri0 R h} = {-h / 2, h / 2} ∧
       {x : ℝ | !₂[x, 0, 0] ∈ stdTri0 R h} = {-R, R} := by
   refine ⟨Set.ext fun y => ?_, Set.ext fun x => ?_⟩
@@ -5204,10 +5204,10 @@ private theorem stdTri0_axes {R h : ℝ} (hR : 0 < R) (hh : 0 < h) :
         have ha : a = 1 / 2 := by nlinarith
         exact Or.inl (by rw [← hy, ha]; ring)
     · rintro (rfl | rfl)
-      · exact Or.inr ⟨1 / 2, 1 / 2, half_pos_one.le, half_pos_one.le, add_halves (1 : ℝ), by
-          refine vec3_ext ?_ ?_ ?_ <;> (simp; try ring)⟩
-      · exact Or.inl (Or.inl ⟨1 / 2, 1 / 2, half_pos_one.le, half_pos_one.le, add_halves (1 : ℝ), by
-          refine vec3_ext ?_ ?_ ?_ <;> (simp; try ring)⟩)
+      · exact Or.inr ⟨1 / 2, 1 / 2, qa.le, qa.le, add_halves (1 : ℝ), by
+          refine qC ?_ ?_ ?_ <;> (simp; try ring)⟩
+      · exact Or.inl (Or.inl ⟨1 / 2, 1 / 2, qa.le, qa.le, add_halves (1 : ℝ), by
+          refine qC ?_ ?_ ?_ <;> (simp; try ring)⟩)
   · constructor
     · rintro ((⟨a, b, _, _, hs, hq⟩ | ⟨a, b, _, _, hs, hq⟩) | ⟨a, b, _, _, hs, hq⟩)
       · have hy : b * h = 0 := by simpa using congrArg (fun p : E => p 1) hq
@@ -5222,23 +5222,23 @@ private theorem stdTri0_axes {R h : ℝ} (hR : 0 < R) (hh : 0 < h) :
         have hx : b * R = x := by simpa [ha0] using congrArg (fun p : E => p 0) hq
         exact Or.inr (Set.mem_singleton_iff.mpr (by rw [← hx, show b = 1 by linarith, one_mul]))
     · rintro (rfl | rfl)
-      · exact Or.inl (Or.inr ⟨1 / 2, 1 / 2, half_pos_one.le, half_pos_one.le, add_halves (1 : ℝ), by
-          refine vec3_ext ?_ ?_ ?_ <;> (simp; try ring)⟩)
+      · exact Or.inl (Or.inr ⟨1 / 2, 1 / 2, qa.le, qa.le, add_halves (1 : ℝ), by
+          refine qC ?_ ?_ ?_ <;> (simp; try ring)⟩)
       · exact Or.inl (Or.inl (left_mem_segment ℝ _ _))
 
 private theorem hz3_zplane {X Y Z : E} (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p 2 = 0 :=
-  coord_convexHull_zero (k := 2) fun q hq => by
+  qI (k := 2) fun q hq => by
     rcases hq with rfl | rfl | rfl; exacts [hX, hY, hZ]
 
-private theorem zplane_miss1_bd {L : Fin 3 → Set E} (hcp : CoordPlanes L) {a1 b1 h : ℝ}
+private theorem zplane_miss1_bd {L : Fin 3 → Set E} (hcp : qg L) {a1 b1 h : ℝ}
     (hha : a1 < -h) (hhb : h < b1) (hout1y : {y : ℝ | !₂[0, y, 0] ∈ L 1} = {a1, b1})
     {X Y Z : E} (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0)
     (bX : |X 1| ≤ h) (bY : |Y 1| ≤ h) (bZ : |Z 1| ≤ h) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ L 1 := by
   intro p hp hp1
-  have hpe : p = !₂[0, p 1, 0] := vec3_ext (hcp.2.2.1 p hp1) rfl (hz3_zplane hX hY hZ p hp)
-  rcases (mem_convexHull3_iff X Y Z p).mp hp with ⟨u, v, w, hu, hv, hw, hs, hq⟩
+  have hpe : p = !₂[0, p 1, 0] := qC (hcp.2.2.1 p hp1) rfl (hz3_zplane hX hY hZ p hp)
+  rcases (qE X Y Z p).mp hp with ⟨u, v, w, hu, hv, hw, hs, hq⟩
   have hye : u * X 1 + v * Y 1 + w * Z 1 = p 1 := by
     simpa using (congrArg (fun q : E => q 1) hq).symm
   rw [abs_le] at bX bY bZ
@@ -5249,41 +5249,41 @@ private theorem zplane_miss1_bd {L : Fin 3 → Set E} (hcp : CoordPlanes L) {a1 
   rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm
   rcases hm with e | e <;> (change p 1 = _ at e; linarith)
 
-private theorem zplane_miss2_of {L : Fin 3 → Set E} (hcp : CoordPlanes L) {c2 d2 : ℝ}
+private theorem zplane_miss2_of {L : Fin 3 → Set E} (hcp : qg L) {c2 d2 : ℝ}
     (hcd : c2 < d2) (hout2x : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     {X Y Z : E} (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0)
     (hx : ∀ x : ℝ, !₂[x, 0, 0] ∈ convexHull ℝ ({X, Y, Z} : Set E) → x < c2 ∨ d2 < x) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ L 2 := by
   intro p hp hp2
-  have hpe : p = !₂[p 0, 0, 0] := vec3_ext rfl (hcp.2.2.2 p hp2) (hz3_zplane hX hY hZ p hp)
+  have hpe : p = !₂[p 0, 0, 0] := qC rfl (hcp.2.2.2 p hp2) (hz3_zplane hX hY hZ p hp)
   have hk := hx (p 0) (hpe ▸ hp)
   have hm := (Set.ext_iff.mp hout2x (p 0)).mp (hpe ▸ hp2)
   rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm
   rcases hm with e | e <;> (change p 0 = _ at e; rcases hk with k | k <;> linarith)
 
-private theorem zplane_miss_left {L : Fin 3 → Set E} (hcp : CoordPlanes L) {c2 d2 : ℝ}
+private theorem zu {L : Fin 3 → Set E} (hcp : qg L) {c2 d2 : ℝ}
     (hc2n : c2 < 0) (hd2p : 0 < d2) (hout2x : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     {X Y Z : E} (hX : X 2 = 0) (hY : Y 2 = 0) (hZ : Z 2 = 0)
     (bX : X 0 < c2) (bY : Y 0 < c2) (bZ : Z 0 < c2) :
     ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ L 1 ∧ p ∉ L 2 := by
   intro p hp
-  rcases (mem_convexHull3_iff X Y Z p).mp hp with ⟨u, v, w, hu, hv, hw, hs, hq⟩
+  rcases (qE X Y Z p).mp hp with ⟨u, v, w, hu, hv, hw, hs, hq⟩
   have hxe : u * X 0 + v * Y 0 + w * Z 0 = p 0 := by
     simpa using (congrArg (fun q : E => q 0) hq).symm
   have hlt : p 0 < c2 := hxe ▸ add3_lt hu hv hw hs bX bY bZ
   exact ⟨fun hp1 => by linarith [hcp.2.2.1 p hp1], fun hp2 => by
-    have hpe : p = !₂[p 0, 0, 0] := vec3_ext rfl (hcp.2.2.2 p hp2) (hz3_zplane hX hY hZ p hp)
+    have hpe : p = !₂[p 0, 0, 0] := qC rfl (hcp.2.2.2 p hp2) (hz3_zplane hX hY hZ p hp)
     have hm := (Set.ext_iff.mp hout2x (p 0)).mp (hpe ▸ hp2)
     rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm
     rcases hm with e | e <;> (change p 0 = _ at e; linarith)⟩
 
-private theorem zplane_miss2_sameY {L : Fin 3 → Set E} (hcp : CoordPlanes L) {c2 d2 : ℝ}
+private theorem zh {L : Fin 3 → Set E} (hcp : qg L) {c2 d2 : ℝ}
     (hcd : c2 < d2) (hout2x : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2})
     {P X Y : E} (hPz : P 2 = 0) (hPy : P 1 = 0) (hPx : d2 < P 0)
     (hXz : X 2 = 0) (hYz : Y 2 = 0) (hXY : 0 < X 1 * Y 1) :
     ∀ p ∈ convexHull ℝ ({P, X, Y} : Set E), p ∉ L 2 :=
   zplane_miss2_of hcp hcd hout2x hPz hXz hYz fun x hx => Or.inr (by
-    rcases (mem_convexHull3_iff P X Y !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
+    rcases (qE P X Y !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
     have hy : v * X 1 + w * Y 1 = 0 := by simpa [hPy] using (congrArg (fun q : E => q 1) hq).symm
     have hid : (v * X 1 + w * Y 1) * X 1 = v * X 1 ^ 2 + w * (X 1 * Y 1) := by ring
     rw [hy, zero_mul] at hid
@@ -5296,7 +5296,7 @@ private theorem zplane_miss2_sameY {L : Fin 3 → Set E} (hcp : CoordPlanes L) {
       simpa [hv0, hw0, show u = 1 by linarith] using this
     linarith)
 
-private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L)
+private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : qg L)
     {a1 b1 c2 d2 b0 R h : ℝ} {B1 C1 : E}
     (hPhiB1C1 : AffineIndependent ℝ ![(!₂[b0, 0, 0] : E), B1, C1])
     (hL0 : L 0 = outline !₂[b0, 0, 0] B1 C1)
@@ -5317,7 +5317,7 @@ private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L
   have hB1ne : B1 1 ≠ 0 := fun k => by simp [k] at hB1C1mul
   have hC1ne : C1 1 ≠ 0 := fun k => by simp [k] at hB1C1mul
   have h0bd : |(0 : ℝ)| ≤ h := by simpa using hh0.le
-  have hB1C1AR : AffineIndependent ℝ ![B1, C1, AR] := zplane_affIndep (by
+  have hB1C1AR : AffineIndependent ℝ ![B1, C1, AR] := qp (by
     have h1 : B1 0 - R < 0 := sub_neg.mpr (hB1x.trans (hc2n.trans (hd2p.trans hd2R)))
     have h2 : C1 0 - R < 0 := sub_neg.mpr (hC1x.trans (hc2n.trans (hd2p.trans hd2R)))
     change (C1 0 - B1 0) * (0 - B1 1) - (C1 1 - B1 1) * (R - B1 0) ≠ 0
@@ -5331,21 +5331,21 @@ private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L
       ∀ p ∈ convexHull ℝ ({W, Phi, AR} : Set E), p ∉ L 2 := by
     intro W hWz hWy
     exact zplane_miss2_of hcp hcd hout2x hWz rfl rfl fun x hx => Or.inr (by
-      rcases (mem_convexHull3_iff W Phi AR !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
+      rcases (qE W Phi AR !₂[x, 0, 0]).mp hx with ⟨u, v, w, _, hv, hw, hs, hq⟩
       have hy : u * W 1 = 0 := by simpa [Phi, AR] using (congrArg (fun q : E => q 1) hq).symm
       have hu0 : u = 0 := (mul_eq_zero.mp hy).resolve_right hWy
       have hxe : v * b0 + w * R = x := by
         simpa [Phi, AR, hu0] using (congrArg (fun q : E => q 0) hq).symm
       nlinarith)
-  have hmv4 := move0_step hcp.1 (affIndep3_perm hPhiB1C1).2.2.1
-    (hL0.trans ((outline_perm Phi B1 C1).2.2.1).symm) hB1C1AR
+  have hmv4 := zQ hcp.1 (qF hPhiB1C1).2.2.1
+    (hL0.trans ((qJ Phi B1 C1).2.2.1).symm) hB1C1AR
     (by rintro p (hp | hp)
         · exact zplane_miss1_bd hcp hha hhb hout1y hB1z rfl rfl hB1y_bd h0bd h0bd p hp
         · exact zplane_miss1_bd hcp hha hhb hout1y hC1z rfl rfl hC1y_bd h0bd h0bd p hp)
     (by rintro p (hp | hp); exacts [hPhiR hB1z hB1ne p hp, hPhiR hC1z hC1ne p hp])
   set L4 := Function.update L 0 (outline B1 C1 AR)
-  have hcp4 : CoordPlanes L4 := ⟨hmv4.2,
-    fun p hp => hz3_zplane hB1z hC1z rfl p (outline_subset_convexHull B1 C1 AR (by simpa [L4] using hp)),
+  have hcp4 : qg L4 := ⟨hmv4.2,
+    fun p hp => hz3_zplane hB1z hC1z rfl p (qN B1 C1 AR (by simpa [L4] using hp)),
     by simpa [L4] using hcp.2.2.1, by simpa [L4] using hcp.2.2.2⟩
   have h1y4 : {y : ℝ | !₂[0, y, 0] ∈ L4 1} = {a1, b1} := hout1y
   have h2x4 : {x : ℝ | !₂[x, 0, 0] ∈ L4 2} = {c2, d2} := hout2x
@@ -5356,7 +5356,7 @@ private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L
     · have hc : 0 < C1 1 := by
         by_contra k; have k := le_of_not_gt k; linarith [mul_nonneg_of_nonpos_of_nonpos hn.le k]
       refine ⟨-1, by rw [abs_neg, abs_one], by nlinarith, by nlinarith, ?_⟩
-      simp only [neg_one_mul, neg_neg, one_mul, stdTri0, AR]; exact (outline_perm _ _ _).1
+      simp only [neg_one_mul, neg_neg, one_mul, stdTri0, AR]; exact (qJ _ _ _).1
     · have hc : C1 1 < 0 := by by_contra k; have k := le_of_not_gt k; linarith [mul_nonneg hp.le k]
       refine ⟨1, abs_one, by nlinarith, by nlinarith, ?_⟩
       simp only [one_mul, neg_one_mul, stdTri0, AR]
@@ -5365,7 +5365,7 @@ private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L
   have hB2bd : |B2 1| ≤ h := by change |sg * h| ≤ h; rw [abs_mul, hsg_abs, one_mul, abs_of_pos hh0]
   have hC2bd : |C2 1| ≤ h := by
     change |-sg * h| ≤ h; rw [abs_mul, abs_neg, hsg_abs, one_mul, abs_of_pos hh0]
-  have hC1ARB2 : AffineIndependent ℝ ![C1, AR, B2] := zplane_affIndep (by
+  have hC1ARB2 : AffineIndependent ℝ ![C1, AR, B2] := qp (by
     change (R - C1 0) * (sg * h - C1 1) - (0 - C1 1) * (-R - C1 0) ≠ 0
     have h1 : C1 0 - R < 0 := sub_neg.mpr (hC1x.trans (hc2n.trans (hd2p.trans hd2R)))
     have h2 : -R - R < 0 := sub_neg.mpr (lt_trans (neg_neg_of_pos (hd2p.trans hd2R)) (hd2p.trans hd2R))
@@ -5379,47 +5379,47 @@ private theorem normalize0_expand_std {L : Fin 3 → Set E} (hcp : CoordPlanes L
       nlinarith)
   have hmv5 : CombIsotopic L4 (Function.update L 0 (outline C1 AR B2)) ∧
       IsTriangleSet (Function.update L 0 (outline C1 AR B2)) := by
-    have hm := move0_step hmv4.2 (affIndep3_perm hB1C1AR).2.2.1
-      (by simp [L4, (outline_perm B1 C1 AR).2.2.1]) hC1ARB2
+    have hm := zQ hmv4.2 (qF hB1C1AR).2.2.1
+      (by simp [L4, (qJ B1 C1 AR).2.2.1]) hC1ARB2
       (by rintro p (hp | hp)
-          · exact (zplane_miss_left hcp4 hc2n hd2p h2x4 hC1z hB1z rfl hC1x hB1x hRa p hp).1
+          · exact (zu hcp4 hc2n hd2p h2x4 hC1z hB1z rfl hC1x hB1x hRa p hp).1
           · exact zplane_miss1_bd hcp4 hha hhb h1y4 rfl hB1z rfl h0bd hB1y_bd hB2bd p hp)
       (by rintro p (hp | hp)
-          · exact (zplane_miss_left hcp4 hc2n hd2p h2x4 hC1z hB1z rfl hC1x hB1x hRa p hp).2
-          · exact zplane_miss2_sameY hcp4 hcd h2x4 rfl rfl hd2R hB1z rfl hsg_B1 p hp)
+          · exact (zu hcp4 hc2n hd2p h2x4 hC1z hB1z rfl hC1x hB1x hRa p hp).2
+          · exact zh hcp4 hcd h2x4 rfl rfl hd2R hB1z rfl hsg_B1 p hp)
     simpa only [L4, Function.update_idem] using hm
   set L5 := Function.update L 0 (outline C1 AR B2)
-  have hcp5 : CoordPlanes L5 := ⟨hmv5.2,
-    fun p hp => hz3_zplane hC1z rfl rfl p (outline_subset_convexHull C1 AR B2 (by simpa [L5] using hp)),
+  have hcp5 : qg L5 := ⟨hmv5.2,
+    fun p hp => hz3_zplane hC1z rfl rfl p (qN C1 AR B2 (by simpa [L5] using hp)),
     by simpa [L5] using hcp.2.2.1, by simpa [L5] using hcp.2.2.2⟩
-  have hARB2C2 : AffineIndependent ℝ ![AR, B2, C2] := zplane_affIndep (by
+  have hARB2C2 : AffineIndependent ℝ ![AR, B2, C2] := qp (by
     change (-R - R) * (-sg * h - 0) - (sg * h - 0) * (-R - R) ≠ 0
     have hsg0 : sg ≠ 0 := fun k => by simp [k] at hsg_abs
     have hR0 : R ≠ 0 := (hd2p.trans hd2R).ne'
     have : (-R - R) * (-sg * h - 0) - (sg * h - 0) * (-R - R) = 4 * R * sg * h := by ring
     rw [this]
-    exact mul_ne_zero (mul_ne_zero (mul_ne_zero real_four_pos.ne' hR0) hsg0) hh0.ne')
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero qe.ne' hR0) hsg0) hh0.ne')
   have hmv6 : CombIsotopic L5 (Function.update L 0 (stdTri0 R h)) ∧
       IsTriangleSet (Function.update L 0 (stdTri0 R h)) := by
-    have hm := move0_step hmv5.2 (affIndep3_perm hC1ARB2).2.2.1
-      (by simp [L5, (outline_perm C1 AR B2).2.2.1]) hARB2C2
+    have hm := zQ hmv5.2 (qF hC1ARB2).2.2.1
+      (by simp [L5, (qJ C1 AR B2).2.2.1]) hARB2C2
       (by rintro p (hp | hp)
           · exact zplane_miss1_bd hcp5 hha hhb hout1y rfl hC1z rfl h0bd hC1y_bd hC2bd p hp
-          · exact (zplane_miss_left hcp5 hc2n hd2p hout2x rfl hC1z rfl hRa hC1x hRa p hp).1)
+          · exact (zu hcp5 hc2n hd2p hout2x rfl hC1z rfl hRa hC1x hRa p hp).1)
       (by rintro p (hp | hp)
-          · exact zplane_miss2_sameY hcp5 hcd hout2x rfl rfl hd2R hC1z rfl hsg_C1 p hp
-          · exact (zplane_miss_left hcp5 hc2n hd2p hout2x rfl hC1z rfl hRa hC1x hRa p hp).2)
+          · exact zh hcp5 hcd hout2x rfl rfl hd2R hC1z rfl hsg_C1 p hp
+          · exact (zu hcp5 hc2n hd2p hout2x rfl hC1z rfl hRa hC1x hRa p hp).2)
     rw [hsg_std] at hm; simpa only [L5, Function.update_idem] using hm
-  exact ⟨combIsotopic_trans hmv4.1 (combIsotopic_trans hmv5.1 hmv6.1), hmv6.2⟩
+  exact ⟨qO hmv4.1 (qO hmv5.1 hmv6.1), hmv6.2⟩
 
 private theorem exists_slide_param {a0 c2 h : ℝ} (hac : a0 < c2) (hh0 : 0 < h) (bx by' : ℝ) :
     ∃ t : ℝ, 0 < t ∧ t < 1 ∧ (1 - t) * a0 + t * bx < c2 ∧ |t * by'| ≤ h := by
   set t := min (1 / 2 : ℝ) (min ((c2 - a0) / (2 * (|bx - a0| + 1))) (h / (|by'| + 1)))
   have hd1 : 0 < |bx - a0| + 1 := add_pos_of_nonneg_of_pos (abs_nonneg _) zero_lt_one
   have hd2 : 0 < |by'| + 1 := add_pos_of_nonneg_of_pos (abs_nonneg _) zero_lt_one
-  have ht0 : 0 < t := lt_min half_pos_one
+  have ht0 : 0 < t := lt_min qa
     (lt_min (div_pos (sub_pos.mpr hac) (mul_pos zero_lt_two hd1)) (div_pos hh0 hd2))
-  have ht1 : t < 1 := (min_le_left _ _).trans_lt half_lt_one'
+  have ht1 : t < 1 := (min_le_left _ _).trans_lt zE'
   have hx1 : t ≤ (c2 - a0) / (2 * (|bx - a0| + 1)) :=
     (min_le_right _ _).trans (min_le_left _ _)
   have htx : t * (bx - a0) < c2 - a0 := calc
@@ -5428,7 +5428,7 @@ private theorem exists_slide_param {a0 c2 h : ℝ} (hac : a0 < c2) (hh0 : 0 < h)
         mul_le_mul_of_nonneg_right hx1 (abs_nonneg _)
     _ < (c2 - a0) / (2 * (|bx - a0| + 1)) * (|bx - a0| + 1) :=
         mul_lt_mul_of_pos_left (lt_add_of_pos_right _ zero_lt_one) (div_pos (sub_pos.mpr hac) (mul_pos zero_lt_two hd1))
-    _ = (c2 - a0) / 2 := half_div_mul_cancel _ _ hd1.ne'
+    _ = (c2 - a0) / 2 := zf _ _ hd1.ne'
     _ < c2 - a0 := half_lt_self (sub_pos.mpr hac)
   have hy1 : t ≤ h / (|by'| + 1) := (min_le_right _ _).trans (min_le_right _ _)
   have hty : |t * by'| ≤ h := by
@@ -5439,7 +5439,7 @@ private theorem exists_slide_param {a0 c2 h : ℝ} (hac : a0 < c2) (hh0 : 0 < h)
       _ = h := div_mul_cancel₀ h hd2.ne'
   exact ⟨t, ht0, ht1, by linarith, hty⟩
 
-private theorem slide_vertex_toward_xint {L : Fin 3 → Set E} (hcp : CoordPlanes L)
+private theorem slide_vertex_toward_xint {L : Fin 3 → Set E} (hcp : qg L)
     {c0 d0 a1 b1 c2 d2 a0 b0 h : ℝ} {U W : E}
     (hy_ord : a1 < c0 ∧ d0 < b1) (hx_ord : a0 < c2 ∧ c2 < d2 ∧ d2 < b0) (hh0 : 0 < h)
     (hch0y : {y : ℝ | !₂[0, y, 0] ∈ convexHull ℝ (L 0)} = Set.Icc c0 d0)
@@ -5495,11 +5495,11 @@ private theorem slide_vertex_toward_xint {L : Fin 3 → Set E} (hcp : CoordPlane
         = (u / d * (1 - t)) • Plo + ((u / d * t) • U + (t * v / d) • W) := by
             simp only [U1, smul_add, smul_smul, add_assoc]
       _ = Plo := by rw [hUW, ← add_smul, h1, one_smul]
-  have hWind : AffineIndependent ℝ ![W, Phi, U1] := zplane_affIndep (by
+  have hWind : AffineIndependent ℝ ![W, Phi, U1] := qp (by
     have he : (Phi 0 - W 0) * (U1 1 - W 1) - (Phi 1 - W 1) * (U1 0 - W 0) =
         (b0 - a0) * (U1 1 - W 1) := by
       change (b0 - W 0) * (U1 1 - W 1) - (0 - W 1) * (U1 0 - W 0) = _
-      linarith [seg_xint_eq hU1Wseg]
+      linarith [zC hU1Wseg]
     rw [he]
     have hba : b0 - a0 ≠ 0 := sub_ne_zero.mpr (hx_ord.1.trans (hx_ord.2.1.trans hx_ord.2.2)).ne'
     exact mul_ne_zero hba fun k => by rw [sub_eq_zero.mp k] at hU1Wmul; nlinarith [sq_nonneg (W 1)])
@@ -5510,13 +5510,13 @@ private theorem slide_vertex_toward_xint {L : Fin 3 → Set E} (hcp : CoordPlane
       (fun q hq => by rcases hq with rfl | rfl | rfl; exacts [hX, hY, hZ])
       (convex_convexHull ℝ _) hp
     have hpe : p = !₂[0, p 1, 0] :=
-      vec3_ext (hcp.2.2.1 p hp1) rfl (coord_convexHull_zero hcp.2.1 p hsub)
+      qC (hcp.2.2.1 p hp1) rfl (qI hcp.2.1 p hsub)
     have h0m : c0 ≤ p 1 ∧ p 1 ≤ d0 := Set.mem_Icc.mp ((Set.ext_iff.mp hch0y (p 1)).mp (hpe ▸ hsub))
     have h1m := (Set.ext_iff.mp hout1y (p 1)).mp (hpe ▸ hp1)
     rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h1m
     rcases h1m with e | e <;> (change p 1 = _ at e; linarith)
-  have hm := move0_step hcur (affIndep3_perm hind).2.2.1
-    (by simp [(outline_perm U W Phi).2.2.1]) hWind
+  have hm := zQ hcur (qF hind).2.2.1
+    (by simp [(qJ U W Phi).2.2.1]) hWind
     (by rintro p (hp | hp); exacts [hm1_ch hWch hUch hU1ch p hp, hm1_ch hPhich hUch hU1ch p hp])
     (by rintro p (hp | hp)
         · refine zplane_miss2_of hcp hx_ord.2.1 hout2x hWz hUz hU1z (fun x hx => Or.inl ?_) p hp
@@ -5528,14 +5528,14 @@ private theorem slide_vertex_toward_xint {L : Fin 3 → Set E} (hcp : CoordPlane
               · exact hU1seg) (convex_segment U W) hx
           have hne : W 1 - U 1 ≠ 0 := fun k => by
             rw [sub_eq_zero.mp k] at hUWmul; nlinarith [sq_nonneg (W 1)]
-          have : x = a0 := mul_right_cancel₀ hne ((seg_xint_eq hs).symm.trans (seg_xint_eq hseg0))
+          have : x = a0 := mul_right_cancel₀ hne ((zC hs).symm.trans (zC hseg0))
           linarith
-        · exact zplane_miss2_sameY hcp hx_ord.2.1 hout2x rfl rfl hx_ord.2.2 hUz hU1z hU1sgn p hp)
+        · exact zh hcp hx_ord.2.1 hout2x rfl rfl hx_ord.2.2 hUz hU1z hU1sgn p hp)
   simp only [Function.update_idem] at hm
   exact ⟨U1, hU1z, hU1ch, htx, hU1bd, hU1sgn, hU1Wmul, hU1Wseg, hWind, hm.1, hm.2⟩
 
-private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L)
-    (hoff0 : OffAxes0 (L 0)) {c0 d0 a1 b1 c2 d2 a0 b0 R h : ℝ}
+private theorem zj {L : Fin 3 → Set E} (hcp : qg L)
+    (hoff0 : zB (L 0)) {c0 d0 a1 b1 c2 d2 a0 b0 R h : ℝ}
     (hy_ord : a1 < c0 ∧ c0 < 0 ∧ 0 < d0 ∧ d0 < b1)
     (hx_ord : a0 < c2 ∧ c2 < 0 ∧ 0 < d2 ∧ d2 < b0)
     (hch0y : {y : ℝ | !₂[0, y, 0] ∈ convexHull ℝ (L 0)} = Set.Icc c0 d0)
@@ -5544,7 +5544,7 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
     (hout0x : {x : ℝ | !₂[x, 0, 0] ∈ L 0} = {a0, b0})
     (hR : max b0 (-a0) < R) (hh0 : 0 < h) (hh1 : h < min (-a1) b1) :
     CombIsotopic L (Function.update L 0 (stdTri0 R h)) ∧
-      CoordPlanes (Function.update L 0 (stdTri0 R h)) := by
+      qg (Function.update L 0 (stdTri0 R h)) := by
   have hRb : b0 < R := (le_max_left _ _).trans_lt hR
   have hRa : -R < a0 := neg_lt.mp ((le_max_right b0 (-a0)).trans_lt hR)
   have hRpos : 0 < R := (hx_ord.2.2.1.trans hx_ord.2.2.2).trans hRb
@@ -5558,7 +5558,7 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
       (fun q hq => by rcases hq with rfl | rfl | rfl; exacts [hX, hY, hZ])
       (convex_convexHull ℝ _) hp
     have hpe : p = !₂[0, p 1, 0] :=
-      vec3_ext (hcp.2.2.1 p hp1) rfl (coord_convexHull_zero hcp.2.1 p hsub)
+      qC (hcp.2.2.1 p hp1) rfl (qI hcp.2.1 p hsub)
     have h0m : c0 ≤ p 1 ∧ p 1 ≤ d0 := Set.mem_Icc.mp ((Set.ext_iff.mp hch0y (p 1)).mp (hpe ▸ hsub))
     have h1m := (Set.ext_iff.mp hout1y (p 1)).mp (hpe ▸ hp1)
     rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h1m
@@ -5571,15 +5571,15 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
       X 2 = 0 → Y 2 = 0 → 0 < X 1 * Y 1 →
       ∀ p ∈ convexHull ℝ ({P, X, Y} : Set E), p ∉ L 2 :=
     fun hPz hPy hPx hXz hYz hXY =>
-      zplane_miss2_sameY hcp hcd hout2x hPz hPy hPx hXz hYz hXY
+      zh hcp hcd hout2x hPz hPy hPx hXz hYz hXY
   obtain ⟨A, B, C, hABC, hL0, hAz, hBz, hCz, _, _, _, hsgn, hAb0, hBa0⟩ :=
     zplane_vertices_order hoff0 (hx_ord.1.trans (hx_ord.2.1.trans (hx_ord.2.2.1.trans hx_ord.2.2.2))) hout0x
   have hAch : A ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert _ _))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert _ _))
   have hBch : B ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
   have hCch : C ∈ convexHull ℝ (L 0) :=
-    subset_convexHull ℝ _ (hL0 ▸ vertices_subset_outline A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
+    subset_convexHull ℝ _ (hL0 ▸ qH A B C (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)))
   set Phi : E := !₂[b0, 0, 0]
   set Plo : E := !₂[a0, 0, 0]
   have hPhich : Phi ∈ convexHull ℝ (L 0) :=
@@ -5592,14 +5592,14 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
   have hB1ne : B 1 ≠ 0 := fun k => by simp [k] at hBCmul
   have hC1ne : C 1 ≠ 0 := fun k => by simp [k] at hBCmul
   -- Move 1: A -> Phi = (b0, 0, 0)
-  have hBCPhi : AffineIndependent ℝ ![B, C, Phi] := zplane_affIndep (by
+  have hBCPhi : AffineIndependent ℝ ![B, C, Phi] := qp (by
     have : (C 0 - B 0) * (Phi 1 - B 1) - (C 1 - B 1) * (Phi 0 - B 0) =
         (b0 - a0) * (B 1 - C 1) := by
-      simp only [Phi, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [seg_xint_eq hBa0]
+      simp only [Phi, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [zC hBa0]
     rw [this]; exact mul_ne_zero (by linarith) fun k => by
       rw [sub_eq_zero.mp k] at hBCmul; nlinarith [sq_nonneg (C 1)])
-  have hmv1 := move0_step hcp.1 (affIndep3_perm hABC).2.2.1
-    (hL0.trans ((outline_perm A B C).2.2.1).symm) hBCPhi
+  have hmv1 := zQ hcp.1 (qF hABC).2.2.1
+    (hL0.trans ((qJ A B C).2.2.1).symm) hBCPhi
     (by rintro p (hp | hp); exacts [hm1_ch hBch hAch hPhich p hp, hm1_ch hCch hAch hPhich p hp])
     (by
       rintro p (hp | hp)
@@ -5614,7 +5614,7 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
             · exact hAb0) (convex_segment A C) hx
         have hne : C 1 - A 1 ≠ 0 := fun k => by
           rw [sub_eq_zero.mp k] at hACmul; nlinarith [sq_nonneg (C 1)]
-        have : x = b0 := mul_right_cancel₀ hne ((seg_xint_eq hs).symm.trans (seg_xint_eq hAb0))
+        have : x = b0 := mul_right_cancel₀ hne ((zC hs).symm.trans (zC hAb0))
         linarith)
   set L1 := Function.update L 0 (outline B C Phi)
   -- Move 2: slide B toward Plo = (a0, 0, 0)
@@ -5623,39 +5623,39 @@ private theorem normalize0_to_stdTri0 {L : Fin 3 → Set E} (hcp : CoordPlanes L
       hch0y hout1y hout2x hBz hCz hBCmul hBch hCch hPhich hBa0 hmv1.2 hBCPhi
   -- Move 3: slide C toward Plo = (a0, 0, 0)
   have hCB1seg : !₂[a0, 0, 0] ∈ segment ℝ C B1 := by rwa [segment_symm ℝ C B1]
-  have hCB1Phi : AffineIndependent ℝ ![C, B1, Phi] := (affIndep3_perm hCPhiB1).1
+  have hCB1Phi : AffineIndependent ℝ ![C, B1, Phi] := (qF hCPhiB1).1
   have hcur2 : IsTriangleSet (Function.update L 0 (outline C B1 Phi)) := by
-    simpa only [Phi, (outline_perm C !₂[b0, 0, 0] B1).1] using hmv2_2
+    simpa only [Phi, (qJ C !₂[b0, 0, 0] B1).1] using hmv2_2
   obtain ⟨C1, hC1z, _, hC1x, hC1y_bd, _, hC1B1mul, _, hB1PhiC1, hmv3_1, hmv3_2⟩ :=
     slide_vertex_toward_xint hcp ⟨hy_ord.1, hy_ord.2.2.2⟩ ⟨hx_ord.1, hcd, hx_ord.2.2.2⟩ hh0
       hch0y hout1y hout2x hCz hB1z (by rwa [mul_comm]) hCch hB1_ch hPhich hCB1seg hcur2 hCB1Phi
   have hB1C1mul : B1 1 * C1 1 < 0 := by rwa [mul_comm]
-  have hPhiB1C1 : AffineIndependent ℝ ![Phi, B1, C1] := (affIndep3_perm hB1PhiC1).2.1
+  have hPhiB1C1 : AffineIndependent ℝ ![Phi, B1, C1] := (qF hB1PhiC1).2.1
   have hmv3 : CombIsotopic (Function.update L 0 (outline C Phi B1))
       (Function.update L 0 (outline Phi B1 C1)) ∧
       IsTriangleSet (Function.update L 0 (outline Phi B1 C1)) := by
-    have hlhs : outline C B1 !₂[b0, 0, 0] = outline C Phi B1 := (outline_perm C Phi B1).1
-    have hrhs : outline B1 !₂[b0, 0, 0] C1 = outline Phi B1 C1 := (outline_perm Phi B1 C1).2.1
+    have hlhs : outline C B1 !₂[b0, 0, 0] = outline C Phi B1 := (qJ C Phi B1).1
+    have hrhs : outline B1 !₂[b0, 0, 0] C1 = outline Phi B1 C1 := (qJ Phi B1 C1).2.1
     rw [hlhs, hrhs] at hmv3_1; rw [hrhs] at hmv3_2; exact ⟨hmv3_1, hmv3_2⟩
   have hmv2 : CombIsotopic L1 (Function.update L 0 (outline C Phi B1)) := hmv2_1
   set L3 := Function.update L 0 (outline Phi B1 C1)
-  have hcp3 : CoordPlanes L3 := ⟨hmv3.2,
-    fun p hp => hz3_zplane rfl hB1z hC1z p (outline_subset_convexHull Phi B1 C1 (by simpa [L3] using hp)),
+  have hcp3 : qg L3 := ⟨hmv3.2,
+    fun p hp => hz3_zplane rfl hB1z hC1z p (qN Phi B1 C1 (by simpa [L3] using hp)),
     by simpa [L3] using hcp.2.2.1, by simpa [L3] using hcp.2.2.2⟩
   have hexp := normalize0_expand_std hcp3 hPhiB1C1 (by simp [L3, Phi]) hB1z hC1z hB1x hC1x
     hB1y_bd hC1y_bd hB1C1mul hha hhb hh0 hx_ord.2.1 hx_ord.2.2.1 hx_ord.2.2.2 hRb (by linarith)
     (by simpa [L3] using hout1y) (by simpa [L3] using hout2x)
   simp only [L3, Function.update_idem] at hexp
-  refine ⟨combIsotopic_trans hmv1.1 (combIsotopic_trans hmv2 (combIsotopic_trans hmv3.1 hexp.1)),
+  refine ⟨qO hmv1.1 (qO hmv2 (qO hmv3.1 hexp.1)),
     hexp.2, by simpa using stdTri0_z, by simpa using hcp.2.2.1, by simpa using hcp.2.2.2⟩
 
-private theorem stdTri0_to_two_one {L : Fin 3 → Set E} (hcp : CoordPlanes L)
+private theorem stdTri0_to_two_one {L : Fin 3 → Set E} (hcp : qg L)
     {R h a1 b1 c2 d2 : ℝ} (hL0 : L 0 = stdTri0 R h) (hR : 2 < R) (hh0 : 0 < h) (hh1 : h < 1)
     (ha1 : a1 < -1) (hb1 : 1 < b1) (hc2 : -1 < c2 ∧ c2 < 0) (hd2 : 0 < d2 ∧ d2 < 1)
     (hout1y : {y : ℝ | !₂[0, y, 0] ∈ L 1} = {a1, b1})
     (hout2x : {x : ℝ | !₂[x, 0, 0] ∈ L 2} = {c2, d2}) :
     CombIsotopic L (Function.update L 0 (stdTri0 2 1)) ∧
-      CoordPlanes (Function.update L 0 (stdTri0 2 1)) := by
+      qg (Function.update L 0 (stdTri0 2 1)) := by
   have hm1_one : ∀ {X Y Z : E}, X 2 = 0 → Y 2 = 0 → Z 2 = 0 →
       |X 1| ≤ 1 → |Y 1| ≤ 1 → |Z 1| ≤ 1 →
       ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ L 1 :=
@@ -5664,13 +5664,13 @@ private theorem stdTri0_to_two_one {L : Fin 3 → Set E} (hcp : CoordPlanes L)
       X 0 < -1 → Y 0 < -1 → Z 0 < -1 →
       ∀ p ∈ convexHull ℝ ({X, Y, Z} : Set E), p ∉ L 1 ∧ p ∉ L 2 :=
     fun hX hY hZ bX bY bZ p hp =>
-      zplane_miss_left hcp hc2.2 hd2.1 hout2x hX hY hZ (bX.trans hc2.1) (bY.trans hc2.1) (bZ.trans hc2.1) p hp
+      zu hcp hc2.2 hd2.1 hout2x hX hY hZ (bX.trans hc2.1) (bY.trans hc2.1) (bZ.trans hc2.1) p hp
   have hm2_right : ∀ {W P Q : E}, W 2 = 0 → W 1 ≠ 0 → P 2 = 0 → Q 2 = 0 →
       P 1 = 0 → Q 1 = 0 → 1 < P 0 → 1 < Q 0 →
       ∀ p ∈ convexHull ℝ ({W, P, Q} : Set E), p ∉ L 2 := by
     intro W P Q hWz hWy hPz hQz hPy hQy hPx hQx p hp hp2
-    have hpe : p = !₂[p 0, 0, 0] := vec3_ext rfl (hcp.2.2.2 p hp2) (hz3_zplane hWz hPz hQz p hp)
-    rcases (mem_convexHull3_iff W P Q p).mp hp with ⟨u, v, w, _, hv, hw, hs, hq⟩
+    have hpe : p = !₂[p 0, 0, 0] := qC rfl (hcp.2.2.2 p hp2) (hz3_zplane hWz hPz hQz p hp)
+    rcases (qE W P Q p).mp hp with ⟨u, v, w, _, hv, hw, hs, hq⟩
     have hy : u * W 1 = 0 := by
       simpa [hPy, hQy, hcp.2.2.2 p hp2] using congrArg (fun q : E => q 1) hq
     have hu0 : u = 0 := (mul_eq_zero.mp hy).resolve_right hWy
@@ -5682,13 +5682,13 @@ private theorem stdTri0_to_two_one {L : Fin 3 → Set E} (hcp : CoordPlanes L)
     rcases (Set.ext_iff.mp hout2x (p 0)).mp (hpe ▸ hp2) with e | e <;> (change p 0 = _ at e; linarith)
   have hm2_Apex : ∀ {X Y : E}, X 2 = 0 → Y 2 = 0 → 0 < X 1 * Y 1 →
       ∀ p ∈ convexHull ℝ ({(!₂[2, 0, 0] : E), X, Y} : Set E), p ∉ L 2 :=
-    zplane_miss2_sameY hcp (hc2.2.trans hd2.1) hout2x rfl rfl (hd2.2.trans one_lt_two)
+    zh hcp (hc2.2.trans hd2.1) hout2x rfl rfl (hd2.2.trans one_lt_two)
   have hh_abs : |h| ≤ 1 := by rw [abs_of_pos hh0]; exact hh1.le
   -- Move 1: (R, 0, 0) -> (2, 0, 0)
   have h1ind : AffineIndependent ℝ ![(!₂[-R, h, 0] : E), !₂[-R, -h, 0], !₂[2, 0, 0]] :=
-    zplane_affIndep (by simp only [Matrix.cons_val_zero, Matrix.cons_val_one]; nlinarith)
-  have hmv1 := move0_step hcp.1 (affIndep3_perm (stdTri0_affIndep (zero_lt_two.trans hR) hh0)).2.2.1
-    (hL0.trans ((outline_perm _ _ _).2.2.1).symm) h1ind
+    qp (by simp only [Matrix.cons_val_zero, Matrix.cons_val_one]; nlinarith)
+  have hmv1 := zQ hcp.1 (qF (stdTri0_affIndep (zero_lt_two.trans hR) hh0)).2.2.1
+    (hL0.trans ((qJ _ _ _).2.2.1).symm) h1ind
     (by rintro p (hp | hp)
         · exact hm1_one rfl rfl rfl (by simpa) (by simp) (by simp) p hp
         · exact hm1_one rfl rfl rfl (by simpa) (by simp) (by simp) p hp)
@@ -5698,75 +5698,75 @@ private theorem stdTri0_to_two_one {L : Fin 3 → Set E} (hcp : CoordPlanes L)
             (lt_trans one_lt_two hR) one_lt_two p hp)
   -- Move 2: (-R, h, 0) -> (-2, 1, 0)
   have h2ind : AffineIndependent ℝ ![(!₂[-R, -h, 0] : E), !₂[2, 0, 0], !₂[-2, 1, 0]] :=
-    zplane_affIndep (by simp; nlinarith)
-  have hmv2 := move0_step hmv1.2 (affIndep3_perm h1ind).2.2.1
-    (by simp [(outline_perm _ _ _).2.2.1]) h2ind
+    qp (by simp; nlinarith)
+  have hmv2 := zQ hmv1.2 (qF h1ind).2.2.1
+    (by simp [(qJ _ _ _).2.2.1]) h2ind
     (by rintro p (hp | hp)
         · exact (hm_left rfl rfl rfl (by simp; linarith) (by simp; linarith)
-            neg_two_lt_neg_one p hp).1
+            zD p hp).1
         · exact hm1_one rfl rfl rfl (by simp) (by simpa) (by simp) p hp)
     (by rintro p (hp | hp)
         · exact (hm_left rfl rfl rfl (by simp; linarith) (by simp; linarith)
-            neg_two_lt_neg_one p hp).2
+            zD p hp).2
         · exact hm2_Apex rfl rfl (by simp [hh0]) p hp)
   -- Move 3: (-R, -h, 0) -> (-2, -1, 0)
   have h3ind : AffineIndependent ℝ ![(!₂[2, 0, 0] : E), !₂[-2, 1, 0], !₂[-2, -1, 0]] :=
     stdTri0_affIndep zero_lt_two zero_lt_one
-  have hmv3 := move0_step hmv2.2 (affIndep3_perm h2ind).2.2.1
-    (by simp [(outline_perm _ _ _).2.2.1]) h3ind
+  have hmv3 := zQ hmv2.2 (qF h2ind).2.2.1
+    (by simp [(qJ _ _ _).2.2.1]) h3ind
     (by rintro p (hp | hp)
         · exact hm1_one rfl rfl rfl (by simp) (by simpa) (by simp) p hp
-        · exact (hm_left rfl rfl rfl neg_two_lt_neg_one (by simp; linarith) neg_two_lt_neg_one p hp).1)
+        · exact (hm_left rfl rfl rfl zD (by simp; linarith) zD p hp).1)
     (by rintro p (hp | hp)
         · exact hm2_Apex rfl rfl (by simp [hh0]) p hp
-        · exact (hm_left rfl rfl rfl neg_two_lt_neg_one (by simp; linarith) neg_two_lt_neg_one p hp).2)
+        · exact (hm_left rfl rfl rfl zD (by simp; linarith) zD p hp).2)
   simp only [Function.update_idem] at hmv2 hmv3
-  exact ⟨combIsotopic_trans hmv1.1 (combIsotopic_trans hmv2.1 hmv3.1),
+  exact ⟨qO hmv1.1 (qO hmv2.1 hmv3.1),
     hmv3.2, by simpa using stdTri0_z, by simpa using hcp.2.2.1, by simpa using hcp.2.2.2⟩
 
 private theorem cycTriple_std (R0 h0 R1 h1 R2 h2 : ℝ) :
     let K : Fin 3 → Set E :=
-      ![stdTri0 R0 h0, cycEquiv.symm '' stdTri0 R1 h1, cycEquiv '' stdTri0 R2 h2]
-    cycTriple K = ![stdTri0 R1 h1, cycEquiv.symm '' stdTri0 R2 h2, cycEquiv '' stdTri0 R0 h0] := by
-  funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl
-  · change p ∈ cycEquiv '' (cycEquiv.symm '' stdTri0 R1 h1) ↔ p ∈ stdTri0 R1 h1
+      ![stdTri0 R0 h0, qA.symm '' stdTri0 R1 h1, qA '' stdTri0 R2 h2]
+    qB K = ![stdTri0 R1 h1, qA.symm '' stdTri0 R2 h2, qA '' stdTri0 R0 h0] := by
+  funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl
+  · change p ∈ qA '' (qA.symm '' stdTri0 R1 h1) ↔ p ∈ stdTri0 R1 h1
     exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; simpa using hq,
-      fun hp => ⟨cycEquiv.symm p, ⟨p, hp, rfl⟩, by simp⟩⟩
-  · change p ∈ cycEquiv '' (cycEquiv '' stdTri0 R2 h2) ↔ p ∈ cycEquiv.symm '' stdTri0 R2 h2
+      fun hp => ⟨qA.symm p, ⟨p, hp, rfl⟩, by simp⟩⟩
+  · change p ∈ qA '' (qA '' stdTri0 R2 h2) ↔ p ∈ qA.symm '' stdTri0 R2 h2
     simp only [Set.mem_image]
-    exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, vec3_ext rfl rfl rfl⟩,
-      by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
+    exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, qC rfl rfl rfl⟩,
+      by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩⟩
   · rfl
 
-private theorem stdTriple_eq_TB :
-    (![stdTri0 2 1, cycEquiv.symm '' stdTri0 2 1, cycEquiv '' stdTri0 2 1] : Fin 3 → Set E) =
+private theorem qy :
+    (![stdTri0 2 1, qA.symm '' stdTri0 2 1, qA '' stdTri0 2 1] : Fin 3 → Set E) =
       TB := by
-  funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl
+  funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl
   · rfl
-  · change p ∈ cycEquiv.symm '' stdTri0 2 1 ↔
+  · change p ∈ qA.symm '' stdTri0 2 1 ↔
         p ∈ outline !₂[0, 2, 0] !₂[0, -2, 1] !₂[0, -2, -1]
-    rw [stdTri0, affineEquiv_outline,
-      show cycEquiv.symm !₂[2, 0, 0] = !₂[0, 2, 0] from vec3_ext rfl rfl rfl,
-      show cycEquiv.symm !₂[-2, 1, 0] = !₂[0, -2, 1] from vec3_ext rfl rfl rfl,
-      show cycEquiv.symm !₂[-2, -1, 0] = !₂[0, -2, -1] from vec3_ext rfl rfl rfl]
-  · change p ∈ cycEquiv '' stdTri0 2 1 ↔
+    rw [stdTri0, qL,
+      show qA.symm !₂[2, 0, 0] = !₂[0, 2, 0] from qC rfl rfl rfl,
+      show qA.symm !₂[-2, 1, 0] = !₂[0, -2, 1] from qC rfl rfl rfl,
+      show qA.symm !₂[-2, -1, 0] = !₂[0, -2, -1] from qC rfl rfl rfl]
+  · change p ∈ qA '' stdTri0 2 1 ↔
         p ∈ outline !₂[0, 0, 2] !₂[1, 0, -2] !₂[-1, 0, -2]
-    rw [stdTri0, affineEquiv_outline,
-      show cycEquiv !₂[2, 0, 0] = !₂[0, 0, 2] from vec3_ext rfl rfl rfl,
-      show cycEquiv !₂[-2, 1, 0] = !₂[1, 0, -2] from vec3_ext rfl rfl rfl,
-      show cycEquiv !₂[-2, -1, 0] = !₂[-1, 0, -2] from vec3_ext rfl rfl rfl]
+    rw [stdTri0, qL,
+      show qA !₂[2, 0, 0] = !₂[0, 0, 2] from qC rfl rfl rfl,
+      show qA !₂[-2, 1, 0] = !₂[1, 0, -2] from qC rfl rfl rfl,
+      show qA !₂[-2, -1, 0] = !₂[-1, 0, -2] from qC rfl rfl rfl]
 
-private theorem concurrent_cycle_to_TB {L : Fin 3 → Set E} (h : CoordGenPos L)
-    (hn0 : AxisNest (L 0) (L 1))
-    (hn1 : AxisNest (cycTriple L 0) (cycTriple L 1))
-    (hn2 : AxisNest (cycTriple (cycTriple L) 0) (cycTriple (cycTriple L) 1))
+private theorem concurrent_cycle_to_TB {L : Fin 3 → Set E} (h : qo L)
+    (hn0 : qk (L 0) (L 1))
+    (hn1 : qk (qB L 0) (qB L 1))
+    (hn2 : qk (qB (qB L) 0) (qB (qB L) 1))
     (h0mem : (0 : E) ∈ convexHull ℝ (L 0)) : CombIsotopic L TB := by
-  have hz0 : (!₂[0, 0, 0] : E) = 0 := vec3_ext rfl rfl rfl
-  have hcz : cycEquiv 0 = 0 := vec3_ext rfl rfl rfl
+  have hz0 : (!₂[0, 0, 0] : E) = 0 := qC rfl rfl rfl
+  have hcz : qA 0 = 0 := qC rfl rfl rfl
   rcases hn0 with ⟨c0, d0, a1, b1, h0a, _, h0c, hi0y, hi1y⟩
   rcases hn1 with ⟨c1, d1, a2, b2, h1a, _, h1c, hi1z, hi2z⟩
   rcases hn2 with ⟨c2, d2, a0, b0, h2a, _, h2c, hi2x, hi0x⟩
-  have h0_split : ∀ {S : Set E} {c d : ℝ}, AxisInterval S c d →
+  have h0_split : ∀ {S : Set E} {c d : ℝ}, qM S c d →
       (0 : E) ∈ convexHull ℝ S → (0 : E) ∉ S → c < 0 ∧ 0 < d := by
     intro S c d hi hm hn
     have h1 := (Set.ext_iff.mp hi.2.1 0).mp (by change !₂[0, 0, 0] ∈ convexHull ℝ S; rwa [hz0])
@@ -5778,16 +5778,16 @@ private theorem concurrent_cycle_to_TB {L : Fin 3 → Set E} (h : CoordGenPos L)
   obtain ⟨hc0n, hd0p⟩ := h0_split hi0y h0mem h0not
   have h1mem : (0 : E) ∈ convexHull ℝ (L 1) :=
     hz0 ▸ (Set.ext_iff.mp hi1y.2.1 0).mpr ⟨(h0a.trans hc0n).le, (hd0p.trans h0c).le⟩
-  have h1cmem : (0 : E) ∈ convexHull ℝ (cycTriple L 0) := by
-    change (0 : E) ∈ convexHull ℝ (cycEquiv '' L 1)
-    rw [← affineEquiv_convexHull]; exact ⟨0, h1mem, hcz⟩
+  have h1cmem : (0 : E) ∈ convexHull ℝ (qB L 0) := by
+    change (0 : E) ∈ convexHull ℝ (qA '' L 1)
+    rw [← qG]; exact ⟨0, h1mem, hcz⟩
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h1not⟩ := h.2.2.1
   obtain ⟨hc1n, hd1p⟩ := h0_split hi1z h1cmem h1not
-  have h2cmem : (0 : E) ∈ convexHull ℝ (cycTriple L 1) :=
+  have h2cmem : (0 : E) ∈ convexHull ℝ (qB L 1) :=
     hz0 ▸ (Set.ext_iff.mp hi2z.2.1 0).mpr ⟨(h1a.trans hc1n).le, (hd1p.trans h1c).le⟩
-  have h2c2mem : (0 : E) ∈ convexHull ℝ (cycTriple (cycTriple L) 0) := by
-    change (0 : E) ∈ convexHull ℝ (cycEquiv '' cycTriple L 1)
-    rw [← affineEquiv_convexHull]; exact ⟨0, h2cmem, hcz⟩
+  have h2c2mem : (0 : E) ∈ convexHull ℝ (qB (qB L) 0) := by
+    change (0 : E) ∈ convexHull ℝ (qA '' qB L 1)
+    rw [← qG]; exact ⟨0, h2cmem, hcz⟩
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h2not⟩ := h.2.2.2
   obtain ⟨hc2n, hd2p⟩ := h0_split hi2x h2c2mem h2not
   set M12 := max (max b1 (-a1)) (max b2 (-a2))
@@ -5800,168 +5800,168 @@ private theorem concurrent_cycle_to_TB {L : Fin 3 → Set E} (h : CoordGenPos L)
   have hhm_pos : 0 < hm_all := lt_min (lt_min (neg_pos.mpr (h0a.trans hc0n)) (hd0p.trans h0c))
     (lt_min (lt_min (neg_pos.mpr (h1a.trans hc1n)) (hd1p.trans h1c)) (lt_min (neg_pos.mpr (h2a.trans hc2n)) (hd2p.trans h2c)))
   set hs := min (1 / 2 : ℝ) (hm_all / 2)
-  have hhs0 : 0 < hs := lt_min half_pos_one (half_pos hhm_pos)
-  have hhs1 : hs < 1 := (min_le_left _ _).trans_lt half_lt_one'
+  have hhs0 : 0 < hs := lt_min qa (half_pos hhm_pos)
+  have hhs1 : hs < 1 := (min_le_left _ _).trans_lt zE'
   have hR2 : 2 < R := two_lt_three.trans (lt_add_of_le_of_pos (le_max_left 3 M012) zero_lt_one)
   have hRpos : 0 < R := zero_lt_two.trans hR2
   have hhs_lt : hs < hm_all := (min_le_right _ _).trans_lt (half_lt_self hhm_pos)
-  have hstd_y : {y : ℝ | !₂[0, y, 0] ∈ cycEquiv.symm '' stdTri0 R hs} = {-R, R} := by
-    rw [← (stdTri0_axes hRpos hhs0).2]; refine Set.ext fun y => ?_
-    have hpt : (!₂[0, y, 0] : E) = cycEquiv.symm !₂[y, 0, 0] := vec3_ext rfl rfl rfl
-    change !₂[0, y, 0] ∈ cycEquiv.symm '' stdTri0 R hs ↔ !₂[y, 0, 0] ∈ stdTri0 R hs
-    rw [hpt, cycEquiv.symm.injective.mem_set_image]
-  have hstd_x : {x : ℝ | !₂[x, 0, 0] ∈ cycEquiv '' stdTri0 R hs} = {-hs / 2, hs / 2} := by
-    rw [← (stdTri0_axes hRpos hhs0).1]; refine Set.ext fun x => ?_
-    have hpt : (!₂[x, 0, 0] : E) = cycEquiv !₂[0, x, 0] := vec3_ext rfl rfl rfl
-    change !₂[x, 0, 0] ∈ cycEquiv '' stdTri0 R hs ↔ !₂[0, x, 0] ∈ stdTri0 R hs
-    rw [hpt, cycEquiv.injective.mem_set_image]
+  have hstd_y : {y : ℝ | !₂[0, y, 0] ∈ qA.symm '' stdTri0 R hs} = {-R, R} := by
+    rw [← (zp hRpos hhs0).2]; refine Set.ext fun y => ?_
+    have hpt : (!₂[0, y, 0] : E) = qA.symm !₂[y, 0, 0] := qC rfl rfl rfl
+    change !₂[0, y, 0] ∈ qA.symm '' stdTri0 R hs ↔ !₂[y, 0, 0] ∈ stdTri0 R hs
+    rw [hpt, qA.symm.injective.mem_set_image]
+  have hstd_x : {x : ℝ | !₂[x, 0, 0] ∈ qA '' stdTri0 R hs} = {-hs / 2, hs / 2} := by
+    rw [← (zp hRpos hhs0).1]; refine Set.ext fun x => ?_
+    have hpt : (!₂[x, 0, 0] : E) = qA !₂[0, x, 0] := qC rfl rfl rfl
+    change !₂[x, 0, 0] ∈ qA '' stdTri0 R hs ↔ !₂[0, x, 0] ∈ stdTri0 R hs
+    rw [hpt, qA.injective.mem_set_image]
   -- Normalize 0, then 1 (via cycTriple), then 2 (via cycTriple^2) to stdTri0 R hs
-  obtain ⟨hiA, hcpA⟩ := normalize0_to_stdTri0 h.1 h.2.1
+  obtain ⟨hiA, hcpA⟩ := zj h.1 h.2.1
     ⟨h0a, hc0n, hd0p, h0c⟩ ⟨h2a, hc2n, hd2p, h2c⟩ hi0y.2.1 hi1y.2.2
-    (axisInterval_x_of_cyc2 hi2x).2
-    (axisInterval_x_of_cyc2 (show AxisInterval (cycEquiv '' (cycEquiv '' L 0)) a0 b0 from hi0x)).2
+    (qw hi2x).2
+    (qw (show qM (qA '' (qA '' L 0)) a0 b0 from hi0x)).2
     hR_gt0 hhs0
     (hhs_lt.trans_le (min_le_left _ _))
   set LA := Function.update L 0 (stdTri0 R hs)
-  have hLA2x : {x : ℝ | !₂[x, 0, 0] ∈ cycTriple LA 2} = {-hs / 2, hs / 2} := by
-    simpa [cycTriple, LA] using hstd_x
-  obtain ⟨hiB, hcpB⟩ := normalize0_to_stdTri0 (cycTriple_coordPlanes hcpA) h.2.2.1
+  have hLA2x : {x : ℝ | !₂[x, 0, 0] ∈ qB LA 2} = {-hs / 2, hs / 2} := by
+    simpa [qB, LA] using hstd_x
+  obtain ⟨hiB, hcpB⟩ := zj (qn hcpA) h.2.2.1
     ⟨h1a, hc1n, hd1p, h1c⟩
     ⟨by have k : hs < -a1 := (hhs_lt.trans_le (min_le_left _ _)).trans_le (min_le_left _ _); linarith,
       by linarith, by linarith,
       by have k : hs < b1 := (hhs_lt.trans_le (min_le_left _ _)).trans_le (min_le_right _ _); linarith⟩
-    hi1z.2.1 hi2z.2.2 hLA2x (axisInterval_x_of_cyc2
-      (show AxisInterval (cycEquiv '' (cycEquiv '' (cycEquiv '' L 1))) a1 b1 by
-        have e : cycEquiv '' (cycEquiv '' (cycEquiv '' L 1)) = L 1 :=
-          congrFun (cycTriple_three L) 1
+    hi1z.2.1 hi2z.2.2 hLA2x (qw
+      (show qM (qA '' (qA '' (qA '' L 1))) a1 b1 by
+        have e : qA '' (qA '' (qA '' L 1)) = L 1 :=
+          congrFun (zP L) 1
         rwa [e])).2
     hR_gt1
     hhs0 (hhs_lt.trans_le ((min_le_right _ _).trans (min_le_left _ _)))
-  set MB := Function.update (cycTriple LA) 0 (stdTri0 R hs)
-  have hMB1y : {y : ℝ | !₂[0, y, 0] ∈ cycTriple MB 1} = {-R, R} := by
-    have e : cycTriple MB 1 = cycEquiv.symm '' stdTri0 R hs := by
-      change cycEquiv '' (cycEquiv '' stdTri0 R hs) = _
+  set MB := Function.update (qB LA) 0 (stdTri0 R hs)
+  have hMB1y : {y : ℝ | !₂[0, y, 0] ∈ qB MB 1} = {-R, R} := by
+    have e : qB MB 1 = qA.symm '' stdTri0 R hs := by
+      change qA '' (qA '' stdTri0 R hs) = _
       refine Set.ext fun p => ?_; simp only [Set.mem_image]
-      exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, vec3_ext rfl rfl rfl⟩,
-        by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
+      exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, qC rfl rfl rfl⟩,
+        by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩⟩
     rw [e]; exact hstd_y
-  have hMB2x : {x : ℝ | !₂[x, 0, 0] ∈ cycTriple MB 2} = {-hs / 2, hs / 2} := by
-    simpa [cycTriple, MB] using hstd_x
-  obtain ⟨hiC, hcpC⟩ := normalize0_to_stdTri0 (cycTriple_coordPlanes hcpB) h.2.2.2
+  have hMB2x : {x : ℝ | !₂[x, 0, 0] ∈ qB MB 2} = {-hs / 2, hs / 2} := by
+    simpa [qB, MB] using hstd_x
+  obtain ⟨hiC, hcpC⟩ := zj (qn hcpB) h.2.2.2
     ⟨by linarith [le_max_right b0 (-a0), hR_gt0], hc2n, hd2p,
       by linarith [le_max_left b0 (-a0), hR_gt0]⟩
     ⟨by have k : hs < -a2 := ((hhs_lt.trans_le (min_le_right _ _)).trans_le (min_le_left _ _)).trans_le (min_le_left _ _); linarith,
       by linarith, by linarith,
       by have k : hs < b2 := ((hhs_lt.trans_le (min_le_right _ _)).trans_le (min_le_left _ _)).trans_le (min_le_right _ _); linarith⟩
-    hi2x.2.1 hMB1y hMB2x (axisInterval_x_of_cyc2
-      (show AxisInterval (cycEquiv '' (cycEquiv '' (cycEquiv '' (cycEquiv '' L 2)))) a2 b2 by
-        have e : cycEquiv '' (cycEquiv '' (cycEquiv '' (cycEquiv '' L 2))) = cycEquiv '' L 2 :=
-          congrFun (cycTriple_three (cycTriple L)) 1
+    hi2x.2.1 hMB1y hMB2x (qw
+      (show qM (qA '' (qA '' (qA '' (qA '' L 2)))) a2 b2 by
+        have e : qA '' (qA '' (qA '' (qA '' L 2))) = qA '' L 2 :=
+          congrFun (zP (qB L)) 1
         rwa [e])).2
     hR_gt2 hhs0 (by rw [neg_neg, min_self]; linarith [le_max_left (3 : ℝ) M012])
   set K0 : Fin 3 → Set E :=
-    ![stdTri0 R hs, cycEquiv.symm '' stdTri0 R hs, cycEquiv '' stdTri0 R hs]
-  have hMC_eq : Function.update (cycTriple MB) 0 (stdTri0 R hs) = K0 := by
-    funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl
+    ![stdTri0 R hs, qA.symm '' stdTri0 R hs, qA '' stdTri0 R hs]
+  have hMC_eq : Function.update (qB MB) 0 (stdTri0 R hs) = K0 := by
+    funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl
     · rfl
-    · change p ∈ cycEquiv '' (cycEquiv '' stdTri0 R hs) ↔ p ∈ cycEquiv.symm '' stdTri0 R hs
+    · change p ∈ qA '' (qA '' stdTri0 R hs) ↔ p ∈ qA.symm '' stdTri0 R hs
       simp only [Set.mem_image]
-      exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, vec3_ext rfl rfl rfl⟩,
-        by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, vec3_ext rfl rfl rfl⟩⟩
+      exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, qC rfl rfl rfl⟩,
+        by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, qC rfl rfl rfl⟩⟩
     · rfl
-  have hcycK0 : cycTriple K0 = K0 := cycTriple_std R hs R hs R hs
+  have hcycK0 : qB K0 = K0 := cycTriple_std R hs R hs R hs
   have hiso_K0 : CombIsotopic L K0 := by
-    have h2 : CombIsotopic LA (uncycTriple MB) := by
-      rw [← uncyc_cycTriple LA]; exact uncycTriple_combIsotopic hiB
-    have h3 : CombIsotopic MB (uncycTriple K0) := by
-      rw [← uncyc_cycTriple MB, ← hMC_eq]; exact uncycTriple_combIsotopic hiC
-    have huK0 : uncycTriple (uncycTriple K0) = K0 := by
-      rw [← cycTriple_three (uncycTriple (uncycTriple K0)), cyc_uncycTriple, cyc_uncycTriple,
+    have h2 : CombIsotopic LA (qf MB) := by
+      rw [← zn LA]; exact qi hiB
+    have h3 : CombIsotopic MB (qf K0) := by
+      rw [← zn MB, ← hMC_eq]; exact qi hiC
+    have huK0 : qf (qf K0) = K0 := by
+      rw [← zP (qf (qf K0)), zo, zo,
         hcycK0]
-    exact combIsotopic_trans hiA (combIsotopic_trans h2 (huK0 ▸ uncycTriple_combIsotopic h3))
-  have hcpK0 : CoordPlanes K0 := hMC_eq ▸ hcpC
+    exact qO hiA (qO h2 (huK0 ▸ qi h3))
+  have hcpK0 : qg K0 := hMC_eq ▸ hcpC
   -- Shrink (R, hs) -> (2, 1) on 0, 1, 2
-  have hstd21_y : {y : ℝ | !₂[0, y, 0] ∈ cycEquiv.symm '' stdTri0 2 1} = {-2, 2} := by
-    rw [← (stdTri0_axes zero_lt_two zero_lt_one).2]; refine Set.ext fun y => ?_
-    have hpt : (!₂[0, y, 0] : E) = cycEquiv.symm !₂[y, 0, 0] := vec3_ext rfl rfl rfl
-    change !₂[0, y, 0] ∈ cycEquiv.symm '' stdTri0 2 1 ↔ !₂[y, 0, 0] ∈ stdTri0 2 1
-    rw [hpt, cycEquiv.symm.injective.mem_set_image]
-  have hstd21_x : {x : ℝ | !₂[x, 0, 0] ∈ cycEquiv '' stdTri0 2 1} = {-(1 : ℝ) / 2, 1 / 2} := by
-    rw [← (stdTri0_axes zero_lt_two zero_lt_one).1]; refine Set.ext fun x => ?_
-    have hpt : (!₂[x, 0, 0] : E) = cycEquiv !₂[0, x, 0] := vec3_ext rfl rfl rfl
-    change !₂[x, 0, 0] ∈ cycEquiv '' stdTri0 2 1 ↔ !₂[0, x, 0] ∈ stdTri0 2 1
-    rw [hpt, cycEquiv.injective.mem_set_image]
+  have hstd21_y : {y : ℝ | !₂[0, y, 0] ∈ qA.symm '' stdTri0 2 1} = {-2, 2} := by
+    rw [← (zp zero_lt_two zero_lt_one).2]; refine Set.ext fun y => ?_
+    have hpt : (!₂[0, y, 0] : E) = qA.symm !₂[y, 0, 0] := qC rfl rfl rfl
+    change !₂[0, y, 0] ∈ qA.symm '' stdTri0 2 1 ↔ !₂[y, 0, 0] ∈ stdTri0 2 1
+    rw [hpt, qA.symm.injective.mem_set_image]
+  have hstd21_x : {x : ℝ | !₂[x, 0, 0] ∈ qA '' stdTri0 2 1} = {-(1 : ℝ) / 2, 1 / 2} := by
+    rw [← (zp zero_lt_two zero_lt_one).1]; refine Set.ext fun x => ?_
+    have hpt : (!₂[x, 0, 0] : E) = qA !₂[0, x, 0] := qC rfl rfl rfl
+    change !₂[x, 0, 0] ∈ qA '' stdTri0 2 1 ↔ !₂[0, x, 0] ∈ stdTri0 2 1
+    rw [hpt, qA.injective.mem_set_image]
   set K1 : Fin 3 → Set E :=
-    ![stdTri0 2 1, cycEquiv.symm '' stdTri0 R hs, cycEquiv '' stdTri0 R hs]
-  have hup1 : Function.update K0 0 (stdTri0 2 1) = K1 := by funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl <;> rfl
+    ![stdTri0 2 1, qA.symm '' stdTri0 R hs, qA '' stdTri0 R hs]
+  have hup1 : Function.update K0 0 (stdTri0 2 1) = K1 := by funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl <;> rfl
   obtain ⟨hs1, hcp1⟩ := stdTri0_to_two_one hcpK0 rfl hR2 hhs0 hhs1
     (neg_lt_neg (one_lt_two.trans hR2)) (one_lt_two.trans hR2) ⟨by linarith [hhs1], by linarith [hhs0]⟩ ⟨half_pos hhs0, (half_lt_self hhs0).trans hhs1⟩ hstd_y hstd_x
   rw [hup1] at hs1 hcp1
   set K1c : Fin 3 → Set E :=
-    ![stdTri0 R hs, cycEquiv.symm '' stdTri0 R hs, cycEquiv '' stdTri0 2 1]
-  have hc1 : cycTriple K1 = K1c := cycTriple_std 2 1 R hs R hs
+    ![stdTri0 R hs, qA.symm '' stdTri0 R hs, qA '' stdTri0 2 1]
+  have hc1 : qB K1 = K1c := cycTriple_std 2 1 R hs R hs
   set K2c : Fin 3 → Set E :=
-    ![stdTri0 2 1, cycEquiv.symm '' stdTri0 R hs, cycEquiv '' stdTri0 2 1]
-  have hup2 : Function.update K1c 0 (stdTri0 2 1) = K2c := by funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl <;> rfl
-  obtain ⟨hs2, hcp2⟩ := stdTri0_to_two_one (hc1 ▸ cycTriple_coordPlanes hcp1) rfl hR2 hhs0 hhs1
-    (neg_lt_neg (one_lt_two.trans hR2)) (one_lt_two.trans hR2) ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨half_pos_one, half_lt_one'⟩ hstd_y hstd21_x
+    ![stdTri0 2 1, qA.symm '' stdTri0 R hs, qA '' stdTri0 2 1]
+  have hup2 : Function.update K1c 0 (stdTri0 2 1) = K2c := by funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl <;> rfl
+  obtain ⟨hs2, hcp2⟩ := stdTri0_to_two_one (hc1 ▸ qn hcp1) rfl hR2 hhs0 hhs1
+    (neg_lt_neg (one_lt_two.trans hR2)) (one_lt_two.trans hR2) ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨qa, zE'⟩ hstd_y hstd21_x
   rw [hup2] at hs2 hcp2
   set K2cc : Fin 3 → Set E :=
-    ![stdTri0 R hs, cycEquiv.symm '' stdTri0 2 1, cycEquiv '' stdTri0 2 1]
-  have hc2 : cycTriple K2c = K2cc := cycTriple_std 2 1 R hs 2 1
+    ![stdTri0 R hs, qA.symm '' stdTri0 2 1, qA '' stdTri0 2 1]
+  have hc2 : qB K2c = K2cc := cycTriple_std 2 1 R hs 2 1
   have hup3 : Function.update K2cc 0 (stdTri0 2 1) = TB := by
-    rw [← stdTriple_eq_TB]; funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl <;> rfl
-  obtain ⟨hs3, _⟩ := stdTri0_to_two_one (hc2 ▸ cycTriple_coordPlanes hcp2) rfl hR2 hhs0 hhs1
-    neg_two_lt_neg_one one_lt_two ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨half_pos_one, half_lt_one'⟩ hstd21_y hstd21_x
+    rw [← qy]; funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl <;> rfl
+  obtain ⟨hs3, _⟩ := stdTri0_to_two_one (hc2 ▸ qn hcp2) rfl hR2 hhs0 hhs1
+    zD one_lt_two ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨qa, zE'⟩ hstd21_y hstd21_x
   rw [hup3] at hs3
-  have hs2' : CombIsotopic K1 (uncycTriple K2c) := by
-    rw [← uncyc_cycTriple K1, hc1]; exact uncycTriple_combIsotopic hs2
-  have hs3' : CombIsotopic K2c (uncycTriple TB) := by
-    rw [← uncyc_cycTriple K2c, hc2]; exact uncycTriple_combIsotopic hs3
-  have huTB : uncycTriple (uncycTriple TB) = TB := by
-    have hcycTB : cycTriple TB = TB := by
-      rw [← stdTriple_eq_TB]; exact cycTriple_std 2 1 2 1 2 1
-    rw [← cycTriple_three (uncycTriple (uncycTriple TB)), cyc_uncycTriple, cyc_uncycTriple, hcycTB]
-  exact combIsotopic_trans hiso_K0
-    (combIsotopic_trans hs1 (combIsotopic_trans hs2' (huTB ▸ uncycTriple_combIsotopic hs3')))
+  have hs2' : CombIsotopic K1 (qf K2c) := by
+    rw [← zn K1, hc1]; exact qi hs2
+  have hs3' : CombIsotopic K2c (qf TB) := by
+    rw [← zn K2c, hc2]; exact qi hs3
+  have huTB : qf (qf TB) = TB := by
+    have hcycTB : qB TB = TB := by
+      rw [← qy]; exact cycTriple_std 2 1 2 1 2 1
+    rw [← zP (qf (qf TB)), zo, zo, hcycTB]
+  exact qO hiso_K0
+    (qO hs1 (qO hs2' (huTB ▸ qi hs3')))
 
-private theorem coordPlanes_TB : CoordPlanes TB := by
+private theorem coordPlanes_TB : qg TB := by
   have h01 : Disjoint (TB 0) (TB 1) := by
     refine Set.disjoint_left.mpr fun p hp0 hp1 => ?_
     have hz : p 2 = 0 := stdTri0_z p hp0
-    rw [← stdTriple_eq_TB] at hp1
+    rw [← qy] at hp1
     rcases hp1 with ⟨q, hq, rfl⟩
-    have hx : (cycEquiv.symm q) 0 = 0 := stdTri0_z q hq
-    have hpe : cycEquiv.symm q = !₂[0, q 0, 0] := vec3_ext hx rfl hz
-    have hqe : q = !₂[q 0, 0, 0] := vec3_ext rfl hz hx
-    have m0 := (Set.ext_iff.mp (stdTri0_axes zero_lt_two zero_lt_one).1 (q 0)).mp
+    have hx : (qA.symm q) 0 = 0 := stdTri0_z q hq
+    have hpe : qA.symm q = !₂[0, q 0, 0] := qC hx rfl hz
+    have hqe : q = !₂[q 0, 0, 0] := qC rfl hz hx
+    have m0 := (Set.ext_iff.mp (zp zero_lt_two zero_lt_one).1 (q 0)).mp
       (show !₂[0, q 0, 0] ∈ stdTri0 2 1 from hpe ▸ hp0)
-    have m1 := (Set.ext_iff.mp (stdTri0_axes zero_lt_two zero_lt_one).2 (q 0)).mp
+    have m1 := (Set.ext_iff.mp (zp zero_lt_two zero_lt_one).2 (q 0)).mp
       (show !₂[q 0, 0, 0] ∈ stdTri0 2 1 from hqe ▸ hq)
     rw [Set.mem_insert_iff, Set.mem_singleton_iff] at m0 m1
     rcases m0 with e0 | e0 <;> rcases m1 with e1 | e1 <;> linarith
-  have hcycTB : cycTriple TB = TB := by
-    rw [← stdTriple_eq_TB]; exact cycTriple_std 2 1 2 1 2 1
+  have hcycTB : qB TB = TB := by
+    rw [← qy]; exact cycTriple_std 2 1 2 1 2 1
   have h12 : Disjoint (TB 1) (TB 2) := by
-    have : Disjoint (cycTriple TB 0) (cycTriple TB 1) := hcycTB.symm ▸ h01
-    exact (Set.disjoint_image_iff cycEquiv.injective).mp this
+    have : Disjoint (qB TB 0) (qB TB 1) := hcycTB.symm ▸ h01
+    exact (Set.disjoint_image_iff qA.injective).mp this
   have h20 : Disjoint (TB 2) (TB 0) := by
-    have : Disjoint (cycTriple TB 1) (cycTriple TB 2) := hcycTB.symm ▸ h12
-    exact (Set.disjoint_image_iff cycEquiv.injective).mp this
+    have : Disjoint (qB TB 1) (qB TB 2) := hcycTB.symm ▸ h12
+    exact (Set.disjoint_image_iff qA.injective).mp this
   have ht0 : IsTriangle (TB 0) :=
     ⟨_, _, _, stdTri0_affIndep zero_lt_two zero_lt_one, rfl⟩
   have ht1 : IsTriangle (TB 1) := by
-    rw [← stdTriple_eq_TB]; exact affineEquiv_isTriangle cycEquiv.symm ht0
+    rw [← qy]; exact affineEquiv_isTriangle qA.symm ht0
   have ht2 : IsTriangle (TB 2) := by
-    rw [← stdTriple_eq_TB]; exact affineEquiv_isTriangle cycEquiv ht0
-  refine ⟨⟨fun i => by rcases fin3_cases i with rfl | rfl | rfl; exacts [ht0, ht1, ht2],
+    rw [← qy]; exact affineEquiv_isTriangle qA ht0
+  refine ⟨⟨fun i => by rcases qV i with rfl | rfl | rfl; exacts [ht0, ht1, ht2],
     fun i j hij => by
-      rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl
+      rcases qV i with rfl | rfl | rfl <;> rcases qV j with rfl | rfl | rfl
       all_goals try exact (hij rfl).elim
       exacts [h01, h20.symm, h01.symm, h12, h20, h12.symm]⟩,
     stdTri0_z, ?_, ?_⟩
-  · rw [← stdTriple_eq_TB]; rintro _ ⟨q, hq, rfl⟩; exact stdTri0_z q hq
-  · rw [← stdTriple_eq_TB]; rintro _ ⟨q, hq, rfl⟩; exact stdTri0_z q hq
+  · rw [← qy]; rintro _ ⟨q, hq, rfl⟩; exact stdTri0_z q hq
+  · rw [← qy]; rintro _ ⟨q, hq, rfl⟩; exact stdTri0_z q hq
 
 private def IsoFix (Φ : E ≃ᵃ[ℝ] E) : Prop := CombIsotopic (fun i => Φ '' TB i) TB
 
@@ -5970,112 +5970,112 @@ private theorem isoFix_refl : IsoFix (AffineEquiv.refl ℝ E) := by
   have : (fun i => (AffineEquiv.refl ℝ E) '' TB i) = TB := funext fun i => Set.image_id (TB i)
   rw [this]; exact combIsotopic_refl TB
 
-private theorem isoFix_trans {Φ Ψ : E ≃ᵃ[ℝ] E} (hΦ : IsoFix Φ) (hΨ : IsoFix Ψ) :
+private theorem qq {Φ Ψ : E ≃ᵃ[ℝ] E} (hΦ : IsoFix Φ) (hΨ : IsoFix Ψ) :
     IsoFix (Φ.trans Ψ) := by
   unfold IsoFix
   have heq : (fun i => (Φ.trans Ψ) '' TB i) = fun i => Ψ '' (Φ '' TB i) := by
     funext i; refine Set.ext fun p => ?_; simp [Set.image_image]
-  rw [heq]; exact combIsotopic_trans (affineEquiv_combIsotopic Ψ hΦ) hΨ
+  rw [heq]; exact qO (qs Ψ hΦ) hΨ
 
 private theorem isoFix_symm {Φ : E ≃ᵃ[ℝ] E} (hΦ : IsoFix Φ) : IsoFix Φ.symm := by
-  have := combIsotopic_symm (affineEquiv_combIsotopic Φ.symm hΦ)
+  have := combIsotopic_symm (qs Φ.symm hΦ)
   have heq : (fun i => Φ.symm '' (Φ '' TB i)) = TB := funext fun i => Set.ext fun p => ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (Φ.symm_apply_apply q).symm ▸ hq, fun hp => ⟨Φ p, ⟨p, hp, rfl⟩, Φ.symm_apply_apply p⟩⟩
   rwa [heq] at this
 
 private theorem isoFix_reflX : IsoFix reflXEquiv := by
   unfold IsoFix
   have h1eq : reflXEquiv '' TB 1 = TB 1 := by
-    rw [← stdTriple_eq_TB]; change reflXEquiv '' (cycEquiv.symm '' stdTri0 2 1) = _
+    rw [← qy]; change reflXEquiv '' (qA.symm '' stdTri0 2 1) = _
     refine Set.ext fun p => ?_; simp only [Set.mem_image]
-    have hfix : ∀ q ∈ stdTri0 2 1, reflXEquiv (cycEquiv.symm q) = cycEquiv.symm q := fun q hq => by
-      have hz : (cycEquiv.symm q) 0 = 0 := stdTri0_z q hq
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv, hz]
+    have hfix : ∀ q ∈ stdTri0 2 1, reflXEquiv (qA.symm q) = qA.symm q := fun q hq => by
+      have hz : (qA.symm q) 0 = 0 := stdTri0_z q hq
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv, hz]
     exact ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact ⟨q, hq, (hfix q hq).symm⟩,
       by rintro ⟨q, hq, rfl⟩; exact ⟨_, ⟨q, hq, rfl⟩, hfix q hq⟩⟩
   have h2eq : reflXEquiv '' TB 2 = TB 2 := by
     change reflXEquiv '' outline !₂[0, 0, 2] !₂[1, 0, -2] !₂[-1, 0, -2] =
       outline !₂[0, 0, 2] !₂[1, 0, -2] !₂[-1, 0, -2]
-    rw [affineEquiv_outline]
+    rw [qL]
     have e1 : reflXEquiv !₂[0, 0, 2] = !₂[0, 0, 2] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
     have e2 : reflXEquiv !₂[1, 0, -2] = !₂[-1, 0, -2] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
     have e3 : reflXEquiv !₂[-1, 0, -2] = !₂[1, 0, -2] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
-    rw [e1, e2, e3]; exact (outline_perm (!₂[0, 0, 2] : E) !₂[1, 0, -2] !₂[-1, 0, -2]).1
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+    rw [e1, e2, e3]; exact (qJ (!₂[0, 0, 2] : E) !₂[1, 0, -2] !₂[-1, 0, -2]).1
   have h0eq : reflXEquiv '' TB 0 = outline !₂[2, 1, 0] !₂[2, -1, 0] !₂[-2, 0, 0] := by
     change reflXEquiv '' outline !₂[2, 0, 0] !₂[-2, 1, 0] !₂[-2, -1, 0] = _
-    rw [affineEquiv_outline]
+    rw [qL]
     have e1 : reflXEquiv !₂[2, 0, 0] = !₂[-2, 0, 0] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
     have e2 : reflXEquiv !₂[-2, 1, 0] = !₂[2, 1, 0] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
     have e3 : reflXEquiv !₂[-2, -1, 0] = !₂[2, -1, 0] := by
-      refine vec3_ext ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
-    rw [e1, e2, e3]; exact ((outline_perm (!₂[-2, 0, 0] : E) !₂[2, 1, 0] !₂[2, -1, 0]).2.2.1).symm
+      refine qC ?_ ?_ ?_ <;> simp [reflXEquiv, diagEquiv]
+    rw [e1, e2, e3]; exact ((qJ (!₂[-2, 0, 0] : E) !₂[2, 1, 0] !₂[2, -1, 0]).2.2.1).symm
   have hcp := coordPlanes_TB
   have h1y : {y : ℝ | !₂[0, y, 0] ∈ TB 1} = {-2, 2} := by
-    rw [← stdTriple_eq_TB, ← (stdTri0_axes zero_lt_two zero_lt_one).2]; refine Set.ext fun y => ?_
-    have hpt : (!₂[0, y, 0] : E) = cycEquiv.symm !₂[y, 0, 0] := vec3_ext rfl rfl rfl
-    change !₂[0, y, 0] ∈ cycEquiv.symm '' stdTri0 2 1 ↔ !₂[y, 0, 0] ∈ stdTri0 2 1
-    rw [hpt, cycEquiv.symm.injective.mem_set_image]
+    rw [← qy, ← (zp zero_lt_two zero_lt_one).2]; refine Set.ext fun y => ?_
+    have hpt : (!₂[0, y, 0] : E) = qA.symm !₂[y, 0, 0] := qC rfl rfl rfl
+    change !₂[0, y, 0] ∈ qA.symm '' stdTri0 2 1 ↔ !₂[y, 0, 0] ∈ stdTri0 2 1
+    rw [hpt, qA.symm.injective.mem_set_image]
   have h2x : {x : ℝ | !₂[x, 0, 0] ∈ TB 2} = {-1 / 2, 1 / 2} := by
-    rw [← stdTriple_eq_TB, ← (stdTri0_axes zero_lt_two zero_lt_one).1]; refine Set.ext fun x => ?_
-    have hpt : (!₂[x, 0, 0] : E) = cycEquiv !₂[0, x, 0] := vec3_ext rfl rfl rfl
-    change !₂[x, 0, 0] ∈ cycEquiv '' stdTri0 2 1 ↔ !₂[0, x, 0] ∈ stdTri0 2 1
-    rw [hpt, cycEquiv.injective.mem_set_image]
+    rw [← qy, ← (zp zero_lt_two zero_lt_one).1]; refine Set.ext fun x => ?_
+    have hpt : (!₂[x, 0, 0] : E) = qA !₂[0, x, 0] := qC rfl rfl rfl
+    change !₂[x, 0, 0] ∈ qA '' stdTri0 2 1 ↔ !₂[0, x, 0] ∈ stdTri0 2 1
+    rw [hpt, qA.injective.mem_set_image]
   -- 1 move: (-2, 0, 0) -> (-2, 1/2, 0) (y-interval [-1/2, 3/4] ⊂ (-2,2), x-interval [-2/3, 2] ⊃ (-1/2,1/2))
   let Lr : Fin 3 → Set E := fun i => reflXEquiv '' TB i
-  have hLr : IsTriangleSet Lr := affineEquiv_isTriangleSet reflXEquiv hcp.1
+  have hLr : IsTriangleSet Lr := qb reflXEquiv hcp.1
   set P : E := !₂[2, 1, 0]; set Q : E := !₂[2, -1, 0]
   set R0 : E := !₂[-2, 0, 0]; set R1 : E := !₂[-2, (1 : ℝ) / 2, 0]
-  have hPQR0 : AffineIndependent ℝ ![P, Q, R0] := zplane_affIndep (by
+  have hPQR0 : AffineIndependent ℝ ![P, Q, R0] := qp (by
     change (2 - 2) * (0 - 1) - (-1 - 1) * (-2 - 2) ≠ (0 : ℝ); linarith)
-  have hPQR1 : AffineIndependent ℝ ![P, Q, R1] := zplane_affIndep (by
+  have hPQR1 : AffineIndependent ℝ ![P, Q, R1] := qp (by
     change (2 - 2) * ((1 : ℝ) / 2 - 1) - (-1 - 1) * (-2 - 2) ≠ (0 : ℝ); linarith)
-  have hmv1 := move0_step hLr hPQR0 h0eq hPQR1
+  have hmv1 := zQ hLr hPQR0 h0eq hPQR1
     (by
       rintro p (hp | hp) hp1
       · rw [show Lr 1 = TB 1 from h1eq] at hp1
-        rcases (mem_convexHull3_iff P R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        rcases (qE P R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
         have hpe : u • P + v • R0 + w • R1 = !₂[0, u * 1 + w * (1 / 2), 0] :=
-          vec3_ext (hcp.2.2.1 _ hp1) (by simp [P, R0, R1]) (by simp [P, R0, R1])
+          qC (hcp.2.2.1 _ hp1) (by simp [P, R0, R1]) (by simp [P, R0, R1])
         have hm := (Set.ext_iff.mp h1y _).mp (hpe ▸ hp1); rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm; rcases hm with e | e <;> (change _ = _ at e; linarith)
       · rw [show Lr 1 = TB 1 from h1eq] at hp1
-        rcases (mem_convexHull3_iff Q R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        rcases (qE Q R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
         have hpe : u • Q + v • R0 + w • R1 = !₂[0, -(u * 1) + w * (1 / 2), 0] :=
-          vec3_ext (hcp.2.2.1 _ hp1) (by simp [Q, R0, R1]) (by simp [Q, R0, R1])
+          qC (hcp.2.2.1 _ hp1) (by simp [Q, R0, R1]) (by simp [Q, R0, R1])
         have hm := (Set.ext_iff.mp h1y _).mp (hpe ▸ hp1); rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm; rcases hm with e | e <;> (change _ = _ at e; linarith))
     (by
       rintro p (hp | hp) hp2
       · rw [show Lr 2 = TB 2 from h2eq] at hp2
-        rcases (mem_convexHull3_iff P R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        rcases (qE P R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
         have hy : u + w * (1 / 2) = 0 := by simpa [P, R0, R1] using hcp.2.2.2 _ hp2
         have hu0 : u = 0 := by linarith
         have hw0 : w = 0 := by linarith
         have hpe : u • P + v • R0 + w • R1 = !₂[-2, 0, 0] :=
-          vec3_ext (by simp [P, R0, R1, hu0, hw0, show v = 1 by linarith])
+          qC (by simp [P, R0, R1, hu0, hw0, show v = 1 by linarith])
             (hcp.2.2.2 _ hp2) (by simp [P, R0, R1])
         have hm := (Set.ext_iff.mp h2x _).mp (hpe ▸ hp2); rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm; rcases hm with e | e <;> (change _ = _ at e; linarith)
       · rw [show Lr 2 = TB 2 from h2eq] at hp2
-        rcases (mem_convexHull3_iff Q R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
+        rcases (qE Q R0 R1 p).mp hp with ⟨u, v, w, hu, hv, hw, hs, rfl⟩
         have hy : -u + w * (1 / 2) = 0 := by
           have := hcp.2.2.2 _ hp2; simp [Q, R0, R1] at this; linarith
         have hxe : (u • Q + v • R0 + w • R1) 0 = 2 * u - 2 * v - 2 * w := by
           simp [Q, R0, R1]; ring
         have hpe : u • Q + v • R0 + w • R1 = !₂[(u • Q + v • R0 + w • R1) 0, 0, 0] :=
-          vec3_ext rfl (hcp.2.2.2 _ hp2) (by simp [Q, R0, R1])
+          qC rfl (hcp.2.2.2 _ hp2) (by simp [Q, R0, R1])
         have hlt : (u • Q + v • R0 + w • R1) 0 < -1 / 2 := by linarith
         have hm := (Set.ext_iff.mp h2x _).mp (hpe ▸ hp2); rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hm; rcases hm with e | e <;> (change (u • Q + v • R0 + w • R1) 0 = _ at e; linarith))
   set L1 := Function.update TB 0 (outline P Q R1)
   have hup_eq : Function.update Lr 0 (outline P Q R1) = L1 := by
-    funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl <;> simp [L1, Lr, h1eq, h2eq]
+    funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl <;> simp [L1, Lr, h1eq, h2eq]
   rw [hup_eq] at hmv1
-  have hcp1 : CoordPlanes L1 := ⟨hmv1.2,
-    fun p hp => coord_convexHull_zero (S := ({P, Q, R1} : Set E))
-      (by rintro q (rfl | rfl | rfl) <;> rfl) p (outline_subset_convexHull P Q R1 hp),
+  have hcp1 : qg L1 := ⟨hmv1.2,
+    fun p hp => qI (S := ({P, Q, R1} : Set E))
+      (by rintro q (rfl | rfl | rfl) <;> rfl) p (qN P Q R1 hp),
     by simpa [L1] using hcp.2.2.1, by simpa [L1] using hcp.2.2.2⟩
-  have hoff1 : OffAxes0 (L1 0) :=
+  have hoff1 : zB (L1 0) :=
     ⟨P, Q, R1, hPQR1, rfl, rfl, rfl, rfl,
       by simp [P], by simp [Q], by simp [R1], by simp [P], by simp [Q], by simp [R1], by
         rintro ((⟨a, b, ha, hb, hs, hq⟩ | ⟨a, b, ha, hb, hs, hq⟩) | ⟨a, b, ha, hb, hs, hq⟩)
@@ -6088,18 +6088,18 @@ private theorem isoFix_reflX : IsoFix reflXEquiv := by
         · have := congrArg (fun q : E => q 1) hq; simp [R1, P] at this; linarith⟩
   have hch1y : {y : ℝ | !₂[0, y, 0] ∈ convexHull ℝ (L1 0)} = Set.Icc (-(1 : ℝ) / 4) (3 / 4) := by
     refine Set.ext fun y => ?_; constructor
-    · intro hy; simp only [L1, Function.update_self, convexHull_outline] at hy
-      rcases (mem_convexHull3_iff P Q R1 !₂[0, y, 0]).mp hy with ⟨u, v, w, hu, hv, hw, hs, hq⟩
+    · intro hy; simp only [L1, Function.update_self, qY] at hy
+      rcases (qE P Q R1 !₂[0, y, 0]).mp hy with ⟨u, v, w, hu, hv, hw, hs, hq⟩
       have hx : 2 * u + 2 * v - 2 * w = 0 := by
         have := congrArg (fun q : E => q 0) hq; simp [P, Q, R1] at this; linarith
       have hy' : u - v + w / 2 = y := by
         have := congrArg (fun q : E => q 1) hq; simp [P, Q, R1] at this; linarith
       exact ⟨by linarith, by linarith⟩
-    · rintro ⟨hlo, hhi⟩; simp only [L1, Function.update_self, convexHull_outline]
-      exact (mem_convexHull3_iff P Q R1 !₂[0, y, 0]).mpr
+    · rintro ⟨hlo, hhi⟩; simp only [L1, Function.update_self, qY]
+      exact (qE P Q R1 !₂[0, y, 0]).mpr
         ⟨(2 * y + 1 / 2) / 4, (3 / 2 - 2 * y) / 4, 1 / 2,
-          by linarith, by linarith, half_pos_one.le, by ring,
-          by refine vec3_ext ?_ ?_ ?_ <;> simp [P, Q, R1] <;> ring⟩
+          by linarith, by linarith, qa.le, by ring,
+          by refine qC ?_ ?_ ?_ <;> simp [P, Q, R1] <;> ring⟩
   have hout1x : {x : ℝ | !₂[x, 0, 0] ∈ L1 0} = {-(2 : ℝ) / 3, 2} := by
     refine Set.ext fun x => ?_; simp only [L1, Function.update_self, Set.mem_insert_iff,
       Set.mem_singleton_iff]
@@ -6118,32 +6118,32 @@ private theorem isoFix_reflX : IsoFix reflXEquiv := by
         linarith
     · rintro (rfl | rfl)
       · exact Or.inl (Or.inr ⟨1 / 3, 2 / 3, div_nonneg zero_le_one zero_le_three, div_nonneg zero_lt_two.le zero_le_three, by ring,
-          by refine vec3_ext ?_ ?_ ?_ <;> simp [Q, R1] <;> ring⟩)
-      · exact Or.inl (Or.inl ⟨1 / 2, 1 / 2, half_pos_one.le, half_pos_one.le, add_halves (1 : ℝ),
-          by refine vec3_ext ?_ ?_ ?_ <;> (simp [P, Q]; try ring)⟩)
-  obtain ⟨hi2, hcp2⟩ := normalize0_to_stdTri0 hcp1 hoff1
+          by refine qC ?_ ?_ ?_ <;> simp [Q, R1] <;> ring⟩)
+      · exact Or.inl (Or.inl ⟨1 / 2, 1 / 2, qa.le, qa.le, add_halves (1 : ℝ),
+          by refine qC ?_ ?_ ?_ <;> (simp [P, Q]; try ring)⟩)
+  obtain ⟨hi2, hcp2⟩ := zj hcp1 hoff1
     (c0 := -(1 : ℝ) / 4) (d0 := 3 / 4) (a1 := -2) (b1 := 2)
     (c2 := -1 / 2) (d2 := 1 / 2) (a0 := -(2 : ℝ) / 3) (b0 := 2)
-    ⟨by linarith, div_neg_of_neg_of_pos neg_one_lt_zero' real_four_pos, div_pos (zero_lt_two.trans two_lt_three) real_four_pos, by linarith⟩
-    ⟨by linarith, neg_half_pos, half_pos_one, half_lt_one'.trans one_lt_two⟩
+    ⟨by linarith, div_neg_of_neg_of_pos neg_one_lt_zero' qe, div_pos (zero_lt_two.trans two_lt_three) qe, by linarith⟩
+    ⟨by linarith, neg_half_pos, qa, zE'.trans one_lt_two⟩
     hch1y (by simpa [L1] using h1y) (by simpa [L1] using h2x) hout1x
-    (R := 3) (h := 1 / 2) (max_lt two_lt_three (by linarith)) half_pos_one
-    (lt_min ((neg_neg (2 : ℝ)).symm ▸ half_lt_one'.trans one_lt_two) (half_lt_one'.trans one_lt_two))
+    (R := 3) (h := 1 / 2) (max_lt two_lt_three (by linarith)) qa
+    (lt_min ((neg_neg (2 : ℝ)).symm ▸ zE'.trans one_lt_two) (zE'.trans one_lt_two))
   simp only [L1, Function.update_idem] at hi2 hcp2
   obtain ⟨hi3, _⟩ := stdTri0_to_two_one hcp2 (R := 3) (h := 1 / 2)
     (a1 := -2) (b1 := 2) (c2 := -1 / 2) (d2 := 1 / 2) rfl
-    two_lt_three half_pos_one half_lt_one'
-    neg_two_lt_neg_one one_lt_two ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨half_pos_one, half_lt_one'⟩
+    two_lt_three qa zE'
+    zD one_lt_two ⟨neg_one_lt_neg_half, neg_half_pos⟩ ⟨qa, zE'⟩
     (by simpa using h1y) (by simpa using h2x)
   have hfin : Function.update TB 0 (stdTri0 2 1) = TB := Function.update_eq_self 0 TB
   rw [Function.update_idem, hfin] at hi3
-  exact combIsotopic_trans hmv1.1 (combIsotopic_trans hi2 hi3)
+  exact qO hmv1.1 (qO hi2 hi3)
 
 private theorem close_affIndep_of_cross8 {A B C A' B' C' : E}
     (hu5 : ‖B - A‖ ≤ 4 + 1) (hv5 : ‖C - A‖ ≤ 4 + 1) (hcr8 : ‖cross3 (B - A) (C - A)‖ = 4 + 4)
     (hA : ‖A' - A‖ < 1 / 4) (hB : ‖B' - B‖ < 1 / 4) (hC : ‖C' - C‖ < 1 / 4) :
     AffineIndependent ℝ ![A', B', C'] := by
-  rw [affIndep3_iff_cross3_ne_zero]; intro h0
+  rw [qD]; intro h0
   set u := B - A; set v := C - A; set du := (B' - A') - u; set dv := (C' - A') - v
   have hdu : ‖du‖ < 1 / 2 := calc
     ‖du‖ = ‖(B' - B) - (A' - A)‖ := congrArg norm (sub_sub_sub_comm B' A' B A)
@@ -6155,22 +6155,22 @@ private theorem close_affIndep_of_cross8 {A B C A' B' C' : E}
     _ < 1 / 2 := by linarith
   have hcs : ∀ x y : E, ‖cross3 x y‖ ≤ ‖x‖ * ‖y‖ := fun x y => by
     rw [← sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)), mul_pow,
-      ← real_inner_self_eq_norm_sq, cross3_norm_sq, real_inner_self_eq_norm_sq,
+      ← real_inner_self_eq_norm_sq, zW, real_inner_self_eq_norm_sq,
       real_inner_self_eq_norm_sq]
     exact sub_le_self _ (sq_nonneg _)
   have hexp : cross3 u v = -(cross3 u dv + (cross3 du v + cross3 du dv)) := by
     have hz : cross3 (u + du) (v + dv) = 0 := by rw [add_sub_cancel, add_sub_cancel]; exact h0
-    rw [cross3_add_left, cross3_add_right, cross3_add_right] at hz
+    rw [cross3_add_left, zA, zA] at hz
     rw [eq_neg_iff_add_eq_zero]
     calc cross3 u v + (cross3 u dv + (cross3 du v + cross3 du dv))
         = (cross3 u v + cross3 u dv) + (cross3 du v + cross3 du dv) := by
             rw [← add_assoc (cross3 u v)]
       _ = 0 := hz
-  have h5nn : (0 : ℝ) ≤ 4 + 1 := (add_pos real_four_pos zero_lt_one).le
+  have h5nn : (0 : ℝ) ≤ 4 + 1 := (add_pos qe zero_lt_one).le
   have h1 : ‖u‖ * ‖dv‖ ≤ (4 + 1) * (1 / 2) := mul_le_mul hu5 hdv.le (norm_nonneg dv) h5nn
-  have h2 : ‖du‖ * ‖v‖ ≤ (1 / 2) * (4 + 1) := mul_le_mul hdu.le hv5 (norm_nonneg v) half_pos_one.le
+  have h2 : ‖du‖ * ‖v‖ ≤ (1 / 2) * (4 + 1) := mul_le_mul hdu.le hv5 (norm_nonneg v) qa.le
   have h3 : ‖du‖ * ‖dv‖ ≤ (1 / 2) * (1 / 2) :=
-    mul_le_mul hdu.le hdv.le (norm_nonneg dv) half_pos_one.le
+    mul_le_mul hdu.le hdv.le (norm_nonneg dv) qa.le
   have hlt : ‖cross3 u v‖ ≤ (4 + 1) * (1 / 2) + ((1 / 2) * (4 + 1) + (1 / 2) * (1 / 2)) := calc
     ‖cross3 u v‖ = ‖cross3 u dv + (cross3 du v + cross3 du dv)‖ := by rw [hexp, norm_neg]
     _ ≤ ‖cross3 u dv‖ + ‖cross3 du v + cross3 du dv‖ := norm_add_le _ _
@@ -6189,7 +6189,7 @@ private theorem isoFix_near_id :
     intro i j hij
     have hc : ∀ k : Fin 3, IsCompact (TB k) ∧ (TB k).Nonempty := fun k => by
       rcases hTB.1 k with ⟨A, B, C, _, heq⟩
-      exact ⟨heq ▸ isCompact_outline A B C, ⟨A, heq ▸ vertices_subset_outline A B C (Set.mem_insert _ _)⟩⟩
+      exact ⟨heq ▸ zJ A B C, ⟨A, heq ▸ qH A B C (Set.mem_insert _ _)⟩⟩
     exact exists_pos_sep (hc i).1 (hc j).1 (hc i).2 (hTB.2 i j hij)
   rcases hsep_pair 0 1 (fun k => by cases k) with ⟨e01, he01, hs01⟩
   rcases hsep_pair 1 2 (fun k => by cases k) with ⟨e12, he12, hs12⟩
@@ -6198,7 +6198,7 @@ private theorem isoFix_near_id :
   have hε0 : 0 < ε0 := lt_min he01 (lt_min he12 he20)
   have hsep : ∀ i j : Fin 3, i ≠ j → ∀ p ∈ TB i, ∀ q ∈ TB j, ε0 ≤ ‖p - q‖ := by
     intro i j hij p hp q hq
-    rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl
+    rcases qV i with rfl | rfl | rfl <;> rcases qV j with rfl | rfl | rfl
     all_goals try exact (hij rfl).elim
     · exact (min_le_left _ _).trans (hs01 p hp q hq)
     · rw [norm_sub_rev]
@@ -6209,37 +6209,37 @@ private theorem isoFix_near_id :
     · rw [norm_sub_rev]
       exact ((min_le_right _ _).trans (min_le_left _ _)).trans (hs12 q hq p hp)
   set δ := min (ε0 / 4) (1 / 4)
-  refine ⟨δ, lt_min (div_pos hε0 real_four_pos) (div_pos zero_lt_one real_four_pos), fun Φ hΦ => ?_⟩
+  refine ⟨δ, lt_min (div_pos hε0 qe) (div_pos zero_lt_one qe), fun Φ hΦ => ?_⟩
   let V : Fin 3 → Fin 3 → E :=
     ![![!₂[2, 0, 0], !₂[-2, 1, 0], !₂[-2, -1, 0]],
       ![!₂[0, 2, 0], !₂[0, -2, 1], !₂[0, -2, -1]],
       ![!₂[0, 0, 2], !₂[1, 0, -2], !₂[-1, 0, -2]]]
   have hVTB : ∀ i : Fin 3, TB i = outline (V i 0) (V i 1) (V i 2) := fun i => by
-    rcases fin3_cases i with rfl | rfl | rfl <;> rfl
+    rcases qV i with rfl | rfl | rfl <;> rfl
   have hVbd : ∀ i k : Fin 3, ‖Φ (V i k) - V i k‖ < δ := by
     intro i k; refine hΦ _ ?_
     rw [← sq_le_sq₀ (norm_nonneg _) zero_le_three,
-      ← real_inner_self_eq_norm_sq, inner_eq_sum3]
-    rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases k with rfl | rfl | rfl <;>
+      ← real_inner_self_eq_norm_sq, qc]
+    rcases qV i with rfl | rfl | rfl <;> rcases qV k with rfl | rfl | rfl <;>
       (simp only [V, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; linarith)
   have hcr_close : ∀ (i : Fin 3) (A' B' C' : E),
       ‖A' - V i 0‖ < 1 / 4 → ‖B' - V i 1‖ < 1 / 4 → ‖C' - V i 2‖ < 1 / 4 →
       AffineIndependent ℝ ![A', B', C'] := by
     intro i A' B' C' hA hB hC
     refine close_affIndep_of_cross8 ?_ ?_ ?_ hA hB hC
-    · rw [← sq_le_sq₀ (norm_nonneg _) (add_pos real_four_pos zero_lt_one).le,
-        ← real_inner_self_eq_norm_sq, inner_eq_sum3]
-      rcases fin3_cases i with rfl | rfl | rfl <;>
+    · rw [← sq_le_sq₀ (norm_nonneg _) (add_pos qe zero_lt_one).le,
+        ← real_inner_self_eq_norm_sq, qc]
+      rcases qV i with rfl | rfl | rfl <;>
         (simp only [V, PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val]; linarith)
-    · rw [← sq_le_sq₀ (norm_nonneg _) (add_pos real_four_pos zero_lt_one).le,
-        ← real_inner_self_eq_norm_sq, inner_eq_sum3]
-      rcases fin3_cases i with rfl | rfl | rfl <;>
+    · rw [← sq_le_sq₀ (norm_nonneg _) (add_pos qe zero_lt_one).le,
+        ← real_inner_self_eq_norm_sq, qc]
+      rcases qV i with rfl | rfl | rfl <;>
         (simp only [V, PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val]; linarith)
-    · rw [← sq_eq_sq₀ (norm_nonneg _) (add_pos real_four_pos real_four_pos).le,
-        ← real_inner_self_eq_norm_sq, inner_eq_sum3]
-      rcases fin3_cases i with rfl | rfl | rfl <;>
+    · rw [← sq_eq_sq₀ (norm_nonneg _) (add_pos qe qe).le,
+        ← real_inner_self_eq_norm_sq, qc]
+      rcases qV i with rfl | rfl | rfl <;>
         (simp only [V, cross3, PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val]; linarith)
   have hout_near : ∀ (i : Fin 3) (A' B' C' : E),
@@ -6272,13 +6272,13 @@ private theorem isoFix_near_id :
       CombIsotopic M (Function.update M j (Φ '' TB j)) ∧
         IsTriangleSet (Function.update M j (Φ '' TB j)) := by
     intro M j hM hMj hMnear
-    have hδ0 : 0 < δ := lt_min (div_pos hε0 real_four_pos) (div_pos zero_lt_one real_four_pos)
+    have hδ0 : 0 < δ := lt_min (div_pos hε0 qe) (div_pos zero_lt_one qe)
     have hδq : ∀ {x : ℝ}, x < δ → x < 1 / 4 := fun h => h.trans_le (min_le_right _ _)
     have hsw : ∀ {X X0 Y0 Y1 : E}, ‖X - X0‖ < δ → ‖Y1 - Y0‖ < δ →
         (∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 → a • X0 + b • Y0 ∈ TB j) →
         ∀ p ∈ convexHull ℝ ({X, Y0, Y1} : Set E), ∃ p0 ∈ TB j, ‖p - p0‖ < δ := by
       intro X X0 Y0 Y1 dX dY hseg p hp
-      rcases (mem_convexHull3_iff X Y0 Y1 p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
+      rcases (qE X Y0 Y1 p).mp hp with ⟨a, b, c, ha, hb, hc, hs, rfl⟩
       refine ⟨a • X0 + (b + c) • Y0, hseg a (b + c) ha (add_nonneg hb hc) ((add_assoc a b c).symm.trans hs), ?_⟩
       rw [show a • X + b • Y0 + c • Y1 - (a • X0 + (b + c) • Y0) =
         a • (X - X0) + c • (Y1 - Y0) by simp only [add_smul, smul_sub]; exact PiLp.ext fun _i => by dsimp; ring]
@@ -6297,7 +6297,7 @@ private theorem isoFix_near_id :
     have i3 := hcr_close j (Φ A) (Φ B) (Φ C) (hδq (hVbd j 0)) (hδq (hVbd j 1)) (hδq (hVbd j 2))
     have e1 : ElementaryMove M (Function.update M j (outline A B (Φ C))) :=
       ⟨hM, j, A, B, C, Φ C, i0, hMj.trans (hVTB j),
-        (not_mem_line_iff_affIndep3 (affIndep3_ne i0).1).mpr i1, fun i hij =>
+        (qU (qm i0).1).mpr i1, fun i hij =>
           hnear_disj hij.symm (by
             rintro p (hp | hp)
             · exact hsw h0 (hVbd j 2) (fun a b ha hb hs => (hVTB j).symm ▸
@@ -6306,10 +6306,10 @@ private theorem isoFix_near_id :
                 Or.inl (Or.inr ⟨a, b, ha, hb, hs, rfl⟩)) p hp) (hMnear i hij), rfl⟩
     have e2 : ElementaryMove (Function.update M j (outline A B (Φ C)))
         (Function.update M j (outline A (Φ B) (Φ C))) :=
-      ⟨elementaryMove_right_isTriangleSet e1, j, Φ C, A, B, Φ B, (affIndep3_perm i1).2.2.2.1,
-        by simp [(outline_perm A B (Φ C)).2.2.2.1],
-        (not_mem_line_iff_affIndep3 (affIndep3_ne (affIndep3_perm i1).2.2.2.1).1).mpr
-          (affIndep3_perm i2).2.2.2.1,
+      ⟨qQ e1, j, Φ C, A, B, Φ B, (qF i1).2.2.2.1,
+        by simp [(qJ A B (Φ C)).2.2.2.1],
+        (qU (qm (qF i1).2.2.2.1).1).mpr
+          (qF i2).2.2.2.1,
         fun i hij => by
           rw [Function.update_of_ne hij]
           exact hnear_disj hij.symm (by
@@ -6318,13 +6318,13 @@ private theorem isoFix_near_id :
                 Or.inl (Or.inr ⟨b, a, hb, ha, (add_comm b a).trans hs, by rw [add_comm]⟩)) p hp
             · exact hsw h0 (hVbd j 1) (fun a b ha hb hs => (hVTB j).symm ▸
                 Or.inl (Or.inl ⟨a, b, ha, hb, hs, rfl⟩)) p hp) (hMnear i hij),
-        by simp [(outline_perm A (Φ B) (Φ C)).2.2.2.1]⟩
+        by simp [(qJ A (Φ B) (Φ C)).2.2.2.1]⟩
     have e3 : ElementaryMove (Function.update M j (outline A (Φ B) (Φ C)))
         (Function.update M j (Φ '' TB j)) :=
-      ⟨elementaryMove_right_isTriangleSet e2, j, Φ B, Φ C, A, Φ A, (affIndep3_perm i2).2.2.1,
-        by simp [(outline_perm A (Φ B) (Φ C)).2.2.1],
-        (not_mem_line_iff_affIndep3 (affIndep3_ne (affIndep3_perm i2).2.2.1).1).mpr
-          (affIndep3_perm i3).2.2.1,
+      ⟨qQ e2, j, Φ B, Φ C, A, Φ A, (qF i2).2.2.1,
+        by simp [(qJ A (Φ B) (Φ C)).2.2.1],
+        (qU (qm (qF i2).2.2.1).1).mpr
+          (qF i3).2.2.1,
         fun i hij => by
           rw [Function.update_of_ne hij]
           exact hnear_disj hij.symm (by
@@ -6333,64 +6333,64 @@ private theorem isoFix_near_id :
                 Or.inl (Or.inl ⟨b, a, hb, ha, (add_comm b a).trans hs, by rw [add_comm]⟩)) p hp
             · exact hsw (hVbd j 2) (hVbd j 0) (fun a b ha hb hs => (hVTB j).symm ▸
                 Or.inr ⟨a, b, ha, hb, hs, rfl⟩) p hp) (hMnear i hij),
-        by dsimp only [A, B, C]; simp [hVTB j, affineEquiv_outline, (outline_perm (Φ (V j 0)) (Φ (V j 1)) (Φ (V j 2))).2.2.1]⟩
-    exact ⟨combIsotopic_trans (Or.inl (.single e1))
-      (combIsotopic_trans (Or.inl (.single e2)) (Or.inl (.single e3))),
-      elementaryMove_right_isTriangleSet e3⟩
-  have hδ0 : 0 < δ := lt_min (div_pos hε0 real_four_pos) (div_pos zero_lt_one real_four_pos)
+        by dsimp only [A, B, C]; simp [hVTB j, qL, (qJ (Φ (V j 0)) (Φ (V j 1)) (Φ (V j 2))).2.2.1]⟩
+    exact ⟨qO (Or.inl (.single e1))
+      (qO (Or.inl (.single e2)) (Or.inl (.single e3))),
+      qQ e3⟩
+  have hδ0 : 0 < δ := lt_min (div_pos hε0 qe) (div_pos zero_lt_one qe)
   have hself : ∀ i : Fin 3, ∀ q ∈ TB i, ∃ q0 ∈ TB i, ‖q - q0‖ < δ :=
     fun i q hq => ⟨q, hq, by rwa [sub_self, norm_zero]⟩
   have himg : ∀ i : Fin 3, ∀ q ∈ Φ '' TB i, ∃ q0 ∈ TB i, ‖q - q0‖ < δ := fun i q hq => by
-    rw [hVTB i, affineEquiv_outline] at hq
+    rw [hVTB i, qL] at hq
     exact hout_near i _ _ _ (hVbd i 0) (hVbd i 1) (hVbd i 2) q hq
   obtain ⟨m0, s0⟩ := htri_move TB 0 hTB rfl (fun i _ => hself i)
   set M1 := Function.update TB 0 (Φ '' TB 0)
   obtain ⟨m1, s1⟩ := htri_move M1 1 s0 rfl (fun i hi => by
-    rcases fin3_cases i with rfl | rfl | rfl; exacts [himg 0, (hi rfl).elim, hself 2])
+    rcases qV i with rfl | rfl | rfl; exacts [himg 0, (hi rfl).elim, hself 2])
   set M2 := Function.update M1 1 (Φ '' TB 1)
   obtain ⟨m2, _⟩ := htri_move M2 2 s1 rfl (fun i hi => by
-    rcases fin3_cases i with rfl | rfl | rfl; exacts [himg 0, himg 1, (hi rfl).elim])
+    rcases qV i with rfl | rfl | rfl; exacts [himg 0, himg 1, (hi rfl).elim])
   have hfin : Function.update M2 2 (Φ '' TB 2) = fun i => Φ '' TB i := by
-    funext i; refine Set.ext fun p => ?_; rcases fin3_cases i with rfl | rfl | rfl <;> rfl
+    funext i; refine Set.ext fun p => ?_; rcases qV i with rfl | rfl | rfl <;> rfl
   rw [hfin] at m2
-  exact combIsotopic_symm (combIsotopic_trans m0 (combIsotopic_trans m1 m2))
+  exact combIsotopic_symm (qO m0 (qO m1 m2))
 
-private def stdBasis (i : Fin 3) : E :=
+private def qK (i : Fin 3) : E :=
   match i with
   | 0 => !₂[1, 0, 0]
   | 1 => !₂[0, 1, 0]
   | 2 => !₂[0, 0, 1]
 
 private theorem transv_add (i j : Fin 3) (t : ℝ) (u v : E) :
-    u + v + (t * (u + v) j) • stdBasis i =
-      (u + (t * u j) • stdBasis i) + (v + (t * v j) • stdBasis i) := by
+    u + v + (t * (u + v) j) • qK i =
+      (u + (t * u j) • qK i) + (v + (t * v j) • qK i) := by
   exact PiLp.ext fun k => by simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
 private theorem transv_smul (i j : Fin 3) (t c : ℝ) (u : E) :
-    c • u + (t * (c • u) j) • stdBasis i = c • (u + (t * u j) • stdBasis i) := by
+    c • u + (t * (c • u) j) • qK i = c • (u + (t * u j) • qK i) := by
   simp only [PiLp.smul_apply, smul_eq_mul, smul_add, smul_smul]; congr 2; ring
 
 private theorem transv_inv (i j : Fin 3) (hij : i ≠ j) (t : ℝ) (u : E) :
-    let w := u + (t * u j) • stdBasis i
-    w + (-t * w j) • stdBasis i = u := by
+    let w := u + (t * u j) • qK i
+    w + (-t * w j) • qK i = u := by
   intro w
-  have hij0 : (stdBasis i) j = 0 := by
-    rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl <;> first | exact (hij rfl).elim | rfl
+  have hij0 : (qK i) j = 0 := by
+    rcases qV i with rfl | rfl | rfl <;> rcases qV j with rfl | rfl | rfl <;> first | exact (hij rfl).elim | rfl
   have hwj : w j = u j := by simp [w, hij0]
   simp only [hwj, w, add_assoc, ← add_smul, neg_mul, add_neg_cancel, zero_smul, add_zero]
 
 private noncomputable def transvLin (i j : Fin 3) (hij : i ≠ j) (t : ℝ) : E ≃ₗ[ℝ] E :=
-  { toFun := fun u => u + (t * u j) • stdBasis i
+  { toFun := fun u => u + (t * u j) • qK i
     map_add' := transv_add i j t
     map_smul' := transv_smul i j t
-    invFun := fun u => u + (-t * u j) • stdBasis i
+    invFun := fun u => u + (-t * u j) • qK i
     left_inv := transv_inv i j hij t
     right_inv := fun u => by simpa using transv_inv i j hij (-t) u }
 
 private theorem coord_abs_le_norm (p : E) (j : Fin 3) : |p j| ≤ ‖p‖ := by
   rw [← sq_le_sq₀ (abs_nonneg _) (norm_nonneg _), sq_abs, ← real_inner_self_eq_norm_sq,
-    inner_eq_sum3]
-  rcases fin3_cases j with rfl | rfl | rfl <;> (dsimp; nlinarith [sq_nonneg (p 0), sq_nonneg (p 1), sq_nonneg (p 2)])
+    qc]
+  rcases qV j with rfl | rfl | rfl <;> (dsimp; nlinarith [sq_nonneg (p 0), sq_nonneg (p 1), sq_nonneg (p 2)])
 
 private theorem isoFix_addHom (F : ℝ → E ≃ᵃ[ℝ] E) (h0 : F 0 = AffineEquiv.refl ℝ E)
     (hadd : ∀ a b, (F a).trans (F b) = F (a + b)) {C : ℝ} (hC : 0 ≤ C)
@@ -6398,7 +6398,7 @@ private theorem isoFix_addHom (F : ℝ → E ≃ᵃ[ℝ] E) (h0 : F 0 = AffineEq
     IsoFix (F t) := by
   rcases isoFix_near_id with ⟨δ, hδ, hnear⟩
   set ε := min (1 / 2) (δ / (C + 1))
-  have hε : 0 < ε := lt_min half_pos_one (div_pos hδ (add_pos_of_nonneg_of_pos hC zero_lt_one))
+  have hε : 0 < ε := lt_min qa (div_pos hδ (add_pos_of_nonneg_of_pos hC zero_lt_one))
   obtain ⟨N, hN⟩ := exists_nat_gt (|t| / ε)
   have hNp : (0 : ℝ) < (N : ℝ) + 1 := Nat.cast_add_one_pos N
   set s := t / ((N : ℝ) + 1)
@@ -6414,7 +6414,7 @@ private theorem isoFix_addHom (F : ℝ → E ≃ᵃ[ℝ] E) (h0 : F 0 = AffineEq
     induction k with
     | zero => simpa [h0] using isoFix_refl
     | succ k ih =>
-      have := isoFix_trans ih hone
+      have := qq ih hone
       rwa [hadd, show (k : ℝ) * s + s = (((k + 1 : ℕ) : ℝ)) * s by
         rw [Nat.cast_add, Nat.cast_one, add_mul, one_mul]] at this
   have hpN := hpow (N + 1)
@@ -6426,55 +6426,55 @@ private theorem isoFix_constVAdd (v : E) : IsoFix (AffineEquiv.constVAdd ℝ E v
     (AffineEquiv.ext fun p => PiLp.ext fun i => by simp) (fun a b => AffineEquiv.ext fun p => PiLp.ext fun i => by simp [add_smul]; ring) (norm_nonneg v)
     (fun x _ p _ => by simp [norm_smul, mul_comm]) 1
 
-private theorem isoFix_transv (i j : Fin 3) (hij : i ≠ j) (t : ℝ) :
+private theorem zF (i j : Fin 3) (hij : i ≠ j) (t : ℝ) :
     IsoFix (transvLin i j hij t).toAffineEquiv := by
-  have hij0 : (stdBasis i) j = 0 := by
-    rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl <;> first | exact (hij rfl).elim | rfl
-  have hne : ‖stdBasis i‖ = 1 := by
-    rw [← sq_eq_sq₀ (norm_nonneg _) one_pos.le, ← real_inner_self_eq_norm_sq, inner_eq_sum3]
-    rcases fin3_cases i with rfl | rfl | rfl <;> simp [stdBasis]
+  have hij0 : (qK i) j = 0 := by
+    rcases qV i with rfl | rfl | rfl <;> rcases qV j with rfl | rfl | rfl <;> first | exact (hij rfl).elim | rfl
+  have hne : ‖qK i‖ = 1 := by
+    rw [← sq_eq_sq₀ (norm_nonneg _) one_pos.le, ← real_inner_self_eq_norm_sq, qc]
+    rcases qV i with rfl | rfl | rfl <;> simp [qK]
   exact isoFix_addHom (fun x => (transvLin i j hij x).toAffineEquiv)
     (AffineEquiv.ext fun p => by simp [transvLin])
     (fun a b => AffineEquiv.ext fun p => by
-      change (p + (a * p j) • stdBasis i) + (b * (p + (a * p j) • stdBasis i) j) • stdBasis i =
-        p + ((a + b) * p j) • stdBasis i
+      change (p + (a * p j) • qK i) + (b * (p + (a * p j) • qK i) j) • qK i =
+        p + ((a + b) * p j) • qK i
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hij0, mul_zero, add_zero,
         add_assoc, ← add_smul, add_mul])
     zero_le_three
     (fun x _ p hp => by
-      change ‖p + (x * p j) • stdBasis i - p‖ ≤ 3 * |x|
+      change ‖p + (x * p j) • qK i - p‖ ≤ 3 * |x|
       rw [add_sub_cancel_left, norm_smul, hne, mul_one, Real.norm_eq_abs, abs_mul, mul_comm 3]
       exact mul_le_mul_of_nonneg_left ((coord_abs_le_norm p j).trans hp) (abs_nonneg x)) t
 
-private theorem isoFix_swapXY : IsoFix swapXYEquiv := by
+private theorem isoFix_swapXY : IsoFix qT := by
   have h01 : (0 : Fin 3) ≠ 1 := fun k => by cases k
   have h10 : (1 : Fin 3) ≠ 0 := fun k => by cases k
   have heq : ((reflXEquiv.trans (transvLin 0 1 h01 1).toAffineEquiv).trans
       (transvLin 1 0 h10 (-1)).toAffineEquiv).trans (transvLin 0 1 h01 1).toAffineEquiv =
-      swapXYEquiv := by
-    refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;>
-      (simp [reflXEquiv, diagEquiv, transvLin, stdBasis, swapXYEquiv, permCoordEquiv]; try rfl)
-  exact heq ▸ isoFix_trans
-    (isoFix_trans (isoFix_trans isoFix_reflX (isoFix_transv 0 1 h01 1))
-      (isoFix_transv 1 0 h10 (-1))) (isoFix_transv 0 1 h01 1)
+      qT := by
+    refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;>
+      (simp [reflXEquiv, diagEquiv, transvLin, qK, qT, zM]; try rfl)
+  exact heq ▸ qq
+    (qq (qq isoFix_reflX (zF 0 1 h01 1))
+      (zF 1 0 h10 (-1))) (zF 0 1 h01 1)
 
-private theorem isoFix_rotXZ : IsoFix rotXZEquiv := by
+private theorem isoFix_rotXZ : IsoFix qR := by
   have h02 : (0 : Fin 3) ≠ 2 := fun k => by cases k
   have h20 : (2 : Fin 3) ≠ 0 := fun k => by cases k
   have heq : ((reflXEquiv.trans (transvLin 0 2 h02 1).toAffineEquiv).trans
       (transvLin 2 0 h20 (-1)).toAffineEquiv).trans (transvLin 0 2 h02 1).toAffineEquiv =
-      rotXZEquiv := by
-    refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;>
-      (simp [reflXEquiv, diagEquiv, transvLin, stdBasis, rotXZEquiv, permCoordEquiv]; try rfl)
-  exact heq ▸ isoFix_trans
-    (isoFix_trans (isoFix_trans isoFix_reflX (isoFix_transv 0 2 h02 1))
-      (isoFix_transv 2 0 h20 (-1))) (isoFix_transv 0 2 h02 1)
+      qR := by
+    refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;>
+      (simp [reflXEquiv, diagEquiv, transvLin, qK, qR, zM]; try rfl)
+  exact heq ▸ qq
+    (qq (qq isoFix_reflX (zF 0 2 h02 1))
+      (zF 2 0 h20 (-1))) (zF 0 2 h02 1)
 
-private theorem isoFix_swap12 : IsoFix (permCoordEquiv (Equiv.swap (1 : Fin 3) 2)) := by
-  have heq : (swapXYEquiv.trans rotXZEquiv).trans swapXYEquiv =
-      permCoordEquiv (Equiv.swap (1 : Fin 3) 2) := by
-    refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;> rfl
-  exact heq ▸ isoFix_trans (isoFix_trans isoFix_swapXY isoFix_rotXZ) isoFix_swapXY
+private theorem isoFix_swap12 : IsoFix (zM (Equiv.swap (1 : Fin 3) 2)) := by
+  have heq : (qT.trans qR).trans qT =
+      zM (Equiv.swap (1 : Fin 3) 2) := by
+    refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;> rfl
+  exact heq ▸ qq (qq isoFix_swapXY isoFix_rotXZ) isoFix_swapXY
 
 private theorem isoFix_diag0 {s : ℝ} (hs : s ≠ 0) :
     IsoFix (diagEquiv s 1 1 hs one_ne_zero one_ne_zero) := by
@@ -6482,8 +6482,8 @@ private theorem isoFix_diag0 {s : ℝ} (hs : s ≠ 0) :
     intro a ha
     have h1 := isoFix_addHom
       (fun x => diagEquiv (Real.exp x) 1 1 (Real.exp_ne_zero x) one_ne_zero one_ne_zero)
-      (AffineEquiv.ext fun p => by refine vec3_ext ?_ ?_ ?_ <;> simp [diagEquiv])
-      (fun u v => AffineEquiv.ext fun p => vec3_ext
+      (AffineEquiv.ext fun p => by refine qC ?_ ?_ ?_ <;> simp [diagEquiv])
+      (fun u v => AffineEquiv.ext fun p => qC
         (by change Real.exp v * (Real.exp u * p 0) = Real.exp (u + v) * p 0
             rw [Real.exp_add]; ring)
         (by simp [diagEquiv]) (by simp [diagEquiv]))
@@ -6504,7 +6504,7 @@ private theorem isoFix_diag0 {s : ℝ} (hs : s ≠ 0) :
         have hsq : ‖diagEquiv (Real.exp x) 1 1 (Real.exp_ne_zero x) one_ne_zero one_ne_zero p - p‖ =
             |Real.exp x - 1| * |p 0| := by
           rw [← sq_eq_sq₀ (norm_nonneg _) (mul_nonneg (abs_nonneg _) (abs_nonneg _)),
-            ← real_inner_self_eq_norm_sq, inner_eq_sum3, mul_pow, sq_abs, sq_abs]
+            ← real_inner_self_eq_norm_sq, qc, mul_pow, sq_abs, sq_abs]
           change (Real.exp x * p 0 - p 0) * (Real.exp x * p 0 - p 0) +
             (1 * p 1 - p 1) * (1 * p 1 - p 1) + (1 * p 2 - p 2) * (1 * p 2 - p 2) = _
           ring
@@ -6519,28 +6519,28 @@ private theorem isoFix_diag0 {s : ℝ} (hs : s ≠ 0) :
   · have hns : 0 < -s := neg_pos.mpr hn
     have heq : reflXEquiv.trans (diagEquiv (-s) 1 1 hns.ne' one_ne_zero one_ne_zero) =
         diagEquiv s 1 1 hs one_ne_zero one_ne_zero :=
-      AffineEquiv.ext fun p => vec3_ext (by change -s * (-1 * p 0) = s * p 0; ring)
+      AffineEquiv.ext fun p => qC (by change -s * (-1 * p 0) = s * p 0; ring)
         (by simp [reflXEquiv, diagEquiv]) (by simp [reflXEquiv, diagEquiv])
-    exact heq ▸ isoFix_trans isoFix_reflX (hpos hns)
+    exact heq ▸ qq isoFix_reflX (hpos hns)
   · exact hpos hp
 
 private theorem isoFix_diag {s0 s1 s2 : ℝ} (h0 : s0 ≠ 0) (h1 : s1 ≠ 0) (h2 : s2 ≠ 0) :
     IsoFix (diagEquiv s0 s1 s2 h0 h1 h2) := by
   have hd1 : IsoFix (diagEquiv 1 s1 1 one_ne_zero h1 one_ne_zero) := by
-    have heq : (swapXYEquiv.trans (diagEquiv s1 1 1 h1 one_ne_zero one_ne_zero)).trans
-        swapXYEquiv = diagEquiv 1 s1 1 one_ne_zero h1 one_ne_zero := by
-      refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;> (simp [swapXYEquiv, permCoordEquiv, diagEquiv]; try rfl)
-    exact heq ▸ isoFix_trans (isoFix_trans isoFix_swapXY (isoFix_diag0 h1)) isoFix_swapXY
+    have heq : (qT.trans (diagEquiv s1 1 1 h1 one_ne_zero one_ne_zero)).trans
+        qT = diagEquiv 1 s1 1 one_ne_zero h1 one_ne_zero := by
+      refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;> (simp [qT, zM, diagEquiv]; try rfl)
+    exact heq ▸ qq (qq isoFix_swapXY (isoFix_diag0 h1)) isoFix_swapXY
   have hd2 : IsoFix (diagEquiv 1 1 s2 one_ne_zero one_ne_zero h2) := by
-    have heq : (rotXZEquiv.trans (diagEquiv s2 1 1 h2 one_ne_zero one_ne_zero)).trans
-        rotXZEquiv = diagEquiv 1 1 s2 one_ne_zero one_ne_zero h2 := by
-      refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;> (simp [rotXZEquiv, permCoordEquiv, diagEquiv]; try rfl)
-    exact heq ▸ isoFix_trans (isoFix_trans isoFix_rotXZ (isoFix_diag0 h2)) isoFix_rotXZ
+    have heq : (qR.trans (diagEquiv s2 1 1 h2 one_ne_zero one_ne_zero)).trans
+        qR = diagEquiv 1 1 s2 one_ne_zero one_ne_zero h2 := by
+      refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;> (simp [qR, zM, diagEquiv]; try rfl)
+    exact heq ▸ qq (qq isoFix_rotXZ (isoFix_diag0 h2)) isoFix_rotXZ
   have heq : ((diagEquiv s0 1 1 h0 one_ne_zero one_ne_zero).trans
       (diagEquiv 1 s1 1 one_ne_zero h1 one_ne_zero)).trans
       (diagEquiv 1 1 s2 one_ne_zero one_ne_zero h2) = diagEquiv s0 s1 s2 h0 h1 h2 := by
-    refine AffineEquiv.ext fun p => ?_; refine vec3_ext ?_ ?_ ?_ <;> simp [diagEquiv]
-  exact heq ▸ isoFix_trans (isoFix_trans (isoFix_diag0 h0) hd1) hd2
+    refine AffineEquiv.ext fun p => ?_; refine qC ?_ ?_ ?_ <;> simp [diagEquiv]
+  exact heq ▸ qq (qq (isoFix_diag0 h0) hd1) hd2
 
 private theorem isoFix_linear (e : E ≃ₗ[ℝ] E) : IsoFix e.toAffineEquiv := by
   have hleft : ∀ {f g : E ≃ₗ[ℝ] E}, IsoFix g.toAffineEquiv →
@@ -6548,7 +6548,7 @@ private theorem isoFix_linear (e : E ≃ₗ[ℝ] E) : IsoFix e.toAffineEquiv := 
     intro f g hg hfg
     have heq : (f.trans g).toAffineEquiv.trans g.toAffineEquiv.symm = f.toAffineEquiv :=
       AffineEquiv.ext fun p => g.symm_apply_apply (f p)
-    exact heq ▸ isoFix_trans hfg (isoFix_symm hg)
+    exact heq ▸ qq hfg (isoFix_symm hg)
   have h01 : (0 : Fin 3) ≠ 1 := fun k => by cases k
   have h10 : (1 : Fin 3) ≠ 0 := fun k => by cases k
   have h02 : (0 : Fin 3) ≠ 2 := fun k => by cases k
@@ -6556,101 +6556,101 @@ private theorem isoFix_linear (e : E ≃ₗ[ℝ] E) : IsoFix e.toAffineEquiv := 
   have h12 : (1 : Fin 3) ≠ 2 := fun k => by cases k
   have h21 : (2 : Fin 3) ≠ 1 := fun k => by cases k
   -- Step 1: pivot column 0 so (e1 e0) 0 ≠ 0
-  have he0_ne : e (stdBasis 0) ≠ 0 := fun h0 => by
+  have he0_ne : e (qK 0) ≠ 0 := fun h0 => by
     have := e.injective (h0.trans (map_zero e).symm)
-    have := congrArg (fun v : E => v 0) this; simp [stdBasis] at this
+    have := congrArg (fun v : E => v 0) this; simp [qK] at this
   have hpiv0 : ∃ g0 : E ≃ₗ[ℝ] E, IsoFix g0.toAffineEquiv ∧
-      ((e.trans g0) (stdBasis 0)) 0 ≠ 0 := by
-    by_cases k0 : (e (stdBasis 0)) 0 ≠ 0
+      ((e.trans g0) (qK 0)) 0 ≠ 0 := by
+    by_cases k0 : (e (qK 0)) 0 ≠ 0
     · exact ⟨LinearEquiv.refl ℝ E, isoFix_refl, k0⟩
-    · by_cases k1 : (e (stdBasis 0)) 1 ≠ 0
-      · exact ⟨swapXYEquiv.linear, isoFix_swapXY, k1⟩
-      · have k2 : (e (stdBasis 0)) 2 ≠ 0 := fun k2 =>
-          he0_ne (vec3_ext (not_not.mp k0) (not_not.mp k1) k2)
-        exact ⟨rotXZEquiv.linear, isoFix_rotXZ, k2⟩
+    · by_cases k1 : (e (qK 0)) 1 ≠ 0
+      · exact ⟨qT.linear, isoFix_swapXY, k1⟩
+      · have k2 : (e (qK 0)) 2 ≠ 0 := fun k2 =>
+          he0_ne (qC (not_not.mp k0) (not_not.mp k1) k2)
+        exact ⟨qR.linear, isoFix_rotXZ, k2⟩
   rcases hpiv0 with ⟨g0, hg0, hc0⟩
   refine hleft hg0 ?_
   set e1 := e.trans g0
-  set c0 := (e1 (stdBasis 0)) 0
+  set c0 := (e1 (qK 0)) 0
   -- Eliminate (1, 0) and (2, 0)
-  let t10 := transvLin 1 0 h10 (-(e1 (stdBasis 0)) 1 / c0)
-  let t20 := transvLin 2 0 h20 (-(e1 (stdBasis 0)) 2 / c0)
-  refine hleft (f := e1) (g := t10) (isoFix_transv 1 0 h10 _) (hleft (f := e1.trans t10) (g := t20) (isoFix_transv 2 0 h20 _) ?_)
+  let t10 := transvLin 1 0 h10 (-(e1 (qK 0)) 1 / c0)
+  let t20 := transvLin 2 0 h20 (-(e1 (qK 0)) 2 / c0)
+  refine hleft (f := e1) (g := t10) (zF 1 0 h10 _) (hleft (f := e1.trans t10) (g := t20) (zF 2 0 h20 _) ?_)
   set e2 := (e1.trans t10).trans t20
-  have he2_0 : e2 (stdBasis 0) = !₂[c0, 0, 0] := by
-    have hdiv1 : -(e1 (stdBasis 0)) 1 / c0 * c0 = -(e1 (stdBasis 0)) 1 := div_mul_cancel₀ _ hc0
-    have hdiv2 : -(e1 (stdBasis 0)) 2 / c0 * c0 = -(e1 (stdBasis 0)) 2 := div_mul_cancel₀ _ hc0
-    change t20 (t10 (e1 (stdBasis 0))) = !₂[c0, 0, 0]
-    refine vec3_ext ?_ ?_ ?_ <;> (simp only [t10, t20, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
-      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, stdBasis, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c0, stdBasis] at hdiv1 hdiv2 ⊢; linarith)
+  have he2_0 : e2 (qK 0) = !₂[c0, 0, 0] := by
+    have hdiv1 : -(e1 (qK 0)) 1 / c0 * c0 = -(e1 (qK 0)) 1 := div_mul_cancel₀ _ hc0
+    have hdiv2 : -(e1 (qK 0)) 2 / c0 * c0 = -(e1 (qK 0)) 2 := div_mul_cancel₀ _ hc0
+    change t20 (t10 (e1 (qK 0))) = !₂[c0, 0, 0]
+    refine qC ?_ ?_ ?_ <;> (simp only [t10, t20, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
+      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, qK, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c0, qK] at hdiv1 hdiv2 ⊢; linarith)
   -- Step 2: pivot column 1 among rows {1, 2}
-  have he2_1ne : (e2 (stdBasis 1)) 1 ≠ 0 ∨ (e2 (stdBasis 1)) 2 ≠ 0 := by
+  have he2_1ne : (e2 (qK 1)) 1 ≠ 0 ∨ (e2 (qK 1)) 2 ≠ 0 := by
     by_contra hnb; rcases not_or.mp hnb with ⟨k1, k2⟩
-    have heq : e2 (stdBasis 1) = e2 (((e2 (stdBasis 1)) 0 / c0) • stdBasis 0) := by
+    have heq : e2 (qK 1) = e2 (((e2 (qK 1)) 0 / c0) • qK 0) := by
       rw [map_smul, he2_0]
-      refine vec3_ext ?_ ?_ ?_ <;>
+      refine qC ?_ ?_ ?_ <;>
         simp [not_not.mp k1, not_not.mp k2, div_mul_cancel₀ _ hc0]
-    have := congrArg (fun v : E => v 1) (e2.injective heq); simp [stdBasis] at this
+    have := congrArg (fun v : E => v 1) (e2.injective heq); simp [qK] at this
   have hpiv1 : ∃ g1 : E ≃ₗ[ℝ] E, IsoFix g1.toAffineEquiv ∧
-      (e2.trans g1) (stdBasis 0) = !₂[c0, 0, 0] ∧ ((e2.trans g1) (stdBasis 1)) 1 ≠ 0 := by
-    by_cases k1 : (e2 (stdBasis 1)) 1 ≠ 0
+      (e2.trans g1) (qK 0) = !₂[c0, 0, 0] ∧ ((e2.trans g1) (qK 1)) 1 ≠ 0 := by
+    by_cases k1 : (e2 (qK 1)) 1 ≠ 0
     · exact ⟨LinearEquiv.refl ℝ E, isoFix_refl, he2_0, k1⟩
-    · exact ⟨(permCoordEquiv (Equiv.swap (1 : Fin 3) 2)).linear, isoFix_swap12,
-        by simp [he2_0]; exact vec3_ext rfl rfl rfl, he2_1ne.resolve_left k1⟩
+    · exact ⟨(zM (Equiv.swap (1 : Fin 3) 2)).linear, isoFix_swap12,
+        by simp [he2_0]; exact qC rfl rfl rfl, he2_1ne.resolve_left k1⟩
   rcases hpiv1 with ⟨g1, hg1, he3_0, hc1⟩
   refine hleft hg1 ?_
   set e3 := e2.trans g1
-  set c1 := (e3 (stdBasis 1)) 1
-  let t01 := transvLin 0 1 h01 (-(e3 (stdBasis 1)) 0 / c1)
-  let t21 := transvLin 2 1 h21 (-(e3 (stdBasis 1)) 2 / c1)
-  refine hleft (f := e3) (g := t01) (isoFix_transv 0 1 h01 _) (hleft (f := e3.trans t01) (g := t21) (isoFix_transv 2 1 h21 _) ?_)
+  set c1 := (e3 (qK 1)) 1
+  let t01 := transvLin 0 1 h01 (-(e3 (qK 1)) 0 / c1)
+  let t21 := transvLin 2 1 h21 (-(e3 (qK 1)) 2 / c1)
+  refine hleft (f := e3) (g := t01) (zF 0 1 h01 _) (hleft (f := e3.trans t01) (g := t21) (zF 2 1 h21 _) ?_)
   set e4 := (e3.trans t01).trans t21
-  have he4_0 : e4 (stdBasis 0) = !₂[c0, 0, 0] := by
-    change t21 (t01 (e3 (stdBasis 0))) = !₂[c0, 0, 0]; rw [he3_0]
-    refine vec3_ext ?_ ?_ ?_ <;> simp [t01, t21, transvLin, stdBasis]
-  have he4_1 : e4 (stdBasis 1) = !₂[0, c1, 0] := by
-    have hdiv0 : -(e3 (stdBasis 1)) 0 / c1 * c1 = -(e3 (stdBasis 1)) 0 := div_mul_cancel₀ _ hc1
-    have hdiv2 : -(e3 (stdBasis 1)) 2 / c1 * c1 = -(e3 (stdBasis 1)) 2 := div_mul_cancel₀ _ hc1
-    change t21 (t01 (e3 (stdBasis 1))) = !₂[0, c1, 0]
-    refine vec3_ext ?_ ?_ ?_ <;> (simp only [t01, t21, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
-      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, stdBasis, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c1, stdBasis] at hdiv0 hdiv2 ⊢; linarith)
+  have he4_0 : e4 (qK 0) = !₂[c0, 0, 0] := by
+    change t21 (t01 (e3 (qK 0))) = !₂[c0, 0, 0]; rw [he3_0]
+    refine qC ?_ ?_ ?_ <;> simp [t01, t21, transvLin, qK]
+  have he4_1 : e4 (qK 1) = !₂[0, c1, 0] := by
+    have hdiv0 : -(e3 (qK 1)) 0 / c1 * c1 = -(e3 (qK 1)) 0 := div_mul_cancel₀ _ hc1
+    have hdiv2 : -(e3 (qK 1)) 2 / c1 * c1 = -(e3 (qK 1)) 2 := div_mul_cancel₀ _ hc1
+    change t21 (t01 (e3 (qK 1))) = !₂[0, c1, 0]
+    refine qC ?_ ?_ ?_ <;> (simp only [t01, t21, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
+      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, qK, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c1, qK] at hdiv0 hdiv2 ⊢; linarith)
   -- Step 3: eliminate (0, 2) and (1, 2), leaving diagEquiv c0 c1 c2
-  set c2 := (e4 (stdBasis 2)) 2
+  set c2 := (e4 (qK 2)) 2
   have hc2 : c2 ≠ 0 := fun k2 => by
-    have heq : e4 (stdBasis 2) =
-        e4 (((e4 (stdBasis 2)) 0 / c0) • stdBasis 0 +
-            ((e4 (stdBasis 2)) 1 / c1) • stdBasis 1) := by
+    have heq : e4 (qK 2) =
+        e4 (((e4 (qK 2)) 0 / c0) • qK 0 +
+            ((e4 (qK 2)) 1 / c1) • qK 1) := by
       rw [map_add, map_smul, map_smul, he4_0, he4_1]
-      refine vec3_ext ?_ ?_ ?_ <;>
-        simp [show (e4 (stdBasis 2)) 2 = 0 from k2, div_mul_cancel₀ _ hc0, div_mul_cancel₀ _ hc1]
-    have := congrArg (fun v : E => v 2) (e4.injective heq); simp [stdBasis] at this
-  let t02 := transvLin 0 2 h02 (-(e4 (stdBasis 2)) 0 / c2)
-  let t12 := transvLin 1 2 h12 (-(e4 (stdBasis 2)) 1 / c2)
-  refine hleft (f := e4) (g := t02) (isoFix_transv 0 2 h02 _) (hleft (f := e4.trans t02) (g := t12) (isoFix_transv 1 2 h12 _) ?_)
+      refine qC ?_ ?_ ?_ <;>
+        simp [show (e4 (qK 2)) 2 = 0 from k2, div_mul_cancel₀ _ hc0, div_mul_cancel₀ _ hc1]
+    have := congrArg (fun v : E => v 2) (e4.injective heq); simp [qK] at this
+  let t02 := transvLin 0 2 h02 (-(e4 (qK 2)) 0 / c2)
+  let t12 := transvLin 1 2 h12 (-(e4 (qK 2)) 1 / c2)
+  refine hleft (f := e4) (g := t02) (zF 0 2 h02 _) (hleft (f := e4.trans t02) (g := t12) (zF 1 2 h12 _) ?_)
   set e5 := (e4.trans t02).trans t12
-  have he5_0 : e5 (stdBasis 0) = !₂[c0, 0, 0] := by
-    change t12 (t02 (e4 (stdBasis 0))) = !₂[c0, 0, 0]; rw [he4_0]
-    refine vec3_ext ?_ ?_ ?_ <;> simp [t02, t12, transvLin, stdBasis]
-  have he5_1 : e5 (stdBasis 1) = !₂[0, c1, 0] := by
-    change t12 (t02 (e4 (stdBasis 1))) = !₂[0, c1, 0]; rw [he4_1]
-    refine vec3_ext ?_ ?_ ?_ <;> simp [t02, t12, transvLin, stdBasis]
-  have he5_2 : e5 (stdBasis 2) = !₂[0, 0, c2] := by
-    have hdiv0 : -(e4 (stdBasis 2)) 0 / c2 * c2 = -(e4 (stdBasis 2)) 0 := div_mul_cancel₀ _ hc2
-    have hdiv1 : -(e4 (stdBasis 2)) 1 / c2 * c2 = -(e4 (stdBasis 2)) 1 := div_mul_cancel₀ _ hc2
-    change t12 (t02 (e4 (stdBasis 2))) = !₂[0, 0, c2]
-    refine vec3_ext ?_ ?_ ?_ <;> (simp only [t02, t12, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
-      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, stdBasis, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c2, stdBasis] at hdiv0 hdiv1 ⊢; linarith)
+  have he5_0 : e5 (qK 0) = !₂[c0, 0, 0] := by
+    change t12 (t02 (e4 (qK 0))) = !₂[c0, 0, 0]; rw [he4_0]
+    refine qC ?_ ?_ ?_ <;> simp [t02, t12, transvLin, qK]
+  have he5_1 : e5 (qK 1) = !₂[0, c1, 0] := by
+    change t12 (t02 (e4 (qK 1))) = !₂[0, c1, 0]; rw [he4_1]
+    refine qC ?_ ?_ ?_ <;> simp [t02, t12, transvLin, qK]
+  have he5_2 : e5 (qK 2) = !₂[0, 0, c2] := by
+    have hdiv0 : -(e4 (qK 2)) 0 / c2 * c2 = -(e4 (qK 2)) 0 := div_mul_cancel₀ _ hc2
+    have hdiv1 : -(e4 (qK 2)) 1 / c2 * c2 = -(e4 (qK 2)) 1 := div_mul_cancel₀ _ hc2
+    change t12 (t02 (e4 (qK 2))) = !₂[0, 0, c2]
+    refine qC ?_ ?_ ?_ <;> (simp only [t02, t12, transvLin, LinearEquiv.coe_mk, LinearMap.coe_mk,
+      AddHom.coe_mk, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, qK, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val]; dsimp only [c2, qK] at hdiv0 hdiv1 ⊢; linarith)
   have he5_eq : e5.toAffineEquiv = diagEquiv c0 c1 c2 hc0 hc1 hc2 := by
     refine AffineEquiv.ext fun p => ?_
     have hp := congrArg e5 (vec3_decomp p)
     simp only [map_add, map_smul] at hp
     change e5 p = !₂[c0 * p 0, c1 * p 1, c2 * p 2]
-    rw [hp]; change p 0 • e5 (stdBasis 0) + p 1 • e5 (stdBasis 1) + p 2 • e5 (stdBasis 2) = _
+    rw [hp]; change p 0 • e5 (qK 0) + p 1 • e5 (qK 1) + p 2 • e5 (qK 2) = _
     rw [he5_0, he5_1, he5_2]
-    refine vec3_ext ?_ ?_ ?_ <;> simp [mul_comm]
+    refine qC ?_ ?_ ?_ <;> simp [mul_comm]
   exact he5_eq ▸ isoFix_diag hc0 hc1 hc2
 
 private theorem isoFix_all (Φ : E ≃ᵃ[ℝ] E) : IsoFix Φ := by
@@ -6660,88 +6660,88 @@ private theorem isoFix_all (Φ : E ≃ᵃ[ℝ] E) : IsoFix Φ := by
     simp only [sub_zero] at hsub
     change Φ 0 + (Φ.linear : E →ₗ[ℝ] E) p = Φ p
     rw [add_comm, ← hsub, sub_add_cancel]
-  exact heq ▸ isoFix_trans (isoFix_linear Φ.linear) (isoFix_constVAdd (Φ 0))
+  exact heq ▸ qq (isoFix_linear Φ.linear) (isoFix_constVAdd (Φ 0))
 
-private theorem unlinked_coordGenPos_classify {L : Fin 3 → Set E} (h : CoordGenPos L)
+private theorem unlinked_coordGenPos_classify {L : Fin 3 → Set E} (h : qo L)
     (hunl : ∀ i j : Fin 3, i ≠ j → ¬ IsLinkedPair (L i) (L j)) :
     IsTrivial L ∨ IsBorromean L := by
-  have hcyc_classify : ∀ {M : Fin 3 → Set E}, CoordGenPos M →
-      AxisNest (M 0) (M 1) → AxisNest (cycTriple M 0) (cycTriple M 1) →
-      AxisNest (cycTriple (cycTriple M) 0) (cycTriple (cycTriple M) 1) →
+  have hcyc_classify : ∀ {M : Fin 3 → Set E}, qo M →
+      qk (M 0) (M 1) → qk (qB M 0) (qB M 1) →
+      qk (qB (qB M) 0) (qB (qB M) 1) →
       IsTrivial M ∨ CombIsotopic M TB := by
     intro M hM n0 n1 n2
     by_cases h0 : (0 : E) ∈ convexHull ℝ (M 0)
     · exact Or.inr (concurrent_cycle_to_TB hM n0 n1 n2 h0)
     · exact Or.inl (nonconcurrent_cycle_isTrivial hM n0 n1 n2 h0)
   have hu01 : ¬ IsLinkedPair (L 0) (L 1) := hunl 0 1 (fun k => by cases k)
-  have hu12 : ¬ IsLinkedPair (cycTriple L 0) (cycTriple L 1) := fun k =>
-    hunl 1 2 (fun e => by cases e) ((affineEquiv_isLinkedPair cycEquiv).mp k)
-  have hu20 : ¬ IsLinkedPair (cycTriple (cycTriple L) 0) (cycTriple (cycTriple L) 1) := fun k =>
+  have hu12 : ¬ IsLinkedPair (qB L 0) (qB L 1) := fun k =>
+    hunl 1 2 (fun e => by cases e) ((qj qA).mp k)
+  have hu20 : ¬ IsLinkedPair (qB (qB L) 0) (qB (qB L) 1) := fun k =>
     hunl 2 0 (fun e => by cases e)
-      ((affineEquiv_isLinkedPair cycEquiv).mp ((affineEquiv_isLinkedPair cycEquiv).mp k))
+      ((qj qA).mp ((qj qA).mp k))
   have hcg1 := cycTriple_coordGenPos h
   have hcg2 := cycTriple_coordGenPos hcg1
   have c0 := axis_pair_cases h hu01
   have c1 := axis_pair_cases hcg1 hu12
   have c2 := axis_pair_cases hcg2 hu20
   have hpull1 : ∀ {K : Fin 3 → Set E} {i j : Fin 3},
-      Disjoint (convexHull ℝ (cycTriple K i)) (cycTriple K j) →
+      Disjoint (convexHull ℝ (qB K i)) (qB K j) →
       Disjoint (convexHull ℝ (K (i + 1))) (K (j + 1)) := fun hd => by
-    change Disjoint (convexHull ℝ (cycEquiv '' _)) (cycEquiv '' _) at hd
-    rwa [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective] at hd
+    change Disjoint (convexHull ℝ (qA '' _)) (qA '' _) at hd
+    rwa [← qG, Set.disjoint_image_iff qA.injective] at hd
   have hpull2 : ∀ {i j : Fin 3},
-      Disjoint (convexHull ℝ (cycTriple (cycTriple L) i)) (cycTriple (cycTriple L) j) →
+      Disjoint (convexHull ℝ (qB (qB L) i)) (qB (qB L) j) →
       Disjoint (convexHull ℝ (L (i + 1 + 1))) (L (j + 1 + 1)) := fun hd =>
     hpull1 (hpull1 hd)
   -- Check if any vertex i ∈ {0, 1, 2} has hull disjoint from both others
   by_cases hf0 : Disjoint (convexHull ℝ (L 0)) (L 1) ∧ Disjoint (convexHull ℝ (L 0)) (L 2)
   · exact Or.inl (free0_isTrivial h hf0.1 hf0.2 (hunl 1 2 (fun k => by cases k)))
-  by_cases hf1 : Disjoint (convexHull ℝ (cycTriple L 0)) (cycTriple L 1) ∧
-      Disjoint (convexHull ℝ (cycTriple L 0)) (cycTriple L 2)
-  · exact Or.inl (cycTriple_isTrivial (free0_isTrivial hcg1 hf1.1 hf1.2
-      (fun k => hunl 2 0 (fun e => by cases e) ((affineEquiv_isLinkedPair cycEquiv).mp k))))
-  by_cases hf2 : Disjoint (convexHull ℝ (cycTriple (cycTriple L) 0)) (cycTriple (cycTriple L) 1) ∧
-      Disjoint (convexHull ℝ (cycTriple (cycTriple L) 0)) (cycTriple (cycTriple L) 2)
-  · exact Or.inl (cycTriple_isTrivial (cycTriple_isTrivial (free0_isTrivial hcg2 hf2.1 hf2.2
+  by_cases hf1 : Disjoint (convexHull ℝ (qB L 0)) (qB L 1) ∧
+      Disjoint (convexHull ℝ (qB L 0)) (qB L 2)
+  · exact Or.inl (zt (free0_isTrivial hcg1 hf1.1 hf1.2
+      (fun k => hunl 2 0 (fun e => by cases e) ((qj qA).mp k))))
+  by_cases hf2 : Disjoint (convexHull ℝ (qB (qB L) 0)) (qB (qB L) 1) ∧
+      Disjoint (convexHull ℝ (qB (qB L) 0)) (qB (qB L) 2)
+  · exact Or.inl (zt (zt (free0_isTrivial hcg2 hf2.1 hf2.2
       (fun k => hunl 0 1 (fun e => by cases e)
-        ((affineEquiv_isLinkedPair cycEquiv).mp ((affineEquiv_isLinkedPair cycEquiv).mp k))))))
-  have hd01_of : Disjoint (convexHull ℝ (L 0)) (L 1) ∨ AxisNest (L 1) (L 0) :=
+        ((qj qA).mp ((qj qA).mp k))))))
+  have hd01_of : Disjoint (convexHull ℝ (L 0)) (L 1) ∨ qk (L 1) (L 0) :=
     c0.elim (fun k => Or.inl k.1)
-      (fun k => k.elim (fun n => Or.inl (axisNest_disjoint h.1.2.1 h.1.2.2.1 n)) Or.inr)
-  have hd10_of : Disjoint (convexHull ℝ (cycTriple L 0)) (cycTriple L 2) ∨ AxisNest (L 0) (L 1) :=
+      (fun k => k.elim (fun n => Or.inl (zK h.1.2.1 h.1.2.2.1 n)) Or.inr)
+  have hd10_of : Disjoint (convexHull ℝ (qB L 0)) (qB L 2) ∨ qk (L 0) (L 1) :=
     c0.elim (fun k => Or.inl (by
-        change Disjoint (convexHull ℝ (cycEquiv '' L 1)) (cycEquiv '' L 0)
-        rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]; exact k.2))
+        change Disjoint (convexHull ℝ (qA '' L 1)) (qA '' L 0)
+        rw [← qG, Set.disjoint_image_iff qA.injective]; exact k.2))
       (fun k => k.elim Or.inr fun n => Or.inl (by
-        change Disjoint (convexHull ℝ (cycEquiv '' L 1)) (cycEquiv '' L 0)
-        rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]
-        exact axisNest_disjoint_rev h.1.2.1 h.1.2.2.1 n))
-  have hd12_of : Disjoint (convexHull ℝ (cycTriple L 0)) (cycTriple L 1) ∨
-      AxisNest (cycTriple L 1) (cycTriple L 0) :=
+        change Disjoint (convexHull ℝ (qA '' L 1)) (qA '' L 0)
+        rw [← qG, Set.disjoint_image_iff qA.injective]
+        exact zL h.1.2.1 h.1.2.2.1 n))
+  have hd12_of : Disjoint (convexHull ℝ (qB L 0)) (qB L 1) ∨
+      qk (qB L 1) (qB L 0) :=
     c1.elim (fun k => Or.inl k.1)
-      (fun k => k.elim (fun n => Or.inl (axisNest_disjoint hcg1.1.2.1 hcg1.1.2.2.1 n)) Or.inr)
-  have hd21_of : Disjoint (convexHull ℝ (cycTriple (cycTriple L) 0)) (cycTriple (cycTriple L) 2) ∨
-      AxisNest (cycTriple L 0) (cycTriple L 1) :=
+      (fun k => k.elim (fun n => Or.inl (zK hcg1.1.2.1 hcg1.1.2.2.1 n)) Or.inr)
+  have hd21_of : Disjoint (convexHull ℝ (qB (qB L) 0)) (qB (qB L) 2) ∨
+      qk (qB L 0) (qB L 1) :=
     c1.elim (fun k => Or.inl (by
-        change Disjoint (convexHull ℝ (cycEquiv '' cycTriple L 1)) (cycEquiv '' cycTriple L 0)
-        rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]; exact k.2))
+        change Disjoint (convexHull ℝ (qA '' qB L 1)) (qA '' qB L 0)
+        rw [← qG, Set.disjoint_image_iff qA.injective]; exact k.2))
       (fun k => k.elim Or.inr fun n => Or.inl (by
-        change Disjoint (convexHull ℝ (cycEquiv '' cycTriple L 1)) (cycEquiv '' cycTriple L 0)
-        rw [← affineEquiv_convexHull, Set.disjoint_image_iff cycEquiv.injective]
-        exact axisNest_disjoint_rev hcg1.1.2.1 hcg1.1.2.2.1 n))
-  have hd20_of : Disjoint (convexHull ℝ (cycTriple (cycTriple L) 0)) (cycTriple (cycTriple L) 1) ∨
-      AxisNest (cycTriple (cycTriple L) 1) (cycTriple (cycTriple L) 0) :=
+        change Disjoint (convexHull ℝ (qA '' qB L 1)) (qA '' qB L 0)
+        rw [← qG, Set.disjoint_image_iff qA.injective]
+        exact zL hcg1.1.2.1 hcg1.1.2.2.1 n))
+  have hd20_of : Disjoint (convexHull ℝ (qB (qB L) 0)) (qB (qB L) 1) ∨
+      qk (qB (qB L) 1) (qB (qB L) 0) :=
     c2.elim (fun k => Or.inl k.1)
-      (fun k => k.elim (fun n => Or.inl (axisNest_disjoint hcg2.1.2.1 hcg2.1.2.2.1 n)) Or.inr)
+      (fun k => k.elim (fun n => Or.inl (zK hcg2.1.2.1 hcg2.1.2.2.1 n)) Or.inr)
   have hd02_of : Disjoint (convexHull ℝ (L 0)) (L 2) ∨
-      AxisNest (cycTriple (cycTriple L) 0) (cycTriple (cycTriple L) 1) :=
+      qk (qB (qB L) 0) (qB (qB L) 1) :=
     c2.elim (fun k => Or.inl (hpull2 k.2))
       (fun k => k.elim Or.inr fun n =>
-        Or.inl (hpull2 (axisNest_disjoint_rev hcg2.1.2.1 hcg2.1.2.2.1 n)))
-  have hcycles : (AxisNest (L 0) (L 1) ∧ AxisNest (cycTriple L 0) (cycTriple L 1) ∧
-      AxisNest (cycTriple (cycTriple L) 0) (cycTriple (cycTriple L) 1)) ∨
-    (AxisNest (L 1) (L 0) ∧ AxisNest (cycTriple L 1) (cycTriple L 0) ∧
-      AxisNest (cycTriple (cycTriple L) 1) (cycTriple (cycTriple L) 0)) := by
+        Or.inl (hpull2 (zL hcg2.1.2.1 hcg2.1.2.2.1 n)))
+  have hcycles : (qk (L 0) (L 1) ∧ qk (qB L 0) (qB L 1) ∧
+      qk (qB (qB L) 0) (qB (qB L) 1)) ∨
+    (qk (L 1) (L 0) ∧ qk (qB L 1) (qB L 0) ∧
+      qk (qB (qB L) 1) (qB (qB L) 0)) := by
     rcases hd01_of with d01 | r0
     · refine Or.inl ?_
       have n2 := hd02_of.resolve_left fun d02 => hf0 ⟨d01, d02⟩
@@ -6760,11 +6760,11 @@ private theorem unlinked_coordGenPos_classify {L : Fin 3 → Set E} (h : CoordGe
     rcases hcyc_classify (swapTriple_coordGenPos h) s0 s1 s2 with ht | hc
     · exact Or.inl (swapTriple_isTrivial ht)
     · refine Or.inr ⟨Equiv.swap (1 : Fin 3) 2, ?_⟩
-      have h1 := affineEquiv_combIsotopic swapXYEquiv.symm hc
-      have heq : (fun i => swapXYEquiv.symm '' swapTriple L i) =
-          L ∘ Equiv.swap (1 : Fin 3) 2 := by funext i; refine Set.ext fun p => ?_; simp [swapTriple]
+      have h1 := qs qT.symm hc
+      have heq : (fun i => qT.symm '' zX L i) =
+          L ∘ Equiv.swap (1 : Fin 3) 2 := by funext i; refine Set.ext fun p => ?_; simp [zX]
       rw [heq] at h1
-      have h2 := combIsotopic_trans h1 (isoFix_all swapXYEquiv.symm)
+      have h2 := qO h1 (isoFix_all qT.symm)
       have h3 := perm_combIsotopic (Equiv.swap (1 : Fin 3) 2) h2
       have hll : (L ∘ Equiv.swap (1 : Fin 3) 2) ∘ Equiv.swap (1 : Fin 3) 2 = L := by
         funext i; refine Set.ext fun p => ?_; simp
@@ -6781,7 +6781,7 @@ theorem arxiv_1908_03865 : ∀ L : Fin 3 → Set E, IsTriangleSet L →
   let U : Set (Fin 3 × Fin 3) := {(0, 1), (0, 2), (1, 2)}
   have hsub : S ⊆ U := by
     rintro ⟨j, k⟩ ⟨hjk, _⟩
-    rcases fin3_cases j with rfl | rfl | rfl <;> rcases fin3_cases k with rfl | rfl | rfl
+    rcases qV j with rfl | rfl | rfl <;> rcases qV k with rfl | rfl | rfl
     · exact (lt_irrefl _ hjk).elim
     · exact Set.mem_insert _ _
     · exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
@@ -6815,20 +6815,20 @@ theorem arxiv_1908_03865 : ∀ L : Fin 3 → Set E, IsTriangleSet L →
       (lt_or_gt_of_ne hjk).elim (hunl_lt j k) fun hkj ⟨a, b⟩ => hunl_lt k j hkj ⟨b, a⟩
     rcases to_coordGenPos hL with ⟨Φ, L', hiso, hgp⟩
     have hunl' : ∀ j k : Fin 3, j ≠ k → ¬ IsLinkedPair (L' j) (L' k) := fun j k hjk hl' =>
-      hunl j k hjk ((affineEquiv_isLinkedPair Φ).mp
-        ((isLinkedPair_combIsotopic_iff (affineEquiv_isTriangleSet Φ hL) hiso hjk).mpr hl'))
+      hunl j k hjk ((qj Φ).mp
+        ((zv (qb Φ hL) hiso hjk).mpr hl'))
     rcases unlinked_coordGenPos_classify hgp hunl' with htriv | ⟨σ, hbor⟩
     · have h1 : IsTrivial (fun i => Φ '' L i) :=
-        (isTrivial_uCombIsotopic_iff ⟨Equiv.refl _, hiso⟩).mpr htriv
-      have h2 := affineEquiv_isTrivial Φ.symm h1
+        (qW ⟨Equiv.refl _, hiso⟩).mpr htriv
+      have h2 := zl Φ.symm h1
       have heq : (fun i => Φ.symm '' (Φ '' L i)) = L := funext fun i => Set.ext fun p => ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (Φ.symm_apply_apply q).symm ▸ hq, fun hp => ⟨Φ p, ⟨p, hp, rfl⟩, Φ.symm_apply_apply p⟩⟩
       exact Or.inl (heq ▸ h2)
     · refine Or.inr (Or.inl ⟨σ, ?_⟩)
-      have h1 := affineEquiv_combIsotopic Φ.symm (combIsotopic_trans hiso hbor)
+      have h1 := qs Φ.symm (qO hiso hbor)
       have heq1 : (fun i => Φ.symm '' (Φ '' L i)) = L := funext fun i => Set.ext fun p => ⟨by rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩; exact (Φ.symm_apply_apply q).symm ▸ hq, fun hp => ⟨Φ p, ⟨p, hp, rfl⟩, Φ.symm_apply_apply p⟩⟩
       have heq2 : (fun i => Φ.symm '' (TB ∘ σ) i) = (fun i => Φ.symm '' TB i) ∘ σ := rfl
       rw [heq1, heq2] at h1
-      exact combIsotopic_trans h1 (perm_combIsotopic σ (isoFix_all Φ.symm))
+      exact qO h1 (perm_combIsotopic σ (isoFix_all Φ.symm))
   · exact Or.inr (Or.inr (Or.inl ⟨h1, hpair⟩))
   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h2, hpair⟩)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨h3, hpair⟩)))

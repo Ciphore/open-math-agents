@@ -143,11 +143,11 @@ private theorem checkWeighted_sound {s : Code} (h : checkWeighted s = true) : go
     have hh := List.all_eq_true.mp hd.2 c (List.mem_finRange c)
     simpa [show clearFor (decode s) c from hc] using hh
 
-private def checkWeightedBlock (lo count : ℕ) : Bool :=
+private def qA (lo count : ℕ) : Bool :=
   (List.range' lo count).all (fun i => checkWeighted (Fin.ofNat 4096 i))
 
 
-private theorem checkWeightedBlock_sound {lo count : ℕ} (h : checkWeightedBlock lo count = true)
+private theorem checkWeightedBlock_sound {lo count : ℕ} (h : qA lo count = true)
     (s : Code) (hs : lo ≤ s.val) (ht : s.val < lo + count) : good s := by
   have hm : s.val ∈ List.range' lo count :=
     List.mem_range'.mpr ⟨s.val-lo, by omega, by omega⟩
@@ -155,1801 +155,1801 @@ private theorem checkWeightedBlock_sound {lo count : ℕ} (h : checkWeightedBloc
   rw [Fin.ofNat_val_eq_self] at hc
   exact checkWeighted_sound hc
 
-private theorem checkWeightedBlock_add {lo a b : ℕ}
-    (h1 : checkWeightedBlock lo a = true) (h2 : checkWeightedBlock (lo+a) b = true) :
-    checkWeightedBlock lo (a+b) = true := by
-  unfold checkWeightedBlock at *
+private theorem qB {lo a b : ℕ}
+    (h1 : qA lo a = true) (h2 : qA (lo+a) b = true) :
+    qA                 lo (a+b) = true := by
+  unfold qA at *
   rw [← List.range'_append_1, List.all_append, h1, h2]
   rfl
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock0 : checkWeightedBlock 0 16 = true := by decide +kernel
+private theorem weightedBlock0 : qA                 0 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock16 : checkWeightedBlock 16 16 = true := by decide +kernel
+private theorem weightedBlock16 : qA                 16 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock32 : checkWeightedBlock 32 16 = true := by decide +kernel
+private theorem weightedBlock32 : qA                 32 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock48 : checkWeightedBlock 48 16 = true := by decide +kernel
+private theorem weightedBlock48 : qA                 48 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock64 : checkWeightedBlock 64 16 = true := by decide +kernel
+private theorem weightedBlock64 : qA                 64 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock80 : checkWeightedBlock 80 16 = true := by decide +kernel
+private theorem weightedBlock80 : qA                 80 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock96 : checkWeightedBlock 96 16 = true := by decide +kernel
+private theorem weightedBlock96 : qA                 96 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock112 : checkWeightedBlock 112 16 = true := by decide +kernel
+private theorem weightedBlock112 : qA                 112 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock128 : checkWeightedBlock 128 16 = true := by decide +kernel
+private theorem weightedBlock128 : qA                 128 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock144 : checkWeightedBlock 144 16 = true := by decide +kernel
+private theorem weightedBlock144 : qA                 144 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock160 : checkWeightedBlock 160 16 = true := by decide +kernel
+private theorem weightedBlock160 : qA                 160 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock176 : checkWeightedBlock 176 16 = true := by decide +kernel
+private theorem weightedBlock176 : qA                 176 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock192 : checkWeightedBlock 192 16 = true := by decide +kernel
+private theorem weightedBlock192 : qA                 192 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock208 : checkWeightedBlock 208 16 = true := by decide +kernel
+private theorem weightedBlock208 : qA                 208 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock224 : checkWeightedBlock 224 16 = true := by decide +kernel
+private theorem weightedBlock224 : qA                 224 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock240 : checkWeightedBlock 240 16 = true := by decide +kernel
+private theorem weightedBlock240 : qA                 240 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock256 : checkWeightedBlock 256 16 = true := by decide +kernel
+private theorem weightedBlock256 : qA                 256 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock272 : checkWeightedBlock 272 16 = true := by decide +kernel
+private theorem weightedBlock272 : qA                 272 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock288 : checkWeightedBlock 288 16 = true := by decide +kernel
+private theorem weightedBlock288 : qA                 288 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock304 : checkWeightedBlock 304 16 = true := by decide +kernel
+private theorem weightedBlock304 : qA                 304 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock320 : checkWeightedBlock 320 16 = true := by decide +kernel
+private theorem weightedBlock320 : qA                 320 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock336 : checkWeightedBlock 336 16 = true := by decide +kernel
+private theorem weightedBlock336 : qA                 336 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock352 : checkWeightedBlock 352 16 = true := by decide +kernel
+private theorem weightedBlock352 : qA                 352 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock368 : checkWeightedBlock 368 16 = true := by decide +kernel
+private theorem weightedBlock368 : qA                 368 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock384 : checkWeightedBlock 384 16 = true := by decide +kernel
+private theorem weightedBlock384 : qA                 384 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock400 : checkWeightedBlock 400 16 = true := by decide +kernel
+private theorem weightedBlock400 : qA                 400 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock416 : checkWeightedBlock 416 16 = true := by decide +kernel
+private theorem weightedBlock416 : qA                 416 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock432 : checkWeightedBlock 432 16 = true := by decide +kernel
+private theorem weightedBlock432 : qA                 432 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock448 : checkWeightedBlock 448 16 = true := by decide +kernel
+private theorem weightedBlock448 : qA                 448 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock464 : checkWeightedBlock 464 16 = true := by decide +kernel
+private theorem weightedBlock464 : qA                 464 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock480 : checkWeightedBlock 480 16 = true := by decide +kernel
+private theorem weightedBlock480 : qA                 480 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock496 : checkWeightedBlock 496 16 = true := by decide +kernel
+private theorem weightedBlock496 : qA                 496 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock512 : checkWeightedBlock 512 16 = true := by decide +kernel
+private theorem weightedBlock512 : qA                 512 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock528 : checkWeightedBlock 528 16 = true := by decide +kernel
+private theorem weightedBlock528 : qA                 528 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock544 : checkWeightedBlock 544 16 = true := by decide +kernel
+private theorem weightedBlock544 : qA                 544 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock560 : checkWeightedBlock 560 16 = true := by decide +kernel
+private theorem weightedBlock560 : qA                 560 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock576 : checkWeightedBlock 576 16 = true := by decide +kernel
+private theorem weightedBlock576 : qA                 576 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock592 : checkWeightedBlock 592 16 = true := by decide +kernel
+private theorem weightedBlock592 : qA                 592 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock608 : checkWeightedBlock 608 16 = true := by decide +kernel
+private theorem weightedBlock608 : qA                 608 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock624 : checkWeightedBlock 624 16 = true := by decide +kernel
+private theorem weightedBlock624 : qA                 624 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock640 : checkWeightedBlock 640 16 = true := by decide +kernel
+private theorem weightedBlock640 : qA                 640 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock656 : checkWeightedBlock 656 16 = true := by decide +kernel
+private theorem weightedBlock656 : qA                 656 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock672 : checkWeightedBlock 672 16 = true := by decide +kernel
+private theorem weightedBlock672 : qA                 672 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock688 : checkWeightedBlock 688 16 = true := by decide +kernel
+private theorem weightedBlock688 : qA                 688 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock704 : checkWeightedBlock 704 16 = true := by decide +kernel
+private theorem weightedBlock704 : qA                 704 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock720 : checkWeightedBlock 720 16 = true := by decide +kernel
+private theorem weightedBlock720 : qA                 720 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock736 : checkWeightedBlock 736 16 = true := by decide +kernel
+private theorem weightedBlock736 : qA                 736 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock752 : checkWeightedBlock 752 16 = true := by decide +kernel
+private theorem weightedBlock752 : qA                 752 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock768 : checkWeightedBlock 768 16 = true := by decide +kernel
+private theorem weightedBlock768 : qA                 768 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock784 : checkWeightedBlock 784 16 = true := by decide +kernel
+private theorem weightedBlock784 : qA                 784 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock800 : checkWeightedBlock 800 16 = true := by decide +kernel
+private theorem weightedBlock800 : qA                 800 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock816 : checkWeightedBlock 816 16 = true := by decide +kernel
+private theorem weightedBlock816 : qA                 816 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock832 : checkWeightedBlock 832 16 = true := by decide +kernel
+private theorem weightedBlock832 : qA                 832 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock848 : checkWeightedBlock 848 16 = true := by decide +kernel
+private theorem weightedBlock848 : qA                 848 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock864 : checkWeightedBlock 864 16 = true := by decide +kernel
+private theorem weightedBlock864 : qA                 864 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock880 : checkWeightedBlock 880 16 = true := by decide +kernel
+private theorem weightedBlock880 : qA                 880 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock896 : checkWeightedBlock 896 16 = true := by decide +kernel
+private theorem weightedBlock896 : qA                 896 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock912 : checkWeightedBlock 912 16 = true := by decide +kernel
+private theorem weightedBlock912 : qA                 912 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock928 : checkWeightedBlock 928 16 = true := by decide +kernel
+private theorem weightedBlock928 : qA                 928 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock944 : checkWeightedBlock 944 16 = true := by decide +kernel
+private theorem weightedBlock944 : qA                 944 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock960 : checkWeightedBlock 960 16 = true := by decide +kernel
+private theorem weightedBlock960 : qA                 960 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock976 : checkWeightedBlock 976 16 = true := by decide +kernel
+private theorem weightedBlock976 : qA                 976 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock992 : checkWeightedBlock 992 16 = true := by decide +kernel
+private theorem weightedBlock992 : qA                 992 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1008 : checkWeightedBlock 1008 16 = true := by decide +kernel
+private theorem weightedBlock1008 : qA                 1008 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1024 : checkWeightedBlock 1024 16 = true := by decide +kernel
+private theorem weightedBlock1024 : qA                 1024 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1040 : checkWeightedBlock 1040 16 = true := by decide +kernel
+private theorem weightedBlock1040 : qA                 1040 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1056 : checkWeightedBlock 1056 16 = true := by decide +kernel
+private theorem weightedBlock1056 : qA                 1056 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1072 : checkWeightedBlock 1072 16 = true := by decide +kernel
+private theorem weightedBlock1072 : qA                 1072 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1088 : checkWeightedBlock 1088 16 = true := by decide +kernel
+private theorem weightedBlock1088 : qA                 1088 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1104 : checkWeightedBlock 1104 16 = true := by decide +kernel
+private theorem weightedBlock1104 : qA                 1104 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1120 : checkWeightedBlock 1120 16 = true := by decide +kernel
+private theorem weightedBlock1120 : qA                 1120 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1136 : checkWeightedBlock 1136 16 = true := by decide +kernel
+private theorem weightedBlock1136 : qA                 1136 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1152 : checkWeightedBlock 1152 16 = true := by decide +kernel
+private theorem weightedBlock1152 : qA                 1152 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1168 : checkWeightedBlock 1168 16 = true := by decide +kernel
+private theorem weightedBlock1168 : qA                 1168 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1184 : checkWeightedBlock 1184 16 = true := by decide +kernel
+private theorem weightedBlock1184 : qA                 1184 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1200 : checkWeightedBlock 1200 16 = true := by decide +kernel
+private theorem weightedBlock1200 : qA                 1200 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1216 : checkWeightedBlock 1216 16 = true := by decide +kernel
+private theorem weightedBlock1216 : qA                 1216 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1232 : checkWeightedBlock 1232 16 = true := by decide +kernel
+private theorem weightedBlock1232 : qA                 1232 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1248 : checkWeightedBlock 1248 16 = true := by decide +kernel
+private theorem weightedBlock1248 : qA                 1248 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1264 : checkWeightedBlock 1264 16 = true := by decide +kernel
+private theorem weightedBlock1264 : qA                 1264 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1280 : checkWeightedBlock 1280 16 = true := by decide +kernel
+private theorem weightedBlock1280 : qA                 1280 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1296 : checkWeightedBlock 1296 16 = true := by decide +kernel
+private theorem weightedBlock1296 : qA                 1296 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1312 : checkWeightedBlock 1312 16 = true := by decide +kernel
+private theorem weightedBlock1312 : qA                 1312 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1328 : checkWeightedBlock 1328 16 = true := by decide +kernel
+private theorem weightedBlock1328 : qA                 1328 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1344 : checkWeightedBlock 1344 16 = true := by decide +kernel
+private theorem weightedBlock1344 : qA                 1344 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1360 : checkWeightedBlock 1360 16 = true := by decide +kernel
+private theorem weightedBlock1360 : qA                 1360 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1376 : checkWeightedBlock 1376 16 = true := by decide +kernel
+private theorem weightedBlock1376 : qA                 1376 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1392 : checkWeightedBlock 1392 16 = true := by decide +kernel
+private theorem weightedBlock1392 : qA                 1392 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1408 : checkWeightedBlock 1408 16 = true := by decide +kernel
+private theorem weightedBlock1408 : qA                 1408 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1424 : checkWeightedBlock 1424 16 = true := by decide +kernel
+private theorem weightedBlock1424 : qA                 1424 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1440 : checkWeightedBlock 1440 16 = true := by decide +kernel
+private theorem weightedBlock1440 : qA                 1440 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1456 : checkWeightedBlock 1456 16 = true := by decide +kernel
+private theorem weightedBlock1456 : qA                 1456 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1472 : checkWeightedBlock 1472 16 = true := by decide +kernel
+private theorem weightedBlock1472 : qA                 1472 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1488 : checkWeightedBlock 1488 16 = true := by decide +kernel
+private theorem weightedBlock1488 : qA                 1488 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1504 : checkWeightedBlock 1504 16 = true := by decide +kernel
+private theorem weightedBlock1504 : qA                 1504 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1520 : checkWeightedBlock 1520 16 = true := by decide +kernel
+private theorem weightedBlock1520 : qA                 1520 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1536 : checkWeightedBlock 1536 16 = true := by decide +kernel
+private theorem weightedBlock1536 : qA                 1536 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1552 : checkWeightedBlock 1552 16 = true := by decide +kernel
+private theorem weightedBlock1552 : qA                 1552 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1568 : checkWeightedBlock 1568 16 = true := by decide +kernel
+private theorem weightedBlock1568 : qA                 1568 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1584 : checkWeightedBlock 1584 16 = true := by decide +kernel
+private theorem weightedBlock1584 : qA                 1584 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1600 : checkWeightedBlock 1600 16 = true := by decide +kernel
+private theorem weightedBlock1600 : qA                 1600 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1616 : checkWeightedBlock 1616 16 = true := by decide +kernel
+private theorem weightedBlock1616 : qA                 1616 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1632 : checkWeightedBlock 1632 16 = true := by decide +kernel
+private theorem weightedBlock1632 : qA                 1632 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1648 : checkWeightedBlock 1648 16 = true := by decide +kernel
+private theorem weightedBlock1648 : qA                 1648 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1664 : checkWeightedBlock 1664 16 = true := by decide +kernel
+private theorem weightedBlock1664 : qA                 1664 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1680 : checkWeightedBlock 1680 16 = true := by decide +kernel
+private theorem weightedBlock1680 : qA                 1680 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1696 : checkWeightedBlock 1696 16 = true := by decide +kernel
+private theorem weightedBlock1696 : qA                 1696 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1712 : checkWeightedBlock 1712 16 = true := by decide +kernel
+private theorem weightedBlock1712 : qA                 1712 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1728 : checkWeightedBlock 1728 16 = true := by decide +kernel
+private theorem weightedBlock1728 : qA                 1728 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1744 : checkWeightedBlock 1744 16 = true := by decide +kernel
+private theorem weightedBlock1744 : qA                 1744 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1760 : checkWeightedBlock 1760 16 = true := by decide +kernel
+private theorem weightedBlock1760 : qA                 1760 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1776 : checkWeightedBlock 1776 16 = true := by decide +kernel
+private theorem weightedBlock1776 : qA                 1776 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1792 : checkWeightedBlock 1792 16 = true := by decide +kernel
+private theorem weightedBlock1792 : qA                 1792 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1808 : checkWeightedBlock 1808 16 = true := by decide +kernel
+private theorem weightedBlock1808 : qA                 1808 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1824 : checkWeightedBlock 1824 16 = true := by decide +kernel
+private theorem weightedBlock1824 : qA                 1824 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1840 : checkWeightedBlock 1840 16 = true := by decide +kernel
+private theorem weightedBlock1840 : qA                 1840 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1856 : checkWeightedBlock 1856 16 = true := by decide +kernel
+private theorem weightedBlock1856 : qA                 1856 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1872 : checkWeightedBlock 1872 16 = true := by decide +kernel
+private theorem weightedBlock1872 : qA                 1872 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1888 : checkWeightedBlock 1888 16 = true := by decide +kernel
+private theorem weightedBlock1888 : qA                 1888 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1904 : checkWeightedBlock 1904 16 = true := by decide +kernel
+private theorem weightedBlock1904 : qA                 1904 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1920 : checkWeightedBlock 1920 16 = true := by decide +kernel
+private theorem weightedBlock1920 : qA                 1920 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1936 : checkWeightedBlock 1936 16 = true := by decide +kernel
+private theorem weightedBlock1936 : qA                 1936 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1952 : checkWeightedBlock 1952 16 = true := by decide +kernel
+private theorem weightedBlock1952 : qA                 1952 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1968 : checkWeightedBlock 1968 16 = true := by decide +kernel
+private theorem weightedBlock1968 : qA                 1968 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock1984 : checkWeightedBlock 1984 16 = true := by decide +kernel
+private theorem weightedBlock1984 : qA                 1984 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2000 : checkWeightedBlock 2000 16 = true := by decide +kernel
+private theorem weightedBlock2000 : qA                 2000 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2016 : checkWeightedBlock 2016 16 = true := by decide +kernel
+private theorem weightedBlock2016 : qA                 2016 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2032 : checkWeightedBlock 2032 16 = true := by decide +kernel
+private theorem weightedBlock2032 : qA                 2032 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2048 : checkWeightedBlock 2048 16 = true := by decide +kernel
+private theorem weightedBlock2048 : qA                 2048 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2064 : checkWeightedBlock 2064 16 = true := by decide +kernel
+private theorem weightedBlock2064 : qA                 2064 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2080 : checkWeightedBlock 2080 16 = true := by decide +kernel
+private theorem weightedBlock2080 : qA                 2080 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2096 : checkWeightedBlock 2096 16 = true := by decide +kernel
+private theorem weightedBlock2096 : qA                 2096 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2112 : checkWeightedBlock 2112 16 = true := by decide +kernel
+private theorem weightedBlock2112 : qA                 2112 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2128 : checkWeightedBlock 2128 16 = true := by decide +kernel
+private theorem weightedBlock2128 : qA                 2128 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2144 : checkWeightedBlock 2144 16 = true := by decide +kernel
+private theorem weightedBlock2144 : qA                 2144 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2160 : checkWeightedBlock 2160 16 = true := by decide +kernel
+private theorem weightedBlock2160 : qA                 2160 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2176 : checkWeightedBlock 2176 16 = true := by decide +kernel
+private theorem weightedBlock2176 : qA                 2176 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2192 : checkWeightedBlock 2192 16 = true := by decide +kernel
+private theorem weightedBlock2192 : qA                 2192 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2208 : checkWeightedBlock 2208 16 = true := by decide +kernel
+private theorem weightedBlock2208 : qA                 2208 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2224 : checkWeightedBlock 2224 16 = true := by decide +kernel
+private theorem weightedBlock2224 : qA                 2224 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2240 : checkWeightedBlock 2240 16 = true := by decide +kernel
+private theorem weightedBlock2240 : qA                 2240 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2256 : checkWeightedBlock 2256 16 = true := by decide +kernel
+private theorem weightedBlock2256 : qA                 2256 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2272 : checkWeightedBlock 2272 16 = true := by decide +kernel
+private theorem weightedBlock2272 : qA                 2272 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2288 : checkWeightedBlock 2288 16 = true := by decide +kernel
+private theorem weightedBlock2288 : qA                 2288 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2304 : checkWeightedBlock 2304 16 = true := by decide +kernel
+private theorem weightedBlock2304 : qA                 2304 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2320 : checkWeightedBlock 2320 16 = true := by decide +kernel
+private theorem weightedBlock2320 : qA                 2320 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2336 : checkWeightedBlock 2336 16 = true := by decide +kernel
+private theorem weightedBlock2336 : qA                 2336 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2352 : checkWeightedBlock 2352 16 = true := by decide +kernel
+private theorem weightedBlock2352 : qA                 2352 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2368 : checkWeightedBlock 2368 16 = true := by decide +kernel
+private theorem weightedBlock2368 : qA                 2368 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2384 : checkWeightedBlock 2384 16 = true := by decide +kernel
+private theorem weightedBlock2384 : qA                 2384 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2400 : checkWeightedBlock 2400 16 = true := by decide +kernel
+private theorem weightedBlock2400 : qA                 2400 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2416 : checkWeightedBlock 2416 16 = true := by decide +kernel
+private theorem weightedBlock2416 : qA                 2416 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2432 : checkWeightedBlock 2432 16 = true := by decide +kernel
+private theorem weightedBlock2432 : qA                 2432 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2448 : checkWeightedBlock 2448 16 = true := by decide +kernel
+private theorem weightedBlock2448 : qA                 2448 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2464 : checkWeightedBlock 2464 16 = true := by decide +kernel
+private theorem weightedBlock2464 : qA                 2464 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2480 : checkWeightedBlock 2480 16 = true := by decide +kernel
+private theorem weightedBlock2480 : qA                 2480 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2496 : checkWeightedBlock 2496 16 = true := by decide +kernel
+private theorem weightedBlock2496 : qA                 2496 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2512 : checkWeightedBlock 2512 16 = true := by decide +kernel
+private theorem weightedBlock2512 : qA                 2512 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2528 : checkWeightedBlock 2528 16 = true := by decide +kernel
+private theorem weightedBlock2528 : qA                 2528 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2544 : checkWeightedBlock 2544 16 = true := by decide +kernel
+private theorem weightedBlock2544 : qA                 2544 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2560 : checkWeightedBlock 2560 16 = true := by decide +kernel
+private theorem weightedBlock2560 : qA                 2560 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2576 : checkWeightedBlock 2576 16 = true := by decide +kernel
+private theorem weightedBlock2576 : qA                 2576 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2592 : checkWeightedBlock 2592 16 = true := by decide +kernel
+private theorem weightedBlock2592 : qA                 2592 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2608 : checkWeightedBlock 2608 16 = true := by decide +kernel
+private theorem weightedBlock2608 : qA                 2608 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2624 : checkWeightedBlock 2624 16 = true := by decide +kernel
+private theorem weightedBlock2624 : qA                 2624 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2640 : checkWeightedBlock 2640 16 = true := by decide +kernel
+private theorem weightedBlock2640 : qA                 2640 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2656 : checkWeightedBlock 2656 16 = true := by decide +kernel
+private theorem weightedBlock2656 : qA                 2656 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2672 : checkWeightedBlock 2672 16 = true := by decide +kernel
+private theorem weightedBlock2672 : qA                 2672 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2688 : checkWeightedBlock 2688 16 = true := by decide +kernel
+private theorem weightedBlock2688 : qA                 2688 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2704 : checkWeightedBlock 2704 16 = true := by decide +kernel
+private theorem weightedBlock2704 : qA                 2704 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2720 : checkWeightedBlock 2720 16 = true := by decide +kernel
+private theorem weightedBlock2720 : qA                 2720 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2736 : checkWeightedBlock 2736 16 = true := by decide +kernel
+private theorem weightedBlock2736 : qA                 2736 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2752 : checkWeightedBlock 2752 16 = true := by decide +kernel
+private theorem weightedBlock2752 : qA                 2752 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2768 : checkWeightedBlock 2768 16 = true := by decide +kernel
+private theorem weightedBlock2768 : qA                 2768 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2784 : checkWeightedBlock 2784 16 = true := by decide +kernel
+private theorem weightedBlock2784 : qA                 2784 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2800 : checkWeightedBlock 2800 16 = true := by decide +kernel
+private theorem weightedBlock2800 : qA                 2800 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2816 : checkWeightedBlock 2816 16 = true := by decide +kernel
+private theorem weightedBlock2816 : qA                 2816 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2832 : checkWeightedBlock 2832 16 = true := by decide +kernel
+private theorem weightedBlock2832 : qA                 2832 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2848 : checkWeightedBlock 2848 16 = true := by decide +kernel
+private theorem weightedBlock2848 : qA                 2848 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2864 : checkWeightedBlock 2864 16 = true := by decide +kernel
+private theorem weightedBlock2864 : qA                 2864 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2880 : checkWeightedBlock 2880 16 = true := by decide +kernel
+private theorem weightedBlock2880 : qA                 2880 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2896 : checkWeightedBlock 2896 16 = true := by decide +kernel
+private theorem weightedBlock2896 : qA                 2896 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2912 : checkWeightedBlock 2912 16 = true := by decide +kernel
+private theorem weightedBlock2912 : qA                 2912 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2928 : checkWeightedBlock 2928 16 = true := by decide +kernel
+private theorem weightedBlock2928 : qA                 2928 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2944 : checkWeightedBlock 2944 16 = true := by decide +kernel
+private theorem weightedBlock2944 : qA                 2944 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2960 : checkWeightedBlock 2960 16 = true := by decide +kernel
+private theorem weightedBlock2960 : qA                 2960 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2976 : checkWeightedBlock 2976 16 = true := by decide +kernel
+private theorem weightedBlock2976 : qA                 2976 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock2992 : checkWeightedBlock 2992 16 = true := by decide +kernel
+private theorem weightedBlock2992 : qA                 2992 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3008 : checkWeightedBlock 3008 16 = true := by decide +kernel
+private theorem weightedBlock3008 : qA                 3008 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3024 : checkWeightedBlock 3024 16 = true := by decide +kernel
+private theorem weightedBlock3024 : qA                 3024 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3040 : checkWeightedBlock 3040 16 = true := by decide +kernel
+private theorem weightedBlock3040 : qA                 3040 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3056 : checkWeightedBlock 3056 16 = true := by decide +kernel
+private theorem weightedBlock3056 : qA                 3056 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3072 : checkWeightedBlock 3072 16 = true := by decide +kernel
+private theorem weightedBlock3072 : qA                 3072 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3088 : checkWeightedBlock 3088 16 = true := by decide +kernel
+private theorem weightedBlock3088 : qA                 3088 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3104 : checkWeightedBlock 3104 16 = true := by decide +kernel
+private theorem weightedBlock3104 : qA                 3104 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3120 : checkWeightedBlock 3120 16 = true := by decide +kernel
+private theorem weightedBlock3120 : qA                 3120 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3136 : checkWeightedBlock 3136 16 = true := by decide +kernel
+private theorem weightedBlock3136 : qA                 3136 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3152 : checkWeightedBlock 3152 16 = true := by decide +kernel
+private theorem weightedBlock3152 : qA                 3152 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3168 : checkWeightedBlock 3168 16 = true := by decide +kernel
+private theorem weightedBlock3168 : qA                 3168 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3184 : checkWeightedBlock 3184 16 = true := by decide +kernel
+private theorem weightedBlock3184 : qA                 3184 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3200 : checkWeightedBlock 3200 16 = true := by decide +kernel
+private theorem weightedBlock3200 : qA                 3200 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3216 : checkWeightedBlock 3216 16 = true := by decide +kernel
+private theorem weightedBlock3216 : qA                 3216 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3232 : checkWeightedBlock 3232 16 = true := by decide +kernel
+private theorem weightedBlock3232 : qA                 3232 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3248 : checkWeightedBlock 3248 16 = true := by decide +kernel
+private theorem weightedBlock3248 : qA                 3248 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3264 : checkWeightedBlock 3264 16 = true := by decide +kernel
+private theorem weightedBlock3264 : qA                 3264 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3280 : checkWeightedBlock 3280 16 = true := by decide +kernel
+private theorem weightedBlock3280 : qA                 3280 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3296 : checkWeightedBlock 3296 16 = true := by decide +kernel
+private theorem weightedBlock3296 : qA                 3296 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3312 : checkWeightedBlock 3312 16 = true := by decide +kernel
+private theorem weightedBlock3312 : qA                 3312 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3328 : checkWeightedBlock 3328 16 = true := by decide +kernel
+private theorem weightedBlock3328 : qA                 3328 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3344 : checkWeightedBlock 3344 16 = true := by decide +kernel
+private theorem weightedBlock3344 : qA                 3344 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3360 : checkWeightedBlock 3360 16 = true := by decide +kernel
+private theorem weightedBlock3360 : qA                 3360 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3376 : checkWeightedBlock 3376 16 = true := by decide +kernel
+private theorem weightedBlock3376 : qA                 3376 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3392 : checkWeightedBlock 3392 16 = true := by decide +kernel
+private theorem weightedBlock3392 : qA                 3392 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3408 : checkWeightedBlock 3408 16 = true := by decide +kernel
+private theorem weightedBlock3408 : qA                 3408 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3424 : checkWeightedBlock 3424 16 = true := by decide +kernel
+private theorem weightedBlock3424 : qA                 3424 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3440 : checkWeightedBlock 3440 16 = true := by decide +kernel
+private theorem weightedBlock3440 : qA                 3440 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3456 : checkWeightedBlock 3456 16 = true := by decide +kernel
+private theorem weightedBlock3456 : qA                 3456 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3472 : checkWeightedBlock 3472 16 = true := by decide +kernel
+private theorem weightedBlock3472 : qA                 3472 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3488 : checkWeightedBlock 3488 16 = true := by decide +kernel
+private theorem weightedBlock3488 : qA                 3488 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3504 : checkWeightedBlock 3504 16 = true := by decide +kernel
+private theorem weightedBlock3504 : qA                 3504 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3520 : checkWeightedBlock 3520 16 = true := by decide +kernel
+private theorem weightedBlock3520 : qA                 3520 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3536 : checkWeightedBlock 3536 16 = true := by decide +kernel
+private theorem weightedBlock3536 : qA                 3536 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3552 : checkWeightedBlock 3552 16 = true := by decide +kernel
+private theorem weightedBlock3552 : qA                 3552 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3568 : checkWeightedBlock 3568 16 = true := by decide +kernel
+private theorem weightedBlock3568 : qA                 3568 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3584 : checkWeightedBlock 3584 16 = true := by decide +kernel
+private theorem weightedBlock3584 : qA                 3584 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3600 : checkWeightedBlock 3600 16 = true := by decide +kernel
+private theorem weightedBlock3600 : qA                 3600 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3616 : checkWeightedBlock 3616 16 = true := by decide +kernel
+private theorem weightedBlock3616 : qA                 3616 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3632 : checkWeightedBlock 3632 16 = true := by decide +kernel
+private theorem weightedBlock3632 : qA                 3632 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3648 : checkWeightedBlock 3648 16 = true := by decide +kernel
+private theorem weightedBlock3648 : qA                 3648 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3664 : checkWeightedBlock 3664 16 = true := by decide +kernel
+private theorem weightedBlock3664 : qA                 3664 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3680 : checkWeightedBlock 3680 16 = true := by decide +kernel
+private theorem weightedBlock3680 : qA                 3680 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3696 : checkWeightedBlock 3696 16 = true := by decide +kernel
+private theorem weightedBlock3696 : qA                 3696 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3712 : checkWeightedBlock 3712 16 = true := by decide +kernel
+private theorem weightedBlock3712 : qA                 3712 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3728 : checkWeightedBlock 3728 16 = true := by decide +kernel
+private theorem weightedBlock3728 : qA                 3728 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3744 : checkWeightedBlock 3744 16 = true := by decide +kernel
+private theorem weightedBlock3744 : qA                 3744 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3760 : checkWeightedBlock 3760 16 = true := by decide +kernel
+private theorem weightedBlock3760 : qA                 3760 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3776 : checkWeightedBlock 3776 16 = true := by decide +kernel
+private theorem weightedBlock3776 : qA                 3776 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3792 : checkWeightedBlock 3792 16 = true := by decide +kernel
+private theorem weightedBlock3792 : qA                 3792 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3808 : checkWeightedBlock 3808 16 = true := by decide +kernel
+private theorem weightedBlock3808 : qA                 3808 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3824 : checkWeightedBlock 3824 16 = true := by decide +kernel
+private theorem weightedBlock3824 : qA                 3824 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3840 : checkWeightedBlock 3840 16 = true := by decide +kernel
+private theorem weightedBlock3840 : qA                 3840 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3856 : checkWeightedBlock 3856 16 = true := by decide +kernel
+private theorem weightedBlock3856 : qA                 3856 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3872 : checkWeightedBlock 3872 16 = true := by decide +kernel
+private theorem weightedBlock3872 : qA                 3872 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3888 : checkWeightedBlock 3888 16 = true := by decide +kernel
+private theorem weightedBlock3888 : qA                 3888 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3904 : checkWeightedBlock 3904 16 = true := by decide +kernel
+private theorem weightedBlock3904 : qA                 3904 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3920 : checkWeightedBlock 3920 16 = true := by decide +kernel
+private theorem weightedBlock3920 : qA                 3920 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3936 : checkWeightedBlock 3936 16 = true := by decide +kernel
+private theorem weightedBlock3936 : qA                 3936 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3952 : checkWeightedBlock 3952 16 = true := by decide +kernel
+private theorem weightedBlock3952 : qA                 3952 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3968 : checkWeightedBlock 3968 16 = true := by decide +kernel
+private theorem weightedBlock3968 : qA                 3968 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock3984 : checkWeightedBlock 3984 16 = true := by decide +kernel
+private theorem weightedBlock3984 : qA                 3984 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4000 : checkWeightedBlock 4000 16 = true := by decide +kernel
+private theorem weightedBlock4000 : qA                 4000 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4016 : checkWeightedBlock 4016 16 = true := by decide +kernel
+private theorem weightedBlock4016 : qA                 4016 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4032 : checkWeightedBlock 4032 16 = true := by decide +kernel
+private theorem weightedBlock4032 : qA                 4032 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4048 : checkWeightedBlock 4048 16 = true := by decide +kernel
+private theorem weightedBlock4048 : qA                 4048 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4064 : checkWeightedBlock 4064 16 = true := by decide +kernel
+private theorem weightedBlock4064 : qA                 4064 16 = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-private theorem weightedBlock4080 : checkWeightedBlock 4080 16 = true := by decide +kernel
+private theorem weightedBlock4080 : qA                 4080 16 = true := by decide +kernel
 
-private theorem combined_32_0 : checkWeightedBlock 0 32 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 16) (b := 16) weightedBlock0 weightedBlock16
+private theorem combined_32_0 : qA 0 32 = true :=
+  qB (lo := 0) (a := 16) (b := 16) weightedBlock0 weightedBlock16
 
-private theorem combined_32_32 : checkWeightedBlock 32 32 = true :=
-  checkWeightedBlock_add (lo := 32) (a := 16) (b := 16) weightedBlock32 weightedBlock48
+private theorem combined_32_32 : qA 32 32 = true :=
+  qB (lo := 32) (a := 16) (b := 16) weightedBlock32 weightedBlock48
 
-private theorem combined_32_64 : checkWeightedBlock 64 32 = true :=
-  checkWeightedBlock_add (lo := 64) (a := 16) (b := 16) weightedBlock64 weightedBlock80
+private theorem combined_32_64 : qA 64 32 = true :=
+  qB (lo := 64) (a := 16) (b := 16) weightedBlock64 weightedBlock80
 
-private theorem combined_32_96 : checkWeightedBlock 96 32 = true :=
-  checkWeightedBlock_add (lo := 96) (a := 16) (b := 16) weightedBlock96 weightedBlock112
+private theorem combined_32_96 : qA 96 32 = true :=
+  qB (lo := 96) (a := 16) (b := 16) weightedBlock96 weightedBlock112
 
-private theorem combined_32_128 : checkWeightedBlock 128 32 = true :=
-  checkWeightedBlock_add (lo := 128) (a := 16) (b := 16) weightedBlock128 weightedBlock144
+private theorem combined_32_128 : qA 128 32 = true :=
+  qB (lo := 128) (a := 16) (b := 16) weightedBlock128 weightedBlock144
 
-private theorem combined_32_160 : checkWeightedBlock 160 32 = true :=
-  checkWeightedBlock_add (lo := 160) (a := 16) (b := 16) weightedBlock160 weightedBlock176
+private theorem combined_32_160 : qA 160 32 = true :=
+  qB (lo := 160) (a := 16) (b := 16) weightedBlock160 weightedBlock176
 
-private theorem combined_32_192 : checkWeightedBlock 192 32 = true :=
-  checkWeightedBlock_add (lo := 192) (a := 16) (b := 16) weightedBlock192 weightedBlock208
+private theorem combined_32_192 : qA 192 32 = true :=
+  qB (lo := 192) (a := 16) (b := 16) weightedBlock192 weightedBlock208
 
-private theorem combined_32_224 : checkWeightedBlock 224 32 = true :=
-  checkWeightedBlock_add (lo := 224) (a := 16) (b := 16) weightedBlock224 weightedBlock240
+private theorem combined_32_224 : qA 224 32 = true :=
+  qB (lo := 224) (a := 16) (b := 16) weightedBlock224 weightedBlock240
 
-private theorem combined_32_256 : checkWeightedBlock 256 32 = true :=
-  checkWeightedBlock_add (lo := 256) (a := 16) (b := 16) weightedBlock256 weightedBlock272
+private theorem combined_32_256 : qA 256 32 = true :=
+  qB (lo := 256) (a := 16) (b := 16) weightedBlock256 weightedBlock272
 
-private theorem combined_32_288 : checkWeightedBlock 288 32 = true :=
-  checkWeightedBlock_add (lo := 288) (a := 16) (b := 16) weightedBlock288 weightedBlock304
+private theorem combined_32_288 : qA 288 32 = true :=
+  qB (lo := 288) (a := 16) (b := 16) weightedBlock288 weightedBlock304
 
-private theorem combined_32_320 : checkWeightedBlock 320 32 = true :=
-  checkWeightedBlock_add (lo := 320) (a := 16) (b := 16) weightedBlock320 weightedBlock336
+private theorem combined_32_320 : qA 320 32 = true :=
+  qB (lo := 320) (a := 16) (b := 16) weightedBlock320 weightedBlock336
 
-private theorem combined_32_352 : checkWeightedBlock 352 32 = true :=
-  checkWeightedBlock_add (lo := 352) (a := 16) (b := 16) weightedBlock352 weightedBlock368
+private theorem combined_32_352 : qA 352 32 = true :=
+  qB (lo := 352) (a := 16) (b := 16) weightedBlock352 weightedBlock368
 
-private theorem combined_32_384 : checkWeightedBlock 384 32 = true :=
-  checkWeightedBlock_add (lo := 384) (a := 16) (b := 16) weightedBlock384 weightedBlock400
+private theorem combined_32_384 : qA 384 32 = true :=
+  qB (lo := 384) (a := 16) (b := 16) weightedBlock384 weightedBlock400
 
-private theorem combined_32_416 : checkWeightedBlock 416 32 = true :=
-  checkWeightedBlock_add (lo := 416) (a := 16) (b := 16) weightedBlock416 weightedBlock432
+private theorem combined_32_416 : qA 416 32 = true :=
+  qB (lo := 416) (a := 16) (b := 16) weightedBlock416 weightedBlock432
 
-private theorem combined_32_448 : checkWeightedBlock 448 32 = true :=
-  checkWeightedBlock_add (lo := 448) (a := 16) (b := 16) weightedBlock448 weightedBlock464
+private theorem combined_32_448 : qA 448 32 = true :=
+  qB (lo := 448) (a := 16) (b := 16) weightedBlock448 weightedBlock464
 
-private theorem combined_32_480 : checkWeightedBlock 480 32 = true :=
-  checkWeightedBlock_add (lo := 480) (a := 16) (b := 16) weightedBlock480 weightedBlock496
+private theorem combined_32_480 : qA 480 32 = true :=
+  qB (lo := 480) (a := 16) (b := 16) weightedBlock480 weightedBlock496
 
-private theorem combined_32_512 : checkWeightedBlock 512 32 = true :=
-  checkWeightedBlock_add (lo := 512) (a := 16) (b := 16) weightedBlock512 weightedBlock528
+private theorem combined_32_512 : qA 512 32 = true :=
+  qB (lo := 512) (a := 16) (b := 16) weightedBlock512 weightedBlock528
 
-private theorem combined_32_544 : checkWeightedBlock 544 32 = true :=
-  checkWeightedBlock_add (lo := 544) (a := 16) (b := 16) weightedBlock544 weightedBlock560
+private theorem combined_32_544 : qA 544 32 = true :=
+  qB (lo := 544) (a := 16) (b := 16) weightedBlock544 weightedBlock560
 
-private theorem combined_32_576 : checkWeightedBlock 576 32 = true :=
-  checkWeightedBlock_add (lo := 576) (a := 16) (b := 16) weightedBlock576 weightedBlock592
+private theorem combined_32_576 : qA 576 32 = true :=
+  qB (lo := 576) (a := 16) (b := 16) weightedBlock576 weightedBlock592
 
-private theorem combined_32_608 : checkWeightedBlock 608 32 = true :=
-  checkWeightedBlock_add (lo := 608) (a := 16) (b := 16) weightedBlock608 weightedBlock624
+private theorem combined_32_608 : qA 608 32 = true :=
+  qB (lo := 608) (a := 16) (b := 16) weightedBlock608 weightedBlock624
 
-private theorem combined_32_640 : checkWeightedBlock 640 32 = true :=
-  checkWeightedBlock_add (lo := 640) (a := 16) (b := 16) weightedBlock640 weightedBlock656
+private theorem combined_32_640 : qA 640 32 = true :=
+  qB (lo := 640) (a := 16) (b := 16) weightedBlock640 weightedBlock656
 
-private theorem combined_32_672 : checkWeightedBlock 672 32 = true :=
-  checkWeightedBlock_add (lo := 672) (a := 16) (b := 16) weightedBlock672 weightedBlock688
+private theorem combined_32_672 : qA 672 32 = true :=
+  qB (lo := 672) (a := 16) (b := 16) weightedBlock672 weightedBlock688
 
-private theorem combined_32_704 : checkWeightedBlock 704 32 = true :=
-  checkWeightedBlock_add (lo := 704) (a := 16) (b := 16) weightedBlock704 weightedBlock720
+private theorem combined_32_704 : qA 704 32 = true :=
+  qB (lo := 704) (a := 16) (b := 16) weightedBlock704 weightedBlock720
 
-private theorem combined_32_736 : checkWeightedBlock 736 32 = true :=
-  checkWeightedBlock_add (lo := 736) (a := 16) (b := 16) weightedBlock736 weightedBlock752
+private theorem combined_32_736 : qA 736 32 = true :=
+  qB (lo := 736) (a := 16) (b := 16) weightedBlock736 weightedBlock752
 
-private theorem combined_32_768 : checkWeightedBlock 768 32 = true :=
-  checkWeightedBlock_add (lo := 768) (a := 16) (b := 16) weightedBlock768 weightedBlock784
+private theorem combined_32_768 : qA 768 32 = true :=
+  qB (lo := 768) (a := 16) (b := 16) weightedBlock768 weightedBlock784
 
-private theorem combined_32_800 : checkWeightedBlock 800 32 = true :=
-  checkWeightedBlock_add (lo := 800) (a := 16) (b := 16) weightedBlock800 weightedBlock816
+private theorem combined_32_800 : qA 800 32 = true :=
+  qB (lo := 800) (a := 16) (b := 16) weightedBlock800 weightedBlock816
 
-private theorem combined_32_832 : checkWeightedBlock 832 32 = true :=
-  checkWeightedBlock_add (lo := 832) (a := 16) (b := 16) weightedBlock832 weightedBlock848
+private theorem combined_32_832 : qA 832 32 = true :=
+  qB (lo := 832) (a := 16) (b := 16) weightedBlock832 weightedBlock848
 
-private theorem combined_32_864 : checkWeightedBlock 864 32 = true :=
-  checkWeightedBlock_add (lo := 864) (a := 16) (b := 16) weightedBlock864 weightedBlock880
+private theorem combined_32_864 : qA 864 32 = true :=
+  qB (lo := 864) (a := 16) (b := 16) weightedBlock864 weightedBlock880
 
-private theorem combined_32_896 : checkWeightedBlock 896 32 = true :=
-  checkWeightedBlock_add (lo := 896) (a := 16) (b := 16) weightedBlock896 weightedBlock912
+private theorem combined_32_896 : qA 896 32 = true :=
+  qB (lo := 896) (a := 16) (b := 16) weightedBlock896 weightedBlock912
 
-private theorem combined_32_928 : checkWeightedBlock 928 32 = true :=
-  checkWeightedBlock_add (lo := 928) (a := 16) (b := 16) weightedBlock928 weightedBlock944
+private theorem combined_32_928 : qA 928 32 = true :=
+  qB (lo := 928) (a := 16) (b := 16) weightedBlock928 weightedBlock944
 
-private theorem combined_32_960 : checkWeightedBlock 960 32 = true :=
-  checkWeightedBlock_add (lo := 960) (a := 16) (b := 16) weightedBlock960 weightedBlock976
+private theorem combined_32_960 : qA 960 32 = true :=
+  qB (lo := 960) (a := 16) (b := 16) weightedBlock960 weightedBlock976
 
-private theorem combined_32_992 : checkWeightedBlock 992 32 = true :=
-  checkWeightedBlock_add (lo := 992) (a := 16) (b := 16) weightedBlock992 weightedBlock1008
+private theorem combined_32_992 : qA 992 32 = true :=
+  qB (lo := 992) (a := 16) (b := 16) weightedBlock992 weightedBlock1008
 
-private theorem combined_32_1024 : checkWeightedBlock 1024 32 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 16) (b := 16) weightedBlock1024 weightedBlock1040
+private theorem combined_32_1024 : qA 1024 32 = true :=
+  qB (lo := 1024) (a := 16) (b := 16) weightedBlock1024 weightedBlock1040
 
-private theorem combined_32_1056 : checkWeightedBlock 1056 32 = true :=
-  checkWeightedBlock_add (lo := 1056) (a := 16) (b := 16) weightedBlock1056 weightedBlock1072
+private theorem combined_32_1056 : qA 1056 32 = true :=
+  qB (lo := 1056) (a := 16) (b := 16) weightedBlock1056 weightedBlock1072
 
-private theorem combined_32_1088 : checkWeightedBlock 1088 32 = true :=
-  checkWeightedBlock_add (lo := 1088) (a := 16) (b := 16) weightedBlock1088 weightedBlock1104
+private theorem combined_32_1088 : qA 1088 32 = true :=
+  qB (lo := 1088) (a := 16) (b := 16) weightedBlock1088 weightedBlock1104
 
-private theorem combined_32_1120 : checkWeightedBlock 1120 32 = true :=
-  checkWeightedBlock_add (lo := 1120) (a := 16) (b := 16) weightedBlock1120 weightedBlock1136
+private theorem combined_32_1120 : qA 1120 32 = true :=
+  qB (lo := 1120) (a := 16) (b := 16) weightedBlock1120 weightedBlock1136
 
-private theorem combined_32_1152 : checkWeightedBlock 1152 32 = true :=
-  checkWeightedBlock_add (lo := 1152) (a := 16) (b := 16) weightedBlock1152 weightedBlock1168
+private theorem combined_32_1152 : qA 1152 32 = true :=
+  qB (lo := 1152) (a := 16) (b := 16) weightedBlock1152 weightedBlock1168
 
-private theorem combined_32_1184 : checkWeightedBlock 1184 32 = true :=
-  checkWeightedBlock_add (lo := 1184) (a := 16) (b := 16) weightedBlock1184 weightedBlock1200
+private theorem combined_32_1184 : qA 1184 32 = true :=
+  qB (lo := 1184) (a := 16) (b := 16) weightedBlock1184 weightedBlock1200
 
-private theorem combined_32_1216 : checkWeightedBlock 1216 32 = true :=
-  checkWeightedBlock_add (lo := 1216) (a := 16) (b := 16) weightedBlock1216 weightedBlock1232
+private theorem combined_32_1216 : qA 1216 32 = true :=
+  qB (lo := 1216) (a := 16) (b := 16) weightedBlock1216 weightedBlock1232
 
-private theorem combined_32_1248 : checkWeightedBlock 1248 32 = true :=
-  checkWeightedBlock_add (lo := 1248) (a := 16) (b := 16) weightedBlock1248 weightedBlock1264
+private theorem combined_32_1248 : qA 1248 32 = true :=
+  qB (lo := 1248) (a := 16) (b := 16) weightedBlock1248 weightedBlock1264
 
-private theorem combined_32_1280 : checkWeightedBlock 1280 32 = true :=
-  checkWeightedBlock_add (lo := 1280) (a := 16) (b := 16) weightedBlock1280 weightedBlock1296
+private theorem combined_32_1280 : qA 1280 32 = true :=
+  qB (lo := 1280) (a := 16) (b := 16) weightedBlock1280 weightedBlock1296
 
-private theorem combined_32_1312 : checkWeightedBlock 1312 32 = true :=
-  checkWeightedBlock_add (lo := 1312) (a := 16) (b := 16) weightedBlock1312 weightedBlock1328
+private theorem combined_32_1312 : qA 1312 32 = true :=
+  qB (lo := 1312) (a := 16) (b := 16) weightedBlock1312 weightedBlock1328
 
-private theorem combined_32_1344 : checkWeightedBlock 1344 32 = true :=
-  checkWeightedBlock_add (lo := 1344) (a := 16) (b := 16) weightedBlock1344 weightedBlock1360
+private theorem combined_32_1344 : qA 1344 32 = true :=
+  qB (lo := 1344) (a := 16) (b := 16) weightedBlock1344 weightedBlock1360
 
-private theorem combined_32_1376 : checkWeightedBlock 1376 32 = true :=
-  checkWeightedBlock_add (lo := 1376) (a := 16) (b := 16) weightedBlock1376 weightedBlock1392
+private theorem combined_32_1376 : qA 1376 32 = true :=
+  qB (lo := 1376) (a := 16) (b := 16) weightedBlock1376 weightedBlock1392
 
-private theorem combined_32_1408 : checkWeightedBlock 1408 32 = true :=
-  checkWeightedBlock_add (lo := 1408) (a := 16) (b := 16) weightedBlock1408 weightedBlock1424
+private theorem combined_32_1408 : qA 1408 32 = true :=
+  qB (lo := 1408) (a := 16) (b := 16) weightedBlock1408 weightedBlock1424
 
-private theorem combined_32_1440 : checkWeightedBlock 1440 32 = true :=
-  checkWeightedBlock_add (lo := 1440) (a := 16) (b := 16) weightedBlock1440 weightedBlock1456
+private theorem combined_32_1440 : qA 1440 32 = true :=
+  qB (lo := 1440) (a := 16) (b := 16) weightedBlock1440 weightedBlock1456
 
-private theorem combined_32_1472 : checkWeightedBlock 1472 32 = true :=
-  checkWeightedBlock_add (lo := 1472) (a := 16) (b := 16) weightedBlock1472 weightedBlock1488
+private theorem combined_32_1472 : qA 1472 32 = true :=
+  qB (lo := 1472) (a := 16) (b := 16) weightedBlock1472 weightedBlock1488
 
-private theorem combined_32_1504 : checkWeightedBlock 1504 32 = true :=
-  checkWeightedBlock_add (lo := 1504) (a := 16) (b := 16) weightedBlock1504 weightedBlock1520
+private theorem combined_32_1504 : qA 1504 32 = true :=
+  qB (lo := 1504) (a := 16) (b := 16) weightedBlock1504 weightedBlock1520
 
-private theorem combined_32_1536 : checkWeightedBlock 1536 32 = true :=
-  checkWeightedBlock_add (lo := 1536) (a := 16) (b := 16) weightedBlock1536 weightedBlock1552
+private theorem combined_32_1536 : qA 1536 32 = true :=
+  qB (lo := 1536) (a := 16) (b := 16) weightedBlock1536 weightedBlock1552
 
-private theorem combined_32_1568 : checkWeightedBlock 1568 32 = true :=
-  checkWeightedBlock_add (lo := 1568) (a := 16) (b := 16) weightedBlock1568 weightedBlock1584
+private theorem combined_32_1568 : qA 1568 32 = true :=
+  qB (lo := 1568) (a := 16) (b := 16) weightedBlock1568 weightedBlock1584
 
-private theorem combined_32_1600 : checkWeightedBlock 1600 32 = true :=
-  checkWeightedBlock_add (lo := 1600) (a := 16) (b := 16) weightedBlock1600 weightedBlock1616
+private theorem combined_32_1600 : qA 1600 32 = true :=
+  qB (lo := 1600) (a := 16) (b := 16) weightedBlock1600 weightedBlock1616
 
-private theorem combined_32_1632 : checkWeightedBlock 1632 32 = true :=
-  checkWeightedBlock_add (lo := 1632) (a := 16) (b := 16) weightedBlock1632 weightedBlock1648
+private theorem combined_32_1632 : qA 1632 32 = true :=
+  qB (lo := 1632) (a := 16) (b := 16) weightedBlock1632 weightedBlock1648
 
-private theorem combined_32_1664 : checkWeightedBlock 1664 32 = true :=
-  checkWeightedBlock_add (lo := 1664) (a := 16) (b := 16) weightedBlock1664 weightedBlock1680
+private theorem combined_32_1664 : qA 1664 32 = true :=
+  qB (lo := 1664) (a := 16) (b := 16) weightedBlock1664 weightedBlock1680
 
-private theorem combined_32_1696 : checkWeightedBlock 1696 32 = true :=
-  checkWeightedBlock_add (lo := 1696) (a := 16) (b := 16) weightedBlock1696 weightedBlock1712
+private theorem combined_32_1696 : qA 1696 32 = true :=
+  qB (lo := 1696) (a := 16) (b := 16) weightedBlock1696 weightedBlock1712
 
-private theorem combined_32_1728 : checkWeightedBlock 1728 32 = true :=
-  checkWeightedBlock_add (lo := 1728) (a := 16) (b := 16) weightedBlock1728 weightedBlock1744
+private theorem combined_32_1728 : qA 1728 32 = true :=
+  qB (lo := 1728) (a := 16) (b := 16) weightedBlock1728 weightedBlock1744
 
-private theorem combined_32_1760 : checkWeightedBlock 1760 32 = true :=
-  checkWeightedBlock_add (lo := 1760) (a := 16) (b := 16) weightedBlock1760 weightedBlock1776
+private theorem combined_32_1760 : qA 1760 32 = true :=
+  qB (lo := 1760) (a := 16) (b := 16) weightedBlock1760 weightedBlock1776
 
-private theorem combined_32_1792 : checkWeightedBlock 1792 32 = true :=
-  checkWeightedBlock_add (lo := 1792) (a := 16) (b := 16) weightedBlock1792 weightedBlock1808
+private theorem combined_32_1792 : qA 1792 32 = true :=
+  qB (lo := 1792) (a := 16) (b := 16) weightedBlock1792 weightedBlock1808
 
-private theorem combined_32_1824 : checkWeightedBlock 1824 32 = true :=
-  checkWeightedBlock_add (lo := 1824) (a := 16) (b := 16) weightedBlock1824 weightedBlock1840
+private theorem combined_32_1824 : qA 1824 32 = true :=
+  qB (lo := 1824) (a := 16) (b := 16) weightedBlock1824 weightedBlock1840
 
-private theorem combined_32_1856 : checkWeightedBlock 1856 32 = true :=
-  checkWeightedBlock_add (lo := 1856) (a := 16) (b := 16) weightedBlock1856 weightedBlock1872
+private theorem combined_32_1856 : qA 1856 32 = true :=
+  qB (lo := 1856) (a := 16) (b := 16) weightedBlock1856 weightedBlock1872
 
-private theorem combined_32_1888 : checkWeightedBlock 1888 32 = true :=
-  checkWeightedBlock_add (lo := 1888) (a := 16) (b := 16) weightedBlock1888 weightedBlock1904
+private theorem combined_32_1888 : qA 1888 32 = true :=
+  qB (lo := 1888) (a := 16) (b := 16) weightedBlock1888 weightedBlock1904
 
-private theorem combined_32_1920 : checkWeightedBlock 1920 32 = true :=
-  checkWeightedBlock_add (lo := 1920) (a := 16) (b := 16) weightedBlock1920 weightedBlock1936
+private theorem combined_32_1920 : qA 1920 32 = true :=
+  qB (lo := 1920) (a := 16) (b := 16) weightedBlock1920 weightedBlock1936
 
-private theorem combined_32_1952 : checkWeightedBlock 1952 32 = true :=
-  checkWeightedBlock_add (lo := 1952) (a := 16) (b := 16) weightedBlock1952 weightedBlock1968
+private theorem combined_32_1952 : qA 1952 32 = true :=
+  qB (lo := 1952) (a := 16) (b := 16) weightedBlock1952 weightedBlock1968
 
-private theorem combined_32_1984 : checkWeightedBlock 1984 32 = true :=
-  checkWeightedBlock_add (lo := 1984) (a := 16) (b := 16) weightedBlock1984 weightedBlock2000
+private theorem combined_32_1984 : qA 1984 32 = true :=
+  qB (lo := 1984) (a := 16) (b := 16) weightedBlock1984 weightedBlock2000
 
-private theorem combined_32_2016 : checkWeightedBlock 2016 32 = true :=
-  checkWeightedBlock_add (lo := 2016) (a := 16) (b := 16) weightedBlock2016 weightedBlock2032
+private theorem combined_32_2016 : qA 2016 32 = true :=
+  qB (lo := 2016) (a := 16) (b := 16) weightedBlock2016 weightedBlock2032
 
-private theorem combined_32_2048 : checkWeightedBlock 2048 32 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 16) (b := 16) weightedBlock2048 weightedBlock2064
+private theorem combined_32_2048 : qA 2048 32 = true :=
+  qB (lo := 2048) (a := 16) (b := 16) weightedBlock2048 weightedBlock2064
 
-private theorem combined_32_2080 : checkWeightedBlock 2080 32 = true :=
-  checkWeightedBlock_add (lo := 2080) (a := 16) (b := 16) weightedBlock2080 weightedBlock2096
+private theorem combined_32_2080 : qA 2080 32 = true :=
+  qB (lo := 2080) (a := 16) (b := 16) weightedBlock2080 weightedBlock2096
 
-private theorem combined_32_2112 : checkWeightedBlock 2112 32 = true :=
-  checkWeightedBlock_add (lo := 2112) (a := 16) (b := 16) weightedBlock2112 weightedBlock2128
+private theorem combined_32_2112 : qA 2112 32 = true :=
+  qB (lo := 2112) (a := 16) (b := 16) weightedBlock2112 weightedBlock2128
 
-private theorem combined_32_2144 : checkWeightedBlock 2144 32 = true :=
-  checkWeightedBlock_add (lo := 2144) (a := 16) (b := 16) weightedBlock2144 weightedBlock2160
+private theorem combined_32_2144 : qA 2144 32 = true :=
+  qB (lo := 2144) (a := 16) (b := 16) weightedBlock2144 weightedBlock2160
 
-private theorem combined_32_2176 : checkWeightedBlock 2176 32 = true :=
-  checkWeightedBlock_add (lo := 2176) (a := 16) (b := 16) weightedBlock2176 weightedBlock2192
+private theorem combined_32_2176 : qA 2176 32 = true :=
+  qB (lo := 2176) (a := 16) (b := 16) weightedBlock2176 weightedBlock2192
 
-private theorem combined_32_2208 : checkWeightedBlock 2208 32 = true :=
-  checkWeightedBlock_add (lo := 2208) (a := 16) (b := 16) weightedBlock2208 weightedBlock2224
+private theorem combined_32_2208 : qA 2208 32 = true :=
+  qB (lo := 2208) (a := 16) (b := 16) weightedBlock2208 weightedBlock2224
 
-private theorem combined_32_2240 : checkWeightedBlock 2240 32 = true :=
-  checkWeightedBlock_add (lo := 2240) (a := 16) (b := 16) weightedBlock2240 weightedBlock2256
+private theorem combined_32_2240 : qA 2240 32 = true :=
+  qB (lo := 2240) (a := 16) (b := 16) weightedBlock2240 weightedBlock2256
 
-private theorem combined_32_2272 : checkWeightedBlock 2272 32 = true :=
-  checkWeightedBlock_add (lo := 2272) (a := 16) (b := 16) weightedBlock2272 weightedBlock2288
+private theorem combined_32_2272 : qA 2272 32 = true :=
+  qB (lo := 2272) (a := 16) (b := 16) weightedBlock2272 weightedBlock2288
 
-private theorem combined_32_2304 : checkWeightedBlock 2304 32 = true :=
-  checkWeightedBlock_add (lo := 2304) (a := 16) (b := 16) weightedBlock2304 weightedBlock2320
+private theorem combined_32_2304 : qA 2304 32 = true :=
+  qB (lo := 2304) (a := 16) (b := 16) weightedBlock2304 weightedBlock2320
 
-private theorem combined_32_2336 : checkWeightedBlock 2336 32 = true :=
-  checkWeightedBlock_add (lo := 2336) (a := 16) (b := 16) weightedBlock2336 weightedBlock2352
+private theorem combined_32_2336 : qA 2336 32 = true :=
+  qB (lo := 2336) (a := 16) (b := 16) weightedBlock2336 weightedBlock2352
 
-private theorem combined_32_2368 : checkWeightedBlock 2368 32 = true :=
-  checkWeightedBlock_add (lo := 2368) (a := 16) (b := 16) weightedBlock2368 weightedBlock2384
+private theorem combined_32_2368 : qA 2368 32 = true :=
+  qB (lo := 2368) (a := 16) (b := 16) weightedBlock2368 weightedBlock2384
 
-private theorem combined_32_2400 : checkWeightedBlock 2400 32 = true :=
-  checkWeightedBlock_add (lo := 2400) (a := 16) (b := 16) weightedBlock2400 weightedBlock2416
+private theorem combined_32_2400 : qA 2400 32 = true :=
+  qB (lo := 2400) (a := 16) (b := 16) weightedBlock2400 weightedBlock2416
 
-private theorem combined_32_2432 : checkWeightedBlock 2432 32 = true :=
-  checkWeightedBlock_add (lo := 2432) (a := 16) (b := 16) weightedBlock2432 weightedBlock2448
+private theorem combined_32_2432 : qA 2432 32 = true :=
+  qB (lo := 2432) (a := 16) (b := 16) weightedBlock2432 weightedBlock2448
 
-private theorem combined_32_2464 : checkWeightedBlock 2464 32 = true :=
-  checkWeightedBlock_add (lo := 2464) (a := 16) (b := 16) weightedBlock2464 weightedBlock2480
+private theorem combined_32_2464 : qA 2464 32 = true :=
+  qB (lo := 2464) (a := 16) (b := 16) weightedBlock2464 weightedBlock2480
 
-private theorem combined_32_2496 : checkWeightedBlock 2496 32 = true :=
-  checkWeightedBlock_add (lo := 2496) (a := 16) (b := 16) weightedBlock2496 weightedBlock2512
+private theorem combined_32_2496 : qA 2496 32 = true :=
+  qB (lo := 2496) (a := 16) (b := 16) weightedBlock2496 weightedBlock2512
 
-private theorem combined_32_2528 : checkWeightedBlock 2528 32 = true :=
-  checkWeightedBlock_add (lo := 2528) (a := 16) (b := 16) weightedBlock2528 weightedBlock2544
+private theorem combined_32_2528 : qA 2528 32 = true :=
+  qB (lo := 2528) (a := 16) (b := 16) weightedBlock2528 weightedBlock2544
 
-private theorem combined_32_2560 : checkWeightedBlock 2560 32 = true :=
-  checkWeightedBlock_add (lo := 2560) (a := 16) (b := 16) weightedBlock2560 weightedBlock2576
+private theorem combined_32_2560 : qA 2560 32 = true :=
+  qB (lo := 2560) (a := 16) (b := 16) weightedBlock2560 weightedBlock2576
 
-private theorem combined_32_2592 : checkWeightedBlock 2592 32 = true :=
-  checkWeightedBlock_add (lo := 2592) (a := 16) (b := 16) weightedBlock2592 weightedBlock2608
+private theorem combined_32_2592 : qA 2592 32 = true :=
+  qB (lo := 2592) (a := 16) (b := 16) weightedBlock2592 weightedBlock2608
 
-private theorem combined_32_2624 : checkWeightedBlock 2624 32 = true :=
-  checkWeightedBlock_add (lo := 2624) (a := 16) (b := 16) weightedBlock2624 weightedBlock2640
+private theorem combined_32_2624 : qA 2624 32 = true :=
+  qB (lo := 2624) (a := 16) (b := 16) weightedBlock2624 weightedBlock2640
 
-private theorem combined_32_2656 : checkWeightedBlock 2656 32 = true :=
-  checkWeightedBlock_add (lo := 2656) (a := 16) (b := 16) weightedBlock2656 weightedBlock2672
+private theorem combined_32_2656 : qA 2656 32 = true :=
+  qB (lo := 2656) (a := 16) (b := 16) weightedBlock2656 weightedBlock2672
 
-private theorem combined_32_2688 : checkWeightedBlock 2688 32 = true :=
-  checkWeightedBlock_add (lo := 2688) (a := 16) (b := 16) weightedBlock2688 weightedBlock2704
+private theorem combined_32_2688 : qA 2688 32 = true :=
+  qB (lo := 2688) (a := 16) (b := 16) weightedBlock2688 weightedBlock2704
 
-private theorem combined_32_2720 : checkWeightedBlock 2720 32 = true :=
-  checkWeightedBlock_add (lo := 2720) (a := 16) (b := 16) weightedBlock2720 weightedBlock2736
+private theorem combined_32_2720 : qA 2720 32 = true :=
+  qB (lo := 2720) (a := 16) (b := 16) weightedBlock2720 weightedBlock2736
 
-private theorem combined_32_2752 : checkWeightedBlock 2752 32 = true :=
-  checkWeightedBlock_add (lo := 2752) (a := 16) (b := 16) weightedBlock2752 weightedBlock2768
+private theorem combined_32_2752 : qA 2752 32 = true :=
+  qB (lo := 2752) (a := 16) (b := 16) weightedBlock2752 weightedBlock2768
 
-private theorem combined_32_2784 : checkWeightedBlock 2784 32 = true :=
-  checkWeightedBlock_add (lo := 2784) (a := 16) (b := 16) weightedBlock2784 weightedBlock2800
+private theorem combined_32_2784 : qA 2784 32 = true :=
+  qB (lo := 2784) (a := 16) (b := 16) weightedBlock2784 weightedBlock2800
 
-private theorem combined_32_2816 : checkWeightedBlock 2816 32 = true :=
-  checkWeightedBlock_add (lo := 2816) (a := 16) (b := 16) weightedBlock2816 weightedBlock2832
+private theorem combined_32_2816 : qA 2816 32 = true :=
+  qB (lo := 2816) (a := 16) (b := 16) weightedBlock2816 weightedBlock2832
 
-private theorem combined_32_2848 : checkWeightedBlock 2848 32 = true :=
-  checkWeightedBlock_add (lo := 2848) (a := 16) (b := 16) weightedBlock2848 weightedBlock2864
+private theorem combined_32_2848 : qA 2848 32 = true :=
+  qB (lo := 2848) (a := 16) (b := 16) weightedBlock2848 weightedBlock2864
 
-private theorem combined_32_2880 : checkWeightedBlock 2880 32 = true :=
-  checkWeightedBlock_add (lo := 2880) (a := 16) (b := 16) weightedBlock2880 weightedBlock2896
+private theorem combined_32_2880 : qA 2880 32 = true :=
+  qB (lo := 2880) (a := 16) (b := 16) weightedBlock2880 weightedBlock2896
 
-private theorem combined_32_2912 : checkWeightedBlock 2912 32 = true :=
-  checkWeightedBlock_add (lo := 2912) (a := 16) (b := 16) weightedBlock2912 weightedBlock2928
+private theorem combined_32_2912 : qA 2912 32 = true :=
+  qB (lo := 2912) (a := 16) (b := 16) weightedBlock2912 weightedBlock2928
 
-private theorem combined_32_2944 : checkWeightedBlock 2944 32 = true :=
-  checkWeightedBlock_add (lo := 2944) (a := 16) (b := 16) weightedBlock2944 weightedBlock2960
+private theorem combined_32_2944 : qA 2944 32 = true :=
+  qB (lo := 2944) (a := 16) (b := 16) weightedBlock2944 weightedBlock2960
 
-private theorem combined_32_2976 : checkWeightedBlock 2976 32 = true :=
-  checkWeightedBlock_add (lo := 2976) (a := 16) (b := 16) weightedBlock2976 weightedBlock2992
+private theorem combined_32_2976 : qA 2976 32 = true :=
+  qB (lo := 2976) (a := 16) (b := 16) weightedBlock2976 weightedBlock2992
 
-private theorem combined_32_3008 : checkWeightedBlock 3008 32 = true :=
-  checkWeightedBlock_add (lo := 3008) (a := 16) (b := 16) weightedBlock3008 weightedBlock3024
+private theorem combined_32_3008 : qA 3008 32 = true :=
+  qB (lo := 3008) (a := 16) (b := 16) weightedBlock3008 weightedBlock3024
 
-private theorem combined_32_3040 : checkWeightedBlock 3040 32 = true :=
-  checkWeightedBlock_add (lo := 3040) (a := 16) (b := 16) weightedBlock3040 weightedBlock3056
+private theorem combined_32_3040 : qA 3040 32 = true :=
+  qB (lo := 3040) (a := 16) (b := 16) weightedBlock3040 weightedBlock3056
 
-private theorem combined_32_3072 : checkWeightedBlock 3072 32 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 16) (b := 16) weightedBlock3072 weightedBlock3088
+private theorem combined_32_3072 : qA 3072 32 = true :=
+  qB (lo := 3072) (a := 16) (b := 16) weightedBlock3072 weightedBlock3088
 
-private theorem combined_32_3104 : checkWeightedBlock 3104 32 = true :=
-  checkWeightedBlock_add (lo := 3104) (a := 16) (b := 16) weightedBlock3104 weightedBlock3120
+private theorem combined_32_3104 : qA 3104 32 = true :=
+  qB (lo := 3104) (a := 16) (b := 16) weightedBlock3104 weightedBlock3120
 
-private theorem combined_32_3136 : checkWeightedBlock 3136 32 = true :=
-  checkWeightedBlock_add (lo := 3136) (a := 16) (b := 16) weightedBlock3136 weightedBlock3152
+private theorem combined_32_3136 : qA 3136 32 = true :=
+  qB (lo := 3136) (a := 16) (b := 16) weightedBlock3136 weightedBlock3152
 
-private theorem combined_32_3168 : checkWeightedBlock 3168 32 = true :=
-  checkWeightedBlock_add (lo := 3168) (a := 16) (b := 16) weightedBlock3168 weightedBlock3184
+private theorem combined_32_3168 : qA 3168 32 = true :=
+  qB (lo := 3168) (a := 16) (b := 16) weightedBlock3168 weightedBlock3184
 
-private theorem combined_32_3200 : checkWeightedBlock 3200 32 = true :=
-  checkWeightedBlock_add (lo := 3200) (a := 16) (b := 16) weightedBlock3200 weightedBlock3216
+private theorem combined_32_3200 : qA 3200 32 = true :=
+  qB (lo := 3200) (a := 16) (b := 16) weightedBlock3200 weightedBlock3216
 
-private theorem combined_32_3232 : checkWeightedBlock 3232 32 = true :=
-  checkWeightedBlock_add (lo := 3232) (a := 16) (b := 16) weightedBlock3232 weightedBlock3248
+private theorem combined_32_3232 : qA 3232 32 = true :=
+  qB (lo := 3232) (a := 16) (b := 16) weightedBlock3232 weightedBlock3248
 
-private theorem combined_32_3264 : checkWeightedBlock 3264 32 = true :=
-  checkWeightedBlock_add (lo := 3264) (a := 16) (b := 16) weightedBlock3264 weightedBlock3280
+private theorem combined_32_3264 : qA 3264 32 = true :=
+  qB (lo := 3264) (a := 16) (b := 16) weightedBlock3264 weightedBlock3280
 
-private theorem combined_32_3296 : checkWeightedBlock 3296 32 = true :=
-  checkWeightedBlock_add (lo := 3296) (a := 16) (b := 16) weightedBlock3296 weightedBlock3312
+private theorem combined_32_3296 : qA 3296 32 = true :=
+  qB (lo := 3296) (a := 16) (b := 16) weightedBlock3296 weightedBlock3312
 
-private theorem combined_32_3328 : checkWeightedBlock 3328 32 = true :=
-  checkWeightedBlock_add (lo := 3328) (a := 16) (b := 16) weightedBlock3328 weightedBlock3344
+private theorem combined_32_3328 : qA 3328 32 = true :=
+  qB (lo := 3328) (a := 16) (b := 16) weightedBlock3328 weightedBlock3344
 
-private theorem combined_32_3360 : checkWeightedBlock 3360 32 = true :=
-  checkWeightedBlock_add (lo := 3360) (a := 16) (b := 16) weightedBlock3360 weightedBlock3376
+private theorem combined_32_3360 : qA 3360 32 = true :=
+  qB (lo := 3360) (a := 16) (b := 16) weightedBlock3360 weightedBlock3376
 
-private theorem combined_32_3392 : checkWeightedBlock 3392 32 = true :=
-  checkWeightedBlock_add (lo := 3392) (a := 16) (b := 16) weightedBlock3392 weightedBlock3408
+private theorem combined_32_3392 : qA 3392 32 = true :=
+  qB (lo := 3392) (a := 16) (b := 16) weightedBlock3392 weightedBlock3408
 
-private theorem combined_32_3424 : checkWeightedBlock 3424 32 = true :=
-  checkWeightedBlock_add (lo := 3424) (a := 16) (b := 16) weightedBlock3424 weightedBlock3440
+private theorem combined_32_3424 : qA 3424 32 = true :=
+  qB (lo := 3424) (a := 16) (b := 16) weightedBlock3424 weightedBlock3440
 
-private theorem combined_32_3456 : checkWeightedBlock 3456 32 = true :=
-  checkWeightedBlock_add (lo := 3456) (a := 16) (b := 16) weightedBlock3456 weightedBlock3472
+private theorem combined_32_3456 : qA 3456 32 = true :=
+  qB (lo := 3456) (a := 16) (b := 16) weightedBlock3456 weightedBlock3472
 
-private theorem combined_32_3488 : checkWeightedBlock 3488 32 = true :=
-  checkWeightedBlock_add (lo := 3488) (a := 16) (b := 16) weightedBlock3488 weightedBlock3504
+private theorem combined_32_3488 : qA 3488 32 = true :=
+  qB (lo := 3488) (a := 16) (b := 16) weightedBlock3488 weightedBlock3504
 
-private theorem combined_32_3520 : checkWeightedBlock 3520 32 = true :=
-  checkWeightedBlock_add (lo := 3520) (a := 16) (b := 16) weightedBlock3520 weightedBlock3536
+private theorem combined_32_3520 : qA 3520 32 = true :=
+  qB (lo := 3520) (a := 16) (b := 16) weightedBlock3520 weightedBlock3536
 
-private theorem combined_32_3552 : checkWeightedBlock 3552 32 = true :=
-  checkWeightedBlock_add (lo := 3552) (a := 16) (b := 16) weightedBlock3552 weightedBlock3568
+private theorem combined_32_3552 : qA 3552 32 = true :=
+  qB (lo := 3552) (a := 16) (b := 16) weightedBlock3552 weightedBlock3568
 
-private theorem combined_32_3584 : checkWeightedBlock 3584 32 = true :=
-  checkWeightedBlock_add (lo := 3584) (a := 16) (b := 16) weightedBlock3584 weightedBlock3600
+private theorem combined_32_3584 : qA 3584 32 = true :=
+  qB (lo := 3584) (a := 16) (b := 16) weightedBlock3584 weightedBlock3600
 
-private theorem combined_32_3616 : checkWeightedBlock 3616 32 = true :=
-  checkWeightedBlock_add (lo := 3616) (a := 16) (b := 16) weightedBlock3616 weightedBlock3632
+private theorem combined_32_3616 : qA 3616 32 = true :=
+  qB (lo := 3616) (a := 16) (b := 16) weightedBlock3616 weightedBlock3632
 
-private theorem combined_32_3648 : checkWeightedBlock 3648 32 = true :=
-  checkWeightedBlock_add (lo := 3648) (a := 16) (b := 16) weightedBlock3648 weightedBlock3664
+private theorem combined_32_3648 : qA 3648 32 = true :=
+  qB (lo := 3648) (a := 16) (b := 16) weightedBlock3648 weightedBlock3664
 
-private theorem combined_32_3680 : checkWeightedBlock 3680 32 = true :=
-  checkWeightedBlock_add (lo := 3680) (a := 16) (b := 16) weightedBlock3680 weightedBlock3696
+private theorem combined_32_3680 : qA 3680 32 = true :=
+  qB (lo := 3680) (a := 16) (b := 16) weightedBlock3680 weightedBlock3696
 
-private theorem combined_32_3712 : checkWeightedBlock 3712 32 = true :=
-  checkWeightedBlock_add (lo := 3712) (a := 16) (b := 16) weightedBlock3712 weightedBlock3728
+private theorem combined_32_3712 : qA 3712 32 = true :=
+  qB (lo := 3712) (a := 16) (b := 16) weightedBlock3712 weightedBlock3728
 
-private theorem combined_32_3744 : checkWeightedBlock 3744 32 = true :=
-  checkWeightedBlock_add (lo := 3744) (a := 16) (b := 16) weightedBlock3744 weightedBlock3760
+private theorem combined_32_3744 : qA 3744 32 = true :=
+  qB (lo := 3744) (a := 16) (b := 16) weightedBlock3744 weightedBlock3760
 
-private theorem combined_32_3776 : checkWeightedBlock 3776 32 = true :=
-  checkWeightedBlock_add (lo := 3776) (a := 16) (b := 16) weightedBlock3776 weightedBlock3792
+private theorem combined_32_3776 : qA 3776 32 = true :=
+  qB (lo := 3776) (a := 16) (b := 16) weightedBlock3776 weightedBlock3792
 
-private theorem combined_32_3808 : checkWeightedBlock 3808 32 = true :=
-  checkWeightedBlock_add (lo := 3808) (a := 16) (b := 16) weightedBlock3808 weightedBlock3824
+private theorem combined_32_3808 : qA 3808 32 = true :=
+  qB (lo := 3808) (a := 16) (b := 16) weightedBlock3808 weightedBlock3824
 
-private theorem combined_32_3840 : checkWeightedBlock 3840 32 = true :=
-  checkWeightedBlock_add (lo := 3840) (a := 16) (b := 16) weightedBlock3840 weightedBlock3856
+private theorem combined_32_3840 : qA 3840 32 = true :=
+  qB (lo := 3840) (a := 16) (b := 16) weightedBlock3840 weightedBlock3856
 
-private theorem combined_32_3872 : checkWeightedBlock 3872 32 = true :=
-  checkWeightedBlock_add (lo := 3872) (a := 16) (b := 16) weightedBlock3872 weightedBlock3888
+private theorem combined_32_3872 : qA 3872 32 = true :=
+  qB (lo := 3872) (a := 16) (b := 16) weightedBlock3872 weightedBlock3888
 
-private theorem combined_32_3904 : checkWeightedBlock 3904 32 = true :=
-  checkWeightedBlock_add (lo := 3904) (a := 16) (b := 16) weightedBlock3904 weightedBlock3920
+private theorem combined_32_3904 : qA 3904 32 = true :=
+  qB (lo := 3904) (a := 16) (b := 16) weightedBlock3904 weightedBlock3920
 
-private theorem combined_32_3936 : checkWeightedBlock 3936 32 = true :=
-  checkWeightedBlock_add (lo := 3936) (a := 16) (b := 16) weightedBlock3936 weightedBlock3952
+private theorem combined_32_3936 : qA 3936 32 = true :=
+  qB (lo := 3936) (a := 16) (b := 16) weightedBlock3936 weightedBlock3952
 
-private theorem combined_32_3968 : checkWeightedBlock 3968 32 = true :=
-  checkWeightedBlock_add (lo := 3968) (a := 16) (b := 16) weightedBlock3968 weightedBlock3984
+private theorem combined_32_3968 : qA 3968 32 = true :=
+  qB (lo := 3968) (a := 16) (b := 16) weightedBlock3968 weightedBlock3984
 
-private theorem combined_32_4000 : checkWeightedBlock 4000 32 = true :=
-  checkWeightedBlock_add (lo := 4000) (a := 16) (b := 16) weightedBlock4000 weightedBlock4016
+private theorem combined_32_4000 : qA 4000 32 = true :=
+  qB (lo := 4000) (a := 16) (b := 16) weightedBlock4000 weightedBlock4016
 
-private theorem combined_32_4032 : checkWeightedBlock 4032 32 = true :=
-  checkWeightedBlock_add (lo := 4032) (a := 16) (b := 16) weightedBlock4032 weightedBlock4048
+private theorem combined_32_4032 : qA 4032 32 = true :=
+  qB (lo := 4032) (a := 16) (b := 16) weightedBlock4032 weightedBlock4048
 
-private theorem combined_32_4064 : checkWeightedBlock 4064 32 = true :=
-  checkWeightedBlock_add (lo := 4064) (a := 16) (b := 16) weightedBlock4064 weightedBlock4080
+private theorem combined_32_4064 : qA 4064 32 = true :=
+  qB (lo := 4064) (a := 16) (b := 16) weightedBlock4064 weightedBlock4080
 
-private theorem combined_64_0 : checkWeightedBlock 0 64 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 32) (b := 32) combined_32_0 combined_32_32
+private theorem combined_64_0 : qA 0 64 = true :=
+  qB (lo := 0) (a := 32) (b := 32) combined_32_0 combined_32_32
 
-private theorem combined_64_64 : checkWeightedBlock 64 64 = true :=
-  checkWeightedBlock_add (lo := 64) (a := 32) (b := 32) combined_32_64 combined_32_96
+private theorem combined_64_64 : qA 64 64 = true :=
+  qB (lo := 64) (a := 32) (b := 32) combined_32_64 combined_32_96
 
-private theorem combined_64_128 : checkWeightedBlock 128 64 = true :=
-  checkWeightedBlock_add (lo := 128) (a := 32) (b := 32) combined_32_128 combined_32_160
+private theorem combined_64_128 : qA 128 64 = true :=
+  qB (lo := 128) (a := 32) (b := 32) combined_32_128 combined_32_160
 
-private theorem combined_64_192 : checkWeightedBlock 192 64 = true :=
-  checkWeightedBlock_add (lo := 192) (a := 32) (b := 32) combined_32_192 combined_32_224
+private theorem combined_64_192 : qA 192 64 = true :=
+  qB (lo := 192) (a := 32) (b := 32) combined_32_192 combined_32_224
 
-private theorem combined_64_256 : checkWeightedBlock 256 64 = true :=
-  checkWeightedBlock_add (lo := 256) (a := 32) (b := 32) combined_32_256 combined_32_288
+private theorem combined_64_256 : qA 256 64 = true :=
+  qB (lo := 256) (a := 32) (b := 32) combined_32_256 combined_32_288
 
-private theorem combined_64_320 : checkWeightedBlock 320 64 = true :=
-  checkWeightedBlock_add (lo := 320) (a := 32) (b := 32) combined_32_320 combined_32_352
+private theorem combined_64_320 : qA 320 64 = true :=
+  qB (lo := 320) (a := 32) (b := 32) combined_32_320 combined_32_352
 
-private theorem combined_64_384 : checkWeightedBlock 384 64 = true :=
-  checkWeightedBlock_add (lo := 384) (a := 32) (b := 32) combined_32_384 combined_32_416
+private theorem combined_64_384 : qA 384 64 = true :=
+  qB (lo := 384) (a := 32) (b := 32) combined_32_384 combined_32_416
 
-private theorem combined_64_448 : checkWeightedBlock 448 64 = true :=
-  checkWeightedBlock_add (lo := 448) (a := 32) (b := 32) combined_32_448 combined_32_480
+private theorem combined_64_448 : qA 448 64 = true :=
+  qB (lo := 448) (a := 32) (b := 32) combined_32_448 combined_32_480
 
-private theorem combined_64_512 : checkWeightedBlock 512 64 = true :=
-  checkWeightedBlock_add (lo := 512) (a := 32) (b := 32) combined_32_512 combined_32_544
+private theorem combined_64_512 : qA 512 64 = true :=
+  qB (lo := 512) (a := 32) (b := 32) combined_32_512 combined_32_544
 
-private theorem combined_64_576 : checkWeightedBlock 576 64 = true :=
-  checkWeightedBlock_add (lo := 576) (a := 32) (b := 32) combined_32_576 combined_32_608
+private theorem combined_64_576 : qA 576 64 = true :=
+  qB (lo := 576) (a := 32) (b := 32) combined_32_576 combined_32_608
 
-private theorem combined_64_640 : checkWeightedBlock 640 64 = true :=
-  checkWeightedBlock_add (lo := 640) (a := 32) (b := 32) combined_32_640 combined_32_672
+private theorem combined_64_640 : qA 640 64 = true :=
+  qB (lo := 640) (a := 32) (b := 32) combined_32_640 combined_32_672
 
-private theorem combined_64_704 : checkWeightedBlock 704 64 = true :=
-  checkWeightedBlock_add (lo := 704) (a := 32) (b := 32) combined_32_704 combined_32_736
+private theorem combined_64_704 : qA 704 64 = true :=
+  qB (lo := 704) (a := 32) (b := 32) combined_32_704 combined_32_736
 
-private theorem combined_64_768 : checkWeightedBlock 768 64 = true :=
-  checkWeightedBlock_add (lo := 768) (a := 32) (b := 32) combined_32_768 combined_32_800
+private theorem combined_64_768 : qA 768 64 = true :=
+  qB (lo := 768) (a := 32) (b := 32) combined_32_768 combined_32_800
 
-private theorem combined_64_832 : checkWeightedBlock 832 64 = true :=
-  checkWeightedBlock_add (lo := 832) (a := 32) (b := 32) combined_32_832 combined_32_864
+private theorem combined_64_832 : qA 832 64 = true :=
+  qB (lo := 832) (a := 32) (b := 32) combined_32_832 combined_32_864
 
-private theorem combined_64_896 : checkWeightedBlock 896 64 = true :=
-  checkWeightedBlock_add (lo := 896) (a := 32) (b := 32) combined_32_896 combined_32_928
+private theorem combined_64_896 : qA 896 64 = true :=
+  qB (lo := 896) (a := 32) (b := 32) combined_32_896 combined_32_928
 
-private theorem combined_64_960 : checkWeightedBlock 960 64 = true :=
-  checkWeightedBlock_add (lo := 960) (a := 32) (b := 32) combined_32_960 combined_32_992
+private theorem combined_64_960 : qA 960 64 = true :=
+  qB (lo := 960) (a := 32) (b := 32) combined_32_960 combined_32_992
 
-private theorem combined_64_1024 : checkWeightedBlock 1024 64 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 32) (b := 32) combined_32_1024 combined_32_1056
+private theorem combined_64_1024 : qA 1024 64 = true :=
+  qB (lo := 1024) (a := 32) (b := 32) combined_32_1024 combined_32_1056
 
-private theorem combined_64_1088 : checkWeightedBlock 1088 64 = true :=
-  checkWeightedBlock_add (lo := 1088) (a := 32) (b := 32) combined_32_1088 combined_32_1120
+private theorem combined_64_1088 : qA 1088 64 = true :=
+  qB (lo := 1088) (a := 32) (b := 32) combined_32_1088 combined_32_1120
 
-private theorem combined_64_1152 : checkWeightedBlock 1152 64 = true :=
-  checkWeightedBlock_add (lo := 1152) (a := 32) (b := 32) combined_32_1152 combined_32_1184
+private theorem combined_64_1152 : qA 1152 64 = true :=
+  qB (lo := 1152) (a := 32) (b := 32) combined_32_1152 combined_32_1184
 
-private theorem combined_64_1216 : checkWeightedBlock 1216 64 = true :=
-  checkWeightedBlock_add (lo := 1216) (a := 32) (b := 32) combined_32_1216 combined_32_1248
+private theorem combined_64_1216 : qA 1216 64 = true :=
+  qB (lo := 1216) (a := 32) (b := 32) combined_32_1216 combined_32_1248
 
-private theorem combined_64_1280 : checkWeightedBlock 1280 64 = true :=
-  checkWeightedBlock_add (lo := 1280) (a := 32) (b := 32) combined_32_1280 combined_32_1312
+private theorem combined_64_1280 : qA 1280 64 = true :=
+  qB (lo := 1280) (a := 32) (b := 32) combined_32_1280 combined_32_1312
 
-private theorem combined_64_1344 : checkWeightedBlock 1344 64 = true :=
-  checkWeightedBlock_add (lo := 1344) (a := 32) (b := 32) combined_32_1344 combined_32_1376
+private theorem combined_64_1344 : qA 1344 64 = true :=
+  qB (lo := 1344) (a := 32) (b := 32) combined_32_1344 combined_32_1376
 
-private theorem combined_64_1408 : checkWeightedBlock 1408 64 = true :=
-  checkWeightedBlock_add (lo := 1408) (a := 32) (b := 32) combined_32_1408 combined_32_1440
+private theorem combined_64_1408 : qA 1408 64 = true :=
+  qB (lo := 1408) (a := 32) (b := 32) combined_32_1408 combined_32_1440
 
-private theorem combined_64_1472 : checkWeightedBlock 1472 64 = true :=
-  checkWeightedBlock_add (lo := 1472) (a := 32) (b := 32) combined_32_1472 combined_32_1504
+private theorem combined_64_1472 : qA 1472 64 = true :=
+  qB (lo := 1472) (a := 32) (b := 32) combined_32_1472 combined_32_1504
 
-private theorem combined_64_1536 : checkWeightedBlock 1536 64 = true :=
-  checkWeightedBlock_add (lo := 1536) (a := 32) (b := 32) combined_32_1536 combined_32_1568
+private theorem combined_64_1536 : qA 1536 64 = true :=
+  qB (lo := 1536) (a := 32) (b := 32) combined_32_1536 combined_32_1568
 
-private theorem combined_64_1600 : checkWeightedBlock 1600 64 = true :=
-  checkWeightedBlock_add (lo := 1600) (a := 32) (b := 32) combined_32_1600 combined_32_1632
+private theorem combined_64_1600 : qA 1600 64 = true :=
+  qB (lo := 1600) (a := 32) (b := 32) combined_32_1600 combined_32_1632
 
-private theorem combined_64_1664 : checkWeightedBlock 1664 64 = true :=
-  checkWeightedBlock_add (lo := 1664) (a := 32) (b := 32) combined_32_1664 combined_32_1696
+private theorem combined_64_1664 : qA 1664 64 = true :=
+  qB (lo := 1664) (a := 32) (b := 32) combined_32_1664 combined_32_1696
 
-private theorem combined_64_1728 : checkWeightedBlock 1728 64 = true :=
-  checkWeightedBlock_add (lo := 1728) (a := 32) (b := 32) combined_32_1728 combined_32_1760
+private theorem combined_64_1728 : qA 1728 64 = true :=
+  qB (lo := 1728) (a := 32) (b := 32) combined_32_1728 combined_32_1760
 
-private theorem combined_64_1792 : checkWeightedBlock 1792 64 = true :=
-  checkWeightedBlock_add (lo := 1792) (a := 32) (b := 32) combined_32_1792 combined_32_1824
+private theorem combined_64_1792 : qA 1792 64 = true :=
+  qB (lo := 1792) (a := 32) (b := 32) combined_32_1792 combined_32_1824
 
-private theorem combined_64_1856 : checkWeightedBlock 1856 64 = true :=
-  checkWeightedBlock_add (lo := 1856) (a := 32) (b := 32) combined_32_1856 combined_32_1888
+private theorem combined_64_1856 : qA 1856 64 = true :=
+  qB (lo := 1856) (a := 32) (b := 32) combined_32_1856 combined_32_1888
 
-private theorem combined_64_1920 : checkWeightedBlock 1920 64 = true :=
-  checkWeightedBlock_add (lo := 1920) (a := 32) (b := 32) combined_32_1920 combined_32_1952
+private theorem combined_64_1920 : qA 1920 64 = true :=
+  qB (lo := 1920) (a := 32) (b := 32) combined_32_1920 combined_32_1952
 
-private theorem combined_64_1984 : checkWeightedBlock 1984 64 = true :=
-  checkWeightedBlock_add (lo := 1984) (a := 32) (b := 32) combined_32_1984 combined_32_2016
+private theorem combined_64_1984 : qA 1984 64 = true :=
+  qB (lo := 1984) (a := 32) (b := 32) combined_32_1984 combined_32_2016
 
-private theorem combined_64_2048 : checkWeightedBlock 2048 64 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 32) (b := 32) combined_32_2048 combined_32_2080
+private theorem combined_64_2048 : qA 2048 64 = true :=
+  qB (lo := 2048) (a := 32) (b := 32) combined_32_2048 combined_32_2080
 
-private theorem combined_64_2112 : checkWeightedBlock 2112 64 = true :=
-  checkWeightedBlock_add (lo := 2112) (a := 32) (b := 32) combined_32_2112 combined_32_2144
+private theorem combined_64_2112 : qA 2112 64 = true :=
+  qB (lo := 2112) (a := 32) (b := 32) combined_32_2112 combined_32_2144
 
-private theorem combined_64_2176 : checkWeightedBlock 2176 64 = true :=
-  checkWeightedBlock_add (lo := 2176) (a := 32) (b := 32) combined_32_2176 combined_32_2208
+private theorem combined_64_2176 : qA 2176 64 = true :=
+  qB (lo := 2176) (a := 32) (b := 32) combined_32_2176 combined_32_2208
 
-private theorem combined_64_2240 : checkWeightedBlock 2240 64 = true :=
-  checkWeightedBlock_add (lo := 2240) (a := 32) (b := 32) combined_32_2240 combined_32_2272
+private theorem combined_64_2240 : qA 2240 64 = true :=
+  qB (lo := 2240) (a := 32) (b := 32) combined_32_2240 combined_32_2272
 
-private theorem combined_64_2304 : checkWeightedBlock 2304 64 = true :=
-  checkWeightedBlock_add (lo := 2304) (a := 32) (b := 32) combined_32_2304 combined_32_2336
+private theorem combined_64_2304 : qA 2304 64 = true :=
+  qB (lo := 2304) (a := 32) (b := 32) combined_32_2304 combined_32_2336
 
-private theorem combined_64_2368 : checkWeightedBlock 2368 64 = true :=
-  checkWeightedBlock_add (lo := 2368) (a := 32) (b := 32) combined_32_2368 combined_32_2400
+private theorem combined_64_2368 : qA 2368 64 = true :=
+  qB (lo := 2368) (a := 32) (b := 32) combined_32_2368 combined_32_2400
 
-private theorem combined_64_2432 : checkWeightedBlock 2432 64 = true :=
-  checkWeightedBlock_add (lo := 2432) (a := 32) (b := 32) combined_32_2432 combined_32_2464
+private theorem combined_64_2432 : qA 2432 64 = true :=
+  qB (lo := 2432) (a := 32) (b := 32) combined_32_2432 combined_32_2464
 
-private theorem combined_64_2496 : checkWeightedBlock 2496 64 = true :=
-  checkWeightedBlock_add (lo := 2496) (a := 32) (b := 32) combined_32_2496 combined_32_2528
+private theorem combined_64_2496 : qA 2496 64 = true :=
+  qB (lo := 2496) (a := 32) (b := 32) combined_32_2496 combined_32_2528
 
-private theorem combined_64_2560 : checkWeightedBlock 2560 64 = true :=
-  checkWeightedBlock_add (lo := 2560) (a := 32) (b := 32) combined_32_2560 combined_32_2592
+private theorem combined_64_2560 : qA 2560 64 = true :=
+  qB (lo := 2560) (a := 32) (b := 32) combined_32_2560 combined_32_2592
 
-private theorem combined_64_2624 : checkWeightedBlock 2624 64 = true :=
-  checkWeightedBlock_add (lo := 2624) (a := 32) (b := 32) combined_32_2624 combined_32_2656
+private theorem combined_64_2624 : qA 2624 64 = true :=
+  qB (lo := 2624) (a := 32) (b := 32) combined_32_2624 combined_32_2656
 
-private theorem combined_64_2688 : checkWeightedBlock 2688 64 = true :=
-  checkWeightedBlock_add (lo := 2688) (a := 32) (b := 32) combined_32_2688 combined_32_2720
+private theorem combined_64_2688 : qA 2688 64 = true :=
+  qB (lo := 2688) (a := 32) (b := 32) combined_32_2688 combined_32_2720
 
-private theorem combined_64_2752 : checkWeightedBlock 2752 64 = true :=
-  checkWeightedBlock_add (lo := 2752) (a := 32) (b := 32) combined_32_2752 combined_32_2784
+private theorem combined_64_2752 : qA 2752 64 = true :=
+  qB (lo := 2752) (a := 32) (b := 32) combined_32_2752 combined_32_2784
 
-private theorem combined_64_2816 : checkWeightedBlock 2816 64 = true :=
-  checkWeightedBlock_add (lo := 2816) (a := 32) (b := 32) combined_32_2816 combined_32_2848
+private theorem combined_64_2816 : qA 2816 64 = true :=
+  qB (lo := 2816) (a := 32) (b := 32) combined_32_2816 combined_32_2848
 
-private theorem combined_64_2880 : checkWeightedBlock 2880 64 = true :=
-  checkWeightedBlock_add (lo := 2880) (a := 32) (b := 32) combined_32_2880 combined_32_2912
+private theorem combined_64_2880 : qA 2880 64 = true :=
+  qB (lo := 2880) (a := 32) (b := 32) combined_32_2880 combined_32_2912
 
-private theorem combined_64_2944 : checkWeightedBlock 2944 64 = true :=
-  checkWeightedBlock_add (lo := 2944) (a := 32) (b := 32) combined_32_2944 combined_32_2976
+private theorem combined_64_2944 : qA 2944 64 = true :=
+  qB (lo := 2944) (a := 32) (b := 32) combined_32_2944 combined_32_2976
 
-private theorem combined_64_3008 : checkWeightedBlock 3008 64 = true :=
-  checkWeightedBlock_add (lo := 3008) (a := 32) (b := 32) combined_32_3008 combined_32_3040
+private theorem combined_64_3008 : qA 3008 64 = true :=
+  qB (lo := 3008) (a := 32) (b := 32) combined_32_3008 combined_32_3040
 
-private theorem combined_64_3072 : checkWeightedBlock 3072 64 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 32) (b := 32) combined_32_3072 combined_32_3104
+private theorem combined_64_3072 : qA 3072 64 = true :=
+  qB (lo := 3072) (a := 32) (b := 32) combined_32_3072 combined_32_3104
 
-private theorem combined_64_3136 : checkWeightedBlock 3136 64 = true :=
-  checkWeightedBlock_add (lo := 3136) (a := 32) (b := 32) combined_32_3136 combined_32_3168
+private theorem combined_64_3136 : qA 3136 64 = true :=
+  qB (lo := 3136) (a := 32) (b := 32) combined_32_3136 combined_32_3168
 
-private theorem combined_64_3200 : checkWeightedBlock 3200 64 = true :=
-  checkWeightedBlock_add (lo := 3200) (a := 32) (b := 32) combined_32_3200 combined_32_3232
+private theorem combined_64_3200 : qA 3200 64 = true :=
+  qB (lo := 3200) (a := 32) (b := 32) combined_32_3200 combined_32_3232
 
-private theorem combined_64_3264 : checkWeightedBlock 3264 64 = true :=
-  checkWeightedBlock_add (lo := 3264) (a := 32) (b := 32) combined_32_3264 combined_32_3296
+private theorem combined_64_3264 : qA 3264 64 = true :=
+  qB (lo := 3264) (a := 32) (b := 32) combined_32_3264 combined_32_3296
 
-private theorem combined_64_3328 : checkWeightedBlock 3328 64 = true :=
-  checkWeightedBlock_add (lo := 3328) (a := 32) (b := 32) combined_32_3328 combined_32_3360
+private theorem combined_64_3328 : qA 3328 64 = true :=
+  qB (lo := 3328) (a := 32) (b := 32) combined_32_3328 combined_32_3360
 
-private theorem combined_64_3392 : checkWeightedBlock 3392 64 = true :=
-  checkWeightedBlock_add (lo := 3392) (a := 32) (b := 32) combined_32_3392 combined_32_3424
+private theorem combined_64_3392 : qA 3392 64 = true :=
+  qB (lo := 3392) (a := 32) (b := 32) combined_32_3392 combined_32_3424
 
-private theorem combined_64_3456 : checkWeightedBlock 3456 64 = true :=
-  checkWeightedBlock_add (lo := 3456) (a := 32) (b := 32) combined_32_3456 combined_32_3488
+private theorem combined_64_3456 : qA 3456 64 = true :=
+  qB (lo := 3456) (a := 32) (b := 32) combined_32_3456 combined_32_3488
 
-private theorem combined_64_3520 : checkWeightedBlock 3520 64 = true :=
-  checkWeightedBlock_add (lo := 3520) (a := 32) (b := 32) combined_32_3520 combined_32_3552
+private theorem combined_64_3520 : qA 3520 64 = true :=
+  qB (lo := 3520) (a := 32) (b := 32) combined_32_3520 combined_32_3552
 
-private theorem combined_64_3584 : checkWeightedBlock 3584 64 = true :=
-  checkWeightedBlock_add (lo := 3584) (a := 32) (b := 32) combined_32_3584 combined_32_3616
+private theorem combined_64_3584 : qA 3584 64 = true :=
+  qB (lo := 3584) (a := 32) (b := 32) combined_32_3584 combined_32_3616
 
-private theorem combined_64_3648 : checkWeightedBlock 3648 64 = true :=
-  checkWeightedBlock_add (lo := 3648) (a := 32) (b := 32) combined_32_3648 combined_32_3680
+private theorem combined_64_3648 : qA 3648 64 = true :=
+  qB (lo := 3648) (a := 32) (b := 32) combined_32_3648 combined_32_3680
 
-private theorem combined_64_3712 : checkWeightedBlock 3712 64 = true :=
-  checkWeightedBlock_add (lo := 3712) (a := 32) (b := 32) combined_32_3712 combined_32_3744
+private theorem combined_64_3712 : qA 3712 64 = true :=
+  qB (lo := 3712) (a := 32) (b := 32) combined_32_3712 combined_32_3744
 
-private theorem combined_64_3776 : checkWeightedBlock 3776 64 = true :=
-  checkWeightedBlock_add (lo := 3776) (a := 32) (b := 32) combined_32_3776 combined_32_3808
+private theorem combined_64_3776 : qA 3776 64 = true :=
+  qB (lo := 3776) (a := 32) (b := 32) combined_32_3776 combined_32_3808
 
-private theorem combined_64_3840 : checkWeightedBlock 3840 64 = true :=
-  checkWeightedBlock_add (lo := 3840) (a := 32) (b := 32) combined_32_3840 combined_32_3872
+private theorem combined_64_3840 : qA 3840 64 = true :=
+  qB (lo := 3840) (a := 32) (b := 32) combined_32_3840 combined_32_3872
 
-private theorem combined_64_3904 : checkWeightedBlock 3904 64 = true :=
-  checkWeightedBlock_add (lo := 3904) (a := 32) (b := 32) combined_32_3904 combined_32_3936
+private theorem combined_64_3904 : qA 3904 64 = true :=
+  qB (lo := 3904) (a := 32) (b := 32) combined_32_3904 combined_32_3936
 
-private theorem combined_64_3968 : checkWeightedBlock 3968 64 = true :=
-  checkWeightedBlock_add (lo := 3968) (a := 32) (b := 32) combined_32_3968 combined_32_4000
+private theorem combined_64_3968 : qA 3968 64 = true :=
+  qB (lo := 3968) (a := 32) (b := 32) combined_32_3968 combined_32_4000
 
-private theorem combined_64_4032 : checkWeightedBlock 4032 64 = true :=
-  checkWeightedBlock_add (lo := 4032) (a := 32) (b := 32) combined_32_4032 combined_32_4064
+private theorem combined_64_4032 : qA 4032 64 = true :=
+  qB (lo := 4032) (a := 32) (b := 32) combined_32_4032 combined_32_4064
 
-private theorem combined_128_0 : checkWeightedBlock 0 128 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 64) (b := 64) combined_64_0 combined_64_64
+private theorem combined_128_0 : qA 0 128 = true :=
+  qB (lo := 0) (a := 64) (b := 64) combined_64_0 combined_64_64
 
-private theorem combined_128_128 : checkWeightedBlock 128 128 = true :=
-  checkWeightedBlock_add (lo := 128) (a := 64) (b := 64) combined_64_128 combined_64_192
+private theorem combined_128_128 : qA 128 128 = true :=
+  qB (lo := 128) (a := 64) (b := 64) combined_64_128 combined_64_192
 
-private theorem combined_128_256 : checkWeightedBlock 256 128 = true :=
-  checkWeightedBlock_add (lo := 256) (a := 64) (b := 64) combined_64_256 combined_64_320
+private theorem combined_128_256 : qA 256 128 = true :=
+  qB (lo := 256) (a := 64) (b := 64) combined_64_256 combined_64_320
 
-private theorem combined_128_384 : checkWeightedBlock 384 128 = true :=
-  checkWeightedBlock_add (lo := 384) (a := 64) (b := 64) combined_64_384 combined_64_448
+private theorem combined_128_384 : qA 384 128 = true :=
+  qB (lo := 384) (a := 64) (b := 64) combined_64_384 combined_64_448
 
-private theorem combined_128_512 : checkWeightedBlock 512 128 = true :=
-  checkWeightedBlock_add (lo := 512) (a := 64) (b := 64) combined_64_512 combined_64_576
+private theorem combined_128_512 : qA 512 128 = true :=
+  qB (lo := 512) (a := 64) (b := 64) combined_64_512 combined_64_576
 
-private theorem combined_128_640 : checkWeightedBlock 640 128 = true :=
-  checkWeightedBlock_add (lo := 640) (a := 64) (b := 64) combined_64_640 combined_64_704
+private theorem combined_128_640 : qA 640 128 = true :=
+  qB (lo := 640) (a := 64) (b := 64) combined_64_640 combined_64_704
 
-private theorem combined_128_768 : checkWeightedBlock 768 128 = true :=
-  checkWeightedBlock_add (lo := 768) (a := 64) (b := 64) combined_64_768 combined_64_832
+private theorem combined_128_768 : qA 768 128 = true :=
+  qB (lo := 768) (a := 64) (b := 64) combined_64_768 combined_64_832
 
-private theorem combined_128_896 : checkWeightedBlock 896 128 = true :=
-  checkWeightedBlock_add (lo := 896) (a := 64) (b := 64) combined_64_896 combined_64_960
+private theorem combined_128_896 : qA 896 128 = true :=
+  qB (lo := 896) (a := 64) (b := 64) combined_64_896 combined_64_960
 
-private theorem combined_128_1024 : checkWeightedBlock 1024 128 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 64) (b := 64) combined_64_1024 combined_64_1088
+private theorem combined_128_1024 : qA 1024 128 = true :=
+  qB (lo := 1024) (a := 64) (b := 64) combined_64_1024 combined_64_1088
 
-private theorem combined_128_1152 : checkWeightedBlock 1152 128 = true :=
-  checkWeightedBlock_add (lo := 1152) (a := 64) (b := 64) combined_64_1152 combined_64_1216
+private theorem combined_128_1152 : qA 1152 128 = true :=
+  qB (lo := 1152) (a := 64) (b := 64) combined_64_1152 combined_64_1216
 
-private theorem combined_128_1280 : checkWeightedBlock 1280 128 = true :=
-  checkWeightedBlock_add (lo := 1280) (a := 64) (b := 64) combined_64_1280 combined_64_1344
+private theorem combined_128_1280 : qA 1280 128 = true :=
+  qB (lo := 1280) (a := 64) (b := 64) combined_64_1280 combined_64_1344
 
-private theorem combined_128_1408 : checkWeightedBlock 1408 128 = true :=
-  checkWeightedBlock_add (lo := 1408) (a := 64) (b := 64) combined_64_1408 combined_64_1472
+private theorem combined_128_1408 : qA 1408 128 = true :=
+  qB (lo := 1408) (a := 64) (b := 64) combined_64_1408 combined_64_1472
 
-private theorem combined_128_1536 : checkWeightedBlock 1536 128 = true :=
-  checkWeightedBlock_add (lo := 1536) (a := 64) (b := 64) combined_64_1536 combined_64_1600
+private theorem combined_128_1536 : qA 1536 128 = true :=
+  qB (lo := 1536) (a := 64) (b := 64) combined_64_1536 combined_64_1600
 
-private theorem combined_128_1664 : checkWeightedBlock 1664 128 = true :=
-  checkWeightedBlock_add (lo := 1664) (a := 64) (b := 64) combined_64_1664 combined_64_1728
+private theorem combined_128_1664 : qA 1664 128 = true :=
+  qB (lo := 1664) (a := 64) (b := 64) combined_64_1664 combined_64_1728
 
-private theorem combined_128_1792 : checkWeightedBlock 1792 128 = true :=
-  checkWeightedBlock_add (lo := 1792) (a := 64) (b := 64) combined_64_1792 combined_64_1856
+private theorem combined_128_1792 : qA 1792 128 = true :=
+  qB (lo := 1792) (a := 64) (b := 64) combined_64_1792 combined_64_1856
 
-private theorem combined_128_1920 : checkWeightedBlock 1920 128 = true :=
-  checkWeightedBlock_add (lo := 1920) (a := 64) (b := 64) combined_64_1920 combined_64_1984
+private theorem combined_128_1920 : qA 1920 128 = true :=
+  qB (lo := 1920) (a := 64) (b := 64) combined_64_1920 combined_64_1984
 
-private theorem combined_128_2048 : checkWeightedBlock 2048 128 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 64) (b := 64) combined_64_2048 combined_64_2112
+private theorem combined_128_2048 : qA 2048 128 = true :=
+  qB (lo := 2048) (a := 64) (b := 64) combined_64_2048 combined_64_2112
 
-private theorem combined_128_2176 : checkWeightedBlock 2176 128 = true :=
-  checkWeightedBlock_add (lo := 2176) (a := 64) (b := 64) combined_64_2176 combined_64_2240
+private theorem combined_128_2176 : qA 2176 128 = true :=
+  qB (lo := 2176) (a := 64) (b := 64) combined_64_2176 combined_64_2240
 
-private theorem combined_128_2304 : checkWeightedBlock 2304 128 = true :=
-  checkWeightedBlock_add (lo := 2304) (a := 64) (b := 64) combined_64_2304 combined_64_2368
+private theorem combined_128_2304 : qA 2304 128 = true :=
+  qB (lo := 2304) (a := 64) (b := 64) combined_64_2304 combined_64_2368
 
-private theorem combined_128_2432 : checkWeightedBlock 2432 128 = true :=
-  checkWeightedBlock_add (lo := 2432) (a := 64) (b := 64) combined_64_2432 combined_64_2496
+private theorem combined_128_2432 : qA 2432 128 = true :=
+  qB (lo := 2432) (a := 64) (b := 64) combined_64_2432 combined_64_2496
 
-private theorem combined_128_2560 : checkWeightedBlock 2560 128 = true :=
-  checkWeightedBlock_add (lo := 2560) (a := 64) (b := 64) combined_64_2560 combined_64_2624
+private theorem combined_128_2560 : qA 2560 128 = true :=
+  qB (lo := 2560) (a := 64) (b := 64) combined_64_2560 combined_64_2624
 
-private theorem combined_128_2688 : checkWeightedBlock 2688 128 = true :=
-  checkWeightedBlock_add (lo := 2688) (a := 64) (b := 64) combined_64_2688 combined_64_2752
+private theorem combined_128_2688 : qA 2688 128 = true :=
+  qB (lo := 2688) (a := 64) (b := 64) combined_64_2688 combined_64_2752
 
-private theorem combined_128_2816 : checkWeightedBlock 2816 128 = true :=
-  checkWeightedBlock_add (lo := 2816) (a := 64) (b := 64) combined_64_2816 combined_64_2880
+private theorem combined_128_2816 : qA 2816 128 = true :=
+  qB (lo := 2816) (a := 64) (b := 64) combined_64_2816 combined_64_2880
 
-private theorem combined_128_2944 : checkWeightedBlock 2944 128 = true :=
-  checkWeightedBlock_add (lo := 2944) (a := 64) (b := 64) combined_64_2944 combined_64_3008
+private theorem combined_128_2944 : qA 2944 128 = true :=
+  qB (lo := 2944) (a := 64) (b := 64) combined_64_2944 combined_64_3008
 
-private theorem combined_128_3072 : checkWeightedBlock 3072 128 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 64) (b := 64) combined_64_3072 combined_64_3136
+private theorem combined_128_3072 : qA 3072 128 = true :=
+  qB (lo := 3072) (a := 64) (b := 64) combined_64_3072 combined_64_3136
 
-private theorem combined_128_3200 : checkWeightedBlock 3200 128 = true :=
-  checkWeightedBlock_add (lo := 3200) (a := 64) (b := 64) combined_64_3200 combined_64_3264
+private theorem combined_128_3200 : qA 3200 128 = true :=
+  qB (lo := 3200) (a := 64) (b := 64) combined_64_3200 combined_64_3264
 
-private theorem combined_128_3328 : checkWeightedBlock 3328 128 = true :=
-  checkWeightedBlock_add (lo := 3328) (a := 64) (b := 64) combined_64_3328 combined_64_3392
+private theorem combined_128_3328 : qA 3328 128 = true :=
+  qB (lo := 3328) (a := 64) (b := 64) combined_64_3328 combined_64_3392
 
-private theorem combined_128_3456 : checkWeightedBlock 3456 128 = true :=
-  checkWeightedBlock_add (lo := 3456) (a := 64) (b := 64) combined_64_3456 combined_64_3520
+private theorem combined_128_3456 : qA 3456 128 = true :=
+  qB (lo := 3456) (a := 64) (b := 64) combined_64_3456 combined_64_3520
 
-private theorem combined_128_3584 : checkWeightedBlock 3584 128 = true :=
-  checkWeightedBlock_add (lo := 3584) (a := 64) (b := 64) combined_64_3584 combined_64_3648
+private theorem combined_128_3584 : qA 3584 128 = true :=
+  qB (lo := 3584) (a := 64) (b := 64) combined_64_3584 combined_64_3648
 
-private theorem combined_128_3712 : checkWeightedBlock 3712 128 = true :=
-  checkWeightedBlock_add (lo := 3712) (a := 64) (b := 64) combined_64_3712 combined_64_3776
+private theorem combined_128_3712 : qA 3712 128 = true :=
+  qB (lo := 3712) (a := 64) (b := 64) combined_64_3712 combined_64_3776
 
-private theorem combined_128_3840 : checkWeightedBlock 3840 128 = true :=
-  checkWeightedBlock_add (lo := 3840) (a := 64) (b := 64) combined_64_3840 combined_64_3904
+private theorem combined_128_3840 : qA 3840 128 = true :=
+  qB (lo := 3840) (a := 64) (b := 64) combined_64_3840 combined_64_3904
 
-private theorem combined_128_3968 : checkWeightedBlock 3968 128 = true :=
-  checkWeightedBlock_add (lo := 3968) (a := 64) (b := 64) combined_64_3968 combined_64_4032
+private theorem combined_128_3968 : qA 3968 128 = true :=
+  qB (lo := 3968) (a := 64) (b := 64) combined_64_3968 combined_64_4032
 
-private theorem combined_256_0 : checkWeightedBlock 0 256 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 128) (b := 128) combined_128_0 combined_128_128
+private theorem combined_256_0 : qA 0 256 = true :=
+  qB (lo := 0) (a := 128) (b := 128) combined_128_0 combined_128_128
 
-private theorem combined_256_256 : checkWeightedBlock 256 256 = true :=
-  checkWeightedBlock_add (lo := 256) (a := 128) (b := 128) combined_128_256 combined_128_384
+private theorem combined_256_256 : qA 256 256 = true :=
+  qB (lo := 256) (a := 128) (b := 128) combined_128_256 combined_128_384
 
-private theorem combined_256_512 : checkWeightedBlock 512 256 = true :=
-  checkWeightedBlock_add (lo := 512) (a := 128) (b := 128) combined_128_512 combined_128_640
+private theorem combined_256_512 : qA 512 256 = true :=
+  qB (lo := 512) (a := 128) (b := 128) combined_128_512 combined_128_640
 
-private theorem combined_256_768 : checkWeightedBlock 768 256 = true :=
-  checkWeightedBlock_add (lo := 768) (a := 128) (b := 128) combined_128_768 combined_128_896
+private theorem combined_256_768 : qA 768 256 = true :=
+  qB (lo := 768) (a := 128) (b := 128) combined_128_768 combined_128_896
 
-private theorem combined_256_1024 : checkWeightedBlock 1024 256 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 128) (b := 128) combined_128_1024 combined_128_1152
+private theorem combined_256_1024 : qA 1024 256 = true :=
+  qB (lo := 1024) (a := 128) (b := 128) combined_128_1024 combined_128_1152
 
-private theorem combined_256_1280 : checkWeightedBlock 1280 256 = true :=
-  checkWeightedBlock_add (lo := 1280) (a := 128) (b := 128) combined_128_1280 combined_128_1408
+private theorem combined_256_1280 : qA 1280 256 = true :=
+  qB (lo := 1280) (a := 128) (b := 128) combined_128_1280 combined_128_1408
 
-private theorem combined_256_1536 : checkWeightedBlock 1536 256 = true :=
-  checkWeightedBlock_add (lo := 1536) (a := 128) (b := 128) combined_128_1536 combined_128_1664
+private theorem combined_256_1536 : qA 1536 256 = true :=
+  qB (lo := 1536) (a := 128) (b := 128) combined_128_1536 combined_128_1664
 
-private theorem combined_256_1792 : checkWeightedBlock 1792 256 = true :=
-  checkWeightedBlock_add (lo := 1792) (a := 128) (b := 128) combined_128_1792 combined_128_1920
+private theorem combined_256_1792 : qA 1792 256 = true :=
+  qB (lo := 1792) (a := 128) (b := 128) combined_128_1792 combined_128_1920
 
-private theorem combined_256_2048 : checkWeightedBlock 2048 256 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 128) (b := 128) combined_128_2048 combined_128_2176
+private theorem combined_256_2048 : qA 2048 256 = true :=
+  qB (lo := 2048) (a := 128) (b := 128) combined_128_2048 combined_128_2176
 
-private theorem combined_256_2304 : checkWeightedBlock 2304 256 = true :=
-  checkWeightedBlock_add (lo := 2304) (a := 128) (b := 128) combined_128_2304 combined_128_2432
+private theorem combined_256_2304 : qA 2304 256 = true :=
+  qB (lo := 2304) (a := 128) (b := 128) combined_128_2304 combined_128_2432
 
-private theorem combined_256_2560 : checkWeightedBlock 2560 256 = true :=
-  checkWeightedBlock_add (lo := 2560) (a := 128) (b := 128) combined_128_2560 combined_128_2688
+private theorem combined_256_2560 : qA 2560 256 = true :=
+  qB (lo := 2560) (a := 128) (b := 128) combined_128_2560 combined_128_2688
 
-private theorem combined_256_2816 : checkWeightedBlock 2816 256 = true :=
-  checkWeightedBlock_add (lo := 2816) (a := 128) (b := 128) combined_128_2816 combined_128_2944
+private theorem combined_256_2816 : qA 2816 256 = true :=
+  qB (lo := 2816) (a := 128) (b := 128) combined_128_2816 combined_128_2944
 
-private theorem combined_256_3072 : checkWeightedBlock 3072 256 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 128) (b := 128) combined_128_3072 combined_128_3200
+private theorem combined_256_3072 : qA 3072 256 = true :=
+  qB (lo := 3072) (a := 128) (b := 128) combined_128_3072 combined_128_3200
 
-private theorem combined_256_3328 : checkWeightedBlock 3328 256 = true :=
-  checkWeightedBlock_add (lo := 3328) (a := 128) (b := 128) combined_128_3328 combined_128_3456
+private theorem combined_256_3328 : qA 3328 256 = true :=
+  qB (lo := 3328) (a := 128) (b := 128) combined_128_3328 combined_128_3456
 
-private theorem combined_256_3584 : checkWeightedBlock 3584 256 = true :=
-  checkWeightedBlock_add (lo := 3584) (a := 128) (b := 128) combined_128_3584 combined_128_3712
+private theorem combined_256_3584 : qA 3584 256 = true :=
+  qB (lo := 3584) (a := 128) (b := 128) combined_128_3584 combined_128_3712
 
-private theorem combined_256_3840 : checkWeightedBlock 3840 256 = true :=
-  checkWeightedBlock_add (lo := 3840) (a := 128) (b := 128) combined_128_3840 combined_128_3968
+private theorem combined_256_3840 : qA 3840 256 = true :=
+  qB (lo := 3840) (a := 128) (b := 128) combined_128_3840 combined_128_3968
 
-private theorem combined_512_0 : checkWeightedBlock 0 512 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 256) (b := 256) combined_256_0 combined_256_256
+private theorem combined_512_0 : qA 0 512 = true :=
+  qB (lo := 0) (a := 256) (b := 256) combined_256_0 combined_256_256
 
-private theorem combined_512_512 : checkWeightedBlock 512 512 = true :=
-  checkWeightedBlock_add (lo := 512) (a := 256) (b := 256) combined_256_512 combined_256_768
+private theorem combined_512_512 : qA 512 512 = true :=
+  qB (lo := 512) (a := 256) (b := 256) combined_256_512 combined_256_768
 
-private theorem combined_512_1024 : checkWeightedBlock 1024 512 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 256) (b := 256) combined_256_1024 combined_256_1280
+private theorem combined_512_1024 : qA 1024 512 = true :=
+  qB (lo := 1024) (a := 256) (b := 256) combined_256_1024 combined_256_1280
 
-private theorem combined_512_1536 : checkWeightedBlock 1536 512 = true :=
-  checkWeightedBlock_add (lo := 1536) (a := 256) (b := 256) combined_256_1536 combined_256_1792
+private theorem combined_512_1536 : qA 1536 512 = true :=
+  qB (lo := 1536) (a := 256) (b := 256) combined_256_1536 combined_256_1792
 
-private theorem combined_512_2048 : checkWeightedBlock 2048 512 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 256) (b := 256) combined_256_2048 combined_256_2304
+private theorem combined_512_2048 : qA 2048 512 = true :=
+  qB (lo := 2048) (a := 256) (b := 256) combined_256_2048 combined_256_2304
 
-private theorem combined_512_2560 : checkWeightedBlock 2560 512 = true :=
-  checkWeightedBlock_add (lo := 2560) (a := 256) (b := 256) combined_256_2560 combined_256_2816
+private theorem combined_512_2560 : qA 2560 512 = true :=
+  qB (lo := 2560) (a := 256) (b := 256) combined_256_2560 combined_256_2816
 
-private theorem combined_512_3072 : checkWeightedBlock 3072 512 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 256) (b := 256) combined_256_3072 combined_256_3328
+private theorem combined_512_3072 : qA 3072 512 = true :=
+  qB (lo := 3072) (a := 256) (b := 256) combined_256_3072 combined_256_3328
 
-private theorem combined_512_3584 : checkWeightedBlock 3584 512 = true :=
-  checkWeightedBlock_add (lo := 3584) (a := 256) (b := 256) combined_256_3584 combined_256_3840
+private theorem combined_512_3584 : qA 3584 512 = true :=
+  qB (lo := 3584) (a := 256) (b := 256) combined_256_3584 combined_256_3840
 
-private theorem combined_1024_0 : checkWeightedBlock 0 1024 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 512) (b := 512) combined_512_0 combined_512_512
+private theorem combined_1024_0 : qA 0 1024 = true :=
+  qB (lo := 0) (a := 512) (b := 512) combined_512_0 combined_512_512
 
-private theorem combined_1024_1024 : checkWeightedBlock 1024 1024 = true :=
-  checkWeightedBlock_add (lo := 1024) (a := 512) (b := 512) combined_512_1024 combined_512_1536
+private theorem combined_1024_1024 : qA 1024 1024 = true :=
+  qB (lo := 1024) (a := 512) (b := 512) combined_512_1024 combined_512_1536
 
-private theorem combined_1024_2048 : checkWeightedBlock 2048 1024 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 512) (b := 512) combined_512_2048 combined_512_2560
+private theorem combined_1024_2048 : qA 2048 1024 = true :=
+  qB (lo := 2048) (a := 512) (b := 512) combined_512_2048 combined_512_2560
 
-private theorem combined_1024_3072 : checkWeightedBlock 3072 1024 = true :=
-  checkWeightedBlock_add (lo := 3072) (a := 512) (b := 512) combined_512_3072 combined_512_3584
+private theorem combined_1024_3072 : qA 3072 1024 = true :=
+  qB (lo := 3072) (a := 512) (b := 512) combined_512_3072 combined_512_3584
 
-private theorem combined_2048_0 : checkWeightedBlock 0 2048 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 1024) (b := 1024) combined_1024_0 combined_1024_1024
+private theorem combined_2048_0 : qA 0 2048 = true :=
+  qB (lo := 0) (a := 1024) (b := 1024) combined_1024_0 combined_1024_1024
 
-private theorem combined_2048_2048 : checkWeightedBlock 2048 2048 = true :=
-  checkWeightedBlock_add (lo := 2048) (a := 1024) (b := 1024) combined_1024_2048 combined_1024_3072
+private theorem combined_2048_2048 : qA 2048 2048 = true :=
+  qB (lo := 2048) (a := 1024) (b := 1024) combined_1024_2048 combined_1024_3072
 
-private theorem combined_4096_0 : checkWeightedBlock 0 4096 = true :=
-  checkWeightedBlock_add (lo := 0) (a := 2048) (b := 2048) combined_2048_0 combined_2048_2048
+private theorem combined_4096_0 : qA 0 4096 = true :=
+  qB (lo := 0) (a := 2048) (b := 2048) combined_2048_0 combined_2048_2048
 
 theorem good_all (s : Code) : good s :=
   checkWeightedBlock_sound (lo := 0) (count := 4096) combined_4096_0 s (Nat.zero_le _) s.isLt
@@ -2018,92 +2018,92 @@ instance {n : ℕ} (s : Fin n → Fin 4) (k : Fin n) : Decidable (Legal s k) :=
   inferInstanceAs (Decidable (∀ j : Fin n, j < k → s j ≠ s k ∧ s j ≠ s k+1))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def decodeSmall (s : Fin 64) : Fin 3 → Fin 4 := finFunctionFinEquiv.symm s
+def zY (s : Fin 64) : Fin 3 → Fin 4 := finFunctionFinEquiv.symm s
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def encodeSmall (s : Fin 3 → Fin 4) : Fin 64 := finFunctionFinEquiv s
+def zM (s : Fin 3 → Fin 4) : Fin 64 := finFunctionFinEquiv s
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def clearSmall (c : Fin 4) (b : Fin 8) : Fin 3 → Fin 4 :=
+def zj (c : Fin 4) (b : Fin 8) : Fin 3 → Fin 4 :=
   fun i => c + 2 + ((finFunctionFinEquiv.symm b i : Fin 2).castLE (by decide : 2 ≤ 4))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def primaryGood (r : Fin 256) : Prop := ∀ s : Fin 64, ∀ k : Fin 3,
-  Legal (decodeSmall s) k →
-    layer r (encodeSmall (Function.update (decodeSmall s) k (decodeSmall s k+1))) ≤ layer r s+1
+def ql (r : Fin 256) : Prop := ∀ s : Fin 64, ∀ k : Fin 3,
+  Legal (zY s) k →
+    layer r (zM (Function.update (zY s) k (zY s k+1))) ≤ layer r s+1
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-instance (r : Fin 256) : Decidable (primaryGood r) := inferInstanceAs (Decidable (∀ s : Fin 64, ∀ k : Fin 3,
-  Legal (decodeSmall s) k →
-    layer r (encodeSmall (Function.update (decodeSmall s) k (decodeSmall s k+1))) ≤ layer r s+1))
+instance (r : Fin 256) : Decidable (ql r) := inferInstanceAs (Decidable (∀ s : Fin 64, ∀ k : Fin 3,
+  Legal (zY s) k →
+    layer r (zM (Function.update (zY s) k (zY s k+1))) ≤ layer r s+1))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def secondaryGood (s : Fin 4096) : Prop := ∀ k : Fin 6, Cert.legal (Cert.decode s) k → ∀ b : Fin 8,
-  let lo := encodeSmall (clearSmall (Cert.decode s k) b)
+def qG (s : Fin 4096) : Prop := ∀ k : Fin 6, Cert.legal (Cert.decode s) k → ∀ b : Fin 8,
+  let lo := zM (zj (Cert.decode s k) b)
   let t := Cert.encode (Function.update (Cert.decode s) k (Cert.decode s k+1))
   offset t + layer (shape t) lo ≤ offset s + layer (shape s) lo + 1
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-instance (s : Fin 4096) : Decidable (secondaryGood s) := inferInstanceAs (Decidable (∀ k : Fin 6,
+instance (s : Fin 4096) : Decidable (qG s) := inferInstanceAs (Decidable (∀ k : Fin 6,
   Cert.legal (Cert.decode s) k → ∀ b : Fin 8,
   offset (Cert.encode (Function.update (Cert.decode s) k (Cert.decode s k+1))) +
     layer (shape (Cert.encode (Function.update (Cert.decode s) k (Cert.decode s k+1))))
-      (encodeSmall (clearSmall (Cert.decode s k) b)) ≤
-  offset s + layer (shape s) (encodeSmall (clearSmall (Cert.decode s k) b)) + 1))
+      (zM (zj (Cert.decode s k) b)) ≤
+  offset s + layer (shape s) (zM (zj (Cert.decode s k) b)) + 1))
 end BaseCert
 
 namespace BaseCert
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_0 : ∀ i : Fin 16, primaryGood ⟨0+i.val, by omega⟩ := by decide +kernel
+theorem primary_0 : ∀ i : Fin 16, ql          ⟨0+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_1 : ∀ i : Fin 16, primaryGood ⟨16+i.val, by omega⟩ := by decide +kernel
+theorem primary_1 : ∀ i : Fin 16, ql          ⟨16+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_2 : ∀ i : Fin 16, primaryGood ⟨32+i.val, by omega⟩ := by decide +kernel
+theorem primary_2 : ∀ i : Fin 16, ql          ⟨32+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_3 : ∀ i : Fin 16, primaryGood ⟨48+i.val, by omega⟩ := by decide +kernel
+theorem primary_3 : ∀ i : Fin 16, ql          ⟨48+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_4 : ∀ i : Fin 16, primaryGood ⟨64+i.val, by omega⟩ := by decide +kernel
+theorem primary_4 : ∀ i : Fin 16, ql          ⟨64+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_5 : ∀ i : Fin 16, primaryGood ⟨80+i.val, by omega⟩ := by decide +kernel
+theorem primary_5 : ∀ i : Fin 16, ql          ⟨80+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_6 : ∀ i : Fin 16, primaryGood ⟨96+i.val, by omega⟩ := by decide +kernel
+theorem primary_6 : ∀ i : Fin 16, ql          ⟨96+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_7 : ∀ i : Fin 16, primaryGood ⟨112+i.val, by omega⟩ := by decide +kernel
+theorem primary_7 : ∀ i : Fin 16, ql          ⟨112+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_8 : ∀ i : Fin 16, primaryGood ⟨128+i.val, by omega⟩ := by decide +kernel
+theorem primary_8 : ∀ i : Fin 16, ql          ⟨128+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_9 : ∀ i : Fin 16, primaryGood ⟨144+i.val, by omega⟩ := by decide +kernel
+theorem primary_9 : ∀ i : Fin 16, ql          ⟨144+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_10 : ∀ i : Fin 16, primaryGood ⟨160+i.val, by omega⟩ := by decide +kernel
+theorem primary_10 : ∀ i : Fin 16, ql          ⟨160+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_11 : ∀ i : Fin 16, primaryGood ⟨176+i.val, by omega⟩ := by decide +kernel
+theorem primary_11 : ∀ i : Fin 16, ql          ⟨176+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_12 : ∀ i : Fin 16, primaryGood ⟨192+i.val, by omega⟩ := by decide +kernel
+theorem primary_12 : ∀ i : Fin 16, ql          ⟨192+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_13 : ∀ i : Fin 16, primaryGood ⟨208+i.val, by omega⟩ := by decide +kernel
+theorem primary_13 : ∀ i : Fin 16, ql          ⟨208+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_14 : ∀ i : Fin 16, primaryGood ⟨224+i.val, by omega⟩ := by decide +kernel
+theorem primary_14 : ∀ i : Fin 16, ql          ⟨224+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_15 : ∀ i : Fin 16, primaryGood ⟨240+i.val, by omega⟩ := by decide +kernel
+theorem primary_15 : ∀ i : Fin 16, ql          ⟨240+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem primary_all (s : Fin 256) : primaryGood s := by
+theorem primary_all (s : Fin 256) : ql          s := by
   have hb : s.val / 16 < 16 := by omega
   have hi : s.val % 16 < 16 := Nat.mod_lt _ (by decide)
   let i : Fin 16 := ⟨s.val % 16, hi⟩
@@ -2128,199 +2128,199 @@ theorem primary_all (s : Fin 256) : primaryGood s := by
   · have h := primary_15 i; convert h using 1; apply Fin.ext; simpa using hv.symm
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_0 : ∀ i : Fin 64, secondaryGood ⟨0+i.val, by omega⟩ := by decide +kernel
+theorem secondary_0 : ∀ i : Fin 64, qG            ⟨0+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_1 : ∀ i : Fin 64, secondaryGood ⟨64+i.val, by omega⟩ := by decide +kernel
+theorem secondary_1 : ∀ i : Fin 64, qG            ⟨64+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_2 : ∀ i : Fin 64, secondaryGood ⟨128+i.val, by omega⟩ := by decide +kernel
+theorem secondary_2 : ∀ i : Fin 64, qG            ⟨128+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_3 : ∀ i : Fin 64, secondaryGood ⟨192+i.val, by omega⟩ := by decide +kernel
+theorem secondary_3 : ∀ i : Fin 64, qG            ⟨192+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_4 : ∀ i : Fin 64, secondaryGood ⟨256+i.val, by omega⟩ := by decide +kernel
+theorem secondary_4 : ∀ i : Fin 64, qG            ⟨256+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_5 : ∀ i : Fin 64, secondaryGood ⟨320+i.val, by omega⟩ := by decide +kernel
+theorem secondary_5 : ∀ i : Fin 64, qG            ⟨320+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_6 : ∀ i : Fin 64, secondaryGood ⟨384+i.val, by omega⟩ := by decide +kernel
+theorem secondary_6 : ∀ i : Fin 64, qG            ⟨384+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_7 : ∀ i : Fin 64, secondaryGood ⟨448+i.val, by omega⟩ := by decide +kernel
+theorem secondary_7 : ∀ i : Fin 64, qG            ⟨448+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_8 : ∀ i : Fin 64, secondaryGood ⟨512+i.val, by omega⟩ := by decide +kernel
+theorem secondary_8 : ∀ i : Fin 64, qG            ⟨512+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_9 : ∀ i : Fin 64, secondaryGood ⟨576+i.val, by omega⟩ := by decide +kernel
+theorem secondary_9 : ∀ i : Fin 64, qG            ⟨576+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_10 : ∀ i : Fin 64, secondaryGood ⟨640+i.val, by omega⟩ := by decide +kernel
+theorem secondary_10 : ∀ i : Fin 64, qG            ⟨640+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_11 : ∀ i : Fin 64, secondaryGood ⟨704+i.val, by omega⟩ := by decide +kernel
+theorem secondary_11 : ∀ i : Fin 64, qG            ⟨704+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_12 : ∀ i : Fin 64, secondaryGood ⟨768+i.val, by omega⟩ := by decide +kernel
+theorem secondary_12 : ∀ i : Fin 64, qG            ⟨768+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_13 : ∀ i : Fin 64, secondaryGood ⟨832+i.val, by omega⟩ := by decide +kernel
+theorem secondary_13 : ∀ i : Fin 64, qG            ⟨832+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_14 : ∀ i : Fin 64, secondaryGood ⟨896+i.val, by omega⟩ := by decide +kernel
+theorem secondary_14 : ∀ i : Fin 64, qG            ⟨896+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_15 : ∀ i : Fin 64, secondaryGood ⟨960+i.val, by omega⟩ := by decide +kernel
+theorem secondary_15 : ∀ i : Fin 64, qG            ⟨960+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_16 : ∀ i : Fin 64, secondaryGood ⟨1024+i.val, by omega⟩ := by decide +kernel
+theorem secondary_16 : ∀ i : Fin 64, qG            ⟨1024+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_17 : ∀ i : Fin 64, secondaryGood ⟨1088+i.val, by omega⟩ := by decide +kernel
+theorem secondary_17 : ∀ i : Fin 64, qG            ⟨1088+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_18 : ∀ i : Fin 64, secondaryGood ⟨1152+i.val, by omega⟩ := by decide +kernel
+theorem secondary_18 : ∀ i : Fin 64, qG            ⟨1152+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_19 : ∀ i : Fin 64, secondaryGood ⟨1216+i.val, by omega⟩ := by decide +kernel
+theorem secondary_19 : ∀ i : Fin 64, qG            ⟨1216+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_20 : ∀ i : Fin 64, secondaryGood ⟨1280+i.val, by omega⟩ := by decide +kernel
+theorem secondary_20 : ∀ i : Fin 64, qG            ⟨1280+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_21 : ∀ i : Fin 64, secondaryGood ⟨1344+i.val, by omega⟩ := by decide +kernel
+theorem secondary_21 : ∀ i : Fin 64, qG            ⟨1344+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_22 : ∀ i : Fin 64, secondaryGood ⟨1408+i.val, by omega⟩ := by decide +kernel
+theorem secondary_22 : ∀ i : Fin 64, qG            ⟨1408+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_23 : ∀ i : Fin 64, secondaryGood ⟨1472+i.val, by omega⟩ := by decide +kernel
+theorem secondary_23 : ∀ i : Fin 64, qG            ⟨1472+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_24 : ∀ i : Fin 64, secondaryGood ⟨1536+i.val, by omega⟩ := by decide +kernel
+theorem secondary_24 : ∀ i : Fin 64, qG            ⟨1536+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_25 : ∀ i : Fin 64, secondaryGood ⟨1600+i.val, by omega⟩ := by decide +kernel
+theorem secondary_25 : ∀ i : Fin 64, qG            ⟨1600+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_26 : ∀ i : Fin 64, secondaryGood ⟨1664+i.val, by omega⟩ := by decide +kernel
+theorem secondary_26 : ∀ i : Fin 64, qG            ⟨1664+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_27 : ∀ i : Fin 64, secondaryGood ⟨1728+i.val, by omega⟩ := by decide +kernel
+theorem secondary_27 : ∀ i : Fin 64, qG            ⟨1728+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_28 : ∀ i : Fin 64, secondaryGood ⟨1792+i.val, by omega⟩ := by decide +kernel
+theorem secondary_28 : ∀ i : Fin 64, qG            ⟨1792+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_29 : ∀ i : Fin 64, secondaryGood ⟨1856+i.val, by omega⟩ := by decide +kernel
+theorem secondary_29 : ∀ i : Fin 64, qG            ⟨1856+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_30 : ∀ i : Fin 64, secondaryGood ⟨1920+i.val, by omega⟩ := by decide +kernel
+theorem secondary_30 : ∀ i : Fin 64, qG            ⟨1920+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_31 : ∀ i : Fin 64, secondaryGood ⟨1984+i.val, by omega⟩ := by decide +kernel
+theorem secondary_31 : ∀ i : Fin 64, qG            ⟨1984+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_32 : ∀ i : Fin 64, secondaryGood ⟨2048+i.val, by omega⟩ := by decide +kernel
+theorem secondary_32 : ∀ i : Fin 64, qG            ⟨2048+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_33 : ∀ i : Fin 64, secondaryGood ⟨2112+i.val, by omega⟩ := by decide +kernel
+theorem secondary_33 : ∀ i : Fin 64, qG            ⟨2112+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_34 : ∀ i : Fin 64, secondaryGood ⟨2176+i.val, by omega⟩ := by decide +kernel
+theorem secondary_34 : ∀ i : Fin 64, qG            ⟨2176+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_35 : ∀ i : Fin 64, secondaryGood ⟨2240+i.val, by omega⟩ := by decide +kernel
+theorem secondary_35 : ∀ i : Fin 64, qG            ⟨2240+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_36 : ∀ i : Fin 64, secondaryGood ⟨2304+i.val, by omega⟩ := by decide +kernel
+theorem secondary_36 : ∀ i : Fin 64, qG            ⟨2304+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_37 : ∀ i : Fin 64, secondaryGood ⟨2368+i.val, by omega⟩ := by decide +kernel
+theorem secondary_37 : ∀ i : Fin 64, qG            ⟨2368+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_38 : ∀ i : Fin 64, secondaryGood ⟨2432+i.val, by omega⟩ := by decide +kernel
+theorem secondary_38 : ∀ i : Fin 64, qG            ⟨2432+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_39 : ∀ i : Fin 64, secondaryGood ⟨2496+i.val, by omega⟩ := by decide +kernel
+theorem secondary_39 : ∀ i : Fin 64, qG            ⟨2496+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_40 : ∀ i : Fin 64, secondaryGood ⟨2560+i.val, by omega⟩ := by decide +kernel
+theorem secondary_40 : ∀ i : Fin 64, qG            ⟨2560+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_41 : ∀ i : Fin 64, secondaryGood ⟨2624+i.val, by omega⟩ := by decide +kernel
+theorem secondary_41 : ∀ i : Fin 64, qG            ⟨2624+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_42 : ∀ i : Fin 64, secondaryGood ⟨2688+i.val, by omega⟩ := by decide +kernel
+theorem secondary_42 : ∀ i : Fin 64, qG            ⟨2688+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_43 : ∀ i : Fin 64, secondaryGood ⟨2752+i.val, by omega⟩ := by decide +kernel
+theorem secondary_43 : ∀ i : Fin 64, qG            ⟨2752+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_44 : ∀ i : Fin 64, secondaryGood ⟨2816+i.val, by omega⟩ := by decide +kernel
+theorem secondary_44 : ∀ i : Fin 64, qG            ⟨2816+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_45 : ∀ i : Fin 64, secondaryGood ⟨2880+i.val, by omega⟩ := by decide +kernel
+theorem secondary_45 : ∀ i : Fin 64, qG            ⟨2880+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_46 : ∀ i : Fin 64, secondaryGood ⟨2944+i.val, by omega⟩ := by decide +kernel
+theorem secondary_46 : ∀ i : Fin 64, qG            ⟨2944+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_47 : ∀ i : Fin 64, secondaryGood ⟨3008+i.val, by omega⟩ := by decide +kernel
+theorem secondary_47 : ∀ i : Fin 64, qG            ⟨3008+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_48 : ∀ i : Fin 64, secondaryGood ⟨3072+i.val, by omega⟩ := by decide +kernel
+theorem secondary_48 : ∀ i : Fin 64, qG            ⟨3072+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_49 : ∀ i : Fin 64, secondaryGood ⟨3136+i.val, by omega⟩ := by decide +kernel
+theorem secondary_49 : ∀ i : Fin 64, qG            ⟨3136+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_50 : ∀ i : Fin 64, secondaryGood ⟨3200+i.val, by omega⟩ := by decide +kernel
+theorem secondary_50 : ∀ i : Fin 64, qG            ⟨3200+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_51 : ∀ i : Fin 64, secondaryGood ⟨3264+i.val, by omega⟩ := by decide +kernel
+theorem secondary_51 : ∀ i : Fin 64, qG            ⟨3264+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_52 : ∀ i : Fin 64, secondaryGood ⟨3328+i.val, by omega⟩ := by decide +kernel
+theorem secondary_52 : ∀ i : Fin 64, qG            ⟨3328+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_53 : ∀ i : Fin 64, secondaryGood ⟨3392+i.val, by omega⟩ := by decide +kernel
+theorem secondary_53 : ∀ i : Fin 64, qG            ⟨3392+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_54 : ∀ i : Fin 64, secondaryGood ⟨3456+i.val, by omega⟩ := by decide +kernel
+theorem secondary_54 : ∀ i : Fin 64, qG            ⟨3456+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_55 : ∀ i : Fin 64, secondaryGood ⟨3520+i.val, by omega⟩ := by decide +kernel
+theorem secondary_55 : ∀ i : Fin 64, qG            ⟨3520+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_56 : ∀ i : Fin 64, secondaryGood ⟨3584+i.val, by omega⟩ := by decide +kernel
+theorem secondary_56 : ∀ i : Fin 64, qG            ⟨3584+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_57 : ∀ i : Fin 64, secondaryGood ⟨3648+i.val, by omega⟩ := by decide +kernel
+theorem secondary_57 : ∀ i : Fin 64, qG            ⟨3648+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_58 : ∀ i : Fin 64, secondaryGood ⟨3712+i.val, by omega⟩ := by decide +kernel
+theorem secondary_58 : ∀ i : Fin 64, qG            ⟨3712+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_59 : ∀ i : Fin 64, secondaryGood ⟨3776+i.val, by omega⟩ := by decide +kernel
+theorem secondary_59 : ∀ i : Fin 64, qG            ⟨3776+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_60 : ∀ i : Fin 64, secondaryGood ⟨3840+i.val, by omega⟩ := by decide +kernel
+theorem secondary_60 : ∀ i : Fin 64, qG            ⟨3840+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_61 : ∀ i : Fin 64, secondaryGood ⟨3904+i.val, by omega⟩ := by decide +kernel
+theorem secondary_61 : ∀ i : Fin 64, qG            ⟨3904+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_62 : ∀ i : Fin 64, secondaryGood ⟨3968+i.val, by omega⟩ := by decide +kernel
+theorem secondary_62 : ∀ i : Fin 64, qG            ⟨3968+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_63 : ∀ i : Fin 64, secondaryGood ⟨4032+i.val, by omega⟩ := by decide +kernel
+theorem secondary_63 : ∀ i : Fin 64, qG            ⟨4032+i.val, by omega⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem secondary_all (s : Fin 4096) : secondaryGood s := by
+theorem secondary_all (s : Fin 4096) : qG            s := by
   have hb : s.val / 64 < 64 := by omega
   have hi : s.val % 64 < 64 := Nat.mod_lt _ (by decide)
   let i : Fin 64 := ⟨s.val % 64, hi⟩
@@ -2404,8 +2404,8 @@ def high (s : Board) : Cert.Board := fun i => s (Fin.natAdd 3 i)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma encode_split (s : Board) : (encode s).val = (encodeSmall (low s)).val + 64*(Cert.encode (high s)).val := by
-  simp only [encode, encodeSmall, Cert.encode, finFunctionFinEquiv_apply]
+lemma encode_split (s : Board) : (encode s).val = (zM          (low s)).val + 64*(Cert.encode (high s)).val := by
+  simp only [encode, zM, Cert.encode, finFunctionFinEquiv_apply]
   change (∑ i : Fin (3+6), (s i).val * 4^i.val) = _
   rw [Fin.sum_univ_add]
   simp only [Fin.val_castAdd, Fin.val_natAdd, pow_add, low, high]
@@ -2417,12 +2417,12 @@ lemma encode_split (s : Board) : (encode s).val = (encodeSmall (low s)).val + 64
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma potential_split (s : Board) : potential (encode s) =
-    offset (Cert.encode (high s)) + layer (shape (Cert.encode (high s))) (encodeSmall (low s)) := by
+lemma zr (s : Board) : potential (encode s) =
+    offset (Cert.encode (high s)) + layer (shape (Cert.encode (high s))) (zM          (low s)) := by
   have hcode := encode_split s
-  have hlo := (encodeSmall (low s)).isLt
+  have hlo := (zM (low s)).isLt
   have he₁ : (⟨(encode s).val / 64, by omega⟩ : Fin 4096) = Cert.encode (high s) := by apply Fin.ext; dsimp; omega
-  have he₂ : (⟨(encode s).val % 64, Nat.mod_lt _ (by decide)⟩ : Fin 64) = encodeSmall (low s) := by apply Fin.ext; dsimp; omega
+  have he₂ : (⟨(encode s).val % 64, Nat.mod_lt _ (by decide)⟩ : Fin 64) = zM          (low s) := by apply Fin.ext; dsimp; omega
   simp only [potential, he₁, he₂]
 
 set_option maxHeartbeats 0 in
@@ -2432,11 +2432,11 @@ lemma clear_cases : ∀ c v : Fin 4, v ≠ c → v ≠ c+1 → v = c+2 ∨ v = c
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 lemma clearSmall_surjective (c : Fin 4) (s : Fin 3 → Fin 4)
-    (h : ∀ i, s i ≠ c ∧ s i ≠ c+1) : ∃ b : Fin 8, clearSmall c b = s := by
+    (h : ∀ i, s i ≠ c ∧ s i ≠ c+1) : ∃ b : Fin 8, zj         c b = s := by
   let b : Fin 3 → Fin 2 := fun i => if s i = c+2 then 0 else 1
   refine ⟨finFunctionFinEquiv b, ?_⟩
   funext i
-  simp only [clearSmall, Equiv.symm_apply_apply]
+  simp only [zj, Equiv.symm_apply_apply]
   by_cases hi : s i = c+2
   · simp [b, hi]
   · have he : s i = c+3 := (clear_cases c (s i) (h i).1 (h i).2).resolve_left hi
@@ -2447,10 +2447,10 @@ lemma clearSmall_surjective (c : Fin 4) (s : Fin 3 → Fin 4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma board_good (hp : ∀ r, primaryGood r) (hs : ∀ s, secondaryGood s)
+lemma board_good (hp : ∀ r, ql r) (hs : ∀ s, qG s)
     (s : Board) (k : Fin 9) (hl : Legal s k) :
     potential (encode (Function.update s k (s k+1))) ≤ potential (encode s)+1 := by
-  rw [potential_split, potential_split]
+  rw [zr, zr]
   induction k using Fin.addCases (m := 3) (n := 6) with
   | left k =>
     have hh : Legal (low s) k := by intro j hj; exact hl (j.castAdd 6) hj
@@ -2464,8 +2464,8 @@ lemma board_good (hp : ∀ r, primaryGood r) (hs : ∀ s, secondaryGood s)
       have := congrArg Fin.val he
       simp at this
       omega
-    have hcert := hp (shape (Cert.encode (high s))) (encodeSmall (low s)) k
-    have hd : decodeSmall (encodeSmall (low s)) = low s := finFunctionFinEquiv.symm_apply_apply _
+    have hcert := hp (shape (Cert.encode (high s))) (zM (low s)) k
+    have hd : zY (zM (low s)) = low s := finFunctionFinEquiv.symm_apply_apply _
     rw [hd] at hcert
     have hhcert := hcert hh
     rw [ht, hb]
@@ -2496,7 +2496,7 @@ lemma board_good (hp : ∀ r, primaryGood r) (hs : ∀ s, secondaryGood s)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma good_from_blocks (hp : ∀ r, primaryGood r) (hs : ∀ s, secondaryGood s)
+lemma good_from_blocks (hp : ∀ r, ql r) (hs : ∀ s, qG s)
     (s : Code) : good s := by
   intro k hk
   have hh := board_good hp hs (decode s) k hk
@@ -2582,13 +2582,13 @@ def suffix {n : ℕ} (d : ℕ) (s : Config n) : Config (n-d) :=
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def trimMove {n : ℕ} (d : ℕ) (k : Fin n) : Option (Fin (n-d)) :=
+def zt {n : ℕ} (d : ℕ) (k : Fin n) : Option (Fin (n-d)) :=
   if h : d ≤ k.val then some ⟨k.val-d, by omega⟩ else none
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 def count {n : ℕ} (d : ℕ) (ks : List (Fin n)) : ℕ :=
-  (ks.filterMap (trimMove d)).length
+  (ks.filterMap (zt d)).length
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
@@ -2623,7 +2623,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 lemma Path.trim {n : ℕ} {s t : Config n} {ks : List (Fin n)}
     (hp : Path s t ks) (d : ℕ) :
-    Path (suffix d s) (suffix d t) (ks.filterMap (trimMove d)) := by
+    Path (suffix d s) (suffix d t) (ks.filterMap (zt       d)) := by
   induction hp with
   | nil s => exact Path.nil _
   | @cons s t ks k hl hp ih =>
@@ -2634,11 +2634,11 @@ lemma Path.trim {n : ℕ} {s t : Config n} {ks : List (Fin n)}
         intro j hj
         have h := hl ⟨d+j.val, by omega⟩ (by simpa [Fin.lt_def] using (show d+j.val < k.val by exact Nat.add_lt_of_lt_sub' hj))
         simpa [suffix, he] using h
-      simp only [List.filterMap_cons, trimMove, dif_pos hk]
+      simp only [List.filterMap_cons, zt, dif_pos hk]
       apply Path.cons _ hl'
       rw [suffix_update_ge d s k hk, ← hs] at ih
       exact ih
-    · simp only [List.filterMap_cons, trimMove, dif_neg hk]
+    · simp only [List.filterMap_cons, zt, dif_neg hk]
       rw [suffix_update_lt d s k (by omega)] at ih
       exact ih
 
@@ -2653,18 +2653,18 @@ set_option maxRecDepth 1000000 in
 def pot {n : ℕ} (s : Config (6+n)) : ℤ := Cert.potential (Cert.encode (top6 s)) (profile (tail6 s))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def diskWeight {n : ℕ} (k : Fin n) : ℤ :=
+def zX {n : ℕ} (k : Fin n) : ℤ :=
   1 - (if 2 ≤ k.val then 1 else 0) - 2 * (if 3 ≤ k.val then 1 else 0) - 2 * (if 4 ≤ k.val then 1 else 0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma weight_small : ∀ k : Fin 6, diskWeight k = Cert.weight k := by decide
+lemma weight_small : ∀ k : Fin 6, zX         k = Cert.weight k := by decide
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 lemma step_pot (hg : ∀ s, Cert.good s) {n : ℕ} (hn : 0 < n)
     (s : Config (6+n)) (k : Fin (6+n)) (hl : Legal s k) :
-    pot (Function.update s k (s k+1)) ≤ pot s + diskWeight k := by
+    pot (Function.update s k (s k+1)) ≤ pot s + zX         k := by
   have hne : profile (tail6 s) ≠ 0 := by
     cases n with
     | zero => omega
@@ -2687,7 +2687,7 @@ lemma step_pot (hg : ∀ s, Cert.good s) {n : ℕ} (hn : 0 < n)
       have := congrArg Fin.val he
       simp at this
       omega
-    have hw : diskWeight (k.castAdd n) = Cert.weight k := weight_small k
+    have hw : zX (k.castAdd n) = Cert.weight k := weight_small k
     simpa only [pot, ht, hb, hw] using hc.1 k hh
   | right k =>
     have hh : Legal (tail6 s) k := by
@@ -2709,27 +2709,27 @@ lemma step_pot (hg : ∀ s, Cert.good s) {n : ℕ} (hn : 0 < n)
       exact Function.update_comp_eq_of_injective s (fun _ _ h => (Fin.natAdd_inj 6).mp h) k _
     have hr := profile_update (tail6 s) k hh
     have hv := of_decide_eq_true (List.all_eq_true.mp (hc.2 _ hclear) _ hr)
-    have hw : diskWeight (Fin.natAdd 6 k) = -4 := by
-      simp [diskWeight, show 2 ≤ 6+k.val by omega, show 3 ≤ 6+k.val by omega,
+    have hw : zX         (Fin.natAdd 6 k) = -4 := by
+      simp [zX        , show 2 ≤ 6+k.val by omega, show 3 ≤ 6+k.val by omega,
         show 4 ≤ 6+k.val by omega]
     simpa only [pot, ht, hb, hw, sub_eq_add_neg] using hv
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 lemma weighted_count {n : ℕ} (ks : List (Fin n)) :
-    (ks.map diskWeight).sum = (ks.length : ℤ) - count 2 ks - 2 * count 3 ks - 2 * count 4 ks := by
+    (ks.map zX        ).sum = (ks.length : ℤ) - count 2 ks - 2 * count 3 ks - 2 * count 4 ks := by
   induction ks with
   | nil => simp [count]
   | cons k ks ih =>
     simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.cast_add, Nat.cast_one, ih]
-    simp only [count, List.filterMap_cons, trimMove, diskWeight]
+    simp only [count, List.filterMap_cons, zt, zX]
     split_ifs <;> simp_all <;> omega
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 lemma Path.weighted {n : ℕ} (hg : ∀ s, Cert.good s) (hn : 0 < n)
     {s t : Config (6+n)} {ks : List (Fin (6+n))} (hp : Path s t ks) :
-    pot t ≤ pot s + (ks.map diskWeight).sum := by
+    pot t ≤ pot s + (ks.map zX        ).sum := by
   induction hp with
   | nil s => simp
   | cons k hl hp ih =>
@@ -2823,7 +2823,7 @@ def tSeq : ℕ → ℕ
   | 4 => 9
   | k + 5 => tSeq (k + 3) + 2 * tSeq (k + 2) + 2 * tSeq (k + 1)
 
-lemma tSeq_pos : ∀ k, 1 ≤ tSeq k
+lemma zF : ∀ k, 1 ≤ tSeq k
   | 0 => by decide
   | 1 => by decide
   | 2 => by decide
@@ -2831,29 +2831,29 @@ lemma tSeq_pos : ∀ k, 1 ≤ tSeq k
   | 4 => by decide
   | k + 5 => by
     unfold tSeq
-    have := tSeq_pos (k + 3)
+    have := zF (k + 3)
     omega
 
 def lenT23 (k : ℕ) : ℕ := if k = 1 then 0 else tSeq k - 1
 def lenT32 (k : ℕ) : ℕ := if k = 1 then 2 else tSeq k - 1
 
-lemma lenT23_ge2 {k : ℕ} (hk : 2 ≤ k) : lenT23 k = tSeq k - 1 := by
+lemma zG         {k : ℕ} (hk : 2 ≤ k) : lenT23 k = tSeq k - 1 := by
   simp [lenT23, show k ≠ 1 by omega]
 
-lemma lenT32_ge2 {k : ℕ} (hk : 2 ≤ k) : lenT32 k = tSeq k - 1 := by
+lemma zJ         {k : ℕ} (hk : 2 ≤ k) : lenT32 k = tSeq k - 1 := by
   simp [lenT32, show k ≠ 1 by omega]
 
-lemma lenT_pair_sum (k : ℕ) : lenT23 k + 1 + (lenT32 k + 1) = 2 * tSeq k := by
+lemma zl            (k : ℕ) : lenT23 k + 1 + (lenT32 k + 1) = 2 * tSeq k := by
   by_cases h1 : k = 1
   · subst h1; decide
-  · have hp := tSeq_pos k
+  · have hp := zF k
     simp [lenT23, lenT32, h1]
     omega
 
-lemma lenT_pair_sum' (k : ℕ) : lenT32 k + 1 + (lenT23 k + 1) = 2 * tSeq k := by
-  have := lenT_pair_sum k; omega
+lemma zi             (k : ℕ) : lenT32 k + 1 + (lenT23 k + 1) = 2 * tSeq k := by
+  have := zl k; omega
 
-def step0Len (m : ℕ) : ℕ :=
+def zu (m : ℕ) : ℕ :=
   tSeq (m + 6) + 3 * tSeq (m + 5) + 6 * tSeq (m + 4) + 2 * tSeq (m + 3) - 1
 
 def mLen (m : ℕ) : ℕ :=
@@ -2871,13 +2871,13 @@ def a0Seq : ℕ → ℕ
   | 5 => 40
   | 6 => 71
   | 7 => 125
-  | n + 8 => a0Seq (n + 6) + 1 + step0Len n
+  | n + 8 => a0Seq (n + 6) + 1 + zu n
 
 lemma a0Seq_step (m : ℕ) :
     a0Seq (m + 8) =
       a0Seq (m + 6) + tSeq (m + 6) + 3 * tSeq (m + 5) + 6 * tSeq (m + 4) + 2 * tSeq (m + 3) := by
-  simp only [a0Seq, step0Len]
-  have hp := tSeq_pos (m + 6)
+  simp only [a0Seq, zu]
+  have hp := zF (m + 6)
   omega
 
 lemma tSeq_rec (k : ℕ) :
@@ -2892,7 +2892,7 @@ lemma tSeq_rec4 : ∀ k, tSeq (k + 4) = tSeq (k + 2) + 2 * tSeq (k + 1) + 2 * tS
 def consBig {n : ℕ} (p : Fin 4) (s : Config n) : Config (n + 1) :=
   Fin.lastCases p s
 
-def shiftCfg {n : ℕ} (δ : Fin 4) (s : Config n) : Config n :=
+def qC {n : ℕ} (δ : Fin 4) (s : Config n) : Config n :=
   fun i => s i + δ
 
 def reflCfg {n : ℕ} (s : Config n) : Config n :=
@@ -2904,14 +2904,14 @@ def reflCfg {n : ℕ} (s : Config n) : Config n :=
 @[simp] lemma consBig_castSucc {n : ℕ} (p : Fin 4) (s : Config n) (i : Fin n) :
     consBig p s i.castSucc = s i := Fin.lastCases_castSucc i
 
-lemma consBig_update_last {n : ℕ} (p q : Fin 4) (s : Config n) :
+lemma zL {n : ℕ} (p q : Fin 4) (s : Config n) :
     Function.update (consBig p s) (Fin.last n) q = consBig q s := by
   funext i
   refine Fin.lastCases ?_ (fun j => ?_) i
   · simp [consBig]
   · simp [consBig]
 
-lemma consBig_update_castSucc {n : ℕ} (p q : Fin 4) (s : Config n) (d : Fin n) :
+lemma qh {n : ℕ} (p q : Fin 4) (s : Config n) (d : Fin n) :
     Function.update (consBig p s) d.castSucc q = consBig p (Function.update s d q) := by
   funext i
   refine Fin.lastCases ?_ (fun j => ?_) i
@@ -2921,24 +2921,24 @@ lemma consBig_update_castSucc {n : ℕ} (p q : Fin 4) (s : Config n) (d : Fin n)
     · have hne : j.castSucc ≠ d.castSucc := fun h => hj (Fin.castSucc_injective _ h)
       simp [consBig, Function.update_of_ne hj, Function.update_of_ne hne]
 
-lemma shiftCfg_consBig {n : ℕ} (δ p : Fin 4) (s : Config n) :
-    shiftCfg δ (consBig p s) = consBig (p + δ) (shiftCfg δ s) := by
-  funext i; refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [shiftCfg, consBig]
+lemma qF {n : ℕ} (δ p : Fin 4) (s : Config n) :
+    qC       δ (consBig p s) = consBig (p + δ) (qC       δ s) := by
+  funext i; refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [qC, consBig]
 
-lemma shiftCfg_zero {n : ℕ} (s : Config n) : shiftCfg 0 s = s := by
-  funext i; simp [shiftCfg]
+lemma qL            {n : ℕ} (s : Config n) : qC       0 s = s := by
+  funext i; simp [qC]
 
-lemma shiftCfg_shiftCfg {n : ℕ} (δ₁ δ₂ : Fin 4) (s : Config n) :
-    shiftCfg δ₁ (shiftCfg δ₂ s) = shiftCfg (δ₂ + δ₁) s := by
-  funext i; simp [shiftCfg, add_assoc]
+lemma qE {n : ℕ} (δ₁ δ₂ : Fin 4) (s : Config n) :
+    qC       δ₁ (qC       δ₂ s) = qC       (δ₂ + δ₁) s := by
+  funext i; simp [qC, add_assoc]
 
-lemma reflCfg_consBig {n : ℕ} (p : Fin 4) (s : Config n) :
+lemma qJ {n : ℕ} (p : Fin 4) (s : Config n) :
     reflCfg (consBig p s) = consBig (1 - p) (reflCfg s) := by
   funext i; refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [reflCfg, consBig]
 
-lemma reflCfg_shiftCfg {n : ℕ} (δ : Fin 4) (s : Config n) :
-    reflCfg (shiftCfg δ s) = shiftCfg (-δ) (reflCfg s) := by
-  funext i; simp only [reflCfg, shiftCfg]; abel
+lemma qK {n : ℕ} (δ : Fin 4) (s : Config n) :
+    reflCfg (qC       δ s) = qC       (-δ) (reflCfg s) := by
+  funext i; simp only [reflCfg, qC]; abel
 
 /-! ### Standard alternating configurations `alt0`, `alt4`, `B0`, `B4` -/
 
@@ -2962,32 +2962,32 @@ def B4 : (n : ℕ) → Config n
   | 1 => consBig 2 Fin.elim0
   | n + 2 => consBig 2 (consBig 3 (alt4 n))
 
-lemma alt0_succ : ∀ n, alt0 (n + 1) = consBig 2 (alt4 n)
+lemma qe : ∀ n, alt0 (n + 1) = consBig 2 (alt4 n)
   | 0 => rfl
   | 1 => rfl
   | n + 2 => by
     show consBig 2 (consBig 3 (alt0 (n + 1))) = consBig 2 (consBig 3 (consBig 2 (alt4 n)))
-    rw [alt0_succ n]
+    rw [qe n]
 
-lemma alt4_succ : ∀ n, alt4 (n + 1) = consBig 3 (alt0 n)
+lemma qi : ∀ n, alt4 (n + 1) = consBig 3 (alt0 n)
   | 0 => rfl
   | 1 => rfl
   | n + 2 => by
     show consBig 3 (consBig 2 (alt4 (n + 1))) = consBig 3 (consBig 2 (consBig 3 (alt0 n)))
-    rw [alt4_succ n]
+    rw [qi n]
 
-lemma alt0_in23 : ∀ (n : ℕ) (i : Fin n), alt0 n i = 2 ∨ alt0 n i = 3
+lemma zN : ∀ (n : ℕ) (i : Fin n), alt0 n i = 2 ∨ alt0 n i = 3
   | 0, i => Fin.elim0 i
   | 1, i => by
     refine Fin.lastCases (by left; decide) (fun j => Fin.elim0 j) i
   | n + 2, i => by
     refine Fin.lastCases (by left; simp [alt0]) (fun j => ?_) i
     refine Fin.lastCases (by right; simp [alt0]) (fun r => ?_) j
-    simpa [alt0] using alt0_in23 n r
+    simpa [alt0] using zN n r
 
-lemma alt4_in23 (n : ℕ) (i : Fin n) : alt4 n i = 2 ∨ alt4 n i = 3 := by
-  have h := alt0_in23 (n + 1) i.castSucc
-  rw [alt0_succ] at h
+lemma qo        (n : ℕ) (i : Fin n) : alt4 n i = 2 ∨ alt4 n i = 3 := by
+  have h := zN (n + 1) i.castSucc
+  rw [qe] at h
   simpa using h
 
 lemma B0_in23 : ∀ (n : ℕ) (i : Fin n), B0 n i = 2 ∨ B0 n i = 3
@@ -2997,7 +2997,7 @@ lemma B0_in23 : ∀ (n : ℕ) (i : Fin n), B0 n i = 2 ∨ B0 n i = 3
   | n + 2, i => by
     refine Fin.lastCases (by right; simp [B0]) (fun j => ?_) i
     refine Fin.lastCases (by left; simp [B0]) (fun r => ?_) j
-    simpa [B0] using alt0_in23 n r
+    simpa [B0] using zN n r
 
 lemma B4_in23 : ∀ (n : ℕ) (i : Fin n), B4 n i = 2 ∨ B4 n i = 3
   | 0, i => Fin.elim0 i
@@ -3006,45 +3006,45 @@ lemma B4_in23 : ∀ (n : ℕ) (i : Fin n), B4 n i = 2 ∨ B4 n i = 3
   | n + 2, i => by
     refine Fin.lastCases (by left; simp [B4]) (fun j => ?_) i
     refine Fin.lastCases (by right; simp [B4]) (fun r => ?_) j
-    simpa [B4] using alt4_in23 n r
+    simpa [B4] using qo n r
 
-lemma reflCfg_alt0 : ∀ n, reflCfg (alt0 n) = alt4 n
+lemma qS : ∀ n, reflCfg (alt0 n) = alt4 n
   | 0 => by funext i; exact Fin.elim0 i
   | 1 => by
     funext i; refine Fin.lastCases ?_ (fun j => Fin.elim0 j) i
     simp [reflCfg, alt0, alt4]; decide
   | n + 2 => by
-    simp only [alt0, alt4, reflCfg_consBig, reflCfg_alt0 n]
+    simp only [alt0, alt4, qJ, qS n]
     rfl
 
-lemma reflCfg_alt4 (n : ℕ) : reflCfg (alt4 n) = alt0 n := by
-  rw [← reflCfg_alt0]
+lemma qV           (n : ℕ) : reflCfg (alt4 n) = alt0 n := by
+  rw [← qS]
   funext i; simp [reflCfg]
 
-lemma reflCfg_B4 : ∀ n, reflCfg (B4 n) = B0 n
+lemma qf : ∀ n, reflCfg (B4 n) = B0 n
   | 0 => by funext i; exact Fin.elim0 i
   | 1 => by
     funext i; refine Fin.lastCases ?_ (fun j => Fin.elim0 j) i
     simp [reflCfg, B4, B0]; decide
   | n + 2 => by
-    simp only [B4, B0, reflCfg_consBig, reflCfg_alt4 n]
+    simp only [B4, B0, qJ, qV n]
     rfl
 
-lemma shiftCfg_in {n : ℕ} {s : Config n} (hs : ∀ i, s i = 2 ∨ s i = 3) (δ : Fin 4) (i : Fin n) :
-    shiftCfg δ s i = 2 + δ ∨ shiftCfg δ s i = 3 + δ := by
-  rcases hs i with h | h <;> simp [shiftCfg, h]
+lemma qM {n : ℕ} {s : Config n} (hs : ∀ i, s i = 2 ∨ s i = 3) (δ : Fin 4) (i : Fin n) :
+    qC       δ s i = 2 + δ ∨ qC       δ s i = 3 + δ := by
+  rcases hs i with h | h <;> simp [qC, h]
 
-lemma in23_consBig {n : ℕ} {q : Fin 4} {s : Config n}
+lemma zQ {n : ℕ} {q : Fin 4} {s : Config n}
     (hq : q = 2 ∨ q = 3) (hs : ∀ i, s i = 2 ∨ s i = 3) :
     ∀ i, consBig q s i = 2 ∨ consBig q s i = 3 := by
   intro i; refine Fin.lastCases (by simpa using hq) (fun j => by simpa using hs j) i
 
-lemma clear_of_in {n : ℕ} {s : Config n} {a b p : Fin 4}
+lemma qI {n : ℕ} {s : Config n} {a b p : Fin 4}
     (hs : ∀ i, s i = a ∨ s i = b) (ha : a ≠ p ∧ a ≠ p + 1) (hb : b ≠ p ∧ b ≠ p + 1) :
     ∀ i, s i ≠ p ∧ s i ≠ p + 1 := by
   intro i; rcases hs i with h | h <;> rw [h] <;> assumption
 
-lemma clear_consBig {n : ℕ} {q p : Fin 4} {s : Config n}
+lemma qD {n : ℕ} {q p : Fin 4} {s : Config n}
     (hq : q ≠ p ∧ q ≠ p + 1) (hs : ∀ i, s i ≠ p ∧ s i ≠ p + 1) :
     ∀ i, consBig q s i ≠ p ∧ consBig q s i ≠ p + 1 := by
   intro i
@@ -3059,7 +3059,7 @@ def consP {n : ℕ} (p0 : Fin 4 → Prop) (P : Fin n → Fin 4 → Prop) : Fin (
 
 abbrev P_any {n : ℕ} : Fin n → Fin 4 → Prop := fun _ _ => True
 def P_none : Fin 4 → Prop := fun _ => False
-def P_none_all {n : ℕ} : Fin n → Fin 4 → Prop := fun _ _ => False
+def zZ {n : ℕ} : Fin n → Fin 4 → Prop := fun _ _ => False
 
 @[simp] lemma consP_last {n : ℕ} (p0 : Fin 4 → Prop) (P : Fin n → Fin 4 → Prop) (q : Fin 4) :
     consP p0 P (Fin.last n) q = p0 q := by simp [consP]
@@ -3096,36 +3096,36 @@ lemma AWalk.appendOne {n k : ℕ} {P : Fin n → Fin 4 → Prop} {s u : Config n
   h.trans (.cons d hleg hP .nil)
 
 lemma AWalk.step0 {n : ℕ} (p : Fin 4) (s : Config n) (hclear : ∀ i, s i ≠ p ∧ s i ≠ p + 1) :
-    AWalk (consP (fun q => q = p) P_none_all) 1 (consBig p s) (consBig (p + 1) s) := by
+    AWalk (consP (fun q => q = p) zZ        ) 1 (consBig p s) (consBig (p + 1) s) := by
   have hleg : Legal (consBig p s) (Fin.last n) := by
     intro j hj
     refine Fin.lastCases (fun hlt => (lt_irrefl _ hlt).elim) (fun i _ => ?_) j hj
     simpa using hclear i
-  have h1 : AWalk (consP (fun q => q = p) P_none_all) 1 (consBig p s)
+  have h1 : AWalk (consP (fun q => q = p) zZ) 1 (consBig p s)
       (Function.update (consBig p s) (Fin.last n) (consBig p s (Fin.last n) + 1)) :=
     .cons (Fin.last n) hleg (by simp) .nil
-  simpa [consBig_update_last] using h1
+  simpa [zL] using h1
 
 lemma AWalk.shift {n k : ℕ} {P : Fin n → Fin 4 → Prop} {s t : Config n} (δ : Fin 4)
     (h : AWalk P k s t) :
-    AWalk (fun d p => P d (p - δ)) k (shiftCfg δ s) (shiftCfg δ t) := by
+    AWalk (fun d p => P d (p - δ)) k (qC       δ s) (qC       δ t) := by
   induction h with
   | nil => exact .nil
   | @cons k s' t' d hleg hP _ ih =>
-    have hleg' : Legal (shiftCfg δ s') d := by
+    have hleg' : Legal (qC       δ s') d := by
       intro j hj
       have hl := hleg j hj
-      simp only [shiftCfg]
+      simp only [qC]
       constructor
       · intro heq; exact hl.1 (add_right_cancel heq)
       · intro heq; exact hl.2 (add_right_cancel (b := δ) (by rw [heq]; abel))
-    have hP' : P d (shiftCfg δ s' d - δ) := by simpa [shiftCfg] using hP
-    have hupd : Function.update (shiftCfg δ s') d (shiftCfg δ s' d + 1) =
-        shiftCfg δ (Function.update s' d (s' d + 1)) := by
+    have hP' : P d (qC       δ s' d - δ) := by simpa [qC] using hP
+    have hupd : Function.update (qC δ s') d (qC δ s' d + 1) =
+        qC       δ (Function.update s' d (s' d + 1)) := by
       funext i
       by_cases hi : i = d
-      · subst hi; simp [shiftCfg]; abel
-      · simp [shiftCfg, Function.update_of_ne hi]
+      · subst hi; simp [qC]; abel
+      · simp [qC, Function.update_of_ne hi]
     exact .cons d hleg' hP' (hupd ▸ ih)
 
 lemma AWalk.revReflect {n k : ℕ} {P : Fin n → Fin 4 → Prop} {s t : Config n}
@@ -3166,7 +3166,7 @@ lemma AWalk.addTop {n k : ℕ} {P : Fin n → Fin 4 → Prop} {s t : Config n} (
       intro j hj
       refine Fin.lastCases (fun hlt => (not_lt_of_ge (le_of_lt (Fin.castSucc_lt_last d)) hlt).elim)
         (fun i hi => by simpa using hleg i hi) j hj
-    exact .cons d.castSucc hleg' (by simpa using hP) (by simpa [consBig_update_castSucc] using ih)
+    exact .cons d.castSucc hleg' (by simpa using hP) (by simpa [qh] using ih)
 
 lemma AWalk.insertAt1 {n k : ℕ} {q0 : Fin 4 → Prop} {P : Fin n → Fin 4 → Prop}
     {a b : Fin 4} {s t : Config n} (p1 : Fin 4)
@@ -3197,7 +3197,7 @@ lemma AWalk.insertAt1 {n k : ℕ} {q0 : Fin 4 → Prop} {P : Fin n → Fin 4 →
           (Fin.last (n + 1)) (u (Fin.last n) + 1) =
           consBig (Function.update u (Fin.last n) (u (Fin.last n) + 1) (Fin.last n))
             (consBig p1 (fun i => Function.update u (Fin.last n) (u (Fin.last n) + 1) i.castSucc)) := by
-        rw [consBig_update_last]
+        rw [zL]
         congr 1
         · simp
         · congr 1; funext i; simp
@@ -3214,7 +3214,7 @@ lemma AWalk.insertAt1 {n k : ℕ} {q0 : Fin 4 → Prop} {P : Fin n → Fin 4 →
           d'.castSucc.castSucc (u d'.castSucc + 1) =
           consBig (Function.update u d'.castSucc (u d'.castSucc + 1) (Fin.last n))
             (consBig p1 (fun i => Function.update u d'.castSucc (u d'.castSucc + 1) i.castSucc)) := by
-        rw [consBig_update_castSucc, consBig_update_castSucc]
+        rw [qh, qh]
         congr 1
         · simp [Function.update_of_ne (Fin.ne_of_gt (Fin.castSucc_lt_last d'))]
         · congr 1; funext i
@@ -3254,7 +3254,7 @@ lemma AWalk.insertAt2 {n k : ℕ} {q0 q1 : Fin 4 → Prop} {P : Fin n → Fin 4 
           consBig (Function.update u (Fin.last (n + 1)) (u (Fin.last (n + 1)) + 1) (Fin.last (n + 1)))
             (consBig (Function.update u (Fin.last (n + 1)) (u (Fin.last (n + 1)) + 1) (Fin.last n).castSucc)
               (consBig p2 (fun i => Function.update u (Fin.last (n + 1)) (u (Fin.last (n + 1)) + 1) i.castSucc.castSucc))) := by
-        dsimp only [cfg]; rw [consBig_update_last]
+        dsimp only [cfg]; rw [zL]
         congr 1
         · simp
         · congr 1
@@ -3274,7 +3274,7 @@ lemma AWalk.insertAt2 {n k : ℕ} {q0 q1 : Fin 4 → Prop} {P : Fin n → Fin 4 
             consBig (Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) (Fin.last (n + 1)))
               (consBig (Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) (Fin.last n).castSucc)
                 (consBig p2 (fun i => Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) i.castSucc.castSucc))) := by
-          dsimp only [cfg]; rw [consBig_update_castSucc, consBig_update_last]
+          dsimp only [cfg]; rw [qh, zL]
           congr 1
           · simp [Function.update_of_ne (Fin.ne_of_gt (Fin.castSucc_lt_last _))]
           · congr 1
@@ -3294,7 +3294,7 @@ lemma AWalk.insertAt2 {n k : ℕ} {q0 q1 : Fin 4 → Prop} {P : Fin n → Fin 4 
             consBig (Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) (Fin.last (n + 1)))
               (consBig (Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) (Fin.last n).castSucc)
                 (consBig p2 (fun i => Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) i.castSucc.castSucc))) := by
-          dsimp only [cfg]; rw [consBig_update_castSucc, consBig_update_castSucc, consBig_update_castSucc]
+          dsimp only [cfg]; rw [qh, qh, qh]
           congr 1
           · simp [Function.update_of_ne (Fin.ne_of_gt (Fin.castSucc_lt_last d2.castSucc))]
           · congr 1
@@ -3333,7 +3333,7 @@ lemma AWalk.dropAt1 {n k : ℕ} {q0 : Fin 4 → Prop} {P : Fin n → Fin 4 → P
       have hupd : Function.update cfg (Fin.last n) (u (Fin.last (n + 1)) + 1) =
           consBig (Function.update u (Fin.last (n + 1)) (u (Fin.last (n + 1)) + 1) (Fin.last (n + 1)))
             (fun i => Function.update u (Fin.last (n + 1)) (u (Fin.last (n + 1)) + 1) i.castSucc.castSucc) := by
-        dsimp only [cfg]; rw [consBig_update_last]; congr 1
+        dsimp only [cfg]; rw [zL]; congr 1
         · simp
         · funext i; simp
       exact .cons (Fin.last n) hleg' (by simpa [cfg] using hP) (by simpa [cfg, hupd] using ih)
@@ -3347,7 +3347,7 @@ lemma AWalk.dropAt1 {n k : ℕ} {q0 : Fin 4 → Prop} {P : Fin n → Fin 4 → P
         have hupd : Function.update cfg d2.castSucc (u d2.castSucc.castSucc + 1) =
             consBig (Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) (Fin.last (n + 1)))
               (fun i => Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) i.castSucc.castSucc) := by
-          dsimp only [cfg]; rw [consBig_update_castSucc]; congr 1
+          dsimp only [cfg]; rw [qh]; congr 1
           · simp [Function.update_of_ne (Fin.ne_of_gt (Fin.castSucc_lt_last d2.castSucc))]
           · funext i
             by_cases hi : i = d2
@@ -3391,7 +3391,7 @@ lemma AWalk.swapTop01 {n k : ℕ} {q1 : Fin 4 → Prop} {P : Fin n → Fin 4 →
             consBig (Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) (Fin.last n).castSucc)
               (consBig (Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) (Fin.last (n + 1)))
                 (fun i => Function.update u (Fin.last n).castSucc (u (Fin.last n).castSucc + 1) i.castSucc.castSucc)) := by
-          dsimp only [cfg]; rw [consBig_update_last]; congr 1
+          dsimp only [cfg]; rw [zL]; congr 1
           · simp
           · congr 1
             · simp [Function.update_of_ne (Fin.ne_of_gt (Fin.castSucc_lt_last _))]
@@ -3410,7 +3410,7 @@ lemma AWalk.swapTop01 {n k : ℕ} {q1 : Fin 4 → Prop} {P : Fin n → Fin 4 →
             consBig (Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) (Fin.last n).castSucc)
               (consBig (Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) (Fin.last (n + 1)))
                 (fun i => Function.update u d2.castSucc.castSucc (u d2.castSucc.castSucc + 1) i.castSucc.castSucc)) := by
-          dsimp only [cfg]; rw [consBig_update_castSucc, consBig_update_castSucc]; congr 1
+          dsimp only [cfg]; rw [qh, qh]; congr 1
           · have hne : (Fin.last n).castSucc ≠ d2.castSucc.castSucc :=
               fun h => (Fin.ne_of_gt (Fin.castSucc_lt_last d2)) (Fin.castSucc_injective _ h)
             simp [Function.update_of_ne hne]
@@ -3425,10 +3425,10 @@ lemma AWalk.swapTop01 {n k : ℕ} {q1 : Fin 4 → Prop} {P : Fin n → Fin 4 →
         exact .cons d2.castSucc.castSucc hleg' (by simpa [cfg] using hP) (by simpa [cfg, hupd] using ih hu0')
 
 /-- Swap two adjacent disks `j.castSucc` and `j.succ` when `j.castSucc` never moves (moves `j.succ` down). -/
-def swapAdjCfg {n : ℕ} (j : Fin n) (s : Config (n + 1)) : Config (n + 1) :=
+def qX {n : ℕ} (j : Fin n) (s : Config (n + 1)) : Config (n + 1) :=
   fun i => s (Equiv.swap j.castSucc j.succ i)
 
-lemma swapAdj_lt_of_ne {n : ℕ} (j : Fin n) {x y : Fin (n + 1)}
+lemma zn {n : ℕ} (j : Fin n) {x y : Fin (n + 1)}
     (hxy : ¬ (x = j.castSucc ∧ y = j.succ))
     (hyx : ¬ (x = j.succ ∧ y = j.castSucc)) :
     Equiv.swap j.castSucc j.succ x < Equiv.swap j.castSucc j.succ y ↔ x < y := by
@@ -3438,13 +3438,13 @@ lemma swapAdj_lt_of_ne {n : ℕ} (j : Fin n) {x y : Fin (n + 1)}
 lemma AWalk.swapAdj_leftFixed {n k : ℕ} {P : Fin (n + 1) → Fin 4 → Prop} {s t : Config (n + 1)}
     (j : Fin n) (hfix : ∀ q, ¬ P j.castSucc q)
     (h : AWalk P k s t) :
-    AWalk (fun d q => P (Equiv.swap j.castSucc j.succ d) q) k (swapAdjCfg j s) (swapAdjCfg j t) := by
+    AWalk (fun d q => P (Equiv.swap j.castSucc j.succ d) q) k (qX         j s) (qX         j t) := by
   induction h with
   | nil => exact .nil
   | @cons k s' t' d hleg hP _ ih =>
     let e := Equiv.swap j.castSucc j.succ
     have hd_ne : d ≠ j.castSucc := fun heq => hfix (s' d) (heq ▸ hP)
-    have hleg' : Legal (swapAdjCfg j s') (e d) := by
+    have hleg' : Legal (qX         j s') (e d) := by
       intro x hx
       have hne_pair : ¬ (x = j.castSucc ∧ e d = j.succ) := by
         rintro ⟨_, h2⟩
@@ -3455,84 +3455,84 @@ lemma AWalk.swapAdj_leftFixed {n k : ℕ} {P : Fin (n + 1) → Fin 4 → Prop} {
         · rcases hpair with ⟨rfl, h2⟩
           rw [h2] at hx
           exact (not_lt_of_ge (le_of_lt Fin.castSucc_lt_succ) hx).elim
-        · have := (swapAdj_lt_of_ne j hne_pair hpair).mpr hx
+        · have := (zn j hne_pair hpair).mpr hx
           simpa [e] using this
-      simpa [swapAdjCfg, e] using hleg (e x) hlt
-    have hP' : P (e (e d)) (swapAdjCfg j s' (e d)) := by simpa [swapAdjCfg, e] using hP
-    have hupd : Function.update (swapAdjCfg j s') (e d) (swapAdjCfg j s' (e d) + 1) =
-        swapAdjCfg j (Function.update s' d (s' d + 1)) := by
+      simpa [qX, e] using hleg (e x) hlt
+    have hP' : P (e (e d)) (qX         j s' (e d)) := by simpa [qX, e] using hP
+    have hupd : Function.update (qX j s') (e d) (qX j s' (e d) + 1) =
+        qX         j (Function.update s' d (s' d + 1)) := by
       funext i
       by_cases hi : i = e d
-      · subst hi; simp [swapAdjCfg, e]
+      · subst hi; simp [qX, e]
       · have hei : e i ≠ d := fun h => hi (by simpa [e] using congrArg e h)
-        simp [swapAdjCfg, e, Function.update_of_ne hi, Function.update_of_ne hei]
+        simp [qX, e, Function.update_of_ne hi, Function.update_of_ne hei]
     exact .cons (e d) hleg' hP' (hupd ▸ ih)
 
 lemma AWalk.swapAdj_rightFixed {n k : ℕ} {P : Fin (n + 1) → Fin 4 → Prop} {s t : Config (n + 1)}
     (j : Fin n) (hfix : ∀ q, ¬ P j.succ q)
     (havoid : ∀ q, P j.castSucc q → s j.succ ≠ q ∧ s j.succ ≠ q + 1)
     (h : AWalk P k s t) :
-    AWalk (fun d q => P (Equiv.swap j.castSucc j.succ d) q) k (swapAdjCfg j s) (swapAdjCfg j t) := by
+    AWalk (fun d q => P (Equiv.swap j.castSucc j.succ d) q) k (qX         j s) (qX         j t) := by
   induction h with
   | nil => exact .nil
   | @cons k s' t' d hleg hP _ ih =>
     let e := Equiv.swap j.castSucc j.succ
     have hd_ne : d ≠ j.succ := fun heq => hfix (s' d) (heq ▸ hP)
-    have hleg' : Legal (swapAdjCfg j s') (e d) := by
+    have hleg' : Legal (qX         j s') (e d) := by
       intro x hx
       by_cases hpair : x = j.castSucc ∧ e d = j.succ
       · rcases hpair with ⟨rfl, hd2⟩
         have hd1 : d = j.castSucc := by simpa [e] using congrArg e hd2
         subst hd1
-        simpa [swapAdjCfg, e] using havoid (s' j.castSucc) hP
+        simpa [qX, e] using havoid (s' j.castSucc) hP
       · have hne2 : ¬ (x = j.succ ∧ e d = j.castSucc) := by
           rintro ⟨rfl, h2⟩; rw [h2] at hx; exact not_lt_of_ge (le_of_lt Fin.castSucc_lt_succ) hx
         have hlt : e x < d := by
-          have := (swapAdj_lt_of_ne j hpair hne2).mpr hx
+          have := (zn j hpair hne2).mpr hx
           simpa [e] using this
-        simpa [swapAdjCfg, e] using hleg (e x) hlt
-    have hP' : P (e (e d)) (swapAdjCfg j s' (e d)) := by simpa [swapAdjCfg, e] using hP
+        simpa [qX, e] using hleg (e x) hlt
+    have hP' : P (e (e d)) (qX         j s' (e d)) := by simpa [qX, e] using hP
     have hs_eq : Function.update s' d (s' d + 1) j.succ = s' j.succ :=
       Function.update_of_ne hd_ne.symm _ _
-    have hupd : Function.update (swapAdjCfg j s') (e d) (swapAdjCfg j s' (e d) + 1) =
-        swapAdjCfg j (Function.update s' d (s' d + 1)) := by
+    have hupd : Function.update (qX j s') (e d) (qX j s' (e d) + 1) =
+        qX         j (Function.update s' d (s' d + 1)) := by
       funext i
       by_cases hi : i = e d
-      · subst hi; simp [swapAdjCfg, e]
+      · subst hi; simp [qX, e]
       · have hei : e i ≠ d := fun h => hi (by simpa [e] using congrArg e h)
-        simp [swapAdjCfg, e, Function.update_of_ne hi, Function.update_of_ne hei]
+        simp [qX, e, Function.update_of_ne hi, Function.update_of_ne hei]
     exact .cons (e d) hleg' hP' (hupd ▸ ih (by simpa [hs_eq] using havoid))
 
-lemma swapAdjCfg_top23 {n : ℕ} (a0 a1 a2 a3 : Fin 4) (s : Config n) :
-    swapAdjCfg ⟨n, by omega⟩ (consBig a0 (consBig a1 (consBig a2 (consBig a3 s)))) =
+lemma zo {n : ℕ} (a0 a1 a2 a3 : Fin 4) (s : Config n) :
+    qX         ⟨n, by omega⟩ (consBig a0 (consBig a1 (consBig a2 (consBig a3 s)))) =
     consBig a0 (consBig a1 (consBig a3 (consBig a2 s))) := by
   set j : Fin (n + 3) := ⟨n, by omega⟩
   funext i
   refine Fin.lastCases ?_ (fun i1 => ?_) i
   · have h1 : Fin.last (n + 3) ≠ j.castSucc := by intro h; simp [Fin.ext_iff, j] at h
     have h2 : Fin.last (n + 3) ≠ j.succ := by intro h; simp [Fin.ext_iff, j] at h
-    simp only [swapAdjCfg, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_last]
+    simp only [qX, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_last]
   · refine Fin.lastCases ?_ (fun i2 => ?_) i1
     · have h1 : (Fin.last (n + 2)).castSucc ≠ j.castSucc := by intro h; simp [Fin.ext_iff, j] at h
       have h2 : (Fin.last (n + 2)).castSucc ≠ j.succ := by intro h; simp [Fin.ext_iff, j] at h
-      simp only [swapAdjCfg, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_castSucc, consBig_last]
+      simp only [qX, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_castSucc, consBig_last]
     · refine Fin.lastCases ?_ (fun i3 => ?_) i2
       · have heq : (Fin.last (n + 1)).castSucc.castSucc = j.succ := by simp [Fin.ext_iff, j]
         have hjc : j.castSucc = (Fin.last n).castSucc.castSucc.castSucc := by simp [Fin.ext_iff, j]
-        simp only [swapAdjCfg, consBig_castSucc, consBig_last]
+        simp only [qX, consBig_castSucc, consBig_last]
         rw [heq, Equiv.swap_apply_right, hjc]
         simp only [consBig_castSucc, consBig_last]
       · refine Fin.lastCases ?_ (fun r => ?_) i3
         · have heq : (Fin.last n).castSucc.castSucc.castSucc = j.castSucc := by simp [Fin.ext_iff, j]
           have hjs : j.succ = (Fin.last (n + 1)).castSucc.castSucc := by simp [Fin.ext_iff, j]
-          simp only [swapAdjCfg, consBig_castSucc, consBig_last]
+          simp only [qX, consBig_castSucc, consBig_last]
           rw [heq, Equiv.swap_apply_left, hjs]
           simp only [consBig_castSucc, consBig_last]
         · have h1 : r.castSucc.castSucc.castSucc.castSucc ≠ j.castSucc := by
             intro h; have := r.2; simp [Fin.ext_iff, j] at h; omega
           have h2 : r.castSucc.castSucc.castSucc.castSucc ≠ j.succ := by
             intro h; have := r.2; simp [Fin.ext_iff, j] at h; omega
-          simp only [swapAdjCfg, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_castSucc]
+          simp only [qX, Equiv.swap_apply_of_ne_of_ne h1 h2, consBig_castSucc]
 
 /-! ### Converting `AWalk` to the `walk` predicate of `H2` -/
 
@@ -3557,7 +3557,7 @@ def legalList (s : List (Fin 4)) (d : ℕ) : Bool :=
   | none => false
   | some p => (s.take d).all fun q => q != p && q != p + 1
 
-def runMovesList {n : ℕ} (Pb : Fin n → Fin 4 → Bool) :
+def zh {n : ℕ} (Pb : Fin n → Fin 4 → Bool) :
     List (Fin n) → List (Fin 4) → Option (List (Fin 4))
   | [], s => some s
   | d :: ds, s =>
@@ -3565,34 +3565,34 @@ def runMovesList {n : ℕ} (Pb : Fin n → Fin 4 → Bool) :
     | none => none
     | some p =>
       if legalList s d.1 && Pb d p then
-        runMovesList Pb ds (s.set d.1 (p + 1))
+        zh Pb ds (s.set d.1 (p + 1))
       else none
 
-def listToCfg {n : ℕ} (l : List (Fin 4)) (hl : l.length = n) : Config n :=
+def qQ {n : ℕ} (l : List (Fin 4)) (hl : l.length = n) : Config n :=
   fun i => l[i.1]'(by omega)
 
-lemma listToCfg_nil : listToCfg [] (rfl : ([] : List (Fin 4)).length = 0) = Fin.elim0 := by
+lemma qZ            : qQ        [] (rfl : ([] : List (Fin 4)).length = 0) = Fin.elim0 := by
   funext i; exact Fin.elim0 i
 
-lemma consBig_listToCfg {n : ℕ} (p : Fin 4) (l : List (Fin 4)) (hl : l.length = n) :
-    consBig p (listToCfg l hl) = listToCfg (l ++ [p]) (by simp [hl]) := by
+lemma qR {n : ℕ} (p : Fin 4) (l : List (Fin 4)) (hl : l.length = n) :
+    consBig p (qQ        l hl) = qQ        (l ++ [p]) (by simp [hl]) := by
   funext i
   refine Fin.lastCases ?_ (fun j => ?_) i
-  · simp [listToCfg, hl]
+  · simp [qQ, hl]
   · have hj : j.1 < l.length := by omega
-    simp [listToCfg, List.getElem_append_left hj]
+    simp [qQ, List.getElem_append_left hj]
 
-lemma shiftCfg_listToCfg {n : ℕ} (δ : Fin 4) (l : List (Fin 4)) (hl : l.length = n) :
-    shiftCfg δ (listToCfg l hl) = listToCfg (l.map (· + δ)) (by simp [hl]) := by
-  funext i; simp [shiftCfg, listToCfg]
+lemma qm {n : ℕ} (δ : Fin 4) (l : List (Fin 4)) (hl : l.length = n) :
+    qC       δ (qQ        l hl) = qQ        (l.map (· + δ)) (by simp [hl]) := by
+  funext i; simp [qC, qQ]
 
-lemma zero_eq_listToCfg (n : ℕ) :
-    (fun _ : Fin n => (0 : Fin 4)) = listToCfg (List.replicate n 0) List.length_replicate := by
-  funext i; simp [listToCfg]
+lemma zK (n : ℕ) :
+    (fun _ : Fin n => (0 : Fin 4)) = qQ        (List.replicate n 0) List.length_replicate := by
+  funext i; simp [qQ]
 
 lemma legal_of_legalList {n : ℕ} {s : List (Fin 4)} (hs : s.length = n) (d : Fin n)
     (hok : legalList s d.1 = true) :
-    Legal (listToCfg s hs) d := by
+    Legal (qQ        s hs) d := by
   intro j hj
   have hd : d.1 < s.length := by omega
   have hj' : j.1 < s.length := by omega
@@ -3605,32 +3605,32 @@ lemma legal_of_legalList {n : ℕ} {s : List (Fin 4)} (hs : s.length = n) (d : F
     · simp
   exact hok _ hmem
 
-lemma awalk_of_runMovesList {n : ℕ} {P : Fin n → Fin 4 → Prop} {Pb : Fin n → Fin 4 → Bool}
+lemma qO {n : ℕ} {P : Fin n → Fin 4 → Prop} {Pb : Fin n → Fin 4 → Bool}
     (hPb : ∀ d p, Pb d p = true → P d p)
     (mvs : List (Fin n)) (s t : List (Fin 4)) (hs : s.length = n) (ht : t.length = n)
-    (hok : runMovesList Pb mvs s = some t) :
-    AWalk P mvs.length (listToCfg s hs) (listToCfg t ht) := by
+    (hok : zh Pb mvs s = some t) :
+    AWalk P mvs.length (qQ        s hs) (qQ        t ht) := by
   induction mvs generalizing s with
   | nil =>
-    simp only [runMovesList, Option.some.injEq] at hok
+    simp only [zh, Option.some.injEq] at hok
     subst hok
     exact .nil
   | cons d ds ih =>
     have hd : d.1 < s.length := by omega
-    simp only [runMovesList, List.getElem?_eq_getElem hd] at hok
+    simp only [zh, List.getElem?_eq_getElem hd] at hok
     split_ifs at hok with hcond
     · rw [Bool.and_eq_true] at hcond
       have hleg := legal_of_legalList hs d hcond.1
       have hP := hPb d _ hcond.2
       have hlen : (s.set d.1 (s[d.1]'hd + 1)).length = n := by simp [hs]
       have hrest := ih (s.set d.1 (s[d.1]'hd + 1)) hlen hok
-      have hupd : Function.update (listToCfg s hs) d (listToCfg s hs d + 1) =
-          listToCfg (s.set d.1 (s[d.1]'hd + 1)) hlen := by
+      have hupd : Function.update (qQ s hs) d (qQ s hs d + 1) =
+          qQ        (s.set d.1 (s[d.1]'hd + 1)) hlen := by
         funext i
         by_cases hi : i = d
-        · subst hi; simp [listToCfg, List.getElem_set_self]
+        · subst hi; simp [qQ, List.getElem_set_self]
         · have hne : d.1 ≠ i.1 := fun h => hi (Fin.ext h.symm)
-          simp [listToCfg, Function.update_of_ne hi, List.getElem_set_ne hne]
+          simp [qQ, Function.update_of_ne hi, List.getElem_set_ne hne]
       exact .cons d hleg hP (hupd ▸ hrest)
 
 /-! ### Standard predicates on top disks -/
@@ -3656,7 +3656,7 @@ def P_mid {n : ℕ} : Fin (n + 2) → Fin 4 → Prop :=
 def Pb_T23 {n : ℕ} (d : Fin (n + 2)) (p : Fin 4) : Bool :=
   if d.1 = n + 1 then false else if d.1 = n then (p == 3 || p == 0) else true
 
-lemma Pb_T23_sound {n : ℕ} (d : Fin (n + 2)) (p : Fin 4) (h : Pb_T23 d p = true) :
+lemma za {n : ℕ} (d : Fin (n + 2)) (p : Fin 4) (h : Pb_T23 d p = true) :
     P_T23 d p := by
   refine Fin.lastCases ?_ (fun d1 => ?_) d h
   · simp [Pb_T23]
@@ -3667,7 +3667,7 @@ lemma Pb_T23_sound {n : ℕ} (d : Fin (n + 2)) (p : Fin 4) (h : Pb_T23 d p = tru
 def Pb_Mpre {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) : Bool :=
   if d.1 ≥ n + 1 then false else if d.1 = n then (p == 2) else true
 
-lemma Pb_Mpre_sound {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) (h : Pb_Mpre d p = true) :
+lemma zm {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) (h : Pb_Mpre d p = true) :
     P_Mpre d p := by
   refine Fin.lastCases ?_ (fun d1 => ?_) d h
   · simp [Pb_Mpre]
@@ -3679,23 +3679,23 @@ lemma Pb_Mpre_sound {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) (h : Pb_Mpre d p = t
         · intro h; simp [Pb_Mpre, P_Mpre] at h ⊢; exact h
         · intro _; simp [P_Mpre, P_any]
 
-def Pb_Mpost {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) : Bool :=
+def zv {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) : Bool :=
   if d.1 = n + 3 then (p == 1)
   else if d.1 = n + 2 then (p == 0)
   else if d.1 = n + 1 then (p == 0 || p == 1)
   else if d.1 = n then false
   else true
 
-lemma Pb_Mpost_sound {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) (h : Pb_Mpost d p = true) :
+lemma zk {n : ℕ} (d : Fin (n + 4)) (p : Fin 4) (h : zv d p = true) :
     P_Mpost d p := by
   refine Fin.lastCases ?_ (fun d1 => ?_) d h
-  · intro h; simp [Pb_Mpost, P_Mpost] at h ⊢; exact h
+  · intro h; simp [zv, P_Mpost] at h ⊢; exact h
   · refine Fin.lastCases ?_ (fun d2 => ?_) d1
-    · intro h; simp [Pb_Mpost, P_Mpost] at h ⊢; exact h
+    · intro h; simp [zv, P_Mpost] at h ⊢; exact h
     · refine Fin.lastCases ?_ (fun d3 => ?_) d2
-      · intro h; simp [Pb_Mpost, P_Mpost] at h ⊢; exact h
+      · intro h; simp [zv, P_Mpost] at h ⊢; exact h
       · refine Fin.lastCases ?_ (fun d4 => ?_) d3
-        · simp [Pb_Mpost]
+        · simp [zv]
         · intro _; simp [P_Mpost, P_any]
 
 def Pb_mid {n : ℕ} (d : Fin (n + 2)) (p : Fin 4) : Bool :=
@@ -3743,48 +3743,48 @@ def mvs_W0_7 : List (Fin 7) :=
 
 /-! ### Helper for matching concrete finite configs with `List (Fin 4)` -/
 
-lemma listToCfg_eq_of_eq {n : ℕ} {l₁ l₂ : List (Fin 4)} {h₁ : l₁.length = n} {h₂ : l₂.length = n}
-    (heq : l₁ = l₂) : listToCfg l₁ h₁ = listToCfg l₂ h₂ := by
+lemma qN {n : ℕ} {l₁ l₂ : List (Fin 4)} {h₁ : l₁.length = n} {h₂ : l₂.length = n}
+    (heq : l₁ = l₂) : qQ        l₁ h₁ = qQ        l₂ h₂ := by
   subst heq; rfl
 
 /-! ### 1. Core `-1 mod 4` transitions `T0_AB`, `T0_BA`, `T4_AB`, `T4_BA` -/
 
-def T0_AB_Spec : ℕ → Prop
-  | 0 => AWalk P_any (lenT23 0) (alt0 0) (shiftCfg 3 (B0 0))
-  | 1 => AWalk P_any (lenT23 1) (alt0 1) (shiftCfg 3 (B0 1))
-  | k + 2 => AWalk P_T23 (lenT23 (k + 2)) (alt0 (k + 2)) (shiftCfg 3 (B0 (k + 2)))
+def zO : ℕ → Prop
+  | 0 => AWalk P_any (lenT23 0) (alt0 0) (qC 3 (B0 0))
+  | 1 => AWalk P_any (lenT23 1) (alt0 1) (qC 3 (B0 1))
+  | k + 2 => AWalk P_T23 (lenT23 (k + 2)) (alt0 (k + 2)) (qC 3 (B0 (k + 2)))
 
-def T4_BA_Spec : ℕ → Prop
-  | 0 => AWalk P_any (lenT23 0) (B4 0) (shiftCfg 3 (alt4 0))
-  | 1 => AWalk P_any (lenT23 1) (B4 1) (shiftCfg 3 (alt4 1))
-  | k + 2 => AWalk P_T23 (lenT23 (k + 2)) (B4 (k + 2)) (shiftCfg 3 (alt4 (k + 2)))
+def zP : ℕ → Prop
+  | 0 => AWalk P_any (lenT23 0) (B4 0) (qC 3 (alt4 0))
+  | 1 => AWalk P_any (lenT23 1) (B4 1) (qC 3 (alt4 1))
+  | k + 2 => AWalk P_T23 (lenT23 (k + 2)) (B4 (k + 2)) (qC 3 (alt4 (k + 2)))
 
-lemma T0_BA_of_AB {k : ℕ} (h : T0_AB_Spec (k + 2)) :
-    AWalk P_T32 (lenT32 (k + 2)) (B0 (k + 2)) (shiftCfg 3 (alt0 (k + 2))) := by
+lemma T0_BA_of_AB {k : ℕ} (h : zO (k + 2)) :
+    AWalk P_T32 (lenT32 (k + 2)) (B0 (k + 2)) (qC       3 (alt0 (k + 2))) := by
   have h1 : AWalk P_T23 (lenT23 (k + 2))
-      (consBig 2 (consBig 3 (alt0 k))) (consBig 2 (consBig 1 (shiftCfg 3 (alt0 k)))) := by
-    simpa [T0_AB_Spec, alt0, B0, shiftCfg_consBig] using h
+      (consBig 2 (consBig 3 (alt0 k))) (consBig 2 (consBig 1 (qC       3 (alt0 k)))) := by
+    simpa [zO, alt0, B0, qF] using h
   have hsw := AWalk.swapTop01 (p0 := 2) (by intro p hp; rcases hp with rfl | rfl <;> decide) h1
   have hlen : lenT23 (k + 2) = lenT32 (k + 2) := by
-    rw [lenT23_ge2 (by omega), lenT32_ge2 (by omega)]
-  have hend : consBig 1 (consBig 2 (shiftCfg 3 (alt0 k))) = shiftCfg 3 (alt0 (k + 2)) := by
-    simp [alt0, shiftCfg_consBig]
+    rw [zG         (by omega), zJ         (by omega)]
+  have hend : consBig 1 (consBig 2 (qC       3 (alt0 k))) = qC       3 (alt0 (k + 2)) := by
+    simp [alt0, qF]
   exact hlen ▸ hend ▸ hsw
 
-lemma T4_AB_of_BA {k : ℕ} (h : T4_BA_Spec (k + 2)) :
-    AWalk P_T32 (lenT32 (k + 2)) (alt4 (k + 2)) (shiftCfg 3 (B4 (k + 2))) := by
+lemma T4_AB_of_BA {k : ℕ} (h : zP (k + 2)) :
+    AWalk P_T32 (lenT32 (k + 2)) (alt4 (k + 2)) (qC       3 (B4 (k + 2))) := by
   have h1 : AWalk P_T23 (lenT23 (k + 2))
-      (consBig 2 (consBig 3 (alt4 k))) (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))) := by
-    simpa [T4_BA_Spec, B4, alt4, shiftCfg_consBig] using h
+      (consBig 2 (consBig 3 (alt4 k))) (consBig 2 (consBig 1 (qC       3 (alt4 k)))) := by
+    simpa [zP, B4, alt4, qF] using h
   have hsw := AWalk.swapTop01 (p0 := 2) (by intro p hp; rcases hp with rfl | rfl <;> decide) h1
   have hlen : lenT23 (k + 2) = lenT32 (k + 2) := by
-    rw [lenT23_ge2 (by omega), lenT32_ge2 (by omega)]
-  have hend : consBig 1 (consBig 2 (shiftCfg 3 (alt4 k))) = shiftCfg 3 (B4 (k + 2)) := by
-    simp [B4, shiftCfg_consBig]
+    rw [zG         (by omega), zJ         (by omega)]
+  have hend : consBig 1 (consBig 2 (qC       3 (alt4 k))) = qC       3 (B4 (k + 2)) := by
+    simp [B4, qF]
   exact hlen ▸ hend ▸ hsw
 
-lemma T0_AB_any {k : ℕ} (h : T0_AB_Spec k) :
-    AWalk P_any (lenT23 k) (alt0 k) (shiftCfg 3 (B0 k)) := by
+lemma T0_AB_any {k : ℕ} (h : zO k) :
+    AWalk P_any (lenT23 k) (alt0 k) (qC       3 (B0 k)) := by
   cases k with
   | zero => exact h
   | succ k =>
@@ -3792,8 +3792,8 @@ lemma T0_AB_any {k : ℕ} (h : T0_AB_Spec k) :
     | zero => exact h
     | succ k => exact h.mono (fun _ _ _ => trivial)
 
-lemma T4_BA_any {k : ℕ} (h : T4_BA_Spec k) :
-    AWalk P_any (lenT23 k) (B4 k) (shiftCfg 3 (alt4 k)) := by
+lemma T4_BA_any {k : ℕ} (h : zP k) :
+    AWalk P_any (lenT23 k) (B4 k) (qC       3 (alt4 k)) := by
   cases k with
   | zero => exact h
   | succ k =>
@@ -3801,37 +3801,37 @@ lemma T4_BA_any {k : ℕ} (h : T4_BA_Spec k) :
     | zero => exact h
     | succ k => exact h.mono (fun _ _ _ => trivial)
 
-lemma T0_BA_any : ∀ {k : ℕ}, T0_AB_Spec k →
-    AWalk P_any (lenT32 k) (B0 k) (shiftCfg 3 (alt0 k))
+lemma T0_BA_any : ∀ {k : ℕ}, zO k →
+    AWalk P_any (lenT32 k) (B0 k) (qC 3 (alt0 k))
   | 0, _ => by
-    have : B0 0 = shiftCfg 3 (alt0 0) := by funext i; exact Fin.elim0 i
+    have : B0 0 = qC       3 (alt0 0) := by funext i; exact Fin.elim0 i
     simpa [lenT32, tSeq, this] using (AWalk.nil (P := P_any))
   | 1, _ => by
     have h1 := AWalk.step0 (n := 0) 3 Fin.elim0 (fun i => Fin.elim0 i)
     have h2 := AWalk.step0 (n := 0) 0 Fin.elim0 (fun i => Fin.elim0 i)
     have h12 := (h1.mono (fun _ _ _ => trivial)).trans (h2.mono (fun _ _ _ => trivial))
-    have hend : consBig (1 : Fin 4) Fin.elim0 = shiftCfg 3 (alt0 1) := by
+    have hend : consBig (1 : Fin 4) Fin.elim0 = qC       3 (alt0 1) := by
       funext i; refine Fin.lastCases ?_ (fun j => Fin.elim0 j) i; decide
     simpa [B0, lenT32, hend] using h12
   | k + 2, h => (T0_BA_of_AB h).mono (fun _ _ _ => trivial)
 
-lemma T4_AB_any : ∀ {k : ℕ}, T4_BA_Spec k →
-    AWalk P_any (lenT32 k) (alt4 k) (shiftCfg 3 (B4 k))
+lemma T4_AB_any : ∀ {k : ℕ}, zP k →
+    AWalk P_any (lenT32 k) (alt4 k) (qC 3 (B4 k))
   | 0, _ => by
-    have : alt4 0 = shiftCfg 3 (B4 0) := by funext i; exact Fin.elim0 i
+    have : alt4 0 = qC       3 (B4 0) := by funext i; exact Fin.elim0 i
     simpa [lenT32, tSeq, this] using (AWalk.nil (P := P_any))
   | 1, _ => by
     have h1 := AWalk.step0 (n := 0) 3 Fin.elim0 (fun i => Fin.elim0 i)
     have h2 := AWalk.step0 (n := 0) 0 Fin.elim0 (fun i => Fin.elim0 i)
     have h12 := (h1.mono (fun _ _ _ => trivial)).trans (h2.mono (fun _ _ _ => trivial))
-    have hend : consBig (1 : Fin 4) Fin.elim0 = shiftCfg 3 (B4 1) := by
+    have hend : consBig (1 : Fin 4) Fin.elim0 = qC       3 (B4 1) := by
       funext i; refine Fin.lastCases ?_ (fun j => Fin.elim0 j) i; decide
     simpa [alt4, lenT32, hend] using h12
   | k + 2, h => (T4_AB_of_BA h).mono (fun _ _ _ => trivial)
 
 /-! Helpers for weakening `addTop` chains into `P_T23` -/
 
-lemma P_addTop2_to_T23 {n : ℕ} {P : Fin n → Fin 4 → Prop} :
+lemma qU {n : ℕ} {P : Fin n → Fin 4 → Prop} :
     ∀ d p, consP P_none (consP P_none P) d p → P_T23 d p := by
   intro d p h
   refine Fin.lastCases ?_ (fun d1 => ?_) d h
@@ -3840,76 +3840,76 @@ lemma P_addTop2_to_T23 {n : ℕ} {P : Fin n → Fin 4 → Prop} :
     · simp [P_none]
     · intro _; simp [P_T23, P_any]
 
-lemma P_step1_to_T23 {n : ℕ} {p0 : Fin 4} (hp0 : p0 = 3 ∨ p0 = 0) :
-    ∀ d p, consP P_none (consP (fun q => q = p0) (P_none_all (n := n))) d p → P_T23 d p := by
+lemma zU {n : ℕ} {p0 : Fin 4} (hp0 : p0 = 3 ∨ p0 = 0) :
+    ∀ d p, consP P_none (consP (fun q => q = p0) (zZ         (n := n))) d p → P_T23 d p := by
   intro d p h
   refine Fin.lastCases ?_ (fun d1 => ?_) d h
   · simp [P_none]
   · refine Fin.lastCases ?_ (fun d2 => ?_) d1
     · intro hq; simp [P_T23] at hq ⊢; subst hq; exact hp0
-    · simp [P_none_all]
+    · simp [zZ]
 
-lemma build_T : ∀ k, T0_AB_Spec k ∧ T4_BA_Spec k := by
+lemma build_T : ∀ k, zO         k ∧ zP         k := by
   intro k
   induction k using Nat.strong_induction_on with
   | h k ih =>
     match k with
     | 0 =>
       constructor
-      · have : alt0 0 = shiftCfg 3 (B0 0) := by funext i; exact Fin.elim0 i
-        simpa [T0_AB_Spec, lenT23, tSeq, this] using (AWalk.nil (P := P_any))
-      · have : B4 0 = shiftCfg 3 (alt4 0) := by funext i; exact Fin.elim0 i
-        simpa [T4_BA_Spec, lenT23, tSeq, this] using (AWalk.nil (P := P_any))
+      · have : alt0 0 = qC       3 (B0 0) := by funext i; exact Fin.elim0 i
+        simpa [zO, lenT23, tSeq, this] using (AWalk.nil (P := P_any))
+      · have : B4 0 = qC       3 (alt4 0) := by funext i; exact Fin.elim0 i
+        simpa [zP, lenT23, tSeq, this] using (AWalk.nil (P := P_any))
     | 1 =>
       constructor
-      · have : alt0 1 = shiftCfg 3 (B0 1) := by
+      · have : alt0 1 = qC       3 (B0 1) := by
           funext i; refine Fin.lastCases (by decide) (fun j => Fin.elim0 j) i
-        simpa [T0_AB_Spec, lenT23, this] using (AWalk.nil (P := P_any))
-      · have : B4 1 = shiftCfg 3 (alt4 1) := by
+        simpa [zO, lenT23, this] using (AWalk.nil (P := P_any))
+      · have : B4 1 = qC       3 (alt4 1) := by
           funext i; refine Fin.lastCases (by decide) (fun j => Fin.elim0 j) i
-        simpa [T4_BA_Spec, lenT23, this] using (AWalk.nil (P := P_any))
+        simpa [zP, lenT23, this] using (AWalk.nil (P := P_any))
     | 2 =>
       constructor
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T0_AB_2 [3, 2] [1, 2] rfl rfl (by decide)
-        have h1 : alt0 2 = listToCfg [3, 2] rfl := by
-          simp only [alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (B0 2) = listToCfg [1, 2] rfl := by
-          simp only [B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T0_AB_Spec]; rw [h1, h2]; exact hw
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T4_BA_2 [3, 2] [1, 2] rfl rfl (by decide)
-        have h1 : B4 2 = listToCfg [3, 2] rfl := by
-          simp only [B4, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (alt4 2) = listToCfg [1, 2] rfl := by
-          simp only [alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T4_BA_Spec]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T0_AB_2 [3, 2] [1, 2] rfl rfl (by decide)
+        have h1 : alt0 2 = qQ        [3, 2] rfl := by
+          simp only [alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (B0 2) = qQ        [1, 2] rfl := by
+          simp only [B0, alt0]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zO]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T4_BA_2 [3, 2] [1, 2] rfl rfl (by decide)
+        have h1 : B4 2 = qQ        [3, 2] rfl := by
+          simp only [B4, alt4]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (alt4 2) = qQ        [1, 2] rfl := by
+          simp only [alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zP]; rw [h1, h2]; exact hw
     | 3 =>
       constructor
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T0_AB_3 [2, 3, 2] [1, 1, 2] rfl rfl (by decide)
-        have h1 : alt0 3 = listToCfg [2, 3, 2] rfl := by
-          simp only [alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (B0 3) = listToCfg [1, 1, 2] rfl := by
-          simp only [B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T0_AB_Spec]; rw [h1, h2]; exact hw
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T4_BA_3 [3, 3, 2] [2, 1, 2] rfl rfl (by decide)
-        have h1 : B4 3 = listToCfg [3, 3, 2] rfl := by
-          simp only [B4, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (alt4 3) = listToCfg [2, 1, 2] rfl := by
-          simp only [alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T4_BA_Spec]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T0_AB_3 [2, 3, 2] [1, 1, 2] rfl rfl (by decide)
+        have h1 : alt0 3 = qQ        [2, 3, 2] rfl := by
+          simp only [alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (B0 3) = qQ        [1, 1, 2] rfl := by
+          simp only [B0, alt0]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zO]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T4_BA_3 [3, 3, 2] [2, 1, 2] rfl rfl (by decide)
+        have h1 : B4 3 = qQ        [3, 3, 2] rfl := by
+          simp only [B4, alt4]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (alt4 3) = qQ        [2, 1, 2] rfl := by
+          simp only [alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zP]; rw [h1, h2]; exact hw
     | 4 =>
       constructor
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T0_AB_4 [3, 2, 3, 2] [2, 1, 1, 2] rfl rfl (by decide)
-        have h1 : alt0 4 = listToCfg [3, 2, 3, 2] rfl := by
-          simp only [alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (B0 4) = listToCfg [2, 1, 1, 2] rfl := by
-          simp only [B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T0_AB_Spec]; rw [h1, h2]; exact hw
-      · have hw := awalk_of_runMovesList Pb_T23_sound mvs_T4_BA_4 [2, 3, 3, 2] [1, 2, 1, 2] rfl rfl (by decide)
-        have h1 : B4 4 = listToCfg [2, 3, 3, 2] rfl := by
-          simp only [B4, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        have h2 : shiftCfg 3 (alt4 4) = listToCfg [1, 2, 1, 2] rfl := by
-          simp only [alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-        dsimp only [T4_BA_Spec]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T0_AB_4 [3, 2, 3, 2] [2, 1, 1, 2] rfl rfl (by decide)
+        have h1 : alt0 4 = qQ        [3, 2, 3, 2] rfl := by
+          simp only [alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (B0 4) = qQ        [2, 1, 1, 2] rfl := by
+          simp only [B0, alt0]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zO]; rw [h1, h2]; exact hw
+      · have hw := qO                    za           mvs_T4_BA_4 [2, 3, 3, 2] [1, 2, 1, 2] rfl rfl (by decide)
+        have h1 : B4 4 = qQ        [2, 3, 3, 2] rfl := by
+          simp only [B4, alt4]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
+        have h2 : qC       3 (alt4 4) = qQ        [1, 2, 1, 2] rfl := by
+          simp only [alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+        dsimp only [zP]; rw [h1, h2]; exact hw
     | m + 5 =>
       have h0_1 := T0_AB_any (ih (m + 1) (by omega)).1
       have h0b_1 := T0_BA_any (ih (m + 1) (by omega)).1
@@ -3925,302 +3925,302 @@ lemma build_T : ∀ k, T0_AB_Spec k ∧ T4_BA_Spec k := by
       · -- T0_AB (m + 5): 2 3 2 | alt4 (m + 2) → 2 1 | shift 3 (alt0 (m + 3))
         have s1 : AWalk P_T23 (lenT32 (m + 2))
             (consBig 2 (consBig 3 (consBig 2 (alt4 (m + 2)))))
-            (consBig 2 (consBig 3 (consBig 2 (shiftCfg 3 (B4 (m + 2)))))) :=
-          ((h4_2.addTop 2).addTop 3).addTop 2 |>.mono P_addTop2_to_T23
+            (consBig 2 (consBig 3 (consBig 2 (qC 3 (B4 (m + 2)))))) :=
+          ((h4_2.addTop 2).addTop 3).addTop 2 |>.mono qU
         have s2 : AWalk P_T23 1
-            (consBig 2 (consBig 3 (consBig 2 (shiftCfg 3 (B4 (m + 2))))))
-            (consBig 2 (consBig 0 (consBig 2 (shiftCfg 3 (B4 (m + 2)))))) :=
-          ((AWalk.step0 3 _ (clear_consBig (by decide)
-              (clear_of_in (shiftCfg_in (B4_in23 _) 3) (by decide) (by decide)))).addTop 2).mono
-            (P_step1_to_T23 (Or.inl rfl))
+            (consBig 2 (consBig 3 (consBig 2 (qC 3 (B4 (m + 2))))))
+            (consBig 2 (consBig 0 (consBig 2 (qC 3 (B4 (m + 2)))))) :=
+          ((AWalk.step0 3 _ (qD            (by decide)
+              (qI          (qM          (B4_in23 _) 3) (by decide) (by decide)))).addTop 2).mono
+            (zU (Or.inl rfl))
         have s3 : AWalk P_T23 (lenT23 (m + 2))
-            (consBig 2 (consBig 0 (consBig 2 (shiftCfg 3 (B4 (m + 2))))))
-            (consBig 2 (consBig 0 (consBig 2 (shiftCfg 2 (alt4 (m + 2)))))) := by
-          have w := ((h4b_2.shift 3).addTop 2).addTop 0 |>.addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg] using w
+            (consBig 2 (consBig 0 (consBig 2 (qC 3 (B4 (m + 2))))))
+            (consBig 2 (consBig 0 (consBig 2 (qC       2 (alt4 (m + 2)))))) := by
+          have w := ((h4b_2.shift 3).addTop 2).addTop 0 |>.addTop 2 |>.mono qU
+          simpa [qE] using w
         have s4 : AWalk P_T23 1
-            (consBig 2 (consBig 0 (consBig 2 (shiftCfg 2 (alt4 (m + 2))))))
-            (consBig 2 (consBig 0 (consBig 3 (shiftCfg 2 (alt4 (m + 2)))))) :=
-          (((AWalk.step0 2 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 2) (by decide) (by decide))).addTop 0).addTop 2).mono
-            P_addTop2_to_T23
-        have eq45 : shiftCfg 2 (alt4 (m + 2)) = consBig 1 (shiftCfg 2 (alt0 (m + 1))) := by
-          rw [alt4_succ, shiftCfg_consBig]; rfl
+            (consBig 2 (consBig 0 (consBig 2 (qC 2 (alt4 (m + 2))))))
+            (consBig 2 (consBig 0 (consBig 3 (qC 2 (alt4 (m + 2)))))) :=
+          (((AWalk.step0 2 _ (qI          (qM          (qo        _) 2) (by decide) (by decide))).addTop 0).addTop 2).mono
+            qU
+        have eq45 : qC       2 (alt4 (m + 2)) = consBig 1 (qC       2 (alt0 (m + 1))) := by
+          rw [qi, qF]; rfl
         have s5 : AWalk P_T23 (lenT23 (m + 1))
-            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 2 (alt0 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 1 (B0 (m + 1))))))) := by
-          have w := ((((h0_1.shift 2).addTop 1).addTop 3).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg] using w
+            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC 2 (alt0 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC       1 (B0 (m + 1))))))) := by
+          have w := ((((h0_1.shift 2).addTop 1).addTop 3).addTop 0).addTop 2 |>.mono qU
+          simpa [qE] using w
         have s6 : AWalk P_T23 1
-            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 1 (B0 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 3 (consBig 2 (shiftCfg 1 (B0 (m + 1))))))) :=
-          ((((AWalk.step0 1 _ (clear_of_in (shiftCfg_in (B0_in23 _) 1) (by decide) (by decide))).addTop 3).addTop 0).addTop 2).mono
-            P_addTop2_to_T23
+            (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC 1 (B0 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 3 (consBig 2 (qC 1 (B0 (m + 1))))))) :=
+          ((((AWalk.step0 1 _ (qI          (qM          (B0_in23 _) 1) (by decide) (by decide))).addTop 3).addTop 0).addTop 2).mono
+            qU
         have s7 : AWalk P_T23 (lenT32 (m + 1))
-            (consBig 2 (consBig 0 (consBig 3 (consBig 2 (shiftCfg 1 (B0 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 3 (consBig 2 (qC 1 (B0 (m + 1)))))))
             (consBig 2 (consBig 0 (consBig 3 (consBig 2 (alt0 (m + 1)))))) := by
-          have w := ((((h0b_1.shift 1).addTop 2).addTop 3).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+          have w := ((((h0b_1.shift 1).addTop 2).addTop 3).addTop 0).addTop 2 |>.mono qU
+          simpa [qE, qL] using w
         have s8 : AWalk P_T23 1
             (consBig 2 (consBig 0 (consBig 3 (consBig 2 (alt0 (m + 1))))))
             (consBig 2 (consBig 1 (consBig 3 (consBig 2 (alt0 (m + 1)))))) :=
-          ((AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide)
-              (clear_of_in (alt0_in23 _) (by decide) (by decide))))).addTop 2).mono
-            (P_step1_to_T23 (Or.inr rfl))
+          ((AWalk.step0 0 _ (qD            (by decide) (qD            (by decide)
+              (qI          (zN        _) (by decide) (by decide))))).addTop 2).mono
+            (zU (Or.inr rfl))
         have s9 : AWalk P_T23 (lenT32 (m + 3))
             (consBig 2 (consBig 1 (B0 (m + 3))))
-            (consBig 2 (consBig 1 (shiftCfg 3 (alt0 (m + 3))))) :=
-          ((h0b_3.addTop 1).addTop 2).mono P_addTop2_to_T23
+            (consBig 2 (consBig 1 (qC 3 (alt0 (m + 3))))) :=
+          ((h0b_3.addTop 1).addTop 2).mono qU
         have hall := (((((((s1.trans s2).trans s3).trans s4).trans (eq45 ▸ s5)).trans s6).trans s7).trans s8).trans s9
         have hlen :
             lenT32 (m + 2) + 1 + lenT23 (m + 2) + 1 + lenT23 (m + 1) + 1 + lenT32 (m + 1) + 1 + lenT32 (m + 3) =
             lenT23 (m + 5) := by
-          have p1 := lenT_pair_sum (m + 1)
-          have p2 := lenT_pair_sum' (m + 2)
-          rw [lenT32_ge2 (k := m + 3) (by omega), lenT23_ge2 (k := m + 5) (by omega)]
-          have hp := tSeq_pos (m + 3)
+          have p1 := zl (m + 1)
+          have p2 := zi (m + 2)
+          rw [zJ         (k := m + 3) (by omega), zG         (k := m + 5) (by omega)]
+          have hp := zF (m + 3)
           have hrec := tSeq_rec m
           omega
         have hstart : consBig 2 (consBig 3 (consBig 2 (alt4 (m + 2)))) = alt0 (m + 5) := by
           show consBig 2 (consBig 3 (consBig 2 (alt4 (m + 2)))) = consBig 2 (consBig 3 (alt0 (m + 3)))
-          rw [alt0_succ]
-        have hend : consBig 2 (consBig 1 (shiftCfg 3 (alt0 (m + 3)))) = shiftCfg 3 (B0 (m + 5)) := by
-          simp [B0, shiftCfg_consBig]
-        dsimp only [T0_AB_Spec]
+          rw [qe]
+        have hend : consBig 2 (consBig 1 (qC       3 (alt0 (m + 3)))) = qC       3 (B0 (m + 5)) := by
+          simp [B0, qF]
+        dsimp only [zO]
         exact hstart ▸ hend ▸ hall.castLen hlen
       · -- T4_BA (m + 5): 2 3 | alt4 (m + 3) → 2 1 | shift 3 (alt4 (m + 3))
         have s1 : AWalk P_T23 (lenT32 (m + 3))
             (consBig 2 (consBig 3 (alt4 (m + 3))))
-            (consBig 2 (consBig 3 (shiftCfg 3 (B4 (m + 3))))) :=
-          ((h4_3.addTop 3).addTop 2).mono P_addTop2_to_T23
+            (consBig 2 (consBig 3 (qC 3 (B4 (m + 3))))) :=
+          ((h4_3.addTop 3).addTop 2).mono qU
         have s2 : AWalk P_T23 1
-            (consBig 2 (consBig 3 (shiftCfg 3 (B4 (m + 3)))))
-            (consBig 2 (consBig 0 (shiftCfg 3 (B4 (m + 3))))) :=
-          ((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (B4_in23 _) 3) (by decide) (by decide))).addTop 2).mono
-            (P_step1_to_T23 (Or.inl rfl))
-        have eq23 : shiftCfg 3 (B4 (m + 3)) = consBig 1 (consBig 2 (shiftCfg 3 (alt4 (m + 1)))) := by
-          simp [B4, shiftCfg_consBig]
+            (consBig 2 (consBig 3 (qC 3 (B4 (m + 3)))))
+            (consBig 2 (consBig 0 (qC 3 (B4 (m + 3))))) :=
+          ((AWalk.step0 3 _ (qI          (qM          (B4_in23 _) 3) (by decide) (by decide))).addTop 2).mono
+            (zU (Or.inl rfl))
+        have eq23 : qC       3 (B4 (m + 3)) = consBig 1 (consBig 2 (qC       3 (alt4 (m + 1)))) := by
+          simp [B4, qF]
         have s3 : AWalk P_T23 (lenT32 (m + 1))
-            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (shiftCfg 3 (alt4 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (shiftCfg 2 (B4 (m + 1))))))) := by
-          have w := ((((h4_1.shift 3).addTop 2).addTop 1).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg] using w
+            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (qC 3 (alt4 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (qC       2 (B4 (m + 1))))))) := by
+          have w := ((((h4_1.shift 3).addTop 2).addTop 1).addTop 0).addTop 2 |>.mono qU
+          simpa [qE] using w
         have s4 : AWalk P_T23 1
-            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (shiftCfg 2 (B4 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (shiftCfg 2 (B4 (m + 1))))))) :=
-          ((((AWalk.step0 2 _ (clear_of_in (shiftCfg_in (B4_in23 _) 2) (by decide) (by decide))).addTop 1).addTop 0).addTop 2).mono
-            P_addTop2_to_T23
+            (consBig 2 (consBig 0 (consBig 1 (consBig 2 (qC 2 (B4 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (qC 2 (B4 (m + 1))))))) :=
+          ((((AWalk.step0 2 _ (qI          (qM          (B4_in23 _) 2) (by decide) (by decide))).addTop 1).addTop 0).addTop 2).mono
+            qU
         have s5 : AWalk P_T23 (lenT23 (m + 1))
-            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (shiftCfg 2 (B4 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (shiftCfg 1 (alt4 (m + 1))))))) := by
-          have w := ((((h4b_1.shift 2).addTop 3).addTop 1).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg] using w
+            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (qC 2 (B4 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (qC       1 (alt4 (m + 1))))))) := by
+          have w := ((((h4b_1.shift 2).addTop 3).addTop 1).addTop 0).addTop 2 |>.mono qU
+          simpa [qE] using w
         have s6 : AWalk P_T23 1
-            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (shiftCfg 1 (alt4 (m + 1)))))))
-            (consBig 2 (consBig 0 (consBig 2 (consBig 3 (shiftCfg 1 (alt4 (m + 1))))))) :=
-          (((AWalk.step0 1 _ (clear_consBig (by decide)
-              (clear_of_in (shiftCfg_in (alt4_in23 _) 1) (by decide) (by decide)))).addTop 0).addTop 2).mono
-            P_addTop2_to_T23
-        have eq67 : consBig 3 (shiftCfg 1 (alt4 (m + 1))) = shiftCfg 1 (alt0 (m + 2)) := by
-          rw [alt0_succ, shiftCfg_consBig]; rfl
+            (consBig 2 (consBig 0 (consBig 1 (consBig 3 (qC 1 (alt4 (m + 1)))))))
+            (consBig 2 (consBig 0 (consBig 2 (consBig 3 (qC 1 (alt4 (m + 1))))))) :=
+          (((AWalk.step0 1 _ (qD            (by decide)
+              (qI          (qM          (qo        _) 1) (by decide) (by decide)))).addTop 0).addTop 2).mono
+            qU
+        have eq67 : consBig 3 (qC       1 (alt4 (m + 1))) = qC       1 (alt0 (m + 2)) := by
+          rw [qe, qF]; rfl
         have s7 : AWalk P_T23 (lenT23 (m + 2))
-            (consBig 2 (consBig 0 (consBig 2 (shiftCfg 1 (alt0 (m + 2))))))
+            (consBig 2 (consBig 0 (consBig 2 (qC 1 (alt0 (m + 2))))))
             (consBig 2 (consBig 0 (consBig 2 (B0 (m + 2))))) := by
-          have w := (((h0_2.shift 1).addTop 2).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-          simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+          have w := (((h0_2.shift 1).addTop 2).addTop 0).addTop 2 |>.mono qU
+          simpa [qE, qL] using w
         have s8 : AWalk P_T23 1
             (consBig 2 (consBig 0 (consBig 2 (B0 (m + 2)))))
             (consBig 2 (consBig 1 (consBig 2 (B0 (m + 2))))) :=
-          ((AWalk.step0 0 _ (clear_consBig (by decide)
-              (clear_of_in (B0_in23 _) (by decide) (by decide)))).addTop 2).mono
-            (P_step1_to_T23 (Or.inr rfl))
+          ((AWalk.step0 0 _ (qD            (by decide)
+              (qI          (B0_in23 _) (by decide) (by decide)))).addTop 2).mono
+            (zU (Or.inr rfl))
         have s9 : AWalk P_T23 (lenT32 (m + 2))
             (consBig 2 (consBig 1 (consBig 2 (B0 (m + 2)))))
-            (consBig 2 (consBig 1 (consBig 2 (shiftCfg 3 (alt0 (m + 2)))))) :=
-          (((h0b_2.addTop 2).addTop 1).addTop 2).mono P_addTop2_to_T23
+            (consBig 2 (consBig 1 (consBig 2 (qC 3 (alt0 (m + 2)))))) :=
+          (((h0b_2.addTop 2).addTop 1).addTop 2).mono qU
         have hall := (((((((s1.trans s2).trans (eq23 ▸ s3)).trans s4).trans s5).trans s6).trans (eq67 ▸ s7)).trans s8).trans s9
         have hlen :
             lenT32 (m + 3) + 1 + lenT32 (m + 1) + 1 + lenT23 (m + 1) + 1 + lenT23 (m + 2) + 1 + lenT32 (m + 2) =
             lenT23 (m + 5) := by
-          have p1 := lenT_pair_sum' (m + 1)
-          have p2 := lenT_pair_sum (m + 2)
-          rw [lenT32_ge2 (k := m + 3) (by omega), lenT23_ge2 (k := m + 5) (by omega)]
-          have hp := tSeq_pos (m + 3)
+          have p1 := zi (m + 1)
+          have p2 := zl (m + 2)
+          rw [zJ         (k := m + 3) (by omega), zG         (k := m + 5) (by omega)]
+          have hp := zF (m + 3)
           have hrec := tSeq_rec m
           omega
         have hstart : consBig 2 (consBig 3 (alt4 (m + 3))) = B4 (m + 5) := rfl
-        have hend : consBig 2 (consBig 1 (consBig 2 (shiftCfg 3 (alt0 (m + 2))))) =
-            shiftCfg 3 (alt4 (m + 5)) := by
-          rw [alt4, alt4_succ, shiftCfg_consBig, shiftCfg_consBig, shiftCfg_consBig]; rfl
-        dsimp only [T4_BA_Spec]
+        have hend : consBig 2 (consBig 1 (consBig 2 (qC 3 (alt0 (m + 2))))) =
+            qC       3 (alt4 (m + 5)) := by
+          rw [alt4, qi, qF, qF, qF]; rfl
+        dsimp only [zP]
         exact hstart ▸ hend ▸ hall.castLen hlen
 
 /-! Export clean wrappers for `T0_AB`, `T0_BA`, `T4_AB`, `T4_BA`, and `T_del4` -/
 
-lemma walk_T0_AB (k : ℕ) : AWalk P_any (lenT23 k) (alt0 k) (shiftCfg 3 (B0 k)) :=
+lemma zV (k : ℕ) : AWalk P_any (lenT23 k) (alt0 k) (qC 3 (B0 k)) :=
   T0_AB_any (build_T k).1
 
-lemma walk_T0_BA (k : ℕ) : AWalk P_any (lenT32 k) (B0 k) (shiftCfg 3 (alt0 k)) :=
+lemma zS (k : ℕ) : AWalk P_any (lenT32 k) (B0 k) (qC 3 (alt0 k)) :=
   T0_BA_any (build_T k).1
 
-lemma walk_T4_BA (k : ℕ) : AWalk P_any (lenT23 k) (B4 k) (shiftCfg 3 (alt4 k)) :=
+lemma zb (k : ℕ) : AWalk P_any (lenT23 k) (B4 k) (qC 3 (alt4 k)) :=
   T4_BA_any (build_T k).2
 
-lemma walk_T4_AB (k : ℕ) : AWalk P_any (lenT32 k) (alt4 k) (shiftCfg 3 (B4 k)) :=
+lemma zd (k : ℕ) : AWalk P_any (lenT32 k) (alt4 k) (qC 3 (B4 k)) :=
   T4_AB_any (build_T k).2
 
-lemma walk_T0_AB_P (k : ℕ) :
-    AWalk P_T23 (tSeq (k + 2) - 1) (alt0 (k + 2)) (shiftCfg 3 (B0 (k + 2))) := by
-  simpa [T0_AB_Spec, lenT23_ge2 (show 2 ≤ k + 2 by omega)] using (build_T (k + 2)).1
+lemma zg (k : ℕ) :
+    AWalk P_T23 (tSeq (k + 2) - 1) (alt0 (k + 2)) (qC       3 (B0 (k + 2))) := by
+  simpa [zO        , zG         (show 2 ≤ k + 2 by omega)] using (build_T (k + 2)).1
 
 lemma walk_T0_BA_P (k : ℕ) :
-    AWalk P_T32 (tSeq (k + 2) - 1) (B0 (k + 2)) (shiftCfg 3 (alt0 (k + 2))) := by
-  simpa [lenT32_ge2 (show 2 ≤ k + 2 by omega)] using T0_BA_of_AB (build_T (k + 2)).1
+    AWalk P_T32 (tSeq (k + 2) - 1) (B0 (k + 2)) (qC       3 (alt0 (k + 2))) := by
+  simpa [zJ         (show 2 ≤ k + 2 by omega)] using T0_BA_of_AB (build_T (k + 2)).1
 
 lemma walk_T4_AB_P (k : ℕ) :
-    AWalk P_T32 (tSeq (k + 2) - 1) (alt4 (k + 2)) (shiftCfg 3 (B4 (k + 2))) := by
-  simpa [lenT32_ge2 (show 2 ≤ k + 2 by omega)] using T4_AB_of_BA (build_T (k + 2)).2
+    AWalk P_T32 (tSeq (k + 2) - 1) (alt4 (k + 2)) (qC       3 (B4 (k + 2))) := by
+  simpa [zJ         (show 2 ≤ k + 2 by omega)] using T4_AB_of_BA (build_T (k + 2)).2
 
 lemma walk_T_del4 (k : ℕ) :
-    AWalk P_any (tSeq (k + 2) - 1) (consBig 3 (alt4 k)) (shiftCfg 3 (consBig 2 (alt4 k))) := by
+    AWalk P_any (tSeq (k + 2) - 1) (consBig 3 (alt4 k)) (qC       3 (consBig 2 (alt4 k))) := by
   have h1 : AWalk P_T32 (tSeq (k + 2) - 1)
-      (consBig 3 (consBig 2 (alt4 k))) (consBig 1 (consBig 2 (shiftCfg 3 (alt4 k)))) := by
-    simpa [alt4, B4, shiftCfg_consBig] using walk_T4_AB_P k
+      (consBig 3 (consBig 2 (alt4 k))) (consBig 1 (consBig 2 (qC       3 (alt4 k)))) := by
+    simpa [alt4, B4, qF] using walk_T4_AB_P k
   have hd := AWalk.dropAt1 h1
-  have hend : consBig 1 (shiftCfg 3 (alt4 k)) = shiftCfg 3 (consBig 2 (alt4 k)) := by
-    simp [shiftCfg_consBig]
+  have hend : consBig 1 (qC       3 (alt4 k)) = qC       3 (consBig 2 (alt4 k)) := by
+    simp [qF]
   exact hend ▸ hd.mono (fun _ _ _ => trivial)
 
 /-! ### 2. `B`-tail shifts `TB4_23`, `TB4_32`, `TB0_23`, `TB0_32`, `T_del_B0` -/
 
-lemma walk_TB4_23 (m : ℕ) :
+lemma zs (m : ℕ) :
     AWalk P_T23 (tSeq (m + 4) - 1)
       (consBig 2 (consBig 3 (B4 (m + 2))))
-      (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 2))))) := by
+      (qC       3 (consBig 3 (consBig 2 (B4 (m + 2))))) := by
   cases m with
   | zero =>
-    have h4 := walk_T0_AB_P 2
+    have h4 := zg 2
     have hstart : alt0 4 = consBig 2 (consBig 3 (B4 2)) := by
       simp only [alt0, B4, alt4]
-    have hend : shiftCfg 3 (B0 4) = shiftCfg 3 (consBig 3 (consBig 2 (B4 2))) := by
+    have hend : qC       3 (B0 4) = qC       3 (consBig 3 (consBig 2 (B4 2))) := by
       simp only [B0, alt0, B4, alt4]
     rwa [hstart, hend] at h4
   | succ r =>
     -- n = r + 5: consBig 2 (consBig 3 (B4 (r + 3))) → consBig 2 (consBig 1 (shiftCfg 3 (B4 (r + 3))))
     have s1 : AWalk P_T23 (lenT23 (r + 3))
         (consBig 2 (consBig 3 (B4 (r + 3))))
-        (consBig 2 (consBig 3 (shiftCfg 3 (alt4 (r + 3))))) :=
-      (((walk_T4_BA (r + 3)).addTop 3).addTop 2).mono P_addTop2_to_T23
+        (consBig 2 (consBig 3 (qC 3 (alt4 (r + 3))))) :=
+      (((zb (r + 3)).addTop 3).addTop 2).mono qU
     have s2 : AWalk P_T23 1
-        (consBig 2 (consBig 3 (shiftCfg 3 (alt4 (r + 3)))))
-        (consBig 2 (consBig 0 (shiftCfg 3 (alt4 (r + 3))))) :=
-      ((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 3) (by decide) (by decide))).addTop 2).mono
-        (P_step1_to_T23 (Or.inl rfl))
-    have eq23 : shiftCfg 3 (alt4 (r + 3)) = consBig 2 (consBig 1 (shiftCfg 3 (alt4 (r + 1)))) := by
-      simp [alt4, shiftCfg_consBig]
+        (consBig 2 (consBig 3 (qC 3 (alt4 (r + 3)))))
+        (consBig 2 (consBig 0 (qC 3 (alt4 (r + 3))))) :=
+      ((AWalk.step0 3 _ (qI          (qM          (qo        _) 3) (by decide) (by decide))).addTop 2).mono
+        (zU (Or.inl rfl))
+    have eq23 : qC       3 (alt4 (r + 3)) = consBig 2 (consBig 1 (qC       3 (alt4 (r + 1)))) := by
+      simp [alt4, qF]
     have s3 : AWalk P_T23 (lenT32 (r + 1))
-        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 (r + 1)))))))
-        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (shiftCfg 2 (B4 (r + 1))))))) := by
-      have w := (((((walk_T4_AB (r + 1)).shift 3).addTop 1).addTop 2).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-      simpa [shiftCfg_shiftCfg] using w
+        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (qC 3 (alt4 (r + 1)))))))
+        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (qC       2 (B4 (r + 1))))))) := by
+      have w := (((((zd (r + 1)).shift 3).addTop 1).addTop 2).addTop 0).addTop 2 |>.mono qU
+      simpa [qE] using w
     have s4 : AWalk P_T23 1
-        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (shiftCfg 2 (B4 (r + 1)))))))
-        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 2 (B4 (r + 1))))))) :=
-      (((AWalk.step0 2 _ (clear_consBig (by decide)
-          (clear_of_in (shiftCfg_in (B4_in23 _) 2) (by decide) (by decide)))).addTop 0).addTop 2).mono
-        P_addTop2_to_T23
+        (consBig 2 (consBig 0 (consBig 2 (consBig 1 (qC 2 (B4 (r + 1)))))))
+        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC 2 (B4 (r + 1))))))) :=
+      (((AWalk.step0 2 _ (qD            (by decide)
+          (qI          (qM          (B4_in23 _) 2) (by decide) (by decide)))).addTop 0).addTop 2).mono
+        qU
     have s5 : AWalk P_T23 (lenT23 (r + 1))
-        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 2 (B4 (r + 1)))))))
-        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 1 (alt4 (r + 1))))))) := by
-      have w := (((((walk_T4_BA (r + 1)).shift 2).addTop 1).addTop 3).addTop 0).addTop 2 |>.mono P_addTop2_to_T23
-      simpa [shiftCfg_shiftCfg] using w
+        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC 2 (B4 (r + 1)))))))
+        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC       1 (alt4 (r + 1))))))) := by
+      have w := (((((zb (r + 1)).shift 2).addTop 1).addTop 3).addTop 0).addTop 2 |>.mono qU
+      simpa [qE] using w
     have s6 : AWalk P_T23 1
-        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (shiftCfg 1 (alt4 (r + 1)))))))
-        (consBig 2 (consBig 0 (consBig 3 (consBig 2 (shiftCfg 1 (alt4 (r + 1))))))) :=
-      ((((AWalk.step0 1 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 1) (by decide) (by decide))).addTop 3).addTop 0).addTop 2).mono
-        P_addTop2_to_T23
+        (consBig 2 (consBig 0 (consBig 3 (consBig 1 (qC 1 (alt4 (r + 1)))))))
+        (consBig 2 (consBig 0 (consBig 3 (consBig 2 (qC 1 (alt4 (r + 1))))))) :=
+      ((((AWalk.step0 1 _ (qI          (qM          (qo        _) 1) (by decide) (by decide))).addTop 3).addTop 0).addTop 2).mono
+        qU
     -- Step 7: T0_AB (r + 2) [rel 1] on (consBig 3 (shiftCfg 1 (alt4 (r + 1)))) with frozen 2 inserted at pos 1!
     have s7 : AWalk P_T23 (tSeq (r + 2) - 1)
-        (consBig 2 (consBig 0 (consBig 3 (consBig 2 (shiftCfg 1 (alt4 (r + 1)))))))
+        (consBig 2 (consBig 0 (consBig 3 (consBig 2 (qC 1 (alt4 (r + 1)))))))
         (consBig 2 (consBig 0 (consBig 3 (consBig 2 (consBig 2 (alt0 r)))))) := by
       have w0 : AWalk (consP P_none P_any) (tSeq (r + 2) - 1)
-          (consBig 3 (shiftCfg 1 (alt4 (r + 1))))
+          (consBig 3 (qC 1 (alt4 (r + 1))))
           (consBig 3 (consBig 2 (alt0 r))) := by
-        have h := (walk_T0_AB_P r).shift 1
-        have hstart : shiftCfg 1 (alt0 (r + 2)) = consBig 3 (shiftCfg 1 (alt4 (r + 1))) := by
-          rw [alt0_succ, shiftCfg_consBig]; rfl
-        have hend : shiftCfg 1 (shiftCfg 3 (B0 (r + 2))) = consBig 3 (consBig 2 (alt0 r)) := by
-          simp [shiftCfg_shiftCfg, shiftCfg_zero, B0]
+        have h := (zg r).shift 1
+        have hstart : qC       1 (alt0 (r + 2)) = consBig 3 (qC       1 (alt4 (r + 1))) := by
+          rw [qe, qF]; rfl
+        have hend : qC       1 (qC       3 (B0 (r + 2))) = consBig 3 (consBig 2 (alt0 r)) := by
+          simp [qE, qL, B0]
         rw [hstart, hend] at h
         exact h.mono (fun d p hp => by
           refine Fin.lastCases ?_ (fun _ _ => by simp [P_any]) d hp
           simp [P_T23, P_none])
       have w1 := AWalk.insertAt1 (p1 := 2) (by intro p hp; exact hp.elim) w0
-      exact ((w1.addTop 0).addTop 2).mono P_addTop2_to_T23
+      exact ((w1.addTop 0).addTop 2).mono qU
     have s8 : AWalk P_T23 1
         (consBig 2 (consBig 0 (consBig 3 (consBig 2 (consBig 2 (alt0 r))))))
         (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (alt0 r)))))) :=
-      ((AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-          (clear_of_in (alt0_in23 _) (by decide) (by decide)))))).addTop 2).mono
-        (P_step1_to_T23 (Or.inr rfl))
+      ((AWalk.step0 0 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+          (qI          (zN        _) (by decide) (by decide)))))).addTop 2).mono
+        (zU (Or.inr rfl))
     -- Step 9: T0_BA (r + 2) [rel 0] on (consBig 3 (consBig 2 (alt0 r))) with frozen 2 inserted at pos 1!
     have s9 : AWalk P_T23 (tSeq (r + 2) - 1)
         (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (alt0 r))))))
-        (consBig 2 (consBig 1 (consBig 1 (consBig 2 (shiftCfg 3 (alt4 (r + 1))))))) := by
+        (consBig 2 (consBig 1 (consBig 1 (consBig 2 (qC       3 (alt4 (r + 1))))))) := by
       have w0 : AWalk (consP (fun p => p = 3 ∨ p = 0) P_any) (tSeq (r + 2) - 1)
           (consBig 3 (consBig 2 (alt0 r)))
-          (consBig 1 (shiftCfg 3 (alt4 (r + 1)))) := by
+          (consBig 1 (qC       3 (alt4 (r + 1)))) := by
         have h := walk_T0_BA_P r
-        have hend : shiftCfg 3 (alt0 (r + 2)) = consBig 1 (shiftCfg 3 (alt4 (r + 1))) := by
-          rw [alt0_succ, shiftCfg_consBig]; rfl
+        have hend : qC       3 (alt0 (r + 2)) = consBig 1 (qC       3 (alt4 (r + 1))) := by
+          rw [qe, qF]; rfl
         rw [B0, hend] at h
         exact h.mono (fun d p hp => by
           refine Fin.lastCases ?_ (fun _ _ => by simp [P_any]) d hp
           simp [P_T32])
       have w1 := AWalk.insertAt1 (p1 := 2)
         (by intro p hp; rcases hp with rfl | rfl <;> decide) w0
-      exact ((w1.addTop 1).addTop 2).mono P_addTop2_to_T23
+      exact ((w1.addTop 1).addTop 2).mono qU
     have hall := (((((((s1.trans s2).trans (eq23 ▸ s3)).trans s4).trans s5).trans s6).trans s7).trans s8).trans s9
     have hlen :
         lenT23 (r + 3) + 1 + lenT32 (r + 1) + 1 + lenT23 (r + 1) + 1 + (tSeq (r + 2) - 1) + 1 + (tSeq (r + 2) - 1) =
         tSeq (r + 5) - 1 := by
-      have p1 := lenT_pair_sum' (r + 1)
-      rw [lenT23_ge2 (k := r + 3) (by omega)]
-      have hp2 := tSeq_pos (r + 2)
-      have hp3 := tSeq_pos (r + 3)
+      have p1 := zi (r + 1)
+      rw [zG         (k := r + 3) (by omega)]
+      have hp2 := zF (r + 2)
+      have hp3 := zF (r + 3)
       have hrec := tSeq_rec r
       omega
-    have hend : consBig 2 (consBig 1 (consBig 1 (consBig 2 (shiftCfg 3 (alt4 (r + 1)))))) =
-        shiftCfg 3 (consBig 3 (consBig 2 (B4 (r + 3)))) := by
-      simp [B4, shiftCfg_consBig]
+    have hend : consBig 2 (consBig 1 (consBig 1 (consBig 2 (qC 3 (alt4 (r + 1)))))) =
+        qC       3 (consBig 3 (consBig 2 (B4 (r + 3)))) := by
+      simp [B4, qF]
     exact hend ▸ hall.castLen hlen
 
 lemma walk_TB4_32 (m : ℕ) :
     AWalk P_T32 (tSeq (m + 4) - 1)
       (consBig 3 (consBig 2 (B4 (m + 2))))
-      (shiftCfg 3 (consBig 2 (consBig 3 (B4 (m + 2))))) := by
-  have h := walk_TB4_23 m
+      (qC       3 (consBig 2 (consBig 3 (B4 (m + 2))))) := by
+  have h := zs m
   have h1 : AWalk P_T23 (tSeq (m + 4) - 1)
       (consBig 2 (consBig 3 (B4 (m + 2))))
-      (consBig 2 (consBig 1 (shiftCfg 3 (B4 (m + 2))))) := by
-    simpa [shiftCfg_consBig] using h
+      (consBig 2 (consBig 1 (qC       3 (B4 (m + 2))))) := by
+    simpa [qF] using h
   have hsw := AWalk.swapTop01 (p0 := 2) (by intro p hp; rcases hp with rfl | rfl <;> decide) h1
-  have hend : consBig 1 (consBig 2 (shiftCfg 3 (B4 (m + 2)))) =
-      shiftCfg 3 (consBig 2 (consBig 3 (B4 (m + 2)))) := by
-    simp [shiftCfg_consBig]
+  have hend : consBig 1 (consBig 2 (qC 3 (B4 (m + 2)))) =
+      qC       3 (consBig 2 (consBig 3 (B4 (m + 2)))) := by
+    simp [qF]
   exact hend ▸ hsw
 
 lemma walk_TB0_23 (m : ℕ) :
     AWalk P_T23 (tSeq (m + 4) - 1)
       (consBig 2 (consBig 3 (B0 (m + 2))))
-      (shiftCfg 3 (consBig 3 (consBig 2 (B0 (m + 2))))) := by
-  have h := ((walk_TB4_23 m).revReflect).shift 3
-  have hstart : shiftCfg 3 (reflCfg (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 2)))))) =
+      (qC       3 (consBig 3 (consBig 2 (B0 (m + 2))))) := by
+  have h := ((zs m).revReflect).shift 3
+  have hstart : qC 3 (reflCfg (qC 3 (consBig 3 (consBig 2 (B4 (m + 2)))))) =
       consBig 2 (consBig 3 (B0 (m + 2))) := by
-    simp [reflCfg_shiftCfg, shiftCfg_shiftCfg, reflCfg_consBig, reflCfg_B4,
-        shiftCfg_consBig, shiftCfg_zero]
-  have hend : shiftCfg 3 (reflCfg (consBig 2 (consBig 3 (B4 (m + 2))))) =
-      shiftCfg 3 (consBig 3 (consBig 2 (B0 (m + 2)))) := by
-    rw [reflCfg_consBig, reflCfg_consBig, reflCfg_B4]; rfl
+    simp [qK, qE, qJ, qf,
+        qF, qL]
+  have hend : qC 3 (reflCfg (consBig 2 (consBig 3 (B4 (m + 2))))) =
+      qC       3 (consBig 3 (consBig 2 (B0 (m + 2)))) := by
+    rw [qJ, qJ, qf]; rfl
   rw [hstart, hend] at h
   exact h.mono (fun d p hp => by
     refine Fin.lastCases ?_ (fun d1 => ?_) d hp
@@ -4239,151 +4239,151 @@ lemma walk_TB0_23 (m : ℕ) :
 lemma walk_TB0_32 (m : ℕ) :
     AWalk P_T32 (tSeq (m + 4) - 1)
       (consBig 3 (consBig 2 (B0 (m + 2))))
-      (shiftCfg 3 (consBig 2 (consBig 3 (B0 (m + 2))))) := by
+      (qC       3 (consBig 2 (consBig 3 (B0 (m + 2))))) := by
   have h1 : AWalk P_T23 (tSeq (m + 4) - 1)
       (consBig 2 (consBig 3 (B0 (m + 2))))
-      (consBig 2 (consBig 1 (shiftCfg 3 (B0 (m + 2))))) := by
-    simpa [shiftCfg_consBig] using walk_TB0_23 m
+      (consBig 2 (consBig 1 (qC       3 (B0 (m + 2))))) := by
+    simpa [qF] using walk_TB0_23 m
   have hsw := AWalk.swapTop01 (p0 := 2) (by intro p hp; rcases hp with rfl | rfl <;> decide) h1
-  have hend : consBig 1 (consBig 2 (shiftCfg 3 (B0 (m + 2)))) =
-      shiftCfg 3 (consBig 2 (consBig 3 (B0 (m + 2)))) := by
-    simp [shiftCfg_consBig]
+  have hend : consBig 1 (consBig 2 (qC 3 (B0 (m + 2)))) =
+      qC       3 (consBig 2 (consBig 3 (B0 (m + 2)))) := by
+    simp [qF]
   exact hend ▸ hsw
 
 lemma walk_T_del_B0 (m : ℕ) :
     AWalk P_any (tSeq (m + 4) - 1)
-      (consBig 3 (B0 (m + 2))) (shiftCfg 3 (consBig 2 (B0 (m + 2)))) := by
+      (consBig 3 (B0 (m + 2))) (qC       3 (consBig 2 (B0 (m + 2)))) := by
   have h1 : AWalk P_T32 (tSeq (m + 4) - 1)
       (consBig 3 (consBig 2 (B0 (m + 2))))
-      (consBig 1 (consBig 2 (shiftCfg 3 (B0 (m + 2))))) := by
-    simpa [shiftCfg_consBig] using walk_TB0_32 m
+      (consBig 1 (consBig 2 (qC       3 (B0 (m + 2))))) := by
+    simpa [qF] using walk_TB0_32 m
   have hd := AWalk.dropAt1 h1
-  have hend : consBig 1 (shiftCfg 3 (B0 (m + 2))) = shiftCfg 3 (consBig 2 (B0 (m + 2))) := by
-    simp [shiftCfg_consBig]
+  have hend : consBig 1 (qC       3 (B0 (m + 2))) = qC       3 (consBig 2 (B0 (m + 2))) := by
+    simp [qF]
   exact hend ▸ hd.mono (fun _ _ _ => trivial)
 
 /-! ### 3. `+1 mod 4` shifts `P0_AB`, `P0_BA`, `P4_AB` -/
 
 lemma walk_P0_AB (m : ℕ) :
     AWalk P_any (3 * tSeq (m + 2) - 1)
-      (alt0 (m + 4)) (shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 2))))) := by
+      (alt0 (m + 4)) (qC       1 (consBig 2 (consBig 3 (B0 (m + 2))))) := by
   have s1 : AWalk P_any (lenT23 (m + 2))
       (consBig 2 (consBig 3 (alt0 (m + 2))))
-      (consBig 2 (consBig 3 (shiftCfg 3 (B0 (m + 2))))) :=
-    (((walk_T0_AB (m + 2)).addTop 3).addTop 2).mono (fun _ _ _ => trivial)
+      (consBig 2 (consBig 3 (qC 3 (B0 (m + 2))))) :=
+    (((zV (m + 2)).addTop 3).addTop 2).mono (fun _ _ _ => trivial)
   have s2 : AWalk P_any 1
-      (consBig 2 (consBig 3 (shiftCfg 3 (B0 (m + 2)))))
-      (consBig 2 (consBig 0 (shiftCfg 3 (B0 (m + 2))))) :=
-    ((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (B0_in23 _) 3) (by decide) (by decide))).addTop 2).mono
+      (consBig 2 (consBig 3 (qC 3 (B0 (m + 2)))))
+      (consBig 2 (consBig 0 (qC 3 (B0 (m + 2))))) :=
+    ((AWalk.step0 3 _ (qI          (qM          (B0_in23 _) 3) (by decide) (by decide))).addTop 2).mono
       (fun _ _ _ => trivial)
   have s3 : AWalk P_any (lenT32 (m + 2))
-      (consBig 2 (consBig 0 (shiftCfg 3 (B0 (m + 2)))))
-      (consBig 2 (consBig 0 (shiftCfg 2 (alt0 (m + 2))))) := by
-    have w := ((((walk_T0_BA (m + 2)).shift 3).addTop 0).addTop 2).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 2 (consBig 0 (qC 3 (B0 (m + 2)))))
+      (consBig 2 (consBig 0 (qC       2 (alt0 (m + 2))))) := by
+    have w := ((((zS (m + 2)).shift 3).addTop 0).addTop 2).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have s4 : AWalk P_any 1
-      (consBig 2 (consBig 0 (shiftCfg 2 (alt0 (m + 2)))))
-      (consBig 3 (consBig 0 (shiftCfg 2 (alt0 (m + 2))))) :=
-    (AWalk.step0 2 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (alt0_in23 _) 2) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
+      (consBig 2 (consBig 0 (qC 2 (alt0 (m + 2)))))
+      (consBig 3 (consBig 0 (qC 2 (alt0 (m + 2))))) :=
+    (AWalk.step0 2 _ (qD            (by decide)
+      (qI          (qM          (zN        _) 2) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
   have s5 : AWalk P_any (lenT23 (m + 2))
-      (consBig 3 (consBig 0 (shiftCfg 2 (alt0 (m + 2)))))
-      (consBig 3 (consBig 0 (shiftCfg 1 (B0 (m + 2))))) := by
-    have w := ((((walk_T0_AB (m + 2)).shift 2).addTop 0).addTop 3).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 3 (consBig 0 (qC 2 (alt0 (m + 2)))))
+      (consBig 3 (consBig 0 (qC       1 (B0 (m + 2))))) := by
+    have w := ((((zV (m + 2)).shift 2).addTop 0).addTop 3).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have hall := (((s1.trans s2).trans s3).trans s4).trans s5
   have hlen : lenT23 (m + 2) + 1 + lenT32 (m + 2) + 1 + lenT23 (m + 2) = 3 * tSeq (m + 2) - 1 := by
-    rw [lenT23_ge2 (by omega), lenT32_ge2 (by omega)]
-    have hp := tSeq_pos (m + 2); omega
-  have hend : consBig 3 (consBig 0 (shiftCfg 1 (B0 (m + 2)))) =
-      shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 2)))) := by
-    simp [shiftCfg_consBig]
+    rw [zG         (by omega), zJ         (by omega)]
+    have hp := zF (m + 2); omega
+  have hend : consBig 3 (consBig 0 (qC 1 (B0 (m + 2)))) =
+      qC       1 (consBig 2 (consBig 3 (B0 (m + 2)))) := by
+    simp [qF]
   exact hend ▸ hall.castLen hlen
 
 lemma walk_P0_BA (m : ℕ) :
     AWalk P_any (3 * tSeq (m + 2) - 1)
-      (consBig 2 (consBig 3 (B0 (m + 2)))) (shiftCfg 1 (alt0 (m + 4))) := by
+      (consBig 2 (consBig 3 (B0 (m + 2)))) (qC       1 (alt0 (m + 4))) := by
   have s1 : AWalk P_any (lenT32 (m + 2))
       (consBig 2 (consBig 3 (B0 (m + 2))))
-      (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (m + 2))))) :=
-    (((walk_T0_BA (m + 2)).addTop 3).addTop 2).mono (fun _ _ _ => trivial)
+      (consBig 2 (consBig 3 (qC 3 (alt0 (m + 2))))) :=
+    (((zS (m + 2)).addTop 3).addTop 2).mono (fun _ _ _ => trivial)
   have s2 : AWalk P_any 1
-      (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (m + 2)))))
-      (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (m + 2))))) :=
-    ((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt0_in23 _) 3) (by decide) (by decide))).addTop 2).mono
+      (consBig 2 (consBig 3 (qC 3 (alt0 (m + 2)))))
+      (consBig 2 (consBig 0 (qC 3 (alt0 (m + 2))))) :=
+    ((AWalk.step0 3 _ (qI          (qM          (zN        _) 3) (by decide) (by decide))).addTop 2).mono
       (fun _ _ _ => trivial)
   have s3 : AWalk P_any (lenT23 (m + 2))
-      (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (m + 2)))))
-      (consBig 2 (consBig 0 (shiftCfg 2 (B0 (m + 2))))) := by
-    have w := ((((walk_T0_AB (m + 2)).shift 3).addTop 0).addTop 2).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 2 (consBig 0 (qC 3 (alt0 (m + 2)))))
+      (consBig 2 (consBig 0 (qC       2 (B0 (m + 2))))) := by
+    have w := ((((zV (m + 2)).shift 3).addTop 0).addTop 2).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have s4 : AWalk P_any 1
-      (consBig 2 (consBig 0 (shiftCfg 2 (B0 (m + 2)))))
-      (consBig 3 (consBig 0 (shiftCfg 2 (B0 (m + 2))))) :=
-    (AWalk.step0 2 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (B0_in23 _) 2) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
+      (consBig 2 (consBig 0 (qC 2 (B0 (m + 2)))))
+      (consBig 3 (consBig 0 (qC 2 (B0 (m + 2))))) :=
+    (AWalk.step0 2 _ (qD            (by decide)
+      (qI          (qM          (B0_in23 _) 2) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
   have s5 : AWalk P_any (lenT32 (m + 2))
-      (consBig 3 (consBig 0 (shiftCfg 2 (B0 (m + 2)))))
-      (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2))))) := by
-    have w := ((((walk_T0_BA (m + 2)).shift 2).addTop 0).addTop 3).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 3 (consBig 0 (qC 2 (B0 (m + 2)))))
+      (consBig 3 (consBig 0 (qC       1 (alt0 (m + 2))))) := by
+    have w := ((((zS (m + 2)).shift 2).addTop 0).addTop 3).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have hall := (((s1.trans s2).trans s3).trans s4).trans s5
   have hlen : lenT32 (m + 2) + 1 + lenT23 (m + 2) + 1 + lenT32 (m + 2) = 3 * tSeq (m + 2) - 1 := by
-    rw [lenT23_ge2 (by omega), lenT32_ge2 (by omega)]
-    have hp := tSeq_pos (m + 2); omega
-  have hend : consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2)))) = shiftCfg 1 (alt0 (m + 4)) := by
-    simp [alt0, shiftCfg_consBig]
+    rw [zG         (by omega), zJ         (by omega)]
+    have hp := zF (m + 2); omega
+  have hend : consBig 3 (consBig 0 (qC       1 (alt0 (m + 2)))) = qC       1 (alt0 (m + 4)) := by
+    simp [alt0, qF]
   exact hend ▸ hall.castLen hlen
 
 lemma walk_P4_AB (m : ℕ) :
     AWalk P_any (3 * tSeq (m + 2) - 1)
-      (alt4 (m + 4)) (shiftCfg 1 (consBig 3 (consBig 2 (B4 (m + 2))))) := by
+      (alt4 (m + 4)) (qC       1 (consBig 3 (consBig 2 (B4 (m + 2))))) := by
   have s1 : AWalk P_any (lenT32 (m + 2))
       (consBig 3 (consBig 2 (alt4 (m + 2))))
-      (consBig 3 (consBig 2 (shiftCfg 3 (B4 (m + 2))))) :=
-    (((walk_T4_AB (m + 2)).addTop 2).addTop 3).mono (fun _ _ _ => trivial)
+      (consBig 3 (consBig 2 (qC 3 (B4 (m + 2))))) :=
+    (((zd (m + 2)).addTop 2).addTop 3).mono (fun _ _ _ => trivial)
   have s2 : AWalk P_any 1
-      (consBig 3 (consBig 2 (shiftCfg 3 (B4 (m + 2)))))
-      (consBig 0 (consBig 2 (shiftCfg 3 (B4 (m + 2))))) :=
-    (AWalk.step0 3 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (B4_in23 _) 3) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
+      (consBig 3 (consBig 2 (qC 3 (B4 (m + 2)))))
+      (consBig 0 (consBig 2 (qC 3 (B4 (m + 2))))) :=
+    (AWalk.step0 3 _ (qD            (by decide)
+      (qI          (qM          (B4_in23 _) 3) (by decide) (by decide)))).mono (fun _ _ _ => trivial)
   have s3 : AWalk P_any (lenT23 (m + 2))
-      (consBig 0 (consBig 2 (shiftCfg 3 (B4 (m + 2)))))
-      (consBig 0 (consBig 2 (shiftCfg 2 (alt4 (m + 2))))) := by
-    have w := ((((walk_T4_BA (m + 2)).shift 3).addTop 2).addTop 0).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 0 (consBig 2 (qC 3 (B4 (m + 2)))))
+      (consBig 0 (consBig 2 (qC       2 (alt4 (m + 2))))) := by
+    have w := ((((zb (m + 2)).shift 3).addTop 2).addTop 0).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have s4 : AWalk P_any 1
-      (consBig 0 (consBig 2 (shiftCfg 2 (alt4 (m + 2)))))
-      (consBig 0 (consBig 3 (shiftCfg 2 (alt4 (m + 2))))) :=
-    ((AWalk.step0 2 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 2) (by decide) (by decide))).addTop 0).mono
+      (consBig 0 (consBig 2 (qC 2 (alt4 (m + 2)))))
+      (consBig 0 (consBig 3 (qC 2 (alt4 (m + 2))))) :=
+    ((AWalk.step0 2 _ (qI          (qM          (qo        _) 2) (by decide) (by decide))).addTop 0).mono
       (fun _ _ _ => trivial)
   have s5 : AWalk P_any (lenT32 (m + 2))
-      (consBig 0 (consBig 3 (shiftCfg 2 (alt4 (m + 2)))))
-      (consBig 0 (consBig 3 (shiftCfg 1 (B4 (m + 2))))) := by
-    have w := ((((walk_T4_AB (m + 2)).shift 2).addTop 3).addTop 0).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+      (consBig 0 (consBig 3 (qC 2 (alt4 (m + 2)))))
+      (consBig 0 (consBig 3 (qC       1 (B4 (m + 2))))) := by
+    have w := ((((zd (m + 2)).shift 2).addTop 3).addTop 0).mono (fun _ _ _ => trivial)
+    simpa [qE] using w
   have hall := (((s1.trans s2).trans s3).trans s4).trans s5
   have hlen : lenT32 (m + 2) + 1 + lenT23 (m + 2) + 1 + lenT32 (m + 2) = 3 * tSeq (m + 2) - 1 := by
-    rw [lenT23_ge2 (by omega), lenT32_ge2 (by omega)]
-    have hp := tSeq_pos (m + 2); omega
-  have hend : consBig 0 (consBig 3 (shiftCfg 1 (B4 (m + 2)))) =
-      shiftCfg 1 (consBig 3 (consBig 2 (B4 (m + 2)))) := by
-    simp [shiftCfg_consBig]
+    rw [zG         (by omega), zJ         (by omega)]
+    have hp := zF (m + 2); omega
+  have hend : consBig 0 (consBig 3 (qC 1 (B4 (m + 2)))) =
+      qC       1 (consBig 3 (consBig 2 (B4 (m + 2)))) := by
+    simp [qF]
   exact hend ▸ hall.castLen hlen
 
 /-! Helper: `T4_AB (m + 2)` shifted by 1 with a frozen disk at peg `3` inserted at position 2 -/
 lemma walk_T4_AB_shift1_ins3 (m : ℕ) :
     AWalk P_any (tSeq (m + 2) - 1)
-      (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 m)))))
+      (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 m)))))
       (consBig 2 (consBig 3 (consBig 3 (alt4 m)))) := by
   have h0 : AWalk (consP (fun p => p = 0 ∨ p = 1) (consP P_none P_any)) (tSeq (m + 2) - 1)
-      (consBig 0 (consBig 3 (shiftCfg 1 (alt4 m))))
+      (consBig 0 (consBig 3 (qC 1 (alt4 m))))
       (consBig 2 (consBig 3 (alt4 m))) := by
     have h := (walk_T4_AB_P m).shift 1
-    have hstart : shiftCfg 1 (alt4 (m + 2)) = consBig 0 (consBig 3 (shiftCfg 1 (alt4 m))) := by
-      simp [alt4, shiftCfg_consBig]
-    have hend : shiftCfg 1 (shiftCfg 3 (B4 (m + 2))) = consBig 2 (consBig 3 (alt4 m)) := by
-      simp [shiftCfg_shiftCfg, shiftCfg_zero, B4]
+    have hstart : qC       1 (alt4 (m + 2)) = consBig 0 (consBig 3 (qC       1 (alt4 m))) := by
+      simp [alt4, qF]
+    have hend : qC       1 (qC       3 (B4 (m + 2))) = consBig 2 (consBig 3 (alt4 m)) := by
+      simp [qE, qL, B4]
     rw [hstart, hend] at h
     exact h.mono (fun d p hp => by
       refine Fin.lastCases ?_ (fun d1 => ?_) d hp
@@ -4401,13 +4401,13 @@ lemma walk_T4_AB_shift1_ins3 (m : ℕ) :
 /-! ### 5. Coupled transitions `M` and `mid` -/
 
 def M_start (m : ℕ) : Config (m + 7) :=
-  consBig 1 (consBig 0 (consBig 0 (consBig 2 (shiftCfg 1 (alt4 (m + 3))))))
+  consBig 1 (consBig 0 (consBig 0 (consBig 2 (qC 1 (alt4 (m + 3))))))
 
 def M_goal (m : ℕ) : Config (m + 7) :=
   consBig 2 (consBig 1 (consBig 2 (consBig 3 (consBig 3 (B0 (m + 2))))))
 
-def mid_start (r : ℕ) : Config (r + 7) :=
-  consBig 1 (consBig 0 (consBig 0 (shiftCfg 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))
+def zp (r : ℕ) : Config (r + 7) :=
+  consBig 1 (consBig 0 (consBig 0 (qC 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))
 
 def mid_goal (r : ℕ) : Config (r + 7) :=
   consBig 2 (consBig 1 (consBig 2 (consBig 3 (B0 (r + 3)))))
@@ -4417,7 +4417,7 @@ def M_Spec (m : ℕ) : Prop :=
     AWalk P_Mpre l1 (M_start m) u ∧ AWalk P_Mpost l2 u (M_goal m)
 
 def mid_Spec (r : ℕ) : Prop :=
-  AWalk P_mid (midLen r) (mid_start r) (mid_goal r)
+  AWalk P_mid (midLen r) (zp r) (mid_goal r)
 
 lemma M_walk_of_Spec {m : ℕ} (h : M_Spec m) :
     AWalk P_M (mLen m) (M_start m) (M_goal m) := by
@@ -4430,7 +4430,7 @@ lemma M_walk_of_Spec {m : ℕ} (h : M_Spec m) :
 
 lemma M_swap23_of_Spec {m : ℕ} (h : M_Spec m) :
     AWalk (consP (fun p => p = 1) (consP (fun p => p = 0) P_any)) (mLen m)
-      (consBig 1 (consBig 0 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (m + 3)))))))
+      (consBig 1 (consBig 0 (consBig 2 (consBig 0 (qC 1 (alt4 (m + 3)))))))
       (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (B0 (m + 2))))))) := by
   obtain ⟨u, l1, l2, hlen, h1, h2⟩ := h
   set j : Fin (m + 6) := ⟨m + 3, by omega⟩
@@ -4453,7 +4453,7 @@ lemma M_swap23_of_Spec {m : ℕ} (h : M_Spec m) :
   have sw1 := AWalk.swapAdj_rightFixed j h1_fix h1_av h1
   have sw2 := AWalk.swapAdj_leftFixed j h2_fix h2
   have w1 : AWalk (consP (fun p => p = 1) (consP (fun p => p = 0) P_any)) l1
-      (swapAdjCfg j (M_start m)) (swapAdjCfg j u) :=
+      (qX j (M_start m)) (qX j u) :=
     sw1.mono (fun d p hp => by
       refine Fin.lastCases ?_ (fun d1 => ?_) d hp
       · have hn1 : Fin.last (m + 6) ≠ j.castSucc := by intro e; simp [Fin.ext_iff, j] at e
@@ -4464,7 +4464,7 @@ lemma M_swap23_of_Spec {m : ℕ} (h : M_Spec m) :
         have hn2 : (Fin.last (m + 5)).castSucc ≠ j.succ := by intro e; simp [Fin.ext_iff, j] at e
         simp [Equiv.swap_apply_of_ne_of_ne hn1 hn2, P_Mpre, P_none])
   have w2 : AWalk (consP (fun p => p = 1) (consP (fun p => p = 0) P_any)) l2
-      (swapAdjCfg j u) (swapAdjCfg j (M_goal m)) :=
+      (qX j u) (qX j (M_goal m)) :=
     sw2.mono (fun d p hp => by
       refine Fin.lastCases ?_ (fun d1 => ?_) d hp
       · have hn1 : Fin.last (m + 6) ≠ j.castSucc := by intro e; simp [Fin.ext_iff, j] at e
@@ -4474,18 +4474,18 @@ lemma M_swap23_of_Spec {m : ℕ} (h : M_Spec m) :
         have hn1 : (Fin.last (m + 5)).castSucc ≠ j.castSucc := by intro e; simp [Fin.ext_iff, j] at e
         have hn2 : (Fin.last (m + 5)).castSucc ≠ j.succ := by intro e; simp [Fin.ext_iff, j] at e
         simp [Equiv.swap_apply_of_ne_of_ne hn1 hn2, P_Mpost])
-  have hst : swapAdjCfg j (M_start m) =
-      consBig 1 (consBig 0 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (m + 3)))))) :=
-    swapAdjCfg_top23 1 0 0 2 (shiftCfg 1 (alt4 (m + 3)))
-  have hgl : swapAdjCfg j (M_goal m) =
+  have hst : qX j (M_start m) =
+      consBig 1 (consBig 0 (consBig 2 (consBig 0 (qC 1 (alt4 (m + 3)))))) :=
+    zo 1 0 0 2 (qC 1 (alt4 (m + 3)))
+  have hgl : qX j (M_goal m) =
       consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (B0 (m + 2)))))) :=
-    swapAdjCfg_top23 2 1 2 3 (consBig 3 (B0 (m + 2)))
+    zo 2 1 2 3 (consBig 3 (B0 (m + 2)))
   have hall := (w1.trans w2).castLen hlen
   rwa [hst, hgl] at hall
 
 /-! Helper predicates for `M_pre`, `M_post`, `mid` -/
 
-lemma P_addTop4_to_Mpre {n : ℕ} {P : Fin n → Fin 4 → Prop} :
+lemma zR {n : ℕ} {P : Fin n → Fin 4 → Prop} :
     ∀ d p, consP P_none (consP P_none (consP P_none (consP P_none P))) d p → P_Mpre d p := by
   intro d p h
   refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d h
@@ -4493,7 +4493,7 @@ lemma P_addTop4_to_Mpre {n : ℕ} {P : Fin n → Fin 4 → Prop} :
   refine Fin.lastCases (by simp [P_none]) (fun d3 => ?_) d2
   refine Fin.lastCases (by simp [P_none]) (fun _ _ => by simp [P_Mpre, P_any]) d3
 
-lemma P_addTop4_to_Mpost {n : ℕ} {P : Fin n → Fin 4 → Prop} :
+lemma qn {n : ℕ} {P : Fin n → Fin 4 → Prop} :
     ∀ d p, consP P_none (consP P_none (consP P_none (consP P_none P))) d p → P_Mpost d p := by
   intro d p h
   refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d h
@@ -4501,7 +4501,7 @@ lemma P_addTop4_to_Mpost {n : ℕ} {P : Fin n → Fin 4 → Prop} :
   refine Fin.lastCases (by simp [P_none]) (fun d3 => ?_) d2
   refine Fin.lastCases (by simp [P_none]) (fun _ _ => by simp [P_Mpost, P_any]) d3
 
-lemma P_addTop2_to_mid {n : ℕ} {P : Fin n → Fin 4 → Prop} :
+lemma zH {n : ℕ} {P : Fin n → Fin 4 → Prop} :
     ∀ d p, consP P_none (consP P_none P) d p → P_mid d p := by
   intro d p h
   refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d h
@@ -4513,9 +4513,9 @@ lemma M_rec_len_eq (r : ℕ) :
         lenT32 (r + 3) + 1 + lenT23 (r + 3) + 1 + lenT32 (r + 3) + 1 +
         lenT23 (r + 5) + 1) =
     mLen (r + 3) := by
-  rw [lenT32_ge2 (k := r + 4) (by omega), lenT23_ge2 (k := r + 4) (by omega),
-      lenT32_ge2 (k := r + 3) (by omega), lenT23_ge2 (k := r + 3) (by omega),
-      lenT23_ge2 (k := r + 5) (by omega)]
+  rw [zJ         (k := r + 4) (by omega), zG         (k := r + 4) (by omega),
+      zJ         (k := r + 3) (by omega), zG         (k := r + 3) (by omega),
+      zG         (k := r + 5) (by omega)]
   simp only [midLen, mLen, show r + 3 + 4 = r + 7 by omega, show r + 3 + 3 = r + 6 by omega,
     show r + 3 + 2 = r + 5 by omega, show r + 3 + 1 = r + 4 by omega]
   have r1 : tSeq (r + 7) = tSeq (r + 5) + 2 * tSeq (r + 4) + 2 * tSeq (r + 3) := by
@@ -4525,10 +4525,10 @@ lemma M_rec_len_eq (r : ℕ) :
     simpa only [show r + 1 + 5 = r + 6 by omega, show r + 1 + 3 = r + 4 by omega,
       show r + 1 + 2 = r + 3 by omega, show r + 1 + 1 = r + 2 by omega] using tSeq_rec (r + 1)
   have r4 := tSeq_rec4 r
-  have hp2 := tSeq_pos (r + 2)
-  have hp3 := tSeq_pos (r + 3)
-  have hp4 := tSeq_pos (r + 4)
-  have hp5 := tSeq_pos (r + 5)
+  have hp2 := zF (r + 2)
+  have hp3 := zF (r + 3)
+  have hp4 := zF (r + 4)
+  have hp5 := zF (r + 5)
   generalize tSeq (r + 7) = t7, tSeq (r + 6) = t6, tSeq (r + 5) = t5,
     tSeq (r + 4) = t4, tSeq (r + 3) = t3, tSeq (r + 2) = t2,
     tSeq (r + 1) = t1, tSeq r = t0 at r1 r2 r4 hp2 hp3 hp4 hp5 ⊢
@@ -4541,69 +4541,69 @@ lemma build_M_and_mid : ∀ m, M_Spec m ∧ (3 ≤ m → mid_Spec (m - 3)) := by
     match m with
     | 0 =>
       refine ⟨?_, by omega⟩
-      have hpre := awalk_of_runMovesList Pb_Mpre_sound mvs_M_pre_6
+      have hpre := qO zm mvs_M_pre_6
         [0, 3, 0, 2, 0, 0, 1] [0, 0, 1, 3, 0, 0, 1] rfl rfl (by decide)
-      have hpost := awalk_of_runMovesList Pb_Mpost_sound mvs_M_post_6
+      have hpost := qO zk mvs_M_post_6
         [0, 0, 1, 3, 0, 0, 1] [2, 3, 3, 3, 2, 1, 2] rfl rfl (by decide)
-      have h1 : M_start 0 = listToCfg [0, 3, 0, 2, 0, 0, 1] rfl := by
-        simp only [M_start, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-      have h2 : M_goal 0 = listToCfg [2, 3, 3, 3, 2, 1, 2] rfl := by
-        simp only [M_goal, B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+      have h1 : M_start 0 = qQ        [0, 3, 0, 2, 0, 0, 1] rfl := by
+        simp only [M_start, alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+      have h2 : M_goal 0 = qQ        [2, 3, 3, 3, 2, 1, 2] rfl := by
+        simp only [M_goal, B0, alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
       exact ⟨_, 7, 15, by decide, h1 ▸ hpre, h2 ▸ hpost⟩
     | 1 =>
       refine ⟨?_, by omega⟩
-      have hpre := awalk_of_runMovesList Pb_Mpre_sound mvs_M_pre_7
+      have hpre := qO zm mvs_M_pre_7
         [3, 0, 3, 0, 2, 0, 0, 1] [1, 0, 0, 1, 3, 0, 0, 1] rfl rfl (by decide)
-      have hpost := awalk_of_runMovesList Pb_Mpost_sound mvs_M_post_7
+      have hpost := qO zk mvs_M_post_7
         [1, 0, 0, 1, 3, 0, 0, 1] [2, 2, 3, 3, 3, 2, 1, 2] rfl rfl (by decide)
-      have h1 : M_start 1 = listToCfg [3, 0, 3, 0, 2, 0, 0, 1] rfl := by
-        simp only [M_start, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-      have h2 : M_goal 1 = listToCfg [2, 2, 3, 3, 3, 2, 1, 2] rfl := by
-        simp only [M_goal, B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+      have h1 : M_start 1 = qQ        [3, 0, 3, 0, 2, 0, 0, 1] rfl := by
+        simp only [M_start, alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+      have h2 : M_goal 1 = qQ        [2, 2, 3, 3, 3, 2, 1, 2] rfl := by
+        simp only [M_goal, B0, alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
       exact ⟨_, 9, 28, by decide, h1 ▸ hpre, h2 ▸ hpost⟩
     | 2 =>
       refine ⟨?_, by omega⟩
-      have hpre := awalk_of_runMovesList Pb_Mpre_sound mvs_M_pre_8
+      have hpre := qO zm mvs_M_pre_8
         [0, 3, 0, 3, 0, 2, 0, 0, 1] [0, 1, 0, 0, 1, 3, 0, 0, 1] rfl rfl (by decide)
-      have hpost := awalk_of_runMovesList Pb_Mpost_sound mvs_M_post_8
+      have hpost := qO zk mvs_M_post_8
         [0, 1, 0, 0, 1, 3, 0, 0, 1] [3, 2, 2, 3, 3, 3, 2, 1, 2] rfl rfl (by decide)
-      have h1 : M_start 2 = listToCfg [0, 3, 0, 3, 0, 2, 0, 0, 1] rfl := by
-        simp only [M_start, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-      have h2 : M_goal 2 = listToCfg [3, 2, 2, 3, 3, 3, 2, 1, 2] rfl := by
-        simp only [M_goal, B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+      have h1 : M_start 2 = qQ        [0, 3, 0, 3, 0, 2, 0, 0, 1] rfl := by
+        simp only [M_start, alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+      have h2 : M_goal 2 = qQ        [3, 2, 2, 3, 3, 3, 2, 1, 2] rfl := by
+        simp only [M_goal, B0, alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
       exact ⟨_, 21, 43, by decide, h1 ▸ hpre, h2 ▸ hpost⟩
     | r + 3 =>
       -- First prove mid_Spec r!
       have hmid : mid_Spec r := by
         cases r with
         | zero =>
-          have hw := awalk_of_runMovesList Pb_mid_sound mvs_mid_9
+          have hw := qO Pb_mid_sound mvs_mid_9
             [1, 0, 0, 1, 0, 0, 1] [2, 2, 3, 3, 2, 1, 2] rfl rfl (by decide)
-          have h1 : mid_start 0 = listToCfg [1, 0, 0, 1, 0, 0, 1] rfl := by
-            simp only [mid_start, B4, alt4]; rw [← listToCfg_nil]; simp only [consBig_listToCfg, shiftCfg_listToCfg]; exact listToCfg_eq_of_eq (by decide)
-          have h2 : mid_goal 0 = listToCfg [2, 2, 3, 3, 2, 1, 2] rfl := by
-            simp only [mid_goal, B0, alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+          have h1 : zp        0 = qQ        [1, 0, 0, 1, 0, 0, 1] rfl := by
+            simp only [zp       , B4, alt4]; rw [← qZ           ]; simp only [qR               , qm                ]; exact qN                 (by decide)
+          have h2 : mid_goal 0 = qQ        [2, 2, 3, 3, 2, 1, 2] rfl := by
+            simp only [mid_goal, B0, alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
           dsimp only [mid_Spec]; rw [h1, h2]; exact hw
         | succ q =>
           -- mid (q + 1) on q + 8 disks, calling M q (via ih q)!
           have hMq := (ih q (by omega)).1
-          have hst : mid_start (q + 1) =
-              consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (q + 3))))))) := by
-            simp [mid_start, shiftCfg_consBig]
+          have hst : zp (q + 1) =
+              consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC       2 (B4 (q + 3))))))) := by
+            simp [zp, qF]
           have s1 : AWalk P_mid (lenT23 (q + 3))
-              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (q + 3))))))))
-              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 1 (alt4 (q + 3)))))))) := by
-            have w := ((((((walk_T4_BA (q + 3)).shift 2).addTop 0).addTop 1).addTop 0).addTop 0).addTop 1 |>.mono P_addTop2_to_mid
-            simpa [shiftCfg_shiftCfg] using w
+              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC 2 (B4 (q + 3))))))))
+              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC       1 (alt4 (q + 3)))))))) := by
+            have w := ((((((zb (q + 3)).shift 2).addTop 0).addTop 1).addTop 0).addTop 0).addTop 1 |>.mono zH
+            simpa [qE] using w
           have s2 : AWalk P_mid 1
-              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 1 (alt4 (q + 3))))))))
-              (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (q + 3)))))))) :=
-            ((((AWalk.step0 1 _ (clear_consBig (by decide)
-              (clear_of_in (shiftCfg_in (alt4_in23 _) 1) (by decide) (by decide)))).addTop 0).addTop 0).addTop 1).mono
-              P_addTop2_to_mid
+              (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC 1 (alt4 (q + 3))))))))
+              (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (qC 1 (alt4 (q + 3)))))))) :=
+            ((((AWalk.step0 1 _ (qD            (by decide)
+              (qI          (qM          (qo        _) 1) (by decide) (by decide)))).addTop 0).addTop 0).addTop 1).mono
+              zH
           -- Step 3: M_swap23 q with frozen 0 inserted at pos 1!
           have s3 : AWalk P_mid (mLen q)
-              (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (q + 3))))))))
+              (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (qC 1 (alt4 (q + 3))))))))
               (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (B0 (q + 2)))))))) := by
             have w0 := M_swap23_of_Spec hMq
             have w1 := AWalk.insertAt1 (p1 := 0) (by intro p hp; subst hp; decide) w0
@@ -4613,64 +4613,64 @@ lemma build_M_and_mid : ∀ m, M_Spec m ∧ (3 ≤ m → mid_Spec (m - 3)) := by
               · refine Fin.lastCases (by simp [P_none]) (fun _ _ => by simp [P_mid, P_any]) d1)
           have s4 : AWalk P_mid (lenT32 (q + 2))
               (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (B0 (q + 2))))))))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (q + 2))))))))) :=
-            (((((((walk_T0_BA (q + 2)).addTop 3).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (qC 3 (alt0 (q + 2))))))))) :=
+            (((((((zS (q + 2)).addTop 3).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
+              zH
           have s5 : AWalk P_mid 1
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (q + 2)))))))))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (q + 2))))))))) :=
-            ((((((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt0_in23 _) 3) (by decide) (by decide))).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 3 (qC 3 (alt0 (q + 2)))))))))
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (qC 3 (alt0 (q + 2))))))))) :=
+            ((((((AWalk.step0 3 _ (qI          (qM          (zN        _) 3) (by decide) (by decide))).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
+              zH
           have s6 : AWalk P_mid (lenT23 (q + 2))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (q + 2)))))))))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (q + 2))))))))) := by
-            have w := ((((((((walk_T0_AB (q + 2)).shift 3).addTop 0).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
-            simpa [shiftCfg_shiftCfg] using w
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (qC 3 (alt0 (q + 2)))))))))
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (qC       2 (B0 (q + 2))))))))) := by
+            have w := ((((((((zV (q + 2)).shift 3).addTop 0).addTop 2).addTop 3).addTop 1).addTop 0).addTop 2).mono
+              zH
+            simpa [qE] using w
           have s7 : AWalk P_mid 1
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (q + 2)))))))))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (q + 2))))))))) :=
-            (((((AWalk.step0 2 _ (clear_consBig (by decide)
-              (clear_of_in (shiftCfg_in (B0_in23 _) 2) (by decide) (by decide)))).addTop 3).addTop 1).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 2 (consBig 0 (qC 2 (B0 (q + 2)))))))))
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (qC 2 (B0 (q + 2))))))))) :=
+            (((((AWalk.step0 2 _ (qD            (by decide)
+              (qI          (qM          (B0_in23 _) 2) (by decide) (by decide)))).addTop 3).addTop 1).addTop 0).addTop 2).mono
+              zH
           have s8 : AWalk P_mid (lenT32 (q + 2))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (q + 2)))))))))
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (q + 2))))))))) := by
-            have w := ((((((((walk_T0_BA (q + 2)).shift 2).addTop 0).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
-            simpa [shiftCfg_shiftCfg] using w
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (qC 2 (B0 (q + 2)))))))))
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (qC       1 (alt0 (q + 2))))))))) := by
+            have w := ((((((((zS (q + 2)).shift 2).addTop 0).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+              zH
+            simpa [qE] using w
           have s9 : AWalk P_mid 1
-              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (q + 2)))))))))
-              (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (q + 2))))))))) :=
-            (((AWalk.step0 1 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-              (clear_of_in (shiftCfg_in (alt0_in23 _) 1) (by decide) (by decide)))))).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
-          have eq910 : consBig 3 (consBig 0 (shiftCfg 1 (alt0 (q + 2)))) = shiftCfg 1 (alt0 (q + 4)) := by
-            simp [alt0, shiftCfg_consBig]
+              (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 0 (qC 1 (alt0 (q + 2)))))))))
+              (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 0 (qC 1 (alt0 (q + 2))))))))) :=
+            (((AWalk.step0 1 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+              (qI          (qM          (zN        _) 1) (by decide) (by decide)))))).addTop 0).addTop 2).mono
+              zH
+          have eq910 : consBig 3 (consBig 0 (qC       1 (alt0 (q + 2)))) = qC       1 (alt0 (q + 4)) := by
+            simp [alt0, qF]
           have s10 : AWalk P_mid (lenT23 (q + 4))
-              (consBig 2 (consBig 0 (consBig 2 (consBig 3 (shiftCfg 1 (alt0 (q + 4)))))))
+              (consBig 2 (consBig 0 (consBig 2 (consBig 3 (qC 1 (alt0 (q + 4)))))))
               (consBig 2 (consBig 0 (consBig 2 (consBig 3 (B0 (q + 4)))))) := by
-            have w := ((((((walk_T0_AB (q + 4)).shift 1).addTop 3).addTop 2).addTop 0).addTop 2).mono
-              P_addTop2_to_mid
-            simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+            have w := ((((((zV (q + 4)).shift 1).addTop 3).addTop 2).addTop 0).addTop 2).mono
+              zH
+            simpa [qE, qL] using w
           have s11 : AWalk P_mid 1
               (consBig 2 (consBig 0 (consBig 2 (consBig 3 (B0 (q + 4))))))
               (consBig 2 (consBig 1 (consBig 2 (consBig 3 (B0 (q + 4)))))) :=
-            ((AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide)
-              (clear_of_in (B0_in23 _) (by decide) (by decide))))).addTop 2).mono (fun d p hp => by
+            ((AWalk.step0 0 _ (qD            (by decide) (qD            (by decide)
+              (qI          (B0_in23 _) (by decide) (by decide))))).addTop 2).mono (fun d p hp => by
                 refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d hp
-                refine Fin.lastCases (by intro hq; simp [P_mid] at hq ⊢; exact hq) (fun _ => by simp [P_none_all]) d1)
+                refine Fin.lastCases (by intro hq; simp [P_mid] at hq ⊢; exact hq) (fun _ => by simp [zZ]) d1)
           have hall := (((((((((s1.trans s2).trans s3).trans s4).trans s5).trans s6).trans s7).trans s8).trans s9).trans (eq910 ▸ s10)).trans s11
           have hlen :
               lenT23 (q + 3) + 1 + mLen q + lenT32 (q + 2) + 1 + lenT23 (q + 2) + 1 + lenT32 (q + 2) + 1 +
               lenT23 (q + 4) + 1 = midLen (q + 1) := by
-            rw [lenT23_ge2 (k := q + 3) (by omega), lenT32_ge2 (k := q + 2) (by omega),
-                lenT23_ge2 (k := q + 2) (by omega), lenT23_ge2 (k := q + 4) (by omega)]
+            rw [zG         (k := q + 3) (by omega), zJ         (k := q + 2) (by omega),
+                zG         (k := q + 2) (by omega), zG         (k := q + 4) (by omega)]
             simp only [mLen, midLen]
             have hrec := tSeq_rec (q + 1)
-            have hp2 := tSeq_pos (q + 2)
-            have hp3 := tSeq_pos (q + 3)
-            have hp4 := tSeq_pos (q + 4)
+            have hp2 := zF (q + 2)
+            have hp3 := zF (q + 3)
+            have hp4 := zF (q + 4)
             norm_num [Nat.add_assoc] at hrec ⊢
             omega
           dsimp only [mid_Spec]
@@ -4678,77 +4678,77 @@ lemma build_M_and_mid : ∀ m, M_Spec m ∧ (3 ≤ m → mid_Spec (m - 3)) := by
       -- Now prove M_Spec (r + 3) using hmid!
       refine ⟨?_, fun _ => by simpa using hmid⟩
       have hMst : M_start (r + 3) =
-          consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 (r + 4)))))))) := by
-        simp [M_start, alt4, shiftCfg_consBig]
+          consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (qC       1 (alt4 (r + 4)))))))) := by
+        simp [M_start, alt4, qF]
       -- M_pre (r + 3): Steps 1, 2, 3, length = 3 * tSeq (r + 4)
       have p1 : AWalk P_Mpre (lenT32 (r + 4))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (qC 1 (alt4 (r + 4)))))))))
           (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (B4 (r + 4)))))))) := by
-        have w := ((((((((walk_T4_AB (r + 4)).shift 1).addTop 3).addTop 0).addTop 2).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpre
-        simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+        have w := ((((((((zd (r + 4)).shift 1).addTop 3).addTop 0).addTop 2).addTop 0).addTop 0).addTop 1).mono
+          zR
+        simpa [qE, qL] using w
       have p2 : AWalk P_Mpre 1
           (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 0 (consBig 3 (B4 (r + 4))))))))
           (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (B4 (r + 4)))))))) :=
-        (((((AWalk.step0 0 _ (clear_consBig (by decide)
-          (clear_of_in (B4_in23 _) (by decide) (by decide)))).addTop 2).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpre
+        (((((AWalk.step0 0 _ (qD            (by decide)
+          (qI          (B4_in23 _) (by decide) (by decide)))).addTop 2).addTop 0).addTop 0).addTop 1).mono
+          zR
       have p3 : AWalk P_Mpre (lenT23 (r + 4))
           (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (B4 (r + 4))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (shiftCfg 3 (alt4 (r + 4))))))))) :=
-        (((((((walk_T4_BA (r + 4)).addTop 3).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpre
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (qC 3 (alt4 (r + 4))))))))) :=
+        (((((((zb (r + 4)).addTop 3).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
+          zR
       have p4 : AWalk P_Mpre 1
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (shiftCfg 3 (alt4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (shiftCfg 3 (alt4 (r + 4))))))))) :=
-        ((((((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 3) (by decide) (by decide))).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpre
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 3 (qC 3 (alt4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (qC 3 (alt4 (r + 4))))))))) :=
+        ((((((AWalk.step0 3 _ (qI          (qM          (qo        _) 3) (by decide) (by decide))).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
+          zR
       have p5 : AWalk P_Mpre (lenT32 (r + 4))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (shiftCfg 3 (alt4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (r + 4))))))))) := by
-        have w := ((((((((walk_T4_AB (r + 4)).shift 3).addTop 0).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpre
-        simpa [shiftCfg_shiftCfg] using w
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (qC 3 (alt4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (qC       2 (B4 (r + 4))))))))) := by
+        have w := ((((((((zd (r + 4)).shift 3).addTop 0).addTop 1).addTop 2).addTop 0).addTop 0).addTop 1).mono
+          zR
+        simpa [qE] using w
       have p6 : AWalk P_Mpre 1
-          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (r + 4))))))))) :=
-        ((((AWalk.step0 2 _ (clear_consBig (by decide) (clear_consBig (by decide)
-          (clear_of_in (shiftCfg_in (B4_in23 _) 2) (by decide) (by decide))))).addTop 0).addTop 0).addTop 1).mono
+          (consBig 1 (consBig 0 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (qC 2 (B4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (qC 2 (B4 (r + 4))))))))) :=
+        ((((AWalk.step0 2 _ (qD            (by decide) (qD            (by decide)
+          (qI          (qM          (B4_in23 _) 2) (by decide) (by decide))))).addTop 0).addTop 0).addTop 1).mono
           (fun d p hp => by
             refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d hp
             refine Fin.lastCases (by simp [P_none]) (fun d2 => ?_) d1
             refine Fin.lastCases (by simp [P_none]) (fun d3 => ?_) d2
-            refine Fin.lastCases (by intro hq; simp [P_Mpre] at hq ⊢; exact hq) (fun _ => by simp [P_none_all]) d3)
+            refine Fin.lastCases (by intro hq; simp [P_Mpre] at hq ⊢; exact hq) (fun _ => by simp [zZ]) d3)
       have hpre := (((((p1.trans p2).trans p3).trans p4).trans p5).trans p6)
       -- M_post (r + 3): Steps 4..10
       have q1 : AWalk P_Mpost (lenT23 (r + 4))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (shiftCfg 1 (alt4 (r + 4))))))))) := by
-        have w := ((((((((walk_T4_BA (r + 4)).shift 2).addTop 0).addTop 1).addTop 3).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpost
-        simpa [shiftCfg_shiftCfg] using w
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (qC 2 (B4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (qC       1 (alt4 (r + 4))))))))) := by
+        have w := ((((((((zb (r + 4)).shift 2).addTop 0).addTop 1).addTop 3).addTop 0).addTop 0).addTop 1).mono
+          qn
+        simpa [qE] using w
       have q2 : AWalk P_Mpost 1
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (shiftCfg 1 (alt4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (r + 4))))))))) :=
-        (((((AWalk.step0 1 _ (clear_consBig (by decide)
-          (clear_of_in (shiftCfg_in (alt4_in23 _) 1) (by decide) (by decide)))).addTop 3).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpost
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (qC 1 (alt4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (qC 1 (alt4 (r + 4))))))))) :=
+        (((((AWalk.step0 1 _ (qD            (by decide)
+          (qI          (qM          (qo        _) 1) (by decide) (by decide)))).addTop 3).addTop 0).addTop 0).addTop 1).mono
+          qn
       have q3 : AWalk P_Mpost (3 * tSeq (r + 2) - 1)
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 1 (alt4 (r + 4)))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (consBig 3 (consBig 2 (B4 (r + 2))))))))))) := by
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (qC 1 (alt4 (r + 4)))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (qC       2 (consBig 3 (consBig 2 (B4 (r + 2))))))))))) := by
         have w := ((((((((walk_P4_AB r).shift 1).addTop 0).addTop 2).addTop 3).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpost
-        simpa [shiftCfg_shiftCfg] using w
+          qn
+        simpa [qE] using w
       have q4 : AWalk P_Mpost 1
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))))))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (consBig 3 (consBig 2 (B4 (r + 2))))))))))) :=
-        (((((AWalk.step0 2 _ (clear_consBig (by decide)
-          (clear_of_in (shiftCfg_in (in23_consBig (Or.inr rfl) (in23_consBig (Or.inl rfl) (B4_in23 _))) 2)
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 2 (consBig 0 (qC 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (qC 2 (consBig 3 (consBig 2 (B4 (r + 2))))))))))) :=
+        (((((AWalk.step0 2 _ (qD            (by decide)
+          (qI (qM (zQ (Or.inr rfl) (zQ (Or.inl rfl) (B4_in23 _))) 2)
             (by decide) (by decide)))).addTop 3).addTop 0).addTop 0).addTop 1).mono
-          P_addTop4_to_Mpost
+          qn
       -- Step 6: embed mid r with frozen d4=3 (at pos 2), frozen d3=3 (at pos 2), frozen d1=0 (at pos 1)!
       have q5 : AWalk P_Mpost (midLen r)
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))))))
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (qC 2 (consBig 3 (consBig 2 (B4 (r + 2)))))))))))
           (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (B0 (r + 3))))))))) := by
         have w1 := AWalk.insertAt2 (p2 := 3) (by intro p hp; subst hp; decide) (by intro p hp; subst hp; decide) hmid
         have w2 := AWalk.insertAt2 (p2 := 3) (by intro p hp; subst hp; decide) (by intro p hp; subst hp; decide) w1
@@ -4760,65 +4760,65 @@ lemma build_M_and_mid : ∀ m, M_Spec m ∧ (3 ≤ m → mid_Spec (m - 3)) := by
           refine Fin.lastCases (by simp [P_none]) (fun _ _ => by simp [P_Mpost, P_any]) d3)
       have q6 : AWalk P_Mpost (lenT32 (r + 3))
           (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (B0 (r + 3)))))))))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (r + 3)))))))))) :=
-        ((((((((walk_T0_BA (r + 3)).addTop 3).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (qC 3 (alt0 (r + 3)))))))))) :=
+        ((((((((zS (r + 3)).addTop 3).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+          qn
       have q7 : AWalk P_Mpost 1
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (r + 3))))))))))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (r + 3)))))))))) :=
-        (((((((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt0_in23 _) 3) (by decide) (by decide))).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 3 (qC 3 (alt0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (qC 3 (alt0 (r + 3)))))))))) :=
+        (((((((AWalk.step0 3 _ (qI          (qM          (zN        _) 3) (by decide) (by decide))).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+          qn
       have q8 : AWalk P_Mpost (lenT23 (r + 3))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (r + 3))))))))))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (r + 3)))))))))) := by
-        have w := (((((((((walk_T0_AB (r + 3)).shift 3).addTop 0).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
-        simpa [shiftCfg_shiftCfg] using w
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (qC 3 (alt0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (qC       2 (B0 (r + 3)))))))))) := by
+        have w := (((((((((zV (r + 3)).shift 3).addTop 0).addTop 2).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+          qn
+        simpa [qE] using w
       have q9 : AWalk P_Mpost 1
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (r + 3))))))))))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (r + 3)))))))))) :=
-        ((((((AWalk.step0 2 _ (clear_consBig (by decide)
-          (clear_of_in (shiftCfg_in (B0_in23 _) 2) (by decide) (by decide)))).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 2 (consBig 0 (qC 2 (B0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC 2 (B0 (r + 3)))))))))) :=
+        ((((((AWalk.step0 2 _ (qD            (by decide)
+          (qI          (qM          (B0_in23 _) 2) (by decide) (by decide)))).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+          qn
       have q10 : AWalk P_Mpost (lenT32 (r + 3))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (r + 3))))))))))
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (r + 3)))))))))) := by
-        have w := (((((((((walk_T0_BA (r + 3)).shift 2).addTop 0).addTop 3).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
-        simpa [shiftCfg_shiftCfg] using w
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC 2 (B0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC       1 (alt0 (r + 3)))))))))) := by
+        have w := (((((((((zS (r + 3)).shift 2).addTop 0).addTop 3).addTop 3).addTop 3).addTop 1).addTop 0).addTop 2).mono
+          qn
+        simpa [qE] using w
       have q11 : AWalk P_Mpost 1
-          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (r + 3))))))))))
-          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (r + 3)))))))))) :=
-        (((AWalk.step0 1 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-          (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt0_in23 _) 1) (by decide) (by decide))))))).addTop 0).addTop 2).mono
+          (consBig 2 (consBig 0 (consBig 1 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC 1 (alt0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC 1 (alt0 (r + 3)))))))))) :=
+        (((AWalk.step0 1 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+          (qD            (by decide) (qI          (qM          (zN        _) 1) (by decide) (by decide))))))).addTop 0).addTop 2).mono
           (fun d p hp => by
             refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d hp
             refine Fin.lastCases (by simp [P_none]) (fun d2 => ?_) d1
-            refine Fin.lastCases (by intro h; simp [P_Mpost] at h ⊢; exact Or.inr h) (fun _ => by simp [P_none_all]) d2)
-      have eq1112 : consBig 3 (consBig 0 (shiftCfg 1 (alt0 (r + 3)))) = shiftCfg 1 (alt0 (r + 5)) := by
-        simp [alt0, shiftCfg_consBig]
+            refine Fin.lastCases (by intro h; simp [P_Mpost] at h ⊢; exact Or.inr h) (fun _ => by simp [zZ]) d2)
+      have eq1112 : consBig 3 (consBig 0 (qC       1 (alt0 (r + 3)))) = qC       1 (alt0 (r + 5)) := by
+        simp [alt0, qF]
       have q12 : AWalk P_Mpost (lenT23 (r + 5))
-          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (shiftCfg 1 (alt0 (r + 5))))))))
+          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (qC 1 (alt0 (r + 5))))))))
           (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (B0 (r + 5))))))) := by
-        have w := (((((((walk_T0_AB (r + 5)).shift 1).addTop 3).addTop 3).addTop 2).addTop 0).addTop 2).mono
-          P_addTop4_to_Mpost
-        simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+        have w := (((((((zV (r + 5)).shift 1).addTop 3).addTop 3).addTop 2).addTop 0).addTop 2).mono
+          qn
+        simpa [qE, qL] using w
       have q13 : AWalk P_Mpost 1
           (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (B0 (r + 5)))))))
           (M_goal (r + 3)) :=
-        ((AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-          (clear_of_in (B0_in23 _) (by decide) (by decide)))))).addTop 2).mono
+        ((AWalk.step0 0 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+          (qI          (B0_in23 _) (by decide) (by decide)))))).addTop 2).mono
           (fun d p hp => by
             refine Fin.lastCases (by simp [P_none]) (fun d1 => ?_) d hp
-            refine Fin.lastCases (by intro h; simp [P_Mpost] at h ⊢; exact h) (fun _ => by simp [P_none_all]) d1)
+            refine Fin.lastCases (by intro h; simp [P_Mpost] at h ⊢; exact h) (fun _ => by simp [zZ]) d1)
       have q12' : AWalk P_Mpost (lenT23 (r + 5))
-          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (r + 3))))))))))
+          (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (consBig 3 (consBig 0 (qC 1 (alt0 (r + 3))))))))))
           (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (B0 (r + 5))))))) := by
         rw [eq1112]; exact q12
       have hpre' : AWalk P_Mpre
           (lenT32 (r + 4) + 1 + lenT23 (r + 4) + 1 + lenT32 (r + 4) + 1)
           (M_start (r + 3))
-          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (shiftCfg 2 (B4 (r + 4))))))))) := by
+          (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (qC       2 (B4 (r + 4))))))))) := by
         rw [hMst]; exact hpre
       have hpost := (((((((((((q1.trans q2).trans q3).trans q4).trans q5).trans q6).trans q7).trans q8).trans q9).trans q10).trans q11).trans q12').trans q13
       exact ⟨_, _, _, M_rec_len_eq r, hpre', hpost⟩
@@ -4837,87 +4837,87 @@ lemma walk_Step0_part1 (m : ℕ) :
   -- Step 1: P0_AB (m + 2) on bottom m+6 disks + d1: 1 → 2
   have s1 : AWalk P_any (3 * tSeq (m + 4) - 1)
       (consBig 0 (consBig 1 (alt0 (m + 6))))
-      (consBig 0 (consBig 1 (shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 4))))))) :=
+      (consBig 0 (consBig 1 (qC 1 (consBig 2 (consBig 3 (B0 (m + 4))))))) :=
     (((walk_P0_AB (m + 2)).addTop 1).addTop 0).mono (fun _ _ _ => trivial)
   have s2 : AWalk P_any 1
-      (consBig 0 (consBig 1 (shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 4)))))))
-      (consBig 0 (consBig 2 (shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 4))))))) :=
-    ((AWalk.step0 1 _ (clear_of_in (shiftCfg_in (in23_consBig (Or.inl rfl) (in23_consBig (Or.inr rfl) (B0_in23 _))) 1)
+      (consBig 0 (consBig 1 (qC 1 (consBig 2 (consBig 3 (B0 (m + 4)))))))
+      (consBig 0 (consBig 2 (qC 1 (consBig 2 (consBig 3 (B0 (m + 4))))))) :=
+    ((AWalk.step0 1 _ (qI (qM (zQ (Or.inl rfl) (zQ (Or.inr rfl) (B0_in23 _))) 1)
       (by decide) (by decide))).addTop 0).mono (fun _ _ _ => trivial)
-  have eq23 : shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 4)))) =
-      consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 (m + 1))))))) := by
-    simp [B0, alt0_succ, shiftCfg_consBig]
+  have eq23 : qC 1 (consBig 2 (consBig 3 (B0 (m + 4)))) =
+      consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 (m + 1))))))) := by
+    simp [B0, qe, qF]
   -- Step 2: T4_AB (m + 3) [rel 1] with frozen d6 = 3 + d3: 0 → 1
   have s3 : AWalk P_any (tSeq (m + 3) - 1)
-      (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 (m + 1))))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 (m + 1))))))))))
       (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (alt4 (m + 1))))))))) :=
     (((((walk_T4_AB_shift1_ins3 (m + 1)).addTop 0).addTop 3).addTop 2).addTop 0).mono (fun _ _ _ => trivial)
   have s3' : AWalk P_any (tSeq (m + 3) - 1)
-      (consBig 0 (consBig 2 (shiftCfg 1 (consBig 2 (consBig 3 (B0 (m + 4)))))))
+      (consBig 0 (consBig 2 (qC 1 (consBig 2 (consBig 3 (B0 (m + 4)))))))
       (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (alt4 (m + 1))))))))) := by
     rw [eq23]; exact s3
   have s4 : AWalk P_any 1
       (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 2 (consBig 3 (consBig 3 (alt4 (m + 1)))))))))
       (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 3 (alt4 (m + 1))))))))) :=
-    ((((AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-      (clear_of_in (alt4_in23 _) (by decide) (by decide)))))).addTop 3).addTop 2).addTop 0).mono
+    ((((AWalk.step0 0 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+      (qI          (qo        _) (by decide) (by decide)))))).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
   -- Step 3: T_del4 (m + 3) on bottom m+2 disks + d5: 3 → 0
   have s5 : AWalk P_any (tSeq (m + 3) - 1)
       (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 3 (alt4 (m + 1)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (m + 2))))))))) := by
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (qC       3 (alt0 (m + 2))))))))) := by
     have w := (((((((walk_T_del4 (m + 1)).addTop 3).addTop 2).addTop 1).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
-    rw [← alt0_succ] at w
+    rw [← qe] at w
     exact w
   have s6 : AWalk P_any 1
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (shiftCfg 3 (alt0 (m + 2)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (m + 2))))))))) :=
-    ((((((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (alt0_in23 _) 3) (by decide) (by decide))).addTop 2).addTop 1).addTop 3).addTop 2).addTop 0).mono
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (qC 3 (alt0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (qC 3 (alt0 (m + 2))))))))) :=
+    ((((((AWalk.step0 3 _ (qI          (qM          (zN        _) 3) (by decide) (by decide))).addTop 2).addTop 1).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
   -- Steps 4, 5: T0_AB (m + 2) [rel 3] + d4: 2 → 3 + T0_BA (m + 2) [rel 2] + d3: 1 → 2
   have s7 : AWalk P_any (lenT23 (m + 2))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (shiftCfg 3 (alt0 (m + 2)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (m + 2))))))))) := by
-    have w := ((((((((walk_T0_AB (m + 2)).shift 3).addTop 0).addTop 2).addTop 1).addTop 3).addTop 2).addTop 0).mono
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (qC 3 (alt0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (qC       2 (B0 (m + 2))))))))) := by
+    have w := ((((((((zV (m + 2)).shift 3).addTop 0).addTop 2).addTop 1).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s8 : AWalk P_any 1
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (shiftCfg 2 (B0 (m + 2)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (m + 2))))))))) :=
-    (((((AWalk.step0 2 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (B0_in23 _) 2) (by decide) (by decide)))).addTop 1).addTop 3).addTop 2).addTop 0).mono
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (qC 2 (B0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (qC 2 (B0 (m + 2))))))))) :=
+    (((((AWalk.step0 2 _ (qD            (by decide)
+      (qI          (qM          (B0_in23 _) 2) (by decide) (by decide)))).addTop 1).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
   have s9 : AWalk P_any (lenT32 (m + 2))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (shiftCfg 2 (B0 (m + 2)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2))))))))) := by
-    have w := ((((((((walk_T0_BA (m + 2)).shift 2).addTop 0).addTop 3).addTop 1).addTop 3).addTop 2).addTop 0).mono
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (qC 2 (B0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (qC       1 (alt0 (m + 2))))))))) := by
+    have w := ((((((((zS (m + 2)).shift 2).addTop 0).addTop 3).addTop 1).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s10 : AWalk P_any 1
-      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2)))))))))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2))))))))) :=
-    ((((AWalk.step0 1 _ (clear_consBig (by decide) (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (alt0_in23 _) 1) (by decide) (by decide))))).addTop 3).addTop 2).addTop 0).mono
+      (consBig 0 (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (qC 1 (alt0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 0 (qC 1 (alt0 (m + 2))))))))) :=
+    ((((AWalk.step0 1 _ (qD            (by decide) (qD            (by decide)
+      (qI          (qM          (zN        _) 1) (by decide) (by decide))))).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
   -- Step 6: T4_AB (m + 3) [rel 1] on bottom m+3 disks + d0: 0 → 1
-  have eq1011 : consBig 0 (shiftCfg 1 (alt0 (m + 2))) = shiftCfg 1 (alt4 (m + 3)) := by
-    simp [alt4_succ, shiftCfg_consBig]
+  have eq1011 : consBig 0 (qC       1 (alt0 (m + 2))) = qC       1 (alt4 (m + 3)) := by
+    simp [qi, qF]
   have s11 : AWalk P_any (lenT32 (m + 3))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 1 (alt4 (m + 3))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (qC 1 (alt4 (m + 3))))))))
       (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (B4 (m + 3))))))) := by
-    have w := (((((((walk_T4_AB (m + 3)).shift 1).addTop 3).addTop 2).addTop 3).addTop 2).addTop 0).mono
+    have w := (((((((zd (m + 3)).shift 1).addTop 3).addTop 2).addTop 3).addTop 2).addTop 0).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg, shiftCfg_zero] using w
+    simpa [qE, qL] using w
   have s11' : AWalk P_any (lenT32 (m + 3))
-      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 0 (shiftCfg 1 (alt0 (m + 2)))))))))
+      (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 0 (qC 1 (alt0 (m + 2)))))))))
       (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (B4 (m + 3))))))) := by
     rw [eq1011]; exact s11
   have s12 : AWalk P_any 1
       (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (B4 (m + 3)))))))
       (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (B4 (m + 3))))))) :=
-    (AWalk.step0 0 _ (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide)
-      (clear_consBig (by decide) (clear_of_in (B4_in23 _) (by decide) (by decide))))))).mono
+    (AWalk.step0 0 _ (qD            (by decide) (qD            (by decide) (qD            (by decide)
+      (qD            (by decide) (qI          (B4_in23 _) (by decide) (by decide))))))).mono
       (fun _ _ _ => trivial)
   exact ((((((((((s1.trans s2).trans s3').trans s4).trans s5).trans s6).trans s7).trans s8).trans s9).trans s10).trans s11').trans s12
 
@@ -4930,101 +4930,101 @@ lemma walk_Step0_part2 (m : ℕ) :
   -- Steps 7, 8: TB4_23 (m + 1) + d2: 3 → 0 + TB4_32 (m + 1) [rel 3] + d1: 2 → 3
   have s13 : AWalk P_any (tSeq (m + 5) - 1)
       (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (B4 (m + 3)))))))
-      (consBig 1 (consBig 2 (consBig 3 (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 3)))))))) :=
-    ((((walk_TB4_23 (m + 1)).addTop 3).addTop 2).addTop 1).mono (fun _ _ _ => trivial)
+      (consBig 1 (consBig 2 (consBig 3 (qC 3 (consBig 3 (consBig 2 (B4 (m + 3)))))))) :=
+    ((((zs (m + 1)).addTop 3).addTop 2).addTop 1).mono (fun _ _ _ => trivial)
   have s14 : AWalk P_any 1
-      (consBig 1 (consBig 2 (consBig 3 (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 3))))))))
-      (consBig 1 (consBig 2 (consBig 0 (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 3)))))))) :=
-    (((AWalk.step0 3 _ (clear_of_in (shiftCfg_in (in23_consBig (Or.inr rfl) (in23_consBig (Or.inl rfl) (B4_in23 _))) 3)
+      (consBig 1 (consBig 2 (consBig 3 (qC 3 (consBig 3 (consBig 2 (B4 (m + 3))))))))
+      (consBig 1 (consBig 2 (consBig 0 (qC 3 (consBig 3 (consBig 2 (B4 (m + 3)))))))) :=
+    (((AWalk.step0 3 _ (qI (qM (zQ (Or.inr rfl) (zQ (Or.inl rfl) (B4_in23 _))) 3)
       (by decide) (by decide))).addTop 2).addTop 1).mono (fun _ _ _ => trivial)
   have s15 : AWalk P_any (tSeq (m + 5) - 1)
-      (consBig 1 (consBig 2 (consBig 0 (shiftCfg 3 (consBig 3 (consBig 2 (B4 (m + 3))))))))
-      (consBig 1 (consBig 2 (consBig 0 (shiftCfg 2 (consBig 2 (consBig 3 (B4 (m + 3)))))))) := by
+      (consBig 1 (consBig 2 (consBig 0 (qC 3 (consBig 3 (consBig 2 (B4 (m + 3))))))))
+      (consBig 1 (consBig 2 (consBig 0 (qC       2 (consBig 2 (consBig 3 (B4 (m + 3)))))))) := by
     have w := (((((walk_TB4_32 (m + 1)).shift 3).addTop 0).addTop 2).addTop 1).mono (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s16 : AWalk P_any 1
-      (consBig 1 (consBig 2 (consBig 0 (shiftCfg 2 (consBig 2 (consBig 3 (B4 (m + 3))))))))
-      (consBig 1 (consBig 3 (consBig 0 (shiftCfg 2 (consBig 2 (consBig 3 (B4 (m + 3)))))))) :=
-    ((AWalk.step0 2 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (in23_consBig (Or.inl rfl) (in23_consBig (Or.inr rfl) (B4_in23 _))) 2)
+      (consBig 1 (consBig 2 (consBig 0 (qC 2 (consBig 2 (consBig 3 (B4 (m + 3))))))))
+      (consBig 1 (consBig 3 (consBig 0 (qC 2 (consBig 2 (consBig 3 (B4 (m + 3)))))))) :=
+    ((AWalk.step0 2 _ (qD            (by decide)
+      (qI (qM (zQ (Or.inl rfl) (zQ (Or.inr rfl) (B4_in23 _))) 2)
         (by decide) (by decide)))).addTop 1).mono (fun _ _ _ => trivial)
   -- Step 9: T4_BA (m + 3) [rel 2] + d4: 1 → 2
-  have eq1617 : shiftCfg 2 (consBig 2 (consBig 3 (B4 (m + 3)))) =
-      consBig 0 (consBig 1 (shiftCfg 2 (B4 (m + 3)))) := by
-    simp [shiftCfg_consBig]
+  have eq1617 : qC 2 (consBig 2 (consBig 3 (B4 (m + 3)))) =
+      consBig 0 (consBig 1 (qC       2 (B4 (m + 3)))) := by
+    simp [qF]
   have s17 : AWalk P_any (lenT23 (m + 3))
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (shiftCfg 2 (B4 (m + 3))))))))
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (shiftCfg 1 (alt4 (m + 3)))))))) := by
-    have w := (((((((walk_T4_BA (m + 3)).shift 2).addTop 1).addTop 0).addTop 0).addTop 3).addTop 1).mono
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (qC 2 (B4 (m + 3))))))))
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (qC       1 (alt4 (m + 3)))))))) := by
+    have w := (((((((zb (m + 3)).shift 2).addTop 1).addTop 0).addTop 0).addTop 3).addTop 1).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s17' : AWalk P_any (lenT23 (m + 3))
-      (consBig 1 (consBig 3 (consBig 0 (shiftCfg 2 (consBig 2 (consBig 3 (B4 (m + 3))))))))
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (shiftCfg 1 (alt4 (m + 3)))))))) := by
+      (consBig 1 (consBig 3 (consBig 0 (qC 2 (consBig 2 (consBig 3 (B4 (m + 3))))))))
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (qC       1 (alt4 (m + 3)))))))) := by
     rw [eq1617]; exact s17
   have s18 : AWalk P_any 1
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (shiftCfg 1 (alt4 (m + 3))))))))
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 2 (shiftCfg 1 (alt4 (m + 3)))))))) :=
-    (((((AWalk.step0 1 _ (clear_of_in (shiftCfg_in (alt4_in23 _) 1) (by decide) (by decide))).addTop 0).addTop 0).addTop 3).addTop 1).mono
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 1 (qC 1 (alt4 (m + 3))))))))
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 2 (qC 1 (alt4 (m + 3)))))))) :=
+    (((((AWalk.step0 1 _ (qI          (qM          (qo        _) 1) (by decide) (by decide))).addTop 0).addTop 0).addTop 3).addTop 1).mono
       (fun _ _ _ => trivial)
   -- Step 10: M m with frozen d1 = 3 inserted at pos 1!
   have s19 : AWalk P_any (mLen m)
-      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 2 (shiftCfg 1 (alt4 (m + 3))))))))
+      (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 2 (qC 1 (alt4 (m + 3))))))))
       (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 3 (B0 (m + 2)))))))) :=
     (AWalk.insertAt1 (p1 := 3) (by intro p hp; subst hp; decide) (walk_M m)).mono (fun _ _ _ => trivial)
   -- Step 11: T_del_B0 m on bottom m+3 disks + d4: 3 → 0
   have s20 : AWalk P_any (tSeq (m + 4) - 1)
       (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 3 (B0 (m + 2))))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 1 (shiftCfg 3 (B0 (m + 2))))))))) := by
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 1 (qC       3 (B0 (m + 2))))))))) := by
     have w := ((((((walk_T_del_B0 m).addTop 3).addTop 2).addTop 1).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
-    have : shiftCfg 3 (consBig 2 (B0 (m + 2))) = consBig 1 (shiftCfg 3 (B0 (m + 2))) := by
-      simp [shiftCfg_consBig]
+    have : qC       3 (consBig 2 (B0 (m + 2))) = consBig 1 (qC       3 (B0 (m + 2))) := by
+      simp [qF]
     rwa [this] at w
   have s21 : AWalk P_any 1
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 1 (shiftCfg 3 (B0 (m + 2)))))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (shiftCfg 3 (B0 (m + 2))))))))) :=
-    (((((AWalk.step0 3 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (B0_in23 _) 3) (by decide) (by decide)))).addTop 2).addTop 1).addTop 3).addTop 2).mono
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 3 (consBig 1 (qC 3 (B0 (m + 2)))))))))
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (qC 3 (B0 (m + 2))))))))) :=
+    (((((AWalk.step0 3 _ (qD            (by decide)
+      (qI          (qM          (B0_in23 _) 3) (by decide) (by decide)))).addTop 2).addTop 1).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
   -- Step 12: T0_BA (m + 2) [rel 3] + d3: 2 → 3
   have s22 : AWalk P_any (lenT32 (m + 2))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (shiftCfg 3 (B0 (m + 2)))))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (shiftCfg 2 (alt0 (m + 2))))))))) := by
-    have w := ((((((((walk_T0_BA (m + 2)).shift 3).addTop 1).addTop 0).addTop 2).addTop 1).addTop 3).addTop 2).mono
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (qC 3 (B0 (m + 2)))))))))
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (qC       2 (alt0 (m + 2))))))))) := by
+    have w := ((((((((zS (m + 2)).shift 3).addTop 1).addTop 0).addTop 2).addTop 1).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s23 : AWalk P_any 1
-      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (shiftCfg 2 (alt0 (m + 2)))))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (consBig 1 (shiftCfg 2 (alt0 (m + 2))))))))) :=
-    ((((AWalk.step0 2 _ (clear_consBig (by decide) (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (alt0_in23 _) 2) (by decide) (by decide))))).addTop 1).addTop 3).addTop 2).mono
+      (consBig 2 (consBig 3 (consBig 1 (consBig 2 (consBig 0 (consBig 1 (qC 2 (alt0 (m + 2)))))))))
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (consBig 1 (qC 2 (alt0 (m + 2))))))))) :=
+    ((((AWalk.step0 2 _ (qD            (by decide) (qD            (by decide)
+      (qI          (qM          (zN        _) 2) (by decide) (by decide))))).addTop 1).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
   -- Steps 13, 14: T0_AB (m + 4) [rel 2] + d2: 1 → 2 + T0_BA (m + 4) [rel 1]
-  have eq2324 : consBig 0 (consBig 1 (shiftCfg 2 (alt0 (m + 2)))) = shiftCfg 2 (alt0 (m + 4)) := by
-    simp [alt0, shiftCfg_consBig]
+  have eq2324 : consBig 0 (consBig 1 (qC       2 (alt0 (m + 2)))) = qC       2 (alt0 (m + 4)) := by
+    simp [alt0, qF]
   have s24 : AWalk P_any (lenT23 (m + 4))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (shiftCfg 2 (alt0 (m + 4)))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (shiftCfg 1 (B0 (m + 4))))))) := by
-    have w := ((((((walk_T0_AB (m + 4)).shift 2).addTop 3).addTop 1).addTop 3).addTop 2).mono
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (qC 2 (alt0 (m + 4)))))))
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (qC       1 (B0 (m + 4))))))) := by
+    have w := ((((((zV (m + 4)).shift 2).addTop 3).addTop 1).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg] using w
+    simpa [qE] using w
   have s24' : AWalk P_any (lenT23 (m + 4))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (consBig 1 (shiftCfg 2 (alt0 (m + 2)))))))))
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (shiftCfg 1 (B0 (m + 4))))))) := by
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (consBig 0 (consBig 1 (qC 2 (alt0 (m + 2)))))))))
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (qC       1 (B0 (m + 4))))))) := by
     rw [eq2324]; exact s24
   have s25 : AWalk P_any 1
-      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (shiftCfg 1 (B0 (m + 4)))))))
-      (consBig 2 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 1 (B0 (m + 4))))))) :=
-    (((AWalk.step0 1 _ (clear_consBig (by decide)
-      (clear_of_in (shiftCfg_in (B0_in23 _) 1) (by decide) (by decide)))).addTop 3).addTop 2).mono
+      (consBig 2 (consBig 3 (consBig 1 (consBig 3 (qC 1 (B0 (m + 4)))))))
+      (consBig 2 (consBig 3 (consBig 2 (consBig 3 (qC 1 (B0 (m + 4))))))) :=
+    (((AWalk.step0 1 _ (qD            (by decide)
+      (qI          (qM          (B0_in23 _) 1) (by decide) (by decide)))).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
   have s26 : AWalk P_any (lenT32 (m + 4))
-      (consBig 2 (consBig 3 (consBig 2 (consBig 3 (shiftCfg 1 (B0 (m + 4)))))))
+      (consBig 2 (consBig 3 (consBig 2 (consBig 3 (qC 1 (B0 (m + 4)))))))
       (consBig 2 (consBig 3 (alt0 (m + 6)))) := by
-    have w := ((((((walk_T0_BA (m + 4)).shift 1).addTop 3).addTop 2).addTop 3).addTop 2).mono
+    have w := ((((((zS (m + 4)).shift 1).addTop 3).addTop 2).addTop 3).addTop 2).mono
       (fun _ _ _ => trivial)
-    simpa [shiftCfg_shiftCfg, shiftCfg_zero, alt0] using w
+    simpa [qE, qL, alt0] using w
   exact ((((((((((((s13.trans s14).trans s15).trans s16).trans s17').trans s18).trans s19).trans s20).trans s21).trans s22).trans s23).trans s24').trans s25).trans s26
 
 lemma step0_len_eq (m : ℕ) :
@@ -5032,32 +5032,32 @@ lemma step0_len_eq (m : ℕ) :
       lenT23 (m + 2) + 1 + lenT32 (m + 2) + 1 + lenT32 (m + 3) + 1) +
     ((tSeq (m + 5) - 1) + 1 + (tSeq (m + 5) - 1) + 1 + lenT23 (m + 3) + 1 + mLen m +
       (tSeq (m + 4) - 1) + 1 + lenT32 (m + 2) + 1 + lenT23 (m + 4) + 1 + lenT32 (m + 4)) =
-    step0Len m := by
-  rw [lenT23_ge2 (k := m + 2) (by omega), lenT32_ge2 (k := m + 2) (by omega),
-      lenT32_ge2 (k := m + 3) (by omega), lenT23_ge2 (k := m + 3) (by omega),
-      lenT23_ge2 (k := m + 4) (by omega), lenT32_ge2 (k := m + 4) (by omega)]
-  simp only [mLen, step0Len]
+    zu       m := by
+  rw [zG         (k := m + 2) (by omega), zJ         (k := m + 2) (by omega),
+      zJ         (k := m + 3) (by omega), zG         (k := m + 3) (by omega),
+      zG         (k := m + 4) (by omega), zJ         (k := m + 4) (by omega)]
+  simp only [mLen, zu]
   have r1 : tSeq (m + 6) = tSeq (m + 4) + 2 * tSeq (m + 3) + 2 * tSeq (m + 2) := by
     simpa only [show m + 1 + 5 = m + 6 by omega, show m + 1 + 3 = m + 4 by omega,
       show m + 1 + 2 = m + 3 by omega, show m + 1 + 1 = m + 2 by omega] using tSeq_rec (m + 1)
   have r0 := tSeq_rec m
-  have hp2 := tSeq_pos (m + 2)
-  have hp3 := tSeq_pos (m + 3)
-  have hp4 := tSeq_pos (m + 4)
-  have hp5 := tSeq_pos (m + 5)
+  have hp2 := zF (m + 2)
+  have hp3 := zF (m + 3)
+  have hp4 := zF (m + 4)
+  have hp5 := zF (m + 5)
   generalize tSeq (m + 6) = t6, tSeq (m + 5) = t5, tSeq (m + 4) = t4,
     tSeq (m + 3) = t3, tSeq (m + 2) = t2, tSeq (m + 1) = t1 at r1 r0 hp2 hp3 hp4 hp5 ⊢
   omega
 
 lemma walk_Step0 (m : ℕ) :
-    AWalk P_any (step0Len m)
+    AWalk P_any (zu m)
       (consBig 0 (consBig 1 (alt0 (m + 6))))
       (consBig 2 (consBig 3 (alt0 (m + 6)))) :=
   ((walk_Step0_part1 m).trans (walk_Step0_part2 m)).castLen (step0_len_eq m)
 
 /-! ### 7. Top-level walks `W0` (`0^n → alt0 n`) and `W4` (`0^n → alt4 n`) -/
 
-lemma consBig_zero {n : ℕ} : consBig (0 : Fin 4) (fun _ : Fin n => 0) = (fun _ : Fin (n + 1) => 0) := by
+lemma qW           {n : ℕ} : consBig (0 : Fin 4) (fun _ : Fin n => 0) = (fun _ : Fin (n + 1) => 0) := by
   funext i; refine Fin.lastCases ?_ (fun _ => ?_) i <;> simp
 
 lemma walk_W0 : ∀ n ≥ 6, AWalk P_any (a0Seq n) (fun _ => 0) (alt0 n) := by
@@ -5067,73 +5067,73 @@ lemma walk_W0 : ∀ n ≥ 6, AWalk P_any (a0Seq n) (fun _ => 0) (alt0 n) := by
     intro hn
     match n with
     | 6 =>
-      have hw := awalk_of_runMovesList (P := P_any) (Pb := Pb_any) (fun _ _ _ => trivial)
+      have hw := qO (P := P_any) (Pb := Pb_any) (fun _ _ _ => trivial)
         mvs_W0_6 [0, 0, 0, 0, 0, 0] [3, 2, 3, 2, 3, 2] rfl rfl (by decide)
-      have h1 : (fun _ : Fin 6 => (0 : Fin 4)) = listToCfg [0, 0, 0, 0, 0, 0] rfl := by
-        rw [zero_eq_listToCfg 6]; exact listToCfg_eq_of_eq (by decide)
-      have h2 : alt0 6 = listToCfg [3, 2, 3, 2, 3, 2] rfl := by
-        simp only [alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+      have h1 : (fun _ : Fin 6 => (0 : Fin 4)) = qQ        [0, 0, 0, 0, 0, 0] rfl := by
+        rw [zK                6]; exact qN                 (by decide)
+      have h2 : alt0 6 = qQ        [3, 2, 3, 2, 3, 2] rfl := by
+        simp only [alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
       rw [h1, h2]; exact hw
     | 7 =>
-      have hw := awalk_of_runMovesList (P := P_any) (Pb := Pb_any) (fun _ _ _ => trivial)
+      have hw := qO (P := P_any) (Pb := Pb_any) (fun _ _ _ => trivial)
         mvs_W0_7 [0, 0, 0, 0, 0, 0, 0] [2, 3, 2, 3, 2, 3, 2] rfl rfl (by decide)
-      have h1 : (fun _ : Fin 7 => (0 : Fin 4)) = listToCfg [0, 0, 0, 0, 0, 0, 0] rfl := by
-        rw [zero_eq_listToCfg 7]; exact listToCfg_eq_of_eq (by decide)
-      have h2 : alt0 7 = listToCfg [2, 3, 2, 3, 2, 3, 2] rfl := by
-        simp only [alt0]; rw [← listToCfg_nil]; simp only [consBig_listToCfg]; exact listToCfg_eq_of_eq (by decide)
+      have h1 : (fun _ : Fin 7 => (0 : Fin 4)) = qQ        [0, 0, 0, 0, 0, 0, 0] rfl := by
+        rw [zK                7]; exact qN                 (by decide)
+      have h2 : alt0 7 = qQ        [2, 3, 2, 3, 2, 3, 2] rfl := by
+        simp only [alt0]; rw [← qZ           ]; simp only [qR               ]; exact qN                 (by decide)
       rw [h1, h2]; exact hw
     | m + 8 =>
       have hprev := ih (m + 6) (by omega) (by omega)
       have s1 : AWalk P_any (a0Seq (m + 6))
           (fun _ : Fin (m + 8) => 0) (consBig 0 (consBig 0 (alt0 (m + 6)))) := by
         have w := ((hprev.addTop 0).addTop 0).mono (fun _ _ _ => trivial)
-        simpa [consBig_zero] using w
+        simpa [qW] using w
       have s2 : AWalk P_any 1
           (consBig 0 (consBig 0 (alt0 (m + 6)))) (consBig 0 (consBig 1 (alt0 (m + 6)))) :=
-        ((AWalk.step0 0 _ (clear_of_in (alt0_in23 _) (by decide) (by decide))).addTop 0).mono
+        ((AWalk.step0 0 _ (qI          (zN        _) (by decide) (by decide))).addTop 0).mono
           (fun _ _ _ => trivial)
       have s3 := walk_Step0 m
       exact (s1.trans s2).trans s3
 
-def sourcesForward (rotation p : Fin 4) : Prop := p - rotation = 3 ∨ p - rotation = 0
+def qY (rotation p : Fin 4) : Prop := p - rotation = 3 ∨ p - rotation = 0
 
-def sourcesReverse (rotation p : Fin 4) : Prop := -(p - rotation) = 3 ∨ -(p - rotation) = 0
+def qg (rotation p : Fin 4) : Prop := -(p - rotation) = 3 ∨ -(p - rotation) = 0
 
-theorem halfTForward (k : ℕ) (d : Fin 4) :
-    AWalk (consP P_none (consP (sourcesForward d) P_any)) (tSeq (k + 2) - 1)
-      (consBig (2 + d) (consBig (3 + d) (shiftCfg d (alt0 k))))
-      (consBig (2 + d) (consBig (1 + d) (shiftCfg (3 + d) (alt0 k)))) := by
-  have h := (walk_T0_AB_P k).shift d
-  have h' := h.mono (Q := consP P_none (consP (sourcesForward d) P_any)) (by
+theorem zc (k : ℕ) (d : Fin 4) :
+    AWalk (consP P_none (consP (qY d) P_any)) (tSeq (k + 2) - 1)
+      (consBig (2 + d) (consBig (3 + d) (qC d (alt0 k))))
+      (consBig (2 + d) (consBig (1 + d) (qC       (3 + d) (alt0 k)))) := by
+  have h := (zg k).shift d
+  have h' := h.mono (Q := consP P_none (consP (qY             d) P_any)) (by
     intro i p hp
     refine Fin.lastCases ?_ (fun j => ?_) i hp
     · intro hlast
       simpa [P_T23, P_none] using hlast
     · refine Fin.lastCases ?_ (fun r => ?_) j
       · intro hsecond
-        simpa [P_T23, sourcesForward] using hsecond
+        simpa [P_T23, qY] using hsecond
       · intro _
         simp [P_any])
-  simpa [alt0, B0, shiftCfg_consBig, shiftCfg_shiftCfg,
+  simpa [alt0, B0, qF, qE,
     show (3 : Fin 4) + 3 = 2 by decide, show (2 : Fin 4) + 3 = 1 by decide] using h'
 
-theorem halfTReverse (k : ℕ) (d : Fin 4) :
-    AWalk (consP P_none (consP (sourcesReverse d) P_any)) (tSeq (k + 2) - 1)
-      (consBig (3 + d) (consBig d (shiftCfg (1 + d) (alt4 k))))
-      (consBig (3 + d) (consBig (2 + d) (shiftCfg d (alt4 k)))) := by
-  have h := (walk_T0_AB_P k).revReflect.shift d
-  have h' := h.mono (Q := consP P_none (consP (sourcesReverse d) P_any)) (by
+theorem zq (k : ℕ) (d : Fin 4) :
+    AWalk (consP P_none (consP (qg d) P_any)) (tSeq (k + 2) - 1)
+      (consBig (3 + d) (consBig d (qC (1 + d) (alt4 k))))
+      (consBig (3 + d) (consBig (2 + d) (qC       d (alt4 k)))) := by
+  have h := (zg k).revReflect.shift d
+  have h' := h.mono (Q := consP P_none (consP (qg             d) P_any)) (by
     intro i p hp
     refine Fin.lastCases ?_ (fun j => ?_) i hp
     · intro hlast
       simpa [P_T23, P_none] using hlast
     · refine Fin.lastCases ?_ (fun r => ?_) j
       · intro hsecond
-        simpa [P_T23, sourcesReverse] using hsecond
+        simpa [P_T23, qg] using hsecond
       · intro _
         simp [P_any])
-  simpa [alt0, B0, shiftCfg_consBig, shiftCfg_shiftCfg, reflCfg_consBig,
-    reflCfg_shiftCfg, reflCfg_alt0, show (1 : Fin 4) - 2 = 3 by decide,
+  simpa [alt0, B0, qF, qE, qJ,
+    qK              , qS          , show (1 : Fin 4) - 2 = 3 by decide,
     show (1 : Fin 4) - 3 = 2 by decide, show (1 : Fin 4) - 1 = 0 by decide,
     show -(3 : Fin 4) = 1 by decide, show (3 : Fin 4) + 3 = 2 by decide,
     show (2 : Fin 4) + 3 = 1 by decide] using h'
@@ -5160,7 +5160,7 @@ theorem weighted_third (hg : ∀ s, Cert.good s) {n : ℕ} (hn : 0 < n)
   rw [h0, h3, weighted_count] at hh
   linarith
 
-def expected : ℕ → ℕ
+def qj : ℕ → ℕ
   | 0 => 0
   | 1 => 3
   | 2 => 10
@@ -5171,23 +5171,23 @@ def expected : ℕ → ℕ
   | 7 => 233
   | 8 => 400
   | 9 => 683
-  | n+10 => expected (n+8) + 2 * expected (n+7) + 2 * expected (n+6) + 32
+  | n+10 => qj (n+8) + 2 * qj (n+7) + 2 * qj (n+6) + 32
 
-theorem expected_positive_recurrence {n : ℕ} (hn : 10 ≤ n) :
-    expected n = expected (n-2) + 2 * expected (n-3) + 2 * expected (n-4) + 32 := by
+theorem zI {n : ℕ} (hn : 10 ≤ n) :
+    qj       n = qj       (n-2) + 2 * qj       (n-3) + 2 * qj       (n-4) + 32 := by
   obtain ⟨j, rfl⟩ : ∃ j, n = j + 10 := ⟨n - 10, by omega⟩
   rw [show j + 10 - 2 = j + 8 by omega, show j + 10 - 3 = j + 7 by omega,
-    show j + 10 - 4 = j + 6 by omega, expected.eq_11]
+    show j + 10 - 4 = j + 6 by omega, qj.eq_11]
 
-theorem expected_zimmermann {n : ℕ} (hn : 8 ≤ n) :
-    expected n = expected (n-1) + 2 * expected (n-3) + (if Odd n then 15 else 17) := by
+theorem zf {n : ℕ} (hn : 8 ≤ n) :
+    qj       n = qj       (n-1) + 2 * qj       (n-3) + (if Odd n then 15 else 17) := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     by_cases hsmall : n < 10
     · have hcases : n = 8 ∨ n = 9 := by omega
       rcases hcases with rfl | rfl <;> decide
     have hn' : 10 ≤ n := by omega
-    have hr := expected_positive_recurrence hn'
+    have hr := zI hn'
     have hprev := ih (n-1) (by omega) (by omega)
     rw [show n - 1 - 1 = n - 2 by omega, show n - 1 - 3 = n - 4 by omega] at hprev
     have parity : Odd (n - 1) ↔ ¬ Odd n := by
@@ -5204,8 +5204,8 @@ theorem expected_zimmermann {n : ℕ} (hn : 8 ≤ n) :
 
 theorem path_third_lower (hg : ∀ s, Cert.good s)
     (base : ∀ n < 10, ∀ ks : List (Fin n),
-      Path (fun _ => 0) (fun _ => 3) ks → expected n ≤ ks.length) :
-    ∀ n : ℕ, ∀ ks : List (Fin n), Path (fun _ => 0) (fun _ => 3) ks → expected n ≤ ks.length := by
+      Path (fun _ => 0) (fun _ => 3) ks → qj n ≤ ks.length) :
+    ∀ n : ℕ, ∀ ks : List (Fin n), Path (fun _ => 0) (fun _ => 3) ks → qj       n ≤ ks.length := by
   intro n
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -5215,23 +5215,23 @@ theorem path_third_lower (hg : ∀ s, Cert.good s)
     have h2 := ih (n - 2) (by omega) _ (hp.trim 2)
     have h3 := ih (n - 3) (by omega) _ (hp.trim 3)
     have h4 := ih (n - 4) (by omega) _ (hp.trim 4)
-    change expected (n - 2) ≤ count 2 ks at h2
-    change expected (n - 3) ≤ count 3 ks at h3
-    change expected (n - 4) ≤ count 4 ks at h4
+    change qj (n - 2) ≤ count 2 ks at h2
+    change qj (n - 3) ≤ count 3 ks at h3
+    change qj (n - 4) ≤ count 4 ks at h4
     have hw : (ks.length : ℤ) ≥ 32 + count 2 ks + 2 * count 3 ks + 2 * count 4 ks := by
       obtain ⟨j, rfl⟩ : ∃ j, n = 6 + (j + 1) := ⟨n - 7, by omega⟩
       exact weighted_third hg (by omega) hp
-    have hr := expected_positive_recurrence (show 10 ≤ n by omega)
+    have hr := zI                           (show 10 ≤ n by omega)
     omega
 
 theorem base_third_values : ∀ n : Fin 10,
     BaseCert.potential (BaseCert.encode (extend (show n.val ≤ 9 by omega)
-      (fun _ : Fin n.val => (3 : Fin 4)))) = expected n.val := by
+      (fun _ : Fin n.val => (3 : Fin 4)))) = qj       n.val := by
   decide +kernel
 
-theorem path_third_lower_checked_tables (hg : ∀ s, Cert.good s) (hb : ∀ s, BaseCert.good s)
+theorem zT (hg : ∀ s, Cert.good s) (hb : ∀ s, BaseCert.good s)
     {n : ℕ} {ks : List (Fin n)} (hp : Path (fun _ => 0) (fun _ => 3) ks) :
-    expected n ≤ ks.length := by
+    qj       n ≤ ks.length := by
   apply path_third_lower hg _ n ks hp
   intro j hj moves hpath
   have hh := (hpath.extend (by omega)).distance hb
@@ -5246,248 +5246,248 @@ end OMA.HanoiOpposite.Lower.Third
 
 namespace A338024H2
 
-lemma reflCfg_B0_three (n : ℕ) : reflCfg (B0 n) = B4 n := by
-  rw [← reflCfg_B4]
+lemma qP               (n : ℕ) : reflCfg (B0 n) = B4 n := by
+  rw [← qf]
   funext i
   simp [reflCfg]
 
-lemma shift_refl_zero_three (n : ℕ) :
-    shiftCfg 2 (reflCfg (fun _ : Fin n => 0)) = (fun _ => 3) := by
+lemma qH (n : ℕ) :
+    qC       2 (reflCfg (fun _ : Fin n => 0)) = (fun _ => 3) := by
   funext i
   rfl
 
-lemma consBig_three (n : ℕ) :
+lemma qT (n : ℕ) :
     consBig (3 : Fin 4) (fun _ : Fin n => 3) = (fun _ => 3) := by
   funext i
   refine Fin.lastCases ?_ (fun _ => ?_) i <;> simp
 
-lemma pegReflect0 : (1 : Fin 4) - 0 = 1 := by decide
-lemma pegReflect1 : (1 : Fin 4) - 1 = 0 := by decide
-lemma pegReflect2 : (1 : Fin 4) - 2 = 3 := by decide
-lemma pegReflect3 : (1 : Fin 4) - 3 = 2 := by decide
-lemma pegNegOne : -(1 : Fin 4) = 3 := by decide
+lemma qd          : (1 : Fin 4) - 0 = 1 := by decide
+lemma qc          : (1 : Fin 4) - 1 = 0 := by decide
+lemma qb          : (1 : Fin 4) - 2 = 3 := by decide
+lemma qa          : (1 : Fin 4) - 3 = 2 := by decide
+lemma qk        : -(1 : Fin 4) = 3 := by decide
 
 lemma thirdTBForward (k : ℕ) (d : Fin 4) :
-    AWalk (consP P_none (consP (sourcesForward d) P_any)) (tSeq (k + 4) - 1)
-      (consBig (2 + d) (consBig (3 + d) (shiftCfg d (B0 (k + 2)))))
-      (consBig (2 + d) (consBig (1 + d) (shiftCfg (3 + d) (B0 (k + 2))))) := by
+    AWalk (consP P_none (consP (qY d) P_any)) (tSeq (k + 4) - 1)
+      (consBig (2 + d) (consBig (3 + d) (qC d (B0 (k + 2)))))
+      (consBig (2 + d) (consBig (1 + d) (qC       (3 + d) (B0 (k + 2))))) := by
   have h := (walk_TB0_23 k).shift d
-  have h' := h.mono (Q := consP P_none (consP (sourcesForward d) P_any)) (by
+  have h' := h.mono (Q := consP P_none (consP (qY             d) P_any)) (by
     intro i p hp
     refine Fin.lastCases ?_ (fun j => ?_) i hp
     · intro hlast
       simpa [P_T23, P_none] using hlast
     · refine Fin.lastCases ?_ (fun r => ?_) j
       · intro hsecond
-        simpa [P_T23, sourcesForward] using hsecond
+        simpa [P_T23, qY] using hsecond
       · intro _
         simp [P_any])
-  simpa [shiftCfg_consBig, shiftCfg_shiftCfg,
+  simpa [qF, qE,
     show (3 : Fin 4) + 3 = 2 by decide, show (2 : Fin 4) + 3 = 1 by decide] using h'
 
-theorem pegAdd00 : (0 : Fin 4) + 0 = 0 := by decide
-theorem pegAdd01 : (0 : Fin 4) + 1 = 1 := by decide
-theorem pegAdd02 : (0 : Fin 4) + 2 = 2 := by decide
-theorem pegAdd03 : (0 : Fin 4) + 3 = 3 := by decide
-theorem pegAdd10 : (1 : Fin 4) + 0 = 1 := by decide
-theorem pegAdd11 : (1 : Fin 4) + 1 = 2 := by decide
-theorem pegAdd12 : (1 : Fin 4) + 2 = 3 := by decide
-theorem pegAdd13 : (1 : Fin 4) + 3 = 0 := by decide
-theorem pegAdd20 : (2 : Fin 4) + 0 = 2 := by decide
-theorem pegAdd21 : (2 : Fin 4) + 1 = 3 := by decide
-theorem pegAdd22 : (2 : Fin 4) + 2 = 0 := by decide
-theorem pegAdd23 : (2 : Fin 4) + 3 = 1 := by decide
-theorem pegAdd30 : (3 : Fin 4) + 0 = 3 := by decide
-theorem pegAdd31 : (3 : Fin 4) + 1 = 0 := by decide
-theorem pegAdd32 : (3 : Fin 4) + 2 = 1 := by decide
-theorem pegAdd33 : (3 : Fin 4) + 3 = 2 := by decide
+theorem zE       : (0 : Fin 4) + 0 = 0 := by decide
+theorem zD       : (0 : Fin 4) + 1 = 1 := by decide
+theorem zC       : (0 : Fin 4) + 2 = 2 := by decide
+theorem zB       : (0 : Fin 4) + 3 = 3 := by decide
+theorem zA       : (1 : Fin 4) + 0 = 1 := by decide
+theorem qz       : (1 : Fin 4) + 1 = 2 := by decide
+theorem qy       : (1 : Fin 4) + 2 = 3 := by decide
+theorem qx       : (1 : Fin 4) + 3 = 0 := by decide
+theorem qw       : (2 : Fin 4) + 0 = 2 := by decide
+theorem qv       : (2 : Fin 4) + 1 = 3 := by decide
+theorem qu       : (2 : Fin 4) + 2 = 0 := by decide
+theorem qt       : (2 : Fin 4) + 3 = 1 := by decide
+theorem qs       : (3 : Fin 4) + 0 = 3 := by decide
+theorem qr       : (3 : Fin 4) + 1 = 0 := by decide
+theorem qq       : (3 : Fin 4) + 2 = 1 := by decide
+theorem qp       : (3 : Fin 4) + 3 = 2 := by decide
 set_option maxHeartbeats 600000 in
 theorem third_step_0 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (a0Seq (k + 5))
     ((fun _ : Fin (k + 7) => (0 : Fin 4)))
     (consBig 0 (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
     (((walk_W0 (k + 5) (by omega)).addTop 0).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_1 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
     (consBig 0 (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k))))))))
     (consBig 0 (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (alt4_in23 k) (by decide) (by decide)))))))).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qo        k) (by decide) (by decide)))))))).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_2 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (3 * tSeq (k + 3) - 1)
     (consBig 0 (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (alt4 k))))))))
-    (consBig 0 (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
+    (consBig 0 (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
     (((walk_P0_AB (k + 1)).addTop 1).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_3 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 0 (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
-    (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((AWalk.step0 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 1) (by decide) (by decide)))))))).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 0 (consBig 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 k)))))))))
+    (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((AWalk.step0 1 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 1) (by decide) (by decide)))))))).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_4 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 5) - 1)
-    (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
+    (consBig 0 (consBig 2 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 k)))))))))
     (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((thirdTBForward (k + 1) 1).insertAt1 2 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).swapTop01 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((thirdTBForward (k + 1) 1).insertAt1 2 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide)).swapTop01 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 0).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_5 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
     (consBig 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k))))))))
     (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (alt4_in23 k) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qo        k) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_6 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 3) - 1)
     (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 3 (consBig 2 (consBig 2 (alt4 k))))))))
-    (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((((halfTForward (k + 1) 0).insertAt2 2 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 3).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((((zc           (k + 1) 0).insertAt2 2 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 3).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_7 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
-    (consBig 1 (consBig 2 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((AWalk.step0 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 3) (by decide) (by decide))))))).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (qC 3 (alt4 k)))))))))
+    (consBig 1 (consBig 2 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((AWalk.step0 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (qC       3 (alt4 k)))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 3) (by decide) (by decide))))))).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_8 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (3 * tSeq (k + 2) - 1)
-    (consBig 1 (consBig 2 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
+    (consBig 1 (consBig 2 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (qC 3 (alt4 k)))))))))
     (consBig 1 (consBig 2 (consBig 0 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
     (((((walk_P0_BA (k)).revReflect).addTop 0).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_9 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
     (consBig 1 (consBig 2 (consBig 0 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k))))))))
     (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((AWalk.step0 0 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (alt4_in23 k) (by decide) (by decide))))))).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((AWalk.step0 0 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qo        k) (by decide) (by decide))))))).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_10 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 2) - 1)
     (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 3 (alt4 k))))))))
-    (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((((halfTReverse (k) 3).insertAt1 2 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 3).addTop 1).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((((zq           (k) 3).insertAt1 2 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 3).addTop 1).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_11 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
-    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 2 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((AWalk.step0 3 (consBig 2 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 3) (by decide) (by decide)))))).addTop 1).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 1 (consBig 3 (consBig 2 (consBig 2 (consBig 1 (qC 3 (alt4 k)))))))))
+    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 2 (consBig 2 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((AWalk.step0 3 (consBig 2 (consBig 2 (consBig 1 (qC       3 (alt4 k))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 3) (by decide) (by decide)))))).addTop 1).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_12 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 4) - 1)
-    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 2 (consBig 2 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
-    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((halfTReverse (k + 2) 2).insertAt1 0 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 2 (consBig 2 (consBig 1 (qC 3 (alt4 k)))))))))
+    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((zq           (k + 2) 2).insertAt1 0 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 2).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_13 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
-    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((AWalk.step0 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 2) (by decide) (by decide)))))))).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
+    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((AWalk.step0 2 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 2) (by decide) (by decide)))))))).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_14 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 3) - 1)
-    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
-    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((((halfTForward (k + 1) 2).insertAt1 0 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 1).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
+    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((((zc           (k + 1) 2).insertAt1 0 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 1).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_15 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
-    (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((AWalk.step0 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k)))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 1) (by decide) (by decide))))))).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 3 (consBig 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 k)))))))))
+    (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((AWalk.step0 1 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC       1 (alt4 k)))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 1) (by decide) (by decide))))))).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_16 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 3) - 1)
-    (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
+    (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 0 (consBig 3 (consBig 3 (qC 1 (alt4 k)))))))))
     (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((((halfTForward (k + 1) 1).swapTop01 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 0).addTop 2).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((((zc           (k + 1) 1).swapTop01 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 0).addTop 2).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_17 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
     (consBig 1 (consBig 3 (consBig 2 (consBig 0 (consBig 2 (consBig 3 (consBig 2 (alt4 k))))))))
     (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (alt4_in23 k) (by decide) (by decide)))))).addTop 2).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((AWalk.step0 0 (consBig 2 (consBig 3 (consBig 2 (alt4 k)))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qo        k) (by decide) (by decide)))))).addTop 2).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_18 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 3) - 1)
     (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 3 (consBig 2 (alt4 k))))))))
-    (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((((halfTForward (k + 1) 0).insertAt1 1 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).insertAt2 2 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((((zc           (k + 1) 0).insertAt1 1 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide)).insertAt2 2 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 3).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_19 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
-    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (shiftCfg 3 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((AWalk.step0 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (shiftCfg 3 (alt4 k))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 3) (by decide) (by decide)))))))).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (qC 3 (alt4 k)))))))))
+    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (qC       3 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((AWalk.step0 3 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (qC       3 (alt4 k))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 3) (by decide) (by decide)))))))).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_20 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 3) - 1)
-    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (shiftCfg 3 (alt4 k)))))))))
-    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((((halfTForward (k + 1) 3).insertAt2 1 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 2).addTop 0).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 2 (consBig 1 (consBig 1 (qC 3 (alt4 k)))))))))
+    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((((zc           (k + 1) 3).insertAt2 1 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 2).addTop 0).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_21 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
-    (consBig 1 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (((AWalk.step0 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 2) (by decide) (by decide))))))).addTop 0).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 0 (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
+    (consBig 1 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (((AWalk.step0 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k)))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 2) (by decide) (by decide))))))).addTop 0).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_22 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (tSeq (k + 4) - 1)
-    (consBig 1 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
-    (consBig 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    ((((halfTReverse (k + 2) 1).insertAt2 0 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).insertAt1 3 (by intro p; fin_cases p <;> simp only [P_none, sourcesForward, sourcesReverse] <;> decide)).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 0 (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
+    (consBig 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    ((((zq           (k + 2) 1).insertAt2 0 (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide) (by intro p; fin_cases p <;> simp only [P_none, qY            , qg            ] <;> decide)).insertAt1 3 (by intro p; fin_cases p <;> simp only [P_none, qY, qg] <;> decide)).addTop 1).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_23 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
-    (consBig 2 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (AWalk.step0 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 k)))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 1) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (qC 1 (alt4 k)))))))))
+    (consBig 2 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (qC       1 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (AWalk.step0 1 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (qC       1 (alt4 k)))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 1) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_24 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (3 * tSeq (k + 4) - 1)
-    (consBig 2 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (shiftCfg 1 (alt4 k)))))))))
-    (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
+    (consBig 2 (consBig 0 (consBig 3 (consBig 3 (consBig 0 (consBig 0 (consBig 3 (qC 1 (alt4 k)))))))))
+    (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
     ((((walk_P0_AB (k + 2)).revReflect).shift 2).addTop 2).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_25 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any 1
-    (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
-    (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k))))))))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
-    (AWalk.step0 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_consBig (by decide) (clear_of_in (shiftCfg_in (alt4_in23 k) 2) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
+    (consBig 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
+    (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k))))))))) := by
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
+    (AWalk.step0 2 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC       2 (alt4 k)))))))) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qD            (by decide) (qI          (qM          (qo        k) 2) (by decide) (by decide))))))))).mono (Q := P_any) (fun _ _ _ => trivial)
 
 set_option maxHeartbeats 600000 in
 theorem third_step_26 (k : ℕ) (hk : 3 ≤ k) : AWalk P_any (a0Seq (k + 6))
-    (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (shiftCfg 2 (alt4 k)))))))))
+    (consBig 3 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (consBig 1 (consBig 0 (qC 2 (alt4 k)))))))))
     ((fun _ : Fin (k + 7) => (3 : Fin 4))) := by
-  simpa only [shiftCfg_consBig, shiftCfg_shiftCfg, shiftCfg_zero, alt0_succ, alt4_succ, Nat.add_assoc, Nat.reduceAdd, consBig_zero, reflCfg_consBig, reflCfg_shiftCfg, reflCfg_alt0, reflCfg_alt4, reflCfg_B0_three, reflCfg_B4, B0, B4, shift_refl_zero_three, consBig_three, pegAdd00, pegAdd01, pegAdd02, pegAdd03, pegAdd10, pegAdd11, pegAdd12, pegAdd13, pegAdd20, pegAdd21, pegAdd22, pegAdd23, pegAdd30, pegAdd31, pegAdd32, pegAdd33, pegReflect0, pegReflect1, pegReflect2, pegReflect3, pegNegOne] using
+  simpa only [qF, qE, qL, qe, qi, Nat.add_assoc, Nat.reduceAdd, qW, qJ, qK, qS, qV, qP, qf, B0, B4, qH, qT, zE, zD, zC, zB, zA, qz, qy, qx, qw, qv, qu, qt, qs, qr, qq, qp, qd, qc, qb, qa, qk] using
     ((((walk_W0 (k + 6) (by omega)).revReflect).shift 2).addTop 3).mono (Q := P_any) (fun _ _ _ => trivial)
 
 end A338024H2
@@ -5545,20 +5545,20 @@ private theorem G_rec {n : ℕ} (hn : 9 ≤ n) :
   have r5 := t_shift n 5 (by omega)
   omega
 
-private def parityOffset (n : ℕ) : ℕ := if Odd n then 19 else 17
+private def zW (n : ℕ) : ℕ := if Odd n then 19 else 17
 
 private theorem parityOffset_sub_two {n : ℕ} (hn : 2 ≤ n) :
-    parityOffset n = parityOffset (n-2) := by
+    zW           n = zW           (n-2) := by
   have h : Odd n ↔ Odd (n-2) := by
     rw [Nat.odd_iff, Nat.odd_iff]
     omega
-  unfold parityOffset
+  unfold zW
   by_cases ho : Odd n
   · rw [if_pos ho, if_pos (h.mp ho)]
   · rw [if_neg ho, if_neg fun hp => ho (h.mpr hp)]
 
 private theorem W_rec {n : ℕ} (hn : 6 ≤ n) :
-    W n = W (n-2) + 2 * W (n-3) + 2 * W (n-4) + parityOffset n := by
+    W n = W (n-2) + 2 * W (n-3) + 2 * W (n-4) + zW           n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     by_cases hsmall : n < 12
@@ -5575,20 +5575,20 @@ private theorem W_rec {n : ℕ} (hn : 6 ≤ n) :
     omega
 
 private theorem parityOffset_pair {n : ℕ} (hn : 2 ≤ n) :
-    parityOffset (n-1) + parityOffset (n-2) = 36 := by
+    zW           (n-1) + zW           (n-2) = 36 := by
   have h : Odd (n-1) ↔ ¬ Odd (n-2) := by
     rw [Nat.odd_iff, Nat.odd_iff]
     omega
-  unfold parityOffset
+  unfold zW
   by_cases ho : Odd (n-2)
   · rw [if_neg (fun hp => h.mp hp ho), if_pos ho]
   · rw [if_pos (h.mpr ho), if_neg ho]
 
-def assembled (n : ℕ) : ℕ :=
+def ze (n : ℕ) : ℕ :=
   W (n-1) + W (n-2) + t (n-2) + 5 * t (n-3) + 8 * t (n-4) + 4 * t (n-5) + 1
 
 private theorem assembled_rec {n : ℕ} (hn : 10 ≤ n) :
-    assembled n = assembled (n-2) + 2 * assembled (n-3) + 2 * assembled (n-4) + 32 := by
+    ze        n = ze        (n-2) + 2 * ze        (n-3) + 2 * ze        (n-4) + 32 := by
   have w1 := W_rec (show 6 ≤ n-1 by omega)
   have w2 := W_rec (show 6 ≤ n-2 by omega)
   rw [show n-1-2 = n-2-1 by omega, show n-1-3 = n-3-1 by omega,
@@ -5599,7 +5599,7 @@ private theorem assembled_rec {n : ℕ} (hn : 10 ≤ n) :
   have r4 := t_shift n 4 (by omega)
   have r5 := t_shift n 5 (by omega)
   have r2 := t_shift n 2 (by omega)
-  unfold assembled
+  unfold ze
   omega
 
 private theorem t_eq_tSeq (n : ℕ) : t n = A338024H2.tSeq n := by
@@ -5622,23 +5622,23 @@ private theorem W_eq_a0Seq (n : ℕ) : W n = A338024H2.a0Seq n := by
     simp only [t_eq_tSeq]
 
 
-open OMA.HanoiOpposite.Lower.Third (expected expected_positive_recurrence)
+open OMA.HanoiOpposite.Lower.Third (qj zI)
 
-private theorem assembled_eq_expected {n : ℕ} (hn : 10 ≤ n) : assembled n = expected n := by
+private theorem assembled_eq_expected {n : ℕ} (hn : 10 ≤ n) : ze        n = qj       n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     by_cases hsmall : n < 14
     · have hcases : n = 10 ∨ n = 11 ∨ n = 12 ∨ n = 13 := by omega
       rcases hcases with rfl | rfl | rfl | rfl <;> decide
-    rw [assembled_rec hn, expected_positive_recurrence hn, ih (n-2) (by omega) (by omega),
+    rw [assembled_rec hn, zI                           hn, ih (n-2) (by omega) (by omega),
       ih (n-3) (by omega) (by omega), ih (n-4) (by omega) (by omega)]
 
 theorem upper_length_eq (k : ℕ) (hk : 3 ≤ k) :
     A338024H2.a0Seq (k+6) + A338024H2.a0Seq (k+5) + A338024H2.tSeq (k+5) +
       5 * A338024H2.tSeq (k+4) + 8 * A338024H2.tSeq (k+3) +
-      4 * A338024H2.tSeq (k+2) + 1 = expected (k+7) := by
+      4 * A338024H2.tSeq (k+2) + 1 = qj       (k+7) := by
   rw [← assembled_eq_expected (by omega : 10 ≤ k+7)]
-  simp only [assembled, W_eq_a0Seq, t_eq_tSeq]
+  simp only [ze, W_eq_a0Seq, t_eq_tSeq]
   simp only [show k+7-1 = k+6 by omega, show k+7-2 = k+5 by omega,
     show k+7-3 = k+4 by omega, show k+7-4 = k+3 by omega, show k+7-5 = k+2 by omega]
 
@@ -5646,11 +5646,11 @@ end OMA.HanoiThreeBudget
 
 namespace A338024H2
 
-open OMA.HanoiOpposite.Lower.Third (expected)
+open OMA.HanoiOpposite.Lower.Third (qj)
 
 set_option maxHeartbeats 1200000 in
 theorem thirdWalk (k : ℕ) (hk : 3 ≤ k) :
-    AWalk P_any (expected (k+7)) (fun _ : Fin (k+7) => 0) (fun _ => 3) := by
+    AWalk P_any (qj       (k+7)) (fun _ : Fin (k+7) => 0) (fun _ => 3) := by
   have route := third_step_0 k hk
   have route := route.trans (third_step_1 k hk)
   have route := route.trans (third_step_2 k hk)
@@ -5684,12 +5684,12 @@ theorem thirdWalk (k : ℕ) (hk : 3 ≤ k) :
       (tSeq (k + 4) - 1) + 1 + (tSeq (k + 3) - 1) + 1 +
       (tSeq (k + 3) - 1) + 1 + (tSeq (k + 3) - 1) + 1 +
       (tSeq (k + 3) - 1) + 1 + (tSeq (k + 4) - 1) + 1 +
-      (3 * tSeq (k + 4) - 1) + 1 + (a0Seq (k + 6)) = expected (k+7) := by
+      (3 * tSeq (k + 4) - 1) + 1 + (a0Seq (k + 6)) = qj       (k+7) := by
     rw [← OMA.HanoiThreeBudget.upper_length_eq k hk]
-    have p2 := tSeq_pos (k+2)
-    have p3 := tSeq_pos (k+3)
-    have p4 := tSeq_pos (k+4)
-    have p5 := tSeq_pos (k+5)
+    have p2 := zF (k+2)
+    have p3 := zF (k+3)
+    have p4 := zF (k+4)
+    have p5 := zF (k+5)
     omega
   exact route.castLen hlen
 
@@ -5699,15 +5699,15 @@ private def thirdSmallMoves5 : List (Fin 5) :=
     3, 0, 0, 2, 1, 0, 2, 1, 0, 1, 0, 0]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1200000 in
-theorem thirdSmall5 : AWalk P_any (expected 5)
+theorem thirdSmall5 : AWalk P_any (qj 5)
     (fun _ : Fin 5 => 0) (fun _ => 3) := by
-  have h := awalk_of_runMovesList (P := P_any) (Pb := Pb_any)
+  have h := qO (P := P_any) (Pb := Pb_any)
     (fun _ _ _ => trivial) thirdSmallMoves5 (List.replicate 5 0)
     (List.replicate 5 3) (by simp) (by simp) (by decide +kernel)
-  have h3 : listToCfg (List.replicate 5 (3 : Fin 4))
+  have h3 : qQ (List.replicate 5 (3 : Fin 4))
       (List.length_replicate) = (fun _ : Fin 5 => 3) := by
     funext i; fin_cases i <;> rfl
-  rw [← zero_eq_listToCfg, h3] at h
+  rw [← zK, h3] at h
   exact h
 
 private def thirdSmallMoves6 : List (Fin 6) :=
@@ -5718,15 +5718,15 @@ private def thirdSmallMoves6 : List (Fin 6) :=
     2, 1, 0, 2, 1, 0, 1, 0, 0]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1200000 in
-theorem thirdSmall6 : AWalk P_any (expected 6)
+theorem thirdSmall6 : AWalk P_any (qj 6)
     (fun _ : Fin 6 => 0) (fun _ => 3) := by
-  have h := awalk_of_runMovesList (P := P_any) (Pb := Pb_any)
+  have h := qO (P := P_any) (Pb := Pb_any)
     (fun _ _ _ => trivial) thirdSmallMoves6 (List.replicate 6 0)
     (List.replicate 6 3) (by simp) (by simp) (by decide +kernel)
-  have h3 : listToCfg (List.replicate 6 (3 : Fin 4))
+  have h3 : qQ (List.replicate 6 (3 : Fin 4))
       (List.length_replicate) = (fun _ : Fin 6 => 3) := by
     funext i; fin_cases i <;> rfl
-  rw [← zero_eq_listToCfg, h3] at h
+  rw [← zK, h3] at h
   exact h
 
 private def thirdSmallMoves7 : List (Fin 7) :=
@@ -5740,15 +5740,15 @@ private def thirdSmallMoves7 : List (Fin 7) :=
     0, 1, 0, 2, 1, 0, 2, 1, 0, 2, 1, 0, 1, 0, 0]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1200000 in
-theorem thirdSmall7 : AWalk P_any (expected 7)
+theorem thirdSmall7 : AWalk P_any (qj 7)
     (fun _ : Fin 7 => 0) (fun _ => 3) := by
-  have h := awalk_of_runMovesList (P := P_any) (Pb := Pb_any)
+  have h := qO (P := P_any) (Pb := Pb_any)
     (fun _ _ _ => trivial) thirdSmallMoves7 (List.replicate 7 0)
     (List.replicate 7 3) (by simp) (by simp) (by decide +kernel)
-  have h3 : listToCfg (List.replicate 7 (3 : Fin 4))
+  have h3 : qQ (List.replicate 7 (3 : Fin 4))
       (List.length_replicate) = (fun _ : Fin 7 => 3) := by
     funext i; fin_cases i <;> rfl
-  rw [← zero_eq_listToCfg, h3] at h
+  rw [← zK, h3] at h
   exact h
 
 private def thirdSmallMoves8 : List (Fin 8) :=
@@ -5767,15 +5767,15 @@ private def thirdSmallMoves8 : List (Fin 8) :=
     1, 2, 0, 0, 4, 1, 0, 1, 0, 0, 3, 2, 0, 0, 1, 3, 0, 0, 2, 1, 0, 2, 1, 0, 1, 0, 0]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1200000 in
-theorem thirdSmall8 : AWalk P_any (expected 8)
+theorem thirdSmall8 : AWalk P_any (qj 8)
     (fun _ : Fin 8 => 0) (fun _ => 3) := by
-  have h := awalk_of_runMovesList (P := P_any) (Pb := Pb_any)
+  have h := qO (P := P_any) (Pb := Pb_any)
     (fun _ _ _ => trivial) thirdSmallMoves8 (List.replicate 8 0)
     (List.replicate 8 3) (by simp) (by simp) (by decide +kernel)
-  have h3 : listToCfg (List.replicate 8 (3 : Fin 4))
+  have h3 : qQ (List.replicate 8 (3 : Fin 4))
       (List.length_replicate) = (fun _ : Fin 8 => 3) := by
     funext i; fin_cases i <;> rfl
-  rw [← zero_eq_listToCfg, h3] at h
+  rw [← zK, h3] at h
   exact h
 
 private def thirdSmallMoves9 : List (Fin 9) :=
@@ -5803,15 +5803,15 @@ private def thirdSmallMoves9 : List (Fin 9) :=
     1, 1, 3, 0, 0, 2, 1, 1, 4, 0, 0, 3, 1, 0, 3, 1, 0, 1, 0, 2, 1, 0, 2, 1, 0, 2, 1, 0, 1, 0, 0]
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1200000 in
-theorem thirdSmall9 : AWalk P_any (expected 9)
+theorem thirdSmall9 : AWalk P_any (qj 9)
     (fun _ : Fin 9 => 0) (fun _ => 3) := by
-  have h := awalk_of_runMovesList (P := P_any) (Pb := Pb_any)
+  have h := qO (P := P_any) (Pb := Pb_any)
     (fun _ _ _ => trivial) thirdSmallMoves9 (List.replicate 9 0)
     (List.replicate 9 3) (by simp) (by simp) (by decide +kernel)
-  have h3 : listToCfg (List.replicate 9 (3 : Fin 4))
+  have h3 : qQ (List.replicate 9 (3 : Fin 4))
       (List.length_replicate) = (fun _ : Fin 9 => 3) := by
     funext i; fin_cases i <;> rfl
-  rw [← zero_eq_listToCfg, h3] at h
+  rw [← zK, h3] at h
   exact h
 
 
@@ -6098,7 +6098,7 @@ namespace OMA.HanoiThree
 
 open OMA.S_oeis_a338089 (a Reach)
 open OMA.HanoiOpposite.Lower (Path Config)
-open OMA.HanoiOpposite.Lower.Third (expected expected_zimmermann path_third_lower_checked_tables)
+open OMA.HanoiOpposite.Lower.Third (qj zf zT)
 open A338024H2 (AWalk)
 
 private theorem AWalk.toReach {n m : ℕ} {P : Fin n → Fin 4 → Prop}
@@ -6120,7 +6120,7 @@ private theorem reach_to_path {n m : ℕ} {s t : Config n} (h : Reach m s t) :
     exact ⟨d :: ms, by simp [hlen], Path.cons d hl hp⟩
 
 private theorem attain {n : ℕ} (hn : 5 ≤ n) :
-    Reach (expected n) (fun _ : Fin n => 0) (fun _ => 3) := by
+    Reach (qj       n) (fun _ : Fin n => 0) (fun _ => 3) := by
   apply AWalk.toReach (P := A338024H2.P_any)
   by_cases hsmall : n < 10
   · have hs : n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 := by omega
@@ -6133,20 +6133,20 @@ private theorem attain {n : ℕ} (hn : 5 ≤ n) :
   · obtain ⟨k, rfl⟩ : ∃ k, n = k + 7 := ⟨n - 7, by omega⟩
     exact A338024H2.thirdWalk k (by omega)
 
-theorem a_eq {n : ℕ} (hn : 5 ≤ n) : a n = expected n := by
+theorem a_eq {n : ℕ} (hn : 5 ≤ n) : a n = qj       n := by
   have hw := attain hn
-  have hmem : expected n ∈ {k : ℕ | Reach k (fun _ : Fin n => 0) (fun _ => 3)} := hw
+  have hmem : qj n ∈ {k : ℕ | Reach k (fun _ : Fin n => 0) (fun _ => 3)} := hw
   have hnmem := Nat.sInf_mem (Set.nonempty_of_mem hmem)
   change Reach (a n) (fun _ : Fin n => 0) (fun _ => 3) at hnmem
   obtain ⟨ms, hlen, hp⟩ := reach_to_path hnmem
-  have hlo := path_third_lower_checked_tables OMA.HanoiOpposite.Cert.good_all
+  have hlo := zT OMA.HanoiOpposite.Cert.good_all
     OMA.HanoiOpposite.BaseCert.good_all hp
   exact le_antisymm (Nat.sInf_le hmem) (hlen ▸ hlo)
 
 theorem recurrence : OMA.HanoiThreeAsymptotic.H1 := by
   intro n hn
   rw [a_eq (by omega : 5 ≤ n), a_eq (by omega : 5 ≤ n-1), a_eq (by omega : 5 ≤ n-3)]
-  have hr := congrArg (fun m : ℕ => (m : ℤ)) (expected_zimmermann hn)
+  have hr := congrArg (fun m : ℕ => (m : ℤ)) (zf hn)
   push_cast at hr
   by_cases h : Odd n
   · rw [if_pos h] at hr

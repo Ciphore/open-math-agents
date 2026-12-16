@@ -11,7 +11,7 @@ noncomputable section
 abbrev Unitary (n : ℕ) := OMA.S_mo_105512.Unitary n
 abbrev Orthogonal (n : ℕ) := OMA.S_mo_105512.Orthogonal n
 
-private lemma continuous_integrable {X E : Type*} [TopologicalSpace X] [CompactSpace X]
+private lemma qC {X E : Type*} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {μ : Measure X} [IsFiniteMeasure μ] {f : X → E} (hf : Continuous f) :
     Integrable f μ :=
@@ -34,11 +34,11 @@ private lemma secondCountable_matrix (m n : ℕ) (α : Type*) [TopologicalSpace 
         ((continuous_apply j).comp (continuous_apply i)) }
   exact e.isInducing.secondCountableTopology
 
-private lemma secondCountable_unitary (n : ℕ) : SecondCountableTopology (Unitary n) := by
+private lemma qt                      (n : ℕ) : SecondCountableTopology (Unitary n) := by
   have : SecondCountableTopology (Matrix (Fin n) (Fin n) ℂ) := secondCountable_matrix n n ℂ
   exact Topology.IsInducing.subtypeVal.secondCountableTopology
 
-private lemma secondCountable_orthogonal (n : ℕ) : SecondCountableTopology (Orthogonal n) := by
+private lemma zj                         (n : ℕ) : SecondCountableTopology (Orthogonal n) := by
   have : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) := secondCountable_matrix n n ℝ
   exact Topology.IsInducing.subtypeVal.secondCountableTopology
 
@@ -104,13 +104,13 @@ private lemma isCompact_orthogonalGroup (n : ℕ) :
     simpa [Real.norm_eq_abs] using habs
   exact hbox.of_isClosed_subset hclosed hsub
 
-private lemma compactSpace_unitary (n : ℕ) : CompactSpace (Unitary n) :=
+private lemma qs (n : ℕ) : CompactSpace (Unitary n) :=
   isCompact_iff_compactSpace.mp (isCompact_unitaryGroup n)
 
-private lemma compactSpace_orthogonal (n : ℕ) : CompactSpace (Orthogonal n) :=
+private lemma zz (n : ℕ) : CompactSpace (Orthogonal n) :=
   isCompact_iff_compactSpace.mp (isCompact_orthogonalGroup n)
 
-private lemma compact_haar_eq_of_left_invariant {G : Type*} [Group G] [TopologicalSpace G]
+private lemma zm {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [SecondCountableTopology G]
     [MeasurableSpace G] [BorelSpace G]
     (μ ν : Measure G) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
@@ -140,9 +140,9 @@ private lemma compact_haar_map_mul_right {G : Type*} [Group G] [TopologicalSpace
       ext x
       simp [mul_assoc]
     rw [hcomp, ← Measure.map_map hm (continuous_const_mul a).measurable, map_mul_left_eq_self]
-  exact compact_haar_eq_of_left_invariant (Measure.map (· * g) μ) μ
+  exact zm (Measure.map (· * g) μ) μ
 
-private lemma compact_haar_integral_mul_right {G E : Type*} [Group G] [TopologicalSpace G]
+private lemma zX {G E : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [SecondCountableTopology G]
     [MeasurableSpace G] [BorelSpace G] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (μ : Measure G) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
@@ -153,7 +153,7 @@ private lemma compact_haar_integral_mul_right {G E : Type*} [Group G] [Topologic
   rw [compact_haar_map_mul_right μ g] at h
   exact h.symm
 
-private def unitaryConjEquiv (n : ℕ) : Unitary n ≃* Unitary n where
+private def qo (n : ℕ) : Unitary n ≃* Unitary n where
   toFun U := ⟨U.val.map (star : ℂ → ℂ), by
     rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose]
     have hU : U.val * U.valᴴ = 1 := by
@@ -194,7 +194,7 @@ private def unitaryConjEquiv (n : ℕ) : Unitary n ≃* Unitary n where
     ext i j
     simp [Matrix.mul_apply, map_sum, map_mul]
 
-private lemma continuous_unitaryConjEquiv (n : ℕ) : Continuous (unitaryConjEquiv n) := by
+private lemma continuous_unitaryConjEquiv (n : ℕ) : Continuous (qo               n) := by
   refine Continuous.subtype_mk ?_ _
   have hval : Continuous (fun U : Unitary n => (U.val : Fin n → Fin n → ℂ)) :=
     continuous_subtype_val
@@ -206,23 +206,23 @@ private lemma continuous_unitaryConjEquiv (n : ℕ) : Continuous (unitaryConjEqu
 private lemma unitary_haar_map_conj {n : ℕ}
     [MeasurableSpace (Unitary n)] [BorelSpace (Unitary n)]
     (μ : Measure (Unitary n)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ] :
-    Measure.map (unitaryConjEquiv n) μ = μ := by
-  have : CompactSpace (Unitary n) := compactSpace_unitary n
-  have : SecondCountableTopology (Unitary n) := secondCountable_unitary n
-  have hm : Measurable (unitaryConjEquiv n) := (continuous_unitaryConjEquiv n).measurable
-  have hprob : IsProbabilityMeasure (Measure.map (unitaryConjEquiv n) μ) :=
+    Measure.map (qo               n) μ = μ := by
+  have : CompactSpace (Unitary n) := qs n
+  have : SecondCountableTopology (Unitary n) := qt n
+  have hm : Measurable (qo n) := (continuous_unitaryConjEquiv n).measurable
+  have hprob : IsProbabilityMeasure (Measure.map (qo n) μ) :=
     Measure.isProbabilityMeasure_map hm.aemeasurable
-  have hleft : (Measure.map (unitaryConjEquiv n) μ).IsMulLeftInvariant := by
+  have hleft : (Measure.map (qo               n) μ).IsMulLeftInvariant := by
     refine ⟨fun a => ?_⟩
     rw [Measure.map_map (continuous_const_mul a).measurable hm]
-    have hcomp : ((a * ·) ∘ unitaryConjEquiv n) =
-        (unitaryConjEquiv n ∘ ((unitaryConjEquiv n).symm a * ·)) := by
+    have hcomp : ((a * ·) ∘ qo n) =
+        (qo               n ∘ ((qo               n).symm a * ·)) := by
       ext U
       simp [map_mul]
     rw [hcomp, ← Measure.map_map hm (continuous_const_mul _).measurable, map_mul_left_eq_self]
-  exact compact_haar_eq_of_left_invariant (Measure.map (unitaryConjEquiv n) μ) μ
+  exact zm (Measure.map (qo n) μ) μ
 
-private lemma orthogonal_det_eq_one_or_neg_one {m : ℕ} (O : Orthogonal m) :
+private lemma zn {m : ℕ} (O : Orthogonal m) :
     O.val.det = 1 ∨ O.val.det = -1 := by
   have h1 : O.val * O.valᵀ = 1 := (Matrix.mem_orthogonalGroup_iff (Fin m) ℝ).mp O.2
   have hdet : O.val.det * O.val.det = 1 := by
@@ -274,7 +274,7 @@ private lemma orthogonal_measure_negative {m : ℕ} (hm : 0 < m)
   have hunion : posSet ∪ negSet = Set.univ := by
     ext O
     simp only [Set.mem_union, Set.mem_univ, iff_true]
-    exact orthogonal_det_eq_one_or_neg_one O
+    exact zn O
   let R := orthogonalReflection m
   have hRdet : R.val.det = -1 := orthogonalReflection_det m hm
   have hpre : (R * ·) ⁻¹' negSet = posSet := by
@@ -314,7 +314,7 @@ private lemma orthogonal_integral_negative {m : ℕ} (hm : 0 < m)
   rw [h2, ← integral_indicator hneg_m, ← integral_smul]
   congr 1
   ext O
-  rcases orthogonal_det_eq_one_or_neg_one O with h1 | hneg
+  rcases zn O with h1 | hneg
   · have hnot : O ∉ negSet := by
       change O.val.det ≠ -1
       rw [h1]
@@ -388,7 +388,7 @@ private lemma mvPoly_eq_zero_of_eval_real_fin :
     have hcoeff : r.coeff d = 0 := by simp [hr]
     simpa [r, Polynomial.coeff_map] using hcoeff
 
-private lemma mvPoly_eq_zero_of_eval_real {ι : Type*} [Fintype ι] (p : MvPolynomial ι ℂ)
+private lemma qr {ι : Type*} [Fintype ι] (p : MvPolynomial ι ℂ)
     (hp : ∀ x : ι → ℝ, MvPolynomial.eval (fun i => (x i : ℂ)) p = 0) : p = 0 := by
   let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
   let p' : MvPolynomial (Fin (Fintype.card ι)) ℂ := MvPolynomial.rename e p
@@ -399,11 +399,11 @@ private lemma mvPoly_eq_zero_of_eval_real {ι : Type*} [Fintype ι] (p : MvPolyn
     exact hp (x ∘ e)
   exact (MvPolynomial.rename_injective e e.injective) (by simpa [p'] using hp')
 
-private lemma mvPoly_eq_zero_of_eval_ne_zero {ι : Type*} [Fintype ι]
+private lemma zJ {ι : Type*} [Fintype ι]
     (p q : MvPolynomial ι ℂ) (hq : q ≠ 0)
     (hp : ∀ x : ι → ℂ, MvPolynomial.eval x q ≠ 0 → MvPolynomial.eval x p = 0) : p = 0 := by
   have hmul : p * q = 0 := by
-    apply mvPoly_eq_zero_of_eval_real
+    apply qr
     intro x
     rw [map_mul]
     by_cases hqx : MvPolynomial.eval (fun i => (x i : ℂ)) q = 0
@@ -419,7 +419,7 @@ private lemma matEval_eq_eval {m : ℕ} (X : Matrix (Fin m) (Fin m) ℂ)
     (p : MvPolynomial (Fin m × Fin m) ℂ) :
     matEval X p = MvPolynomial.eval (fun ij : Fin m × Fin m => X ij.1 ij.2) p := rfl
 
-private lemma skewHermitian_one_sub_isUnit {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ)
+private lemma zf {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ)
     (hA : Aᴴ = -A) : IsUnit (1 - A).det := by
   rw [isUnit_iff_ne_zero]
   intro hdet
@@ -461,12 +461,12 @@ private lemma skewHermitian_one_sub_isUnit {m : ℕ} (A : Matrix (Fin m) (Fin m)
 
 private lemma cayley_mem_unitaryGroup {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ)
     (hA : Aᴴ = -A) : (1 + A) * (1 - A)⁻¹ ∈ Matrix.unitaryGroup (Fin m) ℂ := by
-  have hu : IsUnit (1 - A).det := skewHermitian_one_sub_isUnit A hA
+  have hu : IsUnit (1 - A).det := zf A hA
   have h1A_inv : (1 - A) * (1 - A)⁻¹ = 1 := Matrix.mul_nonsing_inv (1 - A) hu
   have h1A_inv' : (1 - A)⁻¹ * (1 - A) = 1 := Matrix.nonsing_inv_mul (1 - A) hu
   have hu' : IsUnit (1 + A).det := by
     have hneg : (-A)ᴴ = -(-A) := by simp [hA]
-    simpa [sub_neg_eq_add] using skewHermitian_one_sub_isUnit (-A) hneg
+    simpa [sub_neg_eq_add] using zf (-A) hneg
   have h1pA_inv : (1 + A) * (1 + A)⁻¹ = 1 := Matrix.mul_nonsing_inv (1 + A) hu'
   have hcomm : (1 + A) * (1 - A) = (1 - A) * (1 + A) := by
     noncomm_ring
@@ -495,16 +495,16 @@ private lemma cayley_mem_unitaryGroup {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ)
           rw [← hcomm_inv]; simp [mul_assoc]
     _ = 1 := by rw [h1pA_inv, mul_one, h1A_inv']
 
-private def skewParam {m : ℕ} (z : Fin m × Fin m → ℂ) : Matrix (Fin m) (Fin m) ℂ :=
+private def qP {m : ℕ} (z : Fin m × Fin m → ℂ) : Matrix (Fin m) (Fin m) ℂ :=
   Matrix.of fun i j =>
     if i = j then Complex.I * z (i, i)
     else if i < j then z (i, j) + Complex.I * z (j, i)
     else -z (j, i) + Complex.I * z (i, j)
 
 private lemma skewParam_skewHermitian_of_real {m : ℕ} (x : Fin m × Fin m → ℝ) :
-    (skewParam (fun p => (x p : ℂ)))ᴴ = -skewParam (fun p => (x p : ℂ)) := by
+    (qP        (fun p => (x p : ℂ)))ᴴ = -qP        (fun p => (x p : ℂ)) := by
   ext i j
-  simp only [conjTranspose_apply, skewParam, Matrix.of_apply]
+  simp only [conjTranspose_apply, qP, Matrix.of_apply]
   rcases lt_trichotomy i j with hij | rfl | hji
   · have hne : j ≠ i := hij.ne'
     have hnot : ¬ j < i := not_lt.mpr hij.le
@@ -517,13 +517,13 @@ private lemma skewParam_skewHermitian_of_real {m : ℕ} (x : Fin m × Fin m → 
     ring
 
 private lemma skewParam_surjective {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ) :
-    ∃ z : Fin m × Fin m → ℂ, skewParam z = A := by
+    ∃ z : Fin m × Fin m → ℂ, qP        z = A := by
   refine ⟨fun p =>
     if p.1 = p.2 then -Complex.I * A p.1 p.1
     else if p.1 < p.2 then (A p.1 p.2 - A p.2 p.1) / 2
     else -Complex.I * (A p.1 p.2 + A p.2 p.1) / 2, ?_⟩
   ext i j
-  simp only [skewParam, Matrix.of_apply]
+  simp only [qP, Matrix.of_apply]
   rcases lt_trichotomy i j with hij | rfl | hji
   · have hne1 : i ≠ j := hij.ne
     have hne2 : j ≠ i := hij.ne'
@@ -541,7 +541,7 @@ private lemma skewParam_surjective {m : ℕ} (A : Matrix (Fin m) (Fin m) ℂ) :
     have hI2 : Complex.I * (-Complex.I) = 1 := by simp
     linear_combination ((A i j + A j i) / 2) * hI2
 
-private lemma matPoly_eq_zero_of_eval_unitary {m : ℕ} (p : MvPolynomial (Fin m × Fin m) ℂ)
+private lemma zV {m : ℕ} (p : MvPolynomial (Fin m × Fin m) ℂ)
     (hp : ∀ U : Unitary m, matEval U.val p = 0) : p = 0 := by
   let R := MvPolynomial (Fin m × Fin m) ℂ
   let A_poly : Matrix (Fin m) (Fin m) R := Matrix.of fun i j =>
@@ -555,40 +555,40 @@ private lemma matPoly_eq_zero_of_eval_unitary {m : ℕ} (p : MvPolynomial (Fin m
     MvPolynomial.C (p.coeff s) * detPoly ^ (d - s.sum (fun _ n => n)) *
       ∏ ij ∈ s.support, (numMat ij.1 ij.2) ^ (s ij)
   have hQ_eval : ∀ z : Fin m × Fin m → ℂ,
-      IsUnit (1 - skewParam z).det →
+      IsUnit (1 - qP z).det →
       MvPolynomial.eval z Q =
-        ((1 - skewParam z).det) ^ d *
-          matEval ((1 + skewParam z) * (1 - skewParam z)⁻¹) p := by
+        ((1 - qP z).det) ^ d *
+          matEval ((1 + qP        z) * (1 - qP        z)⁻¹) p := by
     intro z hz
-    have hA_ev : (MvPolynomial.eval z).mapMatrix A_poly = skewParam z := by
+    have hA_ev : (MvPolynomial.eval z).mapMatrix A_poly = qP        z := by
       ext i j
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, A_poly, skewParam, Matrix.of_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, A_poly, qP, Matrix.of_apply]
       split_ifs <;> simp
-    have h1mA_ev : (MvPolynomial.eval z).mapMatrix (1 - A_poly) = 1 - skewParam z := by
+    have h1mA_ev : (MvPolynomial.eval z).mapMatrix (1 - A_poly) = 1 - qP        z := by
       rw [map_sub, map_one, hA_ev]
-    have h1pA_ev : (MvPolynomial.eval z).mapMatrix (1 + A_poly) = 1 + skewParam z := by
+    have h1pA_ev : (MvPolynomial.eval z).mapMatrix (1 + A_poly) = 1 + qP        z := by
       rw [map_add, map_one, hA_ev]
-    have hdet_ev : MvPolynomial.eval z detPoly = (1 - skewParam z).det := by
+    have hdet_ev : MvPolynomial.eval z detPoly = (1 - qP        z).det := by
       dsimp only [detPoly]
       rw [← h1mA_ev, RingHom.map_det]
     have hnum_ev : ∀ i j, MvPolynomial.eval z (numMat i j) =
-        (1 - skewParam z).det * ((1 + skewParam z) * (1 - skewParam z)⁻¹) i j := by
+        (1 - qP        z).det * ((1 + qP        z) * (1 - qP        z)⁻¹) i j := by
       intro i j
       have hmap : (MvPolynomial.eval z).mapMatrix numMat =
-          (1 + skewParam z) * (1 - skewParam z).adjugate := by
+          (1 + qP        z) * (1 - qP        z).adjugate := by
         dsimp only [numMat]
         rw [map_mul, h1pA_ev, RingHom.map_adjugate, h1mA_ev]
-      have hadj : (1 - skewParam z).adjugate =
-          (1 - skewParam z).det • (1 - skewParam z)⁻¹ := by
+      have hadj : (1 - qP z).adjugate =
+          (1 - qP        z).det • (1 - qP        z)⁻¹ := by
         rw [Matrix.inv_def, smul_smul, Ring.mul_inverse_cancel _ hz, one_smul]
       have := congrArg (fun M => M i j) hmap
       rw [RingHom.mapMatrix_apply, Matrix.map_apply, hadj, Matrix.mul_smul,
         Matrix.smul_apply, smul_eq_mul] at this
       exact this
     have hQ_sum : MvPolynomial.eval z Q = ∑ s ∈ p.support,
-        p.coeff s * ((1 - skewParam z).det) ^ (d - s.sum (fun _ n => n)) *
+        p.coeff s * ((1 - qP z).det) ^ (d - s.sum (fun _ n => n)) *
           ∏ ij ∈ s.support,
-            ((1 - skewParam z).det * ((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2) ^
+            ((1 - qP z).det * ((1 + qP z) * (1 - qP z)⁻¹) ij.1 ij.2) ^
               (s ij) := by
       dsimp only [Q]
       rw [map_sum]
@@ -602,38 +602,38 @@ private lemma matPoly_eq_zero_of_eval_unitary {m : ℕ} (p : MvPolynomial (Fin m
     have hle : s.sum (fun _ n => n) ≤ d := MvPolynomial.le_totalDegree hs
     have hprod_split :
         ∏ ij ∈ s.support,
-          ((1 - skewParam z).det * ((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2) ^ (s ij) =
-        ((1 - skewParam z).det) ^ (s.sum (fun _ n => n)) *
-          ∏ ij ∈ s.support, (((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2) ^ (s ij) := by
+          ((1 - qP z).det * ((1 + qP z) * (1 - qP z)⁻¹) ij.1 ij.2) ^ (s ij) =
+        ((1 - qP z).det) ^ (s.sum (fun _ n => n)) *
+          ∏ ij ∈ s.support, (((1 + qP        z) * (1 - qP        z)⁻¹) ij.1 ij.2) ^ (s ij) := by
       simp_rw [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
       rfl
     have hprod_univ :
-        ∏ ij ∈ s.support, (((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2) ^ (s ij) =
-        ∏ ij : Fin m × Fin m, (((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2) ^ (s ij) := by
+        ∏ ij ∈ s.support, (((1 + qP z) * (1 - qP z)⁻¹) ij.1 ij.2) ^ (s ij) =
+        ∏ ij : Fin m × Fin m, (((1 + qP        z) * (1 - qP        z)⁻¹) ij.1 ij.2) ^ (s ij) := by
       refine Finset.prod_subset (Finset.subset_univ _) fun ij _ hij => ?_
       have h0 : s ij = 0 := Finsupp.notMem_support_iff.mp hij
       rw [h0, pow_zero]
     rw [hprod_split, hprod_univ]
-    have hpow : ((1 - skewParam z).det) ^ (d - s.sum (fun _ n => n)) *
-        ((1 - skewParam z).det) ^ (s.sum (fun _ n => n)) =
-        ((1 - skewParam z).det) ^ d := by
+    have hpow : ((1 - qP z).det) ^ (d - s.sum (fun _ n => n)) *
+        ((1 - qP z).det) ^ (s.sum (fun _ n => n)) =
+        ((1 - qP        z).det) ^ d := by
       rw [← pow_add, Nat.sub_add_cancel hle]
-    calc p.coeff s * (1 - skewParam z).det ^ (d - s.sum fun _ n => n) *
-          ((1 - skewParam z).det ^ s.sum (fun _ n => n) *
-            ∏ ij : Fin m × Fin m, ((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2 ^ s ij)
-        = p.coeff s * ((1 - skewParam z).det ^ (d - s.sum fun _ n => n) *
-            (1 - skewParam z).det ^ s.sum (fun _ n => n)) *
-            ∏ ij : Fin m × Fin m, ((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2 ^ s ij := by
+    calc p.coeff s * (1 - qP z).det ^ (d - s.sum fun _ n => n) *
+          ((1 - qP z).det ^ s.sum (fun _ n => n) *
+            ∏ ij : Fin m × Fin m, ((1 + qP z) * (1 - qP z)⁻¹) ij.1 ij.2 ^ s ij)
+        = p.coeff s * ((1 - qP z).det ^ (d - s.sum fun _ n => n) *
+            (1 - qP z).det ^ s.sum (fun _ n => n)) *
+            ∏ ij : Fin m × Fin m, ((1 + qP        z) * (1 - qP        z)⁻¹) ij.1 ij.2 ^ s ij := by
               ring
-      _ = (1 - skewParam z).det ^ d *
+      _ = (1 - qP z).det ^ d *
           (p.coeff s *
-            ∏ ij : Fin m × Fin m, ((1 + skewParam z) * (1 - skewParam z)⁻¹) ij.1 ij.2 ^ s ij) := by
+            ∏ ij : Fin m × Fin m, ((1 + qP        z) * (1 - qP        z)⁻¹) ij.1 ij.2 ^ s ij) := by
               rw [hpow]; ring
   have hQ_zero : Q = 0 := by
-    apply mvPoly_eq_zero_of_eval_real
+    apply qr
     intro x
     have hskew := skewParam_skewHermitian_of_real x
-    have hu := skewHermitian_one_sub_isUnit _ hskew
+    have hu := zf _ hskew
     rw [hQ_eval _ hu]
     have hmem := cayley_mem_unitaryGroup _ hskew
     have hp0 := hp ⟨_, hmem⟩
@@ -664,7 +664,7 @@ private lemma matPoly_eq_zero_of_eval_unitary {m : ℕ} (p : MvPolynomial (Fin m
     rw [hmat, Matrix.det_diagonal] at h1
     simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h1
     exact pow_ne_zero m (by norm_num : (2 : ℂ) ≠ 0) h1
-  apply mvPoly_eq_zero_of_eval_ne_zero p qZ hqZ_ne
+  apply zJ p qZ hqZ_ne
   intro x hqx
   let Z : Matrix (Fin m) (Fin m) ℂ := Matrix.of fun i j => x (i, j)
   have hZdet : (1 + Z).det ≠ 0 := by
@@ -714,23 +714,23 @@ private lemma matPoly_eq_zero_of_eval_unitary {m : ℕ} (p : MvPolynomial (Fin m
   have hmat0 : matEval Z p = 0 := (mul_eq_zero.mp hev.symm).resolve_left hdet_pow
   simpa [matEval_eq_eval, Z] using hmat0
 
-private def IsUnitLowerTri {m : ℕ} {R : Type*} [Zero R] [One R] (L : Matrix (Fin m) (Fin m) R) :
+private def qO {m : ℕ} {R : Type*} [Zero R] [One R] (L : Matrix (Fin m) (Fin m) R) :
     Prop :=
   (∀ i : Fin m, L i i = 1) ∧ (∀ i j : Fin m, i < j → L i j = 0)
 
-private def IsUnitUpperTri {m : ℕ} {R : Type*} [Zero R] [One R] (U : Matrix (Fin m) (Fin m) R) :
+private def qI {m : ℕ} {R : Type*} [Zero R] [One R] (U : Matrix (Fin m) (Fin m) R) :
     Prop :=
   (∀ i : Fin m, U i i = 1) ∧ (∀ i j : Fin m, j < i → U i j = 0)
 
-private def leadingMinor {m : ℕ} {R : Type*} [CommRing R] (k : Fin m)
+private def qJ {m : ℕ} {R : Type*} [CommRing R] (k : Fin m)
     (X : Matrix (Fin m) (Fin m) R) : R :=
   (X.submatrix (Fin.castLE (Nat.succ_le_of_lt k.isLt))
     (Fin.castLE (Nat.succ_le_of_lt k.isLt))).det
 
-private lemma leadingMinor_mul_unitLower_left {m : ℕ} {R : Type*} [CommRing R]
-    (k : Fin m) (L X : Matrix (Fin m) (Fin m) R) (hL : IsUnitLowerTri L) :
-    leadingMinor k (L * X) = leadingMinor k X := by
-  dsimp only [leadingMinor]
+private lemma zW {m : ℕ} {R : Type*} [CommRing R]
+    (k : Fin m) (L X : Matrix (Fin m) (Fin m) R) (hL : qO L) :
+    qJ           k (L * X) = qJ           k X := by
+  dsimp only [qJ]
   let f : Fin (k.val + 1) → Fin m := Fin.castLE (Nat.succ_le_of_lt k.isLt)
   have hsub : (L * X).submatrix f f = (L.submatrix f f) * (X.submatrix f f) := by
     ext i j
@@ -755,10 +755,10 @@ private lemma leadingMinor_mul_unitLower_left {m : ℕ} {R : Type*} [CommRing R]
     refine Finset.prod_eq_one fun i _ => hL.1 (f i)
   rw [hdetL, one_mul]
 
-private lemma leadingMinor_mul_unitUpper_right {m : ℕ} {R : Type*} [CommRing R]
-    (k : Fin m) (X U : Matrix (Fin m) (Fin m) R) (hU : IsUnitUpperTri U) :
-    leadingMinor k (X * U) = leadingMinor k X := by
-  dsimp only [leadingMinor]
+private lemma zE {m : ℕ} {R : Type*} [CommRing R]
+    (k : Fin m) (X U : Matrix (Fin m) (Fin m) R) (hU : qI U) :
+    qJ           k (X * U) = qJ           k X := by
+  dsimp only [qJ]
   let f : Fin (k.val + 1) → Fin m := Fin.castLE (Nat.succ_le_of_lt k.isLt)
   have hsub : (X * U).submatrix f f = (X.submatrix f f) * (U.submatrix f f) := by
     ext i j
@@ -785,10 +785,10 @@ private lemma leadingMinor_mul_unitUpper_right {m : ℕ} {R : Type*} [CommRing R
 
 private lemma leadingMinor_mul_diagonal_left {m : ℕ} {R : Type*} [CommRing R]
     (k : Fin m) (d : Fin m → R) (X : Matrix (Fin m) (Fin m) R) :
-    leadingMinor k (Matrix.diagonal d * X) =
+    qJ k (Matrix.diagonal d * X) =
       (∏ i : Fin (k.val + 1), d (Fin.castLE (Nat.succ_le_of_lt k.isLt) i)) *
-        leadingMinor k X := by
-  dsimp only [leadingMinor]
+        qJ           k X := by
+  dsimp only [qJ]
   let f : Fin (k.val + 1) → Fin m := Fin.castLE (Nat.succ_le_of_lt k.isLt)
   have hsub : (Matrix.diagonal d * X).submatrix f f =
       Matrix.diagonal (d ∘ f) * X.submatrix f f := by
@@ -797,12 +797,12 @@ private lemma leadingMinor_mul_diagonal_left {m : ℕ} {R : Type*} [CommRing R]
   rw [hsub, Matrix.det_mul, Matrix.det_diagonal]
   rfl
 
-private lemma leadingMinor_mul_diagonal_right {m : ℕ} {R : Type*} [CommRing R]
+private lemma zs {m : ℕ} {R : Type*} [CommRing R]
     (k : Fin m) (X : Matrix (Fin m) (Fin m) R) (d : Fin m → R) :
-    leadingMinor k (X * Matrix.diagonal d) =
-      leadingMinor k X *
+    qJ k (X * Matrix.diagonal d) =
+      qJ k X *
         (∏ i : Fin (k.val + 1), d (Fin.castLE (Nat.succ_le_of_lt k.isLt) i)) := by
-  dsimp only [leadingMinor]
+  dsimp only [qJ]
   let f : Fin (k.val + 1) → Fin m := Fin.castLE (Nat.succ_le_of_lt k.isLt)
   have hsub : (X * Matrix.diagonal d).submatrix f f =
       X.submatrix f f * Matrix.diagonal (d ∘ f) := by
@@ -811,9 +811,9 @@ private lemma leadingMinor_mul_diagonal_right {m : ℕ} {R : Type*} [CommRing R]
   rw [hsub, Matrix.det_mul, Matrix.det_diagonal]
   rfl
 
-private lemma leadingMinor_one {m : ℕ} {R : Type*} [CommRing R] (k : Fin m) :
-    leadingMinor k (1 : Matrix (Fin m) (Fin m) R) = 1 := by
-  dsimp only [leadingMinor]
+private lemma zy {m : ℕ} {R : Type*} [CommRing R] (k : Fin m) :
+    qJ           k (1 : Matrix (Fin m) (Fin m) R) = 1 := by
+  dsimp only [qJ]
   have hsub : (1 : Matrix (Fin m) (Fin m) R).submatrix
       (Fin.castLE (Nat.succ_le_of_lt k.isLt)) (Fin.castLE (Nat.succ_le_of_lt k.isLt)) = 1 := by
     ext i j
@@ -826,9 +826,9 @@ private lemma leadingMinor_one {m : ℕ} {R : Type*} [CommRing R] (k : Fin m) :
 
 private lemma exists_ldu_decomp :
     ∀ (m : ℕ) (X : Matrix (Fin m) (Fin m) ℂ),
-      (∀ k : Fin m, leadingMinor k X ≠ 0) →
+      (∀ k : Fin m, qJ k X ≠ 0) →
       ∃ (L U : Matrix (Fin m) (Fin m) ℂ) (d : Fin m → ℂ),
-        IsUnitLowerTri L ∧ IsUnitUpperTri U ∧ (∀ i, d i ≠ 0) ∧
+        qO L ∧ qI U ∧ (∀ i, d i ≠ 0) ∧
         X = L * Matrix.diagonal d * U := by
   intro m
   induction m with
@@ -841,7 +841,7 @@ private lemma exists_ldu_decomp :
     intro X hX
     have ha0 : X 0 0 ≠ 0 := by
       have h0 := hX 0
-      dsimp only [leadingMinor] at h0
+      dsimp only [qJ] at h0
       let M1 : Matrix (Fin 1) (Fin 1) ℂ :=
         X.submatrix (Fin.castLE (Nat.succ_le_of_lt (0 : Fin (m + 1)).isLt))
           (Fin.castLE (Nat.succ_le_of_lt (0 : Fin (m + 1)).isLt))
@@ -858,22 +858,22 @@ private lemma exists_ldu_decomp :
       if i = j then 1 else if i = 0 then a⁻¹ * X 0 j else 0
     let U0inv : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Matrix.of fun i j =>
       if i = j then 1 else if i = 0 then -(a⁻¹ * X 0 j) else 0
-    have hL0 : IsUnitLowerTri L0 := by
+    have hL0 : qO             L0 := by
       refine ⟨fun i => by simp [L0], fun i j hij => ?_⟩
       have hne : i ≠ j := hij.ne
       have hj0 : j ≠ 0 := fun h => by subst h; exact Nat.not_lt_zero i.val hij
       simp [L0, hne, hj0]
-    have hL0inv : IsUnitLowerTri L0inv := by
+    have hL0inv : qO             L0inv := by
       refine ⟨fun i => by simp [L0inv], fun i j hij => ?_⟩
       have hne : i ≠ j := hij.ne
       have hj0 : j ≠ 0 := fun h => by subst h; exact Nat.not_lt_zero i.val hij
       simp [L0inv, hne, hj0]
-    have hU0 : IsUnitUpperTri U0 := by
+    have hU0 : qI             U0 := by
       refine ⟨fun i => by simp [U0], fun i j hji => ?_⟩
       have hne : i ≠ j := hji.ne'
       have hi0 : i ≠ 0 := fun h => by subst h; exact Nat.not_lt_zero j.val hji
       simp [U0, hne, hi0]
-    have hU0inv : IsUnitUpperTri U0inv := by
+    have hU0inv : qI             U0inv := by
       refine ⟨fun i => by simp [U0inv], fun i j hji => ?_⟩
       have hne : i ≠ j := hji.ne'
       have hi0 : i ≠ 0 := fun h => by subst h; exact Nat.not_lt_zero j.val hji
@@ -988,14 +988,14 @@ private lemma exists_ldu_decomp :
       · intro k _ hk0; simp [U0inv, hk0]
       · intro h0; exact absurd (Finset.mem_univ 0) h0
     let S : Matrix (Fin m) (Fin m) ℂ := Y.submatrix Fin.succ Fin.succ
-    have hS : ∀ k : Fin m, leadingMinor k S ≠ 0 := by
+    have hS : ∀ k : Fin m, qJ           k S ≠ 0 := by
       intro k
-      have hYk : leadingMinor k.succ Y ≠ 0 := by
+      have hYk : qJ           k.succ Y ≠ 0 := by
         dsimp only [Y]
-        rw [leadingMinor_mul_unitUpper_right _ _ _ hU0inv,
-          leadingMinor_mul_unitLower_left _ _ _ hL0inv]
+        rw [zE _ _ _ hU0inv,
+          zW _ _ _ hL0inv]
         exact hX k.succ
-      have hrel : leadingMinor k.succ Y = a * leadingMinor k S := by
+      have hrel : qJ           k.succ Y = a * qJ           k S := by
         let f : Fin (k.val + 1 + 1) → Fin (m + 1) := Fin.castLE (Nat.succ_le_of_lt k.succ.isLt)
         let g : Fin (k.val + 1) → Fin m := Fin.castLE (Nat.succ_le_of_lt k.isLt)
         change (Y.submatrix f f).det = a * (S.submatrix g g).det
@@ -1065,7 +1065,7 @@ private lemma exists_ldu_decomp :
           · subst hrk; simp
           · have hrk' : r'.succ ≠ k'.succ := fun h => hrk (Fin.succ_injective _ h)
             simp [hrk, hrk']
-    have hL2 : IsUnitLowerTri L2 := by
+    have hL2 : qO             L2 := by
       refine ⟨fun i => Fin.cases (by simp [L2]) (fun i' => by simp [L2, hL1.1 i']) i, ?_⟩
       intro i j
       refine Fin.cases ?_ (fun i' => ?_) i
@@ -1073,7 +1073,7 @@ private lemma exists_ldu_decomp :
       · refine Fin.cases (fun h => absurd h (Nat.not_lt_zero _)) (fun j' hij => ?_) j
         have hlt : i' < j' := Fin.succ_lt_succ_iff.mp hij
         simp [L2, hL1.2 i' j' hlt]
-    have hU2 : IsUnitUpperTri U2 := by
+    have hU2 : qI             U2 := by
       refine ⟨fun i => Fin.cases (by simp [U2]) (fun i' => by simp [U2, hU1.1 i']) i, ?_⟩
       intro i j
       refine Fin.cases ?_ (fun i' => ?_) i
@@ -1081,7 +1081,7 @@ private lemma exists_ldu_decomp :
       · refine Fin.cases (fun _ => by simp [U2]) (fun j' hji => ?_) j
         have hlt : j' < i' := Fin.succ_lt_succ_iff.mp hji
         simp [U2, hU1.2 i' j' hlt]
-    have hL_prod : IsUnitLowerTri (L0 * L2) := by
+    have hL_prod : qO             (L0 * L2) := by
       refine ⟨fun i => ?_, fun i j hij => ?_⟩
       · simp only [Matrix.mul_apply]
         rw [Finset.sum_eq_single i]
@@ -1097,7 +1097,7 @@ private lemma exists_ldu_decomp :
         · rw [hL0.2 i k hik, zero_mul]
         · have hik' : k ≤ i := not_lt.mp hik
           rw [hL2.2 k j (lt_of_le_of_lt hik' hij), mul_zero]
-    have hU_prod : IsUnitUpperTri (U2 * U0) := by
+    have hU_prod : qI             (U2 * U0) := by
       refine ⟨fun i => ?_, fun i j hji => ?_⟩
       · simp only [Matrix.mul_apply]
         rw [Finset.sum_eq_single i]
@@ -1122,7 +1122,7 @@ private lemma exists_ldu_decomp :
 
 private lemma exists_real_lq_decomp {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ) (hX : X.det ≠ 0) :
     ∃ (L : Matrix (Fin m) (Fin m) ℝ) (d : Fin m → ℝ) (O : Orthogonal m),
-      IsUnitLowerTri L ∧ (∀ i, 0 < d i) ∧ X = L * Matrix.diagonal d * O.val := by
+      qO             L ∧ (∀ i, 0 < d i) ∧ X = L * Matrix.diagonal d * O.val := by
   let v : Fin m → EuclideanSpace ℝ (Fin m) := fun i => WithLp.toLp 2 (X i)
   have hv_li : LinearIndependent ℝ v := by
     rw [Fintype.linearIndependent_iff]
@@ -1239,18 +1239,18 @@ section PolyReps
 
 private abbrev MatPoly (m : ℕ) := MvPolynomial (Fin m × Fin m) ℂ
 
-private def Partition (m : ℕ) := { lam : Fin m → ℕ // Antitone lam }
+private def qD (m : ℕ) := { lam : Fin m → ℕ // Antitone lam }
 
-private def partAdd {m : ℕ} (a b : Partition m) : Partition m :=
+private def partAdd {m : ℕ} (a b : qD m) : qD m :=
   ⟨fun i => a.1 i + b.1 i, fun _ _ hij => add_le_add (a.2 hij) (b.2 hij)⟩
 
-private def partShiftOne {m : ℕ} (lam : Partition m) : Partition m :=
+private def qg {m : ℕ} (lam : qD m) : qD m :=
   ⟨fun i => lam.1 i + 1, fun _ _ hij => Nat.add_le_add_right (lam.2 hij) 1⟩
 
-private def colExp {m : ℕ} (lam : Partition m) (k : Fin m) : ℕ :=
+private def colExp {m : ℕ} (lam : qD m) (k : Fin m) : ℕ :=
   if h : k.val + 1 < m then lam.1 k - lam.1 ⟨k.val + 1, h⟩ else lam.1 k
 
-private lemma sum_colExp_from {m : ℕ} (lam : Partition m) :
+private lemma sum_colExp_from {m : ℕ} (lam : qD m) :
     ∀ i : Fin m,
       ∑ k ∈ Finset.univ.filter (fun k : Fin m => i ≤ k), colExp lam k = lam.1 i := by
   intro i
@@ -1302,7 +1302,7 @@ private lemma sum_colExp_from {m : ℕ} (lam : Partition m) :
       rw [hcol, Nat.sub_add_cancel hle]
   exact hind (m - 1 - i.val) i rfl
 
-private lemma colExp_add {m : ℕ} (a b : Partition m) (k : Fin m) :
+private lemma colExp_add {m : ℕ} (a b : qD m) (k : Fin m) :
     colExp (partAdd a b) k = colExp a k + colExp b k := by
   dsimp only [colExp, partAdd]
   split_ifs with h
@@ -1311,10 +1311,10 @@ private lemma colExp_add {m : ℕ} (a b : Partition m) (k : Fin m) :
     omega
   · rfl
 
-private lemma colExp_shiftOne {m : ℕ} (lam : Partition m) (k : Fin m) :
-    colExp (partShiftOne lam) k =
+private lemma colExp_shiftOne {m : ℕ} (lam : qD m) (k : Fin m) :
+    colExp (qg lam) k =
       colExp lam k + if k.val + 1 < m then 0 else 1 := by
-  dsimp only [colExp, partShiftOne]
+  dsimp only [colExp, qg]
   split_ifs with h
   · omega
   · rfl
@@ -1322,12 +1322,12 @@ private lemma colExp_shiftOne {m : ℕ} (lam : Partition m) (k : Fin m) :
 private def XMat (m : ℕ) : Matrix (Fin m) (Fin m) (MatPoly m) :=
   Matrix.of fun i j => MvPolynomial.X (i, j)
 
-private def leadingMinorPoly {m : ℕ} (k : Fin m) : MatPoly m :=
-  leadingMinor k (XMat m)
+private def qH {m : ℕ} (k : Fin m) : MatPoly m :=
+  qJ k (XMat m)
 
-private lemma matEval_leadingMinorPoly {m : ℕ} (k : Fin m) (X : Matrix (Fin m) (Fin m) ℂ) :
-    matEval X (leadingMinorPoly k) = leadingMinor k X := by
-  dsimp only [leadingMinorPoly, leadingMinor]
+private lemma qQ {m : ℕ} (k : Fin m) (X : Matrix (Fin m) (Fin m) ℂ) :
+    matEval X (qH               k) = qJ           k X := by
+  dsimp only [qH, qJ]
   have hmap : (matEval X).toRingHom.mapMatrix
       ((XMat m).submatrix (Fin.castLE (Nat.succ_le_of_lt k.isLt))
         (Fin.castLE (Nat.succ_le_of_lt k.isLt))) =
@@ -1338,30 +1338,30 @@ private lemma matEval_leadingMinorPoly {m : ℕ} (k : Fin m) (X : Matrix (Fin m)
   rw [← hmap]
   exact RingHom.map_det (matEval X).toRingHom _
 
-private def hwPoly {m : ℕ} (lam : Partition m) : MatPoly m :=
-  ∏ k : Fin m, leadingMinorPoly k ^ colExp lam k
+private def hwPoly {m : ℕ} (lam : qD m) : MatPoly m :=
+  ∏ k : Fin m, qH k ^ colExp lam k
 
-private lemma matEval_hwPoly {m : ℕ} (lam : Partition m) (X : Matrix (Fin m) (Fin m) ℂ) :
-    matEval X (hwPoly lam) = ∏ k : Fin m, leadingMinor k X ^ colExp lam k := by
+private lemma zx {m : ℕ} (lam : qD m) (X : Matrix (Fin m) (Fin m) ℂ) :
+    matEval X (hwPoly lam) = ∏ k : Fin m, qJ           k X ^ colExp lam k := by
   dsimp only [hwPoly]
   rw [map_prod]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [map_pow, matEval_leadingMinorPoly]
+  rw [map_pow, qQ]
 
-private lemma hwPoly_add {m : ℕ} (a b : Partition m) :
+private lemma hwPoly_add {m : ℕ} (a b : qD m) :
     hwPoly (partAdd a b) = hwPoly a * hwPoly b := by
   dsimp only [hwPoly]
   rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun k _ => ?_
   rw [colExp_add, pow_add]
 
-private lemma hwPoly_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m) :
-    hwPoly (partShiftOne lam) = leadingMinorPoly ⟨m - 1, Nat.sub_lt hm one_pos⟩ * hwPoly lam := by
+private lemma hwPoly_shiftOne {m : ℕ} (hm : 0 < m) (lam : qD m) :
+    hwPoly (qg           lam) = qH               ⟨m - 1, Nat.sub_lt hm one_pos⟩ * hwPoly lam := by
   dsimp only [hwPoly]
   let klast : Fin m := ⟨m - 1, Nat.sub_lt hm one_pos⟩
-  have hsplit : ∏ k : Fin m, leadingMinorPoly k ^ colExp (partShiftOne lam) k =
-      (∏ k : Fin m, leadingMinorPoly k ^ colExp lam k) *
-        ∏ k : Fin m, leadingMinorPoly k ^ (if k.val + 1 < m then 0 else 1) := by
+  have hsplit : ∏ k : Fin m, qH k ^ colExp (qg lam) k =
+      (∏ k : Fin m, qH k ^ colExp lam k) *
+        ∏ k : Fin m, qH               k ^ (if k.val + 1 < m then 0 else 1) := by
     rw [← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun k _ => ?_
     rw [colExp_shiftOne, pow_add]
@@ -1377,17 +1377,17 @@ private lemma hwPoly_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m) :
     simp [hlt]
   · intro h; exact absurd (Finset.mem_univ klast) h
 
-private lemma matEval_leadingMinor_last {m : ℕ} (hm : 0 < m) (X : Matrix (Fin m) (Fin m) ℂ) :
-    matEval X (leadingMinorPoly ⟨m - 1, Nat.sub_lt hm one_pos⟩) = X.det := by
-  rw [matEval_leadingMinorPoly]
-  dsimp only [leadingMinor]
+private lemma zK {m : ℕ} (hm : 0 < m) (X : Matrix (Fin m) (Fin m) ℂ) :
+    matEval X (qH               ⟨m - 1, Nat.sub_lt hm one_pos⟩) = X.det := by
+  rw [qQ]
+  dsimp only [qJ]
   let e : Fin (m - 1 + 1) ≃ Fin m := finCongr (Nat.sub_add_cancel hm)
   have hsub : X.submatrix (Fin.castLE (Nat.succ_le_of_lt (Nat.sub_lt hm one_pos)))
       (Fin.castLE (Nat.succ_le_of_lt (Nat.sub_lt hm one_pos))) = X.submatrix e e := by
     ext i j; rfl
   rw [hsub, Matrix.det_submatrix_equiv_self]
 
-private lemma prod_leadingMinor_diagonal {m : ℕ} (lam : Partition m) (t : Fin m → ℂ) :
+private lemma prod_leadingMinor_diagonal {m : ℕ} (lam : qD m) (t : Fin m → ℂ) :
     (∏ k : Fin m,
         (∏ i : Fin (k.val + 1), t (Fin.castLE (Nat.succ_le_of_lt k.isLt) i)) ^ colExp lam k) =
       ∏ i : Fin m, t i ^ lam.1 i := by
@@ -1424,45 +1424,45 @@ private lemma prod_leadingMinor_diagonal {m : ℕ} (lam : Partition m) (t : Fin 
   have hsum := sum_colExp_from lam i
   rw [hsum]
 
-private lemma matEval_hwPoly_mul_unitLower_left {m : ℕ} (lam : Partition m)
-    (L X : Matrix (Fin m) (Fin m) ℂ) (hL : IsUnitLowerTri L) :
+private lemma zl {m : ℕ} (lam : qD m)
+    (L X : Matrix (Fin m) (Fin m) ℂ) (hL : qO L) :
     matEval (L * X) (hwPoly lam) = matEval X (hwPoly lam) := by
-  simp only [matEval_hwPoly]
+  simp only [zx]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [leadingMinor_mul_unitLower_left k L X hL]
+  rw [zW k L X hL]
 
-private lemma matEval_hwPoly_mul_unitUpper_right {m : ℕ} (lam : Partition m)
-    (X U : Matrix (Fin m) (Fin m) ℂ) (hU : IsUnitUpperTri U) :
+private lemma zB {m : ℕ} (lam : qD m)
+    (X U : Matrix (Fin m) (Fin m) ℂ) (hU : qI U) :
     matEval (X * U) (hwPoly lam) = matEval X (hwPoly lam) := by
-  simp only [matEval_hwPoly]
+  simp only [zx]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [leadingMinor_mul_unitUpper_right k X U hU]
+  rw [zE k X U hU]
 
-private lemma matEval_hwPoly_mul_diagonal_left {m : ℕ} (lam : Partition m)
+private lemma zo {m : ℕ} (lam : qD m)
     (t : Fin m → ℂ) (X : Matrix (Fin m) (Fin m) ℂ) :
     matEval (Matrix.diagonal t * X) (hwPoly lam) =
       (∏ i : Fin m, t i ^ lam.1 i) * matEval X (hwPoly lam) := by
-  simp only [matEval_hwPoly]
+  simp only [zx]
   simp_rw [leadingMinor_mul_diagonal_left, mul_pow, Finset.prod_mul_distrib]
   rw [prod_leadingMinor_diagonal]
 
-private lemma matEval_hwPoly_mul_diagonal_right {m : ℕ} (lam : Partition m)
+private lemma qu {m : ℕ} (lam : qD m)
     (X : Matrix (Fin m) (Fin m) ℂ) (t : Fin m → ℂ) :
     matEval (X * Matrix.diagonal t) (hwPoly lam) =
       (∏ i : Fin m, t i ^ lam.1 i) * matEval X (hwPoly lam) := by
-  simp only [matEval_hwPoly]
-  simp_rw [leadingMinor_mul_diagonal_right, mul_pow, Finset.prod_mul_distrib]
+  simp only [zx]
+  simp_rw [zs, mul_pow, Finset.prod_mul_distrib]
   rw [prod_leadingMinor_diagonal, mul_comm]
 
-private lemma matEval_hwPoly_one {m : ℕ} (lam : Partition m) :
+private lemma za {m : ℕ} (lam : qD m) :
     matEval (1 : Matrix (Fin m) (Fin m) ℂ) (hwPoly lam) = 1 := by
-  simp only [matEval_hwPoly, leadingMinor_one, one_pow, Finset.prod_const_one]
+  simp only [zx, zy, one_pow, Finset.prod_const_one]
 
 private def matAct {m : ℕ} (g : Matrix (Fin m) (Fin m) ℂ) : MatPoly m →ₐ[ℂ] MatPoly m :=
   MvPolynomial.aeval fun ij : Fin m × Fin m =>
     ∑ k : Fin m, MvPolynomial.X (ij.1, k) * MvPolynomial.C (g k ij.2)
 
-private lemma matEval_matAct {m : ℕ} (g X : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
+private lemma qK {m : ℕ} (g X : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
     matEval X (matAct g p) = matEval (X * g) p := by
   induction p using MvPolynomial.induction_on with
   | C a => simp [matAct, matEval]
@@ -1473,25 +1473,25 @@ private lemma matEval_matAct {m : ℕ} (g X : Matrix (Fin m) (Fin m) ℂ) (p : M
     simp only [matAct, matEval, MvPolynomial.aeval_X, map_sum, map_mul,
       MvPolynomial.aeval_C, Algebra.algebraMap_self, RingHom.id_apply, Matrix.mul_apply]
 
-private lemma matPoly_ext_eval {m : ℕ} {p q : MatPoly m}
+private lemma ql {m : ℕ} {p q : MatPoly m}
     (h : ∀ X : Matrix (Fin m) (Fin m) ℂ, matEval X p = matEval X q) : p = q := by
   suffices p - q = 0 from sub_eq_zero.mp this
-  apply mvPoly_eq_zero_of_eval_real
+  apply qr
   intro x
   let X : Matrix (Fin m) (Fin m) ℂ := Matrix.of fun i j => (x (i, j) : ℂ)
   have h1 := h X
   simpa [matEval_eq_eval, X] using sub_eq_zero.mpr h1
 
-private lemma matAct_one {m : ℕ} (p : MatPoly m) : matAct (1 : Matrix (Fin m) (Fin m) ℂ) p = p := by
-  apply matPoly_ext_eval
+private lemma zS         {m : ℕ} (p : MatPoly m) : matAct (1 : Matrix (Fin m) (Fin m) ℂ) p = p := by
+  apply ql
   intro X
-  rw [matEval_matAct, mul_one]
+  rw [qK, mul_one]
 
-private lemma matAct_mul {m : ℕ} (g₁ g₂ : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
+private lemma qS {m : ℕ} (g₁ g₂ : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
     matAct (g₁ * g₂) p = matAct g₁ (matAct g₂ p) := by
-  apply matPoly_ext_eval
+  apply ql
   intro X
-  rw [matEval_matAct, matEval_matAct, matEval_matAct, Matrix.mul_assoc]
+  rw [qK, qK, qK, Matrix.mul_assoc]
 
 private lemma matAct_totalDegree_le {m : ℕ} (g : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
     (matAct g p).totalDegree ≤ p.totalDegree := by
@@ -1541,7 +1541,7 @@ private lemma matAct_totalDegree_le {m : ℕ} (g : Matrix (Fin m) (Fin m) ℂ) (
           (g := fun ij => t ij) hterm
     _ = t.sum (fun _ n => n) := rfl
 
-private lemma finiteDimensional_restrictTotalDegree (ι : Type*) [Fintype ι] (d : ℕ) :
+private lemma ze (ι : Type*) [Fintype ι] (d : ℕ) :
     FiniteDimensional ℂ (MvPolynomial.restrictTotalDegree ι ℂ d) := by
   let S : Finset (ι →₀ ℕ) :=
     Finset.image (fun f : ι → Fin (d + 1) => Finsupp.equivFunOnFinite.symm (fun i => (f i).val))
@@ -1571,33 +1571,33 @@ private lemma finiteDimensional_restrictTotalDegree (ι : Type*) [Fintype ι] (d
     FiniteDimensional.span_of_finite ℂ ((Finset.finite_toSet S).image _)
   exact Module.Finite.of_injective (Submodule.inclusion hle) (Submodule.inclusion_injective hle)
 
-private def V {m : ℕ} (lam : Partition m) : Submodule ℂ (MatPoly m) :=
+private def V {m : ℕ} (lam : qD m) : Submodule ℂ (MatPoly m) :=
   Submodule.span ℂ (Set.range fun g : Matrix (Fin m) (Fin m) ℂ => matAct g (hwPoly lam))
 
-private lemma V_le_restrictTotalDegree {m : ℕ} (lam : Partition m) :
+private lemma zc {m : ℕ} (lam : qD m) :
     V lam ≤ MvPolynomial.restrictTotalDegree (Fin m × Fin m) ℂ (hwPoly lam).totalDegree := by
   rw [V, Submodule.span_le]
   rintro _ ⟨g, rfl⟩
   rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
   exact matAct_totalDegree_le g (hwPoly lam)
 
-private lemma finiteDimensional_V {m : ℕ} (lam : Partition m) :
+private lemma qa {m : ℕ} (lam : qD m) :
     FiniteDimensional ℂ (V lam) := by
   have : FiniteDimensional ℂ
       (MvPolynomial.restrictTotalDegree (Fin m × Fin m) ℂ (hwPoly lam).totalDegree) :=
-    finiteDimensional_restrictTotalDegree (Fin m × Fin m) (hwPoly lam).totalDegree
-  exact Module.Finite.of_injective (Submodule.inclusion (V_le_restrictTotalDegree lam))
+    ze (Fin m × Fin m) (hwPoly lam).totalDegree
+  exact Module.Finite.of_injective (Submodule.inclusion (zc lam))
     (Submodule.inclusion_injective _)
 
-private lemma hwPoly_mem_V {m : ℕ} (lam : Partition m) : hwPoly lam ∈ V lam := by
-  rw [← matAct_one (hwPoly lam)]
+private lemma zC           {m : ℕ} (lam : qD        m) : hwPoly lam ∈ V lam := by
+  rw [← zS (hwPoly lam)]
   exact Submodule.subset_span ⟨1, rfl⟩
 
-private lemma matAct_mem_V {m : ℕ} (lam : Partition m) (g : Matrix (Fin m) (Fin m) ℂ)
+private lemma zb {m : ℕ} (lam : qD m) (g : Matrix (Fin m) (Fin m) ℂ)
     {p : MatPoly m} (hp : p ∈ V lam) : matAct g p ∈ V lam := by
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hp
   · rintro _ ⟨h, rfl⟩
-    rw [← matAct_mul]
+    rw [← qS]
     exact Submodule.subset_span ⟨g * h, rfl⟩
   · simp [map_zero]
   · intro x y _ _ hx hy
@@ -1607,36 +1607,36 @@ private lemma matAct_mem_V {m : ℕ} (lam : Partition m) (g : Matrix (Fin m) (Fi
     rw [map_smul]
     exact Submodule.smul_mem _ c hx
 
-private lemma V_left_unitLower_inv {m : ℕ} (lam : Partition m) {f : MatPoly m} (hf : f ∈ V lam)
-    (L X : Matrix (Fin m) (Fin m) ℂ) (hL : IsUnitLowerTri L) :
+private lemma zH {m : ℕ} (lam : qD m) {f : MatPoly m} (hf : f ∈ V lam)
+    (L X : Matrix (Fin m) (Fin m) ℂ) (hL : qO L) :
     matEval (L * X) f = matEval X f := by
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hf
   · rintro _ ⟨g, rfl⟩
-    rw [matEval_matAct, matEval_matAct, Matrix.mul_assoc]
-    exact matEval_hwPoly_mul_unitLower_left lam L (X * g) hL
+    rw [qK, qK, Matrix.mul_assoc]
+    exact zl lam L (X * g) hL
   · simp
   · intro x y _ _ hx hy; simp [map_add, hx, hy]
   · intro c x _ hx; simp [map_smul, hx]
 
-private lemma V_left_diagonal_weight {m : ℕ} (lam : Partition m) {f : MatPoly m} (hf : f ∈ V lam)
+private lemma qn {m : ℕ} (lam : qD m) {f : MatPoly m} (hf : f ∈ V lam)
     (t : Fin m → ℂ) (X : Matrix (Fin m) (Fin m) ℂ) :
     matEval (Matrix.diagonal t * X) f = (∏ i : Fin m, t i ^ lam.1 i) * matEval X f := by
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hf
   · rintro _ ⟨g, rfl⟩
-    rw [matEval_matAct, matEval_matAct, Matrix.mul_assoc]
-    exact matEval_hwPoly_mul_diagonal_left lam t (X * g)
+    rw [qK, qK, Matrix.mul_assoc]
+    exact zo lam t (X * g)
   · simp
   · intro x y _ _ hx hy; simp [map_add, hx, hy, mul_add]
   · intro c x _ hx; simp [map_smul, hx]; ring
 
-private lemma ldu_uniqueness {m : ℕ} (lam : Partition m) (w : MatPoly m)
-    (hL : ∀ L X : Matrix (Fin m) (Fin m) ℂ, IsUnitLowerTri L → matEval (L * X) w = matEval X w)
+private lemma ldu_uniqueness {m : ℕ} (lam : qD m) (w : MatPoly m)
+    (hL : ∀ L X : Matrix (Fin m) (Fin m) ℂ, qO L → matEval (L * X) w = matEval X w)
     (hD : ∀ (t : Fin m → ℂ) (X : Matrix (Fin m) (Fin m) ℂ),
       matEval (Matrix.diagonal t * X) w = (∏ i : Fin m, t i ^ lam.1 i) * matEval X w)
-    (hU : ∀ X U : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U → matEval (X * U) w = matEval X w) :
+    (hU : ∀ X U : Matrix (Fin m) (Fin m) ℂ, qI U → matEval (X * U) w = matEval X w) :
     w = MvPolynomial.C (matEval 1 w) * hwPoly lam := by
   suffices w - MvPolynomial.C (matEval 1 w) * hwPoly lam = 0 from sub_eq_zero.mp this
-  let q : MatPoly m := ∏ k : Fin m, leadingMinorPoly k
+  let q : MatPoly m := ∏ k : Fin m, qH k
   have hq_ne : q ≠ 0 := by
     intro h0
     have h1 : matEval (1 : Matrix (Fin m) (Fin m) ℂ) q = 0 := by simp [h0]
@@ -1644,20 +1644,20 @@ private lemma ldu_uniqueness {m : ℕ} (lam : Partition m) (w : MatPoly m)
       dsimp only [q]
       rw [map_prod]
       refine Finset.prod_eq_one fun k _ => ?_
-      rw [matEval_leadingMinorPoly, leadingMinor_one]
+      rw [qQ, zy]
     rw [h2] at h1
     exact one_ne_zero h1
-  apply mvPoly_eq_zero_of_eval_ne_zero _ q hq_ne
+  apply zJ _ q hq_ne
   intro x hqx
   let X : Matrix (Fin m) (Fin m) ℂ := Matrix.of fun i j => x (i, j)
-  have hminors : ∀ k : Fin m, leadingMinor k X ≠ 0 := by
+  have hminors : ∀ k : Fin m, qJ           k X ≠ 0 := by
     intro k hk
     apply hqx
-    have h1 : matEval X q = ∏ j : Fin m, leadingMinor j X := by
+    have h1 : matEval X q = ∏ j : Fin m, qJ           j X := by
       dsimp only [q]
       rw [map_prod]
-      refine Finset.prod_congr rfl fun j _ => matEval_leadingMinorPoly j X
-    have h0 : ∏ j : Fin m, leadingMinor j X = 0 :=
+      refine Finset.prod_congr rfl fun j _ => qQ j X
+    have h0 : ∏ j : Fin m, qJ j X = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ k) hk
     change matEval X q = 0
     rw [h1]
@@ -1668,33 +1668,33 @@ private lemma ldu_uniqueness {m : ℕ} (lam : Partition m) (w : MatPoly m)
     have := hD d 1
     simpa using this
   have hEval_hw : matEval X (hwPoly lam) = ∏ i : Fin m, d i ^ lam.1 i := by
-    rw [hXeq, matEval_hwPoly_mul_unitUpper_right lam _ U hUtri,
-      matEval_hwPoly_mul_unitLower_left lam L _ hLtri]
-    have := matEval_hwPoly_mul_diagonal_left lam d 1
-    simpa [matEval_hwPoly_one] using this
+    rw [hXeq, zB lam _ U hUtri,
+      zl lam L _ hLtri]
+    have := zo lam d 1
+    simpa [za] using this
   change matEval X (w - MvPolynomial.C (matEval 1 w) * hwPoly lam) = 0
   rw [map_sub, map_mul, hEval_w, hEval_hw]
   dsimp only [matEval]
   rw [MvPolynomial.aeval_C, Algebra.algebraMap_self, RingHom.id_apply]
   ring
 
-private def rho {m : ℕ} (lam : Partition m) (g : Matrix (Fin m) (Fin m) ℂ) :
+private def rho {m : ℕ} (lam : qD m) (g : Matrix (Fin m) (Fin m) ℂ) :
     V lam →ₗ[ℂ] V lam where
-  toFun v := ⟨matAct g v.1, matAct_mem_V lam g v.2⟩
+  toFun v := ⟨matAct g v.1, zb lam g v.2⟩
   map_add' u v := by apply Subtype.ext; exact map_add _ _ _
   map_smul' c v := by apply Subtype.ext; exact map_smul _ _ _
 
-private lemma rho_one {m : ℕ} (lam : Partition m) :
+private lemma rho_one {m : ℕ} (lam : qD m) :
     rho lam (1 : Matrix (Fin m) (Fin m) ℂ) = LinearMap.id := by
   apply LinearMap.ext; intro v; apply Subtype.ext
-  exact matAct_one v.1
+  exact zS v.1
 
-private lemma rho_mul {m : ℕ} (lam : Partition m) (g₁ g₂ : Matrix (Fin m) (Fin m) ℂ) :
+private lemma rho_mul {m : ℕ} (lam : qD m) (g₁ g₂ : Matrix (Fin m) (Fin m) ℂ) :
     rho lam (g₁ * g₂) = (rho lam g₁).comp (rho lam g₂) := by
   apply LinearMap.ext; intro v; apply Subtype.ext
-  exact matAct_mul g₁ g₂ v.1
+  exact qS g₁ g₂ v.1
 
-private lemma matAct_eval_is_poly {m : ℕ} (p : MatPoly m) (φ : MatPoly m →ₗ[ℂ] ℂ) :
+private lemma qY {m : ℕ} (p : MatPoly m) (φ : MatPoly m →ₗ[ℂ] ℂ) :
     ∃ q : MatPoly m, ∀ g : Matrix (Fin m) (Fin m) ℂ, φ (matAct g p) = matEval g q := by
   induction p using MvPolynomial.induction_on generalizing φ with
   | C a =>
@@ -1730,7 +1730,7 @@ private lemma matAct_eval_is_poly {m : ℕ} (p : MatPoly m) (φ : MatPoly m →�
     rw [hqk k g, mul_comm]
     rfl
 
-private lemma poly_func_continuous {m : ℕ} (q : MatPoly m) :
+private lemma qy {m : ℕ} (q : MatPoly m) :
     Continuous (fun g : Matrix (Fin m) (Fin m) ℂ => matEval g q) := by
   induction q using MvPolynomial.induction_on with
   | C a =>
@@ -1758,14 +1758,14 @@ private lemma linearMap_matAct_eq_of_unitary {m : ℕ} {W : Submodule ℂ (MatPo
   intro s
   let φ₁ : MatPoly m →ₗ[ℂ] ℂ := (MvPolynomial.lcoeff ℂ s).comp (W.subtype.comp (T.comp projW))
   let φ₂ : MatPoly m →ₗ[ℂ] ℂ := MvPolynomial.lcoeff ℂ s
-  obtain ⟨q₁, hq₁⟩ := matAct_eval_is_poly v.1 φ₁
-  obtain ⟨q₂, hq₂⟩ := matAct_eval_is_poly (T v).1 φ₂
+  obtain ⟨q₁, hq₁⟩ := qY v.1 φ₁
+  obtain ⟨q₂, hq₂⟩ := qY (T v).1 φ₂
   have hproj : ∀ h : Matrix (Fin m) (Fin m) ℂ,
       projW (matAct h v.1) = ⟨matAct h v.1, hW h v.1 v.2⟩ := by
     intro h
     exact Submodule.projectionOnto_apply_left hcompl ⟨matAct h v.1, hW h v.1 v.2⟩
   have hdiff : q₁ - q₂ = 0 := by
-    apply matPoly_eq_zero_of_eval_unitary
+    apply zV
     intro U
     rw [map_sub, ← hq₁ U.val, ← hq₂ U.val]
     have h1 : φ₁ (matAct U.val v.1) =
@@ -1791,9 +1791,9 @@ private lemma submodule_matAct_inv_of_unitary {m : ℕ} (W : Submodule ℂ (MatP
     apply MvPolynomial.ext
     intro s
     let φ : MatPoly m →ₗ[ℂ] ℂ := (MvPolynomial.lcoeff ℂ s).comp (W'.subtype.comp projW')
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly v φ
+    obtain ⟨q, hq⟩ := qY v φ
     have hq0 : q = 0 := by
-      apply matPoly_eq_zero_of_eval_unitary
+      apply zV
       intro U
       rw [← hq U.val]
       have hmem : matAct U.val v ∈ W := hU U v hv
@@ -1804,35 +1804,35 @@ private lemma submodule_matAct_inv_of_unitary {m : ℕ} (W : Submodule ℂ (MatP
     simpa [φ] using hg
   exact (Submodule.projectionOnto_apply_eq_zero_iff hcompl.symm).mp h0
 
-private lemma rho_irreducible {m : ℕ} (lam : Partition m) (T : V lam →ₗ[ℂ] V lam)
+private lemma rho_irreducible {m : ℕ} (lam : qD m) (T : V lam →ₗ[ℂ] V lam)
     (hcomm : ∀ U : Unitary m, T.comp (rho lam U.val) = (rho lam U.val).comp T) :
     ∃ c : ℂ, T = c • LinearMap.id := by
   have hcomm_all : ∀ (g : Matrix (Fin m) (Fin m) ℂ) (v : V lam),
       (T (rho lam g v)).1 = matAct g (T v).1 := by
-    apply linearMap_matAct_eq_of_unitary (matAct_mem_V lam) T
+    apply linearMap_matAct_eq_of_unitary (zb lam) T
     intro U v
     have h := congrArg (fun L : V lam →ₗ[ℂ] V lam => (L v).1) (hcomm U)
     simpa [rho] using h
-  let v0 : V lam := ⟨hwPoly lam, hwPoly_mem_V lam⟩
+  let v0 : V lam := ⟨hwPoly lam, zC lam⟩
   let w : MatPoly m := (T v0).1
-  have hwU : ∀ X U : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U →
+  have hwU : ∀ X U : Matrix (Fin m) (Fin m) ℂ, qI U →
       matEval (X * U) w = matEval X w := by
     intro X U hU
     have hact_v0 : matAct U (hwPoly lam) = hwPoly lam := by
-      apply matPoly_ext_eval
+      apply ql
       intro Y
-      rw [matEval_matAct]
-      exact matEval_hwPoly_mul_unitUpper_right lam Y U hU
+      rw [qK]
+      exact zB lam Y U hU
     have hTv0 : rho lam U v0 = v0 := by apply Subtype.ext; exact hact_v0
     have hTw : matAct U w = w := by
       have h := hcomm_all U v0
       rw [hTv0] at h
       exact h.symm
-    rw [← matEval_matAct, hTw]
+    rw [← qK, hTw]
   have hw_eq : w = MvPolynomial.C (matEval 1 w) * hwPoly lam :=
     ldu_uniqueness lam w
-      (fun L X hL => V_left_unitLower_inv lam (T v0).2 L X hL)
-      (fun t X => V_left_diagonal_weight lam (T v0).2 t X)
+      (fun L X hL => zH lam (T v0).2 L X hL)
+      (fun t X => qn lam (T v0).2 t X)
       hwU
   let c : ℂ := matEval 1 w
   refine ⟨c, ?_⟩
@@ -1864,30 +1864,30 @@ private lemma rho_irreducible {m : ℕ} (lam : Partition m) (T : V lam →ₗ[�
 
 /-! #### Elementary Upper-Triangular Factorization & Column-Weight Decomposition -/
 
-private def elemUpper {m : ℕ} (i j : Fin m) (s : ℂ) : Matrix (Fin m) (Fin m) ℂ :=
+private def qG {m : ℕ} (i j : Fin m) (s : ℂ) : Matrix (Fin m) (Fin m) ℂ :=
   1 + Matrix.of fun a b => if a = i ∧ b = j then s else 0
 
 private lemma elemUpper_isUnitUpperTri {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ) :
-    IsUnitUpperTri (elemUpper i j s) := by
+    qI             (qG        i j s) := by
   refine ⟨fun a => ?_, fun a b hba => ?_⟩
-  · simp only [elemUpper, Matrix.add_apply, Matrix.one_apply_eq, Matrix.of_apply]
+  · simp only [qG, Matrix.add_apply, Matrix.one_apply_eq, Matrix.of_apply]
     have hnot : ¬ (a = i ∧ a = j) := by rintro ⟨rfl, h⟩; exact hij.ne h
     simp [hnot]
-  · simp only [elemUpper, Matrix.add_apply, Matrix.one_apply_ne hba.ne', Matrix.of_apply, zero_add]
+  · simp only [qG, Matrix.add_apply, Matrix.one_apply_ne hba.ne', Matrix.of_apply, zero_add]
     have hnot : ¬ (a = i ∧ b = j) := by
       rintro ⟨rfl, rfl⟩
       exact lt_asymm hij hba
     simp [hnot]
 
-private lemma unitUpper_induction {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → Prop)
+private lemma zt {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → Prop)
     (h1 : P 1)
     (hstep : ∀ (i j : Fin m), i < j → ∀ (s : ℂ) (U : Matrix (Fin m) (Fin m) ℂ),
-      IsUnitUpperTri U → P U → P (elemUpper i j s * U)) :
-    ∀ U : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U → P U := by
+      qI U → P U → P (qG i j s * U)) :
+    ∀ U : Matrix (Fin m) (Fin m) ℂ, qI             U → P U := by
   let nz (U : Matrix (Fin m) (Fin m) ℂ) : Finset (Fin m × Fin m) :=
     Finset.univ.filter fun p => p.1 < p.2 ∧ U p.1 p.2 ≠ 0
   suffices h : ∀ k : ℕ, ∀ U : Matrix (Fin m) (Fin m) ℂ,
-      IsUnitUpperTri U → (nz U).card = k → P U from
+      qI U → (nz U).card = k → P U from
     fun U hU => h (nz U).card U hU rfl
   intro k
   induction k with
@@ -1927,11 +1927,11 @@ private lemma unitUpper_induction {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → 
         have hj_in : j ∈ rows := Finset.mem_image.mpr ⟨(j, b), hmem_jb, rfl⟩
         have hj_le : j ≤ i := Finset.le_max' rows j hj_in
         exact not_lt_of_ge hj_le hij
-    let U' : Matrix (Fin m) (Fin m) ℂ := elemUpper i j (-U i j) * U
+    let U' : Matrix (Fin m) (Fin m) ℂ := qG i j (-U i j) * U
     have hU'_entry : ∀ a b : Fin m,
         U' a b = if a = i ∧ b = j then 0 else U a b := by
       intro a b
-      dsimp only [U', elemUpper]
+      dsimp only [U', qG]
       rw [Matrix.add_mul, one_mul, Matrix.add_apply, Matrix.mul_apply]
       by_cases ha : a = i
       · subst ha
@@ -1950,7 +1950,7 @@ private lemma unitUpper_induction {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → 
           simp [ha]
         rw [hsum, add_zero]
         simp [ha]
-    have hU'_tri : IsUnitUpperTri U' := by
+    have hU'_tri : qI             U' := by
       refine ⟨fun a => ?_, fun a b hba => ?_⟩
       · rw [hU'_entry]
         have hnot : ¬ (a = i ∧ a = j) := by rintro ⟨rfl, h⟩; exact hij.ne h
@@ -1971,12 +1971,12 @@ private lemma unitUpper_induction {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → 
     have hcard' : (nz U').card = k := by
       rw [hnz_eq, Finset.card_erase_of_mem hij_mem, hcard]
       omega
-    have hU_eq : U = elemUpper i j (U i j) * U' := by
+    have hU_eq : U = qG        i j (U i j) * U' := by
       dsimp only [U']
       rw [← Matrix.mul_assoc]
-      have hcancel : elemUpper i j (U i j) * elemUpper i j (-U i j) = 1 := by
+      have hcancel : qG        i j (U i j) * qG        i j (-U i j) = 1 := by
         ext a b
-        dsimp only [elemUpper]
+        dsimp only [qG]
         rw [Matrix.mul_apply]
         by_cases ha : a = i
         · subst ha
@@ -2006,21 +2006,21 @@ private lemma unitUpper_induction {m : ℕ} (P : Matrix (Fin m) (Fin m) ℂ → 
     rw [hU_eq]
     exact hstep i j hij (U i j) U' hU'_tri (ih U' hU'_tri hcard')
 
-private def colDegree {m : ℕ} (s : Fin m × Fin m →₀ ℕ) : Fin m → ℕ :=
+private def qB {m : ℕ} (s : Fin m × Fin m →₀ ℕ) : Fin m → ℕ :=
   fun j => ∑ i : Fin m, s (i, j)
 
-private def colWeightComp {m : ℕ} (w : Fin m → ℕ) (p : MatPoly m) : MatPoly m :=
-  ∑ s ∈ p.support.filter (fun s => colDegree s = w), MvPolynomial.monomial s (p.coeff s)
+private def qE {m : ℕ} (w : Fin m → ℕ) (p : MatPoly m) : MatPoly m :=
+  ∑ s ∈ p.support.filter (fun s => qB s = w), MvPolynomial.monomial s (p.coeff s)
 
 private lemma matAct_diagonal_monomial {m : ℕ} (t : Fin m → ℂ) (s : Fin m × Fin m →₀ ℕ) (a : ℂ) :
     matAct (Matrix.diagonal t) (MvPolynomial.monomial s a) =
-      (∏ j : Fin m, t j ^ colDegree s j) • MvPolynomial.monomial s a := by
-  apply matPoly_ext_eval
+      (∏ j : Fin m, t j ^ qB        s j) • MvPolynomial.monomial s a := by
+  apply ql
   intro X
-  rw [matEval_matAct, map_smul, smul_eq_mul]
+  rw [qK, map_smul, smul_eq_mul]
   simp only [matEval, MvPolynomial.aeval_monomial, Matrix.mul_diagonal]
   have hprod : (∏ ij ∈ s.support, (X ij.1 ij.2 * t ij.2) ^ s ij) =
-      (∏ j : Fin m, t j ^ colDegree s j) * ∏ ij ∈ s.support, (X ij.1 ij.2) ^ s ij := by
+      (∏ j : Fin m, t j ^ qB        s j) * ∏ ij ∈ s.support, (X ij.1 ij.2) ^ s ij := by
     simp_rw [mul_pow, Finset.prod_mul_distrib]
     rw [mul_comm]
     congr 1
@@ -2030,35 +2030,35 @@ private lemma matAct_diagonal_monomial {m : ℕ} (t : Fin m → ℂ) (s : Fin m 
       rw [Finsupp.notMem_support_iff.mp hij, pow_zero]
     rw [h1, Fintype.prod_prod_type_right]
     refine Finset.prod_congr rfl fun j _ => ?_
-    change ∏ i : Fin m, t j ^ s (i, j) = t j ^ colDegree s j
+    change ∏ i : Fin m, t j ^ s (i, j) = t j ^ qB s j
     rw [Finset.prod_pow_eq_pow_sum]
     rfl
   change a * (∏ ij ∈ s.support, (X ij.1 ij.2 * t ij.2) ^ s ij) =
-      (∏ j : Fin m, t j ^ colDegree s j) * (a * ∏ ij ∈ s.support, (X ij.1 ij.2) ^ s ij)
+      (∏ j : Fin m, t j ^ qB s j) * (a * ∏ ij ∈ s.support, (X ij.1 ij.2) ^ s ij)
   rw [hprod]
   ring
 
-private lemma matAct_diagonal_colWeightComp {m : ℕ} (t : Fin m → ℂ) (w : Fin m → ℕ)
+private lemma qi {m : ℕ} (t : Fin m → ℂ) (w : Fin m → ℕ)
     (p : MatPoly m) :
-    matAct (Matrix.diagonal t) (colWeightComp w p) =
-      (∏ j : Fin m, t j ^ w j) • colWeightComp w p := by
-  dsimp only [colWeightComp]
+    matAct (Matrix.diagonal t) (qE w p) =
+      (∏ j : Fin m, t j ^ w j) • qE            w p := by
+  dsimp only [qE]
   rw [map_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun s hs => ?_
-  have hdeg : colDegree s = w := (Finset.mem_filter.mp hs).2
+  have hdeg : qB s = w := (Finset.mem_filter.mp hs).2
   rw [matAct_diagonal_monomial, hdeg]
 
 private lemma sum_colWeightComp {m : ℕ} (p : MatPoly m) :
-    ∑ w ∈ p.support.image colDegree, colWeightComp w p = p := by
-  dsimp only [colWeightComp]
+    ∑ w ∈ p.support.image qB       , qE            w p = p := by
+  dsimp only [qE]
   rw [← Finset.sum_biUnion]
-  · have hunion : (p.support.image colDegree).biUnion
-        (fun w => p.support.filter (fun s => colDegree s = w)) = p.support := by
+  · have hunion : (p.support.image qB).biUnion
+        (fun w => p.support.filter (fun s => qB        s = w)) = p.support := by
       ext s
       simp only [Finset.mem_biUnion, Finset.mem_image, Finset.mem_filter]
       constructor
       · rintro ⟨_, _, hs, _⟩; exact hs
-      · intro hs; exact ⟨colDegree s, ⟨s, hs, rfl⟩, hs, rfl⟩
+      · intro hs; exact ⟨qB s, ⟨s, hs, rfl⟩, hs, rfl⟩
     rw [hunion, ← MvPolynomial.as_sum p]
   · intro w₁ _ w₂ _ hne
     change Disjoint _ _
@@ -2066,40 +2066,40 @@ private lemma sum_colWeightComp {m : ℕ} (p : MatPoly m) :
     intro s hs₁ hs₂
     exact hne ((Finset.mem_filter.mp hs₁).2.symm.trans (Finset.mem_filter.mp hs₂).2)
 
-private lemma colWeightComp_mem_of_diagonal_inv {m : ℕ} (W : Submodule ℂ (MatPoly m))
+private lemma zD {m : ℕ} (W : Submodule ℂ (MatPoly m))
     (hD : ∀ (t : Fin m → ℂ), ∀ v ∈ W, matAct (Matrix.diagonal t) v ∈ W)
     {p : MatPoly m} (hp : p ∈ W) (w : Fin m → ℕ) :
-    colWeightComp w p ∈ W := by
+    qE            w p ∈ W := by
   obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl W
   let projW' : MatPoly m →ₗ[ℂ] W' := W'.projectionOnto W hcompl.symm
-  have h0 : projW' (colWeightComp w p) = 0 := by
+  have h0 : projW' (qE            w p) = 0 := by
     apply Subtype.ext
     apply MvPolynomial.ext
     intro s
-    let S : Finset (Fin m → ℕ) := p.support.image colDegree
+    let S : Finset (Fin m → ℕ) := p.support.image qB
     by_cases hw : w ∈ S
     · let Q : MvPolynomial (Fin m) ℂ :=
         ∑ u ∈ S,
           MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm u)
-            (MvPolynomial.coeff s (projW' (colWeightComp u p)).1)
+            (MvPolynomial.coeff s (projW' (qE u p)).1)
       have hQ_zero : Q = 0 := by
-        apply mvPoly_eq_zero_of_eval_real
+        apply qr
         intro x
         let t : Fin m → ℂ := fun j => (x j : ℂ)
         have hdiag_mem : matAct (Matrix.diagonal t) p ∈ W := hD t p hp
         have hproj0 : projW' (matAct (Matrix.diagonal t) p) = 0 :=
           Submodule.projectionOnto_apply_right hcompl.symm ⟨_, hdiag_mem⟩
         have hsum_eq : matAct (Matrix.diagonal t) p =
-            ∑ u ∈ S, (∏ j : Fin m, t j ^ u j) • colWeightComp u p := by
+            ∑ u ∈ S, (∏ j : Fin m, t j ^ u j) • qE            u p := by
           conv_lhs => rw [← sum_colWeightComp p]
           rw [map_sum]
-          refine Finset.sum_congr rfl fun u _ => matAct_diagonal_colWeightComp t u p
+          refine Finset.sum_congr rfl fun u _ => qi t u p
         have h1 : MvPolynomial.coeff s (projW' (matAct (Matrix.diagonal t) p)).1 = 0 := by
           simp [hproj0]
         rw [hsum_eq, map_sum] at h1
         have h2 : MvPolynomial.eval t Q =
             ∑ u ∈ S, (∏ j : Fin m, t j ^ u j) *
-              MvPolynomial.coeff s (projW' (colWeightComp u p)).1 := by
+              MvPolynomial.coeff s (projW' (qE            u p)).1 := by
           dsimp only [Q]
           rw [map_sum]
           refine Finset.sum_congr rfl fun u _ => ?_
@@ -2120,23 +2120,23 @@ private lemma colWeightComp_mem_of_diagonal_inv {m : ℕ} (W : Submodule ℂ (Ma
         intro hEq
         exact huw ((Finsupp.equivFunOnFinite.symm).injective hEq)
       · intro hnot; exact absurd hw hnot
-    · have hemp : p.support.filter (fun s' => colDegree s' = w) = ∅ := by
+    · have hemp : p.support.filter (fun s' => qB        s' = w) = ∅ := by
         rw [Finset.filter_eq_empty_iff]
         intro s' hs' hdeg
         exact hw (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-      simp [colWeightComp, hemp]
+      simp [qE, hemp]
   exact (Submodule.projectionOnto_apply_eq_zero_iff hcompl.symm).mp h0
 
 private lemma colWeightComp_ne_zero_of_mem {m : ℕ} {p : MatPoly m} {s : Fin m × Fin m →₀ ℕ}
-    (hs : s ∈ p.support) : colWeightComp (colDegree s) p ≠ 0 := by
+    (hs : s ∈ p.support) : qE            (qB        s) p ≠ 0 := by
   intro h0
   have hc := congrArg (MvPolynomial.coeff s) h0
   rw [MvPolynomial.coeff_zero] at hc
-  dsimp only [colWeightComp] at hc
+  dsimp only [qE] at hc
   rw [MvPolynomial.coeff_sum] at hc
-  have hsing : ∑ x ∈ p.support.filter (fun s' => colDegree s' = colDegree s),
+  have hsing : ∑ x ∈ p.support.filter (fun s' => qB s' = qB s),
       MvPolynomial.coeff s (MvPolynomial.monomial x (p.coeff x)) = p.coeff s := by
-    have hmem : s ∈ p.support.filter (fun s' => colDegree s' = colDegree s) :=
+    have hmem : s ∈ p.support.filter (fun s' => qB s' = qB s) :=
       Finset.mem_filter.mpr ⟨hs, rfl⟩
     rw [Finset.sum_eq_single_of_mem s hmem]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl]
@@ -2144,27 +2144,27 @@ private lemma colWeightComp_ne_zero_of_mem {m : ℕ} {p : MatPoly m} {s : Fin m 
   rw [hsing] at hc
   exact (MvPolynomial.mem_support_iff.mp hs) hc
 
-private lemma colDegree_eq_of_diagonal_weight {m : ℕ} {w : MatPoly m} {γ : Fin m → ℕ}
+private lemma qm {m : ℕ} {w : MatPoly m} {γ : Fin m → ℕ}
     (hwt : ∀ t : Fin m → ℂ, matAct (Matrix.diagonal t) w = (∏ j : Fin m, t j ^ γ j) • w)
-    {s0 : Fin m × Fin m →₀ ℕ} (hs0 : s0 ∈ w.support) : colDegree s0 = γ := by
+    {s0 : Fin m × Fin m →₀ ℕ} (hs0 : s0 ∈ w.support) : qB        s0 = γ := by
   by_contra hne
   let P1 : MvPolynomial (Fin m) ℂ :=
-    ∑ v0 ∈ w.support.image colDegree,
+    ∑ v0 ∈ w.support.image qB,
       MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm v0)
-        (MvPolynomial.coeff s0 (colWeightComp v0 w))
+        (MvPolynomial.coeff s0 (qE v0 w))
   let P2 : MvPolynomial (Fin m) ℂ :=
     MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm γ) (MvPolynomial.coeff s0 w)
   have hPeq : P1 = P2 := by
     suffices P1 - P2 = 0 from sub_eq_zero.mp this
-    apply mvPoly_eq_zero_of_eval_real
+    apply qr
     intro x
     let t : Fin m → ℂ := fun r => (x r : ℂ)
     have h1 := congrArg (MvPolynomial.coeff s0) (hwt t)
     conv_lhs at h1 => rw [← sum_colWeightComp w, map_sum]
     rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul] at h1
     have hP1 : MvPolynomial.eval t P1 =
-        ∑ v0 ∈ w.support.image colDegree,
-          (∏ r : Fin m, t r ^ v0 r) * MvPolynomial.coeff s0 (colWeightComp v0 w) := by
+        ∑ v0 ∈ w.support.image qB,
+          (∏ r : Fin m, t r ^ v0 r) * MvPolynomial.coeff s0 (qE            v0 w) := by
       dsimp only [P1]; rw [map_sum]
       refine Finset.sum_congr rfl fun v0 _ => ?_
       rw [MvPolynomial.eval_monomial, mul_comm]; congr 1
@@ -2174,36 +2174,36 @@ private lemma colDegree_eq_of_diagonal_weight {m : ℕ} {w : MatPoly m} {γ : Fi
       dsimp only [P2]; rw [MvPolynomial.eval_monomial, mul_comm]; congr 1
       rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]; simp
     rw [map_sub, hP1, hP2]
-    have hsum_eq : ∑ v0 ∈ w.support.image colDegree,
-        MvPolynomial.coeff s0 (matAct (Matrix.diagonal t) (colWeightComp v0 w)) =
-        ∑ v0 ∈ w.support.image colDegree,
-          (∏ r : Fin m, t r ^ v0 r) * MvPolynomial.coeff s0 (colWeightComp v0 w) := by
+    have hsum_eq : ∑ v0 ∈ w.support.image qB,
+        MvPolynomial.coeff s0 (matAct (Matrix.diagonal t) (qE v0 w)) =
+        ∑ v0 ∈ w.support.image qB,
+          (∏ r : Fin m, t r ^ v0 r) * MvPolynomial.coeff s0 (qE            v0 w) := by
       refine Finset.sum_congr rfl fun v0 _ => ?_
-      rw [matAct_diagonal_colWeightComp, MvPolynomial.coeff_smul, smul_eq_mul]
+      rw [qi, MvPolynomial.coeff_smul, smul_eq_mul]
     rw [← hsum_eq, h1, sub_self]
-  have hc := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (colDegree s0))) hPeq
+  have hc := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (qB s0))) hPeq
   dsimp only [P1, P2] at hc
   rw [MvPolynomial.coeff_sum] at hc
-  have hLHS : ∑ v0 ∈ w.support.image colDegree,
-      MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (colDegree s0))
+  have hLHS : ∑ v0 ∈ w.support.image qB,
+      MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (qB s0))
         (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm v0)
-          (MvPolynomial.coeff s0 (colWeightComp v0 w))) =
-      MvPolynomial.coeff s0 (colWeightComp (colDegree s0) w) := by
-    rw [Finset.sum_eq_single_of_mem (colDegree s0) (Finset.mem_image.mpr ⟨s0, hs0, rfl⟩)]
+          (MvPolynomial.coeff s0 (qE v0 w))) =
+      MvPolynomial.coeff s0 (qE            (qB        s0) w) := by
+    rw [Finset.sum_eq_single_of_mem (qB s0) (Finset.mem_image.mpr ⟨s0, hs0, rfl⟩)]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl]
     · intro v0 _ hv0
       rw [MvPolynomial.coeff_monomial, if_neg]
       intro hEq; exact hv0 ((Finsupp.equivFunOnFinite.symm).injective hEq)
-  have hRHS : MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (colDegree s0))
+  have hRHS : MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (qB s0))
       (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm γ) (MvPolynomial.coeff s0 w)) = 0 := by
     rw [MvPolynomial.coeff_monomial, if_neg]
     intro hEq; exact hne ((Finsupp.equivFunOnFinite.symm).injective hEq).symm
   rw [hLHS, hRHS] at hc
-  dsimp only [colWeightComp] at hc
+  dsimp only [qE] at hc
   rw [MvPolynomial.coeff_sum] at hc
-  have hsing : ∑ x ∈ w.support.filter (fun s' => colDegree s' = colDegree s0),
+  have hsing : ∑ x ∈ w.support.filter (fun s' => qB s' = qB s0),
       MvPolynomial.coeff s0 (MvPolynomial.monomial x (w.coeff x)) = w.coeff s0 := by
-    have hmem : s0 ∈ w.support.filter (fun s' => colDegree s' = colDegree s0) :=
+    have hmem : s0 ∈ w.support.filter (fun s' => qB s' = qB s0) :=
       Finset.mem_filter.mpr ⟨hs0, rfl⟩
     rw [Finset.sum_eq_single_of_mem s0 hmem]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl]
@@ -2211,9 +2211,9 @@ private lemma colDegree_eq_of_diagonal_weight {m : ℕ} {w : MatPoly m} {γ : Fi
   rw [hsing] at hc
   exact (MvPolynomial.mem_support_iff.mp hs0) hc
 
-private lemma colDegree_single_apply {m : ℕ} (ab : Fin m × Fin m) (n : ℕ) (k : Fin m) :
-    colDegree (Finsupp.single ab n) k = if k = ab.2 then n else 0 := by
-  simp only [colDegree]
+private lemma zT {m : ℕ} (ab : Fin m × Fin m) (n : ℕ) (k : Fin m) :
+    qB        (Finsupp.single ab n) k = if k = ab.2 then n else 0 := by
+  simp only [qB]
   by_cases hkb : k = ab.2
   · subst hkb
     rw [if_pos rfl, Finset.sum_eq_single ab.1]
@@ -2227,15 +2227,15 @@ private lemma colDegree_single_apply {m : ℕ} (ab : Fin m × Fin m) (n : ℕ) (
     rw [Finsupp.single_eq_of_ne]
     intro h; exact hkb (congrArg Prod.snd h)
 
-private lemma colDegree_add_apply {m : ℕ} (x y : Fin m × Fin m →₀ ℕ) (k : Fin m) :
-    colDegree (x + y) k = colDegree x k + colDegree y k := by
-  simp only [colDegree, Finsupp.add_apply, Finset.sum_add_distrib]
+private lemma qf {m : ℕ} (x y : Fin m × Fin m →₀ ℕ) (k : Fin m) :
+    qB        (x + y) k = qB        x k + qB        y k := by
+  simp only [qB, Finsupp.add_apply, Finset.sum_add_distrib]
 
 private lemma elemUpper_X_eq {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ) (ab : Fin m × Fin m) :
-    matAct (elemUpper i j s) (MvPolynomial.X ab) =
+    matAct (qG i j s) (MvPolynomial.X ab) =
       if ab.2 = j then MvPolynomial.X (ab.1, j) + MvPolynomial.C s * MvPolynomial.X (ab.1, i)
       else MvPolynomial.X ab := by
-  simp only [matAct, MvPolynomial.aeval_X, elemUpper, Matrix.add_apply, Matrix.of_apply]
+  simp only [matAct, MvPolynomial.aeval_X, qG, Matrix.add_apply, Matrix.of_apply]
   by_cases hbj : ab.2 = j
   · subst hbj
     have hsub : ∀ k : Fin m, k ∉ ({ab.2, i} : Finset (Fin m)) →
@@ -2257,19 +2257,19 @@ private lemma elemUpper_X_eq {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ) (ab
 
 private lemma elemUpper_monomial_colDegree {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ)
     (f : Fin m × Fin m →₀ ℕ) :
-    ∀ s' ∈ (matAct (elemUpper i j s) (MvPolynomial.monomial f (1 : ℂ))).support,
-      (∀ k : Fin m, k ≠ i → k ≠ j → colDegree s' k = colDegree f k) ∧
-      colDegree f i ≤ colDegree s' i ∧
-      colDegree s' i + colDegree s' j = colDegree f i + colDegree f j := by
+    ∀ s' ∈ (matAct (qG i j s) (MvPolynomial.monomial f (1 : ℂ))).support,
+      (∀ k : Fin m, k ≠ i → k ≠ j → qB s' k = qB f k) ∧
+      qB f i ≤ qB s' i ∧
+      qB        s' i + qB        s' j = qB        f i + qB        f j := by
   induction f using Finsupp.induction with
   | zero =>
     intro s' hs'
-    have h1 : matAct (elemUpper i j s) (MvPolynomial.monomial (0 : Fin m × Fin m →₀ ℕ) (1 : ℂ)) = 1 := by
+    have h1 : matAct (qG        i j s) (MvPolynomial.monomial (0 : Fin m × Fin m →₀ ℕ) (1 : ℂ)) = 1 := by
       rw [MvPolynomial.monomial_zero', map_one, map_one]
     rw [h1, MvPolynomial.support_one] at hs'
     have hs'0 : s' = 0 := Finset.mem_singleton.mp hs'
     subst hs'0
-    simp [colDegree]
+    simp [qB]
   | single_add ab n f hab hn ih =>
     intro s' hs'
     have hsplit : MvPolynomial.monomial (Finsupp.single ab n + f) (1 : ℂ) =
@@ -2279,10 +2279,10 @@ private lemma elemUpper_monomial_colDegree {m : ℕ} {i j : Fin m} (hij : i < j)
     obtain ⟨a', ha', b', hb', hadd⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ hs')
     have ihb := ih b' hb'
     have ha'_prop :
-        (∀ k : Fin m, k ≠ i → k ≠ j → colDegree a' k = colDegree (Finsupp.single ab n) k) ∧
-        colDegree (Finsupp.single ab n) i ≤ colDegree a' i ∧
-        colDegree a' i + colDegree a' j =
-          colDegree (Finsupp.single ab n) i + colDegree (Finsupp.single ab n) j := by
+        (∀ k : Fin m, k ≠ i → k ≠ j → qB a' k = qB (Finsupp.single ab n) k) ∧
+        qB (Finsupp.single ab n) i ≤ qB a' i ∧
+        qB a' i + qB a' j =
+          qB        (Finsupp.single ab n) i + qB        (Finsupp.single ab n) j := by
       rw [elemUpper_X_eq hij s ab] at ha'
       by_cases hbj : ab.2 = j
       · rw [if_pos hbj, add_pow] at ha'
@@ -2306,9 +2306,9 @@ private lemma elemUpper_monomial_colDegree {m : ℕ} {i j : Fin m} (hij : i < j)
           Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset ha'r)
         subst ha'eq
         refine ⟨fun k hki hkj => ?_, ?_, ?_⟩
-        · simp only [colDegree_add_apply, colDegree_single_apply, hbj, hki, hkj, ↓reduceIte, add_zero]
-        · simp [colDegree_add_apply, colDegree_single_apply, hbj, hij.ne]
-        · simp only [colDegree_add_apply, colDegree_single_apply, hbj, hij.ne, hij.ne',
+        · simp only [qf, zT, hbj, hki, hkj, ↓reduceIte, add_zero]
+        · simp [qf, zT, hbj, hij.ne]
+        · simp only [qf, zT, hbj, hij.ne, hij.ne',
             ↓reduceIte, zero_add, add_zero]
           omega
       · rw [if_neg hbj, MvPolynomial.X_pow_eq_monomial] at ha'
@@ -2318,10 +2318,10 @@ private lemma elemUpper_monomial_colDegree {m : ℕ} {i j : Fin m} (hij : i < j)
         exact ⟨fun _ _ _ => rfl, le_rfl, rfl⟩
     rw [← hadd]
     refine ⟨fun k hki hkj => ?_, ?_, ?_⟩
-    · rw [colDegree_add_apply, colDegree_add_apply, ha'_prop.1 k hki hkj, ihb.1 k hki hkj]
-    · rw [colDegree_add_apply, colDegree_add_apply]
+    · rw [qf, qf, ha'_prop.1 k hki hkj, ihb.1 k hki hkj]
+    · rw [qf, qf]
       exact add_le_add ha'_prop.2.1 ihb.2.1
-    · rw [colDegree_add_apply, colDegree_add_apply, colDegree_add_apply, colDegree_add_apply]
+    · rw [qf, qf, qf, qf]
       linarith [ha'_prop.2.2, ihb.2.2]
 
 private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule ℂ (MatPoly m)}
@@ -2331,21 +2331,21 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
     (hmax : ∀ u : Fin m → ℕ, ∀ v ∈ W, v ≠ 0 →
       (∀ t : Fin m → ℂ, matAct (Matrix.diagonal t) v = (∏ j : Fin m, t j ^ u j) • v) →
       toLex u ≤ toLex γ) :
-    ∀ U : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U → matAct U w = w := by
-  have helem : ∀ (i j : Fin m), i < j → ∀ s : ℂ, matAct (elemUpper i j s) w = w := by
+    ∀ U : Matrix (Fin m) (Fin m) ℂ, qI             U → matAct U w = w := by
+  have helem : ∀ (i j : Fin m), i < j → ∀ s : ℂ, matAct (qG        i j s) w = w := by
     intro i j hij s
-    let p : MatPoly m := matAct (elemUpper i j s) w
+    let p : MatPoly m := matAct (qG i j s) w
     have hpW : p ∈ W := hW _ w hwW
     have hp_diag : ∀ t : Fin m → ℂ, (∀ r, t r ≠ 0) →
         matAct (Matrix.diagonal t) p =
-          (∏ r : Fin m, t r ^ γ r) • matAct (elemUpper i j (t i * (t j)⁻¹ * s)) w := by
+          (∏ r : Fin m, t r ^ γ r) • matAct (qG        i j (t i * (t j)⁻¹ * s)) w := by
       intro t ht
       dsimp only [p]
-      rw [← matAct_mul]
-      have hconj : Matrix.diagonal t * elemUpper i j s =
-          elemUpper i j (t i * (t j)⁻¹ * s) * Matrix.diagonal t := by
+      rw [← qS]
+      have hconj : Matrix.diagonal t * qG i j s =
+          qG        i j (t i * (t j)⁻¹ * s) * Matrix.diagonal t := by
         ext a b
-        simp only [elemUpper, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.add_apply,
+        simp only [qG, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.add_apply,
           Matrix.of_apply]
         by_cases hab : a = b
         · subst hab
@@ -2358,24 +2358,24 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
             calc t a * s = t a * s * ((t b)⁻¹ * t b) := by rw [inv_mul_cancel₀ (ht b), mul_one]
               _ = t a * (t b)⁻¹ * s * t b := by ring
           · simp [h1]
-      rw [hconj, matAct_mul, hwt t, map_smul]
-    have hcomp_zero : ∀ u ∈ p.support.image colDegree, u ≠ γ → colWeightComp u p = 0 := by
+      rw [hconj, qS, hwt t, map_smul]
+    have hcomp_zero : ∀ u ∈ p.support.image qB       , u ≠ γ → qE            u p = 0 := by
       intro u hu hu_ne
       by_contra hnz
-      have huW : colWeightComp u p ∈ W :=
-        colWeightComp_mem_of_diagonal_inv W (fun t v hv => hW _ v hv) hpW u
+      have huW : qE u p ∈ W :=
+        zD W (fun t v hv => hW _ v hv) hpW u
       have hu_le : toLex u ≤ toLex γ :=
-        hmax u (colWeightComp u p) huW hnz (fun t => matAct_diagonal_colWeightComp t u p)
+        hmax u (qE u p) huW hnz (fun t => qi t u p)
       obtain ⟨s', hs'_supp, hs'_deg⟩ := Finset.mem_image.mp hu
       have hsupp_p : p.support ⊆ w.support.biUnion
-          (fun s0 => (matAct (elemUpper i j s) (MvPolynomial.monomial s0 (w.coeff s0))).support) := by
+          (fun s0 => (matAct (qG        i j s) (MvPolynomial.monomial s0 (w.coeff s0))).support) := by
         dsimp only [p]
         conv_lhs => rw [w.as_sum, map_sum]
         exact MvPolynomial.support_sum
       obtain ⟨s0, hs0, hs'_in⟩ := Finset.mem_biUnion.mp (hsupp_p hs'_supp)
-      have hs0_deg : colDegree s0 = γ := colDegree_eq_of_diagonal_weight hwt hs0
-      have hmon_smul : matAct (elemUpper i j s) (MvPolynomial.monomial s0 (w.coeff s0)) =
-          w.coeff s0 • matAct (elemUpper i j s) (MvPolynomial.monomial s0 (1 : ℂ)) := by
+      have hs0_deg : qB s0 = γ := qm hwt hs0
+      have hmon_smul : matAct (qG i j s) (MvPolynomial.monomial s0 (w.coeff s0)) =
+          w.coeff s0 • matAct (qG        i j s) (MvPolynomial.monomial s0 (1 : ℂ)) := by
         rw [← map_smul, MvPolynomial.smul_monomial, smul_eq_mul, mul_one]
       rw [hmon_smul] at hs'_in
       obtain ⟨hother, hge_i, hsum_ij⟩ :=
@@ -2398,24 +2398,24 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
         have hkj : k ≠ j := (lt_trans hk hij).ne
         exact (hother k hki hkj).symm
       exact not_lt_of_ge hu_le hlex_gt
-    have hp_eq_comp : p = colWeightComp γ p := by
+    have hp_eq_comp : p = qE            γ p := by
       conv_lhs => rw [← sum_colWeightComp p]
-      by_cases hγ : γ ∈ p.support.image colDegree
+      by_cases hγ : γ ∈ p.support.image qB
       · rw [Finset.sum_eq_single γ]
         · intro u hu hu_ne; exact hcomp_zero u hu hu_ne
         · intro h; exact absurd hγ h
-      · have h0 : ∑ u ∈ p.support.image colDegree, colWeightComp u p = 0 :=
+      · have h0 : ∑ u ∈ p.support.image qB, qE u p = 0 :=
           Finset.sum_eq_zero fun u hu => hcomp_zero u hu (fun heq => hγ (heq ▸ hu))
-        have hemp : p.support.filter (fun s' => colDegree s' = γ) = ∅ := by
+        have hemp : p.support.filter (fun s' => qB        s' = γ) = ∅ := by
           rw [Finset.filter_eq_empty_iff]
           intro s' hs' hdeg
           exact hγ (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-        rw [h0]; simp [colWeightComp, hemp]
+        rw [h0]; simp [qE, hemp]
     apply MvPolynomial.ext
     intro s'
     have hpoly_c : ∃ q : Polynomial ℂ, ∀ c : ℂ,
-        MvPolynomial.coeff s' (matAct (elemUpper i j (c * s)) w) = q.eval c := by
-      obtain ⟨Q, hQ⟩ := matAct_eval_is_poly w (MvPolynomial.lcoeff ℂ s')
+        MvPolynomial.coeff s' (matAct (qG        i j (c * s)) w) = q.eval c := by
+      obtain ⟨Q, hQ⟩ := qY w (MvPolynomial.lcoeff ℂ s')
       let q : Polynomial ℂ :=
         MvPolynomial.aeval
           (fun ab : Fin m × Fin m =>
@@ -2423,8 +2423,8 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
             else if ab.1 = i ∧ ab.2 = j then Polynomial.C s * Polynomial.X
             else 0) Q
       refine ⟨q, fun c => ?_⟩
-      change (MvPolynomial.lcoeff ℂ s') (matAct (elemUpper i j (c * s)) w) = q.eval c
-      rw [hQ (elemUpper i j (c * s))]
+      change (MvPolynomial.lcoeff ℂ s') (matAct (qG i j (c * s)) w) = q.eval c
+      rw [hQ (qG i j (c * s))]
       dsimp only [q, matEval]
       have hev : (MvPolynomial.aeval (fun ab : Fin m × Fin m =>
           if ab.1 = ab.2 then (1 : Polynomial ℂ)
@@ -2442,7 +2442,7 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
       rw [hev]
       congr 1
       ext ab
-      simp only [MvPolynomial.aeval_X, elemUpper, Matrix.add_apply, Matrix.of_apply]
+      simp only [MvPolynomial.aeval_X, qG, Matrix.add_apply, Matrix.of_apply]
       by_cases hab : ab.1 = ab.2
       · rw [if_pos hab, hab, Matrix.one_apply_eq]
         have hnot : ¬ (ab.2 = i ∧ ab.2 = j) := by
@@ -2461,13 +2461,13 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
         by_cases hri : r = i <;> simp [t, hri, hc]
       have h1 := hp_diag t ht
       have h2 : matAct (Matrix.diagonal t) p = (∏ r : Fin m, t r ^ γ r) • p := by
-        rw [hp_eq_comp, matAct_diagonal_colWeightComp]
+        rw [hp_eq_comp, qi]
       have hti : t i * (t j)⁻¹ * s = c * s := by
         simp [t, hij.ne']
       rw [h2, hti] at h1
       have hprod_ne : (∏ r : Fin m, t r ^ γ r) ≠ 0 :=
         Finset.prod_ne_zero_iff.mpr fun r _ => pow_ne_zero _ (ht r)
-      have heq_mat : matAct (elemUpper i j (c * s)) w = p :=
+      have heq_mat : matAct (qG i j (c * s)) w = p :=
         smul_right_injective (MatPoly m) hprod_ne h1.symm
       rw [← hq c, heq_mat]
     have hq_eq : q = Polynomial.C (MvPolynomial.coeff s' p) := by
@@ -2491,14 +2491,14 @@ private lemma colWeightComp_elemUpper_eq_self_of_max {m : ℕ} {W : Submodule �
       exact hinf hfin
     have h0 := hq 0
     rw [hq_eq, Polynomial.eval_C, zero_mul] at h0
-    have he0 : elemUpper i j 0 = 1 := by
+    have he0 : qG        i j 0 = 1 := by
       ext a b
-      simp only [elemUpper, Matrix.add_apply, Matrix.of_apply]
+      simp only [qG, Matrix.add_apply, Matrix.of_apply]
       split_ifs <;> simp
-    rw [he0, matAct_one] at h0
+    rw [he0, zS] at h0
     exact h0.symm
-  exact unitUpper_induction (fun U => matAct U w = w) (matAct_one w)
-    (fun i j hij s U _ hU => by rw [matAct_mul, hU, helem i j hij s])
+  exact zt (fun U => matAct U w = w) (zS w)
+    (fun i j hij s U _ hU => by rw [qS, hU, helem i j hij s])
 
 /-! #### Unitary-Invariant Sesquilinear Forms, Orthogonal Complements, and Real Orthonormal Basis -/
 
@@ -2512,8 +2512,8 @@ private lemma exists_unitary_compl {m : ℕ}
     ∃ T : Submodule ℂ W,
       (∀ U : Unitary m, ∀ v ∈ T, (⟨matAct U.val v.1, hW U v.1 v.2⟩ : W) ∈ T) ∧
       IsCompl S T := by
-  have : CompactSpace (Unitary m) := compactSpace_unitary m
-  have : SecondCountableTopology (Unitary m) := secondCountable_unitary m
+  have : CompactSpace (Unitary m) := qs m
+  have : SecondCountableTopology (Unitary m) := qt m
   let b := Module.finBasis ℂ W
   let act (U : Unitary m) (v : W) : W := ⟨matAct U.val v.1, hW U v.1 v.2⟩
   have hact_cont : ∀ (v : W) (i : Fin (Module.finrank ℂ W)),
@@ -2522,7 +2522,7 @@ private lemma exists_unitary_compl {m : ℕ}
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl W
     let projW : MatPoly m →ₗ[ℂ] W := W.projectionOnto W' hcompl
     let φ : MatPoly m →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((b.repr.toLinearMap).comp projW)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly v.1 φ
+    obtain ⟨q, hq⟩ := qY v.1 φ
     have heq : (fun U : Unitary m => b.repr (act U v) i) =
         (fun U : Unitary m => matEval U.val q) := by
       ext U
@@ -2531,7 +2531,7 @@ private lemma exists_unitary_compl {m : ℕ}
         Submodule.projectionOnto_apply_left hcompl (act U v)
       simp [φ, hp]
     rw [heq]
-    exact (poly_func_continuous q).comp continuous_subtype_val
+    exact (qy q).comp continuous_subtype_val
   let B0 (u v : W) : ℂ := ∑ i, star (b.repr u i) * b.repr v i
   let B (u v : W) : ℂ := ∫ U, B0 (act U u) (act U v) ∂μ
   have hB0_cont : ∀ u v : W, Continuous (fun U : Unitary m => B0 (act U u) (act U v)) := by
@@ -2547,8 +2547,8 @@ private lemma exists_unitary_compl {m : ℕ}
       have hact_add : act U (v₁ + v₂) = act U v₁ + act U v₂ := by apply Subtype.ext; exact map_add _ _ _
       rw [hact_add]
       simp only [B0, map_add, Finsupp.add_apply, mul_add, Finset.sum_add_distrib]
-    rw [hfun, integral_add (continuous_integrable (hB0_cont u v₁))
-      (continuous_integrable (hB0_cont u v₂))]
+    rw [hfun, integral_add (qC (hB0_cont u v₁))
+      (qC (hB0_cont u v₂))]
   have hB_smul_right : ∀ (u v : W) (c : ℂ), B u (c • v) = c * B u v := by
     intro u v c
     dsimp only [B]
@@ -2566,17 +2566,17 @@ private lemma exists_unitary_compl {m : ℕ}
     have hfun : (fun U => B0 (act U (act g u)) (act U (act g v))) =
         (fun U => B0 (act (U * g) u) (act (U * g) v)) := by
       ext U
-      have hu : act U (act g u) = act (U * g) u := by apply Subtype.ext; exact (matAct_mul U.val g.val u.1).symm
-      have hv : act U (act g v) = act (U * g) v := by apply Subtype.ext; exact (matAct_mul U.val g.val v.1).symm
+      have hu : act U (act g u) = act (U * g) u := by apply Subtype.ext; exact (qS U.val g.val u.1).symm
+      have hv : act U (act g v) = act (U * g) v := by apply Subtype.ext; exact (qS U.val g.val v.1).symm
       rw [hu, hv]
     rw [hfun]
-    exact compact_haar_integral_mul_right μ (fun U => B0 (act U u) (act U v)) (hB0_cont u v) g
+    exact zX μ (fun U => B0 (act U u) (act U v)) (hB0_cont u v) g
   have hB_pos : ∀ u : W, u ≠ 0 → 0 < (B u u).re := by
     intro u hu
     dsimp only [B]
     have hre : (∫ U, B0 (act U u) (act U u) ∂μ).re =
         ∫ U, (B0 (act U u) (act U u)).re ∂μ :=
-      (Complex.reCLM.integral_comp_comm (continuous_integrable (hB0_cont u u))).symm
+      (Complex.reCLM.integral_comp_comm (qC (hB0_cont u u))).symm
     rw [hre]
     have hpoint : ∀ U : Unitary m, 0 < (B0 (act U u) (act U u)).re := by
       intro U
@@ -2586,9 +2586,9 @@ private lemma exists_unitary_compl {m : ℕ}
         have h1 : act U⁻¹ (act U u) = u := by
           apply Subtype.ext
           change matAct U⁻¹.val (matAct U.val u.1) = u.1
-          rw [← matAct_mul]
+          rw [← qS]
           have hmul : U⁻¹.val * U.val = 1 := by simp
-          rw [hmul, matAct_one]
+          rw [hmul, zS]
         rw [h0] at h1
         have hact0 : act U⁻¹ 0 = 0 := by apply Subtype.ext; exact map_zero _
         rw [hact0] at h1
@@ -2614,7 +2614,7 @@ private lemma exists_unitary_compl {m : ℕ}
     obtain ⟨c, hc_pos, hcle⟩ := hmin_pos
     have hint_le : ∫ _ : Unitary m, c ∂μ ≤ ∫ U, (B0 (act U u) (act U u)).re ∂μ :=
       integral_mono (integrable_const c)
-        (continuous_integrable (Complex.continuous_re.comp (hB0_cont u u))) hcle
+        (qC (Complex.continuous_re.comp (hB0_cont u u))) hcle
     have hint_c : ∫ _ : Unitary m, c ∂μ = c := by simp
     linarith
   have hB_add_left : ∀ u₁ u₂ v : W, B (u₁ + u₂) v = B u₁ v + B u₂ v := by
@@ -2626,8 +2626,8 @@ private lemma exists_unitary_compl {m : ℕ}
       have hadd : act U (u₁ + u₂) = act U u₁ + act U u₂ := by apply Subtype.ext; exact map_add _ _ _
       rw [hadd]
       simp only [B0, map_add, Finsupp.add_apply, star_add, add_mul, Finset.sum_add_distrib]
-    rw [hfun, integral_add (continuous_integrable (hB0_cont u₁ v))
-      (continuous_integrable (hB0_cont u₂ v))]
+    rw [hfun, integral_add (qC (hB0_cont u₁ v))
+      (qC (hB0_cont u₂ v))]
   have hB_smul_left : ∀ (u v : W) (c : ℂ), B (c • u) v = star c * B u v := by
     intro u v c
     dsimp only [B]
@@ -2684,9 +2684,9 @@ private lemma exists_unitary_compl {m : ℕ}
     have hact_cancel : act U (act U⁻¹ s.1) = s.1 := by
       apply Subtype.ext
       change matAct U.val (matAct U⁻¹.val s.1.1) = s.1.1
-      rw [← matAct_mul]
+      rw [← qS]
       have hmul : U.val * U⁻¹.val = 1 := by simp
-      rw [hmul, matAct_one]
+      rw [hmul, zS]
     calc B s.1 (act U v) = B (act U (act U⁻¹ s.1)) (act U v) := by rw [hact_cancel]
       _ = B (act U⁻¹ s.1) v := hB_inv U (act U⁻¹ s.1) v
       _ = 0 := hv ⟨act U⁻¹ s.1, hs_inv⟩
@@ -2713,31 +2713,31 @@ private lemma exists_unitary_compl {m : ℕ}
     omega
   exact ⟨T, hT_inv, ⟨hdisj, hcodisj⟩⟩
 
-private def compactHaarProb (m : ℕ) [MeasurableSpace (Unitary m)] [BorelSpace (Unitary m)] :
+private def zg (m : ℕ) [MeasurableSpace (Unitary m)] [BorelSpace (Unitary m)] :
     Measure (Unitary m) :=
-  letI : CompactSpace (Unitary m) := compactSpace_unitary m
+  letI : CompactSpace (Unitary m) := qs m
   Measure.haarMeasure
     ({ carrier := Set.univ
        isCompact' := isCompact_univ
        interior_nonempty' := by simp } : TopologicalSpace.PositiveCompacts (Unitary m))
 
-private lemma compactHaarProb_isMulLeftInvariant (m : ℕ)
+private lemma zN (m : ℕ)
     [MeasurableSpace (Unitary m)] [BorelSpace (Unitary m)] :
-    (compactHaarProb m).IsMulLeftInvariant := by
-  have : CompactSpace (Unitary m) := compactSpace_unitary m
-  have : SecondCountableTopology (Unitary m) := secondCountable_unitary m
-  dsimp only [compactHaarProb]
+    (zg              m).IsMulLeftInvariant := by
+  have : CompactSpace (Unitary m) := qs m
+  have : SecondCountableTopology (Unitary m) := qt m
+  dsimp only [zg]
   exact Measure.isMulLeftInvariant_haarMeasure _
 
 private lemma compactHaarProb_isProb (m : ℕ)
     [MeasurableSpace (Unitary m)] [BorelSpace (Unitary m)] :
-    IsProbabilityMeasure (compactHaarProb m) := by
-  have : CompactSpace (Unitary m) := compactSpace_unitary m
+    IsProbabilityMeasure (zg              m) := by
+  have : CompactSpace (Unitary m) := qs m
   refine ⟨?_⟩
-  dsimp only [compactHaarProb]
+  dsimp only [zg]
   exact Measure.haarMeasure_self
 
-private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
+private lemma V_mul_mem {m : ℕ} (a b : qD m) {f g : MatPoly m}
     (hf : f ∈ V a) (hg : g ∈ V b) : f * g ∈ V (partAdd a b) := by
   let W : Submodule ℂ (MatPoly m) :=
     Submodule.span ℂ {h : MatPoly m | ∃ f' ∈ V a, ∃ g' ∈ V b, h = f' * g'}
@@ -2747,14 +2747,14 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
     rintro _ ⟨f', hf', g', hg', rfl⟩
     rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
     have h1 : f'.totalDegree ≤ (hwPoly a).totalDegree :=
-      (MvPolynomial.mem_restrictTotalDegree _ _ _).mp (V_le_restrictTotalDegree a hf')
+      (MvPolynomial.mem_restrictTotalDegree _ _ _).mp (zc a hf')
     have h2 : g'.totalDegree ≤ (hwPoly b).totalDegree :=
-      (MvPolynomial.mem_restrictTotalDegree _ _ _).mp (V_le_restrictTotalDegree b hg')
+      (MvPolynomial.mem_restrictTotalDegree _ _ _).mp (zc b hg')
     exact le_trans (MvPolynomial.totalDegree_mul f' g') (add_le_add h1 h2)
   have : FiniteDimensional ℂ
       (MvPolynomial.restrictTotalDegree (Fin m × Fin m) ℂ
         ((hwPoly a).totalDegree + (hwPoly b).totalDegree)) :=
-    finiteDimensional_restrictTotalDegree (Fin m × Fin m) _
+    ze (Fin m × Fin m) _
   have : FiniteDimensional ℂ W :=
     Module.Finite.of_injective (Submodule.inclusion hW_deg) (Submodule.inclusion_injective _)
   have hW_act : ∀ M : Matrix (Fin m) (Fin m) ℂ, ∀ v ∈ W, matAct M v ∈ W := by
@@ -2762,18 +2762,18 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hv
     · rintro _ ⟨f', hf', g', hg', rfl⟩
       rw [map_mul]
-      exact Submodule.subset_span ⟨matAct M f', matAct_mem_V a M hf',
-        matAct M g', matAct_mem_V b M hg', rfl⟩
+      exact Submodule.subset_span ⟨matAct M f', zb a M hf',
+        matAct M g', zb b M hg', rfl⟩
     · simp [map_zero]
     · intro x y _ _ hx hy; rw [map_add]; exact Submodule.add_mem _ hx hy
     · intro c x _ hx; rw [map_smul]; exact Submodule.smul_mem _ c hx
-  have hW_leftL : ∀ v ∈ W, ∀ L X : Matrix (Fin m) (Fin m) ℂ, IsUnitLowerTri L →
+  have hW_leftL : ∀ v ∈ W, ∀ L X : Matrix (Fin m) (Fin m) ℂ, qO L →
       matEval (L * X) v = matEval X v := by
     intro v hv
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hv
     · rintro _ ⟨f', hf', g', hg', rfl⟩ L X hL
-      rw [map_mul, map_mul, V_left_unitLower_inv a hf' L X hL,
-        V_left_unitLower_inv b hg' L X hL]
+      rw [map_mul, map_mul, zH a hf' L X hL,
+        zH b hg' L X hL]
     · intros; simp
     · intro x y _ _ hx hy L X hL; simp [map_add, hx L X hL, hy L X hL]
     · intro c x _ hx L X hL; simp [map_smul, hx L X hL]
@@ -2783,8 +2783,8 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
     intro v hv
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hv
     · rintro _ ⟨f', hf', g', hg', rfl⟩ t X
-      rw [map_mul, map_mul, V_left_diagonal_weight a hf' t X,
-        V_left_diagonal_weight b hg' t X]
+      rw [map_mul, map_mul, qn a hf' t X,
+        qn b hg' t X]
       have hprod : (∏ i : Fin m, t i ^ a.1 i) * (∏ i : Fin m, t i ^ b.1 i) =
           ∏ i : Fin m, t i ^ (partAdd a b).1 i := by
         rw [← Finset.prod_mul_distrib]
@@ -2800,16 +2800,16 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
     rintro _ ⟨M, rfl⟩
     change matAct M (hwPoly (partAdd a b)) ∈ W
     rw [hwPoly_add, map_mul]
-    exact Submodule.subset_span ⟨matAct M (hwPoly a), matAct_mem_V a M (hwPoly_mem_V a),
-      matAct M (hwPoly b), matAct_mem_V b M (hwPoly_mem_V b), rfl⟩
+    exact Submodule.subset_span ⟨matAct M (hwPoly a), zb a M (zC a),
+      matAct M (hwPoly b), zb b M (zC b), rfl⟩
   let S : Submodule ℂ W := (V (partAdd a b)).comap W.subtype
   have hS_inv : ∀ U : Unitary m, ∀ v ∈ S, (⟨matAct U.val v.1, hW_act U.val v.1 v.2⟩ : W) ∈ S := by
     intro U v hv
-    exact matAct_mem_V (partAdd a b) U.val hv
+    exact zb (partAdd a b) U.val hv
   let _ : MeasurableSpace (Unitary m) := borel (Unitary m)
   have : BorelSpace (Unitary m) := ⟨rfl⟩
-  let μ := compactHaarProb m
-  have : μ.IsMulLeftInvariant := compactHaarProb_isMulLeftInvariant m
+  let μ := zg m
+  have : μ.IsMulLeftInvariant := zN m
   have : IsProbabilityMeasure μ := compactHaarProb_isProb m
   obtain ⟨T, hT_inv, hcompl⟩ :=
     exists_unitary_compl μ (fun U v hv => hW_act U.val v hv) S hS_inv
@@ -2841,14 +2841,14 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
       have hv0_poly_ne : v0.1 ≠ 0 := fun h0 => hv0_ne (Subtype.ext h0)
       have hv0_mem : v0.1 ∈ Tpoly := ⟨v0, hv0T, rfl⟩
       obtain ⟨s, hs⟩ := MvPolynomial.support_nonempty.mpr hv0_poly_ne
-      let u := colDegree s
+      let u := qB s
       have hu_all : u ∈ allWts := by
         have hsd : s.sum (fun _ k => k) ≤ D :=
           le_trans (MvPolynomial.le_totalDegree hs)
             ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp (hW_deg (hTpoly_le hv0_mem)))
         refine Finset.mem_image.mpr ⟨fun j => ⟨u j, ?_⟩, Finset.mem_univ _, rfl⟩
         have huj : u j ≤ s.sum (fun _ k => k) := by
-          dsimp only [u, colDegree]
+          dsimp only [u, qB]
           have hsub : Finset.image (fun i : Fin m => (i, j)) Finset.univ ⊆ Finset.univ :=
             Finset.subset_univ _
           calc ∑ i : Fin m, s (i, j)
@@ -2859,10 +2859,10 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
             _ = s.sum (fun _ k => k) := by
                   rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]
         omega
-      refine ⟨u, Finset.mem_filter.mpr ⟨hu_all, colWeightComp u v0.1, ?_, ?_, ?_⟩⟩
-      · exact colWeightComp_mem_of_diagonal_inv Tpoly (fun t v hv => hTpoly_all _ v hv) hv0_mem u
+      refine ⟨u, Finset.mem_filter.mpr ⟨hu_all, qE u v0.1, ?_, ?_, ?_⟩⟩
+      · exact zD Tpoly (fun t v hv => hTpoly_all _ v hv) hv0_mem u
       · exact colWeightComp_ne_zero_of_mem hs
-      · intro t; exact matAct_diagonal_colWeightComp t u v0.1
+      · intro t; exact qi t u v0.1
     let lexWts : Finset (Lex (Fin m → ℕ)) := activeWts.image toLex
     have hlex_ne : lexWts.Nonempty := hactive_ne.image toLex
     let γLex : Lex (Fin m → ℕ) := lexWts.max' hlex_ne
@@ -2874,14 +2874,14 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
       intro u v hvT hv_ne hv_wt
       have hu_all : u ∈ allWts := by
         obtain ⟨s, hs⟩ := MvPolynomial.support_nonempty.mpr hv_ne
-        have hdeg_s : colDegree s = u := colDegree_eq_of_diagonal_weight hv_wt hs
+        have hdeg_s : qB s = u := qm hv_wt hs
         rw [← hdeg_s]
         have hsd : s.sum (fun _ k => k) ≤ D :=
           le_trans (MvPolynomial.le_totalDegree hs)
             ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp (hW_deg (hTpoly_le hvT)))
-        refine Finset.mem_image.mpr ⟨fun j => ⟨colDegree s j, ?_⟩, Finset.mem_univ _, rfl⟩
-        have huj : colDegree s j ≤ s.sum (fun _ k => k) := by
-          dsimp only [colDegree]
+        refine Finset.mem_image.mpr ⟨fun j => ⟨qB s j, ?_⟩, Finset.mem_univ _, rfl⟩
+        have huj : qB        s j ≤ s.sum (fun _ k => k) := by
+          dsimp only [qB]
           have hsub : Finset.image (fun i : Fin m => (i, j)) Finset.univ ⊆ Finset.univ :=
             Finset.subset_univ _
           calc ∑ i : Fin m, s (i, j)
@@ -2894,17 +2894,17 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
       have hu_act : u ∈ activeWts := Finset.mem_filter.mpr ⟨hu_all, v, hvT, hv_ne, hv_wt⟩
       rw [hγ_eq]
       exact Finset.le_max' lexWts (toLex u) (Finset.mem_image.mpr ⟨u, hu_act, rfl⟩)
-    have hw_U : ∀ X U : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U →
+    have hw_U : ∀ X U : Matrix (Fin m) (Fin m) ℂ, qI U →
         matEval (X * U) w = matEval X w := by
       intro X U hU
-      rw [← matEval_matAct, colWeightComp_elemUpper_eq_self_of_max hTpoly_all hwT hw_wt hmax U hU]
+      rw [← qK, colWeightComp_elemUpper_eq_self_of_max hTpoly_all hwT hw_wt hmax U hU]
     have hw_eq := ldu_uniqueness (partAdd a b) w
       (fun L X hL => hW_leftL w (hTpoly_le hwT) L X hL)
       (fun t X => hW_leftD w (hTpoly_le hwT) t X)
       hw_U
     have hw_in_V : w ∈ V (partAdd a b) := by
       rw [hw_eq, ← MvPolynomial.smul_eq_C_mul]
-      exact Submodule.smul_mem _ _ (hwPoly_mem_V (partAdd a b))
+      exact Submodule.smul_mem _ _ (zC (partAdd a b))
     obtain ⟨wW, hwWT, rfl⟩ := hwT
     have hwW_in_S : wW ∈ S := hw_in_V
     have hwW_zero : wW = 0 := Submodule.disjoint_def.mp hcompl.1 wW hwW_in_S hwWT
@@ -2919,45 +2919,45 @@ private lemma V_mul_mem {m : ℕ} (a b : Partition m) {f g : MatPoly m}
 
 /-! #### Real Structure and Identity A: Integral of `chi_mu(U * conj U)` -/
 
-private def polyConj {m : ℕ} (p : MatPoly m) : MatPoly m :=
+private def qM {m : ℕ} (p : MatPoly m) : MatPoly m :=
   MvPolynomial.map (starRingEnd ℂ) p
 
-private lemma polyConj_invol {m : ℕ} (p : MatPoly m) : polyConj (polyConj p) = p := by
-  dsimp only [polyConj]
+private lemma polyConj_invol {m : ℕ} (p : MatPoly m) : qM       (qM       p) = p := by
+  dsimp only [qM]
   rw [MvPolynomial.map_map]
   have hcomp : (starRingEnd ℂ).comp (starRingEnd ℂ) = RingHom.id ℂ := by
     ext z; simp
   rw [hcomp, MvPolynomial.map_id]
 
 private lemma polyConj_matAct {m : ℕ} (g : Matrix (Fin m) (Fin m) ℂ) (p : MatPoly m) :
-    polyConj (matAct g p) = matAct (g.map (star : ℂ → ℂ)) (polyConj p) := by
+    qM       (matAct g p) = matAct (g.map (star : ℂ → ℂ)) (qM       p) := by
   induction p using MvPolynomial.induction_on with
   | C a =>
-    simp [polyConj, matAct]
+    simp [qM, matAct]
   | add p₁ p₂ h₁ h₂ =>
-    have hadd1 : polyConj (matAct g (p₁ + p₂)) = polyConj (matAct g p₁) + polyConj (matAct g p₂) := by
-      simp [polyConj, map_add]
-    have hadd2 : matAct (g.map (star : ℂ → ℂ)) (polyConj (p₁ + p₂)) =
-        matAct (g.map (star : ℂ → ℂ)) (polyConj p₁) + matAct (g.map (star : ℂ → ℂ)) (polyConj p₂) := by
-      simp [polyConj, map_add]
+    have hadd1 : qM       (matAct g (p₁ + p₂)) = qM       (matAct g p₁) + qM       (matAct g p₂) := by
+      simp [qM, map_add]
+    have hadd2 : matAct (g.map (star : ℂ → ℂ)) (qM (p₁ + p₂)) =
+        matAct (g.map (star : ℂ → ℂ)) (qM       p₁) + matAct (g.map (star : ℂ → ℂ)) (qM       p₂) := by
+      simp [qM, map_add]
     rw [hadd1, hadd2, h₁, h₂]
   | mul_X p ij hp =>
-    have hmul1 : polyConj (matAct g (p * MvPolynomial.X ij)) =
-        polyConj (matAct g p) * polyConj (matAct g (MvPolynomial.X ij)) := by
-      simp [polyConj, map_mul]
-    have hmul2 : matAct (g.map (star : ℂ → ℂ)) (polyConj (p * MvPolynomial.X ij)) =
-        matAct (g.map (star : ℂ → ℂ)) (polyConj p) *
-          matAct (g.map (star : ℂ → ℂ)) (polyConj (MvPolynomial.X ij)) := by
-      simp [polyConj, map_mul]
+    have hmul1 : qM (matAct g (p * MvPolynomial.X ij)) =
+        qM       (matAct g p) * qM       (matAct g (MvPolynomial.X ij)) := by
+      simp [qM, map_mul]
+    have hmul2 : matAct (g.map (star : ℂ → ℂ)) (qM (p * MvPolynomial.X ij)) =
+        matAct (g.map (star : ℂ → ℂ)) (qM p) *
+          matAct (g.map (star : ℂ → ℂ)) (qM       (MvPolynomial.X ij)) := by
+      simp [qM, map_mul]
     rw [hmul1, hmul2, hp]
     congr 1
-    simp only [polyConj, matAct, MvPolynomial.aeval_X, MvPolynomial.map_X, map_sum, map_mul,
+    simp only [qM, matAct, MvPolynomial.aeval_X, MvPolynomial.map_X, map_sum, map_mul,
       MvPolynomial.map_C, Matrix.map_apply]
     rfl
 
-private lemma polyConj_hwPoly {m : ℕ} (lam : Partition m) :
-    polyConj (hwPoly lam) = hwPoly lam := by
-  dsimp only [polyConj, hwPoly, leadingMinorPoly, leadingMinor]
+private lemma polyConj_hwPoly {m : ℕ} (lam : qD m) :
+    qM       (hwPoly lam) = hwPoly lam := by
+  dsimp only [qM, hwPoly, qH, qJ]
   rw [map_prod]
   refine Finset.prod_congr rfl fun k _ => ?_
   rw [map_pow]
@@ -2971,66 +2971,66 @@ private lemma polyConj_hwPoly {m : ℕ} (lam : Partition m) :
     simp [RingHom.mapMatrix_apply, Matrix.map_apply, XMat]
   rw [RingHom.map_det, hmap]
 
-private lemma polyConj_mem_V {m : ℕ} (lam : Partition m) {p : MatPoly m} (hp : p ∈ V lam) :
-    polyConj p ∈ V lam := by
+private lemma polyConj_mem_V {m : ℕ} (lam : qD m) {p : MatPoly m} (hp : p ∈ V lam) :
+    qM       p ∈ V lam := by
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hp
   · rintro _ ⟨g, rfl⟩
     rw [polyConj_matAct, polyConj_hwPoly]
     exact Submodule.subset_span ⟨g.map star, rfl⟩
-  · simp [polyConj]
-  · intro x y _ _ hx hy; rw [polyConj, map_add]; exact Submodule.add_mem _ hx hy
+  · simp [qM]
+  · intro x y _ _ hx hy; rw [qM, map_add]; exact Submodule.add_mem _ hx hy
   · intro c x _ hx
-    have hsm : polyConj (c • x) = star c • polyConj x := by
-      dsimp only [polyConj]
+    have hsm : qM       (c • x) = star c • qM       x := by
+      dsimp only [qM]
       rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← MvPolynomial.smul_eq_C_mul]
       rfl
     rw [hsm]
     exact Submodule.smul_mem _ _ hx
 
-private def vConj {m : ℕ} (lam : Partition m) (v : V lam) : V lam :=
-  ⟨polyConj v.1, polyConj_mem_V lam v.2⟩
+private def vConj {m : ℕ} (lam : qD m) (v : V lam) : V lam :=
+  ⟨qM v.1, polyConj_mem_V lam v.2⟩
 
-private def VrealSub {m : ℕ} (lam : Partition m) : Submodule ℝ (V lam) where
+private def zG {m : ℕ} (lam : qD m) : Submodule ℝ (V lam) where
   carrier := {v : V lam | vConj lam v = v}
   add_mem' {u v} hu hv := by
     apply Subtype.ext
-    change polyConj (u.1 + v.1) = u.1 + v.1
-    rw [polyConj, map_add]
+    change qM (u.1 + v.1) = u.1 + v.1
+    rw [qM, map_add]
     exact congrArg₂ (· + ·) (congrArg Subtype.val hu) (congrArg Subtype.val hv)
-  zero_mem' := by apply Subtype.ext; simp [vConj, polyConj]
+  zero_mem' := by apply Subtype.ext; simp [vConj, qM]
   smul_mem' r {v} hv := by
     apply Subtype.ext
-    change polyConj ((r : ℂ) • v.1) = (r : ℂ) • v.1
-    have hv' : polyConj v.1 = v.1 := congrArg Subtype.val hv
-    rw [polyConj, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, Complex.conj_ofReal,
-      ← polyConj, hv', ← MvPolynomial.smul_eq_C_mul]
+    change qM ((r : ℂ) • v.1) = (r : ℂ) • v.1
+    have hv' : qM v.1 = v.1 := congrArg Subtype.val hv
+    rw [qM, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, Complex.conj_ofReal,
+      ← qM, hv', ← MvPolynomial.smul_eq_C_mul]
 
-private lemma vReal_re_mem {m : ℕ} (lam : Partition m) (v : V lam) :
-    ((1 / 2 : ℂ) • (v + vConj lam v)) ∈ VrealSub lam := by
+private lemma vReal_re_mem {m : ℕ} (lam : qD m) (v : V lam) :
+    ((1 / 2 : ℂ) • (v + vConj lam v)) ∈ zG       lam := by
   apply Subtype.ext
-  change polyConj ((1 / 2 : ℂ) • (v.1 + polyConj v.1)) = (1 / 2 : ℂ) • (v.1 + polyConj v.1)
-  rw [polyConj, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, map_add]
+  change qM ((1 / 2 : ℂ) • (v.1 + qM v.1)) = (1 / 2 : ℂ) • (v.1 + qM v.1)
+  rw [qM, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, map_add]
   have hhalf : (starRingEnd ℂ) (1 / 2 : ℂ) = 1 / 2 := by
     rw [map_div₀, map_one, map_ofNat]
-  rw [hhalf, ← polyConj, ← polyConj, polyConj_invol, add_comm, ← MvPolynomial.smul_eq_C_mul]
+  rw [hhalf, ← qM, ← qM, polyConj_invol, add_comm, ← MvPolynomial.smul_eq_C_mul]
 
-private lemma vReal_im_mem {m : ℕ} (lam : Partition m) (v : V lam) :
-    (((-Complex.I) / 2 : ℂ) • (v - vConj lam v)) ∈ VrealSub lam := by
+private lemma vReal_im_mem {m : ℕ} (lam : qD m) (v : V lam) :
+    (((-Complex.I) / 2 : ℂ) • (v - vConj lam v)) ∈ zG       lam := by
   apply Subtype.ext
-  change polyConj (((-Complex.I) / 2 : ℂ) • (v.1 - polyConj v.1)) =
-    ((-Complex.I) / 2 : ℂ) • (v.1 - polyConj v.1)
-  rw [polyConj, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, map_sub]
+  change qM (((-Complex.I) / 2 : ℂ) • (v.1 - qM v.1)) =
+    ((-Complex.I) / 2 : ℂ) • (v.1 - qM v.1)
+  rw [qM, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, map_sub]
   have hcoeff : (starRingEnd ℂ) ((-Complex.I) / 2 : ℂ) = Complex.I / 2 := by
     rw [map_div₀, map_neg, Complex.conj_I, map_ofNat]; ring
-  rw [hcoeff, ← polyConj, ← polyConj, polyConj_invol]
-  have hneg : MvPolynomial.C (Complex.I / 2) * (polyConj v.1 - v.1) =
-      MvPolynomial.C ((-Complex.I) / 2) * (v.1 - polyConj v.1) := by
+  rw [hcoeff, ← qM, ← qM, polyConj_invol]
+  have hneg : MvPolynomial.C (Complex.I / 2) * (qM v.1 - v.1) =
+      MvPolynomial.C ((-Complex.I) / 2) * (v.1 - qM       v.1) := by
     have : (MvPolynomial.C (Complex.I / 2) : MatPoly m) = -MvPolynomial.C ((-Complex.I) / 2) := by
       rw [← map_neg]; congr 1; ring
     rw [this]; ring
   rw [hneg, ← MvPolynomial.smul_eq_C_mul]
 
-private lemma vReal_split {m : ℕ} (lam : Partition m) (v : V lam) :
+private lemma vReal_split {m : ℕ} (lam : qD m) (v : V lam) :
     v = ((1 / 2 : ℂ) • (v + vConj lam v)) +
       Complex.I • (((-Complex.I) / 2 : ℂ) • (v - vConj lam v)) := by
   rw [smul_smul]
@@ -3046,21 +3046,21 @@ private lemma vReal_split {m : ℕ} (lam : Partition m) (v : V lam) :
     _ = (1 / 2 : ℂ) • v + (1 / 2 : ℂ) • vConj lam v +
         ((1 / 2 : ℂ) • v - (1 / 2 : ℂ) • vConj lam v) := by abel
 
-private lemma vReal_linInd_to_complex {m k : ℕ} (lam : Partition m) {f : Fin k → V lam}
+private lemma vReal_linInd_to_complex {m k : ℕ} (lam : qD m) {f : Fin k → V lam}
     (hfJ : ∀ i, vConj lam (f i) = f i) (hf : LinearIndependent ℝ f) :
     LinearIndependent ℂ f := by
   rw [Fintype.linearIndependent_iff] at hf ⊢
   intro g hg i
   have hJhg : vConj lam (∑ r, g r • f r) = 0 := by
-    rw [hg]; apply Subtype.ext; simp [vConj, polyConj]
+    rw [hg]; apply Subtype.ext; simp [vConj, qM]
   have hJsum : vConj lam (∑ r, g r • f r) = ∑ r, star (g r) • f r := by
     apply Subtype.ext
-    change polyConj (∑ r, g r • f r : V lam).1 = (∑ r, star (g r) • f r : V lam).1
-    rw [AddSubmonoidClass.coe_finsetSum, AddSubmonoidClass.coe_finsetSum, polyConj, map_sum]
+    change qM (∑ r, g r • f r : V lam).1 = (∑ r, star (g r) • f r : V lam).1
+    rw [AddSubmonoidClass.coe_finsetSum, AddSubmonoidClass.coe_finsetSum, qM, map_sum]
     refine Finset.sum_congr rfl fun r _ => ?_
     change (MvPolynomial.map (starRingEnd ℂ)) (g r • (f r).1) = star (g r) • (f r).1
-    rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← polyConj]
-    have hfr : polyConj (f r).1 = (f r).1 := congrArg Subtype.val (hfJ r)
+    rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← qM]
+    have hfr : qM (f r).1 = (f r).1 := congrArg Subtype.val (hfJ r)
     rw [hfr, ← MvPolynomial.smul_eq_C_mul]; rfl
   rw [hJsum] at hJhg
   have hre_sum : ∑ r, (g r).re • f r = 0 := by
@@ -3090,8 +3090,8 @@ private lemma vReal_linInd_to_complex {m k : ℕ} (lam : Partition m) {f : Fin k
     linear_combination ((g r).im : ℂ) * Complex.I_sq
   exact Complex.ext (hf (fun r => (g r).re) hre_sum i) (hf (fun r => (g r).im) him_sum i)
 
-private def vReal_basis_to_complex {m k : ℕ} (lam : Partition m)
-    (bR : Module.Basis (Fin k) ℝ (VrealSub lam)) : Module.Basis (Fin k) ℂ (V lam) :=
+private def zI {m k : ℕ} (lam : qD m)
+    (bR : Module.Basis (Fin k) ℝ (zG lam)) : Module.Basis (Fin k) ℂ (V lam) :=
   Module.Basis.mk
     (vReal_linInd_to_complex lam (fun i => (bR i).2) (by
       rw [Fintype.linearIndependent_iff]
@@ -3109,7 +3109,7 @@ private def vReal_basis_to_complex {m k : ℕ} (lam : Partition m)
     (by
       intro v _
       rw [vReal_split lam v]
-      have hmem_span : ∀ u : VrealSub lam,
+      have hmem_span : ∀ u : zG lam,
           (u : V lam) ∈ Submodule.span ℂ (Set.range fun i => (bR i : V lam)) := by
         intro u
         have hu : u = ∑ i, bR.repr u i • bR i := (bR.sum_repr u).symm
@@ -3123,40 +3123,40 @@ private def vReal_basis_to_complex {m k : ℕ} (lam : Partition m)
       exact Submodule.add_mem _ (hmem_span ⟨_, vReal_re_mem lam v⟩)
         (Submodule.smul_mem _ Complex.I (hmem_span ⟨_, vReal_im_mem lam v⟩)))
 
-private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
+private lemma exists_real_unitary_basis {m : ℕ} (lam : qD m)
     [MeasurableSpace (Unitary m)] [BorelSpace (Unitary m)]
     (μ : Measure (Unitary m)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ] :
     ∃ (e : Module.Basis (Fin (Module.finrank ℂ (V lam))) ℂ (V lam)),
-      (∀ i, polyConj (e i).1 = (e i).1) ∧
+      (∀ i, qM (e i).1 = (e i).1) ∧
       (∀ U : Unitary m,
         LinearMap.toMatrix e e (rho lam U.val) ∈ Matrix.unitaryGroup _ ℂ) ∧
       (∀ U : Unitary m,
         LinearMap.toMatrix e e (rho lam (U.val.map star)) =
           (LinearMap.toMatrix e e (rho lam U.val)).map (star : ℂ → ℂ)) := by
-  have : CompactSpace (Unitary m) := compactSpace_unitary m
-  have : SecondCountableTopology (Unitary m) := secondCountable_unitary m
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : CompactSpace (Unitary m) := qs m
+  have : SecondCountableTopology (Unitary m) := qt m
+  have : FiniteDimensional ℂ (V lam) := qa lam
   let d := Module.finrank ℂ (V lam)
   let J : V lam → V lam := vConj lam
   have : FiniteDimensional ℝ (V lam) := FiniteDimensional.trans ℝ ℂ (V lam)
-  have : FiniteDimensional ℝ (VrealSub lam) := inferInstance
-  have : Module.Free ℝ (VrealSub lam) := Module.Free.of_divisionRing ℝ (VrealSub lam)
-  let bR := Module.finBasis ℝ (VrealSub lam)
-  let b0 : Module.Basis (Fin (Module.finrank ℝ (VrealSub lam))) ℂ (V lam) :=
-    vReal_basis_to_complex lam bR
-  have hdim_eq : Module.finrank ℝ (VrealSub lam) = d := by
+  have : FiniteDimensional ℝ (zG lam) := inferInstance
+  have : Module.Free ℝ (zG lam) := Module.Free.of_divisionRing ℝ (zG lam)
+  let bR := Module.finBasis ℝ (zG lam)
+  let b0 : Module.Basis (Fin (Module.finrank ℝ (zG lam))) ℂ (V lam) :=
+    zI lam bR
+  have hdim_eq : Module.finrank ℝ (zG       lam) = d := by
     have h1 := Module.finrank_eq_card_basis b0
     simpa [d] using h1.symm
   -- Build the `U(m)`-invariant real inner product on `VrealSub lam` via `b0`!
   let B0 (u v : V lam) : ℂ := ∑ i, star (b0.repr u i) * b0.repr v i
   let B (u v : V lam) : ℂ := ∫ U, B0 (rho lam U.val u) (rho lam U.val v) ∂μ
-  have hact_cont : ∀ (v : V lam) (i : Fin (Module.finrank ℝ (VrealSub lam))),
+  have hact_cont : ∀ (v : V lam) (i : Fin (Module.finrank ℝ (zG lam))),
       Continuous (fun U : Unitary m => b0.repr (rho lam U.val v) i) := by
     intro v i
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V lam)
     let projV : MatPoly m →ₗ[ℂ] V lam := (V lam).projectionOnto W' hcompl
     let φ : MatPoly m →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((b0.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly v.1 φ
+    obtain ⟨q, hq⟩ := qY v.1 φ
     have heq : (fun U : Unitary m => b0.repr (rho lam U.val v) i) =
         (fun U : Unitary m => matEval U.val q) := by
       ext U
@@ -3165,12 +3165,12 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         Submodule.projectionOnto_apply_left hcompl (rho lam U.val v)
       simp [φ, hp]
     rw [heq]
-    exact (poly_func_continuous q).comp continuous_subtype_val
+    exact (qy q).comp continuous_subtype_val
   have hB0_cont : ∀ u v : V lam, Continuous (fun U : Unitary m => B0 (rho lam U.val u) (rho lam U.val v)) := by
     intro u v
     refine continuous_finsetSum _ fun i _ => ?_
     exact (continuous_star.comp (hact_cont u i)).mul (hact_cont v i)
-  have hJ_repr : ∀ (v : V lam) (i : Fin (Module.finrank ℝ (VrealSub lam))),
+  have hJ_repr : ∀ (v : V lam) (i : Fin (Module.finrank ℝ (zG lam))),
       b0.repr (J v) i = star (b0.repr v i) := by
     intro v i
     have hv := (b0.sum_repr v).symm
@@ -3178,46 +3178,46 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
       conv_lhs => rw [hv]
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finsetSum]
-      have hL : (J (∑ k, b0.repr v k • b0 k)).1 = polyConj (∑ k, b0.repr v k • (b0 k).1) := by
-        change polyConj (∑ k, b0.repr v k • b0 k : V lam).1 = _
+      have hL : (J (∑ k, b0.repr v k • b0 k)).1 = qM       (∑ k, b0.repr v k • (b0 k).1) := by
+        change qM (∑ k, b0.repr v k • b0 k : V lam).1 = _
         rw [AddSubmonoidClass.coe_finsetSum]
         rfl
-      rw [hL, polyConj, map_sum]
+      rw [hL, qM, map_sum]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← polyConj]
-      have hbk : polyConj (b0 k).1 = (b0 k).1 := by
-        have : b0 k = (bR k : V lam) := by simp [b0, vReal_basis_to_complex]
+      rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← qM]
+      have hbk : qM       (b0 k).1 = (b0 k).1 := by
+        have : b0 k = (bR k : V lam) := by simp [b0, zI]
         rw [this]; exact congrArg Subtype.val (bR k).2
       rw [hbk, ← MvPolynomial.smul_eq_C_mul]; rfl
     rw [hJv, map_sum]
     simp [Finsupp.single_apply]
-  have hB_real : ∀ u v : VrealSub lam, (B u.1 v.1).im = 0 := by
+  have hB_real : ∀ u v : zG       lam, (B u.1 v.1).im = 0 := by
     intro u v
     have hconj : star (B u.1 v.1) = B u.1 v.1 := by
       dsimp only [B]
       change Complex.conjCLE (∫ U : Unitary m, B0 (rho lam U.val u.1) (rho lam U.val v.1) ∂μ) = _
       rw [← Complex.conjCLE.integral_comp_comm]
       have hfun : (fun U : Unitary m => Complex.conjCLE (B0 (rho lam U.val u.1) (rho lam U.val v.1))) =
-          (fun U : Unitary m => B0 (rho lam (unitaryConjEquiv m U).val u.1)
-            (rho lam (unitaryConjEquiv m U).val v.1)) := by
+          (fun U : Unitary m => B0 (rho lam (qo m U).val u.1)
+            (rho lam (qo               m U).val v.1)) := by
         ext U
-        have hJu : rho lam (unitaryConjEquiv m U).val u.1 = J (rho lam U.val u.1) := by
+        have hJu : rho lam (qo               m U).val u.1 = J (rho lam U.val u.1) := by
           apply Subtype.ext
-          change matAct (U.val.map star) u.1.1 = polyConj (matAct U.val u.1.1)
+          change matAct (U.val.map star) u.1.1 = qM (matAct U.val u.1.1)
           rw [polyConj_matAct]
-          have hu_fix : polyConj u.1.1 = u.1.1 := congrArg Subtype.val u.2
+          have hu_fix : qM u.1.1 = u.1.1 := congrArg Subtype.val u.2
           rw [hu_fix]
-        have hJv : rho lam (unitaryConjEquiv m U).val v.1 = J (rho lam U.val v.1) := by
+        have hJv : rho lam (qo               m U).val v.1 = J (rho lam U.val v.1) := by
           apply Subtype.ext
-          change matAct (U.val.map star) v.1.1 = polyConj (matAct U.val v.1.1)
+          change matAct (U.val.map star) v.1.1 = qM (matAct U.val v.1.1)
           rw [polyConj_matAct]
-          have hv_fix : polyConj v.1.1 = v.1.1 := congrArg Subtype.val v.2
+          have hv_fix : qM v.1.1 = v.1.1 := congrArg Subtype.val v.2
           rw [hv_fix]
         rw [hJu, hJv]
         simp only [B0, hJ_repr, Complex.conjCLE_apply, map_sum, map_mul, Complex.star_def,
           starRingEnd_self_apply]
       rw [hfun]
-      have hm : Measurable (unitaryConjEquiv m) := (continuous_unitaryConjEquiv m).measurable
+      have hm : Measurable (qo m) := (continuous_unitaryConjEquiv m).measurable
       have hint := integral_map (μ := μ) hm.aemeasurable
         (hB0_cont u.1 v.1).aestronglyMeasurable
       rw [unitary_haar_map_conj μ] at hint
@@ -3234,19 +3234,19 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         (fun U : Unitary m => B0 (rho lam (U * g).val u) (rho lam (U * g).val v)) := by
       ext U
       have hu : rho lam U.val (rho lam g.val u) = rho lam (U * g).val u := by
-        apply Subtype.ext; exact (matAct_mul U.val g.val u.1).symm
+        apply Subtype.ext; exact (qS U.val g.val u.1).symm
       have hv : rho lam U.val (rho lam g.val v) = rho lam (U * g).val v := by
-        apply Subtype.ext; exact (matAct_mul U.val g.val v.1).symm
+        apply Subtype.ext; exact (qS U.val g.val v.1).symm
       rw [hu, hv]
     rw [hfun]
-    exact compact_haar_integral_mul_right μ
+    exact zX μ
       (fun U => B0 (rho lam U.val u) (rho lam U.val v)) (hB0_cont u v) g
   have hB_pos : ∀ u : V lam, u ≠ 0 → 0 < (B u u).re := by
     intro u hu
     dsimp only [B]
     have hre : (∫ U, B0 (rho lam U.val u) (rho lam U.val u) ∂μ).re =
         ∫ U, (B0 (rho lam U.val u) (rho lam U.val u)).re ∂μ :=
-      (Complex.reCLM.integral_comp_comm (continuous_integrable (hB0_cont u u))).symm
+      (Complex.reCLM.integral_comp_comm (qC (hB0_cont u u))).symm
     rw [hre]
     have hpoint : ∀ U : Unitary m, 0 < (B0 (rho lam U.val u) (rho lam U.val u)).re := by
       intro U
@@ -3256,9 +3256,9 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         have h1 : rho lam U⁻¹.val (rho lam U.val u) = u := by
           apply Subtype.ext
           change matAct U⁻¹.val (matAct U.val u.1) = u.1
-          rw [← matAct_mul]
+          rw [← qS]
           have hmul : U⁻¹.val * U.val = 1 := by simp
-          rw [hmul, matAct_one]
+          rw [hmul, zS]
         rw [h0, map_zero] at h1
         exact h1.symm
       have hrepr : b0.repr (rho lam U.val u) ≠ 0 :=
@@ -3278,12 +3278,12 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
     obtain ⟨U0, _, hU0⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hcont_re.continuousOn
     have hint_le : ∫ _ : Unitary m, (B0 (rho lam U0.val u) (rho lam U0.val u)).re ∂μ ≤
         ∫ U, (B0 (rho lam U.val u) (rho lam U.val u)).re ∂μ :=
-      integral_mono (integrable_const _) (continuous_integrable hcont_re)
+      integral_mono (integrable_const _) (qC hcont_re)
         (fun U => hU0 (Set.mem_univ U))
     have hint_c : ∫ _ : Unitary m, (B0 (rho lam U0.val u) (rho lam U0.val u)).re ∂μ =
         (B0 (rho lam U0.val u) (rho lam U0.val u)).re := by simp
     linarith [hpoint U0]
-  have hBR_add_left : ∀ u₁ u₂ v : VrealSub lam, (B (u₁ + u₂).1 v.1).re = (B u₁.1 v.1).re + (B u₂.1 v.1).re := by
+  have hBR_add_left : ∀ u₁ u₂ v : zG       lam, (B (u₁ + u₂).1 v.1).re = (B u₁.1 v.1).re + (B u₂.1 v.1).re := by
     intro u₁ u₂ v
     have hadd : B (u₁ + u₂).1 v.1 = B u₁.1 v.1 + B u₂.1 v.1 := by
       dsimp only [B]
@@ -3293,10 +3293,10 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         ext U
         simp only [B0, map_add, Finsupp.add_apply, star_add, add_mul, Finset.sum_add_distrib]
       exact (congrArg (fun f => ∫ U, f U ∂μ) hfun).trans
-        (integral_add (continuous_integrable (hB0_cont u₁.1 v.1))
-          (continuous_integrable (hB0_cont u₂.1 v.1)))
+        (integral_add (qC (hB0_cont u₁.1 v.1))
+          (qC (hB0_cont u₂.1 v.1)))
     rw [hadd, Complex.add_re]
-  have hBR_smul_left : ∀ (r : ℝ) (u v : VrealSub lam), (B (r • u).1 v.1).re = r * (B u.1 v.1).re := by
+  have hBR_smul_left : ∀ (r : ℝ) (u v : zG       lam), (B (r • u).1 v.1).re = r * (B u.1 v.1).re := by
     intro r u v
     have hsm : B (r • u).1 v.1 = (r : ℂ) * B u.1 v.1 := by
       dsimp only [B]
@@ -3308,7 +3308,7 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         refine Finset.sum_congr rfl fun i _ => by ring
       exact (congrArg (fun f => ∫ U, f U ∂μ) hfun).trans (by rw [integral_smul, smul_eq_mul])
     rw [hsm, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-  have hBR_symm : ∀ u v : VrealSub lam, (B u.1 v.1).re = (B v.1 u.1).re := by
+  have hBR_symm : ∀ u v : zG       lam, (B u.1 v.1).re = (B v.1 u.1).re := by
     intro u v
     have hconj : B v.1 u.1 = star (B u.1 v.1) := by
       dsimp only [B]
@@ -3319,8 +3319,8 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         starRingEnd_self_apply]
       refine Finset.sum_congr rfl fun i _ => mul_comm _ _
     rw [hconj, Complex.star_def, Complex.conj_re]
-  let _ : Inner ℝ (VrealSub lam) := ⟨fun u v => (B u.1 v.1).re⟩
-  let core : InnerProductSpace.Core ℝ (VrealSub lam) :=
+  let _ : Inner ℝ (zG lam) := ⟨fun u v => (B u.1 v.1).re⟩
+  let core : InnerProductSpace.Core ℝ (zG lam) :=
     { inner := fun u v => (B u.1 v.1).re
       conj_inner_symm := fun u v => by simpa using hBR_symm v u
       re_inner_nonneg := fun u => by
@@ -3336,25 +3336,25 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         by_contra hne
         have hpos := hB_pos u.1 (fun h => hne (Subtype.ext h))
         linarith }
-  let _ : NormedAddCommGroup (VrealSub lam) := core.toNormedAddCommGroup
-  let _ : InnerProductSpace ℝ (VrealSub lam) := InnerProductSpace.ofCore core.toCore
-  let eR : OrthonormalBasis (Fin (Module.finrank ℝ (VrealSub lam))) ℝ (VrealSub lam) :=
-    stdOrthonormalBasis ℝ (VrealSub lam)
-  let eC0 : Module.Basis (Fin (Module.finrank ℝ (VrealSub lam))) ℂ (V lam) :=
-    vReal_basis_to_complex lam eR.toBasis
+  let _ : NormedAddCommGroup (zG lam) := core.toNormedAddCommGroup
+  let _ : InnerProductSpace ℝ (zG lam) := InnerProductSpace.ofCore core.toCore
+  let eR : OrthonormalBasis (Fin (Module.finrank ℝ (zG lam))) ℝ (zG lam) :=
+    stdOrthonormalBasis ℝ (zG lam)
+  let eC0 : Module.Basis (Fin (Module.finrank ℝ (zG lam))) ℂ (V lam) :=
+    zI lam eR.toBasis
   let e : Module.Basis (Fin d) ℂ (V lam) := eC0.reindex (finCongr hdim_eq)
-  have he_fix : ∀ i : Fin d, polyConj (e i).1 = (e i).1 := by
+  have he_fix : ∀ i : Fin d, qM       (e i).1 = (e i).1 := by
     intro i
     have hval : e i = (eR ((finCongr hdim_eq).symm i) : V lam) := by
-      simp [e, eC0, vReal_basis_to_complex]
+      simp [e, eC0, zI]
     rw [hval]
     exact congrArg Subtype.val (eR ((finCongr hdim_eq).symm i)).2
   have he_ortho : ∀ i j : Fin d, B (e i) (e j) = if i = j then 1 else 0 := by
     intro i j
     let i' := (finCongr hdim_eq).symm i
     let j' := (finCongr hdim_eq).symm j
-    have hi : e i = (eR i' : V lam) := by simp [e, eC0, vReal_basis_to_complex, i']
-    have hj : e j = (eR j' : V lam) := by simp [e, eC0, vReal_basis_to_complex, j']
+    have hi : e i = (eR i' : V lam) := by simp [e, eC0, zI, i']
+    have hj : e j = (eR j' : V lam) := by simp [e, eC0, zI, j']
     rw [hi, hj]
     have him := hB_real (eR i') (eR j')
     have hre : (B (eR i').1 (eR j').1).re = if i = j then 1 else 0 := by
@@ -3373,8 +3373,8 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         (fun U : Unitary m => B0 (rho lam U.val u) (rho lam U.val v₁) + B0 (rho lam U.val u) (rho lam U.val v₂)) := by
       ext U; simp only [B0, map_add, Finsupp.add_apply, mul_add, Finset.sum_add_distrib]
     exact (congrArg (fun f => ∫ U, f U ∂μ) hfun).trans
-      (integral_add (continuous_integrable (hB0_cont u v₁))
-        (continuous_integrable (hB0_cont u v₂)))
+      (integral_add (qC (hB0_cont u v₁))
+        (qC (hB0_cont u v₂)))
   have hB_smul_r : ∀ (u v : V lam) (c : ℂ), B u (c • v) = c * B u v := by
     intro u v c; dsimp only [B]
     have hfun : (fun U : Unitary m => B0 (rho lam U.val u) (rho lam U.val (c • v))) =
@@ -3389,8 +3389,8 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         (fun U : Unitary m => B0 (rho lam U.val u₁) (rho lam U.val v) + B0 (rho lam U.val u₂) (rho lam U.val v)) := by
       ext U; simp only [B0, map_add, Finsupp.add_apply, star_add, add_mul, Finset.sum_add_distrib]
     exact (congrArg (fun f => ∫ U, f U ∂μ) hfun).trans
-      (integral_add (continuous_integrable (hB0_cont u₁ v))
-        (continuous_integrable (hB0_cont u₂ v)))
+      (integral_add (qC (hB0_cont u₁ v))
+        (qC (hB0_cont u₂ v)))
   have hB_smul_l : ∀ (u v : V lam) (c : ℂ), B (c • u) v = star c * B u v := by
     intro u v c; dsimp only [B]
     have hfun : (fun U : Unitary m => B0 (rho lam U.val (c • u)) (rho lam U.val v)) =
@@ -3444,49 +3444,49 @@ private lemma exists_real_unitary_basis {m : ℕ} (lam : Partition m)
         apply Subtype.ext
         rw [AddSubmonoidClass.coe_finsetSum]
         have hL : (J (∑ r : Fin d, e.repr v r • e r)).1 =
-            polyConj (∑ r : Fin d, e.repr v r • (e r).1) := by
-          change polyConj (∑ r : Fin d, e.repr v r • e r : V lam).1 = _
+            qM       (∑ r : Fin d, e.repr v r • (e r).1) := by
+          change qM (∑ r : Fin d, e.repr v r • e r : V lam).1 = _
           rw [AddSubmonoidClass.coe_finsetSum]; rfl
-        rw [hL, polyConj, map_sum]
+        rw [hL, qM, map_sum]
         refine Finset.sum_congr rfl fun r _ => ?_
-        rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← polyConj, he_fix r,
+        rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, ← qM, he_fix r,
           ← MvPolynomial.smul_eq_C_mul]
         rfl
       rw [hJv, map_sum]
       simp [Finsupp.single_apply]
     have hJrho : rho lam (U.val.map star) (e j) = J (rho lam U.val (e j)) := by
       apply Subtype.ext
-      change matAct (U.val.map star) (e j).1 = polyConj (matAct U.val (e j).1)
+      change matAct (U.val.map star) (e j).1 = qM (matAct U.val (e j).1)
       rw [polyConj_matAct, he_fix j]
     rw [hJrho, hJe_repr]
 
 /-! #### Identity A: Integral of `tr(rho mu (U * conj U))` over `Unitary n` equals `1` -/
 
-private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
+private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : qD n)
     [MeasurableSpace (Unitary n)] [BorelSpace (Unitary n)]
     (μ : Measure (Unitary n)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ] :
     ∫ U : Unitary n, LinearMap.trace ℂ (V mu) (rho mu (U.val * U.val.map (star : ℂ → ℂ))) ∂μ =
       (1 : ℂ) := by
-  have : CompactSpace (Unitary n) := compactSpace_unitary n
-  have : SecondCountableTopology (Unitary n) := secondCountable_unitary n
-  have : FiniteDimensional ℂ (V mu) := finiteDimensional_V mu
+  have : CompactSpace (Unitary n) := qs n
+  have : SecondCountableTopology (Unitary n) := qt n
+  have : FiniteDimensional ℂ (V mu) := qa mu
   obtain ⟨e, _, he_unit, he_conj⟩ := exists_real_unitary_basis mu μ
   let d := Module.finrank ℂ (V mu)
   have hd_pos : 0 < d := by
     have hne : (hwPoly mu : MatPoly n) ≠ 0 := by
       intro h0
       have h1 := congrArg (matEval (1 : Matrix (Fin n) (Fin n) ℂ)) h0
-      rw [matEval_hwPoly_one, map_zero] at h1
+      rw [za, map_zero] at h1
       exact one_ne_zero h1
-    have hv0 : (⟨hwPoly mu, hwPoly_mem_V mu⟩ : V mu) ≠ 0 := fun h => hne (congrArg Subtype.val h)
-    exact Module.finrank_pos_iff.mpr ⟨⟨⟨hwPoly mu, hwPoly_mem_V mu⟩, 0, hv0⟩⟩
+    have hv0 : (⟨hwPoly mu, zC mu⟩ : V mu) ≠ 0 := fun h => hne (congrArg Subtype.val h)
+    exact Module.finrank_pos_iff.mpr ⟨⟨⟨hwPoly mu, zC mu⟩, 0, hv0⟩⟩
   let M (U : Unitary n) : Matrix (Fin d) (Fin d) ℂ := LinearMap.toMatrix e e (rho mu U.val)
   have hM_cont : ∀ i j : Fin d, Continuous (fun U : Unitary n => M U i j) := by
     intro i j
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V mu)
     let projV : MatPoly n →ₗ[ℂ] V mu := (V mu).projectionOnto W' hcompl
     let φ : MatPoly n →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((e.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly (e j).1 φ
+    obtain ⟨q, hq⟩ := qY (e j).1 φ
     have heq : (fun U : Unitary n => M U i j) = (fun U : Unitary n => matEval U.val q) := by
       ext U
       rw [← hq U.val]
@@ -3494,7 +3494,7 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
         Submodule.projectionOnto_apply_left hcompl (rho mu U.val (e j))
       simp [M, LinearMap.toMatrix_apply, φ, hp]
     rw [heq]
-    exact (poly_func_continuous q).comp continuous_subtype_val
+    exact (qy q).comp continuous_subtype_val
   have hM_mul : ∀ U₁ U₂ : Unitary n, M (U₁ * U₂) = M U₁ * M U₂ := by
     intro U₁ U₂
     dsimp only [M]
@@ -3543,7 +3543,7 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
             have hsum_int : ∑ x : Fin d, M g a x * ∫ U, (M U * X * (M U)ᴴ) x r ∂μ =
                 ∫ U, ∑ x : Fin d, M g a x * (M U * X * (M U)ᴴ) x r ∂μ := by
               rw [integral_finsetSum _ fun x _ =>
-                (continuous_integrable (hMXM_cont x r)).const_mul (M g a x)]
+                (qC (hMXM_cont x r)).const_mul (M g a x)]
               refine Finset.sum_congr rfl fun x _ => (integral_const_mul _ _).symm
             rw [hsum_int, ← integral_mul_const]
           have hsum_r : ∑ r : Fin d,
@@ -3552,7 +3552,7 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
             Finset.sum_congr rfl fun r _ => h1 r
           rw [hsum_r, ← integral_finsetSum]
           intro r _
-          exact continuous_integrable ((continuous_finsetSum _ fun x _ =>
+          exact qC ((continuous_finsetSum _ fun x _ =>
             continuous_const.mul (hMXM_cont x r)).mul continuous_const)
         rw [hLHS]
         have hfun : (fun U : Unitary n => (M g * (M U * X * (M U)ᴴ) * (M g)ᴴ) a b) =
@@ -3585,7 +3585,7 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
     have htr : A.trace = X.trace := by
       dsimp only [Matrix.trace, Matrix.diag, A, Matrix.of_apply]
       rw [← integral_finsetSum (f := fun a U => (M U * X * (M U)ᴴ) a a) _ fun a _ =>
-        continuous_integrable (hMXM_cont a a)]
+        qC (hMXM_cont a a)]
       have hfun : (fun U : Unitary n => ∑ a : Fin d, (M U * X * (M U)ᴴ) a a) =
           fun _ => X.trace := by
         ext U
@@ -3634,13 +3634,13 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
   simp_rw [htr_eq]
   rw [integral_finsetSum (f := fun i U => ∑ j : Fin d, M U i j * star (M U j i)) _ fun i _ =>
-    continuous_integrable (continuous_finsetSum _ fun j _ =>
+    qC (continuous_finsetSum _ fun j _ =>
       (hM_cont i j).mul (continuous_star.comp (hM_cont j i)))]
   have hsum : ∑ i : Fin d, ∫ U : Unitary n, ∑ j : Fin d, M U i j * star (M U j i) ∂μ =
       ∑ i : Fin d, (1 : ℂ) / (d : ℂ) := by
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [integral_finsetSum (f := fun j U => M U i j * star (M U j i)) _ fun j _ =>
-      continuous_integrable ((hM_cont i j).mul (continuous_star.comp (hM_cont j i)))]
+      qC ((hM_cont i j).mul (continuous_star.comp (hM_cont j i)))]
     simp_rw [hSchur]
     rw [Finset.sum_eq_single i]
     · simp
@@ -3652,15 +3652,15 @@ private lemma integral_trace_rho_unitary_mul_conj {n : ℕ} (mu : Partition n)
 
 /-! #### Identity B: Integral of `tr(rho lam O)` over `Orthogonal m` and `O^-(m)` -/
 
-private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
+private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : qD m)
     [MeasurableSpace (Orthogonal m)] [BorelSpace (Orthogonal m)]
     (ν : Measure (Orthogonal m)) [ν.IsHaarMeasure] [IsProbabilityMeasure ν] :
     ∫ O : Orthogonal m,
         LinearMap.trace ℂ (V lam) (rho lam (O.val.map (Complex.ofReal : ℝ → ℂ))) ∂ν =
       if ∀ i : Fin m, Even (lam.1 i) then (1 : ℂ) else 0 := by
-  have : CompactSpace (Orthogonal m) := compactSpace_orthogonal m
-  have : SecondCountableTopology (Orthogonal m) := secondCountable_orthogonal m
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : CompactSpace (Orthogonal m) := zz m
+  have : SecondCountableTopology (Orthogonal m) := zj m
+  have : FiniteDimensional ℂ (V lam) := qa lam
   let e := Module.finBasis ℂ (V lam)
   let d := Module.finrank ℂ (V lam)
   let emb (O : Orthogonal m) : Matrix (Fin m) (Fin m) ℂ := O.val.map Complex.ofReal
@@ -3674,7 +3674,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V lam)
     let projV : MatPoly m →ₗ[ℂ] V lam := (V lam).projectionOnto W' hcompl
     let φ : MatPoly m →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((e.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly (e j).1 φ
+    obtain ⟨q, hq⟩ := qY (e j).1 φ
     have heq : (fun O : Orthogonal m => M O i j) = (fun O : Orthogonal m => matEval (emb O) q) := by
       ext O
       rw [← hq (emb O)]
@@ -3688,7 +3688,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
         continuous_subtype_val
       exact Complex.continuous_ofReal.comp
         (continuous_pi_iff.mp (continuous_pi_iff.mp hval a) b)
-    exact (poly_func_continuous q).comp hemb_cont
+    exact (qy q).comp hemb_cont
   let Pmat : Matrix (Fin d) (Fin d) ℂ := Matrix.of fun i j => ∫ O : Orthogonal m, M O i j ∂ν
   let P : V lam →ₗ[ℂ] V lam := Matrix.toLin e e Pmat
   have hP_eval : ∀ (v : V lam) (X : Matrix (Fin m) (Fin m) ℂ),
@@ -3718,10 +3718,10 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
             dsimp only [Pmat, Matrix.of_apply]
             exact (integral_mul_const _ _).symm
           · intro j _
-            exact continuous_integrable ((hM_cont i j).mul continuous_const)
+            exact qC ((hM_cont i j).mul continuous_const)
         rw [hsum_j, ← integral_mul_const]
       · intro i _
-        exact continuous_integrable ((continuous_finsetSum _ fun j _ =>
+        exact qC ((continuous_finsetSum _ fun j _ =>
           (hM_cont i j).mul continuous_const).mul continuous_const)
     rw [hLHS]
     congr 1; ext O
@@ -3734,7 +3734,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
       simpa [M, Matrix.mulVec, dotProduct] using (congrFun h2 i).symm
     have hev := congrArg (fun w : V lam => matEval X w.1) hrepr
     rw [AddSubmonoidClass.coe_finsetSum, map_sum] at hev
-    rw [← matEval_matAct]
+    rw [← qK]
     change _ = matEval X (rho lam (emb O) v).1
     rw [hev]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -3750,7 +3750,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
     have h1 : ∑ k : Fin d, M O i k * ∫ g, M g k j ∂ν =
         ∫ g, ∑ k : Fin d, M O i k * M g k j ∂ν := by
       rw [integral_finsetSum (f := fun k g => M O i k * M g k j) _ fun k _ =>
-        continuous_integrable (continuous_const.mul (hM_cont k j))]
+        qC (continuous_const.mul (hM_cont k j))]
       refine Finset.sum_congr rfl fun k _ => (integral_const_mul _ _).symm
     rw [h1]
     have hfun : (fun g : Orthogonal m => ∑ k : Fin d, M O i k * M g k j) =
@@ -3772,7 +3772,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
       have h1' : ∑ k : Fin d, (∫ g, M g i k ∂ν) * Pmat k j =
           ∫ g, ∑ k : Fin d, M g i k * Pmat k j ∂ν := by
         rw [integral_finsetSum (f := fun k g => M g i k * Pmat k j) _ fun k _ =>
-          continuous_integrable ((hM_cont i k).mul continuous_const)]
+          qC ((hM_cont i k).mul continuous_const)]
         refine Finset.sum_congr rfl fun k _ => (integral_mul_const _ _).symm
       exact h1'
     have h2 : ∀ g : Orthogonal m, M g * Pmat = Pmat := by
@@ -3792,7 +3792,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
       rw [LinearMap.trace_eq_matrix_trace ℂ e]
       rfl
     simp_rw [htr_eq]
-    rw [integral_finsetSum (f := fun i O => M O i i) _ fun i _ => continuous_integrable (hM_cont i i)]
+    rw [integral_finsetSum (f := fun i O => M O i i) _ fun i _ => qC (hM_cont i i)]
     rw [LinearMap.trace_eq_matrix_trace ℂ e]
     simp only [P, LinearMap.toMatrix_toLin, Matrix.trace, Matrix.diag, Pmat, Matrix.of_apply]
     rfl
@@ -3856,7 +3856,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
     intro f hf h1
     apply Subtype.ext
     change f.1 = 0
-    apply mvPoly_eq_zero_of_eval_real
+    apply qr
     intro x
     let Xr : Matrix (Fin m) (Fin m) ℝ := Matrix.of fun i j => x (i, j)
     suffices hXr : ∀ Yr : Matrix (Fin m) (Fin m) ℝ, Yr.det ≠ 0 →
@@ -3873,7 +3873,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
           rw [RingHom.map_det, hmap, Matrix.det_one]
         rw [h1det] at hev; exact one_ne_zero hev
       have hmul0 : f.1 * detP = 0 := by
-        apply mvPoly_eq_zero_of_eval_real
+        apply qr
         intro y
         let Yr : Matrix (Fin m) (Fin m) ℝ := Matrix.of fun i j => y (i, j)
         have hdet_ev : MvPolynomial.eval (fun p => (y p : ℂ)) detP = (Yr.det : ℂ) := by
@@ -3902,16 +3902,16 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
       rw [hmap_mul, hmap_mul]
       congr 2
       ext a b; by_cases hab : a = b <;> simp [hab, Matrix.diagonal, dc]
-    have hLc : IsUnitLowerTri Lc :=
+    have hLc : qO Lc :=
       ⟨fun i => by simp [Lc, hL.1 i], fun i j hij => by simp [Lc, hL.2 i j hij]⟩
     rw [hYc]
     have hO_inv : matEval (Lc * Matrix.diagonal dc * emb O) f.1 =
         matEval (Lc * Matrix.diagonal dc) f.1 := by
-      rw [← matEval_matAct]
+      rw [← qK]
       have hfix := congrArg Subtype.val (hrange_inv f hf O)
       exact congrArg (matEval (Lc * Matrix.diagonal dc)) hfix
-    rw [hO_inv, V_left_unitLower_inv lam f.2 Lc _ hLc]
-    have hD := V_left_diagonal_weight lam f.2 dc 1
+    rw [hO_inv, zH lam f.2 Lc _ hLc]
+    have hD := qn lam f.2 dc 1
     simp only [mul_one, h1, mul_zero] at hD
     exact hD
   have hfinrank_le : Module.finrank ℂ (LinearMap.range P) ≤ 1 := by
@@ -3929,20 +3929,20 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
   rw [htr_P, htr_idem]
   by_cases hall : ∀ i : Fin m, Even (lam.1 i)
   · rw [if_pos hall]
-    let F : V lam := P ⟨hwPoly lam, hwPoly_mem_V lam⟩
+    let F : V lam := P ⟨hwPoly lam, zC lam⟩
     have hF_eval1 : matEval (1 : Matrix (Fin m) (Fin m) ℂ) F.1 =
-        ∫ O : Orthogonal m, (∏ k : Fin m, (leadingMinor k O.val) ^ colExp lam k : ℝ) ∂ν := by
-      rw [hP_eval ⟨hwPoly lam, hwPoly_mem_V lam⟩ 1]
-      simp only [one_mul, matEval_hwPoly]
+        ∫ O : Orthogonal m, (∏ k : Fin m, (qJ           k O.val) ^ colExp lam k : ℝ) ∂ν := by
+      rw [hP_eval ⟨hwPoly lam, zC lam⟩ 1]
+      simp only [one_mul, zx]
       have hcast : ∀ O : Orthogonal m,
-          (∏ k : Fin m, leadingMinor k (emb O) ^ colExp lam k) =
-            ((∏ k : Fin m, leadingMinor k O.val ^ colExp lam k : ℝ) : ℂ) := by
+          (∏ k : Fin m, qJ k (emb O) ^ colExp lam k) =
+            ((∏ k : Fin m, qJ           k O.val ^ colExp lam k : ℝ) : ℂ) := by
         intro O
         rw [Complex.ofReal_prod]
         refine Finset.prod_congr rfl fun k _ => ?_
         rw [Complex.ofReal_pow]
         congr 1
-        dsimp only [leadingMinor, emb]
+        dsimp only [qJ, emb]
         have hsub : (O.val.map Complex.ofReal).submatrix
             (Fin.castLE (Nat.succ_le_of_lt k.isLt)) (Fin.castLE (Nat.succ_le_of_lt k.isLt)) =
             Complex.ofRealHom.mapMatrix
@@ -3952,11 +3952,11 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
         rfl
       simp_rw [hcast]
       exact integral_ofReal
-    let gReal : Orthogonal m → ℝ := fun O => ∏ k : Fin m, leadingMinor k O.val ^ colExp lam k
+    let gReal : Orthogonal m → ℝ := fun O => ∏ k : Fin m, qJ k O.val ^ colExp lam k
     have hg_cont : Continuous gReal := by
       refine continuous_finsetProd _ fun k _ => ?_
       refine Continuous.pow ?_ _
-      dsimp only [leadingMinor]
+      dsimp only [qJ]
       refine Continuous.matrix_det ?_
       refine continuous_pi fun a => continuous_pi fun b => ?_
       have hval : Continuous (fun O : Orthogonal m => (O.val : Fin m → Fin m → ℝ)) :=
@@ -3974,8 +3974,8 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
     have hg_one : gReal 1 = 1 := by
       dsimp only [gReal]
       refine Finset.prod_eq_one fun k _ => ?_
-      change leadingMinor k (1 : Matrix (Fin m) (Fin m) ℝ) ^ colExp lam k = 1
-      rw [leadingMinor_one, one_pow]
+      change qJ k (1 : Matrix (Fin m) (Fin m) ℝ) ^ colExp lam k = 1
+      rw [zy, one_pow]
     have hg_pos : 0 < ∫ O : Orthogonal m, gReal O ∂ν := by
       let U : Set (Orthogonal m) := {O | (1 / 2 : ℝ) < gReal O}
       have hU_open : IsOpen U := isOpen_lt continuous_const hg_cont
@@ -3992,7 +3992,7 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
           Measure.real_def]
       have hmono := integral_mono
         ((integrable_const (μ := ν) (1 / 2 : ℝ)).indicator hU_open.measurableSet)
-        (continuous_integrable hg_cont) hbound
+        (qC hg_cont) hbound
       rw [hint_ind] at hmono
       have htoReal_pos : 0 < (ν U).toReal :=
         ENNReal.toReal_pos hU_meas_pos.ne' (measure_ne_top ν U)
@@ -4031,14 +4031,14 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
         (hrange_inv f hf D0)
       change matEval (1 : Matrix (Fin m) (Fin m) ℂ) (matAct (emb D0) f.1) =
         matEval (1 : Matrix (Fin m) (Fin m) ℂ) f.1 at hfix
-      rw [matEval_matAct, one_mul] at hfix
+      rw [qK, one_mul] at hfix
       have hD0_diag : emb D0 = Matrix.diagonal (fun j : Fin m => if j = i0 then (-1 : ℂ) else 1) := by
         ext a b
         by_cases hab : a = b
         · subst hab; by_cases ha : a = i0 <;> simp [emb, D0, Matrix.diagonal, ha]
         · simp [emb, D0, Matrix.diagonal, hab]
       rw [hD0_diag] at hfix
-      have hleft := V_left_diagonal_weight lam f.2
+      have hleft := qn lam f.2
         (fun j : Fin m => if j = i0 then (-1 : ℂ) else 1) 1
       rw [mul_one] at hleft
       rw [hleft] at hfix
@@ -4051,28 +4051,28 @@ private lemma integral_trace_rho_orthogonal {m : ℕ} (lam : Partition m)
       linear_combination -hfix / 2
     rw [hrange_bot, finrank_bot, Nat.cast_zero]
 
-private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
+private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : qD m)
     (g : Matrix (Fin m) (Fin m) ℂ) :
-    LinearMap.trace ℂ (V (partShiftOne lam)) (rho (partShiftOne lam) g) =
+    LinearMap.trace ℂ (V (qg lam)) (rho (qg lam) g) =
       g.det * LinearMap.trace ℂ (V lam) (rho lam g) := by
-  let detP : MatPoly m := leadingMinorPoly ⟨m - 1, Nat.sub_lt hm one_pos⟩
+  let detP : MatPoly m := qH ⟨m - 1, Nat.sub_lt hm one_pos⟩
   have hdetP_ne : detP ≠ 0 := by
     intro h0
     have h1 := congrArg (matEval (1 : Matrix (Fin m) (Fin m) ℂ)) h0
-    rw [matEval_leadingMinor_last hm, Matrix.det_one, map_zero] at h1
+    rw [zK hm, Matrix.det_one, map_zero] at h1
     exact one_ne_zero h1
   have hmatAct_detP : ∀ h : Matrix (Fin m) (Fin m) ℂ, matAct h detP = MvPolynomial.C h.det * detP := by
     intro h
-    apply matPoly_ext_eval
+    apply ql
     intro X
-    rw [matEval_matAct, map_mul, matEval_leadingMinor_last hm, matEval_leadingMinor_last hm,
+    rw [qK, map_mul, zK hm, zK hm,
       Matrix.det_mul]
     dsimp only [matEval]
     rw [MvPolynomial.aeval_C, Algebra.algebraMap_self, RingHom.id_apply, mul_comm]
-  have hmul_mem : ∀ f ∈ V lam, detP * f ∈ V (partShiftOne lam) := by
+  have hmul_mem : ∀ f ∈ V lam, detP * f ∈ V (qg           lam) := by
     intro f hf
-    let e0 : Partition m := ⟨fun _ => 0, fun _ _ _ => le_rfl⟩
-    let e1 : Partition m := ⟨fun _ => 1, fun _ _ _ => le_rfl⟩
+    let e0 : qD m := ⟨fun _ => 0, fun _ _ _ => le_rfl⟩
+    let e1 : qD m := ⟨fun _ => 1, fun _ _ _ => le_rfl⟩
     have hdet_in : detP ∈ V e1 := by
       have he1_hw : hwPoly e1 = detP := by
         have := hwPoly_shiftOne hm e0
@@ -4082,16 +4082,16 @@ private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
           have hc : colExp e0 k = 0 := by
             dsimp [colExp, e0]; split_ifs <;> rfl
           rw [hc, pow_zero]
-        have hsh : partShiftOne e0 = e1 := by
-          apply Subtype.ext; ext i; simp [partShiftOne, e0, e1]
+        have hsh : qg           e0 = e1 := by
+          apply Subtype.ext; ext i; simp [qg, e0, e1]
         rw [hsh, h0, mul_one] at this
         exact this
-      rw [← he1_hw]; exact hwPoly_mem_V e1
-    have hadd : partAdd e1 lam = partShiftOne lam := by
-      apply Subtype.ext; ext i; dsimp [partAdd, e1, partShiftOne]; omega
+      rw [← he1_hw]; exact zC e1
+    have hadd : partAdd e1 lam = qg           lam := by
+      apply Subtype.ext; ext i; dsimp [partAdd, e1, qg]; omega
     rw [← hadd]
     exact V_mul_mem e1 lam hdet_in hf
-  let Φ : V lam →ₗ[ℂ] V (partShiftOne lam) :=
+  let Φ : V lam →ₗ[ℂ] V (qg lam) :=
     { toFun := fun v => ⟨detP * v.1, hmul_mem v.1 v.2⟩
       map_add' := fun u v => by apply Subtype.ext; exact mul_add _ _ _
       map_smul' := fun c v => by apply Subtype.ext; exact mul_smul_comm _ _ _ }
@@ -4103,7 +4103,7 @@ private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
     exact (mul_eq_zero.mp h0).resolve_left hdetP_ne
   have hΦ_surj : Function.Surjective Φ := by
     intro w
-    have hw_mem : w.1 ∈ V (partShiftOne lam) := w.2
+    have hw_mem : w.1 ∈ V (qg lam) := w.2
     suffices h : ∃ v ∈ V lam, detP * v = w.1 by
       obtain ⟨v, hv, heq⟩ := h
       exact ⟨⟨v, hv⟩, Subtype.ext heq⟩
@@ -4111,7 +4111,7 @@ private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
     · rintro _ ⟨h, rfl⟩
       refine ⟨h.det • matAct h (hwPoly lam),
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨h, rfl⟩), ?_⟩
-      change detP * (h.det • matAct h (hwPoly lam)) = matAct h (hwPoly (partShiftOne lam))
+      change detP * (h.det • matAct h (hwPoly lam)) = matAct h (hwPoly (qg lam))
       rw [hwPoly_shiftOne hm lam, map_mul, hmatAct_detP h, MvPolynomial.smul_eq_C_mul]
       ring
     · exact ⟨0, Submodule.zero_mem _, mul_zero _⟩
@@ -4119,18 +4119,18 @@ private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
       exact ⟨vx + vy, Submodule.add_mem _ hvx hvy, mul_add _ _ _⟩
     · rintro c x _ ⟨vx, hvx, rfl⟩
       exact ⟨c • vx, Submodule.smul_mem _ c hvx, mul_smul_comm _ _ _⟩
-  let eEquiv : V lam ≃ₗ[ℂ] V (partShiftOne lam) := LinearEquiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩
-  have hinter : rho (partShiftOne lam) g =
+  let eEquiv : V lam ≃ₗ[ℂ] V (qg lam) := LinearEquiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩
+  have hinter : rho (qg lam) g =
       (eEquiv.toLinearMap.comp (g.det • rho lam g)).comp eEquiv.symm.toLinearMap := by
     apply LinearMap.ext; intro w
     obtain ⟨v, rfl⟩ := eEquiv.surjective w
     apply Subtype.ext
-    have hL : (rho (partShiftOne lam) g (eEquiv v)).1 = matAct g (detP * v.1) := rfl
+    have hL : (rho (qg lam) g (eEquiv v)).1 = matAct g (detP * v.1) := rfl
     have hR : (eEquiv ((g.det • rho lam g) (eEquiv.symm (eEquiv v)))).1 =
         detP * (g.det • matAct g v.1) := by
       rw [eEquiv.symm_apply_apply]
       rfl
-    change (rho (partShiftOne lam) g (eEquiv v)).1 =
+    change (rho (qg lam) g (eEquiv v)).1 =
       (eEquiv ((g.det • rho lam g) (eEquiv.symm (eEquiv v)))).1
     rw [hL, hR, map_mul, hmatAct_detP g, MvPolynomial.smul_eq_C_mul]
     ring
@@ -4139,7 +4139,7 @@ private lemma trace_rho_shiftOne {m : ℕ} (hm : 0 < m) (lam : Partition m)
   rw [LinearEquiv.conj_apply] at htr_conj
   rw [htr_conj, map_smul, smul_eq_mul]
 
-private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : Partition m)
+private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : qD m)
     [MeasurableSpace (Orthogonal m)] [BorelSpace (Orthogonal m)]
     (ν : Measure (Orthogonal m)) [ν.IsHaarMeasure] [IsProbabilityMeasure ν] :
     ∫ O : Orthogonal m,
@@ -4148,14 +4148,14 @@ private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : Pa
           ν.restrict {O : Orthogonal m | O.val.det = -1}) =
       (if ∀ i : Fin m, Even (lam.1 i) then (1 : ℂ) else 0) -
         (if ∀ i : Fin m, Odd (lam.1 i) then (1 : ℂ) else 0) := by
-  have : CompactSpace (Orthogonal m) := compactSpace_orthogonal m
-  have : SecondCountableTopology (Orthogonal m) := secondCountable_orthogonal m
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : CompactSpace (Orthogonal m) := zz m
+  have : SecondCountableTopology (Orthogonal m) := zj m
+  have : FiniteDimensional ℂ (V lam) := qa lam
   rw [orthogonal_integral_negative hm ν]
   let f1 : Orthogonal m → ℂ := fun O =>
     LinearMap.trace ℂ (V lam) (rho lam (O.val.map Complex.ofReal))
   let f2 : Orthogonal m → ℂ := fun O =>
-    LinearMap.trace ℂ (V (partShiftOne lam)) (rho (partShiftOne lam) (O.val.map Complex.ofReal))
+    LinearMap.trace ℂ (V (qg lam)) (rho (qg lam) (O.val.map Complex.ofReal))
   have hfun : (fun O : Orthogonal m => (1 - (O.val.det : ℂ)) * f1 O) =
       (fun O : Orthogonal m => f1 O - f2 O) := by
     ext O
@@ -4165,11 +4165,11 @@ private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : Pa
       exact (RingHom.map_det Complex.ofRealHom O.val).symm
     rw [trace_rho_shiftOne hm lam (O.val.map Complex.ofReal), hdet]
     ring
-  have hf_cont : ∀ (mu : Partition m),
+  have hf_cont : ∀ (mu : qD m),
       Continuous (fun O : Orthogonal m =>
         LinearMap.trace ℂ (V mu) (rho mu (O.val.map Complex.ofReal))) := by
     intro mu
-    have : FiniteDimensional ℂ (V mu) := finiteDimensional_V mu
+    have : FiniteDimensional ℂ (V mu) := qa mu
     let e := Module.finBasis ℂ (V mu)
     have htr : (fun O : Orthogonal m =>
         LinearMap.trace ℂ (V mu) (rho mu (O.val.map Complex.ofReal))) =
@@ -4180,7 +4180,7 @@ private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : Pa
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V mu)
     let projV : MatPoly m →ₗ[ℂ] V mu := (V mu).projectionOnto W' hcompl
     let φ : MatPoly m →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((e.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly (e i).1 φ
+    obtain ⟨q, hq⟩ := qY (e i).1 φ
     have heq : (fun O : Orthogonal m =>
         LinearMap.toMatrix e e (rho mu (O.val.map Complex.ofReal)) i i) =
         (fun O : Orthogonal m => matEval (O.val.map Complex.ofReal) q) := by
@@ -4197,12 +4197,12 @@ private lemma integral_trace_rho_orthogonal_neg {m : ℕ} (hm : 0 < m) (lam : Pa
         continuous_subtype_val
       exact Complex.continuous_ofReal.comp
         (continuous_pi_iff.mp (continuous_pi_iff.mp hval a) b)
-    exact (poly_func_continuous q).comp hemb_cont
-  rw [hfun, integral_sub (continuous_integrable (hf_cont lam))
-    (continuous_integrable (hf_cont (partShiftOne lam)))]
-  rw [integral_trace_rho_orthogonal lam ν, integral_trace_rho_orthogonal (partShiftOne lam) ν]
-  have hiff : (∀ i : Fin m, Even ((partShiftOne lam).1 i)) ↔ (∀ i : Fin m, Odd (lam.1 i)) := by
-    simp only [partShiftOne, Nat.even_add_one, Nat.not_even_iff_odd]
+    exact (qy q).comp hemb_cont
+  rw [hfun, integral_sub (qC (hf_cont lam))
+    (qC (hf_cont (qg lam)))]
+  rw [integral_trace_rho_orthogonal lam ν, integral_trace_rho_orthogonal (qg lam) ν]
+  have hiff : (∀ i : Fin m, Even ((qg           lam).1 i)) ↔ (∀ i : Fin m, Odd (lam.1 i)) := by
+    simp only [qg, Nat.even_add_one, Nat.not_even_iff_odd]
   simp [hiff]
 
 end PolyReps
@@ -4211,16 +4211,16 @@ end PolyReps
 
 section BranchingRule
 
-private def partSum {m : ℕ} (lam : Partition m) : ℕ :=
+private def partSum {m : ℕ} (lam : qD m) : ℕ :=
   ∑ i : Fin m, lam.1 i
 
-private def Interlaces {n : ℕ} (mu : Partition n) (lam : Partition (n + 1)) : Prop :=
+private def zr {n : ℕ} (mu : qD n) (lam : qD (n + 1)) : Prop :=
   ∀ i : Fin n, lam.1 i.succ ≤ mu.1 i ∧ mu.1 i ≤ lam.1 i.castSucc
 
-private def partZero (m : ℕ) : Partition m :=
+private def partZero (m : ℕ) : qD m :=
   ⟨fun _ => 0, fun _ _ _ => le_rfl⟩
 
-private def colPart {m : ℕ} (r : Fin m) : Partition m :=
+private def colPart {m : ℕ} (r : Fin m) : qD m :=
   ⟨fun i => if i ≤ r then 1 else 0, by
     intro a b hab
     dsimp only
@@ -4228,10 +4228,10 @@ private def colPart {m : ℕ} (r : Fin m) : Partition m :=
     · rw [if_pos hb, if_pos (le_trans hab hb)]
     · rw [if_neg hb]; split_ifs <;> omega⟩
 
-private def partSmul {m : ℕ} (k : ℕ) (a : Partition m) : Partition m :=
+private def zh {m : ℕ} (k : ℕ) (a : qD m) : qD m :=
   ⟨fun i => k * a.1 i, fun _ _ hab => Nat.mul_le_mul_left k (a.2 hab)⟩
 
-private def partFinsetSum {m : ℕ} {ι : Type*} (s : Finset ι) (a : ι → Partition m) : Partition m :=
+private def zQ {m : ℕ} {ι : Type*} (s : Finset ι) (a : ι → qD m) : qD m :=
   ⟨fun i => ∑ x ∈ s, (a x).1 i, fun _ _ hab => Finset.sum_le_sum fun x _ => (a x).2 hab⟩
 
 private lemma hwPoly_zero (m : ℕ) : hwPoly (partZero m) = 1 := by
@@ -4242,9 +4242,9 @@ private lemma hwPoly_zero (m : ℕ) : hwPoly (partZero m) = 1 := by
 
 private lemma one_mem_V_zero (m : ℕ) : (1 : MatPoly m) ∈ V (partZero m) := by
   rw [← hwPoly_zero m]
-  exact hwPoly_mem_V (partZero m)
+  exact zC (partZero m)
 
-private lemma hwPoly_colPart {m : ℕ} (r : Fin m) : hwPoly (colPart r) = leadingMinorPoly r := by
+private lemma hwPoly_colPart {m : ℕ} (r : Fin m) : hwPoly (colPart r) = qH               r := by
   dsimp only [hwPoly]
   rw [Finset.prod_eq_single r]
   · have hc : colExp (colPart r) r = 1 := by
@@ -4277,46 +4277,46 @@ private lemma hwPoly_colPart {m : ℕ} (r : Fin m) : hwPoly (colPart r) = leadin
     rw [hc, pow_zero]
   · intro h; exact absurd (Finset.mem_univ r) h
 
-private lemma leadingMinorPoly_mem_V {m : ℕ} (r : Fin m) : leadingMinorPoly r ∈ V (colPart r) := by
+private lemma leadingMinorPoly_mem_V {m : ℕ} (r : Fin m) : qH               r ∈ V (colPart r) := by
   rw [← hwPoly_colPart r]
-  exact hwPoly_mem_V (colPart r)
+  exact zC (colPart r)
 
-private lemma V_pow_mem {m : ℕ} (a : Partition m) {f : MatPoly m} (hf : f ∈ V a) (k : ℕ) :
-    f ^ k ∈ V (partSmul k a) := by
+private lemma V_pow_mem {m : ℕ} (a : qD m) {f : MatPoly m} (hf : f ∈ V a) (k : ℕ) :
+    f ^ k ∈ V (zh       k a) := by
   induction k with
   | zero =>
-    have h0 : partSmul 0 a = partZero m := by
-      apply Subtype.ext; ext i; simp [partSmul, partZero]
+    have h0 : zh       0 a = partZero m := by
+      apply Subtype.ext; ext i; simp [zh, partZero]
     rw [pow_zero, h0]
     exact one_mem_V_zero m
   | succ k ih =>
-    have hadd : partSmul (k + 1) a = partAdd (partSmul k a) a := by
-      apply Subtype.ext; ext i; dsimp [partSmul, partAdd]; ring
+    have hadd : zh       (k + 1) a = partAdd (zh       k a) a := by
+      apply Subtype.ext; ext i; dsimp [zh, partAdd]; ring
     rw [pow_succ, hadd]
-    exact V_mul_mem (partSmul k a) a ih hf
+    exact V_mul_mem (zh k a) a ih hf
 
 private lemma V_finsetProd_mem {m : ℕ} {ι : Type*} [DecidableEq ι] (s : Finset ι)
-    (a : ι → Partition m) (f : ι → MatPoly m) (hf : ∀ x ∈ s, f x ∈ V (a x)) :
-    (∏ x ∈ s, f x) ∈ V (partFinsetSum s a) := by
+    (a : ι → qD m) (f : ι → MatPoly m) (hf : ∀ x ∈ s, f x ∈ V (a x)) :
+    (∏ x ∈ s, f x) ∈ V (zQ            s a) := by
   induction s using Finset.induction with
   | empty =>
-    have h0 : partFinsetSum ∅ a = partZero m := by
-      apply Subtype.ext; ext i; simp [partFinsetSum, partZero]
+    have h0 : zQ            ∅ a = partZero m := by
+      apply Subtype.ext; ext i; simp [zQ, partZero]
     rw [Finset.prod_empty, h0]
     exact one_mem_V_zero m
   | insert x s hx ih =>
-    have hadd : partFinsetSum (insert x s) a = partAdd (a x) (partFinsetSum s a) := by
+    have hadd : zQ            (insert x s) a = partAdd (a x) (zQ            s a) := by
       apply Subtype.ext; ext i
-      dsimp only [partFinsetSum, partAdd]
+      dsimp only [zQ, partAdd]
       exact Finset.sum_insert hx
     rw [Finset.prod_insert hx, hadd]
-    exact V_mul_mem (a x) (partFinsetSum s a) (hf x (Finset.mem_insert_self x s))
+    exact V_mul_mem (a x) (zQ s a) (hf x (Finset.mem_insert_self x s))
       (ih fun y hy => hf y (Finset.mem_insert_of_mem hy))
 
 /-! #### Unit-Triangular Inverses & Block-Diagonal Operations -/
 
 private lemma isUnitUpperTri_mul {m : ℕ} {U₁ U₂ : Matrix (Fin m) (Fin m) ℂ}
-    (h₁ : IsUnitUpperTri U₁) (h₂ : IsUnitUpperTri U₂) : IsUnitUpperTri (U₁ * U₂) := by
+    (h₁ : qI             U₁) (h₂ : qI             U₂) : qI             (U₁ * U₂) := by
   refine ⟨fun i => ?_, fun i j hji => ?_⟩
   · rw [Matrix.mul_apply, Finset.sum_eq_single i]
     · rw [h₁.1 i, h₂.1 i, mul_one]
@@ -4332,22 +4332,22 @@ private lemma isUnitUpperTri_mul {m : ℕ} {U₁ U₂ : Matrix (Fin m) (Fin m) �
     · have hik : i ≤ k := not_lt.mp hki
       rw [h₂.2 k j (lt_of_lt_of_le hji hik), mul_zero]
 
-private lemma isUnitLowerTri_iff_transpose {m : ℕ} (L : Matrix (Fin m) (Fin m) ℂ) :
-    IsUnitLowerTri L ↔ IsUnitUpperTri Lᵀ := by
+private lemma qq {m : ℕ} (L : Matrix (Fin m) (Fin m) ℂ) :
+    qO             L ↔ qI             Lᵀ := by
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨h1, fun i j hji => h2 j i hji⟩
   · rintro ⟨h1, h2⟩; exact ⟨h1, fun i j hij => h2 j i hij⟩
 
 private lemma isUnitLowerTri_mul {m : ℕ} {L₁ L₂ : Matrix (Fin m) (Fin m) ℂ}
-    (h₁ : IsUnitLowerTri L₁) (h₂ : IsUnitLowerTri L₂) : IsUnitLowerTri (L₁ * L₂) := by
-  rw [isUnitLowerTri_iff_transpose, Matrix.transpose_mul]
-  exact isUnitUpperTri_mul ((isUnitLowerTri_iff_transpose L₂).mp h₂)
-    ((isUnitLowerTri_iff_transpose L₁).mp h₁)
+    (h₁ : qO             L₁) (h₂ : qO             L₂) : qO             (L₁ * L₂) := by
+  rw [qq, Matrix.transpose_mul]
+  exact isUnitUpperTri_mul ((qq L₂).mp h₂)
+    ((qq L₁).mp h₁)
 
 private lemma elemUpper_mul_neg {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ) :
-    elemUpper i j s * elemUpper i j (-s) = 1 := by
+    qG        i j s * qG        i j (-s) = 1 := by
   ext a b
-  dsimp only [elemUpper]
+  dsimp only [qG]
   rw [Matrix.mul_apply]
   by_cases ha : a = i
   · subst ha
@@ -4374,20 +4374,20 @@ private lemma elemUpper_mul_neg {m : ℕ} {i j : Fin m} (hij : i < j) (s : ℂ) 
     · intro h; exact absurd (Finset.mem_univ a) h
 
 private lemma exists_unitUpper_inv {m : ℕ} (U : Matrix (Fin m) (Fin m) ℂ)
-    (hU : IsUnitUpperTri U) :
-    ∃ U' : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri U' ∧ U * U' = 1 ∧ U' * U = 1 := by
-  refine unitUpper_induction
-    (fun M => ∃ M' : Matrix (Fin m) (Fin m) ℂ, IsUnitUpperTri M' ∧ M * M' = 1 ∧ M' * M = 1)
+    (hU : qI U) :
+    ∃ U' : Matrix (Fin m) (Fin m) ℂ, qI             U' ∧ U * U' = 1 ∧ U' * U = 1 := by
+  refine zt
+    (fun M => ∃ M' : Matrix (Fin m) (Fin m) ℂ, qI M' ∧ M * M' = 1 ∧ M' * M = 1)
     ⟨1, ⟨fun i => Matrix.one_apply_eq i, fun _ _ h => Matrix.one_apply_ne h.ne'⟩, mul_one 1, mul_one 1⟩
     (fun i j hij s M _ ⟨M', hM'tri, hMM', hM'M⟩ => ?_) U hU
-  refine ⟨M' * elemUpper i j (-s), isUnitUpperTri_mul hM'tri (elemUpper_isUnitUpperTri hij (-s)),
+  refine ⟨M' * qG i j (-s), isUnitUpperTri_mul hM'tri (elemUpper_isUnitUpperTri hij (-s)),
     ?_, ?_⟩
-  · calc (elemUpper i j s * M) * (M' * elemUpper i j (-s))
-        = elemUpper i j s * (M * M') * elemUpper i j (-s) := by simp only [Matrix.mul_assoc]
-      _ = elemUpper i j s * elemUpper i j (-s) := by rw [hMM', mul_one]
+  · calc (qG i j s * M) * (M' * qG i j (-s))
+        = qG        i j s * (M * M') * qG        i j (-s) := by simp only [Matrix.mul_assoc]
+      _ = qG        i j s * qG        i j (-s) := by rw [hMM', mul_one]
       _ = 1 := elemUpper_mul_neg hij s
-  · calc (M' * elemUpper i j (-s)) * (elemUpper i j s * M)
-        = M' * (elemUpper i j (-s) * elemUpper i j s) * M := by simp only [Matrix.mul_assoc]
+  · calc (M' * qG i j (-s)) * (qG i j s * M)
+        = M' * (qG        i j (-s) * qG        i j s) * M := by simp only [Matrix.mul_assoc]
       _ = M' * M := by
           have hneg := elemUpper_mul_neg hij (-s)
           rw [neg_neg] at hneg
@@ -4395,16 +4395,16 @@ private lemma exists_unitUpper_inv {m : ℕ} (U : Matrix (Fin m) (Fin m) ℂ)
       _ = 1 := hM'M
 
 private lemma exists_unitLower_inv {m : ℕ} (L : Matrix (Fin m) (Fin m) ℂ)
-    (hL : IsUnitLowerTri L) :
-    ∃ L' : Matrix (Fin m) (Fin m) ℂ, IsUnitLowerTri L' ∧ L * L' = 1 ∧ L' * L = 1 := by
-  obtain ⟨U', hU'tri, hLU, hUL⟩ := exists_unitUpper_inv Lᵀ ((isUnitLowerTri_iff_transpose L).mp hL)
-  refine ⟨U'ᵀ, (isUnitLowerTri_iff_transpose U'ᵀ).mpr (by simpa using hU'tri), ?_, ?_⟩
+    (hL : qO L) :
+    ∃ L' : Matrix (Fin m) (Fin m) ℂ, qO             L' ∧ L * L' = 1 ∧ L' * L = 1 := by
+  obtain ⟨U', hU'tri, hLU, hUL⟩ := exists_unitUpper_inv Lᵀ ((qq L).mp hL)
+  refine ⟨U'ᵀ, (qq                           U'ᵀ).mpr (by simpa using hU'tri), ?_, ?_⟩
   · have h := congrArg Matrix.transpose hUL
     simpa [Matrix.transpose_mul] using h
   · have h := congrArg Matrix.transpose hLU
     simpa [Matrix.transpose_mul] using h
 
-private def blockDiag {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
+private def qA {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
   Matrix.of fun i j =>
     Fin.lastCases
@@ -4412,106 +4412,106 @@ private def blockDiag {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
       (fun i' => Fin.lastCases 0 (fun j' => M i' j') j)
       i
 
-private lemma blockDiag_castSucc_castSucc {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
-    (i j : Fin n) : blockDiag M c i.castSucc j.castSucc = M i j := by
-  simp [blockDiag]
+private lemma qh {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
+    (i j : Fin n) : qA        M c i.castSucc j.castSucc = M i j := by
+  simp [qA]
 
-private lemma blockDiag_castSucc_last {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
-    (i : Fin n) : blockDiag M c i.castSucc (Fin.last n) = 0 := by
-  simp [blockDiag]
+private lemma zP {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
+    (i : Fin n) : qA        M c i.castSucc (Fin.last n) = 0 := by
+  simp [qA]
 
-private lemma blockDiag_last_castSucc {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
-    (j : Fin n) : blockDiag M c (Fin.last n) j.castSucc = 0 := by
-  simp [blockDiag]
+private lemma zO {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ)
+    (j : Fin n) : qA        M c (Fin.last n) j.castSucc = 0 := by
+  simp [qA]
 
-private lemma blockDiag_last_last {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
-    blockDiag M c (Fin.last n) (Fin.last n) = c := by
-  simp [blockDiag]
+private lemma zu {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
+    qA        M c (Fin.last n) (Fin.last n) = c := by
+  simp [qA]
 
 private lemma blockDiag_one (n : ℕ) :
-    blockDiag (1 : Matrix (Fin n) (Fin n) ℂ) 1 = 1 := by
+    qA        (1 : Matrix (Fin n) (Fin n) ℂ) 1 = 1 := by
   ext i j
   refine Fin.lastCases ?_ (fun i' => ?_) i
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag]
-    · simp [blockDiag, Matrix.one_apply_ne (Fin.castSucc_lt_last j').ne']
+    · simp [qA]
+    · simp [qA, Matrix.one_apply_ne (Fin.castSucc_lt_last j').ne']
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag, Matrix.one_apply_ne (Fin.castSucc_lt_last i').ne]
+    · simp [qA, Matrix.one_apply_ne (Fin.castSucc_lt_last i').ne]
     · by_cases h : i' = j'
-      · subst h; simp [blockDiag]
+      · subst h; simp [qA]
       · have h' : i'.castSucc ≠ j'.castSucc := fun he => h (Fin.castSucc_injective n he)
-        simp [blockDiag, Matrix.one_apply_ne h, Matrix.one_apply_ne h']
+        simp [qA, Matrix.one_apply_ne h, Matrix.one_apply_ne h']
 
-private lemma blockDiag_mul {n : ℕ} (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ) (c₁ c₂ : ℂ) :
-    blockDiag M₁ c₁ * blockDiag M₂ c₂ = blockDiag (M₁ * M₂) (c₁ * c₂) := by
+private lemma qU {n : ℕ} (M₁ M₂ : Matrix (Fin n) (Fin n) ℂ) (c₁ c₂ : ℂ) :
+    qA        M₁ c₁ * qA        M₂ c₂ = qA        (M₁ * M₂) (c₁ * c₂) := by
   ext i j
   rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
   refine Fin.lastCases ?_ (fun i' => ?_) i
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag]
-    · simp [blockDiag]
+    · simp [qA]
+    · simp [qA]
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag]
-    · simp [blockDiag, Matrix.mul_apply]
+    · simp [qA]
+    · simp [qA, Matrix.mul_apply]
 
-private lemma blockDiag_diagonal {n : ℕ} (t : Fin n → ℂ) (c : ℂ) :
-    blockDiag (Matrix.diagonal t) c = Matrix.diagonal (Fin.snoc t c) := by
+private lemma qe {n : ℕ} (t : Fin n → ℂ) (c : ℂ) :
+    qA        (Matrix.diagonal t) c = Matrix.diagonal (Fin.snoc t c) := by
   ext i j
   refine Fin.lastCases ?_ (fun i' => ?_) i
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag, Matrix.diagonal]
-    · simp [blockDiag, Matrix.diagonal, (Fin.castSucc_lt_last j').ne']
+    · simp [qA, Matrix.diagonal]
+    · simp [qA, Matrix.diagonal, (Fin.castSucc_lt_last j').ne']
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simp [blockDiag, Matrix.diagonal, (Fin.castSucc_lt_last i').ne]
+    · simp [qA, Matrix.diagonal, (Fin.castSucc_lt_last i').ne]
     · by_cases h : i' = j'
-      · subst h; simp [blockDiag, Matrix.diagonal]
+      · subst h; simp [qA, Matrix.diagonal]
       · have h' : i'.castSucc ≠ j'.castSucc := fun he => h (Fin.castSucc_injective n he)
-        simp [blockDiag, Matrix.diagonal, h, h']
+        simp [qA, Matrix.diagonal, h, h']
 
 private lemma blockDiag_isUnitUpperTri {n : ℕ} {U : Matrix (Fin n) (Fin n) ℂ}
-    (hU : IsUnitUpperTri U) : IsUnitUpperTri (blockDiag U 1) := by
+    (hU : qI             U) : qI             (qA        U 1) := by
   refine ⟨fun i => ?_, fun i j => ?_⟩
   · refine Fin.lastCases ?_ (fun i' => ?_) i
-    · simp [blockDiag]
-    · simp [blockDiag, hU.1 i']
+    · simp [qA]
+    · simp [qA, hU.1 i']
   · refine Fin.lastCases ?_ (fun i' => ?_) i
     · refine Fin.lastCases ?_ (fun j' => ?_) j
       · intro hji; exact absurd hji (lt_irrefl _)
-      · intro _; simp [blockDiag]
+      · intro _; simp [qA]
     · refine Fin.lastCases ?_ (fun j' => ?_) j
       · intro hji; exact absurd hji (not_lt_of_ge (Fin.le_last _))
       · intro hji
-        simp only [blockDiag_castSucc_castSucc]
+        simp only [qh]
         exact hU.2 i' j' hji
 
 private lemma blockDiag_isUnitLowerTri {n : ℕ} {L : Matrix (Fin n) (Fin n) ℂ}
-    (hL : IsUnitLowerTri L) : IsUnitLowerTri (blockDiag L 1) := by
+    (hL : qO             L) : qO             (qA        L 1) := by
   refine ⟨fun i => ?_, fun i j => ?_⟩
   · refine Fin.lastCases ?_ (fun i' => ?_) i
-    · simp [blockDiag]
-    · simp [blockDiag, hL.1 i']
+    · simp [qA]
+    · simp [qA, hL.1 i']
   · refine Fin.lastCases ?_ (fun i' => ?_) i
     · refine Fin.lastCases ?_ (fun j' => ?_) j
       · intro hij; exact absurd hij (lt_irrefl _)
       · intro hij; exact absurd hij (not_lt_of_ge (Fin.le_last _))
     · refine Fin.lastCases ?_ (fun j' => ?_) j
-      · intro _; simp [blockDiag]
+      · intro _; simp [qA]
       · intro hij
-        simp only [blockDiag_castSucc_castSucc]
+        simp only [qh]
         exact hL.2 i' j' hij
 
 private lemma blockDiag_elemUpper {n : ℕ} (i j : Fin n) (s : ℂ) :
-    blockDiag (elemUpper i j s) 1 = elemUpper i.castSucc j.castSucc s := by
+    qA        (qG        i j s) 1 = qG        i.castSucc j.castSucc s := by
   ext a b
   refine Fin.lastCases ?_ (fun a' => ?_) a
   · refine Fin.lastCases ?_ (fun b' => ?_) b
-    · simp [blockDiag, elemUpper, (Fin.castSucc_lt_last i).ne']
-    · simp [blockDiag, elemUpper, Matrix.one_apply_ne (Fin.castSucc_lt_last b').ne',
+    · simp [qA, qG, (Fin.castSucc_lt_last i).ne']
+    · simp [qA, qG, Matrix.one_apply_ne (Fin.castSucc_lt_last b').ne',
         (Fin.castSucc_lt_last i).ne']
   · refine Fin.lastCases ?_ (fun b' => ?_) b
-    · simp [blockDiag, elemUpper, Matrix.one_apply_ne (Fin.castSucc_lt_last a').ne,
+    · simp [qA, qG, Matrix.one_apply_ne (Fin.castSucc_lt_last a').ne,
         (Fin.castSucc_lt_last j).ne']
-    · simp only [blockDiag_castSucc_castSucc, elemUpper, Matrix.add_apply, Matrix.of_apply]
+    · simp only [qh, qG, Matrix.add_apply, Matrix.of_apply]
       have h1 : a'.castSucc = i.castSucc ↔ a' = i := Fin.castSucc_inj
       have h2 : b'.castSucc = j.castSucc ↔ b' = j := Fin.castSucc_inj
       have h3 : (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) a'.castSucc b'.castSucc =
@@ -4522,15 +4522,15 @@ private lemma blockDiag_elemUpper {n : ℕ} (i j : Fin n) (s : ℂ) :
       simp only [h1, h2, h3]
 
 private lemma blockDiag_continuous {n : ℕ} :
-    Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => blockDiag M 1) := by
+    Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => qA        M 1) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
   refine Fin.lastCases ?_ (fun i' => ?_) i
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simpa [blockDiag] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (1 : ℂ)))
-    · simpa [blockDiag] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (0 : ℂ)))
+    · simpa [qA] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (1 : ℂ)))
+    · simpa [qA] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (0 : ℂ)))
   · refine Fin.lastCases ?_ (fun j' => ?_) j
-    · simpa [blockDiag] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (0 : ℂ)))
-    · simpa [blockDiag] using
+    · simpa [qA] using (continuous_const : Continuous (fun _ : Matrix (Fin n) (Fin n) ℂ => (0 : ℂ)))
+    · simpa [qA] using
         (continuous_pi_iff.mp (continuous_pi_iff.mp continuous_id i') j')
 
 /-! #### Swap Matrices, `tildeMinorPoly`, `J0`, and Explicit Branching Vectors `F_branch` -/
@@ -4538,7 +4538,7 @@ private lemma blockDiag_continuous {n : ℕ} :
 private def swapMat {n : ℕ} (k : Fin n) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
   Matrix.of fun a b => if a = Equiv.swap k.castSucc (Fin.last n) b then 1 else 0
 
-private lemma mul_swapMat_apply {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
+private lemma zR {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
     (k : Fin n) (a b : Fin (n + 1)) :
     (X * swapMat k) a b = X a (Equiv.swap k.castSucc (Fin.last n) b) := by
   rw [Matrix.mul_apply, Finset.sum_eq_single (Equiv.swap k.castSucc (Fin.last n) b)]
@@ -4546,25 +4546,25 @@ private lemma mul_swapMat_apply {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin (n + 1)
   · intro r _ hr; simp [swapMat, hr]
   · intro h; exact absurd (Finset.mem_univ _) h
 
-private def tildeMinorPoly {n : ℕ} (k : Fin n) : MatPoly (n + 1) :=
-  matAct (swapMat k) (leadingMinorPoly k.castSucc)
+private def qj {n : ℕ} (k : Fin n) : MatPoly (n + 1) :=
+  matAct (swapMat k) (qH k.castSucc)
 
 private lemma tildeMinorPoly_mem_V {n : ℕ} (k : Fin n) :
-    tildeMinorPoly k ∈ V (colPart k.castSucc) :=
-  matAct_mem_V (colPart k.castSucc) (swapMat k) (leadingMinorPoly_mem_V k.castSucc)
+    qj k ∈ V (colPart k.castSucc) :=
+  zb (colPart k.castSucc) (swapMat k) (leadingMinorPoly_mem_V k.castSucc)
 
-private lemma matEval_tildeMinorPoly {n : ℕ} (k : Fin n)
+private lemma qw {n : ℕ} (k : Fin n)
     (X : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :
-    matEval X (tildeMinorPoly k) = leadingMinor k.castSucc (X * swapMat k) := by
-  rw [tildeMinorPoly, matEval_matAct, matEval_leadingMinorPoly]
+    matEval X (qj             k) = qJ           k.castSucc (X * swapMat k) := by
+  rw [qj, qK, qQ]
 
-private lemma matAct_blockDiag_unitUpper_tildeMinorPoly {n : ℕ} (k : Fin n)
-    {U : Matrix (Fin n) (Fin n) ℂ} (hU : IsUnitUpperTri U) :
-    matAct (blockDiag U 1) (tildeMinorPoly k) = tildeMinorPoly k := by
-  apply matPoly_ext_eval
+private lemma zU {n : ℕ} (k : Fin n)
+    {U : Matrix (Fin n) (Fin n) ℂ} (hU : qI U) :
+    matAct (qA        U 1) (qj             k) = qj             k := by
+  apply ql
   intro X
-  rw [matEval_matAct, matEval_tildeMinorPoly, matEval_tildeMinorPoly]
-  dsimp only [leadingMinor]
+  rw [qK, qw, qw]
+  dsimp only [qJ]
   let hk : k.castSucc.val + 1 ≤ n + 1 := Nat.succ_le_of_lt k.castSucc.isLt
   let Usub : Matrix (Fin (k.castSucc.val + 1)) (Fin (k.castSucc.val + 1)) ℂ :=
     Matrix.of fun a b =>
@@ -4572,15 +4572,15 @@ private lemma matAct_blockDiag_unitUpper_tildeMinorPoly {n : ℕ} (k : Fin n)
         if hb : b.val < k.val then U ⟨a.val, lt_trans ha k.isLt⟩ ⟨b.val, lt_trans hb k.isLt⟩
         else 0
       else if a = b then 1 else 0
-  have hsub : ((X * blockDiag U 1) * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) =
+  have hsub : ((X * qA U 1) * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) =
       (X * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) * Usub := by
     ext a b
     simp only [Matrix.submatrix_apply, Matrix.mul_apply]
-    change ((X * blockDiag U 1) * swapMat k) (Fin.castLE hk a) (Fin.castLE hk b) =
+    change ((X * qA U 1) * swapMat k) (Fin.castLE hk a) (Fin.castLE hk b) =
       ∑ r : Fin (k.castSucc.val + 1),
         (X * swapMat k) (Fin.castLE hk a) (Fin.castLE hk r) * Usub r b
-    rw [mul_swapMat_apply]
-    simp_rw [mul_swapMat_apply]
+    rw [zR]
+    simp_rw [zR]
     rw [Matrix.mul_apply]
     by_cases hb : b.val < k.val
     · have hbsw : Equiv.swap k.castSucc (Fin.last n) (Fin.castLE hk b) =
@@ -4591,8 +4591,8 @@ private lemma matAct_blockDiag_unitUpper_tildeMinorPoly {n : ℕ} (k : Fin n)
           have : b.val = n := congrArg Fin.val h
           omega
         rw [Equiv.swap_apply_of_ne_of_ne hne1 hne2]; ext; rfl
-      rw [hbsw, Fin.sum_univ_castSucc, blockDiag_last_castSucc, mul_zero, add_zero]
-      simp_rw [blockDiag_castSucc_castSucc]
+      rw [hbsw, Fin.sum_univ_castSucc, zO, mul_zero, add_zero]
+      simp_rw [qh]
       have hLHS_filter : ∑ i : Fin n, X (Fin.castLE hk a) i.castSucc *
             U i ⟨b.val, lt_trans hb k.isLt⟩ =
           ∑ i ∈ Finset.univ.filter (fun i : Fin n => i.val < k.val),
@@ -4636,9 +4636,9 @@ private lemma matAct_blockDiag_unitUpper_tildeMinorPoly {n : ℕ} (k : Fin n)
         have h1 : Fin.castLE hk b = k.castSucc := Fin.ext hb_eq
         rw [h1, Equiv.swap_apply_left]
       rw [hbsw, Fin.sum_univ_castSucc]
-      have h0 : ∑ i : Fin n, X (Fin.castLE hk a) i.castSucc * blockDiag U 1 i.castSucc (Fin.last n) = 0 :=
-        Finset.sum_eq_zero fun i _ => by rw [blockDiag_castSucc_last, mul_zero]
-      rw [h0, zero_add, blockDiag_last_last, mul_one]
+      have h0 : ∑ i : Fin n, X (Fin.castLE hk a) i.castSucc * qA U 1 i.castSucc (Fin.last n) = 0 :=
+        Finset.sum_eq_zero fun i _ => by rw [zP, mul_zero]
+      rw [h0, zero_add, zu, mul_one]
       rw [Finset.sum_eq_single b]
       · simp [Usub, hb, hbsw]
       · intro r _ hrb
@@ -4668,19 +4668,19 @@ private lemma matAct_blockDiag_unitUpper_tildeMinorPoly {n : ℕ} (k : Fin n)
 
 private lemma matAct_blockDiag_diagonal_tildeMinorPoly {n : ℕ} (k : Fin n)
     (t : Fin n → ℂ) (c : ℂ) :
-    matAct (blockDiag (Matrix.diagonal t) c) (tildeMinorPoly k) =
-      (c * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i < k), t i) • tildeMinorPoly k := by
-  apply matPoly_ext_eval
+    matAct (qA (Matrix.diagonal t) c) (qj k) =
+      (c * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i < k), t i) • qj             k := by
+  apply ql
   intro X
-  rw [matEval_matAct, map_smul, smul_eq_mul, matEval_tildeMinorPoly, matEval_tildeMinorPoly]
-  dsimp only [leadingMinor]
+  rw [qK, map_smul, smul_eq_mul, qw, qw]
+  dsimp only [qJ]
   let hk : k.castSucc.val + 1 ≤ n + 1 := Nat.succ_le_of_lt k.castSucc.isLt
   let dVec : Fin (k.castSucc.val + 1) → ℂ := fun b =>
     if hb : b.val < k.val then t ⟨b.val, lt_trans hb k.isLt⟩ else c
-  have hsub : ((X * blockDiag (Matrix.diagonal t) c) * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) =
+  have hsub : ((X * qA (Matrix.diagonal t) c) * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) =
       (X * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk) * Matrix.diagonal dVec := by
     ext a b
-    simp only [Matrix.submatrix_apply, Matrix.mul_diagonal, mul_swapMat_apply, blockDiag_diagonal]
+    simp only [Matrix.submatrix_apply, Matrix.mul_diagonal, zR, qe]
     by_cases hb : b.val < k.val
     · have hbsw : Equiv.swap k.castSucc (Fin.last n) (Fin.castLE hk b) =
           (⟨b.val, lt_trans hb k.isLt⟩ : Fin n).castSucc := by
@@ -4728,12 +4728,12 @@ private lemma matAct_blockDiag_diagonal_tildeMinorPoly {n : ℕ} (k : Fin n)
 
 private lemma matAct_blockDiag_diagonal_leadingMinor_castSucc {n : ℕ} (k : Fin n)
     (t : Fin n → ℂ) (c : ℂ) :
-    matAct (blockDiag (Matrix.diagonal t) c) (leadingMinorPoly k.castSucc) =
-      (∏ i ∈ Finset.univ.filter (fun i : Fin n => i ≤ k), t i) • leadingMinorPoly k.castSucc := by
-  apply matPoly_ext_eval
+    matAct (qA (Matrix.diagonal t) c) (qH k.castSucc) =
+      (∏ i ∈ Finset.univ.filter (fun i : Fin n => i ≤ k), t i) • qH               k.castSucc := by
+  apply ql
   intro X
-  rw [matEval_matAct, map_smul, smul_eq_mul, matEval_leadingMinorPoly, matEval_leadingMinorPoly,
-    blockDiag_diagonal, leadingMinor_mul_diagonal_right, mul_comm]
+  rw [qK, map_smul, smul_eq_mul, qQ, qQ,
+    qe, zs, mul_comm]
   congr 1
   refine Finset.prod_bij
     (fun i _ => ⟨i.val, lt_of_le_of_lt (Nat.le_of_lt_succ i.isLt) k.isLt⟩)
@@ -4748,13 +4748,13 @@ private lemma matAct_blockDiag_diagonal_leadingMinor_castSucc {n : ℕ} (k : Fin
 
 private lemma matAct_blockDiag_diagonal_leadingMinor_last {n : ℕ}
     (t : Fin n → ℂ) (c : ℂ) :
-    matAct (blockDiag (Matrix.diagonal t) c) (leadingMinorPoly (Fin.last n)) =
-      (c * ∏ i : Fin n, t i) • leadingMinorPoly (Fin.last n) := by
-  apply matPoly_ext_eval
+    matAct (qA (Matrix.diagonal t) c) (qH (Fin.last n)) =
+      (c * ∏ i : Fin n, t i) • qH               (Fin.last n) := by
+  apply ql
   intro X
   have hlast : (Fin.last n : Fin (n + 1)) = ⟨(n + 1) - 1, Nat.sub_lt (Nat.succ_pos n) one_pos⟩ := rfl
-  rw [matEval_matAct, map_smul, smul_eq_mul, hlast, matEval_leadingMinor_last (Nat.succ_pos n),
-    matEval_leadingMinor_last (Nat.succ_pos n), Matrix.det_mul, blockDiag_diagonal,
+  rw [qK, map_smul, smul_eq_mul, hlast, zK (Nat.succ_pos n),
+    zK (Nat.succ_pos n), Matrix.det_mul, qe,
     Matrix.det_diagonal, Fin.prod_univ_castSucc, mul_comm]
   congr 1
   simp [Fin.snoc_castSucc, Fin.snoc_last, mul_comm]
@@ -4762,27 +4762,27 @@ private lemma matAct_blockDiag_diagonal_leadingMinor_last {n : ℕ}
 private def J0 (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
   Matrix.of fun a b => if a = b ∨ b = Fin.last n then 1 else 0
 
-private lemma J0_isUnitUpperTri (n : ℕ) : IsUnitUpperTri (J0 n) := by
+private lemma J0_isUnitUpperTri (n : ℕ) : qI             (J0 n) := by
   refine ⟨fun i => by simp [J0], fun i j hji => ?_⟩
   have h1 : i ≠ j := hji.ne'
   have h2 : j ≠ Fin.last n := (lt_of_lt_of_le hji (Fin.le_last i)).ne
   simp [J0, h1, h2]
 
 private lemma leadingMinor_J0 {n : ℕ} (r : Fin (n + 1)) :
-    leadingMinor r (J0 n) = 1 := by
-  have h1 := leadingMinor_mul_unitUpper_right r (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
+    qJ           r (J0 n) = 1 := by
+  have h1 := zE r (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
     (J0 n) (J0_isUnitUpperTri n)
-  rw [one_mul, leadingMinor_one] at h1
+  rw [one_mul, zy] at h1
   exact h1
 
 private lemma matEval_J0_tildeMinorPoly {n : ℕ} (k : Fin n) :
-    matEval (J0 n) (tildeMinorPoly k) = 1 := by
-  rw [matEval_tildeMinorPoly]
-  dsimp only [leadingMinor]
+    matEval (J0 n) (qj             k) = 1 := by
+  rw [qw]
+  dsimp only [qJ]
   let hk : k.castSucc.val + 1 ≤ n + 1 := Nat.succ_le_of_lt k.castSucc.isLt
   have htri : ((J0 n * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk)).BlockTriangular id := by
     intro a b hba
-    simp only [Matrix.submatrix_apply, mul_swapMat_apply, J0, Matrix.of_apply]
+    simp only [Matrix.submatrix_apply, zR, J0, Matrix.of_apply]
     have hb : b.val < k.val := by
       have ha : a.val ≤ k.val := Nat.le_of_lt_succ a.isLt
       have : b.val < a.val := hba
@@ -4799,7 +4799,7 @@ private lemma matEval_J0_tildeMinorPoly {n : ℕ} (k : Fin n) :
     simp [h1, h2]
   rw [Matrix.det_of_isUpperTriangular htri]
   refine Finset.prod_eq_one fun a _ => ?_
-  simp only [Matrix.submatrix_apply, mul_swapMat_apply, J0, Matrix.of_apply]
+  simp only [Matrix.submatrix_apply, zR, J0, Matrix.of_apply]
   by_cases ha : a.val < k.val
   · have hasw : Equiv.swap k.castSucc (Fin.last n) (Fin.castLE hk a) = Fin.castLE hk a := by
       have hne1 : Fin.castLE hk a ≠ k.castSucc := fun h => (Nat.ne_of_lt ha) (congrArg Fin.val h)
@@ -4813,32 +4813,32 @@ private lemma matEval_J0_tildeMinorPoly {n : ℕ} (k : Fin n) :
       rw [h1, Equiv.swap_apply_left]
     rw [hasw]; simp
 
-private def F_branch {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n) : MatPoly (n + 1) :=
-  leadingMinorPoly (Fin.last n) ^ lam.1 (Fin.last n) *
+private def F_branch {n : ℕ} (lam : qD (n + 1)) (mu : qD n) : MatPoly (n + 1) :=
+  qH (Fin.last n) ^ lam.1 (Fin.last n) *
     ∏ k : Fin n,
-      leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-        tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k)
+      qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+        qj k ^ (lam.1 k.castSucc - mu.1 k)
 
-private lemma F_branch_mem_V {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n)
-    (hInt : Interlaces mu lam) : F_branch lam mu ∈ V lam := by
-  have hlast : leadingMinorPoly (Fin.last n) ^ lam.1 (Fin.last n) ∈
-      V (partSmul (lam.1 (Fin.last n)) (colPart (Fin.last n))) :=
+private lemma F_branch_mem_V {n : ℕ} (lam : qD (n + 1)) (mu : qD n)
+    (hInt : zr         mu lam) : F_branch lam mu ∈ V lam := by
+  have hlast : qH (Fin.last n) ^ lam.1 (Fin.last n) ∈
+      V (zh (lam.1 (Fin.last n)) (colPart (Fin.last n))) :=
     V_pow_mem _ (leadingMinorPoly_mem_V (Fin.last n)) _
   have hprod : (∏ k : Fin n,
-      leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-        tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k)) ∈
-      V (partFinsetSum Finset.univ fun k : Fin n =>
-        partSmul (colExp lam k.castSucc) (colPart k.castSucc)) := by
+      qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+        qj k ^ (lam.1 k.castSucc - mu.1 k)) ∈
+      V (zQ Finset.univ fun k : Fin n =>
+        zh       (colExp lam k.castSucc) (colPart k.castSucc)) := by
     refine V_finsetProd_mem Finset.univ _ _ fun k _ => ?_
     have h1 := V_pow_mem (colPart k.castSucc) (leadingMinorPoly_mem_V k.castSucc)
       (mu.1 k - lam.1 k.succ)
     have h2 := V_pow_mem (colPart k.castSucc) (tildeMinorPoly_mem_V k)
       (lam.1 k.castSucc - mu.1 k)
-    have hadd : partAdd (partSmul (mu.1 k - lam.1 k.succ) (colPart k.castSucc))
-        (partSmul (lam.1 k.castSucc - mu.1 k) (colPart k.castSucc)) =
-        partSmul (colExp lam k.castSucc) (colPart k.castSucc) := by
+    have hadd : partAdd (zh (mu.1 k - lam.1 k.succ) (colPart k.castSucc))
+        (zh (lam.1 k.castSucc - mu.1 k) (colPart k.castSucc)) =
+        zh       (colExp lam k.castSucc) (colPart k.castSucc) := by
       apply Subtype.ext; ext i
-      dsimp only [partAdd, partSmul, colExp]
+      dsimp only [partAdd, zh, colExp]
       have hk : k.castSucc.val + 1 < n + 1 := Nat.succ_lt_succ k.isLt
       rw [dif_pos hk]
       have hsucc : (⟨k.castSucc.val + 1, hk⟩ : Fin (n + 1)) = k.succ := by ext; rfl
@@ -4847,11 +4847,11 @@ private lemma F_branch_mem_V {n : ℕ} (lam : Partition (n + 1)) (mu : Partition
       congr 1; omega
     rw [← hadd]
     exact V_mul_mem _ _ h1 h2
-  have htot : partAdd (partSmul (lam.1 (Fin.last n)) (colPart (Fin.last n)))
-      (partFinsetSum Finset.univ fun k : Fin n =>
-        partSmul (colExp lam k.castSucc) (colPart k.castSucc)) = lam := by
+  have htot : partAdd (zh (lam.1 (Fin.last n)) (colPart (Fin.last n)))
+      (zQ Finset.univ fun k : Fin n =>
+        zh       (colExp lam k.castSucc) (colPart k.castSucc)) = lam := by
     apply Subtype.ext; ext i
-    dsimp only [partAdd, partSmul, partFinsetSum, colPart]
+    dsimp only [partAdd, zh, zQ, colPart]
     have hlast_le : i ≤ Fin.last n := Fin.le_last i
     rw [if_pos hlast_le, mul_one]
     have hsum_all : (∑ r : Fin (n + 1), colExp lam r * if i ≤ r then 1 else 0) = lam.1 i := by
@@ -4869,47 +4869,47 @@ private lemma F_branch_mem_V {n : ℕ} (lam : Partition (n + 1)) (mu : Partition
   have hmem := V_mul_mem _ _ hlast hprod
   rwa [htot] at hmem
 
-private lemma F_branch_unitUpper_inv {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n)
-    {U : Matrix (Fin n) (Fin n) ℂ} (hU : IsUnitUpperTri U) :
-    matAct (blockDiag U 1) (F_branch lam mu) = F_branch lam mu := by
+private lemma F_branch_unitUpper_inv {n : ℕ} (lam : qD (n + 1)) (mu : qD n)
+    {U : Matrix (Fin n) (Fin n) ℂ} (hU : qI U) :
+    matAct (qA        U 1) (F_branch lam mu) = F_branch lam mu := by
   dsimp only [F_branch]
   rw [map_mul, map_pow, map_prod]
-  have hlead : ∀ r : Fin (n + 1), matAct (blockDiag U 1) (leadingMinorPoly r) = leadingMinorPoly r := by
+  have hlead : ∀ r : Fin (n + 1), matAct (qA        U 1) (qH               r) = qH               r := by
     intro r
-    apply matPoly_ext_eval; intro X
-    rw [matEval_matAct, matEval_leadingMinorPoly, matEval_leadingMinorPoly]
-    exact leadingMinor_mul_unitUpper_right r X (blockDiag U 1) (blockDiag_isUnitUpperTri hU)
+    apply ql; intro X
+    rw [qK, qQ, qQ]
+    exact zE r X (qA U 1) (blockDiag_isUnitUpperTri hU)
   rw [hlead (Fin.last n)]
   congr 1
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [map_mul, map_pow, map_pow, hlead k.castSucc, matAct_blockDiag_unitUpper_tildeMinorPoly k hU]
+  rw [map_mul, map_pow, map_pow, hlead k.castSucc, zU k hU]
 
-private lemma F_branch_diag_weight {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n)
-    (hInt : Interlaces mu lam) (t : Fin n → ℂ) (c : ℂ) :
-    matAct (blockDiag (Matrix.diagonal t) c) (F_branch lam mu) =
+private lemma F_branch_diag_weight {n : ℕ} (lam : qD (n + 1)) (mu : qD n)
+    (hInt : zr mu lam) (t : Fin n → ℂ) (c : ℂ) :
+    matAct (qA (Matrix.diagonal t) c) (F_branch lam mu) =
       ((∏ i : Fin n, t i ^ mu.1 i) * c ^ (partSum lam - partSum mu)) • F_branch lam mu := by
   dsimp only [F_branch]
   rw [map_mul, map_pow, map_prod, matAct_blockDiag_diagonal_leadingMinor_last, smul_pow]
   have hterm : ∀ k : Fin n,
-      matAct (blockDiag (Matrix.diagonal t) c)
-        (leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-          tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k)) =
+      matAct (qA (Matrix.diagonal t) c)
+        (qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+          qj k ^ (lam.1 k.castSucc - mu.1 k)) =
       ((∏ i ∈ Finset.univ.filter (fun i : Fin n => i ≤ k), t i) ^ (mu.1 k - lam.1 k.succ) *
         (c * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i < k), t i) ^ (lam.1 k.castSucc - mu.1 k)) •
-      (leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-        tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k)) := by
+      (qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+        qj             k ^ (lam.1 k.castSucc - mu.1 k)) := by
     intro k
     rw [map_mul, map_pow, map_pow, matAct_blockDiag_diagonal_leadingMinor_castSucc,
       matAct_blockDiag_diagonal_tildeMinorPoly, smul_pow, smul_pow, smul_mul_smul_comm]
-  have hprod : (∏ k : Fin n, matAct (blockDiag (Matrix.diagonal t) c)
-        (leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-          tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k))) =
+  have hprod : (∏ k : Fin n, matAct (qA (Matrix.diagonal t) c)
+        (qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+          qj k ^ (lam.1 k.castSucc - mu.1 k))) =
       (∏ k : Fin n,
         (∏ i ∈ Finset.univ.filter (fun i : Fin n => i ≤ k), t i) ^ (mu.1 k - lam.1 k.succ) *
           (c * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i < k), t i) ^ (lam.1 k.castSucc - mu.1 k)) •
       (∏ k : Fin n,
-        leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-          tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k)) := by
+        qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+          qj             k ^ (lam.1 k.castSucc - mu.1 k)) := by
     have hsmul_prod : ∀ (s : Finset (Fin n)) (a : Fin n → ℂ) (f : Fin n → MatPoly (n + 1)),
         (∏ x ∈ s, a x • f x) = (∏ x ∈ s, a x) • (∏ x ∈ s, f x) := by
       intro s a f
@@ -4923,8 +4923,8 @@ private lemma F_branch_diag_weight {n : ℕ} (lam : Partition (n + 1)) (mu : Par
         (∏ i ∈ Finset.univ.filter (fun i : Fin n => i ≤ k), t i) ^ (mu.1 k - lam.1 k.succ) *
         (c * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i < k), t i) ^ (lam.1 k.castSucc - mu.1 k))
       (fun k : Fin n =>
-        leadingMinorPoly k.castSucc ^ (mu.1 k - lam.1 k.succ) *
-        tildeMinorPoly k ^ (lam.1 k.castSucc - mu.1 k))
+        qH k.castSucc ^ (mu.1 k - lam.1 k.succ) *
+        qj k ^ (lam.1 k.castSucc - mu.1 k))
   rw [hprod, smul_mul_smul_comm]
   congr 1
   -- Match the scalar exponents of `c` and each `t i`!
@@ -5066,23 +5066,23 @@ private lemma F_branch_diag_weight {n : ℕ} (lam : Partition (n + 1)) (mu : Par
     _ = (∏ i : Fin n, t i ^ mu.1 i) * c ^ (partSum lam - partSum mu) := by
         rw [ht_prod, ← pow_add, hc_exp]
 
-private lemma matEval_J0_F_branch {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n) :
+private lemma matEval_J0_F_branch {n : ℕ} (lam : qD (n + 1)) (mu : qD n) :
     matEval (J0 n) (F_branch lam mu) = 1 := by
   dsimp only [F_branch]
-  rw [map_mul, map_pow, matEval_leadingMinorPoly, leadingMinor_J0, one_pow, one_mul, map_prod]
+  rw [map_mul, map_pow, qQ, leadingMinor_J0, one_pow, one_mul, map_prod]
   refine Finset.prod_eq_one fun k _ => ?_
-  rw [map_mul, map_pow, map_pow, matEval_leadingMinorPoly, leadingMinor_J0,
+  rw [map_mul, map_pow, map_pow, qQ, leadingMinor_J0,
     matEval_J0_tildeMinorPoly, one_pow, one_pow, one_mul]
 
 /-! #### Partial LDU Uniqueness & Exact Weight Constraints on `W_hw` -/
 
-private def W_hw {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n → ℕ) (d : ℕ) :
+private def W_hw {n : ℕ} (lam : qD (n + 1)) (γ : Fin n → ℕ) (d : ℕ) :
     Submodule ℂ (V lam) where
   carrier := {v : V lam |
-    (∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U →
-      matAct (blockDiag U 1) v.1 = v.1) ∧
+    (∀ U : Matrix (Fin n) (Fin n) ℂ, qI U →
+      matAct (qA U 1) v.1 = v.1) ∧
     (∀ (t : Fin n → ℂ) (c : ℂ),
-      matAct (blockDiag (Matrix.diagonal t) c) v.1 =
+      matAct (qA (Matrix.diagonal t) c) v.1 =
         ((∏ i : Fin n, t i ^ γ i) * c ^ d) • v.1)}
   add_mem' {u v} hu hv :=
     ⟨fun U hU => by change matAct _ (u.1 + v.1) = u.1 + v.1; rw [map_add, hu.1 U hU, hv.1 U hU],
@@ -5096,13 +5096,13 @@ private def W_hw {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n → ℕ) (d : �
        change matAct _ (a • v.1) = _ • (a • v.1)
        rw [map_smul, hv.2 t c, smul_comm]⟩
 
-private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
+private lemma zd {n : ℕ} (lam : qD (n + 1))
     (γ : Fin n → ℕ) (d : ℕ) {f : V lam} (hf : f ∈ W_hw lam γ d)
     (hJ0 : matEval (J0 n) f.1 = 0) : f = 0 := by
   apply Subtype.ext
   change f.1 = 0
   let q : MatPoly (n + 1) :=
-    (∏ r : Fin (n + 1), leadingMinorPoly r) * (∏ k : Fin n, tildeMinorPoly k)
+    (∏ r : Fin (n + 1), qH r) * (∏ k : Fin n, qj k)
   have hq_ne : q ≠ 0 := by
     intro h0
     have h1 := congrArg (matEval (J0 n)) h0
@@ -5110,35 +5110,35 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
     have h2 : matEval (J0 n) q = 1 := by
       dsimp only [q]
       rw [map_mul, map_prod, map_prod]
-      have ha : (∏ r : Fin (n + 1), matEval (J0 n) (leadingMinorPoly r)) = 1 :=
-        Finset.prod_eq_one fun r _ => by rw [matEval_leadingMinorPoly, leadingMinor_J0]
-      have hb : (∏ k : Fin n, matEval (J0 n) (tildeMinorPoly k)) = 1 :=
+      have ha : (∏ r : Fin (n + 1), matEval (J0 n) (qH r)) = 1 :=
+        Finset.prod_eq_one fun r _ => by rw [qQ, leadingMinor_J0]
+      have hb : (∏ k : Fin n, matEval (J0 n) (qj k)) = 1 :=
         Finset.prod_eq_one fun k _ => matEval_J0_tildeMinorPoly k
       rw [ha, hb, one_mul]
     rw [h2] at h1; exact one_ne_zero h1
-  apply mvPoly_eq_zero_of_eval_ne_zero f.1 q hq_ne
+  apply zJ f.1 q hq_ne
   intro x hqx
   let X : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := Matrix.of fun i j => x (i, j)
-  have hminors_all : ∀ r : Fin (n + 1), leadingMinor r X ≠ 0 := by
+  have hminors_all : ∀ r : Fin (n + 1), qJ           r X ≠ 0 := by
     intro r hr
     apply hqx
     change matEval X q = 0
     dsimp only [q]
     rw [map_mul, map_prod]
-    have h0 : ∏ j : Fin (n + 1), matEval X (leadingMinorPoly j) = 0 :=
-      Finset.prod_eq_zero (Finset.mem_univ r) (by rw [matEval_leadingMinorPoly]; exact hr)
+    have h0 : ∏ j : Fin (n + 1), matEval X (qH j) = 0 :=
+      Finset.prod_eq_zero (Finset.mem_univ r) (by rw [qQ]; exact hr)
     rw [h0, zero_mul]
-  have htilde_all : ∀ k : Fin n, matEval X (tildeMinorPoly k) ≠ 0 := by
+  have htilde_all : ∀ k : Fin n, matEval X (qj             k) ≠ 0 := by
     intro k hk
     apply hqx
     change matEval X q = 0
     dsimp only [q]
     rw [map_mul, map_prod, map_prod]
-    have h0 : ∏ j : Fin n, matEval X (tildeMinorPoly j) = 0 :=
+    have h0 : ∏ j : Fin n, matEval X (qj j) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ k) hk
     rw [h0, mul_zero]
   let A : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => X i.castSucc j.castSucc
-  have hA_minors : ∀ k : Fin n, leadingMinor k A ≠ 0 := by
+  have hA_minors : ∀ k : Fin n, qJ           k A ≠ 0 := by
     intro k
     have hsub : A.submatrix (Fin.castLE (Nat.succ_le_of_lt k.isLt))
         (Fin.castLE (Nat.succ_le_of_lt k.isLt)) =
@@ -5152,15 +5152,15 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
   obtain ⟨LA', hLA'tri, hLA_inv, hLA'_inv⟩ := exists_unitLower_inv LA hLAtri
   obtain ⟨UA', hUA'tri, hUA_inv, hUA'_inv⟩ := exists_unitUpper_inv UA hUAtri
   let Y : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
-    blockDiag LA' 1 * X * blockDiag UA' 1
+    qA LA' 1 * X * qA UA' 1
   have hY_tl : ∀ i j : Fin n, Y i.castSucc j.castSucc = if i = j then dA i else 0 := by
     intro i j
-    have hprod : (blockDiag LA' 1 * X * blockDiag UA' 1) i.castSucc j.castSucc =
+    have hprod : (qA LA' 1 * X * qA UA' 1) i.castSucc j.castSucc =
         (LA' * A * UA') i j := by
-      simp only [Matrix.mul_apply, Fin.sum_univ_castSucc, blockDiag_castSucc_castSucc,
-        blockDiag_castSucc_last, blockDiag_last_castSucc, mul_zero, zero_mul, add_zero]
+      simp only [Matrix.mul_apply, Fin.sum_univ_castSucc, qh,
+        zP, zO, mul_zero, zero_mul, add_zero]
       rfl
-    change (blockDiag LA' 1 * X * blockDiag UA' 1) i.castSucc j.castSucc = _
+    change (qA LA' 1 * X * qA UA' 1) i.castSucc j.castSucc = _
     rw [hprod, hAeq]
     have hcancel : LA' * (LA * Matrix.diagonal dA * UA) * UA' = Matrix.diagonal dA := by
       calc LA' * (LA * Matrix.diagonal dA * UA) * UA'
@@ -5174,7 +5174,7 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
       else if i = Fin.last n then
         Fin.lastCases 0 (fun j' => -Y (Fin.last n) j'.castSucc / dA j') j
       else 0
-  have hL2_tri : IsUnitLowerTri L2 := by
+  have hL2_tri : qO             L2 := by
     refine ⟨fun i => by simp [L2], fun i j hij => ?_⟩
     have hne : i ≠ j := hij.ne
     have hnotlast : i ≠ Fin.last n := (lt_of_lt_of_le hij (Fin.le_last j)).ne
@@ -5220,32 +5220,32 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
       have h0 : L2 i.castSucc r = 0 := by simp [L2, Ne.symm hri, hnotlast]
       rw [h0, zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
-  let Ltot' : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := L2 * blockDiag LA' 1
-  have hLtot'_tri : IsUnitLowerTri Ltot' :=
+  let Ltot' : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := L2 * qA LA' 1
+  have hLtot'_tri : qO Ltot' :=
     isUnitLowerTri_mul hL2_tri (blockDiag_isUnitLowerTri hLA'tri)
   obtain ⟨Ltot, hLtot_tri, hLtot_r, hLtot_l⟩ := exists_unitLower_inv Ltot' hLtot'_tri
-  have hXeq : X = Ltot * Z * blockDiag UA 1 := by
+  have hXeq : X = Ltot * Z * qA        UA 1 := by
     dsimp only [Z, Y, Ltot']
-    have hUcancel : blockDiag UA' 1 * blockDiag UA 1 = 1 := by
-      rw [blockDiag_mul, hUA'_inv, mul_one, blockDiag_one]
+    have hUcancel : qA        UA' 1 * qA        UA 1 = 1 := by
+      rw [qU, hUA'_inv, mul_one, blockDiag_one]
     calc X = 1 * X * 1 := by rw [one_mul, mul_one]
-      _ = (Ltot * (L2 * blockDiag LA' 1)) * X * (blockDiag UA' 1 * blockDiag UA 1) := by
+      _ = (Ltot * (L2 * qA        LA' 1)) * X * (qA        UA' 1 * qA        UA 1) := by
           rw [hLtot_l, hUcancel]
-      _ = Ltot * (L2 * (blockDiag LA' 1 * X * blockDiag UA' 1)) * blockDiag UA 1 := by
+      _ = Ltot * (L2 * (qA        LA' 1 * X * qA        UA' 1)) * qA        UA 1 := by
           simp only [Matrix.mul_assoc]
   have hw_ne : ∀ k : Fin n, w k ≠ 0 := by
     intro k hwk
     apply htilde_all k
-    rw [hXeq, matEval_tildeMinorPoly, Matrix.mul_assoc Ltot, Matrix.mul_assoc Ltot,
-      leadingMinor_mul_unitLower_left k.castSucc Ltot _ hLtot_tri]
-    have hUinv := congrArg (matEval Z) (matAct_blockDiag_unitUpper_tildeMinorPoly k hUAtri)
-    rw [matEval_matAct, matEval_tildeMinorPoly, matEval_tildeMinorPoly] at hUinv
+    rw [hXeq, qw, Matrix.mul_assoc Ltot, Matrix.mul_assoc Ltot,
+      zW k.castSucc Ltot _ hLtot_tri]
+    have hUinv := congrArg (matEval Z) (zU k hUAtri)
+    rw [qK, qw, qw] at hUinv
     rw [hUinv]
-    dsimp only [leadingMinor]
+    dsimp only [qJ]
     let hk : k.castSucc.val + 1 ≤ n + 1 := Nat.succ_le_of_lt k.castSucc.isLt
     have htri : ((Z * swapMat k).submatrix (Fin.castLE hk) (Fin.castLE hk)).BlockTriangular id := by
       intro a b hba
-      simp only [Matrix.submatrix_apply, mul_swapMat_apply]
+      simp only [Matrix.submatrix_apply, zR]
       have hb : b.val < k.val := by
         have ha : a.val ≤ k.val := Nat.le_of_lt_succ a.isLt
         have : b.val < a.val := hba
@@ -5265,12 +5265,12 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
       rw [if_neg hne_ab]
     rw [Matrix.det_of_isUpperTriangular htri]
     refine Finset.prod_eq_zero (Finset.mem_univ (Fin.last k.castSucc.val)) ?_
-    simp only [Matrix.submatrix_apply, mul_swapMat_apply]
+    simp only [Matrix.submatrix_apply, zR]
     have hlast_eq : Fin.castLE hk (Fin.last k.castSucc.val) = k.castSucc := by ext; rfl
     rw [hlast_eq, Equiv.swap_apply_left, hZ_tr k, hwk]
   have hZ_factor : Z = Matrix.diagonal (Fin.snoc w s) * J0 n *
-      blockDiag (Matrix.diagonal (fun i : Fin n => dA i / w i)) 1 := by
-    rw [blockDiag_diagonal]
+      qA        (Matrix.diagonal (fun i : Fin n => dA i / w i)) 1 := by
+    rw [qe]
     ext a b
     rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
     refine Fin.lastCases ?_ (fun a' => ?_) a
@@ -5287,24 +5287,24 @@ private lemma W_hw_eval_J0_eq_zero_imp_zero {n : ℕ} (lam : Partition (n + 1))
         · have h' : a'.castSucc ≠ b'.castSucc := fun he => h (Fin.castSucc_injective n he)
           rw [if_neg h, if_neg h', mul_zero, zero_mul]
   change matEval X f.1 = 0
-  rw [hXeq, ← matEval_matAct, hf.1 UA hUAtri, V_left_unitLower_inv lam f.2 Ltot Z hLtot_tri,
-    hZ_factor, ← matEval_matAct, hf.2, map_smul, smul_eq_mul, V_left_diagonal_weight lam f.2,
+  rw [hXeq, ← qK, hf.1 UA hUAtri, zH lam f.2 Ltot Z hLtot_tri,
+    hZ_factor, ← qK, hf.2, map_smul, smul_eq_mul, qn lam f.2,
     hJ0, mul_zero, mul_zero]
 
-private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n → ℕ) (d : ℕ)
+private lemma W_hw_constraints {n : ℕ} (lam : qD (n + 1)) (γ : Fin n → ℕ) (d : ℕ)
     {f : V lam} (hf : f ∈ W_hw lam γ d) (hf_ne : f ≠ 0) :
     (∀ i : Fin n, lam.1 i.succ ≤ γ i ∧ γ i ≤ lam.1 i.castSucc) ∧
       d = partSum lam - ∑ i : Fin n, γ i := by
   have hJ0_ne : matEval (J0 n) f.1 ≠ 0 :=
-    fun h0 => hf_ne (W_hw_eval_J0_eq_zero_imp_zero lam γ d hf h0)
+    fun h0 => hf_ne (zd lam γ d hf h0)
   have hsum : partSum lam = (∑ i : Fin n, γ i) + d := by
-    have hL := V_left_diagonal_weight lam f.2 (fun _ : Fin (n + 1) => (2 : ℂ)) (J0 n)
-    have hR : matEval (J0 n * blockDiag (Matrix.diagonal (fun _ : Fin n => (2 : ℂ))) 2) f.1 =
+    have hL := qn lam f.2 (fun _ : Fin (n + 1) => (2 : ℂ)) (J0 n)
+    have hR : matEval (J0 n * qA (Matrix.diagonal (fun _ : Fin n => (2 : ℂ))) 2) f.1 =
         ((∏ i : Fin n, (2 : ℂ) ^ γ i) * (2 : ℂ) ^ d) * matEval (J0 n) f.1 := by
-      rw [← matEval_matAct, hf.2, map_smul, smul_eq_mul]
+      rw [← qK, hf.2, map_smul, smul_eq_mul]
     have hcomm : Matrix.diagonal (fun _ : Fin (n + 1) => (2 : ℂ)) * J0 n =
-        J0 n * blockDiag (Matrix.diagonal (fun _ : Fin n => (2 : ℂ))) 2 := by
-      rw [blockDiag_diagonal]
+        J0 n * qA        (Matrix.diagonal (fun _ : Fin n => (2 : ℂ))) 2 := by
+      rw [qe]
       ext a b
       rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
       have hsn : Fin.snoc (α := fun _ => ℂ) (fun _ : Fin n => (2 : ℂ)) (2 : ℂ) b = 2 := by
@@ -5356,8 +5356,8 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
         simp only [AlgHom.comp_apply, MvPolynomial.aeval_X, Zpoly, Zε, Matrix.of_apply]
         split_ifs <;> simp
       have hZfac : Zε = Matrix.diagonal (fun r : Fin (n + 1) => if r = i.castSucc then ε else 1) *
-          J0 n * blockDiag (Matrix.diagonal (fun r : Fin n => if r = i then ε⁻¹ else 1)) 1 := by
-        rw [blockDiag_diagonal]
+          J0 n * qA        (Matrix.diagonal (fun r : Fin n => if r = i then ε⁻¹ else 1)) 1 := by
+        rw [qe]
         ext a b
         rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
         dsimp only [Zε, Matrix.of_apply]
@@ -5380,7 +5380,7 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
             · rw [hb]; simp [J0, ha, (Fin.castSucc_lt_last i).ne]
             · simp [hb]
       have hfev : matEval Zε f.1 = ε ^ lam.1 i.castSucc * (ε⁻¹) ^ γ i * matEval (J0 n) f.1 := by
-        rw [hZfac, ← matEval_matAct, hf.2, map_smul, smul_eq_mul, V_left_diagonal_weight lam f.2]
+        rw [hZfac, ← qK, hf.2, map_smul, smul_eq_mul, qn lam f.2]
         have hp1 : (∏ r : Fin (n + 1), (if r = i.castSucc then ε else 1) ^ lam.1 r) =
             ε ^ lam.1 i.castSucc := by
           rw [Finset.prod_eq_single i.castSucc]
@@ -5438,7 +5438,7 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
         split_ifs <;> simp
       let Lε : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
         1 + Matrix.of fun a b => if a = k.succ ∧ b = k.castSucc then -ε⁻¹ else 0
-      have hLε_tri : IsUnitLowerTri Lε := by
+      have hLε_tri : qO             Lε := by
         refine ⟨fun a => ?_, fun a b hab => ?_⟩
         · have hnot : ¬ (a = k.succ ∧ a = k.castSucc) := by
             rintro ⟨h1, h2⟩; rw [h1] at h2; exact (Fin.castSucc_lt_succ (i := k)).ne' h2
@@ -5449,22 +5449,22 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
       let DL : Fin (n + 1) → ℂ := fun a => if a = k.succ then (ε + 1) / ε else 1
       let DR : Fin n → ℂ := fun b => if b = k then ε else 1
       let Uε : Matrix (Fin n) (Fin n) ℂ :=
-        if hk : k.val + 1 < n then elemUpper k ⟨k.val + 1, hk⟩ ε⁻¹ else 1
-      have hUε_tri : IsUnitUpperTri Uε := by
+        if hk : k.val + 1 < n then qG k ⟨k.val + 1, hk⟩ ε⁻¹ else 1
+      have hUε_tri : qI             Uε := by
         dsimp only [Uε]
         split_ifs with hk
         · exact elemUpper_isUnitUpperTri (by change k.val < k.val + 1; omega) ε⁻¹
         · exact ⟨fun a => Matrix.one_apply_eq a, fun _ _ h => Matrix.one_apply_ne h.ne'⟩
       have hMfac : Mε = Lε * Matrix.diagonal DL * J0 n *
-          blockDiag (Matrix.diagonal DR) 1 * blockDiag Uε 1 := by
+          qA        (Matrix.diagonal DR) 1 * qA        Uε 1 := by
         -- Compute step by step!
-        have hstep1 : Matrix.diagonal DL * J0 n * blockDiag (Matrix.diagonal DR) 1 *
-            blockDiag Uε 1 = Matrix.of fun a b =>
+        have hstep1 : Matrix.diagonal DL * J0 n * qA (Matrix.diagonal DR) 1 *
+            qA Uε 1 = Matrix.of fun a b =>
               if a = k.castSucc ∧ b = k.castSucc then ε
               else if a = k.castSucc ∧ b = k.succ then 1
               else if a = k.succ ∧ (b = k.succ ∨ b = Fin.last n) then (ε + 1) / ε
               else J0 n a b := by
-          rw [Matrix.mul_assoc (Matrix.diagonal DL * J0 n), blockDiag_mul, mul_one, Matrix.mul_assoc]
+          rw [Matrix.mul_assoc (Matrix.diagonal DL * J0 n), qU, mul_one, Matrix.mul_assoc]
           ext a b
           rw [Matrix.diagonal_mul]
           have hDU : (Matrix.diagonal DR * Uε) = Matrix.of fun r c =>
@@ -5476,7 +5476,7 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
             dsimp only [DR, Uε, Matrix.of_apply]
             by_cases hk : k.val + 1 < n
             · rw [dif_pos hk]
-              simp only [elemUpper, Matrix.add_apply, Matrix.of_apply]
+              simp only [qG, Matrix.add_apply, Matrix.of_apply]
               by_cases hrk : r = k
               · rw [hrk, if_pos rfl]
                 by_cases hck : c = k
@@ -5512,23 +5512,23 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
             if r = k ∧ c = k then ε
             else if r = k ∧ c.val = k.val + 1 then 1
             else if r = c then 1 else 0
-          have hJDU : (J0 n * blockDiag M0 1) a b =
+          have hJDU : (J0 n * qA M0 1) a b =
               if a = k.castSucc ∧ b = k.castSucc then ε
               else if a = k.castSucc ∧ b = k.succ then 1
               else J0 n a b := by
             rw [Matrix.mul_apply, Fin.sum_univ_castSucc]
             refine Fin.lastCases ?_ (fun b' => ?_) b
-            · have h0 : ∑ r : Fin n, J0 n a r.castSucc * blockDiag M0 1 r.castSucc (Fin.last n) = 0 :=
-                Finset.sum_eq_zero fun r _ => by rw [blockDiag_castSucc_last, mul_zero]
-              rw [h0, zero_add, blockDiag_last_last, mul_one]
+            · have h0 : ∑ r : Fin n, J0 n a r.castSucc * qA M0 1 r.castSucc (Fin.last n) = 0 :=
+                Finset.sum_eq_zero fun r _ => by rw [zP, mul_zero]
+              rw [h0, zero_add, zu, mul_one]
               have h1 : ¬ (a = k.castSucc ∧ Fin.last n = k.castSucc) :=
                 fun h => (Fin.castSucc_lt_last k).ne' h.2
               rw [if_neg h1]
               by_cases h2 : a = k.castSucc ∧ Fin.last n = k.succ
               · rw [if_pos h2]; simp [J0]
               · rw [if_neg h2]
-            · rw [blockDiag_last_castSucc, mul_zero, add_zero]
-              simp_rw [blockDiag_castSucc_castSucc, M0, Matrix.of_apply]
+            · rw [zO, mul_zero, add_zero]
+              simp_rw [qh, M0, Matrix.of_apply]
               by_cases hb'k : b' = k
               · subst hb'k
                 rw [Finset.sum_eq_single b']
@@ -5654,9 +5654,9 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
           rw [hsum, add_zero]
           simp [ha2]
       have hfev : matEval Mε f.1 = ((ε + 1) / ε) ^ lam.1 k.succ * ε ^ γ k * matEval (J0 n) f.1 := by
-        rw [hMfac, ← matEval_matAct, hf.1 Uε hUε_tri, ← matEval_matAct, hf.2, map_smul, smul_eq_mul,
-          Matrix.mul_assoc Lε, V_left_unitLower_inv lam f.2 Lε _ hLε_tri,
-          V_left_diagonal_weight lam f.2]
+        rw [hMfac, ← qK, hf.1 Uε hUε_tri, ← qK, hf.2, map_smul, smul_eq_mul,
+          Matrix.mul_assoc Lε, zH lam f.2 Lε _ hLε_tri,
+          qn lam f.2]
         have hpL : (∏ a : Fin (n + 1), DL a ^ lam.1 a) = ((ε + 1) / ε) ^ lam.1 k.succ := by
           rw [Finset.prod_eq_single k.succ]
           · simp [DL]
@@ -5693,16 +5693,16 @@ private lemma W_hw_constraints {n : ℕ} (lam : Partition (n + 1)) (γ : Fin n �
   refine ⟨fun i => ⟨hge_lower i, hle_upper i⟩, ?_⟩
   omega
 
-private lemma finrank_pos_of_ne_zero {E : Type*} [AddCommGroup E] [Module ℂ E]
+private lemma zi {E : Type*} [AddCommGroup E] [Module ℂ E]
     {S : Submodule ℂ E} [FiniteDimensional ℂ S] {x : S} (hx : x ≠ 0) :
     0 < Module.finrank ℂ S := by
   have : Nontrivial S := ⟨⟨x, 0, hx⟩⟩
   exact Module.finrank_pos
 
-private lemma finrank_W_hw_of_interlaces {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n)
-    (hInt : Interlaces mu lam) :
+private lemma finrank_W_hw_of_interlaces {n : ℕ} (lam : qD (n + 1)) (mu : qD n)
+    (hInt : zr mu lam) :
     Module.finrank ℂ (W_hw lam mu.1 (partSum lam - partSum mu)) = 1 := by
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : FiniteDimensional ℂ (V lam) := qa lam
   let evJ0 : W_hw lam mu.1 (partSum lam - partSum mu) →ₗ[ℂ] ℂ :=
     { toFun := fun v => matEval (J0 n) v.1.1
       map_add' := fun x y => map_add _ _ _
@@ -5710,7 +5710,7 @@ private lemma finrank_W_hw_of_interlaces {n : ℕ} (lam : Partition (n + 1)) (mu
   have hinj : Function.Injective evJ0 := by
     rw [injective_iff_map_eq_zero]
     intro v hv
-    exact Subtype.ext (W_hw_eval_J0_eq_zero_imp_zero lam mu.1 _ v.2 hv)
+    exact Subtype.ext (zd lam mu.1 _ v.2 hv)
   have hle : Module.finrank ℂ (W_hw lam mu.1 (partSum lam - partSum mu)) ≤ 1 := by
     calc Module.finrank ℂ (W_hw lam mu.1 (partSum lam - partSum mu))
         ≤ Module.finrank ℂ ℂ := LinearMap.finrank_le_finrank_of_injective hinj
@@ -5726,92 +5726,92 @@ private lemma finrank_W_hw_of_interlaces {n : ℕ} (lam : Partition (n + 1)) (mu
     rw [matEval_J0_F_branch, map_zero] at hev
     exact one_ne_zero hev
   have hpos : 0 < Module.finrank ℂ (W_hw lam mu.1 (partSum lam - partSum mu)) :=
-    finrank_pos_of_ne_zero hvF_ne
+    zi hvF_ne
   exact le_antisymm hle hpos
 
 /-! #### Prefix Column Weights, Unit-Lower Invariance, and Highest-Weight Isomorphism -/
 
-private def prefixColDeg {n m : ℕ} (hn : n ≤ m) (s : Fin m × Fin m →₀ ℕ) : Fin n → ℕ :=
-  fun j => colDegree s (Fin.castLE hn j)
+private def qN {n m : ℕ} (hn : n ≤ m) (s : Fin m × Fin m →₀ ℕ) : Fin n → ℕ :=
+  fun j => qB s (Fin.castLE hn j)
 
-private def prefixColWeightComp {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p : MatPoly m) :
+private def qF {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p : MatPoly m) :
     MatPoly m :=
-  ∑ s ∈ p.support.filter (fun s => prefixColDeg hn s = w), MvPolynomial.monomial s (p.coeff s)
+  ∑ s ∈ p.support.filter (fun s => qN hn s = w), MvPolynomial.monomial s (p.coeff s)
 
 private lemma prefixColDeg_add {n m : ℕ} (hn : n ≤ m) (x y : Fin m × Fin m →₀ ℕ) :
-    prefixColDeg hn (x + y) = prefixColDeg hn x + prefixColDeg hn y := by
-  ext j; exact colDegree_add_apply x y (Fin.castLE hn j)
+    qN           hn (x + y) = qN           hn x + qN           hn y := by
+  ext j; exact qf x y (Fin.castLE hn j)
 
 private lemma prefixColWeightComp_zero {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) :
-    prefixColWeightComp hn w (0 : MatPoly m) = 0 := by
-  simp [prefixColWeightComp]
+    qF                  hn w (0 : MatPoly m) = 0 := by
+  simp [qF]
 
-private lemma prefixColWeightComp_coeff {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p : MatPoly m)
+private lemma zY {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p : MatPoly m)
     (s : Fin m × Fin m →₀ ℕ) :
-    MvPolynomial.coeff s (prefixColWeightComp hn w p) =
-      if prefixColDeg hn s = w then MvPolynomial.coeff s p else 0 := by
-  dsimp only [prefixColWeightComp]
+    MvPolynomial.coeff s (qF hn w p) =
+      if qN           hn s = w then MvPolynomial.coeff s p else 0 := by
+  dsimp only [qF]
   rw [MvPolynomial.coeff_sum]
-  by_cases h : s ∈ p.support ∧ prefixColDeg hn s = w
-  · have hmem : s ∈ p.support.filter (fun s' => prefixColDeg hn s' = w) :=
+  by_cases h : s ∈ p.support ∧ qN hn s = w
+  · have hmem : s ∈ p.support.filter (fun s' => qN hn s' = w) :=
       Finset.mem_filter.mpr h
     rw [Finset.sum_eq_single_of_mem s hmem]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl, if_pos h.2]
     · intro t _ hts; rw [MvPolynomial.coeff_monomial, if_neg hts]
-  · have h0 : ∑ x ∈ p.support.filter (fun s' => prefixColDeg hn s' = w),
+  · have h0 : ∑ x ∈ p.support.filter (fun s' => qN hn s' = w),
         MvPolynomial.coeff s (MvPolynomial.monomial x (p.coeff x)) = 0 := by
       refine Finset.sum_eq_zero fun x hx => ?_
       rw [MvPolynomial.coeff_monomial, if_neg]
       rintro rfl
       exact h (Finset.mem_filter.mp hx)
     rw [h0]
-    by_cases hdeg : prefixColDeg hn s = w
+    by_cases hdeg : qN hn s = w
     · rw [if_pos hdeg]
       have hnot : s ∉ p.support := fun hs => h ⟨hs, hdeg⟩
       exact (MvPolynomial.notMem_support_iff.mp hnot).symm
     · rw [if_neg hdeg]
 
-private lemma prefixColWeightComp_add {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p q : MatPoly m) :
-    prefixColWeightComp hn w (p + q) =
-      prefixColWeightComp hn w p + prefixColWeightComp hn w q := by
+private lemma zv {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (p q : MatPoly m) :
+    qF hn w (p + q) =
+      qF                  hn w p + qF                  hn w q := by
   apply MvPolynomial.ext; intro s
-  simp only [MvPolynomial.coeff_add, prefixColWeightComp_coeff]
+  simp only [MvPolynomial.coeff_add, zY]
   split_ifs <;> simp
 
-private lemma prefixColWeightComp_smul {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (c : ℂ)
+private lemma zL {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) (c : ℂ)
     (p : MatPoly m) :
-    prefixColWeightComp hn w (c • p) = c • prefixColWeightComp hn w p := by
+    qF                  hn w (c • p) = c • qF                  hn w p := by
   apply MvPolynomial.ext; intro s
-  simp only [MvPolynomial.coeff_smul, smul_eq_mul, prefixColWeightComp_coeff]
+  simp only [MvPolynomial.coeff_smul, smul_eq_mul, zY]
   split_ifs <;> simp
 
-private def prefixColWeightCompLM {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) :
+private def zZ {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ) :
     MatPoly m →ₗ[ℂ] MatPoly m where
-  toFun := prefixColWeightComp hn w
-  map_add' := prefixColWeightComp_add hn w
-  map_smul' := prefixColWeightComp_smul hn w
+  toFun := qF hn w
+  map_add' := zv hn w
+  map_smul' := zL hn w
 
-private lemma prefixColWeightComp_eq_self_of_hom {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ)
-    {p : MatPoly m} (hp : ∀ s ∈ p.support, prefixColDeg hn s = w) :
-    prefixColWeightComp hn w p = p := by
+private lemma zA {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ)
+    {p : MatPoly m} (hp : ∀ s ∈ p.support, qN hn s = w) :
+    qF                  hn w p = p := by
   apply MvPolynomial.ext; intro s
-  rw [prefixColWeightComp_coeff]
+  rw [zY]
   by_cases hs : s ∈ p.support
   · rw [if_pos (hp s hs)]
   · have h0 : MvPolynomial.coeff s p = 0 := MvPolynomial.notMem_support_iff.mp hs
     rw [h0]; split_ifs <;> rfl
 
 private lemma prefixColWeightComp_eq_zero_of_lt {n m : ℕ} (hn : n ≤ m) (w : Fin n → ℕ)
-    {p : MatPoly m} (hp : ∀ s ∈ p.support, toLex (prefixColDeg hn s) < toLex w) :
-    prefixColWeightComp hn w p = 0 := by
+    {p : MatPoly m} (hp : ∀ s ∈ p.support, toLex (qN hn s) < toLex w) :
+    qF                  hn w p = 0 := by
   apply MvPolynomial.ext; intro s
-  rw [prefixColWeightComp_coeff, MvPolynomial.coeff_zero]
+  rw [zY, MvPolynomial.coeff_zero]
   by_cases hs : s ∈ p.support
-  · have hne : prefixColDeg hn s ≠ w := fun heq => (lt_irrefl (toLex w)) (heq ▸ hp s hs)
+  · have hne : qN hn s ≠ w := fun heq => (lt_irrefl (toLex w)) (heq ▸ hp s hs)
     rw [if_neg hne]
   · rw [MvPolynomial.notMem_support_iff.mp hs]; split_ifs <;> rfl
 
-private lemma toLex_add_lt_add_of_lt_of_le {n : ℕ} {a b c d : Fin n → ℕ}
+private lemma zM {n : ℕ} {a b c d : Fin n → ℕ}
     (h1 : toLex a < toLex b) (h2 : toLex c ≤ toLex d) :
     toLex (a + c) < toLex (b + d) := by
   obtain ⟨i, hi_eq, hi_lt⟩ := h1
@@ -5844,21 +5844,21 @@ private lemma toLex_add_le_add {n : ℕ} {a b c d : Fin n → ℕ}
       have hcomm : b + c = c + b := add_comm b c
       have hcomm2 : b + d = d + b := add_comm b d
       rw [hcomm, hcomm2]
-      exact (toLex_add_lt_add_of_lt_of_le h2l le_rfl).le
-  · exact (toLex_add_lt_add_of_lt_of_le h1l h2).le
+      exact (zM h2l le_rfl).le
+  · exact (zM h1l h2).le
 
-private def elemLowerEmbed {n m : ℕ} (hn : n ≤ m) (i j : Fin n) (s : ℂ) :
+private def qW {n m : ℕ} (hn : n ≤ m) (i j : Fin n) (s : ℂ) :
     Matrix (Fin m) (Fin m) ℂ :=
   1 + Matrix.of fun a b => if a = Fin.castLE hn i ∧ b = Fin.castLE hn j then s else 0
 
 private lemma elemLowerEmbed_X_eq {n m : ℕ} (hn : n ≤ m) {i j : Fin n} (hji : j < i) (s : ℂ)
     (ab : Fin m × Fin m) :
-    matAct (elemLowerEmbed hn i j s) (MvPolynomial.X ab) =
+    matAct (qW hn i j s) (MvPolynomial.X ab) =
       if ab.2 = Fin.castLE hn j then
         MvPolynomial.X ab + MvPolynomial.C s * MvPolynomial.X (ab.1, Fin.castLE hn i)
       else MvPolynomial.X ab := by
   have hne : Fin.castLE hn j ≠ Fin.castLE hn i := fun h => hji.ne (Fin.castLE_injective hn h)
-  simp only [matAct, MvPolynomial.aeval_X, elemLowerEmbed, Matrix.add_apply, Matrix.of_apply]
+  simp only [matAct, MvPolynomial.aeval_X, qW, Matrix.add_apply, Matrix.of_apply]
   by_cases hbj : ab.2 = Fin.castLE hn j
   · rw [if_pos hbj, hbj]
     have hsub : ∀ k : Fin m, k ∉ ({Fin.castLE hn j, Fin.castLE hn i} : Finset (Fin m)) →
@@ -5881,13 +5881,13 @@ private lemma elemLowerEmbed_X_eq {n m : ℕ} (hn : n ≤ m) {i j : Fin n} (hji 
 
 private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n} (hji : j < i)
     (s : ℂ) (f : Fin m × Fin m →₀ ℕ) :
-    ∀ s' ∈ (matAct (elemLowerEmbed hn i j s) (MvPolynomial.monomial f (1 : ℂ)) -
+    ∀ s' ∈ (matAct (qW hn i j s) (MvPolynomial.monomial f (1 : ℂ)) -
       MvPolynomial.monomial f (1 : ℂ)).support,
-      toLex (prefixColDeg hn s') < toLex (prefixColDeg hn f) := by
+      toLex (qN           hn s') < toLex (qN           hn f) := by
   induction f using Finsupp.induction with
   | zero =>
     intro s' hs'
-    have h1 : matAct (elemLowerEmbed hn i j s) (MvPolynomial.monomial (0 : Fin m × Fin m →₀ ℕ) (1 : ℂ)) =
+    have h1 : matAct (qW hn i j s) (MvPolynomial.monomial (0 : Fin m × Fin m →₀ ℕ) (1 : ℂ)) =
         MvPolynomial.monomial 0 (1 : ℂ) := by
       rw [MvPolynomial.monomial_zero', map_one, map_one]
     rw [h1, sub_self, MvPolynomial.support_zero] at hs'
@@ -5895,17 +5895,17 @@ private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n
   | single_add ab r f hab hr ih =>
     intro s' hs'
     let A0 : MatPoly m := (MvPolynomial.X ab) ^ r
-    let A : MatPoly m := matAct (elemLowerEmbed hn i j s) A0
+    let A : MatPoly m := matAct (qW hn i j s) A0
     let B0 : MatPoly m := MvPolynomial.monomial f (1 : ℂ)
-    let B : MatPoly m := matAct (elemLowerEmbed hn i j s) B0
-    have hsplit : matAct (elemLowerEmbed hn i j s) (MvPolynomial.monomial (Finsupp.single ab r + f) (1 : ℂ)) -
+    let B : MatPoly m := matAct (qW hn i j s) B0
+    have hsplit : matAct (qW hn i j s) (MvPolynomial.monomial (Finsupp.single ab r + f) (1 : ℂ)) -
         MvPolynomial.monomial (Finsupp.single ab r + f) (1 : ℂ) =
         (A - A0) * B + A0 * (B - B0) := by
       have hm : MvPolynomial.monomial (Finsupp.single ab r + f) (1 : ℂ) = A0 * B0 := by
         dsimp only [A0, B0]; rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.monomial_mul, one_mul]
       rw [hm, map_mul]; dsimp only [A, B]; ring
     rw [hsplit] at hs'
-    have hB_le : ∀ b' ∈ B.support, toLex (prefixColDeg hn b') ≤ toLex (prefixColDeg hn f) := by
+    have hB_le : ∀ b' ∈ B.support, toLex (qN           hn b') ≤ toLex (qN           hn f) := by
       intro b' hb'
       by_cases hbb : b' ∈ (B - B0).support
       · exact (ih b' hbb).le
@@ -5919,7 +5919,7 @@ private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n
         have hbeq : b' = f := Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset hb0)
         rw [hbeq]
     have hA_diff_lt : ∀ a' ∈ (A - A0).support,
-        toLex (prefixColDeg hn a') < toLex (prefixColDeg hn (Finsupp.single ab r)) := by
+        toLex (qN           hn a') < toLex (qN           hn (Finsupp.single ab r)) := by
       intro a' ha'
       dsimp only [A, A0] at ha'
       rw [map_pow, elemLowerEmbed_X_eq hn hji s ab] at ha'
@@ -5953,10 +5953,10 @@ private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n
         · have hkj : Fin.castLE hn k ≠ Fin.castLE hn j := fun h => hk.ne (Fin.castLE_injective hn h)
           have hki : Fin.castLE hn k ≠ Fin.castLE hn i := fun h =>
             (lt_trans hk hji).ne (Fin.castLE_injective hn h)
-          simp only [Pi.toLex_apply, prefixColDeg, colDegree_add_apply, colDegree_single_apply,
+          simp only [Pi.toLex_apply, qN, qf, zT,
             hbj, hkj, hki, ↓reduceIte, add_zero]
         · have hji' : Fin.castLE hn j ≠ Fin.castLE hn i := fun h => hji.ne (Fin.castLE_injective hn h)
-          simp only [Pi.toLex_apply, prefixColDeg, colDegree_add_apply, colDegree_single_apply,
+          simp only [Pi.toLex_apply, qN, qf, zT,
             hbj, hji', ↓reduceIte, add_zero]
           exact ht_lt
       · rw [if_neg hbj, sub_self, MvPolynomial.support_zero] at ha'
@@ -5967,7 +5967,7 @@ private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n
     rcases hmem_add with h1 | h2
     · obtain ⟨a', ha', b', hb', rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ h1)
       rw [prefixColDeg_add]
-      exact toLex_add_lt_add_of_lt_of_le (hA_diff_lt a' ha') (hB_le b' hb')
+      exact zM (hA_diff_lt a' ha') (hB_le b' hb')
     · obtain ⟨a', ha', b', hb', rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ h2)
       rw [prefixColDeg_add]
       have ha'eq : a' = Finsupp.single ab r := by
@@ -5975,24 +5975,24 @@ private lemma elemLowerEmbed_monomial_lt {n m : ℕ} (hn : n ≤ m) {i j : Fin n
         rw [MvPolynomial.X_pow_eq_monomial] at ha'
         exact Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset ha')
       subst ha'eq
-      have hcomm1 : prefixColDeg hn (Finsupp.single ab r) + prefixColDeg hn b' =
-          prefixColDeg hn b' + prefixColDeg hn (Finsupp.single ab r) := add_comm _ _
-      have hcomm2 : prefixColDeg hn (Finsupp.single ab r) + prefixColDeg hn f =
-          prefixColDeg hn f + prefixColDeg hn (Finsupp.single ab r) := add_comm _ _
+      have hcomm1 : qN hn (Finsupp.single ab r) + qN hn b' =
+          qN hn b' + qN hn (Finsupp.single ab r) := add_comm _ _
+      have hcomm2 : qN hn (Finsupp.single ab r) + qN hn f =
+          qN hn f + qN hn (Finsupp.single ab r) := add_comm _ _
       rw [hcomm1, hcomm2]
-      exact toLex_add_lt_add_of_lt_of_le (ih b' hb') le_rfl
+      exact zM (ih b' hb') le_rfl
 
-private lemma elemLowerEmbed_prefixColWeightComp {n m : ℕ} (hn : n ≤ m) {i j : Fin n}
+private lemma zk {n m : ℕ} (hn : n ≤ m) {i j : Fin n}
     (hji : j < i) (s : ℂ) (γ : Fin n → ℕ) (p : MatPoly m)
-    (hp : ∀ f ∈ p.support, toLex (prefixColDeg hn f) ≤ toLex γ) :
-    (∀ f' ∈ (matAct (elemLowerEmbed hn i j s) p).support, toLex (prefixColDeg hn f') ≤ toLex γ) ∧
-    prefixColWeightComp hn γ (matAct (elemLowerEmbed hn i j s) p) = prefixColWeightComp hn γ p := by
-  have hdiff_lt : ∀ f' ∈ (matAct (elemLowerEmbed hn i j s) p - p).support,
-      toLex (prefixColDeg hn f') < toLex γ := by
+    (hp : ∀ f ∈ p.support, toLex (qN hn f) ≤ toLex γ) :
+    (∀ f' ∈ (matAct (qW hn i j s) p).support, toLex (qN hn f') ≤ toLex γ) ∧
+    qF                  hn γ (matAct (qW             hn i j s) p) = qF                  hn γ p := by
+  have hdiff_lt : ∀ f' ∈ (matAct (qW hn i j s) p - p).support,
+      toLex (qN           hn f') < toLex γ := by
     intro f' hf'
-    have hsum : matAct (elemLowerEmbed hn i j s) p - p =
+    have hsum : matAct (qW hn i j s) p - p =
         ∑ f ∈ p.support, p.coeff f •
-          (matAct (elemLowerEmbed hn i j s) (MvPolynomial.monomial f (1 : ℂ)) -
+          (matAct (qW hn i j s) (MvPolynomial.monomial f (1 : ℂ)) -
             MvPolynomial.monomial f (1 : ℂ)) := by
       conv_lhs => rw [p.as_sum, map_sum, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun f _ => ?_
@@ -6004,97 +6004,97 @@ private lemma elemLowerEmbed_prefixColWeightComp {n m : ℕ} (hn : n ≤ m) {i j
     have hlt := elemLowerEmbed_monomial_lt hn hji s f f' (MvPolynomial.support_smul hf'in)
     exact lt_of_lt_of_le hlt (hp f hf)
   refine ⟨fun f' hf' => ?_, ?_⟩
-  · by_cases hmem : f' ∈ (matAct (elemLowerEmbed hn i j s) p - p).support
+  · by_cases hmem : f' ∈ (matAct (qW hn i j s) p - p).support
     · exact (hdiff_lt f' hmem).le
-    · have hceq : MvPolynomial.coeff f' (matAct (elemLowerEmbed hn i j s) p) = MvPolynomial.coeff f' p :=
+    · have hceq : MvPolynomial.coeff f' (matAct (qW hn i j s) p) = MvPolynomial.coeff f' p :=
         sub_eq_zero.mp (by simpa [MvPolynomial.coeff_sub] using MvPolynomial.notMem_support_iff.mp hmem)
       have hf'p : f' ∈ p.support := by
         rw [MvPolynomial.mem_support_iff, ← hceq]; exact MvPolynomial.mem_support_iff.mp hf'
       exact hp f' hf'p
-  · have hsub0 : prefixColWeightComp hn γ (matAct (elemLowerEmbed hn i j s) p - p) = 0 :=
+  · have hsub0 : qF hn γ (matAct (qW hn i j s) p - p) = 0 :=
       prefixColWeightComp_eq_zero_of_lt hn γ hdiff_lt
-    have hlin : prefixColWeightComp hn γ (matAct (elemLowerEmbed hn i j s) p) -
-        prefixColWeightComp hn γ p = 0 := by
-      change prefixColWeightCompLM hn γ (matAct (elemLowerEmbed hn i j s) p) -
-        prefixColWeightCompLM hn γ p = 0
-      rw [← map_sub (prefixColWeightCompLM hn γ)]
+    have hlin : qF hn γ (matAct (qW hn i j s) p) -
+        qF                  hn γ p = 0 := by
+      change zZ hn γ (matAct (qW hn i j s) p) -
+        zZ hn γ p = 0
+      rw [← map_sub (zZ hn γ)]
       exact hsub0
     exact sub_eq_zero.mp hlin
 
 private lemma unitLower_induction {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ → Prop)
     (h1 : P 1)
     (hstep : ∀ (i j : Fin n), j < i → ∀ (s : ℂ) (L : Matrix (Fin n) (Fin n) ℂ),
-      IsUnitLowerTri L → P L → P (L * (elemUpper j i s)ᵀ)) :
-    ∀ L : Matrix (Fin n) (Fin n) ℂ, IsUnitLowerTri L → P L := by
+      qO L → P L → P (L * (qG j i s)ᵀ)) :
+    ∀ L : Matrix (Fin n) (Fin n) ℂ, qO             L → P L := by
   intro L hL
-  have hU : IsUnitUpperTri Lᵀ := (isUnitLowerTri_iff_transpose L).mp hL
-  have hP := unitUpper_induction (fun U => P Uᵀ) (by simpa using h1)
+  have hU : qI Lᵀ := (qq L).mp hL
+  have hP := zt                  (fun U => P Uᵀ) (by simpa using h1)
     (fun j i hji s U hUtri hPU => by
       rw [Matrix.transpose_mul]
-      exact hstep i j hji s Uᵀ ((isUnitLowerTri_iff_transpose Uᵀ).mpr (by simpa using hUtri)) hPU)
+      exact hstep i j hji s Uᵀ ((qq                           Uᵀ).mpr (by simpa using hUtri)) hPU)
     Lᵀ hU
   simpa using hP
 
 private lemma unitLower_colWeightComp_eq_self {n : ℕ} (L : Matrix (Fin n) (Fin n) ℂ)
-    (hL : IsUnitLowerTri L) (γ : Fin n → ℕ) (p : MatPoly n)
-    (hp : ∀ f ∈ p.support, toLex (colDegree f) ≤ toLex γ) :
-    colWeightComp γ (matAct L p) = colWeightComp γ p := by
-  have heq_deg : prefixColDeg (le_refl n) = colDegree := by ext s j; rfl
-  have heq_comp : ∀ q, prefixColWeightComp (le_refl n) γ q = colWeightComp γ q := by
-    intro q; simp [prefixColWeightComp, colWeightComp, heq_deg]
-  have hmain : ∀ M : Matrix (Fin n) (Fin n) ℂ, IsUnitLowerTri M →
-      ∀ q : MatPoly n, (∀ f ∈ q.support, toLex (prefixColDeg (le_refl n) f) ≤ toLex γ) →
-        (∀ f' ∈ (matAct M q).support, toLex (prefixColDeg (le_refl n) f') ≤ toLex γ) ∧
-        prefixColWeightComp (le_refl n) γ (matAct M q) = prefixColWeightComp (le_refl n) γ q := by
-    refine unitLower_induction _ (fun q hq => by rw [matAct_one]; exact ⟨hq, rfl⟩)
+    (hL : qO L) (γ : Fin n → ℕ) (p : MatPoly n)
+    (hp : ∀ f ∈ p.support, toLex (qB f) ≤ toLex γ) :
+    qE            γ (matAct L p) = qE            γ p := by
+  have heq_deg : qN           (le_refl n) = qB        := by ext s j; rfl
+  have heq_comp : ∀ q, qF                  (le_refl n) γ q = qE            γ q := by
+    intro q; simp [qF, qE, heq_deg]
+  have hmain : ∀ M : Matrix (Fin n) (Fin n) ℂ, qO M →
+      ∀ q : MatPoly n, (∀ f ∈ q.support, toLex (qN (le_refl n) f) ≤ toLex γ) →
+        (∀ f' ∈ (matAct M q).support, toLex (qN (le_refl n) f') ≤ toLex γ) ∧
+        qF                  (le_refl n) γ (matAct M q) = qF                  (le_refl n) γ q := by
+    refine unitLower_induction _ (fun q hq => by rw [zS]; exact ⟨hq, rfl⟩)
       (fun i j hji s M _ ihM q hq => ?_)
-    have helem : (elemUpper j i s)ᵀ = elemLowerEmbed (le_refl n) i j s := by
+    have helem : (qG        j i s)ᵀ = qW             (le_refl n) i j s := by
       ext a b
-      simp only [Matrix.transpose_apply, elemUpper, elemLowerEmbed, Matrix.add_apply,
+      simp only [Matrix.transpose_apply, qG, qW, Matrix.add_apply,
         Matrix.of_apply, Fin.castLE_refl]
       have h1 : (1 : Matrix (Fin n) (Fin n) ℂ) b a = (1 : Matrix (Fin n) (Fin n) ℂ) a b := by
         by_cases h : a = b
         · subst h; simp
         · simp [Matrix.one_apply_ne h, Matrix.one_apply_ne (Ne.symm h)]
       simp only [h1, and_comm]
-    rw [matAct_mul, helem]
-    obtain ⟨h1, h2⟩ := elemLowerEmbed_prefixColWeightComp (le_refl n) hji s γ q hq
+    rw [qS, helem]
+    obtain ⟨h1, h2⟩ := zk (le_refl n) hji s γ q hq
     obtain ⟨h3, h4⟩ := ihM _ h1
     exact ⟨h3, h4.trans h2⟩
   have hres := (hmain L hL p (by simpa [heq_deg] using hp)).2
   simpa [heq_comp] using hres
 
 private lemma unitLower_blockDiag_prefixColWeightComp_eq_self {n : ℕ}
-    (L : Matrix (Fin n) (Fin n) ℂ) (hL : IsUnitLowerTri L) (γ : Fin n → ℕ) (p : MatPoly (n + 1))
-    (hp : ∀ f ∈ p.support, toLex (prefixColDeg (Nat.le_succ n) f) ≤ toLex γ) :
-    prefixColWeightComp (Nat.le_succ n) γ (matAct (blockDiag L 1) p) =
-      prefixColWeightComp (Nat.le_succ n) γ p := by
-  have hmain : ∀ M : Matrix (Fin n) (Fin n) ℂ, IsUnitLowerTri M →
+    (L : Matrix (Fin n) (Fin n) ℂ) (hL : qO L) (γ : Fin n → ℕ) (p : MatPoly (n + 1))
+    (hp : ∀ f ∈ p.support, toLex (qN (Nat.le_succ n) f) ≤ toLex γ) :
+    qF (Nat.le_succ n) γ (matAct (qA L 1) p) =
+      qF                  (Nat.le_succ n) γ p := by
+  have hmain : ∀ M : Matrix (Fin n) (Fin n) ℂ, qO M →
       ∀ q : MatPoly (n + 1),
-        (∀ f ∈ q.support, toLex (prefixColDeg (Nat.le_succ n) f) ≤ toLex γ) →
-        (∀ f' ∈ (matAct (blockDiag M 1) q).support,
-          toLex (prefixColDeg (Nat.le_succ n) f') ≤ toLex γ) ∧
-        prefixColWeightComp (Nat.le_succ n) γ (matAct (blockDiag M 1) q) =
-          prefixColWeightComp (Nat.le_succ n) γ q := by
+        (∀ f ∈ q.support, toLex (qN (Nat.le_succ n) f) ≤ toLex γ) →
+        (∀ f' ∈ (matAct (qA M 1) q).support,
+          toLex (qN (Nat.le_succ n) f') ≤ toLex γ) ∧
+        qF (Nat.le_succ n) γ (matAct (qA M 1) q) =
+          qF                  (Nat.le_succ n) γ q := by
     refine unitLower_induction _
-      (fun q hq => by rw [blockDiag_one, matAct_one]; exact ⟨hq, rfl⟩)
+      (fun q hq => by rw [blockDiag_one, zS]; exact ⟨hq, rfl⟩)
       (fun i j hji s M _ ihM q hq => ?_)
-    have hsplit : blockDiag (M * (elemUpper j i s)ᵀ) 1 =
-        blockDiag M 1 * elemLowerEmbed (Nat.le_succ n) i j s := by
-      have helem : blockDiag ((elemUpper j i s)ᵀ) 1 = elemLowerEmbed (Nat.le_succ n) i j s := by
+    have hsplit : qA (M * (qG j i s)ᵀ) 1 =
+        qA        M 1 * qW             (Nat.le_succ n) i j s := by
+      have helem : qA        ((qG        j i s)ᵀ) 1 = qW             (Nat.le_succ n) i j s := by
         have hci : Fin.castLE (Nat.le_succ n) i = i.castSucc := rfl
         have hcj : Fin.castLE (Nat.le_succ n) j = j.castSucc := rfl
         ext a b
         refine Fin.lastCases ?_ (fun a' => ?_) a
         · refine Fin.lastCases ?_ (fun b' => ?_) b
-          · simp [blockDiag, elemLowerEmbed, hci, (Fin.castSucc_lt_last i).ne']
-          · simp [blockDiag, elemLowerEmbed, hci, Matrix.one_apply_ne (Fin.castSucc_lt_last b').ne',
+          · simp [qA, qW, hci, (Fin.castSucc_lt_last i).ne']
+          · simp [qA, qW, hci, Matrix.one_apply_ne (Fin.castSucc_lt_last b').ne',
               (Fin.castSucc_lt_last i).ne']
         · refine Fin.lastCases ?_ (fun b' => ?_) b
-          · simp [blockDiag, elemLowerEmbed, hcj, Matrix.one_apply_ne (Fin.castSucc_lt_last a').ne,
+          · simp [qA, qW, hcj, Matrix.one_apply_ne (Fin.castSucc_lt_last a').ne,
               (Fin.castSucc_lt_last j).ne']
-          · simp only [blockDiag_castSucc_castSucc, Matrix.transpose_apply, elemUpper,
-              elemLowerEmbed, Matrix.add_apply, Matrix.of_apply, hci, hcj]
+          · simp only [qh, Matrix.transpose_apply, qG,
+              qW, Matrix.add_apply, Matrix.of_apply, hci, hcj]
             have h1 : (1 : Matrix (Fin n) (Fin n) ℂ) b' a' =
                 (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) a'.castSucc b'.castSucc := by
               by_cases h : a' = b'
@@ -6104,125 +6104,125 @@ private lemma unitLower_blockDiag_prefixColWeightComp_eq_self {n : ℕ}
             have h2 : (b' = j ∧ a' = i) ↔ (a'.castSucc = i.castSucc ∧ b'.castSucc = j.castSucc) := by
               rw [Fin.castSucc_inj, Fin.castSucc_inj, and_comm]
             simp only [h1, h2]
-      rw [← helem, blockDiag_mul, mul_one]
-    rw [hsplit, matAct_mul]
-    obtain ⟨h1, h2⟩ := elemLowerEmbed_prefixColWeightComp (Nat.le_succ n) hji s γ q hq
+      rw [← helem, qU, mul_one]
+    rw [hsplit, qS]
+    obtain ⟨h1, h2⟩ := zk (Nat.le_succ n) hji s γ q hq
     obtain ⟨h3, h4⟩ := ihM _ h1
     exact ⟨h3, h4.trans h2⟩
   exact (hmain L hL p hp).2
 
-private lemma prefixColWeightComp_ldu_ratio {n : ℕ} (mu : Partition n) (w : MatPoly (n + 1))
-    (hwU : ∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → matAct (blockDiag U 1) w = w)
-    (hwD : ∀ t : Fin n → ℂ, matAct (blockDiag (Matrix.diagonal t) 1) w =
+private lemma prefixColWeightComp_ldu_ratio {n : ℕ} (mu : qD n) (w : MatPoly (n + 1))
+    (hwU : ∀ U : Matrix (Fin n) (Fin n) ℂ, qI U → matAct (qA U 1) w = w)
+    (hwD : ∀ t : Fin n → ℂ, matAct (qA (Matrix.diagonal t) 1) w =
       (∏ i : Fin n, t i ^ mu.1 i) • w)
-    (hw_supp : ∀ s ∈ w.support, prefixColDeg (Nat.le_succ n) s = mu.1)
+    (hw_supp : ∀ s ∈ w.support, qN (Nat.le_succ n) s = mu.1)
     (g : Matrix (Fin n) (Fin n) ℂ) :
-    matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 (matAct (blockDiag g 1) w)) =
-      matEval (J0 n) w * matEval 1 (colWeightComp mu.1 (matAct g (hwPoly mu))) := by
+    matEval (J0 n) (qF (Nat.le_succ n) mu.1 (matAct (qA g 1) w)) =
+      matEval (J0 n) w * matEval 1 (qE            mu.1 (matAct g (hwPoly mu))) := by
   -- Both sides are polynomials in `g : Matrix (Fin n) (Fin n) ℂ`!
   let φL : MatPoly (n + 1) →ₗ[ℂ] ℂ :=
-    (matEval (J0 n)).toLinearMap.comp (prefixColWeightCompLM (Nat.le_succ n) mu.1)
-  obtain ⟨qL_big, hqL_big⟩ := matAct_eval_is_poly w φL
+    (matEval (J0 n)).toLinearMap.comp (zZ (Nat.le_succ n) mu.1)
+  obtain ⟨qL_big, hqL_big⟩ := qY w φL
   let qL : MatPoly n :=
     MvPolynomial.aeval (fun ab : Fin (n + 1) × Fin (n + 1) =>
       Fin.lastCases
         (Fin.lastCases (1 : MatPoly n) (fun _ => 0) ab.2)
         (fun a' => Fin.lastCases 0 (fun b' => MvPolynomial.X (a', b')) ab.2) ab.1) qL_big
   have hqL : ∀ h : Matrix (Fin n) (Fin n) ℂ,
-      matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 (matAct (blockDiag h 1) w)) =
+      matEval (J0 n) (qF (Nat.le_succ n) mu.1 (matAct (qA h 1) w)) =
         matEval h qL := by
     intro h
-    change φL (matAct (blockDiag h 1) w) = matEval h qL
-    rw [hqL_big (blockDiag h 1)]
+    change φL (matAct (qA h 1) w) = matEval h qL
+    rw [hqL_big (qA h 1)]
     dsimp only [qL, matEval]
     rw [← AlgHom.comp_apply]
     congr 1; ext ab
     simp only [AlgHom.comp_apply, MvPolynomial.aeval_X]
     refine Fin.lastCases ?_ (fun a' => ?_) ab.1
-    · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [blockDiag]
-    · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [blockDiag]
+    · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [qA]
+    · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [qA]
   let φR : MatPoly n →ₗ[ℂ] ℂ :=
-    (matEval (1 : Matrix (Fin n) (Fin n) ℂ)).toLinearMap.comp (prefixColWeightCompLM (le_refl n) mu.1)
-  obtain ⟨qR0, hqR0⟩ := matAct_eval_is_poly (hwPoly mu) φR
+    (matEval (1 : Matrix (Fin n) (Fin n) ℂ)).toLinearMap.comp (zZ (le_refl n) mu.1)
+  obtain ⟨qR0, hqR0⟩ := qY (hwPoly mu) φR
   let qR : MatPoly n := MvPolynomial.C (matEval (J0 n) w) * qR0
   have hqR : ∀ h : Matrix (Fin n) (Fin n) ℂ,
-      matEval (J0 n) w * matEval 1 (colWeightComp mu.1 (matAct h (hwPoly mu))) = matEval h qR := by
+      matEval (J0 n) w * matEval 1 (qE            mu.1 (matAct h (hwPoly mu))) = matEval h qR := by
     intro h
-    have heq_deg : prefixColDeg (le_refl n) = colDegree := by ext s j; rfl
-    have heq_comp : prefixColWeightComp (le_refl n) mu.1 (matAct h (hwPoly mu)) =
-        colWeightComp mu.1 (matAct h (hwPoly mu)) := by
-      simp [prefixColWeightComp, colWeightComp, heq_deg]
+    have heq_deg : qN           (le_refl n) = qB        := by ext s j; rfl
+    have heq_comp : qF (le_refl n) mu.1 (matAct h (hwPoly mu)) =
+        qE            mu.1 (matAct h (hwPoly mu)) := by
+      simp [qF, qE, heq_deg]
     have h1 := hqR0 h
-    change matEval 1 (prefixColWeightComp (le_refl n) mu.1 (matAct h (hwPoly mu))) = matEval h qR0 at h1
+    change matEval 1 (qF (le_refl n) mu.1 (matAct h (hwPoly mu))) = matEval h qR0 at h1
     rw [heq_comp] at h1
     dsimp only [qR]; rw [map_mul, ← h1]
     simp [matEval]
   suffices hdiff : qL - qR = 0 by
     have hEq := sub_eq_zero.mp hdiff
     rw [hqL g, hqR g, hEq]
-  let qdet : MatPoly n := ∏ k : Fin n, leadingMinorPoly k
+  let qdet : MatPoly n := ∏ k : Fin n, qH k
   have hqdet_ne : qdet ≠ 0 := by
     intro h0
     have h1 := congrArg (matEval (1 : Matrix (Fin n) (Fin n) ℂ)) h0
     rw [map_zero, map_prod] at h1
-    have h2 : (∏ k : Fin n, matEval (1 : Matrix (Fin n) (Fin n) ℂ) (leadingMinorPoly k)) = 1 :=
-      Finset.prod_eq_one fun k _ => by rw [matEval_leadingMinorPoly, leadingMinor_one]
+    have h2 : (∏ k : Fin n, matEval (1 : Matrix (Fin n) (Fin n) ℂ) (qH k)) = 1 :=
+      Finset.prod_eq_one fun k _ => by rw [qQ, zy]
     rw [h2] at h1; exact one_ne_zero h1
-  apply mvPoly_eq_zero_of_eval_ne_zero (qL - qR) qdet hqdet_ne
+  apply zJ (qL - qR) qdet hqdet_ne
   intro x hqx
   let h : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun a b => x (a, b)
-  have hminors : ∀ k : Fin n, leadingMinor k h ≠ 0 := by
+  have hminors : ∀ k : Fin n, qJ           k h ≠ 0 := by
     intro k hk
     apply hqx
     change matEval h qdet = 0
     dsimp only [qdet]; rw [map_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [matEval_leadingMinorPoly]; exact hk)
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [qQ]; exact hk)
   obtain ⟨L, U, d, hLtri, hUtri, _, hheq⟩ := exists_ldu_decomp n h hminors
   change matEval h (qL - qR) = 0
   rw [map_sub, ← hqL h, ← hqR h, hheq]
-  have hblk : blockDiag (L * Matrix.diagonal d * U) 1 =
-      blockDiag L 1 * blockDiag (Matrix.diagonal d) 1 * blockDiag U 1 := by
-    rw [blockDiag_mul, blockDiag_mul, mul_one, mul_one]
-  rw [hblk, matAct_mul, matAct_mul, hwU U hUtri, hwD d, map_smul, prefixColWeightComp_smul,
+  have hblk : qA (L * Matrix.diagonal d * U) 1 =
+      qA        L 1 * qA        (Matrix.diagonal d) 1 * qA        U 1 := by
+    rw [qU, qU, mul_one, mul_one]
+  rw [hblk, qS, qS, hwU U hUtri, hwD d, map_smul, zL,
     unitLower_blockDiag_prefixColWeightComp_eq_self L hLtri mu.1 w (fun s hs => by rw [hw_supp s hs]),
-    prefixColWeightComp_eq_self_of_hom (Nat.le_succ n) mu.1 hw_supp, map_smul, smul_eq_mul]
+    zA (Nat.le_succ n) mu.1 hw_supp, map_smul, smul_eq_mul]
   have hhwU : matAct U (hwPoly mu) = hwPoly mu := by
-    apply matPoly_ext_eval; intro Y
-    rw [matEval_matAct]; exact matEval_hwPoly_mul_unitUpper_right mu Y U hUtri
+    apply ql; intro Y
+    rw [qK]; exact zB mu Y U hUtri
   have hhwD : matAct (Matrix.diagonal d) (hwPoly mu) = (∏ i : Fin n, d i ^ mu.1 i) • hwPoly mu := by
-    apply matPoly_ext_eval; intro Y
-    rw [matEval_matAct, map_smul, smul_eq_mul]
-    exact matEval_hwPoly_mul_diagonal_right mu Y d
-  have hhw_supp : ∀ s ∈ (hwPoly mu).support, colDegree s = mu.1 := by
+    apply ql; intro Y
+    rw [qK, map_smul, smul_eq_mul]
+    exact qu mu Y d
+  have hhw_supp : ∀ s ∈ (hwPoly mu).support, qB        s = mu.1 := by
     intro s hs
-    exact colDegree_eq_of_diagonal_weight (fun t => by
-      apply matPoly_ext_eval; intro Y
-      rw [matEval_matAct, map_smul, smul_eq_mul]
-      exact matEval_hwPoly_mul_diagonal_right mu Y t) hs
-  rw [matAct_mul, matAct_mul, hhwU, hhwD, map_smul]
-  have hcw_sm : colWeightComp mu.1 ((∏ i : Fin n, d i ^ mu.1 i) • matAct L (hwPoly mu)) =
-      (∏ i : Fin n, d i ^ mu.1 i) • colWeightComp mu.1 (matAct L (hwPoly mu)) :=
-    prefixColWeightComp_smul (le_refl n) mu.1 _ _
+    exact qm                              (fun t => by
+      apply ql; intro Y
+      rw [qK, map_smul, smul_eq_mul]
+      exact qu mu Y t) hs
+  rw [qS, qS, hhwU, hhwD, map_smul]
+  have hcw_sm : qE mu.1 ((∏ i : Fin n, d i ^ mu.1 i) • matAct L (hwPoly mu)) =
+      (∏ i : Fin n, d i ^ mu.1 i) • qE mu.1 (matAct L (hwPoly mu)) :=
+    zL (le_refl n) mu.1 _ _
   rw [hcw_sm, unitLower_colWeightComp_eq_self L hLtri mu.1 (hwPoly mu)
     (fun s hs => by rw [hhw_supp s hs])]
-  have hcw_self : colWeightComp mu.1 (hwPoly mu) = hwPoly mu :=
-    prefixColWeightComp_eq_self_of_hom (le_refl n) mu.1 hhw_supp
-  rw [hcw_self, map_smul, smul_eq_mul, matEval_hwPoly_one, mul_one]
+  have hcw_self : qE mu.1 (hwPoly mu) = hwPoly mu :=
+    zA (le_refl n) mu.1 hhw_supp
+  rw [hcw_self, map_smul, smul_eq_mul, za, mul_one]
   ring
 
 /-! #### Irreducibility of `V mu`, Block-Unitary Complements, and Highest-Weight Isomorphism -/
 
-private lemma V_is_irred {n : ℕ} (mu : Partition n) (S : Submodule ℂ (V mu))
+private lemma V_is_irred {n : ℕ} (mu : qD n) (S : Submodule ℂ (V mu))
     (hS : ∀ U : Unitary n, ∀ v ∈ S, rho mu U.val v ∈ S) :
     S = ⊥ ∨ S = ⊤ := by
-  have : FiniteDimensional ℂ (V mu) := finiteDimensional_V mu
+  have : FiniteDimensional ℂ (V mu) := qa mu
   let _ : MeasurableSpace (Unitary n) := borel (Unitary n)
   have : BorelSpace (Unitary n) := ⟨rfl⟩
-  let μ := compactHaarProb n
-  have : μ.IsMulLeftInvariant := compactHaarProb_isMulLeftInvariant n
+  let μ := zg n
+  have : μ.IsMulLeftInvariant := zN n
   have : IsProbabilityMeasure μ := compactHaarProb_isProb n
   obtain ⟨T, hT_inv, hcompl⟩ :=
-    exists_unitary_compl μ (fun U v hv => matAct_mem_V mu U.val hv) S hS
+    exists_unitary_compl μ (fun U v hv => zb mu U.val hv) S hS
   let P : V mu →ₗ[ℂ] V mu := S.subtype.comp (S.projectionOnto T hcompl)
   have hP_comm : ∀ U : Unitary n, P.comp (rho mu U.val) = (rho mu U.val).comp P := by
     intro U
@@ -6265,39 +6265,39 @@ private lemma V_is_irred {n : ℕ} (mu : Partition n) (S : Submodule ℂ (V mu))
 
 private lemma exists_blockUnitary_compl {n : ℕ}
     {W : Submodule ℂ (MatPoly (n + 1))} [FiniteDimensional ℂ W]
-    (hW : ∀ U : Unitary n, ∀ v ∈ W, matAct (blockDiag U.val 1) v ∈ W)
+    (hW : ∀ U : Unitary n, ∀ v ∈ W, matAct (qA U.val 1) v ∈ W)
     (S : Submodule ℂ W)
     (hS : ∀ U : Unitary n, ∀ v ∈ S,
-      (⟨matAct (blockDiag U.val 1) v.1, hW U v.1 v.2⟩ : W) ∈ S) :
+      (⟨matAct (qA U.val 1) v.1, hW U v.1 v.2⟩ : W) ∈ S) :
     ∃ T : Submodule ℂ W,
       (∀ U : Unitary n, ∀ v ∈ T,
-        (⟨matAct (blockDiag U.val 1) v.1, hW U v.1 v.2⟩ : W) ∈ T) ∧
+        (⟨matAct (qA U.val 1) v.1, hW U v.1 v.2⟩ : W) ∈ T) ∧
       IsCompl S T := by
   let _ : MeasurableSpace (Unitary n) := borel (Unitary n)
   have : BorelSpace (Unitary n) := ⟨rfl⟩
-  have : CompactSpace (Unitary n) := compactSpace_unitary n
-  have : SecondCountableTopology (Unitary n) := secondCountable_unitary n
-  let μ := compactHaarProb n
-  have : μ.IsMulLeftInvariant := compactHaarProb_isMulLeftInvariant n
+  have : CompactSpace (Unitary n) := qs n
+  have : SecondCountableTopology (Unitary n) := qt n
+  let μ := zg n
+  have : μ.IsMulLeftInvariant := zN n
   have : IsProbabilityMeasure μ := compactHaarProb_isProb n
   let b := Module.finBasis ℂ W
-  let act (U : Unitary n) (v : W) : W := ⟨matAct (blockDiag U.val 1) v.1, hW U v.1 v.2⟩
+  let act (U : Unitary n) (v : W) : W := ⟨matAct (qA U.val 1) v.1, hW U v.1 v.2⟩
   have hact_cont : ∀ (v : W) (i : Fin (Module.finrank ℂ W)),
       Continuous (fun U : Unitary n => b.repr (act U v) i) := by
     intro v i
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl W
     let projW : MatPoly (n + 1) →ₗ[ℂ] W := W.projectionOnto W' hcompl
     let φ : MatPoly (n + 1) →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((b.repr.toLinearMap).comp projW)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly v.1 φ
+    obtain ⟨q, hq⟩ := qY v.1 φ
     have heq : (fun U : Unitary n => b.repr (act U v) i) =
-        (fun U : Unitary n => matEval (blockDiag U.val 1) q) := by
+        (fun U : Unitary n => matEval (qA        U.val 1) q) := by
       ext U
-      rw [← hq (blockDiag U.val 1)]
-      have hp : projW (matAct (blockDiag U.val 1) v.1) = act U v :=
+      rw [← hq (qA U.val 1)]
+      have hp : projW (matAct (qA U.val 1) v.1) = act U v :=
         Submodule.projectionOnto_apply_left hcompl (act U v)
       simp [φ, hp]
     rw [heq]
-    exact (poly_func_continuous q).comp (blockDiag_continuous.comp continuous_subtype_val)
+    exact (qy q).comp (blockDiag_continuous.comp continuous_subtype_val)
   let B0 (u v : W) : ℂ := ∑ i, star (b.repr u i) * b.repr v i
   let B (u v : W) : ℂ := ∫ U, B0 (act U u) (act U v) ∂μ
   have hB0_cont : ∀ u v : W, Continuous (fun U : Unitary n => B0 (act U u) (act U v)) := by
@@ -6311,8 +6311,8 @@ private lemma exists_blockUnitary_compl {n : ℕ}
       ext U
       have hadd : act U (v₁ + v₂) = act U v₁ + act U v₂ := by apply Subtype.ext; exact map_add _ _ _
       rw [hadd]; simp only [B0, map_add, Finsupp.add_apply, mul_add, Finset.sum_add_distrib]
-    rw [hfun, integral_add (continuous_integrable (hB0_cont u v₁))
-      (continuous_integrable (hB0_cont u v₂))]
+    rw [hfun, integral_add (qC (hB0_cont u v₁))
+      (qC (hB0_cont u v₂))]
   have hB_smul_r : ∀ (u v : W) (c : ℂ), B u (c • v) = c * B u v := by
     intro u v c; dsimp only [B]
     have hfun : (fun U => B0 (act U u) (act U (c • v))) =
@@ -6329,8 +6329,8 @@ private lemma exists_blockUnitary_compl {n : ℕ}
       ext U
       have hadd : act U (u₁ + u₂) = act U u₁ + act U u₂ := by apply Subtype.ext; exact map_add _ _ _
       rw [hadd]; simp only [B0, map_add, Finsupp.add_apply, star_add, add_mul, Finset.sum_add_distrib]
-    rw [hfun, integral_add (continuous_integrable (hB0_cont u₁ v))
-      (continuous_integrable (hB0_cont u₂ v))]
+    rw [hfun, integral_add (qC (hB0_cont u₁ v))
+      (qC (hB0_cont u₂ v))]
   have hB_smul_l : ∀ (u v : W) (c : ℂ), B (c • u) v = star c * B u v := by
     intro u v c; dsimp only [B]
     have hfun : (fun U => B0 (act U (c • u)) (act U v)) =
@@ -6347,21 +6347,21 @@ private lemma exists_blockUnitary_compl {n : ℕ}
       ext U
       have hu : act U (act g u) = act (U * g) u := by
         apply Subtype.ext
-        change matAct (blockDiag U.val 1) (matAct (blockDiag g.val 1) u.1) =
-          matAct (blockDiag (U.val * g.val) 1) u.1
-        rw [← matAct_mul, blockDiag_mul, mul_one]
+        change matAct (qA U.val 1) (matAct (qA g.val 1) u.1) =
+          matAct (qA (U.val * g.val) 1) u.1
+        rw [← qS, qU, mul_one]
       have hv : act U (act g v) = act (U * g) v := by
         apply Subtype.ext
-        change matAct (blockDiag U.val 1) (matAct (blockDiag g.val 1) v.1) =
-          matAct (blockDiag (U.val * g.val) 1) v.1
-        rw [← matAct_mul, blockDiag_mul, mul_one]
+        change matAct (qA U.val 1) (matAct (qA g.val 1) v.1) =
+          matAct (qA (U.val * g.val) 1) v.1
+        rw [← qS, qU, mul_one]
       rw [hu, hv]
     rw [hfun]
-    exact compact_haar_integral_mul_right μ (fun U => B0 (act U u) (act U v)) (hB0_cont u v) g
+    exact zX μ (fun U => B0 (act U u) (act U v)) (hB0_cont u v) g
   have hB_pos : ∀ u : W, u ≠ 0 → 0 < (B u u).re := by
     intro u hu; dsimp only [B]
     have hre : (∫ U, B0 (act U u) (act U u) ∂μ).re = ∫ U, (B0 (act U u) (act U u)).re ∂μ :=
-      (Complex.reCLM.integral_comp_comm (continuous_integrable (hB0_cont u u))).symm
+      (Complex.reCLM.integral_comp_comm (qC (hB0_cont u u))).symm
     rw [hre]
     have hpoint : ∀ U : Unitary n, 0 < (B0 (act U u) (act U u)).re := by
       intro U
@@ -6369,10 +6369,10 @@ private lemma exists_blockUnitary_compl {n : ℕ}
         intro h0; apply hu
         have h1 : act U⁻¹ (act U u) = u := by
           apply Subtype.ext
-          change matAct (blockDiag U⁻¹.val 1) (matAct (blockDiag U.val 1) u.1) = u.1
-          rw [← matAct_mul, blockDiag_mul, mul_one]
+          change matAct (qA U⁻¹.val 1) (matAct (qA U.val 1) u.1) = u.1
+          rw [← qS, qU, mul_one]
           have hmul : U⁻¹.val * U.val = 1 := by simp
-          rw [hmul, blockDiag_one, matAct_one]
+          rw [hmul, blockDiag_one, zS]
         rw [h0] at h1
         have hact0 : act U⁻¹ 0 = 0 := by apply Subtype.ext; exact map_zero _
         rw [hact0] at h1; exact h1.symm
@@ -6391,7 +6391,7 @@ private lemma exists_blockUnitary_compl {n : ℕ}
     obtain ⟨U0, _, hU0⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hcont_re.continuousOn
     have hint_le : ∫ _ : Unitary n, (B0 (act U0 u) (act U0 u)).re ∂μ ≤
         ∫ U, (B0 (act U u) (act U u)).re ∂μ :=
-      integral_mono (integrable_const _) (continuous_integrable hcont_re)
+      integral_mono (integrable_const _) (qC hcont_re)
         (fun U => hU0 (Set.mem_univ U))
     have hint_c : ∫ _ : Unitary n, (B0 (act U0 u) (act U0 u)).re ∂μ =
         (B0 (act U0 u) (act U0 u)).re := by simp
@@ -6429,10 +6429,10 @@ private lemma exists_blockUnitary_compl {n : ℕ}
     intro s
     have hact_cancel : act U (act U⁻¹ s.1) = s.1 := by
       apply Subtype.ext
-      change matAct (blockDiag U.val 1) (matAct (blockDiag U⁻¹.val 1) s.1.1) = s.1.1
-      rw [← matAct_mul, blockDiag_mul, mul_one]
+      change matAct (qA U.val 1) (matAct (qA U⁻¹.val 1) s.1.1) = s.1.1
+      rw [← qS, qU, mul_one]
       have hmul : U.val * U⁻¹.val = 1 := by simp
-      rw [hmul, blockDiag_one, matAct_one]
+      rw [hmul, blockDiag_one, zS]
     calc B s.1 (act U v) = B (act U (act U⁻¹ s.1)) (act U v) := by rw [hact_cancel]
       _ = B (act U⁻¹ s.1) v := hB_inv U (act U⁻¹ s.1) v
       _ = 0 := hv ⟨act U⁻¹ s.1, hS U⁻¹ s.1 s.2⟩
@@ -6458,84 +6458,84 @@ private lemma exists_blockUnitary_compl {n : ℕ}
     omega
   exact ⟨T, hT_inv, ⟨hdisj, hcodisj⟩⟩
 
-private lemma submodule_blockMatAct_inv_of_unitary {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
-    (hU : ∀ U : Unitary n, ∀ v ∈ W, matAct (blockDiag U.val 1) v ∈ W) :
-    ∀ g : Matrix (Fin n) (Fin n) ℂ, ∀ v ∈ W, matAct (blockDiag g 1) v ∈ W := by
+private lemma qX {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
+    (hU : ∀ U : Unitary n, ∀ v ∈ W, matAct (qA U.val 1) v ∈ W) :
+    ∀ g : Matrix (Fin n) (Fin n) ℂ, ∀ v ∈ W, matAct (qA        g 1) v ∈ W := by
   obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl W
   let projW' : MatPoly (n + 1) →ₗ[ℂ] W' := W'.projectionOnto W hcompl.symm
   intro g v hv
-  have h0 : projW' (matAct (blockDiag g 1) v) = 0 := by
+  have h0 : projW' (matAct (qA        g 1) v) = 0 := by
     apply Subtype.ext; apply MvPolynomial.ext; intro s
     let φ : MatPoly (n + 1) →ₗ[ℂ] ℂ := (MvPolynomial.lcoeff ℂ s).comp (W'.subtype.comp projW')
-    obtain ⟨qBig, hqBig⟩ := matAct_eval_is_poly v φ
+    obtain ⟨qBig, hqBig⟩ := qY v φ
     let q : MatPoly n :=
       MvPolynomial.aeval (fun ab : Fin (n + 1) × Fin (n + 1) =>
         Fin.lastCases
           (Fin.lastCases (1 : MatPoly n) (fun _ => 0) ab.2)
           (fun a' => Fin.lastCases 0 (fun b' => MvPolynomial.X (a', b')) ab.2) ab.1) qBig
-    have hq : ∀ h : Matrix (Fin n) (Fin n) ℂ, φ (matAct (blockDiag h 1) v) = matEval h q := by
-      intro h; rw [hqBig (blockDiag h 1)]
+    have hq : ∀ h : Matrix (Fin n) (Fin n) ℂ, φ (matAct (qA        h 1) v) = matEval h q := by
+      intro h; rw [hqBig (qA h 1)]
       dsimp only [q, matEval]; rw [← AlgHom.comp_apply]; congr 1; ext ab
       simp only [AlgHom.comp_apply, MvPolynomial.aeval_X]
       refine Fin.lastCases ?_ (fun a' => ?_) ab.1
-      · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [blockDiag]
-      · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [blockDiag]
+      · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [qA]
+      · refine Fin.lastCases ?_ (fun b' => ?_) ab.2 <;> simp [qA]
     have hq0 : q = 0 := by
-      apply matPoly_eq_zero_of_eval_unitary; intro U
+      apply zV; intro U
       rw [← hq U.val]
-      have hzero : projW' (matAct (blockDiag U.val 1) v) = 0 :=
+      have hzero : projW' (matAct (qA U.val 1) v) = 0 :=
         Submodule.projectionOnto_apply_right hcompl.symm ⟨_, hU U v hv⟩
       simp [φ, hzero]
-    have hg : φ (matAct (blockDiag g 1) v) = 0 := by rw [hq g, hq0, map_zero]
+    have hg : φ (matAct (qA        g 1) v) = 0 := by rw [hq g, hq0, map_zero]
     simpa [φ] using hg
   exact (Submodule.projectionOnto_apply_eq_zero_iff hcompl.symm).mp h0
 
 private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPoly (n + 1))}
-    (hS : ∀ g : Matrix (Fin n) (Fin n) ℂ, ∀ v ∈ S, matAct (blockDiag g 1) v ∈ S)
-    {d : ℕ} (hS_d : ∀ v ∈ S, ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d • v)
+    (hS : ∀ g : Matrix (Fin n) (Fin n) ℂ, ∀ v ∈ S, matAct (qA g 1) v ∈ S)
+    {d : ℕ} (hS_d : ∀ v ∈ S, ∀ c : ℂ, matAct (qA 1 c) v = c ^ d • v)
     {w : MatPoly (n + 1)} (hwS : w ∈ S) {γ : Fin n → ℕ}
-    (hwt : ∀ t : Fin n → ℂ, matAct (blockDiag (Matrix.diagonal t) 1) w = (∏ j : Fin n, t j ^ γ j) • w)
+    (hwt : ∀ t : Fin n → ℂ, matAct (qA (Matrix.diagonal t) 1) w = (∏ j : Fin n, t j ^ γ j) • w)
     (hmax : ∀ u : Fin n → ℕ, ∀ v ∈ S, v ≠ 0 →
-      (∀ t : Fin n → ℂ, matAct (blockDiag (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v) →
+      (∀ t : Fin n → ℂ, matAct (qA (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v) →
       toLex u ≤ toLex γ) :
-    ∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → matAct (blockDiag U 1) w = w := by
+    ∀ U : Matrix (Fin n) (Fin n) ℂ, qI             U → matAct (qA        U 1) w = w := by
   have hS_diag : ∀ (t : Fin (n + 1) → ℂ), ∀ v ∈ S, matAct (Matrix.diagonal t) v ∈ S := by
     intro t v hv
     have hfac : Matrix.diagonal t =
-        blockDiag (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
-          blockDiag 1 (t (Fin.last n)) := by
-      rw [blockDiag_mul, mul_one, one_mul, blockDiag_diagonal]
+        qA (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
+          qA        1 (t (Fin.last n)) := by
+      rw [qU, mul_one, one_mul, qe]
       congr 1; ext j
       refine Fin.lastCases ?_ (fun j' => ?_) j <;> simp
-    rw [hfac, matAct_mul, hS_d v hv, map_smul]
+    rw [hfac, qS, hS_d v hv, map_smul]
     exact S.smul_mem _ (hS _ v hv)
   have hw_diag : ∀ t : Fin (n + 1) → ℂ,
       matAct (Matrix.diagonal t) w = (∏ j : Fin (n + 1), t j ^ Fin.snoc γ d j) • w := by
     intro t
     have hfac : Matrix.diagonal t =
-        blockDiag (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
-          blockDiag 1 (t (Fin.last n)) := by
-      rw [blockDiag_mul, mul_one, one_mul, blockDiag_diagonal]
+        qA (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
+          qA        1 (t (Fin.last n)) := by
+      rw [qU, mul_one, one_mul, qe]
       congr 1; ext j
       refine Fin.lastCases ?_ (fun j' => ?_) j <;> simp
-    rw [hfac, matAct_mul, hS_d w hwS, map_smul, hwt, smul_smul, Fin.prod_univ_castSucc]
+    rw [hfac, qS, hS_d w hwS, map_smul, hwt, smul_smul, Fin.prod_univ_castSucc]
     simp [Fin.snoc_castSucc, Fin.snoc_last, mul_comm]
-  have helem : ∀ (i j : Fin n), i < j → ∀ s : ℂ, matAct (blockDiag (elemUpper i j s) 1) w = w := by
+  have helem : ∀ (i j : Fin n), i < j → ∀ s : ℂ, matAct (qA        (qG        i j s) 1) w = w := by
     intro i j hij s
     rw [blockDiag_elemUpper]
-    let p : MatPoly (n + 1) := matAct (elemUpper i.castSucc j.castSucc s) w
+    let p : MatPoly (n + 1) := matAct (qG i.castSucc j.castSucc s) w
     have hpS : p ∈ S := by
       dsimp only [p]; rw [← blockDiag_elemUpper]; exact hS _ w hwS
     have hp_diag : ∀ t : Fin (n + 1) → ℂ, (∀ r, t r ≠ 0) →
         matAct (Matrix.diagonal t) p =
           (∏ r : Fin (n + 1), t r ^ Fin.snoc γ d r) •
-            matAct (elemUpper i.castSucc j.castSucc (t i.castSucc * (t j.castSucc)⁻¹ * s)) w := by
-      intro t ht; dsimp only [p]; rw [← matAct_mul]
+            matAct (qG        i.castSucc j.castSucc (t i.castSucc * (t j.castSucc)⁻¹ * s)) w := by
+      intro t ht; dsimp only [p]; rw [← qS]
       have hij' : i.castSucc < j.castSucc := hij
-      have hconj : Matrix.diagonal t * elemUpper i.castSucc j.castSucc s =
-          elemUpper i.castSucc j.castSucc (t i.castSucc * (t j.castSucc)⁻¹ * s) * Matrix.diagonal t := by
+      have hconj : Matrix.diagonal t * qG i.castSucc j.castSucc s =
+          qG        i.castSucc j.castSucc (t i.castSucc * (t j.castSucc)⁻¹ * s) * Matrix.diagonal t := by
         ext a b
-        simp only [elemUpper, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.add_apply,
+        simp only [qG, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.add_apply,
           Matrix.of_apply]
         by_cases hab : a = b
         · subst hab
@@ -6549,22 +6549,22 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
                   rw [inv_mul_cancel₀ (ht j.castSucc), mul_one]
               _ = t i.castSucc * (t j.castSucc)⁻¹ * s * t j.castSucc := by ring
           · simp [h1]
-      rw [hconj, matAct_mul, hw_diag t, map_smul]
-    have hcomp_zero : ∀ u ∈ p.support.image colDegree, u ≠ Fin.snoc γ d → colWeightComp u p = 0 := by
+      rw [hconj, qS, hw_diag t, map_smul]
+    have hcomp_zero : ∀ u ∈ p.support.image qB       , u ≠ Fin.snoc γ d → qE            u p = 0 := by
       intro u hu hu_ne
       by_contra hnz
-      have huS : colWeightComp u p ∈ S := colWeightComp_mem_of_diagonal_inv S hS_diag hpS u
+      have huS : qE u p ∈ S := zD S hS_diag hpS u
       obtain ⟨s', hs'_supp, hs'_deg⟩ := Finset.mem_image.mp hu
       have hsupp_p : p.support ⊆ w.support.biUnion
-          (fun s0 => (matAct (elemUpper i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0))).support) := by
+          (fun s0 => (matAct (qG        i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0))).support) := by
         have hpeq : p = ∑ s0 ∈ w.support,
-            matAct (elemUpper i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0)) := by
+            matAct (qG        i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0)) := by
           dsimp only [p]; conv_lhs => rw [w.as_sum, map_sum]
         rw [hpeq]; exact MvPolynomial.support_sum
       obtain ⟨s0, hs0, hs'_in⟩ := Finset.mem_biUnion.mp (hsupp_p hs'_supp)
-      have hs0_deg : colDegree s0 = Fin.snoc γ d := colDegree_eq_of_diagonal_weight hw_diag hs0
-      have hmon_smul : matAct (elemUpper i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0)) =
-          w.coeff s0 • matAct (elemUpper i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (1 : ℂ)) := by
+      have hs0_deg : qB s0 = Fin.snoc γ d := qm hw_diag hs0
+      have hmon_smul : matAct (qG i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (w.coeff s0)) =
+          w.coeff s0 • matAct (qG        i.castSucc j.castSucc s) (MvPolynomial.monomial s0 (1 : ℂ)) := by
         rw [← map_smul, MvPolynomial.smul_monomial, smul_eq_mul, mul_one]
       rw [hmon_smul] at hs'_in
       have hij' : i.castSucc < j.castSucc := hij
@@ -6576,12 +6576,12 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
         simpa using this
       let u0 : Fin n → ℕ := fun r => u r.castSucc
       have hu0_wt : ∀ t : Fin n → ℂ,
-          matAct (blockDiag (Matrix.diagonal t) 1) (colWeightComp u p) =
-            (∏ r : Fin n, t r ^ u0 r) • colWeightComp u p := by
+          matAct (qA (Matrix.diagonal t) 1) (qE u p) =
+            (∏ r : Fin n, t r ^ u0 r) • qE            u p := by
         intro t
-        rw [blockDiag_diagonal, matAct_diagonal_colWeightComp, Fin.prod_univ_castSucc]
+        rw [qe, qi, Fin.prod_univ_castSucc]
         simp [u0]
-      have hu0_le : toLex u0 ≤ toLex γ := hmax u0 (colWeightComp u p) huS hnz hu0_wt
+      have hu0_le : toLex u0 ≤ toLex γ := hmax u0 (qE u p) huS hnz hu0_wt
       have hgt_i : γ i < u0 i := by
         by_contra hle
         have hge_i' : γ i ≤ u0 i := by simpa [u0] using hge_i
@@ -6606,29 +6606,29 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
         have := hother k.castSucc hki hkj
         simpa [u0] using this.symm
       exact not_lt_of_ge hu0_le hlex_gt
-    have hp_eq_comp : p = colWeightComp (Fin.snoc γ d) p := by
+    have hp_eq_comp : p = qE            (Fin.snoc γ d) p := by
       conv_lhs => rw [← sum_colWeightComp p]
-      by_cases hγ : Fin.snoc γ d ∈ p.support.image colDegree
+      by_cases hγ : Fin.snoc γ d ∈ p.support.image qB
       · rw [Finset.sum_eq_single (Fin.snoc γ d)]
         · intro u hu hu_ne; exact hcomp_zero u hu hu_ne
         · intro h; exact absurd hγ h
-      · have h0 : ∑ u ∈ p.support.image colDegree, colWeightComp u p = 0 :=
+      · have h0 : ∑ u ∈ p.support.image qB, qE u p = 0 :=
           Finset.sum_eq_zero fun u hu => hcomp_zero u hu (fun heq => hγ (heq ▸ hu))
-        have hemp : p.support.filter (fun s' => colDegree s' = Fin.snoc γ d) = ∅ := by
+        have hemp : p.support.filter (fun s' => qB        s' = Fin.snoc γ d) = ∅ := by
           rw [Finset.filter_eq_empty_iff]
           intro s' hs' hdeg; exact hγ (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-        rw [h0]; simp [colWeightComp, hemp]
+        rw [h0]; simp [qE, hemp]
     apply MvPolynomial.ext; intro s'
     have hpoly_c : ∃ q : Polynomial ℂ, ∀ c : ℂ,
-        MvPolynomial.coeff s' (matAct (elemUpper i.castSucc j.castSucc (c * s)) w) = q.eval c := by
-      obtain ⟨Q, hQ⟩ := matAct_eval_is_poly w (MvPolynomial.lcoeff ℂ s')
+        MvPolynomial.coeff s' (matAct (qG        i.castSucc j.castSucc (c * s)) w) = q.eval c := by
+      obtain ⟨Q, hQ⟩ := qY w (MvPolynomial.lcoeff ℂ s')
       let q : Polynomial ℂ :=
         MvPolynomial.aeval (fun ab : Fin (n + 1) × Fin (n + 1) =>
           if ab.1 = ab.2 then (1 : Polynomial ℂ)
           else if ab.1 = i.castSucc ∧ ab.2 = j.castSucc then Polynomial.C s * Polynomial.X
           else 0) Q
       refine ⟨q, fun c => ?_⟩
-      change (MvPolynomial.lcoeff ℂ s') (matAct (elemUpper i.castSucc j.castSucc (c * s)) w) = q.eval c
+      change (MvPolynomial.lcoeff ℂ s') (matAct (qG i.castSucc j.castSucc (c * s)) w) = q.eval c
       rw [hQ]
       dsimp only [q, matEval]
       have hev : (MvPolynomial.aeval (fun ab : Fin (n + 1) × Fin (n + 1) =>
@@ -6642,7 +6642,7 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
         change (Polynomial.aeval c) (MvPolynomial.aeval _ Q) = _
         rw [← AlgHom.comp_apply]; congr 1; ext ab; simp
       rw [hev]; congr 1; ext ab
-      simp only [MvPolynomial.aeval_X, elemUpper, Matrix.add_apply, Matrix.of_apply]
+      simp only [MvPolynomial.aeval_X, qG, Matrix.add_apply, Matrix.of_apply]
       by_cases hab : ab.1 = ab.2
       · rw [if_pos hab, hab, Matrix.one_apply_eq]
         have hnot : ¬ (ab.2 = i.castSucc ∧ ab.2 = j.castSucc) := by
@@ -6659,13 +6659,13 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
       have ht : ∀ r, t r ≠ 0 := fun r => by by_cases hri : r = i.castSucc <;> simp [t, hri, hc]
       have h1 := hp_diag t ht
       have h2 : matAct (Matrix.diagonal t) p = (∏ r : Fin (n + 1), t r ^ Fin.snoc γ d r) • p := by
-        rw [hp_eq_comp, matAct_diagonal_colWeightComp]
+        rw [hp_eq_comp, qi]
       have hne' : j.castSucc ≠ i.castSucc := fun h => hij.ne' (Fin.castSucc_injective n h)
       have hti : t i.castSucc * (t j.castSucc)⁻¹ * s = c * s := by simp [t, hne']
       rw [h2, hti] at h1
       have hprod_ne : (∏ r : Fin (n + 1), t r ^ Fin.snoc γ d r) ≠ 0 :=
         Finset.prod_ne_zero_iff.mpr fun r _ => pow_ne_zero _ (ht r)
-      have heq_mat : matAct (elemUpper i.castSucc j.castSucc (c * s)) w = p :=
+      have heq_mat : matAct (qG i.castSucc j.castSucc (c * s)) w = p :=
         smul_right_injective (MatPoly (n + 1)) hprod_ne h1.symm
       rw [← hq c, heq_mat]
     have hq_eq : q = Polynomial.C (MvPolynomial.coeff s' p) := by
@@ -6680,33 +6680,33 @@ private lemma block_elemUpper_eq_self_of_max {n : ℕ} {S : Submodule ℂ (MatPo
       exact hinf hfin
     have h0 := hq 0
     rw [hq_eq, Polynomial.eval_C, zero_mul] at h0
-    have he0 : elemUpper i.castSucc j.castSucc 0 = 1 := by
-      ext a b; simp only [elemUpper, Matrix.add_apply, Matrix.of_apply]; split_ifs <;> simp
-    rw [he0, matAct_one] at h0
+    have he0 : qG        i.castSucc j.castSucc 0 = 1 := by
+      ext a b; simp only [qG, Matrix.add_apply, Matrix.of_apply]; split_ifs <;> simp
+    rw [he0, zS] at h0
     exact h0.symm
-  exact unitUpper_induction (fun U => matAct (blockDiag U 1) w = w)
-    (by rw [blockDiag_one, matAct_one])
-    (fun i j hij s U _ hU => by rw [← mul_one (1 : ℂ), ← blockDiag_mul, matAct_mul, hU, helem i j hij s])
+  exact zt (fun U => matAct (qA U 1) w = w)
+    (by rw [blockDiag_one, zS])
+    (fun i j hij s U _ hU => by rw [← mul_one (1 : ℂ), ← qU, qS, hU, helem i j hij s])
 
-private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
+private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : qD n)
     (S : Submodule ℂ (MatPoly (n + 1)))
-    (hS_U : ∀ U : Unitary n, ∀ v ∈ S, matAct (blockDiag U.val 1) v ∈ S)
+    (hS_U : ∀ U : Unitary n, ∀ v ∈ S, matAct (qA U.val 1) v ∈ S)
     (hS_irred : ∀ T : Submodule ℂ (MatPoly (n + 1)), T ≤ S →
-      (∀ U : Unitary n, ∀ v ∈ T, matAct (blockDiag U.val 1) v ∈ T) → T = ⊥ ∨ T = S)
+      (∀ U : Unitary n, ∀ v ∈ T, matAct (qA U.val 1) v ∈ T) → T = ⊥ ∨ T = S)
     (w : MatPoly (n + 1)) (hwS : w ∈ S) (hw_ne : w ≠ 0)
-    (hw_U : ∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → matAct (blockDiag U 1) w = w)
+    (hw_U : ∀ U : Matrix (Fin n) (Fin n) ℂ, qI U → matAct (qA U 1) w = w)
     (hw_wt : ∀ t : Fin n → ℂ,
-      matAct (blockDiag (Matrix.diagonal t) 1) w = (∏ j : Fin n, t j ^ mu.1 j) • w)
-    (hw_supp : ∀ s ∈ w.support, prefixColDeg (Nat.le_succ n) s = mu.1)
+      matAct (qA (Matrix.diagonal t) 1) w = (∏ j : Fin n, t j ^ mu.1 j) • w)
+    (hw_supp : ∀ s ∈ w.support, qN (Nat.le_succ n) s = mu.1)
     (hw_J0_ne : matEval (J0 n) w ≠ 0) :
     ∃ e : S ≃ₗ[ℂ] V mu,
       ∀ (g : Matrix (Fin n) (Fin n) ℂ) (v : S),
-        e ⟨matAct (blockDiag g 1) v.1, submodule_blockMatAct_inv_of_unitary S hS_U g v.1 v.2⟩ =
+        e ⟨matAct (qA g 1) v.1, qX S hS_U g v.1 v.2⟩ =
           rho mu g (e v) := by
-  have hS_all := submodule_blockMatAct_inv_of_unitary S hS_U
+  have hS_all := qX S hS_U
   let wS : S := ⟨w, hwS⟩
-  let v0 : V mu := ⟨hwPoly mu, hwPoly_mem_V mu⟩
-  let actS (g : Matrix (Fin n) (Fin n) ℂ) (x : S) : S := ⟨matAct (blockDiag g 1) x.1, hS_all g x.1 x.2⟩
+  let v0 : V mu := ⟨hwPoly mu, zC mu⟩
+  let actS (g : Matrix (Fin n) (Fin n) ℂ) (x : S) : S := ⟨matAct (qA g 1) x.1, hS_all g x.1 x.2⟩
   let Z : Submodule ℂ (S × V mu) :=
     Submodule.span ℂ (Set.range fun g : Matrix (Fin n) (Fin n) ℂ => (actS g wS, rho mu g v0))
   have hZ_inv : ∀ (g : Matrix (Fin n) (Fin n) ℂ) (z : S × V mu), z ∈ Z →
@@ -6716,8 +6716,8 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
     · rintro _ ⟨h, rfl⟩
       have h1 : actS g (actS h wS) = actS (g * h) wS := by
         apply Subtype.ext
-        change matAct (blockDiag g 1) (matAct (blockDiag h 1) w) = matAct (blockDiag (g * h) 1) w
-        rw [← matAct_mul, blockDiag_mul, mul_one]
+        change matAct (qA g 1) (matAct (qA h 1) w) = matAct (qA (g * h) 1) w
+        rw [← qS, qU, mul_one]
       have h2 : rho mu g (rho mu h v0) = rho mu (g * h) v0 := by
         rw [rho_mul]; rfl
       rw [h1, h2]; exact Submodule.subset_span ⟨g * h, rfl⟩
@@ -6739,39 +6739,39 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
         · exact map_smul _ _ _
       rw [hsm]; exact Z.smul_mem c hx
   have hZ_eq : ∀ z ∈ Z,
-      matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 z.1.1) =
-        matEval (J0 n) w * matEval 1 (colWeightComp mu.1 z.2.1) := by
+      matEval (J0 n) (qF (Nat.le_succ n) mu.1 z.1.1) =
+        matEval (J0 n) w * matEval 1 (qE            mu.1 z.2.1) := by
     intro z hz
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hz
     · rintro _ ⟨g, rfl⟩
       exact prefixColWeightComp_ldu_ratio mu w hw_U hw_wt hw_supp g
-    · simp [prefixColWeightComp_zero, colWeightComp]
+    · simp [prefixColWeightComp_zero, qE]
     · intro x y _ _ hx hy
-      change matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 (x.1.1 + y.1.1)) =
-        matEval (J0 n) w * matEval 1 (colWeightComp mu.1 (x.2.1 + y.2.1))
-      rw [prefixColWeightComp_add, map_add, hx, hy]
-      have hcw_add : colWeightComp mu.1 (x.2.1 + y.2.1) =
-          colWeightComp mu.1 x.2.1 + colWeightComp mu.1 y.2.1 :=
-        prefixColWeightComp_add (le_refl n) mu.1 _ _
+      change matEval (J0 n) (qF (Nat.le_succ n) mu.1 (x.1.1 + y.1.1)) =
+        matEval (J0 n) w * matEval 1 (qE mu.1 (x.2.1 + y.2.1))
+      rw [zv, map_add, hx, hy]
+      have hcw_add : qE mu.1 (x.2.1 + y.2.1) =
+          qE mu.1 x.2.1 + qE mu.1 y.2.1 :=
+        zv (le_refl n) mu.1 _ _
       rw [hcw_add, map_add, mul_add]
     · intro c x _ hx
-      change matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 (c • x.1.1)) =
-        matEval (J0 n) w * matEval 1 (colWeightComp mu.1 (c • x.2.1))
-      rw [prefixColWeightComp_smul, map_smul, smul_eq_mul, hx]
-      have hcw_sm : colWeightComp mu.1 (c • x.2.1) = c • colWeightComp mu.1 x.2.1 :=
-        prefixColWeightComp_smul (le_refl n) mu.1 c _
+      change matEval (J0 n) (qF (Nat.le_succ n) mu.1 (c • x.1.1)) =
+        matEval (J0 n) w * matEval 1 (qE mu.1 (c • x.2.1))
+      rw [zL, map_smul, smul_eq_mul, hx]
+      have hcw_sm : qE mu.1 (c • x.2.1) = c • qE mu.1 x.2.1 :=
+        zL (le_refl n) mu.1 c _
       rw [hcw_sm, map_smul, smul_eq_mul]; ring
   let π₁ : Z →ₗ[ℂ] S := (LinearMap.fst ℂ S (V mu)).comp Z.subtype
   let π₂ : Z →ₗ[ℂ] V mu := (LinearMap.snd ℂ S (V mu)).comp Z.subtype
   have hmem_one : (wS, v0) ∈ Z := by
     have h1 : actS 1 wS = wS := by
-      apply Subtype.ext; change matAct (blockDiag 1 1) w = w; rw [blockDiag_one, matAct_one]
+      apply Subtype.ext; change matAct (qA 1 1) w = w; rw [blockDiag_one, zS]
     have h2 : rho mu 1 v0 = v0 := by rw [rho_one]; rfl
     rw [← h1, ← h2]; exact Submodule.subset_span ⟨1, rfl⟩
   have hπ₁_surj : Function.Surjective π₁ := by
     let R : Submodule ℂ (MatPoly (n + 1)) := (LinearMap.range π₁).map S.subtype
     have hR_le : R ≤ S := by rintro _ ⟨x, _, rfl⟩; exact x.2
-    have hR_U : ∀ U : Unitary n, ∀ v ∈ R, matAct (blockDiag U.val 1) v ∈ R := by
+    have hR_U : ∀ U : Unitary n, ∀ v ∈ R, matAct (qA        U.val 1) v ∈ R := by
       rintro U _ ⟨_, ⟨⟨z, hzZ⟩, rfl⟩, rfl⟩
       exact ⟨actS U.val z.1, ⟨⟨(actS U.val z.1, rho mu U.val z.2), hZ_inv U.val z hzZ⟩, rfl⟩, rfl⟩
     have hR_ne : R ≠ ⊥ := by
@@ -6805,15 +6805,15 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
       intro htop
       have hv0K : ((0 : S), v0) ∈ Z := by change v0 ∈ K; rw [htop]; trivial
       have heq := hZ_eq ((0 : S), v0) hv0K
-      have hcw_v0 : colWeightComp mu.1 (hwPoly mu) = hwPoly mu :=
-        prefixColWeightComp_eq_self_of_hom (le_refl n) mu.1 fun s hs =>
-          colDegree_eq_of_diagonal_weight (fun t => by
-            apply matPoly_ext_eval; intro Y
-            rw [matEval_matAct, map_smul, smul_eq_mul]
-            exact matEval_hwPoly_mul_diagonal_right mu Y t) hs
-      change matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 0) =
-        matEval (J0 n) w * matEval 1 (colWeightComp mu.1 (hwPoly mu)) at heq
-      rw [prefixColWeightComp_zero, map_zero, hcw_v0, matEval_hwPoly_one, mul_one] at heq
+      have hcw_v0 : qE mu.1 (hwPoly mu) = hwPoly mu :=
+        zA (le_refl n) mu.1 fun s hs =>
+          qm                              (fun t => by
+            apply ql; intro Y
+            rw [qK, map_smul, smul_eq_mul]
+            exact qu mu Y t) hs
+      change matEval (J0 n) (qF (Nat.le_succ n) mu.1 0) =
+        matEval (J0 n) w * matEval 1 (qE mu.1 (hwPoly mu)) at heq
+      rw [prefixColWeightComp_zero, map_zero, hcw_v0, za, mul_one] at heq
       exact hw_J0_ne heq.symm
     have hK_bot : K = ⊥ := (V_is_irred mu K hK_U).resolve_right hK_ne_top
     intro z hz
@@ -6860,7 +6860,7 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
             apply Prod.ext <;> [apply Subtype.ext; simp]; rfl
           rw [this]; exact Z.smul_mem c hZp }
     have hK_le : K ≤ S := fun _ ⟨hp, _⟩ => hp
-    have hK_U : ∀ U : Unitary n, ∀ p ∈ K, matAct (blockDiag U.val 1) p ∈ K := by
+    have hK_U : ∀ U : Unitary n, ∀ p ∈ K, matAct (qA        U.val 1) p ∈ K := by
       rintro U p ⟨hp, hZp⟩
       refine ⟨hS_U U p hp, ?_⟩
       have := hZ_inv U.val (⟨p, hp⟩, 0) hZp
@@ -6870,10 +6870,10 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
       have hwK : w ∈ K := by rw [hEq]; exact hwS
       obtain ⟨_, hZw⟩ := hwK
       have heq := hZ_eq (wS, 0) hZw
-      have hcw_0 : colWeightComp mu.1 (0 : MatPoly n) = 0 := by simp [colWeightComp]
-      change matEval (J0 n) (prefixColWeightComp (Nat.le_succ n) mu.1 w) =
-        matEval (J0 n) w * matEval 1 (colWeightComp mu.1 0) at heq
-      rw [prefixColWeightComp_eq_self_of_hom (Nat.le_succ n) mu.1 hw_supp, hcw_0, map_zero,
+      have hcw_0 : qE            mu.1 (0 : MatPoly n) = 0 := by simp [qE]
+      change matEval (J0 n) (qF (Nat.le_succ n) mu.1 w) =
+        matEval (J0 n) w * matEval 1 (qE mu.1 0) at heq
+      rw [zA (Nat.le_succ n) mu.1 hw_supp, hcw_0, map_zero,
         mul_zero] at heq
       exact hw_J0_ne heq
     have hK_bot : K = ⊥ := (hS_irred K hK_le hK_U).resolve_right hK_ne_S
@@ -6899,40 +6899,40 @@ private lemma blockIrred_equiv_V_of_hw {n : ℕ} (mu : Partition n)
   rw [hz'_eq]
   rfl
 
-private lemma blockIrred_equiv_V {n : ℕ} (lam : Partition (n + 1)) (d : ℕ)
+private lemma blockIrred_equiv_V {n : ℕ} (lam : qD (n + 1)) (d : ℕ)
     (S : Submodule ℂ (MatPoly (n + 1))) (hS_le : S ≤ V lam) (hS_ne : S ≠ ⊥)
-    (hS_U : ∀ U : Unitary n, ∀ v ∈ S, matAct (blockDiag U.val 1) v ∈ S)
-    (hS_d : ∀ v ∈ S, ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d • v)
+    (hS_U : ∀ U : Unitary n, ∀ v ∈ S, matAct (qA U.val 1) v ∈ S)
+    (hS_d : ∀ v ∈ S, ∀ c : ℂ, matAct (qA 1 c) v = c ^ d • v)
     (hS_irred : ∀ T : Submodule ℂ (MatPoly (n + 1)), T ≤ S →
-      (∀ U : Unitary n, ∀ v ∈ T, matAct (blockDiag U.val 1) v ∈ T) → T = ⊥ ∨ T = S) :
-    ∃ (mu : Partition n) (e : S ≃ₗ[ℂ] V mu),
-      Interlaces mu lam ∧ d = partSum lam - partSum mu ∧
+      (∀ U : Unitary n, ∀ v ∈ T, matAct (qA U.val 1) v ∈ T) → T = ⊥ ∨ T = S) :
+    ∃ (mu : qD n) (e : S ≃ₗ[ℂ] V mu),
+      zr mu lam ∧ d = partSum lam - partSum mu ∧
       ∀ (g : Matrix (Fin n) (Fin n) ℂ) (v : S),
-        e ⟨matAct (blockDiag g 1) v.1, submodule_blockMatAct_inv_of_unitary S hS_U g v.1 v.2⟩ =
+        e ⟨matAct (qA g 1) v.1, qX S hS_U g v.1 v.2⟩ =
           rho mu g (e v) := by
-  have hS_all := submodule_blockMatAct_inv_of_unitary S hS_U
+  have hS_all := qX S hS_U
   have hS_diag : ∀ (t : Fin (n + 1) → ℂ), ∀ v ∈ S, matAct (Matrix.diagonal t) v ∈ S := by
     intro t v hv
     have hfac : Matrix.diagonal t =
-        blockDiag (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
-          blockDiag 1 (t (Fin.last n)) := by
-      rw [blockDiag_mul, mul_one, one_mul, blockDiag_diagonal]
+        qA (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
+          qA        1 (t (Fin.last n)) := by
+      rw [qU, mul_one, one_mul, qe]
       congr 1; ext j; refine Fin.lastCases ?_ (fun j' => ?_) j <;> simp
-    rw [hfac, matAct_mul, hS_d v hv, map_smul]; exact S.smul_mem _ (hS_all _ v hv)
+    rw [hfac, qS, hS_d v hv, map_smul]; exact S.smul_mem _ (hS_all _ v hv)
   let D := (hwPoly lam).totalDegree
   let allWts : Finset (Fin n → ℕ) :=
     Finset.image (fun f : Fin n → Fin (D + 1) => fun j => (f j).val) Finset.univ
   let activeWts : Finset (Fin n → ℕ) :=
     allWts.filter fun u => ∃ v ∈ S, v ≠ 0 ∧
-      ∀ t : Fin n → ℂ, matAct (blockDiag (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v
-  have hdeg_le : ∀ v ∈ S, ∀ s ∈ v.support, ∀ j : Fin (n + 1), colDegree s j ≤ D := by
+      ∀ t : Fin n → ℂ, matAct (qA (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v
+  have hdeg_le : ∀ v ∈ S, ∀ s ∈ v.support, ∀ j : Fin (n + 1), qB        s j ≤ D := by
     intro v hv s hs j
     have hsd : s.sum (fun _ k => k) ≤ D :=
       le_trans (MvPolynomial.le_totalDegree hs)
-        ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp (V_le_restrictTotalDegree lam (hS_le hv)))
+        ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp (zc lam (hS_le hv)))
     have hsub : Finset.image (fun i : Fin (n + 1) => (i, j)) Finset.univ ⊆ Finset.univ :=
       Finset.subset_univ _
-    calc colDegree s j = ∑ i : Fin (n + 1), s (i, j) := rfl
+    calc qB s j = ∑ i : Fin (n + 1), s (i, j) := rfl
       _ = ∑ p ∈ Finset.image (fun i : Fin (n + 1) => (i, j)) Finset.univ, s p := by
             rw [Finset.sum_image (fun x _ y _ h => congrArg Prod.fst h)]
       _ ≤ ∑ p : Fin (n + 1) × Fin (n + 1), s p :=
@@ -6943,49 +6943,49 @@ private lemma blockIrred_equiv_V {n : ℕ} (lam : Partition (n + 1)) (d : ℕ)
     obtain ⟨v0, hv0S, hv0_ne⟩ : ∃ v0 ∈ S, v0 ≠ 0 := by
       by_contra hall; push Not at hall; exact hS_ne ((Submodule.eq_bot_iff _).mpr hall)
     obtain ⟨s, hs⟩ := MvPolynomial.support_nonempty.mpr hv0_ne
-    let u : Fin n → ℕ := fun j => colDegree s j.castSucc
+    let u : Fin n → ℕ := fun j => qB s j.castSucc
     have hu_all : u ∈ allWts :=
       Finset.mem_image.mpr ⟨fun j => ⟨u j, Nat.lt_succ_of_le (hdeg_le v0 hv0S s hs j.castSucc)⟩,
         Finset.mem_univ _, rfl⟩
-    refine ⟨u, Finset.mem_filter.mpr ⟨hu_all, colWeightComp (colDegree s) v0,
-      colWeightComp_mem_of_diagonal_inv S hS_diag hv0S (colDegree s),
+    refine ⟨u, Finset.mem_filter.mpr ⟨hu_all, qE (qB s) v0,
+      zD S hS_diag hv0S (qB s),
       colWeightComp_ne_zero_of_mem hs, fun t => ?_⟩⟩
-    rw [blockDiag_diagonal, matAct_diagonal_colWeightComp, Fin.prod_univ_castSucc]
+    rw [qe, qi, Fin.prod_univ_castSucc]
     simp [u]
   let lexWts : Finset (Lex (Fin n → ℕ)) := activeWts.image toLex
   have hlex_ne : lexWts.Nonempty := hactive_ne.image toLex
   obtain ⟨γ, hγ_act, hγ_eq⟩ := Finset.mem_image.mp (Finset.max'_mem lexWts hlex_ne)
   obtain ⟨w, hwS, hw_ne, hw_wt⟩ := (Finset.mem_filter.mp hγ_act).2
   have hmax : ∀ u : Fin n → ℕ, ∀ v ∈ S, v ≠ 0 →
-      (∀ t : Fin n → ℂ, matAct (blockDiag (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v) →
+      (∀ t : Fin n → ℂ, matAct (qA (Matrix.diagonal t) 1) v = (∏ j : Fin n, t j ^ u j) • v) →
       toLex u ≤ toLex γ := by
     intro u v hvS hv_ne hv_wt
     have hv_diag : ∀ t : Fin (n + 1) → ℂ,
         matAct (Matrix.diagonal t) v = (∏ j : Fin (n + 1), t j ^ Fin.snoc u d j) • v := by
       intro t
       have hfac : Matrix.diagonal t =
-          blockDiag (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
-            blockDiag 1 (t (Fin.last n)) := by
-        rw [blockDiag_mul, mul_one, one_mul, blockDiag_diagonal]
+          qA (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
+            qA        1 (t (Fin.last n)) := by
+        rw [qU, mul_one, one_mul, qe]
         congr 1; ext j; refine Fin.lastCases ?_ (fun j' => ?_) j <;> simp
-      rw [hfac, matAct_mul, hS_d v hvS, map_smul, hv_wt, smul_smul, Fin.prod_univ_castSucc]
+      rw [hfac, qS, hS_d v hvS, map_smul, hv_wt, smul_smul, Fin.prod_univ_castSucc]
       simp [Fin.snoc_castSucc, Fin.snoc_last, mul_comm]
     obtain ⟨s, hs⟩ := MvPolynomial.support_nonempty.mpr hv_ne
-    have hdeg_s : colDegree s = Fin.snoc u d := colDegree_eq_of_diagonal_weight hv_diag hs
+    have hdeg_s : qB s = Fin.snoc u d := qm hv_diag hs
     have hu_all : u ∈ allWts := by
       refine Finset.mem_image.mpr ⟨fun j => ⟨u j, ?_⟩, Finset.mem_univ _, rfl⟩
-      have h1 : colDegree s j.castSucc = u j := by rw [hdeg_s]; simp
+      have h1 : qB        s j.castSucc = u j := by rw [hdeg_s]; simp
       rw [← h1]; exact Nat.lt_succ_of_le (hdeg_le v hvS s hs j.castSucc)
     rw [hγ_eq]
     exact Finset.le_max' lexWts (toLex u)
       (Finset.mem_image.mpr ⟨u, Finset.mem_filter.mpr ⟨hu_all, v, hvS, hv_ne, hv_wt⟩, rfl⟩)
-  have hw_U : ∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → matAct (blockDiag U 1) w = w :=
+  have hw_U : ∀ U : Matrix (Fin n) (Fin n) ℂ, qI U → matAct (qA U 1) w = w :=
     block_elemUpper_eq_self_of_max hS_all hS_d hwS hw_wt hmax
   have hw_in_Whw : (⟨w, hS_le hwS⟩ : V lam) ∈ W_hw lam γ d := by
     refine ⟨hw_U, fun t c => ?_⟩
-    have hfac : blockDiag (Matrix.diagonal t) c =
-        blockDiag (Matrix.diagonal t) 1 * blockDiag 1 c := by rw [blockDiag_mul, mul_one, one_mul]
-    rw [hfac, matAct_mul, hS_d w hwS c, map_smul, hw_wt t, smul_smul, mul_comm]
+    have hfac : qA (Matrix.diagonal t) c =
+        qA        (Matrix.diagonal t) 1 * qA        1 c := by rw [qU, mul_one, one_mul]
+    rw [hfac, qS, hS_d w hwS c, map_smul, hw_wt t, smul_smul, mul_comm]
   have hw_V_ne : (⟨w, hS_le hwS⟩ : V lam) ≠ 0 := fun h => hw_ne (congrArg Subtype.val h)
   obtain ⟨hInt_raw, hd_eq⟩ := W_hw_constraints lam γ d hw_in_Whw hw_V_ne
   have hγ_anti : Antitone γ := by
@@ -6996,105 +6996,105 @@ private lemma blockIrred_equiv_V {n : ℕ} (lam : Partition (n + 1)) (d : ℕ)
       have h2 : lam.1 a.succ ≤ γ a := (hInt_raw a).1
       have h3 : a.succ ≤ b.castSucc := hlt
       exact le_trans h1 (le_trans (lam.2 h3) h2)
-  let mu : Partition n := ⟨γ, hγ_anti⟩
+  let mu : qD n := ⟨γ, hγ_anti⟩
   have hw_J0_ne : matEval (J0 n) w ≠ 0 :=
-    fun h0 => hw_V_ne (W_hw_eval_J0_eq_zero_imp_zero lam γ d hw_in_Whw h0)
-  have hw_supp : ∀ s ∈ w.support, prefixColDeg (Nat.le_succ n) s = mu.1 := by
+    fun h0 => hw_V_ne (zd lam γ d hw_in_Whw h0)
+  have hw_supp : ∀ s ∈ w.support, qN           (Nat.le_succ n) s = mu.1 := by
     intro s hs
     have hw_diag : ∀ t : Fin (n + 1) → ℂ,
         matAct (Matrix.diagonal t) w = (∏ j : Fin (n + 1), t j ^ Fin.snoc γ d j) • w := by
       intro t
       have hfac : Matrix.diagonal t =
-          blockDiag (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
-            blockDiag 1 (t (Fin.last n)) := by
-        rw [blockDiag_mul, mul_one, one_mul, blockDiag_diagonal]
+          qA (Matrix.diagonal (fun j : Fin n => t j.castSucc)) 1 *
+            qA        1 (t (Fin.last n)) := by
+        rw [qU, mul_one, one_mul, qe]
         congr 1; ext j; refine Fin.lastCases ?_ (fun j' => ?_) j <;> simp
-      rw [hfac, matAct_mul, hS_d w hwS, map_smul, hw_wt, smul_smul, Fin.prod_univ_castSucc]
+      rw [hfac, qS, hS_d w hwS, map_smul, hw_wt, smul_smul, Fin.prod_univ_castSucc]
       simp [Fin.snoc_castSucc, Fin.snoc_last, mul_comm]
-    have hdeg := colDegree_eq_of_diagonal_weight hw_diag hs
-    ext j; change colDegree s j.castSucc = γ j; rw [hdeg]; simp
+    have hdeg := qm hw_diag hs
+    ext j; change qB s j.castSucc = γ j; rw [hdeg]; simp
   obtain ⟨e, he⟩ := blockIrred_equiv_V_of_hw mu S hS_U hS_irred w hwS hw_ne hw_U hw_wt hw_supp hw_J0_ne
   exact ⟨mu, e, hInt_raw, hd_eq, he⟩
 
 /-! #### Inductive Block Decomposition, Trace Branching Rule, and Integral Equality -/
 
-private def lastColComp {n : ℕ} (d : ℕ) (p : MatPoly (n + 1)) : MatPoly (n + 1) :=
-  ∑ s ∈ p.support.filter (fun s => colDegree s (Fin.last n) = d),
+private def qT {n : ℕ} (d : ℕ) (p : MatPoly (n + 1)) : MatPoly (n + 1) :=
+  ∑ s ∈ p.support.filter (fun s => qB s (Fin.last n) = d),
     MvPolynomial.monomial s (p.coeff s)
 
-private lemma lastColComp_coeff {n : ℕ} (d : ℕ) (p : MatPoly (n + 1))
+private lemma qd {n : ℕ} (d : ℕ) (p : MatPoly (n + 1))
     (s : Fin (n + 1) × Fin (n + 1) →₀ ℕ) :
-    MvPolynomial.coeff s (lastColComp d p) =
-      if colDegree s (Fin.last n) = d then MvPolynomial.coeff s p else 0 := by
-  dsimp only [lastColComp]
+    MvPolynomial.coeff s (qT d p) =
+      if qB        s (Fin.last n) = d then MvPolynomial.coeff s p else 0 := by
+  dsimp only [qT]
   rw [MvPolynomial.coeff_sum]
-  by_cases h : s ∈ p.support ∧ colDegree s (Fin.last n) = d
-  · have hmem : s ∈ p.support.filter (fun s' => colDegree s' (Fin.last n) = d) :=
+  by_cases h : s ∈ p.support ∧ qB s (Fin.last n) = d
+  · have hmem : s ∈ p.support.filter (fun s' => qB s' (Fin.last n) = d) :=
       Finset.mem_filter.mpr h
     rw [Finset.sum_eq_single_of_mem s hmem]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl, if_pos h.2]
     · intro t _ hts; rw [MvPolynomial.coeff_monomial, if_neg hts]
-  · have h0 : ∑ x ∈ p.support.filter (fun s' => colDegree s' (Fin.last n) = d),
+  · have h0 : ∑ x ∈ p.support.filter (fun s' => qB s' (Fin.last n) = d),
         MvPolynomial.coeff s (MvPolynomial.monomial x (p.coeff x)) = 0 := by
       refine Finset.sum_eq_zero fun x hx => ?_
       rw [MvPolynomial.coeff_monomial, if_neg]
       rintro rfl; exact h (Finset.mem_filter.mp hx)
     rw [h0]
-    by_cases hdeg : colDegree s (Fin.last n) = d
+    by_cases hdeg : qB s (Fin.last n) = d
     · rw [if_pos hdeg]; exact (MvPolynomial.notMem_support_iff.mp (fun hs => h ⟨hs, hdeg⟩)).symm
     · rw [if_neg hdeg]
 
-private lemma matAct_blockDiag_one_lastColComp {n : ℕ} (d : ℕ) (c : ℂ) (p : MatPoly (n + 1)) :
-    matAct (blockDiag 1 c) (lastColComp d p) = c ^ d • lastColComp d p := by
-  have hdiag : blockDiag (1 : Matrix (Fin n) (Fin n) ℂ) c =
+private lemma qc {n : ℕ} (d : ℕ) (c : ℂ) (p : MatPoly (n + 1)) :
+    matAct (qA        1 c) (qT          d p) = c ^ d • qT          d p := by
+  have hdiag : qA (1 : Matrix (Fin n) (Fin n) ℂ) c =
       Matrix.diagonal (Fin.snoc (fun _ : Fin n => (1 : ℂ)) c) := by
-    rw [← blockDiag_diagonal, Matrix.diagonal_one]
+    rw [← qe, Matrix.diagonal_one]
   rw [hdiag]
-  dsimp only [lastColComp]
+  dsimp only [qT]
   rw [map_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun s hs => ?_
   rw [matAct_diagonal_monomial, Fin.prod_univ_castSucc]
-  have hd : colDegree s (Fin.last n) = d := (Finset.mem_filter.mp hs).2
+  have hd : qB s (Fin.last n) = d := (Finset.mem_filter.mp hs).2
   simp [hd]
 
 private lemma sum_lastColComp {n : ℕ} (p : MatPoly (n + 1)) :
-    ∑ d ∈ p.support.image (fun s => colDegree s (Fin.last n)), lastColComp d p = p := by
+    ∑ d ∈ p.support.image (fun s => qB        s (Fin.last n)), qT          d p = p := by
   apply MvPolynomial.ext; intro s
   rw [MvPolynomial.coeff_sum]
-  simp_rw [lastColComp_coeff]
+  simp_rw [qd]
   by_cases hs : s ∈ p.support
-  · have hmem : colDegree s (Fin.last n) ∈ p.support.image (fun s' => colDegree s' (Fin.last n)) :=
+  · have hmem : qB s (Fin.last n) ∈ p.support.image (fun s' => qB s' (Fin.last n)) :=
       Finset.mem_image.mpr ⟨s, hs, rfl⟩
-    rw [Finset.sum_eq_single_of_mem (colDegree s (Fin.last n)) hmem]
+    rw [Finset.sum_eq_single_of_mem (qB s (Fin.last n)) hmem]
     · simp
     · intro d _ hd; rw [if_neg (Ne.symm hd)]
   · have h0 : MvPolynomial.coeff s p = 0 := MvPolynomial.notMem_support_iff.mp hs
     rw [h0]; refine Finset.sum_eq_zero fun d _ => by split_ifs <;> rfl
 
-private lemma lastColComp_mem_of_c_inv {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
-    (hc : ∀ c : ℂ, ∀ v ∈ W, matAct (blockDiag 1 c) v ∈ W)
-    {p : MatPoly (n + 1)} (hp : p ∈ W) (d : ℕ) : lastColComp d p ∈ W := by
+private lemma zq {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
+    (hc : ∀ c : ℂ, ∀ v ∈ W, matAct (qA 1 c) v ∈ W)
+    {p : MatPoly (n + 1)} (hp : p ∈ W) (d : ℕ) : qT          d p ∈ W := by
   obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl W
   let projW' : MatPoly (n + 1) →ₗ[ℂ] W' := W'.projectionOnto W hcompl.symm
-  have h0 : projW' (lastColComp d p) = 0 := by
+  have h0 : projW' (qT          d p) = 0 := by
     apply Subtype.ext; apply MvPolynomial.ext; intro s
-    let S : Finset ℕ := p.support.image (fun s' => colDegree s' (Fin.last n))
+    let S : Finset ℕ := p.support.image (fun s' => qB s' (Fin.last n))
     by_cases hd : d ∈ S
     · let Q : Polynomial ℂ :=
-        ∑ k ∈ S, Polynomial.monomial k (MvPolynomial.coeff s (projW' (lastColComp k p)).1)
+        ∑ k ∈ S, Polynomial.monomial k (MvPolynomial.coeff s (projW' (qT k p)).1)
       have hQ0 : Q = 0 := by
         by_contra hne
         have hinf : Set.Infinite {c : ℂ | Q.eval c = 0} :=
           Set.infinite_univ.mono fun c _ => by
             change Q.eval c = 0
-            have h1 : MvPolynomial.coeff s (projW' (matAct (blockDiag 1 c) p)).1 = 0 := by
-              have hz : projW' (matAct (blockDiag 1 c) p) = 0 :=
+            have h1 : MvPolynomial.coeff s (projW' (matAct (qA        1 c) p)).1 = 0 := by
+              have hz : projW' (matAct (qA 1 c) p) = 0 :=
                 Submodule.projectionOnto_apply_right hcompl.symm ⟨_, hc c p hp⟩
               simp [hz]
-            have h2 : matAct (blockDiag 1 c) p = ∑ k ∈ S, c ^ k • lastColComp k p := by
+            have h2 : matAct (qA        1 c) p = ∑ k ∈ S, c ^ k • qT          k p := by
               conv_lhs => rw [← sum_lastColComp p]
               rw [map_sum]
-              refine Finset.sum_congr rfl fun k _ => matAct_blockDiag_one_lastColComp k c p
+              refine Finset.sum_congr rfl fun k _ => qc k c p
             rw [h2, map_sum] at h1
             dsimp only [Q]
             rw [Polynomial.eval_finsetSum]
@@ -7110,64 +7110,64 @@ private lemma lastColComp_mem_of_c_inv {n : ℕ} (W : Submodule ℂ (MatPoly (n 
       rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single_of_mem d hd] at hcoeff
       · simpa [Polynomial.coeff_monomial] using hcoeff
       · intro k _ hkd; simp [Polynomial.coeff_monomial, hkd]
-    · have hemp : p.support.filter (fun s' => colDegree s' (Fin.last n) = d) = ∅ := by
+    · have hemp : p.support.filter (fun s' => qB        s' (Fin.last n) = d) = ∅ := by
         rw [Finset.filter_eq_empty_iff]
         intro s' hs' hdeg; exact hd (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-      simp [lastColComp, hemp]
+      simp [qT, hemp]
   exact (Submodule.projectionOnto_apply_eq_zero_iff hcompl.symm).mp h0
 
 private lemma lastColComp_matAct_blockDiag_comm {n : ℕ} (d : ℕ) (M : Matrix (Fin n) (Fin n) ℂ)
     (p : MatPoly (n + 1)) :
-    lastColComp d (matAct (blockDiag M 1) p) = matAct (blockDiag M 1) (lastColComp d p) := by
+    qT          d (matAct (qA        M 1) p) = matAct (qA        M 1) (qT          d p) := by
   -- Both sides agree because `blockDiag M 1` commutes with `blockDiag 1 c`!
   apply MvPolynomial.ext; intro s
-  let S : Finset ℕ := (matAct (blockDiag M 1) p).support.image (fun s' => colDegree s' (Fin.last n)) ∪
-    p.support.image (fun s' => colDegree s' (Fin.last n)) ∪ {d}
+  let S : Finset ℕ := (matAct (qA M 1) p).support.image (fun s' => qB s' (Fin.last n)) ∪
+    p.support.image (fun s' => qB s' (Fin.last n)) ∪ {d}
   let Q : Polynomial ℂ :=
     ∑ k ∈ S, Polynomial.monomial k
-      (MvPolynomial.coeff s (lastColComp k (matAct (blockDiag M 1) p) -
-        matAct (blockDiag M 1) (lastColComp k p)))
+      (MvPolynomial.coeff s (qT k (matAct (qA M 1) p) -
+        matAct (qA M 1) (qT k p)))
   have hQ0 : Q = 0 := by
     by_contra hne
     have hinf : Set.Infinite {c : ℂ | Q.eval c = 0} :=
       Set.infinite_univ.mono fun c _ => by
         change Q.eval c = 0
-        have hcomm : matAct (blockDiag 1 c) (matAct (blockDiag M 1) p) =
-            matAct (blockDiag M 1) (matAct (blockDiag 1 c) p) := by
-          rw [← matAct_mul, ← matAct_mul, blockDiag_mul, blockDiag_mul, one_mul, mul_one,
+        have hcomm : matAct (qA 1 c) (matAct (qA M 1) p) =
+            matAct (qA        M 1) (matAct (qA        1 c) p) := by
+          rw [← qS, ← qS, qU, qU, one_mul, mul_one,
             one_mul, mul_one]
-        have hLHS : matAct (blockDiag 1 c) (matAct (blockDiag M 1) p) =
-            ∑ k ∈ S, c ^ k • lastColComp k (matAct (blockDiag M 1) p) := by
-          have hsub : (matAct (blockDiag M 1) p).support.image (fun s' => colDegree s' (Fin.last n)) ⊆ S :=
+        have hLHS : matAct (qA 1 c) (matAct (qA M 1) p) =
+            ∑ k ∈ S, c ^ k • qT          k (matAct (qA        M 1) p) := by
+          have hsub : (matAct (qA M 1) p).support.image (fun s' => qB s' (Fin.last n)) ⊆ S :=
             Finset.subset_union_left.trans Finset.subset_union_left
-          conv_lhs => rw [← sum_lastColComp (matAct (blockDiag M 1) p)]
+          conv_lhs => rw [← sum_lastColComp (matAct (qA M 1) p)]
           rw [map_sum]
-          have hsum_eq : ∑ k ∈ (matAct (blockDiag M 1) p).support.image (fun s' => colDegree s' (Fin.last n)),
-              matAct (blockDiag 1 c) (lastColComp k (matAct (blockDiag M 1) p)) =
-              ∑ k ∈ S, c ^ k • lastColComp k (matAct (blockDiag M 1) p) := by
-            rw [Finset.sum_congr rfl fun k _ => matAct_blockDiag_one_lastColComp k c _]
+          have hsum_eq : ∑ k ∈ (matAct (qA M 1) p).support.image (fun s' => qB s' (Fin.last n)),
+              matAct (qA 1 c) (qT k (matAct (qA M 1) p)) =
+              ∑ k ∈ S, c ^ k • qT          k (matAct (qA        M 1) p) := by
+            rw [Finset.sum_congr rfl fun k _ => qc k c _]
             refine Finset.sum_subset hsub fun k _ hk => ?_
-            have hemp : (matAct (blockDiag M 1) p).support.filter
-                (fun s' => colDegree s' (Fin.last n) = k) = ∅ := by
+            have hemp : (matAct (qA M 1) p).support.filter
+                (fun s' => qB        s' (Fin.last n) = k) = ∅ := by
               rw [Finset.filter_eq_empty_iff]
               intro s' hs' hdeg; exact hk (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-            simp [lastColComp, hemp]
+            simp [qT, hemp]
           exact hsum_eq
-        have hRHS : matAct (blockDiag M 1) (matAct (blockDiag 1 c) p) =
-            ∑ k ∈ S, c ^ k • matAct (blockDiag M 1) (lastColComp k p) := by
-          have hsub : p.support.image (fun s' => colDegree s' (Fin.last n)) ⊆ S :=
+        have hRHS : matAct (qA M 1) (matAct (qA 1 c) p) =
+            ∑ k ∈ S, c ^ k • matAct (qA        M 1) (qT          k p) := by
+          have hsub : p.support.image (fun s' => qB s' (Fin.last n)) ⊆ S :=
             Finset.subset_union_right.trans Finset.subset_union_left
           conv_lhs => rw [← sum_lastColComp p]
           rw [map_sum, map_sum]
-          have hsum_eq : ∑ k ∈ p.support.image (fun s' => colDegree s' (Fin.last n)),
-              matAct (blockDiag M 1) (matAct (blockDiag 1 c) (lastColComp k p)) =
-              ∑ k ∈ S, c ^ k • matAct (blockDiag M 1) (lastColComp k p) := by
-            rw [Finset.sum_congr rfl fun k _ => by rw [matAct_blockDiag_one_lastColComp, map_smul]]
+          have hsum_eq : ∑ k ∈ p.support.image (fun s' => qB s' (Fin.last n)),
+              matAct (qA M 1) (matAct (qA 1 c) (qT k p)) =
+              ∑ k ∈ S, c ^ k • matAct (qA        M 1) (qT          k p) := by
+            rw [Finset.sum_congr rfl fun k _ => by rw [qc, map_smul]]
             refine Finset.sum_subset hsub fun k _ hk => ?_
-            have hemp : p.support.filter (fun s' => colDegree s' (Fin.last n) = k) = ∅ := by
+            have hemp : p.support.filter (fun s' => qB        s' (Fin.last n) = k) = ∅ := by
               rw [Finset.filter_eq_empty_iff]
               intro s' hs' hdeg; exact hk (Finset.mem_image.mpr ⟨s', hs', hdeg⟩)
-            simp [lastColComp, hemp]
+            simp [qT, hemp]
           exact hsum_eq
         rw [hLHS, hRHS] at hcomm
         have h0 := congrArg (MvPolynomial.coeff s) (sub_eq_zero.mpr hcomm)
@@ -7189,13 +7189,13 @@ private lemma lastColComp_matAct_blockDiag_comm {n : ℕ} (d : ℕ) (M : Matrix 
     exact sub_eq_zero.mp hcoeff
   · intro k _ hkd; simp [Polynomial.coeff_monomial, hkd]
 
-private def W_hw_sub {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1))) (γ : Fin n → ℕ) (d : ℕ) :
+private def qx {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1))) (γ : Fin n → ℕ) (d : ℕ) :
     Submodule ℂ W where
   carrier := {v : W |
-    (∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U →
-      matAct (blockDiag U 1) v.1 = v.1) ∧
+    (∀ U : Matrix (Fin n) (Fin n) ℂ, qI U →
+      matAct (qA U 1) v.1 = v.1) ∧
     (∀ (t : Fin n → ℂ) (c : ℂ),
-      matAct (blockDiag (Matrix.diagonal t) c) v.1 =
+      matAct (qA (Matrix.diagonal t) c) v.1 =
         ((∏ i : Fin n, t i ^ γ i) * c ^ d) • v.1)}
   add_mem' {u v} hu hv :=
     ⟨fun U hU => by change matAct _ (u.1 + v.1) = u.1 + v.1; rw [map_add, hu.1 U hU, hv.1 U hU],
@@ -7246,14 +7246,14 @@ private lemma trace_add_of_isCompl {E : Type*} [AddCommGroup E] [Module ℂ E] [
     rw [LinearMap.toMatrix_apply, LinearMap.toMatrix_apply, hL]
     simp [bSum]
 
-private def blockRhoSub {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
-    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (blockDiag M c) v ∈ W)
+private def qz {n : ℕ} (W : Submodule ℂ (MatPoly (n + 1)))
+    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (qA M c) v ∈ W)
     (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) : W →ₗ[ℂ] W where
-  toFun v := ⟨matAct (blockDiag M c) v.1, hW M c v.1 v.2⟩
+  toFun v := ⟨matAct (qA M c) v.1, hW M c v.1 v.2⟩
   map_add' u v := by apply Subtype.ext; exact map_add _ _ _
   map_smul' a v := by apply Subtype.ext; exact map_smul _ _ _
 
-private noncomputable def traceRho {m : ℕ} (lam : Partition m) (g : Matrix (Fin m) (Fin m) ℂ) : ℂ :=
+private noncomputable def traceRho {m : ℕ} (lam : qD m) (g : Matrix (Fin m) (Fin m) ℂ) : ℂ :=
   LinearMap.trace ℂ (V lam) (rho lam g)
 
 private lemma trace_conj_equiv {E F : Type*} [AddCommGroup E] [Module ℂ E]
@@ -7280,23 +7280,23 @@ private lemma decomp_block_combine_isCompl {n : ℕ}
     (W S T : Submodule ℂ (MatPoly (n + 1))) [FiniteDimensional ℂ W]
     (hSW : S ≤ W) (hTW : T ≤ W)
     (hcompl : IsCompl (S.comap W.subtype) (T.comap W.subtype))
-    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (blockDiag M c) v ∈ W)
-    (hS_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ S, matAct (blockDiag M c) v ∈ S)
-    (hT_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ T, matAct (blockDiag M c) v ∈ T)
-    (L₁ L₂ : List (Partition n × ℕ))
-    (htr₁ : ∀ M c, LinearMap.trace ℂ S (blockRhoSub S hS_inv M c) =
+    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (qA M c) v ∈ W)
+    (hS_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ S, matAct (qA M c) v ∈ S)
+    (hT_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ T, matAct (qA M c) v ∈ T)
+    (L₁ L₂ : List (qD n × ℕ))
+    (htr₁ : ∀ M c, LinearMap.trace ℂ S (qz S hS_inv M c) =
       (L₁.map fun p => c ^ p.2 * traceRho p.1 M).sum)
-    (htr₂ : ∀ M c, LinearMap.trace ℂ T (blockRhoSub T hT_inv M c) =
+    (htr₂ : ∀ M c, LinearMap.trace ℂ T (qz T hT_inv M c) =
       (L₂.map fun p => c ^ p.2 * traceRho p.1 M).sum)
-    (hhw₁ : ∀ γ d', Module.finrank ℂ (W_hw_sub S γ d') =
+    (hhw₁ : ∀ γ d', Module.finrank ℂ (qx S γ d') =
       (L₁.filter fun p => decide (p.1.1 = γ ∧ p.2 = d')).length)
-    (hhw₂ : ∀ γ d', Module.finrank ℂ (W_hw_sub T γ d') =
+    (hhw₂ : ∀ γ d', Module.finrank ℂ (qx T γ d') =
       (L₂.filter fun p => decide (p.1.1 = γ ∧ p.2 = d')).length) :
     (∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-      LinearMap.trace ℂ W (blockRhoSub W hW M c) =
+      LinearMap.trace ℂ W (qz W hW M c) =
         ((L₁ ++ L₂).map fun p => c ^ p.2 * traceRho p.1 M).sum) ∧
     (∀ (γ : Fin n → ℕ) (d' : ℕ),
-      Module.finrank ℂ (W_hw_sub W γ d') =
+      Module.finrank ℂ (qx W γ d') =
         ((L₁ ++ L₂).filter fun p => decide (p.1.1 = γ ∧ p.2 = d')).length) := by
   let Ssub : Submodule ℂ W := S.comap W.subtype
   let Tsub : Submodule ℂ W := T.comap W.subtype
@@ -7307,9 +7307,9 @@ private lemma decomp_block_combine_isCompl {n : ℕ}
   constructor
   · intro M c
     rw [List.map_append, List.sum_append, ← htr₁ M c, ← htr₂ M c]
-    have hSsub_m : ∀ x ∈ Ssub, blockRhoSub W hW M c x ∈ Ssub := fun x hx => hS_inv M c x.1 hx
-    have hTsub_m : ∀ x ∈ Tsub, blockRhoSub W hW M c x ∈ Tsub := fun x hx => hT_inv M c x.1 hx
-    rw [trace_add_of_isCompl Ssub Tsub hcompl (blockRhoSub W hW M c) hSsub_m hTsub_m]
+    have hSsub_m : ∀ x ∈ Ssub, qz W hW M c x ∈ Ssub := fun x hx => hS_inv M c x.1 hx
+    have hTsub_m : ∀ x ∈ Tsub, qz W hW M c x ∈ Tsub := fun x hx => hT_inv M c x.1 hx
+    rw [trace_add_of_isCompl Ssub Tsub hcompl (qz W hW M c) hSsub_m hTsub_m]
     congr 1
     · let eS : S ≃ₗ[ℂ] Ssub :=
         { toFun := fun x => ⟨⟨x.1, hSW x.2⟩, x.2⟩
@@ -7318,11 +7318,11 @@ private lemma decomp_block_combine_isCompl {n : ℕ}
           right_inv := fun _ => rfl
           map_add' := fun _ _ => rfl
           map_smul' := fun _ _ => rfl }
-      have hconj : (blockRhoSub W hW M c).restrict hSsub_m =
-          (eS.toLinearMap.comp (blockRhoSub S hS_inv M c)).comp eS.symm.toLinearMap := by
+      have hconj : (qz W hW M c).restrict hSsub_m =
+          (eS.toLinearMap.comp (qz          S hS_inv M c)).comp eS.symm.toLinearMap := by
         apply LinearMap.ext; intro y; apply Subtype.ext; apply Subtype.ext; rfl
       rw [hconj]
-      exact trace_conj_equiv eS (blockRhoSub S hS_inv M c)
+      exact trace_conj_equiv eS (qz S hS_inv M c)
     · let eT : T ≃ₗ[ℂ] Tsub :=
         { toFun := fun x => ⟨⟨x.1, hTW x.2⟩, x.2⟩
           invFun := fun y => ⟨y.1.1, y.2⟩
@@ -7330,63 +7330,63 @@ private lemma decomp_block_combine_isCompl {n : ℕ}
           right_inv := fun _ => rfl
           map_add' := fun _ _ => rfl
           map_smul' := fun _ _ => rfl }
-      have hconj : (blockRhoSub W hW M c).restrict hTsub_m =
-          (eT.toLinearMap.comp (blockRhoSub T hT_inv M c)).comp eT.symm.toLinearMap := by
+      have hconj : (qz W hW M c).restrict hTsub_m =
+          (eT.toLinearMap.comp (qz          T hT_inv M c)).comp eT.symm.toLinearMap := by
         apply LinearMap.ext; intro y; apply Subtype.ext; apply Subtype.ext; rfl
       rw [hconj]
-      exact trace_conj_equiv eT (blockRhoSub T hT_inv M c)
+      exact trace_conj_equiv eT (qz T hT_inv M c)
   · intro γ d'
     rw [List.filter_append, List.length_append, ← hhw₁ γ d', ← hhw₂ γ d']
     let eP := Submodule.prodEquivOfIsCompl Ssub Tsub hcompl
-    let Φ : W_hw_sub W γ d' ≃ₗ[ℂ] (W_hw_sub S γ d' × W_hw_sub T γ d') :=
+    let Φ : qx W γ d' ≃ₗ[ℂ] (qx S γ d' × qx T γ d') :=
       { toFun := fun v =>
           let pr := eP.symm v.1
           have hsum : pr.1.1.1 + pr.2.1.1 = v.1.1 := congrArg Subtype.val (eP.apply_symm_apply v.1)
-          have h1_hw : (⟨pr.1.1.1, pr.1.2⟩ : S) ∈ W_hw_sub S γ d' := by
+          have h1_hw : (⟨pr.1.1.1, pr.1.2⟩ : S) ∈ qx       S γ d' := by
             constructor
             · intro U hU
-              have hboth : (⟨matAct (blockDiag U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) +
-                  (⟨matAct (blockDiag U 1) pr.2.1.1, hW U 1 _ pr.2.1.2⟩ : W) =
+              have hboth : (⟨matAct (qA U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) +
+                  (⟨matAct (qA U 1) pr.2.1.1, hW U 1 _ pr.2.1.2⟩ : W) =
                   pr.1.1 + pr.2.1 := by
                 apply Subtype.ext
-                change matAct (blockDiag U 1) pr.1.1.1 + matAct (blockDiag U 1) pr.2.1.1 =
+                change matAct (qA U 1) pr.1.1.1 + matAct (qA U 1) pr.2.1.1 =
                   pr.1.1.1 + pr.2.1.1
                 rw [← map_add, hsum, v.2.1 U hU]
-              have hdiff : (⟨matAct (blockDiag U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 =
-                  pr.2.1 - (⟨matAct (blockDiag U 1) pr.2.1.1, hW U 1 _ pr.2.1.2⟩ : W) :=
+              have hdiff : (⟨matAct (qA U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 =
+                  pr.2.1 - (⟨matAct (qA U 1) pr.2.1.1, hW U 1 _ pr.2.1.2⟩ : W) :=
                 sub_eq_sub_iff_add_eq_add.mpr (hboth.trans (add_comm _ _))
-              have hmemS : (⟨matAct (blockDiag U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 ∈ Ssub :=
+              have hmemS : (⟨matAct (qA U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 ∈ Ssub :=
                 Ssub.sub_mem (hS_inv U 1 _ pr.1.2) pr.1.2
-              have hmemT : (⟨matAct (blockDiag U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 ∈ Tsub := by
+              have hmemT : (⟨matAct (qA        U 1) pr.1.1.1, hW U 1 _ pr.1.1.2⟩ : W) - pr.1.1 ∈ Tsub := by
                 rw [hdiff]; exact Tsub.sub_mem pr.2.2 (hT_inv U 1 _ pr.2.2)
               exact sub_eq_zero.mp (congrArg Subtype.val
                 (Submodule.disjoint_def.mp hcompl.1 _ hmemS hmemT))
             · intro t c
               let sc := (∏ i : Fin n, t i ^ γ i) * c ^ d'
-              have hboth : (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.1.1.1,
+              have hboth : (⟨matAct (qA (Matrix.diagonal t) c) pr.1.1.1,
                     hW _ c _ pr.1.1.2⟩ : W) +
-                  (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.2.1.1,
+                  (⟨matAct (qA (Matrix.diagonal t) c) pr.2.1.1,
                     hW _ c _ pr.2.1.2⟩ : W) =
                   sc • pr.1.1 + sc • pr.2.1 := by
                 apply Subtype.ext
-                change matAct (blockDiag (Matrix.diagonal t) c) pr.1.1.1 +
-                    matAct (blockDiag (Matrix.diagonal t) c) pr.2.1.1 =
+                change matAct (qA (Matrix.diagonal t) c) pr.1.1.1 +
+                    matAct (qA (Matrix.diagonal t) c) pr.2.1.1 =
                   sc • pr.1.1.1 + sc • pr.2.1.1
                 rw [← map_add, ← smul_add, hsum, v.2.2 t c]
-              have hdiff : (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.1.1.1,
+              have hdiff : (⟨matAct (qA (Matrix.diagonal t) c) pr.1.1.1,
                     hW _ c _ pr.1.1.2⟩ : W) - sc • pr.1.1 =
-                  sc • pr.2.1 - (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.2.1.1,
+                  sc • pr.2.1 - (⟨matAct (qA (Matrix.diagonal t) c) pr.2.1.1,
                     hW _ c _ pr.2.1.2⟩ : W) :=
                 sub_eq_sub_iff_add_eq_add.mpr (hboth.trans (add_comm _ _))
-              have hmemS : (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.1.1.1,
+              have hmemS : (⟨matAct (qA (Matrix.diagonal t) c) pr.1.1.1,
                     hW _ c _ pr.1.1.2⟩ : W) - sc • pr.1.1 ∈ Ssub :=
                 Ssub.sub_mem (hS_inv _ c _ pr.1.2) (Ssub.smul_mem sc pr.1.2)
-              have hmemT : (⟨matAct (blockDiag (Matrix.diagonal t) c) pr.1.1.1,
+              have hmemT : (⟨matAct (qA (Matrix.diagonal t) c) pr.1.1.1,
                     hW _ c _ pr.1.1.2⟩ : W) - sc • pr.1.1 ∈ Tsub := by
                 rw [hdiff]; exact Tsub.sub_mem (Tsub.smul_mem sc pr.2.2) (hT_inv _ c _ pr.2.2)
               exact sub_eq_zero.mp (congrArg Subtype.val
                 (Submodule.disjoint_def.mp hcompl.1 _ hmemS hmemT))
-          have h2_hw : (⟨pr.2.1.1, pr.2.2⟩ : T) ∈ W_hw_sub T γ d' := by
+          have h2_hw : (⟨pr.2.1.1, pr.2.2⟩ : T) ∈ qx       T γ d' := by
             constructor
             · intro U hU
               have htot := v.2.1 U hU; rw [← hsum, map_add, h1_hw.1 U hU] at htot
@@ -7433,55 +7433,55 @@ private lemma decomp_block_combine_isCompl {n : ℕ}
           · apply Subtype.ext; apply Subtype.ext
             change (eP.symm (c • v.1)).2.1.1 = c • (eP.symm v.1).2.1.1
             rw [map_smul]; rfl }
-    have : FiniteDimensional ℂ (W_hw_sub S γ d') :=
-      Module.Finite.of_injective (W_hw_sub S γ d').subtype Subtype.val_injective
-    have : FiniteDimensional ℂ (W_hw_sub T γ d') :=
-      Module.Finite.of_injective (W_hw_sub T γ d').subtype Subtype.val_injective
+    have : FiniteDimensional ℂ (qx S γ d') :=
+      Module.Finite.of_injective (qx S γ d').subtype Subtype.val_injective
+    have : FiniteDimensional ℂ (qx T γ d') :=
+      Module.Finite.of_injective (qx T γ d').subtype Subtype.val_injective
     rw [Φ.finrank_eq]
-    exact finrank_prod_sub (W_hw_sub S γ d') (W_hw_sub T γ d')
+    exact finrank_prod_sub (qx S γ d') (qx T γ d')
 
-private lemma decomp_block_irred_case {n : ℕ} (lam : Partition (n + 1)) (d0 : ℕ)
+private lemma decomp_block_irred_case {n : ℕ} (lam : qD (n + 1)) (d0 : ℕ)
     (W : Submodule ℂ (MatPoly (n + 1))) (hW_le : W ≤ V lam) (hbot : W ≠ ⊥)
-    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (blockDiag M c) v ∈ W)
-    (hW_d0 : ∀ v ∈ W, ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d0 • v)
+    (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (qA M c) v ∈ W)
+    (hW_d0 : ∀ v ∈ W, ∀ c : ℂ, matAct (qA 1 c) v = c ^ d0 • v)
     (hW_irred : ∀ T : Submodule ℂ (MatPoly (n + 1)), T ≤ W →
-      (∀ U : Unitary n, ∀ v ∈ T, matAct (blockDiag U.val 1) v ∈ T) → T = ⊥ ∨ T = W) :
-    ∃ L : List (Partition n × ℕ),
+      (∀ U : Unitary n, ∀ v ∈ T, matAct (qA U.val 1) v ∈ T) → T = ⊥ ∨ T = W) :
+    ∃ L : List (qD n × ℕ),
       (∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-        LinearMap.trace ℂ W (blockRhoSub W hW M c) =
+        LinearMap.trace ℂ W (qz W hW M c) =
           (L.map fun p => c ^ p.2 * traceRho p.1 M).sum) ∧
       (∀ (γ : Fin n → ℕ) (d' : ℕ),
-        Module.finrank ℂ (W_hw_sub W γ d') =
+        Module.finrank ℂ (qx W γ d') =
           (L.filter fun p => decide (p.1.1 = γ ∧ p.2 = d')).length) := by
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : FiniteDimensional ℂ (V lam) := qa lam
   have : FiniteDimensional ℂ W :=
     Module.Finite.of_injective (Submodule.inclusion hW_le) (Submodule.inclusion_injective hW_le)
   obtain ⟨mu, e, _, _, he_inter⟩ :=
     blockIrred_equiv_V lam d0 W hW_le hbot (fun U v hv => hW U.val 1 v hv) hW_d0 hW_irred
   refine ⟨[(mu, d0)], fun M c => ?_, fun γ d' => ?_⟩
   · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    have hconj : blockRhoSub W hW M c =
+    have hconj : qz W hW M c =
         (e.symm.toLinearMap.comp (c ^ d0 • rho mu M)).comp e.toLinearMap := by
       apply LinearMap.ext; intro v
       apply e.injective
       simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
         LinearMap.smul_apply]
-      have hfac : blockDiag M c = blockDiag M 1 * blockDiag 1 c := by
-        rw [blockDiag_mul, mul_one, one_mul]
-      have hact : blockRhoSub W hW M c v =
-          c ^ d0 • ⟨matAct (blockDiag M 1) v.1,
-            submodule_blockMatAct_inv_of_unitary W (fun U x hx => hW U.val 1 x hx) M v.1 v.2⟩ := by
+      have hfac : qA        M c = qA        M 1 * qA        1 c := by
+        rw [qU, mul_one, one_mul]
+      have hact : qz W hW M c v =
+          c ^ d0 • ⟨matAct (qA M 1) v.1,
+            qX                                   W (fun U x hx => hW U.val 1 x hx) M v.1 v.2⟩ := by
         apply Subtype.ext
-        change matAct (blockDiag M c) v.1 = c ^ d0 • matAct (blockDiag M 1) v.1
-        rw [hfac, matAct_mul, hW_d0 v.1 v.2 c, map_smul]
+        change matAct (qA M c) v.1 = c ^ d0 • matAct (qA M 1) v.1
+        rw [hfac, qS, hW_d0 v.1 v.2 c, map_smul]
       rw [hact, map_smul, he_inter M v]
     rw [hconj]
-    have : FiniteDimensional ℂ (V mu) := finiteDimensional_V mu
+    have : FiniteDimensional ℂ (V mu) := qa mu
     have htr := trace_conj_equiv e.symm (c ^ d0 • rho mu M)
     rw [LinearEquiv.symm_symm] at htr
     rw [htr, map_smul, smul_eq_mul]; rfl
-  · have hiff : ∀ v : W, v ∈ W_hw_sub W γ d' ↔
-        (∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → rho mu U (e v) = e v) ∧
+  · have hiff : ∀ v : W, v ∈ qx W γ d' ↔
+        (∀ U : Matrix (Fin n) (Fin n) ℂ, qI U → rho mu U (e v) = e v) ∧
         (∀ t : Fin n → ℂ, rho mu (Matrix.diagonal t) (e v) = (∏ i : Fin n, t i ^ γ i) • e v) ∧
         (∀ c : ℂ, c ^ d0 • e v = c ^ d' • e v) := by
       intro v; constructor
@@ -7499,32 +7499,32 @@ private lemma decomp_block_irred_case {n : ℕ} (lam : Partition (n + 1)) (d0 : 
         refine ⟨fun U hUtri => ?_, fun t c => ?_⟩
         · have h1 := e.injective ((he_inter U v).trans (hU U hUtri))
           exact congrArg Subtype.val h1
-        · have hfac : blockDiag (Matrix.diagonal t) c =
-              blockDiag (Matrix.diagonal t) 1 * blockDiag 1 c := by
-            rw [blockDiag_mul, mul_one, one_mul]
-          rw [hfac, matAct_mul, hW_d0 v.1 v.2 c, map_smul]
-          have h1 : (⟨matAct (blockDiag (Matrix.diagonal t) 1) v.1,
-              submodule_blockMatAct_inv_of_unitary W (fun U x hx => hW U.val 1 x hx)
+        · have hfac : qA (Matrix.diagonal t) c =
+              qA        (Matrix.diagonal t) 1 * qA        1 c := by
+            rw [qU, mul_one, one_mul]
+          rw [hfac, qS, hW_d0 v.1 v.2 c, map_smul]
+          have h1 : (⟨matAct (qA (Matrix.diagonal t) 1) v.1,
+              qX W (fun U x hx => hW U.val 1 x hx)
                 (Matrix.diagonal t) v.1 v.2⟩ : W) = (∏ i : Fin n, t i ^ γ i) • v :=
             e.injective (by rw [he_inter, hD t, map_smul])
-          have h1' : matAct (blockDiag (Matrix.diagonal t) 1) v.1 = (∏ i : Fin n, t i ^ γ i) • v.1 :=
+          have h1' : matAct (qA (Matrix.diagonal t) 1) v.1 = (∏ i : Fin n, t i ^ γ i) • v.1 :=
             congrArg Subtype.val h1
           have h2 : c ^ d0 • v = c ^ d' • v := e.injective (by rw [map_smul, map_smul]; exact hc c)
           have h2' : c ^ d0 • v.1 = c ^ d' • v.1 := congrArg Subtype.val h2
           rw [h1', smul_comm, h2', smul_smul, mul_comm]
     have hhw_V : ∀ u : V mu,
-        (∀ U : Matrix (Fin n) (Fin n) ℂ, IsUnitUpperTri U → rho mu U u = u) →
+        (∀ U : Matrix (Fin n) (Fin n) ℂ, qI U → rho mu U u = u) →
         u.1 = MvPolynomial.C (matEval 1 u.1) * hwPoly mu := by
       intro u huU
       exact ldu_uniqueness mu u.1
-        (fun L X hL => V_left_unitLower_inv mu u.2 L X hL)
-        (fun t X => V_left_diagonal_weight mu u.2 t X)
-        (fun X U hUtri => by rw [← matEval_matAct]; exact congrArg (fun x : V mu => matEval X x.1) (huU U hUtri))
+        (fun L X hL => zH mu u.2 L X hL)
+        (fun t X => qn mu u.2 t X)
+        (fun X U hUtri => by rw [← qK]; exact congrArg (fun x : V mu => matEval X x.1) (huU U hUtri))
     by_cases hmatch : mu.1 = γ ∧ d0 = d'
     · rcases hmatch with ⟨rfl, rfl⟩
       simp only [List.filter_cons, and_self, decide_true, ↓reduceIte, List.filter_nil,
         List.length_cons, List.length_nil, zero_add]
-      let ev1 : W_hw_sub W mu.1 d0 →ₗ[ℂ] ℂ :=
+      let ev1 : qx W mu.1 d0 →ₗ[ℂ] ℂ :=
         { toFun := fun v => matEval (1 : Matrix (Fin n) (Fin n) ℂ) (e v.1).1
           map_add' := fun x y => by
             change matEval 1 (e (x.1 + y.1)).1 = _
@@ -7539,37 +7539,37 @@ private lemma decomp_block_irred_case {n : ℕ} (lam : Partition (n + 1)) (d0 : 
         have h1 := hhw_V (e v.1) ((hiff v.1).mp v.2).1
         have hv0 : matEval (1 : Matrix (Fin n) (Fin n) ℂ) (e v.1).1 = 0 := hv
         rw [hv0, map_zero, zero_mul] at h1; exact h1
-      have hle : Module.finrank ℂ (W_hw_sub W mu.1 d0) ≤ 1 := by
-        calc Module.finrank ℂ (W_hw_sub W mu.1 d0)
+      have hle : Module.finrank ℂ (qx       W mu.1 d0) ≤ 1 := by
+        calc Module.finrank ℂ (qx W mu.1 d0)
             ≤ Module.finrank ℂ ℂ := LinearMap.finrank_le_finrank_of_injective hinj
           _ = 1 := Module.finrank_self ℂ
-      let w0 : W := e.symm ⟨hwPoly mu, hwPoly_mem_V mu⟩
-      have hw0_mem : w0 ∈ W_hw_sub W mu.1 d0 := by
+      let w0 : W := e.symm ⟨hwPoly mu, zC mu⟩
+      have hw0_mem : w0 ∈ qx       W mu.1 d0 := by
         rw [hiff]
-        have hew0 : e w0 = ⟨hwPoly mu, hwPoly_mem_V mu⟩ := e.apply_symm_apply _
+        have hew0 : e w0 = ⟨hwPoly mu, zC mu⟩ := e.apply_symm_apply _
         rw [hew0]
         refine ⟨fun U hU => ?_, fun t => ?_, fun _ => rfl⟩
-        · apply Subtype.ext; apply matPoly_ext_eval; intro X
+        · apply Subtype.ext; apply ql; intro X
           change matEval X (matAct U (hwPoly mu)) = matEval X (hwPoly mu)
-          rw [matEval_matAct]; exact matEval_hwPoly_mul_unitUpper_right mu X U hU
-        · apply Subtype.ext; apply matPoly_ext_eval; intro X
+          rw [qK]; exact zB mu X U hU
+        · apply Subtype.ext; apply ql; intro X
           change matEval X (matAct (Matrix.diagonal t) (hwPoly mu)) =
             matEval X ((∏ i : Fin n, t i ^ mu.1 i) • hwPoly mu)
-          rw [matEval_matAct, map_smul, smul_eq_mul]
-          exact matEval_hwPoly_mul_diagonal_right mu X t
-      have hw0_ne : (⟨w0, hw0_mem⟩ : W_hw_sub W mu.1 d0) ≠ 0 := by
+          rw [qK, map_smul, smul_eq_mul]
+          exact qu mu X t
+      have hw0_ne : (⟨w0, hw0_mem⟩ : qx       W mu.1 d0) ≠ 0 := by
         intro h0
-        have hev := congrArg (fun x : W_hw_sub W mu.1 d0 => matEval (1 : Matrix (Fin n) (Fin n) ℂ) (e x.1).1) h0
+        have hev := congrArg (fun x : qx W mu.1 d0 => matEval (1 : Matrix (Fin n) (Fin n) ℂ) (e x.1).1) h0
         change matEval 1 (e w0).1 = matEval 1 (e 0).1 at hev
         rw [e.apply_symm_apply, map_zero] at hev
         change matEval 1 (hwPoly mu) = matEval 1 (0 : MatPoly n) at hev
-        rw [matEval_hwPoly_one, map_zero] at hev
+        rw [za, map_zero] at hev
         exact one_ne_zero hev
-      have hpos : 0 < Module.finrank ℂ (W_hw_sub W mu.1 d0) := finrank_pos_of_ne_zero hw0_ne
+      have hpos : 0 < Module.finrank ℂ (qx W mu.1 d0) := zi hw0_ne
       exact le_antisymm hle hpos
     · simp only [List.filter_cons, hmatch, decide_false, Bool.false_eq_true, ↓reduceIte,
         List.filter_nil, List.length_nil]
-      have hbot_hw : W_hw_sub W γ d' = ⊥ := by
+      have hbot_hw : qx       W γ d' = ⊥ := by
         rw [Submodule.eq_bot_iff]
         intro v hv
         by_contra hv_ne
@@ -7587,8 +7587,8 @@ private lemma decomp_block_irred_case {n : ℕ} (lam : Partition (n + 1)) (d0 : 
             (∏ j : Fin n, t j ^ γ j) * matEval 1 (e v).1 at hD1
           conv_lhs at hD1 => rw [h1]
           rw [← MvPolynomial.smul_eq_C_mul, map_smul, map_smul, smul_eq_mul,
-            matEval_matAct, matEval_hwPoly_mul_diagonal_right mu 1 t,
-            matEval_hwPoly_one, mul_one, mul_comm] at hD1
+            qK, qu mu 1 t,
+            za, mul_one, mul_comm] at hD1
           have hEq := mul_right_cancel₀ hcoeff_ne hD1
           have hp1 : (∏ j : Fin n, t j ^ mu.1 j) = (2 : ℂ) ^ mu.1 i := by
             rw [Finset.prod_eq_single i]
@@ -7616,22 +7616,22 @@ private lemma decomp_block_irred_case {n : ℕ} (lam : Partition (n + 1)) (d0 : 
           exact Nat.pow_right_injective (by norm_num : 2 ≤ 2) hnat
       rw [hbot_hw, finrank_bot]
 
-private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
+private lemma decomp_block_submodule {n : ℕ} (lam : qD (n + 1)) :
     ∀ k : ℕ, ∀ W : Submodule ℂ (MatPoly (n + 1)),
       W ≤ V lam → Module.finrank ℂ W = k →
-      (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (blockDiag M c) v ∈ W) →
-      ∃ L : List (Partition n × ℕ),
+      (hW : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ W, matAct (qA M c) v ∈ W) →
+      ∃ L : List (qD n × ℕ),
         (∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-          LinearMap.trace ℂ W (blockRhoSub W hW M c) =
+          LinearMap.trace ℂ W (qz W hW M c) =
             (L.map fun p => c ^ p.2 * traceRho p.1 M).sum) ∧
         (∀ (γ : Fin n → ℕ) (d : ℕ),
-          Module.finrank ℂ (W_hw_sub W γ d) =
+          Module.finrank ℂ (qx W γ d) =
             (L.filter fun p => decide (p.1.1 = γ ∧ p.2 = d)).length) := by
   intro k
   induction k using Nat.strong_induction_on with
   | h k ih =>
     intro W hW_le hk hW
-    have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+    have : FiniteDimensional ℂ (V lam) := qa lam
     have : FiniteDimensional ℂ W :=
       Module.Finite.of_injective (Submodule.inclusion hW_le) (Submodule.inclusion_injective hW_le)
     by_cases hbot : W = ⊥
@@ -7644,20 +7644,20 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
         have h0 : Module.finrank ℂ (⊥ : Submodule ℂ (MatPoly (n + 1))) = 0 := finrank_bot _ _
         exact absurd i.isLt (by omega)
       · subst hbot
-        have h0 : Module.finrank ℂ (W_hw_sub (⊥ : Submodule ℂ (MatPoly (n + 1))) γ d) = 0 := by
-          have hle : Module.finrank ℂ (W_hw_sub (⊥ : Submodule ℂ (MatPoly (n + 1))) γ d) ≤
+        have h0 : Module.finrank ℂ (qx       (⊥ : Submodule ℂ (MatPoly (n + 1))) γ d) = 0 := by
+          have hle : Module.finrank ℂ (qx (⊥ : Submodule ℂ (MatPoly (n + 1))) γ d) ≤
               Module.finrank ℂ (⊥ : Submodule ℂ (MatPoly (n + 1))) := Submodule.finrank_le _
           rw [finrank_bot] at hle; omega
         simp [h0]
     · by_cases hsplit : ∃ S : Submodule ℂ (MatPoly (n + 1)),
           S ≤ W ∧ S ≠ ⊥ ∧ S ≠ W ∧
-          (∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ S, matAct (blockDiag M c) v ∈ S)
+          (∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ), ∀ v ∈ S, matAct (qA M c) v ∈ S)
       · obtain ⟨S, hSW, hS_ne, hS_neW, hS_inv⟩ := hsplit
-        by_cases hhom : ∃ d : ℕ, ∀ v ∈ W, ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d • v
+        by_cases hhom : ∃ d : ℕ, ∀ v ∈ W, ∀ c : ℂ, matAct (qA 1 c) v = c ^ d • v
         · obtain ⟨d, hWd⟩ := hhom
           let Ssub : Submodule ℂ W := S.comap W.subtype
           have hSsub_U : ∀ U : Unitary n, ∀ v ∈ Ssub,
-              (⟨matAct (blockDiag U.val 1) v.1, hW U.val 1 v.1 v.2⟩ : W) ∈ Ssub :=
+              (⟨matAct (qA U.val 1) v.1, hW U.val 1 v.1 v.2⟩ : W) ∈ Ssub :=
             fun U v hv => hS_inv U.val 1 v.1 hv
           obtain ⟨Tsub, hTsub_U, hcompl⟩ :=
             exists_blockUnitary_compl (fun U v hv => hW U.val 1 v hv) Ssub hSsub_U
@@ -7667,15 +7667,15 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
             ext x; constructor
             · rintro ⟨y, hyT, hyx⟩; exact Subtype.ext hyx ▸ hyT
             · intro hx; exact ⟨x, hx, rfl⟩
-          have hT_U : ∀ U : Unitary n, ∀ v ∈ T, matAct (blockDiag U.val 1) v ∈ T := by
+          have hT_U : ∀ U : Unitary n, ∀ v ∈ T, matAct (qA        U.val 1) v ∈ T := by
             rintro U _ ⟨v, hvT, rfl⟩; exact ⟨_, hTsub_U U v hvT, rfl⟩
           have hT_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-              ∀ v ∈ T, matAct (blockDiag M c) v ∈ T := by
+              ∀ v ∈ T, matAct (qA        M c) v ∈ T := by
             intro M c v hv
-            have hfac : blockDiag M c = blockDiag M 1 * blockDiag 1 c := by
-              rw [blockDiag_mul, mul_one, one_mul]
-            rw [hfac, matAct_mul, hWd v (hTW hv) c, map_smul]
-            exact T.smul_mem _ (submodule_blockMatAct_inv_of_unitary T hT_U M v hv)
+            have hfac : qA        M c = qA        M 1 * qA        1 c := by
+              rw [qU, mul_one, one_mul]
+            rw [hfac, qS, hWd v (hTW hv) c, map_smul]
+            exact T.smul_mem _ (qX T hT_U M v hv)
           have hS_lt : Module.finrank ℂ S < k := by
             rw [← hk]
             have hSsub_lt : Module.finrank ℂ Ssub < Module.finrank ℂ W := by
@@ -7697,7 +7697,7 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
             have hS_pos : 0 < Module.finrank ℂ Ssub := by
               obtain ⟨v0, hv0S, hv0_ne⟩ : ∃ v0 ∈ S, v0 ≠ 0 := by
                 by_contra hall; push Not at hall; exact hS_ne ((Submodule.eq_bot_iff _).mpr hall)
-              exact finrank_pos_of_ne_zero (x := (⟨⟨v0, hSW hv0S⟩, hv0S⟩ : Ssub))
+              exact zi (x := (⟨⟨v0, hSW hv0S⟩, hv0S⟩ : Ssub))
                 fun h => hv0_ne (congrArg (fun x : Ssub => x.1.1) h)
             have heq : Module.finrank ℂ T = Module.finrank ℂ Tsub := by
               let e : T ≃ₗ[ℂ] Tsub :=
@@ -7719,71 +7719,71 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
         · obtain ⟨v0, hv0W, hv0_ne⟩ : ∃ v0 ∈ W, v0 ≠ 0 := by
             by_contra hall; push Not at hall; exact hbot ((Submodule.eq_bot_iff _).mpr hall)
           obtain ⟨s0, hs0⟩ := MvPolynomial.support_nonempty.mpr hv0_ne
-          let d0 : ℕ := colDegree s0 (Fin.last n)
+          let d0 : ℕ := qB s0 (Fin.last n)
           let Wd : Submodule ℂ (MatPoly (n + 1)) :=
-            { carrier := {v ∈ W | ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d0 • v}
+            { carrier := {v ∈ W | ∀ c : ℂ, matAct (qA 1 c) v = c ^ d0 • v}
               add_mem' := fun {x y} hx hy =>
                 ⟨W.add_mem hx.1 hy.1, fun c => by rw [map_add, hx.2 c, hy.2 c, smul_add]⟩
               zero_mem' := ⟨W.zero_mem, fun c => by simp⟩
               smul_mem' := fun a {x} hx =>
                 ⟨W.smul_mem a hx.1, fun c => by rw [map_smul, hx.2 c, smul_comm]⟩ }
           let Wrest : Submodule ℂ (MatPoly (n + 1)) :=
-            { carrier := {v ∈ W | lastColComp d0 v = 0}
+            { carrier := {v ∈ W | qT d0 v = 0}
               add_mem' := fun {x y} hx hy =>
                 ⟨W.add_mem hx.1 hy.1, by
                   apply MvPolynomial.ext; intro s
-                  rw [lastColComp_coeff, MvPolynomial.coeff_add, MvPolynomial.coeff_zero]
+                  rw [qd, MvPolynomial.coeff_add, MvPolynomial.coeff_zero]
                   have h1 := congrArg (MvPolynomial.coeff s) hx.2
                   have h2 := congrArg (MvPolynomial.coeff s) hy.2
-                  rw [lastColComp_coeff, MvPolynomial.coeff_zero] at h1 h2
+                  rw [qd, MvPolynomial.coeff_zero] at h1 h2
                   split_ifs at h1 h2 ⊢ <;> simp [h1, h2]⟩
-              zero_mem' := ⟨W.zero_mem, by simp [lastColComp]⟩
+              zero_mem' := ⟨W.zero_mem, by simp [qT]⟩
               smul_mem' := fun a {x} hx =>
                 ⟨W.smul_mem a hx.1, by
                   apply MvPolynomial.ext; intro s
-                  rw [lastColComp_coeff, MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_zero]
+                  rw [qd, MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_zero]
                   have h1 := congrArg (MvPolynomial.coeff s) hx.2
-                  rw [lastColComp_coeff, MvPolynomial.coeff_zero] at h1
+                  rw [qd, MvPolynomial.coeff_zero] at h1
                   split_ifs at h1 ⊢ <;> simp [h1]⟩ }
           have hWd_le : Wd ≤ W := fun _ hv => hv.1
           have hWrest_le : Wrest ≤ W := fun _ hv => hv.1
           have hWd_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-              ∀ v ∈ Wd, matAct (blockDiag M c) v ∈ Wd := by
+              ∀ v ∈ Wd, matAct (qA        M c) v ∈ Wd := by
             intro M c v hv
             refine ⟨hW M c v hv.1, fun c' => ?_⟩
-            have hcomm : blockDiag 1 c' * blockDiag M c = blockDiag M c * blockDiag 1 c' := by
-              rw [blockDiag_mul, blockDiag_mul, one_mul, mul_one, mul_comm c' c]
-            rw [← matAct_mul, hcomm, matAct_mul, hv.2 c', map_smul]
+            have hcomm : qA        1 c' * qA        M c = qA        M c * qA        1 c' := by
+              rw [qU, qU, one_mul, mul_one, mul_comm c' c]
+            rw [← qS, hcomm, qS, hv.2 c', map_smul]
           have hWrest_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-              ∀ v ∈ Wrest, matAct (blockDiag M c) v ∈ Wrest := by
+              ∀ v ∈ Wrest, matAct (qA        M c) v ∈ Wrest := by
             intro M c v hv
             refine ⟨hW M c v hv.1, ?_⟩
-            have hfac : blockDiag M c = blockDiag M 1 * blockDiag 1 c := by
-              rw [blockDiag_mul, mul_one, one_mul]
-            rw [hfac, matAct_mul, lastColComp_matAct_blockDiag_comm]
-            have hcomm_c : lastColComp d0 (matAct (blockDiag 1 c) v) = c ^ d0 • lastColComp d0 v := by
+            have hfac : qA        M c = qA        M 1 * qA        1 c := by
+              rw [qU, mul_one, one_mul]
+            rw [hfac, qS, lastColComp_matAct_blockDiag_comm]
+            have hcomm_c : qT          d0 (matAct (qA        1 c) v) = c ^ d0 • qT          d0 v := by
               apply MvPolynomial.ext; intro s
-              have hsum_v : matAct (blockDiag 1 c) v =
-                  ∑ d' ∈ v.support.image (fun s' => colDegree s' (Fin.last n)),
-                    c ^ d' • lastColComp d' v := by
+              have hsum_v : matAct (qA 1 c) v =
+                  ∑ d' ∈ v.support.image (fun s' => qB s' (Fin.last n)),
+                    c ^ d' • qT          d' v := by
                 conv_lhs => rw [← sum_lastColComp v]
                 rw [map_sum]
-                exact Finset.sum_congr rfl fun d' _ => matAct_blockDiag_one_lastColComp d' c v
-              rw [lastColComp_coeff, MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff]
-              by_cases hsd : colDegree s (Fin.last n) = d0
+                exact Finset.sum_congr rfl fun d' _ => qc d' c v
+              rw [qd, MvPolynomial.coeff_smul, smul_eq_mul, qd]
+              by_cases hsd : qB s (Fin.last n) = d0
               · rw [if_pos hsd, if_pos hsd, hsum_v, MvPolynomial.coeff_sum]
                 by_cases hs_in : s ∈ v.support
-                · have hmem : d0 ∈ v.support.image (fun s' => colDegree s' (Fin.last n)) :=
+                · have hmem : d0 ∈ v.support.image (fun s' => qB s' (Fin.last n)) :=
                     Finset.mem_image.mpr ⟨s, hs_in, hsd⟩
                   rw [Finset.sum_eq_single_of_mem d0 hmem]
-                  · rw [MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff, if_pos hsd]
+                  · rw [MvPolynomial.coeff_smul, smul_eq_mul, qd, if_pos hsd]
                   · intro d' _ hd'
-                    rw [MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff,
+                    rw [MvPolynomial.coeff_smul, smul_eq_mul, qd,
                       if_neg (by omega), mul_zero]
                 · have h0' : MvPolynomial.coeff s v = 0 := MvPolynomial.notMem_support_iff.mp hs_in
                   rw [h0', mul_zero]
                   refine Finset.sum_eq_zero fun d' _ => ?_
-                  rw [MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff]
+                  rw [MvPolynomial.coeff_smul, smul_eq_mul, qd]
                   split_ifs <;> simp [h0']
               · rw [if_neg hsd, if_neg hsd, mul_zero]
             rw [hcomm_c, hv.2, smul_zero, map_zero]
@@ -7794,64 +7794,64 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
             · rw [Submodule.disjoint_def]
               intro x hxS hxT
               apply Subtype.ext
-              have hlc : lastColComp d0 x.1 = x.1 := by
+              have hlc : qT          d0 x.1 = x.1 := by
                 apply MvPolynomial.ext; intro s
-                rw [lastColComp_coeff]
+                rw [qd]
                 by_cases hs : s ∈ x.1.support
-                · have hdeg : colDegree s (Fin.last n) = d0 := by
+                · have hdeg : qB        s (Fin.last n) = d0 := by
                     by_contra hne
-                    have hsum_x : matAct (blockDiag 1 (2 : ℂ)) x.1 =
-                        ∑ d' ∈ x.1.support.image (fun s' => colDegree s' (Fin.last n)),
-                          (2 : ℂ) ^ d' • lastColComp d' x.1 := by
+                    have hsum_x : matAct (qA 1 (2 : ℂ)) x.1 =
+                        ∑ d' ∈ x.1.support.image (fun s' => qB s' (Fin.last n)),
+                          (2 : ℂ) ^ d' • qT          d' x.1 := by
                       conv_lhs => rw [← sum_lastColComp x.1]
                       rw [map_sum]
-                      exact Finset.sum_congr rfl fun d' _ => matAct_blockDiag_one_lastColComp d' 2 x.1
+                      exact Finset.sum_congr rfl fun d' _ => qc d' 2 x.1
                     have hc := congrArg (MvPolynomial.coeff s) (hxS.2 2)
                     simp only [Submodule.coe_subtype] at hc
                     rw [hsum_x, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul] at hc
-                    have hmem : colDegree s (Fin.last n) ∈
-                        x.1.support.image (fun s' => colDegree s' (Fin.last n)) :=
+                    have hmem : qB s (Fin.last n) ∈
+                        x.1.support.image (fun s' => qB s' (Fin.last n)) :=
                       Finset.mem_image.mpr ⟨s, hs, rfl⟩
-                    rw [Finset.sum_eq_single_of_mem (colDegree s (Fin.last n)) hmem] at hc
-                    · rw [MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff, if_pos rfl] at hc
+                    rw [Finset.sum_eq_single_of_mem (qB s (Fin.last n)) hmem] at hc
+                    · rw [MvPolynomial.coeff_smul, smul_eq_mul, qd, if_pos rfl] at hc
                       have hpow := mul_right_cancel₀ (MvPolynomial.mem_support_iff.mp hs) hc
-                      have hreal : (((2 : ℝ) ^ colDegree s (Fin.last n) : ℝ) : ℂ) =
+                      have hreal : (((2 : ℝ) ^ qB s (Fin.last n) : ℝ) : ℂ) =
                           (((2 : ℝ) ^ d0 : ℝ) : ℂ) := by push_cast; exact hpow
-                      have hnat : (2 : ℕ) ^ colDegree s (Fin.last n) = (2 : ℕ) ^ d0 := by
+                      have hnat : (2 : ℕ) ^ qB        s (Fin.last n) = (2 : ℕ) ^ d0 := by
                         exact_mod_cast Complex.ofReal_injective hreal
                       exact hne (Nat.pow_right_injective (by norm_num : 2 ≤ 2) hnat)
                     · intro d' _ hd'
-                      rw [MvPolynomial.coeff_smul, smul_eq_mul, lastColComp_coeff,
+                      rw [MvPolynomial.coeff_smul, smul_eq_mul, qd,
                         if_neg (Ne.symm hd'), mul_zero]
                   rw [if_pos hdeg]
                 · rw [MvPolynomial.notMem_support_iff.mp hs]; split_ifs <;> rfl
               exact hlc.symm.trans hxT.2
             · rw [codisjoint_iff, eq_top_iff]
               intro x _
-              have hx_lc : lastColComp d0 x.1 ∈ W :=
-                lastColComp_mem_of_c_inv W (fun c v hv => hW 1 c v hv) x.2 d0
-              have hx1 : (⟨lastColComp d0 x.1, hx_lc⟩ : W) ∈ Ssub :=
-                ⟨hx_lc, fun c => matAct_blockDiag_one_lastColComp d0 c x.1⟩
-              have hx2 : (⟨x.1 - lastColComp d0 x.1, W.sub_mem x.2 hx_lc⟩ : W) ∈ Tsub := by
+              have hx_lc : qT d0 x.1 ∈ W :=
+                zq W (fun c v hv => hW 1 c v hv) x.2 d0
+              have hx1 : (⟨qT d0 x.1, hx_lc⟩ : W) ∈ Ssub :=
+                ⟨hx_lc, fun c => qc d0 c x.1⟩
+              have hx2 : (⟨x.1 - qT          d0 x.1, W.sub_mem x.2 hx_lc⟩ : W) ∈ Tsub := by
                 refine ⟨W.sub_mem x.2 hx_lc, ?_⟩
                 apply MvPolynomial.ext; intro s
                 simp only [Submodule.coe_subtype]
-                rw [lastColComp_coeff, MvPolynomial.coeff_sub, lastColComp_coeff,
+                rw [qd, MvPolynomial.coeff_sub, qd,
                   MvPolynomial.coeff_zero]
                 split_ifs <;> simp
-              have hadd : x = ⟨lastColComp d0 x.1, hx_lc⟩ +
-                  ⟨x.1 - lastColComp d0 x.1, W.sub_mem x.2 hx_lc⟩ := by
+              have hadd : x = ⟨qT d0 x.1, hx_lc⟩ +
+                  ⟨x.1 - qT          d0 x.1, W.sub_mem x.2 hx_lc⟩ := by
                 apply Subtype.ext; simp
               rw [hadd]
               exact Submodule.add_mem_sup hx1 hx2
           have hWd_ne : Wd ≠ ⊥ := by
             intro h0
-            have hlc_in : lastColComp d0 v0 ∈ Wd :=
-              ⟨lastColComp_mem_of_c_inv W (fun c v hv => hW 1 c v hv) hv0W d0,
-               fun c => matAct_blockDiag_one_lastColComp d0 c v0⟩
+            have hlc_in : qT d0 v0 ∈ Wd :=
+              ⟨zq W (fun c v hv => hW 1 c v hv) hv0W d0,
+               fun c => qc d0 c v0⟩
             rw [h0] at hlc_in
             have hc := congrArg (MvPolynomial.coeff s0) hlc_in
-            rw [lastColComp_coeff, if_pos rfl, MvPolynomial.coeff_zero] at hc
+            rw [qd, if_pos rfl, MvPolynomial.coeff_zero] at hc
             exact MvPolynomial.mem_support_iff.mp hs0 hc
           have hWd_neW : Wd ≠ W := by
             intro hEq
@@ -7879,7 +7879,7 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
             have hS_pos : 0 < Module.finrank ℂ Ssub := by
               obtain ⟨u0, hu0, hu0_ne⟩ : ∃ u0 ∈ Wd, u0 ≠ 0 := by
                 by_contra hall; push Not at hall; exact hWd_ne ((Submodule.eq_bot_iff _).mpr hall)
-              exact finrank_pos_of_ne_zero (x := (⟨⟨u0, hWd_le hu0⟩, hu0⟩ : Ssub))
+              exact zi (x := (⟨⟨u0, hWd_le hu0⟩, hu0⟩ : Ssub))
                 fun h => hu0_ne (congrArg (fun x : Ssub => x.1.1) h)
             have heq : Module.finrank ℂ Wrest = Module.finrank ℂ Tsub :=
               (LinearEquiv.mk ⟨⟨fun x => ⟨⟨x.1, hWrest_le x.2⟩, x.2⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩
@@ -7892,48 +7892,48 @@ private lemma decomp_block_submodule {n : ℕ} (lam : Partition (n + 1)) :
       · obtain ⟨v0, hv0W, hv0_ne⟩ : ∃ v0 ∈ W, v0 ≠ 0 := by
           by_contra hall; push Not at hall; exact hbot ((Submodule.eq_bot_iff _).mpr hall)
         obtain ⟨s0, hs0⟩ := MvPolynomial.support_nonempty.mpr hv0_ne
-        let d0 : ℕ := colDegree s0 (Fin.last n)
+        let d0 : ℕ := qB s0 (Fin.last n)
         let Wd : Submodule ℂ (MatPoly (n + 1)) :=
-          { carrier := {v ∈ W | ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d0 • v}
+          { carrier := {v ∈ W | ∀ c : ℂ, matAct (qA 1 c) v = c ^ d0 • v}
             add_mem' := fun {x y} hx hy =>
               ⟨W.add_mem hx.1 hy.1, fun c => by rw [map_add, hx.2 c, hy.2 c, smul_add]⟩
             zero_mem' := ⟨W.zero_mem, fun c => by simp⟩
             smul_mem' := fun a {x} hx =>
               ⟨W.smul_mem a hx.1, fun c => by rw [map_smul, hx.2 c, smul_comm]⟩ }
         have hWd_inv : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ),
-            ∀ v ∈ Wd, matAct (blockDiag M c) v ∈ Wd := by
+            ∀ v ∈ Wd, matAct (qA        M c) v ∈ Wd := by
           intro M c v hv
           refine ⟨hW M c v hv.1, fun c' => ?_⟩
-          have hcomm : blockDiag 1 c' * blockDiag M c = blockDiag M c * blockDiag 1 c' := by
-            rw [blockDiag_mul, blockDiag_mul, one_mul, mul_one, mul_comm c' c]
-          rw [← matAct_mul, hcomm, matAct_mul, hv.2 c', map_smul]
+          have hcomm : qA        1 c' * qA        M c = qA        M c * qA        1 c' := by
+            rw [qU, qU, one_mul, mul_one, mul_comm c' c]
+          rw [← qS, hcomm, qS, hv.2 c', map_smul]
         have hWd_ne : Wd ≠ ⊥ := by
           intro h0
-          have hlc : lastColComp d0 v0 ∈ Wd :=
-            ⟨lastColComp_mem_of_c_inv W (fun c v hv => hW 1 c v hv) hv0W d0,
-             fun c => matAct_blockDiag_one_lastColComp d0 c v0⟩
+          have hlc : qT d0 v0 ∈ Wd :=
+            ⟨zq W (fun c v hv => hW 1 c v hv) hv0W d0,
+             fun c => qc d0 c v0⟩
           rw [h0] at hlc
           have hc := congrArg (MvPolynomial.coeff s0) hlc
-          rw [lastColComp_coeff, if_pos rfl, MvPolynomial.coeff_zero] at hc
+          rw [qd, if_pos rfl, MvPolynomial.coeff_zero] at hc
           exact MvPolynomial.mem_support_iff.mp hs0 hc
         have hWd_eq : Wd = W := by
           by_contra hne
           exact hsplit ⟨Wd, fun _ hv => hv.1, hWd_ne, hne, hWd_inv⟩
-        have hW_d0 : ∀ v ∈ W, ∀ c : ℂ, matAct (blockDiag 1 c) v = c ^ d0 • v := fun v hv =>
+        have hW_d0 : ∀ v ∈ W, ∀ c : ℂ, matAct (qA 1 c) v = c ^ d0 • v := fun v hv =>
           (hWd_eq ▸ hv : v ∈ Wd).2
         have hW_irred : ∀ T : Submodule ℂ (MatPoly (n + 1)), T ≤ W →
-            (∀ U : Unitary n, ∀ v ∈ T, matAct (blockDiag U.val 1) v ∈ T) → T = ⊥ ∨ T = W := by
+            (∀ U : Unitary n, ∀ v ∈ T, matAct (qA        U.val 1) v ∈ T) → T = ⊥ ∨ T = W := by
           intro T hTW hTU
           by_contra hboth
           push Not at hboth
           refine hsplit ⟨T, hTW, hboth.1, hboth.2, fun M c v hv => ?_⟩
-          have hfac : blockDiag M c = blockDiag M 1 * blockDiag 1 c := by
-            rw [blockDiag_mul, mul_one, one_mul]
-          rw [hfac, matAct_mul, hW_d0 v (hTW hv) c, map_smul]
-          exact T.smul_mem _ (submodule_blockMatAct_inv_of_unitary T hTU M v hv)
+          have hfac : qA        M c = qA        M 1 * qA        1 c := by
+            rw [qU, mul_one, one_mul]
+          rw [hfac, qS, hW_d0 v (hTW hv) c, map_smul]
+          exact T.smul_mem _ (qX T hTU M v hv)
         exact decomp_block_irred_case lam d0 W hW_le hbot hW hW_d0 hW_irred
 
-private def interlacingFinset {n : ℕ} (lam : Partition (n + 1)) : Finset (Partition n) :=
+private def qp {n : ℕ} (lam : qD (n + 1)) : Finset (qD n) :=
   let M := lam.1 0 + 1
   let all : Finset (Fin n → ℕ) :=
     Finset.image (fun f : Fin n → Fin M => fun i => (f i).val) Finset.univ
@@ -7946,9 +7946,9 @@ private def interlacingFinset {n : ℕ} (lam : Partition (n + 1)) : Finset (Part
         · exact le_rfl
         · exact le_trans (hInt b).2 (le_trans (lam.2 (hlt : a.succ ≤ b.castSucc)) (hInt a).1)⟩
 
-private lemma mem_interlacingFinset_iff {n : ℕ} (lam : Partition (n + 1)) (mu : Partition n) :
-    mu ∈ interlacingFinset lam ↔ Interlaces mu lam := by
-  dsimp only [interlacingFinset, Interlaces]
+private lemma qv {n : ℕ} (lam : qD (n + 1)) (mu : qD n) :
+    mu ∈ qp                lam ↔ zr         mu lam := by
+  dsimp only [qp, zr]
   constructor
   · intro hmem
     obtain ⟨⟨γ, hγ⟩, _, hEq⟩ := Finset.mem_image.mp hmem
@@ -7964,21 +7964,21 @@ private lemma mem_interlacingFinset_iff {n : ℕ} (lam : Partition (n + 1)) (mu 
       omega
     exact Finset.mem_image.mpr ⟨⟨mu.1, hmu_filt⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
 
-private lemma trace_rho_blockDiag {n : ℕ} (lam : Partition (n + 1))
+private lemma trace_rho_blockDiag {n : ℕ} (lam : qD (n + 1))
     (M : Matrix (Fin n) (Fin n) ℂ) (c : ℂ) :
-    LinearMap.trace ℂ (V lam) (rho lam (blockDiag M c)) =
-      ∑ mu ∈ interlacingFinset lam,
+    LinearMap.trace ℂ (V lam) (rho lam (qA M c)) =
+      ∑ mu ∈ qp lam,
         c ^ (partSum lam - partSum mu) * LinearMap.trace ℂ (V mu) (rho mu M) := by
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
-  have hV_inv : ∀ (A : Matrix (Fin n) (Fin n) ℂ) (a : ℂ), ∀ v ∈ V lam, matAct (blockDiag A a) v ∈ V lam :=
-    fun A a _ hv => matAct_mem_V lam (blockDiag A a) hv
+  have : FiniteDimensional ℂ (V lam) := qa lam
+  have hV_inv : ∀ (A : Matrix (Fin n) (Fin n) ℂ) (a : ℂ), ∀ v ∈ V lam, matAct (qA A a) v ∈ V lam :=
+    fun A a _ hv => zb lam (qA A a) hv
   obtain ⟨L, htr, hhw⟩ := decomp_block_submodule lam (Module.finrank ℂ (V lam)) (V lam) le_rfl rfl hV_inv
-  have hrho_eq : rho lam (blockDiag M c) = blockRhoSub (V lam) hV_inv M c := rfl
+  have hrho_eq : rho lam (qA M c) = qz (V lam) hV_inv M c := rfl
   rw [hrho_eq, htr M c]
   -- Show `L` contains each `(mu, partSum lam - partSum mu)` with `Interlaces mu lam` exactly once, and nothing else!
-  have hcount : ∀ p : Partition n × ℕ,
+  have hcount : ∀ p : qD n × ℕ,
       (L.filter fun q => decide (q = p)).length =
-        if Interlaces p.1 lam ∧ p.2 = partSum lam - partSum p.1 then 1 else 0 := by
+        if zr         p.1 lam ∧ p.2 = partSum lam - partSum p.1 then 1 else 0 := by
     intro p
     have hfilt_eq : (L.filter fun q => decide (q = p)) =
         (L.filter fun q => decide (q.1.1 = p.1.1 ∧ q.2 = p.2)) := by
@@ -7988,9 +7988,9 @@ private lemma trace_rho_blockDiag {n : ℕ} (lam : Partition (n + 1))
       · intro h; subst h; exact ⟨rfl, rfl⟩
       · rintro ⟨h1, h2⟩; exact Prod.ext (Subtype.ext h1) h2
     rw [hfilt_eq, ← hhw p.1.1 p.2]
-    have hsub_eq : W_hw_sub (V lam) p.1.1 p.2 = W_hw lam p.1.1 p.2 := rfl
+    have hsub_eq : qx (V lam) p.1.1 p.2 = W_hw lam p.1.1 p.2 := rfl
     rw [hsub_eq]
-    by_cases hp : Interlaces p.1 lam ∧ p.2 = partSum lam - partSum p.1
+    by_cases hp : zr p.1 lam ∧ p.2 = partSum lam - partSum p.1
     · rw [if_pos hp, hp.2]
       exact finrank_W_hw_of_interlaces lam p.1 hp.1
     · rw [if_neg hp]
@@ -8010,7 +8010,7 @@ private lemma trace_rho_blockDiag {n : ℕ} (lam : Partition (n + 1))
       exact Bool.eq_iff_iff.mpr (by simp [beq_iff_eq])
     rw [hc, hcount p]
     split_ifs <;> omega
-  have htoFinset : L.toFinset = (interlacingFinset lam).image (fun mu => (mu, partSum lam - partSum mu)) := by
+  have htoFinset : L.toFinset = (qp                lam).image (fun mu => (mu, partSum lam - partSum mu)) := by
     ext p
     rw [List.mem_toFinset, Finset.mem_image]
     constructor
@@ -8023,10 +8023,10 @@ private lemma trace_rho_blockDiag {n : ℕ} (lam : Partition (n + 1))
         rw [hemp] at hmem; exact List.not_mem_nil hmem
       rw [hcount p] at hpos
       split_ifs at hpos with hcond
-      · exact ⟨p.1, (mem_interlacingFinset_iff lam p.1).mpr hcond.1, Prod.ext rfl hcond.2.symm⟩
+      · exact ⟨p.1, (qv lam p.1).mpr hcond.1, Prod.ext rfl hcond.2.symm⟩
       · omega
     · rintro ⟨mu, hmu, rfl⟩
-      have hInt : Interlaces mu lam := (mem_interlacingFinset_iff lam mu).mp hmu
+      have hInt : zr mu lam := (qv lam mu).mp hmu
       have h1 : (L.filter fun q => decide (q = (mu, partSum lam - partSum mu))).length = 1 := by
         rw [hcount]; exact if_pos ⟨hInt, rfl⟩
       have hne : (L.filter fun q => decide (q = (mu, partSum lam - partSum mu))) ≠ [] :=
@@ -8070,19 +8070,19 @@ private lemma sum_Icc_neg_one_pow (b a : ℕ) (hba : b ≤ a) :
     · have hev' : Even (k + 1) := by simpa [Nat.even_add_one] using hk
       rw [if_neg hk, if_pos hev']; ring
 
-private lemma sum_interlacing_neg_one_pow {n : ℕ} (lam : Partition (n + 1)) :
-    ∑ mu ∈ interlacingFinset lam, (-1 : ℂ) ^ (partSum lam - partSum mu) =
+private lemma sum_interlacing_neg_one_pow {n : ℕ} (lam : qD (n + 1)) :
+    ∑ mu ∈ qp lam, (-1 : ℂ) ^ (partSum lam - partSum mu) =
       (if ∀ i : Fin (n + 1), Even (lam.1 i) then (1 : ℂ) else 0) -
         (if ∀ i : Fin (n + 1), Odd (lam.1 i) then (1 : ℂ) else 0) := by
   let box : Finset (Fin n → ℕ) :=
     Fintype.piFinset fun i : Fin n => Finset.Icc (lam.1 i.succ) (lam.1 i.castSucc)
-  have hbij : ∑ mu ∈ interlacingFinset lam, (-1 : ℂ) ^ (partSum lam - partSum mu) =
+  have hbij : ∑ mu ∈ qp lam, (-1 : ℂ) ^ (partSum lam - partSum mu) =
       ∑ γ ∈ box, (-1 : ℂ) ^ (lam.1 (Fin.last n) + ∑ i : Fin n, (lam.1 i.castSucc - γ i)) := by
     refine Finset.sum_bij
       (fun mu _ => mu.1)
       (fun mu hmu => by
         rw [Fintype.mem_piFinset]
-        intro i; exact Finset.mem_Icc.mpr ((mem_interlacingFinset_iff lam mu).mp hmu i))
+        intro i; exact Finset.mem_Icc.mpr ((qv lam mu).mp hmu i))
       (fun _ _ _ _ h => Subtype.ext h)
       (fun γ hγ => ?_)
       (fun mu hmu => ?_)
@@ -8093,9 +8093,9 @@ private lemma sum_interlacing_neg_one_pow {n : ℕ} (lam : Partition (n + 1)) :
         rcases eq_or_lt_of_le hab with rfl | hlt
         · exact le_rfl
         · exact le_trans (hInt b).2 (le_trans (lam.2 (hlt : a.succ ≤ b.castSucc)) (hInt a).1)
-      exact ⟨⟨γ, hanti⟩, (mem_interlacingFinset_iff lam ⟨γ, hanti⟩).mpr hInt, rfl⟩
+      exact ⟨⟨γ, hanti⟩, (qv lam ⟨γ, hanti⟩).mpr hInt, rfl⟩
     · congr 1
-      have hInt := (mem_interlacingFinset_iff lam mu).mp hmu
+      have hInt := (qv lam mu).mp hmu
       have hsum_sub : (∑ i : Fin n, (lam.1 i.castSucc - mu.1 i)) + partSum mu =
           ∑ i : Fin n, lam.1 i.castSucc := by
         dsimp only [partSum]; rw [← Finset.sum_add_distrib]
@@ -8176,25 +8176,25 @@ private lemma sum_interlacing_neg_one_pow {n : ℕ} (lam : Partition (n + 1)) :
       exact hi0 hev
     rw [if_neg hnot_ev, if_neg hnot_odd, sub_zero]
 
-private lemma integral_trace_rho_eq {n : ℕ} (lam : Partition (n + 1))
+private lemma integral_trace_rho_eq {n : ℕ} (lam : qD (n + 1))
     [MeasurableSpace (Unitary n)] [BorelSpace (Unitary n)]
     [MeasurableSpace (Orthogonal (n + 1))] [BorelSpace (Orthogonal (n + 1))]
     (μ : Measure (Unitary n)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
     (ν : Measure (Orthogonal (n + 1))) [ν.IsHaarMeasure] [IsProbabilityMeasure ν] :
     ∫ U : Unitary n,
         LinearMap.trace ℂ (V lam)
-          (rho lam (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1))) ∂μ =
+          (rho lam (qA (U.val * U.val.map (star : ℂ → ℂ)) (-1))) ∂μ =
       ∫ O : Orthogonal (n + 1),
         LinearMap.trace ℂ (V lam) (rho lam (O.val.map (Complex.ofReal : ℝ → ℂ)))
         ∂((ν {O : Orthogonal (n + 1) | O.val.det = -1})⁻¹ •
           ν.restrict {O : Orthogonal (n + 1) | O.val.det = -1}) := by
-  have : CompactSpace (Unitary n) := compactSpace_unitary n
-  have : SecondCountableTopology (Unitary n) := secondCountable_unitary n
-  have hcont_mu : ∀ mu : Partition n,
+  have : CompactSpace (Unitary n) := qs n
+  have : SecondCountableTopology (Unitary n) := qt n
+  have hcont_mu : ∀ mu : qD n,
       Continuous (fun U : Unitary n =>
         LinearMap.trace ℂ (V mu) (rho mu (U.val * U.val.map (star : ℂ → ℂ)))) := by
     intro mu
-    have : FiniteDimensional ℂ (V mu) := finiteDimensional_V mu
+    have : FiniteDimensional ℂ (V mu) := qa mu
     let e := Module.finBasis ℂ (V mu)
     have htr : (fun U : Unitary n =>
         LinearMap.trace ℂ (V mu) (rho mu (U.val * U.val.map (star : ℂ → ℂ)))) =
@@ -8205,7 +8205,7 @@ private lemma integral_trace_rho_eq {n : ℕ} (lam : Partition (n + 1))
     obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V mu)
     let projV : MatPoly n →ₗ[ℂ] V mu := (V mu).projectionOnto W' hcompl
     let φ : MatPoly n →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((e.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly (e i).1 φ
+    obtain ⟨q, hq⟩ := qY (e i).1 φ
     have heq : (fun U : Unitary n => LinearMap.toMatrix e e (rho mu (U.val * U.val.map star)) i i) =
         (fun U : Unitary n => matEval (U.val * U.val.map star) q) := by
       ext U; rw [← hq]
@@ -8222,14 +8222,14 @@ private lemma integral_trace_rho_eq {n : ℕ} (lam : Partition (n + 1))
         continuous_pi fun a => continuous_pi fun b =>
           continuous_star.comp (continuous_pi_iff.mp (continuous_pi_iff.mp h1 a) b)
       exact h1.mul h2
-    exact (poly_func_continuous q).comp hmul_cont
+    exact (qy q).comp hmul_cont
   simp_rw [trace_rho_blockDiag lam _ (-1)]
-  have hint : ∀ mu ∈ interlacingFinset lam,
+  have hint : ∀ mu ∈ qp lam,
       Integrable (fun U : Unitary n => (-1 : ℂ) ^ (partSum lam - partSum mu) *
         LinearMap.trace ℂ (V mu) (rho mu (U.val * U.val.map (star : ℂ → ℂ)))) μ :=
-    fun mu _ => continuous_integrable (continuous_const.mul (hcont_mu mu))
-  rw [integral_finsetSum (interlacingFinset lam) hint]
-  have hterm : ∀ mu ∈ interlacingFinset lam,
+    fun mu _ => qC (continuous_const.mul (hcont_mu mu))
+  rw [integral_finsetSum (qp lam) hint]
+  have hterm : ∀ mu ∈ qp lam,
       ∫ U : Unitary n, (-1 : ℂ) ^ (partSum lam - partSum mu) *
         LinearMap.trace ℂ (V mu) (rho mu (U.val * U.val.map (star : ℂ → ℂ))) ∂μ =
       (-1 : ℂ) ^ (partSum lam - partSum mu) := by
@@ -8244,19 +8244,19 @@ end BranchingRule
 
 section FinalProof
 
-private def diagCharPoly : {m : ℕ} → Partition m → MvPolynomial (Fin m) ℂ
+private def qb : {m : ℕ} → qD m → MvPolynomial (Fin m) ℂ
   | 0, _ => 1
   | n + 1, lam =>
-      ∑ mu ∈ interlacingFinset lam,
+      ∑ mu ∈ qp lam,
         MvPolynomial.X (Fin.last n) ^ (partSum lam - partSum mu) *
-          MvPolynomial.rename Fin.castSucc (diagCharPoly mu)
+          MvPolynomial.rename Fin.castSucc (qb mu)
 
-private lemma traceRho_zero (lam : Partition 0) (g : Matrix (Fin 0) (Fin 0) ℂ) :
+private lemma traceRho_zero (lam : qD 0) (g : Matrix (Fin 0) (Fin 0) ℂ) :
     traceRho lam g = 1 := by
   have hhw : hwPoly lam = 1 := by
     dsimp only [hwPoly]; simp
   have h1V : (1 : MatPoly 0) ∈ V lam := by
-    rw [← hhw]; exact hwPoly_mem_V lam
+    rw [← hhw]; exact zC lam
   have hact1 : ∀ h : Matrix (Fin 0) (Fin 0) ℂ, matAct h (1 : MatPoly 0) = 1 := fun _ => map_one _
   have hall : ∀ p ∈ V lam, p = matEval (1 : Matrix (Fin 0) (Fin 0) ℂ) p • (1 : MatPoly 0) := by
     intro p hp
@@ -8281,36 +8281,36 @@ private lemma traceRho_zero (lam : Partition 0) (g : Matrix (Fin 0) (Fin 0) ℂ)
     change matAct g v.1 = v.1
     conv_lhs => rw [hall v.1 v.2]
     rw [map_smul, hact1, ← hall v.1 v.2]
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : FiniteDimensional ℂ (V lam) := qa lam
   have hfin : Module.finrank ℂ (V lam) = 1 := e0.finrank_eq.trans (Module.finrank_self ℂ)
   dsimp only [traceRho]
   rw [hrho_id, LinearMap.trace_eq_matrix_trace ℂ (Module.finBasis ℂ (V lam))]
   simp only [Matrix.trace, Matrix.diag_apply, LinearMap.toMatrix_id, Matrix.one_apply_eq,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, hfin, one_smul]
 
-private lemma eval_diagCharPoly : ∀ {m : ℕ} (lam : Partition m) (t : Fin m → ℂ),
-    MvPolynomial.eval t (diagCharPoly lam) = traceRho lam (Matrix.diagonal t)
+private lemma eval_diagCharPoly : ∀ {m : ℕ} (lam : qD m) (t : Fin m → ℂ),
+    MvPolynomial.eval t (qb lam) = traceRho lam (Matrix.diagonal t)
   | 0, lam, t => by
-      dsimp only [diagCharPoly]; rw [map_one, traceRho_zero]
+      dsimp only [qb]; rw [map_one, traceRho_zero]
   | n + 1, lam, t => by
-      dsimp only [diagCharPoly]
+      dsimp only [qb]
       have hdiag : Matrix.diagonal t =
-          blockDiag (Matrix.diagonal (fun i : Fin n => t i.castSucc)) (t (Fin.last n)) := by
-        rw [blockDiag_diagonal]; congr 1; ext i
+          qA        (Matrix.diagonal (fun i : Fin n => t i.castSucc)) (t (Fin.last n)) := by
+        rw [qe]; congr 1; ext i
         refine Fin.lastCases ?_ (fun i' => ?_) i <;> simp
       rw [hdiag]
-      change MvPolynomial.eval t (∑ mu ∈ interlacingFinset lam, _) =
-        LinearMap.trace ℂ (V lam) (rho lam (blockDiag _ _))
+      change MvPolynomial.eval t (∑ mu ∈ qp lam, _) =
+        LinearMap.trace ℂ (V lam) (rho lam (qA _ _))
       rw [trace_rho_blockDiag, map_sum]
       refine Finset.sum_congr rfl fun mu _ => ?_
       rw [map_mul, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_rename,
         eval_diagCharPoly mu (t ∘ Fin.castSucc)]
       rfl
 
-private lemma traceRho_eq_of_conj {m : ℕ} (lam : Partition m)
+private lemma traceRho_eq_of_conj {m : ℕ} (lam : qD m)
     (P Q M : Matrix (Fin m) (Fin m) ℂ) (hPQ : P * Q = 1) (hQP : Q * P = 1) :
     traceRho lam (Q * M * P) = traceRho lam M := by
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : FiniteDimensional ℂ (V lam) := qa lam
   let e : V lam ≃ₗ[ℂ] V lam :=
     { toFun := rho lam Q
       invFun := rho lam P
@@ -8328,8 +8328,8 @@ private lemma traceRho_eq_of_conj {m : ℕ} (lam : Partition m)
   rw [hconj]
   exact trace_conj_equiv e (rho lam M)
 
-private lemma diagCharPoly_isSymmetric {m : ℕ} (lam : Partition m) :
-    (diagCharPoly lam).IsSymmetric := by
+private lemma diagCharPoly_isSymmetric {m : ℕ} (lam : qD m) :
+    (qb           lam).IsSymmetric := by
   intro σ
   apply MvPolynomial.funext; intro t
   rw [MvPolynomial.eval_rename, eval_diagCharPoly, eval_diagCharPoly]
@@ -8369,45 +8369,45 @@ private lemma diagCharPoly_isSymmetric {m : ℕ} (lam : Partition m) :
   rw [← hconj]
   exact (traceRho_eq_of_conj lam P Q (Matrix.diagonal (t ∘ σ)) hPQ hQP).symm
 
-private def lamFinsupp {m : ℕ} (lam : Partition m) : Fin m →₀ ℕ :=
+private def qV {m : ℕ} (lam : qD m) : Fin m →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm lam.1
 
-private lemma diagCharPoly_leading : ∀ {m : ℕ} (lam : Partition m),
-    (∀ s ∈ (diagCharPoly lam).support, toLex s ≤ toLex (lamFinsupp lam)) ∧
-    MvPolynomial.coeff (lamFinsupp lam) (diagCharPoly lam) = 1
+private lemma zp : ∀ {m : ℕ} (lam : qD m),
+    (∀ s ∈ (qb lam).support, toLex s ≤ toLex (qV lam)) ∧
+    MvPolynomial.coeff (qV lam) (qb lam) = 1
   | 0, lam => by
       constructor
       · intro s hs
         have hs0 : s = 0 := by ext i; exact Fin.elim0 i
-        have hl0 : lamFinsupp lam = 0 := by ext i; exact Fin.elim0 i
+        have hl0 : qV         lam = 0 := by ext i; exact Fin.elim0 i
         rw [hs0, hl0]
-      · have hl0 : lamFinsupp lam = 0 := by ext i; exact Fin.elim0 i
-        dsimp only [diagCharPoly]; rw [hl0, MvPolynomial.coeff_one, if_pos rfl]
+      · have hl0 : qV         lam = 0 := by ext i; exact Fin.elim0 i
+        dsimp only [qb]; rw [hl0, MvPolynomial.coeff_one, if_pos rfl]
   | n + 1, lam => by
-      dsimp only [diagCharPoly]
-      let muTop : Partition n := ⟨fun i => lam.1 i.castSucc, fun _ _ hab => lam.2 hab⟩
-      have hmuTop_mem : muTop ∈ interlacingFinset lam :=
-        (mem_interlacingFinset_iff lam muTop).mpr fun i =>
+      dsimp only [qb]
+      let muTop : qD n := ⟨fun i => lam.1 i.castSucc, fun _ _ hab => lam.2 hab⟩
+      have hmuTop_mem : muTop ∈ qp lam :=
+        (qv lam muTop).mpr fun i =>
           ⟨lam.2 (Fin.castSucc_lt_succ (i := i)).le, le_rfl⟩
       have hmuTop_sub : partSum lam - partSum muTop = lam.1 (Fin.last n) := by
         have hpart : partSum lam = partSum muTop + lam.1 (Fin.last n) := Fin.sum_univ_castSucc _
         omega
-      have hterm_coeff : ∀ (mu : Partition n) (s : Fin (n + 1) →₀ ℕ),
+      have hterm_coeff : ∀ (mu : qD n) (s : Fin (n + 1) →₀ ℕ),
           MvPolynomial.coeff s (MvPolynomial.X (Fin.last n) ^ (partSum lam - partSum mu) *
-              MvPolynomial.rename Fin.castSucc (diagCharPoly mu)) =
+              MvPolynomial.rename Fin.castSucc (qb mu)) =
             if s (Fin.last n) = partSum lam - partSum mu then
               MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (fun i : Fin n => s i.castSucc))
-                (diagCharPoly mu)
+                (qb mu)
             else 0 := by
         intro mu s
         let d := partSum lam - partSum mu
         let u0 : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun i : Fin n => s i.castSucc)
-        conv_lhs => rw [(diagCharPoly mu).as_sum]
+        conv_lhs => rw [(qb mu).as_sum]
         rw [map_sum, Finset.mul_sum, MvPolynomial.coeff_sum]
         have hstep : ∀ u : Fin n →₀ ℕ,
             MvPolynomial.coeff s (MvPolynomial.X (Fin.last n) ^ d *
-                MvPolynomial.rename Fin.castSucc (MvPolynomial.monomial u ((diagCharPoly mu).coeff u))) =
-              if s (Fin.last n) = d ∧ u = u0 then (diagCharPoly mu).coeff u else 0 := by
+                MvPolynomial.rename Fin.castSucc (MvPolynomial.monomial u ((qb mu).coeff u))) =
+              if s (Fin.last n) = d ∧ u = u0 then (qb           mu).coeff u else 0 := by
           intro u
           rw [MvPolynomial.rename_monomial, MvPolynomial.X_pow_eq_monomial,
             MvPolynomial.monomial_mul, one_mul, MvPolynomial.coeff_monomial]
@@ -8444,7 +8444,7 @@ private lemma diagCharPoly_leading : ∀ {m : ℕ} (lam : Partition m),
         rw [Finset.sum_congr rfl fun u _ => hstep u]
         by_cases hlast : s (Fin.last n) = d
         · rw [if_pos hlast]
-          by_cases hu0 : u0 ∈ (diagCharPoly mu).support
+          by_cases hu0 : u0 ∈ (qb mu).support
           · rw [Finset.sum_eq_single_of_mem u0 hu0]
             · simp [hlast]; rfl
             · intro u _ hu; rw [if_neg (fun h => hu h.2)]
@@ -8453,39 +8453,39 @@ private lemma diagCharPoly_leading : ∀ {m : ℕ} (lam : Partition m),
             rw [if_neg (fun h : s (Fin.last n) = d ∧ u = u0 => hu0 (h.2 ▸ hu))]
         · rw [if_neg hlast]
           exact Finset.sum_eq_zero fun u _ => if_neg (fun h => hlast h.1)
-      have hle_mu : ∀ mu ∈ interlacingFinset lam, ∀ s : Fin (n + 1) →₀ ℕ,
+      have hle_mu : ∀ mu ∈ qp lam, ∀ s : Fin (n + 1) →₀ ℕ,
           MvPolynomial.coeff s (MvPolynomial.X (Fin.last n) ^ (partSum lam - partSum mu) *
-              MvPolynomial.rename Fin.castSucc (diagCharPoly mu)) ≠ 0 →
-          toLex s ≤ toLex (lamFinsupp lam) ∧ (mu ≠ muTop → toLex s < toLex (lamFinsupp lam)) := by
+              MvPolynomial.rename Fin.castSucc (qb mu)) ≠ 0 →
+          toLex s ≤ toLex (qV         lam) ∧ (mu ≠ muTop → toLex s < toLex (qV         lam)) := by
         intro mu hmu s hne
         rw [hterm_coeff mu s] at hne
         split_ifs at hne with hlast
         · let u0 : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun i : Fin n => s i.castSucc)
-          have hu0_supp : u0 ∈ (diagCharPoly mu).support := MvPolynomial.mem_support_iff.mpr hne
-          have hu0_le : toLex u0 ≤ toLex (lamFinsupp mu) := (diagCharPoly_leading mu).1 u0 hu0_supp
-          have hInt : Interlaces mu lam := (mem_interlacingFinset_iff lam mu).mp hmu
-          have hmu_le_top : toLex (lamFinsupp mu) ≤ toLex (lamFinsupp muTop) := by
-            by_cases heq : lamFinsupp mu = lamFinsupp muTop
+          have hu0_supp : u0 ∈ (qb mu).support := MvPolynomial.mem_support_iff.mpr hne
+          have hu0_le : toLex u0 ≤ toLex (qV mu) := (zp mu).1 u0 hu0_supp
+          have hInt : zr mu lam := (qv lam mu).mp hmu
+          have hmu_le_top : toLex (qV         mu) ≤ toLex (qV         muTop) := by
+            by_cases heq : qV mu = qV muTop
             · rw [heq]
             · refine le_of_lt ?_
-              have hne_fn : (fun i => lamFinsupp mu i) ≠ (fun i => lamFinsupp muTop i) :=
+              have hne_fn : (fun i => qV mu i) ≠ (fun i => qV muTop i) :=
                 fun h => heq (DFunLike.ext' h)
-              have hex : ∃ i : Fin n, lamFinsupp mu i ≠ lamFinsupp muTop i := by
+              have hex : ∃ i : Fin n, qV         mu i ≠ qV         muTop i := by
                 by_contra hall; push Not at hall; exact hne_fn (funext hall)
-              let S : Finset (Fin n) := Finset.univ.filter fun i => lamFinsupp mu i ≠ lamFinsupp muTop i
+              let S : Finset (Fin n) := Finset.univ.filter fun i => qV mu i ≠ qV muTop i
               have hSne : S.Nonempty := by
                 obtain ⟨i, hi⟩ := hex; exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩⟩
               let i0 := S.min' hSne
               have hi0_ne : mu.1 i0 ≠ lam.1 i0.castSucc := (Finset.mem_filter.mp (S.min'_mem hSne)).2
-              have hi0_lt : lamFinsupp mu i0 < lamFinsupp muTop i0 :=
+              have hi0_lt : qV mu i0 < qV muTop i0 :=
                 lt_of_le_of_ne (hInt i0).2 hi0_ne
               refine ⟨i0, fun j hj => ?_, hi0_lt⟩
               by_contra hne_j
               have hjS : j ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne_j⟩
               exact not_lt_of_ge (S.min'_le j hjS) hj
-          have hu0_top : toLex u0 ≤ toLex (lamFinsupp muTop) := le_trans hu0_le hmu_le_top
-          have hlift : ∀ (hstrict : toLex u0 < toLex (lamFinsupp muTop)),
-              toLex s < toLex (lamFinsupp lam) := by
+          have hu0_top : toLex u0 ≤ toLex (qV muTop) := le_trans hu0_le hmu_le_top
+          have hlift : ∀ (hstrict : toLex u0 < toLex (qV muTop)),
+              toLex s < toLex (qV         lam) := by
             rintro ⟨i0, hlt_eq, hlt_val⟩
             refine ⟨i0.castSucc, fun j hj => ?_, hlt_val⟩
             have hj_lt : j.val < n := lt_trans hj i0.isLt
@@ -8497,16 +8497,16 @@ private lemma diagCharPoly_leading : ∀ {m : ℕ} (lam : Partition m),
             · have hcast_eq : ∀ i : Fin n, s i.castSucc = lam.1 i.castSucc := fun i =>
                 congrArg (fun f : Fin n →₀ ℕ => f i) (toLex.injective hu_eq)
               have hmu_eq : mu = muTop := by
-                have h1 : toLex (lamFinsupp mu) = toLex (lamFinsupp muTop) :=
+                have h1 : toLex (qV mu) = toLex (qV muTop) :=
                   le_antisymm hmu_le_top (hu_eq ▸ hu0_le)
                 exact Subtype.ext (funext fun i => congrArg (fun f : Fin n →₀ ℕ => f i) (toLex.injective h1))
-              have hs_eq : s = lamFinsupp lam := by
+              have hs_eq : s = qV         lam := by
                 ext j; refine Fin.lastCases ?_ (fun i => hcast_eq i) j
                 rw [hlast, hmu_eq, hmuTop_sub]; rfl
               rw [hs_eq]
             · exact le_of_lt (hlift hu_lt)
           · intro hmu_ne
-            have hmu_lt : toLex (lamFinsupp mu) < toLex (lamFinsupp muTop) := by
+            have hmu_lt : toLex (qV         mu) < toLex (qV         muTop) := by
               refine lt_of_le_of_ne hmu_le_top fun hEq => hmu_ne ?_
               exact Subtype.ext (funext fun i => congrArg (fun f : Fin n →₀ ℕ => f i) (toLex.injective hEq))
             exact hlift (lt_of_le_of_lt hu0_le hmu_lt)
@@ -8517,24 +8517,24 @@ private lemma diagCharPoly_leading : ∀ {m : ℕ} (lam : Partition m),
         obtain ⟨mu, hmu, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hs
         exact (hle_mu mu hmu s hne).1
       · rw [MvPolynomial.coeff_sum, Finset.sum_eq_single_of_mem muTop hmuTop_mem]
-        · rw [hterm_coeff muTop (lamFinsupp lam)]
-          have hlast_eq : lamFinsupp lam (Fin.last n) = partSum lam - partSum muTop := hmuTop_sub.symm
+        · rw [hterm_coeff muTop (qV lam)]
+          have hlast_eq : qV lam (Fin.last n) = partSum lam - partSum muTop := hmuTop_sub.symm
           rw [if_pos hlast_eq]
-          have hcast_eq : Finsupp.equivFunOnFinite.symm (fun i : Fin n => lamFinsupp lam i.castSucc) =
-              lamFinsupp muTop := by ext i; rfl
+          have hcast_eq : Finsupp.equivFunOnFinite.symm (fun i : Fin n => qV lam i.castSucc) =
+              qV         muTop := by ext i; rfl
           rw [hcast_eq]
-          exact (diagCharPoly_leading muTop).2
+          exact (zp muTop).2
         · intro mu hmu hne_mu
           by_contra h0
-          exact lt_irrefl _ ((hle_mu mu hmu (lamFinsupp lam) h0).2 hne_mu)
+          exact lt_irrefl _ ((hle_mu mu hmu (qV lam) h0).2 hne_mu)
 
-private lemma diagCharPoly_supDegree_and_leadingCoeff {m : ℕ} (lam : Partition m) :
-    (diagCharPoly lam).supDegree toLex = toLex (lamFinsupp lam) ∧
-    (diagCharPoly lam).leadingCoeff toLex = 1 := by
-  obtain ⟨hle, hcoeff⟩ := diagCharPoly_leading lam
-  have hmem : lamFinsupp lam ∈ (diagCharPoly lam).support :=
+private lemma diagCharPoly_supDegree_and_leadingCoeff {m : ℕ} (lam : qD m) :
+    (qb lam).supDegree toLex = toLex (qV lam) ∧
+    (qb           lam).leadingCoeff toLex = 1 := by
+  obtain ⟨hle, hcoeff⟩ := zp lam
+  have hmem : qV lam ∈ (qb lam).support :=
     MvPolynomial.mem_support_iff.mpr (by rw [hcoeff]; exact one_ne_zero)
-  have hdeg : (diagCharPoly lam).supDegree toLex = toLex (lamFinsupp lam) := by
+  have hdeg : (qb           lam).supDegree toLex = toLex (qV         lam) := by
     apply le_antisymm
     · exact Finset.sup_le fun s hs => hle s hs
     · exact Finset.le_sup (f := toLex) hmem
@@ -8544,22 +8544,22 @@ private lemma diagCharPoly_supDegree_and_leadingCoeff {m : ℕ} (lam : Partition
 
 private lemma mem_span_diagCharPoly_of_isSymmetric {m : ℕ} (p : MvPolynomial (Fin m) ℂ)
     (hp : p.IsSymmetric) :
-    p ∈ Submodule.span ℂ (Set.range (diagCharPoly (m := m))) := by
+    p ∈ Submodule.span ℂ (Set.range (qb           (m := m))) := by
   obtain rfl | h0 := eq_or_ne p 0
   · exact Submodule.zero_mem _
   induction he : p.supDegree toLex using WellFoundedLT.induction generalizing p with
   | _ d ih =>
     subst he
-    let lam : Partition m := ⟨fun i => (ofLex (p.supDegree toLex)) i, hp.antitone_supDegree⟩
+    let lam : qD m := ⟨fun i => (ofLex (p.supDegree toLex)) i, hp.antitone_supDegree⟩
     let c : ℂ := p.leadingCoeff toLex
     have hc_ne : c ≠ 0 := by
       rwa [Ne, AddMonoidAlgebra.leadingCoeff_eq_zero toLex.injective]
-    let q : MvPolynomial (Fin m) ℂ := c • diagCharPoly lam
-    have hlam_eq : toLex (lamFinsupp lam) = p.supDegree toLex := by
-      have : lamFinsupp lam = ofLex (p.supDegree toLex) := by ext i; rfl
+    let q : MvPolynomial (Fin m) ℂ := c • qb lam
+    have hlam_eq : toLex (qV         lam) = p.supDegree toLex := by
+      have : qV         lam = ofLex (p.supDegree toLex) := by ext i; rfl
       rw [this, toLex_ofLex]
     have hq_deg : q.supDegree toLex = p.supDegree toLex := by
-      have hsupp : q.support = (diagCharPoly lam).support := by
+      have hsupp : q.support = (qb           lam).support := by
         ext s; simp [q, MvPolynomial.mem_support_iff, hc_ne]
       change q.support.sup toLex = p.supDegree toLex
       rw [hsupp]
@@ -8567,9 +8567,9 @@ private lemma mem_span_diagCharPoly_of_isSymmetric {m : ℕ} (p : MvPolynomial (
     have hq_lc : q.leadingCoeff toLex = c := by
       rw [AddMonoidAlgebra.leadingCoeff, hq_deg, ← hlam_eq,
         Function.leftInverse_invFun toLex.injective]
-      change MvPolynomial.coeff (lamFinsupp lam) (c • diagCharPoly lam) = c
-      rw [MvPolynomial.coeff_smul, smul_eq_mul, (diagCharPoly_leading lam).2, mul_one]
-    have hq_mem : q ∈ Submodule.span ℂ (Set.range (diagCharPoly (m := m))) :=
+      change MvPolynomial.coeff (qV lam) (c • qb lam) = c
+      rw [MvPolynomial.coeff_smul, smul_eq_mul, (zp lam).2, mul_one]
+    have hq_mem : q ∈ Submodule.span ℂ (Set.range (qb (m := m))) :=
       Submodule.smul_mem _ c (Submodule.subset_span ⟨lam, rfl⟩)
     by_cases hpq : p = q
     · rw [hpq]; exact hq_mem
@@ -8578,7 +8578,7 @@ private lemma mem_span_diagCharPoly_of_isSymmetric {m : ℕ} (p : MvPolynomial (
           hq_lc.symm).resolve_right hpq
       have hsym_sub : (p - q).IsSymmetric := fun σ => by
         rw [map_sub, hp σ, map_smul, diagCharPoly_isSymmetric lam σ]
-      have hsub_mem : p - q ∈ Submodule.span ℂ (Set.range (diagCharPoly (m := m))) :=
+      have hsub_mem : p - q ∈ Submodule.span ℂ (Set.range (qb (m := m))) :=
         ih _ hlt (p - q) hsym_sub (sub_ne_zero.mpr hpq) rfl
       have : p = (p - q) + q := (sub_add_cancel p q).symm
       rw [this]
@@ -8692,7 +8692,7 @@ private lemma exists_conj_upperTriangular : ∀ {m : ℕ} (M : Matrix (Fin m) (F
           rw [hsub_eq]
           exact hTri' (show j' < i' from Fin.succ_lt_succ_iff.mp hlt'')
 
-private lemma traceRho_upperTriangular_eq_diagonal {m : ℕ} (lam : Partition m)
+private lemma traceRho_upperTriangular_eq_diagonal {m : ℕ} (lam : qD m)
     (T : Matrix (Fin m) (Fin m) ℂ) (hT : T.IsUpperTriangular) :
     traceRho lam T = traceRho lam (Matrix.diagonal (Matrix.diag T)) := by
   let Ts : ℂ → Matrix (Fin m) (Fin m) ℂ := fun s =>
@@ -8745,7 +8745,7 @@ private lemma traceRho_upperTriangular_eq_diagonal {m : ℕ} (lam : Partition m)
     rw [← hconj]
     exact traceRho_eq_of_conj lam D D' T hDD' hD'D
   -- `s ↦ traceRho lam (Ts s)` is a univariate polynomial in `s`!
-  have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+  have : FiniteDimensional ℂ (V lam) := qa lam
   let b := Module.finBasis ℂ (V lam)
   obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V lam)
   let projV : MatPoly m →ₗ[ℂ] V lam := (V lam).projectionOnto W' hcompl
@@ -8754,7 +8754,7 @@ private lemma traceRho_upperTriangular_eq_diagonal {m : ℕ} (lam : Partition m)
         LinearMap.toMatrix b b (rho lam g) i i = matEval g q := by
     intro i
     let φ : MatPoly m →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((b.repr.toLinearMap).comp projV)
-    obtain ⟨q, hq⟩ := matAct_eval_is_poly (b i).1 φ
+    obtain ⟨q, hq⟩ := qY (b i).1 φ
     refine ⟨q, fun g => ?_⟩
     rw [← hq g]
     have hp : projV (matAct g (b i).1) = rho lam g (b i) :=
@@ -8806,21 +8806,21 @@ private lemma traceRho_upperTriangular_eq_diagonal {m : ℕ} (lam : Partition m)
   rw [hP_eq, Polynomial.eval_C, hTs0] at h0
   exact h0
 
-private def charpolyDiagCoeff (m : ℕ) (k : Fin (m + 1)) : MvPolynomial (Fin m) ℂ :=
+private def zF (m : ℕ) (k : Fin (m + 1)) : MvPolynomial (Fin m) ℂ :=
   (∏ i : Fin m, (Polynomial.X - Polynomial.C (MvPolynomial.X i)) :
     Polynomial (MvPolynomial (Fin m) ℂ)).coeff k.val
 
 private lemma eval_charpolyDiagCoeff (m : ℕ) (k : Fin (m + 1)) (t : Fin m → ℂ) :
-    MvPolynomial.eval t (charpolyDiagCoeff m k) = (Matrix.diagonal t).charpoly.coeff k.val := by
-  dsimp only [charpolyDiagCoeff]
+    MvPolynomial.eval t (zF                m k) = (Matrix.diagonal t).charpoly.coeff k.val := by
+  dsimp only [zF]
   rw [← Polynomial.coeff_map, Polynomial.map_prod, Matrix.charpoly_diagonal]
   congr 1; refine Finset.prod_congr rfl fun i _ => ?_
   simp
 
 private lemma charpolyDiagCoeff_isSymmetric (m : ℕ) (k : Fin (m + 1)) :
-    (charpolyDiagCoeff m k).IsSymmetric := by
+    (zF                m k).IsSymmetric := by
   intro σ
-  dsimp only [charpolyDiagCoeff]
+  dsimp only [zF]
   change (MvPolynomial.rename σ).toRingHom _ = _
   rw [← Polynomial.coeff_map, Polynomial.map_prod]
   congr 1
@@ -8835,17 +8835,17 @@ private lemma charpolyDiagCoeff_isSymmetric (m : ℕ) (k : Fin (m + 1)) :
   exact Equiv.prod_comp σ fun i => Polynomial.X - Polynomial.C (MvPolynomial.X i)
 
 private lemma poly_charpoly_eq_sum_traceRho {m : ℕ} (P : MvPolynomial (Fin (m + 1)) ℂ) :
-    ∃ (S : Finset (Partition m)) (a : Partition m → ℂ),
+    ∃ (S : Finset (qD m)) (a : qD m → ℂ),
       ∀ M : Matrix (Fin m) (Fin m) ℂ,
         MvPolynomial.eval (fun k : Fin (m + 1) => M.charpoly.coeff k.val) P =
           ∑ lam ∈ S, a lam * traceRho lam M := by
-  let Q : MvPolynomial (Fin m) ℂ := MvPolynomial.aeval (charpolyDiagCoeff m) P
+  let Q : MvPolynomial (Fin m) ℂ := MvPolynomial.aeval (zF m) P
   have hQ_sym : Q.IsSymmetric := by
     intro σ
     dsimp only [Q]
     have hcomp : ∀ r : MvPolynomial (Fin (m + 1)) ℂ,
-        MvPolynomial.rename σ (MvPolynomial.aeval (charpolyDiagCoeff m) r) =
-          MvPolynomial.aeval (charpolyDiagCoeff m) r := by
+        MvPolynomial.rename σ (MvPolynomial.aeval (zF m) r) =
+          MvPolynomial.aeval (zF                m) r := by
       intro r
       induction r using MvPolynomial.induction_on with
       | C c => simp
@@ -8865,11 +8865,11 @@ private lemma poly_charpoly_eq_sum_traceRho {m : ℕ} (P : MvPolynomial (Fin (m 
       rw [Matrix.charpoly_mul_comm, ← Matrix.mul_assoc, hPQ, Matrix.one_mul]
     rw [← h1, Matrix.charpoly_of_isUpperTriangular T hTri, Matrix.charpoly_diagonal]
     rfl
-  have htr : ∀ lam : Partition m, traceRho lam M = traceRho lam (Matrix.diagonal t) := fun lam => by
+  have htr : ∀ lam : qD        m, traceRho lam M = traceRho lam (Matrix.diagonal t) := fun lam => by
     rw [← traceRho_eq_of_conj lam P0 Q0 M hPQ hQP, traceRho_upperTriangular_eq_diagonal lam T hTri]
   simp_rw [hch, htr]
   have hevQ : ∀ r : MvPolynomial (Fin (m + 1)) ℂ,
-      MvPolynomial.eval t (MvPolynomial.aeval (charpolyDiagCoeff m) r) =
+      MvPolynomial.eval t (MvPolynomial.aeval (zF m) r) =
         MvPolynomial.eval (fun k : Fin (m + 1) => (Matrix.diagonal t).charpoly.coeff k.val) r := by
     intro r
     induction r using MvPolynomial.induction_on with
@@ -8878,38 +8878,38 @@ private lemma poly_charpoly_eq_sum_traceRho {m : ℕ} (P : MvPolynomial (Fin (m 
     | mul_X p1 k h1 =>
       rw [map_mul, map_mul, map_mul, h1, MvPolynomial.aeval_X, MvPolynomial.eval_X,
         eval_charpolyDiagCoeff]
-  rw [← hevQ P, show MvPolynomial.aeval (charpolyDiagCoeff m) P = Q from rfl, ← hc,
+  rw [← hevQ P, show MvPolynomial.aeval (zF m) P = Q from rfl, ← hc,
     Finsupp.sum, map_sum]
   refine Finset.sum_congr rfl fun lam _ => ?_
   rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.eval_C, eval_diagCharPoly]
 
 private lemma charpoly_blockDiag_neg_one {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) :
-    (blockDiag M (-1)).charpoly = (Polynomial.X + 1) * M.charpoly := by
+    (qA        M (-1)).charpoly = (Polynomial.X + 1) * M.charpoly := by
   let e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv
   let B : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℂ :=
     Matrix.fromBlocks M 0 0 (Matrix.of fun _ _ => (-1 : ℂ))
-  have hre : Matrix.reindex e e B = blockDiag M (-1) := by
+  have hre : Matrix.reindex e e B = qA        M (-1) := by
     ext i j
     rw [Matrix.reindex_apply, Matrix.submatrix_apply]
     refine Fin.lastCases ?_ (fun i' => ?_) i <;> refine Fin.lastCases ?_ (fun j' => ?_) j
     · have hl : e.symm (Fin.last n) = Sum.inr 0 := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
-      rw [hl, blockDiag_last_last]; simp [B]
+      rw [hl, zu]; simp [B]
     · have hl : e.symm (Fin.last n) = Sum.inr 0 := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
       have hc : e.symm j'.castSucc = Sum.inl j' := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
-      rw [hl, hc, blockDiag_last_castSucc]; simp [B]
+      rw [hl, hc, zO]; simp [B]
     · have hl : e.symm (Fin.last n) = Sum.inr 0 := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
       have hc : e.symm i'.castSucc = Sum.inl i' := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
-      rw [hl, hc, blockDiag_castSucc_last]; simp [B]
+      rw [hl, hc, zP]; simp [B]
     · have hci : e.symm i'.castSucc = Sum.inl i' := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
       have hcj : e.symm j'.castSucc = Sum.inl j' := by
         apply e.injective; rw [Equiv.apply_symm_apply]; ext; simp [e]
-      rw [hci, hcj, blockDiag_castSucc_castSucc]; simp [B]
+      rw [hci, hcj, qh]; simp [B]
   rw [← hre, Matrix.charpoly_reindex, Matrix.charpoly_fromBlocks_zero₁₂, mul_comm]
   congr 1
   have h1 : (Matrix.of fun (_ _ : Fin 1) => (-1 : ℂ)) = Matrix.diagonal (fun _ : Fin 1 => (-1 : ℂ)) := by
@@ -8935,7 +8935,7 @@ private lemma unitaryCoefficients_im_zero {n : ℕ} (U : Unitary n) (k : Fin (n 
   rw [Polynomial.coeff_map] at hcoeff_star
   exact Complex.conj_eq_iff_im.mp hcoeff_star
 
-private lemma orthogonalCoefficients_im_zero {n : ℕ} (O : Orthogonal (n + 1)) (k : Fin (n + 2)) :
+private lemma zw {n : ℕ} (O : Orthogonal (n + 1)) (k : Fin (n + 2)) :
     ((O.val.map (fun x : ℝ => (x : ℂ))).charpoly.coeff k.val).im = 0 := by
   have hch : (O.val.map (fun x : ℝ => (x : ℂ))).charpoly = O.val.charpoly.map Complex.ofRealHom :=
     Matrix.charpoly_map O.val Complex.ofRealHom
@@ -9023,10 +9023,10 @@ private lemma main_proof :
   let orthogonalCoefficients (O : Orthogonal (n + 1)) (k : Fin (n + 2)) :=
     (O.val.map (fun x : ℝ => (x : ℂ))).charpoly.coeff k.val
   let νNeg : Measure (Orthogonal (n + 1)) := (ν negative)⁻¹ • ν.restrict negative
-  have : CompactSpace (Unitary n) := compactSpace_unitary n
-  have : SecondCountableTopology (Unitary n) := secondCountable_unitary n
-  have : CompactSpace (Orthogonal (n + 1)) := compactSpace_orthogonal (n + 1)
-  have : SecondCountableTopology (Orthogonal (n + 1)) := secondCountable_orthogonal (n + 1)
+  have : CompactSpace (Unitary n) := qs n
+  have : SecondCountableTopology (Unitary n) := qt n
+  have : CompactSpace (Orthogonal (n + 1)) := zz (n + 1)
+  have : SecondCountableTopology (Orthogonal (n + 1)) := zj (n + 1)
   have hν_neg_half : ν negative = 1 / 2 :=
     orthogonal_measure_negative (Nat.succ_pos n) ν
   have hνNeg_prob : IsProbabilityMeasure νNeg := by
@@ -9040,17 +9040,17 @@ private lemma main_proof :
   let emb : (Fin (n + 2) → ℝ) → (Fin (n + 2) → ℂ) := fun x k => (x k : ℂ)
   have hU_val_cont : Continuous (fun U : Unitary n => U.val) := continuous_subtype_val
   have hO_val_cont : Continuous (fun O : Orthogonal (n + 1) => O.val) := continuous_subtype_val
-  have hmul_cont : Continuous (fun U : Unitary n => blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1)) := by
+  have hmul_cont : Continuous (fun U : Unitary n => qA        (U.val * U.val.map (star : ℂ → ℂ)) (-1)) := by
     have hm : Continuous (fun U : Unitary n => U.val * U.val.map (star : ℂ → ℂ)) :=
       hU_val_cont.mul (continuous_pi fun a => continuous_pi fun b =>
         continuous_star.comp (continuous_pi_iff.mp (continuous_pi_iff.mp hU_val_cont a) b))
-    have hbd : Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => blockDiag M (-1)) := by
+    have hbd : Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => qA        M (-1)) := by
       refine continuous_pi fun a => continuous_pi fun b => ?_
       refine Fin.lastCases ?_ (fun a' => ?_) a <;> refine Fin.lastCases ?_ (fun b' => ?_) b
-      · simp_rw [blockDiag_last_last]; exact continuous_const
-      · simp_rw [blockDiag_last_castSucc]; exact continuous_const
-      · simp_rw [blockDiag_castSucc_last]; exact continuous_const
-      · simp_rw [blockDiag_castSucc_castSucc]
+      · simp_rw [zu]; exact continuous_const
+      · simp_rw [zO]; exact continuous_const
+      · simp_rw [zP]; exact continuous_const
+      · simp_rw [qh]
         exact continuous_pi_iff.mp (continuous_pi_iff.mp continuous_id a') b'
     exact hbd.comp hm
   have hO_map_cont : Continuous (fun O : Orthogonal (n + 1) => O.val.map (Complex.ofReal : ℝ → ℂ)) :=
@@ -9060,7 +9060,7 @@ private lemma main_proof :
   have hu_cont : Continuous unitaryCoefficients := by
     refine continuous_pi fun k => ?_
     have heq : (fun U : Unitary n => unitaryCoefficients U k) =
-        (fun U : Unitary n => (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1)).charpoly.coeff k.val) := by
+        (fun U : Unitary n => (qA        (U.val * U.val.map (star : ℂ → ℂ)) (-1)).charpoly.coeff k.val) := by
       ext U; dsimp only [unitaryCoefficients]; rw [charpoly_blockDiag_neg_one]
     rw [heq]
     exact (continuous_charpoly_coeff k.val).comp hmul_cont
@@ -9077,7 +9077,7 @@ private lemma main_proof :
     exact Complex.ext rfl (unitaryCoefficients_im_zero U k)
   have ho_factor : orthogonalCoefficients = emb ∘ oReal := by
     ext O k
-    exact Complex.ext rfl (orthogonalCoefficients_im_zero O k)
+    exact Complex.ext rfl (zw O k)
   let X := Fin (n + 2) → ℝ
   let evalAlg : MvPolynomial (Fin (n + 2)) ℝ →ₐ[ℝ] C(X, ℝ) :=
     { toFun := fun P => ⟨fun x => MvPolynomial.eval x P, by
@@ -9098,17 +9098,17 @@ private lemma main_proof :
     obtain ⟨S, a, hP_eq⟩ := poly_charpoly_eq_sum_traceRho Pℂ
     have hU_eval : ∀ U : Unitary n,
         ((MvPolynomial.eval (uReal U) P : ℝ) : ℂ) =
-          ∑ lam ∈ S, a lam * traceRho lam (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1)) := by
+          ∑ lam ∈ S, a lam * traceRho lam (qA        (U.val * U.val.map (star : ℂ → ℂ)) (-1)) := by
       intro U
       rw [eval_map_ofReal]
       have harg : (fun k : Fin (n + 2) => (uReal U k : ℂ)) =
-          (fun k : Fin (n + 2) => (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1)).charpoly.coeff k.val) := by
+          (fun k : Fin (n + 2) => (qA        (U.val * U.val.map (star : ℂ → ℂ)) (-1)).charpoly.coeff k.val) := by
         ext k
         have h1 : ((uReal U k : ℝ) : ℂ) = unitaryCoefficients U k :=
           Complex.ext rfl (unitaryCoefficients_im_zero U k).symm
         rw [h1]; dsimp only [unitaryCoefficients]; rw [charpoly_blockDiag_neg_one]
       rw [harg]
-      exact hP_eq (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1))
+      exact hP_eq (qA (U.val * U.val.map (star : ℂ → ℂ)) (-1))
     have hO_eval : ∀ O : Orthogonal (n + 1),
         ((MvPolynomial.eval (oReal O) P : ℝ) : ℂ) =
           ∑ lam ∈ S, a lam * traceRho lam (O.val.map (Complex.ofReal : ℝ → ℂ)) := by
@@ -9116,13 +9116,13 @@ private lemma main_proof :
       rw [eval_map_ofReal]
       have harg : (fun k : Fin (n + 2) => (oReal O k : ℂ)) =
           (fun k : Fin (n + 2) => (O.val.map (Complex.ofReal : ℝ → ℂ)).charpoly.coeff k.val) :=
-        funext fun k => Complex.ext rfl (orthogonalCoefficients_im_zero O k).symm
+        funext fun k => Complex.ext rfl (zw O k).symm
       rw [harg]
       exact hP_eq (O.val.map (Complex.ofReal : ℝ → ℂ))
-    have htr_cont : ∀ lam : Partition (n + 1), Continuous (fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ =>
+    have htr_cont : ∀ lam : qD (n + 1), Continuous (fun M : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ =>
         traceRho lam M) := by
       intro lam
-      have : FiniteDimensional ℂ (V lam) := finiteDimensional_V lam
+      have : FiniteDimensional ℂ (V lam) := qa lam
       let b := Module.finBasis ℂ (V lam)
       obtain ⟨W', hcompl⟩ := Submodule.exists_isCompl (V lam)
       let projV : MatPoly (n + 1) →ₗ[ℂ] V lam := (V lam).projectionOnto W' hcompl
@@ -9132,7 +9132,7 @@ private lemma main_proof :
       rw [htr]
       refine continuous_finsetSum _ fun i _ => ?_
       let φ : MatPoly (n + 1) →ₗ[ℂ] ℂ := (Finsupp.lapply i).comp ((b.repr.toLinearMap).comp projV)
-      obtain ⟨q, hq⟩ := matAct_eval_is_poly (b i).1 φ
+      obtain ⟨q, hq⟩ := qY (b i).1 φ
       have heq : (fun M => LinearMap.toMatrix b b (rho lam M) i i) = (fun M => matEval M q) := by
         ext M; rw [← hq M]
         have hp : projV (matAct M (b i).1) = rho lam M (b i) :=
@@ -9140,16 +9140,16 @@ private lemma main_proof :
         simp only [LinearMap.toMatrix_apply, φ, LinearMap.comp_apply, LinearEquiv.coe_coe,
           Finsupp.lapply_apply]
         rw [hp]
-      rw [heq]; exact poly_func_continuous q
+      rw [heq]; exact qy q
     have hC_eq : ∫ U, ((MvPolynomial.eval (uReal U) P : ℝ) : ℂ) ∂μ =
         ∫ O, ((MvPolynomial.eval (oReal O) P : ℝ) : ℂ) ∂νNeg := by
       simp_rw [hU_eval, hO_eval]
       have hIntU : ∀ lam ∈ S, Integrable (fun U : Unitary n =>
-          a lam * traceRho lam (blockDiag (U.val * U.val.map (star : ℂ → ℂ)) (-1))) μ :=
-        fun lam _ => continuous_integrable (continuous_const.mul ((htr_cont lam).comp hmul_cont))
+          a lam * traceRho lam (qA (U.val * U.val.map (star : ℂ → ℂ)) (-1))) μ :=
+        fun lam _ => qC (continuous_const.mul ((htr_cont lam).comp hmul_cont))
       have hIntO : ∀ lam ∈ S, Integrable (fun O : Orthogonal (n + 1) =>
           a lam * traceRho lam (O.val.map (Complex.ofReal : ℝ → ℂ))) νNeg :=
-        fun lam _ => continuous_integrable (continuous_const.mul ((htr_cont lam).comp hO_map_cont))
+        fun lam _ => qC (continuous_const.mul ((htr_cont lam).comp hO_map_cont))
       rw [integral_finsetSum S hIntU, integral_finsetSum S hIntO]
       refine Finset.sum_congr rfl fun lam _ => ?_
       rw [integral_const_mul, integral_const_mul]
@@ -9157,9 +9157,9 @@ private lemma main_proof :
       exact integral_trace_rho_eq lam μ ν
     have hre := congrArg Complex.reCLM hC_eq
     have hIntPU : Integrable (fun U : Unitary n => ((MvPolynomial.eval (uReal U) P : ℝ) : ℂ)) μ :=
-      continuous_integrable (Complex.continuous_ofReal.comp ((evalAlg P).continuous.comp huReal_cont))
+      qC (Complex.continuous_ofReal.comp ((evalAlg P).continuous.comp huReal_cont))
     have hIntPO : Integrable (fun O : Orthogonal (n + 1) => ((MvPolynomial.eval (oReal O) P : ℝ) : ℂ)) νNeg :=
-      continuous_integrable (Complex.continuous_ofReal.comp ((evalAlg P).continuous.comp hoReal_cont))
+      qC (Complex.continuous_ofReal.comp ((evalAlg P).continuous.comp hoReal_cont))
     rw [← Complex.reCLM.integral_comp_comm hIntPU, ← Complex.reCLM.integral_comp_comm hIntPO] at hre
     simpa using hre
   -- Step 2: Stone-Weierstrass on compact `K = range uReal ∪ range oReal` -> equal real pushforwards!
@@ -9181,9 +9181,9 @@ private lemma main_proof :
     apply Measure.ext_of_integral_eq_on_compactlySupported
     intro f
     have hf_int_μ : Integrable (fun U => f (uReal U)) μ :=
-      continuous_integrable (f.continuous.comp huReal_cont)
+      qC (f.continuous.comp huReal_cont)
     have hf_int_ν : Integrable (fun O => f (oReal O)) νNeg :=
-      continuous_integrable (f.continuous.comp hoReal_cont)
+      qC (f.continuous.comp hoReal_cont)
     have hL : ∫ x, f x ∂μR = ∫ U, f (uReal U) ∂μ :=
       integral_map huReal_cont.measurable.aemeasurable f.continuous.aestronglyMeasurable
     have hR : ∫ x, f x ∂νR = ∫ O, f (oReal O) ∂νNeg :=
@@ -9195,9 +9195,9 @@ private lemma main_proof :
       ContinuousMap.exists_mem_subalgebra_near_continuous_of_isCompact_of_separatesPoints
         hA_sep f.toContinuousMap hK (half_pos hε)
     have hP_int_μ : Integrable (fun U => MvPolynomial.eval (uReal U) P) μ :=
-      continuous_integrable ((evalAlg P).continuous.comp huReal_cont)
+      qC ((evalAlg P).continuous.comp huReal_cont)
     have hP_int_ν : Integrable (fun O => MvPolynomial.eval (oReal O) P) νNeg :=
-      continuous_integrable ((evalAlg P).continuous.comp hoReal_cont)
+      qC ((evalAlg P).continuous.comp hoReal_cont)
     have hbound_μ : |∫ U, f (uReal U) ∂μ - ∫ U, MvPolynomial.eval (uReal U) P ∂μ| ≤ ε / 2 := by
       rw [← integral_sub hf_int_μ hP_int_μ]
       calc |∫ U, (f (uReal U) - MvPolynomial.eval (uReal U) P) ∂μ|

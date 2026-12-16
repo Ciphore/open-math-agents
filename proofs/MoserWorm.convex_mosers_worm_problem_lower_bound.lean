@@ -269,7 +269,7 @@ def P (θ β φ : ℝ) : ℝ :=
 
 def B (θ β φ : ℝ) : ℝ := max (Q β φ) (P θ β φ)
 
-theorem M_periodic (θ : ℝ) : Function.Periodic (M θ) (2 * Real.pi) := by
+theorem zj         (θ : ℝ) : Function.Periodic (M θ) (2 * Real.pi) := by
   intro γ
   unfold M
   rw [show θ - (γ + 2 * Real.pi) = (θ - γ) - 2 * Real.pi by ring,
@@ -304,13 +304,13 @@ theorem P_periodic (θ β : ℝ) : Function.Periodic (P θ β) (2 * Real.pi) := 
   unfold P
   rw [show φ + 2 * Real.pi - Real.pi / 2 =
       (φ - Real.pi / 2) + 2 * Real.pi by ring,
-    M_periodic θ,
+    zj θ,
     show φ + 2 * Real.pi + Real.pi / 2 - β =
       (φ + Real.pi / 2 - β) + 2 * Real.pi by ring,
-    M_periodic θ,
+    zj θ,
     show φ + 2 * Real.pi + Real.pi / 2 + β =
       (φ + Real.pi / 2 + β) + 2 * Real.pi by ring,
-    M_periodic θ]
+    zj θ]
 
 theorem B_periodic (θ β : ℝ) : Function.Periodic (B θ β) (2 * Real.pi) := by
   intro φ
@@ -396,7 +396,7 @@ def rot (θ : ℝ) : Point ≃ₗᵢ[ℝ] Point :=
   rw [mul_comm, ← Circle.coe_mul, ← Real.Angle.toCircle_add]
   rfl
 
-theorem rot_add_apply (α β : ℝ) (p : Point) :
+theorem zE (α β : ℝ) (p : Point) :
     rot (α + β) p = rot α (rot β p) := by
   have h := rot_apply_unitVec α β
   rw [rot_apply, add_comm β α] at h
@@ -404,7 +404,7 @@ theorem rot_add_apply (α β : ℝ) (p : Point) :
 
 @[simp] theorem rot_neg_apply_rot (α : ℝ) (p : Point) :
     rot (-α) (rot α p) = p := by
-  rw [← rot_add_apply, neg_add_cancel]
+  rw [← zE, neg_add_cancel]
   simp [rot_apply]
 
 @[simp] theorem rot_pi (p : Point) : rot Real.pi p = -p := by
@@ -435,7 +435,7 @@ def reflectX : Point ≃ₗᵢ[ℝ] Point := Complex.conjLIE
     reflectX (reflectX p) = p := by
   simp [reflectX_apply]
 
-def quarterTurnCW (p : Point) : Point := -Complex.I * p
+def qQ (p : Point) : Point := -Complex.I * p
 
 end
 
@@ -453,19 +453,19 @@ noncomputable section
 
 open MeasureTheory
 
-def linearLevelSet (L : Point →ₗ[ℝ] ℝ) (c : ℝ) : Set Point :=
+def zP (L : Point →ₗ[ℝ] ℝ) (c : ℝ) : Set Point :=
   {p | L p = c}
 
 theorem linearLevelSet_eq_affineSubspace
     (L : Point →ₗ[ℝ] ℝ) {c : ℝ} {p : Point} (hp : L p = c) :
-    linearLevelSet L c = (AffineSubspace.mk' p L.ker : Set Point) := by
+    zP             L c = (AffineSubspace.mk' p L.ker : Set Point) := by
   ext x
-  simp [linearLevelSet, AffineSubspace.mem_mk', hp, sub_eq_zero]
+  simp [zP, AffineSubspace.mem_mk', hp, sub_eq_zero]
 
 theorem volume_linearLevelSet_eq_zero
     (L : Point →ₗ[ℝ] ℝ) (hL : L ≠ 0) (c : ℝ) :
-    volume (linearLevelSet L c) = 0 := by
-  by_cases hne : (linearLevelSet L c).Nonempty
+    volume (zP             L c) = 0 := by
+  by_cases hne : (zP L c).Nonempty
   · obtain ⟨p, hp⟩ := hne
     rw [linearLevelSet_eq_affineSubspace L hp]
     apply Measure.addHaar_affineSubspace
@@ -476,11 +476,11 @@ theorem volume_linearLevelSet_eq_zero
     exact hL (LinearMap.ker_eq_top.mp hker)
   · rw [Set.not_nonempty_iff_eq_empty.mp hne, measure_empty]
 
-theorem aedisjoint_of_forall_le_of_forall_ge
+theorem qk
     {s t : Set Point} (L : Point →ₗ[ℝ] ℝ) (hL : L ≠ 0) (c : ℝ)
     (hs : ∀ x ∈ s, L x ≤ c) (ht : ∀ x ∈ t, c ≤ L x) :
     AEDisjoint volume s t := by
-  apply measure_mono_null (t := linearLevelSet L c)
+  apply measure_mono_null (t := zP L c)
   · rintro x ⟨hxs, hxt⟩
     exact le_antisymm (hs x hxs) (ht x hxt)
   · exact volume_linearLevelSet_eq_zero L hL c
@@ -542,61 +542,61 @@ theorem carrier_translate (H : FiniteHull) (t : Point) :
 
 end FiniteHull
 
-def supportFunctional (u : Point) : Point →ₗ[ℝ] ℝ :=
+def qH (u : Point) : Point →ₗ[ℝ] ℝ :=
   (innerₗ Point).flip u
 
 @[simp] theorem supportFunctional_apply (u p : Point) :
-    supportFunctional u p = ⟪p, u⟫_ℝ := by
+    qH                u p = ⟪p, u⟫_ℝ := by
   rfl
 
-def supportHull (H : FiniteHull) (u : Point) : ℝ :=
-  H.vertices.sup' H.nonempty (supportFunctional u)
+def qE (H : FiniteHull) (u : Point) : ℝ :=
+  H.vertices.sup' H.nonempty (qH u)
 
-theorem supportHull_nonneg_smul (H : FiniteHull) (u : Point) (a : ℝ)
+theorem qO (H : FiniteHull) (u : Point) (a : ℝ)
     (ha : 0 ≤ a) :
-    supportHull H (a • u) = a * supportHull H u := by
+    qE          H (a • u) = a * qE          H u := by
   classical
-  unfold supportHull
+  unfold qE
   rw [Finset.mul₀_sup' ha]
   congr 1
   funext p
   simp [supportFunctional_apply]
   ring
 
-theorem supportHull_translate (H : FiniteHull) (t u : Point) :
-    supportHull (H.translate t) u = supportHull H u + ⟪t, u⟫_ℝ := by
+theorem qm (H : FiniteHull) (t u : Point) :
+    qE          (H.translate t) u = qE          H u + ⟪t, u⟫_ℝ := by
   classical
-  simp only [supportHull, FiniteHull.translate, Finset.sup'_image,
+  simp only [qE, FiniteHull.translate, Finset.sup'_image,
     Function.comp_apply, supportFunctional_apply, inner_add_left]
   simpa only [add_comm] using
     (Finset.sup'_add H.vertices (fun p => ⟪p, u⟫_ℝ) ⟪t, u⟫_ℝ H.nonempty).symm
 
-theorem inner_le_supportHull_of_mem_vertices
+theorem qb
     (H : FiniteHull) (u p : Point) (hp : p ∈ H.vertices) :
-    ⟪p, u⟫_ℝ ≤ supportHull H u := by
-  unfold supportHull
-  exact Finset.le_sup' (supportFunctional u) hp
+    ⟪p, u⟫_ℝ ≤ qE          H u := by
+  unfold qE
+  exact Finset.le_sup' (qH u) hp
 
-theorem inner_le_supportHull_of_mem_carrier
+theorem qo
     (H : FiniteHull) (u p : Point) (hp : p ∈ H.carrier) :
-    ⟪p, u⟫_ℝ ≤ supportHull H u := by
-  have hconv : ConvexOn ℝ Set.univ (supportFunctional u) :=
-    (supportFunctional u).convexOn convex_univ
+    ⟪p, u⟫_ℝ ≤ qE          H u := by
+  have hconv : ConvexOn ℝ Set.univ (qH u) :=
+    (qH u).convexOn convex_univ
   have hbound := hconv.le_sup_of_mem_convexHull
     (Set.subset_univ (H.vertices : Set Point)) hp
-  simpa [FiniteHull.carrier, supportHull] using hbound
+  simpa [FiniteHull.carrier, qE] using hbound
 
-theorem supportHull_attained (H : FiniteHull) (u : Point) :
-    ∃ p ∈ H.vertices, supportHull H u = ⟪p, u⟫_ℝ := by
-  simpa [supportHull] using
-    H.vertices.exists_mem_eq_sup' H.nonempty (supportFunctional u)
+theorem qg (H : FiniteHull) (u : Point) :
+    ∃ p ∈ H.vertices, qE          H u = ⟪p, u⟫_ℝ := by
+  simpa [qE] using
+    H.vertices.exists_mem_eq_sup' H.nonempty (qH u)
 
-theorem supportHull_mono_of_carrier_subset
+theorem zA
     {H R : FiniteHull} (u : Point) (hHR : H.carrier ⊆ R.carrier) :
-    supportHull H u ≤ supportHull R u := by
-  obtain ⟨p, hp, hsupport⟩ := supportHull_attained H u
+    qE          H u ≤ qE          R u := by
+  obtain ⟨p, hp, hsupport⟩ := qg H u
   rw [hsupport]
-  exact inner_le_supportHull_of_mem_carrier R u p
+  exact qo R u p
     (hHR (H.vertices_subset_carrier hp))
 
 end
@@ -644,13 +644,13 @@ theorem join_carrier_subset
 
 end FiniteHull
 
-theorem supportHull_le_join_left (H R : FiniteHull) (u : Point) :
-    supportHull H u ≤ supportHull (H.join R) u := by
-  exact supportHull_mono_of_carrier_subset u (H.carrier_subset_join_left R)
+theorem qn (H R : FiniteHull) (u : Point) :
+    qE          H u ≤ qE          (H.join R) u := by
+  exact zA u (H.carrier_subset_join_left R)
 
-theorem supportHull_le_join_right (H R : FiniteHull) (u : Point) :
-    supportHull R u ≤ supportHull (H.join R) u := by
-  exact supportHull_mono_of_carrier_subset u (H.carrier_subset_join_right R)
+theorem qh (H R : FiniteHull) (u : Point) :
+    qE          R u ≤ qE          (H.join R) u := by
+  exact zA u (H.carrier_subset_join_right R)
 
 end
 
@@ -686,11 +686,11 @@ theorem sum_edge_eq_zero (Q : BoundaryWalk) :
   rw [hshift, sub_self]
 
 def rawOutNormal (Q : BoundaryWalk) (i : Fin (Q.n + 1)) : Point :=
-  quarterTurnCW (Q.edge i)
+  qQ (Q.edge i)
 
 theorem sum_rawOutNormal_eq_zero (Q : BoundaryWalk) :
     ∑ i, Q.rawOutNormal i = 0 := by
-  simp only [rawOutNormal, quarterTurnCW, ← Finset.mul_sum]
+  simp only [rawOutNormal, qQ, ← Finset.mul_sum]
   rw [Q.sum_edge_eq_zero, mul_zero]
 
 abbrev translate (Q : BoundaryWalk) (t : Point) : BoundaryWalk :=
@@ -722,20 +722,20 @@ theorem vertex_mem_toFiniteHull_carrier
 
 end BoundaryWalk
 
-def mixedSupport (H : FiniteHull) (Q : BoundaryWalk) : ℝ :=
-  (1 / 2 : ℝ) * ∑ i, supportHull H (Q.rawOutNormal i)
+def qP (H : FiniteHull) (Q : BoundaryWalk) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i, qE H (Q.rawOutNormal i)
 
 theorem mixedSupport_translate_first
     (H : FiniteHull) (Q : BoundaryWalk) (t : Point) :
-    mixedSupport (H.translate t) Q = mixedSupport H Q := by
-  simp only [mixedSupport, supportHull_translate, Finset.sum_add_distrib]
+    qP           (H.translate t) Q = qP           H Q := by
+  simp only [qP, qm, Finset.sum_add_distrib]
   rw [← inner_sum, Q.sum_rawOutNormal_eq_zero]
   simp
 
 @[simp] theorem mixedSupport_translate_second
     (H : FiniteHull) (Q : BoundaryWalk) (t : Point) :
-    mixedSupport H (Q.translate t) = mixedSupport H Q := by
-  simp [mixedSupport]
+    qP           H (Q.translate t) = qP           H Q := by
+  simp [qP]
 
 end
 
@@ -769,7 +769,7 @@ def linOf (M : Matrix (Fin 2) (Fin 2) ℝ) : Plane2 →ₗ[ℝ] Plane2 :=
     LinearMap.det (linOf M) = M.det :=
   LinearMap.det_toLin _ _
 
-theorem smul_add_smul_apply (s t : ℝ) (x y : Plane2) (i : Fin 2) :
+theorem zQ (s t : ℝ) (x y : Plane2) (i : Fin 2) :
     (s • x + t • y) i = s * x i + t * y i := by
   simp
 
@@ -778,9 +778,9 @@ def square : Set Plane2 :=
 
 theorem convex_square : Convex ℝ square := by
   rintro x ⟨hx0, hx1, hx2, hx3⟩ y ⟨hy0, hy1, hy2, hy3⟩ s t hs ht hst
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [smul_add_smul_apply] <;> nlinarith
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [zQ] <;> nlinarith
 
-theorem volume_square : volume square = 1 := by
+theorem zh            : volume square = 1 := by
   have hpre : (WithLp.toLp 2 : (Fin 2 → ℝ) → Plane2) ⁻¹' square = Set.Icc 0 1 := by
     ext x
     change
@@ -792,7 +792,7 @@ theorem volume_square : volume square = 1 := by
     (convex_square.nullMeasurableSet _), hpre, Real.volume_Icc_pi]
   simp
 
-def diagonal : Submodule ℝ Plane2 where
+def zn : Submodule ℝ Plane2 where
   carrier := {p : Plane2 | p 0 = p 1}
   zero_mem' := by simp
   add_mem' := by
@@ -805,30 +805,30 @@ def diagonal : Submodule ℝ Plane2 where
     simp [show a 0 = a 1 from ha]
 
 theorem volume_diagonal : volume {p : Plane2 | p 0 = p 1} = 0 := by
-  have hne : diagonal ≠ ⊤ := by
+  have hne : zn       ≠ ⊤ := by
     intro h
-    have hm : (!₂[(1 : ℝ), 0] : Plane2) ∈ diagonal := by
+    have hm : (!₂[(1 : ℝ), 0] : Plane2) ∈ zn       := by
       rw [h]
       trivial
     have : (1 : ℝ) = 0 := hm
     norm_num at this
-  exact Measure.addHaar_submodule volume diagonal hne
+  exact Measure.addHaar_submodule volume zn hne
 
-def lowerTriangle : Set Plane2 :=
+def qV : Set Plane2 :=
   {p | 0 ≤ p 1 ∧ p 1 ≤ p 0 ∧ p 0 ≤ 1}
 
-def upperTriangle : Set Plane2 :=
+def qw : Set Plane2 :=
   {p | 0 ≤ p 0 ∧ p 0 ≤ p 1 ∧ p 1 ≤ 1}
 
-theorem convex_lowerTriangle : Convex ℝ lowerTriangle := by
+theorem convex_lowerTriangle : Convex ℝ qV            := by
   rintro x ⟨hx0, hx1, hx2⟩ y ⟨hy0, hy1, hy2⟩ s t hs ht hst
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [smul_add_smul_apply] <;> nlinarith
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [zQ] <;> nlinarith
 
-theorem convex_upperTriangle : Convex ℝ upperTriangle := by
+theorem convex_upperTriangle : Convex ℝ qw            := by
   rintro x ⟨hx0, hx1, hx2⟩ y ⟨hy0, hy1, hy2⟩ s t hs ht hst
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [smul_add_smul_apply] <;> nlinarith
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [zQ] <;> nlinarith
 
-theorem lower_union_upper : lowerTriangle ∪ upperTriangle = square := by
+theorem ze                : qV            ∪ qw            = square := by
   ext p
   constructor
   · rintro (⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩)
@@ -840,12 +840,12 @@ theorem lower_union_upper : lowerTriangle ∪ upperTriangle = square := by
     · exact Or.inr ⟨h0, h, h3⟩
 
 theorem lower_inter_upper_subset_diagonal :
-    lowerTriangle ∩ upperTriangle ⊆ {p : Plane2 | p 0 = p 1} := by
+    qV            ∩ qw            ⊆ {p : Plane2 | p 0 = p 1} := by
   rintro p ⟨⟨-, h1, -⟩, ⟨-, h2, -⟩⟩
   exact le_antisymm h2 h1
 
 theorem swap_preimage_lower :
-    (linOf !![0, 1; 1, 0] : Plane2 → Plane2) ⁻¹' lowerTriangle = upperTriangle := by
+    (linOf !![0, 1; 1, 0] : Plane2 → Plane2) ⁻¹' qV            = qw            := by
   ext p
   have e0 : (linOf !![(0 : ℝ), 1; 1, 0] p) 0 = p 1 := by
     simp [linOf_apply, Fin.sum_univ_two]
@@ -858,7 +858,7 @@ theorem swap_preimage_lower :
       (0 ≤ p 0 ∧ p 0 ≤ p 1 ∧ p 1 ≤ 1)
   rw [e0, e1]
 
-theorem volume_upperTriangle : volume upperTriangle = volume lowerTriangle := by
+theorem volume_upperTriangle : volume qw            = volume qV            := by
   have hdet : LinearMap.det (linOf !![(0 : ℝ), 1; 1, 0]) ≠ 0 := by
     rw [det_linOf, Matrix.det_fin_two]
     norm_num
@@ -866,32 +866,32 @@ theorem volume_upperTriangle : volume upperTriangle = volume lowerTriangle := by
     Matrix.det_fin_two]
   norm_num
 
-theorem lowerTriangle_subset_square : lowerTriangle ⊆ square := by
-  rw [← lower_union_upper]
+theorem lowerTriangle_subset_square : qV            ⊆ square := by
+  rw [← ze]
   exact Set.subset_union_left
 
-theorem volume_lowerTriangle_ne_top : volume lowerTriangle ≠ ⊤ :=
-  ne_top_of_le_ne_top (by rw [volume_square]; exact ENNReal.one_ne_top)
+theorem volume_lowerTriangle_ne_top : volume qV ≠ ⊤ :=
+  ne_top_of_le_ne_top (by rw [zh]; exact ENNReal.one_ne_top)
     (measure_mono lowerTriangle_subset_square)
 
-theorem volume_lowerTriangle : volume lowerTriangle = ENNReal.ofReal (1 / 2) := by
-  have hinter : volume (lowerTriangle ∩ upperTriangle) = 0 :=
+theorem volume_lowerTriangle : volume qV            = ENNReal.ofReal (1 / 2) := by
+  have hinter : volume (qV ∩ qw) = 0 :=
     measure_mono_null lower_inter_upper_subset_diagonal volume_diagonal
   have hsum :
-      volume (lowerTriangle ∪ upperTriangle) + volume (lowerTriangle ∩ upperTriangle) =
-        volume lowerTriangle + volume upperTriangle :=
-    measure_union_add_inter₀ lowerTriangle (convex_upperTriangle.nullMeasurableSet volume)
-  rw [lower_union_upper, hinter, volume_square, volume_upperTriangle, add_zero] at hsum
+      volume (qV ∪ qw) + volume (qV ∩ qw) =
+        volume qV + volume qw :=
+    measure_union_add_inter₀ qV (convex_upperTriangle.nullMeasurableSet volume)
+  rw [ze, hinter, zh, volume_upperTriangle, add_zero] at hsum
   have hfin := volume_lowerTriangle_ne_top
-  have htwo : (volume lowerTriangle).toReal + (volume lowerTriangle).toReal = 1 := by
+  have htwo : (volume qV           ).toReal + (volume qV           ).toReal = 1 := by
     have := congrArg ENNReal.toReal hsum.symm
     rwa [ENNReal.toReal_add hfin hfin, ENNReal.toReal_one] at this
-  have hhalf : (volume lowerTriangle).toReal = 1 / 2 := by
+  have hhalf : (volume qV           ).toReal = 1 / 2 := by
     linarith
   rw [← ENNReal.ofReal_toReal hfin, hhalf]
 
 theorem convexHull_base :
-    convexHull ℝ ({0, !₂[1, 0], !₂[1, 1]} : Set Plane2) = lowerTriangle := by
+    convexHull ℝ ({0, !₂[1, 0], !₂[1, 1]} : Set Plane2) = qV            := by
   refine subset_antisymm (convexHull_min ?_ convex_lowerTriangle) ?_
   · rintro x (rfl | rfl | rfl)
     · exact ⟨le_refl 0, le_refl 0, zero_le_one⟩
@@ -974,12 +974,12 @@ theorem volume_convexHull_three (a b c : Point) :
   rw [← hmeasure, himage, TriangleAreaAux.volume_convexHull_three]
   simp [TriangleAreaAux.det2, detC, e]
 
-theorem volume_convexHull_three_toReal (a b c : Point) :
+theorem zF (a b c : Point) :
     (volume (convexHull ℝ ({a, b, c} : Set Point))).toReal =
       |detC (b - a) (c - a)| / 2 := by
   rw [volume_convexHull_three, ENNReal.toReal_ofReal (by positivity)]
 
-theorem volume_convexHull_three_ne_top (a b c : Point) :
+theorem zG (a b c : Point) :
     volume (convexHull ℝ ({a, b, c} : Set Point)) ≠ ⊤ := by
   rw [volume_convexHull_three]
   exact ENNReal.ofReal_ne_top
@@ -1004,30 +1004,30 @@ open scoped InnerProductSpace RealInnerProductSpace
 namespace FiniteHull
 
 noncomputable def supportPoint (H : FiniteHull) (u : Point) : Point :=
-  Classical.choose (supportHull_attained H u)
+  Classical.choose (qg H u)
 
 theorem supportPoint_mem_vertices (H : FiniteHull) (u : Point) :
     H.supportPoint u ∈ H.vertices :=
-  (Classical.choose_spec (supportHull_attained H u)).1
+  (Classical.choose_spec (qg H u)).1
 
 theorem supportHull_eq_inner_supportPoint (H : FiniteHull) (u : Point) :
-    supportHull H u = ⟪H.supportPoint u, u⟫_ℝ :=
-  (Classical.choose_spec (supportHull_attained H u)).2
+    qE H u = ⟪H.supportPoint u, u⟫_ℝ :=
+  (Classical.choose_spec (qg H u)).2
 
 end FiniteHull
 
 theorem detC_eq_neg_inner_quarterTurnCW (u v : Point) :
-    detC u v = -⟪v, quarterTurnCW u⟫_ℝ := by
+    detC u v = -⟪v, qQ            u⟫_ℝ := by
   rw [Complex.inner]
-  simp [detC, quarterTurnCW]
+  simp [detC, qQ]
   ring
 
-def supportExcess (H : FiniteHull) (Q : BoundaryWalk)
+def qI (H : FiniteHull) (Q : BoundaryWalk)
     (i : Fin (Q.n + 1)) : ℝ :=
-  supportHull H (Q.rawOutNormal i) -
+  qE H (Q.rawOutNormal i) -
     ⟪Q.vertex i, Q.rawOutNormal i⟫_ℝ
 
-def supportCapTriangle (H : FiniteHull) (Q : BoundaryWalk)
+def qS (H : FiniteHull) (Q : BoundaryWalk)
     (i : Fin (Q.n + 1)) : Set Point :=
   convexHull ℝ
     {Q.vertex i, Q.vertex (i + 1), H.supportPoint (Q.rawOutNormal i)}
@@ -1035,34 +1035,34 @@ def supportCapTriangle (H : FiniteHull) (Q : BoundaryWalk)
 theorem supportPoint_sub_vertex_inner_rawOutNormal
     (H : FiniteHull) (Q : BoundaryWalk) (i : Fin (Q.n + 1)) :
     ⟪H.supportPoint (Q.rawOutNormal i) - Q.vertex i,
-      Q.rawOutNormal i⟫_ℝ = supportExcess H Q i := by
+      Q.rawOutNormal i⟫_ℝ = qI            H Q i := by
   rw [inner_sub_left, ← H.supportHull_eq_inner_supportPoint]
   rfl
 
 theorem supportCapTriangle_volume_toReal
     (H : FiniteHull) (Q : BoundaryWalk) (i : Fin (Q.n + 1)) :
-    (volume (supportCapTriangle H Q i)).toReal =
-      |supportExcess H Q i| / 2 := by
-  rw [supportCapTriangle, volume_convexHull_three_toReal]
+    (volume (qS H Q i)).toReal =
+      |qI            H Q i| / 2 := by
+  rw [qS, zF]
   change
     |detC (Q.edge i)
       (H.supportPoint (Q.rawOutNormal i) - Q.vertex i)| / 2 = _
   rw [detC_eq_neg_inner_quarterTurnCW,
-    show quarterTurnCW (Q.edge i) = Q.rawOutNormal i by rfl,
+    show qQ            (Q.edge i) = Q.rawOutNormal i by rfl,
     supportPoint_sub_vertex_inner_rawOutNormal, abs_neg]
 
 theorem supportCapTriangle_volume_toReal_of_nonneg
     (H : FiniteHull) (Q : BoundaryWalk) (i : Fin (Q.n + 1))
-    (hactive : 0 ≤ supportExcess H Q i) :
-    (volume (supportCapTriangle H Q i)).toReal =
-      supportExcess H Q i / 2 := by
+    (hactive : 0 ≤ qI H Q i) :
+    (volume (qS H Q i)).toReal =
+      qI            H Q i / 2 := by
   rw [supportCapTriangle_volume_toReal, abs_of_nonneg hactive]
 
 theorem supportCapTriangle_subset_of_convex
     (H : FiniteHull) (Q : BoundaryWalk) (i : Fin (Q.n + 1))
     {C : Set Point} (hC : Convex ℝ C)
     (hH : H.carrier ⊆ C) (hQ : Q.toFiniteHull.carrier ⊆ C) :
-    supportCapTriangle H Q i ⊆ C := by
+    qS                 H Q i ⊆ C := by
   apply convexHull_min _ hC
   rintro p (rfl | rfl | rfl)
   · exact hQ (Q.vertex_mem_toFiniteHull_carrier i)
@@ -1120,13 +1120,13 @@ theorem detC_fan_eq_fanSlack (P : PositiveSupportBoundary)
     detC (P.walk.vertex i - P.center)
       (P.walk.vertex (i + 1) - P.center) = P.fanSlack i := by
   simp [detC, fanSlack, BoundaryWalk.rawOutNormal, BoundaryWalk.edge,
-    quarterTurnCW, Complex.inner]
+    qQ, Complex.inner]
   ring
 
 theorem fanTriangle_volume_toReal (P : PositiveSupportBoundary)
     (i : Fin (P.walk.n + 1)) :
     (volume (P.fanTriangle i)).toReal = P.fanSlack i / 2 := by
-  rw [fanTriangle, volume_convexHull_three_toReal,
+  rw [fanTriangle, zF,
     P.detC_fan_eq_fanSlack i, abs_of_pos (P.fanSlack_pos i)]
 
 theorem fanTriangle_subset_carrier (P : PositiveSupportBoundary)
@@ -1171,7 +1171,7 @@ def fanSeparatorLevel (P : PositiveSupportBoundary)
 
 @[simp] theorem supportFunctional_fanSeparatorNormal (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) (x : Point) :
-    supportFunctional (P.fanSeparatorNormal i j) x =
+    qH (P.fanSeparatorNormal i j) x =
       P.fanSlack i * ⟪x, P.walk.rawOutNormal j⟫_ℝ -
         P.fanSlack j * ⟪x, P.walk.rawOutNormal i⟫_ℝ := by
   simp [supportFunctional_apply, fanSeparatorNormal, Complex.inner]
@@ -1191,12 +1191,12 @@ theorem vertex_succ_inner_rawOutNormal (P : PositiveSupportBoundary)
     (i : Fin (P.walk.n + 1)) :
     ⟪P.walk.vertex (i + 1), P.walk.rawOutNormal i⟫_ℝ =
       ⟪P.walk.vertex i, P.walk.rawOutNormal i⟫_ℝ := by
-  simp [BoundaryWalk.rawOutNormal, BoundaryWalk.edge, quarterTurnCW, Complex.inner]
+  simp [BoundaryWalk.rawOutNormal, BoundaryWalk.edge, qQ, Complex.inner]
   ring
 
 private theorem fanSeparator_le_at_center (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
-    supportFunctional (P.fanSeparatorNormal i j) P.center ≤
+    qH (P.fanSeparatorNormal i j) P.center ≤
       P.fanSeparatorLevel i j := by
   rw [P.supportFunctional_fanSeparatorNormal]
   unfold fanSeparatorLevel fanSlack
@@ -1204,7 +1204,7 @@ private theorem fanSeparator_le_at_center (P : PositiveSupportBoundary)
 
 private theorem fanSeparator_le_at_leftVertex (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
-    supportFunctional (P.fanSeparatorNormal i j) (P.walk.vertex i) ≤
+    qH (P.fanSeparatorNormal i j) (P.walk.vertex i) ≤
       P.fanSeparatorLevel i j := by
   have hsup := P.edge_support j (P.walk.vertex i)
     (P.walk.vertex_mem_toFiniteHull_carrier i)
@@ -1214,7 +1214,7 @@ private theorem fanSeparator_le_at_leftVertex (P : PositiveSupportBoundary)
 
 private theorem fanSeparator_le_at_leftSucc (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
-    supportFunctional (P.fanSeparatorNormal i j) (P.walk.vertex (i + 1)) ≤
+    qH (P.fanSeparatorNormal i j) (P.walk.vertex (i + 1)) ≤
       P.fanSeparatorLevel i j := by
   have hsup := P.edge_support j (P.walk.vertex (i + 1))
     (P.walk.vertex_mem_toFiniteHull_carrier (i + 1))
@@ -1226,10 +1226,10 @@ private theorem fanSeparator_le_at_leftSucc (P : PositiveSupportBoundary)
 theorem fanSeparator_le_on_left (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
     ∀ x ∈ P.fanTriangle i,
-      supportFunctional (P.fanSeparatorNormal i j) x ≤
+      qH (P.fanSeparatorNormal i j) x ≤
         P.fanSeparatorLevel i j := by
   apply convexHull_min _
-    (convex_halfSpace_le (supportFunctional _).isLinear _)
+    (convex_halfSpace_le (qH _).isLinear _)
   rintro x (rfl | rfl | rfl)
   · exact P.fanSeparator_le_at_center i j
   · exact P.fanSeparator_le_at_leftVertex i j
@@ -1239,7 +1239,7 @@ theorem fanSeparator_ge_on_right (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
     ∀ x ∈ P.fanTriangle j,
       P.fanSeparatorLevel i j ≤
-        supportFunctional (P.fanSeparatorNormal i j) x := by
+        qH                (P.fanSeparatorNormal i j) x := by
   have hleft := P.fanSeparator_le_on_left j i
   intro x hx
   have h := hleft x hx
@@ -1247,8 +1247,8 @@ theorem fanSeparator_ge_on_right (P : PositiveSupportBoundary)
   unfold fanSeparatorLevel at h ⊢
   linarith
 
-theorem supportFunctional_ne_zero_of_vector_ne_zero
-    {u : Point} (hu : u ≠ 0) : supportFunctional u ≠ 0 := by
+theorem qc
+    {u : Point} (hu : u ≠ 0) : qH                u ≠ 0 := by
   intro hzero
   have hinner : ⟪u, u⟫_ℝ = 0 := by
     have hfun := LinearMap.congr_fun hzero u
@@ -1258,9 +1258,9 @@ theorem supportFunctional_ne_zero_of_vector_ne_zero
 theorem fanTriangles_aedisjoint (P : PositiveSupportBoundary)
     {i j : Fin (P.walk.n + 1)} (hij : i ≠ j) :
     AEDisjoint volume (P.fanTriangle i) (P.fanTriangle j) := by
-  apply aedisjoint_of_forall_le_of_forall_ge
-    (supportFunctional (P.fanSeparatorNormal i j))
-    (supportFunctional_ne_zero_of_vector_ne_zero
+  apply qk
+    (qH (P.fanSeparatorNormal i j))
+    (qc
       (P.fanSeparatorNormal_ne_zero hij))
     (P.fanSeparatorLevel i j)
   · exact P.fanSeparator_le_on_left i j
@@ -1268,43 +1268,43 @@ theorem fanTriangles_aedisjoint (P : PositiveSupportBoundary)
 
 def capSeparatorNormal (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1)) : Point :=
-  supportExcess H P.walk i • P.walk.rawOutNormal j -
-    supportExcess H P.walk j • P.walk.rawOutNormal i
+  qI H P.walk i • P.walk.rawOutNormal j -
+    qI H P.walk j • P.walk.rawOutNormal i
 
 def capSeparatorLevel (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1)) : ℝ :=
-  supportExcess H P.walk i *
+  qI H P.walk i *
       ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ -
-    supportExcess H P.walk j *
+    qI H P.walk j *
       ⟪P.walk.vertex i, P.walk.rawOutNormal i⟫_ℝ
 
 @[simp] theorem supportFunctional_capSeparatorNormal
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1)) (x : Point) :
-    supportFunctional (P.capSeparatorNormal H i j) x =
-      supportExcess H P.walk i * ⟪x, P.walk.rawOutNormal j⟫_ℝ -
-        supportExcess H P.walk j * ⟪x, P.walk.rawOutNormal i⟫_ℝ := by
+    qH (P.capSeparatorNormal H i j) x =
+      qI H P.walk i * ⟪x, P.walk.rawOutNormal j⟫_ℝ -
+        qI            H P.walk j * ⟪x, P.walk.rawOutNormal i⟫_ℝ := by
   simp [supportFunctional_apply, capSeparatorNormal, Complex.inner]
   ring
 
 theorem capSeparatorNormal_ne_zero
     (P : PositiveSupportBoundary) (H : FiniteHull)
     {i j : Fin (P.walk.n + 1)} (hij : i ≠ j)
-    (hi : 0 < supportExcess H P.walk i)
-    (hj : 0 < supportExcess H P.walk j) :
+    (hi : 0 < qI H P.walk i)
+    (hj : 0 < qI H P.walk j) :
     P.capSeparatorNormal H i j ≠ 0 := by
   intro hzero
   have heq :
-      supportExcess H P.walk j • P.walk.rawOutNormal i =
-        supportExcess H P.walk i • P.walk.rawOutNormal j := by
+      qI H P.walk j • P.walk.rawOutNormal i =
+        qI            H P.walk i • P.walk.rawOutNormal j := by
     exact (sub_eq_zero.mp hzero).symm
   exact P.distinct_positive_rays hij hj hi heq
 
 private theorem capSeparator_le_at_leftVertex
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hi : 0 < supportExcess H P.walk i) :
-    supportFunctional (P.capSeparatorNormal H i j) (P.walk.vertex i) ≤
+    (hi : 0 < qI H P.walk i) :
+    qH (P.capSeparatorNormal H i j) (P.walk.vertex i) ≤
       P.capSeparatorLevel H i j := by
   have hsup := P.edge_support j (P.walk.vertex i)
     (P.walk.vertex_mem_toFiniteHull_carrier i)
@@ -1315,8 +1315,8 @@ private theorem capSeparator_le_at_leftVertex
 private theorem capSeparator_le_at_leftSucc
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hi : 0 < supportExcess H P.walk i) :
-    supportFunctional (P.capSeparatorNormal H i j) (P.walk.vertex (i + 1)) ≤
+    (hi : 0 < qI H P.walk i) :
+    qH (P.capSeparatorNormal H i j) (P.walk.vertex (i + 1)) ≤
       P.capSeparatorLevel H i j := by
   have hsup := P.edge_support j (P.walk.vertex (i + 1))
     (P.walk.vertex_mem_toFiniteHull_carrier (i + 1))
@@ -1328,29 +1328,29 @@ private theorem capSeparator_le_at_leftSucc
 private theorem capSeparator_le_at_leftApex
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hi : 0 < supportExcess H P.walk i) :
-    supportFunctional (P.capSeparatorNormal H i j)
+    (hi : 0 < qI H P.walk i) :
+    qH (P.capSeparatorNormal H i j)
         (H.supportPoint (P.walk.rawOutNormal i)) ≤
       P.capSeparatorLevel H i j := by
-  have hsup := inner_le_supportHull_of_mem_vertices H
+  have hsup := qb H
     (P.walk.rawOutNormal j) (H.supportPoint (P.walk.rawOutNormal i))
     (H.supportPoint_mem_vertices (P.walk.rawOutNormal i))
   have hmul := mul_le_mul_of_nonneg_left hsup (le_of_lt hi)
   rw [P.supportFunctional_capSeparatorNormal,
     ← H.supportHull_eq_inner_supportPoint]
-  unfold supportExcess at hmul
-  unfold capSeparatorLevel supportExcess
+  unfold qI at hmul
+  unfold capSeparatorLevel qI
   nlinarith
 
 theorem capSeparator_le_on_left
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hi : 0 < supportExcess H P.walk i) :
-    ∀ x ∈ supportCapTriangle H P.walk i,
-      supportFunctional (P.capSeparatorNormal H i j) x ≤
+    (hi : 0 < qI H P.walk i) :
+    ∀ x ∈ qS H P.walk i,
+      qH (P.capSeparatorNormal H i j) x ≤
         P.capSeparatorLevel H i j := by
   apply convexHull_min _
-    (convex_halfSpace_le (supportFunctional _).isLinear _)
+    (convex_halfSpace_le (qH _).isLinear _)
   rintro x (rfl | rfl | rfl)
   · exact P.capSeparator_le_at_leftVertex H i j hi
   · exact P.capSeparator_le_at_leftSucc H i j hi
@@ -1359,10 +1359,10 @@ theorem capSeparator_le_on_left
 theorem capSeparator_ge_on_right
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hj : 0 < supportExcess H P.walk j) :
-    ∀ x ∈ supportCapTriangle H P.walk j,
+    (hj : 0 < qI H P.walk j) :
+    ∀ x ∈ qS H P.walk j,
       P.capSeparatorLevel H i j ≤
-        supportFunctional (P.capSeparatorNormal H i j) x := by
+        qH                (P.capSeparatorNormal H i j) x := by
   have hleft := P.capSeparator_le_on_left H j i hj
   intro x hx
   have h := hleft x hx
@@ -1373,13 +1373,13 @@ theorem capSeparator_ge_on_right
 theorem supportCapTriangles_aedisjoint
     (P : PositiveSupportBoundary) (H : FiniteHull)
     {i j : Fin (P.walk.n + 1)} (hij : i ≠ j)
-    (hi : 0 < supportExcess H P.walk i)
-    (hj : 0 < supportExcess H P.walk j) :
-    AEDisjoint volume (supportCapTriangle H P.walk i)
-      (supportCapTriangle H P.walk j) := by
-  apply aedisjoint_of_forall_le_of_forall_ge
-    (supportFunctional (P.capSeparatorNormal H i j))
-    (supportFunctional_ne_zero_of_vector_ne_zero
+    (hi : 0 < qI H P.walk i)
+    (hj : 0 < qI H P.walk j) :
+    AEDisjoint volume (qS H P.walk i)
+      (qS                 H P.walk j) := by
+  apply qk
+    (qH (P.capSeparatorNormal H i j))
+    (qc
       (P.capSeparatorNormal_ne_zero H hij hi hj))
     (P.capSeparatorLevel H i j)
   · exact P.capSeparator_le_on_left H i j hi
@@ -1388,7 +1388,7 @@ theorem supportCapTriangles_aedisjoint
 theorem fan_le_edgeSupport (P : PositiveSupportBoundary)
     (i j : Fin (P.walk.n + 1)) :
     ∀ x ∈ P.fanTriangle i,
-      supportFunctional (P.walk.rawOutNormal j) x ≤
+      qH (P.walk.rawOutNormal j) x ≤
         ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ := by
   intro x hx
   rw [supportFunctional_apply]
@@ -1397,35 +1397,35 @@ theorem fan_le_edgeSupport (P : PositiveSupportBoundary)
 private theorem cap_ge_edgeSupport_at_leftVertex
     (P : PositiveSupportBoundary) (j : Fin (P.walk.n + 1)) :
     ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ ≤
-      supportFunctional (P.walk.rawOutNormal j) (P.walk.vertex j) := by
+      qH                (P.walk.rawOutNormal j) (P.walk.vertex j) := by
   simp
 
 private theorem cap_ge_edgeSupport_at_leftSucc
     (P : PositiveSupportBoundary) (j : Fin (P.walk.n + 1)) :
     ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ ≤
-      supportFunctional (P.walk.rawOutNormal j) (P.walk.vertex (j + 1)) := by
+      qH                (P.walk.rawOutNormal j) (P.walk.vertex (j + 1)) := by
   rw [supportFunctional_apply, P.vertex_succ_inner_rawOutNormal]
 
 private theorem cap_ge_edgeSupport_at_apex
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (j : Fin (P.walk.n + 1))
-    (hj : 0 < supportExcess H P.walk j) :
+    (hj : 0 < qI H P.walk j) :
     ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ ≤
-      supportFunctional (P.walk.rawOutNormal j)
+      qH (P.walk.rawOutNormal j)
         (H.supportPoint (P.walk.rawOutNormal j)) := by
   rw [supportFunctional_apply, ← H.supportHull_eq_inner_supportPoint]
-  unfold supportExcess at hj
+  unfold qI at hj
   linarith
 
 theorem supportCap_ge_edgeSupport
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (j : Fin (P.walk.n + 1))
-    (hj : 0 < supportExcess H P.walk j) :
-    ∀ x ∈ supportCapTriangle H P.walk j,
+    (hj : 0 < qI H P.walk j) :
+    ∀ x ∈ qS H P.walk j,
       ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ ≤
-        supportFunctional (P.walk.rawOutNormal j) x := by
+        qH                (P.walk.rawOutNormal j) x := by
   apply convexHull_min _
-    (convex_halfSpace_ge (supportFunctional _).isLinear _)
+    (convex_halfSpace_ge (qH _).isLinear _)
   rintro x (rfl | rfl | rfl)
   · exact P.cap_ge_edgeSupport_at_leftVertex j
   · exact P.cap_ge_edgeSupport_at_leftSucc j
@@ -1434,18 +1434,18 @@ theorem supportCap_ge_edgeSupport
 theorem fan_supportCap_aedisjoint
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i j : Fin (P.walk.n + 1))
-    (hj : 0 < supportExcess H P.walk j) :
+    (hj : 0 < qI H P.walk j) :
     AEDisjoint volume (P.fanTriangle i)
-      (supportCapTriangle H P.walk j) := by
-  apply aedisjoint_of_forall_le_of_forall_ge
-    (supportFunctional (P.walk.rawOutNormal j))
-    (supportFunctional_ne_zero_of_vector_ne_zero (P.normal_ne_zero j))
+      (qS                 H P.walk j) := by
+  apply qk
+    (qH (P.walk.rawOutNormal j))
+    (qc (P.normal_ne_zero j))
     ⟪P.walk.vertex j, P.walk.rawOutNormal j⟫_ℝ
   · exact P.fan_le_edgeSupport i j
   · exact P.supportCap_ge_edgeSupport H j hj
 
 abbrev ActiveCapIndex (P : PositiveSupportBoundary) (H : FiniteHull) :=
-  {i : Fin (P.walk.n + 1) // 0 < supportExcess H P.walk i}
+  {i : Fin (P.walk.n + 1) // 0 < qI H P.walk i}
 
 abbrev PackingIndex (P : PositiveSupportBoundary) (H : FiniteHull) :=
   Fin (P.walk.n + 1) ⊕ P.ActiveCapIndex H
@@ -1453,7 +1453,7 @@ abbrev PackingIndex (P : PositiveSupportBoundary) (H : FiniteHull) :=
 def packingPiece (P : PositiveSupportBoundary) (H : FiniteHull) :
     P.PackingIndex H → Set Point
   | Sum.inl i => P.fanTriangle i
-  | Sum.inr i => supportCapTriangle H P.walk i.1
+  | Sum.inr i => qS H P.walk i.1
 
 theorem packingPiece_pairwise_aedisjoint
     (P : PositiveSupportBoundary) (H : FiniteHull) :
@@ -1498,35 +1498,35 @@ namespace PositiveSupportBoundary
 
 def positiveSupportExcess (P : PositiveSupportBoundary) (H : FiniteHull)
     (i : Fin (P.walk.n + 1)) : ℝ :=
-  if 0 < supportExcess H P.walk i then supportExcess H P.walk i else 0
+  if 0 < qI H P.walk i then qI H P.walk i else 0
 
 theorem supportHull_le_edgeLevel_add_positiveSupportExcess
     (P : PositiveSupportBoundary) (H : FiniteHull)
     (i : Fin (P.walk.n + 1)) :
-    supportHull H (P.walk.rawOutNormal i) ≤
+    qE H (P.walk.rawOutNormal i) ≤
       ⟪P.walk.vertex i, P.walk.rawOutNormal i⟫_ℝ +
         P.positiveSupportExcess H i := by
-  by_cases hactive : 0 < supportExcess H P.walk i
+  by_cases hactive : 0 < qI H P.walk i
   · rw [positiveSupportExcess, if_pos hactive]
-    unfold supportExcess
+    unfold qI
     ring_nf
     exact le_rfl
   · rw [positiveSupportExcess, if_neg hactive, add_zero]
-    unfold supportExcess at hactive
+    unfold qI at hactive
     linarith
 
 theorem sum_positiveSupportExcess_eq_sum_active
     (P : PositiveSupportBoundary) (H : FiniteHull) :
     (∑ i, P.positiveSupportExcess H i) =
-      ∑ i : P.ActiveCapIndex H, supportExcess H P.walk i.1 := by
+      ∑ i : P.ActiveCapIndex H, qI            H P.walk i.1 := by
   classical
   rw [show (Finset.univ : Finset (P.ActiveCapIndex H)) =
       (Finset.univ : Finset (Fin (P.walk.n + 1))).subtype
-        (fun i ↦ 0 < supportExcess H P.walk i) by ext; simp]
+        (fun i ↦ 0 < qI            H P.walk i) by ext; simp]
   rw [Finset.sum_subtype_eq_sum_filter]
   exact
-    (Finset.sum_filter (fun i ↦ 0 < supportExcess H P.walk i)
-      (fun i ↦ supportExcess H P.walk i)).symm
+    (Finset.sum_filter (fun i ↦ 0 < qI H P.walk i)
+      (fun i ↦ qI H P.walk i)).symm
 
 theorem sum_fanSlack_eq_sum_edgeLevel (P : PositiveSupportBoundary) :
     (∑ i, P.fanSlack i) =
@@ -1540,11 +1540,11 @@ theorem sum_fanSlack_eq_sum_edgeLevel (P : PositiveSupportBoundary) :
 
 theorem mixedSupport_le_packingData
     (P : PositiveSupportBoundary) (H : FiniteHull) :
-    mixedSupport H P.walk ≤
+    qP H P.walk ≤
       (1 / 2 : ℝ) *
         ((∑ i, P.fanSlack i) +
-          ∑ i : P.ActiveCapIndex H, supportExcess H P.walk i.1) := by
-  rw [mixedSupport, P.sum_fanSlack_eq_sum_edgeLevel,
+          ∑ i : P.ActiveCapIndex H, qI            H P.walk i.1) := by
+  rw [qP, P.sum_fanSlack_eq_sum_edgeLevel,
     ← P.sum_positiveSupportExcess_eq_sum_active H,
     ← Finset.sum_add_distrib]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
@@ -1556,7 +1556,7 @@ theorem packingPiece_volumeReal (P : PositiveSupportBoundary) (H : FiniteHull)
     (k : P.PackingIndex H) :
     volume.real (P.packingPiece H k) =
       Sum.elim (fun i ↦ P.fanSlack i / 2)
-        (fun i ↦ supportExcess H P.walk i.1 / 2) k := by
+        (fun i ↦ qI            H P.walk i.1 / 2) k := by
   cases k with
   | inl i =>
       simpa [packingPiece, Measure.real] using P.fanTriangle_volume_toReal i
@@ -1570,7 +1570,7 @@ theorem sum_packingPiece_volumeReal (P : PositiveSupportBoundary)
     (∑ k : P.PackingIndex H, volume.real (P.packingPiece H k)) =
       (1 / 2 : ℝ) *
         ((∑ i, P.fanSlack i) +
-          ∑ i : P.ActiveCapIndex H, supportExcess H P.walk i.1) := by
+          ∑ i : P.ActiveCapIndex H, qI            H P.walk i.1) := by
   simp_rw [P.packingPiece_volumeReal H]
   rw [Fintype.sum_sum_type]
   simp only [Sum.elim_inl, Sum.elim_inr]
@@ -1599,11 +1599,11 @@ theorem packingPiece_volume_ne_top (P : PositiveSupportBoundary)
   cases k with
   | inl i =>
       simpa [packingPiece, fanTriangle] using
-        volume_convexHull_three_ne_top P.center (P.walk.vertex i)
+        zG P.center (P.walk.vertex i)
           (P.walk.vertex (i + 1))
   | inr i =>
-      simpa [packingPiece, supportCapTriangle] using
-        volume_convexHull_three_ne_top (P.walk.vertex i.1)
+      simpa [packingPiece, qS] using
+        zG (P.walk.vertex i.1)
           (P.walk.vertex (i.1 + 1))
           (H.supportPoint (P.walk.rawOutNormal i.1))
 
@@ -1645,12 +1645,12 @@ theorem mixedSupport_le_volumeReal_of_positiveSupportBoundary
     (hCfinite : volume C ≠ ⊤)
     (hH : H.carrier ⊆ C)
     (hP : P.walk.toFiniteHull.carrier ⊆ C) :
-    mixedSupport H P.walk ≤ volume.real C := by
+    qP           H P.walk ≤ volume.real C := by
   calc
-    mixedSupport H P.walk ≤
+    qP H P.walk ≤
         (1 / 2 : ℝ) *
           ((∑ i, P.fanSlack i) +
-            ∑ i : P.ActiveCapIndex H, supportExcess H P.walk i.1) :=
+            ∑ i : P.ActiveCapIndex H, qI H P.walk i.1) :=
       P.mixedSupport_le_packingData H
     _ = ∑ k : P.PackingIndex H, volume.real (P.packingPiece H k) :=
       (P.sum_packingPiece_volumeReal H).symm
@@ -1698,7 +1698,7 @@ abbrev rotate (Q : BoundaryWalk) (θ : ℝ) : BoundaryWalk :=
 @[simp] theorem rotate_rawOutNormal (Q : BoundaryWalk) (θ : ℝ)
     (i : Fin (Q.n + 1)) :
     (Q.rotate θ).rawOutNormal i = rot θ (Q.rawOutNormal i) := by
-  simp [BoundaryWalk.rawOutNormal, quarterTurnCW, rot_apply]
+  simp [BoundaryWalk.rawOutNormal, qQ, rot_apply]
   ring
 
 theorem rotate_toFiniteHull_carrier (Q : BoundaryWalk) (θ : ℝ) :
@@ -1854,17 +1854,17 @@ noncomputable section
 
 open scoped InnerProductSpace RealInnerProductSpace
 
-def equilateralVertex : Fin 3 → Point :=
+def zW : Fin 3 → Point :=
   ![
     point 0 0,
     point (1 / 2) 0,
     point (1 / 4) (Real.sqrt 3 / 4)]
 
-abbrev equilateralWalk : BoundaryWalk where
+abbrev qA : BoundaryWalk where
   n := 2
-  vertex := equilateralVertex
+  vertex := zW
 
-def equilateralCenter : Point :=
+def qs : Point :=
   point (1 / 4) (Real.sqrt 3 / 12)
 
 @[simp] private theorem point_re_coord (x y : ℝ) : (point x y).re = x := by
@@ -1879,51 +1879,51 @@ def equilateralCenter : Point :=
   ring
 
 @[simp] theorem equilateralWalk_vertex_zero :
-    equilateralWalk.vertex (0 : Fin (equilateralWalk.n + 1)) = point 0 0 := by
+    qA.vertex              (0 : Fin (qA.n              + 1)) = point 0 0 := by
   rfl
 
 @[simp] theorem equilateralWalk_vertex_one :
-    equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) =
+    qA.vertex (1 : Fin (qA.n + 1)) =
       point (1 / 2) 0 := by
   rfl
 
 @[simp] theorem equilateralWalk_vertex_two :
-    equilateralWalk.vertex (2 : Fin (equilateralWalk.n + 1)) =
+    qA.vertex (2 : Fin (qA.n + 1)) =
       point (1 / 4) (Real.sqrt 3 / 4) := by
   rfl
 
 @[simp] theorem equilateralWalk_rawOutNormal_zero :
-    equilateralWalk.rawOutNormal (0 : Fin (equilateralWalk.n + 1)) =
+    qA.rawOutNormal (0 : Fin (qA.n + 1)) =
       point 0 (-1 / 2) := by
-  change quarterTurnCW (point (1 / 2) 0 - point 0 0) = point 0 (-1 / 2)
+  change qQ (point (1 / 2) 0 - point 0 0) = point 0 (-1 / 2)
   apply Complex.ext <;>
-    norm_num [quarterTurnCW, point]
+    norm_num [qQ, point]
 
 @[simp] theorem equilateralWalk_rawOutNormal_one :
-    equilateralWalk.rawOutNormal (1 : Fin (equilateralWalk.n + 1)) =
+    qA.rawOutNormal (1 : Fin (qA.n + 1)) =
       point (Real.sqrt 3 / 4) (1 / 4) := by
   change
-    quarterTurnCW
+    qQ
         (point (1 / 4) (Real.sqrt 3 / 4) - point (1 / 2) 0) =
       point (Real.sqrt 3 / 4) (1 / 4)
   apply Complex.ext <;>
-    norm_num [quarterTurnCW, point]
+    norm_num [qQ, point]
 
 @[simp] theorem equilateralWalk_rawOutNormal_two :
-    equilateralWalk.rawOutNormal (2 : Fin (equilateralWalk.n + 1)) =
+    qA.rawOutNormal (2 : Fin (qA.n + 1)) =
       point (-Real.sqrt 3 / 4) (1 / 4) := by
   change
-    quarterTurnCW (point 0 0 - point (1 / 4) (Real.sqrt 3 / 4)) =
+    qQ (point 0 0 - point (1 / 4) (Real.sqrt 3 / 4)) =
       point (-Real.sqrt 3 / 4) (1 / 4)
   apply Complex.ext
-  · norm_num [quarterTurnCW, point]
+  · norm_num [qQ, point]
     ring
   ·
-    norm_num [quarterTurnCW, point]
+    norm_num [qQ, point]
 
 @[simp] theorem equilateralWalk_rawOutNormal_by_val
-    (i : Fin (equilateralWalk.n + 1)) :
-    equilateralWalk.rawOutNormal i =
+    (i : Fin (qA.n + 1)) :
+    qA.rawOutNormal i =
       if i.val = 0 then point 0 (-1 / 2)
       else if i.val = 1 then point (Real.sqrt 3 / 4) (1 / 4)
       else point (-Real.sqrt 3 / 4) (1 / 4) := by
@@ -1931,110 +1931,110 @@ def equilateralCenter : Point :=
   · have hi : i = 0 := Fin.ext h0
     subst i
     rw [equilateralWalk_rawOutNormal_zero]
-    norm_num [equilateralWalk]
+    norm_num [qA]
   by_cases h1 : i.val = 1
   · have hi : i = 1 := Fin.ext h1
     subst i
     rw [equilateralWalk_rawOutNormal_one]
-    norm_num [equilateralWalk]
+    norm_num [qA]
   · have hlt := i.isLt
     change i.val < 3 at hlt
     have h2 : i.val = 2 := by omega
     have hi : i = 2 := Fin.ext h2
     subst i
     rw [equilateralWalk_rawOutNormal_two]
-    norm_num [equilateralWalk]
+    norm_num [qA]
 
-private theorem sqrt_three_pos : 0 < Real.sqrt 3 := by
+private theorem zb             : 0 < Real.sqrt 3 := by
   exact Real.sqrt_pos.2 (by norm_num)
 
-private theorem sqrt_three_sq : (Real.sqrt 3) ^ 2 = 3 := by
+private theorem zi            : (Real.sqrt 3) ^ 2 = 3 := by
   exact Real.sq_sqrt (by norm_num)
 
 theorem equilateral_supportHull_eq_edgeLevel
-    (i : Fin (equilateralWalk.n + 1)) :
-    supportHull equilateralWalk.toFiniteHull
-        (equilateralWalk.rawOutNormal i) =
-      ⟪equilateralWalk.vertex i, equilateralWalk.rawOutNormal i⟫_ℝ := by
+    (i : Fin (qA.n + 1)) :
+    qE qA.toFiniteHull
+        (qA.rawOutNormal i) =
+      ⟪qA.vertex              i, qA.rawOutNormal              i⟫_ℝ := by
   apply le_antisymm
   · obtain ⟨p, hp, hsupport⟩ :=
-      supportHull_attained equilateralWalk.toFiniteHull
-        (equilateralWalk.rawOutNormal i)
+      qg qA.toFiniteHull
+        (qA.rawOutNormal i)
     rw [hsupport]
     rcases Finset.mem_image.mp hp with ⟨j, -, rfl⟩
     fin_cases i <;> fin_cases j
     all_goals
-      norm_num [equilateralWalk, equilateralVertex, inner_point_point]
-    all_goals nlinarith [sqrt_three_pos, sqrt_three_sq]
-  · apply inner_le_supportHull_of_mem_vertices
+      norm_num [qA, zW, inner_point_point]
+    all_goals nlinarith [zb, zi]
+  · apply qb
     classical
     exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩
 
 theorem equilateralCenter_mem :
-    equilateralCenter ∈ equilateralWalk.toFiniteHull.carrier := by
-  let H := equilateralWalk.toFiniteHull
-  have h0 : equilateralWalk.vertex (0 : Fin (equilateralWalk.n + 1)) ∈ H.carrier :=
-    equilateralWalk.vertex_mem_toFiniteHull_carrier 0
-  have h1 : equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) ∈ H.carrier :=
-    equilateralWalk.vertex_mem_toFiniteHull_carrier 1
-  have h2 : equilateralWalk.vertex (2 : Fin (equilateralWalk.n + 1)) ∈ H.carrier :=
-    equilateralWalk.vertex_mem_toFiniteHull_carrier 2
+    qs                ∈ qA.toFiniteHull.carrier              := by
+  let H := qA.toFiniteHull
+  have h0 : qA.vertex (0 : Fin (qA.n + 1)) ∈ H.carrier :=
+    qA.vertex_mem_toFiniteHull_carrier 0
+  have h1 : qA.vertex (1 : Fin (qA.n + 1)) ∈ H.carrier :=
+    qA.vertex_mem_toFiniteHull_carrier 1
+  have h2 : qA.vertex (2 : Fin (qA.n + 1)) ∈ H.carrier :=
+    qA.vertex_mem_toFiniteHull_carrier 2
   have hmid :
       (1 / 2 : ℝ) •
-          equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) +
+          qA.vertex (1 : Fin (qA.n + 1)) +
         (1 / 2 : ℝ) •
-          equilateralWalk.vertex (2 : Fin (equilateralWalk.n + 1)) ∈ H.carrier :=
+          qA.vertex (2 : Fin (qA.n + 1)) ∈ H.carrier :=
     (convex_iff_add_mem.mp H.carrier_convex) h1 h2
       (by norm_num) (by norm_num) (by norm_num)
   have hcenter :
       (1 / 3 : ℝ) •
-          equilateralWalk.vertex (0 : Fin (equilateralWalk.n + 1)) +
+          qA.vertex (0 : Fin (qA.n + 1)) +
           (2 / 3 : ℝ) •
             ((1 / 2 : ℝ) •
-                equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) +
+                qA.vertex (1 : Fin (qA.n + 1)) +
               (1 / 2 : ℝ) •
-                equilateralWalk.vertex
-                  (2 : Fin (equilateralWalk.n + 1))) ∈ H.carrier :=
+                qA.vertex
+                  (2 : Fin (qA.n + 1))) ∈ H.carrier :=
     (convex_iff_add_mem.mp H.carrier_convex) h0 hmid
       (by norm_num) (by norm_num) (by norm_num)
   have heq :
-      equilateralCenter =
+      qs =
         (1 / 3 : ℝ) •
-            equilateralWalk.vertex (0 : Fin (equilateralWalk.n + 1)) +
+            qA.vertex (0 : Fin (qA.n + 1)) +
           (2 / 3 : ℝ) •
             ((1 / 2 : ℝ) •
-                equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) +
+                qA.vertex (1 : Fin (qA.n + 1)) +
               (1 / 2 : ℝ) •
-                equilateralWalk.vertex
-                  (2 : Fin (equilateralWalk.n + 1))) := by
+                qA.vertex
+                  (2 : Fin (qA.n              + 1))) := by
     rw [equilateralWalk_vertex_zero, equilateralWalk_vertex_one, equilateralWalk_vertex_two]
-    apply Complex.ext <;> norm_num [equilateralCenter, point] <;> ring
-  change equilateralCenter ∈ H.carrier
+    apply Complex.ext <;> norm_num [qs, point] <;> ring
+  change qs ∈ H.carrier
   rw [heq]
   exact hcenter
 
-theorem equilateral_center_gap (i : Fin (equilateralWalk.n + 1)) :
-    ⟪equilateralWalk.vertex i, equilateralWalk.rawOutNormal i⟫_ℝ -
-        ⟪equilateralCenter, equilateralWalk.rawOutNormal i⟫_ℝ =
+theorem equilateral_center_gap (i : Fin (qA.n + 1)) :
+    ⟪qA.vertex i, qA.rawOutNormal i⟫_ℝ -
+        ⟪qs, qA.rawOutNormal i⟫_ℝ =
       Real.sqrt 3 / 24 := by
   fin_cases i
   all_goals
-    norm_num [equilateralCenter, equilateralWalk, equilateralVertex,
+    norm_num [qs, qA, zW,
       inner_point_point]
-  all_goals nlinarith [sqrt_three_sq]
+  all_goals nlinarith [zi]
 
 def equilateralPositiveSupportBoundary : PositiveSupportBoundary where
-  walk := equilateralWalk
-  center := equilateralCenter
+  walk := qA
+  center := qs
   center_mem := equilateralCenter_mem
   edge_support := by
     intro i p hp
     rw [← equilateral_supportHull_eq_edgeLevel i]
-    exact inner_le_supportHull_of_mem_carrier _ _ _ hp
+    exact qo _ _ _ hp
   center_strict := by
     intro i
     have hgap := equilateral_center_gap i
-    nlinarith [sqrt_three_pos]
+    nlinarith [zb]
   normal_ne_zero := by
     intro i hzero
     have him := congrArg Complex.im hzero
@@ -2047,34 +2047,34 @@ def equilateralPositiveSupportBoundary : PositiveSupportBoundary where
     fin_cases i <;> fin_cases j
     all_goals simp at hij
     all_goals norm_num at hre him
-    all_goals nlinarith [sqrt_three_pos]
+    all_goals nlinarith [zb]
 
-theorem equilateralWalk_vertex_one_eq_unitVec :
-    equilateralWalk.vertex (1 : Fin (equilateralWalk.n + 1)) =
+theorem qx :
+    qA.vertex (1 : Fin (qA.n + 1)) =
       (1 / 2 : ℝ) • unitVec 0 := by
   rw [equilateralWalk_vertex_one]
   apply Complex.ext <;> norm_num [point]
 
 theorem equilateralWalk_vertex_two_eq_unitVec :
-    equilateralWalk.vertex (2 : Fin (equilateralWalk.n + 1)) =
+    qA.vertex (2 : Fin (qA.n + 1)) =
       (1 / 2 : ℝ) • unitVec (Real.pi / 3) := by
   rw [equilateralWalk_vertex_two]
   apply Complex.ext <;> norm_num [point, Real.cos_pi_div_three,
       Real.sin_pi_div_three] <;> ring
 
-theorem equilateral_rotate_vertex (θ : ℝ) :
-    (equilateralWalk.rotate θ).vertex = ![
+theorem qi (θ : ℝ) :
+    (qA.rotate θ).vertex = ![
       0,
       (1 / 2 : ℝ) • unitVec θ,
       (1 / 2 : ℝ) • unitVec (θ + Real.pi / 3)] := by
-  change (fun i : Fin 3 ↦ rot θ (equilateralWalk.vertex i)) = _
+  change (fun i : Fin 3 ↦ rot θ (qA.vertex i)) = _
   funext i
   fin_cases i
   · change rot θ (point 0 0) = 0
     rw [show point 0 0 = 0 by simp [point], map_zero]
   · change rot θ (point (1 / 2) 0) = (1 / 2 : ℝ) • unitVec θ
     have hv : point (1 / 2) 0 = (1 / 2 : ℝ) • unitVec 0 := by
-      exact equilateralWalk_vertex_one_eq_unitVec
+      exact qx
     rw [hv, map_smul, rot_apply_unitVec]
     simp
   · change rot θ (point (1 / 4) (Real.sqrt 3 / 4)) =
@@ -2088,17 +2088,17 @@ theorem equilateral_rotate_vertex (θ : ℝ) :
 def equilateralPositiveSupportBoundaryAt (θ : ℝ) : PositiveSupportBoundary :=
   equilateralPositiveSupportBoundary.rotate θ
 
-def placedEquilateralPositiveSupportBoundary (θ : ℝ) (t : Point) :
+def qN (θ : ℝ) (t : Point) :
     PositiveSupportBoundary :=
   (equilateralPositiveSupportBoundaryAt θ).translate t
 
-def equilateralThirdTurnIndex : Fin 3 → Fin 3 := ![1, 2, 0]
+def qj : Fin 3 → Fin 3 := ![1, 2, 0]
 
-def equilateralThirdTurnIndexInv : Fin 3 → Fin 3 := ![2, 0, 1]
+def qy : Fin 3 → Fin 3 := ![2, 0, 1]
 
 @[simp] theorem equilateralThirdTurnIndex_left_inv (i : Fin 3) :
-    equilateralThirdTurnIndex
-        (equilateralThirdTurnIndexInv i) = i := by
+    qj
+        (qy                           i) = i := by
   fin_cases i <;> rfl
 
 theorem unitVec_add_thirdTurn (θ : ℝ) :
@@ -2118,19 +2118,19 @@ theorem unitVec_add_thirdTurn (θ : ℝ) :
 
 @[simp] theorem equilateral_thirdTurn_translate_vertex
     (θ : ℝ) (i : Fin 3) :
-    (((equilateralWalk.rotate (θ + 2 * Real.pi / 3)).translate
+    (((qA.rotate (θ + 2 * Real.pi / 3)).translate
       ((1 / 2 : ℝ) • unitVec θ)).vertex i) =
-      (equilateralWalk.rotate θ).vertex
-        (equilateralThirdTurnIndex i) := by
+      (qA.rotate θ).vertex
+        (qj                        i) := by
   change
     (1 / 2 : ℝ) • unitVec θ +
-        (equilateralWalk.rotate (θ + 2 * Real.pi / 3)).vertex i =
-      (equilateralWalk.rotate θ).vertex
-        (equilateralThirdTurnIndex i)
-  rw [equilateral_rotate_vertex (θ + 2 * Real.pi / 3),
-    equilateral_rotate_vertex θ]
+        (qA.rotate (θ + 2 * Real.pi / 3)).vertex i =
+      (qA.rotate θ).vertex
+        (qj i)
+  rw [qi (θ + 2 * Real.pi / 3),
+    qi θ]
   fin_cases i
-  · simp [equilateralThirdTurnIndex]
+  · simp [qj]
   · change
       (1 / 2 : ℝ) • unitVec θ +
           (1 / 2 : ℝ) • unitVec (θ + 2 * Real.pi / 3) =
@@ -2152,48 +2152,48 @@ theorem unitVec_add_thirdTurn (θ : ℝ) :
     module
 
 theorem equilateral_thirdTurn_translate_vertices_eq (θ : ℝ) :
-    (((equilateralWalk.rotate (θ + 2 * Real.pi / 3)).translate
+    (((qA.rotate (θ + 2 * Real.pi / 3)).translate
       ((1 / 2 : ℝ) • unitVec θ)).toFiniteHull.vertices) =
-      (equilateralWalk.rotate θ).toFiniteHull.vertices := by
+      (qA.rotate              θ).toFiniteHull.vertices := by
   classical
   ext p
   simp only [BoundaryWalk.toFiniteHull, Finset.mem_image, Finset.mem_univ,
     true_and]
   constructor
   · rintro ⟨i, rfl⟩
-    exact ⟨equilateralThirdTurnIndex i,
+    exact ⟨qj i,
       (equilateral_thirdTurn_translate_vertex θ i).symm⟩
   · rintro ⟨i, rfl⟩
-    refine ⟨equilateralThirdTurnIndexInv i, ?_⟩
+    refine ⟨qy i, ?_⟩
     change
-      (((equilateralWalk.rotate (θ + 2 * Real.pi / 3)).translate
+      (((qA.rotate (θ + 2 * Real.pi / 3)).translate
           ((1 / 2 : ℝ) • unitVec θ)).vertex
-        (equilateralThirdTurnIndexInv i)) =
-        (equilateralWalk.rotate θ).vertex i
+        (qy i)) =
+        (qA.rotate θ).vertex i
     rw [equilateral_thirdTurn_translate_vertex,
       equilateralThirdTurnIndex_left_inv]
 
 theorem equilateral_thirdTurn_translate_carrier (θ : ℝ) :
-    (((equilateralWalk.rotate (θ + 2 * Real.pi / 3)).translate
+    (((qA.rotate (θ + 2 * Real.pi / 3)).translate
       ((1 / 2 : ℝ) • unitVec θ)).toFiniteHull.carrier) =
-      (equilateralWalk.rotate θ).toFiniteHull.carrier := by
+      (qA.rotate              θ).toFiniteHull.carrier := by
   unfold FiniteHull.carrier
   rw [equilateral_thirdTurn_translate_vertices_eq]
 
-def equilateralReflectionIndex : Fin 3 → Fin 3 := ![0, 2, 1]
+def qX : Fin 3 → Fin 3 := ![0, 2, 1]
 
 @[simp] theorem equilateralReflectionIndex_involutive (i : Fin 3) :
-    equilateralReflectionIndex (equilateralReflectionIndex i) = i := by
+    qX                         (qX                         i) = i := by
   fin_cases i <;> rfl
 
 @[simp] theorem equilateral_reflect_vertex (θ : ℝ) (i : Fin 3) :
-    reflectX ((equilateralWalk.rotate θ).vertex i) =
-      (equilateralWalk.rotate (-θ - Real.pi / 3)).vertex
-        (equilateralReflectionIndex i) := by
-  rw [equilateral_rotate_vertex θ,
-    equilateral_rotate_vertex (-θ - Real.pi / 3)]
+    reflectX ((qA.rotate θ).vertex i) =
+      (qA.rotate (-θ - Real.pi / 3)).vertex
+        (qX                         i) := by
+  rw [qi θ,
+    qi (-θ - Real.pi / 3)]
   fin_cases i
-  · simp [equilateralReflectionIndex]
+  · simp [qX]
   · change
       reflectX ((1 / 2 : ℝ) • unitVec θ) =
         (1 / 2 : ℝ) • unitVec ((-θ - Real.pi / 3) + Real.pi / 3)
@@ -2208,28 +2208,28 @@ def equilateralReflectionIndex : Fin 3 → Fin 3 := ![0, 2, 1]
     ring
 
 theorem equilateral_reflect_vertices_eq (θ : ℝ) :
-    ((equilateralWalk.rotate θ).reflectX.toFiniteHull.vertices) =
-      (equilateralWalk.rotate (-θ - Real.pi / 3)).toFiniteHull.vertices := by
+    ((qA.rotate θ).reflectX.toFiniteHull.vertices) =
+      (qA.rotate              (-θ - Real.pi / 3)).toFiniteHull.vertices := by
   classical
   ext p
   simp only [BoundaryWalk.toFiniteHull, Finset.mem_image, Finset.mem_univ,
     true_and]
   constructor
   · rintro ⟨i, rfl⟩
-    exact ⟨equilateralReflectionIndex i,
+    exact ⟨qX i,
       (equilateral_reflect_vertex θ i).symm⟩
   · rintro ⟨i, rfl⟩
-    refine ⟨equilateralReflectionIndex i, ?_⟩
+    refine ⟨qX i, ?_⟩
     change
-      reflectX ((equilateralWalk.rotate θ).vertex
-          (equilateralReflectionIndex i)) =
-        (equilateralWalk.rotate (-θ - Real.pi / 3)).vertex i
+      reflectX ((qA.rotate θ).vertex
+          (qX i)) =
+        (qA.rotate (-θ - Real.pi / 3)).vertex i
     rw [equilateral_reflect_vertex,
       equilateralReflectionIndex_involutive]
 
 theorem reflectX_image_equilateral_carrier (θ : ℝ) :
-    reflectX '' (equilateralWalk.rotate θ).toFiniteHull.carrier =
-      (equilateralWalk.rotate (-θ - Real.pi / 3)).toFiniteHull.carrier := by
+    reflectX '' (qA.rotate θ).toFiniteHull.carrier =
+      (qA.rotate              (-θ - Real.pi / 3)).toFiniteHull.carrier := by
   rw [← BoundaryWalk.reflectX_toFiniteHull_carrier]
   unfold FiniteHull.carrier
   rw [equilateral_reflect_vertices_eq]
@@ -2251,20 +2251,20 @@ noncomputable section
 open MeasureTheory
 open scoped InnerProductSpace RealInnerProductSpace
 
-def segmentHull : FiniteHull where
+def qD : FiniteHull where
   vertices := {0, unitVec 0}
   nonempty := by simp
 
-def segmentHullAt (θ : ℝ) : FiniteHull where
+def qJ (θ : ℝ) : FiniteHull where
   vertices := {0, unitVec θ}
   nonempty := by simp
 
 theorem segmentHullAt_add_pi_translate_vertices (θ : ℝ) :
-    ((segmentHullAt (θ + Real.pi)).translate (unitVec θ)).vertices =
-      (segmentHullAt θ).vertices := by
+    ((qJ (θ + Real.pi)).translate (unitVec θ)).vertices =
+      (qJ            θ).vertices := by
   classical
   ext p
-  simp only [FiniteHull.translate, segmentHullAt, Finset.mem_image,
+  simp only [FiniteHull.translate, qJ, Finset.mem_image,
     Finset.mem_insert, Finset.mem_singleton]
   rw [unitVec_add_pi]
   constructor
@@ -2278,23 +2278,23 @@ theorem segmentHullAt_add_pi_translate_vertices (θ : ℝ) :
     · exact ⟨0, by simp, by simp⟩
 
 theorem segmentHullAt_add_pi_translate_carrier (θ : ℝ) :
-    ((segmentHullAt (θ + Real.pi)).translate (unitVec θ)).carrier =
-      (segmentHullAt θ).carrier := by
+    ((qJ (θ + Real.pi)).translate (unitVec θ)).carrier =
+      (qJ            θ).carrier := by
   unfold FiniteHull.carrier
   rw [segmentHullAt_add_pi_translate_vertices]
 
 @[simp] theorem supportHull_segmentHull (u : Point) :
-    supportHull segmentHull u = max 0 u.re := by
+    qE          qD          u = max 0 u.re := by
   classical
-  simp [supportHull, segmentHull, Complex.inner]
+  simp [qE, qD, Complex.inner]
 
-def largeAngleFloor : ℝ :=
+def zD : ℝ :=
   (1 / 4 : ℝ) * Real.cos (Real.pi / 10)
 
 theorem mixedSupport_segment_equilateral
     (θ : ℝ) (hθ_lower : Real.pi / 15 ≤ θ)
     (hθ_upper : θ ≤ Real.pi / 6) :
-    mixedSupport segmentHull (equilateralWalk.rotate θ) =
+    qP qD (qA.rotate θ) =
       (1 / 4 : ℝ) * Real.cos (Real.pi / 6 - θ) := by
   have hπ : 0 < Real.pi := Real.pi_pos
   have hθ_nonneg : 0 ≤ θ := by linarith
@@ -2305,15 +2305,15 @@ theorem mixedSupport_segment_equilateral
     Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) (by linarith)
   have hcos_two : Real.cos (θ + 5 * Real.pi / 6) ≤ 0 :=
     Real.cos_nonpos_of_pi_div_two_le_of_le (by linarith) (by linarith)
-  simp only [mixedSupport, supportHull_segmentHull]
+  simp only [qP, supportHull_segmentHull]
   change
     (1 / 2 : ℝ) * ∑ x : Fin 3,
-        max 0 ((equilateralWalk.rotate θ).rawOutNormal x).re =
+        max 0 ((qA.rotate θ).rawOutNormal x).re =
       (1 / 4 : ℝ) * Real.cos (Real.pi / 6 - θ)
   rw [Fin.sum_univ_three]
   simp only [BoundaryWalk.rotate_rawOutNormal,
     equilateralWalk_rawOutNormal_by_val]
-  norm_num [equilateralWalk, rot_apply, point]
+  norm_num [qA, rot_apply, point]
   have hnormal_zero :
       Real.sin θ * (1 / 2 : ℝ) = (1 / 2 : ℝ) * Real.sin θ := by
     ring
@@ -2341,23 +2341,23 @@ theorem mixedSupport_segment_equilateral
 theorem mixedSupport_placed_segment_equilateral
     (θ : ℝ) (tS tE : Point) (hθ_lower : Real.pi / 15 ≤ θ)
     (hθ_upper : θ ≤ Real.pi / 6) :
-    mixedSupport (segmentHull.translate tS)
-        (placedEquilateralPositiveSupportBoundary θ tE).walk =
+    qP (qD.translate tS)
+        (qN θ tE).walk =
       (1 / 4 : ℝ) * Real.cos (Real.pi / 6 - θ) := by
   change
-    mixedSupport (segmentHull.translate tS)
-        ((equilateralWalk.rotate θ).translate tE) = _
+    qP (qD.translate tS)
+        ((qA.rotate θ).translate tE) = _
   rw [mixedSupport_translate_second, mixedSupport_translate_first,
     mixedSupport_segment_equilateral θ hθ_lower hθ_upper]
 
 theorem largeAngleFloor_le_mixedSupport_placed_segment_equilateral
     (θ : ℝ) (tS tE : Point) (hθ_lower : Real.pi / 15 ≤ θ)
     (hθ_upper : θ ≤ Real.pi / 6) :
-    largeAngleFloor ≤
-      mixedSupport (segmentHull.translate tS)
-        (placedEquilateralPositiveSupportBoundary θ tE).walk := by
+    zD ≤
+      qP (qD.translate tS)
+        (qN                                       θ tE).walk := by
   rw [mixedSupport_placed_segment_equilateral θ tS tE hθ_lower hθ_upper]
-  unfold largeAngleFloor
+  unfold zD
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   exact Real.cos_le_cos_of_nonneg_of_le_pi
     (by linarith [Real.pi_pos])
@@ -2368,20 +2368,20 @@ theorem largeAngleFloor_le_volumeReal_of_contains_segment_equilateral
     (θ : ℝ) (tS tE : Point) (hθ_lower : Real.pi / 15 ≤ θ)
     (hθ_upper : θ ≤ Real.pi / 6) {C : Set Point} (hC : Convex ℝ C)
     (hCfinite : volume C ≠ ⊤)
-    (hSegment : (segmentHull.translate tS).carrier ⊆ C)
+    (hSegment : (qD.translate tS).carrier ⊆ C)
     (hEquilateral :
-      (placedEquilateralPositiveSupportBoundary θ tE).walk.toFiniteHull.carrier ⊆ C) :
-    largeAngleFloor ≤ volume.real C := by
+      (qN θ tE).walk.toFiniteHull.carrier ⊆ C) :
+    zD              ≤ volume.real C := by
   calc
-    largeAngleFloor ≤
-        mixedSupport (segmentHull.translate tS)
-          (placedEquilateralPositiveSupportBoundary θ tE).walk :=
+    zD ≤
+        qP (qD.translate tS)
+          (qN θ tE).walk :=
       largeAngleFloor_le_mixedSupport_placed_segment_equilateral
         θ tS tE hθ_lower hθ_upper
     _ ≤ volume.real C :=
       PositiveSupportBoundary.mixedSupport_le_volumeReal_of_positiveSupportBoundary
-        (placedEquilateralPositiveSupportBoundary θ tE)
-        (segmentHull.translate tS) hC hCfinite hSegment hEquilateral
+        (qN θ tE)
+        (qD.translate tS) hC hCfinite hSegment hEquilateral
 
 end
 
@@ -2399,21 +2399,21 @@ noncomputable section
 
 open scoped InnerProductSpace RealInnerProductSpace
 
-def oneCapSpan (β : ℝ) : ℝ :=
+def qT (β : ℝ) : ℝ :=
   (1 + 2 * Real.cos β) / 3
 
-def oneCapVertex (β : ℝ) : Fin 4 → Point
+def zU (β : ℝ) : Fin 4 → Point
   | 0 => point 0 0
-  | 1 => point (oneCapSpan β) 0
+  | 1 => point (qT β) 0
   | 2 => point ((1 + Real.cos β) / 3) (Real.sin β / 3)
   | 3 => point (Real.cos β / 3) (Real.sin β / 3)
 
-abbrev oneCapWalk (β : ℝ) : BoundaryWalk where
+abbrev qB (β : ℝ) : BoundaryWalk where
   n := 3
-  vertex := oneCapVertex β
+  vertex := zU β
 
-def oneCapCenter (β : ℝ) : Point :=
-  point (oneCapSpan β / 2) (Real.sin β / 6)
+def zK (β : ℝ) : Point :=
+  point (qT β / 2) (Real.sin β / 6)
 
 @[simp] private theorem oneCap_inner_point_point (x y a b : ℝ) :
     ⟪point x y, point a b⟫_ℝ = x * a + y * b := by
@@ -2421,38 +2421,38 @@ def oneCapCenter (β : ℝ) : Point :=
   ring
 
 @[simp] theorem oneCapWalk_vertex_zero (β : ℝ) :
-    (oneCapWalk β).vertex 0 = point 0 0 := rfl
+    (qB β).vertex 0 = point 0 0 := rfl
 
 @[simp] theorem oneCapWalk_vertex_one (β : ℝ) :
-    (oneCapWalk β).vertex 1 = point (oneCapSpan β) 0 := rfl
+    (qB β).vertex 1 = point (qT β) 0 := rfl
 
 @[simp] theorem oneCapWalk_vertex_two (β : ℝ) :
-    (oneCapWalk β).vertex 2 =
+    (qB β).vertex 2 =
       point ((1 + Real.cos β) / 3) (Real.sin β / 3) := rfl
 
 @[simp] theorem oneCapWalk_vertex_three (β : ℝ) :
-    (oneCapWalk β).vertex 3 =
+    (qB β).vertex 3 =
       point (Real.cos β / 3) (Real.sin β / 3) := rfl
 
 @[simp] theorem oneCapWalk_edge_zero (β : ℝ) :
-    (oneCapWalk β).edge 0 = point (oneCapSpan β) 0 := by
-  change point (oneCapSpan β) 0 - point 0 0 = point (oneCapSpan β) 0
+    (qB         β).edge 0 = point (qT         β) 0 := by
+  change point (qT β) 0 - point 0 0 = point (qT β) 0
   apply Complex.ext <;>
     simp [point]
 
 @[simp] theorem oneCapWalk_edge_one (β : ℝ) :
-    (oneCapWalk β).edge 1 =
+    (qB β).edge 1 =
       point (-Real.cos β / 3) (Real.sin β / 3) := by
   change
     point ((1 + Real.cos β) / 3) (Real.sin β / 3) -
-        point (oneCapSpan β) 0 =
+        point (qT β) 0 =
       point (-Real.cos β / 3) (Real.sin β / 3)
   apply Complex.ext <;>
-    simp [oneCapSpan, point] <;>
+    simp [qT, point] <;>
     ring
 
 @[simp] theorem oneCapWalk_edge_two (β : ℝ) :
-    (oneCapWalk β).edge 2 = point (-1 / 3) 0 := by
+    (qB         β).edge 2 = point (-1 / 3) 0 := by
   change
     point (Real.cos β / 3) (Real.sin β / 3) -
         point ((1 + Real.cos β) / 3) (Real.sin β / 3) =
@@ -2462,11 +2462,11 @@ def oneCapCenter (β : ℝ) : Point :=
     ring
 
 @[simp] theorem oneCapWalk_edge_three (β : ℝ) :
-    (oneCapWalk β).edge 3 =
+    (qB β).edge 3 =
       point (-Real.cos β / 3) (-Real.sin β / 3) := by
   rw [BoundaryWalk.edge]
   change
-    oneCapVertex β ((3 : Fin 4) + 1) - oneCapVertex β 3 =
+    zU β ((3 : Fin 4) + 1) - zU β 3 =
       point (-Real.cos β / 3) (-Real.sin β / 3)
   rw [show (3 : Fin 4) + 1 = 0 by decide]
   change
@@ -2477,31 +2477,31 @@ def oneCapCenter (β : ℝ) : Point :=
     ring
 
 @[simp] theorem oneCapWalk_rawOutNormal_zero (β : ℝ) :
-    (oneCapWalk β).rawOutNormal 0 = point 0 (-oneCapSpan β) := by
+    (qB         β).rawOutNormal 0 = point 0 (-qT         β) := by
   rw [BoundaryWalk.rawOutNormal, oneCapWalk_edge_zero]
-  apply Complex.ext <;> simp [quarterTurnCW, point]
+  apply Complex.ext <;> simp [qQ, point]
 
 @[simp] theorem oneCapWalk_rawOutNormal_one (β : ℝ) :
-    (oneCapWalk β).rawOutNormal 1 =
+    (qB β).rawOutNormal 1 =
       point (Real.sin β / 3) (Real.cos β / 3) := by
   rw [BoundaryWalk.rawOutNormal, oneCapWalk_edge_one]
-  apply Complex.ext <;> simp [quarterTurnCW, point] <;> ring
+  apply Complex.ext <;> simp [qQ, point] <;> ring
 
 @[simp] theorem oneCapWalk_rawOutNormal_two (β : ℝ) :
-    (oneCapWalk β).rawOutNormal 2 = point 0 (1 / 3) := by
+    (qB         β).rawOutNormal 2 = point 0 (1 / 3) := by
   rw [BoundaryWalk.rawOutNormal, oneCapWalk_edge_two]
-  apply Complex.ext <;> norm_num [quarterTurnCW, point]
+  apply Complex.ext <;> norm_num [qQ, point]
 
 @[simp] theorem oneCapWalk_rawOutNormal_three (β : ℝ) :
-    (oneCapWalk β).rawOutNormal 3 =
+    (qB β).rawOutNormal 3 =
       point (-Real.sin β / 3) (Real.cos β / 3) := by
   rw [BoundaryWalk.rawOutNormal, oneCapWalk_edge_three]
-  apply Complex.ext <;> simp [quarterTurnCW, point] <;> ring
+  apply Complex.ext <;> simp [qQ, point] <;> ring
 
 @[simp] theorem oneCapWalk_rawOutNormal_by_val (β : ℝ)
-    (i : Fin ((oneCapWalk β).n + 1)) :
-    (oneCapWalk β).rawOutNormal i =
-      if i.val = 0 then point 0 (-oneCapSpan β)
+    (i : Fin ((qB β).n + 1)) :
+    (qB β).rawOutNormal i =
+      if i.val = 0 then point 0 (-qT β)
       else if i.val = 1 then
         point (Real.sin β / 3) (Real.cos β / 3)
       else if i.val = 2 then point 0 (1 / 3)
@@ -2510,335 +2510,335 @@ def oneCapCenter (β : ℝ) : Point :=
   · have hi : i = 0 := Fin.ext h0
     subst i
     rw [oneCapWalk_rawOutNormal_zero]
-    norm_num [oneCapWalk]
+    norm_num [qB]
   by_cases h1 : i.val = 1
   · have hi : i = 1 := Fin.ext h1
     subst i
     rw [oneCapWalk_rawOutNormal_one]
-    norm_num [oneCapWalk, h0]
+    norm_num [qB, h0]
   by_cases h2 : i.val = 2
   · have hi : i = 2 := Fin.ext h2
     subst i
     rw [oneCapWalk_rawOutNormal_two]
-    norm_num [oneCapWalk, h0, h1]
+    norm_num [qB, h0, h1]
   · have hlt := i.isLt
     change i.val < 4 at hlt
     have h3 : i.val = 3 := by omega
     have hi : i = 3 := Fin.ext h3
     subst i
     rw [oneCapWalk_rawOutNormal_three]
-    norm_num [oneCapWalk, h0, h1, h2]
+    norm_num [qB, h0, h1, h2]
 
 @[simp] theorem oneCapWalk_rotate_rawOutNormal_zero (β φ : ℝ) :
-    ((oneCapWalk β).rotate φ).rawOutNormal 0 =
-      oneCapSpan β • unitVec (φ - Real.pi / 2) := by
+    ((qB β).rotate φ).rawOutNormal 0 =
+      qT         β • unitVec (φ - Real.pi / 2) := by
   rw [BoundaryWalk.rotate_rawOutNormal,
     oneCapWalk_rawOutNormal_by_val]
-  norm_num [oneCapWalk, BoundaryWalk.rotate]
+  norm_num [qB, BoundaryWalk.rotate]
   apply Complex.ext <;>
     simp [rot_apply, Real.cos_sub, Real.sin_sub] <;>
     ring
 
 @[simp] theorem oneCapWalk_rotate_rawOutNormal_one (β φ : ℝ) :
-    ((oneCapWalk β).rotate φ).rawOutNormal 1 =
+    ((qB β).rotate φ).rawOutNormal 1 =
       (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 - β) := by
   rw [BoundaryWalk.rotate_rawOutNormal,
     oneCapWalk_rawOutNormal_by_val]
-  norm_num [oneCapWalk, BoundaryWalk.rotate]
+  norm_num [qB, BoundaryWalk.rotate]
   apply Complex.ext <;>
     simp [rot_apply, Real.cos_sub, Real.sin_sub, Real.cos_add,
       Real.sin_add] <;>
     ring
 
 @[simp] theorem oneCapWalk_rotate_rawOutNormal_two (β φ : ℝ) :
-    ((oneCapWalk β).rotate φ).rawOutNormal 2 =
+    ((qB β).rotate φ).rawOutNormal 2 =
       (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2) := by
   rw [BoundaryWalk.rotate_rawOutNormal,
     oneCapWalk_rawOutNormal_by_val]
-  norm_num [oneCapWalk, BoundaryWalk.rotate]
+  norm_num [qB, BoundaryWalk.rotate]
   apply Complex.ext <;>
     simp [rot_apply, Real.cos_add, Real.sin_add] <;>
     ring
 
 @[simp] theorem oneCapWalk_rotate_rawOutNormal_three (β φ : ℝ) :
-    ((oneCapWalk β).rotate φ).rawOutNormal 3 =
+    ((qB β).rotate φ).rawOutNormal 3 =
       (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 + β) := by
   rw [BoundaryWalk.rotate_rawOutNormal,
     oneCapWalk_rawOutNormal_by_val]
-  norm_num [oneCapWalk, BoundaryWalk.rotate]
+  norm_num [qB, BoundaryWalk.rotate]
   apply Complex.ext <;>
     simp [rot_apply, Real.cos_add, Real.sin_add] <;>
     ring
 
-theorem oneCap_sin_pos {β : ℝ} (hβ0 : 0 < β)
+theorem zT {β : ℝ} (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) : 0 < Real.sin β := by
   exact Real.sin_pos_of_pos_of_lt_pi hβ0 (by nlinarith [Real.pi_pos])
 
-theorem oneCap_cos_pos {β : ℝ} (hβ0 : 0 < β)
+theorem zH {β : ℝ} (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) : 0 < Real.cos β := by
   exact Real.cos_pos_of_mem_Ioo ⟨by nlinarith [Real.pi_pos], hβ⟩
 
-theorem oneCapSpan_pos {β : ℝ} (hβ0 : 0 < β)
-    (hβ : β < Real.pi / 2) : 0 < oneCapSpan β := by
-  have hc := oneCap_cos_pos hβ0 hβ
-  unfold oneCapSpan
+theorem zN {β : ℝ} (hβ0 : 0 < β)
+    (hβ : β < Real.pi / 2) : 0 < qT         β := by
+  have hc := zH hβ0 hβ
+  unfold qT
   nlinarith
 
 theorem oneCap_supportHull_eq_edgeLevel {β : ℝ} (hβ0 : 0 < β)
-    (hβ : β < Real.pi / 2) (i : Fin ((oneCapWalk β).n + 1)) :
-    supportHull (oneCapWalk β).toFiniteHull
-        ((oneCapWalk β).rawOutNormal i) =
-      ⟪(oneCapWalk β).vertex i,
-        (oneCapWalk β).rawOutNormal i⟫_ℝ := by
-  have hsin := oneCap_sin_pos hβ0 hβ
-  have hcos := oneCap_cos_pos hβ0 hβ
-  have hspan := oneCapSpan_pos hβ0 hβ
+    (hβ : β < Real.pi / 2) (i : Fin ((qB β).n + 1)) :
+    qE (qB β).toFiniteHull
+        ((qB β).rawOutNormal i) =
+      ⟪(qB β).vertex i,
+        (qB         β).rawOutNormal i⟫_ℝ := by
+  have hsin := zT hβ0 hβ
+  have hcos := zH hβ0 hβ
+  have hspan := zN hβ0 hβ
   apply le_antisymm
   · obtain ⟨p, hp, hsupport⟩ :=
-      supportHull_attained (oneCapWalk β).toFiniteHull
-        ((oneCapWalk β).rawOutNormal i)
+      qg (qB β).toFiniteHull
+        ((qB β).rawOutNormal i)
     rw [hsupport]
     rcases Finset.mem_image.mp hp with ⟨j, -, rfl⟩
     fin_cases i <;> fin_cases j
     all_goals
-      norm_num [oneCapWalk, oneCapVertex, oneCapSpan,
+      norm_num [qB, zU, qT,
         oneCap_inner_point_point]
     all_goals nlinarith
-  · apply inner_le_supportHull_of_mem_vertices
+  · apply qb
     classical
     exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩
 
 theorem oneCapCenter_mem (β : ℝ) :
-    oneCapCenter β ∈ (oneCapWalk β).toFiniteHull.carrier := by
-  let H := (oneCapWalk β).toFiniteHull
+    zK           β ∈ (qB         β).toFiniteHull.carrier := by
+  let H := (qB β).toFiniteHull
   have h0 :
-      (oneCapWalk β).vertex 0 ∈ H.carrier :=
-    (oneCapWalk β).vertex_mem_toFiniteHull_carrier 0
+      (qB β).vertex 0 ∈ H.carrier :=
+    (qB β).vertex_mem_toFiniteHull_carrier 0
   have h1 :
-      (oneCapWalk β).vertex 1 ∈ H.carrier :=
-    (oneCapWalk β).vertex_mem_toFiniteHull_carrier 1
+      (qB β).vertex 1 ∈ H.carrier :=
+    (qB β).vertex_mem_toFiniteHull_carrier 1
   have h2 :
-      (oneCapWalk β).vertex 2 ∈ H.carrier :=
-    (oneCapWalk β).vertex_mem_toFiniteHull_carrier 2
+      (qB β).vertex 2 ∈ H.carrier :=
+    (qB β).vertex_mem_toFiniteHull_carrier 2
   have h3 :
-      (oneCapWalk β).vertex 3 ∈ H.carrier :=
-    (oneCapWalk β).vertex_mem_toFiniteHull_carrier 3
+      (qB β).vertex 3 ∈ H.carrier :=
+    (qB β).vertex_mem_toFiniteHull_carrier 3
   have hbottom :
-      (1 / 2 : ℝ) • (oneCapWalk β).vertex 0 +
-          (1 / 2 : ℝ) • (oneCapWalk β).vertex 1 ∈ H.carrier :=
+      (1 / 2 : ℝ) • (qB β).vertex 0 +
+          (1 / 2 : ℝ) • (qB β).vertex 1 ∈ H.carrier :=
     (convex_iff_add_mem.mp H.carrier_convex) h0 h1
       (by norm_num) (by norm_num) (by norm_num)
   have htop :
-      (1 / 2 : ℝ) • (oneCapWalk β).vertex 3 +
-          (1 / 2 : ℝ) • (oneCapWalk β).vertex 2 ∈ H.carrier :=
+      (1 / 2 : ℝ) • (qB β).vertex 3 +
+          (1 / 2 : ℝ) • (qB β).vertex 2 ∈ H.carrier :=
     (convex_iff_add_mem.mp H.carrier_convex) h3 h2
       (by norm_num) (by norm_num) (by norm_num)
   have hcenter :
       (1 / 2 : ℝ) •
-            ((1 / 2 : ℝ) • (oneCapWalk β).vertex 0 +
-              (1 / 2 : ℝ) • (oneCapWalk β).vertex 1) +
+            ((1 / 2 : ℝ) • (qB β).vertex 0 +
+              (1 / 2 : ℝ) • (qB β).vertex 1) +
           (1 / 2 : ℝ) •
-            ((1 / 2 : ℝ) • (oneCapWalk β).vertex 3 +
-              (1 / 2 : ℝ) • (oneCapWalk β).vertex 2) ∈ H.carrier :=
+            ((1 / 2 : ℝ) • (qB β).vertex 3 +
+              (1 / 2 : ℝ) • (qB β).vertex 2) ∈ H.carrier :=
     (convex_iff_add_mem.mp H.carrier_convex) hbottom htop
       (by norm_num) (by norm_num) (by norm_num)
   have heq :
-      oneCapCenter β =
+      zK β =
         (1 / 2 : ℝ) •
-            ((1 / 2 : ℝ) • (oneCapWalk β).vertex 0 +
-              (1 / 2 : ℝ) • (oneCapWalk β).vertex 1) +
+            ((1 / 2 : ℝ) • (qB β).vertex 0 +
+              (1 / 2 : ℝ) • (qB β).vertex 1) +
           (1 / 2 : ℝ) •
-            ((1 / 2 : ℝ) • (oneCapWalk β).vertex 3 +
-              (1 / 2 : ℝ) • (oneCapWalk β).vertex 2) := by
+            ((1 / 2 : ℝ) • (qB β).vertex 3 +
+              (1 / 2 : ℝ) • (qB         β).vertex 2) := by
     rw [oneCapWalk_vertex_zero, oneCapWalk_vertex_one, oneCapWalk_vertex_three,
       oneCapWalk_vertex_two]
-    apply Complex.ext <;> norm_num [oneCapCenter, oneCapSpan, point] <;> ring
-  change oneCapCenter β ∈ H.carrier
+    apply Complex.ext <;> norm_num [zK, qT, point] <;> ring
+  change zK β ∈ H.carrier
   rw [heq]
   exact hcenter
 
 theorem oneCap_center_strict {β : ℝ} (hβ0 : 0 < β)
-    (hβ : β < Real.pi / 2) (i : Fin ((oneCapWalk β).n + 1)) :
-    ⟪oneCapCenter β, (oneCapWalk β).rawOutNormal i⟫_ℝ <
-      ⟪(oneCapWalk β).vertex i,
-        (oneCapWalk β).rawOutNormal i⟫_ℝ := by
-  have hsin := oneCap_sin_pos hβ0 hβ
-  have hcos := oneCap_cos_pos hβ0 hβ
-  have hspan := oneCapSpan_pos hβ0 hβ
+    (hβ : β < Real.pi / 2) (i : Fin ((qB β).n + 1)) :
+    ⟪zK β, (qB β).rawOutNormal i⟫_ℝ <
+      ⟪(qB β).vertex i,
+        (qB         β).rawOutNormal i⟫_ℝ := by
+  have hsin := zT hβ0 hβ
+  have hcos := zH hβ0 hβ
+  have hspan := zN hβ0 hβ
   fin_cases i
   all_goals
-    norm_num [oneCapCenter, oneCapWalk, oneCapVertex, oneCapSpan,
+    norm_num [zK, qB, zU, qT,
       oneCap_inner_point_point]
   all_goals nlinarith
 
-def oneCapPositiveSupportBoundary (β : ℝ) (hβ0 : 0 < β)
+def ql (β : ℝ) (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) : PositiveSupportBoundary where
-  walk := oneCapWalk β
-  center := oneCapCenter β
+  walk := qB β
+  center := zK β
   center_mem := oneCapCenter_mem β
   edge_support := by
     intro i p hp
     rw [← oneCap_supportHull_eq_edgeLevel hβ0 hβ i]
-    exact inner_le_supportHull_of_mem_carrier _ _ _ hp
+    exact qo _ _ _ hp
   center_strict := oneCap_center_strict hβ0 hβ
   normal_ne_zero := by
     intro i hzero
     have hre := congrArg Complex.re hzero
     have him := congrArg Complex.im hzero
-    have hsin := oneCap_sin_pos hβ0 hβ
-    have hspan := oneCapSpan_pos hβ0 hβ
+    have hsin := zT hβ0 hβ
+    have hspan := zN hβ0 hβ
     fin_cases i
-    all_goals norm_num [oneCapWalk] at hre him
+    all_goals norm_num [qB] at hre him
     all_goals nlinarith
   distinct_positive_rays := by
     intro i j hij r s hr hs heq
     have hre := congrArg Complex.re heq
     have him := congrArg Complex.im heq
-    have hsin := oneCap_sin_pos hβ0 hβ
-    have hspan := oneCapSpan_pos hβ0 hβ
+    have hsin := zT hβ0 hβ
+    have hspan := zN hβ0 hβ
     have hr0 : r ≠ 0 := ne_of_gt hr
     have hs0 : s ≠ 0 := ne_of_gt hs
     have hsin0 : Real.sin β ≠ 0 := ne_of_gt hsin
     fin_cases i <;> fin_cases j
     all_goals simp at hij
-    all_goals norm_num [oneCapWalk, hr0, hs0, hsin0] at hre
-    all_goals norm_num [oneCapWalk, hr0, hs0, hsin0] at him
+    all_goals norm_num [qB, hr0, hs0, hsin0] at hre
+    all_goals norm_num [qB, hr0, hs0, hsin0] at him
     all_goals nlinarith
 
-def oneCapPathVertex (β : ℝ) : Fin 4 → Point
+def qp (β : ℝ) : Fin 4 → Point
   | 0 => point 0 0
   | 1 => point (Real.cos β / 3) (Real.sin β / 3)
   | 2 => point ((1 + Real.cos β) / 3) (Real.sin β / 3)
-  | 3 => point (oneCapSpan β) 0
+  | 3 => point (qT β) 0
 
-def oneCapPathBoundaryIndex : Fin 4 → Fin 4 :=
+def qq : Fin 4 → Fin 4 :=
   ![0, 3, 2, 1]
 
 @[simp] theorem oneCapPathBoundaryIndex_involutive (i : Fin 4) :
-    oneCapPathBoundaryIndex (oneCapPathBoundaryIndex i) = i := by
+    qq                      (qq                      i) = i := by
   fin_cases i <;> rfl
 
-theorem oneCapPathVertex_eq_boundaryVertex (β : ℝ) (i : Fin 4) :
-    oneCapPathVertex β i =
-      (oneCapWalk β).vertex (oneCapPathBoundaryIndex i) := by
+theorem zC (β : ℝ) (i : Fin 4) :
+    qp β i =
+      (qB         β).vertex (qq                      i) := by
   fin_cases i <;> rfl
 
-def oneCapPathHull (β : ℝ) : FiniteHull := by
+def zV             (β : ℝ) : FiniteHull := by
   classical
   exact
-    { vertices := Finset.univ.image (oneCapPathVertex β)
+    { vertices := Finset.univ.image (qp β)
       nonempty := Finset.image_nonempty.mpr Finset.univ_nonempty }
 
 theorem oneCapPathHull_vertices_eq (β : ℝ) :
-    (oneCapPathHull β).vertices = (oneCapWalk β).toFiniteHull.vertices := by
+    (zV             β).vertices = (qB         β).toFiniteHull.vertices := by
   classical
   ext p
-  simp only [oneCapPathHull, BoundaryWalk.toFiniteHull, Finset.mem_image,
+  simp only [zV, BoundaryWalk.toFiniteHull, Finset.mem_image,
     Finset.mem_univ, true_and]
   constructor
   · rintro ⟨i, rfl⟩
     exact
-      ⟨oneCapPathBoundaryIndex i,
-        (oneCapPathVertex_eq_boundaryVertex β i).symm⟩
+      ⟨qq i,
+        (zC β i).symm⟩
   · rintro ⟨i, rfl⟩
-    refine ⟨oneCapPathBoundaryIndex i, ?_⟩
-    rw [oneCapPathVertex_eq_boundaryVertex,
+    refine ⟨qq i, ?_⟩
+    rw [zC,
       oneCapPathBoundaryIndex_involutive]
 
 theorem oneCapPathHull_carrier_eq (β : ℝ) :
-    (oneCapPathHull β).carrier = (oneCapWalk β).toFiniteHull.carrier := by
+    (zV             β).carrier = (qB         β).toFiniteHull.carrier := by
   unfold FiniteHull.carrier
   rw [oneCapPathHull_vertices_eq]
 
-def oneCapPathStep (β : ℝ) (i : Fin 3) : Point :=
-  oneCapPathVertex β i.succ - oneCapPathVertex β i.castSucc
+def qr (β : ℝ) (i : Fin 3) : Point :=
+  qp β i.succ - qp β i.castSucc
 
 @[simp] theorem oneCapPathStep_zero (β : ℝ) :
-    oneCapPathStep β 0 = (1 / 3 : ℝ) • unitVec β := by
+    qr             β 0 = (1 / 3 : ℝ) • unitVec β := by
   apply Complex.ext <;>
-    simp [oneCapPathStep, oneCapPathVertex] <;>
+    simp [qr, qp] <;>
     ring
 
 @[simp] theorem oneCapPathStep_one (β : ℝ) :
-    oneCapPathStep β 1 = (1 / 3 : ℝ) • unitVec 0 := by
+    qr             β 1 = (1 / 3 : ℝ) • unitVec 0 := by
   apply Complex.ext <;>
-    simp [oneCapPathStep, oneCapPathVertex] <;>
+    simp [qr, qp] <;>
     ring
 
 @[simp] theorem oneCapPathStep_two (β : ℝ) :
-    oneCapPathStep β 2 = (1 / 3 : ℝ) • unitVec (-β) := by
+    qr             β 2 = (1 / 3 : ℝ) • unitVec (-β) := by
   apply Complex.ext <;>
-    simp [oneCapPathStep, oneCapPathVertex, oneCapSpan,
+    simp [qr, qp, qT,
       Real.cos_neg, Real.sin_neg] <;>
     ring
 
 theorem norm_oneCapPathStep (β : ℝ) (i : Fin 3) :
-    ‖oneCapPathStep β i‖ = 1 / 3 := by
+    ‖qr             β i‖ = 1 / 3 := by
   fin_cases i
   all_goals simp
 
 theorem oneCapPath_length (β : ℝ) :
-    ∑ i : Fin 3, ‖oneCapPathStep β i‖ = 1 := by
+    ∑ i : Fin 3, ‖qr             β i‖ = 1 := by
   simp [norm_oneCapPathStep]
 
-def oneCapReflectionIndex : Fin 4 → Fin 4 :=
+def qf : Fin 4 → Fin 4 :=
   ![1, 0, 3, 2]
 
 @[simp] theorem oneCapReflectionIndex_involutive (i : Fin 4) :
-    oneCapReflectionIndex (oneCapReflectionIndex i) = i := by
+    qf                    (qf                    i) = i := by
   fin_cases i <;> rfl
 
-theorem oneCap_reflect_vertex (β : ℝ) (i : Fin 4) :
-    reflectX ((oneCapWalk β).vertex i) =
-      (oneCapWalk β).vertex 1 -
-        (oneCapWalk β).vertex (oneCapReflectionIndex i) := by
+theorem zX (β : ℝ) (i : Fin 4) :
+    reflectX ((qB β).vertex i) =
+      (qB β).vertex 1 -
+        (qB         β).vertex (qf                    i) := by
   fin_cases i
-  · change reflectX ((oneCapWalk β).vertex 0) =
-      (oneCapWalk β).vertex 1 - (oneCapWalk β).vertex 1
+  · change reflectX ((qB β).vertex 0) =
+      (qB β).vertex 1 - (qB β).vertex 1
     rw [oneCapWalk_vertex_zero, oneCapWalk_vertex_one]
-    apply Complex.ext <;> norm_num [oneCapSpan, reflectX_apply, point] <;> ring
-  · change reflectX ((oneCapWalk β).vertex 1) =
-      (oneCapWalk β).vertex 1 - (oneCapWalk β).vertex 0
+    apply Complex.ext <;> norm_num [qT, reflectX_apply, point] <;> ring
+  · change reflectX ((qB β).vertex 1) =
+      (qB β).vertex 1 - (qB β).vertex 0
     rw [oneCapWalk_vertex_zero, oneCapWalk_vertex_one]
-    apply Complex.ext <;> norm_num [oneCapSpan, reflectX_apply, point] <;> ring
-  · change reflectX ((oneCapWalk β).vertex 2) =
-      (oneCapWalk β).vertex 1 - (oneCapWalk β).vertex 3
+    apply Complex.ext <;> norm_num [qT, reflectX_apply, point] <;> ring
+  · change reflectX ((qB β).vertex 2) =
+      (qB β).vertex 1 - (qB β).vertex 3
     rw [oneCapWalk_vertex_one, oneCapWalk_vertex_two, oneCapWalk_vertex_three]
-    apply Complex.ext <;> norm_num [oneCapSpan, reflectX_apply, point] <;> ring
-  · change reflectX ((oneCapWalk β).vertex 3) =
-      (oneCapWalk β).vertex 1 - (oneCapWalk β).vertex 2
+    apply Complex.ext <;> norm_num [qT, reflectX_apply, point] <;> ring
+  · change reflectX ((qB β).vertex 3) =
+      (qB β).vertex 1 - (qB β).vertex 2
     rw [oneCapWalk_vertex_one, oneCapWalk_vertex_two, oneCapWalk_vertex_three]
-    apply Complex.ext <;> norm_num [oneCapSpan, reflectX_apply, point] <;> ring
+    apply Complex.ext <;> norm_num [qT, reflectX_apply, point] <;> ring
 
 theorem oneCap_reflect_vertices_eq_direct (β : ℝ) :
-    ((oneCapWalk β).reflectX.toFiniteHull.vertices) =
-      (((oneCapWalk β).rotate Real.pi).translate
-        ((oneCapWalk β).vertex 1)).toFiniteHull.vertices := by
+    ((qB β).reflectX.toFiniteHull.vertices) =
+      (((qB β).rotate Real.pi).translate
+        ((qB         β).vertex 1)).toFiniteHull.vertices := by
   classical
   ext p
   simp only [BoundaryWalk.toFiniteHull, Finset.mem_image, Finset.mem_univ,
     true_and]
   constructor
   · rintro ⟨i, rfl⟩
-    refine ⟨oneCapReflectionIndex i, ?_⟩
+    refine ⟨qf i, ?_⟩
     change
-      (oneCapWalk β).vertex 1 +
-          rot Real.pi ((oneCapWalk β).vertex (oneCapReflectionIndex i)) =
-        reflectX ((oneCapWalk β).vertex i)
+      (qB β).vertex 1 +
+          rot Real.pi ((qB β).vertex (qf i)) =
+        reflectX ((qB β).vertex i)
     rw [rot_pi]
-    simpa only [sub_eq_add_neg] using (oneCap_reflect_vertex β i).symm
+    simpa only [sub_eq_add_neg] using (zX β i).symm
   · rintro ⟨i, rfl⟩
-    refine ⟨oneCapReflectionIndex i, ?_⟩
+    refine ⟨qf i, ?_⟩
     change
-      reflectX ((oneCapWalk β).vertex (oneCapReflectionIndex i)) =
-        (oneCapWalk β).vertex 1 + rot Real.pi ((oneCapWalk β).vertex i)
-    rw [oneCap_reflect_vertex, oneCapReflectionIndex_involutive, rot_pi]
+      reflectX ((qB β).vertex (qf i)) =
+        (qB β).vertex 1 + rot Real.pi ((qB β).vertex i)
+    rw [zX, oneCapReflectionIndex_involutive, rot_pi]
     rfl
 
 theorem reflectX_image_oneCap_carrier_eq_direct (β : ℝ) :
-    reflectX '' (oneCapWalk β).toFiniteHull.carrier =
-      (((oneCapWalk β).rotate Real.pi).translate
-        ((oneCapWalk β).vertex 1)).toFiniteHull.carrier := by
+    reflectX '' (qB β).toFiniteHull.carrier =
+      (((qB β).rotate Real.pi).translate
+        ((qB         β).vertex 1)).toFiniteHull.carrier := by
   rw [← BoundaryWalk.reflectX_toFiniteHull_carrier]
   unfold FiniteHull.carrier
   rw [oneCap_reflect_vertices_eq_direct]
@@ -2862,11 +2862,11 @@ open scoped InnerProductSpace RealInnerProductSpace
 
 @[simp] private theorem equilateral_rotate_vertex_by_val
     (θ : ℝ) (i : Fin 3) :
-    (equilateralWalk.rotate θ).vertex i =
+    (qA.rotate θ).vertex i =
       if i.val = 0 then 0
       else if i.val = 1 then (1 / 2 : ℝ) • unitVec θ
       else (1 / 2 : ℝ) • unitVec (θ + Real.pi / 3) := by
-  rw [equilateral_rotate_vertex]
+  rw [qi]
   fin_cases i <;> rfl
 
 @[simp] private theorem inner_real_smul_unitVec
@@ -2875,12 +2875,12 @@ open scoped InnerProductSpace RealInnerProductSpace
   simp [Complex.inner, Real.cos_sub]
   ring
 
-theorem supportHull_rotatedEquilateral_unitVec_eq_half_M (θ γ : ℝ) :
-    supportHull (equilateralWalk.rotate θ).toFiniteHull (unitVec γ) =
+theorem qY (θ γ : ℝ) :
+    qE (qA.rotate θ).toFiniteHull (unitVec γ) =
       (1 / 2 : ℝ) * Payoff.M θ γ := by
   apply le_antisymm
   · obtain ⟨p, hp, hsupport⟩ :=
-      supportHull_attained (equilateralWalk.rotate θ).toFiniteHull (unitVec γ)
+      qg (qA.rotate θ).toFiniteHull (unitVec γ)
     rw [hsupport]
     rcases Finset.mem_image.mp hp with ⟨i, -, rfl⟩
     rw [equilateral_rotate_vertex_by_val]
@@ -2901,34 +2901,34 @@ theorem supportHull_rotatedEquilateral_unitVec_eq_half_M (θ γ : ℝ) :
       exact
         mul_le_mul_of_nonneg_left (Payoff.M_ge_rightVertex θ γ) (by norm_num)
   · classical
-    let H := (equilateralWalk.rotate θ).toFiniteHull
+    let H := (qA.rotate θ).toFiniteHull
     have hvertex (i : Fin 3) :
-        ⟪(equilateralWalk.rotate θ).vertex i, unitVec γ⟫_ℝ ≤
-          supportHull H (unitVec γ) := by
-      apply inner_le_supportHull_of_mem_vertices
+        ⟪(qA.rotate θ).vertex i, unitVec γ⟫_ℝ ≤
+          qE          H (unitVec γ) := by
+      apply qb
       exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩
-    have h0 : 0 ≤ supportHull H (unitVec γ) := by
+    have h0 : 0 ≤ qE          H (unitVec γ) := by
       have h := hvertex 0
       rw [equilateral_rotate_vertex_by_val] at h
       simpa using h
     have h1 :
         (1 / 2 : ℝ) * Real.cos (θ - γ) ≤
-          supportHull H (unitVec γ) := by
+          qE          H (unitVec γ) := by
       have h := hvertex 1
       rw [equilateral_rotate_vertex_by_val] at h
       change
         ⟪(1 / 2 : ℝ) • unitVec θ, unitVec γ⟫_ℝ ≤
-          supportHull H (unitVec γ) at h
+          qE H (unitVec γ) at h
       rw [inner_real_smul_unitVec] at h
       exact h
     have h2 :
         (1 / 2 : ℝ) * Real.cos (θ + Real.pi / 3 - γ) ≤
-          supportHull H (unitVec γ) := by
+          qE          H (unitVec γ) := by
       have h := hvertex 2
       rw [equilateral_rotate_vertex_by_val] at h
       change
         ⟪(1 / 2 : ℝ) • unitVec (θ + Real.pi / 3), unitVec γ⟫_ℝ ≤
-          supportHull H (unitVec γ) at h
+          qE H (unitVec γ) at h
       rw [inner_real_smul_unitVec] at h
       exact h
     rw [Payoff.M, mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2)]
@@ -2936,73 +2936,73 @@ theorem supportHull_rotatedEquilateral_unitVec_eq_half_M (θ γ : ℝ) :
     rw [mul_zero]
     exact max_le h0 (max_le h1 h2)
 
-theorem supportHull_rotatedEquilateral_nonneg_smul_eq
+theorem qa
     (θ γ a : ℝ) (ha : 0 ≤ a) :
-    supportHull (equilateralWalk.rotate θ).toFiniteHull (a • unitVec γ) =
+    qE (qA.rotate θ).toFiniteHull (a • unitVec γ) =
       (a / 2) * Payoff.M θ γ := by
-  rw [supportHull_nonneg_smul _ _ _ ha,
-    supportHull_rotatedEquilateral_unitVec_eq_half_M]
+  rw [qO _ _ _ ha,
+    qY]
   ring
 
-def oneCapCentralSupport (H : FiniteHull) (φ : ℝ) : ℝ :=
-  supportHull H ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)) +
-    supportHull H ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2))
+def qG (H : FiniteHull) (φ : ℝ) : ℝ :=
+  qE H ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)) +
+    qE H ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2))
 
-def oneCapCapSupport (H : FiniteHull) (β φ : ℝ) : ℝ :=
-  supportHull H (((2 / 3 : ℝ) * Real.cos β) •
+def qM (H : FiniteHull) (β φ : ℝ) : ℝ :=
+  qE H (((2 / 3 : ℝ) * Real.cos β) •
       unitVec (φ - Real.pi / 2)) +
-    supportHull H ((1 / 3 : ℝ) •
+    qE H ((1 / 3 : ℝ) •
       unitVec (φ + Real.pi / 2 - β)) +
-    supportHull H ((1 / 3 : ℝ) •
+    qE H ((1 / 3 : ℝ) •
       unitVec (φ + Real.pi / 2 + β))
 
 private theorem supportHull_oneCapSpan_smul_split
     (H : FiniteHull) {β : ℝ} (φ : ℝ) (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) :
-    supportHull H (oneCapSpan β • unitVec (φ - Real.pi / 2)) =
-      supportHull H ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)) +
-        supportHull H (((2 / 3 : ℝ) * Real.cos β) •
+    qE H (qT β • unitVec (φ - Real.pi / 2)) =
+      qE H ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)) +
+        qE H (((2 / 3 : ℝ) * Real.cos β) •
           unitVec (φ - Real.pi / 2)) := by
-  have hc : 0 ≤ Real.cos β := (oneCap_cos_pos hβ0 hβ).le
-  rw [supportHull_nonneg_smul H _ _ (oneCapSpan_pos hβ0 hβ).le,
-    supportHull_nonneg_smul H _ _ (by norm_num),
-    supportHull_nonneg_smul H _ _ (mul_nonneg (by norm_num) hc)]
-  unfold oneCapSpan
+  have hc : 0 ≤ Real.cos β := (zH hβ0 hβ).le
+  rw [qO H _ _ (zN hβ0 hβ).le,
+    qO                      H _ _ (by norm_num),
+    qO                      H _ _ (mul_nonneg (by norm_num) hc)]
+  unfold qT
   ring
 
 theorem mixedSupport_rotate_oneCap_eq_blocks
     (H : FiniteHull) {β : ℝ} (φ : ℝ) (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) :
-    mixedSupport H ((oneCapWalk β).rotate φ) =
+    qP H ((qB β).rotate φ) =
       (1 / 2 : ℝ) *
-        (oneCapCentralSupport H φ + oneCapCapSupport H β φ) := by
-  simp only [mixedSupport]
+        (qG                   H φ + qM               H β φ) := by
+  simp only [qP]
   change
     (1 / 2 : ℝ) * ∑ i : Fin 4,
-        supportHull H (((oneCapWalk β).rotate φ).rawOutNormal i) = _
+        qE H (((qB β).rotate φ).rawOutNormal i) = _
   have hn0 :
-      ((oneCapWalk β).rotate φ).rawOutNormal (0 : Fin 4) =
-        oneCapSpan β • unitVec (φ - Real.pi / 2) := by
-    simpa [oneCapWalk, BoundaryWalk.rotate] using
+      ((qB β).rotate φ).rawOutNormal (0 : Fin 4) =
+        qT         β • unitVec (φ - Real.pi / 2) := by
+    simpa [qB, BoundaryWalk.rotate] using
       oneCapWalk_rotate_rawOutNormal_zero β φ
   have hn1 :
-      ((oneCapWalk β).rotate φ).rawOutNormal (1 : Fin 4) =
+      ((qB β).rotate φ).rawOutNormal (1 : Fin 4) =
         (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 - β) := by
-    simpa [oneCapWalk, BoundaryWalk.rotate] using
+    simpa [qB, BoundaryWalk.rotate] using
       oneCapWalk_rotate_rawOutNormal_one β φ
   have hn2 :
-      ((oneCapWalk β).rotate φ).rawOutNormal (2 : Fin 4) =
+      ((qB β).rotate φ).rawOutNormal (2 : Fin 4) =
         (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2) := by
-    simpa [oneCapWalk, BoundaryWalk.rotate] using
+    simpa [qB, BoundaryWalk.rotate] using
       oneCapWalk_rotate_rawOutNormal_two β φ
   have hn3 :
-      ((oneCapWalk β).rotate φ).rawOutNormal (3 : Fin 4) =
+      ((qB β).rotate φ).rawOutNormal (3 : Fin 4) =
         (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 + β) := by
-    simpa [oneCapWalk, BoundaryWalk.rotate] using
+    simpa [qB, BoundaryWalk.rotate] using
       oneCapWalk_rotate_rawOutNormal_three β φ
   rw [Fin.sum_univ_four, hn0, hn1, hn2, hn3]
   rw [supportHull_oneCapSpan_smul_split H φ hβ0 hβ]
-  unfold oneCapCentralSupport oneCapCapSupport
+  unfold qG qM
   ring
 
 private theorem oneCapCentralDirections_add_eq_zero (φ : ℝ) :
@@ -3022,24 +3022,24 @@ private theorem oneCapCapDirections_add_eq_zero (β φ : ℝ) :
     rw [hcos] <;>
     ring
 
-theorem oneCapCentralSupport_translate (H : FiniteHull) (t : Point) (φ : ℝ) :
-    oneCapCentralSupport (H.translate t) φ = oneCapCentralSupport H φ := by
+theorem zI (H : FiniteHull) (t : Point) (φ : ℝ) :
+    qG                   (H.translate t) φ = qG                   H φ := by
   let u := (1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)
   let v := (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2)
   have huv : u + v = 0 := oneCapCentralDirections_add_eq_zero φ
   have hinner : ⟪t, u⟫_ℝ + ⟪t, v⟫_ℝ = 0 := by
     rw [← inner_add_right, huv, inner_zero_right]
-  unfold oneCapCentralSupport
-  rw [supportHull_translate, supportHull_translate]
+  unfold qG
+  rw [qm, qm]
   change
-    supportHull H u + ⟪t, u⟫_ℝ +
-        (supportHull H v + ⟪t, v⟫_ℝ) =
-      supportHull H u + supportHull H v
+    qE H u + ⟪t, u⟫_ℝ +
+        (qE H v + ⟪t, v⟫_ℝ) =
+      qE H u + qE H v
   linarith
 
-theorem oneCapCapSupport_translate
+theorem zO
     (H : FiniteHull) (t : Point) (β φ : ℝ) :
-    oneCapCapSupport (H.translate t) β φ = oneCapCapSupport H β φ := by
+    qM               (H.translate t) β φ = qM               H β φ := by
   let u := ((2 / 3 : ℝ) * Real.cos β) • unitVec (φ - Real.pi / 2)
   let v := (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 - β)
   let w := (1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 + β)
@@ -3047,65 +3047,65 @@ theorem oneCapCapSupport_translate
   have hinner : ⟪t, u⟫_ℝ + ⟪t, v⟫_ℝ + ⟪t, w⟫_ℝ = 0 := by
     have h := congrArg (fun z : Point ↦ ⟪t, z⟫_ℝ) huv
     simpa only [inner_add_right, inner_zero_right] using h
-  unfold oneCapCapSupport
-  rw [supportHull_translate, supportHull_translate, supportHull_translate]
+  unfold qM
+  rw [qm, qm, qm]
   change
-    supportHull H u + ⟪t, u⟫_ℝ +
-          (supportHull H v + ⟪t, v⟫_ℝ) +
-        (supportHull H w + ⟪t, w⟫_ℝ) =
-      supportHull H u + supportHull H v + supportHull H w
+    qE H u + ⟪t, u⟫_ℝ +
+          (qE H v + ⟪t, v⟫_ℝ) +
+        (qE H w + ⟪t, w⟫_ℝ) =
+      qE H u + qE H v + qE H w
   linarith
 
 theorem oneCapCentralSupport_le_join_left
     (H R : FiniteHull) (φ : ℝ) :
-    oneCapCentralSupport H φ ≤ oneCapCentralSupport (H.join R) φ := by
-  unfold oneCapCentralSupport
+    qG                   H φ ≤ qG                   (H.join R) φ := by
+  unfold qG
   linarith [
-    supportHull_le_join_left H R
+    qn H R
       ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)),
-    supportHull_le_join_left H R
+    qn H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2))]
 
 theorem oneCapCentralSupport_le_join_right
     (H R : FiniteHull) (φ : ℝ) :
-    oneCapCentralSupport R φ ≤ oneCapCentralSupport (H.join R) φ := by
-  unfold oneCapCentralSupport
+    qG                   R φ ≤ qG                   (H.join R) φ := by
+  unfold qG
   linarith [
-    supportHull_le_join_right H R
+    qh H R
       ((1 / 3 : ℝ) • unitVec (φ - Real.pi / 2)),
-    supportHull_le_join_right H R
+    qh H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2))]
 
 theorem oneCapCapSupport_le_join_left
     (H R : FiniteHull) (β φ : ℝ) :
-    oneCapCapSupport H β φ ≤ oneCapCapSupport (H.join R) β φ := by
-  unfold oneCapCapSupport
+    qM               H β φ ≤ qM               (H.join R) β φ := by
+  unfold qM
   linarith [
-    supportHull_le_join_left H R
+    qn H R
       (((2 / 3 : ℝ) * Real.cos β) • unitVec (φ - Real.pi / 2)),
-    supportHull_le_join_left H R
+    qn H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 - β)),
-    supportHull_le_join_left H R
+    qn H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 + β))]
 
 theorem oneCapCapSupport_le_join_right
     (H R : FiniteHull) (β φ : ℝ) :
-    oneCapCapSupport R β φ ≤ oneCapCapSupport (H.join R) β φ := by
-  unfold oneCapCapSupport
+    qM               R β φ ≤ qM               (H.join R) β φ := by
+  unfold qM
   linarith [
-    supportHull_le_join_right H R
+    qh H R
       (((2 / 3 : ℝ) * Real.cos β) • unitVec (φ - Real.pi / 2)),
-    supportHull_le_join_right H R
+    qh H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 - β)),
-    supportHull_le_join_right H R
+    qh H R
       ((1 / 3 : ℝ) • unitVec (φ + Real.pi / 2 + β))]
 
 theorem oneCapCentralSupport_segmentHull (φ : ℝ) :
-    oneCapCentralSupport segmentHull φ =
+    qG qD φ =
       (1 / 3 : ℝ) * |Real.sin φ| := by
-  rw [oneCapCentralSupport]
-  rw [supportHull_nonneg_smul segmentHull _ _ (by norm_num),
-    supportHull_nonneg_smul segmentHull _ _ (by norm_num)]
+  rw [qG]
+  rw [qO                      qD          _ _ (by norm_num),
+    qO                      qD          _ _ (by norm_num)]
   simp only [supportHull_segmentHull, unitVec_re]
   have hsouth : Real.cos (φ - Real.pi / 2) = Real.sin φ := by
     rw [Real.cos_sub]
@@ -3123,7 +3123,7 @@ theorem oneCapCentralSupport_segmentHull (φ : ℝ) :
       max_eq_right (neg_nonneg.mpr hs')]
     ring
 
-private theorem abs_le_sum_max_zero_of_sum_zero
+private theorem qu
     (x y z : ℝ) (hxyz : x + y + z = 0) :
     |x| ≤ max 0 x + max 0 y + max 0 z := by
   rw [abs_le]
@@ -3133,17 +3133,17 @@ private theorem abs_le_sum_max_zero_of_sum_zero
 
 theorem oneCapCapSupport_segmentHull_eq_positiveParts
     {β : ℝ} (φ : ℝ) (hβ0 : 0 < β) (hβ : β < Real.pi / 2) :
-    oneCapCapSupport segmentHull β φ =
+    qM qD β φ =
       (1 / 3 : ℝ) *
         (max 0 (2 * Real.cos β * Real.sin φ) +
           max 0 (Real.sin (β - φ)) +
           max 0 (-Real.sin (β + φ))) := by
-  have hc : 0 ≤ Real.cos β := (oneCap_cos_pos hβ0 hβ).le
-  rw [oneCapCapSupport]
-  rw [supportHull_nonneg_smul segmentHull _ _
+  have hc : 0 ≤ Real.cos β := (zH hβ0 hβ).le
+  rw [qM]
+  rw [qO qD _ _
       (mul_nonneg (by norm_num) hc),
-    supportHull_nonneg_smul segmentHull _ _ (by norm_num),
-    supportHull_nonneg_smul segmentHull _ _ (by norm_num)]
+    qO                      qD          _ _ (by norm_num),
+    qO                      qD          _ _ (by norm_num)]
   simp only [supportHull_segmentHull, unitVec_re]
   have hsouth : Real.cos (φ - Real.pi / 2) = Real.sin φ := by
     rw [Real.cos_sub]
@@ -3167,7 +3167,7 @@ theorem oneCapCapSupport_segmentHull_eq_positiveParts
 theorem oneCapCapSupport_segmentHull_ge_Q
     {β : ℝ} (φ : ℝ) (hβ0 : 0 < β) (hβ : β < Real.pi / 2) :
     (1 / 3 : ℝ) * Payoff.Q β φ ≤
-      oneCapCapSupport segmentHull β φ := by
+      qM               qD          β φ := by
   let x := 2 * Real.cos β * Real.sin φ
   let y := Real.sin (β - φ)
   let z := -Real.sin (β + φ)
@@ -3176,13 +3176,13 @@ theorem oneCapCapSupport_segmentHull_ge_Q
     rw [Real.sin_sub, Real.sin_add]
     ring
   let S := max 0 x + max 0 y + max 0 z
-  have hx : |x| ≤ S := abs_le_sum_max_zero_of_sum_zero x y z hxyz
+  have hx : |x| ≤ S := qu x y z hxyz
   have hy : |y| ≤ S := by
     simpa [S, add_comm, add_left_comm, add_assoc] using
-      abs_le_sum_max_zero_of_sum_zero y z x (by linarith)
+      qu                              y z x (by linarith)
   have hz : |z| ≤ S := by
     simpa [S, add_comm, add_left_comm, add_assoc] using
-      abs_le_sum_max_zero_of_sum_zero z x y (by linarith)
+      qu                              z x y (by linarith)
   rw [oneCapCapSupport_segmentHull_eq_positiveParts φ hβ0 hβ]
   unfold Payoff.Q
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
@@ -3192,14 +3192,14 @@ theorem oneCapCapSupport_segmentHull_ge_Q
 theorem oneCapCapSupport_rotatedEquilateral_eq_P
     (θ : ℝ) {β : ℝ} (φ : ℝ) (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) :
-    oneCapCapSupport (equilateralWalk.rotate θ).toFiniteHull β φ =
+    qM (qA.rotate θ).toFiniteHull β φ =
       (1 / 3 : ℝ) * Payoff.P θ β φ := by
-  have hc : 0 ≤ Real.cos β := (oneCap_cos_pos hβ0 hβ).le
-  rw [oneCapCapSupport]
-  rw [supportHull_rotatedEquilateral_nonneg_smul_eq _ _ _
+  have hc : 0 ≤ Real.cos β := (zH hβ0 hβ).le
+  rw [qM]
+  rw [qa _ _ _
       (mul_nonneg (by norm_num) hc),
-    supportHull_rotatedEquilateral_nonneg_smul_eq _ _ _ (by norm_num),
-    supportHull_rotatedEquilateral_nonneg_smul_eq _ _ _ (by norm_num)]
+    qa                                            _ _ _ (by norm_num),
+    qa                                            _ _ _ (by norm_num)]
   unfold Payoff.P
   ring
 
@@ -3210,7 +3210,7 @@ theorem oneCapCentralSupport_rotatedEquilateral_ge_triangle
           (max |Real.sin (θ - φ)|
             |Real.sin (θ - φ + Real.pi / 3)|)
           |Real.cos (θ - φ + Real.pi / 6)| ≤
-      oneCapCentralSupport (equilateralWalk.rotate θ).toFiniteHull φ := by
+      qG                   (qA.rotate              θ).toFiniteHull φ := by
   let x := θ - φ
   let mS := Payoff.M θ (φ - Real.pi / 2)
   let mN := Payoff.M θ (φ + Real.pi / 2)
@@ -3265,11 +3265,11 @@ theorem oneCapCentralSupport_rotatedEquilateral_ge_triangle
       max (max |Real.sin x| |Real.sin (x + Real.pi / 3)|)
           |Real.cos (x + Real.pi / 6)| ≤ mS + mN :=
     max_le (max_le hx hx3) hc
-  rw [oneCapCentralSupport]
-  rw [supportHull_nonneg_smul _ _ _ (by norm_num),
-    supportHull_nonneg_smul _ _ _ (by norm_num),
-    supportHull_rotatedEquilateral_unitVec_eq_half_M,
-    supportHull_rotatedEquilateral_unitVec_eq_half_M]
+  rw [qG]
+  rw [qO                      _ _ _ (by norm_num),
+    qO                      _ _ _ (by norm_num),
+    qY,
+    qY]
   change
     (1 / 6 : ℝ) *
         max (max |Real.sin x| |Real.sin (x + Real.pi / 3)|)
@@ -3281,21 +3281,21 @@ theorem oneCapCentralSupport_rotatedEquilateral_ge_triangle
 theorem oneCapCentralSupport_join_ge_A
     (θ φ : ℝ) (tS tE : Point) :
     (1 / 3 : ℝ) * Payoff.A θ φ ≤
-      oneCapCentralSupport
-        ((segmentHull.translate tS).join
-          ((equilateralWalk.rotate θ).toFiniteHull.translate tE)) φ := by
+      qG
+        ((qD.translate tS).join
+          ((qA.rotate              θ).toFiniteHull.translate tE)) φ := by
   let J :=
-    (segmentHull.translate tS).join
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE)
+    (qD.translate tS).join
+      ((qA.rotate θ).toFiniteHull.translate tE)
   have hsegment :
-      (1 / 3 : ℝ) * |Real.sin φ| ≤ oneCapCentralSupport J φ := by
+      (1 / 3 : ℝ) * |Real.sin φ| ≤ qG                   J φ := by
     calc
       (1 / 3 : ℝ) * |Real.sin φ| =
-          oneCapCentralSupport segmentHull φ :=
+          qG qD φ :=
         (oneCapCentralSupport_segmentHull φ).symm
-      _ = oneCapCentralSupport (segmentHull.translate tS) φ :=
-        (oneCapCentralSupport_translate segmentHull tS φ).symm
-      _ ≤ oneCapCentralSupport J φ := by
+      _ = qG (qD.translate tS) φ :=
+        (zI qD tS φ).symm
+      _ ≤ qG                   J φ := by
         exact oneCapCentralSupport_le_join_left _ _ φ
   have hequilateral :
       (1 / 6 : ℝ) *
@@ -3303,14 +3303,14 @@ theorem oneCapCentralSupport_join_ge_A
             (max |Real.sin (θ - φ)|
               |Real.sin (θ - φ + Real.pi / 3)|)
             |Real.cos (θ - φ + Real.pi / 6)| ≤
-        oneCapCentralSupport J φ := by
+        qG                   J φ := by
     calc
-      _ ≤ oneCapCentralSupport (equilateralWalk.rotate θ).toFiniteHull φ :=
+      _ ≤ qG (qA.rotate θ).toFiniteHull φ :=
         oneCapCentralSupport_rotatedEquilateral_ge_triangle θ φ
-      _ = oneCapCentralSupport
-          ((equilateralWalk.rotate θ).toFiniteHull.translate tE) φ :=
-        (oneCapCentralSupport_translate _ tE φ).symm
-      _ ≤ oneCapCentralSupport J φ := by
+      _ = qG
+          ((qA.rotate θ).toFiniteHull.translate tE) φ :=
+        (zI _ tE φ).symm
+      _ ≤ qG                   J φ := by
         exact oneCapCentralSupport_le_join_right _ _ φ
   unfold Payoff.A
   rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 3)]
@@ -3321,30 +3321,30 @@ theorem oneCapCapSupport_join_ge_B
     (θ : ℝ) {β : ℝ} (φ : ℝ) (hβ0 : 0 < β)
     (hβ : β < Real.pi / 2) (tS tE : Point) :
     (1 / 3 : ℝ) * Payoff.B θ β φ ≤
-      oneCapCapSupport
-        ((segmentHull.translate tS).join
-          ((equilateralWalk.rotate θ).toFiniteHull.translate tE)) β φ := by
+      qM
+        ((qD.translate tS).join
+          ((qA.rotate              θ).toFiniteHull.translate tE)) β φ := by
   let J :=
-    (segmentHull.translate tS).join
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE)
+    (qD.translate tS).join
+      ((qA.rotate θ).toFiniteHull.translate tE)
   have hsegment :
-      (1 / 3 : ℝ) * Payoff.Q β φ ≤ oneCapCapSupport J β φ := by
+      (1 / 3 : ℝ) * Payoff.Q β φ ≤ qM               J β φ := by
     calc
-      _ ≤ oneCapCapSupport segmentHull β φ :=
+      _ ≤ qM qD β φ :=
         oneCapCapSupport_segmentHull_ge_Q φ hβ0 hβ
-      _ = oneCapCapSupport (segmentHull.translate tS) β φ :=
-        (oneCapCapSupport_translate segmentHull tS β φ).symm
-      _ ≤ oneCapCapSupport J β φ := by
+      _ = qM (qD.translate tS) β φ :=
+        (zO qD tS β φ).symm
+      _ ≤ qM               J β φ := by
         exact oneCapCapSupport_le_join_left _ _ β φ
   have hequilateral :
-      (1 / 3 : ℝ) * Payoff.P θ β φ ≤ oneCapCapSupport J β φ := by
+      (1 / 3 : ℝ) * Payoff.P θ β φ ≤ qM               J β φ := by
     calc
-      _ = oneCapCapSupport (equilateralWalk.rotate θ).toFiniteHull β φ :=
+      _ = qM (qA.rotate θ).toFiniteHull β φ :=
         (oneCapCapSupport_rotatedEquilateral_eq_P θ φ hβ0 hβ).symm
-      _ = oneCapCapSupport
-          ((equilateralWalk.rotate θ).toFiniteHull.translate tE) β φ :=
-        (oneCapCapSupport_translate _ tE β φ).symm
-      _ ≤ oneCapCapSupport J β φ := by
+      _ = qM
+          ((qA.rotate θ).toFiniteHull.translate tE) β φ :=
+        (zO _ tE β φ).symm
+      _ ≤ qM               J β φ := by
         exact oneCapCapSupport_le_join_right _ _ β φ
   unfold Payoff.B
   rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 3)]
@@ -3354,22 +3354,22 @@ theorem oneCap_mixedSupport_ge_payoff
     (θ φ β : ℝ) (hβ0 : 0 < β) (hβ : β < Real.pi / 2)
     (tS tE : Point) :
     (Payoff.A θ φ + Payoff.B θ β φ) / 6 ≤
-      mixedSupport
-        ((segmentHull.translate tS).join
-          ((equilateralWalk.rotate θ).toFiniteHull.translate tE))
-        ((oneCapPositiveSupportBoundary β hβ0 hβ).rotate φ).walk := by
+      qP
+        ((qD.translate tS).join
+          ((qA.rotate θ).toFiniteHull.translate tE))
+        ((ql                            β hβ0 hβ).rotate φ).walk := by
   let J :=
-    (segmentHull.translate tS).join
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE)
+    (qD.translate tS).join
+      ((qA.rotate θ).toFiniteHull.translate tE)
   have hcentral :
-      (1 / 3 : ℝ) * Payoff.A θ φ ≤ oneCapCentralSupport J φ :=
+      (1 / 3 : ℝ) * Payoff.A θ φ ≤ qG J φ :=
     oneCapCentralSupport_join_ge_A θ φ tS tE
   have hcap :
-      (1 / 3 : ℝ) * Payoff.B θ β φ ≤ oneCapCapSupport J β φ :=
+      (1 / 3 : ℝ) * Payoff.B θ β φ ≤ qM J β φ :=
     oneCapCapSupport_join_ge_B θ φ hβ0 hβ tS tE
   change
     (Payoff.A θ φ + Payoff.B θ β φ) / 6 ≤
-      mixedSupport J ((oneCapWalk β).rotate φ)
+      qP J ((qB β).rotate φ)
   rw [mixedSupport_rotate_oneCap_eq_blocks J φ hβ0 hβ]
   linarith
 
@@ -3377,28 +3377,28 @@ theorem oneCapPayoff_le_volumeReal_of_contains_witnesses
     (θ φ β : ℝ) (hβ0 : 0 < β) (hβ : β < Real.pi / 2)
     (tS tE tK : Point) {C : Set Point} (hC : Convex ℝ C)
     (hCfinite : volume C ≠ ⊤)
-    (hSegment : (segmentHull.translate tS).carrier ⊆ C)
+    (hSegment : (qD.translate tS).carrier ⊆ C)
     (hEquilateral :
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE).carrier ⊆ C)
+      ((qA.rotate θ).toFiniteHull.translate tE).carrier ⊆ C)
     (hOneCap :
-      (((oneCapPositiveSupportBoundary β hβ0 hβ).rotate φ).translate tK).walk.toFiniteHull.carrier ⊆ C) :
+      (((ql β hβ0 hβ).rotate φ).translate tK).walk.toFiniteHull.carrier ⊆ C) :
     (Payoff.A θ φ + Payoff.B θ β φ) / 6 ≤ volume.real C := by
   let H :=
-    (segmentHull.translate tS).join
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE)
+    (qD.translate tS).join
+      ((qA.rotate θ).toFiniteHull.translate tE)
   let P :=
-    ((oneCapPositiveSupportBoundary β hβ0 hβ).rotate φ).translate tK
+    ((ql β hβ0 hβ).rotate φ).translate tK
   have hH : H.carrier ⊆ C := by
     exact FiniteHull.join_carrier_subset _ _ hC hSegment hEquilateral
   calc
     (Payoff.A θ φ + Payoff.B θ β φ) / 6 ≤
-        mixedSupport H
-          ((oneCapPositiveSupportBoundary β hβ0 hβ).rotate φ).walk :=
+        qP H
+          ((ql β hβ0 hβ).rotate φ).walk :=
       oneCap_mixedSupport_ge_payoff θ φ β hβ0 hβ tS tE
-    _ = mixedSupport H P.walk := by
+    _ = qP           H P.walk := by
       change
-        mixedSupport H ((oneCapWalk β).rotate φ) =
-          mixedSupport H (((oneCapWalk β).rotate φ).translate tK)
+        qP H ((qB β).rotate φ) =
+          qP H (((qB β).rotate φ).translate tK)
       rw [mixedSupport_translate_second]
     _ ≤ volume.real C :=
       PositiveSupportBoundary.mixedSupport_le_volumeReal_of_positiveSupportBoundary
@@ -3486,10 +3486,10 @@ theorem linearPart_compose_apply (g h : RigidPlacement) (p : Point) :
   all_goals
     simp only [compose, linearPart, Bool.xor_false, Bool.xor_true,
       Bool.not_true, if_true, LinearIsometryEquiv.trans_apply]
-  · exact rot_add_apply ga ha p
-  · exact rot_add_apply ga ha (reflectX p)
-  · rw [reflectX_rot, ← rot_add_apply]
-  · rw [reflectX_rot, reflectX_reflectX, ← rot_add_apply]
+  · exact zE ga ha p
+  · exact zE ga ha (reflectX p)
+  · rw [reflectX_rot, ← zE]
+  · rw [reflectX_rot, reflectX_reflectX, ← zE]
 
 @[simp] theorem compose_apply (g h : RigidPlacement) (p : Point) :
     g.compose h p = g (h p) := by
@@ -3508,7 +3508,7 @@ theorem inverse_linearPart_apply_linearPart (g : RigidPlacement) (p : Point) :
     exact rot_neg_apply_rot ga p
   · change rot ga (reflectX (rot ga (reflectX p))) = p
     rw [reflectX_rot, reflectX_reflectX]
-    rw [← rot_add_apply]
+    rw [← zE]
     simp [rot_apply]
 
 theorem inverse_linearPart_eq_symm_apply (g : RigidPlacement) (p : Point) :
@@ -3583,32 +3583,32 @@ inductive MotionMode where
   | reflectionAllowed
   deriving DecidableEq
 
-def placementAllowed (mode : MotionMode) (g : RigidPlacement) : Prop :=
+def qC (mode : MotionMode) (g : RigidPlacement) : Prop :=
   match mode with
   | .direct => g.mirror = false
   | .reflectionAllowed => True
 
 @[simp] theorem placementAllowed_direct_iff (g : RigidPlacement) :
-    placementAllowed .direct g ↔ g.mirror = false := by
+    qC               .direct g ↔ g.mirror = false := by
   rfl
 
 @[simp] theorem placementAllowed_reflectionAllowed (g : RigidPlacement) :
-    placementAllowed .reflectionAllowed g := by
+    qC               .reflectionAllowed g := by
   trivial
 
-theorem placementAllowed.compose {mode : MotionMode} {g h : RigidPlacement}
-    (hg : placementAllowed mode g) (hh : placementAllowed mode h) :
-    placementAllowed mode (g.compose h) := by
+theorem qC.compose {mode : MotionMode} {g h : RigidPlacement}
+    (hg : qC mode g) (hh : qC mode h) :
+    qC               mode (g.compose h) := by
   cases mode
-  · simp only [placementAllowed] at hg hh ⊢
+  · simp only [qC] at hg hh ⊢
     simp [RigidPlacement.compose, hg, hh]
   · trivial
 
-theorem placementAllowed.inverse {mode : MotionMode} {g : RigidPlacement}
-    (hg : placementAllowed mode g) :
-    placementAllowed mode g.inverse := by
+theorem qC.inverse {mode : MotionMode} {g : RigidPlacement}
+    (hg : qC mode g) :
+    qC               mode g.inverse := by
   cases mode
-  · simpa [placementAllowed, RigidPlacement.inverse] using hg
+  · simpa [qC, RigidPlacement.inverse] using hg
   · trivial
 
 end
@@ -3723,11 +3723,11 @@ structure ConvexCover where
   compact : IsCompact carrier
   convex : Convex ℝ carrier
 
-def areaReal (A : Set Point) : ℝ :=
+def zp (A : Set Point) : ℝ :=
   (volume A).toReal
 
-def coverArea (C : ConvexCover) : ℝ :=
-  areaReal C.carrier
+def qt (C : ConvexCover) : ℝ :=
+  zp C.carrier
 
 namespace ConvexCover
 
@@ -3744,22 +3744,22 @@ def transform (C : ConvexCover) (g : RigidPlacement) : ConvexCover where
     (C.transform g).carrier = g '' C.carrier := rfl
 
 @[simp] theorem coverArea_transform (C : ConvexCover) (g : RigidPlacement) :
-    coverArea (C.transform g) = coverArea C := by
-  simp only [coverArea, areaReal, transform_carrier, g.volume_image C.carrier]
+    qt        (C.transform g) = qt        C := by
+  simp only [qt, zp, transform_carrier, g.volume_image C.carrier]
 
 end ConvexCover
 
-def PlacesEveryUnitPolyline (C : ConvexCover) (mode : MotionMode) : Prop :=
+def qF (C : ConvexCover) (mode : MotionMode) : Prop :=
   ∀ P : UnitPolyline,
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧ g '' P.path.image ⊆ C.carrier
+      qC mode g ∧ g '' P.path.image ⊆ C.carrier
 
-namespace PlacesEveryUnitPolyline
+namespace qF
 
 theorem transform {C : ConvexCover} {mode : MotionMode}
-    (hC : PlacesEveryUnitPolyline C mode) (h : RigidPlacement)
-    (hh : placementAllowed mode h) :
-    PlacesEveryUnitPolyline (C.transform h) mode := by
+    (hC : qF C mode) (h : RigidPlacement)
+    (hh : qC mode h) :
+    qF                      (C.transform h) mode := by
   intro P
   obtain ⟨g, hg, hP⟩ := hC P
   refine ⟨h.compose g, hh.compose hg, ?_⟩
@@ -3768,14 +3768,14 @@ theorem transform {C : ConvexCover} {mode : MotionMode}
   exact ⟨g p, hP ⟨p, hp, rfl⟩, rfl⟩
 
 theorem placed_hull_subset {C : ConvexCover} {mode : MotionMode}
-    (hC : PlacesEveryUnitPolyline C mode) (P : UnitPolyline) :
+    (hC : qF C mode) (P : UnitPolyline) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧
+      qC mode g ∧
         g '' P.path.toFiniteHull.carrier ⊆ C.carrier := by
   obtain ⟨g, hg, hP⟩ := hC P
   exact ⟨g, hg, P.path.placed_hull_subset g C.convex hP⟩
 
-end PlacesEveryUnitPolyline
+end qF
 
 end
 
@@ -3806,10 +3806,10 @@ def carrier (W : UnitWorm) : Set Point :=
 
 end UnitWorm
 
-def UniversalForUnitWorms (C : ConvexCover) (mode : MotionMode) : Prop :=
+def qK (C : ConvexCover) (mode : MotionMode) : Prop :=
   ∀ W : UnitWorm,
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧ g '' W.carrier ⊆ C.carrier
+      qC mode g ∧ g '' W.carrier ⊆ C.carrier
 
 namespace Polyline
 
@@ -3863,7 +3863,7 @@ theorem ramp_one {n i : ℕ} (hi : i < n) : ramp n i 1 = 1 := by
     linarith
   rw [max_eq_right (zero_le_one.trans h), min_eq_left h]
 
-theorem scale_mul_knot (n k : ℕ) :
+theorem zg (n k : ℕ) :
     ((n + 1 : ℕ) : ℝ) * knot n k = k := by
   unfold knot
   rw [mul_comm, div_mul_cancel₀]
@@ -3872,7 +3872,7 @@ theorem scale_mul_knot (n k : ℕ) :
 theorem ramp_knot_of_lt {n i k : ℕ} (hik : i < k) :
     ramp n i (knot n k) = 1 := by
   unfold ramp
-  rw [scale_mul_knot]
+  rw [zg]
   have hik' : (i : ℝ) < (k : ℝ) := by exact_mod_cast hik
   have h : (1 : ℝ) ≤ (k : ℝ) - i := by
     have : (i : ℝ) + 1 ≤ (k : ℝ) := by exact_mod_cast Nat.succ_le_iff.2 hik
@@ -3882,7 +3882,7 @@ theorem ramp_knot_of_lt {n i k : ℕ} (hik : i < k) :
 theorem ramp_knot_of_le {n i k : ℕ} (hki : k ≤ i) :
     ramp n i (knot n k) = 0 := by
   unfold ramp
-  rw [scale_mul_knot]
+  rw [zg]
   have h : (k : ℝ) - i ≤ 0 := sub_nonpos.2 (by exact_mod_cast hki)
   rw [max_eq_left h]
   simp
@@ -4039,12 +4039,12 @@ theorem vertex_mem_toUnitWorm_carrier {n : ℕ} (P : Polyline n)
 
 end Polyline
 
-namespace UniversalForUnitWorms
+namespace qK
 
 theorem transform {C : ConvexCover} {mode : MotionMode}
-    (hC : UniversalForUnitWorms C mode) (h : RigidPlacement)
-    (hh : placementAllowed mode h) :
-    UniversalForUnitWorms (C.transform h) mode := by
+    (hC : qK C mode) (h : RigidPlacement)
+    (hh : qC mode h) :
+    qK                    (C.transform h) mode := by
   intro W
   obtain ⟨g, hg, hW⟩ := hC W
   refine ⟨h.compose g, hh.compose hg, ?_⟩
@@ -4053,7 +4053,7 @@ theorem transform {C : ConvexCover} {mode : MotionMode}
   exact ⟨g p, hW ⟨p, hp, rfl⟩, rfl⟩
 
 theorem placesEveryUnitPolyline {C : ConvexCover} {mode : MotionMode}
-    (hC : UniversalForUnitWorms C mode) : PlacesEveryUnitPolyline C mode := by
+    (hC : qK                    C mode) : qF                      C mode := by
   intro P
   obtain ⟨g, hg, hcurve⟩ := hC (P.path.toUnitWorm P.length_le_one)
   refine ⟨g, hg, ?_⟩
@@ -4066,7 +4066,7 @@ theorem placesEveryUnitPolyline {C : ConvexCover} {mode : MotionMode}
       P.path.vertex_mem_toUnitWorm_carrier P.length_le_one k, rfl⟩
   exact Set.image_mono P.path.image_subset_toFiniteHull_carrier |>.trans hhull
 
-end UniversalForUnitWorms
+end qK
 
 end
 
@@ -4084,46 +4084,46 @@ noncomputable section
 
 open scoped Pointwise
 
-def TranslationEquivalent (A B : Set Point) : Prop :=
+def qL (A B : Set Point) : Prop :=
   ∃ t : Point, t +ᵥ A = B
 
-namespace TranslationEquivalent
+namespace qL
 
-theorem refl (A : Set Point) : TranslationEquivalent A A := by
+theorem refl (A : Set Point) : qL                    A A := by
   refine ⟨0, ?_⟩
   simp
 
-theorem symm {A B : Set Point} (h : TranslationEquivalent A B) :
-    TranslationEquivalent B A := by
+theorem symm {A B : Set Point} (h : qL A B) :
+    qL                    B A := by
   obtain ⟨t, rfl⟩ := h
   refine ⟨-t, ?_⟩
   rw [← add_vadd]
   simp
 
-theorem trans {A B C : Set Point} (hAB : TranslationEquivalent A B)
-    (hBC : TranslationEquivalent B C) : TranslationEquivalent A C := by
+theorem trans {A B C : Set Point} (hAB : qL A B)
+    (hBC : qL                    B C) : qL                    A C := by
   obtain ⟨t, ht⟩ := hAB
   obtain ⟨u, hu⟩ := hBC
   refine ⟨u + t, ?_⟩
   rw [add_vadd, ht, hu]
 
-theorem target_vadd {A B : Set Point} (h : TranslationEquivalent A B)
+theorem target_vadd {A B : Set Point} (h : qL A B)
     (u : Point) : ∃ v : Point, v +ᵥ A = u +ᵥ B := by
   obtain ⟨t, ht⟩ := h
   refine ⟨u + t, ?_⟩
   rw [add_vadd, ht]
 
-end TranslationEquivalent
+end qL
 
 private theorem translationEquivalent_nat_mul
     (F : ℝ → Set Point) (p a : ℝ)
-    (hstep : ∀ x : ℝ, TranslationEquivalent (F (x + p)) (F x)) :
+    (hstep : ∀ x : ℝ, qL (F (x + p)) (F x)) :
     ∀ n : ℕ,
-      TranslationEquivalent (F (a + (n : ℝ) * p)) (F a) := by
+      qL                    (F (a + (n : ℝ) * p)) (F a) := by
   intro n
   induction n with
   | zero =>
-      simpa using TranslationEquivalent.refl (F a)
+      simpa using qL.refl (F a)
   | succ n ih =>
       have hs := hstep (a + (n : ℝ) * p)
       have harg :
@@ -4136,13 +4136,13 @@ private theorem translationEquivalent_nat_mul
 
 private theorem translationEquivalent_nat_neg_mul
     (F : ℝ → Set Point) (p a : ℝ)
-    (hstep : ∀ x : ℝ, TranslationEquivalent (F (x + p)) (F x)) :
+    (hstep : ∀ x : ℝ, qL (F (x + p)) (F x)) :
     ∀ n : ℕ,
-      TranslationEquivalent (F (a - (n : ℝ) * p)) (F a) := by
+      qL                    (F (a - (n : ℝ) * p)) (F a) := by
   intro n
   induction n with
   | zero =>
-      simpa using TranslationEquivalent.refl (F a)
+      simpa using qL.refl (F a)
   | succ n ih =>
       have hs := hstep (a - ((n + 1 : ℕ) : ℝ) * p)
       have harg :
@@ -4151,18 +4151,18 @@ private theorem translationEquivalent_nat_neg_mul
         push_cast
         ring
       have hback :
-          TranslationEquivalent
+          qL
             (F (a - ((n + 1 : ℕ) : ℝ) * p))
             (F (a - (n : ℝ) * p)) := by
         rw [← harg]
         exact hs.symm
       exact hback.trans ih
 
-theorem translationEquivalent_int_mul
+theorem zJ
     (F : ℝ → Set Point) (p a : ℝ)
-    (hstep : ∀ x : ℝ, TranslationEquivalent (F (x + p)) (F x))
+    (hstep : ∀ x : ℝ, qL (F (x + p)) (F x))
     (k : ℤ) :
-    TranslationEquivalent (F (a + (k : ℝ) * p)) (F a) := by
+    qL                    (F (a + (k : ℝ) * p)) (F a) := by
   cases k with
   | ofNat n =>
       simpa using translationEquivalent_nat_mul F p a hstep n
@@ -4170,80 +4170,80 @@ theorem translationEquivalent_int_mul
       have hneg := translationEquivalent_nat_neg_mul F p a hstep (n + 1)
       simpa only [Int.cast_negSucc, neg_mul, sub_eq_add_neg] using hneg
 
-theorem segmentHullAt_int_pi_translationEquivalent (α : ℝ) (k : ℤ) :
-    TranslationEquivalent
-      (segmentHullAt (α + (k : ℝ) * Real.pi)).carrier
-      (segmentHullAt α).carrier := by
-  refine translationEquivalent_int_mul
-    (fun x ↦ (segmentHullAt x).carrier) Real.pi α ?_ k
+theorem qd (α : ℝ) (k : ℤ) :
+    qL
+      (qJ (α + (k : ℝ) * Real.pi)).carrier
+      (qJ            α).carrier := by
+  refine zJ
+    (fun x ↦ (qJ x).carrier) Real.pi α ?_ k
   intro x
   refine ⟨unitVec x, ?_⟩
   rw [← FiniteHull.carrier_translate]
   exact segmentHullAt_add_pi_translate_carrier x
 
-theorem equilateral_int_thirdTurn_translationEquivalent (β : ℝ) (k : ℤ) :
-    TranslationEquivalent
-      (equilateralWalk.rotate
+theorem qZ (β : ℝ) (k : ℤ) :
+    qL
+      (qA.rotate
         (β + (k : ℝ) * (2 * Real.pi / 3))).toFiniteHull.carrier
-      (equilateralWalk.rotate β).toFiniteHull.carrier := by
-  refine translationEquivalent_int_mul
-    (fun x ↦ (equilateralWalk.rotate x).toFiniteHull.carrier)
+      (qA.rotate              β).toFiniteHull.carrier := by
+  refine zJ
+    (fun x ↦ (qA.rotate x).toFiniteHull.carrier)
     (2 * Real.pi / 3) β ?_ k
   intro x
   refine ⟨(1 / 2 : ℝ) • unitVec x, ?_⟩
   rw [← BoundaryWalk.translate_toFiniteHull_carrier]
   exact equilateral_thirdTurn_translate_carrier x
 
-def relativeAnglePeriod : ℝ := Real.pi / 3
+def qU : ℝ := Real.pi / 3
 
-theorem relativeAnglePeriod_pos : 0 < relativeAnglePeriod := by
-  unfold relativeAnglePeriod
+theorem relativeAnglePeriod_pos : 0 < qU                  := by
+  unfold qU
   positivity
 
-def centeredRelativeIndex (θ : ℝ) : ℤ :=
-  ⌊θ / relativeAnglePeriod + 1 / 2⌋
+def qR (θ : ℝ) : ℤ :=
+  ⌊θ / qU + 1 / 2⌋
 
-def centeredRelativeAngle (θ : ℝ) : ℝ :=
-  θ - (centeredRelativeIndex θ : ℝ) * relativeAnglePeriod
+def zM (θ : ℝ) : ℝ :=
+  θ - (qR θ : ℝ) * qU
 
 theorem relativeAngle_int_rebase (α β : ℝ) (k : ℤ) :
     (β + (k : ℝ) * (2 * Real.pi / 3)) -
         (α + (k : ℝ) * Real.pi) =
-      (β - α) - (k : ℝ) * relativeAnglePeriod := by
-  unfold relativeAnglePeriod
+      (β - α) - (k : ℝ) * qU                  := by
+  unfold qU
   ring
 
 theorem centeredRelativeAngle_placed_carriers
     (α β : ℝ) (tS tE : Point) :
     ∃ tS' tE' : Point,
-      ((segmentHullAt
-        (α + (centeredRelativeIndex (β - α) : ℝ) * Real.pi)).translate
+      ((qJ
+        (α + (qR (β - α) : ℝ) * Real.pi)).translate
           tS').carrier =
-        ((segmentHullAt α).translate tS).carrier ∧
-      (((equilateralWalk.rotate
-        (β + (centeredRelativeIndex (β - α) : ℝ) *
+        ((qJ α).translate tS).carrier ∧
+      (((qA.rotate
+        (β + (qR (β - α) : ℝ) *
           (2 * Real.pi / 3))).toFiniteHull.translate tE').carrier =
-        (((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier)) ∧
-      (β + (centeredRelativeIndex (β - α) : ℝ) *
+        (((qA.rotate β).toFiniteHull.translate tE).carrier)) ∧
+      (β + (qR (β - α) : ℝ) *
           (2 * Real.pi / 3)) -
-          (α + (centeredRelativeIndex (β - α) : ℝ) * Real.pi) =
-        centeredRelativeAngle (β - α) := by
-  let k : ℤ := centeredRelativeIndex (β - α)
-  have hS := segmentHullAt_int_pi_translationEquivalent α k
-  have hE := equilateral_int_thirdTurn_translationEquivalent β k
+          (α + (qR (β - α) : ℝ) * Real.pi) =
+        zM                    (β - α) := by
+  let k : ℤ := qR (β - α)
+  have hS := qd α k
+  have hE := qZ β k
   obtain ⟨tS', htS'⟩ := hS.target_vadd tS
   obtain ⟨tE', htE'⟩ := hE.target_vadd tE
   refine ⟨tS', tE', ?_, ?_, ?_⟩
   · simpa only [FiniteHull.carrier_translate] using htS'
   · simpa only [FiniteHull.carrier_translate] using htE'
   · rw [relativeAngle_int_rebase]
-    unfold centeredRelativeAngle
+    unfold zM
     rfl
 
 theorem centeredRelativeAngle_mem (θ : ℝ) :
-    centeredRelativeAngle θ ∈
+    zM θ ∈
       Set.Ico (-Real.pi / 6) (Real.pi / 6) := by
-  let p : ℝ := relativeAnglePeriod
+  let p : ℝ := qU
   let x : ℝ := θ / p + 1 / 2
   let k : ℤ := ⌊x⌋
   have hp : 0 < p := by
@@ -4269,33 +4269,33 @@ theorem centeredRelativeAngle_mem (θ : ℝ) :
   rw [hkmul] at hmul_upper
   change
     -Real.pi / 6 ≤
-        θ - (centeredRelativeIndex θ : ℝ) * relativeAnglePeriod ∧
-      θ - (centeredRelativeIndex θ : ℝ) * relativeAnglePeriod <
+        θ - (qR θ : ℝ) * qU ∧
+      θ - (qR θ : ℝ) * qU <
         Real.pi / 6
   change
     -Real.pi / 6 ≤ θ - (k : ℝ) * p ∧
       θ - (k : ℝ) * p < Real.pi / 6
   constructor
   ·
-    dsimp [p, relativeAnglePeriod] at hp hmul_lower ⊢
+    dsimp [p, qU] at hp hmul_lower ⊢
     linarith
   ·
-    dsimp [p, relativeAnglePeriod] at hp hmul_upper ⊢
+    dsimp [p, qU] at hp hmul_upper ⊢
     linarith
 
 theorem exists_centered_placed_carrier_rebase
     (α β : ℝ) (tS tE : Point) :
     ∃ α' β' : ℝ, ∃ tS' tE' : Point,
-      ((segmentHullAt α').translate tS').carrier =
-        ((segmentHullAt α).translate tS).carrier ∧
-      (((equilateralWalk.rotate β').toFiniteHull.translate tE').carrier =
-        (((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier)) ∧
+      ((qJ α').translate tS').carrier =
+        ((qJ α).translate tS).carrier ∧
+      (((qA.rotate β').toFiniteHull.translate tE').carrier =
+        (((qA.rotate β).toFiniteHull.translate tE).carrier)) ∧
       β' - α' ∈ Set.Ico (-Real.pi / 6) (Real.pi / 6) := by
   obtain ⟨tS', tE', hS, hE, hangle⟩ :=
     centeredRelativeAngle_placed_carriers α β tS tE
   refine
-    ⟨α + (centeredRelativeIndex (β - α) : ℝ) * Real.pi,
-      β + (centeredRelativeIndex (β - α) : ℝ) *
+    ⟨α + (qR (β - α) : ℝ) * Real.pi,
+      β + (qR (β - α) : ℝ) *
         (2 * Real.pi / 3), tS', tE', hS, hE, ?_⟩
   rw [hangle]
   exact centeredRelativeAngle_mem (β - α)
@@ -4319,14 +4319,14 @@ open scoped Pointwise
 namespace RigidPlacement
 
 theorem apply_eq_shift_add_rot_of_direct {g : RigidPlacement}
-    (hg : placementAllowed .direct g) (p : Point) :
+    (hg : qC .direct g) (p : Point) :
     g p = g.shift + rot g.angle p := by
   rw [apply_eq]
-  simp only [placementAllowed] at hg
+  simp only [qC] at hg
   simp [linearPart, hg]
 
 theorem image_boundaryWalk_carrier_of_direct {g : RigidPlacement}
-    (hg : placementAllowed .direct g) (Q : BoundaryWalk) :
+    (hg : qC .direct g) (Q : BoundaryWalk) :
     g '' Q.toFiniteHull.carrier =
       ((Q.rotate g.angle).translate g.shift).toFiniteHull.carrier := by
   rw [BoundaryWalk.translate_toFiniteHull_carrier,
@@ -4350,7 +4350,7 @@ theorem rotate_rotate_toFiniteHull_carrier (Q : BoundaryWalk) (α β : ℝ) :
     rotate_toFiniteHull_carrier, Set.image_image]
   congr 1
   funext p
-  exact (rot_add_apply β α p).symm
+  exact (zE β α p).symm
 
 theorem translate_toFiniteHull_carrier_eq_finiteHull_translate
     (Q : BoundaryWalk) (t : Point) :
@@ -4360,122 +4360,122 @@ theorem translate_toFiniteHull_carrier_eq_finiteHull_translate
 
 end BoundaryWalk
 
-def segmentPolyline : Polyline 1 where
+def zL : Polyline 1 where
   vertex := ![0, unitVec 0]
 
 @[simp] theorem segmentPolyline_edgeLengthSum :
-    segmentPolyline.edgeLengthSum = 1 := by
-  simp [Polyline.edgeLengthSum, Polyline.edge, segmentPolyline]
+    zL.edgeLengthSum              = 1 := by
+  simp [Polyline.edgeLengthSum, Polyline.edge, zL]
 
 theorem segmentPolyline_toFiniteHull_carrier :
-    segmentPolyline.toFiniteHull.carrier = segmentHull.carrier := by
+    zL.toFiniteHull.carrier              = qD.carrier          := by
   unfold FiniteHull.carrier
   congr 1
   ext p
-  simp [Polyline.toFiniteHull, segmentPolyline, segmentHull, or_comm]
+  simp [Polyline.toFiniteHull, zL, qD, or_comm]
 
-def segmentUnitPolyline : UnitPolyline where
+def zZ : UnitPolyline where
   n := 1
-  path := segmentPolyline
+  path := zL
   length_le_one := segmentPolyline_edgeLengthSum.le
 
-private abbrev segmentCarrierWalk : BoundaryWalk where
+private abbrev zB : BoundaryWalk where
   n := 1
   vertex := ![0, unitVec 0]
 
-private theorem segmentCarrierWalk_toFiniteHull_carrier :
-    segmentCarrierWalk.toFiniteHull.carrier = segmentHull.carrier := by
+private theorem qv :
+    zB.toFiniteHull.carrier                 = qD.carrier          := by
   unfold FiniteHull.carrier
   congr 1
   ext p
-  simp [BoundaryWalk.toFiniteHull, segmentCarrierWalk, segmentHull, or_comm]
+  simp [BoundaryWalk.toFiniteHull, zB, qD, or_comm]
 
 private theorem segmentCarrierWalk_rotate_translate_carrier
     (θ : ℝ) (t : Point) :
-    (((segmentCarrierWalk.rotate θ).translate t).toFiniteHull.carrier) =
-      ((segmentHullAt θ).translate t).carrier := by
+    (((zB.rotate θ).translate t).toFiniteHull.carrier) =
+      ((qJ            θ).translate t).carrier := by
   rw [BoundaryWalk.translate_toFiniteHull_carrier,
     FiniteHull.carrier_translate]
   congr 1
   unfold FiniteHull.carrier
   congr 1
   ext p
-  simp [BoundaryWalk.toFiniteHull, BoundaryWalk.rotate, segmentCarrierWalk,
-    segmentHullAt, or_comm, eq_comm]
+  simp [BoundaryWalk.toFiniteHull, BoundaryWalk.rotate, zB,
+    qJ, or_comm, eq_comm]
 
 namespace RigidPlacement
 
 theorem image_segmentHull_carrier_of_direct {g : RigidPlacement}
-    (hg : placementAllowed .direct g) :
-    g '' segmentHull.carrier =
-      ((segmentHullAt g.angle).translate g.shift).carrier := by
-  rw [← segmentCarrierWalk_toFiniteHull_carrier,
+    (hg : qC .direct g) :
+    g '' qD.carrier =
+      ((qJ            g.angle).translate g.shift).carrier := by
+  rw [← qv,
     g.image_boundaryWalk_carrier_of_direct hg,
     segmentCarrierWalk_rotate_translate_carrier]
 
 theorem reflectX_image_segmentHull_carrier :
-    reflectX '' segmentHull.carrier = segmentHull.carrier := by
-  rw [← segmentCarrierWalk_toFiniteHull_carrier,
+    reflectX '' qD.carrier          = qD.carrier          := by
+  rw [← qv,
     ← BoundaryWalk.reflectX_toFiniteHull_carrier]
   unfold FiniteHull.carrier
   congr 1
   ext p
   simp [BoundaryWalk.toFiniteHull, BoundaryWalk.reflectX,
-    segmentCarrierWalk, or_comm, eq_comm]
+    zB, or_comm, eq_comm]
 
 theorem image_segmentHull_carrier (g : RigidPlacement) :
-    g '' segmentHull.carrier =
-      ((segmentHullAt g.angle).translate g.shift).carrier := by
+    g '' qD.carrier =
+      ((qJ            g.angle).translate g.shift).carrier := by
   cases hm : g.mirror
-  · exact g.image_segmentHull_carrier_of_direct (by simpa [placementAllowed])
+  · exact g.image_segmentHull_carrier_of_direct (by simpa [qC])
   · let d := RigidPlacement.direct g.angle g.shift
     calc
-      g '' segmentHull.carrier =
-          d '' (reflectX '' segmentHull.carrier) := by
+      g '' qD.carrier =
+          d '' (reflectX '' qD.carrier         ) := by
         rw [Set.image_image]
         congr 1
         funext p
         simp [d, apply_eq, linearPart, hm]; rfl
-      _ = d '' segmentHull.carrier := by
+      _ = d '' qD.carrier          := by
         rw [reflectX_image_segmentHull_carrier]
-      _ = ((segmentHullAt g.angle).translate g.shift).carrier := by
+      _ = ((qJ            g.angle).translate g.shift).carrier := by
         exact d.image_segmentHull_carrier_of_direct (by simp [d])
 
 theorem image_equilateral_carrier (g : RigidPlacement) :
-    g '' equilateralWalk.toFiniteHull.carrier =
-      (((equilateralWalk.rotate
+    g '' qA.toFiniteHull.carrier =
+      (((qA.rotate
           (if g.mirror then g.angle - Real.pi / 3 else g.angle)).translate
         g.shift).toFiniteHull.carrier) := by
   cases hm : g.mirror
   · simpa [hm] using
       g.image_boundaryWalk_carrier_of_direct
-        (Q := equilateralWalk) (by simp [placementAllowed, hm])
+        (Q := qA             ) (by simp [qC, hm])
   · let d := RigidPlacement.direct g.angle g.shift
     have hreflect :
-        reflectX '' equilateralWalk.toFiniteHull.carrier =
-          (equilateralWalk.rotate (-(Real.pi / 3))).toFiniteHull.carrier := by
+        reflectX '' qA.toFiniteHull.carrier =
+          (qA.rotate              (-(Real.pi / 3))).toFiniteHull.carrier := by
       have hrotate0 :
-          (equilateralWalk.rotate 0).toFiniteHull.carrier =
-            equilateralWalk.toFiniteHull.carrier := by
+          (qA.rotate 0).toFiniteHull.carrier =
+            qA.toFiniteHull.carrier              := by
         rw [BoundaryWalk.rotate_toFiniteHull_carrier]
         simp [rot_apply]
       have h := reflectX_image_equilateral_carrier (0 : ℝ)
       rw [hrotate0] at h
       simpa only [neg_zero, zero_sub] using h
     calc
-      g '' equilateralWalk.toFiniteHull.carrier =
-          d '' (reflectX '' equilateralWalk.toFiniteHull.carrier) := by
+      g '' qA.toFiniteHull.carrier =
+          d '' (reflectX '' qA.toFiniteHull.carrier             ) := by
         rw [Set.image_image]
         congr 1
         funext p
         simp [d, apply_eq, linearPart, hm]; rfl
-      _ = d '' (equilateralWalk.rotate (-(Real.pi / 3))).toFiniteHull.carrier := by
+      _ = d '' (qA.rotate              (-(Real.pi / 3))).toFiniteHull.carrier := by
         rw [hreflect]
-      _ = (((equilateralWalk.rotate (-(Real.pi / 3))).rotate g.angle).translate
+      _ = (((qA.rotate (-(Real.pi / 3))).rotate g.angle).translate
           g.shift).toFiniteHull.carrier := by
         exact d.image_boundaryWalk_carrier_of_direct (by simp [d])
-          (equilateralWalk.rotate (-(Real.pi / 3)))
-      _ = (((equilateralWalk.rotate (g.angle - Real.pi / 3)).translate
+          (qA.rotate (-(Real.pi / 3)))
+      _ = (((qA.rotate (g.angle - Real.pi / 3)).translate
           g.shift).toFiniteHull.carrier) := by
         rw [BoundaryWalk.translate_toFiniteHull_carrier,
           BoundaryWalk.translate_toFiniteHull_carrier,
@@ -4483,62 +4483,62 @@ theorem image_equilateral_carrier (g : RigidPlacement) :
         congr 2
 
 theorem image_oneCap_carrier (g : RigidPlacement) (β : ℝ) :
-    g '' (oneCapWalk β).toFiniteHull.carrier =
-      (((oneCapWalk β).rotate
+    g '' (qB β).toFiniteHull.carrier =
+      (((qB β).rotate
           (if g.mirror then g.angle + Real.pi else g.angle)).translate
         (if g.mirror then
-          g.shift + rot g.angle ((oneCapWalk β).vertex 1)
+          g.shift + rot g.angle ((qB β).vertex 1)
         else g.shift)).toFiniteHull.carrier := by
   cases hm : g.mirror
   · simpa [hm] using
       g.image_boundaryWalk_carrier_of_direct
-        (Q := oneCapWalk β) (by simp [placementAllowed, hm])
-  · let q := (oneCapWalk β).vertex 1
+        (Q := qB         β) (by simp [qC, hm])
+  · let q := (qB β).vertex 1
     let d := RigidPlacement.direct g.angle g.shift
     let k := RigidPlacement.direct Real.pi q
-    have hd : placementAllowed .direct d := by simp [d]
-    have hk : placementAllowed .direct k := by simp [k]
-    have hdk : placementAllowed .direct (d.compose k) := hd.compose hk
+    have hd : qC               .direct d := by simp [d]
+    have hk : qC               .direct k := by simp [k]
+    have hdk : qC .direct (d.compose k) := hd.compose hk
     have hkimage :
-        k '' (oneCapWalk β).toFiniteHull.carrier =
-          (((oneCapWalk β).rotate Real.pi).translate q).toFiniteHull.carrier :=
-      k.image_boundaryWalk_carrier_of_direct hk (oneCapWalk β)
+        k '' (qB β).toFiniteHull.carrier =
+          (((qB β).rotate Real.pi).translate q).toFiniteHull.carrier :=
+      k.image_boundaryWalk_carrier_of_direct hk (qB β)
     calc
-      g '' (oneCapWalk β).toFiniteHull.carrier =
-          d '' (reflectX '' (oneCapWalk β).toFiniteHull.carrier) := by
+      g '' (qB β).toFiniteHull.carrier =
+          d '' (reflectX '' (qB         β).toFiniteHull.carrier) := by
         rw [Set.image_image]
         congr 1
         funext p
         simp [d, apply_eq, linearPart, hm]
         rfl
-      _ = d '' (((oneCapWalk β).rotate Real.pi).translate q).toFiniteHull.carrier := by
+      _ = d '' (((qB         β).rotate Real.pi).translate q).toFiniteHull.carrier := by
         rw [reflectX_image_oneCap_carrier_eq_direct]
-      _ = d '' (k '' (oneCapWalk β).toFiniteHull.carrier) := by
+      _ = d '' (k '' (qB         β).toFiniteHull.carrier) := by
         rw [hkimage]
-      _ = d.compose k '' (oneCapWalk β).toFiniteHull.carrier := by
+      _ = d.compose k '' (qB         β).toFiniteHull.carrier := by
         rw [Set.image_image]
         congr 1
         funext p
         exact (d.compose_apply k p).symm
-      _ = (((oneCapWalk β).rotate (g.angle + Real.pi)).translate
-          (g.shift + rot g.angle ((oneCapWalk β).vertex 1))).toFiniteHull.carrier := by
+      _ = (((qB β).rotate (g.angle + Real.pi)).translate
+          (g.shift + rot g.angle ((qB         β).vertex 1))).toFiniteHull.carrier := by
         simpa only [d, k, q, RigidPlacement.compose, RigidPlacement.direct, RigidPlacement.linearPart,
           RigidPlacement.linearPart_direct, Bool.xor_false, Bool.false_eq_true, if_false] using
-          (d.compose k).image_boundaryWalk_carrier_of_direct hdk (oneCapWalk β)
+          (d.compose k).image_boundaryWalk_carrier_of_direct hdk (qB β)
 
 end RigidPlacement
 
-def equilateralPolyline : Polyline 2 where
-  vertex := equilateralWalk.vertex
+def qz : Polyline 2 where
+  vertex := qA.vertex
 
 @[simp] theorem equilateralPolyline_edge_zero :
-    equilateralPolyline.edge 0 = (1 / 2 : ℝ) • unitVec 0 := by
-  change equilateralWalk.vertex 1 - equilateralWalk.vertex 0 = _
-  rw [equilateralWalk_vertex_zero, equilateralWalk_vertex_one_eq_unitVec]
+    qz.edge                  0 = (1 / 2 : ℝ) • unitVec 0 := by
+  change qA.vertex 1 - qA.vertex 0 = _
+  rw [equilateralWalk_vertex_zero, qx]
   simp [point]
 
 @[simp] theorem equilateralPolyline_edge_one :
-    equilateralPolyline.edge 1 =
+    qz.edge 1 =
       (1 / 2 : ℝ) • unitVec (2 * Real.pi / 3) := by
   change point (1 / 4) (Real.sqrt 3 / 4) - point (1 / 2) 0 = _
   have htwo : (2 * Real.pi / 3 : ℝ) = Real.pi - Real.pi / 3 := by
@@ -4549,86 +4549,86 @@ def equilateralPolyline : Polyline 2 where
       Real.cos_pi_div_three, Real.sin_pi_div_three]; ring
 
 @[simp] theorem equilateralPolyline_edgeLengthSum :
-    equilateralPolyline.edgeLengthSum = 1 := by
+    qz.edgeLengthSum                  = 1 := by
   rw [Polyline.edgeLengthSum, Fin.sum_univ_two]
   norm_num
 
 theorem equilateralPolyline_toFiniteHull_carrier :
-    equilateralPolyline.toFiniteHull.carrier =
-      equilateralWalk.toFiniteHull.carrier := by
+    qz.toFiniteHull.carrier =
+      qA.toFiniteHull.carrier              := by
   rfl
 
-def equilateralUnitPolyline : UnitPolyline where
+def zR : UnitPolyline where
   n := 2
-  path := equilateralPolyline
+  path := qz
   length_le_one := equilateralPolyline_edgeLengthSum.le
 
-def oneCapPolyline (β : ℝ) : Polyline 3 where
-  vertex := oneCapPathVertex β
+def zd (β : ℝ) : Polyline 3 where
+  vertex := qp β
 
 @[simp] theorem oneCapPolyline_edgeLengthSum (β : ℝ) :
-    (oneCapPolyline β).edgeLengthSum = 1 := by
-  change ∑ i : Fin 3, ‖oneCapPathStep β i‖ = 1
+    (zd             β).edgeLengthSum = 1 := by
+  change ∑ i : Fin 3, ‖qr β i‖ = 1
   exact oneCapPath_length β
 
 theorem oneCapPolyline_toFiniteHull_carrier (β : ℝ) :
-    (oneCapPolyline β).toFiniteHull.carrier =
-      (oneCapWalk β).toFiniteHull.carrier := by
-  change (oneCapPathHull β).carrier =
-    (oneCapWalk β).toFiniteHull.carrier
+    (zd β).toFiniteHull.carrier =
+      (qB         β).toFiniteHull.carrier := by
+  change (zV β).carrier =
+    (qB β).toFiniteHull.carrier
   exact oneCapPathHull_carrier_eq β
 
-def oneCapUnitPolyline (β : ℝ) : UnitPolyline where
+def zc (β : ℝ) : UnitPolyline where
   n := 3
-  path := oneCapPolyline β
+  path := zd β
   length_le_one := (oneCapPolyline_edgeLengthSum β).le
 
-namespace PlacesEveryUnitPolyline
+namespace qF
 
 theorem places_segmentHull {C : ConvexCover} {mode : MotionMode}
-    (hC : PlacesEveryUnitPolyline C mode) :
+    (hC : qF C mode) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧ g '' segmentHull.carrier ⊆ C.carrier := by
-  obtain ⟨g, hg, hseg⟩ := hC.placed_hull_subset segmentUnitPolyline
+      qC               mode g ∧ g '' qD.carrier          ⊆ C.carrier := by
+  obtain ⟨g, hg, hseg⟩ := hC.placed_hull_subset zZ
   refine ⟨g, hg, ?_⟩
-  rwa [segmentUnitPolyline, segmentPolyline_toFiniteHull_carrier] at hseg
+  rwa [zZ, segmentPolyline_toFiniteHull_carrier] at hseg
 
 theorem places_equilateral {C : ConvexCover} {mode : MotionMode}
-    (hC : PlacesEveryUnitPolyline C mode) :
+    (hC : qF C mode) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧
-        g '' equilateralWalk.toFiniteHull.carrier ⊆ C.carrier := by
-  obtain ⟨g, hg, heq⟩ := hC.placed_hull_subset equilateralUnitPolyline
+      qC mode g ∧
+        g '' qA.toFiniteHull.carrier              ⊆ C.carrier := by
+  obtain ⟨g, hg, heq⟩ := hC.placed_hull_subset zR
   refine ⟨g, hg, ?_⟩
-  rwa [equilateralUnitPolyline,
+  rwa [zR,
     equilateralPolyline_toFiniteHull_carrier] at heq
 
 theorem places_oneCap {C : ConvexCover} {mode : MotionMode}
-    (hC : PlacesEveryUnitPolyline C mode) (β : ℝ) :
+    (hC : qF C mode) (β : ℝ) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧
-        g '' (oneCapWalk β).toFiniteHull.carrier ⊆ C.carrier := by
-  obtain ⟨g, hg, hcap⟩ := hC.placed_hull_subset (oneCapUnitPolyline β)
+      qC mode g ∧
+        g '' (qB         β).toFiniteHull.carrier ⊆ C.carrier := by
+  obtain ⟨g, hg, hcap⟩ := hC.placed_hull_subset (zc β)
   refine ⟨g, hg, ?_⟩
-  rwa [oneCapUnitPolyline, oneCapPolyline_toFiniteHull_carrier] at hcap
+  rwa [zc, oneCapPolyline_toFiniteHull_carrier] at hcap
 
 theorem exists_placed_oneCap_of_reflectionAllowed {C : ConvexCover}
-    (hC : PlacesEveryUnitPolyline C .reflectionAllowed) (β : ℝ) :
+    (hC : qF C .reflectionAllowed) (β : ℝ) :
     ∃ φ : ℝ, ∃ t : Point,
-      ((((oneCapWalk β).rotate φ).translate t).toFiniteHull.carrier ⊆
+      ((((qB β).rotate φ).translate t).toFiniteHull.carrier ⊆
         C.carrier) := by
   obtain ⟨g, -, hcap⟩ := hC.places_oneCap β
   refine ⟨if g.mirror then g.angle + Real.pi else g.angle,
     if g.mirror then
-      g.shift + rot g.angle ((oneCapWalk β).vertex 1)
+      g.shift + rot g.angle ((qB β).vertex 1)
     else g.shift, ?_⟩
   rwa [← g.image_oneCap_carrier β]
 
 theorem exists_placed_segment_equilateral {C : ConvexCover}
-    (hC : PlacesEveryUnitPolyline C .reflectionAllowed) :
+    (hC : qF C .reflectionAllowed) :
     ∃ α β : ℝ, ∃ tS tE : Point,
-      ((segmentHullAt α).translate tS).carrier ⊆ C.carrier ∧
-      (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+      ((qJ α).translate tS).carrier ⊆ C.carrier ∧
+      (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
         C.carrier) := by
   obtain ⟨gS, -, hS⟩ := hC.places_segmentHull
   obtain ⟨gE, -, hE⟩ := hC.places_equilateral
@@ -4639,10 +4639,10 @@ theorem exists_placed_segment_equilateral {C : ConvexCover}
   · rwa [← gE.image_equilateral_carrier]
 
 theorem exists_centered_placed_segment_equilateral {C : ConvexCover}
-    (hC : PlacesEveryUnitPolyline C .reflectionAllowed) :
+    (hC : qF C .reflectionAllowed) :
     ∃ α β : ℝ, ∃ tS tE : Point,
-      ((segmentHullAt α).translate tS).carrier ⊆ C.carrier ∧
-      (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+      ((qJ α).translate tS).carrier ⊆ C.carrier ∧
+      (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
         C.carrier) ∧
       β - α ∈ Set.Ico (-Real.pi / 6) (Real.pi / 6) := by
   obtain ⟨α, β, tS, tE, hS, hE⟩ :=
@@ -4656,60 +4656,60 @@ theorem exists_centered_placed_segment_equilateral {C : ConvexCover}
       hEeq, ← BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
     exact hE
 
-end PlacesEveryUnitPolyline
+end qF
 
-namespace UniversalForUnitWorms
+namespace qK
 
 theorem places_segmentHull {C : ConvexCover} {mode : MotionMode}
-    (hC : UniversalForUnitWorms C mode) :
+    (hC : qK C mode) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧ g '' segmentHull.carrier ⊆ C.carrier :=
+      qC mode g ∧ g '' qD.carrier ⊆ C.carrier :=
   hC.placesEveryUnitPolyline.places_segmentHull
 
 theorem places_equilateral {C : ConvexCover} {mode : MotionMode}
-    (hC : UniversalForUnitWorms C mode) :
+    (hC : qK C mode) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧
-        g '' equilateralWalk.toFiniteHull.carrier ⊆ C.carrier :=
+      qC mode g ∧
+        g '' qA.toFiniteHull.carrier ⊆ C.carrier :=
   hC.placesEveryUnitPolyline.places_equilateral
 
 theorem places_oneCap {C : ConvexCover} {mode : MotionMode}
-    (hC : UniversalForUnitWorms C mode) (β : ℝ) :
+    (hC : qK C mode) (β : ℝ) :
     ∃ g : RigidPlacement,
-      placementAllowed mode g ∧
-        g '' (oneCapWalk β).toFiniteHull.carrier ⊆ C.carrier :=
+      qC mode g ∧
+        g '' (qB β).toFiniteHull.carrier ⊆ C.carrier :=
   hC.placesEveryUnitPolyline.places_oneCap β
 
 theorem exists_placed_oneCap_of_reflectionAllowed {C : ConvexCover}
-    (hC : UniversalForUnitWorms C .reflectionAllowed) (β : ℝ) :
+    (hC : qK C .reflectionAllowed) (β : ℝ) :
     ∃ φ : ℝ, ∃ t : Point,
-      ((((oneCapWalk β).rotate φ).translate t).toFiniteHull.carrier ⊆
+      ((((qB β).rotate φ).translate t).toFiniteHull.carrier ⊆
         C.carrier) := by
   obtain ⟨g, -, hcap⟩ := hC.places_oneCap β
   refine ⟨if g.mirror then g.angle + Real.pi else g.angle,
     if g.mirror then
-      g.shift + rot g.angle ((oneCapWalk β).vertex 1)
+      g.shift + rot g.angle ((qB β).vertex 1)
     else g.shift, ?_⟩
   rwa [← g.image_oneCap_carrier β]
 
 theorem exists_placed_segment_equilateral {C : ConvexCover}
-    (hC : UniversalForUnitWorms C .reflectionAllowed) :
+    (hC : qK C .reflectionAllowed) :
     ∃ α β : ℝ, ∃ tS tE : Point,
-      ((segmentHullAt α).translate tS).carrier ⊆ C.carrier ∧
-      (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+      ((qJ α).translate tS).carrier ⊆ C.carrier ∧
+      (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
         C.carrier) :=
   hC.placesEveryUnitPolyline.exists_placed_segment_equilateral
 
 theorem exists_centered_placed_segment_equilateral {C : ConvexCover}
-    (hC : UniversalForUnitWorms C .reflectionAllowed) :
+    (hC : qK C .reflectionAllowed) :
     ∃ α β : ℝ, ∃ tS tE : Point,
-      ((segmentHullAt α).translate tS).carrier ⊆ C.carrier ∧
-      (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+      ((qJ α).translate tS).carrier ⊆ C.carrier ∧
+      (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
         C.carrier) ∧
       β - α ∈ Set.Ico (-Real.pi / 6) (Real.pi / 6) :=
   hC.placesEveryUnitPolyline.exists_centered_placed_segment_equilateral
 
-end UniversalForUnitWorms
+end qK
 
 end
 
@@ -4736,28 +4736,28 @@ theorem compose_image (g h : RigidPlacement) (s : Set Point) :
 
 end RigidPlacement
 
-namespace PlacesEveryUnitPolyline
+namespace qF
 
 theorem exists_common_normalized_segment_equilateral
-    {C : ConvexCover} (hC : PlacesEveryUnitPolyline C .reflectionAllowed)
+    {C : ConvexCover} (hC : qF C .reflectionAllowed)
     (α β : ℝ) (tS tE : Point)
-    (hS : ((segmentHullAt α).translate tS).carrier ⊆ C.carrier)
-    (hE : (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+    (hS : ((qJ α).translate tS).carrier ⊆ C.carrier)
+    (hE : (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
       C.carrier)) :
     ∃ C' : ConvexCover, ∃ tE' : Point,
-      PlacesEveryUnitPolyline C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
-      segmentHull.carrier ⊆ C'.carrier ∧
-      (((equilateralWalk.rotate (β - α)).toFiniteHull.translate tE').carrier ⊆
+      qF C' .reflectionAllowed ∧
+      qt C' = qt C ∧
+      qD.carrier ⊆ C'.carrier ∧
+      (((qA.rotate (β - α)).toFiniteHull.translate tE').carrier ⊆
         C'.carrier) := by
   let gS := RigidPlacement.direct α tS
   let gE := RigidPlacement.direct β tE
   let h := gS.inverse
   let gRel := h.compose gE
-  have hgS : placementAllowed .direct gS := by simp [gS]
-  have hgE : placementAllowed .direct gE := by simp [gE]
-  have hh : placementAllowed .reflectionAllowed h := by simp
-  have hgRel : placementAllowed .direct gRel := by
+  have hgS : qC               .direct gS := by simp [gS]
+  have hgE : qC               .direct gE := by simp [gE]
+  have hh : qC               .reflectionAllowed h := by simp
+  have hgRel : qC               .direct gRel := by
     exact hgS.inverse.compose hgE
   have hangle : gRel.angle = β - α := by
     change -α + β = β - α
@@ -4765,25 +4765,25 @@ theorem exists_common_normalized_segment_equilateral
   refine ⟨C.transform h, gRel.shift, hC.transform h hh,
     C.coverArea_transform h, ?_, ?_⟩
   · have himage :
-        h '' ((segmentHullAt α).translate tS).carrier ⊆ h '' C.carrier :=
+        h '' ((qJ α).translate tS).carrier ⊆ h '' C.carrier :=
       Set.image_mono hS
     have hSimage :
-        gS '' segmentHull.carrier =
-          ((segmentHullAt α).translate tS).carrier := by
+        gS '' qD.carrier =
+          ((qJ            α).translate tS).carrier := by
       exact gS.image_segmentHull_carrier_of_direct hgS
     rw [← hSimage] at himage
-    change gS.inverse '' (gS '' segmentHull.carrier) ⊆
+    change gS.inverse '' (gS '' qD.carrier) ⊆
       gS.inverse '' C.carrier at himage
     rw [gS.inverse_image_image] at himage
     exact himage
   · have himage :
-        h '' (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier) ⊆
+        h '' (((qA.rotate β).translate tE).toFiniteHull.carrier) ⊆
           h '' C.carrier :=
       Set.image_mono hE
     have hEimage :
-        gE '' equilateralWalk.toFiniteHull.carrier =
-          ((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier := by
-      exact gE.image_boundaryWalk_carrier_of_direct hgE equilateralWalk
+        gE '' qA.toFiniteHull.carrier =
+          ((qA.rotate              β).translate tE).toFiniteHull.carrier := by
+      exact gE.image_boundaryWalk_carrier_of_direct hgE qA
     rw [← hEimage] at himage
     rw [← h.compose_image gE] at himage
     rw [gRel.image_boundaryWalk_carrier_of_direct hgRel, hangle] at himage
@@ -4792,25 +4792,25 @@ theorem exists_common_normalized_segment_equilateral
     exact himage
 
 theorem exists_whole_reflected_segment_equilateral
-    {C : ConvexCover} (hC : PlacesEveryUnitPolyline C .reflectionAllowed)
+    {C : ConvexCover} (hC : qF C .reflectionAllowed)
     (α β : ℝ) (tS tE : Point)
-    (hS : ((segmentHullAt α).translate tS).carrier ⊆ C.carrier)
-    (hE : ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier ⊆
+    (hS : ((qJ α).translate tS).carrier ⊆ C.carrier)
+    (hE : ((qA.rotate β).toFiniteHull.translate tE).carrier ⊆
       C.carrier) :
     ∃ C' : ConvexCover, ∃ tS' tE' : Point,
-      PlacesEveryUnitPolyline C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
-      ((segmentHullAt (-α)).translate tS').carrier ⊆ C'.carrier ∧
-      ((equilateralWalk.rotate (-β - Real.pi / 3)).toFiniteHull.translate tE').carrier ⊆
+      qF C' .reflectionAllowed ∧
+      qt C' = qt C ∧
+      ((qJ (-α)).translate tS').carrier ⊆ C'.carrier ∧
+      ((qA.rotate (-β - Real.pi / 3)).toFiniteHull.translate tE').carrier ⊆
         C'.carrier := by
   let j := RigidPlacement.reflected 0 0
   let gS := RigidPlacement.direct α tS
   let gE := RigidPlacement.direct β tE
   let rS := j.compose gS
   let rE := j.compose gE
-  have hj : placementAllowed .reflectionAllowed j := by simp
-  have hgS : placementAllowed .direct gS := by simp [gS]
-  have hgE : placementAllowed .direct gE := by simp [gE]
+  have hj : qC               .reflectionAllowed j := by simp
+  have hgS : qC               .direct gS := by simp [gS]
+  have hgE : qC               .direct gE := by simp [gE]
   have hrSangle : rS.angle = -α := by
     dsimp [rS, j, gS, RigidPlacement.compose, RigidPlacement.reflected,
       RigidPlacement.direct]
@@ -4824,23 +4824,23 @@ theorem exists_whole_reflected_segment_equilateral
   refine ⟨C.transform j, rS.shift, rE.shift, hC.transform j hj,
     C.coverArea_transform j, ?_, ?_⟩
   · have himage :
-        j '' ((segmentHullAt α).translate tS).carrier ⊆ j '' C.carrier :=
+        j '' ((qJ α).translate tS).carrier ⊆ j '' C.carrier :=
       Set.image_mono hS
     have hSimage :
-        gS '' segmentHull.carrier =
-          ((segmentHullAt α).translate tS).carrier := by
+        gS '' qD.carrier =
+          ((qJ            α).translate tS).carrier := by
       exact gS.image_segmentHull_carrier_of_direct hgS
     rw [← hSimage, ← j.compose_image gS,
       rS.image_segmentHull_carrier, hrSangle] at himage
     exact himage
   · have himage :
-        j '' ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier ⊆
+        j '' ((qA.rotate β).toFiniteHull.translate tE).carrier ⊆
           j '' C.carrier := Set.image_mono hE
     have hEimage :
-        gE '' equilateralWalk.toFiniteHull.carrier =
-          ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier := by
+        gE '' qA.toFiniteHull.carrier =
+          ((qA.rotate              β).toFiniteHull.translate tE).carrier := by
       rw [← BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
-      exact gE.image_boundaryWalk_carrier_of_direct hgE equilateralWalk
+      exact gE.image_boundaryWalk_carrier_of_direct hgE qA
     rw [← hEimage, ← j.compose_image gE,
       rE.image_equilateral_carrier, hrEangle,
       BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
@@ -4848,13 +4848,13 @@ theorem exists_whole_reflected_segment_equilateral
     exact himage
 
 theorem exists_nonnegative_normalized_segment_equilateral
-    {C : ConvexCover} (hC : PlacesEveryUnitPolyline C .reflectionAllowed) :
+    {C : ConvexCover} (hC : qF C .reflectionAllowed) :
     ∃ C' : ConvexCover, ∃ θ : ℝ, ∃ tE : Point,
-      PlacesEveryUnitPolyline C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
+      qF C' .reflectionAllowed ∧
+      qt C' = qt C ∧
       0 ≤ θ ∧ θ ≤ Real.pi / 6 ∧
-      segmentHull.carrier ⊆ C'.carrier ∧
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE).carrier ⊆
+      qD.carrier ⊆ C'.carrier ∧
+      ((qA.rotate θ).toFiniteHull.translate tE).carrier ⊆
         C'.carrier := by
   obtain ⟨α, β, tS, tE, hS, hE, hangle⟩ :=
     hC.exists_centered_placed_segment_equilateral
@@ -4869,25 +4869,25 @@ theorem exists_nonnegative_normalized_segment_equilateral
         exact hE
     let αR : ℝ := -α
     let βR : ℝ := -β - Real.pi / 3
-    have hSsym := segmentHullAt_int_pi_translationEquivalent αR (-1)
-    have hEsym := equilateral_int_thirdTurn_translationEquivalent βR (-1)
+    have hSsym := qd αR (-1)
+    have hEsym := qZ βR (-1)
     obtain ⟨tS', htS'⟩ := hSsym.target_vadd tSR
     obtain ⟨tE', htE'⟩ := hEsym.target_vadd tER
     have hSrebase :
-        ((segmentHullAt (αR - Real.pi)).translate tS').carrier =
-          ((segmentHullAt αR).translate tSR).carrier := by
+        ((qJ (αR - Real.pi)).translate tS').carrier =
+          ((qJ            αR).translate tSR).carrier := by
       simpa [FiniteHull.carrier_translate, sub_eq_add_neg] using htS'
     have hErebase :
-        ((equilateralWalk.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
+        ((qA.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
             tE').carrier =
-          ((equilateralWalk.rotate βR).toFiniteHull.translate tER).carrier := by
+          ((qA.rotate              βR).toFiniteHull.translate tER).carrier := by
       simpa [FiniteHull.carrier_translate, sub_eq_add_neg] using htE'
     have hSR' :
-        ((segmentHullAt (αR - Real.pi)).translate tS').carrier ⊆ CR.carrier := by
+        ((qJ            (αR - Real.pi)).translate tS').carrier ⊆ CR.carrier := by
       rw [hSrebase]
       exact hSR
     have hER' :
-        ((equilateralWalk.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
+        ((qA.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
             tE').carrier ⊆ CR.carrier := by
       rw [hErebase]
       exact hER
@@ -4905,30 +4905,30 @@ theorem exists_nonnegative_normalized_segment_equilateral
       neg_nonneg.2 hneg.le, ?_, hS', hE'⟩
     linarith [hangle.1]
 
-end PlacesEveryUnitPolyline
+end qF
 
-namespace UniversalForUnitWorms
+namespace qK
 
 theorem exists_common_normalized_segment_equilateral
-    {C : ConvexCover} (hC : UniversalForUnitWorms C .reflectionAllowed)
+    {C : ConvexCover} (hC : qK C .reflectionAllowed)
     (α β : ℝ) (tS tE : Point)
-    (hS : ((segmentHullAt α).translate tS).carrier ⊆ C.carrier)
-    (hE : (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier ⊆
+    (hS : ((qJ α).translate tS).carrier ⊆ C.carrier)
+    (hE : (((qA.rotate β).translate tE).toFiniteHull.carrier ⊆
       C.carrier)) :
     ∃ C' : ConvexCover, ∃ tE' : Point,
-      UniversalForUnitWorms C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
-      segmentHull.carrier ⊆ C'.carrier ∧
-      (((equilateralWalk.rotate (β - α)).toFiniteHull.translate tE').carrier ⊆
+      qK C' .reflectionAllowed ∧
+      qt C' = qt C ∧
+      qD.carrier ⊆ C'.carrier ∧
+      (((qA.rotate (β - α)).toFiniteHull.translate tE').carrier ⊆
         C'.carrier) := by
   let gS := RigidPlacement.direct α tS
   let gE := RigidPlacement.direct β tE
   let h := gS.inverse
   let gRel := h.compose gE
-  have hgS : placementAllowed .direct gS := by simp [gS]
-  have hgE : placementAllowed .direct gE := by simp [gE]
-  have hh : placementAllowed .reflectionAllowed h := by simp
-  have hgRel : placementAllowed .direct gRel := by
+  have hgS : qC               .direct gS := by simp [gS]
+  have hgE : qC               .direct gE := by simp [gE]
+  have hh : qC               .reflectionAllowed h := by simp
+  have hgRel : qC               .direct gRel := by
     exact hgS.inverse.compose hgE
   have hangle : gRel.angle = β - α := by
     change -α + β = β - α
@@ -4936,25 +4936,25 @@ theorem exists_common_normalized_segment_equilateral
   refine ⟨C.transform h, gRel.shift, hC.transform h hh,
     C.coverArea_transform h, ?_, ?_⟩
   · have himage :
-        h '' ((segmentHullAt α).translate tS).carrier ⊆ h '' C.carrier :=
+        h '' ((qJ α).translate tS).carrier ⊆ h '' C.carrier :=
       Set.image_mono hS
     have hSimage :
-        gS '' segmentHull.carrier =
-          ((segmentHullAt α).translate tS).carrier := by
+        gS '' qD.carrier =
+          ((qJ            α).translate tS).carrier := by
       exact gS.image_segmentHull_carrier_of_direct hgS
     rw [← hSimage] at himage
-    change gS.inverse '' (gS '' segmentHull.carrier) ⊆
+    change gS.inverse '' (gS '' qD.carrier) ⊆
       gS.inverse '' C.carrier at himage
     rw [gS.inverse_image_image] at himage
     exact himage
   · have himage :
-        h '' (((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier) ⊆
+        h '' (((qA.rotate β).translate tE).toFiniteHull.carrier) ⊆
           h '' C.carrier :=
       Set.image_mono hE
     have hEimage :
-        gE '' equilateralWalk.toFiniteHull.carrier =
-          ((equilateralWalk.rotate β).translate tE).toFiniteHull.carrier := by
-      exact gE.image_boundaryWalk_carrier_of_direct hgE equilateralWalk
+        gE '' qA.toFiniteHull.carrier =
+          ((qA.rotate              β).translate tE).toFiniteHull.carrier := by
+      exact gE.image_boundaryWalk_carrier_of_direct hgE qA
     rw [← hEimage] at himage
     rw [← h.compose_image gE] at himage
     rw [gRel.image_boundaryWalk_carrier_of_direct hgRel, hangle] at himage
@@ -4963,25 +4963,25 @@ theorem exists_common_normalized_segment_equilateral
     exact himage
 
 theorem exists_whole_reflected_segment_equilateral
-    {C : ConvexCover} (hC : UniversalForUnitWorms C .reflectionAllowed)
+    {C : ConvexCover} (hC : qK C .reflectionAllowed)
     (α β : ℝ) (tS tE : Point)
-    (hS : ((segmentHullAt α).translate tS).carrier ⊆ C.carrier)
-    (hE : ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier ⊆
+    (hS : ((qJ α).translate tS).carrier ⊆ C.carrier)
+    (hE : ((qA.rotate β).toFiniteHull.translate tE).carrier ⊆
       C.carrier) :
     ∃ C' : ConvexCover, ∃ tS' tE' : Point,
-      UniversalForUnitWorms C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
-      ((segmentHullAt (-α)).translate tS').carrier ⊆ C'.carrier ∧
-      ((equilateralWalk.rotate (-β - Real.pi / 3)).toFiniteHull.translate tE').carrier ⊆
+      qK C' .reflectionAllowed ∧
+      qt C' = qt C ∧
+      ((qJ (-α)).translate tS').carrier ⊆ C'.carrier ∧
+      ((qA.rotate (-β - Real.pi / 3)).toFiniteHull.translate tE').carrier ⊆
         C'.carrier := by
   let j := RigidPlacement.reflected 0 0
   let gS := RigidPlacement.direct α tS
   let gE := RigidPlacement.direct β tE
   let rS := j.compose gS
   let rE := j.compose gE
-  have hj : placementAllowed .reflectionAllowed j := by simp
-  have hgS : placementAllowed .direct gS := by simp [gS]
-  have hgE : placementAllowed .direct gE := by simp [gE]
+  have hj : qC               .reflectionAllowed j := by simp
+  have hgS : qC               .direct gS := by simp [gS]
+  have hgE : qC               .direct gE := by simp [gE]
   have hrSangle : rS.angle = -α := by
     dsimp [rS, j, gS, RigidPlacement.compose, RigidPlacement.reflected,
       RigidPlacement.direct]
@@ -4995,23 +4995,23 @@ theorem exists_whole_reflected_segment_equilateral
   refine ⟨C.transform j, rS.shift, rE.shift, hC.transform j hj,
     C.coverArea_transform j, ?_, ?_⟩
   · have himage :
-        j '' ((segmentHullAt α).translate tS).carrier ⊆ j '' C.carrier :=
+        j '' ((qJ α).translate tS).carrier ⊆ j '' C.carrier :=
       Set.image_mono hS
     have hSimage :
-        gS '' segmentHull.carrier =
-          ((segmentHullAt α).translate tS).carrier := by
+        gS '' qD.carrier =
+          ((qJ            α).translate tS).carrier := by
       exact gS.image_segmentHull_carrier_of_direct hgS
     rw [← hSimage, ← j.compose_image gS,
       rS.image_segmentHull_carrier, hrSangle] at himage
     exact himage
   · have himage :
-        j '' ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier ⊆
+        j '' ((qA.rotate β).toFiniteHull.translate tE).carrier ⊆
           j '' C.carrier := Set.image_mono hE
     have hEimage :
-        gE '' equilateralWalk.toFiniteHull.carrier =
-          ((equilateralWalk.rotate β).toFiniteHull.translate tE).carrier := by
+        gE '' qA.toFiniteHull.carrier =
+          ((qA.rotate              β).toFiniteHull.translate tE).carrier := by
       rw [← BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
-      exact gE.image_boundaryWalk_carrier_of_direct hgE equilateralWalk
+      exact gE.image_boundaryWalk_carrier_of_direct hgE qA
     rw [← hEimage, ← j.compose_image gE,
       rE.image_equilateral_carrier, hrEangle,
       BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
@@ -5019,13 +5019,13 @@ theorem exists_whole_reflected_segment_equilateral
     exact himage
 
 theorem exists_nonnegative_normalized_segment_equilateral
-    {C : ConvexCover} (hC : UniversalForUnitWorms C .reflectionAllowed) :
+    {C : ConvexCover} (hC : qK C .reflectionAllowed) :
     ∃ C' : ConvexCover, ∃ θ : ℝ, ∃ tE : Point,
-      UniversalForUnitWorms C' .reflectionAllowed ∧
-      coverArea C' = coverArea C ∧
+      qK C' .reflectionAllowed ∧
+      qt C' = qt C ∧
       0 ≤ θ ∧ θ ≤ Real.pi / 6 ∧
-      segmentHull.carrier ⊆ C'.carrier ∧
-      ((equilateralWalk.rotate θ).toFiniteHull.translate tE).carrier ⊆
+      qD.carrier ⊆ C'.carrier ∧
+      ((qA.rotate θ).toFiniteHull.translate tE).carrier ⊆
         C'.carrier := by
   obtain ⟨α, β, tS, tE, hS, hE, hangle⟩ :=
     hC.exists_centered_placed_segment_equilateral
@@ -5040,25 +5040,25 @@ theorem exists_nonnegative_normalized_segment_equilateral
         exact hE
     let αR : ℝ := -α
     let βR : ℝ := -β - Real.pi / 3
-    have hSsym := segmentHullAt_int_pi_translationEquivalent αR (-1)
-    have hEsym := equilateral_int_thirdTurn_translationEquivalent βR (-1)
+    have hSsym := qd αR (-1)
+    have hEsym := qZ βR (-1)
     obtain ⟨tS', htS'⟩ := hSsym.target_vadd tSR
     obtain ⟨tE', htE'⟩ := hEsym.target_vadd tER
     have hSrebase :
-        ((segmentHullAt (αR - Real.pi)).translate tS').carrier =
-          ((segmentHullAt αR).translate tSR).carrier := by
+        ((qJ (αR - Real.pi)).translate tS').carrier =
+          ((qJ            αR).translate tSR).carrier := by
       simpa [FiniteHull.carrier_translate, sub_eq_add_neg] using htS'
     have hErebase :
-        ((equilateralWalk.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
+        ((qA.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
             tE').carrier =
-          ((equilateralWalk.rotate βR).toFiniteHull.translate tER).carrier := by
+          ((qA.rotate              βR).toFiniteHull.translate tER).carrier := by
       simpa [FiniteHull.carrier_translate, sub_eq_add_neg] using htE'
     have hSR' :
-        ((segmentHullAt (αR - Real.pi)).translate tS').carrier ⊆ CR.carrier := by
+        ((qJ            (αR - Real.pi)).translate tS').carrier ⊆ CR.carrier := by
       rw [hSrebase]
       exact hSR
     have hER' :
-        ((equilateralWalk.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
+        ((qA.rotate (βR - 2 * Real.pi / 3)).toFiniteHull.translate
             tE').carrier ⊆ CR.carrier := by
       rw [hErebase]
       exact hER
@@ -5076,7 +5076,7 @@ theorem exists_nonnegative_normalized_segment_equilateral
       neg_nonneg.2 hneg.le, ?_, hS', hE'⟩
     linarith [hangle.1]
 
-end UniversalForUnitWorms
+end qK
 
 end
 
@@ -5098,14 +5098,14 @@ private abbrev Time := Set.Icc (0 : ℝ) 1
 
 private def point (x y : ℝ) : ℝ² := WithLp.toLp 2 ![x,y]
 
-private lemma point_zero (x y : ℝ) : point x y 0 = x := rfl
+private lemma zm (x y : ℝ) : point x y 0 = x := rfl
 
-private lemma point_one (x y : ℝ) : point x y 1 = y := rfl
+private lemma zo (x y : ℝ) : point x y 1 = y := rfl
 
 private noncomputable def worm (t : Time) : ℝ² :=
   point (min t.val (1/2)) (max (t.val - 1/2) 0)
 
-private lemma sum_coords (t : ℝ) : min t (1/2) + max (t - 1/2) 0 = t := by
+private lemma zl         (t : ℝ) : min t (1/2) + max (t - 1/2) 0 = t := by
   by_cases ht : t ≤ 1/2
   · rw [min_eq_left ht, max_eq_right (sub_nonpos.2 ht), add_zero]
   · rw [min_eq_right (le_of_not_ge ht), max_eq_left (sub_nonneg.2 (le_of_not_ge ht))]
@@ -5123,10 +5123,10 @@ private lemma worm_lipschitz : LipschitzWith 1 worm := by
     max_le_max_right _ (sub_le_sub_right hst _)
   apply (sq_le_sq₀ dist_nonneg dist_nonneg).1
   rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Subtype.dist_eq]
-  simp only [worm, point_zero, point_one, Real.dist_eq, sq_abs]
+  simp only [worm, zm, zo, Real.dist_eq, sq_abs]
   have hsum : min t.val (1/2) - min s.val (1/2) +
        (max (t.val - 1/2) 0 - max (s.val - 1/2) 0) = t.val - s.val := by
-    linarith only [sum_coords s.val,sum_coords t.val]
+    linarith only [zl s.val,zl t.val]
   calc
     _ ≤ (min t.val (1/2) - min s.val (1/2) +
         (max (t.val - 1/2) 0 - max (s.val - 1/2) 0)) ^ 2 := by
@@ -5155,7 +5155,7 @@ private lemma ball_in_convexHull : Metric.closedBall center (1/16) ⊆ convexHul
   have hs : dist z center ^ 2 ≤ (1/16 : ℝ) ^ 2 :=
     (sq_le_sq₀ dist_nonneg (by norm_num)).2 hd
   rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two] at hs
-  simp only [center, point_zero, point_one, Real.dist_eq, sq_abs] at hs
+  simp only [center, zm, zo, Real.dist_eq, sq_abs] at hs
   have hxAbs : |z 0 - 3/8| ≤ 1/16 := by
     apply (sq_le_sq₀ (abs_nonneg _) (by norm_num)).1
     rw [sq_abs]
@@ -5445,7 +5445,7 @@ open scoped ENNReal EuclideanGeometry
 
 noncomputable section
 
-private abbrev toComplex : ℝ² ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
+private abbrev qe : ℝ² ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
 
 /-- Every finite-area convex cover can be translated and closed to obtain a
 compact convex cover of the same area. -/
@@ -5470,23 +5470,23 @@ lemma places_rectifiable_worm
     (f : ℝ → ℂ) (hf : ContinuousOn f (Icc (0 : ℝ) 1))
     (hvar : eVariationOn f (Icc (0 : ℝ) 1) ≤ 1) :
     ∃ (l : ℂ ≃ₗᵢ[ℝ] ℂ) (a : ℂ),
-      (fun z ↦ l z + a) '' (f '' Icc 0 1) ⊆ toComplex '' Y := by
+      (fun z ↦ l z + a) '' (f '' Icc 0 1) ⊆ qe        '' Y := by
   obtain ⟨g, hglip, htrace⟩ := variation_to_lipschitz f hf hvar
-  let w : Icc (0 : ℝ) 1 → ℝ² := fun t ↦ toComplex.symm (g t)
+  let w : Icc (0 : ℝ) 1 → ℝ² := fun t ↦ qe.symm (g t)
   have hw : LipschitzWith 1 w := by
-    simpa [w, Function.comp_def] using toComplex.symm.isometry.lipschitz.comp hglip
+    simpa [w, Function.comp_def] using qe.symm.isometry.lipschitz.comp hglip
   obtain ⟨e, v, _, hCover⟩ := hY.2 (range w) ⟨w, hw, rfl⟩
-  let l := (toComplex.symm.trans e.symm).trans toComplex
-  let a := -toComplex (e.symm v)
+  let l := (qe.symm.trans e.symm).trans qe
+  let a := -qe (e.symm v)
   refine ⟨l, a, ?_⟩
   rintro _ ⟨z, hz, rfl⟩
   obtain ⟨t, ht⟩ := htrace hz
   obtain ⟨y, hy, heq⟩ := hCover ⟨t, rfl⟩
   refine ⟨y, hy, ?_⟩
-  have hey : y = e.symm (toComplex.symm z - v) := by
+  have hey : y = e.symm (qe.symm        z - v) := by
     apply e.injective
     simp only [LinearIsometryEquiv.apply_symm_apply]
-    change e y + v = toComplex.symm (g t) at heq
+    change e y + v = qe.symm (g t) at heq
     rw [ht] at heq
     exact eq_sub_of_add_eq heq
   rw [hey, map_sub, map_sub, sub_eq_add_neg]
@@ -5507,20 +5507,20 @@ lemma lower_bound_transfer
   · simp [htop]
   obtain ⟨Y, hY, hconvY, hcompactY, hnonemptyY, hvol⟩ :=
     compact_cover_of_finite_area hX hconv (lt_top_iff_ne_top.mpr htop)
-  have hVol : volume (toComplex '' Y) = volume Y := by
-    have hp : toComplex '' Y = toComplex.symm ⁻¹' Y := by
+  have hVol : volume (qe        '' Y) = volume Y := by
+    have hp : qe        '' Y = qe.symm        ⁻¹' Y := by
       ext z
       constructor
       · rintro ⟨y, hy, rfl⟩
-        change toComplex.symm (toComplex y) ∈ Y
-        rwa [toComplex.symm_apply_apply]
+        change qe.symm (qe y) ∈ Y
+        rwa [qe.symm_apply_apply]
       · intro hz
-        exact ⟨toComplex.symm z, hz, toComplex.apply_symm_apply z⟩
+        exact ⟨qe.symm z, hz, qe.apply_symm_apply z⟩
     rw [hp]
-    exact toComplex.symm.measurePreserving.measure_preimage hcompactY.measurableSet.nullMeasurableSet
+    exact qe.symm.measurePreserving.measure_preimage hcompactY.measurableSet.nullMeasurableSet
   rw [← hvol, ← hVol]
-  exact bound (toComplex '' Y) (hnonemptyY.image toComplex)
-    (hcompactY.image toComplex.continuous) (hconvY.linear_image toComplex.toLinearMap)
+  exact bound (qe '' Y) (hnonemptyY.image qe)
+    (hcompactY.image qe.continuous) (hconvY.linear_image qe.toLinearMap)
     (places_rectifiable_worm hY)
 
 end
@@ -5533,28 +5533,28 @@ namespace OMA.MoserScalar
 
 open Set
 
-private def derivSign (cosine : Bool) (k : ℕ) : ℤ :=
+private def za (cosine : Bool) (k : ℕ) : ℤ :=
   if k % 2 = (if cosine then 0 else 1)
     then (-1) ^ (k / 2)
     else 0
 
 private def series (cosine : Bool) (x : ℚ) : ℚ :=
-  ∑ k ∈ Finset.range 41, (derivSign cosine k : ℚ) * x ^ k / k.factorial
+  ∑ k ∈ Finset.range 41, (za cosine k : ℚ) * x ^ k / k.factorial
 
 private noncomputable def realTrig (cosine : Bool) : ℝ → ℝ :=
   if cosine then Real.cos else Real.sin
 
 private lemma derivative_zero (c : Bool) (k : ℕ) :
-    iteratedDeriv k (realTrig c) 0 = (derivSign c k : ℝ) := by
+    iteratedDeriv k (realTrig c) 0 = (za        c k : ℝ) := by
   have hk : k = 2 * (k / 2) ∨ k = 2 * (k / 2) + 1 := by omega
   generalize hj : k / 2 = j at hk
   rcases hk with h | h <;> subst k <;> cases c <;>
-    simp [realTrig, derivSign, Real.iteratedDeriv_even_sin, Real.iteratedDeriv_even_cos,
+    simp [realTrig, za, Real.iteratedDeriv_even_sin, Real.iteratedDeriv_even_cos,
       Real.iteratedDeriv_odd_sin, Real.iteratedDeriv_odd_cos, Nat.mul_mod, Nat.add_mod,
       Nat.mul_div_cancel_left, hj, show (2 : ℕ) * j + 1 = 2 * j + 1 by rfl] <;>
     try omega
 
-private lemma series_nonneg_bound (c : Bool) (x : ℚ) (hx : 0 ≤ x) (hx' : x ≤ 10) :
+private lemma zY (c : Bool) (x : ℚ) (hx : 0 ≤ x) (hx' : x ≤ 10) :
     |realTrig c x - (series c x : ℝ)| ≤ 1 / 100000 := by
   have hB : (0 : ℝ) ≤ 10 := by norm_num
   have hp : (x : ℝ) ∈ Icc (0 : ℝ) 10 := by
@@ -5597,10 +5597,10 @@ private def approx (c : Bool) (x : ℚ) : ℚ :=
 private lemma approx_bound (c : Bool) (x : ℚ) (hx : |x| ≤ 10) :
     |realTrig c x - (approx c x : ℝ)| ≤ 1 / 100000 := by
   by_cases h : 0 ≤ x
-  · simpa only [approx, if_pos h] using series_nonneg_bound c x h ((le_abs_self _).trans hx)
+  · simpa only [approx, if_pos h] using zY c x h ((le_abs_self _).trans hx)
   · have hn : 0 ≤ -x := by linarith
     have hx' : -x ≤ 10 := (neg_le_abs _).trans hx
-    have hs := series_nonneg_bound c (-x) hn hx'
+    have hs := zY c (-x) hn hx'
     cases c
     · change |Real.sin ((-x : ℚ) : ℝ) - (series false (-x) : ℝ)| ≤ _ at hs
       rw [Rat.cast_neg, Real.sin_neg] at hs
@@ -5617,44 +5617,44 @@ private lemma approx_bound (c : Bool) (x : ℚ) (hx : |x| ≤ 10) :
       rw [Rat.cast_neg, Real.cos_neg] at hs
       simpa only [approx, if_neg h, realTrig, if_true] using hs
 
-private def seriesNum (c : Bool) (n d : ℤ) : ℕ → ℤ
-  | 0 => derivSign c 0
-  | k + 1 => (k + 1 : ℤ) * d * seriesNum c n d k + derivSign c (k + 1) * n ^ (k + 1)
+private def zf (c : Bool) (n d : ℤ) : ℕ → ℤ
+  | 0 => za c 0
+  | k + 1 => (k + 1 : ℤ) * d * zf c n d k + za c (k + 1) * n ^ (k + 1)
 
-private def seriesAt (c : Bool) (x : ℚ) (j : ℕ) : ℚ :=
-  ∑ k ∈ Finset.range (j + 1), (derivSign c k : ℚ) * x ^ k / k.factorial
+private def zk (c : Bool) (x : ℚ) (j : ℕ) : ℚ :=
+  ∑ k ∈ Finset.range (j + 1), (za c k : ℚ) * x ^ k / k.factorial
 
 private lemma seriesNum_eq (c : Bool) (x : ℚ) (j : ℕ) :
-    (seriesNum c x.num x.den j : ℚ) =
-      (x.den : ℚ) ^ j * (j.factorial : ℚ) * seriesAt c x j := by
+    (zf c x.num x.den j : ℚ) =
+      (x.den : ℚ) ^ j * (j.factorial : ℚ) * zk       c x j := by
   have hd : (x.den : ℚ) ≠ 0 := by exact_mod_cast x.den_ne_zero
   have hx : (x.num : ℚ) = (x.den : ℚ) * x := by
     have h := (div_eq_iff hd).mp x.num_div_den
     simpa only [mul_comm] using h
   induction j with
-  | zero => simp [seriesNum, seriesAt]
+  | zero => simp [zf, zk]
   | succ j ih =>
-    rw [seriesNum, seriesAt, Finset.sum_range_succ]
+    rw [zf, zk, Finset.sum_range_succ]
     push_cast
     rw [ih, hx, mul_pow, Nat.factorial_succ, Nat.cast_mul, pow_succ (x.den : ℚ)]
     have hf : ((j + 1).factorial : ℚ) ≠ 0 := by positivity
     have hj : ((j : ℚ) + 1) ≠ 0 := by positivity
     have hfact : (j.factorial : ℚ) ≠ 0 := by positivity
-    change _ = _ * (seriesAt c x j + _)
+    change _ = _ * (zk c x j + _)
     push_cast at hf ⊢
     field_simp
 
-private def seriesPacked (c : Bool) (x : ℚ) : ℚ :=
-  (seriesNum c x.num x.den 40 : ℚ) / (↑x.den ^ 40 * ↑(Nat.factorial 40))
+private def zS (c : Bool) (x : ℚ) : ℚ :=
+  (zf c x.num x.den 40 : ℚ) / (↑x.den ^ 40 * ↑(Nat.factorial 40))
 
-private lemma seriesPacked_eq (c : Bool) (x : ℚ) : seriesPacked c x = series c x := by
-  unfold seriesPacked
+private lemma seriesPacked_eq (c : Bool) (x : ℚ) : zS           c x = series c x := by
+  unfold zS
   rw [seriesNum_eq]
   apply mul_div_cancel_left₀
   positivity
 
 private def center (c : Bool) (x : ℚ) : ℚ :=
-  let y := if 0 ≤ x then seriesPacked c x else if c then seriesPacked c (-x) else -seriesPacked c (-x)
+  let y := if 0 ≤ x then zS c x else if c then zS c (-x) else -zS c (-x)
   (⌊y * 100000000⌋ : ℤ) / (100000000 : ℚ)
 
 private lemma center_eq (c : Bool) (x : ℚ) :
@@ -5840,7 +5840,7 @@ private def checkBox : ℕ → Interval → Interval → Bool
 private def thetaBox : Interval := ⟨0, 21 / 100⟩
 private def phiBox : Interval := ⟨0, 63 / 10⟩
 
-private lemma mergePhi {t p : Interval} {fuel : ℕ}
+private lemma qW {t p : Interval} {fuel : ℕ}
     (hw : ¬ t.hi - t.lo > p.hi - p.lo)
     (hL : checkBox fuel t p.left = true) (hR : checkBox fuel t p.right = true) :
     checkBox (fuel + 1) t p = true := by
@@ -6009,157 +6009,157 @@ private theorem verifiedRRRRR : checkBox 9 thetaBox phiBox.right.right.right.rig
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLLL : checkBox 10 thetaBox phiBox.left.left.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLLLLL verifiedLLLLR
+  exact qW       (by decide +kernel) verifiedLLLLL verifiedLLLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLLR : checkBox 10 thetaBox phiBox.left.left.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLLLRL verifiedLLLRR
+  exact qW       (by decide +kernel) verifiedLLLRL verifiedLLLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLRL : checkBox 10 thetaBox phiBox.left.left.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLLRLL verifiedLLRLR
+  exact qW       (by decide +kernel) verifiedLLRLL verifiedLLRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLRR : checkBox 10 thetaBox phiBox.left.left.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLLRRL verifiedLLRRR
+  exact qW       (by decide +kernel) verifiedLLRRL verifiedLLRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRLL : checkBox 10 thetaBox phiBox.left.right.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLRLLL verifiedLRLLR
+  exact qW       (by decide +kernel) verifiedLRLLL verifiedLRLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRLR : checkBox 10 thetaBox phiBox.left.right.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLRLRL verifiedLRLRR
+  exact qW       (by decide +kernel) verifiedLRLRL verifiedLRLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRRL : checkBox 10 thetaBox phiBox.left.right.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLRRLL verifiedLRRLR
+  exact qW       (by decide +kernel) verifiedLRRLL verifiedLRRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRRR : checkBox 10 thetaBox phiBox.left.right.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLRRRL verifiedLRRRR
+  exact qW       (by decide +kernel) verifiedLRRRL verifiedLRRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLLL : checkBox 10 thetaBox phiBox.right.left.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRLLLL verifiedRLLLR
+  exact qW       (by decide +kernel) verifiedRLLLL verifiedRLLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLLR : checkBox 10 thetaBox phiBox.right.left.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRLLRL verifiedRLLRR
+  exact qW       (by decide +kernel) verifiedRLLRL verifiedRLLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLRL : checkBox 10 thetaBox phiBox.right.left.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRLRLL verifiedRLRLR
+  exact qW       (by decide +kernel) verifiedRLRLL verifiedRLRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLRR : checkBox 10 thetaBox phiBox.right.left.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRLRRL verifiedRLRRR
+  exact qW       (by decide +kernel) verifiedRLRRL verifiedRLRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRLL : checkBox 10 thetaBox phiBox.right.right.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRRLLL verifiedRRLLR
+  exact qW       (by decide +kernel) verifiedRRLLL verifiedRRLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRLR : checkBox 10 thetaBox phiBox.right.right.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRRLRL verifiedRRLRR
+  exact qW       (by decide +kernel) verifiedRRLRL verifiedRRLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRRL : checkBox 10 thetaBox phiBox.right.right.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRRRLL verifiedRRRLR
+  exact qW       (by decide +kernel) verifiedRRRLL verifiedRRRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRRR : checkBox 10 thetaBox phiBox.right.right.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRRRRL verifiedRRRRR
+  exact qW       (by decide +kernel) verifiedRRRRL verifiedRRRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLL : checkBox 11 thetaBox phiBox.left.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLLLL verifiedLLLR
+  exact qW       (by decide +kernel) verifiedLLLL verifiedLLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLLR : checkBox 11 thetaBox phiBox.left.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLLRL verifiedLLRR
+  exact qW       (by decide +kernel) verifiedLLRL verifiedLLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRL : checkBox 11 thetaBox phiBox.left.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLRLL verifiedLRLR
+  exact qW       (by decide +kernel) verifiedLRLL verifiedLRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLRR : checkBox 11 thetaBox phiBox.left.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLRRL verifiedLRRR
+  exact qW       (by decide +kernel) verifiedLRRL verifiedLRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLL : checkBox 11 thetaBox phiBox.right.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRLLL verifiedRLLR
+  exact qW       (by decide +kernel) verifiedRLLL verifiedRLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRLR : checkBox 11 thetaBox phiBox.right.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRLRL verifiedRLRR
+  exact qW       (by decide +kernel) verifiedRLRL verifiedRLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRL : checkBox 11 thetaBox phiBox.right.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRRLL verifiedRRLR
+  exact qW       (by decide +kernel) verifiedRRLL verifiedRRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRRR : checkBox 11 thetaBox phiBox.right.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRRRL verifiedRRRR
+  exact qW       (by decide +kernel) verifiedRRRL verifiedRRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLL : checkBox 12 thetaBox phiBox.left.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLLL verifiedLLR
+  exact qW       (by decide +kernel) verifiedLLL verifiedLLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedLR : checkBox 12 thetaBox phiBox.left.right = true := by
-  exact mergePhi (by decide +kernel) verifiedLRL verifiedLRR
+  exact qW       (by decide +kernel) verifiedLRL verifiedLRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRL : checkBox 12 thetaBox phiBox.right.left = true := by
-  exact mergePhi (by decide +kernel) verifiedRLL verifiedRLR
+  exact qW       (by decide +kernel) verifiedRLL verifiedRLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedRR : checkBox 12 thetaBox phiBox.right.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRRL verifiedRRR
+  exact qW       (by decide +kernel) verifiedRRL verifiedRRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedL : checkBox 13 thetaBox phiBox.left = true := by
-  exact mergePhi (by decide +kernel) verifiedLL verifiedLR
+  exact qW       (by decide +kernel) verifiedLL verifiedLR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem verifiedR : checkBox 13 thetaBox phiBox.right = true := by
-  exact mergePhi (by decide +kernel) verifiedRL verifiedRR
+  exact qW       (by decide +kernel) verifiedRL verifiedRR
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 private theorem all_checked : checkBox 14 thetaBox phiBox = true := by
-  exact mergePhi (by decide +kernel) verifiedL verifiedR
+  exact qW       (by decide +kernel) verifiedL verifiedR
 
 private lemma hpi : piBox.holds Real.pi := by
   constructor
@@ -6285,7 +6285,7 @@ private lemma cover_of_isometries
     (h : ∀ f : ℝ → ℂ, ContinuousOn f (Icc (0 : ℝ) 1) →
       eVariationOn f (Icc (0 : ℝ) 1) ≤ 1 →
       ∃ (l : ℂ ≃ₗᵢ[ℝ] ℂ) (a : ℂ), (fun z ↦ l z + a) '' (f '' Icc 0 1) ⊆ C.carrier) :
-    UniversalForUnitWorms C .reflectionAllowed := by
+    qK                    C .reflectionAllowed := by
   intro W
   obtain ⟨l, a, hplace⟩ := h W.curve W.continuousOn W.variation_le_one
   obtain ⟨u, hr | hr⟩ := linear_isometry_complex l
@@ -6302,28 +6302,28 @@ private lemma cover_of_isometries
     rw [RigidPlacement.reflected_apply, hrot, reflectX, add_comm]
     exact hplace ⟨z, hz, congrArg (fun M : ℂ ≃ₗᵢ[ℝ] ℂ ↦ M z + a) hr⟩
 
-private lemma largeAngleFloor_lower : (0.232239 : ℝ) ≤ largeAngleFloor := by
-  unfold largeAngleFloor
+private lemma largeAngleFloor_lower : (0.232239 : ℝ) ≤ zD              := by
+  unfold zD
   have hc := Real.one_sub_sq_div_two_le_cos (x := Real.pi / 10)
   have hq : (Real.pi / 10) ^ 2 ≤ (0.32 : ℝ) ^ 2 :=
     pow_le_pow_left₀ (by positivity) (by linarith only [Real.pi_lt_d4]) 2
   linarith
 
 private lemma planar_lower (C : ConvexCover)
-    (h : UniversalForUnitWorms C .reflectionAllowed) :
-    (0.232239 : ℝ) ≤ coverArea C := by
+    (h : qK C .reflectionAllowed) :
+    (0.232239 : ℝ) ≤ qt        C := by
   obtain ⟨C', θ, tE, hC', harea, hθ0, hθhi, hS, hE⟩ :=
     h.placesEveryUnitPolyline.exists_nonnegative_normalized_segment_equilateral
-  have hS' : (segmentHull.translate 0).carrier ⊆ C'.carrier := by
+  have hS' : (qD.translate          0).carrier ⊆ C'.carrier := by
     rw [FiniteHull.carrier_translate]
     intro z hz
     rcases Set.mem_vadd_set.mp hz with ⟨p, hp, rfl⟩
     simpa only [vadd_eq_add, zero_add] using hS hp
   rw [← harea]
   by_cases hlarge : Real.pi / 15 ≤ θ
-  · have hE' : (placedEquilateralPositiveSupportBoundary θ tE).walk.toFiniteHull.carrier
+  · have hE' : (qN θ tE).walk.toFiniteHull.carrier
           ⊆ C'.carrier := by
-      change (((equilateralWalk.rotate θ).translate tE).toFiniteHull.carrier ⊆ C'.carrier)
+      change (((qA.rotate θ).translate tE).toFiniteHull.carrier ⊆ C'.carrier)
       rw [BoundaryWalk.translate_toFiniteHull_carrier_eq_finiteHull_translate]
       exact hE
     exact largeAngleFloor_lower.trans

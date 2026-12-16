@@ -7,48 +7,48 @@ explicit factors for the survivors left after that. -/
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_rep (q a : ℕ) : ℕ → ℕ
+def qH (q a : ℕ) : ℕ → ℕ
   | 0 => 0
-  | n+1 => 2^q * a088647h4c_rep q a n + a
+  | n+1 => 2^q * qH q a n + a
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_rep_geom (q a n : ℕ) : (2^q-1)*a088647h4c_rep q a n + a = a*2^(q*n) := by
+theorem a088647h4c_rep_geom (q a n : ℕ) : (2^q-1)*qH             q a n + a = a*2^(q*n) := by
   have hB : 2^q-1+1 = 2^q := Nat.sub_add_cancel (Nat.two_pow_pos q)
   induction n with
-  | zero => simp [a088647h4c_rep]
+  | zero => simp [qH]
   | succ n ih =>
-    rw [a088647h4c_rep, Nat.mul_succ, pow_add, ← mul_assoc, ← ih]
+    rw [qH, Nat.mul_succ, pow_add, ← mul_assoc, ← ih]
     nlinarith only [congrArg (fun z : ℕ => z*a) hB]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_rep_scale (q a n : ℕ) : a088647h4c_rep q a n = a * a088647h4c_rep q 1 n := by
+theorem a088647h4c_rep_scale (q a n : ℕ) : qH             q a n = a * qH             q 1 n := by
   induction n with
-  | zero => simp [a088647h4c_rep]
-  | succ n ih => rw [a088647h4c_rep,a088647h4c_rep,ih]; ring
+  | zero => simp [qH]
+  | succ n ih => rw [qH,qH,ih]; ring
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_rep_eq {q : ℕ} (hq : 0 < q) (a n : ℕ) :
-    a088647h4c_rep q a n = a * ((2^(q*n)-1)/(2^q-1)) := by
+    qH             q a n = a * ((2^(q*n)-1)/(2^q-1)) := by
   have h : 0 < 2^q-1 := by
     have := Nat.pow_lt_pow_right (by decide : 1 < 2) hq
     simpa using Nat.sub_pos_of_lt this
   have H := a088647h4c_rep_geom q 1 n
   simp only [one_mul] at H
-  have K : (2^q-1) * a088647h4c_rep q 1 n = 2^(q*n)-1 := by omega
+  have K : (2^q-1) * qH             q 1 n = 2^(q*n)-1 := by omega
   have hdiv := Nat.eq_div_of_mul_eq_right h.ne' K
   rw [a088647h4c_rep_scale,hdiv]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_rep_bit {q a n i : ℕ} (hq : 0 < q) (ha : a < 2^q) (hi : i < q*n) :
-    (a088647h4c_rep q a n).testBit i = a.testBit (i%q) := by
+    (qH             q a n).testBit i = a.testBit (i%q) := by
   induction n generalizing i with
   | zero => simp at hi
   | succ n ih =>
-    rw [a088647h4c_rep, Nat.testBit_two_pow_mul_add _ ha]
+    rw [qH, Nat.testBit_two_pow_mul_add _ ha]
     by_cases hz : i < q
     · simp [hz,Nat.mod_eq_of_lt hz]
     · have hstep : i-q < q*n := by rw [Nat.mul_succ] at hi; omega
@@ -58,38 +58,38 @@ theorem a088647h4c_rep_bit {q a n i : ℕ} (hq : 0 < q) (ha : a < 2^q) (hi : i <
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_extend (w q a : ℕ) : ℕ := a * ((2^(q*((w+2*q-2)/q)) - 1) / (2^q-1))
+def qL (w q a : ℕ) : ℕ := a * ((2^(q*((w+2*q-2)/q)) - 1) / (2^q-1))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_repeat_bit {w q a i t : ℕ} (hq : 0 < q) (ha : a < 2^q)
     (hi : i < w) (ht : t < q) :
-    ((a088647h4c_extend w q a) >>> t).testBit i = a.testBit ((t+i)%q) := by
+    ((qL                w q a) >>> t).testBit i = a.testBit ((t+i)%q) := by
   have hr := Nat.mod_add_div (w+2*q-2) q
   have hb := Nat.mod_lt (w+2*q-2) hq
   have hbound : t+i < q*((w+2*q-2)/q) := by omega
-  rw [Nat.testBit_shiftRight,a088647h4c_extend,← a088647h4c_rep_eq hq,a088647h4c_rep_bit hq ha hbound]
+  rw [Nat.testBit_shiftRight,qL,← a088647h4c_rep_eq hq,a088647h4c_rep_bit hq ha hbound]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_ones_bit (w i : ℕ) : (2^w-1).testBit i = decide (i < w) := by
+theorem qP                  (w i : ℕ) : (2^w-1).testBit i = decide (i < w) := by
   have h := Nat.testBit_two_pow_sub_succ (x := 0) (n := w) (by positivity) i
   simpa using h
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_bitMask {α : Type} (g : α → ℕ) : List α → ℕ
+def qG {α : Type} (g : α → ℕ) : List α → ℕ
   | [] => 0
-  | a::as => 2^(g a) ||| a088647h4c_bitMask g as
+  | a::as => 2^(g a) ||| qG g as
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_bitMask_bit {α : Type} (g : α → ℕ) (as : List α) (i : ℕ) :
-    (a088647h4c_bitMask g as).testBit i = true ↔ ∃ a ∈ as, g a = i := by
+theorem qT {α : Type} (g : α → ℕ) (as : List α) (i : ℕ) :
+    (qG                 g as).testBit i = true ↔ ∃ a ∈ as, g a = i := by
   induction as with
-  | nil => simp [a088647h4c_bitMask]
+  | nil => simp [qG]
   | cons a as ih =>
-    simp only [a088647h4c_bitMask,Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,ih]
+    simp only [qG,Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,ih]
     constructor
     · rintro (h|⟨b,hb,h⟩)
       · exact ⟨a,List.mem_cons_self,h⟩
@@ -101,37 +101,37 @@ theorem a088647h4c_bitMask_bit {α : Type} (g : α → ℕ) (as : List α) (i : 
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_ix (b q inv x : ℕ) : ℕ := (q - (x*b*inv)%q)%q
+def qM (b q inv x : ℕ) : ℕ := (q - (x*b*inv)%q)%q
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_block (b q inv : ℕ) (xs : List ℕ) : ℕ := (2^q-1) ^^^ a088647h4c_bitMask (a088647h4c_ix b q inv) xs
+def qK (b q inv : ℕ) (xs : List ℕ) : ℕ := (2^q-1) ^^^ qG (qM b q inv) xs
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_block_lt {q : ℕ} (hq : 0 < q) (b inv : ℕ) (xs : List ℕ) :
-    a088647h4c_block b q inv xs < 2^q := by
+    qK               b q inv xs < 2^q := by
   apply Nat.lt_pow_two_of_testBit
   intro i hi
-  have hn : (a088647h4c_bitMask (a088647h4c_ix b q inv) xs).testBit i ≠ true := by
+  have hn : (qG                 (qM            b q inv) xs).testBit i ≠ true := by
     intro h
-    obtain ⟨x,hx,he⟩ := (a088647h4c_bitMask_bit _ _ _).mp h
+    obtain ⟨x,hx,he⟩ := (qT _ _ _).mp h
     have hm := Nat.mod_lt (q-(x*b*inv)%q) hq
-    unfold a088647h4c_ix at he
+    unfold qM at he
     omega
-  have hf : (a088647h4c_bitMask (a088647h4c_ix b q inv) xs).testBit i = false := Bool.eq_false_iff.mpr hn
-  simp [a088647h4c_block,a088647h4c_ones_bit,hf,show ¬ i<q by omega]
+  have hf : (qG (qM b q inv) xs).testBit i = false := Bool.eq_false_iff.mpr hn
+  simp [qK              ,qP                 ,hf,show ¬ i<q by omega]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_residue_eq {b M first t q inv x : ℕ} (hq : 0 < q)
-    (hinv : M*inv%q=1) (hx : a088647h4c_ix b q inv x = (first*inv%q+t)%q) :
+    (hinv : M*inv%q=1) (hx : qM b q inv x = (first*inv%q+t)%q) :
     (x*b+(first+M*t))%q=0 := by
   have hr : ((x*b+(first+M*t))*inv)%q = ((x*b*inv)%q + (first*inv%q+t)%q)%q := by
     rw [show (x*b+(first+M*t))*inv = x*b*inv+(first*inv+(M*inv)*t) by ring]
     rw [Nat.add_mod (x*b*inv),Nat.add_mod (first*inv),Nat.mul_mod (M*inv), hinv, one_mul]
     simp only [Nat.mod_mod, Nat.add_mod_mod]
   have he : ((x*b*inv)%q + (first*inv%q+t)%q)%q=0 := by
-    rw [← hx,a088647h4c_ix,Nat.add_mod_mod]
+    rw [← hx,qM,Nat.add_mod_mod]
     rw [Nat.add_sub_of_le (Nat.mod_lt _ hq).le,Nat.mod_self]
   have z : (((x*b+(first+M*t))*inv)*M)%q=0 := by rw [Nat.mul_mod,hr,he,zero_mul,Nat.zero_mod]
   rw [show (x*b+(first+M*t))*inv*M=(x*b+(first+M*t))*(M*inv) by ring,Nat.mul_mod,hinv,mul_one,Nat.mod_mod] at z
@@ -139,7 +139,7 @@ theorem a088647h4c_residue_eq {b M first t q inv x : ℕ} (hq : 0 < q)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_extendWheel (b M q : ℕ) (xs acc : List ℕ) : List ℕ :=
+def qS (b M q : ℕ) (xs acc : List ℕ) : List ℕ :=
   acc.flatMap fun a => ((List.range q).map fun i => a+M*i).filter fun z =>
     xs.all fun x => (x*b+z)%q != 0
 
@@ -173,21 +173,21 @@ theorem a088647h4c_mod_prod (v M q : ℕ) : v%(M*q)%q=v%q :=
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_wheel : List ℕ → ℕ → List ℕ → ℕ → List ℕ → ℕ × List ℕ
+def qR : List ℕ → ℕ → List ℕ → ℕ → List ℕ → ℕ × List ℕ
   | [], _, _, M, acc => (M,acc)
-  | q::qs,b,xs,M,acc => a088647h4c_wheel qs b xs (M*q) (a088647h4c_extendWheel b M q xs acc)
+  | q::qs,b,xs,M,acc => qR qs b xs (M*q) (qS b M q xs acc)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_wheel_mem (ps : List ℕ) (b m M : ℕ) (xs acc : List ℕ)
     (hp : ∀ q ∈ ps, 0 < q)
     (hm : ∀ q ∈ ps, ∀ x ∈ xs, (x*b+m)%q ≠ 0)
-    (hacc : m%M ∈ acc) : m%(a088647h4c_wheel ps b xs M acc).1 ∈ (a088647h4c_wheel ps b xs M acc).2 := by
+    (hacc : m%M ∈ acc) : m%(qR               ps b xs M acc).1 ∈ (qR               ps b xs M acc).2 := by
   induction ps generalizing M acc with
   | nil => exact hacc
   | cons q qs ih =>
     have hq : 0 < q := hp q List.mem_cons_self
-    apply ih (M*q) (a088647h4c_extendWheel b M q xs acc)
+    apply ih (M*q) (qS b M q xs acc)
     · exact fun a ha => hp a (List.mem_cons_of_mem _ ha)
     · exact fun a ha => hm a (List.mem_cons_of_mem _ ha)
     · refine List.mem_flatMap.mpr ⟨m%M,hacc,List.mem_filter.mpr ⟨?_,?_⟩⟩
@@ -203,13 +203,13 @@ theorem a088647h4c_wheel_mem (ps : List ℕ) (b m M : ℕ) (xs acc : List ℕ)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_firstOf (lo M a : ℕ) := lo+(a+M-lo%M)%M
+def qJ (lo M a : ℕ) := lo+(a+M-lo%M)%M
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_firstOf_congr {lo M m : ℕ} (hM : 0 < M) (hlo : lo ≤ m) :
-    a088647h4c_firstOf lo M (m%M) = lo+(m-lo)%M := by
-  unfold a088647h4c_firstOf
+    qJ                 lo M (m%M) = lo+(m-lo)%M := by
+  unfold qJ
   congr 1
   have hd : m%M+M-lo%M+lo%M = m%M+M := Nat.sub_add_cancel (by have := Nat.mod_lt lo hM; omega)
   have he : (m-lo)%M+lo%M = m%M + ((m-lo)%M+lo%M)/M*M := by
@@ -226,7 +226,7 @@ set_option maxHeartbeats 0 in
 
 /-- Some concatenation has a factor q with 1 < q, and either q * q is at most the
 concatenation or q divides the fixed modulus P. -/
-def a088647h4c_Good (b P : ℕ) (xs : List ℕ) (m : ℕ) : Prop :=
+def qI (b P : ℕ) (xs : List ℕ) (m : ℕ) : Prop :=
   ∃ x ∈ xs, ∃ q, 1 < q ∧ (q*q ≤ x*b+m ∨ q ∣ P) ∧ (x*b+m)%q = 0
 
 set_option maxHeartbeats 0 in
@@ -234,52 +234,52 @@ set_option maxRecDepth 8192 in
 theorem a088647h4c_sieve_sound {b P M first t w q inv : ℕ} {xs : List ℕ}
     (hxs : ∀ x ∈ xs, 0 < x) (hq : 1 < q) (hqq : q*q ≤ b)
     (hinv : M*inv%q=1) (ht : t < w)
-    (hb : ((a088647h4c_extend w q (a088647h4c_block b q inv xs)) >>> (first*inv%q)).testBit t = false) :
-    a088647h4c_Good b P xs (first+M*t) := by
+    (hb : ((qL w q (qK b q inv xs)) >>> (first*inv%q)).testBit t = false) :
+    qI              b P xs (first+M*t) := by
   rw [a088647h4c_repeat_bit hq.pos (a088647h4c_block_lt hq.pos b inv xs) ht (Nat.mod_lt _ hq.pos)] at hb
   have hi := Nat.mod_lt (first*inv%q+t) hq.pos
-  rw [a088647h4c_block,Nat.testBit_xor,a088647h4c_ones_bit,decide_eq_true hi] at hb
-  have hbit : (a088647h4c_bitMask (a088647h4c_ix b q inv) xs).testBit ((first*inv%q+t)%q) = true := by
-    cases h : (a088647h4c_bitMask (a088647h4c_ix b q inv) xs).testBit ((first*inv%q+t)%q) <;> simp_all
-  obtain ⟨x,hx,he⟩ := (a088647h4c_bitMask_bit _ _ _).mp hbit
+  rw [qK,Nat.testBit_xor,qP,decide_eq_true hi] at hb
+  have hbit : (qG                 (qM            b q inv) xs).testBit ((first*inv%q+t)%q) = true := by
+    cases h : (qG (qM b q inv) xs).testBit ((first*inv%q+t)%q) <;> simp_all
+  obtain ⟨x,hx,he⟩ := (qT _ _ _).mp hbit
   have hle : b ≤ x*b := by simpa using Nat.mul_le_mul_right b (hxs x hx)
   exact ⟨x,hx,q,hq,Or.inl (by omega),a088647h4c_residue_eq hq.pos hinv he⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_ruleOK (b M : ℕ) (r : ℕ × ℕ) : Bool :=
+def qN (b M : ℕ) (r : ℕ × ℕ) : Bool :=
   decide (1 < r.1 ∧ r.1*r.1 ≤ b ∧ M*r.2%r.1=1)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_masks (b w : ℕ) (xs : List ℕ) (rs : List (ℕ × ℕ)) : List (ℕ × ℕ × ℕ) :=
-  rs.map fun r => (r.1,r.2,a088647h4c_extend w r.1 (a088647h4c_block b r.1 r.2 xs))
+def qO (b w : ℕ) (xs : List ℕ) (rs : List (ℕ × ℕ)) : List (ℕ × ℕ × ℕ) :=
+  rs.map fun r => (r.1,r.2,qL w r.1 (qK b r.1 r.2 xs))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-def a088647h4c_maskStep (first v : ℕ) (rule : ℕ × ℕ × ℕ) : ℕ :=
+def qQ (first v : ℕ) (rule : ℕ × ℕ × ℕ) : ℕ :=
   v &&& (rule.2.2 >>> (first*rule.2.1%rule.1))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_fold_sound {b P M first t w : ℕ} {xs : List ℕ}
     (hxs : ∀ x ∈ xs, 0 < x) (ht : t < w)
-    {rs : List (ℕ × ℕ)} (hr : rs.all (a088647h4c_ruleOK b M) = true)
+    {rs : List (ℕ × ℕ)} (hr : rs.all (qN b M) = true)
     {v : ℕ} (hstart : v.testBit t = true)
-    (hz : ((a088647h4c_masks b w xs rs).foldl (a088647h4c_maskStep first) v).testBit t = false) :
-    a088647h4c_Good b P xs (first+M*t) := by
+    (hz : ((qO b w xs rs).foldl (qQ first) v).testBit t = false) :
+    qI              b P xs (first+M*t) := by
   induction rs generalizing v with
-  | nil => simp [a088647h4c_masks,hstart] at hz
+  | nil => simp [qO,hstart] at hz
   | cons r rs ih =>
     obtain ⟨q,inv⟩ := r
-    simp only [List.all_cons,Bool.and_eq_true,a088647h4c_ruleOK,decide_eq_true_eq] at hr
+    simp only [List.all_cons,Bool.and_eq_true,qN,decide_eq_true_eq] at hr
     obtain ⟨⟨hq,hqq,hinv⟩,hrest⟩ := hr
-    cases hbit : ((a088647h4c_extend w q (a088647h4c_block b q inv xs)) >>> (first*inv%q)).testBit t with
+    cases hbit : ((qL w q (qK b q inv xs)) >>> (first*inv%q)).testBit t with
     | false => exact a088647h4c_sieve_sound hxs hq hqq hinv ht hbit
     | true =>
-      apply ih hrest (v := v &&& (a088647h4c_extend w q (a088647h4c_block b q inv xs) >>> (first*inv%q)))
+      apply ih hrest (v := v &&& (qL w q (qK b q inv xs) >>> (first*inv%q)))
       · simpa only [Nat.testBit_and,hstart,hbit,Bool.true_and]
-      · simpa only [a088647h4c_masks,List.map_cons,List.foldl_cons,a088647h4c_maskStep] using hz
+      · simpa only [qO,List.map_cons,List.foldl_cons,qQ] using hz
 
 /-! Fast versions for kernel evaluation, written with raw primitives and recursors. -/
 
@@ -292,7 +292,7 @@ noncomputable def a088647h4c_fbm (b q inv : ℕ) (xs : List ℕ) : ℕ :=
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_fbm_eq (b q inv : ℕ) (xs : List ℕ) :
-    a088647h4c_fbm b q inv xs = a088647h4c_bitMask (a088647h4c_ix b q inv) xs := by
+    a088647h4c_fbm b q inv xs = qG                 (qM            b q inv) xs := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
@@ -310,14 +310,14 @@ noncomputable def a088647h4c_fmasks (b w : ℕ) (xs : List ℕ) (rs : List (ℕ 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_fmasks_eq (b w : ℕ) (xs : List ℕ) (rs : List (ℕ × ℕ)) :
-    a088647h4c_fmasks b w xs rs = a088647h4c_masks b w xs rs := by
+    a088647h4c_fmasks b w xs rs = qO               b w xs rs := by
   induction rs with
   | nil => rfl
   | cons r rs ih =>
     show _ :: a088647h4c_fmasks b w xs rs = _
     rw [ih]
-    simp only [a088647h4c_masks, List.map_cons, List.cons.injEq, and_true]
-    rw [a088647h4c_extend, a088647h4c_block, ← a088647h4c_fbm_eq]
+    simp only [qO, List.map_cons, List.cons.injEq, and_true]
+    rw [qL, qK, ← a088647h4c_fbm_eq]
     rfl
 
 set_option maxHeartbeats 0 in
@@ -329,7 +329,7 @@ noncomputable def a088647h4c_fsv (f : ℕ) (ms : List (ℕ × ℕ × ℕ)) : ℕ
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_fsv_eq (f : ℕ) (ms : List (ℕ × ℕ × ℕ)) (v : ℕ) :
-    a088647h4c_fsv f ms v = ms.foldl (a088647h4c_maskStep f) v := by
+    a088647h4c_fsv f ms v = ms.foldl (qQ                  f) v := by
   induction ms generalizing v with
   | nil => rfl
   | cons r rs ih => exact ih _
@@ -343,7 +343,7 @@ noncomputable def a088647h4c_gcdOK (b P : ℕ) (xs : List ℕ) (m : ℕ) : Bool 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_gcdOK_sound {b P : ℕ} {xs : List ℕ} {m : ℕ} (h : a088647h4c_gcdOK b P xs m = true) :
-    a088647h4c_Good b P xs m := by
+    qI              b P xs m := by
   induction xs with
   | nil => change false = true at h; cases h
   | cons x xs ih =>
@@ -357,14 +357,14 @@ theorem a088647h4c_gcdOK_sound {b P : ℕ} {xs : List ℕ} {m : ℕ} (h : a08864
       exact ⟨y, List.mem_cons_of_mem _ hy, q, h1, h2, h3⟩
 
 /-- Every position of every listed row is good. -/
-def a088647h4c_RowsGood (b P M hi : ℕ) (xs : List ℕ) (fs : List ℕ) : Prop :=
-  ∀ f ∈ fs, ∀ t, t < (hi-f)/M+1 → a088647h4c_Good b P xs (f+M*t)
+def qC (b P M hi : ℕ) (xs : List ℕ) (fs : List ℕ) : Prop :=
+  ∀ f ∈ fs, ∀ t, t < (hi-f)/M+1 → qI b P xs (f+M*t)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_rowsGood_append {b P M hi : ℕ} {xs fs gs : List ℕ}
-    (h1 : a088647h4c_RowsGood b P M hi xs fs) (h2 : a088647h4c_RowsGood b P M hi xs gs) :
-    a088647h4c_RowsGood b P M hi xs (fs ++ gs) := by
+theorem qA {b P M hi : ℕ} {xs fs gs : List ℕ}
+    (h1 : qC b P M hi xs fs) (h2 : qC b P M hi xs gs) :
+    qC                  b P M hi xs (fs ++ gs) := by
   intro f hf
   rcases List.mem_append.mp hf with hf | hf
   · exact h1 f hf
@@ -377,16 +377,16 @@ def a088647h4c_wheelOK (b : ℕ) (ps : List ℕ) : Bool := ps.all fun q => decid
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 def a088647h4c_cover (b M lo hi : ℕ) (xs ps : List ℕ) : List ℕ :=
-  ((a088647h4c_wheel ps b xs 1 [0]).2.map (a088647h4c_firstOf lo M)).filter (fun f => decide (f ≤ hi))
+  ((qR ps b xs 1 [0]).2.map (qJ lo M)).filter (fun f => decide (f ≤ hi))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_cover_sound {b P M lo hi : ℕ} {xs ps fs : List ℕ}
-    (hM : 0 < M) (he : (a088647h4c_wheel ps b xs 1 [0]).1 = M)
+    (hM : 0 < M) (he : (qR ps b xs 1 [0]).1 = M)
     (hxs : ∀ x ∈ xs, 0 < x) (hps : a088647h4c_wheelOK b ps = true)
     (hc : a088647h4c_cover b M lo hi xs ps = fs)
-    (hs : a088647h4c_RowsGood b P M hi xs fs) (m : ℕ) (hl : lo ≤ m) (hh : m ≤ hi) :
-    a088647h4c_Good b P xs m := by
+    (hs : qC b P M hi xs fs) (m : ℕ) (hl : lo ≤ m) (hh : m ≤ hi) :
+    qI              b P xs m := by
   by_contra hn
   have hp (q : ℕ) (hq : q ∈ ps) : 1 < q ∧ q*q ≤ b := by
     exact of_decide_eq_true (List.all_eq_true.mp hps q hq)
@@ -398,17 +398,17 @@ theorem a088647h4c_cover_sound {b P M lo hi : ℕ} {xs ps fs : List ℕ}
   rw [he] at hw
   have hfirst := a088647h4c_firstOf_congr hM hl
   have hmd := Nat.mod_add_div (m-lo) M
-  have hle : a088647h4c_firstOf lo M (m%M) ≤ m := by rw [hfirst]; omega
-  have hmem : a088647h4c_firstOf lo M (m%M) ∈ fs := by
+  have hle : qJ                 lo M (m%M) ≤ m := by rw [hfirst]; omega
+  have hmem : qJ                 lo M (m%M) ∈ fs := by
     rw [← hc, a088647h4c_cover]
     exact List.mem_filter.mpr ⟨List.mem_map.mpr ⟨m%M,hw,rfl⟩,decide_eq_true (hle.trans hh)⟩
-  have hrepr : m = a088647h4c_firstOf lo M (m%M) + M*((m-lo)/M) := by
+  have hrepr : m = qJ                 lo M (m%M) + M*((m-lo)/M) := by
     rw [hfirst]; omega
   apply hn
   rw [hrepr]
   apply hs _ hmem
-  have h1 : M*((m-lo)/M) ≤ hi - a088647h4c_firstOf lo M (m%M) := by omega
-  have h2 : (m-lo)/M ≤ (hi - a088647h4c_firstOf lo M (m%M))/M :=
+  have h1 : M*((m-lo)/M) ≤ hi - qJ                 lo M (m%M) := by omega
+  have h2 : (m-lo)/M ≤ (hi - qJ lo M (m%M))/M :=
     (Nat.le_div_iff_mul_le hM).mpr (by rw [Nat.mul_comm]; exact h1)
   omega
 
@@ -479,7 +479,7 @@ theorem a088647h4c_chk_sound (good : ℕ → Bool) (n : ℕ) : ∀ (t0 z t : ℕ
       · apply ih t0 _ t h1
         change (z &&& (2^(2^n)-1)).testBit t = true
         have hlt : t < 2^(2^n) := lt_trans ht Nat.lt_two_pow_self
-        simp [Nat.testBit_and, hz, a088647h4c_ones_bit, hlt, ht]
+        simp [Nat.testBit_and, hz, qP, hlt, ht]
       · have hb : (Nat.shiftRight z (Nat.pow 2 n)).testBit (t - 2^n) = true := by
           change (z >>> 2^n).testBit (t - 2^n) = true
           rw [Nat.testBit_shiftRight, show 2^n + (t - 2^n) = t by omega]
@@ -502,7 +502,7 @@ noncomputable def a088647h4c_wit (b q m : ℕ) (xs : List ℕ) : Bool :=
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_wit_sound {b P q m : ℕ} {xs : List ℕ} (h : a088647h4c_wit b q m xs = true) :
-    a088647h4c_Good b P xs m := by
+    qI              b P xs m := by
   induction xs with
   | nil => change false = true at h; cases h
   | cons x xs ih =>
@@ -524,7 +524,7 @@ noncomputable def a088647h4c_hardOK (b m : ℕ) (xs : List ℕ) (H : List (ℕ �
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_hardOK_sound {b P m : ℕ} {xs : List ℕ} {H : List (ℕ × ℕ)}
-    (h : a088647h4c_hardOK b m xs H = true) : a088647h4c_Good b P xs m := by
+    (h : a088647h4c_hardOK b m xs H = true) : qI              b P xs m := by
   induction H with
   | nil => change false = true at h; cases h
   | cons e H ih =>
@@ -545,7 +545,7 @@ noncomputable def a088647h4c_hit (b z : ℕ) (xs : List ℕ) : Bool :=
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_hit_sound {b P z M19 k : ℕ} {xs : List ℕ} (hxs : ∀ x ∈ xs, 0 < x) (hb : 529 ≤ b)
-    (h : a088647h4c_hit b z xs = true) : a088647h4c_Good b P xs (z + (M19*23)*k) := by
+    (h : a088647h4c_hit b z xs = true) : qI              b P xs (z + (M19*23)*k) := by
   induction xs with
   | nil => change false = true at h; cases h
   | cons x xs ih =>
@@ -573,9 +573,9 @@ noncomputable def a088647h4c_subOK (b P M hi w : ℕ) (xs : List ℕ) (ms : List
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_subOK_sound {b P M hi w : ℕ} {xs : List ℕ} {rs : List (ℕ × ℕ)} {H : List (ℕ × ℕ)} {g : ℕ}
-    (hxs : ∀ x ∈ xs, 0 < x) (hr : rs.all (a088647h4c_ruleOK b M) = true)
+    (hxs : ∀ x ∈ xs, 0 < x) (hr : rs.all (qN b M) = true)
     (h : a088647h4c_subOK b P M hi w xs (a088647h4c_fmasks b w xs rs) H g = true) :
-    ∀ s, s < (hi-g)/M+1 → a088647h4c_Good b P xs (g+M*s) := by
+    ∀ s, s < (hi-g)/M+1 → qI              b P xs (g+M*s) := by
   change (Nat.ble ((hi-g)/M+1) w && a088647h4c_chk _ (a088647h4c_lv 18) 0
     (a088647h4c_fsv g (a088647h4c_fmasks b w xs rs) (2^((hi-g)/M+1)-1))) = true at h
   rw [Bool.and_eq_true] at h
@@ -583,9 +583,9 @@ theorem a088647h4c_subOK_sound {b P M hi w : ℕ} {xs : List ℕ} {rs : List (�
   have hw' : (hi-g)/M+1 ≤ w := Nat.le_of_ble_eq_true hw
   rw [a088647h4c_fmasks_eq, a088647h4c_fsv_eq] at hc
   intro s hs
-  cases hbit : ((a088647h4c_masks b w xs rs).foldl (a088647h4c_maskStep g) (2^((hi-g)/M+1)-1)).testBit s with
+  cases hbit : ((qO b w xs rs).foldl (qQ g) (2^((hi-g)/M+1)-1)).testBit s with
   | false =>
-    exact a088647h4c_fold_sound hxs (by omega) hr (by simp [a088647h4c_ones_bit, hs]) hbit
+    exact a088647h4c_fold_sound hxs (by omega) hr (by simp [qP, hs]) hbit
   | true =>
     have hg := a088647h4c_chk_sound _ 18 0 _ s hc hbit
     rw [Nat.zero_add, Bool.or_eq_true] at hg
@@ -625,9 +625,9 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 theorem a088647h4c_rowOK_sound {b P M19 M hi w : ℕ} {xs : List ℕ} {rs : List (ℕ × ℕ)}
     (hxs : ∀ x ∈ xs, 0 < x) (hb : 529 ≤ b) (hM : M = M19*23) (hM19 : 0 < M19)
-    (hr : rs.all (a088647h4c_ruleOK b M) = true) (row : ℕ × List (ℕ × ℕ))
+    (hr : rs.all (qN b M) = true) (row : ℕ × List (ℕ × ℕ))
     (h : a088647h4c_rowOK b P M19 M hi w xs (a088647h4c_fmasks b w xs rs) row = true) :
-    ∀ t, t < (hi-row.1)/M19+1 → a088647h4c_Good b P xs (row.1+M19*t) := by
+    ∀ t, t < (hi-row.1)/M19+1 → qI              b P xs (row.1+M19*t) := by
   intro t ht
   have hj := a088647h4c_allRec_mem h (t%23) (List.mem_range.mpr (Nat.mod_lt _ (by norm_num)))
   rw [Bool.or_eq_true] at hj
@@ -658,18 +658,18 @@ theorem a088647h4c_rowOK_sound {b P M19 M hi w : ℕ} {xs : List ℕ} {rs : List
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-theorem a088647h4c_rows_sound {b P M19 M hi w : ℕ} {xs : List ℕ} {rs : List (ℕ × ℕ)}
+theorem qB {b P M19 M hi w : ℕ} {xs : List ℕ} {rs : List (ℕ × ℕ)}
     (hxs : ∀ x ∈ xs, 0 < x) (hb : 529 ≤ b) (hM : M = M19*23) (hM19 : 0 < M19)
-    (hr : rs.all (a088647h4c_ruleOK b M) = true) (rows : List (ℕ × List (ℕ × ℕ)))
+    (hr : rs.all (qN b M) = true) (rows : List (ℕ × List (ℕ × ℕ)))
     (h : rows.all (a088647h4c_rowOK b P M19 M hi w xs (a088647h4c_fmasks b w xs rs)) = true) :
-    a088647h4c_RowsGood b P M19 hi xs (rows.map Prod.fst) := by
+    qC                  b P M19 hi xs (rows.map Prod.fst) := by
   intro f hf t ht
   obtain ⟨row, hrow, rfl⟩ := List.mem_map.mp hf
   exact a088647h4c_rowOK_sound hxs hb hM hM19 hr row (List.all_eq_true.mp h row hrow) t ht
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_xs : List ℕ := [1, 3, 7, 73, 433, 607, 13381, 37279, 4800307, 1281054613, 63338216281, 510720654589]
+def qE : List ℕ := [1, 3, 7, 73, 433, 607, 13381, 37279, 4800307, 1281054613, 63338216281, 510720654589]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
@@ -3597,7 +3597,7 @@ def a088647h4c_R207 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R208 : List (ℕ × List (ℕ × ℕ)) := [
+def zw : List (ℕ × List (ℕ × ℕ)) := [
   (70000007012323,[]),
   (70000008033343,[(93243375180343,2669057)]),
   (70000008543853,[(74390437426693,39333559),(87136800055693,2727209),(97558049994793,2978923)]),
@@ -3611,7 +3611,7 @@ def a088647h4c_R208 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R209 : List (ℕ × List (ℕ × ℕ)) := [
+def zv : List (ℕ × List (ℕ × ℕ)) := [
   (70000006095253,[(93647035541293,184441)]),
   (70000007626783,[]),
   (70000008647803,[(92080479960703,9639389)]),
@@ -3625,7 +3625,7 @@ def a088647h4c_R209 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R210 : List (ℕ × List (ℕ × ℕ)) := [
+def zu : List (ℕ × List (ℕ × ℕ)) := [
   (70000000509673,[]),
   (70000001020183,[]),
   (70000001530693,[]),
@@ -3639,7 +3639,7 @@ def a088647h4c_R210 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R211 : List (ℕ × List (ℕ × ℕ)) := [
+def zt : List (ℕ × List (ℕ × ℕ)) := [
   (70000009218373,[(76627157516143,1003433),(87856149139993,15124091),(98074248771733,284149)]),
   (70000000029193,[(83401499120173,2509993)]),
   (70000002071233,[(81271779027673,9497627)]),
@@ -3653,7 +3653,7 @@ def a088647h4c_R211 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R212 : List (ℕ × List (ℕ × ℕ)) := [
+def zs : List (ℕ × List (ℕ × ℕ)) := [
   (70000001650813,[(98185428750643,11984549)]),
   (70000002161323,[(91285525680583,757553)]),
   (70000002671833,[]),
@@ -3667,7 +3667,7 @@ def a088647h4c_R212 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R213 : List (ℕ × List (ℕ × ℕ)) := [
+def zr : List (ℕ × List (ℕ × ℕ)) := [
   (70000002731893,[(84796210548283,8632187)]),
   (70000003242403,[(83855040438403,8376029)]),
   (70000004773933,[(75788091087943,4200103)]),
@@ -3681,7 +3681,7 @@ def a088647h4c_R213 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R214 : List (ℕ × List (ℕ × ℕ)) := [
+def zq : List (ℕ × List (ℕ × ℕ)) := [
   (70000002882043,[(97951977842953,13837639),(99408260200483,17748349)]),
   (70000004924083,[]),
   (70000005494653,[]),
@@ -3695,7 +3695,7 @@ def a088647h4c_R214 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R215 : List (ℕ × List (ℕ × ℕ)) := [
+def zp : List (ℕ × List (ℕ × ℕ)) := [
   (70000003452613,[(73621256618143,15858847)]),
   (70000005524683,[]),
   (70000007056213,[(97345091813203,878197)]),
@@ -3709,7 +3709,7 @@ def a088647h4c_R215 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R216 : List (ℕ × List (ℕ × ℕ)) := [
+def zo : List (ℕ × List (ℕ × ℕ)) := [
   (70000005019969,[(83370542700469,27749717)]),
   (70000005530479,[]),
   (70000006040989,[]),
@@ -3723,7 +3723,7 @@ def a088647h4c_R216 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R217 : List (ℕ × List (ℕ × ℕ)) := [
+def zn : List (ℕ × List (ℕ × ℕ)) := [
   (70000007602549,[]),
   (70000008113059,[]),
   (70000000455409,[]),
@@ -3737,7 +3737,7 @@ def a088647h4c_R217 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R218 : List (ℕ × List (ℕ × ℕ)) := [
+def zm : List (ℕ × List (ℕ × ℕ)) := [
   (70000006611559,[(80232907970239,2582353)]),
   (70000008143089,[]),
   (70000009164109,[]),
@@ -3751,7 +3751,7 @@ def a088647h4c_R218 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R219 : List (ℕ × List (ℕ × ℕ)) := [
+def zl : List (ℕ × List (ℕ × ℕ)) := [
   (70000008743689,[(83929549258579,1201261)]),
   (70000009254199,[]),
   (70000001596549,[]),
@@ -3765,7 +3765,7 @@ def a088647h4c_R219 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R220 : List (ℕ × List (ℕ × ℕ)) := [
+def zk : List (ℕ × List (ℕ × ℕ)) := [
   (70000000125079,[(89105217626449,11149231)]),
   (70000002167119,[(95489196737959,10423939)]),
   (70000002677629,[]),
@@ -3779,7 +3779,7 @@ def a088647h4c_R220 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R221 : List (ℕ × List (ℕ × ℕ)) := [
+def zj : List (ℕ × List (ℕ × ℕ)) := [
   (70000001296249,[(95567782755469,1224089)]),
   (70000002317269,[(73508913673219,5966693),(78794672441509,1130053),(91738326765109,852833)]),
   (70000002827779,[]),
@@ -3793,7 +3793,7 @@ def a088647h4c_R221 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R222 : List (ℕ × List (ℕ × ℕ)) := [
+def zi : List (ℕ × List (ℕ × ℕ)) := [
   (70000001866819,[]),
   (70000002887839,[(96526627802629,143063)]),
   (70000003398349,[]),
@@ -3807,7 +3807,7 @@ def a088647h4c_R222 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R223 : List (ℕ × List (ℕ × ℕ)) := [
+def zh : List (ℕ × List (ℕ × ℕ)) := [
   (70000004449399,[]),
   (70000004959909,[(73772903078899,1545371),(96773603381479,901333)]),
   (70000006054849,[]),
@@ -3821,7 +3821,7 @@ def a088647h4c_R223 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R224 : List (ℕ × List (ℕ × ℕ)) := [
+def zg : List (ℕ × List (ℕ × ℕ)) := [
   (70000004012809,[(78204321904579,154943)]),
   (70000006204999,[(70441351799689,148861),(71097438831289,690511)]),
   (70000006715509,[]),
@@ -3835,7 +3835,7 @@ def a088647h4c_R224 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R225 : List (ℕ × List (ℕ × ℕ)) := [
+def zf : List (ℕ × List (ℕ × ℕ)) := [
   (70000006775569,[(75106476473899,4817867)]),
   (70000007286079,[]),
   (70000007796589,[]),
@@ -3849,7 +3849,7 @@ def a088647h4c_R225 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R226 : List (ℕ × List (ℕ × ℕ)) := [
+def ze : List (ℕ × List (ℕ × ℕ)) := [
   (70000006295089,[(70111009547449,488513),(93067838152159,322057)]),
   (70000008337129,[(72601203303499,2662757)]),
   (70000009358149,[]),
@@ -3863,7 +3863,7 @@ def a088647h4c_R226 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R227 : List (ℕ × List (ℕ × ℕ)) := [
+def zd : List (ℕ × List (ℕ × ℕ)) := [
   (70000006865659,[]),
   (70000008907699,[(73525545532309,6572131),(78781749345169,889439)]),
   (70000000229029,[(70780699178059,11591227),(74441042094289,6406847),(99961013781499,18021791)]),
@@ -3877,7 +3877,7 @@ def a088647h4c_R227 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R228 : List (ℕ × List (ℕ × ℕ)) := [
+def zc : List (ℕ × List (ℕ × ℕ)) := [
   (70000008427219,[]),
   (70000008937729,[(94390257730639,1424989)]),
   (70000000769569,[]),
@@ -3891,7 +3891,7 @@ def a088647h4c_R228 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R229 : List (ℕ × List (ℕ × ℕ)) := [
+def zb : List (ℕ × List (ℕ × ℕ)) := [
   (70000000799599,[(83550128240449,674083)]),
   (70000001310109,[(92313750167509,615731)]),
   (70000003352149,[(75996991889689,3070117)]),
@@ -3905,7 +3905,7 @@ def a088647h4c_R229 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R230 : List (ℕ × List (ℕ × ℕ)) := [
+def za : List (ℕ × List (ℕ × ℕ)) := [
   (70000000379179,[]),
   (70000001910709,[]),
   (70000002931729,[]),
@@ -3919,7 +3919,7 @@ def a088647h4c_R230 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R231 : List (ℕ × List (ℕ × ℕ)) := [
+def zZ : List (ℕ × List (ℕ × ℕ)) := [
   (70000002003109,[(74111739392869,5473001)]),
   (70000003534639,[(70987160385319,386249)]),
   (70000004555659,[(77756322865399,665617),(91079826749089,1103293),(93883328149789,13203913)]),
@@ -3933,7 +3933,7 @@ def a088647h4c_R231 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R232 : List (ℕ × List (ℕ × ℕ)) := [
+def zY : List (ℕ × List (ℕ × ℕ)) := [
   (70000002573679,[(87092776892299,23149837),(91657354009399,20862119)]),
   (70000004105209,[(75171325930879,208433),(84369541957879,12517969),(92118556401049,657431)]),
   (70000006687789,[(73700758512559,1212683),(78280496245129,637271)]),
@@ -3947,7 +3947,7 @@ def a088647h4c_R232 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R233 : List (ℕ × List (ℕ × ℕ)) := [
+def zX : List (ℕ × List (ℕ × ℕ)) := [
   (70000004645749,[(86864322165799,4287781)]),
   (70000005216319,[]),
   (70000007258359,[(97823170336069,143243)]),
@@ -3961,7 +3961,7 @@ def a088647h4c_R233 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R234 : List (ℕ × List (ℕ × ℕ)) := [
+def zW : List (ℕ × List (ℕ × ℕ)) := [
   (70000005246349,[(93505390119319,4045313)]),
   (70000006267369,[]),
   (70000006777879,[]),
@@ -3975,7 +3975,7 @@ def a088647h4c_R234 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R235 : List (ℕ × List (ℕ × ℕ)) := [
+def zV : List (ℕ × List (ℕ × ℕ)) := [
   (70000005786889,[(90086085040129,2254159)]),
   (70000007828929,[]),
   (70000008339439,[(77839132902709,4022611)]),
@@ -3989,7 +3989,7 @@ def a088647h4c_R235 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R236 : List (ℕ × List (ℕ × ℕ)) := [
+def zU : List (ℕ × List (ℕ × ℕ)) := [
   (70000007919019,[(71200383355279,8311591)]),
   (70000000261369,[(84136667956519,1127297)]),
   (70000001282389,[(72649558903099,459817)]),
@@ -4003,7 +4003,7 @@ def a088647h4c_R236 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R237 : List (ℕ × List (ℕ × ℕ)) := [
+def zT : List (ℕ × List (ℕ × ℕ)) := [
   (70000008489589,[(74848708926169,340559),(77318725284979,426773),(85223710743349,1534843)]),
   (70000000831939,[(90837747862039,11895791)]),
   (70000001852959,[]),
@@ -4017,7 +4017,7 @@ def a088647h4c_R237 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R238 : List (ℕ × List (ℕ × ℕ)) := [
+def zS : List (ℕ × List (ℕ × ℕ)) := [
   (70000009122529,[(89202931601269,532267)]),
   (70000001464879,[(79041218309539,4237433),(89968045190509,488861)]),
   (70000001975389,[]),
@@ -4031,7 +4031,7 @@ def a088647h4c_R238 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R239 : List (ℕ × List (ℕ × ℕ)) := [
+def zR : List (ℕ × List (ℕ × ℕ)) := [
   (70000002035449,[]),
   (70000002545959,[]),
   (70000003056469,[]),
@@ -4045,7 +4045,7 @@ def a088647h4c_R239 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R240 : List (ℕ × List (ℕ × ℕ)) := [
+def zQ : List (ℕ × List (ℕ × ℕ)) := [
   (70000001554969,[]),
   (70000003597009,[]),
   (70000004618029,[(89223849328099,13633223)]),
@@ -4059,7 +4059,7 @@ def a088647h4c_R240 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R241 : List (ℕ × List (ℕ × ℕ)) := [
+def zP : List (ℕ × List (ℕ × ℕ)) := [
   (70000003116529,[(76317847699579,13106413),(80158818242989,368227),(88294733920879,2754883)]),
   (70000003627039,[]),
   (70000005759169,[]),
@@ -4073,7 +4073,7 @@ def a088647h4c_R241 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R242 : List (ℕ × List (ℕ × ℕ)) := [
+def zO : List (ℕ × List (ℕ × ℕ)) := [
   (70000004738149,[(80105781959689,101581),(99047123198509,592261)]),
   (70000005308719,[(84815088721849,299479)]),
   (70000006329739,[(79245120357889,481021)]),
@@ -4087,7 +4087,7 @@ def a088647h4c_R242 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R243 : List (ℕ × List (ℕ × ℕ)) := [
+def zN : List (ℕ × List (ℕ × ℕ)) := [
   (70000005458869,[(73671755210539,382391),(74866824916369,119057)]),
   (70000005969379,[(89684081570569,166609)]),
   (70000006479889,[(81759891236509,870301)]),
@@ -4101,7 +4101,7 @@ def a088647h4c_R243 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R244 : List (ℕ × List (ℕ × ℕ)) := [
+def zM : List (ℕ × List (ℕ × ℕ)) := [
   (70000006539949,[]),
   (70000007050459,[]),
   (70000008581989,[(84387131972629,9740389)]),
@@ -4115,7 +4115,7 @@ def a088647h4c_R244 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R245 : List (ℕ × List (ℕ × ℕ)) := [
+def zL : List (ℕ × List (ℕ × ℕ)) := [
   (70000007593309,[]),
   (70000008103819,[]),
   (70000009635349,[]),
@@ -4129,7 +4129,7 @@ def a088647h4c_R245 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R246 : List (ℕ × List (ℕ × ℕ)) := [
+def zK : List (ℕ × List (ℕ × ℕ)) := [
   (70000009214929,[(90918195774199,1868837)]),
   (70000000536259,[]),
   (70000001046769,[(74206058222089,8862013),(75976300145539,1632637)]),
@@ -4143,7 +4143,7 @@ def a088647h4c_R246 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R247 : List (ℕ × List (ℕ × ℕ)) := [
+def zJ : List (ℕ × List (ℕ × ℕ)) := [
   (70000001106829,[(72405514527139,4309927),(83244985999969,277223),(90778279337539,2111419)]),
   (70000001617339,[(99300194689489,101807)]),
   (70000003659379,[(85120995895729,530329),(85138086749509,3743863),(92319223141939,1054523)]),
@@ -4157,7 +4157,7 @@ def a088647h4c_R247 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R248 : List (ℕ × List (ℕ × ℕ)) := [
+def zI : List (ℕ × List (ℕ × ℕ)) := [
   (70000001256979,[]),
   (70000002788509,[(71649473871769,1089401)]),
   (70000003809529,[(71535532634359,104147)]),
@@ -4171,7 +4171,7 @@ def a088647h4c_R248 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R249 : List (ℕ × List (ℕ × ℕ)) := [
+def zH : List (ℕ × List (ℕ × ℕ)) := [
   (70000003359079,[(77842377318499,432241),(97198836190249,117499)]),
   (70000004380099,[]),
   (70000004890609,[]),
@@ -4185,7 +4185,7 @@ def a088647h4c_R249 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R250 : List (ℕ × List (ℕ × ℕ)) := [
+def zG : List (ℕ × List (ℕ × ℕ)) := [
   (70000003389109,[(91311686972299,2920031)]),
   (70000003899619,[(85923296294629,4689187)]),
   (70000006512229,[]),
@@ -4199,7 +4199,7 @@ def a088647h4c_R250 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R251 : List (ℕ × List (ℕ × ℕ)) := [
+def zF : List (ℕ × List (ℕ × ℕ)) := [
   (70000004470189,[(75339111533479,1004551)]),
   (70000005521239,[(91331612267689,7583753)]),
   (70000006031749,[(76073796714709,9847001),(77991910412209,2779211557),(99759363029119,493457)]),
@@ -4213,7 +4213,7 @@ def a088647h4c_R251 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R252 : List (ℕ × List (ℕ × ℕ)) := [
+def zE : List (ℕ × List (ℕ × ℕ)) := [
   (70000005530689,[(95626179123709,1179853),(97078019023219,132491)]),
   (70000006041199,[(81367150349719,359267)]),
   (70000006551709,[(73791091589449,208409),(84565478142379,3388997)]),
@@ -4227,7 +4227,7 @@ def a088647h4c_R252 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R253 : List (ℕ × List (ℕ × ℕ)) := [
+def zD : List (ℕ × List (ℕ × ℕ)) := [
   (70000006611769,[]),
   (70000007122279,[(98441874626329,5318237)]),
   (70000008653809,[]),
@@ -4241,7 +4241,7 @@ def a088647h4c_R253 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R254 : List (ℕ × List (ℕ × ℕ)) := [
+def zC : List (ℕ × List (ℕ × ℕ)) := [
   (70000006761919,[]),
   (70000008803959,[(75128137910059,1127183)]),
   (70000000125289,[(73261646983759,19162453),(83707398339799,2700839)]),
@@ -4255,7 +4255,7 @@ def a088647h4c_R254 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R255 : List (ℕ × List (ℕ × ℕ)) := [
+def zB : List (ℕ × List (ℕ × ℕ)) := [
   (70000009374529,[(94336240593829,347707)]),
   (70000000695859,[]),
   (70000001206369,[(73931683250659,537197),(75515206141609,1808567)]),
@@ -4269,7 +4269,7 @@ def a088647h4c_R255 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R256 : List (ℕ × List (ℕ × ℕ)) := [
+def zA : List (ℕ × List (ℕ × ℕ)) := [
   (70000009404559,[(88751003926819,1278659)]),
   (70000001236399,[(82240806322909,8213059),(97829866799899,584699)]),
   (70000002257419,[]),
@@ -4283,7 +4283,7 @@ def a088647h4c_R256 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R257 : List (ℕ × List (ℕ × ℕ)) := [
+def qz : List (ℕ × List (ℕ × ℕ)) := [
   (70000000275439,[]),
   (70000001806969,[(70544144716279,24810479),(80109367913809,137957),(90828999716689,39257717)]),
   (70000002827989,[]),
@@ -4297,7 +4297,7 @@ def a088647h4c_R257 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R258 : List (ℕ × List (ℕ × ℕ)) := [
+def qy : List (ℕ × List (ℕ × ℕ)) := [
   (70000002347509,[(72491930306029,124181),(84230175054259,175709)]),
   (70000004389549,[]),
   (70000004900059,[]),
@@ -4311,7 +4311,7 @@ def a088647h4c_R258 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R259 : List (ℕ × List (ℕ × ℕ)) := [
+def qx : List (ℕ × List (ℕ × ℕ)) := [
   (70000003398559,[]),
   (70000003909069,[(98403547937929,243589)]),
   (70000005112579,[(89598568246729,117071)]),
@@ -4325,7 +4325,7 @@ def a088647h4c_R259 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R260 : List (ℕ × List (ℕ × ℕ)) := [
+def qw : List (ℕ × List (ℕ × ℕ)) := [
   (70000004602069,[]),
   (70000005172639,[(73468003236169,119611),(82197530242369,640891),(98259528204379,124121)]),
   (70000005683149,[]),
@@ -4339,7 +4339,7 @@ def a088647h4c_R260 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R261 : List (ℕ × List (ℕ × ℕ)) := [
+def qv : List (ℕ × List (ℕ × ℕ)) := [
   (70000005713179,[]),
   (70000006734199,[]),
   (70000007244709,[]),
@@ -4353,7 +4353,7 @@ def a088647h4c_R261 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R262 : List (ℕ × List (ℕ × ℕ)) := [
+def qu : List (ℕ × List (ℕ × ℕ)) := [
   (70000007304769,[(75760818090499,947383),(77258838214099,146093)]),
   (70000007815279,[(94820699751319,113147)]),
   (70000000157629,[]),
@@ -4367,7 +4367,7 @@ def a088647h4c_R262 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R263 : List (ℕ × List (ℕ × ℕ)) := [
+def qt : List (ℕ × List (ℕ × ℕ)) := [
   (70000006824289,[(83860097558779,55809953)]),
   (70000008866329,[(84939587800609,172259)]),
   (70000009376839,[(71101855362079,182899)]),
@@ -4381,7 +4381,7 @@ def a088647h4c_R263 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R264 : List (ℕ × List (ℕ × ℕ)) := [
+def qr : List (ℕ × List (ℕ × ℕ)) := [
   (70000008385849,[(88270169875429,577069),(89415722663809,31717849),(99821617993639,1167841)]),
   (70000000728199,[]),
   (70000001749219,[]),
@@ -4395,7 +4395,7 @@ def a088647h4c_R264 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R265 : List (ℕ × List (ℕ × ℕ)) := [
+def qq : List (ℕ × List (ℕ × ℕ)) := [
   (70000000818289,[(72779175396469,1023263)]),
   (70000001328799,[(79293633206329,105899),(82638581002519,471439)]),
   (70000002860329,[]),
@@ -4409,7 +4409,7 @@ def a088647h4c_R265 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R266 : List (ℕ × List (ℕ × ℕ)) := [
+def qp : List (ℕ × List (ℕ × ℕ)) := [
   (70000001899369,[(91591327545259,2225177)]),
   (70000003430899,[]),
   (70000004451919,[(71121075222739,334987),(73223832219079,3848237)]),
@@ -4423,7 +4423,7 @@ def a088647h4c_R266 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R267 : List (ℕ × List (ℕ × ℕ)) := [
+def qo : List (ℕ × List (ℕ × ℕ)) := [
   (70000002502279,[]),
   (70000003012789,[]),
   (70000003523299,[(90009057538249,110581),(96204986717689,1791343)]),
@@ -4437,7 +4437,7 @@ def a088647h4c_R267 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R268 : List (ℕ × List (ℕ × ℕ)) := [
+def qn : List (ℕ × List (ℕ × ℕ)) := [
   (70000002021799,[]),
   (70000004063839,[]),
   (70000005655429,[]),
@@ -4451,7 +4451,7 @@ def a088647h4c_R268 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R269 : List (ℕ × List (ℕ × ℕ)) := [
+def qm : List (ℕ × List (ℕ × ℕ)) := [
   (70000004634409,[]),
   (70000006195969,[]),
   (70000007216989,[(75286832951179,1375597),(82256671296649,2858959)]),
@@ -4465,7 +4465,7 @@ def a088647h4c_R269 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R270 : List (ℕ × List (ℕ × ℕ)) := [
+def ql : List (ℕ × List (ℕ × ℕ)) := [
   (70000005204979,[]),
   (70000006225999,[(76796627507449,1988137),(96850717183069,602713)]),
   (70000006736509,[]),
@@ -4479,7 +4479,7 @@ def a088647h4c_R270 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R271 : List (ℕ × List (ℕ × ℕ)) := [
+def qk : List (ℕ × List (ℕ × ℕ)) := [
   (70000005805579,[]),
   (70000007337109,[(81212160299119,6946559)]),
   (70000008358129,[(91055581326559,162649)]),
@@ -4493,7 +4493,7 @@ def a088647h4c_R271 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R272 : List (ℕ × List (ℕ × ℕ)) := [
+def qj : List (ℕ × List (ℕ × ℕ)) := [
   (70000006376149,[(87995443545859,2616637),(93418676020519,680917)]),
   (70000007907679,[]),
   (70000008928699,[(71137384878409,152533)]),
@@ -4507,7 +4507,7 @@ def a088647h4c_R272 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R273 : List (ℕ × List (ℕ × ℕ)) := [
+def qi : List (ℕ × List (ℕ × ℕ)) := [
   (70000009078849,[(83597975390779,5028017),(91456140445519,192347)]),
   (70000009589359,[(73314092971969,22363907),(76983136510129,601039)]),
   (70000001931709,[(89174029033939,411337),(98845027350919,1739399)]),
@@ -4521,7 +4521,7 @@ def a088647h4c_R273 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R274 : List (ℕ × List (ℕ × ℕ)) := [
+def qh : List (ℕ × List (ℕ × ℕ)) := [
   (70000000432519,[]),
   (70000000943029,[]),
   (70000002985069,[(81082112203249,151871)]),
@@ -4535,7 +4535,7 @@ def a088647h4c_R274 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R275 : List (ℕ × List (ℕ × ℕ)) := [
+def qg : List (ℕ × List (ℕ × ℕ)) := [
   (70000000973059,[(86813666711929,256603),(97585385850109,5215699)]),
   (70000001994079,[]),
   (70000002504589,[]),
@@ -4549,7 +4549,7 @@ def a088647h4c_R275 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R276 : List (ℕ × List (ℕ × ℕ)) := [
+def qf : List (ℕ × List (ℕ × ℕ)) := [
   (70000003555639,[]),
   (70000004066149,[(87125893126429,921901)]),
   (70000004576659,[]),
@@ -4563,7 +4563,7 @@ def a088647h4c_R276 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R277 : List (ℕ × List (ℕ × ℕ)) := [
+def qe : List (ℕ × List (ℕ × ℕ)) := [
   (70000003135219,[]),
   (70000003645729,[(87738108039739,5827687)]),
   (70000006258339,[(79479532694719,2934509),(89203258526539,3341813)]),
@@ -4577,7 +4577,7 @@ def a088647h4c_R277 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R278 : List (ℕ × List (ℕ × ℕ)) := [
+def qd : List (ℕ × List (ℕ × ℕ)) := [
   (70000004216299,[]),
   (70000006408489,[(82598778554449,228773)]),
   (70000006918999,[]),
@@ -4591,7 +4591,7 @@ def a088647h4c_R278 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R279 : List (ℕ × List (ℕ × ℕ)) := [
+def qc : List (ℕ × List (ℕ × ℕ)) := [
   (70000006979059,[(74494891823509,12839587),(96783760976059,11083199)]),
   (70000007489569,[]),
   (70000008000079,[(93145136686759,48238423)]),
@@ -4605,7 +4605,7 @@ def a088647h4c_R279 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R280 : List (ℕ × List (ℕ × ℕ)) := [
+def qb : List (ℕ × List (ℕ × ℕ)) := [
   (70000006498579,[]),
   (70000008540619,[(76040946373549,51444863)]),
   (70000009561639,[]),
@@ -4619,7 +4619,7 @@ def a088647h4c_R280 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R281 : List (ℕ × List (ℕ × ℕ)) := [
+def qa : List (ℕ × List (ℕ × ℕ)) := [
   (70000007618929,[(93238330927129,1548493),(95570989975849,397757)]),
   (70000008639949,[(99457938070879,344587)]),
   (70000009150459,[]),
@@ -4633,7 +4633,7 @@ def a088647h4c_R281 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R282 : List (ℕ × List (ℕ × ℕ)) := [
+def qZ : List (ℕ × List (ℕ × ℕ)) := [
   (70000009180489,[(72403184975509,762791)]),
   (70000000501819,[(93088822488049,61659931)]),
   (70000001012329,[]),
@@ -4647,7 +4647,7 @@ def a088647h4c_R282 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R283 : List (ℕ × List (ℕ × ℕ)) := [
+def qY : List (ℕ × List (ℕ × ℕ)) := [
   (70000000021339,[(70643826644779,111997),(73568069786599,1716619)]),
   (70000002063379,[]),
   (70000002573889,[]),
@@ -4661,7 +4661,7 @@ def a088647h4c_R283 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R284 : List (ℕ × List (ℕ × ℕ)) := [
+def qX : List (ℕ × List (ℕ × ℕ)) := [
   (70000000621939,[(71196234290569,1875298091)]),
   (70000001642959,[(73417444922209,3176519),(75616694434669,2497897),(83923004566789,1875793)]),
   (70000002153469,[(86930132070169,1268669)]),
@@ -4675,7 +4675,7 @@ def a088647h4c_R284 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R285 : List (ℕ × List (ℕ × ℕ)) := [
+def qW : List (ℕ × List (ℕ × ℕ)) := [
   (70000002213529,[(77303839684459,26917739),(79116391655689,157933)]),
   (70000002724039,[(70114003180609,9829639),(73404399920239,229627),(91475261879389,554089)]),
   (70000004766079,[(90307634638609,13301777)]),
@@ -4689,7 +4689,7 @@ def a088647h4c_R285 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R286 : List (ℕ × List (ℕ × ℕ)) := [
+def qV : List (ℕ × List (ℕ × ℕ)) := [
   (70000002874189,[]),
   (70000004916229,[]),
   (70000005486799,[(84202757169919,284059)]),
@@ -4703,7 +4703,7 @@ def a088647h4c_R286 : List (ℕ × List (ℕ × ℕ)) := [
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_R287 : List (ℕ × List (ℕ × ℕ)) := [
+def qU : List (ℕ × List (ℕ × ℕ)) := [
   (70000003444759,[(77089565063899,5040533)]),
   (70000007048359,[(82587721547719,6356099)]),
   (70000008069379,[(73793304636439,137393)]),
@@ -4715,1462 +4715,1462 @@ def a088647h4c_R287 : List (ℕ × List (ℕ × ℕ)) := [
   (70000004495809,[(84348300027379,17875427)]),
   (70000005006319,[])]
 
-theorem a088647h4c_hxs : ∀ x ∈ a088647h4c_xs, 0 < x := by simp [a088647h4c_xs]
+theorem qD             : ∀ x ∈ qE           , 0 < x := by simp [qE]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-theorem a088647h4c_hr : a088647h4c_rs.all (a088647h4c_ruleOK (10^14) 223092870) = true := by decide +kernel
+theorem qF            : a088647h4c_rs.all (qN                (10^14) 223092870) = true := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c0 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R0.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R0 (by decide +kernel)
+def a088647h4c_c0 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R0.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R0 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c1 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R1.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R1 (by decide +kernel)
+def a088647h4c_c1 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R1.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R1 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c2 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R2.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R2 (by decide +kernel)
+def a088647h4c_c2 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R2.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R2 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c3 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R3.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R3 (by decide +kernel)
+def a088647h4c_c3 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R3.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R3 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c4 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R4.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R4 (by decide +kernel)
+def a088647h4c_c4 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R4.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R4 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c5 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R5.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R5 (by decide +kernel)
+def a088647h4c_c5 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R5.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R5 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c6 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R6.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R6 (by decide +kernel)
+def a088647h4c_c6 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R6.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R6 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c7 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R7.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R7 (by decide +kernel)
+def a088647h4c_c7 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R7.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R7 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c8 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R8.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R8 (by decide +kernel)
+def a088647h4c_c8 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R8.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R8 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c9 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R9.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R9 (by decide +kernel)
+def a088647h4c_c9 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R9.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R9 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c10 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R10.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R10 (by decide +kernel)
+def a088647h4c_c10 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R10.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R10 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c11 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R11.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R11 (by decide +kernel)
+def a088647h4c_c11 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R11.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R11 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c12 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R12.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R12 (by decide +kernel)
+def a088647h4c_c12 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R12.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R12 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c13 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R13.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R13 (by decide +kernel)
+def a088647h4c_c13 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R13.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R13 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c14 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R14.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R14 (by decide +kernel)
+def a088647h4c_c14 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R14.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R14 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c15 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R15.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R15 (by decide +kernel)
+def a088647h4c_c15 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R15.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R15 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c16 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R16.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R16 (by decide +kernel)
+def a088647h4c_c16 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R16.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R16 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c17 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R17.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R17 (by decide +kernel)
+def a088647h4c_c17 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R17.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R17 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c18 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R18.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R18 (by decide +kernel)
+def a088647h4c_c18 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R18.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R18 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c19 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R19.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R19 (by decide +kernel)
+def a088647h4c_c19 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R19.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R19 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c20 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R20.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R20 (by decide +kernel)
+def a088647h4c_c20 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R20.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R20 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c21 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R21.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R21 (by decide +kernel)
+def a088647h4c_c21 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R21.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R21 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c22 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R22.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R22 (by decide +kernel)
+def a088647h4c_c22 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R22.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R22 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c23 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R23.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R23 (by decide +kernel)
+def a088647h4c_c23 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R23.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R23 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c24 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R24.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R24 (by decide +kernel)
+def a088647h4c_c24 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R24.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R24 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c25 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R25.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R25 (by decide +kernel)
+def a088647h4c_c25 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R25.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R25 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c26 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R26.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R26 (by decide +kernel)
+def a088647h4c_c26 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R26.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R26 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c27 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R27.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R27 (by decide +kernel)
+def a088647h4c_c27 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R27.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R27 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c28 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R28.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R28 (by decide +kernel)
+def a088647h4c_c28 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R28.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R28 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c29 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R29.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R29 (by decide +kernel)
+def a088647h4c_c29 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R29.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R29 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c30 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R30.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R30 (by decide +kernel)
+def a088647h4c_c30 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R30.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R30 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c31 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R31.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R31 (by decide +kernel)
+def a088647h4c_c31 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R31.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R31 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c32 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R32.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R32 (by decide +kernel)
+def a088647h4c_c32 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R32.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R32 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c33 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R33.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R33 (by decide +kernel)
+def a088647h4c_c33 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R33.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R33 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c34 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R34.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R34 (by decide +kernel)
+def a088647h4c_c34 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R34.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R34 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c35 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R35.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R35 (by decide +kernel)
+def a088647h4c_c35 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R35.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R35 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c36 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R36.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R36 (by decide +kernel)
+def a088647h4c_c36 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R36.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R36 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c37 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R37.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R37 (by decide +kernel)
+def a088647h4c_c37 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R37.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R37 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c38 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R38.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R38 (by decide +kernel)
+def a088647h4c_c38 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R38.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R38 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c39 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R39.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R39 (by decide +kernel)
+def a088647h4c_c39 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R39.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R39 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c40 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R40.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R40 (by decide +kernel)
+def a088647h4c_c40 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R40.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R40 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c41 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R41.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R41 (by decide +kernel)
+def a088647h4c_c41 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R41.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R41 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c42 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R42.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R42 (by decide +kernel)
+def a088647h4c_c42 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R42.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R42 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c43 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R43.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R43 (by decide +kernel)
+def a088647h4c_c43 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R43.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R43 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c44 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R44.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R44 (by decide +kernel)
+def a088647h4c_c44 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R44.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R44 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c45 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R45.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R45 (by decide +kernel)
+def a088647h4c_c45 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R45.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R45 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c46 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R46.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R46 (by decide +kernel)
+def a088647h4c_c46 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R46.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R46 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c47 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R47.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R47 (by decide +kernel)
+def a088647h4c_c47 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R47.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R47 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c48 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R48.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R48 (by decide +kernel)
+def a088647h4c_c48 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R48.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R48 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c49 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R49.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R49 (by decide +kernel)
+def a088647h4c_c49 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R49.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R49 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c50 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R50.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R50 (by decide +kernel)
+def a088647h4c_c50 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R50.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R50 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c51 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R51.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R51 (by decide +kernel)
+def a088647h4c_c51 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R51.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R51 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c52 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R52.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R52 (by decide +kernel)
+def a088647h4c_c52 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R52.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R52 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c53 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R53.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R53 (by decide +kernel)
+def a088647h4c_c53 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R53.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R53 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c54 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R54.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R54 (by decide +kernel)
+def a088647h4c_c54 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R54.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R54 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c55 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R55.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R55 (by decide +kernel)
+def a088647h4c_c55 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R55.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R55 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c56 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R56.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R56 (by decide +kernel)
+def a088647h4c_c56 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R56.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R56 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c57 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R57.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R57 (by decide +kernel)
+def a088647h4c_c57 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R57.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R57 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c58 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R58.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R58 (by decide +kernel)
+def a088647h4c_c58 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R58.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R58 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c59 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R59.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R59 (by decide +kernel)
+def a088647h4c_c59 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R59.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R59 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c60 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R60.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R60 (by decide +kernel)
+def a088647h4c_c60 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R60.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R60 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c61 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R61.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R61 (by decide +kernel)
+def a088647h4c_c61 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R61.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R61 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c62 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R62.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R62 (by decide +kernel)
+def a088647h4c_c62 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R62.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R62 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c63 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R63.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R63 (by decide +kernel)
+def a088647h4c_c63 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R63.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R63 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c64 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R64.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R64 (by decide +kernel)
+def a088647h4c_c64 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R64.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R64 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c65 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R65.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R65 (by decide +kernel)
+def a088647h4c_c65 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R65.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R65 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c66 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R66.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R66 (by decide +kernel)
+def a088647h4c_c66 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R66.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R66 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c67 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R67.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R67 (by decide +kernel)
+def a088647h4c_c67 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R67.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R67 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c68 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R68.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R68 (by decide +kernel)
+def a088647h4c_c68 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R68.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R68 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c69 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R69.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R69 (by decide +kernel)
+def a088647h4c_c69 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R69.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R69 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c70 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R70.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R70 (by decide +kernel)
+def a088647h4c_c70 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R70.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R70 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c71 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R71.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R71 (by decide +kernel)
+def a088647h4c_c71 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R71.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R71 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c72 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R72.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R72 (by decide +kernel)
+def a088647h4c_c72 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R72.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R72 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c73 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R73.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R73 (by decide +kernel)
+def a088647h4c_c73 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R73.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R73 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c74 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R74.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R74 (by decide +kernel)
+def a088647h4c_c74 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R74.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R74 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c75 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R75.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R75 (by decide +kernel)
+def a088647h4c_c75 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R75.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R75 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c76 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R76.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R76 (by decide +kernel)
+def a088647h4c_c76 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R76.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R76 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c77 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R77.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R77 (by decide +kernel)
+def a088647h4c_c77 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R77.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R77 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c78 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R78.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R78 (by decide +kernel)
+def a088647h4c_c78 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R78.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R78 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c79 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R79.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R79 (by decide +kernel)
+def a088647h4c_c79 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R79.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R79 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c80 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R80.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R80 (by decide +kernel)
+def a088647h4c_c80 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R80.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R80 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c81 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R81.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R81 (by decide +kernel)
+def a088647h4c_c81 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R81.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R81 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c82 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R82.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R82 (by decide +kernel)
+def a088647h4c_c82 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R82.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R82 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c83 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R83.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R83 (by decide +kernel)
+def a088647h4c_c83 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R83.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R83 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c84 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R84.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R84 (by decide +kernel)
+def a088647h4c_c84 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R84.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R84 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c85 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R85.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R85 (by decide +kernel)
+def a088647h4c_c85 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R85.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R85 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c86 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R86.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R86 (by decide +kernel)
+def a088647h4c_c86 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R86.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R86 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c87 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R87.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R87 (by decide +kernel)
+def a088647h4c_c87 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R87.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R87 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c88 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R88.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R88 (by decide +kernel)
+def a088647h4c_c88 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R88.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R88 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c89 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R89.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R89 (by decide +kernel)
+def a088647h4c_c89 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R89.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R89 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c90 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R90.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R90 (by decide +kernel)
+def a088647h4c_c90 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R90.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R90 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c91 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R91.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R91 (by decide +kernel)
+def a088647h4c_c91 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R91.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R91 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c92 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R92.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R92 (by decide +kernel)
+def a088647h4c_c92 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R92.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R92 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c93 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R93.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R93 (by decide +kernel)
+def a088647h4c_c93 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R93.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R93 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c94 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R94.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R94 (by decide +kernel)
+def a088647h4c_c94 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R94.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R94 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c95 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R95.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R95 (by decide +kernel)
+def a088647h4c_c95 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R95.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R95 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c96 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R96.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R96 (by decide +kernel)
+def a088647h4c_c96 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R96.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R96 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c97 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R97.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R97 (by decide +kernel)
+def a088647h4c_c97 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R97.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R97 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c98 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R98.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R98 (by decide +kernel)
+def a088647h4c_c98 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R98.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R98 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c99 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R99.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R99 (by decide +kernel)
+def a088647h4c_c99 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R99.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R99 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c100 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R100.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R100 (by decide +kernel)
+def a088647h4c_c100 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R100.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R100 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c101 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R101.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R101 (by decide +kernel)
+def a088647h4c_c101 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R101.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R101 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c102 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R102.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R102 (by decide +kernel)
+def a088647h4c_c102 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R102.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R102 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c103 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R103.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R103 (by decide +kernel)
+def a088647h4c_c103 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R103.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R103 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c104 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R104.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R104 (by decide +kernel)
+def a088647h4c_c104 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R104.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R104 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c105 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R105.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R105 (by decide +kernel)
+def a088647h4c_c105 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R105.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R105 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c106 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R106.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R106 (by decide +kernel)
+def a088647h4c_c106 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R106.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R106 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c107 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R107.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R107 (by decide +kernel)
+def a088647h4c_c107 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R107.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R107 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c108 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R108.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R108 (by decide +kernel)
+def a088647h4c_c108 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R108.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R108 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c109 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R109.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R109 (by decide +kernel)
+def a088647h4c_c109 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R109.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R109 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c110 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R110.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R110 (by decide +kernel)
+def a088647h4c_c110 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R110.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R110 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c111 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R111.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R111 (by decide +kernel)
+def a088647h4c_c111 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R111.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R111 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c112 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R112.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R112 (by decide +kernel)
+def a088647h4c_c112 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R112.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R112 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c113 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R113.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R113 (by decide +kernel)
+def a088647h4c_c113 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R113.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R113 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c114 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R114.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R114 (by decide +kernel)
+def a088647h4c_c114 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R114.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R114 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c115 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R115.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R115 (by decide +kernel)
+def a088647h4c_c115 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R115.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R115 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c116 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R116.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R116 (by decide +kernel)
+def a088647h4c_c116 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R116.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R116 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c117 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R117.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R117 (by decide +kernel)
+def a088647h4c_c117 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R117.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R117 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c118 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R118.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R118 (by decide +kernel)
+def a088647h4c_c118 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R118.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R118 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c119 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R119.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R119 (by decide +kernel)
+def a088647h4c_c119 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R119.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R119 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c120 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R120.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R120 (by decide +kernel)
+def a088647h4c_c120 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R120.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R120 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c121 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R121.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R121 (by decide +kernel)
+def a088647h4c_c121 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R121.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R121 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c122 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R122.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R122 (by decide +kernel)
+def a088647h4c_c122 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R122.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R122 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c123 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R123.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R123 (by decide +kernel)
+def a088647h4c_c123 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R123.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R123 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c124 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R124.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R124 (by decide +kernel)
+def a088647h4c_c124 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R124.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R124 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c125 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R125.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R125 (by decide +kernel)
+def a088647h4c_c125 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R125.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R125 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c126 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R126.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R126 (by decide +kernel)
+def a088647h4c_c126 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R126.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R126 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c127 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R127.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R127 (by decide +kernel)
+def a088647h4c_c127 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R127.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R127 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c128 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R128.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R128 (by decide +kernel)
+def a088647h4c_c128 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R128.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R128 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c129 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R129.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R129 (by decide +kernel)
+def a088647h4c_c129 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R129.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R129 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c130 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R130.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R130 (by decide +kernel)
+def a088647h4c_c130 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R130.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R130 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c131 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R131.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R131 (by decide +kernel)
+def a088647h4c_c131 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R131.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R131 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c132 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R132.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R132 (by decide +kernel)
+def a088647h4c_c132 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R132.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R132 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c133 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R133.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R133 (by decide +kernel)
+def a088647h4c_c133 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R133.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R133 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c134 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R134.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R134 (by decide +kernel)
+def a088647h4c_c134 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R134.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R134 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c135 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R135.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R135 (by decide +kernel)
+def a088647h4c_c135 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R135.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R135 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c136 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R136.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R136 (by decide +kernel)
+def a088647h4c_c136 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R136.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R136 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c137 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R137.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R137 (by decide +kernel)
+def a088647h4c_c137 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R137.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R137 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c138 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R138.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R138 (by decide +kernel)
+def a088647h4c_c138 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R138.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R138 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c139 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R139.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R139 (by decide +kernel)
+def a088647h4c_c139 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R139.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R139 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c140 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R140.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R140 (by decide +kernel)
+def a088647h4c_c140 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R140.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R140 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c141 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R141.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R141 (by decide +kernel)
+def a088647h4c_c141 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R141.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R141 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c142 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R142.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R142 (by decide +kernel)
+def a088647h4c_c142 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R142.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R142 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c143 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R143.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R143 (by decide +kernel)
+def a088647h4c_c143 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R143.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R143 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c144 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R144.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R144 (by decide +kernel)
+def a088647h4c_c144 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R144.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R144 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c145 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R145.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R145 (by decide +kernel)
+def a088647h4c_c145 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R145.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R145 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c146 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R146.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R146 (by decide +kernel)
+def a088647h4c_c146 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R146.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R146 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c147 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R147.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R147 (by decide +kernel)
+def a088647h4c_c147 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R147.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R147 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c148 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R148.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R148 (by decide +kernel)
+def a088647h4c_c148 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R148.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R148 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c149 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R149.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R149 (by decide +kernel)
+def a088647h4c_c149 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R149.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R149 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c150 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R150.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R150 (by decide +kernel)
+def a088647h4c_c150 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R150.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R150 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c151 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R151.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R151 (by decide +kernel)
+def a088647h4c_c151 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R151.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R151 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c152 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R152.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R152 (by decide +kernel)
+def a088647h4c_c152 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R152.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R152 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c153 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R153.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R153 (by decide +kernel)
+def a088647h4c_c153 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R153.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R153 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c154 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R154.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R154 (by decide +kernel)
+def a088647h4c_c154 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R154.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R154 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c155 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R155.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R155 (by decide +kernel)
+def a088647h4c_c155 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R155.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R155 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c156 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R156.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R156 (by decide +kernel)
+def a088647h4c_c156 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R156.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R156 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c157 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R157.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R157 (by decide +kernel)
+def a088647h4c_c157 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R157.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R157 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c158 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R158.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R158 (by decide +kernel)
+def a088647h4c_c158 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R158.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R158 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c159 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R159.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R159 (by decide +kernel)
+def a088647h4c_c159 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R159.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R159 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c160 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R160.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R160 (by decide +kernel)
+def a088647h4c_c160 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R160.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R160 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c161 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R161.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R161 (by decide +kernel)
+def a088647h4c_c161 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R161.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R161 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c162 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R162.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R162 (by decide +kernel)
+def a088647h4c_c162 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R162.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R162 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c163 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R163.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R163 (by decide +kernel)
+def a088647h4c_c163 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R163.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R163 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c164 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R164.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R164 (by decide +kernel)
+def a088647h4c_c164 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R164.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R164 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c165 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R165.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R165 (by decide +kernel)
+def a088647h4c_c165 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R165.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R165 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c166 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R166.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R166 (by decide +kernel)
+def a088647h4c_c166 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R166.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R166 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c167 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R167.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R167 (by decide +kernel)
+def a088647h4c_c167 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R167.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R167 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c168 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R168.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R168 (by decide +kernel)
+def a088647h4c_c168 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R168.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R168 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c169 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R169.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R169 (by decide +kernel)
+def a088647h4c_c169 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R169.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R169 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c170 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R170.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R170 (by decide +kernel)
+def a088647h4c_c170 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R170.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R170 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c171 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R171.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R171 (by decide +kernel)
+def a088647h4c_c171 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R171.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R171 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c172 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R172.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R172 (by decide +kernel)
+def a088647h4c_c172 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R172.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R172 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c173 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R173.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R173 (by decide +kernel)
+def a088647h4c_c173 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R173.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R173 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c174 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R174.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R174 (by decide +kernel)
+def a088647h4c_c174 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R174.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R174 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c175 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R175.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R175 (by decide +kernel)
+def a088647h4c_c175 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R175.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R175 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c176 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R176.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R176 (by decide +kernel)
+def a088647h4c_c176 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R176.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R176 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c177 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R177.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R177 (by decide +kernel)
+def a088647h4c_c177 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R177.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R177 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c178 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R178.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R178 (by decide +kernel)
+def a088647h4c_c178 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R178.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R178 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c179 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R179.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R179 (by decide +kernel)
+def a088647h4c_c179 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R179.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R179 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c180 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R180.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R180 (by decide +kernel)
+def a088647h4c_c180 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R180.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R180 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c181 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R181.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R181 (by decide +kernel)
+def a088647h4c_c181 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R181.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R181 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c182 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R182.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R182 (by decide +kernel)
+def a088647h4c_c182 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R182.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R182 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c183 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R183.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R183 (by decide +kernel)
+def a088647h4c_c183 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R183.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R183 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c184 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R184.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R184 (by decide +kernel)
+def a088647h4c_c184 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R184.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R184 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c185 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R185.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R185 (by decide +kernel)
+def a088647h4c_c185 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R185.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R185 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c186 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R186.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R186 (by decide +kernel)
+def a088647h4c_c186 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R186.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R186 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c187 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R187.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R187 (by decide +kernel)
+def a088647h4c_c187 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R187.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R187 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c188 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R188.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R188 (by decide +kernel)
+def a088647h4c_c188 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R188.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R188 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c189 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R189.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R189 (by decide +kernel)
+def a088647h4c_c189 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R189.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R189 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c190 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R190.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R190 (by decide +kernel)
+def a088647h4c_c190 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R190.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R190 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c191 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R191.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R191 (by decide +kernel)
+def a088647h4c_c191 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R191.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R191 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c192 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R192.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R192 (by decide +kernel)
+def a088647h4c_c192 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R192.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R192 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c193 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R193.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R193 (by decide +kernel)
+def a088647h4c_c193 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R193.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R193 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c194 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R194.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R194 (by decide +kernel)
+def a088647h4c_c194 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R194.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R194 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c195 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R195.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R195 (by decide +kernel)
+def a088647h4c_c195 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R195.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R195 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c196 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R196.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R196 (by decide +kernel)
+def a088647h4c_c196 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R196.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R196 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c197 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R197.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R197 (by decide +kernel)
+def a088647h4c_c197 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R197.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R197 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c198 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R198.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R198 (by decide +kernel)
+def a088647h4c_c198 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R198.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R198 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c199 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R199.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R199 (by decide +kernel)
+def a088647h4c_c199 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R199.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R199 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c200 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R200.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R200 (by decide +kernel)
+def a088647h4c_c200 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R200.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R200 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c201 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R201.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R201 (by decide +kernel)
+def a088647h4c_c201 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R201.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R201 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c202 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R202.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R202 (by decide +kernel)
+def a088647h4c_c202 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R202.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R202 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c203 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R203.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R203 (by decide +kernel)
+def a088647h4c_c203 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R203.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R203 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c204 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R204.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R204 (by decide +kernel)
+def a088647h4c_c204 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R204.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R204 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c205 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R205.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R205 (by decide +kernel)
+def a088647h4c_c205 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R205.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R205 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c206 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R206.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R206 (by decide +kernel)
+def a088647h4c_c206 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R206.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R206 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c207 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R207.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R207 (by decide +kernel)
+def a088647h4c_c207 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R207.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            a088647h4c_R207 (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c208 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R208.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R208 (by decide +kernel)
+def a088647h4c_c208 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zw.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zw              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c209 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R209.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R209 (by decide +kernel)
+def a088647h4c_c209 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zv.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zv              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c210 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R210.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R210 (by decide +kernel)
+def a088647h4c_c210 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zu.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zu              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c211 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R211.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R211 (by decide +kernel)
+def a088647h4c_c211 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zt.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zt              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c212 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R212.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R212 (by decide +kernel)
+def a088647h4c_c212 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zs.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zs              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c213 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R213.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R213 (by decide +kernel)
+def a088647h4c_c213 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zr.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zr              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c214 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R214.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R214 (by decide +kernel)
+def a088647h4c_c214 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zq.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zq              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c215 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R215.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R215 (by decide +kernel)
+def a088647h4c_c215 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zp.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zp              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c216 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R216.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R216 (by decide +kernel)
+def a088647h4c_c216 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zo.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zo              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c217 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R217.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R217 (by decide +kernel)
+def a088647h4c_c217 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zn.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zn              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c218 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R218.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R218 (by decide +kernel)
+def a088647h4c_c218 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zm.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zm              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c219 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R219.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R219 (by decide +kernel)
+def a088647h4c_c219 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zl.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zl              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c220 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R220.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R220 (by decide +kernel)
+def a088647h4c_c220 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zk.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zk              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c221 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R221.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R221 (by decide +kernel)
+def a088647h4c_c221 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zj.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zj              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c222 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R222.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R222 (by decide +kernel)
+def a088647h4c_c222 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zi.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zi              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c223 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R223.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R223 (by decide +kernel)
+def a088647h4c_c223 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zh.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zh              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c224 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R224.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R224 (by decide +kernel)
+def a088647h4c_c224 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zg.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zg              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c225 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R225.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R225 (by decide +kernel)
+def a088647h4c_c225 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zf.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zf              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c226 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R226.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R226 (by decide +kernel)
+def a088647h4c_c226 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (ze.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            ze              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c227 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R227.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R227 (by decide +kernel)
+def a088647h4c_c227 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zd.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zd              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c228 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R228.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R228 (by decide +kernel)
+def a088647h4c_c228 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zc.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zc              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c229 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R229.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R229 (by decide +kernel)
+def a088647h4c_c229 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zb.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zb              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c230 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R230.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R230 (by decide +kernel)
+def a088647h4c_c230 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (za.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            za              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c231 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R231.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R231 (by decide +kernel)
+def a088647h4c_c231 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zZ.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zZ              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c232 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R232.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R232 (by decide +kernel)
+def a088647h4c_c232 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zY.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zY              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c233 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R233.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R233 (by decide +kernel)
+def a088647h4c_c233 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zX.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zX              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c234 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R234.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R234 (by decide +kernel)
+def a088647h4c_c234 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zW.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zW              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c235 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R235.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R235 (by decide +kernel)
+def a088647h4c_c235 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zV.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zV              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c236 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R236.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R236 (by decide +kernel)
+def a088647h4c_c236 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zU.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zU              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c237 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R237.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R237 (by decide +kernel)
+def a088647h4c_c237 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zT.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zT              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c238 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R238.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R238 (by decide +kernel)
+def a088647h4c_c238 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zS.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zS              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c239 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R239.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R239 (by decide +kernel)
+def a088647h4c_c239 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zR.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zR              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c240 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R240.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R240 (by decide +kernel)
+def a088647h4c_c240 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zQ.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zQ              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c241 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R241.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R241 (by decide +kernel)
+def a088647h4c_c241 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zP.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zP              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c242 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R242.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R242 (by decide +kernel)
+def a088647h4c_c242 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zO.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zO              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c243 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R243.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R243 (by decide +kernel)
+def a088647h4c_c243 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zN.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zN              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c244 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R244.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R244 (by decide +kernel)
+def a088647h4c_c244 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zM.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zM              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c245 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R245.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R245 (by decide +kernel)
+def a088647h4c_c245 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zL.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zL              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c246 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R246.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R246 (by decide +kernel)
+def a088647h4c_c246 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zK.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zK              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c247 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R247.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R247 (by decide +kernel)
+def a088647h4c_c247 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zJ.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zJ              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c248 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R248.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R248 (by decide +kernel)
+def a088647h4c_c248 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zI.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zI              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c249 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R249.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R249 (by decide +kernel)
+def a088647h4c_c249 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zH.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zH              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c250 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R250.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R250 (by decide +kernel)
+def a088647h4c_c250 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zG.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zG              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c251 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R251.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R251 (by decide +kernel)
+def a088647h4c_c251 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zF.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zF              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c252 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R252.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R252 (by decide +kernel)
+def a088647h4c_c252 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zE.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zE              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c253 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R253.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R253 (by decide +kernel)
+def a088647h4c_c253 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zD.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zD              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c254 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R254.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R254 (by decide +kernel)
+def a088647h4c_c254 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zC.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zC              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c255 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R255.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R255 (by decide +kernel)
+def a088647h4c_c255 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zB.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zB              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c256 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R256.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R256 (by decide +kernel)
+def a088647h4c_c256 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (zA.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            zA              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c257 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R257.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R257 (by decide +kernel)
+def a088647h4c_c257 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qz.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qz              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c258 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R258.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R258 (by decide +kernel)
+def a088647h4c_c258 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qy.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qy              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c259 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R259.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R259 (by decide +kernel)
+def a088647h4c_c259 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qx.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qx              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c260 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R260.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R260 (by decide +kernel)
+def a088647h4c_c260 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qw.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qw              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c261 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R261.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R261 (by decide +kernel)
+def a088647h4c_c261 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qv.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qv              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c262 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R262.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R262 (by decide +kernel)
+def a088647h4c_c262 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qu.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qu              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c263 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R263.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R263 (by decide +kernel)
+def a088647h4c_c263 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qt.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qt              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c264 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R264.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R264 (by decide +kernel)
+def a088647h4c_c264 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qr.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qr              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c265 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R265.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R265 (by decide +kernel)
+def a088647h4c_c265 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qq.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qq              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c266 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R266.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R266 (by decide +kernel)
+def a088647h4c_c266 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qp.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qp              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c267 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R267.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R267 (by decide +kernel)
+def a088647h4c_c267 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qo.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qo              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c268 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R268.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R268 (by decide +kernel)
+def a088647h4c_c268 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qn.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qn              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c269 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R269.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R269 (by decide +kernel)
+def a088647h4c_c269 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qm.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qm              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c270 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R270.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R270 (by decide +kernel)
+def a088647h4c_c270 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (ql.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            ql              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c271 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R271.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R271 (by decide +kernel)
+def a088647h4c_c271 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qk.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qk              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c272 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R272.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R272 (by decide +kernel)
+def a088647h4c_c272 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qj.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qj              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c273 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R273.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R273 (by decide +kernel)
+def a088647h4c_c273 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qi.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qi              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c274 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R274.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R274 (by decide +kernel)
+def a088647h4c_c274 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qh.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qh              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c275 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R275.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R275 (by decide +kernel)
+def a088647h4c_c275 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qg.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qg              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c276 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R276.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R276 (by decide +kernel)
+def a088647h4c_c276 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qf.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qf              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c277 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R277.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R277 (by decide +kernel)
+def a088647h4c_c277 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qe.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qe              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c278 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R278.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R278 (by decide +kernel)
+def a088647h4c_c278 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qd.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qd              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c279 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R279.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R279 (by decide +kernel)
+def a088647h4c_c279 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qc.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qc              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c280 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R280.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R280 (by decide +kernel)
+def a088647h4c_c280 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qb.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qb              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c281 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R281.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R281 (by decide +kernel)
+def a088647h4c_c281 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qa.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qa              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c282 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R282.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R282 (by decide +kernel)
+def a088647h4c_c282 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qZ.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qZ              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c283 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R283.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R283 (by decide +kernel)
+def a088647h4c_c283 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qY.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qY              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c284 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R284.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R284 (by decide +kernel)
+def a088647h4c_c284 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qX.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qX              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c285 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R285.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R285 (by decide +kernel)
+def a088647h4c_c285 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qW.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qW              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c286 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R286.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R286 (by decide +kernel)
+def a088647h4c_c286 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qV.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qV              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-def a088647h4c_c287 : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R287.map Prod.fst) :=
-  a088647h4c_rows_sound (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) a088647h4c_hxs (by norm_num) (by norm_num) (by norm_num) a088647h4c_hr a088647h4c_R287 (by decide +kernel)
+def a088647h4c_c287 : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (qU.map Prod.fst) :=
+  qB                    (b := (10^14)) (P := a088647h4c_P) (M19 := 9699690) (M := 223092870) (hi := 99999999999999) (w := 134474) qD             (by norm_num) (by norm_num) (by norm_num) qF            qU              (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-theorem a088647h4c_rows : a088647h4c_RowsGood (10^14) a088647h4c_P 9699690 99999999999999 a088647h4c_xs (a088647h4c_R0.map Prod.fst ++ (a088647h4c_R1.map Prod.fst ++ (a088647h4c_R2.map Prod.fst ++ (a088647h4c_R3.map Prod.fst ++ (a088647h4c_R4.map Prod.fst ++ (a088647h4c_R5.map Prod.fst ++ (a088647h4c_R6.map Prod.fst ++ (a088647h4c_R7.map Prod.fst ++ (a088647h4c_R8.map Prod.fst ++ (a088647h4c_R9.map Prod.fst ++ (a088647h4c_R10.map Prod.fst ++ (a088647h4c_R11.map Prod.fst ++ (a088647h4c_R12.map Prod.fst ++ (a088647h4c_R13.map Prod.fst ++ (a088647h4c_R14.map Prod.fst ++ (a088647h4c_R15.map Prod.fst ++ (a088647h4c_R16.map Prod.fst ++ (a088647h4c_R17.map Prod.fst ++ (a088647h4c_R18.map Prod.fst ++ (a088647h4c_R19.map Prod.fst ++ (a088647h4c_R20.map Prod.fst ++ (a088647h4c_R21.map Prod.fst ++ (a088647h4c_R22.map Prod.fst ++ (a088647h4c_R23.map Prod.fst ++ (a088647h4c_R24.map Prod.fst ++ (a088647h4c_R25.map Prod.fst ++ (a088647h4c_R26.map Prod.fst ++ (a088647h4c_R27.map Prod.fst ++ (a088647h4c_R28.map Prod.fst ++ (a088647h4c_R29.map Prod.fst ++ (a088647h4c_R30.map Prod.fst ++ (a088647h4c_R31.map Prod.fst ++ (a088647h4c_R32.map Prod.fst ++ (a088647h4c_R33.map Prod.fst ++ (a088647h4c_R34.map Prod.fst ++ (a088647h4c_R35.map Prod.fst ++ (a088647h4c_R36.map Prod.fst ++ (a088647h4c_R37.map Prod.fst ++ (a088647h4c_R38.map Prod.fst ++ (a088647h4c_R39.map Prod.fst ++ (a088647h4c_R40.map Prod.fst ++ (a088647h4c_R41.map Prod.fst ++ (a088647h4c_R42.map Prod.fst ++ (a088647h4c_R43.map Prod.fst ++ (a088647h4c_R44.map Prod.fst ++ (a088647h4c_R45.map Prod.fst ++ (a088647h4c_R46.map Prod.fst ++ (a088647h4c_R47.map Prod.fst ++ (a088647h4c_R48.map Prod.fst ++ (a088647h4c_R49.map Prod.fst ++ (a088647h4c_R50.map Prod.fst ++ (a088647h4c_R51.map Prod.fst ++ (a088647h4c_R52.map Prod.fst ++ (a088647h4c_R53.map Prod.fst ++ (a088647h4c_R54.map Prod.fst ++ (a088647h4c_R55.map Prod.fst ++ (a088647h4c_R56.map Prod.fst ++ (a088647h4c_R57.map Prod.fst ++ (a088647h4c_R58.map Prod.fst ++ (a088647h4c_R59.map Prod.fst ++ (a088647h4c_R60.map Prod.fst ++ (a088647h4c_R61.map Prod.fst ++ (a088647h4c_R62.map Prod.fst ++ (a088647h4c_R63.map Prod.fst ++ (a088647h4c_R64.map Prod.fst ++ (a088647h4c_R65.map Prod.fst ++ (a088647h4c_R66.map Prod.fst ++ (a088647h4c_R67.map Prod.fst ++ (a088647h4c_R68.map Prod.fst ++ (a088647h4c_R69.map Prod.fst ++ (a088647h4c_R70.map Prod.fst ++ (a088647h4c_R71.map Prod.fst ++ (a088647h4c_R72.map Prod.fst ++ (a088647h4c_R73.map Prod.fst ++ (a088647h4c_R74.map Prod.fst ++ (a088647h4c_R75.map Prod.fst ++ (a088647h4c_R76.map Prod.fst ++ (a088647h4c_R77.map Prod.fst ++ (a088647h4c_R78.map Prod.fst ++ (a088647h4c_R79.map Prod.fst ++ (a088647h4c_R80.map Prod.fst ++ (a088647h4c_R81.map Prod.fst ++ (a088647h4c_R82.map Prod.fst ++ (a088647h4c_R83.map Prod.fst ++ (a088647h4c_R84.map Prod.fst ++ (a088647h4c_R85.map Prod.fst ++ (a088647h4c_R86.map Prod.fst ++ (a088647h4c_R87.map Prod.fst ++ (a088647h4c_R88.map Prod.fst ++ (a088647h4c_R89.map Prod.fst ++ (a088647h4c_R90.map Prod.fst ++ (a088647h4c_R91.map Prod.fst ++ (a088647h4c_R92.map Prod.fst ++ (a088647h4c_R93.map Prod.fst ++ (a088647h4c_R94.map Prod.fst ++ (a088647h4c_R95.map Prod.fst ++ (a088647h4c_R96.map Prod.fst ++ (a088647h4c_R97.map Prod.fst ++ (a088647h4c_R98.map Prod.fst ++ (a088647h4c_R99.map Prod.fst ++ (a088647h4c_R100.map Prod.fst ++ (a088647h4c_R101.map Prod.fst ++ (a088647h4c_R102.map Prod.fst ++ (a088647h4c_R103.map Prod.fst ++ (a088647h4c_R104.map Prod.fst ++ (a088647h4c_R105.map Prod.fst ++ (a088647h4c_R106.map Prod.fst ++ (a088647h4c_R107.map Prod.fst ++ (a088647h4c_R108.map Prod.fst ++ (a088647h4c_R109.map Prod.fst ++ (a088647h4c_R110.map Prod.fst ++ (a088647h4c_R111.map Prod.fst ++ (a088647h4c_R112.map Prod.fst ++ (a088647h4c_R113.map Prod.fst ++ (a088647h4c_R114.map Prod.fst ++ (a088647h4c_R115.map Prod.fst ++ (a088647h4c_R116.map Prod.fst ++ (a088647h4c_R117.map Prod.fst ++ (a088647h4c_R118.map Prod.fst ++ (a088647h4c_R119.map Prod.fst ++ (a088647h4c_R120.map Prod.fst ++ (a088647h4c_R121.map Prod.fst ++ (a088647h4c_R122.map Prod.fst ++ (a088647h4c_R123.map Prod.fst ++ (a088647h4c_R124.map Prod.fst ++ (a088647h4c_R125.map Prod.fst ++ (a088647h4c_R126.map Prod.fst ++ (a088647h4c_R127.map Prod.fst ++ (a088647h4c_R128.map Prod.fst ++ (a088647h4c_R129.map Prod.fst ++ (a088647h4c_R130.map Prod.fst ++ (a088647h4c_R131.map Prod.fst ++ (a088647h4c_R132.map Prod.fst ++ (a088647h4c_R133.map Prod.fst ++ (a088647h4c_R134.map Prod.fst ++ (a088647h4c_R135.map Prod.fst ++ (a088647h4c_R136.map Prod.fst ++ (a088647h4c_R137.map Prod.fst ++ (a088647h4c_R138.map Prod.fst ++ (a088647h4c_R139.map Prod.fst ++ (a088647h4c_R140.map Prod.fst ++ (a088647h4c_R141.map Prod.fst ++ (a088647h4c_R142.map Prod.fst ++ (a088647h4c_R143.map Prod.fst ++ (a088647h4c_R144.map Prod.fst ++ (a088647h4c_R145.map Prod.fst ++ (a088647h4c_R146.map Prod.fst ++ (a088647h4c_R147.map Prod.fst ++ (a088647h4c_R148.map Prod.fst ++ (a088647h4c_R149.map Prod.fst ++ (a088647h4c_R150.map Prod.fst ++ (a088647h4c_R151.map Prod.fst ++ (a088647h4c_R152.map Prod.fst ++ (a088647h4c_R153.map Prod.fst ++ (a088647h4c_R154.map Prod.fst ++ (a088647h4c_R155.map Prod.fst ++ (a088647h4c_R156.map Prod.fst ++ (a088647h4c_R157.map Prod.fst ++ (a088647h4c_R158.map Prod.fst ++ (a088647h4c_R159.map Prod.fst ++ (a088647h4c_R160.map Prod.fst ++ (a088647h4c_R161.map Prod.fst ++ (a088647h4c_R162.map Prod.fst ++ (a088647h4c_R163.map Prod.fst ++ (a088647h4c_R164.map Prod.fst ++ (a088647h4c_R165.map Prod.fst ++ (a088647h4c_R166.map Prod.fst ++ (a088647h4c_R167.map Prod.fst ++ (a088647h4c_R168.map Prod.fst ++ (a088647h4c_R169.map Prod.fst ++ (a088647h4c_R170.map Prod.fst ++ (a088647h4c_R171.map Prod.fst ++ (a088647h4c_R172.map Prod.fst ++ (a088647h4c_R173.map Prod.fst ++ (a088647h4c_R174.map Prod.fst ++ (a088647h4c_R175.map Prod.fst ++ (a088647h4c_R176.map Prod.fst ++ (a088647h4c_R177.map Prod.fst ++ (a088647h4c_R178.map Prod.fst ++ (a088647h4c_R179.map Prod.fst ++ (a088647h4c_R180.map Prod.fst ++ (a088647h4c_R181.map Prod.fst ++ (a088647h4c_R182.map Prod.fst ++ (a088647h4c_R183.map Prod.fst ++ (a088647h4c_R184.map Prod.fst ++ (a088647h4c_R185.map Prod.fst ++ (a088647h4c_R186.map Prod.fst ++ (a088647h4c_R187.map Prod.fst ++ (a088647h4c_R188.map Prod.fst ++ (a088647h4c_R189.map Prod.fst ++ (a088647h4c_R190.map Prod.fst ++ (a088647h4c_R191.map Prod.fst ++ (a088647h4c_R192.map Prod.fst ++ (a088647h4c_R193.map Prod.fst ++ (a088647h4c_R194.map Prod.fst ++ (a088647h4c_R195.map Prod.fst ++ (a088647h4c_R196.map Prod.fst ++ (a088647h4c_R197.map Prod.fst ++ (a088647h4c_R198.map Prod.fst ++ (a088647h4c_R199.map Prod.fst ++ (a088647h4c_R200.map Prod.fst ++ (a088647h4c_R201.map Prod.fst ++ (a088647h4c_R202.map Prod.fst ++ (a088647h4c_R203.map Prod.fst ++ (a088647h4c_R204.map Prod.fst ++ (a088647h4c_R205.map Prod.fst ++ (a088647h4c_R206.map Prod.fst ++ (a088647h4c_R207.map Prod.fst ++ (a088647h4c_R208.map Prod.fst ++ (a088647h4c_R209.map Prod.fst ++ (a088647h4c_R210.map Prod.fst ++ (a088647h4c_R211.map Prod.fst ++ (a088647h4c_R212.map Prod.fst ++ (a088647h4c_R213.map Prod.fst ++ (a088647h4c_R214.map Prod.fst ++ (a088647h4c_R215.map Prod.fst ++ (a088647h4c_R216.map Prod.fst ++ (a088647h4c_R217.map Prod.fst ++ (a088647h4c_R218.map Prod.fst ++ (a088647h4c_R219.map Prod.fst ++ (a088647h4c_R220.map Prod.fst ++ (a088647h4c_R221.map Prod.fst ++ (a088647h4c_R222.map Prod.fst ++ (a088647h4c_R223.map Prod.fst ++ (a088647h4c_R224.map Prod.fst ++ (a088647h4c_R225.map Prod.fst ++ (a088647h4c_R226.map Prod.fst ++ (a088647h4c_R227.map Prod.fst ++ (a088647h4c_R228.map Prod.fst ++ (a088647h4c_R229.map Prod.fst ++ (a088647h4c_R230.map Prod.fst ++ (a088647h4c_R231.map Prod.fst ++ (a088647h4c_R232.map Prod.fst ++ (a088647h4c_R233.map Prod.fst ++ (a088647h4c_R234.map Prod.fst ++ (a088647h4c_R235.map Prod.fst ++ (a088647h4c_R236.map Prod.fst ++ (a088647h4c_R237.map Prod.fst ++ (a088647h4c_R238.map Prod.fst ++ (a088647h4c_R239.map Prod.fst ++ (a088647h4c_R240.map Prod.fst ++ (a088647h4c_R241.map Prod.fst ++ (a088647h4c_R242.map Prod.fst ++ (a088647h4c_R243.map Prod.fst ++ (a088647h4c_R244.map Prod.fst ++ (a088647h4c_R245.map Prod.fst ++ (a088647h4c_R246.map Prod.fst ++ (a088647h4c_R247.map Prod.fst ++ (a088647h4c_R248.map Prod.fst ++ (a088647h4c_R249.map Prod.fst ++ (a088647h4c_R250.map Prod.fst ++ (a088647h4c_R251.map Prod.fst ++ (a088647h4c_R252.map Prod.fst ++ (a088647h4c_R253.map Prod.fst ++ (a088647h4c_R254.map Prod.fst ++ (a088647h4c_R255.map Prod.fst ++ (a088647h4c_R256.map Prod.fst ++ (a088647h4c_R257.map Prod.fst ++ (a088647h4c_R258.map Prod.fst ++ (a088647h4c_R259.map Prod.fst ++ (a088647h4c_R260.map Prod.fst ++ (a088647h4c_R261.map Prod.fst ++ (a088647h4c_R262.map Prod.fst ++ (a088647h4c_R263.map Prod.fst ++ (a088647h4c_R264.map Prod.fst ++ (a088647h4c_R265.map Prod.fst ++ (a088647h4c_R266.map Prod.fst ++ (a088647h4c_R267.map Prod.fst ++ (a088647h4c_R268.map Prod.fst ++ (a088647h4c_R269.map Prod.fst ++ (a088647h4c_R270.map Prod.fst ++ (a088647h4c_R271.map Prod.fst ++ (a088647h4c_R272.map Prod.fst ++ (a088647h4c_R273.map Prod.fst ++ (a088647h4c_R274.map Prod.fst ++ (a088647h4c_R275.map Prod.fst ++ (a088647h4c_R276.map Prod.fst ++ (a088647h4c_R277.map Prod.fst ++ (a088647h4c_R278.map Prod.fst ++ (a088647h4c_R279.map Prod.fst ++ (a088647h4c_R280.map Prod.fst ++ (a088647h4c_R281.map Prod.fst ++ (a088647h4c_R282.map Prod.fst ++ (a088647h4c_R283.map Prod.fst ++ (a088647h4c_R284.map Prod.fst ++ (a088647h4c_R285.map Prod.fst ++ (a088647h4c_R286.map Prod.fst ++ (a088647h4c_R287.map Prod.fst)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) :=
-  (a088647h4c_rowsGood_append a088647h4c_c0 (a088647h4c_rowsGood_append a088647h4c_c1 (a088647h4c_rowsGood_append a088647h4c_c2 (a088647h4c_rowsGood_append a088647h4c_c3 (a088647h4c_rowsGood_append a088647h4c_c4 (a088647h4c_rowsGood_append a088647h4c_c5 (a088647h4c_rowsGood_append a088647h4c_c6 (a088647h4c_rowsGood_append a088647h4c_c7 (a088647h4c_rowsGood_append a088647h4c_c8 (a088647h4c_rowsGood_append a088647h4c_c9 (a088647h4c_rowsGood_append a088647h4c_c10 (a088647h4c_rowsGood_append a088647h4c_c11 (a088647h4c_rowsGood_append a088647h4c_c12 (a088647h4c_rowsGood_append a088647h4c_c13 (a088647h4c_rowsGood_append a088647h4c_c14 (a088647h4c_rowsGood_append a088647h4c_c15 (a088647h4c_rowsGood_append a088647h4c_c16 (a088647h4c_rowsGood_append a088647h4c_c17 (a088647h4c_rowsGood_append a088647h4c_c18 (a088647h4c_rowsGood_append a088647h4c_c19 (a088647h4c_rowsGood_append a088647h4c_c20 (a088647h4c_rowsGood_append a088647h4c_c21 (a088647h4c_rowsGood_append a088647h4c_c22 (a088647h4c_rowsGood_append a088647h4c_c23 (a088647h4c_rowsGood_append a088647h4c_c24 (a088647h4c_rowsGood_append a088647h4c_c25 (a088647h4c_rowsGood_append a088647h4c_c26 (a088647h4c_rowsGood_append a088647h4c_c27 (a088647h4c_rowsGood_append a088647h4c_c28 (a088647h4c_rowsGood_append a088647h4c_c29 (a088647h4c_rowsGood_append a088647h4c_c30 (a088647h4c_rowsGood_append a088647h4c_c31 (a088647h4c_rowsGood_append a088647h4c_c32 (a088647h4c_rowsGood_append a088647h4c_c33 (a088647h4c_rowsGood_append a088647h4c_c34 (a088647h4c_rowsGood_append a088647h4c_c35 (a088647h4c_rowsGood_append a088647h4c_c36 (a088647h4c_rowsGood_append a088647h4c_c37 (a088647h4c_rowsGood_append a088647h4c_c38 (a088647h4c_rowsGood_append a088647h4c_c39 (a088647h4c_rowsGood_append a088647h4c_c40 (a088647h4c_rowsGood_append a088647h4c_c41 (a088647h4c_rowsGood_append a088647h4c_c42 (a088647h4c_rowsGood_append a088647h4c_c43 (a088647h4c_rowsGood_append a088647h4c_c44 (a088647h4c_rowsGood_append a088647h4c_c45 (a088647h4c_rowsGood_append a088647h4c_c46 (a088647h4c_rowsGood_append a088647h4c_c47 (a088647h4c_rowsGood_append a088647h4c_c48 (a088647h4c_rowsGood_append a088647h4c_c49 (a088647h4c_rowsGood_append a088647h4c_c50 (a088647h4c_rowsGood_append a088647h4c_c51 (a088647h4c_rowsGood_append a088647h4c_c52 (a088647h4c_rowsGood_append a088647h4c_c53 (a088647h4c_rowsGood_append a088647h4c_c54 (a088647h4c_rowsGood_append a088647h4c_c55 (a088647h4c_rowsGood_append a088647h4c_c56 (a088647h4c_rowsGood_append a088647h4c_c57 (a088647h4c_rowsGood_append a088647h4c_c58 (a088647h4c_rowsGood_append a088647h4c_c59 (a088647h4c_rowsGood_append a088647h4c_c60 (a088647h4c_rowsGood_append a088647h4c_c61 (a088647h4c_rowsGood_append a088647h4c_c62 (a088647h4c_rowsGood_append a088647h4c_c63 (a088647h4c_rowsGood_append a088647h4c_c64 (a088647h4c_rowsGood_append a088647h4c_c65 (a088647h4c_rowsGood_append a088647h4c_c66 (a088647h4c_rowsGood_append a088647h4c_c67 (a088647h4c_rowsGood_append a088647h4c_c68 (a088647h4c_rowsGood_append a088647h4c_c69 (a088647h4c_rowsGood_append a088647h4c_c70 (a088647h4c_rowsGood_append a088647h4c_c71 (a088647h4c_rowsGood_append a088647h4c_c72 (a088647h4c_rowsGood_append a088647h4c_c73 (a088647h4c_rowsGood_append a088647h4c_c74 (a088647h4c_rowsGood_append a088647h4c_c75 (a088647h4c_rowsGood_append a088647h4c_c76 (a088647h4c_rowsGood_append a088647h4c_c77 (a088647h4c_rowsGood_append a088647h4c_c78 (a088647h4c_rowsGood_append a088647h4c_c79 (a088647h4c_rowsGood_append a088647h4c_c80 (a088647h4c_rowsGood_append a088647h4c_c81 (a088647h4c_rowsGood_append a088647h4c_c82 (a088647h4c_rowsGood_append a088647h4c_c83 (a088647h4c_rowsGood_append a088647h4c_c84 (a088647h4c_rowsGood_append a088647h4c_c85 (a088647h4c_rowsGood_append a088647h4c_c86 (a088647h4c_rowsGood_append a088647h4c_c87 (a088647h4c_rowsGood_append a088647h4c_c88 (a088647h4c_rowsGood_append a088647h4c_c89 (a088647h4c_rowsGood_append a088647h4c_c90 (a088647h4c_rowsGood_append a088647h4c_c91 (a088647h4c_rowsGood_append a088647h4c_c92 (a088647h4c_rowsGood_append a088647h4c_c93 (a088647h4c_rowsGood_append a088647h4c_c94 (a088647h4c_rowsGood_append a088647h4c_c95 (a088647h4c_rowsGood_append a088647h4c_c96 (a088647h4c_rowsGood_append a088647h4c_c97 (a088647h4c_rowsGood_append a088647h4c_c98 (a088647h4c_rowsGood_append a088647h4c_c99 (a088647h4c_rowsGood_append a088647h4c_c100 (a088647h4c_rowsGood_append a088647h4c_c101 (a088647h4c_rowsGood_append a088647h4c_c102 (a088647h4c_rowsGood_append a088647h4c_c103 (a088647h4c_rowsGood_append a088647h4c_c104 (a088647h4c_rowsGood_append a088647h4c_c105 (a088647h4c_rowsGood_append a088647h4c_c106 (a088647h4c_rowsGood_append a088647h4c_c107 (a088647h4c_rowsGood_append a088647h4c_c108 (a088647h4c_rowsGood_append a088647h4c_c109 (a088647h4c_rowsGood_append a088647h4c_c110 (a088647h4c_rowsGood_append a088647h4c_c111 (a088647h4c_rowsGood_append a088647h4c_c112 (a088647h4c_rowsGood_append a088647h4c_c113 (a088647h4c_rowsGood_append a088647h4c_c114 (a088647h4c_rowsGood_append a088647h4c_c115 (a088647h4c_rowsGood_append a088647h4c_c116 (a088647h4c_rowsGood_append a088647h4c_c117 (a088647h4c_rowsGood_append a088647h4c_c118 (a088647h4c_rowsGood_append a088647h4c_c119 (a088647h4c_rowsGood_append a088647h4c_c120 (a088647h4c_rowsGood_append a088647h4c_c121 (a088647h4c_rowsGood_append a088647h4c_c122 (a088647h4c_rowsGood_append a088647h4c_c123 (a088647h4c_rowsGood_append a088647h4c_c124 (a088647h4c_rowsGood_append a088647h4c_c125 (a088647h4c_rowsGood_append a088647h4c_c126 (a088647h4c_rowsGood_append a088647h4c_c127 (a088647h4c_rowsGood_append a088647h4c_c128 (a088647h4c_rowsGood_append a088647h4c_c129 (a088647h4c_rowsGood_append a088647h4c_c130 (a088647h4c_rowsGood_append a088647h4c_c131 (a088647h4c_rowsGood_append a088647h4c_c132 (a088647h4c_rowsGood_append a088647h4c_c133 (a088647h4c_rowsGood_append a088647h4c_c134 (a088647h4c_rowsGood_append a088647h4c_c135 (a088647h4c_rowsGood_append a088647h4c_c136 (a088647h4c_rowsGood_append a088647h4c_c137 (a088647h4c_rowsGood_append a088647h4c_c138 (a088647h4c_rowsGood_append a088647h4c_c139 (a088647h4c_rowsGood_append a088647h4c_c140 (a088647h4c_rowsGood_append a088647h4c_c141 (a088647h4c_rowsGood_append a088647h4c_c142 (a088647h4c_rowsGood_append a088647h4c_c143 (a088647h4c_rowsGood_append a088647h4c_c144 (a088647h4c_rowsGood_append a088647h4c_c145 (a088647h4c_rowsGood_append a088647h4c_c146 (a088647h4c_rowsGood_append a088647h4c_c147 (a088647h4c_rowsGood_append a088647h4c_c148 (a088647h4c_rowsGood_append a088647h4c_c149 (a088647h4c_rowsGood_append a088647h4c_c150 (a088647h4c_rowsGood_append a088647h4c_c151 (a088647h4c_rowsGood_append a088647h4c_c152 (a088647h4c_rowsGood_append a088647h4c_c153 (a088647h4c_rowsGood_append a088647h4c_c154 (a088647h4c_rowsGood_append a088647h4c_c155 (a088647h4c_rowsGood_append a088647h4c_c156 (a088647h4c_rowsGood_append a088647h4c_c157 (a088647h4c_rowsGood_append a088647h4c_c158 (a088647h4c_rowsGood_append a088647h4c_c159 (a088647h4c_rowsGood_append a088647h4c_c160 (a088647h4c_rowsGood_append a088647h4c_c161 (a088647h4c_rowsGood_append a088647h4c_c162 (a088647h4c_rowsGood_append a088647h4c_c163 (a088647h4c_rowsGood_append a088647h4c_c164 (a088647h4c_rowsGood_append a088647h4c_c165 (a088647h4c_rowsGood_append a088647h4c_c166 (a088647h4c_rowsGood_append a088647h4c_c167 (a088647h4c_rowsGood_append a088647h4c_c168 (a088647h4c_rowsGood_append a088647h4c_c169 (a088647h4c_rowsGood_append a088647h4c_c170 (a088647h4c_rowsGood_append a088647h4c_c171 (a088647h4c_rowsGood_append a088647h4c_c172 (a088647h4c_rowsGood_append a088647h4c_c173 (a088647h4c_rowsGood_append a088647h4c_c174 (a088647h4c_rowsGood_append a088647h4c_c175 (a088647h4c_rowsGood_append a088647h4c_c176 (a088647h4c_rowsGood_append a088647h4c_c177 (a088647h4c_rowsGood_append a088647h4c_c178 (a088647h4c_rowsGood_append a088647h4c_c179 (a088647h4c_rowsGood_append a088647h4c_c180 (a088647h4c_rowsGood_append a088647h4c_c181 (a088647h4c_rowsGood_append a088647h4c_c182 (a088647h4c_rowsGood_append a088647h4c_c183 (a088647h4c_rowsGood_append a088647h4c_c184 (a088647h4c_rowsGood_append a088647h4c_c185 (a088647h4c_rowsGood_append a088647h4c_c186 (a088647h4c_rowsGood_append a088647h4c_c187 (a088647h4c_rowsGood_append a088647h4c_c188 (a088647h4c_rowsGood_append a088647h4c_c189 (a088647h4c_rowsGood_append a088647h4c_c190 (a088647h4c_rowsGood_append a088647h4c_c191 (a088647h4c_rowsGood_append a088647h4c_c192 (a088647h4c_rowsGood_append a088647h4c_c193 (a088647h4c_rowsGood_append a088647h4c_c194 (a088647h4c_rowsGood_append a088647h4c_c195 (a088647h4c_rowsGood_append a088647h4c_c196 (a088647h4c_rowsGood_append a088647h4c_c197 (a088647h4c_rowsGood_append a088647h4c_c198 (a088647h4c_rowsGood_append a088647h4c_c199 (a088647h4c_rowsGood_append a088647h4c_c200 (a088647h4c_rowsGood_append a088647h4c_c201 (a088647h4c_rowsGood_append a088647h4c_c202 (a088647h4c_rowsGood_append a088647h4c_c203 (a088647h4c_rowsGood_append a088647h4c_c204 (a088647h4c_rowsGood_append a088647h4c_c205 (a088647h4c_rowsGood_append a088647h4c_c206 (a088647h4c_rowsGood_append a088647h4c_c207 (a088647h4c_rowsGood_append a088647h4c_c208 (a088647h4c_rowsGood_append a088647h4c_c209 (a088647h4c_rowsGood_append a088647h4c_c210 (a088647h4c_rowsGood_append a088647h4c_c211 (a088647h4c_rowsGood_append a088647h4c_c212 (a088647h4c_rowsGood_append a088647h4c_c213 (a088647h4c_rowsGood_append a088647h4c_c214 (a088647h4c_rowsGood_append a088647h4c_c215 (a088647h4c_rowsGood_append a088647h4c_c216 (a088647h4c_rowsGood_append a088647h4c_c217 (a088647h4c_rowsGood_append a088647h4c_c218 (a088647h4c_rowsGood_append a088647h4c_c219 (a088647h4c_rowsGood_append a088647h4c_c220 (a088647h4c_rowsGood_append a088647h4c_c221 (a088647h4c_rowsGood_append a088647h4c_c222 (a088647h4c_rowsGood_append a088647h4c_c223 (a088647h4c_rowsGood_append a088647h4c_c224 (a088647h4c_rowsGood_append a088647h4c_c225 (a088647h4c_rowsGood_append a088647h4c_c226 (a088647h4c_rowsGood_append a088647h4c_c227 (a088647h4c_rowsGood_append a088647h4c_c228 (a088647h4c_rowsGood_append a088647h4c_c229 (a088647h4c_rowsGood_append a088647h4c_c230 (a088647h4c_rowsGood_append a088647h4c_c231 (a088647h4c_rowsGood_append a088647h4c_c232 (a088647h4c_rowsGood_append a088647h4c_c233 (a088647h4c_rowsGood_append a088647h4c_c234 (a088647h4c_rowsGood_append a088647h4c_c235 (a088647h4c_rowsGood_append a088647h4c_c236 (a088647h4c_rowsGood_append a088647h4c_c237 (a088647h4c_rowsGood_append a088647h4c_c238 (a088647h4c_rowsGood_append a088647h4c_c239 (a088647h4c_rowsGood_append a088647h4c_c240 (a088647h4c_rowsGood_append a088647h4c_c241 (a088647h4c_rowsGood_append a088647h4c_c242 (a088647h4c_rowsGood_append a088647h4c_c243 (a088647h4c_rowsGood_append a088647h4c_c244 (a088647h4c_rowsGood_append a088647h4c_c245 (a088647h4c_rowsGood_append a088647h4c_c246 (a088647h4c_rowsGood_append a088647h4c_c247 (a088647h4c_rowsGood_append a088647h4c_c248 (a088647h4c_rowsGood_append a088647h4c_c249 (a088647h4c_rowsGood_append a088647h4c_c250 (a088647h4c_rowsGood_append a088647h4c_c251 (a088647h4c_rowsGood_append a088647h4c_c252 (a088647h4c_rowsGood_append a088647h4c_c253 (a088647h4c_rowsGood_append a088647h4c_c254 (a088647h4c_rowsGood_append a088647h4c_c255 (a088647h4c_rowsGood_append a088647h4c_c256 (a088647h4c_rowsGood_append a088647h4c_c257 (a088647h4c_rowsGood_append a088647h4c_c258 (a088647h4c_rowsGood_append a088647h4c_c259 (a088647h4c_rowsGood_append a088647h4c_c260 (a088647h4c_rowsGood_append a088647h4c_c261 (a088647h4c_rowsGood_append a088647h4c_c262 (a088647h4c_rowsGood_append a088647h4c_c263 (a088647h4c_rowsGood_append a088647h4c_c264 (a088647h4c_rowsGood_append a088647h4c_c265 (a088647h4c_rowsGood_append a088647h4c_c266 (a088647h4c_rowsGood_append a088647h4c_c267 (a088647h4c_rowsGood_append a088647h4c_c268 (a088647h4c_rowsGood_append a088647h4c_c269 (a088647h4c_rowsGood_append a088647h4c_c270 (a088647h4c_rowsGood_append a088647h4c_c271 (a088647h4c_rowsGood_append a088647h4c_c272 (a088647h4c_rowsGood_append a088647h4c_c273 (a088647h4c_rowsGood_append a088647h4c_c274 (a088647h4c_rowsGood_append a088647h4c_c275 (a088647h4c_rowsGood_append a088647h4c_c276 (a088647h4c_rowsGood_append a088647h4c_c277 (a088647h4c_rowsGood_append a088647h4c_c278 (a088647h4c_rowsGood_append a088647h4c_c279 (a088647h4c_rowsGood_append a088647h4c_c280 (a088647h4c_rowsGood_append a088647h4c_c281 (a088647h4c_rowsGood_append a088647h4c_c282 (a088647h4c_rowsGood_append a088647h4c_c283 (a088647h4c_rowsGood_append a088647h4c_c284 (a088647h4c_rowsGood_append a088647h4c_c285 (a088647h4c_rowsGood_append a088647h4c_c286 a088647h4c_c287)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+theorem a088647h4c_rows : qC (10^14) a088647h4c_P 9699690 99999999999999 qE (a088647h4c_R0.map Prod.fst ++ (a088647h4c_R1.map Prod.fst ++ (a088647h4c_R2.map Prod.fst ++ (a088647h4c_R3.map Prod.fst ++ (a088647h4c_R4.map Prod.fst ++ (a088647h4c_R5.map Prod.fst ++ (a088647h4c_R6.map Prod.fst ++ (a088647h4c_R7.map Prod.fst ++ (a088647h4c_R8.map Prod.fst ++ (a088647h4c_R9.map Prod.fst ++ (a088647h4c_R10.map Prod.fst ++ (a088647h4c_R11.map Prod.fst ++ (a088647h4c_R12.map Prod.fst ++ (a088647h4c_R13.map Prod.fst ++ (a088647h4c_R14.map Prod.fst ++ (a088647h4c_R15.map Prod.fst ++ (a088647h4c_R16.map Prod.fst ++ (a088647h4c_R17.map Prod.fst ++ (a088647h4c_R18.map Prod.fst ++ (a088647h4c_R19.map Prod.fst ++ (a088647h4c_R20.map Prod.fst ++ (a088647h4c_R21.map Prod.fst ++ (a088647h4c_R22.map Prod.fst ++ (a088647h4c_R23.map Prod.fst ++ (a088647h4c_R24.map Prod.fst ++ (a088647h4c_R25.map Prod.fst ++ (a088647h4c_R26.map Prod.fst ++ (a088647h4c_R27.map Prod.fst ++ (a088647h4c_R28.map Prod.fst ++ (a088647h4c_R29.map Prod.fst ++ (a088647h4c_R30.map Prod.fst ++ (a088647h4c_R31.map Prod.fst ++ (a088647h4c_R32.map Prod.fst ++ (a088647h4c_R33.map Prod.fst ++ (a088647h4c_R34.map Prod.fst ++ (a088647h4c_R35.map Prod.fst ++ (a088647h4c_R36.map Prod.fst ++ (a088647h4c_R37.map Prod.fst ++ (a088647h4c_R38.map Prod.fst ++ (a088647h4c_R39.map Prod.fst ++ (a088647h4c_R40.map Prod.fst ++ (a088647h4c_R41.map Prod.fst ++ (a088647h4c_R42.map Prod.fst ++ (a088647h4c_R43.map Prod.fst ++ (a088647h4c_R44.map Prod.fst ++ (a088647h4c_R45.map Prod.fst ++ (a088647h4c_R46.map Prod.fst ++ (a088647h4c_R47.map Prod.fst ++ (a088647h4c_R48.map Prod.fst ++ (a088647h4c_R49.map Prod.fst ++ (a088647h4c_R50.map Prod.fst ++ (a088647h4c_R51.map Prod.fst ++ (a088647h4c_R52.map Prod.fst ++ (a088647h4c_R53.map Prod.fst ++ (a088647h4c_R54.map Prod.fst ++ (a088647h4c_R55.map Prod.fst ++ (a088647h4c_R56.map Prod.fst ++ (a088647h4c_R57.map Prod.fst ++ (a088647h4c_R58.map Prod.fst ++ (a088647h4c_R59.map Prod.fst ++ (a088647h4c_R60.map Prod.fst ++ (a088647h4c_R61.map Prod.fst ++ (a088647h4c_R62.map Prod.fst ++ (a088647h4c_R63.map Prod.fst ++ (a088647h4c_R64.map Prod.fst ++ (a088647h4c_R65.map Prod.fst ++ (a088647h4c_R66.map Prod.fst ++ (a088647h4c_R67.map Prod.fst ++ (a088647h4c_R68.map Prod.fst ++ (a088647h4c_R69.map Prod.fst ++ (a088647h4c_R70.map Prod.fst ++ (a088647h4c_R71.map Prod.fst ++ (a088647h4c_R72.map Prod.fst ++ (a088647h4c_R73.map Prod.fst ++ (a088647h4c_R74.map Prod.fst ++ (a088647h4c_R75.map Prod.fst ++ (a088647h4c_R76.map Prod.fst ++ (a088647h4c_R77.map Prod.fst ++ (a088647h4c_R78.map Prod.fst ++ (a088647h4c_R79.map Prod.fst ++ (a088647h4c_R80.map Prod.fst ++ (a088647h4c_R81.map Prod.fst ++ (a088647h4c_R82.map Prod.fst ++ (a088647h4c_R83.map Prod.fst ++ (a088647h4c_R84.map Prod.fst ++ (a088647h4c_R85.map Prod.fst ++ (a088647h4c_R86.map Prod.fst ++ (a088647h4c_R87.map Prod.fst ++ (a088647h4c_R88.map Prod.fst ++ (a088647h4c_R89.map Prod.fst ++ (a088647h4c_R90.map Prod.fst ++ (a088647h4c_R91.map Prod.fst ++ (a088647h4c_R92.map Prod.fst ++ (a088647h4c_R93.map Prod.fst ++ (a088647h4c_R94.map Prod.fst ++ (a088647h4c_R95.map Prod.fst ++ (a088647h4c_R96.map Prod.fst ++ (a088647h4c_R97.map Prod.fst ++ (a088647h4c_R98.map Prod.fst ++ (a088647h4c_R99.map Prod.fst ++ (a088647h4c_R100.map Prod.fst ++ (a088647h4c_R101.map Prod.fst ++ (a088647h4c_R102.map Prod.fst ++ (a088647h4c_R103.map Prod.fst ++ (a088647h4c_R104.map Prod.fst ++ (a088647h4c_R105.map Prod.fst ++ (a088647h4c_R106.map Prod.fst ++ (a088647h4c_R107.map Prod.fst ++ (a088647h4c_R108.map Prod.fst ++ (a088647h4c_R109.map Prod.fst ++ (a088647h4c_R110.map Prod.fst ++ (a088647h4c_R111.map Prod.fst ++ (a088647h4c_R112.map Prod.fst ++ (a088647h4c_R113.map Prod.fst ++ (a088647h4c_R114.map Prod.fst ++ (a088647h4c_R115.map Prod.fst ++ (a088647h4c_R116.map Prod.fst ++ (a088647h4c_R117.map Prod.fst ++ (a088647h4c_R118.map Prod.fst ++ (a088647h4c_R119.map Prod.fst ++ (a088647h4c_R120.map Prod.fst ++ (a088647h4c_R121.map Prod.fst ++ (a088647h4c_R122.map Prod.fst ++ (a088647h4c_R123.map Prod.fst ++ (a088647h4c_R124.map Prod.fst ++ (a088647h4c_R125.map Prod.fst ++ (a088647h4c_R126.map Prod.fst ++ (a088647h4c_R127.map Prod.fst ++ (a088647h4c_R128.map Prod.fst ++ (a088647h4c_R129.map Prod.fst ++ (a088647h4c_R130.map Prod.fst ++ (a088647h4c_R131.map Prod.fst ++ (a088647h4c_R132.map Prod.fst ++ (a088647h4c_R133.map Prod.fst ++ (a088647h4c_R134.map Prod.fst ++ (a088647h4c_R135.map Prod.fst ++ (a088647h4c_R136.map Prod.fst ++ (a088647h4c_R137.map Prod.fst ++ (a088647h4c_R138.map Prod.fst ++ (a088647h4c_R139.map Prod.fst ++ (a088647h4c_R140.map Prod.fst ++ (a088647h4c_R141.map Prod.fst ++ (a088647h4c_R142.map Prod.fst ++ (a088647h4c_R143.map Prod.fst ++ (a088647h4c_R144.map Prod.fst ++ (a088647h4c_R145.map Prod.fst ++ (a088647h4c_R146.map Prod.fst ++ (a088647h4c_R147.map Prod.fst ++ (a088647h4c_R148.map Prod.fst ++ (a088647h4c_R149.map Prod.fst ++ (a088647h4c_R150.map Prod.fst ++ (a088647h4c_R151.map Prod.fst ++ (a088647h4c_R152.map Prod.fst ++ (a088647h4c_R153.map Prod.fst ++ (a088647h4c_R154.map Prod.fst ++ (a088647h4c_R155.map Prod.fst ++ (a088647h4c_R156.map Prod.fst ++ (a088647h4c_R157.map Prod.fst ++ (a088647h4c_R158.map Prod.fst ++ (a088647h4c_R159.map Prod.fst ++ (a088647h4c_R160.map Prod.fst ++ (a088647h4c_R161.map Prod.fst ++ (a088647h4c_R162.map Prod.fst ++ (a088647h4c_R163.map Prod.fst ++ (a088647h4c_R164.map Prod.fst ++ (a088647h4c_R165.map Prod.fst ++ (a088647h4c_R166.map Prod.fst ++ (a088647h4c_R167.map Prod.fst ++ (a088647h4c_R168.map Prod.fst ++ (a088647h4c_R169.map Prod.fst ++ (a088647h4c_R170.map Prod.fst ++ (a088647h4c_R171.map Prod.fst ++ (a088647h4c_R172.map Prod.fst ++ (a088647h4c_R173.map Prod.fst ++ (a088647h4c_R174.map Prod.fst ++ (a088647h4c_R175.map Prod.fst ++ (a088647h4c_R176.map Prod.fst ++ (a088647h4c_R177.map Prod.fst ++ (a088647h4c_R178.map Prod.fst ++ (a088647h4c_R179.map Prod.fst ++ (a088647h4c_R180.map Prod.fst ++ (a088647h4c_R181.map Prod.fst ++ (a088647h4c_R182.map Prod.fst ++ (a088647h4c_R183.map Prod.fst ++ (a088647h4c_R184.map Prod.fst ++ (a088647h4c_R185.map Prod.fst ++ (a088647h4c_R186.map Prod.fst ++ (a088647h4c_R187.map Prod.fst ++ (a088647h4c_R188.map Prod.fst ++ (a088647h4c_R189.map Prod.fst ++ (a088647h4c_R190.map Prod.fst ++ (a088647h4c_R191.map Prod.fst ++ (a088647h4c_R192.map Prod.fst ++ (a088647h4c_R193.map Prod.fst ++ (a088647h4c_R194.map Prod.fst ++ (a088647h4c_R195.map Prod.fst ++ (a088647h4c_R196.map Prod.fst ++ (a088647h4c_R197.map Prod.fst ++ (a088647h4c_R198.map Prod.fst ++ (a088647h4c_R199.map Prod.fst ++ (a088647h4c_R200.map Prod.fst ++ (a088647h4c_R201.map Prod.fst ++ (a088647h4c_R202.map Prod.fst ++ (a088647h4c_R203.map Prod.fst ++ (a088647h4c_R204.map Prod.fst ++ (a088647h4c_R205.map Prod.fst ++ (a088647h4c_R206.map Prod.fst ++ (a088647h4c_R207.map Prod.fst ++ (zw.map Prod.fst ++ (zv.map Prod.fst ++ (zu.map Prod.fst ++ (zt.map Prod.fst ++ (zs.map Prod.fst ++ (zr.map Prod.fst ++ (zq.map Prod.fst ++ (zp.map Prod.fst ++ (zo.map Prod.fst ++ (zn.map Prod.fst ++ (zm.map Prod.fst ++ (zl.map Prod.fst ++ (zk.map Prod.fst ++ (zj.map Prod.fst ++ (zi.map Prod.fst ++ (zh.map Prod.fst ++ (zg.map Prod.fst ++ (zf.map Prod.fst ++ (ze.map Prod.fst ++ (zd.map Prod.fst ++ (zc.map Prod.fst ++ (zb.map Prod.fst ++ (za.map Prod.fst ++ (zZ.map Prod.fst ++ (zY.map Prod.fst ++ (zX.map Prod.fst ++ (zW.map Prod.fst ++ (zV.map Prod.fst ++ (zU.map Prod.fst ++ (zT.map Prod.fst ++ (zS.map Prod.fst ++ (zR.map Prod.fst ++ (zQ.map Prod.fst ++ (zP.map Prod.fst ++ (zO.map Prod.fst ++ (zN.map Prod.fst ++ (zM.map Prod.fst ++ (zL.map Prod.fst ++ (zK.map Prod.fst ++ (zJ.map Prod.fst ++ (zI.map Prod.fst ++ (zH.map Prod.fst ++ (zG.map Prod.fst ++ (zF.map Prod.fst ++ (zE.map Prod.fst ++ (zD.map Prod.fst ++ (zC.map Prod.fst ++ (zB.map Prod.fst ++ (zA.map Prod.fst ++ (qz.map Prod.fst ++ (qy.map Prod.fst ++ (qx.map Prod.fst ++ (qw.map Prod.fst ++ (qv.map Prod.fst ++ (qu.map Prod.fst ++ (qt.map Prod.fst ++ (qr.map Prod.fst ++ (qq.map Prod.fst ++ (qp.map Prod.fst ++ (qo.map Prod.fst ++ (qn.map Prod.fst ++ (qm.map Prod.fst ++ (ql.map Prod.fst ++ (qk.map Prod.fst ++ (qj.map Prod.fst ++ (qi.map Prod.fst ++ (qh.map Prod.fst ++ (qg.map Prod.fst ++ (qf.map Prod.fst ++ (qe.map Prod.fst ++ (qd.map Prod.fst ++ (qc.map Prod.fst ++ (qb.map Prod.fst ++ (qa.map Prod.fst ++ (qZ.map Prod.fst ++ (qY.map Prod.fst ++ (qX.map Prod.fst ++ (qW.map Prod.fst ++ (qV.map Prod.fst ++ (qU.map Prod.fst)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) :=
+  (qA a088647h4c_c0 (qA a088647h4c_c1 (qA a088647h4c_c2 (qA a088647h4c_c3 (qA a088647h4c_c4 (qA a088647h4c_c5 (qA a088647h4c_c6 (qA a088647h4c_c7 (qA a088647h4c_c8 (qA a088647h4c_c9 (qA a088647h4c_c10 (qA a088647h4c_c11 (qA a088647h4c_c12 (qA a088647h4c_c13 (qA a088647h4c_c14 (qA a088647h4c_c15 (qA a088647h4c_c16 (qA a088647h4c_c17 (qA a088647h4c_c18 (qA a088647h4c_c19 (qA a088647h4c_c20 (qA a088647h4c_c21 (qA a088647h4c_c22 (qA a088647h4c_c23 (qA a088647h4c_c24 (qA a088647h4c_c25 (qA a088647h4c_c26 (qA a088647h4c_c27 (qA a088647h4c_c28 (qA a088647h4c_c29 (qA a088647h4c_c30 (qA a088647h4c_c31 (qA a088647h4c_c32 (qA a088647h4c_c33 (qA a088647h4c_c34 (qA a088647h4c_c35 (qA a088647h4c_c36 (qA a088647h4c_c37 (qA a088647h4c_c38 (qA a088647h4c_c39 (qA a088647h4c_c40 (qA a088647h4c_c41 (qA a088647h4c_c42 (qA a088647h4c_c43 (qA a088647h4c_c44 (qA a088647h4c_c45 (qA a088647h4c_c46 (qA a088647h4c_c47 (qA a088647h4c_c48 (qA a088647h4c_c49 (qA a088647h4c_c50 (qA a088647h4c_c51 (qA a088647h4c_c52 (qA a088647h4c_c53 (qA a088647h4c_c54 (qA a088647h4c_c55 (qA a088647h4c_c56 (qA a088647h4c_c57 (qA a088647h4c_c58 (qA a088647h4c_c59 (qA a088647h4c_c60 (qA a088647h4c_c61 (qA a088647h4c_c62 (qA a088647h4c_c63 (qA a088647h4c_c64 (qA a088647h4c_c65 (qA a088647h4c_c66 (qA a088647h4c_c67 (qA a088647h4c_c68 (qA a088647h4c_c69 (qA a088647h4c_c70 (qA a088647h4c_c71 (qA a088647h4c_c72 (qA a088647h4c_c73 (qA a088647h4c_c74 (qA a088647h4c_c75 (qA a088647h4c_c76 (qA a088647h4c_c77 (qA a088647h4c_c78 (qA a088647h4c_c79 (qA a088647h4c_c80 (qA a088647h4c_c81 (qA a088647h4c_c82 (qA a088647h4c_c83 (qA a088647h4c_c84 (qA a088647h4c_c85 (qA a088647h4c_c86 (qA a088647h4c_c87 (qA a088647h4c_c88 (qA a088647h4c_c89 (qA a088647h4c_c90 (qA a088647h4c_c91 (qA a088647h4c_c92 (qA a088647h4c_c93 (qA a088647h4c_c94 (qA a088647h4c_c95 (qA a088647h4c_c96 (qA a088647h4c_c97 (qA a088647h4c_c98 (qA a088647h4c_c99 (qA a088647h4c_c100 (qA a088647h4c_c101 (qA a088647h4c_c102 (qA a088647h4c_c103 (qA a088647h4c_c104 (qA a088647h4c_c105 (qA a088647h4c_c106 (qA a088647h4c_c107 (qA a088647h4c_c108 (qA a088647h4c_c109 (qA a088647h4c_c110 (qA a088647h4c_c111 (qA a088647h4c_c112 (qA a088647h4c_c113 (qA a088647h4c_c114 (qA a088647h4c_c115 (qA a088647h4c_c116 (qA a088647h4c_c117 (qA a088647h4c_c118 (qA a088647h4c_c119 (qA a088647h4c_c120 (qA a088647h4c_c121 (qA a088647h4c_c122 (qA a088647h4c_c123 (qA a088647h4c_c124 (qA a088647h4c_c125 (qA a088647h4c_c126 (qA a088647h4c_c127 (qA a088647h4c_c128 (qA a088647h4c_c129 (qA a088647h4c_c130 (qA a088647h4c_c131 (qA a088647h4c_c132 (qA a088647h4c_c133 (qA a088647h4c_c134 (qA a088647h4c_c135 (qA a088647h4c_c136 (qA a088647h4c_c137 (qA a088647h4c_c138 (qA a088647h4c_c139 (qA a088647h4c_c140 (qA a088647h4c_c141 (qA a088647h4c_c142 (qA a088647h4c_c143 (qA a088647h4c_c144 (qA a088647h4c_c145 (qA a088647h4c_c146 (qA a088647h4c_c147 (qA a088647h4c_c148 (qA a088647h4c_c149 (qA a088647h4c_c150 (qA a088647h4c_c151 (qA a088647h4c_c152 (qA a088647h4c_c153 (qA a088647h4c_c154 (qA a088647h4c_c155 (qA a088647h4c_c156 (qA a088647h4c_c157 (qA a088647h4c_c158 (qA a088647h4c_c159 (qA a088647h4c_c160 (qA a088647h4c_c161 (qA a088647h4c_c162 (qA a088647h4c_c163 (qA a088647h4c_c164 (qA a088647h4c_c165 (qA a088647h4c_c166 (qA a088647h4c_c167 (qA a088647h4c_c168 (qA a088647h4c_c169 (qA a088647h4c_c170 (qA a088647h4c_c171 (qA a088647h4c_c172 (qA a088647h4c_c173 (qA a088647h4c_c174 (qA a088647h4c_c175 (qA a088647h4c_c176 (qA a088647h4c_c177 (qA a088647h4c_c178 (qA a088647h4c_c179 (qA a088647h4c_c180 (qA a088647h4c_c181 (qA a088647h4c_c182 (qA a088647h4c_c183 (qA a088647h4c_c184 (qA a088647h4c_c185 (qA a088647h4c_c186 (qA a088647h4c_c187 (qA a088647h4c_c188 (qA a088647h4c_c189 (qA a088647h4c_c190 (qA a088647h4c_c191 (qA a088647h4c_c192 (qA a088647h4c_c193 (qA a088647h4c_c194 (qA a088647h4c_c195 (qA a088647h4c_c196 (qA a088647h4c_c197 (qA a088647h4c_c198 (qA a088647h4c_c199 (qA a088647h4c_c200 (qA a088647h4c_c201 (qA a088647h4c_c202 (qA a088647h4c_c203 (qA a088647h4c_c204 (qA a088647h4c_c205 (qA a088647h4c_c206 (qA a088647h4c_c207 (qA a088647h4c_c208 (qA a088647h4c_c209 (qA a088647h4c_c210 (qA a088647h4c_c211 (qA a088647h4c_c212 (qA a088647h4c_c213 (qA a088647h4c_c214 (qA a088647h4c_c215 (qA a088647h4c_c216 (qA a088647h4c_c217 (qA a088647h4c_c218 (qA a088647h4c_c219 (qA a088647h4c_c220 (qA a088647h4c_c221 (qA a088647h4c_c222 (qA a088647h4c_c223 (qA a088647h4c_c224 (qA a088647h4c_c225 (qA a088647h4c_c226 (qA a088647h4c_c227 (qA a088647h4c_c228 (qA a088647h4c_c229 (qA a088647h4c_c230 (qA a088647h4c_c231 (qA a088647h4c_c232 (qA a088647h4c_c233 (qA a088647h4c_c234 (qA a088647h4c_c235 (qA a088647h4c_c236 (qA a088647h4c_c237 (qA a088647h4c_c238 (qA a088647h4c_c239 (qA a088647h4c_c240 (qA a088647h4c_c241 (qA a088647h4c_c242 (qA a088647h4c_c243 (qA a088647h4c_c244 (qA a088647h4c_c245 (qA a088647h4c_c246 (qA a088647h4c_c247 (qA a088647h4c_c248 (qA a088647h4c_c249 (qA a088647h4c_c250 (qA a088647h4c_c251 (qA a088647h4c_c252 (qA a088647h4c_c253 (qA a088647h4c_c254 (qA a088647h4c_c255 (qA a088647h4c_c256 (qA a088647h4c_c257 (qA a088647h4c_c258 (qA a088647h4c_c259 (qA a088647h4c_c260 (qA a088647h4c_c261 (qA a088647h4c_c262 (qA a088647h4c_c263 (qA a088647h4c_c264 (qA a088647h4c_c265 (qA a088647h4c_c266 (qA a088647h4c_c267 (qA a088647h4c_c268 (qA a088647h4c_c269 (qA a088647h4c_c270 (qA a088647h4c_c271 (qA a088647h4c_c272 (qA a088647h4c_c273 (qA a088647h4c_c274 (qA a088647h4c_c275 (qA a088647h4c_c276 (qA a088647h4c_c277 (qA a088647h4c_c278 (qA a088647h4c_c279 (qA a088647h4c_c280 (qA a088647h4c_c281 (qA a088647h4c_c282 (qA a088647h4c_c283 (qA a088647h4c_c284 (qA a088647h4c_c285 (qA a088647h4c_c286 a088647h4c_c287)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
-theorem a088647h4c_main (m : ℕ) (hl : 70000000000000 ≤ m) (hh : m ≤ 99999999999999) : a088647h4c_Good (10^14) a088647h4c_P a088647h4c_xs m :=
+theorem a088647h4c_main (m : ℕ) (hl : 70000000000000 ≤ m) (hh : m ≤ 99999999999999) : qI (10^14) a088647h4c_P qE m :=
   a088647h4c_cover_sound (M := 9699690) (ps := [2, 3, 5, 7, 11, 13, 17, 19]) (by norm_num) (by decide +kernel)
-    (by simp [a088647h4c_xs]) (by decide +kernel) (by decide +kernel) a088647h4c_rows m hl hh
+    (by simp [qE           ]) (by decide +kernel) (by decide +kernel) a088647h4c_rows m hl hh
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in

@@ -3258,3 +3258,4 @@ theorem OMA.solution :
       IntegralComparison.U.mapIso (Poincare.Topology.integralHomologyIsoOfHomotopyEquiv e (m + 1)) ≪≫
       IntegralComparison.U.mapIso (SphereTop.sphereIso m) ≪≫
       IntegralComparison.coeff⟩
+

@@ -187,7 +187,7 @@ lemma inIdealPow_neg {n d m : ℕ} {a : TruncAlg n d}
     (ha : InIdealPow m a) : InIdealPow m (-a) :=
   fun w hw => by simp [ha w hw]
 
-lemma inIdealPow_mul {n d p q : ℕ} {a b : TruncAlg n d}
+lemma zh {n d p q : ℕ} {a b : TruncAlg n d}
     (ha : InIdealPow p a) (hb : InIdealPow q b) : InIdealPow (p + q) (a * b) := by
   intro w hw
   rw [mul_apply]
@@ -203,7 +203,7 @@ lemma inIdealPow_pow {n d m : ℕ} {a : TruncAlg n d} (ha : InIdealPow m a) (r :
   | zero => simpa using inIdealPow_zero (1 : TruncAlg n d)
   | succ r ih =>
     rw [pow_succ, Nat.succ_mul]
-    exact inIdealPow_mul ih ha
+    exact zh ih ha
 
 lemma inIdealPow_succ_eq_zero {n d : ℕ} {a : TruncAlg n d} (ha : InIdealPow (d + 1) a) : a = 0 := by
   apply ext; intro w
@@ -307,7 +307,7 @@ lemma magnus_aug (n d : ℕ) (g : FreeGroup (Fin n)) :
             ((magnus n d a : TruncAlg n d) - 1) * ((magnus n d b : TruncAlg n d) - 1) := by
           rw [map_mul, Units.val_mul]; noncomm_ring
         rw [h]
-        exact inIdealPow_add (inIdealPow_add ha hb) (inIdealPow_mono (by omega) (inIdealPow_mul ha hb))
+        exact inIdealPow_add (inIdealPow_add ha hb) (inIdealPow_mono (by omega) (zh ha hb))
       inv_mem' := fun {a} ha => by
         change InIdealPow 1 ((magnus n d a⁻¹ : TruncAlg n d) - 1)
         rw [map_inv]; exact unit_inv_aug (magnus n d a) ha }
@@ -340,7 +340,7 @@ lemma mul_sub_one_lead {n d m : ℕ} (hm : 1 ≤ m) {u v : (TruncAlg n d)ˣ}
       ((u : TruncAlg n d) - 1) * ((v : TruncAlg n d) - 1) := by
     rw [Units.val_mul]; noncomm_ring
   have hprod : InIdealPow (m + m) (((u : TruncAlg n d) - 1) * ((v : TruncAlg n d) - 1)) :=
-    inIdealPow_mul hu hv
+    zh hu hv
   constructor
   · rw [hid]
     exact inIdealPow_add (inIdealPow_add hu hv) (inIdealPow_mono (by omega) hprod)
@@ -360,13 +360,13 @@ lemma inv_sub_one_lead {n d m : ℕ} (hm : 1 ≤ m) {u : (TruncAlg n d)ˣ}
   have h1 : InIdealPow m (((u⁻¹ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1) := by
     rw [hid]
     apply inIdealPow_neg
-    simpa using inIdealPow_mul hu (inIdealPow_zero _)
+    simpa using zh hu (inIdealPow_zero _)
   have hid2 : ((u⁻¹ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1 =
       -((u : TruncAlg n d) - 1) -
       ((u : TruncAlg n d) - 1) * (((u⁻¹ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1) := by
     rw [mul_sub, mul_one, sub_mul, one_mul, Units.mul_inv]; abel
   refine ⟨h1, fun w hw => ?_⟩
-  rw [hid2, sub_apply, neg_apply, inIdealPow_mul hu haug w (by omega), sub_zero]
+  rw [hid2, sub_apply, neg_apply, zh hu haug w (by omega), sub_zero]
 
 lemma comm_sub_one_lead {n d a b : ℕ} (ha_pos : 1 ≤ a) (hb_pos : 1 ≤ b)
     {u v : (TruncAlg n d)ˣ}
@@ -399,12 +399,12 @@ lemma comm_sub_one_lead {n d a b : ℕ} (ha_pos : 1 ≤ a) (hb_pos : 1 ≤ b)
     noncomm_ring
   have hbr : InIdealPow (a + b) (((u : TruncAlg n d) - 1) * ((v : TruncAlg n d) - 1) -
       ((v : TruncAlg n d) - 1) * ((u : TruncAlg n d) - 1)) := by
-    refine inIdealPow_sub (inIdealPow_mul hu hv) ?_
+    refine inIdealPow_sub (zh hu hv) ?_
     rw [add_comm]
-    exact inIdealPow_mul hv hu
+    exact zh hv hu
   have h1 : InIdealPow (a + b) (((⁅u, v⁆ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1) := by
     rw [hcomm_id]
-    simpa using inIdealPow_mul hbr (inIdealPow_zero _)
+    simpa using zh hbr (inIdealPow_zero _)
   have huinv := (inv_sub_one_lead ha_pos hu).1
   have hvinv := (inv_sub_one_lead hb_pos hv).1
   have huvinv : InIdealPow 1 (((u⁻¹ * v⁻¹ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1) :=
@@ -417,7 +417,7 @@ lemma comm_sub_one_lead {n d a b : ℕ} (ha_pos : 1 ≤ a) (hb_pos : 1 ≤ b)
       (((u⁻¹ * v⁻¹ : (TruncAlg n d)ˣ) : TruncAlg n d) - 1) := by
     rw [hcomm_id]; noncomm_ring
   refine ⟨h1, fun w hw => ?_⟩
-  rw [hcomm_id2, add_apply, inIdealPow_mul hbr huvinv w (by omega), add_zero]
+  rw [hcomm_id2, add_apply, zh hbr huvinv w (by omega), add_zero]
 
 end TruncAlg
 
@@ -539,7 +539,7 @@ variable {R : Type*} [Ring R] {I A B C : Type*}
 variable [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
 variable [AddCommGroup C] [Module R C]
 
-theorem exact_finsupp_mapRange (d : A →ₗ[R] B) (e : B →ₗ[R] C)
+theorem qh (d : A →ₗ[R] B) (e : B →ₗ[R] C)
     (hex : Function.Exact d e) :
     Function.Exact (mapRange.linearMap (α := I) d) (mapRange.linearMap (α := I) e) := by
   classical
@@ -587,14 +587,14 @@ noncomputable def lineDifference : (ℤ →₀ A) →ₗ[ℤ] ℤ →₀ A :=
 noncomputable def lineSum : (ℤ →₀ A) →ₗ[ℤ] A :=
   Finsupp.lsum ℤ (fun _ => LinearMap.id)
 
-theorem lineDifference_single (i : ℤ) (a : A) :
+theorem zo (i : ℤ) (a : A) :
     lineDifference (single i a) = single (i + 1) a - single i a := by
   simp [lineDifference, lineTranslate]
 
 theorem lineSum_single (i : ℤ) (a : A) : lineSum (single i a) = a := by
   simp [lineSum]
 
-theorem lineDifference_natural (f : A →ₗ[ℤ] B) (x : ℤ →₀ A) :
+theorem zN (f : A →ₗ[ℤ] B) (x : ℤ →₀ A) :
     Finsupp.mapRange.linearMap f (lineDifference x) =
       lineDifference (Finsupp.mapRange.linearMap f x) := by
   change ((Finsupp.mapRange.linearMap f).comp lineDifference) x =
@@ -604,7 +604,7 @@ theorem lineDifference_natural (f : A →ₗ[ℤ] B) (x : ℤ →₀ A) :
   intro i a
   have hs (j : ℤ) : Finsupp.mapRange.linearMap f (single j a) = single j (f a) :=
     Finsupp.mapRange_single (hf := f.map_zero)
-  simp only [LinearMap.comp_apply, lineDifference_single, map_sub, hs]
+  simp only [LinearMap.comp_apply, zo, map_sub, hs]
 
 theorem lineDifference_injective : Function.Injective (lineDifference (A := A)) := by
   apply (LinearMap.ker_eq_bot).mp
@@ -642,7 +642,7 @@ private theorem lineDifference_interval (l u : ℤ) (h : l ≤ u) (a : A) :
       simp only [Finset.mem_insert, Finset.mem_Ico]
       omega
     rw [Int.natCast_succ, ← add_assoc, ← hstep _ (by omega),
-      Finset.sum_insert (by simp), map_add, ih, lineDifference_single]
+      Finset.sum_insert (by simp), map_add, ih, zo]
     abel
 
 private theorem lineDifference_linePath (i : ℤ) (a : A) :
@@ -656,7 +656,7 @@ theorem exact_lineDifference_lineSum : Function.Exact (lineDifference (A := A)) 
   have hsum : lineSum.comp (lineDifference (A := A)) = 0 := by
     apply Finsupp.lhom_ext
     intro i a
-    simp [lineDifference_single, lineSum_single]
+    simp [zo, lineSum_single]
   intro x
   constructor
   · intro hx
@@ -703,15 +703,15 @@ private theorem fill_lineCone (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (hde :
     {x : Line B} {y : Line C} (h : alongLine e x + lineDifference y = 0) {v : Line B}
     (hv : alongLine e v = -y) : ∃ u, lineCone d e (u, v) = (x, y) := by
   have hvx : alongLine e (x - lineDifference v) = 0 := by
-    rw [map_sub, lineDifference_natural, hv, map_neg, sub_neg_eq_add, h]
-  obtain ⟨u, hu⟩ := (exact_finsupp_mapRange d e hde (x - lineDifference v)).mp hvx
+    rw [map_sub, zN, hv, map_neg, sub_neg_eq_add, h]
+  obtain ⟨u, hu⟩ := (qh d e hde (x - lineDifference v)).mp hvx
   exact ⟨u, by simp only [lineCone_apply, hu, sub_add_cancel, hv, neg_neg]⟩
 
 private theorem lineCone_exact (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (f : C →ₗ[ℤ] D)
     (hde : Function.Exact d e) (hef : Function.Exact e f) :
     Function.Exact (lineCone d e) (lineCone e f) := by
-  have hde' := exact_finsupp_mapRange (I := ℤ) d e hde
-  have hef' := exact_finsupp_mapRange (I := ℤ) e f hef
+  have hde' := qh (I := ℤ) d e hde
+  have hef' := qh (I := ℤ) e f hef
   rintro ⟨x, y⟩
   constructor
   · intro h
@@ -723,21 +723,21 @@ private theorem lineCone_exact (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (f : 
     have h₁ : alongLine e (alongLine d u) = 0 := (hde' _).mpr ⟨u, rfl⟩
     have h₂ : alongLine f (alongLine e v) = 0 := (hef' _).mpr ⟨v, rfl⟩
     rw [← h]
-    simp only [lineCone_apply, map_add, h₁, zero_add, lineDifference_natural, map_neg, h₂,
+    simp only [lineCone_apply, map_add, h₁, zero_add, zN, map_neg, h₂,
       add_neg_cancel, neg_zero, Prod.zero_eq_mk]
 
 private theorem lineCone_exact_one (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (ε : C →ₗ[ℤ] ℤ)
     (hde : Function.Exact d e) (heε : Function.Exact e ε) :
     Function.Exact (lineCone d e) (lineConeFirst e) := by
-  have hde' := exact_finsupp_mapRange (I := ℤ) d e hde
-  have heε' := exact_finsupp_mapRange (I := ℤ) e ε heε
+  have hde' := qh (I := ℤ) d e hde
+  have heε' := qh (I := ℤ) e ε heε
   rintro ⟨x, y⟩
   constructor
   · intro h
     change alongLine e x + lineDifference y = 0 at h
     have hz : alongLine ε (alongLine e x) = 0 := (heε' _).mpr ⟨x, rfl⟩
     have hy := congrArg (alongLine ε) h
-    rw [map_add, hz, zero_add, lineDifference_natural, map_zero] at hy
+    rw [map_add, hz, zero_add, zN, map_zero] at hy
     have hεy : alongLine ε y = 0 := lineDifference_injective (hy.trans (map_zero _).symm)
     obtain ⟨v, hv⟩ := (heε' (-y)).mp (by rw [map_neg, hεy, neg_zero])
     obtain ⟨u, hu⟩ := fill_lineCone d e hde h hv
@@ -745,7 +745,7 @@ private theorem lineCone_exact_one (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (
   · rintro ⟨⟨u, v⟩, h⟩
     have hz : alongLine e (alongLine d u) = 0 := (hde' _).mpr ⟨u, rfl⟩
     rw [← h]
-    simp only [lineCone_apply, lineConeFirst_apply, map_add, hz, zero_add, lineDifference_natural,
+    simp only [lineCone_apply, lineConeFirst_apply, map_add, hz, zero_add, zN,
       map_neg, add_neg_cancel]
 
 private noncomputable def lineAugmentation (ε : B →ₗ[ℤ] ℤ) : Line B →ₗ[ℤ] ℤ :=
@@ -754,20 +754,20 @@ private noncomputable def lineAugmentation (ε : B →ₗ[ℤ] ℤ) : Line B →
 private theorem lineCone_exact_zero (d : A →ₗ[ℤ] B) (ε : B →ₗ[ℤ] ℤ)
     (hex : Function.Exact d ε) (hs : Function.Surjective ε) :
     Function.Exact (lineConeFirst d) (lineAugmentation ε) := by
-  have he := exact_finsupp_mapRange (I := ℤ) d ε hex
+  have he := qh (I := ℤ) d ε hex
   intro x
   constructor
   · intro hx
     obtain ⟨w, hw⟩ := (exact_lineDifference_lineSum (alongLine ε x)).mp hx
     obtain ⟨y, hy⟩ := surjective_finsupp_mapRange (I := ℤ) ε hs w
     have hε : alongLine ε (x - lineDifference y) = 0 := by
-      rw [map_sub, lineDifference_natural, hy, hw, sub_self]
+      rw [map_sub, zN, hy, hw, sub_self]
     obtain ⟨u, hu⟩ := (he _).mp hε
     exact ⟨(u, y), by simp only [lineConeFirst_apply, hu, sub_add_cancel]⟩
   · rintro ⟨⟨u, v⟩, rfl⟩
     have hz : alongLine ε (alongLine d u) = 0 := (he _).mpr ⟨u, rfl⟩
     change lineSum (alongLine ε (alongLine d u + lineDifference v)) = 0
-    rw [map_add, hz, zero_add, lineDifference_natural]
+    rw [map_add, hz, zero_add, zN]
     exact (exact_lineDifference_lineSum _).mpr ⟨_, rfl⟩
 
 end AddingAxis
@@ -835,25 +835,25 @@ noncomputable def cubicalResolution : ℕ → ExactIntResolution
 
 -- The basis of cells distinguishes cells lying in a slice from cells with
 -- their first axis oriented along the extra copy of the integer line.
-def CubicalIndex : ℕ → ℕ → Type
+def qq : ℕ → ℕ → Type
   | 0, 0 => PUnit
   | 0, _ + 1 => Fin 0
-  | k + 1, 0 => ℤ × CubicalIndex k 0
-  | k + 1, n + 1 => (ℤ × CubicalIndex k (n + 1)) ⊕ (ℤ × CubicalIndex k n)
+  | k + 1, 0 => ℤ × qq k 0
+  | k + 1, n + 1 => (ℤ × qq k (n + 1)) ⊕ (ℤ × qq k n)
 
 private noncomputable def lineBasisEquiv {I : Type} {A : Type} [AddCommGroup A]
     (e : (I →₀ ℤ) ≃ₗ[ℤ] A) : (ℤ × I →₀ ℤ) ≃ₗ[ℤ] Line A :=
   (Finsupp.curryLinearEquiv ℤ).trans (Finsupp.mapRange.linearEquiv e)
 
 noncomputable def cubicalBasisEquiv : ∀ k n,
-    (CubicalIndex k n →₀ ℤ) ≃ₗ[ℤ] (cubicalResolution k).term n
+    (qq k n →₀ ℤ) ≃ₗ[ℤ] (cubicalResolution k).term n
   | 0, 0 => Finsupp.uniqueLinearEquiv ℤ ℤ (α := PUnit) PUnit.unit
   | 0, _ + 1 => LinearEquiv.refl _ _
   | k + 1, 0 => lineBasisEquiv (cubicalBasisEquiv k 0)
   | k + 1, n + 1 => (Finsupp.sumFinsuppLEquivProdFinsupp ℤ).trans
     ((lineBasisEquiv (cubicalBasisEquiv k (n + 1))).prodCongr (lineBasisEquiv (cubicalBasisEquiv k n)))
 
-noncomputable def cubicalCell (k n : ℕ) (c : CubicalIndex k n) : (cubicalResolution k).term n :=
+noncomputable def cubicalCell (k n : ℕ) (c : qq k n) : (cubicalResolution k).term n :=
   cubicalBasisEquiv k n (Finsupp.single c 1)
 
 private theorem lineBasisEquiv_single {I A : Type} [AddCommGroup A]
@@ -863,31 +863,31 @@ private theorem lineBasisEquiv_single {I A : Type} [AddCommGroup A]
     Finsupp.curry_single]
   exact Finsupp.mapRange_single (hf := e.map_zero)
 
-theorem cubicalCell_slice_zero (k : ℕ) (j : ℤ) (i : CubicalIndex k 0) :
+theorem cubicalCell_slice_zero (k : ℕ) (j : ℤ) (i : qq k 0) :
     (show Line ((cubicalResolution k).term 0) from cubicalCell (k + 1) 0 (j, i)) =
       Finsupp.single j (cubicalCell k 0 i) :=
   lineBasisEquiv_single _ _ _ _
 
-theorem cubicalCell_slice_succ (k n : ℕ) (j : ℤ) (i : CubicalIndex k (n + 1)) :
+theorem cubicalCell_slice_succ (k n : ℕ) (j : ℤ) (i : qq k (n + 1)) :
     (show Line ((cubicalResolution k).term (n + 1)) × Line ((cubicalResolution k).term n)
       from cubicalCell (k + 1) (n + 1) (Sum.inl (j, i))) =
       (Finsupp.single j (cubicalCell k (n + 1) i), 0) := by
   change ((lineBasisEquiv _).prodCongr (lineBasisEquiv _))
     (Finsupp.sumFinsuppLEquivProdFinsupp ℤ (Finsupp.single (Sum.inl (j, i)) 1)) = _
-  have hs : Finsupp.sumFinsuppLEquivProdFinsupp (β := ℤ × CubicalIndex k n) ℤ
+  have hs : Finsupp.sumFinsuppLEquivProdFinsupp (β := ℤ × qq k n) ℤ
       (Finsupp.single (Sum.inl (j, i)) (1 : ℤ)) = (Finsupp.single (j, i) 1, 0) := by
     apply Prod.ext <;> ext x <;> simp
   rw [hs]
   exact Prod.ext (lineBasisEquiv_single _ _ _ _)
     (lineBasisEquiv (cubicalBasisEquiv k n)).map_zero
 
-theorem cubicalCell_axis (k n : ℕ) (j : ℤ) (i : CubicalIndex k n) :
+theorem cubicalCell_axis (k n : ℕ) (j : ℤ) (i : qq k n) :
     (show Line ((cubicalResolution k).term (n + 1)) × Line ((cubicalResolution k).term n)
       from cubicalCell (k + 1) (n + 1) (Sum.inr (j, i))) =
       (0, Finsupp.single j (cubicalCell k n i)) := by
   change ((lineBasisEquiv _).prodCongr (lineBasisEquiv _))
     (Finsupp.sumFinsuppLEquivProdFinsupp ℤ (Finsupp.single (Sum.inr (j, i)) 1)) = _
-  have hs : Finsupp.sumFinsuppLEquivProdFinsupp (α := ℤ × CubicalIndex k (n + 1)) ℤ
+  have hs : Finsupp.sumFinsuppLEquivProdFinsupp (α := ℤ × qq k (n + 1)) ℤ
       (Finsupp.single (Sum.inr (j, i)) (1 : ℤ)) = (0, Finsupp.single (j, i) 1) := by
     apply Prod.ext <;> ext x <;> simp
   rw [hs]
@@ -898,7 +898,7 @@ private theorem alongLine_single {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (d : A →ₗ[ℤ] B) (j : ℤ) (a : A) : alongLine d (Finsupp.single j a) = Finsupp.single j (d a) :=
   Finsupp.mapRange_single (hf := d.map_zero)
 
-theorem cubicalAugmentation_cell (k : ℕ) (i : CubicalIndex k 0) :
+theorem cubicalAugmentation_cell (k : ℕ) (i : qq k 0) :
     (cubicalResolution k).augmentation (cubicalCell k 0 i) = 1 := by
   induction k with
   | zero =>
@@ -906,7 +906,7 @@ theorem cubicalAugmentation_cell (k : ℕ) (i : CubicalIndex k 0) :
     change (Finsupp.single PUnit.unit (1 : ℤ)) PUnit.unit = 1
     exact Finsupp.single_eq_same
   | succ k ih =>
-    obtain ⟨j, i⟩ := (show ℤ × CubicalIndex k 0 from i)
+    obtain ⟨j, i⟩ := (show ℤ × qq k 0 from i)
     change lineAugmentation (cubicalResolution k).augmentation (cubicalCell (k + 1) 0 (j, i)) = 1
     calc
       _ = lineAugmentation (cubicalResolution k).augmentation (single j (cubicalCell k 0 i)) :=
@@ -915,7 +915,7 @@ theorem cubicalAugmentation_cell (k : ℕ) (i : CubicalIndex k 0) :
         rw [lineAugmentation, LinearMap.comp_apply, alongLine_single, lineSum_single]
         exact ih i
 
-theorem cubicalDifferential_slice_zero (k : ℕ) (j : ℤ) (i : CubicalIndex k 1) :
+theorem cubicalDifferential_slice_zero (k : ℕ) (j : ℤ) (i : qq k 1) :
     (show Line ((cubicalResolution k).term 0) from
       (cubicalResolution (k + 1)).differential 0 (cubicalCell (k + 1) 1 (Sum.inl (j, i)))) =
       Finsupp.single j ((cubicalResolution k).differential 0 (cubicalCell k 1 i)) := by
@@ -925,7 +925,7 @@ theorem cubicalDifferential_slice_zero (k : ℕ) (j : ℤ) (i : CubicalIndex k 1
       congrArg (lineConeFirst d) (cubicalCell_slice_succ k 0 j i)
     _ = _ := by rw [lineConeFirst_apply, map_zero, add_zero, alongLine_single]
 
-theorem cubicalDifferential_axis_zero (k : ℕ) (j : ℤ) (i : CubicalIndex k 0) :
+theorem cubicalDifferential_axis_zero (k : ℕ) (j : ℤ) (i : qq k 0) :
     (show Line ((cubicalResolution k).term 0) from
       (cubicalResolution (k + 1)).differential 0 (cubicalCell (k + 1) 1 (Sum.inr (j, i)))) =
       cubicalCell (k + 1) 0 (j + 1, i) - cubicalCell (k + 1) 0 (j, i) := by
@@ -934,10 +934,10 @@ theorem cubicalDifferential_axis_zero (k : ℕ) (j : ℤ) (i : CubicalIndex k 0)
     _ = lineConeFirst d (0, single j (cubicalCell k 0 i)) :=
       congrArg (lineConeFirst d) (cubicalCell_axis k 0 j i)
     _ = single (j + 1) (cubicalCell k 0 i) - single j (cubicalCell k 0 i) := by
-      rw [lineConeFirst_apply, map_zero, zero_add, lineDifference_single]
+      rw [lineConeFirst_apply, map_zero, zero_add, zo]
     _ = _ := (congrArg₂ (· - ·) (cubicalCell_slice_zero k (j + 1) i) (cubicalCell_slice_zero k j i)).symm
 
-theorem cubicalDifferential_slice_succ (k n : ℕ) (j : ℤ) (i : CubicalIndex k (n + 2)) :
+theorem cubicalDifferential_slice_succ (k n : ℕ) (j : ℤ) (i : qq k (n + 2)) :
     (show Line ((cubicalResolution k).term (n + 1)) × Line ((cubicalResolution k).term n) from
       (cubicalResolution (k + 1)).differential (n + 1)
         (cubicalCell (k + 1) (n + 2) (Sum.inl (j, i)))) =
@@ -948,7 +948,7 @@ theorem cubicalDifferential_slice_succ (k n : ℕ) (j : ℤ) (i : CubicalIndex k
       congrArg d (cubicalCell_slice_succ k (n + 1) j i)
     _ = _ := by simp only [d, lineCone_apply, alongLine_single, map_zero, add_zero, neg_zero]
 
-theorem cubicalDifferential_axis_succ (k n : ℕ) (j : ℤ) (i : CubicalIndex k (n + 1)) :
+theorem cubicalDifferential_axis_succ (k n : ℕ) (j : ℤ) (i : qq k (n + 1)) :
     (show Line ((cubicalResolution k).term (n + 1)) × Line ((cubicalResolution k).term n) from
       (cubicalResolution (k + 1)).differential (n + 1)
         (cubicalCell (k + 1) (n + 2) (Sum.inr (j, i)))) =
@@ -958,7 +958,7 @@ theorem cubicalDifferential_axis_succ (k n : ℕ) (j : ℤ) (i : CubicalIndex k 
   calc
     _ = d (0, single j (cubicalCell k (n + 1) i)) :=
       congrArg d (cubicalCell_axis k (n + 1) j i)
-    _ = _ := by simp only [d, lineCone_apply, alongLine_single, map_zero, zero_add, lineDifference_single]
+    _ = _ := by simp only [d, lineCone_apply, alongLine_single, map_zero, zero_add, zo]
 
 end CubicalResolution
 
@@ -1232,7 +1232,7 @@ variable {G Q : Type*} [Group G] [Group Q]
 
 -- The coordinates on each fiber use the left-translate convention of
 -- MonoidHom.fiberEquivKer. Right multiplication by the kernel stays in the fiber.
-def cosetCoordinates (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π) :
+def qm (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π) :
     G ≃ Q × π.ker where
   toFun g := (π g, ⟨(s (π g))⁻¹ * g, by simp [MonoidHom.mem_ker, hs (π g)]⟩)
   invFun q := s q.1 * q.2.val
@@ -1246,22 +1246,22 @@ def cosetCoordinates (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s
 
 theorem cosetCoordinates_mul_kernel (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (g : G) (k : π.ker) :
-    cosetCoordinates π s hs (g * k.val) = (π g, (cosetCoordinates π s hs g).2 * k) := by
+    qm π s hs (g * k.val) = (π g, (qm π s hs g).2 * k) := by
   have hk : π k.val = 1 := k.property
-  refine Prod.ext (by simp [cosetCoordinates, hk]) (Subtype.ext ?_)
+  refine Prod.ext (by simp [qm, hk]) (Subtype.ext ?_)
   change (s (π (g * k.val)))⁻¹ * (g * k.val) = ((s (π g))⁻¹ * g) * k.val
   simp [hk, mul_assoc]
 
 noncomputable def groupRingCosetEquiv (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π) :
     MonoidAlgebra ℤ G ≃ₗ[ℤ] Q →₀ MonoidAlgebra ℤ π.ker :=
   (MonoidAlgebra.coeffLinearEquiv ℤ).trans
-    ((Finsupp.domLCongr (cosetCoordinates π s hs)).trans
+    ((Finsupp.domLCongr (qm π s hs)).trans
       ((Finsupp.curryLinearEquiv ℤ).trans
         (Finsupp.mapRange.linearEquiv (MonoidAlgebra.coeffLinearEquiv ℤ).symm)))
 
 theorem groupRingCosetEquiv_single (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (g : G) (a : ℤ) : groupRingCosetEquiv π s hs (MonoidAlgebra.single g a) =
-      Finsupp.single (π g) (MonoidAlgebra.single (cosetCoordinates π s hs g).2 a) := by
+      Finsupp.single (π g) (MonoidAlgebra.single (qm π s hs g).2 a) := by
   let e : (π.ker →₀ ℤ) ≃ₗ[ℤ] MonoidAlgebra ℤ π.ker := (MonoidAlgebra.coeffLinearEquiv ℤ).symm
   simp only [groupRingCosetEquiv, LinearEquiv.trans_apply, MonoidAlgebra.coeffLinearEquiv_apply,
     MonoidAlgebra.coeff_single, Finsupp.domLCongr_single, Finsupp.curryLinearEquiv_apply,
@@ -1283,27 +1283,27 @@ open scoped commutatorElement
 private abbrev lower (r k : ℕ) : Subgroup (FreeGroup (Fin r)) :=
   (⊤ : Subgroup (FreeGroup (Fin r))).lowerCentralSeries k
 
-abbrev freeNilpotentMk (r k : ℕ) : FreeGroup (Fin r) →* FreeNilpotent r k :=
+abbrev qk (r k : ℕ) : FreeGroup (Fin r) →* FreeNilpotent r k :=
   QuotientGroup.mk' (lower r k)
 
-def freeNilpotentProjection (r : ℕ) {a b : ℕ} (h : a ≤ b) :
+def qD (r : ℕ) {a b : ℕ} (h : a ≤ b) :
     FreeNilpotent r b →* FreeNilpotent r a :=
   QuotientGroup.map (lower r b) (lower r a) (MonoidHom.id _)
     (Subgroup.lowerCentralSeries_antitone _ h)
 
 @[simp] theorem freeNilpotentProjection_mk (r : ℕ) {a b : ℕ} (h : a ≤ b) (g : FreeGroup (Fin r)) :
-    freeNilpotentProjection r h (freeNilpotentMk r b g) = freeNilpotentMk r a g := rfl
+    qD r h (qk r b g) = qk r a g := rfl
 
-theorem freeNilpotentProjection_surjective (r : ℕ) {a b : ℕ} (h : a ≤ b) :
-    Function.Surjective (freeNilpotentProjection r h) := by
+theorem zE (r : ℕ) {a b : ℕ} (h : a ≤ b) :
+    Function.Surjective (qD r h) := by
   intro q
   obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective (lower r a) q
-  exact ⟨freeNilpotentMk r b g, rfl⟩
+  exact ⟨qk r b g, rfl⟩
 
-theorem freeNilpotentProjection_ker (r : ℕ) {a b : ℕ} (h : a ≤ b) :
-    (freeNilpotentProjection r h).ker =
+theorem qu (r : ℕ) {a b : ℕ} (h : a ≤ b) :
+    (qD r h).ker =
       (⊤ : Subgroup (FreeNilpotent r b)).lowerCentralSeries a := by
-  have hmap : (lower r a).map (freeNilpotentMk r b) =
+  have hmap : (lower r a).map (qk r b) =
       (⊤ : Subgroup (FreeNilpotent r b)).lowerCentralSeries a := by
     rw [Subgroup.map_lowerCentralSeries, Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective _)]
   rw [← hmap]
@@ -1318,14 +1318,14 @@ theorem freeNilpotentProjection_ker (r : ℕ) {a b : ℕ} (h : a ≤ b) :
 
 theorem freeNilpotent_lowerCentralSeries_eq_bot (r k : ℕ) :
     (⊤ : Subgroup (FreeNilpotent r k)).lowerCentralSeries k = ⊥ := by
-  have hh : (⊤ : Subgroup (FreeGroup (Fin r))).map (freeNilpotentMk r k) = ⊤ :=
+  have hh : (⊤ : Subgroup (FreeGroup (Fin r))).map (qk r k) = ⊤ :=
     Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective _)
   rw [← hh, ← Subgroup.map_lowerCentralSeries]
   exact QuotientGroup.map_mk'_self (lower r k)
 
-theorem freeNilpotentProjection_ker_central (r k : ℕ) :
-    (freeNilpotentProjection r (Nat.le_succ k)).ker ≤ Subgroup.center (FreeNilpotent r (k + 1)) := by
-  rw [freeNilpotentProjection_ker, ← Subgroup.commutator_top_right_eq_bot_iff_le_center,
+theorem qN (r k : ℕ) :
+    (qD r (Nat.le_succ k)).ker ≤ Subgroup.center (FreeNilpotent r (k + 1)) := by
+  rw [qu, ← Subgroup.commutator_top_right_eq_bot_iff_le_center,
     ← Subgroup.lowerCentralSeries_succ]
   exact freeNilpotent_lowerCentralSeries_eq_bot r (k + 1)
 
@@ -1339,7 +1339,7 @@ noncomputable def freeNilpotentOneEquiv (r : ℕ) : FreeNilpotent r 1 ≃* Multi
   exact u.map_add
 
 @[simp] theorem freeNilpotentOneEquiv_generator (r : ℕ) (i : Fin r) :
-    freeNilpotentOneEquiv r (freeNilpotentMk r 1 (FreeGroup.of i)) =
+    freeNilpotentOneEquiv r (qk r 1 (FreeGroup.of i)) =
       Multiplicative.ofAdd (Pi.single i (1 : ℤ)) := by
   change ((Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin r)) (FreeAbelianGroup.toFinsupp (FreeAbelianGroup.of i)) :
       Fin r → ℤ) = _
@@ -1347,15 +1347,15 @@ noncomputable def freeNilpotentOneEquiv (r : ℕ) : FreeNilpotent r 1 ≃* Multi
   rfl
 
 -- GAP writes the commutator of x and y as x⁻¹ y⁻¹ x y.
-def pcCommutator {G : Type*} [Group G] (x y : G) : G := ⁅x⁻¹, y⁻¹⁆
+def qC {G : Type*} [Group G] (x y : G) : G := ⁅x⁻¹, y⁻¹⁆
 
-theorem map_pcCommutator {G Q : Type*} [Group G] [Group Q] (f : G →* Q) (x y : G) :
-    f (pcCommutator x y) = pcCommutator (f x) (f y) := by
-  simp only [pcCommutator, map_commutatorElement, map_inv]
+theorem zb {G Q : Type*} [Group G] [Group Q] (f : G →* Q) (x y : G) :
+    f (qC x y) = qC (f x) (f y) := by
+  simp only [qC, map_commutatorElement, map_inv]
 
 theorem pcCommutator_eq_one_iff {G : Type*} [Group G] (x y : G) :
-    pcCommutator x y = 1 ↔ Commute x y := by
-  rw [pcCommutator, commutatorElement_eq_one_iff_commute]
+    qC x y = 1 ↔ Commute x y := by
+  rw [qC, commutatorElement_eq_one_iff_commute]
   exact ⟨fun h => by simpa using h.inv_inv, Commute.inv_inv⟩
 
 private theorem map_generator_closure {G Q : Type*} [Group G] [Group Q]
@@ -1364,14 +1364,14 @@ private theorem map_generator_closure {G Q : Type*} [Group G] [Group Q]
   rw [← f.map_closure, hs, Subgroup.map_top_of_surjective f hf]
 
 theorem commutator_le_of_generators {G : Type*} [Group G] (s : Set G) (hs : Subgroup.closure s = ⊤)
-    (H : Subgroup G) [H.Normal] (h : ∀ x ∈ s, ∀ y ∈ s, pcCommutator x y ∈ H) :
+    (H : Subgroup G) [H.Normal] (h : ∀ x ∈ s, ∀ y ∈ s, qC x y ∈ H) :
     commutator G ≤ H := by
   let π := QuotientGroup.mk' H
   have hs' := map_generator_closure π (QuotientGroup.mk'_surjective H) s hs
   have hcomm : ∀ a ∈ π '' s, ∀ b ∈ π '' s, a * b = b * a := by
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
     apply (pcCommutator_eq_one_iff _ _).mp
-    rw [← map_pcCommutator]
+    rw [← zb]
     exact (QuotientGroup.eq_one_iff _).mpr (h x hx y hy)
   have hc := Subgroup.isMulCommutative_closure hcomm
   rw [hs'] at hc
@@ -1385,7 +1385,7 @@ theorem commutator_le_of_generators {G : Type*} [Group G] (s : Set G) (hs : Subg
 
 theorem lowerCentralSeries_two_le_of_generators {G : Type*} [Group G] (s : Set G)
     (hs : Subgroup.closure s = ⊤) (H : Subgroup G) [H.Normal]
-    (h : ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, pcCommutator (pcCommutator x y) z ∈ H) :
+    (h : ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, qC (qC x y) z ∈ H) :
     (⊤ : Subgroup G).lowerCentralSeries 2 ≤ H := by
   let π := QuotientGroup.mk' H
   have hs' := map_generator_closure π (QuotientGroup.mk'_surjective H) s hs
@@ -1396,8 +1396,8 @@ theorem lowerCentralSeries_two_le_of_generators {G : Type*} [Group G] (s : Set G
     simp only [Subgroup.mem_iInf]
     rintro _ ⟨z, hz, rfl⟩
     rw [Subgroup.mem_centralizer_singleton_iff]
-    have hz' : pcCommutator (pcCommutator (π x) (π y)) (π z) = 1 := by
-      rw [← map_pcCommutator, ← map_pcCommutator]
+    have hz' : qC (qC (π x) (π y)) (π z) = 1 := by
+      rw [← zb, ← zb]
       exact (QuotientGroup.eq_one_iff _).mpr (h x hx y hy z hz)
     exact (pcCommutator_eq_one_iff _ _).mp hz'
   have hbot : (⊤ : Subgroup (G ⧸ H)).lowerCentralSeries 2 = ⊥ := by
@@ -1412,22 +1412,22 @@ theorem lowerCentralSeries_two_le_of_generators {G : Type*} [Group G] (s : Set G
   exact hx'
 
 def n3Generators {G : Type*} [Group G] (x y z : G) : Fin 14 → G :=
-  let a := pcCommutator y x
-  let b := pcCommutator z x
-  let c := pcCommutator z y
-  ![x, y, z, a, b, c, pcCommutator a x, pcCommutator a y,
-    pcCommutator b x, pcCommutator b y, pcCommutator b z,
-    pcCommutator c x, pcCommutator c y, pcCommutator c z]
+  let a := qC y x
+  let b := qC z x
+  let c := qC z y
+  ![x, y, z, a, b, c, qC a x, qC a y,
+    qC b x, qC b y, qC b z,
+    qC c x, qC c y, qC c z]
 
-def freeNilpotentN3Generator (k : ℕ) (i : Fin 14) : FreeNilpotent 3 k :=
-  freeNilpotentMk 3 k (n3Generators (FreeGroup.of 0) (FreeGroup.of 1) (FreeGroup.of 2) i)
+def qG (k : ℕ) (i : Fin 14) : FreeNilpotent 3 k :=
+  qk 3 k (n3Generators (FreeGroup.of 0) (FreeGroup.of 1) (FreeGroup.of 2) i)
 
 @[simp] theorem freeNilpotentProjection_n3Generator {a b : ℕ} (h : a ≤ b) (i : Fin 14) :
-    freeNilpotentProjection 3 h (freeNilpotentN3Generator b i) = freeNilpotentN3Generator a i := rfl
+    qD 3 h (qG b i) = qG a i := rfl
 
 theorem freeNilpotent_generators_closure (r k : ℕ) :
-    Subgroup.closure (Set.range fun i : Fin r => freeNilpotentMk r k (FreeGroup.of i)) = ⊤ := by
-  change Subgroup.closure (Set.range ((freeNilpotentMk r k) ∘ (FreeGroup.of : Fin r → _))) = ⊤
+    Subgroup.closure (Set.range fun i : Fin r => qk r k (FreeGroup.of i)) = ⊤ := by
+  change Subgroup.closure (Set.range ((qk r k) ∘ (FreeGroup.of : Fin r → _))) = ⊤
   rw [Set.range_comp]
   exact map_generator_closure _ (QuotientGroup.mk'_surjective _) _ (FreeGroup.closure_range_of _)
 
@@ -1712,7 +1712,7 @@ private theorem n33Augmentation_epi : Epi n33Augmentation := by
     (Finsupp.single 0 (MonoidAlgebra.single 1 a)) = a
   simp [Representation.freeLift_single_single]
 
-private theorem rep_comp_eq_zero_of_exact {k G : Type} [CommRing k] [Group G] {U V W : Rep.{0} k G}
+private theorem zl {k G : Type} [CommRing k] [Group G] {U V W : Rep.{0} k G}
     (d : U ⟶ V) (e : V ⟶ W) (h : Function.Exact d.hom e.hom) : d ≫ e = 0 := by
   apply Rep.hom_ext
   refine Representation.IntertwiningMap.ext (LinearMap.ext fun x => ?_)
@@ -1720,8 +1720,8 @@ private theorem rep_comp_eq_zero_of_exact {k G : Type} [CommRing k] [Group G] {U
 
 private theorem rep_exact_of_functionExact {k G : Type} [CommRing k] [Group G] {U V W : Rep.{0} k G}
     (d : U ⟶ V) (e : V ⟶ W) (h : Function.Exact d.hom e.hom) :
-    (ShortComplex.mk d e (rep_comp_eq_zero_of_exact d e h)).Exact := by
-  let S := ShortComplex.mk d e (rep_comp_eq_zero_of_exact d e h)
+    (ShortComplex.mk d e (zl d e h)).Exact := by
+  let S := ShortComplex.mk d e (zl d e h)
   change S.Exact
   apply (forget₂ (Rep.{0} k G) (ModuleCat.{0} k)).reflects_exact_of_faithful S
   rw [ShortComplex.moduleCat_exact_iff]
@@ -1740,10 +1740,10 @@ theorem solution_of_N33_columns (v : N33Columns)
     type_of% @OMA.S_mo_288986.main := by
   let d := n33Differential v
   let : Epi n33Augmentation := n33Augmentation_epi
-  let hsq i := rep_comp_eq_zero_of_exact (d i.succ) (d i.castSucc) (hex i)
+  let hsq i := zl (d i.succ) (d i.castSucc) (hex i)
   let P := extendSixTermResolution n33Term d hsq (fun _ => inferInstance)
     (fun i => rep_exact_of_functionExact _ _ (hex i)) n33Augmentation
-    (rep_comp_eq_zero_of_exact _ _ h₀) (rep_exact_of_functionExact _ _ h₀)
+    (zl _ _ h₀) (rep_exact_of_functionExact _ _ h₀)
   let D : C5 →ₗ[ℤ] C4 := Finsupp.linearCombination ℤ (fun j => augmentRows (v 4 j))
   have hD (j : Fin 2002) : D (Finsupp.single j 1) = augmentRows (v 4 j) := by
     simp only [D, Finsupp.linearCombination_single, one_smul]
@@ -1783,32 +1783,32 @@ open scoped commutatorElement
 
 abbrev Trunc3 := Part4.TruncAlg 3 3
 
-def boundedWords : List {w : List (Fin 3) // w.length ≤ 3} :=
+def zi : List {w : List (Fin 3) // w.length ≤ 3} :=
   [⟨[], by decide⟩] ++
     (List.finRange 3).map (fun i => ⟨[i], by simp⟩) ++
     (List.finRange 3).flatMap (fun i => (List.finRange 3).map (fun j => ⟨[i, j], by simp⟩)) ++
     (List.finRange 3).flatMap (fun i => (List.finRange 3).flatMap (fun j =>
       (List.finRange 3).map (fun k => ⟨[i, j, k], by simp⟩)))
 
-theorem mem_boundedWords (w : {w : List (Fin 3) // w.length ≤ 3}) : w ∈ boundedWords := by
+theorem mem_boundedWords (w : {w : List (Fin 3) // w.length ≤ 3}) : w ∈ zi := by
   obtain ⟨w, hw⟩ := w
   rcases w with _ | ⟨i, _ | ⟨j, _ | ⟨k, _ | ⟨l, w⟩⟩⟩⟩
-  · simp [boundedWords]
-  · simp [boundedWords, List.mem_finRange]
-  · simp [boundedWords, List.mem_finRange]
-  · simp [boundedWords, List.mem_finRange]
+  · simp [zi]
+  · simp [zi, List.mem_finRange]
+  · simp [zi, List.mem_finRange]
+  · simp [zi, List.mem_finRange]
   · simp only [List.length_cons] at hw
     omega
 
-def truncCoeffs (u : Trunc3) : List ℤ := boundedWords.map fun w => u w
+def qx (u : Trunc3) : List ℤ := zi.map fun w => u w
 
-theorem truncCoeffs_injective : Function.Injective truncCoeffs := by
+theorem truncCoeffs_injective : Function.Injective qx := by
   intro u v huv
   apply Part4.TruncAlg.ext
   intro w
   obtain ⟨i, hi⟩ := List.getElem?_of_mem (mem_boundedWords w)
   have h := congrArg (fun l : List ℤ => l[i]?) huv
-  simpa [truncCoeffs, hi] using h
+  simpa [qx, hi] using h
 
 def magnusGen (i : Fin 3) : Trunc3ˣ := Part4.TruncAlg.unitOfAug (Part4.TruncAlg.gen i)
   (Part4.TruncAlg.gen_inIdealPow i)
@@ -1821,17 +1821,17 @@ namespace OMA.Mo288986
 open OMA.P_mo_90076.Part4
 open scoped commutatorElement
 
-abbrev CoeffTable := List ℤ
+abbrev zP := List ℤ
 
-def tableAt (t : CoeffTable) (i : ℕ) : ℤ := t[i]?.getD 0
+def tableAt (t : zP) (i : ℕ) : ℤ := t[i]?.getD 0
 
 def tableIndex (w : {w : List (Fin 3) // w.length ≤ 3}) : ℕ :=
-  boundedWords.idxOf w
+  zi.idxOf w
 
 theorem tableAt_truncCoeffs (u : Trunc3) (w : {w : List (Fin 3) // w.length ≤ 3}) :
-    tableAt (truncCoeffs u) (tableIndex w) = u w := by
+    tableAt (qx u) (tableIndex w) = u w := by
   have hw := List.getElem?_idxOf (mem_boundedWords w)
-  simp [tableAt, tableIndex, truncCoeffs, hw]
+  simp [tableAt, tableIndex, qx, hw]
 
 private def takeWord (w : {w : List (Fin 3) // w.length ≤ 3}) (j : ℕ) :
     {w : List (Fin 3) // w.length ≤ 3} :=
@@ -1842,10 +1842,10 @@ private def dropWord (w : {w : List (Fin 3) // w.length ≤ 3}) (j : ℕ) :
   ⟨w.val.drop j, (by simp : (w.val.drop j).length ≤ w.val.length).trans w.property⟩
 
 private def wordSplits : List (List (ℕ × ℕ)) :=
-  boundedWords.map fun w => (List.finRange (w.val.length + 1)).map fun j =>
+  zi.map fun w => (List.finRange (w.val.length + 1)).map fun j =>
     (tableIndex (takeWord w j.val), tableIndex (dropWord w j.val))
 
-private def wordSplitTable : List (List (ℕ × ℕ)) :=
+private def zG : List (List (ℕ × ℕ)) :=
   [
     [(0,0)],
     [(0,1), (1,0)],
@@ -1889,38 +1889,38 @@ private def wordSplitTable : List (List (ℕ × ℕ)) :=
     [(0,39), (3,12), (12,3), (39,0)]
   ]
 
-private theorem wordSplitTable_eq : wordSplitTable = wordSplits := by decide +kernel
+private theorem wordSplitTable_eq : zG = wordSplits := by decide +kernel
 
-def tableMul (s t : CoeffTable) : CoeffTable :=
-  wordSplitTable.map fun splits => (splits.map fun (i, j) => tableAt s i * tableAt t j).sum
+def zT (s t : zP) : zP :=
+  zG.map fun splits => (splits.map fun (i, j) => tableAt s i * tableAt t j).sum
 
 theorem truncCoeffs_mul (u v : Trunc3) :
-    truncCoeffs (u * v) = tableMul (truncCoeffs u) (truncCoeffs v) := by
-  change boundedWords.map (fun w => (u * v) w) = _
-  unfold tableMul
+    qx (u * v) = zT (qx u) (qx v) := by
+  change zi.map (fun w => (u * v) w) = _
+  unfold zT
   rw [wordSplitTable_eq, wordSplits, List.map_map]
   congr 1
   funext w
   rw [TruncAlg.mul_apply, Fin.sum_univ_def]
   simp [Function.comp_def, List.map_map, tableAt_truncCoeffs, takeWord, dropWord]
 
-def tableOne : CoeffTable := 1 :: List.replicate 39 0
+def tableOne : zP := 1 :: List.replicate 39 0
 
-theorem truncCoeffs_one : truncCoeffs 1 = tableOne := by decide +kernel
+theorem truncCoeffs_one : qx 1 = tableOne := by decide +kernel
 
-def tableGenerator (i : Fin 3) : CoeffTable :=
+def tableGenerator (i : Fin 3) : zP :=
   1 :: ((List.finRange 3).map fun j => if i = j then 1 else 0) ++ List.replicate 36 0
 
-def tableGeneratorInv (i : Fin 3) : CoeffTable :=
-  boundedWords.map fun w => if w.val = List.replicate w.val.length i then
+def tableGeneratorInv (i : Fin 3) : zP :=
+  zi.map fun w => if w.val = List.replicate w.val.length i then
     if w.val.length % 2 = 0 then 1 else -1 else 0
 
 theorem truncCoeffs_generator (i : Fin 3) :
-    truncCoeffs (magnusGen i : Trunc3) = tableGenerator i := by
+    qx (magnusGen i : Trunc3) = tableGenerator i := by
   fin_cases i <;> decide +kernel
 
 private theorem tableGenerator_mul_inv (i : Fin 3) :
-    tableMul (tableGenerator i) (tableGeneratorInv i) = tableOne := by
+    zT (tableGenerator i) (tableGeneratorInv i) = tableOne := by
   fin_cases i <;> decide +kernel
 
 private def inversePolynomial (i : Fin 3) : Trunc3 :=
@@ -1928,7 +1928,7 @@ private def inversePolynomial (i : Fin 3) : Trunc3 :=
     if w.val.length % 2 = 0 then 1 else -1 else 0⟩
 
 theorem truncCoeffs_generator_inv (i : Fin 3) :
-    truncCoeffs ((magnusGen i)⁻¹ : Trunc3ˣ) = tableGeneratorInv i := by
+    qx ((magnusGen i)⁻¹ : Trunc3ˣ) = tableGeneratorInv i := by
   have h : (magnusGen i : Trunc3) * inversePolynomial i = 1 := by
     apply truncCoeffs_injective
     rw [truncCoeffs_mul, truncCoeffs_generator, truncCoeffs_one]
@@ -1937,17 +1937,17 @@ theorem truncCoeffs_generator_inv (i : Fin 3) :
     calc
       _ = ((magnusGen i)⁻¹ : Trunc3ˣ).val * 1 := (mul_one _).symm
       _ = _ := by rw [← h, ← mul_assoc, Units.inv_mul, one_mul]
-  exact congrArg truncCoeffs hi
+  exact congrArg qx hi
 
 structure UnitTable where
-  val : CoeffTable
-  inv : CoeffTable
+  val : zP
+  inv : zP
 
-def unitTable (u : Trunc3ˣ) : UnitTable :=
-  ⟨truncCoeffs u.val, truncCoeffs u.inv⟩
+def zB (u : Trunc3ˣ) : UnitTable :=
+  ⟨qx u.val, qx u.inv⟩
 
-def unitTableMul (u v : UnitTable) : UnitTable :=
-  ⟨tableMul u.val v.val, tableMul v.inv u.inv⟩
+def zJ (u v : UnitTable) : UnitTable :=
+  ⟨zT u.val v.val, zT v.inv u.inv⟩
 
 def unitTableInv (u : UnitTable) : UnitTable := ⟨u.inv, u.val⟩
 
@@ -1956,19 +1956,19 @@ def unitTableOne : UnitTable := ⟨tableOne, tableOne⟩
 def unitTableGenerator (i : Fin 3) : UnitTable :=
   ⟨tableGenerator i, tableGeneratorInv i⟩
 
-theorem unitTable_one : unitTable 1 = unitTableOne := by
+theorem unitTable_one : zB 1 = unitTableOne := by
   exact congrArg (fun l => UnitTable.mk l l) truncCoeffs_one
 
-theorem unitTable_inv (u : Trunc3ˣ) : unitTable u⁻¹ = unitTableInv (unitTable u) := rfl
+theorem unitTable_inv (u : Trunc3ˣ) : zB u⁻¹ = unitTableInv (zB u) := rfl
 
 theorem unitTable_mul (u v : Trunc3ˣ) :
-    unitTable (u * v) = unitTableMul (unitTable u) (unitTable v) := by
-  change UnitTable.mk (truncCoeffs (u.val * v.val)) (truncCoeffs (v.inv * u.inv)) = _
+    zB (u * v) = zJ (zB u) (zB v) := by
+  change UnitTable.mk (qx (u.val * v.val)) (qx (v.inv * u.inv)) = _
   rw [truncCoeffs_mul, truncCoeffs_mul]
   rfl
 
-theorem unitTable_generator (i : Fin 3) : unitTable (magnusGen i) = unitTableGenerator i := by
-  unfold unitTable unitTableGenerator
+theorem unitTable_generator (i : Fin 3) : zB (magnusGen i) = unitTableGenerator i := by
+  unfold zB unitTableGenerator
   rw [truncCoeffs_generator]
   exact congrArg (UnitTable.mk (tableGenerator i)) (truncCoeffs_generator_inv i)
 end OMA.Mo288986
@@ -1979,7 +1979,7 @@ open OMA.S_mo_288986
 open OMA.P_mo_90076.Part4
 open scoped commutatorElement
 
-def freeNilpotentMagnus (r d : ℕ) :
+def qE (r d : ℕ) :
     FreeNilpotent r d →* (TruncAlg r d)ˣ :=
   QuotientGroup.lift _ (TruncAlg.magnus r d) (by
     intro g hg
@@ -1991,11 +1991,11 @@ def freeNilpotentMagnus (r d : ℕ) :
     simpa [TruncAlg.sub_apply, sub_eq_zero] using hw)
 
 @[simp] theorem freeNilpotentMagnus_mk (r d : ℕ) (g : FreeGroup (Fin r)) :
-    freeNilpotentMagnus r d (freeNilpotentMk r d g) = TruncAlg.magnus r d g := rfl
+    qE r d (qk r d g) = TruncAlg.magnus r d g := rfl
 
-theorem freeNilpotentMagnus_projection {r a b : ℕ} (h : a ≤ b) (g : FreeNilpotent r b) :
-    freeNilpotentMagnus r a (freeNilpotentProjection r h g) =
-      Units.map (TruncAlg.restrict h).toMonoidHom (freeNilpotentMagnus r b g) := by
+theorem zx {r a b : ℕ} (h : a ≤ b) (g : FreeNilpotent r b) :
+    qE r a (qD r h g) =
+      Units.map (TruncAlg.restrict h).toMonoidHom (qE r b g) := by
   obtain ⟨f, rfl⟩ := QuotientGroup.mk'_surjective _ g
   apply Units.ext
   apply TruncAlg.ext
@@ -2003,81 +2003,81 @@ theorem freeNilpotentMagnus_projection {r a b : ℕ} (h : a ≤ b) (g : FreeNilp
   exact TruncAlg.magnus_restrict h f w
 
 theorem unitTable_pcCommutator (u v : Trunc3ˣ) :
-    unitTable (pcCommutator u v) =
-      unitTableMul (unitTableMul (unitTableMul (unitTableInv (unitTable u))
-        (unitTableInv (unitTable v))) (unitTable u)) (unitTable v) := by
-  simp only [pcCommutator, commutatorElement_def, inv_inv, unitTable_mul, unitTable_inv]
+    zB (qC u v) =
+      zJ (zJ (zJ (unitTableInv (zB u))
+        (unitTableInv (zB v))) (zB u)) (zB v) := by
+  simp only [qC, commutatorElement_def, inv_inv, unitTable_mul, unitTable_inv]
 
-def tableCommutator (u v : UnitTable) : UnitTable :=
-  unitTableMul (unitTableMul (unitTableMul (unitTableInv u) (unitTableInv v)) u) v
+def qy (u v : UnitTable) : UnitTable :=
+  zJ (zJ (zJ (unitTableInv u) (unitTableInv v)) u) v
 
 def pcTable (i : Fin 14) : UnitTable :=
   let x := unitTableGenerator 0
   let y := unitTableGenerator 1
   let z := unitTableGenerator 2
-  let a := tableCommutator y x
-  let b := tableCommutator z x
-  let c := tableCommutator z y
-  ![x, y, z, a, b, c, tableCommutator a x, tableCommutator a y,
-    tableCommutator b x, tableCommutator b y, tableCommutator b z,
-    tableCommutator c x, tableCommutator c y, tableCommutator c z] i
+  let a := qy y x
+  let b := qy z x
+  let c := qy z y
+  ![x, y, z, a, b, c, qy a x, qy a y,
+    qy b x, qy b y, qy b z,
+    qy c x, qy c y, qy c z] i
 
 private theorem magnus_of (i : Fin 3) :
     TruncAlg.magnus 3 3 (FreeGroup.of i) = magnusGen i := FreeGroup.lift_apply_of
 
-theorem unitTable_n3Generator (i : Fin 14) :
-    unitTable (freeNilpotentMagnus 3 3 (freeNilpotentN3Generator 3 i)) = pcTable i := by
+theorem zm (i : Fin 14) :
+    zB (qE 3 3 (qG 3 i)) = pcTable i := by
   fin_cases i <;>
-    simp only [freeNilpotentN3Generator, freeNilpotentMagnus_mk, n3Generators, pcTable,
-      Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue, Fin.reduceFinMk, map_pcCommutator,
-      unitTable_pcCommutator, magnus_of, unitTable_generator, tableCommutator]
+    simp only [qG, freeNilpotentMagnus_mk, n3Generators, pcTable,
+      Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue, Fin.reduceFinMk, zb,
+      unitTable_pcCommutator, magnus_of, unitTable_generator, qy]
 
 def tablePow (a : UnitTable) : ℕ → UnitTable
   | 0 => unitTableOne
-  | n + 1 => unitTableMul (tablePow a n) a
+  | n + 1 => zJ (tablePow a n) a
 
 def tableZPow (a : UnitTable) : ℤ → UnitTable
   | .ofNat n => tablePow a n
   | .negSucc n => unitTableInv (tablePow a (n + 1))
 
 theorem unitTable_pow (u : Trunc3ˣ) (n : ℕ) :
-    unitTable (u ^ n) = tablePow (unitTable u) n := by
+    zB (u ^ n) = tablePow (zB u) n := by
   induction n with
   | zero => rw [pow_zero, unitTable_one, tablePow]
   | succ n ih => rw [pow_succ, unitTable_mul, ih, tablePow]
 
 theorem unitTable_zpow (u : Trunc3ˣ) (n : ℤ) :
-    unitTable (u ^ n) = tableZPow (unitTable u) n := by
+    zB (u ^ n) = tableZPow (zB u) n := by
   cases n with
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast, unitTable_pow]; rfl
   | negSucc n => rw [zpow_negSucc, unitTable_inv, unitTable_pow]; rfl
 
 abbrev PcWord := List (Fin 14 × ℤ)
 
-def evalPcWord (d : ℕ) (w : PcWord) : FreeNilpotent 3 d :=
-  (w.map fun (i, z) => freeNilpotentN3Generator d i ^ z).prod
+def qK (d : ℕ) (w : PcWord) : FreeNilpotent 3 d :=
+  (w.map fun (i, z) => qG d i ^ z).prod
 
-def evalPcTable : PcWord → UnitTable
+def zM : PcWord → UnitTable
   | [] => unitTableOne
-  | (i, z) :: w => unitTableMul (tableZPow (pcTable i) z) (evalPcTable w)
+  | (i, z) :: w => zJ (tableZPow (pcTable i) z) (zM w)
 
 theorem unitTable_evalPcWord (w : PcWord) :
-    unitTable (freeNilpotentMagnus 3 3 (evalPcWord 3 w)) = evalPcTable w := by
+    zB (qE 3 3 (qK 3 w)) = zM w := by
   induction w with
   | nil => exact unitTable_one
   | cons p w ih =>
     obtain ⟨i, z⟩ := p
-    simp only [evalPcWord, List.map_cons, List.prod_cons] at ih ⊢
-    rw [map_mul, unitTable_mul, map_zpow, unitTable_zpow, unitTable_n3Generator, ih]
+    simp only [qK, List.map_cons, List.prod_cons] at ih ⊢
+    rw [map_mul, unitTable_mul, map_zpow, unitTable_zpow, zm, ih]
     rfl
 
 theorem evalPcWord_project {a b : ℕ} (h : a ≤ b) (w : PcWord) :
-    freeNilpotentProjection 3 h (evalPcWord b w) = evalPcWord a w := by
+    qD 3 h (qK b w) = qK a w := by
   induction w with
   | nil => exact map_one _
   | cons p w ih =>
     obtain ⟨i, z⟩ := p
-    simp only [evalPcWord, List.map_cons, List.prod_cons] at ih ⊢
+    simp only [qK, List.map_cons, List.prod_cons] at ih ⊢
     rw [map_mul, map_zpow, freeNilpotentProjection_n3Generator, ih]
 
 end OMA.Mo288986
@@ -2089,70 +2089,70 @@ open OMA.P_mo_90076.Part4
 open scoped commutatorElement
 
 private theorem pcCommutator_inv_swap {G : Type*} [Group G] (x y : G) :
-    (pcCommutator x y)⁻¹ = pcCommutator y x := commutatorElement_inv _ _
+    (qC x y)⁻¹ = qC y x := commutatorElement_inv _ _
 
 private theorem pcCommutator_mem_commutator {G : Type*} [Group G] (x y : G) :
-    pcCommutator x y ∈ commutator G :=
+    qC x y ∈ commutator G :=
   Subgroup.commutator_mem_commutator (show x⁻¹ ∈ (⊤ : Subgroup G) by trivial)
     (show y⁻¹ ∈ (⊤ : Subgroup G) by trivial)
 
 private theorem pcTriple_mem_lowerCentralSeries {G : Type*} [Group G] (x y z : G) :
-    pcCommutator (pcCommutator x y) z ∈ (⊤ : Subgroup G).lowerCentralSeries 2 := by
+    qC (qC x y) z ∈ (⊤ : Subgroup G).lowerCentralSeries 2 := by
   rw [show 2 = 1 + 1 from rfl, Subgroup.lowerCentralSeries_succ, Subgroup.top_lowerCentralSeries_one]
   exact Subgroup.commutator_mem_commutator ((commutator G).inv_mem (pcCommutator_mem_commutator x y))
     (show z⁻¹ ∈ (⊤ : Subgroup G) by trivial)
 
-abbrev kernel32 := (freeNilpotentProjection 3 (Nat.le_succ 2)).ker
-abbrev kernel21 := (freeNilpotentProjection 3 (Nat.le_succ 1)).ker
+abbrev kernel32 := (qD 3 (Nat.le_succ 2)).ker
+abbrev kernel21 := (qD 3 (Nat.le_succ 1)).ker
 
 private def commIndex (i : Fin 3) : Fin 14 := ⟨i.val + 3, by omega⟩
 private def tripleIndex (i : Fin 8) : Fin 14 := ⟨i.val + 6, by omega⟩
 
-private def basic (d : ℕ) (i : Fin 3) : FreeNilpotent 3 d := freeNilpotentMk 3 d (FreeGroup.of i)
+private def basic (d : ℕ) (i : Fin 3) : FreeNilpotent 3 d := qk 3 d (FreeGroup.of i)
 
 private def comm (d : ℕ) (i : Fin 3) : FreeNilpotent 3 d :=
-  ![pcCommutator (basic d 1) (basic d 0), pcCommutator (basic d 2) (basic d 0),
-    pcCommutator (basic d 2) (basic d 1)] i
+  ![qC (basic d 1) (basic d 0), qC (basic d 2) (basic d 0),
+    qC (basic d 2) (basic d 1)] i
 
 private theorem generator_comm (d : ℕ) (i : Fin 3) :
-    freeNilpotentN3Generator d (commIndex i) = comm d i := by
+    qG d (commIndex i) = comm d i := by
   fin_cases i <;>
-    simp [freeNilpotentN3Generator, n3Generators, commIndex, comm, basic, map_pcCommutator]
+    simp [qG, n3Generators, commIndex, comm, basic, zb]
 
 private def triple (d : ℕ) (i : Fin 8) : FreeNilpotent 3 d :=
-  ![pcCommutator (comm d 0) (basic d 0), pcCommutator (comm d 0) (basic d 1),
-    pcCommutator (comm d 1) (basic d 0), pcCommutator (comm d 1) (basic d 1),
-    pcCommutator (comm d 1) (basic d 2), pcCommutator (comm d 2) (basic d 0),
-    pcCommutator (comm d 2) (basic d 1), pcCommutator (comm d 2) (basic d 2)] i
+  ![qC (comm d 0) (basic d 0), qC (comm d 0) (basic d 1),
+    qC (comm d 1) (basic d 0), qC (comm d 1) (basic d 1),
+    qC (comm d 1) (basic d 2), qC (comm d 2) (basic d 0),
+    qC (comm d 2) (basic d 1), qC (comm d 2) (basic d 2)] i
 
 private theorem generator_triple (d : ℕ) (i : Fin 8) :
-    freeNilpotentN3Generator d (tripleIndex i) = triple d i := by
+    qG d (tripleIndex i) = triple d i := by
   fin_cases i <;>
-    simp [freeNilpotentN3Generator, n3Generators, tripleIndex, triple, comm, basic, map_pcCommutator]
+    simp [qG, n3Generators, tripleIndex, triple, comm, basic, zb]
 
-def kernel21Generator (i : Fin 3) : kernel21 :=
-  ⟨freeNilpotentN3Generator 2 (commIndex i), by
+def qX (i : Fin 3) : kernel21 :=
+  ⟨qG 2 (commIndex i), by
     unfold kernel21
-    rw [freeNilpotentProjection_ker, Subgroup.top_lowerCentralSeries_one, generator_comm]
+    rw [qu, Subgroup.top_lowerCentralSeries_one, generator_comm]
     fin_cases i <;> exact pcCommutator_mem_commutator _ _⟩
 
-def kernel32Generator (i : Fin 8) : kernel32 :=
-  ⟨freeNilpotentN3Generator 3 (tripleIndex i), by
+def qW (i : Fin 8) : kernel32 :=
+  ⟨qG 3 (tripleIndex i), by
     unfold kernel32
-    rw [freeNilpotentProjection_ker, generator_triple]
+    rw [qu, generator_triple]
     fin_cases i <;> exact pcTriple_mem_lowerCentralSeries _ _ _⟩
 
-private theorem kernel21Generator_coe (i : Fin 3) : (kernel21Generator i : FreeNilpotent 3 2) = comm 2 i :=
+private theorem kernel21Generator_coe (i : Fin 3) : (qX i : FreeNilpotent 3 2) = comm 2 i :=
   generator_comm _ _
 
-private theorem kernel32Generator_coe (i : Fin 8) : (kernel32Generator i : FreeNilpotent 3 3) = triple 3 i :=
+private theorem kernel32Generator_coe (i : Fin 8) : (qW i : FreeNilpotent 3 3) = triple 3 i :=
   generator_triple _ _
 
 private theorem pcCommutator_basic_mem {d : ℕ} (H : Subgroup (FreeNilpotent 3 d))
     (h : ∀ i, comm d i ∈ H) (i j : Fin 3) :
-    pcCommutator (basic d i) (basic d j) ∈ H := by
-  have inv (i j : Fin 3) (hab : pcCommutator (basic d i) (basic d j) ∈ H) :
-      pcCommutator (basic d j) (basic d i) ∈ H := by
+    qC (basic d i) (basic d j) ∈ H := by
+  have inv (i j : Fin 3) (hab : qC (basic d i) (basic d j) ∈ H) :
+      qC (basic d j) (basic d i) ∈ H := by
     rw [← pcCommutator_inv_swap]
     exact H.inv_mem hab
   fin_cases i <;> fin_cases j
@@ -2163,12 +2163,12 @@ private theorem pcCommutator_basic_mem {d : ℕ} (H : Subgroup (FreeNilpotent 3 
     | exact inv _ _ (h 0)
     | exact inv _ _ (h 1)
     | exact inv _ _ (h 2)
-    | simp [pcCommutator]
+    | simp [qC]
 
 private theorem pcHallWitt {G : Type*} [Group G]
     (hc : ∀ u ∈ commutator G, ∀ v, ⁅u, v⁆ ∈ Subgroup.center G) (x y z : G) :
-    pcCommutator (pcCommutator y x) z =
-      pcCommutator (pcCommutator z x) y * (pcCommutator (pcCommutator z y) x)⁻¹ := by
+    qC (qC y x) z =
+      qC (qC z x) y * (qC (qC z y) x)⁻¹ := by
   have hmul {u : G} (hu : u ∈ commutator G) (a b : G) : ⁅u, a * b⁆ = ⁅u, a⁆ * ⁅u, b⁆ := by
     rw [commutatorElement_mul_right_eq_mul_conj, mul_assoc ⁅u, a⁆,
       Subgroup.mem_center_iff.mp (hc u hu b) a]
@@ -2185,30 +2185,30 @@ private theorem pcHallWitt {G : Type*} [Group G]
   have h := commutatorElement_commutatorElement_conj_mul y⁻¹ x⁻¹ z⁻¹
   rw [hconj (hmem y⁻¹ x⁻¹), hconj (hmem x⁻¹ z⁻¹), hconj (hmem z⁻¹ y⁻¹),
     ← commutatorElement_inv z⁻¹ x⁻¹, hinv (hmem z⁻¹ x⁻¹)] at h
-  simp only [pcCommutator, hinv (hmem y⁻¹ x⁻¹), hinv (hmem z⁻¹ x⁻¹), hinv (hmem z⁻¹ y⁻¹), inv_inv]
+  simp only [qC, hinv (hmem y⁻¹ x⁻¹), hinv (hmem z⁻¹ x⁻¹), hinv (hmem z⁻¹ y⁻¹), inv_inv]
   calc
     ⁅⁅y⁻¹, x⁻¹⁆, z⁻¹⁆⁻¹ = ⁅⁅y⁻¹, x⁻¹⁆, z⁻¹⁆⁻¹ * 1 := by rw [mul_one]
     _ = _ := by rw [← h]; group
 
 private theorem pcCommutator_missing :
-    pcCommutator (freeNilpotentN3Generator 3 3) (freeNilpotentN3Generator 3 2) =
-      freeNilpotentN3Generator 3 9 * (freeNilpotentN3Generator 3 11)⁻¹ := by
-  change pcCommutator (comm 3 0) (basic 3 2) = triple 3 3 * (triple 3 5)⁻¹
+    qC (qG 3 3) (qG 3 2) =
+      qG 3 9 * (qG 3 11)⁻¹ := by
+  change qC (comm 3 0) (basic 3 2) = triple 3 3 * (triple 3 5)⁻¹
   apply pcHallWitt (x := basic 3 0) (y := basic 3 1) (z := basic 3 2)
   intro a ha b
-  apply freeNilpotentProjection_ker_central 3 2
-  rw [freeNilpotentProjection_ker]
+  apply qN 3 2
+  rw [qu]
   change ⁅a, b⁆ ∈ ⁅commutator (FreeNilpotent 3 3), (⊤ : Subgroup (FreeNilpotent 3 3))⁆
   exact Subgroup.commutator_mem_commutator ha (show b ∈ (⊤ : Subgroup _) by trivial)
 
 private theorem triple_basic_mem (H : Subgroup (FreeNilpotent 3 3))
     (h : ∀ i, triple 3 i ∈ H) (i j : Fin 3) :
-    pcCommutator (comm 3 i) (basic 3 j) ∈ H := by
+    qC (comm 3 i) (basic 3 j) ∈ H := by
   have missing :
-      pcCommutator (comm 3 0) (basic 3 2) = triple 3 3 * (triple 3 5)⁻¹ := by
+      qC (comm 3 0) (basic 3 2) = triple 3 3 * (triple 3 5)⁻¹ := by
     rw [← generator_comm, ← generator_triple, ← generator_triple]
     exact pcCommutator_missing
-  have missingMem : pcCommutator (comm 3 0) (basic 3 2) ∈ H :=
+  have missingMem : qC (comm 3 0) (basic 3 2) ∈ H :=
     missing ▸ H.mul_mem (h 3) (H.inv_mem (h 5))
   fin_cases i <;> fin_cases j
   all_goals first
@@ -2224,18 +2224,18 @@ private theorem triple_basic_mem (H : Subgroup (FreeNilpotent 3 3))
 
 private theorem pcTriple_basic_mem (H : Subgroup (FreeNilpotent 3 3)) [H.Normal]
     (h : ∀ i, triple 3 i ∈ H) (i j k : Fin 3) :
-    pcCommutator (pcCommutator (basic 3 i) (basic 3 j)) (basic 3 k) ∈ H := by
+    qC (qC (basic 3 i) (basic 3 j)) (basic 3 k) ∈ H := by
   have inv (i j : Fin 3)
-      (hab : pcCommutator (pcCommutator (basic 3 i) (basic 3 j)) (basic 3 k) ∈ H) :
-      pcCommutator (pcCommutator (basic 3 j) (basic 3 i)) (basic 3 k) ∈ H := by
+      (hab : qC (qC (basic 3 i) (basic 3 j)) (basic 3 k) ∈ H) :
+      qC (qC (basic 3 j) (basic 3 i)) (basic 3 k) ∈ H := by
     let π := QuotientGroup.mk' H
-    have hc : Commute (π (pcCommutator (basic 3 i) (basic 3 j))) (π (basic 3 k)) := by
+    have hc : Commute (π (qC (basic 3 i) (basic 3 j))) (π (basic 3 k)) := by
       apply (pcCommutator_eq_one_iff _ _).mp
-      rw [← map_pcCommutator]
+      rw [← zb]
       exact (QuotientGroup.eq_one_iff _).mpr hab
     apply (QuotientGroup.eq_one_iff _).mp
-    change π (pcCommutator (pcCommutator (basic 3 j) (basic 3 i)) (basic 3 k)) = 1
-    rw [← pcCommutator_inv_swap (basic 3 i) (basic 3 j), map_pcCommutator, map_inv]
+    change π (qC (qC (basic 3 j) (basic 3 i)) (basic 3 k)) = 1
+    rw [← pcCommutator_inv_swap (basic 3 i) (basic 3 j), zb, map_inv]
     exact (pcCommutator_eq_one_iff _ _).mpr hc.inv_left
   fin_cases i <;> fin_cases j
   all_goals first
@@ -2245,7 +2245,7 @@ private theorem pcTriple_basic_mem (H : Subgroup (FreeNilpotent 3 3)) [H.Normal]
     | exact inv _ _ (triple_basic_mem _ h 0 k)
     | exact inv _ _ (triple_basic_mem _ h 1 k)
     | exact inv _ _ (triple_basic_mem _ h 2 k)
-    | simp [pcCommutator]
+    | simp [qC]
 
 private theorem closure_eq_top_of_coe {G : Type*} [Group G] (K : Subgroup G) {I : Type*}
     (g : I → K) (h : K ≤ Subgroup.closure (Set.range fun i => (g i : G))) :
@@ -2264,34 +2264,34 @@ private theorem normal_of_central {G : Type*} [Group G] {H : Subgroup G}
   rw [Subgroup.mem_center_iff.mp (h hx) g, mul_assoc, mul_inv_cancel, mul_one]
   exact hx
 
-theorem kernel21_generators_closure : Subgroup.closure (Set.range kernel21Generator) = ⊤ := by
+theorem kernel21_generators_closure : Subgroup.closure (Set.range qX) = ⊤ := by
   apply closure_eq_top_of_coe
-  let H := Subgroup.closure (Set.range fun i => (kernel21Generator i : FreeNilpotent 3 2))
+  let H := Subgroup.closure (Set.range fun i => (qX i : FreeNilpotent 3 2))
   have hK : H ≤ kernel21 := by
     change Subgroup.closure _ ≤ _
     rw [Subgroup.closure_le]
     rintro _ ⟨i, rfl⟩
-    exact (kernel21Generator i).property
-  let : H.Normal := normal_of_central (hK.trans (freeNilpotentProjection_ker_central 3 1))
-  change (freeNilpotentProjection 3 (Nat.le_succ 1)).ker ≤ H
-  rw [freeNilpotentProjection_ker, Subgroup.top_lowerCentralSeries_one]
+    exact (qX i).property
+  let : H.Normal := normal_of_central (hK.trans (qN 3 1))
+  change (qD 3 (Nat.le_succ 1)).ker ≤ H
+  rw [qu, Subgroup.top_lowerCentralSeries_one]
   apply commutator_le_of_generators _ (freeNilpotent_generators_closure 3 2) H
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
   apply pcCommutator_basic_mem H _ i j
   intro l
   exact Subgroup.subset_closure ⟨l, kernel21Generator_coe l⟩
 
-theorem kernel32_generators_closure : Subgroup.closure (Set.range kernel32Generator) = ⊤ := by
+theorem kernel32_generators_closure : Subgroup.closure (Set.range qW) = ⊤ := by
   apply closure_eq_top_of_coe
-  let H := Subgroup.closure (Set.range fun i => (kernel32Generator i : FreeNilpotent 3 3))
+  let H := Subgroup.closure (Set.range fun i => (qW i : FreeNilpotent 3 3))
   have hK : H ≤ kernel32 := by
     change Subgroup.closure _ ≤ _
     rw [Subgroup.closure_le]
     rintro _ ⟨i, rfl⟩
-    exact (kernel32Generator i).property
-  let : H.Normal := normal_of_central (hK.trans (freeNilpotentProjection_ker_central 3 2))
-  change (freeNilpotentProjection 3 (Nat.le_succ 2)).ker ≤ H
-  rw [freeNilpotentProjection_ker]
+    exact (qW i).property
+  let : H.Normal := normal_of_central (hK.trans (qN 3 2))
+  change (qD 3 (Nat.le_succ 2)).ker ≤ H
+  rw [qu]
   apply lowerCentralSeries_two_le_of_generators _ (freeNilpotent_generators_closure 3 3) H
   rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ _ ⟨k, rfl⟩
   apply pcTriple_basic_mem H _ i j k
@@ -2301,7 +2301,7 @@ end OMA.Mo288986
 
 namespace OMA.Mo288986
 
-private def binaryCoeffTable (data : ℕ) : CoeffTable :=
+private def binaryCoeffTable (data : ℕ) : zP :=
   let width := (data &&& 7) + 1
   (List.range 40).map fun i =>
     let x := ((data >>> 3) >>> (width * i)) &&& ((1 <<< width) - 1)
@@ -2339,27 +2339,27 @@ namespace OMA.Mo288986
 open OMA.S_mo_288986
 open OMA.P_mo_90076.Part4
 
-private theorem kernel_magnus_top (r k : ℕ) (g : (freeNilpotentProjection r (Nat.le_succ k)).ker) :
-    TruncAlg.InIdealPow (k + 1) ((freeNilpotentMagnus r (k + 1) g.val : TruncAlg r (k + 1)) - 1) := by
+private theorem kernel_magnus_top (r k : ℕ) (g : (qD r (Nat.le_succ k)).ker) :
+    TruncAlg.InIdealPow (k + 1) ((qE r (k + 1) g.val : TruncAlg r (k + 1)) - 1) := by
   obtain ⟨f, hf⟩ := QuotientGroup.mk'_surjective _ g.val
   rw [← hf, freeNilpotentMagnus_mk]
   have hg := g.property
-  change freeNilpotentProjection r (Nat.le_succ k) g.val = 1 at hg
+  change qD r (Nat.le_succ k) g.val = 1 at hg
   rw [← hf, freeNilpotentProjection_mk] at hg
   exact magnus_gamma_inIdealPow r (k + 1) (k + 1) (by omega) f
     ((QuotientGroup.eq_one_iff f).mp hg)
 
 private def kernelCoefficient (r k : ℕ) (w : {w : List (Fin r) // w.length ≤ k + 1})
     (hw : w.val.length = k + 1) :
-    (freeNilpotentProjection r (Nat.le_succ k)).ker →* Multiplicative ℤ where
+    (qD r (Nat.le_succ k)).ker →* Multiplicative ℤ where
   toFun g := Multiplicative.ofAdd
-    (((freeNilpotentMagnus r (k + 1) g.val : TruncAlg r (k + 1)) - 1) w)
+    (((qE r (k + 1) g.val : TruncAlg r (k + 1)) - 1) w)
   map_one' := by
-    change Multiplicative.ofAdd (((freeNilpotentMagnus r (k + 1) 1 : TruncAlg r (k + 1)) - 1) w) = _
+    change Multiplicative.ofAdd (((qE r (k + 1) 1 : TruncAlg r (k + 1)) - 1) w) = _
     simp
   map_mul' x y := by
     apply Multiplicative.toAdd.injective
-    change ((freeNilpotentMagnus r (k + 1) (x.val * y.val) : TruncAlg r (k + 1)) - 1) w = _
+    change ((qE r (k + 1) (x.val * y.val) : TruncAlg r (k + 1)) - 1) w = _
     rw [map_mul]
     exact (TruncAlg.mul_sub_one_lead (by omega) (kernel_magnus_top r k x)
       (kernel_magnus_top r k y)).2 _ hw
@@ -2372,7 +2372,7 @@ private def word32 (i : Fin 8) : {w : List (Fin 3) // w.length = 3} :=
     ⟨[0, 2, 2], rfl⟩, ⟨[0, 1, 2], rfl⟩, ⟨[1, 1, 2], rfl⟩, ⟨[1, 2, 2], rfl⟩] i
 
 private def coefficients (k : ℕ) {n : ℕ} (words : Fin n → {w : List (Fin 3) // w.length = k + 1}) :
-    (freeNilpotentProjection 3 (Nat.le_succ k)).ker →* Multiplicative (Fin n → ℤ) where
+    (qD 3 (Nat.le_succ k)).ker →* Multiplicative (Fin n → ℤ) where
   toFun g := Multiplicative.ofAdd fun i =>
     (kernelCoefficient 3 k ⟨(words i).val, (words i).property.le⟩ (words i).property g).toAdd
   map_one' := by
@@ -2386,9 +2386,9 @@ private def coefficients (k : ℕ) {n : ℕ} (words : Fin n → {w : List (Fin 3
 
 private theorem coefficients_apply (k : ℕ) {n : ℕ}
     (words : Fin n → {w : List (Fin 3) // w.length = k + 1})
-    (g : (freeNilpotentProjection 3 (Nat.le_succ k)).ker) (i : Fin n) :
+    (g : (qD 3 (Nat.le_succ k)).ker) (i : Fin n) :
     (coefficients k words g).toAdd i =
-      (freeNilpotentMagnus 3 (k + 1) g.val : TruncAlg 3 (k + 1))
+      (qE 3 (k + 1) g.val : TruncAlg 3 (k + 1))
         ⟨(words i).val, (words i).property.le⟩ := by
   have hn : (words i).val ≠ [] := by
     intro h
@@ -2412,43 +2412,43 @@ private def coordinate32 : kernel32 →* Multiplicative (Fin 8 → ℤ) :=
   adjusted32.toMultiplicative.comp (coefficients 2 word32)
 
 private theorem coefficient_table32 (i j : Fin 8) :
-    (coefficients 2 word32 (kernel32Generator j)).toAdd i =
+    (coefficients 2 word32 (qW j)).toAdd i =
       tableAt (pcTableLiteral (⟨j.val + 6, by omega⟩ : Fin 14)).val
         (tableIndex ⟨(word32 i).val, (word32 i).property.le⟩) := by
   rw [coefficients_apply, ← tableAt_truncCoeffs]
-  have h := congrArg UnitTable.val (unitTable_n3Generator (⟨j.val + 6, by omega⟩ : Fin 14))
+  have h := congrArg UnitTable.val (zm (⟨j.val + 6, by omega⟩ : Fin 14))
   rw [pcTable_eq_literal] at h
   exact congrArg (fun t => tableAt t _) h
 
 private theorem coefficient_table21 (i j : Fin 3) :
-    (coefficients 1 word21 (kernel21Generator j)).toAdd i =
+    (coefficients 1 word21 (qX j)).toAdd i =
       tableAt (pcTableLiteral (⟨j.val + 3, by omega⟩ : Fin 14)).val
         (tableIndex ⟨(word21 i).val, by rw [(word21 i).property]; decide⟩) := by
   rw [coefficients_apply]
-  have hk : (kernel21Generator j).val =
-      freeNilpotentProjection 3 (show 2 ≤ 3 by decide)
-        (freeNilpotentN3Generator 3 ⟨j.val + 3, by omega⟩) := rfl
-  rw [hk, freeNilpotentMagnus_projection]
-  change ((freeNilpotentMagnus 3 3 (freeNilpotentN3Generator 3 ⟨j.val + 3, by omega⟩)) : Trunc3) _ = _
+  have hk : (qX j).val =
+      qD 3 (show 2 ≤ 3 by decide)
+        (qG 3 ⟨j.val + 3, by omega⟩) := rfl
+  rw [hk, zx]
+  change ((qE 3 3 (qG 3 ⟨j.val + 3, by omega⟩)) : Trunc3) _ = _
   rw [← tableAt_truncCoeffs]
-  have h := congrArg UnitTable.val (unitTable_n3Generator (⟨j.val + 3, by omega⟩ : Fin 14))
+  have h := congrArg UnitTable.val (zm (⟨j.val + 3, by omega⟩ : Fin 14))
   rw [pcTable_eq_literal] at h
   exact congrArg (fun t => tableAt t _) h
 
 private theorem coordinate21_generator (j : Fin 3) :
-    coordinate21 (kernel21Generator j) = Multiplicative.ofAdd (Pi.single j (1 : ℤ)) := by
+    coordinate21 (qX j) = Multiplicative.ofAdd (Pi.single j (1 : ℤ)) := by
   apply Multiplicative.toAdd.injective
   funext i
-  change -(coefficients 1 word21 (kernel21Generator j)).toAdd i = _
+  change -(coefficients 1 word21 (qX j)).toAdd i = _
   rw [coefficient_table21]
   fin_cases i <;> fin_cases j <;> decide +kernel
 
 private theorem coordinate32_generator (j : Fin 8) :
-    coordinate32 (kernel32Generator j) = Multiplicative.ofAdd (Pi.single j (1 : ℤ)) := by
+    coordinate32 (qW j) = Multiplicative.ofAdd (Pi.single j (1 : ℤ)) := by
   apply Multiplicative.toAdd.injective
   funext i
-  change adjusted32 ((coefficients 2 word32 (kernel32Generator j)).toAdd) i = _
-  have heq : (coefficients 2 word32 (kernel32Generator j)).toAdd =
+  change adjusted32 ((coefficients 2 word32 (qW j)).toAdd) i = _
+  have heq : (coefficients 2 word32 (qW j)).toAdd =
       fun k => tableAt (pcTableLiteral (⟨j.val + 6, by omega⟩ : Fin 14)).val
         (tableIndex ⟨(word32 k).val, (word32 k).property.le⟩) :=
     funext fun k => coefficient_table32 k j
@@ -2514,15 +2514,15 @@ private abbrev centralCommGroup {G : Type*} [Group G] (K : Subgroup G) (h : K �
 
 private theorem kernel21Lattice_exists :
     ∃ e : Multiplicative (Fin 3 → ℤ) ≃* kernel21,
-      ∀ i, e (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = kernel21Generator i := by
-  let : CommGroup kernel21 := centralCommGroup _ (freeNilpotentProjection_ker_central 3 1)
-  exact (basisEquiv_exists kernel21Generator kernel21_generators_closure coordinate21 coordinate21_generator).2
+      ∀ i, e (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = qX i := by
+  let : CommGroup kernel21 := centralCommGroup _ (qN 3 1)
+  exact (basisEquiv_exists qX kernel21_generators_closure coordinate21 coordinate21_generator).2
 
 private theorem kernel32Lattice_exists :
     ∃ e : Multiplicative (Fin 8 → ℤ) ≃* kernel32,
-      ∀ i, e (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = kernel32Generator i := by
-  let : CommGroup kernel32 := centralCommGroup _ (freeNilpotentProjection_ker_central 3 2)
-  exact (basisEquiv_exists kernel32Generator kernel32_generators_closure coordinate32 coordinate32_generator).2
+      ∀ i, e (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = qW i := by
+  let : CommGroup kernel32 := centralCommGroup _ (qN 3 2)
+  exact (basisEquiv_exists qW kernel32_generators_closure coordinate32 coordinate32_generator).2
 
 noncomputable def kernel21Lattice : Multiplicative (Fin 3 → ℤ) ≃* kernel21 :=
   Classical.choose kernel21Lattice_exists
@@ -2531,42 +2531,42 @@ noncomputable def kernel32Lattice : Multiplicative (Fin 8 → ℤ) ≃* kernel32
   Classical.choose kernel32Lattice_exists
 
 @[simp] theorem kernel21Lattice_generator (i : Fin 3) :
-    kernel21Lattice (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = kernel21Generator i :=
+    kernel21Lattice (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = qX i :=
   Classical.choose_spec kernel21Lattice_exists i
 
 @[simp] theorem kernel32Lattice_generator (i : Fin 8) :
-    kernel32Lattice (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = kernel32Generator i :=
+    kernel32Lattice (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) = qW i :=
   Classical.choose_spec kernel32Lattice_exists i
 private theorem magnus_aug_quotient (d : ℕ) (g : FreeNilpotent 3 d) :
-    TruncAlg.InIdealPow 1 (((freeNilpotentMagnus 3 d g : (TruncAlg 3 d)ˣ) : TruncAlg 3 d) - 1) := by
+    TruncAlg.InIdealPow 1 (((qE 3 d g : (TruncAlg 3 d)ˣ) : TruncAlg 3 d) - 1) := by
   obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective _ g
   exact TruncAlg.magnus_aug 3 d g
 
 private def degreeOneMagnus : FreeNilpotent 3 1 →* Multiplicative (Fin 3 → ℤ) where
   toFun g := Multiplicative.ofAdd fun i =>
-    ((freeNilpotentMagnus 3 1 g : TruncAlg 3 1) - 1) ⟨[i], by simp⟩
+    ((qE 3 1 g : TruncAlg 3 1) - 1) ⟨[i], by simp⟩
   map_one' := by
     apply Multiplicative.toAdd.injective
     funext i
-    change ((freeNilpotentMagnus 3 1 1 : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ = 0
+    change ((qE 3 1 1 : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ = 0
     simp
   map_mul' g h := by
     apply Multiplicative.toAdd.injective
     funext i
-    change ((freeNilpotentMagnus 3 1 (g * h) : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ = _
+    change ((qE 3 1 (g * h) : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ = _
     rw [map_mul]
     exact (TruncAlg.mul_sub_one_lead le_rfl (magnus_aug_quotient 1 g)
       (magnus_aug_quotient 1 h)).2 ⟨[i], by simp⟩ (by simp)
 
 private theorem degreeOneMagnus_eq (g : FreeNilpotent 3 1) : degreeOneMagnus g = freeNilpotentOneEquiv 3 g := by
-  have h : degreeOneMagnus.comp (freeNilpotentMk 3 1) =
-      (freeNilpotentOneEquiv 3).toMonoidHom.comp (freeNilpotentMk 3 1) := by
+  have h : degreeOneMagnus.comp (qk 3 1) =
+      (freeNilpotentOneEquiv 3).toMonoidHom.comp (qk 3 1) := by
     apply FreeGroup.ext_hom
     intro i
     simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, freeNilpotentOneEquiv_generator]
     apply Multiplicative.toAdd.injective
     funext j
-    change ((freeNilpotentMagnus 3 1 (freeNilpotentMk 3 1 (FreeGroup.of i)) : TruncAlg 3 1) - 1)
+    change ((qE 3 1 (qk 3 1 (FreeGroup.of i)) : TruncAlg 3 1) - 1)
         ⟨[j], by simp⟩ = Pi.single (M := fun _ : Fin 3 => ℤ) i 1 j
     rw [freeNilpotentMagnus_mk, TruncAlg.magnus, FreeGroup.lift_apply_of]
     change ((1 + TruncAlg.gen i : TruncAlg 3 1) - 1) ⟨[j], by simp⟩ = _
@@ -2579,35 +2579,35 @@ private theorem degreeOneMagnus_eq (g : FreeNilpotent 3 1) : degreeOneMagnus g =
   obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective _ g
   exact DFunLike.congr_fun h g
 
-private theorem magnusInjective31 : Function.Injective (freeNilpotentMagnus 3 1) := by
+private theorem magnusInjective31 : Function.Injective (qE 3 1) := by
   intro x y h
   apply (freeNilpotentOneEquiv 3).injective
   rw [← degreeOneMagnus_eq, ← degreeOneMagnus_eq]
   apply Multiplicative.toAdd.injective
   funext i
-  change ((freeNilpotentMagnus 3 1 x : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ =
-    ((freeNilpotentMagnus 3 1 y : TruncAlg 3 1) - 1) ⟨[i], by simp⟩
+  change ((qE 3 1 x : TruncAlg 3 1) - 1) ⟨[i], by simp⟩ =
+    ((qE 3 1 y : TruncAlg 3 1) - 1) ⟨[i], by simp⟩
   rw [h]
 
 private theorem magnus_injective_step (k : ℕ)
-    (c : (freeNilpotentProjection 3 (Nat.le_succ k)).ker →* Multiplicative (Fin m → ℤ))
+    (c : (qD 3 (Nat.le_succ k)).ker →* Multiplicative (Fin m → ℤ))
     (hc : Function.Injective c)
-    (hcoord : ∀ g, freeNilpotentMagnus 3 (k + 1) g.val = 1 → c g = 1)
-    (hprev : Function.Injective (freeNilpotentMagnus 3 k)) :
-    Function.Injective (freeNilpotentMagnus 3 (k + 1)) := by
+    (hcoord : ∀ g, qE 3 (k + 1) g.val = 1 → c g = 1)
+    (hprev : Function.Injective (qE 3 k)) :
+    Function.Injective (qE 3 (k + 1)) := by
   apply (MonoidHom.ker_eq_bot_iff _).mp
   refine le_antisymm ?_ bot_le
   intro g hg
-  change freeNilpotentMagnus 3 (k + 1) g = 1 at hg
-  have hp : freeNilpotentProjection 3 (Nat.le_succ k) g = 1 := by
+  change qE 3 (k + 1) g = 1 at hg
+  have hp : qD 3 (Nat.le_succ k) g = 1 := by
     apply hprev
-    rw [freeNilpotentMagnus_projection, hg, map_one, map_one]
+    rw [zx, hg, map_one, map_one]
   have h := hc ((hcoord ⟨g,hp⟩ hg).trans (map_one c).symm)
   exact (Subgroup.mem_bot).mpr (congrArg Subtype.val h)
 
 private theorem coefficients_eq_one {k m : ℕ} (w : Fin m → {w : List (Fin 3) // w.length = k + 1})
-    (g : (freeNilpotentProjection 3 (Nat.le_succ k)).ker)
-    (hg : freeNilpotentMagnus 3 (k + 1) g.val = 1) : coefficients k w g = 1 := by
+    (g : (qD 3 (Nat.le_succ k)).ker)
+    (hg : qE 3 (k + 1) g.val = 1) : coefficients k w g = 1 := by
   apply Multiplicative.toAdd.injective
   funext i
   rw [coefficients_apply, hg]
@@ -2618,23 +2618,23 @@ private theorem coefficients_eq_one {k m : ℕ} (w : Fin m → {w : List (Fin 3)
   rw [h] at hw
   simp at hw
 
-private theorem magnusInjective32 : Function.Injective (freeNilpotentMagnus 3 2) := by
-  let : CommGroup kernel21 := centralCommGroup _ (freeNilpotentProjection_ker_central 3 1)
-  have hc := (basisEquiv_exists kernel21Generator kernel21_generators_closure coordinate21 coordinate21_generator).1
+private theorem magnusInjective32 : Function.Injective (qE 3 2) := by
+  let : CommGroup kernel21 := centralCommGroup _ (qN 3 1)
+  have hc := (basisEquiv_exists qX kernel21_generators_closure coordinate21 coordinate21_generator).1
   refine magnus_injective_step 1 coordinate21 hc (fun g hg => ?_) magnusInjective31
   unfold coordinate21
   rw [MonoidHom.comp_apply, coefficients_eq_one _ g hg, map_one]
 
-private theorem magnusInjective33 : Function.Injective (freeNilpotentMagnus 3 3) := by
-  let : CommGroup kernel32 := centralCommGroup _ (freeNilpotentProjection_ker_central 3 2)
-  have hc := (basisEquiv_exists kernel32Generator kernel32_generators_closure coordinate32 coordinate32_generator).1
+private theorem magnusInjective33 : Function.Injective (qE 3 3) := by
+  let : CommGroup kernel32 := centralCommGroup _ (qN 3 2)
+  have hc := (basisEquiv_exists qW kernel32_generators_closure coordinate32 coordinate32_generator).1
   refine magnus_injective_step 2 coordinate32 hc (fun g hg => ?_) magnusInjective32
   unfold coordinate32
   rw [MonoidHom.comp_apply, coefficients_eq_one _ g hg, map_one]
 
 theorem eq_of_unitTable_eq {u v : FreeNilpotent 3 3}
-    (h : (unitTable (freeNilpotentMagnus 3 3 u)).val =
-      (unitTable (freeNilpotentMagnus 3 3 v)).val) : u = v :=
+    (h : (zB (qE 3 3 u)).val =
+      (zB (qE 3 3 v)).val) : u = v :=
   magnusInjective33 (Units.ext (truncCoeffs_injective h))
 
 end OMA.Mo288986
@@ -2675,38 +2675,38 @@ theorem rowInclude_apply (p : I → ℕ) (j : ℕ) (x : RowBlock p j →₀ A) (
   ext i
   rw [rowRestrict_apply, rowInclude_apply, dif_pos i.property]
 
-def rowFiltration (p : I → ℕ) (j : ℕ) : Submodule R (I →₀ A) :=
+def qI (p : I → ℕ) (j : ℕ) : Submodule R (I →₀ A) :=
   Finsupp.supported A R {i | p i < j}
 
 theorem mem_rowFiltration_iff (p : I → ℕ) (j : ℕ) (x : I →₀ A) :
-    x ∈ rowFiltration (R := R) p j ↔ ∀ i, j ≤ p i → x i = 0 := by
-  rw [rowFiltration, Finsupp.mem_supported']
+    x ∈ qI (R := R) p j ↔ ∀ i, j ≤ p i → x i = 0 := by
+  rw [qI, Finsupp.mem_supported']
   simp
 
-theorem rowFiltration_zero (p : I → ℕ) : rowFiltration (A := A) (R := R) p 0 = ⊥ := by
-  rw [rowFiltration, show {i | p i < 0} = ∅ by simp, Finsupp.supported_empty]
+theorem rowFiltration_zero (p : I → ℕ) : qI (A := A) (R := R) p 0 = ⊥ := by
+  rw [qI, show {i | p i < 0} = ∅ by simp, Finsupp.supported_empty]
 
 theorem rowFiltration_eq_top (p : I → ℕ) (j : ℕ) (h : ∀ i, p i < j) :
-    rowFiltration (A := A) (R := R) p j = ⊤ := by
-  rw [rowFiltration, show {i | p i < j} = Set.univ by simpa [Set.eq_univ_iff_forall], Finsupp.supported_univ]
+    qI (A := A) (R := R) p j = ⊤ := by
+  rw [qI, show {i | p i < j} = Set.univ by simpa [Set.eq_univ_iff_forall], Finsupp.supported_univ]
 
 theorem rowInclude_mem_filtration (p : I → ℕ) (j : ℕ) (x : RowBlock p j →₀ A) :
-    rowInclude (R := R) p j x ∈ rowFiltration (R := R) p (j + 1) := by
+    rowInclude (R := R) p j x ∈ qI (R := R) p (j + 1) := by
   rw [mem_rowFiltration_iff]
   intro i hi
   rw [rowInclude_apply, dif_neg (by omega)]
 
 theorem sub_rowInclude_rowRestrict_mem (p : I → ℕ) (j : ℕ) {x : I →₀ A}
-    (hx : x ∈ rowFiltration (R := R) p (j + 1)) :
-    x - rowInclude (R := R) p j (rowRestrict (R := R) p j x) ∈ rowFiltration (R := R) p j := by
+    (hx : x ∈ qI (R := R) p (j + 1)) :
+    x - rowInclude (R := R) p j (rowRestrict (R := R) p j x) ∈ qI (R := R) p j := by
   rw [mem_rowFiltration_iff] at hx ⊢
   intro i hi
   by_cases hij : p i = j
   · simp [rowInclude_apply, hij]
   · simp [rowInclude_apply, hij, hx i (by omega)]
 
-theorem rowRestrict_eq_zero_of_mem (p : I → ℕ) (j : ℕ) {x : I →₀ A}
-    (hx : x ∈ rowFiltration (R := R) p j) : rowRestrict (R := R) p j x = 0 := by
+theorem zf (p : I → ℕ) (j : ℕ) {x : I →₀ A}
+    (hx : x ∈ qI (R := R) p j) : rowRestrict (R := R) p j x = 0 := by
   rw [mem_rowFiltration_iff] at hx
   ext i
   exact hx _ i.property.ge
@@ -2715,9 +2715,9 @@ variable {J : Type*}
 
 theorem map_rowFiltration_of_columns (p : I → ℕ) (q : J → ℕ)
     (d : (I →₀ A) →ₗ[R] J →₀ A)
-    (h : ∀ i a, d (Finsupp.single i a) ∈ rowFiltration (R := R) q (p i + 1))
-    (j : ℕ) {x : I →₀ A} (hx : x ∈ rowFiltration (R := R) p j) :
-    d x ∈ rowFiltration (R := R) q j := by
+    (h : ∀ i a, d (Finsupp.single i a) ∈ qI (R := R) q (p i + 1))
+    (j : ℕ) {x : I →₀ A} (hx : x ∈ qI (R := R) p j) :
+    d x ∈ qI (R := R) q j := by
   have hm := (Finsupp.mem_supported R x).mp hx
   rw [← Finsupp.sum_single x, Finsupp.sum, map_sum]
   apply Submodule.sum_mem
@@ -2731,10 +2731,10 @@ noncomputable def rowBlockMap (p : I → ℕ) (q : J → ℕ)
 
 theorem rowRestrict_eq_block (p : I → ℕ) (q : J → ℕ)
     (d : (I →₀ A) →ₗ[R] J →₀ A)
-    (h : ∀ j, ∀ x ∈ rowFiltration (R := R) p j, d x ∈ rowFiltration (R := R) q j)
-    (j : ℕ) {x : I →₀ A} (hx : x ∈ rowFiltration (R := R) p (j + 1)) :
+    (h : ∀ j, ∀ x ∈ qI (R := R) p j, d x ∈ qI (R := R) q j)
+    (j : ℕ) {x : I →₀ A} (hx : x ∈ qI (R := R) p (j + 1)) :
     rowRestrict (R := R) q j (d x) = rowBlockMap p q d j (rowRestrict (R := R) p j x) := by
-  have hz := rowRestrict_eq_zero_of_mem (R := R) q j
+  have hz := zf (R := R) q j
     (h j _ (sub_rowInclude_rowRestrict_mem p j hx))
   simp only [map_sub, sub_eq_zero] at hz
   exact hz
@@ -2753,15 +2753,15 @@ theorem exact_of_row_blocks
     (qd : QL →ₗ[ℤ] QM) (qe : QM →ₗ[ℤ] QN) (hq : Function.Exact qd qe)
     (πL : (I →₀ A) →ₗ[ℤ] QL) (πM : (J →₀ A) →ₗ[ℤ] QM) (πN : (K →₀ A) →ₗ[ℤ] QN)
     (hsurj : Function.Surjective πL) (hd : πM.comp d = qd.comp πL) (he' : πN.comp e = qe.comp πM)
-    (hL : ∀ x ∈ rowFiltration (R := ℤ) pL (m + 1), πL x = 0)
+    (hL : ∀ x ∈ qI (R := ℤ) pL (m + 1), πL x = 0)
     (hP : ∀ x, πM (rowInclude (R := ℤ) pM m (rowRestrict (R := ℤ) pM m x)) = πM x)
-    (hdf : ∀ j, ∀ x ∈ rowFiltration (R := ℤ) pL j, d x ∈ rowFiltration (R := ℤ) pM j)
-    (hef : ∀ j, ∀ x ∈ rowFiltration (R := ℤ) pM j, e x ∈ rowFiltration (R := ℤ) pN j)
+    (hdf : ∀ j, ∀ x ∈ qI (R := ℤ) pL j, d x ∈ qI (R := ℤ) pM j)
+    (hef : ∀ j, ∀ x ∈ qI (R := ℤ) pM j, e x ∈ qI (R := ℤ) pN j)
     (hblocks : ∀ j < m, Function.Exact (rowBlockMap pL pM d j) (rowBlockMap pM pN e j))
     (htop : Function.Exact (rowBlockMap pL pM d m) (πM.comp (rowInclude pM m))) :
     Function.Exact d e := by
   refine exact_of_quotient_and_filtered_kernel d e he qd qe hq πL πM πN hsurj hd he'
-    (rowFiltration (R := ℤ) pM) (m + 1) (rowFiltration_zero pM) ?_ ?_
+    (qI (R := ℤ) pM) (m + 1) (rowFiltration_zero pM) ?_ ?_
   · rw [rowFiltration_eq_top _ _ (fun i => Nat.lt_succ_of_le (hM i))]
     exact le_top
   · intro j hj x hx hex hπx
@@ -2774,10 +2774,10 @@ theorem exact_of_row_blocks
         exact (hP x).trans hπx
     obtain ⟨a, ha⟩ := hp
     let y := rowInclude (R := ℤ) pL j a
-    have hy : y ∈ rowFiltration (R := ℤ) pL (j + 1) := rowInclude_mem_filtration _ _ _
+    have hy : y ∈ qI (R := ℤ) pL (j + 1) := rowInclude_mem_filtration _ _ _
     have hyq := hL y (Finsupp.supported_mono (fun _ h => Nat.lt_of_lt_of_le h (Nat.succ_le_succ hjm)) hy)
     refine ⟨y, hyq, ?_⟩
-    have hxy := (rowFiltration (R := ℤ) pM (j + 1)).sub_mem hx (hdf _ _ hy)
+    have hxy := (qI (R := ℤ) pM (j + 1)).sub_mem hx (hdf _ _ hy)
     have hz : rowRestrict (R := ℤ) pM j (x - d y) = 0 := by
       rw [map_sub, rowRestrict_eq_block pL pM d hdf j hy, show rowRestrict (R := ℤ) pL j y = a
         from rowRestrict_rowInclude _ _ _, ha, sub_self]
@@ -2792,14 +2792,14 @@ open OMA.S_mo_288986
 open Finsupp
 open CategoryTheory
 
-abbrev SparseTerm := ℕ × ℕ × ℤ
+abbrev qF := ℕ × ℕ × ℤ
 
 private noncomputable def decodeTerm {G I : Type*} [Group G]
-    (row : ℕ → I) (word : ℕ → G) (t : SparseTerm) : I →₀ MonoidAlgebra ℤ G :=
+    (row : ℕ → I) (word : ℕ → G) (t : qF) : I →₀ MonoidAlgebra ℤ G :=
   Finsupp.single (row t.1) (MonoidAlgebra.single (word t.2.1) t.2.2)
 
 noncomputable def decodeColumn {G I : Type*} [Group G]
-    (row : ℕ → I) (word : ℕ → G) (terms : List SparseTerm) : I →₀ MonoidAlgebra ℤ G :=
+    (row : ℕ → I) (word : ℕ → G) (terms : List qF) : I →₀ MonoidAlgebra ℤ G :=
   (terms.map (decodeTerm row word)).sum
 
 private theorem map_listSum_map {R A B I : Type*} [Semiring R]
@@ -2810,13 +2810,13 @@ private theorem map_listSum_map {R A B I : Type*} [Semiring R]
   rfl
 
 theorem augmentRows_decodeColumn {G I : Type} [Group G] [DecidableEq I]
-    (row : ℕ → I) (word : ℕ → G) (terms : List SparseTerm) :
+    (row : ℕ → I) (word : ℕ → G) (terms : List qF) :
     augmentRows (decodeColumn row word terms) =
       (terms.map fun t => Finsupp.single (row t.1) t.2.2).sum := by
   unfold decodeColumn
   rw [map_listSum_map]
   congr 1
-  apply congrArg (fun f : SparseTerm → I →₀ ℤ => terms.map f)
+  apply congrArg (fun f : qF → I →₀ ℤ => terms.map f)
   funext t
   change (Finsupp.mapRange.linearMap sumGroupRing)
       (Finsupp.single (row t.1) (MonoidAlgebra.single (word t.2.1) t.2.2)) = _
@@ -2824,14 +2824,14 @@ theorem augmentRows_decodeColumn {G I : Type} [Group G] [DecidableEq I]
     (congrArg (Finsupp.single (row t.1)) (sumGroupRing_single (word t.2.1) t.2.2))
 
 theorem freeLift_decodeColumn {G I J : Type} [Group G]
-    (v : I → J →₀ MonoidAlgebra ℤ G) (row : ℕ → I) (word : ℕ → G) (terms : List SparseTerm) :
+    (v : I → J →₀ MonoidAlgebra ℤ G) (row : ℕ → I) (word : ℕ → G) (terms : List qF) :
     (Rep.freeLift ℤ G (Rep.free ℤ G J) v).hom (decodeColumn row word terms) =
       (terms.map fun t => t.2.2 • ((Representation.free ℤ G J) (word t.2.1) (v (row t.1)))).sum := by
   unfold decodeColumn
   change ((Rep.freeLift ℤ G (Rep.free ℤ G J) v).hom.toLinearMap) (_ : I →₀ MonoidAlgebra ℤ G) = _
   rw [map_listSum_map]
   congr 1
-  apply congrArg (fun f : SparseTerm → J →₀ MonoidAlgebra ℤ G => terms.map f)
+  apply congrArg (fun f : qF → J →₀ MonoidAlgebra ℤ G => terms.map f)
   funext t
   exact Representation.freeLift_single_single (σ := Representation.free ℤ G J)
     (row t.1) (word t.2.1) t.2.2 v
@@ -2842,8 +2842,8 @@ theorem free_action_single {G I : Type} [Group G] (g h : G) (i : I) (a : ℤ) :
   exact Representation.free_single_single _ _ _ _
 
 theorem freeLift_decodeColumn_comp {G I J : Type} [Group G]
-    (lower : I → List SparseTerm) (row₁ : ℕ → I) (row₂ : ℕ → J)
-    (word : ℕ → G) (upper : List SparseTerm) :
+    (lower : I → List qF) (row₁ : ℕ → I) (row₂ : ℕ → J)
+    (word : ℕ → G) (upper : List qF) :
     (Rep.freeLift ℤ G (Rep.free ℤ G J) (fun i => decodeColumn row₂ word (lower i))).hom
         (decodeColumn row₁ word upper) =
       ((upper.flatMap fun t => (lower (row₁ t.1)).map fun s =>
@@ -2858,7 +2858,7 @@ theorem freeLift_decodeColumn_comp {G I J : Type} [Group G]
     rw [map_listSum_map, List.smul_sum]
     rw [List.map_map]
     congr 1
-    apply congrArg (fun f : SparseTerm → J →₀ MonoidAlgebra ℤ G =>
+    apply congrArg (fun f : qF → J →₀ MonoidAlgebra ℤ G =>
       (lower (row₁ head.1)).map f)
     funext t
     simp only [Function.comp_apply, decodeTerm, free_action_single, Finsupp.smul_single,
@@ -2918,36 +2918,36 @@ private theorem smallPcPower_eq (i : Fin 14) (z : ℤ) :
   unfold smallPcPower
   split
   · rename_i h
-    rw [h, ← pcTable_eq_literal, ← unitTable_n3Generator, ← unitTable_zpow, zpow_one]
+    rw [h, ← pcTable_eq_literal, ← zm, ← unitTable_zpow, zpow_one]
   · split
     · rename_i h
-      rw [h, ← pcTable_eq_literal, ← unitTable_n3Generator, ← unitTable_zpow,
+      rw [h, ← pcTable_eq_literal, ← zm, ← unitTable_zpow,
         zpow_neg_one, unitTable_inv]
     · rfl
 
-def evalPcTableFast : PcWord → UnitTable
+def zA : PcWord → UnitTable
   | [] => unitTableOne
-  | (i, z) :: w => unitTableMul (smallPcPower i z) (evalPcTableFast w)
+  | (i, z) :: w => zJ (smallPcPower i z) (zA w)
 
-theorem evalPcTable_eq_fast (w : PcWord) : evalPcTable w = evalPcTableFast w := by
+theorem evalPcTable_eq_fast (w : PcWord) : zM w = zA w := by
   induction w with
   | nil => rfl
   | cons t w ih =>
     obtain ⟨i, z⟩ := t
-    rw [evalPcTable, evalPcTableFast, smallPcPower_eq, pcTable_eq_literal, ih]
+    rw [zM, zA, smallPcPower_eq, pcTable_eq_literal, ih]
 
-theorem evalPcWord_product_eq_of_table {u v u' v' : PcWord} {a b a' b' : CoeffTable}
-    (ha : (evalPcTable u).val = a) (hb : (evalPcTable v).val = b)
-    (ha' : (evalPcTable u').val = a') (hb' : (evalPcTable v').val = b')
-    (h : tableMul a b = tableMul a' b') :
-    evalPcWord 3 u * evalPcWord 3 v = evalPcWord 3 u' * evalPcWord 3 v' := by
+theorem evalPcWord_product_eq_of_table {u v u' v' : PcWord} {a b a' b' : zP}
+    (ha : (zM u).val = a) (hb : (zM v).val = b)
+    (ha' : (zM u').val = a') (hb' : (zM v').val = b')
+    (h : zT a b = zT a' b') :
+    qK 3 u * qK 3 v = qK 3 u' * qK 3 v' := by
   apply eq_of_unitTable_eq
-  simp only [map_mul, unitTable_mul, unitTable_evalPcWord, unitTableMul, ha, hb, ha', hb', h]
+  simp only [map_mul, unitTable_mul, unitTable_evalPcWord, zJ, ha, hb, ha', hb', h]
 
 abbrev ProductTerm := (ℕ × ℕ × ℕ) × ℤ
 
-def expandSparseColumn {I : Type*} (lower : I → List SparseTerm) (row₁ : ℕ → I)
-    (upper : List SparseTerm) : List ProductTerm :=
+def zL {I : Type*} (lower : I → List qF) (row₁ : ℕ → I)
+    (upper : List qF) : List ProductTerm :=
   upper.flatMap fun t => (lower (row₁ t.1)).map fun s =>
     ((s.1, t.2.1, s.2.1), t.2.2 * s.2.2)
 
@@ -2955,95 +2955,95 @@ private noncomputable def productTermValue {G J : Type*} [Group G] (row : ℕ �
     (word : ℕ → G) (p : ℕ × ℕ × ℕ) : J →₀ MonoidAlgebra ℤ G :=
   Finsupp.single (row p.1) (MonoidAlgebra.single (word p.2.1 * word p.2.2) 1)
 
-theorem freeLift_eq_product_sum {G I J : Type} [Group G] (lower : I → List SparseTerm)
-    (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G) (upper : List SparseTerm) :
+theorem freeLift_eq_product_sum {G I J : Type} [Group G] (lower : I → List qF)
+    (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G) (upper : List qF) :
     (Rep.freeLift ℤ G (Rep.free ℤ G J) (fun i => decodeColumn row₂ word (lower i))).hom
         (decodeColumn row₁ word upper) =
-      ((expandSparseColumn lower row₁ upper).map fun t => t.2 • productTermValue row₂ word t.1).sum := by
+      ((zL lower row₁ upper).map fun t => t.2 • productTermValue row₂ word t.1).sum := by
   rw [freeLift_decodeColumn_comp]
-  unfold expandSparseColumn
+  unfold zL
   rw [List.map_flatMap]
   congr 1
-  apply congrArg (fun f : SparseTerm → List (J →₀ MonoidAlgebra ℤ G) => upper.flatMap f)
+  apply congrArg (fun f : qF → List (J →₀ MonoidAlgebra ℤ G) => upper.flatMap f)
   funext t
   rw [List.map_map]
-  apply congrArg (fun f : SparseTerm → J →₀ MonoidAlgebra ℤ G => (lower (row₁ t.1)).map f)
+  apply congrArg (fun f : qF → J →₀ MonoidAlgebra ℤ G => (lower (row₁ t.1)).map f)
   funext s
   simp [productTermValue, Finsupp.smul_single, MonoidAlgebra.smul_single]
 end OMA.Mo288986
 
 namespace OMA.Mo288986
 
-def CubeShape : ℕ → ℕ → Type
+def qH : ℕ → ℕ → Type
   | 0, 0 => PUnit
   | 0, _ + 1 => Fin 0
-  | k + 1, 0 => CubeShape k 0
-  | k + 1, n + 1 => CubeShape k n ⊕ CubeShape k (n + 1)
+  | k + 1, 0 => qH k 0
+  | k + 1, n + 1 => qH k n ⊕ qH k (n + 1)
 
-instance cubeShapeFintype : ∀ k n, Fintype (CubeShape k n)
+instance cubeShapeFintype : ∀ k n, Fintype (qH k n)
   | 0, 0 => inferInstanceAs (Fintype PUnit)
   | 0, _ + 1 => inferInstanceAs (Fintype (Fin 0))
   | k + 1, 0 => cubeShapeFintype k 0
   | k + 1, n + 1 =>
     letI := cubeShapeFintype k n
     letI := cubeShapeFintype k (n + 1)
-    inferInstanceAs (Fintype (CubeShape k n ⊕ CubeShape k (n + 1)))
+    inferInstanceAs (Fintype (qH k n ⊕ qH k (n + 1)))
 
-instance cubeShapeDecEq : ∀ k n, DecidableEq (CubeShape k n)
+instance cubeShapeDecEq : ∀ k n, DecidableEq (qH k n)
   | 0, 0 => inferInstanceAs (DecidableEq PUnit)
   | 0, _ + 1 => inferInstanceAs (DecidableEq (Fin 0))
   | k + 1, 0 => cubeShapeDecEq k 0
   | k + 1, n + 1 =>
     letI := cubeShapeDecEq k n
     letI := cubeShapeDecEq k (n + 1)
-    inferInstanceAs (DecidableEq (CubeShape k n ⊕ CubeShape k (n + 1)))
+    inferInstanceAs (DecidableEq (qH k n ⊕ qH k (n + 1)))
 
-def cubeShapeOrder : ∀ k n, List (CubeShape k n)
+def qU : ∀ k n, List (qH k n)
   | 0, 0 => [PUnit.unit]
   | 0, _ + 1 => []
-  | k + 1, 0 => cubeShapeOrder k 0
-  | k + 1, n + 1 => (cubeShapeOrder k n).map Sum.inl ++ (cubeShapeOrder k (n + 1)).map Sum.inr
+  | k + 1, 0 => qU k 0
+  | k + 1, n + 1 => (qU k n).map Sum.inl ++ (qU k (n + 1)).map Sum.inr
 
-theorem mem_cubeShapeOrder : ∀ k n (c : CubeShape k n), c ∈ cubeShapeOrder k n
+theorem zw : ∀ k n (c : qH k n), c ∈ qU k n
   | 0, 0, ⟨⟩ => List.Mem.head _
   | 0, _ + 1, c => Fin.elim0 c
-  | k + 1, 0, c => mem_cubeShapeOrder k 0 c
-  | k + 1, n + 1, .inl c => List.mem_append_left _ (List.mem_map_of_mem (mem_cubeShapeOrder k n c))
-  | k + 1, n + 1, .inr c => List.mem_append_right _ (List.mem_map_of_mem (mem_cubeShapeOrder k (n + 1) c))
+  | k + 1, 0, c => zw k 0 c
+  | k + 1, n + 1, .inl c => List.mem_append_left _ (List.mem_map_of_mem (zw k n c))
+  | k + 1, n + 1, .inr c => List.mem_append_right _ (List.mem_map_of_mem (zw k (n + 1) c))
 
-theorem nodup_cubeShapeOrder : ∀ k n, (cubeShapeOrder k n).Nodup
+theorem za : ∀ k n, (qU k n).Nodup
   | 0, 0 => List.nodup_singleton _
-  | 0, _ + 1 => by simp [cubeShapeOrder]
-  | k + 1, 0 => nodup_cubeShapeOrder k 0
+  | 0, _ + 1 => by simp [qU]
+  | k + 1, 0 => za k 0
   | k + 1, n + 1 => by
-    change ((cubeShapeOrder k n).map (Sum.inl : CubeShape k n → CubeShape k n ⊕ CubeShape k (n + 1)) ++
-      (cubeShapeOrder k (n + 1)).map Sum.inr).Nodup
+    change ((qU k n).map (Sum.inl : qH k n → qH k n ⊕ qH k (n + 1)) ++
+      (qU k (n + 1)).map Sum.inr).Nodup
     rw [List.nodup_append]
-    refine ⟨(nodup_cubeShapeOrder k n).map Sum.inl_injective,
-      (nodup_cubeShapeOrder k (n + 1)).map Sum.inr_injective, ?_⟩
+    refine ⟨(za k n).map Sum.inl_injective,
+      (za k (n + 1)).map Sum.inr_injective, ?_⟩
     intro a h₁ b h₂
     obtain ⟨a, _, rfl⟩ := List.mem_map.mp h₁
     obtain ⟨b, _, hab⟩ := List.mem_map.mp h₂
     subst_vars
     exact Sum.inl_ne_inr
 
-abbrev cubeShapeRank (k n : ℕ) := (cubeShapeOrder k n).length
+abbrev qQ (k n : ℕ) := (qU k n).length
 
-noncomputable def cubeShapeFinEquiv (k n : ℕ) : Fin (cubeShapeRank k n) ≃ CubeShape k n :=
-  Equiv.ofBijective (fun i => (cubeShapeOrder k n)[i.val]'i.isLt) ⟨by
+noncomputable def cubeShapeFinEquiv (k n : ℕ) : Fin (qQ k n) ≃ qH k n :=
+  Equiv.ofBijective (fun i => (qU k n)[i.val]'i.isLt) ⟨by
     intro a b h
     apply Fin.ext
-    have hh := congrArg (fun c => (cubeShapeOrder k n).idxOf c) h
-    change (cubeShapeOrder k n).idxOf ((cubeShapeOrder k n)[a.val]'a.isLt) =
-      (cubeShapeOrder k n).idxOf ((cubeShapeOrder k n)[b.val]'b.isLt) at hh
-    rw [(nodup_cubeShapeOrder k n).idxOf_getElem, (nodup_cubeShapeOrder k n).idxOf_getElem] at hh
+    have hh := congrArg (fun c => (qU k n).idxOf c) h
+    change (qU k n).idxOf ((qU k n)[a.val]'a.isLt) =
+      (qU k n).idxOf ((qU k n)[b.val]'b.isLt) at hh
+    rw [(za k n).idxOf_getElem, (za k n).idxOf_getElem] at hh
     exact hh,
     by
       intro c
-      obtain ⟨i, hi, he⟩ := List.getElem_of_mem (mem_cubeShapeOrder k n c)
+      obtain ⟨i, hi, he⟩ := List.getElem_of_mem (zw k n c)
       exact ⟨⟨i, hi⟩, he⟩⟩
 
-def cubicalIndexEquiv : ∀ k n, ((Fin k → ℤ) × CubeShape k n) ≃ CubicalIndex k n
+def qM : ∀ k n, ((Fin k → ℤ) × qH k n) ≃ qq k n
   | 0, 0 =>
     { toFun := fun x => x.2
       invFun := fun u => (Fin.elim0, u)
@@ -3055,9 +3055,9 @@ def cubicalIndexEquiv : ∀ k n, ((Fin k → ℤ) × CubeShape k n) ≃ CubicalI
       left_inv := fun x => Fin.elim0 x.2
       right_inv := fun _ => rfl }
   | k + 1, 0 =>
-    { toFun := fun x => (x.1 0, cubicalIndexEquiv k 0 (Fin.tail x.1, x.2))
+    { toFun := fun x => (x.1 0, qM k 0 (Fin.tail x.1, x.2))
       invFun := fun x =>
-        let y := (cubicalIndexEquiv k 0).symm x.2
+        let y := (qM k 0).symm x.2
         (Fin.cons x.1 y.1, y.2)
       left_inv := by
         rintro ⟨v, c⟩
@@ -3068,14 +3068,14 @@ def cubicalIndexEquiv : ∀ k n, ((Fin k → ℤ) × CubeShape k n) ≃ CubicalI
         rfl }
   | k + 1, n + 1 =>
     { toFun := fun x => match x.2 with
-        | .inl c => .inr (x.1 0, cubicalIndexEquiv k n (Fin.tail x.1, c))
-        | .inr c => .inl (x.1 0, cubicalIndexEquiv k (n + 1) (Fin.tail x.1, c))
+        | .inl c => .inr (x.1 0, qM k n (Fin.tail x.1, c))
+        | .inr c => .inl (x.1 0, qM k (n + 1) (Fin.tail x.1, c))
       invFun := fun x => match x with
         | .inr (j, c) =>
-          let y := (cubicalIndexEquiv k n).symm c
+          let y := (qM k n).symm c
           (Fin.cons j y.1, .inl y.2)
         | .inl (j, c) =>
-          let y := (cubicalIndexEquiv k (n + 1)).symm c
+          let y := (qM k (n + 1)).symm c
           (Fin.cons j y.1, .inr y.2)
       left_inv := by
         rintro ⟨v, c | c⟩ <;> simp
@@ -3084,16 +3084,16 @@ def cubicalIndexEquiv : ∀ k n, ((Fin k → ℤ) × CubeShape k n) ≃ CubicalI
 
 noncomputable def latticeCellEquiv (k n : ℕ) {H : Type*} [Group H]
     (e : Multiplicative (Fin k → ℤ) ≃* H) :
-    (CubeShape k n →₀ MonoidAlgebra ℤ H) ≃ₗ[ℤ] (cubicalResolution k).term n :=
+    (qH k n →₀ MonoidAlgebra ℤ H) ≃ₗ[ℤ] (cubicalResolution k).term n :=
   (Finsupp.mapRange.linearEquiv (MonoidAlgebra.coeffLinearEquiv ℤ)).trans
     ((Finsupp.curryLinearEquiv ℤ).symm.trans
       ((Finsupp.domLCongr ((Equiv.prodComm _ _).trans ((e.symm.toEquiv).prodCongr (Equiv.refl _)) |>.trans
-        (cubicalIndexEquiv k n))).trans (cubicalBasisEquiv k n)))
+        (qM k n))).trans (cubicalBasisEquiv k n)))
 
 theorem latticeCellEquiv_single (k n : ℕ) {H : Type*} [Group H]
-    (e : Multiplicative (Fin k → ℤ) ≃* H) (c : CubeShape k n) (g : H) (a : ℤ) :
+    (e : Multiplicative (Fin k → ℤ) ≃* H) (c : qH k n) (g : H) (a : ℤ) :
     latticeCellEquiv k n e (Finsupp.single c (MonoidAlgebra.single g a)) =
-      cubicalBasisEquiv k n (Finsupp.single (cubicalIndexEquiv k n ((e.symm g).toAdd, c)) a) := by
+      cubicalBasisEquiv k n (Finsupp.single (qM k n ((e.symm g).toAdd, c)) a) := by
   rw [latticeCellEquiv, LinearEquiv.trans_apply]
   have hm : Finsupp.mapRange.linearEquiv (MonoidAlgebra.coeffLinearEquiv ℤ)
       (Finsupp.single c (MonoidAlgebra.single g a)) = Finsupp.single c (Finsupp.single g a) := by
@@ -3118,7 +3118,7 @@ private def blockIndexEquiv (B : Type*) : (I × B) × Q ≃ (I × Q) × B where
 
 noncomputable def cosetBlockEquiv (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (k n : ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker) :
-    (I × CubeShape k n →₀ MonoidAlgebra ℤ G) ≃ₗ[ℤ] (I × Q) →₀ (cubicalResolution k).term n :=
+    (I × qH k n →₀ MonoidAlgebra ℤ G) ≃ₗ[ℤ] (I × Q) →₀ (cubicalResolution k).term n :=
   (Finsupp.mapRange.linearEquiv (groupRingCosetEquiv π s hs)).trans
     ((Finsupp.curryLinearEquiv ℤ).symm.trans
       ((Finsupp.domLCongr (blockIndexEquiv _)).trans
@@ -3127,21 +3127,21 @@ noncomputable def cosetBlockEquiv (π : G →* Q) (s : Q → G) (hs : Function.R
 
 theorem cosetBlockEquiv_single (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (k n : ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
-    (i : I) (b : CubeShape k n) (g : G) (a : ℤ) :
+    (i : I) (b : qH k n) (g : G) (a : ℤ) :
     cosetBlockEquiv π s hs k n e (Finsupp.single (i, b) (MonoidAlgebra.single g a)) =
       Finsupp.single (i, π g) (latticeCellEquiv k n e
-        (Finsupp.single b (MonoidAlgebra.single (cosetCoordinates π s hs g).2 a))) := by
+        (Finsupp.single b (MonoidAlgebra.single (qm π s hs g).2 a))) := by
   let f := groupRingCosetEquiv π s hs
   let t := latticeCellEquiv k n e
   have hf := Finsupp.mapRange_single (a := (i, b)) (b := MonoidAlgebra.single g a) (hf := f.map_zero)
   have ht := Finsupp.mapRange_single (a := (i, π g))
-    (b := Finsupp.single b (MonoidAlgebra.single (cosetCoordinates π s hs g).2 a)) (hf := t.map_zero)
+    (b := Finsupp.single b (MonoidAlgebra.single (qm π s hs g).2 a)) (hf := t.map_zero)
   simp only [cosetBlockEquiv, LinearEquiv.trans_apply]
   change ((Finsupp.mapRange.linearEquiv t).trans (LinearEquiv.refl ℤ
     ((I × Q) →₀ (cubicalResolution k).term n))) _ = _
   rw [LinearEquiv.trans_apply, LinearEquiv.refl_apply]
   have hs₁ : Finsupp.mapRange.linearEquiv f (Finsupp.single (i, b) (MonoidAlgebra.single g a)) =
-      Finsupp.single (i, b) (Finsupp.single (π g) (MonoidAlgebra.single (cosetCoordinates π s hs g).2 a)) :=
+      Finsupp.single (i, b) (Finsupp.single (π g) (MonoidAlgebra.single (qm π s hs g).2 a)) :=
     hf.trans (congrArg (Finsupp.single (i, b)) (groupRingCosetEquiv_single π s hs g a))
   rw [hs₁]
   simp only [Finsupp.curryLinearEquiv_symm_apply, Finsupp.uncurry_single, Finsupp.domLCongr_single,
@@ -3157,12 +3157,12 @@ open scoped BigOperators
 variable {G Q I : Type*} [Group G] [Group Q]
 
 noncomputable def cosetBlockProjection (π : G →* Q) (k : ℕ) :
-    (I × CubeShape k 0 →₀ MonoidAlgebra ℤ G) →ₗ[ℤ] (I × Q) →₀ ℤ :=
+    (I × qH k 0 →₀ MonoidAlgebra ℤ G) →ₗ[ℤ] (I × Q) →₀ ℤ :=
   Finsupp.lsum ℤ fun i => (Finsupp.lmapDomain ℤ ℤ (fun q : Q => (i.1, q))).comp
     ((MonoidAlgebra.coeffLinearEquiv ℤ).toLinearMap.comp (MonoidAlgebra.mapDomainLinearMap ℤ ℤ π))
 
 theorem cosetBlockProjection_single (π : G →* Q) (k : ℕ)
-    (i : I) (b : CubeShape k 0) (g : G) (a : ℤ) :
+    (i : I) (b : qH k 0) (g : G) (a : ℤ) :
     cosetBlockProjection π k (Finsupp.single (i, b) (MonoidAlgebra.single g a)) =
       Finsupp.single (i, π g) a := by
   rw [cosetBlockProjection, Finsupp.lsum_single, LinearMap.comp_apply, LinearMap.comp_apply,
@@ -3171,7 +3171,7 @@ theorem cosetBlockProjection_single (π : G →* Q) (k : ℕ)
 
 theorem cosetBlockProjection_eq_aug (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (k : ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker) :
-    (cosetBlockProjection π k : (I × CubeShape k 0 →₀ MonoidAlgebra ℤ G) →ₗ[ℤ] (I × Q) →₀ ℤ) =
+    (cosetBlockProjection π k : (I × qH k 0 →₀ MonoidAlgebra ℤ G) →ₗ[ℤ] (I × Q) →₀ ℤ) =
       (Finsupp.mapRange.linearMap (cubicalResolution k).augmentation).comp
         (cosetBlockEquiv π s hs k 0 e).toLinearMap := by
   apply Finsupp.lhom_ext'
@@ -3185,8 +3185,8 @@ theorem cosetBlockProjection_eq_aug (π : G →* Q) (s : Q → G) (hs : Function
     LinearEquiv.coe_coe, cosetBlockProjection_single, cosetBlockEquiv_single]
   rw [latticeCellEquiv_single]
   have hx : (cubicalBasisEquiv k 0) (Finsupp.single
-      (cubicalIndexEquiv k 0 ((e.symm (cosetCoordinates π s hs g).2).toAdd, b)) a) =
-      a • cubicalCell k 0 (cubicalIndexEquiv k 0 ((e.symm (cosetCoordinates π s hs g).2).toAdd, b)) := by
+      (qM k 0 ((e.symm (qm π s hs g).2).toAdd, b)) a) =
+      a • cubicalCell k 0 (qM k 0 ((e.symm (qm π s hs g).2).toAdd, b)) := by
     rw [cubicalCell, ← map_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [hx]
   symm
@@ -3199,22 +3199,22 @@ namespace OMA.Mo288986
 open Finsupp
 open scoped BigOperators
 
-private def shapeZero (k : ℕ) (c : CubeShape k 0) : CubeShape (k + 1) 0 := c
-private def shapeAxis (k n : ℕ) (c : CubeShape k n) : CubeShape (k + 1) (n + 1) := Sum.inl c
-private def shapeSlice (k n : ℕ) (c : CubeShape k (n + 1)) : CubeShape (k + 1) (n + 1) := Sum.inr c
+private def shapeZero (k : ℕ) (c : qH k 0) : qH (k + 1) 0 := c
+private def shapeAxis (k n : ℕ) (c : qH k n) : qH (k + 1) (n + 1) := Sum.inl c
+private def shapeSlice (k n : ℕ) (c : qH k (n + 1)) : qH (k + 1) (n + 1) := Sum.inr c
 
-def cubeFaces : ∀ k n, CubeShape k (n + 1) → List (CubeShape k n × Fin k × ℤ)
+def zy : ∀ k n, qH k (n + 1) → List (qH k n × Fin k × ℤ)
   | 0, _, c => Fin.elim0 c
   | _k + 1, 0, .inl c => [(c, 0, 1)]
-  | k + 1, 0, .inr c => (cubeFaces k 0 c).map fun (b, i, u) => (b, i.succ, u)
+  | k + 1, 0, .inr c => (zy k 0 c).map fun (b, i, u) => (b, i.succ, u)
   | k + 1, n + 1, .inl c => (Sum.inr c, 0, 1) ::
-      (cubeFaces k n c).map (fun (b, i, u) => (Sum.inl b, i.succ, -u))
+      (zy k n c).map (fun (b, i, u) => (Sum.inl b, i.succ, -u))
   | k + 1, n + 1, .inr c =>
-      (cubeFaces k (n + 1) c).map fun (b, i, u) => (Sum.inr b, i.succ, u)
+      (zy k (n + 1) c).map fun (b, i, u) => (Sum.inr b, i.succ, u)
 
-private noncomputable def latticeCell (k n : ℕ) (v : Fin k → ℤ) (c : CubeShape k n) :
+private noncomputable def latticeCell (k n : ℕ) (v : Fin k → ℤ) (c : qH k n) :
     (cubicalResolution k).term n :=
-  cubicalCell k n (cubicalIndexEquiv k n (v, c))
+  cubicalCell k n (qM k n (v, c))
 
 private theorem fst_add_single_succ {k : ℕ} (v : Fin (k + 1) → ℤ) (i : Fin k) :
     (v + (Pi.single i.succ 1 : Fin (k + 1) → ℤ)) 0 = v 0 := by simp
@@ -3229,24 +3229,24 @@ private theorem tail_add_single_zero {k : ℕ} (v : Fin (k + 1) → ℤ) :
   funext j
   simp [Fin.tail]
 
-private theorem latticeCell_zero_cons (k : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k 0) :
+private theorem latticeCell_zero_cons (k : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k 0) :
     (show ℤ →₀ (cubicalResolution k).term 0 from latticeCell (k + 1) 0 v c) =
       single (v 0) (latticeCell k 0 (Fin.tail v) c) :=
-  cubicalCell_slice_zero k (v 0) (cubicalIndexEquiv k 0 (Fin.tail v, c))
+  cubicalCell_slice_zero k (v 0) (qM k 0 (Fin.tail v, c))
 
-private theorem latticeCell_cons_axis (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k n) :
+private theorem latticeCell_cons_axis (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k n) :
     (show (ℤ →₀ (cubicalResolution k).term (n + 1)) × (ℤ →₀ (cubicalResolution k).term n)
       from latticeCell (k + 1) (n + 1) v (Sum.inl c)) =
       (0, single (v 0) (latticeCell k n (Fin.tail v) c)) :=
-  cubicalCell_axis k n (v 0) (cubicalIndexEquiv k n (Fin.tail v, c))
+  cubicalCell_axis k n (v 0) (qM k n (Fin.tail v, c))
 
-private theorem latticeCell_cons_slice (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k (n + 1)) :
+private theorem latticeCell_cons_slice (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k (n + 1)) :
     (show (ℤ →₀ (cubicalResolution k).term (n + 1)) × (ℤ →₀ (cubicalResolution k).term n)
       from latticeCell (k + 1) (n + 1) v (Sum.inr c)) =
       (single (v 0) (latticeCell k (n + 1) (Fin.tail v) c), 0) :=
-  cubicalCell_slice_succ k n (v 0) (cubicalIndexEquiv k (n + 1) (Fin.tail v, c))
+  cubicalCell_slice_succ k n (v 0) (qM k (n + 1) (Fin.tail v, c))
 
-private noncomputable def latticeFace (k n : ℕ) (v : Fin k → ℤ) (f : CubeShape k n × Fin k × ℤ) :
+private noncomputable def latticeFace (k n : ℕ) (v : Fin k → ℤ) (f : qH k n × Fin k × ℤ) :
     (cubicalResolution k).term n :=
   f.2.2 • (latticeCell k n (v + Pi.single f.2.1 1) f.1 - latticeCell k n v f.1)
 
@@ -3262,21 +3262,21 @@ private noncomputable def axisMap (k n : ℕ) (j : ℤ) :
     (cubicalResolution k).term n →ₗ[ℤ] (cubicalResolution (k + 1)).term (n + 1) :=
   (LinearMap.inr ℤ _ _).comp (Finsupp.lsingle j)
 
-private theorem sliceZeroMap_cell (k : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k 0) :
+private theorem sliceZeroMap_cell (k : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k 0) :
     sliceZeroMap k (v 0) (latticeCell k 0 (Fin.tail v) c) = latticeCell (k + 1) 0 v c :=
   (latticeCell_zero_cons k v c).symm
 
-private theorem sliceMap_cell (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k (n + 1)) :
+private theorem sliceMap_cell (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k (n + 1)) :
     sliceMap k n (v 0) (latticeCell k (n + 1) (Fin.tail v) c) =
       latticeCell (k + 1) (n + 1) v (Sum.inr c) :=
   (latticeCell_cons_slice k n v c).symm
 
-private theorem axisMap_cell (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k n) :
+private theorem axisMap_cell (k n : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k n) :
     axisMap k n (v 0) (latticeCell k n (Fin.tail v) c) =
       latticeCell (k + 1) (n + 1) v (Sum.inl c) :=
   (latticeCell_cons_axis k n v c).symm
 
-private theorem sliceZeroMap_face (k : ℕ) (v : Fin (k + 1) → ℤ) (f : CubeShape k 0 × Fin k × ℤ) :
+private theorem sliceZeroMap_face (k : ℕ) (v : Fin (k + 1) → ℤ) (f : qH k 0 × Fin k × ℤ) :
     sliceZeroMap k (v 0) (latticeFace k 0 (Fin.tail v) f) =
       latticeFace (k + 1) 0 v (f.1, f.2.1.succ, f.2.2) := by
   simp only [latticeFace, map_smul, map_sub]
@@ -3285,7 +3285,7 @@ private theorem sliceZeroMap_face (k : ℕ) (v : Fin (k + 1) → ℤ) (f : CubeS
   rw [h, sliceZeroMap_cell]
 
 private theorem sliceMap_face (k n : ℕ) (v : Fin (k + 1) → ℤ)
-    (f : CubeShape k (n + 1) × Fin k × ℤ) :
+    (f : qH k (n + 1) × Fin k × ℤ) :
     sliceMap k n (v 0) (latticeFace k (n + 1) (Fin.tail v) f) =
       latticeFace (k + 1) (n + 1) v (Sum.inr f.1, f.2.1.succ, f.2.2) := by
   simp only [latticeFace, map_smul, map_sub]
@@ -3294,7 +3294,7 @@ private theorem sliceMap_face (k n : ℕ) (v : Fin (k + 1) → ℤ)
   rw [h, sliceMap_cell]
 
 private theorem axisMap_face (k n : ℕ) (v : Fin (k + 1) → ℤ)
-    (f : CubeShape k n × Fin k × ℤ) :
+    (f : qH k n × Fin k × ℤ) :
     -axisMap k n (v 0) (latticeFace k n (Fin.tail v) f) =
       latticeFace (k + 1) (n + 1) v (Sum.inl f.1, f.2.1.succ, -f.2.2) := by
   simp only [latticeFace, map_smul, map_sub, neg_smul]
@@ -3302,25 +3302,25 @@ private theorem axisMap_face (k n : ℕ) (v : Fin (k + 1) → ℤ)
   rw [fst_add_single_succ, tail_add_single_succ] at h
   rw [h, axisMap_cell]
 
-private theorem latticeCell_boundary_axis_zero (k : ℕ) (v : Fin (k + 1) → ℤ) (c : CubeShape k 0) :
+private theorem latticeCell_boundary_axis_zero (k : ℕ) (v : Fin (k + 1) → ℤ) (c : qH k 0) :
     (cubicalResolution (k + 1)).differential 0 (latticeCell (k + 1) 1 v (Sum.inl c)) =
       latticeFace (k + 1) 0 v (c, 0, 1) := by
-  refine (cubicalDifferential_axis_zero k (v 0) (cubicalIndexEquiv k 0 (Fin.tail v, c))).trans ?_
+  refine (cubicalDifferential_axis_zero k (v 0) (qM k 0 (Fin.tail v, c))).trans ?_
   simp only [latticeFace, one_smul]
   let u := v + (Pi.single (0 : Fin (k + 1)) 1 : Fin (k + 1) → ℤ)
   have hu₀ : u 0 = v 0 + 1 := by simp [u]
   have hu₁ : Fin.tail u = Fin.tail v := tail_add_single_zero _
-  have he : (v 0 + 1, cubicalIndexEquiv k 0 (Fin.tail v, c)) =
-      (u 0, cubicalIndexEquiv k 0 (Fin.tail u, c)) :=
-    Prod.ext hu₀.symm (congrArg (fun z => cubicalIndexEquiv k 0 (z, c)) hu₁.symm)
+  have he : (v 0 + 1, qM k 0 (Fin.tail v, c)) =
+      (u 0, qM k 0 (Fin.tail u, c)) :=
+    Prod.ext hu₀.symm (congrArg (fun z => qM k 0 (z, c)) hu₁.symm)
   exact congrArg (fun i => cubicalCell (k + 1) 0 i - latticeCell (k + 1) 0 v c) he
 
 private theorem latticeCell_boundary_axis_succ (k n : ℕ) (v : Fin (k + 1) → ℤ)
-    (c : CubeShape k (n + 1)) :
+    (c : qH k (n + 1)) :
     (cubicalResolution (k + 1)).differential (n + 1) (latticeCell (k + 1) (n + 2) v (Sum.inl c)) =
       latticeFace (k + 1) (n + 1) v (Sum.inr c, 0, 1) -
         axisMap k n (v 0) ((cubicalResolution k).differential n (latticeCell k (n + 1) (Fin.tail v) c)) := by
-  refine (cubicalDifferential_axis_succ k n (v 0) (cubicalIndexEquiv k (n + 1) (Fin.tail v, c))).trans ?_
+  refine (cubicalDifferential_axis_succ k n (v 0) (qM k (n + 1) (Fin.tail v, c))).trans ?_
   let u := v + (Pi.single (0 : Fin (k + 1)) 1 : Fin (k + 1) → ℤ)
   have hu₀ : u 0 = v 0 + 1 := by simp [u]
   have hu₁ : Fin.tail u = Fin.tail v := tail_add_single_zero _
@@ -3339,38 +3339,38 @@ private theorem latticeCell_boundary_axis_succ (k n : ℕ) (v : Fin (k + 1) → 
   · change -w = 0 - 0 - w
     simp
 
-theorem latticeCell_boundary : ∀ k n (v : Fin k → ℤ) (c : CubeShape k (n + 1)),
+theorem latticeCell_boundary : ∀ k n (v : Fin k → ℤ) (c : qH k (n + 1)),
     (cubicalResolution k).differential n (latticeCell k (n + 1) v c) =
-      ((cubeFaces k n c).map (latticeFace k n v)).sum
+      ((zy k n c).map (latticeFace k n v)).sum
   | 0, _, _, c => Fin.elim0 c
   | k + 1, 0, v, .inl c => by
     exact (latticeCell_boundary_axis_zero k v c).trans (add_zero _).symm
   | k + 1, 0, v, .inr c => by
-    refine (cubicalDifferential_slice_zero k (v 0) (cubicalIndexEquiv k 1 (Fin.tail v, c))).trans ?_
+    refine (cubicalDifferential_slice_zero k (v 0) (qM k 1 (Fin.tail v, c))).trans ?_
     change sliceZeroMap k (v 0) ((cubicalResolution k).differential 0 (latticeCell k 1 (Fin.tail v) c)) =
-      (((cubeFaces k 0 c).map fun f => (shapeZero k f.1, f.2.1.succ, f.2.2)).map
+      (((zy k 0 c).map fun f => (shapeZero k f.1, f.2.1.succ, f.2.2)).map
         (latticeFace (k + 1) 0 v)).sum
     rw [latticeCell_boundary, map_list_sum, List.map_map, List.map_map]
     exact congrArg List.sum
-      (congrArg (fun f => (cubeFaces k 0 c).map f) (funext (sliceZeroMap_face k v)))
+      (congrArg (fun f => (zy k 0 c).map f) (funext (sliceZeroMap_face k v)))
   | k + 1, n + 1, v, .inl c => by
     rw [latticeCell_boundary_axis_succ, latticeCell_boundary]
     change _ = (((shapeSlice k n c, 0, 1) ::
-      (cubeFaces k n c).map (fun f => (shapeAxis k n f.1, f.2.1.succ, -f.2.2))).map
+      (zy k n c).map (fun f => (shapeAxis k n f.1, f.2.1.succ, -f.2.2))).map
         (latticeFace (k + 1) (n + 1) v)).sum
     rw [sub_eq_add_neg, ← LinearMap.neg_apply, map_list_sum, List.map_cons, List.sum_cons,
       List.map_map, List.map_map]
     exact congrArg₂ (· + ·) rfl (congrArg List.sum
-      (congrArg (fun f => (cubeFaces k n c).map f) (funext (axisMap_face k n v))))
+      (congrArg (fun f => (zy k n c).map f) (funext (axisMap_face k n v))))
   | k + 1, n + 1, v, .inr c => by
-    refine (cubicalDifferential_slice_succ k n (v 0) (cubicalIndexEquiv k (n + 2) (Fin.tail v, c))).trans ?_
+    refine (cubicalDifferential_slice_succ k n (v 0) (qM k (n + 2) (Fin.tail v, c))).trans ?_
     change sliceMap k n (v 0) ((cubicalResolution k).differential (n + 1)
       (latticeCell k (n + 2) (Fin.tail v) c)) =
-      (((cubeFaces k (n + 1) c).map fun f => (shapeSlice k n f.1, f.2.1.succ, f.2.2)).map
+      (((zy k (n + 1) c).map fun f => (shapeSlice k n f.1, f.2.1.succ, f.2.2)).map
         (latticeFace (k + 1) (n + 1) v)).sum
     rw [latticeCell_boundary, map_list_sum, List.map_map, List.map_map]
     exact congrArg List.sum
-      (congrArg (fun f => (cubeFaces k (n + 1) c).map f) (funext (sliceMap_face k n v)))
+      (congrArg (fun f => (zy k (n + 1) c).map f) (funext (sliceMap_face k n v)))
 end OMA.Mo288986
 
 namespace OMA.Mo288986
@@ -3378,17 +3378,17 @@ namespace OMA.Mo288986
 open CategoryTheory Finsupp
 
 noncomputable def cubicalGroupColumn {G I : Type} [Group G]
-    (k n : ℕ) (axes : Fin k → G) (i : I) (c : CubeShape k (n + 1)) :
-    I × CubeShape k n →₀ MonoidAlgebra ℤ G :=
-  ((cubeFaces k n c).map fun (b, a, z) =>
+    (k n : ℕ) (axes : Fin k → G) (i : I) (c : qH k (n + 1)) :
+    I × qH k n →₀ MonoidAlgebra ℤ G :=
+  ((zy k n c).map fun (b, a, z) =>
     Finsupp.single (i, b) (MonoidAlgebra.single (axes a) z) -
       Finsupp.single (i, b) (MonoidAlgebra.single 1 z)).sum
 
 noncomputable def cubicalGroupDifferential {G I : Type} [Group G]
     (k n : ℕ) (axes : Fin k → G) :
-    (I × CubeShape k (n + 1) →₀ MonoidAlgebra ℤ G) →ₗ[ℤ]
-      I × CubeShape k n →₀ MonoidAlgebra ℤ G :=
-  (Rep.freeLift ℤ G (Rep.free ℤ G (I × CubeShape k n))
+    (I × qH k (n + 1) →₀ MonoidAlgebra ℤ G) →ₗ[ℤ]
+      I × qH k n →₀ MonoidAlgebra ℤ G :=
+  (Rep.freeLift ℤ G (Rep.free ℤ G (I × qH k n))
     (fun (i, c) => cubicalGroupColumn k n axes i c)).hom.toLinearMap
 
 private theorem coeff_single_zsmul {G I : Type} [Group G]
@@ -3400,11 +3400,11 @@ private theorem coeff_single_zsmul {G I : Type} [Group G]
 theorem cosetBlockEquiv_mul_axis {G Q I : Type} [Group G] [Group Q]
     (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (k n : ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
-    (i : I) (b : CubeShape k n) (g : G) (v : Fin k → ℤ) (z : ℤ) :
+    (i : I) (b : qH k n) (g : G) (v : Fin k → ℤ) (z : ℤ) :
     cosetBlockEquiv π s hs k n e (Finsupp.single (i, b)
       (MonoidAlgebra.single (g * (e (Multiplicative.ofAdd v) : G)) z)) =
     Finsupp.single (i, π g) (z • cubicalCell k n
-      (cubicalIndexEquiv k n ((e.symm (cosetCoordinates π s hs g).2).toAdd + v, b))) := by
+      (qM k n ((e.symm (qm π s hs g).2).toAdd + v, b))) := by
   let a := e (Multiplicative.ofAdd v)
   have ha : π (a : G) = 1 := a.property
   rw [coeff_single_zsmul, map_smul, cosetBlockEquiv_single, latticeCellEquiv_single]
@@ -3414,7 +3414,7 @@ theorem cosetBlockEquiv_mul_axis {G Q I : Type} [Group G] [Group Q]
   rfl
 
 set_option maxHeartbeats 600000 in
-theorem cosetBlockEquiv_cubicalGroupDifferential {G Q I : Type} [Group G] [Group Q]
+theorem zr {G Q I : Type} [Group G] [Group Q]
     (π : G →* Q) (s : Q → G) (hs : Function.RightInverse s π)
     (k n : ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker) :
     let axes (a : Fin k) := (e (Multiplicative.ofAdd (Pi.single a 1)) : G)
@@ -3437,19 +3437,19 @@ theorem cosetBlockEquiv_cubicalGroupDifferential {G Q I : Type} [Group G] [Group
     Finsupp.mapRange_single (hf := (cubicalResolution k).differential n |>.map_zero), latticeCellEquiv_single]
   rw [show (cubicalResolution k).differential n
       (cubicalBasisEquiv k (n + 1) (Finsupp.single
-        (cubicalIndexEquiv k (n + 1) ((e.symm (cosetCoordinates π s hs g).2).toAdd, c)) 1)) =
+        (qM k (n + 1) ((e.symm (qm π s hs g).2).toAdd, c)) 1)) =
       _ from latticeCell_boundary k n _ c]
   change cosetBlockEquiv π s hs k n e
-    (Representation.freeLift (Representation.free ℤ G (I × CubeShape k n))
+    (Representation.freeLift (Representation.free ℤ G (I × qH k n))
       (fun (i, c) => cubicalGroupColumn k n (fun a =>
         (e (Multiplicative.ofAdd (Pi.single a 1)) : G)) i c)
       (Finsupp.single (i, c) (MonoidAlgebra.single g 1))) = _
   rw [Representation.freeLift_single_single, one_smul]
   unfold cubicalGroupColumn
-  let v := (e.symm (cosetCoordinates π s hs g).2).toAdd
-  have hzero (b : CubeShape k n) (u : ℤ) :
+  let v := (e.symm (qm π s hs g).2).toAdd
+  have hzero (b : qH k n) (u : ℤ) :
       cosetBlockEquiv π s hs k n e (Finsupp.single (i, b) (MonoidAlgebra.single g u)) =
-        Finsupp.single (i, π g) (u • cubicalCell k n (cubicalIndexEquiv k n (v, b))) := by
+        Finsupp.single (i, π g) (u • cubicalCell k n (qM k n (v, b))) := by
     simpa only [v, add_zero, ofAdd_zero, map_one, Subgroup.coe_one, mul_one]
       using cosetBlockEquiv_mul_axis π s hs k n e i b g 0 u
   let S : (cubicalResolution k).term n →ₗ[ℤ] (I × Q) →₀ (cubicalResolution k).term n :=
@@ -3458,7 +3458,7 @@ theorem cosetBlockEquiv_cubicalGroupDifferential {G Q I : Type} [Group G] [Group
   change _ = S _
   simp only [map_list_sum, List.map_map]
   apply congrArg List.sum
-  apply congrArg (fun f => (cubeFaces k n c).map f)
+  apply congrArg (fun f => (zy k n c).map f)
   funext f
   obtain ⟨b, a, u⟩ := f
   simp only [Function.comp_apply, map_sub, free_action_single, mul_one, cosetBlockEquiv_mul_axis,
@@ -3472,44 +3472,44 @@ namespace OMA.Mo288986
 open Finsupp
 open scoped BigOperators
 
-private def shapeIndexEquiv (k n : ℕ) : Fin (cubeShapeRank k n) ≃ CubeShape k n where
-  toFun i := (cubeShapeOrder k n)[i.val]'i.isLt
-  invFun c := ⟨(cubeShapeOrder k n).idxOf c, List.idxOf_lt_length_iff.mpr (mem_cubeShapeOrder k n c)⟩
-  left_inv i := Fin.ext ((nodup_cubeShapeOrder k n).idxOf_getElem i.val i.isLt)
+private def qo (k n : ℕ) : Fin (qQ k n) ≃ qH k n where
+  toFun i := (qU k n)[i.val]'i.isLt
+  invFun c := ⟨(qU k n).idxOf c, List.idxOf_lt_length_iff.mpr (zw k n c)⟩
+  left_inv i := Fin.ext ((za k n).idxOf_getElem i.val i.isLt)
   right_inv _ := List.getElem_idxOf _
 
-abbrev ExtensionRank (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :=
-  ∑ q : Fin (n + 1), r (n - q.val) * cubeShapeRank k q.val
+abbrev qJ (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :=
+  ∑ q : Fin (n + 1), r (n - q.val) * qQ k q.val
 
 abbrev ExtensionIndex (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :=
-  Σ q : Fin (n + 1), Fin (r (n - q.val)) × CubeShape k q.val
+  Σ q : Fin (n + 1), Fin (r (n - q.val)) × qH k q.val
 
-def extensionIndexEquiv (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :
-    Fin (ExtensionRank k r n) ≃ ExtensionIndex k r n :=
+def qS (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :
+    Fin (qJ k r n) ≃ ExtensionIndex k r n :=
   finSigmaFinEquiv.symm.trans (Equiv.sigmaCongrRight fun q => finProdFinEquiv.symm.trans
-    ((Equiv.refl _).prodCongr (shapeIndexEquiv k q.val)))
+    ((Equiv.refl _).prodCongr (qo k q.val)))
 
-def quotientDegree (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (i : Fin (ExtensionRank k r n)) : ℕ :=
-  n - (extensionIndexEquiv k r n i).1.val
+def qA (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (i : Fin (qJ k r n)) : ℕ :=
+  n - (qS k r n i).1.val
 
-theorem quotientDegree_le (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (i : Fin (ExtensionRank k r n)) :
-    quotientDegree k r n i ≤ n := Nat.sub_le _ _
+theorem quotientDegree_le (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (i : Fin (qJ k r n)) :
+    qA k r n i ≤ n := Nat.sub_le _ _
 
 private theorem extensionIndex_q_eq (k : ℕ) (r : ℕ → ℕ) (p q : ℕ)
-    (i : Fin (ExtensionRank k r (p + q))) (hi : quotientDegree k r (p + q) i = p) :
-    (extensionIndexEquiv k r (p + q) i).1 = (⟨q, by omega⟩ : Fin (p + q + 1)) := by
-  have hit := (extensionIndexEquiv k r (p + q) i).1.isLt
-  unfold quotientDegree at hi
+    (i : Fin (qJ k r (p + q))) (hi : qA k r (p + q) i = p) :
+    (qS k r (p + q) i).1 = (⟨q, by omega⟩ : Fin (p + q + 1)) := by
+  have hit := (qS k r (p + q) i).1.isLt
+  unfold qA at hi
   apply Fin.ext
-  change (extensionIndexEquiv k r (p + q) i).1.val = q
+  change (qS k r (p + q) i).1.val = q
   omega
 
-def extensionBlockEquiv (k : ℕ) (r : ℕ → ℕ) (p q : ℕ) :
-    RowBlock (quotientDegree k r (p + q)) p ≃ Fin (r p) × CubeShape k q := by
-  let e := extensionIndexEquiv k r (p + q)
+def qB (k : ℕ) (r : ℕ → ℕ) (p q : ℕ) :
+    RowBlock (qA k r (p + q)) p ≃ Fin (r p) × qH k q := by
+  let e := qS k r (p + q)
   let d : Fin (p + q + 1) := ⟨q, by omega⟩
-  let R (t : Fin (p + q + 1)) := Fin (r (p + q - t.val)) × CubeShape k t.val
-  let e₀ : RowBlock (quotientDegree k r (p + q)) p ≃ {j : Σ t, R t // j.1 = d} :=
+  let R (t : Fin (p + q + 1)) := Fin (r (p + q - t.val)) × qH k t.val
+  let e₀ : RowBlock (qA k r (p + q)) p ≃ {j : Σ t, R t // j.1 = d} :=
     { toFun := fun i => ⟨e i.val, extensionIndex_q_eq k r p q i.val i.property⟩
       invFun := fun j => ⟨e.symm j.val, by
         change p + q - (e (e.symm j.val)).1.val = p
@@ -3526,14 +3526,14 @@ def extensionBlockEquiv (k : ℕ) (r : ℕ → ℕ) (p q : ℕ) :
         subst t
         rfl
       right_inv := fun _ => rfl }
-  let e₂ : R d ≃ Fin (r p) × CubeShape k q :=
+  let e₂ : R d ≃ Fin (r p) × qH k q :=
     (finCongr (congrArg r (Nat.add_sub_cancel p q))).prodCongr (Equiv.refl _)
   exact e₀.trans (e₁.trans e₂)
 
 theorem extensionBlockEquiv_symm_val (k : ℕ) (r : ℕ → ℕ) (p q : ℕ)
-    (a : Fin (r p)) (b : CubeShape k q) :
-    ((extensionBlockEquiv k r p q).symm (a, b)).val =
-      (extensionIndexEquiv k r (p + q)).symm
+    (a : Fin (r p)) (b : qH k q) :
+    ((qB k r p q).symm (a, b)).val =
+      (qS k r (p + q)).symm
         ⟨⟨q, by omega⟩, (a.cast (congrArg r (Nat.add_sub_cancel p q)).symm, b)⟩ := rfl
 
 theorem rowInclude_single {I A : Type*} [AddCommGroup A] (p : I → ℕ) (j : ℕ)
@@ -3589,21 +3589,21 @@ section Extension
 variable {G Q : Type} [Group G] [Group Q]
 variable (π : G →* Q) (k : ℕ) (r : ℕ → ℕ)
 
-abbrev ExtensionTerm (G : Type) [Group G] (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :=
-  Fin (ExtensionRank k r n) →₀ MonoidAlgebra ℤ G
+abbrev ql (G : Type) [Group G] (k : ℕ) (r : ℕ → ℕ) (n : ℕ) :=
+  Fin (qJ k r n) →₀ MonoidAlgebra ℤ G
 
 abbrev ExtensionBlock (G : Type) [Group G] (k : ℕ) (r : ℕ → ℕ) (p q : ℕ) :=
-  RowBlock (quotientDegree k r (p + q)) p →₀ MonoidAlgebra ℤ G
+  RowBlock (qA k r (p + q)) p →₀ MonoidAlgebra ℤ G
 
 noncomputable def blockLattice (s : Q → G) (hs : Function.RightInverse s π)
     (e : Multiplicative (Fin k → ℤ) ≃* π.ker) (p q : ℕ) :
     ExtensionBlock G k r p q ≃ₗ[ℤ] (Fin (r p) × Q) →₀ (cubicalResolution k).term q :=
-  (Finsupp.domLCongr (extensionBlockEquiv k r p q)).trans (cosetBlockEquiv π s hs k q e)
+  (Finsupp.domLCongr (qB k r p q)).trans (cosetBlockEquiv π s hs k q e)
 
 noncomputable def extensionBlockDifferential (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
     (p q : ℕ) : ExtensionBlock G k r p (q + 1) →ₗ[ℤ] ExtensionBlock G k r p q :=
-  let E₀ : ExtensionBlock G k r p q ≃ₗ[ℤ] _ := Finsupp.domLCongr (extensionBlockEquiv k r p q)
-  let E₁ : ExtensionBlock G k r p (q + 1) ≃ₗ[ℤ] _ := Finsupp.domLCongr (extensionBlockEquiv k r p (q + 1))
+  let E₀ : ExtensionBlock G k r p q ≃ₗ[ℤ] _ := Finsupp.domLCongr (qB k r p q)
+  let E₁ : ExtensionBlock G k r p (q + 1) ≃ₗ[ℤ] _ := Finsupp.domLCongr (qB k r p (q + 1))
   E₀.symm.toLinearMap.comp ((cubicalGroupDifferential k q (fun a =>
     (e (Multiplicative.ofAdd (Pi.single a 1)) : G))).comp E₁.toLinearMap)
 
@@ -3616,8 +3616,8 @@ theorem blockLattice_differential (s : Q → G) (hs : Function.RightInverse s π
   intro x
   simp only [blockLattice, extensionBlockDifferential, LinearMap.comp_apply, LinearEquiv.coe_coe,
     LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
-  exact LinearMap.congr_fun (cosetBlockEquiv_cubicalGroupDifferential π s hs k q e)
-    (Finsupp.domLCongr (extensionBlockEquiv k r p (q + 1)) x)
+  exact LinearMap.congr_fun (zr π s hs k q e)
+    (Finsupp.domLCongr (qB k r p (q + 1)) x)
 
 theorem exact_extensionBlock (hπ : Function.Surjective π)
     (e : Multiplicative (Fin k → ℤ) ≃* π.ker) (p q : ℕ) :
@@ -3628,7 +3628,7 @@ theorem exact_extensionBlock (hπ : Function.Surjective π)
     (blockLattice π k r s hs e p (q + 1)) (blockLattice π k r s hs e p q) _ _ _ _
     (blockLattice_differential π k r s hs e p (q + 1))
     (blockLattice_differential π k r s hs e p q)
-    (exact_finsupp_mapRange _ _ ((cubicalResolution k).exact_differential q))
+    (qh _ _ ((cubicalResolution k).exact_differential q))
 
 noncomputable def quotientRingRows (I : Type) (Q : Type) [Group Q] :
     (I × Q →₀ ℤ) ≃ₗ[ℤ] I →₀ MonoidAlgebra ℤ Q :=
@@ -3645,7 +3645,7 @@ theorem quotientRingRows_single (I : Type) (Q : Type) [Group Q] (i : I) (q : Q) 
 noncomputable def extensionBlockProjection (p : ℕ) :
     ExtensionBlock G k r p 0 →ₗ[ℤ] Fin (r p) →₀ MonoidAlgebra ℤ Q :=
   (quotientRingRows _ _).toLinearMap.comp
-    ((cosetBlockProjection π k).comp (Finsupp.domLCongr (extensionBlockEquiv k r p 0)).toLinearMap)
+    ((cosetBlockProjection π k).comp (Finsupp.domLCongr (qB k r p 0)).toLinearMap)
 
 theorem exact_extensionBlockProjection (hπ : Function.Surjective π)
     (e : Multiplicative (Fin k → ℤ) ≃* π.ker) (p : ℕ) :
@@ -3654,7 +3654,7 @@ theorem exact_extensionBlockProjection (hπ : Function.Surjective π)
   refine exact_of_linear_ladder (blockLattice π k r s hs e p 1) (blockLattice π k r s hs e p 0)
     (quotientRingRows _ _).symm _ _ _ _
     (blockLattice_differential π k r s hs e p 0) ?_
-    (exact_finsupp_mapRange _ _ (cubicalResolution k).exact_augmentation)
+    (qh _ _ (cubicalResolution k).exact_augmentation)
   apply LinearMap.ext
   intro x
   simp only [extensionBlockProjection, blockLattice, LinearMap.comp_apply, LinearEquiv.coe_coe,
@@ -3662,22 +3662,22 @@ theorem exact_extensionBlockProjection (hπ : Function.Surjective π)
   rw [cosetBlockProjection_eq_aug π s hs k e, LinearMap.comp_apply, LinearEquiv.coe_coe]
 
 noncomputable def extensionProjection (n : ℕ) :
-    ExtensionTerm G k r n →ₗ[ℤ] Fin (r n) →₀ MonoidAlgebra ℤ Q :=
-  (extensionBlockProjection π k r n).comp (rowRestrict (quotientDegree k r n) n)
+    ql G k r n →ₗ[ℤ] Fin (r n) →₀ MonoidAlgebra ℤ Q :=
+  (extensionBlockProjection π k r n).comp (rowRestrict (qA k r n) n)
 
-theorem extensionProjection_single (n : ℕ) (i : Fin (ExtensionRank k r n)) (g : G) (a : ℤ) :
+theorem zD (n : ℕ) (i : Fin (qJ k r n)) (g : G) (a : ℤ) :
     extensionProjection π k r n (Finsupp.single i (MonoidAlgebra.single g a)) =
-      if h : quotientDegree k r n i = n then
-        Finsupp.single (extensionBlockEquiv k r n 0 ⟨i, h⟩).1 (MonoidAlgebra.single (π g) a)
+      if h : qA k r n i = n then
+        Finsupp.single (qB k r n 0 ⟨i, h⟩).1 (MonoidAlgebra.single (π g) a)
       else 0 := by
   rw [extensionProjection, LinearMap.comp_apply, rowRestrict_single]
   split
   · simp only [extensionBlockProjection, LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.domLCongr_single]
-    obtain ⟨i', c⟩ := extensionBlockEquiv k r n 0 ⟨i, ‹_›⟩
+    obtain ⟨i', c⟩ := qB k r n 0 ⟨i, ‹_›⟩
     rw [cosetBlockProjection_single, quotientRingRows_single]
   · exact map_zero _
 
-private def emptyShape (k : ℕ) : CubeShape k 0 :=
+private def emptyShape (k : ℕ) : qH k 0 :=
   match k with
   | 0 => PUnit.unit
   | k + 1 => emptyShape k
@@ -3685,8 +3685,8 @@ private def emptyShape (k : ℕ) : CubeShape k 0 :=
 theorem extensionProjection_surjective (hπ : Function.Surjective π) (n : ℕ) :
     Function.Surjective (extensionProjection π k r n) := by
   obtain ⟨s, hs⟩ := hπ.hasRightInverse
-  let E := extensionBlockEquiv k r n 0
-  let S : (Fin (r n) →₀ MonoidAlgebra ℤ Q) →ₗ[ℤ] ExtensionTerm G k r n :=
+  let E := qB k r n 0
+  let S : (Fin (r n) →₀ MonoidAlgebra ℤ Q) →ₗ[ℤ] ql G k r n :=
     Finsupp.lsum ℤ fun i => (Finsupp.lsingle (E.symm (i, emptyShape k)).val).comp
       (MonoidAlgebra.mapDomainLinearMap ℤ ℤ s)
   have h : (extensionProjection π k r n).comp S = LinearMap.id := by
@@ -3698,13 +3698,13 @@ theorem extensionProjection_surjective (hπ : Function.Surjective π) (n : ℕ) 
     intro a
     simp only [LinearMap.comp_apply, LinearMap.id_apply, Finsupp.lsingle_apply,
       MonoidAlgebra.lsingle_apply, S]
-    have hp : quotientDegree k r n (E.symm (i, emptyShape k)).val = n :=
+    have hp : qA k r n (E.symm (i, emptyShape k)).val = n :=
       (E.symm (i, emptyShape k)).property
     rw [Finsupp.lsum_single, LinearMap.comp_apply, MonoidAlgebra.mapDomainLinearMap_single,
-      Finsupp.lsingle_apply, extensionProjection_single, dif_pos hp, hs q]
+      Finsupp.lsingle_apply, zD, dif_pos hp, hs q]
     have hE : E ⟨(E.symm (i, emptyShape k)).val, hp⟩ = (i, emptyShape k) :=
       E.apply_symm_apply (i, emptyShape k)
-    rw [show extensionBlockEquiv k r n 0 = E from rfl, hE]
+    rw [show qB k r n 0 = E from rfl, hE]
   intro x
   exact ⟨S x, LinearMap.congr_fun h x⟩
 
@@ -3715,51 +3715,51 @@ namespace OMA.Mo288986
 
 open Finsupp CategoryTheory
 
-def cubeFaceTerms (k n : ℕ) (c : CubeShape k (n + 1)) :
-    List (CubeShape k n × Option (Fin k) × ℤ) :=
-  (cubeFaces k n c).flatMap fun (b, a, z) => [(b, some a, z), (b, none, -z)]
+def zd (k n : ℕ) (c : qH k (n + 1)) :
+    List (qH k n × Option (Fin k) × ℤ) :=
+  (zy k n c).flatMap fun (b, a, z) => [(b, some a, z), (b, none, -z)]
 
-private def verticalRowsFromIndex (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
+private def qw (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
     (i : ExtensionIndex k r (n + 1)) :
-    List (Fin (ExtensionRank k r n) × Option (Fin k) × ℤ) :=
+    List (Fin (qJ k r n) × Option (Fin k) × ℤ) :=
   match h : i.1.val with
   | 0 => []
   | q + 1 =>
     let a : Fin (r (n - q)) := i.2.1.cast (congrArg r (by rw [h]; omega))
-    let c : CubeShape k (q + 1) := cast (congrArg (CubeShape k) h) i.2.2
-    (cubeFaceTerms k q c).map fun (b, a', z) =>
+    let c : qH k (q + 1) := cast (congrArg (qH k) h) i.2.2
+    (zd k q c).map fun (b, a', z) =>
       let j : Fin (n + 1) := ⟨q, by have := i.1.isLt; omega⟩
-      ((extensionIndexEquiv k r n).symm ⟨j, a, b⟩, a', z)
+      ((qS k r n).symm ⟨j, a, b⟩, a', z)
 
-def extensionVerticalRows (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (i : Fin (ExtensionRank k r (n + 1))) :
-    List (Fin (ExtensionRank k r n) × Option (Fin k) × ℤ) :=
-  verticalRowsFromIndex k r n (extensionIndexEquiv k r (n + 1) i)
+def qa (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
+    (i : Fin (qJ k r (n + 1))) :
+    List (Fin (qJ k r n) × Option (Fin k) × ℤ) :=
+  qw k r n (qS k r (n + 1) i)
 
 theorem extensionVerticalRows_at_block (k : ℕ) (r : ℕ → ℕ) (p q : ℕ)
-    (a : Fin (r p)) (c : CubeShape k (q + 1)) :
-    extensionVerticalRows k r (p + q) ((extensionBlockEquiv k r p (q + 1)).symm (a, c)).val =
-      (cubeFaceTerms k q c).map fun (b, ax, z) =>
-        (((extensionBlockEquiv k r p q).symm (a, b)).val, ax, z) := by
-  rw [extensionVerticalRows, extensionBlockEquiv_symm_val]
-  change verticalRowsFromIndex k r (p + q)
-    ((extensionIndexEquiv k r (p + (q + 1))) ((extensionIndexEquiv k r (p + (q + 1))).symm
+    (a : Fin (r p)) (c : qH k (q + 1)) :
+    qa k r (p + q) ((qB k r p (q + 1)).symm (a, c)).val =
+      (zd k q c).map fun (b, ax, z) =>
+        (((qB k r p q).symm (a, b)).val, ax, z) := by
+  rw [qa, extensionBlockEquiv_symm_val]
+  change qw k r (p + q)
+    ((qS k r (p + (q + 1))) ((qS k r (p + (q + 1))).symm
       ⟨⟨q + 1, by omega⟩, (a.cast (congrArg r (Nat.add_sub_cancel p (q + 1))).symm, c)⟩)) = _
   rw [Equiv.apply_symm_apply]
-  simp only [verticalRowsFromIndex, Fin.val_mk, Fin.cast_cast, cast_eq]
-  apply congrArg (fun f => (cubeFaceTerms k q c).map f)
+  simp only [qw, Fin.val_mk, Fin.cast_cast, cast_eq]
+  apply congrArg (fun f => (zd k q c).map f)
   funext t
   obtain ⟨b, ax, z⟩ := t
   rw [extensionBlockEquiv_symm_val]
 
 theorem extensionVerticalRows_preserve_degree (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (i : Fin (ExtensionRank k r (n + 1))) {t : Fin (ExtensionRank k r n) × Option (Fin k) × ℤ}
-    (ht : t ∈ extensionVerticalRows k r n i) :
-    quotientDegree k r n t.1 = quotientDegree k r (n + 1) i := by
-  unfold extensionVerticalRows at ht
-  unfold quotientDegree
-  generalize he : extensionIndexEquiv k r (n + 1) i = j at ht ⊢
-  unfold verticalRowsFromIndex at ht
+    (i : Fin (qJ k r (n + 1))) {t : Fin (qJ k r n) × Option (Fin k) × ℤ}
+    (ht : t ∈ qa k r n i) :
+    qA k r n t.1 = qA k r (n + 1) i := by
+  unfold qa at ht
+  unfold qA
+  generalize he : qS k r (n + 1) i = j at ht ⊢
+  unfold qw at ht
   split at ht
   · contradiction
   · rename_i q hq
@@ -3767,8 +3767,8 @@ theorem extensionVerticalRows_preserve_degree (k : ℕ) (r : ℕ → ℕ) (n : �
     simp only [Equiv.apply_symm_apply, Fin.val_mk, hq, Nat.succ_sub_succ_eq_sub]
 
 noncomputable def extensionVerticalColumn {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (axes : Fin k → G) (i : Fin (ExtensionRank k r (n + 1))) : ExtensionTerm G k r n :=
-  ((extensionVerticalRows k r n i).map fun (j, a, z) =>
+    (axes : Fin k → G) (i : Fin (qJ k r (n + 1))) : ql G k r n :=
+  ((qa k r n i).map fun (j, a, z) =>
     Finsupp.single j (MonoidAlgebra.single (a.elim 1 axes) z)).sum
 
 private theorem sum_over_flatMap {I A : Type*} [AddMonoid A] (l : List I) (f : I → List A) :
@@ -3778,18 +3778,18 @@ private theorem sum_over_flatMap {I A : Type*} [AddMonoid A] (l : List I) (f : I
   | cons i l ih => simp only [List.flatMap_cons, List.sum_append, ih, List.map_cons, List.sum_cons]
 
 theorem extensionVerticalColumn_at_block {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ) (p q : ℕ)
-    (axes : Fin k → G) (a : Fin (r p)) (c : CubeShape k (q + 1)) :
-    let E := extensionBlockEquiv k r p q
-    extensionVerticalColumn k r (p + q) axes ((extensionBlockEquiv k r p (q + 1)).symm (a, c)).val =
-      rowInclude (R := ℤ) (quotientDegree k r (p + q)) p
+    (axes : Fin k → G) (a : Fin (r p)) (c : qH k (q + 1)) :
+    let E := qB k r p q
+    extensionVerticalColumn k r (p + q) axes ((qB k r p (q + 1)).symm (a, c)).val =
+      rowInclude (R := ℤ) (qA k r (p + q)) p
         ((Finsupp.domLCongr (R := ℤ) E).symm (cubicalGroupColumn k q axes a c)) := by
   dsimp only
   rw [extensionVerticalColumn, extensionVerticalRows_at_block]
-  unfold cubeFaceTerms cubicalGroupColumn
+  unfold zd cubicalGroupColumn
   rw [List.map_map, List.map_flatMap, sum_over_flatMap]
   simp only [map_list_sum, List.map_map]
   apply congrArg List.sum
-  apply congrArg (fun f => (cubeFaces k q c).map f)
+  apply congrArg (fun f => (zy k q c).map f)
   funext t
   obtain ⟨b, i, z⟩ := t
   simp only [Function.comp_apply, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
@@ -3797,24 +3797,24 @@ theorem extensionVerticalColumn_at_block {G : Type} [Group G] (k : ℕ) (r : ℕ
     Finsupp.domLCongr_single, rowInclude_single, MonoidAlgebra.single_neg, Finsupp.single_neg]
 
 theorem extensionVerticalColumn_mem_filtration {G : Type} [Group G]
-    (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (axes : Fin k → G) (i : Fin (ExtensionRank k r (n + 1))) :
-    extensionVerticalColumn k r n axes i ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-      (quotientDegree k r (n + 1) i + 1) := by
+    (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (axes : Fin k → G) (i : Fin (qJ k r (n + 1))) :
+    extensionVerticalColumn k r n axes i ∈ qI (R := ℤ) (qA k r n)
+      (qA k r (n + 1) i + 1) := by
   unfold extensionVerticalColumn
-  let t := extensionVerticalRows k r n i
-  let D (t : Fin (ExtensionRank k r n) × Option (Fin k) × ℤ) : ExtensionTerm G k r n :=
+  let t := qa k r n i
+  let D (t : Fin (qJ k r n) × Option (Fin k) × ℤ) : ql G k r n :=
     Finsupp.single t.1 (MonoidAlgebra.single (t.2.1.elim 1 axes) t.2.2)
   change (t.map D).sum ∈ _
-  have h (u) (hu : u ∈ t) : D u ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-      (quotientDegree k r (n + 1) i + 1) :=
+  have h (u) (hu : u ∈ t) : D u ∈ qI (R := ℤ) (qA k r n)
+      (qA k r (n + 1) i + 1) :=
     Finsupp.single_mem_supported ℤ _
-      (show quotientDegree k r n u.1 < _ from (extensionVerticalRows_preserve_degree k r n i hu) ▸
+      (show qA k r n u.1 < _ from (extensionVerticalRows_preserve_degree k r n i hu) ▸
         Nat.lt_succ_self _)
-  have hs (ts : List (Fin (ExtensionRank k r n) × Option (Fin k) × ℤ))
-      (hm : ∀ u ∈ ts, D u ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-        (quotientDegree k r (n + 1) i + 1)) :
-      (ts.map D).sum ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-        (quotientDegree k r (n + 1) i + 1) := by
+  have hs (ts : List (Fin (qJ k r n) × Option (Fin k) × ℤ))
+      (hm : ∀ u ∈ ts, D u ∈ qI (R := ℤ) (qA k r n)
+        (qA k r (n + 1) i + 1)) :
+      (ts.map D).sum ∈ qI (R := ℤ) (qA k r n)
+        (qA k r (n + 1) i + 1) := by
     induction ts with
     | nil => exact Submodule.zero_mem _
     | cons u us ih =>
@@ -3832,33 +3832,33 @@ private theorem list_sum_eq_zero_of_mem {A : Type*} [AddMonoid A] (l : List A)
 
 theorem extensionProjection_verticalColumn {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (axes : Fin k → G)
-    (ha : ∀ ax, π (axes ax) = 1) (i : Fin (ExtensionRank k r (n + 1))) :
+    (ha : ∀ ax, π (axes ax) = 1) (i : Fin (qJ k r (n + 1))) :
     extensionProjection π k r n (extensionVerticalColumn k r n axes i) = 0 := by
-  unfold extensionVerticalColumn extensionVerticalRows verticalRowsFromIndex
+  unfold extensionVerticalColumn qa qw
   split
   · exact map_zero _
-  · simp only [cubeFaceTerms, List.map_map, List.map_flatMap, sum_over_flatMap]
+  · simp only [zd, List.map_map, List.map_flatMap, sum_over_flatMap]
     simp only [map_list_sum, List.map_map]
     apply list_sum_eq_zero_of_mem
     intro x hx
     obtain ⟨⟨b, ax, z⟩, _, rfl⟩ := List.mem_map.mp hx
     simp only [Function.comp_apply, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
-      Option.elim, map_add, extensionProjection_single, ha, map_one]
+      Option.elim, map_add, zD, ha, map_one]
     split
     · rw [MonoidAlgebra.single_neg, Finsupp.single_neg, add_neg_cancel]
     · exact zero_add _
 
 theorem augmentRows_extensionVerticalColumn {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ)
-    (n : ℕ) (axes : Fin k → G) (i : Fin (ExtensionRank k r (n + 1))) :
+    (n : ℕ) (axes : Fin k → G) (i : Fin (qJ k r (n + 1))) :
     augmentRows (extensionVerticalColumn k r n axes i) = 0 := by
-  have hs (j : Fin (ExtensionRank k r n)) (g : G) (a : ℤ) :
+  have hs (j : Fin (qJ k r n)) (g : G) (a : ℤ) :
       augmentRows (Finsupp.single j (MonoidAlgebra.single g a)) = Finsupp.single j a :=
     (Finsupp.mapRange_single (hf := sumGroupRing.map_zero)).trans
       (congrArg (Finsupp.single j) (sumGroupRing_single g a))
-  unfold extensionVerticalColumn extensionVerticalRows verticalRowsFromIndex
+  unfold extensionVerticalColumn qa qw
   split
   · exact map_zero _
-  · simp only [cubeFaceTerms, List.map_map, List.map_flatMap, sum_over_flatMap]
+  · simp only [zd, List.map_map, List.map_flatMap, sum_over_flatMap]
     simp only [map_list_sum, List.map_map]
     apply list_sum_eq_zero_of_mem
     intro x hx
@@ -3896,56 +3896,56 @@ abbrev QuotientTerm (Q : Type) [Group Q] (r : ℕ → ℕ) (n : ℕ) :=
   Fin (r n) →₀ MonoidAlgebra ℤ Q
 
 private theorem extensionProjection_comp_rowInclude (n : ℕ) :
-    (extensionProjection π k r n).comp (rowInclude (quotientDegree k r n) n) =
+    (extensionProjection π k r n).comp (rowInclude (qA k r n) n) =
       extensionBlockProjection π k r n := by
   apply LinearMap.ext
   intro x
-  exact congrArg (extensionBlockProjection π k r n) (rowRestrict_rowInclude (quotientDegree k r n) n x)
+  exact congrArg (extensionBlockProjection π k r n) (rowRestrict_rowInclude (qA k r n) n x)
 
 theorem exact_at_succ_of_extension (hπ : Function.Surjective π)
-    (d : ∀ n : ℕ, ExtensionTerm G k r (n + 1) →ₗ[ℤ] ExtensionTerm G k r n)
+    (d : ∀ n : ℕ, ql G k r (n + 1) →ₗ[ℤ] ql G k r n)
     (qd : ∀ n : ℕ, QuotientTerm Q r (n + 1) →ₗ[ℤ] QuotientTerm Q r n)
     (n : ℕ)
     (hsq : (d n).comp (d (n + 1)) = 0)
     (hq : Function.Exact (qd (n + 1)) (qd n))
     (hcomm : ∀ j ≤ n + 1, (extensionProjection π k r j).comp (d j) =
       (qd j).comp (extensionProjection π k r (j + 1)))
-    (hfil : ∀ j ≤ n + 1, ∀ b, ∀ x ∈ rowFiltration (R := ℤ) (quotientDegree k r (j + 1)) b,
-      d j x ∈ rowFiltration (R := ℤ) (quotientDegree k r j) b)
+    (hfil : ∀ j ≤ n + 1, ∀ b, ∀ x ∈ qI (R := ℤ) (qA k r (j + 1)) b,
+      d j x ∈ qI (R := ℤ) (qA k r j) b)
     (hblock : ∀ p q, p + q ≤ n + 1 →
-      rowBlockMap (quotientDegree k r (p + (q + 1))) (quotientDegree k r (p + q)) (d (p + q)) p =
+      rowBlockMap (qA k r (p + (q + 1))) (qA k r (p + q)) (d (p + q)) p =
         extensionBlockDifferential π k r e p q) :
     Function.Exact (d (n + 1)) (d n) := by
-  refine exact_of_row_blocks (quotientDegree k r (n + 2)) (quotientDegree k r (n + 1))
-    (quotientDegree k r n) (n + 1) (quotientDegree_le k r (n + 1))
+  refine exact_of_row_blocks (qA k r (n + 2)) (qA k r (n + 1))
+    (qA k r n) (n + 1) (quotientDegree_le k r (n + 1))
     (d (n + 1)) (d n) hsq (qd (n + 1)) (qd n) hq
     (extensionProjection π k r (n + 2)) (extensionProjection π k r (n + 1))
     (extensionProjection π k r n) (extensionProjection_surjective π k r hπ (n + 2))
     (hcomm (n + 1) le_rfl) (hcomm n (Nat.le_succ n)) ?_ ?_ (hfil _ le_rfl)
     (hfil _ (Nat.le_succ n)) ?_ ?_
   · intro x hx
-    simp only [extensionProjection, LinearMap.comp_apply, rowRestrict_eq_zero_of_mem _ _ hx, map_zero]
+    simp only [extensionProjection, LinearMap.comp_apply, zf _ _ hx, map_zero]
   · intro x
     simp only [extensionProjection, LinearMap.comp_apply, rowRestrict_rowInclude]
   · intro p hp
     obtain ⟨q, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt_succ hp)
-    change Function.Exact (rowBlockMap (quotientDegree k r (p + (q + 2)))
-      (quotientDegree k r (p + (q + 1))) (d (p + (q + 1))) p)
-      (rowBlockMap (quotientDegree k r (p + (q + 1))) (quotientDegree k r (p + q)) (d (p + q)) p)
+    change Function.Exact (rowBlockMap (qA k r (p + (q + 2)))
+      (qA k r (p + (q + 1))) (d (p + (q + 1))) p)
+      (rowBlockMap (qA k r (p + (q + 1))) (qA k r (p + q)) (d (p + q)) p)
     rw [hblock p (q + 1) le_rfl, hblock p q (Nat.le_succ _)]
     exact exact_extensionBlock π k r hπ e p q
   · rw [extensionProjection_comp_rowInclude]
-    rw [show rowBlockMap (quotientDegree k r (n + 2)) (quotientDegree k r (n + 1)) (d (n + 1)) (n + 1) =
+    rw [show rowBlockMap (qA k r (n + 2)) (qA k r (n + 1)) (d (n + 1)) (n + 1) =
       extensionBlockDifferential π k r e (n + 1) 0 from hblock (n + 1) 0 le_rfl]
     exact exact_extensionBlockProjection π k r hπ e (n + 1)
 
 theorem exact_at_zero_of_extension (hπ : Function.Surjective π)
-    (d : ExtensionTerm G k r 1 →ₗ[ℤ] ExtensionTerm G k r 0)
+    (d : ql G k r 1 →ₗ[ℤ] ql G k r 0)
     (qd : QuotientTerm Q r 1 →ₗ[ℤ] QuotientTerm Q r 0)
     (qε : QuotientTerm Q r 0 →ₗ[ℤ] ℤ)
     (hq : Function.Exact qd qε)
     (hcomm : (extensionProjection π k r 0).comp d = qd.comp (extensionProjection π k r 1))
-    (hblock : rowBlockMap (quotientDegree k r 1) (quotientDegree k r 0) d 0 =
+    (hblock : rowBlockMap (qA k r 1) (qA k r 0) d 0 =
       extensionBlockDifferential π k r e 0 0) :
     Function.Exact d (qε.comp (extensionProjection π k r 0)) := by
   intro x
@@ -3960,16 +3960,16 @@ theorem exact_at_zero_of_extension (hπ : Function.Surjective π)
       have hh := LinearMap.congr_fun hcomm y
       rw [LinearMap.comp_apply, LinearMap.comp_apply, hy, hv] at hh
       rw [hh, sub_self]
-    have ht' : extensionBlockProjection π k r 0 (rowRestrict (R := ℤ) (quotientDegree k r 0) 0 t) = 0 := ht
+    have ht' : extensionBlockProjection π k r 0 (rowRestrict (R := ℤ) (qA k r 0) 0 t) = 0 := ht
     obtain ⟨w, hw⟩ := (exact_extensionBlockProjection π k r hπ e 0
-      (rowRestrict (quotientDegree k r 0) 0 t)).mp ht'
+      (rowRestrict (qA k r 0) 0 t)).mp ht'
     rw [← hblock, rowBlockMap, LinearMap.comp_apply, LinearMap.comp_apply] at hw
-    refine ⟨y + rowInclude (R := ℤ) (quotientDegree k r 1) 0 w, ?_⟩
+    refine ⟨y + rowInclude (R := ℤ) (qA k r 1) 0 w, ?_⟩
     rw [map_add]
-    have hw' : d (rowInclude (R := ℤ) (quotientDegree k r 1) 0 w) = t := by
+    have hw' : d (rowInclude (R := ℤ) (qA k r 1) 0 w) = t := by
       apply Finsupp.ext
       intro i
-      have hi : quotientDegree k r 0 i = 0 := Nat.eq_zero_of_le_zero (quotientDegree_le k r 0 i)
+      have hi : qA k r 0 i = 0 := Nat.eq_zero_of_le_zero (quotientDegree_le k r 0 i)
       exact congrArg (fun z : ExtensionBlock G k r 0 0 => z ⟨i, hi⟩) hw
     rw [hw']
     dsimp only [t]
@@ -4033,20 +4033,20 @@ private theorem pairSearch_sound (data key fuel lo hi : ℕ) (value : ℕ × ℕ
           exact ⟨i, by omega, hi₁, ht⟩
     next _ => cases h
 
-private def tableBlock (d : ℕ) (bs : List (List ℕ)) (i : ℕ) : ℕ :=
+private def qj (d : ℕ) (bs : List (List ℕ)) (i : ℕ) : ℕ :=
   (((bs[i / 16]?).getD [])[i % 16]?).getD d
 
 private theorem tableBlock_default (d : ℕ) (bs : List (List ℕ)) (i : ℕ)
-    (h : 16 * bs.length ≤ i) : tableBlock d bs i = d := by
+    (h : 16 * bs.length ≤ i) : qj d bs i = d := by
   have hi : bs.length ≤ i / 16 := by omega
-  simp [tableBlock, List.getElem?_eq_none hi]
+  simp [qj, List.getElem?_eq_none hi]
 
 def packedPairRep (rows : List (List ℕ)) (pair : ℕ × ℕ) : ℕ × ℕ :=
-  let data := tableBlock 0 rows pair.1
+  let data := qj 0 rows pair.1
   (pairSearch data pair.2 10 0 (pairCount data)).getD pair
 
-def checkPairRepRow (test : ℕ → ℕ → ℕ → ℕ → Bool) (rows : List (List ℕ)) (i : ℕ) : Bool :=
-  let data := tableBlock 0 rows i
+def zk (test : ℕ → ℕ → ℕ → ℕ → Bool) (rows : List (List ℕ)) (i : ℕ) : Bool :=
+  let data := qj 0 rows i
   (List.range (pairCount data)).all fun j =>
     let (b, a', b') := pairEntry data j
     test i b a' b'
@@ -4054,10 +4054,10 @@ def checkPairRepRow (test : ℕ → ℕ → ℕ → ℕ → Bool) (rows : List (
 theorem packedPairRep_sound {G : Type} [Group G] (word : ℕ → G) (rows : List (List ℕ))
     (test : ℕ → ℕ → ℕ → ℕ → Bool)
     (ht : ∀ i j a b, test i j a b = true → word i * word j = word a * word b)
-    (h : ∀ i < 16 * rows.length, checkPairRepRow test rows i = true) (i j : ℕ) :
+    (h : ∀ i < 16 * rows.length, zk test rows i = true) (i j : ℕ) :
     word i * word j = word (packedPairRep rows (i, j)).1 * word (packedPairRep rows (i, j)).2 := by
   unfold packedPairRep
-  let data := tableBlock 0 rows i
+  let data := qj 0 rows i
   change _ = word ((pairSearch data j 10 0 (pairCount data)).getD (i, j)).1 *
     word ((pairSearch data j 10 0 (pairCount data)).getD (i, j)).2
   cases he : pairSearch data j 10 0 (pairCount data) with
@@ -4074,32 +4074,32 @@ theorem packedPairRep_sound {G : Type} [Group G] (word : ℕ → G) (rows : List
     rw [ht₂] at hr
     exact ht i j value.1 value.2 hr
 
-def unpackCoeffTable (data : ℕ) : CoeffTable := binaryCoeffTable data
+def unpackCoeffTable (data : ℕ) : zP := binaryCoeffTable data
 
-private def packedCoeffAt (bits : List (List ℕ)) (i : ℕ) : CoeffTable :=
-  unpackCoeffTable (tableBlock 17 bits i)
+private def qZ (bits : List (List ℕ)) (i : ℕ) : zP :=
+  unpackCoeffTable (qj 17 bits i)
 
-private def pcWordAt (words : Array PcWord) (i : ℕ) : PcWord := words[i]?.getD []
+private def zn (words : Array PcWord) (i : ℕ) : PcWord := words[i]?.getD []
 
-def checkWordCoefficients (words : Array PcWord) (bits : List (List ℕ)) (i : ℕ) : Bool :=
-  (evalPcTableFast (pcWordAt words i)).val == packedCoeffAt bits i
+def zs (words : Array PcWord) (bits : List (List ℕ)) (i : ℕ) : Bool :=
+  (zA (zn words i)).val == qZ bits i
 
 private theorem packedOne : unpackCoeffTable 17 = tableOne := by decide +kernel
 
 theorem checkedWordCoefficients (words : Array PcWord) (bits : List (List ℕ))
     (he : words.size ≤ 16 * bits.length)
-    (hword : ∀ i < 16 * bits.length, checkWordCoefficients words bits i = true) (i : ℕ) :
-    (evalPcTable (pcWordAt words i)).val = packedCoeffAt bits i := by
+    (hword : ∀ i < 16 * bits.length, zs words bits i = true) (i : ℕ) :
+    (zM (zn words i)).val = qZ bits i := by
   by_cases hi : i < 16 * bits.length
   · rw [evalPcTable_eq_fast]
     exact beq_iff_eq.mp (hword i hi)
   · have hi' : words.size ≤ i := by omega
-    rw [pcWordAt, packedCoeffAt, Array.getElem?_eq_none hi', tableBlock_default 17 bits i (by omega), packedOne]
+    rw [zn, qZ, Array.getElem?_eq_none hi', tableBlock_default 17 bits i (by omega), packedOne]
     rfl
 
 def checkWordProduct (bits : List (List ℕ)) (n i j a b : ℕ) : Bool :=
-  ((tableMul (packedCoeffAt bits i) (packedCoeffAt bits j)).take n) ==
-    ((tableMul (packedCoeffAt bits a) (packedCoeffAt bits b)).take n)
+  ((zT (qZ bits i) (qZ bits j)).take n) ==
+    ((zT (qZ bits a) (qZ bits b)).take n)
 
 private def packedSignedDigit (data i : ℕ) : ℤ :=
   let width := (data &&& 7) + 1
@@ -4115,64 +4115,64 @@ private theorem tableAt_unpackCoeffTable (data i : ℕ) :
   · rw [if_neg h, List.getElem?_map, List.getElem?_eq_none (by simpa using Nat.le_of_not_gt h)]
     rfl
 
-private def packedTableAt (data i : ℕ) : ℤ :=
+private def qf (data i : ℕ) : ℤ :=
   if i < 40 then packedSignedDigit data i else 0
 
 private theorem packedTableAt_eq (bits : List (List ℕ)) (i j : ℕ) :
-    packedTableAt (tableBlock 17 bits i) j = tableAt (packedCoeffAt bits i) j := by
-  rw [packedCoeffAt, tableAt_unpackCoeffTable]
+    qf (qj 17 bits i) j = tableAt (qZ bits i) j := by
+  rw [qZ, tableAt_unpackCoeffTable]
   rfl
 
 def checkWordProductFast (bits : List (List ℕ)) (n i j a b : ℕ) : Bool :=
   let coeff (i j : ℕ) (s : List (ℕ × ℕ)) :=
-    (s.map fun (p, q) => packedTableAt (tableBlock 17 bits i) p *
-      packedTableAt (tableBlock 17 bits j) q).sum
-  ((wordSplitTable.take n).map (coeff i j)) == ((wordSplitTable.take n).map (coeff a b))
+    (s.map fun (p, q) => qf (qj 17 bits i) p *
+      qf (qj 17 bits j) q).sum
+  ((zG.take n).map (coeff i j)) == ((zG.take n).map (coeff a b))
 
 theorem checkWordProductFast_eq (bits : List (List ℕ)) (n i j a b : ℕ) :
     checkWordProductFast bits n i j a b = checkWordProduct bits n i j a b := by
-  simp only [checkWordProductFast, checkWordProduct, tableMul, List.map_take, packedTableAt_eq]
+  simp only [checkWordProductFast, checkWordProduct, zT, List.map_take, packedTableAt_eq]
 
 -- Each block is the list of coefficients of words of one length, in lexicographic order.
 -- The stride spaces the digits so integer multiplication implements concatenation.
-private def digitCode (c : ℕ → ℤ) (start len stride : ℕ) : ℤ :=
+private def qn (c : ℕ → ℤ) (start len stride : ℕ) : ℤ :=
   (List.range' start len).foldr (fun i acc => c i + Int.ofNat (1 <<< (18 * stride)) * acc) 0
 
 private def productCode (x y : ℕ → ℤ) : ℤ × ℤ × ℤ × ℤ :=
   let x₀ := x 0
   let y₀ := y 0
-  let y₁ := digitCode y 1 3 1
-  let y₂ := digitCode y 4 9 1
+  let y₁ := qn y 1 3 1
+  let y₂ := qn y 4 9 1
   (x₀ * y₀,
-   x₀ * y₁ + digitCode x 1 3 1 * y₀,
-   x₀ * y₂ + digitCode x 1 3 3 * y₁ + digitCode x 4 9 1 * y₀,
-   x₀ * digitCode y 13 27 1 + digitCode x 1 3 9 * y₂ +
-     digitCode x 4 9 3 * y₁ + digitCode x 13 27 1 * y₀)
+   x₀ * y₁ + qn x 1 3 1 * y₀,
+   x₀ * y₂ + qn x 1 3 3 * y₁ + qn x 4 9 1 * y₀,
+   x₀ * qn y 13 27 1 + qn x 1 3 9 * y₂ +
+     qn x 4 9 3 * y₁ + qn x 13 27 1 * y₀)
 
 private def checkPackedProduct (bits : List (List ℕ)) (i j a b : ℕ) : Bool :=
-  let c (k : ℕ) := packedTableAt (tableBlock 17 bits (k % 512))
+  let c (k : ℕ) := qf (qj 17 bits (k % 512))
   productCode (c i) (c j) == productCode (c a) (c b)
 
 private def productCoeffs (x y : ℕ → ℤ) : List ℤ :=
-  wordSplitTable.map fun s => (s.map fun (p, q) => x p * y q).sum
+  zG.map fun s => (s.map fun (p, q) => x p * y q).sum
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem productCode_eq (x y : ℕ → ℤ) :
     productCode x y =
       (let v (i : ℕ) := ((productCoeffs x y)[i]?).getD 0
-       (v 0, digitCode v 1 3 1, digitCode v 4 9 1, digitCode v 13 27 1)) := by
+       (v 0, qn v 1 3 1, qn v 4 9 1, qn v 13 27 1)) := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals
-    simp only [productCode, digitCode, productCoeffs, wordSplitTable,
+    simp only [productCode, qn, productCoeffs, zG,
       List.range'_succ, List.range'_zero, List.foldr_cons, List.foldr_nil,
       List.map_cons, List.map_nil, List.getElem?_cons, Option.getD_some,
       List.sum_cons, List.sum_nil, Nat.reduceAdd, Nat.reduceMul, Nat.reduceSub,
       Nat.reduceEqDiff, Nat.reduceShiftLeft, if_true, if_false]
     ring
 
-private theorem packedTableAt_bound (data i : ℕ) : (packedTableAt data i).natAbs ≤ 128 := by
-  unfold packedTableAt packedSignedDigit
+private theorem packedTableAt_bound (data i : ℕ) : (qf data i).natAbs ≤ 128 := by
+  unfold qf packedSignedDigit
   split
   · have hw : (data &&& 7) + 1 ≤ 8 := by have := Nat.and_le_right (n := data) (m := 7); omega
     have hm : (1 <<< ((data &&& 7) + 1)) ≤ 256 := by
@@ -4195,19 +4195,19 @@ private theorem sumAbs_le {bound : ℕ} (xs : List ℤ) (h : ∀ x ∈ xs, x.nat
     exact (Int.natAbs_add_le _ _).trans (by omega)
 
 private theorem productCoeffs_bound (x y i : ℕ) :
-    (((productCoeffs (packedTableAt x) (packedTableAt y))[i]?).getD 0).natAbs ≤ 65536 := by
+    (((productCoeffs (qf x) (qf y))[i]?).getD 0).natAbs ≤ 65536 := by
   unfold productCoeffs
   rw [List.getElem?_map]
-  cases h : wordSplitTable[i]? with
+  cases h : zG[i]? with
   | none => simp
   | some s =>
-    change ((s.map fun (p, q) => packedTableAt x p * packedTableAt y q).sum).natAbs ≤ 65536
+    change ((s.map fun (p, q) => qf x p * qf y q).sum).natAbs ≤ 65536
     have hmem := List.mem_of_getElem? h
     have hlen := List.all_eq_true.mp
-      (show wordSplitTable.all (fun a => decide (a.length ≤ 4)) = true by decide +kernel) s hmem
+      (show zG.all (fun a => decide (a.length ≤ 4)) = true by decide +kernel) s hmem
     have hlen : s.length ≤ 4 := of_decide_eq_true hlen
     have hsum := sumAbs_le (bound := 16384)
-      (s.map fun (p, q) => packedTableAt x p * packedTableAt y q) (by
+      (s.map fun (p, q) => qf x p * qf y q) (by
         intro z hz
         obtain ⟨⟨p, q⟩, _, rfl⟩ := List.mem_map.mp hz
         rw [Int.natAbs_mul]
@@ -4217,13 +4217,13 @@ private theorem productCoeffs_bound (x y i : ℕ) :
 
 private theorem digitCode_inj {f g : ℕ → ℤ}
     (hf : ∀ i, (f i).natAbs ≤ 65536) (hg : ∀ i, (g i).natAbs ≤ 65536)
-    (start len : ℕ) (h : digitCode f start len 1 = digitCode g start len 1) :
+    (start len : ℕ) (h : qn f start len 1 = qn g start len 1) :
     ∀ i, start ≤ i → i < start + len → f i = g i := by
   induction len generalizing start with
   | zero => intro i hl hr; omega
   | succ n ih =>
-    change f start + (262144 : ℤ) * digitCode f (start + 1) n 1 =
-      g start + (262144 : ℤ) * digitCode g (start + 1) n 1 at h
+    change f start + (262144 : ℤ) * qn f (start + 1) n 1 =
+      g start + (262144 : ℤ) * qn g (start + 1) n 1 at h
     have hhead : f start = g start := by
       have := hf start
       have := hg start
@@ -4237,7 +4237,7 @@ private theorem checkPackedProduct_sound (bits : List (List ℕ)) (i j a b : ℕ
     (h : checkPackedProduct bits i j a b = true) :
     checkWordProductFast bits 40 (i % 512) (j % 512) (a % 512) (b % 512) = true := by
   unfold checkPackedProduct at h
-  let c (k : ℕ) := packedTableAt (tableBlock 17 bits (k % 512))
+  let c (k : ℕ) := qf (qj 17 bits (k % 512))
   change (productCode (c i) (c j) == productCode (c a) (c b)) = true at h
   have he := beq_iff_eq.mp h
   rw [productCode_eq, productCode_eq] at he
@@ -4245,10 +4245,10 @@ private theorem checkPackedProduct_sound (bits : List (List ℕ)) (i j a b : ℕ
   let v := productCoeffs (c a) (c b)
   let f (k : ℕ) := u[k]?.getD 0
   let g (k : ℕ) := v[k]?.getD 0
-  change (f 0, digitCode f 1 3 1, digitCode f 4 9 1, digitCode f 13 27 1) =
-    (g 0, digitCode g 1 3 1, digitCode g 4 9 1, digitCode g 13 27 1) at he
-  have hf := productCoeffs_bound (tableBlock 17 bits (i % 512)) (tableBlock 17 bits (j % 512))
-  have hg := productCoeffs_bound (tableBlock 17 bits (a % 512)) (tableBlock 17 bits (b % 512))
+  change (f 0, qn f 1 3 1, qn f 4 9 1, qn f 13 27 1) =
+    (g 0, qn g 1 3 1, qn g 4 9 1, qn g 13 27 1) at he
+  have hf := productCoeffs_bound (qj 17 bits (i % 512)) (qj 17 bits (j % 512))
+  have hg := productCoeffs_bound (qj 17 bits (a % 512)) (qj 17 bits (b % 512))
   have h₀ := congrArg Prod.fst he
   have h₁ := digitCode_inj (f := f) (g := g) hf hg 1 3 (congrArg (fun t => t.2.1) he)
   have h₂ := digitCode_inj (f := f) (g := g) hf hg 4 9 (congrArg (fun t => t.2.2.1) he)
@@ -4258,7 +4258,7 @@ private theorem checkPackedProduct_sound (bits : List (List ℕ)) (i j a b : ℕ
   apply List.ext_getElem
   · simp [u, v, productCoeffs]
   · intro k hku hkv
-    have hlen : wordSplitTable.length = 40 := rfl
+    have hlen : zG.length = 40 := rfl
     have hk : k < 40 := by simpa only [u, productCoeffs, List.length_map, hlen] using hku
     have hfg : f k = g k := by
       by_cases hzero : k = 0
@@ -4271,13 +4271,13 @@ private theorem checkPackedProduct_sound (bits : List (List ℕ)) (i j a b : ℕ
     simpa only [f, g, List.getElem?_eq_getElem hku, List.getElem?_eq_getElem hkv, Option.getD_some] using hfg
 
 private theorem truncCoeff_prefix_ext {u v : Trunc3}
-    (h : (truncCoeffs u).take 13 = (truncCoeffs v).take 13) :
+    (h : (qx u).take 13 = (qx v).take 13) :
     TruncAlg.restrict (show 2 ≤ 3 by decide) u =
       TruncAlg.restrict (show 2 ≤ 3 by decide) v := by
   apply TruncAlg.ext
   intro w
   let w' : {w : List (Fin 3) // w.length ≤ 3} := ⟨w.val, w.property.trans (by decide)⟩
-  have hw : w' ∈ boundedWords.take 13 := by
+  have hw : w' ∈ zi.take 13 := by
     obtain ⟨l, hl⟩ := w
     rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, l⟩⟩⟩
     · change (⟨[], by decide⟩ : {w : List (Fin 3) // w.length ≤ 3}) ∈ _
@@ -4287,53 +4287,53 @@ private theorem truncCoeff_prefix_ext {u v : Trunc3}
     · change (⟨[a, b], by simp⟩ : {w : List (Fin 3) // w.length ≤ 3}) ∈ _
       fin_cases a <;> fin_cases b <;> decide +kernel
     · simp at hl
-  simp only [truncCoeffs, ← List.map_take] at h
+  simp only [qx, ← List.map_take] at h
   obtain ⟨i, hi, he⟩ := List.getElem_of_mem hw
   have hd := congrArg (fun l : List ℤ => l[i]?) h
   simp only [List.getElem?_map, List.getElem?_eq_getElem hi, he, Option.map_some,
     Option.some.injEq] at hd
   exact hd
 
-theorem evalPcWord_product_eq_of_prefix {u v u' v' : PcWord} {a b a' b' : CoeffTable}
-    (ha : (evalPcTable u).val = a) (hb : (evalPcTable v).val = b)
-    (ha' : (evalPcTable u').val = a') (hb' : (evalPcTable v').val = b')
-    (h : (tableMul a b).take 13 = (tableMul a' b').take 13) :
-    evalPcWord 2 u * evalPcWord 2 v = evalPcWord 2 u' * evalPcWord 2 v' := by
-  have he := truncCoeff_prefix_ext (u := (freeNilpotentMagnus 3 3 (evalPcWord 3 u * evalPcWord 3 v)).val)
-    (v := (freeNilpotentMagnus 3 3 (evalPcWord 3 u' * evalPcWord 3 v')).val) (by
-      change (unitTable (freeNilpotentMagnus 3 3 (evalPcWord 3 u * evalPcWord 3 v))).val.take 13 =
-        (unitTable (freeNilpotentMagnus 3 3 (evalPcWord 3 u' * evalPcWord 3 v'))).val.take 13
-      simp only [map_mul, unitTable_mul, unitTable_evalPcWord, unitTableMul,
+theorem evalPcWord_product_eq_of_prefix {u v u' v' : PcWord} {a b a' b' : zP}
+    (ha : (zM u).val = a) (hb : (zM v).val = b)
+    (ha' : (zM u').val = a') (hb' : (zM v').val = b')
+    (h : (zT a b).take 13 = (zT a' b').take 13) :
+    qK 2 u * qK 2 v = qK 2 u' * qK 2 v' := by
+  have he := truncCoeff_prefix_ext (u := (qE 3 3 (qK 3 u * qK 3 v)).val)
+    (v := (qE 3 3 (qK 3 u' * qK 3 v')).val) (by
+      change (zB (qE 3 3 (qK 3 u * qK 3 v))).val.take 13 =
+        (zB (qE 3 3 (qK 3 u' * qK 3 v'))).val.take 13
+      simp only [map_mul, unitTable_mul, unitTable_evalPcWord, zJ,
         ha, hb, ha', hb', h])
-  let π := freeNilpotentProjection 3 (show 2 ≤ 3 by decide)
-  have he' : freeNilpotentMagnus 3 2 (π (evalPcWord 3 u * evalPcWord 3 v)) =
-      freeNilpotentMagnus 3 2 (π (evalPcWord 3 u' * evalPcWord 3 v')) := by
+  let π := qD 3 (show 2 ≤ 3 by decide)
+  have he' : qE 3 2 (π (qK 3 u * qK 3 v)) =
+      qE 3 2 (π (qK 3 u' * qK 3 v')) := by
     apply Units.ext
-    simp only [π, freeNilpotentMagnus_projection, Units.coe_map]
+    simp only [π, zx, Units.coe_map]
     exact he
   exact (by simpa only [π, map_mul, evalPcWord_project] using magnusInjective32 he')
 
 theorem checkWordProduct_sound₂ (words : Array PcWord) (bits : List (List ℕ))
-    (hw : ∀ i, (evalPcTable (pcWordAt words i)).val = packedCoeffAt bits i)
+    (hw : ∀ i, (zM (zn words i)).val = qZ bits i)
     (i j a b : ℕ) (h : checkWordProduct bits 13 i j a b = true) :
-    evalPcWord 2 (pcWordAt words i) * evalPcWord 2 (pcWordAt words j) =
-      evalPcWord 2 (pcWordAt words a) * evalPcWord 2 (pcWordAt words b) :=
+    qK 2 (zn words i) * qK 2 (zn words j) =
+      qK 2 (zn words a) * qK 2 (zn words b) :=
   evalPcWord_product_eq_of_prefix (hw i) (hw j) (hw a) (hw b) (beq_iff_eq.mp h)
 
-private theorem tableMul_length (a b : CoeffTable) : (tableMul a b).length = 40 := by
-  unfold tableMul
+private theorem tableMul_length (a b : zP) : (zT a b).length = 40 := by
+  unfold zT
   rw [List.length_map]
   rfl
 
 theorem checkWordProduct_sound₃ (words : Array PcWord) (bits : List (List ℕ))
-    (hw : ∀ i, (evalPcTable (pcWordAt words i)).val = packedCoeffAt bits i)
+    (hw : ∀ i, (zM (zn words i)).val = qZ bits i)
     (i j a b : ℕ) (h : checkWordProduct bits 40 i j a b = true) :
-    evalPcWord 3 (pcWordAt words i) * evalPcWord 3 (pcWordAt words j) =
-      evalPcWord 3 (pcWordAt words a) * evalPcWord 3 (pcWordAt words b) := by
+    qK 3 (zn words i) * qK 3 (zn words j) =
+      qK 3 (zn words a) * qK 3 (zn words b) := by
   apply evalPcWord_product_eq_of_table (hw i) (hw j) (hw a) (hw b)
   have ht := beq_iff_eq.mp h
-  change ((tableMul (packedCoeffAt bits i) (packedCoeffAt bits j)).take 40) =
-    ((tableMul (packedCoeffAt bits a) (packedCoeffAt bits b)).take 40) at ht
+  change ((zT (qZ bits i) (qZ bits j)).take 40) =
+    ((zT (qZ bits a) (qZ bits b)).take 40) at ht
   simpa only [List.take_of_length_le (tableMul_length _ _).le] using ht
 end OMA.Mo288986
 
@@ -4360,15 +4360,15 @@ private theorem radixPartition_perm {I : Type*} (key : I → ℕ) (bits : ℕ) (
     · simp only [radixPartition, List.partition_eq_filter_filter]
       exact ((ih _).append (ih _)).trans (List.filter_append_perm _ _)
 
-def radixConsolidate {I : Type*} [DecidableEq I] (key : I → ℕ) (ts : List (I × ℤ)) :
+def zY {I : Type*} [DecidableEq I] (key : I → ℕ) (ts : List (I × ℤ)) :
     List (I × ℤ) :=
   combineSparse (radixPartition (key ∘ Prod.fst) 30 ts)
 
 theorem sum_radixConsolidate {I A : Type*} [DecidableEq I] [AddCommGroup A] (key : I → ℕ)
     (v : I → A) (ts : List (I × ℤ)) :
-    ((radixConsolidate key ts).map fun t => t.2 • v t.1).sum =
+    ((zY key ts).map fun t => t.2 • v t.1).sum =
       (ts.map fun t => t.2 • v t.1).sum := by
-  rw [radixConsolidate, sum_combineSparse]
+  rw [zY, sum_combineSparse]
   exact ((radixPartition_perm _ _ _).map _).sum_eq
 end OMA.Mo288986
 
@@ -4381,7 +4381,7 @@ noncomputable def liftColumns {G I J : Type} [Group G]
     (I →₀ MonoidAlgebra ℤ G) →ₗ[ℤ] J →₀ MonoidAlgebra ℤ G :=
   (Rep.freeLift ℤ G (Rep.free ℤ G J) c).hom.toLinearMap
 
-theorem liftColumns_single {G I J : Type} [Group G] (c : I → J →₀ MonoidAlgebra ℤ G)
+theorem zW {G I J : Type} [Group G] (c : I → J →₀ MonoidAlgebra ℤ G)
     (i : I) (g : G) (a : ℤ) :
     liftColumns c (Finsupp.single i (MonoidAlgebra.single g a)) =
       a • Representation.free ℤ G J g (c i) :=
@@ -4397,8 +4397,8 @@ private theorem free_apply_at {G J : Type} [Group G] (g : G) (x : J →₀ Monoi
   rw [h, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
 
 theorem free_mem_rowFiltration {G J : Type} [Group G] (q : J → ℕ) (b : ℕ)
-    (g : G) (x : J →₀ MonoidAlgebra ℤ G) (hx : x ∈ rowFiltration (R := ℤ) q b) :
-    Representation.free ℤ G J g x ∈ rowFiltration (R := ℤ) q b := by
+    (g : G) (x : J →₀ MonoidAlgebra ℤ G) (hx : x ∈ qI (R := ℤ) q b) :
+    Representation.free ℤ G J g x ∈ qI (R := ℤ) q b := by
   rw [mem_rowFiltration_iff] at hx ⊢
   intro j hj
   rw [free_apply_at, hx j hj, map_zero]
@@ -4413,15 +4413,15 @@ theorem rowRestrict_free_action {G J : Type} [Group G] (q : J → ℕ) (b : ℕ)
 
 theorem liftColumns_preserve_rowFiltration {G I J : Type} [Group G]
     (p : I → ℕ) (q : J → ℕ) (c : I → J →₀ MonoidAlgebra ℤ G)
-    (h : ∀ i, c i ∈ rowFiltration (R := ℤ) q (p i + 1))
-    (b : ℕ) (x : I →₀ MonoidAlgebra ℤ G) (hx : x ∈ rowFiltration (R := ℤ) p b) :
-    liftColumns c x ∈ rowFiltration (R := ℤ) q b := by
+    (h : ∀ i, c i ∈ qI (R := ℤ) q (p i + 1))
+    (b : ℕ) (x : I →₀ MonoidAlgebra ℤ G) (hx : x ∈ qI (R := ℤ) p b) :
+    liftColumns c x ∈ qI (R := ℤ) q b := by
   refine map_rowFiltration_of_columns p q (liftColumns c) ?_ b hx
   intro i a
   induction a using MonoidAlgebra.induction_on with
   | of g =>
     change liftColumns c (Finsupp.single i (MonoidAlgebra.single g 1)) ∈ _
-    rw [liftColumns_single, one_smul]
+    rw [zW, one_smul]
     exact free_mem_rowFiltration q _ g _ (h i)
   | add a₁ a₂ h₁ h₂ =>
     rw [Finsupp.single_add, map_add]
@@ -4431,9 +4431,9 @@ theorem liftColumns_preserve_rowFiltration {G I J : Type} [Group G]
     exact Submodule.smul_mem _ a ha
 
 theorem decodeColumn_mem_rowFiltration {G J : Type} [Group G]
-    (q : J → ℕ) (b : ℕ) (row : ℕ → J) (word : ℕ → G) (terms : List SparseTerm)
+    (q : J → ℕ) (b : ℕ) (row : ℕ → J) (word : ℕ → G) (terms : List qF)
     (h : ∀ t ∈ terms, q (row t.1) < b) :
-    decodeColumn row word terms ∈ rowFiltration (R := ℤ) q b := by
+    decodeColumn row word terms ∈ qI (R := ℤ) q b := by
   induction terms with
   | nil => exact Submodule.zero_mem _
   | cons t ts ih =>
@@ -4452,7 +4452,7 @@ theorem liftColumns_comp_eq_zero {G I J K : Type} [Group G]
   apply LinearMap.ext
   intro z
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-    liftColumns_single, LinearMap.zero_apply, map_smul]
+    zW, LinearMap.zero_apply, map_smul]
   have he : liftColumns a (Representation.free ℤ G J g (c i)) =
       Representation.free ℤ G K g (liftColumns a (c i)) :=
     LinearMap.congr_fun ((Rep.freeLift ℤ G (Rep.free ℤ G K) a).hom.isIntertwining' g) (c i)
@@ -4460,7 +4460,7 @@ theorem liftColumns_comp_eq_zero {G I J K : Type} [Group G]
 
 private theorem extensionProjection_free_action {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (g : G) (x : ExtensionTerm G k r n) :
+    (g : G) (x : ql G k r n) :
     extensionProjection π k r n (Representation.free ℤ G _ g x) =
       Representation.free ℤ Q _ (π g) (extensionProjection π k r n x) := by
   let a := extensionProjection π k r n
@@ -4473,7 +4473,7 @@ private theorem extensionProjection_free_action {G Q : Type} [Group G] [Group Q]
     apply LinearMap.ext
     intro z
     simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-      free_action_single, a, extensionProjection_single, map_mul]
+      free_action_single, a, zD, map_mul]
     split
     · rw [free_action_single]
     · rw [map_zero]
@@ -4481,11 +4481,11 @@ private theorem extensionProjection_free_action {G Q : Type} [Group G] [Group Q]
 
 theorem extensionProjection_liftColumns {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (c : Fin (ExtensionRank k r (n + 1)) → ExtensionTerm G k r n)
+    (c : Fin (qJ k r (n + 1)) → ql G k r n)
     (cq : Fin (r (n + 1)) → Fin (r n) →₀ MonoidAlgebra ℤ Q)
     (h : ∀ i, extensionProjection π k r n (c i) =
-      if h : quotientDegree k r (n + 1) i = n + 1 then
-        cq (extensionBlockEquiv k r (n + 1) 0 ⟨i, h⟩).1
+      if h : qA k r (n + 1) i = n + 1 then
+        cq (qB k r (n + 1) 0 ⟨i, h⟩).1
       else 0) :
     (extensionProjection π k r n).comp (liftColumns c) =
       (liftColumns cq).comp (extensionProjection π k r (n + 1)) := by
@@ -4496,9 +4496,9 @@ theorem extensionProjection_liftColumns {G Q : Type} [Group G] [Group Q]
   apply LinearMap.ext
   intro z
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-    liftColumns_single, map_smul, extensionProjection_free_action, extensionProjection_single, h]
+    zW, map_smul, extensionProjection_free_action, zD, h]
   split
-  · rw [liftColumns_single]
+  · rw [zW]
   · rw [map_zero, smul_zero, map_zero]
 
 theorem rowBlockMap_liftColumns {G I J : Type} [Group G]
@@ -4512,7 +4512,7 @@ theorem rowBlockMap_liftColumns {G I J : Type} [Group G]
   apply LinearMap.ext
   intro z
   simp only [rowBlockMap, LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-    liftColumns_single, rowInclude_single, map_smul, rowRestrict_free_action]
+    zW, rowInclude_single, map_smul, rowRestrict_free_action]
 
 private theorem domLCongr_free_action {G I J : Type} [Group G] (e : I ≃ J) (g : G)
     (x : I →₀ MonoidAlgebra ℤ G) :
@@ -4538,29 +4538,29 @@ private theorem reindex_liftColumns {G I J I' J' : Type} [Group G]
   apply LinearMap.ext
   intro z
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-    liftColumns_single, LinearEquiv.coe_coe, Finsupp.domLCongr_single, map_smul,
+    zW, LinearEquiv.coe_coe, Finsupp.domLCongr_single, map_smul,
     domLCongr_free_action]
 
 theorem extensionBlockDifferential_liftColumns {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
     (p q : ℕ) :
     let axes (a : Fin k) := (e (Multiplicative.ofAdd (Pi.single a 1)) : G)
-    let E₀ := extensionBlockEquiv k r p q
-    let E₁ := extensionBlockEquiv k r p (q + 1)
+    let E₀ := qB k r p q
+    let E₁ := qB k r p (q + 1)
     extensionBlockDifferential π k r e p q =
       liftColumns (fun i => (Finsupp.domLCongr (R := ℤ) E₀).symm
         (cubicalGroupColumn k q axes (E₁ i).1 (E₁ i).2)) := by
   dsimp only
-  exact reindex_liftColumns (extensionBlockEquiv k r p (q + 1)) (extensionBlockEquiv k r p q)
+  exact reindex_liftColumns (qB k r p (q + 1)) (qB k r p q)
     (fun t => cubicalGroupColumn k q (fun a => (e (Multiplicative.ofAdd (Pi.single a 1)) : G)) t.1 t.2)
 
 theorem rowBlockMap_of_verticalColumns {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
-    (p q : ℕ) (correction : Fin (ExtensionRank k r (p + (q + 1))) → ExtensionTerm G k r (p + q))
-    (hc : ∀ i, correction i ∈ rowFiltration (R := ℤ) (quotientDegree k r (p + q))
-      (quotientDegree k r (p + (q + 1)) i)) :
+    (p q : ℕ) (correction : Fin (qJ k r (p + (q + 1))) → ql G k r (p + q))
+    (hc : ∀ i, correction i ∈ qI (R := ℤ) (qA k r (p + q))
+      (qA k r (p + (q + 1)) i)) :
     let axes (a : Fin k) := (e (Multiplicative.ofAdd (Pi.single a 1)) : G)
-    rowBlockMap (quotientDegree k r (p + (q + 1))) (quotientDegree k r (p + q))
+    rowBlockMap (qA k r (p + (q + 1))) (qA k r (p + q))
       (liftColumns (fun i => extensionVerticalColumn k r (p + q) axes i + correction i)) p =
         extensionBlockDifferential π k r e p q := by
   dsimp only
@@ -4569,9 +4569,9 @@ theorem rowBlockMap_of_verticalColumns {G Q : Type} [Group G] [Group Q]
   funext i
   have hi := hc i.val
   rw [i.property] at hi
-  rw [map_add, rowRestrict_eq_zero_of_mem _ _ hi, add_zero]
-  obtain ⟨⟨a, c⟩, rfl⟩ := (extensionBlockEquiv k r p (q + 1)).symm.surjective i
-  rw [(extensionBlockEquiv k r p (q + 1)).apply_symm_apply, extensionVerticalColumn_at_block,
+  rw [map_add, zf _ _ hi, add_zero]
+  obtain ⟨⟨a, c⟩, rfl⟩ := (qB k r p (q + 1)).symm.surjective i
+  rw [(qB k r p (q + 1)).apply_symm_apply, extensionVerticalColumn_at_block,
     rowRestrict_rowInclude]
 end OMA.Mo288986
 
@@ -4580,34 +4580,34 @@ namespace OMA.Mo288986
 open OMA.S_mo_288986
 
 theorem kernel21Generator_val_index (j : Fin 3) :
-    (kernel21Generator j : FreeNilpotent 3 2) =
-      freeNilpotentN3Generator 2 ⟨j.val + 3, by omega⟩ := by
+    (qX j : FreeNilpotent 3 2) =
+      qG 2 ⟨j.val + 3, by omega⟩ := by
   fin_cases j <;> rfl
 
 theorem kernel32Generator_val_index (j : Fin 8) :
-    (kernel32Generator j : FreeNilpotent 3 3) =
-      freeNilpotentN3Generator 3 ⟨j.val + 6, by omega⟩ := by
+    (qW j : FreeNilpotent 3 3) =
+      qG 3 ⟨j.val + 6, by omega⟩ := by
   fin_cases j <;> rfl
 
 theorem n3Generator_eq_one_class_two (i : Fin 14) (h : 6 ≤ i.val) :
-    freeNilpotentN3Generator 2 i = 1 := by
+    qG 2 i = 1 := by
   let j : Fin 8 := ⟨i.val - 6, by omega⟩
   have he : (⟨j.val + 6, by omega⟩ : Fin 14) = i := Fin.ext (by dsimp [j]; omega)
-  have hh := (kernel32Generator j).property
-  change freeNilpotentProjection 3 (Nat.le_succ 2) (kernel32Generator j : FreeNilpotent 3 3) = 1 at hh
+  have hh := (qW j).property
+  change qD 3 (Nat.le_succ 2) (qW j : FreeNilpotent 3 3) = 1 at hh
   rw [kernel32Generator_val_index, he, freeNilpotentProjection_n3Generator] at hh
   exact hh
 
 theorem n3Generator_eq_one_class_one (i : Fin 14) (h : 3 ≤ i.val) :
-    freeNilpotentN3Generator 1 i = 1 := by
+    qG 1 i = 1 := by
   by_cases hl : i.val < 6
   · let j : Fin 3 := ⟨i.val - 3, by omega⟩
     have he : (⟨j.val + 3, by omega⟩ : Fin 14) = i := Fin.ext (by dsimp [j]; omega)
-    have hh := (kernel21Generator j).property
-    change freeNilpotentProjection 3 (Nat.le_succ 1) (kernel21Generator j : FreeNilpotent 3 2) = 1 at hh
+    have hh := (qX j).property
+    change qD 3 (Nat.le_succ 1) (qX j : FreeNilpotent 3 2) = 1 at hh
     rw [kernel21Generator_val_index, he, freeNilpotentProjection_n3Generator] at hh
     exact hh
-  · have hh := congrArg (freeNilpotentProjection 3 (Nat.le_succ 1))
+  · have hh := congrArg (qD 3 (Nat.le_succ 1))
       (n3Generator_eq_one_class_two i (Nat.le_of_not_gt hl))
     simpa only [freeNilpotentProjection_n3Generator, map_one] using hh
 
@@ -4615,8 +4615,8 @@ def cutPcWord (limit : ℕ) (w : PcWord) : PcWord :=
   w.filter fun t => t.1.val < limit
 
 private theorem evalPcWord_cut (n limit : ℕ)
-    (h : ∀ i : Fin 14, limit ≤ i.val → freeNilpotentN3Generator n i = 1) (w : PcWord) :
-    evalPcWord n (cutPcWord limit w) = evalPcWord n w := by
+    (h : ∀ i : Fin 14, limit ≤ i.val → qG n i = 1) (w : PcWord) :
+    qK n (cutPcWord limit w) = qK n w := by
   induction w with
   | nil => rfl
   | cons t w ih =>
@@ -4625,20 +4625,20 @@ private theorem evalPcWord_cut (n limit : ℕ)
     · have hcons : cutPcWord limit ((i, z) :: w) = (i, z) :: cutPcWord limit w := by
         simp [cutPcWord, hi]
       rw [hcons]
-      simp only [evalPcWord, List.map_cons, List.prod_cons] at ih ⊢
+      simp only [qK, List.map_cons, List.prod_cons] at ih ⊢
       rw [ih]
     · have hcons : cutPcWord limit ((i, z) :: w) = cutPcWord limit w := by
         simp [cutPcWord, hi]
       rw [hcons, ih]
-      simp [evalPcWord, h i (Nat.le_of_not_gt hi)]
+      simp [qK, h i (Nat.le_of_not_gt hi)]
 
 theorem evalPcWord_cut_to_two (w : PcWord) :
-    evalPcWord 2 (cutPcWord 6 w) = freeNilpotentProjection 3 (Nat.le_succ 2) (evalPcWord 3 w) :=
+    qK 2 (cutPcWord 6 w) = qD 3 (Nat.le_succ 2) (qK 3 w) :=
   (evalPcWord_cut 2 6 n3Generator_eq_one_class_two w).trans
     (evalPcWord_project (Nat.le_succ 2) w).symm
 
 theorem evalPcWord_cut_to_one (w : PcWord) :
-    evalPcWord 1 (cutPcWord 3 w) = freeNilpotentProjection 3 (Nat.le_succ 1) (evalPcWord 2 w) :=
+    qK 1 (cutPcWord 3 w) = qD 3 (Nat.le_succ 1) (qK 2 w) :=
   (evalPcWord_cut 1 3 n3Generator_eq_one_class_one w).trans
     (evalPcWord_project (Nat.le_succ 1) w).symm
 end OMA.Mo288986
@@ -4648,11 +4648,11 @@ namespace OMA.Mo288986
 open Finsupp
 
 def quotientColumnTerms (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (row : ℕ → Fin (ExtensionRank k r n)) (word : ℕ → PcWord) (cut : PcWord → PcWord)
-    (terms : List SparseTerm) : List ((Fin (r n) × PcWord) × ℤ) :=
+    (row : ℕ → Fin (qJ k r n)) (word : ℕ → PcWord) (cut : PcWord → PcWord)
+    (terms : List qF) : List ((Fin (r n) × PcWord) × ℤ) :=
   terms.filterMap fun (i, j, z) =>
-    if h : quotientDegree k r n (row i) = n then
-      some (((extensionBlockEquiv k r n 0 ⟨row i, h⟩).1, cut (word j)), z)
+    if h : qA k r n (row i) = n then
+      some (((qB k r n 0 ⟨row i, h⟩).1, cut (word j)), z)
     else none
 
 noncomputable def decodeWordTerms {Q I : Type} [Group Q] (eval : PcWord → Q)
@@ -4660,9 +4660,9 @@ noncomputable def decodeWordTerms {Q I : Type} [Group Q] (eval : PcWord → Q)
   (terms.map fun t => t.2 • Finsupp.single t.1.1 (MonoidAlgebra.single (eval t.1.2) 1)).sum
 
 theorem extensionProjection_decodeColumn {G Q : Type} [Group G] [Group Q]
-    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (row : ℕ → Fin (ExtensionRank k r n))
+    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (row : ℕ → Fin (qJ k r n))
     (word : ℕ → PcWord) (eval : PcWord → G) (evalQ : PcWord → Q) (cut : PcWord → PcWord)
-    (hcut : ∀ w, π (eval w) = evalQ (cut w)) (terms : List SparseTerm) :
+    (hcut : ∀ w, π (eval w) = evalQ (cut w)) (terms : List qF) :
     extensionProjection π k r n (decodeColumn row (eval ∘ word) terms) =
       decodeWordTerms evalQ (quotientColumnTerms k r n row word cut terms) := by
   induction terms with
@@ -4671,7 +4671,7 @@ theorem extensionProjection_decodeColumn {G Q : Type} [Group G] [Group Q]
     obtain ⟨i, j, z⟩ := t
     change extensionProjection π k r n (Finsupp.single (row i) (MonoidAlgebra.single (eval (word j)) z) +
       decodeColumn row (eval ∘ word) ts) = _
-    rw [map_add, ih, extensionProjection_single, hcut]
+    rw [map_add, ih, zD, hcut]
     simp only [quotientColumnTerms, List.filterMap_cons]
     split
     · simp [decodeWordTerms, Finsupp.smul_single, MonoidAlgebra.smul_single]
@@ -4679,7 +4679,7 @@ theorem extensionProjection_decodeColumn {G Q : Type} [Group G] [Group Q]
 
 theorem decodeWordTerms_add_eq_zero {Q I : Type} [Group Q] [DecidableEq I]
     (eval : PcWord → Q) (ts us : List ((I × PcWord) × ℤ)) (key : I × PcWord → ℕ)
-    (h : radixConsolidate key (ts ++ us) = []) :
+    (h : zY key (ts ++ us) = []) :
     decodeWordTerms eval ts = -decodeWordTerms eval us := by
   have hsum := sum_radixConsolidate key (fun (i, w) =>
     (Finsupp.single i (MonoidAlgebra.single (eval w) 1) : I →₀ MonoidAlgebra ℤ Q)) (ts ++ us)
@@ -4687,12 +4687,12 @@ theorem decodeWordTerms_add_eq_zero {Q I : Type} [Group Q] [DecidableEq I]
   exact eq_neg_of_add_eq_zero_left hsum.symm
 
 theorem extensionProjection_eq_zero_of_mem_filtration {G Q : Type} [Group G] [Group Q]
-    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n b : ℕ) (x : ExtensionTerm G k r n)
-    (h : x ∈ rowFiltration (R := ℤ) (quotientDegree k r n) b) (hb : b ≤ n) :
+    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n b : ℕ) (x : ql G k r n)
+    (h : x ∈ qI (R := ℤ) (qA k r n) b) (hb : b ≤ n) :
     extensionProjection π k r n x = 0 := by
-  have h' : x ∈ rowFiltration (R := ℤ) (quotientDegree k r n) n :=
+  have h' : x ∈ qI (R := ℤ) (qA k r n) n :=
     Finsupp.supported_mono (fun _ hx => Nat.lt_of_lt_of_le hx hb) h
-  rw [extensionProjection, LinearMap.comp_apply, rowRestrict_eq_zero_of_mem _ _ h', map_zero]
+  rw [extensionProjection, LinearMap.comp_apply, zf _ _ h', map_zero]
 end OMA.Mo288986
 
 namespace OMA.Mo288986
@@ -4721,12 +4721,12 @@ noncomputable def baseAxes (i : Fin 3) : N31 :=
   baseLattice (Multiplicative.ofAdd (Pi.single i 1))
 
 theorem baseAxes_generator (i : Fin 3) :
-    baseAxes i = freeNilpotentN3Generator 1 (i.castLE (by decide)) := by
-  have h : baseAxes i = freeNilpotentMk 3 1 (FreeGroup.of i) :=
+    baseAxes i = qG 1 (i.castLE (by decide)) := by
+  have h : baseAxes i = qk 3 1 (FreeGroup.of i) :=
     (freeNilpotentOneEquiv 3).symm_apply_eq.mpr (freeNilpotentOneEquiv_generator 3 i).symm
   exact h.trans (by fin_cases i <;> rfl)
 
-abbrev BaseTerm (n : ℕ) := PUnit.{1} × CubeShape 3 n →₀ MonoidAlgebra ℤ N31
+abbrev BaseTerm (n : ℕ) := PUnit.{1} × qH 3 n →₀ MonoidAlgebra ℤ N31
 
 noncomputable def baseDifferential (n : ℕ) : BaseTerm (n + 1) →ₗ[ℤ] BaseTerm n :=
   cubicalGroupDifferential 3 n baseAxes
@@ -4741,7 +4741,7 @@ noncomputable def baseAugmentation : BaseTerm 0 →ₗ[ℤ] ℤ :=
 private theorem baseCosets_differential (n : ℕ) :
     (baseCosets n).toLinearMap.comp (baseDifferential n) =
       (Finsupp.mapRange.linearMap ((cubicalResolution 3).differential n)).comp (baseCosets (n + 1)).toLinearMap :=
-  cosetBlockEquiv_cubicalGroupDifferential baseπ baseSection baseSection_right 3 n baseLattice
+  zr baseπ baseSection baseSection_right 3 n baseLattice
 
 private theorem baseCosets_augmentation :
     baseAugmentation =
@@ -4760,7 +4760,7 @@ theorem exact_baseDifferential (n : ℕ) :
     (baseCosets (n + 1)).toAddEquiv (baseCosets n).toAddEquiv
     (f₁₂ := (baseDifferential (n + 1)).toAddMonoidHom) (f₂₃ := (baseDifferential n).toAddMonoidHom)
     (g₁₂ := d.toAddMonoidHom) (g₂₃ := f.toAddMonoidHom) hd hf).mp
-    (exact_finsupp_mapRange _ _ ((cubicalResolution 3).exact_differential n))
+    (qh _ _ ((cubicalResolution 3).exact_differential n))
 
 theorem exact_baseAugmentation : Function.Exact (baseDifferential 0) baseAugmentation := by
   let e := (Finsupp.uniqueLinearEquiv ℤ ℤ unitPair).symm
@@ -4778,25 +4778,25 @@ theorem exact_baseAugmentation : Function.Exact (baseDifferential 0) baseAugment
     (g₁₂ := d.toAddMonoidHom) (g₂₃ := f.toAddMonoidHom)
     (congrArg LinearMap.toAddMonoidHom (baseCosets_differential 0).symm)
     (congrArg LinearMap.toAddMonoidHom h.symm)).mp
-    (exact_finsupp_mapRange _ _ (cubicalResolution 3).exact_augmentation)
+    (qh _ _ (cubicalResolution 3).exact_augmentation)
 
-noncomputable def baseNumbering (n : ℕ) : Fin (cubeShapeRank 3 n) ≃ PUnit.{1} × CubeShape 3 n where
+noncomputable def baseNumbering (n : ℕ) : Fin (qQ 3 n) ≃ PUnit.{1} × qH 3 n where
   toFun i := (PUnit.unit, cubeShapeFinEquiv 3 n i)
   invFun x := (cubeShapeFinEquiv 3 n).symm x.2
   left_inv := (cubeShapeFinEquiv 3 n).symm_apply_apply
   right_inv x := Prod.ext (Subsingleton.elim _ _) ((cubeShapeFinEquiv 3 n).apply_symm_apply x.2)
 
 private noncomputable def numberBaseRows (n : ℕ) :
-    (Fin (cubeShapeRank 3 n) →₀ MonoidAlgebra ℤ N31) ≃ₗ[ℤ] BaseTerm n :=
+    (Fin (qQ 3 n) →₀ MonoidAlgebra ℤ N31) ≃ₗ[ℤ] BaseTerm n :=
   Finsupp.domLCongr (baseNumbering n)
 
 noncomputable def numberedBaseDifferential (n : ℕ) :
-    (Fin (cubeShapeRank 3 (n + 1)) →₀ MonoidAlgebra ℤ N31) →ₗ[ℤ]
-      Fin (cubeShapeRank 3 n) →₀ MonoidAlgebra ℤ N31 :=
+    (Fin (qQ 3 (n + 1)) →₀ MonoidAlgebra ℤ N31) →ₗ[ℤ]
+      Fin (qQ 3 n) →₀ MonoidAlgebra ℤ N31 :=
   (numberBaseRows n).symm.toLinearMap.comp ((baseDifferential n).comp (numberBaseRows (n + 1)).toLinearMap)
 
 noncomputable def numberedBaseAugmentation :
-    (Fin (cubeShapeRank 3 0) →₀ MonoidAlgebra ℤ N31) →ₗ[ℤ] ℤ :=
+    (Fin (qQ 3 0) →₀ MonoidAlgebra ℤ N31) →ₗ[ℤ] ℤ :=
   baseAugmentation.comp (numberBaseRows 0).toLinearMap
 
 theorem exact_numberedBaseDifferential (n : ℕ) :
@@ -4831,46 +4831,46 @@ namespace OMA.Mo288986
 
 open Finsupp
 
-private theorem cubeShapeRank_zero (k : ℕ) : cubeShapeRank k 0 = 1 := by
+private theorem cubeShapeRank_zero (k : ℕ) : qQ k 0 = 1 := by
   induction k with
   | zero => rfl
   | succ k ih => exact ih
 
 theorem extensionBlockEquiv_top_val (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (a : Fin (r n)) (c : CubeShape k 0) :
-    (((extensionBlockEquiv k r n 0).symm (a, c)).val).val = a.val := by
+    (a : Fin (r n)) (c : qH k 0) :
+    (((qB k r n 0).symm (a, c)).val).val = a.val := by
   rw [extensionBlockEquiv_symm_val]
-  rw [extensionIndexEquiv, Equiv.symm_trans, Equiv.trans_apply, Equiv.symm_symm, finSigmaFinEquiv_apply]
-  have aux (b : Fin (cubeShapeRank k 0)) : b.val = 0 :=
+  rw [qS, Equiv.symm_trans, Equiv.trans_apply, Equiv.symm_symm, finSigmaFinEquiv_apply]
+  have aux (b : Fin (qQ k 0)) : b.val = 0 :=
     Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (b.isLt.trans_eq (cubeShapeRank_zero k)))
-  change (∑ i : Fin 0, _) + (_ + cubeShapeRank k 0 * a.val) = a.val
+  change (∑ i : Fin 0, _) + (_ + qQ k 0 * a.val) = a.val
   rw [aux]
   simp [cubeShapeRank_zero]
 
 theorem quotientDegree_eq_top_iff (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (i : Fin (ExtensionRank k r n)) :
-    quotientDegree k r n i = n ↔ i.val < r n := by
+    (i : Fin (qJ k r n)) :
+    qA k r n i = n ↔ i.val < r n := by
   constructor
   · intro h
-    let j := extensionBlockEquiv k r n 0 ⟨i, h⟩
-    have hj : (extensionBlockEquiv k r n 0).symm j = ⟨i, h⟩ :=
-      (extensionBlockEquiv k r n 0).symm_apply_apply _
+    let j := qB k r n 0 ⟨i, h⟩
+    have hj : (qB k r n 0).symm j = ⟨i, h⟩ :=
+      (qB k r n 0).symm_apply_apply _
     have hv := extensionBlockEquiv_top_val k r n j.1 j.2
     rw [Prod.mk.eta, hj] at hv
     exact hv ▸ j.1.isLt
   · intro hi
-    let e := extensionBlockEquiv k r n 0
+    let e := qB k r n 0
     let j := e.symm (⟨i.val, hi⟩, emptyShape k)
     have hji : j.val = i := Fin.ext (extensionBlockEquiv_top_val k r n ⟨i.val, hi⟩ _)
     exact hji ▸ j.property
 
 theorem extensionBlockEquiv_top_fst (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (i : Fin (ExtensionRank k r n)) (h : quotientDegree k r n i = n) :
-    (extensionBlockEquiv k r n 0 ⟨i, h⟩).1.val = i.val := by
-  let e := extensionBlockEquiv k r n 0
+    (i : Fin (qJ k r n)) (h : qA k r n i = n) :
+    (qB k r n 0 ⟨i, h⟩).1.val = i.val := by
+  let e := qB k r n 0
   let j := e ⟨i, h⟩
   have hv := extensionBlockEquiv_top_val k r n j.1 j.2
-  rw [Prod.mk.eta, show (extensionBlockEquiv k r n 0).symm j = ⟨i, h⟩ from e.symm_apply_apply _] at hv
+  rw [Prod.mk.eta, show (qB k r n 0).symm j = ⟨i, h⟩ from e.symm_apply_apply _] at hv
   exact hv.symm
 
 theorem lmapDomain_decodeWordTerms {G I J : Type} [Group G] (f : I → J)
@@ -4885,7 +4885,7 @@ theorem lmapDomain_decodeWordTerms {G I J : Type} [Group G] (f : I → J)
   simp [Finsupp.lmapDomain_apply]
 
 theorem decodeWordTerms_column {G I : Type} [Group G] (row : ℕ → I)
-    (words : ℕ → PcWord) (eval : PcWord → G) (ts : List SparseTerm) :
+    (words : ℕ → PcWord) (eval : PcWord → G) (ts : List qF) :
     decodeColumn row (eval ∘ words) ts =
       decodeWordTerms eval (ts.map fun (i, w, z) => ((row i, words w), z)) := by
   unfold decodeColumn decodeWordTerms
@@ -4898,12 +4898,12 @@ theorem decodeWordTerms_column {G I : Type} [Group G] (row : ℕ → I)
   rfl
 
 def projectRawTerms (r : ℕ) (row : ℕ → ℕ) (word : ℕ → PcWord) (cut : PcWord → PcWord)
-    (ts : List SparseTerm) : List ((ℕ × PcWord) × ℤ) :=
+    (ts : List qF) : List ((ℕ × PcWord) × ℤ) :=
   ts.filterMap fun (i, w, z) => if row i < r then some ((row i, cut (word w)), z) else none
 
 theorem projectRawTerms_eq (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (row : ℕ → Fin (ExtensionRank k r n)) (word : ℕ → PcWord) (cut : PcWord → PcWord)
-    (ts : List SparseTerm) :
+    (row : ℕ → Fin (qJ k r n)) (word : ℕ → PcWord) (cut : PcWord → PcWord)
+    (ts : List qF) :
     (quotientColumnTerms k r n row word cut ts).map (fun ((i, w), z) => ((i.val, w), z)) =
       projectRawTerms (r n) (fun i => (row i).val) word cut ts := by
   induction ts with
@@ -4911,19 +4911,19 @@ theorem projectRawTerms_eq (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
   | cons t ts ih =>
     obtain ⟨i, j, z⟩ := t
     simp only [quotientColumnTerms, projectRawTerms, List.filterMap_cons]
-    by_cases h : quotientDegree k r n (row i) = n
+    by_cases h : qA k r n (row i) = n
     · rw [dif_pos h, if_pos ((quotientDegree_eq_top_iff k r n _).mp h), List.map_cons,
         extensionBlockEquiv_top_fst]
       exact congrArg (List.cons ((row i |>.val, cut (word j)), z)) ih
     · rw [dif_neg h, if_neg (fun h' => h ((quotientDegree_eq_top_iff k r n _).mpr h'))]
       exact ih
 
-theorem extensionProjection_decode_eq_neg_of_raw {G Q : Type} [Group G] [Group Q]
-    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (row : ℕ → Fin (ExtensionRank k r n))
+theorem zp {G Q : Type} [Group G] [Group Q]
+    (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (n : ℕ) (row : ℕ → Fin (qJ k r n))
     (words : ℕ → PcWord) (eval : PcWord → G) (evalQ : PcWord → Q) (cut : PcWord → PcWord)
-    (hcut : ∀ w, π (eval w) = evalQ (cut w)) (ts : List SparseTerm)
+    (hcut : ∀ w, π (eval w) = evalQ (cut w)) (ts : List qF)
     (qs : List ((Fin (r n) × PcWord) × ℤ)) (key : ℕ × PcWord → ℕ)
-    (h : radixConsolidate key (projectRawTerms (r n) (fun i => (row i).val) words cut ts ++
+    (h : zY key (projectRawTerms (r n) (fun i => (row i).val) words cut ts ++
       qs.map (fun ((i, w), z) => ((i.val, w), z))) = []) :
     extensionProjection π k r n (decodeColumn row (eval ∘ words) ts) =
       -decodeWordTerms evalQ qs := by
@@ -4957,10 +4957,10 @@ theorem extensionProjection_aug {G Q : Type} [Group G] [Group Q]
   intro g
   apply LinearMap.ext
   intro z
-  have hi : quotientDegree k r 0 i = 0 :=
+  have hi : qA k r 0 i = 0 :=
     Nat.eq_zero_of_le_zero (quotientDegree_le k r 0 i)
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply,
-    extensionProjection_single, dif_pos hi, ringRowsAugmentation_single]
+    zD, dif_pos hi, ringRowsAugmentation_single]
 
 private theorem exact_neg_left {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
     [AddCommGroup C] (d : A →ₗ[ℤ] B) (e : B →ₗ[ℤ] C) (h : Function.Exact d e) :
@@ -4983,25 +4983,25 @@ variable (π : G →* Q) (k : ℕ) (r : ℕ → ℕ)
 variable (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
 
 abbrev CorrectionColumns (G : Type) [Group G] (k : ℕ) (r : ℕ → ℕ) :=
-  ∀ n, Fin (ExtensionRank k r (n + 1)) → ExtensionTerm G k r n
+  ∀ n, Fin (qJ k r (n + 1)) → ql G k r n
 
 noncomputable def verticalCorrectionColumns (c : CorrectionColumns G k r)
-    (n : ℕ) (i : Fin (ExtensionRank k r (n + 1))) : ExtensionTerm G k r n :=
+    (n : ℕ) (i : Fin (qJ k r (n + 1))) : ql G k r n :=
   extensionVerticalColumn k r n (fun a => (e (Multiplicative.ofAdd (Pi.single a 1)) : G)) i + c n i
 
 noncomputable def verticalCorrectionDifferential (c : CorrectionColumns G k r) (n : ℕ) :
-    ExtensionTerm G k r (n + 1) →ₗ[ℤ] ExtensionTerm G k r n :=
+    ql G k r (n + 1) →ₗ[ℤ] ql G k r n :=
   liftColumns (verticalCorrectionColumns π k r e c n)
 
 variable (c : CorrectionColumns G k r)
 variable (cq : ∀ n, Fin (r (n + 1)) → QuotientTerm Q r n)
 
 theorem verticalCorrection_comm (n : ℕ)
-    (hc : ∀ i, c n i ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-      (quotientDegree k r (n + 1) i))
-    (hp : ∀ i (h : quotientDegree k r (n + 1) i = n + 1),
+    (hc : ∀ i, c n i ∈ qI (R := ℤ) (qA k r n)
+      (qA k r (n + 1) i))
+    (hp : ∀ i (h : qA k r (n + 1) i = n + 1),
       extensionProjection π k r n (c n i) =
-        -cq n (extensionBlockEquiv k r (n + 1) 0 ⟨i, h⟩).1) :
+        -cq n (qB k r (n + 1) 0 ⟨i, h⟩).1) :
     (extensionProjection π k r n).comp (verticalCorrectionDifferential π k r e c n) =
       (-liftColumns (cq n)).comp (extensionProjection π k r (n + 1)) := by
   have eqNeg : liftColumns (fun i => -cq n i) = -liftColumns (cq n) := by
@@ -5012,7 +5012,7 @@ theorem verticalCorrection_comm (n : ℕ)
     apply LinearMap.ext
     intro z
     simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, MonoidAlgebra.lsingle_apply, LinearMap.neg_apply,
-      liftColumns_single, map_neg, smul_neg]
+      zW, map_neg, smul_neg]
   rw [← eqNeg]
   apply extensionProjection_liftColumns π k r n
   intro i
@@ -5024,11 +5024,11 @@ theorem verticalCorrection_comm (n : ℕ)
       (Nat.le_of_lt_succ (lt_of_le_of_ne (quotientDegree_le k r _ _) (by assumption)))
 
 theorem verticalCorrection_fil (n b : ℕ)
-    (hc : ∀ i, c n i ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-      (quotientDegree k r (n + 1) i)) :
-    ∀ x ∈ rowFiltration (R := ℤ) (quotientDegree k r (n + 1)) b,
+    (hc : ∀ i, c n i ∈ qI (R := ℤ) (qA k r n)
+      (qA k r (n + 1) i)) :
+    ∀ x ∈ qI (R := ℤ) (qA k r (n + 1)) b,
       verticalCorrectionDifferential π k r e c n x ∈
-        rowFiltration (R := ℤ) (quotientDegree k r n) b := by
+        qI (R := ℤ) (qA k r n) b := by
   apply liftColumns_preserve_rowFiltration
   intro i
   apply Submodule.add_mem
@@ -5037,11 +5037,11 @@ theorem verticalCorrection_fil (n b : ℕ)
 
 theorem exact_verticalCorrection_zero (hπ : Function.Surjective π)
     (hq : Function.Exact (liftColumns (cq 0)) ringRowsAugmentation)
-    (hc : ∀ i, c 0 i ∈ rowFiltration (R := ℤ) (quotientDegree k r 0)
-      (quotientDegree k r 1 i))
-    (hp : ∀ i (h : quotientDegree k r 1 i = 1),
+    (hc : ∀ i, c 0 i ∈ qI (R := ℤ) (qA k r 0)
+      (qA k r 1 i))
+    (hp : ∀ i (h : qA k r 1 i = 1),
       extensionProjection π k r 0 (c 0 i) =
-        -cq 0 (extensionBlockEquiv k r 1 0 ⟨i, h⟩).1) :
+        -cq 0 (qB k r 1 0 ⟨i, h⟩).1) :
     Function.Exact (verticalCorrectionDifferential π k r e c 0) ringRowsAugmentation := by
   rw [← extensionProjection_aug π k r]
   exact exact_at_zero_of_extension π k r e hπ _ _ ringRowsAugmentation
@@ -5052,11 +5052,11 @@ theorem exact_verticalCorrection_succ (hπ : Function.Surjective π) (n : ℕ)
     (hsq : (verticalCorrectionDifferential π k r e c n).comp
       (verticalCorrectionDifferential π k r e c (n + 1)) = 0)
     (hq : Function.Exact (liftColumns (cq (n + 1))) (liftColumns (cq n)))
-    (hc : ∀ m ≤ n + 1, ∀ i, c m i ∈ rowFiltration (R := ℤ) (quotientDegree k r m)
-      (quotientDegree k r (m + 1) i))
-    (hp : ∀ m ≤ n + 1, ∀ i (h : quotientDegree k r (m + 1) i = m + 1),
+    (hc : ∀ m ≤ n + 1, ∀ i, c m i ∈ qI (R := ℤ) (qA k r m)
+      (qA k r (m + 1) i))
+    (hp : ∀ m ≤ n + 1, ∀ i (h : qA k r (m + 1) i = m + 1),
       extensionProjection π k r m (c m i) =
-        -cq m (extensionBlockEquiv k r (m + 1) 0 ⟨i, h⟩).1) :
+        -cq m (qB k r (m + 1) 0 ⟨i, h⟩).1) :
     Function.Exact (verticalCorrectionDifferential π k r e c (n + 1))
       (verticalCorrectionDifferential π k r e c n) :=
   exact_at_succ_of_extension π k r e hπ _ (fun m => -liftColumns (cq m)) n hsq
@@ -5073,31 +5073,31 @@ namespace OMA.Mo288986
 open Finsupp
 open OMA.S_mo_288986
 
-private def baseShapeRow (n : ℕ) (b : CubeShape 3 n) : Fin (cubeShapeRank 3 n) :=
-  ⟨(cubeShapeOrder 3 n).idxOf b, List.idxOf_lt_length_iff.mpr (mem_cubeShapeOrder 3 n b)⟩
+private def baseShapeRow (n : ℕ) (b : qH 3 n) : Fin (qQ 3 n) :=
+  ⟨(qU 3 n).idxOf b, List.idxOf_lt_length_iff.mpr (zw 3 n b)⟩
 
-private theorem baseShapeRow_eq (n : ℕ) (b : CubeShape 3 n) :
+private theorem baseShapeRow_eq (n : ℕ) (b : qH 3 n) :
     baseShapeRow n b = (baseNumbering n).symm (PUnit.unit, b) := by
   apply (cubeShapeFinEquiv 3 n).injective
-  change (cubeShapeOrder 3 n)[(cubeShapeOrder 3 n).idxOf b]'_ =
+  change (qU 3 n)[(qU 3 n).idxOf b]'_ =
     cubeShapeFinEquiv 3 n ((cubeShapeFinEquiv 3 n).symm b)
   rw [Equiv.apply_symm_apply]
   exact List.getElem_idxOf _
 
-def numberedBaseWordTerms (n : ℕ) (i : Fin (cubeShapeRank 3 (n + 1))) :
-    List ((Fin (cubeShapeRank 3 n) × PcWord) × ℤ) :=
-  let shape := (cubeShapeOrder 3 (n + 1))[i.val]'i.isLt
-  (cubeFaceTerms 3 n shape).map fun (b, a, z) =>
+def zR (n : ℕ) (i : Fin (qQ 3 (n + 1))) :
+    List ((Fin (qQ 3 n) × PcWord) × ℤ) :=
+  let shape := (qU 3 (n + 1))[i.val]'i.isLt
+  (zd 3 n shape).map fun (b, a, z) =>
     ((baseShapeRow n b, a.elim [] (fun t => [(t.castLE (by decide), 1)])), z)
 
 private theorem eval_base_axis (a : Fin 3) :
-    evalPcWord 1 [(a.castLE (by decide), 1)] = baseAxes a := by
+    qK 1 [(a.castLE (by decide), 1)] = baseAxes a := by
   rw [baseAxes_generator]
-  simp [evalPcWord]
+  simp [qK]
 
-theorem numberedBaseDifferential_eq_liftColumns (n : ℕ) :
+theorem zK (n : ℕ) :
     numberedBaseDifferential n =
-      liftColumns (fun i => decodeWordTerms (evalPcWord 1) (numberedBaseWordTerms n i)) := by
+      liftColumns (fun i => decodeWordTerms (qK 1) (zR n i)) := by
   have hd : numberedBaseDifferential n =
       liftColumns (fun i => (numberBaseRows n).symm
         (cubicalGroupColumn 3 n baseAxes PUnit.unit ((baseNumbering (n + 1) i).2))) := by
@@ -5107,22 +5107,22 @@ theorem numberedBaseDifferential_eq_liftColumns (n : ℕ) :
   rw [hd]
   apply congrArg liftColumns
   funext i
-  unfold cubicalGroupColumn numberedBaseWordTerms decodeWordTerms cubeFaceTerms
+  unfold cubicalGroupColumn zR decodeWordTerms zd
   simp only [map_list_sum, List.map_map, List.map_flatMap]
   rw [sum_over_flatMap]
   apply congrArg List.sum
-  apply congrArg (fun f => (cubeFaces 3 n ((baseNumbering (n + 1) i).2)).map f)
+  apply congrArg (fun f => (zy 3 n ((baseNumbering (n + 1) i).2)).map f)
   funext t
   rcases t with ⟨b, a, z⟩
   simp only [Function.comp_def, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
-    Option.elim, eval_base_axis, show evalPcWord 1 [] = 1 from rfl,
+    Option.elim, eval_base_axis, show qK 1 [] = 1 from rfl,
     Finsupp.domLCongr_symm, baseShapeRow_eq,
     Finsupp.smul_single, MonoidAlgebra.smul_single, smul_eq_mul, mul_one,
     sub_eq_add_neg, MonoidAlgebra.single_neg, Finsupp.single_neg, numberBaseRows, map_add,
     map_neg, Finsupp.domLCongr_single]
 
 theorem numberedBaseAugmentation_eq : numberedBaseAugmentation =
-    (ringRowsAugmentation : (Fin (cubeShapeRank 3 0) →₀ MonoidAlgebra ℤ (FreeNilpotent 3 1)) →ₗ[ℤ] ℤ) := by
+    (ringRowsAugmentation : (Fin (qQ 3 0) →₀ MonoidAlgebra ℤ (FreeNilpotent 3 1)) →ₗ[ℤ] ℤ) := by
   apply Finsupp.lhom_ext'
   intro i
   apply MonoidAlgebra.lhom_ext'
@@ -5146,36 +5146,36 @@ namespace OMA.Mo288986
 open Finsupp
 open OMA.S_mo_288986
 
-def numberedRow {m : ℕ} (h : 0 < m) (i : ℕ) : Fin m :=
+def qp {m : ℕ} (h : 0 < m) (i : ℕ) : Fin m :=
   ⟨i % m, Nat.mod_lt _ h⟩
 
-theorem numberedRow_val {m : ℕ} (h : 0 < m) (i : Fin m) : numberedRow h i.val = i :=
+theorem numberedRow_val {m : ℕ} (h : 0 < m) (i : Fin m) : qp h i.val = i :=
   Fin.ext (Nat.mod_eq_of_lt i.isLt)
 
 theorem decodeColumn_append {G I : Type} [Group G] (row : ℕ → I) (word : ℕ → G)
-    (ts us : List SparseTerm) :
+    (ts us : List qF) :
     decodeColumn row word (ts ++ us) = decodeColumn row word ts + decodeColumn row word us := by
   rw [decodeColumn, List.map_append, List.sum_append]
   rfl
 
-def sparseVerticalData (k : ℕ) (r : ℕ → ℕ) (axes : Fin k → ℕ) (n i : ℕ) : List SparseTerm :=
-  if h : i < ExtensionRank k r (n + 1) then
-    (extensionVerticalRows k r n ⟨i, h⟩).map fun (j, ax, z) => (j.val, ax.elim 0 axes, z)
+def zu (k : ℕ) (r : ℕ → ℕ) (axes : Fin k → ℕ) (n i : ℕ) : List qF :=
+  if h : i < qJ k r (n + 1) then
+    (qa k r n ⟨i, h⟩).map fun (j, ax, z) => (j.val, ax.elim 0 axes, z)
   else []
 
 theorem decode_sparseVerticalData {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
     (axisCodes : Fin k → ℕ) (word : ℕ → G) (h0 : word 0 = 1)
-    (h : 0 < ExtensionRank k r n) (i : Fin (ExtensionRank k r (n + 1))) :
-    decodeColumn (numberedRow h) word (sparseVerticalData k r axisCodes n i.val) =
+    (h : 0 < qJ k r n) (i : Fin (qJ k r (n + 1))) :
+    decodeColumn (qp h) word (zu k r axisCodes n i.val) =
       extensionVerticalColumn k r n (word ∘ axisCodes) i := by
-  rw [sparseVerticalData, dif_pos i.isLt]
+  rw [zu, dif_pos i.isLt]
   unfold decodeColumn extensionVerticalColumn
   rw [List.map_map]
   apply congrArg List.sum
-  apply congrArg (fun f => (extensionVerticalRows k r n i).map f)
+  apply congrArg (fun f => (qa k r n i).map f)
   funext t
   rcases t with ⟨j, a, z⟩
-  change Finsupp.single (numberedRow h j.val) (MonoidAlgebra.single (word (a.elim 0 axisCodes)) z) =
+  change Finsupp.single (qp h j.val) (MonoidAlgebra.single (word (a.elim 0 axisCodes)) z) =
     Finsupp.single j (MonoidAlgebra.single (a.elim 1 (word ∘ axisCodes)) z)
   rw [numberedRow_val]
   cases a with
@@ -5183,32 +5183,32 @@ theorem decode_sparseVerticalData {G : Type} [Group G] (k : ℕ) (r : ℕ → �
   | some _ => rfl
 
 noncomputable def decodeCorrectionData {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ)
-    (word : ℕ → G) (data : ℕ → ℕ → List SparseTerm) : CorrectionColumns G k r :=
-  fun n i => if h : 0 < ExtensionRank k r n then
-    decodeColumn (numberedRow h) word (data n i.val)
+    (word : ℕ → G) (data : ℕ → ℕ → List qF) : CorrectionColumns G k r :=
+  fun n i => if h : 0 < qJ k r n then
+    decodeColumn (qp h) word (data n i.val)
   else 0
 
-def checkCorrectionSupport (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (data : ℕ → ℕ → List SparseTerm) (j : ℕ) : Bool :=
-  if hi : j < ExtensionRank k r (n + 1) then
-    if hr : 0 < ExtensionRank k r n then
+def zO (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
+    (data : ℕ → ℕ → List qF) (j : ℕ) : Bool :=
+  if hi : j < qJ k r (n + 1) then
+    if hr : 0 < qJ k r n then
       (data n j).all fun t =>
-        decide (quotientDegree k r n (numberedRow hr t.1) < quotientDegree k r (n + 1) ⟨j, hi⟩)
+        decide (qA k r n (qp hr t.1) < qA k r (n + 1) ⟨j, hi⟩)
     else true
   else true
 
 theorem checkedCorrectionSupport {G : Type} [Group G] (k : ℕ) (r : ℕ → ℕ) (n : ℕ)
-    (word : ℕ → G) (data : ℕ → ℕ → List SparseTerm)
-    (h : ∀ i : Fin (ExtensionRank k r (n + 1)), checkCorrectionSupport k r n data i.val = true)
-    (i : Fin (ExtensionRank k r (n + 1))) :
-    decodeCorrectionData k r word data n i ∈ rowFiltration (R := ℤ) (quotientDegree k r n)
-      (quotientDegree k r (n + 1) i) := by
+    (word : ℕ → G) (data : ℕ → ℕ → List qF)
+    (h : ∀ i : Fin (qJ k r (n + 1)), zO k r n data i.val = true)
+    (i : Fin (qJ k r (n + 1))) :
+    decodeCorrectionData k r word data n i ∈ qI (R := ℤ) (qA k r n)
+      (qA k r (n + 1) i) := by
   unfold decodeCorrectionData
   split
   · rename_i hr
     apply decodeColumn_mem_rowFiltration
     have hi := h i
-    rw [checkCorrectionSupport, dif_pos i.isLt, dif_pos hr] at hi
+    rw [zO, dif_pos i.isLt, dif_pos hr] at hi
     intro t ht
     exact of_decide_eq_true (List.all_eq_true.mp hi t ht)
   · exact Submodule.zero_mem _
@@ -5217,10 +5217,10 @@ theorem verticalCorrectionColumns_eq_decode {G Q : Type} [Group G] [Group Q]
     (π : G →* Q) (k : ℕ) (r : ℕ → ℕ) (e : Multiplicative (Fin k → ℤ) ≃* π.ker)
     (axes : Fin k → ℕ) (word : ℕ → G) (h0 : word 0 = 1)
     (ha : ∀ a, word (axes a) = (e (Multiplicative.ofAdd (Pi.single a 1)) : G))
-    (data : ℕ → ℕ → List SparseTerm) (n : ℕ) (hr : 0 < ExtensionRank k r n)
-    (i : Fin (ExtensionRank k r (n + 1))) :
+    (data : ℕ → ℕ → List qF) (n : ℕ) (hr : 0 < qJ k r n)
+    (i : Fin (qJ k r (n + 1))) :
     verticalCorrectionColumns π k r e (decodeCorrectionData k r word data) n i =
-      decodeColumn (numberedRow hr) word (sparseVerticalData k r axes n i.val ++ data n i.val) := by
+      decodeColumn (qp hr) word (zu k r axes n i.val ++ data n i.val) := by
   rw [verticalCorrectionColumns, decodeCorrectionData, dif_pos hr, decodeColumn_append,
     decode_sparseVerticalData k r n axes word h0 hr i]
   have he : word ∘ axes = fun a => (e (Multiplicative.ofAdd (Pi.single a 1)) : G) := funext ha
@@ -5264,28 +5264,28 @@ private theorem uncodeProduct_codeProduct (r : ℕ) (p : ℕ × ℕ) :
     · change ((r * 512 + p.1 % 512) * 512 + p.2 % 512) % 512 = p.2 % 512
       omega
 
-private def encodedRuns {I : Type} (lower : I → List SparseTerm) (row : ℕ → I)
-    (upper : List SparseTerm) (m : ℕ) : List (ℕ × List (ℕ × ℤ)) :=
+private def encodedRuns {I : Type} (lower : I → List qF) (row : ℕ → I)
+    (upper : List qF) (m : ℕ) : List (ℕ × List (ℕ × ℤ)) :=
   upper.map fun u =>
     (260, (lower (row u.1)).map fun s =>
       (codeProduct s.1 (normalizedPair m u.2.1 s.2.1), u.2.2 * s.2.2))
 
-private theorem encodedRuns_flatten {I : Type} (lower : I → List SparseTerm) (row : ℕ → I)
-    (upper : List SparseTerm) (m : ℕ) :
+private theorem encodedRuns_flatten {I : Type} (lower : I → List qF) (row : ℕ → I)
+    (upper : List qF) (m : ℕ) :
     (encodedRuns lower row upper m).flatMap Prod.snd =
-      (expandSparseColumn lower row upper).map (fun (t, z) =>
+      (zL lower row upper).map (fun (t, z) =>
         (codeProduct t.1 (normalizedPair m t.2.1 t.2.2), z)) := by
-  simp [encodedRuns, expandSparseColumn, List.flatMap_map, List.map_flatMap, List.map_map,
+  simp [encodedRuns, zL, List.flatMap_map, List.map_flatMap, List.map_map,
     Function.comp_def]
 
-private def encodedRepresentative (reps : ℕ × ℕ → ℕ × ℕ) (p : ℕ) : ℕ :=
+private def zq (reps : ℕ × ℕ → ℕ × ℕ) (p : ℕ) : ℕ :=
   let t := uncodeProduct p
   codeProduct t.1 (reps t.2)
 
-def compactProductRemainder {I : Type} (lower : I → List SparseTerm) (row : ℕ → I)
-    (upper : List SparseTerm) (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) : List (ℕ × ℤ) :=
+def compactProductRemainder {I : Type} (lower : I → List qF) (row : ℕ → I)
+    (upper : List qF) (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) : List (ℕ × ℤ) :=
   let raw := (encodedRuns lower row upper m).flatMap Prod.snd
-  radixConsolidate id (raw.map fun (p, z) => (encodedRepresentative reps p, z))
+  zY id (raw.map fun (p, z) => (zq reps p, z))
 
 private noncomputable def compactProductValue {G J : Type} [Group G] (row : ℕ → J)
     (word : ℕ → G) (p : ℕ) : J →₀ MonoidAlgebra ℤ G :=
@@ -5293,9 +5293,9 @@ private noncomputable def compactProductValue {G J : Type} [Group G] (row : ℕ 
   Finsupp.single (row r) (MonoidAlgebra.single (word a * word b) 1)
 
 theorem freeLift_eq_zero_of_compactRemainder {G I J : Type} [Group G]
-    (lower : I → List SparseTerm) (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G)
+    (lower : I → List qF) (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G)
     (hword : ∀ i, word (i % 512) = word i)
-    (upper : List SparseTerm) (m : ℕ) (hm : ∀ i ≤ m, ∀ g, word i * g = g * word i)
+    (upper : List qF) (m : ℕ) (hm : ∀ i ≤ m, ∀ g, word i * g = g * word i)
     (reps : ℕ × ℕ → ℕ × ℕ)
     (hprod : ∀ a b, word a * word b = word (reps (a, b)).1 * word (reps (a, b)).2)
     (hcheck : compactProductRemainder lower row₁ upper m reps = []) :
@@ -5308,90 +5308,90 @@ theorem freeLift_eq_zero_of_compactRemainder {G I J : Type} [Group G]
         Finsupp.single (row₂ r) (MonoidAlgebra.single (word a * word b) 1) := by
     simp only [value, compactProductValue, uncodeProduct_codeProduct, hword,
       normalizedPair_value word hword m hm]
-  have hc (p : ℕ) : value (encodedRepresentative reps p) = value p := by
-    simp only [value, compactProductValue, encodedRepresentative, uncodeProduct_codeProduct, hword]
+  have hc (p : ℕ) : value (zq reps p) = value p := by
+    simp only [value, compactProductValue, zq, uncodeProduct_codeProduct, hword]
     obtain ⟨r, a, b⟩ := uncodeProduct p
     simp only [hprod a b]
   let raw := (encodedRuns lower row₁ upper m).flatMap Prod.snd
-  have hs := sum_radixConsolidate id value (raw.map fun (p, z) => (encodedRepresentative reps p, z))
-  change radixConsolidate id (raw.map fun (p, z) => (encodedRepresentative reps p, z)) = [] at hcheck
+  have hs := sum_radixConsolidate id value (raw.map fun (p, z) => (zq reps p, z))
+  change zY id (raw.map fun (p, z) => (zq reps p, z)) = [] at hcheck
   rw [hcheck] at hs
   simp only [List.map_nil, List.sum_nil, List.map_map, Function.comp_def, hc] at hs
   unfold raw at hs
   rw [encodedRuns_flatten, List.map_map] at hs
   simpa only [Function.comp_def, hv, productTermValue] using hs.symm
-private abbrev keyRadix : ℕ := 536870912
+private abbrev qL : ℕ := 536870912
 
-private def packKeys : List ℕ → ℕ
+private def qT : List ℕ → ℕ
   | [] => 1
-  | x :: xs => x + keyRadix * packKeys xs
+  | x :: xs => x + qL * qT xs
 
 private def keyDigits : List ℕ → ℕ
   | [] => 0
-  | x :: xs => x + keyRadix * keyDigits xs
+  | x :: xs => x + qL * keyDigits xs
 
-private theorem packKeys_pos (xs : List ℕ) : 0 < packKeys xs := by
+private theorem packKeys_pos (xs : List ℕ) : 0 < qT xs := by
   induction xs with
   | nil => decide
-  | cons x xs ih => simp only [packKeys, keyRadix]; omega
+  | cons x xs ih => simp only [qT, qL]; omega
 
-private theorem packKeys_cons_gt (x : ℕ) (xs : List ℕ) : 1 < packKeys (x :: xs) := by
+private theorem packKeys_cons_gt (x : ℕ) (xs : List ℕ) : 1 < qT (x :: xs) := by
   have := packKeys_pos xs
-  simp only [packKeys, keyRadix]
+  simp only [qT, qL]
   omega
 
-private theorem keyDigits_lt (xs : List ℕ) (hx : ∀ x ∈ xs, x < keyRadix) :
-    keyDigits xs < keyRadix ^ xs.length := by
+private theorem keyDigits_lt (xs : List ℕ) (hx : ∀ x ∈ xs, x < qL) :
+    keyDigits xs < qL ^ xs.length := by
   induction xs with
   | nil => decide
   | cons x xs ih =>
     have h := ih (fun t ht => hx t (List.mem_cons_of_mem _ ht))
     have hx' := hx x List.mem_cons_self
     simp only [keyDigits, List.length_cons, pow_succ]
-    simp only [keyRadix] at *
+    simp only [qL] at *
     omega
 
 private theorem packKeys_append (xs ys : List ℕ) :
-    packKeys (xs ++ ys) = keyDigits xs + keyRadix ^ xs.length * packKeys ys := by
+    qT (xs ++ ys) = keyDigits xs + qL ^ xs.length * qT ys := by
   induction xs with
   | nil => simp [keyDigits]
   | cons x xs ih =>
-    simp only [List.cons_append, packKeys, keyDigits, List.length_cons, pow_succ, ih]
+    simp only [List.cons_append, qT, keyDigits, List.length_cons, pow_succ, ih]
     ring
 
-private theorem packKeys_lt (xs : List ℕ) (hx : ∀ x ∈ xs, x < keyRadix) :
-    packKeys xs < keyRadix ^ xs.length * 2 := by
+private theorem packKeys_lt (xs : List ℕ) (hx : ∀ x ∈ xs, x < qL) :
+    qT xs < qL ^ xs.length * 2 := by
   have hh := packKeys_append xs []
   have hm := keyDigits_lt xs hx
-  simpa [packKeys, Nat.mul_two] using (show
-    packKeys (xs ++ []) < keyRadix ^ xs.length + keyRadix ^ xs.length by
+  simpa [qT, Nat.mul_two] using (show
+    qT (xs ++ []) < qL ^ xs.length + qL ^ xs.length by
     rw [hh]
-    change keyDigits xs + keyRadix ^ xs.length * 1 < _
+    change keyDigits xs + qL ^ xs.length * 1 < _
     omega)
 
 private theorem packKeys_index_of_high {xs : List ℕ}
-    (hx : ∀ x ∈ xs, x < keyRadix) (k : ℕ) (hi : 1 < packKeys xs / keyRadix ^ k) :
+    (hx : ∀ x ∈ xs, x < qL) (k : ℕ) (hi : 1 < qT xs / qL ^ k) :
     k < xs.length := by
   by_contra! h
-  have hk := Nat.pow_le_pow_right (show 0 < keyRadix by decide) h
+  have hk := Nat.pow_le_pow_right (show 0 < qL by decide) h
   have hz := packKeys_lt xs hx
-  have hh : packKeys xs < keyRadix ^ k * 2 := by omega
+  have hh : qT xs < qL ^ k * 2 := by omega
   exact (not_lt_of_ge (Nat.le_of_lt_succ (Nat.div_lt_of_lt_mul hh))) hi
 
-private theorem packKeys_head (x : ℕ) (xs : List ℕ) (hx : x < keyRadix) :
-    (packKeys (x :: xs)) % keyRadix = x := by
-  simp only [packKeys, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hx]
+private theorem packKeys_head (x : ℕ) (xs : List ℕ) (hx : x < qL) :
+    (qT (x :: xs)) % qL = x := by
+  simp only [qT, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hx]
 
-private theorem packKeys_tail (x : ℕ) (xs : List ℕ) (hx : x < keyRadix) :
-    (packKeys (x :: xs)) / keyRadix = packKeys xs := by
-  rw [packKeys, Nat.add_comm, Nat.mul_add_div (by decide : 0 < keyRadix), Nat.div_eq_of_lt hx, add_zero]
+private theorem packKeys_tail (x : ℕ) (xs : List ℕ) (hx : x < qL) :
+    (qT (x :: xs)) / qL = qT xs := by
+  rw [qT, Nat.add_comm, Nat.mul_add_div (by decide : 0 < qL), Nat.div_eq_of_lt hx, add_zero]
 
-private theorem packKeys_pop {xs : List ℕ} (hx : ∀ x ∈ xs, x < keyRadix)
+private theorem packKeys_pop {xs : List ℕ} (hx : ∀ x ∈ xs, x < qL)
     (k : ℕ) (hk : k < xs.length) :
-    let block := keyRadix ^ k
-    let high := packKeys xs / block
-    high % keyRadix = xs[k] ∧
-      high / keyRadix * block + packKeys xs % block = packKeys (xs.eraseIdx k) := by
+    let block := qL ^ k
+    let high := qT xs / block
+    high % qL = xs[k] ∧
+      high / qL * block + qT xs % block = qT (xs.eraseIdx k) := by
   let a := xs.take k
   let b := xs.drop (k + 1)
   have ha : a.length = k := by simp [a, Nat.min_eq_left (Nat.le_of_lt hk)]
@@ -5403,17 +5403,17 @@ private theorem packKeys_pop {xs : List ℕ} (hx : ∀ x ∈ xs, x < keyRadix)
   rw [ha] at hm
   have hh := packKeys_append a (xs[k] :: b)
   rw [ha, he] at hh
-  have hd : 0 < keyRadix ^ k := pow_pos (by decide) _
-  have hhi : packKeys xs / keyRadix ^ k = packKeys (xs[k] :: b) := by
+  have hd : 0 < qL ^ k := pow_pos (by decide) _
+  have hhi : qT xs / qL ^ k = qT (xs[k] :: b) := by
     rw [hh, Nat.add_comm, Nat.mul_add_div hd, Nat.div_eq_of_lt hm, add_zero]
-  have hlo : packKeys xs % keyRadix ^ k = keyDigits a := by
+  have hlo : qT xs % qL ^ k = keyDigits a := by
     rw [hh, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hm]
   have hkey := hx xs[k] (List.getElem_mem _)
   dsimp only
   rw [hhi, packKeys_head _ _ hkey, packKeys_tail _ _ hkey, hlo, he', packKeys_append, ha, Nat.mul_comm, Nat.add_comm]
   exact ⟨rfl, rfl⟩
 
-private def checkPackedPairs (compare : ℕ → ℕ → Bool) :
+private def zI (compare : ℕ → ℕ → Bool) :
     ℕ → ℕ → ℕ → ℕ → ℕ → Bool
   | 0, ps, ns, _, _ => ps == 1 && ns == 1
   | fuel + 1, ps, ns, count, ranks =>
@@ -5424,31 +5424,31 @@ private def checkPackedPairs (compare : ℕ → ℕ → Bool) :
         let mask := (1 <<< 29) - 1
         if compare (ps &&& mask) (hi &&& mask) then
           let rest := ((hi >>> 29) <<< shift) + (ns &&& ((1 <<< shift) - 1))
-          checkPackedPairs compare fuel (ps >>> 29) rest (count - 1) (ranks / count)
+          zI compare fuel (ps >>> 29) rest (count - 1) (ranks / count)
         else false
       else false
 
 private theorem checkPackedPairs_succ (compare : ℕ → ℕ → Bool) (fuel ps ns count ranks : ℕ) :
-    checkPackedPairs compare (fuel + 1) ps ns count ranks =
+    zI compare (fuel + 1) ps ns count ranks =
       if ps ≤ 1 then ns == 1 else
-        let block := keyRadix ^ (ranks % count)
+        let block := qL ^ (ranks % count)
         let hi := ns / block
         if 1 < hi then
-          if compare (ps % keyRadix) (hi % keyRadix) then
-            checkPackedPairs compare fuel (ps / keyRadix)
-              ((hi / keyRadix) * block + ns % block) (count - 1) (ranks / count)
+          if compare (ps % qL) (hi % qL) then
+            zI compare fuel (ps / qL)
+              ((hi / qL) * block + ns % block) (count - 1) (ranks / count)
           else false
         else false := by
-  simp only [checkPackedPairs, Nat.ble_eq, Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq,
+  simp only [zI, Nat.ble_eq, Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq,
     one_mul, Nat.and_two_pow_sub_one_eq_mod]
   simp only [pow_mul]
   rfl
 
 private theorem checkPackedPairs_sound {A : Type*} [AddCommGroup A] (value : ℕ → A)
     (compare : ℕ → ℕ → Bool) (hcomp : ∀ a b, compare a b = true → value a = value b)
-    (fuel : ℕ) (ps ns : List ℕ) (hp : ∀ x ∈ ps, x < keyRadix)
-    (hn : ∀ x ∈ ns, x < keyRadix) (count ranks : ℕ)
-    (hcheck : checkPackedPairs compare fuel (packKeys ps) (packKeys ns) count ranks = true) :
+    (fuel : ℕ) (ps ns : List ℕ) (hp : ∀ x ∈ ps, x < qL)
+    (hn : ∀ x ∈ ns, x < qL) (count ranks : ℕ)
+    (hcheck : zI compare fuel (qT ps) (qT ns) count ranks = true) :
     (ps.map value).sum = (ns.map value).sum := by
   induction fuel generalizing ps ns count ranks with
   | zero =>
@@ -5458,11 +5458,11 @@ private theorem checkPackedPairs_sound {A : Type*} [AddCommGroup A] (value : ℕ
       | nil => rfl
       | cons q qs =>
         have hh := packKeys_cons_gt q qs
-        simp only [checkPackedPairs, packKeys, beq_self_eq_true, Bool.true_and, beq_iff_eq] at hcheck hh
+        simp only [zI, qT, beq_self_eq_true, Bool.true_and, beq_iff_eq] at hcheck hh
         omega
     | cons p ps =>
       have hh := packKeys_cons_gt p ps
-      simp only [checkPackedPairs, Bool.and_eq_true, beq_iff_eq] at hcheck
+      simp only [zI, Bool.and_eq_true, beq_iff_eq] at hcheck
       omega
   | succ n ih =>
     cases ps with
@@ -5471,28 +5471,28 @@ private theorem checkPackedPairs_sound {A : Type*} [AddCommGroup A] (value : ℕ
       | nil => rfl
       | cons q qs =>
         have hh := packKeys_cons_gt q qs
-        have he : packKeys (q :: qs) ≠ 1 := by omega
-        simp [checkPackedPairs_succ, show packKeys ([] : List ℕ) ≤ 1 by decide, he] at hcheck
+        have he : qT (q :: qs) ≠ 1 := by omega
+        simp [checkPackedPairs_succ, show qT ([] : List ℕ) ≤ 1 by decide, he] at hcheck
     | cons p ps =>
       have hhead := hp p List.mem_cons_self
-      have htail : ∀ x ∈ ps, x < keyRadix := fun x hx => hp x (List.mem_cons_of_mem _ hx)
+      have htail : ∀ x ∈ ps, x < qL := fun x hx => hp x (List.mem_cons_of_mem _ hx)
       simp only [checkPackedPairs_succ, if_neg (not_le_of_gt (packKeys_cons_gt p ps)),
         packKeys_head _ _ hhead, packKeys_tail _ _ hhead] at hcheck
       let k := ranks % count
-      let block := keyRadix ^ k
-      let hi := packKeys ns / block
+      let block := qL ^ k
+      let hi := qT ns / block
       change (if 1 < hi then
-          if compare p (hi % keyRadix) then
-            checkPackedPairs compare n (packKeys ps)
-              (hi / keyRadix * block + packKeys ns % block) (count - 1) (ranks / count)
+          if compare p (hi % qL) then
+            zI compare n (qT ps)
+              (hi / qL * block + qT ns % block) (count - 1) (ranks / count)
           else false
         else false) = true at hcheck
       split at hcheck
       next hhi =>
         have hk := packKeys_index_of_high hn k hhi
         have hc := packKeys_pop hn k hk
-        change hi % keyRadix = ns[k] ∧
-          hi / keyRadix * block + packKeys ns % block = packKeys (ns.eraseIdx k) at hc
+        change hi % qL = ns[k] ∧
+          hi / qL * block + qT ns % block = qT (ns.eraseIdx k) at hc
         rw [hc.1, hc.2] at hcheck
         split at hcheck
         next hm =>
@@ -5505,66 +5505,66 @@ private theorem checkPackedPairs_sound {A : Type*} [AddCommGroup A] (value : ℕ
 
 private def keyOnes : List ℕ → ℕ
   | [] => 0
-  | _ :: xs => keyOnes xs * keyRadix + 1
+  | _ :: xs => keyOnes xs * qL + 1
 
-private def packedColumnKeys (rank : ℕ) : List SparseTerm → (ℕ × ℕ) × (ℕ × ℕ)
+private def zZ (rank : ℕ) : List qF → (ℕ × ℕ) × (ℕ × ℕ)
   | [] => ((0,0),(0,0))
   | (r,b,w) :: ts =>
-    let (ps,ns) := packedColumnKeys rank ts
+    let (ps,ns) := zZ rank ts
     let k := (r % rank) * 262144 + b % 512
-    if w == 1 then ((ps.1 * keyRadix + k, ps.2 * keyRadix + 1), ns)
-    else (ps, (ns.1 * keyRadix + k, ns.2 * keyRadix + 1))
+    if w == 1 then ((ps.1 * qL + k, ps.2 * qL + 1), ns)
+    else (ps, (ns.1 * qL + k, ns.2 * qL + 1))
 
-private def shiftProductKeys (w : ℕ) (terms : ℕ × ℕ) (acc : ℕ) : ℕ :=
-  acc * ((keyRadix - 1) * terms.2 + 1) + terms.1 + w * terms.2
+private def qb (w : ℕ) (terms : ℕ × ℕ) (acc : ℕ) : ℕ :=
+  acc * ((qL - 1) * terms.2 + 1) + terms.1 + w * terms.2
 
 private theorem shiftProductKeys_eq (w : ℕ) (xs ys : List ℕ) :
-    shiftProductKeys w (keyDigits xs, keyOnes xs) (packKeys ys) =
-      packKeys (xs.map (· + w) ++ ys) := by
+    qb w (keyDigits xs, keyOnes xs) (qT ys) =
+      qT (xs.map (· + w) ++ ys) := by
   induction xs with
-  | nil => simp [shiftProductKeys, keyDigits, keyOnes]
+  | nil => simp [qb, keyDigits, keyOnes]
   | cons x xs ih =>
-    rw [List.map_cons, List.cons_append, packKeys, ← ih]
-    simp only [shiftProductKeys, keyDigits, keyOnes, keyRadix]
+    rw [List.map_cons, List.cons_append, qT, ← ih]
+    simp only [qb, keyDigits, keyOnes, qL]
     ring
 
-private def sparseColumnUnitSigns (ts : List SparseTerm) : Bool :=
+private def qP (ts : List qF) : Bool :=
   ts.all fun t => t.2.2 == 1 || t.2.2 == -1
 
-private def sparseColumnSignedKeys (rank : ℕ) : List SparseTerm → List ℕ × List ℕ
+private def qR (rank : ℕ) : List qF → List ℕ × List ℕ
   | [] => ([],[])
   | (r,b,w) :: ts =>
-    let (ps,ns) := sparseColumnSignedKeys rank ts
+    let (ps,ns) := qR rank ts
     let k := (r % rank) * 262144 + b % 512
     if w == 1 then (k :: ps, ns) else (ps, k :: ns)
 
-private theorem packedColumnKeys_eq (rank : ℕ) (ts : List SparseTerm) :
-    packedColumnKeys rank ts =
-      let (ps,ns) := sparseColumnSignedKeys rank ts
+private theorem packedColumnKeys_eq (rank : ℕ) (ts : List qF) :
+    zZ rank ts =
+      let (ps,ns) := qR rank ts
       ((keyDigits ps,keyOnes ps),(keyDigits ns,keyOnes ns)) := by
   induction ts with
   | nil => rfl
   | cons t ts ih =>
     obtain ⟨r,b,z⟩ := t
-    rw [packedColumnKeys, sparseColumnSignedKeys, ih]
-    rcases he : sparseColumnSignedKeys rank ts with ⟨ps,ns⟩
+    rw [zZ, qR, ih]
+    rcases he : qR rank ts with ⟨ps,ns⟩
     by_cases hz : (z == 1) = true <;>
       simp only [hz, Bool.false_eq_true, if_true, if_false, keyDigits, keyOnes, Nat.add_comm, Nat.mul_comm]
 
 private theorem sparseColumnSignedKeys_sound {A : Type*} [AddCommGroup A] (rank : ℕ)
-    (value : ℕ → A) (ts : List SparseTerm) (hs : sparseColumnUnitSigns ts = true) :
-    let (ps,ns) := sparseColumnSignedKeys rank ts
+    (value : ℕ → A) (ts : List qF) (hs : qP ts = true) :
+    let (ps,ns) := qR rank ts
     (ts.map (fun (r,b,w) => w • value ((r % rank) * 262144 + b % 512))).sum =
       (ps.map value).sum - (ns.map value).sum := by
   induction ts with
-  | nil => simp [sparseColumnSignedKeys]
+  | nil => simp [qR]
   | cons t ts ih =>
     obtain ⟨r,b,z⟩ := t
     have hs' := Bool.and_eq_true_iff.mp hs
     have hz : z = 1 ∨ z = -1 := by simpa only [Bool.or_eq_true, beq_iff_eq] using hs'.1
     have hi := ih hs'.2
-    rw [sparseColumnSignedKeys]
-    rcases he : sparseColumnSignedKeys rank ts with ⟨ps,ns⟩
+    rw [qR]
+    rcases he : qR rank ts with ⟨ps,ns⟩
     simp only [he] at hi ⊢
     simp only [List.map_cons, List.sum_cons, hi]
     rcases hz with rfl | rfl
@@ -5574,50 +5574,50 @@ private theorem sparseColumnSignedKeys_sound {A : Type*} [AddCommGroup A] (rank 
       abel
 
 private theorem sparseColumnSignedKeys_bound (rank : ℕ) (hr : 0 < rank)
-    (hmax : rank ≤ 2048) (ts : List SparseTerm) (a : ℕ) :
-    let (ps,ns) := sparseColumnSignedKeys rank ts
-    (∀ x ∈ ps, x + a % 512 * 512 < keyRadix) ∧
-    (∀ x ∈ ns, x + a % 512 * 512 < keyRadix) := by
+    (hmax : rank ≤ 2048) (ts : List qF) (a : ℕ) :
+    let (ps,ns) := qR rank ts
+    (∀ x ∈ ps, x + a % 512 * 512 < qL) ∧
+    (∀ x ∈ ns, x + a % 512 * 512 < qL) := by
   induction ts with
-  | nil => simp [sparseColumnSignedKeys]
+  | nil => simp [qR]
   | cons t ts ih =>
     obtain ⟨r,b,z⟩ := t
-    have hk : r % rank * 262144 + b % 512 + a % 512 * 512 < keyRadix := by
+    have hk : r % rank * 262144 + b % 512 + a % 512 * 512 < qL := by
       have h := (Nat.mod_lt r hr).trans_le hmax
       have ha := Nat.mod_lt a (by decide : 0 < 512)
       have hb := Nat.mod_lt b (by decide : 0 < 512)
-      simp only [keyRadix]
+      simp only [qL]
       omega
-    rw [sparseColumnSignedKeys]
-    rcases he : sparseColumnSignedKeys rank ts with ⟨ps,ns⟩
+    rw [qR]
+    rcases he : qR rank ts with ⟨ps,ns⟩
     simp only [he] at ih ⊢
     split
     · exact ⟨List.forall_mem_cons.mpr ⟨hk, ih.1⟩, ih.2⟩
     · exact ⟨ih.1, List.forall_mem_cons.mpr ⟨hk, ih.2⟩⟩
 
-private def packColumnProducts {I : Type} (lower : I → List SparseTerm) (row : ℕ → I)
-    (rank : ℕ) (upper : List SparseTerm) : ℕ × ℕ :=
+private def zv {I : Type} (lower : I → List qF) (row : ℕ → I)
+    (rank : ℕ) (upper : List qF) : ℕ × ℕ :=
   upper.foldr (fun (r,a,z) (ps,ns) =>
-    let (loPos,loNeg) := packedColumnKeys rank (lower (row r))
+    let (loPos,loNeg) := zZ rank (lower (row r))
     let w := a % 512 * 512
-    bif z == 1 then (shiftProductKeys w loPos ps, shiftProductKeys w loNeg ns)
-    else (shiftProductKeys w loNeg ps, shiftProductKeys w loPos ns)) (1,1)
+    bif z == 1 then (qb w loPos ps, qb w loNeg ns)
+    else (qb w loNeg ps, qb w loPos ns)) (1,1)
 
 private def packedProductKey (rank row a b : ℕ) : ℕ :=
   row % rank * 262144 + b % 512 + a % 512 * 512
 
 private theorem packColumnProducts_sound {A : Type*} [AddCommGroup A] {I : Type}
-    (value : ℕ → A) (lower : I → List SparseTerm) (row : ℕ → I)
+    (value : ℕ → A) (lower : I → List qF) (row : ℕ → I)
     (rank : ℕ) (hr : 0 < rank) (hmax : rank ≤ 2048)
-    (hlower : ∀ i, sparseColumnUnitSigns (lower i) = true)
-    (upper : List SparseTerm) (hupper : sparseColumnUnitSigns upper = true) :
-    ∃ ps ns, packColumnProducts lower row rank upper = (packKeys ps, packKeys ns) ∧
-      (∀ k ∈ ps, k < keyRadix) ∧ (∀ k ∈ ns, k < keyRadix) ∧
-      ((expandSparseColumn lower row upper).map (fun ((r,a,b),z) =>
+    (hlower : ∀ i, qP (lower i) = true)
+    (upper : List qF) (hupper : qP upper = true) :
+    ∃ ps ns, zv lower row rank upper = (qT ps, qT ns) ∧
+      (∀ k ∈ ps, k < qL) ∧ (∀ k ∈ ns, k < qL) ∧
+      ((zL lower row upper).map (fun ((r,a,b),z) =>
         z • value (packedProductKey rank r a b))).sum =
         (ps.map value).sum - (ns.map value).sum := by
   induction upper with
-  | nil => exact ⟨[],[],rfl,by simp,by simp,by simp [expandSparseColumn]⟩
+  | nil => exact ⟨[],[],rfl,by simp,by simp,by simp [zL]⟩
   | cons t upper ih =>
     obtain ⟨r,a,z⟩ := t
     have hu := Bool.and_eq_true_iff.mp hupper
@@ -5628,21 +5628,21 @@ private theorem packColumnProducts_sound {A : Type*} [AddCommGroup A] {I : Type}
     have hpol := packedColumnKeys_eq rank terms
     have hlo := sparseColumnSignedKeys_sound rank (value ∘ shift) terms (hlower _)
     have hb := sparseColumnSignedKeys_bound rank hr hmax terms a
-    rcases he : sparseColumnSignedKeys rank terms with ⟨pp,np⟩
+    rcases he : qR rank terms with ⟨pp,np⟩
     simp only [he] at hpol hlo hb
-    have happ {left right : List ℕ} (hleft : ∀ k ∈ left, shift k < keyRadix)
-        (hright : ∀ k ∈ right, k < keyRadix) : ∀ k ∈ left.map shift ++ right, k < keyRadix := by
+    have happ {left right : List ℕ} (hleft : ∀ k ∈ left, shift k < qL)
+        (hright : ∀ k ∈ right, k < qL) : ∀ k ∈ left.map shift ++ right, k < qL := by
       intro k hk
       rcases List.mem_append.mp hk with hk | hk
       · obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hk
         exact hleft _ hj
       · exact hright _ hk
     have hc (z : ℤ) :
-        ((expandSparseColumn lower row ((r,a,z) :: upper)).map
+        ((zL lower row ((r,a,z) :: upper)).map
           (fun ((r,a,b),z) => z • value (packedProductKey rank r a b))).sum =
           z • (((pp.map (value ∘ shift)).sum) - ((np.map (value ∘ shift)).sum)) +
           ((ps.map value).sum - (ns.map value).sum) := by
-      rw [expandSparseColumn, List.flatMap_cons, List.map_append, List.sum_append]
+      rw [zL, List.flatMap_cons, List.map_append, List.sum_append]
       rw [show ((upper.flatMap fun t => (lower (row t.1)).map fun s =>
           ((s.1,t.2.1,s.2.1), t.2.2*s.2.2)).map _).sum = _ from hs]
       rw [← hlo, List.smul_sum]
@@ -5655,22 +5655,22 @@ private theorem packColumnProducts_sound {A : Type*} [AddCommGroup A] {I : Type}
       exact mul_smul z w (value (packedProductKey rank u a b))
     rcases hz with rfl | rfl
     · refine ⟨pp.map shift ++ ps, np.map shift ++ ns, ?_, happ hb.1 hps, happ hb.2 hns, ?_⟩
-      · unfold packColumnProducts at hpack ⊢
+      · unfold zv at hpack ⊢
         rw [List.foldr_cons, hpack]
-        change (let (loPos,loNeg) := packedColumnKeys rank terms
-          (shiftProductKeys (a % 512 * 512) loPos (packKeys ps),
-            shiftProductKeys (a % 512 * 512) loNeg (packKeys ns))) = _
+        change (let (loPos,loNeg) := zZ rank terms
+          (qb (a % 512 * 512) loPos (qT ps),
+            qb (a % 512 * 512) loNeg (qT ns))) = _
         rw [hpol]
         exact Prod.ext (shiftProductKeys_eq _ pp ps) (shiftProductKeys_eq _ np ns)
       · rw [hc]
         simp only [one_zsmul, List.map_append, List.sum_append, List.map_map]
         abel
     · refine ⟨np.map shift ++ ps, pp.map shift ++ ns, ?_, happ hb.2 hps, happ hb.1 hns, ?_⟩
-      · unfold packColumnProducts at hpack ⊢
+      · unfold zv at hpack ⊢
         rw [List.foldr_cons, hpack]
-        change (let (loPos,loNeg) := packedColumnKeys rank terms
-          (shiftProductKeys (a % 512 * 512) loNeg (packKeys ps),
-            shiftProductKeys (a % 512 * 512) loPos (packKeys ns))) = _
+        change (let (loPos,loNeg) := zZ rank terms
+          (qb (a % 512 * 512) loNeg (qT ps),
+            qb (a % 512 * 512) loPos (qT ns))) = _
         rw [hpol]
         exact Prod.ext (shiftProductKeys_eq _ np ps) (shiftProductKeys_eq _ pp ns)
       · rw [hc]
@@ -5688,8 +5688,8 @@ private def indexedPairSlot (index b : ℕ) : Option ℕ :=
     let bytes := (nibbles + (nibbles >>> 4)) &&& 3855
     some ((block >>> 16) + (((bytes * 257) >>> 8) &&& 31))
 
-private def indexedPairRep (rows : List (List ℕ)) (pair : ℕ × ℕ) : ℕ × ℕ :=
-  let data := tableBlock 0 rows pair.1
+private def zg (rows : List (List ℕ)) (pair : ℕ × ℕ) : ℕ × ℕ :=
+  let data := qj 0 rows pair.1
   let count := pairCount data
   let index := data >>> (9 + 27 * count)
   if index == 0 then packedPairRep rows pair else
@@ -5704,9 +5704,9 @@ private def indexedPairRep (rows : List (List ℕ)) (pair : ℕ × ℕ) : ℕ ×
 private theorem indexedPairRep_sound {G : Type} [Group G] (word : ℕ → G)
     (rows : List (List ℕ)) (test : ℕ → ℕ → ℕ → ℕ → Bool)
     (ht : ∀ i j a b, test i j a b = true → word i * word j = word a * word b)
-    (h : ∀ i < 16 * rows.length, checkPairRepRow test rows i = true) (a b : ℕ) :
-    word a * word b = word (indexedPairRep rows (a,b)).1 * word (indexedPairRep rows (a,b)).2 := by
-  let data := tableBlock 0 rows a
+    (h : ∀ i < 16 * rows.length, zk test rows i = true) (a b : ℕ) :
+    word a * word b = word (zg rows (a,b)).1 * word (zg rows (a,b)).2 := by
+  let data := qj 0 rows a
   let count := pairCount data
   let index := data >>> (9 + 27 * count)
   let value (ab : ℕ × ℕ) := word ab.1 * word ab.2
@@ -5736,7 +5736,7 @@ private theorem indexedPairRep_sound {G : Type} [Group G] (word : ℕ → G)
       · rfl
     · rfl
 
-private def normalizedRepresentative (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (a b : ℕ) : ℕ × ℕ :=
+private def qt (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (a b : ℕ) : ℕ × ℕ :=
   if Nat.ble b a && (Nat.ble a m || Nat.ble b m) then reps (b,a) else reps (a,b)
 
 private def compareProductKeys (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (p q : ℕ) : Bool :=
@@ -5746,8 +5746,8 @@ private def compareProductKeys (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (p q
       let a := (p >>> 9) &&& 511
       let b := p &&& 511
       if d == (a ^^^ b) * 513 && (Nat.ble a m || Nat.ble b m) then true
-      else normalizedRepresentative m reps a b ==
-        normalizedRepresentative m reps ((q >>> 9) &&& 511) (q &&& 511)
+      else qt m reps a b ==
+        qt m reps ((q >>> 9) &&& 511) (q &&& 511)
 
 private theorem compareProductKeys_sound {G J : Type} [Group G] (row : ℕ → J)
     (word : ℕ → G) (m : ℕ) (hm : ∀ i ≤ m, ∀ g, word i * g = g * word i)
@@ -5767,7 +5767,7 @@ private theorem compareProductKeys_sound {G J : Type} [Group G] (row : ℕ → J
   simp only [compareProductKeys, beq_eq_false_iff_ne.mpr he, hlow, hhigh] at h
   change (if Nat.ble 262144 d then false else
     if d == (a ^^^ b) * 513 && (Nat.ble a m || Nat.ble b m) then true else
-      normalizedRepresentative m reps a b == normalizedRepresentative m reps x y) = true at h
+      qt m reps a b == qt m reps x y) = true at h
   split at h
   · cases h
   rename_i hd
@@ -5808,9 +5808,9 @@ private theorem compareProductKeys_sound {G J : Type} [Group G] (row : ℕ → J
     · exact (hm _ (Nat.le_of_ble_eq_true h₂) _).symm
   next _ =>
     have he := beq_iff_eq.mp h
-    have hv (u v : ℕ) : word (normalizedRepresentative m reps u v).1 *
-        word (normalizedRepresentative m reps u v).2 = word u * word v := by
-      unfold normalizedRepresentative
+    have hv (u v : ℕ) : word (qt m reps u v).1 *
+        word (qt m reps u v).2 = word u * word v := by
+      unfold qt
       split
       · rename_i hs
         rw [← hprod]
@@ -5820,18 +5820,18 @@ private theorem compareProductKeys_sound {G J : Type} [Group G] (row : ℕ → J
       · rw [← hprod]
     rw [← hv a b, he, hv]
 
-private def checkSparsePairs {I : Type} (lower : I → List SparseTerm) (row : ℕ → I)
-    (rank : ℕ) (upper : List SparseTerm) (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (data : ℕ) : Bool :=
-  let (ps, ns) := packColumnProducts lower row rank upper
-  checkPackedPairs (compareProductKeys m reps) 1500 ps ns (data % 2048) (data / 2048)
+private def checkSparsePairs {I : Type} (lower : I → List qF) (row : ℕ → I)
+    (rank : ℕ) (upper : List qF) (m : ℕ) (reps : ℕ × ℕ → ℕ × ℕ) (data : ℕ) : Bool :=
+  let (ps, ns) := zv lower row rank upper
+  zI (compareProductKeys m reps) 1500 ps ns (data % 2048) (data / 2048)
 
 private theorem freeLift_eq_zero_of_sparsePairs {G I J : Type} [Group G]
-    (lower : I → List SparseTerm) (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G)
+    (lower : I → List qF) (row₁ : ℕ → I) (row₂ : ℕ → J) (word : ℕ → G)
     (hword : ∀ i, word (i % 512) = word i)
     (rank : ℕ) (hr : 0 < rank) (hmax : rank ≤ 2048)
     (hrow : ∀ i, row₂ (i % rank) = row₂ i)
-    (upper : List SparseTerm)
-    (hlow : ∀ i, sparseColumnUnitSigns (lower i) = true) (hup : sparseColumnUnitSigns upper = true)
+    (upper : List qF)
+    (hlow : ∀ i, qP (lower i) = true) (hup : qP upper = true)
     (m : ℕ) (hm : ∀ i ≤ m, ∀ g, word i * g = g * word i)
     (reps : ℕ × ℕ → ℕ × ℕ)
     (hprod : ∀ a b, word a * word b = word (reps (a, b)).1 * word (reps (a, b)).2)
@@ -5862,13 +5862,13 @@ namespace OMA.Mo288986
 open Finsupp
 open OMA.S_mo_288986
 
-def checkSparseSquare (rank : ℕ → ℕ) (complete : ℕ → ℕ → List SparseTerm) (m : ℕ)
+def checkSparseSquare (rank : ℕ → ℕ) (complete : ℕ → ℕ → List qF) (m : ℕ)
     (reps : ℕ × ℕ → ℕ × ℕ) (n j : ℕ) : Bool :=
   (compactProductRemainder (complete n) (fun i => i % rank (n + 1))
     (complete (n + 1) j) m reps).isEmpty
 
 theorem checkedSparseSquare {G : Type} [Group G] (rank : ℕ → ℕ)
-    (complete : ℕ → ℕ → List SparseTerm) (word : ℕ → G)
+    (complete : ℕ → ℕ → List qF) (word : ℕ → G)
     (hword : ∀ i, word (i % 512) = word i) (m : ℕ)
     (hm : ∀ i ≤ m, ∀ g, word i * g = g * word i)
     (reps : ℕ × ℕ → ℕ × ℕ)
@@ -5876,8 +5876,8 @@ theorem checkedSparseSquare {G : Type} [Group G] (rank : ℕ → ℕ)
     (n : ℕ) (hr : 0 < rank n) (hr' : 0 < rank (n + 1))
     (lo : Fin (rank (n + 1)) → Fin (rank n) →₀ MonoidAlgebra ℤ G)
     (hi : Fin (rank (n + 2)) → Fin (rank (n + 1)) →₀ MonoidAlgebra ℤ G)
-    (hlo : ∀ i, lo i = decodeColumn (numberedRow hr) word (complete n i.val))
-    (hhi : ∀ i, hi i = decodeColumn (numberedRow hr') word (complete (n + 1) i.val))
+    (hlo : ∀ i, lo i = decodeColumn (qp hr) word (complete n i.val))
+    (hhi : ∀ i, hi i = decodeColumn (qp hr') word (complete (n + 1) i.val))
     (hcheck : ∀ j < rank (n + 2), checkSparseSquare rank complete m reps n j = true) :
     (liftColumns lo).comp (liftColumns hi) = 0 := by
   apply liftColumns_comp_eq_zero
@@ -5901,7 +5901,7 @@ private def takePacked (width : ℕ) (mask : ℕ) : ℕ → ℕ → ℕ × ℕ
       let (value, next) := takePacked width mask fuel rest
       (digit + (value <<< width), next)
 
-private def unpackColumnAux : ℕ → ℕ → ℕ → List SparseTerm
+private def unpackColumnAux : ℕ → ℕ → ℕ → List qF
   | 0, _, _ => []
   | count + 1, row, packed =>
     if packed ≤ 1 then [] else
@@ -5911,17 +5911,17 @@ private def unpackColumnAux : ℕ → ℕ → ℕ → List SparseTerm
       (nextRow, word / 2, if word % 2 = 0 then 1 else -1) ::
         unpackColumnAux count nextRow next
 
-private def unpackColumn (data : ℕ) : List SparseTerm :=
+private def unpackColumn (data : ℕ) : List qF :=
   unpackColumnAux 250 0 data
 
-private abbrev rank31 (n : ℕ) : ℕ := cubeShapeRank 3 n
-private abbrev rank32 (n : ℕ) : ℕ := ExtensionRank 3 rank31 n
-private abbrev rank33 (n : ℕ) : ℕ := ExtensionRank 8 rank32 n
+private abbrev rank31 (n : ℕ) : ℕ := qQ 3 n
+private abbrev rank32 (n : ℕ) : ℕ := qJ 3 rank31 n
+private abbrev rank33 (n : ℕ) : ℕ := qJ 8 rank32 n
 
 private def packedColumnAt (blocks : List (List ℕ)) (j : ℕ) : ℕ :=
   (((blocks[j / 16]?).getD [])[j % 16]?).getD 0
 
-private def sparseColumnAt (blocks : List (List ℕ)) (j : ℕ) : List SparseTerm :=
+private def sparseColumnAt (blocks : List (List ℕ)) (j : ℕ) : List qF :=
   unpackColumn (packedColumnAt blocks j)
 
 private def readPcWord : ℕ → ℕ → PcWord
@@ -5934,7 +5934,7 @@ private def readPcWord : ℕ → ℕ → PcWord
       (i, z) :: readPcWord fuel (bits >>> 6)
 
 set_option maxHeartbeats 0 in
-private def wordsN32 : Array PcWord :=
+private def zS : Array PcWord :=
   (([
   1,69,68,67,66,65,4225,64,4224,4160,270400,17834048,
   ] : List ℕ).map (readPcWord 15)).toArray
@@ -5999,17 +5999,17 @@ private def packedWords33 : List (List ℕ) := [
 [0x5b2891848c2040,0x1ee91848c2040,0x16e91848c2040,0x5b2481848c2040,0x12481848c2040,0x7ba481848c2040,0x5ba481848c2040,0x1ecaa481848c2040,0x16caa481848c2040,0x5b2471848c2040,74164478016,0x4b1448c2040,0x130b1448c2040,0x491448c2040,0x13091448c2040,0x461448c2040],
 [0x12c61448c2040,0x4c2c61448c2040,0x12461448c2040,0x4c2461448c2040,0x648c2040,0x5b2648c2040,0x16c92248c2040,0x492248c2040,0x16e92248c2040,75775090752,0x16c91a48c2040,0x5b2481a48c2040,0x12481a48c2040,0x5ba481a48c2040],
 ]
-private def wordAt33 (i : ℕ) : PcWord := readPcWord 15 (tableBlock 1 packedWords33 i)
+private def wordAt33 (i : ℕ) : PcWord := readPcWord 15 (qj 1 packedWords33 i)
 
-private def wordsN33 : Array PcWord := Array.ofFn (n := 416) fun i => wordAt33 i
+private def qv : Array PcWord := Array.ofFn (n := 416) fun i => wordAt33 i
 
-private theorem pcWordAt33 (i : ℕ) : pcWordAt wordsN33 i = wordAt33 i := by
+private theorem pcWordAt33 (i : ℕ) : zn qv i = wordAt33 i := by
   by_cases hi : i < 416
-  · simp [pcWordAt, wordsN33, hi]
+  · simp [zn, qv, hi]
   · have hb : 16 * packedWords33.length ≤ i := by
       change 416 ≤ i
       omega
-    simp [pcWordAt, wordsN33, hi, wordAt33, tableBlock_default _ _ _ hb, readPcWord]
+    simp [zn, qv, hi, wordAt33, tableBlock_default _ _ _ hb, readPcWord]
 
 -- Store repeated correction columns once, with row numbers relative to their first row.
 set_option maxRecDepth 12000 in
@@ -6066,7 +6066,7 @@ private def correctionIndices33 : List (List (List ℕ)) := [
 ]
 ]
 
-private def n32Coefficients : List (List ℕ) := [
+private def zj : List (List ℕ) := [
 [17,0x90002400000004200011,0x20400000020401008011,0x24000900042011,1041,273,4195601,81,66641,16721,0x10000414551,0x1008010001404551]
 ]
 
@@ -6074,7 +6074,7 @@ private def n32PairRows : List (List ℕ) := [
 [0,0,0x58001401,0,0x1601048200407030040a03,0x1403040240607030000803,0x580c0e01,0x1400030240005040000803,0x50040a01,0x50000801,0,0]
 ]
 
-private def n33Coefficients : List (List ℕ) := [
+private def qz : List (List ℕ) := [
 [17,0x220000200000000000000000000012,0x4006400000000000011,0x1000800090000000011,0x40100000000040000000000000012,0x100810080000000011,0x40000060400000011,0x44000040000000000012,0x1001900000011,0x90002400000004200011,0x20400000020401008011,0x24000900042011,1041,0x2400000004200411,0x20401008411,0x2400020405208411],
 [0x1080024000900042411,0x34008900042411,0x1082424000904242411,0x2434008904242411,0x1080024020d0104a411,0x34028d0104a411,0x1082424020d0524a411,0x2434028d0524a411,273,0x90000000000004200111,0x20401008020401008111,0xb0401008020405208111,0x900042111,0x90000000000904242111,0x20401008020d0104a111,0xb0401008020d0524a111],
 [4195601,67110161,0x4006400000004000511,0x1008020401408511,0x1000000a0401408511,0x1008020405008511,0x4007408020405008511,0x40100010008041002002400202412,0x1000000a0405008511,0x41064000a0405008511,0x1080000000900442511,0x10008900442511,0x408000044000048400082042412,0x54000248400082042412,0x1080000000904042511,0x5086400000904042511],
@@ -6103,7 +6103,7 @@ private def n33Coefficients : List (List ℕ) := [
 [0xc18000008400418402404042492,0x2c180c2008400418402404042492,0x808000000400018402404042492,0x28080c2000400018402404042492,0x818020018000400000884242492,0x408020008000000000884242492,0x40a020008003002000884242492,0x80a01000800b402000884242492,0x40201000000b002000884242492,0x818020018400418400884242492,0x408020008400018400884242492,0x40a02000840301a400884242492,0x80a01000840b41a400884242492,0x40201000040b01a400884242492]
 ]
 
-private def n33PairRows : List (List ℕ) := [
+private def zQ : List (List ℕ) := [
 [0,0,0x84000a8050007a002a70a4906a002a66a0005e14485522885280000000004825243aaa943401122e48082509501d40a000000000000000000000000000000012055409402a008244000000000001930064b2200c8638018dc60031775005d2e600b95c40170b7802dd6d005b2d400b4d9c0166b2002c75500552a600a95440150a78029d4d0053278009dce801399b0026b33004ca600097cb4012c9480251270049a46009147c011e7e801f8fa003e5f0007bbd400f479001e2ef003b9da00763ac00ea74801d0e700399c80071b8800e16c001aed40034da2006833800cd6580194c30030980005faec00ba5c0016eb6002d5680059ac000af570015aa7002994a00521280049240008e46001148800219080041200007e3e000f46a001a0cc003218800602f000b85200140980025110004244,0x17421015e12a94d020d34e49126800d1824050c0449012004f49008e44888d42124b8cc98b00110a248088948687580c8625204508910352ac82408a81824400c01840212000000000000000000033800cde5c0196c80031f8b0062b1000c3e180185c2003078200606fe00bf5e00177b9802e372005c2de00b6db8016cb6002d769005a2cc00b2d8c0162b0002bf5e00576a600a8d480150a60029749005228200a04e401389a8026932004c65e00974b0012b90802411e0047636008d448011186802190a004260c0082c0801017e001f6f7003d9e80079bc400f077801daee003b1d60074ba800e873001cae400389c60070b5c00d669801a4d00033d9a006632800c96100182bf002f97a005e2e800b95b00168b5002cd640058ac000ae578015aa7002954c005228800a1500013e9d0027136004d260009748801208e00235140044a1c008641801047f001f8f8003d9e800793c000ee76001d4ea003a1c8007135000d26600194c8003198800612e000b65900160aa002a1200046238008a420010082001f8ec003a1c0006e5f,0x3300602ec9800000000000000000000000002a00cc24e0261c3666000000000000000000000000140e7911e0000000000000000c00760a0600080300050007028180000060000000000000c40030d87006170003bfe00017ebe002f77901de2f200bbca40127940024d240148e480091484051f908023d20004762c038ac4c071289802230e01c361c008642c070a85802130701c1a0e0082c0c07028180202bd012ed7a005d2f000b95c00d6cb701ad570005a2dc00b35900960b2002bd6202572c400ad3c00cec78001d4ee003a1cc067239800e26b019a8d6003496806592d000b044019088603209100040218007e39018e072001b89c0426138004a35,0x951ad38e9c1987e3c07cff1c74740f6b3b5368a00163c0235aed91540f114e01c7460f1e40aa0c3a7086323e072dea002931802700c020d80e19a16617a0001301e00c6c4c04d4e8000055000000ce80f399d0066f3403cce600797cc0032d9501e532603c8e480790c90031f8e01e331a03c5e34018ac300f09860060f0404c0608077fc1002fd7f005f6f404bcde80778bd002ef78005dae603b7dc8076eb9802db72005b2e000b5dbc016ab7002d36c005a2ce03b25980763b3002c56001d7ac000aed78015cad80eb55501d4ea803a95540151aa002a14f01d369c03a6538014ba500e934a005228e03a35140144a100e83420050282009fcf8073d9980e613201cbe64009749801259200e43240048246038fc88071e910023b1c01c6e38008d46401188c00e2f1500452240088438010b86802150c0042614008441801048100200fa01be1f2037bbe400f67a80de4f401bc5e800783bc06eb7700dd4ef003a5dc007439c06e47300dc6e700389cc0070b8006df6f00dbadc01b6db4036cb5406d36a801a4d100339a00066b3c00cc640018ec401b09880060afc08bd5f01178c0002ed7e005d2f800b95b80d64b7002c56c00582d400af5a0015cb3002b5580055aa800a94f00d3a9e0027132034c26400974400d0e880021900033fa00007e3e80cf87d001ecf000399d800723a800e270019bcdc03369a800683380ccc6700194c8033119000613000cbe5e019749403241240647250008c490011484001f104003d1e00c763c000e870001b0d406331a00c6431018bc6003170b4062c1580c54280209c5200130a00025120004617018582a030a04c06120880c209d,0x9408408e000e838f000000000000007b811076c00070003864461a58481e0000000000005600404c1ca03e01de354c022907482003a01070dc08ca00000e800000000000000000000000000000019b0066b2c00cae180182c28030383026030800bfe0c017ebd816f57c005e6f603bc5ec0177a88029f500053a9000a3d100143a00027d3f004f650009249c01239300245250047638008cc6801188b00227150044a28008843c0b0d8780215070040e0c008141401018200200d6003559c0065b3400ca6600192c7003198a00622f808b7600016cbf002d57c0059af400b25e00162bb002c1740057ae400ad5600154ab002a5440050284009f4d015329b0026134004ba58009549801248902a21140043a240086428010880001f4fe003e1f8007b3d014ec79029d4f204399e800723c800e270001b8de00369b00a6a36000d05b02168b8002c96c00582b800ac4c,0x134001527003113c005098000fc00e0f400c0e4e080c481fca8037c8c60dc7003f8619800000000000000000000443e303d800000000000000000000028007c120e0c0330000000000000031205c16240980c480eff89005faea05b9dd00b72ba80edf7401dbaea00b6dd0016cb0816c16101d7ac200aed240145a301a89460050e6e039acdc0134980025b2f004b25c0095ca80d25950023b1a0245a36008ac5c0d148c012271801c4a300088c5c01108581a0f0f0041a10068242c0103850020509004061000803f806fc7f001f6fa003d5f2007a3e000f27b801e2f6003c1de0073bb800e676001caeb00391d40071ba400e274001c2e000379be006eb7000da6d801b29d0326d38064d27800994e801309c0025d280649a5000924780d1c8f002348c04221140843240008447001048c0020114003f1d010723b000e074001b8d400311a0006033000bc6400170b4002b16000544f,0xbe03e0b4f800a63f809a01f89418029010048541e08208007dc0005fffbe5c800045bbf43c3c000000000000000000002a7b3823d000140ecc043e2c00c0000000000000000000000000000000019d006633800cbe6c0196cd0032b99006532600c7648018dc880319900062f1e00c560c097cc1802f782005eb0000bcdfc0178bf002ef7d005dada00b3db00166b5802cb6a00592d200b1da00162ae802b75c0056aae00a8558014ba28028344004fe86009ece00f379d0026d39004d670009a4b8012a968023f2c0047a56008ec6c010f8c8121d1901c36320086460090b8c00e1518004262e008445801078a8020d1400412260081c48010288802031000401fe007f3e800ef7c801dcf303bb1f00075bdc00ea7b001d0f50039de800733cc00e579001c8f10038de00070b8000dc6f801b6de00369ba006ca800e9d4f81d38a20026d42004d28000984f8012e9503a512c0049a5400924801d1e9100239200046a30008b3f800f47e001e4fa043c1f406763e800ea7c001c8f600389bc006c37010d66e019a8dc00349b4006833800c86600188ca0030980005e2f800ba64,0x6160c05f000359fc005600075360025208004e21814a00a300000048000341fe003c83c0000000363e0831007c2c18322b000122ff011be0ca18a800111fc00a3c19025533005000c9806fd9100df71c01bbe300376ba806c37300d82e201afdbc035eb6806bb6a00d72ce01add90035aaa806855300d06a201a053c033ea68067b3c00cc6740195cd8031d99806313000c5e5a01884a40307938060b2300c063e01803f402e17d005c0f800b7dea016f3c802dd77805b8eb00b6dce016d39002d96c0059ed400b25a2016433802c7658058cc300ab58001562ec02ab5b00554b000aa54e0151a880496500092a9d01251360249a60049248809188e0122d140242a1c0484418090280009c0fe01379f4026e3e004da7a009b0f001359d8026a3a804d272009a0ce0130198025f32004bc6200974b8012b96402562a804a65201944a00327938064d2600c964a008f090011d918023a220047242008e080011b8f802361a8045a33008b06201158bc022a1480448260088c44011007c041e0e808381b0106832020c05c02150b00428130084424010803c020e068041865,0xc8c180c40006b9f800000000b60004b01018a5c302a000060000009401b687fc0080001c7e00026d47f068000659f01c0000004801fe3bc07235300028007e17f80e06661e0064019d025fb3804bee600977cb812ed8803d871005b061c0b5fc400ebd88005770804ae5f00b5bbe00eb559024c6ae0495d540923aa01245530247ea4048f540091da501231490245e8a04885080901a0812012902b9e5005734a406e49400dc7280038638047046c08df8b015bd1601b761c066e43c08db83815b50701b65b00461b5c08c26b01182d1022c1a00457b3c08ad6401152c5022a1800453afc08a65c0194abe02291580451a880a9150815209e0323d3605472680a8d4b015189302a2d140541a240a824281502800219cfe04331f808653c018c8770318cf404311e4086138010c06f0217cd6062f1b0085d2e010aa5b02150ae04299480c50288189e4e031309a06259280835248106848020cc8e04191100a31218146044018bc8603170f0082d1d8105839028ac7203150a40822140104224020803e050e8780a1c0d814321a028602e040985808120a8102214020401e0406838080c050241268,0x4c00024b200000000049c0004500a30000004000da3e06003783cc3600012bbef80000002107fe0000000000001817f81478000000000a03ff060f0000f600ce81e839a03cf726078fe480f1ec381e0f8503c17020780e240100b881dcf7003b9aea00725d000e3b581dc35f03b6ac2006cd6400cfac001934a00322900063d1c00c69e001873b0030a6600584c800af988015b1c002b2340055c6400aa8c00152fa0029df200533b410a57981d48e00028d4407452840e894f02110a003a1d3e07432580e854a81d089103a0d2007412300e8140000b87704168fa002c9d0105838000ae6e00158ce002a98c105430000a65204138a20826940104c27820964a000a49200141140827230004c45000947800120e800231a8004434000845a001007c0e1b0f01c341d0386438070c05c000f0a8001c130003422000602c140a05824124d,0x3400de17fffc0000000000001400020f300000000000000006aa00001c01570025aac054ad400093a7001253902a467005484dc0a8f9a8151d3402a36560546488008b6b80114d600225aa054435406876a8010ccf0021592054231006836200104b300204e200281a0004f2c00098560012c7a000f0b8001c12800342100060200005838000a068001220,0x9d015193602a2db00042b500a846181502720013cb20025848000b078001409,0xab81519540022dae0541b580a826781502410007050000c050000b078001209,0x3600a810b0001602],
 [0xac00d093b01a0e7600414c800813d800986d0012c64000c050000a090001209,0xac8010b5802a12760541cc40a813700096450006868000c054000a098001209,0x27803409f0004b0b0001403,0x27805409f4004b0b8001403,0x2b2034091c00180b0001203,0x2b2054092400180b8001203,0,0,0x1480008e7afb89d97c07bc0000000000000003807f807f006140070c1800df81001bafc0036dec006cbd000d577001a2e00033db00066b5800cb6502992cc00315940061af800c15d0017eb6002ec98005c91000b3050015e02002b398005572800a8da0014d2e0027248004d46800988b0012c7e000b8f400161b8002a36000506000098b8001215800222a000404a000788c000e108001a2000030380005868000a0c800122a,0x17000982d8012fd98025d93004af2200959cc0129a60004d47000963f008547a010a0c0021117004202500838420106074000b0d8001410,0x18700182f8002eca0005583800a69a0013126002590c00131c800222700034460406078000b0d800120c,0x94004a69b0012c86010889c020c0f8001605,0x6140057c0800ad7000156be00298fc000f1b8001c3000034560006078000a0e800120a,0x1700094c7e01070c0020c0f8001404,0x1870014c8600068e4000c0f8001204,0x218041801],
 [0x19500146ee0027cf8004d2c06099010012c54000588c000a108001208,0x31a0027d38004d9a01499220012c5c0005894000a0c8301207,0x638004fa78009b230012c5e0005898000a0c0341206,0x1960013e8000258d8000b128001204,0x1980013e8400258e0000b140001204,0x2a000258f4000b0d8301203,0x2a200258f8000b0d0341203,0x540084b1e8101602,0x2a80025904000b0c8381203,0x2aa0025908000b0c03c1203,0x19a00136fc00258d8000a170001204,0x30200258dc000a180001203,0xcd01c9b1d059331200258d80e0a190001205,0x13e059370207258e8000a1a0001204,0x32400258f4000a0e8301203,0x32600258f8000a0e0341203],
@@ -6132,24 +6132,24 @@ private def n33PairRows : List (List ℕ) := [
 [0x5ce41201,0x5ce81201,0x260b81201,0x260bc1201,0x5d2c1201,0x290801201,0x2808c1201,0x5d401201,0x280901201,0x5d581201,0x270a81201,0x260d81201,0x5d5c1201,0x260e01201],
 ]
 
-private def boundedPcWord (words : Array PcWord) (i : ℕ) : PcWord :=
+private def ze (words : Array PcWord) (i : ℕ) : PcWord :=
   words[i % 512]?.getD []
 
-private theorem boundedPcWord33 (i : ℕ) : boundedPcWord wordsN33 i = wordAt33 (i % 512) :=
+private theorem boundedPcWord33 (i : ℕ) : ze qv i = wordAt33 (i % 512) :=
   pcWordAt33 _
 
-private def boundedWord (d : ℕ) (words : Array PcWord) (i : ℕ) : FreeNilpotent 3 d :=
-  evalPcWord d (boundedPcWord words i)
+private def qO (d : ℕ) (words : Array PcWord) (i : ℕ) : FreeNilpotent 3 d :=
+  qK d (ze words i)
 
 private theorem boundedWord_mod (d : ℕ) (words : Array PcWord) (i : ℕ) :
-    boundedWord d words (i % 512) = boundedWord d words i := by
-  rw [boundedWord, boundedPcWord, Nat.mod_mod]
+    qO d words (i % 512) = qO d words i := by
+  rw [qO, ze, Nat.mod_mod]
   rfl
 
-private abbrev pi32 := freeNilpotentProjection 3 (Nat.le_succ 1)
-private abbrev pi33 := freeNilpotentProjection 3 (Nat.le_succ 2)
+private abbrev pi32 := qD 3 (Nat.le_succ 1)
+private abbrev pi33 := qD 3 (Nat.le_succ 2)
 
-private def rawCorrection32 (n j : ℕ) : List SparseTerm :=
+private def rawCorrection32 (n j : ℕ) : List qF :=
   sparseColumnAt ([n32Terms1Blocks, n32Terms2Blocks, n32Terms3Blocks,
     n32Terms4Blocks, n32Terms5Blocks][n]?.getD []) j
 
@@ -6163,58 +6163,58 @@ private def correctionIndex33 (n j : ℕ) : ℕ × ℕ :=
   (((block >>> 8) &&& 1023) + (field &&& ((1 <<< width) - 1)),
     ((block >>> 18) &&& 1023) + (field >>> width))
 
-private def rawCorrection33 (n j : ℕ) : List SparseTerm :=
+private def qc (n j : ℕ) : List qF :=
   let (index, offset) := correctionIndex33 n j
-  let data := tableBlock 1 (relativeCorrections33[n]?.getD []) index
+  let data := qj 1 (relativeCorrections33[n]?.getD []) index
   unpackColumnAux 250 offset data
 
 private def axes32 (i : Fin 3) : ℕ := 3 - i.val
 private def axes33 (i : Fin 8) : ℕ := 8 - i.val
 
-private theorem word32_zero : boundedWord 2 wordsN32 0 = 1 := rfl
+private theorem word32_zero : qO 2 zS 0 = 1 := rfl
 set_option maxRecDepth 12000 in
-private theorem word33_zero : boundedWord 3 wordsN33 0 = 1 := by
-  rw [boundedWord, boundedPcWord33]
+private theorem word33_zero : qO 3 qv 0 = 1 := by
+  rw [qO, boundedPcWord33]
   rfl
 
 private theorem word32_axis (a : Fin 3) :
-    boundedWord 2 wordsN32 (axes32 a) = (kernel21Lattice (Multiplicative.ofAdd (Pi.single a 1)) :
+    qO 2 zS (axes32 a) = (kernel21Lattice (Multiplicative.ofAdd (Pi.single a 1)) :
       FreeNilpotent 3 2) := by
   rw [kernel21Lattice_generator, kernel21Generator_val_index]
-  have ha : boundedPcWord wordsN32 (axes32 a) = [(⟨a.val + 3, by omega⟩, 1)] := by
+  have ha : ze zS (axes32 a) = [(⟨a.val + 3, by omega⟩, 1)] := by
     fin_cases a <;> decide +kernel
-  simp only [boundedWord, ha, evalPcWord, List.map_cons, List.map_nil, List.prod_cons,
+  simp only [qO, ha, qK, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, zpow_one]
 
 private theorem word33_axis (a : Fin 8) :
-    boundedWord 3 wordsN33 (axes33 a) = (kernel32Lattice (Multiplicative.ofAdd (Pi.single a 1)) :
+    qO 3 qv (axes33 a) = (kernel32Lattice (Multiplicative.ofAdd (Pi.single a 1)) :
       FreeNilpotent 3 3) := by
   rw [kernel32Lattice_generator, kernel32Generator_val_index]
-  have ha : boundedPcWord wordsN33 (axes33 a) = [(⟨a.val + 6, by omega⟩, 1)] := by
+  have ha : ze qv (axes33 a) = [(⟨a.val + 6, by omega⟩, 1)] := by
     rw [boundedPcWord33]
     fin_cases a <;> decide +kernel
-  simp only [boundedWord, ha, evalPcWord, List.map_cons, List.map_nil, List.prod_cons,
+  simp only [qO, ha, qK, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, zpow_one]
 
 private theorem word32_central (i : ℕ) (hi : i ≤ 3) (g : FreeNilpotent 3 2) :
-    boundedWord 2 wordsN32 i * g = g * boundedWord 2 wordsN32 i := by
+    qO 2 zS i * g = g * qO 2 zS i := by
   by_cases h : i = 0
   · simp [h, word32_zero]
   · let a : Fin 3 := ⟨3 - i, by omega⟩
     have ha : axes32 a = i := by dsimp [a, axes32]; omega
     rw [← ha, word32_axis]
     exact (Subgroup.mem_center_iff.mp
-      (freeNilpotentProjection_ker_central 3 1 (kernel21Lattice _).property) g).symm
+      (qN 3 1 (kernel21Lattice _).property) g).symm
 
 private theorem word33_central (i : ℕ) (hi : i ≤ 8) (g : FreeNilpotent 3 3) :
-    boundedWord 3 wordsN33 i * g = g * boundedWord 3 wordsN33 i := by
+    qO 3 qv i * g = g * qO 3 qv i := by
   by_cases h : i = 0
   · simp [h, word33_zero]
   · let a : Fin 8 := ⟨8 - i, by omega⟩
     have ha : axes33 a = i := by dsimp [a, axes33]; omega
     rw [← ha, word33_axis]
     exact (Subgroup.mem_center_iff.mp
-      (freeNilpotentProjection_ker_central 3 2 (kernel32Lattice _).property) g).symm
+      (qN 3 2 (kernel32Lattice _).property) g).symm
 
 private theorem rank32_pos (n : ℕ) (h : n ≤ 4) : 0 < rank32 n := by
   interval_cases n <;> decide +kernel
@@ -6222,37 +6222,37 @@ private theorem rank32_pos (n : ℕ) (h : n ≤ 4) : 0 < rank32 n := by
 private theorem rank33_pos (n : ℕ) (h : n ≤ 4) : 0 < rank33 n := by
   interval_cases n <;> decide +kernel
 
-private abbrev CheckedInterval (f : ℕ → Bool) (lo hi : ℕ) : Prop :=
+private abbrev qY (f : ℕ → Bool) (lo hi : ℕ) : Prop :=
   ∀ i, lo ≤ i → i < hi → f i = true
 
-private theorem CheckedInterval.join {f : ℕ → Bool} {lo mid hi : ℕ}
-    (left : CheckedInterval f lo mid) (right : CheckedInterval f mid hi) :
-    CheckedInterval f lo hi := by
+private theorem qY.join {f : ℕ → Bool} {lo mid hi : ℕ}
+    (left : qY f lo mid) (right : qY f mid hi) :
+    qY f lo hi := by
   intro i hlo hhi
   rcases lt_or_ge i mid with hm | hm
   · exact left i hlo hm
   · exact right i hm hhi
 
-private theorem CheckedInterval.ofLt {f : ℕ → Bool} {hi bound : ℕ}
-    (h : CheckedInterval f 0 hi) (hbound : bound ≤ hi) : ∀ i < bound, f i = true :=
+private theorem qY.ofLt {f : ℕ → Bool} {hi bound : ℕ}
+    (h : qY f 0 hi) (hbound : bound ≤ hi) : ∀ i < bound, f i = true :=
   fun i hi' => h i (Nat.zero_le i) (hi'.trans_le hbound)
 
 private abbrev blockChecks (f : ℕ → Bool) (width : ℕ) : ℕ → ℕ → Prop
   | _, 0 => True
   | lo, count + 1 => (List.range' lo width).all f = true ∧ blockChecks f width (lo + width) count
 
-private theorem checkedBlocks {f : ℕ → Bool} (lo width count : ℕ)
-    (h : blockChecks f width lo count) : CheckedInterval f lo (lo + width * count) := by
+private theorem qi {f : ℕ → Bool} (lo width count : ℕ)
+    (h : blockChecks f width lo count) : qY f lo (lo + width * count) := by
   induction count generalizing lo with
   | zero => intro i hlo hhi; simp at hhi; omega
   | succ n ih =>
     obtain ⟨first, rest⟩ := h
-    have head : CheckedInterval f lo (lo + width) :=
+    have head : qY f lo (lo + width) :=
       fun i hlo hhi => List.all_eq_true.mp first i (List.mem_range'_1.mpr ⟨hlo, hhi⟩)
     rw [Nat.mul_succ, ← Nat.add_assoc, Nat.add_right_comm lo]
     exact head.join (ih (lo + width) rest)
 
-private def fastFaces (shift : ℕ) : ℕ → ℕ → List SparseTerm
+private def fastFaces (shift : ℕ) : ℕ → ℕ → List qF
   | 0, _ => []
   | n + 1, code =>
     if code == 0 then [] else
@@ -6262,14 +6262,14 @@ private def fastFaces (shift : ℕ) : ℕ → ℕ → List SparseTerm
       (row, (face >>> 1) &&& 15, z) :: (row, 0, -z) ::
         fastFaces shift n (code >>> 12)
 
-private def fastVerticalAux (faces : List (List ℕ)) (j : ℕ) :
-    List (ℕ × ℕ × ℕ × ℕ) → List SparseTerm
+private def zV (faces : List (List ℕ)) (j : ℕ) :
+    List (ℕ × ℕ × ℕ × ℕ) → List qF
   | [] => []
   | (endCol, startRow, width, rowWidth) :: blocks =>
     if j < endCol then
       fastFaces (startRow + j / width * rowWidth) 5
         ((faces.headD [])[j % width]?.getD 0)
-    else fastVerticalAux faces.tail (j - endCol) blocks
+    else zV faces.tail (j - endCol) blocks
 
 private def faceTable33 : List (List ℕ) := [[16,14,12,10,8,6,4,2],
 [61488,53328,45168,37008,28848,20688,12528,184398,176238,168078,159918,151758,143598,307308,299148,290988,282828,274668,430218,422058,413898,405738,553128,544968,536808,676038,667878,798948],
@@ -6284,40 +6284,40 @@ private def blockTable33 : List (List (ℕ × ℕ × ℕ × ℕ)) := [
 [(120, 0, 8, 1), (560, 15, 28, 8), (840, 175, 56, 28), (420, 595, 70, 56), (56, 931, 56, 70)]
 ]
 
-private def fastVertical33 (n j : ℕ) : List SparseTerm :=
-  fastVerticalAux faceTable33 (j - ([6,15,20,15,6][n]?.getD 0))
+private def fastVertical33 (n j : ℕ) : List qF :=
+  zV faceTable33 (j - ([6,15,20,15,6][n]?.getD 0))
     (if j < ([6,15,20,15,6][n]?.getD 0) then [] else blockTable33[n]?.getD [])
 
-private def rank33Fast (n : ℕ) : ℕ := [1,14,91,364,1001,2002][n]?.getD 1
+private def qr (n : ℕ) : ℕ := [1,14,91,364,1001,2002][n]?.getD 1
 
 private theorem decodeColumn_reverse_append {G I : Type} [Group G] (row : ℕ → I)
-    (word : ℕ → G) (vs cs : List SparseTerm) :
+    (word : ℕ → G) (vs cs : List qF) :
     decodeColumn row word (vs ++ cs) = decodeColumn row word (vs.reverse ++ cs) :=
   (((List.reverse_perm vs).append_right cs).symm.map _).sum_eq
 
 open scoped BigOperators
 
 private def rowBlockSize33 (n q : ℕ) : ℕ :=
-  rank32 (n - q) * cubeShapeRank 8 q
+  rank32 (n - q) * qQ 8 q
 
-private def rowBlockStart33 (n q : ℕ) : ℕ :=
+private def zH (n q : ℕ) : ℕ :=
   ∑ t ∈ Finset.range q, rowBlockSize33 n t
 
 
 private theorem index33_val (n : ℕ) (q : Fin (n + 1))
-    (a : Fin (rank32 (n - q.val))) (c : CubeShape 8 q.val) :
-    ((extensionIndexEquiv 8 rank32 n).symm ⟨q, a, c⟩).val =
-      rowBlockStart33 n q.val + (a.val * cubeShapeRank 8 q.val + ((shapeIndexEquiv 8 q.val).symm c).val) := by
+    (a : Fin (rank32 (n - q.val))) (c : qH 8 q.val) :
+    ((qS 8 rank32 n).symm ⟨q, a, c⟩).val =
+      zH n q.val + (a.val * qQ 8 q.val + ((qo 8 q.val).symm c).val) := by
   change (@finSigmaFinEquiv (n + 1) (fun t => rowBlockSize33 n t.val)
-    ⟨q, finProdFinEquiv (a, (shapeIndexEquiv 8 q.val).symm c)⟩).val = _
+    ⟨q, finProdFinEquiv (a, (qo 8 q.val).symm c)⟩).val = _
   rw [finSigmaFinEquiv_apply]
   change (∑ t : Fin q.val, rowBlockSize33 n t.val) +
-    (finProdFinEquiv (a, (shapeIndexEquiv 8 q.val).symm c)).val = _
+    (finProdFinEquiv (a, (qo 8 q.val).symm c)).val = _
   rw [Fin.sum_univ_eq_sum_range]
-  change rowBlockStart33 n q.val + (((shapeIndexEquiv 8 q.val).symm c).val + cubeShapeRank 8 q.val * a.val) = _
+  change zH n q.val + (((qo 8 q.val).symm c).val + qQ 8 q.val * a.val) = _
   ac_rfl
 
-private def shiftFaceRows (shift : ℕ) (ts : List SparseTerm) : List SparseTerm :=
+private def shiftFaceRows (shift : ℕ) (ts : List qF) : List qF :=
   ts.map fun (r, w, z) => (shift + r, w, z)
 
 private theorem fastFaces_shift (shift fuel packed : ℕ) :
@@ -6330,42 +6330,42 @@ private theorem fastFaces_shift (shift fuel packed : ℕ) :
     · rfl
     · simp only [shiftFaceRows, List.map_cons, Nat.zero_add, ih]
 
-private def relativeCubeFaces33 (q : ℕ) (c : CubeShape 8 (q + 1)) : List SparseTerm :=
-  (cubeFaceTerms 8 q c).map fun (b, a, z) =>
-    (((shapeIndexEquiv 8 q).symm b).val, a.elim 0 axes33, z)
+private def relativeCubeFaces33 (q : ℕ) (c : qH 8 (q + 1)) : List qF :=
+  (zd 8 q c).map fun (b, a, z) =>
+    (((qo 8 q).symm b).val, a.elim 0 axes33, z)
 
 private def checkFacePattern33 (q j : ℕ) : Bool :=
-  if h : j < cubeShapeRank 8 (q + 1) then
+  if h : j < qQ 8 (q + 1) then
     fastFaces 0 5 ((faceTable33[q]?.getD [])[j]?.getD 0) ==
-      relativeCubeFaces33 q (shapeIndexEquiv 8 (q + 1) ⟨j, h⟩)
+      relativeCubeFaces33 q (qo 8 (q + 1) ⟨j, h⟩)
   else true
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem checkedFacePattern33 (q : ℕ) (hq : q ≤ 4) :
-    ∀ j < cubeShapeRank 8 (q + 1), checkFacePattern33 q j = true := by
+    ∀ j < qQ 8 (q + 1), checkFacePattern33 q j = true := by
   intro j hj
   interval_cases q <;> exact List.all_eq_true.mp (by decide +kernel) j (List.mem_range.mpr hj)
 
-private def verticalBlocks33 (n : ℕ) : List (ℕ × ℕ × ℕ × ℕ) := blockTable33[n]?.getD []
+private def zt (n : ℕ) : List (ℕ × ℕ × ℕ × ℕ) := blockTable33[n]?.getD []
 private def topRank33 (n : ℕ) : ℕ := [6,15,20,15,6][n]?.getD 0
 
 private theorem topRank33_eq (n : ℕ) (hn : n ≤ 4) : topRank33 n = rank32 (n + 1) := by
   interval_cases n <;> decide +kernel
 
 private theorem verticalBlock33_get (n q : ℕ) (hn : n ≤ 4) (hq : q ≤ n) :
-    (verticalBlocks33 n)[q]? = some (rowBlockSize33 (n + 1) (q + 1), rowBlockStart33 n q,
-      cubeShapeRank 8 (q + 1), cubeShapeRank 8 q) := by
+    (zt n)[q]? = some (rowBlockSize33 (n + 1) (q + 1), zH n q,
+      qQ 8 (q + 1), qQ 8 q) := by
   interval_cases n <;> interval_cases q <;> decide +kernel
 
 private theorem verticalBlock33_start (n q : ℕ) (hn : n ≤ 4) (hq : q ≤ n) :
-    ((verticalBlocks33 n).take q |>.map Prod.fst).sum + topRank33 n =
-      rowBlockStart33 (n + 1) (q + 1) := by
+    ((zt n).take q |>.map Prod.fst).sum + topRank33 n =
+      zH (n + 1) (q + 1) := by
   interval_cases n <;> interval_cases q <;> decide +kernel
 
 private theorem fastVerticalAux_at (faces : List (List ℕ)) (blocks : List (ℕ × ℕ × ℕ × ℕ))
     (q s start width rowWidth pos : ℕ) (h : blocks[q]? = some (s, start, width, rowWidth)) (hp : pos < s) :
-    fastVerticalAux faces (((blocks.take q).map Prod.fst).sum + pos) blocks =
+    zV faces (((blocks.take q).map Prod.fst).sum + pos) blocks =
       fastFaces (start + pos / width * rowWidth) 5 ((faces[q]?.getD [])[pos % width]?.getD 0) := by
   induction q generalizing blocks faces with
   | zero =>
@@ -6374,64 +6374,64 @@ private theorem fastVerticalAux_at (faces : List (List ℕ)) (blocks : List (ℕ
     | cons head blocks =>
       change some head = _ at h
       obtain rfl := Option.some.inj h
-      cases faces <;> simp [fastVerticalAux, hp]
+      cases faces <;> simp [zV, hp]
   | succ q ih =>
     cases blocks with
     | nil => simp at h
     | cons head blocks =>
       obtain ⟨a, b, c, d⟩ := head
       simp only [List.take_succ_cons, List.map_cons, List.sum_cons]
-      rw [fastVerticalAux, if_neg (by omega)]
+      rw [zV, if_neg (by omega)]
       simp only [Nat.add_assoc, Nat.add_sub_cancel_left]
       have hh := ih faces.tail blocks h
       cases faces <;> exact hh
 
 private theorem fastVertical33_eq (n : ℕ) (hn : n ≤ 4) (j : ℕ) (hj : j < rank33 (n + 1)) :
-    fastVertical33 n j = sparseVerticalData 8 rank32 axes33 n j := by
+    fastVertical33 n j = zu 8 rank32 axes33 n j := by
   let i : Fin (rank33 (n + 1)) := ⟨j, hj⟩
-  let e := extensionIndexEquiv 8 rank32 (n + 1)
+  let e := qS 8 rank32 (n + 1)
   let s := e i
   have hpos := congrArg Fin.val (e.symm_apply_apply i)
   change (e.symm s).val = j at hpos
-  rw [sparseVerticalData, dif_pos hj, extensionVerticalRows]
-  change fastVertical33 n j = (verticalRowsFromIndex 8 rank32 n s).map _
+  rw [zu, dif_pos hj, qa]
+  change fastVertical33 n j = (qw 8 rank32 n s).map _
   rcases he : s with ⟨q, a, c⟩
   rw [he] at hpos
-  change ((extensionIndexEquiv 8 rank32 (n + 1)).symm ⟨q, a, c⟩).val = j at hpos
+  change ((qS 8 rank32 (n + 1)).symm ⟨q, a, c⟩).val = j at hpos
   rw [index33_val] at hpos
   induction q using Fin.cases with
   | zero =>
     have ha : a.val < rank32 (n + 1) := a.isLt
-    have hb : ((shapeIndexEquiv 8 0).symm c).val = 0 := by
-      have h := ((shapeIndexEquiv 8 0).symm c).isLt
+    have hb : ((qo 8 0).symm c).val = 0 := by
+      have h := ((qo 8 0).symm c).isLt
       change _ < 1 at h
       omega
-    change 0 + (a.val * 1 + ((shapeIndexEquiv 8 0).symm c).val) = j at hpos
+    change 0 + (a.val * 1 + ((qo 8 0).symm c).val) = j at hpos
     rw [hb, mul_one, add_zero, zero_add] at hpos
     have hlt : j < topRank33 n := by rw [topRank33_eq n hn, ← hpos]; exact ha
-    change fastVerticalAux faceTable33 (j - topRank33 n)
-      (if j < topRank33 n then [] else verticalBlocks33 n) = _
+    change zV faceTable33 (j - topRank33 n)
+      (if j < topRank33 n then [] else zt n) = _
     rw [if_pos hlt]
     rfl
   | succ q =>
-    change rowBlockStart33 (n + 1) (q.val + 1) +
-      (a.val * cubeShapeRank 8 (q.val + 1) + ((shapeIndexEquiv 8 (q.val + 1)).symm c).val) = j at hpos
+    change zH (n + 1) (q.val + 1) +
+      (a.val * qQ 8 (q.val + 1) + ((qo 8 (q.val + 1)).symm c).val) = j at hpos
     have hqn : q.val ≤ n := Nat.le_of_lt_succ q.isLt
     have hq : q.val ≤ 4 := hqn.trans hn
-    let width := cubeShapeRank 8 (q.val + 1)
-    let b := (shapeIndexEquiv 8 (q.val + 1)).symm c
+    let width := qQ 8 (q.val + 1)
+    let b := (qo 8 (q.val + 1)).symm c
     have hp : 0 < width := lt_of_le_of_lt (Nat.zero_le _) b.isLt
     have hdiv : (a.val * width + b.val) / width = a.val := by
       rw [Nat.mul_comm, Nat.mul_add_div hp, Nat.div_eq_of_lt b.isLt, add_zero]
     have hmod : (a.val * width + b.val) % width = b.val := by
       rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt b.isLt]
     have hstart := verticalBlock33_start n q.val hn hqn
-    have hpos₁ : j = ((verticalBlocks33 n).take q.val |>.map Prod.fst).sum + topRank33 n +
+    have hpos₁ : j = ((zt n).take q.val |>.map Prod.fst).sum + topRank33 n +
         (a.val * width + b.val) := by
       rw [hstart]
       exact hpos.symm
     have ht : ¬ j < topRank33 n := by rw [hpos₁]; omega
-    have hpos' : j - topRank33 n = ((verticalBlocks33 n).take q.val |>.map Prod.fst).sum +
+    have hpos' : j - topRank33 n = ((zt n).take q.val |>.map Prod.fst).sum +
         (a.val * width + b.val) := by
       rw [hpos₁, add_right_comm, Nat.add_sub_cancel]
     have hbound : a.val * width + b.val < rowBlockSize33 (n + 1) (q.val + 1) := by
@@ -6439,31 +6439,31 @@ private theorem fastVertical33_eq (n : ℕ) (hn : n ≤ 4) (j : ℕ) (hj : j < r
       exact (Nat.add_lt_add_left b.isLt _).trans_le (by
         rw [← Nat.succ_mul]
         exact Nat.mul_le_mul_right _ a.isLt)
-    change fastVerticalAux faceTable33 (j - topRank33 n)
-      (if j < topRank33 n then [] else verticalBlocks33 n) = _
+    change zV faceTable33 (j - topRank33 n)
+      (if j < topRank33 n then [] else zt n) = _
     rw [if_neg ht, hpos', fastVerticalAux_at _ _ _ _ _ _ _ _ (verticalBlock33_get n q.val hn hqn) hbound]
     rw [hdiv, hmod, fastFaces_shift]
     have hf := checkedFacePattern33 q.val hq b.val b.isLt
     rw [checkFacePattern33, dif_pos b.isLt] at hf
     change (fastFaces 0 5 ((faceTable33[q.val]?.getD [])[b.val]?.getD 0) ==
-      relativeCubeFaces33 q.val (shapeIndexEquiv 8 (q.val + 1) b)) = true at hf
+      relativeCubeFaces33 q.val (qo 8 (q.val + 1) b)) = true at hf
     rw [beq_iff_eq.mp hf, Equiv.apply_symm_apply]
-    simp only [verticalRowsFromIndex, Fin.val_succ, cast_eq, shiftFaceRows, relativeCubeFaces33,
+    simp only [qw, Fin.val_succ, cast_eq, shiftFaceRows, relativeCubeFaces33,
       List.map_map]
-    apply congrArg (fun f => (cubeFaceTerms 8 q.val c).map f)
+    apply congrArg (fun f => (zd 8 q.val c).map f)
     funext t
     obtain ⟨r, w, z⟩ := t
     simp only [Function.comp_apply, index33_val, Fin.val_mk, Fin.val_cast]
     simp only [Nat.add_assoc]
 
-private def complete32 (n j : ℕ) : List SparseTerm :=
-  (sparseVerticalData 3 rank31 axes32 n j).reverse ++ rawCorrection32 n j
+private def complete32 (n j : ℕ) : List qF :=
+  (zu 3 rank31 axes32 n j).reverse ++ rawCorrection32 n j
 
-private def complete33 (n j : ℕ) : List SparseTerm :=
-  (fastVertical33 n j).reverse ++ rawCorrection33 n j
+private def complete33 (n j : ℕ) : List qF :=
+  (fastVertical33 n j).reverse ++ qc n j
 
 private theorem unpackColumnAux_signs (fuel row data : ℕ) :
-    sparseColumnUnitSigns (unpackColumnAux fuel row data) = true := by
+    qP (unpackColumnAux fuel row data) = true := by
   induction fuel generalizing row data with
   | zero => rfl
   | succ n ih =>
@@ -6472,44 +6472,44 @@ private theorem unpackColumnAux_signs (fuel row data : ℕ) :
     · rfl
     · rcases takePacked 3 7 4 data with ⟨d, rest⟩
       rcases h' : takePacked 4 15 3 rest with ⟨w, next⟩
-      simp only [h', sparseColumnUnitSigns, List.all_cons]
+      simp only [h', qP, List.all_cons]
       by_cases hw : w % 2 = 0 <;>
         simp only [hw, if_true, if_false, beq_self_eq_true, Bool.true_or, Bool.or_true,
           Bool.true_and] <;> exact ih _ _
 
 private theorem fastFaces_signs (shift fuel packed : ℕ) :
-    sparseColumnUnitSigns (fastFaces shift fuel packed) = true := by
+    qP (fastFaces shift fuel packed) = true := by
   induction fuel generalizing shift packed with
   | zero => rfl
   | succ n ih =>
     rw [fastFaces]
     split
     · rfl
-    · simp only [sparseColumnUnitSigns, List.all_cons]
+    · simp only [qP, List.all_cons]
       split <;> simp only [neg_neg, beq_self_eq_true, Bool.true_or, Bool.or_true,
         Bool.true_and] <;> exact ih _ _
 
 private theorem fastVerticalAux_signs (faces : List (List ℕ)) (j : ℕ)
     (blocks : List (ℕ × ℕ × ℕ × ℕ)) :
-    sparseColumnUnitSigns (fastVerticalAux faces j blocks) = true := by
+    qP (zV faces j blocks) = true := by
   induction blocks generalizing faces j with
   | nil => rfl
   | cons t blocks ih =>
     obtain ⟨a,b,c,d⟩ := t
-    rw [fastVerticalAux]
+    rw [zV]
     split
     · exact fastFaces_signs _ _ _
     · exact ih _ _
 
-private theorem complete33_signs (n j : ℕ) : sparseColumnUnitSigns (complete33 n j) = true := by
-  simp only [complete33, sparseColumnUnitSigns, List.all_append, List.all_reverse]
+private theorem complete33_signs (n j : ℕ) : qP (complete33 n j) = true := by
+  simp only [complete33, qP, List.all_append, List.all_reverse]
   exact Bool.and_eq_true_iff.mpr ⟨fastVerticalAux_signs _ _ _, unpackColumnAux_signs _ _ _⟩
 
 private noncomputable def correction32 :=
-  decodeCorrectionData 3 rank31 (boundedWord 2 wordsN32) rawCorrection32
+  decodeCorrectionData 3 rank31 (qO 2 zS) rawCorrection32
 
 private noncomputable def correction33 :=
-  decodeCorrectionData 8 rank32 (boundedWord 3 wordsN33) rawCorrection33
+  decodeCorrectionData 8 rank32 (qO 3 qv) qc
 
 private noncomputable def col32 :=
   verticalCorrectionColumns pi32 3 rank31 kernel21Lattice correction32
@@ -6522,17 +6522,17 @@ private noncomputable def diff33 (n : ℕ) := liftColumns (col33 n)
 
 private theorem col32_eq (n : ℕ) (h : n ≤ 4) (i : Fin (rank32 (n + 1))) :
     col32 n i =
-      decodeColumn (numberedRow (rank32_pos n h)) (boundedWord 2 wordsN32) (complete32 n i.val) :=
+      decodeColumn (qp (rank32_pos n h)) (qO 2 zS) (complete32 n i.val) :=
   (verticalCorrectionColumns_eq_decode pi32 3 rank31 kernel21Lattice axes32
-    (boundedWord 2 wordsN32) word32_zero word32_axis _ n (rank32_pos n h) i).trans
+    (qO 2 zS) word32_zero word32_axis _ n (rank32_pos n h) i).trans
     (decodeColumn_reverse_append _ _ _ _)
 
 private theorem col33_eq (n : ℕ) (h : n ≤ 4) (i : Fin (rank33 (n + 1))) :
     col33 n i =
-      decodeColumn (numberedRow (rank33_pos n h)) (boundedWord 3 wordsN33) (complete33 n i.val) := by
+      decodeColumn (qp (rank33_pos n h)) (qO 3 qv) (complete33 n i.val) := by
   rw [complete33, fastVertical33_eq n h _ i.isLt]
   exact (verticalCorrectionColumns_eq_decode pi33 8 rank32 kernel32Lattice axes33
-    (boundedWord 3 wordsN33) word33_zero word33_axis _ n (rank33_pos n h) i).trans
+    (qO 3 qv) word33_zero word33_axis _ n (rank33_pos n h) i).trans
     (decodeColumn_reverse_append _ _ _ _)
 
 private def quotientKey (x : ℕ × PcWord) : ℕ :=
@@ -6544,22 +6544,22 @@ private def eraseFinRow {m : ℕ} (ts : List ((Fin m × PcWord) × ℤ)) :
 
 private def quotientWords32 (n : ℕ) (h : 0 < rank32 n) (j : Fin (rank32 (n + 1))) :
     List ((Fin (rank32 n) × PcWord) × ℤ) :=
-  (complete32 n j.val).map fun (i, w, z) => ((numberedRow h i, boundedPcWord wordsN32 w), z)
+  (complete32 n j.val).map fun (i, w, z) => ((qp h i, ze zS w), z)
 
 private def compareQuotient32 (n j : ℕ) : Bool :=
   if h : j < rank31 (n + 1) then
-    (radixConsolidate quotientKey
-      (projectRawTerms (rank31 n) (fun i => i % rank32 n) (boundedPcWord wordsN32)
+    (zY quotientKey
+      (projectRawTerms (rank31 n) (fun i => i % rank32 n) (ze zS)
         (cutPcWord 3) (rawCorrection32 n j) ++
-      eraseFinRow (numberedBaseWordTerms n ⟨j, h⟩))).isEmpty
+      eraseFinRow (zR n ⟨j, h⟩))).isEmpty
   else true
 
 private def compareQuotient33 (n j : ℕ) : Bool :=
   if h : j < rank32 (n + 1) then
     if hr : 0 < rank32 n then
-      (radixConsolidate quotientKey
+      (zY quotientKey
         (projectRawTerms (rank32 n) (fun i => i % rank33 n) (fun i => wordAt33 (i % 512))
-          (cutPcWord 6) (rawCorrection33 n j) ++
+          (cutPcWord 6) (qc n j) ++
         eraseFinRow (quotientWords32 n hr ⟨j, h⟩))).isEmpty
     else true
   else true
@@ -6568,50 +6568,50 @@ set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem correction32_projection (n : ℕ) (hn : n ≤ 4)
     (hcheck : ∀ j < rank31 (n + 1), compareQuotient32 n j = true)
-    (i : Fin (rank32 (n + 1))) (h : quotientDegree 3 rank31 (n + 1) i = n + 1) :
+    (i : Fin (rank32 (n + 1))) (h : qA 3 rank31 (n + 1) i = n + 1) :
     extensionProjection pi32 3 rank31 n (correction32 n i) =
-      -decodeWordTerms (evalPcWord 1)
-        (numberedBaseWordTerms n (extensionBlockEquiv 3 rank31 (n + 1) 0 ⟨i, h⟩).1) := by
-  let j := (extensionBlockEquiv 3 rank31 (n + 1) 0 ⟨i, h⟩).1
+      -decodeWordTerms (qK 1)
+        (zR n (qB 3 rank31 (n + 1) 0 ⟨i, h⟩).1) := by
+  let j := (qB 3 rank31 (n + 1) 0 ⟨i, h⟩).1
   have hv : j.val = i.val := extensionBlockEquiv_top_fst 3 rank31 (n + 1) i h
   have hc := hcheck j.val j.isLt
   have hd : correction32 n i =
-      decodeColumn (numberedRow (rank32_pos n hn)) (boundedWord 2 wordsN32)
+      decodeColumn (qp (rank32_pos n hn)) (qO 2 zS)
         (rawCorrection32 n i.val) := dif_pos (rank32_pos n hn)
   rw [hd, ← hv]
-  exact extensionProjection_decode_eq_neg_of_raw pi32 3 rank31 n
-    (numberedRow (rank32_pos n hn)) (boundedPcWord wordsN32) (evalPcWord 2) (evalPcWord 1)
+  exact zp pi32 3 rank31 n
+    (qp (rank32_pos n hn)) (ze zS) (qK 2) (qK 1)
     (cutPcWord 3) (fun w => (evalPcWord_cut_to_one w).symm) _ _ quotientKey
-    (List.isEmpty_iff.mp (by simpa only [compareQuotient32, dif_pos j.isLt, eraseFinRow, numberedRow, Fin.val_mk] using hc))
+    (List.isEmpty_iff.mp (by simpa only [compareQuotient32, dif_pos j.isLt, eraseFinRow, qp, Fin.val_mk] using hc))
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem correction33_projection (n : ℕ) (hn : n ≤ 4)
     (hcheck : ∀ j < rank32 (n + 1), compareQuotient33 n j = true)
-    (i : Fin (rank33 (n + 1))) (h : quotientDegree 8 rank32 (n + 1) i = n + 1) :
+    (i : Fin (rank33 (n + 1))) (h : qA 8 rank32 (n + 1) i = n + 1) :
     extensionProjection pi33 8 rank32 n (correction33 n i) =
-      -col32 n (extensionBlockEquiv 8 rank32 (n + 1) 0 ⟨i, h⟩).1 := by
-  let j := (extensionBlockEquiv 8 rank32 (n + 1) 0 ⟨i, h⟩).1
+      -col32 n (qB 8 rank32 (n + 1) 0 ⟨i, h⟩).1 := by
+  let j := (qB 8 rank32 (n + 1) 0 ⟨i, h⟩).1
   have hv : j.val = i.val := extensionBlockEquiv_top_fst 8 rank32 (n + 1) i h
   have hc := hcheck j.val j.isLt
   have hd : correction33 n i =
-      decodeColumn (numberedRow (rank33_pos n hn)) (boundedWord 3 wordsN33)
-        (rawCorrection33 n i.val) := dif_pos (rank33_pos n hn)
-  have he : col32 n j = decodeWordTerms (evalPcWord 2) (quotientWords32 n (rank32_pos n hn) j) :=
+      decodeColumn (qp (rank33_pos n hn)) (qO 3 qv)
+        (qc n i.val) := dif_pos (rank33_pos n hn)
+  have he : col32 n j = decodeWordTerms (qK 2) (quotientWords32 n (rank32_pos n hn) j) :=
     (col32_eq n hn j).trans (decodeWordTerms_column _ _ _ _)
-  rw [hd, show col32 n (extensionBlockEquiv 8 rank32 (n + 1) 0 ⟨i, h⟩).1 =
-      decodeWordTerms (evalPcWord 2) (quotientWords32 n (rank32_pos n hn) j) from he, ← hv]
-  have hw : boundedPcWord wordsN33 = fun k => wordAt33 (k % 512) := funext boundedPcWord33
-  exact extensionProjection_decode_eq_neg_of_raw pi33 8 rank32 n
-    (numberedRow (rank33_pos n hn)) (boundedPcWord wordsN33) (evalPcWord 3) (evalPcWord 2)
+  rw [hd, show col32 n (qB 8 rank32 (n + 1) 0 ⟨i, h⟩).1 =
+      decodeWordTerms (qK 2) (quotientWords32 n (rank32_pos n hn) j) from he, ← hv]
+  have hw : ze qv = fun k => wordAt33 (k % 512) := funext boundedPcWord33
+  exact zp pi33 8 rank32 n
+    (qp (rank33_pos n hn)) (ze qv) (qK 3) (qK 2)
     (cutPcWord 6) (fun w => (evalPcWord_cut_to_two w).symm) _ _ quotientKey
-    (List.isEmpty_iff.mp (by simpa only [compareQuotient33, hw, dif_pos j.isLt, dif_pos (rank32_pos n hn), eraseFinRow, numberedRow, Fin.val_mk] using hc))
+    (List.isEmpty_iff.mp (by simpa only [compareQuotient33, hw, dif_pos j.isLt, dif_pos (rank32_pos n hn), eraseFinRow, qp, Fin.val_mk] using hc))
 
 private abbrev support32 (n : ℕ) :=
-  ∀ j < rank32 (n + 1), checkCorrectionSupport 3 rank31 n rawCorrection32 j = true
+  ∀ j < rank32 (n + 1), zO 3 rank31 n rawCorrection32 j = true
 
 private abbrev support33 (n : ℕ) :=
-  ∀ j < rank33 (n + 1), checkCorrectionSupport 8 rank32 n rawCorrection33 j = true
+  ∀ j < rank33 (n + 1), zO 8 rank32 n qc j = true
 
 private theorem concrete_exact_zero
     (h32 : support32 0) (h33 : support33 0)
@@ -6619,15 +6619,15 @@ private theorem concrete_exact_zero
     (hq33 : ∀ j < rank32 1, compareQuotient33 0 j = true) :
     Function.Exact (diff33 0) ringRowsAugmentation := by
   have hb := exact_numberedBaseAugmentation
-  rw [numberedBaseDifferential_eq_liftColumns, numberedBaseAugmentation_eq] at hb
+  rw [zK, numberedBaseAugmentation_eq] at hb
   have he : Function.Exact (diff32 0) ringRowsAugmentation :=
     exact_verticalCorrection_zero pi32 3 rank31 kernel21Lattice correction32
-      (fun n i => decodeWordTerms (evalPcWord 1) (numberedBaseWordTerms n i))
-      (freeNilpotentProjection_surjective 3 _) hb
+      (fun n i => decodeWordTerms (qK 1) (zR n i))
+      (zE 3 _) hb
       (checkedCorrectionSupport 3 rank31 0 _ _ (fun i => h32 i.val i.isLt))
       (correction32_projection 0 (by omega) hq32)
   exact exact_verticalCorrection_zero pi33 8 rank32 kernel32Lattice correction33 col32
-    (freeNilpotentProjection_surjective 3 _) he
+    (zE 3 _) he
     (checkedCorrectionSupport 8 rank32 0 _ _ (fun i => h33 i.val i.isLt))
     (correction33_projection 0 (by omega) hq33)
 
@@ -6639,27 +6639,27 @@ private theorem concrete_exact_succ (n : ℕ) (hn : n ≤ 3)
     (hsq33 : (diff33 n).comp (diff33 (n + 1)) = 0) :
     Function.Exact (diff33 (n + 1)) (diff33 n) := by
   have hb := exact_numberedBaseDifferential n
-  rw [numberedBaseDifferential_eq_liftColumns n, numberedBaseDifferential_eq_liftColumns (n + 1)] at hb
+  rw [zK n, zK (n + 1)] at hb
   have he : Function.Exact (diff32 (n + 1)) (diff32 n) :=
     exact_verticalCorrection_succ pi32 3 rank31 kernel21Lattice correction32
-      (fun m i => decodeWordTerms (evalPcWord 1) (numberedBaseWordTerms m i))
-      (freeNilpotentProjection_surjective 3 _) n hsq32 hb
+      (fun m i => decodeWordTerms (qK 1) (zR m i))
+      (zE 3 _) n hsq32 hb
       (fun m hm => checkedCorrectionSupport 3 rank31 m _ _ (fun i => hs32 m hm i.val i.isLt))
       (fun m hm => correction32_projection m (by omega) (hq32 m hm))
   exact exact_verticalCorrection_succ pi33 8 rank32 kernel32Lattice correction33 col32
-    (freeNilpotentProjection_surjective 3 _) n hsq33 he
+    (zE 3 _) n hsq33 he
     (fun m hm => checkedCorrectionSupport 8 rank32 m _ _ (fun i => hs33 m hm i.val i.isLt))
     (fun m hm => correction33_projection m (by omega) (hq33 m hm))
 
-private def checkAugmentedParity (terms : List SparseTerm) : Bool :=
+private def checkAugmentedParity (terms : List qF) : Bool :=
   ((terms.map fun t => t.2.2 * rawWeight t.1).sum % 2) == 0
 
-private def parity (terms : List SparseTerm) : Bool :=
+private def parity (terms : List qF) : Bool :=
   terms.foldr (fun t acc => detectorBits.testBit (t.1 % 1001) ^^ acc) false
 
-private theorem parity_eq (terms : List SparseTerm) (hs : sparseColumnUnitSigns terms = true) :
+private theorem parity_eq (terms : List qF) (hs : qP terms = true) :
     (!parity terms) = checkAugmentedParity terms := by
-  have h (xs : List SparseTerm) (hx : sparseColumnUnitSigns xs = true) :
+  have h (xs : List qF) (hx : qP xs = true) :
       (xs.map (fun t => t.2.2 * rawWeight t.1)).sum % 2 = if parity xs then 1 else 0 := by
     induction xs with
     | nil => rfl
@@ -6679,18 +6679,18 @@ private theorem parity_eq (terms : List SparseTerm) (hs : sparseColumnUnitSigns 
   cases parity terms <;> rfl
 
 
-private def n33SparseColumns : ∀ i : Fin 5, Fin (n33Rank i.succ) → List SparseTerm :=
-  fun i j => rawCorrection33 i.val j.val
+private def n33SparseColumns : ∀ i : Fin 5, Fin (n33Rank i.succ) → List qF :=
+  fun i j => qc i.val j.val
 
-private theorem n33Rank_eq_extensionRank (i : Fin 6) : n33Rank i = rank33 i.val := by
+private theorem qg (i : Fin 6) : n33Rank i = rank33 i.val := by
   fin_cases i <;> decide +kernel
 
 private noncomputable def n33VerticalColumn (i : Fin 5) (j : Fin (n33Rank i.succ)) :
     Fin (n33Rank i.castSucc) →₀ MonoidAlgebra ℤ N33 :=
-  let src : Fin (n33Rank i.succ) ≃ Fin (ExtensionRank 8 rank32 (i.val + 1)) :=
-    finCongr (n33Rank_eq_extensionRank i.succ)
-  let dst : Fin (n33Rank i.castSucc) ≃ Fin (ExtensionRank 8 rank32 i.val) :=
-    finCongr (n33Rank_eq_extensionRank i.castSucc)
+  let src : Fin (n33Rank i.succ) ≃ Fin (qJ 8 rank32 (i.val + 1)) :=
+    finCongr (qg i.succ)
+  let dst : Fin (n33Rank i.castSucc) ≃ Fin (qJ 8 rank32 i.val) :=
+    finCongr (qg i.castSucc)
   let axes (a : Fin 8) :=
     (kernel32Lattice (Multiplicative.ofAdd (Pi.single a 1)) : N33)
   Finsupp.domLCongr (R := ℤ) dst.symm (extensionVerticalColumn 8 rank32 i.val axes (src j))
@@ -6699,15 +6699,15 @@ private theorem n33VerticalColumn_aug (i : Fin 5) (j : Fin (n33Rank i.succ)) :
     augmentRows (n33VerticalColumn i j) = 0 := by
   have hv := augmentRows_extensionVerticalColumn 8 rank32 i.val
     (fun a => (kernel32Lattice (Multiplicative.ofAdd (Pi.single a 1)) : N33))
-    (finCongr (n33Rank_eq_extensionRank i.succ) j)
+    (finCongr (qg i.succ) j)
   exact (augmentRows_domLCongr _ _).trans ((congrArg (Finsupp.domLCongr (R := ℤ)
-    (finCongr (n33Rank_eq_extensionRank i.castSucc)).symm) hv).trans (map_zero _))
+    (finCongr (qg i.castSucc)).symm) hv).trans (map_zero _))
 
 noncomputable def exportedN33Columns : N33Columns :=
   fun i j =>
     letI : NeZero (n33Rank i.castSucc) := ⟨by fin_cases i <;> decide⟩
     n33VerticalColumn i j +
-      decodeColumn (Fin.ofNat _) (boundedWord 3 wordsN33) (n33SparseColumns i j)
+      decodeColumn (Fin.ofNat _) (qO 3 qv) (n33SparseColumns i j)
 
 private theorem augmentRows_exportedN33Columns (j : Fin 2002) :
     augmentRows (exportedN33Columns 4 j) =
@@ -6716,7 +6716,7 @@ private theorem augmentRows_exportedN33Columns (j : Fin 2002) :
   simp only [vec, indexColumn, List.map_map]
   rfl
 
-private theorem rawPairing_terms (l : List SparseTerm) :
+private theorem rawPairing_terms (l : List qF) :
     rawPairing (l.map fun t => (t.1, t.2.2)) = (l.map fun t => t.2.2 * rawWeight t.1).sum := by
   simp [rawPairing, List.map_map, Function.comp_def]
 
@@ -6751,15 +6751,15 @@ theorem exportedN33_witness (j : Fin 2002) (hj : j ∈ rawW) :
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem n33Parity_checked :
-    CheckedInterval (fun j => checkAugmentedParity (rawCorrection33 4 j)) 0 2016 := by
+    qY (fun j => checkAugmentedParity (qc 4 j)) 0 2016 := by
   intro j hj hu
-  have hs : sparseColumnUnitSigns (rawCorrection33 4 j) = true := by
-    unfold rawCorrection33
+  have hs : qP (qc 4 j) = true := by
+    unfold qc
     rcases correctionIndex33 4 j with ⟨index, offset⟩
     exact unpackColumnAux_signs _ _ _
-  change checkAugmentedParity (rawCorrection33 4 j) = true
+  change checkAugmentedParity (qc 4 j) = true
   rw [← parity_eq _ hs]
-  exact checkedBlocks (f := fun i => !parity (rawCorrection33 4 i)) 0 16 126
+  exact qi (f := fun i => !parity (qc 4 i)) 0 16 126
     (by and_intros <;> decide +kernel) j hj hu
 
 theorem exportedN33_detector (j : Fin 2002) :
@@ -6773,16 +6773,16 @@ theorem exportedN33_detector (j : Fin 2002) :
   exact beq_iff_eq.mp h
 
 private noncomputable def n33Rows (i : Fin 6) :
-    (Fin (n33Rank i) →₀ MonoidAlgebra ℤ N33) ≃ₗ[ℤ] ExtensionTerm N33 8 rank32 i.val :=
-  Finsupp.domLCongr (finCongr (n33Rank_eq_extensionRank i))
+    (Fin (n33Rank i) →₀ MonoidAlgebra ℤ N33) ≃ₗ[ℤ] ql N33 8 rank32 i.val :=
+  Finsupp.domLCongr (finCongr (qg i))
 
 private theorem n33Sparse_eq (i : Fin 5) (j : Fin (n33Rank i.succ)) :
-    n33SparseColumns i j = rawCorrection33 i.val j.val := by
+    n33SparseColumns i j = qc i.val j.val := by
   fin_cases i <;> rfl
 
 private theorem exportedN33Columns_transport (i : Fin 5) (j : Fin (n33Rank i.succ)) :
     exportedN33Columns i j =
-      (n33Rows i.castSucc).symm (col33 i.val (finCongr (n33Rank_eq_extensionRank i.succ) j)) := by
+      (n33Rows i.castSucc).symm (col33 i.val (finCongr (qg i.succ) j)) := by
   have hr := rank33_pos i.val (by have := i.isLt; omega)
   unfold exportedN33Columns n33VerticalColumn n33Rows col33 verticalCorrectionColumns correction33
   simp only [decodeCorrectionData, dif_pos hr, map_add]
@@ -6791,21 +6791,21 @@ private theorem exportedN33Columns_transport (i : Fin 5) (j : Fin (n33Rank i.suc
   conv_rhs => unfold decodeColumn
   simp only [map_list_sum, List.map_map]
   apply congrArg List.sum
-  apply congrArg (fun f => (rawCorrection33 i.val j.val).map f)
+  apply congrArg (fun f => (qc i.val j.val).map f)
   funext t
   rcases t with ⟨a, b, z⟩
   simp only [Function.comp_def, decodeTerm, Finsupp.domLCongr_symm, Finsupp.domLCongr_single]
   congr 1
   apply Fin.ext
   change a % n33Rank i.castSucc = a % rank33 i.val
-  rw [n33Rank_eq_extensionRank i.castSucc]
+  rw [qg i.castSucc]
   rfl
 
 private theorem n33Differential_transport (i : Fin 5) :
     (n33Rows i.castSucc).toLinearMap.comp (n33Differential exportedN33Columns i).hom.toLinearMap =
       (diff33 i.val).comp (n33Rows i.succ).toLinearMap := by
-  have hd := reindex_liftColumns (finCongr (n33Rank_eq_extensionRank i.succ))
-    (finCongr (n33Rank_eq_extensionRank i.castSucc)) (col33 i.val)
+  have hd := reindex_liftColumns (finCongr (qg i.succ))
+    (finCongr (qg i.castSucc)) (col33 i.val)
   have he : (n33Differential exportedN33Columns i).hom.toLinearMap =
       (n33Rows i.castSucc).symm.toLinearMap.comp ((diff33 i.val).comp (n33Rows i.succ).toLinearMap) := by
     rw [show (n33Differential exportedN33Columns i).hom.toLinearMap =
@@ -6882,7 +6882,7 @@ private def sparseDigits (ts : List (ℕ × ℤ)) (start len stride : ℕ) : ℤ
     then acc + v * Int.ofNat (1 <<< (80 * (i - start) * stride))
     else acc) 0
 
-private def multiplyWordCode (x y : ℕ → ℕ → ℕ → ℤ) : ℤ × ℤ × ℤ × ℤ :=
+private def zC (x y : ℕ → ℕ → ℕ → ℤ) : ℤ × ℤ × ℤ × ℤ :=
   let x₀ := x 0 1 1
   let y₀ := y 0 1 1
   let y₁ := y 1 3 1
@@ -6902,7 +6902,7 @@ private def wordCodeComponent (v : ℤ × ℤ × ℤ × ℤ) (start _ _ : ℕ) :
 private def evalWordCode : PcWord → ℤ × ℤ × ℤ × ℤ
   | [] => (1,0,0,0)
   | (i,z) :: w =>
-    multiplyWordCode (sparseDigits (powerTerms i z)) (wordCodeComponent (evalWordCode w))
+    zC (sparseDigits (powerTerms i z)) (wordCodeComponent (evalWordCode w))
 
 private def wordCode (c : ℕ → ℤ) : ℤ × ℤ × ℤ × ℤ :=
   (c 0, wideDigits c 1 3 1, wideDigits c 4 9 1, wideDigits c 13 27 1)
@@ -6912,8 +6912,8 @@ private def powerEligible (z : ℤ) : Bool :=
 
 private def checkWordCode (w : PcWord) (bits : List (List ℕ)) (i : ℕ) : Bool :=
   if w.length ≤ 15 && w.all (fun x => powerEligible x.2) then
-    evalWordCode w == wordCode (packedTableAt (tableBlock 17 bits i))
-  else (evalPcTableFast w).val == packedCoeffAt bits i
+    evalWordCode w == wordCode (qf (qj 17 bits i))
+  else (zA w).val == qZ bits i
 
 
 private def checkPower (i : Fin 14) (z : ℤ) : Bool :=
@@ -6944,12 +6944,12 @@ private theorem powerTable_bound (i : Fin 14) (z : ℤ) (hz : powerEligible z = 
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
-private theorem multiplyWordCode_formula (s t : CoeffTable) :
-    multiplyWordCode (wideDigits (tableAt s)) (wordCodeComponent (wordCode (tableAt t))) =
-      wordCode (tableAt (tableMul s t)) := by
+private theorem multiplyWordCode_formula (s t : zP) :
+    zC (wideDigits (tableAt s)) (wordCodeComponent (wordCode (tableAt t))) =
+      wordCode (tableAt (zT s t)) := by
   refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
   all_goals
-    simp only [multiplyWordCode, wordCodeComponent, wordCode, wideDigits, tableMul, wordSplitTable,
+    simp only [zC, wordCodeComponent, wordCode, wideDigits, zT, zG,
       List.range'_succ, List.range'_zero, List.foldr_cons, List.foldr_nil,
       List.map_cons, List.map_nil, tableAt, List.getElem?_cons, Option.getD_some,
       List.sum_cons, List.sum_nil, Nat.reduceAdd, Nat.reduceSub, Nat.reduceBEq,
@@ -6958,34 +6958,34 @@ private theorem multiplyWordCode_formula (s t : CoeffTable) :
 
 private theorem multiplyWordCode_powers (i : Fin 14) (z : ℤ) (hz : powerEligible z = true)
     (rhs : ℕ → ℕ → ℕ → ℤ) :
-    multiplyWordCode (sparseDigits (powerTerms i z)) rhs =
-      multiplyWordCode (wideDigits (tableAt (smallPcPower i z).val)) rhs := by
+    zC (sparseDigits (powerTerms i z)) rhs =
+      zC (wideDigits (tableAt (smallPcPower i z).val)) rhs := by
   have h := powers_checked i z hz
   simp only [checkPower, Bool.and_eq_true, beq_iff_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨h₀,h₁⟩,h₂⟩,h₃⟩,h₄⟩,h₅⟩,h₆⟩,_⟩
-  simp only [multiplyWordCode, h₀, h₁, h₂, h₃, h₄, h₅, h₆]
+  simp only [zC, h₀, h₁, h₂, h₃, h₄, h₅, h₆]
 
 private theorem evalWordCode_eq (w : PcWord) (hw : w.all (fun x => powerEligible x.2) = true) :
-    evalWordCode w = wordCode (tableAt (evalPcTableFast w).val) := by
+    evalWordCode w = wordCode (tableAt (zA w).val) := by
   induction w with
   | nil => decide +kernel
   | cons x w ih =>
     obtain ⟨i,z⟩ := x
     have hh := (Bool.and_eq_true_iff.mp hw)
-    rw [evalWordCode, evalPcTableFast, ih hh.2, multiplyWordCode_powers i z hh.1]
+    rw [evalWordCode, zA, ih hh.2, multiplyWordCode_powers i z hh.1]
     exact multiplyWordCode_formula _ _
 
-private theorem tableMul_bound (s t : CoeffTable) (k : ℕ)
+private theorem tableMul_bound (s t : zP) (k : ℕ)
     (hs : ∀ i, (tableAt s i).natAbs ≤ 8) (ht : ∀ i, (tableAt t i).natAbs ≤ k) (i : ℕ) :
-    (tableAt (tableMul s t) i).natAbs ≤ 32 * k := by
-  unfold tableAt tableMul
+    (tableAt (zT s t) i).natAbs ≤ 32 * k := by
+  unfold tableAt zT
   rw [List.getElem?_map]
-  cases hx : wordSplitTable[i]? with
+  cases hx : zG[i]? with
   | none => simp
   | some terms =>
     let xs := terms.map fun (a,b) => tableAt s a * tableAt t b
     have hlen := of_decide_eq_true (List.all_eq_true.mp
-      (show wordSplitTable.all (fun a => decide (a.length ≤ 4)) = true by decide +kernel)
+      (show zG.all (fun a => decide (a.length ≤ 4)) = true by decide +kernel)
       terms (List.mem_of_getElem? hx))
     have hb : ∀ u ∈ xs, u.natAbs ≤ 8 * k := by
       intro u hu
@@ -6997,7 +6997,7 @@ private theorem tableMul_bound (s t : CoeffTable) (k : ℕ)
       exact (Nat.mul_le_mul_right (8 * k) hlen).trans_eq (by omega))
 
 private theorem evalWordCoeff_bound (w : PcWord) (hw : w.all (fun x => powerEligible x.2) = true)
-    (i : ℕ) : (tableAt (evalPcTableFast w).val i).natAbs ≤ 32 ^ w.length := by
+    (i : ℕ) : (tableAt (zA w).val i).natAbs ≤ 32 ^ w.length := by
   induction w generalizing i with
   | nil =>
     cases i with
@@ -7009,7 +7009,7 @@ private theorem evalWordCoeff_bound (w : PcWord) (hw : w.all (fun x => powerElig
   | cons t w ih =>
     obtain ⟨j,z⟩ := t
     have hh := (Bool.and_eq_true_iff.mp hw)
-    simp only [evalPcTableFast, unitTableMul, List.length_cons, pow_succ]
+    simp only [zA, zJ, List.length_cons, pow_succ]
     rw [mul_comm]
     exact tableMul_bound _ _ _ (powerTable_bound j z hh.1) (fun j => ih hh.2 j) i
 
@@ -7046,34 +7046,34 @@ private theorem wordCode_coeff_eq {f g : ℕ → ℤ}
   exact wideDigits_compare hf hg 13 27 (congrArg (fun t => t.2.2.2) he) i (by omega) hi
 
 private theorem checkWordCode_sound (words : Array PcWord) (bits : List (List ℕ)) (i : ℕ)
-    (h : checkWordCode (pcWordAt words i) bits i = true) :
-    checkWordCoefficients words bits i = true := by
+    (h : checkWordCode (zn words i) bits i = true) :
+    zs words bits i = true := by
   unfold checkWordCode at h
-  let w := pcWordAt words i
+  let w := zn words i
   change (if w.length ≤ 15 && w.all (fun x => powerEligible x.2) then
-      evalWordCode w == wordCode (packedTableAt (tableBlock 17 bits i))
-    else checkWordCoefficients words bits i) = true at h
+      evalWordCode w == wordCode (qf (qj 17 bits i))
+    else zs words bits i) = true at h
   split at h
   next hh =>
     have hn := of_decide_eq_true (Bool.and_eq_true_iff.mp hh).1
     have hw := (Bool.and_eq_true_iff.mp hh).2
     have he := beq_iff_eq.mp h
     rw [evalWordCode_eq w hw, funext (packedTableAt_eq bits i)] at he
-    have hl : (evalPcTableFast w).val.length = 40 := by
+    have hl : (zA w).val.length = 40 := by
       cases w with
       | nil => rfl
       | cons t w =>
         obtain ⟨j,z⟩ := t
-        simp only [evalPcTableFast, unitTableMul, tableMul, List.length_map]
+        simp only [zA, zJ, zT, List.length_map]
         rfl
-    have hr : (packedCoeffAt bits i).length = 40 := by
-      simp [packedCoeffAt, unpackCoeffTable, binaryCoeffTable]
-    change ((evalPcTableFast w).val == packedCoeffAt bits i) = true
+    have hr : (qZ bits i).length = 40 := by
+      simp [qZ, unpackCoeffTable, binaryCoeffTable]
+    change ((zA w).val == qZ bits i) = true
     apply beq_iff_eq.mpr
     apply List.ext_getElem (hl.trans hr.symm)
     intro j hj hk
     have hj' : j < 40 := hl ▸ hj
-    have hb : ∀ a, (tableAt (packedCoeffAt bits i) a).natAbs ≤ 128 := by
+    have hb : ∀ a, (tableAt (qZ bits i) a).natAbs ≤ 128 := by
       intro a
       rw [← packedTableAt_eq]
       exact packedTableAt_bound _ _
@@ -7102,60 +7102,60 @@ private def dilateDigits (data start len stride : ℕ) : ℤ :=
     let magnitude := (expanded &&& (6 * ones)) >>> 1
     (Int.ofNat magnitude) - Int.ofNat (sign + 2 * (magnitude &&& (3 * sign)))
 
-private def rawRepCoefficients (i : ℕ) : ℕ :=
-  tableBlock 17 n33Coefficients (i % 512)
+private def qV (i : ℕ) : ℕ :=
+  qj 17 qz (i % 512)
 
 private def digitPieces (f : ℕ → ℕ → ℕ → ℤ) :=
   (f 0 1 1, f 1 3 1, f 4 9 1, f 13 27 1, f 1 3 3, f 1 3 9, f 4 9 3)
 
 private def agreeRepDigits (i : ℕ) : Bool :=
-  let data := rawRepCoefficients i
-  digitPieces (dilateDigits data) == digitPieces (digitCode (packedTableAt data))
+  let data := qV i
+  digitPieces (dilateDigits data) == digitPieces (qn (qf data))
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem agreeRepDigits_checked : (List.range 512).all agreeRepDigits = true := by decide +kernel
 
 private theorem dilateProduct_eq (a b : ℕ) :
-    multiplyWordCode (dilateDigits (rawRepCoefficients a)) (dilateDigits (rawRepCoefficients b)) =
-      productCode (packedTableAt (rawRepCoefficients a)) (packedTableAt (rawRepCoefficients b)) := by
-  have agrees (i : ℕ) : digitPieces (dilateDigits (rawRepCoefficients i)) =
-      digitPieces (digitCode (packedTableAt (rawRepCoefficients i))) := by
+    zC (dilateDigits (qV a)) (dilateDigits (qV b)) =
+      productCode (qf (qV a)) (qf (qV b)) := by
+  have agrees (i : ℕ) : digitPieces (dilateDigits (qV i)) =
+      digitPieces (qn (qf (qV i))) := by
     have h := List.all_eq_true.mp agreeRepDigits_checked (i % 512) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
-    simpa only [agreeRepDigits, rawRepCoefficients, Nat.mod_mod, beq_iff_eq] using h
+    simpa only [agreeRepDigits, qV, Nat.mod_mod, beq_iff_eq] using h
   have ha := agrees a
   have hb := agrees b
   simp only [digitPieces, Prod.mk.injEq] at ha hb
   rcases ha with ⟨a₀,a₁,a₂,a₃,a₄,a₅,a₆⟩
   rcases hb with ⟨b₀,b₁,b₂,b₃,b₄,b₅,b₆⟩
-  simp only [multiplyWordCode, productCode, a₀,a₁,a₂,a₃,a₄,a₅,a₆,b₀,b₁,b₂,b₃]
-  simp only [digitCode, List.range'_succ, List.range'_zero, List.foldr_cons, List.foldr_nil, mul_zero, add_zero]
+  simp only [zC, productCode, a₀,a₁,a₂,a₃,a₄,a₅,a₆,b₀,b₁,b₂,b₃]
+  simp only [qn, List.range'_succ, List.range'_zero, List.foldr_cons, List.foldr_nil, mul_zero, add_zero]
 
 private def representativeProduct (a b : ℕ) : ℤ × ℤ × ℤ × ℤ :=
-  let c := dilateDigits (rawRepCoefficients b)
+  let c := dilateDigits (qV b)
   if a % 512 == 0 then (c 0 1 1, c 1 3 1, c 4 9 1, c 13 27 1)
-  else multiplyWordCode (dilateDigits (rawRepCoefficients a)) c
+  else zC (dilateDigits (qV a)) c
 
 private theorem representativeProduct_eq (a b : ℕ) :
-    representativeProduct a b = multiplyWordCode (dilateDigits (rawRepCoefficients a))
-      (dilateDigits (rawRepCoefficients b)) := by
+    representativeProduct a b = zC (dilateDigits (qV a))
+      (dilateDigits (qV b)) := by
   unfold representativeProduct
   split
   · rename_i h
-    have ha : rawRepCoefficients a = 17 := by
-      rw [rawRepCoefficients, beq_iff_eq.mp h]
+    have ha : qV a = 17 := by
+      rw [qV, beq_iff_eq.mp h]
       rfl
     have h0 : digitPieces (dilateDigits 17) = (1,0,0,0,0,0,0) := by decide +kernel
     simp only [digitPieces, Prod.mk.injEq] at h0
     rcases h0 with ⟨a₀,a₁,a₂,a₃,a₄,a₅,a₆⟩
-    simp only [ha, multiplyWordCode, a₀,a₁,a₂,a₃,a₄,a₅,a₆, one_mul, zero_mul, add_zero]
+    simp only [ha, zC, a₀,a₁,a₂,a₃,a₄,a₅,a₆, one_mul, zero_mul, add_zero]
   · rfl
 
 private def checkRepCode (i j a b : ℕ) : Bool :=
   representativeProduct i j == representativeProduct a b
 
 private theorem checkRepCode_eq (i j a b : ℕ) :
-    checkRepCode i j a b = checkPackedProduct n33Coefficients i j a b := by
+    checkRepCode i j a b = checkPackedProduct qz i j a b := by
   simp only [checkRepCode, representativeProduct_eq, dilateProduct_eq]
   rfl
 
@@ -7163,32 +7163,32 @@ private def checkBoundedProduct (bits : List (List ℕ)) (n i j a b : ℕ) : Boo
   checkWordProductFast bits n (i % 512) (j % 512) (a % 512) (b % 512)
 
 private theorem checkedReps32
-    (hword : ∀ i < 16 * n32Coefficients.length, checkWordCoefficients wordsN32 n32Coefficients i = true)
-    (hrows : ∀ i < 16 * n32PairRows.length, checkPairRepRow (checkBoundedProduct n32Coefficients 13) n32PairRows i = true) :
-    ∀ a b, boundedWord 2 wordsN32 a * boundedWord 2 wordsN32 b =
-      boundedWord 2 wordsN32 (packedPairRep n32PairRows (a, b)).1 *
-        boundedWord 2 wordsN32 (packedPairRep n32PairRows (a, b)).2 := by
+    (hword : ∀ i < 16 * zj.length, zs zS zj i = true)
+    (hrows : ∀ i < 16 * n32PairRows.length, zk (checkBoundedProduct zj 13) n32PairRows i = true) :
+    ∀ a b, qO 2 zS a * qO 2 zS b =
+      qO 2 zS (packedPairRep n32PairRows (a, b)).1 *
+        qO 2 zS (packedPairRep n32PairRows (a, b)).2 := by
   apply packedPairRep_sound _ _ _ ?_ hrows
   intro i j a b h
   unfold checkBoundedProduct at h
   rw [checkWordProductFast_eq] at h
-  exact checkWordProduct_sound₂ wordsN32 n32Coefficients
-    (checkedWordCoefficients wordsN32 n32Coefficients (by decide +kernel) hword) _ _ _ _ h
+  exact checkWordProduct_sound₂ zS zj
+    (checkedWordCoefficients zS zj (by decide +kernel) hword) _ _ _ _ h
 
 set_option maxRecDepth 12000 in
 private theorem checkedReps33
-    (hword : ∀ i < 16 * n33Coefficients.length, checkWordCode (wordAt33 i) n33Coefficients i = true)
-    (hrows : ∀ i < 16 * n33PairRows.length, checkPairRepRow checkRepCode n33PairRows i = true) :
-    ∀ a b, boundedWord 3 wordsN33 a * boundedWord 3 wordsN33 b =
-      boundedWord 3 wordsN33 (indexedPairRep n33PairRows (a, b)).1 *
-        boundedWord 3 wordsN33 (indexedPairRep n33PairRows (a, b)).2 := by
+    (hword : ∀ i < 16 * qz.length, checkWordCode (wordAt33 i) qz i = true)
+    (hrows : ∀ i < 16 * zQ.length, zk checkRepCode zQ i = true) :
+    ∀ a b, qO 3 qv a * qO 3 qv b =
+      qO 3 qv (zg zQ (a, b)).1 *
+        qO 3 qv (zg zQ (a, b)).2 := by
   apply indexedPairRep_sound _ _ _ ?_ hrows
   intro i j a b h
   rw [checkRepCode_eq] at h
-  have h := checkPackedProduct_sound n33Coefficients i j a b h
+  have h := checkPackedProduct_sound qz i j a b h
   rw [checkWordProductFast_eq] at h
-  exact checkWordProduct_sound₃ wordsN33 n33Coefficients
-    (checkedWordCoefficients wordsN33 n33Coefficients (by rw [wordsN33, Array.size_ofFn]; decide)
+  exact checkWordProduct_sound₃ qv qz
+    (checkedWordCoefficients qv qz (by rw [qv, Array.size_ofFn]; decide)
       (fun i hi => checkWordCode_sound _ _ i (by simpa only [pcWordAt33] using hword i hi))) _ _ _ _ h
 
 private def checkSquare32 :=
@@ -7245,8 +7245,8 @@ private def pairCertificateIndices33 : List (List ℕ) := [
 
 private def squareCertificate33 (n j : ℕ) : ℕ :=
   let indices := ((pairCertificateIndices33[n]?.getD [])[j / 256]?).getD 0
-  let block := tableBlock 0 pairCertificateBlocks33 (packedDigit 8 indices (j / 16 % 16))
-  tableBlock 0 pairCertificates33 (packedDigit 9 block (j % 16))
+  let block := qj 0 pairCertificateBlocks33 (packedDigit 8 indices (j / 16 % 16))
+  qj 0 pairCertificates33 (packedDigit 9 block (j % 16))
 
 -- Packed signed keys for the relative correction columns used in differential products.
 set_option maxRecDepth 12000 in
@@ -7259,11 +7259,11 @@ private def relativeCorrectionKeys33 : List (List (List ℕ)) := [
 ]
 
 private def repeatedKeyUnit (len : ℕ) : ℕ :=
-  ((1 <<< (29 * len)) - 1) / (keyRadix - 1)
+  ((1 <<< (29 * len)) - 1) / (qL - 1)
 
 private def cachedCorrectionKeys33 (n j : ℕ) : (ℕ × ℕ) × (ℕ × ℕ) :=
   let (index, offset) := correctionIndex33 n j
-  let data := tableBlock 0 (relativeCorrectionKeys33[n]?.getD []) index
+  let data := qj 0 (relativeCorrectionKeys33[n]?.getD []) index
   let posLen := data &&& 127
   let negLen := (data >>> 7) &&& 127
   let posBits := packedDigit (29 * posLen) (data >>> 14) 0
@@ -7274,7 +7274,7 @@ private def cachedCorrectionKeys33 (n j : ℕ) : (ℕ × ℕ) × (ℕ × ℕ) :=
   ((posBits + s * ps, ps), (negBits + s * ns, ns))
 
 private def appendPackedKeys (l r : ℕ × ℕ) : ℕ × ℕ :=
-  let step := (keyRadix - 1) * l.2 + 1
+  let step := (qL - 1) * l.2 + 1
   (l.1 + step * r.1, l.2 + step * r.2)
 
 private def packedFaceKeys (shift : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → (ℕ × ℕ) × (ℕ × ℕ)
@@ -7285,10 +7285,10 @@ private def packedFaceKeys (shift : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ �
       let face := code &&& 4095
       let row := (shift + (face >>> 5)) * 262144
       let axis := (face >>> 1) &&& 15
-      let u := p * keyRadix + row
-      let v := n * keyRadix + row
+      let u := p * qL + row
+      let v := n * qL + row
       let next := packedFaceKeys shift fuel (code >>> 12)
-      let ones' := ones * keyRadix + 1
+      let ones' := ones * qL + 1
       bif face &&& 1 == 0 then next (u + axis) v ones' else next u (v + axis) ones'
 
 private def packedVerticalAux (faces : List (List ℕ)) (j : ℕ) :
@@ -7302,97 +7302,97 @@ private def packedVerticalAux (faces : List (List ℕ)) (j : ℕ) :
 
 private def packedVertical33 (n j : ℕ) : (ℕ × ℕ) × (ℕ × ℕ) :=
   packedVerticalAux faceTable33 (j - topRank33 n)
-    (if j < topRank33 n then [] else verticalBlocks33 n)
+    (if j < topRank33 n then [] else zt n)
 
 private def cachedColumnKeys33 (n j : ℕ) : (ℕ × ℕ) × (ℕ × ℕ) :=
   let (vp,vn) := packedVertical33 n j
   let (cp,cn) := cachedCorrectionKeys33 n j
   (appendPackedKeys vp cp, appendPackedKeys vn cn)
 
-private def checkCachedColumnKeys33 (n j : ℕ) : Bool :=
-  cachedColumnKeys33 n j == packedColumnKeys (rank33Fast n) (complete33 n j)
+private def zc (n j : ℕ) : Bool :=
+  cachedColumnKeys33 n j == zZ (qr n) (complete33 n j)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
 private theorem cachedColumnKeys33_checked (n : ℕ) (hn : n ≤ 3) (j : ℕ)
-    (hj : j < rank33Fast (n + 1)) :
-    cachedColumnKeys33 n j = packedColumnKeys (rank33Fast n) (complete33 n j) := by
+    (hj : j < qr (n + 1)) :
+    cachedColumnKeys33 n j = zZ (qr n) (complete33 n j) := by
   apply beq_iff_eq.mp
-  change checkCachedColumnKeys33 n j = true
+  change zc n j = true
   interval_cases n
-  · exact ((checkedBlocks (f := checkCachedColumnKeys33 0) 0 16 1 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkCachedColumnKeys33 1) 0 16 6 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkCachedColumnKeys33 2) 0 16 23 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkCachedColumnKeys33 3) 0 16 63 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zc 0) 0 16 1 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zc 1) 0 16 6 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zc 2) 0 16 23 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zc 3) 0 16 63 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
 
 private def columnProductsWithKeys {I : Type} (keys : I → (ℕ × ℕ) × (ℕ × ℕ))
-    (row : ℕ → I) (upper : List SparseTerm) : ℕ × ℕ :=
+    (row : ℕ → I) (upper : List qF) : ℕ × ℕ :=
   upper.foldr (fun (r,a,z) (ps,ns) =>
     let (loPos,loNeg) := keys (row r)
     let w := a % 512 * 512
-    bif z == 1 then (shiftProductKeys w loPos ps, shiftProductKeys w loNeg ns)
-    else (shiftProductKeys w loNeg ps, shiftProductKeys w loPos ns)) (1,1)
+    bif z == 1 then (qb w loPos ps, qb w loNeg ns)
+    else (qb w loNeg ps, qb w loPos ns)) (1,1)
 
 private theorem cachedColumnProducts33_eq (n : ℕ) (hn : n ≤ 3) (j : ℕ) :
-    columnProductsWithKeys (cachedColumnKeys33 n) (fun i => i % rank33Fast (n + 1))
+    columnProductsWithKeys (cachedColumnKeys33 n) (fun i => i % qr (n + 1))
         (complete33 (n + 1) j) =
-      packColumnProducts (complete33 n) (fun i => i % rank33Fast (n + 1))
-        (rank33Fast n) (complete33 (n + 1) j) := by
-  unfold columnProductsWithKeys packColumnProducts
+      zv (complete33 n) (fun i => i % qr (n + 1))
+        (qr n) (complete33 (n + 1) j) := by
+  unfold columnProductsWithKeys zv
   congr 1
   funext t acc
   obtain ⟨r,a,z⟩ := t
   dsimp only
   rw [cachedColumnKeys33_checked n hn _ (Nat.mod_lt _ (by interval_cases n <;> decide +kernel))]
 
-private def checkSquare33 (n j : ℕ) : Bool :=
-  if j < rank33Fast (n + 2) then
-    let (ps,ns) := columnProductsWithKeys (cachedColumnKeys33 n) (fun i => i % rank33Fast (n + 1))
+private def zU (n j : ℕ) : Bool :=
+  if j < qr (n + 2) then
+    let (ps,ns) := columnProductsWithKeys (cachedColumnKeys33 n) (fun i => i % qr (n + 1))
       (complete33 (n + 1) j)
     let data := squareCertificate33 n j
-    checkPackedPairs (compareProductKeys 8 (indexedPairRep n33PairRows)) 1500 ps ns (data % 2048) (data / 2048)
+    zI (compareProductKeys 8 (zg zQ)) 1500 ps ns (data % 2048) (data / 2048)
   else true
 
 private theorem checkedPairsSquare33 (n : ℕ) (hn : n ≤ 3)
-    (hprod : ∀ a b, boundedWord 3 wordsN33 a * boundedWord 3 wordsN33 b =
-      boundedWord 3 wordsN33 (indexedPairRep n33PairRows (a, b)).1 *
-        boundedWord 3 wordsN33 (indexedPairRep n33PairRows (a, b)).2)
-    (hc : ∀ j < rank33 (n + 2), checkSquare33 n j = true) :
+    (hprod : ∀ a b, qO 3 qv a * qO 3 qv b =
+      qO 3 qv (zg zQ (a, b)).1 *
+        qO 3 qv (zg zQ (a, b)).2)
+    (hc : ∀ j < rank33 (n + 2), zU n j = true) :
     (diff33 n).comp (diff33 (n + 1)) = 0 := by
   apply liftColumns_comp_eq_zero
   intro i
   rw [col33_eq (n + 1) (by omega) i, show col33 n = _ from funext (col33_eq n (by omega))]
-  have hlt : i.val < rank33Fast (n + 2) := by
-    rw [show rank33Fast (n + 2) = rank33 (n + 2) by interval_cases n <;> decide +kernel]
+  have hlt : i.val < qr (n + 2) := by
+    rw [show qr (n + 2) = rank33 (n + 2) by interval_cases n <;> decide +kernel]
     exact i.isLt
   have hcheck := hc i.val i.isLt
-  unfold checkSquare33 at hcheck
+  unfold zU at hcheck
   rw [if_pos hlt] at hcheck
   rw [cachedColumnProducts33_eq n hn] at hcheck
-  change checkSparsePairs (complete33 n) (fun i => i % rank33Fast (n + 1))
-    (rank33Fast n) (complete33 (n + 1) i.val) 8 (indexedPairRep n33PairRows)
+  change checkSparsePairs (complete33 n) (fun i => i % qr (n + 1))
+    (qr n) (complete33 (n + 1) i.val) 8 (zg zQ)
       (squareCertificate33 n i.val) = true at hcheck
-  have hr : rank33Fast (n + 1) = rank33 (n + 1) := by interval_cases n <;> decide +kernel
-  have hs : rank33Fast n = rank33 n := by interval_cases n <;> decide +kernel
+  have hr : qr (n + 1) = rank33 (n + 1) := by interval_cases n <;> decide +kernel
+  have hs : qr n = rank33 n := by interval_cases n <;> decide +kernel
   rw [hr, hs] at hcheck
-  exact freeLift_eq_zero_of_sparsePairs _ _ _ _ (boundedWord_mod 3 wordsN33)
+  exact freeLift_eq_zero_of_sparsePairs _ _ _ _ (boundedWord_mod 3 qv)
     _ (rank33_pos n (by omega)) (by interval_cases n <;> decide +kernel)
-    (fun i => by simp only [numberedRow, Nat.mod_mod])
+    (fun i => by simp only [qp, Nat.mod_mod])
     _ (fun j => complete33_signs n j.val) (complete33_signs (n + 1) i.val)
-    8 word33_central (indexedPairRep n33PairRows) hprod _ hcheck
+    8 word33_central (zg zQ) hprod _ hcheck
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 0 in
 private theorem solution_of_numeric_checks
-    (hW32 : ∀ i < 16 * n32Coefficients.length, checkWordCoefficients wordsN32 n32Coefficients i = true)
-    (hW33 : ∀ i < 16 * n33Coefficients.length, checkWordCode (wordAt33 i) n33Coefficients i = true)
-    (hR32 : ∀ i < 16 * n32PairRows.length, checkPairRepRow (checkBoundedProduct n32Coefficients 13) n32PairRows i = true)
-    (hR33 : ∀ i < 16 * n33PairRows.length, checkPairRepRow checkRepCode n33PairRows i = true)
+    (hW32 : ∀ i < 16 * zj.length, zs zS zj i = true)
+    (hW33 : ∀ i < 16 * qz.length, checkWordCode (wordAt33 i) qz i = true)
+    (hR32 : ∀ i < 16 * n32PairRows.length, zk (checkBoundedProduct zj 13) n32PairRows i = true)
+    (hR33 : ∀ i < 16 * zQ.length, zk checkRepCode zQ i = true)
     (hS32 : ∀ n ≤ 4, support32 n) (hS33 : ∀ n ≤ 4, support33 n)
     (hQ32 : ∀ n ≤ 4, ∀ j < rank31 (n + 1), compareQuotient32 n j = true)
     (hQ33 : ∀ n ≤ 4, ∀ j < rank32 (n + 1), compareQuotient33 n j = true)
     (hD32 : ∀ n ≤ 3, ∀ j < rank32 (n + 2), checkSquare32 n j = true)
-    (hD33 : ∀ n ≤ 3, ∀ j < rank33 (n + 2), checkSquare33 n j = true) :
+    (hD33 : ∀ n ≤ 3, ∀ j < rank33 (n + 2), zU n j = true) :
     type_of% @OMA.S_mo_288986.main := by
   refine solution_of_checked_differentials (concrete_exact_zero
     (hS32 0 (by omega)) (hS33 0 (by omega)) (hQ32 0 (by omega)) (hQ33 0 (by omega))) ?_
@@ -7400,7 +7400,7 @@ private theorem solution_of_numeric_checks
   apply concrete_exact_succ n hn
     (fun m hm => hS32 m (by omega)) (fun m hm => hS33 m (by omega))
     (fun m hm => hQ32 m (by omega)) (fun m hm => hQ33 m (by omega))
-  · exact checkedSparseSquare rank32 complete32 _ (boundedWord_mod 2 wordsN32) 3 word32_central
+  · exact checkedSparseSquare rank32 complete32 _ (boundedWord_mod 2 zS) 3 word32_central
       _ (checkedReps32 hW32 hR32) n (rank32_pos n (by omega)) (rank32_pos (n + 1) (by omega))
       _ _ (col32_eq n (by omega)) (col32_eq (n + 1) (by omega)) (hD32 n hn)
   · exact checkedPairsSquare33 n hn (checkedReps33 hW33 hR33) (hD33 n hn)
@@ -7410,22 +7410,22 @@ private theorem checkedRange (m : ℕ) (f : ℕ → Bool) (h : (List.range m).al
   fun j hj => List.all_eq_true.mp h j (List.mem_range.mpr hj)
 
 
-private def degreeEnds33 (n : ℕ) : List ℕ :=
+private def zF (n : ℕ) : List ℕ :=
   [[1], [6,14], [15,63,91], [20,140,308,364], [15,175,595,931,1001],
     [6,126,686,1526,1946,2002]][n]?.getD []
 
-private theorem rowBlockStart33_mono (n : ℕ) : Monotone (rowBlockStart33 n) :=
+private theorem rowBlockStart33_mono (n : ℕ) : Monotone (zH n) :=
   fun _ _ h => Finset.sum_le_sum_of_subset (Finset.range_mono h)
 
 private theorem degreeEnds33_get (n : ℕ) (hn : n ≤ 5) (q : Fin (n + 1)) :
-    (degreeEnds33 n)[q.val]? = some (rowBlockStart33 n (q.val + 1)) := by
+    (zF n)[q.val]? = some (zH n (q.val + 1)) := by
   interval_cases n <;> fin_cases q <;> decide +kernel
 
 private def fastDegree33 (n j : ℕ) : ℕ :=
-  n - (degreeEnds33 n).findIdx (fun upper => decide (j < upper))
+  n - (zF n).findIdx (fun upper => decide (j < upper))
 
 private theorem fastDegree33_eq (n : ℕ) (hn : n ≤ 5) (j : Fin (rank33 n)) :
-    fastDegree33 n j.val = quotientDegree 8 rank32 n j := by
+    fastDegree33 n j.val = qA 8 rank32 n j := by
   let q := (finSigmaFinEquiv.symm j).1
   let p := (finSigmaFinEquiv.symm j).2
   have hp : p.val < rowBlockSize33 n q.val := p.isLt
@@ -7433,19 +7433,19 @@ private theorem fastDegree33_eq (n : ℕ) (hn : n ≤ 5) (j : Fin (rank33 n)) :
   rw [finSigmaFinEquiv_apply] at hj
   change (∑ t : Fin q.val, rowBlockSize33 n t.val) + p.val = j.val at hj
   rw [Fin.sum_univ_eq_sum_range] at hj
-  change rowBlockStart33 n q.val + p.val = j.val at hj
-  have hlen : (degreeEnds33 n).length = n + 1 := by interval_cases n <;> decide +kernel
-  have hget (t : ℕ) (ht : t < (degreeEnds33 n).length) :
-      (degreeEnds33 n)[t] = rowBlockStart33 n (t + 1) := by
+  change zH n q.val + p.val = j.val at hj
+  have hlen : (zF n).length = n + 1 := by interval_cases n <;> decide +kernel
+  have hget (t : ℕ) (ht : t < (zF n).length) :
+      (zF n)[t] = zH n (t + 1) := by
     have hh := degreeEnds33_get n hn ⟨t, hlen ▸ ht⟩
     rw [List.getElem?_eq_getElem ht] at hh
     exact Option.some.inj hh
-  have hq : q.val < (degreeEnds33 n).length := hlen.symm ▸ q.isLt
-  have hidx : (degreeEnds33 n).findIdx (fun upper => decide (j.val < upper)) = q.val := by
+  have hq : q.val < (zF n).length := hlen.symm ▸ q.isLt
+  have hidx : (zF n).findIdx (fun upper => decide (j.val < upper)) = q.val := by
     apply (List.findIdx_eq hq).mpr
     constructor
     · simp only [hget, decide_eq_true_eq]
-      have hsucc : rowBlockStart33 n (q.val + 1) = rowBlockStart33 n q.val + rowBlockSize33 n q.val :=
+      have hsucc : zH n (q.val + 1) = zH n q.val + rowBlockSize33 n q.val :=
         Finset.sum_range_succ _ _
       rw [hsucc]
       omega
@@ -7457,11 +7457,11 @@ private theorem fastDegree33_eq (n : ℕ) (hn : n ≤ 5) (j : Fin (rank33 n)) :
   rw [hidx]
 
 private def supportThreshold33 (n p : ℕ) : ℕ :=
-  if p == 0 then rank33Fast n
+  if p == 0 then qr n
   else if n < p then 0
-  else ((degreeEnds33 n)[n - p]?).getD 0
+  else ((zF n)[n - p]?).getD 0
 
-private theorem supportThreshold33_eq (n : ℕ) (hn : n ≤ 5) (p r : ℕ) (hr : r < rank33Fast n) :
+private theorem supportThreshold33_eq (n : ℕ) (hn : n ≤ 5) (p r : ℕ) (hr : r < qr n) :
     Nat.ble (supportThreshold33 n p) r = decide (fastDegree33 n r < p) := by
   apply Bool.eq_iff_iff.mpr
   simp only [Nat.ble_eq, decide_eq_true_eq, supportThreshold33]
@@ -7473,13 +7473,13 @@ private theorem supportThreshold33_eq (n : ℕ) (hn : n ≤ 5) (p r : ℕ) (hr :
   · unfold fastDegree33
     omega
   rename_i hp hpn
-  have h : n - p < (degreeEnds33 n).length := by
-    have hl : (degreeEnds33 n).length = n + 1 := by interval_cases n <;> decide +kernel
+  have h : n - p < (zF n).length := by
+    have hl : (zF n).length = n + 1 := by interval_cases n <;> decide +kernel
     omega
   rw [List.getElem?_eq_getElem h, Option.getD_some]
-  have he : n - p < (degreeEnds33 n).findIdx (fun d => decide (r < d)) ↔
-      (degreeEnds33 n)[n - p] ≤ r := by
-    have hsort : (degreeEnds33 n).Pairwise (· ≤ ·) := by interval_cases n <;> decide +kernel
+  have he : n - p < (zF n).findIdx (fun d => decide (r < d)) ↔
+      (zF n)[n - p] ≤ r := by
+    have hsort : (zF n).Pairwise (· ≤ ·) := by interval_cases n <;> decide +kernel
     constructor
     · intro hi
       have he := List.not_of_lt_findIdx (p := fun d => decide (r < d)) hi
@@ -7487,7 +7487,7 @@ private theorem supportThreshold33_eq (n : ℕ) (hn : n ≤ 5) (p r : ℕ) (hr :
     · intro ht
       apply List.lt_findIdx_of_not h
       intro i hi
-      have hi' : (degreeEnds33 n)[i] ≤ (degreeEnds33 n)[n - p] := by
+      have hi' : (zF n)[i] ≤ (zF n)[n - p] := by
         rcases lt_or_eq_of_le hi with hlt | rfl
         · exact List.pairwise_iff_getElem.mp hsort _ _ _ _ hlt
         · exact le_rfl
@@ -7499,25 +7499,25 @@ private theorem supportThreshold33_eq (n : ℕ) (hn : n ≤ 5) (p r : ℕ) (hr :
     exact hp (beq_iff_eq.mpr (by omega))
   omega
 
-private def checkFastSupport33 (n j : ℕ) : Bool :=
-  if j < rank33Fast (n + 1) then
+private def zX (n j : ℕ) : Bool :=
+  if j < qr (n + 1) then
     let lo := supportThreshold33 n (fastDegree33 (n + 1) j)
-    (rawCorrection33 n j).all fun t => Nat.ble lo (t.1 % rank33Fast n)
+    (qc n j).all fun t => Nat.ble lo (t.1 % qr n)
   else true
 
 private theorem checkFastSupport33_eq (n : ℕ) (hn : n ≤ 4) (j : ℕ)
     (hj : j < rank33 (n + 1)) :
-    checkFastSupport33 n j = checkCorrectionSupport 8 rank32 n rawCorrection33 j := by
+    zX n j = zO 8 rank32 n qc j := by
   have hr := rank33_pos n hn
-  have hfast : rank33Fast n = rank33 n := by interval_cases n <;> decide +kernel
-  have hh : j < rank33Fast (n + 1) := by
-    rw [show rank33Fast (n + 1) = rank33 (n + 1) by interval_cases n <;> decide +kernel]
+  have hfast : qr n = rank33 n := by interval_cases n <;> decide +kernel
+  have hh : j < qr (n + 1) := by
+    rw [show qr (n + 1) = rank33 (n + 1) by interval_cases n <;> decide +kernel]
     exact hj
-  rw [checkCorrectionSupport, dif_pos hj, dif_pos hr, checkFastSupport33, if_pos hh]
-  apply congrArg ((rawCorrection33 n j).all)
+  rw [zO, dif_pos hj, dif_pos hr, zX, if_pos hh]
+  apply congrArg ((qc n j).all)
   funext t
   rw [supportThreshold33_eq n (by omega) _ _ (Nat.mod_lt _ (hfast.symm ▸ hr)), hfast]
-  change decide (fastDegree33 n (numberedRow hr t.1).val < fastDegree33 (n + 1) (⟨j, hj⟩ : Fin _).val) = _
+  change decide (fastDegree33 n (qp hr t.1).val < fastDegree33 (n + 1) (⟨j, hj⟩ : Fin _).val) = _
   rw [fastDegree33_eq n (by omega), fastDegree33_eq (n + 1) (by omega)]
 
 set_option maxRecDepth 18000 in
@@ -7526,18 +7526,18 @@ private theorem support33_checked (n : ℕ) (hn : n ≤ 4) : support33 n := by
   intro j hj
   rw [← checkFastSupport33_eq n hn j hj]
   interval_cases n
-  · exact ((checkedBlocks (f := checkFastSupport33 0) 0 16 1 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkFastSupport33 1) 0 16 6 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkFastSupport33 2) 0 16 23 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkFastSupport33 3) 0 16 63 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
-  · exact ((checkedBlocks (f := checkFastSupport33 4) 0 16 126 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zX 0) 0 16 1 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zX 1) 0 16 6 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zX 2) 0 16 23 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zX 3) 0 16 63 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
+  · exact ((qi (f := zX 4) 0 16 126 (by and_intros <;> decide +kernel)).ofLt (by decide)) j hj
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
 private theorem solution_after_class_three_checks
-    (hW : ∀ i < 16 * n33Coefficients.length, checkWordCode (wordAt33 i) n33Coefficients i = true)
-    (hR : ∀ i < 16 * n33PairRows.length, checkPairRepRow checkRepCode n33PairRows i = true)
-    (hD : ∀ n ≤ 3, ∀ j < rank33 (n + 2), checkSquare33 n j = true) :
+    (hW : ∀ i < 16 * qz.length, checkWordCode (wordAt33 i) qz i = true)
+    (hR : ∀ i < 16 * zQ.length, zk checkRepCode zQ i = true)
+    (hD : ∀ n ≤ 3, ∀ j < rank33 (n + 2), zU n j = true) :
     type_of% @OMA.S_mo_288986.main := by
   refine solution_of_numeric_checks ?_ hW ?_ hR ?_ support33_checked ?_ ?_ ?_ hD
   · exact checkedRange _ _ (by decide +kernel)
@@ -7547,49 +7547,49 @@ private theorem solution_after_class_three_checks
     interval_cases n <;> exact checkedRange _ _ (by decide +kernel)
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem wordChecks33 : CheckedInterval (fun i => checkWordCode (wordAt33 i) n33Coefficients i) 0 416 :=
-  checkedBlocks 0 16 26 (by and_intros <;> decide +kernel)
+private theorem wordChecks33 : qY (fun i => checkWordCode (wordAt33 i) qz i) 0 416 :=
+  qi 0 16 26 (by and_intros <;> decide +kernel)
 
 private def checkRepresentatives33 : ℕ → Bool :=
-  checkPairRepRow checkRepCode n33PairRows
+  zk checkRepCode zQ
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem pairChecks33 : CheckedInterval (checkRepresentatives33) 0 416 :=
-  checkedBlocks 0 16 26 (by and_intros <;> decide +kernel)
+private theorem pairChecks33 : qY (checkRepresentatives33) 0 416 :=
+  qi 0 16 26 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks0 : CheckedInterval (checkSquare33 0) 0 96 :=
-  checkedBlocks 0 16 6 (by and_intros <;> decide +kernel)
+private theorem squareChecks0 : qY (zU 0) 0 96 :=
+  qi 0 16 6 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks1 : CheckedInterval (checkSquare33 1) 0 368 :=
-  checkedBlocks 0 16 23 (by and_intros <;> decide +kernel)
+private theorem squareChecks1 : qY (zU 1) 0 368 :=
+  qi 0 16 23 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks2_first : CheckedInterval (checkSquare33 2) 0 16 :=
-  checkedBlocks 0 1 16 (by and_intros <;> decide +kernel)
+private theorem squareChecks2_first : qY (zU 2) 0 16 :=
+  qi 0 1 16 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks2_rest : CheckedInterval (checkSquare33 2) 16 1008 :=
-  checkedBlocks 16 16 62 (by and_intros <;> decide +kernel)
+private theorem squareChecks2_rest : qY (zU 2) 16 1008 :=
+  qi 16 16 62 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks3_first : CheckedInterval (checkSquare33 3) 0 128 :=
-  checkedBlocks 0 1 128 (by and_intros <;> decide +kernel)
+private theorem squareChecks3_first : qY (zU 3) 0 128 :=
+  qi 0 1 128 (by and_intros <;> decide +kernel)
 
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
-private theorem squareChecks3_rest : CheckedInterval (checkSquare33 3) 128 2016 :=
-  checkedBlocks 128 16 118 (by and_intros <;> decide +kernel)
+private theorem squareChecks3_rest : qY (zU 3) 128 2016 :=
+  qi 128 16 118 (by and_intros <;> decide +kernel)
 
 private theorem checkedSquare33 (n : ℕ) (hn : n ≤ 3) :
-    ∀ j < rank33 (n + 2), checkSquare33 n j = true := by
+    ∀ j < rank33 (n + 2), zU n j = true := by
   interval_cases n
   · exact squareChecks0.ofLt (by decide)
   · exact squareChecks1.ofLt (by decide)

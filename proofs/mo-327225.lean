@@ -272,18 +272,18 @@ private theorem spec_stalk_integrallyClosed (R : CommRingCat.{u}) [IsDomain R]
 
 private abbrev ConeVars := Bool ⊕ Bool
 
-private abbrev ConeExponents := ConeVars →₀ ℕ
+private abbrev ze := ConeVars →₀ ℕ
 
-private def rowWeight (m : ConeExponents) : ℕ := m (.inl false) + m (.inl true)
+private def rowWeight (m : ze) : ℕ := m (.inl false) + m (.inl true)
 
-private def colWeight (m : ConeExponents) : ℕ := m (.inr false) + m (.inr true)
+private def colWeight (m : ze) : ℕ := m (.inr false) + m (.inr true)
 
-private def rowEmbedding : ConeExponents →+ (ConeExponents × ℕ) where
+private def rowEmbedding : ze →+ (ze × ℕ) where
   toFun m := (m, rowWeight m)
   map_zero' := by simp [rowWeight]
   map_add' a b := by simp [rowWeight]; omega
 
-private def colEmbedding : ConeExponents →+ (ConeExponents × ℕ) where
+private def colEmbedding : ze →+ (ze × ℕ) where
   toFun m := (m, colWeight m)
   map_zero' := by simp [colWeight]
   map_add' a b := by simp [colWeight]; omega
@@ -294,15 +294,15 @@ private abbrev rowMap (k : Type u) [Field k] :=
 private abbrev colMap (k : Type u) [Field k] :=
   AddMonoidAlgebra.mapDomainRingHom k colEmbedding
 
-private abbrev coneRing (k : Type u) [Field k] := (rowMap k).eqLocus (colMap k)
+private abbrev qo (k : Type u) [Field k] := (rowMap k).eqLocus (colMap k)
 
 private theorem coneRing_integrallyClosed (k : Type u) [Field k] :
-    IsIntegrallyClosed (coneRing k) :=
+    IsIntegrallyClosed (qo k) :=
   isIntegrallyClosed_eqLocus (A := MvPolynomial ConeVars k) (rowMap k) (colMap k)
     (AddMonoidAlgebra.mapDomain_injective (fun _ _ h => congrArg Prod.fst h))
 
-private theorem balanced_of_mem_support {k : Type u} [Field k] (f : coneRing k)
-    {m : ConeExponents} (hm : m ∈ (MvPolynomial.support f.val)) :
+private theorem balanced_of_mem_support {k : Type u} [Field k] (f : qo k)
+    {m : ze} (hm : m ∈ (MvPolynomial.support f.val)) :
     rowWeight m = colWeight m := by
   classical
   by_contra hne
@@ -317,22 +317,22 @@ private theorem balanced_of_mem_support {k : Type u} [Field k] (f : coneRing k)
     subst j
     exact hne (congrArg Prod.snd hj).symm
 
-private def coneMonomial {k : Type u} [Field k] (m : ConeExponents)
-    (hm : rowWeight m = colWeight m) (c : k) : coneRing k :=
+private def coneMonomial {k : Type u} [Field k] (m : ze)
+    (hm : rowWeight m = colWeight m) (c : k) : qo k :=
   ⟨MvPolynomial.monomial m c, by
     change AddMonoidAlgebra.mapDomain rowEmbedding (.single m c) =
       AddMonoidAlgebra.mapDomain colEmbedding (.single m c)
     rw [AddMonoidAlgebra.mapDomain_single, AddMonoidAlgebra.mapDomain_single]
     exact congrArg (fun j => AddMonoidAlgebra.single j c) (Prod.ext rfl hm)⟩
 
-private def entryExponent (i j : Bool) : ConeExponents :=
+private def zs (i j : Bool) : ze :=
   Finsupp.single (.inl i) 1 + Finsupp.single (.inr j) 1
 
-private def coneEntry (k : Type u) [Field k] (i j : Bool) : coneRing k :=
-  coneMonomial (entryExponent i j) (by cases i <;> cases j <;>
-    simp [rowWeight, colWeight, entryExponent, Finsupp.single_apply]) 1
+private def zM (k : Type u) [Field k] (i j : Bool) : qo k :=
+  coneMonomial (zs            i j) (by cases i <;> cases j <;>
+    simp [rowWeight, colWeight, zs, Finsupp.single_apply]) 1
 
-private def coneConstants (k : Type u) [Field k] : k →+* coneRing k where
+private def ql (k : Type u) [Field k] : k →+* qo k where
   toFun c := coneMonomial 0 (by simp [rowWeight, colWeight]) c
   map_one' := rfl
   map_mul' a b := Subtype.ext (by simp [coneMonomial, MvPolynomial.monomial_mul])
@@ -340,25 +340,25 @@ private def coneConstants (k : Type u) [Field k] : k →+* coneRing k where
   map_add' a b := Subtype.ext (by simp [coneMonomial])
 
 private theorem coneConstants_val (k : Type u) [Field k] (c : k) :
-    (coneConstants k c).val = MvPolynomial.monomial 0 c := rfl
+    (ql k c).val = MvPolynomial.monomial 0 c := rfl
 
 private theorem coneEntry_val (k : Type u) [Field k] (i j : Bool) :
-    (coneEntry k i j).val = MvPolynomial.monomial (entryExponent i j) 1 := rfl
+    (zM k i j).val = MvPolynomial.monomial (zs i j) 1 := rfl
 
 private theorem coneEntry_val_mul (k : Type u) [Field k] (i j : Bool) :
-    (coneEntry k i j).val = MvPolynomial.X (.inl i) * MvPolynomial.X (.inr j) := by
+    (zM        k i j).val = MvPolynomial.X (.inl i) * MvPolynomial.X (.inr j) := by
   rw [coneEntry_val]
-  simp [entryExponent, MvPolynomial.X, MvPolynomial.monomial_mul]
+  simp [zs, MvPolynomial.X, MvPolynomial.monomial_mul]
 
-private def conePresentation (k : Type u) [Field k] :
-    MvPolynomial (Bool × Bool) k →+* coneRing k :=
-  MvPolynomial.eval₂Hom (coneConstants k) (fun ij => coneEntry k ij.1 ij.2)
+private def qU (k : Type u) [Field k] :
+    MvPolynomial (Bool × Bool) k →+* qo k :=
+  MvPolynomial.eval₂Hom (ql k) (fun ij => zM k ij.1 ij.2)
 
-private theorem balanced_exponents_generated (m : ConeExponents)
+private theorem balanced_exponents_generated (m : ze)
     (hm : rowWeight m = colWeight m) :
     ∃ a b c d : ℕ, m =
-      a • entryExponent false false + b • entryExponent false true +
-      c • entryExponent true false + d • entryExponent true true := by
+      a • zs false false + b • zs false true +
+      c • zs            true false + d • zs            true true := by
   let a := min (m (.inl false)) (m (.inr false))
   let b := m (.inl false) - a
   let c := m (.inr false) - a
@@ -367,13 +367,13 @@ private theorem balanced_exponents_generated (m : ConeExponents)
   simp only [rowWeight, colWeight] at hm
   ext i
   rcases i with i | i <;> cases i <;>
-    simp [entryExponent, Finsupp.single_apply, Finsupp.smul_apply, nsmul_eq_mul,
+    simp [zs, Finsupp.single_apply, Finsupp.smul_apply, nsmul_eq_mul,
       a, b, c, d] <;> omega
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
-private theorem conePresentation_surjective (k : Type u) [Field k] :
-    Function.Surjective (conePresentation k) := by
+private theorem zV (k : Type u) [Field k] :
+    Function.Surjective (qU               k) := by
   classical
   intro f
   let mpoly (r : k) (a b c d : ℕ) :
@@ -381,11 +381,11 @@ private theorem conePresentation_surjective (k : Type u) [Field k] :
     MvPolynomial.C r * MvPolynomial.X (false, false) ^ a *
       MvPolynomial.X (false, true) ^ b * MvPolynomial.X (true, false) ^ c *
       MvPolynomial.X (true, true) ^ d
-  have termPreimage (m : ConeExponents) (hm : m ∈ (MvPolynomial.support f.val)) :
-      ∃ g, (conePresentation k g).val = MvPolynomial.monomial m (MvPolynomial.coeff m f.val) := by
+  have termPreimage (m : ze) (hm : m ∈ (MvPolynomial.support f.val)) :
+      ∃ g, (qU               k g).val = MvPolynomial.monomial m (MvPolynomial.coeff m f.val) := by
     obtain ⟨a, b, c, d, h⟩ := balanced_exponents_generated m (balanced_of_mem_support f hm)
     refine ⟨mpoly (MvPolynomial.coeff m f.val) a b c d, ?_⟩
-    simp only [mpoly, map_mul, map_pow, conePresentation, MvPolynomial.eval₂Hom_C,
+    simp only [mpoly, map_mul, map_pow, qU, MvPolynomial.eval₂Hom_C,
       MvPolynomial.eval₂Hom_X', Subring.coe_mul, Subring.coe_pow, coneConstants_val,
       coneEntry_val]
     simp only [MvPolynomial.monomial_pow, one_pow, MvPolynomial.monomial_mul, zero_add, mul_one]
@@ -393,7 +393,7 @@ private theorem conePresentation_surjective (k : Type u) [Field k] :
   choose g hg using termPreimage
   refine ⟨∑ m ∈ (MvPolynomial.support f.val).attach, g m.val m.property, ?_⟩
   apply Subtype.ext
-  change (((coneRing k).subtype.comp (conePresentation k)) _) = f.val
+  change (((qo k).subtype.comp (qU k)) _) = f.val
   rw [map_sum]
   calc
     _ = ∑ m ∈ (MvPolynomial.support f.val).attach, MvPolynomial.monomial m.val
@@ -404,8 +404,8 @@ private theorem conePresentation_surjective (k : Type u) [Field k] :
       (MvPolynomial.as_sum f.val).symm
 
 private theorem coneRing_noetherian (k : Type u) [Field k] :
-    IsNoetherianRing (coneRing k) :=
-  isNoetherianRing_of_surjective _ _ _ (conePresentation_surjective k)
+    IsNoetherianRing (qo k) :=
+  isNoetherianRing_of_surjective _ _ _ (zV k)
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
@@ -468,353 +468,353 @@ private theorem irreducible_gluing {W X Y : Scheme.{u}} (a : W ⟶ X) (b : W ⟶
   rw [Set.image_univ] at hh
   exact hh.closure
 
-private abbrev cone (k : Type u) [Field k] := Spec (CommRingCat.of (coneRing k))
+private abbrev cone (k : Type u) [Field k] := Spec (CommRingCat.of (qo k))
 
-private def coneResidue (k : Type u) [Field k] : coneRing k →+* k :=
-  (MvPolynomial.eval fun _ : ConeVars => 0).comp (coneRing k).subtype
+private def qt (k : Type u) [Field k] : qo k →+* k :=
+  (MvPolynomial.eval fun _ : ConeVars => 0).comp (qo k).subtype
 
 private theorem coneResidue_surjective (k : Type u) [Field k] :
-    Function.Surjective (coneResidue k) := by
+    Function.Surjective (qt          k) := by
   intro a
-  use coneConstants k a
+  use ql k a
   change MvPolynomial.eval (fun _ : ConeVars => 0) (MvPolynomial.C a) = a
   simp
 
-private def coneVertex (k : Type u) [Field k] : cone k :=
-  PrimeSpectrum.comap (coneResidue k) (IsLocalRing.closedPoint k)
+private def zg (k : Type u) [Field k] : cone k :=
+  PrimeSpectrum.comap (qt k) (IsLocalRing.closedPoint k)
 
 private theorem coneVertex_closed (k : Type u) [Field k] :
-    IsClosed ({coneVertex k} : Set (cone k)) :=
+    IsClosed ({zg k} : Set (cone k)) :=
   (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
-    (Ideal.comap_isMaximal_of_surjective (coneResidue k) (coneResidue_surjective k))
+    (Ideal.comap_isMaximal_of_surjective (qt k) (coneResidue_surjective k))
 
-private def puncturedCone (k : Type u) [Field k] : (cone k).Opens :=
-  ⟨{coneVertex k}ᶜ, (coneVertex_closed k).isOpen_compl⟩
-
-set_option maxHeartbeats 600000 in
-set_option synthInstance.maxHeartbeats 120000 in
-private abbrev doubledCone (k : Type u) [Field k] :=
-  pushout (puncturedCone k).ι (puncturedCone k).ι
+private def qF (k : Type u) [Field k] : (cone k).Opens :=
+  ⟨{zg k}ᶜ, (coneVertex_closed k).isOpen_compl⟩
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
-private def doubledConeCover (k : Type u) [Field k] : (doubledCone k).OpenCover :=
-  gluingCover (puncturedCone k).ι (puncturedCone k).ι
+private abbrev qT (k : Type u) [Field k] :=
+  pushout (qF k).ι (qF k).ι
+
+set_option maxHeartbeats 600000 in
+set_option synthInstance.maxHeartbeats 120000 in
+private def zj (k : Type u) [Field k] : (qT k).OpenCover :=
+  gluingCover (qF k).ι (qF k).ι
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem doubledCone_unibranch (k : Type u) [Field k] :
-    GeometricallyUnibranch (doubledCone k) := by
+    GeometricallyUnibranch (qT          k) := by
   letI := coneRing_integrallyClosed k
-  apply unibranch_of_normal_cover _ (doubledConeCover k)
+  apply unibranch_of_normal_cover _ (zj k)
   · intro i z
     suffices ∀ z : cone k, IsDomain ((cone k).presheaf.stalk z) by
       cases i <;> exact this z
     intro z
-    change PrimeSpectrum (coneRing k) at z
+    change PrimeSpectrum (qo k) at z
     haveI : z.asIdeal.IsPrime := z.isPrime
-    let e := (Spec.stalkIso (CommRingCat.of (coneRing k)) z).commRingCatIsoToRingEquiv
+    let e := (Spec.stalkIso (CommRingCat.of (qo k)) z).commRingCatIsoToRingEquiv
     exact e.injective.isDomain e.toRingHom
   · intro i z
-    cases i <;> exact spec_stalk_integrallyClosed (CommRingCat.of (coneRing k)) z
+    cases i <;> exact spec_stalk_integrallyClosed (CommRingCat.of (qo k)) z
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem doubledCone_reduced (k : Type u) [Field k] :
-    IsReduced (doubledCone k) := by
-  letI (i : (doubledConeCover k).I₀) : IsReduced ((doubledConeCover k).X i) := by
+    IsReduced (qT          k) := by
+  letI (i : (zj               k).I₀) : IsReduced ((zj               k).X i) := by
     cases i <;> exact inferInstanceAs (IsReduced (cone k))
-  exact IsReduced.of_openCover _ (doubledConeCover k)
+  exact IsReduced.of_openCover _ (zj k)
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem doubledCone_noetherian (k : Type u) [Field k] :
-    IsNoetherian (doubledCone k) := by
-  letI : Finite (doubledConeCover k).I₀ := inferInstanceAs (Finite Bool)
-  letI (i : (doubledConeCover k).I₀) : IsAffine ((doubledConeCover k).X i) := by
+    IsNoetherian (qT          k) := by
+  letI : Finite (zj k).I₀ := inferInstanceAs (Finite Bool)
+  letI (i : (zj               k).I₀) : IsAffine ((zj               k).X i) := by
     cases i <;> exact inferInstanceAs (IsAffine (cone k))
   letI := coneRing_noetherian k
-  apply (isNoetherian_iff_of_finite_affine_openCover (𝒰 := doubledConeCover k)).mpr
+  apply (isNoetherian_iff_of_finite_affine_openCover (𝒰 := zj k)).mpr
   intro i
   cases i <;> exact isNoetherianRing_of_ringEquiv _
-    (Scheme.ΓSpecIso (CommRingCat.of (coneRing k))).commRingCatIsoToRingEquiv.symm
+    (Scheme.ΓSpecIso (CommRingCat.of (qo k))).commRingCatIsoToRingEquiv.symm
 
 private theorem puncturedCone_nonempty (k : Type u) [Field k] :
-    Nonempty (puncturedCone k).toScheme := by
-  have hmem : coneEntry k false false ∈ (coneVertex k).asIdeal := by
-    change coneResidue k (coneEntry k false false) ∈ (IsLocalRing.closedPoint k).asIdeal
-    suffices coneResidue k (coneEntry k false false) = 0 by rw [this]; exact Ideal.zero_mem _
-    change MvPolynomial.eval (fun _ : ConeVars => 0) (coneEntry k false false).val = 0
+    Nonempty (qF            k).toScheme := by
+  have hmem : zM        k false false ∈ (zg         k).asIdeal := by
+    change qt k (zM k false false) ∈ (IsLocalRing.closedPoint k).asIdeal
+    suffices qt          k (zM        k false false) = 0 by rw [this]; exact Ideal.zero_mem _
+    change MvPolynomial.eval (fun _ : ConeVars => 0) (zM k false false).val = 0
     rw [coneEntry_val_mul, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_X, zero_mul]
-  have hne : coneEntry k false false ≠ 0 := by
+  have hne : zM        k false false ≠ 0 := by
     intro h
-    have h' := congrArg (fun x : coneRing k => x.val) h
+    have h' := congrArg (fun x : qo k => x.val) h
     exact one_ne_zero (MvPolynomial.monomial_eq_zero.mp h')
-  let p : PrimeSpectrum (coneRing k) := ⟨⊥, Ideal.bot_prime⟩
+  let p : PrimeSpectrum (qo k) := ⟨⊥, Ideal.bot_prime⟩
   refine ⟨⟨p, ?_⟩⟩
   intro h
-  change p = coneVertex k at h
-  exact hne (Ideal.mem_bot.mp (h ▸ hmem : coneEntry k false false ∈ p.asIdeal))
+  change p = zg k at h
+  exact hne (Ideal.mem_bot.mp (h ▸ hmem : zM k false false ∈ p.asIdeal))
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem doubledCone_irreducible (k : Type u) [Field k] :
-    IrreducibleSpace (↥(doubledCone k) : Type u) := by
+    IrreducibleSpace (↥(qT          k) : Type u) := by
   letI := puncturedCone_nonempty k
-  exact irreducible_gluing (puncturedCone k).ι (puncturedCone k).ι
+  exact irreducible_gluing (qF k).ι (qF k).ι
 
-private abbrev resolutionChart (k : Type u) [Field k] := MvPolynomial (Option Bool) k
+private abbrev qA (k : Type u) [Field k] := MvPolynomial (Option Bool) k
 
-private abbrev chartSlope (k : Type u) [Field k] : resolutionChart k := MvPolynomial.X none
+private abbrev qE (k : Type u) [Field k] : qA k := MvPolynomial.X none
 
-private abbrev overlapRing (k : Type u) [Field k] := Localization.Away (chartSlope k)
+private abbrev qP (k : Type u) [Field k] := Localization.Away (qE k)
 
-private abbrev overlapIncl (k : Type u) [Field k] :
-    resolutionChart k →+* overlapRing k := algebraMap _ _
+private abbrev qK (k : Type u) [Field k] :
+    qA k →+* qP k := algebraMap _ _
 
-private abbrev inverseSlope (k : Type u) [Field k] : overlapRing k :=
-  IsLocalization.Away.invSelf (chartSlope k)
+private abbrev zU (k : Type u) [Field k] : qP k :=
+  IsLocalization.Away.invSelf (qE k)
 
-private theorem slope_mul_inverse (k : Type u) [Field k] :
-    overlapIncl k (chartSlope k) * inverseSlope k = 1 :=
-  IsLocalization.Away.mul_invSelf (chartSlope k)
+private theorem zS (k : Type u) [Field k] :
+    qK k (qE k) * zU k = 1 :=
+  IsLocalization.Away.mul_invSelf (qE k)
 
-private def overlapSwapChart (k : Type u) [Field k] :
-    resolutionChart k →+* overlapRing k :=
-  MvPolynomial.eval₂Hom ((overlapIncl k).comp MvPolynomial.C)
+private def qJ (k : Type u) [Field k] :
+    qA k →+* qP k :=
+  MvPolynomial.eval₂Hom ((qK k).comp MvPolynomial.C)
     (fun i => match i with
-      | none => inverseSlope k
-      | some j => overlapIncl k (chartSlope k) * overlapIncl k (MvPolynomial.X (some j)))
+      | none => zU k
+      | some j => qK k (qE k) * qK k (MvPolynomial.X (some j)))
 
 private theorem overlapSwapChart_unit (k : Type u) [Field k] :
-    IsUnit (overlapSwapChart k (chartSlope k)) := by
-  rw [overlapSwapChart, MvPolynomial.eval₂Hom_X']
-  exact isUnit_iff_exists_inv.mpr ⟨overlapIncl k (chartSlope k), by
+    IsUnit (qJ               k (qE         k)) := by
+  rw [qJ, MvPolynomial.eval₂Hom_X']
+  exact isUnit_iff_exists_inv.mpr ⟨qK          k (qE         k), by
     rw [mul_comm]
-    exact slope_mul_inverse k⟩
+    exact zS k⟩
 
-private def overlapSwap (k : Type u) [Field k] : overlapRing k →+* overlapRing k :=
-  IsLocalization.Away.lift (chartSlope k) (overlapSwapChart_unit k)
+private def qb (k : Type u) [Field k] : qP k →+* qP k :=
+  IsLocalization.Away.lift (qE k) (overlapSwapChart_unit k)
 
-private theorem overlapSwap_apply (k : Type u) [Field k] (x : resolutionChart k) :
-    overlapSwap k (overlapIncl k x) = overlapSwapChart k x :=
-  IsLocalization.Away.lift_eq (chartSlope k) (overlapSwapChart_unit k) x
+private theorem zb (k : Type u) [Field k] (x : qA k) :
+    qb k (qK k x) = qJ k x :=
+  IsLocalization.Away.lift_eq (qE k) (overlapSwapChart_unit k) x
 
 private theorem overlapSwap_inverse (k : Type u) [Field k] :
-    overlapSwap k (inverseSlope k) = overlapIncl k (chartSlope k) := by
-  have h := congrArg (overlapSwap k) (slope_mul_inverse k)
-  rw [map_mul, map_one, overlapSwap_apply, overlapSwapChart, MvPolynomial.eval₂Hom_X'] at h
-  have hu := slope_mul_inverse k
+    qb          k (zU           k) = qK          k (qE         k) := by
+  have h := congrArg (qb k) (zS k)
+  rw [map_mul, map_one, zb, qJ, MvPolynomial.eval₂Hom_X'] at h
+  have hu := zS k
   calc
-    overlapSwap k (inverseSlope k) = 1 * overlapSwap k (inverseSlope k) := (one_mul _).symm
-    _ = (overlapIncl k (chartSlope k) * inverseSlope k) * overlapSwap k (inverseSlope k) := by rw [hu]
-    _ = overlapIncl k (chartSlope k) := by rw [mul_assoc, h, mul_one]
+    qb k (zU k) = 1 * qb k (zU k) := (one_mul _).symm
+    _ = (qK          k (qE         k) * zU           k) * qb          k (zU           k) := by rw [hu]
+    _ = qK          k (qE         k) := by rw [mul_assoc, h, mul_one]
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem overlapSwap_involutive (k : Type u) [Field k] :
-    Function.Involutive (overlapSwap k) := by
-  have h : (overlapSwap k).comp (overlapSwap k) = RingHom.id _ := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers (chartSlope k))
+    Function.Involutive (qb          k) := by
+  have h : (qb          k).comp (qb          k) = RingHom.id _ := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (qE k))
     apply MvPolynomial.ringHom_ext
     · intro a
-      change overlapSwap k (overlapSwap k (overlapIncl k (MvPolynomial.C a))) = _
-      simp [overlapSwap_apply, overlapSwapChart]
+      change qb k (qb k (qK k (MvPolynomial.C a))) = _
+      simp [zb, qJ]
     · intro i
-      change overlapSwap k (overlapSwap k (overlapIncl k (MvPolynomial.X i))) =
-        overlapIncl k (MvPolynomial.X i)
+      change qb k (qb k (qK k (MvPolynomial.X i))) =
+        qK k (MvPolynomial.X i)
       cases i with
       | none =>
-        rw [overlapSwap_apply, overlapSwapChart, MvPolynomial.eval₂Hom_X']
+        rw [zb, qJ, MvPolynomial.eval₂Hom_X']
         exact overlapSwap_inverse k
       | some j =>
-        rw [overlapSwap_apply, overlapSwapChart, MvPolynomial.eval₂Hom_X']
-        change overlapSwap k (overlapIncl k (chartSlope k) *
-          overlapIncl k (MvPolynomial.X (some j))) = _
-        rw [map_mul, overlapSwap_apply, overlapSwap_apply]
-        simp only [overlapSwapChart, MvPolynomial.eval₂Hom_X']
-        rw [← mul_assoc, mul_comm (inverseSlope k), slope_mul_inverse, one_mul]
+        rw [zb, qJ, MvPolynomial.eval₂Hom_X']
+        change qb k (qK k (qE k) *
+          qK k (MvPolynomial.X (some j))) = _
+        rw [map_mul, zb, zb]
+        simp only [qJ, MvPolynomial.eval₂Hom_X']
+        rw [← mul_assoc, mul_comm (zU k), zS, one_mul]
   intro x
   exact DFunLike.congr_fun h x
 
-private def overlapEquiv (k : Type u) [Field k] : overlapRing k ≃+* overlapRing k :=
-  RingEquiv.ofBijective (overlapSwap k) (overlapSwap_involutive k).bijective
+private def overlapEquiv (k : Type u) [Field k] : qP k ≃+* qP k :=
+  RingEquiv.ofBijective (qb k) (overlapSwap_involutive k).bijective
 
-private abbrev chartInl (k : Type u) [Field k] :
-    Spec (CommRingCat.of (overlapRing k)) ⟶ Spec (CommRingCat.of (resolutionChart k)) :=
-  Spec.map (CommRingCat.ofHom (overlapIncl k))
+private abbrev zK (k : Type u) [Field k] :
+    Spec (CommRingCat.of (qP k)) ⟶ Spec (CommRingCat.of (qA k)) :=
+  Spec.map (CommRingCat.ofHom (qK k))
 
 private abbrev chartInr (k : Type u) [Field k] :
-    Spec (CommRingCat.of (overlapRing k)) ⟶ Spec (CommRingCat.of (resolutionChart k)) :=
-  (Scheme.Spec.mapIso (overlapEquiv k).toCommRingCatIso.op).hom ≫ chartInl k
+    Spec (CommRingCat.of (qP k)) ⟶ Spec (CommRingCat.of (qA k)) :=
+  (Scheme.Spec.mapIso (overlapEquiv k).toCommRingCatIso.op).hom ≫ zK k
 
-private abbrev resolutionSpace (k : Type u) [Field k] :=
-  pushout (chartInl k) (chartInr k)
+private abbrev zf (k : Type u) [Field k] :=
+  pushout (zK k) (chartInr k)
 
-private def chartMap (k : Type u) [Field k] (transpose i : Bool) :
-    coneRing k →+* resolutionChart k :=
+private def qR (k : Type u) [Field k] (transpose i : Bool) :
+    qo k →+* qA k :=
   (MvPolynomial.eval₂Hom MvPolynomial.C (fun v : ConeVars =>
     match (if transpose then v.swap else v) with
-    | .inl j => if i = j then 1 else chartSlope k
-    | .inr j => MvPolynomial.X (some j))).comp (coneRing k).subtype
+    | .inl j => if i = j then 1 else qE k
+    | .inr j => MvPolynomial.X (some j))).comp (qo k).subtype
 
 private theorem chartMap_entry (k : Type u) [Field k] (t i j l : Bool) :
-    chartMap k t i (coneEntry k j l) =
-      (if i = (if t then l else j) then 1 else chartSlope k) *
+    qR k t i (zM k j l) =
+      (if i = (if t then l else j) then 1 else qE k) *
         MvPolynomial.X (some (if t then j else l)) := by
-  unfold chartMap
+  unfold qR
   rw [RingHom.comp_apply]
   change (MvPolynomial.eval₂Hom MvPolynomial.C (fun v : ConeVars =>
     match (if t then v.swap else v) with
-    | .inl b => if i = b then 1 else chartSlope k
-    | .inr b => MvPolynomial.X (some b))) (coneEntry k j l).val = _
+    | .inl b => if i = b then 1 else qE k
+    | .inr b => MvPolynomial.X (some b))) (zM k j l).val = _
   rw [coneEntry_val_mul, map_mul, MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_X']
   cases t <;> simp [mul_comm]
 
-private theorem chartMap_constants (k : Type u) [Field k] (t i : Bool) (r : k) :
-    chartMap k t i (coneConstants k r) = MvPolynomial.C r := by
+private theorem qw (k : Type u) [Field k] (t i : Bool) (r : k) :
+    qR       k t i (ql            k r) = MvPolynomial.C r := by
   change (MvPolynomial.eval₂Hom MvPolynomial.C (fun v : ConeVars =>
     match (if t then v.swap else v) with
-    | .inl b => if i = b then 1 else chartSlope k
+    | .inl b => if i = b then 1 else qE k
     | .inr b => MvPolynomial.X (some b))) (MvPolynomial.C r) = _
   rw [MvPolynomial.eval₂Hom_C]
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
 private theorem overlap_chartMap (k : Type u) [Field k] (t : Bool) :
-    (overlapIncl k).comp (chartMap k t false) =
-      (overlapSwapChart k).comp (chartMap k t true) := by
+    (qK k).comp (qR k t false) =
+      (qJ               k).comp (qR       k t true) := by
   apply RingHom.ext
   intro r
-  obtain ⟨p, rfl⟩ := conePresentation_surjective k r
-  suffices ((overlapIncl k).comp (chartMap k t false)).comp (conePresentation k) =
-      ((overlapSwapChart k).comp (chartMap k t true)).comp (conePresentation k) from
+  obtain ⟨p, rfl⟩ := zV k r
+  suffices ((qK k).comp (qR k t false)).comp (qU k) =
+      ((qJ k).comp (qR k t true)).comp (qU k) from
     DFunLike.congr_fun this p
   apply MvPolynomial.ringHom_ext
   · intro c
-    simp [conePresentation, chartMap_constants, overlapSwapChart]
+    simp [qU, qw, qJ]
   · rintro ⟨i, j⟩
-    have cancel (x : overlapRing k) : overlapIncl k (chartSlope k) * x * inverseSlope k = x := by
-      rw [mul_right_comm, slope_mul_inverse, one_mul]
-    simp only [conePresentation, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', chartMap_entry]
+    have cancel (x : qP          k) : qK          k (qE         k) * x * zU           k = x := by
+      rw [mul_right_comm, zS, one_mul]
+    simp only [qU, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', chartMap_entry]
     cases t <;> cases i <;> cases j <;>
-      simp [overlapSwapChart, cancel, ← mul_assoc, mul_comm (inverseSlope k), slope_mul_inverse]
+      simp [qJ, cancel, ← mul_assoc, mul_comm (zU k), zS]
 
 set_option maxHeartbeats 600000 in
 set_option synthInstance.maxHeartbeats 120000 in
-private def resolutionMap (k : Type u) [Field k] (t : Bool) :
-    resolutionSpace k ⟶ cone k :=
-  pushout.desc (Spec.map (CommRingCat.ofHom (chartMap k t false)))
-    (Spec.map (CommRingCat.ofHom (chartMap k t true))) (by
+private def qG (k : Type u) [Field k] (t : Bool) :
+    zf k ⟶ cone k :=
+  pushout.desc (Spec.map (CommRingCat.ofHom (qR k t false)))
+    (Spec.map (CommRingCat.ofHom (qR       k t true))) (by
       change Spec.map _ ≫ Spec.map _ =
-        (Spec.map (CommRingCat.ofHom (overlapSwap k)) ≫ Spec.map _) ≫ Spec.map _
+        (Spec.map (CommRingCat.ofHom (qb k)) ≫ Spec.map _) ≫ Spec.map _
       rw [Category.assoc, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
       congr 1
       apply CommRingCat.hom_ext
-      change (overlapIncl k).comp (chartMap k t false) =
-        ((overlapSwap k).comp (overlapIncl k)).comp (chartMap k t true)
-      rw [overlapSwap, IsLocalization.Away.lift_comp]
+      change (qK k).comp (qR k t false) =
+        ((qb k).comp (qK k)).comp (qR k t true)
+      rw [qb, IsLocalization.Away.lift_comp]
       exact overlap_chartMap k t)
 
-private def orientedEntry (k : Type u) [Field k] (t i j : Bool) : coneRing k :=
-  if t then coneEntry k j i else coneEntry k i j
+private def qC (k : Type u) [Field k] (t i j : Bool) : qo k :=
+  if t then zM k j i else zM k i j
 
 private theorem orientedEntry_minor (k : Type u) [Field k] (t i j i' j' : Bool) :
-    orientedEntry k t i j * orientedEntry k t i' j' =
-      orientedEntry k t i j' * orientedEntry k t i' j := by
+    qC k t i j * qC k t i' j' =
+      qC            k t i j' * qC            k t i' j := by
   apply Subtype.ext
   simp only [Subring.coe_mul]
-  cases t <;> simp only [orientedEntry, Bool.false_eq_true, if_false, if_true, coneEntry_val_mul] <;>
+  cases t <;> simp only [qC, Bool.false_eq_true, if_false, if_true, coneEntry_val_mul] <;>
     ring
 
-private theorem chartMap_orientedEntry (k : Type u) [Field k] (t i j l : Bool) :
-    chartMap k t i (orientedEntry k t j l) =
-      (if i = j then 1 else chartSlope k) * MvPolynomial.X (some l) := by
-  cases t <;> simp [orientedEntry, chartMap_entry]
+private theorem qs (k : Type u) [Field k] (t i j l : Bool) :
+    qR k t i (qC k t j l) =
+      (if i = j then 1 else qE         k) * MvPolynomial.X (some l) := by
+  cases t <;> simp [qC, chartMap_entry]
 
-private def chartZeroSection (k : Type u) [Field k] : resolutionChart k →+* Polynomial k :=
+private def qD (k : Type u) [Field k] : qA k →+* Polynomial k :=
   MvPolynomial.eval₂Hom Polynomial.C (fun i => match i with
     | none => Polynomial.X
     | some _ => 0)
 
 private theorem chartZeroSection_surjective (k : Type u) [Field k] :
-    Function.Surjective (chartZeroSection k) := by
-  let e := Polynomial.eval₂RingHom MvPolynomial.C (chartSlope k)
-  have h : (chartZeroSection k).comp e = RingHom.id _ := by
+    Function.Surjective (qD               k) := by
+  let e := Polynomial.eval₂RingHom MvPolynomial.C (qE k)
+  have h : (qD               k).comp e = RingHom.id _ := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp [chartZeroSection, e]
-    · simp [chartZeroSection, e]
+      simp [qD, e]
+    · simp [qD, e]
   intro z
   exact ⟨e z, DFunLike.congr_fun h z⟩
 
 private theorem coneResidue_entry (k : Type u) [Field k] (i j : Bool) :
-    coneResidue k (coneEntry k i j) = 0 := by
-  change MvPolynomial.eval (fun _ : ConeVars => 0) (coneEntry k i j).val = 0
+    qt          k (zM        k i j) = 0 := by
+  change MvPolynomial.eval (fun _ : ConeVars => 0) (zM k i j).val = 0
   rw [coneEntry_val_mul, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_X, zero_mul]
 
 private theorem coneResidue_constants (k : Type u) [Field k] (r : k) :
-    coneResidue k (coneConstants k r) = r := by
+    qt          k (ql            k r) = r := by
   change MvPolynomial.eval (fun _ : ConeVars => 0) (MvPolynomial.C r) = r
   simp
 
 private theorem zeroSection_chartMap (k : Type u) [Field k] (t i : Bool) :
-    (chartZeroSection k).comp (chartMap k t i) = Polynomial.C.comp (coneResidue k) := by
+    (qD               k).comp (qR       k t i) = Polynomial.C.comp (qt          k) := by
   apply RingHom.ext
   intro z
-  obtain ⟨p, rfl⟩ := conePresentation_surjective k z
-  suffices ((chartZeroSection k).comp (chartMap k t i)).comp (conePresentation k) =
-      (Polynomial.C.comp (coneResidue k)).comp (conePresentation k) from
+  obtain ⟨p, rfl⟩ := zV k z
+  suffices ((qD k).comp (qR k t i)).comp (qU k) =
+      (Polynomial.C.comp (qt k)).comp (qU k) from
     DFunLike.congr_fun this p
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp [conePresentation, chartMap_constants, coneResidue_constants, chartZeroSection]
+    simp [qU, qw, coneResidue_constants, qD]
   · rintro ⟨j, l⟩
     by_cases h : i = (if t then l else j) <;>
-      simp [conePresentation, chartMap_entry, coneResidue_entry, h, chartZeroSection]
+      simp [qU, chartMap_entry, coneResidue_entry, h, qD]
 
 private theorem chartZeroSection_isPushout (k : Type u) [Field k] (t i : Bool) :
-    IsPushout (CommRingCat.ofHom (chartMap k t i)) (CommRingCat.ofHom (coneResidue k))
-      (CommRingCat.ofHom (chartZeroSection k)) (CommRingCat.ofHom (Polynomial.C (R := k))) := by
-  have h : CommRingCat.ofHom (chartMap k t i) ≫ CommRingCat.ofHom (chartZeroSection k) =
-      CommRingCat.ofHom (coneResidue k) ≫ CommRingCat.ofHom (Polynomial.C (R := k)) :=
+    IsPushout (CommRingCat.ofHom (qR k t i)) (CommRingCat.ofHom (qt k))
+      (CommRingCat.ofHom (qD               k)) (CommRingCat.ofHom (Polynomial.C (R := k))) := by
+  have h : CommRingCat.ofHom (qR k t i) ≫ CommRingCat.ofHom (qD k) =
+      CommRingCat.ofHom (qt k) ≫ CommRingCat.ofHom (Polynomial.C (R := k)) :=
     CommRingCat.hom_ext (zeroSection_chartMap k t i)
   refine ⟨⟨h⟩, ⟨?_⟩⟩
   let c := PushoutCocone.mk _ _ h
   change IsColimit c
-  let desc (s : PushoutCocone (CommRingCat.ofHom (chartMap k t i))
-      (CommRingCat.ofHom (coneResidue k))) : c.pt ⟶ s.pt :=
-    CommRingCat.ofHom (Polynomial.eval₂RingHom s.inr.hom (s.inl (chartSlope k)))
-  have facLeft (s : PushoutCocone (CommRingCat.ofHom (chartMap k t i))
-      (CommRingCat.ofHom (coneResidue k))) : c.inl ≫ desc s = s.inl := by
+  let desc (s : PushoutCocone (CommRingCat.ofHom (qR k t i))
+      (CommRingCat.ofHom (qt k))) : c.pt ⟶ s.pt :=
+    CommRingCat.ofHom (Polynomial.eval₂RingHom s.inr.hom (s.inl (qE k)))
+  have facLeft (s : PushoutCocone (CommRingCat.ofHom (qR k t i))
+      (CommRingCat.ofHom (qt          k))) : c.inl ≫ desc s = s.inl := by
     apply CommRingCat.hom_ext
     apply MvPolynomial.ringHom_ext
     · intro r
-      change Polynomial.eval₂RingHom s.inr.hom (s.inl (chartSlope k))
-        (chartZeroSection k (MvPolynomial.C r)) = s.inl (MvPolynomial.C r)
-      have hr := congrArg (fun f => (CommRingCat.Hom.hom f) (coneConstants k r)) s.condition
-      change s.inl (chartMap k t i (coneConstants k r)) = s.inr (coneResidue k (coneConstants k r)) at hr
-      rw [chartMap_constants, coneResidue_constants] at hr
-      simpa [c, desc, chartZeroSection] using hr.symm
+      change Polynomial.eval₂RingHom s.inr.hom (s.inl (qE k))
+        (qD k (MvPolynomial.C r)) = s.inl (MvPolynomial.C r)
+      have hr := congrArg (fun f => (CommRingCat.Hom.hom f) (ql k r)) s.condition
+      change s.inl (qR k t i (ql k r)) = s.inr (qt k (ql k r)) at hr
+      rw [qw, coneResidue_constants] at hr
+      simpa [c, desc, qD] using hr.symm
     · intro j
-      change Polynomial.eval₂RingHom s.inr.hom (s.inl (chartSlope k))
-        (chartZeroSection k (MvPolynomial.X j)) = s.inl (MvPolynomial.X j)
+      change Polynomial.eval₂RingHom s.inr.hom (s.inl (qE k))
+        (qD k (MvPolynomial.X j)) = s.inl (MvPolynomial.X j)
       cases j with
-      | none => simp [c, desc, chartZeroSection]
+      | none => simp [c, desc, qD]
       | some j =>
-        have hj := congrArg (fun f => (CommRingCat.Hom.hom f) (orientedEntry k t i j)) s.condition
-        change s.inl (chartMap k t i (orientedEntry k t i j)) =
-          s.inr (coneResidue k (orientedEntry k t i j)) at hj
-        have hz : coneResidue k (orientedEntry k t i j) = 0 := by
-          cases t <;> simp [orientedEntry, coneResidue_entry]
-        rw [chartMap_orientedEntry, if_pos rfl, one_mul, hz, map_zero] at hj
-        simpa [c, desc, chartZeroSection] using hj.symm
+        have hj := congrArg (fun f => (CommRingCat.Hom.hom f) (qC k t i j)) s.condition
+        change s.inl (qR k t i (qC k t i j)) =
+          s.inr (qt k (qC k t i j)) at hj
+        have hz : qt          k (qC            k t i j) = 0 := by
+          cases t <;> simp [qC, coneResidue_entry]
+        rw [qs, if_pos rfl, one_mul, hz, map_zero] at hj
+        simpa [c, desc, qD] using hj.symm
   refine PushoutCocone.isColimitAux c desc facLeft ?_ ?_
   · intro s
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro x
-    change Polynomial.eval₂RingHom s.inr.hom (s.inl (chartSlope k)) (Polynomial.C x) = s.inr x
+    change Polynomial.eval₂RingHom s.inr.hom (s.inl (qE k)) (Polynomial.C x) = s.inr x
     simp
   · intro s m hm
     letI : Epi c.inl := ConcreteCategory.epi_of_surjective _ (chartZeroSection_surjective k)
@@ -822,27 +822,27 @@ private theorem chartZeroSection_isPushout (k : Type u) [Field k] (t i : Bool) :
     exact (hm WalkingSpan.left).trans (facLeft s).symm
 
 private theorem chartZeroSection_isPullback (k : Type u) [Field k] (t i : Bool) :
-    IsPullback (Spec.map (CommRingCat.ofHom (chartZeroSection k)))
+    IsPullback (Spec.map (CommRingCat.ofHom (qD k)))
       (Spec.map (CommRingCat.ofHom (Polynomial.C (R := k))))
-      (Spec.map (CommRingCat.ofHom (chartMap k t i)))
-      (Spec.map (CommRingCat.ofHom (coneResidue k))) :=
+      (Spec.map (CommRingCat.ofHom (qR k t i)))
+      (Spec.map (CommRingCat.ofHom (qt k))) :=
   isPullback_SpecMap_of_isPushout _ _ _ _ (chartZeroSection_isPushout k t i)
 
 private theorem coneResidue_presentation (k : Type u) [Field k] :
-    (coneResidue k).comp (conePresentation k) = MvPolynomial.constantCoeff := by
+    (qt          k).comp (qU               k) = MvPolynomial.constantCoeff := by
   rw [← MvPolynomial.eval_zero']
   apply MvPolynomial.ringHom_ext
   · intro r
-    simp [conePresentation, coneResidue_constants]
+    simp [qU, coneResidue_constants]
   · rintro ⟨i, j⟩
-    simp [conePresentation, coneResidue_entry]
+    simp [qU, coneResidue_entry]
 
 private theorem coneResidue_ker (k : Type u) [Field k] :
-    RingHom.ker (coneResidue k) = Ideal.span (Set.range
-      (fun ij : Bool × Bool => coneEntry k ij.1 ij.2)) := by
+    RingHom.ker (qt k) = Ideal.span (Set.range
+      (fun ij : Bool × Bool => zM        k ij.1 ij.2)) := by
   apply le_antisymm
   · intro z hz
-    obtain ⟨p, rfl⟩ := conePresentation_surjective k z
+    obtain ⟨p, rfl⟩ := zV k z
     have hp : MvPolynomial.constantCoeff p = 0 := by
       rw [← coneResidue_presentation k]
       exact hz
@@ -854,9 +854,9 @@ private theorem coneResidue_ker (k : Type u) [Field k] :
       have he : m = 0 := by ext i; exact hall i (Set.mem_univ i)
       subst m
       exact (MvPolynomial.mem_support_iff.mp hs) hp
-    have him := Ideal.mem_map_of_mem (conePresentation k) hm
+    have him := Ideal.mem_map_of_mem (qU k) hm
     rw [Ideal.map_span, Set.image_image, Set.image_univ] at him
-    simpa only [conePresentation, MvPolynomial.eval₂Hom_X'] using him
+    simpa only [qU, MvPolynomial.eval₂Hom_X'] using him
   · apply Ideal.span_le.mpr
     rintro _ ⟨⟨i, j⟩, rfl⟩
     exact coneResidue_entry k i j
@@ -865,18 +865,18 @@ private theorem coneResidue_ker (k : Type u) [Field k] :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem vertex_asIdeal (k : Type u) [Field k] :
-    (coneVertex k).asIdeal = RingHom.ker (coneResidue k) := by
+    (zg         k).asIdeal = RingHom.ker (qt          k) := by
   ext a
-  change coneResidue k a ∈ IsLocalRing.maximalIdeal k ↔ coneResidue k a = 0
+  change qt k a ∈ IsLocalRing.maximalIdeal k ↔ qt k a = 0
   rw [IsLocalRing.maximalIdeal_eq_bot, Ideal.mem_bot]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem punctured_exists_pivot (k : Type u) [Field k] (t : Bool)
-    (p : cone k) (hp : p ∈ puncturedCone k) :
-    ∃ i j, p ∈ PrimeSpectrum.basicOpen (orientedEntry k t i j) := by
+    (p : cone k) (hp : p ∈ qF k) :
+    ∃ i j, p ∈ PrimeSpectrum.basicOpen (qC            k t i j) := by
   by_contra! h
-  have hincl : (coneVertex k).asIdeal ≤ p.asIdeal := by
+  have hincl : (zg         k).asIdeal ≤ p.asIdeal := by
     rw [vertex_asIdeal, coneResidue_ker]
     apply Ideal.span_le.mpr
     rintro _ ⟨⟨i, j⟩, rfl⟩
@@ -889,149 +889,149 @@ private theorem punctured_exists_pivot (k : Type u) [Field k] (t : Bool)
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem coneRing_hom_ext (k : Type u) [Field k] (t : Bool)
-    {R : Type*} [CommRing R] {f g : coneRing k →+* R}
-    (hc : ∀ a, f (coneConstants k a) = g (coneConstants k a))
-    (he : ∀ i j, f (orientedEntry k t i j) = g (orientedEntry k t i j)) : f = g := by
-  have h : f.comp (conePresentation k) = g.comp (conePresentation k) := by
+    {R : Type*} [CommRing R] {f g : qo k →+* R}
+    (hc : ∀ a, f (ql k a) = g (ql k a))
+    (he : ∀ i j, f (qC            k t i j) = g (qC            k t i j)) : f = g := by
+  have h : f.comp (qU               k) = g.comp (qU               k) := by
     apply MvPolynomial.ringHom_ext
     · intro a
-      simpa only [conePresentation, RingHom.comp_apply, MvPolynomial.eval₂Hom_C] using hc a
+      simpa only [qU, RingHom.comp_apply, MvPolynomial.eval₂Hom_C] using hc a
     · rintro ⟨i,j⟩
       cases t
-      · simpa only [conePresentation, RingHom.comp_apply, MvPolynomial.eval₂Hom_X',
-          orientedEntry, Bool.false_eq_true, if_false] using he i j
-      · simpa only [conePresentation, RingHom.comp_apply, MvPolynomial.eval₂Hom_X',
-          orientedEntry, if_true] using he j i
+      · simpa only [qU, RingHom.comp_apply, MvPolynomial.eval₂Hom_X',
+          qC, Bool.false_eq_true, if_false] using he i j
+      · simpa only [qU, RingHom.comp_apply, MvPolynomial.eval₂Hom_X',
+          qC, if_true] using he j i
   apply RingHom.ext
   intro z
-  obtain ⟨q, rfl⟩ := conePresentation_surjective k z
+  obtain ⟨q, rfl⟩ := zV k z
   exact DFunLike.congr_fun h q
 
 private abbrev chartPivot (k : Type u) [Field k] (t i l : Bool) :=
-  Localization.Away (chartMap k t i (orientedEntry k t i l))
+  Localization.Away (qR k t i (qC k t i l))
 
-private abbrev conePivot (k : Type u) [Field k] (t i l : Bool) :=
-  Localization.Away (orientedEntry k t i l)
+private abbrev zI (k : Type u) [Field k] (t i l : Bool) :=
+  Localization.Away (qC k t i l)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def pivotInverseBase (k : Type u) [Field k] (t i l : Bool) :
-    resolutionChart k →+* conePivot k t i l :=
-  MvPolynomial.eval₂Hom ((algebraMap _ _).comp (coneConstants k))
+private def qS (k : Type u) [Field k] (t i l : Bool) :
+    qA k →+* zI k t i l :=
+  MvPolynomial.eval₂Hom ((algebraMap _ _).comp (ql k))
     (fun j => match j with
-    | none => algebraMap _ _ (orientedEntry k t (!i) l) *
-        IsLocalization.Away.invSelf (S := conePivot k t i l) (orientedEntry k t i l)
-    | some j => algebraMap _ _ (orientedEntry k t i j))
+    | none => algebraMap _ _ (qC k t (!i) l) *
+        IsLocalization.Away.invSelf (S := zI k t i l) (qC k t i l)
+    | some j => algebraMap _ _ (qC k t i j))
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem pivotInverseBase_comp (k : Type u) [Field k] (t i l : Bool) :
-    (pivotInverseBase k t i l).comp (chartMap k t i) = algebraMap _ _ := by
-  let a := algebraMap (coneRing k) (conePivot k t i l)
-  let v := IsLocalization.Away.invSelf (S := conePivot k t i l) (orientedEntry k t i l)
-  have ha : a (orientedEntry k t i l) * v = 1 := by
+private theorem zc (k : Type u) [Field k] (t i l : Bool) :
+    (qS               k t i l).comp (qR       k t i) = algebraMap _ _ := by
+  let a := algebraMap (qo k) (zI k t i l)
+  let v := IsLocalization.Away.invSelf (S := zI k t i l) (qC k t i l)
+  have ha : a (qC            k t i l) * v = 1 := by
     exact IsLocalization.Away.mul_invSelf _
   apply coneRing_hom_ext k t
   · intro c
-    simp [chartMap_constants, pivotInverseBase]
+    simp [qw, qS]
   · intro j h
-    change pivotInverseBase k t i l (chartMap k t i (orientedEntry k t j h)) =
-      a (orientedEntry k t j h)
-    rw [chartMap_orientedEntry]
+    change qS k t i l (qR k t i (qC k t j h)) =
+      a (qC k t j h)
+    rw [qs]
     by_cases hij : i = j
     · subst j
-      simp [pivotInverseBase, a]
+      simp [qS, a]
     · have hj : (!i) = j := by cases i <;> cases j <;> simp_all
       rw [if_neg hij, map_mul]
-      simp only [pivotInverseBase, chartSlope, MvPolynomial.eval₂Hom_X']
-      change (a (orientedEntry k t (!i) l) * v) * a (orientedEntry k t i h) =
-        a (orientedEntry k t j h)
+      simp only [qS, qE, MvPolynomial.eval₂Hom_X']
+      change (a (qC k t (!i) l) * v) * a (qC k t i h) =
+        a (qC k t j h)
       rw [hj, mul_right_comm, ← map_mul, orientedEntry_minor k t j l i h,
         map_mul, mul_assoc, ha, mul_one]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivotInverseBase_unit (k : Type u) [Field k] (t i l : Bool) :
-    IsUnit (pivotInverseBase k t i l (chartMap k t i (orientedEntry k t i l))) := by
-  change IsUnit (((pivotInverseBase k t i l).comp (chartMap k t i)) _)
-  rw [pivotInverseBase_comp]
-  exact IsLocalization.map_units (M := Submonoid.powers (orientedEntry k t i l))
-    (conePivot k t i l) ⟨_, ⟨1, pow_one _⟩⟩
+    IsUnit (qS               k t i l (qR       k t i (qC            k t i l))) := by
+  change IsUnit (((qS k t i l).comp (qR k t i)) _)
+  rw [zc]
+  exact IsLocalization.map_units (M := Submonoid.powers (qC k t i l))
+    (zI k t i l) ⟨_, ⟨1, pow_one _⟩⟩
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def pivotInverse (k : Type u) [Field k] (t i l : Bool) :
-    chartPivot k t i l →+* conePivot k t i l :=
+private def zl (k : Type u) [Field k] (t i l : Bool) :
+    chartPivot k t i l →+* zI k t i l :=
   IsLocalization.Away.lift _ (pivotInverseBase_unit k t i l)
 
-private abbrev pivotForward (k : Type u) [Field k] (t i l : Bool) :
-    conePivot k t i l →+* chartPivot k t i l :=
-  Localization.awayMap (chartMap k t i) (orientedEntry k t i l)
+private abbrev qi (k : Type u) [Field k] (t i l : Bool) :
+    zI k t i l →+* chartPivot k t i l :=
+  Localization.awayMap (qR k t i) (qC k t i l)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem pivotForward_apply (k : Type u) [Field k] (t i l : Bool) (z : coneRing k) :
-    pivotForward k t i l (algebraMap _ _ z) = algebraMap _ _ (chartMap k t i z) := by
+private theorem pivotForward_apply (k : Type u) [Field k] (t i l : Bool) (z : qo k) :
+    qi           k t i l (algebraMap _ _ z) = algebraMap _ _ (qR       k t i z) := by
   simp [Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem pivotForward_bijective (k : Type u) [Field k] (t i l : Bool) :
-    Function.Bijective (pivotForward k t i l) := by
-  let a := algebraMap (coneRing k) (conePivot k t i l)
-  let b := algebraMap (resolutionChart k) (chartPivot k t i l)
-  have hi (x : resolutionChart k) : pivotInverse k t i l (b x) = pivotInverseBase k t i l x :=
+private theorem zm (k : Type u) [Field k] (t i l : Bool) :
+    Function.Bijective (qi           k t i l) := by
+  let a := algebraMap (qo k) (zI k t i l)
+  let b := algebraMap (qA k) (chartPivot k t i l)
+  have hi (x : qA k) : zl k t i l (b x) = qS k t i l x :=
     IsLocalization.Away.lift_eq _ _ x
-  have hf (x : coneRing k) : pivotForward k t i l (a x) = b (chartMap k t i x) :=
+  have hf (x : qo k) : qi k t i l (a x) = b (qR k t i x) :=
     pivotForward_apply k t i l x
-  have hrow (j : Bool) : chartMap k t i (orientedEntry k t i j) = MvPolynomial.X (some j) := by
-    rw [chartMap_orientedEntry, if_pos rfl, one_mul]
-  have hinv : (pivotInverse k t i l).comp (pivotForward k t i l) = RingHom.id _ := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers (orientedEntry k t i l))
+  have hrow (j : Bool) : qR       k t i (qC            k t i j) = MvPolynomial.X (some j) := by
+    rw [qs, if_pos rfl, one_mul]
+  have hinv : (zl           k t i l).comp (qi           k t i l) = RingHom.id _ := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (qC k t i l))
     ext x
-    change pivotInverse k t i l (pivotForward k t i l (a x)) = a x
+    change zl k t i l (qi k t i l (a x)) = a x
     rw [hf, hi]
-    exact DFunLike.congr_fun (pivotInverseBase_comp k t i l) x
-  have hcomp : (pivotForward k t i l).comp (pivotInverse k t i l) = RingHom.id _ := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers (chartMap k t i (orientedEntry k t i l)))
+    exact DFunLike.congr_fun (zc k t i l) x
+  have hcomp : (qi           k t i l).comp (zl           k t i l) = RingHom.id _ := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (qR k t i (qC k t i l)))
     apply MvPolynomial.ringHom_ext
     · intro c
-      change pivotForward k t i l (pivotInverse k t i l (b (MvPolynomial.C c))) = _
+      change qi k t i l (zl k t i l (b (MvPolynomial.C c))) = _
       rw [hi]
-      simpa only [pivotInverseBase, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
-        RingHom.id_apply] using (hf (coneConstants k c)).trans
-          (congrArg b (chartMap_constants k t i c))
+      simpa only [qS, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
+        RingHom.id_apply] using (hf (ql k c)).trans
+          (congrArg b (qw k t i c))
     · intro j
-      change pivotForward k t i l (pivotInverse k t i l (b (MvPolynomial.X j))) =
+      change qi k t i l (zl k t i l (b (MvPolynomial.X j))) =
         b (MvPolynomial.X j)
       rw [hi]
       cases j with
       | some j =>
-        simp only [pivotInverseBase, MvPolynomial.eval₂Hom_X']
-        change pivotForward k t i l (a (orientedEntry k t i j)) = _
+        simp only [qS, MvPolynomial.eval₂Hom_X']
+        change qi k t i l (a (qC k t i j)) = _
         exact (hf _).trans (congrArg b (hrow j))
       | none =>
-        simp only [pivotInverseBase, MvPolynomial.eval₂Hom_X']
-        let e := orientedEntry k t i l
-        let v := IsLocalization.Away.invSelf (S := conePivot k t i l) e
-        change pivotForward k t i l (a (orientedEntry k t (!i) l) * v) =
-          b (chartSlope k)
+        simp only [qS, MvPolynomial.eval₂Hom_X']
+        let e := qC k t i l
+        let v := IsLocalization.Away.invSelf (S := zI k t i l) e
+        change qi k t i l (a (qC k t (!i) l) * v) =
+          b (qE k)
         have hev : a e * v = 1 := IsLocalization.Away.mul_invSelf _
-        have hb : b (MvPolynomial.X (some l)) * pivotForward k t i l v = 1 := by
-          have h := congrArg (pivotForward k t i l) hev
-          change pivotForward k t i l (a (orientedEntry k t i l) * v) = _ at h
+        have hb : b (MvPolynomial.X (some l)) * qi           k t i l v = 1 := by
+          have h := congrArg (qi k t i l) hev
+          change qi k t i l (a (qC k t i l) * v) = _ at h
           simpa only [map_mul, map_one, hf, hrow] using h
         have hne : i ≠ (!i) := by cases i <;> decide
-        have hother : chartMap k t i (orientedEntry k t (!i) l) =
-            chartSlope k * MvPolynomial.X (some l) := by
-          rw [chartMap_orientedEntry, if_neg hne]
+        have hother : qR k t i (qC k t (!i) l) =
+            qE         k * MvPolynomial.X (some l) := by
+          rw [qs, if_neg hne]
         simp only [map_mul, hf, hother, mul_assoc, hb, mul_one]
-  exact ⟨(show Function.LeftInverse (pivotInverse k t i l) (pivotForward k t i l)
+  exact ⟨(show Function.LeftInverse (zl k t i l) (qi k t i l)
     from fun x => DFunLike.congr_fun hinv x).injective,
-    (show Function.RightInverse (pivotInverse k t i l) (pivotForward k t i l)
+    (show Function.RightInverse (zl k t i l) (qi k t i l)
       from fun x => DFunLike.congr_fun hcomp x).surjective⟩
 
-private abbrev constantGluingCover {W X : Scheme.{u}} (a b : W ⟶ X)
+private abbrev zp {W X : Scheme.{u}} (a b : W ⟶ X)
     [IsOpenImmersion a] [IsOpenImmersion b] : (pushout a b).OpenCover where
   I₀ := Bool
   X _ := X
@@ -1054,53 +1054,53 @@ private abbrev constantGluingCover {W X : Scheme.{u}} (a b : W ⟶ X)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem constantGluingCover_open {W X : Scheme.{u}} (a b : W ⟶ X)
+private theorem qk {W X : Scheme.{u}} (a b : W ⟶ X)
     [IsOpenImmersion a] [IsOpenImmersion b] (i : Bool) :
-    IsOpenImmersion ((constantGluingCover a b).f i) := by
+    IsOpenImmersion ((zp                  a b).f i) := by
   cases i
   · exact inferInstanceAs (IsOpenImmersion (colimit.ι (span a b) WalkingSpan.left))
   · exact inferInstanceAs (IsOpenImmersion (colimit.ι (span a b) WalkingSpan.right))
 
-private abbrev resolutionCover (k : Type u) [Field k] : (resolutionSpace k).OpenCover :=
-  constantGluingCover (chartInl k) (chartInr k)
+private abbrev qB (k : Type u) [Field k] : (zf k).OpenCover :=
+  zp (zK k) (chartInr k)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem resolutionCover_map (k : Type u) [Field k] (t i : Bool) :
-    (resolutionCover k).f i ≫ resolutionMap k t =
-      Spec.map (CommRingCat.ofHom (chartMap k t i)) := by
+private theorem zP (k : Type u) [Field k] (t i : Bool) :
+    (qB k).f i ≫ qG k t =
+      Spec.map (CommRingCat.ofHom (qR       k t i)) := by
   cases i
-  · change pushout.inl (chartInl k) (chartInr k) ≫ resolutionMap k t = _
-    rw [resolutionMap, pushout.inl_desc]
-  · change pushout.inr (chartInl k) (chartInr k) ≫ resolutionMap k t = _
-    rw [resolutionMap, pushout.inr_desc]
+  · change pushout.inl (zK k) (chartInr k) ≫ qG k t = _
+    rw [qG, pushout.inl_desc]
+  · change pushout.inr (zK k) (chartInr k) ≫ qG k t = _
+    rw [qG, pushout.inr_desc]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private def resolutionOverlap (k : Type u) [Field k] (i : Bool) :
-    Spec (CommRingCat.of (overlapRing k)) ⟶ (resolutionCover k).X i := by
+    Spec (CommRingCat.of (qP          k)) ⟶ (qB              k).X i := by
   cases i
-  · exact chartInl k
+  · exact zK k
   · exact chartInr k
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem resolutionOverlap_comm (k : Type u) [Field k] (i j : Bool) :
-    resolutionOverlap k i ≫ (resolutionCover k).f i =
-      resolutionOverlap k j ≫ (resolutionCover k).f j := by
+private theorem zk (k : Type u) [Field k] (i j : Bool) :
+    resolutionOverlap k i ≫ (qB k).f i =
+      resolutionOverlap k j ≫ (qB              k).f j := by
   cases i <;> cases j
   · rfl
-  · exact pushout.condition (f := chartInl k) (g := chartInr k)
-  · exact (pushout.condition (f := chartInl k) (g := chartInr k)).symm
+  · exact pushout.condition (f := zK k) (g := chartInr k)
+  · exact (pushout.condition (f := zK k) (g := chartInr k)).symm
   · rfl
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem resolutionOverlap_range (k : Type u) [Field k] (i : Bool) :
+private theorem zh (k : Type u) [Field k] (i : Bool) :
     Set.range (resolutionOverlap k i) =
-      ((PrimeSpectrum.basicOpen (chartSlope k)).1 : Set ((resolutionCover k).X i)) := by
-  have h : Set.range (chartInl k) =
-      ((PrimeSpectrum.basicOpen (chartSlope k)).1 : Set (Spec (CommRingCat.of (resolutionChart k)))) :=
+      ((PrimeSpectrum.basicOpen (qE         k)).1 : Set ((qB              k).X i)) := by
+  have h : Set.range (zK k) =
+      ((PrimeSpectrum.basicOpen (qE k)).1 : Set (Spec (CommRingCat.of (qA k)))) :=
     PrimeSpectrum.localization_away_comap_range _ _
   cases i
   · exact h
@@ -1111,52 +1111,52 @@ private theorem resolutionOverlap_range (k : Type u) [Field k] (i : Bool) :
       intro z
       exact ⟨e.inv z, congrFun (congrArg (fun g : _ ⟶ _ => (g : _ → _))
         e.inv_hom_id) z⟩
-    change Set.range (chartInl k ∘ e.hom) = _
+    change Set.range (zK k ∘ e.hom) = _
     rw [Set.range_comp, he, Set.image_univ]
     exact h
 
 private abbrev chartPivotLoc (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (chartPivot k t i l)) ⟶ (resolutionCover k).X i :=
+    Spec (CommRingCat.of (chartPivot k t i l)) ⟶ (qB k).X i :=
   Spec.map (CommRingCat.ofHom (algebraMap _ _))
 
-private abbrev conePivotLoc (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (conePivot k t i l)) ⟶ cone k :=
+private abbrev zt (k : Type u) [Field k] (t i l : Bool) :
+    Spec (CommRingCat.of (zI k t i l)) ⟶ cone k :=
   Spec.map (CommRingCat.ofHom (algebraMap _ _))
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def pivotSpecIso (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (chartPivot k t i l)) ≅ Spec (CommRingCat.of (conePivot k t i l)) :=
-  Scheme.Spec.mapIso (RingEquiv.ofBijective (pivotForward k t i l)
-    (pivotForward_bijective k t i l)).toCommRingCatIso.op
+private def zr (k : Type u) [Field k] (t i l : Bool) :
+    Spec (CommRingCat.of (chartPivot k t i l)) ≅ Spec (CommRingCat.of (zI k t i l)) :=
+  Scheme.Spec.mapIso (RingEquiv.ofBijective (qi k t i l)
+    (zm k t i l)).toCommRingCatIso.op
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def pivotToResolution (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (conePivot k t i l)) ⟶ resolutionSpace k :=
-  (pivotSpecIso k t i l).inv ≫ chartPivotLoc k t i l ≫ (resolutionCover k).f i
+private def qg (k : Type u) [Field k] (t i l : Bool) :
+    Spec (CommRingCat.of (zI k t i l)) ⟶ zf k :=
+  (zr k t i l).inv ≫ chartPivotLoc k t i l ≫ (qB k).f i
 
 private instance pivotToResolution_open (k : Type u) [Field k] (t i l : Bool) :
-    IsOpenImmersion (pivotToResolution k t i l) := by
+    IsOpenImmersion (qg                k t i l) := by
   letI : IsOpenImmersion (chartPivotLoc k t i l) :=
-    Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (resolutionChart k))
-      (chartMap k t i (orientedEntry k t i l))
-  letI : IsOpenImmersion ((resolutionCover k).f i) :=
-    constantGluingCover_open (chartInl k) (chartInr k) i
-  letI : IsOpenImmersion ((pivotSpecIso k t i l).inv) := inferInstance
+    Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (qA k))
+      (qR k t i (qC k t i l))
+  letI : IsOpenImmersion ((qB k).f i) :=
+    qk (zK k) (chartInr k) i
+  letI : IsOpenImmersion ((zr k t i l).inv) := inferInstance
   change IsOpenImmersion
-    ((pivotSpecIso k t i l).inv ≫ chartPivotLoc k t i l ≫ (resolutionCover k).f i)
+    ((zr k t i l).inv ≫ chartPivotLoc k t i l ≫ (qB k).f i)
   infer_instance
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chartPivot_square (k : Type u) [Field k] (t i l : Bool) :
-    chartPivotLoc k t i l ≫ Spec.map (CommRingCat.ofHom (chartMap k t i)) =
-      (pivotSpecIso k t i l).hom ≫ conePivotLoc k t i l := by
-  change Spec.map (CommRingCat.ofHom (algebraMap (resolutionChart k) (chartPivot k t i l))) ≫
-    Spec.map (CommRingCat.ofHom (chartMap k t i)) =
-      Spec.map (CommRingCat.ofHom (pivotForward k t i l)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap (coneRing k) (conePivot k t i l)))
+    chartPivotLoc k t i l ≫ Spec.map (CommRingCat.ofHom (qR k t i)) =
+      (zr           k t i l).hom ≫ zt           k t i l := by
+  change Spec.map (CommRingCat.ofHom (algebraMap (qA k) (chartPivot k t i l))) ≫
+    Spec.map (CommRingCat.ofHom (qR k t i)) =
+      Spec.map (CommRingCat.ofHom (qi k t i l)) ≫
+        Spec.map (CommRingCat.ofHom (algebraMap (qo k) (zI k t i l)))
   rw [← Spec.map_comp, ← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
@@ -1167,179 +1167,179 @@ private theorem chartPivot_square (k : Type u) [Field k] (t i l : Bool) :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivotToResolution_fac (k : Type u) [Field k] (t i l : Bool) :
-    pivotToResolution k t i l ≫ resolutionMap k t = conePivotLoc k t i l := by
-  rw [pivotToResolution, Category.assoc, Category.assoc, resolutionCover_map, chartPivot_square,
+    qg                k t i l ≫ qG            k t = zt           k t i l := by
+  rw [qg, Category.assoc, Category.assoc, zP, chartPivot_square,
     Iso.inv_hom_id_assoc]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivot_belongs_to_chart (k : Type u) [Field k] (t i l : Bool)
-    (z : resolutionSpace k)
-    (hz : resolutionMap k t z ∈ PrimeSpectrum.basicOpen (orientedEntry k t i l)) :
-    z ∈ Set.range ((resolutionCover k).f i) := by
-  obtain ⟨j, x, rfl⟩ := (resolutionCover k).exists_eq z
+    (z : zf k)
+    (hz : qG k t z ∈ PrimeSpectrum.basicOpen (qC k t i l)) :
+    z ∈ Set.range ((qB              k).f i) := by
+  obtain ⟨j, x, rfl⟩ := (qB k).exists_eq z
   by_cases h : i = j
   · subst j
     exact Set.mem_range_self x
-  · change orientedEntry k t i l ∉
-      (show PrimeSpectrum (coneRing k) from
-        resolutionMap k t ((resolutionCover k).f j x)).asIdeal at hz
-    erw [← Scheme.Hom.comp_apply, resolutionCover_map k t j] at hz
-    change chartMap k t j (orientedEntry k t i l) ∉
-      (show PrimeSpectrum (resolutionChart k) from x).asIdeal at hz
+  · change qC k t i l ∉
+      (show PrimeSpectrum (qo k) from
+        qG k t ((qB k).f j x)).asIdeal at hz
+    erw [← Scheme.Hom.comp_apply, zP k t j] at hz
+    change qR k t j (qC k t i l) ∉
+      (show PrimeSpectrum (qA k) from x).asIdeal at hz
     have h' : j ≠ i := Ne.symm h
-    erw [chartMap_orientedEntry k t j i l, if_neg h'] at hz
-    have hx : x ∈ ((PrimeSpectrum.basicOpen (chartSlope k)).1 :
-        Set ((resolutionCover k).X j)) := by
+    erw [qs k t j i l, if_neg h'] at hz
+    have hx : x ∈ ((PrimeSpectrum.basicOpen (qE k)).1 :
+        Set ((qB              k).X j)) := by
       intro hs
       exact hz (Ideal.mul_mem_right _ _ hs)
-    obtain ⟨w, rfl⟩ := (Set.ext_iff.mp (resolutionOverlap_range k j) x).mpr hx
+    obtain ⟨w, rfl⟩ := (Set.ext_iff.mp (zh k j) x).mpr hx
     refine ⟨resolutionOverlap k i w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, resolutionOverlap_comm k i j, Scheme.Hom.comp_apply]
+    rw [← Scheme.Hom.comp_apply, zk k i j, Scheme.Hom.comp_apply]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivotToResolution_range (k : Type u) [Field k] (t i l : Bool) :
-    Set.range (pivotToResolution k t i l) =
-      (resolutionMap k t) ⁻¹' ((PrimeSpectrum.basicOpen (orientedEntry k t i l)).1 : Set (cone k)) := by
+    Set.range (qg k t i l) =
+      (qG            k t) ⁻¹' ((PrimeSpectrum.basicOpen (qC            k t i l)).1 : Set (cone k)) := by
   ext z
   constructor
   · rintro ⟨w, rfl⟩
-    change orientedEntry k t i l ∉
-      (show PrimeSpectrum (coneRing k) from resolutionMap k t (pivotToResolution k t i l w)).asIdeal
+    change qC k t i l ∉
+      (show PrimeSpectrum (qo k) from qG k t (qg k t i l w)).asIdeal
     erw [← Scheme.Hom.comp_apply, pivotToResolution_fac k t i l]
-    have hloc : Set.range (conePivotLoc k t i l) =
-        ((PrimeSpectrum.basicOpen (orientedEntry k t i l)).1 : Set (cone k)) :=
+    have hloc : Set.range (zt k t i l) =
+        ((PrimeSpectrum.basicOpen (qC k t i l)).1 : Set (cone k)) :=
       PrimeSpectrum.localization_away_comap_range _ _
     exact (Set.ext_iff.mp hloc _).mp (Set.mem_range_self w)
   · intro hz
     obtain ⟨x, rfl⟩ := pivot_belongs_to_chart k t i l z hz
-    change orientedEntry k t i l ∉
-      (show PrimeSpectrum (coneRing k) from
-        resolutionMap k t ((resolutionCover k).f i x)).asIdeal at hz
-    erw [← Scheme.Hom.comp_apply, resolutionCover_map k t i] at hz
+    change qC k t i l ∉
+      (show PrimeSpectrum (qo k) from
+        qG k t ((qB k).f i x)).asIdeal at hz
+    erw [← Scheme.Hom.comp_apply, zP k t i] at hz
     have hbig : Set.range (chartPivotLoc k t i l) =
-        ((PrimeSpectrum.basicOpen (chartMap k t i (orientedEntry k t i l))).1 :
-          Set ((resolutionCover k).X i)) :=
+        ((PrimeSpectrum.basicOpen (qR k t i (qC k t i l))).1 :
+          Set ((qB k).X i)) :=
       PrimeSpectrum.localization_away_comap_range _ _
     obtain ⟨w, rfl⟩ := (Set.ext_iff.mp hbig x).mpr hz
-    refine ⟨(pivotSpecIso k t i l).hom w, ?_⟩
-    change ((pivotSpecIso k t i l).hom ≫ pivotToResolution k t i l) w = _
-    rw [pivotToResolution, Iso.hom_inv_id_assoc]
+    refine ⟨(zr k t i l).hom w, ?_⟩
+    change ((zr k t i l).hom ≫ qg k t i l) w = _
+    rw [qg, Iso.hom_inv_id_assoc]
     rfl
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem conePivotRange (k : Type u) [Field k] (t i l : Bool) :
-    Set.range (conePivotLoc k t i l) =
-      ((PrimeSpectrum.basicOpen (orientedEntry k t i l)).1 : Set (cone k)) :=
+    Set.range (zt k t i l) =
+      ((PrimeSpectrum.basicOpen (qC k t i l)).1 : Set (cone k)) :=
   PrimeSpectrum.localization_away_comap_range _ _
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem conePivot_in_puncture (k : Type u) [Field k] (t i l : Bool) :
-    Set.range (conePivotLoc k t i l) ⊆ Set.range (puncturedCone k).ι := by
+    Set.range (zt           k t i l) ⊆ Set.range (qF            k).ι := by
   rw [conePivotRange, Scheme.Opens.range_ι]
   intro y hy hv
-  change y = coneVertex k at hv
+  change y = zg k at hv
   subst y
   apply hy
-  change orientedEntry k t i l ∈ (coneVertex k).asIdeal
+  change qC k t i l ∈ (zg k).asIdeal
   rw [vertex_asIdeal]
   cases t <;> exact coneResidue_entry k _ _
 
 private instance conePivotLoc_open (k : Type u) [Field k] (t i l : Bool) :
-    IsOpenImmersion (conePivotLoc k t i l) :=
-  Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (coneRing k))
-    (orientedEntry k t i l)
+    IsOpenImmersion (zt k t i l) :=
+  Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (qo k))
+    (qC k t i l)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def pivotToPuncture (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (conePivot k t i l)) ⟶ (puncturedCone k).toScheme :=
-  IsOpenImmersion.lift (puncturedCone k).ι (conePivotLoc k t i l)
+private def qv (k : Type u) [Field k] (t i l : Bool) :
+    Spec (CommRingCat.of (zI k t i l)) ⟶ (qF k).toScheme :=
+  IsOpenImmersion.lift (qF k).ι (zt k t i l)
     (conePivot_in_puncture k t i l)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem pivotToPuncture_fac (k : Type u) [Field k] (t i l : Bool) :
-    pivotToPuncture k t i l ≫ (puncturedCone k).ι = conePivotLoc k t i l :=
+private theorem zZ (k : Type u) [Field k] (t i l : Bool) :
+    qv k t i l ≫ (qF k).ι = zt k t i l :=
   IsOpenImmersion.lift_fac _ _ _
 
 private instance pivotToPuncture_open (k : Type u) [Field k] (t i l : Bool) :
-    IsOpenImmersion (pivotToPuncture k t i l) := by
-  letI : IsOpenImmersion (pivotToPuncture k t i l ≫ (puncturedCone k).ι) := by
-    rw [pivotToPuncture_fac]
+    IsOpenImmersion (qv              k t i l) := by
+  letI : IsOpenImmersion (qv              k t i l ≫ (qF            k).ι) := by
+    rw [zZ]
     infer_instance
-  exact IsOpenImmersion.of_comp _ (puncturedCone k).ι
+  exact IsOpenImmersion.of_comp _ (qF k).ι
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private def punctureCover (k : Type u) [Field k] (t : Bool) :
-    (puncturedCone k).toScheme.OpenCover where
+    (qF k).toScheme.OpenCover where
   I₀ := Bool × Bool
-  X p := Spec (CommRingCat.of (conePivot k t p.1 p.2))
-  f p := pivotToPuncture k t p.1 p.2
+  X p := Spec (CommRingCat.of (zI k t p.1 p.2))
+  f p := qv k t p.1 p.2
   mem₀ := by
     rw [Scheme.presieve₀_mem_precoverage_iff]
     constructor
     · intro z
-      obtain ⟨i, l, hs⟩ := punctured_exists_pivot k t ((puncturedCone k).ι z) z.2
+      obtain ⟨i, l, hs⟩ := punctured_exists_pivot k t ((qF k).ι z) z.2
       obtain ⟨w, hw⟩ := (Set.ext_iff.mp (conePivotRange k t i l) _).mpr hs
-      refine ⟨(i,l), w, (puncturedCone k).ι.isOpenEmbedding.injective ?_⟩
-      change (puncturedCone k).ι (pivotToPuncture k t i l w) = _
-      rwa [← Scheme.Hom.comp_apply, pivotToPuncture_fac]
+      refine ⟨(i,l), w, (qF k).ι.isOpenEmbedding.injective ?_⟩
+      change (qF k).ι (qv k t i l w) = _
+      rwa [← Scheme.Hom.comp_apply, zZ]
     · intro p
       exact pivotToPuncture_open k t p.1 p.2
 
 private abbrev resolutionOnPuncture (k : Type u) [Field k] (t : Bool) :=
-  pullback (resolutionMap k t) (puncturedCone k).ι
+  pullback (qG k t) (qF k).ι
 
-private abbrev resolutionPunctureMap (k : Type u) [Field k] (t : Bool) :
-    resolutionOnPuncture k t ⟶ (puncturedCone k).toScheme :=
-  pullback.snd (resolutionMap k t) (puncturedCone k).ι
+private abbrev zG (k : Type u) [Field k] (t : Bool) :
+    resolutionOnPuncture k t ⟶ (qF k).toScheme :=
+  pullback.snd (qG k t) (qF k).ι
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private def pivotToResolutionOnPuncture (k : Type u) [Field k] (t i l : Bool) :
-    Spec (CommRingCat.of (conePivot k t i l)) ⟶ resolutionOnPuncture k t :=
-  pullback.lift (pivotToResolution k t i l) (pivotToPuncture k t i l)
-    ((pivotToResolution_fac k t i l).trans (pivotToPuncture_fac k t i l).symm)
+    Spec (CommRingCat.of (zI k t i l)) ⟶ resolutionOnPuncture k t :=
+  pullback.lift (qg k t i l) (qv k t i l)
+    ((pivotToResolution_fac k t i l).trans (zZ k t i l).symm)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivot_isPullback (k : Type u) [Field k] (t i l : Bool) :
-    IsPullback (𝟙 _) (pivotToResolution k t i l) (conePivotLoc k t i l) (resolutionMap k t) := by
+    IsPullback (𝟙 _) (qg                k t i l) (zt           k t i l) (qG            k t) := by
   apply IsOpenImmersion.isPullback
   · rw [Category.id_comp, pivotToResolution_fac]
   · ext z
-    change resolutionMap k t z ∈ Set.range (conePivotLoc k t i l) ↔
-      z ∈ Set.range (pivotToResolution k t i l)
+    change qG k t z ∈ Set.range (zt k t i l) ↔
+      z ∈ Set.range (qg k t i l)
     rw [conePivotRange, pivotToResolution_range]
     rfl
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem pivot_puncture_isPullback (k : Type u) [Field k] (t i l : Bool) :
-    IsPullback (𝟙 _) (pivotToResolutionOnPuncture k t i l) (pivotToPuncture k t i l)
-      (resolutionPunctureMap k t) := by
-  let p := IsPullback.of_hasPullback (resolutionMap k t) (puncturedCone k).ι
-  apply IsPullback.of_bot (v₂₁ := pullback.fst (resolutionMap k t) (puncturedCone k).ι)
-    (v₂₂ := (puncturedCone k).ι) (h₃₁ := resolutionMap k t) _ _ p.flip
+    IsPullback (𝟙 _) (pivotToResolutionOnPuncture k t i l) (qv k t i l)
+      (zG                    k t) := by
+  let p := IsPullback.of_hasPullback (qG k t) (qF k).ι
+  apply IsPullback.of_bot (v₂₁ := pullback.fst (qG k t) (qF k).ι)
+    (v₂₂ := (qF k).ι) (h₃₁ := qG k t) _ _ p.flip
   · unfold pivotToResolutionOnPuncture
-    rw [pullback.lift_fst, pivotToPuncture_fac]
+    rw [pullback.lift_fst, zZ]
     exact pivot_isPullback k t i l
   · rw [Category.id_comp, pivotToResolutionOnPuncture, pullback.lift_snd]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem resolutionPunctureMap_isIso (k : Type u) [Field k] (t : Bool) :
-    IsIso (resolutionPunctureMap k t) := by
-  change MorphismProperty.isomorphisms Scheme (resolutionPunctureMap k t)
+private theorem zT (k : Type u) [Field k] (t : Bool) :
+    IsIso (zG                    k t) := by
+  change MorphismProperty.isomorphisms Scheme (zG k t)
   apply (IsZariskiLocalAtTarget.iff_of_openCover (punctureCover k t)).mpr
   intro p
   let h := (pivot_puncture_isPullback k t p.1 p.2).flip
-  change IsIso (pullback.snd (resolutionPunctureMap k t) (pivotToPuncture k t p.1 p.2))
+  change IsIso (pullback.snd (zG k t) (qv k t p.1 p.2))
   have he : h.isoPullback.hom ≫ pullback.snd _ _ = 𝟙 _ := h.isoPullback_hom_snd
   letI : IsIso (h.isoPullback.hom ≫ pullback.snd _ _) := by
     rw [he]
@@ -1348,72 +1348,72 @@ private theorem resolutionPunctureMap_isIso (k : Type u) [Field k] (t : Bool) :
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def punctureToResolution (k : Type u) [Field k] (t : Bool) :
-    (puncturedCone k).toScheme ⟶ resolutionSpace k :=
-  letI := resolutionPunctureMap_isIso k t
-  inv (resolutionPunctureMap k t) ≫ pullback.fst _ _
+private def qN (k : Type u) [Field k] (t : Bool) :
+    (qF k).toScheme ⟶ zf k :=
+  letI := zT k t
+  inv (zG k t) ≫ pullback.fst _ _
 
 private instance punctureToResolution_open (k : Type u) [Field k] (t : Bool) :
-    IsOpenImmersion (punctureToResolution k t) := by
-  letI := resolutionPunctureMap_isIso k t
-  change IsOpenImmersion (inv (resolutionPunctureMap k t) ≫
-    pullback.fst (resolutionMap k t) (puncturedCone k).ι)
+    IsOpenImmersion (qN                   k t) := by
+  letI := zT k t
+  change IsOpenImmersion (inv (zG k t) ≫
+    pullback.fst (qG k t) (qF k).ι)
   infer_instance
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem punctureToResolution_fac (k : Type u) [Field k] (t : Bool) :
-    punctureToResolution k t ≫ resolutionMap k t = (puncturedCone k).ι := by
-  letI := resolutionPunctureMap_isIso k t
-  unfold punctureToResolution
+    qN                   k t ≫ qG            k t = (qF            k).ι := by
+  letI := zT k t
+  unfold qN
   rw [Category.assoc, pullback.condition]
   exact IsIso.inv_hom_id_assoc _ _
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem punctureToResolution_range (k : Type u) [Field k] (t : Bool) :
-    Set.range (punctureToResolution k t) = (resolutionMap k t) ⁻¹' (puncturedCone k).1 := by
-  letI := resolutionPunctureMap_isIso k t
-  let a := resolutionPunctureMap k t
+    Set.range (qN                   k t) = (qG            k t) ⁻¹' (qF            k).1 := by
+  letI := zT k t
+  let a := zG k t
   have hr : Set.range (inv a) = Set.univ := by
     rw [Set.range_eq_univ]
     intro z
     exact ⟨a z, congrFun (congrArg (fun g : _ ⟶ _ => (g : _ → _)) (IsIso.hom_inv_id a)) z⟩
-  change Set.range ((pullback.fst (resolutionMap k t) (puncturedCone k).ι) ∘
+  change Set.range ((pullback.fst (qG k t) (qF k).ι) ∘
     (inv a : _ → _)) = _
   rw [Set.range_comp, hr, Set.image_univ, IsOpenImmersion.range_pullbackFst,
     Scheme.Opens.opensRange_ι]
   rfl
 
-private abbrev counterexampleSpace (k : Type u) [Field k] :=
-  pushout (punctureToResolution k false) (punctureToResolution k true)
+private abbrev qM (k : Type u) [Field k] :=
+  pushout (qN k false) (qN k true)
 
-private abbrev counterexampleCover (k : Type u) [Field k] : (counterexampleSpace k).OpenCover :=
-  constantGluingCover (punctureToResolution k false) (punctureToResolution k true)
+private abbrev qX (k : Type u) [Field k] : (qM k).OpenCover :=
+  zp (qN k false) (qN k true)
 
-private abbrev constantDoubledCover (k : Type u) [Field k] : (doubledCone k).OpenCover :=
-  constantGluingCover (puncturedCone k).ι (puncturedCone k).ι
+private abbrev qO (k : Type u) [Field k] : (qT k).OpenCover :=
+  zp (qF k).ι (qF k).ι
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def counterexampleMap (k : Type u) [Field k] : counterexampleSpace k ⟶ doubledCone k :=
-  pushout.desc (resolutionMap k false ≫ (constantDoubledCover k).f false)
-    (resolutionMap k true ≫ (constantDoubledCover k).f true) (by
+private def qH (k : Type u) [Field k] : qM k ⟶ qT k :=
+  pushout.desc (qG k false ≫ (qO k).f false)
+    (qG            k true ≫ (qO                   k).f true) (by
       rw [← Category.assoc, ← Category.assoc, punctureToResolution_fac, punctureToResolution_fac]
-      exact pushout.condition (f := (puncturedCone k).ι) (g := (puncturedCone k).ι))
+      exact pushout.condition (f := (qF k).ι) (g := (qF k).ι))
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexampleCover_map (k : Type u) [Field k] (t : Bool) :
-    (counterexampleCover k).f t ≫ counterexampleMap k =
-      resolutionMap k t ≫ (constantDoubledCover k).f t := by
+    (qX k).f t ≫ qH k =
+      qG            k t ≫ (qO                   k).f t := by
   cases t
-  · change pushout.inl (punctureToResolution k false) (punctureToResolution k true) ≫
-      counterexampleMap k = _
-    rw [counterexampleMap, pushout.inl_desc]
-  · change pushout.inr (punctureToResolution k false) (punctureToResolution k true) ≫
-      counterexampleMap k = _
-    rw [counterexampleMap, pushout.inr_desc]
+  · change pushout.inl (qN k false) (qN k true) ≫
+      qH k = _
+    rw [qH, pushout.inl_desc]
+  · change pushout.inr (qN k false) (qN k true) ≫
+      qH k = _
+    rw [qH, pushout.inr_desc]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
@@ -1446,7 +1446,7 @@ set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem gluing_cross_range {W X : Scheme.{u}} (a b : W ⟶ X)
     [IsOpenImmersion a] [IsOpenImmersion b] (i j : Bool) (h : i ≠ j) (x : X) :
-    (constantGluingCover a b).f j x ∈ Set.range ((constantGluingCover a b).f i) ↔
+    (zp a b).f j x ∈ Set.range ((zp a b).f i) ↔
       x ∈ Set.range (if j then b else a) := by
   cases i <;> cases j
   · exact (h rfl).elim
@@ -1469,20 +1469,20 @@ private theorem gluing_cross_range {W X : Scheme.{u}} (a b : W ⟶ X)
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_pullback (k : Type u) [Field k] (t : Bool) :
-    IsPullback ((counterexampleCover k).f t) (resolutionMap k t)
-      (counterexampleMap k) ((constantDoubledCover k).f t) := by
-  letI : IsOpenImmersion ((constantDoubledCover k).f t) :=
-    constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι t
-  letI : IsOpenImmersion ((counterexampleCover k).f t) :=
-    constantGluingCover_open (punctureToResolution k false) (punctureToResolution k true) t
+    IsPullback ((qX k).f t) (qG k t)
+      (qH                k) ((qO                   k).f t) := by
+  letI : IsOpenImmersion ((qO k).f t) :=
+    qk (qF k).ι (qF k).ι t
+  letI : IsOpenImmersion ((qX k).f t) :=
+    qk (qN k false) (qN k true) t
   apply IsPullback.flip
   apply IsOpenImmersion.isPullback
   · exact counterexampleCover_map k t
   · ext z
-    obtain ⟨i, x, rfl⟩ := (counterexampleCover k).exists_eq z
-    change counterexampleMap k ((counterexampleCover k).f i x) ∈
-      Set.range ((constantDoubledCover k).f t) ↔
-      (counterexampleCover k).f i x ∈ Set.range ((counterexampleCover k).f t)
+    obtain ⟨i, x, rfl⟩ := (qX k).exists_eq z
+    change qH k ((qX k).f i x) ∈
+      Set.range ((qO k).f t) ↔
+      (qX k).f i x ∈ Set.range ((qX k).f t)
     rw [← Scheme.Hom.comp_apply, counterexampleCover_map k i, Scheme.Hom.comp_apply]
     by_cases h : t = i
     · subst i
@@ -1493,12 +1493,12 @@ private theorem counterexample_pullback (k : Type u) [Field k] (t : Bool) :
       all_goals rfl
 
 private theorem resolutionOverlap_nonempty (k : Type u) [Field k] :
-    Nonempty (Spec (CommRingCat.of (overlapRing k))) := by
-  let p : PrimeSpectrum (resolutionChart k) := ⟨⊥, Ideal.bot_prime⟩
-  have hp : p ∈ Set.range (chartInl k) := by
-    change p ∈ Set.range (PrimeSpectrum.comap (overlapIncl k))
-    rw [PrimeSpectrum.localization_away_comap_range (overlapRing k) (chartSlope k)]
-    change chartSlope k ∉ (⊥ : Ideal (resolutionChart k))
+    Nonempty (Spec (CommRingCat.of (qP          k))) := by
+  let p : PrimeSpectrum (qA k) := ⟨⊥, Ideal.bot_prime⟩
+  have hp : p ∈ Set.range (zK       k) := by
+    change p ∈ Set.range (PrimeSpectrum.comap (qK k))
+    rw [PrimeSpectrum.localization_away_comap_range (qP k) (qE k)]
+    change qE k ∉ (⊥ : Ideal (qA k))
     rw [Ideal.mem_bot]
     exact MvPolynomial.X_ne_zero _
   obtain ⟨z, _⟩ := hp
@@ -1507,57 +1507,57 @@ private theorem resolutionOverlap_nonempty (k : Type u) [Field k] :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem resolution_irreducible (k : Type u) [Field k] :
-    IrreducibleSpace (↥(resolutionSpace k) : Type u) := by
+    IrreducibleSpace (↥(zf              k) : Type u) := by
   letI := resolutionOverlap_nonempty k
-  exact irreducible_gluing (chartInl k) (chartInr k)
+  exact irreducible_gluing (zK k) (chartInr k)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_irreducible (k : Type u) [Field k] :
-    IrreducibleSpace (↥(counterexampleSpace k) : Type u) := by
+    IrreducibleSpace (↥(qM                  k) : Type u) := by
   letI := resolution_irreducible k
   letI := puncturedCone_nonempty k
-  exact irreducible_gluing (punctureToResolution k false) (punctureToResolution k true)
+  exact irreducible_gluing (qN k false) (qN k true)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem noetherian_of_resolutionCharts {X : Scheme.{u}} (k : Type u) [Field k]
     (𝒰 : X.OpenCover) [Finite 𝒰.I₀]
-    (h : ∀ i, 𝒰.X i = Spec (CommRingCat.of (resolutionChart k))) : IsNoetherian X := by
+    (h : ∀ i, 𝒰.X i = Spec (CommRingCat.of (qA              k))) : IsNoetherian X := by
   letI (i : 𝒰.I₀) : IsAffine (𝒰.X i) := by rw [h]; infer_instance
   apply (isNoetherian_iff_of_finite_affine_openCover (𝒰 := 𝒰)).mpr
   intro i
   rw [h]
   exact isNoetherianRing_of_ringEquiv _
-    (Scheme.ΓSpecIso (CommRingCat.of (resolutionChart k))).commRingCatIsoToRingEquiv.symm
+    (Scheme.ΓSpecIso (CommRingCat.of (qA k))).commRingCatIsoToRingEquiv.symm
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem resolution_noetherian (k : Type u) [Field k] : IsNoetherian (resolutionSpace k) :=
-  noetherian_of_resolutionCharts k (resolutionCover k) (fun _ => rfl)
+private theorem resolution_noetherian (k : Type u) [Field k] : IsNoetherian (zf k) :=
+  noetherian_of_resolutionCharts k (qB k) (fun _ => rfl)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_noetherian (k : Type u) [Field k] :
-    IsNoetherian (counterexampleSpace k) := by
-  let 𝒰 := (counterexampleCover k).bind fun _ => resolutionCover k
+    IsNoetherian (qM                  k) := by
+  let 𝒰 := (qX k).bind fun _ => qB k
   letI : Finite 𝒰.I₀ := inferInstanceAs (Finite (Σ _ : Bool, Bool))
   exact noetherian_of_resolutionCharts k 𝒰 (fun _ => rfl)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem resolution_locallyOfFiniteType (k : Type u) [Field k] (t : Bool) :
-    LocallyOfFiniteType (resolutionMap k t) := by
-  letI (i : (resolutionCover k).I₀) : IsAffine ((resolutionCover k).X i) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of (resolutionChart k))))
-  apply HasRingHomProperty.of_source_openCover (P := @LocallyOfFiniteType) (resolutionCover k)
+    LocallyOfFiniteType (qG            k t) := by
+  letI (i : (qB k).I₀) : IsAffine ((qB k).X i) :=
+    inferInstanceAs (IsAffine (Spec (CommRingCat.of (qA k))))
+  apply HasRingHomProperty.of_source_openCover (P := @LocallyOfFiniteType) (qB k)
   intro i
   apply HasRingHomProperty.appTop (P := @LocallyOfFiniteType)
-  rw [resolutionCover_map, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
-  apply RingHom.FiniteType.of_comp_finiteType (f := coneConstants k)
-  have h : (chartMap k t i).comp (coneConstants k) = MvPolynomial.C :=
-    RingHom.ext (chartMap_constants k t i)
-  change ((chartMap k t i).comp (coneConstants k)).FiniteType
+  rw [zP, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  apply RingHom.FiniteType.of_comp_finiteType (f := ql k)
+  have h : (qR k t i).comp (ql k) = MvPolynomial.C :=
+    RingHom.ext (qw k t i)
+  change ((qR k t i).comp (ql k)).FiniteType
   rw [h]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
@@ -1565,30 +1565,30 @@ set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chart_extension (k : Type u) [Field k] (t i : Bool)
     {R K : Type u} [CommRing R] [Field K] (a : R →+* K) (ha : Function.Injective a)
-    (β : coneRing k →+* R) (φ : resolutionChart k →+* K)
-    (hφ : φ.comp (chartMap k t i) = a.comp β) (s : R) (hs : a s = φ (chartSlope k)) :
-    ∃ ψ : resolutionChart k →+* R, a.comp ψ = φ ∧ ψ.comp (chartMap k t i) = β := by
-  let ψ : resolutionChart k →+* R := MvPolynomial.eval₂Hom (β.comp (coneConstants k))
+    (β : qo k →+* R) (φ : qA k →+* K)
+    (hφ : φ.comp (qR k t i) = a.comp β) (s : R) (hs : a s = φ (qE k)) :
+    ∃ ψ : qA              k →+* R, a.comp ψ = φ ∧ ψ.comp (qR       k t i) = β := by
+  let ψ : qA k →+* R := MvPolynomial.eval₂Hom (β.comp (ql k))
     (fun l => match l with
       | none => s
-      | some j => β (orientedEntry k t i j))
+      | some j => β (qC k t i j))
   have hψ : a.comp ψ = φ := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      have h := DFunLike.congr_fun hφ (coneConstants k c)
-      simp only [RingHom.comp_apply, chartMap_constants] at h
+      have h := DFunLike.congr_fun hφ (ql k c)
+      simp only [RingHom.comp_apply, qw] at h
       simpa only [ψ, RingHom.comp_apply, MvPolynomial.eval₂Hom_C] using h.symm
     · intro l
       cases l with
       | none => simpa only [ψ, RingHom.comp_apply, MvPolynomial.eval₂Hom_X'] using hs
       | some j =>
-        have h := DFunLike.congr_fun hφ (orientedEntry k t i j)
-        have hentry : chartMap k t i (orientedEntry k t i j) = MvPolynomial.X (some j) := by
-          rw [chartMap_orientedEntry, if_pos rfl, one_mul]
+        have h := DFunLike.congr_fun hφ (qC k t i j)
+        have hentry : qR       k t i (qC            k t i j) = MvPolynomial.X (some j) := by
+          rw [qs, if_pos rfl, one_mul]
         simp only [RingHom.comp_apply, hentry] at h
         simpa only [ψ, RingHom.comp_apply, MvPolynomial.eval₂Hom_X'] using h.symm
   refine ⟨ψ, hψ, RingHom.ext fun r => ha ?_⟩
-  exact ((DFunLike.congr_fun hψ (chartMap k t i r)).trans (DFunLike.congr_fun hφ r))
+  exact ((DFunLike.congr_fun hψ (qR k t i r)).trans (DFunLike.congr_fun hφ r))
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
@@ -1615,69 +1615,69 @@ private theorem specMap_ring_injective {R S : Type u} [CommRing R] [CommRing S]
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chartSwap_spec (k : Type u) [Field k] :
-    Spec.map (CommRingCat.ofHom (overlapSwapChart k)) = chartInr k := by
-  change Spec.map (CommRingCat.ofHom (overlapSwapChart k)) =
-    Spec.map (CommRingCat.ofHom (overlapSwap k)) ≫ chartInl k
+    Spec.map (CommRingCat.ofHom (qJ               k)) = chartInr k := by
+  change Spec.map (CommRingCat.ofHom (qJ k)) =
+    Spec.map (CommRingCat.ofHom (qb k)) ≫ zK k
   rw [← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
-  change overlapSwapChart k = (overlapSwap k).comp (overlapIncl k)
-  rw [overlapSwap, IsLocalization.Away.lift_comp]
+  change qJ k = (qb k).comp (qK k)
+  rw [qb, IsLocalization.Away.lift_comp]
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chart_swap_gluing (k : Type u) [Field k] (i : Bool) :
-    chartInl k ≫ (resolutionCover k).f i =
-      Spec.map (CommRingCat.ofHom (overlapSwapChart k)) ≫ (resolutionCover k).f (!i) := by
+    zK k ≫ (qB k).f i =
+      Spec.map (CommRingCat.ofHom (qJ               k)) ≫ (qB              k).f (!i) := by
   rw [chartSwap_spec]
   cases i
-  · exact resolutionOverlap_comm k false true
+  · exact zk k false true
   · let e := Scheme.Spec.mapIso (overlapEquiv k).toCommRingCatIso.op
     have hs : e.hom ≫ e.hom = 𝟙 _ := by
-      change Spec.map (CommRingCat.ofHom (overlapSwap k)) ≫
-        Spec.map (CommRingCat.ofHom (overlapSwap k)) = 𝟙 _
+      change Spec.map (CommRingCat.ofHom (qb k)) ≫
+        Spec.map (CommRingCat.ofHom (qb k)) = 𝟙 _
       rw [← Spec.map_comp, ← Spec.map_id]
       congr 1
       exact CommRingCat.hom_ext (RingHom.ext (overlapSwap_involutive k))
-    change chartInl k ≫ (resolutionCover k).f true =
-      (e.hom ≫ chartInl k) ≫ (resolutionCover k).f false
-    have hc := congrArg (fun g => e.hom ≫ g) (resolutionOverlap_comm k true false)
-    change e.hom ≫ (e.hom ≫ chartInl k) ≫ (resolutionCover k).f true =
-      e.hom ≫ chartInl k ≫ (resolutionCover k).f false at hc
+    change zK k ≫ (qB k).f true =
+      (e.hom ≫ zK k) ≫ (qB k).f false
+    have hc := congrArg (fun g => e.hom ≫ g) (zk k true false)
+    change e.hom ≫ (e.hom ≫ zK k) ≫ (qB k).f true =
+      e.hom ≫ zK k ≫ (qB k).f false at hc
     simpa only [Category.assoc, ← Category.assoc e.hom e.hom, hs, Category.id_comp] using hc
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chart_unit_switch (k : Type u) [Field k] (i : Bool)
-    {R : Type u} [CommRing R] (φ : resolutionChart k →+* R) (h : IsUnit (φ (chartSlope k))) :
-    ∃ φ' : resolutionChart k →+* R,
-      φ (chartSlope k) * φ' (chartSlope k) = 1 ∧
-      Spec.map (CommRingCat.ofHom φ') ≫ (resolutionCover k).f (!i) =
-        Spec.map (CommRingCat.ofHom φ) ≫ (resolutionCover k).f i := by
-  let F : overlapRing k →+* R := IsLocalization.Away.lift (chartSlope k) h
-  have hf : F.comp (overlapIncl k) = φ := IsLocalization.Away.lift_comp _ _
-  refine ⟨F.comp (overlapSwapChart k), ?_, ?_⟩
-  · change φ (chartSlope k) * F (overlapSwapChart k (chartSlope k)) = _
-    rw [overlapSwapChart, MvPolynomial.eval₂Hom_X']
-    have he : φ (chartSlope k) * F (inverseSlope k) = 1 := by
-      have he := congrArg F (slope_mul_inverse k)
+    {R : Type u} [CommRing R] (φ : qA k →+* R) (h : IsUnit (φ (qE k))) :
+    ∃ φ' : qA k →+* R,
+      φ (qE k) * φ' (qE k) = 1 ∧
+      Spec.map (CommRingCat.ofHom φ') ≫ (qB k).f (!i) =
+        Spec.map (CommRingCat.ofHom φ) ≫ (qB              k).f i := by
+  let F : qP k →+* R := IsLocalization.Away.lift (qE k) h
+  have hf : F.comp (qK k) = φ := IsLocalization.Away.lift_comp _ _
+  refine ⟨F.comp (qJ k), ?_, ?_⟩
+  · change φ (qE k) * F (qJ k (qE k)) = _
+    rw [qJ, MvPolynomial.eval₂Hom_X']
+    have he : φ (qE         k) * F (zU           k) = 1 := by
+      have he := congrArg F (zS k)
       simpa only [map_mul, map_one, ← RingHom.comp_apply, hf] using he
     exact he
-  · change Spec.map (CommRingCat.ofHom (F.comp (overlapSwapChart k))) ≫ _ = _
+  · change Spec.map (CommRingCat.ofHom (F.comp (qJ k))) ≫ _ = _
     have hc := congrArg (fun g => Spec.map (CommRingCat.ofHom F) ≫ g) (chart_swap_gluing k i)
     rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp] at hc
-    change Spec.map (CommRingCat.ofHom (F.comp (overlapIncl k))) ≫ _ = _ at hc
+    change Spec.map (CommRingCat.ofHom (F.comp (qK k))) ≫ _ = _ at hc
     rw [hf] at hc
     exact hc.symm
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chart_extension_switch (k : Type u) [Field k] (i : Bool)
-    {K : Type u} [Field K] (φ : resolutionChart k →+* K) (h : φ (chartSlope k) ≠ 0) :
-    ∃ φ' : resolutionChart k →+* K,
-      φ' (chartSlope k) = (φ (chartSlope k))⁻¹ ∧
-      Spec.map (CommRingCat.ofHom φ') ≫ (resolutionCover k).f (!i) =
-        Spec.map (CommRingCat.ofHom φ) ≫ (resolutionCover k).f i := by
+    {K : Type u} [Field K] (φ : qA k →+* K) (h : φ (qE k) ≠ 0) :
+    ∃ φ' : qA k →+* K,
+      φ' (qE k) = (φ (qE k))⁻¹ ∧
+      Spec.map (CommRingCat.ofHom φ') ≫ (qB k).f (!i) =
+        Spec.map (CommRingCat.ofHom φ) ≫ (qB              k).f i := by
   obtain ⟨φ', hφ', hg⟩ := chart_unit_switch k i φ (isUnit_iff_ne_zero.mpr h)
   refine ⟨φ', ?_, hg⟩
   apply mul_left_cancel₀ h
@@ -1686,34 +1686,34 @@ private theorem chart_extension_switch (k : Type u) [Field k] (i : Bool)
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem resolution_valuative_exists (k : Type u) [Field k] (t : Bool) :
-    ValuativeCriterion.Existence (resolutionMap k t) := by
+    ValuativeCriterion.Existence (qG            k t) := by
   intro S
-  obtain ⟨i, f, hf⟩ := spec_field_factors (resolutionCover k) S.i₁
+  obtain ⟨i, f, hf⟩ := spec_field_factors (qB k) S.i₁
   let β := (Scheme.Spec.preimage S.i₂).unop.hom
   let φ := (Scheme.Spec.preimage f).unop.hom
   have hβ : Spec.map (CommRingCat.ofHom β) = S.i₂ := Scheme.Spec.map_preimage _
-  have hφ : Spec.map (CommRingCat.ofHom φ) ≫ (resolutionCover k).f i = S.i₁ := by
+  have hφ : Spec.map (CommRingCat.ofHom φ) ≫ (qB              k).f i = S.i₁ := by
     change Scheme.Spec.map (Scheme.Spec.preimage f) ≫ _ = _
     rw [Scheme.Spec.map_preimage, hf]
-  have liftOfInteger (j : Bool) (θ : resolutionChart k →+* S.K)
-      (hθ : Spec.map (CommRingCat.ofHom θ) ≫ (resolutionCover k).f j = S.i₁)
-      (hInt : IsLocalization.IsInteger S.R (θ (chartSlope k))) : S.commSq.HasLift := by
+  have liftOfInteger (j : Bool) (θ : qA k →+* S.K)
+      (hθ : Spec.map (CommRingCat.ofHom θ) ≫ (qB k).f j = S.i₁)
+      (hInt : IsLocalization.IsInteger S.R (θ (qE         k))) : S.commSq.HasLift := by
     obtain ⟨s, hs⟩ := hInt
     have he := S.commSq.w
-    rw [← hθ, Category.assoc, resolutionCover_map, ← hβ, ← Spec.map_comp, ← Spec.map_comp] at he
-    have hm : θ.comp (chartMap k t j) = (algebraMap S.R S.K).comp β :=
+    rw [← hθ, Category.assoc, zP, ← hβ, ← Spec.map_comp, ← Spec.map_comp] at he
+    have hm : θ.comp (qR k t j) = (algebraMap S.R S.K).comp β :=
       specMap_ring_injective he
     obtain ⟨ψ, hψ, hc⟩ := chart_extension k t j _ (IsFractionRing.injective S.R S.K) β θ hm s hs
-    refine ⟨⟨Spec.map (CommRingCat.ofHom ψ) ≫ (resolutionCover k).f j, ?_, ?_⟩⟩
+    refine ⟨⟨Spec.map (CommRingCat.ofHom ψ) ≫ (qB k).f j, ?_, ?_⟩⟩
     · rw [← Category.assoc, ← Spec.map_comp]
       change Spec.map (CommRingCat.ofHom ((algebraMap S.R S.K).comp ψ)) ≫ _ = _
       rw [hψ, hθ]
-    · rw [Category.assoc, resolutionCover_map, ← Spec.map_comp]
-      change Spec.map (CommRingCat.ofHom (ψ.comp (chartMap k t j))) = _
+    · rw [Category.assoc, zP, ← Spec.map_comp]
+      change Spec.map (CommRingCat.ofHom (ψ.comp (qR k t j))) = _
       rw [hc, hβ]
-  by_cases h : φ (chartSlope k) = 0
+  by_cases h : φ (qE k) = 0
   · exact liftOfInteger i φ hφ ⟨0, (map_zero _).trans h.symm⟩
-  obtain hi | hi := ValuationRing.isInteger_or_isInteger S.R (φ (chartSlope k))
+  obtain hi | hi := ValuationRing.isInteger_or_isInteger S.R (φ (qE k))
   · exact liftOfInteger i φ hφ hi
   · obtain ⟨φ', hs, hφ'⟩ := chart_extension_switch k i φ h
     exact liftOfInteger (!i) φ' (hφ'.trans hφ) (hs.symm ▸ hi)
@@ -1734,52 +1734,52 @@ private theorem spec_local_factors {R : Type u} [CommRing R] [IsLocalRing R]
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem chart_generic_slope_ne_zero (k : Type u) [Field k] (i j : Bool)
-    (hij : i ≠ j) {K : Type u} [Field K] (a b : resolutionChart k →+* K)
-    (h : Spec.map (CommRingCat.ofHom a) ≫ (resolutionCover k).f i =
-      Spec.map (CommRingCat.ofHom b) ≫ (resolutionCover k).f j) : a (chartSlope k) ≠ 0 := by
+    (hij : i ≠ j) {K : Type u} [Field K] (a b : qA k →+* K)
+    (h : Spec.map (CommRingCat.ofHom a) ≫ (qB k).f i =
+      Spec.map (CommRingCat.ofHom b) ≫ (qB              k).f j) : a (qE         k) ≠ 0 := by
   let x : Spec (CommRingCat.of K) := IsLocalRing.closedPoint K
-  have hp : (resolutionCover k).f i (Spec.map (CommRingCat.ofHom a) x) ∈
-      Set.range ((resolutionCover k).f j) := by
+  have hp : (qB k).f i (Spec.map (CommRingCat.ofHom a) x) ∈
+      Set.range ((qB              k).f j) := by
     refine ⟨Spec.map (CommRingCat.ofHom b) x, ?_⟩
-    exact (congrFun (congrArg (fun g : Spec (CommRingCat.of K) ⟶ resolutionSpace k =>
+    exact (congrFun (congrArg (fun g : Spec (CommRingCat.of K) ⟶ zf k =>
       (g : _ → _)) h) x).symm
-  have hn := (gluing_cross_range (chartInl k) (chartInr k) j i (Ne.symm hij) _).mp hp
-  have hRange : Set.range (if i then chartInr k else chartInl k) =
-      (PrimeSpectrum.basicOpen (chartSlope k)).1 := by
+  have hn := (gluing_cross_range (zK k) (chartInr k) j i (Ne.symm hij) _).mp hp
+  have hRange : Set.range (if i then chartInr k else zK k) =
+      (PrimeSpectrum.basicOpen (qE         k)).1 := by
     cases i
     · rw [if_neg Bool.false_ne_true]
-      exact resolutionOverlap_range k false
+      exact zh k false
     · rw [if_pos rfl]
-      exact resolutionOverlap_range k true
+      exact zh k true
   rw [hRange] at hn
-  change a (chartSlope k) ∉ x.asIdeal at hn
+  change a (qE k) ∉ x.asIdeal at hn
   exact fun he => hn (he ▸ x.asIdeal.zero_mem)
 
 private theorem resolution_local_hom_ext (k : Type u) [Field k]
     {R K : Type u} [CommRing R] [IsLocalRing R] [Field K]
     (a : R →+* K) (ha : Function.Injective a)
-    (f g : Spec (CommRingCat.of R) ⟶ resolutionSpace k)
+    (f g : Spec (CommRingCat.of R) ⟶ zf k)
     (h : Spec.map (CommRingCat.ofHom a) ≫ f = Spec.map (CommRingCat.ofHom a) ≫ g) : f = g := by
-  letI (i : Bool) : IsOpenImmersion ((resolutionCover k).f i) :=
-    constantGluingCover_open (chartInl k) (chartInr k) i
-  obtain ⟨i, f', hf⟩ := spec_local_factors (resolutionCover k) f
-  obtain ⟨j, g', hg⟩ := spec_local_factors (resolutionCover k) g
+  letI (i : Bool) : IsOpenImmersion ((qB k).f i) :=
+    qk (zK k) (chartInr k) i
+  obtain ⟨i, f', hf⟩ := spec_local_factors (qB k) f
+  obtain ⟨j, g', hg⟩ := spec_local_factors (qB k) g
   let ψ := (Scheme.Spec.preimage f').unop.hom
   let θ := (Scheme.Spec.preimage g').unop.hom
-  have hf' : Spec.map (CommRingCat.ofHom ψ) ≫ (resolutionCover k).f i = f := by
+  have hf' : Spec.map (CommRingCat.ofHom ψ) ≫ (qB              k).f i = f := by
     change Scheme.Spec.map (Scheme.Spec.preimage f') ≫ _ = _
     rw [Scheme.Spec.map_preimage, hf]
-  have hg' : Spec.map (CommRingCat.ofHom θ) ≫ (resolutionCover k).f j = g := by
+  have hg' : Spec.map (CommRingCat.ofHom θ) ≫ (qB              k).f j = g := by
     change Scheme.Spec.map (Scheme.Spec.preimage g') ≫ _ = _
     rw [Scheme.Spec.map_preimage, hg]
-  have hK : Spec.map (CommRingCat.ofHom (a.comp ψ)) ≫ (resolutionCover k).f i =
-      Spec.map (CommRingCat.ofHom (a.comp θ)) ≫ (resolutionCover k).f j := by
+  have hK : Spec.map (CommRingCat.ofHom (a.comp ψ)) ≫ (qB k).f i =
+      Spec.map (CommRingCat.ofHom (a.comp θ)) ≫ (qB              k).f j := by
     rw [← hf', ← hg', ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp] at h
     exact h
-  have sameChart (l : Bool) (p q : resolutionChart k →+* R)
-      (he : Spec.map (CommRingCat.ofHom (a.comp p)) ≫ (resolutionCover k).f l =
-        Spec.map (CommRingCat.ofHom (a.comp q)) ≫ (resolutionCover k).f l) : p = q := by
-    have hpq := specMap_ring_injective ((cancel_mono ((resolutionCover k).f l)).1 he)
+  have sameChart (l : Bool) (p q : qA k →+* R)
+      (he : Spec.map (CommRingCat.ofHom (a.comp p)) ≫ (qB k).f l =
+        Spec.map (CommRingCat.ofHom (a.comp q)) ≫ (qB              k).f l) : p = q := by
+    have hpq := specMap_ring_injective ((cancel_mono ((qB k).f l)).1 he)
     exact RingHom.ext fun z => ha (DFunLike.congr_fun hpq z)
   by_cases hij : i = j
   · subst j
@@ -1789,14 +1789,14 @@ private theorem resolution_local_hom_ext (k : Type u) [Field k]
   have he : (!i) = j := by cases i <;> cases j <;> simp_all
   obtain ⟨φ, hφ, hs⟩ := chart_unit_switch k i (a.comp ψ) (isUnit_iff_ne_zero.mpr hne)
   rw [he] at hs
-  have hφθ := specMap_ring_injective ((cancel_mono ((resolutionCover k).f j)).1 (hs.trans hK))
+  have hφθ := specMap_ring_injective ((cancel_mono ((qB k).f j)).1 (hs.trans hK))
   rw [hφθ] at hφ
-  have hunit : IsUnit (ψ (chartSlope k)) := by
-    have hm : ψ (chartSlope k) * θ (chartSlope k) = 1 := by
+  have hunit : IsUnit (ψ (qE         k)) := by
+    have hm : ψ (qE         k) * θ (qE         k) = 1 := by
       apply ha
       rw [map_mul, map_one]
       exact hφ
-    exact ⟨⟨ψ (chartSlope k), θ (chartSlope k), hm, by rwa [mul_comm]⟩, rfl⟩
+    exact ⟨⟨ψ (qE         k), θ (qE         k), hm, by rwa [mul_comm]⟩, rfl⟩
   obtain ⟨ψ', _, hψ'⟩ := chart_unit_switch k i ψ hunit
   rw [he] at hψ'
   have hψ'K := congrArg (fun b => Spec.map (CommRingCat.ofHom a) ≫ b) hψ'
@@ -1808,7 +1808,7 @@ private theorem resolution_local_hom_ext (k : Type u) [Field k]
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem resolution_valuative_unique (k : Type u) [Field k] (t : Bool) :
-    ValuativeCriterion.Uniqueness (resolutionMap k t) := by
+    ValuativeCriterion.Uniqueness (qG            k t) := by
   intro S
   constructor
   intro f g
@@ -1819,11 +1819,11 @@ private theorem resolution_valuative_unique (k : Type u) [Field k] (t : Bool) :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem resolution_proper (k : Type u) [Field k] (t : Bool) :
-    IsProper (resolutionMap k t) := by
+    IsProper (qG            k t) := by
   letI := resolution_noetherian k
   letI := resolution_locallyOfFiniteType k t
-  have h : ValuativeCriterion.Existence (resolutionMap k t) := resolution_valuative_exists k t
-  have h' : ValuativeCriterion.Uniqueness (resolutionMap k t) := resolution_valuative_unique k t
+  have h : ValuativeCriterion.Existence (qG k t) := resolution_valuative_exists k t
+  have h' : ValuativeCriterion.Uniqueness (qG k t) := resolution_valuative_unique k t
   letI := UniversallyClosed.of_valuativeCriterion _ h
   letI := IsSeparated.of_valuativeCriterion _ h'
   exact ⟨⟩
@@ -1831,11 +1831,11 @@ private theorem resolution_proper (k : Type u) [Field k] (t : Bool) :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_proper (k : Type u) [Field k] :
-    IsProper (counterexampleMap k) := by
-  rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @IsProper) (constantDoubledCover k)]
+    IsProper (qH                k) := by
+  rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @IsProper) (qO k)]
   intro t
   have h := counterexample_pullback k t
-  change IsProper (pullback.snd (counterexampleMap k) ((constantDoubledCover k).f t))
+  change IsProper (pullback.snd (qH k) ((qO k).f t))
   apply (MorphismProperty.cancel_left_of_respectsIso (P := @IsProper) h.isoPullback.hom _).1
   rw [h.isoPullback_hom_snd]
   exact resolution_proper k t
@@ -1843,16 +1843,16 @@ private theorem counterexample_proper (k : Type u) [Field k] :
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_puncture_isPullback (k : Type u) [Field k] (t : Bool) :
-    IsPullback (punctureToResolution k t ≫ (counterexampleCover k).f t) (𝟙 _)
-      (counterexampleMap k) ((puncturedCone k).ι ≫ (constantDoubledCover k).f t) := by
-  have h : IsPullback (punctureToResolution k t) (𝟙 _) (resolutionMap k t)
-      (puncturedCone k).ι := by
+    IsPullback (qN k t ≫ (qX k).f t) (𝟙 _)
+      (qH                k) ((qF            k).ι ≫ (qO                   k).f t) := by
+  have h : IsPullback (qN k t) (𝟙 _) (qG k t)
+      (qF            k).ι := by
     apply IsPullback.flip
     apply IsOpenImmersion.isPullback
     · rw [punctureToResolution_fac, Category.id_comp]
     · ext x
-      change resolutionMap k t x ∈ Set.range (puncturedCone k).ι ↔
-        x ∈ Set.range (punctureToResolution k t)
+      change qG k t x ∈ Set.range (qF k).ι ↔
+        x ∈ Set.range (qN k t)
       rw [punctureToResolution_range, Scheme.Opens.range_ι]
       rfl
   exact h.paste_horiz (counterexample_pullback k t)
@@ -1889,101 +1889,101 @@ private theorem spec_surjective_residue_isIso {R k : Type u} [CommRing R] [Field
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem overlap_unit_monomial (k : Type u) [Field k] (u : (overlapRing k)ˣ) :
+private theorem overlap_unit_monomial (k : Type u) [Field k] (u : (qP k)ˣ) :
     ∃ (c : k) (m n : ℕ), IsUnit c ∧
-      ↑u * overlapIncl k (chartSlope k) ^ n =
-        overlapIncl k (MvPolynomial.C c) * overlapIncl k (chartSlope k) ^ m := by
-  let a := overlapIncl k
-  let s := chartSlope k
-  obtain ⟨⟨p, r⟩, hp⟩ := IsLocalization.surj (Submonoid.powers s) (u : overlapRing k)
+      ↑u * qK k (qE k) ^ n =
+        qK          k (MvPolynomial.C c) * qK          k (qE         k) ^ m := by
+  let a := qK k
+  let s := qE k
+  obtain ⟨⟨p, r⟩, hp⟩ := IsLocalization.surj (Submonoid.powers s) (u : qP k)
   obtain ⟨⟨q, r'⟩, hq⟩ := IsLocalization.surj (Submonoid.powers s)
-    ((u⁻¹ : (overlapRing k)ˣ) : overlapRing k)
+    ((u⁻¹ : (qP k)ˣ) : qP k)
   obtain ⟨n, hn⟩ := r.property
   obtain ⟨n', hn'⟩ := r'.property
-  change (u : overlapRing k) * a r.val = a p at hp
-  change ((u⁻¹ : (overlapRing k)ˣ) : overlapRing k) * a r'.val = a q at hq
+  change (u : qP k) * a r.val = a p at hp
+  change ((u⁻¹ : (qP k)ˣ) : qP k) * a r'.val = a q at hq
   rw [← hn, map_pow] at hp
   rw [← hn', map_pow] at hq
-  have hinj : Function.Injective a := IsLocalization.injective (overlapRing k)
+  have hinj : Function.Injective a := IsLocalization.injective (qP k)
     (powers_le_nonZeroDivisors_of_noZeroDivisors (MvPolynomial.X_ne_zero none))
   have hpq : p * q = s ^ (n + n') := by
     apply hinj
     rw [map_mul, ← hp, ← hq, map_pow, pow_add]
     calc
-      _ = (↑u * ↑(u⁻¹) : overlapRing k) * (a s ^ n * a s ^ n') := by ring
+      _ = (↑u * ↑(u⁻¹) : qP          k) * (a s ^ n * a s ^ n') := by ring
       _ = _ := by rw [Units.mul_inv, one_mul]
   obtain ⟨m, _, hm⟩ := (dvd_prime_pow (MvPolynomial.X_prime (R := k) (i := (none : Option Bool)))
     (n + n')).mp ⟨q, hpq.symm⟩
   obtain ⟨v, hv⟩ := hm.symm
   obtain ⟨c, hc, hc'⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp v.isUnit
   refine ⟨c, m, n, hc, ?_⟩
-  change (u : overlapRing k) * a s ^ n = a (MvPolynomial.C c) * a s ^ m
+  change (u : qP k) * a s ^ n = a (MvPolynomial.C c) * a s ^ m
   rw [hp, ← hv, hc', map_mul, map_pow, mul_comm]
 
-private abbrev vertexMap (k : Type u) [Field k] : Spec (CommRingCat.of k) ⟶ cone k :=
-  Spec.map (CommRingCat.ofHom (coneResidue k))
+private abbrev qy (k : Type u) [Field k] : Spec (CommRingCat.of k) ⟶ cone k :=
+  Spec.map (CommRingCat.ofHom (qt k))
 
 private abbrev vertexFiber (k : Type u) [Field k] (t : Bool) :=
-  pullback (resolutionMap k t) (vertexMap k)
+  pullback (qG k t) (qy k)
 
 private abbrev polyChart (k : Type u) [Field k] := Spec (CommRingCat.of (Polynomial k))
 
 private abbrev polyStructuralMap (k : Type u) [Field k] : polyChart k ⟶ Spec (CommRingCat.of k) :=
   Spec.map (CommRingCat.ofHom (Polynomial.C (R := k)))
 
-private abbrev chartZeroImmersion (k : Type u) [Field k] :
-    polyChart k ⟶ Spec (CommRingCat.of (resolutionChart k)) :=
-  Spec.map (CommRingCat.ofHom (chartZeroSection k))
+private abbrev zE (k : Type u) [Field k] :
+    polyChart k ⟶ Spec (CommRingCat.of (qA k)) :=
+  Spec.map (CommRingCat.ofHom (qD k))
 
-private def vertexFiberChart (k : Type u) [Field k] (t i : Bool) :
+private def qI (k : Type u) [Field k] (t i : Bool) :
     polyChart k ⟶ vertexFiber k t :=
-  pullback.lift (chartZeroImmersion k ≫ (resolutionCover k).f i) (polyStructuralMap k) (by
-    rw [Category.assoc, resolutionCover_map]
+  pullback.lift (zE                 k ≫ (qB              k).f i) (polyStructuralMap k) (by
+    rw [Category.assoc, zP]
     exact (chartZeroSection_isPullback k t i).w)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem vertexFiberChart_isPullback (k : Type u) [Field k] (t i : Bool) :
-    IsPullback (vertexFiberChart k t i) (chartZeroImmersion k)
-      (pullback.fst (resolutionMap k t) (vertexMap k)) ((resolutionCover k).f i) := by
-  apply IsPullback.of_right (h₁₂ := pullback.snd (resolutionMap k t) (vertexMap k))
-    (h₂₂ := resolutionMap k t) (v₁₃ := vertexMap k)
-  · have hc : vertexFiberChart k t i ≫ pullback.snd (resolutionMap k t) (vertexMap k) =
+private theorem zQ (k : Type u) [Field k] (t i : Bool) :
+    IsPullback (qI k t i) (zE k)
+      (pullback.fst (qG            k t) (qy        k)) ((qB              k).f i) := by
+  apply IsPullback.of_right (h₁₂ := pullback.snd (qG k t) (qy k))
+    (h₂₂ := qG k t) (v₁₃ := qy k)
+  · have hc : qI k t i ≫ pullback.snd (qG k t) (qy k) =
         polyStructuralMap k := pullback.lift_snd _ _ _
-    rw [hc, resolutionCover_map]
+    rw [hc, zP]
     exact (chartZeroSection_isPullback k t i).flip
   · exact pullback.lift_fst _ _ _
-  · exact (IsPullback.of_hasPullback (resolutionMap k t) (vertexMap k)).flip
+  · exact (IsPullback.of_hasPullback (qG k t) (qy k)).flip
 
 private def vertexFiberCover (k : Type u) [Field k] (t : Bool) : (vertexFiber k t).OpenCover where
   I₀ := Bool
   X _ := polyChart k
-  f := vertexFiberChart k t
+  f := qI k t
   mem₀ := by
     rw [Scheme.presieve₀_mem_precoverage_iff]
     constructor
     · intro z
-      obtain ⟨i, x, hx⟩ := (resolutionCover k).exists_eq
-        (pullback.fst (resolutionMap k t) (vertexMap k) z)
+      obtain ⟨i, x, hx⟩ := (qB k).exists_eq
+        (pullback.fst (qG k t) (qy k) z)
       obtain ⟨w, hw, _⟩ := Scheme.exists_preimage_of_isPullback
-        (vertexFiberChart_isPullback k t i) z x hx.symm
+        (zQ k t i) z x hx.symm
       exact ⟨i, w, hw⟩
     · intro i
-      letI : IsOpenImmersion ((resolutionCover k).f i) :=
-        constantGluingCover_open (chartInl k) (chartInr k) i
-      exact IsOpenImmersion.of_isPullback (vertexFiberChart_isPullback k t i).flip inferInstance
+      letI : IsOpenImmersion ((qB k).f i) :=
+        qk (zK k) (chartInr k) i
+      exact IsOpenImmersion.of_isPullback (zQ k t i).flip inferInstance
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem vertexFiber_smooth (k : Type u) [Field k] (t : Bool) :
-    Smooth (pullback.snd (resolutionMap k t) (vertexMap k)) := by
+    Smooth (pullback.snd (qG            k t) (qy        k)) := by
   let 𝒰 := vertexFiberCover k t
   letI (i : 𝒰.I₀) : IsAffine (𝒰.X i) := inferInstanceAs (IsAffine (polyChart k))
   apply HasRingHomProperty.of_source_openCover (P := @Smooth) 𝒰
   intro i
   apply HasRingHomProperty.appTop (P := @Smooth)
-  change Smooth (vertexFiberChart k t i ≫ pullback.snd (resolutionMap k t) (vertexMap k))
-  have hc : vertexFiberChart k t i ≫ pullback.snd (resolutionMap k t) (vertexMap k) =
+  change Smooth (qI k t i ≫ pullback.snd (qG k t) (qy k))
+  have hc : qI k t i ≫ pullback.snd (qG k t) (qy k) =
       polyStructuralMap k := pullback.lift_snd _ _ _
   rw [hc, HasRingHomProperty.Spec_iff (P := @Smooth)]
   change (algebraMap k (Polynomial k)).Smooth
@@ -2004,33 +2004,33 @@ private theorem smooth_of_source_iso {A B C : Scheme.{u}} (e : A ≅ B) (f : B �
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_regular_fiber_isIso (k : Type u) [Field k] (t : Bool)
-    (y : cone k) (hy : y ≠ coneVertex k) :
-    IsIso ((counterexampleMap k).fiberToSpecResidueField ((constantDoubledCover k).f t y)) := by
-  letI : IsOpenImmersion ((constantDoubledCover k).f t) :=
-    constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι t
-  let i := (puncturedCone k).ι ≫ (constantDoubledCover k).f t
+    (y : cone k) (hy : y ≠ zg k) :
+    IsIso ((qH                k).fiberToSpecResidueField ((qO                   k).f t y)) := by
+  letI : IsOpenImmersion ((qO k).f t) :=
+    qk (qF k).ι (qF k).ι t
+  let i := (qF k).ι ≫ (qO k).f t
   letI : IsOpenImmersion i := by dsimp [i]; infer_instance
-  let z := (constantDoubledCover k).f t y
-  let g := (doubledCone k).fromSpecResidueField z
-  let w : (puncturedCone k).toScheme := ⟨y, hy⟩
+  let z := (qO k).f t y
+  let g := (qT k).fromSpecResidueField z
+  let w : (qF k).toScheme := ⟨y, hy⟩
   letI : IsIso (i.residueFieldMap w) := open_residue_isIso (f := i) (by infer_instance) w
-  let e : Spec ((puncturedCone k).toScheme.residueField w) ⟶
-      Spec ((doubledCone k).residueField z) := Spec.map (i.residueFieldMap w)
+  let e : Spec ((qF k).toScheme.residueField w) ⟶
+      Spec ((qT k).residueField z) := Spec.map (i.residueFieldMap w)
   letI : IsIso e := by
     dsimp only [e]
     change IsIso (Scheme.Spec.map (i.residueFieldMap w).op)
     infer_instance
-  let l : Spec ((doubledCone k).residueField z) ⟶ (puncturedCone k).toScheme :=
-    inv e ≫ (puncturedCone k).toScheme.fromSpecResidueField w
+  let l : Spec ((qT k).residueField z) ⟶ (qF k).toScheme :=
+    inv e ≫ (qF k).toScheme.fromSpecResidueField w
   have h := (IsPullback.id_vert l).paste_horiz (counterexample_puncture_isPullback k t)
-  change IsPullback _ (𝟙 _) (counterexampleMap k) (l ≫ i) at h
+  change IsPullback _ (𝟙 _) (qH k) (l ≫ i) at h
   have hl : l ≫ i = g := by
-    change (inv e ≫ (puncturedCone k).toScheme.fromSpecResidueField w) ≫ i = g
+    change (inv e ≫ (qF k).toScheme.fromSpecResidueField w) ≫ i = g
     rw [Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
     exact IsIso.inv_hom_id_assoc e g
   rw [hl] at h
-  change IsIso (pullback.snd (counterexampleMap k) g)
-  letI : IsIso (h.isoPullback.hom ≫ pullback.snd (counterexampleMap k) g) := by
+  change IsIso (pullback.snd (qH k) g)
+  letI : IsIso (h.isoPullback.hom ≫ pullback.snd (qH                k) g) := by
     rw [h.isoPullback_hom_snd]
     infer_instance
   exact IsIso.of_isIso_comp_left h.isoPullback.hom _
@@ -2038,8 +2038,8 @@ private theorem counterexample_regular_fiber_isIso (k : Type u) [Field k] (t : B
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_regular_fiber_properties (k : Type u) [Field k] (t : Bool)
-    (y : cone k) (hy : y ≠ coneVertex k) :
-    let f := (counterexampleMap k).fiberToSpecResidueField ((constantDoubledCover k).f t y)
+    (y : cone k) (hy : y ≠ zg k) :
+    let f := (qH k).fiberToSpecResidueField ((qO k).f t y)
     Smooth f ∧ ProjectiveMorphism f := by
   intro f
   letI : IsIso f := counterexample_regular_fiber_isIso k t y hy
@@ -2048,36 +2048,36 @@ private theorem counterexample_regular_fiber_properties (k : Type u) [Field k] (
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_vertex_fiber_smooth (k : Type u) [Field k] (t : Bool) :
-    Smooth ((counterexampleMap k).fiberToSpecResidueField
-      ((constantDoubledCover k).f t (coneVertex k))) := by
-  let b : cone k ⟶ doubledCone k := (constantDoubledCover k).f t
-  letI : IsOpenImmersion b := constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι t
-  let x : cone k := (vertexMap k) (IsLocalRing.closedPoint k)
+    Smooth ((qH k).fiberToSpecResidueField
+      ((qO                   k).f t (zg         k))) := by
+  let b : cone k ⟶ qT k := (qO k).f t
+  letI : IsOpenImmersion b := qk (qF k).ι (qF k).ι t
+  let x : cone k := (qy k) (IsLocalRing.closedPoint k)
   let z := b x
   let q : Spec (CommRingCat.of k) ⟶ Spec ((cone k).residueField x) :=
-    Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo (vertexMap k)))
+    Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo (qy k)))
   letI : IsIso q := spec_surjective_residue_isIso _ (coneResidue_surjective k)
-  let r : Spec ((cone k).residueField x) ⟶ Spec ((doubledCone k).residueField z) :=
+  let r : Spec ((cone k).residueField x) ⟶ Spec ((qT k).residueField z) :=
     Spec.map (b.residueFieldMap x)
   letI : IsIso (b.residueFieldMap x) := open_residue_isIso (f := b) (by infer_instance) x
   letI : IsIso r := by
     dsimp only [r]
     change IsIso (Scheme.Spec.map (b.residueFieldMap x).op)
     infer_instance
-  let e : Spec (CommRingCat.of k) ≅ Spec ((doubledCone k).residueField z) :=
+  let e : Spec (CommRingCat.of k) ≅ Spec ((qT k).residueField z) :=
     (asIso q) ≪≫ (asIso r)
-  have he : e.hom ≫ (doubledCone k).fromSpecResidueField z = vertexMap k ≫ b := by
+  have he : e.hom ≫ (qT          k).fromSpecResidueField z = qy        k ≫ b := by
     change (q ≫ Spec.map (b.residueFieldMap x)) ≫ _ = _
     rw [Category.assoc, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc]
     rw [Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]
-  let h := (IsPullback.of_hasPullback (resolutionMap k t) (vertexMap k)).paste_horiz
+  let h := (IsPullback.of_hasPullback (qG k t) (qy k)).paste_horiz
     (counterexample_pullback k t)
-  let p := pullback.snd (resolutionMap k t) (vertexMap k)
-  have hp : IsPullback (pullback.fst (resolutionMap k t) (vertexMap k) ≫ (counterexampleCover k).f t)
-      (p ≫ e.hom) (counterexampleMap k) ((doubledCone k).fromSpecResidueField z) := by
+  let p := pullback.snd (qG k t) (qy k)
+  have hp : IsPullback (pullback.fst (qG k t) (qy k) ≫ (qX k).f t)
+      (p ≫ e.hom) (qH                k) ((qT          k).fromSpecResidueField z) := by
     exact h.of_iso (Iso.refl _) (Iso.refl _) e (Iso.refl _) (by simp) (by simp [p])
       (by simp) (by simpa only [Iso.refl_hom, Category.comp_id] using he.symm)
-  change Smooth (pullback.snd (counterexampleMap k) ((doubledCone k).fromSpecResidueField z))
+  change Smooth (pullback.snd (qH k) ((qT k).fromSpecResidueField z))
   apply smooth_of_source_iso hp.isoPullback
   rw [hp.isoPullback_hom_snd]
   letI : Smooth p := vertexFiber_smooth k t
@@ -2085,7 +2085,7 @@ private theorem counterexample_vertex_fiber_smooth (k : Type u) [Field k] (t : B
 
 section SpecEvaluation
 
-private def evalSpec {R : Type u} [CommRing R] {X : Scheme.{u}}
+private def qn {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) {U : X.Opens} (h : ⊤ ≤ f ⁻¹ᵁ U) :
     Γ(X, U) →+* R :=
   (f.appLE U ⊤ h ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom
@@ -2093,8 +2093,8 @@ private def evalSpec {R : Type u} [CommRing R] {X : Scheme.{u}}
 private theorem evalSpec_restrict {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) {U V : X.Opens} (h : ⊤ ≤ f ⁻¹ᵁ U)
     (hUV : U ≤ V) (s : Γ(X, V)) :
-    evalSpec f h (restrictSection hUV s) =
-      evalSpec f (h.trans (f.preimage_mono hUV)) s := by
+    qn f h (restrictSection hUV s) =
+      qn       f (h.trans (f.preimage_mono hUV)) s := by
   change (((X.presheaf.map (homOfLE hUV).op) ≫ f.appLE U ⊤ h) ≫
     (Scheme.ΓSpecIso (CommRingCat.of R)).hom) s = _
   rw [Scheme.Hom.map_appLE]
@@ -2104,7 +2104,7 @@ private theorem evalSpec_comp {R S : Type u} [CommRing R] [CommRing S] {X : Sche
     (f : Spec (CommRingCat.of R) ⟶ X) (g : R →+* S) {U : X.Opens}
     (h : ⊤ ≤ f ⁻¹ᵁ U) (h' : ⊤ ≤ (Spec.map (CommRingCat.ofHom g) ≫ f) ⁻¹ᵁ U)
     (s : Γ(X, U)) :
-    evalSpec (Spec.map (CommRingCat.ofHom g) ≫ f) h' s = g (evalSpec f h s) := by
+    qn       (Spec.map (CommRingCat.ofHom g) ≫ f) h' s = g (qn       f h s) := by
   let a := CommRingCat.ofHom g
   change (((Spec.map a ≫ f).appLE U ⊤ h') ≫ (Scheme.ΓSpecIso _).hom) s =
     ((f.appLE U ⊤ h ≫ (Scheme.ΓSpecIso _).hom) ≫ a) s
@@ -2123,31 +2123,31 @@ private theorem top_le_preimage_of_closedPoint {R : Type u} [CommRing R] [IsLoca
 private theorem evalSpec_basicOpen {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) {U : X.Opens} (h : ⊤ ≤ f ⁻¹ᵁ U)
     (s : Γ(X, U)) :
-    f (IsLocalRing.closedPoint R) ∈ X.basicOpen s ↔ IsUnit (evalSpec f h s) := by
+    f (IsLocalRing.closedPoint R) ∈ X.basicOpen s ↔ IsUnit (qn       f h s) := by
   have hx : f (IsLocalRing.closedPoint R) ∈ U := h trivial
   rw [X.mem_basicOpen s _ hx]
   have he := Scheme.germ_stalkClosedPointTo f U hx
-  have es : Scheme.stalkClosedPointTo f (X.presheaf.germ U _ hx s) = evalSpec f h s := by
+  have es : Scheme.stalkClosedPointTo f (X.presheaf.germ U _ hx s) = qn       f h s := by
     exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom he) s
   rw [← es]
   exact (isUnit_map_iff (Scheme.stalkClosedPointTo f).hom _).symm
 
-private abbrev atPrimeToSpec {R : Type u} [CommRing R] (x : PrimeSpectrum R) :
+private abbrev zu {R : Type u} [CommRing R] (x : PrimeSpectrum R) :
     Spec (CommRingCat.of (Localization.AtPrime x.asIdeal)) ⟶ Spec (CommRingCat.of R) :=
   Spec.map (CommRingCat.ofHom (algebraMap R (Localization.AtPrime x.asIdeal)))
 
 private theorem atPrimeToSpec_point {R : Type u} [CommRing R] (x : PrimeSpectrum R) :
-    atPrimeToSpec x (IsLocalRing.closedPoint _) = x := by
+    zu            x (IsLocalRing.closedPoint _) = x := by
   apply PrimeSpectrum.ext
   ext r
   exact IsLocalization.AtPrime.to_map_mem_maximal_iff _ x.asIdeal r
 
-private abbrev genericToSpec (R : Type u) [CommRing R] [IsDomain R] :
+private abbrev qu (R : Type u) [CommRing R] [IsDomain R] :
     Spec (CommRingCat.of (FractionRing R)) ⟶ Spec (CommRingCat.of R) :=
   Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R)))
 
 private theorem genericToSpec_point (R : Type u) [CommRing R] [IsDomain R] :
-    genericToSpec R (IsLocalRing.closedPoint _) = (⊥ : PrimeSpectrum R) := by
+    qu            R (IsLocalRing.closedPoint _) = (⊥ : PrimeSpectrum R) := by
   apply PrimeSpectrum.ext
   rw [PrimeSpectrum.asIdeal_bot]
   ext r
@@ -2155,26 +2155,26 @@ private theorem genericToSpec_point (R : Type u) [CommRing R] [IsDomain R] :
   rw [IsLocalRing.maximalIdeal_eq_bot, Ideal.mem_bot]
   exact map_eq_zero_iff _ (IsFractionRing.injective R _)
 
-private theorem generic_mem_of_mem {R : Type u} [CommRing R] [IsDomain R]
+private theorem qf {R : Type u} [CommRing R] [IsDomain R]
     {X : Scheme.{u}} (f : Spec (CommRingCat.of R) ⟶ X)
     {U : X.Opens} (x : PrimeSpectrum R) (h : f x ∈ U) : f (⊥ : PrimeSpectrum R) ∈ U :=
   (((PrimeSpectrum.le_iff_specializes _ x).mp bot_le).map f.continuous).mem_open U.2 h
 
-private theorem generic_eval_mem {R : Type u} [CommRing R] [IsDomain R] {X : Scheme.{u}}
+private theorem qq {R : Type u} [CommRing R] [IsDomain R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) (U : X.Opens) (h : f (⊥ : PrimeSpectrum R) ∈ U) :
-    ⊤ ≤ (genericToSpec R ≫ f) ⁻¹ᵁ U := by
+    ⊤ ≤ (qu            R ≫ f) ⁻¹ᵁ U := by
   apply top_le_preimage_of_closedPoint
-  change f (genericToSpec R (IsLocalRing.closedPoint _)) ∈ U
+  change f (qu R (IsLocalRing.closedPoint _)) ∈ U
   rwa [genericToSpec_point]
 
 private theorem local_eval_mem {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) (U : X.Opens) (x : PrimeSpectrum R) (h : f x ∈ U) :
-    ⊤ ≤ (atPrimeToSpec x ≫ f) ⁻¹ᵁ U := by
+    ⊤ ≤ (zu            x ≫ f) ⁻¹ᵁ U := by
   apply top_le_preimage_of_closedPoint
-  change f (atPrimeToSpec x (IsLocalRing.closedPoint _)) ∈ U
+  change f (zu x (IsLocalRing.closedPoint _)) ∈ U
   rwa [atPrimeToSpec_point]
 
-private theorem range_inf {R : Type u} [CommRing R] {X : Scheme.{u}}
+private theorem zi {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) {U V : X.Opens}
     (hU : ⊤ ≤ f ⁻¹ᵁ U) (hV : ⊤ ≤ f ⁻¹ᵁ V) : ⊤ ≤ f ⁻¹ᵁ (U ⊓ V) :=
   fun _ hx => ⟨hU hx, hV hx⟩
@@ -2183,7 +2183,7 @@ private def evalTransition {R : Type u} [CommRing R] {X : Scheme.{u}}
     (L : OMA.S_mo_327225.LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
     (i j : X) (hi : ⊤ ≤ f ⁻¹ᵁ L.trivializingOpen i) (hj : ⊤ ≤ f ⁻¹ᵁ L.trivializingOpen j) :
     Rˣ :=
-  Units.map (evalSpec f (range_inf f hi hj)).toMonoidHom (L.transition i j)
+  Units.map (qn f (zi f hi hj)).toMonoidHom (L.transition i j)
 
 private theorem evalTransition_cocycle {R : Type u} [CommRing R] {X : Scheme.{u}}
     (L : OMA.S_mo_327225.LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
@@ -2192,12 +2192,12 @@ private theorem evalTransition_cocycle {R : Type u} [CommRing R] {X : Scheme.{u}
     evalTransition L f i j hi hj * evalTransition L f j k hj hk =
       evalTransition L f i k hi hk := by
   let W := (L.trivializingOpen i ⊓ L.trivializingOpen j) ⊓ L.trivializingOpen k
-  let hW : ⊤ ≤ f ⁻¹ᵁ W := range_inf f (range_inf f hi hj) hk
+  let hW : ⊤ ≤ f ⁻¹ᵁ W := zi f (zi f hi hj) hk
   apply Units.ext
-  change evalSpec f (range_inf f hi hj) (L.transition i j).val *
-    evalSpec f (range_inf f hj hk) (L.transition j k).val =
-    evalSpec f (range_inf f hi hk) (L.transition i k).val
-  have h := congrArg (evalSpec f hW) (L.cocycle i j k)
+  change qn f (zi f hi hj) (L.transition i j).val *
+    qn f (zi f hj hk) (L.transition j k).val =
+    qn f (zi f hi hk) (L.transition i k).val
+  have h := congrArg (qn f hW) (L.cocycle i j k)
   simpa only [map_mul, evalSpec_restrict] using h
 
 end SpecEvaluation
@@ -2211,19 +2211,19 @@ variable {R : Type*} [CommRing R] [IsDomain R] [NormalizationMonoid R]
 
 local instance : DecidableEq R := Classical.decEq R
 
-private abbrev FracUnit (R : Type*) [CommRing R] := (FractionRing R)ˣ
+private abbrev qY (R : Type*) [CommRing R] := (FractionRing R)ˣ
 
-private def fractionUnit (a : R) (ha : a ≠ 0) : FracUnit R :=
+private def qW (a : R) (ha : a ≠ 0) : qY R :=
   Units.mk0 (algebraMap R (FractionRing R) a)
     (fun h => ha ((IsFractionRing.injective R _) (h.trans (map_zero _).symm)))
 
 private theorem fractionUnit_mul (a b : R) (ha : a ≠ 0) (hb : b ≠ 0) :
-    fractionUnit (a * b) (mul_ne_zero ha hb) = fractionUnit a ha * fractionUnit b hb := by
+    qW           (a * b) (mul_ne_zero ha hb) = qW           a ha * qW           b hb := by
   ext
   exact map_mul _ _ _
 
-private theorem fractionUnit_fraction (z : FracUnit R) :
-    ∃ (a b : R) (ha : a ≠ 0) (hb : b ≠ 0), z = fractionUnit a ha / fractionUnit b hb := by
+private theorem qx (z : qY R) :
+    ∃ (a b : R) (ha : a ≠ 0) (hb : b ≠ 0), z = qW           a ha / qW           b hb := by
   obtain ⟨a, b, hb, h⟩ := IsFractionRing.div_surjective R (z : FractionRing R)
   have ha : a ≠ 0 := by
     intro ha
@@ -2231,27 +2231,27 @@ private theorem fractionUnit_fraction (z : FracUnit R) :
     exact z.ne_zero h.symm
   exact ⟨a, b, ha, nonZeroDivisors.ne_zero hb, Units.ext h.symm⟩
 
-private def factorOrder (p : R) (z : FracUnit R) : ℤ := by
-  let a := (fractionUnit_fraction z).choose
-  let b := (fractionUnit_fraction z).choose_spec.choose
+private def qd          (p : R) (z : qY       R) : ℤ := by
+  let a := (qx z).choose
+  let b := (qx z).choose_spec.choose
   exact (Multiset.count p (normalizedFactors a) : ℤ) - Multiset.count p (normalizedFactors b)
 
 private theorem factorOrder_div (p a b : R) (ha : a ≠ 0) (hb : b ≠ 0) :
-    factorOrder p (fractionUnit a ha / fractionUnit b hb) =
+    qd p (qW a ha / qW b hb) =
       (Multiset.count p (normalizedFactors a) : ℤ) - Multiset.count p (normalizedFactors b) := by
-  let z := fractionUnit a ha / fractionUnit b hb
-  let x := (fractionUnit_fraction z).choose
-  let y := (fractionUnit_fraction z).choose_spec.choose
-  obtain ⟨hx, hy, h⟩ := (fractionUnit_fraction z).choose_spec.choose_spec
+  let z := qW a ha / qW b hb
+  let x := (qx z).choose
+  let y := (qx z).choose_spec.choose
+  obtain ⟨hx, hy, h⟩ := (qx z).choose_spec.choose_spec
   change (Multiset.count p (normalizedFactors x) : ℤ) - Multiset.count p (normalizedFactors y) = _
-  change z = fractionUnit x hx / fractionUnit y hy at h
+  change z = qW x hx / qW y hy at h
   have he : a * y = x * b := by
     apply IsFractionRing.injective R (FractionRing R)
     rw [map_mul, map_mul]
-    have e := congrArg (fun u : FracUnit R => (u : FractionRing R)) h
+    have e := congrArg (fun u : qY R => (u : FractionRing R)) h
     change algebraMap R (FractionRing R) a / algebraMap R (FractionRing R) b =
       algebraMap R (FractionRing R) x / algebraMap R (FractionRing R) y at e
-    exact (div_eq_div_iff (fractionUnit b hb).ne_zero (fractionUnit y hy).ne_zero).mp e
+    exact (div_eq_div_iff (qW b hb).ne_zero (qW y hy).ne_zero).mp e
   have e := congrArg (fun r : R => Multiset.count p (normalizedFactors r)) he
   rw [normalizedFactors_mul ha hy, normalizedFactors_mul hx hb,
     Multiset.count_add, Multiset.count_add] at e
@@ -2261,52 +2261,52 @@ private theorem factorOrder_div (p a b : R) (ha : a ≠ 0) (hb : b ≠ 0) :
   exact_mod_cast e.symm
 
 private theorem factorOrder_apply (p a : R) (ha : a ≠ 0) :
-    factorOrder p (fractionUnit a ha) = Multiset.count p (normalizedFactors a) := by
+    qd          p (qW           a ha) = Multiset.count p (normalizedFactors a) := by
   have h := factorOrder_div p a 1 ha one_ne_zero
-  simpa [fractionUnit, Units.ext_iff] using h
+  simpa [qW, Units.ext_iff] using h
 
-private theorem factorOrder_mul (p : R) (x y : FracUnit R) :
-    factorOrder p (x * y) = factorOrder p x + factorOrder p y := by
-  obtain ⟨a, b, ha, hb, rfl⟩ := fractionUnit_fraction x
-  obtain ⟨c, d, hc, hd, rfl⟩ := fractionUnit_fraction y
+private theorem factorOrder_mul (p : R) (x y : qY R) :
+    qd          p (x * y) = qd          p x + qd          p y := by
+  obtain ⟨a, b, ha, hb, rfl⟩ := qx x
+  obtain ⟨c, d, hc, hd, rfl⟩ := qx y
   rw [div_mul_div_comm, ← fractionUnit_mul, ← fractionUnit_mul,
     factorOrder_div, factorOrder_div, factorOrder_div,
     normalizedFactors_mul ha hc, normalizedFactors_mul hb hd]
   simp only [Multiset.count_add, Nat.cast_add]
   omega
 
-private def factorOrderHom (p : R) : FracUnit R →* Multiplicative ℤ where
-  toFun z := Multiplicative.ofAdd (factorOrder p z)
+private def factorOrderHom (p : R) : qY R →* Multiplicative ℤ where
+  toFun z := Multiplicative.ofAdd (qd p z)
   map_one' := by
     have h := factorOrder_mul p 1 1
     rw [one_mul] at h
-    exact Multiplicative.toAdd.injective (by change factorOrder p 1 = 0; omega)
+    exact Multiplicative.toAdd.injective (by change qd p 1 = 0; omega)
   map_mul' x y := Multiplicative.toAdd.injective (factorOrder_mul p x y)
 
-private theorem factorOrder_quotient (p : R) (a b : FracUnit R) :
-    factorOrder p (a / b) = factorOrder p a - factorOrder p b :=
+private theorem zv (p : R) (a b : qY R) :
+    qd p (a / b) = qd p a - qd p b :=
   congrArg Multiplicative.toAdd (map_div (factorOrderHom p) a b)
 
-private def primeFractionMap (P : Ideal R) [P.IsPrime] :
+private def qL (P : Ideal R) [P.IsPrime] :
     Localization.AtPrime P →+* FractionRing R :=
   IsLocalization.lift (M := P.primeCompl) (g := algebraMap R (FractionRing R)) (by
     intro x
-    exact (fractionUnit x.val (fun h => x.property (h ▸ P.zero_mem))).isUnit)
+    exact (qW x.val (fun h => x.property (h ▸ P.zero_mem))).isUnit)
 
 omit [NormalizationMonoid R] [UniqueFactorizationMonoid R] in
-private theorem primeFractionMap_algebraMap (P : Ideal R) [P.IsPrime] (r : R) :
-    primeFractionMap P (algebraMap R (Localization.AtPrime P) r) =
+private theorem qh (P : Ideal R) [P.IsPrime] (r : R) :
+    qL P (algebraMap R (Localization.AtPrime P) r) =
       algebraMap R (FractionRing R) r := IsLocalization.lift_eq _ _
 
 omit [NormalizationMonoid R] [UniqueFactorizationMonoid R] in
 private theorem mapped_fraction_mk (P : Ideal R) [P.IsPrime]
     (a : R) (b : P.primeCompl) :
-    primeFractionMap P (IsLocalization.mk' (Localization.AtPrime P) a b) =
+    qL P (IsLocalization.mk' (Localization.AtPrime P) a b) =
       algebraMap R (FractionRing R) a / algebraMap R (FractionRing R) b := by
-  apply (eq_div_iff (fractionUnit b.val (fun h => b.property (h ▸ P.zero_mem))).ne_zero).mpr
-  have h := congrArg (primeFractionMap P) (IsLocalization.mk'_spec (Localization.AtPrime P) a b)
+  apply (eq_div_iff (qW b.val (fun h => b.property (h ▸ P.zero_mem))).ne_zero).mpr
+  have h := congrArg (qL P) (IsLocalization.mk'_spec (Localization.AtPrime P) a b)
   change _ * algebraMap R (FractionRing R) b.val = _
-  simpa only [map_mul, primeFractionMap_algebraMap] using h
+  simpa only [map_mul, qh] using h
 
 private theorem factorCount_eq_zero_of_outside (P : Ideal R) (p a : R) (hp : p ∈ P)
     (ha : a ∉ P) : Multiset.count p (normalizedFactors a) = 0 := by
@@ -2316,9 +2316,9 @@ private theorem factorCount_eq_zero_of_outside (P : Ideal R) (p a : R) (hp : p �
   exact ha (hr ▸ P.mul_mem_right r hp)
 
 private theorem factorOrder_of_local_unit (P : Ideal R) [P.IsPrime]
-    (z : FracUnit R) (p : R) (hp : p ∈ P)
-    (hz : ∃ w : (Localization.AtPrime P)ˣ, Units.map (primeFractionMap P).toMonoidHom w = z) :
-    factorOrder p z = 0 := by
+    (z : qY R) (p : R) (hp : p ∈ P)
+    (hz : ∃ w : (Localization.AtPrime P)ˣ, Units.map (qL P).toMonoidHom w = z) :
+    qd          p z = 0 := by
   obtain ⟨w, rfl⟩ := hz
   obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.mk'_surjective (S := Localization.AtPrime P) P.primeCompl
     (w : Localization.AtPrime P)
@@ -2327,11 +2327,11 @@ private theorem factorOrder_of_local_unit (P : Ideal R) [P.IsPrime]
     rw [← IsLocalization.mk'_spec (Localization.AtPrime P) a b, hab]
     exact w.isUnit.mul ((IsLocalization.AtPrime.isUnit_to_map_iff _ P _).mpr b.property)
   have ha : a ∉ P := (IsLocalization.AtPrime.isUnit_to_map_iff _ P _).mp hau
-  have he : Units.map (primeFractionMap P).toMonoidHom w =
-      fractionUnit a (fun h => ha (h ▸ P.zero_mem)) /
-        fractionUnit b.val (fun h => b.property (h ▸ P.zero_mem)) := by
+  have he : Units.map (qL P).toMonoidHom w =
+      qW a (fun h => ha (h ▸ P.zero_mem)) /
+        qW           b.val (fun h => b.property (h ▸ P.zero_mem)) := by
     ext
-    change primeFractionMap P (w : Localization.AtPrime P) = _
+    change qL P (w : Localization.AtPrime P) = _
     rw [← hab, mapped_fraction_mk]
     rfl
   rw [he, factorOrder_div, factorCount_eq_zero_of_outside P p a hp ha,
@@ -2339,10 +2339,10 @@ private theorem factorOrder_of_local_unit (P : Ideal R) [P.IsPrime]
   simp
 
 private theorem local_unit_of_factorOrder (P : Ideal R) [P.IsPrime]
-    (z : FracUnit R) (hz : ∀ p ∈ P, factorOrder p z = 0) :
-    ∃ w : (Localization.AtPrime P)ˣ, Units.map (primeFractionMap P).toMonoidHom w = z := by
+    (z : qY R) (hz : ∀ p ∈ P, qd p z = 0) :
+    ∃ w : (Localization.AtPrime P)ˣ, Units.map (qL               P).toMonoidHom w = z := by
   classical
-  obtain ⟨a, b, ha, hb, rfl⟩ := fractionUnit_fraction z
+  obtain ⟨a, b, ha, hb, rfl⟩ := qx z
   let fa := normalizedFactors a
   let fb := normalizedFactors b
   let ia := fa.filter (· ∈ P)
@@ -2392,40 +2392,40 @@ private theorem local_unit_of_factorOrder (P : Ideal R) [P.IsPrime]
   refine ⟨uA / uB, ?_⟩
   apply Units.ext
   rw [map_div, Units.val_div_eq_div_val, Units.val_div_eq_div_val]
-  change primeFractionMap P (↑uA) / primeFractionMap P (↑uB) =
+  change qL P (↑uA) / qL P (↑uB) =
     algebraMap R (FractionRing R) a / algebraMap R (FractionRing R) b
-  rw [IsUnit.unit_spec, IsUnit.unit_spec, primeFractionMap_algebraMap,
-    primeFractionMap_algebraMap]
+  rw [IsUnit.unit_spec, IsUnit.unit_spec, qh,
+    qh]
   have hna : ia.prod * A = a := by rw [← mul_assoc, hpa, hu]
   have hnb : ia.prod * B = b := by rw [hi, ← mul_assoc, hpb, hv]
-  have hneq := (fractionUnit B (fun h => hB (h ▸ P.zero_mem))).ne_zero
-  apply (div_eq_div_iff hneq (fractionUnit b hb).ne_zero).mpr
+  have hneq := (qW B (fun h => hB (h ▸ P.zero_mem))).ne_zero
+  apply (div_eq_div_iff hneq (qW b hb).ne_zero).mpr
   change algebraMap R (FractionRing R) A * algebraMap R (FractionRing R) b =
     algebraMap R (FractionRing R) a * algebraMap R (FractionRing R) B
   rw [← map_mul, ← map_mul, ← hna, ← hnb]
   ac_rfl
 
-private theorem factorOrder_prod (p : R) {ι : Type*} (s : Finset ι) (f : ι → FracUnit R) :
-    factorOrder p (∏ i ∈ s, f i) = ∑ i ∈ s, factorOrder p (f i) := by
+private theorem factorOrder_prod (p : R) {ι : Type*} (s : Finset ι) (f : ι → qY R) :
+    qd          p (∏ i ∈ s, f i) = ∑ i ∈ s, qd          p (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => exact (factorOrderHom p).map_one' |> congrArg Multiplicative.toAdd
   | insert i s h ih => rw [Finset.prod_insert h, Finset.sum_insert h, factorOrder_mul, ih]
 
-private theorem factorOrder_zpow (p : R) (z : FracUnit R) (n : ℤ) :
-    factorOrder p (z ^ n) = n * factorOrder p z := by
+private theorem factorOrder_zpow (p : R) (z : qY R) (n : ℤ) :
+    qd          p (z ^ n) = n * qd          p z := by
   have h := congrArg Multiplicative.toAdd (map_zpow (factorOrderHom p) z n)
-  change factorOrder p (z ^ n) = n • factorOrder p z at h
+  change qd p (z ^ n) = n • qd p z at h
   simpa [zsmul_eq_mul] using h
 
 private theorem exists_fraction_with_orders (S : Finset R)
     (hS : ∀ p ∈ S, Irreducible p ∧ normalize p = p) (d : R → ℤ) :
-    ∃ z : FracUnit R, ∀ p : R, factorOrder p z = if p ∈ S then d p else 0 := by
-  let z : FracUnit R := ∏ q ∈ S.attach, fractionUnit q.val (hS q.val q.property).1.ne_zero ^ d q
+    ∃ z : qY       R, ∀ p : R, qd          p z = if p ∈ S then d p else 0 := by
+  let z : qY R := ∏ q ∈ S.attach, qW q.val (hS q.val q.property).1.ne_zero ^ d q
   refine ⟨z, fun p => ?_⟩
   dsimp only [z]
   rw [factorOrder_prod]
-  have hterm (q : S) : factorOrder p (fractionUnit q.val (hS q.val q.property).1.ne_zero ^ d q) =
+  have hterm (q : S) : qd p (qW q.val (hS q.val q.property).1.ne_zero ^ d q) =
       d q * if p = q.val then 1 else 0 := by
     rw [factorOrder_zpow, factorOrder_apply, normalizedFactors_irreducible (hS _ q.property).1,
       (hS _ q.property).2]
@@ -2445,10 +2445,10 @@ private theorem exists_fraction_with_orders (S : Finset R)
     simp [hne, Ne.symm hne]
 
 
-private theorem factorOrder_zero_of_not_normalized_prime (p : R)
-    (hp : ¬ (Irreducible p ∧ normalize p = p)) (z : FracUnit R) :
-    factorOrder p z = 0 := by
-  obtain ⟨a, b, ha, hb, rfl⟩ := fractionUnit_fraction z
+private theorem zq (p : R)
+    (hp : ¬ (Irreducible p ∧ normalize p = p)) (z : qY R) :
+    qd          p z = 0 := by
+  obtain ⟨a, b, ha, hb, rfl⟩ := qx z
   have aux (r : R) : Multiset.count p (normalizedFactors r) = 0 := by
     apply Multiset.count_eq_zero.mpr
     intro hr
@@ -2459,38 +2459,38 @@ private theorem factorOrder_zero_of_not_normalized_prime (p : R)
 private def principalPrime (p : R) (hp : Irreducible p) : PrimeSpectrum R :=
   ⟨Ideal.span {p}, (Ideal.span_singleton_prime hp.ne_zero).mpr hp.prime⟩
 
-private theorem adjust_affine_frames (r : PrimeSpectrum R → FracUnit R) (a : R) (ha : a ≠ 0)
+private theorem adjust_affine_frames (r : PrimeSpectrum R → qY R) (a : R) (ha : a ≠ 0)
     (haUnit : ∀ p : PrimeSpectrum R, a ∉ p.asIdeal →
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w = r p)
+        Units.map (qL p.asIdeal).toMonoidHom w = r p)
     (hUnit : ∀ p q : PrimeSpectrum R, p ≤ q →
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w = r q / r p) :
-    ∃ b : FracUnit R, ∀ q : PrimeSpectrum R,
+        Units.map (qL p.asIdeal).toMonoidHom w = r q / r p) :
+    ∃ b : qY R, ∀ q : PrimeSpectrum R,
       ∃ w : (Localization.AtPrime q.asIdeal)ˣ,
-        Units.map (primeFractionMap q.asIdeal).toMonoidHom w = r q / b := by
+        Units.map (qL               q.asIdeal).toMonoidHom w = r q / b := by
   classical
   let S := (normalizedFactors a).toFinset
   have hS (p : R) (hp : p ∈ S) : Irreducible p ∧ normalize p = p := by
     have h := Multiset.mem_toFinset.mp hp
     exact ⟨irreducible_of_normalized_factor p h, normalize_normalized_factor p h⟩
   let d (p : R) : ℤ := if hp : Irreducible p then
-    factorOrder p (r (principalPrime p hp)) else 0
+    qd p (r (principalPrime p hp)) else 0
   obtain ⟨b, hb⟩ := exists_fraction_with_orders S hS d
   refine ⟨b, fun q => local_unit_of_factorOrder q.asIdeal _ fun p hpq => ?_⟩
-  rw [factorOrder_quotient, sub_eq_zero]
+  rw [zv, sub_eq_zero]
   by_cases hp : Irreducible p ∧ normalize p = p
   · let P := principalPrime p hp.1
     have hpP : p ∈ P.asIdeal := Ideal.subset_span (Set.mem_singleton p)
     have hPq : P ≤ q := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hpq)
     have he := factorOrder_of_local_unit P.asIdeal (r q / r P) p hpP (hUnit P q hPq)
-    have heq : factorOrder p (r q) = factorOrder p (r P) := by
-      rwa [factorOrder_quotient, sub_eq_zero] at he
+    have heq : qd          p (r q) = qd          p (r P) := by
+      rwa [zv, sub_eq_zero] at he
     rw [heq, hb]
     by_cases hPS : p ∈ S
     · rw [if_pos hPS]
       change _ = d p
-      rw [show d p = factorOrder p (r P) from dif_pos hp.1]
+      rw [show d p = qd p (r P) from dif_pos hp.1]
     · rw [if_neg hPS]
       have haP : a ∉ P.asIdeal := by
         intro h
@@ -2498,7 +2498,7 @@ private theorem adjust_affine_frames (r : PrimeSpectrum R → FracUnit R) (a : R
         apply Multiset.mem_toFinset.mpr
         exact (mem_normalizedFactors_iff' ha).mpr ⟨hp.1, hp.2, Ideal.mem_span_singleton.mp h⟩
       exact factorOrder_of_local_unit P.asIdeal (r P) p hpP (haUnit P haP)
-  · rw [factorOrder_zero_of_not_normalized_prime p hp, factorOrder_zero_of_not_normalized_prime p hp]
+  · rw [zq p hp, zq p hp]
 
 end FactorOrders
 
@@ -2507,26 +2507,26 @@ section AffineFrames
 variable {R : Type u} [CommRing R] [IsDomain R] {X : Scheme.{u}}
 
 private theorem atPrime_generic_comp (x : PrimeSpectrum R) :
-    Spec.map (CommRingCat.ofHom (primeFractionMap x.asIdeal)) ≫ atPrimeToSpec x =
-      genericToSpec R := by
+    Spec.map (CommRingCat.ofHom (qL x.asIdeal)) ≫ zu x =
+      qu            R := by
   rw [← Spec.map_comp]
   congr 1
   ext r
-  exact primeFractionMap_algebraMap _ r
+  exact qh _ r
 
 private def genericTransition (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
     (i j : X) (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i)
-    (hj : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen j) : FracUnit R :=
-  evalTransition L (genericToSpec R ≫ f) i j (generic_eval_mem f _ hi) (generic_eval_mem f _ hj)
+    (hj : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen j) : qY R :=
+  evalTransition L (qu R ≫ f) i j (qq f _ hi) (qq f _ hj)
 
-private def genericFrameValue (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
-    (i : X) (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i) : FracUnit R :=
+private def qa (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
+    (i : X) (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i) : qY R :=
   genericTransition L f i (f (⊥ : PrimeSpectrum R)) hi (L.mem_trivializingOpen _)
 
 private theorem evalSpec_congr {F : Type u} [CommRing F]
     {f g : Spec (CommRingCat.of F) ⟶ X} (e : f = g) (U : X.Opens)
     (hf : ⊤ ≤ f ⁻¹ᵁ U) (hg : ⊤ ≤ g ⁻¹ᵁ U) (s : Γ(X,U)) :
-    evalSpec f hf s = evalSpec g hg s := by
+    qn       f hf s = qn       g hg s := by
   subst g
   rfl
 
@@ -2534,44 +2534,44 @@ private theorem genericTransition_is_local (L : LineBundle X)
     (f : Spec (CommRingCat.of R) ⟶ X) (p : PrimeSpectrum R) (i j : X)
     (hi : f p ∈ L.trivializingOpen i) (hj : f p ∈ L.trivializingOpen j) :
     ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-      Units.map (primeFractionMap p.asIdeal).toMonoidHom w =
-        genericTransition L f i j (generic_mem_of_mem f p hi) (generic_mem_of_mem f p hj) := by
-  let a := primeFractionMap p.asIdeal
-  let g := atPrimeToSpec p ≫ f
+      Units.map (qL p.asIdeal).toMonoidHom w =
+        genericTransition L f i j (qf                 f p hi) (qf                 f p hj) := by
+  let a := qL p.asIdeal
+  let g := zu p ≫ f
   let hi' := local_eval_mem f _ p hi
   let hj' := local_eval_mem f _ p hj
   refine ⟨evalTransition L g i j hi' hj', Units.ext ?_⟩
-  change a (evalSpec g (range_inf g hi' hj') (L.transition i j).val) = _
+  change a (qn g (zi g hi' hj') (L.transition i j).val) = _
   let g' := Spec.map (CommRingCat.ofHom a) ≫ g
-  have hgg : g' = genericToSpec R ≫ f := by
+  have hgg : g' = qu            R ≫ f := by
     dsimp only [g', g, a]
     rw [← Category.assoc, atPrime_generic_comp]
   have hcover : ⊤ ≤ g' ⁻¹ᵁ (L.trivializingOpen i ⊓ L.trivializingOpen j) := by
     rw [hgg]
-    exact generic_eval_mem f _ ⟨generic_mem_of_mem f p hi, generic_mem_of_mem f p hj⟩
-  rw [← evalSpec_comp g a (range_inf g hi' hj') hcover]
+    exact qq f _ ⟨qf f p hi, qf f p hj⟩
+  rw [← evalSpec_comp g a (zi g hi' hj') hcover]
   exact evalSpec_congr hgg _ _ _ _
 
 private theorem genericFrameValue_relation (L : LineBundle X)
     (f : Spec (CommRingCat.of R) ⟶ X) (i j : X)
     (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i)
     (hj : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen j) :
-    genericFrameValue L f i hi / genericFrameValue L f j hj =
+    qa L f i hi / qa L f j hj =
       genericTransition L f i j hi hj := by
   apply (div_eq_iff_eq_mul).mpr
-  exact (evalTransition_cocycle L (genericToSpec R ≫ f) i j _
-    (generic_eval_mem f _ hi) (generic_eval_mem f _ hj)
-    (generic_eval_mem f _ (L.mem_trivializingOpen _))).symm
+  exact (evalTransition_cocycle L (qu R ≫ f) i j _
+    (qq f _ hi) (qq f _ hj)
+    (qq f _ (L.mem_trivializingOpen _))).symm
 
 private theorem affine_frame_exists [NormalizationMonoid R] [UniqueFactorizationMonoid R]
     (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X) :
-    ∃ b : FracUnit R, ∀ (p : PrimeSpectrum R) (i : X) (hi : f p ∈ L.trivializingOpen i),
+    ∃ b : qY R, ∀ (p : PrimeSpectrum R) (i : X) (hi : f p ∈ L.trivializingOpen i),
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w =
-          genericFrameValue L f i (generic_mem_of_mem f p hi) / b := by
+        Units.map (qL p.asIdeal).toMonoidHom w =
+          qa                L f i (qf                 f p hi) / b := by
   let g := f (⊥ : PrimeSpectrum R)
-  let r (q : PrimeSpectrum R) : FracUnit R :=
-    genericFrameValue L f (f q) (generic_mem_of_mem f q (L.mem_trivializingOpen _))
+  let r (q : PrimeSpectrum R) : qY R :=
+    qa L f (f q) (qf f q (L.mem_trivializingOpen _))
   obtain ⟨_, ⟨a, rfl⟩, hga, ha⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     (PrimeSpectrum.isBasis_basic_opens (R := R))
     (U := f ⁻¹ᵁ L.trivializingOpen g) (x := (⊥ : PrimeSpectrum R)) (L.mem_trivializingOpen g)
@@ -2579,18 +2579,18 @@ private theorem affine_frame_exists [NormalizationMonoid R] [UniqueFactorization
     simpa [PrimeSpectrum.mem_basicOpen, PrimeSpectrum.asIdeal_bot] using hga
   have h₁ (p : PrimeSpectrum R) (hp : a ∉ p.asIdeal) :
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w = r p :=
+        Units.map (qL p.asIdeal).toMonoidHom w = r p :=
     genericTransition_is_local L f p (f p) g (L.mem_trivializingOpen _)
       (ha ((PrimeSpectrum.mem_basicOpen _ _).mpr hp))
   have h₂ (p q : PrimeSpectrum R) (hpq : p ≤ q) :
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w = r q / r p := by
+        Units.map (qL               p.asIdeal).toMonoidHom w = r q / r p := by
     have hqp : f p ∈ L.trivializingOpen (f q) :=
       (((PrimeSpectrum.le_iff_specializes _ _).mp hpq).map f.continuous).mem_open
         (L.trivializingOpen (f q)).2 (L.mem_trivializingOpen _)
     rw [show r q / r p = genericTransition L f (f q) (f p)
-        (generic_mem_of_mem f p hqp)
-        (generic_mem_of_mem f p (L.mem_trivializingOpen _)) from
+        (qf f p hqp)
+        (qf f p (L.mem_trivializingOpen _)) from
       genericFrameValue_relation ..]
     exact genericTransition_is_local L f p (f q) (f p) hqp (L.mem_trivializingOpen _)
   obtain ⟨b, hb⟩ := adjust_affine_frames r a ha₀ h₁ h₂
@@ -2602,7 +2602,7 @@ private theorem affine_frame_exists [NormalizationMonoid R] [UniqueFactorization
 
 end AffineFrames
 
-private theorem restrict_restrict {X : Scheme.{u}} {U V W : X.Opens}
+private theorem za {X : Scheme.{u}} {U V W : X.Opens}
     (hUV : U ≤ V) (hVW : V ≤ W) (s : Γ(X, W)) :
     restrictSection hUV (restrictSection hVW s) = restrictSection (hUV.trans hVW) s := by
   change ((X.presheaf.map (homOfLE hVW).op ≫ X.presheaf.map (homOfLE hUV).op) : _ ⟶ _) s = _
@@ -2622,7 +2622,7 @@ private theorem flipInf {X : Scheme.{u}} (U : Bool → X.Opens) :
     U true ⊓ U false ≤ U false ⊓ U true :=
   le_inf inf_le_right inf_le_left
 
-private def twoOpenTransition {X : Scheme.{u}} (U : Bool → X.Opens)
+private def zR {X : Scheme.{u}} (U : Bool → X.Opens)
     (e : Γ(X, U false ⊓ U true)ˣ) (i j : Bool) : Γ(X, U i ⊓ U j)ˣ :=
   match i, j with
   | false, false => 1
@@ -2632,35 +2632,35 @@ private def twoOpenTransition {X : Scheme.{u}} (U : Bool → X.Opens)
 
 private theorem twoOpenTransition_cocycle {X : Scheme.{u}} (U : Bool → X.Opens)
     (e : Γ(X, U false ⊓ U true)ˣ) (i j k : Bool) :
-    restrictSection (U := (U i ⊓ U j) ⊓ U k) inf_le_left (twoOpenTransition U e i j).val *
-    restrictSection (inf_le_inf inf_le_right le_rfl) (twoOpenTransition U e j k).val =
-    restrictSection (inf_le_inf inf_le_left le_rfl) (twoOpenTransition U e i k).val := by
+    restrictSection (U := (U i ⊓ U j) ⊓ U k) inf_le_left (zR U e i j).val *
+    restrictSection (inf_le_inf inf_le_right le_rfl) (zR U e j k).val =
+    restrictSection (inf_le_inf inf_le_left le_rfl) (zR                U e i k).val := by
   cases i <;> cases j <;> cases k <;>
-    simp only [twoOpenTransition, Units.val_one, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+    simp only [zR, Units.val_one, Units.coe_map, RingHom.toMonoidHom_eq_coe,
       MonoidHom.coe_coe, restrict_one, one_mul, mul_one]
   · change restrictSection _ e.val * restrictSection _ (restrictSection _ (↑e⁻¹ : Γ(X, U false ⊓ U true))) = 1
-    rw [restrict_restrict, ← restrict_mul, Units.mul_inv, restrict_one]
+    rw [za, ← restrict_mul, Units.mul_inv, restrict_one]
   · change restrictSection _ (restrictSection _ (↑e⁻¹ : Γ(X, U false ⊓ U true))) * restrictSection _ e.val = 1
-    rw [restrict_restrict, ← restrict_mul, Units.inv_mul, restrict_one]
+    rw [za, ← restrict_mul, Units.inv_mul, restrict_one]
 
 private theorem twoOpenSection_compatible {X : Scheme.{u}} (U : Bool → X.Opens)
     (e : Γ(X, U false ⊓ U true)ˣ) (a : ∀ i, Γ(X,U i))
     (ha : restrictSection inf_le_left (a false) =
       e.val * restrictSection inf_le_right (a true)) (i j : Bool) :
     restrictSection (U := U i ⊓ U j) inf_le_left (a i) =
-      (twoOpenTransition U e i j).val * restrictSection inf_le_right (a j) := by
+      (zR                U e i j).val * restrictSection inf_le_right (a j) := by
   cases i <;> cases j
-  · simp only [twoOpenTransition, Units.val_one, one_mul]
+  · simp only [zR, Units.val_one, one_mul]
   · exact ha
   · let W := U true ⊓ U false
     have h := congrArg (restrictSection (U := W) (flipInf U)) ha
-    rw [restrict_mul, restrict_restrict, restrict_restrict] at h
+    rw [restrict_mul, za, za] at h
     change restrictSection (U := W) inf_le_right (a false) =
       restrictSection (flipInf U) e.val * restrictSection inf_le_left (a true) at h
     change restrictSection (U := W) inf_le_left (a true) =
       restrictSection (flipInf U) (↑e⁻¹ : Γ(X, U false ⊓ U true)) * restrictSection inf_le_right (a false)
     rw [h, ← mul_assoc, ← restrict_mul, Units.inv_mul, restrict_one, one_mul]
-  · simp only [twoOpenTransition, Units.val_one, one_mul]
+  · simp only [zR, Units.val_one, one_mul]
 
 private theorem projective_of_two_affine_opens {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsProper f] [Subsingleton Y]
@@ -2682,7 +2682,7 @@ private theorem projective_of_two_affine_opens {X Y : Scheme.{u}} (f : X ⟶ Y)
   let L : LineBundle X := {
     trivializingOpen := fun x => U (c x)
     mem_trivializingOpen := hc
-    transition := fun x y => twoOpenTransition U e (c x) (c y)
+    transition := fun x y => zR U e (c x) (c y)
     cocycle := fun x y z => twoOpenTransition_cocycle U e (c x) (c y) (c z) }
   refine ⟨inferInstance, L, ?_⟩
   intro V _ x hx
@@ -2697,12 +2697,12 @@ private theorem projective_of_two_affine_opens {X Y : Scheme.{u}} (f : X ⟶ Y)
     compatible := by
       intro i j
       change restrictSection _ (restrictSection _ (a (c x) (c i))) =
-        (restrictSection _ (twoOpenTransition U e (c i) (c j)).val) ^ 1 *
+        (restrictSection _ (zR U e (c i) (c j)).val) ^ 1 *
           restrictSection _ (restrictSection _ (a (c x) (c j)))
-      rw [pow_one, restrict_restrict, restrict_restrict]
+      rw [pow_one, za, za]
       have hh := congrArg (restrictSection (U := W ⊓ (U (c i) ⊓ U (c j))) inf_le_right)
         (twoOpenSection_compatible U e (a (c x)) (ha (c x)) (c i) (c j))
-      rw [restrict_mul, restrict_restrict, restrict_restrict] at hh
+      rw [restrict_mul, za, za] at hh
       exact hh }
   refine ⟨1, Nat.zero_lt_one, s, U (c x), hU _, hc x, ?_⟩
   have hcoeff (y : X) : X.basicOpen (s.coeff y) = U (c x) ⊓ U (c y) := by
@@ -2718,7 +2718,7 @@ section RegularFractions
 variable {R : Type u} [CommRing R] [IsDomain R] {X : Scheme.{u}}
 
 private theorem primeFractionMap_injective (P : Ideal R) [P.IsPrime] :
-    Function.Injective (primeFractionMap P) := by
+    Function.Injective (qL               P) := by
   apply (IsLocalization.lift_injective_iff (M := P.primeCompl) _).mpr
   intro a b
   have hQ : Function.Injective (algebraMap R (Localization.AtPrime P)) :=
@@ -2728,11 +2728,11 @@ private theorem primeFractionMap_injective (P : Ideal R) [P.IsPrime] :
   exact ⟨fun e => congrArg _ (hQ e), fun e => congrArg _ ((IsFractionRing.injective R _) e)⟩
 
 private theorem regular_fraction (z : FractionRing R)
-    (h : ∀ p : PrimeSpectrum R, z ∈ Set.range (primeFractionMap p.asIdeal)) :
+    (h : ∀ p : PrimeSpectrum R, z ∈ Set.range (qL p.asIdeal)) :
     ∃ r : R, algebraMap R (FractionRing R) r = z := by
   obtain ⟨a, b, hb, hz⟩ := IsFractionRing.div_surjective R z
   have hbf : algebraMap R (FractionRing R) b ≠ 0 :=
-    (fractionUnit b (nonZeroDivisors.ne_zero hb)).ne_zero
+    (qW b (nonZeroDivisors.ne_zero hb)).ne_zero
   have hab : a ∈ Ideal.span ({b} : Set R) := by
     apply Ideal.mem_of_localization_maximal
     intro P hP
@@ -2740,25 +2740,25 @@ private theorem regular_fraction (z : FractionRing R)
     obtain ⟨w, hw⟩ := h ⟨P, inferInstance⟩
     rw [Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton]
     refine ⟨w, (primeFractionMap_injective P) ?_⟩
-    rw [map_mul, primeFractionMap_algebraMap, primeFractionMap_algebraMap]
+    rw [map_mul, qh, qh]
     change algebraMap R (FractionRing R) a =
-      algebraMap R (FractionRing R) b * primeFractionMap P w
+      algebraMap R (FractionRing R) b * qL P w
     rw [hw, ← hz, mul_comm]
     exact (div_mul_cancel₀ _ hbf).symm
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton.mp hab
   refine ⟨r, ?_⟩
   rw [← hz, hr, map_mul, mul_comm, mul_div_cancel_right₀ _ hbf]
 
-private theorem regular_unit (z : FracUnit R)
+private theorem regular_unit (z : qY R)
     (h : ∀ p : PrimeSpectrum R, ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-      Units.map (primeFractionMap p.asIdeal).toMonoidHom w = z) :
+      Units.map (qL p.asIdeal).toMonoidHom w = z) :
     ∃ r : Rˣ, Units.map (algebraMap R (FractionRing R)).toMonoidHom r = z := by
   obtain ⟨a, ha⟩ := regular_fraction (z : FractionRing R) (fun p => by
     obtain ⟨w, hw⟩ := h p
     exact ⟨w, congrArg Units.val hw⟩)
-  obtain ⟨b, hb⟩ := regular_fraction ((z⁻¹ : FracUnit R) : FractionRing R) (fun p => by
+  obtain ⟨b, hb⟩ := regular_fraction ((z⁻¹ : qY       R) : FractionRing R) (fun p => by
     obtain ⟨w, hw⟩ := h p
-    have hv : Units.map (primeFractionMap p.asIdeal).toMonoidHom w⁻¹ = z⁻¹ := by
+    have hv : Units.map (qL               p.asIdeal).toMonoidHom w⁻¹ = z⁻¹ := by
       rw [map_inv, hw]
     exact ⟨↑w⁻¹, congrArg Units.val hv⟩)
   have hab : a * b = 1 := by
@@ -2772,13 +2772,13 @@ section FrameComparison
 
 variable {R S : Type u} [CommRing R] [IsDomain R] [CommRing S] [IsDomain S] {X : Scheme.{u}}
 
-private def mapFraction (g : R →+* S) (h : Function.Injective g) :
+private def qc (g : R →+* S) (h : Function.Injective g) :
     FractionRing R →+* FractionRing S :=
   IsFractionRing.lift (g := (algebraMap S (FractionRing S)).comp g)
     ((IsFractionRing.injective S _).comp h)
 
 private theorem mapFraction_apply (g : R →+* S) (h : Function.Injective g) (r : R) :
-    mapFraction g h (algebraMap R (FractionRing R) r) =
+    qc g h (algebraMap R (FractionRing R) r) =
       algebraMap S (FractionRing S) (g r) := IsFractionRing.lift_algebraMap _ _
 
 private def mapAtPrime (g : R →+* S) (q : PrimeSpectrum S) :
@@ -2789,19 +2789,19 @@ private def mapAtPrime (g : R →+* S) (q : PrimeSpectrum S) :
       (Localization.AtPrime q.asIdeal) q.asIdeal (g r)).mpr r.property)
 
 private theorem mapAtPrime_fraction (g : R →+* S) (h : Function.Injective g) (q : PrimeSpectrum S) :
-    (primeFractionMap q.asIdeal).comp (mapAtPrime g q) =
-      (mapFraction g h).comp (primeFractionMap (PrimeSpectrum.comap g q).asIdeal) := by
+    (qL q.asIdeal).comp (mapAtPrime g q) =
+      (qc          g h).comp (qL               (PrimeSpectrum.comap g q).asIdeal) := by
   apply IsLocalization.ringHom_ext ((PrimeSpectrum.comap g q).asIdeal.primeCompl)
   ext r
-  change primeFractionMap q.asIdeal (mapAtPrime g q (algebraMap R _ r)) =
-    mapFraction g h (primeFractionMap (PrimeSpectrum.comap g q).asIdeal (algebraMap R _ r))
+  change qL q.asIdeal (mapAtPrime g q (algebraMap R _ r)) =
+    qc g h (qL (PrimeSpectrum.comap g q).asIdeal (algebraMap R _ r))
   have he : mapAtPrime g q (algebraMap R _ r) = algebraMap S _ (g r) :=
     IsLocalization.lift_eq _ _
-  rw [he, primeFractionMap_algebraMap, primeFractionMap_algebraMap, mapFraction_apply]
+  rw [he, qh, qh, mapFraction_apply]
 
 private theorem mapFraction_generic (g : R →+* S) (h : Function.Injective g) :
-    Spec.map (CommRingCat.ofHom (mapFraction g h)) ≫ genericToSpec R =
-      genericToSpec S ≫ Spec.map (CommRingCat.ofHom g) := by
+    Spec.map (CommRingCat.ofHom (qc g h)) ≫ qu R =
+      qu            S ≫ Spec.map (CommRingCat.ofHom g) := by
   rw [← Spec.map_comp, ← Spec.map_comp]
   congr 1
   exact CommRingCat.hom_ext (RingHom.ext (mapFraction_apply g h))
@@ -2816,61 +2816,61 @@ private theorem genericFrameValue_map (L : LineBundle X) (g : R →+* S)
     (hg : Function.Injective g) (f : Spec (CommRingCat.of R) ⟶ X)
     (i : X) (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i)
     (hj : (Spec.map (CommRingCat.ofHom g) ≫ f) (⊥ : PrimeSpectrum S) ∈ L.trivializingOpen i) :
-    Units.map (mapFraction g hg).toMonoidHom (genericFrameValue L f i hi) =
-      genericFrameValue L (Spec.map (CommRingCat.ofHom g) ≫ f) i hj := by
+    Units.map (qc g hg).toMonoidHom (qa L f i hi) =
+      qa                L (Spec.map (CommRingCat.ofHom g) ≫ f) i hj := by
   let j := f (⊥ : PrimeSpectrum R)
   have e : (Spec.map (CommRingCat.ofHom g) ≫ f) (⊥ : PrimeSpectrum S) = j :=
     congrArg f (specMap_genericPoint g hg)
   let U := L.trivializingOpen i ⊓ L.trivializingOpen j
-  let a := mapFraction g hg
-  let f₀ := genericToSpec R ≫ f
-  let f₁ := genericToSpec S ≫ (Spec.map (CommRingCat.ofHom g) ≫ f)
+  let a := qc g hg
+  let f₀ := qu R ≫ f
+  let f₁ := qu S ≫ (Spec.map (CommRingCat.ofHom g) ≫ f)
   have hf : Spec.map (CommRingCat.ofHom a) ≫ f₀ = f₁ := by
     dsimp only [a, f₀, f₁]
     rw [← Category.assoc, mapFraction_generic, Category.assoc]
-  have h₀ : ⊤ ≤ f₀ ⁻¹ᵁ U := generic_eval_mem f _ ⟨hi, L.mem_trivializingOpen j⟩
-  have h₁ : ⊤ ≤ f₁ ⁻¹ᵁ U := generic_eval_mem (Spec.map (CommRingCat.ofHom g) ≫ f) _
+  have h₀ : ⊤ ≤ f₀ ⁻¹ᵁ U := qq f _ ⟨hi, L.mem_trivializingOpen j⟩
+  have h₁ : ⊤ ≤ f₁ ⁻¹ᵁ U := qq (Spec.map (CommRingCat.ofHom g) ≫ f) _
     ⟨hj, e ▸ L.mem_trivializingOpen _⟩
   apply Units.ext
   have he (j' : X) (h : j' = j) (hh : ⊤ ≤ f₁ ⁻¹ᵁ (L.trivializingOpen i ⊓ L.trivializingOpen j')) :
-      evalSpec f₁ hh (L.transition i j').val = evalSpec f₁ h₁ (L.transition i j).val := by
+      qn       f₁ hh (L.transition i j').val = qn       f₁ h₁ (L.transition i j).val := by
     subst j'
     rfl
   let j' := (Spec.map (CommRingCat.ofHom g) ≫ f) (⊥ : PrimeSpectrum S)
-  change a (evalSpec f₀ h₀ (L.transition i j).val) =
-    evalSpec f₁ (range_inf f₁ (generic_eval_mem _ _ hj)
-      (generic_eval_mem _ _ (L.mem_trivializingOpen j'))) (L.transition i j').val
+  change a (qn f₀ h₀ (L.transition i j).val) =
+    qn f₁ (zi f₁ (qq _ _ hj)
+      (qq _ _ (L.mem_trivializingOpen j'))) (L.transition i j').val
   rw [he j' e _]
   let h₂ : ⊤ ≤ (Spec.map (CommRingCat.ofHom a) ≫ f₀) ⁻¹ᵁ U := hf.symm ▸ h₁
   rw [← evalSpec_comp f₀ a h₀ h₂]
   exact evalSpec_congr hf U h₂ h₁ _
 
-private def IsAffineFrame (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
-    (b : FracUnit R) : Prop :=
+private def zJ (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
+    (b : qY R) : Prop :=
   ∀ (p : PrimeSpectrum R) (i : X) (hi : f p ∈ L.trivializingOpen i),
     ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-      Units.map (primeFractionMap p.asIdeal).toMonoidHom w =
-        genericFrameValue L f i (generic_mem_of_mem f p hi) / b
+      Units.map (qL p.asIdeal).toMonoidHom w =
+        qa L f i (qf f p hi) / b
 
 private theorem localized_frame (L : LineBundle X) (g : R →+* S)
     (hg : Function.Injective g) (f : Spec (CommRingCat.of R) ⟶ X)
-    (b : FracUnit R) (hb : IsAffineFrame L f b) :
-    IsAffineFrame L (Spec.map (CommRingCat.ofHom g) ≫ f)
-      (Units.map (mapFraction g hg).toMonoidHom b) := by
+    (b : qY R) (hb : zJ L f b) :
+    zJ L (Spec.map (CommRingCat.ofHom g) ≫ f)
+      (Units.map (qc          g hg).toMonoidHom b) := by
   intro q i hi
   let p := PrimeSpectrum.comap g q
   obtain ⟨w, hw⟩ := hb p i hi
   refine ⟨Units.map (mapAtPrime g q).toMonoidHom w, ?_⟩
   have he := congrArg (fun k : _ →+* _ => Units.map k.toMonoidHom w)
     (mapAtPrime_fraction g hg q)
-  change Units.map (primeFractionMap q.asIdeal).toMonoidHom
+  change Units.map (qL q.asIdeal).toMonoidHom
     (Units.map (mapAtPrime g q).toMonoidHom w) =
-      Units.map (mapFraction g hg).toMonoidHom
-      (Units.map (primeFractionMap p.asIdeal).toMonoidHom w) at he
+      Units.map (qc g hg).toMonoidHom
+      (Units.map (qL p.asIdeal).toMonoidHom w) at he
   rw [he, hw, map_div, genericFrameValue_map]
 
 private theorem affine_frame_ratio (L : LineBundle X) (f : Spec (CommRingCat.of R) ⟶ X)
-    (b c : FracUnit R) (hb : IsAffineFrame L f b) (hc : IsAffineFrame L f c) :
+    (b c : qY R) (hb : zJ L f b) (hc : zJ L f c) :
     ∃ v : Rˣ, Units.map (algebraMap R (FractionRing R)).toMonoidHom v = b / c := by
   apply regular_unit
   intro q
@@ -2882,241 +2882,241 @@ private theorem affine_frame_ratio (L : LineBundle X) (f : Spec (CommRingCat.of 
 
 end FrameComparison
 
-private abbrev doubledVertex (k : Type u) [Field k] (t : Bool) : doubledCone k :=
-  (constantDoubledCover k).f t (coneVertex k)
+private abbrev qj (k : Type u) [Field k] (t : Bool) : qT k :=
+  (qO k).f t (zg k)
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private def counterexample_vertex_fiber_iso (k : Type u) [Field k] (t : Bool) :
-    vertexFiber k t ≅ (counterexampleMap k).fiber (doubledVertex k t) := by
-  let b : cone k ⟶ doubledCone k := (constantDoubledCover k).f t
-  letI : IsOpenImmersion b := constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι t
-  let x : cone k := (vertexMap k) (IsLocalRing.closedPoint k)
+private def qe (k : Type u) [Field k] (t : Bool) :
+    vertexFiber k t ≅ (qH                k).fiber (qj            k t) := by
+  let b : cone k ⟶ qT k := (qO k).f t
+  letI : IsOpenImmersion b := qk (qF k).ι (qF k).ι t
+  let x : cone k := (qy k) (IsLocalRing.closedPoint k)
   let z := b x
   let q : Spec (CommRingCat.of k) ⟶ Spec ((cone k).residueField x) :=
-    Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo (vertexMap k)))
+    Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo (qy k)))
   letI : IsIso q := spec_surjective_residue_isIso _ (coneResidue_surjective k)
-  let r : Spec ((cone k).residueField x) ⟶ Spec ((doubledCone k).residueField z) :=
+  let r : Spec ((cone k).residueField x) ⟶ Spec ((qT k).residueField z) :=
     Spec.map (b.residueFieldMap x)
   letI : IsIso (b.residueFieldMap x) := open_residue_isIso (f := b) (by infer_instance) x
   letI : IsIso r := by
     dsimp only [r]
     change IsIso (Scheme.Spec.map (b.residueFieldMap x).op)
     infer_instance
-  let e : Spec (CommRingCat.of k) ≅ Spec ((doubledCone k).residueField z) :=
+  let e : Spec (CommRingCat.of k) ≅ Spec ((qT k).residueField z) :=
     (asIso q) ≪≫ (asIso r)
-  have he : e.hom ≫ (doubledCone k).fromSpecResidueField z = vertexMap k ≫ b := by
+  have he : e.hom ≫ (qT          k).fromSpecResidueField z = qy        k ≫ b := by
     change (q ≫ Spec.map (b.residueFieldMap x)) ≫ _ = _
     rw [Category.assoc, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc]
     rw [Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]
-  let h := (IsPullback.of_hasPullback (resolutionMap k t) (vertexMap k)).paste_horiz
+  let h := (IsPullback.of_hasPullback (qG k t) (qy k)).paste_horiz
     (counterexample_pullback k t)
-  let p := pullback.snd (resolutionMap k t) (vertexMap k)
-  have hp : IsPullback (pullback.fst (resolutionMap k t) (vertexMap k) ≫ (counterexampleCover k).f t)
-      (p ≫ e.hom) (counterexampleMap k) ((doubledCone k).fromSpecResidueField z) := by
+  let p := pullback.snd (qG k t) (qy k)
+  have hp : IsPullback (pullback.fst (qG k t) (qy k) ≫ (qX k).f t)
+      (p ≫ e.hom) (qH                k) ((qT          k).fromSpecResidueField z) := by
     exact h.of_iso (Iso.refl _) (Iso.refl _) e (Iso.refl _) (by simp) (by simp [p])
       (by simp) (by simpa only [Iso.refl_hom, Category.comp_id] using he.symm)
   exact hp.isoPullback
 
 
-private abbrev lineOverlapRing (k : Type u) [Field k] :=
+private abbrev zH (k : Type u) [Field k] :=
   Localization.Away (Polynomial.X : Polynomial k)
 
-private abbrev lineOverlapIncl (k : Type u) [Field k] :
-    Polynomial k →+* lineOverlapRing k := algebraMap _ _
+private abbrev qr (k : Type u) [Field k] :
+    Polynomial k →+* zH k := algebraMap _ _
 
-private abbrev lineOverlapInv (k : Type u) [Field k] : lineOverlapRing k :=
+private abbrev zn (k : Type u) [Field k] : zH k :=
   IsLocalization.Away.invSelf (Polynomial.X : Polynomial k)
 
-private theorem lineOverlap_mul_inv (k : Type u) [Field k] :
-    lineOverlapIncl k Polynomial.X * lineOverlapInv k = 1 :=
+private theorem zo (k : Type u) [Field k] :
+    qr k Polynomial.X * zn k = 1 :=
   IsLocalization.Away.mul_invSelf _
 
-private def lineOverlapMaps (k : Type u) [Field k] : Bool → Polynomial k →+* lineOverlapRing k
-  | false => lineOverlapIncl k
-  | true => Polynomial.eval₂RingHom ((lineOverlapIncl k).comp Polynomial.C) (lineOverlapInv k)
+private def qQ (k : Type u) [Field k] : Bool → Polynomial k →+* zH k
+  | false => qr k
+  | true => Polynomial.eval₂RingHom ((qr k).comp Polynomial.C) (zn k)
 
-private def lineOverlapFromResolution (k : Type u) [Field k] :
-    overlapRing k →+* lineOverlapRing k :=
-  IsLocalization.Away.lift (chartSlope k)
-    (g := (lineOverlapIncl k).comp (chartZeroSection k))
-    (by change IsUnit (lineOverlapIncl k (chartZeroSection k (chartSlope k)))
-        rw [show chartZeroSection k (chartSlope k) = Polynomial.X by simp [chartZeroSection]]
-        exact isUnit_iff_exists_inv.mpr ⟨_, lineOverlap_mul_inv k⟩)
+private def qm (k : Type u) [Field k] :
+    qP k →+* zH k :=
+  IsLocalization.Away.lift (qE k)
+    (g := (qr k).comp (qD k))
+    (by change IsUnit (qr k (qD k (qE k)))
+        rw [show qD               k (qE         k) = Polynomial.X by simp [qD]]
+        exact isUnit_iff_exists_inv.mpr ⟨_, zo k⟩)
 
-private theorem lineOverlapFromResolution_apply (k : Type u) [Field k] (r : resolutionChart k) :
-    lineOverlapFromResolution k (overlapIncl k r) = lineOverlapIncl k (chartZeroSection k r) :=
+private theorem zF (k : Type u) [Field k] (r : qA k) :
+    qm k (qK k r) = qr k (qD k r) :=
   IsLocalization.Away.lift_eq _ _ _
 
 private theorem lineOverlapFromResolution_inv (k : Type u) [Field k] :
-    lineOverlapFromResolution k (inverseSlope k) = lineOverlapInv k := by
-  have h := congrArg (lineOverlapFromResolution k) (slope_mul_inverse k)
-  rw [map_mul, map_one, lineOverlapFromResolution_apply] at h
-  rw [show chartZeroSection k (chartSlope k) = Polynomial.X by simp [chartZeroSection]] at h
+    qm                        k (zU           k) = zn             k := by
+  have h := congrArg (qm k) (zS k)
+  rw [map_mul, map_one, zF] at h
+  rw [show qD               k (qE         k) = Polynomial.X by simp [qD]] at h
   calc
-    _ = (lineOverlapInv k * lineOverlapIncl k Polynomial.X) *
-        lineOverlapFromResolution k (inverseSlope k) := by rw [mul_comm (lineOverlapInv k), lineOverlap_mul_inv, one_mul]
+    _ = (zn k * qr k Polynomial.X) *
+        qm                        k (zU           k) := by rw [mul_comm (zn k), zo, one_mul]
     _ = _ := by rw [mul_assoc, h, mul_one]
 
 private theorem lineOverlap_chart_comm (k : Type u) [Field k] (i : Bool) :
-    Spec.map (CommRingCat.ofHom (lineOverlapMaps k i)) ≫ chartZeroImmersion k =
-      Spec.map (CommRingCat.ofHom (lineOverlapFromResolution k)) ≫ resolutionOverlap k i := by
+    Spec.map (CommRingCat.ofHom (qQ k i)) ≫ zE k =
+      Spec.map (CommRingCat.ofHom (qm                        k)) ≫ resolutionOverlap k i := by
   cases i
   · rw [← Spec.map_comp]
-    change _ = Spec.map (CommRingCat.ofHom (lineOverlapFromResolution k)) ≫ chartInl k
+    change _ = Spec.map (CommRingCat.ofHom (qm k)) ≫ zK k
     rw [← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
-    exact RingHom.ext (fun r => (lineOverlapFromResolution_apply k r).symm)
+    exact RingHom.ext (fun r => (zF k r).symm)
   · rw [← Spec.map_comp]
-    change _ = Spec.map (CommRingCat.ofHom (lineOverlapFromResolution k)) ≫
-      (Spec.map (CommRingCat.ofHom (overlapSwap k)) ≫ chartInl k)
+    change _ = Spec.map (CommRingCat.ofHom (qm k)) ≫
+      (Spec.map (CommRingCat.ofHom (qb k)) ≫ zK k)
     rw [← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     apply MvPolynomial.ringHom_ext
     · intro r
-      change (lineOverlapMaps k true) (chartZeroSection k (MvPolynomial.C r)) =
-        lineOverlapFromResolution k (overlapSwap k (overlapIncl k (MvPolynomial.C r)))
-      rw [overlapSwap_apply, overlapSwapChart, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
-        lineOverlapFromResolution_apply]
-      simp [chartZeroSection, lineOverlapMaps]
+      change (qQ k true) (qD k (MvPolynomial.C r)) =
+        qm k (qb k (qK k (MvPolynomial.C r)))
+      rw [zb, qJ, MvPolynomial.eval₂Hom_C, RingHom.comp_apply,
+        zF]
+      simp [qD, qQ]
     · intro j
-      change (lineOverlapMaps k true) (chartZeroSection k (MvPolynomial.X j)) =
-        lineOverlapFromResolution k (overlapSwap k (overlapIncl k (MvPolynomial.X j)))
-      rw [overlapSwap_apply, overlapSwapChart, MvPolynomial.eval₂Hom_X']
+      change (qQ k true) (qD k (MvPolynomial.X j)) =
+        qm k (qb k (qK k (MvPolynomial.X j)))
+      rw [zb, qJ, MvPolynomial.eval₂Hom_X']
       cases j with
       | none =>
         rw [lineOverlapFromResolution_inv]
-        simp [chartZeroSection, lineOverlapMaps]
+        simp [qD, qQ]
       | some j =>
-        rw [map_mul, lineOverlapFromResolution_apply, lineOverlapFromResolution_apply]
-        simp [chartZeroSection, lineOverlapMaps]
+        rw [map_mul, zF, zF]
+        simp [qD, qQ]
 
 private theorem lineOverlap_fiber_comm (k : Type u) [Field k] (t : Bool) :
-    Spec.map (CommRingCat.ofHom (lineOverlapMaps k false)) ≫ vertexFiberChart k t false =
-      Spec.map (CommRingCat.ofHom (lineOverlapMaps k true)) ≫ vertexFiberChart k t true := by
+    Spec.map (CommRingCat.ofHom (qQ k false)) ≫ qI k t false =
+      Spec.map (CommRingCat.ofHom (qQ              k true)) ≫ qI               k t true := by
   apply pullback.hom_ext
-  · simp only [Category.assoc, vertexFiberChart, pullback.lift_fst]
-    rw [← Category.assoc, ← Category.assoc (Spec.map (CommRingCat.ofHom (lineOverlapMaps k true))),
+  · simp only [Category.assoc, qI, pullback.lift_fst]
+    rw [← Category.assoc, ← Category.assoc (Spec.map (CommRingCat.ofHom (qQ k true))),
       lineOverlap_chart_comm, lineOverlap_chart_comm, Category.assoc, Category.assoc,
-      resolutionOverlap_comm k false true]
-  · simp only [Category.assoc, vertexFiberChart, pullback.lift_snd]
+      zk k false true]
+  · simp only [Category.assoc, qI, pullback.lift_snd]
     rw [← Spec.map_comp, ← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     ext r
-    change lineOverlapMaps k false (Polynomial.C r) = lineOverlapMaps k true (Polynomial.C r)
-    simp [lineOverlapMaps]
+    change qQ k false (Polynomial.C r) = qQ k true (Polynomial.C r)
+    simp [qQ]
 
 private instance vertexFiberChart_open (k : Type u) [Field k] (t i : Bool) :
-    IsOpenImmersion (vertexFiberChart k t i) :=
+    IsOpenImmersion (qI k t i) :=
   (vertexFiberCover k t).map_prop i
 
 private theorem vertexFiberChart_cross_preimage (k : Type u) [Field k] (t i j : Bool)
     (hij : i ≠ j) :
-    (vertexFiberChart k t i) ⁻¹ᵁ (vertexFiberChart k t j).opensRange =
+    (qI k t i) ⁻¹ᵁ (qI k t j).opensRange =
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k) := by
   ext x
-  change vertexFiberChart k t i x ∈ Set.range (vertexFiberChart k t j) ↔ _
-  have h := (vertexFiberChart_isPullback k t i).w
-  have hf : pullback.fst (resolutionMap k t) (vertexMap k) (vertexFiberChart k t i x) =
-      (resolutionCover k).f i (chartZeroImmersion k x) :=
+  change qI k t i x ∈ Set.range (qI k t j) ↔ _
+  have h := (zQ k t i).w
+  have hf : pullback.fst (qG k t) (qy k) (qI k t i x) =
+      (qB k).f i (zE k x) :=
     congrFun (congrArg (fun f : _ ⟶ _ => (f : _ → _)) h) x
-  have hr : vertexFiberChart k t i x ∈ Set.range (vertexFiberChart k t j) ↔
-      (resolutionCover k).f i (chartZeroImmersion k x) ∈ Set.range ((resolutionCover k).f j) := by
+  have hr : qI k t i x ∈ Set.range (qI k t j) ↔
+      (qB              k).f i (zE                 k x) ∈ Set.range ((qB              k).f j) := by
     constructor
     · rintro ⟨z, hz⟩
-      refine ⟨chartZeroImmersion k z, ?_⟩
+      refine ⟨zE k z, ?_⟩
       have hh := congrFun (congrArg (fun f : _ ⟶ _ => (f : _ → _))
-        (vertexFiberChart_isPullback k t j).w) z
-      exact hh.symm.trans ((congrArg (pullback.fst (resolutionMap k t) (vertexMap k)) hz).trans hf)
+        (zQ k t j).w) z
+      exact hh.symm.trans ((congrArg (pullback.fst (qG k t) (qy k)) hz).trans hf)
     · rintro ⟨z, hz⟩
       obtain ⟨w, hw, _⟩ := Scheme.exists_preimage_of_isPullback
-        (vertexFiberChart_isPullback k t j) (vertexFiberChart k t i x) z (hf.trans hz.symm)
+        (zQ k t j) (qI k t i x) z (hf.trans hz.symm)
       exact ⟨w, hw⟩
   rw [hr, gluing_cross_range _ _ _ _ hij.symm]
-  have hh : Set.range (if i then chartInr k else chartInl k) =
-      ((PrimeSpectrum.basicOpen (chartSlope k)).1 : Set (Spec (CommRingCat.of (resolutionChart k)))) := by
+  have hh : Set.range (if i then chartInr k else zK k) =
+      ((PrimeSpectrum.basicOpen (qE         k)).1 : Set (Spec (CommRingCat.of (qA              k)))) := by
     cases i
-    · exact resolutionOverlap_range k false
-    · exact resolutionOverlap_range k true
+    · exact zh k false
+    · exact zh k true
   rw [hh]
-  change chartZeroSection k (chartSlope k) ∉ x.asIdeal ↔ Polynomial.X ∉ x.asIdeal
-  simp [chartZeroSection]
+  change qD k (qE k) ∉ x.asIdeal ↔ Polynomial.X ∉ x.asIdeal
+  simp [qD]
 
 private theorem lineOverlapMap_X (k : Type u) [Field k] :
-    lineOverlapMaps k true Polynomial.X = lineOverlapInv k := by simp [lineOverlapMaps]
+    qQ              k true Polynomial.X = zn             k := by simp [qQ]
 
-private def lineOverlapSwap (k : Type u) [Field k] : lineOverlapRing k →+* lineOverlapRing k :=
-  IsLocalization.Away.lift (Polynomial.X : Polynomial k) (g := lineOverlapMaps k true) (by
+private def zB (k : Type u) [Field k] : zH k →+* zH k :=
+  IsLocalization.Away.lift (Polynomial.X : Polynomial k) (g := qQ              k true) (by
     rw [lineOverlapMap_X]
-    exact isUnit_iff_exists_inv.mpr ⟨lineOverlapIncl k Polynomial.X,
-      (mul_comm _ _).trans (lineOverlap_mul_inv k)⟩)
+    exact isUnit_iff_exists_inv.mpr ⟨qr k Polynomial.X,
+      (mul_comm _ _).trans (zo k)⟩)
 
 private theorem lineOverlapSwap_apply (k : Type u) [Field k] (p : Polynomial k) :
-    lineOverlapSwap k (lineOverlapIncl k p) = lineOverlapMaps k true p :=
+    zB k (qr k p) = qQ k true p :=
   IsLocalization.Away.lift_eq _ _ _
 
 private theorem lineOverlapSwap_inverse (k : Type u) [Field k] :
-    lineOverlapSwap k (lineOverlapInv k) = lineOverlapIncl k Polynomial.X := by
-  have h := congrArg (lineOverlapSwap k) (lineOverlap_mul_inv k)
+    zB              k (zn             k) = qr              k Polynomial.X := by
+  have h := congrArg (zB k) (zo k)
   rw [map_mul, map_one, lineOverlapSwap_apply, lineOverlapMap_X] at h
   calc
-    _ = (lineOverlapIncl k Polynomial.X * lineOverlapInv k) * lineOverlapSwap k (lineOverlapInv k) := by
-      rw [lineOverlap_mul_inv, one_mul]
+    _ = (qr              k Polynomial.X * zn             k) * zB              k (zn             k) := by
+      rw [zo, one_mul]
     _ = _ := by rw [mul_assoc, h, mul_one]
 
-private def lineOverlapSwapEquiv (k : Type u) [Field k] : lineOverlapRing k ≃+* lineOverlapRing k :=
-  RingEquiv.ofBijective (lineOverlapSwap k) (show Function.Involutive (lineOverlapSwap k) from by
-    have h : (lineOverlapSwap k).comp (lineOverlapSwap k) = RingHom.id _ := by
+private def lineOverlapSwapEquiv (k : Type u) [Field k] : zH k ≃+* zH k :=
+  RingEquiv.ofBijective (zB              k) (show Function.Involutive (zB              k) from by
+    have h : (zB              k).comp (zB              k) = RingHom.id _ := by
       apply IsLocalization.ringHom_ext (Submonoid.powers (Polynomial.X : Polynomial k))
       apply Polynomial.ringHom_ext
       · intro r
-        change lineOverlapSwap k (lineOverlapSwap k (lineOverlapIncl k (Polynomial.C r))) =
-          lineOverlapIncl k (Polynomial.C r)
-        simp [lineOverlapSwap_apply, lineOverlapMaps]
-      · change lineOverlapSwap k (lineOverlapSwap k (lineOverlapIncl k Polynomial.X)) =
-          lineOverlapIncl k Polynomial.X
+        change zB k (zB k (qr k (Polynomial.C r))) =
+          qr k (Polynomial.C r)
+        simp [lineOverlapSwap_apply, qQ]
+      · change zB k (zB k (qr k Polynomial.X)) =
+          qr k Polynomial.X
         rw [lineOverlapSwap_apply, lineOverlapMap_X, lineOverlapSwap_inverse]
     intro z
     exact DFunLike.congr_fun h z).bijective
 
 private theorem lineOverlapMap_true_comp (k : Type u) [Field k] :
-    Spec.map (CommRingCat.ofHom (lineOverlapMaps k true)) =
+    Spec.map (CommRingCat.ofHom (qQ k true)) =
       (Scheme.Spec.mapIso (lineOverlapSwapEquiv k).toCommRingCatIso.op).hom ≫
-        Spec.map (CommRingCat.ofHom (lineOverlapMaps k false)) := by
-  change _ = Spec.map (CommRingCat.ofHom (lineOverlapSwap k)) ≫
-    Spec.map (CommRingCat.ofHom (lineOverlapMaps k false))
+        Spec.map (CommRingCat.ofHom (qQ              k false)) := by
+  change _ = Spec.map (CommRingCat.ofHom (zB k)) ≫
+    Spec.map (CommRingCat.ofHom (qQ k false))
   rw [← Spec.map_comp]
   congr 1
   exact CommRingCat.hom_ext (RingHom.ext (fun r => (lineOverlapSwap_apply k r).symm))
 
 private instance lineOverlapMaps_open (k : Type u) [Field k] (i : Bool) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (lineOverlapMaps k i))) := by
+    IsOpenImmersion (Spec.map (CommRingCat.ofHom (qQ              k i))) := by
   cases i
   · exact Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (Polynomial k))
       Polynomial.X
   · rw [lineOverlapMap_true_comp]
-    letI : IsOpenImmersion (Spec.map (CommRingCat.ofHom (lineOverlapMaps k false))) :=
+    letI : IsOpenImmersion (Spec.map (CommRingCat.ofHom (qQ k false))) :=
       Scheme.isOpenImmersion_SpecMap_localizationAway (R := CommRingCat.of (Polynomial k)) Polynomial.X
     infer_instance
 
 private theorem lineOverlapMaps_range (k : Type u) [Field k] (i : Bool) :
-    (Spec.map (CommRingCat.ofHom (lineOverlapMaps k i))).opensRange =
+    (Spec.map (CommRingCat.ofHom (qQ k i))).opensRange =
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k) := by
-  have h : (Spec.map (CommRingCat.ofHom (lineOverlapMaps k false))).opensRange =
+  have h : (Spec.map (CommRingCat.ofHom (qQ k false))).opensRange =
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k) :=
     TopologicalSpace.Opens.ext (PrimeSpectrum.localization_away_comap_range _ _)
   cases i
   · exact h
   · have e := lineOverlapMap_true_comp k
     let I := Scheme.Spec.mapIso (lineOverlapSwapEquiv k).toCommRingCatIso.op
-    change (Spec.map (CommRingCat.ofHom (lineOverlapMaps k true))).opensRange = _
+    change (Spec.map (CommRingCat.ofHom (qQ k true))).opensRange = _
     exact TopologicalSpace.Opens.ext (by
-      change Set.range (Spec.map (CommRingCat.ofHom (lineOverlapMaps k true))) = _
+      change Set.range (Spec.map (CommRingCat.ofHom (qQ k true))) = _
       rw [e]
-      change Set.range ((Spec.map (CommRingCat.ofHom (lineOverlapMaps k false))) ∘ I.hom) = _
+      change Set.range ((Spec.map (CommRingCat.ofHom (qQ k false))) ∘ I.hom) = _
       have hI : Set.range I.hom = Set.univ := by
         rw [Set.range_eq_univ]
         intro z
@@ -3126,26 +3126,26 @@ private theorem lineOverlapMaps_range (k : Type u) [Field k] (i : Bool) :
 
 private theorem vertexFiber_irreducible (k : Type u) [Field k] (t : Bool) :
     IrreducibleSpace (vertexFiber k t) := by
-  let d := Spec.map (CommRingCat.ofHom (lineOverlapMaps k true))
-  let a := lineOverlapIncl k
-  have hinj : Function.Injective a := IsLocalization.injective (lineOverlapRing k)
+  let d := Spec.map (CommRingCat.ofHom (qQ k true))
+  let a := qr k
+  have hinj : Function.Injective a := IsLocalization.injective (zH k)
     (powers_le_nonZeroDivisors_of_noZeroDivisors Polynomial.X_ne_zero)
-  letI : Nontrivial (lineOverlapRing k) := hinj.nontrivial
-  letI : Nonempty (Spec (CommRingCat.of (lineOverlapRing k))) := by
-    obtain ⟨P, hP⟩ := Ideal.exists_maximal (lineOverlapRing k)
+  letI : Nontrivial (zH k) := hinj.nontrivial
+  letI : Nonempty (Spec (CommRingCat.of (zH              k))) := by
+    obtain ⟨P, hP⟩ := Ideal.exists_maximal (zH k)
     letI := hP
     exact ⟨⟨P, inferInstance⟩⟩
   have hd : DenseRange d := d.isOpenEmbedding.isOpenMap.denseRange_of_isPreirreducibleSpace d
-  have hr : vertexFiberChart k t true '' Set.range d ⊆ Set.range (vertexFiberChart k t false) := by
+  have hr : qI               k t true '' Set.range d ⊆ Set.range (qI               k t false) := by
     rintro _ ⟨_, ⟨w, rfl⟩, rfl⟩
-    exact ⟨Spec.map (CommRingCat.ofHom (lineOverlapMaps k false)) w,
+    exact ⟨Spec.map (CommRingCat.ofHom (qQ k false)) w,
       congrFun (congrArg (fun g : _ ⟶ _ => (g : _ → _)) (lineOverlap_fiber_comm k t)) w⟩
-  have h : closure (Set.range (vertexFiberChart k t false)) = Set.univ := by
+  have h : closure (Set.range (qI               k t false)) = Set.univ := by
     refine Set.eq_univ_of_forall fun z => ?_
     obtain ⟨i, x, rfl⟩ := (vertexFiberCover k t).exists_eq z
     cases i
     · exact subset_closure ⟨x, rfl⟩
-    · have hs := image_closure_subset_closure_image (vertexFiberChart k t true).continuous
+    · have hs := image_closure_subset_closure_image (qI k t true).continuous
         (s := Set.range d)
       rw [hd.closure_range, Set.image_univ] at hs
       exact closure_mono hr (hs ⟨x, rfl⟩)
@@ -3153,7 +3153,7 @@ private theorem vertexFiber_irreducible (k : Type u) [Field k] (t : Bool) :
   change IsIrreducible (Set.univ : Set (vertexFiber k t))
   rw [← h]
   have hh := (IrreducibleSpace.isIrreducible_univ (polyChart k)).image
-    (vertexFiberChart k t false) (vertexFiberChart k t false).continuous.continuousOn
+    (qI k t false) (qI k t false).continuous.continuousOn
   rw [Set.image_univ] at hh
   exact hh.closure
 
@@ -3161,8 +3161,8 @@ private theorem vertexFiber_nontrivial (k : Type u) [Field k] (t : Bool) :
     Nontrivial (vertexFiber k t) := by
   let p : PrimeSpectrum (Polynomial k) :=
     ⟨Ideal.span {Polynomial.X}, (Ideal.span_singleton_prime Polynomial.X_ne_zero).mpr Polynomial.prime_X⟩
-  refine ⟨⟨vertexFiberChart k t false p, vertexFiberChart k t false (⊥ : PrimeSpectrum (Polynomial k)), fun h => ?_⟩⟩
-  have e := (vertexFiberChart k t false).isOpenEmbedding.injective h
+  refine ⟨⟨qI k t false p, qI k t false (⊥ : PrimeSpectrum (Polynomial k)), fun h => ?_⟩⟩
+  have e := (qI k t false).isOpenEmbedding.injective h
   have hx : Polynomial.X ∈ p.asIdeal := Ideal.subset_span (Set.mem_singleton _)
   exact Polynomial.X_ne_zero (Ideal.mem_bot.mp (e ▸ hx))
 
@@ -3171,16 +3171,16 @@ private theorem vertexFiber_not_affine (k : Type u) [Field k] (t : Bool) :
   letI := resolution_proper k t
   letI := vertexFiber_irreducible k t
   letI := vertexFiber_nontrivial k t
-  exact not_affine_of_proper_over_field (pullback.snd (resolutionMap k t) (vertexMap k))
+  exact not_affine_of_proper_over_field (pullback.snd (qG k t) (qy k))
 
 private theorem evalSpec_range_bijective {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) [IsOpenImmersion f]
     (U : X.Opens) (hU : U = f.opensRange) (h : ⊤ ≤ f ⁻¹ᵁ U) :
-    Function.Bijective (evalSpec f h) := by
+    Function.Bijective (qn       f h) := by
   rw [← f.image_top_eq_opensRange] at hU
   subst U
   have hh : (f.appIso ⊤).hom = f.appLE (f ''ᵁ ⊤) ⊤ h := f.appIso_hom' _
-  unfold evalSpec
+  unfold qn
   rw [← hh]
   exact (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv.bijective.comp
     ((f.appIso ⊤).commRingCatIsoToRingEquiv.bijective)
@@ -3189,17 +3189,17 @@ set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem basicOpen_evalSpec {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : Spec (CommRingCat.of R) ⟶ X) {U : X.Opens} (h : ⊤ ≤ f ⁻¹ᵁ U) (r : Γ(X,U)) :
-    f ⁻¹ᵁ X.basicOpen r = PrimeSpectrum.basicOpen (evalSpec f h r) := by
+    f ⁻¹ᵁ X.basicOpen r = PrimeSpectrum.basicOpen (qn       f h r) := by
   ext p
   change PrimeSpectrum R at p
   letI : p.asIdeal.IsPrime := p.isPrime
-  change f p ∈ X.basicOpen r ↔ evalSpec f h r ∉ p.asIdeal
-  let g := atPrimeToSpec p ≫ f
+  change f p ∈ X.basicOpen r ↔ qn f h r ∉ p.asIdeal
+  let g := zu p ≫ f
   have hp : g (IsLocalRing.closedPoint _) = f p := congrArg f (atPrimeToSpec_point p)
   have hg : ⊤ ≤ g ⁻¹ᵁ U := fun _ _ => h trivial
   rw [← hp, evalSpec_basicOpen g hg]
   have he := evalSpec_comp f (algebraMap R (Localization.AtPrime p.asIdeal)) h hg r
-  rw [show evalSpec g hg r = _ from he]
+  rw [show qn g hg r = _ from he]
   exact IsLocalization.AtPrime.isUnit_to_map_iff _ p.asIdeal _
 
 set_option maxHeartbeats 1000000 in
@@ -3222,12 +3222,12 @@ private theorem projective_of_spec_charts {R S : Type u} [CommRing R] [CommRing 
     rw [← (c i).image_top_eq_opensRange, (c i).isAffineOpen_iff_of_isOpenImmersion]
     exact isAffineOpen_top _
   have hci (i : Bool) : ⊤ ≤ (c i) ⁻¹ᵁ U i := fun q _ => ⟨q, rfl⟩
-  let E (i : Bool) := evalSpec (c i) (hci i)
+  let E (i : Bool) := qn (c i) (hci i)
   have hE (i : Bool) : Function.Bijective (E i) := evalSpec_range_bijective _ _ rfl _
   choose z hz using fun i => (hE i).2 x
   have hzOpen (i j : Bool) (hij : i ≠ j) : X.basicOpen (z i) = U i ⊓ U j := by
     have he : (c i) ⁻¹ᵁ X.basicOpen (z i) = PrimeSpectrum.basicOpen x := by
-      rw [basicOpen_evalSpec (c i) (hci i), show evalSpec (c i) (hci i) (z i) = x from hz i]
+      rw [basicOpen_evalSpec (c i) (hci i), show qn (c i) (hci i) (z i) = x from hz i]
     have himg := (c i).image_preimage_eq_opensRange_inf (X.basicOpen (z i))
     have hle : X.basicOpen (z i) ≤ U i := X.basicOpen_le _
     rw [inf_eq_right.mpr hle, he] at himg
@@ -3241,7 +3241,7 @@ private theorem projective_of_spec_charts {R S : Type u} [CommRing R] [CommRing 
     rw [Scheme.Hom.opensRange_comp, show (d false).opensRange = _ from hr false,
       ← hcross false true (by decide), (c false).image_preimage_eq_opensRange_inf]
   have hgw : ⊤ ≤ g ⁻¹ᵁ W := fun q _ => hg ▸ ⟨q, rfl⟩
-  have he (i : Bool) (h : W ≤ U i) : evalSpec g hgw (restrictSection h (z i)) = a i x := by
+  have he (i : Bool) (h : W ≤ U i) : qn       g hgw (restrictSection h (z i)) = a i x := by
     rw [evalSpec_restrict]
     have e : g = d i ≫ c i := by cases i <;> first | rfl | exact hcomm
     let hh : ⊤ ≤ (d i ≫ c i) ⁻¹ᵁ U i := fun p _ => ⟨d i p, rfl⟩
@@ -3273,24 +3273,24 @@ private theorem projective_of_spec_charts {R S : Type u} [CommRing R] [CommRing 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_vertex_fiber_projective (k : Type u) [Field k] (t : Bool) :
-    ProjectiveMorphism ((counterexampleMap k).fiberToSpecResidueField (doubledVertex k t)) := by
+    ProjectiveMorphism ((qH                k).fiberToSpecResidueField (qj            k t)) := by
   letI := counterexample_proper k
-  letI : IsProper ((counterexampleMap k).fiberToSpecResidueField (doubledVertex k t)) := by
-    change IsProper (pullback.snd (counterexampleMap k)
-      ((doubledCone k).fromSpecResidueField (doubledVertex k t)))
+  letI : IsProper ((qH                k).fiberToSpecResidueField (qj            k t)) := by
+    change IsProper (pullback.snd (qH k)
+      ((qT k).fromSpecResidueField (qj k t)))
     infer_instance
-  let e := counterexample_vertex_fiber_iso k t
-  let c (i : Bool) := vertexFiberChart k t i ≫ e.hom
+  let e := qe k t
+  let c (i : Bool) := qI k t i ≫ e.hom
   letI (i : Bool) : IsOpenImmersion (c i) := by
     dsimp only [c]
     infer_instance
-  refine projective_of_spec_charts _ c ?_ (Polynomial.X : Polynomial k) (lineOverlapMaps k)
+  refine projective_of_spec_charts _ c ?_ (Polynomial.X : Polynomial k) (qQ k)
     (lineOverlapMaps_open k) (lineOverlapMaps_range k) ?_ ?_ ?_
   · intro z
     obtain ⟨i, p, hp⟩ := (vertexFiberCover k t).exists_eq (e.inv z)
     have hz : c i p = z := by
-      change e.hom (vertexFiberChart k t i p) = z
-      change vertexFiberChart k t i p = e.inv z at hp
+      change e.hom (qI k t i p) = z
+      change qI k t i p = e.inv z at hp
       rw [hp]
       exact congrFun (congrArg (fun g : _ ⟶ _ => (g : _ → _)) e.inv_hom_id) z
     cases i
@@ -3299,40 +3299,40 @@ private theorem counterexample_vertex_fiber_projective (k : Type u) [Field k] (t
   · intro i j hij
     rw [← vertexFiberChart_cross_preimage k t i j hij]
     ext p
-    change e.hom (vertexFiberChart k t i p) ∈ Set.range (c j) ↔
-      vertexFiberChart k t i p ∈ Set.range (vertexFiberChart k t j)
+    change e.hom (qI k t i p) ∈ Set.range (c j) ↔
+      qI k t i p ∈ Set.range (qI k t j)
     exact ⟨fun ⟨q, hq⟩ => ⟨q, e.hom.isOpenEmbedding.injective hq⟩,
       fun ⟨q, hq⟩ => ⟨q, congrArg e.hom hq⟩⟩
-  · change _ ≫ vertexFiberChart k t false ≫ e.hom = _ ≫ vertexFiberChart k t true ≫ e.hom
+  · change _ ≫ qI k t false ≫ e.hom = _ ≫ qI k t true ≫ e.hom
     rw [← Category.assoc, ← Category.assoc, lineOverlap_fiber_comm]
   · rw [lineOverlapMap_X]
-    exact lineOverlap_mul_inv k
+    exact zo k
 
 private theorem counterexample_vertex_fiber_not_affine (k : Type u) [Field k] (t : Bool) :
-    ¬ IsAffine ((counterexampleMap k).fiber (doubledVertex k t)) := by
+    ¬ IsAffine ((qH                k).fiber (qj            k t)) := by
   intro h
   letI := h
   exact vertexFiber_not_affine k t (isAffine_of_isAffineHom
-    (counterexample_vertex_fiber_iso k t).hom)
+    (qe k t).hom)
 
 private theorem doubledVertex_outside_other (k : Type u) [Field k] (t i : Bool) (h : i ≠ t) :
-    doubledVertex k t ∉ Set.range ((constantDoubledCover k).f i) := by
+    qj            k t ∉ Set.range ((qO                   k).f i) := by
   intro hn
-  have hp := (gluing_cross_range (puncturedCone k).ι (puncturedCone k).ι i t h (coneVertex k)).mp hn
+  have hp := (gluing_cross_range (qF k).ι (qF k).ι i t h (zg k)).mp hn
   simp only [ite_self, Scheme.Opens.range_ι] at hp
   exact hp rfl
 
 private theorem doubledVertex_closed (k : Type u) [Field k] (t : Bool) :
-    IsClosed ({doubledVertex k t} : Set (doubledCone k)) := by
-  let b (i : Bool) := (constantDoubledCover k).f i
+    IsClosed ({qj            k t} : Set (qT          k)) := by
+  let b (i : Bool) := (qO k).f i
   letI (i : Bool) : IsOpenImmersion (b i) :=
-    constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι i
-  let W := (b t) ''ᵁ (puncturedCone k) ⊔ (b (!t)).opensRange
+    qk (qF k).ι (qF k).ι i
+  let W := (b t) ''ᵁ (qF k) ⊔ (b (!t)).opensRange
   have hnt : (!t) ≠ t := by cases t <;> decide
-  have hW : (W : Set (doubledCone k)) = {doubledVertex k t}ᶜ := by
+  have hW : (W : Set (qT          k)) = {qj            k t}ᶜ := by
     ext z
-    change z ∈ ((b t) '' (puncturedCone k) : Set (doubledCone k)) ∨
-        z ∈ Set.range (b (!t)) ↔ z ≠ doubledVertex k t
+    change z ∈ ((b t) '' (qF k) : Set (qT k)) ∨
+        z ∈ Set.range (b (!t)) ↔ z ≠ qj k t
     constructor
     · intro hz e
       subst z
@@ -3341,7 +3341,7 @@ private theorem doubledVertex_closed (k : Type u) [Field k] (t : Bool) :
         exact hp hh
       · exact doubledVertex_outside_other k t (!t) hnt h
     · intro hz
-      obtain ⟨i, p, rfl⟩ := (constantDoubledCover k).exists_eq z
+      obtain ⟨i, p, rfl⟩ := (qO k).exists_eq z
       by_cases hit : i = t
       · subst i
         exact Or.inl ⟨p, fun h => hz (congrArg (b t) h), rfl⟩
@@ -3352,11 +3352,11 @@ private theorem doubledVertex_closed (k : Type u) [Field k] (t : Bool) :
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
-private theorem counterexample_fiber_properties (k : Type u) [Field k] (y : doubledCone k) :
-    Smooth ((counterexampleMap k).fiberToSpecResidueField y) ∧
-      ProjectiveMorphism ((counterexampleMap k).fiberToSpecResidueField y) := by
-  obtain ⟨t, p, rfl⟩ := (constantDoubledCover k).exists_eq y
-  by_cases h : p = coneVertex k
+private theorem counterexample_fiber_properties (k : Type u) [Field k] (y : qT k) :
+    Smooth ((qH k).fiberToSpecResidueField y) ∧
+      ProjectiveMorphism ((qH                k).fiberToSpecResidueField y) := by
+  obtain ⟨t, p, rfl⟩ := (qO k).exists_eq y
+  by_cases h : p = zg k
   · subst p
     exact ⟨counterexample_vertex_fiber_smooth k t, counterexample_vertex_fiber_projective k t⟩
   · exact counterexample_regular_fiber_properties k t p h
@@ -3365,87 +3365,87 @@ section NormalizedCoefficients
 
 variable {R : Type u} [CommRing R] [IsDomain R] {X : Scheme.{u}}
 
-private def normalizedCoefficientAt {L : LineBundle X} {W : X.Opens} {n : ℕ}
+private def qz {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R)
     (i : X) (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i) : FractionRing R :=
-  evalSpec (genericToSpec R ≫ f) (range_inf _ (fun _ _ => hf trivial)
-    (generic_eval_mem f _ hi)) (s.coeff i) *
-    ↑((b / genericFrameValue L f i hi) ^ n)
+  qn (qu R ≫ f) (zi _ (fun _ _ => hf trivial)
+    (qq f _ hi)) (s.coeff i) *
+    ↑((b / qa L f i hi) ^ n)
 
 private theorem normalizedCoefficientAt_eq {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R) (i j : X)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R) (i j : X)
     (hi : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen i)
     (hj : f (⊥ : PrimeSpectrum R) ∈ L.trivializingOpen j) :
-    normalizedCoefficientAt s f hf b i hi = normalizedCoefficientAt s f hf b j hj := by
-  let g := genericToSpec R ≫ f
+    qz                      s f hf b i hi = qz                      s f hf b j hj := by
+  let g := qu R ≫ f
   let V := W ⊓ (L.trivializingOpen i ⊓ L.trivializingOpen j)
-  have hV : ⊤ ≤ g ⁻¹ᵁ V := range_inf g (fun _ _ => hf trivial)
-    (generic_eval_mem f _ ⟨hi, hj⟩)
-  have e := congrArg (evalSpec g hV) (s.compatible i j)
+  have hV : ⊤ ≤ g ⁻¹ᵁ V := zi g (fun _ _ => hf trivial)
+    (qq f _ ⟨hi, hj⟩)
+  have e := congrArg (qn g hV) (s.compatible i j)
   simp only [map_mul, map_pow, evalSpec_restrict] at e
-  have hu : genericTransition L f i j hi hj * (b / genericFrameValue L f i hi) =
-      b / genericFrameValue L f j hj := by
+  have hu : genericTransition L f i j hi hj * (b / qa L f i hi) =
+      b / qa                L f j hj := by
     rw [← genericFrameValue_relation, mul_comm _ (b / _), div_mul_div_cancel]
-  have hu' := congrArg (fun v : FracUnit R => (v : FractionRing R)) hu
-  change evalSpec g _ (L.transition i j).val * ↑(b / genericFrameValue L f i hi) =
-    ↑(b / genericFrameValue L f j hj) at hu'
-  unfold normalizedCoefficientAt
+  have hu' := congrArg (fun v : qY R => (v : FractionRing R)) hu
+  change qn g _ (L.transition i j).val * ↑(b / qa L f i hi) =
+    ↑(b / qa L f j hj) at hu'
+  unfold qz
   rw [e]
   simp only [Units.val_pow_eq_pow_val]
   rw [mul_right_comm, ← mul_pow, hu', mul_comm]
 
-private def normalizedCoefficient {L : LineBundle X} {W : X.Opens} {n : ℕ}
+private def qZ {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R) : FractionRing R :=
-  normalizedCoefficientAt s f hf b (f (⊥ : PrimeSpectrum R)) (L.mem_trivializingOpen _)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R) : FractionRing R :=
+  qz s f hf b (f (⊥ : PrimeSpectrum R)) (L.mem_trivializingOpen _)
 
 private theorem normalizedCoefficient_local {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R) (p : PrimeSpectrum R) (i : X)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R) (p : PrimeSpectrum R) (i : X)
     (hi : f p ∈ L.trivializingOpen i) (v : (Localization.AtPrime p.asIdeal)ˣ)
-    (hv : Units.map (primeFractionMap p.asIdeal).toMonoidHom v =
-      genericFrameValue L f i (generic_mem_of_mem f p hi) / b) :
-    primeFractionMap p.asIdeal
-        (evalSpec (atPrimeToSpec p ≫ f)
-          (range_inf _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)) (s.coeff i) *
+    (hv : Units.map (qL p.asIdeal).toMonoidHom v =
+      qa L f i (qf f p hi) / b) :
+    qL p.asIdeal
+        (qn (zu p ≫ f)
+          (zi _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)) (s.coeff i) *
             ↑(v⁻¹ ^ n)) =
-      normalizedCoefficient s f hf b := by
-  rw [normalizedCoefficient, normalizedCoefficientAt_eq s f hf b _ i _
-    (generic_mem_of_mem f p hi), normalizedCoefficientAt]
-  let φ := primeFractionMap p.asIdeal
-  let g := atPrimeToSpec p ≫ f
+      qZ                    s f hf b := by
+  rw [qZ, normalizedCoefficientAt_eq s f hf b _ i _
+    (qf f p hi), qz]
+  let φ := qL p.asIdeal
+  let g := zu p ≫ f
   let U := W ⊓ L.trivializingOpen i
-  let hg : ⊤ ≤ g ⁻¹ᵁ U := range_inf _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)
-  have e : Spec.map (CommRingCat.ofHom φ) ≫ g = genericToSpec R ≫ f := by
+  let hg : ⊤ ≤ g ⁻¹ᵁ U := zi _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)
+  have e : Spec.map (CommRingCat.ofHom φ) ≫ g = qu            R ≫ f := by
     dsimp only [φ, g]
     rw [← Category.assoc, atPrime_generic_comp]
   let hg' : ⊤ ≤ (Spec.map (CommRingCat.ofHom φ) ≫ g) ⁻¹ᵁ U := e.symm ▸
-    range_inf _ (fun _ _ => hf trivial) (generic_eval_mem f _ (generic_mem_of_mem f p hi))
-  have hcoef : φ (evalSpec g hg (s.coeff i)) =
-      evalSpec (genericToSpec R ≫ f) (e ▸ hg') (s.coeff i) :=
+    zi _ (fun _ _ => hf trivial) (qq f _ (qf f p hi))
+  have hcoef : φ (qn g hg (s.coeff i)) =
+      qn (qu R ≫ f) (e ▸ hg') (s.coeff i) :=
     (evalSpec_comp g φ hg hg' _).symm.trans (evalSpec_congr e U hg' _ _)
-  have hpow : φ (↑(v⁻¹ ^ n)) = ↑((b / genericFrameValue L f i (generic_mem_of_mem f p hi)) ^ n) := by
+  have hpow : φ (↑(v⁻¹ ^ n)) = ↑((b / qa                L f i (qf                 f p hi)) ^ n) := by
     have hunit : Units.map φ.toMonoidHom (v⁻¹ ^ n) =
-        (b / genericFrameValue L f i (generic_mem_of_mem f p hi)) ^ n := by
+        (b / qa                L f i (qf                 f p hi)) ^ n := by
       rw [map_pow, map_inv, hv, inv_div]
     exact congrArg Units.val hunit
   rw [map_mul, hcoef, hpow]
 
 private theorem normalizedCoefficient_regular {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R)
     (hb : ∀ (p : PrimeSpectrum R) (i : X) (hi : f p ∈ L.trivializingOpen i),
       ∃ w : (Localization.AtPrime p.asIdeal)ˣ,
-        Units.map (primeFractionMap p.asIdeal).toMonoidHom w =
-          genericFrameValue L f i (generic_mem_of_mem f p hi) / b) :
-    ∃ r : R, algebraMap R (FractionRing R) r = normalizedCoefficient s f hf b ∧
+        Units.map (qL p.asIdeal).toMonoidHom w =
+          qa L f i (qf f p hi) / b) :
+    ∃ r : R, algebraMap R (FractionRing R) r = qZ s f hf b ∧
       ∀ p : PrimeSpectrum R, f p ∈ (⋃ i : X, (X.basicOpen (s.coeff i) : Set X)) ↔
         r ∉ p.asIdeal := by
   have hloc (p : PrimeSpectrum R) (i : X) (hi : f p ∈ L.trivializingOpen i) :=
     normalizedCoefficient_local s f hf b p i hi
-  obtain ⟨r, hr⟩ := regular_fraction (normalizedCoefficient s f hf b) (fun p => by
+  obtain ⟨r, hr⟩ := regular_fraction (qZ                    s f hf b) (fun p => by
     let hi := L.mem_trivializingOpen (f p)
     obtain ⟨v, hv⟩ := hb p (f p) hi
     exact ⟨_, hloc p (f p) hi v hv⟩)
@@ -3453,17 +3453,17 @@ private theorem normalizedCoefficient_regular {L : LineBundle X} {W : X.Opens} {
   have eqv (i : X) (hi : f p ∈ L.trivializingOpen i) :
       f p ∈ X.basicOpen (s.coeff i) ↔ r ∉ p.asIdeal := by
     obtain ⟨v, hv⟩ := hb p i hi
-    let g := atPrimeToSpec p ≫ f
+    let g := zu p ≫ f
     let h : ⊤ ≤ g ⁻¹ᵁ (W ⊓ L.trivializingOpen i) :=
-      range_inf _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)
+      zi _ (fun _ _ => hf trivial) (local_eval_mem f _ p hi)
     have he := hloc p i hi v hv
-    have hh : evalSpec g h (s.coeff i) * ↑(v⁻¹ ^ n) =
+    have hh : qn g h (s.coeff i) * ↑(v⁻¹ ^ n) =
         algebraMap R (Localization.AtPrime p.asIdeal) r := by
       apply primeFractionMap_injective p.asIdeal
-      exact he.trans (hr.symm.trans (primeFractionMap_algebraMap p.asIdeal r).symm)
+      exact he.trans (hr.symm.trans (qh p.asIdeal r).symm)
     rw [← (show g (IsLocalRing.closedPoint _) = f p from congrArg f (atPrimeToSpec_point p)),
       evalSpec_basicOpen g h]
-    change IsUnit (evalSpec g h (s.coeff i)) ↔ r ∈ p.asIdeal.primeCompl
+    change IsUnit (qn g h (s.coeff i)) ↔ r ∈ p.asIdeal.primeCompl
     rw [← IsLocalization.AtPrime.isUnit_to_map_iff (Localization.AtPrime p.asIdeal) p.asIdeal,
       ← hh, IsUnit.mul_iff]
     exact ⟨fun hz => ⟨hz, Units.isUnit _⟩, And.left⟩
@@ -3479,12 +3479,12 @@ end NormalizedCoefficients
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem variable_overlap_unit_monomial (k : Type u) [Field k] (i : Option Bool)
-    (u : (Localization.Away (MvPolynomial.X i : resolutionChart k))ˣ) :
+    (u : (Localization.Away (MvPolynomial.X i : qA k))ˣ) :
     ∃ (c : k) (m n : ℕ), IsUnit c ∧
-      ↑u * algebraMap (resolutionChart k) (Localization.Away (MvPolynomial.X i : resolutionChart k)) (MvPolynomial.X i) ^ n =
-        algebraMap (resolutionChart k) (Localization.Away (MvPolynomial.X i : resolutionChart k)) (MvPolynomial.C c) * algebraMap (resolutionChart k) (Localization.Away (MvPolynomial.X i : resolutionChart k)) (MvPolynomial.X i) ^ m := by
-  let s : resolutionChart k := MvPolynomial.X i
-  let a : resolutionChart k →+* Localization.Away s := algebraMap _ _
+      ↑u * algebraMap (qA k) (Localization.Away (MvPolynomial.X i : qA k)) (MvPolynomial.X i) ^ n =
+        algebraMap (qA              k) (Localization.Away (MvPolynomial.X i : qA              k)) (MvPolynomial.C c) * algebraMap (qA              k) (Localization.Away (MvPolynomial.X i : qA              k)) (MvPolynomial.X i) ^ m := by
+  let s : qA k := MvPolynomial.X i
+  let a : qA k →+* Localization.Away s := algebraMap _ _
   obtain ⟨⟨p, r⟩, hp⟩ := IsLocalization.surj (Submonoid.powers s) (u : Localization.Away s)
   obtain ⟨⟨q, r'⟩, hq⟩ := IsLocalization.surj (Submonoid.powers s)
     ((u⁻¹ : (Localization.Away s)ˣ) : Localization.Away s)
@@ -3513,69 +3513,69 @@ private theorem variable_overlap_unit_monomial (k : Type u) [Field k] (i : Optio
 
 
 private theorem pivotToPuncture_resolution (k : Type u) [Field k] (t i j : Bool) :
-    pivotToPuncture k t i j ≫ punctureToResolution k t = pivotToResolution k t i j := by
-  let m := pullback.lift (pivotToResolution k t i j) (pivotToPuncture k t i j) (by
-    rw [pivotToResolution_fac, pivotToPuncture_fac])
-  have hm : m ≫ resolutionPunctureMap k t = pivotToPuncture k t i j := pullback.lift_snd _ _ _
-  letI := resolutionPunctureMap_isIso k t
-  rw [punctureToResolution, ← hm, Category.assoc, IsIso.hom_inv_id_assoc]
+    qv              k t i j ≫ qN                   k t = qg                k t i j := by
+  let m := pullback.lift (qg                k t i j) (qv              k t i j) (by
+    rw [pivotToResolution_fac, zZ])
+  have hm : m ≫ zG k t = qv k t i j := pullback.lift_snd _ _ _
+  letI := zT k t
+  rw [qN, ← hm, Category.assoc, IsIso.hom_inv_id_assoc]
   exact pullback.lift_fst _ _ _
 
-private abbrev totalChart (k : Type u) [Field k] (t i : Bool) :
-    Spec (CommRingCat.of (resolutionChart k)) ⟶ counterexampleSpace k :=
-  (resolutionCover k).f i ≫ (counterexampleCover k).f t
+private abbrev qp (k : Type u) [Field k] (t i : Bool) :
+    Spec (CommRingCat.of (qA k)) ⟶ qM k :=
+  (qB k).f i ≫ (qX k).f t
 
 set_option maxHeartbeats 1000000 in
 private theorem pivotToResolution_cross (k : Type u) [Field k] (i j : Bool) :
-    pivotToResolution k false i j ≫ (counterexampleCover k).f false =
-      pivotToResolution k true j i ≫ (counterexampleCover k).f true := by
-  have h : pivotToPuncture k false i j = pivotToPuncture k true j i := by
-    apply (cancel_mono (puncturedCone k).ι).mp
-    exact (pivotToPuncture_fac k false i j).trans (pivotToPuncture_fac k true j i).symm
+    qg k false i j ≫ (qX k).f false =
+      qg                k true j i ≫ (qX                  k).f true := by
+  have h : qv              k false i j = qv              k true j i := by
+    apply (cancel_mono (qF k).ι).mp
+    exact (zZ k false i j).trans (zZ k true j i).symm
   rw [← pivotToPuncture_resolution, ← pivotToPuncture_resolution,
     Category.assoc, Category.assoc, h]
-  exact congrArg (pivotToPuncture k true j i ≫ ·)
-    (pushout.condition (f := punctureToResolution k false) (g := punctureToResolution k true))
+  exact congrArg (qv k true j i ≫ ·)
+    (pushout.condition (f := qN k false) (g := qN k true))
 
 private theorem pivotInverse_left (k : Type u) [Field k] (t i j : Bool) :
-    (pivotInverse k t i j).comp (pivotForward k t i j) = RingHom.id _ := by
-  apply IsLocalization.ringHom_ext (Submonoid.powers (orientedEntry k t i j))
+    (zl           k t i j).comp (qi           k t i j) = RingHom.id _ := by
+  apply IsLocalization.ringHom_ext (Submonoid.powers (qC k t i j))
   ext x
-  change pivotInverse k t i j (pivotForward k t i j (algebraMap _ _ x)) = algebraMap _ _ x
+  change zl k t i j (qi k t i j (algebraMap _ _ x)) = algebraMap _ _ x
   rw [pivotForward_apply]
   exact (IsLocalization.Away.lift_eq _ _ _).trans
-    (DFunLike.congr_fun (pivotInverseBase_comp k t i j) x)
+    (DFunLike.congr_fun (zc k t i j) x)
 
 set_option maxHeartbeats 1000000 in
 private theorem pivotToResolution_spec (k : Type u) [Field k] (t i j : Bool) :
-    pivotToResolution k t i j ≫ (counterexampleCover k).f t =
-      Spec.map (CommRingCat.ofHom (pivotInverseBase k t i j)) ≫ totalChart k t i := by
-  apply (cancel_epi (pivotSpecIso k t i j).hom).mp
-  rw [pivotToResolution, ← Category.assoc (pivotSpecIso k t i j).hom, Iso.hom_inv_id_assoc,
-    Category.assoc, ← Category.assoc (pivotSpecIso k t i j).hom]
-  have hh : (pivotSpecIso k t i j).hom ≫
-      Spec.map (CommRingCat.ofHom (pivotInverseBase k t i j)) = chartPivotLoc k t i j := by
-    change Spec.map (CommRingCat.ofHom (pivotForward k t i j)) ≫
-      Spec.map (CommRingCat.ofHom (pivotInverseBase k t i j)) = _
+    qg k t i j ≫ (qX k).f t =
+      Spec.map (CommRingCat.ofHom (qS               k t i j)) ≫ qp         k t i := by
+  apply (cancel_epi (zr k t i j).hom).mp
+  rw [qg, ← Category.assoc (zr k t i j).hom, Iso.hom_inv_id_assoc,
+    Category.assoc, ← Category.assoc (zr k t i j).hom]
+  have hh : (zr k t i j).hom ≫
+      Spec.map (CommRingCat.ofHom (qS               k t i j)) = chartPivotLoc k t i j := by
+    change Spec.map (CommRingCat.ofHom (qi k t i j)) ≫
+      Spec.map (CommRingCat.ofHom (qS k t i j)) = _
     rw [← Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro r
-    change pivotForward k t i j (pivotInverseBase k t i j r) = algebraMap _ _ r
+    change qi k t i j (qS k t i j r) = algebraMap _ _ r
     rw [← IsLocalization.Away.lift_eq (S := chartPivot k t i j)
       _ (pivotInverseBase_unit k t i j)]
-    obtain ⟨z, hz⟩ := (pivotForward_bijective k t i j).2 (algebraMap _ _ r)
+    obtain ⟨z, hz⟩ := (zm k t i j).2 (algebraMap _ _ r)
     rw [← hz]
-    exact congrArg (pivotForward k t i j) (DFunLike.congr_fun (pivotInverse_left k t i j) z)
+    exact congrArg (qi k t i j) (DFunLike.congr_fun (pivotInverse_left k t i j) z)
   rw [hh]
 
 private theorem chart_var_pivot (k : Type u) [Field k] (t i j : Bool) :
-    chartMap k t i (orientedEntry k t i j) = (MvPolynomial.X (some j) : resolutionChart k) := by
-  rw [chartMap_orientedEntry, if_pos rfl, one_mul]
+    qR       k t i (qC            k t i j) = (MvPolynomial.X (some j) : qA              k) := by
+  rw [qs, if_pos rfl, one_mul]
 
 private theorem coneEntry_ne_zero (k : Type u) [Field k] (t i j : Bool) :
-    orientedEntry k t i j ≠ 0 := by
+    qC            k t i j ≠ 0 := by
   intro h
   have e := chart_var_pivot k t i j
   rw [h, map_zero] at e
@@ -3586,87 +3586,87 @@ private theorem away_map_injective {R : Type u} [CommRing R] [IsDomain R] {a : R
   IsLocalization.injective _ (powers_le_nonZeroDivisors_of_noZeroDivisors ha)
 
 private theorem chartMap_injective (k : Type u) [Field k] (t i : Bool) :
-    Function.Injective (chartMap k t i) := by
+    Function.Injective (qR       k t i) := by
   intro a b hab
   apply away_map_injective (coneEntry_ne_zero k t i false)
-  exact (DFunLike.congr_fun (pivotInverseBase_comp k t i false) a).symm.trans
-    ((congrArg (pivotInverseBase k t i false) hab).trans
-      (DFunLike.congr_fun (pivotInverseBase_comp k t i false) b))
+  exact (DFunLike.congr_fun (zc k t i false) a).symm.trans
+    ((congrArg (qS k t i false) hab).trans
+      (DFunLike.congr_fun (zc k t i false) b))
 
-private theorem pivotInverseBase_injective (k : Type u) [Field k] (t i j : Bool) :
-    Function.Injective (pivotInverseBase k t i j) := by
+private theorem zX (k : Type u) [Field k] (t i j : Bool) :
+    Function.Injective (qS               k t i j) := by
   have h := pivotInverse_left k t i j
-  have hi : Function.Injective (pivotInverse k t i j) := by
+  have hi : Function.Injective (zl           k t i j) := by
     intro a b hab
-    obtain ⟨a, rfl⟩ := (pivotForward_bijective k t i j).2 a
-    obtain ⟨b, rfl⟩ := (pivotForward_bijective k t i j).2 b
-    exact congrArg (pivotForward k t i j) ((DFunLike.congr_fun h a).symm.trans
+    obtain ⟨a, rfl⟩ := (zm k t i j).2 a
+    obtain ⟨b, rfl⟩ := (zm k t i j).2 b
+    exact congrArg (qi k t i j) ((DFunLike.congr_fun h a).symm.trans
       (hab.trans (DFunLike.congr_fun h b)))
   intro a b hab
-  apply away_map_injective (show chartMap k t i (orientedEntry k t i j) ≠ 0 by
+  apply away_map_injective (show qR       k t i (qC            k t i j) ≠ 0 by
     rw [chart_var_pivot]; exact MvPolynomial.X_ne_zero _)
   apply hi
   exact (IsLocalization.Away.lift_eq _ _ _).trans (hab.trans
     (IsLocalization.Away.lift_eq _ _ _).symm)
 
-private abbrev chartField (k : Type u) [Field k] := FractionRing (resolutionChart k)
+private abbrev zA (k : Type u) [Field k] := FractionRing (qA k)
 
-private abbrev coneInField (k : Type u) [Field k] : coneRing k →+* chartField k :=
-  (algebraMap _ _).comp (chartMap k false false)
+private abbrev coneInField (k : Type u) [Field k] : qo k →+* zA k :=
+  (algebraMap _ _).comp (qR k false false)
 
 private theorem coneInField_injective (k : Type u) [Field k] :
     Function.Injective (coneInField k) :=
   (IsFractionRing.injective _ _).comp (chartMap_injective k false false)
 
-private def conePivotInField (k : Type u) [Field k] (t i j : Bool) :
-    conePivot k t i j →+* chartField k :=
-  IsLocalization.Away.lift (orientedEntry k t i j) (g := coneInField k)
+private def zC (k : Type u) [Field k] (t i j : Bool) :
+    zI k t i j →+* zA k :=
+  IsLocalization.Away.lift (qC k t i j) (g := coneInField k)
     (isUnit_iff_ne_zero.mpr (fun h => coneEntry_ne_zero k t i j
       (coneInField_injective k (h.trans (map_zero _).symm))))
 
-private theorem conePivotInField_apply (k : Type u) [Field k] (t i j : Bool) (r : coneRing k) :
-    conePivotInField k t i j (algebraMap _ _ r) = coneInField k r :=
+private theorem conePivotInField_apply (k : Type u) [Field k] (t i j : Bool) (r : qo k) :
+    zC k t i j (algebraMap _ _ r) = coneInField k r :=
   IsLocalization.Away.lift_eq _ _ _
 
 private theorem chartField_hom_ext (k : Type u) [Field k] (t i : Bool)
-    (g h : resolutionChart k →+* chartField k)
-    (e : g.comp (chartMap k t i) = h.comp (chartMap k t i))
+    (g h : qA k →+* zA k)
+    (e : g.comp (qR k t i) = h.comp (qR k t i))
     (hn : g (MvPolynomial.X (some false)) ≠ 0) : g = h := by
-  have ec (r : coneRing k) : g (chartMap k t i r) = h (chartMap k t i r) :=
+  have ec (r : qo k) : g (qR k t i r) = h (qR k t i r) :=
     DFunLike.congr_fun e r
   have ev (j : Bool) : g (MvPolynomial.X (some j)) = h (MvPolynomial.X (some j)) := by
-    simpa only [chart_var_pivot] using ec (orientedEntry k t i j)
+    simpa only [chart_var_pivot] using ec (qC k t i j)
   apply MvPolynomial.ringHom_ext
   · intro c
-    simpa only [chartMap_constants] using ec (coneConstants k c)
+    simpa only [qw] using ec (ql k c)
   · rintro (_ | j)
     · have hne : i ≠ !i := by cases i <;> decide
-      have he := ec (orientedEntry k t (!i) false)
-      rw [chartMap_orientedEntry, if_neg hne, map_mul, map_mul, ← ev] at he
+      have he := ec (qC k t (!i) false)
+      rw [qs, if_neg hne, map_mul, map_mul, ← ev] at he
       exact mul_right_cancel₀ hn he
     · exact ev j
 
-private def chartInField (k : Type u) [Field k] (t i : Bool) :
-    resolutionChart k →+* chartField k :=
-  (conePivotInField k t i false).comp (pivotInverseBase k t i false)
+private def zW (k : Type u) [Field k] (t i : Bool) :
+    qA k →+* zA k :=
+  (zC k t i false).comp (qS k t i false)
 
 private theorem pivotInField_chartMap (k : Type u) [Field k] (t i j : Bool) :
-    ((conePivotInField k t i j).comp (pivotInverseBase k t i j)).comp (chartMap k t i) =
+    ((zC k t i j).comp (qS k t i j)).comp (qR k t i) =
       coneInField k := by
-  rw [RingHom.comp_assoc, pivotInverseBase_comp]
+  rw [RingHom.comp_assoc, zc]
   exact RingHom.ext (conePivotInField_apply k t i j)
 
 private theorem chartInField_comp (k : Type u) [Field k] (t i : Bool) :
-    (chartInField k t i).comp (chartMap k t i) = coneInField k :=
+    (zW k t i).comp (qR k t i) = coneInField k :=
   pivotInField_chartMap k t i false
 
 private theorem chartInField_pivot (k : Type u) [Field k] (t i j : Bool) :
-    (conePivotInField k t i j).comp (pivotInverseBase k t i j) = chartInField k t i := by
+    (zC               k t i j).comp (qS               k t i j) = zW           k t i := by
   apply chartField_hom_ext k t i
   · rw [pivotInField_chartMap, chartInField_comp]
   · rw [← chart_var_pivot k t i false]
-    change (((conePivotInField k t i j).comp (pivotInverseBase k t i j)).comp
-      (chartMap k t i)) _ ≠ 0
+    change (((zC k t i j).comp (qS k t i j)).comp
+      (qR k t i)) _ ≠ 0
     rw [pivotInField_chartMap]
     exact fun h => coneEntry_ne_zero k t i false
       (coneInField_injective k (h.trans (map_zero _).symm))
@@ -3678,7 +3678,7 @@ variable {R S K : Type u} [CommRing R] [IsDomain R] [CommRing S] [IsDomain S] [F
 private def fieldLift (g : R →+* K) (hg : Function.Injective g) : FractionRing R →+* K :=
   IsFractionRing.lift hg
 
-private abbrev fieldFrame (g : R →+* K) (hg : Function.Injective g) (b : FracUnit R) : Kˣ :=
+private abbrev fieldFrame (g : R →+* K) (hg : Function.Injective g) (b : qY R) : Kˣ :=
   Units.map (fieldLift g hg).toMonoidHom b
 
 private theorem fieldLift_apply (g : R →+* K) (hg : Function.Injective g) (r : R) :
@@ -3686,44 +3686,44 @@ private theorem fieldLift_apply (g : R →+* K) (hg : Function.Injective g) (r :
   IsFractionRing.lift_algebraMap _ _
 
 private theorem fieldFrame_comp (a : R →+* S) (ha : Function.Injective a)
-    (g : S →+* K) (hg : Function.Injective g) (b : FracUnit R) :
-    fieldFrame g hg (Units.map (mapFraction a ha).toMonoidHom b) =
+    (g : S →+* K) (hg : Function.Injective g) (b : qY R) :
+    fieldFrame g hg (Units.map (qc a ha).toMonoidHom b) =
       fieldFrame (g.comp a) (hg.comp ha) b := by
-  have e : (fieldLift g hg).comp (mapFraction a ha) = fieldLift (g.comp a) (hg.comp ha) := by
+  have e : (fieldLift g hg).comp (qc          a ha) = fieldLift (g.comp a) (hg.comp ha) := by
     apply IsLocalization.ringHom_ext (nonZeroDivisors R)
     ext r
-    change fieldLift g hg (mapFraction a ha (algebraMap R (FractionRing R) r)) =
+    change fieldLift g hg (qc a ha (algebraMap R (FractionRing R) r)) =
       fieldLift (g.comp a) (hg.comp ha) (algebraMap R (FractionRing R) r)
     rw [mapFraction_apply, fieldLift_apply, fieldLift_apply, RingHom.comp_apply]
   exact Units.ext (DFunLike.congr_fun e b.val)
 
 private theorem fieldFrame_congr (g h : R →+* K) (e : g = h)
-    (hg : Function.Injective g) (hh : Function.Injective h) (b : FracUnit R) :
+    (hg : Function.Injective g) (hh : Function.Injective h) (b : qY R) :
     fieldFrame g hg b = fieldFrame h hh b := by subst h; rfl
 
 private theorem compare_frames {X : Scheme.{u}} (L : LineBundle X)
     (f f' : Spec (CommRingCat.of R) ⟶ X) (a a' : R →+* S)
     (ha : Function.Injective a) (ha' : Function.Injective a')
     (e : Spec.map (CommRingCat.ofHom a) ≫ f = Spec.map (CommRingCat.ofHom a') ≫ f')
-    (b b' : FracUnit R) (hb : IsAffineFrame L f b) (hb' : IsAffineFrame L f' b') :
+    (b b' : qY R) (hb : zJ L f b) (hb' : zJ L f' b') :
     ∃ v : Sˣ, Units.map (algebraMap S (FractionRing S)).toMonoidHom v =
-      Units.map (mapFraction a ha).toMonoidHom b / Units.map (mapFraction a' ha').toMonoidHom b' :=
+      Units.map (qc a ha).toMonoidHom b / Units.map (qc a' ha').toMonoidHom b' :=
   affine_frame_ratio L _ _ _ (localized_frame L a ha f b hb)
     (e.symm ▸ localized_frame L a' ha' f' b' hb')
 
 private theorem compare_frames_in_field {a a' : R →+* S}
     (ha : Function.Injective a) (ha' : Function.Injective a')
-    (b b' : FracUnit R) (v : Sˣ)
+    (b b' : qY R) (v : Sˣ)
     (hv : Units.map (algebraMap S (FractionRing S)).toMonoidHom v =
-      Units.map (mapFraction a ha).toMonoidHom b / Units.map (mapFraction a' ha').toMonoidHom b')
+      Units.map (qc a ha).toMonoidHom b / Units.map (qc a' ha').toMonoidHom b')
     (g : S →+* K) (hg : Function.Injective g) :
     fieldFrame (g.comp a) (hg.comp ha) b / fieldFrame (g.comp a') (hg.comp ha') b' =
       Units.map g.toMonoidHom v := by
   have h := congrArg (fieldFrame g hg) hv
   change _ = Units.map (fieldLift g hg).toMonoidHom (_ / _) at h
   rw [map_div] at h
-  change _ = fieldFrame g hg (Units.map (mapFraction a ha).toMonoidHom b) /
-    fieldFrame g hg (Units.map (mapFraction a' ha').toMonoidHom b') at h
+  change _ = fieldFrame g hg (Units.map (qc a ha).toMonoidHom b) /
+    fieldFrame g hg (Units.map (qc a' ha').toMonoidHom b') at h
   rw [fieldFrame_comp, fieldFrame_comp] at h
   exact h.symm.trans (Units.ext (fieldLift_apply _ _ _))
 
@@ -3741,172 +3741,172 @@ private theorem awayLift_injective {a : R} (g : R →+* K) (hg : Function.Inject
 end CommonField
 
 private instance conePivot_domain (k : Type u) [Field k] (t i j : Bool) :
-    IsDomain (conePivot k t i j) :=
-  IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (orientedEntry k t i j))
+    IsDomain (zI k t i j) :=
+  IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (qC k t i j))
     _ (powers_le_nonZeroDivisors_of_noZeroDivisors (coneEntry_ne_zero k t i j))
 
-private instance overlapRing_domain (k : Type u) [Field k] : IsDomain (overlapRing k) :=
+private instance overlapRing_domain (k : Type u) [Field k] : IsDomain (qP k) :=
   IsLocalization.isDomain_of_le_nonZeroDivisors
-    (M := Submonoid.powers (chartSlope k)) _
+    (M := Submonoid.powers (qE k)) _
     (powers_le_nonZeroDivisors_of_noZeroDivisors (MvPolynomial.X_ne_zero _))
 
 private theorem conePivotInField_injective (k : Type u) [Field k] (t i j : Bool) :
-    Function.Injective (conePivotInField k t i j) :=
+    Function.Injective (zC k t i j) :=
   awayLift_injective _ (coneInField_injective k) _
 
-private theorem chartInField_injective (k : Type u) [Field k] (t i : Bool) :
-    Function.Injective (chartInField k t i) :=
-  (conePivotInField_injective k t i false).comp (pivotInverseBase_injective k t i false)
+private theorem zD (k : Type u) [Field k] (t i : Bool) :
+    Function.Injective (zW k t i) :=
+  (conePivotInField_injective k t i false).comp (zX k t i false)
 
 private abbrev totalFrame (k : Type u) [Field k] (t i : Bool)
-    (b : FracUnit (resolutionChart k)) : (chartField k)ˣ :=
-  fieldFrame (chartInField k t i) (chartInField_injective k t i) b
+    (b : qY (qA k)) : (zA k)ˣ :=
+  fieldFrame (zW k t i) (zD k t i) b
 
-private theorem slopeIncl_injective (k : Type u) [Field k] :
-    Function.Injective (overlapIncl k) :=
+private theorem zO (k : Type u) [Field k] :
+    Function.Injective (qK k) :=
   away_map_injective (MvPolynomial.X_ne_zero _)
 
-private theorem slopeSwap_injective (k : Type u) [Field k] :
-    Function.Injective (overlapSwapChart k) := by
-  have e : overlapSwapChart k = (overlapSwap k).comp (overlapIncl k) :=
+private theorem zN (k : Type u) [Field k] :
+    Function.Injective (qJ               k) := by
+  have e : qJ k = (qb k).comp (qK k) :=
     (IsLocalization.Away.lift_comp _ _).symm
   rw [e]
-  exact (overlapEquiv k).injective.comp (slopeIncl_injective k)
+  exact (overlapEquiv k).injective.comp (zO k)
 
-private def overlapInField (k : Type u) [Field k] (t : Bool) :
-    overlapRing k →+* chartField k :=
-  IsLocalization.Away.lift (chartSlope k) (g := chartInField k t false)
+private def zd (k : Type u) [Field k] (t : Bool) :
+    qP k →+* zA k :=
+  IsLocalization.Away.lift (qE k) (g := zW k t false)
     (isUnit_iff_ne_zero.mpr (fun h => MvPolynomial.X_ne_zero _
-      (chartInField_injective k t false (h.trans (map_zero _).symm))))
+      (zD k t false (h.trans (map_zero _).symm))))
 
 private theorem overlapInField_injective (k : Type u) [Field k] (t : Bool) :
-    Function.Injective (overlapInField k t) :=
-  awayLift_injective _ (chartInField_injective k t false) _
+    Function.Injective (zd k t) :=
+  awayLift_injective _ (zD k t false) _
 
 private theorem overlapInField_left (k : Type u) [Field k] (t : Bool) :
-    (overlapInField k t).comp (overlapIncl k) = chartInField k t false :=
+    (zd k t).comp (qK k) = zW k t false :=
   IsLocalization.Away.lift_comp _ _
 
 private theorem overlapInField_right (k : Type u) [Field k] (t : Bool) :
-    (overlapInField k t).comp (overlapSwapChart k) = chartInField k t true := by
+    (zd             k t).comp (qJ               k) = zW           k t true := by
   apply chartField_hom_ext k t true
   · rw [RingHom.comp_assoc, ← overlap_chartMap, ← RingHom.comp_assoc,
       overlapInField_left, chartInField_comp, chartInField_comp]
   · exact fun h => MvPolynomial.X_ne_zero _ (((overlapInField_injective k t).comp
-      (slopeSwap_injective k)) (h.trans (map_zero _).symm))
+      (zN k)) (h.trans (map_zero _).symm))
 
 private theorem totalChart_slope_overlap (k : Type u) [Field k] (t : Bool) :
-    Spec.map (CommRingCat.ofHom (overlapIncl k)) ≫ totalChart k t false =
-      Spec.map (CommRingCat.ofHom (overlapSwapChart k)) ≫ totalChart k t true := by
-  have e : Spec.map (CommRingCat.ofHom (overlapSwapChart k)) = chartInr k := by
-    change _ = Spec.map (CommRingCat.ofHom (overlapSwap k)) ≫
-      Spec.map (CommRingCat.ofHom (overlapIncl k))
+    Spec.map (CommRingCat.ofHom (qK k)) ≫ qp k t false =
+      Spec.map (CommRingCat.ofHom (qJ               k)) ≫ qp         k t true := by
+  have e : Spec.map (CommRingCat.ofHom (qJ               k)) = chartInr k := by
+    change _ = Spec.map (CommRingCat.ofHom (qb k)) ≫
+      Spec.map (CommRingCat.ofHom (qK k))
     rw [← Spec.map_comp]
     congr 1
     exact CommRingCat.hom_ext
-      (IsLocalization.Away.lift_comp (chartSlope k) (overlapSwapChart_unit k)).symm
+      (IsLocalization.Away.lift_comp (qE k) (overlapSwapChart_unit k)).symm
   rw [e, ← Category.assoc, ← Category.assoc]
-  exact congrArg (· ≫ (counterexampleCover k).f t) (resolutionOverlap_comm k false true)
+  exact congrArg (· ≫ (qX k).f t) (zk k false true)
 
 private theorem totalChart_pivot_overlap (k : Type u) [Field k] (i j : Bool) :
-    Spec.map (CommRingCat.ofHom (pivotInverseBase k false i j)) ≫ totalChart k false i =
-      Spec.map (CommRingCat.ofHom (pivotInverseBase k true j i)) ≫ totalChart k true j := by
+    Spec.map (CommRingCat.ofHom (qS k false i j)) ≫ qp k false i =
+      Spec.map (CommRingCat.ofHom (qS               k true j i)) ≫ qp         k true j := by
   rw [← pivotToResolution_spec, ← pivotToResolution_spec]
   exact pivotToResolution_cross k i j
 
-private theorem slope_frame (k : Type u) [Field k] (L : LineBundle (counterexampleSpace k))
-    (t : Bool) (b b' : FracUnit (resolutionChart k))
-    (hb : IsAffineFrame L (totalChart k t false) b)
-    (hb' : IsAffineFrame L (totalChart k t true) b') :
-    ∃ v : (overlapRing k)ˣ,
-      Units.map (algebraMap (overlapRing k) (FractionRing (overlapRing k))).toMonoidHom v =
-        Units.map (mapFraction (overlapIncl k) (slopeIncl_injective k)).toMonoidHom b /
-        Units.map (mapFraction (overlapSwapChart k) (slopeSwap_injective k)).toMonoidHom b' ∧
+private theorem slope_frame (k : Type u) [Field k] (L : LineBundle (qM k))
+    (t : Bool) (b b' : qY (qA k))
+    (hb : zJ L (qp k t false) b)
+    (hb' : zJ L (qp k t true) b') :
+    ∃ v : (qP k)ˣ,
+      Units.map (algebraMap (qP k) (FractionRing (qP k))).toMonoidHom v =
+        Units.map (qc (qK k) (zO k)).toMonoidHom b /
+        Units.map (qc (qJ k) (zN k)).toMonoidHom b' ∧
       totalFrame k t false b / totalFrame k t true b' =
-        Units.map (overlapInField k t).toMonoidHom v := by
-  obtain ⟨v, hv⟩ := compare_frames L _ _ _ _ (slopeIncl_injective k) (slopeSwap_injective k)
+        Units.map (zd             k t).toMonoidHom v := by
+  obtain ⟨v, hv⟩ := compare_frames L _ _ _ _ (zO k) (zN k)
     (totalChart_slope_overlap k t) b b' hb hb'
   refine ⟨v, hv, ?_⟩
-  have h := compare_frames_in_field (slopeIncl_injective k) (slopeSwap_injective k)
-    b b' v hv (overlapInField k t) (overlapInField_injective k t)
-  rw [fieldFrame_congr _ _ (overlapInField_left k t) _ (chartInField_injective k t false) b,
-    fieldFrame_congr _ _ (overlapInField_right k t) _ (chartInField_injective k t true) b'] at h
+  have h := compare_frames_in_field (zO k) (zN k)
+    b b' v hv (zd k t) (overlapInField_injective k t)
+  rw [fieldFrame_congr _ _ (overlapInField_left k t) _ (zD k t false) b,
+    fieldFrame_congr _ _ (overlapInField_right k t) _ (zD k t true) b'] at h
   exact h
 
-private theorem pivot_frame (k : Type u) [Field k] (L : LineBundle (counterexampleSpace k))
-    (i j : Bool) (b b' : FracUnit (resolutionChart k))
-    (hb : IsAffineFrame L (totalChart k false i) b)
-    (hb' : IsAffineFrame L (totalChart k true j) b') :
-    ∃ v : (conePivot k false i j)ˣ,
+private theorem pivot_frame (k : Type u) [Field k] (L : LineBundle (qM k))
+    (i j : Bool) (b b' : qY (qA k))
+    (hb : zJ L (qp k false i) b)
+    (hb' : zJ L (qp k true j) b') :
+    ∃ v : (zI k false i j)ˣ,
       totalFrame k false i b / totalFrame k true j b' =
-        Units.map (conePivotInField k false i j).toMonoidHom v := by
-  obtain ⟨v, hv⟩ := compare_frames L _ _ _ _ (pivotInverseBase_injective k false i j)
-    (pivotInverseBase_injective k true j i) (totalChart_pivot_overlap k i j) b b' hb hb'
+        Units.map (zC               k false i j).toMonoidHom v := by
+  obtain ⟨v, hv⟩ := compare_frames L _ _ _ _ (zX k false i j)
+    (zX k true j i) (totalChart_pivot_overlap k i j) b b' hb hb'
   refine ⟨v, ?_⟩
-  have h := compare_frames_in_field (pivotInverseBase_injective k false i j)
-    (pivotInverseBase_injective k true j i) b b' v hv (conePivotInField k false i j)
+  have h := compare_frames_in_field (zX k false i j)
+    (zX k true j i) b b' v hv (zC k false i j)
     (conePivotInField_injective k false i j)
-  have e : conePivotInField k false i j = conePivotInField k true j i := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers (orientedEntry k false i j))
+  have e : zC               k false i j = zC               k true j i := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (qC k false i j))
     apply RingHom.ext
     intro r
     exact (conePivotInField_apply k false i j r).trans (conePivotInField_apply k true j i r).symm
-  have ef : (conePivotInField k false i j).comp (pivotInverseBase k true j i) =
-      chartInField k true j := (congrArg (·.comp (pivotInverseBase k true j i)) e).trans
+  have ef : (zC k false i j).comp (qS k true j i) =
+      zW k true j := (congrArg (·.comp (qS k true j i)) e).trans
         (chartInField_pivot k true j i)
   rw [fieldFrame_congr _ _ (chartInField_pivot k false i j) _
-      (chartInField_injective k false i) b,
+      (zD k false i) b,
     fieldFrame_congr _ _ ef _
-      (chartInField_injective k true j) b'] at h
+      (zD k true j) b'] at h
   exact h
 
 
 private theorem pivot_unit_monomial (k : Type u) [Field k] (i j : Bool)
-    (v : (conePivot k false i j)ˣ) :
+    (v : (zI k false i j)ˣ) :
     ∃ (c : k) (m n : ℕ), IsUnit c ∧
-      ↑v * algebraMap (coneRing k) (conePivot k false i j) (coneEntry k i j) ^ n =
-        algebraMap (coneRing k) (conePivot k false i j) (coneConstants k c) *
-          algebraMap (coneRing k) (conePivot k false i j) (coneEntry k i j) ^ m := by
-  let F := pivotForward k false i j
-  let s := chartMap k false i (orientedEntry k false i j)
+      ↑v * algebraMap (qo k) (zI k false i j) (zM k i j) ^ n =
+        algebraMap (qo k) (zI k false i j) (ql k c) *
+          algebraMap (qo       k) (zI        k false i j) (zM        k i j) ^ m := by
+  let F := qi k false i j
+  let s := qR k false i (qC k false i j)
   have e : s = MvPolynomial.X (some j) := chart_var_pivot k false i j
-  have H (s : resolutionChart k) (h : s = MvPolynomial.X (some j))
+  have H (s : qA k) (h : s = MvPolynomial.X (some j))
       (u : (Localization.Away s)ˣ) :
       ∃ (c : k) (m n : ℕ), IsUnit c ∧
-        ↑u * algebraMap (resolutionChart k) (Localization.Away s) s ^ n =
-          algebraMap (resolutionChart k) (Localization.Away s) (MvPolynomial.C c) *
-            algebraMap (resolutionChart k) (Localization.Away s) s ^ m := by
+        ↑u * algebraMap (qA k) (Localization.Away s) s ^ n =
+          algebraMap (qA k) (Localization.Away s) (MvPolynomial.C c) *
+            algebraMap (qA              k) (Localization.Away s) s ^ m := by
     subst s
     exact variable_overlap_unit_monomial k (some j) u
   obtain ⟨c, m, n, hc, h⟩ := H s e (Units.map F.toMonoidHom v)
-  refine ⟨c, m, n, hc, (pivotForward_bijective k false i j).1 ?_⟩
+  refine ⟨c, m, n, hc, (zm k false i j).1 ?_⟩
   change F _ = F _
-  simp only [F, map_mul, map_pow, pivotForward_apply, chartMap_constants]
+  simp only [F, map_mul, map_pow, pivotForward_apply, qw]
   exact h
 
 open UniqueFactorizationMonoid
 
 local instance chartNormalization (k : Type u) [Field k] :
-    NormalizationMonoid (resolutionChart k) :=
-  (UniqueFactorizationMonoid.strongNormalizationMonoid (α := resolutionChart k)).toNormalizationMonoid
+    NormalizationMonoid (qA k) :=
+  (UniqueFactorizationMonoid.strongNormalizationMonoid (α := qA k)).toNormalizationMonoid
 
-private abbrev chartOrder (k : Type u) [Field k] (a : Option Bool) (z : (chartField k)ˣ) : ℤ :=
-  factorOrder (normalize (MvPolynomial.X a : resolutionChart k)) z
+private abbrev qV (k : Type u) [Field k] (a : Option Bool) (z : (zA k)ˣ) : ℤ :=
+  qd (normalize (MvPolynomial.X a : qA k)) z
 
 private theorem chartOrder_C (k : Type u) [Field k] (a : Option Bool) (c : k) (hc : IsUnit c) :
-    chartOrder k a (fractionUnit (MvPolynomial.C c) (by simpa using hc.ne_zero)) = 0 := by
-  rw [chartOrder, factorOrder_apply, normalizedFactors_of_isUnit (hc.map MvPolynomial.C)]
+    qV         k a (qW           (MvPolynomial.C c) (by simpa using hc.ne_zero)) = 0 := by
+  rw [qV, factorOrder_apply, normalizedFactors_of_isUnit (hc.map MvPolynomial.C)]
   rfl
 
 private theorem normalized_variables_eq (k : Type u) [Field k] (a b : Option Bool) :
-    normalize (MvPolynomial.X a : resolutionChart k) = normalize (MvPolynomial.X b) ↔ a = b := by
+    normalize (MvPolynomial.X a : qA              k) = normalize (MvPolynomial.X b) ↔ a = b := by
   constructor
   · intro h
     by_contra hab
-    have hd : (MvPolynomial.X a : resolutionChart k) ∣ MvPolynomial.X b :=
+    have hd : (MvPolynomial.X a : qA k) ∣ MvPolynomial.X b :=
       (normalize_eq_normalize_iff_associated.mp h).dvd
     obtain ⟨z, hz⟩ := hd
-    let f : resolutionChart k →+* resolutionChart k :=
+    let f : qA k →+* qA k :=
       MvPolynomial.eval₂Hom MvPolynomial.C (fun j => if j = a then 0 else MvPolynomial.X j)
     have he := congrArg f hz
     simp only [map_mul, f, MvPolynomial.eval₂Hom_X', if_pos rfl,
@@ -3916,84 +3916,84 @@ private theorem normalized_variables_eq (k : Type u) [Field k] (a b : Option Boo
     rfl
 
 private theorem chartOrder_X (k : Type u) [Field k] (a b : Option Bool) :
-    chartOrder k a (fractionUnit (MvPolynomial.X b) (MvPolynomial.X_ne_zero b)) =
+    qV k a (qW (MvPolynomial.X b) (MvPolynomial.X_ne_zero b)) =
       if a = b then 1 else 0 := by
   classical
-  rw [chartOrder, factorOrder_apply,
+  rw [qV, factorOrder_apply,
     normalizedFactors_irreducible (MvPolynomial.X_prime (R := k) (i := b)).irreducible]
   simp [Multiset.count_singleton, normalized_variables_eq]
 
 private theorem factorOrder_pow_nat (R : Type u) [CommRing R] [IsDomain R]
     [NormalizationMonoid R] [UniqueFactorizationMonoid R]
-    (p : R) (v : FracUnit R) (n : ℕ) :
-    factorOrder p (v ^ n) = (n : ℤ) * factorOrder p v := by
+    (p : R) (v : qY R) (n : ℕ) :
+    qd          p (v ^ n) = (n : ℤ) * qd          p v := by
   simpa using factorOrder_zpow p v (n : ℤ)
 
 private theorem chartOrder_monomial (k : Type u) [Field k]
-    (a : Option Bool) (v b : (chartField k)ˣ) (c : k) (hc : IsUnit c) (m n : ℕ)
-    (h : (v : chartField k) * (b : chartField k) ^ n =
-      algebraMap (resolutionChart k) (chartField k) (MvPolynomial.C c) * (b : chartField k) ^ m) :
-    chartOrder k a v = ((m : ℤ) - n) * chartOrder k a b := by
-  let q : (chartField k)ˣ := fractionUnit (MvPolynomial.C c) (by simpa using hc.ne_zero)
+    (a : Option Bool) (v b : (zA k)ˣ) (c : k) (hc : IsUnit c) (m n : ℕ)
+    (h : (v : zA k) * (b : zA k) ^ n =
+      algebraMap (qA k) (zA k) (MvPolynomial.C c) * (b : zA k) ^ m) :
+    qV         k a v = ((m : ℤ) - n) * qV         k a b := by
+  let q : (zA         k)ˣ := qW           (MvPolynomial.C c) (by simpa using hc.ne_zero)
   have e : v * b ^ n = q * b ^ m := Units.ext h
-  have he := congrArg (chartOrder k a) e
-  simp only [chartOrder, factorOrder_mul, factorOrder_pow_nat] at he
-  have hq : chartOrder k a q = 0 := chartOrder_C k a c hc
-  change chartOrder k a v + (n : ℤ) * chartOrder k a b =
-    chartOrder k a q + (m : ℤ) * chartOrder k a b at he
+  have he := congrArg (qV k a) e
+  simp only [qV, factorOrder_mul, factorOrder_pow_nat] at he
+  have hq : qV k a q = 0 := chartOrder_C k a c hc
+  change qV k a v + (n : ℤ) * qV k a b =
+    qV k a q + (m : ℤ) * qV k a b at he
   rw [hq, zero_add] at he
   rw [sub_mul]
   omega
 
-private def coneEntryUnit (k : Type u) [Field k] (i j : Bool) : (chartField k)ˣ :=
-  Units.mk0 (coneInField k (coneEntry k i j)) (fun h => coneEntry_ne_zero k false i j
+private def coneEntryUnit (k : Type u) [Field k] (i j : Bool) : (zA k)ˣ :=
+  Units.mk0 (coneInField k (zM k i j)) (fun h => coneEntry_ne_zero k false i j
     (coneInField_injective k (h.trans (map_zero _).symm)))
 
 private theorem chartOrder_entry (k : Type u) [Field k] (a : Option Bool) (i j : Bool) :
-    chartOrder k a (coneEntryUnit k i j) =
+    qV k a (coneEntryUnit k i j) =
       (if i = true ∧ a = none then 1 else 0) + (if a = some j then 1 else 0) := by
   cases i
   · have h : coneEntryUnit k false j =
-        fractionUnit (MvPolynomial.X (some j)) (MvPolynomial.X_ne_zero _) := by
+        qW           (MvPolynomial.X (some j)) (MvPolynomial.X_ne_zero _) := by
       apply Units.ext
-      change algebraMap (resolutionChart k) (chartField k) (chartMap k false false
-        (orientedEntry k false false j)) = _
+      change algebraMap (qA k) (zA k) (qR k false false
+        (qC k false false j)) = _
       rw [chart_var_pivot k false false j]
       rfl
     rw [h, chartOrder_X]
     simp
   · have h : coneEntryUnit k true j =
-        fractionUnit (MvPolynomial.X none) (MvPolynomial.X_ne_zero _) *
-        fractionUnit (MvPolynomial.X (some j)) (MvPolynomial.X_ne_zero _) := by
+        qW (MvPolynomial.X none) (MvPolynomial.X_ne_zero _) *
+        qW           (MvPolynomial.X (some j)) (MvPolynomial.X_ne_zero _) := by
       apply Units.ext
-      change algebraMap (resolutionChart k) (chartField k) (chartMap k false false
-        (coneEntry k true j)) = _
-      have he : chartMap k false false (coneEntry k true j) =
-          chartSlope k * MvPolynomial.X (some j) := by
-        change chartMap k false false (orientedEntry k false true j) = _
-        rw [chartMap_orientedEntry, if_neg Bool.false_ne_true]
+      change algebraMap (qA k) (zA k) (qR k false false
+        (zM k true j)) = _
+      have he : qR k false false (zM k true j) =
+          qE         k * MvPolynomial.X (some j) := by
+        change qR k false false (qC k false true j) = _
+        rw [qs, if_neg Bool.false_ne_true]
       rw [he, map_mul]
       rfl
-    rw [h, chartOrder, factorOrder_mul]
-    change chartOrder k a _ + chartOrder k a _ = _
+    rw [h, qV, factorOrder_mul]
+    change qV k a _ + qV k a _ = _
     rw [chartOrder_X, chartOrder_X]
     simp
 
-private def slopeFieldUnit (k : Type u) [Field k] (t : Bool) : (chartField k)ˣ :=
-  Units.mk0 (chartInField k t false (chartSlope k)) (fun h => MvPolynomial.X_ne_zero _
-    (chartInField_injective k t false (h.trans (map_zero _).symm)))
+private def slopeFieldUnit (k : Type u) [Field k] (t : Bool) : (zA k)ˣ :=
+  Units.mk0 (zW k t false (qE k)) (fun h => MvPolynomial.X_ne_zero _
+    (zD k t false (h.trans (map_zero _).symm)))
 
 private theorem chartOrder_slope (k : Type u) [Field k] (a : Option Bool) (t : Bool) :
-    chartOrder k a (slopeFieldUnit k t) =
+    qV k a (slopeFieldUnit k t) =
       if t then (if a = some true then 1 else 0) - (if a = some false then 1 else 0)
       else if a = none then 1 else 0 := by
-  let g := chartInField k t false
-  have hh (i j : Bool) : g (chartMap k t false (orientedEntry k t i j)) =
-      coneInField k (orientedEntry k t i j) := DFunLike.congr_fun (chartInField_comp k t false) _
+  let g := zW k t false
+  have hh (i j : Bool) : g (qR k t false (qC k t i j)) =
+      coneInField k (qC k t i j) := DFunLike.congr_fun (chartInField_comp k t false) _
   have h0 := hh false false
   have h1 := hh true false
   rw [chart_var_pivot] at h0
-  rw [chartMap_orientedEntry, if_neg Bool.false_ne_true, map_mul, h0] at h1
+  rw [qs, if_neg Bool.false_ne_true, map_mul, h0] at h1
   have h : slopeFieldUnit k t =
       (if t then coneEntryUnit k false true else coneEntryUnit k true false) /
         coneEntryUnit k false false := by
@@ -4002,81 +4002,81 @@ private theorem chartOrder_slope (k : Type u) [Field k] (a : Option Bool) (t : B
     cases t
     · exact h1
     · exact h1
-  rw [h, chartOrder, factorOrder_quotient]
-  change chartOrder k a _ - chartOrder k a _ = _
+  rw [h, qV, zv]
+  change qV k a _ - qV k a _ = _
   cases t <;> simp only [Bool.false_eq_true, Bool.true_eq, if_true, if_false, chartOrder_entry,
     false_and, true_and, zero_add, add_sub_cancel_right]
 
-private theorem pivot_frame_orders (k : Type u) [Field k] (L : LineBundle (counterexampleSpace k))
-    (i j : Bool) (b b' : FracUnit (resolutionChart k))
-    (hb : IsAffineFrame L (totalChart k false i) b)
-    (hb' : IsAffineFrame L (totalChart k true j) b') :
+private theorem pivot_frame_orders (k : Type u) [Field k] (L : LineBundle (qM k))
+    (i j : Bool) (b b' : qY (qA k))
+    (hb : zJ L (qp k false i) b)
+    (hb' : zJ L (qp k true j) b') :
     ∃ d : ℤ, ∀ a : Option Bool,
-      chartOrder k a (totalFrame k false i b / totalFrame k true j b') =
-        d * chartOrder k a (coneEntryUnit k i j) := by
+      qV k a (totalFrame k false i b / totalFrame k true j b') =
+        d * qV         k a (coneEntryUnit k i j) := by
   obtain ⟨v, hv⟩ := pivot_frame k L i j b b' hb hb'
   obtain ⟨c, m, n, hc, h⟩ := pivot_unit_monomial k i j v
   refine ⟨(m : ℤ) - n, fun a => chartOrder_monomial k a _ _ c hc m n ?_⟩
   rw [hv]
-  have he := congrArg (conePivotInField k false i j) h
+  have he := congrArg (zC k false i j) h
   simp only [map_mul, map_pow, conePivotInField_apply] at he
-  have hec : coneInField k (coneConstants k c) =
-      algebraMap (resolutionChart k) (chartField k) (MvPolynomial.C c) :=
-    congrArg (algebraMap (resolutionChart k) (chartField k)) (chartMap_constants k false false c)
+  have hec : coneInField k (ql k c) =
+      algebraMap (qA k) (zA k) (MvPolynomial.C c) :=
+    congrArg (algebraMap (qA k) (zA k)) (qw k false false c)
   rw [hec] at he
   exact he
 
-private theorem slope_frame_order (k : Type u) [Field k] (t : Bool) (v : (overlapRing k)ˣ)
+private theorem slope_frame_order (k : Type u) [Field k] (t : Bool) (v : (qP k)ˣ)
     (c : k) (m n : ℕ) (hc : IsUnit c)
-    (h : ↑v * overlapIncl k (chartSlope k) ^ n =
-      overlapIncl k (MvPolynomial.C c) * overlapIncl k (chartSlope k) ^ m)
+    (h : ↑v * qK k (qE k) ^ n =
+      qK k (MvPolynomial.C c) * qK k (qE k) ^ m)
     (a : Option Bool) :
-    chartOrder k a (Units.map (overlapInField k t).toMonoidHom v) =
-      ((m : ℤ) - n) * chartOrder k a (slopeFieldUnit k t) := by
+    qV k a (Units.map (zd k t).toMonoidHom v) =
+      ((m : ℤ) - n) * qV         k a (slopeFieldUnit k t) := by
   apply chartOrder_monomial k a _ _ c hc m n
-  have he := congrArg (overlapInField k t) h
-  have hx (r : resolutionChart k) : overlapInField k t (overlapIncl k r) =
-      chartInField k t false r := DFunLike.congr_fun (overlapInField_left k t) r
-  have hC : chartInField k t false (MvPolynomial.C c) =
-      algebraMap (resolutionChart k) (chartField k) (MvPolynomial.C c) := by
-    have h' := DFunLike.congr_fun (chartInField_comp k t false) (coneConstants k c)
-    simpa only [RingHom.comp_apply, chartMap_constants] using h'
-  change overlapInField k t (v : overlapRing k) * chartInField k t false (chartSlope k) ^ n =
-    algebraMap (resolutionChart k) (chartField k) (MvPolynomial.C c) *
-      chartInField k t false (chartSlope k) ^ m
+  have he := congrArg (zd k t) h
+  have hx (r : qA k) : zd k t (qK k r) =
+      zW k t false r := DFunLike.congr_fun (overlapInField_left k t) r
+  have hC : zW k t false (MvPolynomial.C c) =
+      algebraMap (qA              k) (zA         k) (MvPolynomial.C c) := by
+    have h' := DFunLike.congr_fun (chartInField_comp k t false) (ql k c)
+    simpa only [RingHom.comp_apply, qw] using h'
+  change zd k t (v : qP k) * zW k t false (qE k) ^ n =
+    algebraMap (qA k) (zA k) (MvPolynomial.C c) *
+      zW k t false (qE k) ^ m
   simpa only [map_mul, map_pow, hx, hC] using he
 
-private theorem opposite_slope_orders (k : Type u) [Field k] (L : LineBundle (counterexampleSpace k))
-    (b : Bool → Bool → FracUnit (resolutionChart k))
-    (hb : ∀ t i, IsAffineFrame L (totalChart k t i) (b t i))
-    (v : Bool → (overlapRing k)ˣ) (c : Bool → k) (m n : Bool → ℕ)
+private theorem opposite_slope_orders (k : Type u) [Field k] (L : LineBundle (qM k))
+    (b : Bool → Bool → qY (qA k))
+    (hb : ∀ t i, zJ L (qp k t i) (b t i))
+    (v : Bool → (qP k)ˣ) (c : Bool → k) (m n : Bool → ℕ)
     (hc : ∀ t, IsUnit (c t))
     (hv : ∀ t, totalFrame k t false (b t false) / totalFrame k t true (b t true) =
-      Units.map (overlapInField k t).toMonoidHom (v t))
-    (hm : ∀ t, ↑(v t) * overlapIncl k (chartSlope k) ^ n t =
-      overlapIncl k (MvPolynomial.C (c t)) * overlapIncl k (chartSlope k) ^ m t) :
+      Units.map (zd k t).toMonoidHom (v t))
+    (hm : ∀ t, ↑(v t) * qK k (qE k) ^ n t =
+      qK k (MvPolynomial.C (c t)) * qK k (qE k) ^ m t) :
     ((m false : ℤ) - n false) + ((m true : ℤ) - n true) = 0 := by
   obtain ⟨p, hp⟩ := pivot_frame_orders k L false false _ _ (hb false false) (hb true false)
   obtain ⟨q, hq⟩ := pivot_frame_orders k L true false _ _ (hb false true) (hb true false)
   obtain ⟨r, hr⟩ := pivot_frame_orders k L false true _ _ (hb false false) (hb true true)
   let F (t i : Bool) := totalFrame k t i (b t i)
   have hs (t : Bool) (a : Option Bool) :
-      chartOrder k a (F t false / F t true) =
-        ((m t : ℤ) - n t) * chartOrder k a (slopeFieldUnit k t) := by
-    change chartOrder k a (totalFrame k t false (b t false) / totalFrame k t true (b t true)) = _
+      qV k a (F t false / F t true) =
+        ((m t : ℤ) - n t) * qV         k a (slopeFieldUnit k t) := by
+    change qV k a (totalFrame k t false (b t false) / totalFrame k t true (b t true)) = _
     rw [hv]
     exact slope_frame_order k t _ _ _ _ (hc t) (hm t) a
-  have e1 (a : Option Bool) : chartOrder k a (F false false / F false true) +
-      chartOrder k a (F false true / F true false) = chartOrder k a (F false false / F true false) := by
-    simp only [chartOrder, factorOrder_quotient]
+  have e1 (a : Option Bool) : qV k a (F false false / F false true) +
+      qV         k a (F false true / F true false) = qV         k a (F false false / F true false) := by
+    simp only [qV, zv]
     omega
-  have e2 (a : Option Bool) : chartOrder k a (F false false / F true false) +
-      chartOrder k a (F true false / F true true) = chartOrder k a (F false false / F true true) := by
-    simp only [chartOrder, factorOrder_quotient]
+  have e2 (a : Option Bool) : qV k a (F false false / F true false) +
+      qV         k a (F true false / F true true) = qV         k a (F false false / F true true) := by
+    simp only [qV, zv]
     omega
-  change ∀ a, chartOrder k a (F false false / F true false) = _ at hp
-  change ∀ a, chartOrder k a (F false true / F true false) = _ at hq
-  change ∀ a, chartOrder k a (F false false / F true true) = _ at hr
+  change ∀ a, qV k a (F false false / F true false) = _ at hp
+  change ∀ a, qV k a (F false true / F true false) = _ at hq
+  change ∀ a, qV k a (F false false / F true true) = _ at hr
   have eS := e1 none
   have eX := e1 (some false)
   have eY := e2 (some false)
@@ -4088,132 +4088,132 @@ private theorem opposite_slope_orders (k : Type u) [Field k] (L : LineBundle (co
 private theorem normalizedCoefficient_map {R S : Type u} [CommRing R] [IsDomain R]
     [CommRing S] [IsDomain S] {X : Scheme.{u}} {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : FracUnit R)
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b : qY R)
     (a : R →+* S) (ha : Function.Injective a)
     (hf' : ⊤ ≤ (Spec.map (CommRingCat.ofHom a) ≫ f) ⁻¹ᵁ W) :
-    mapFraction a ha (normalizedCoefficient s f hf b) =
-      normalizedCoefficient s (Spec.map (CommRingCat.ofHom a) ≫ f) hf'
-        (Units.map (mapFraction a ha).toMonoidHom b) := by
+    qc a ha (qZ s f hf b) =
+      qZ s (Spec.map (CommRingCat.ofHom a) ≫ f) hf'
+        (Units.map (qc          a ha).toMonoidHom b) := by
   let f' := Spec.map (CommRingCat.ofHom a) ≫ f
-  let φ := mapFraction a ha
+  let φ := qc a ha
   let i := f (⊥ : PrimeSpectrum R)
   have hi : f' (⊥ : PrimeSpectrum S) ∈ L.trivializingOpen i :=
     (congrArg f (specMap_genericPoint a ha)).symm ▸ L.mem_trivializingOpen i
-  rw [show normalizedCoefficient s f' hf' (Units.map φ.toMonoidHom b) =
-      normalizedCoefficientAt s f' hf' (Units.map φ.toMonoidHom b) i hi from
+  rw [show qZ s f' hf' (Units.map φ.toMonoidHom b) =
+      qz s f' hf' (Units.map φ.toMonoidHom b) i hi from
     normalizedCoefficientAt_eq s f' hf' _ _ i _ hi]
-  let g := genericToSpec R ≫ f
-  let g' := genericToSpec S ≫ f'
+  let g := qu R ≫ f
+  let g' := qu S ≫ f'
   let U := W ⊓ L.trivializingOpen i
-  let hg : ⊤ ≤ g ⁻¹ᵁ U := range_inf g (fun _ _ => hf trivial)
-    (generic_eval_mem f _ (L.mem_trivializingOpen i))
-  let hg' : ⊤ ≤ g' ⁻¹ᵁ U := range_inf g' (fun _ _ => hf' trivial)
-    (generic_eval_mem f' _ hi)
+  let hg : ⊤ ≤ g ⁻¹ᵁ U := zi g (fun _ _ => hf trivial)
+    (qq f _ (L.mem_trivializingOpen i))
+  let hg' : ⊤ ≤ g' ⁻¹ᵁ U := zi g' (fun _ _ => hf' trivial)
+    (qq f' _ hi)
   have e : Spec.map (CommRingCat.ofHom φ) ≫ g = g' := by
     dsimp only [φ, g, g', f']
     rw [← Category.assoc, mapFraction_generic, Category.assoc]
   let h := e.symm ▸ hg'
-  have he : φ (evalSpec g hg (s.coeff i)) = evalSpec g' hg' (s.coeff i) :=
+  have he : φ (qn g hg (s.coeff i)) = qn g' hg' (s.coeff i) :=
     (evalSpec_comp g φ hg h _).symm.trans (evalSpec_congr e U h hg' _)
-  have hu : Units.map φ.toMonoidHom ((b / genericFrameValue L f i (L.mem_trivializingOpen i)) ^ n) =
-      (Units.map φ.toMonoidHom b / genericFrameValue L f' i hi) ^ n := by
+  have hu : Units.map φ.toMonoidHom ((b / qa L f i (L.mem_trivializingOpen i)) ^ n) =
+      (Units.map φ.toMonoidHom b / qa                L f' i hi) ^ n := by
     rw [map_pow, map_div, genericFrameValue_map L a]
-  unfold normalizedCoefficient normalizedCoefficientAt
+  unfold qZ qz
   rw [map_mul, he]
-  exact congrArg (fun v : FracUnit S => evalSpec g' hg' (s.coeff i) * v.val) hu
+  exact congrArg (fun v : qY S => qn g' hg' (s.coeff i) * v.val) hu
 
 private theorem normalizedCoefficient_scale {R : Type u} [CommRing R] [IsDomain R]
     {X : Scheme.{u}} {L : LineBundle X} {W : X.Opens} {n : ℕ}
     (s : PowerSection L W n) (f : Spec (CommRingCat.of R) ⟶ X)
-    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b c v : FracUnit R) (h : b / c = v) :
-    normalizedCoefficient s f hf b = normalizedCoefficient s f hf c * (v : FractionRing R) ^ n := by
+    (hf : ⊤ ≤ f ⁻¹ᵁ W) (b c v : qY R) (h : b / c = v) :
+    qZ                    s f hf b = qZ                    s f hf c * (v : FractionRing R) ^ n := by
   have hbc : b = v * c := div_eq_iff_eq_mul.mp h
-  unfold normalizedCoefficient normalizedCoefficientAt
+  unfold qZ qz
   rw [hbc, mul_div_assoc, mul_pow]
   simp only [Units.val_mul, Units.val_pow_eq_pow_val]
   ac_rfl
 
 
 private theorem coefficient_overlap {k : Type u} [Field k]
-    {L : LineBundle (counterexampleSpace k)} {W : (counterexampleSpace k).Opens} {n : ℕ}
-    (s : PowerSection L W n) (t : Bool) (b : Bool → FracUnit (resolutionChart k))
-    (hW : ∀ i, ⊤ ≤ (totalChart k t i) ⁻¹ᵁ W)
-    (v : (overlapRing k)ˣ)
-    (hv : Units.map (algebraMap (overlapRing k) (FractionRing (overlapRing k))).toMonoidHom v =
-      Units.map (mapFraction (overlapIncl k) (slopeIncl_injective k)).toMonoidHom (b false) /
-      Units.map (mapFraction (overlapSwapChart k) (slopeSwap_injective k)).toMonoidHom (b true))
-    (r : Bool → resolutionChart k)
-    (hr : ∀ i, algebraMap (resolutionChart k) (chartField k) (r i) =
-      normalizedCoefficient s (totalChart k t i) (hW i) (b i)) :
-    overlapIncl k (r false) = overlapSwapChart k (r true) * ↑v ^ n := by
-  let f := Spec.map (CommRingCat.ofHom (overlapIncl k)) ≫ totalChart k t false
-  let g := Spec.map (CommRingCat.ofHom (overlapSwapChart k)) ≫ totalChart k t true
+    {L : LineBundle (qM k)} {W : (qM k).Opens} {n : ℕ}
+    (s : PowerSection L W n) (t : Bool) (b : Bool → qY (qA k))
+    (hW : ∀ i, ⊤ ≤ (qp k t i) ⁻¹ᵁ W)
+    (v : (qP k)ˣ)
+    (hv : Units.map (algebraMap (qP k) (FractionRing (qP k))).toMonoidHom v =
+      Units.map (qc (qK k) (zO k)).toMonoidHom (b false) /
+      Units.map (qc (qJ k) (zN k)).toMonoidHom (b true))
+    (r : Bool → qA k)
+    (hr : ∀ i, algebraMap (qA k) (zA k) (r i) =
+      qZ s (qp k t i) (hW i) (b i)) :
+    qK          k (r false) = qJ               k (r true) * ↑v ^ n := by
+  let f := Spec.map (CommRingCat.ofHom (qK k)) ≫ qp k t false
+  let g := Spec.map (CommRingCat.ofHom (qJ k)) ≫ qp k t true
   have e : f = g := totalChart_slope_overlap k t
   have hf : ⊤ ≤ f ⁻¹ᵁ W := fun _ _ => hW false trivial
   have hg : ⊤ ≤ g ⁻¹ᵁ W := fun _ _ => hW true trivial
-  have h0 := normalizedCoefficient_map s _ (hW false) (b false) _ (slopeIncl_injective k) hf
-  have h1 := normalizedCoefficient_map s _ (hW true) (b true) _ (slopeSwap_injective k) hg
+  have h0 := normalizedCoefficient_map s _ (hW false) (b false) _ (zO k) hf
+  have h1 := normalizedCoefficient_map s _ (hW true) (b true) _ (zN k) hg
   rw [← hr, mapFraction_apply] at h0 h1
-  let B := Units.map (mapFraction (overlapIncl k) (slopeIncl_injective k)).toMonoidHom (b false)
-  let C' := Units.map (mapFraction (overlapSwapChart k) (slopeSwap_injective k)).toMonoidHom (b true)
-  have he (f g : Spec (CommRingCat.of (overlapRing k)) ⟶ counterexampleSpace k)
+  let B := Units.map (qc (qK k) (zO k)).toMonoidHom (b false)
+  let C' := Units.map (qc (qJ k) (zN k)).toMonoidHom (b true)
+  have he (f g : Spec (CommRingCat.of (qP k)) ⟶ qM k)
       (e : f = g) (hf : ⊤ ≤ f ⁻¹ᵁ W) (hg : ⊤ ≤ g ⁻¹ᵁ W) :
-      normalizedCoefficient s f hf C' = normalizedCoefficient s g hg C' := by subst g; rfl
+      qZ                    s f hf C' = qZ                    s g hg C' := by subst g; rfl
   have h := normalizedCoefficient_scale s f hf B C' _ hv.symm
-  apply IsFractionRing.injective (overlapRing k) (FractionRing (overlapRing k))
+  apply IsFractionRing.injective (qP k) (FractionRing (qP k))
   rw [map_mul, map_pow]
   exact h0.trans (h.trans (congrArg (· * _) ((he f g e hf hg).trans h1.symm)))
 
-private abbrev chartToLaurent (k : Type u) [Field k] : resolutionChart k →+* LaurentPolynomial k :=
-  Polynomial.toLaurent.comp (chartZeroSection k)
+private abbrev chartToLaurent (k : Type u) [Field k] : qA k →+* LaurentPolynomial k :=
+  Polynomial.toLaurent.comp (qD k)
 
-private def overlapToLaurent (k : Type u) [Field k] : overlapRing k →+* LaurentPolynomial k :=
-  IsLocalization.Away.lift (chartSlope k) (g := chartToLaurent k)
-    (by change IsUnit ((chartZeroSection k (chartSlope k)).toLaurent)
-        rw [show chartZeroSection k (chartSlope k) = Polynomial.X by simp [chartZeroSection],
+private def zL (k : Type u) [Field k] : qP k →+* LaurentPolynomial k :=
+  IsLocalization.Away.lift (qE k) (g := chartToLaurent k)
+    (by change IsUnit ((qD k (qE k)).toLaurent)
+        rw [show qD               k (qE         k) = Polynomial.X by simp [qD],
           Polynomial.toLaurent_X]
         exact isUnit_T 1)
 
-private theorem overlapToLaurent_apply (k : Type u) [Field k] (r : resolutionChart k) :
-    overlapToLaurent k (overlapIncl k r) = (chartZeroSection k r).toLaurent :=
+private theorem zY (k : Type u) [Field k] (r : qA k) :
+    zL k (qK k r) = (qD k r).toLaurent :=
   IsLocalization.Away.lift_eq _ _ _
 
 private theorem overlapToLaurent_inv (k : Type u) [Field k] :
-    overlapToLaurent k (inverseSlope k) = T (-1) := by
-  have h := congrArg (overlapToLaurent k) (slope_mul_inverse k)
-  rw [map_mul, map_one, overlapToLaurent_apply,
-    show chartZeroSection k (chartSlope k) = Polynomial.X by simp [chartZeroSection],
+    zL               k (zU           k) = T (-1) := by
+  have h := congrArg (zL k) (zS k)
+  rw [map_mul, map_one, zY,
+    show qD               k (qE         k) = Polynomial.X by simp [qD],
     Polynomial.toLaurent_X] at h
   apply (IsUnit.mul_right_inj (isUnit_T (R := k) 1)).mp
   simpa only [← T_add, show (1 : ℤ) + -1 = 0 by omega, T_zero] using h
 
-private theorem overlapToLaurent_swap (k : Type u) [Field k] (r : resolutionChart k) :
-    overlapToLaurent k (overlapSwapChart k r) = invert (chartZeroSection k r).toLaurent := by
-  suffices h : (overlapToLaurent k).comp (overlapSwapChart k) =
+private theorem overlapToLaurent_swap (k : Type u) [Field k] (r : qA k) :
+    zL               k (qJ               k r) = invert (qD               k r).toLaurent := by
+  suffices h : (zL k).comp (qJ k) =
       invert.toRingEquiv.toRingHom.comp (chartToLaurent k) from DFunLike.congr_fun h r
   apply MvPolynomial.ringHom_ext
   · intro c
-    change overlapToLaurent k (overlapSwapChart k (MvPolynomial.C c)) =
-      invert (chartZeroSection k (MvPolynomial.C c)).toLaurent
-    rw [overlapSwapChart, MvPolynomial.eval₂Hom_C]
-    simp [overlapToLaurent_apply, chartZeroSection]
+    change zL k (qJ k (MvPolynomial.C c)) =
+      invert (qD k (MvPolynomial.C c)).toLaurent
+    rw [qJ, MvPolynomial.eval₂Hom_C]
+    simp [zY, qD]
   · intro i
-    change overlapToLaurent k (overlapSwapChart k (MvPolynomial.X i)) =
-      invert (chartZeroSection k (MvPolynomial.X i)).toLaurent
-    rw [overlapSwapChart, MvPolynomial.eval₂Hom_X']
+    change zL k (qJ k (MvPolynomial.X i)) =
+      invert (qD k (MvPolynomial.X i)).toLaurent
+    rw [qJ, MvPolynomial.eval₂Hom_X']
     cases i with
-    | none => simp [overlapToLaurent_inv, chartZeroSection, Polynomial.toLaurent_X]
-    | some i => simp [map_mul, overlapToLaurent_apply, chartZeroSection]
+    | none => simp [overlapToLaurent_inv, qD, Polynomial.toLaurent_X]
+    | some i => simp [map_mul, zY, qD]
 
-private theorem overlapToLaurent_unit (k : Type u) [Field k] (v : (overlapRing k)ˣ)
-    (c : k) (m n : ℕ) (h : ↑v * overlapIncl k (chartSlope k) ^ n =
-      overlapIncl k (MvPolynomial.C c) * overlapIncl k (chartSlope k) ^ m) :
-    overlapToLaurent k ↑v = C c * T ((m : ℤ) - n) := by
-  have e := congrArg (overlapToLaurent k) h
-  rw [map_mul, map_mul, map_pow, map_pow, overlapToLaurent_apply, overlapToLaurent_apply,
-    show chartZeroSection k (chartSlope k) = Polynomial.X by simp [chartZeroSection],
+private theorem overlapToLaurent_unit (k : Type u) [Field k] (v : (qP k)ˣ)
+    (c : k) (m n : ℕ) (h : ↑v * qK k (qE k) ^ n =
+      qK k (MvPolynomial.C c) * qK k (qE k) ^ m) :
+    zL               k ↑v = C c * T ((m : ℤ) - n) := by
+  have e := congrArg (zL k) h
+  rw [map_mul, map_mul, map_pow, map_pow, zY, zY,
+    show qD               k (qE         k) = Polynomial.X by simp [qD],
     Polynomial.toLaurent_X, T_pow, T_pow, mul_one, mul_one] at e
-  rw [show chartZeroSection k (MvPolynomial.C c) = Polynomial.C c by simp [chartZeroSection],
+  rw [show qD               k (MvPolynomial.C c) = Polynomial.C c by simp [qD],
     Polynomial.toLaurent_C] at e
   apply (IsUnit.mul_left_inj (isUnit_T (R := k) (n : ℤ))).mp
   rw [mul_T_assoc, sub_add_cancel]
@@ -4224,51 +4224,51 @@ private theorem laurent_monomial_pow {k : Type u} [Field k] (c : k) (d : ℤ) (n
   rw [mul_pow, map_pow, T_pow]
 
 private theorem counterexample_vertex_fiber_iso_fst (k : Type u) [Field k] (t : Bool) :
-    (counterexample_vertex_fiber_iso k t).hom ≫ (counterexampleMap k).fiberι (doubledVertex k t) =
-      pullback.fst (resolutionMap k t) (vertexMap k) ≫ (counterexampleCover k).f t := by
-  unfold counterexample_vertex_fiber_iso
+    (qe k t).hom ≫ (qH k).fiberι (qj k t) =
+      pullback.fst (qG            k t) (qy        k) ≫ (qX                  k).f t := by
+  unfold qe
   exact IsPullback.isoPullback_hom_fst _
 
 private theorem totalChart_fiber_point (k : Type u) [Field k] (t i : Bool) (p : polyChart k) :
-    (counterexampleMap k).fiberι (doubledVertex k t)
-      ((counterexample_vertex_fiber_iso k t).hom (vertexFiberChart k t i p)) =
-      totalChart k t i (chartZeroImmersion k p) := by
-  have h : vertexFiberChart k t i ≫ (counterexample_vertex_fiber_iso k t).hom ≫
-      (counterexampleMap k).fiberι (doubledVertex k t) =
-        chartZeroImmersion k ≫ totalChart k t i := by
-    rw [counterexample_vertex_fiber_iso_fst, ← Category.assoc, vertexFiberChart, pullback.lift_fst,
+    (qH k).fiberι (qj k t)
+      ((qe k t).hom (qI k t i p)) =
+      qp         k t i (zE                 k p) := by
+  have h : qI k t i ≫ (qe k t).hom ≫
+      (qH k).fiberι (qj k t) =
+        zE                 k ≫ qp         k t i := by
+    rw [counterexample_vertex_fiber_iso_fst, ← Category.assoc, qI, pullback.lift_fst,
       Category.assoc]
   exact congrFun (congrArg (fun f : _ ⟶ _ => (f : _ → _)) h) p
 
 set_option maxHeartbeats 1000000 in
 private theorem vertex_nonvanishing_constant {k : Type u} [Field k]
-    {L : LineBundle (counterexampleSpace k)} {W : (counterexampleSpace k).Opens} {n : ℕ}
-    (s : PowerSection L W n) (t : Bool) (b : Bool → FracUnit (resolutionChart k))
-    (hb : ∀ i, IsAffineFrame L (totalChart k t i) (b i))
-    (hW : ∀ i, ⊤ ≤ (totalChart k t i) ⁻¹ᵁ W)
-    (v : (overlapRing k)ˣ)
-    (hv : Units.map (algebraMap (overlapRing k) (FractionRing (overlapRing k))).toMonoidHom v =
-      Units.map (mapFraction (overlapIncl k) (slopeIncl_injective k)).toMonoidHom (b false) /
-      Units.map (mapFraction (overlapSwapChart k) (slopeSwap_injective k)).toMonoidHom (b true))
+    {L : LineBundle (qM k)} {W : (qM k).Opens} {n : ℕ}
+    (s : PowerSection L W n) (t : Bool) (b : Bool → qY (qA k))
+    (hb : ∀ i, zJ L (qp k t i) (b i))
+    (hW : ∀ i, ⊤ ≤ (qp k t i) ⁻¹ᵁ W)
+    (v : (qP k)ˣ)
+    (hv : Units.map (algebraMap (qP k) (FractionRing (qP k))).toMonoidHom v =
+      Units.map (qc (qK k) (zO k)).toMonoidHom (b false) /
+      Units.map (qc (qJ k) (zN k)).toMonoidHom (b true))
     (c : k) (m l : ℕ) (hc : IsUnit c) (hle : m ≤ l)
-    (hm : ↑v * overlapIncl k (chartSlope k) ^ l =
-      overlapIncl k (MvPolynomial.C c) * overlapIncl k (chartSlope k) ^ m) :
-    ∀ (z w : (counterexampleMap k).fiber (doubledVertex k t)),
-      (counterexampleMap k).fiberι (doubledVertex k t) z ∈
-        (⋃ i : counterexampleSpace k, ((counterexampleSpace k).basicOpen (s.coeff i) :
-          Set (counterexampleSpace k))) →
-      (counterexampleMap k).fiberι (doubledVertex k t) w ∈
-        (⋃ i : counterexampleSpace k, ((counterexampleSpace k).basicOpen (s.coeff i) :
-          Set (counterexampleSpace k))) := by
-  choose r hr hs using fun i => normalizedCoefficient_regular s (totalChart k t i)
+    (hm : ↑v * qK k (qE k) ^ l =
+      qK k (MvPolynomial.C c) * qK k (qE k) ^ m) :
+    ∀ (z w : (qH k).fiber (qj k t)),
+      (qH k).fiberι (qj k t) z ∈
+        (⋃ i : qM k, ((qM k).basicOpen (s.coeff i) :
+          Set (qM k))) →
+      (qH k).fiberι (qj k t) w ∈
+        (⋃ i : qM k, ((qM k).basicOpen (s.coeff i) :
+          Set (qM                  k))) := by
+  choose r hr hs using fun i => normalizedCoefficient_regular s (qp k t i)
     (hW i) (b i) (hb i)
-  let p (i : Bool) := chartZeroSection k (r i)
+  let p (i : Bool) := qD k (r i)
   let d : ℤ := (n : ℤ) * ((m : ℤ) - l)
   have hc' : IsUnit (c ^ n) := hc.pow _
   have hd : d ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg n) (by omega)
-  have h := congrArg (overlapToLaurent k) (coefficient_overlap s t b hW v hv r hr)
-  rw [map_mul, map_pow, overlapToLaurent_apply, overlapToLaurent_swap,
+  have h := congrArg (zL k) (coefficient_overlap s t b hW v hv r hr)
+  rw [map_mul, map_pow, zY, overlapToLaurent_swap,
     overlapToLaurent_unit k v c m l hm, laurent_monomial_pow] at h
   change (p false).toLaurent = invert (p true).toLaurent * (C (c ^ n) * T d) at h
   obtain ⟨hp0, hp1⟩ := polynomial_transition_of_nonpositive _ _ _ hc'.ne_zero d hd h
@@ -4290,21 +4290,21 @@ private theorem vertex_nonvanishing_constant {k : Type u} [Field k]
     cases i
     · exact hp0
     · exact hp1
-  have hnonvanishing (z : (counterexampleMap k).fiber (doubledVertex k t)) :
-      (counterexampleMap k).fiberι (doubledVertex k t) z ∈
-          (⋃ i : counterexampleSpace k, ((counterexampleSpace k).basicOpen (s.coeff i) :
-            Set (counterexampleSpace k))) ↔ p false ≠ 0 := by
-    let e := counterexample_vertex_fiber_iso k t
+  have hnonvanishing (z : (qH k).fiber (qj k t)) :
+      (qH k).fiberι (qj k t) z ∈
+          (⋃ i : qM k, ((qM k).basicOpen (s.coeff i) :
+            Set (qM                  k))) ↔ p false ≠ 0 := by
+    let e := qe k t
     obtain ⟨i, x, hx⟩ := (vertexFiberCover k t).exists_eq (e.inv z)
-    have hz : e.hom (vertexFiberChart k t i x) = z := by
-      change vertexFiberChart k t i x = e.inv z at hx
+    have hz : e.hom (qI               k t i x) = z := by
+      change qI k t i x = e.inv z at hx
       rw [hx]
       exact congrFun (congrArg (fun f : _ ⟶ _ => (f : _ → _)) e.inv_hom_id) z
-    have hz' : (counterexampleMap k).fiberι (doubledVertex k t) z =
-        totalChart k t i (chartZeroImmersion k x) :=
-      (congrArg ((counterexampleMap k).fiberι (doubledVertex k t)) hz).symm.trans
+    have hz' : (qH k).fiberι (qj k t) z =
+        qp k t i (zE k x) :=
+      (congrArg ((qH k).fiberι (qj k t)) hz).symm.trans
         (totalChart_fiber_point k t i x)
-    rw [hz', hs i (chartZeroImmersion k x)]
+    rw [hz', hs i (zE k x)]
     let q : PrimeSpectrum (Polynomial k) := x
     change p i ∉ q.asIdeal ↔ p false ≠ 0
     have hn : p i ∉ q.asIdeal ↔ p i ≠ 0 := by
@@ -4323,8 +4323,8 @@ private theorem vertex_nonvanishing_constant {k : Type u} [Field k]
 set_option maxHeartbeats 1500000 in
 set_option synthInstance.maxHeartbeats 180000 in
 private theorem counterexample_not_relativelyAmple (k : Type u) [Field k]
-    (L : LineBundle (counterexampleSpace k)) : ¬ RelativelyAmple (counterexampleMap k) L := by
-  choose b hb using fun (t i : Bool) => affine_frame_exists L (totalChart k t i)
+    (L : LineBundle (qM                  k)) : ¬ RelativelyAmple (qH                k) L := by
+  choose b hb using fun (t i : Bool) => affine_frame_exists L (qp k t i)
   choose v hv hF using fun t => slope_frame k L t (b t false) (b t true) (hb t false) (hb t true)
   choose c m l hc hm using fun t => overlap_unit_monomial k (v t)
   have h := opposite_slope_orders k L b hb v c m l hc hF hm
@@ -4333,25 +4333,25 @@ private theorem counterexample_not_relativelyAmple (k : Type u) [Field k]
     · exact ⟨false, hf⟩
     · exact ⟨true, by omega⟩
   obtain ⟨t, ht⟩ := ht
-  let f := counterexampleMap k
-  let j : cone k ⟶ doubledCone k := (constantDoubledCover k).f t
-  let hj : IsOpenImmersion j := constantGluingCover_open (puncturedCone k).ι (puncturedCone k).ι t
-  let V : (doubledCone k).Opens := @Scheme.Hom.opensRange (cone k) (doubledCone k) j hj
+  let f := qH k
+  let j : cone k ⟶ qT k := (qO k).f t
+  let hj : IsOpenImmersion j := qk (qF k).ι (qF k).ι t
+  let V : (qT k).Opens := @Scheme.Hom.opensRange (cone k) (qT k) j hj
   have hV : IsAffineOpen V :=
-    @isAffineOpen_opensRange (cone k) (doubledCone k) inferInstance j hj
-  have hyV : doubledVertex k t ∈ V := ⟨coneVertex k, rfl⟩
-  let z := (counterexample_vertex_fiber_iso k t).hom (vertexFiberChart k t false
+    @isAffineOpen_opensRange (cone k) (qT k) inferInstance j hj
+  have hyV : qj k t ∈ V := ⟨zg k, rfl⟩
+  let z := (qe k t).hom (qI k t false
     (⊥ : PrimeSpectrum (Polynomial k)))
-  refine not_relativelyAmple_of_constant_nonvanishing f L (doubledVertex k t)
+  refine not_relativelyAmple_of_constant_nonvanishing f L (qj k t)
     (doubledVertex_closed k t) V hV hyV z (counterexample_vertex_fiber_not_affine k t) ?_
   intro n s hz w
-  have hW (i : Bool) : ⊤ ≤ (totalChart k t i) ⁻¹ᵁ (f ⁻¹ᵁ V) := by
+  have hW (i : Bool) : ⊤ ≤ (qp         k t i) ⁻¹ᵁ (f ⁻¹ᵁ V) := by
     intro x _
-    change f (totalChart k t i x) ∈ Set.range j
-    have hcomp : totalChart k t i ≫ f =
-        (resolutionCover k).f i ≫ resolutionMap k t ≫ j := by
-      rw [totalChart, Category.assoc, counterexampleCover_map]
-    exact ⟨resolutionMap k t ((resolutionCover k).f i x),
+    change f (qp k t i x) ∈ Set.range j
+    have hcomp : qp k t i ≫ f =
+        (qB              k).f i ≫ qG            k t ≫ j := by
+      rw [qp, Category.assoc, counterexampleCover_map]
+    exact ⟨qG k t ((qB k).f i x),
       (congrFun (congrArg (fun a : _ ⟶ _ => (a : _ → _)) hcomp) x).symm⟩
   exact vertex_nonvanishing_constant s t (b t) (hb t) hW (v t) (hv t) (c t) (m t) (l t)
     (hc t) ht (hm t) z w hz
@@ -4361,12 +4361,12 @@ set_option synthInstance.maxHeartbeats 180000 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_327225.main) := by
   intro h
   let k := ULift ℚ
-  letI : IrreducibleSpace (counterexampleSpace k) := counterexample_irreducible k
-  letI : IrreducibleSpace (doubledCone k) := doubledCone_irreducible k
-  letI : IsNoetherian (counterexampleSpace k) := counterexample_noetherian k
-  letI : IsNoetherian (doubledCone k) := doubledCone_noetherian k
-  letI : IsReduced (doubledCone k) := doubledCone_reduced k
-  letI : IsProper (counterexampleMap k) := counterexample_proper k
-  obtain ⟨_, L, hL⟩ := h (counterexampleSpace k) (doubledCone k)
-    (doubledCone_unibranch k) (counterexampleMap k) (counterexample_fiber_properties k)
+  letI : IrreducibleSpace (qM k) := counterexample_irreducible k
+  letI : IrreducibleSpace (qT k) := doubledCone_irreducible k
+  letI : IsNoetherian (qM k) := counterexample_noetherian k
+  letI : IsNoetherian (qT k) := doubledCone_noetherian k
+  letI : IsReduced (qT k) := doubledCone_reduced k
+  letI : IsProper (qH k) := counterexample_proper k
+  obtain ⟨_, L, hL⟩ := h (qM k) (qT k)
+    (doubledCone_unibranch k) (qH k) (counterexample_fiber_properties k)
   exact counterexample_not_relativelyAmple k L hL

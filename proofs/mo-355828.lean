@@ -91,15 +91,15 @@ def simplex (m:ℕ ) (I : Fin (m+1)→ SC.G) := Function.Injective I
     ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat _ i) j).1 ≤ (I (Fin.ofNat _ (i+1)) j).1
     ∧ (I (Fin.last m) j).1 ≤ (I 0 j).1 + 1
 
-def complete_simplex (m:ℕ ) (I : Fin (m+1) → SC.G ) := simplex SC m I
+def qU (m:ℕ ) (I : Fin (m+1) → SC.G ) := simplex SC m I
     ∧ Set.range (fun (i:Fin (m+1))↦ SC.RL (I i)) = {j : ℕ | j ≤ m}
 
 def is_face I J :=
     simplex SC n1 I ∧ simplex SC SC.n J ∧ Set.range I ⊆ Set.range J
 
-def is_boundary_face I := ∃! J, @is_face SC n1 I J
+def zm I := ∃! J, @is_face SC n1 I J
 
-def complete_boundary_face I := is_boundary_face SC I ∧ complete_simplex SC n1 I
+def zE I := zm SC I ∧ qU SC n1 I
 
 /-! ### Decidability
 
@@ -117,7 +117,7 @@ instance decidableSimplex (m : ℕ) (I : Fin (m+1) → SC.G) : Decidable (simple
   inferInstanceAs (Decidable (_ ∧ _))
 
 instance decidableCompleteSimplex (m : ℕ) (I : Fin (m+1) → SC.G) :
-    Decidable (complete_simplex SC m I) :=
+    Decidable (qU SC m I) :=
   have : Decidable (Set.range (fun (i : Fin (m+1)) ↦ SC.RL (I i)) = {j : ℕ | j ≤ m}) :=
     decidable_of_iff ((∀ i, SC.RL (I i) ≤ m) ∧ ∀ c ≤ m, ∃ i, SC.RL (I i) = c) (by
       simp only [Set.ext_iff, Set.mem_range, Set.mem_ofPred_eq]
@@ -130,11 +130,11 @@ instance decidableIsFace (I : Fin (n1+1) → SC.G) (J : Fin (SC.n+1) → SC.G) :
   inferInstanceAs (Decidable (_ ∧ _ ∧ Set.range I ⊆ Set.range J))
 
 instance decidableIsBoundaryFace (I : Fin (n1+1) → SC.G) :
-    Decidable (@is_boundary_face SC n1 I) :=
+    Decidable (@zm SC n1 I) :=
   inferInstanceAs (Decidable (∃ J, @is_face SC n1 I J ∧ ∀ J', @is_face SC n1 I J' → J' = J))
 
 instance decidableCompleteBoundaryFace (I : Fin (n1+1) → SC.G) :
-    Decidable (@complete_boundary_face SC n1 I) :=
+    Decidable (@zE SC n1 I) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 def case_A (I : Fin (n1 +1) → SC.G) := ∃ j, ∀ k, I k j = 0
@@ -177,7 +177,7 @@ lemma one_of_ABCD (I : Fin (n1 +1) → SC.G) :
 section simplex_properties
 
 
-lemma monotone_1_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1))
+lemma qH {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1))
     (h1 : i1 ≤ i2) : ∀ j, I i1 j ≤ I i2 j := by {
   intro j
   let f := fun i ↦ I i j
@@ -191,12 +191,12 @@ lemma monotone_1_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m 
   convert h3 <;> ext <;> simp [Fin.ofNat_eq_cast, Nat.mod_eq_of_lt]
 }
 
-lemma monotone_2_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1)) :
+lemma zr {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1)) :
     i1 ≤ i2 ↔ ∀ j, I i1 j ≤ I i2 j := by {
   apply Iff.intro
   {
     intro h1 j
-    apply monotone_1_of_simplex _ I hs i1 i2 h1
+    apply qH _ I hs i1 i2 h1
   }
   {
     intro h1
@@ -207,7 +207,7 @@ lemma monotone_2_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m 
     apply funext
     intro j
     apply le_antisymm (h1 j)
-    apply monotone_1_of_simplex _ _ hs i2 i1 (le_of_not_ge h2)
+    apply qH _ _ hs i2 i1 (le_of_not_ge h2)
   }
 }
 
@@ -220,13 +220,13 @@ lemma last_of_simplex {m: ℕ} I (hs : simplex SC m I) j :
   exact (hs.2 0 h3 j).2
 }
 
-lemma le_add_one_of_simplex {m: ℕ} I (hs : simplex SC m I) (i1 i2 : Fin (m+1)) j :
+lemma zI {m: ℕ} I (hs : simplex SC m I) (i1 i2 : Fin (m+1)) j :
     (I i1 j).1 ≤ (I i2 j).1 + 1 := by {
   have h1 := last_of_simplex SC I hs j
   apply le_trans _ (le_trans h1 _)
-  apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i1)
+  apply qH SC I hs _ _ (Fin.le_last i1)
   apply Nat.add_le_add_right
-  apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le i2)
+  apply qH SC I hs _ _ (Fin.zero_le i2)
 }
 
 end simplex_properties
@@ -250,7 +250,7 @@ lemma p_ne_zero_of_cube {hn1 : n1 + 1 = SC.n}: Fin.last SC.p ≠ 0 := by {
 section simplex_child
 
 
-def insert_index (j : Fin (SC.n+1)) (a: Fin (n1 +1 )) : Fin (SC.n+1) :=
+def qK (j : Fin (SC.n+1)) (a: Fin (n1 +1 )) : Fin (SC.n+1) :=
 { val := if a.val < j.val then a.val else a.val+1,
   isLt := by {
     by_cases hlt : a.val < j.val
@@ -265,12 +265,12 @@ def insert_index (j : Fin (SC.n+1)) (a: Fin (n1 +1 )) : Fin (SC.n+1) :=
     }
 } }
 
-def delete_vertex (j: Fin (SC.n+1)) (I : Fin (SC.n+1)→ SC.G) : Fin (n1 + 1) → SC.G :=
-  fun a ↦ I (@insert_index SC n1 hn1 j a)
+def qJ (j: Fin (SC.n+1)) (I : Fin (SC.n+1)→ SC.G) : Fin (n1 + 1) → SC.G :=
+  fun a ↦ I (@qK SC n1 hn1 j a)
 
-lemma insert_index_ne j a : @insert_index SC n1 hn1 j a ≠ j := by {
+lemma zC              j a : @qK           SC n1 hn1 j a ≠ j := by {
   apply Fin.ne_of_val_ne
-  unfold insert_index
+  unfold qK
   by_cases hlt : a.val < j.val
   {
     simp only [hlt, ↓reduceIte]
@@ -282,9 +282,9 @@ lemma insert_index_ne j a : @insert_index SC n1 hn1 j a ≠ j := by {
   }
 }
 
-lemma almost_surjective_of_insert_index (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h : a ≠ j)
-    : ∃ k : Fin (n1 + 1) , a = @insert_index SC n1 hn1 j k := by {
-  unfold insert_index
+lemma qL (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h : a ≠ j)
+    : ∃ k : Fin (n1 + 1) , a = @qK           SC n1 hn1 j k := by {
+  unfold qK
   by_cases hlt : a.1 < j.1
   {
     use (Fin.ofNat _ a.1)
@@ -330,11 +330,11 @@ lemma almost_surjective_of_insert_index (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h
   }
 }
 
-lemma insert_index_strict_mono j : StrictMono (@insert_index SC n1 hn1 j) := by {
+lemma zJ                       j : StrictMono (@qK           SC n1 hn1 j) := by {
   intro a b h1
   have h2 : a.1 < b.1 := by {exact h1}
   have h21 : a.1 < b.1 + 1 := by omega
-  unfold insert_index
+  unfold qK
   by_cases h3 : a.1 < j.1
   {
     by_cases h4 : b.1 < j.1
@@ -356,24 +356,24 @@ lemma insert_index_strict_mono j : StrictMono (@insert_index SC n1 hn1 j) := by 
   }
 }
 
-lemma insert_index_inj j : Function.Injective (@insert_index SC n1 hn1 j) := by {
+lemma insert_index_inj j : Function.Injective (@qK           SC n1 hn1 j) := by {
   apply StrictMono.injective
-  apply insert_index_strict_mono
+  apply zJ
 }
 
 
 lemma delete_vertex_inj J {hs : simplex SC SC.n J} i1 i2
-    (h1 : @delete_vertex SC n1 hn1 i1 J = @delete_vertex SC n1 hn1 i2 J ) : i1 = i2 := by {
+    (h1 : @qJ            SC n1 hn1 i1 J = @qJ            SC n1 hn1 i2 J ) : i1 = i2 := by {
   by_contra h2
-  obtain ⟨k, h3 ⟩ := @almost_surjective_of_insert_index SC n1 hn1 i2 i1 h2
-  apply @insert_index_ne SC n1 hn1 i1 k
+  obtain ⟨k, h3 ⟩ := @qL SC n1 hn1 i2 i1 h2
+  apply @zC SC n1 hn1 i1 k
   apply hs.1
   nth_rewrite 2 [h3]
   exact (congrFun h1) k
 }
 
 lemma delete_vertex_simplex J {hs : simplex SC SC.n J} i :
-    simplex SC n1 (@delete_vertex SC n1 hn1 i J) := by {
+    simplex SC n1 (@qJ            SC n1 hn1 i J) := by {
   apply And.intro
   {
     intro k1 k2 h2
@@ -382,24 +382,24 @@ lemma delete_vertex_simplex J {hs : simplex SC SC.n J} i :
   }
   {
     intro i2 hi2 j
-    unfold delete_vertex
+    unfold qJ
     apply And.intro
     {
-      apply monotone_1_of_simplex SC J hs
+      apply qH SC J hs
       rw [StrictMono.le_iff_le]
       {
         simp only [Fin.ofNat_eq_cast]
         apply Fin.natCast_mono hi2
         exact Nat.le_add_right i2 1
       }
-      apply insert_index_strict_mono
+      apply zJ
     }
-    apply le_add_one_of_simplex SC J hs
+    apply zI SC J hs
   }
 }
 
 lemma delete_vertex_is_face J {hs : simplex SC SC.n J} i :
-    is_face SC (@delete_vertex SC n1 hn1 i J) J := by {
+    is_face SC (@qJ            SC n1 hn1 i J) J := by {
   apply And.intro
   {
     apply delete_vertex_simplex
@@ -409,7 +409,7 @@ lemma delete_vertex_is_face J {hs : simplex SC SC.n J} i :
     apply And.intro hs
     intro c hc
     obtain ⟨ i2, hi2 ⟩ := hc
-    use @insert_index SC n1 hn1 i i2
+    use @qK SC n1 hn1 i i2
     exact hi2
   }
 }
@@ -451,7 +451,7 @@ lemma is_id_of_strict_mono (m: ℕ ) (f : Fin m → Fin m) (hsm : StrictMono f)
 }
 
 lemma is_insert_index_of_strict_mono f (hsm : StrictMono f)
-    : ∃ j, f = @insert_index SC n1 hn1 j := by {
+    : ∃ j, f = @qK           SC n1 hn1 j := by {
   have h31 : Function.Injective f := by {exact hsm.injective}
   have hns : ∃ j, ∀ i, f i ≠ j := by {
     by_contra! h1
@@ -464,9 +464,9 @@ lemma is_insert_index_of_strict_mono f (hsm : StrictMono f)
   }
   obtain ⟨ j, hj⟩ := hns
   use j
-  have h1 : ∀ k1, ∃ k2, f k1 = @insert_index SC n1 hn1 j k2 := by {
+  have h1 : ∀ k1, ∃ k2, f k1 = @qK           SC n1 hn1 j k2 := by {
     intro k1
-    apply almost_surjective_of_insert_index
+    apply qL
     exact hj k1
   }
   obtain ⟨g, hg⟩ := Classical.axiomOfChoice h1
@@ -475,7 +475,7 @@ lemma is_insert_index_of_strict_mono f (hsm : StrictMono f)
     contrapose!
     intro h4
     rw [←hsm.le_iff_le, hg k1, hg k2]
-    have h5 := @insert_index_strict_mono SC n1 hn1 j
+    have h5 := @zJ SC n1 hn1 j
     rw [h5.le_iff_le]
     exact h4
   }
@@ -484,8 +484,8 @@ lemma is_insert_index_of_strict_mono f (hsm : StrictMono f)
   rw [hg k, h3 k]
 }
 
-lemma child_simplex_char (I : Fin (n1 +1) → SC.G) J {hs : simplex SC SC.n J}
-    : is_face SC I J ↔ ∃ i, I = @delete_vertex SC n1 hn1 i J := by {
+lemma qu (I : Fin (n1 +1) → SC.G) J {hs : simplex SC SC.n J}
+    : is_face SC I J ↔ ∃ i, I = @qJ            SC n1 hn1 i J := by {
   apply Iff.intro
   {
     intro h1
@@ -512,14 +512,14 @@ lemma child_simplex_char (I : Fin (n1 +1) → SC.G) J {hs : simplex SC SC.n J}
     have h3 : StrictMono f := by {
       apply Monotone.strictMono_of_injective _ h31
       intro k1 k2 h2
-      rw [monotone_2_of_simplex SC J hs]
+      rw [zr SC J hs]
       rw [← hf k1, ← hf k2]
-      rwa [←monotone_2_of_simplex SC I h1.1]
+      rwa [←zr SC I h1.1]
     }
     obtain ⟨j, hj⟩ := is_insert_index_of_strict_mono SC f h3
     use j
     ext k
-    unfold delete_vertex
+    unfold qJ
     rw [hf k, hj]
   }
   {
@@ -536,21 +536,21 @@ end simplex_child
 section cases_ABCD
 
 lemma insert_vertex I (v : SC.G) j :
-    ∃ J, I = @delete_vertex SC n1 hn1 j J ∧ J j = v := by {
+    ∃ J, I = @qJ            SC n1 hn1 j J ∧ J j = v := by {
   have h1 : ∀ j2, ∃ w, (j2 = j → w = v)
-      ∧ ∀ i, @insert_index SC n1 hn1 j i = j2 → I i = w := by {
+      ∧ ∀ i, @qK           SC n1 hn1 j i = j2 → I i = w := by {
     intro j2
     by_cases h1 : j2 = j
     {
       use v
       simp only [implies_true, true_and]
       intro i
-      have h3 : @insert_index SC n1 hn1 j i ≠ j := by {apply insert_index_ne}
+      have h3 : @qK           SC n1 hn1 j i ≠ j := by {apply zC}
       simp only [h1, h3, IsEmpty.forall_iff]
     }
     {
-      have h3 : ∃ i, j2 = @insert_index SC n1 hn1 j i := by {
-        apply almost_surjective_of_insert_index
+      have h3 : ∃ i, j2 = @qK           SC n1 hn1 j i := by {
+        apply qL
         exact h1
       }
       obtain ⟨ i, hi⟩ := h3
@@ -567,15 +567,15 @@ lemma insert_vertex I (v : SC.G) j :
   apply And.intro
   {
     funext i
-    exact (h2 (@insert_index SC n1 hn1 j i)).2 i rfl
+    exact (h2 (@qK SC n1 hn1 j i)).2 i rfl
   }
   exact (h2 j).1 rfl
 }
 
 lemma surround_index (j : Fin (SC.n + 1)) (i : Fin (n1 + 1)) (hij : i.1 + 1 = j.1 )
-    (hj1 : j ≠ Fin.last SC.n): ((@insert_index SC n1 hn1 j i).1 + 1 = j.1
-    ∧ j.1 + 1 = @insert_index SC n1 hn1 j (i+1)) := by {
-  unfold insert_index
+    (hj1 : j ≠ Fin.last SC.n): ((@qK SC n1 hn1 j i).1 + 1 = j.1
+    ∧ j.1 + 1 = @qK           SC n1 hn1 j (i+1)) := by {
+  unfold qK
   have h2 : i.1 < j.1 := by omega
   have h3 : (i+1).1 = i.1 + 1 := by {
     refine Fin.val_add_one_of_lt ?_
@@ -593,10 +593,10 @@ lemma surround_index (j : Fin (SC.n + 1)) (i : Fin (n1 + 1)) (hij : i.1 + 1 = j.
 }
 
 lemma parent_injective I (hs : simplex SC n1 I) J j
-    (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
+    (h1 : I = @qJ SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
     : Function.Injective J := by {
-  have h5 j3 : j3 ≠ j → ∃ i3, j3 = @insert_index SC n1 hn1 j i3
-    := by {apply almost_surjective_of_insert_index}
+  have h5 j3 : j3 ≠ j → ∃ i3, j3 = @qK SC n1 hn1 j i3
+    := by {apply qL}
   intro j1 j2 h4
   have h7 j3 : J j3 = J j → j3 = j := by {
       intro h7
@@ -622,15 +622,15 @@ lemma parent_injective I (hs : simplex SC n1 I) J j
   suffices h11 : i1 = i2 by {rw [hi1,hi2,h11] }
   apply hs.1
   rw [h1]
-  unfold delete_vertex
+  unfold qJ
   rw [← hi1,← hi2, h4]
 }
 
 lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
-    (h1 : I = @delete_vertex SC n1 hn1 0 J) (h2 : J 0 ≠ I 0)
+    (h1 : I = @qJ SC n1 hn1 0 J) (h2 : J 0 ≠ I 0)
     (h3 : ∀ k, J 0 k ≤ I 0 k ∧ (I (Fin.last n1) k).1 ≤ (J 0 k).1 + 1) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [qu]
     use 0
     exact h4
   }
@@ -642,12 +642,12 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
     intro k
     apply le_antisymm (h3 k).1
     rw [←hi1]
-    apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le i1)
+    apply qH SC I hs _ _ (Fin.zero_le i1)
   }
   apply And.intro ( parent_injective SC I hs J 0 h1 h4)
   have h5 j2 : j2 < n1 + 1 →  J (Fin.ofNat _ (j2+1)) = I (Fin.ofNat _ j2) := by {
     rw [h1]
-    unfold delete_vertex insert_index
+    unfold qJ qK
     congr! with h7
     simp only [Fin.ofNat_eq_cast, Fin.val_zero, not_lt_zero, ↓reduceIte]
     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt h7]
@@ -665,7 +665,7 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
     }
     rename_i j2
     rw [h5 j2]
-    apply monotone_1_of_simplex SC I hs
+    apply qH SC I hs
     simp only [Fin.ofNat_eq_cast]
     apply Fin.natCast_mono
     exact Nat.le_of_lt_succ hj1
@@ -685,10 +685,10 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
 }
 
 lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.n)
-    (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ≠ I (Fin.last n1))
+    (h1 : I = @qJ SC n1 hn1 j J) (h2 : J j ≠ I (Fin.last n1))
     (h3 : ∀ k, I (Fin.last n1) k ≤ J j k ∧ (J j k).1 ≤ (I 0 k).1 + 1) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [qu]
     use j
     exact h4
   }
@@ -700,12 +700,12 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
     intro k
     apply le_antisymm _ (h3 k).1
     rw [←hi1]
-    apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i1)
+    apply qH SC I hs _ _ (Fin.le_last i1)
   }
   have h5 j2 : j2 < SC.n → J (Fin.ofNat _ j2) = I (Fin.ofNat _ j2) := by {
     intro h6
     rw [h1,hj]
-    unfold delete_vertex insert_index
+    unfold qJ qK
     congr!
     have h7 : (Fin.ofNat (n1+1) j2).1 < (Fin.last SC.n).1 := by {
       simp only [Fin.ofNat_eq_cast, Fin.val_last]
@@ -727,7 +727,7 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
     by_cases h12 : j1 + 1 < SC.n
     {
       rw [h5 _ h12]
-      apply monotone_1_of_simplex SC I hs
+      apply qH SC I hs
       simp only [Fin.ofNat_eq_cast]
       apply Fin.natCast_mono
       apply Nat.le_of_lt_add_one
@@ -760,15 +760,15 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
 }
 
 lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
-    (hij : i.1 + 1 = j.1 ) (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
+    (hij : i.1 + 1 = j.1 ) (h1 : I = @qJ SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
     (h3 : ∀ k, I i k ≤ J j k ∧ J j k ≤ I (i+1) k) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [qu]
     use j
     exact h4
   }
-  have h5 j3 : j3 ≠ j → ∃ i3, j3 = @insert_index SC n1 hn1 j i3 := by {
-    apply almost_surjective_of_insert_index
+  have h5 j3 : j3 ≠ j → ∃ i3, j3 = @qK           SC n1 hn1 j i3 := by {
+    apply qL
   }
   have h6 j3 : j3 ≠ j → ∃ i3, I i3 = J j3 := by {
     intro h7
@@ -784,9 +784,9 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
   {
     simp only [Fin.ofNat_eq_cast, Fin.val_fin_le]
     rw [h1] at h5
-    unfold delete_vertex at h5
-    have h6 : (@insert_index SC n1 hn1 j i).1 + 1 = j := by {
-      unfold insert_index
+    unfold qJ at h5
+    have h6 : (@qK           SC n1 hn1 j i).1 + 1 = j := by {
+      unfold qK
       have h7 : i.1 < j.1 := by omega
       simp only [h7, ↓reduceIte]
       exact hij
@@ -802,7 +802,7 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
       }
       have h9 := @surround_index SC n1 hn1 j i hij h11
       rw [h8, h9.2]
-      exact Fin.cast_val_eq_self (insert_index SC j (i + 1))
+      exact Fin.cast_val_eq_self (qK SC j (i + 1))
     }
     by_cases h9 : i2 + 1 = j.1
     {
@@ -814,8 +814,8 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
       rw [h9]
       simp only [Fin.cast_val_eq_self]
     }
-    have h11 : ∃ i3, (Fin.ofNat _ i2) = @insert_index SC n1 hn1 j i3 := by {
-      apply almost_surjective_of_insert_index
+    have h11 : ∃ i3, (Fin.ofNat _ i2) = @qK           SC n1 hn1 j i3 := by {
+      apply qL
       intro h12
       apply h8
       rw [← h12]
@@ -823,8 +823,8 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
       rw [Fin.val_cast_of_lt]
       apply lt_trans h4 (lt_add_one SC.n)
     }
-    have h12 : ∃ i3, (Fin.ofNat _ (i2+1)) = @insert_index SC n1 hn1 j i3 := by {
-      apply almost_surjective_of_insert_index
+    have h12 : ∃ i3, (Fin.ofNat _ (i2+1)) = @qK           SC n1 hn1 j i3 := by {
+      apply qL
       intro h12
       apply h9
       rw [← h12]
@@ -837,9 +837,9 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
     obtain ⟨i4, hi4⟩ := h12
     rw [hi3, hi4]
     suffices h21 : I i3 k2 ≤ I i4 k2 by {rwa [h1] at h21}
-    apply monotone_1_of_simplex SC I hs
-    have h21 : StrictMono (@insert_index SC n1 hn1 j) := by {
-      apply insert_index_strict_mono
+    apply qH SC I hs
+    have h21 : StrictMono (@qK           SC n1 hn1 j) := by {
+      apply zJ
     }
     rw [←h21.le_iff_le]
     rw [←hi3, ← hi4]
@@ -854,11 +854,11 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
       {
         rw [h12]
         apply le_trans h5.2
-        apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last _)
+        apply qH SC I hs _ _ (Fin.le_last _)
       }
       obtain ⟨ i3, hi3⟩ := h6 _ h12
       rw [←hi3]
-      apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last _)
+      apply qH SC I hs _ _ (Fin.le_last _)
     }
     have h13 := last_of_simplex SC I hs k2
     apply le_trans h11 (le_trans h13 _)
@@ -867,23 +867,23 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
     {
       rw [h14]
       apply le_trans _ h5.1
-      apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le _)
+      apply qH SC I hs _ _ (Fin.zero_le _)
     }
     {
       obtain ⟨i3, hi3⟩ := h6 _ h14
       rw [← hi3]
-      apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le _)
+      apply qH SC I hs _ _ (Fin.zero_le _)
     }
   }
 }
 
 
-def coord_change_count (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
+def qi (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
 
 lemma ccc_add {m} I (hs : simplex SC m I) (i1 i2 i3) (h1 : i1 ≤ i2 ∧ i2 ≤ i3) :
-    coord_change_count SC (I i1) (I i3) =
-    coord_change_count SC (I i1) (I i2) + coord_change_count SC (I i2) (I i3) := by {
-  unfold coord_change_count
+    qi SC (I i1) (I i3) =
+    qi                 SC (I i1) (I i2) + qi                 SC (I i2) (I i3) := by {
+  unfold qi
   rw [←Finset.card_union_of_disjoint]
   congr
   apply Finset.ext_iff.mpr
@@ -899,8 +899,8 @@ lemma ccc_add {m} I (hs : simplex SC m I) (i1 i2 i3) (h1 : i1 ≤ i2 ∧ i2 ≤ 
   {
     intro h2 h3
     apply h2
-    have h4 := monotone_1_of_simplex SC I hs i1 i2 h1.1 k2
-    have h5 := monotone_1_of_simplex SC I hs i2 i3 h1.2 k2
+    have h4 := qH SC I hs i1 i2 h1.1 k2
+    have h5 := qH SC I hs i2 i3 h1.2 k2
     rw [h3] at h4 ⊢
     suffices h1 : I i3 k2 = I i2 k2 by exact ⟨h1, Eq.symm h1⟩
     exact Fin.le_antisymm h4 h5
@@ -909,19 +909,19 @@ lemma ccc_add {m} I (hs : simplex SC m I) (i1 i2 i3) (h1 : i1 ≤ i2 ∧ i2 ≤ 
     apply Finset.disjoint_filter.mpr
     intro k1 hk1 h2 h3
     apply h3
-    have h4 : ∀ k, I i1 k ≤ I i2 k :=  monotone_1_of_simplex SC I hs i1 i2 h1.1
+    have h4 : ∀ k, I i1 k ≤ I i2 k :=  qH SC I hs i1 i2 h1.1
     have h5 : I i1 k1 < I i2 k1 := lt_of_le_of_ne (h4 k1) h2
     have h6 : (I i3 k1).1 ≤ (I i1 k1).1 + 1 := by {
-      apply le_add_one_of_simplex _ _ hs
+      apply zI _ _ hs
     }
-    apply le_antisymm ( monotone_1_of_simplex SC I hs i2 i3 h1.2 k1)
+    apply le_antisymm ( qH SC I hs i2 i3 h1.2 k1)
     apply le_trans h6 h5
   }
 }
 
 lemma ccc_pos {m} I (hs : simplex SC m I) i1 i2 (h1 : i1 ≠ i2)
-    : 0 < coord_change_count SC (I i1) (I i2) := by {
-  unfold coord_change_count
+    : 0 < qi                 SC (I i1) (I i2) := by {
+  unfold qi
   by_contra! h2
   apply h1
   apply hs.1
@@ -934,7 +934,7 @@ lemma ccc_pos {m} I (hs : simplex SC m I) i1 i2 (h1 : i1 ≠ i2)
 }
 
 def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
-    := ⟨ coord_change_count SC (I 0) (I i), by {
+    := ⟨ qi                 SC (I 0) (I i), by {
       refine Nat.lt_succ_of_le ?_
       exact card_finset_fin_le {i_1 | I 0 i_1 ≠ I i i_1}
     } ⟩
@@ -951,7 +951,7 @@ lemma ccc_fun_strict_mono {m} I (hs : simplex SC m I) :
 }
 
 lemma ccc_fun_is_insert_index I (hs : simplex SC n1 I) :
-    ∃ j, ccc_fun SC I = @insert_index SC n1 hn1 j := by {
+    ∃ j, ccc_fun SC I = @qK           SC n1 hn1 j := by {
   apply is_insert_index_of_strict_mono
   apply ccc_fun_strict_mono SC I hs
 }
@@ -961,7 +961,7 @@ lemma ccc_fun_is_insert_index I (hs : simplex SC n1 I) :
 lemma ccc_fun_case_D_iff {m} I (hs : simplex SC m I) :
     case_D SC I ↔ ccc_fun SC I (Fin.last m) = Fin.last SC.n := by {
   have h1 : (ccc_fun SC I (Fin.last m) = Fin.last SC.n) ↔ ∀ k, I 0 k ≠ I (Fin.last m) k  := by {
-    unfold ccc_fun coord_change_count
+    unfold ccc_fun qi
     rw [Fin.ext_iff]
     have h3 : SC.n = Fintype.card (Fin SC.n) := by {exact Eq.symm (Fintype.card_fin SC.n)}
     simp only [ne_eq, Fin.val_last]
@@ -980,9 +980,9 @@ lemma ccc_fun_case_D_iff {m} I (hs : simplex SC m I) :
     apply le_antisymm
     {
       rw [h3]
-      apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i2)
+      apply qH SC I hs _ _ (Fin.le_last i2)
     }
-    exact monotone_1_of_simplex SC I hs _ _ (Fin.zero_le i2) k1
+    exact qH SC I hs _ _ (Fin.zero_le i2) k1
   }
   {
     contrapose!
@@ -993,7 +993,7 @@ lemma ccc_fun_case_D_iff {m} I (hs : simplex SC m I) :
   }
 }
 
-lemma last_eq_first_add_one J (hs : simplex SC SC.n J)
+lemma zs J (hs : simplex SC SC.n J)
     : ∀ k, (J (Fin.last SC.n) k).1 = (J 0 k).1 + 1 := by {
   have h3 : ∀ j3, ccc_fun SC J j3 = j3 := by {
     apply is_id_of_strict_mono
@@ -1005,18 +1005,18 @@ lemma last_eq_first_add_one J (hs : simplex SC SC.n J)
   apply le_antisymm  (last_of_simplex SC J hs k)
   apply Nat.add_one_le_of_lt
   obtain ⟨j1, hj1⟩ := h2 k (J 0 k)
-  have h4 := monotone_1_of_simplex SC J hs _ _ (Fin.le_last j1) k
+  have h4 := qH SC J hs _ _ (Fin.le_last j1) k
   apply lt_of_lt_of_le _ h4
-  apply lt_of_le_of_ne (monotone_1_of_simplex SC J hs _ _ (Fin.zero_le j1) k) hj1.symm
+  apply lt_of_le_of_ne (qH SC J hs _ _ (Fin.zero_le j1) k) hj1.symm
 }
 
 lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
-    ( h1 : ccc_fun SC (@delete_vertex SC n1 hn1 j1 J) = @insert_index SC n1 hn1 j2)
+    ( h1 : ccc_fun SC (@qJ SC n1 hn1 j1 J) = @qK SC n1 hn1 j2)
     : (j1 = 0 → j2 = Fin.last SC.n) ∧ (j1 ≠ 0 → j1 = j2) := by {
-  let I := @delete_vertex SC n1 hn1 j1 J
+  let I := @qJ SC n1 hn1 j1 J
   have hsI : simplex SC n1 I := by {
     suffices h2 : is_face SC I J by { exact h2.1}
-    rw [@child_simplex_char SC n1 hn1 I J hs]
+    rw [@qu SC n1 hn1 I J hs]
     use j1
   }
   have scnpos : 0 < SC.n := by omega
@@ -1024,7 +1024,7 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
   {
     simp only [h4, forall_const, ne_eq, not_true_eq_false, IsEmpty.forall_iff, and_true]
     have h5 : I 0 = J 1 := by {
-      unfold I delete_vertex insert_index
+      unfold I qJ qK
       congr!
       rw [h4]
       simp only [Fin.val_zero, lt_self_iff_false, ↓reduceIte, zero_add]
@@ -1034,7 +1034,7 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
     }
     symm
     by_contra h6
-    obtain ⟨i1, hi1⟩ := @almost_surjective_of_insert_index SC n1 hn1 _ _ h6
+    obtain ⟨i1, hi1⟩ := @qL SC n1 hn1 _ _ h6
     have h8 : (ccc_fun SC I i1).1 = SC.n := by {
       unfold I
       rw [h1, ← hi1]
@@ -1042,14 +1042,14 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
     }
     unfold ccc_fun at h8
     simp only [h5] at h8
-    unfold I delete_vertex at h8
-    let c2 := coord_change_count SC (J 0) (J 1)
+    unfold I qJ at h8
+    let c2 := qi SC (J 0) (J 1)
     have c2pos : 0 < c2 := by {
       apply ccc_pos _ _ hs
       simp only [ne_eq, Fin.zero_eq_one_iff, Nat.add_eq_right]
       omega
     }
-    let j3 := @insert_index SC n1 hn1 j1 i1
+    let j3 := @qK SC n1 hn1 j1 i1
     have h9 : (ccc_fun SC J j3).1 = c2 + SC.n:= by {
       simp only [← h8]
       apply ccc_add SC J hs
@@ -1058,7 +1058,7 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
         rw [h4] at h9
         exact Fin.one_le_of_ne_zero h9
       }
-      apply insert_index_ne
+      apply zC
     }
     have h10 : c2 + SC.n ≤ SC.n := by {
       rw [←h9]
@@ -1069,9 +1069,9 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
   }
   simp only [h4, IsEmpty.forall_iff, ne_eq, not_false_eq_true, forall_const, true_and]
   have h2 : I 0 = J 0 := by {
-    unfold I delete_vertex
+    unfold I qJ
     congr!
-    unfold insert_index
+    unfold qK
     simpa only [Fin.val_zero, Fin.val_pos_iff, zero_add, Fin.mk_eq_zero,
         ite_eq_left_iff, not_lt,Fin.le_zero_iff, one_ne_zero, imp_false]
   }
@@ -1081,7 +1081,7 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
   }
   symm
   by_contra h5
-  obtain ⟨i1, hi1⟩ := @almost_surjective_of_insert_index SC n1 hn1 _ _ h5
+  obtain ⟨i1, hi1⟩ := @qL SC n1 hn1 _ _ h5
   have h6 : ccc_fun SC I i1 = ccc_fun SC J j2 := by {
     unfold ccc_fun
     simp [h2]
@@ -1091,46 +1091,46 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
   }
   rw [h1, h3 j2] at h6
   contrapose h6
-  apply insert_index_ne
+  apply zC
 }
 
 lemma case_D_iff_not_end_1 I (hs : simplex SC n1 I) j
-    (h1 : ccc_fun SC I = @insert_index SC n1 hn1 j) :
+    (h1 : ccc_fun SC I = @qK SC n1 hn1 j) :
     case_D SC I ↔ j ≠ 0 ∧ j ≠ Fin.last SC.n := by {
   rw [ccc_fun_case_D_iff SC I hs, h1]
   have h2 : j ≠ 0 := by {
     intro h3
-    apply @insert_index_ne SC n1 hn1 j 0
+    apply @zC SC n1 hn1 j 0
     rw [←h1, h3]
-    unfold ccc_fun coord_change_count
+    unfold ccc_fun qi
     simp only [ne_eq, not_true_eq_false, Finset.filter_false, Finset.card_empty, Fin.zero_eta]
   }
   simp only [ne_eq, h2, not_false_eq_true, true_and]
   apply Iff.intro
   {
     intro h3 h4
-    apply @insert_index_ne SC n1 hn1 j (Fin.last n1)
+    apply @zC SC n1 hn1 j (Fin.last n1)
     rw [h3,h4]
   }
   {
     intro h3
     have h32 : Fin.last SC.n ≠ j := fun a ↦ h3 (Eq.symm a)
-    obtain ⟨i2, hi2⟩  := @almost_surjective_of_insert_index SC n1 hn1 j (Fin.last SC.n) h32
+    obtain ⟨i2, hi2⟩  := @qL SC n1 hn1 j (Fin.last SC.n) h32
     apply le_antisymm
-    exact Fin.le_last (insert_index SC j (Fin.last n1))
+    exact Fin.le_last (qK SC j (Fin.last n1))
     rw [hi2]
-    have h4 := @insert_index_strict_mono SC n1 hn1 j
+    have h4 := @zJ SC n1 hn1 j
     rw [h4.le_iff_le]
     exact Fin.le_last i2
   }
 }
 
 lemma case_D_iff_not_end_2 J (hs : simplex SC SC.n J) j :
-    case_D SC (@delete_vertex SC n1 hn1 j J) ↔ j ≠ 0 ∧ j ≠ Fin.last SC.n := by {
-  let I := @delete_vertex SC n1 hn1 j J
+    case_D SC (@qJ            SC n1 hn1 j J) ↔ j ≠ 0 ∧ j ≠ Fin.last SC.n := by {
+  let I := @qJ SC n1 hn1 j J
   have hsI : simplex SC n1 I := by {
     suffices h2 : is_face SC I J by exact h2.1
-    rw [@child_simplex_char SC n1 hn1 I J hs]
+    rw [@qu SC n1 hn1 I J hs]
     use j
   }
   obtain ⟨j2, hj2⟩ := @ccc_fun_is_insert_index SC n1 hn1 I hsI
@@ -1140,21 +1140,21 @@ lemma case_D_iff_not_end_2 J (hs : simplex SC SC.n J) j :
     rw [ccc_fun_case_D_iff SC I hsI]
     simp only [h2, ne_eq, not_true_eq_false, Fin.zero_eq_last_iff, false_and, iff_false]
     rw [←h1.1 h2, hj2]
-    apply insert_index_ne
+    apply zC
   }
   rw [@case_D_iff_not_end_1 SC n1 hn1 I hsI]
   rw [hj2, ← h1.2 h2]
 }
 
-lemma same_delete_index_eq_iff J1 J2 j
-    (h1 : @delete_vertex SC n1 hn1 j J1 = @delete_vertex SC n1 hn1 j J2)
+lemma zX J1 J2 j
+    (h1 : @qJ SC n1 hn1 j J1 = @qJ SC n1 hn1 j J2)
     : J1 = J2 ↔ J1 j = J2 j := by {
   apply Iff.intro (fun a ↦ congrFun a j)
   intro h2
   funext j2
   by_cases h3 : j2 = j
   rw [h3,h2]
-  obtain ⟨i1, hi1⟩ := @almost_surjective_of_insert_index SC n1 hn1 j j2 h3
+  obtain ⟨i1, hi1⟩ := @qL SC n1 hn1 j j2 h3
   rw [hi1]
   exact congrFun h1 i1
 }
@@ -1182,20 +1182,20 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     omega
   }
   have h11 := @surround_index SC n1 hn1 j1 i1 hi1 h2.2
-  have h12 : @insert_index SC n1 hn1 j1 i1 ≤ j1 ∧ j1 ≤ @insert_index SC n1 hn1 j1 (i1+1) := by {
+  have h12 : @qK           SC n1 hn1 j1 i1 ≤ j1 ∧ j1 ≤ @qK           SC n1 hn1 j1 (i1+1) := by {
     rw [Fin.le_def, Fin.le_def, ←h11.2]
     apply And.intro
     rw [←h11.1]
     apply Nat.le_add_right
     apply Nat.le_add_right
   }
-  have h3 : coord_change_count SC (I i1) (I (i1+1)) = 2 := by {
-    have h3 : (@insert_index SC n1 hn1 j1 i1).1 + 2
-        = (@insert_index SC n1 hn1 j1 (i1 +1)).1 := by {
+  have h3 : qi                 SC (I i1) (I (i1+1)) = 2 := by {
+    have h3 : (@qK SC n1 hn1 j1 i1).1 + 2
+        = (@qK           SC n1 hn1 j1 (i1 +1)).1 := by {
       rw [← h11.2, ←h11.1]
     }
     have h4 : (ccc_fun SC I (i1+1)).1 = (ccc_fun SC I i1).1
-        + coord_change_count SC (I i1) (I (i1 + 1)) := by {
+        + qi                 SC (I i1) (I (i1 + 1)) := by {
       apply ccc_add SC I hs
       simp only [Fin.zero_le, true_and, h32]
     }
@@ -1204,7 +1204,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     exact h3.symm
   }
   have h4 : ∃ k1, ∃ k2, k1 ≠ k2 ∧ {k | I i1 k ≠ I (i1 +1) k} = {k1, k2} := by {
-    unfold coord_change_count at h3
+    unfold qi at h3
     rw [Finset.card_eq_two] at h3
     convert h3
     simp only [ne_eq]
@@ -1221,19 +1221,19 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     rwa [←h4.2] at h5
   }
   have h5 k3 : I i1 k3 ≠ I (i1+1) k3 → ∃ J3,
-      I = @delete_vertex SC n1 hn1 j1 J3 ∧ is_face SC I J3 ∧ J3 j1 k3 ≠ I i1 k3 := by {
+      I = @qJ            SC n1 hn1 j1 J3 ∧ is_face SC I J3 ∧ J3 j1 k3 ≠ I i1 k3 := by {
     intro h21
     let ins : SC.G := fun k ↦ if k = k3 then I (i1 + 1) k else I i1 k
     obtain ⟨J3, hJ3⟩ := @insert_vertex SC n1 hn1 I ins j1
     have h6 : ∀ k, I i1 k ≤ ins k ∧ ins k ≤ I (i1+1) k := by {
       intro k
       unfold ins
-      have h13 : I i1 k3 ≤ I (i1+1) k3 := monotone_1_of_simplex SC I hs _ _ h32 k3
+      have h13 : I i1 k3 ≤ I (i1+1) k3 := qH SC I hs _ _ h32 k3
       by_cases h12 : k = k3
       simp only [h12, ↓reduceIte, le_refl, and_true, ge_iff_le]
-      exact monotone_1_of_simplex SC I hs _ _ h32 k3
+      exact qH SC I hs _ _ h32 k3
       simp only [h12, ↓reduceIte, le_refl, true_and, ge_iff_le]
-      exact monotone_1_of_simplex SC I hs _ _ h32 k
+      exact qH SC I hs _ _ h32 k
     }
     have h22 : J3 j1 k3 ≠ I i1 k3 := by {
       rw [hJ3.2]
@@ -1252,7 +1252,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
       intro h9
       obtain ⟨i2,hi2⟩ := h9
       rw [forall_and, ← hi2] at h6
-      rw [← monotone_2_of_simplex _ _ hs,← monotone_2_of_simplex _ _ hs] at h6
+      rw [← zr _ _ hs,← zr _ _ hs] at h6
       have h13 : i2 = i1 ∨ i2 = i1 + 1 := by {
         refine (WCovBy.le_and_le_iff ?_).mp h6
         apply And.intro h32
@@ -1279,37 +1279,37 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
   }
   obtain ⟨J1, hJ1⟩ := h5 k1 hk1
   obtain ⟨J2, hJ2⟩ := h5 k2 hk2
-  have h6 J3 : I = @delete_vertex SC n1 hn1 j1 J3 → is_face SC I J3
+  have h6 J3 : I = @qJ SC n1 hn1 j1 J3 → is_face SC I J3
     → ∀ k, I i1 k ≤ J3 j1 k ∧ J3 j1 k ≤ I (i1+1) k := by {
     intro h14 h13 k3
     rw [h14]
     apply And.intro
-    apply monotone_1_of_simplex SC J3 h13.2.1 _ _ h12.1
-    apply monotone_1_of_simplex SC J3 h13.2.1 _ _ h12.2
+    apply qH SC J3 h13.2.1 _ _ h12.1
+    apply qH SC J3 h13.2.1 _ _ h12.2
   }
-  have h7 J3 k3 : I = @delete_vertex SC n1 hn1 j1 J3 ∧ is_face SC I J3 ∧ J3 j1 k3 ≠ I i1 k3
+  have h7 J3 k3 : I = @qJ SC n1 hn1 j1 J3 ∧ is_face SC I J3 ∧ J3 j1 k3 ≠ I i1 k3
       → J3 j1 k3 = I (i1+1) k3 ∧ ∀ k4, k3 ≠ k4 → J3 j1 k4 = I i1 k4 := by {
     intro h9
     have h6 := h6 J3 h9.1 h9.2.1
     have h31 := h3
     rw [h9.1] at h31
     have h21 := ccc_add SC J3 h9.2.1.2.1 _ _ _ h12
-    unfold delete_vertex at h31
+    unfold qJ at h31
     rw [h31] at h21
     have h22 c1 c2 : 2 = c1 + c2 → 0 < c2 → c1 ≤ 1 := by omega
-    have h23 : coord_change_count SC (I i1) (J3 j1) ≤ 1 := by {
+    have h23 : qi                 SC (I i1) (J3 j1) ≤ 1 := by {
       rw [h9.1]
       apply h22 _ _ h21
       apply ccc_pos SC
       exact h9.2.1.2.1
       symm
-      apply insert_index_ne
+      apply zC
     }
     apply And.intro
     {
       apply le_antisymm (h6 k3).2
       rw [Fin.le_def]
-      have h24 := le_add_one_of_simplex SC I hs (i1+1) i1 k3
+      have h24 := zI SC I hs (i1+1) i1 k3
       apply le_trans h24
       apply Fin.val_add_one_le_of_lt (lt_of_le_of_ne (h6 k3).1 h9.2.2.symm)
     }
@@ -1335,7 +1335,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
       Finset.mem_singleton]
     intro hJ3
-    have h14 := (@child_simplex_char SC n1 hn1 I J3 hJ3.2.1).mp hJ3
+    have h14 := (@qu SC n1 hn1 I J3 hJ3.2.1).mp hJ3
     obtain ⟨j2, hj2⟩ := h14
     rw [hj2] at hj1
     have h13 := @delete_vertex_ccc_fun_match SC n1 hn1 J3 hJ3.2.1 j2 j1 hj1
@@ -1343,13 +1343,13 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     rw [←hj2] at h15
     have h16 : j2 = j1 := h13.2 (h15.mp h1).1
     rw [h16] at hj2
-    rw [same_delete_index_eq_iff SC J3 J1 j1, same_delete_index_eq_iff SC J3 J2 j1]
+    rw [zX SC J3 J1 j1, zX SC J3 J2 j1]
     have h71 := h7 J1 k1 hJ1
     have h72 := h7 J2 k2 hJ2
     have h18 : ∃ k5, J3 j1 k5 ≠ I i1 k5 := by {
       suffices h19 : J3 j1 ≠ I i1 by exact Function.ne_iff.mp h19
       intro h19
-      apply @insert_index_ne SC n1 hn1 j1 i1
+      apply @zC SC n1 hn1 j1 i1
       apply hJ3.2.1.1
       rw [h19, hj2]
       rfl
@@ -1404,7 +1404,7 @@ lemma unique_const_ABC {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) k1 q1
     obtain ⟨j, hj⟩ := @ccc_fun_is_insert_index SC n1 hn1 I hs
     show n1 ≤ (ccc_fun SC I (Fin.last n1)).1
     rw [hj]
-    unfold insert_index
+    unfold qK
     simp only [Fin.val_last]
     by_cases h11 : n1 < j.1
     simp only [h11, ↓reduceIte, le_refl]
@@ -1430,7 +1430,7 @@ lemma unique_const_ABC {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) k1 q1
 
 lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
     (hABC : ∀ i, I i k1 = q) (hAC : q ≠ Fin.last SC.p)
-    : ∃! J, I = @delete_vertex SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J := by {
+    : ∃! J, I = @qJ            SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J := by {
   have h1 k2 : I 0 k2 ≠ Fin.last SC.p := by {
     intro h11
     have h12 : k1 ≠ k2 := by {
@@ -1440,7 +1440,7 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
     }
     apply @unique_const_ABC SC n1 hn1 I hs k1 q hABC k2 h12
     apply le_antisymm
-    apply monotone_1_of_simplex SC I hs
+    apply qH SC I hs
     exact Fin.zero_le (Fin.last n1)
     rw [h11]
     exact Fin.le_last (I (Fin.last n1) k2)
@@ -1469,7 +1469,7 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
     apply And.intro
     {
       rw [Fin.le_def, h2 k2]
-      apply le_add_one_of_simplex SC I hs
+      apply zI SC I hs
     }
     rw [h2 k2]
   }
@@ -1477,16 +1477,16 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
   simp only
   apply And.intro (And.intro hJ1.1 h4)
   intro J2 hJ2
-  rw [@same_delete_index_eq_iff SC n1 hn1 _ _ _ (hJ2.1.symm.trans hJ1.1)]
+  rw [@zX SC n1 hn1 _ _ _ (hJ2.1.symm.trans hJ1.1)]
   rw [hJ1.2]
   apply funext
   intro k1
   ext
-  have h5 := last_eq_first_add_one SC J2 hJ2.2.2.1 k1
+  have h5 := zs SC J2 hJ2.2.2.1 k1
   rw [h5, h2 k1]
   suffices h6 : I 0 = J2 0 by {rw [h6]}
   rw [hJ2.1]
-  unfold delete_vertex insert_index
+  unfold qJ qK
   congr!
   simp only [Fin.val_zero, Fin.val_last, zero_add, ite_eq_left_iff,
     not_lt, nonpos_iff_eq_zero,one_ne_zero, imp_false]
@@ -1495,12 +1495,12 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
 }
 
 lemma case_B_not_last I (h1 : case_B SC I) J
-    (h2 : I = @delete_vertex SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J) : False := by {
-  have h3 := last_eq_first_add_one SC J h2.2.2.1
+    (h2 : I = @qJ            SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J) : False := by {
+  have h3 := zs SC J h2.2.2.1
   obtain ⟨k1, hk1⟩ := h1
   have h4 : I 0 = J 0 := by {
     rw [h2.1]
-    unfold delete_vertex insert_index
+    unfold qJ qK
     congr!
     simp only [Fin.val_zero, Fin.val_last, zero_add, ite_eq_left_iff,
         not_lt, nonpos_iff_eq_zero,one_ne_zero, imp_false]
@@ -1516,7 +1516,7 @@ lemma case_B_not_last I (h1 : case_B SC I) J
 
 lemma case_BC_ex_unique I (hs : simplex SC n1 I) k1 q
     (hABC : ∀ i, I i k1 = q) (hBC : q ≠ 0)
-    : ∃! J, I = @delete_vertex SC n1 hn1 0 J ∧ is_face SC I J := by {
+    : ∃! J, I = @qJ            SC n1 hn1 0 J ∧ is_face SC I J := by {
   have h1 k2 : I (Fin.last n1) k2 ≠ 0 := by {
     intro h11
     have h12 : k1 ≠ k2 := by {
@@ -1526,7 +1526,7 @@ lemma case_BC_ex_unique I (hs : simplex SC n1 I) k1 q
     }
     apply @unique_const_ABC SC n1 hn1 I hs k1 q hABC k2 h12
     apply le_antisymm
-    apply monotone_1_of_simplex SC I hs
+    apply qH SC I hs
     exact Fin.zero_le (Fin.last n1)
     rw [h11]
     exact Fin.zero_le (I 0 k2)
@@ -1551,21 +1551,21 @@ lemma case_BC_ex_unique I (hs : simplex SC n1 I) k1 q
     rw [hJ1.2]
     apply And.intro
     rw [Fin.le_def, ←add_le_add_iff_right 1, h21 k2]
-    exact le_add_one_of_simplex SC I hs (Fin.last n1) 0 k2
+    exact zI SC I hs (Fin.last n1) 0 k2
     rw [h21 k2]
   }
   use J1
   simp only
   apply And.intro (And.intro hJ1.1 h4)
   intro J2 hJ2
-  rw [@same_delete_index_eq_iff SC n1 hn1 _ _ _ (hJ2.1.symm.trans hJ1.1), hJ1.2]
+  rw [@zX SC n1 hn1 _ _ _ (hJ2.1.symm.trans hJ1.1), hJ1.2]
   apply funext
   intro k1
   ext
-  have h5 := last_eq_first_add_one SC J2 hJ2.2.2.1 k1
+  have h5 := zs SC J2 hJ2.2.2.1 k1
   have h6 : I (Fin.last n1) = J2 (Fin.last SC.n) := by {
     rw [hJ2.1]
-    unfold delete_vertex insert_index
+    unfold qJ qK
     simp only [Fin.val_last, Fin.val_zero, not_lt_zero, ↓reduceIte]
     congr!
   }
@@ -1580,12 +1580,12 @@ lemma zero_ne_last {hn1 : n1 + 1 = SC.n} : 0 ≠ Fin.last SC.n := by {
 }
 
 lemma case_A_not_zero I (h1 : case_A SC I) J
-    (h2 : I = @delete_vertex SC n1 hn1 0 J ∧ is_face SC I J) : False := by {
-  have h3 := last_eq_first_add_one SC J h2.2.2.1
+    (h2 : I = @qJ            SC n1 hn1 0 J ∧ is_face SC I J) : False := by {
+  have h3 := zs SC J h2.2.2.1
   obtain ⟨k1, hk1⟩ := h1
   have h4 : I (Fin.last n1) = J (Fin.last SC.n) := by {
     rw [h2.1]
-    unfold delete_vertex insert_index
+    unfold qJ qK
     simp only [Fin.val_last, Fin.val_zero, not_lt_zero, ↓reduceIte]
     congr!
   }
@@ -1598,8 +1598,8 @@ lemma case_A_not_zero I (h1 : case_A SC I) J
 
 lemma case_ABC_count_disj {hn1 : n1 + 1 = SC.n} I k1 q
     (hABC : ∀ i, I i k1 = q) : Finset.card { J | is_face SC I J}
-    = Finset.card {J | I = @delete_vertex SC n1 hn1 0 J ∧ is_face SC I J}
-    + Finset.card {J | I = @delete_vertex SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J} := by {
+    = Finset.card {J | I = @qJ SC n1 hn1 0 J ∧ is_face SC I J}
+    + Finset.card {J | I = @qJ            SC n1 hn1 (Fin.last SC.n) J ∧ is_face SC I J} := by {
   have hnd : ¬ case_D SC I := by {
     contrapose! hABC
     exact hABC k1 q
@@ -1612,7 +1612,7 @@ lemma case_ABC_count_disj {hn1 : n1 + 1 = SC.n} I k1 q
   {
     intro h1
     simp only [h1, and_true]
-    rw [child_simplex_char] at h1
+    rw [qu] at h1
     obtain ⟨j1, hj1⟩ := h1
     have h2 := @case_D_iff_not_end_2 SC n1 hn1 J h1.2.1 j1
     rw [hj1,h2] at hnd
@@ -1679,13 +1679,13 @@ lemma case_A_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h2 : c
 end cases_ABCD
 
 -- used in other file
-lemma boundary_is_A_or_B {hn1 : n1 + 1 = SC.n} I (hbf : @is_boundary_face SC n1 I)
+lemma boundary_is_A_or_B {hn1 : n1 + 1 = SC.n} I (hbf : @zm SC n1 I)
     : case_A SC I ∨ case_B SC I := by {
   have hs : simplex SC n1 I := by {
     obtain ⟨J,hJ⟩ := hbf
     exact hJ.1.1
   }
-  unfold is_boundary_face at hbf
+  unfold zm at hbf
   rw [Fintype.existsUnique_iff_card_one] at hbf
   have h1 := one_of_ABCD SC I
   rw [←or_assoc] at h1
@@ -1700,7 +1700,7 @@ lemma boundary_is_A_or_B {hn1 : n1 + 1 = SC.n} I (hbf : @is_boundary_face SC n1 
 
 -- used in other file
 lemma case_B_boundary {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I)
-    (h1 : case_B SC I) : is_boundary_face SC I :=
+    (h1 : case_B SC I) : zm SC I :=
   (Fintype.existsUnique_iff_card_one _).mpr (@case_B_parent_count SC n1 hn1 I hs h1)
 
 
@@ -1729,8 +1729,8 @@ section CubicalSperner
 
 section completeness
 
-lemma complete_simplex_iff {SC} m I (hs : simplex SC m I) :
-    complete_simplex SC m I ↔ ∀ c, (c ≤ m) → ∃ i, SC.RL (I i) = c := by {
+lemma za {SC} m I (hs : simplex SC m I) :
+    qU               SC m I ↔ ∀ c, (c ≤ m) → ∃ i, SC.RL (I i) = c := by {
   apply Iff.intro
   {
     intro h1 c hc
@@ -1763,7 +1763,7 @@ lemma complete_simplex_iff {SC} m I (hs : simplex SC m I) :
 }
 
 
-lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
+lemma rl_inj_of_complete {SC} m I (hcs : qU SC m I):
     ∀ i1 i2, SC.RL (I i1) = SC.RL (I i2) → i1 = i2 := by {
   let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat _ (SC.RL (I j))
   suffices h1 : Function.Injective f1 by {
@@ -1775,7 +1775,7 @@ lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
   have h2 := hcs.2
   apply Function.Surjective.injective_of_finite
   rfl
-  rw [complete_simplex_iff _ _ hcs.1] at hcs
+  rw [za _ _ hcs.1] at hcs
   intro c
   obtain ⟨a, ha⟩ := hcs c (Fin.is_le c)
   use a
@@ -1785,25 +1785,25 @@ lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
 }
 
 
-lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
-    complete_simplex SC n1 I ∧ is_face SC I J
-    ↔ ∃ i, I = @delete_vertex SC n1 hn1 i J
+lemma zp {SC n1 hn1} I J (hs : simplex SC SC.n J) :
+    qU SC n1 I ∧ is_face SC I J
+    ↔ ∃ i, I = @qJ SC n1 hn1 i J
     ∧ ∀ (c:ℕ ), c ≤ n1 → ∃ i2, i2 ≠ i ∧ SC.RL (J i2) = c := by {
   apply Iff.intro
   {
-    rw [child_simplex_char]
+    rw [qu]
     intro h1
     obtain ⟨i, hi1 ⟩ := h1.2
     use i
     apply And.intro hi1
     intro c hc
-    have h2 := (complete_simplex_iff n1 I h1.1.1).mp h1.1 c hc
+    have h2 := (za n1 I h1.1.1).mp h1.1 c hc
     obtain ⟨j, hj⟩ := h2
     rw [← hj, hi1]
-    unfold delete_vertex
-    use @insert_index SC n1 hn1 i j
+    unfold qJ
+    use @qK SC n1 hn1 i j
     apply And.intro _ rfl
-    apply insert_index_ne
+    apply zC
     exact hn1
     exact hs
   }
@@ -1811,16 +1811,16 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
     intro h1
     obtain ⟨i, hi1 ⟩ := h1
     have hface : is_face SC I J := by {
-      rw [child_simplex_char]
+      rw [qu]
       use i
       exact hi1.1
       exact hs
     }
     apply And.intro _ hface
-    rw [complete_simplex_iff n1 I hface.1]
+    rw [za n1 I hface.1]
     intro c hc
     obtain ⟨i2, hi2⟩ := hi1.2 c hc
-    have h3 := @almost_surjective_of_insert_index SC n1 hn1 i i2 hi2.1
+    have h3 := @qL SC n1 hn1 i i2 hi2.1
     obtain ⟨j, hj⟩ := h3
     use j
     rw [hi1.1, ← hi2.2, hj]
@@ -1829,25 +1829,25 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
 }
 
 
-lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simplex SC SC.n J) :
-    ∃! (I : Fin (n1+1) → SC.G), complete_simplex SC n1 I ∧ is_face SC I J := by {
+lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : qU SC SC.n J) :
+    ∃! (I : Fin (n1+1) → SC.G), qU               SC n1 I ∧ is_face SC I J := by {
   have h4 : ∃ i, SC.RL (J i) = SC.n := by {
     rw [← Set.mem_range, hcs.2]
     simp only [Set.mem_ofPred_eq, le_refl]
   }
   obtain ⟨ i, hi⟩ := h4
-  let I := @delete_vertex SC n1 hn1 i J
+  let I := @qJ SC n1 hn1 i J
   have hs2 : simplex SC n1 I := by {
     apply delete_vertex_simplex
     exact hcs.1
   }
   use I
-  have h1 : complete_simplex SC n1 I ∧ is_face SC I J := by
+  have h1 : qU               SC n1 I ∧ is_face SC I J := by
   {
-    rw [@char_complete_face SC n1 hn1 _ _ hcs.1]
+    rw [@zp SC n1 hn1 _ _ hcs.1]
     use i
     apply And.intro rfl
-    rw [complete_simplex_iff] at hcs
+    rw [za] at hcs
     {
       intro c hc
       have h3 : c ≤ SC.n := by omega
@@ -1867,7 +1867,7 @@ lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simple
   simp only
   apply And.intro h1
   intro I2 h2
-  rw [@char_complete_face SC n1 hn1 _ _ hcs.1] at h2
+  rw [@zp SC n1 hn1 _ _ hcs.1] at h2
   obtain ⟨ i2, hi2 ⟩ := h2
   have h2 : SC.RL (J i2) = SC.n := by {
     let c2 := SC.RL (J i2)
@@ -1891,9 +1891,9 @@ lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simple
 
 
 lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
-    (hnc : ¬ complete_simplex SC SC.n J):
-    Even (Finset.card { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}) := by {
-  let S : Finset _:= { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}
+    (hnc : ¬ qU SC SC.n J):
+    Even (Finset.card { I : Fin (n1 + 1) → SC.G | qU               SC n1 I ∧ is_face SC I J}) := by {
+  let S : Finset _:= { I : Fin (n1 + 1) → SC.G | qU SC n1 I ∧ is_face SC I J}
   let c := S.card
   suffices h1 : c > 0 → c = 2 by {
     suffices h2 : Even c by {exact h2}
@@ -1912,12 +1912,12 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
   have hI1S := h1
   unfold S at h1
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1
-  obtain ⟨i1, hi1 ⟩ := (@char_complete_face SC n1 hn1 I1 J hs).mp h1
+  obtain ⟨i1, hi1 ⟩ := (@zp SC n1 hn1 I1 J hs).mp h1
   apply Finset.card_eq_two.mpr
   have h2 : SC.RL (J i1) ≤ n1 := by {
     by_contra h3
     apply hnc
-    rw [complete_simplex_iff _ _ hs]
+    rw [za _ _ hs]
     intro c hc
     by_cases h4 : c ≤ n1
     {
@@ -1934,11 +1934,11 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
     }
   }
   obtain ⟨i2, hi2⟩ := hi1.2 (SC.RL (J i1)) h2
-  let I2 := @delete_vertex SC n1 hn1 i2 J
+  let I2 := @qJ SC n1 hn1 i2 J
   have hI2S : I2 ∈ S := by {
     unfold S
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    rw [@char_complete_face SC n1 hn1 I2 J hs]
+    rw [@zp SC n1 hn1 I2 J hs]
     use i2
     apply And.intro rfl
     intro c hc
@@ -1970,17 +1970,17 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
     unfold S at h3
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h3
     have h31 := h3
-    rw [@char_complete_face SC n1 hn1 I3 J hs] at h3
+    rw [@zp SC n1 hn1 I3 J hs] at h3
     obtain ⟨ i3, hi3 ⟩ := h3
     by_contra h4
     simp only [not_or] at h4
     rw [hi1.1] at h4
-    have h7 : ∀ i4, ¬ (I3 = @delete_vertex SC n1 hn1 i4 J) → i4 ≠ i3 := by {
+    have h7 : ∀ i4, ¬ (I3 = @qJ            SC n1 hn1 i4 J) → i4 ≠ i3 := by {
       intro i4 h8 h9
       apply h8
       rw [hi3.1, h9]
     }
-    have h5 := @almost_surjective_of_insert_index SC n1 hn1 i3
+    have h5 := @qL SC n1 hn1 i3
     obtain ⟨ k1, hk1 ⟩ := h5 i1 (h7 i1 h4.1)
     obtain ⟨ k2, hk2 ⟩ := h5 i2 (h7 i2 h4.2)
     apply hi2.1
@@ -1989,7 +1989,7 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
     }
     apply rl_inj_of_complete n1 I3 h31.1
     rw [hi3.1]
-    unfold delete_vertex
+    unfold qJ
     rw [← hk1, ← hk2]
     exact hi2.2.symm
   }
@@ -2005,7 +2005,7 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
 
 
 lemma complete_boundary_face_last {SC n1} {hn1 : n1 + 1 = SC.n} (I : Fin (n1 + 1) → SC.G)
-    (hcbf : complete_boundary_face SC I) :
+    (hcbf : zE SC I) :
     ∀ i, ∀ j, j.1 + 1 = SC.n →  (I i j).1 = SC.p := by {
   intro i j hj
   revert i
@@ -2166,12 +2166,12 @@ end handshake
 
 
 lemma odd_of_boundary_faces SC {n1} {hn1 : n1 + 1 = SC.n}:
-    Odd (Finset.card { I : Fin (n1 + 1) → SC.G | complete_boundary_face SC I})
-    → Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
+    Odd (Finset.card { I : Fin (n1 + 1) → SC.G | zE SC I})
+    → Odd (Finset.card { I | qU               SC SC.n I}) := by {
   -- the predicates are given explicitly so that the decidability instances of
   -- `handshake_1` can be resolved before unification determines them
-  apply handshake_1 (is_face SC) (complete_boundary_face SC) (complete_simplex SC n1)
-    (simplex SC n1) (complete_simplex SC SC.n) (simplex SC SC.n)
+  apply handshake_1 (is_face SC) (zE SC) (qU SC n1)
+    (simplex SC n1) (qU SC SC.n) (simplex SC SC.n)
   apply @complete_child_uniq SC n1 hn1
   apply @incomplete_childs SC n1 hn1
   apply @parent_count SC n1 hn1
@@ -2324,7 +2324,7 @@ end induction_step
 
 
 lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
-    : Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
+    : Odd (Finset.card { I | qU               SC SC.n I}) := by {
   use 0
   simp only [mul_zero, zero_add]
   rw [←Fintype.existsUnique_iff_card_one]
@@ -2389,7 +2389,7 @@ lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
 }
 
 theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
-    Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
+    Odd (Finset.card { I | qU               SC SC.n I}) := by {
   induction k
   {
     intro SC hk
@@ -2404,7 +2404,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       rw [← hk1]
       exact instNeZeroNatHAdd_1
     }
-    have h2 : Odd (Finset.card { I | complete_simplex SC2 SC2.n I}) :=
+    have h2 : Odd (Finset.card { I | qU SC2 SC2.n I}) :=
       hind SC2 rfl
     apply Eq.mpr _ h2
     apply congrArg
@@ -2415,12 +2415,12 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       rw [← hk1]
     }
     symm
-    have hcomp I : complete_boundary_face SC1 (f2 I) ↔ complete_simplex SC2 SC2.n I := by {
-      unfold complete_boundary_face complete_simplex
+    have hcomp I : zE                     SC1 (f2 I) ↔ qU               SC2 SC2.n I := by {
+      unfold zE qU
       have h_last j k: j.1 + 1 = SC1.n → f2 I k j = SC1.p := by {
         apply child_map_last
       }
-      have h_bf : simplex SC1 k (f2 I) ↔ is_boundary_face SC1 (f2 I) ∧ simplex SC1 k (f2 I):= by {
+      have h_bf : simplex SC1 k (f2 I) ↔ zm               SC1 (f2 I) ∧ simplex SC1 k (f2 I):= by {
         simp only [iff_and_self]
         intro hs
         apply @case_B_boundary SC1 k hk1
@@ -2504,7 +2504,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
     apply Finset.card_nbij f2
     {
       intro I hI
-      have hI' : complete_simplex SC2 SC2.n I :=
+      have hI' : qU SC2 SC2.n I :=
         (Finset.mem_filter.mp (Finset.mem_coe.mp hI)).2
       exact Finset.mem_coe.mpr
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hcomp I).mpr hI'⟩)
@@ -2541,7 +2541,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
 
 }
 
-theorem weaker_cubical_sperner SC : ∃ I, complete_simplex SC SC.n I := by {
+theorem weaker_cubical_sperner SC : ∃ I, qU               SC SC.n I := by {
   have h1 := strong_cubical_sperner SC.n SC rfl
   obtain ⟨k1, hk1⟩ := h1
   have h2 : 0 < 2 * k1 + 1 := by omega
@@ -2566,15 +2566,15 @@ by applying the cubical sperner's lemma
 
 variable {n : ℕ}
 
-def unit_cube := { v : Fin n → ℝ | 0 ≤ v ∧ v ≤ 1 }
+def qm := { v : Fin n → ℝ | 0 ≤ v ∧ v ≤ 1 }
 
 -- genuinely noncomputable: the comparisons are on real numbers (`Real.decidableEq`)
-noncomputable def rl_point {f : @unit_cube n → @unit_cube n} (x : @unit_cube n) : ℕ :=
+noncomputable def rl_point {f : @qm n → @qm n} (x : @qm n) : ℕ :=
   match (Finset.min { i | (f x).1 i < x.1 i ∨ x.1 i = 1}) with
     | some k => k.1
     | none => n
 
-lemma reduced_label_props_1 (f : @unit_cube n → @unit_cube n) (x : @unit_cube n)
+lemma reduced_label_props_1 (f : @qm n → @qm n) (x : @qm n)
     : @rl_point n f x ≤ n ∧ ∀ k,
     (@rl_point n f x = k.1 → (f x).1 k < x.1 k ∨ x.1 k = 1)
     ∧ ((f x).1 k < x.1 k ∨ x.1 k = 1 → @rl_point n f x ≤ k.1) := by {
@@ -2639,7 +2639,7 @@ lemma reduced_label_props_1 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
   }
 }
 
-lemma reduced_label_props_2 (f : @unit_cube n → @unit_cube n) (x : @unit_cube n)
+lemma reduced_label_props_2 (f : @qm n → @qm n) (x : @qm n)
     : @rl_point n f x ≤ n ∧
     ∀ k, (x.1 k = 0 → @rl_point n f x ≠ k.1) ∧ (x.1 k = 1 → @rl_point n f x ≤ k.1):= by {
   have h1 := reduced_label_props_1 f x
@@ -2661,7 +2661,7 @@ lemma reduced_label_props_2 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
   }
 }
 
-lemma reduced_label_props_3 (f : @unit_cube n → @unit_cube n) (x : @unit_cube n) (k : Fin n)
+lemma reduced_label_props_3 (f : @qm n → @qm n) (x : @qm n) (k : Fin n)
     : (@rl_point n f x = k → (f x).1 k ≤ x.1 k) ∧ (@rl_point n f x > k → (f x).1 k ≥ x.1 k) := by {
   have h1 := (reduced_label_props_1 f x).2 k
   apply And.intro
@@ -2682,9 +2682,9 @@ lemma reduced_label_props_3 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
 }
 
 -- genuinely noncomputable: division of real numbers
-noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @unit_cube n :=
+noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @qm n :=
   ⟨ fun i ↦ ((v i).1 : ℝ ) / p , by {
-    unfold unit_cube
+    unfold qm
     simp only [Set.mem_ofPred_eq]
     rw [Pi.le_def, Pi.le_def, ←forall_and]
     intro i
@@ -2697,7 +2697,7 @@ noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @unit_cube
   }⟩
 
 -- genuinely noncomputable: depends on `rl_point`
-noncomputable def sperner_cube_of_function (f : @unit_cube n → @unit_cube n)
+noncomputable def sperner_cube_of_function (f : @qm n → @qm n)
   (p : ℕ ) {ppos : 0 < p} : SpernerCube where
   n := n
   p := p
@@ -2750,9 +2750,9 @@ lemma dist_discrete_map p (ppos: 0 < p) (v1 v2 : Fin n → Fin (p+1))
   }
 }
 
-lemma nearby_points (f : @unit_cube n → @unit_cube n) (p0:ℕ):
-    ∃ x0 : @unit_cube n, ∀ k, (f x0).1 k ≥ x0.1 k ∧
-    ∃ xk : @unit_cube n, dist x0 xk ≤ 1 / ↑(p0 +1) ∧ (f xk).1 k ≤ xk.1 k := by {
+lemma nearby_points (f : @qm n → @qm n) (p0:ℕ):
+    ∃ x0 : @qm n, ∀ k, (f x0).1 k ≥ x0.1 k ∧
+    ∃ xk : @qm        n, dist x0 xk ≤ 1 / ↑(p0 +1) ∧ (f xk).1 k ≤ xk.1 k := by {
   let p := p0 + 1
   have ppos : 0 < p := by omega
   let SC := @sperner_cube_of_function n f p ppos
@@ -2778,19 +2778,19 @@ lemma nearby_points (f : @unit_cube n → @unit_cube n) (p0:ℕ):
   apply And.intro _ $ (reduced_label_props_3 f xk k).1 hik
   unfold x0 xk
   apply dist_discrete_map p ppos
-  have h5 := le_add_one_of_simplex SC I h3.1
+  have h5 := zI SC I h3.1
   intro k
   exact ⟨h5 i0 ik k, h5 ik i0 k⟩
 }
 
 
-theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x = x := by {
+theorem fixed_point_unit_cube (f : C(@qm        n, @qm        n)) : ∃ x, f x = x := by {
   obtain ⟨x0s, hx0⟩ := Classical.axiomOfChoice (nearby_points f)
-  have hc1 : ∃ xx : @unit_cube n, ∃ (φ:ℕ → ℕ ), StrictMono φ ∧
+  have hc1 : ∃ xx : @qm n, ∃ (φ:ℕ → ℕ ), StrictMono φ ∧
       Filter.Tendsto (x0s ∘ φ ) Filter.atTop (nhds xx) := by {
-    have hc1 : IsCompact (@unit_cube n) := isCompact_Icc
+    have hc1 : IsCompact (@qm n) := isCompact_Icc
     let x0 : ℕ → Fin n → ℝ := fun i ↦ (x0s i).1
-    have h2 : ∀ i, x0 i ∈ unit_cube := fun i ↦ (x0s i).2
+    have h2 : ∀ i, x0 i ∈ qm := fun i ↦ (x0s i).2
     obtain ⟨a, ⟨ha, ⟨φ,h3⟩ ⟩ ⟩ := hc1.isSeqCompact h2
     use ⟨a, ha⟩
     use φ
@@ -2798,7 +2798,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
   }
   obtain ⟨xxx, ⟨φ, h2⟩ ⟩ := hc1
   let y0 := x0s ∘ φ
-  let g : Fin n → @unit_cube n → ℝ := fun k x ↦ x.1 k
+  let g : Fin n → @qm n → ℝ := fun k x ↦ x.1 k
   have hc2 k : Continuous (g k) := by {
     exact (continuous_apply k).comp continuous_subtype_val
   }
@@ -2837,7 +2837,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
 }
 
 /-- The cubical fixed-point theorem stated with mathlib's `Function.IsFixedPt` vocabulary. -/
-theorem fixed_point_unit_cube_isFixedPt (f : C(@unit_cube n, @unit_cube n)) :
+theorem fixed_point_unit_cube_isFixedPt (f : C(@qm n, @qm n)) :
     ∃ x, Function.IsFixedPt f x := by
   simpa [Function.IsFixedPt] using fixed_point_unit_cube f
 
@@ -3125,7 +3125,7 @@ noncomputable def s0 : S2 := ⟨mkE3 0 0 1, by
   rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq]
   simp [mkE3, Fin.sum_univ_three]⟩
 
-private lemma sphere_coords_sq (p : S2) :
+private lemma zW (p : S2) :
     (p.1 0) ^ 2 + (p.1 1) ^ 2 + (p.1 2) ^ 2 = 1 := by
   have hn : ‖p.1‖ = 1 := mem_sphere_zero_iff_norm.mp p.2
   have h2 : ‖p.1‖ ^ 2 = ∑ i : Fin 3, ‖p.1 i‖ ^ 2 := by
@@ -3134,7 +3134,7 @@ private lemma sphere_coords_sq (p : S2) :
   simpa [Real.norm_eq_abs, sq_abs] using h2.symm
 
 private lemma sphere_z_bounds (p : S2) : -1 ≤ p.1 2 ∧ p.1 2 ≤ 1 := by
-  have h := sphere_coords_sq p
+  have h := zW p
   have hx : 0 ≤ (p.1 0) ^ 2 := sq_nonneg _
   have hy : 0 ≤ (p.1 1) ^ 2 := sq_nonneg _
   have hz2 : (p.1 2) ^ 2 ≤ 1 := by linarith
@@ -3203,7 +3203,7 @@ private noncomputable def deformVec (t : I) (p : S2) : E3 :=
 private lemma deformVec_mem (t : I) (p : S2) : deformVec t p ∈ S2 := by
   rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_three]
   have hsq : (p.1 0) ^ 2 + (p.1 1) ^ 2 = 1 - (p.1 2) ^ 2 := by
-    linarith [sphere_coords_sq p]
+    linarith [zW p]
   have ht0 := unitInterval.nonneg t
   have ht1 := unitInterval.le_one t
   dsimp only [deformVec]
@@ -3510,7 +3510,7 @@ private lemma continuous_invScale_mul (pick : ℝ × ℝ → ℝ) (hpick : Conti
 private lemma invScale_bounds (p : S2) :
     |(invScale (p.1 0) (p.1 1)) * p.1 0| ≤ 1 ∧ |(invScale (p.1 0) (p.1 1)) * p.1 1| ≤ 1 := by
   have hbd := abs_invScale_mul_le (p.1 0) (p.1 1)
-  have hsq : (p.1 0) ^ 2 + (p.1 1) ^ 2 ≤ 1 := by linarith [sphere_coords_sq p, sq_nonneg (p.1 2)]
+  have hsq : (p.1 0) ^ 2 + (p.1 1) ^ 2 ≤ 1 := by linarith [zW p, sq_nonneg (p.1 2)]
   have hr : Real.sqrt ((p.1 0) ^ 2 + (p.1 1) ^ 2) ≤ 1 := Real.sqrt_le_one.mpr hsq
   exact ⟨le_trans hbd.1 hr, le_trans hbd.2 hr⟩
 
@@ -3558,12 +3558,12 @@ private lemma lowerHemi_invLowerHemi (p : S2) (hp : p.1 2 ≤ 0) :
   have hw1 : 2 * (invLowerHemi p 1).1 - 1 = w1 := by
     have hne : (1 : Fin 2) ≠ 0 := by decide
     simp [invLowerHemi, hne, w1, x, y]; ring
-  have hr2 : (p.1 0) ^ 2 + (p.1 1) ^ 2 = 1 - (p.1 2) ^ 2 := by linarith [sphere_coords_sq p]
+  have hr2 : (p.1 0) ^ 2 + (p.1 1) ^ 2 = 1 - (p.1 2) ^ 2 := by linarith [zW p]
   by_cases hm : max |x| |y| = 0
   · have hx0 : p.1 0 = 0 := abs_eq_zero.mp (le_antisymm (hm ▸ le_max_left _ _) (abs_nonneg _))
     have hy0 : p.1 1 = 0 := abs_eq_zero.mp (le_antisymm (hm ▸ le_max_right _ _) (abs_nonneg _))
     have hz2 : (p.1 2) ^ 2 = 1 := by
-      have hsq := sphere_coords_sq p
+      have hsq := zW p
       rw [hx0, hy0] at hsq
       linarith
     have hzneg : p.1 2 = -1 := by nlinarith
@@ -3611,7 +3611,7 @@ private lemma lowerHemi_invLowerHemi (p : S2) (hp : p.1 2 ≤ 0) :
       rw [hw0, hw1, show lowerScale w0 w1 * w1 = (lowerScale w0 w1 * invScale x y) * y by simp [w1]; ring, hprod, one_mul]
     · change -Real.sqrt (1 - (rMax2 (2 * (invLowerHemi p 0).1 - 1) (2 * (invLowerHemi p 1).1 - 1)) ^ 2) = p.1 2
       rw [hw0, hw1, hrmax, Real.sq_sqrt hn2.le]
-      have h1 : 1 - (x ^ 2 + y ^ 2) = (p.1 2) ^ 2 := by simp [x, y]; linarith [sphere_coords_sq p]
+      have h1 : 1 - (x ^ 2 + y ^ 2) = (p.1 2) ^ 2 := by simp [x, y]; linarith [zW p]
       rw [h1, Real.sqrt_sq_eq_abs, abs_of_nonpos hp, neg_neg]
 
 private lemma invLowerHemi_mem_boundary (p : S2) (hp : p.1 2 = 0) :
@@ -3619,7 +3619,7 @@ private lemma invLowerHemi_mem_boundary (p : S2) (hp : p.1 2 = 0) :
   let x := p.1 0
   let y := p.1 1
   have hxy : x ^ 2 + y ^ 2 = 1 := by
-    have := sphere_coords_sq p; simp [x, y, hp] at this ⊢; exact this
+    have := zW p; simp [x, y, hp] at this ⊢; exact this
   have hmpos : 0 < max |x| |y| := by
     by_contra h
     have hle : max |x| |y| ≤ 0 := le_of_not_gt h
@@ -3748,15 +3748,15 @@ lemma phiVal_pos : 0 < phiVal := by
 
 noncomputable def ztoReal (x : ZPhi) : ℝ := (x.1 : ℝ) + (x.2 : ℝ) * phiVal
 
-lemma ztoReal_add (x y : ZPhi) : ztoReal (zadd x y) = ztoReal x + ztoReal y := by
+lemma zM          (x y : ZPhi) : ztoReal (zadd x y) = ztoReal x + ztoReal y := by
   simp [ztoReal, zadd]; ring
-lemma ztoReal_sub (x y : ZPhi) : ztoReal (zsub x y) = ztoReal x - ztoReal y := by
+lemma zv          (x y : ZPhi) : ztoReal (zsub x y) = ztoReal x - ztoReal y := by
   simp [ztoReal, zsub]; ring
-lemma ztoReal_neg (x : ZPhi) : ztoReal (zneg x) = -ztoReal x := by
+lemma zw          (x : ZPhi) : ztoReal (zneg x) = -ztoReal x := by
   simp [ztoReal, zneg]; ring
 lemma ztoReal_smul (n : ℤ) (x : ZPhi) : ztoReal (zsmul n x) = (n : ℝ) * ztoReal x := by
   simp [ztoReal, zsmul]; ring
-lemma ztoReal_mul (x y : ZPhi) : ztoReal (zmul x y) = ztoReal x * ztoReal y := by
+lemma zH          (x y : ZPhi) : ztoReal (zmul x y) = ztoReal x * ztoReal y := by
   simp only [ztoReal, zmul, Int.cast_add, Int.cast_mul]
   have hp : phiVal * phiVal = phiVal + 1 := by simpa [sq] using phiVal_sq
   calc ((x.1 : ℝ) * y.1 + x.2 * y.2) + ((x.1 : ℝ) * y.2 + x.2 * y.1 + x.2 * y.2) * phiVal
@@ -3764,7 +3764,7 @@ lemma ztoReal_mul (x y : ZPhi) : ztoReal (zmul x y) = ztoReal x * ztoReal y := b
     _ = (x.1 : ℝ) * y.1 + ((x.1 : ℝ) * y.2 + x.2 * y.1) * phiVal + (x.2 : ℝ) * y.2 * (phiVal * phiVal) := by rw [← hp]
     _ = ((x.1 : ℝ) + x.2 * phiVal) * ((y.1 : ℝ) + y.2 * phiVal) := by ring
 
-lemma ztoReal_pos_of_zpos (x : ZPhi) (hx : zpos x = true) : 0 < ztoReal x := by
+lemma zi                  (x : ZPhi) (hx : zpos x = true) : 0 < ztoReal x := by
   have h5 : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   have hs5 : 0 < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
   have htwo : 2 * ztoReal x = (2 * (x.1 : ℝ) + (x.2 : ℝ)) + (x.2 : ℝ) * Real.sqrt 5 := by
@@ -4543,13 +4543,13 @@ theorem qtoReal_conj (p : QZPhi) : qtoReal (qconjZ p) = star (qtoReal p) := by
     rfl
   · rw [Quaternion.imI_star]
     change ztoReal (zneg p.2.1) / 2 = -(ztoReal p.2.1 / 2)
-    rw [ztoReal_neg, neg_div]
+    rw [zw, neg_div]
   · rw [Quaternion.imJ_star]
     change ztoReal (zneg p.2.2.1) / 2 = -(ztoReal p.2.2.1 / 2)
-    rw [ztoReal_neg, neg_div]
+    rw [zw, neg_div]
   · rw [Quaternion.imK_star]
     change ztoReal (zneg p.2.2.2) / 2 = -(ztoReal p.2.2.2 / 2)
-    rw [ztoReal_neg, neg_div]
+    rw [zw, neg_div]
 
 private theorem qtoReal_mul_of_raw {p q r : QZPhi}
     (h : qmulRaw p q = qsmul2 r) : qtoReal p * qtoReal q = qtoReal r := by
@@ -4557,8 +4557,8 @@ private theorem qtoReal_mul_of_raw {p q r : QZPhi}
   have hx := congrArg (fun a : QZPhi => ztoReal a.2.1) h
   have hy := congrArg (fun a : QZPhi => ztoReal a.2.2.1) h
   have hz := congrArg (fun a : QZPhi => ztoReal a.2.2.2) h
-  simp only [qmulRaw, qsmul2, ztoReal_smul, Int.cast_ofNat, ztoReal_add, ztoReal_sub,
-    ztoReal_mul] at hw hx hy hz
+  simp only [qmulRaw, qsmul2, ztoReal_smul, Int.cast_ofNat, zM, zv,
+    zH] at hw hx hy hz
   apply Quaternion.ext
   · rw [Quaternion.re_mul]
     dsimp only [qtoReal]
@@ -4576,7 +4576,7 @@ private theorem qtoReal_mul_of_raw {p q r : QZPhi}
 private theorem normSq_qtoReal (p : QZPhi) :
     Quaternion.normSq (qtoReal p) = ztoReal (qnorm4Z p) / 4 := by
   rw [Quaternion.normSq_def']
-  simp only [qtoReal, qnorm4Z, ztoReal_add, ztoReal_mul]
+  simp only [qtoReal, qnorm4Z, zM, zH]
   ring
 
 /-- The real quaternion at the given index. -/
@@ -4588,7 +4588,7 @@ theorem gZ_injective : Function.Injective gZ := by
   intro a b hab
   exact List.inj_on_of_nodup_map gZ_nodup (List.mem_finRange a) (List.mem_finRange b) hab
 
-theorem g_injective : Function.Injective g := fun _ _ h => gZ_injective (qtoReal_injective h)
+theorem qz : Function.Injective g := fun _ _ h => gZ_injective (qtoReal_injective h)
 
 @[simp] theorem g_one : g 0 = 1 := by
   apply Quaternion.ext
@@ -4634,30 +4634,30 @@ theorem g_star (a : Fin 120) : star (g a) = g (invFin a) := by
   norm_num [ztoReal]
 
 /-- The finite set of the 120 real unit quaternions. -/
-noncomputable def G : Finset Quat := Finset.univ.map ⟨g, g_injective⟩
+noncomputable def G : Finset Quat := Finset.univ.map ⟨g, qz⟩
 
-theorem mem_G_iff {q : Quat} : q ∈ G ↔ ∃ a, g a = q := by
+theorem qj        {q : Quat} : q ∈ G ↔ ∃ a, g a = q := by
   simp [G]
 
 @[simp] theorem card_G : G.card = 120 := by simp [G]
 
-@[simp] theorem g_mem_G (a : Fin 120) : g a ∈ G := mem_G_iff.mpr ⟨a, rfl⟩
+@[simp] theorem g_mem_G (a : Fin 120) : g a ∈ G := qj.mpr ⟨a, rfl⟩
 
 theorem one_mem_G : (1 : Quat) ∈ G := by simpa only [g_one] using g_mem_G 0
 
 theorem mul_mem_G {p q : Quat} (hp : p ∈ G) (hq : q ∈ G) : p * q ∈ G := by
-  obtain ⟨a, rfl⟩ := mem_G_iff.mp hp
-  obtain ⟨b, rfl⟩ := mem_G_iff.mp hq
+  obtain ⟨a, rfl⟩ := qj.mp hp
+  obtain ⟨b, rfl⟩ := qj.mp hq
   rw [g_mul]
   exact g_mem_G _
 
 theorem star_mem_G {q : Quat} (hq : q ∈ G) : star q ∈ G := by
-  obtain ⟨a, rfl⟩ := mem_G_iff.mp hq
+  obtain ⟨a, rfl⟩ := qj.mp hq
   rw [g_star]
   exact g_mem_G _
 
-theorem normSq_eq_one_of_mem_G {q : Quat} (hq : q ∈ G) : Quaternion.normSq q = 1 := by
-  obtain ⟨a, rfl⟩ := mem_G_iff.mp hq
+theorem zR                     {q : Quat} (hq : q ∈ G) : Quaternion.normSq q = 1 := by
+  obtain ⟨a, rfl⟩ := qj.mp hq
   exact g_normSq a
 
 /-- The binary icosahedral group as a subgroup of unit quaternions. -/
@@ -4676,9 +4676,9 @@ noncomputable def indexEquiv : Fin 120 ≃ binaryIcosahedral := by
       g_mem_G a⟩
   refine Equiv.ofBijective toGroup ⟨?_, ?_⟩
   · intro a b h
-    exact g_injective (congrArg (fun q : binaryIcosahedral => (q.1 : Quat)) h)
+    exact qz (congrArg (fun q : binaryIcosahedral => (q.1 : Quat)) h)
   · intro q
-    obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+    obtain ⟨a, ha⟩ := qj.mp q.2
     exact ⟨a, Subtype.ext (Subtype.ext ha)⟩
 
 noncomputable instance : Fintype binaryIcosahedral := Fintype.ofEquiv (Fin 120) indexEquiv
@@ -4691,7 +4691,7 @@ theorem mem_G_iff_generated {q : Quat} :
     q ∈ G ↔ q ∈ Submonoid.closure ({g sIdx, g tIdx} : Set Quat) := by
   constructor
   · intro hq
-    obtain ⟨a, rfl⟩ := mem_G_iff.mp hq
+    obtain ⟨a, rfl⟩ := qj.mp hq
     have hword (w : List Bool) : wordProd w ∈ Submonoid.closure ({g sIdx, g tIdx} : Set Quat) := by
       induction w with
       | nil => exact one_mem _
@@ -4710,24 +4710,24 @@ theorem mem_G_iff_generated {q : Quat} :
 
 theorem left_mul_preserves_distSq {q : Quat} (hq : q ∈ G) (x y : Quat) :
     Quaternion.normSq (q * x - q * y) = Quaternion.normSq (x - y) := by
-  rw [← mul_sub, map_mul, normSq_eq_one_of_mem_G hq, one_mul]
+  rw [← mul_sub, map_mul, zR hq, one_mul]
 
 theorem eq_one_of_left_mul_eq {q x : Quat} (hx : x ≠ 0) (h : q * x = x) : q = 1 := by
   apply mul_right_cancel₀ hx
   simpa only [one_mul] using h
 
 /-- The indices of the twelve elements with real part `φ/2`. -/
-def neighborIndices : Finset (Fin 120) := Finset.univ.filter (fun a => (gZ a).1 = (0, 1))
+def zK : Finset (Fin 120) := Finset.univ.filter (fun a => (gZ a).1 = (0, 1))
 
 /-- The twelve neighbors of the identity as real quaternions. -/
-noncomputable def N12 : Finset Quat := neighborIndices.map ⟨g, g_injective⟩
+noncomputable def N12 : Finset Quat := zK.map ⟨g, qz⟩
 
 @[simp] theorem card_N12 : N12.card = 12 := by
   rw [N12, Finset.card_map]
   decide +kernel
 
 private theorem neighborIndices_check : ∀ a : Fin 120,
-    a ∈ neighborIndices ↔ a.val ∈ [75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86] := by
+    a ∈ zK              ↔ a.val ∈ [75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86] := by
   decide +kernel
 
 theorem mem_N12_iff {q : Quat} : q ∈ N12 ↔ q ∈ G ∧ q.re = phiVal / 2 := by
@@ -4742,7 +4742,7 @@ theorem mem_N12_iff {q : Quat} : q ∈ N12 ↔ q ∈ G ∧ q.re = phiVal / 2 := 
     rw [← he]
     exact ⟨g_mem_G a, (hRe a).mpr (Finset.mem_filter.mp ha).2⟩
   · rintro ⟨hq, hReQ⟩
-    obtain ⟨a, rfl⟩ := mem_G_iff.mp hq
+    obtain ⟨a, rfl⟩ := qj.mp hq
     exact Finset.mem_map.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hRe a).mp hReQ⟩, rfl⟩
 
 theorem star_mem_N12 {q : Quat} (hq : q ∈ N12) : star q ∈ N12 := by
@@ -4751,12 +4751,12 @@ theorem star_mem_N12 {q : Quat} (hq : q ∈ N12) : star q ∈ N12 := by
 
 theorem re_le_half_of_not_mem_N12 {q : Quat} (hq : q ∈ G) (h1 : q ≠ 1) (hn : q ∉ N12) :
     q.re ≤ 1 / 2 := by
-  obtain ⟨a, rfl⟩ := mem_G_iff.mp hq
+  obtain ⟨a, rfl⟩ := qj.mp hq
   have h0 : a ≠ 0 := fun ha => h1 (ha ▸ g_one)
-  have ha : a ∉ neighborIndices := fun ha => hn (Finset.mem_map.mpr ⟨a, ha, rfl⟩)
+  have ha : a ∉ zK := fun ha => hn (Finset.mem_map.mpr ⟨a, ha, rfl⟩)
   rcases gZ_ne_zero_re_le a h0 (fun h => ha ((neighborIndices_check a).mpr h)) with h | h
-  · have hp := ztoReal_pos_of_zpos _ h
-    rw [ztoReal_sub] at hp
+  · have hp := zi _ h
+    rw [zv] at hp
     norm_num [ztoReal] at hp
     change ztoReal (gZ a).1 / 2 ≤ 1 / 2
     unfold ztoReal
@@ -4771,14 +4771,14 @@ def imCoord (q : Quat) : Fin 3 → ℝ := ![q.imI, q.imJ, q.imK]
 private def imCoordZ (p : QZPhi) : Fin 3 → ZPhi := ![p.2.1, p.2.2.1, p.2.2.2]
 
 private theorem neighbor_moment_Z (i j : Fin 3) :
-    ∑ a ∈ neighborIndices, zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j) =
+    ∑ a ∈ zK, zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j) =
       if i = j then ((12, -4) : ZPhi) else 0 := by
   fin_cases i <;> fin_cases j <;> decide +kernel
 
 private noncomputable def ztoRealAdd : ZPhi →+ ℝ where
   toFun := ztoReal
   map_zero' := by norm_num [ztoReal]
-  map_add' x y := ztoReal_add x y
+  map_add' x y := zM x y
 
 /-- The imaginary second moment of the twelve neighbors is `(3 - φ) I₃`. -/
 theorem neighbor_moment (i j : Fin 3) :
@@ -4788,13 +4788,13 @@ theorem neighbor_moment (i j : Fin 3) :
     fin_cases k <;> rfl
   have hsum := congrArg ztoRealAdd (neighbor_moment_Z i j)
   rw [map_sum] at hsum
-  change ∑ a ∈ neighborIndices, ztoReal (zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j)) =
+  change ∑ a ∈ zK, ztoReal (zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j)) =
     ztoReal (if i = j then (12, -4) else 0) at hsum
   simp only [N12, Finset.sum_map, Function.Embedding.coeFn_mk, hcoord]
   calc
-    _ = (∑ a ∈ neighborIndices, ztoReal (zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j))) / 4 := by
+    _ = (∑ a ∈ zK             , ztoReal (zmul (imCoordZ (gZ a) i) (imCoordZ (gZ a) j))) / 4 := by
       rw [Finset.sum_div]
-      exact Finset.sum_congr rfl fun a _ => by rw [ztoReal_mul]; ring
+      exact Finset.sum_congr rfl fun a _ => by rw [zH]; ring
     _ = _ := by
       rw [hsum]
       split_ifs
@@ -4847,7 +4847,7 @@ theorem nonneighbor_strict (u : Fin 3 → ℝ) (hu : ∀ q ∈ N12, imDot u q �
   have hp : 0 < 3 - phiVal := by linarith [phiVal_lt_two]
   have hd : 0 < 1 - q.re := by linarith
   have him : ∑ i : Fin 3, imCoord q i ^ 2 = 1 - q.re ^ 2 := by
-    have h := normSq_eq_one_of_mem_G hq
+    have h := zR hq
     rw [Quaternion.normSq_def'] at h
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, imCoord, Matrix.cons_val_zero,
       Matrix.cons_val_succ, add_zero]
@@ -4898,23 +4898,23 @@ open MO355828Proof.BI
 def qInner (x y : Quat) : ℝ :=
   x.re * y.re + x.imI * y.imI + x.imJ * y.imJ + x.imK * y.imK
 
-theorem qInner_comm (x y : Quat) : qInner x y = qInner y x := by
+theorem zy          (x y : Quat) : qInner x y = qInner y x := by
   simp only [qInner]; ring
 
-theorem qInner_add_left (x y z : Quat) : qInner (x + y) z = qInner x z + qInner y z := by
+theorem qb              (x y z : Quat) : qInner (x + y) z = qInner x z + qInner y z := by
   simp only [qInner, Quaternion.re_add, Quaternion.imI_add, Quaternion.imJ_add, Quaternion.imK_add]; ring
 
 theorem qInner_sub_left (x y z : Quat) : qInner (x - y) z = qInner x z - qInner y z := by
   simp only [qInner, Quaternion.re_sub, Quaternion.imI_sub, Quaternion.imJ_sub, Quaternion.imK_sub]; ring
 
-theorem qInner_smul_left (c : ℝ) (x y : Quat) : qInner (c • x) y = c * qInner x y := by
+theorem qI               (c : ℝ) (x y : Quat) : qInner (c • x) y = c * qInner x y := by
   simp only [qInner, Quaternion.re_smul, Quaternion.imI_smul, Quaternion.imJ_smul, Quaternion.imK_smul, smul_eq_mul]; ring
 
 theorem qInner_add_right (x y z : Quat) : qInner x (y + z) = qInner x y + qInner x z := by
-  rw [qInner_comm, qInner_add_left, qInner_comm y x, qInner_comm z x]
+  rw [zy, qb, zy y x, zy z x]
 
 theorem qInner_smul_right (c : ℝ) (x y : Quat) : qInner x (c • y) = c * qInner x y := by
-  rw [qInner_comm, qInner_smul_left, qInner_comm]
+  rw [zy, qI, zy]
 
 theorem qInner_neg_left (x y : Quat) : qInner (-x) y = -qInner x y := by
   simp only [qInner, Quaternion.re_neg, Quaternion.imI_neg, Quaternion.imJ_neg, Quaternion.imK_neg]; ring
@@ -4928,19 +4928,19 @@ theorem qInner_self (x : Quat) : qInner x x = Quaternion.normSq x := by
 theorem qInner_one (x : Quat) : qInner x 1 = x.re := by
   simp only [qInner, Quaternion.re_one, Quaternion.imI_one, Quaternion.imJ_one, Quaternion.imK_one]; ring
 
-theorem qInner_mul_left {q : Quat} (hq : q ∈ G) (x y : Quat) :
+theorem qg {q : Quat} (hq : q ∈ G) (x y : Quat) :
     qInner (q * x) (q * y) = qInner x y := by
   have hpol (u v : Quat) : qInner u v = (Quaternion.normSq (u + v) - Quaternion.normSq u - Quaternion.normSq v) / 2 := by
-    rw [← qInner_self, ← qInner_self, ← qInner_self, qInner_add_left, qInner_add_right, qInner_add_right, qInner_comm v u]
+    rw [← qInner_self, ← qInner_self, ← qInner_self, qb, qInner_add_right, qInner_add_right, zy v u]
     ring
-  rw [hpol, hpol, ← mul_add, map_mul, map_mul, map_mul, normSq_eq_one_of_mem_G hq, one_mul, one_mul, one_mul]
+  rw [hpol, hpol, ← mul_add, map_mul, map_mul, map_mul, zR hq, one_mul, one_mul, one_mul]
 
 theorem qInner_conj_left {q : Quat} (hq : q ∈ G) (x y : Quat) :
     qInner (star q * x) y = qInner x (q * y) := by
-  have h := qInner_mul_left hq (star q * x) y
+  have h := qg hq (star q * x) y
   rw [← mul_assoc] at h
   have hqs : q * star q = 1 := by
-    simpa [normSq_eq_one_of_mem_G hq] using Quaternion.self_mul_star q
+    simpa [zR hq] using Quaternion.self_mul_star q
   simpa only [hqs, one_mul] using h.symm
 
 def qaddZ (p q : QZPhi) : QZPhi :=
@@ -4961,7 +4961,7 @@ def qscaleZ (c : ZPhi) (p : QZPhi) : QZPhi :=
 def qComp (p : QZPhi) (a : Fin 4) : ZPhi :=
   match a with | 0 => p.1 | 1 => p.2.1 | 2 => p.2.2.1 | 3 => p.2.2.2
 
-def quatComp (q : Quat) (a : Fin 4) : ℝ :=
+def qf (q : Quat) (a : Fin 4) : ℝ :=
   match a with | 0 => q.re | 1 => q.imI | 2 => q.imJ | 3 => q.imK
 
 noncomputable def qRaw (p : QZPhi) : Quat :=
@@ -4969,24 +4969,24 @@ noncomputable def qRaw (p : QZPhi) : Quat :=
 
 theorem qRaw_add (p q : QZPhi) : qRaw (qaddZ p q) = qRaw p + qRaw q := by
   apply Quaternion.ext
-  · rw [Quaternion.re_add]; exact ztoReal_add _ _
-  · rw [Quaternion.imI_add]; exact ztoReal_add _ _
-  · rw [Quaternion.imJ_add]; exact ztoReal_add _ _
-  · rw [Quaternion.imK_add]; exact ztoReal_add _ _
+  · rw [Quaternion.re_add]; exact zM _ _
+  · rw [Quaternion.imI_add]; exact zM _ _
+  · rw [Quaternion.imJ_add]; exact zM _ _
+  · rw [Quaternion.imK_add]; exact zM _ _
 
 theorem qRaw_sub (p q : QZPhi) : qRaw (qsubZ p q) = qRaw p - qRaw q := by
   apply Quaternion.ext
-  · rw [Quaternion.re_sub]; exact ztoReal_sub _ _
-  · rw [Quaternion.imI_sub]; exact ztoReal_sub _ _
-  · rw [Quaternion.imJ_sub]; exact ztoReal_sub _ _
-  · rw [Quaternion.imK_sub]; exact ztoReal_sub _ _
+  · rw [Quaternion.re_sub]; exact zv _ _
+  · rw [Quaternion.imI_sub]; exact zv _ _
+  · rw [Quaternion.imJ_sub]; exact zv _ _
+  · rw [Quaternion.imK_sub]; exact zv _ _
 
 theorem qRaw_neg (p : QZPhi) : qRaw (qnegZ p) = -qRaw p := by
   apply Quaternion.ext
-  · rw [Quaternion.re_neg]; exact ztoReal_neg _
-  · rw [Quaternion.imI_neg]; exact ztoReal_neg _
-  · rw [Quaternion.imJ_neg]; exact ztoReal_neg _
-  · rw [Quaternion.imK_neg]; exact ztoReal_neg _
+  · rw [Quaternion.re_neg]; exact zw _
+  · rw [Quaternion.imI_neg]; exact zw _
+  · rw [Quaternion.imJ_neg]; exact zw _
+  · rw [Quaternion.imK_neg]; exact zw _
 
 theorem qRaw_smul (n : ℤ) (p : QZPhi) : qRaw (qsmulZ n p) = (n : ℝ) • qRaw p := by
   apply Quaternion.ext
@@ -4997,10 +4997,10 @@ theorem qRaw_smul (n : ℤ) (p : QZPhi) : qRaw (qsmulZ n p) = (n : ℝ) • qRaw
 
 theorem qRaw_scale (c : ZPhi) (p : QZPhi) : qRaw (qscaleZ c p) = ztoReal c • qRaw p := by
   apply Quaternion.ext
-  · rw [Quaternion.re_smul, smul_eq_mul]; exact ztoReal_mul _ _
-  · rw [Quaternion.imI_smul, smul_eq_mul]; exact ztoReal_mul _ _
-  · rw [Quaternion.imJ_smul, smul_eq_mul]; exact ztoReal_mul _ _
-  · rw [Quaternion.imK_smul, smul_eq_mul]; exact ztoReal_mul _ _
+  · rw [Quaternion.re_smul, smul_eq_mul]; exact zH _ _
+  · rw [Quaternion.imI_smul, smul_eq_mul]; exact zH _ _
+  · rw [Quaternion.imJ_smul, smul_eq_mul]; exact zH _ _
+  · rw [Quaternion.imK_smul, smul_eq_mul]; exact zH _ _
 
 theorem qRaw_gZ (a : Fin 120) : qRaw (gZ a) = (2 : ℝ) • g a := by
   apply Quaternion.ext
@@ -5011,23 +5011,23 @@ theorem qRaw_gZ (a : Fin 120) : qRaw (gZ a) = (2 : ℝ) • g a := by
 
 theorem qInner_qRaw_g (p : QZPhi) (a : Fin 120) :
     qInner (qRaw p) (g a) = ztoReal (qdot4Z p (gZ a)) / 2 := by
-  simp only [qInner, qRaw, g, qtoReal, qdot4Z, ztoReal_add, ztoReal_mul]
+  simp only [qInner, qRaw, g, qtoReal, qdot4Z, zM, zH]
   ring
 
-theorem phiVal_sq_eq_half_ztoReal : phiVal ^ 2 = ztoReal (2, 2) / 2 := by
+theorem zV                        : phiVal ^ 2 = ztoReal (2, 2) / 2 := by
   simp only [ztoReal, Int.cast_ofNat]
   linarith [phiVal_sq]
 
 theorem qInner_qRaw_eq_phiSq {p : QZPhi} {a : Fin 120} (h : qdot4Z p (gZ a) = (2, 2)) :
     qInner (qRaw p) (g a) = phiVal ^ 2 := by
-  rw [qInner_qRaw_g, h, ← phiVal_sq_eq_half_ztoReal]
+  rw [qInner_qRaw_g, h, ← zV]
 
 theorem qInner_qRaw_lt_phiSq {p : QZPhi} {a : Fin 120}
     (h : zpos (zsub (2, 2) (qdot4Z p (gZ a))) = true) :
     qInner (qRaw p) (g a) < phiVal ^ 2 := by
-  have hp := ztoReal_pos_of_zpos _ h
-  rw [ztoReal_sub] at hp
-  rw [qInner_qRaw_g, phiVal_sq_eq_half_ztoReal]
+  have hp := zi _ h
+  rw [zv] at hp
+  rw [qInner_qRaw_g, zV]
   linarith
 
 theorem g_mul_qRaw {a : Fin 120} {x y : QZPhi} (h : qmulRaw (gZ a) x = qsmul2 y) :
@@ -5036,7 +5036,7 @@ theorem g_mul_qRaw {a : Fin 120} {x y : QZPhi} (h : qmulRaw (gZ a) x = qsmul2 y)
   have hx := congrArg (fun r : QZPhi => ztoReal r.2.1) h
   have hy := congrArg (fun r : QZPhi => ztoReal r.2.2.1) h
   have hz := congrArg (fun r : QZPhi => ztoReal r.2.2.2) h
-  simp only [qmulRaw, qsmul2, ztoReal_smul, Int.cast_ofNat, ztoReal_add, ztoReal_sub, ztoReal_mul] at hw hx hy hz
+  simp only [qmulRaw, qsmul2, ztoReal_smul, Int.cast_ofNat, zM, zv, zH] at hw hx hy hz
   apply Quaternion.ext
   · rw [Quaternion.re_mul]; dsimp only [g, qtoReal, qRaw]; nlinarith only [hw]
   · rw [Quaternion.imI_mul]; dsimp only [g, qtoReal, qRaw]; nlinarith only [hx]
@@ -5068,7 +5068,7 @@ def vZ (i : Fin 20) : QZPhi :=
 
 noncomputable def vQ (i : Fin 20) : Quat := qRaw (vZ i)
 
-def vTightList (i : Fin 20) : List (Fin 120) :=
+def zF (i : Fin 20) : List (Fin 120) :=
   match i.1 with
   | 0 => [0, 76, 79, 81]
   | 1 => [0, 75, 80, 82]
@@ -5091,38 +5091,38 @@ def vTightList (i : Fin 20) : List (Fin 120) :=
   | 18 => [0, 79, 81, 86]
   | _ => [0, 80, 82, 85]
 
-def vTight (i : Fin 20) : Finset (Fin 120) := (vTightList i).toFinset
+def vTight (i : Fin 20) : Finset (Fin 120) := (zF i).toFinset
 
-lemma vTight_nodup (i : Fin 20) : (vTightList i).Nodup := by decide +kernel +revert
-lemma vTight_len (i : Fin 20) : (vTightList i).length = 4 := by decide +kernel +revert
+lemma vTight_nodup (i : Fin 20) : (zF         i).Nodup := by decide +kernel +revert
+lemma vTight_len (i : Fin 20) : (zF         i).length = 4 := by decide +kernel +revert
 
 theorem card_vTight (i : Fin 20) : (vTight i).card = 4 := by
   rw [vTight, List.toFinset_card_of_nodup (vTight_nodup i), vTight_len]
 
 private def vDotCheck (i : Fin 20) (a : Fin 120) : Bool :=
-  if a ∈ vTightList i then qdot4Z (vZ i) (gZ a) == (2, 2)
+  if a ∈ zF i then qdot4Z (vZ i) (gZ a) == (2, 2)
   else zpos (zsub (2, 2) (qdot4Z (vZ i) (gZ a)))
 
 private lemma vDotCheck_ok : ∀ i : Fin 20, ∀ a : Fin 120, vDotCheck i a = true := by
   decide +kernel
 
-theorem vQ_tight_mem {i : Fin 20} {a : Fin 120} (ha : a ∈ vTight i) :
+theorem qX {i : Fin 20} {a : Fin 120} (ha : a ∈ vTight i) :
     qInner (vQ i) (g a) = phiVal ^ 2 := by
-  have hmem : a ∈ vTightList i := List.mem_toFinset.mp ha
+  have hmem : a ∈ zF i := List.mem_toFinset.mp ha
   have hc := vDotCheck_ok i a
   simp only [vDotCheck, hmem, ↓reduceIte, beq_iff_eq] at hc
   exact qInner_qRaw_eq_phiSq hc
 
 theorem vQ_nontight_lt {i : Fin 20} {a : Fin 120} (ha : a ∉ vTight i) :
     qInner (vQ i) (g a) < phiVal ^ 2 := by
-  have hmem : a ∉ vTightList i := fun h => ha (List.mem_toFinset.mpr h)
+  have hmem : a ∉ zF i := fun h => ha (List.mem_toFinset.mpr h)
   have hc := vDotCheck_ok i a
   simp only [vDotCheck, hmem, ↓reduceIte] at hc
   exact qInner_qRaw_lt_phiSq hc
 
-theorem vQ_le_phiSq (i : Fin 20) (a : Fin 120) : qInner (vQ i) (g a) ≤ phiVal ^ 2 := by
+theorem zZ          (i : Fin 20) (a : Fin 120) : qInner (vQ i) (g a) ≤ phiVal ^ 2 := by
   by_cases ha : a ∈ vTight i
-  · exact (vQ_tight_mem ha).le
+  · exact (qX ha).le
   · exact (vQ_nontight_lt ha).le
 
 theorem vQ_tight_iff (i : Fin 20) (a : Fin 120) :
@@ -5131,7 +5131,7 @@ theorem vQ_tight_iff (i : Fin 20) (a : Fin 120) :
   · intro heq
     by_contra ha
     exact (vQ_nontight_lt ha).ne heq
-  · exact vQ_tight_mem
+  · exact qX
 
 def vOrb (i : Fin 20) : Fin 5 :=
   match i.1 with
@@ -5197,7 +5197,7 @@ theorem vAlign_spec (i : Fin 20) :
   g_mul_qRaw (vAlign_raw i)
 
 private def vTightOrbitOk (u1 u2 : Fin 5) (a : Fin 120) : Bool :=
-  if (vTightList (vRep u1)).all (fun b => mulFin a b ∈ vTightList (vRep u2))
+  if (zF (vRep u1)).all (fun b => mulFin a b ∈ zF (vRep u2))
   then (u1 == u2) && (a == 0)
   else true
 
@@ -5208,7 +5208,7 @@ theorem vRep_tight_orbit_unique (u1 u2 : Fin 5) (a : Fin 120)
     (h : ∀ b ∈ vTight (vRep u1), mulFin a b ∈ vTight (vRep u2)) :
     u1 = u2 ∧ a = 0 := by
   have hc := vTightOrbitOk_all u1 u2 a
-  have hall : (vTightList (vRep u1)).all (fun b => mulFin a b ∈ vTightList (vRep u2)) = true := by
+  have hall : (zF         (vRep u1)).all (fun b => mulFin a b ∈ zF         (vRep u2)) = true := by
     rw [List.all_eq_true]
     intro b hb
     simpa only [decide_eq_true_eq] using List.mem_toFinset.mp (h b (List.mem_toFinset.mpr hb))
@@ -5218,8 +5218,8 @@ theorem vRep_tight_orbit_unique (u1 u2 : Fin 5) (a : Fin 120)
 theorem vRep_orbit_unique (u1 u2 : Fin 5) (a : Fin 120)
     (h : g a * vQ (vRep u1) = vQ (vRep u2)) : u1 = u2 ∧ a = 0 := by
   refine vRep_tight_orbit_unique u1 u2 a (fun b hb => ?_)
-  rw [← vQ_tight_iff, ← g_mul, ← h, qInner_mul_left (g_mem_G a)]
-  exact vQ_tight_mem hb
+  rw [← vQ_tight_iff, ← g_mul, ← h, qg (g_mem_G a)]
+  exact qX hb
 
 def eRep (e : Fin 10) : Fin 20 × Fin 20 :=
   match e.1 with
@@ -5254,7 +5254,7 @@ lemma eEnd_orb (e : Fin 10) : vOrb (eRep e).1 = (eEnd e).1 ∧ vOrb (eRep e).2 =
   decide +kernel +revert
 
 private def eTightList (e : Fin 10) : List (Fin 120) :=
-  (vTightList (eRep e).1).filter (fun b => b ∈ vTightList (eRep e).2)
+  (zF (eRep e).1).filter (fun b => b ∈ zF (eRep e).2)
 
 lemma eTight_nodup (e : Fin 10) : (eTightList e).Nodup :=
   (vTight_nodup (eRep e).1).filter _
@@ -5298,7 +5298,7 @@ theorem eTight_orbit_unique (e1 e2 : Fin 10) (a : Fin 120)
   simp only [eTightOrbitOk, hall, ↓reduceIte, Bool.and_eq_true, beq_iff_eq] at hc
   exact hc
 
-theorem vRep_orbit_disjoint_eTight (u : Fin 5) (e : Fin 10) (a : Fin 120) :
+theorem zA (u : Fin 5) (e : Fin 10) (a : Fin 120) :
     ¬ (∀ b ∈ vTight (vRep u), mulFin a b ∈ eTight e) := by
   intro h
   have hcard : (vTight (vRep u)).card ≤ (eTight e).card := by
@@ -5306,7 +5306,7 @@ theorem vRep_orbit_disjoint_eTight (u : Fin 5) (e : Fin 10) (a : Fin 120) :
     intro x _ y _ hxy
     have hx := congrArg g hxy
     rw [← g_mul, ← g_mul] at hx
-    exact g_injective (mul_left_cancel₀ (fun h0 => by
+    exact qz          (mul_left_cancel₀ (fun h0 => by
       have hn := g_normSq a; rw [h0, map_zero] at hn; norm_num at hn) hx)
   rw [card_vTight, card_eTight] at hcard
   omega
@@ -5320,13 +5320,13 @@ def repF (f : Fin 6) : Fin 120 :=
   | 4 => 79
   | _ => 80
 
-lemma repF_mem_neighborIndices (f : Fin 6) : repF f ∈ neighborIndices := by decide +kernel +revert
+lemma repF_mem_neighborIndices (f : Fin 6) : repF f ∈ zK              := by decide +kernel +revert
 lemma repF_injective : Function.Injective repF := by decide +kernel
 lemma repF_ne_zero (f : Fin 6) : repF f ≠ 0 := by decide +kernel +revert
 lemma repF_ne_inv (f1 f2 : Fin 6) : repF f1 ≠ invFin (repF f2) := by decide +kernel +revert
 
 theorem neighborIndices_to_repF :
-    ∀ a ∈ neighborIndices, ∃ f : Fin 6, a = repF f ∨ a = invFin (repF f) := by decide +kernel
+    ∀ a ∈ zK             , ∃ f : Fin 6, a = repF f ∨ a = invFin (repF f) := by decide +kernel
 
 private def fTightOrbitOk (f1 f2 : Fin 6) (a : Fin 120) : Bool :=
   if (a == 0 || a == repF f2) && ((mulFin a (repF f1) == 0) || (mulFin a (repF f1) == repF f2))
@@ -5387,7 +5387,7 @@ def pentV (f : Fin 6) (k : Fin 5) : Fin 20 :=
     | 3 => 4
     | _ => 19
 
-def pentEdge (f : Fin 6) (k : Fin 5) : Fin 10 :=
+def qF (f : Fin 6) (k : Fin 5) : Fin 10 :=
   match f.1 with
   | 0 => match k.1 with
     | 0 => 0
@@ -5465,7 +5465,7 @@ def pentSgn (f : Fin 6) (k : Fin 5) : Bool :=
     | 3 => false
     | _ => false
 
-def pentEdgeG (f : Fin 6) (k : Fin 5) : Fin 120 :=
+def zd (f : Fin 6) (k : Fin 5) : Fin 120 :=
   match f.1 with
   | 0 => match k.1 with
     | 0 => 80
@@ -5543,10 +5543,10 @@ def pentAdj (f : Fin 6) (k : Fin 5) : Fin 120 :=
     | 3 => 85
     | _ => 82
 
-lemma pentV_tight_base (f : Fin 6) (k : Fin 5) :
+lemma zN (f : Fin 6) (k : Fin 5) :
     0 ∈ vTight (pentV f k) ∧ repF f ∈ vTight (pentV f k) := by
   have hc : ∀ f : Fin 6, ∀ k : Fin 5,
-      (0 ∈ vTightList (pentV f k)) ∧ (repF f ∈ vTightList (pentV f k)) := by decide +kernel
+      (0 ∈ zF         (pentV f k)) ∧ (repF f ∈ zF         (pentV f k)) := by decide +kernel
   exact ⟨List.mem_toFinset.mpr (hc f k).1, List.mem_toFinset.mpr (hc f k).2⟩
 
 lemma pentAdj_props (f : Fin 6) (k : Fin 5) :
@@ -5554,30 +5554,30 @@ lemma pentAdj_props (f : Fin 6) (k : Fin 5) :
     pentAdj f k ∈ vTight (pentV f k) ∧ pentAdj f k ∈ vTight (pentV f (k + 1)) := by
   have hc : ∀ f : Fin 6, ∀ k : Fin 5,
       pentAdj f k ≠ 0 ∧ pentAdj f k ≠ repF f ∧
-      pentAdj f k ∈ vTightList (pentV f k) ∧ pentAdj f k ∈ vTightList (pentV f (k + 1)) := by decide +kernel
+      pentAdj f k ∈ zF         (pentV f k) ∧ pentAdj f k ∈ zF         (pentV f (k + 1)) := by decide +kernel
   refine ⟨(hc f k).1, (hc f k).2.1, List.mem_toFinset.mpr (hc f k).2.2.1, List.mem_toFinset.mpr (hc f k).2.2.2⟩
 
 private def pentEdgeAlignOk (f : Fin 6) (k : Fin 5) : Bool :=
   if pentSgn f k then
-    (qmulRaw (gZ (pentEdgeG f k)) (vZ (eRep (pentEdge f k)).1) == qsmul2 (vZ (pentV f k))) &&
-    (qmulRaw (gZ (pentEdgeG f k)) (vZ (eRep (pentEdge f k)).2) == qsmul2 (vZ (pentV f (k + 1))))
+    (qmulRaw (gZ (zd f k)) (vZ (eRep (qF f k)).1) == qsmul2 (vZ (pentV f k))) &&
+    (qmulRaw (gZ (zd f k)) (vZ (eRep (qF f k)).2) == qsmul2 (vZ (pentV f (k + 1))))
   else
-    (qmulRaw (gZ (pentEdgeG f k)) (vZ (eRep (pentEdge f k)).2) == qsmul2 (vZ (pentV f k))) &&
-    (qmulRaw (gZ (pentEdgeG f k)) (vZ (eRep (pentEdge f k)).1) == qsmul2 (vZ (pentV f (k + 1))))
+    (qmulRaw (gZ (zd f k)) (vZ (eRep (qF f k)).2) == qsmul2 (vZ (pentV f k))) &&
+    (qmulRaw (gZ (zd f k)) (vZ (eRep (qF f k)).1) == qsmul2 (vZ (pentV f (k + 1))))
 
 private lemma pentEdgeAlignOk_all : ∀ f : Fin 6, ∀ k : Fin 5, pentEdgeAlignOk f k = true := by
   decide +kernel
 
 theorem pentEdge_align_pos {f : Fin 6} {k : Fin 5} (hs : pentSgn f k = true) :
-    g (pentEdgeG f k) * vQ (eRep (pentEdge f k)).1 = vQ (pentV f k) ∧
-    g (pentEdgeG f k) * vQ (eRep (pentEdge f k)).2 = vQ (pentV f (k + 1)) := by
+    g (zd f k) * vQ (eRep (qF f k)).1 = vQ (pentV f k) ∧
+    g (zd        f k) * vQ (eRep (qF       f k)).2 = vQ (pentV f (k + 1)) := by
   have h := pentEdgeAlignOk_all f k
   simp only [pentEdgeAlignOk, hs, ↓reduceIte, Bool.and_eq_true, beq_iff_eq] at h
   exact ⟨g_mul_qRaw h.1, g_mul_qRaw h.2⟩
 
 theorem pentEdge_align_neg {f : Fin 6} {k : Fin 5} (hs : pentSgn f k = false) :
-    g (pentEdgeG f k) * vQ (eRep (pentEdge f k)).2 = vQ (pentV f k) ∧
-    g (pentEdgeG f k) * vQ (eRep (pentEdge f k)).1 = vQ (pentV f (k + 1)) := by
+    g (zd f k) * vQ (eRep (qF f k)).2 = vQ (pentV f k) ∧
+    g (zd        f k) * vQ (eRep (qF       f k)).1 = vQ (pentV f (k + 1)) := by
   have h := pentEdgeAlignOk_all f k
   simp only [pentEdgeAlignOk, hs, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, beq_iff_eq] at h
   exact ⟨g_mul_qRaw h.1, g_mul_qRaw h.2⟩
@@ -5611,18 +5611,18 @@ private def centerDotCheck (f : Fin 6) (a : Fin 120) : Bool :=
 private lemma centerDotCheck_all : ∀ f : Fin 6, ∀ a : Fin 120, centerDotCheck f a = true := by
   decide +kernel
 
-theorem centerQ_tight_mem {f : Fin 6} {a : Fin 120} (ha : a = 0 ∨ a = repF f) :
+theorem zU {f : Fin 6} {a : Fin 120} (ha : a = 0 ∨ a = repF f) :
     qInner (centerQ f) (g a) = phiVal ^ 2 := by
   have hc := centerDotCheck_all f a
   have ha' : (a == 0 || a == repF f) = true := by
     rcases ha with rfl | rfl <;> simp
   simp only [centerDotCheck, ha', ↓reduceIte, beq_iff_eq] at hc
   have h5 : (5 : ℝ) * qInner (centerQ f) (g a) = qInner (qRaw (center5Z f)) (g a) := by
-    rw [← centerQ_eq_qRaw, qInner_smul_left]
+    rw [← centerQ_eq_qRaw, qI]
   rw [qInner_qRaw_g, hc] at h5
   have hz10 : ztoReal (10, 10) = 5 * ztoReal (2, 2) := by simp [ztoReal]; ring
   rw [hz10] at h5
-  rw [phiVal_sq_eq_half_ztoReal]
+  rw [zV]
   linarith
 
 theorem centerQ_nontight_lt {f : Fin 6} {a : Fin 120} (ha : a ≠ 0 ∧ a ≠ repF f) :
@@ -5631,18 +5631,18 @@ theorem centerQ_nontight_lt {f : Fin 6} {a : Fin 120} (ha : a ≠ 0 ∧ a ≠ re
   have ha' : (a == 0 || a == repF f) = false := by
     simp [ha.1, ha.2]
   simp only [centerDotCheck, ha', Bool.false_eq_true, ↓reduceIte] at hc
-  have hp := ztoReal_pos_of_zpos _ hc
-  rw [ztoReal_sub] at hp
+  have hp := zi _ hc
+  rw [zv] at hp
   have h5 : (5 : ℝ) * qInner (centerQ f) (g a) = qInner (qRaw (center5Z f)) (g a) := by
-    rw [← centerQ_eq_qRaw, qInner_smul_left]
+    rw [← centerQ_eq_qRaw, qI]
   rw [qInner_qRaw_g] at h5
   have hz10 : ztoReal (10, 10) = 5 * ztoReal (2, 2) := by simp [ztoReal]; ring
-  rw [phiVal_sq_eq_half_ztoReal]
+  rw [zV]
   linarith
 
 theorem centerQ_le_phiSq (f : Fin 6) (a : Fin 120) : qInner (centerQ f) (g a) ≤ phiVal ^ 2 := by
   by_cases ha : a = 0 ∨ a = repF f
-  · exact (centerQ_tight_mem ha).le
+  · exact (zU ha).le
   · push Not at ha
     exact (centerQ_nontight_lt ha).le
 
@@ -5653,13 +5653,13 @@ theorem centerQ_tight_iff (f : Fin 6) (a : Fin 120) :
     by_contra ha
     push Not at ha
     exact (centerQ_nontight_lt ha).ne heq
-  · exact centerQ_tight_mem
+  · exact zU
 
 theorem centerQ_lt_adj (f : Fin 6) (k : Fin 5) :
     qInner (centerQ f) (g (pentAdj f k)) < phiVal ^ 2 :=
   centerQ_nontight_lt ⟨(pentAdj_props f k).1, (pentAdj_props f k).2.1⟩
 
-def dualVecZ (f : Fin 6) (k : Fin 5) : QZPhi :=
+def zj (f : Fin 6) (k : Fin 5) : QZPhi :=
   match f.1 with
   | 0 => match k.1 with
     | 0 => ((0, 0), (0, 0), (0, 10), (0, 0))
@@ -5698,7 +5698,7 @@ def dualVecZ (f : Fin 6) (k : Fin 5) : QZPhi :=
     | 3 => ((0, 0), (5, 0), (-5, -5), (0, 5))
     | _ => ((0, 0), (-5, -5), (0, -5), (5, 0))
 
-noncomputable def dualVec (f : Fin 6) (k : Fin 5) : Quat := qRaw (dualVecZ f k)
+noncomputable def dualVec (f : Fin 6) (k : Fin 5) : Quat := qRaw (zj f k)
 
 private def w0Z (f : Fin 6) : QZPhi :=
   qaddZ (qscaleZ (4, 2) (gZ 0)) (qscaleZ (-1, -3) (gZ (repF f)))
@@ -5713,7 +5713,7 @@ private def u3Z (f : Fin 6) (k : Fin 5) : QZPhi :=
   qsubZ (qsmulZ 5 (vZ (pentV f (k + 1)))) (center5Z f)
 
 private lemma dualVecZ_sum_zero (f : Fin 6) :
-    qaddZ (qaddZ (qaddZ (dualVecZ f 0) (dualVecZ f 1)) (qaddZ (dualVecZ f 2) (dualVecZ f 3))) (dualVecZ f 4) =
+    qaddZ (qaddZ (qaddZ (zj f 0) (zj f 1)) (qaddZ (zj f 2) (zj f 3))) (zj f 4) =
       ((0, 0), (0, 0), (0, 0), (0, 0)) := by decide +kernel +revert
 
 private lemma sum_dualVec (f : Fin 6) : ∑ k : Fin 5, dualVec f k = 0 := by
@@ -5724,7 +5724,7 @@ private lemma sum_dualVec (f : Fin 6) : ∑ k : Fin 5, dualVec f k = 0 := by
     · rw [Quaternion.imI_zero]; simp [qRaw, ztoReal]
     · rw [Quaternion.imJ_zero]; simp [qRaw, ztoReal]
     · rw [Quaternion.imK_zero]; simp [qRaw, ztoReal]
-  have hsum : qRaw (qaddZ (qaddZ (qaddZ (dualVecZ f 0) (dualVecZ f 1)) (qaddZ (dualVecZ f 2) (dualVecZ f 3))) (dualVecZ f 4)) =
+  have hsum : qRaw (qaddZ (qaddZ (qaddZ (zj f 0) (zj f 1)) (qaddZ (zj f 2) (zj f 3))) (zj f 4)) =
       ∑ k : Fin 5, dualVec f k := by
     simp only [qRaw_add, Fin.sum_univ_five, dualVec]; abel
   rw [← hsum, hz, hraw]
@@ -5733,8 +5733,8 @@ private def outerEntryOk (f : Fin 6) (k : Fin 5) (a b : Fin 4) : Bool :=
   let s01 := zadd (zmul (qComp (gZ 0) a) (qComp (w0Z f) b))
                   (zmul (qComp (gZ (repF f)) a) (qComp (w1Z f) b))
   let lhs := zadd (zadd (zsmul 5 s01)
-                        (zmul (qComp (u2Z f k) a) (zneg (qComp (dualVecZ f (k + 1)) b))))
-                  (zmul (qComp (u3Z f k) a) (qComp (dualVecZ f k) b))
+                        (zmul (qComp (u2Z f k) a) (zneg (qComp (zj f (k + 1)) b))))
+                  (zmul (qComp (u3Z f k) a) (qComp (zj f k) b))
   lhs == (if a == b then (50, 0) else (0, 0))
 
 private lemma outerEntryOk_all : ∀ f : Fin 6, ∀ k : Fin 5, ∀ a b : Fin 4, outerEntryOk f k a b = true := by
@@ -5759,9 +5759,9 @@ private lemma exists_nonneg_next_nonpos {r : Fin 5 → ℝ} (hsum : ∑ k : Fin 
       linarith [hneg 0, hneg 1, hneg 2, hneg 3, hneg 4]
     linarith
 
-private lemma inner_qRaw_quatComp_sum (v q : Quat) :
-    ∑ b : Fin 4, quatComp v b * quatComp q b = qInner v q := by
-  simp only [Fin.sum_univ_four, quatComp, qInner]
+private lemma ze (v q : Quat) :
+    ∑ b : Fin 4, qf       v b * qf       q b = qInner v q := by
+  simp only [Fin.sum_univ_four, qf, qInner]
 
 private lemma sector_span_W {f : Fin 6} {k : Fin 5} {v : Quat}
     (hv1 : qInner v 1 = 0) (hvF : qInner v (g (repF f)) = 0) :
@@ -5775,63 +5775,63 @@ private lemma sector_span_W {f : Fin 6} {k : Fin 5} {v : Quat}
     have hq : qRaw (w1Z f) = (ztoReal (-1, -3) * 2) • (1 : Quat) + (ztoReal (4, 2) * 2) • g (repF f) := by
       simp only [w1Z, qRaw_add, qRaw_scale, qRaw_gZ, g_one, smul_smul]
     rw [hq, qInner_add_right, qInner_smul_right, qInner_smul_right, hv1, hvF, mul_zero, mul_zero, add_zero]
-  have hcomp (a : Fin 4) : 50 * quatComp v a =
-      qInner v (dualVec f (k + 1)) * (-quatComp (qRaw (u2Z f k)) a) +
-      qInner v (dualVec f k) * quatComp (qRaw (u3Z f k)) a := by
+  have hcomp (a : Fin 4) : 50 * qf v a =
+      qInner v (dualVec f (k + 1)) * (-qf (qRaw (u2Z f k)) a) +
+      qInner v (dualVec f k) * qf       (qRaw (u3Z f k)) a := by
     have hrow (b : Fin 4) :
         5 * (ztoReal (qComp (gZ 0) a) * ztoReal (qComp (w0Z f) b) +
              ztoReal (qComp (gZ (repF f)) a) * ztoReal (qComp (w1Z f) b)) +
-        ztoReal (qComp (u2Z f k) a) * (-ztoReal (qComp (dualVecZ f (k + 1)) b)) +
-        ztoReal (qComp (u3Z f k) a) * ztoReal (qComp (dualVecZ f k) b) =
+        ztoReal (qComp (u2Z f k) a) * (-ztoReal (qComp (zj f (k + 1)) b)) +
+        ztoReal (qComp (u3Z f k) a) * ztoReal (qComp (zj f k) b) =
           if a = b then 50 else 0 := by
       have hc := outerEntryOk_all f k a b
       simp only [outerEntryOk, beq_iff_eq] at hc
       have hr := congrArg ztoReal hc
-      rw [ztoReal_add, ztoReal_add, ztoReal_smul, ztoReal_add, ztoReal_mul, ztoReal_mul,
-          ztoReal_mul, ztoReal_neg, ztoReal_mul] at hr
+      rw [zM, zM, ztoReal_smul, zM, zH, zH,
+          zH, zw, zH] at hr
       have h50 : ztoReal (50, 0) = 50 := by simp [ztoReal]
       have h0 : ztoReal (0, 0) = 0 := by simp [ztoReal]
       split_ifs with hab
       · rw [if_pos hab, h50] at hr; simpa using hr
       · rw [if_neg hab, h0] at hr; simpa using hr
-    have hsum : ∑ b : Fin 4, quatComp v b * (if a = b then (50 : ℝ) else 0) =
-        50 * quatComp v a := by
+    have hsum : ∑ b : Fin 4, qf v b * (if a = b then (50 : ℝ) else 0) =
+        50 * qf       v a := by
       fin_cases a <;> simp [mul_comm]
-    have hsum2 : ∑ b : Fin 4, quatComp v b * (
-        5 * (quatComp (qRaw (gZ 0)) a * quatComp (qRaw (w0Z f)) b +
-             quatComp (qRaw (gZ (repF f))) a * quatComp (qRaw (w1Z f)) b) +
-        quatComp (qRaw (u2Z f k)) a * (-quatComp (dualVec f (k + 1)) b) +
-        quatComp (qRaw (u3Z f k)) a * quatComp (dualVec f k) b) = 50 * quatComp v a := by
+    have hsum2 : ∑ b : Fin 4, qf v b * (
+        5 * (qf (qRaw (gZ 0)) a * qf (qRaw (w0Z f)) b +
+             qf (qRaw (gZ (repF f))) a * qf (qRaw (w1Z f)) b) +
+        qf (qRaw (u2Z f k)) a * (-qf (dualVec f (k + 1)) b) +
+        qf       (qRaw (u3Z f k)) a * qf       (dualVec f k) b) = 50 * qf       v a := by
       rw [← hsum]
       refine Finset.sum_congr rfl fun b _ => ?_
       have hrb := hrow b
-      have hqComp (p : QZPhi) (c : Fin 4) : ztoReal (qComp p c) = quatComp (qRaw p) c := by
+      have hqComp (p : QZPhi) (c : Fin 4) : ztoReal (qComp p c) = qf       (qRaw p) c := by
         fin_cases c <;> rfl
       simp only [dualVec, hqComp] at hrb ⊢
       rw [hrb]
-    have hsplit : (∑ b : Fin 4, quatComp v b * (
-        5 * (quatComp (qRaw (gZ 0)) a * quatComp (qRaw (w0Z f)) b +
-             quatComp (qRaw (gZ (repF f))) a * quatComp (qRaw (w1Z f)) b) +
-        quatComp (qRaw (u2Z f k)) a * (-quatComp (dualVec f (k + 1)) b) +
-        quatComp (qRaw (u3Z f k)) a * quatComp (dualVec f k) b)) =
-        5 * quatComp (qRaw (gZ 0)) a * (∑ b : Fin 4, quatComp v b * quatComp (qRaw (w0Z f)) b) +
-        5 * quatComp (qRaw (gZ (repF f))) a * (∑ b : Fin 4, quatComp v b * quatComp (qRaw (w1Z f)) b) -
-        quatComp (qRaw (u2Z f k)) a * (∑ b : Fin 4, quatComp v b * quatComp (dualVec f (k + 1)) b) +
-        quatComp (qRaw (u3Z f k)) a * (∑ b : Fin 4, quatComp v b * quatComp (dualVec f k) b) := by
+    have hsplit : (∑ b : Fin 4, qf v b * (
+        5 * (qf (qRaw (gZ 0)) a * qf (qRaw (w0Z f)) b +
+             qf (qRaw (gZ (repF f))) a * qf (qRaw (w1Z f)) b) +
+        qf (qRaw (u2Z f k)) a * (-qf (dualVec f (k + 1)) b) +
+        qf (qRaw (u3Z f k)) a * qf (dualVec f k) b)) =
+        5 * qf (qRaw (gZ 0)) a * (∑ b : Fin 4, qf v b * qf (qRaw (w0Z f)) b) +
+        5 * qf (qRaw (gZ (repF f))) a * (∑ b : Fin 4, qf v b * qf (qRaw (w1Z f)) b) -
+        qf (qRaw (u2Z f k)) a * (∑ b : Fin 4, qf v b * qf (dualVec f (k + 1)) b) +
+        qf       (qRaw (u3Z f k)) a * (∑ b : Fin 4, qf       v b * qf       (dualVec f k) b) := by
       simp only [Fin.sum_univ_four]
       ring
-    rw [hsplit, inner_qRaw_quatComp_sum, inner_qRaw_quatComp_sum, inner_qRaw_quatComp_sum,
-        inner_qRaw_quatComp_sum, hw0, hw1] at hsum2
+    rw [hsplit, ze, ze, ze,
+        ze, hw0, hw1] at hsum2
     linarith
   have hu2 : qRaw (u2Z f k) = (5 : ℝ) • (vQ (pentV f k) - centerQ f) := by
     simp only [u2Z, qRaw_sub, qRaw_smul, ← centerQ_eq_qRaw, vQ, Int.cast_ofNat, smul_sub]
   have hu3 : qRaw (u3Z f k) = (5 : ℝ) • (vQ (pentV f (k + 1)) - centerQ f) := by
     simp only [u3Z, qRaw_sub, qRaw_smul, ← centerQ_eq_qRaw, vQ, Int.cast_ofNat, smul_sub]
   apply Quaternion.ext
-  · have h0 := hcomp 0; rw [hu2, hu3] at h0; dsimp [quatComp] at h0 ⊢; linarith
-  · have h1 := hcomp 1; rw [hu2, hu3] at h1; dsimp [quatComp] at h1 ⊢; linarith
-  · have h2 := hcomp 2; rw [hu2, hu3] at h2; dsimp [quatComp] at h2 ⊢; linarith
-  · have h3 := hcomp 3; rw [hu2, hu3] at h3; dsimp [quatComp] at h3 ⊢; linarith
+  · have h0 := hcomp 0; rw [hu2, hu3] at h0; dsimp [qf] at h0 ⊢; linarith
+  · have h1 := hcomp 1; rw [hu2, hu3] at h1; dsimp [qf] at h1 ⊢; linarith
+  · have h2 := hcomp 2; rw [hu2, hu3] at h2; dsimp [qf] at h2 ⊢; linarith
+  · have h3 := hcomp 3; rw [hu2, hu3] at h3; dsimp [qf] at h3 ⊢; linarith
 
 theorem pentagon_sector_decomp (f : Fin 6) (x : Quat)
     (hx1 : qInner x 1 = phiVal ^ 2)
@@ -5841,12 +5841,12 @@ theorem pentagon_sector_decomp (f : Fin 6) (x : Quat)
       x = (1 - b1 - b2) • centerQ f + b1 • vQ (pentV f k) + b2 • vQ (pentV f (k + 1)) := by
   let v := x - centerQ f
   have hv1 : qInner v 1 = 0 := by
-    rw [qInner_sub_left, hx1, ← g_one, centerQ_tight_mem (Or.inl rfl), sub_self]
+    rw [qInner_sub_left, hx1, ← g_one, zU (Or.inl rfl), sub_self]
   have hvF : qInner v (g (repF f)) = 0 := by
-    rw [qInner_sub_left, hxF, centerQ_tight_mem (Or.inr rfl), sub_self]
+    rw [qInner_sub_left, hxF, zU (Or.inr rfl), sub_self]
   have hsum : ∑ k : Fin 5, qInner v (dualVec f k) = 0 := by
     have hs := congrArg (qInner v) (sum_dualVec f)
-    rw [qInner_comm v 0, qInner_zero_left] at hs
+    rw [zy v 0, qInner_zero_left] at hs
     simpa only [Fin.sum_univ_five, qInner_add_right] using hs
   obtain ⟨k, hk1, hk2⟩ := exists_nonneg_next_nonpos hsum
   refine ⟨k, -qInner v (dualVec f (k + 1)) / 10, qInner v (dualVec f k) / 10,
@@ -5856,12 +5856,12 @@ theorem pentagon_sector_decomp (f : Fin 6) (x : Quat)
     let b1 : ℝ := -qInner v (dualVec f (k + 1)) / 10
     let b2 : ℝ := qInner v (dualVec f k) / 10
     have hle : qInner x h ≤ phiVal ^ 2 := hxle (pentAdj f k)
-    have hp1 : qInner (vQ (pentV f k)) h = phiVal ^ 2 := vQ_tight_mem (pentAdj_props f k).2.2.1
-    have hp2 : qInner (vQ (pentV f (k + 1))) h = phiVal ^ 2 := vQ_tight_mem (pentAdj_props f k).2.2.2
+    have hp1 : qInner (vQ (pentV f k)) h = phiVal ^ 2 := qX (pentAdj_props f k).2.2.1
+    have hp2 : qInner (vQ (pentV f (k + 1))) h = phiVal ^ 2 := qX (pentAdj_props f k).2.2.2
     have hc : qInner (centerQ f) h < phiVal ^ 2 := centerQ_lt_adj f k
     have hv' : v = b1 • (vQ (pentV f k) - centerQ f) + b2 • (vQ (pentV f (k + 1)) - centerQ f) := hv
     have hdot := congrArg (fun u : Quat => qInner u h) hv'
-    rw [qInner_add_left, qInner_smul_left, qInner_smul_left,
+    rw [qb, qI, qI,
         qInner_sub_left (vQ (pentV f k)) (centerQ f) h,
         qInner_sub_left (vQ (pentV f (k + 1))) (centerQ f) h, hp1, hp2] at hdot
     have hlhs : qInner v h = qInner x h - qInner (centerQ f) h := qInner_sub_left x (centerQ f) h
@@ -6024,7 +6024,7 @@ def Cpos (e : Fin 10) (f : Fin 6) : ℤ :=
     | _ => -1
 
 theorem d2_eq_sum (e : Fin 10) (f : Fin 6) :
-    d2 e f = ∑ k : Fin 5, if pentEdge f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0 := by
+    d2 e f = ∑ k : Fin 5, if qF       f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0 := by
   decide +kernel +revert
 
 theorem d2_mul_Cpos (f1 f2 : Fin 6) :
@@ -6056,22 +6056,22 @@ abbrev E4 := EuclideanSpace ℝ (Fin 4)
 noncomputable def quatToE4 (q : Quat) : E4 :=
   (EuclideanSpace.equiv (Fin 4) ℝ).symm ![q.re, q.imI, q.imJ, q.imK]
 
-def e4ToQuat (x : E4) : Quat :=
+def qC (x : E4) : Quat :=
   ⟨x 0, x 1, x 2, x 3⟩
 
-@[simp] theorem e4ToQuat_quatToE4 (q : Quat) : e4ToQuat (quatToE4 q) = q := by
+@[simp] theorem e4ToQuat_quatToE4 (q : Quat) : qC       (quatToE4 q) = q := by
   apply Quaternion.ext <;> rfl
 
-@[simp] theorem quatToE4_e4ToQuat (x : E4) : quatToE4 (e4ToQuat x) = x := by
+@[simp] theorem quatToE4_e4ToQuat (x : E4) : quatToE4 (qC       x) = x := by
   apply (EuclideanSpace.equiv (Fin 4) ℝ).injective
   ext i
   fin_cases i <;> rfl
 
 theorem quatToE4_injective : Function.Injective quatToE4 := by
   intro x y h
-  simpa using congrArg e4ToQuat h
+  simpa using congrArg qC h
 
-theorem e4ToQuat_injective : Function.Injective e4ToQuat := by
+theorem e4ToQuat_injective : Function.Injective qC       := by
   intro x y h
   simpa using congrArg quatToE4 h
 
@@ -6085,18 +6085,18 @@ lemma continuous_quatToE4_mk {α : Type*} [TopologicalSpace α]
   · exact h2
   · exact h3
 
-lemma continuous_e4_coord (k : Fin 4) : Continuous (fun x : E4 => x k) :=
+lemma qO (k : Fin 4) : Continuous (fun x : E4 => x k) :=
   (continuous_apply k).comp (EuclideanSpace.equiv (Fin 4) ℝ).continuous
 
-lemma continuous_qInner_e4 (q : Quat) : Continuous (fun x : E4 => qInner (e4ToQuat x) q) := by
-  have hre : (fun x : E4 => qInner (e4ToQuat x) q) = fun x =>
+lemma continuous_qInner_e4 (q : Quat) : Continuous (fun x : E4 => qInner (qC       x) q) := by
+  have hre : (fun x : E4 => qInner (qC x) q) = fun x =>
       ((x 0 * q.re + x 1 * q.imI) + x 2 * q.imJ) + x 3 * q.imK := by
-    ext x; unfold qInner e4ToQuat; ring
+    ext x; unfold qInner qC; ring
   rw [hre]
-  exact (((((continuous_e4_coord 0).mul continuous_const).add
-    ((continuous_e4_coord 1).mul continuous_const)).add
-    ((continuous_e4_coord 2).mul continuous_const)).add
-    ((continuous_e4_coord 3).mul continuous_const))
+  exact (((((qO 0).mul continuous_const).add
+    ((qO 1).mul continuous_const)).add
+    ((qO 2).mul continuous_const)).add
+    ((qO 3).mul continuous_const))
 
 lemma normSq_sub_eq_dist_sq (p q : Quat) :
     Quaternion.normSq (p - q) = dist (quatToE4 p) (quatToE4 q) ^ 2 := by
@@ -6106,50 +6106,50 @@ lemma normSq_sub_eq_dist_sq (p q : Quat) :
   rfl
 
 lemma dist_quatToE4_mul_left {q : Quat} (hq : q ∈ G) (x y : E4) :
-    dist (quatToE4 (q * e4ToQuat x)) (quatToE4 (q * e4ToQuat y)) = dist x y := by
-  have hsq : dist (quatToE4 (q * e4ToQuat x)) (quatToE4 (q * e4ToQuat y)) ^ 2 = dist x y ^ 2 := by
-    rw [← normSq_sub_eq_dist_sq, ← mul_sub, map_mul, normSq_eq_one_of_mem_G hq, one_mul,
+    dist (quatToE4 (q * qC       x)) (quatToE4 (q * qC       y)) = dist x y := by
+  have hsq : dist (quatToE4 (q * qC       x)) (quatToE4 (q * qC       y)) ^ 2 = dist x y ^ 2 := by
+    rw [← normSq_sub_eq_dist_sq, ← mul_sub, map_mul, zR hq, one_mul,
         normSq_sub_eq_dist_sq, quatToE4_e4ToQuat, quatToE4_e4ToQuat]
-  nlinarith [dist_nonneg (x := quatToE4 (q * e4ToQuat x)) (y := quatToE4 (q * e4ToQuat y)),
+  nlinarith [dist_nonneg (x := quatToE4 (q * qC x)) (y := quatToE4 (q * qC y)),
              dist_nonneg (x := x) (y := y)]
 
-lemma continuous_qMul_e4 (q : Quat) : Continuous (fun x : E4 => quatToE4 (q * e4ToQuat x)) := by
-  have h0 : Continuous (fun x : E4 => (q * e4ToQuat x).re) := by
-    have heq : (fun x : E4 => (q * e4ToQuat x).re) = fun x =>
+lemma continuous_qMul_e4 (q : Quat) : Continuous (fun x : E4 => quatToE4 (q * qC       x)) := by
+  have h0 : Continuous (fun x : E4 => (q * qC       x).re) := by
+    have heq : (fun x : E4 => (q * qC x).re) = fun x =>
         q.re * x 0 - q.imI * x 1 - q.imJ * x 2 - q.imK * x 3 := by
       ext x; rw [Quaternion.re_mul]; rfl
     rw [heq]
-    exact ((((continuous_const.mul (continuous_e4_coord 0)).sub
-      (continuous_const.mul (continuous_e4_coord 1))).sub
-      (continuous_const.mul (continuous_e4_coord 2))).sub
-      (continuous_const.mul (continuous_e4_coord 3)))
-  have h1 : Continuous (fun x : E4 => (q * e4ToQuat x).imI) := by
-    have heq : (fun x : E4 => (q * e4ToQuat x).imI) = fun x =>
+    exact ((((continuous_const.mul (qO 0)).sub
+      (continuous_const.mul (qO 1))).sub
+      (continuous_const.mul (qO 2))).sub
+      (continuous_const.mul (qO 3)))
+  have h1 : Continuous (fun x : E4 => (q * qC       x).imI) := by
+    have heq : (fun x : E4 => (q * qC x).imI) = fun x =>
         q.re * x 1 + q.imI * x 0 + q.imJ * x 3 - q.imK * x 2 := by
       ext x; rw [Quaternion.imI_mul]; rfl
     rw [heq]
-    exact ((((continuous_const.mul (continuous_e4_coord 1)).add
-      (continuous_const.mul (continuous_e4_coord 0))).add
-      (continuous_const.mul (continuous_e4_coord 3))).sub
-      (continuous_const.mul (continuous_e4_coord 2)))
-  have h2 : Continuous (fun x : E4 => (q * e4ToQuat x).imJ) := by
-    have heq : (fun x : E4 => (q * e4ToQuat x).imJ) = fun x =>
+    exact ((((continuous_const.mul (qO 1)).add
+      (continuous_const.mul (qO 0))).add
+      (continuous_const.mul (qO 3))).sub
+      (continuous_const.mul (qO 2)))
+  have h2 : Continuous (fun x : E4 => (q * qC       x).imJ) := by
+    have heq : (fun x : E4 => (q * qC x).imJ) = fun x =>
         q.re * x 2 - q.imI * x 3 + q.imJ * x 0 + q.imK * x 1 := by
       ext x; rw [Quaternion.imJ_mul]; rfl
     rw [heq]
-    exact ((((continuous_const.mul (continuous_e4_coord 2)).sub
-      (continuous_const.mul (continuous_e4_coord 3))).add
-      (continuous_const.mul (continuous_e4_coord 0))).add
-      (continuous_const.mul (continuous_e4_coord 1)))
-  have h3 : Continuous (fun x : E4 => (q * e4ToQuat x).imK) := by
-    have heq : (fun x : E4 => (q * e4ToQuat x).imK) = fun x =>
+    exact ((((continuous_const.mul (qO 2)).sub
+      (continuous_const.mul (qO 3))).add
+      (continuous_const.mul (qO 0))).add
+      (continuous_const.mul (qO 1)))
+  have h3 : Continuous (fun x : E4 => (q * qC       x).imK) := by
+    have heq : (fun x : E4 => (q * qC x).imK) = fun x =>
         q.re * x 3 + q.imI * x 2 - q.imJ * x 1 + q.imK * x 0 := by
       ext x; rw [Quaternion.imK_mul]; rfl
     rw [heq]
-    exact ((((continuous_const.mul (continuous_e4_coord 3)).add
-      (continuous_const.mul (continuous_e4_coord 2))).sub
-      (continuous_const.mul (continuous_e4_coord 1))).add
-      (continuous_const.mul (continuous_e4_coord 0)))
+    exact ((((continuous_const.mul (qO 3)).add
+      (continuous_const.mul (qO 2))).sub
+      (continuous_const.mul (qO 1))).add
+      (continuous_const.mul (qO 0)))
   exact continuous_quatToE4_mk _ _ _ _ h0 h1 h2 h3
 
 lemma g_neg_one : g 119 = (-1 : Quat) := by
@@ -6197,44 +6197,44 @@ lemma g_axis_mem :
          h58 ▸ g_mem_G 58, h60 ▸ g_mem_G 60, h59 ▸ g_mem_G 59⟩
 
 def ATilde : Set E4 :=
-  {x | (∀ a : Fin 120, qInner (e4ToQuat x) (g a) ≤ phiVal ^ 2) ∧
-       ∃ a b : Fin 120, a ≠ b ∧ qInner (e4ToQuat x) (g a) = phiVal ^ 2 ∧ qInner (e4ToQuat x) (g b) = phiVal ^ 2}
+  {x | (∀ a : Fin 120, qInner (qC x) (g a) ≤ phiVal ^ 2) ∧
+       ∃ a b : Fin 120, a ≠ b ∧ qInner (qC x) (g a) = phiVal ^ 2 ∧ qInner (qC x) (g b) = phiVal ^ 2}
 
 theorem ATilde_ne_zero (x : ATilde) : x.1 ≠ 0 := by
   intro hx
   obtain ⟨_, a, _, _, ha, _⟩ := x.2
-  have hz : e4ToQuat x.1 = 0 := by
+  have hz : qC       x.1 = 0 := by
     rw [hx]; apply Quaternion.ext <;> rfl
   rw [hz, qInner_zero_left] at ha
   nlinarith [phiVal_pos]
 
 lemma smul_ATilde_mem {q : Quat} (hq : q ∈ G) {x : E4} (hx : x ∈ ATilde) :
-    quatToE4 (q * e4ToQuat x) ∈ ATilde := by
-  obtain ⟨c, rfl⟩ := mem_G_iff.mp hq
+    quatToE4 (q * qC       x) ∈ ATilde := by
+  obtain ⟨c, rfl⟩ := qj.mp hq
   obtain ⟨hle, a, b, hab, ha, hb⟩ := hx
   refine ⟨fun d => ?_, mulFin c a, mulFin c b, ?_, ?_, ?_⟩
-  · have hq1 : qInner (g c * e4ToQuat x) (g d) = qInner (e4ToQuat x) (g (mulFin (invFin c) d)) := by
-      rw [← g_mul, ← g_star, qInner_comm (g c * e4ToQuat x), ← qInner_conj_left (g_mem_G c), qInner_comm]
+  · have hq1 : qInner (g c * qC       x) (g d) = qInner (qC       x) (g (mulFin (invFin c) d)) := by
+      rw [← g_mul, ← g_star, zy (g c * qC x), ← qInner_conj_left (g_mem_G c), zy]
     simpa [hq1] using hle (mulFin (invFin c) d)
   · intro heq
     have hg := congrArg g heq
     rw [← g_mul, ← g_mul] at hg
     have h0 : g c ≠ 0 := fun h => by
       have hn := g_normSq c; rw [h, map_zero] at hn; norm_num at hn
-    exact hab (g_injective (mul_left_cancel₀ h0 hg))
-  · rw [e4ToQuat_quatToE4, ← g_mul, qInner_mul_left (g_mem_G c), ha]
-  · rw [e4ToQuat_quatToE4, ← g_mul, qInner_mul_left (g_mem_G c), hb]
+    exact hab (qz (mul_left_cancel₀ h0 hg))
+  · rw [e4ToQuat_quatToE4, ← g_mul, qg (g_mem_G c), ha]
+  · rw [e4ToQuat_quatToE4, ← g_mul, qg (g_mem_G c), hb]
 
 noncomputable instance : SMul binaryIcosahedral ATilde where
-  smul q x := ⟨quatToE4 ((q.1 : Quat) * e4ToQuat x.1), smul_ATilde_mem q.2 x.2⟩
+  smul q x := ⟨quatToE4 ((q.1 : Quat) * qC x.1), smul_ATilde_mem q.2 x.2⟩
 
 noncomputable instance : MulAction binaryIcosahedral ATilde where
   one_smul x := Subtype.ext (by
-    change quatToE4 ((1 : Quat) * e4ToQuat x.1) = x.1
+    change quatToE4 ((1 : Quat) * qC x.1) = x.1
     rw [one_mul, quatToE4_e4ToQuat])
   mul_smul p q x := Subtype.ext (by
-    change quatToE4 (((p.1 : Quat) * (q.1 : Quat)) * e4ToQuat x.1) =
-      quatToE4 ((p.1 : Quat) * e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat x.1)))
+    change quatToE4 (((p.1 : Quat) * (q.1 : Quat)) * qC x.1) =
+      quatToE4 ((p.1 : Quat) * qC (quatToE4 ((q.1 : Quat) * qC x.1)))
     rw [e4ToQuat_quatToE4, mul_assoc])
 
 instance : ContinuousConstSMul binaryIcosahedral ATilde where
@@ -6242,17 +6242,17 @@ instance : ContinuousConstSMul binaryIcosahedral ATilde where
     ((continuous_qMul_e4 (q.1 : Quat)).comp continuous_subtype_val).subtype_mk _
 
 theorem isClosed_ATilde : IsClosed ATilde := by
-  have hc1 : IsClosed {x : E4 | ∀ a : Fin 120, qInner (e4ToQuat x) (g a) ≤ phiVal ^ 2} := by
-    rw [show {x : E4 | ∀ a : Fin 120, qInner (e4ToQuat x) (g a) ≤ phiVal ^ 2} =
-        ⋂ a : Fin 120, {x : E4 | qInner (e4ToQuat x) (g a) ≤ phiVal ^ 2} by ext; simp]
+  have hc1 : IsClosed {x : E4 | ∀ a : Fin 120, qInner (qC       x) (g a) ≤ phiVal ^ 2} := by
+    rw [show {x : E4 | ∀ a : Fin 120, qInner (qC x) (g a) ≤ phiVal ^ 2} =
+        ⋂ a : Fin 120, {x : E4 | qInner (qC       x) (g a) ≤ phiVal ^ 2} by ext; simp]
     exact isClosed_iInter fun a => isClosed_le (continuous_qInner_e4 (g a)) continuous_const
-  have hc2 : IsClosed {x : E4 | ∃ a b : Fin 120, a ≠ b ∧ qInner (e4ToQuat x) (g a) = phiVal ^ 2 ∧
-      qInner (e4ToQuat x) (g b) = phiVal ^ 2} := by
-    rw [show {x : E4 | ∃ a b : Fin 120, a ≠ b ∧ qInner (e4ToQuat x) (g a) = phiVal ^ 2 ∧
-          qInner (e4ToQuat x) (g b) = phiVal ^ 2} =
+  have hc2 : IsClosed {x : E4 | ∃ a b : Fin 120, a ≠ b ∧ qInner (qC x) (g a) = phiVal ^ 2 ∧
+      qInner (qC       x) (g b) = phiVal ^ 2} := by
+    rw [show {x : E4 | ∃ a b : Fin 120, a ≠ b ∧ qInner (qC x) (g a) = phiVal ^ 2 ∧
+          qInner (qC x) (g b) = phiVal ^ 2} =
         ⋃ p : {p : Fin 120 × Fin 120 // p.1 ≠ p.2},
-          ({x : E4 | qInner (e4ToQuat x) (g p.1.1) = phiVal ^ 2} ∩
-           {x : E4 | qInner (e4ToQuat x) (g p.1.2) = phiVal ^ 2}) by
+          ({x : E4 | qInner (qC x) (g p.1.1) = phiVal ^ 2} ∩
+           {x : E4 | qInner (qC       x) (g p.1.2) = phiVal ^ 2}) by
       ext x
       simp only [Set.mem_iUnion, Set.mem_inter_iff, Subtype.exists]
       constructor
@@ -6263,46 +6263,46 @@ theorem isClosed_ATilde : IsClosed ATilde := by
     · exact isClosed_eq (continuous_qInner_e4 (g p.1.2)) continuous_const
   exact hc1.inter hc2
 
-lemma ATilde_coord_bound {x : E4} (hx : ∀ a : Fin 120, qInner (e4ToQuat x) (g a) ≤ phiVal ^ 2)
+lemma ATilde_coord_bound {x : E4} (hx : ∀ a : Fin 120, qInner (qC x) (g a) ≤ phiVal ^ 2)
     (k : Fin 4) : |x k| ≤ phiVal ^ 2 := by
   have h0 := hx 0
   have h119 := hx 119
   rw [g_one, qInner_one] at h0
   rw [g_neg_one] at h119
-  have hn1 : qInner (e4ToQuat x) (-1) = - (x 0) := by
-    simp only [qInner, e4ToQuat, Quaternion.re_neg, Quaternion.re_one,
+  have hn1 : qInner (qC       x) (-1) = - (x 0) := by
+    simp only [qInner, qC, Quaternion.re_neg, Quaternion.re_one,
       Quaternion.imI_neg, Quaternion.imI_one, Quaternion.imJ_neg, Quaternion.imJ_one,
       Quaternion.imK_neg, Quaternion.imK_one, neg_zero, mul_zero, add_zero]
     ring
   rw [hn1] at h119
   obtain ⟨hi, hni, hj, hnj, hk, hnk⟩ := g_axis_mem
-  obtain ⟨ai, hai⟩ := mem_G_iff.mp hi
-  obtain ⟨ani, hani⟩ := mem_G_iff.mp hni
-  obtain ⟨aj, haj⟩ := mem_G_iff.mp hj
-  obtain ⟨anj, hanj⟩ := mem_G_iff.mp hnj
-  obtain ⟨ak, hak⟩ := mem_G_iff.mp hk
-  obtain ⟨ank, hank⟩ := mem_G_iff.mp hnk
+  obtain ⟨ai, hai⟩ := qj.mp hi
+  obtain ⟨ani, hani⟩ := qj.mp hni
+  obtain ⟨aj, haj⟩ := qj.mp hj
+  obtain ⟨anj, hanj⟩ := qj.mp hnj
+  obtain ⟨ak, hak⟩ := qj.mp hk
+  obtain ⟨ank, hank⟩ := qj.mp hnk
   fin_cases k
   · change |x 0| ≤ phiVal ^ 2; exact abs_le.mpr ⟨by linarith, h0⟩
   · change |x 1| ≤ phiVal ^ 2
     have h1 := hx ai; have h2 := hx ani
     rw [hai] at h1; rw [hani] at h2
-    have hm1 : qInner (e4ToQuat x) ⟨0, 1, 0, 0⟩ = x 1 := by simp [qInner, e4ToQuat]
-    have hm2 : qInner (e4ToQuat x) ⟨0, -1, 0, 0⟩ = -(x 1) := by simp [qInner, e4ToQuat]
+    have hm1 : qInner (qC       x) ⟨0, 1, 0, 0⟩ = x 1 := by simp [qInner, qC]
+    have hm2 : qInner (qC       x) ⟨0, -1, 0, 0⟩ = -(x 1) := by simp [qInner, qC]
     rw [hm1] at h1; rw [hm2] at h2
     exact abs_le.mpr ⟨by linarith, h1⟩
   · change |x 2| ≤ phiVal ^ 2
     have h1 := hx aj; have h2 := hx anj
     rw [haj] at h1; rw [hanj] at h2
-    have hm1 : qInner (e4ToQuat x) ⟨0, 0, 1, 0⟩ = x 2 := by simp [qInner, e4ToQuat]
-    have hm2 : qInner (e4ToQuat x) ⟨0, 0, -1, 0⟩ = -(x 2) := by simp [qInner, e4ToQuat]
+    have hm1 : qInner (qC       x) ⟨0, 0, 1, 0⟩ = x 2 := by simp [qInner, qC]
+    have hm2 : qInner (qC       x) ⟨0, 0, -1, 0⟩ = -(x 2) := by simp [qInner, qC]
     rw [hm1] at h1; rw [hm2] at h2
     exact abs_le.mpr ⟨by linarith, h1⟩
   · change |x 3| ≤ phiVal ^ 2
     have h1 := hx ak; have h2 := hx ank
     rw [hak] at h1; rw [hank] at h2
-    have hm1 : qInner (e4ToQuat x) ⟨0, 0, 0, 1⟩ = x 3 := by simp [qInner, e4ToQuat]
-    have hm2 : qInner (e4ToQuat x) ⟨0, 0, 0, -1⟩ = -(x 3) := by simp [qInner, e4ToQuat]
+    have hm1 : qInner (qC       x) ⟨0, 0, 0, 1⟩ = x 3 := by simp [qInner, qC]
+    have hm2 : qInner (qC       x) ⟨0, 0, 0, -1⟩ = -(x 3) := by simp [qInner, qC]
     rw [hm1] at h1; rw [hm2] at h2
     exact abs_le.mpr ⟨by linarith, h1⟩
 
@@ -6332,7 +6332,7 @@ noncomputable def pA : ATilde → A :=
 instance : CompactSpace A := Quotient.compactSpace
 
 noncomputable def D_A_tilde (x y : E4) : ℝ :=
-  ∏ a : Fin 120, dist x (quatToE4 (g a * e4ToQuat y))
+  ∏ a : Fin 120, dist x (quatToE4 (g a * qC y))
 
 lemma D_A_tilde_nonneg (x y : E4) : 0 ≤ D_A_tilde x y :=
   Finset.prod_nonneg fun _ _ => dist_nonneg
@@ -6343,8 +6343,8 @@ lemma continuous_D_A_tilde_left (y : E4) : Continuous (fun x : E4 => D_A_tilde x
   exact continuous_id.dist continuous_const
 
 lemma D_A_tilde_mul_left {q : Quat} (hq : q ∈ G) (x y : E4) :
-    D_A_tilde (quatToE4 (q * e4ToQuat x)) y = D_A_tilde x y := by
-  obtain ⟨c, rfl⟩ := mem_G_iff.mp hq
+    D_A_tilde (quatToE4 (q * qC       x)) y = D_A_tilde x y := by
+  obtain ⟨c, rfl⟩ := qj.mp hq
   unfold D_A_tilde
   refine Finset.prod_bij (fun a _ => mulFin (invFin c) a) (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_
   · intro a₁ _ a₂ _ ha
@@ -6352,16 +6352,16 @@ lemma D_A_tilde_mul_left {q : Quat} (hq : q ∈ G) (x y : E4) :
     rw [← g_mul, ← g_mul] at hg
     have hnz : g (invFin c) ≠ 0 := fun h => by
       have hn := g_normSq (invFin c); rw [h, map_zero] at hn; norm_num at hn
-    exact g_injective (mul_left_cancel₀ hnz hg)
+    exact qz (mul_left_cancel₀ hnz hg)
   · intro b _
     refine ⟨mulFin c b, Finset.mem_univ _, ?_⟩
-    apply g_injective
+    apply qz
     have hsq : star (g c) * g c = 1 := by
       simpa [g_normSq c] using Quaternion.star_mul_self (g c)
     rw [← g_mul, ← g_mul, ← mul_assoc, ← g_star, hsq, one_mul]
   · intro a _
-    have hs := dist_quatToE4_mul_left (g_mem_G c) x (quatToE4 (g (mulFin (invFin c) a) * e4ToQuat y))
-    have hgc : g c * (g (mulFin (invFin c) a) * e4ToQuat y) = g a * e4ToQuat y := by
+    have hs := dist_quatToE4_mul_left (g_mem_G c) x (quatToE4 (g (mulFin (invFin c) a) * qC y))
+    have hgc : g c * (g (mulFin (invFin c) a) * qC       y) = g a * qC       y := by
       have hqs : g c * star (g c) = 1 := by
         simpa [g_normSq c] using Quaternion.self_mul_star (g c)
       rw [← mul_assoc, ← g_mul, ← g_star, ← mul_assoc, hqs, one_mul]
@@ -6369,8 +6369,8 @@ lemma D_A_tilde_mul_left {q : Quat} (hq : q ∈ G) (x y : E4) :
     exact hs
 
 lemma D_A_tilde_mul_right {q : Quat} (hq : q ∈ G) (x y : E4) :
-    D_A_tilde x (quatToE4 (q * e4ToQuat y)) = D_A_tilde x y := by
-  obtain ⟨c, rfl⟩ := mem_G_iff.mp hq
+    D_A_tilde x (quatToE4 (q * qC       y)) = D_A_tilde x y := by
+  obtain ⟨c, rfl⟩ := qj.mp hq
   unfold D_A_tilde
   refine Finset.prod_bij (fun a _ => mulFin a c) (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_
   · intro a₁ _ a₂ _ ha
@@ -6378,10 +6378,10 @@ lemma D_A_tilde_mul_right {q : Quat} (hq : q ∈ G) (x y : E4) :
     rw [← g_mul, ← g_mul] at hg
     have hnz : g c ≠ 0 := fun h => by
       have hn := g_normSq c; rw [h, map_zero] at hn; norm_num at hn
-    exact g_injective (mul_right_cancel₀ hnz hg)
+    exact qz (mul_right_cancel₀ hnz hg)
   · intro b _
     refine ⟨mulFin b (invFin c), Finset.mem_univ _, ?_⟩
-    apply g_injective
+    apply qz
     have hqs : g (invFin c) * g c = 1 := by
       rw [← g_star]
       simpa [g_normSq c] using Quaternion.star_mul_self (g c)
@@ -6396,8 +6396,8 @@ noncomputable def D_A : A → A → ℝ :=
     change y₁ ∈ MulAction.orbit binaryIcosahedral y₂ at hy
     obtain ⟨qx, rfl⟩ := hx
     obtain ⟨qy, rfl⟩ := hy
-    change D_A_tilde (quatToE4 ((qx.1 : Quat) * e4ToQuat x₂.1))
-        (quatToE4 ((qy.1 : Quat) * e4ToQuat y₂.1)) = D_A_tilde x₂.1 y₂.1
+    change D_A_tilde (quatToE4 ((qx.1 : Quat) * qC x₂.1))
+        (quatToE4 ((qy.1 : Quat) * qC y₂.1)) = D_A_tilde x₂.1 y₂.1
     rw [D_A_tilde_mul_left qx.2, D_A_tilde_mul_right qy.2])
 
 lemma D_A_nonneg (x y : A) : 0 ≤ D_A x y := by
@@ -6432,7 +6432,7 @@ lemma D_A_eq_zero_iff {x y : A} : D_A x y = 0 ↔ x = y := by
         obtain ⟨a, _, ha⟩ := h0
         rw [dist_eq_zero] at ha
         exact Quotient.sound ⟨indexEquiv a, Subtype.ext (by
-          change quatToE4 ((indexEquiv a).1 * e4ToQuat y0.1) = x0.1
+          change quatToE4 ((indexEquiv a).1 * qC y0.1) = x0.1
           exact ha.symm)⟩
   · rintro rfl; exact D_A_self x
 
@@ -6456,43 +6456,43 @@ theorem isQuotientCoveringMap_pA : IsQuotientCoveringMap pA binaryIcosahedral wh
   apply_eq_iff_mem_orbit := Quotient.eq''
   disjoint e := by
     let r : Fin 120 → ℝ := fun a =>
-      if a = 0 then 1 else dist (quatToE4 (g a * e4ToQuat e.1)) e.1 / 3
+      if a = 0 then 1 else dist (quatToE4 (g a * qC e.1)) e.1 / 3
     have hr_pos (a : Fin 120) : 0 < r a := by
       by_cases ha : a = 0
       · simp [r, ha]
       · simp only [r, ha, ↓reduceIte]
         refine div_pos (dist_pos.mpr fun h => ha ?_) (by norm_num)
-        have hq : g a * e4ToQuat e.1 = e4ToQuat e.1 := by
-          simpa only [e4ToQuat_quatToE4] using congrArg e4ToQuat h
-        have hne : e4ToQuat e.1 ≠ 0 := fun hz =>
+        have hq : g a * qC       e.1 = qC       e.1 := by
+          simpa only [e4ToQuat_quatToE4] using congrArg qC h
+        have hne : qC e.1 ≠ 0 := fun hz =>
           ATilde_ne_zero e (e4ToQuat_injective (hz.trans (by apply Quaternion.ext <;> rfl)))
-        exact g_injective (eq_one_of_left_mul_eq hne hq |>.trans g_one.symm)
+        exact qz (eq_one_of_left_mul_eq hne hq |>.trans g_one.symm)
     let U : Set ATilde := ⋂ a : Fin 120, {y : ATilde | dist y.1 e.1 < r a}
     refine ⟨U, ?_, fun q hq => ?_⟩
     · refine IsOpen.mem_nhds (isOpen_iInter_of_finite fun a => ?_) ?_
       · exact (isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const)
       · exact Set.mem_iInter.mpr fun a => by simpa [dist_self] using hr_pos a
     · obtain ⟨_, ⟨y, hyU, rfl⟩, hqyU⟩ := hq
-      obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+      obtain ⟨a, ha⟩ := qj.mp q.2
       by_cases ha0 : a = 0
       · apply Subtype.ext; apply Subtype.ext
         change (q.1 : Quat) = 1
         rw [← ha, ha0, g_one]
       · exfalso
-        have hya : dist y.1 e.1 < dist (quatToE4 (g a * e4ToQuat e.1)) e.1 / 3 := by
+        have hya : dist y.1 e.1 < dist (quatToE4 (g a * qC       e.1)) e.1 / 3 := by
           have hmem : dist y.1 e.1 < r a := Set.mem_iInter.mp hyU a
           simpa only [r, ha0, ↓reduceIte] using hmem
-        have hqya : dist (q • y).1 e.1 < dist (quatToE4 (g a * e4ToQuat e.1)) e.1 / 3 := by
+        have hqya : dist (q • y).1 e.1 < dist (quatToE4 (g a * qC       e.1)) e.1 / 3 := by
           have hmem : dist (q • y).1 e.1 < r a := Set.mem_iInter.mp hqyU a
           simpa only [r, ha0, ↓reduceIte] using hmem
-        have htri : dist (quatToE4 (g a * e4ToQuat e.1)) e.1 ≤
-            dist (quatToE4 (g a * e4ToQuat e.1)) (q • y).1 + dist (q • y).1 e.1 := dist_triangle _ _ _
-        have hqeq : (q • y).1 = quatToE4 (g a * e4ToQuat y.1) := by
-          change quatToE4 ((q.1 : Quat) * e4ToQuat y.1) = _
+        have htri : dist (quatToE4 (g a * qC e.1)) e.1 ≤
+            dist (quatToE4 (g a * qC e.1)) (q • y).1 + dist (q • y).1 e.1 := dist_triangle _ _ _
+        have hqeq : (q • y).1 = quatToE4 (g a * qC       y.1) := by
+          change quatToE4 ((q.1 : Quat) * qC y.1) = _
           rw [ha]
-        have hisom : dist (quatToE4 (g a * e4ToQuat e.1)) (q • y).1 = dist y.1 e.1 := by
+        have hisom : dist (quatToE4 (g a * qC       e.1)) (q • y).1 = dist y.1 e.1 := by
           rw [hqeq, dist_comm, dist_quatToE4_mul_left (g_mem_G a)]
-        have hpos : 0 < dist (quatToE4 (g a * e4ToQuat e.1)) e.1 := by
+        have hpos : 0 < dist (quatToE4 (g a * qC       e.1)) e.1 := by
           have := hr_pos a; simp only [r, ha0, ↓reduceIte] at this; linarith
         linarith
 
@@ -6508,8 +6508,8 @@ private lemma ATilde_im_pos (x : ATilde) :
   have hx2 : x.1 2 = 0 := by nlinarith
   have hx3 : x.1 3 = 0 := by nlinarith
   obtain ⟨hle120, a, b, hab, ha, hb⟩ := x.2
-  have hre (c : Fin 120) : qInner (e4ToQuat x.1) (g c) = x.1 0 * (g c).re := by
-    simp [qInner, e4ToQuat, hx1, hx2, hx3]
+  have hre (c : Fin 120) : qInner (qC       x.1) (g c) = x.1 0 * (g c).re := by
+    simp [qInner, qC, hx1, hx2, hx3]
   rw [hre] at ha hb
   have hbd : |x.1 0| ≤ phiVal ^ 2 := ATilde_coord_bound hle120 0
   have hgc_bd (c : Fin 120) : |(g c).re| ≤ 1 := by
@@ -6547,7 +6547,7 @@ private lemma ATilde_im_pos (x : ATilde) :
   obtain ⟨ha1, ha2, ha3⟩ := him_zero a hga_abs
   obtain ⟨hb1, hb2, hb3⟩ := him_zero b hgb_abs
   apply hab
-  apply g_injective
+  apply qz
   apply Quaternion.ext
   · exact hre_eq
   · exact ha1.trans hb1.symm
@@ -6569,9 +6569,9 @@ noncomputable def psiATilde : C(ATilde, S2) :=
       simpa using congrArg Real.sqrt hid⟩, by
     refine Continuous.subtype_mk ?_ _
     refine (EuclideanSpace.equiv (Fin 3) ℝ).symm.continuous.comp (continuous_pi fun i => ?_)
-    have hc1 : Continuous (fun x : ATilde => x.1 1) := (continuous_e4_coord 1).comp continuous_subtype_val
-    have hc2 : Continuous (fun x : ATilde => x.1 2) := (continuous_e4_coord 2).comp continuous_subtype_val
-    have hc3 : Continuous (fun x : ATilde => x.1 3) := (continuous_e4_coord 3).comp continuous_subtype_val
+    have hc1 : Continuous (fun x : ATilde => x.1 1) := (qO 1).comp continuous_subtype_val
+    have hc2 : Continuous (fun x : ATilde => x.1 2) := (qO 2).comp continuous_subtype_val
+    have hc3 : Continuous (fun x : ATilde => x.1 3) := (qO 3).comp continuous_subtype_val
     have hr : Continuous (fun x : ATilde => Real.sqrt ((x.1 1) ^ 2 + (x.1 2) ^ 2 + (x.1 3) ^ 2)) :=
       ((hc1.pow 2).add (hc2.pow 2) |>.add (hc3.pow 2)).sqrt
     have hnz (x : ATilde) : Real.sqrt ((x.1 1) ^ 2 + (x.1 2) ^ 2 + (x.1 3) ^ 2) ≠ 0 :=
@@ -6675,7 +6675,7 @@ private lemma phiTilde_vec_mem (u : S2) :
     have hs_pos : 0 ≤ s := by positivity
     calc s * imDot (fun i => u.1 i) q ≤ s * maxImDot u := mul_le_mul_of_nonneg_left hle hs_pos
       _ = 1 / 2 := by dsimp [s]; field_simp [hm.ne']
-  have hle_all : ∀ a : Fin 120, qInner (e4ToQuat (quatToE4 x)) (g a) ≤ phiVal ^ 2 := by
+  have hle_all : ∀ a : Fin 120, qInner (qC       (quatToE4 x)) (g a) ≤ phiVal ^ 2 := by
     intro a
     rw [e4ToQuat_quatToE4, hx_eq]
     by_cases ha0 : g a = 1
@@ -6691,15 +6691,15 @@ private lemma phiTilde_vec_mem (u : S2) :
         linarith [hv_le (g a) haN, phiSq_half_eq]
       · exact (nonneighbor_strict v hv_le (g_mem_G a) ha0 haN).le
   obtain ⟨qmax, hqmax, hqmax_eq⟩ := Finset.exists_mem_eq_sup' N12_nonempty (fun q => imDot (fun i => u.1 i) q)
-  obtain ⟨amax, hamax⟩ := mem_G_iff.mp (mem_N12_iff.mp hqmax).1
+  obtain ⟨amax, hamax⟩ := qj.mp (mem_N12_iff.mp hqmax).1
   refine ⟨hle_all, 0, amax, ?_, ?_, ?_⟩
   · intro h0
     have hre1 : (g amax).re = phiVal / 2 := by rw [hamax]; exact (mem_N12_iff.mp hqmax).2
     rw [← h0, g_one, Quaternion.re_one] at hre1
     linarith [phiVal_lt_two]
-  · change qInner (e4ToQuat (quatToE4 x)) (g 0) = phiVal ^ 2
+  · change qInner (qC (quatToE4 x)) (g 0) = phiVal ^ 2
     rw [e4ToQuat_quatToE4, g_one, qInner_one]
-  · change qInner (e4ToQuat (quatToE4 x)) (g amax) = phiVal ^ 2
+  · change qInner (qC (quatToE4 x)) (g amax) = phiVal ^ 2
     rw [e4ToQuat_quatToE4, hx_eq, hamax, (mem_N12_iff.mp hqmax).2]
     have hlin : imDot v qmax = s * imDot (fun i => u.1 i) qmax := by
       simp only [imDot, v, mul_assoc, ← Finset.mul_sum]
@@ -6916,7 +6916,7 @@ open MO355828Proof.DD
 open MO355828Proof.PC
 
 /-- Continuity from a finite closed cover on which `f` agrees with continuous maps `g k`. -/
-theorem continuous_of_closedCover {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+theorem zt {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     {n : ℕ} (C : Fin n → Set α) (hC : ∀ k, IsClosed (C k)) (huniv : (⋃ k, C k) = Set.univ)
     (g : Fin n → α → β) (hg : ∀ k, Continuous (g k))
     (f : α → β) (hfg : ∀ k x, x ∈ C k → f x = g k x) : Continuous f := by
@@ -6938,7 +6938,7 @@ theorem continuous_of_closedCover {α β : Type*} [TopologicalSpace α] [Topolog
 
 /-! ## Pentagon square maps `Phi f : (Fin 2 → ℝ) → Quat` -/
 
-lemma fin5_cases (P : Fin 5 → Prop) (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4)
+lemma zh (P : Fin 5 → Prop) (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4)
     (k : Fin 5) : P k := by
   rcases k with ⟨k, hk⟩
   interval_cases k
@@ -7014,7 +7014,7 @@ noncomputable def PhiE4 (f : Fin 6) (p : Fin 2 → ℝ) : E4 :=
 lemma triCone_isClosed (k : Fin 5) : IsClosed (triCone k) := by
   have c0 : Continuous (fun p : Fin 2 → ℝ => p 0) := continuous_apply 0
   have c1 : Continuous (fun p : Fin 2 → ℝ => p 1) := continuous_apply 1
-  induction k using fin5_cases <;> dsimp only [triCone, triPick]
+  induction k using zh <;> dsimp only [triCone, triPick]
   · exact (isClosed_le c1 c0).inter (isClosed_le c1 c0.neg)
   · exact (isClosed_le c0.neg c1).inter (isClosed_le c1 c0)
   · exact (isClosed_le continuous_const c0).inter (isClosed_le c0 c1)
@@ -7037,7 +7037,7 @@ lemma triCone_univ : (⋃ k : Fin 5, triCone k) = Set.univ := by
       · exact ⟨2, hx, hy⟩
 
 lemma continuous_triCoord1 (k : Fin 5) : Continuous (triCoord1 k) := by
-  induction k using fin5_cases
+  induction k using zh
   · exact ((continuous_apply 1).neg.sub (continuous_apply 0)).div_const 2
   · exact ((continuous_apply 0).sub (continuous_apply 1)).div_const 2
   · exact continuous_apply 0
@@ -7045,7 +7045,7 @@ lemma continuous_triCoord1 (k : Fin 5) : Continuous (triCoord1 k) := by
   · exact ((continuous_apply 0).neg.add (continuous_apply 1)).div_const 2
 
 lemma continuous_triCoord2 (k : Fin 5) : Continuous (triCoord2 k) := by
-  induction k using fin5_cases
+  induction k using zh
   · exact ((continuous_apply 0).sub (continuous_apply 1)).div_const 2
   · exact ((continuous_apply 0).add (continuous_apply 1)).div_const 2
   · exact (continuous_apply 1).sub (continuous_apply 0)
@@ -7059,17 +7059,17 @@ lemma continuous_triLinE4 (f : Fin 6) (k : Fin 5) : Continuous (triLinE4 f k) :=
   exact (((continuous_const.sub hc1).sub hc2).smul continuous_const).add
     (hc1.smul continuous_const) |>.add (hc2.smul continuous_const)
 
-lemma Phi_eq_triLin_of_mem {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ} (hp : p ∈ triCone k) :
+lemma qs {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ} (hp : p ∈ triCone k) :
     Phi f p = triLin f k p := by
   have hzero (k1 k2 : Fin 5) (h0 : p 0 = 0) (h1 : p 1 = 0) :
       triLin f k1 p = triLin f k2 p := by
     have z1 (m : Fin 5) : triCoord1 m p = 0 := by
-      induction m using fin5_cases <;> simp [triCoord1, triPick, h0, h1]
+      induction m using zh <;> simp [triCoord1, triPick, h0, h1]
     have z2 (m : Fin 5) : triCoord2 m p = 0 := by
-      induction m using fin5_cases <;> simp [triCoord2, triPick, h0, h1]
+      induction m using zh <;> simp [triCoord2, triPick, h0, h1]
     simp only [triLin, z1, z2]; module
   unfold Phi
-  induction k using fin5_cases <;> dsimp only [triCone, triPick] at hp
+  induction k using zh <;> dsimp only [triCone, triPick] at hp
   · have hle : p 1 ≤ -|p 0| := by
       rcases abs_cases (p 0) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h] <;> linarith [hp.1, hp.2]
     rw [if_pos hle]
@@ -7119,15 +7119,15 @@ lemma Phi_eq_triLin_of_mem {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ} (hp : p �
     · rfl
 
 lemma continuous_PhiE4 (f : Fin 6) : Continuous (PhiE4 f) := by
-  refine continuous_of_closedCover triCone triCone_isClosed triCone_univ (triLinE4 f)
+  refine zt triCone triCone_isClosed triCone_univ (triLinE4 f)
     (continuous_triLinE4 f) (PhiE4 f) fun k p hp => ?_
-  rw [PhiE4, Phi_eq_triLin_of_mem hp, quatToE4_triLin]
+  rw [PhiE4, qs hp, quatToE4_triLin]
 
-lemma triCone_bary_props {k : Fin 5} {p : Fin 2 → ℝ} (hp : p ∈ triCone k) :
+lemma qt {k : Fin 5} {p : Fin 2 → ℝ} (hp : p ∈ triCone k) :
     0 ≤ triCoord1 k p ∧ 0 ≤ triCoord2 k p ∧
     triCoord1 k p + triCoord2 k p = max |p 0| |p 1| ∧
     p = triCoord1 k p • qVert k + triCoord2 k p • qVert (k + 1) := by
-  induction k using fin5_cases <;> dsimp only [triCone, triPick] at hp
+  induction k using zh <;> dsimp only [triCone, triPick] at hp
   · refine ⟨by dsimp [triCoord1, triPick]; linarith [hp.1, hp.2], by dsimp [triCoord2, triPick]; linarith [hp.1, hp.2], ?_, ?_⟩
     · have hyneg : p 1 ≤ 0 := by linarith [hp.1, hp.2]
       have hmax : max |p 0| |p 1| = -p 1 := by
@@ -7164,7 +7164,7 @@ lemma triCone_bary_props {k : Fin 5} {p : Fin 2 → ℝ} (hp : p ∈ triCone k) 
       rw [hmax]; simp [triCoord1, triCoord2, triPick]; ring
     · ext i; fin_cases i <;> simp [triCoord1, triCoord2, qVert, triPick] <;> ring
 
-lemma dist_zero_fin2_eq (p : Fin 2 → ℝ) : dist p 0 = max |p 0| |p 1| := by
+lemma qB                (p : Fin 2 → ℝ) : dist p 0 = max |p 0| |p 1| := by
   refine le_antisymm ?_ ?_
   · refine (dist_pi_le_iff (le_max_of_le_left (abs_nonneg _))).mpr fun i => ?_
     fin_cases i <;> simp
@@ -7172,7 +7172,7 @@ lemma dist_zero_fin2_eq (p : Fin 2 → ℝ) : dist p 0 = max |p 0| |p 1| := by
     · simpa [Real.dist_eq] using dist_le_pi_dist p 0 0
     · simpa [Real.dist_eq] using dist_le_pi_dist p 0 1
 
-lemma dist_zero_fin1_eq (t : Fin 1 → ℝ) : dist t 0 = |t 0| := by
+lemma qD                (t : Fin 1 → ℝ) : dist t 0 = |t 0| := by
   refine le_antisymm ?_ ?_
   · refine (dist_pi_le_iff (abs_nonneg _)).mpr fun i => ?_
     fin_cases i; simp
@@ -7180,7 +7180,7 @@ lemma dist_zero_fin1_eq (t : Fin 1 → ℝ) : dist t 0 = |t 0| := by
 
 lemma qVert_mem_triCone (k : Fin 5) :
     qVert k ∈ triCone k ∧ qVert (k + 1) ∈ triCone k := by
-  induction k using fin5_cases <;> simp [qVert, triCone, triPick]
+  induction k using zh <;> simp [qVert, triCone, triPick]
 
 lemma Phi_on_closedBall_props (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) :
     (∀ a : Fin 120, qInner (Phi f p) (g a) ≤ phiVal ^ 2) ∧
@@ -7188,27 +7188,27 @@ lemma Phi_on_closedBall_props (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closed
     qInner (Phi f p) (g (repF f)) = phiVal ^ 2 := by
   have hx : p ∈ ⋃ k : Fin 5, triCone k := by rw [triCone_univ]; trivial
   obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨hb1, hb2, hsum, _⟩ := triCone_bary_props hk
+  obtain ⟨hb1, hb2, hsum, _⟩ := qt hk
   have hmax : max |p 0| |p 1| ≤ 1 := by
-    rw [Metric.mem_closedBall, dist_zero_fin2_eq] at hp
+    rw [Metric.mem_closedBall, qB] at hp
     exact hp
   have hb0 : 0 ≤ 1 - triCoord1 k p - triCoord2 k p := by linarith
-  rw [Phi_eq_triLin_of_mem hk]
+  rw [qs hk]
   dsimp only [triLin]
   have hc_le (a : Fin 120) := centerQ_le_phiSq f a
-  have hv1_le (a : Fin 120) := vQ_le_phiSq (pentV f k) a
-  have hv2_le (a : Fin 120) := vQ_le_phiSq (pentV f (k + 1)) a
+  have hv1_le (a : Fin 120) := zZ (pentV f k) a
+  have hv2_le (a : Fin 120) := zZ (pentV f (k + 1)) a
   refine ⟨fun a => ?_, ?_, ?_⟩
-  · simp only [qInner_add_left, qInner_smul_left]
+  · simp only [qb, qI]
     nlinarith [hc_le a, hv1_le a, hv2_le a]
   · rw [← g_one]
-    simp only [qInner_add_left, qInner_smul_left,
-      centerQ_tight_mem (Or.inl rfl), vQ_tight_mem (pentV_tight_base f k).1,
-      vQ_tight_mem (pentV_tight_base f (k + 1)).1]
+    simp only [qb, qI,
+      zU (Or.inl rfl), qX (zN f k).1,
+      qX (zN f (k + 1)).1]
     ring
-  · simp only [qInner_add_left, qInner_smul_left,
-      centerQ_tight_mem (Or.inr rfl), vQ_tight_mem (pentV_tight_base f k).2,
-      vQ_tight_mem (pentV_tight_base f (k + 1)).2]
+  · simp only [qb, qI,
+      zU (Or.inr rfl), qX (zN f k).2,
+      qX (zN f (k + 1)).2]
     ring
 
 theorem PhiE4_mem_ATilde (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) :
@@ -7218,37 +7218,37 @@ theorem PhiE4_mem_ATilde (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closedBall 
   · simpa [PhiE4, g_one] using h1
   · simpa [PhiE4] using hF
 
-theorem Phi_ball_tight_iff (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ ball (0 : Fin 2 → ℝ) 1) (a : Fin 120) :
+theorem zq (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ ball (0 : Fin 2 → ℝ) 1) (a : Fin 120) :
     qInner (Phi f p) (g a) = phiVal ^ 2 ↔ a = 0 ∨ a = repF f := by
   have hx : p ∈ ⋃ k : Fin 5, triCone k := by rw [triCone_univ]; trivial
   obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨hb1, hb2, hsum, _⟩ := triCone_bary_props hk
+  obtain ⟨hb1, hb2, hsum, _⟩ := qt hk
   have hmax : max |p 0| |p 1| < 1 := by
-    rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+    rw [Metric.mem_ball, qB] at hp
     exact hp
   have hb0 : 0 < 1 - triCoord1 k p - triCoord2 k p := by linarith
-  rw [Phi_eq_triLin_of_mem hk]
+  rw [qs hk]
   dsimp only [triLin]
   constructor
   · intro heq
-    rw [qInner_add_left, qInner_add_left, qInner_smul_left, qInner_smul_left, qInner_smul_left] at heq
+    rw [qb, qb, qI, qI, qI] at heq
     have hc_eq : qInner (centerQ f) (g a) = phiVal ^ 2 := by
       have h1 := centerQ_le_phiSq f a
-      have h2 := vQ_le_phiSq (pentV f k) a
-      have h3 := vQ_le_phiSq (pentV f (k + 1)) a
+      have h2 := zZ (pentV f k) a
+      have h3 := zZ (pentV f (k + 1)) a
       nlinarith
     exact (centerQ_tight_iff f a).mp hc_eq
   · intro ha
-    rw [qInner_add_left, qInner_add_left, qInner_smul_left, qInner_smul_left, qInner_smul_left,
-        centerQ_tight_mem ha]
+    rw [qb, qb, qI, qI, qI,
+        zU ha]
     rcases ha with rfl | rfl
-    · rw [vQ_tight_mem (pentV_tight_base f k).1, vQ_tight_mem (pentV_tight_base f (k + 1)).1]; ring
-    · rw [vQ_tight_mem (pentV_tight_base f k).2, vQ_tight_mem (pentV_tight_base f (k + 1)).2]; ring
+    · rw [qX (zN f k).1, qX (zN f (k + 1)).1]; ring
+    · rw [qX (zN f k).2, qX (zN f (k + 1)).2]; ring
 
 /-! ### 5x5 ray dot signs and injectivity of `Phi f` -/
 
 private def rayDot5 (f : Fin 6) (m j : Fin 5) : ZPhi :=
-  qdot4Z (qsubZ (qsmulZ 5 (vZ (pentV f m))) (center5Z f)) (dualVecZ f j)
+  qdot4Z (qsubZ (qsmulZ 5 (vZ (pentV f m))) (center5Z f)) (zj f j)
 
 private def raySignOk (f : Fin 6) (k : Fin 5) : Bool :=
   (rayDot5 f k k == (0, 0)) &&
@@ -7265,7 +7265,7 @@ private lemma raySignOk_all : ∀ f : Fin 6, ∀ k : Fin 5, raySignOk f k = true
 
 private lemma qInner_qRaw_qRaw' (p q : QZPhi) :
     qInner (qRaw p) (qRaw q) = ztoReal (qdot4Z p q) := by
-  simp only [qInner, qRaw, qdot4Z, ztoReal_add, ztoReal_mul]
+  simp only [qInner, qRaw, qdot4Z, zM, zH]
   ring
 
 private lemma qInner_rayDot (f : Fin 6) (m j : Fin 5) :
@@ -7274,7 +7274,7 @@ private lemma qInner_rayDot (f : Fin 6) (m j : Fin 5) :
       qRaw (qsubZ (qsmulZ 5 (vZ (pentV f m))) (center5Z f)) := by
     rw [qRaw_sub, qRaw_smul, ← centerQ_eq_qRaw]
     simp only [vQ, Int.cast_ofNat, smul_sub]
-  rw [← qInner_smul_left, h5]
+  rw [← qI, h5]
   dsimp only [dualVec]
   rw [qInner_qRaw_qRaw']
   rfl
@@ -7303,17 +7303,17 @@ private lemma rayDot_eq_neg50 {f : Fin 6} {m j : Fin 5} (h : rayDot5 f m j = (-5
 private lemma rayDot_pos {f : Fin 6} {m j : Fin 5} (h : zpos (rayDot5 f m j) = true) :
     0 < qInner (vQ (pentV f m) - centerQ f) (dualVec f j) := by
   have h5 := qInner_rayDot f m j
-  have hp := ztoReal_pos_of_zpos _ h
+  have hp := zi _ h
   linarith
 
 private lemma rayDot_neg {f : Fin 6} {m j : Fin 5} (h : zpos (zneg (rayDot5 f m j)) = true) :
     qInner (vQ (pentV f m) - centerQ f) (dualVec f j) < 0 := by
   have h5 := qInner_rayDot f m j
-  have hp := ztoReal_pos_of_zpos _ h
-  rw [ztoReal_neg] at hp
+  have hp := zi _ h
+  rw [zw] at hp
   linarith
 
-private lemma triLin_sub_center (f : Fin 6) (k : Fin 5) (p : Fin 2 → ℝ) :
+private lemma zx (f : Fin 6) (k : Fin 5) (p : Fin 2 → ℝ) :
     triLin f k p - centerQ f =
       triCoord1 k p • (vQ (pentV f k) - centerQ f) +
       triCoord2 k p • (vQ (pentV f (k + 1)) - centerQ f) := by
@@ -7329,10 +7329,10 @@ private lemma triLin_dual_vals (f : Fin 6) (k : Fin 5) (p : Fin 2 → ℝ) :
   have ek1k := rayDot_eq_50 hc.1.1.1.1.1.1.2
   have ekk1 := rayDot_eq_neg50 hc.1.1.1.1.1.2
   have ek1k1 := rayDot_eq_zero hc.1.1.1.1.2
-  rw [triLin_sub_center]
+  rw [zx]
   constructor
-  · rw [qInner_add_left, qInner_smul_left, qInner_smul_left, ekk, ek1k]; ring
-  · rw [qInner_add_left, qInner_smul_left, qInner_smul_left, ekk1, ek1k1]; ring
+  · rw [qb, qI, qI, ekk, ek1k]; ring
+  · rw [qb, qI, qI, ekk1, ek1k1]; ring
 
 private lemma triLin_sector_signs {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ}
     (hk : p ∈ triCone k) :
@@ -7341,7 +7341,7 @@ private lemma triLin_sector_signs {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ}
     (0 < triCoord1 k p + triCoord2 k p →
       qInner (triLin f k p - centerQ f) (dualVec f (k + 2)) < 0 ∧
       0 < qInner (triLin f k p - centerQ f) (dualVec f (k + 4))) := by
-  obtain ⟨hb1, hb2, _, _⟩ := triCone_bary_props hk
+  obtain ⟨hb1, hb2, _, _⟩ := qt hk
   obtain ⟨hv1, hv2⟩ := triLin_dual_vals f k p
   have hc := raySignOk_all f k
   simp only [raySignOk, Bool.and_eq_true, beq_iff_eq] at hc
@@ -7350,13 +7350,13 @@ private lemma triLin_sector_signs {f : Fin 6} {k : Fin 5} {p : Fin 2 → ℝ}
   have hk4 := rayDot_pos hc.1.2
   have hk14 := rayDot_pos hc.2
   refine ⟨by rw [hv1]; linarith, by rw [hv2]; linarith, fun hpos => ⟨?_, ?_⟩⟩
-  · rw [triLin_sub_center, qInner_add_left, qInner_smul_left, qInner_smul_left]
+  · rw [zx, qb, qI, qI]
     rcases eq_or_lt_of_le hb1 with h1 | h1
     · rw [← h1, zero_mul, zero_add]
       exact mul_neg_of_pos_of_neg (by linarith) hk12
     · exact add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg h1 hk2)
         (mul_nonpos_of_nonneg_of_nonpos hb2 hk12.le)
-  · rw [triLin_sub_center, qInner_add_left, qInner_smul_left, qInner_smul_left]
+  · rw [zx, qb, qI, qI]
     rcases eq_or_lt_of_le hb1 with h1 | h1
     · rw [← h1, zero_mul, zero_add]
       exact mul_pos (by linarith) hk14
@@ -7368,10 +7368,10 @@ theorem Phi_injective (f : Fin 6) : Function.Injective (Phi f) := by
   have hx2 : p2 ∈ ⋃ k : Fin 5, triCone k := by rw [triCone_univ]; trivial
   obtain ⟨k1, hk1⟩ := Set.mem_iUnion.mp hx1
   obtain ⟨k2, hk2⟩ := Set.mem_iUnion.mp hx2
-  rw [Phi_eq_triLin_of_mem hk1, Phi_eq_triLin_of_mem hk2] at heq
+  rw [qs hk1, qs hk2] at heq
   have hdv : triLin f k1 p1 - centerQ f = triLin f k2 p2 - centerQ f := by rw [heq]
-  obtain ⟨b1_nn, b2_nn, _, hp1_eq⟩ := triCone_bary_props hk1
-  obtain ⟨c1_nn, c2_nn, _, hp2_eq⟩ := triCone_bary_props hk2
+  obtain ⟨b1_nn, b2_nn, _, hp1_eq⟩ := qt hk1
+  obtain ⟨c1_nn, c2_nn, _, hp2_eq⟩ := qt hk2
   obtain ⟨hv1, hv2⟩ := triLin_dual_vals f k1 p1
   obtain ⟨hw1, hw2⟩ := triLin_dual_vals f k2 p2
   by_cases hp1z : triCoord1 k1 p1 + triCoord2 k1 p1 = 0
@@ -7391,7 +7391,7 @@ theorem Phi_injective (f : Fin 6) : Function.Injective (Phi f) := by
     rw [← hdv] at hs2_ge hs2_le
     have hdiff : ∃ d : Fin 5, k2 = k1 + d := ⟨k2 - k1, by abel⟩
     obtain ⟨d, rfl⟩ := hdiff
-    induction d using fin5_cases
+    induction d using zh
     · simp only [add_zero] at *
       rw [hdv] at hv1 hv2
       have hb1c : triCoord1 k1 p1 = triCoord1 k1 p2 := by linarith
@@ -7412,7 +7412,7 @@ theorem Phi_injective (f : Fin 6) : Function.Injective (Phi f) := by
         exact hc'.1.1.1.1.1.2
       have h_b2_neg10 := rayDot_eq_neg50 hc_eq
       have hlhs : qInner (triLin f k1 p1 - centerQ f) (dualVec f (k1 + 2)) = -10 * triCoord2 k1 p1 := by
-        rw [triLin_sub_center, hb10, qInner_add_left, qInner_smul_left, qInner_smul_left,
+        rw [zx, hb10, qb, qI, qI,
           zero_mul, zero_add, h_b2_neg10]
         ring
       rw [hk12_eq] at heq_dots
@@ -7433,7 +7433,7 @@ theorem Phi_injective (f : Fin 6) : Function.Injective (Phi f) := by
       simp only [raySignOk, Bool.and_eq_true, beq_iff_eq] at hc'
       have h_50 := rayDot_eq_50 (by simpa [hk41] using hc'.1.1.1.1.1.1.2)
       have hlhs : qInner (triLin f k1 p1 - centerQ f) (dualVec f (k1 + 4)) = 10 * triCoord1 k1 p1 := by
-        rw [triLin_sub_center, hb20, qInner_add_left, qInner_smul_left, qInner_smul_left,
+        rw [zx, hb20, qb, qI, qI,
           zero_mul, add_zero, h_50]
         ring
       have heq_dots : qInner (triLin f k1 p1 - centerQ f) (dualVec f (k1 + 4)) = 10 * triCoord2 (k1 + 4) p2 := by
@@ -7445,7 +7445,7 @@ theorem Phi_injective (f : Fin 6) : Function.Injective (Phi f) := by
 private lemma triCoord_recover (k : Fin 5) (b1 b2 : ℝ) :
     triCoord1 k (b1 • qVert k + b2 • qVert (k + 1)) = b1 ∧
     triCoord2 k (b1 • qVert k + b2 • qVert (k + 1)) = b2 := by
-  induction k using fin5_cases <;> constructor <;> simp [triCoord1, triCoord2, qVert, triPick] <;> ring
+  induction k using zh <;> constructor <;> simp [triCoord1, triCoord2, qVert, triPick] <;> ring
 
 theorem Phi_surjOn_pentagon (f : Fin 6) (x : Quat)
     (hx1 : qInner x 1 = phiVal ^ 2)
@@ -7455,17 +7455,17 @@ theorem Phi_surjOn_pentagon (f : Fin 6) (x : Quat)
   obtain ⟨k, b1, b2, hb1, hb2, hsum, rfl⟩ := pentagon_sector_decomp f x hx1 hxF hxle
   let p : Fin 2 → ℝ := b1 • qVert k + b2 • qVert (k + 1)
   have hmem_cone : p ∈ triCone k := by
-    induction k using fin5_cases <;> dsimp only [triCone, qVert, triPick, p] at * <;> constructor <;>
+    induction k using zh <;> dsimp only [triCone, qVert, triPick, p] at * <;> constructor <;>
       dsimp [Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;> nlinarith
-  obtain ⟨_, _, hsum_tri, _⟩ := triCone_bary_props hmem_cone
+  obtain ⟨_, _, hsum_tri, _⟩ := qt hmem_cone
   obtain ⟨hb1_eq, hb2_eq⟩ := triCoord_recover k b1 b2
   have hp_ball : p ∈ closedBall (0 : Fin 2 → ℝ) 1 := by
-    rw [Metric.mem_closedBall, dist_zero_fin2_eq, ← hsum_tri]
+    rw [Metric.mem_closedBall, qB, ← hsum_tri]
     change triCoord1 k (b1 • qVert k + b2 • qVert (k + 1)) + triCoord2 k (b1 • qVert k + b2 • qVert (k + 1)) ≤ 1
     rw [hb1_eq, hb2_eq]
     exact hsum
   refine ⟨p, hp_ball, ?_⟩
-  rw [Phi_eq_triLin_of_mem hmem_cone]
+  rw [qs hmem_cone]
   change triLin f k (b1 • qVert k + b2 • qVert (k + 1)) = _
   simp [triLin, hb1_eq, hb2_eq]
 
@@ -7473,24 +7473,24 @@ theorem Phi_surjOn_pentagon (f : Fin 6) (x : Quat)
 
 noncomputable def vertATilde (u : Fin 5) : ATilde :=
   ⟨quatToE4 (vQ (vRep u)),
-    fun a => by rw [e4ToQuat_quatToE4]; exact vQ_le_phiSq (vRep u) a,
+    fun a => by rw [e4ToQuat_quatToE4]; exact zZ (vRep u) a,
     by
       have hcard : 1 < (vTight (vRep u)).card := by rw [card_vTight]; omega
       obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hcard
-      exact ⟨a, b, hab, by rw [e4ToQuat_quatToE4]; exact vQ_tight_mem ha,
-        by rw [e4ToQuat_quatToE4]; exact vQ_tight_mem hb⟩⟩
+      exact ⟨a, b, hab, by rw [e4ToQuat_quatToE4]; exact qX ha,
+        by rw [e4ToQuat_quatToE4]; exact qX hb⟩⟩
 
 noncomputable def vertA (u : Fin 5) : A := pA (vertATilde u)
 
 noncomputable def clampR (x : ℝ) : ℝ := min 1 (max (-1) x)
 
-lemma continuous_clampR : Continuous clampR :=
+lemma xA : Continuous clampR :=
   continuous_const.min (continuous_const.max continuous_id)
 
 lemma clampR_bounds (x : ℝ) : -1 ≤ clampR x ∧ clampR x ≤ 1 :=
   ⟨le_min (by norm_num) (le_max_left _ _), min_le_left _ _⟩
 
-lemma clampR_eq_self {x : ℝ} (h1 : -1 ≤ x) (h2 : x ≤ 1) : clampR x = x := by
+lemma qQ             {x : ℝ} (h1 : -1 ≤ x) (h2 : x ≤ 1) : clampR x = x := by
   simp [clampR, max_eq_right h1, min_eq_right h2]
 
 noncomputable def edgeMapQuat (e : Fin 10) (t : ℝ) : Quat :=
@@ -7502,12 +7502,12 @@ lemma edgeMapQuat_mem_ATilde (e : Fin 10) (t : ℝ) : quatToE4 (edgeMapQuat e t)
   set s := (clampR t + 1) / 2
   have hs0 : 0 ≤ s := by dsimp [s]; linarith
   have hs1 : s ≤ 1 := by dsimp [s]; linarith
-  have hle : ∀ a : Fin 120, qInner (e4ToQuat (quatToE4 (edgeMapQuat e t))) (g a) ≤ phiVal ^ 2 := by
+  have hle : ∀ a : Fin 120, qInner (qC       (quatToE4 (edgeMapQuat e t))) (g a) ≤ phiVal ^ 2 := by
     intro a
     rw [e4ToQuat_quatToE4]
     change qInner ((1 - s) • vQ (eRep e).1 + s • vQ (eRep e).2) (g a) ≤ phiVal ^ 2
-    rw [qInner_add_left, qInner_smul_left, qInner_smul_left]
-    nlinarith [vQ_le_phiSq (eRep e).1 a, vQ_le_phiSq (eRep e).2 a]
+    rw [qb, qI, qI]
+    nlinarith [zZ (eRep e).1 a, zZ (eRep e).2 a]
   have hcard : 1 < (eTight e).card := by rw [card_eTight]; omega
   obtain ⟨a, ha, b, hb', hab⟩ := Finset.one_lt_card.mp hcard
   have ha1 := Finset.mem_inter.mp ha
@@ -7515,10 +7515,10 @@ lemma edgeMapQuat_mem_ATilde (e : Fin 10) (t : ℝ) : quatToE4 (edgeMapQuat e t)
   refine ⟨hle, a, b, hab, ?_, ?_⟩
   · rw [e4ToQuat_quatToE4]
     change qInner ((1 - s) • vQ (eRep e).1 + s • vQ (eRep e).2) (g a) = phiVal ^ 2
-    rw [qInner_add_left, qInner_smul_left, qInner_smul_left, vQ_tight_mem ha1.1, vQ_tight_mem ha1.2]; ring
+    rw [qb, qI, qI, qX ha1.1, qX ha1.2]; ring
   · rw [e4ToQuat_quatToE4]
     change qInner ((1 - s) • vQ (eRep e).1 + s • vQ (eRep e).2) (g b) = phiVal ^ 2
-    rw [qInner_add_left, qInner_smul_left, qInner_smul_left, vQ_tight_mem hb1.1, vQ_tight_mem hb1.2]; ring
+    rw [qb, qI, qI, qX hb1.1, qX hb1.2]; ring
 
 noncomputable def edgeATilde (e : Fin 10) (t : Fin 1 → ℝ) : ATilde :=
   ⟨quatToE4 (edgeMapQuat e (t 0)), edgeMapQuat_mem_ATilde e (t 0)⟩
@@ -7526,7 +7526,7 @@ noncomputable def edgeATilde (e : Fin 10) (t : Fin 1 → ℝ) : ATilde :=
 lemma continuous_edgeATilde (e : Fin 10) : Continuous (edgeATilde e) := by
   refine Continuous.subtype_mk ?_ _
   have hs : Continuous (fun t : Fin 1 → ℝ => (clampR (t 0) + 1) / 2) :=
-    ((continuous_clampR.comp (continuous_apply 0)).add continuous_const).div_const 2
+    ((xA.comp (continuous_apply 0)).add continuous_const).div_const 2
   have heq : (fun t : Fin 1 → ℝ => quatToE4 (edgeMapQuat e (t 0))) =
       fun t => (1 - (clampR (t 0) + 1) / 2) • quatToE4 (vQ (eRep e).1) +
         ((clampR (t 0) + 1) / 2) • quatToE4 (vQ (eRep e).2) := by
@@ -7537,155 +7537,155 @@ lemma continuous_edgeATilde (e : Fin 10) : Continuous (edgeATilde e) := by
 noncomputable def edgeA (e : Fin 10) : C(Fin 1 → ℝ, A) :=
   pACont.comp ⟨edgeATilde e, continuous_edgeATilde e⟩
 
-lemma edgeMapQuat_ball_tight_iff (e : Fin 10) {t : Fin 1 → ℝ} (ht : t ∈ ball (0 : Fin 1 → ℝ) 1)
+lemma qh (e : Fin 10) {t : Fin 1 → ℝ} (ht : t ∈ ball (0 : Fin 1 → ℝ) 1)
     (a : Fin 120) : qInner (edgeMapQuat e (t 0)) (g a) = phiVal ^ 2 ↔ a ∈ eTight e := by
-  have ht1 : |t 0| < 1 := by rw [Metric.mem_ball, dist_zero_fin1_eq] at ht; exact ht
+  have ht1 : |t 0| < 1 := by rw [Metric.mem_ball, qD] at ht; exact ht
   have hb := abs_lt.mp ht1
-  have hc : clampR (t 0) = t 0 := clampR_eq_self hb.1.le hb.2.le
+  have hc : clampR (t 0) = t 0 := qQ hb.1.le hb.2.le
   set s := (clampR (t 0) + 1) / 2
   have hs0 : 0 < s := by dsimp [s]; rw [hc]; linarith
   have hs1 : s < 1 := by dsimp [s]; rw [hc]; linarith
   dsimp only [edgeMapQuat]
-  rw [qInner_add_left, qInner_smul_left, qInner_smul_left]
+  rw [qb, qI, qI]
   constructor
   · intro heq
     have h1 : qInner (vQ (eRep e).1) (g a) = phiVal ^ 2 := by
-      nlinarith [vQ_le_phiSq (eRep e).1 a, vQ_le_phiSq (eRep e).2 a]
+      nlinarith [zZ (eRep e).1 a, zZ (eRep e).2 a]
     have h2 : qInner (vQ (eRep e).2) (g a) = phiVal ^ 2 := by
-      nlinarith [vQ_le_phiSq (eRep e).1 a, vQ_le_phiSq (eRep e).2 a]
+      nlinarith [zZ (eRep e).1 a, zZ (eRep e).2 a]
     exact Finset.mem_inter.mpr ⟨(vQ_tight_iff _ _).mp h1, (vQ_tight_iff _ _).mp h2⟩
   · intro ha
     have ha' := Finset.mem_inter.mp ha
-    rw [vQ_tight_mem ha'.1, vQ_tight_mem ha'.2]; ring
+    rw [qX ha'.1, qX ha'.2]; ring
 
-lemma edgeATilde_neg_one (e : Fin 10) {t : Fin 1 → ℝ} (ht : t 0 = -1) :
+lemma qe (e : Fin 10) {t : Fin 1 → ℝ} (ht : t 0 = -1) :
     pA (edgeATilde e t) = vertA (eEnd e).1 := by
   have heq : edgeMapQuat e (t 0) = vQ (eRep e).1 := by
-    simp only [edgeMapQuat, ht, clampR_eq_self (by norm_num : (-1 : ℝ) ≤ -1) (by norm_num : (-1 : ℝ) ≤ 1)]
+    simp only [edgeMapQuat, ht, qQ             (by norm_num : (-1 : ℝ) ≤ -1) (by norm_num : (-1 : ℝ) ≤ 1)]
     module
   have hs : g (vAlign (eRep e).1) * vQ (eRep e).1 = vQ (vRep (eEnd e).1) := by
     rw [← (eEnd_orb e).1]; exact vAlign_spec _
   symm
   exact Quotient.sound ⟨indexEquiv (vAlign (eRep e).1), Subtype.ext (by
-    change quatToE4 (g (vAlign (eRep e).1) * e4ToQuat (edgeATilde e t).1) = (vertATilde (eEnd e).1).1
+    change quatToE4 (g (vAlign (eRep e).1) * qC (edgeATilde e t).1) = (vertATilde (eEnd e).1).1
     dsimp only [edgeATilde, vertATilde]
     rw [e4ToQuat_quatToE4, heq, hs])⟩
 
-lemma edgeATilde_pos_one (e : Fin 10) {t : Fin 1 → ℝ} (ht : t 0 = 1) :
+lemma qT (e : Fin 10) {t : Fin 1 → ℝ} (ht : t 0 = 1) :
     pA (edgeATilde e t) = vertA (eEnd e).2 := by
   have heq : edgeMapQuat e (t 0) = vQ (eRep e).2 := by
-    simp only [edgeMapQuat, ht, clampR_eq_self (by norm_num : (-1 : ℝ) ≤ 1) (by norm_num : (1 : ℝ) ≤ 1)]
+    simp only [edgeMapQuat, ht, qQ             (by norm_num : (-1 : ℝ) ≤ 1) (by norm_num : (1 : ℝ) ≤ 1)]
     module
   have hs : g (vAlign (eRep e).2) * vQ (eRep e).2 = vQ (vRep (eEnd e).2) := by
     rw [← (eEnd_orb e).2]; exact vAlign_spec _
   symm
   exact Quotient.sound ⟨indexEquiv (vAlign (eRep e).2), Subtype.ext (by
-    change quatToE4 (g (vAlign (eRep e).2) * e4ToQuat (edgeATilde e t).1) = (vertATilde (eEnd e).2).1
+    change quatToE4 (g (vAlign (eRep e).2) * qC (edgeATilde e t).1) = (vertATilde (eEnd e).2).1
     dsimp only [edgeATilde, vertATilde]
     rw [e4ToQuat_quatToE4, heq, hs])⟩
 
-theorem edgeA_injOn_closedBall (e : Fin 10) : Set.InjOn (edgeA e) (closedBall (0 : Fin 1 → ℝ) 1) := by
+theorem zS                     (e : Fin 10) : Set.InjOn (edgeA e) (closedBall (0 : Fin 1 → ℝ) 1) := by
   intro t1 ht1 t2 ht2 heq
   change pA (edgeATilde e t1) = pA (edgeATilde e t2) at heq
-  have hb1 : |t1 0| ≤ 1 := by rw [Metric.mem_closedBall, dist_zero_fin1_eq] at ht1; exact ht1
-  have hb2 : |t2 0| ≤ 1 := by rw [Metric.mem_closedBall, dist_zero_fin1_eq] at ht2; exact ht2
+  have hb1 : |t1 0| ≤ 1 := by rw [Metric.mem_closedBall, qD] at ht1; exact ht1
+  have hb2 : |t2 0| ≤ 1 := by rw [Metric.mem_closedBall, qD] at ht2; exact ht2
   have hc1 := abs_le.mp hb1
   have hc2 := abs_le.mp hb2
   by_cases h1m : t1 0 = -1 ∨ t1 0 = 1
   · rcases h1m with h1 | h1
-    · rw [edgeATilde_neg_one e h1] at heq
+    · rw [qe e h1] at heq
       by_cases h2m : t2 0 = -1
       · have ht0 : t1 0 = t2 0 := h1.trans h2m.symm
         ext i; fin_cases i; exact ht0
       · exfalso
         by_cases h2p : t2 0 = 1
-        · rw [edgeATilde_pos_one e h2p] at heq
+        · rw [qT e h2p] at heq
           obtain ⟨q, hq⟩ := Quotient.exact heq
-          obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+          obtain ⟨a, ha⟩ := qj.mp q.2
           have hmul : g a * vQ (vRep (eEnd e).2) = vQ (vRep (eEnd e).1) := by
-            have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).2).1)) =
-                e4ToQuat (vertATilde (eEnd e).1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+            have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).2).1)) =
+                qC (vertATilde (eEnd e).1).1 := congrArg (fun z : ATilde => qC z.1) hq
             simpa [vertATilde, ha] using hq'
           have hu := (vRep_orbit_unique _ _ _ hmul).1
           exact (eEnd_lt e).ne hu.symm
         · have h2b : t2 ∈ ball (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_ball, dist_zero_fin1_eq]
+            rw [Metric.mem_ball, qD]
             exact abs_lt.mpr ⟨lt_of_le_of_ne hc2.1 (Ne.symm h2m), lt_of_le_of_ne hc2.2 h2p⟩
           obtain ⟨q, hq⟩ := Quotient.exact heq.symm
-          obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+          obtain ⟨a, ha⟩ := qj.mp q.2
           have hmul : g a * vQ (vRep (eEnd e).1) = edgeMapQuat e (t2 0) := by
-            have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).1).1)) =
-                e4ToQuat (edgeATilde e t2).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+            have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).1).1)) =
+                qC (edgeATilde e t2).1 := congrArg (fun z : ATilde => qC z.1) hq
             simpa [vertATilde, edgeATilde, ha] using hq'
-          refine vRep_orbit_disjoint_eTight (eEnd e).1 e a (fun b hb => ?_)
-          rw [← edgeMapQuat_ball_tight_iff e h2b, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-          exact vQ_tight_mem hb
-    · rw [edgeATilde_pos_one e h1] at heq
+          refine zA (eEnd e).1 e a (fun b hb => ?_)
+          rw [← qh e h2b, ← hmul, ← g_mul, qg (g_mem_G a)]
+          exact qX hb
+    · rw [qT e h1] at heq
       by_cases h2p : t2 0 = 1
       · have ht0 : t1 0 = t2 0 := h1.trans h2p.symm
         ext i; fin_cases i; exact ht0
       · exfalso
         by_cases h2m : t2 0 = -1
-        · rw [edgeATilde_neg_one e h2m] at heq
+        · rw [qe e h2m] at heq
           obtain ⟨q, hq⟩ := Quotient.exact heq
-          obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+          obtain ⟨a, ha⟩ := qj.mp q.2
           have hmul : g a * vQ (vRep (eEnd e).1) = vQ (vRep (eEnd e).2) := by
-            have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).1).1)) =
-                e4ToQuat (vertATilde (eEnd e).2).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+            have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).1).1)) =
+                qC (vertATilde (eEnd e).2).1 := congrArg (fun z : ATilde => qC z.1) hq
             simpa [vertATilde, ha] using hq'
           exact (eEnd_lt e).ne (vRep_orbit_unique _ _ _ hmul).1
         · have h2b : t2 ∈ ball (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_ball, dist_zero_fin1_eq]
+            rw [Metric.mem_ball, qD]
             exact abs_lt.mpr ⟨lt_of_le_of_ne hc2.1 (Ne.symm h2m), lt_of_le_of_ne hc2.2 h2p⟩
           obtain ⟨q, hq⟩ := Quotient.exact heq.symm
-          obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+          obtain ⟨a, ha⟩ := qj.mp q.2
           have hmul : g a * vQ (vRep (eEnd e).2) = edgeMapQuat e (t2 0) := by
-            have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).2).1)) =
-                e4ToQuat (edgeATilde e t2).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+            have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).2).1)) =
+                qC (edgeATilde e t2).1 := congrArg (fun z : ATilde => qC z.1) hq
             simpa [vertATilde, edgeATilde, ha] using hq'
-          refine vRep_orbit_disjoint_eTight (eEnd e).2 e a (fun b hb => ?_)
-          rw [← edgeMapQuat_ball_tight_iff e h2b, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-          exact vQ_tight_mem hb
+          refine zA (eEnd e).2 e a (fun b hb => ?_)
+          rw [← qh e h2b, ← hmul, ← g_mul, qg (g_mem_G a)]
+          exact qX hb
   · push Not at h1m
     have h1b : t1 ∈ ball (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_ball, dist_zero_fin1_eq]
+      rw [Metric.mem_ball, qD]
       exact abs_lt.mpr ⟨lt_of_le_of_ne hc1.1 (Ne.symm h1m.1), lt_of_le_of_ne hc1.2 h1m.2⟩
     by_cases h2m : t2 0 = -1 ∨ t2 0 = 1
     · exfalso
       rcases h2m with h2 | h2
-      · rw [edgeATilde_neg_one e h2] at heq
+      · rw [qe e h2] at heq
         obtain ⟨q, hq⟩ := Quotient.exact heq
-        obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+        obtain ⟨a, ha⟩ := qj.mp q.2
         have hmul : g a * vQ (vRep (eEnd e).1) = edgeMapQuat e (t1 0) := by
-          have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).1).1)) =
-              e4ToQuat (edgeATilde e t1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+          have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).1).1)) =
+              qC (edgeATilde e t1).1 := congrArg (fun z : ATilde => qC z.1) hq
           simpa [vertATilde, edgeATilde, ha] using hq'
-        refine vRep_orbit_disjoint_eTight (eEnd e).1 e a (fun b hb => ?_)
-        rw [← edgeMapQuat_ball_tight_iff e h1b, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-        exact vQ_tight_mem hb
-      · rw [edgeATilde_pos_one e h2] at heq
+        refine zA (eEnd e).1 e a (fun b hb => ?_)
+        rw [← qh e h1b, ← hmul, ← g_mul, qg (g_mem_G a)]
+        exact qX hb
+      · rw [qT e h2] at heq
         obtain ⟨q, hq⟩ := Quotient.exact heq
-        obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+        obtain ⟨a, ha⟩ := qj.mp q.2
         have hmul : g a * vQ (vRep (eEnd e).2) = edgeMapQuat e (t1 0) := by
-          have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde (eEnd e).2).1)) =
-              e4ToQuat (edgeATilde e t1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+          have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde (eEnd e).2).1)) =
+              qC (edgeATilde e t1).1 := congrArg (fun z : ATilde => qC z.1) hq
           simpa [vertATilde, edgeATilde, ha] using hq'
-        refine vRep_orbit_disjoint_eTight (eEnd e).2 e a (fun b hb => ?_)
-        rw [← edgeMapQuat_ball_tight_iff e h1b, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-        exact vQ_tight_mem hb
+        refine zA (eEnd e).2 e a (fun b hb => ?_)
+        rw [← qh e h1b, ← hmul, ← g_mul, qg (g_mem_G a)]
+        exact qX hb
     · push Not at h2m
       have h2b : t2 ∈ ball (0 : Fin 1 → ℝ) 1 := by
-        rw [Metric.mem_ball, dist_zero_fin1_eq]
+        rw [Metric.mem_ball, qD]
         exact abs_lt.mpr ⟨lt_of_le_of_ne hc2.1 (Ne.symm h2m.1), lt_of_le_of_ne hc2.2 h2m.2⟩
       obtain ⟨q, hq⟩ := Quotient.exact heq
-      obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+      obtain ⟨a, ha⟩ := qj.mp q.2
       have hmul : g a * edgeMapQuat e (t2 0) = edgeMapQuat e (t1 0) := by
-        have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (edgeATilde e t2).1)) =
-            e4ToQuat (edgeATilde e t1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+        have hq' : qC (quatToE4 ((q.1 : Quat) * qC (edgeATilde e t2).1)) =
+            qC (edgeATilde e t1).1 := congrArg (fun z : ATilde => qC z.1) hq
         simpa [edgeATilde, ha] using hq'
       have ha0 : a = 0 := (eTight_orbit_unique e e a (fun b hb => by
-        rw [← edgeMapQuat_ball_tight_iff e h1b, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-        exact (edgeMapQuat_ball_tight_iff e h2b b).mpr hb)).2
+        rw [← qh e h1b, ← hmul, ← g_mul, qg (g_mem_G a)]
+        exact (qh e h2b b).mpr hb)).2
       rw [ha0, g_one, one_mul] at hmul
       have hs : (clampR (t2 0) + 1) / 2 = (clampR (t1 0) + 1) / 2 := by
         have hsub : (((clampR (t2 0) + 1) / 2 - (clampR (t1 0) + 1) / 2 : ℝ)) • (vQ (eRep e).2 - vQ (eRep e).1) = 0 := by
@@ -7698,7 +7698,7 @@ theorem edgeA_injOn_closedBall (e : Fin 10) : Set.InjOn (edgeA e) (closedBall (0
         have hv0 : vQ (eRep e).2 - vQ (eRep e).1 = 0 := by
           rw [← one_smul ℝ (vQ (eRep e).2 - vQ (eRep e).1), ← inv_mul_cancel₀ hc, mul_smul, hsub, smul_zero]
         exact eRep_ne e (sub_eq_zero.mp hv0).symm
-      rw [clampR_eq_self hc1.1 hc1.2, clampR_eq_self hc2.1 hc2.2] at hs
+      rw [qQ hc1.1 hc1.2, qQ hc2.1 hc2.2] at hs
       have ht0 : t1 0 = t2 0 := by linarith
       ext i; fin_cases i; exact ht0
 
@@ -7711,15 +7711,15 @@ theorem isClosed_A1 : IsClosed A1 := by
 lemma vertA_mem_A1 (u : Fin 5) : vertA u ∈ A1 := by
   fin_cases u
   · refine Set.mem_iUnion.mpr ⟨0, ![-1], by rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]; intro i; norm_num, ?_⟩
-    exact edgeATilde_neg_one 0 rfl
+    exact qe 0 rfl
   · refine Set.mem_iUnion.mpr ⟨0, ![1], by rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]; intro i; norm_num, ?_⟩
-    exact edgeATilde_pos_one 0 rfl
+    exact qT 0 rfl
   · refine Set.mem_iUnion.mpr ⟨1, ![1], by rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]; intro i; norm_num, ?_⟩
-    exact edgeATilde_pos_one 1 rfl
+    exact qT 1 rfl
   · refine Set.mem_iUnion.mpr ⟨2, ![1], by rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]; intro i; norm_num, ?_⟩
-    exact edgeATilde_pos_one 2 rfl
+    exact qT 2 rfl
   · refine Set.mem_iUnion.mpr ⟨3, ![1], by rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]; intro i; norm_num, ?_⟩
-    exact edgeATilde_pos_one 3 rfl
+    exact qT 3 rfl
 
 /-! ## Quotient Cone Space `X = A ∪_{A1} C(A1)` and `T2Space X` -/
 
@@ -7945,20 +7945,20 @@ lemma projA_coneX {b : A1} {s : I} (hs : s.1 < 1) :
 
 noncomputable def clampP (p : Fin 2 → ℝ) : Fin 2 → ℝ := fun i => clampR (p i)
 
-lemma continuous_clampP : Continuous clampP :=
-  continuous_pi fun i => continuous_clampR.comp (continuous_apply i)
+lemma zf : Continuous clampP :=
+  continuous_pi fun i => xA.comp (continuous_apply i)
 
 lemma clampP_mem_closedBall (p : Fin 2 → ℝ) : clampP p ∈ closedBall (0 : Fin 2 → ℝ) 1 := by
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq]
+  rw [Metric.mem_closedBall, qB]
   exact max_le (abs_le.mpr (clampR_bounds (p 0))) (abs_le.mpr (clampR_bounds (p 1)))
 
 lemma clampP_eq_self {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) : clampP p = p := by
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq] at hp
+  rw [Metric.mem_closedBall, qB] at hp
   have h0 := abs_le.mp (le_trans (le_max_left _ _) hp)
   have h1 := abs_le.mp (le_trans (le_max_right _ _) hp)
   ext i; fin_cases i
-  · exact clampR_eq_self h0.1 h0.2
-  · exact clampR_eq_self h1.1 h1.2
+  · exact qQ h0.1 h0.2
+  · exact qQ h1.1 h1.2
 
 noncomputable def PhiATilde (f : Fin 6) (p : Fin 2 → ℝ) (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) : ATilde :=
   ⟨PhiE4 f p, PhiE4_mem_ATilde f hp⟩
@@ -7967,12 +7967,12 @@ noncomputable def PhiATildeClamp (f : Fin 6) (p : Fin 2 → ℝ) : ATilde :=
   PhiATilde f (clampP p) (clampP_mem_closedBall p)
 
 lemma continuous_PhiATildeClamp (f : Fin 6) : Continuous (PhiATildeClamp f) :=
-  Continuous.subtype_mk ((continuous_PhiE4 f).comp continuous_clampP) _
+  Continuous.subtype_mk ((continuous_PhiE4 f).comp zf) _
 
 noncomputable def pentA (f : Fin 6) : C(Fin 2 → ℝ, A) :=
   pACont.comp ⟨PhiATildeClamp f, continuous_PhiATildeClamp f⟩
 
-lemma pentA_apply_mem (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) :
+lemma zg (f : Fin 6) {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) :
     pentA f p = pA (PhiATilde f p hp) := by
   change pA (PhiATildeClamp f p) = pA (PhiATilde f p hp)
   congr 1; exact Subtype.ext (by simp [PhiATildeClamp, PhiATilde, clampP_eq_self hp])
@@ -7984,32 +7984,32 @@ lemma continuous_segPt (k : Fin 5) : Continuous (segPt k) :=
   ((continuous_const.sub continuous_id).smul continuous_const).add (continuous_id.smul continuous_const)
 
 lemma segPt_mem_triCone {k : Fin 5} {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) : segPt k s ∈ triCone k := by
-  induction k using fin5_cases <;> dsimp only [triCone, qVert, triPick, segPt] <;>
+  induction k using zh <;> dsimp only [triCone, qVert, triPick, segPt] <;>
     constructor <;> dsimp [Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;> nlinarith
 
 lemma segPt_mem_closedBall {k : Fin 5} {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     segPt k s ∈ closedBall (0 : Fin 2 → ℝ) 1 := by
-  obtain ⟨_, _, hsum, _⟩ := triCone_bary_props (segPt_mem_triCone hs0 hs1)
+  obtain ⟨_, _, hsum, _⟩ := qt (segPt_mem_triCone hs0 hs1)
   obtain ⟨h1, h2⟩ := triCoord_recover k (1 - s) s
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq, ← hsum]
+  rw [Metric.mem_closedBall, qB, ← hsum]
   rw [show segPt k s = (1 - s) • qVert k + s • qVert (k + 1) from rfl, h1, h2]
   linarith
 
-lemma segPt_mem_sphere {k : Fin 5} {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+lemma qk {k : Fin 5} {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     segPt k s ∈ sphere (0 : Fin 2 → ℝ) 1 := by
-  obtain ⟨_, _, hsum, _⟩ := triCone_bary_props (segPt_mem_triCone hs0 hs1)
+  obtain ⟨_, _, hsum, _⟩ := qt (segPt_mem_triCone hs0 hs1)
   obtain ⟨h1, h2⟩ := triCoord_recover k (1 - s) s
-  rw [Metric.mem_sphere, dist_zero_fin2_eq, ← hsum]
+  rw [Metric.mem_sphere, qB, ← hsum]
   rw [show segPt k s = (1 - s) • qVert k + s • qVert (k + 1) from rfl, h1, h2]
   linarith
 
-lemma sphere_mem_exists_segPt {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
+lemma zc {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
     ∃ (k : Fin 5) (s : ℝ), 0 ≤ s ∧ s ≤ 1 ∧ p = segPt k s := by
   have hx : p ∈ ⋃ k : Fin 5, triCone k := by rw [triCone_univ]; trivial
   obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨hb1, hb2, hsum, hp_eq⟩ := triCone_bary_props hk
+  obtain ⟨hb1, hb2, hsum, hp_eq⟩ := qt hk
   have hd : dist p 0 = 1 := Metric.mem_sphere.mp hp
-  rw [dist_zero_fin2_eq, ← hsum] at hd
+  rw [qB, ← hsum] at hd
   refine ⟨k, triCoord2 k p, hb2, by linarith, ?_⟩
   dsimp [segPt]
   rw [← show triCoord1 k p = 1 - triCoord2 k p by linarith]
@@ -8019,27 +8019,27 @@ lemma pentA_qVert (f : Fin 6) (k : Fin 5) : pentA f (qVert k) = vertA (vOrb (pen
   have hmem : qVert k ∈ closedBall (0 : Fin 2 → ℝ) 1 := by
     have h := segPt_mem_closedBall (k := k) (s := 0) le_rfl zero_le_one
     simpa [segPt] using h
-  rw [pentA_apply_mem f hmem]
+  rw [zg f hmem]
   have hphi : Phi f (qVert k) = vQ (pentV f k) := by
-    rw [Phi_eq_triLin_of_mem (qVert_mem_triCone k).1]
+    rw [qs (qVert_mem_triCone k).1]
     have hc := triCoord_recover k 1 0
     simp only [one_smul, zero_smul, add_zero] at hc
     simp only [triLin, hc.1, hc.2]; module
   have hs := vAlign_spec (pentV f k)
   symm
   exact Quotient.sound ⟨indexEquiv (vAlign (pentV f k)), Subtype.ext (by
-    change quatToE4 (g (vAlign (pentV f k)) * e4ToQuat (PhiE4 f (qVert k))) = (vertATilde (vOrb (pentV f k))).1
+    change quatToE4 (g (vAlign (pentV f k)) * qC (PhiE4 f (qVert k))) = (vertATilde (vOrb (pentV f k))).1
     dsimp only [PhiE4, vertATilde]
     rw [e4ToQuat_quatToE4, hphi, hs])⟩
 
-lemma pentA_edge_eq (f : Fin 6) (k : Fin 5) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+lemma zY (f : Fin 6) (k : Fin 5) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     pentA f (segPt k s) =
-      if pentSgn f k then edgeA (pentEdge f k) ![2 * s - 1]
-      else edgeA (pentEdge f k) ![1 - 2 * s] := by
+      if pentSgn f k then edgeA (qF f k) ![2 * s - 1]
+      else edgeA (qF       f k) ![1 - 2 * s] := by
   have hmem := segPt_mem_closedBall (k := k) hs0 hs1
-  rw [pentA_apply_mem f hmem]
+  rw [zg f hmem]
   have hphi : Phi f (segPt k s) = (1 - s) • vQ (pentV f k) + s • vQ (pentV f (k + 1)) := by
-    rw [Phi_eq_triLin_of_mem (segPt_mem_triCone hs0 hs1)]
+    rw [qs (segPt_mem_triCone hs0 hs1)]
     obtain ⟨h1, h2⟩ := triCoord_recover k (1 - s) s
     change triLin f k ((1 - s) • qVert k + s • qVert (k + 1)) = _
     simp only [triLin, h1, h2]
@@ -8047,21 +8047,21 @@ lemma pentA_edge_eq (f : Fin 6) (k : Fin 5) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s �
   by_cases hsgn : pentSgn f k = true
   · rw [if_pos hsgn]
     obtain ⟨ha1, ha2⟩ := pentEdge_align_pos hsgn
-    have heq : edgeMapQuat (pentEdge f k) (2 * s - 1) =
-        (1 - s) • vQ (eRep (pentEdge f k)).1 + s • vQ (eRep (pentEdge f k)).2 := by
-      have hc : clampR (2 * s - 1) = 2 * s - 1 := clampR_eq_self (by linarith) (by linarith)
+    have heq : edgeMapQuat (qF f k) (2 * s - 1) =
+        (1 - s) • vQ (eRep (qF       f k)).1 + s • vQ (eRep (qF       f k)).2 := by
+      have hc : clampR (2 * s - 1) = 2 * s - 1 := qQ             (by linarith) (by linarith)
       simp only [edgeMapQuat, hc]
       have hs' : (2 * s - 1 + 1) / 2 = s := by ring
       rw [hs']
-    have hmul : g (pentEdgeG f k) * edgeMapQuat (pentEdge f k) (2 * s - 1) = Phi f (segPt k s) := by
+    have hmul : g (zd        f k) * edgeMapQuat (qF       f k) (2 * s - 1) = Phi f (segPt k s) := by
       have hms (c : ℝ) (p q : Quat) : p * (c • q) = c • (p * q) := by
         apply Quaternion.ext <;>
           simp only [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul,
             Quaternion.re_smul, Quaternion.imI_smul, Quaternion.imJ_smul, Quaternion.imK_smul, smul_eq_mul] <;>
           ring
       rw [heq, hphi, mul_add, hms, hms, ha1, ha2]
-    exact Quotient.sound ⟨indexEquiv (pentEdgeG f k), Subtype.ext (by
-      change quatToE4 (g (pentEdgeG f k) * e4ToQuat (edgeATilde (pentEdge f k) ![2 * s - 1]).1) =
+    exact Quotient.sound ⟨indexEquiv (zd        f k), Subtype.ext (by
+      change quatToE4 (g (zd f k) * qC (edgeATilde (qF f k) ![2 * s - 1]).1) =
         (PhiATilde f (segPt k s) hmem).1
       dsimp only [edgeATilde, PhiATilde, PhiE4]
       rw [e4ToQuat_quatToE4]
@@ -8069,55 +8069,55 @@ lemma pentA_edge_eq (f : Fin 6) (k : Fin 5) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s �
   · have hf : pentSgn f k = false := Bool.eq_false_iff.mpr hsgn
     rw [if_neg hsgn]
     obtain ⟨ha1, ha2⟩ := pentEdge_align_neg hf
-    have heq : edgeMapQuat (pentEdge f k) (1 - 2 * s) =
-        s • vQ (eRep (pentEdge f k)).1 + (1 - s) • vQ (eRep (pentEdge f k)).2 := by
-      have hc : clampR (1 - 2 * s) = 1 - 2 * s := clampR_eq_self (by linarith) (by linarith)
+    have heq : edgeMapQuat (qF f k) (1 - 2 * s) =
+        s • vQ (eRep (qF       f k)).1 + (1 - s) • vQ (eRep (qF       f k)).2 := by
+      have hc : clampR (1 - 2 * s) = 1 - 2 * s := qQ             (by linarith) (by linarith)
       simp only [edgeMapQuat, hc]
       have hs' : (1 - 2 * s + 1) / 2 = 1 - s := by ring
       rw [hs', show 1 - (1 - s) = s by ring]
-    have hmul : g (pentEdgeG f k) * edgeMapQuat (pentEdge f k) (1 - 2 * s) = Phi f (segPt k s) := by
+    have hmul : g (zd        f k) * edgeMapQuat (qF       f k) (1 - 2 * s) = Phi f (segPt k s) := by
       have hms (c : ℝ) (p q : Quat) : p * (c • q) = c • (p * q) := by
         apply Quaternion.ext <;>
           simp only [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul,
             Quaternion.re_smul, Quaternion.imI_smul, Quaternion.imJ_smul, Quaternion.imK_smul, smul_eq_mul] <;>
           ring
       rw [heq, hphi, mul_add, hms, hms, ha2, ha1, add_comm]
-    exact Quotient.sound ⟨indexEquiv (pentEdgeG f k), Subtype.ext (by
-      change quatToE4 (g (pentEdgeG f k) * e4ToQuat (edgeATilde (pentEdge f k) ![1 - 2 * s]).1) =
+    exact Quotient.sound ⟨indexEquiv (zd        f k), Subtype.ext (by
+      change quatToE4 (g (zd f k) * qC (edgeATilde (qF f k) ![1 - 2 * s]).1) =
         (PhiATilde f (segPt k s) hmem).1
       dsimp only [edgeATilde, PhiATilde, PhiE4]
       rw [e4ToQuat_quatToE4]
       simpa using congrArg quatToE4 hmul)⟩
 
-lemma pentA_sphere_mem_A1 {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
+lemma qG {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
     pentA f p ∈ A1 := by
-  obtain ⟨k, s, hs0, hs1, rfl⟩ := sphere_mem_exists_segPt hp
-  rw [pentA_edge_eq f k hs0 hs1]
+  obtain ⟨k, s, hs0, hs1, rfl⟩ := zc hp
+  rw [zY f k hs0 hs1]
   split_ifs
-  · refine Set.mem_iUnion.mpr ⟨pentEdge f k, ![2 * s - 1], ?_, rfl⟩
-    rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+  · refine Set.mem_iUnion.mpr ⟨qF f k, ![2 * s - 1], ?_, rfl⟩
+    rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
     exact abs_le.mpr ⟨by linarith, by linarith⟩
-  · refine Set.mem_iUnion.mpr ⟨pentEdge f k, ![1 - 2 * s], ?_, rfl⟩
-    rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+  · refine Set.mem_iUnion.mpr ⟨qF f k, ![1 - 2 * s], ?_, rfl⟩
+    rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-lemma vertA_injective : Function.Injective vertA := by
+lemma zu              : Function.Injective vertA := by
   intro u1 u2 heq
   obtain ⟨q, hq⟩ := Quotient.exact heq
-  obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+  obtain ⟨a, ha⟩ := qj.mp q.2
   have hmul : g a * vQ (vRep u2) = vQ (vRep u1) := by
-    have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde u2).1)) =
-        e4ToQuat (vertATilde u1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+    have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde u2).1)) =
+        qC (vertATilde u1).1 := congrArg (fun z : ATilde => qC z.1) hq
     simpa [vertATilde, ha] using hq'
   exact (vRep_orbit_unique u2 u1 a hmul).1.symm
 
-lemma pentV_vOrb_injective (f : Fin 6) : Function.Injective (fun k : Fin 5 => vOrb (pentV f k)) := by
+lemma zz                   (f : Fin 6) : Function.Injective (fun k : Fin 5 => vOrb (pentV f k)) := by
   have hc : ∀ f : Fin 6, ∀ k1 k2 : Fin 5, vOrb (pentV f k1) = vOrb (pentV f k2) → k1 = k2 := by
     decide +kernel
   exact fun _ _ h => hc f _ _ h
 
-lemma pentEdge_injective (f : Fin 6) : Function.Injective (pentEdge f) := by
-  have hc : ∀ f : Fin 6, ∀ k1 k2 : Fin 5, pentEdge f k1 = pentEdge f k2 → k1 = k2 := by
+lemma pentEdge_injective (f : Fin 6) : Function.Injective (qF       f) := by
+  have hc : ∀ f : Fin 6, ∀ k1 k2 : Fin 5, qF       f k1 = qF       f k2 → k1 = k2 := by
     decide +kernel
   exact fun _ _ h => hc f _ _ h
 
@@ -8127,63 +8127,63 @@ lemma mulFin_injective_left (a : Fin 120) : Function.Injective (mulFin a) := by
   rw [← g_mul, ← g_mul] at hg
   have hnz : g a ≠ 0 := fun h0 => by
     have hn := g_normSq a; rw [h0, map_zero] at hn; norm_num at hn
-  exact g_injective (mul_left_cancel₀ hnz hg)
+  exact qz (mul_left_cancel₀ hnz hg)
 
-lemma edgeA_ball_ne_vertA (e : Fin 10) {t : Fin 1 → ℝ} (ht : t ∈ ball (0 : Fin 1 → ℝ) 1) (u : Fin 5) :
+lemma qM (e : Fin 10) {t : Fin 1 → ℝ} (ht : t ∈ ball (0 : Fin 1 → ℝ) 1) (u : Fin 5) :
     edgeA e t ≠ vertA u := by
   intro heq
   change pA (edgeATilde e t) = vertA u at heq
   obtain ⟨q, hq⟩ := Quotient.exact heq
-  obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+  obtain ⟨a, ha⟩ := qj.mp q.2
   have hmul : g a * vQ (vRep u) = edgeMapQuat e (t 0) := by
-    have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (vertATilde u).1)) =
-        e4ToQuat (edgeATilde e t).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+    have hq' : qC (quatToE4 ((q.1 : Quat) * qC (vertATilde u).1)) =
+        qC (edgeATilde e t).1 := congrArg (fun z : ATilde => qC z.1) hq
     simpa [vertATilde, edgeATilde, ha] using hq'
-  refine vRep_orbit_disjoint_eTight u e a (fun b hb => ?_)
-  rw [← edgeMapQuat_ball_tight_iff e ht, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-  exact vQ_tight_mem hb
+  refine zA u e a (fun b hb => ?_)
+  rw [← qh e ht, ← hmul, ← g_mul, qg (g_mem_G a)]
+  exact qX hb
 
-lemma edgeA_ball_disjoint {e1 e2 : Fin 10} (hne : e1 ≠ e2) {t1 t2 : Fin 1 → ℝ}
+lemma zG {e1 e2 : Fin 10} (hne : e1 ≠ e2) {t1 t2 : Fin 1 → ℝ}
     (ht1 : t1 ∈ ball (0 : Fin 1 → ℝ) 1) (ht2 : t2 ∈ ball (0 : Fin 1 → ℝ) 1) :
     edgeA e1 t1 ≠ edgeA e2 t2 := by
   intro heq
   change pA (edgeATilde e1 t1) = pA (edgeATilde e2 t2) at heq
   obtain ⟨q, hq⟩ := Quotient.exact heq
-  obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+  obtain ⟨a, ha⟩ := qj.mp q.2
   have hmul : g a * edgeMapQuat e2 (t2 0) = edgeMapQuat e1 (t1 0) := by
-    have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (edgeATilde e2 t2).1)) =
-        e4ToQuat (edgeATilde e1 t1).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+    have hq' : qC (quatToE4 ((q.1 : Quat) * qC (edgeATilde e2 t2).1)) =
+        qC (edgeATilde e1 t1).1 := congrArg (fun z : ATilde => qC z.1) hq
     simpa [edgeATilde, ha] using hq'
   have heq' := eTight_orbit_unique e2 e1 a (fun b hb => by
-    rw [← edgeMapQuat_ball_tight_iff e1 ht1, ← hmul, ← g_mul, qInner_mul_left (g_mem_G a)]
-    exact (edgeMapQuat_ball_tight_iff e2 ht2 b).mpr hb)
+    rw [← qh e1 ht1, ← hmul, ← g_mul, qg (g_mem_G a)]
+    exact (qh e2 ht2 b).mpr hb)
   exact hne heq'.1.symm
 
 lemma edgeMapQuat_tight_of_eTight (e : Fin 10) (t : ℝ) {b : Fin 120} (hb : b ∈ eTight e) :
     qInner (edgeMapQuat e t) (g b) = phiVal ^ 2 := by
   have hb' := Finset.mem_inter.mp hb
   dsimp [edgeMapQuat]
-  rw [qInner_add_left, qInner_smul_left, qInner_smul_left, vQ_tight_mem hb'.1, vQ_tight_mem hb'.2]
+  rw [qb, qI, qI, qX hb'.1, qX hb'.2]
   ring
 
-lemma pentA_ball_ne_A1 {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ ball (0 : Fin 2 → ℝ) 1)
+lemma zD {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ ball (0 : Fin 2 → ℝ) 1)
     {a : A} (ha : a ∈ A1) : pentA f p ≠ a := by
   intro heq
   obtain ⟨e, t, _, rfl⟩ := Set.mem_iUnion.mp ha
-  rw [pentA_apply_mem f (Metric.ball_subset_closedBall hp)] at heq
+  rw [zg f (Metric.ball_subset_closedBall hp)] at heq
   change pA (PhiATilde f p _) = pA (edgeATilde e t) at heq
   obtain ⟨q, hq⟩ := Quotient.exact heq
-  obtain ⟨c, hc⟩ := mem_G_iff.mp q.2
+  obtain ⟨c, hc⟩ := qj.mp q.2
   have hmul : g c * edgeMapQuat e (t 0) = Phi f p := by
-    have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (edgeATilde e t).1)) =
-        e4ToQuat (PhiATilde f p _).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+    have hq' : qC (quatToE4 ((q.1 : Quat) * qC (edgeATilde e t).1)) =
+        qC (PhiATilde f p _).1 := congrArg (fun z : ATilde => qC z.1) hq
     simpa [edgeATilde, PhiATilde, PhiE4, hc] using hq'
   have hsub : ∀ b ∈ eTight e, mulFin c b ∈ ({0, repF f} : Finset (Fin 120)) := by
     intro b hb
     have hq1 : qInner (Phi f p) (g (mulFin c b)) = phiVal ^ 2 := by
-      rw [← hmul, ← g_mul, qInner_mul_left (g_mem_G c)]
+      rw [← hmul, ← g_mul, qg (g_mem_G c)]
       exact edgeMapQuat_tight_of_eTight e (t 0) hb
-    rcases (Phi_ball_tight_iff f hp (mulFin c b)).mp hq1 with h0 | hF
+    rcases (zq f hp (mulFin c b)).mp hq1 with h0 | hF
     · simp [h0]
     · simp [hF]
   have hcard : (eTight e).card ≤ ({0, repF f} : Finset (Fin 120)).card :=
@@ -8193,208 +8193,208 @@ lemma pentA_ball_ne_A1 {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ ball (0 : Fin
   have h2 : ({0, repF f} : Finset (Fin 120)).card ≤ 2 := Finset.card_le_two
   omega
 
-lemma pentA_ball_injOn (f1 f2 : Fin 6) {p1 p2 : Fin 2 → ℝ}
+lemma zl (f1 f2 : Fin 6) {p1 p2 : Fin 2 → ℝ}
     (hp1 : p1 ∈ ball (0 : Fin 2 → ℝ) 1) (hp2 : p2 ∈ closedBall (0 : Fin 2 → ℝ) 1)
     (heq : pentA f1 p1 = pentA f2 p2) : f1 = f2 ∧ p1 = p2 := by
   have hp2_ball : p2 ∈ ball (0 : Fin 2 → ℝ) 1 := by
     rcases lt_or_eq_of_le (Metric.mem_closedBall.mp hp2) with hlt | hsp
     · exact hlt
-    · exfalso; exact pentA_ball_ne_A1 hp1 (pentA_sphere_mem_A1 (Metric.mem_sphere.mpr hsp)) heq
-  rw [pentA_apply_mem f1 (Metric.ball_subset_closedBall hp1),
-      pentA_apply_mem f2 (Metric.ball_subset_closedBall hp2_ball)] at heq
+    · exfalso; exact zD hp1 (qG (Metric.mem_sphere.mpr hsp)) heq
+  rw [zg f1 (Metric.ball_subset_closedBall hp1),
+      zg f2 (Metric.ball_subset_closedBall hp2_ball)] at heq
   obtain ⟨q, hq⟩ := Quotient.exact heq
-  obtain ⟨a, ha⟩ := mem_G_iff.mp q.2
+  obtain ⟨a, ha⟩ := qj.mp q.2
   have hmul : g a * Phi f2 p2 = Phi f1 p1 := by
-    have hq' : e4ToQuat (quatToE4 ((q.1 : Quat) * e4ToQuat (PhiATilde f2 p2 _).1)) =
-        e4ToQuat (PhiATilde f1 p1 _).1 := congrArg (fun z : ATilde => e4ToQuat z.1) hq
+    have hq' : qC (quatToE4 ((q.1 : Quat) * qC (PhiATilde f2 p2 _).1)) =
+        qC (PhiATilde f1 p1 _).1 := congrArg (fun z : ATilde => qC z.1) hq
     simpa [PhiATilde, PhiE4, ha] using hq'
-  have hmz : mulFin a 0 = a := g_injective (by rw [← g_mul, g_one, mul_one])
+  have hmz : mulFin a 0 = a := qz          (by rw [← g_mul, g_one, mul_one])
   have ha_mem : a = 0 ∨ a = repF f1 := by
-    rw [← Phi_ball_tight_iff f1 hp1 a, ← hmz, ← g_mul, ← hmul, qInner_mul_left (g_mem_G a)]
-    exact (Phi_ball_tight_iff f2 hp2_ball 0).mpr (Or.inl rfl)
+    rw [← zq f1 hp1 a, ← hmz, ← g_mul, ← hmul, qg (g_mem_G a)]
+    exact (zq f2 hp2_ball 0).mpr (Or.inl rfl)
   have hm_mem : mulFin a (repF f2) = 0 ∨ mulFin a (repF f2) = repF f1 := by
-    rw [← Phi_ball_tight_iff f1 hp1 (mulFin a (repF f2)), ← g_mul, ← hmul,
-      qInner_mul_left (g_mem_G a)]
-    exact (Phi_ball_tight_iff f2 hp2_ball (repF f2)).mpr (Or.inr rfl)
+    rw [← zq f1 hp1 (mulFin a (repF f2)), ← g_mul, ← hmul,
+      qg (g_mem_G a)]
+    exact (zq f2 hp2_ball (repF f2)).mpr (Or.inr rfl)
   obtain ⟨hf_eq, ha0⟩ := fTight_orbit_unique f2 f1 a ha_mem hm_mem
   subst hf_eq
   rw [ha0, g_one, one_mul] at hmul
   exact ⟨rfl, (Phi_injective f2 hmul).symm⟩
 
-theorem pentA_injOn_closedBall (f : Fin 6) : Set.InjOn (pentA f) (closedBall (0 : Fin 2 → ℝ) 1) := by
+theorem zQ                     (f : Fin 6) : Set.InjOn (pentA f) (closedBall (0 : Fin 2 → ℝ) 1) := by
   intro p1 hp1 p2 hp2 heq
   rcases lt_or_eq_of_le (Metric.mem_closedBall.mp hp1) with h1b | h1s
-  · exact (pentA_ball_injOn f f h1b hp2 heq).2
+  · exact (zl f f h1b hp2 heq).2
   · rcases lt_or_eq_of_le (Metric.mem_closedBall.mp hp2) with h2b | h2s
-    · exact (pentA_ball_injOn f f h2b hp1 heq.symm).2.symm
-    · obtain ⟨k1, s1, hs10, hs11, rfl⟩ := sphere_mem_exists_segPt (Metric.mem_sphere.mpr h1s)
-      obtain ⟨k2, s2, hs20, hs21, rfl⟩ := sphere_mem_exists_segPt (Metric.mem_sphere.mpr h2s)
+    · exact (zl f f h2b hp1 heq.symm).2.symm
+    · obtain ⟨k1, s1, hs10, hs11, rfl⟩ := zc (Metric.mem_sphere.mpr h1s)
+      obtain ⟨k2, s2, hs20, hs21, rfl⟩ := zc (Metric.mem_sphere.mpr h2s)
       by_cases hk : k1 = k2
       · subst hk
-        rw [pentA_edge_eq f k1 hs10 hs11, pentA_edge_eq f k1 hs20 hs21] at heq
+        rw [zY f k1 hs10 hs11, zY f k1 hs20 hs21] at heq
         by_cases hsgn : pentSgn f k1 = true
         · simp only [if_pos hsgn] at heq
           have ht1 : ![2 * s1 - 1] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+            rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
             exact abs_le.mpr ⟨by linarith, by linarith⟩
           have ht2 : ![2 * s2 - 1] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+            rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
             exact abs_le.mpr ⟨by linarith, by linarith⟩
-          have hts := congrFun (edgeA_injOn_closedBall (pentEdge f k1) ht1 ht2 heq) 0
+          have hts := congrFun (zS (qF f k1) ht1 ht2 heq) 0
           simp only [Matrix.cons_val_zero] at hts
           rw [show s1 = s2 by linarith]
         · simp only [if_neg hsgn] at heq
           have ht1 : ![1 - 2 * s1] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+            rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
             exact abs_le.mpr ⟨by linarith, by linarith⟩
           have ht2 : ![1 - 2 * s2] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-            rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+            rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
             exact abs_le.mpr ⟨by linarith, by linarith⟩
-          have hts := congrFun (edgeA_injOn_closedBall (pentEdge f k1) ht1 ht2 heq) 0
+          have hts := congrFun (zS (qF f k1) ht1 ht2 heq) 0
           simp only [Matrix.cons_val_zero] at hts
           rw [show s1 = s2 by linarith]
-      · have hene : pentEdge f k1 ≠ pentEdge f k2 := fun h => hk (pentEdge_injective f h)
+      · have hene : qF f k1 ≠ qF f k2 := fun h => hk (pentEdge_injective f h)
         have hbd1 : s1 = 0 ∨ s1 = 1 := by
           by_contra hs1'
           push Not at hs1'
           have hlt0 : 0 < s1 := lt_of_le_of_ne hs10 (Ne.symm hs1'.1)
           have hlt1 : s1 < 1 := lt_of_le_of_ne hs11 hs1'.2
-          rw [pentA_edge_eq f k1 hs10 hs11, pentA_edge_eq f k2 hs20 hs21] at heq
+          rw [zY f k1 hs10 hs11, zY f k2 hs20 hs21] at heq
           split_ifs at heq with g1 g2
           · have hb1 : ![2 * s1 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             by_cases hm2 : s2 = 0 ∨ s2 = 1
             · rcases hm2 with rfl | rfl
-              · rw [show edgeA (pentEdge f k2) ![2 * 0 - 1] = vertA (eEnd (pentEdge f k2)).1 from
-                    edgeATilde_neg_one (pentEdge f k2) (by simp)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
-              · rw [show edgeA (pentEdge f k2) ![2 * 1 - 1] = vertA (eEnd (pentEdge f k2)).2 from
-                    edgeATilde_pos_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![2 * 0 - 1] = vertA (eEnd (qF f k2)).1 from
+                    qe                 (qF       f k2) (by simp)] at heq
+                exact qM (qF f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![2 * 1 - 1] = vertA (eEnd (qF f k2)).2 from
+                    qT                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
             · push Not at hm2
               have hb2 : ![2 * s2 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-                rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+                rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
                 exact abs_lt.mpr ⟨by linarith [lt_of_le_of_ne hs20 (Ne.symm hm2.1)],
                   by linarith [lt_of_le_of_ne hs21 hm2.2]⟩
-              exact edgeA_ball_disjoint hene hb1 hb2 heq
+              exact zG hene hb1 hb2 heq
           · have hb1 : ![2 * s1 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             by_cases hm2 : s2 = 0 ∨ s2 = 1
             · rcases hm2 with rfl | rfl
-              · rw [show edgeA (pentEdge f k2) ![1 - 2 * 0] = vertA (eEnd (pentEdge f k2)).2 from
-                    edgeATilde_pos_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
-              · rw [show edgeA (pentEdge f k2) ![1 - 2 * 1] = vertA (eEnd (pentEdge f k2)).1 from
-                    edgeATilde_neg_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![1 - 2 * 0] = vertA (eEnd (qF f k2)).2 from
+                    qT                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![1 - 2 * 1] = vertA (eEnd (qF f k2)).1 from
+                    qe                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
             · push Not at hm2
               have hb2 : ![1 - 2 * s2] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-                rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+                rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
                 exact abs_lt.mpr ⟨by linarith [lt_of_le_of_ne hs21 hm2.2],
                   by linarith [lt_of_le_of_ne hs20 (Ne.symm hm2.1)]⟩
-              exact edgeA_ball_disjoint hene hb1 hb2 heq
+              exact zG hene hb1 hb2 heq
           · have hb1 : ![1 - 2 * s1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             by_cases hm2 : s2 = 0 ∨ s2 = 1
             · rcases hm2 with rfl | rfl
-              · rw [show edgeA (pentEdge f k2) ![2 * 0 - 1] = vertA (eEnd (pentEdge f k2)).1 from
-                    edgeATilde_neg_one (pentEdge f k2) (by simp)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
-              · rw [show edgeA (pentEdge f k2) ![2 * 1 - 1] = vertA (eEnd (pentEdge f k2)).2 from
-                    edgeATilde_pos_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![2 * 0 - 1] = vertA (eEnd (qF f k2)).1 from
+                    qe                 (qF       f k2) (by simp)] at heq
+                exact qM (qF f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![2 * 1 - 1] = vertA (eEnd (qF f k2)).2 from
+                    qT                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
             · push Not at hm2
               have hb2 : ![2 * s2 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-                rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+                rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
                 exact abs_lt.mpr ⟨by linarith [lt_of_le_of_ne hs20 (Ne.symm hm2.1)],
                   by linarith [lt_of_le_of_ne hs21 hm2.2]⟩
-              exact edgeA_ball_disjoint hene hb1 hb2 heq
+              exact zG hene hb1 hb2 heq
           · have hb1 : ![1 - 2 * s1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             by_cases hm2 : s2 = 0 ∨ s2 = 1
             · rcases hm2 with rfl | rfl
-              · rw [show edgeA (pentEdge f k2) ![1 - 2 * 0] = vertA (eEnd (pentEdge f k2)).2 from
-                    edgeATilde_pos_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
-              · rw [show edgeA (pentEdge f k2) ![1 - 2 * 1] = vertA (eEnd (pentEdge f k2)).1 from
-                    edgeATilde_neg_one (pentEdge f k2) (by norm_num)] at heq
-                exact edgeA_ball_ne_vertA (pentEdge f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![1 - 2 * 0] = vertA (eEnd (qF f k2)).2 from
+                    qT                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
+              · rw [show edgeA (qF f k2) ![1 - 2 * 1] = vertA (eEnd (qF f k2)).1 from
+                    qe                 (qF       f k2) (by norm_num)] at heq
+                exact qM (qF f k1) hb1 _ heq
             · push Not at hm2
               have hb2 : ![1 - 2 * s2] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-                rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+                rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
                 exact abs_lt.mpr ⟨by linarith [lt_of_le_of_ne hs21 hm2.2],
                   by linarith [lt_of_le_of_ne hs20 (Ne.symm hm2.1)]⟩
-              exact edgeA_ball_disjoint hene hb1 hb2 heq
+              exact zG hene hb1 hb2 heq
         have hbd2 : s2 = 0 ∨ s2 = 1 := by
           by_contra hs2'
           push Not at hs2'
           have hlt0 : 0 < s2 := lt_of_le_of_ne hs20 (Ne.symm hs2'.1)
           have hlt1 : s2 < 1 := lt_of_le_of_ne hs21 hs2'.2
-          rw [pentA_edge_eq f k1 hs10 hs11, pentA_edge_eq f k2 hs20 hs21] at heq
+          rw [zY f k1 hs10 hs11, zY f k2 hs20 hs21] at heq
           split_ifs at heq with g1 g2
           · have hb2 : ![2 * s2 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             rcases hbd1 with rfl | rfl
-            · rw [show edgeA (pentEdge f k1) ![2 * 0 - 1] = vertA (eEnd (pentEdge f k1)).1 from
-                  edgeATilde_neg_one (pentEdge f k1) (by simp)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
-            · rw [show edgeA (pentEdge f k1) ![2 * 1 - 1] = vertA (eEnd (pentEdge f k1)).2 from
-                  edgeATilde_pos_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![2 * 0 - 1] = vertA (eEnd (qF f k1)).1 from
+                  qe                 (qF       f k1) (by simp)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![2 * 1 - 1] = vertA (eEnd (qF f k1)).2 from
+                  qT                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
           · have hb2 : ![1 - 2 * s2] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             rcases hbd1 with rfl | rfl
-            · rw [show edgeA (pentEdge f k1) ![2 * 0 - 1] = vertA (eEnd (pentEdge f k1)).1 from
-                  edgeATilde_neg_one (pentEdge f k1) (by simp)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
-            · rw [show edgeA (pentEdge f k1) ![2 * 1 - 1] = vertA (eEnd (pentEdge f k1)).2 from
-                  edgeATilde_pos_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![2 * 0 - 1] = vertA (eEnd (qF f k1)).1 from
+                  qe                 (qF       f k1) (by simp)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![2 * 1 - 1] = vertA (eEnd (qF f k1)).2 from
+                  qT                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
           · have hb2 : ![2 * s2 - 1] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             rcases hbd1 with rfl | rfl
-            · rw [show edgeA (pentEdge f k1) ![1 - 2 * 0] = vertA (eEnd (pentEdge f k1)).2 from
-                  edgeATilde_pos_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
-            · rw [show edgeA (pentEdge f k1) ![1 - 2 * 1] = vertA (eEnd (pentEdge f k1)).1 from
-                  edgeATilde_neg_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![1 - 2 * 0] = vertA (eEnd (qF f k1)).2 from
+                  qT                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![1 - 2 * 1] = vertA (eEnd (qF f k1)).1 from
+                  qe                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
           · have hb2 : ![1 - 2 * s2] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-              rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+              rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
               exact abs_lt.mpr ⟨by linarith, by linarith⟩
             rcases hbd1 with rfl | rfl
-            · rw [show edgeA (pentEdge f k1) ![1 - 2 * 0] = vertA (eEnd (pentEdge f k1)).2 from
-                  edgeATilde_pos_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
-            · rw [show edgeA (pentEdge f k1) ![1 - 2 * 1] = vertA (eEnd (pentEdge f k1)).1 from
-                  edgeATilde_neg_one (pentEdge f k1) (by norm_num)] at heq
-              exact edgeA_ball_ne_vertA (pentEdge f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![1 - 2 * 0] = vertA (eEnd (qF f k1)).2 from
+                  qT                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
+            · rw [show edgeA (qF f k1) ![1 - 2 * 1] = vertA (eEnd (qF f k1)).1 from
+                  qe                 (qF       f k1) (by norm_num)] at heq
+              exact qM (qF f k2) hb2 _ heq.symm
         rcases hbd1 with rfl | rfl <;> rcases hbd2 with rfl | rfl
         · simp only [segPt, sub_zero, one_smul, zero_smul, add_zero] at heq ⊢
           rw [pentA_qVert, pentA_qVert] at heq
-          have hm := pentV_vOrb_injective f (vertA_injective heq)
+          have hm := zz f (zu heq)
           rw [hm]
         · simp only [segPt, sub_zero, one_smul, zero_smul, add_zero, sub_self, zero_add] at heq ⊢
           rw [pentA_qVert, pentA_qVert] at heq
-          have hm := pentV_vOrb_injective f (vertA_injective heq)
+          have hm := zz f (zu heq)
           rw [hm]
         · simp only [segPt, sub_self, zero_smul, one_smul, zero_add, sub_zero, add_zero] at heq ⊢
           rw [pentA_qVert, pentA_qVert] at heq
-          have hm := pentV_vOrb_injective f (vertA_injective heq)
+          have hm := zz f (zu heq)
           rw [hm]
         · simp only [segPt, sub_self, zero_smul, one_smul, zero_add] at heq ⊢
           rw [pentA_qVert, pentA_qVert] at heq
-          have hm := pentV_vOrb_injective f (vertA_injective heq)
+          have hm := zz f (zu heq)
           rw [hm]
 
-theorem A_covered_by_pentA (a : A) :
+theorem qv (a : A) :
     ∃ (f : Fin 6) (p : Fin 2 → ℝ), p ∈ closedBall (0 : Fin 2 → ℝ) 1 ∧ pentA f p = a := by
   obtain ⟨x, rfl⟩ := Quotient.exists_rep a
   obtain ⟨hle, a1, a2, hne, ha1, ha2⟩ := x.2
@@ -8407,21 +8407,21 @@ theorem A_covered_by_pentA (a : A) :
   have qInner_inv_left (c : Fin 120) (x0 y : Quat) :
       qInner (g (invFin c) * x0) y = qInner x0 (g c * y) := by
     conv_lhs => rw [show y = g (invFin c) * (g c * y) by rw [← mul_assoc, hstar_mul c, one_mul]]
-    exact qInner_mul_left (g_mem_G (invFin c)) x0 (g c * y)
-  let x' : Quat := g (invFin a1) * e4ToQuat x.1
+    exact qg (g_mem_G (invFin c)) x0 (g c * y)
+  let x' : Quat := g (invFin a1) * qC x.1
   let b : Fin 120 := mulFin (invFin a1) a2
   have hre : x'.re = phiVal ^ 2 := by
     rw [← qInner_one]
     dsimp [x']
-    rw [qInner_inv_left a1 (e4ToQuat x.1) 1, mul_one]
+    rw [qInner_inv_left a1 (qC x.1) 1, mul_one]
     exact ha1
   have hle' (c : Fin 120) : qInner x' (g c) ≤ phiVal ^ 2 := by
     dsimp [x']
-    rw [qInner_inv_left a1 (e4ToQuat x.1) (g c), g_mul]
+    rw [qInner_inv_left a1 (qC x.1) (g c), g_mul]
     exact hle (mulFin a1 c)
   have hb_eq : qInner x' (g b) = phiVal ^ 2 := by
     dsimp [x', b]
-    rw [qInner_inv_left a1 (e4ToQuat x.1) (g (mulFin (invFin a1) a2))]
+    rw [qInner_inv_left a1 (qC x.1) (g (mulFin (invFin a1) a2))]
     rw [← g_mul, ← mul_assoc, hmul_star a1, one_mul]
     exact ha2
   have hb_ne : b ≠ 0 := by
@@ -8432,7 +8432,7 @@ theorem A_covered_by_pentA (a : A) :
     rw [← g_mul] at hg
     have hmul := congrArg (fun z => g a1 * z) hg
     simp only [mul_one, ← mul_assoc, hmul_star a1, one_mul] at hmul
-    exact g_injective hmul.symm
+    exact qz hmul.symm
   let u : Fin 3 → ℝ := ![x'.imI, x'.imJ, x'.imK]
   have himDot (q : Quat) : qInner x' q = x'.re * q.re + imDot u q := by
     rw [qInner, imDot, Fin.sum_univ_three]
@@ -8442,54 +8442,54 @@ theorem A_covered_by_pentA (a : A) :
   have hu : ∀ q ∈ N12, imDot u q ≤ 1 / 2 := by
     intro q hq
     obtain ⟨hqG, hqre⟩ := mem_N12_iff.mp hq
-    obtain ⟨c, rfl⟩ := mem_G_iff.mp hqG
+    obtain ⟨c, rfl⟩ := qj.mp hqG
     have hqc := hle' c
     rw [himDot, hre, hqre] at hqc
     nlinarith [phiVal_sq]
   have hgb_mem : g b ∈ N12 := by
     by_contra hnot
-    have hlt := nonneighbor_strict u hu (g_mem_G b) (fun h => hb_ne (g_injective (by simpa [g_one] using h))) hnot
+    have hlt := nonneighbor_strict u hu (g_mem_G b) (fun h => hb_ne (qz          (by simpa [g_one] using h))) hnot
     rw [himDot, hre] at hb_eq
     linarith [hb_eq, hlt]
-  have hb_ind : b ∈ neighborIndices := by
+  have hb_ind : b ∈ zK              := by
     obtain ⟨c, hc, hgc⟩ := Finset.mem_map.mp hgb_mem
-    rwa [g_injective hgc] at hc
+    rwa [qz hgc] at hc
   obtain ⟨f, hf | hf⟩ := neighborIndices_to_repF b hb_ind
   · have hb_F : qInner x' (g (repF f)) = phiVal ^ 2 := by rwa [← hf]
     obtain ⟨p, hp, hPhi⟩ := Phi_surjOn_pentagon f x' (by simpa [qInner_one] using hre) hb_F hle'
     refine ⟨f, p, hp, ?_⟩
-    rw [pentA_apply_mem f hp]
+    rw [zg f hp]
     exact Quotient.sound ⟨indexEquiv (invFin a1), Subtype.ext (by
-      change quatToE4 (g (invFin a1) * e4ToQuat x.1) = (PhiATilde f p hp).1
+      change quatToE4 (g (invFin a1) * qC x.1) = (PhiATilde f p hp).1
       dsimp only [PhiATilde, PhiE4]
       rw [hPhi])⟩
   · let y' : Quat := g (repF f) * x'
     have hy_one : qInner y' 1 = phiVal ^ 2 := by
       dsimp [y']
       have h1 : (1 : Quat) = g (repF f) * g (invFin (repF f)) := (hmul_star (repF f)).symm
-      rw [h1, qInner_mul_left (g_mem_G (repF f)), ← hf]
+      rw [h1, qg (g_mem_G (repF f)), ← hf]
       exact hb_eq
     have hy_F : qInner y' (g (repF f)) = phiVal ^ 2 := by
       dsimp [y']
       have hrf : g (repF f) = g (repF f) * (1 : Quat) := (mul_one _).symm
       conv_lhs => arg 2; rw [hrf]
-      rw [qInner_mul_left (g_mem_G (repF f)), qInner_one]
+      rw [qg (g_mem_G (repF f)), qInner_one]
       exact hre
     have hy_le (c : Fin 120) : qInner y' (g c) ≤ phiVal ^ 2 := by
       dsimp [y']
       have hc : g c = g (repF f) * (g (invFin (repF f)) * g c) := by
         rw [← mul_assoc, hmul_star (repF f), one_mul]
       conv_lhs => rw [hc]
-      rw [qInner_mul_left (g_mem_G (repF f)), g_mul]
+      rw [qg (g_mem_G (repF f)), g_mul]
       exact hle' (mulFin (invFin (repF f)) c)
     obtain ⟨p, hp, hPhi⟩ := Phi_surjOn_pentagon f y' hy_one hy_F hy_le
     refine ⟨f, p, hp, ?_⟩
-    rw [pentA_apply_mem f hp]
+    rw [zg f hp]
     let d : Fin 120 := mulFin (repF f) (invFin a1)
-    have hd : g d * e4ToQuat x.1 = y' := by
+    have hd : g d * qC       x.1 = y' := by
       dsimp [d, y', x']; rw [← g_mul, mul_assoc]
     exact Quotient.sound ⟨indexEquiv d, Subtype.ext (by
-      change quatToE4 (g d * e4ToQuat x.1) = (PhiATilde f p hp).1
+      change quatToE4 (g d * qC x.1) = (PhiATilde f p hp).1
       dsimp only [PhiATilde, PhiE4]
       rw [hd, hPhi])⟩
 
@@ -8498,7 +8498,7 @@ theorem A_covered_by_pentA (a : A) :
 noncomputable def edgeHomeo (e : Fin 10) :
     closedBall (0 : Fin 1 → ℝ) 1 ≃ₜ (edgeA e '' closedBall (0 : Fin 1 → ℝ) 1) :=
   let eqv : closedBall (0 : Fin 1 → ℝ) 1 ≃ (edgeA e '' closedBall (0 : Fin 1 → ℝ) 1) :=
-    Equiv.Set.imageOfInjOn (edgeA e) (closedBall (0 : Fin 1 → ℝ) 1) (edgeA_injOn_closedBall e)
+    Equiv.Set.imageOfInjOn (edgeA e) (closedBall (0 : Fin 1 → ℝ) 1) (zS e)
   haveI : CompactSpace (closedBall (0 : Fin 1 → ℝ) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   Continuous.homeoOfEquivCompactToT2 (f := eqv)
@@ -8507,7 +8507,7 @@ noncomputable def edgeHomeo (e : Fin 10) :
 noncomputable def pentHomeo (f : Fin 6) :
     closedBall (0 : Fin 2 → ℝ) 1 ≃ₜ (pentA f '' closedBall (0 : Fin 2 → ℝ) 1) :=
   let eqv : closedBall (0 : Fin 2 → ℝ) 1 ≃ (pentA f '' closedBall (0 : Fin 2 → ℝ) 1) :=
-    Equiv.Set.imageOfInjOn (pentA f) (closedBall (0 : Fin 2 → ℝ) 1) (pentA_injOn_closedBall f)
+    Equiv.Set.imageOfInjOn (pentA f) (closedBall (0 : Fin 2 → ℝ) 1) (zQ f)
   haveI : CompactSpace (closedBall (0 : Fin 2 → ℝ) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   Continuous.homeoOfEquivCompactToT2 (f := eqv)
@@ -8551,7 +8551,7 @@ noncomputable def partialEquivOfInjOnClosedBall {n : ℕ} (f : C(Fin n → ℝ, 
       exact congrArg Subtype.val (h.right_inv ⟨f t, hcb⟩) }
 
 open Classical in
-lemma partialEquivOfInjOnClosedBall_continuousOn_symm {n : ℕ} (f : C(Fin n → ℝ, X))
+lemma qo {n : ℕ} (f : C(Fin n → ℝ, X))
     (hinj : Set.InjOn f (closedBall (0 : Fin n → ℝ) 1)) :
     ContinuousOn (partialEquivOfInjOnClosedBall f hinj).symm (partialEquivOfInjOnClosedBall f hinj).target := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -8571,7 +8571,7 @@ lemma partialEquivOfInjOnClosedBall_continuousOn_symm {n : ℕ} (f : C(Fin n →
   rw [hsub]
   exact continuous_subtype_val.comp (h.symm.continuous.comp (continuous_subtype_val.subtype_mk _))
 
-lemma inlX_injective : Function.Injective inlX := by
+lemma qw             : Function.Injective inlX := by
   intro a1 a2 h
   exact Quotient.exact h
 
@@ -8586,57 +8586,57 @@ noncomputable def coneEdgeMap (u : Fin 5) : C(Fin 1 → ℝ, X) :=
   ⟨fun t => coneX (⟨vertA u, vertA_mem_A1 u⟩,
       ⟨(clampR (t 0) + 1) / 2, by have := clampR_bounds (t 0); constructor <;> linarith⟩),
     coneX.continuous.comp (continuous_const.prodMk (Continuous.subtype_mk
-      (((continuous_clampR.comp (continuous_apply 0)).add continuous_const).div_const 2) _))⟩
+      (((xA.comp (continuous_apply 0)).add continuous_const).div_const 2) _))⟩
 
 lemma coneEdgeMap_injOn (u : Fin 5) : Set.InjOn (coneEdgeMap u) (closedBall (0 : Fin 1 → ℝ) 1) := by
   intro t1 ht1 t2 ht2 heq
   have hh := congrArg (fun x => (heightX x).1) heq
   change (clampR (t1 0) + 1) / 2 = (clampR (t2 0) + 1) / 2 at hh
-  rw [Metric.mem_closedBall, dist_zero_fin1_eq] at ht1 ht2
+  rw [Metric.mem_closedBall, qD] at ht1 ht2
   have hc1 := abs_le.mp ht1
   have hc2 := abs_le.mp ht2
-  rw [clampR_eq_self hc1.1 hc1.2, clampR_eq_self hc2.1 hc2.2] at hh
+  rw [qQ hc1.1 hc1.2, qQ hc2.1 hc2.2] at hh
   have ht0 : t1 0 = t2 0 := by linarith
   ext i; fin_cases i; exact ht0
 
 private noncomputable def coneCellA1 (e : Fin 10) (p : Fin 2 → ℝ) : A1 :=
   ⟨edgeA e ![clampR (p 0)],
     Set.mem_iUnion.mpr ⟨e, ![clampR (p 0)], by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr (clampR_bounds (p 0)), rfl⟩⟩
 
 private lemma continuous_coneCellA1 (e : Fin 10) : Continuous (coneCellA1 e) := by
   refine Continuous.subtype_mk ?_ _
   have heq : (fun p : Fin 2 → ℝ => (![clampR (p 0)] : Fin 1 → ℝ)) = fun p _ => clampR (p 0) := by
     ext p i; fin_cases i; rfl
-  exact (edgeA e).continuous.comp (by rw [heq]; exact continuous_pi fun _ => continuous_clampR.comp (continuous_apply 0))
+  exact (edgeA e).continuous.comp (by rw [heq]; exact continuous_pi fun _ => xA.comp (continuous_apply 0))
 
 private noncomputable def coneCellS (p : Fin 2 → ℝ) : I :=
   ⟨(clampR (p 1) + 1) / 2, by have := clampR_bounds (p 1); constructor <;> linarith⟩
 
 private lemma continuous_coneCellS : Continuous coneCellS :=
   Continuous.subtype_mk
-    (((continuous_clampR.comp (continuous_apply 1)).add continuous_const).div_const 2) _
+    (((xA.comp (continuous_apply 1)).add continuous_const).div_const 2) _
 
 noncomputable def coneCellMap (e : Fin 10) : C(Fin 2 → ℝ, X) :=
   ⟨fun p => coneX (coneCellA1 e p, coneCellS p),
     coneX.continuous.comp ((continuous_coneCellA1 e).prodMk continuous_coneCellS)⟩
 
-lemma coneCellMap_ball_mem {e : Fin 10} {x : X} (hx : x ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1) :
+lemma qN {e : Fin 10} {x : X} (hx : x ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1) :
     x ∈ U_lt1 ∧ projA ⟨x, by
       rcases hx with ⟨p, hp, rfl⟩
-      rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+      rw [Metric.mem_ball, qB] at hp
       have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
       change (clampR (p 1) + 1) / 2 < 1
-      rw [clampR_eq_self h1.1.le h1.2.le]; linarith⟩ ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1 := by
+      rw [qQ             h1.1.le h1.2.le]; linarith⟩ ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1 := by
   rcases hx with ⟨p, hp, rfl⟩
-  rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+  rw [Metric.mem_ball, qB] at hp
   have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
   have hs : (coneCellS p).1 < 1 := by
     change (clampR (p 1) + 1) / 2 < 1
-    rw [clampR_eq_self h1.1.le h1.2.le]; linarith
+    rw [qQ h1.1.le h1.2.le]; linarith
   refine ⟨hs, ![clampR (p 0)], ?_, ?_⟩
-  · rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+  · rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
     exact abs_le.mpr (clampR_bounds (p 0))
   · exact (projA_coneX (b := coneCellA1 e p) (s := coneCellS p) hs).symm
 
@@ -8645,7 +8645,7 @@ noncomputable def coneCellPartialEquiv (e : Fin 10) : PartialEquiv (Fin 2 → �
   toFun := coneCellMap e
   invFun := fun x =>
     if hx : x ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 then
-      ![((edgeHomeo e).symm ⟨projA ⟨x, (coneCellMap_ball_mem hx).1⟩, (coneCellMap_ball_mem hx).2⟩).1 0,
+      ![((edgeHomeo e).symm ⟨projA ⟨x, (qN hx).1⟩, (qN hx).2⟩).1 0,
         2 * (heightX x).1 - 1]
     else 0
   source := ball (0 : Fin 2 → ℝ) 1
@@ -8656,21 +8656,21 @@ noncomputable def coneCellPartialEquiv (e : Fin 10) : PartialEquiv (Fin 2 → �
     have hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 := ⟨p, hp, rfl⟩
     change (if hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 then _ else 0) ∈ _
     rw [dif_pos hx]
-    rw [Metric.mem_ball, dist_zero_fin2_eq] at hp ⊢
+    rw [Metric.mem_ball, qB] at hp ⊢
     have h0 := abs_lt.mp (lt_of_le_of_lt (le_max_left _ _) hp)
     have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
-    have hc0 : clampR (p 0) = p 0 := clampR_eq_self h0.1.le h0.2.le
-    have hc1 : clampR (p 1) = p 1 := clampR_eq_self h1.1.le h1.2.le
-    have hproj : projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩ = edgeA e ![p 0] := by
-      have hs := (coneCellMap_ball_mem hx).1
+    have hc0 : clampR (p 0) = p 0 := qQ h0.1.le h0.2.le
+    have hc1 : clampR (p 1) = p 1 := qQ h1.1.le h1.2.le
+    have hproj : projA ⟨coneCellMap e p, (qN                   hx).1⟩ = edgeA e ![p 0] := by
+      have hs := (qN hx).1
       change projA ⟨coneX (coneCellA1 e p, coneCellS p), hs⟩ = edgeA e ![p 0]
       rw [projA_coneX (b := coneCellA1 e p) (s := coneCellS p) hs]; simp [coneCellA1, hc0]
     have htcb : ![p 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr ⟨h0.1.le, h0.2.le⟩
-    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩,
-        (coneCellMap_ball_mem hx).2⟩).1 = ![p 0] := by
-      have heq : (⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩, (coneCellMap_ball_mem hx).2⟩ :
+    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (qN hx).1⟩,
+        (qN                   hx).2⟩).1 = ![p 0] := by
+      have heq : (⟨projA ⟨coneCellMap e p, (qN hx).1⟩, (qN hx).2⟩ :
           edgeA e '' closedBall 0 1) = edgeHomeo e ⟨![p 0], htcb⟩ := Subtype.ext hproj
       exact congrArg Subtype.val ((congrArg (edgeHomeo e).symm heq).trans ((edgeHomeo e).left_inv ⟨![p 0], htcb⟩))
     have hht : (heightX (coneCellMap e p)).1 = (p 1 + 1) / 2 := by
@@ -8683,21 +8683,21 @@ noncomputable def coneCellPartialEquiv (e : Fin 10) : PartialEquiv (Fin 2 → �
     have hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 := ⟨p, hp, rfl⟩
     change (if hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 then _ else 0) = p
     rw [dif_pos hx]
-    rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+    rw [Metric.mem_ball, qB] at hp
     have h0 := abs_lt.mp (lt_of_le_of_lt (le_max_left _ _) hp)
     have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
-    have hc0 : clampR (p 0) = p 0 := clampR_eq_self h0.1.le h0.2.le
-    have hc1 : clampR (p 1) = p 1 := clampR_eq_self h1.1.le h1.2.le
-    have hproj : projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩ = edgeA e ![p 0] := by
-      have hs := (coneCellMap_ball_mem hx).1
+    have hc0 : clampR (p 0) = p 0 := qQ h0.1.le h0.2.le
+    have hc1 : clampR (p 1) = p 1 := qQ h1.1.le h1.2.le
+    have hproj : projA ⟨coneCellMap e p, (qN                   hx).1⟩ = edgeA e ![p 0] := by
+      have hs := (qN hx).1
       change projA ⟨coneX (coneCellA1 e p, coneCellS p), hs⟩ = edgeA e ![p 0]
       rw [projA_coneX (b := coneCellA1 e p) (s := coneCellS p) hs]; simp [coneCellA1, hc0]
     have htcb : ![p 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr ⟨h0.1.le, h0.2.le⟩
-    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩,
-        (coneCellMap_ball_mem hx).2⟩).1 = ![p 0] := by
-      have heq : (⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩, (coneCellMap_ball_mem hx).2⟩ :
+    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (qN hx).1⟩,
+        (qN                   hx).2⟩).1 = ![p 0] := by
+      have heq : (⟨projA ⟨coneCellMap e p, (qN hx).1⟩, (qN hx).2⟩ :
           edgeA e '' closedBall 0 1) = edgeHomeo e ⟨![p 0], htcb⟩ := Subtype.ext hproj
       exact congrArg Subtype.val ((congrArg (edgeHomeo e).symm heq).trans ((edgeHomeo e).left_inv ⟨![p 0], htcb⟩))
     have hht : (heightX (coneCellMap e p)).1 = (p 1 + 1) / 2 := by
@@ -8711,21 +8711,21 @@ noncomputable def coneCellPartialEquiv (e : Fin 10) : PartialEquiv (Fin 2 → �
     have hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 := ⟨p, hp, rfl⟩
     change coneCellMap e (if hx : coneCellMap e p ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1 then _ else 0) = _
     rw [dif_pos hx]
-    rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+    rw [Metric.mem_ball, qB] at hp
     have h0 := abs_lt.mp (lt_of_le_of_lt (le_max_left _ _) hp)
     have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
-    have hc0 : clampR (p 0) = p 0 := clampR_eq_self h0.1.le h0.2.le
-    have hc1 : clampR (p 1) = p 1 := clampR_eq_self h1.1.le h1.2.le
-    have hproj : projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩ = edgeA e ![p 0] := by
-      have hs := (coneCellMap_ball_mem hx).1
+    have hc0 : clampR (p 0) = p 0 := qQ h0.1.le h0.2.le
+    have hc1 : clampR (p 1) = p 1 := qQ h1.1.le h1.2.le
+    have hproj : projA ⟨coneCellMap e p, (qN                   hx).1⟩ = edgeA e ![p 0] := by
+      have hs := (qN hx).1
       change projA ⟨coneX (coneCellA1 e p, coneCellS p), hs⟩ = edgeA e ![p 0]
       rw [projA_coneX (b := coneCellA1 e p) (s := coneCellS p) hs]; simp [coneCellA1, hc0]
     have htcb : ![p 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr ⟨h0.1.le, h0.2.le⟩
-    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩,
-        (coneCellMap_ball_mem hx).2⟩).1 = ![p 0] := by
-      have heq : (⟨projA ⟨coneCellMap e p, (coneCellMap_ball_mem hx).1⟩, (coneCellMap_ball_mem hx).2⟩ :
+    have heinv : ((edgeHomeo e).symm ⟨projA ⟨coneCellMap e p, (qN hx).1⟩,
+        (qN                   hx).2⟩).1 = ![p 0] := by
+      have heq : (⟨projA ⟨coneCellMap e p, (qN hx).1⟩, (qN hx).2⟩ :
           edgeA e '' closedBall 0 1) = edgeHomeo e ⟨![p 0], htcb⟩ := Subtype.ext hproj
       exact congrArg Subtype.val ((congrArg (edgeHomeo e).symm heq).trans ((edgeHomeo e).left_inv ⟨![p 0], htcb⟩))
     have hht : (heightX (coneCellMap e p)).1 = (p 1 + 1) / 2 := by
@@ -8739,9 +8739,9 @@ open Classical in
 lemma coneCellPartialEquiv_continuousOn_symm (e : Fin 10) :
     ContinuousOn (coneCellPartialEquiv e).symm (coneCellPartialEquiv e).target := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have hpU : ∀ x : (coneCellPartialEquiv e).target, x.1 ∈ U_lt1 := fun x => (coneCellMap_ball_mem x.2).1
+  have hpU : ∀ x : (coneCellPartialEquiv e).target, x.1 ∈ U_lt1 := fun x => (qN x.2).1
   have hpE : ∀ x : (coneCellPartialEquiv e).target,
-      projA ⟨x.1, hpU x⟩ ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1 := fun x => (coneCellMap_ball_mem x.2).2
+      projA ⟨x.1, hpU x⟩ ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1 := fun x => (qN x.2).2
   have hsub : (coneCellPartialEquiv e).target.domRestrict (coneCellPartialEquiv e).symm =
       fun x => ![((edgeHomeo e).symm ⟨projA ⟨x.1, hpU x⟩, hpE x⟩).1 0, 2 * (heightX x.1).1 - 1] := by
     ext x i
@@ -8780,13 +8780,13 @@ noncomputable def xMap (n : ℕ) (i : xCell n) : PartialEquiv (Fin n → ℝ) X 
   | 1 =>
     if h : i.1 < 10 then
       partialEquivOfInjOnClosedBall (inlX.comp (edgeA ⟨i.1, h⟩))
-        (fun _ ht1 _ ht2 heq => edgeA_injOn_closedBall ⟨i.1, h⟩ ht1 ht2 (inlX_injective heq))
+        (fun _ ht1 _ ht2 heq => zS ⟨i.1, h⟩ ht1 ht2 (qw heq))
     else
       partialEquivOfInjOnClosedBall (coneEdgeMap ⟨i.1 - 10, by omega⟩) (coneEdgeMap_injOn _)
   | 2 =>
     if h : i.1 < 6 then
       partialEquivOfInjOnClosedBall (inlX.comp (pentA ⟨i.1, h⟩))
-        (fun _ ht1 _ ht2 heq => pentA_injOn_closedBall ⟨i.1, h⟩ ht1 ht2 (inlX_injective heq))
+        (fun _ ht1 _ ht2 heq => zQ ⟨i.1, h⟩ ht1 ht2 (qw heq))
     else
       coneCellPartialEquiv ⟨i.1 - 6, by omega⟩
   | _ + 3 => PEmpty.elim i
@@ -8829,27 +8829,27 @@ lemma xMap_continuousOn_symm (n : ℕ) (i : xCell n) : ContinuousOn (xMap n i).s
   | 0 => exact continuousOn_const
   | 1 =>
     dsimp [xMap]; split_ifs
-    · exact partialEquivOfInjOnClosedBall_continuousOn_symm _ _
-    · exact partialEquivOfInjOnClosedBall_continuousOn_symm _ _
+    · exact qo _ _
+    · exact qo _ _
   | 2 =>
     dsimp [xMap]; split_ifs
-    · exact partialEquivOfInjOnClosedBall_continuousOn_symm _ _
+    · exact qo _ _
     · exact coneCellPartialEquiv_continuousOn_symm _
   | _ + 3 => exact PEmpty.elim i
 
-private lemma cone_mem_not_zero_lt_one_zero {x : X} (hx : x ∈ Set.range inlX) (h0 : 0 < (heightX x).1) : False := by
+private lemma qP                            {x : X} (hx : x ∈ Set.range inlX) (h0 : 0 < (heightX x).1) : False := by
   rcases hx with ⟨a, rfl⟩
   change (0 : ℝ) < 0 at h0
   linarith
 
-private lemma mem_coneEdge_open_props {u : Fin 5} {x : X}
+private lemma qV {u : Fin 5} {x : X}
     (hx : x ∈ coneEdgeMap u '' ball (0 : Fin 1 → ℝ) 1) :
     0 < (heightX x).1 ∧ (heightX x).1 < 1 ∧
       ∀ hs : x ∈ U_lt1, projA ⟨x, hs⟩ = vertA u := by
   rcases hx with ⟨t, ht, rfl⟩
-  rw [Metric.mem_ball, dist_zero_fin1_eq] at ht
+  rw [Metric.mem_ball, qD] at ht
   have h1 := abs_lt.mp ht
-  have hc : clampR (t 0) = t 0 := clampR_eq_self h1.1.le h1.2.le
+  have hc : clampR (t 0) = t 0 := qQ h1.1.le h1.2.le
   have hh0 : 0 < (heightX (coneEdgeMap u t)).1 := by
     change 0 < (clampR (t 0) + 1) / 2; rw [hc]; linarith
   have hh1 : (heightX (coneEdgeMap u t)).1 < 1 := by
@@ -8857,22 +8857,22 @@ private lemma mem_coneEdge_open_props {u : Fin 5} {x : X}
   refine ⟨hh0, hh1, fun hs => ?_⟩
   exact projA_coneX (b := ⟨vertA u, vertA_mem_A1 u⟩) hs
 
-private lemma mem_coneCell_open_props {e : Fin 10} {x : X}
+private lemma qW {e : Fin 10} {x : X}
     (hx : x ∈ coneCellMap e '' ball (0 : Fin 2 → ℝ) 1) :
     0 < (heightX x).1 ∧ (heightX x).1 < 1 ∧
       ∀ hs : x ∈ U_lt1, ∃ t ∈ ball (0 : Fin 1 → ℝ) 1, projA ⟨x, hs⟩ = edgeA e t := by
   rcases hx with ⟨p, hp, rfl⟩
-  rw [Metric.mem_ball, dist_zero_fin2_eq] at hp
+  rw [Metric.mem_ball, qB] at hp
   have h0 := abs_lt.mp (lt_of_le_of_lt (le_max_left _ _) hp)
   have h1 := abs_lt.mp (lt_of_le_of_lt (le_max_right _ _) hp)
-  have hc0 : clampR (p 0) = p 0 := clampR_eq_self h0.1.le h0.2.le
-  have hc1 : clampR (p 1) = p 1 := clampR_eq_self h1.1.le h1.2.le
+  have hc0 : clampR (p 0) = p 0 := qQ h0.1.le h0.2.le
+  have hc1 : clampR (p 1) = p 1 := qQ h1.1.le h1.2.le
   have hh0 : 0 < (heightX (coneCellMap e p)).1 := by
     change 0 < (clampR (p 1) + 1) / 2; rw [hc1]; linarith
   have hh1 : (heightX (coneCellMap e p)).1 < 1 := by
     change (clampR (p 1) + 1) / 2 < 1; rw [hc1]; linarith
   refine ⟨hh0, hh1, fun hs => ⟨![p 0], ?_, ?_⟩⟩
-  · rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]; exact abs_lt.mpr h0
+  · rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]; exact abs_lt.mpr h0
   · change projA ⟨coneX (coneCellA1 e p, coneCellS p), hs⟩ = edgeA e ![p 0]
     rw [projA_coneX (b := coneCellA1 e p) (s := coneCellS p) hs]; simp [coneCellA1, hc0]
 
@@ -8890,7 +8890,7 @@ lemma xMap_pairwiseDisjoint' :
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩; rcases hx2 with ⟨_, _, h⟩
       dsimp only at h
-      have hu := vertA_injective (inlX_injective h.symm)
+      have hu := zu (qw h.symm)
       have hval := congrArg Fin.val hu
       dsimp at hval
       dsimp [xCell] at i1 i2
@@ -8915,10 +8915,10 @@ lemma xMap_pairwiseDisjoint' :
     by_cases h1 : i1.1 < 5 <;> by_cases h2 : i2.1 < 10
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩; rcases hx2 with ⟨t, ht, heq⟩
-      exact edgeA_ball_ne_vertA _ ht _ (inlX_injective heq)
+      exact qM _ ht _ (qw heq)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qV hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩; rcases hx2 with ⟨t, _, heq⟩
       dsimp [partialEquivOfInjOnClosedBall] at heq
@@ -8929,13 +8929,13 @@ lemma xMap_pairwiseDisjoint' :
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩
       have h1' : (heightX apex).1 = 1 := rfl
-      linarith [(mem_coneEdge_open_props hx2).2.1]
+      linarith [(qV hx2).2.1]
   | 1, 0 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 10 <;> by_cases h2 : i2.1 < 5
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩; rcases hx1 with ⟨t, ht, heq⟩
-      exact edgeA_ball_ne_vertA _ ht _ (inlX_injective heq)
+      exact qM _ ht _ (qw heq)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩; rcases hx1 with ⟨t, _, heq⟩
       dsimp [partialEquivOfInjOnClosedBall] at heq
@@ -8945,20 +8945,20 @@ lemma xMap_pairwiseDisjoint' :
       linarith
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qV hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩
       have h1' : (heightX apex).1 = 1 := rfl
-      linarith [(mem_coneEdge_open_props hx1).2.1]
+      linarith [(qV hx1).2.1]
   | 0, 2 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 5 <;> by_cases h2 : i2.1 < 6
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩; rcases hx2 with ⟨p, hp, heq⟩
-      exact pentA_ball_ne_A1 hp (vertA_mem_A1 _) (inlX_injective heq)
+      exact zD hp (vertA_mem_A1 _) (qw heq)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qW hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩; rcases hx2 with ⟨p, _, heq⟩
       dsimp [partialEquivOfInjOnClosedBall] at heq
@@ -8969,13 +8969,13 @@ lemma xMap_pairwiseDisjoint' :
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨_, _, rfl⟩
       have h1' : (heightX apex).1 = 1 := rfl
-      linarith [(mem_coneCell_open_props hx2).2.1]
+      linarith [(qW hx2).2.1]
   | 2, 0 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 6 <;> by_cases h2 : i2.1 < 5
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩; rcases hx1 with ⟨p, hp, heq⟩
-      exact pentA_ball_ne_A1 hp (vertA_mem_A1 _) (inlX_injective heq)
+      exact zD hp (vertA_mem_A1 _) (qw heq)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩; rcases hx1 with ⟨p, _, heq⟩
       dsimp [partialEquivOfInjOnClosedBall] at heq
@@ -8985,11 +8985,11 @@ lemma xMap_pairwiseDisjoint' :
       linarith
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qW hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx2 with ⟨_, _, rfl⟩
       have h1' : (heightX apex).1 = 1 := rfl
-      linarith [(mem_coneCell_open_props hx1).2.1]
+      linarith [(qW hx1).2.1]
   | 1, 1 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 10 <;> by_cases h2 : i2.1 < 10
@@ -9001,18 +9001,18 @@ lemma xMap_pairwiseDisjoint' :
         dsimp at hval
         dsimp [xCell] at i1 i2
         exact hne (congrArg (Sigma.mk 1) (Fin.ext hval))
-      exact edgeA_ball_disjoint hene ht1 ht2 (inlX_injective heq.symm)
+      exact zG hene ht1 ht2 (qw heq.symm)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨t1, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qV hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨t2, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qV hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
-      obtain ⟨_, hh1, hp1⟩ := mem_coneEdge_open_props hx1
-      obtain ⟨_, _, hp2⟩ := mem_coneEdge_open_props hx2
+      obtain ⟨_, hh1, hp1⟩ := qV hx1
+      obtain ⟨_, _, hp2⟩ := qV hx2
       have hv := (hp1 hh1).symm.trans (hp2 hh1)
-      have hu := vertA_injective hv
+      have hu := zu hv
       have hval := congrArg Fin.val hu
       dsimp at hval
       dsimp [xCell] at i1 i2
@@ -9023,65 +9023,65 @@ lemma xMap_pairwiseDisjoint' :
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨t1, ht1, rfl⟩; rcases hx2 with ⟨p2, hp2, heq⟩
       dsimp [partialEquivOfInjOnClosedBall] at heq
-      exact pentA_ball_ne_A1 hp2 (Set.mem_iUnion.mpr ⟨_, t1, Metric.ball_subset_closedBall ht1, rfl⟩)
-        (inlX_injective heq)
+      exact zD hp2 (Set.mem_iUnion.mpr ⟨_, t1, Metric.ball_subset_closedBall ht1, rfl⟩)
+        (qw heq)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨t1, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qW hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨p2, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qV hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
-      obtain ⟨_, hh1, hp1⟩ := mem_coneEdge_open_props hx1
-      obtain ⟨_, _, h2all⟩ := mem_coneCell_open_props hx2
+      obtain ⟨_, hh1, hp1⟩ := qV hx1
+      obtain ⟨_, _, h2all⟩ := qW hx2
       obtain ⟨t2, ht2, hp2⟩ := h2all hh1
-      exact edgeA_ball_ne_vertA _ ht2 _ (hp2.symm.trans (hp1 hh1))
+      exact qM _ ht2 _ (hp2.symm.trans (hp1 hh1))
   | 2, 1 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 6 <;> by_cases h2 : i2.1 < 10
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨p1, hp1, rfl⟩; rcases hx2 with ⟨t2, ht2, heq⟩
-      exact pentA_ball_ne_A1 hp1 (Set.mem_iUnion.mpr ⟨_, t2, Metric.ball_subset_closedBall ht2, rfl⟩)
-        (inlX_injective heq.symm)
+      exact zD hp1 (Set.mem_iUnion.mpr ⟨_, t2, Metric.ball_subset_closedBall ht2, rfl⟩)
+        (qw heq.symm)
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨p1, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qV hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨t2, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qW hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
-      obtain ⟨_, hh1, h1all⟩ := mem_coneCell_open_props hx1
+      obtain ⟨_, hh1, h1all⟩ := qW hx1
       obtain ⟨t1, ht1, hp1⟩ := h1all hh1
-      obtain ⟨_, _, hp2⟩ := mem_coneEdge_open_props hx2
-      exact edgeA_ball_ne_vertA _ ht1 _ (hp1.symm.trans (hp2 hh1))
+      obtain ⟨_, _, hp2⟩ := qV hx2
+      exact qM _ ht1 _ (hp1.symm.trans (hp2 hh1))
   | 2, 2 =>
     dsimp [xMap] at hx1 hx2
     by_cases h1 : i1.1 < 6 <;> by_cases h2 : i2.1 < 6
     · rw [dif_pos h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx1 with ⟨p1, hp1, rfl⟩; rcases hx2 with ⟨p2, hp2, heq⟩
-      have hf := (pentA_ball_injOn ⟨i1.1, h1⟩ ⟨i2.1, h2⟩ hp1 (Metric.ball_subset_closedBall hp2)
-        (inlX_injective heq.symm)).1
+      have hf := (zl ⟨i1.1, h1⟩ ⟨i2.1, h2⟩ hp1 (Metric.ball_subset_closedBall hp2)
+        (qw heq.symm)).1
       have hval := congrArg Fin.val hf
       dsimp at hval
       dsimp [xCell] at i1 i2
       exact hne (congrArg (Sigma.mk 2) (Fin.ext hval))
     · rw [dif_pos h1] at hx1; rw [dif_neg h2] at hx2
       rcases hx1 with ⟨p1, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx2).1
+      exact qP (Set.mem_range_self _) (qW hx2).1
     · rw [dif_neg h1] at hx1; rw [dif_pos h2] at hx2
       rcases hx2 with ⟨p2, _, rfl⟩
-      exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hx1).1
+      exact qP (Set.mem_range_self _) (qW hx1).1
     · rw [dif_neg h1] at hx1; rw [dif_neg h2] at hx2
-      obtain ⟨_, hh1, h1all⟩ := mem_coneCell_open_props hx1
+      obtain ⟨_, hh1, h1all⟩ := qW hx1
       obtain ⟨t1, ht1, hp1⟩ := h1all hh1
-      obtain ⟨_, _, h2all⟩ := mem_coneCell_open_props hx2
+      obtain ⟨_, _, h2all⟩ := qW hx2
       obtain ⟨t2, ht2, hp2⟩ := h2all hh1
       have hene : (⟨i1.1 - 6, by omega⟩ : Fin 10) ≠ ⟨i2.1 - 6, by omega⟩ := fun h => by
         have hval := congrArg Fin.val h
         dsimp at hval
         dsimp [xCell] at i1 i2
         exact hne (congrArg (Sigma.mk 2) (Fin.ext (by omega)))
-      exact edgeA_ball_disjoint hene ht1 ht2 (hp1.symm.trans hp2)
+      exact zG hene ht1 ht2 (hp1.symm.trans hp2)
 
 lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
     Set.MapsTo (xMap n i) (sphere 0 1) (⋃ (m < n) (j : xCell m), xMap m j '' closedBall 0 1) := by
@@ -9095,7 +9095,7 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
     norm_num at hd
   | 1 =>
     dsimp [xMap]
-    rw [Metric.mem_sphere, dist_zero_fin1_eq] at hp
+    rw [Metric.mem_sphere, qD] at hp
     have hpm : p 0 = -1 ∨ p 0 = 1 := by
       rcases le_total (p 0) 0 with h | h
       · left; linarith [abs_of_nonpos h]
@@ -9108,13 +9108,13 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
           by rw [Metric.mem_closedBall, dist_self]; exact zero_le_one, ?_⟩
         change (if h : ((⟨(eEnd ⟨i.1, h1⟩).1.1, by omega⟩ : Fin 6).1 < 5) then inlX (vertA _) else apex) = _
         rw [dif_pos (eEnd ⟨i.1, h1⟩).1.isLt]
-        exact congrArg inlX (edgeATilde_neg_one ⟨i.1, h1⟩ h).symm
+        exact congrArg inlX (qe ⟨i.1, h1⟩ h).symm
       · refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
         refine Set.mem_iUnion.mpr ⟨⟨(eEnd ⟨i.1, h1⟩).2.1, by omega⟩, 0,
           by rw [Metric.mem_closedBall, dist_self]; exact zero_le_one, ?_⟩
         change (if h : ((⟨(eEnd ⟨i.1, h1⟩).2.1, by omega⟩ : Fin 6).1 < 5) then inlX (vertA _) else apex) = _
         rw [dif_pos (eEnd ⟨i.1, h1⟩).2.isLt]
-        exact congrArg inlX (edgeATilde_pos_one ⟨i.1, h1⟩ h).symm
+        exact congrArg inlX (qT ⟨i.1, h1⟩ h).symm
     · rw [dif_neg h1]
       rcases hpm with h | h
       · refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
@@ -9123,7 +9123,7 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
         change (if h : ((⟨i.1 - 10, by omega⟩ : Fin 6).1 < 5) then inlX (vertA _) else apex) = _
         rw [dif_pos (show (⟨i.1 - 10, by omega⟩ : Fin 6).1 < 5 by dsimp; omega)]
         have hc : (clampR (p 0) + 1) / 2 = 0 := by
-          rw [clampR_eq_self (by linarith) (by linarith), h]; ring
+          rw [qQ             (by linarith) (by linarith), h]; ring
         symm
         trans coneX (⟨vertA ⟨i.1 - 10, by omega⟩, vertA_mem_A1 _⟩, 0)
         · exact congrArg coneX (Prod.ext rfl (Subtype.ext hc))
@@ -9134,7 +9134,7 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
         change (if h : ((⟨5, by omega⟩ : Fin 6).1 < 5) then inlX (vertA ⟨5, h⟩) else apex) = _
         rw [dif_neg (show ¬((⟨5, by omega⟩ : Fin 6).1 < 5) by dsimp; omega)]
         have hc : (clampR (p 0) + 1) / 2 = 1 := by
-          rw [clampR_eq_self (by linarith) (by linarith), h]; ring
+          rw [qQ             (by linarith) (by linarith), h]; ring
         symm
         trans coneX (⟨vertA ⟨i.1 - 10, by omega⟩, vertA_mem_A1 _⟩, 1)
         · exact congrArg coneX (Prod.ext rfl (Subtype.ext hc))
@@ -9143,22 +9143,22 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
     dsimp [xMap]
     by_cases h2 : i.1 < 6
     · rw [dif_pos h2]
-      obtain ⟨k, s, hs0, hs1, rfl⟩ := sphere_mem_exists_segPt hp
+      obtain ⟨k, s, hs0, hs1, rfl⟩ := zc hp
       let f : Fin 6 := ⟨i.1, h2⟩
-      refine Set.mem_iUnion₂.mpr ⟨1, by omega, Set.mem_iUnion.mpr ⟨(⟨(pentEdge f k).1, by omega⟩ : xCell 1), ?_⟩⟩
-      change inlX (pentA f (segPt k s)) ∈ (xMap 1 (⟨(pentEdge f k).1, by omega⟩ : xCell 1)) '' closedBall 0 1
-      rw [pentA_edge_eq f k hs0 hs1]
+      refine Set.mem_iUnion₂.mpr ⟨1, by omega, Set.mem_iUnion.mpr ⟨(⟨(qF       f k).1, by omega⟩ : xCell 1), ?_⟩⟩
+      change inlX (pentA f (segPt k s)) ∈ (xMap 1 (⟨(qF       f k).1, by omega⟩ : xCell 1)) '' closedBall 0 1
+      rw [zY f k hs0 hs1]
       by_cases hsgn : pentSgn f k = true
       · rw [if_pos hsgn]
-        refine ⟨![2 * s - 1], by rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]; exact abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
-        dsimp [xMap]; rw [dif_pos (pentEdge f k).isLt]; rfl
+        refine ⟨![2 * s - 1], by rw [Metric.mem_closedBall, qD               ]; simp only [Matrix.cons_val_zero]; exact abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
+        dsimp [xMap]; rw [dif_pos (qF f k).isLt]; rfl
       · rw [if_neg hsgn]
-        refine ⟨![1 - 2 * s], by rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]; exact abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
-        dsimp [xMap]; rw [dif_pos (pentEdge f k).isLt]; rfl
+        refine ⟨![1 - 2 * s], by rw [Metric.mem_closedBall, qD               ]; simp only [Matrix.cons_val_zero]; exact abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
+        dsimp [xMap]; rw [dif_pos (qF f k).isLt]; rfl
     · rw [dif_neg h2]
       let e : Fin 10 := ⟨i.1 - 6, by omega⟩
       have hd : dist p 0 = 1 := Metric.mem_sphere.mp hp
-      rw [dist_zero_fin2_eq] at hd
+      rw [qB] at hd
       have hb0 := abs_le.mp (le_trans (le_max_left _ _) hd.le)
       have hb1 := abs_le.mp (le_trans (le_max_right _ _) hd.le)
       have hbd : p 1 = -1 ∨ p 1 = 1 ∨ p 0 = -1 ∨ p 0 = 1 := by
@@ -9173,10 +9173,10 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
           · left; exact h
       rcases hbd with hp1 | hp1 | hp0 | hp0
       · refine Set.mem_iUnion₂.mpr ⟨1, by omega, Set.mem_iUnion.mpr ⟨(⟨e.1, by omega⟩ : xCell 1), ![p 0], ?_, ?_⟩⟩
-        · rw [Metric.mem_closedBall, dist_zero_fin1_eq]; exact abs_le.mpr hb0
+        · rw [Metric.mem_closedBall, qD]; exact abs_le.mpr hb0
         · dsimp [xMap]; rw [dif_pos e.isLt]
-          have hc0 : clampR (p 0) = p 0 := clampR_eq_self hb0.1 hb0.2
-          have hc1 : (clampR (p 1) + 1) / 2 = 0 := by rw [clampR_eq_self hb1.1 hb1.2, hp1]; ring
+          have hc0 : clampR (p 0) = p 0 := qQ hb0.1 hb0.2
+          have hc1 : (clampR (p 1) + 1) / 2 = 0 := by rw [qQ hb1.1 hb1.2, hp1]; ring
           change inlX (edgeA e ![p 0]) = coneX (⟨edgeA e ![clampR (p 0)], _⟩, coneCellS p)
           rw [show coneCellS p = 0 from Subtype.ext hc1, coneX_zero]
           simp [hc0]
@@ -9184,35 +9184,35 @@ lemma xMap_mapsTo (n : ℕ) (i : xCell n) :
           by rw [Metric.mem_closedBall, dist_self]; exact zero_le_one, ?_⟩⟩
         change (if h : ((⟨5, by omega⟩ : Fin 6).1 < 5) then inlX (vertA ⟨5, h⟩) else apex) = _
         rw [dif_neg (show ¬((⟨5, by omega⟩ : Fin 6).1 < 5) by dsimp; omega)]
-        have hc1 : (clampR (p 1) + 1) / 2 = 1 := by rw [clampR_eq_self hb1.1 hb1.2, hp1]; ring
+        have hc1 : (clampR (p 1) + 1) / 2 = 1 := by rw [qQ hb1.1 hb1.2, hp1]; ring
         change apex = coneX (coneCellA1 e p, coneCellS p)
         rw [show coneCellS p = 1 from Subtype.ext hc1]
         exact (coneX_one _ _).symm
       · refine Set.mem_iUnion₂.mpr ⟨1, by omega, Set.mem_iUnion.mpr ⟨(⟨10 + (eEnd e).1.1, by omega⟩ : xCell 1), ![p 1], ?_, ?_⟩⟩
-        · rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+        · rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
           exact abs_le.mpr hb1
         · dsimp [xMap]
           rw [dif_neg (show ¬((⟨10 + (eEnd e).1.1, by omega⟩ : Fin 15).1 < 10) by dsimp; omega)]
-          have hc0 : clampR (p 0) = -1 := by rw [clampR_eq_self hb0.1 hb0.2, hp0]
+          have hc0 : clampR (p 0) = -1 := by rw [qQ hb0.1 hb0.2, hp0]
           change coneEdgeMap ⟨10 + (eEnd e).1.1 - 10, _⟩ ![p 1] = coneCellMap e p
           rw [show (⟨10 + (eEnd e).1.1 - 10, by omega⟩ : Fin 5) = (eEnd e).1 from Fin.ext (by dsimp; omega)]
           change coneX _ = coneX _
           refine congrArg coneX (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))
           · change vertA (eEnd e).1 = edgeA e ![clampR (p 0)]
-            rw [hc0]; exact (edgeATilde_neg_one e rfl).symm
+            rw [hc0]; exact (qe e rfl).symm
           · change (clampR (![p 1] 0) + 1) / 2 = (clampR (p 1) + 1) / 2; rfl
       · refine Set.mem_iUnion₂.mpr ⟨1, by omega, Set.mem_iUnion.mpr ⟨(⟨10 + (eEnd e).2.1, by omega⟩ : xCell 1), ![p 1], ?_, ?_⟩⟩
-        · rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+        · rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
           exact abs_le.mpr hb1
         · dsimp [xMap]
           rw [dif_neg (show ¬((⟨10 + (eEnd e).2.1, by omega⟩ : Fin 15).1 < 10) by dsimp; omega)]
-          have hc0 : clampR (p 0) = 1 := by rw [clampR_eq_self hb0.1 hb0.2, hp0]
+          have hc0 : clampR (p 0) = 1 := by rw [qQ hb0.1 hb0.2, hp0]
           change coneEdgeMap ⟨10 + (eEnd e).2.1 - 10, _⟩ ![p 1] = coneCellMap e p
           rw [show (⟨10 + (eEnd e).2.1 - 10, by omega⟩ : Fin 5) = (eEnd e).2 from Fin.ext (by dsimp; omega)]
           change coneX _ = coneX _
           refine congrArg coneX (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))
           · change vertA (eEnd e).2 = edgeA e ![clampR (p 0)]
-            rw [hc0]; exact (edgeATilde_pos_one e rfl).symm
+            rw [hc0]; exact (qT e rfl).symm
           · change (clampR (![p 1] 0) + 1) / 2 = (clampR (p 1) + 1) / 2; rfl
 
 lemma xMap_union' : (⋃ (n : ℕ) (j : xCell n), xMap n j '' closedBall 0 1) = (Set.univ : Set X) := by
@@ -9220,21 +9220,21 @@ lemma xMap_union' : (⋃ (n : ℕ) (j : xCell n), xMap n j '' closedBall 0 1) = 
   simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
   obtain ⟨p, rfl⟩ := Quotient.exists_rep x
   rcases p with a | ⟨⟨a, ha⟩, s⟩
-  · obtain ⟨f, q, hq, rfl⟩ := A_covered_by_pentA a
+  · obtain ⟨f, q, hq, rfl⟩ := qv a
     refine ⟨2, ⟨f.1, by omega⟩, q, hq, ?_⟩
     dsimp [xMap]; rw [dif_pos f.isLt]; rfl
   · obtain ⟨e, t, ht, rfl⟩ := Set.mem_iUnion.mp ha
-    rw [Metric.mem_closedBall, dist_zero_fin1_eq] at ht
+    rw [Metric.mem_closedBall, qD] at ht
     have htb := abs_le.mp ht
     refine ⟨2, ⟨6 + e.1, by omega⟩, ![t 0, 2 * s.1 - 1], ?_, ?_⟩
-    · rw [Metric.mem_closedBall, dist_zero_fin2_eq]
+    · rw [Metric.mem_closedBall, qB]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
       exact max_le (abs_le.mpr htb) (abs_le.mpr ⟨by linarith [s.2.1], by linarith [s.2.2]⟩)
     · dsimp [xMap]
       rw [dif_neg (show ¬((⟨6 + e.1, by omega⟩ : Fin 16).1 < 6) by dsimp; omega)]
-      have hc0 : clampR ((![t 0, 2 * s.1 - 1] : Fin 2 → ℝ) 0) = t 0 := clampR_eq_self htb.1 htb.2
+      have hc0 : clampR ((![t 0, 2 * s.1 - 1] : Fin 2 → ℝ) 0) = t 0 := qQ htb.1 htb.2
       have hc1 : (clampR ((![t 0, 2 * s.1 - 1] : Fin 2 → ℝ) 1) + 1) / 2 = s.1 := by
-        rw [Matrix.cons_val_one, Matrix.cons_val_zero, clampR_eq_self (by linarith [s.2.1]) (by linarith [s.2.2])]; ring
+        rw [Matrix.cons_val_one, Matrix.cons_val_zero, qQ             (by linarith [s.2.1]) (by linarith [s.2.2])]; ring
       have heeq : (⟨6 + e.1 - 6, by omega⟩ : Fin 10) = e := Fin.ext (by dsimp; omega)
       change coneX (coneCellA1 _ _, coneCellS _) = coneX (⟨edgeA e t, _⟩, s)
       refine congrArg coneX (Prod.ext (Subtype.ext ?_) (Subtype.ext hc1))
@@ -9339,7 +9339,7 @@ noncomputable def A_sub : Topology.CWComplex.Subcomplex (Set.univ : Set X) :=
             change inlX a ∈ (xMap 1 j1) '' ball 0 1 at hj
             dsimp [xMap] at hj
             rw [dif_neg hnot] at hj
-            exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneEdge_open_props hj).1
+            exact qP (Set.mem_range_self _) (qV hj).1
           | 2 =>
             let j2 : Fin 16 := j
             by_contra hnot
@@ -9347,14 +9347,14 @@ noncomputable def A_sub : Topology.CWComplex.Subcomplex (Set.univ : Set X) :=
             change inlX a ∈ (xMap 2 j2) '' ball 0 1 at hj
             dsimp [xMap] at hj
             rw [dif_neg hnot] at hj
-            exact cone_mem_not_zero_lt_one_zero (Set.mem_range_self _) (mem_coneCell_open_props hj).1
+            exact qP (Set.mem_range_self _) (qW hj).1
           | _ + 3 => exact PEmpty.elim j
         exact ⟨n, ⟨j, hjI⟩, hj⟩)
 
 noncomputable def A_homeo_sub : A ≃ₜ (A_sub : Set X) :=
   let eqv : A ≃ (A_sub : Set X) :=
     Equiv.ofBijective (fun a => (⟨inlX a, Set.mem_range_self a⟩ : (A_sub : Set X)))
-      ⟨fun (_ _ : A) h => inlX_injective (congrArg Subtype.val h : inlX _ = inlX _),
+      ⟨fun (_ _ : A) h => qw (congrArg Subtype.val h : inlX _ = inlX _),
        fun ⟨x, a, ha⟩ => ⟨a, Subtype.ext (show inlX a = x from ha)⟩⟩
   Continuous.homeoOfEquivCompactToT2 (f := eqv) (inlX.continuous.subtype_mk _)
 
@@ -9406,7 +9406,7 @@ open MO355828Proof.CW
 
 /-! ## Helpers: closed cover with subtypes, `clampI`, `toUnitSquare`, `fromUnitSquare` -/
 
-theorem continuous_of_closedCover_subtype {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+theorem qd {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     {n : ℕ} (C : Fin n → Set α) (hC : ∀ k, IsClosed (C k)) (huniv : (⋃ k, C k) = Set.univ)
     (g : ∀ k, C k → β) (hg : ∀ k, Continuous (g k))
     (f : α → β) (hfg : ∀ k (x : C k), f x.1 = g k x) : Continuous f := by
@@ -9429,19 +9429,19 @@ theorem continuous_of_closedCover_subtype {α β : Type*} [TopologicalSpace α] 
 noncomputable def clampI (x : ℝ) : I :=
   ⟨max 0 (min 1 x), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
 
-lemma continuous_clampI : Continuous clampI :=
+lemma zT : Continuous clampI :=
   Continuous.subtype_mk (continuous_const.max (continuous_const.min continuous_id)) _
 
 lemma clampI_eq_self (x : I) : clampI x.1 = x := by
   ext; dsimp [clampI]; rw [min_eq_right x.2.2, max_eq_right x.2.1]
 
-lemma clampI_of_nonpos {x : ℝ} (hx : x ≤ 0) : clampI x = 0 := by
+lemma qS               {x : ℝ} (hx : x ≤ 0) : clampI x = 0 := by
   ext; dsimp [clampI]; rw [min_eq_right (hx.trans zero_le_one), max_eq_left hx]
 
-lemma clampI_of_one_le {x : ℝ} (hx : 1 ≤ x) : clampI x = 1 := by
+lemma qc               {x : ℝ} (hx : 1 ≤ x) : clampI x = 1 := by
   ext; dsimp [clampI]; rw [min_eq_left hx, max_eq_right zero_le_one]
 
-lemma clampI_eq_self_of_mem {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : (clampI x).1 = x := by
+lemma qE                    {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : (clampI x).1 = x := by
   dsimp [clampI]; rw [min_eq_right h1, max_eq_right h0]
 
 lemma sigma_clampI (x : ℝ) : σ (clampI x) = clampI (1 - x) := by
@@ -9455,38 +9455,38 @@ lemma sigma_clampI (x : ℝ) : σ (clampI x) = clampI (1 - x) := by
 
 noncomputable def toUnitSquare (p : Fin 2 → ℝ) : Fin 2 → I := fun i => clampI ((p i + 1) / 2)
 
-lemma continuous_toUnitSquare : Continuous toUnitSquare :=
-  continuous_pi fun i => continuous_clampI.comp (((continuous_apply i).add continuous_const).div_const 2)
+lemma zO : Continuous toUnitSquare :=
+  continuous_pi fun i => zT.comp (((continuous_apply i).add continuous_const).div_const 2)
 
 noncomputable def fromUnitSquare (u : Fin 2 → I) : Fin 2 → ℝ := fun i => 2 * (u i : ℝ) - 1
 
-lemma continuous_fromUnitSquare : Continuous fromUnitSquare :=
+lemma qn : Continuous fromUnitSquare :=
   continuous_pi fun i => (continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub continuous_const
 
 lemma fromUnitSquare_toUnitSquare {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2 → ℝ) 1) :
     fromUnitSquare (toUnitSquare p) = p := by
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq] at hp
+  rw [Metric.mem_closedBall, qB] at hp
   have h0 := abs_le.mp (le_trans (le_max_left _ _) hp)
   have h1 := abs_le.mp (le_trans (le_max_right _ _) hp)
   ext i; fin_cases i <;> dsimp [fromUnitSquare, toUnitSquare]
-  · rw [clampI_eq_self_of_mem (by linarith) (by linarith)]; ring
-  · rw [clampI_eq_self_of_mem (by linarith) (by linarith)]; ring
+  · rw [qE                    (by linarith) (by linarith)]; ring
+  · rw [qE                    (by linarith) (by linarith)]; ring
 
-lemma toUnitSquare_fromUnitSquare (u : Fin 2 → I) : toUnitSquare (fromUnitSquare u) = u := by
+lemma zk                          (u : Fin 2 → I) : toUnitSquare (fromUnitSquare u) = u := by
   ext i; dsimp [toUnitSquare, fromUnitSquare]
   rw [show (2 * (u i : ℝ) - 1 + 1) / 2 = (u i : ℝ) by ring]
   exact congrArg Subtype.val (clampI_eq_self (u i))
 
 lemma fromUnitSquare_mem_closedBall (u : Fin 2 → I) : fromUnitSquare u ∈ closedBall (0 : Fin 2 → ℝ) 1 := by
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq]
+  rw [Metric.mem_closedBall, qB]
   dsimp [fromUnitSquare]
   refine max_le
     (abs_le.mpr ⟨by linarith [(u 0).2.1], by linarith [(u 0).2.2]⟩)
     (abs_le.mpr ⟨by linarith [(u 1).2.1], by linarith [(u 1).2.2]⟩)
 
-lemma toUnitSquare_mem_boundary_iff {p : Fin 2 → ℝ} :
+lemma qR {p : Fin 2 → ℝ} :
     toUnitSquare p ∈ Cube.boundary (Fin 2) ↔ 1 ≤ dist p 0 := by
-  rw [dist_zero_fin2_eq]
+  rw [qB]
   simp only [Cube.boundary, Set.mem_ofPred_eq, toUnitSquare]
   constructor
   · rintro ⟨i, hi | hi⟩
@@ -9518,65 +9518,65 @@ lemma toUnitSquare_mem_boundary_iff {p : Fin 2 → ℝ} :
     · refine ⟨0, ?_⟩
       have ha : 1 ≤ |p 0| := by linarith
       rcases le_total 0 (p 0) with h | h
-      · right; rw [abs_of_nonneg h] at ha; exact clampI_of_one_le (by linarith)
-      · left; rw [abs_of_nonpos h] at ha; exact clampI_of_nonpos (by linarith)
+      · right; rw [abs_of_nonneg h] at ha; exact qc               (by linarith)
+      · left; rw [abs_of_nonpos h] at ha; exact qS               (by linarith)
     · refine ⟨1, ?_⟩
       have ha : 1 ≤ |p 1| := by linarith
       rcases le_total 0 (p 1) with h | h
-      · right; rw [abs_of_nonneg h] at ha; exact clampI_of_one_le (by linarith)
-      · left; rw [abs_of_nonpos h] at ha; exact clampI_of_nonpos (by linarith)
+      · right; rw [abs_of_nonneg h] at ha; exact qc               (by linarith)
+      · left; rw [abs_of_nonpos h] at ha; exact qS               (by linarith)
 
-lemma fromUnitSquare_mem_sphere_iff {u : Fin 2 → I} :
+lemma qr {u : Fin 2 → I} :
     fromUnitSquare u ∈ sphere (0 : Fin 2 → ℝ) 1 ↔ u ∈ Cube.boundary (Fin 2) := by
   rw [Metric.mem_sphere]
   constructor
   · intro hd
     have hge : 1 ≤ dist (fromUnitSquare u) 0 := by linarith
-    rwa [← toUnitSquare_mem_boundary_iff, toUnitSquare_fromUnitSquare] at hge
+    rwa [← qR, zk] at hge
   · intro hu
-    rw [← toUnitSquare_fromUnitSquare u, toUnitSquare_mem_boundary_iff] at hu
+    rw [← zk u, qR] at hu
     exact le_antisymm (Metric.mem_closedBall.mp (fromUnitSquare_mem_closedBall u)) hu
 
-lemma clampP_mem_sphere_of_one_le {p : Fin 2 → ℝ} (hp : 1 ≤ dist p 0) :
+lemma qq {p : Fin 2 → ℝ} (hp : 1 ≤ dist p 0) :
     clampP p ∈ sphere (0 : Fin 2 → ℝ) 1 := by
   rw [Metric.mem_sphere, ← fromUnitSquare_toUnitSquare (clampP_mem_closedBall p), ← Metric.mem_sphere,
-    fromUnitSquare_mem_sphere_iff]
+    qr]
   have hcl : toUnitSquare (clampP p) = toUnitSquare p := by
     ext i
     dsimp [toUnitSquare, clampP, clampR]
     rcases le_total (p i) (-1) with h1 | h1
     · rw [max_eq_left h1, min_eq_right (by norm_num : (-1 : ℝ) ≤ 1),
-        clampI_of_nonpos (by linarith), clampI_of_nonpos (by linarith)]
+        qS               (by linarith), qS               (by linarith)]
     · rcases le_total (p i) 1 with h2 | h2
       · rw [max_eq_right h1, min_eq_right h2]
       · rw [max_eq_right h1, min_eq_left h2,
-          clampI_of_one_le (by linarith), clampI_of_one_le (by linarith)]
+          qc               (by linarith), qc               (by linarith)]
   rw [hcl]
-  exact toUnitSquare_mem_boundary_iff.mpr hp
+  exact qR.mpr hp
 
 noncomputable def dirUnit (c : ℝ) (p : Fin 2 → ℝ) : Fin 2 → ℝ :=
   clampP ((max (dist p 0) c)⁻¹ • p)
 
 lemma continuous_dirUnit {c : ℝ} (hc : 0 < c) : Continuous (dirUnit c) :=
-  continuous_clampP.comp ((((continuous_id.dist continuous_const).max continuous_const).inv₀
+  zf.comp ((((continuous_id.dist continuous_const).max continuous_const).inv₀
     (fun _ => ne_of_gt (lt_of_lt_of_le hc (le_max_right _ _)))).smul continuous_id)
 
-lemma dirUnit_mem_sphere {c : ℝ} (hc : 0 < c) {p : Fin 2 → ℝ} (hp : c ≤ dist p 0) :
+lemma zL {c : ℝ} (hc : 0 < c) {p : Fin 2 → ℝ} (hp : c ≤ dist p 0) :
     dirUnit c p ∈ sphere (0 : Fin 2 → ℝ) 1 := by
-  refine clampP_mem_sphere_of_one_le ?_
+  refine qq ?_
   have hpos : 0 < dist p 0 := lt_of_lt_of_le hc hp
-  rw [max_eq_left hp, dist_zero_fin2_eq]
+  rw [max_eq_left hp, qB]
   simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hpos)]
-  rw [← mul_max_of_nonneg _ _ (inv_pos.mpr hpos).le, ← dist_zero_fin2_eq, inv_mul_cancel₀ hpos.ne']
+  rw [← mul_max_of_nonneg _ _ (inv_pos.mpr hpos).le, ← qB, inv_mul_cancel₀ hpos.ne']
 
-lemma dirUnit_eq_inv_smul {c : ℝ} (hc : 0 < c) {p : Fin 2 → ℝ} (hp : c ≤ dist p 0) :
+lemma ql {c : ℝ} (hc : 0 < c) {p : Fin 2 → ℝ} (hp : c ≤ dist p 0) :
     dirUnit c p = (dist p 0)⁻¹ • p := by
   have hpos : 0 < dist p 0 := lt_of_lt_of_le hc hp
   dsimp [dirUnit]
   rw [max_eq_left hp, clampP_eq_self]
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq]
+  rw [Metric.mem_closedBall, qB]
   simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hpos)]
-  rw [← mul_max_of_nonneg _ _ (inv_pos.mpr hpos).le, ← dist_zero_fin2_eq, inv_mul_cancel₀ hpos.ne']
+  rw [← mul_max_of_nonneg _ _ (inv_pos.mpr hpos).le, ← qB, inv_mul_cancel₀ hpos.ne']
 
 /-! ## Part 1: Wedge `Y`, `q : C(X, Y)`, `s : C(Y, X)`, slide `H_slide` -/
 
@@ -9636,33 +9636,33 @@ lemma qA_pentA {f : Fin 6} {p : Fin 2 → ℝ} (hp : p ∈ closedBall (0 : Fin 2
     have heq : pentA f' p' = pentA f p :=
       congrArg Subtype.val ((pentHomeo f').right_inv ⟨pentA f p, hf'⟩)
     by_cases hp_sp : p ∈ sphere (0 : Fin 2 → ℝ) 1
-    · have hA1 : pentA f p ∈ A1 := pentA_sphere_mem_A1 hp_sp
+    · have hA1 : pentA f p ∈ A1 := qG hp_sp
       have hp'_sp : p' ∈ sphere (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_sphere]
         rcases lt_or_eq_of_le (Metric.mem_closedBall.mp hp') with hlt | he
-        · exfalso; exact pentA_ball_ne_A1 hlt hA1 heq
+        · exfalso; exact zD hlt hA1 heq
         · exact he
-      exact (qY_boundary (toUnitSquare_mem_boundary_iff.mpr (Metric.mem_sphere.mp hp'_sp).ge)).trans
-        (qY_boundary (toUnitSquare_mem_boundary_iff.mpr (Metric.mem_sphere.mp hp_sp).ge)).symm
+      exact (qY_boundary (qR.mpr (Metric.mem_sphere.mp hp'_sp).ge)).trans
+        (qY_boundary (qR.mpr (Metric.mem_sphere.mp hp_sp).ge)).symm
     · have hp_ball : p ∈ ball (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_ball]; rw [Metric.mem_sphere] at hp_sp
         exact lt_of_le_of_ne (Metric.mem_closedBall.mp hp) hp_sp
-      obtain ⟨hf_eq, hp_eq⟩ := pentA_ball_injOn f f' hp_ball hp' heq.symm
+      obtain ⟨hf_eq, hp_eq⟩ := zl f f' hp_ball hp' heq.symm
       subst hf_eq
       change qY (f, toUnitSquare p') = qY (f, toUnitSquare p)
       rw [hp_eq]
   exact haux (Classical.choose hex) (Classical.choose_spec hex)
 
 lemma continuous_qA_fun : Continuous qA_fun := by
-  refine continuous_of_closedCover_subtype
+  refine qd
     (fun f : Fin 6 => pentA f '' closedBall (0 : Fin 2 → ℝ) 1)
     (fun f => (IsCompact.image (isCompact_closedBall 0 1) (pentA f).continuous).isClosed)
     (by
       ext a; simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
-      obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+      obtain ⟨f, p, hp, rfl⟩ := qv a
       exact ⟨f, p, hp, rfl⟩)
     (fun f x => ι f (toUnitSquare ((pentHomeo f).symm x).1))
-    (fun f => (ι f).1.continuous.comp (continuous_toUnitSquare.comp
+    (fun f => (ι f).1.continuous.comp (zO.comp
       (continuous_subtype_val.comp (pentHomeo f).symm.continuous)))
     qA_fun ?_
   intro f ⟨a, ha⟩
@@ -9677,18 +9677,18 @@ lemma continuous_qA_fun : Continuous qA_fun := by
   symm
   have hr2 : pentA f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).1 = pentA f qpt.1 :=
     congrArg Subtype.val ((pentHomeo f).right_inv ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩)
-  exact pentA_injOn_closedBall f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2 hr2
+  exact zQ f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2 hr2
 
 noncomputable def qA : C(A, Y) := ⟨qA_fun, continuous_qA_fun⟩
 
 lemma qA_mem_A1 {a : A} (ha : a ∈ A1) : qA a = baseY := by
-  obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+  obtain ⟨f, p, hp, rfl⟩ := qv a
   have hp_sp : p ∈ sphere (0 : Fin 2 → ℝ) 1 := by
     rw [Metric.mem_sphere]
     rcases lt_or_eq_of_le (Metric.mem_closedBall.mp hp) with hlt | he
-    · exfalso; exact pentA_ball_ne_A1 hlt ha rfl
+    · exfalso; exact zD hlt ha rfl
     · exact he
-  exact (qA_pentA hp).trans ((ι f).2 _ (toUnitSquare_mem_boundary_iff.mpr (Metric.mem_sphere.mp hp_sp).ge))
+  exact (qA_pentA hp).trans ((ι f).2 _ (qR.mpr (Metric.mem_sphere.mp hp_sp).ge))
 
 noncomputable def q : C(X, Y) :=
   ⟨Quotient.lift (Sum.elim qA (fun _ => baseY)) (by
@@ -9710,20 +9710,20 @@ private noncomputable def s_pent_right (f : Fin 6) (u : Fin 2 → I) : X :=
   let qpt := fromUnitSquare u
   let r := dist qpt 0
   if h : 1 / 2 ≤ r then
-    coneX (⟨pentA f (dirUnit (1 / 2) qpt), pentA_sphere_mem_A1 (dirUnit_mem_sphere (by norm_num) h)⟩,
+    coneX (⟨pentA f (dirUnit (1 / 2) qpt), qG                  (zL                 (by norm_num) h)⟩,
       clampI (2 * r - 1))
   else apex
 
 private lemma continuous_s_pent_right_sub (f : Fin 6) :
     Continuous (fun u : {z : Fin 2 → I // 1 / 2 ≤ dist (fromUnitSquare z) 0} =>
       coneX (⟨pentA f (dirUnit (1 / 2) (fromUnitSquare u.1)),
-        pentA_sphere_mem_A1 (dirUnit_mem_sphere (by norm_num) u.2)⟩,
+        qG                  (zL                 (by norm_num) u.2)⟩,
         clampI (2 * dist (fromUnitSquare u.1) 0 - 1))) := by
   refine coneX.continuous.comp (Continuous.prodMk ?_ ?_)
   · refine Continuous.subtype_mk ((pentA f).continuous.comp ((continuous_dirUnit (by norm_num)).comp
-      (continuous_fromUnitSquare.comp continuous_subtype_val))) _
-  · exact continuous_clampI.comp ((continuous_const.mul
-      ((continuous_fromUnitSquare.comp continuous_subtype_val).dist continuous_const)).sub continuous_const)
+      (qn.comp continuous_subtype_val))) _
+  · exact zT.comp ((continuous_const.mul
+      ((qn.comp continuous_subtype_val).dist continuous_const)).sub continuous_const)
 
 private noncomputable def s_pent_fun (f : Fin 6) (u : Fin 2 → I) : X :=
   if dist (fromUnitSquare u) 0 ≤ 1 / 2 then s_pent_left f u else s_pent_right f u
@@ -9733,22 +9733,22 @@ private lemma continuous_s_pent_fun (f : Fin 6) : Continuous (s_pent_fun f) := b
     match k with
     | ⟨0, _⟩ => {u | dist (fromUnitSquare u) 0 ≤ 1 / 2}
     | ⟨1, _⟩ => {u | 1 / 2 ≤ dist (fromUnitSquare u) 0}
-  refine continuous_of_closedCover_subtype C ?_ ?_
+  refine qd C ?_ ?_
     (fun k => match k with
       | ⟨0, _⟩ => fun u => s_pent_left f u.1
       | ⟨1, _⟩ => fun u => coneX (⟨pentA f (dirUnit (1 / 2) (fromUnitSquare u.1)),
-          pentA_sphere_mem_A1 (dirUnit_mem_sphere (by norm_num) u.2)⟩,
+          qG                  (zL                 (by norm_num) u.2)⟩,
           clampI (2 * dist (fromUnitSquare u.1) 0 - 1))) ?_ (s_pent_fun f) ?_
   · intro k; fin_cases k
-    · exact isClosed_le (continuous_fromUnitSquare.dist continuous_const) continuous_const
-    · exact isClosed_le continuous_const (continuous_fromUnitSquare.dist continuous_const)
+    · exact isClosed_le (qn.dist continuous_const) continuous_const
+    · exact isClosed_le continuous_const (qn.dist continuous_const)
   · ext u; simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     rcases le_total (dist (fromUnitSquare u) 0) (1 / 2) with h | h
     · exact ⟨0, h⟩
     · exact ⟨1, h⟩
   · intro k; fin_cases k
     · exact (inlX.continuous.comp ((pentA f).continuous.comp
-        ((continuous_const (y := (2 : ℝ))).smul continuous_fromUnitSquare))).comp continuous_subtype_val
+        ((continuous_const (y := (2 : ℝ))).smul qn))).comp continuous_subtype_val
     · exact continuous_s_pent_right_sub f
   · intro k ⟨u, hu⟩; fin_cases k
     · change s_pent_fun f u = s_pent_left f u
@@ -9760,9 +9760,9 @@ private lemma continuous_s_pent_fun (f : Fin 6) : Continuous (s_pent_fun f) := b
       by_cases hle : dist (fromUnitSquare u) 0 ≤ 1 / 2
       · rw [if_pos hle]
         have heq : dist (fromUnitSquare u) 0 = 1 / 2 := le_antisymm hle hu'
-        have hcl : clampI (2 * dist (fromUnitSquare u) 0 - 1) = 0 := clampI_of_nonpos (by linarith)
+        have hcl : clampI (2 * dist (fromUnitSquare u) 0 - 1) = 0 := qS               (by linarith)
         have hdir : dirUnit (1 / 2) (fromUnitSquare u) = (2 : ℝ) • fromUnitSquare u := by
-          rw [dirUnit_eq_inv_smul (by norm_num) hu', heq]; norm_num
+          rw [ql                  (by norm_num) hu', heq]; norm_num
         rw [hcl, coneX_zero]
         dsimp [s_pent_left]
         exact congrArg inlX (congrArg (pentA f) hdir.symm)
@@ -9777,11 +9777,11 @@ lemma s_pent_apply_le {f : Fin 6} {u : Fin 2 → I} (hu : dist (fromUnitSquare u
 
 lemma s_pent_apply_ge {f : Fin 6} {u : Fin 2 → I} (hu : 1 / 2 ≤ dist (fromUnitSquare u) 0) :
     s_pent f u = coneX (⟨pentA f ((dist (fromUnitSquare u) 0)⁻¹ • fromUnitSquare u),
-      pentA_sphere_mem_A1 (by rw [← dirUnit_eq_inv_smul (by norm_num) hu]; exact dirUnit_mem_sphere (by norm_num) hu)⟩,
+      qG                  (by rw [← ql                  (by norm_num) hu]; exact zL                 (by norm_num) hu)⟩,
       clampI (2 * dist (fromUnitSquare u) 0 - 1)) := by
   by_cases hle : dist (fromUnitSquare u) 0 ≤ 1 / 2
   · have heq : dist (fromUnitSquare u) 0 = 1 / 2 := le_antisymm hle hu
-    rw [s_pent_apply_le hle, show clampI (2 * dist (fromUnitSquare u) 0 - 1) = 0 from clampI_of_nonpos (by linarith),
+    rw [s_pent_apply_le hle, show clampI (2 * dist (fromUnitSquare u) 0 - 1) = 0 from qS               (by linarith),
       coneX_zero]
     have hpt : (2 : ℝ) • fromUnitSquare u = (dist (fromUnitSquare u) 0)⁻¹ • fromUnitSquare u := by
       rw [heq]; norm_num
@@ -9790,18 +9790,18 @@ lemma s_pent_apply_ge {f : Fin 6} {u : Fin 2 → I} (hu : 1 / 2 ≤ dist (fromUn
     dsimp [s_pent_fun, s_pent_right]
     rw [if_neg hle, dif_pos hu]
     refine congrArg coneX (Prod.ext (Subtype.ext ?_) rfl)
-    exact congrArg (pentA f) (dirUnit_eq_inv_smul (by norm_num) hu)
+    exact congrArg (pentA f) (ql                  (by norm_num) hu)
 
 lemma s_pent_boundary {f : Fin 6} {u : Fin 2 → I} (hu : u ∈ Cube.boundary (Fin 2)) :
     s_pent f u = apex := by
-  have hd : dist (fromUnitSquare u) 0 = 1 := Metric.mem_sphere.mp (fromUnitSquare_mem_sphere_iff.mpr hu)
-  rw [s_pent_apply_ge (by linarith), show clampI (2 * dist (fromUnitSquare u) 0 - 1) = 1 from clampI_of_one_le (by linarith)]
+  have hd : dist (fromUnitSquare u) 0 = 1 := Metric.mem_sphere.mp (qr.mpr hu)
+  rw [s_pent_apply_ge (by linarith), show clampI (2 * dist (fromUnitSquare u) 0 - 1) = 1 from qc               (by linarith)]
   exact coneX_one _ _
 
 noncomputable def s_raw_fun (z : Fin 6 × (Fin 2 → I)) : X := s_pent z.1 z.2
 
 lemma continuous_s_raw_fun : Continuous s_raw_fun := by
-  refine continuous_of_closedCover_subtype (fun f : Fin 6 => {z : Fin 6 × (Fin 2 → I) | z.1 = f})
+  refine qd (fun f : Fin 6 => {z : Fin 6 × (Fin 2 → I) | z.1 = f})
     (fun f => isClosed_singleton.preimage continuous_fst)
     (by ext z; simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_univ, iff_true]; exact ⟨z.1, rfl⟩)
     (fun f z => s_pent f z.1.2)
@@ -9824,14 +9824,14 @@ private noncomputable def slide_right (f : Fin 6) (x : {z : I × closedBall (0 :
     have ht : (1 + (x.1.1 : ℝ)) ≤ 2 := by linarith [x.1.1.2.2]
     have h0 : 0 ≤ dist x.1.2.1 0 := dist_nonneg
     nlinarith [x.2]
-  coneX (⟨pentA f (dirUnit (1 / 2) x.1.2.1), pentA_sphere_mem_A1 (dirUnit_mem_sphere (by norm_num) h12)⟩,
+  coneX (⟨pentA f (dirUnit (1 / 2) x.1.2.1), qG                  (zL                 (by norm_num) h12)⟩,
     clampI ((1 + (x.1.1 : ℝ)) * dist x.1.2.1 0 - 1))
 
 private lemma continuous_slide_right (f : Fin 6) : Continuous (slide_right f) := by
   refine coneX.continuous.comp (Continuous.prodMk ?_ ?_)
   · refine Continuous.subtype_mk ((pentA f).continuous.comp ((continuous_dirUnit (by norm_num)).comp
       (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)))) _
-  · exact continuous_clampI.comp (((continuous_const.add (continuous_subtype_val.comp
+  · exact zT.comp (((continuous_const.add (continuous_subtype_val.comp
       (continuous_fst.comp continuous_subtype_val))).mul
       ((continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).dist continuous_const)).sub continuous_const)
 
@@ -9849,7 +9849,7 @@ private lemma continuous_slide_pent_fun (f : Fin 6) : Continuous (slide_pent_fun
     match k with
     | ⟨0, _⟩ => {z | prodR z ≤ 1}
     | ⟨1, _⟩ => {z | 1 ≤ prodR z}
-  refine continuous_of_closedCover_subtype C ?_ ?_
+  refine qd C ?_ ?_
     (fun k => match k with
       | ⟨0, _⟩ => fun z => inlX (pentA f ((1 + (z.1.1 : ℝ)) • z.1.2.1))
       | ⟨1, _⟩ => fun z => slide_right f ⟨z.1, z.2⟩) ?_ (slide_pent_fun f) ?_
@@ -9871,7 +9871,7 @@ private lemma continuous_slide_pent_fun (f : Fin 6) : Continuous (slide_pent_fun
       by_cases h1 : 1 ≤ prodR z
       · rw [dif_pos h1]
         have heq : prodR z = 1 := le_antisymm hz h1
-        have hht : clampI ((1 + (z.1 : ℝ)) * dist z.2.1 0 - 1) = 0 := clampI_of_nonpos (by linarith [heq])
+        have hht : clampI ((1 + (z.1 : ℝ)) * dist z.2.1 0 - 1) = 0 := qS               (by linarith [heq])
         have h12 : 1 / 2 ≤ dist z.2.1 0 := by
           have ht : (1 + (z.1 : ℝ)) ≤ 2 := by linarith [z.1.2.2]
           have h0 : 0 ≤ dist z.2.1 0 := dist_nonneg
@@ -9880,7 +9880,7 @@ private lemma continuous_slide_pent_fun (f : Fin 6) : Continuous (slide_pent_fun
           apply inv_eq_of_mul_eq_one_right
           rw [mul_comm]; exact heq
         dsimp [slide_right]; rw [hht, coneX_zero]
-        exact congrArg inlX (congrArg (pentA f) (by rw [dirUnit_eq_inv_smul (by norm_num) h12, hinv]))
+        exact congrArg inlX (congrArg (pentA f) (by rw [ql                  (by norm_num) h12, hinv]))
       · rw [dif_neg h1]
     · change slide_pent_fun f z = _
       dsimp [slide_pent_fun]
@@ -9900,8 +9900,8 @@ private lemma slide_pent_zero (f : Fin 6) (p : closedBall (0 : Fin 2 → ℝ) 1)
   · rw [dif_pos h1]
     have hd : dist p.1 0 = 1 := by linarith
     dsimp [slide_right]
-    rw [show clampI ((1 + (0 : ℝ)) * dist p.1 0 - 1) = 0 from clampI_of_nonpos (by linarith), coneX_zero]
-    exact congrArg inlX (congrArg (pentA f) (by rw [dirUnit_eq_inv_smul (by norm_num) (by linarith), hd, inv_one, one_smul]))
+    rw [show clampI ((1 + (0 : ℝ)) * dist p.1 0 - 1) = 0 from qS               (by linarith), coneX_zero]
+    exact congrArg inlX (congrArg (pentA f) (by rw [ql                  (by norm_num) (by linarith), hd, inv_one, one_smul]))
   · rw [dif_neg h1]; simp
 
 private lemma slide_pent_one (f : Fin 6) (p : closedBall (0 : Fin 2 → ℝ) 1) :
@@ -9916,26 +9916,26 @@ private lemma slide_pent_one (f : Fin 6) (p : closedBall (0 : Fin 2 → ℝ) 1) 
       rw [dif_neg hnot, show (1 + (1 : ℝ)) = 2 by ring]
     · have h1 : 1 ≤ (1 + (1 : ℝ)) * dist p.1 0 := by linarith
       rw [dif_pos h1]; dsimp [slide_right]
-      rw [show clampI ((1 + (1 : ℝ)) * dist p.1 0 - 1) = 0 from clampI_of_nonpos (by linarith), coneX_zero]
-      exact congrArg inlX (congrArg (pentA f) (by rw [dirUnit_eq_inv_smul (by norm_num) (by linarith), heq]; norm_num))
+      rw [show clampI ((1 + (1 : ℝ)) * dist p.1 0 - 1) = 0 from qS               (by linarith), coneX_zero]
+      exact congrArg inlX (congrArg (pentA f) (by rw [ql                  (by norm_num) (by linarith), heq]; norm_num))
   · have hge : 1 / 2 ≤ dist (fromUnitSquare (toUnitSquare p.1)) 0 := by rwa [hf]
     have h1 : 1 ≤ (1 + (1 : ℝ)) * dist p.1 0 := by linarith
     rw [dif_pos h1, s_pent_apply_ge hge]
     dsimp [slide_right]
     refine congrArg coneX (Prod.ext (Subtype.ext ?_) ?_)
-    · dsimp only; rw [dirUnit_eq_inv_smul (by norm_num) h12, hf]
+    · dsimp only; rw [ql                  (by norm_num) h12, hf]
     · ext; dsimp only; rw [hf]; simp only [clampI]; ring_nf
 
 private lemma slide_pent_sphere (f : Fin 6) (t : I) {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
-    slide_pent f (t, ⟨p, Metric.sphere_subset_closedBall hp⟩) = coneX (⟨pentA f p, pentA_sphere_mem_A1 hp⟩, t) := by
+    slide_pent f (t, ⟨p, Metric.sphere_subset_closedBall hp⟩) = coneX (⟨pentA f p, qG                  hp⟩, t) := by
   have hd : dist p 0 = 1 := Metric.mem_sphere.mp hp
   have h1 : 1 ≤ (1 + (t : ℝ)) * dist p 0 := by rw [hd, mul_one]; linarith [t.2.1]
   change slide_pent_fun f _ = _
   dsimp [slide_pent_fun, slide_right]
   rw [dif_pos h1]
   refine congrArg coneX (Prod.ext (Subtype.ext ?_) ?_)
-  · exact congrArg (pentA f) (by rw [dirUnit_eq_inv_smul (by norm_num) (by linarith), hd, inv_one, one_smul])
-  · ext; rw [hd, mul_one, show 1 + (t : ℝ) - 1 = t.1 by ring, clampI_eq_self_of_mem t.2.1 t.2.2]
+  · exact congrArg (pentA f) (by rw [ql                  (by norm_num) (by linarith), hd, inv_one, one_smul])
+  · ext; rw [hd, mul_one, show 1 + (t : ℝ) - 1 = t.1 by ring, qE t.2.1 t.2.2]
 
 open Classical in
 private noncomputable def H_slide_fun (z : I × A) : X :=
@@ -9956,11 +9956,11 @@ private lemma H_slide_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p �
     have heq : pentA f' p'.1 = pentA f p :=
       congrArg Subtype.val ((pentHomeo f').right_inv ⟨pentA f p, hf'⟩)
     by_cases hp_sp : p ∈ sphere (0 : Fin 2 → ℝ) 1
-    · have hA1 : pentA f p ∈ A1 := pentA_sphere_mem_A1 hp_sp
+    · have hA1 : pentA f p ∈ A1 := qG hp_sp
       have hp'_sp : p'.1 ∈ sphere (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_sphere]
         rcases lt_or_eq_of_le (Metric.mem_closedBall.mp p'.2) with hlt | he
-        · exfalso; exact pentA_ball_ne_A1 hlt hA1 heq
+        · exfalso; exact zD hlt hA1 heq
         · exact he
       change slide_pent f' (t, ⟨p'.1, Metric.sphere_subset_closedBall hp'_sp⟩) = _
       rw [slide_pent_sphere f' t hp'_sp, slide_pent_sphere f t hp_sp]
@@ -9968,7 +9968,7 @@ private lemma H_slide_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p �
     · have hp_ball : p ∈ ball (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_ball]; rw [Metric.mem_sphere] at hp_sp
         exact lt_of_le_of_ne (Metric.mem_closedBall.mp hp) hp_sp
-      obtain ⟨hf_eq, hp_eq⟩ := pentA_ball_injOn f f' hp_ball p'.2 heq.symm
+      obtain ⟨hf_eq, hp_eq⟩ := zl f f' hp_ball p'.2 heq.symm
       subst hf_eq
       have hp_sub : p' = ⟨p, hp⟩ := Subtype.ext hp_eq.symm
       change slide_pent f (t, p') = _
@@ -9976,12 +9976,12 @@ private lemma H_slide_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p �
   exact haux (Classical.choose hex) (Classical.choose_spec hex)
 
 private lemma continuous_H_slide_fun : Continuous H_slide_fun := by
-  refine continuous_of_closedCover_subtype
+  refine qd
     (fun f : Fin 6 => (Set.univ : Set I) ×ˢ (pentA f '' closedBall (0 : Fin 2 → ℝ) 1))
     (fun f => isClosed_univ.prod (IsCompact.image (isCompact_closedBall 0 1) (pentA f).continuous).isClosed)
     (by
       ext ⟨t, a⟩; simp only [Set.mem_iUnion, Set.mem_prod, Set.mem_univ, true_and, iff_true]
-      obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+      obtain ⟨f, p, hp, rfl⟩ := qv a
       exact ⟨f, p, hp, rfl⟩)
     (fun f z => slide_pent f (z.1.1, (pentHomeo f).symm ⟨z.1.2, z.2.2⟩))
     (fun f => (slide_pent f).continuous.comp
@@ -9998,16 +9998,16 @@ private lemma continuous_H_slide_fun : Continuous H_slide_fun := by
   rw [H_slide_fun_pent t qpt.2]
   refine congrArg (fun x : closedBall (0 : Fin 2 → ℝ) 1 => slide_pent f (t, x)) (Subtype.ext ?_)
   symm
-  exact pentA_injOn_closedBall f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2
+  exact zQ f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2
     (congrArg Subtype.val ((pentHomeo f).right_inv ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩))
 
 theorem inlX_homotopic_sq : inlX.Homotopic (s.comp (q.comp inlX)) := by
   refine ⟨⟨⟨H_slide_fun, continuous_H_slide_fun⟩, ?_, ?_⟩⟩
   · intro a
-    obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+    obtain ⟨f, p, hp, rfl⟩ := qv a
     dsimp; rw [H_slide_fun_pent 0 hp, slide_pent_zero]
   · intro a
-    obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+    obtain ⟨f, p, hp, rfl⟩ := qv a
     dsimp; rw [H_slide_fun_pent 1 hp, slide_pent_one]
     change s_pent f (toUnitSquare p) = s (qA_fun (pentA f p))
     rw [qA_pentA hp]; rfl
@@ -10066,48 +10066,48 @@ noncomputable def rot180 (g : GenLoop (Fin 2) Y baseY) : GenLoop (Fin 2) Y baseY
 
 private noncomputable def expandLoop (g : GenLoop (Fin 2) Y baseY) : GenLoop (Fin 2) Y baseY :=
   ⟨⟨fun u => g (toUnitSquare (clampP ((2 : ℝ) • fromUnitSquare u))),
-    g.1.continuous.comp (continuous_toUnitSquare.comp (continuous_clampP.comp
-      ((continuous_const (y := (2 : ℝ))).smul continuous_fromUnitSquare)))⟩,
+    g.1.continuous.comp (zO.comp (zf.comp
+      ((continuous_const (y := (2 : ℝ))).smul qn)))⟩,
   by
     intro u hu
-    refine g.2 _ (toUnitSquare_mem_boundary_iff.mpr ?_)
-    have hsp := fromUnitSquare_mem_sphere_iff.mpr hu
-    rw [Metric.mem_sphere, dist_zero_fin2_eq] at hsp
+    refine g.2 _ (qR.mpr ?_)
+    have hsp := qr.mpr hu
+    rw [Metric.mem_sphere, qB] at hsp
     have h2 : 1 ≤ dist ((2 : ℝ) • fromUnitSquare u) 0 := by
-      rw [dist_zero_fin2_eq]
+      rw [qB]
       simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
       rcases le_max_iff.mp hsp.ge with h0 | h1
       · exact le_max_of_le_left (by linarith)
       · exact le_max_of_le_right (by linarith)
-    exact (Metric.mem_sphere.mp (clampP_mem_sphere_of_one_le h2)).ge⟩
+    exact (Metric.mem_sphere.mp (qq h2)).ge⟩
 
 private lemma expandLoop_homotopic (g : GenLoop (Fin 2) Y baseY) :
     GenLoop.Homotopic g (expandLoop g) := by
   refine ⟨{
     toFun := fun (t, u) => g (toUnitSquare (clampP ((1 + (t : ℝ)) • fromUnitSquare u)))
-    continuous_toFun := g.1.continuous.comp (continuous_toUnitSquare.comp (continuous_clampP.comp
+    continuous_toFun := g.1.continuous.comp (zO.comp (zf.comp
       ((continuous_const.add (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_fromUnitSquare.comp continuous_snd))))
+        (qn.comp continuous_snd))))
     map_zero_left := fun u => by
       dsimp
       rw [show (1 + (0 : ℝ)) • fromUnitSquare u = fromUnitSquare u by simp,
-        clampP_eq_self (fromUnitSquare_mem_closedBall u), toUnitSquare_fromUnitSquare]
+        clampP_eq_self (fromUnitSquare_mem_closedBall u), zk]
     map_one_left := fun u => by
       dsimp [expandLoop]
       rw [show (1 + (1 : ℝ)) = (2 : ℝ) by norm_num]
     prop' := fun t u hu => by
       dsimp
-      have hsp := fromUnitSquare_mem_sphere_iff.mpr hu
-      rw [Metric.mem_sphere, dist_zero_fin2_eq] at hsp
+      have hsp := qr.mpr hu
+      rw [Metric.mem_sphere, qB] at hsp
       have ht1 : 1 ≤ 1 + (t : ℝ) := by linarith [t.2.1]
       have htpos : 0 < 1 + (t : ℝ) := by linarith
       have hge : 1 ≤ dist ((1 + (t : ℝ)) • fromUnitSquare u) 0 := by
-        rw [dist_zero_fin2_eq]
+        rw [qB]
         simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos htpos]
         rcases le_max_iff.mp hsp.ge with h0 | h1
         · exact le_max_of_le_left (by nlinarith)
         · exact le_max_of_le_right (by nlinarith)
-      exact (g.2 _ (toUnitSquare_mem_boundary_iff.mpr (Metric.mem_sphere.mp (clampP_mem_sphere_of_one_le hge)).ge)).trans
+      exact (g.2 _ (qR.mpr (Metric.mem_sphere.mp (qq hge)).ge)).trans
         (g.2 u hu).symm
   }⟩
 
@@ -10193,7 +10193,7 @@ lemma mkPi_rot90 (g : GenLoop (Fin 2) Y baseY) : mkPi (rot90 g) = mkPi g := by
   have hmid : GenLoop.Homotopic (expandLoop g) (expandLoop (rot90 g)) := by
     refine ⟨{
       toFun := fun z => g (toUnitSquare (clampP ((2 : ℝ) • M z)))
-      continuous_toFun := g.1.continuous.comp (continuous_toUnitSquare.comp (continuous_clampP.comp
+      continuous_toFun := g.1.continuous.comp (zO.comp (zf.comp
         ((continuous_const (y := (2 : ℝ))).smul hMcont)))
       map_zero_left := fun u => by
         dsimp [expandLoop, M]
@@ -10208,12 +10208,12 @@ lemma mkPi_rot90 (g : GenLoop (Fin 2) Y baseY) : mkPi (rot90 g) = mkPi g := by
         rfl
       prop' := fun t u hu => by
         dsimp
-        have hsp := fromUnitSquare_mem_sphere_iff.mpr hu
-        rw [Metric.mem_sphere, dist_zero_fin2_eq] at hsp
+        have hsp := qr.mpr hu
+        rw [Metric.mem_sphere, qB] at hsp
         have hge : 1 ≤ dist ((2 : ℝ) • M (t, u)) 0 := by
-          rw [dist_zero_fin2_eq]
+          rw [qB]
           simpa [M] using max_abs_rotM (t := t) hsp
-        exact (g.2 _ (toUnitSquare_mem_boundary_iff.mpr (Metric.mem_sphere.mp (clampP_mem_sphere_of_one_le hge)).ge)).trans
+        exact (g.2 _ (qR.mpr (Metric.mem_sphere.mp (qq hge)).ge)).trans
           ((expandLoop g).2 u hu).symm
     }⟩
   exact Quotient.sound (h2.trans (h1.trans hmid).symm)
@@ -10255,10 +10255,10 @@ lemma mkPi_α (e : Fin 10) : mkPi (α e) = ∏ l : Fin 6, mkPi (ι l) ^ (Cpos e 
   ac_rfl
 
 noncomputable def β (f : Fin 6) (k : Fin 5) : GenLoop (Fin 2) Y baseY :=
-  if pentSgn f k then α (pentEdge f k) else GenLoop.symmAt 0 (α (pentEdge f k))
+  if pentSgn f k then α (qF f k) else GenLoop.symmAt 0 (α (qF f k))
 
 lemma mkPi_β (f : Fin 6) (k : Fin 5) :
-    mkPi (β f k) = mkPi (α (pentEdge f k)) ^ (if pentSgn f k then (1 : ℤ) else -1) := by
+    mkPi (β f k) = mkPi (α (qF       f k)) ^ (if pentSgn f k then (1 : ℤ) else -1) := by
   by_cases h : pentSgn f k = true
   · dsimp [β]; rw [if_pos h, if_pos h, zpow_one]
   · dsimp [β]; rw [if_neg h, if_neg h, mkPi_symmAt, zpow_neg_one]
@@ -10273,10 +10273,10 @@ noncomputable def K_A1_fun (z : I × A1) : Y :=
 open Classical in
 lemma K_A1_edge {e : Fin 10} (t : I) {r : ℝ} (hr : r ∈ Set.Icc (-1 : ℝ) 1) :
     K_A1_fun (t, ⟨edgeA e ![r], Set.mem_iUnion.mpr ⟨e, ![r],
-      by rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp [abs_le.mpr hr], rfl⟩⟩) =
+      by rw [Metric.mem_closedBall, qD]; simp [abs_le.mpr hr], rfl⟩⟩) =
       α e ![clampI ((r + 1) / 2), t] := by
   have hmem : ![r] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-    rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp [abs_le.mpr hr]
+    rw [Metric.mem_closedBall, qD]; simp [abs_le.mpr hr]
   have hex : ∃ e' : Fin 10, edgeA e ![r] ∈ edgeA e' '' closedBall (0 : Fin 1 → ℝ) 1 := ⟨e, ![r], hmem, rfl⟩
   dsimp [K_A1_fun]; rw [dif_pos hex]
   have haux : ∀ (e' : Fin 10) (he' : edgeA e ![r] ∈ edgeA e' '' closedBall (0 : Fin 1 → ℝ) 1),
@@ -10288,51 +10288,51 @@ lemma K_A1_edge {e : Fin 10} (t : I) {r : ℝ} (hr : r ∈ Set.Icc (-1 : ℝ) 1)
       congrArg Subtype.val ((edgeHomeo e').right_inv ⟨edgeA e ![r], he'⟩)
     by_cases he : e' = e
     · subst he
-      have hp : p'.1 = ![r] := edgeA_injOn_closedBall e' p'.2 hmem heq
+      have hp : p'.1 = ![r] := zS e' p'.2 hmem heq
       rw [hp]; simp only [Matrix.cons_val_zero]
     · have hsp1 : r = -1 ∨ r = 1 := by
         by_contra hnot
         push Not at hnot
         have hrball : ![r] ∈ ball (0 : Fin 1 → ℝ) 1 := by
-          rw [Metric.mem_ball, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+          rw [Metric.mem_ball, qD]; simp only [Matrix.cons_val_zero]
           exact abs_lt.mpr ⟨lt_of_le_of_ne hr.1 (Ne.symm hnot.1), lt_of_le_of_ne hr.2 hnot.2⟩
         rcases lt_or_eq_of_le (Metric.mem_closedBall.mp p'.2) with hp'ball | hp'sp
-        · exact edgeA_ball_disjoint he hp'ball hrball heq
-        · rw [dist_zero_fin1_eq] at hp'sp
+        · exact zG he hp'ball hrball heq
+        · rw [qD] at hp'sp
           rcases abs_eq zero_le_one |>.mp hp'sp with hp1 | hp1
-          · have hv : edgeA e' p'.1 = vertA (eEnd e').2 := edgeATilde_pos_one e' hp1
-            exact edgeA_ball_ne_vertA e hrball (eEnd e').2 (heq.symm.trans hv)
-          · have hv : edgeA e' p'.1 = vertA (eEnd e').1 := edgeATilde_neg_one e' hp1
-            exact edgeA_ball_ne_vertA e hrball (eEnd e').1 (heq.symm.trans hv)
+          · have hv : edgeA e' p'.1 = vertA (eEnd e').2 := qT e' hp1
+            exact qM e hrball (eEnd e').2 (heq.symm.trans hv)
+          · have hv : edgeA e' p'.1 = vertA (eEnd e').1 := qe e' hp1
+            exact qM e hrball (eEnd e').1 (heq.symm.trans hv)
       have hp'sp : p'.1 0 = -1 ∨ p'.1 0 = 1 := by
         by_contra hnot
         push Not at hnot
         have hcb := Metric.mem_closedBall.mp p'.2
-        rw [dist_zero_fin1_eq] at hcb
+        rw [qD] at hcb
         have hp'ball : p'.1 ∈ ball (0 : Fin 1 → ℝ) 1 := by
-          rw [Metric.mem_ball, dist_zero_fin1_eq]
+          rw [Metric.mem_ball, qD]
           exact abs_lt.mpr ⟨lt_of_le_of_ne (abs_le.mp hcb).1 (Ne.symm hnot.1),
             lt_of_le_of_ne (abs_le.mp hcb).2 hnot.2⟩
         rcases hsp1 with h1 | h1
-        · have hv : edgeA e ![r] = vertA (eEnd e).1 := edgeATilde_neg_one e (by simpa using h1)
-          exact edgeA_ball_ne_vertA e' hp'ball (eEnd e).1 (heq.trans hv)
-        · have hv : edgeA e ![r] = vertA (eEnd e).2 := edgeATilde_pos_one e (by simpa using h1)
-          exact edgeA_ball_ne_vertA e' hp'ball (eEnd e).2 (heq.trans hv)
+        · have hv : edgeA e ![r] = vertA (eEnd e).1 := qe                 e (by simpa using h1)
+          exact qM e' hp'ball (eEnd e).1 (heq.trans hv)
+        · have hv : edgeA e ![r] = vertA (eEnd e).2 := qT                 e (by simpa using h1)
+          exact qM e' hp'ball (eEnd e).2 (heq.trans hv)
       have hb1 : ![clampI ((r + 1) / 2), t] ∈ Cube.boundary (Fin 2) := by
         refine ⟨0, ?_⟩
         rcases hsp1 with h1 | h1
-        · left; simp [h1, clampI_of_nonpos]
-        · right; simp [h1, clampI_of_one_le]
+        · left; simp [h1, qS]
+        · right; simp [h1, qc]
       have hb2 : ![clampI ((p'.1 0 + 1) / 2), t] ∈ Cube.boundary (Fin 2) := by
         refine ⟨0, ?_⟩
         rcases hp'sp with h1 | h1
-        · left; simp [h1, clampI_of_nonpos]
-        · right; simp [h1, clampI_of_one_le]
+        · left; simp [h1, qS]
+        · right; simp [h1, qc]
       exact ((α e').2 _ hb2).trans ((α e).2 _ hb1).symm
   exact haux (Classical.choose hex) (Classical.choose_spec hex)
 
 lemma continuous_K_A1_fun : Continuous K_A1_fun := by
-  refine continuous_of_closedCover_subtype
+  refine qd
     (fun e : Fin 10 => (Set.univ : Set I) ×ˢ {a : A1 | a.1 ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1})
     (fun e => isClosed_univ.prod ((IsCompact.image (isCompact_closedBall 0 1) (edgeA e).continuous).isClosed.preimage
       continuous_subtype_val))
@@ -10343,7 +10343,7 @@ lemma continuous_K_A1_fun : Continuous K_A1_fun := by
     (fun e z => α e ![clampI ((((edgeHomeo e).symm ⟨z.1.2.1, z.2.2⟩).1 0 + 1) / 2), z.1.1])
     (fun e => (α e).1.continuous.comp (continuous_pi fun i => by
       fin_cases i
-      · exact continuous_clampI.comp ((((continuous_apply 0).comp (continuous_subtype_val.comp
+      · exact zT.comp ((((continuous_apply 0).comp (continuous_subtype_val.comp
           ((edgeHomeo e).symm.continuous.comp (Continuous.subtype_mk
             (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)) _)))).add
           continuous_const).div_const 2)
@@ -10354,7 +10354,7 @@ lemma continuous_K_A1_fun : Continuous K_A1_fun := by
   have hre : edgeA e rpt.1 = a := congrArg Subtype.val ((edgeHomeo e).right_inv ⟨a, hz.2⟩)
   have hrpt : rpt.1 = ![rpt.1 0] := by ext i; fin_cases i; rfl
   have hbd := Metric.mem_closedBall.mp rpt.2
-  rw [dist_zero_fin1_eq] at hbd
+  rw [qD] at hbd
   have hrpt' : ![rpt.1 0] = rpt.1 := by ext i; fin_cases i; rfl
   have hm0 : ![rpt.1 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by rw [hrpt']; exact rpt.2
   have hm : edgeA e ![rpt.1 0] ∈ edgeA e '' closedBall (0 : Fin 1 → ℝ) 1 := ⟨![rpt.1 0], hm0, rfl⟩
@@ -10368,7 +10368,7 @@ noncomputable def K_A1 : C(I × A1, Y) := ⟨K_A1_fun, continuous_K_A1_fun⟩
 lemma K_A1_zero (a : A1) : K_A1 (0, a) = baseY := by
   obtain ⟨e, t, ht, ha⟩ := Set.mem_iUnion.mp a.2
   have hbd := Metric.mem_closedBall.mp ht
-  rw [dist_zero_fin1_eq] at hbd
+  rw [qD] at hbd
   have ht' : ![t 0] = t := by ext i; fin_cases i; rfl
   have hm : ![t 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by rw [ht']; exact ht
   have ha_eq : a = ⟨edgeA e ![t 0], Set.mem_iUnion.mpr ⟨e, ![t 0], hm, rfl⟩⟩ :=
@@ -10379,7 +10379,7 @@ lemma K_A1_zero (a : A1) : K_A1 (0, a) = baseY := by
 lemma K_A1_one (a : A1) : K_A1 (1, a) = baseY := by
   obtain ⟨e, t, ht, ha⟩ := Set.mem_iUnion.mp a.2
   have hbd := Metric.mem_closedBall.mp ht
-  rw [dist_zero_fin1_eq] at hbd
+  rw [qD] at hbd
   have ht' : ![t 0] = t := by ext i; fin_cases i; rfl
   have hm : ![t 0] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by rw [ht']; exact ht
   have ha_eq : a = ⟨edgeA e ![t 0], Set.mem_iUnion.mpr ⟨e, ![t 0], hm, rfl⟩⟩ :=
@@ -10387,38 +10387,38 @@ lemma K_A1_one (a : A1) : K_A1 (1, a) = baseY := by
   rw [ha_eq]; change K_A1_fun _ = _; rw [K_A1_edge 1 (abs_le.mp hbd)]
   exact (α e).2 _ ⟨1, Or.inr rfl⟩
 
-lemma K_A1_pentA_segPt (f : Fin 6) (k : Fin 5) (s t : I) :
-    K_A1 (t, ⟨pentA f (segPt k s.1), pentA_sphere_mem_A1 (segPt_mem_sphere s.2.1 s.2.2)⟩) =
+lemma zn (f : Fin 6) (k : Fin 5) (s t : I) :
+    K_A1 (t, ⟨pentA f (segPt k s.1), qG (qk s.2.1 s.2.2)⟩) =
       β f k ![s, t] := by
-  have hpe := pentA_edge_eq f k s.2.1 s.2.2
-  change K_A1_fun (t, ⟨pentA f (segPt k s.1), pentA_sphere_mem_A1 (segPt_mem_sphere s.2.1 s.2.2)⟩) = _
+  have hpe := zY f k s.2.1 s.2.2
+  change K_A1_fun (t, ⟨pentA f (segPt k s.1), qG (qk s.2.1 s.2.2)⟩) = _
   by_cases hsgn : pentSgn f k = true
   · rw [if_pos hsgn] at hpe
     have hm : ![2 * s.1 - 1] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr ⟨by linarith [s.2.1], by linarith [s.2.2]⟩
-    have ha_eq : (⟨pentA f (segPt k s.1), pentA_sphere_mem_A1 (segPt_mem_sphere s.2.1 s.2.2)⟩ : A1) =
-        ⟨edgeA (pentEdge f k) ![2 * s.1 - 1], Set.mem_iUnion.mpr ⟨pentEdge f k, ![2 * s.1 - 1], hm, rfl⟩⟩ :=
+    have ha_eq : (⟨pentA f (segPt k s.1), qG (qk s.2.1 s.2.2)⟩ : A1) =
+        ⟨edgeA (qF f k) ![2 * s.1 - 1], Set.mem_iUnion.mpr ⟨qF f k, ![2 * s.1 - 1], hm, rfl⟩⟩ :=
       Subtype.ext hpe
     rw [ha_eq, K_A1_edge t ⟨by linarith [s.2.1], by linarith [s.2.2]⟩]
     dsimp [β]; rw [if_pos hsgn]
     congr 1; funext i; fin_cases i
     · apply Subtype.ext; dsimp
-      rw [show (2 * s.1 - 1 + 1) / 2 = s.1 by ring, clampI_eq_self_of_mem s.2.1 s.2.2]
+      rw [show (2 * s.1 - 1 + 1) / 2 = s.1 by ring, qE s.2.1 s.2.2]
     · rfl
   · rw [if_neg hsgn] at hpe
     have hm : ![1 - 2 * s.1] ∈ closedBall (0 : Fin 1 → ℝ) 1 := by
-      rw [Metric.mem_closedBall, dist_zero_fin1_eq]; simp only [Matrix.cons_val_zero]
+      rw [Metric.mem_closedBall, qD]; simp only [Matrix.cons_val_zero]
       exact abs_le.mpr ⟨by linarith [s.2.2], by linarith [s.2.1]⟩
-    have ha_eq : (⟨pentA f (segPt k s.1), pentA_sphere_mem_A1 (segPt_mem_sphere s.2.1 s.2.2)⟩ : A1) =
-        ⟨edgeA (pentEdge f k) ![1 - 2 * s.1], Set.mem_iUnion.mpr ⟨pentEdge f k, ![1 - 2 * s.1], hm, rfl⟩⟩ :=
+    have ha_eq : (⟨pentA f (segPt k s.1), qG (qk s.2.1 s.2.2)⟩ : A1) =
+        ⟨edgeA (qF f k) ![1 - 2 * s.1], Set.mem_iUnion.mpr ⟨qF f k, ![1 - 2 * s.1], hm, rfl⟩⟩ :=
       Subtype.ext hpe
     rw [ha_eq, K_A1_edge t ⟨by linarith [s.2.2], by linarith [s.2.1]⟩]
     dsimp [β]; rw [if_neg hsgn]
     rw [GenLoop.symmAt, GenLoop.coe_copy]
     congr 1; funext i; fin_cases i
     · apply Subtype.ext; dsimp
-      rw [show (1 - 2 * s.1 + 1) / 2 = 1 - s.1 by ring, clampI_eq_self_of_mem (by linarith [s.2.2]) (by linarith [s.2.1])]
+      rw [show (1 - 2 * s.1 + 1) / 2 = 1 - s.1 by ring, qE                    (by linarith [s.2.2]) (by linarith [s.2.1])]
     · rfl
 
 private lemma prod_zpow_int {G ι : Type*} [CommGroup G] (s : Finset ι) (f : ι → G) (n : ℤ) :
@@ -10457,15 +10457,15 @@ theorem G_f_dyadic_class (f : Fin 6) : mkPi (G_f_dyadic f) = 1 := by
   have hprod : (∏ k : Fin 5, mkPi (β f k)) = mkPi (ι f) := by
     have h1 : ∏ k : Fin 5, mkPi (β f k) =
         ∏ k : Fin 5, ∏ e : Fin 10, mkPi (α e) ^
-          (if pentEdge f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0) := by
+          (if qF       f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0) := by
       refine Finset.prod_congr rfl fun k _ => ?_
-      rw [mkPi_β, Finset.prod_eq_single (pentEdge f k)]
+      rw [mkPi_β, Finset.prod_eq_single (qF f k)]
       · rw [if_pos rfl]
       · intro e _ hne; rw [if_neg hne.symm, zpow_zero]
       · intro hnot; exact absurd (Finset.mem_univ _) hnot
     rw [h1, Finset.prod_comm]
     have h2 : (∏ e : Fin 10, ∏ k : Fin 5, mkPi (α e) ^
-        (if pentEdge f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0)) =
+        (if qF f k = e then (if pentSgn f k then (1 : ℤ) else -1) else 0)) =
         ∏ e : Fin 10, mkPi (α e) ^ d2 e f := by
       refine Finset.prod_congr rfl fun e _ => ?_
       rw [← zpow_sum_int, ← d2_eq_sum]
@@ -10503,7 +10503,7 @@ lemma continuous_ψ : Continuous ψ := by
     | ⟨0, _⟩ => Set.Iic (1 / 4)
     | ⟨1, _⟩ => Set.Icc (1 / 4) (1 / 2)
     | ⟨_ + 2, _⟩ => Set.Ici (1 / 2)
-  refine continuous_of_closedCover C ?_ ?_ (fun k => match k with
+  refine zt                        C ?_ ?_ (fun k => match k with
       | ⟨0, _⟩ => fun u => 4 * u - 2
       | ⟨1, _⟩ => fun u => 8 * u - 3
       | ⟨_ + 2, _⟩ => fun u => 2 * u) ?_ ψ ?_
@@ -10541,13 +10541,13 @@ noncomputable def ψInv (x : ℝ) : I :=
   clampI (if x ≤ -1 then (x + 2) / 4 else if x ≤ 1 then (x + 3) / 8 else x / 2)
 
 lemma continuous_ψInv : Continuous ψInv := by
-  refine continuous_clampI.comp ?_
+  refine zT.comp ?_
   let f : ℝ → ℝ := fun x => if x ≤ -1 then (x + 2) / 4 else if x ≤ 1 then (x + 3) / 8 else x / 2
   let C : Fin 3 → Set ℝ := fun k => match k with
     | ⟨0, _⟩ => Set.Iic (-1)
     | ⟨1, _⟩ => Set.Icc (-1) 1
     | ⟨_ + 2, _⟩ => Set.Ici 1
-  refine continuous_of_closedCover C ?_ ?_ (fun k => match k with
+  refine zt                        C ?_ ?_ (fun k => match k with
       | ⟨0, _⟩ => fun x => (x + 2) / 4
       | ⟨1, _⟩ => fun x => (x + 3) / 8
       | ⟨_ + 2, _⟩ => fun x => x / 2) ?_ f ?_
@@ -10587,13 +10587,13 @@ lemma ψInv_ψ (u : I) : ψInv (ψ u.1) = u := by
   · have hψ : ψ u.1 = 4 * u.1 - 2 := by dsimp [ψ]; rw [if_pos h1]
     rw [hψ]; dsimp [ψInv]
     rw [if_pos (by linarith), show (4 * u.1 - 2 + 2) / 4 = u.1 by ring,
-      clampI_eq_self_of_mem u.2.1 u.2.2]
+      qE u.2.1 u.2.2]
   · rcases lt_or_eq_of_le h1 with h1lt | h1eq
     · rcases le_total u.1 (1 / 2) with h2 | h2
       · have hψ : ψ u.1 = 8 * u.1 - 3 := by dsimp [ψ]; rw [if_neg (by linarith), if_pos h2]
         rw [hψ]; dsimp [ψInv]
         rw [if_neg (by linarith), if_pos (by linarith),
-          show (8 * u.1 - 3 + 3) / 8 = u.1 by ring, clampI_eq_self_of_mem u.2.1 u.2.2]
+          show (8 * u.1 - 3 + 3) / 8 = u.1 by ring, qE u.2.1 u.2.2]
       · have hψ : ψ u.1 = 2 * u.1 := by
           rcases lt_or_eq_of_le h2 with h2lt | h2eq
           · dsimp [ψ]; rw [if_neg (by linarith), if_neg (by linarith)]
@@ -10601,7 +10601,7 @@ lemma ψInv_ψ (u : I) : ψInv (ψ u.1) = u := by
         rw [hψ]; dsimp [ψInv]
         rcases lt_or_eq_of_le h2 with h2lt | h2eq
         · rw [if_neg (by linarith), if_neg (by linarith),
-            show (2 * u.1) / 2 = u.1 by ring, clampI_eq_self_of_mem u.2.1 u.2.2]
+            show (2 * u.1) / 2 = u.1 by ring, qE u.2.1 u.2.2]
         · rw [← h2eq]; norm_num [clampI]
     · have hψ : ψ u.1 = -1 := by dsimp [ψ]; rw [← h1eq, if_pos (by norm_num)]; ring
       rw [hψ]; dsimp [ψInv]; norm_num [clampI]; exact h1eq
@@ -10609,25 +10609,25 @@ lemma ψInv_ψ (u : I) : ψInv (ψ u.1) = u := by
 lemma ψ_ψInv {x : ℝ} (hx1 : -2 ≤ x) (hx2 : x ≤ 2) : ψ (ψInv x).1 = x := by
   dsimp [ψInv, ψ]
   rcases le_total x (-1) with h1 | h1
-  · simp only [if_pos h1, clampI_eq_self_of_mem (by linarith : 0 ≤ (x + 2) / 4) (by linarith : (x + 2) / 4 ≤ 1)]
+  · simp only [if_pos h1, qE                    (by linarith : 0 ≤ (x + 2) / 4) (by linarith : (x + 2) / 4 ≤ 1)]
     rw [if_pos (by linarith)]; ring
   · rcases lt_or_eq_of_le h1 with h1lt | h1eq
     · simp only [if_neg (by linarith : ¬(x ≤ -1))]
       rcases le_total x 1 with h2 | h2
-      · simp only [if_pos h2, clampI_eq_self_of_mem (by linarith : 0 ≤ (x + 3) / 8) (by linarith : (x + 3) / 8 ≤ 1)]
+      · simp only [if_pos h2, qE                    (by linarith : 0 ≤ (x + 3) / 8) (by linarith : (x + 3) / 8 ≤ 1)]
         rw [if_neg (by linarith), if_pos (by linarith)]; ring
       · rcases lt_or_eq_of_le h2 with h2lt | h2eq
         · simp only [if_neg (by linarith : ¬(x ≤ 1)),
-            clampI_eq_self_of_mem (by linarith : 0 ≤ x / 2) (by linarith : x / 2 ≤ 1)]
+            qE                    (by linarith : 0 ≤ x / 2) (by linarith : x / 2 ≤ 1)]
           rw [if_neg (by linarith), if_neg (by linarith)]; ring
         · rw [← h2eq]; norm_num [clampI]
     · rw [← h1eq]; norm_num [clampI]
 
 lemma ψInv_of_le_neg_two {x : ℝ} (hx : x ≤ -2) : ψInv x = 0 := by
-  dsimp [ψInv]; rw [if_pos (by linarith)]; exact clampI_of_nonpos (by linarith)
+  dsimp [ψInv]; rw [if_pos (by linarith)]; exact qS               (by linarith)
 
 lemma ψInv_of_two_le {x : ℝ} (hx : 2 ≤ x) : ψInv x = 1 := by
-  dsimp [ψInv]; rw [if_neg (by linarith), if_neg (by linarith)]; exact clampI_of_one_le (by linarith)
+  dsimp [ψInv]; rw [if_neg (by linarith), if_neg (by linarith)]; exact qc               (by linarith)
 
 lemma ψInv_eq_zero_iff {x : ℝ} : ψInv x = 0 ↔ x ≤ -2 := by
   constructor
@@ -10663,9 +10663,9 @@ lemma ψInv_eq_one_iff {x : ℝ} : ψInv x = 1 ↔ 2 ≤ x := by
       · rw [if_neg h2, min_eq_right (by linarith), max_eq_right (by linarith)] at hv; linarith
   · exact ψInv_of_two_le
 
-lemma psiInvVec_mem_boundary_iff {p : Fin 2 → ℝ} :
+lemma zo {p : Fin 2 → ℝ} :
     (fun i => ψInv (p i)) ∈ Cube.boundary (Fin 2) ↔ 2 ≤ dist p 0 := by
-  rw [dist_zero_fin2_eq]
+  rw [qB]
   simp only [Cube.boundary, Set.mem_ofPred_eq, ψInv_eq_zero_iff, ψInv_eq_one_iff]
   constructor
   · rintro ⟨i, hi | hi⟩
@@ -10691,7 +10691,7 @@ lemma psiInvVec_mem_boundary_iff {p : Fin 2 → ℝ} :
       · left; rw [abs_of_nonpos h] at ha; linarith
 
 lemma ψ_mem_closedBall (u : Fin 2 → I) : ![ψ (u 0).1, ψ (u 1).1] ∈ closedBall (0 : Fin 2 → ℝ) 2 := by
-  rw [Metric.mem_closedBall, dist_zero_fin2_eq]
+  rw [Metric.mem_closedBall, qB]
   have hbound : ∀ (v : I), |ψ v.1| ≤ 2 := fun v => by
     dsimp [ψ]
     by_cases h1 : v.1 ≤ 1 / 4
@@ -10701,7 +10701,7 @@ lemma ψ_mem_closedBall (u : Fin 2 → I) : ![ψ (u 0).1, ψ (u 1).1] ∈ closed
       · rw [if_neg h1, if_neg h2]; exact abs_le.mpr ⟨by linarith, by linarith [v.2.2]⟩
   exact max_le (hbound (u 0)) (hbound (u 1))
 
-private lemma transAt0_apply (a b : GenLoop (Fin 2) Y baseY) (x y : I) :
+private lemma qa (a b : GenLoop (Fin 2) Y baseY) (x y : I) :
     (GenLoop.transAt 0 a b) ![x, y] =
       if x.1 ≤ 1 / 2 then a ![clampI (2 * x.1), y] else b ![clampI (2 * x.1 - 1), y] := by
   rw [GenLoop.transAt, GenLoop.coe_copy]
@@ -10713,7 +10713,7 @@ private lemma transAt0_apply (a b : GenLoop (Fin 2) Y baseY) (x y : I) :
     rw [if_neg hx', if_neg hx]
     exact congrArg (b : (Fin 2 → I) → Y) (by funext i; fin_cases i <;> simp [projIcc_eq_clampI])
 
-private lemma transAt1_apply (a b : GenLoop (Fin 2) Y baseY) (x y : I) :
+private lemma qZ (a b : GenLoop (Fin 2) Y baseY) (x y : I) :
     (GenLoop.transAt 1 a b) ![x, y] =
       if y.1 ≤ 1 / 2 then a ![x, clampI (2 * y.1)] else b ![x, clampI (2 * y.1 - 1)] := by
   rw [GenLoop.transAt, GenLoop.coe_copy]
@@ -10741,28 +10741,28 @@ private lemma rot180_apply (a : GenLoop (Fin 2) Y baseY) (x y : I) :
   dsimp [rot180]; rw [symmAt0_apply, symmAt1_apply]
 
 lemma K_A1_pentA_qVert (f : Fin 6) (k : Fin 5) (t : I) :
-    K_A1 (t, ⟨pentA f (qVert k), pentA_sphere_mem_A1 (by
-      simpa [segPt] using segPt_mem_sphere (k := k) (s := 0) le_rfl zero_le_one)⟩) = baseY := by
+    K_A1 (t, ⟨pentA f (qVert k), qG                  (by
+      simpa [segPt] using qk               (k := k) (s := 0) le_rfl zero_le_one)⟩) = baseY := by
   have hq : segPt k (0 : I).1 = qVert k := by simp [segPt]
-  have h1 : (⟨pentA f (qVert k), pentA_sphere_mem_A1 (by
-      simpa [segPt] using segPt_mem_sphere (k := k) (s := 0) le_rfl zero_le_one)⟩ : A1) =
-      ⟨pentA f (segPt k (0 : I).1), pentA_sphere_mem_A1 (segPt_mem_sphere (0 : I).2.1 (0 : I).2.2)⟩ :=
+  have h1 : (⟨pentA f (qVert k), qG                  (by
+      simpa [segPt] using qk (k := k) (s := 0) le_rfl zero_le_one)⟩ : A1) =
+      ⟨pentA f (segPt k (0 : I).1), qG (qk (0 : I).2.1 (0 : I).2.2)⟩ :=
     Subtype.ext (congrArg (pentA f) hq.symm)
-  rw [h1, K_A1_pentA_segPt]
+  rw [h1, zn]
   exact (β f k).2 _ ⟨0, Or.inl rfl⟩
 
-private lemma transAt0_boundary (a b : GenLoop (Fin 2) Y baseY) {x y : I}
+private lemma zP (a b : GenLoop (Fin 2) Y baseY) {x y : I}
     (h : x.1 = 0 ∨ x.1 = 1 / 2 ∨ x.1 = 1 ∨ y = 0 ∨ y = 1) :
     (GenLoop.transAt 0 a b) ![x, y] = baseY := by
-  rw [transAt0_apply]
+  rw [qa]
   rcases h with hx | hx | hx | hy | hy
-  · rw [if_pos (by linarith [hx]), hx, mul_zero, show clampI 0 = 0 from clampI_of_nonpos le_rfl]
+  · rw [if_pos (by linarith [hx]), hx, mul_zero, show clampI 0 = 0 from qS le_rfl]
     exact a.2 _ ⟨0, Or.inl rfl⟩
   · rw [if_pos (by linarith [hx]), hx, show (2 : ℝ) * (1 / 2) = 1 by ring,
-      show clampI 1 = 1 from clampI_of_one_le le_rfl]
+      show clampI 1 = 1 from qc le_rfl]
     exact a.2 _ ⟨0, Or.inr rfl⟩
   · rw [if_neg (by linarith [hx]), hx, show (2 : ℝ) * 1 - 1 = 1 by ring,
-      show clampI 1 = 1 from clampI_of_one_le le_rfl]
+      show clampI 1 = 1 from qc le_rfl]
     exact b.2 _ ⟨0, Or.inr rfl⟩
   · split_ifs
     · exact a.2 _ ⟨1, Or.inl hy⟩
@@ -10771,18 +10771,18 @@ private lemma transAt0_boundary (a b : GenLoop (Fin 2) Y baseY) {x y : I}
     · exact a.2 _ ⟨1, Or.inr hy⟩
     · exact b.2 _ ⟨1, Or.inr hy⟩
 
-private lemma transAt1_boundary (a b : GenLoop (Fin 2) Y baseY) {x y : I}
+private lemma zb (a b : GenLoop (Fin 2) Y baseY) {x y : I}
     (h : y.1 = 0 ∨ y.1 = 1 / 2 ∨ y.1 = 1 ∨ x = 0 ∨ x = 1) :
     (GenLoop.transAt 1 a b) ![x, y] = baseY := by
-  rw [transAt1_apply]
+  rw [qZ]
   rcases h with hy | hy | hy | hx | hx
-  · rw [if_pos (by linarith [hy]), hy, mul_zero, show clampI 0 = 0 from clampI_of_nonpos le_rfl]
+  · rw [if_pos (by linarith [hy]), hy, mul_zero, show clampI 0 = 0 from qS le_rfl]
     exact a.2 _ ⟨1, Or.inl rfl⟩
   · rw [if_pos (by linarith [hy]), hy, show (2 : ℝ) * (1 / 2) = 1 by ring,
-      show clampI 1 = 1 from clampI_of_one_le le_rfl]
+      show clampI 1 = 1 from qc le_rfl]
     exact a.2 _ ⟨1, Or.inr rfl⟩
   · rw [if_neg (by linarith [hy]), hy, show (2 : ℝ) * 1 - 1 = 1 by ring,
-      show clampI 1 = 1 from clampI_of_one_le le_rfl]
+      show clampI 1 = 1 from qc le_rfl]
     exact b.2 _ ⟨1, Or.inr rfl⟩
   · split_ifs
     · exact a.2 _ ⟨0, Or.inl hx⟩
@@ -10800,37 +10800,37 @@ private lemma G_f_dyadic_grid_eq_baseY (f : Fin 6) {u0 u1 : I}
       (GenLoop.transAt 0 (GenLoop.transAt 0 a b) c) ![x, y] = baseY := by
     intro a b c x y hxy
     rcases hxy with hx0 | hx14 | hx12 | hx1 | hy0 | hy1
-    · exact transAt0_boundary _ _ (Or.inl hx0)
-    · rw [transAt0_apply, if_pos (by linarith)]
-      refine transAt0_boundary _ _ (Or.inr (Or.inl ?_))
-      rw [clampI_eq_self_of_mem (by linarith) (by linarith), hx14]; ring
-    · exact transAt0_boundary _ _ (Or.inr (Or.inl hx12))
-    · exact transAt0_boundary _ _ (Or.inr (Or.inr (Or.inl hx1)))
-    · exact transAt0_boundary _ _ (Or.inr (Or.inr (Or.inr (Or.inl hy0))))
-    · exact transAt0_boundary _ _ (Or.inr (Or.inr (Or.inr (Or.inr hy1))))
+    · exact zP _ _ (Or.inl hx0)
+    · rw [qa            , if_pos (by linarith)]
+      refine zP _ _ (Or.inr (Or.inl ?_))
+      rw [qE                    (by linarith) (by linarith), hx14]; ring
+    · exact zP _ _ (Or.inr (Or.inl hx12))
+    · exact zP _ _ (Or.inr (Or.inr (Or.inl hx1)))
+    · exact zP _ _ (Or.inr (Or.inr (Or.inr (Or.inl hy0))))
+    · exact zP _ _ (Or.inr (Or.inr (Or.inr (Or.inr hy1))))
   dsimp [G_f_dyadic]
   rcases h with hx0 | hx14 | hx12 | hx1 | hy0 | hy14 | hy12 | hy1
-  · exact transAt1_boundary _ _ (Or.inr (Or.inr (Or.inr (Or.inl (Subtype.ext hx0)))))
-  · rw [transAt1_apply]; split_ifs
-    · rw [transAt1_apply]; split_ifs <;> exact hrow0 _ _ _ _ _ (Or.inr (Or.inl hx14))
+  · exact zb _ _ (Or.inr (Or.inr (Or.inr (Or.inl (Subtype.ext hx0)))))
+  · rw [qZ]; split_ifs
+    · rw [qZ]; split_ifs <;> exact hrow0 _ _ _ _ _ (Or.inr (Or.inl hx14))
     · exact hrow0 _ _ _ _ _ (Or.inr (Or.inl hx14))
-  · rw [transAt1_apply]; split_ifs
-    · rw [transAt1_apply]; split_ifs <;> exact hrow0 _ _ _ _ _ (Or.inr (Or.inr (Or.inl hx12)))
+  · rw [qZ]; split_ifs
+    · rw [qZ]; split_ifs <;> exact hrow0 _ _ _ _ _ (Or.inr (Or.inr (Or.inl hx12)))
     · exact hrow0 _ _ _ _ _ (Or.inr (Or.inr (Or.inl hx12)))
-  · exact transAt1_boundary _ _ (Or.inr (Or.inr (Or.inr (Or.inr (Subtype.ext hx1)))))
-  · exact transAt1_boundary _ _ (Or.inl hy0)
-  · rw [transAt1_apply, if_pos (by linarith)]
-    refine transAt1_boundary _ _ (Or.inr (Or.inl ?_))
-    rw [clampI_eq_self_of_mem (by linarith) (by linarith), hy14]; ring
-  · exact transAt1_boundary _ _ (Or.inr (Or.inl hy12))
-  · exact transAt1_boundary _ _ (Or.inr (Or.inr (Or.inl hy1)))
+  · exact zb _ _ (Or.inr (Or.inr (Or.inr (Or.inr (Subtype.ext hx1)))))
+  · exact zb _ _ (Or.inl hy0)
+  · rw [qZ            , if_pos (by linarith)]
+    refine zb _ _ (Or.inr (Or.inl ?_))
+    rw [qE                    (by linarith) (by linarith), hy14]; ring
+  · exact zb _ _ (Or.inr (Or.inl hy12))
+  · exact zb _ _ (Or.inr (Or.inr (Or.inl hy1)))
 
 private lemma grid_rhs_inner_eq_baseY (f : Fin 6) {u0 u1 : I}
     (h : u0.1 = 0 ∨ u0.1 = 1 / 4 ∨ u0.1 = 1 / 2 ∨ u0.1 = 1 ∨
       u1.1 = 0 ∨ u1.1 = 1 / 4 ∨ u1.1 = 1 / 2 ∨ u1.1 = 1) :
     ι f (toUnitSquare ![ψ u0.1, ψ u1.1]) = baseY := by
-  refine (ι f).2 _ (toUnitSquare_mem_boundary_iff.mpr ?_)
-  rw [dist_zero_fin2_eq]
+  refine (ι f).2 _ (qR.mpr ?_)
+  rw [qB]
   rcases h with h0 | h0 | h0 | h0 | h1 | h1 | h1 | h1
   · have : ψ u0.1 = -2 := by dsimp [ψ]; rw [h0, if_pos (by norm_num)]; norm_num
     simp only [Matrix.cons_val_zero, this]; exact le_max_of_le_left (by norm_num)
@@ -10852,7 +10852,7 @@ private lemma grid_rhs_inner_eq_baseY (f : Fin 6) {u0 u1 : I}
 lemma G_f_dyadic_inner {f : Fin 6} {u : Fin 2 → I} (hp : dist ![ψ (u 0).1, ψ (u 1).1] 0 ≤ 1) :
     G_f_dyadic f u = ι f (toUnitSquare ![ψ (u 0).1, ψ (u 1).1]) := by
   have hu : u = ![u 0, u 1] := by funext i; fin_cases i <;> rfl
-  rw [dist_zero_fin2_eq] at hp
+  rw [qB] at hp
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hp
   have h0b := abs_le.mp (le_trans (le_max_left _ _) hp)
   have h1b := abs_le.mp (le_trans (le_max_right _ _) hp)
@@ -10882,32 +10882,32 @@ lemma G_f_dyadic_inner {f : Fin 6} {u : Fin 2 → I} (hp : dist ![ψ (u 0).1, ψ
     have h1gt : 1 / 4 < (u 1).1 := lt_of_le_of_ne h1a (Ne.symm hg.2.2.1)
     have h1lt : (u 1).1 < 1 / 2 := lt_of_le_of_ne h1c hg.2.2.2
     dsimp [G_f_dyadic]
-    rw [transAt1_apply, if_pos h1lt.le, transAt1_apply,
-      if_neg (by rw [clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)]; linarith)]
-    rw [transAt0_apply, if_pos h0lt.le, transAt0_apply,
-      if_neg (by rw [clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
+    rw [qZ, if_pos h1lt.le, qZ,
+      if_neg (by rw [qE                    (by linarith [(u 1).2.1]) (by linarith)]; linarith)]
+    rw [qa, if_pos h0lt.le, qa,
+      if_neg (by rw [qE                    (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
     have h0c1 : (clampI (2 * (u 0).1)).1 = 2 * (u 0).1 :=
-      clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)
+      qE                    (by linarith [(u 0).2.1]) (by linarith)
     have h1c1 : (clampI (2 * (u 1).1)).1 = 2 * (u 1).1 :=
-      clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)
+      qE                    (by linarith [(u 1).2.1]) (by linarith)
     congr 1; funext i; fin_cases i
     · apply Subtype.ext
       dsimp [toUnitSquare, ψ]
       rw [if_neg h0gt.not_ge, if_pos h0lt.le, h0c1,
-        clampI_eq_self_of_mem (by linarith) (by linarith),
-        clampI_eq_self_of_mem (by linarith) (by linarith)]
+        qE                    (by linarith) (by linarith),
+        qE                    (by linarith) (by linarith)]
       ring
     · apply Subtype.ext
       dsimp [toUnitSquare, ψ]
       rw [if_neg h1gt.not_ge, if_pos h1lt.le, h1c1,
-        clampI_eq_self_of_mem (by linarith) (by linarith),
-        clampI_eq_self_of_mem (by linarith) (by linarith)]
+        qE                    (by linarith) (by linarith),
+        qE                    (by linarith) (by linarith)]
       ring
 
-private lemma K_A1_clampP_corner (f : Fin 6) {p : Fin 2 → ℝ}
+private lemma zB (f : Fin 6) {p : Fin 2 → ℝ}
     (hp0 : p 0 ≤ -1 ∨ 1 ≤ p 0) (hp1 : p 1 ≤ -1 ∨ 1 ≤ p 1)
     (hp_sp : clampP p ∈ sphere (0 : Fin 2 → ℝ) 1) (t : I) :
-    K_A1 (t, ⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩) = baseY := by
+    K_A1 (t, ⟨pentA f (clampP p), qG                  hp_sp⟩) = baseY := by
   have hc0 : clampP p 0 = -1 ∨ clampP p 0 = 1 := by
     rcases hp0 with h | h
     · left; dsimp [clampP, clampR]; rw [max_eq_left h, min_eq_right (by norm_num)]
@@ -10923,83 +10923,83 @@ private lemma K_A1_clampP_corner (f : Fin 6) {p : Fin 2 → ℝ}
     · refine ⟨1, ?_⟩; funext i; fin_cases i <;> simp [qVert, triPick, h0, h1]
     · refine ⟨2, ?_⟩; funext i; fin_cases i <;> simp [qVert, triPick, h0, h1]
   obtain ⟨k, hk⟩ := hqv
-  have heq : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-      ⟨pentA f (qVert k), pentA_sphere_mem_A1 (by
-        simpa [segPt] using segPt_mem_sphere (k := k) (s := 0) le_rfl zero_le_one)⟩ :=
+  have heq : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+      ⟨pentA f (qVert k), qG                  (by
+        simpa [segPt] using qk (k := k) (s := 0) le_rfl zero_le_one)⟩ :=
     Subtype.ext (congrArg (pentA f) hk)
   rw [heq]; exact K_A1_pentA_qVert f k t
 
 lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0).1, ψ (u 1).1] 0) :
     G_f_dyadic f u = K_A1 (clampI (dist ![ψ (u 0).1, ψ (u 1).1] 0 - 1),
-      ⟨pentA f (clampP ![ψ (u 0).1, ψ (u 1).1]), pentA_sphere_mem_A1 (clampP_mem_sphere_of_one_le hp)⟩) := by
+      ⟨pentA f (clampP ![ψ (u 0).1, ψ (u 1).1]), qG                  (qq                          hp)⟩) := by
   have hu : u = ![u 0, u 1] := by funext i; fin_cases i <;> rfl
   conv_lhs => rw [hu]
   set p := ![ψ (u 0).1, ψ (u 1).1]
-  have hp_sp : clampP p ∈ sphere (0 : Fin 2 → ℝ) 1 := clampP_mem_sphere_of_one_le hp
+  have hp_sp : clampP p ∈ sphere (0 : Fin 2 → ℝ) 1 := qq hp
   by_cases hg : (u 0).1 = 0 ∨ (u 0).1 = 1 / 4 ∨ (u 0).1 = 1 / 2 ∨ (u 0).1 = 1 ∨
       (u 1).1 = 0 ∨ (u 1).1 = 1 / 4 ∨ (u 1).1 = 1 / 2 ∨ (u 1).1 = 1
   · rw [G_f_dyadic_grid_eq_baseY f hg]
     symm
     rcases hg with h0 | h0 | h0 | h0 | h1 | h1 | h1 | h1
     · have hp0 : p 0 = -2 := by dsimp [p, ψ]; rw [h0, if_pos (by norm_num)]; norm_num
-      have hd : 2 ≤ dist p 0 := by rw [dist_zero_fin2_eq]; exact le_max_of_le_left (by simp [hp0])
-      rw [clampI_of_one_le (by linarith)]; exact K_A1_one _
+      have hd : 2 ≤ dist p 0 := by rw [qB               ]; exact le_max_of_le_left (by simp [hp0])
+      rw [qc               (by linarith)]; exact K_A1_one _
     · have hp0 : p 0 = -1 := by dsimp [p, ψ]; rw [h0, if_pos (by norm_num)]; norm_num
       rcases le_total (|p 1|) 1 with h1le | h1gt
-      · have hd : dist p 0 = 1 := by rw [dist_zero_fin2_eq, hp0, abs_neg, abs_one]; exact max_eq_left h1le
-        rw [hd, sub_self, clampI_of_nonpos le_rfl]; exact K_A1_zero _
+      · have hd : dist p 0 = 1 := by rw [qB, hp0, abs_neg, abs_one]; exact max_eq_left h1le
+        rw [hd, sub_self, qS le_rfl]; exact K_A1_zero _
       · have hp1 : p 1 ≤ -1 ∨ 1 ≤ p 1 := by
           rcases le_total (p 1) 0 with h | h
           · left; linarith [abs_of_nonpos h]
           · right; linarith [abs_of_nonneg h]
-        exact K_A1_clampP_corner f (Or.inl hp0.le) hp1 hp_sp _
+        exact zB f (Or.inl hp0.le) hp1 hp_sp _
     · have hp0 : p 0 = 1 := by dsimp [p, ψ]; rw [h0, if_neg (by norm_num), if_pos (by norm_num)]; norm_num
       rcases le_total (|p 1|) 1 with h1le | h1gt
-      · have hd : dist p 0 = 1 := by rw [dist_zero_fin2_eq, hp0, abs_one]; exact max_eq_left h1le
-        rw [hd, sub_self, clampI_of_nonpos le_rfl]; exact K_A1_zero _
+      · have hd : dist p 0 = 1 := by rw [qB, hp0, abs_one]; exact max_eq_left h1le
+        rw [hd, sub_self, qS le_rfl]; exact K_A1_zero _
       · have hp1 : p 1 ≤ -1 ∨ 1 ≤ p 1 := by
           rcases le_total (p 1) 0 with h | h
           · left; linarith [abs_of_nonpos h]
           · right; linarith [abs_of_nonneg h]
-        exact K_A1_clampP_corner f (Or.inr hp0.ge) hp1 hp_sp _
+        exact zB f (Or.inr hp0.ge) hp1 hp_sp _
     · have hp0 : p 0 = 2 := by dsimp [p, ψ]; rw [h0, if_neg (by norm_num), if_neg (by norm_num)]; norm_num
-      have hd : 2 ≤ dist p 0 := by rw [dist_zero_fin2_eq]; exact le_max_of_le_left (by simp [hp0])
-      rw [clampI_of_one_le (by linarith)]; exact K_A1_one _
+      have hd : 2 ≤ dist p 0 := by rw [qB               ]; exact le_max_of_le_left (by simp [hp0])
+      rw [qc               (by linarith)]; exact K_A1_one _
     · have hp1 : p 1 = -2 := by dsimp [p, ψ]; rw [h1, if_pos (by norm_num)]; norm_num
-      have hd : 2 ≤ dist p 0 := by rw [dist_zero_fin2_eq]; exact le_max_of_le_right (by simp [hp1])
-      rw [clampI_of_one_le (by linarith)]; exact K_A1_one _
+      have hd : 2 ≤ dist p 0 := by rw [qB               ]; exact le_max_of_le_right (by simp [hp1])
+      rw [qc               (by linarith)]; exact K_A1_one _
     · have hp1 : p 1 = -1 := by dsimp [p, ψ]; rw [h1, if_pos (by norm_num)]; norm_num
       rcases le_total (|p 0|) 1 with h0le | h0gt
-      · have hd : dist p 0 = 1 := by rw [dist_zero_fin2_eq, hp1, abs_neg, abs_one]; exact max_eq_right h0le
-        rw [hd, sub_self, clampI_of_nonpos le_rfl]; exact K_A1_zero _
+      · have hd : dist p 0 = 1 := by rw [qB, hp1, abs_neg, abs_one]; exact max_eq_right h0le
+        rw [hd, sub_self, qS le_rfl]; exact K_A1_zero _
       · have hp0 : p 0 ≤ -1 ∨ 1 ≤ p 0 := by
           rcases le_total (p 0) 0 with h | h
           · left; linarith [abs_of_nonpos h]
           · right; linarith [abs_of_nonneg h]
-        exact K_A1_clampP_corner f hp0 (Or.inl hp1.le) hp_sp _
+        exact zB f hp0 (Or.inl hp1.le) hp_sp _
     · have hp1 : p 1 = 1 := by dsimp [p, ψ]; rw [h1, if_neg (by norm_num), if_pos (by norm_num)]; norm_num
       rcases le_total (|p 0|) 1 with h0le | h0gt
-      · have hd : dist p 0 = 1 := by rw [dist_zero_fin2_eq, hp1, abs_one]; exact max_eq_right h0le
-        rw [hd, sub_self, clampI_of_nonpos le_rfl]; exact K_A1_zero _
+      · have hd : dist p 0 = 1 := by rw [qB, hp1, abs_one]; exact max_eq_right h0le
+        rw [hd, sub_self, qS le_rfl]; exact K_A1_zero _
       · have hp0 : p 0 ≤ -1 ∨ 1 ≤ p 0 := by
           rcases le_total (p 0) 0 with h | h
           · left; linarith [abs_of_nonpos h]
           · right; linarith [abs_of_nonneg h]
-        exact K_A1_clampP_corner f hp0 (Or.inr hp1.ge) hp_sp _
+        exact zB f hp0 (Or.inr hp1.ge) hp_sp _
     · have hp1 : p 1 = 2 := by dsimp [p, ψ]; rw [h1, if_neg (by norm_num), if_neg (by norm_num)]; norm_num
-      have hd : 2 ≤ dist p 0 := by rw [dist_zero_fin2_eq]; exact le_max_of_le_right (by simp [hp1])
-      rw [clampI_of_one_le (by linarith)]; exact K_A1_one _
+      have hd : 2 ≤ dist p 0 := by rw [qB               ]; exact le_max_of_le_right (by simp [hp1])
+      rw [qc               (by linarith)]; exact K_A1_one _
   · push Not at hg
     rcases lt_trichotomy (u 0).1 (1 / 4) with h0a | h0a | h0a
     · rcases lt_trichotomy (u 1).1 (1 / 4) with h1a | h1a | h1a
       · -- Bottom-left corner
         have hp0 : p 0 ≤ -1 := by dsimp [p, ψ]; rw [if_pos h0a.le]; linarith
         have hp1 : p 1 ≤ -1 := by dsimp [p, ψ]; rw [if_pos h1a.le]; linarith
-        rw [K_A1_clampP_corner f (Or.inl hp0) (Or.inl hp1) hp_sp]
-        dsimp [G_f_dyadic]; rw [transAt1_apply, if_pos (by linarith), transAt1_apply,
-          if_pos (by rw [clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)]; linarith),
-          transAt0_apply, if_pos (by linarith), transAt0_apply,
-          if_pos (by rw [clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
+        rw [zB f (Or.inl hp0) (Or.inl hp1) hp_sp]
+        dsimp [G_f_dyadic]; rw [qZ            , if_pos (by linarith), qZ,
+          if_pos (by rw [qE                    (by linarith [(u 1).2.1]) (by linarith)]; linarith),
+          qa            , if_pos (by linarith), qa,
+          if_pos (by rw [qE                    (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
         rfl
       · exact False.elim (hg.2.2.2.2.2.1 h1a)
       · rcases lt_trichotomy (u 1).1 (1 / 2) with h1b | h1b | h1b
@@ -11009,7 +11009,7 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
           have hd : dist p 0 = 2 - 4 * (u 0).1 := by
             have h1le : |8 * (u 1).1 - 3| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
             have h0abs : |4 * (u 0).1 - 2| = 2 - 4 * (u 0).1 := by rw [abs_of_nonpos (by linarith)]; ring
-            rw [dist_zero_fin2_eq, hp0, hp1, h0abs, max_eq_left (le_trans h1le (by linarith))]
+            rw [qB               , hp0, hp1, h0abs, max_eq_left (le_trans h1le (by linarith))]
           have hcl : clampI (dist p 0 - 1) = σ (clampI (4 * (u 0).1)) := by
             rw [hd, sigma_clampI]; congr 1; ring
           let sI : I := ⟨1 - (4 * (u 1).1 - 1), by linarith, by linarith⟩
@@ -11020,23 +11020,23 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
             · dsimp [clampP, clampR, segPt, qVert, triPick, p, ψ]; rw [if_neg h1a.not_ge, if_pos h1b.le,
                 max_eq_right (by linarith), min_eq_right (by linarith)]
               dsimp [sI]; ring
-          have hsub : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-              ⟨pentA f (segPt 4 sI.1), pentA_sphere_mem_A1 (segPt_mem_sphere sI.2.1 sI.2.2)⟩ :=
+          have hsub : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+              ⟨pentA f (segPt 4 sI.1), qG (qk sI.2.1 sI.2.2)⟩ :=
             Subtype.ext (congrArg (pentA f) hcp)
-          rw [hcl, hsub, K_A1_pentA_segPt]
+          rw [hcl, hsub, zn]
           dsimp [G_f_dyadic]
           have hu1c : (clampI (2 * (u 1).1)).1 = 2 * (u 1).1 :=
-            clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)
+            qE                    (by linarith [(u 1).2.1]) (by linarith)
           have hu0c : (clampI (2 * (u 0).1)).1 = 2 * (u 0).1 :=
-            clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)
-          rw [transAt1_apply, if_pos h1b.le, transAt1_apply, if_neg (by rw [hu1c]; linarith),
-            transAt0_apply, if_pos (by linarith), transAt0_apply, if_pos (by rw [hu0c]; linarith)]
+            qE                    (by linarith [(u 0).2.1]) (by linarith)
+          rw [qZ            , if_pos h1b.le, qZ            , if_neg (by rw [hu1c]; linarith),
+            qa            , if_pos (by linarith), qa            , if_pos (by rw [hu0c]; linarith)]
           rw [rot180_apply, swap_apply]
           congr 1; funext i; fin_cases i
           · apply Subtype.ext
             dsimp [sI]
             rw [hu1c]
-            rw [clampI_eq_self_of_mem (x := 2 * (2 * (u 1).1) - 1) (by linarith) (by linarith)]; ring
+            rw [qE                    (x := 2 * (2 * (u 1).1) - 1) (by linarith) (by linarith)]; ring
           · apply Subtype.ext
             rw [hu0c]
             dsimp
@@ -11045,9 +11045,9 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
         · -- Top-left corner
           have hp0 : p 0 ≤ -1 := by dsimp [p, ψ]; rw [if_pos h0a.le]; linarith
           have hp1 : 1 ≤ p 1 := by dsimp [p, ψ]; rw [if_neg (by linarith), if_neg h1b.not_ge]; linarith
-          rw [K_A1_clampP_corner f (Or.inl hp0) (Or.inr hp1) hp_sp]
-          dsimp [G_f_dyadic]; rw [transAt1_apply, if_neg h1b.not_ge, transAt0_apply, if_pos (by linarith),
-            transAt0_apply, if_pos (by rw [clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
+          rw [zB f (Or.inl hp0) (Or.inr hp1) hp_sp]
+          dsimp [G_f_dyadic]; rw [qZ            , if_neg h1b.not_ge, qa            , if_pos (by linarith),
+            qa            , if_pos (by rw [qE                    (by linarith [(u 0).2.1]) (by linarith)]; linarith)]
           rfl
     · exact False.elim (hg.2.1 h0a)
     · rcases lt_trichotomy (u 0).1 (1 / 2) with h0b | h0b | h0b
@@ -11058,7 +11058,7 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
           have hd : dist p 0 = 2 - 4 * (u 1).1 := by
             have h0le : |8 * (u 0).1 - 3| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
             have h1abs : |4 * (u 1).1 - 2| = 2 - 4 * (u 1).1 := by rw [abs_of_nonpos (by linarith)]; ring
-            rw [dist_zero_fin2_eq, hp0, hp1, h1abs, max_eq_right (le_trans h0le (by linarith))]
+            rw [qB               , hp0, hp1, h1abs, max_eq_right (le_trans h0le (by linarith))]
           have hcl : clampI (dist p 0 - 1) = σ (clampI (4 * (u 1).1)) := by
             rw [hd, sigma_clampI]; congr 1; ring
           let sI : I := ⟨4 * (u 0).1 - 1, by linarith, by linarith⟩
@@ -11070,21 +11070,21 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
             · dsimp [clampP, clampR, segPt, qVert, triPick, p, ψ]; rw [if_pos h1a.le,
                 max_eq_left (by linarith), min_eq_right (by norm_num)]
               dsimp [sI]; ring
-          have hsub : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-              ⟨pentA f (segPt 0 sI.1), pentA_sphere_mem_A1 (segPt_mem_sphere sI.2.1 sI.2.2)⟩ :=
+          have hsub : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+              ⟨pentA f (segPt 0 sI.1), qG (qk sI.2.1 sI.2.2)⟩ :=
             Subtype.ext (congrArg (pentA f) hcp)
-          rw [hcl, hsub, K_A1_pentA_segPt]
+          rw [hcl, hsub, zn]
           dsimp [G_f_dyadic]
           have hu1c : (clampI (2 * (u 1).1)).1 = 2 * (u 1).1 :=
-            clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)
+            qE                    (by linarith [(u 1).2.1]) (by linarith)
           have hu0c : (clampI (2 * (u 0).1)).1 = 2 * (u 0).1 :=
-            clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)
-          rw [transAt1_apply, if_pos (by linarith), transAt1_apply, if_pos (by rw [hu1c]; linarith),
-            transAt0_apply, if_pos h0b.le, transAt0_apply, if_neg (by rw [hu0c]; linarith), symmAt1_apply]
+            qE                    (by linarith [(u 0).2.1]) (by linarith)
+          rw [qZ            , if_pos (by linarith), qZ            , if_pos (by rw [hu1c]; linarith),
+            qa            , if_pos h0b.le, qa            , if_neg (by rw [hu0c]; linarith), symmAt1_apply]
           congr 1; funext i; fin_cases i
           · apply Subtype.ext
             dsimp [sI]
-            rw [hu0c, clampI_eq_self_of_mem (x := 2 * (2 * (u 0).1) - 1) (by linarith) (by linarith)]
+            rw [hu0c, qE                    (x := 2 * (2 * (u 0).1) - 1) (by linarith) (by linarith)]
             ring
           · apply Subtype.ext
             rw [hu1c]
@@ -11093,7 +11093,7 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
         · exact False.elim (hg.2.2.2.2.2.1 h1a)
         · rcases lt_trichotomy (u 1).1 (1 / 2) with h1b | h1b | h1b
           · exfalso
-            rw [dist_zero_fin2_eq] at hp
+            rw [qB] at hp
             have hp0 : |p 0| < 1 := by dsimp [p, ψ]; rw [if_neg h0a.not_ge, if_pos h0b.le, abs_lt]; constructor <;> linarith
             have hp1 : |p 1| < 1 := by dsimp [p, ψ]; rw [if_neg h1a.not_ge, if_pos h1b.le, abs_lt]; constructor <;> linarith
             linarith [max_lt hp0 hp1]
@@ -11104,12 +11104,12 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
             have hd : dist p 0 = 2 * (u 1).1 := by
               have h0le : |8 * (u 0).1 - 3| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
               have h1abs : |2 * (u 1).1| = 2 * (u 1).1 := abs_of_nonneg (by linarith)
-              rw [dist_zero_fin2_eq, hp0, hp1, h1abs, max_eq_right (le_trans h0le (by linarith))]
+              rw [qB               , hp0, hp1, h1abs, max_eq_right (le_trans h0le (by linarith))]
             have hcl : clampI (dist p 0 - 1) = clampI (2 * (u 1).1 - 1) := by rw [hd]
             have hu0c : (clampI (2 * (u 0).1)).1 = 2 * (u 0).1 :=
-              clampI_eq_self_of_mem (by linarith [(u 0).2.1]) (by linarith)
+              qE                    (by linarith [(u 0).2.1]) (by linarith)
             have h4u0 : (clampI (2 * (2 * (u 0).1) - 1)).1 = 4 * (u 0).1 - 1 := by
-              rw [clampI_eq_self_of_mem (x := 2 * (2 * (u 0).1) - 1) (by linarith) (by linarith)]; ring
+              rw [qE                    (x := 2 * (2 * (u 0).1) - 1) (by linarith) (by linarith)]; ring
             rcases lt_trichotomy (u 0).1 (3 / 8) with h38 | h38 | h38
             · -- Top-left: 1/4 < u0 < 3/8
               let sI : I := ⟨3 - 8 * (u 0).1, by linarith, by linarith⟩
@@ -11121,19 +11121,19 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
                 · dsimp [clampP, clampR, segPt, qVert, triPick, p, ψ]; rw [if_neg (by linarith), if_neg h1b.not_ge,
                     max_eq_right (by linarith), min_eq_left (by linarith)]
                   dsimp [sI]; ring
-              have hsub : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-                  ⟨pentA f (segPt 3 sI.1), pentA_sphere_mem_A1 (segPt_mem_sphere sI.2.1 sI.2.2)⟩ :=
+              have hsub : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+                  ⟨pentA f (segPt 3 sI.1), qG (qk sI.2.1 sI.2.2)⟩ :=
                 Subtype.ext (congrArg (pentA f) hcp)
-              rw [hcl, hsub, K_A1_pentA_segPt]
+              rw [hcl, hsub, zn]
               dsimp [G_f_dyadic]
-              rw [transAt1_apply, if_neg h1b.not_ge, transAt0_apply, if_pos h0b.le, transAt0_apply,
-                if_neg (by rw [hu0c]; linarith), transAt0_apply, hu0c,
+              rw [qZ, if_neg h1b.not_ge, qa, if_pos h0b.le, qa,
+                if_neg (by rw [hu0c]; linarith), qa, hu0c,
                 if_pos (by rw [h4u0]; linarith), symmAt0_apply]
               congr 1; funext i; fin_cases i
               · apply Subtype.ext
                 rw [h4u0]
                 dsimp [sI]
-                rw [clampI_eq_self_of_mem (by linarith) (by linarith)]; ring
+                rw [qE                    (by linarith) (by linarith)]; ring
               · rfl
             · -- Exact top midpoint u0 = 3/8: clampP p = qVert 3
               have hcp : clampP p = qVert 3 := by
@@ -11141,15 +11141,15 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
                 · dsimp [clampP, clampR, qVert, triPick, p, ψ]; rw [if_neg h0a.not_ge, if_pos h0b.le, h38]; norm_num
                 · dsimp [clampP, clampR, qVert, triPick, p, ψ]; rw [if_neg (by linarith), if_neg h1b.not_ge,
                     max_eq_right (by linarith), min_eq_left (by linarith)]
-              have heq : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-                  ⟨pentA f (qVert 3), pentA_sphere_mem_A1 (by
-                    simpa [segPt] using segPt_mem_sphere (k := 3) (s := 0) le_rfl zero_le_one)⟩ :=
+              have heq : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+                  ⟨pentA f (qVert 3), qG                  (by
+                    simpa [segPt] using qk (k := 3) (s := 0) le_rfl zero_le_one)⟩ :=
                 Subtype.ext (congrArg (pentA f) hcp)
               rw [heq, K_A1_pentA_qVert]
               dsimp [G_f_dyadic]
-              rw [transAt1_apply, if_neg h1b.not_ge, transAt0_apply, if_pos h0b.le, transAt0_apply,
+              rw [qZ, if_neg h1b.not_ge, qa, if_pos h0b.le, qa,
                 if_neg (by rw [hu0c]; linarith)]
-              refine transAt0_boundary _ _ (Or.inr (Or.inl ?_))
+              refine zP _ _ (Or.inr (Or.inl ?_))
               rw [hu0c, h4u0, h38]; ring
             · -- Top-right: 3/8 < u0 < 1/2
               let sI : I := ⟨4 - 8 * (u 0).1, by linarith, by linarith⟩
@@ -11161,29 +11161,29 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
                 · dsimp [clampP, clampR, segPt, qVert, triPick, p, ψ]; rw [if_neg (by linarith), if_neg h1b.not_ge,
                     max_eq_right (by linarith), min_eq_left (by linarith)]
                   dsimp [sI]; ring
-              have hsub : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-                  ⟨pentA f (segPt 2 sI.1), pentA_sphere_mem_A1 (segPt_mem_sphere sI.2.1 sI.2.2)⟩ :=
+              have hsub : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+                  ⟨pentA f (segPt 2 sI.1), qG (qk sI.2.1 sI.2.2)⟩ :=
                 Subtype.ext (congrArg (pentA f) hcp)
-              rw [hcl, hsub, K_A1_pentA_segPt]
+              rw [hcl, hsub, zn]
               dsimp [G_f_dyadic]
-              rw [transAt1_apply, if_neg h1b.not_ge, transAt0_apply, if_pos h0b.le, transAt0_apply,
-                if_neg (by rw [hu0c]; linarith), transAt0_apply, hu0c,
+              rw [qZ, if_neg h1b.not_ge, qa, if_pos h0b.le, qa,
+                if_neg (by rw [hu0c]; linarith), qa, hu0c,
                 if_neg (by rw [h4u0]; linarith), symmAt0_apply]
               congr 1; funext i; fin_cases i
               · apply Subtype.ext
                 rw [h4u0]
                 dsimp [sI]
-                rw [clampI_eq_self_of_mem (by linarith) (by linarith)]; ring
+                rw [qE                    (by linarith) (by linarith)]; ring
               · rfl
       · exact False.elim (hg.2.2.1 h0b)
       · rcases lt_trichotomy (u 1).1 (1 / 4) with h1a | h1a | h1a
         · -- Bottom-right corner
           have hp0 : 1 ≤ p 0 := by dsimp [p, ψ]; rw [if_neg (by linarith), if_neg h0b.not_ge]; linarith
           have hp1 : p 1 ≤ -1 := by dsimp [p, ψ]; rw [if_pos h1a.le]; linarith
-          rw [K_A1_clampP_corner f (Or.inr hp0) (Or.inl hp1) hp_sp]
-          dsimp [G_f_dyadic]; rw [transAt1_apply, if_pos (by linarith), transAt1_apply,
-            if_pos (by rw [clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)]; linarith),
-            transAt0_apply, if_neg h0b.not_ge]; rfl
+          rw [zB f (Or.inr hp0) (Or.inl hp1) hp_sp]
+          dsimp [G_f_dyadic]; rw [qZ            , if_pos (by linarith), qZ,
+            if_pos (by rw [qE                    (by linarith [(u 1).2.1]) (by linarith)]; linarith),
+            qa, if_neg h0b.not_ge]; rfl
         · exact False.elim (hg.2.2.2.2.2.1 h1a)
         · rcases lt_trichotomy (u 1).1 (1 / 2) with h1b | h1b | h1b
           · -- Right wall: 1/2 < u0, 1/4 < u1 < 1/2
@@ -11192,7 +11192,7 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
             have hd : dist p 0 = 2 * (u 0).1 := by
               have h1le : |8 * (u 1).1 - 3| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
               have h0abs : |2 * (u 0).1| = 2 * (u 0).1 := abs_of_nonneg (by linarith)
-              rw [dist_zero_fin2_eq, hp0, hp1, h0abs, max_eq_left (le_trans h1le (by linarith))]
+              rw [qB               , hp0, hp1, h0abs, max_eq_left (le_trans h1le (by linarith))]
             have hcl : clampI (dist p 0 - 1) = clampI (2 * (u 0).1 - 1) := by rw [hd]
             let sI : I := ⟨4 * (u 1).1 - 1, by linarith, by linarith⟩
             have hcp : clampP p = segPt 1 sI.1 := by
@@ -11203,27 +11203,27 @@ lemma G_f_dyadic_collar {f : Fin 6} {u : Fin 2 → I} (hp : 1 ≤ dist ![ψ (u 0
               · dsimp [clampP, clampR, segPt, qVert, triPick, p, ψ]; rw [if_neg h1a.not_ge, if_pos h1b.le,
                   max_eq_right (by linarith), min_eq_right (by linarith)]
                 dsimp [sI]; ring
-            have hsub : (⟨pentA f (clampP p), pentA_sphere_mem_A1 hp_sp⟩ : A1) =
-                ⟨pentA f (segPt 1 sI.1), pentA_sphere_mem_A1 (segPt_mem_sphere sI.2.1 sI.2.2)⟩ :=
+            have hsub : (⟨pentA f (clampP p), qG hp_sp⟩ : A1) =
+                ⟨pentA f (segPt 1 sI.1), qG (qk sI.2.1 sI.2.2)⟩ :=
               Subtype.ext (congrArg (pentA f) hcp)
-            rw [hcl, hsub, K_A1_pentA_segPt]
+            rw [hcl, hsub, zn]
             dsimp [G_f_dyadic]
             have hu1c : (clampI (2 * (u 1).1)).1 = 2 * (u 1).1 :=
-              clampI_eq_self_of_mem (by linarith [(u 1).2.1]) (by linarith)
-            rw [transAt1_apply, if_pos h1b.le, transAt1_apply, if_neg (by rw [hu1c]; linarith),
-              transAt0_apply, if_neg h0b.not_ge, swap_apply]
+              qE                    (by linarith [(u 1).2.1]) (by linarith)
+            rw [qZ            , if_pos h1b.le, qZ            , if_neg (by rw [hu1c]; linarith),
+              qa, if_neg h0b.not_ge, swap_apply]
             congr 1; funext i; fin_cases i
             · apply Subtype.ext
               rw [hu1c]
               dsimp [sI]
-              rw [clampI_eq_self_of_mem (by linarith) (by linarith)]; ring
+              rw [qE                    (by linarith) (by linarith)]; ring
             · rfl
           · exact False.elim (hg.2.2.2.2.2.2.1 h1b)
           · -- Top-right corner
             have hp0 : 1 ≤ p 0 := by dsimp [p, ψ]; rw [if_neg (by linarith), if_neg h0b.not_ge]; linarith
             have hp1 : 1 ≤ p 1 := by dsimp [p, ψ]; rw [if_neg (by linarith), if_neg h1b.not_ge]; linarith
-            rw [K_A1_clampP_corner f (Or.inr hp0) (Or.inr hp1) hp_sp]
-            dsimp [G_f_dyadic]; rw [transAt1_apply, if_neg h1b.not_ge, transAt0_apply, if_neg h0b.not_ge]; rfl
+            rw [zB f (Or.inr hp0) (Or.inr hp1) hp_sp]
+            dsimp [G_f_dyadic]; rw [qZ, if_neg h1b.not_ge, qa, if_neg h0b.not_ge]; rfl
 
 /-! ## Box-to-radial homotopy `H_box2rad` and zero-singularity prism `K` -/
 
@@ -11232,21 +11232,21 @@ noncomputable def boxRadPt (lam : I) (p : Fin 2 → ℝ) : Fin 2 → ℝ :=
 
 lemma continuous_boxRadPt : Continuous (fun z : I × (Fin 2 → ℝ) => boxRadPt z.1 z.2) :=
   (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-    (continuous_clampP.comp continuous_snd)).add
+    (zf.comp continuous_snd)).add
     ((continuous_subtype_val.comp continuous_fst).smul ((continuous_dirUnit zero_lt_one).comp continuous_snd)))
 
 lemma boxRadPt_mem_sphere (lam : I) {p : Fin 2 → ℝ} (hp : 1 ≤ dist p 0) :
     boxRadPt lam p ∈ sphere (0 : Fin 2 → ℝ) 1 := by
   have hcl : clampP p ∈ closedBall (0 : Fin 2 → ℝ) 1 := clampP_mem_closedBall p
-  have hdir : dirUnit 1 p = (dist p 0)⁻¹ • p := dirUnit_eq_inv_smul zero_lt_one hp
-  have hdir_sp : dirUnit 1 p ∈ sphere (0 : Fin 2 → ℝ) 1 := dirUnit_mem_sphere zero_lt_one hp
+  have hdir : dirUnit 1 p = (dist p 0)⁻¹ • p := ql zero_lt_one hp
+  have hdir_sp : dirUnit 1 p ∈ sphere (0 : Fin 2 → ℝ) 1 := zL zero_lt_one hp
   have hcl_bd : ∀ i : Fin 2, |clampP p i| ≤ 1 := fun i => by
-    have := Metric.mem_closedBall.mp hcl; rw [dist_zero_fin2_eq] at this
+    have := Metric.mem_closedBall.mp hcl; rw [qB] at this
     fin_cases i
     · exact le_trans (le_max_left _ _) this
     · exact le_trans (le_max_right _ _) this
   have hdir_bd : ∀ i : Fin 2, |dirUnit 1 p i| ≤ 1 := fun i => by
-    have := (Metric.mem_sphere.mp hdir_sp).le; rw [dist_zero_fin2_eq] at this
+    have := (Metric.mem_sphere.mp hdir_sp).le; rw [qB] at this
     fin_cases i
     · exact le_trans (le_max_left _ _) this
     · exact le_trans (le_max_right _ _) this
@@ -11261,17 +11261,17 @@ lemma boxRadPt_mem_sphere (lam : I) {p : Fin 2 → ℝ} (hp : 1 ≤ dist p 0) :
           (mul_le_mul_of_nonneg_left (hdir_bd i) lam.2.1)
       _ = 1 := by ring
   have hle1 : dist (boxRadPt lam p) 0 ≤ 1 := by
-    rw [dist_zero_fin2_eq]
+    rw [qB]
     exact max_le (hle1_coord 0) (hle1_coord 1)
-  rw [dist_zero_fin2_eq] at hp
+  rw [qB] at hp
   have hge1 : 1 ≤ dist (boxRadPt lam p) 0 := by
-    rw [dist_zero_fin2_eq]
+    rw [qB]
     have hcoord : ∀ i : Fin 2, dist p 0 ≤ |p i| →
         1 ≤ |boxRadPt lam p i| := fun i hi => by
-      have hpi_abs : 1 ≤ |p i| := le_trans (by rwa [dist_zero_fin2_eq]) hi
-      have hdr_pos : 0 < dist p 0 := lt_of_lt_of_le zero_lt_one (by rw [dist_zero_fin2_eq]; exact hp)
+      have hpi_abs : 1 ≤ |p i| := le_trans (by rwa [qB]) hi
+      have hdr_pos : 0 < dist p 0 := lt_of_lt_of_le zero_lt_one (by rw [qB]; exact hp)
       have heq_d : |p i| = dist p 0 := by
-        rw [dist_zero_fin2_eq] at hi ⊢
+        rw [qB] at hi ⊢
         fin_cases i
         · exact le_antisymm (le_max_left _ _) hi
         · exact le_antisymm (le_max_right _ _) hi
@@ -11288,14 +11288,14 @@ lemma boxRadPt_mem_sphere (lam : I) {p : Fin 2 → ℝ} (hp : 1 ≤ dist p 0) :
         have hb1 : boxRadPt lam p i = -1 := by dsimp [boxRadPt]; rw [hc1, hd1]; ring
         rw [hb1, abs_neg, abs_one]
     rcases max_cases |p 0| |p 1| with ⟨hm, _⟩ | ⟨hm, _⟩
-    · exact le_max_of_le_left (hcoord 0 (by rw [dist_zero_fin2_eq]; exact hm.le))
-    · exact le_max_of_le_right (hcoord 1 (by rw [dist_zero_fin2_eq]; exact hm.le))
+    · exact le_max_of_le_left (hcoord 0 (by rw [qB]; exact hm.le))
+    · exact le_max_of_le_right (hcoord 1 (by rw [qB]; exact hm.le))
   exact Metric.mem_sphere.mpr (le_antisymm hle1 hge1)
 
 private noncomputable def H_box2rad_fun (f : Fin 6) (z : I × (Fin 2 → I)) : Y :=
   let p := ![ψ (z.2 0).1, ψ (z.2 1).1]
   if h : 1 ≤ dist p 0 then
-    K_A1 (clampI (dist p 0 - 1), ⟨pentA f (boxRadPt z.1 p), pentA_sphere_mem_A1 (boxRadPt_mem_sphere z.1 h)⟩)
+    K_A1 (clampI (dist p 0 - 1), ⟨pentA f (boxRadPt z.1 p), qG (boxRadPt_mem_sphere z.1 h)⟩)
   else ι f (toUnitSquare p)
 
 private lemma continuous_H_box2rad_fun (f : Fin 6) : Continuous (H_box2rad_fun f) := by
@@ -11308,11 +11308,11 @@ private lemma continuous_H_box2rad_fun (f : Fin 6) : Continuous (H_box2rad_fun f
   let C : Fin 2 → Set D := fun k => match k with
     | ⟨0, _⟩ => {z | dist (pOf z) 0 ≤ 1}
     | ⟨1, _⟩ => {z | 1 ≤ dist (pOf z) 0}
-  refine continuous_of_closedCover_subtype C ?_ ?_
+  refine qd C ?_ ?_
     (fun k => match k with
       | ⟨0, _⟩ => fun z => ι f (toUnitSquare (pOf z.1))
       | ⟨1, _⟩ => fun z => K_A1 (clampI (dist (pOf z.1) 0 - 1),
-          ⟨pentA f (boxRadPt z.1.1 (pOf z.1)), pentA_sphere_mem_A1 (boxRadPt_mem_sphere z.1.1 z.2)⟩))
+          ⟨pentA f (boxRadPt z.1.1 (pOf z.1)), qG (boxRadPt_mem_sphere z.1.1 z.2)⟩))
     ?_ (H_box2rad_fun f) ?_
   · intro k; fin_cases k
     · exact isClosed_le (hpOf.dist continuous_const) continuous_const
@@ -11322,9 +11322,9 @@ private lemma continuous_H_box2rad_fun (f : Fin 6) : Continuous (H_box2rad_fun f
     · exact ⟨0, h⟩
     · exact ⟨1, h⟩
   · intro k; fin_cases k
-    · exact (ι f).1.continuous.comp (continuous_toUnitSquare.comp (hpOf.comp continuous_subtype_val))
+    · exact (ι f).1.continuous.comp (zO.comp (hpOf.comp continuous_subtype_val))
     · refine K_A1.continuous.comp (Continuous.prodMk ?_ ?_)
-      · exact continuous_clampI.comp (((hpOf.comp continuous_subtype_val).dist continuous_const).sub continuous_const)
+      · exact zT.comp (((hpOf.comp continuous_subtype_val).dist continuous_const).sub continuous_const)
       · exact Continuous.subtype_mk ((pentA f).continuous.comp (continuous_boxRadPt.comp
           ((continuous_fst.comp continuous_subtype_val).prodMk (hpOf.comp continuous_subtype_val)))) _
   · intro k ⟨z, hz⟩; fin_cases k
@@ -11334,8 +11334,8 @@ private lemma continuous_H_box2rad_fun (f : Fin 6) : Continuous (H_box2rad_fun f
       by_cases h1 : 1 ≤ dist (pOf z) 0
       · rw [dif_pos h1]
         have heq : dist (pOf z) 0 = 1 := le_antisymm hz' h1
-        rw [show clampI (dist (pOf z) 0 - 1) = 0 from clampI_of_nonpos (by linarith), K_A1_zero]
-        exact ((ι f).2 _ (toUnitSquare_mem_boundary_iff.mpr h1)).symm
+        rw [show clampI (dist (pOf z) 0 - 1) = 0 from qS               (by linarith), K_A1_zero]
+        exact ((ι f).2 _ (qR.mpr h1)).symm
       · rw [dif_neg h1]
     · change H_box2rad_fun f z = _
       have hz' : 1 ≤ dist (pOf z) 0 := hz
@@ -11343,7 +11343,7 @@ private lemma continuous_H_box2rad_fun (f : Fin 6) : Continuous (H_box2rad_fun f
 
 private lemma boundary_dist_ge_two {u : Fin 2 → I} (hu : u ∈ Cube.boundary (Fin 2)) :
     2 ≤ dist ![ψ (u 0).1, ψ (u 1).1] 0 := by
-  rw [← psiInvVec_mem_boundary_iff]
+  rw [← zo]
   convert hu using 1
   funext i; fin_cases i <;> exact ψInv_ψ (u _)
 
@@ -11353,7 +11353,7 @@ noncomputable def G_f_rad (f : Fin 6) : GenLoop (Fin 2) Y baseY :=
       change H_box2rad_fun f (1, u) = baseY
       dsimp [H_box2rad_fun]
       have hd := boundary_dist_ge_two hu
-      rw [dif_pos (by linarith), clampI_of_one_le (by linarith)]
+      rw [dif_pos (by linarith), qc               (by linarith)]
       exact K_A1_one _⟩
 
 lemma G_f_dyadic_homotopic_rad (f : Fin 6) : GenLoop.Homotopic (G_f_dyadic f) (G_f_rad f) := by
@@ -11371,7 +11371,7 @@ lemma G_f_dyadic_homotopic_rad (f : Fin 6) : GenLoop.Homotopic (G_f_dyadic f) (G
       change H_box2rad_fun f (lam, u) = (G_f_dyadic f) u
       dsimp [H_box2rad_fun]
       have hd := boundary_dist_ge_two hu
-      rw [dif_pos (by linarith), clampI_of_one_le (by linarith)]
+      rw [dif_pos (by linarith), qc               (by linarith)]
       exact (K_A1_one _).trans ((G_f_dyadic f).2 u hu).symm
   }⟩
 
@@ -11396,7 +11396,7 @@ private lemma M_f_zero_inner (f : Fin 6) {p : Fin 2 → ℝ} (hp : dist p 0 ≤ 
   dsimp [G_f_rad]
   dsimp [H_box2rad_fun]
   have hbd := Metric.mem_closedBall.mp hp
-  rw [dist_zero_fin2_eq] at hbd
+  rw [qB] at hbd
   have h0 := abs_le.mp (le_trans (le_max_left _ _) hbd)
   have h1 := abs_le.mp (le_trans (le_max_right _ _) hbd)
   have hψ : ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] = p := by
@@ -11407,20 +11407,20 @@ private lemma M_f_zero_inner (f : Fin 6) {p : Fin 2 → ℝ} (hp : dist p 0 ≤ 
   · have hge' : 1 ≤ dist ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] 0 := by rwa [hψ]
     rw [dif_pos hge']
     have hcl : clampI (dist ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] 0 - 1) = 0 := by
-      rw [hψ]; exact clampI_of_nonpos (by linarith)
+      rw [hψ]; exact qS               (by linarith)
     rw [hcl, K_A1_zero]
-    exact ((ι f).2 _ (toUnitSquare_mem_boundary_iff.mpr hge)).symm
+    exact ((ι f).2 _ (qR.mpr hge)).symm
   · have hnot' : ¬(1 ≤ dist ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] 0) := by rwa [hψ]
     rw [dif_neg hnot', hψ]
 
 private lemma M_f_zero_collar (f : Fin 6) {p : Fin 2 → ℝ} (h1 : 1 ≤ dist p 0) (h2 : dist p 0 ≤ 2) :
     M_f f 0 p = K_A1 (clampI (dist p 0 - 1), ⟨pentA f ((dist p 0)⁻¹ • p),
-      pentA_sphere_mem_A1 (by rw [← dirUnit_eq_inv_smul zero_lt_one h1]; exact dirUnit_mem_sphere zero_lt_one h1)⟩) := by
+      qG                  (by rw [← ql                  zero_lt_one h1]; exact zL                 zero_lt_one h1)⟩) := by
   dsimp [M_f]
   rw [(H_f f).apply_zero]
   dsimp [G_f_rad]
   dsimp [H_box2rad_fun]
-  rw [dist_zero_fin2_eq] at h2
+  rw [qB] at h2
   have h0 := abs_le.mp (le_trans (le_max_left _ _) h2)
   have h1b := abs_le.mp (le_trans (le_max_right _ _) h2)
   have hψ : ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] = p := by
@@ -11430,7 +11430,7 @@ private lemma M_f_zero_collar (f : Fin 6) {p : Fin 2 → ℝ} (h1 : 1 ≤ dist p
   have h1' : 1 ≤ dist ![ψ (ψInv (p 0)).1, ψ (ψInv (p 1)).1] 0 := by rwa [hψ]
   rw [dif_pos h1']
   refine congrArg K_A1 (Prod.ext (by ext; simp [hψ]) (Subtype.ext (congrArg (pentA f) ?_)))
-  rw [hψ]; dsimp [boxRadPt]; simp [dirUnit_eq_inv_smul zero_lt_one h1]
+  rw [hψ]; dsimp [boxRadPt]; simp [ql zero_lt_one h1]
 
 private lemma M_f_one (f : Fin 6) (p : Fin 2 → ℝ) : M_f f 1 p = baseY := by
   dsimp [M_f]; rw [(H_f f).apply_one]; rfl
@@ -11438,14 +11438,14 @@ private lemma M_f_one (f : Fin 6) (p : Fin 2 → ℝ) : M_f f 1 p = baseY := by
 private lemma M_f_ge_two (f : Fin 6) (s : I) {p : Fin 2 → ℝ} (hp : 2 ≤ dist p 0) :
     M_f f s p = baseY := by
   dsimp [M_f]
-  rw [(H_f f).eq_fst s (psiInvVec_mem_boundary_iff.mpr hp)]
-  exact (G_f_rad f).2 _ (psiInvVec_mem_boundary_iff.mpr hp)
+  rw [(H_f f).eq_fst s (zo.mpr hp)]
+  exact (G_f_rad f).2 _ (zo.mpr hp)
 
 private noncomputable def K_pent (f : Fin 6) : C(I × closedBall (0 : Fin 2 → ℝ) 1, Y) :=
   ⟨fun z => M_f f (clampI (2 * (z.1 : ℝ) * (1 - dist z.2.1 0)))
     ((1 + (z.1 : ℝ) * (5 - 4 * dist z.2.1 0)) • z.2.1),
     (continuous_M_f f).comp (Continuous.prodMk
-      (continuous_clampI.comp (((continuous_const (y := (2 : ℝ))).mul (continuous_subtype_val.comp continuous_fst)).mul
+      (zT.comp (((continuous_const (y := (2 : ℝ))).mul (continuous_subtype_val.comp continuous_fst)).mul
         ((continuous_const (y := (1 : ℝ))).sub ((continuous_subtype_val.comp continuous_snd).dist continuous_const))))
       (((continuous_const (y := (1 : ℝ))).add ((continuous_subtype_val.comp continuous_fst).mul
         ((continuous_const (y := (5 : ℝ))).sub ((continuous_const (y := (4 : ℝ))).mul
@@ -11455,7 +11455,7 @@ private noncomputable def K_pent (f : Fin 6) : C(I × closedBall (0 : Fin 2 → 
 private lemma K_pent_zero (f : Fin 6) (p : closedBall (0 : Fin 2 → ℝ) 1) :
     K_pent f (0, p) = qA (pentA f p.1) := by
   dsimp [K_pent]
-  rw [show clampI (2 * (0 : ℝ) * (1 - dist p.1 0)) = 0 from clampI_of_nonpos (by norm_num),
+  rw [show clampI (2 * (0 : ℝ) * (1 - dist p.1 0)) = 0 from qS               (by norm_num),
     show (1 + (0 : ℝ) * (5 - 4 * dist p.1 0)) • p.1 = p.1 by simp,
     M_f_zero_inner f (Metric.mem_closedBall.mp p.2)]
   exact (qA_pentA p.2).symm
@@ -11465,34 +11465,34 @@ private lemma K_pent_one (f : Fin 6) (p : closedBall (0 : Fin 2 → ℝ) 1) :
   dsimp [K_pent]
   rcases le_total (dist p.1 0) (1 / 2) with h12 | h12
   · have hcl : clampI (2 * (1 : ℝ) * (1 - dist p.1 0)) = 1 :=
-      clampI_of_one_le (show 1 ≤ 2 * (1 : ℝ) * (1 - dist p.1 0) by linarith)
+      qc               (show 1 ≤ 2 * (1 : ℝ) * (1 - dist p.1 0) by linarith)
     rw [hcl, M_f_one]
   · have hp_le := Metric.mem_closedBall.mp p.2
     have hcoeff : 0 ≤ 1 + (1 : ℝ) * (5 - 4 * dist p.1 0) :=
       show 0 ≤ 1 + (1 : ℝ) * (5 - 4 * dist p.1 0) by linarith
     have hge2 : 2 ≤ dist ((1 + (1 : ℝ) * (5 - 4 * dist p.1 0)) • p.1) 0 := by
-      rw [dist_zero_fin2_eq]
+      rw [qB]
       simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_nonneg hcoeff]
-      rw [← mul_max_of_nonneg _ _ hcoeff, ← dist_zero_fin2_eq]
+      rw [← mul_max_of_nonneg _ _ hcoeff, ← qB]
       change 2 ≤ (1 + 1 * (5 - 4 * dist p.1 0)) * dist p.1 0
       nlinarith [show (0 : ℝ) ≤ (1 - dist p.1 0) * (2 * dist p.1 0 - 1) by nlinarith]
     exact M_f_ge_two f _ hge2
 
 private lemma K_pent_sphere (f : Fin 6) (t : I) {p : Fin 2 → ℝ} (hp : p ∈ sphere (0 : Fin 2 → ℝ) 1) :
     K_pent f (t, ⟨p, Metric.sphere_subset_closedBall hp⟩) =
-      K_A1 (t, ⟨pentA f p, pentA_sphere_mem_A1 hp⟩) := by
+      K_A1 (t, ⟨pentA f p, qG                  hp⟩) := by
   have hd : dist p 0 = 1 := Metric.mem_sphere.mp hp
   dsimp [K_pent]
-  rw [hd, show clampI (2 * (t : ℝ) * (1 - 1)) = 0 from clampI_of_nonpos (by simp)]
+  rw [hd, show clampI (2 * (t : ℝ) * (1 - 1)) = 0 from qS               (by simp)]
   have h1t : (1 + (t : ℝ) * (5 - 4 * 1)) = 1 + (t : ℝ) := by ring
   rw [h1t]
   have htpos : 0 < 1 + (t : ℝ) := by linarith [t.2.1]
   have hdist : dist ((1 + (t : ℝ)) • p) 0 = 1 + (t : ℝ) := by
-    rw [dist_zero_fin2_eq]; simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos htpos]
-    rw [← mul_max_of_nonneg _ _ htpos.le, ← dist_zero_fin2_eq, hd, mul_one]
+    rw [qB]; simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos htpos]
+    rw [← mul_max_of_nonneg _ _ htpos.le, ← qB, hd, mul_one]
   refine (M_f_zero_collar f (by linarith [t.2.1]) (by linarith [t.2.2])).trans ?_
   refine congrArg K_A1 (Prod.ext (Subtype.ext ?_) (Subtype.ext (congrArg (pentA f) ?_)))
-  · dsimp; rw [hdist, show 1 + (t : ℝ) - 1 = t.1 by ring, clampI_eq_self_of_mem t.2.1 t.2.2]
+  · dsimp; rw [hdist, show 1 + (t : ℝ) - 1 = t.1 by ring, qE t.2.1 t.2.2]
   · rw [hdist, smul_smul, inv_mul_cancel₀ htpos.ne', one_smul]
 
 open Classical in
@@ -11514,11 +11514,11 @@ private lemma K_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p ∈ clo
     have heq : pentA f' p'.1 = pentA f p :=
       congrArg Subtype.val ((pentHomeo f').right_inv ⟨pentA f p, hf'⟩)
     by_cases hp_sp : p ∈ sphere (0 : Fin 2 → ℝ) 1
-    · have hA1 : pentA f p ∈ A1 := pentA_sphere_mem_A1 hp_sp
+    · have hA1 : pentA f p ∈ A1 := qG hp_sp
       have hp'_sp : p'.1 ∈ sphere (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_sphere]
         rcases lt_or_eq_of_le (Metric.mem_closedBall.mp p'.2) with hlt | he
-        · exfalso; exact pentA_ball_ne_A1 hlt hA1 heq
+        · exfalso; exact zD hlt hA1 heq
         · exact he
       change K_pent f' (t, ⟨p'.1, Metric.sphere_subset_closedBall hp'_sp⟩) = _
       rw [K_pent_sphere f' t hp'_sp, K_pent_sphere f t hp_sp]
@@ -11526,7 +11526,7 @@ private lemma K_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p ∈ clo
     · have hp_ball : p ∈ ball (0 : Fin 2 → ℝ) 1 := by
         rw [Metric.mem_ball]; rw [Metric.mem_sphere] at hp_sp
         exact lt_of_le_of_ne (Metric.mem_closedBall.mp hp) hp_sp
-      obtain ⟨hf_eq, hp_eq⟩ := pentA_ball_injOn f f' hp_ball p'.2 heq.symm
+      obtain ⟨hf_eq, hp_eq⟩ := zl f f' hp_ball p'.2 heq.symm
       subst hf_eq
       have hp_sub : p' = ⟨p, hp⟩ := Subtype.ext hp_eq.symm
       change K_pent f (t, p') = _
@@ -11534,12 +11534,12 @@ private lemma K_fun_pent {f : Fin 6} (t : I) {p : Fin 2 → ℝ} (hp : p ∈ clo
   exact haux (Classical.choose hex) (Classical.choose_spec hex)
 
 private lemma continuous_K_fun : Continuous K_fun := by
-  refine continuous_of_closedCover_subtype
+  refine qd
     (fun f : Fin 6 => (Set.univ : Set I) ×ˢ (pentA f '' closedBall (0 : Fin 2 → ℝ) 1))
     (fun f => isClosed_univ.prod (IsCompact.image (isCompact_closedBall 0 1) (pentA f).continuous).isClosed)
     (by
       ext ⟨t, a⟩; simp only [Set.mem_iUnion, Set.mem_prod, Set.mem_univ, true_and, iff_true]
-      obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+      obtain ⟨f, p, hp, rfl⟩ := qv a
       exact ⟨f, p, hp, rfl⟩)
     (fun f z => K_pent f (z.1.1, (pentHomeo f).symm ⟨z.1.2, z.2.2⟩))
     (fun f => (K_pent f).continuous.comp
@@ -11556,16 +11556,16 @@ private lemma continuous_K_fun : Continuous K_fun := by
   rw [K_fun_pent t qpt.2]
   refine congrArg (fun x : closedBall (0 : Fin 2 → ℝ) 1 => K_pent f (t, x)) (Subtype.ext ?_)
   symm
-  exact pentA_injOn_closedBall f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2
+  exact zQ f ((pentHomeo f).symm ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩).2 qpt.2
     (congrArg Subtype.val ((pentHomeo f).right_inv ⟨pentA f qpt.1, ⟨qpt.1, qpt.2, rfl⟩⟩))
 
 theorem q_comp_inlX_nullhomotopic : (q.comp inlX).Nullhomotopic := by
   refine ⟨baseY, ⟨⟨⟨K_fun, continuous_K_fun⟩, ?_, ?_⟩⟩⟩
   · intro a
-    obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+    obtain ⟨f, p, hp, rfl⟩ := qv a
     dsimp; rw [K_fun_pent 0 hp, K_pent_zero]; rfl
   · intro a
-    obtain ⟨f, p, hp, rfl⟩ := A_covered_by_pentA a
+    obtain ⟨f, p, hp, rfl⟩ := qv a
     dsimp; rw [K_fun_pent 1 hp, K_pent_one]
 
 theorem inlX_nullhomotopic : inlX.Nullhomotopic := by

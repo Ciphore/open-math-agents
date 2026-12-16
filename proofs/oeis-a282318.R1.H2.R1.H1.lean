@@ -42,11 +42,11 @@ theorem stripe_bit {d : ℕ} (hd : 0 < d) (k i : ℕ) :
       · exact Or.inl ⟨hl, hm⟩
       · exact Or.inr ⟨by omega, by omega, Nat.dvd_sub hm hprod⟩
 
-def multiples (width d : ℕ) : ℕ := stripe d (Nat.log 2 (width / d) + 1)
+def qI (width d : ℕ) : ℕ := stripe d (Nat.log 2 (width / d) + 1)
 
-theorem multiples_bit {w d i : ℕ} (hd : 0 < d) (hi : i < w) :
-    (multiples w d).testBit i = true ↔ d ∣ i := by
-  rw [multiples, stripe_bit hd]
+theorem qO {w d i : ℕ} (hd : 0 < d) (hi : i < w) :
+    (qI        w d).testBit i = true ↔ d ∣ i := by
+  rw [qI, stripe_bit hd]
   have lt := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (w/d)
   have hw := (Nat.div_lt_iff_lt_mul hd).mp lt
   rw [Nat.mul_comm] at hw
@@ -56,7 +56,7 @@ def masks (f : ℕ → ℕ) : List ℕ → ℕ
   | [] => 0
   | d :: ds => f d ||| masks f ds
 
-theorem masks_bit (f : ℕ → ℕ) (ds : List ℕ) (i : ℕ) :
+theorem qN (f : ℕ → ℕ) (ds : List ℕ) (i : ℕ) :
     (masks f ds).testBit i = true ↔ ∃ d ∈ ds, (f d).testBit i = true := by
   induction ds with
   | nil => simp [masks]
@@ -64,22 +64,22 @@ theorem masks_bit (f : ℕ → ℕ) (ds : List ℕ) (i : ℕ) :
 
 /-- A submask of the admissible summands below w. Composite bits require an
     explicit proper divisor from 2 through 31. -/
-def admissible (w : ℕ) : ℕ :=
-  let composite := masks (fun d => multiples w d <<< (2*d)) (List.range' 2 30)
-  let squares := masks (fun r => multiples w (r^2)) (List.range' 2 w.sqrt)
+def qG (w : ℕ) : ℕ :=
+  let composite := masks (fun d => qI w d <<< (2*d)) (List.range' 2 30)
+  let squares := masks (fun r => qI w (r^2)) (List.range' 2 w.sqrt)
   composite &&& ((2^w-1) ^^^ squares)
 
-theorem admissible_sound {w m : ℕ} (hm : m < w) (hb : (admissible w).testBit m = true) :
+theorem qM {w m : ℕ} (hm : m < w) (hb : (qG w).testBit m = true) :
     Squarefree m ∧ ¬ m.Prime := by
-  simp only [admissible, Nat.testBit_and, Bool.and_eq_true, Nat.testBit_xor,
+  simp only [qG, Nat.testBit_and, Bool.and_eq_true, Nat.testBit_xor,
     Nat.testBit_two_pow_sub_one, decide_eq_true hm, Bool.true_xor] at hb
-  obtain ⟨d,hd,hbit⟩ := (masks_bit _ _ _).mp hb.1
+  obtain ⟨d,hd,hbit⟩ := (qN _ _ _).mp hb.1
   have dr := List.mem_range'_1.mp hd
-  change ((multiples w d) <<< (2*d)).testBit m = true at hbit
+  change ((qI w d) <<< (2*d)).testBit m = true at hbit
   simp only [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq] at hbit
   obtain ⟨hlow, hmul⟩ := hbit
   have dpos : 0 < d := by omega
-  have step := (multiples_bit dpos (Nat.sub_lt_of_lt hm)).mp hmul
+  have step := (qO dpos (Nat.sub_lt_of_lt hm)).mp hmul
   have dvdm : d ∣ m := by
     simpa [Nat.sub_add_cancel hlow] using dvd_add step (dvd_mul_left d 2)
   have mpos : 0 < m := by omega
@@ -90,9 +90,9 @@ theorem admissible_sound {w m : ℕ} (hm : m < w) (hb : (admissible w).testBit m
   have rsmall : r ≤ w.sqrt := Nat.le_sqrt.mpr (by
     have := Nat.le_of_dvd mpos hsq
     nlinarith)
-  have hbad : (masks (fun r => multiples w (r^2)) (List.range' 2 w.sqrt)).testBit m = true :=
-    (masks_bit _ _ _).mpr ⟨r, List.mem_range'_1.mpr ⟨hr.two_le, by omega⟩,
-      (multiples_bit (pow_pos hr.pos 2) hm).mpr hsq⟩
+  have hbad : (masks (fun r => qI w (r^2)) (List.range' 2 w.sqrt)).testBit m = true :=
+    (qN        _ _ _).mpr ⟨r, List.mem_range'_1.mpr ⟨hr.two_le, by omega⟩,
+      (qO (pow_pos hr.pos 2) hm).mpr hsq⟩
   simp [hbad] at hb
 
 end A282318.FiniteSieve
@@ -100,32 +100,32 @@ end A282318.FiniteSieve
 namespace A282318.FiniteSieve
 
 /-- Product of 2^k consecutive positive integers above b, with structural recursion. -/
-def trialProduct (b : ℕ) : ℕ → ℕ
+def qE (b : ℕ) : ℕ → ℕ
   | 0 => b+1
-  | k+1 => trialProduct b k * trialProduct (b+2^k) k
+  | k+1 => qE b k * qE (b+2^k) k
 termination_by structural k => k
 
-theorem dvd_trialProduct {b r : ℕ} (k : ℕ) (lo : b < r) (hi : r ≤ b+2^k) :
-    r ∣ trialProduct b k := by
+theorem qH {b r : ℕ} (k : ℕ) (lo : b < r) (hi : r ≤ b+2^k) :
+    r ∣ qE           b k := by
   induction k generalizing b with
   | zero =>
     simp only [pow_zero] at hi
     have eq : r=b+1 := by omega
-    simp [trialProduct, eq]
+    simp [qE, eq]
   | succ k ih =>
-    rw [trialProduct]
+    rw [qE]
     rw [pow_succ] at hi
     by_cases h : r ≤ b+2^k
     · exact dvd_mul_of_dvd_left (ih lo h) _
     · exact dvd_mul_of_dvd_right (ih (by omega) (by omega)) _
 
 /-- The two adjacent dyadic intervals cover trial divisors 1 through 98,304. -/
-def trialDivisors := trialProduct 0 16 * trialProduct 65536 15
+def qF := qE 0 16 * qE 65536 15
 
-theorem dvd_trialDivisors {r : ℕ} (lo : 0 < r) (hi : r ≤ 90000) : r ∣ trialDivisors := by
+theorem dvd_trialDivisors {r : ℕ} (lo : 0 < r) (hi : r ≤ 90000) : r ∣ qF            := by
   by_cases h : r ≤ 65536
-  · exact dvd_mul_of_dvd_left (dvd_trialProduct (b:=0) 16 lo h) _
-  · exact dvd_mul_of_dvd_right (dvd_trialProduct (b:=65536) 15 (by omega) (by norm_num; omega)) _
+  · exact dvd_mul_of_dvd_left (qH (b:=0) 16 lo h) _
+  · exact dvd_mul_of_dvd_right (qH               (b:=65536) 15 (by omega) (by norm_num; omega)) _
 
 end A282318.FiniteSieve
 
@@ -138,7 +138,7 @@ def decode : ℕ → ℕ → List ℕ
   | 0, _ => []
   | fuel+1, code => if code = 0 then [] else code % slack :: decode fuel (code/slack)
 
-theorem offset_lt {fuel code d : ℕ} (h : d ∈ decode fuel code) : d < slack := by
+theorem qQ        {fuel code d : ℕ} (h : d ∈ decode fuel code) : d < slack := by
   induction fuel generalizing code with
   | zero => simp [decode] at h
   | succ k ih =>
@@ -151,29 +151,29 @@ theorem offset_lt {fuel code d : ℕ} (h : d ∈ decode fuel code) : d < slack :
 
 def covers (w bits : ℕ) : Bool := ((2^w-1) &&& bits) == 2^w-1
 
-theorem bit_of_covers {w bits i : ℕ} (h : covers w bits = true) (hi : i < w) :
+theorem qP {w bits i : ℕ} (h : covers w bits = true) (hi : i < w) :
     bits.testBit i = true := by
   have eq := congrArg (fun v : ℕ => v.testBit i) (beq_iff_eq.mp h)
   simpa [Nat.testBit_two_pow_sub_one, hi] using eq
 
-def primeCheck (base fact : ℕ) (ds : List ℕ) : Bool :=
+def qJ (base fact : ℕ) (ds : List ℕ) : Bool :=
   if base = 0 then ds.all (fun d => decide d.Prime)
   else decide (2 ≤ base ∧ base+slack ≤ 90000^2) &&
     (((ds.map (fun d => base+d)).prod).gcd fact == 1)
 
 theorem primeCheck_sound {base code d : ℕ} (hd : d ∈ decode 64 code)
-    (hc : primeCheck base trialDivisors (decode 64 code) = true) :
+    (hc : qJ base qF (decode 64 code) = true) :
     (base+d).Prime := by
   by_cases z : base=0
   · subst base
-    simp [primeCheck, List.all_eq_true] at hc
+    simp [qJ, List.all_eq_true] at hc
     simpa using hc d hd
-  simp only [primeCheck, z, if_false, Bool.and_eq_true, decide_eq_true_eq,
+  simp only [qJ, z, if_false, Bool.and_eq_true, decide_eq_true_eq,
     beq_iff_eq] at hc
   have hg := hc.2
   have top := hc.1.2
   have h2 := hc.1.1
-  have hoff := offset_lt hd
+  have hoff := qQ hd
   apply Nat.prime_def_le_sqrt.mpr
   refine ⟨by omega, ?_⟩
   intro r hr hrle dv
@@ -185,56 +185,56 @@ theorem primeCheck_sound {base code d : ℕ} (hd : d ∈ decode 64 code)
   exact Nat.not_coprime_of_dvd_of_dvd hr (dv.trans dp)
     (dvd_trialDivisors (by omega) rbound) hg
 
-def rowCheck (good fact base code : ℕ) : Bool :=
+def qL (good fact base code : ℕ) : Bool :=
   let ds := decode 64 code
-  primeCheck base fact ds && covers width (masks (fun d => good >>> (slack-d)) ds)
+  qJ base fact ds && covers width (masks (fun d => good >>> (slack-d)) ds)
 
-def Represents (n : ℕ) : Prop :=
+def qK (n : ℕ) : Prop :=
   ∃ p m : ℕ, p.Prime ∧ Squarefree m ∧ ¬m.Prime ∧ n=p+m
 
 theorem row_sound {base code n : ℕ}
-    (h : rowCheck (admissible (width+slack)) trialDivisors base code = true)
-    (lo : base+slack ≤ n) (hi : n < base+slack+width) : Represents n := by
-  simp only [rowCheck, Bool.and_eq_true] at h
+    (h : qL (qG (width+slack)) qF base code = true)
+    (lo : base+slack ≤ n) (hi : n < base+slack+width) : qK         n := by
+  simp only [qL, Bool.and_eq_true] at h
   let i := n-(base+slack)
   have iw : i < width := by dsimp [i]; omega
-  obtain ⟨d,hd,bit⟩ := (masks_bit _ _ _).mp (bit_of_covers h.2 iw)
-  change ((admissible (width+slack)) >>> (slack-d)).testBit i = true at bit
+  obtain ⟨d,hd,bit⟩ := (qN _ _ _).mp (qP h.2 iw)
+  change ((qG (width+slack)) >>> (slack-d)).testBit i = true at bit
   rw [Nat.testBit_shiftRight] at bit
-  have hoff := offset_lt hd
-  have adm := admissible_sound (by omega : slack-d+i < width+slack) bit
+  have hoff := qQ hd
+  have adm := qM               (by omega : slack-d+i < width+slack) bit
   exact ⟨base+d,slack-d+i,primeCheck_sound hd h.1,adm.1,adm.2,by dsimp [i]; omega⟩
 
-def rowsCheck (good fact : ℕ) : ℕ → List ℕ → Bool
+def qD (good fact : ℕ) : ℕ → List ℕ → Bool
   | _, [] => true
-  | base, c::cs => rowCheck good fact base c && rowsCheck good fact (base+width) cs
+  | base, c::cs => qL good fact base c && qD good fact (base+width) cs
 
 theorem rows_sound (cs : List ℕ) (base n : ℕ)
-    (h : rowsCheck (admissible (width+slack)) trialDivisors base cs = true)
-    (lo : base+slack ≤ n) (hi : n < base+slack+cs.length*width) : Represents n := by
+    (h : qD (qG (width+slack)) qF base cs = true)
+    (lo : base+slack ≤ n) (hi : n < base+slack+cs.length*width) : qK         n := by
   induction cs generalizing base with
   | nil => simp at hi; omega
   | cons c cs ih =>
-    simp only [rowsCheck, Bool.and_eq_true] at h
+    simp only [qD, Bool.and_eq_true] at h
     simp only [List.length_cons, Nat.add_mul, Nat.one_mul] at hi
     by_cases hfirst : n < base+slack+width
     · exact row_sound h.1 lo hfirst
     · exact ih _ h.2 (by omega) (by omega)
 
-private def smallPrimes := (List.range 128).filter (fun p => decide p.Prime)
+private def qR := (List.range 128).filter (fun p => decide p.Prime)
 
 private theorem smallCover : covers slack
-    ((2^11-1) ||| masks (fun p => (2 ||| admissible slack) <<< p) smallPrimes) = true := by
+    ((2^11-1) ||| masks (fun p => (2 ||| qG         slack) <<< p) qR         ) = true := by
   decide +kernel
 
-theorem small_sound {n : ℕ} (hn : 10 < n) (hs : n < slack) : Represents n := by
-  have h := bit_of_covers smallCover hs
+theorem small_sound {n : ℕ} (hn : 10 < n) (hs : n < slack) : qK         n := by
+  have h := qP smallCover hs
   simp only [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow_sub_one, decide_eq_true_eq] at h
   rcases h with h | h
   · omega
-  obtain ⟨p,hp,bit⟩ := (masks_bit _ _ _).mp h
-  have prime : p.Prime := by simpa [smallPrimes] using (List.mem_filter.mp hp).2
-  change ((2 ||| admissible slack) <<< p).testBit n = true at bit
+  obtain ⟨p,hp,bit⟩ := (qN _ _ _).mp h
+  have prime : p.Prime := by simpa [qR] using (List.mem_filter.mp hp).2
+  change ((2 ||| qG slack) <<< p).testBit n = true at bit
   simp only [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq, Nat.testBit_or,
     Bool.or_eq_true] at bit
   obtain ⟨hle,one | good⟩ := bit
@@ -242,7 +242,7 @@ theorem small_sound {n : ℕ} (hn : 10 < n) (hs : n < slack) : Represents n := b
       rw [show (2:ℕ)=2^1 by decide, Nat.testBit_two_pow] at one
       simpa [eq_comm] using one
     exact ⟨p,1,prime,squarefree_one,Nat.not_prime_one,by omega⟩
-  · obtain ⟨sf,np⟩ := admissible_sound (Nat.sub_lt_of_lt hs) good
+  · obtain ⟨sf,np⟩ := qM (Nat.sub_lt_of_lt hs) good
     exact ⟨p,n-p,prime,sf,np,by omega⟩
 
 end A282318.FiniteSieve
@@ -2285,16 +2285,16 @@ namespace A282318.FiniteSieve
 
 /-- Cache the numerical operands. Each interpreter suggestion is independently
     checked against the definition by the kernel below. -/
-def goodNumeral : Nat := eval% admissible (width+slack)
-def trialNumeral : Nat := eval% trialDivisors
+def qB : Nat := eval% qG (width+slack)
+def qA : Nat := eval% qF
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 16000000 in
-theorem goodNumeral_eq : goodNumeral = admissible (width+slack) := by decide +kernel
+theorem goodNumeral_eq : qB          = qG         (width+slack) := by decide +kernel
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 16000000 in
-theorem trialNumeral_eq : trialNumeral = trialDivisors := by decide +kernel
+theorem trialNumeral_eq : qA           = qF            := by decide +kernel
 
 end A282318.FiniteSieve
 
@@ -2304,33 +2304,33 @@ namespace A282318.FiniteSieve
 def firstRow (good code : ℕ) : Bool :=
   let ds := decode 64 code
   ds.all (fun d => decide (2≤d)) &&
-  (ds.prod.gcd (trialProduct 0 6) == 1) &&
+  (ds.prod.gcd (qE 0 6) == 1) &&
   covers width (masks (fun d => good >>> (slack-d)) ds)
 
 theorem firstRow_sound {good trial code : ℕ} (h : firstRow good code = true) :
-    rowCheck good trial 0 code = true := by
+    qL       good trial 0 code = true := by
   simp only [firstRow,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,decide_eq_true_eq] at h
-  simp only [rowCheck,primeCheck,if_true,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq]
+  simp only [qL,qJ,if_true,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq]
   refine ⟨?_,h.2⟩
   intro d hd
   apply Nat.prime_def_le_sqrt.mpr
   refine ⟨h.1.1 d hd, ?_⟩
   intro r hr le dv
-  have off := offset_lt hd
+  have off := qQ hd
   change d<4096 at off
   have bound : r≤64 := le.trans (Nat.le_of_lt (Nat.sqrt_lt.mpr (show d < 64 * 64 from off)))
   exact Nat.not_coprime_of_dvd_of_dvd hr (dv.trans (List.dvd_prod hd))
-    (dvd_trialProduct (b:=0) 6 (by omega) bound) h.1.2
+    (qH               (b:=0) 6 (by omega) bound) h.1.2
 
-theorem rows_append {good trial base : ℕ} (a b : List ℕ)
-    (ha : rowsCheck good trial base a = true)
-    (hb : rowsCheck good trial (base+a.length*width) b = true) :
-    rowsCheck good trial base (a++b) = true := by
+theorem qC {good trial base : ℕ} (a b : List ℕ)
+    (ha : qD good trial base a = true)
+    (hb : qD good trial (base+a.length*width) b = true) :
+    qD        good trial base (a++b) = true := by
   induction a generalizing base with
   | nil => simpa using hb
   | cons c cs ih =>
-    simp only [rowsCheck,Bool.and_eq_true] at ha
-    simp only [List.cons_append,rowsCheck,Bool.and_eq_true]
+    simp only [qD,Bool.and_eq_true] at ha
+    simp only [List.cons_append,qD,Bool.and_eq_true]
     refine ⟨ha.1, ih ha.2 ?_⟩
     simpa [List.length_cons,Nat.add_mul,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hb
 
@@ -2340,3301 +2340,3301 @@ namespace A282318.FiniteSieve
 
 private def part0_0 := (rows0.drop 0).take 1
 set_option maxRecDepth 8192 in
-private theorem ok0_0 : rowsCheck goodNumeral trialNumeral 0 part0_0 = true := by
-  change (rowCheck goodNumeral trialNumeral 0 (rows0[0]!) && true) = true
+private theorem ok0_0 : qD        qB          qA           0 part0_0 = true := by
+  change (qL qB qA 0 (rows0[0]!) && true) = true
   rw [Bool.and_true]
   apply firstRow_sound
   decide +kernel
 
 private def part0_1 := (rows0.drop 1).take 3
 set_option maxRecDepth 8192 in
-private theorem ok0_1 : rowsCheck goodNumeral trialNumeral 4194304 part0_1 = true := by
+private theorem ok0_1 : qD        qB          qA           4194304 part0_1 = true := by
   decide +kernel
 
 private def part0_2 := (rows0.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_2 : rowsCheck goodNumeral trialNumeral 16777216 part0_2 = true := by
+private theorem ok0_2 : qD        qB          qA           16777216 part0_2 = true := by
   decide +kernel
 
 private def part0_3 := (rows0.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_3 : rowsCheck goodNumeral trialNumeral 33554432 part0_3 = true := by
+private theorem ok0_3 : qD        qB          qA           33554432 part0_3 = true := by
   decide +kernel
 
 private def part0_4 := (rows0.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_4 : rowsCheck goodNumeral trialNumeral 50331648 part0_4 = true := by
+private theorem ok0_4 : qD        qB          qA           50331648 part0_4 = true := by
   decide +kernel
 
 private def part0_5 := (rows0.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_5 : rowsCheck goodNumeral trialNumeral 67108864 part0_5 = true := by
+private theorem ok0_5 : qD        qB          qA           67108864 part0_5 = true := by
   decide +kernel
 
 private def part0_6 := (rows0.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_6 : rowsCheck goodNumeral trialNumeral 83886080 part0_6 = true := by
+private theorem ok0_6 : qD        qB          qA           83886080 part0_6 = true := by
   decide +kernel
 
 private def part0_7 := (rows0.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_7 : rowsCheck goodNumeral trialNumeral 100663296 part0_7 = true := by
+private theorem ok0_7 : qD        qB          qA           100663296 part0_7 = true := by
   decide +kernel
 
 private def part0_8 := (rows0.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok0_8 : rowsCheck goodNumeral trialNumeral 117440512 part0_8 = true := by
+private theorem ok0_8 : qD        qB          qA           117440512 part0_8 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass0 : rowsCheck goodNumeral trialNumeral 0 rows0 = true := by
+private theorem pass0 : qD        qB          qA           0 rows0 = true := by
   have split : rows0 = (part0_0 ++ (part0_1 ++ (part0_2 ++ (part0_3 ++ (part0_4 ++ (part0_5 ++ (part0_6 ++ (part0_7 ++ (part0_8 ++ []))))))))) := by decide +kernel
   rw [split]
-  apply rows_append part0_0 _ ok0_0
-  apply rows_append part0_1 _ ok0_1
-  apply rows_append part0_2 _ ok0_2
-  apply rows_append part0_3 _ ok0_3
-  apply rows_append part0_4 _ ok0_4
-  apply rows_append part0_5 _ ok0_5
-  apply rows_append part0_6 _ ok0_6
-  apply rows_append part0_7 _ ok0_7
-  apply rows_append part0_8 _ ok0_8
+  apply qC part0_0 _ ok0_0
+  apply qC part0_1 _ ok0_1
+  apply qC part0_2 _ ok0_2
+  apply qC part0_3 _ ok0_3
+  apply qC part0_4 _ ok0_4
+  apply qC part0_5 _ ok0_5
+  apply qC part0_6 _ ok0_6
+  apply qC part0_7 _ ok0_7
+  apply qC part0_8 _ ok0_8
   rfl
 
 private def part1_0 := (rows1.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_0 : rowsCheck goodNumeral trialNumeral 134217728 part1_0 = true := by
+private theorem ok1_0 : qD        qB          qA           134217728 part1_0 = true := by
   decide +kernel
 
 private def part1_1 := (rows1.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_1 : rowsCheck goodNumeral trialNumeral 150994944 part1_1 = true := by
+private theorem ok1_1 : qD        qB          qA           150994944 part1_1 = true := by
   decide +kernel
 
 private def part1_2 := (rows1.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_2 : rowsCheck goodNumeral trialNumeral 167772160 part1_2 = true := by
+private theorem ok1_2 : qD        qB          qA           167772160 part1_2 = true := by
   decide +kernel
 
 private def part1_3 := (rows1.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_3 : rowsCheck goodNumeral trialNumeral 184549376 part1_3 = true := by
+private theorem ok1_3 : qD        qB          qA           184549376 part1_3 = true := by
   decide +kernel
 
 private def part1_4 := (rows1.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_4 : rowsCheck goodNumeral trialNumeral 201326592 part1_4 = true := by
+private theorem ok1_4 : qD        qB          qA           201326592 part1_4 = true := by
   decide +kernel
 
 private def part1_5 := (rows1.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_5 : rowsCheck goodNumeral trialNumeral 218103808 part1_5 = true := by
+private theorem ok1_5 : qD        qB          qA           218103808 part1_5 = true := by
   decide +kernel
 
 private def part1_6 := (rows1.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_6 : rowsCheck goodNumeral trialNumeral 234881024 part1_6 = true := by
+private theorem ok1_6 : qD        qB          qA           234881024 part1_6 = true := by
   decide +kernel
 
 private def part1_7 := (rows1.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok1_7 : rowsCheck goodNumeral trialNumeral 251658240 part1_7 = true := by
+private theorem ok1_7 : qD        qB          qA           251658240 part1_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass1 : rowsCheck goodNumeral trialNumeral 134217728 rows1 = true := by
+private theorem pass1 : qD        qB          qA           134217728 rows1 = true := by
   have split : rows1 = (part1_0 ++ (part1_1 ++ (part1_2 ++ (part1_3 ++ (part1_4 ++ (part1_5 ++ (part1_6 ++ (part1_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part1_0 _ ok1_0
-  apply rows_append part1_1 _ ok1_1
-  apply rows_append part1_2 _ ok1_2
-  apply rows_append part1_3 _ ok1_3
-  apply rows_append part1_4 _ ok1_4
-  apply rows_append part1_5 _ ok1_5
-  apply rows_append part1_6 _ ok1_6
-  apply rows_append part1_7 _ ok1_7
+  apply qC part1_0 _ ok1_0
+  apply qC part1_1 _ ok1_1
+  apply qC part1_2 _ ok1_2
+  apply qC part1_3 _ ok1_3
+  apply qC part1_4 _ ok1_4
+  apply qC part1_5 _ ok1_5
+  apply qC part1_6 _ ok1_6
+  apply qC part1_7 _ ok1_7
   rfl
 
 private def part2_0 := (rows2.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_0 : rowsCheck goodNumeral trialNumeral 268435456 part2_0 = true := by
+private theorem ok2_0 : qD        qB          qA           268435456 part2_0 = true := by
   decide +kernel
 
 private def part2_1 := (rows2.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_1 : rowsCheck goodNumeral trialNumeral 285212672 part2_1 = true := by
+private theorem ok2_1 : qD        qB          qA           285212672 part2_1 = true := by
   decide +kernel
 
 private def part2_2 := (rows2.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_2 : rowsCheck goodNumeral trialNumeral 301989888 part2_2 = true := by
+private theorem ok2_2 : qD        qB          qA           301989888 part2_2 = true := by
   decide +kernel
 
 private def part2_3 := (rows2.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_3 : rowsCheck goodNumeral trialNumeral 318767104 part2_3 = true := by
+private theorem ok2_3 : qD        qB          qA           318767104 part2_3 = true := by
   decide +kernel
 
 private def part2_4 := (rows2.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_4 : rowsCheck goodNumeral trialNumeral 335544320 part2_4 = true := by
+private theorem ok2_4 : qD        qB          qA           335544320 part2_4 = true := by
   decide +kernel
 
 private def part2_5 := (rows2.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_5 : rowsCheck goodNumeral trialNumeral 352321536 part2_5 = true := by
+private theorem ok2_5 : qD        qB          qA           352321536 part2_5 = true := by
   decide +kernel
 
 private def part2_6 := (rows2.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_6 : rowsCheck goodNumeral trialNumeral 369098752 part2_6 = true := by
+private theorem ok2_6 : qD        qB          qA           369098752 part2_6 = true := by
   decide +kernel
 
 private def part2_7 := (rows2.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok2_7 : rowsCheck goodNumeral trialNumeral 385875968 part2_7 = true := by
+private theorem ok2_7 : qD        qB          qA           385875968 part2_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass2 : rowsCheck goodNumeral trialNumeral 268435456 rows2 = true := by
+private theorem pass2 : qD        qB          qA           268435456 rows2 = true := by
   have split : rows2 = (part2_0 ++ (part2_1 ++ (part2_2 ++ (part2_3 ++ (part2_4 ++ (part2_5 ++ (part2_6 ++ (part2_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part2_0 _ ok2_0
-  apply rows_append part2_1 _ ok2_1
-  apply rows_append part2_2 _ ok2_2
-  apply rows_append part2_3 _ ok2_3
-  apply rows_append part2_4 _ ok2_4
-  apply rows_append part2_5 _ ok2_5
-  apply rows_append part2_6 _ ok2_6
-  apply rows_append part2_7 _ ok2_7
+  apply qC part2_0 _ ok2_0
+  apply qC part2_1 _ ok2_1
+  apply qC part2_2 _ ok2_2
+  apply qC part2_3 _ ok2_3
+  apply qC part2_4 _ ok2_4
+  apply qC part2_5 _ ok2_5
+  apply qC part2_6 _ ok2_6
+  apply qC part2_7 _ ok2_7
   rfl
 
 private def part3_0 := (rows3.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_0 : rowsCheck goodNumeral trialNumeral 402653184 part3_0 = true := by
+private theorem ok3_0 : qD        qB          qA           402653184 part3_0 = true := by
   decide +kernel
 
 private def part3_1 := (rows3.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_1 : rowsCheck goodNumeral trialNumeral 419430400 part3_1 = true := by
+private theorem ok3_1 : qD        qB          qA           419430400 part3_1 = true := by
   decide +kernel
 
 private def part3_2 := (rows3.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_2 : rowsCheck goodNumeral trialNumeral 436207616 part3_2 = true := by
+private theorem ok3_2 : qD        qB          qA           436207616 part3_2 = true := by
   decide +kernel
 
 private def part3_3 := (rows3.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_3 : rowsCheck goodNumeral trialNumeral 452984832 part3_3 = true := by
+private theorem ok3_3 : qD        qB          qA           452984832 part3_3 = true := by
   decide +kernel
 
 private def part3_4 := (rows3.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_4 : rowsCheck goodNumeral trialNumeral 469762048 part3_4 = true := by
+private theorem ok3_4 : qD        qB          qA           469762048 part3_4 = true := by
   decide +kernel
 
 private def part3_5 := (rows3.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_5 : rowsCheck goodNumeral trialNumeral 486539264 part3_5 = true := by
+private theorem ok3_5 : qD        qB          qA           486539264 part3_5 = true := by
   decide +kernel
 
 private def part3_6 := (rows3.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_6 : rowsCheck goodNumeral trialNumeral 503316480 part3_6 = true := by
+private theorem ok3_6 : qD        qB          qA           503316480 part3_6 = true := by
   decide +kernel
 
 private def part3_7 := (rows3.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok3_7 : rowsCheck goodNumeral trialNumeral 520093696 part3_7 = true := by
+private theorem ok3_7 : qD        qB          qA           520093696 part3_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass3 : rowsCheck goodNumeral trialNumeral 402653184 rows3 = true := by
+private theorem pass3 : qD        qB          qA           402653184 rows3 = true := by
   have split : rows3 = (part3_0 ++ (part3_1 ++ (part3_2 ++ (part3_3 ++ (part3_4 ++ (part3_5 ++ (part3_6 ++ (part3_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part3_0 _ ok3_0
-  apply rows_append part3_1 _ ok3_1
-  apply rows_append part3_2 _ ok3_2
-  apply rows_append part3_3 _ ok3_3
-  apply rows_append part3_4 _ ok3_4
-  apply rows_append part3_5 _ ok3_5
-  apply rows_append part3_6 _ ok3_6
-  apply rows_append part3_7 _ ok3_7
+  apply qC part3_0 _ ok3_0
+  apply qC part3_1 _ ok3_1
+  apply qC part3_2 _ ok3_2
+  apply qC part3_3 _ ok3_3
+  apply qC part3_4 _ ok3_4
+  apply qC part3_5 _ ok3_5
+  apply qC part3_6 _ ok3_6
+  apply qC part3_7 _ ok3_7
   rfl
 
 private def part4_0 := (rows4.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_0 : rowsCheck goodNumeral trialNumeral 536870912 part4_0 = true := by
+private theorem ok4_0 : qD        qB          qA           536870912 part4_0 = true := by
   decide +kernel
 
 private def part4_1 := (rows4.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_1 : rowsCheck goodNumeral trialNumeral 553648128 part4_1 = true := by
+private theorem ok4_1 : qD        qB          qA           553648128 part4_1 = true := by
   decide +kernel
 
 private def part4_2 := (rows4.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_2 : rowsCheck goodNumeral trialNumeral 570425344 part4_2 = true := by
+private theorem ok4_2 : qD        qB          qA           570425344 part4_2 = true := by
   decide +kernel
 
 private def part4_3 := (rows4.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_3 : rowsCheck goodNumeral trialNumeral 587202560 part4_3 = true := by
+private theorem ok4_3 : qD        qB          qA           587202560 part4_3 = true := by
   decide +kernel
 
 private def part4_4 := (rows4.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_4 : rowsCheck goodNumeral trialNumeral 603979776 part4_4 = true := by
+private theorem ok4_4 : qD        qB          qA           603979776 part4_4 = true := by
   decide +kernel
 
 private def part4_5 := (rows4.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_5 : rowsCheck goodNumeral trialNumeral 620756992 part4_5 = true := by
+private theorem ok4_5 : qD        qB          qA           620756992 part4_5 = true := by
   decide +kernel
 
 private def part4_6 := (rows4.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_6 : rowsCheck goodNumeral trialNumeral 637534208 part4_6 = true := by
+private theorem ok4_6 : qD        qB          qA           637534208 part4_6 = true := by
   decide +kernel
 
 private def part4_7 := (rows4.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok4_7 : rowsCheck goodNumeral trialNumeral 654311424 part4_7 = true := by
+private theorem ok4_7 : qD        qB          qA           654311424 part4_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass4 : rowsCheck goodNumeral trialNumeral 536870912 rows4 = true := by
+private theorem pass4 : qD        qB          qA           536870912 rows4 = true := by
   have split : rows4 = (part4_0 ++ (part4_1 ++ (part4_2 ++ (part4_3 ++ (part4_4 ++ (part4_5 ++ (part4_6 ++ (part4_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part4_0 _ ok4_0
-  apply rows_append part4_1 _ ok4_1
-  apply rows_append part4_2 _ ok4_2
-  apply rows_append part4_3 _ ok4_3
-  apply rows_append part4_4 _ ok4_4
-  apply rows_append part4_5 _ ok4_5
-  apply rows_append part4_6 _ ok4_6
-  apply rows_append part4_7 _ ok4_7
+  apply qC part4_0 _ ok4_0
+  apply qC part4_1 _ ok4_1
+  apply qC part4_2 _ ok4_2
+  apply qC part4_3 _ ok4_3
+  apply qC part4_4 _ ok4_4
+  apply qC part4_5 _ ok4_5
+  apply qC part4_6 _ ok4_6
+  apply qC part4_7 _ ok4_7
   rfl
 
 private def part5_0 := (rows5.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_0 : rowsCheck goodNumeral trialNumeral 671088640 part5_0 = true := by
+private theorem ok5_0 : qD        qB          qA           671088640 part5_0 = true := by
   decide +kernel
 
 private def part5_1 := (rows5.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_1 : rowsCheck goodNumeral trialNumeral 687865856 part5_1 = true := by
+private theorem ok5_1 : qD        qB          qA           687865856 part5_1 = true := by
   decide +kernel
 
 private def part5_2 := (rows5.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_2 : rowsCheck goodNumeral trialNumeral 704643072 part5_2 = true := by
+private theorem ok5_2 : qD        qB          qA           704643072 part5_2 = true := by
   decide +kernel
 
 private def part5_3 := (rows5.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_3 : rowsCheck goodNumeral trialNumeral 721420288 part5_3 = true := by
+private theorem ok5_3 : qD        qB          qA           721420288 part5_3 = true := by
   decide +kernel
 
 private def part5_4 := (rows5.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_4 : rowsCheck goodNumeral trialNumeral 738197504 part5_4 = true := by
+private theorem ok5_4 : qD        qB          qA           738197504 part5_4 = true := by
   decide +kernel
 
 private def part5_5 := (rows5.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_5 : rowsCheck goodNumeral trialNumeral 754974720 part5_5 = true := by
+private theorem ok5_5 : qD        qB          qA           754974720 part5_5 = true := by
   decide +kernel
 
 private def part5_6 := (rows5.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_6 : rowsCheck goodNumeral trialNumeral 771751936 part5_6 = true := by
+private theorem ok5_6 : qD        qB          qA           771751936 part5_6 = true := by
   decide +kernel
 
 private def part5_7 := (rows5.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok5_7 : rowsCheck goodNumeral trialNumeral 788529152 part5_7 = true := by
+private theorem ok5_7 : qD        qB          qA           788529152 part5_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass5 : rowsCheck goodNumeral trialNumeral 671088640 rows5 = true := by
+private theorem pass5 : qD        qB          qA           671088640 rows5 = true := by
   have split : rows5 = (part5_0 ++ (part5_1 ++ (part5_2 ++ (part5_3 ++ (part5_4 ++ (part5_5 ++ (part5_6 ++ (part5_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part5_0 _ ok5_0
-  apply rows_append part5_1 _ ok5_1
-  apply rows_append part5_2 _ ok5_2
-  apply rows_append part5_3 _ ok5_3
-  apply rows_append part5_4 _ ok5_4
-  apply rows_append part5_5 _ ok5_5
-  apply rows_append part5_6 _ ok5_6
-  apply rows_append part5_7 _ ok5_7
+  apply qC part5_0 _ ok5_0
+  apply qC part5_1 _ ok5_1
+  apply qC part5_2 _ ok5_2
+  apply qC part5_3 _ ok5_3
+  apply qC part5_4 _ ok5_4
+  apply qC part5_5 _ ok5_5
+  apply qC part5_6 _ ok5_6
+  apply qC part5_7 _ ok5_7
   rfl
 
 private def part6_0 := (rows6.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_0 : rowsCheck goodNumeral trialNumeral 805306368 part6_0 = true := by
+private theorem ok6_0 : qD        qB          qA           805306368 part6_0 = true := by
   decide +kernel
 
 private def part6_1 := (rows6.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_1 : rowsCheck goodNumeral trialNumeral 822083584 part6_1 = true := by
+private theorem ok6_1 : qD        qB          qA           822083584 part6_1 = true := by
   decide +kernel
 
 private def part6_2 := (rows6.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_2 : rowsCheck goodNumeral trialNumeral 838860800 part6_2 = true := by
+private theorem ok6_2 : qD        qB          qA           838860800 part6_2 = true := by
   decide +kernel
 
 private def part6_3 := (rows6.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_3 : rowsCheck goodNumeral trialNumeral 855638016 part6_3 = true := by
+private theorem ok6_3 : qD        qB          qA           855638016 part6_3 = true := by
   decide +kernel
 
 private def part6_4 := (rows6.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_4 : rowsCheck goodNumeral trialNumeral 872415232 part6_4 = true := by
+private theorem ok6_4 : qD        qB          qA           872415232 part6_4 = true := by
   decide +kernel
 
 private def part6_5 := (rows6.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_5 : rowsCheck goodNumeral trialNumeral 889192448 part6_5 = true := by
+private theorem ok6_5 : qD        qB          qA           889192448 part6_5 = true := by
   decide +kernel
 
 private def part6_6 := (rows6.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_6 : rowsCheck goodNumeral trialNumeral 905969664 part6_6 = true := by
+private theorem ok6_6 : qD        qB          qA           905969664 part6_6 = true := by
   decide +kernel
 
 private def part6_7 := (rows6.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok6_7 : rowsCheck goodNumeral trialNumeral 922746880 part6_7 = true := by
+private theorem ok6_7 : qD        qB          qA           922746880 part6_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass6 : rowsCheck goodNumeral trialNumeral 805306368 rows6 = true := by
+private theorem pass6 : qD        qB          qA           805306368 rows6 = true := by
   have split : rows6 = (part6_0 ++ (part6_1 ++ (part6_2 ++ (part6_3 ++ (part6_4 ++ (part6_5 ++ (part6_6 ++ (part6_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part6_0 _ ok6_0
-  apply rows_append part6_1 _ ok6_1
-  apply rows_append part6_2 _ ok6_2
-  apply rows_append part6_3 _ ok6_3
-  apply rows_append part6_4 _ ok6_4
-  apply rows_append part6_5 _ ok6_5
-  apply rows_append part6_6 _ ok6_6
-  apply rows_append part6_7 _ ok6_7
+  apply qC part6_0 _ ok6_0
+  apply qC part6_1 _ ok6_1
+  apply qC part6_2 _ ok6_2
+  apply qC part6_3 _ ok6_3
+  apply qC part6_4 _ ok6_4
+  apply qC part6_5 _ ok6_5
+  apply qC part6_6 _ ok6_6
+  apply qC part6_7 _ ok6_7
   rfl
 
 private def part7_0 := (rows7.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_0 : rowsCheck goodNumeral trialNumeral 939524096 part7_0 = true := by
+private theorem ok7_0 : qD        qB          qA           939524096 part7_0 = true := by
   decide +kernel
 
 private def part7_1 := (rows7.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_1 : rowsCheck goodNumeral trialNumeral 956301312 part7_1 = true := by
+private theorem ok7_1 : qD        qB          qA           956301312 part7_1 = true := by
   decide +kernel
 
 private def part7_2 := (rows7.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_2 : rowsCheck goodNumeral trialNumeral 973078528 part7_2 = true := by
+private theorem ok7_2 : qD        qB          qA           973078528 part7_2 = true := by
   decide +kernel
 
 private def part7_3 := (rows7.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_3 : rowsCheck goodNumeral trialNumeral 989855744 part7_3 = true := by
+private theorem ok7_3 : qD        qB          qA           989855744 part7_3 = true := by
   decide +kernel
 
 private def part7_4 := (rows7.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_4 : rowsCheck goodNumeral trialNumeral 1006632960 part7_4 = true := by
+private theorem ok7_4 : qD        qB          qA           1006632960 part7_4 = true := by
   decide +kernel
 
 private def part7_5 := (rows7.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_5 : rowsCheck goodNumeral trialNumeral 1023410176 part7_5 = true := by
+private theorem ok7_5 : qD        qB          qA           1023410176 part7_5 = true := by
   decide +kernel
 
 private def part7_6 := (rows7.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_6 : rowsCheck goodNumeral trialNumeral 1040187392 part7_6 = true := by
+private theorem ok7_6 : qD        qB          qA           1040187392 part7_6 = true := by
   decide +kernel
 
 private def part7_7 := (rows7.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok7_7 : rowsCheck goodNumeral trialNumeral 1056964608 part7_7 = true := by
+private theorem ok7_7 : qD        qB          qA           1056964608 part7_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass7 : rowsCheck goodNumeral trialNumeral 939524096 rows7 = true := by
+private theorem pass7 : qD        qB          qA           939524096 rows7 = true := by
   have split : rows7 = (part7_0 ++ (part7_1 ++ (part7_2 ++ (part7_3 ++ (part7_4 ++ (part7_5 ++ (part7_6 ++ (part7_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part7_0 _ ok7_0
-  apply rows_append part7_1 _ ok7_1
-  apply rows_append part7_2 _ ok7_2
-  apply rows_append part7_3 _ ok7_3
-  apply rows_append part7_4 _ ok7_4
-  apply rows_append part7_5 _ ok7_5
-  apply rows_append part7_6 _ ok7_6
-  apply rows_append part7_7 _ ok7_7
+  apply qC part7_0 _ ok7_0
+  apply qC part7_1 _ ok7_1
+  apply qC part7_2 _ ok7_2
+  apply qC part7_3 _ ok7_3
+  apply qC part7_4 _ ok7_4
+  apply qC part7_5 _ ok7_5
+  apply qC part7_6 _ ok7_6
+  apply qC part7_7 _ ok7_7
   rfl
 
 private def part8_0 := (rows8.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_0 : rowsCheck goodNumeral trialNumeral 1073741824 part8_0 = true := by
+private theorem ok8_0 : qD        qB          qA           1073741824 part8_0 = true := by
   decide +kernel
 
 private def part8_1 := (rows8.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_1 : rowsCheck goodNumeral trialNumeral 1090519040 part8_1 = true := by
+private theorem ok8_1 : qD        qB          qA           1090519040 part8_1 = true := by
   decide +kernel
 
 private def part8_2 := (rows8.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_2 : rowsCheck goodNumeral trialNumeral 1107296256 part8_2 = true := by
+private theorem ok8_2 : qD        qB          qA           1107296256 part8_2 = true := by
   decide +kernel
 
 private def part8_3 := (rows8.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_3 : rowsCheck goodNumeral trialNumeral 1124073472 part8_3 = true := by
+private theorem ok8_3 : qD        qB          qA           1124073472 part8_3 = true := by
   decide +kernel
 
 private def part8_4 := (rows8.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_4 : rowsCheck goodNumeral trialNumeral 1140850688 part8_4 = true := by
+private theorem ok8_4 : qD        qB          qA           1140850688 part8_4 = true := by
   decide +kernel
 
 private def part8_5 := (rows8.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_5 : rowsCheck goodNumeral trialNumeral 1157627904 part8_5 = true := by
+private theorem ok8_5 : qD        qB          qA           1157627904 part8_5 = true := by
   decide +kernel
 
 private def part8_6 := (rows8.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_6 : rowsCheck goodNumeral trialNumeral 1174405120 part8_6 = true := by
+private theorem ok8_6 : qD        qB          qA           1174405120 part8_6 = true := by
   decide +kernel
 
 private def part8_7 := (rows8.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok8_7 : rowsCheck goodNumeral trialNumeral 1191182336 part8_7 = true := by
+private theorem ok8_7 : qD        qB          qA           1191182336 part8_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass8 : rowsCheck goodNumeral trialNumeral 1073741824 rows8 = true := by
+private theorem pass8 : qD        qB          qA           1073741824 rows8 = true := by
   have split : rows8 = (part8_0 ++ (part8_1 ++ (part8_2 ++ (part8_3 ++ (part8_4 ++ (part8_5 ++ (part8_6 ++ (part8_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part8_0 _ ok8_0
-  apply rows_append part8_1 _ ok8_1
-  apply rows_append part8_2 _ ok8_2
-  apply rows_append part8_3 _ ok8_3
-  apply rows_append part8_4 _ ok8_4
-  apply rows_append part8_5 _ ok8_5
-  apply rows_append part8_6 _ ok8_6
-  apply rows_append part8_7 _ ok8_7
+  apply qC part8_0 _ ok8_0
+  apply qC part8_1 _ ok8_1
+  apply qC part8_2 _ ok8_2
+  apply qC part8_3 _ ok8_3
+  apply qC part8_4 _ ok8_4
+  apply qC part8_5 _ ok8_5
+  apply qC part8_6 _ ok8_6
+  apply qC part8_7 _ ok8_7
   rfl
 
 private def part9_0 := (rows9.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_0 : rowsCheck goodNumeral trialNumeral 1207959552 part9_0 = true := by
+private theorem ok9_0 : qD        qB          qA           1207959552 part9_0 = true := by
   decide +kernel
 
 private def part9_1 := (rows9.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_1 : rowsCheck goodNumeral trialNumeral 1224736768 part9_1 = true := by
+private theorem ok9_1 : qD        qB          qA           1224736768 part9_1 = true := by
   decide +kernel
 
 private def part9_2 := (rows9.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_2 : rowsCheck goodNumeral trialNumeral 1241513984 part9_2 = true := by
+private theorem ok9_2 : qD        qB          qA           1241513984 part9_2 = true := by
   decide +kernel
 
 private def part9_3 := (rows9.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_3 : rowsCheck goodNumeral trialNumeral 1258291200 part9_3 = true := by
+private theorem ok9_3 : qD        qB          qA           1258291200 part9_3 = true := by
   decide +kernel
 
 private def part9_4 := (rows9.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_4 : rowsCheck goodNumeral trialNumeral 1275068416 part9_4 = true := by
+private theorem ok9_4 : qD        qB          qA           1275068416 part9_4 = true := by
   decide +kernel
 
 private def part9_5 := (rows9.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_5 : rowsCheck goodNumeral trialNumeral 1291845632 part9_5 = true := by
+private theorem ok9_5 : qD        qB          qA           1291845632 part9_5 = true := by
   decide +kernel
 
 private def part9_6 := (rows9.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_6 : rowsCheck goodNumeral trialNumeral 1308622848 part9_6 = true := by
+private theorem ok9_6 : qD        qB          qA           1308622848 part9_6 = true := by
   decide +kernel
 
 private def part9_7 := (rows9.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok9_7 : rowsCheck goodNumeral trialNumeral 1325400064 part9_7 = true := by
+private theorem ok9_7 : qD        qB          qA           1325400064 part9_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass9 : rowsCheck goodNumeral trialNumeral 1207959552 rows9 = true := by
+private theorem pass9 : qD        qB          qA           1207959552 rows9 = true := by
   have split : rows9 = (part9_0 ++ (part9_1 ++ (part9_2 ++ (part9_3 ++ (part9_4 ++ (part9_5 ++ (part9_6 ++ (part9_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part9_0 _ ok9_0
-  apply rows_append part9_1 _ ok9_1
-  apply rows_append part9_2 _ ok9_2
-  apply rows_append part9_3 _ ok9_3
-  apply rows_append part9_4 _ ok9_4
-  apply rows_append part9_5 _ ok9_5
-  apply rows_append part9_6 _ ok9_6
-  apply rows_append part9_7 _ ok9_7
+  apply qC part9_0 _ ok9_0
+  apply qC part9_1 _ ok9_1
+  apply qC part9_2 _ ok9_2
+  apply qC part9_3 _ ok9_3
+  apply qC part9_4 _ ok9_4
+  apply qC part9_5 _ ok9_5
+  apply qC part9_6 _ ok9_6
+  apply qC part9_7 _ ok9_7
   rfl
 
 private def part10_0 := (rows10.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_0 : rowsCheck goodNumeral trialNumeral 1342177280 part10_0 = true := by
+private theorem ok10_0 : qD        qB          qA           1342177280 part10_0 = true := by
   decide +kernel
 
 private def part10_1 := (rows10.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_1 : rowsCheck goodNumeral trialNumeral 1358954496 part10_1 = true := by
+private theorem ok10_1 : qD        qB          qA           1358954496 part10_1 = true := by
   decide +kernel
 
 private def part10_2 := (rows10.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_2 : rowsCheck goodNumeral trialNumeral 1375731712 part10_2 = true := by
+private theorem ok10_2 : qD        qB          qA           1375731712 part10_2 = true := by
   decide +kernel
 
 private def part10_3 := (rows10.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_3 : rowsCheck goodNumeral trialNumeral 1392508928 part10_3 = true := by
+private theorem ok10_3 : qD        qB          qA           1392508928 part10_3 = true := by
   decide +kernel
 
 private def part10_4 := (rows10.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_4 : rowsCheck goodNumeral trialNumeral 1409286144 part10_4 = true := by
+private theorem ok10_4 : qD        qB          qA           1409286144 part10_4 = true := by
   decide +kernel
 
 private def part10_5 := (rows10.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_5 : rowsCheck goodNumeral trialNumeral 1426063360 part10_5 = true := by
+private theorem ok10_5 : qD        qB          qA           1426063360 part10_5 = true := by
   decide +kernel
 
 private def part10_6 := (rows10.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_6 : rowsCheck goodNumeral trialNumeral 1442840576 part10_6 = true := by
+private theorem ok10_6 : qD        qB          qA           1442840576 part10_6 = true := by
   decide +kernel
 
 private def part10_7 := (rows10.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok10_7 : rowsCheck goodNumeral trialNumeral 1459617792 part10_7 = true := by
+private theorem ok10_7 : qD        qB          qA           1459617792 part10_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass10 : rowsCheck goodNumeral trialNumeral 1342177280 rows10 = true := by
+private theorem pass10 : qD        qB          qA           1342177280 rows10 = true := by
   have split : rows10 = (part10_0 ++ (part10_1 ++ (part10_2 ++ (part10_3 ++ (part10_4 ++ (part10_5 ++ (part10_6 ++ (part10_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part10_0 _ ok10_0
-  apply rows_append part10_1 _ ok10_1
-  apply rows_append part10_2 _ ok10_2
-  apply rows_append part10_3 _ ok10_3
-  apply rows_append part10_4 _ ok10_4
-  apply rows_append part10_5 _ ok10_5
-  apply rows_append part10_6 _ ok10_6
-  apply rows_append part10_7 _ ok10_7
+  apply qC part10_0 _ ok10_0
+  apply qC part10_1 _ ok10_1
+  apply qC part10_2 _ ok10_2
+  apply qC part10_3 _ ok10_3
+  apply qC part10_4 _ ok10_4
+  apply qC part10_5 _ ok10_5
+  apply qC part10_6 _ ok10_6
+  apply qC part10_7 _ ok10_7
   rfl
 
 private def part11_0 := (rows11.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_0 : rowsCheck goodNumeral trialNumeral 1476395008 part11_0 = true := by
+private theorem ok11_0 : qD        qB          qA           1476395008 part11_0 = true := by
   decide +kernel
 
 private def part11_1 := (rows11.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_1 : rowsCheck goodNumeral trialNumeral 1493172224 part11_1 = true := by
+private theorem ok11_1 : qD        qB          qA           1493172224 part11_1 = true := by
   decide +kernel
 
 private def part11_2 := (rows11.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_2 : rowsCheck goodNumeral trialNumeral 1509949440 part11_2 = true := by
+private theorem ok11_2 : qD        qB          qA           1509949440 part11_2 = true := by
   decide +kernel
 
 private def part11_3 := (rows11.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_3 : rowsCheck goodNumeral trialNumeral 1526726656 part11_3 = true := by
+private theorem ok11_3 : qD        qB          qA           1526726656 part11_3 = true := by
   decide +kernel
 
 private def part11_4 := (rows11.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_4 : rowsCheck goodNumeral trialNumeral 1543503872 part11_4 = true := by
+private theorem ok11_4 : qD        qB          qA           1543503872 part11_4 = true := by
   decide +kernel
 
 private def part11_5 := (rows11.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_5 : rowsCheck goodNumeral trialNumeral 1560281088 part11_5 = true := by
+private theorem ok11_5 : qD        qB          qA           1560281088 part11_5 = true := by
   decide +kernel
 
 private def part11_6 := (rows11.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_6 : rowsCheck goodNumeral trialNumeral 1577058304 part11_6 = true := by
+private theorem ok11_6 : qD        qB          qA           1577058304 part11_6 = true := by
   decide +kernel
 
 private def part11_7 := (rows11.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok11_7 : rowsCheck goodNumeral trialNumeral 1593835520 part11_7 = true := by
+private theorem ok11_7 : qD        qB          qA           1593835520 part11_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass11 : rowsCheck goodNumeral trialNumeral 1476395008 rows11 = true := by
+private theorem pass11 : qD        qB          qA           1476395008 rows11 = true := by
   have split : rows11 = (part11_0 ++ (part11_1 ++ (part11_2 ++ (part11_3 ++ (part11_4 ++ (part11_5 ++ (part11_6 ++ (part11_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part11_0 _ ok11_0
-  apply rows_append part11_1 _ ok11_1
-  apply rows_append part11_2 _ ok11_2
-  apply rows_append part11_3 _ ok11_3
-  apply rows_append part11_4 _ ok11_4
-  apply rows_append part11_5 _ ok11_5
-  apply rows_append part11_6 _ ok11_6
-  apply rows_append part11_7 _ ok11_7
+  apply qC part11_0 _ ok11_0
+  apply qC part11_1 _ ok11_1
+  apply qC part11_2 _ ok11_2
+  apply qC part11_3 _ ok11_3
+  apply qC part11_4 _ ok11_4
+  apply qC part11_5 _ ok11_5
+  apply qC part11_6 _ ok11_6
+  apply qC part11_7 _ ok11_7
   rfl
 
 private def part12_0 := (rows12.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_0 : rowsCheck goodNumeral trialNumeral 1610612736 part12_0 = true := by
+private theorem ok12_0 : qD        qB          qA           1610612736 part12_0 = true := by
   decide +kernel
 
 private def part12_1 := (rows12.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_1 : rowsCheck goodNumeral trialNumeral 1627389952 part12_1 = true := by
+private theorem ok12_1 : qD        qB          qA           1627389952 part12_1 = true := by
   decide +kernel
 
 private def part12_2 := (rows12.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_2 : rowsCheck goodNumeral trialNumeral 1644167168 part12_2 = true := by
+private theorem ok12_2 : qD        qB          qA           1644167168 part12_2 = true := by
   decide +kernel
 
 private def part12_3 := (rows12.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_3 : rowsCheck goodNumeral trialNumeral 1660944384 part12_3 = true := by
+private theorem ok12_3 : qD        qB          qA           1660944384 part12_3 = true := by
   decide +kernel
 
 private def part12_4 := (rows12.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_4 : rowsCheck goodNumeral trialNumeral 1677721600 part12_4 = true := by
+private theorem ok12_4 : qD        qB          qA           1677721600 part12_4 = true := by
   decide +kernel
 
 private def part12_5 := (rows12.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_5 : rowsCheck goodNumeral trialNumeral 1694498816 part12_5 = true := by
+private theorem ok12_5 : qD        qB          qA           1694498816 part12_5 = true := by
   decide +kernel
 
 private def part12_6 := (rows12.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_6 : rowsCheck goodNumeral trialNumeral 1711276032 part12_6 = true := by
+private theorem ok12_6 : qD        qB          qA           1711276032 part12_6 = true := by
   decide +kernel
 
 private def part12_7 := (rows12.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok12_7 : rowsCheck goodNumeral trialNumeral 1728053248 part12_7 = true := by
+private theorem ok12_7 : qD        qB          qA           1728053248 part12_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass12 : rowsCheck goodNumeral trialNumeral 1610612736 rows12 = true := by
+private theorem pass12 : qD        qB          qA           1610612736 rows12 = true := by
   have split : rows12 = (part12_0 ++ (part12_1 ++ (part12_2 ++ (part12_3 ++ (part12_4 ++ (part12_5 ++ (part12_6 ++ (part12_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part12_0 _ ok12_0
-  apply rows_append part12_1 _ ok12_1
-  apply rows_append part12_2 _ ok12_2
-  apply rows_append part12_3 _ ok12_3
-  apply rows_append part12_4 _ ok12_4
-  apply rows_append part12_5 _ ok12_5
-  apply rows_append part12_6 _ ok12_6
-  apply rows_append part12_7 _ ok12_7
+  apply qC part12_0 _ ok12_0
+  apply qC part12_1 _ ok12_1
+  apply qC part12_2 _ ok12_2
+  apply qC part12_3 _ ok12_3
+  apply qC part12_4 _ ok12_4
+  apply qC part12_5 _ ok12_5
+  apply qC part12_6 _ ok12_6
+  apply qC part12_7 _ ok12_7
   rfl
 
 private def part13_0 := (rows13.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_0 : rowsCheck goodNumeral trialNumeral 1744830464 part13_0 = true := by
+private theorem ok13_0 : qD        qB          qA           1744830464 part13_0 = true := by
   decide +kernel
 
 private def part13_1 := (rows13.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_1 : rowsCheck goodNumeral trialNumeral 1761607680 part13_1 = true := by
+private theorem ok13_1 : qD        qB          qA           1761607680 part13_1 = true := by
   decide +kernel
 
 private def part13_2 := (rows13.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_2 : rowsCheck goodNumeral trialNumeral 1778384896 part13_2 = true := by
+private theorem ok13_2 : qD        qB          qA           1778384896 part13_2 = true := by
   decide +kernel
 
 private def part13_3 := (rows13.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_3 : rowsCheck goodNumeral trialNumeral 1795162112 part13_3 = true := by
+private theorem ok13_3 : qD        qB          qA           1795162112 part13_3 = true := by
   decide +kernel
 
 private def part13_4 := (rows13.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_4 : rowsCheck goodNumeral trialNumeral 1811939328 part13_4 = true := by
+private theorem ok13_4 : qD        qB          qA           1811939328 part13_4 = true := by
   decide +kernel
 
 private def part13_5 := (rows13.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_5 : rowsCheck goodNumeral trialNumeral 1828716544 part13_5 = true := by
+private theorem ok13_5 : qD        qB          qA           1828716544 part13_5 = true := by
   decide +kernel
 
 private def part13_6 := (rows13.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_6 : rowsCheck goodNumeral trialNumeral 1845493760 part13_6 = true := by
+private theorem ok13_6 : qD        qB          qA           1845493760 part13_6 = true := by
   decide +kernel
 
 private def part13_7 := (rows13.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok13_7 : rowsCheck goodNumeral trialNumeral 1862270976 part13_7 = true := by
+private theorem ok13_7 : qD        qB          qA           1862270976 part13_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass13 : rowsCheck goodNumeral trialNumeral 1744830464 rows13 = true := by
+private theorem pass13 : qD        qB          qA           1744830464 rows13 = true := by
   have split : rows13 = (part13_0 ++ (part13_1 ++ (part13_2 ++ (part13_3 ++ (part13_4 ++ (part13_5 ++ (part13_6 ++ (part13_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part13_0 _ ok13_0
-  apply rows_append part13_1 _ ok13_1
-  apply rows_append part13_2 _ ok13_2
-  apply rows_append part13_3 _ ok13_3
-  apply rows_append part13_4 _ ok13_4
-  apply rows_append part13_5 _ ok13_5
-  apply rows_append part13_6 _ ok13_6
-  apply rows_append part13_7 _ ok13_7
+  apply qC part13_0 _ ok13_0
+  apply qC part13_1 _ ok13_1
+  apply qC part13_2 _ ok13_2
+  apply qC part13_3 _ ok13_3
+  apply qC part13_4 _ ok13_4
+  apply qC part13_5 _ ok13_5
+  apply qC part13_6 _ ok13_6
+  apply qC part13_7 _ ok13_7
   rfl
 
 private def part14_0 := (rows14.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_0 : rowsCheck goodNumeral trialNumeral 1879048192 part14_0 = true := by
+private theorem ok14_0 : qD        qB          qA           1879048192 part14_0 = true := by
   decide +kernel
 
 private def part14_1 := (rows14.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_1 : rowsCheck goodNumeral trialNumeral 1895825408 part14_1 = true := by
+private theorem ok14_1 : qD        qB          qA           1895825408 part14_1 = true := by
   decide +kernel
 
 private def part14_2 := (rows14.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_2 : rowsCheck goodNumeral trialNumeral 1912602624 part14_2 = true := by
+private theorem ok14_2 : qD        qB          qA           1912602624 part14_2 = true := by
   decide +kernel
 
 private def part14_3 := (rows14.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_3 : rowsCheck goodNumeral trialNumeral 1929379840 part14_3 = true := by
+private theorem ok14_3 : qD        qB          qA           1929379840 part14_3 = true := by
   decide +kernel
 
 private def part14_4 := (rows14.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_4 : rowsCheck goodNumeral trialNumeral 1946157056 part14_4 = true := by
+private theorem ok14_4 : qD        qB          qA           1946157056 part14_4 = true := by
   decide +kernel
 
 private def part14_5 := (rows14.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_5 : rowsCheck goodNumeral trialNumeral 1962934272 part14_5 = true := by
+private theorem ok14_5 : qD        qB          qA           1962934272 part14_5 = true := by
   decide +kernel
 
 private def part14_6 := (rows14.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_6 : rowsCheck goodNumeral trialNumeral 1979711488 part14_6 = true := by
+private theorem ok14_6 : qD        qB          qA           1979711488 part14_6 = true := by
   decide +kernel
 
 private def part14_7 := (rows14.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok14_7 : rowsCheck goodNumeral trialNumeral 1996488704 part14_7 = true := by
+private theorem ok14_7 : qD        qB          qA           1996488704 part14_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass14 : rowsCheck goodNumeral trialNumeral 1879048192 rows14 = true := by
+private theorem pass14 : qD        qB          qA           1879048192 rows14 = true := by
   have split : rows14 = (part14_0 ++ (part14_1 ++ (part14_2 ++ (part14_3 ++ (part14_4 ++ (part14_5 ++ (part14_6 ++ (part14_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part14_0 _ ok14_0
-  apply rows_append part14_1 _ ok14_1
-  apply rows_append part14_2 _ ok14_2
-  apply rows_append part14_3 _ ok14_3
-  apply rows_append part14_4 _ ok14_4
-  apply rows_append part14_5 _ ok14_5
-  apply rows_append part14_6 _ ok14_6
-  apply rows_append part14_7 _ ok14_7
+  apply qC part14_0 _ ok14_0
+  apply qC part14_1 _ ok14_1
+  apply qC part14_2 _ ok14_2
+  apply qC part14_3 _ ok14_3
+  apply qC part14_4 _ ok14_4
+  apply qC part14_5 _ ok14_5
+  apply qC part14_6 _ ok14_6
+  apply qC part14_7 _ ok14_7
   rfl
 
 private def part15_0 := (rows15.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_0 : rowsCheck goodNumeral trialNumeral 2013265920 part15_0 = true := by
+private theorem ok15_0 : qD        qB          qA           2013265920 part15_0 = true := by
   decide +kernel
 
 private def part15_1 := (rows15.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_1 : rowsCheck goodNumeral trialNumeral 2030043136 part15_1 = true := by
+private theorem ok15_1 : qD        qB          qA           2030043136 part15_1 = true := by
   decide +kernel
 
 private def part15_2 := (rows15.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_2 : rowsCheck goodNumeral trialNumeral 2046820352 part15_2 = true := by
+private theorem ok15_2 : qD        qB          qA           2046820352 part15_2 = true := by
   decide +kernel
 
 private def part15_3 := (rows15.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_3 : rowsCheck goodNumeral trialNumeral 2063597568 part15_3 = true := by
+private theorem ok15_3 : qD        qB          qA           2063597568 part15_3 = true := by
   decide +kernel
 
 private def part15_4 := (rows15.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_4 : rowsCheck goodNumeral trialNumeral 2080374784 part15_4 = true := by
+private theorem ok15_4 : qD        qB          qA           2080374784 part15_4 = true := by
   decide +kernel
 
 private def part15_5 := (rows15.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_5 : rowsCheck goodNumeral trialNumeral 2097152000 part15_5 = true := by
+private theorem ok15_5 : qD        qB          qA           2097152000 part15_5 = true := by
   decide +kernel
 
 private def part15_6 := (rows15.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_6 : rowsCheck goodNumeral trialNumeral 2113929216 part15_6 = true := by
+private theorem ok15_6 : qD        qB          qA           2113929216 part15_6 = true := by
   decide +kernel
 
 private def part15_7 := (rows15.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok15_7 : rowsCheck goodNumeral trialNumeral 2130706432 part15_7 = true := by
+private theorem ok15_7 : qD        qB          qA           2130706432 part15_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass15 : rowsCheck goodNumeral trialNumeral 2013265920 rows15 = true := by
+private theorem pass15 : qD        qB          qA           2013265920 rows15 = true := by
   have split : rows15 = (part15_0 ++ (part15_1 ++ (part15_2 ++ (part15_3 ++ (part15_4 ++ (part15_5 ++ (part15_6 ++ (part15_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part15_0 _ ok15_0
-  apply rows_append part15_1 _ ok15_1
-  apply rows_append part15_2 _ ok15_2
-  apply rows_append part15_3 _ ok15_3
-  apply rows_append part15_4 _ ok15_4
-  apply rows_append part15_5 _ ok15_5
-  apply rows_append part15_6 _ ok15_6
-  apply rows_append part15_7 _ ok15_7
+  apply qC part15_0 _ ok15_0
+  apply qC part15_1 _ ok15_1
+  apply qC part15_2 _ ok15_2
+  apply qC part15_3 _ ok15_3
+  apply qC part15_4 _ ok15_4
+  apply qC part15_5 _ ok15_5
+  apply qC part15_6 _ ok15_6
+  apply qC part15_7 _ ok15_7
   rfl
 
 private def part16_0 := (rows16.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_0 : rowsCheck goodNumeral trialNumeral 2147483648 part16_0 = true := by
+private theorem ok16_0 : qD        qB          qA           2147483648 part16_0 = true := by
   decide +kernel
 
 private def part16_1 := (rows16.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_1 : rowsCheck goodNumeral trialNumeral 2164260864 part16_1 = true := by
+private theorem ok16_1 : qD        qB          qA           2164260864 part16_1 = true := by
   decide +kernel
 
 private def part16_2 := (rows16.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_2 : rowsCheck goodNumeral trialNumeral 2181038080 part16_2 = true := by
+private theorem ok16_2 : qD        qB          qA           2181038080 part16_2 = true := by
   decide +kernel
 
 private def part16_3 := (rows16.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_3 : rowsCheck goodNumeral trialNumeral 2197815296 part16_3 = true := by
+private theorem ok16_3 : qD        qB          qA           2197815296 part16_3 = true := by
   decide +kernel
 
 private def part16_4 := (rows16.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_4 : rowsCheck goodNumeral trialNumeral 2214592512 part16_4 = true := by
+private theorem ok16_4 : qD        qB          qA           2214592512 part16_4 = true := by
   decide +kernel
 
 private def part16_5 := (rows16.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_5 : rowsCheck goodNumeral trialNumeral 2231369728 part16_5 = true := by
+private theorem ok16_5 : qD        qB          qA           2231369728 part16_5 = true := by
   decide +kernel
 
 private def part16_6 := (rows16.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_6 : rowsCheck goodNumeral trialNumeral 2248146944 part16_6 = true := by
+private theorem ok16_6 : qD        qB          qA           2248146944 part16_6 = true := by
   decide +kernel
 
 private def part16_7 := (rows16.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok16_7 : rowsCheck goodNumeral trialNumeral 2264924160 part16_7 = true := by
+private theorem ok16_7 : qD        qB          qA           2264924160 part16_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass16 : rowsCheck goodNumeral trialNumeral 2147483648 rows16 = true := by
+private theorem pass16 : qD        qB          qA           2147483648 rows16 = true := by
   have split : rows16 = (part16_0 ++ (part16_1 ++ (part16_2 ++ (part16_3 ++ (part16_4 ++ (part16_5 ++ (part16_6 ++ (part16_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part16_0 _ ok16_0
-  apply rows_append part16_1 _ ok16_1
-  apply rows_append part16_2 _ ok16_2
-  apply rows_append part16_3 _ ok16_3
-  apply rows_append part16_4 _ ok16_4
-  apply rows_append part16_5 _ ok16_5
-  apply rows_append part16_6 _ ok16_6
-  apply rows_append part16_7 _ ok16_7
+  apply qC part16_0 _ ok16_0
+  apply qC part16_1 _ ok16_1
+  apply qC part16_2 _ ok16_2
+  apply qC part16_3 _ ok16_3
+  apply qC part16_4 _ ok16_4
+  apply qC part16_5 _ ok16_5
+  apply qC part16_6 _ ok16_6
+  apply qC part16_7 _ ok16_7
   rfl
 
 private def part17_0 := (rows17.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_0 : rowsCheck goodNumeral trialNumeral 2281701376 part17_0 = true := by
+private theorem ok17_0 : qD        qB          qA           2281701376 part17_0 = true := by
   decide +kernel
 
 private def part17_1 := (rows17.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_1 : rowsCheck goodNumeral trialNumeral 2298478592 part17_1 = true := by
+private theorem ok17_1 : qD        qB          qA           2298478592 part17_1 = true := by
   decide +kernel
 
 private def part17_2 := (rows17.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_2 : rowsCheck goodNumeral trialNumeral 2315255808 part17_2 = true := by
+private theorem ok17_2 : qD        qB          qA           2315255808 part17_2 = true := by
   decide +kernel
 
 private def part17_3 := (rows17.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_3 : rowsCheck goodNumeral trialNumeral 2332033024 part17_3 = true := by
+private theorem ok17_3 : qD        qB          qA           2332033024 part17_3 = true := by
   decide +kernel
 
 private def part17_4 := (rows17.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_4 : rowsCheck goodNumeral trialNumeral 2348810240 part17_4 = true := by
+private theorem ok17_4 : qD        qB          qA           2348810240 part17_4 = true := by
   decide +kernel
 
 private def part17_5 := (rows17.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_5 : rowsCheck goodNumeral trialNumeral 2365587456 part17_5 = true := by
+private theorem ok17_5 : qD        qB          qA           2365587456 part17_5 = true := by
   decide +kernel
 
 private def part17_6 := (rows17.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_6 : rowsCheck goodNumeral trialNumeral 2382364672 part17_6 = true := by
+private theorem ok17_6 : qD        qB          qA           2382364672 part17_6 = true := by
   decide +kernel
 
 private def part17_7 := (rows17.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok17_7 : rowsCheck goodNumeral trialNumeral 2399141888 part17_7 = true := by
+private theorem ok17_7 : qD        qB          qA           2399141888 part17_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass17 : rowsCheck goodNumeral trialNumeral 2281701376 rows17 = true := by
+private theorem pass17 : qD        qB          qA           2281701376 rows17 = true := by
   have split : rows17 = (part17_0 ++ (part17_1 ++ (part17_2 ++ (part17_3 ++ (part17_4 ++ (part17_5 ++ (part17_6 ++ (part17_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part17_0 _ ok17_0
-  apply rows_append part17_1 _ ok17_1
-  apply rows_append part17_2 _ ok17_2
-  apply rows_append part17_3 _ ok17_3
-  apply rows_append part17_4 _ ok17_4
-  apply rows_append part17_5 _ ok17_5
-  apply rows_append part17_6 _ ok17_6
-  apply rows_append part17_7 _ ok17_7
+  apply qC part17_0 _ ok17_0
+  apply qC part17_1 _ ok17_1
+  apply qC part17_2 _ ok17_2
+  apply qC part17_3 _ ok17_3
+  apply qC part17_4 _ ok17_4
+  apply qC part17_5 _ ok17_5
+  apply qC part17_6 _ ok17_6
+  apply qC part17_7 _ ok17_7
   rfl
 
 private def part18_0 := (rows18.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_0 : rowsCheck goodNumeral trialNumeral 2415919104 part18_0 = true := by
+private theorem ok18_0 : qD        qB          qA           2415919104 part18_0 = true := by
   decide +kernel
 
 private def part18_1 := (rows18.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_1 : rowsCheck goodNumeral trialNumeral 2432696320 part18_1 = true := by
+private theorem ok18_1 : qD        qB          qA           2432696320 part18_1 = true := by
   decide +kernel
 
 private def part18_2 := (rows18.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_2 : rowsCheck goodNumeral trialNumeral 2449473536 part18_2 = true := by
+private theorem ok18_2 : qD        qB          qA           2449473536 part18_2 = true := by
   decide +kernel
 
 private def part18_3 := (rows18.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_3 : rowsCheck goodNumeral trialNumeral 2466250752 part18_3 = true := by
+private theorem ok18_3 : qD        qB          qA           2466250752 part18_3 = true := by
   decide +kernel
 
 private def part18_4 := (rows18.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_4 : rowsCheck goodNumeral trialNumeral 2483027968 part18_4 = true := by
+private theorem ok18_4 : qD        qB          qA           2483027968 part18_4 = true := by
   decide +kernel
 
 private def part18_5 := (rows18.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_5 : rowsCheck goodNumeral trialNumeral 2499805184 part18_5 = true := by
+private theorem ok18_5 : qD        qB          qA           2499805184 part18_5 = true := by
   decide +kernel
 
 private def part18_6 := (rows18.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_6 : rowsCheck goodNumeral trialNumeral 2516582400 part18_6 = true := by
+private theorem ok18_6 : qD        qB          qA           2516582400 part18_6 = true := by
   decide +kernel
 
 private def part18_7 := (rows18.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok18_7 : rowsCheck goodNumeral trialNumeral 2533359616 part18_7 = true := by
+private theorem ok18_7 : qD        qB          qA           2533359616 part18_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass18 : rowsCheck goodNumeral trialNumeral 2415919104 rows18 = true := by
+private theorem pass18 : qD        qB          qA           2415919104 rows18 = true := by
   have split : rows18 = (part18_0 ++ (part18_1 ++ (part18_2 ++ (part18_3 ++ (part18_4 ++ (part18_5 ++ (part18_6 ++ (part18_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part18_0 _ ok18_0
-  apply rows_append part18_1 _ ok18_1
-  apply rows_append part18_2 _ ok18_2
-  apply rows_append part18_3 _ ok18_3
-  apply rows_append part18_4 _ ok18_4
-  apply rows_append part18_5 _ ok18_5
-  apply rows_append part18_6 _ ok18_6
-  apply rows_append part18_7 _ ok18_7
+  apply qC part18_0 _ ok18_0
+  apply qC part18_1 _ ok18_1
+  apply qC part18_2 _ ok18_2
+  apply qC part18_3 _ ok18_3
+  apply qC part18_4 _ ok18_4
+  apply qC part18_5 _ ok18_5
+  apply qC part18_6 _ ok18_6
+  apply qC part18_7 _ ok18_7
   rfl
 
 private def part19_0 := (rows19.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_0 : rowsCheck goodNumeral trialNumeral 2550136832 part19_0 = true := by
+private theorem ok19_0 : qD        qB          qA           2550136832 part19_0 = true := by
   decide +kernel
 
 private def part19_1 := (rows19.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_1 : rowsCheck goodNumeral trialNumeral 2566914048 part19_1 = true := by
+private theorem ok19_1 : qD        qB          qA           2566914048 part19_1 = true := by
   decide +kernel
 
 private def part19_2 := (rows19.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_2 : rowsCheck goodNumeral trialNumeral 2583691264 part19_2 = true := by
+private theorem ok19_2 : qD        qB          qA           2583691264 part19_2 = true := by
   decide +kernel
 
 private def part19_3 := (rows19.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_3 : rowsCheck goodNumeral trialNumeral 2600468480 part19_3 = true := by
+private theorem ok19_3 : qD        qB          qA           2600468480 part19_3 = true := by
   decide +kernel
 
 private def part19_4 := (rows19.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_4 : rowsCheck goodNumeral trialNumeral 2617245696 part19_4 = true := by
+private theorem ok19_4 : qD        qB          qA           2617245696 part19_4 = true := by
   decide +kernel
 
 private def part19_5 := (rows19.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_5 : rowsCheck goodNumeral trialNumeral 2634022912 part19_5 = true := by
+private theorem ok19_5 : qD        qB          qA           2634022912 part19_5 = true := by
   decide +kernel
 
 private def part19_6 := (rows19.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_6 : rowsCheck goodNumeral trialNumeral 2650800128 part19_6 = true := by
+private theorem ok19_6 : qD        qB          qA           2650800128 part19_6 = true := by
   decide +kernel
 
 private def part19_7 := (rows19.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok19_7 : rowsCheck goodNumeral trialNumeral 2667577344 part19_7 = true := by
+private theorem ok19_7 : qD        qB          qA           2667577344 part19_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass19 : rowsCheck goodNumeral trialNumeral 2550136832 rows19 = true := by
+private theorem pass19 : qD        qB          qA           2550136832 rows19 = true := by
   have split : rows19 = (part19_0 ++ (part19_1 ++ (part19_2 ++ (part19_3 ++ (part19_4 ++ (part19_5 ++ (part19_6 ++ (part19_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part19_0 _ ok19_0
-  apply rows_append part19_1 _ ok19_1
-  apply rows_append part19_2 _ ok19_2
-  apply rows_append part19_3 _ ok19_3
-  apply rows_append part19_4 _ ok19_4
-  apply rows_append part19_5 _ ok19_5
-  apply rows_append part19_6 _ ok19_6
-  apply rows_append part19_7 _ ok19_7
+  apply qC part19_0 _ ok19_0
+  apply qC part19_1 _ ok19_1
+  apply qC part19_2 _ ok19_2
+  apply qC part19_3 _ ok19_3
+  apply qC part19_4 _ ok19_4
+  apply qC part19_5 _ ok19_5
+  apply qC part19_6 _ ok19_6
+  apply qC part19_7 _ ok19_7
   rfl
 
 private def part20_0 := (rows20.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_0 : rowsCheck goodNumeral trialNumeral 2684354560 part20_0 = true := by
+private theorem ok20_0 : qD        qB          qA           2684354560 part20_0 = true := by
   decide +kernel
 
 private def part20_1 := (rows20.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_1 : rowsCheck goodNumeral trialNumeral 2701131776 part20_1 = true := by
+private theorem ok20_1 : qD        qB          qA           2701131776 part20_1 = true := by
   decide +kernel
 
 private def part20_2 := (rows20.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_2 : rowsCheck goodNumeral trialNumeral 2717908992 part20_2 = true := by
+private theorem ok20_2 : qD        qB          qA           2717908992 part20_2 = true := by
   decide +kernel
 
 private def part20_3 := (rows20.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_3 : rowsCheck goodNumeral trialNumeral 2734686208 part20_3 = true := by
+private theorem ok20_3 : qD        qB          qA           2734686208 part20_3 = true := by
   decide +kernel
 
 private def part20_4 := (rows20.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_4 : rowsCheck goodNumeral trialNumeral 2751463424 part20_4 = true := by
+private theorem ok20_4 : qD        qB          qA           2751463424 part20_4 = true := by
   decide +kernel
 
 private def part20_5 := (rows20.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_5 : rowsCheck goodNumeral trialNumeral 2768240640 part20_5 = true := by
+private theorem ok20_5 : qD        qB          qA           2768240640 part20_5 = true := by
   decide +kernel
 
 private def part20_6 := (rows20.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_6 : rowsCheck goodNumeral trialNumeral 2785017856 part20_6 = true := by
+private theorem ok20_6 : qD        qB          qA           2785017856 part20_6 = true := by
   decide +kernel
 
 private def part20_7 := (rows20.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok20_7 : rowsCheck goodNumeral trialNumeral 2801795072 part20_7 = true := by
+private theorem ok20_7 : qD        qB          qA           2801795072 part20_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass20 : rowsCheck goodNumeral trialNumeral 2684354560 rows20 = true := by
+private theorem pass20 : qD        qB          qA           2684354560 rows20 = true := by
   have split : rows20 = (part20_0 ++ (part20_1 ++ (part20_2 ++ (part20_3 ++ (part20_4 ++ (part20_5 ++ (part20_6 ++ (part20_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part20_0 _ ok20_0
-  apply rows_append part20_1 _ ok20_1
-  apply rows_append part20_2 _ ok20_2
-  apply rows_append part20_3 _ ok20_3
-  apply rows_append part20_4 _ ok20_4
-  apply rows_append part20_5 _ ok20_5
-  apply rows_append part20_6 _ ok20_6
-  apply rows_append part20_7 _ ok20_7
+  apply qC part20_0 _ ok20_0
+  apply qC part20_1 _ ok20_1
+  apply qC part20_2 _ ok20_2
+  apply qC part20_3 _ ok20_3
+  apply qC part20_4 _ ok20_4
+  apply qC part20_5 _ ok20_5
+  apply qC part20_6 _ ok20_6
+  apply qC part20_7 _ ok20_7
   rfl
 
 private def part21_0 := (rows21.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_0 : rowsCheck goodNumeral trialNumeral 2818572288 part21_0 = true := by
+private theorem ok21_0 : qD        qB          qA           2818572288 part21_0 = true := by
   decide +kernel
 
 private def part21_1 := (rows21.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_1 : rowsCheck goodNumeral trialNumeral 2835349504 part21_1 = true := by
+private theorem ok21_1 : qD        qB          qA           2835349504 part21_1 = true := by
   decide +kernel
 
 private def part21_2 := (rows21.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_2 : rowsCheck goodNumeral trialNumeral 2852126720 part21_2 = true := by
+private theorem ok21_2 : qD        qB          qA           2852126720 part21_2 = true := by
   decide +kernel
 
 private def part21_3 := (rows21.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_3 : rowsCheck goodNumeral trialNumeral 2868903936 part21_3 = true := by
+private theorem ok21_3 : qD        qB          qA           2868903936 part21_3 = true := by
   decide +kernel
 
 private def part21_4 := (rows21.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_4 : rowsCheck goodNumeral trialNumeral 2885681152 part21_4 = true := by
+private theorem ok21_4 : qD        qB          qA           2885681152 part21_4 = true := by
   decide +kernel
 
 private def part21_5 := (rows21.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_5 : rowsCheck goodNumeral trialNumeral 2902458368 part21_5 = true := by
+private theorem ok21_5 : qD        qB          qA           2902458368 part21_5 = true := by
   decide +kernel
 
 private def part21_6 := (rows21.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_6 : rowsCheck goodNumeral trialNumeral 2919235584 part21_6 = true := by
+private theorem ok21_6 : qD        qB          qA           2919235584 part21_6 = true := by
   decide +kernel
 
 private def part21_7 := (rows21.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok21_7 : rowsCheck goodNumeral trialNumeral 2936012800 part21_7 = true := by
+private theorem ok21_7 : qD        qB          qA           2936012800 part21_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass21 : rowsCheck goodNumeral trialNumeral 2818572288 rows21 = true := by
+private theorem pass21 : qD        qB          qA           2818572288 rows21 = true := by
   have split : rows21 = (part21_0 ++ (part21_1 ++ (part21_2 ++ (part21_3 ++ (part21_4 ++ (part21_5 ++ (part21_6 ++ (part21_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part21_0 _ ok21_0
-  apply rows_append part21_1 _ ok21_1
-  apply rows_append part21_2 _ ok21_2
-  apply rows_append part21_3 _ ok21_3
-  apply rows_append part21_4 _ ok21_4
-  apply rows_append part21_5 _ ok21_5
-  apply rows_append part21_6 _ ok21_6
-  apply rows_append part21_7 _ ok21_7
+  apply qC part21_0 _ ok21_0
+  apply qC part21_1 _ ok21_1
+  apply qC part21_2 _ ok21_2
+  apply qC part21_3 _ ok21_3
+  apply qC part21_4 _ ok21_4
+  apply qC part21_5 _ ok21_5
+  apply qC part21_6 _ ok21_6
+  apply qC part21_7 _ ok21_7
   rfl
 
 private def part22_0 := (rows22.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_0 : rowsCheck goodNumeral trialNumeral 2952790016 part22_0 = true := by
+private theorem ok22_0 : qD        qB          qA           2952790016 part22_0 = true := by
   decide +kernel
 
 private def part22_1 := (rows22.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_1 : rowsCheck goodNumeral trialNumeral 2969567232 part22_1 = true := by
+private theorem ok22_1 : qD        qB          qA           2969567232 part22_1 = true := by
   decide +kernel
 
 private def part22_2 := (rows22.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_2 : rowsCheck goodNumeral trialNumeral 2986344448 part22_2 = true := by
+private theorem ok22_2 : qD        qB          qA           2986344448 part22_2 = true := by
   decide +kernel
 
 private def part22_3 := (rows22.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_3 : rowsCheck goodNumeral trialNumeral 3003121664 part22_3 = true := by
+private theorem ok22_3 : qD        qB          qA           3003121664 part22_3 = true := by
   decide +kernel
 
 private def part22_4 := (rows22.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_4 : rowsCheck goodNumeral trialNumeral 3019898880 part22_4 = true := by
+private theorem ok22_4 : qD        qB          qA           3019898880 part22_4 = true := by
   decide +kernel
 
 private def part22_5 := (rows22.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_5 : rowsCheck goodNumeral trialNumeral 3036676096 part22_5 = true := by
+private theorem ok22_5 : qD        qB          qA           3036676096 part22_5 = true := by
   decide +kernel
 
 private def part22_6 := (rows22.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_6 : rowsCheck goodNumeral trialNumeral 3053453312 part22_6 = true := by
+private theorem ok22_6 : qD        qB          qA           3053453312 part22_6 = true := by
   decide +kernel
 
 private def part22_7 := (rows22.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok22_7 : rowsCheck goodNumeral trialNumeral 3070230528 part22_7 = true := by
+private theorem ok22_7 : qD        qB          qA           3070230528 part22_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass22 : rowsCheck goodNumeral trialNumeral 2952790016 rows22 = true := by
+private theorem pass22 : qD        qB          qA           2952790016 rows22 = true := by
   have split : rows22 = (part22_0 ++ (part22_1 ++ (part22_2 ++ (part22_3 ++ (part22_4 ++ (part22_5 ++ (part22_6 ++ (part22_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part22_0 _ ok22_0
-  apply rows_append part22_1 _ ok22_1
-  apply rows_append part22_2 _ ok22_2
-  apply rows_append part22_3 _ ok22_3
-  apply rows_append part22_4 _ ok22_4
-  apply rows_append part22_5 _ ok22_5
-  apply rows_append part22_6 _ ok22_6
-  apply rows_append part22_7 _ ok22_7
+  apply qC part22_0 _ ok22_0
+  apply qC part22_1 _ ok22_1
+  apply qC part22_2 _ ok22_2
+  apply qC part22_3 _ ok22_3
+  apply qC part22_4 _ ok22_4
+  apply qC part22_5 _ ok22_5
+  apply qC part22_6 _ ok22_6
+  apply qC part22_7 _ ok22_7
   rfl
 
 private def part23_0 := (rows23.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_0 : rowsCheck goodNumeral trialNumeral 3087007744 part23_0 = true := by
+private theorem ok23_0 : qD        qB          qA           3087007744 part23_0 = true := by
   decide +kernel
 
 private def part23_1 := (rows23.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_1 : rowsCheck goodNumeral trialNumeral 3103784960 part23_1 = true := by
+private theorem ok23_1 : qD        qB          qA           3103784960 part23_1 = true := by
   decide +kernel
 
 private def part23_2 := (rows23.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_2 : rowsCheck goodNumeral trialNumeral 3120562176 part23_2 = true := by
+private theorem ok23_2 : qD        qB          qA           3120562176 part23_2 = true := by
   decide +kernel
 
 private def part23_3 := (rows23.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_3 : rowsCheck goodNumeral trialNumeral 3137339392 part23_3 = true := by
+private theorem ok23_3 : qD        qB          qA           3137339392 part23_3 = true := by
   decide +kernel
 
 private def part23_4 := (rows23.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_4 : rowsCheck goodNumeral trialNumeral 3154116608 part23_4 = true := by
+private theorem ok23_4 : qD        qB          qA           3154116608 part23_4 = true := by
   decide +kernel
 
 private def part23_5 := (rows23.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_5 : rowsCheck goodNumeral trialNumeral 3170893824 part23_5 = true := by
+private theorem ok23_5 : qD        qB          qA           3170893824 part23_5 = true := by
   decide +kernel
 
 private def part23_6 := (rows23.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_6 : rowsCheck goodNumeral trialNumeral 3187671040 part23_6 = true := by
+private theorem ok23_6 : qD        qB          qA           3187671040 part23_6 = true := by
   decide +kernel
 
 private def part23_7 := (rows23.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok23_7 : rowsCheck goodNumeral trialNumeral 3204448256 part23_7 = true := by
+private theorem ok23_7 : qD        qB          qA           3204448256 part23_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass23 : rowsCheck goodNumeral trialNumeral 3087007744 rows23 = true := by
+private theorem pass23 : qD        qB          qA           3087007744 rows23 = true := by
   have split : rows23 = (part23_0 ++ (part23_1 ++ (part23_2 ++ (part23_3 ++ (part23_4 ++ (part23_5 ++ (part23_6 ++ (part23_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part23_0 _ ok23_0
-  apply rows_append part23_1 _ ok23_1
-  apply rows_append part23_2 _ ok23_2
-  apply rows_append part23_3 _ ok23_3
-  apply rows_append part23_4 _ ok23_4
-  apply rows_append part23_5 _ ok23_5
-  apply rows_append part23_6 _ ok23_6
-  apply rows_append part23_7 _ ok23_7
+  apply qC part23_0 _ ok23_0
+  apply qC part23_1 _ ok23_1
+  apply qC part23_2 _ ok23_2
+  apply qC part23_3 _ ok23_3
+  apply qC part23_4 _ ok23_4
+  apply qC part23_5 _ ok23_5
+  apply qC part23_6 _ ok23_6
+  apply qC part23_7 _ ok23_7
   rfl
 
 private def part24_0 := (rows24.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_0 : rowsCheck goodNumeral trialNumeral 3221225472 part24_0 = true := by
+private theorem ok24_0 : qD        qB          qA           3221225472 part24_0 = true := by
   decide +kernel
 
 private def part24_1 := (rows24.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_1 : rowsCheck goodNumeral trialNumeral 3238002688 part24_1 = true := by
+private theorem ok24_1 : qD        qB          qA           3238002688 part24_1 = true := by
   decide +kernel
 
 private def part24_2 := (rows24.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_2 : rowsCheck goodNumeral trialNumeral 3254779904 part24_2 = true := by
+private theorem ok24_2 : qD        qB          qA           3254779904 part24_2 = true := by
   decide +kernel
 
 private def part24_3 := (rows24.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_3 : rowsCheck goodNumeral trialNumeral 3271557120 part24_3 = true := by
+private theorem ok24_3 : qD        qB          qA           3271557120 part24_3 = true := by
   decide +kernel
 
 private def part24_4 := (rows24.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_4 : rowsCheck goodNumeral trialNumeral 3288334336 part24_4 = true := by
+private theorem ok24_4 : qD        qB          qA           3288334336 part24_4 = true := by
   decide +kernel
 
 private def part24_5 := (rows24.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_5 : rowsCheck goodNumeral trialNumeral 3305111552 part24_5 = true := by
+private theorem ok24_5 : qD        qB          qA           3305111552 part24_5 = true := by
   decide +kernel
 
 private def part24_6 := (rows24.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_6 : rowsCheck goodNumeral trialNumeral 3321888768 part24_6 = true := by
+private theorem ok24_6 : qD        qB          qA           3321888768 part24_6 = true := by
   decide +kernel
 
 private def part24_7 := (rows24.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok24_7 : rowsCheck goodNumeral trialNumeral 3338665984 part24_7 = true := by
+private theorem ok24_7 : qD        qB          qA           3338665984 part24_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass24 : rowsCheck goodNumeral trialNumeral 3221225472 rows24 = true := by
+private theorem pass24 : qD        qB          qA           3221225472 rows24 = true := by
   have split : rows24 = (part24_0 ++ (part24_1 ++ (part24_2 ++ (part24_3 ++ (part24_4 ++ (part24_5 ++ (part24_6 ++ (part24_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part24_0 _ ok24_0
-  apply rows_append part24_1 _ ok24_1
-  apply rows_append part24_2 _ ok24_2
-  apply rows_append part24_3 _ ok24_3
-  apply rows_append part24_4 _ ok24_4
-  apply rows_append part24_5 _ ok24_5
-  apply rows_append part24_6 _ ok24_6
-  apply rows_append part24_7 _ ok24_7
+  apply qC part24_0 _ ok24_0
+  apply qC part24_1 _ ok24_1
+  apply qC part24_2 _ ok24_2
+  apply qC part24_3 _ ok24_3
+  apply qC part24_4 _ ok24_4
+  apply qC part24_5 _ ok24_5
+  apply qC part24_6 _ ok24_6
+  apply qC part24_7 _ ok24_7
   rfl
 
 private def part25_0 := (rows25.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_0 : rowsCheck goodNumeral trialNumeral 3355443200 part25_0 = true := by
+private theorem ok25_0 : qD        qB          qA           3355443200 part25_0 = true := by
   decide +kernel
 
 private def part25_1 := (rows25.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_1 : rowsCheck goodNumeral trialNumeral 3372220416 part25_1 = true := by
+private theorem ok25_1 : qD        qB          qA           3372220416 part25_1 = true := by
   decide +kernel
 
 private def part25_2 := (rows25.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_2 : rowsCheck goodNumeral trialNumeral 3388997632 part25_2 = true := by
+private theorem ok25_2 : qD        qB          qA           3388997632 part25_2 = true := by
   decide +kernel
 
 private def part25_3 := (rows25.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_3 : rowsCheck goodNumeral trialNumeral 3405774848 part25_3 = true := by
+private theorem ok25_3 : qD        qB          qA           3405774848 part25_3 = true := by
   decide +kernel
 
 private def part25_4 := (rows25.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_4 : rowsCheck goodNumeral trialNumeral 3422552064 part25_4 = true := by
+private theorem ok25_4 : qD        qB          qA           3422552064 part25_4 = true := by
   decide +kernel
 
 private def part25_5 := (rows25.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_5 : rowsCheck goodNumeral trialNumeral 3439329280 part25_5 = true := by
+private theorem ok25_5 : qD        qB          qA           3439329280 part25_5 = true := by
   decide +kernel
 
 private def part25_6 := (rows25.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_6 : rowsCheck goodNumeral trialNumeral 3456106496 part25_6 = true := by
+private theorem ok25_6 : qD        qB          qA           3456106496 part25_6 = true := by
   decide +kernel
 
 private def part25_7 := (rows25.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok25_7 : rowsCheck goodNumeral trialNumeral 3472883712 part25_7 = true := by
+private theorem ok25_7 : qD        qB          qA           3472883712 part25_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass25 : rowsCheck goodNumeral trialNumeral 3355443200 rows25 = true := by
+private theorem pass25 : qD        qB          qA           3355443200 rows25 = true := by
   have split : rows25 = (part25_0 ++ (part25_1 ++ (part25_2 ++ (part25_3 ++ (part25_4 ++ (part25_5 ++ (part25_6 ++ (part25_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part25_0 _ ok25_0
-  apply rows_append part25_1 _ ok25_1
-  apply rows_append part25_2 _ ok25_2
-  apply rows_append part25_3 _ ok25_3
-  apply rows_append part25_4 _ ok25_4
-  apply rows_append part25_5 _ ok25_5
-  apply rows_append part25_6 _ ok25_6
-  apply rows_append part25_7 _ ok25_7
+  apply qC part25_0 _ ok25_0
+  apply qC part25_1 _ ok25_1
+  apply qC part25_2 _ ok25_2
+  apply qC part25_3 _ ok25_3
+  apply qC part25_4 _ ok25_4
+  apply qC part25_5 _ ok25_5
+  apply qC part25_6 _ ok25_6
+  apply qC part25_7 _ ok25_7
   rfl
 
 private def part26_0 := (rows26.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_0 : rowsCheck goodNumeral trialNumeral 3489660928 part26_0 = true := by
+private theorem ok26_0 : qD        qB          qA           3489660928 part26_0 = true := by
   decide +kernel
 
 private def part26_1 := (rows26.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_1 : rowsCheck goodNumeral trialNumeral 3506438144 part26_1 = true := by
+private theorem ok26_1 : qD        qB          qA           3506438144 part26_1 = true := by
   decide +kernel
 
 private def part26_2 := (rows26.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_2 : rowsCheck goodNumeral trialNumeral 3523215360 part26_2 = true := by
+private theorem ok26_2 : qD        qB          qA           3523215360 part26_2 = true := by
   decide +kernel
 
 private def part26_3 := (rows26.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_3 : rowsCheck goodNumeral trialNumeral 3539992576 part26_3 = true := by
+private theorem ok26_3 : qD        qB          qA           3539992576 part26_3 = true := by
   decide +kernel
 
 private def part26_4 := (rows26.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_4 : rowsCheck goodNumeral trialNumeral 3556769792 part26_4 = true := by
+private theorem ok26_4 : qD        qB          qA           3556769792 part26_4 = true := by
   decide +kernel
 
 private def part26_5 := (rows26.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_5 : rowsCheck goodNumeral trialNumeral 3573547008 part26_5 = true := by
+private theorem ok26_5 : qD        qB          qA           3573547008 part26_5 = true := by
   decide +kernel
 
 private def part26_6 := (rows26.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_6 : rowsCheck goodNumeral trialNumeral 3590324224 part26_6 = true := by
+private theorem ok26_6 : qD        qB          qA           3590324224 part26_6 = true := by
   decide +kernel
 
 private def part26_7 := (rows26.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok26_7 : rowsCheck goodNumeral trialNumeral 3607101440 part26_7 = true := by
+private theorem ok26_7 : qD        qB          qA           3607101440 part26_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass26 : rowsCheck goodNumeral trialNumeral 3489660928 rows26 = true := by
+private theorem pass26 : qD        qB          qA           3489660928 rows26 = true := by
   have split : rows26 = (part26_0 ++ (part26_1 ++ (part26_2 ++ (part26_3 ++ (part26_4 ++ (part26_5 ++ (part26_6 ++ (part26_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part26_0 _ ok26_0
-  apply rows_append part26_1 _ ok26_1
-  apply rows_append part26_2 _ ok26_2
-  apply rows_append part26_3 _ ok26_3
-  apply rows_append part26_4 _ ok26_4
-  apply rows_append part26_5 _ ok26_5
-  apply rows_append part26_6 _ ok26_6
-  apply rows_append part26_7 _ ok26_7
+  apply qC part26_0 _ ok26_0
+  apply qC part26_1 _ ok26_1
+  apply qC part26_2 _ ok26_2
+  apply qC part26_3 _ ok26_3
+  apply qC part26_4 _ ok26_4
+  apply qC part26_5 _ ok26_5
+  apply qC part26_6 _ ok26_6
+  apply qC part26_7 _ ok26_7
   rfl
 
 private def part27_0 := (rows27.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_0 : rowsCheck goodNumeral trialNumeral 3623878656 part27_0 = true := by
+private theorem ok27_0 : qD        qB          qA           3623878656 part27_0 = true := by
   decide +kernel
 
 private def part27_1 := (rows27.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_1 : rowsCheck goodNumeral trialNumeral 3640655872 part27_1 = true := by
+private theorem ok27_1 : qD        qB          qA           3640655872 part27_1 = true := by
   decide +kernel
 
 private def part27_2 := (rows27.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_2 : rowsCheck goodNumeral trialNumeral 3657433088 part27_2 = true := by
+private theorem ok27_2 : qD        qB          qA           3657433088 part27_2 = true := by
   decide +kernel
 
 private def part27_3 := (rows27.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_3 : rowsCheck goodNumeral trialNumeral 3674210304 part27_3 = true := by
+private theorem ok27_3 : qD        qB          qA           3674210304 part27_3 = true := by
   decide +kernel
 
 private def part27_4 := (rows27.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_4 : rowsCheck goodNumeral trialNumeral 3690987520 part27_4 = true := by
+private theorem ok27_4 : qD        qB          qA           3690987520 part27_4 = true := by
   decide +kernel
 
 private def part27_5 := (rows27.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_5 : rowsCheck goodNumeral trialNumeral 3707764736 part27_5 = true := by
+private theorem ok27_5 : qD        qB          qA           3707764736 part27_5 = true := by
   decide +kernel
 
 private def part27_6 := (rows27.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_6 : rowsCheck goodNumeral trialNumeral 3724541952 part27_6 = true := by
+private theorem ok27_6 : qD        qB          qA           3724541952 part27_6 = true := by
   decide +kernel
 
 private def part27_7 := (rows27.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok27_7 : rowsCheck goodNumeral trialNumeral 3741319168 part27_7 = true := by
+private theorem ok27_7 : qD        qB          qA           3741319168 part27_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass27 : rowsCheck goodNumeral trialNumeral 3623878656 rows27 = true := by
+private theorem pass27 : qD        qB          qA           3623878656 rows27 = true := by
   have split : rows27 = (part27_0 ++ (part27_1 ++ (part27_2 ++ (part27_3 ++ (part27_4 ++ (part27_5 ++ (part27_6 ++ (part27_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part27_0 _ ok27_0
-  apply rows_append part27_1 _ ok27_1
-  apply rows_append part27_2 _ ok27_2
-  apply rows_append part27_3 _ ok27_3
-  apply rows_append part27_4 _ ok27_4
-  apply rows_append part27_5 _ ok27_5
-  apply rows_append part27_6 _ ok27_6
-  apply rows_append part27_7 _ ok27_7
+  apply qC part27_0 _ ok27_0
+  apply qC part27_1 _ ok27_1
+  apply qC part27_2 _ ok27_2
+  apply qC part27_3 _ ok27_3
+  apply qC part27_4 _ ok27_4
+  apply qC part27_5 _ ok27_5
+  apply qC part27_6 _ ok27_6
+  apply qC part27_7 _ ok27_7
   rfl
 
 private def part28_0 := (rows28.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_0 : rowsCheck goodNumeral trialNumeral 3758096384 part28_0 = true := by
+private theorem ok28_0 : qD        qB          qA           3758096384 part28_0 = true := by
   decide +kernel
 
 private def part28_1 := (rows28.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_1 : rowsCheck goodNumeral trialNumeral 3774873600 part28_1 = true := by
+private theorem ok28_1 : qD        qB          qA           3774873600 part28_1 = true := by
   decide +kernel
 
 private def part28_2 := (rows28.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_2 : rowsCheck goodNumeral trialNumeral 3791650816 part28_2 = true := by
+private theorem ok28_2 : qD        qB          qA           3791650816 part28_2 = true := by
   decide +kernel
 
 private def part28_3 := (rows28.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_3 : rowsCheck goodNumeral trialNumeral 3808428032 part28_3 = true := by
+private theorem ok28_3 : qD        qB          qA           3808428032 part28_3 = true := by
   decide +kernel
 
 private def part28_4 := (rows28.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_4 : rowsCheck goodNumeral trialNumeral 3825205248 part28_4 = true := by
+private theorem ok28_4 : qD        qB          qA           3825205248 part28_4 = true := by
   decide +kernel
 
 private def part28_5 := (rows28.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_5 : rowsCheck goodNumeral trialNumeral 3841982464 part28_5 = true := by
+private theorem ok28_5 : qD        qB          qA           3841982464 part28_5 = true := by
   decide +kernel
 
 private def part28_6 := (rows28.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_6 : rowsCheck goodNumeral trialNumeral 3858759680 part28_6 = true := by
+private theorem ok28_6 : qD        qB          qA           3858759680 part28_6 = true := by
   decide +kernel
 
 private def part28_7 := (rows28.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok28_7 : rowsCheck goodNumeral trialNumeral 3875536896 part28_7 = true := by
+private theorem ok28_7 : qD        qB          qA           3875536896 part28_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass28 : rowsCheck goodNumeral trialNumeral 3758096384 rows28 = true := by
+private theorem pass28 : qD        qB          qA           3758096384 rows28 = true := by
   have split : rows28 = (part28_0 ++ (part28_1 ++ (part28_2 ++ (part28_3 ++ (part28_4 ++ (part28_5 ++ (part28_6 ++ (part28_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part28_0 _ ok28_0
-  apply rows_append part28_1 _ ok28_1
-  apply rows_append part28_2 _ ok28_2
-  apply rows_append part28_3 _ ok28_3
-  apply rows_append part28_4 _ ok28_4
-  apply rows_append part28_5 _ ok28_5
-  apply rows_append part28_6 _ ok28_6
-  apply rows_append part28_7 _ ok28_7
+  apply qC part28_0 _ ok28_0
+  apply qC part28_1 _ ok28_1
+  apply qC part28_2 _ ok28_2
+  apply qC part28_3 _ ok28_3
+  apply qC part28_4 _ ok28_4
+  apply qC part28_5 _ ok28_5
+  apply qC part28_6 _ ok28_6
+  apply qC part28_7 _ ok28_7
   rfl
 
 private def part29_0 := (rows29.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_0 : rowsCheck goodNumeral trialNumeral 3892314112 part29_0 = true := by
+private theorem ok29_0 : qD        qB          qA           3892314112 part29_0 = true := by
   decide +kernel
 
 private def part29_1 := (rows29.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_1 : rowsCheck goodNumeral trialNumeral 3909091328 part29_1 = true := by
+private theorem ok29_1 : qD        qB          qA           3909091328 part29_1 = true := by
   decide +kernel
 
 private def part29_2 := (rows29.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_2 : rowsCheck goodNumeral trialNumeral 3925868544 part29_2 = true := by
+private theorem ok29_2 : qD        qB          qA           3925868544 part29_2 = true := by
   decide +kernel
 
 private def part29_3 := (rows29.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_3 : rowsCheck goodNumeral trialNumeral 3942645760 part29_3 = true := by
+private theorem ok29_3 : qD        qB          qA           3942645760 part29_3 = true := by
   decide +kernel
 
 private def part29_4 := (rows29.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_4 : rowsCheck goodNumeral trialNumeral 3959422976 part29_4 = true := by
+private theorem ok29_4 : qD        qB          qA           3959422976 part29_4 = true := by
   decide +kernel
 
 private def part29_5 := (rows29.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_5 : rowsCheck goodNumeral trialNumeral 3976200192 part29_5 = true := by
+private theorem ok29_5 : qD        qB          qA           3976200192 part29_5 = true := by
   decide +kernel
 
 private def part29_6 := (rows29.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_6 : rowsCheck goodNumeral trialNumeral 3992977408 part29_6 = true := by
+private theorem ok29_6 : qD        qB          qA           3992977408 part29_6 = true := by
   decide +kernel
 
 private def part29_7 := (rows29.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok29_7 : rowsCheck goodNumeral trialNumeral 4009754624 part29_7 = true := by
+private theorem ok29_7 : qD        qB          qA           4009754624 part29_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass29 : rowsCheck goodNumeral trialNumeral 3892314112 rows29 = true := by
+private theorem pass29 : qD        qB          qA           3892314112 rows29 = true := by
   have split : rows29 = (part29_0 ++ (part29_1 ++ (part29_2 ++ (part29_3 ++ (part29_4 ++ (part29_5 ++ (part29_6 ++ (part29_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part29_0 _ ok29_0
-  apply rows_append part29_1 _ ok29_1
-  apply rows_append part29_2 _ ok29_2
-  apply rows_append part29_3 _ ok29_3
-  apply rows_append part29_4 _ ok29_4
-  apply rows_append part29_5 _ ok29_5
-  apply rows_append part29_6 _ ok29_6
-  apply rows_append part29_7 _ ok29_7
+  apply qC part29_0 _ ok29_0
+  apply qC part29_1 _ ok29_1
+  apply qC part29_2 _ ok29_2
+  apply qC part29_3 _ ok29_3
+  apply qC part29_4 _ ok29_4
+  apply qC part29_5 _ ok29_5
+  apply qC part29_6 _ ok29_6
+  apply qC part29_7 _ ok29_7
   rfl
 
 private def part30_0 := (rows30.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_0 : rowsCheck goodNumeral trialNumeral 4026531840 part30_0 = true := by
+private theorem ok30_0 : qD        qB          qA           4026531840 part30_0 = true := by
   decide +kernel
 
 private def part30_1 := (rows30.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_1 : rowsCheck goodNumeral trialNumeral 4043309056 part30_1 = true := by
+private theorem ok30_1 : qD        qB          qA           4043309056 part30_1 = true := by
   decide +kernel
 
 private def part30_2 := (rows30.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_2 : rowsCheck goodNumeral trialNumeral 4060086272 part30_2 = true := by
+private theorem ok30_2 : qD        qB          qA           4060086272 part30_2 = true := by
   decide +kernel
 
 private def part30_3 := (rows30.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_3 : rowsCheck goodNumeral trialNumeral 4076863488 part30_3 = true := by
+private theorem ok30_3 : qD        qB          qA           4076863488 part30_3 = true := by
   decide +kernel
 
 private def part30_4 := (rows30.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_4 : rowsCheck goodNumeral trialNumeral 4093640704 part30_4 = true := by
+private theorem ok30_4 : qD        qB          qA           4093640704 part30_4 = true := by
   decide +kernel
 
 private def part30_5 := (rows30.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_5 : rowsCheck goodNumeral trialNumeral 4110417920 part30_5 = true := by
+private theorem ok30_5 : qD        qB          qA           4110417920 part30_5 = true := by
   decide +kernel
 
 private def part30_6 := (rows30.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_6 : rowsCheck goodNumeral trialNumeral 4127195136 part30_6 = true := by
+private theorem ok30_6 : qD        qB          qA           4127195136 part30_6 = true := by
   decide +kernel
 
 private def part30_7 := (rows30.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok30_7 : rowsCheck goodNumeral trialNumeral 4143972352 part30_7 = true := by
+private theorem ok30_7 : qD        qB          qA           4143972352 part30_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass30 : rowsCheck goodNumeral trialNumeral 4026531840 rows30 = true := by
+private theorem pass30 : qD        qB          qA           4026531840 rows30 = true := by
   have split : rows30 = (part30_0 ++ (part30_1 ++ (part30_2 ++ (part30_3 ++ (part30_4 ++ (part30_5 ++ (part30_6 ++ (part30_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part30_0 _ ok30_0
-  apply rows_append part30_1 _ ok30_1
-  apply rows_append part30_2 _ ok30_2
-  apply rows_append part30_3 _ ok30_3
-  apply rows_append part30_4 _ ok30_4
-  apply rows_append part30_5 _ ok30_5
-  apply rows_append part30_6 _ ok30_6
-  apply rows_append part30_7 _ ok30_7
+  apply qC part30_0 _ ok30_0
+  apply qC part30_1 _ ok30_1
+  apply qC part30_2 _ ok30_2
+  apply qC part30_3 _ ok30_3
+  apply qC part30_4 _ ok30_4
+  apply qC part30_5 _ ok30_5
+  apply qC part30_6 _ ok30_6
+  apply qC part30_7 _ ok30_7
   rfl
 
 private def part31_0 := (rows31.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_0 : rowsCheck goodNumeral trialNumeral 4160749568 part31_0 = true := by
+private theorem ok31_0 : qD        qB          qA           4160749568 part31_0 = true := by
   decide +kernel
 
 private def part31_1 := (rows31.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_1 : rowsCheck goodNumeral trialNumeral 4177526784 part31_1 = true := by
+private theorem ok31_1 : qD        qB          qA           4177526784 part31_1 = true := by
   decide +kernel
 
 private def part31_2 := (rows31.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_2 : rowsCheck goodNumeral trialNumeral 4194304000 part31_2 = true := by
+private theorem ok31_2 : qD        qB          qA           4194304000 part31_2 = true := by
   decide +kernel
 
 private def part31_3 := (rows31.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_3 : rowsCheck goodNumeral trialNumeral 4211081216 part31_3 = true := by
+private theorem ok31_3 : qD        qB          qA           4211081216 part31_3 = true := by
   decide +kernel
 
 private def part31_4 := (rows31.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_4 : rowsCheck goodNumeral trialNumeral 4227858432 part31_4 = true := by
+private theorem ok31_4 : qD        qB          qA           4227858432 part31_4 = true := by
   decide +kernel
 
 private def part31_5 := (rows31.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_5 : rowsCheck goodNumeral trialNumeral 4244635648 part31_5 = true := by
+private theorem ok31_5 : qD        qB          qA           4244635648 part31_5 = true := by
   decide +kernel
 
 private def part31_6 := (rows31.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_6 : rowsCheck goodNumeral trialNumeral 4261412864 part31_6 = true := by
+private theorem ok31_6 : qD        qB          qA           4261412864 part31_6 = true := by
   decide +kernel
 
 private def part31_7 := (rows31.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok31_7 : rowsCheck goodNumeral trialNumeral 4278190080 part31_7 = true := by
+private theorem ok31_7 : qD        qB          qA           4278190080 part31_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass31 : rowsCheck goodNumeral trialNumeral 4160749568 rows31 = true := by
+private theorem pass31 : qD        qB          qA           4160749568 rows31 = true := by
   have split : rows31 = (part31_0 ++ (part31_1 ++ (part31_2 ++ (part31_3 ++ (part31_4 ++ (part31_5 ++ (part31_6 ++ (part31_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part31_0 _ ok31_0
-  apply rows_append part31_1 _ ok31_1
-  apply rows_append part31_2 _ ok31_2
-  apply rows_append part31_3 _ ok31_3
-  apply rows_append part31_4 _ ok31_4
-  apply rows_append part31_5 _ ok31_5
-  apply rows_append part31_6 _ ok31_6
-  apply rows_append part31_7 _ ok31_7
+  apply qC part31_0 _ ok31_0
+  apply qC part31_1 _ ok31_1
+  apply qC part31_2 _ ok31_2
+  apply qC part31_3 _ ok31_3
+  apply qC part31_4 _ ok31_4
+  apply qC part31_5 _ ok31_5
+  apply qC part31_6 _ ok31_6
+  apply qC part31_7 _ ok31_7
   rfl
 
 private def part32_0 := (rows32.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_0 : rowsCheck goodNumeral trialNumeral 4294967296 part32_0 = true := by
+private theorem ok32_0 : qD        qB          qA           4294967296 part32_0 = true := by
   decide +kernel
 
 private def part32_1 := (rows32.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_1 : rowsCheck goodNumeral trialNumeral 4311744512 part32_1 = true := by
+private theorem ok32_1 : qD        qB          qA           4311744512 part32_1 = true := by
   decide +kernel
 
 private def part32_2 := (rows32.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_2 : rowsCheck goodNumeral trialNumeral 4328521728 part32_2 = true := by
+private theorem ok32_2 : qD        qB          qA           4328521728 part32_2 = true := by
   decide +kernel
 
 private def part32_3 := (rows32.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_3 : rowsCheck goodNumeral trialNumeral 4345298944 part32_3 = true := by
+private theorem ok32_3 : qD        qB          qA           4345298944 part32_3 = true := by
   decide +kernel
 
 private def part32_4 := (rows32.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_4 : rowsCheck goodNumeral trialNumeral 4362076160 part32_4 = true := by
+private theorem ok32_4 : qD        qB          qA           4362076160 part32_4 = true := by
   decide +kernel
 
 private def part32_5 := (rows32.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_5 : rowsCheck goodNumeral trialNumeral 4378853376 part32_5 = true := by
+private theorem ok32_5 : qD        qB          qA           4378853376 part32_5 = true := by
   decide +kernel
 
 private def part32_6 := (rows32.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_6 : rowsCheck goodNumeral trialNumeral 4395630592 part32_6 = true := by
+private theorem ok32_6 : qD        qB          qA           4395630592 part32_6 = true := by
   decide +kernel
 
 private def part32_7 := (rows32.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok32_7 : rowsCheck goodNumeral trialNumeral 4412407808 part32_7 = true := by
+private theorem ok32_7 : qD        qB          qA           4412407808 part32_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass32 : rowsCheck goodNumeral trialNumeral 4294967296 rows32 = true := by
+private theorem pass32 : qD        qB          qA           4294967296 rows32 = true := by
   have split : rows32 = (part32_0 ++ (part32_1 ++ (part32_2 ++ (part32_3 ++ (part32_4 ++ (part32_5 ++ (part32_6 ++ (part32_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part32_0 _ ok32_0
-  apply rows_append part32_1 _ ok32_1
-  apply rows_append part32_2 _ ok32_2
-  apply rows_append part32_3 _ ok32_3
-  apply rows_append part32_4 _ ok32_4
-  apply rows_append part32_5 _ ok32_5
-  apply rows_append part32_6 _ ok32_6
-  apply rows_append part32_7 _ ok32_7
+  apply qC part32_0 _ ok32_0
+  apply qC part32_1 _ ok32_1
+  apply qC part32_2 _ ok32_2
+  apply qC part32_3 _ ok32_3
+  apply qC part32_4 _ ok32_4
+  apply qC part32_5 _ ok32_5
+  apply qC part32_6 _ ok32_6
+  apply qC part32_7 _ ok32_7
   rfl
 
 private def part33_0 := (rows33.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_0 : rowsCheck goodNumeral trialNumeral 4429185024 part33_0 = true := by
+private theorem ok33_0 : qD        qB          qA           4429185024 part33_0 = true := by
   decide +kernel
 
 private def part33_1 := (rows33.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_1 : rowsCheck goodNumeral trialNumeral 4445962240 part33_1 = true := by
+private theorem ok33_1 : qD        qB          qA           4445962240 part33_1 = true := by
   decide +kernel
 
 private def part33_2 := (rows33.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_2 : rowsCheck goodNumeral trialNumeral 4462739456 part33_2 = true := by
+private theorem ok33_2 : qD        qB          qA           4462739456 part33_2 = true := by
   decide +kernel
 
 private def part33_3 := (rows33.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_3 : rowsCheck goodNumeral trialNumeral 4479516672 part33_3 = true := by
+private theorem ok33_3 : qD        qB          qA           4479516672 part33_3 = true := by
   decide +kernel
 
 private def part33_4 := (rows33.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_4 : rowsCheck goodNumeral trialNumeral 4496293888 part33_4 = true := by
+private theorem ok33_4 : qD        qB          qA           4496293888 part33_4 = true := by
   decide +kernel
 
 private def part33_5 := (rows33.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_5 : rowsCheck goodNumeral trialNumeral 4513071104 part33_5 = true := by
+private theorem ok33_5 : qD        qB          qA           4513071104 part33_5 = true := by
   decide +kernel
 
 private def part33_6 := (rows33.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_6 : rowsCheck goodNumeral trialNumeral 4529848320 part33_6 = true := by
+private theorem ok33_6 : qD        qB          qA           4529848320 part33_6 = true := by
   decide +kernel
 
 private def part33_7 := (rows33.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok33_7 : rowsCheck goodNumeral trialNumeral 4546625536 part33_7 = true := by
+private theorem ok33_7 : qD        qB          qA           4546625536 part33_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass33 : rowsCheck goodNumeral trialNumeral 4429185024 rows33 = true := by
+private theorem pass33 : qD        qB          qA           4429185024 rows33 = true := by
   have split : rows33 = (part33_0 ++ (part33_1 ++ (part33_2 ++ (part33_3 ++ (part33_4 ++ (part33_5 ++ (part33_6 ++ (part33_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part33_0 _ ok33_0
-  apply rows_append part33_1 _ ok33_1
-  apply rows_append part33_2 _ ok33_2
-  apply rows_append part33_3 _ ok33_3
-  apply rows_append part33_4 _ ok33_4
-  apply rows_append part33_5 _ ok33_5
-  apply rows_append part33_6 _ ok33_6
-  apply rows_append part33_7 _ ok33_7
+  apply qC part33_0 _ ok33_0
+  apply qC part33_1 _ ok33_1
+  apply qC part33_2 _ ok33_2
+  apply qC part33_3 _ ok33_3
+  apply qC part33_4 _ ok33_4
+  apply qC part33_5 _ ok33_5
+  apply qC part33_6 _ ok33_6
+  apply qC part33_7 _ ok33_7
   rfl
 
 private def part34_0 := (rows34.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_0 : rowsCheck goodNumeral trialNumeral 4563402752 part34_0 = true := by
+private theorem ok34_0 : qD        qB          qA           4563402752 part34_0 = true := by
   decide +kernel
 
 private def part34_1 := (rows34.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_1 : rowsCheck goodNumeral trialNumeral 4580179968 part34_1 = true := by
+private theorem ok34_1 : qD        qB          qA           4580179968 part34_1 = true := by
   decide +kernel
 
 private def part34_2 := (rows34.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_2 : rowsCheck goodNumeral trialNumeral 4596957184 part34_2 = true := by
+private theorem ok34_2 : qD        qB          qA           4596957184 part34_2 = true := by
   decide +kernel
 
 private def part34_3 := (rows34.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_3 : rowsCheck goodNumeral trialNumeral 4613734400 part34_3 = true := by
+private theorem ok34_3 : qD        qB          qA           4613734400 part34_3 = true := by
   decide +kernel
 
 private def part34_4 := (rows34.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_4 : rowsCheck goodNumeral trialNumeral 4630511616 part34_4 = true := by
+private theorem ok34_4 : qD        qB          qA           4630511616 part34_4 = true := by
   decide +kernel
 
 private def part34_5 := (rows34.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_5 : rowsCheck goodNumeral trialNumeral 4647288832 part34_5 = true := by
+private theorem ok34_5 : qD        qB          qA           4647288832 part34_5 = true := by
   decide +kernel
 
 private def part34_6 := (rows34.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_6 : rowsCheck goodNumeral trialNumeral 4664066048 part34_6 = true := by
+private theorem ok34_6 : qD        qB          qA           4664066048 part34_6 = true := by
   decide +kernel
 
 private def part34_7 := (rows34.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok34_7 : rowsCheck goodNumeral trialNumeral 4680843264 part34_7 = true := by
+private theorem ok34_7 : qD        qB          qA           4680843264 part34_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass34 : rowsCheck goodNumeral trialNumeral 4563402752 rows34 = true := by
+private theorem pass34 : qD        qB          qA           4563402752 rows34 = true := by
   have split : rows34 = (part34_0 ++ (part34_1 ++ (part34_2 ++ (part34_3 ++ (part34_4 ++ (part34_5 ++ (part34_6 ++ (part34_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part34_0 _ ok34_0
-  apply rows_append part34_1 _ ok34_1
-  apply rows_append part34_2 _ ok34_2
-  apply rows_append part34_3 _ ok34_3
-  apply rows_append part34_4 _ ok34_4
-  apply rows_append part34_5 _ ok34_5
-  apply rows_append part34_6 _ ok34_6
-  apply rows_append part34_7 _ ok34_7
+  apply qC part34_0 _ ok34_0
+  apply qC part34_1 _ ok34_1
+  apply qC part34_2 _ ok34_2
+  apply qC part34_3 _ ok34_3
+  apply qC part34_4 _ ok34_4
+  apply qC part34_5 _ ok34_5
+  apply qC part34_6 _ ok34_6
+  apply qC part34_7 _ ok34_7
   rfl
 
 private def part35_0 := (rows35.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_0 : rowsCheck goodNumeral trialNumeral 4697620480 part35_0 = true := by
+private theorem ok35_0 : qD        qB          qA           4697620480 part35_0 = true := by
   decide +kernel
 
 private def part35_1 := (rows35.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_1 : rowsCheck goodNumeral trialNumeral 4714397696 part35_1 = true := by
+private theorem ok35_1 : qD        qB          qA           4714397696 part35_1 = true := by
   decide +kernel
 
 private def part35_2 := (rows35.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_2 : rowsCheck goodNumeral trialNumeral 4731174912 part35_2 = true := by
+private theorem ok35_2 : qD        qB          qA           4731174912 part35_2 = true := by
   decide +kernel
 
 private def part35_3 := (rows35.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_3 : rowsCheck goodNumeral trialNumeral 4747952128 part35_3 = true := by
+private theorem ok35_3 : qD        qB          qA           4747952128 part35_3 = true := by
   decide +kernel
 
 private def part35_4 := (rows35.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_4 : rowsCheck goodNumeral trialNumeral 4764729344 part35_4 = true := by
+private theorem ok35_4 : qD        qB          qA           4764729344 part35_4 = true := by
   decide +kernel
 
 private def part35_5 := (rows35.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_5 : rowsCheck goodNumeral trialNumeral 4781506560 part35_5 = true := by
+private theorem ok35_5 : qD        qB          qA           4781506560 part35_5 = true := by
   decide +kernel
 
 private def part35_6 := (rows35.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_6 : rowsCheck goodNumeral trialNumeral 4798283776 part35_6 = true := by
+private theorem ok35_6 : qD        qB          qA           4798283776 part35_6 = true := by
   decide +kernel
 
 private def part35_7 := (rows35.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok35_7 : rowsCheck goodNumeral trialNumeral 4815060992 part35_7 = true := by
+private theorem ok35_7 : qD        qB          qA           4815060992 part35_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass35 : rowsCheck goodNumeral trialNumeral 4697620480 rows35 = true := by
+private theorem pass35 : qD        qB          qA           4697620480 rows35 = true := by
   have split : rows35 = (part35_0 ++ (part35_1 ++ (part35_2 ++ (part35_3 ++ (part35_4 ++ (part35_5 ++ (part35_6 ++ (part35_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part35_0 _ ok35_0
-  apply rows_append part35_1 _ ok35_1
-  apply rows_append part35_2 _ ok35_2
-  apply rows_append part35_3 _ ok35_3
-  apply rows_append part35_4 _ ok35_4
-  apply rows_append part35_5 _ ok35_5
-  apply rows_append part35_6 _ ok35_6
-  apply rows_append part35_7 _ ok35_7
+  apply qC part35_0 _ ok35_0
+  apply qC part35_1 _ ok35_1
+  apply qC part35_2 _ ok35_2
+  apply qC part35_3 _ ok35_3
+  apply qC part35_4 _ ok35_4
+  apply qC part35_5 _ ok35_5
+  apply qC part35_6 _ ok35_6
+  apply qC part35_7 _ ok35_7
   rfl
 
 private def part36_0 := (rows36.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_0 : rowsCheck goodNumeral trialNumeral 4831838208 part36_0 = true := by
+private theorem ok36_0 : qD        qB          qA           4831838208 part36_0 = true := by
   decide +kernel
 
 private def part36_1 := (rows36.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_1 : rowsCheck goodNumeral trialNumeral 4848615424 part36_1 = true := by
+private theorem ok36_1 : qD        qB          qA           4848615424 part36_1 = true := by
   decide +kernel
 
 private def part36_2 := (rows36.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_2 : rowsCheck goodNumeral trialNumeral 4865392640 part36_2 = true := by
+private theorem ok36_2 : qD        qB          qA           4865392640 part36_2 = true := by
   decide +kernel
 
 private def part36_3 := (rows36.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_3 : rowsCheck goodNumeral trialNumeral 4882169856 part36_3 = true := by
+private theorem ok36_3 : qD        qB          qA           4882169856 part36_3 = true := by
   decide +kernel
 
 private def part36_4 := (rows36.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_4 : rowsCheck goodNumeral trialNumeral 4898947072 part36_4 = true := by
+private theorem ok36_4 : qD        qB          qA           4898947072 part36_4 = true := by
   decide +kernel
 
 private def part36_5 := (rows36.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_5 : rowsCheck goodNumeral trialNumeral 4915724288 part36_5 = true := by
+private theorem ok36_5 : qD        qB          qA           4915724288 part36_5 = true := by
   decide +kernel
 
 private def part36_6 := (rows36.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_6 : rowsCheck goodNumeral trialNumeral 4932501504 part36_6 = true := by
+private theorem ok36_6 : qD        qB          qA           4932501504 part36_6 = true := by
   decide +kernel
 
 private def part36_7 := (rows36.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok36_7 : rowsCheck goodNumeral trialNumeral 4949278720 part36_7 = true := by
+private theorem ok36_7 : qD        qB          qA           4949278720 part36_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass36 : rowsCheck goodNumeral trialNumeral 4831838208 rows36 = true := by
+private theorem pass36 : qD        qB          qA           4831838208 rows36 = true := by
   have split : rows36 = (part36_0 ++ (part36_1 ++ (part36_2 ++ (part36_3 ++ (part36_4 ++ (part36_5 ++ (part36_6 ++ (part36_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part36_0 _ ok36_0
-  apply rows_append part36_1 _ ok36_1
-  apply rows_append part36_2 _ ok36_2
-  apply rows_append part36_3 _ ok36_3
-  apply rows_append part36_4 _ ok36_4
-  apply rows_append part36_5 _ ok36_5
-  apply rows_append part36_6 _ ok36_6
-  apply rows_append part36_7 _ ok36_7
+  apply qC part36_0 _ ok36_0
+  apply qC part36_1 _ ok36_1
+  apply qC part36_2 _ ok36_2
+  apply qC part36_3 _ ok36_3
+  apply qC part36_4 _ ok36_4
+  apply qC part36_5 _ ok36_5
+  apply qC part36_6 _ ok36_6
+  apply qC part36_7 _ ok36_7
   rfl
 
 private def part37_0 := (rows37.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_0 : rowsCheck goodNumeral trialNumeral 4966055936 part37_0 = true := by
+private theorem ok37_0 : qD        qB          qA           4966055936 part37_0 = true := by
   decide +kernel
 
 private def part37_1 := (rows37.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_1 : rowsCheck goodNumeral trialNumeral 4982833152 part37_1 = true := by
+private theorem ok37_1 : qD        qB          qA           4982833152 part37_1 = true := by
   decide +kernel
 
 private def part37_2 := (rows37.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_2 : rowsCheck goodNumeral trialNumeral 4999610368 part37_2 = true := by
+private theorem ok37_2 : qD        qB          qA           4999610368 part37_2 = true := by
   decide +kernel
 
 private def part37_3 := (rows37.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_3 : rowsCheck goodNumeral trialNumeral 5016387584 part37_3 = true := by
+private theorem ok37_3 : qD        qB          qA           5016387584 part37_3 = true := by
   decide +kernel
 
 private def part37_4 := (rows37.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_4 : rowsCheck goodNumeral trialNumeral 5033164800 part37_4 = true := by
+private theorem ok37_4 : qD        qB          qA           5033164800 part37_4 = true := by
   decide +kernel
 
 private def part37_5 := (rows37.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_5 : rowsCheck goodNumeral trialNumeral 5049942016 part37_5 = true := by
+private theorem ok37_5 : qD        qB          qA           5049942016 part37_5 = true := by
   decide +kernel
 
 private def part37_6 := (rows37.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_6 : rowsCheck goodNumeral trialNumeral 5066719232 part37_6 = true := by
+private theorem ok37_6 : qD        qB          qA           5066719232 part37_6 = true := by
   decide +kernel
 
 private def part37_7 := (rows37.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok37_7 : rowsCheck goodNumeral trialNumeral 5083496448 part37_7 = true := by
+private theorem ok37_7 : qD        qB          qA           5083496448 part37_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass37 : rowsCheck goodNumeral trialNumeral 4966055936 rows37 = true := by
+private theorem pass37 : qD        qB          qA           4966055936 rows37 = true := by
   have split : rows37 = (part37_0 ++ (part37_1 ++ (part37_2 ++ (part37_3 ++ (part37_4 ++ (part37_5 ++ (part37_6 ++ (part37_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part37_0 _ ok37_0
-  apply rows_append part37_1 _ ok37_1
-  apply rows_append part37_2 _ ok37_2
-  apply rows_append part37_3 _ ok37_3
-  apply rows_append part37_4 _ ok37_4
-  apply rows_append part37_5 _ ok37_5
-  apply rows_append part37_6 _ ok37_6
-  apply rows_append part37_7 _ ok37_7
+  apply qC part37_0 _ ok37_0
+  apply qC part37_1 _ ok37_1
+  apply qC part37_2 _ ok37_2
+  apply qC part37_3 _ ok37_3
+  apply qC part37_4 _ ok37_4
+  apply qC part37_5 _ ok37_5
+  apply qC part37_6 _ ok37_6
+  apply qC part37_7 _ ok37_7
   rfl
 
 private def part38_0 := (rows38.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_0 : rowsCheck goodNumeral trialNumeral 5100273664 part38_0 = true := by
+private theorem ok38_0 : qD        qB          qA           5100273664 part38_0 = true := by
   decide +kernel
 
 private def part38_1 := (rows38.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_1 : rowsCheck goodNumeral trialNumeral 5117050880 part38_1 = true := by
+private theorem ok38_1 : qD        qB          qA           5117050880 part38_1 = true := by
   decide +kernel
 
 private def part38_2 := (rows38.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_2 : rowsCheck goodNumeral trialNumeral 5133828096 part38_2 = true := by
+private theorem ok38_2 : qD        qB          qA           5133828096 part38_2 = true := by
   decide +kernel
 
 private def part38_3 := (rows38.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_3 : rowsCheck goodNumeral trialNumeral 5150605312 part38_3 = true := by
+private theorem ok38_3 : qD        qB          qA           5150605312 part38_3 = true := by
   decide +kernel
 
 private def part38_4 := (rows38.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_4 : rowsCheck goodNumeral trialNumeral 5167382528 part38_4 = true := by
+private theorem ok38_4 : qD        qB          qA           5167382528 part38_4 = true := by
   decide +kernel
 
 private def part38_5 := (rows38.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_5 : rowsCheck goodNumeral trialNumeral 5184159744 part38_5 = true := by
+private theorem ok38_5 : qD        qB          qA           5184159744 part38_5 = true := by
   decide +kernel
 
 private def part38_6 := (rows38.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_6 : rowsCheck goodNumeral trialNumeral 5200936960 part38_6 = true := by
+private theorem ok38_6 : qD        qB          qA           5200936960 part38_6 = true := by
   decide +kernel
 
 private def part38_7 := (rows38.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok38_7 : rowsCheck goodNumeral trialNumeral 5217714176 part38_7 = true := by
+private theorem ok38_7 : qD        qB          qA           5217714176 part38_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass38 : rowsCheck goodNumeral trialNumeral 5100273664 rows38 = true := by
+private theorem pass38 : qD        qB          qA           5100273664 rows38 = true := by
   have split : rows38 = (part38_0 ++ (part38_1 ++ (part38_2 ++ (part38_3 ++ (part38_4 ++ (part38_5 ++ (part38_6 ++ (part38_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part38_0 _ ok38_0
-  apply rows_append part38_1 _ ok38_1
-  apply rows_append part38_2 _ ok38_2
-  apply rows_append part38_3 _ ok38_3
-  apply rows_append part38_4 _ ok38_4
-  apply rows_append part38_5 _ ok38_5
-  apply rows_append part38_6 _ ok38_6
-  apply rows_append part38_7 _ ok38_7
+  apply qC part38_0 _ ok38_0
+  apply qC part38_1 _ ok38_1
+  apply qC part38_2 _ ok38_2
+  apply qC part38_3 _ ok38_3
+  apply qC part38_4 _ ok38_4
+  apply qC part38_5 _ ok38_5
+  apply qC part38_6 _ ok38_6
+  apply qC part38_7 _ ok38_7
   rfl
 
 private def part39_0 := (rows39.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_0 : rowsCheck goodNumeral trialNumeral 5234491392 part39_0 = true := by
+private theorem ok39_0 : qD        qB          qA           5234491392 part39_0 = true := by
   decide +kernel
 
 private def part39_1 := (rows39.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_1 : rowsCheck goodNumeral trialNumeral 5251268608 part39_1 = true := by
+private theorem ok39_1 : qD        qB          qA           5251268608 part39_1 = true := by
   decide +kernel
 
 private def part39_2 := (rows39.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_2 : rowsCheck goodNumeral trialNumeral 5268045824 part39_2 = true := by
+private theorem ok39_2 : qD        qB          qA           5268045824 part39_2 = true := by
   decide +kernel
 
 private def part39_3 := (rows39.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_3 : rowsCheck goodNumeral trialNumeral 5284823040 part39_3 = true := by
+private theorem ok39_3 : qD        qB          qA           5284823040 part39_3 = true := by
   decide +kernel
 
 private def part39_4 := (rows39.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_4 : rowsCheck goodNumeral trialNumeral 5301600256 part39_4 = true := by
+private theorem ok39_4 : qD        qB          qA           5301600256 part39_4 = true := by
   decide +kernel
 
 private def part39_5 := (rows39.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_5 : rowsCheck goodNumeral trialNumeral 5318377472 part39_5 = true := by
+private theorem ok39_5 : qD        qB          qA           5318377472 part39_5 = true := by
   decide +kernel
 
 private def part39_6 := (rows39.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_6 : rowsCheck goodNumeral trialNumeral 5335154688 part39_6 = true := by
+private theorem ok39_6 : qD        qB          qA           5335154688 part39_6 = true := by
   decide +kernel
 
 private def part39_7 := (rows39.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok39_7 : rowsCheck goodNumeral trialNumeral 5351931904 part39_7 = true := by
+private theorem ok39_7 : qD        qB          qA           5351931904 part39_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass39 : rowsCheck goodNumeral trialNumeral 5234491392 rows39 = true := by
+private theorem pass39 : qD        qB          qA           5234491392 rows39 = true := by
   have split : rows39 = (part39_0 ++ (part39_1 ++ (part39_2 ++ (part39_3 ++ (part39_4 ++ (part39_5 ++ (part39_6 ++ (part39_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part39_0 _ ok39_0
-  apply rows_append part39_1 _ ok39_1
-  apply rows_append part39_2 _ ok39_2
-  apply rows_append part39_3 _ ok39_3
-  apply rows_append part39_4 _ ok39_4
-  apply rows_append part39_5 _ ok39_5
-  apply rows_append part39_6 _ ok39_6
-  apply rows_append part39_7 _ ok39_7
+  apply qC part39_0 _ ok39_0
+  apply qC part39_1 _ ok39_1
+  apply qC part39_2 _ ok39_2
+  apply qC part39_3 _ ok39_3
+  apply qC part39_4 _ ok39_4
+  apply qC part39_5 _ ok39_5
+  apply qC part39_6 _ ok39_6
+  apply qC part39_7 _ ok39_7
   rfl
 
 private def part40_0 := (rows40.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_0 : rowsCheck goodNumeral trialNumeral 5368709120 part40_0 = true := by
+private theorem ok40_0 : qD        qB          qA           5368709120 part40_0 = true := by
   decide +kernel
 
 private def part40_1 := (rows40.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_1 : rowsCheck goodNumeral trialNumeral 5385486336 part40_1 = true := by
+private theorem ok40_1 : qD        qB          qA           5385486336 part40_1 = true := by
   decide +kernel
 
 private def part40_2 := (rows40.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_2 : rowsCheck goodNumeral trialNumeral 5402263552 part40_2 = true := by
+private theorem ok40_2 : qD        qB          qA           5402263552 part40_2 = true := by
   decide +kernel
 
 private def part40_3 := (rows40.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_3 : rowsCheck goodNumeral trialNumeral 5419040768 part40_3 = true := by
+private theorem ok40_3 : qD        qB          qA           5419040768 part40_3 = true := by
   decide +kernel
 
 private def part40_4 := (rows40.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_4 : rowsCheck goodNumeral trialNumeral 5435817984 part40_4 = true := by
+private theorem ok40_4 : qD        qB          qA           5435817984 part40_4 = true := by
   decide +kernel
 
 private def part40_5 := (rows40.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_5 : rowsCheck goodNumeral trialNumeral 5452595200 part40_5 = true := by
+private theorem ok40_5 : qD        qB          qA           5452595200 part40_5 = true := by
   decide +kernel
 
 private def part40_6 := (rows40.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_6 : rowsCheck goodNumeral trialNumeral 5469372416 part40_6 = true := by
+private theorem ok40_6 : qD        qB          qA           5469372416 part40_6 = true := by
   decide +kernel
 
 private def part40_7 := (rows40.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok40_7 : rowsCheck goodNumeral trialNumeral 5486149632 part40_7 = true := by
+private theorem ok40_7 : qD        qB          qA           5486149632 part40_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass40 : rowsCheck goodNumeral trialNumeral 5368709120 rows40 = true := by
+private theorem pass40 : qD        qB          qA           5368709120 rows40 = true := by
   have split : rows40 = (part40_0 ++ (part40_1 ++ (part40_2 ++ (part40_3 ++ (part40_4 ++ (part40_5 ++ (part40_6 ++ (part40_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part40_0 _ ok40_0
-  apply rows_append part40_1 _ ok40_1
-  apply rows_append part40_2 _ ok40_2
-  apply rows_append part40_3 _ ok40_3
-  apply rows_append part40_4 _ ok40_4
-  apply rows_append part40_5 _ ok40_5
-  apply rows_append part40_6 _ ok40_6
-  apply rows_append part40_7 _ ok40_7
+  apply qC part40_0 _ ok40_0
+  apply qC part40_1 _ ok40_1
+  apply qC part40_2 _ ok40_2
+  apply qC part40_3 _ ok40_3
+  apply qC part40_4 _ ok40_4
+  apply qC part40_5 _ ok40_5
+  apply qC part40_6 _ ok40_6
+  apply qC part40_7 _ ok40_7
   rfl
 
 private def part41_0 := (rows41.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_0 : rowsCheck goodNumeral trialNumeral 5502926848 part41_0 = true := by
+private theorem ok41_0 : qD        qB          qA           5502926848 part41_0 = true := by
   decide +kernel
 
 private def part41_1 := (rows41.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_1 : rowsCheck goodNumeral trialNumeral 5519704064 part41_1 = true := by
+private theorem ok41_1 : qD        qB          qA           5519704064 part41_1 = true := by
   decide +kernel
 
 private def part41_2 := (rows41.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_2 : rowsCheck goodNumeral trialNumeral 5536481280 part41_2 = true := by
+private theorem ok41_2 : qD        qB          qA           5536481280 part41_2 = true := by
   decide +kernel
 
 private def part41_3 := (rows41.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_3 : rowsCheck goodNumeral trialNumeral 5553258496 part41_3 = true := by
+private theorem ok41_3 : qD        qB          qA           5553258496 part41_3 = true := by
   decide +kernel
 
 private def part41_4 := (rows41.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_4 : rowsCheck goodNumeral trialNumeral 5570035712 part41_4 = true := by
+private theorem ok41_4 : qD        qB          qA           5570035712 part41_4 = true := by
   decide +kernel
 
 private def part41_5 := (rows41.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_5 : rowsCheck goodNumeral trialNumeral 5586812928 part41_5 = true := by
+private theorem ok41_5 : qD        qB          qA           5586812928 part41_5 = true := by
   decide +kernel
 
 private def part41_6 := (rows41.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_6 : rowsCheck goodNumeral trialNumeral 5603590144 part41_6 = true := by
+private theorem ok41_6 : qD        qB          qA           5603590144 part41_6 = true := by
   decide +kernel
 
 private def part41_7 := (rows41.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok41_7 : rowsCheck goodNumeral trialNumeral 5620367360 part41_7 = true := by
+private theorem ok41_7 : qD        qB          qA           5620367360 part41_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass41 : rowsCheck goodNumeral trialNumeral 5502926848 rows41 = true := by
+private theorem pass41 : qD        qB          qA           5502926848 rows41 = true := by
   have split : rows41 = (part41_0 ++ (part41_1 ++ (part41_2 ++ (part41_3 ++ (part41_4 ++ (part41_5 ++ (part41_6 ++ (part41_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part41_0 _ ok41_0
-  apply rows_append part41_1 _ ok41_1
-  apply rows_append part41_2 _ ok41_2
-  apply rows_append part41_3 _ ok41_3
-  apply rows_append part41_4 _ ok41_4
-  apply rows_append part41_5 _ ok41_5
-  apply rows_append part41_6 _ ok41_6
-  apply rows_append part41_7 _ ok41_7
+  apply qC part41_0 _ ok41_0
+  apply qC part41_1 _ ok41_1
+  apply qC part41_2 _ ok41_2
+  apply qC part41_3 _ ok41_3
+  apply qC part41_4 _ ok41_4
+  apply qC part41_5 _ ok41_5
+  apply qC part41_6 _ ok41_6
+  apply qC part41_7 _ ok41_7
   rfl
 
 private def part42_0 := (rows42.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_0 : rowsCheck goodNumeral trialNumeral 5637144576 part42_0 = true := by
+private theorem ok42_0 : qD        qB          qA           5637144576 part42_0 = true := by
   decide +kernel
 
 private def part42_1 := (rows42.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_1 : rowsCheck goodNumeral trialNumeral 5653921792 part42_1 = true := by
+private theorem ok42_1 : qD        qB          qA           5653921792 part42_1 = true := by
   decide +kernel
 
 private def part42_2 := (rows42.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_2 : rowsCheck goodNumeral trialNumeral 5670699008 part42_2 = true := by
+private theorem ok42_2 : qD        qB          qA           5670699008 part42_2 = true := by
   decide +kernel
 
 private def part42_3 := (rows42.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_3 : rowsCheck goodNumeral trialNumeral 5687476224 part42_3 = true := by
+private theorem ok42_3 : qD        qB          qA           5687476224 part42_3 = true := by
   decide +kernel
 
 private def part42_4 := (rows42.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_4 : rowsCheck goodNumeral trialNumeral 5704253440 part42_4 = true := by
+private theorem ok42_4 : qD        qB          qA           5704253440 part42_4 = true := by
   decide +kernel
 
 private def part42_5 := (rows42.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_5 : rowsCheck goodNumeral trialNumeral 5721030656 part42_5 = true := by
+private theorem ok42_5 : qD        qB          qA           5721030656 part42_5 = true := by
   decide +kernel
 
 private def part42_6 := (rows42.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_6 : rowsCheck goodNumeral trialNumeral 5737807872 part42_6 = true := by
+private theorem ok42_6 : qD        qB          qA           5737807872 part42_6 = true := by
   decide +kernel
 
 private def part42_7 := (rows42.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok42_7 : rowsCheck goodNumeral trialNumeral 5754585088 part42_7 = true := by
+private theorem ok42_7 : qD        qB          qA           5754585088 part42_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass42 : rowsCheck goodNumeral trialNumeral 5637144576 rows42 = true := by
+private theorem pass42 : qD        qB          qA           5637144576 rows42 = true := by
   have split : rows42 = (part42_0 ++ (part42_1 ++ (part42_2 ++ (part42_3 ++ (part42_4 ++ (part42_5 ++ (part42_6 ++ (part42_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part42_0 _ ok42_0
-  apply rows_append part42_1 _ ok42_1
-  apply rows_append part42_2 _ ok42_2
-  apply rows_append part42_3 _ ok42_3
-  apply rows_append part42_4 _ ok42_4
-  apply rows_append part42_5 _ ok42_5
-  apply rows_append part42_6 _ ok42_6
-  apply rows_append part42_7 _ ok42_7
+  apply qC part42_0 _ ok42_0
+  apply qC part42_1 _ ok42_1
+  apply qC part42_2 _ ok42_2
+  apply qC part42_3 _ ok42_3
+  apply qC part42_4 _ ok42_4
+  apply qC part42_5 _ ok42_5
+  apply qC part42_6 _ ok42_6
+  apply qC part42_7 _ ok42_7
   rfl
 
 private def part43_0 := (rows43.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_0 : rowsCheck goodNumeral trialNumeral 5771362304 part43_0 = true := by
+private theorem ok43_0 : qD        qB          qA           5771362304 part43_0 = true := by
   decide +kernel
 
 private def part43_1 := (rows43.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_1 : rowsCheck goodNumeral trialNumeral 5788139520 part43_1 = true := by
+private theorem ok43_1 : qD        qB          qA           5788139520 part43_1 = true := by
   decide +kernel
 
 private def part43_2 := (rows43.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_2 : rowsCheck goodNumeral trialNumeral 5804916736 part43_2 = true := by
+private theorem ok43_2 : qD        qB          qA           5804916736 part43_2 = true := by
   decide +kernel
 
 private def part43_3 := (rows43.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_3 : rowsCheck goodNumeral trialNumeral 5821693952 part43_3 = true := by
+private theorem ok43_3 : qD        qB          qA           5821693952 part43_3 = true := by
   decide +kernel
 
 private def part43_4 := (rows43.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_4 : rowsCheck goodNumeral trialNumeral 5838471168 part43_4 = true := by
+private theorem ok43_4 : qD        qB          qA           5838471168 part43_4 = true := by
   decide +kernel
 
 private def part43_5 := (rows43.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_5 : rowsCheck goodNumeral trialNumeral 5855248384 part43_5 = true := by
+private theorem ok43_5 : qD        qB          qA           5855248384 part43_5 = true := by
   decide +kernel
 
 private def part43_6 := (rows43.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_6 : rowsCheck goodNumeral trialNumeral 5872025600 part43_6 = true := by
+private theorem ok43_6 : qD        qB          qA           5872025600 part43_6 = true := by
   decide +kernel
 
 private def part43_7 := (rows43.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok43_7 : rowsCheck goodNumeral trialNumeral 5888802816 part43_7 = true := by
+private theorem ok43_7 : qD        qB          qA           5888802816 part43_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass43 : rowsCheck goodNumeral trialNumeral 5771362304 rows43 = true := by
+private theorem pass43 : qD        qB          qA           5771362304 rows43 = true := by
   have split : rows43 = (part43_0 ++ (part43_1 ++ (part43_2 ++ (part43_3 ++ (part43_4 ++ (part43_5 ++ (part43_6 ++ (part43_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part43_0 _ ok43_0
-  apply rows_append part43_1 _ ok43_1
-  apply rows_append part43_2 _ ok43_2
-  apply rows_append part43_3 _ ok43_3
-  apply rows_append part43_4 _ ok43_4
-  apply rows_append part43_5 _ ok43_5
-  apply rows_append part43_6 _ ok43_6
-  apply rows_append part43_7 _ ok43_7
+  apply qC part43_0 _ ok43_0
+  apply qC part43_1 _ ok43_1
+  apply qC part43_2 _ ok43_2
+  apply qC part43_3 _ ok43_3
+  apply qC part43_4 _ ok43_4
+  apply qC part43_5 _ ok43_5
+  apply qC part43_6 _ ok43_6
+  apply qC part43_7 _ ok43_7
   rfl
 
 private def part44_0 := (rows44.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_0 : rowsCheck goodNumeral trialNumeral 5905580032 part44_0 = true := by
+private theorem ok44_0 : qD        qB          qA           5905580032 part44_0 = true := by
   decide +kernel
 
 private def part44_1 := (rows44.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_1 : rowsCheck goodNumeral trialNumeral 5922357248 part44_1 = true := by
+private theorem ok44_1 : qD        qB          qA           5922357248 part44_1 = true := by
   decide +kernel
 
 private def part44_2 := (rows44.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_2 : rowsCheck goodNumeral trialNumeral 5939134464 part44_2 = true := by
+private theorem ok44_2 : qD        qB          qA           5939134464 part44_2 = true := by
   decide +kernel
 
 private def part44_3 := (rows44.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_3 : rowsCheck goodNumeral trialNumeral 5955911680 part44_3 = true := by
+private theorem ok44_3 : qD        qB          qA           5955911680 part44_3 = true := by
   decide +kernel
 
 private def part44_4 := (rows44.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_4 : rowsCheck goodNumeral trialNumeral 5972688896 part44_4 = true := by
+private theorem ok44_4 : qD        qB          qA           5972688896 part44_4 = true := by
   decide +kernel
 
 private def part44_5 := (rows44.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_5 : rowsCheck goodNumeral trialNumeral 5989466112 part44_5 = true := by
+private theorem ok44_5 : qD        qB          qA           5989466112 part44_5 = true := by
   decide +kernel
 
 private def part44_6 := (rows44.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_6 : rowsCheck goodNumeral trialNumeral 6006243328 part44_6 = true := by
+private theorem ok44_6 : qD        qB          qA           6006243328 part44_6 = true := by
   decide +kernel
 
 private def part44_7 := (rows44.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok44_7 : rowsCheck goodNumeral trialNumeral 6023020544 part44_7 = true := by
+private theorem ok44_7 : qD        qB          qA           6023020544 part44_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass44 : rowsCheck goodNumeral trialNumeral 5905580032 rows44 = true := by
+private theorem pass44 : qD        qB          qA           5905580032 rows44 = true := by
   have split : rows44 = (part44_0 ++ (part44_1 ++ (part44_2 ++ (part44_3 ++ (part44_4 ++ (part44_5 ++ (part44_6 ++ (part44_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part44_0 _ ok44_0
-  apply rows_append part44_1 _ ok44_1
-  apply rows_append part44_2 _ ok44_2
-  apply rows_append part44_3 _ ok44_3
-  apply rows_append part44_4 _ ok44_4
-  apply rows_append part44_5 _ ok44_5
-  apply rows_append part44_6 _ ok44_6
-  apply rows_append part44_7 _ ok44_7
+  apply qC part44_0 _ ok44_0
+  apply qC part44_1 _ ok44_1
+  apply qC part44_2 _ ok44_2
+  apply qC part44_3 _ ok44_3
+  apply qC part44_4 _ ok44_4
+  apply qC part44_5 _ ok44_5
+  apply qC part44_6 _ ok44_6
+  apply qC part44_7 _ ok44_7
   rfl
 
 private def part45_0 := (rows45.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_0 : rowsCheck goodNumeral trialNumeral 6039797760 part45_0 = true := by
+private theorem ok45_0 : qD        qB          qA           6039797760 part45_0 = true := by
   decide +kernel
 
 private def part45_1 := (rows45.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_1 : rowsCheck goodNumeral trialNumeral 6056574976 part45_1 = true := by
+private theorem ok45_1 : qD        qB          qA           6056574976 part45_1 = true := by
   decide +kernel
 
 private def part45_2 := (rows45.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_2 : rowsCheck goodNumeral trialNumeral 6073352192 part45_2 = true := by
+private theorem ok45_2 : qD        qB          qA           6073352192 part45_2 = true := by
   decide +kernel
 
 private def part45_3 := (rows45.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_3 : rowsCheck goodNumeral trialNumeral 6090129408 part45_3 = true := by
+private theorem ok45_3 : qD        qB          qA           6090129408 part45_3 = true := by
   decide +kernel
 
 private def part45_4 := (rows45.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_4 : rowsCheck goodNumeral trialNumeral 6106906624 part45_4 = true := by
+private theorem ok45_4 : qD        qB          qA           6106906624 part45_4 = true := by
   decide +kernel
 
 private def part45_5 := (rows45.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_5 : rowsCheck goodNumeral trialNumeral 6123683840 part45_5 = true := by
+private theorem ok45_5 : qD        qB          qA           6123683840 part45_5 = true := by
   decide +kernel
 
 private def part45_6 := (rows45.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_6 : rowsCheck goodNumeral trialNumeral 6140461056 part45_6 = true := by
+private theorem ok45_6 : qD        qB          qA           6140461056 part45_6 = true := by
   decide +kernel
 
 private def part45_7 := (rows45.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok45_7 : rowsCheck goodNumeral trialNumeral 6157238272 part45_7 = true := by
+private theorem ok45_7 : qD        qB          qA           6157238272 part45_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass45 : rowsCheck goodNumeral trialNumeral 6039797760 rows45 = true := by
+private theorem pass45 : qD        qB          qA           6039797760 rows45 = true := by
   have split : rows45 = (part45_0 ++ (part45_1 ++ (part45_2 ++ (part45_3 ++ (part45_4 ++ (part45_5 ++ (part45_6 ++ (part45_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part45_0 _ ok45_0
-  apply rows_append part45_1 _ ok45_1
-  apply rows_append part45_2 _ ok45_2
-  apply rows_append part45_3 _ ok45_3
-  apply rows_append part45_4 _ ok45_4
-  apply rows_append part45_5 _ ok45_5
-  apply rows_append part45_6 _ ok45_6
-  apply rows_append part45_7 _ ok45_7
+  apply qC part45_0 _ ok45_0
+  apply qC part45_1 _ ok45_1
+  apply qC part45_2 _ ok45_2
+  apply qC part45_3 _ ok45_3
+  apply qC part45_4 _ ok45_4
+  apply qC part45_5 _ ok45_5
+  apply qC part45_6 _ ok45_6
+  apply qC part45_7 _ ok45_7
   rfl
 
 private def part46_0 := (rows46.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_0 : rowsCheck goodNumeral trialNumeral 6174015488 part46_0 = true := by
+private theorem ok46_0 : qD        qB          qA           6174015488 part46_0 = true := by
   decide +kernel
 
 private def part46_1 := (rows46.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_1 : rowsCheck goodNumeral trialNumeral 6190792704 part46_1 = true := by
+private theorem ok46_1 : qD        qB          qA           6190792704 part46_1 = true := by
   decide +kernel
 
 private def part46_2 := (rows46.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_2 : rowsCheck goodNumeral trialNumeral 6207569920 part46_2 = true := by
+private theorem ok46_2 : qD        qB          qA           6207569920 part46_2 = true := by
   decide +kernel
 
 private def part46_3 := (rows46.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_3 : rowsCheck goodNumeral trialNumeral 6224347136 part46_3 = true := by
+private theorem ok46_3 : qD        qB          qA           6224347136 part46_3 = true := by
   decide +kernel
 
 private def part46_4 := (rows46.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_4 : rowsCheck goodNumeral trialNumeral 6241124352 part46_4 = true := by
+private theorem ok46_4 : qD        qB          qA           6241124352 part46_4 = true := by
   decide +kernel
 
 private def part46_5 := (rows46.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_5 : rowsCheck goodNumeral trialNumeral 6257901568 part46_5 = true := by
+private theorem ok46_5 : qD        qB          qA           6257901568 part46_5 = true := by
   decide +kernel
 
 private def part46_6 := (rows46.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_6 : rowsCheck goodNumeral trialNumeral 6274678784 part46_6 = true := by
+private theorem ok46_6 : qD        qB          qA           6274678784 part46_6 = true := by
   decide +kernel
 
 private def part46_7 := (rows46.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok46_7 : rowsCheck goodNumeral trialNumeral 6291456000 part46_7 = true := by
+private theorem ok46_7 : qD        qB          qA           6291456000 part46_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass46 : rowsCheck goodNumeral trialNumeral 6174015488 rows46 = true := by
+private theorem pass46 : qD        qB          qA           6174015488 rows46 = true := by
   have split : rows46 = (part46_0 ++ (part46_1 ++ (part46_2 ++ (part46_3 ++ (part46_4 ++ (part46_5 ++ (part46_6 ++ (part46_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part46_0 _ ok46_0
-  apply rows_append part46_1 _ ok46_1
-  apply rows_append part46_2 _ ok46_2
-  apply rows_append part46_3 _ ok46_3
-  apply rows_append part46_4 _ ok46_4
-  apply rows_append part46_5 _ ok46_5
-  apply rows_append part46_6 _ ok46_6
-  apply rows_append part46_7 _ ok46_7
+  apply qC part46_0 _ ok46_0
+  apply qC part46_1 _ ok46_1
+  apply qC part46_2 _ ok46_2
+  apply qC part46_3 _ ok46_3
+  apply qC part46_4 _ ok46_4
+  apply qC part46_5 _ ok46_5
+  apply qC part46_6 _ ok46_6
+  apply qC part46_7 _ ok46_7
   rfl
 
 private def part47_0 := (rows47.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_0 : rowsCheck goodNumeral trialNumeral 6308233216 part47_0 = true := by
+private theorem ok47_0 : qD        qB          qA           6308233216 part47_0 = true := by
   decide +kernel
 
 private def part47_1 := (rows47.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_1 : rowsCheck goodNumeral trialNumeral 6325010432 part47_1 = true := by
+private theorem ok47_1 : qD        qB          qA           6325010432 part47_1 = true := by
   decide +kernel
 
 private def part47_2 := (rows47.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_2 : rowsCheck goodNumeral trialNumeral 6341787648 part47_2 = true := by
+private theorem ok47_2 : qD        qB          qA           6341787648 part47_2 = true := by
   decide +kernel
 
 private def part47_3 := (rows47.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_3 : rowsCheck goodNumeral trialNumeral 6358564864 part47_3 = true := by
+private theorem ok47_3 : qD        qB          qA           6358564864 part47_3 = true := by
   decide +kernel
 
 private def part47_4 := (rows47.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_4 : rowsCheck goodNumeral trialNumeral 6375342080 part47_4 = true := by
+private theorem ok47_4 : qD        qB          qA           6375342080 part47_4 = true := by
   decide +kernel
 
 private def part47_5 := (rows47.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_5 : rowsCheck goodNumeral trialNumeral 6392119296 part47_5 = true := by
+private theorem ok47_5 : qD        qB          qA           6392119296 part47_5 = true := by
   decide +kernel
 
 private def part47_6 := (rows47.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_6 : rowsCheck goodNumeral trialNumeral 6408896512 part47_6 = true := by
+private theorem ok47_6 : qD        qB          qA           6408896512 part47_6 = true := by
   decide +kernel
 
 private def part47_7 := (rows47.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok47_7 : rowsCheck goodNumeral trialNumeral 6425673728 part47_7 = true := by
+private theorem ok47_7 : qD        qB          qA           6425673728 part47_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass47 : rowsCheck goodNumeral trialNumeral 6308233216 rows47 = true := by
+private theorem pass47 : qD        qB          qA           6308233216 rows47 = true := by
   have split : rows47 = (part47_0 ++ (part47_1 ++ (part47_2 ++ (part47_3 ++ (part47_4 ++ (part47_5 ++ (part47_6 ++ (part47_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part47_0 _ ok47_0
-  apply rows_append part47_1 _ ok47_1
-  apply rows_append part47_2 _ ok47_2
-  apply rows_append part47_3 _ ok47_3
-  apply rows_append part47_4 _ ok47_4
-  apply rows_append part47_5 _ ok47_5
-  apply rows_append part47_6 _ ok47_6
-  apply rows_append part47_7 _ ok47_7
+  apply qC part47_0 _ ok47_0
+  apply qC part47_1 _ ok47_1
+  apply qC part47_2 _ ok47_2
+  apply qC part47_3 _ ok47_3
+  apply qC part47_4 _ ok47_4
+  apply qC part47_5 _ ok47_5
+  apply qC part47_6 _ ok47_6
+  apply qC part47_7 _ ok47_7
   rfl
 
 private def part48_0 := (rows48.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_0 : rowsCheck goodNumeral trialNumeral 6442450944 part48_0 = true := by
+private theorem ok48_0 : qD        qB          qA           6442450944 part48_0 = true := by
   decide +kernel
 
 private def part48_1 := (rows48.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_1 : rowsCheck goodNumeral trialNumeral 6459228160 part48_1 = true := by
+private theorem ok48_1 : qD        qB          qA           6459228160 part48_1 = true := by
   decide +kernel
 
 private def part48_2 := (rows48.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_2 : rowsCheck goodNumeral trialNumeral 6476005376 part48_2 = true := by
+private theorem ok48_2 : qD        qB          qA           6476005376 part48_2 = true := by
   decide +kernel
 
 private def part48_3 := (rows48.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_3 : rowsCheck goodNumeral trialNumeral 6492782592 part48_3 = true := by
+private theorem ok48_3 : qD        qB          qA           6492782592 part48_3 = true := by
   decide +kernel
 
 private def part48_4 := (rows48.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_4 : rowsCheck goodNumeral trialNumeral 6509559808 part48_4 = true := by
+private theorem ok48_4 : qD        qB          qA           6509559808 part48_4 = true := by
   decide +kernel
 
 private def part48_5 := (rows48.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_5 : rowsCheck goodNumeral trialNumeral 6526337024 part48_5 = true := by
+private theorem ok48_5 : qD        qB          qA           6526337024 part48_5 = true := by
   decide +kernel
 
 private def part48_6 := (rows48.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_6 : rowsCheck goodNumeral trialNumeral 6543114240 part48_6 = true := by
+private theorem ok48_6 : qD        qB          qA           6543114240 part48_6 = true := by
   decide +kernel
 
 private def part48_7 := (rows48.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok48_7 : rowsCheck goodNumeral trialNumeral 6559891456 part48_7 = true := by
+private theorem ok48_7 : qD        qB          qA           6559891456 part48_7 = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass48 : rowsCheck goodNumeral trialNumeral 6442450944 rows48 = true := by
+private theorem pass48 : qD        qB          qA           6442450944 rows48 = true := by
   have split : rows48 = (part48_0 ++ (part48_1 ++ (part48_2 ++ (part48_3 ++ (part48_4 ++ (part48_5 ++ (part48_6 ++ (part48_7 ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part48_0 _ ok48_0
-  apply rows_append part48_1 _ ok48_1
-  apply rows_append part48_2 _ ok48_2
-  apply rows_append part48_3 _ ok48_3
-  apply rows_append part48_4 _ ok48_4
-  apply rows_append part48_5 _ ok48_5
-  apply rows_append part48_6 _ ok48_6
-  apply rows_append part48_7 _ ok48_7
+  apply qC part48_0 _ ok48_0
+  apply qC part48_1 _ ok48_1
+  apply qC part48_2 _ ok48_2
+  apply qC part48_3 _ ok48_3
+  apply qC part48_4 _ ok48_4
+  apply qC part48_5 _ ok48_5
+  apply qC part48_6 _ ok48_6
+  apply qC part48_7 _ ok48_7
   rfl
 
 private def part49_0 := (rows49.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_0 : rowsCheck goodNumeral trialNumeral 6576668672 part49_0 = true := by
+private theorem ok49_0 : qD        qB          qA           6576668672 part49_0 = true := by
   decide +kernel
 
 private def part49_1 := (rows49.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_1 : rowsCheck goodNumeral trialNumeral 6593445888 part49_1 = true := by
+private theorem ok49_1 : qD        qB          qA           6593445888 part49_1 = true := by
   decide +kernel
 
 private def part49_2 := (rows49.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_2 : rowsCheck goodNumeral trialNumeral 6610223104 part49_2 = true := by
+private theorem ok49_2 : qD        qB          qA           6610223104 part49_2 = true := by
   decide +kernel
 
-private def part49_3 := (rows49.drop 12).take 4
+private def zv := (rows49.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_3 : rowsCheck goodNumeral trialNumeral 6627000320 part49_3 = true := by
+private theorem ok49_3 : qD        qB          qA           6627000320 zv       = true := by
   decide +kernel
 
-private def part49_4 := (rows49.drop 16).take 4
+private def zu := (rows49.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_4 : rowsCheck goodNumeral trialNumeral 6643777536 part49_4 = true := by
+private theorem ok49_4 : qD        qB          qA           6643777536 zu       = true := by
   decide +kernel
 
-private def part49_5 := (rows49.drop 20).take 4
+private def zt := (rows49.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_5 : rowsCheck goodNumeral trialNumeral 6660554752 part49_5 = true := by
+private theorem ok49_5 : qD        qB          qA           6660554752 zt       = true := by
   decide +kernel
 
-private def part49_6 := (rows49.drop 24).take 4
+private def zs := (rows49.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_6 : rowsCheck goodNumeral trialNumeral 6677331968 part49_6 = true := by
+private theorem ok49_6 : qD        qB          qA           6677331968 zs       = true := by
   decide +kernel
 
-private def part49_7 := (rows49.drop 28).take 4
+private def zr := (rows49.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok49_7 : rowsCheck goodNumeral trialNumeral 6694109184 part49_7 = true := by
+private theorem ok49_7 : qD        qB          qA           6694109184 zr       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass49 : rowsCheck goodNumeral trialNumeral 6576668672 rows49 = true := by
-  have split : rows49 = (part49_0 ++ (part49_1 ++ (part49_2 ++ (part49_3 ++ (part49_4 ++ (part49_5 ++ (part49_6 ++ (part49_7 ++ [])))))))) := by decide +kernel
+private theorem pass49 : qD        qB          qA           6576668672 rows49 = true := by
+  have split : rows49 = (part49_0 ++ (part49_1 ++ (part49_2 ++ (zv       ++ (zu       ++ (zt       ++ (zs       ++ (zr       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part49_0 _ ok49_0
-  apply rows_append part49_1 _ ok49_1
-  apply rows_append part49_2 _ ok49_2
-  apply rows_append part49_3 _ ok49_3
-  apply rows_append part49_4 _ ok49_4
-  apply rows_append part49_5 _ ok49_5
-  apply rows_append part49_6 _ ok49_6
-  apply rows_append part49_7 _ ok49_7
+  apply qC part49_0 _ ok49_0
+  apply qC part49_1 _ ok49_1
+  apply qC part49_2 _ ok49_2
+  apply qC zv _ ok49_3
+  apply qC zu _ ok49_4
+  apply qC zt _ ok49_5
+  apply qC zs _ ok49_6
+  apply qC zr _ ok49_7
   rfl
 
-private def part50_0 := (rows50.drop 0).take 4
+private def zq := (rows50.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_0 : rowsCheck goodNumeral trialNumeral 6710886400 part50_0 = true := by
+private theorem ok50_0 : qD        qB          qA           6710886400 zq       = true := by
   decide +kernel
 
-private def part50_1 := (rows50.drop 4).take 4
+private def zp := (rows50.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_1 : rowsCheck goodNumeral trialNumeral 6727663616 part50_1 = true := by
+private theorem ok50_1 : qD        qB          qA           6727663616 zp       = true := by
   decide +kernel
 
-private def part50_2 := (rows50.drop 8).take 4
+private def zo := (rows50.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_2 : rowsCheck goodNumeral trialNumeral 6744440832 part50_2 = true := by
+private theorem ok50_2 : qD        qB          qA           6744440832 zo       = true := by
   decide +kernel
 
-private def part50_3 := (rows50.drop 12).take 4
+private def zn := (rows50.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_3 : rowsCheck goodNumeral trialNumeral 6761218048 part50_3 = true := by
+private theorem ok50_3 : qD        qB          qA           6761218048 zn       = true := by
   decide +kernel
 
-private def part50_4 := (rows50.drop 16).take 4
+private def zm := (rows50.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_4 : rowsCheck goodNumeral trialNumeral 6777995264 part50_4 = true := by
+private theorem ok50_4 : qD        qB          qA           6777995264 zm       = true := by
   decide +kernel
 
-private def part50_5 := (rows50.drop 20).take 4
+private def zl := (rows50.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_5 : rowsCheck goodNumeral trialNumeral 6794772480 part50_5 = true := by
+private theorem ok50_5 : qD        qB          qA           6794772480 zl       = true := by
   decide +kernel
 
-private def part50_6 := (rows50.drop 24).take 4
+private def zk := (rows50.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_6 : rowsCheck goodNumeral trialNumeral 6811549696 part50_6 = true := by
+private theorem ok50_6 : qD        qB          qA           6811549696 zk       = true := by
   decide +kernel
 
-private def part50_7 := (rows50.drop 28).take 4
+private def zj := (rows50.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok50_7 : rowsCheck goodNumeral trialNumeral 6828326912 part50_7 = true := by
+private theorem ok50_7 : qD        qB          qA           6828326912 zj       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass50 : rowsCheck goodNumeral trialNumeral 6710886400 rows50 = true := by
-  have split : rows50 = (part50_0 ++ (part50_1 ++ (part50_2 ++ (part50_3 ++ (part50_4 ++ (part50_5 ++ (part50_6 ++ (part50_7 ++ [])))))))) := by decide +kernel
+private theorem pass50 : qD        qB          qA           6710886400 rows50 = true := by
+  have split : rows50 = (zq       ++ (zp       ++ (zo       ++ (zn       ++ (zm       ++ (zl       ++ (zk       ++ (zj       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part50_0 _ ok50_0
-  apply rows_append part50_1 _ ok50_1
-  apply rows_append part50_2 _ ok50_2
-  apply rows_append part50_3 _ ok50_3
-  apply rows_append part50_4 _ ok50_4
-  apply rows_append part50_5 _ ok50_5
-  apply rows_append part50_6 _ ok50_6
-  apply rows_append part50_7 _ ok50_7
+  apply qC zq _ ok50_0
+  apply qC zp _ ok50_1
+  apply qC zo _ ok50_2
+  apply qC zn _ ok50_3
+  apply qC zm _ ok50_4
+  apply qC zl _ ok50_5
+  apply qC zk _ ok50_6
+  apply qC zj _ ok50_7
   rfl
 
-private def part51_0 := (rows51.drop 0).take 4
+private def zi := (rows51.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_0 : rowsCheck goodNumeral trialNumeral 6845104128 part51_0 = true := by
+private theorem ok51_0 : qD        qB          qA           6845104128 zi       = true := by
   decide +kernel
 
-private def part51_1 := (rows51.drop 4).take 4
+private def zh := (rows51.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_1 : rowsCheck goodNumeral trialNumeral 6861881344 part51_1 = true := by
+private theorem ok51_1 : qD        qB          qA           6861881344 zh       = true := by
   decide +kernel
 
-private def part51_2 := (rows51.drop 8).take 4
+private def zg := (rows51.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_2 : rowsCheck goodNumeral trialNumeral 6878658560 part51_2 = true := by
+private theorem ok51_2 : qD        qB          qA           6878658560 zg       = true := by
   decide +kernel
 
-private def part51_3 := (rows51.drop 12).take 4
+private def zf := (rows51.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_3 : rowsCheck goodNumeral trialNumeral 6895435776 part51_3 = true := by
+private theorem ok51_3 : qD        qB          qA           6895435776 zf       = true := by
   decide +kernel
 
-private def part51_4 := (rows51.drop 16).take 4
+private def ze := (rows51.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_4 : rowsCheck goodNumeral trialNumeral 6912212992 part51_4 = true := by
+private theorem ok51_4 : qD        qB          qA           6912212992 ze       = true := by
   decide +kernel
 
-private def part51_5 := (rows51.drop 20).take 4
+private def zd := (rows51.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_5 : rowsCheck goodNumeral trialNumeral 6928990208 part51_5 = true := by
+private theorem ok51_5 : qD        qB          qA           6928990208 zd       = true := by
   decide +kernel
 
-private def part51_6 := (rows51.drop 24).take 4
+private def zc := (rows51.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_6 : rowsCheck goodNumeral trialNumeral 6945767424 part51_6 = true := by
+private theorem ok51_6 : qD        qB          qA           6945767424 zc       = true := by
   decide +kernel
 
-private def part51_7 := (rows51.drop 28).take 4
+private def zb := (rows51.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok51_7 : rowsCheck goodNumeral trialNumeral 6962544640 part51_7 = true := by
+private theorem ok51_7 : qD        qB          qA           6962544640 zb       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass51 : rowsCheck goodNumeral trialNumeral 6845104128 rows51 = true := by
-  have split : rows51 = (part51_0 ++ (part51_1 ++ (part51_2 ++ (part51_3 ++ (part51_4 ++ (part51_5 ++ (part51_6 ++ (part51_7 ++ [])))))))) := by decide +kernel
+private theorem pass51 : qD        qB          qA           6845104128 rows51 = true := by
+  have split : rows51 = (zi       ++ (zh       ++ (zg       ++ (zf       ++ (ze       ++ (zd       ++ (zc       ++ (zb       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part51_0 _ ok51_0
-  apply rows_append part51_1 _ ok51_1
-  apply rows_append part51_2 _ ok51_2
-  apply rows_append part51_3 _ ok51_3
-  apply rows_append part51_4 _ ok51_4
-  apply rows_append part51_5 _ ok51_5
-  apply rows_append part51_6 _ ok51_6
-  apply rows_append part51_7 _ ok51_7
+  apply qC zi _ ok51_0
+  apply qC zh _ ok51_1
+  apply qC zg _ ok51_2
+  apply qC zf _ ok51_3
+  apply qC ze _ ok51_4
+  apply qC zd _ ok51_5
+  apply qC zc _ ok51_6
+  apply qC zb _ ok51_7
   rfl
 
-private def part52_0 := (rows52.drop 0).take 4
+private def za := (rows52.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_0 : rowsCheck goodNumeral trialNumeral 6979321856 part52_0 = true := by
+private theorem ok52_0 : qD        qB          qA           6979321856 za       = true := by
   decide +kernel
 
-private def part52_1 := (rows52.drop 4).take 4
+private def zZ := (rows52.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_1 : rowsCheck goodNumeral trialNumeral 6996099072 part52_1 = true := by
+private theorem ok52_1 : qD        qB          qA           6996099072 zZ       = true := by
   decide +kernel
 
-private def part52_2 := (rows52.drop 8).take 4
+private def zY := (rows52.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_2 : rowsCheck goodNumeral trialNumeral 7012876288 part52_2 = true := by
+private theorem ok52_2 : qD        qB          qA           7012876288 zY       = true := by
   decide +kernel
 
-private def part52_3 := (rows52.drop 12).take 4
+private def zX := (rows52.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_3 : rowsCheck goodNumeral trialNumeral 7029653504 part52_3 = true := by
+private theorem ok52_3 : qD        qB          qA           7029653504 zX       = true := by
   decide +kernel
 
-private def part52_4 := (rows52.drop 16).take 4
+private def zW := (rows52.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_4 : rowsCheck goodNumeral trialNumeral 7046430720 part52_4 = true := by
+private theorem ok52_4 : qD        qB          qA           7046430720 zW       = true := by
   decide +kernel
 
-private def part52_5 := (rows52.drop 20).take 4
+private def zV := (rows52.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_5 : rowsCheck goodNumeral trialNumeral 7063207936 part52_5 = true := by
+private theorem ok52_5 : qD        qB          qA           7063207936 zV       = true := by
   decide +kernel
 
-private def part52_6 := (rows52.drop 24).take 4
+private def zU := (rows52.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_6 : rowsCheck goodNumeral trialNumeral 7079985152 part52_6 = true := by
+private theorem ok52_6 : qD        qB          qA           7079985152 zU       = true := by
   decide +kernel
 
-private def part52_7 := (rows52.drop 28).take 4
+private def zT := (rows52.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok52_7 : rowsCheck goodNumeral trialNumeral 7096762368 part52_7 = true := by
+private theorem ok52_7 : qD        qB          qA           7096762368 zT       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass52 : rowsCheck goodNumeral trialNumeral 6979321856 rows52 = true := by
-  have split : rows52 = (part52_0 ++ (part52_1 ++ (part52_2 ++ (part52_3 ++ (part52_4 ++ (part52_5 ++ (part52_6 ++ (part52_7 ++ [])))))))) := by decide +kernel
+private theorem pass52 : qD        qB          qA           6979321856 rows52 = true := by
+  have split : rows52 = (za       ++ (zZ       ++ (zY       ++ (zX       ++ (zW       ++ (zV       ++ (zU       ++ (zT       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part52_0 _ ok52_0
-  apply rows_append part52_1 _ ok52_1
-  apply rows_append part52_2 _ ok52_2
-  apply rows_append part52_3 _ ok52_3
-  apply rows_append part52_4 _ ok52_4
-  apply rows_append part52_5 _ ok52_5
-  apply rows_append part52_6 _ ok52_6
-  apply rows_append part52_7 _ ok52_7
+  apply qC za _ ok52_0
+  apply qC zZ _ ok52_1
+  apply qC zY _ ok52_2
+  apply qC zX _ ok52_3
+  apply qC zW _ ok52_4
+  apply qC zV _ ok52_5
+  apply qC zU _ ok52_6
+  apply qC zT _ ok52_7
   rfl
 
-private def part53_0 := (rows53.drop 0).take 4
+private def zS := (rows53.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_0 : rowsCheck goodNumeral trialNumeral 7113539584 part53_0 = true := by
+private theorem ok53_0 : qD        qB          qA           7113539584 zS       = true := by
   decide +kernel
 
-private def part53_1 := (rows53.drop 4).take 4
+private def zR := (rows53.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_1 : rowsCheck goodNumeral trialNumeral 7130316800 part53_1 = true := by
+private theorem ok53_1 : qD        qB          qA           7130316800 zR       = true := by
   decide +kernel
 
-private def part53_2 := (rows53.drop 8).take 4
+private def zQ := (rows53.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_2 : rowsCheck goodNumeral trialNumeral 7147094016 part53_2 = true := by
+private theorem ok53_2 : qD        qB          qA           7147094016 zQ       = true := by
   decide +kernel
 
-private def part53_3 := (rows53.drop 12).take 4
+private def zP := (rows53.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_3 : rowsCheck goodNumeral trialNumeral 7163871232 part53_3 = true := by
+private theorem ok53_3 : qD        qB          qA           7163871232 zP       = true := by
   decide +kernel
 
-private def part53_4 := (rows53.drop 16).take 4
+private def zO := (rows53.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_4 : rowsCheck goodNumeral trialNumeral 7180648448 part53_4 = true := by
+private theorem ok53_4 : qD        qB          qA           7180648448 zO       = true := by
   decide +kernel
 
-private def part53_5 := (rows53.drop 20).take 4
+private def zN := (rows53.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_5 : rowsCheck goodNumeral trialNumeral 7197425664 part53_5 = true := by
+private theorem ok53_5 : qD        qB          qA           7197425664 zN       = true := by
   decide +kernel
 
-private def part53_6 := (rows53.drop 24).take 4
+private def zM := (rows53.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_6 : rowsCheck goodNumeral trialNumeral 7214202880 part53_6 = true := by
+private theorem ok53_6 : qD        qB          qA           7214202880 zM       = true := by
   decide +kernel
 
-private def part53_7 := (rows53.drop 28).take 4
+private def zL := (rows53.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok53_7 : rowsCheck goodNumeral trialNumeral 7230980096 part53_7 = true := by
+private theorem ok53_7 : qD        qB          qA           7230980096 zL       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass53 : rowsCheck goodNumeral trialNumeral 7113539584 rows53 = true := by
-  have split : rows53 = (part53_0 ++ (part53_1 ++ (part53_2 ++ (part53_3 ++ (part53_4 ++ (part53_5 ++ (part53_6 ++ (part53_7 ++ [])))))))) := by decide +kernel
+private theorem pass53 : qD        qB          qA           7113539584 rows53 = true := by
+  have split : rows53 = (zS       ++ (zR       ++ (zQ       ++ (zP       ++ (zO       ++ (zN       ++ (zM       ++ (zL       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part53_0 _ ok53_0
-  apply rows_append part53_1 _ ok53_1
-  apply rows_append part53_2 _ ok53_2
-  apply rows_append part53_3 _ ok53_3
-  apply rows_append part53_4 _ ok53_4
-  apply rows_append part53_5 _ ok53_5
-  apply rows_append part53_6 _ ok53_6
-  apply rows_append part53_7 _ ok53_7
+  apply qC zS _ ok53_0
+  apply qC zR _ ok53_1
+  apply qC zQ _ ok53_2
+  apply qC zP _ ok53_3
+  apply qC zO _ ok53_4
+  apply qC zN _ ok53_5
+  apply qC zM _ ok53_6
+  apply qC zL _ ok53_7
   rfl
 
-private def part54_0 := (rows54.drop 0).take 4
+private def zK := (rows54.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_0 : rowsCheck goodNumeral trialNumeral 7247757312 part54_0 = true := by
+private theorem ok54_0 : qD        qB          qA           7247757312 zK       = true := by
   decide +kernel
 
-private def part54_1 := (rows54.drop 4).take 4
+private def zJ := (rows54.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_1 : rowsCheck goodNumeral trialNumeral 7264534528 part54_1 = true := by
+private theorem ok54_1 : qD        qB          qA           7264534528 zJ       = true := by
   decide +kernel
 
-private def part54_2 := (rows54.drop 8).take 4
+private def zI := (rows54.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_2 : rowsCheck goodNumeral trialNumeral 7281311744 part54_2 = true := by
+private theorem ok54_2 : qD        qB          qA           7281311744 zI       = true := by
   decide +kernel
 
-private def part54_3 := (rows54.drop 12).take 4
+private def zH := (rows54.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_3 : rowsCheck goodNumeral trialNumeral 7298088960 part54_3 = true := by
+private theorem ok54_3 : qD        qB          qA           7298088960 zH       = true := by
   decide +kernel
 
-private def part54_4 := (rows54.drop 16).take 4
+private def zG := (rows54.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_4 : rowsCheck goodNumeral trialNumeral 7314866176 part54_4 = true := by
+private theorem ok54_4 : qD        qB          qA           7314866176 zG       = true := by
   decide +kernel
 
-private def part54_5 := (rows54.drop 20).take 4
+private def zF := (rows54.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_5 : rowsCheck goodNumeral trialNumeral 7331643392 part54_5 = true := by
+private theorem ok54_5 : qD        qB          qA           7331643392 zF       = true := by
   decide +kernel
 
-private def part54_6 := (rows54.drop 24).take 4
+private def zE := (rows54.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_6 : rowsCheck goodNumeral trialNumeral 7348420608 part54_6 = true := by
+private theorem ok54_6 : qD        qB          qA           7348420608 zE       = true := by
   decide +kernel
 
-private def part54_7 := (rows54.drop 28).take 4
+private def zD := (rows54.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok54_7 : rowsCheck goodNumeral trialNumeral 7365197824 part54_7 = true := by
+private theorem ok54_7 : qD        qB          qA           7365197824 zD       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass54 : rowsCheck goodNumeral trialNumeral 7247757312 rows54 = true := by
-  have split : rows54 = (part54_0 ++ (part54_1 ++ (part54_2 ++ (part54_3 ++ (part54_4 ++ (part54_5 ++ (part54_6 ++ (part54_7 ++ [])))))))) := by decide +kernel
+private theorem pass54 : qD        qB          qA           7247757312 rows54 = true := by
+  have split : rows54 = (zK       ++ (zJ       ++ (zI       ++ (zH       ++ (zG       ++ (zF       ++ (zE       ++ (zD       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part54_0 _ ok54_0
-  apply rows_append part54_1 _ ok54_1
-  apply rows_append part54_2 _ ok54_2
-  apply rows_append part54_3 _ ok54_3
-  apply rows_append part54_4 _ ok54_4
-  apply rows_append part54_5 _ ok54_5
-  apply rows_append part54_6 _ ok54_6
-  apply rows_append part54_7 _ ok54_7
+  apply qC zK _ ok54_0
+  apply qC zJ _ ok54_1
+  apply qC zI _ ok54_2
+  apply qC zH _ ok54_3
+  apply qC zG _ ok54_4
+  apply qC zF _ ok54_5
+  apply qC zE _ ok54_6
+  apply qC zD _ ok54_7
   rfl
 
-private def part55_0 := (rows55.drop 0).take 4
+private def zC := (rows55.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_0 : rowsCheck goodNumeral trialNumeral 7381975040 part55_0 = true := by
+private theorem ok55_0 : qD        qB          qA           7381975040 zC       = true := by
   decide +kernel
 
-private def part55_1 := (rows55.drop 4).take 4
+private def zB := (rows55.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_1 : rowsCheck goodNumeral trialNumeral 7398752256 part55_1 = true := by
+private theorem ok55_1 : qD        qB          qA           7398752256 zB       = true := by
   decide +kernel
 
-private def part55_2 := (rows55.drop 8).take 4
+private def zA := (rows55.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_2 : rowsCheck goodNumeral trialNumeral 7415529472 part55_2 = true := by
+private theorem ok55_2 : qD        qB          qA           7415529472 zA       = true := by
   decide +kernel
 
-private def part55_3 := (rows55.drop 12).take 4
+private def qz := (rows55.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_3 : rowsCheck goodNumeral trialNumeral 7432306688 part55_3 = true := by
+private theorem ok55_3 : qD        qB          qA           7432306688 qz       = true := by
   decide +kernel
 
-private def part55_4 := (rows55.drop 16).take 4
+private def qy := (rows55.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_4 : rowsCheck goodNumeral trialNumeral 7449083904 part55_4 = true := by
+private theorem ok55_4 : qD        qB          qA           7449083904 qy       = true := by
   decide +kernel
 
-private def part55_5 := (rows55.drop 20).take 4
+private def qx := (rows55.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_5 : rowsCheck goodNumeral trialNumeral 7465861120 part55_5 = true := by
+private theorem ok55_5 : qD        qB          qA           7465861120 qx       = true := by
   decide +kernel
 
-private def part55_6 := (rows55.drop 24).take 4
+private def qw := (rows55.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_6 : rowsCheck goodNumeral trialNumeral 7482638336 part55_6 = true := by
+private theorem ok55_6 : qD        qB          qA           7482638336 qw       = true := by
   decide +kernel
 
-private def part55_7 := (rows55.drop 28).take 4
+private def qv := (rows55.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok55_7 : rowsCheck goodNumeral trialNumeral 7499415552 part55_7 = true := by
+private theorem ok55_7 : qD        qB          qA           7499415552 qv       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass55 : rowsCheck goodNumeral trialNumeral 7381975040 rows55 = true := by
-  have split : rows55 = (part55_0 ++ (part55_1 ++ (part55_2 ++ (part55_3 ++ (part55_4 ++ (part55_5 ++ (part55_6 ++ (part55_7 ++ [])))))))) := by decide +kernel
+private theorem pass55 : qD        qB          qA           7381975040 rows55 = true := by
+  have split : rows55 = (zC       ++ (zB       ++ (zA       ++ (qz       ++ (qy       ++ (qx       ++ (qw       ++ (qv       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part55_0 _ ok55_0
-  apply rows_append part55_1 _ ok55_1
-  apply rows_append part55_2 _ ok55_2
-  apply rows_append part55_3 _ ok55_3
-  apply rows_append part55_4 _ ok55_4
-  apply rows_append part55_5 _ ok55_5
-  apply rows_append part55_6 _ ok55_6
-  apply rows_append part55_7 _ ok55_7
+  apply qC zC _ ok55_0
+  apply qC zB _ ok55_1
+  apply qC zA _ ok55_2
+  apply qC qz _ ok55_3
+  apply qC qy _ ok55_4
+  apply qC qx _ ok55_5
+  apply qC qw _ ok55_6
+  apply qC qv _ ok55_7
   rfl
 
-private def part56_0 := (rows56.drop 0).take 4
+private def qu := (rows56.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_0 : rowsCheck goodNumeral trialNumeral 7516192768 part56_0 = true := by
+private theorem ok56_0 : qD        qB          qA           7516192768 qu       = true := by
   decide +kernel
 
-private def part56_1 := (rows56.drop 4).take 4
+private def qt := (rows56.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_1 : rowsCheck goodNumeral trialNumeral 7532969984 part56_1 = true := by
+private theorem ok56_1 : qD        qB          qA           7532969984 qt       = true := by
   decide +kernel
 
-private def part56_2 := (rows56.drop 8).take 4
+private def qs := (rows56.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_2 : rowsCheck goodNumeral trialNumeral 7549747200 part56_2 = true := by
+private theorem ok56_2 : qD        qB          qA           7549747200 qs       = true := by
   decide +kernel
 
-private def part56_3 := (rows56.drop 12).take 4
+private def qr := (rows56.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_3 : rowsCheck goodNumeral trialNumeral 7566524416 part56_3 = true := by
+private theorem ok56_3 : qD        qB          qA           7566524416 qr       = true := by
   decide +kernel
 
-private def part56_4 := (rows56.drop 16).take 4
+private def qq := (rows56.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_4 : rowsCheck goodNumeral trialNumeral 7583301632 part56_4 = true := by
+private theorem ok56_4 : qD        qB          qA           7583301632 qq       = true := by
   decide +kernel
 
-private def part56_5 := (rows56.drop 20).take 4
+private def qp := (rows56.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_5 : rowsCheck goodNumeral trialNumeral 7600078848 part56_5 = true := by
+private theorem ok56_5 : qD        qB          qA           7600078848 qp       = true := by
   decide +kernel
 
-private def part56_6 := (rows56.drop 24).take 4
+private def qo := (rows56.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_6 : rowsCheck goodNumeral trialNumeral 7616856064 part56_6 = true := by
+private theorem ok56_6 : qD        qB          qA           7616856064 qo       = true := by
   decide +kernel
 
-private def part56_7 := (rows56.drop 28).take 4
+private def qn := (rows56.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok56_7 : rowsCheck goodNumeral trialNumeral 7633633280 part56_7 = true := by
+private theorem ok56_7 : qD        qB          qA           7633633280 qn       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass56 : rowsCheck goodNumeral trialNumeral 7516192768 rows56 = true := by
-  have split : rows56 = (part56_0 ++ (part56_1 ++ (part56_2 ++ (part56_3 ++ (part56_4 ++ (part56_5 ++ (part56_6 ++ (part56_7 ++ [])))))))) := by decide +kernel
+private theorem pass56 : qD        qB          qA           7516192768 rows56 = true := by
+  have split : rows56 = (qu       ++ (qt       ++ (qs       ++ (qr       ++ (qq       ++ (qp       ++ (qo       ++ (qn       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part56_0 _ ok56_0
-  apply rows_append part56_1 _ ok56_1
-  apply rows_append part56_2 _ ok56_2
-  apply rows_append part56_3 _ ok56_3
-  apply rows_append part56_4 _ ok56_4
-  apply rows_append part56_5 _ ok56_5
-  apply rows_append part56_6 _ ok56_6
-  apply rows_append part56_7 _ ok56_7
+  apply qC qu _ ok56_0
+  apply qC qt _ ok56_1
+  apply qC qs _ ok56_2
+  apply qC qr _ ok56_3
+  apply qC qq _ ok56_4
+  apply qC qp _ ok56_5
+  apply qC qo _ ok56_6
+  apply qC qn _ ok56_7
   rfl
 
-private def part57_0 := (rows57.drop 0).take 4
+private def qm := (rows57.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_0 : rowsCheck goodNumeral trialNumeral 7650410496 part57_0 = true := by
+private theorem ok57_0 : qD        qB          qA           7650410496 qm       = true := by
   decide +kernel
 
-private def part57_1 := (rows57.drop 4).take 4
+private def ql := (rows57.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_1 : rowsCheck goodNumeral trialNumeral 7667187712 part57_1 = true := by
+private theorem ok57_1 : qD        qB          qA           7667187712 ql       = true := by
   decide +kernel
 
-private def part57_2 := (rows57.drop 8).take 4
+private def qk := (rows57.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_2 : rowsCheck goodNumeral trialNumeral 7683964928 part57_2 = true := by
+private theorem ok57_2 : qD        qB          qA           7683964928 qk       = true := by
   decide +kernel
 
-private def part57_3 := (rows57.drop 12).take 4
+private def qj := (rows57.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_3 : rowsCheck goodNumeral trialNumeral 7700742144 part57_3 = true := by
+private theorem ok57_3 : qD        qB          qA           7700742144 qj       = true := by
   decide +kernel
 
-private def part57_4 := (rows57.drop 16).take 4
+private def qi := (rows57.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_4 : rowsCheck goodNumeral trialNumeral 7717519360 part57_4 = true := by
+private theorem ok57_4 : qD        qB          qA           7717519360 qi       = true := by
   decide +kernel
 
-private def part57_5 := (rows57.drop 20).take 4
+private def qh := (rows57.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_5 : rowsCheck goodNumeral trialNumeral 7734296576 part57_5 = true := by
+private theorem ok57_5 : qD        qB          qA           7734296576 qh       = true := by
   decide +kernel
 
-private def part57_6 := (rows57.drop 24).take 4
+private def qg := (rows57.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_6 : rowsCheck goodNumeral trialNumeral 7751073792 part57_6 = true := by
+private theorem ok57_6 : qD        qB          qA           7751073792 qg       = true := by
   decide +kernel
 
-private def part57_7 := (rows57.drop 28).take 4
+private def qf := (rows57.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok57_7 : rowsCheck goodNumeral trialNumeral 7767851008 part57_7 = true := by
+private theorem ok57_7 : qD        qB          qA           7767851008 qf       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass57 : rowsCheck goodNumeral trialNumeral 7650410496 rows57 = true := by
-  have split : rows57 = (part57_0 ++ (part57_1 ++ (part57_2 ++ (part57_3 ++ (part57_4 ++ (part57_5 ++ (part57_6 ++ (part57_7 ++ [])))))))) := by decide +kernel
+private theorem pass57 : qD        qB          qA           7650410496 rows57 = true := by
+  have split : rows57 = (qm       ++ (ql       ++ (qk       ++ (qj       ++ (qi       ++ (qh       ++ (qg       ++ (qf       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part57_0 _ ok57_0
-  apply rows_append part57_1 _ ok57_1
-  apply rows_append part57_2 _ ok57_2
-  apply rows_append part57_3 _ ok57_3
-  apply rows_append part57_4 _ ok57_4
-  apply rows_append part57_5 _ ok57_5
-  apply rows_append part57_6 _ ok57_6
-  apply rows_append part57_7 _ ok57_7
+  apply qC qm _ ok57_0
+  apply qC ql _ ok57_1
+  apply qC qk _ ok57_2
+  apply qC qj _ ok57_3
+  apply qC qi _ ok57_4
+  apply qC qh _ ok57_5
+  apply qC qg _ ok57_6
+  apply qC qf _ ok57_7
   rfl
 
-private def part58_0 := (rows58.drop 0).take 4
+private def qe := (rows58.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_0 : rowsCheck goodNumeral trialNumeral 7784628224 part58_0 = true := by
+private theorem ok58_0 : qD        qB          qA           7784628224 qe       = true := by
   decide +kernel
 
-private def part58_1 := (rows58.drop 4).take 4
+private def qd := (rows58.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_1 : rowsCheck goodNumeral trialNumeral 7801405440 part58_1 = true := by
+private theorem ok58_1 : qD        qB          qA           7801405440 qd       = true := by
   decide +kernel
 
-private def part58_2 := (rows58.drop 8).take 4
+private def qc := (rows58.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_2 : rowsCheck goodNumeral trialNumeral 7818182656 part58_2 = true := by
+private theorem ok58_2 : qD        qB          qA           7818182656 qc       = true := by
   decide +kernel
 
-private def part58_3 := (rows58.drop 12).take 4
+private def qb := (rows58.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_3 : rowsCheck goodNumeral trialNumeral 7834959872 part58_3 = true := by
+private theorem ok58_3 : qD        qB          qA           7834959872 qb       = true := by
   decide +kernel
 
-private def part58_4 := (rows58.drop 16).take 4
+private def qa := (rows58.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_4 : rowsCheck goodNumeral trialNumeral 7851737088 part58_4 = true := by
+private theorem ok58_4 : qD        qB          qA           7851737088 qa       = true := by
   decide +kernel
 
-private def part58_5 := (rows58.drop 20).take 4
+private def qZ := (rows58.drop 20).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_5 : rowsCheck goodNumeral trialNumeral 7868514304 part58_5 = true := by
+private theorem ok58_5 : qD        qB          qA           7868514304 qZ       = true := by
   decide +kernel
 
-private def part58_6 := (rows58.drop 24).take 4
+private def qY := (rows58.drop 24).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_6 : rowsCheck goodNumeral trialNumeral 7885291520 part58_6 = true := by
+private theorem ok58_6 : qD        qB          qA           7885291520 qY       = true := by
   decide +kernel
 
-private def part58_7 := (rows58.drop 28).take 4
+private def qX := (rows58.drop 28).take 4
 set_option maxRecDepth 8192 in
-private theorem ok58_7 : rowsCheck goodNumeral trialNumeral 7902068736 part58_7 = true := by
+private theorem ok58_7 : qD        qB          qA           7902068736 qX       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass58 : rowsCheck goodNumeral trialNumeral 7784628224 rows58 = true := by
-  have split : rows58 = (part58_0 ++ (part58_1 ++ (part58_2 ++ (part58_3 ++ (part58_4 ++ (part58_5 ++ (part58_6 ++ (part58_7 ++ [])))))))) := by decide +kernel
+private theorem pass58 : qD        qB          qA           7784628224 rows58 = true := by
+  have split : rows58 = (qe       ++ (qd       ++ (qc       ++ (qb       ++ (qa       ++ (qZ       ++ (qY       ++ (qX       ++ [])))))))) := by decide +kernel
   rw [split]
-  apply rows_append part58_0 _ ok58_0
-  apply rows_append part58_1 _ ok58_1
-  apply rows_append part58_2 _ ok58_2
-  apply rows_append part58_3 _ ok58_3
-  apply rows_append part58_4 _ ok58_4
-  apply rows_append part58_5 _ ok58_5
-  apply rows_append part58_6 _ ok58_6
-  apply rows_append part58_7 _ ok58_7
+  apply qC qe _ ok58_0
+  apply qC qd _ ok58_1
+  apply qC qc _ ok58_2
+  apply qC qb _ ok58_3
+  apply qC qa _ ok58_4
+  apply qC qZ _ ok58_5
+  apply qC qY _ ok58_6
+  apply qC qX _ ok58_7
   rfl
 
-private def part59_0 := (rows59.drop 0).take 4
+private def qW := (rows59.drop 0).take 4
 set_option maxRecDepth 8192 in
-private theorem ok59_0 : rowsCheck goodNumeral trialNumeral 7918845952 part59_0 = true := by
+private theorem ok59_0 : qD        qB          qA           7918845952 qW       = true := by
   decide +kernel
 
-private def part59_1 := (rows59.drop 4).take 4
+private def qV := (rows59.drop 4).take 4
 set_option maxRecDepth 8192 in
-private theorem ok59_1 : rowsCheck goodNumeral trialNumeral 7935623168 part59_1 = true := by
+private theorem ok59_1 : qD        qB          qA           7935623168 qV       = true := by
   decide +kernel
 
-private def part59_2 := (rows59.drop 8).take 4
+private def qU := (rows59.drop 8).take 4
 set_option maxRecDepth 8192 in
-private theorem ok59_2 : rowsCheck goodNumeral trialNumeral 7952400384 part59_2 = true := by
+private theorem ok59_2 : qD        qB          qA           7952400384 qU       = true := by
   decide +kernel
 
-private def part59_3 := (rows59.drop 12).take 4
+private def qT := (rows59.drop 12).take 4
 set_option maxRecDepth 8192 in
-private theorem ok59_3 : rowsCheck goodNumeral trialNumeral 7969177600 part59_3 = true := by
+private theorem ok59_3 : qD        qB          qA           7969177600 qT       = true := by
   decide +kernel
 
-private def part59_4 := (rows59.drop 16).take 4
+private def qS := (rows59.drop 16).take 4
 set_option maxRecDepth 8192 in
-private theorem ok59_4 : rowsCheck goodNumeral trialNumeral 7985954816 part59_4 = true := by
+private theorem ok59_4 : qD        qB          qA           7985954816 qS       = true := by
   decide +kernel
 
 set_option maxRecDepth 8192 in
-private theorem pass59 : rowsCheck goodNumeral trialNumeral 7918845952 rows59 = true := by
-  have split : rows59 = (part59_0 ++ (part59_1 ++ (part59_2 ++ (part59_3 ++ (part59_4 ++ []))))) := by decide +kernel
+private theorem pass59 : qD        qB          qA           7918845952 rows59 = true := by
+  have split : rows59 = (qW       ++ (qV       ++ (qU       ++ (qT       ++ (qS       ++ []))))) := by decide +kernel
   rw [split]
-  apply rows_append part59_0 _ ok59_0
-  apply rows_append part59_1 _ ok59_1
-  apply rows_append part59_2 _ ok59_2
-  apply rows_append part59_3 _ ok59_3
-  apply rows_append part59_4 _ ok59_4
+  apply qC qW _ ok59_0
+  apply qC qV _ ok59_1
+  apply qC qU _ ok59_2
+  apply qC qT _ ok59_3
+  apply qC qS _ ok59_4
   rfl
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-theorem all_rows_pass : rowsCheck (admissible (width+slack)) trialDivisors 0 allRows = true := by
+theorem all_rows_pass : qD        (qG         (width+slack)) qF            0 allRows = true := by
   rw [← goodNumeral_eq, ← trialNumeral_eq]
   have split : allRows = (rows0 ++ (rows1 ++ (rows2 ++ (rows3 ++ (rows4 ++ (rows5 ++ (rows6 ++ (rows7 ++ (rows8 ++ (rows9 ++ (rows10 ++ (rows11 ++ (rows12 ++ (rows13 ++ (rows14 ++ (rows15 ++ (rows16 ++ (rows17 ++ (rows18 ++ (rows19 ++ (rows20 ++ (rows21 ++ (rows22 ++ (rows23 ++ (rows24 ++ (rows25 ++ (rows26 ++ (rows27 ++ (rows28 ++ (rows29 ++ (rows30 ++ (rows31 ++ (rows32 ++ (rows33 ++ (rows34 ++ (rows35 ++ (rows36 ++ (rows37 ++ (rows38 ++ (rows39 ++ (rows40 ++ (rows41 ++ (rows42 ++ (rows43 ++ (rows44 ++ (rows45 ++ (rows46 ++ (rows47 ++ (rows48 ++ (rows49 ++ (rows50 ++ (rows51 ++ (rows52 ++ (rows53 ++ (rows54 ++ (rows55 ++ (rows56 ++ (rows57 ++ (rows58 ++ (rows59 ++ [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by decide +kernel
   rw [split]
-  apply rows_append rows0 _ pass0
-  apply rows_append rows1 _ pass1
-  apply rows_append rows2 _ pass2
-  apply rows_append rows3 _ pass3
-  apply rows_append rows4 _ pass4
-  apply rows_append rows5 _ pass5
-  apply rows_append rows6 _ pass6
-  apply rows_append rows7 _ pass7
-  apply rows_append rows8 _ pass8
-  apply rows_append rows9 _ pass9
-  apply rows_append rows10 _ pass10
-  apply rows_append rows11 _ pass11
-  apply rows_append rows12 _ pass12
-  apply rows_append rows13 _ pass13
-  apply rows_append rows14 _ pass14
-  apply rows_append rows15 _ pass15
-  apply rows_append rows16 _ pass16
-  apply rows_append rows17 _ pass17
-  apply rows_append rows18 _ pass18
-  apply rows_append rows19 _ pass19
-  apply rows_append rows20 _ pass20
-  apply rows_append rows21 _ pass21
-  apply rows_append rows22 _ pass22
-  apply rows_append rows23 _ pass23
-  apply rows_append rows24 _ pass24
-  apply rows_append rows25 _ pass25
-  apply rows_append rows26 _ pass26
-  apply rows_append rows27 _ pass27
-  apply rows_append rows28 _ pass28
-  apply rows_append rows29 _ pass29
-  apply rows_append rows30 _ pass30
-  apply rows_append rows31 _ pass31
-  apply rows_append rows32 _ pass32
-  apply rows_append rows33 _ pass33
-  apply rows_append rows34 _ pass34
-  apply rows_append rows35 _ pass35
-  apply rows_append rows36 _ pass36
-  apply rows_append rows37 _ pass37
-  apply rows_append rows38 _ pass38
-  apply rows_append rows39 _ pass39
-  apply rows_append rows40 _ pass40
-  apply rows_append rows41 _ pass41
-  apply rows_append rows42 _ pass42
-  apply rows_append rows43 _ pass43
-  apply rows_append rows44 _ pass44
-  apply rows_append rows45 _ pass45
-  apply rows_append rows46 _ pass46
-  apply rows_append rows47 _ pass47
-  apply rows_append rows48 _ pass48
-  apply rows_append rows49 _ pass49
-  apply rows_append rows50 _ pass50
-  apply rows_append rows51 _ pass51
-  apply rows_append rows52 _ pass52
-  apply rows_append rows53 _ pass53
-  apply rows_append rows54 _ pass54
-  apply rows_append rows55 _ pass55
-  apply rows_append rows56 _ pass56
-  apply rows_append rows57 _ pass57
-  apply rows_append rows58 _ pass58
-  apply rows_append rows59 _ pass59
+  apply qC rows0 _ pass0
+  apply qC rows1 _ pass1
+  apply qC rows2 _ pass2
+  apply qC rows3 _ pass3
+  apply qC rows4 _ pass4
+  apply qC rows5 _ pass5
+  apply qC rows6 _ pass6
+  apply qC rows7 _ pass7
+  apply qC rows8 _ pass8
+  apply qC rows9 _ pass9
+  apply qC rows10 _ pass10
+  apply qC rows11 _ pass11
+  apply qC rows12 _ pass12
+  apply qC rows13 _ pass13
+  apply qC rows14 _ pass14
+  apply qC rows15 _ pass15
+  apply qC rows16 _ pass16
+  apply qC rows17 _ pass17
+  apply qC rows18 _ pass18
+  apply qC rows19 _ pass19
+  apply qC rows20 _ pass20
+  apply qC rows21 _ pass21
+  apply qC rows22 _ pass22
+  apply qC rows23 _ pass23
+  apply qC rows24 _ pass24
+  apply qC rows25 _ pass25
+  apply qC rows26 _ pass26
+  apply qC rows27 _ pass27
+  apply qC rows28 _ pass28
+  apply qC rows29 _ pass29
+  apply qC rows30 _ pass30
+  apply qC rows31 _ pass31
+  apply qC rows32 _ pass32
+  apply qC rows33 _ pass33
+  apply qC rows34 _ pass34
+  apply qC rows35 _ pass35
+  apply qC rows36 _ pass36
+  apply qC rows37 _ pass37
+  apply qC rows38 _ pass38
+  apply qC rows39 _ pass39
+  apply qC rows40 _ pass40
+  apply qC rows41 _ pass41
+  apply qC rows42 _ pass42
+  apply qC rows43 _ pass43
+  apply qC rows44 _ pass44
+  apply qC rows45 _ pass45
+  apply qC rows46 _ pass46
+  apply qC rows47 _ pass47
+  apply qC rows48 _ pass48
+  apply qC rows49 _ pass49
+  apply qC rows50 _ pass50
+  apply qC rows51 _ pass51
+  apply qC rows52 _ pass52
+  apply qC rows53 _ pass53
+  apply qC rows54 _ pass54
+  apply qC rows55 _ pass55
+  apply qC rows56 _ pass56
+  apply qC rows57 _ pass57
+  apply qC rows58 _ pass58
+  apply qC rows59 _ pass59
   rfl
 
 end A282318.FiniteSieve
@@ -5642,7 +5642,7 @@ end A282318.FiniteSieve
 namespace A282318.FiniteSieve
 
 /-- Kernel-checked witnesses through the final bit of the last row. -/
-theorem certified_interval {n : ℕ} (hn : 10 < n) (top : n ≤ 8002736127) : Represents n := by
+theorem certified_interval {n : ℕ} (hn : 10 < n) (top : n ≤ 8002736127) : qK         n := by
   by_cases small : n < slack
   · exact small_sound hn small
   have size : allRows.length = 1908 := by decide +kernel
@@ -5651,7 +5651,7 @@ theorem certified_interval {n : ℕ} (hn : 10 < n) (top : n ≤ 8002736127) : Re
   norm_num [slack, width]
   omega
 
-theorem finite_theorem {n : ℕ} (hn : 10 < n) (top : n ≤ 8000000000) : Represents n :=
+theorem finite_theorem {n : ℕ} (hn : 10 < n) (top : n ≤ 8000000000) : qK n :=
   certified_interval hn (by omega)
 
 end A282318.FiniteSieve

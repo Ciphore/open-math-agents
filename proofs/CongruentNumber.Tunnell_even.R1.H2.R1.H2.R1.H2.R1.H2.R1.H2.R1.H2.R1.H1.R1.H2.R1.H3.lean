@@ -344,18 +344,18 @@ namespace CyclicCohomology
 noncomputable section
 open CategoryTheory
 universe u
-abbrev extensionSubgroup {G : Type u} [Group G] [TopologicalSpace G]
+abbrev qK {G : Type u} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (_hLK : L.toSubgroup ≤ K.toSubgroup) :
     Subgroup K.toSubgroup :=
   L.toSubgroup.subgroupOf K.toSubgroup
 noncomputable def extensionFixedRepresentation {G : Type} [Group G]
     [TopologicalSpace G] (A : Rep.{0} ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    Rep ℤ (K.toSubgroup ⧸ extensionSubgroup K L hLK) := by
+    (hnormal : (qK K L hLK).Normal) :
+    Rep ℤ (K.toSubgroup ⧸ qK                K L hLK) := by
   exact Rep.quotientToInvariants
     (Rep.res K.toSubgroup.subtype A)
-    (extensionSubgroup K L hLK)
+    (qK K L hLK)
 end
 end CyclicCohomology
 end
@@ -366,16 +366,16 @@ open CyclicCohomology
 noncomputable section
 universe u
 variable {G : Type u} [Group G] [TopologicalSpace G]
-def baseField (G : Type u) [Group G] [TopologicalSpace G] : ClosedSubgroup G where
+def zS (G : Type u) [Group G] [TopologicalSpace G] : ClosedSubgroup G where
   toSubgroup := ⊤
   isClosed' := isClosed_univ
 theorem le_baseField (K : ClosedSubgroup G) :
-    K.toSubgroup ≤ (baseField G).toSubgroup :=
+    K.toSubgroup ≤ (zS G).toSubgroup :=
   le_top
 structure FiniteAbstractField (G : Type u) [Group G] [TopologicalSpace G] where
   field : ClosedSubgroup G
-  finite : Finite ((baseField G).toSubgroup ⧸
-    extensionSubgroup (baseField G) field (le_baseField field))
+  finite : Finite ((zS G).toSubgroup ⧸
+    qK (zS G) field (le_baseField field))
 end
 end ClassFormation
 end
@@ -390,7 +390,7 @@ theorem mem_extensionSubgroup_iff
     {G : Type*} [Group G] [TopologicalSpace G]
     (K L : ClosedSubgroup G) (hLK : L.toSubgroup ≤ K.toSubgroup)
     (k : K.toSubgroup) :
-    k ∈ extensionSubgroup (G := G) K L hLK ↔ (k : G) ∈ L :=
+    k ∈ qK (G := G) K L hLK ↔ (k : G) ∈ L :=
   Iff.rfl
 end
 end KummerTheory
@@ -426,7 +426,7 @@ variable {G : IntegralRepGroupType} [Group G] [TopologicalSpace G]
 def extensionFixedRepresentationEquiv
     (A : Rep ℤ G) (K L : ClosedSubgroup G)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qK K L hLK).Normal) :
     (extensionFixedRepresentation A K L hLK hnormal).V ≃+
       ambientFixedAddSubgroup A L where
   toFun x := ⟨x.1, by
@@ -465,20 +465,20 @@ theorem finite_extension_trans
     (hPL : P.toSubgroup ≤ L.toSubgroup)
     (hLK : L.toSubgroup ≤ K.toSubgroup)
     [hPLfinite : Finite
-      (L.toSubgroup ⧸ extensionSubgroup L P hPL)]
+      (L.toSubgroup ⧸ qK L P hPL)]
     [hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)] :
-    Finite (K.toSubgroup ⧸ extensionSubgroup K P (hPL.trans hLK)) := by
+      (K.toSubgroup ⧸ qK K L hLK)] :
+    Finite (K.toSubgroup ⧸ qK                K P (hPL.trans hLK)) := by
   have hPL0 : P.toSubgroup.relIndex L.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite L.toSubgroup _
-      (extensionSubgroup L P hPL) hPLfinite
+      (qK L P hPL) hPLfinite
   have hLK0 : L.toSubgroup.relIndex K.toSubgroup ≠ 0 := by
     rw [Subgroup.relIndex]
     exact @Subgroup.index_ne_zero_of_finite K.toSubgroup _
-      (extensionSubgroup K L hLK) hLKfinite
+      (qK K L hLK) hLKfinite
   apply Nat.finite_of_card_ne_zero
-  change (extensionSubgroup K P (hPL.trans hLK)).index ≠ 0
+  change (qK K P (hPL.trans hLK)).index ≠ 0
   simpa [Subgroup.relIndex] using
     Subgroup.relIndex_ne_zero_trans hPL0 hLK0
 end FiniteGaloisSubextension
@@ -507,7 +507,7 @@ abbrev FiniteIdeleGroup :=
   FiniteIdeleGroupOf (𝓞 K) K
 abbrev InfiniteIdeleGroup :=
   (NumberField.InfiniteAdeleRing K)ˣ
-abbrev IdeleGroup :=
+abbrev qW :=
   InfiniteIdeleGroup K × FiniteIdeleGroup K
 namespace FiniteIdeleGroup
 variable {K}
@@ -520,7 +520,7 @@ end FiniteIdeleGroup
 namespace InfiniteIdeleGroup
 variable {K}
 end InfiniteIdeleGroup
-namespace IdeleGroup
+namespace qW
 variable {K}
 def finiteEquivFiniteAdeleUnitsOf
   (R : Type*) [CommRing R] [IsDedekindDomain R]
@@ -538,11 +538,11 @@ def finiteEquivFiniteAdeleUnits :
       (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K)ˣ :=
   finiteEquivFiniteAdeleUnitsOf (𝓞 K) K
 def equivAdeleRingUnits :
-    IdeleGroup K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
+    qW K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
   ((MulEquiv.refl (InfiniteIdeleGroup K)).prodCongr
       (finiteEquivFiniteAdeleUnits (K := K))).trans
     MulEquiv.prodUnits.symm
-end IdeleGroup
+end qW
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.PrincipalCore -/
@@ -551,17 +551,17 @@ open scoped NumberField
 open NumberField IsDedekindDomain
 noncomputable section
 variable (K : Type*) [Field K] [NumberField K]
-namespace IdeleGroup
-def principalIdele : Kˣ →* IdeleGroup K :=
+namespace qW
+def principalIdele : Kˣ →* qW K :=
   (equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
     (Units.map (algebraMap K (NumberField.AdeleRing (𝓞 K) K)))
 variable {K}
 variable (K)
-def principalSubgroup : Subgroup (IdeleGroup K) :=
+def principalSubgroup : Subgroup (qW K) :=
   (principalIdele K).range
-end IdeleGroup
+end qW
 abbrev IdeleClassGroup :=
-  IdeleGroup K ⧸ IdeleGroup.principalSubgroup K
+  qW K ⧸ qW.principalSubgroup K
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.BaseChange -/
@@ -573,39 +573,39 @@ variable
     (K L : Type*) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-abbrev RelativeAdeleRing :=
+abbrev qF :=
   NumberField.AdeleRing (𝓞 K) K ⊗[K] L
-abbrev RelativeIdeleGroup :=
-  (RelativeAdeleRing K L)ˣ
-namespace RelativeIdeleGroup
+abbrev qC :=
+  (qF K L)ˣ
+namespace qC
 instance baseAdeleRingNontrivial :
     Nontrivial (NumberField.AdeleRing (𝓞 K) K) :=
   Function.Injective.nontrivial
     (NumberField.AdeleRing.algebraMap_injective
       (R := 𝓞 K) (K := K))
-def adeleInclusion :
+def zK :
     NumberField.AdeleRing (𝓞 K) K →+*
-      RelativeAdeleRing K L :=
+      qF K L :=
   (Algebra.TensorProduct.includeLeft
     (R := K) (S := K)
     (A := NumberField.AdeleRing (𝓞 K) K) (B := L)).toRingHom
 def fieldInclusion :
-    L →+* RelativeAdeleRing K L :=
+    L →+* qF K L :=
   (Algebra.TensorProduct.includeRight
     (R := K) (A := NumberField.AdeleRing (𝓞 K) K)
     (B := L)).toRingHom
 def inclusion :
-    IdeleGroup K →* RelativeIdeleGroup K L :=
-  (Units.map (adeleInclusion K L)).comp
-    (IdeleGroup.equivAdeleRingUnits (K := K)).toMonoidHom
+    qW K →* qC K L :=
+  (Units.map (zK K L)).comp
+    (qW.equivAdeleRingUnits (K := K)).toMonoidHom
 def principalIdele :
-    Lˣ →* RelativeIdeleGroup K L :=
+    Lˣ →* qC K L :=
   Units.map (fieldInclusion K L)
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem inclusion_principalIdele
     (x : Kˣ) :
-    inclusion K L (IdeleGroup.principalIdele K x) =
+    inclusion K L (qW.principalIdele K x) =
       principalIdele K L
         (Units.map (algebraMap K L) x) := by
   apply Units.ext
@@ -621,8 +621,8 @@ theorem inclusion_principalIdele
         (algebraMap K L (x : K))
   simp
 def norm :
-    RelativeIdeleGroup K L →* IdeleGroup K :=
-  (IdeleGroup.equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
+    qC K L →* qW K :=
+  (qW.equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
     (Units.map
       (Algebra.norm
         (NumberField.AdeleRing (𝓞 K) K)))
@@ -650,9 +650,9 @@ omit [NumberField L] in
 @[simp]
 theorem norm_principalIdele (x : Lˣ) :
     norm K L (principalIdele K L x) =
-      IdeleGroup.principalIdele K
+      qW.principalIdele K
         (Units.map (Algebra.norm K) x) := by
-  apply (IdeleGroup.equivAdeleRingUnits (K := K)).injective
+  apply (qW.equivAdeleRingUnits (K := K)).injective
   apply Units.ext
   change
     Algebra.norm (NumberField.AdeleRing (𝓞 K) K)
@@ -662,9 +662,9 @@ theorem norm_principalIdele (x : Lˣ) :
   exact norm_fieldInclusion K L (x : L)
 def conjugation
     (σ : L ≃ₐ[K] L) :
-    RelativeAdeleRing K L ≃ₐ[
+    qF K L ≃ₐ[
       NumberField.AdeleRing (𝓞 K) K]
-      RelativeAdeleRing K L :=
+      qF K L :=
   Algebra.TensorProduct.congr AlgEquiv.refl σ
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
@@ -676,20 +676,20 @@ theorem conjugation_tmul
   rfl
 def conjugationIdele
     (σ : L ≃ₐ[K] L) :
-    RelativeIdeleGroup K L ≃*
-      RelativeIdeleGroup K L :=
+    qC K L ≃*
+      qC K L :=
   Units.mapEquiv (conjugation K L σ).toMulEquiv
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem conjugationIdele_coe
-    (σ : L ≃ₐ[K] L) (a : RelativeIdeleGroup K L) :
+    (σ : L ≃ₐ[K] L) (a : qC K L) :
     ((conjugationIdele K L σ a :
-      RelativeIdeleGroup K L) : RelativeAdeleRing K L) =
-      conjugation K L σ (a : RelativeAdeleRing K L) :=
+      qC K L) : qF K L) =
+      conjugation K L σ (a : qF K L) :=
   rfl
 omit [NumberField L] [FiniteDimensional K L] in
 theorem conjugation_one
-    (a : RelativeAdeleRing K L) :
+    (a : qF K L) :
     conjugation K L (1 : L ≃ₐ[K] L) a = a := by
   change
     Algebra.TensorProduct.congr
@@ -704,7 +704,7 @@ theorem conjugation_one
 omit [NumberField L] [FiniteDimensional K L] in
 theorem conjugation_mul
     (σ τ : L ≃ₐ[K] L)
-    (a : RelativeAdeleRing K L) :
+    (a : qF K L) :
     conjugation K L (σ * τ) a =
       conjugation K L σ (conjugation K L τ a) := by
   let e :
@@ -724,50 +724,50 @@ theorem conjugation_mul
         (Algebra.TensorProduct.congr e τ a)
   exact congrArg
     (fun f :
-      RelativeAdeleRing K L ≃ₐ[
+      qF K L ≃ₐ[
         NumberField.AdeleRing (𝓞 K) K]
-        RelativeAdeleRing K L ↦ f a) h
+        qF K L ↦ f a) h
 instance relativeIdeleMulAction :
-    MulAction (L ≃ₐ[K] L) (RelativeIdeleGroup K L) where
+    MulAction (L ≃ₐ[K] L) (qC K L) where
   smul σ a := conjugationIdele K L σ a
   one_smul a := by
     apply Units.ext
-    exact conjugation_one K L (a : RelativeAdeleRing K L)
+    exact conjugation_one K L (a : qF K L)
   mul_smul σ τ a := by
     apply Units.ext
     change conjugation K L (σ * τ)
-        (a : RelativeAdeleRing K L) =
+        (a : qF K L) =
       conjugation K L σ
-        (conjugation K L τ (a : RelativeAdeleRing K L))
+        (conjugation K L τ (a : qF K L))
     exact conjugation_mul K L σ τ _
 noncomputable abbrev relativeIdeleMulDistribMulAction :
-    MulDistribMulAction (L ≃ₐ[K] L) (RelativeIdeleGroup K L) where
+    MulDistribMulAction (L ≃ₐ[K] L) (qC K L) where
   __ := relativeIdeleMulAction K L
   smul_one σ := map_one (conjugationIdele K L σ)
   smul_mul σ a b := map_mul (conjugationIdele K L σ) a b
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem smul_def
-    (σ : L ≃ₐ[K] L) (a : RelativeIdeleGroup K L) :
+    (σ : L ≃ₐ[K] L) (a : qC K L) :
     σ • a = conjugationIdele K L σ a :=
   rfl
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem smul_inclusion
-    (σ : L ≃ₐ[K] L) (a : IdeleGroup K) :
+    (σ : L ≃ₐ[K] L) (a : qW K) :
     σ • inclusion K L a = inclusion K L a := by
   apply Units.ext
   change conjugation K L σ
       (algebraMap
         (NumberField.AdeleRing (𝓞 K) K)
-        (RelativeAdeleRing K L)
-        ((IdeleGroup.equivAdeleRingUnits (K := K) a :
+        (qF K L)
+        ((qW.equivAdeleRingUnits (K := K) a :
           (NumberField.AdeleRing (𝓞 K) K)ˣ) :
           NumberField.AdeleRing (𝓞 K) K)) =
     algebraMap
       (NumberField.AdeleRing (𝓞 K) K)
-      (RelativeAdeleRing K L)
-      ((IdeleGroup.equivAdeleRingUnits (K := K) a :
+      (qF K L)
+      ((qW.equivAdeleRingUnits (K := K) a :
         (NumberField.AdeleRing (𝓞 K) K)ˣ) :
         NumberField.AdeleRing (𝓞 K) K)
   exact (conjugation K L σ).commutes _
@@ -785,14 +785,14 @@ theorem smul_principalIdele
     1 ⊗ₜ[K] σ (x : L)
   rw [conjugation_tmul]
 def galoisAverage
-    (z : RelativeAdeleRing K L) :
-    RelativeAdeleRing K L :=
+    (z : qF K L) :
+    qF K L :=
   ((Fintype.card (L ≃ₐ[K] L) : K)⁻¹) •
     ∑ σ : L ≃ₐ[K] L, conjugation K L σ z
 omit [NumberField L] in
 theorem galoisAverage_eq_of_fixed
     [IsGalois K L]
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (hz : ∀ σ : L ≃ₐ[K] L,
       conjugation K L σ z = z) :
     galoisAverage K L z = z := by
@@ -808,7 +808,7 @@ theorem galoisAverage_tmul
     [IsGalois K L]
     (a : NumberField.AdeleRing (𝓞 K) K) (x : L) :
     galoisAverage K L (a ⊗ₜ[K] x) =
-      adeleInclusion K L
+      zK K L
         (a * algebraMap K
           (NumberField.AdeleRing (𝓞 K) K)
           ((Fintype.card (L ≃ₐ[K] L) : K)⁻¹ *
@@ -833,9 +833,9 @@ theorem galoisAverage_tmul
 omit [NumberField L] in
 theorem galoisAverage_mem_adeleInclusion_range
     [IsGalois K L]
-    (z : RelativeAdeleRing K L) :
+    (z : qF K L) :
     ∃ a : NumberField.AdeleRing (𝓞 K) K,
-      adeleInclusion K L a = galoisAverage K L z := by
+      zK             K L a = galoisAverage K L z := by
   induction z using TensorProduct.induction_on with
   | zero =>
       refine ⟨0, ?_⟩
@@ -856,18 +856,18 @@ theorem galoisAverage_mem_adeleInclusion_range
 omit [NumberField L] in
 theorem exists_adele_eq_of_galois_fixed
     [IsGalois K L]
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (hz : ∀ σ : L ≃ₐ[K] L,
       conjugation K L σ z = z) :
     ∃ a : NumberField.AdeleRing (𝓞 K) K,
-      adeleInclusion K L a = z := by
+      zK             K L a = z := by
   obtain ⟨a, ha⟩ :=
     galoisAverage_mem_adeleInclusion_range K L z
   exact ⟨a, ha.trans (galoisAverage_eq_of_fixed K L z hz)⟩
 def galoisFixedSubgroup :
-    Subgroup (RelativeIdeleGroup K L) := by
+    Subgroup (qC                 K L) := by
   letI := relativeIdeleMulDistribMulAction K L
-  exact FixedPoints.subgroup (L ≃ₐ[K] L) (RelativeIdeleGroup K L)
+  exact FixedPoints.subgroup (L ≃ₐ[K] L) (qC K L)
 omit [NumberField L] in
 theorem inclusion_range_eq_galoisFixedSubgroup
     [IsGalois K L] :
@@ -881,20 +881,20 @@ theorem inclusion_range_eq_galoisFixedSubgroup
     have hfixed :
         ∀ σ : L ≃ₐ[K] L,
           conjugation K L σ
-              (u : RelativeAdeleRing K L) =
-            (u : RelativeAdeleRing K L) := by
+              (u : qF K L) =
+            (u : qF                K L) := by
       intro σ
       exact congrArg Units.val (hu σ)
     obtain ⟨a, ha⟩ :=
       exists_adele_eq_of_galois_fixed K L
-        (u : RelativeAdeleRing K L) hfixed
+        (u : qF K L) hfixed
     have hfixedInv :
         ∀ σ : L ≃ₐ[K] L,
           conjugation K L σ
-              ((u⁻¹ : RelativeIdeleGroup K L) :
-                RelativeAdeleRing K L) =
-            ((u⁻¹ : RelativeIdeleGroup K L) :
-              RelativeAdeleRing K L) := by
+              ((u⁻¹ : qC K L) :
+                qF K L) =
+            ((u⁻¹ : qC K L) :
+              qF                K L) := by
       intro σ
       have huσ : conjugationIdele K L σ u = u := by
         simpa only [smul_def] using hu σ
@@ -903,20 +903,20 @@ theorem inclusion_range_eq_galoisFixedSubgroup
         rw [map_inv, huσ])
     obtain ⟨b, hb⟩ :=
       exists_adele_eq_of_galois_fixed K L
-        ((u⁻¹ : RelativeIdeleGroup K L) :
-          RelativeAdeleRing K L) hfixedInv
-    unfold adeleInclusion at ha hb
+        ((u⁻¹ : qC K L) :
+          qF K L) hfixedInv
+    unfold zK at ha hb
     change
       (Algebra.TensorProduct.includeLeft
         (R := K) (S := K)
         (A := NumberField.AdeleRing (𝓞 K) K) (B := L)) a =
-          (u : RelativeAdeleRing K L) at ha
+          (u : qF K L) at ha
     change
       (Algebra.TensorProduct.includeLeft
         (R := K) (S := K)
         (A := NumberField.AdeleRing (𝓞 K) K) (B := L)) b =
-          ((u⁻¹ : RelativeIdeleGroup K L) :
-            RelativeAdeleRing K L) at hb
+          ((u⁻¹ : qC K L) :
+            qF K L) at hb
     let q : (NumberField.AdeleRing (𝓞 K) K)ˣ :=
       { val := a
         inv := b
@@ -936,14 +936,14 @@ theorem inclusion_range_eq_galoisFixedSubgroup
               (FaithfulSMul.algebraMap_injective K L))
           rw [map_mul, hb, ha]
           exact u.inv_val }
-    refine ⟨(IdeleGroup.equivAdeleRingUnits
+    refine ⟨(qW.equivAdeleRingUnits
       (K := K)).symm q, ?_⟩
     apply Units.ext
-    change adeleInclusion K L (q :
+    change zK K L (q :
       NumberField.AdeleRing (𝓞 K) K) =
-        (u : RelativeAdeleRing K L)
+        (u : qF K L)
     exact ha
-end RelativeIdeleGroup
+end qC
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.GaloisNorm -/
@@ -951,13 +951,13 @@ section
 open scoped BigOperators TensorProduct
 open NumberField
 noncomputable section
-namespace RelativeIdeleGroup
+namespace qC
 universe u v w
 variable
     {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L]
-def normPolynomial
+def zk
     {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) : MvPolynomial ι K :=
   (-1 : MvPolynomial ι K) ^ Module.finrank K L *
@@ -966,9 +966,9 @@ def normPolynomial
 theorem eval_normPolynomial
     {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) (x : L) :
-    MvPolynomial.eval (b.repr x) (normPolynomial b) =
+    MvPolynomial.eval (b.repr x) (zk b) =
       Algebra.norm K x := by
-  rw [normPolynomial, map_mul, map_pow, map_neg, map_one,
+  rw [zk, map_mul, map_pow, map_neg, map_one,
     LinearMap.polyCharpoly_coeff_eval]
   exact ((Algebra.norm_apply K x).trans
     (LinearMap.det_eq_sign_charpoly_coeff
@@ -998,7 +998,7 @@ theorem eval_conjugatePolynomial
     _ = σ (∑ i, (b.repr x i) • b i) := by
       rw [map_sum]
     _ = σ x := by rw [b.sum_repr]
-def galoisProductPolynomial
+def zq
     {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) :
     MvPolynomial ι L :=
@@ -1009,15 +1009,15 @@ theorem eval_galoisProductPolynomial
     (b : Module.Basis ι K L) (x : L) :
     MvPolynomial.eval
         (fun i ↦ algebraMap K L (b.repr x i))
-        (galoisProductPolynomial b) =
+        (zq b) =
       ∏ σ : L ≃ₐ[K] L, σ x := by
-  simp [galoisProductPolynomial]
+  simp [zq]
 theorem map_normPolynomial_eq_galoisProductPolynomial
     [IsGalois K L] [Infinite K]
     {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) :
-    MvPolynomial.map (algebraMap K L) (normPolynomial b) =
-      galoisProductPolynomial b := by
+    MvPolynomial.map (algebraMap K L) (zk b) =
+      zq                      b := by
   apply MvPolynomial.funext_set
     (fun _ : ι ↦ Set.range (algebraMap K L))
   · intro i
@@ -1037,7 +1037,7 @@ theorem map_normPolynomial_eq_galoisProductPolynomial
     rw [MvPolynomial.eval_map]
     change MvPolynomial.eval₂ (algebraMap K L)
         ((algebraMap K L) ∘ fun i ↦ b.repr x i)
-        (normPolynomial b) =
+        (zk b) =
       _
     rw [← MvPolynomial.eval₂_comp]
     rw [eval_normPolynomial]
@@ -1071,14 +1071,14 @@ theorem eval₂_normPolynomial_baseChange
     (b : Module.Basis ι K L) (z : A ⊗[K] L) :
     MvPolynomial.eval₂ (algebraMap K A)
         ((Algebra.TensorProduct.basis A b).repr z)
-        (normPolynomial b) =
+        (zk b) =
       Algebra.norm A z := by
   have hcoeff := congrArg
       (fun p : Polynomial (MvPolynomial ι A) ↦ p.coeff 0)
       (LinearMap.polyCharpoly_baseChange
         (Algebra.lmul K L).toLinearMap b A)
   rw [Polynomial.coeff_map] at hcoeff
-  rw [normPolynomial, MvPolynomial.eval₂_mul,
+  rw [zk, MvPolynomial.eval₂_mul,
     MvPolynomial.eval₂_pow, MvPolynomial.eval₂_neg,
     MvPolynomial.eval₂_one]
   have heval :=
@@ -1093,7 +1093,7 @@ theorem eval₂_normPolynomial_baseChange
     LinearMap.det_eq_sign_charpoly_coeff,
     Module.finrank_baseChange]
   rfl
-def scalarConjugation
+def zP
     (A : Type*) [CommRing A] [Algebra K A]
     (σ : L ≃ₐ[K] L) :
     A ⊗[K] L →ₐ[A] A ⊗[K] L :=
@@ -1111,7 +1111,7 @@ theorem eval₂_conjugatePolynomial_baseChange
           (R := K) (S := K) (A := A) (B := L))
           ((Algebra.TensorProduct.basis A b).repr z i))
         (conjugatePolynomial b σ) =
-      scalarConjugation (K := K) (L := L) A σ z := by
+      zP                (K := K) (L := L) A σ z := by
   simp only [conjugatePolynomial, MvPolynomial.eval₂_sum,
     MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X,
     MvPolynomial.eval₂_C]
@@ -1121,19 +1121,19 @@ theorem eval₂_conjugatePolynomial_baseChange
           ((Algebra.TensorProduct.basis A b).repr z i) *
         (Algebra.TensorProduct.includeRight
           (R := K) (A := A) (B := L)) (σ (b i)) =
-        ∑ i, scalarConjugation (K := K) (L := L) A σ
+        ∑ i, zP (K := K) (L := L) A σ
           (((Algebra.TensorProduct.basis A b).repr z i) •
             Algebra.TensorProduct.basis A b i) := by
       apply Finset.sum_congr rfl
       intro i hi
-      simp [scalarConjugation, Algebra.TensorProduct.basis_apply,
+      simp [zP, Algebra.TensorProduct.basis_apply,
         Algebra.TensorProduct.tmul_mul_tmul,
         Algebra.smul_def]
-    _ = scalarConjugation (K := K) (L := L) A σ
+    _ = zP (K := K) (L := L) A σ
           (∑ i, ((Algebra.TensorProduct.basis A b).repr z i) •
             Algebra.TensorProduct.basis A b i) := by
       rw [map_sum]
-    _ = scalarConjugation (K := K) (L := L) A σ z := by
+    _ = zP                (K := K) (L := L) A σ z := by
       rw [(Algebra.TensorProduct.basis A b).sum_repr]
 theorem includeLeft_norm_eq_prod_scalarConjugations
     [IsGalois K L] [Infinite K]
@@ -1143,7 +1143,7 @@ theorem includeLeft_norm_eq_prod_scalarConjugations
       (R := K) (S := K) (A := A) (B := L))
         (Algebra.norm A z) =
       ∏ σ : L ≃ₐ[K] L,
-        scalarConjugation (K := K) (L := L) A σ z := by
+        zP                (K := K) (L := L) A σ z := by
   classical
   let b := Module.Free.chooseBasis K L
   let c : Module.Free.ChooseBasisIndex K L → A :=
@@ -1162,7 +1162,7 @@ theorem includeLeft_norm_eq_prod_scalarConjugations
   have hleft :
       MvPolynomial.eval₂ iR (fun i ↦ iL (c i))
           (MvPolynomial.map (algebraMap K L)
-            (normPolynomial b)) =
+            (zk b)) =
         iL (Algebra.norm A z) := by
     rw [MvPolynomial.eval₂_map]
     rw [← hmaps]
@@ -1170,10 +1170,10 @@ theorem includeLeft_norm_eq_prod_scalarConjugations
     rw [eval₂_normPolynomial_baseChange]
   have hright :
       MvPolynomial.eval₂ iR (fun i ↦ iL (c i))
-          (galoisProductPolynomial b) =
+          (zq b) =
         ∏ σ : L ≃ₐ[K] L,
-          scalarConjugation (K := K) (L := L) A σ z := by
-    rw [galoisProductPolynomial,
+          zP                (K := K) (L := L) A σ z := by
+    rw [zq,
       MvPolynomial.eval₂_prod]
     apply Finset.prod_congr rfl
     intro σ hσ
@@ -1181,22 +1181,22 @@ theorem includeLeft_norm_eq_prod_scalarConjugations
       (K := K) (L := L) A b σ z
   change iL (Algebra.norm A z) =
     ∏ σ : L ≃ₐ[K] L,
-      scalarConjugation (K := K) (L := L) A σ z
+      zP (K := K) (L := L) A σ z
   rw [← hright, ← hleft,
     map_normPolynomial_eq_galoisProductPolynomial b]
 omit [FiniteDimensional K L] in
 @[simp]
 theorem scalarConjugation_baseAdele_apply
     [NumberField K]
-    (σ : L ≃ₐ[K] L) (z : RelativeAdeleRing K L) :
-    scalarConjugation
+    (σ : L ≃ₐ[K] L) (z : qF K L) :
+    zP
         (NumberField.AdeleRing (𝓞 K) K) σ z =
       conjugation K L σ z :=
   rfl
 theorem adeleInclusion_norm_eq_prod_conjugates
     [NumberField K] [IsGalois K L]
-    (z : RelativeAdeleRing K L) :
-    adeleInclusion K L
+    (z : qF K L) :
+    zK K L
         (Algebra.norm
           (NumberField.AdeleRing (𝓞 K) K) z) =
       ∏ σ : L ≃ₐ[K] L, conjugation K L σ z := by
@@ -1213,7 +1213,7 @@ theorem adeleInclusion_norm_eq_prod_conjugates
       (NumberField.AdeleRing (𝓞 K) K) z)
 theorem inclusion_norm_eq_prod_conjugates
     [NumberField K] [IsGalois K L]
-    (a : RelativeIdeleGroup K L) :
+    (a : qC K L) :
     inclusion K L (norm K L a) =
       ∏ σ : L ≃ₐ[K] L, σ • a := by
   apply Units.ext
@@ -1221,8 +1221,8 @@ theorem inclusion_norm_eq_prod_conjugates
     Units.coe_map, Units.coe_prod,
     smul_def, conjugationIdele_coe]
   exact adeleInclusion_norm_eq_prod_conjugates
-    (K := K) (L := L) (a : RelativeAdeleRing K L)
-end RelativeIdeleGroup
+    (K := K) (L := L) (a : qF K L)
+end qC
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.LocalComponent -/
@@ -1251,9 +1251,9 @@ theorem infiniteAdeleComponentAlgHom_apply
     (a : NumberField.AdeleRing (𝓞 K) K) :
     infiniteAdeleComponentAlgHom v a = a.1 v :=
   rfl
-def relativeAdeleInfiniteComponent
+def qI
     (v : InfinitePlace K) :
-    RelativeAdeleRing K L →ₐ[K]
+    qF K L →ₐ[K]
       v.Completion ⊗[K] L :=
   Algebra.TensorProduct.map
     (infiniteAdeleComponentAlgHom v)
@@ -1263,10 +1263,10 @@ omit [NumberField L] [FiniteDimensional K L] in
 theorem relativeAdeleInfiniteComponent_tmul
     (v : InfinitePlace K)
     (a : NumberField.AdeleRing (𝓞 K) K) (x : L) :
-    relativeAdeleInfiniteComponent
+    qI
         (K := K) (L := L) v (a ⊗ₜ[K] x) =
       a.1 v ⊗ₜ[K] x := by
-  simp [relativeAdeleInfiniteComponent]
+  simp [qI]
 def finiteAdeleComponentAlgHom
     (v : HeightOneSpectrum (𝓞 K)) :
     NumberField.AdeleRing (𝓞 K) K →ₐ[K]
@@ -1288,9 +1288,9 @@ theorem finiteAdeleComponentAlgHom_apply
     finiteAdeleComponentAlgHom v a = a.2 v :=
   rfl
 omit [NumberField L] [FiniteDimensional K L] in
-def relativeAdeleFiniteComponent
+def qG
     (v : HeightOneSpectrum (𝓞 K)) :
-    RelativeAdeleRing K L →ₐ[K]
+    qF K L →ₐ[K]
       v.adicCompletion K ⊗[K] L :=
   Algebra.TensorProduct.map
     (finiteAdeleComponentAlgHom v)
@@ -1300,10 +1300,10 @@ omit [NumberField L] [FiniteDimensional K L] in
 theorem relativeAdeleFiniteComponent_tmul
     (v : HeightOneSpectrum (𝓞 K))
     (a : NumberField.AdeleRing (𝓞 K) K) (x : L) :
-    relativeAdeleFiniteComponent (K := K) (L := L) v
+    qG (K := K) (L := L) v
         (a ⊗ₜ[K] x) =
       a.2 v ⊗ₜ[K] x := by
-  simp [relativeAdeleFiniteComponent]
+  simp [qG]
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.Relative.Support -/
@@ -1317,28 +1317,28 @@ variable
     [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-abbrev RelativeAdeleBasisIndex :=
+abbrev qE :=
   Module.Free.ChooseBasisIndex K L
 noncomputable def relativeExtensionBasis :
-    Module.Basis (RelativeAdeleBasisIndex (K := K) (L := L)) K L :=
+    Module.Basis (qE (K := K) (L := L)) K L :=
   Module.Free.chooseBasis K L
 noncomputable def relativeAdeleBasis :
-    Module.Basis (RelativeAdeleBasisIndex (K := K) (L := L))
+    Module.Basis (qE (K := K) (L := L))
       (NumberField.AdeleRing (𝓞 K) K)
-      (RelativeAdeleRing K L) :=
+      (qF K L) :=
   Algebra.TensorProduct.basis
     (NumberField.AdeleRing (𝓞 K) K)
     (relativeExtensionBasis (K := K) (L := L))
 noncomputable def relativeAdeleCoefficient
-    (z : RelativeAdeleRing K L)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (z : qF K L)
+    (i : qE (K := K) (L := L)) :
     NumberField.AdeleRing (𝓞 K) K :=
   (relativeAdeleBasis (K := K) (L := L)).repr z i
 omit [NumberField L] in
 theorem relativeAdele_eq_sum_tmul_coefficients
-    (z : RelativeAdeleRing K L) :
+    (z : qF K L) :
     z =
-      ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∑ i : qE (K := K) (L := L),
         relativeAdeleCoefficient
             (K := K) (L := L) z i ⊗ₜ[K]
           relativeExtensionBasis (K := K) (L := L) i := by
@@ -1349,18 +1349,18 @@ theorem relativeAdele_eq_sum_tmul_coefficients
     Algebra.TensorProduct.tmul_mul_tmul, Algebra.smul_def] using
       (relativeAdeleBasis (K := K) (L := L)).sum_repr z
 omit [NumberField L] in
-theorem relativeAdeleFiniteComponent_eq_sum_tmul_coefficients
-    (z : RelativeAdeleRing K L)
+theorem zN
+    (z : qF K L)
     (w : HeightOneSpectrum (𝓞 K)) :
-    relativeAdeleFiniteComponent
+    qG
         (K := K) (L := L) w z =
-      ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∑ i : qE (K := K) (L := L),
         (relativeAdeleCoefficient
             (K := K) (L := L) z i).2 w ⊗ₜ[K]
           relativeExtensionBasis (K := K) (L := L) i := by
   have h :=
     congrArg
-      (relativeAdeleFiniteComponent
+      (qG
         (K := K) (L := L) w)
       (relativeAdele_eq_sum_tmul_coefficients
         (K := K) (L := L) z)
@@ -1368,17 +1368,17 @@ theorem relativeAdeleFiniteComponent_eq_sum_tmul_coefficients
     relativeAdeleFiniteComponent_tmul] using h
 omit [NumberField L] in
 theorem relativeAdeleInfiniteComponent_eq_sum_tmul_coefficients
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (w : InfinitePlace K) :
-    relativeAdeleInfiniteComponent
+    qI
         (K := K) (L := L) w z =
-      ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∑ i : qE (K := K) (L := L),
         (relativeAdeleCoefficient
             (K := K) (L := L) z i).1 w ⊗ₜ[K]
           relativeExtensionBasis (K := K) (L := L) i := by
   have h :=
     congrArg
-      (relativeAdeleInfiniteComponent
+      (qI
         (K := K) (L := L) w)
       (relativeAdele_eq_sum_tmul_coefficients
         (K := K) (L := L) z)
@@ -1403,7 +1403,7 @@ theorem mem_adeleNonIntegralPlaces_iff
     Set.Finite.mem_toFinset
       (finite_adeleNonIntegralPlaces (K := K) a)
 noncomputable def relativeAdeleCoefficientSupport
-    (z : RelativeAdeleRing K L) :
+    (z : qF K L) :
     Finset (HeightOneSpectrum (𝓞 K)) := by
   classical
   exact Finset.univ.biUnion fun i =>
@@ -1414,25 +1414,25 @@ noncomputable def relativeAdeleCoefficientSupport
 omit [NumberField L] in
 @[simp]
 theorem mem_relativeAdeleCoefficientSupport_iff
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (w : HeightOneSpectrum (𝓞 K)) :
     w ∈ relativeAdeleCoefficientSupport
         (K := K) (L := L) z ↔
-      ∃ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∃ i : qE (K := K) (L := L),
         (relativeAdeleCoefficient
             (K := K) (L := L) z i).2 w ∉
           w.adicCompletionIntegers K := by
   classical
   simp [relativeAdeleCoefficientSupport]
 omit [NumberField L] in
-def RelativeBasisIntegralAt
+def zT
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L) : Prop :=
   ∃ c :
-      RelativeAdeleBasisIndex (K := K) (L := L) →
+      qE (K := K) (L := L) →
         w.adicCompletionIntegers K,
     x =
-      ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∑ i : qE (K := K) (L := L),
         ((c i : w.adicCompletionIntegers K) :
             w.adicCompletion K) ⊗ₜ[K]
           relativeExtensionBasis (K := K) (L := L) i
@@ -1450,25 +1450,25 @@ variable
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
 noncomputable def relativeAdeleCoefficientLinearEquiv :
-    RelativeAdeleRing K L ≃ₗ[
+    qF K L ≃ₗ[
       NumberField.AdeleRing (𝓞 K) K]
-      (RelativeAdeleBasisIndex (K := K) (L := L) →
+      (qE (K := K) (L := L) →
         NumberField.AdeleRing (𝓞 K) K) :=
   (relativeAdeleBasis (K := K) (L := L)).equivFun
 noncomputable def relativeAdeleOfCoefficients
     (a :
-      RelativeAdeleBasisIndex (K := K) (L := L) →
+      qE (K := K) (L := L) →
         NumberField.AdeleRing (𝓞 K) K) :
-    RelativeAdeleRing K L :=
+    qF K L :=
   (relativeAdeleCoefficientLinearEquiv
     (K := K) (L := L)).symm a
 omit [NumberField L] in
 @[simp]
 theorem relativeAdeleCoefficient_ofCoefficients
     (a :
-      RelativeAdeleBasisIndex (K := K) (L := L) →
+      qE (K := K) (L := L) →
         NumberField.AdeleRing (𝓞 K) K)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     relativeAdeleCoefficient
         (K := K) (L := L)
         (relativeAdeleOfCoefficients
@@ -1497,7 +1497,7 @@ def tateNorm (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
 def sigmaMinusOne (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) (a : A) : A :=
   σ • a * a⁻¹
-def fixedSubgroup (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
+def qa (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A where
   carrier := {a | ∀ g : G, g • a = a}
   one_mem' := by
@@ -1555,146 +1555,146 @@ def sigmaMinusOneHom (σ : G) : A →* A where
   toFun := sigmaMinusOne G A σ
   map_one' := by simp [sigmaMinusOne, MulDistribMulAction.smul_one]
   map_mul' := sigmaMinusOne_mul (G := G) (A := A) σ
-def tateNormSubgroup (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+def zB (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A :=
   MonoidHom.range (tateNormHom (G := G) (A := A))
-def normKernelSubgroup (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+def qV (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Subgroup A :=
   MonoidHom.ker (tateNormHom (G := G) (A := A))
-def augmentationSubgroup (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
+def zJ (G : Type uG) (A : Type uA) [Group G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) : Subgroup A :=
   MonoidHom.range (sigmaMinusOneHom (G := G) (A := A) σ)
-def HerbrandH0 (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+def qT (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] : Type uA :=
-  fixedSubgroup G A ⧸ (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)
-def HerbrandHMinusOne (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
+  qa G A ⧸ (zB G A).subgroupOf (qa G A)
+def qO (G : Type uG) (A : Type uA) [Group G] [Fintype G] [CommGroup A]
     [MulDistribMulAction G A] (σ : G) : Type uA :=
-  normKernelSubgroup G A ⧸ (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)
+  qV G A ⧸ (zJ G A σ).subgroupOf (qV G A)
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-instance herbrandH0CommGroup : CommGroup (HerbrandH0 G A) := by
-  unfold HerbrandH0
+instance herbrandH0CommGroup : CommGroup (qT         G A) := by
+  unfold qT
   infer_instance
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 instance herbrandHMinusOneCommGroup (σ : G) :
-    CommGroup (HerbrandHMinusOne G A σ) := by
-  unfold HerbrandHMinusOne
+    CommGroup (qO                G A σ) := by
+  unfold qO
   infer_instance
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-def HerbrandH0.equiv :
-    HerbrandH0 G A ≃*
-      fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A) := by
+def qT.equiv :
+    qT G A ≃*
+      qa G A ⧸
+        (zB               G A).subgroupOf (qa            G A) := by
   change
-    (fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)) ≃*
-      fixedSubgroup G A ⧸
-        (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)
+    (qa G A ⧸
+        (zB G A).subgroupOf (qa G A)) ≃*
+      qa G A ⧸
+        (zB G A).subgroupOf (qa G A)
   exact MulEquiv.refl _
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-def HerbrandHMinusOne.equiv (σ : G) :
-    HerbrandHMinusOne G A σ ≃*
-      normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A) := by
+def qO.equiv (σ : G) :
+    qO G A σ ≃*
+      qV G A ⧸
+        (zJ                   G A σ).subgroupOf (qV                 G A) := by
   change
-    (normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)) ≃*
-      normKernelSubgroup G A ⧸
-        (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)
+    (qV G A ⧸
+        (zJ G A σ).subgroupOf (qV G A)) ≃*
+      qV G A ⧸
+        (zJ G A σ).subgroupOf (qV G A)
   exact MulEquiv.refl _
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-def HerbrandH0.mk : fixedSubgroup G A →* HerbrandH0 G A := by
-  unfold HerbrandH0
+def qT.mk         : qa            G A →* qT         G A := by
+  unfold qT
   exact QuotientGroup.mk'
-    ((tateNormSubgroup G A).subgroupOf (fixedSubgroup G A))
+    ((zB G A).subgroupOf (qa G A))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-def HerbrandHMinusOne.mk (σ : G) :
-    normKernelSubgroup G A →* HerbrandHMinusOne G A σ := by
-  unfold HerbrandHMinusOne
+def qO.mk (σ : G) :
+    qV                 G A →* qO                G A σ := by
+  unfold qO
   exact QuotientGroup.mk'
-    ((augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A))
+    ((zJ G A σ).subgroupOf (qV G A))
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 @[simp]
-theorem HerbrandH0.equiv_mk (a : fixedSubgroup G A) :
-    HerbrandH0.equiv (G := G) (A := A) (HerbrandH0.mk a) =
+theorem qT.equiv_mk (a : qa G A) :
+    qT.equiv (G := G) (A := A) (qT.mk a) =
       QuotientGroup.mk a := by
   rfl
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 @[simp]
-theorem HerbrandHMinusOne.equiv_mk (σ : G) (a : normKernelSubgroup G A) :
-    HerbrandHMinusOne.equiv (G := G) (A := A) σ
-        (HerbrandHMinusOne.mk σ a) =
+theorem qO.equiv_mk (σ : G) (a : qV G A) :
+    qO.equiv (G := G) (A := A) σ
+        (qO.mk σ a) =
       QuotientGroup.mk a := by
   rfl
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-theorem HerbrandH0.mk_surjective :
-    Function.Surjective (HerbrandH0.mk (G := G) (A := A)) := by
+theorem qT.mk_surjective :
+    Function.Surjective (qT.mk         (G := G) (A := A)) := by
   intro q
   obtain ⟨a, ha⟩ := QuotientGroup.mk'_surjective
-    ((tateNormSubgroup G A).subgroupOf (fixedSubgroup G A))
-    (HerbrandH0.equiv (G := G) (A := A) q)
-  refine ⟨a, (HerbrandH0.equiv (G := G) (A := A)).injective ?_⟩
-  rw [HerbrandH0.equiv_mk]
+    ((zB G A).subgroupOf (qa G A))
+    (qT.equiv (G := G) (A := A) q)
+  refine ⟨a, (qT.equiv (G := G) (A := A)).injective ?_⟩
+  rw [qT.equiv_mk]
   exact ha
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
-theorem HerbrandHMinusOne.mk_surjective (σ : G) :
-    Function.Surjective (HerbrandHMinusOne.mk (G := G) (A := A) σ) := by
+theorem qO.mk_surjective (σ : G) :
+    Function.Surjective (qO.mk                (G := G) (A := A) σ) := by
   intro q
   obtain ⟨a, ha⟩ := QuotientGroup.mk'_surjective
-    ((augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A))
-    (HerbrandHMinusOne.equiv (G := G) (A := A) σ q)
-  refine ⟨a, (HerbrandHMinusOne.equiv (G := G) (A := A) σ).injective ?_⟩
-  rw [HerbrandHMinusOne.equiv_mk]
+    ((zJ G A σ).subgroupOf (qV G A))
+    (qO.equiv (G := G) (A := A) σ q)
+  refine ⟨a, (qO.equiv (G := G) (A := A) σ).injective ?_⟩
+  rw [qO.equiv_mk]
   exact ha
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 @[simp]
-theorem HerbrandH0.mk_eq_one_iff (a : fixedSubgroup G A) :
-    HerbrandH0.mk a = 1 ↔ (a : A) ∈ tateNormSubgroup G A := by
+theorem qT.mk_eq_one_iff (a : qa G A) :
+    qT.mk         a = 1 ↔ (a : A) ∈ zB               G A := by
   constructor
   · intro h
     have hraw :
         (QuotientGroup.mk a :
-          fixedSubgroup G A ⧸
-            (tateNormSubgroup G A).subgroupOf (fixedSubgroup G A)) = 1 := by
-      simpa only [HerbrandH0.equiv_mk, map_one] using
-        congrArg (HerbrandH0.equiv (G := G) (A := A)) h
+          qa G A ⧸
+            (zB               G A).subgroupOf (qa            G A)) = 1 := by
+      simpa only [qT.equiv_mk, map_one] using
+        congrArg (qT.equiv (G := G) (A := A)) h
     simpa only [Subgroup.mem_subgroupOf] using
       (QuotientGroup.eq_one_iff a).1 hraw
   · intro h
-    apply (HerbrandH0.equiv (G := G) (A := A)).injective
-    rw [HerbrandH0.equiv_mk, map_one]
+    apply (qT.equiv (G := G) (A := A)).injective
+    rw [qT.equiv_mk, map_one]
     apply (QuotientGroup.eq_one_iff a).2
     simpa only [Subgroup.mem_subgroupOf] using h
 omit [CommGroup B] [CommGroup C]
     [MulDistribMulAction G B] [MulDistribMulAction G C] in
 @[simp]
-theorem HerbrandHMinusOne.mk_eq_one_iff (σ : G)
-    (a : normKernelSubgroup G A) :
-    HerbrandHMinusOne.mk σ a = 1 ↔
-      (a : A) ∈ augmentationSubgroup G A σ := by
+theorem qO.mk_eq_one_iff (σ : G)
+    (a : qV G A) :
+    qO.mk σ a = 1 ↔
+      (a : A) ∈ zJ                   G A σ := by
   constructor
   · intro h
     have hraw :
         (QuotientGroup.mk a :
-          normKernelSubgroup G A ⧸
-            (augmentationSubgroup G A σ).subgroupOf (normKernelSubgroup G A)) = 1 := by
-      simpa only [HerbrandHMinusOne.equiv_mk, map_one] using
-        congrArg (HerbrandHMinusOne.equiv (G := G) (A := A) σ) h
+          qV G A ⧸
+            (zJ                   G A σ).subgroupOf (qV                 G A)) = 1 := by
+      simpa only [qO.equiv_mk, map_one] using
+        congrArg (qO.equiv (G := G) (A := A) σ) h
     simpa only [Subgroup.mem_subgroupOf] using
       (QuotientGroup.eq_one_iff a).1 hraw
   · intro h
-    apply (HerbrandHMinusOne.equiv (G := G) (A := A) σ).injective
-    rw [HerbrandHMinusOne.equiv_mk, map_one]
+    apply (qO.equiv (G := G) (A := A) σ).injective
+    rw [qO.equiv_mk, map_one]
     apply (QuotientGroup.eq_one_iff a).2
     simpa only [Subgroup.mem_subgroupOf] using h
 end Herbrand
@@ -1760,7 +1760,7 @@ private theorem repSigmaMinusOne_toMul
 private def fixedCyclesAddEquiv :
     LinearMap.ker
         (groupCohomology.d₀₁ (Rep.ofMulDistribMulAction G A)).hom ≃+
-      Additive (fixedSubgroup G A) where
+      Additive (qa G A) where
   toFun x :=
     Additive.ofMul
       ⟨x.1.toMul, by
@@ -1789,7 +1789,7 @@ private def fixedCyclesAddEquiv :
     rfl
 noncomputable def tateH0IsoHerbrandH0 :
     tateCohomology (Rep.ofMulDistribMulAction G A) 0 ≅
-      ModuleCat.of ℤ (Additive (HerbrandH0 G A)) := by
+      ModuleCat.of ℤ (Additive (qT         G A)) := by
   let M := Rep.ofMulDistribMulAction G A
   let S : ShortComplex (ModuleCat ℤ) :=
     ShortComplex.mk M.norm.toModuleCatHom (groupCohomology.d₀₁ M)
@@ -1804,8 +1804,8 @@ noncomputable def tateH0IsoHerbrandH0 :
     (eKOwner ≪≫
       ((fixedCyclesAddEquiv (G := G) (A := A)).toIntLinearEquiv
         (modM := inferInstance) (modM₂ := inferInstance)).toModuleIso).toLinearEquiv
-  let q : Additive (fixedSubgroup G A) →+ Additive (HerbrandH0 G A) :=
-    MonoidHom.toAdditive (HerbrandH0.mk (G := G) (A := A))
+  let q : Additive (qa G A) →+ Additive (qT G A) :=
+    MonoidHom.toAdditive (qT.mk (G := G) (A := A))
   have hboundary :
       (LinearMap.range S.moduleCatToCycles).map eK.toLinearMap =
         q.ker.toIntSubmodule := by
@@ -1816,17 +1816,17 @@ noncomputable def tateH0IsoHerbrandH0 :
       change Additive A at a
       change q (eK (S.moduleCatToCycles a)) = 0
       apply Additive.ofMul.injective
-      change HerbrandH0.mk _ = 1
-      apply (HerbrandH0.mk_eq_one_iff _).2
+      change qT.mk _ = 1
+      apply (qT.mk_eq_one_iff _).2
       refine ⟨a.toMul, ?_⟩
       dsimp [eK, fixedCyclesAddEquiv, S, M]
       exact (repNorm_toMul (G := G) (A := A) a).symm
     · intro hx
       change q x = 0 at hx
-      have hx' : HerbrandH0.mk x.toMul = 1 := by
+      have hx' : qT.mk         x.toMul = 1 := by
         apply Additive.ofMul.injective
         exact hx
-      rcases (HerbrandH0.mk_eq_one_iff x.toMul).1 hx' with ⟨a, ha⟩
+      rcases (qT.mk_eq_one_iff x.toMul).1 hx' with ⟨a, ha⟩
       refine ⟨eK.symm x, ?_, eK.apply_symm_apply x⟩
       refine ⟨Additive.ofMul a, ?_⟩
       apply eK.injective
@@ -1849,14 +1849,14 @@ noncomputable def tateH0IsoHerbrandH0 :
     (Submodule.Quotient.equiv (LinearMap.range S.moduleCatToCycles)
       q.ker.toIntSubmodule eK hboundary).trans
       ((QuotientAddGroup.quotientKerEquivOfSurjective q
-        (HerbrandH0.mk_surjective (G := G) (A := A))).toIntLinearEquiv
+        (qT.mk_surjective (G := G) (A := A))).toIntLinearEquiv
           (modM₂ := inferInstance))
   exact TateCohomology.isoZeroBoundary M ≪≫
     S.moduleCatHomologyIso ≪≫ eQ.toModuleIso
 private def normKernelCyclesAddEquiv :
     LinearMap.ker
         (Rep.ofMulDistribMulAction G A).norm.toModuleCatHom.hom ≃+
-      Additive (normKernelSubgroup G A) where
+      Additive (qV G A) where
   toFun x :=
     let a : Additive A := x.1
     Additive.ofMul
@@ -1898,7 +1898,7 @@ private noncomputable def tateHMinusOneIsoHerbrandHMinusOne_of_commGroup
     [MulDistribMulAction G A]
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) :
     tateCohomology (Rep.ofMulDistribMulAction G A) (-1) ≅
-      ModuleCat.of ℤ (Additive (HerbrandHMinusOne G A σ)) := by
+      ModuleCat.of ℤ (Additive (qO                G A σ)) := by
   let M := Rep.ofMulDistribMulAction G A
   let S := Rep.FiniteCyclicGroup.subCompNormHom M σ
   let eKOwner :
@@ -1911,9 +1911,9 @@ private noncomputable def tateHMinusOneIsoHerbrandHMinusOne_of_commGroup
     (eKOwner ≪≫
       ((normKernelCyclesAddEquiv (G := G) (A := A)).toIntLinearEquiv
         (modM := inferInstance) (modM₂ := inferInstance)).toModuleIso).toLinearEquiv
-  let q : Additive (normKernelSubgroup G A) →+
-      Additive (HerbrandHMinusOne G A σ) :=
-    MonoidHom.toAdditive (HerbrandHMinusOne.mk (G := G) (A := A) σ)
+  let q : Additive (qV G A) →+
+      Additive (qO G A σ) :=
+    MonoidHom.toAdditive (qO.mk (G := G) (A := A) σ)
   have hboundary :
       (LinearMap.range S.moduleCatToCycles).map eK.toLinearMap =
         q.ker.toIntSubmodule := by
@@ -1924,18 +1924,18 @@ private noncomputable def tateHMinusOneIsoHerbrandHMinusOne_of_commGroup
       change Additive A at a
       change q (eK (S.moduleCatToCycles a)) = 0
       apply Additive.ofMul.injective
-      change HerbrandHMinusOne.mk σ _ = 1
-      apply (HerbrandHMinusOne.mk_eq_one_iff σ _).2
+      change qO.mk σ _ = 1
+      apply (qO.mk_eq_one_iff σ _).2
       refine ⟨a.toMul, ?_⟩
       dsimp [eK, normKernelCyclesAddEquiv, S, M]
       exact (repSigmaMinusOne_toMul
         (G := G) (A := A) σ a).symm
     · intro hx
       change q x = 0 at hx
-      have hx' : HerbrandHMinusOne.mk σ x.toMul = 1 := by
+      have hx' : qO.mk                σ x.toMul = 1 := by
         apply Additive.ofMul.injective
         exact hx
-      rcases (HerbrandHMinusOne.mk_eq_one_iff σ x.toMul).1 hx' with ⟨a, ha⟩
+      rcases (qO.mk_eq_one_iff σ x.toMul).1 hx' with ⟨a, ha⟩
       refine ⟨eK.symm x, ?_, eK.apply_symm_apply x⟩
       refine ⟨Additive.ofMul a, ?_⟩
       apply eK.injective
@@ -1951,14 +1951,14 @@ private noncomputable def tateHMinusOneIsoHerbrandHMinusOne_of_commGroup
     (Submodule.Quotient.equiv (LinearMap.range S.moduleCatToCycles)
       q.ker.toIntSubmodule eK hboundary).trans
       ((QuotientAddGroup.quotientKerEquivOfSurjective q
-        (HerbrandHMinusOne.mk_surjective (G := G) (A := A) σ)).toIntLinearEquiv
+        (qO.mk_surjective (G := G) (A := A) σ)).toIntLinearEquiv
           (modM₂ := inferInstance))
   exact TateCohomology.isoFiniteCyclicNegOne M σ hgen ≪≫
     S.moduleCatHomologyIso ≪≫ eQ.toModuleIso
 noncomputable def tateHMinusOneIsoHerbrandHMinusOne
     (σ : G) (hgen : ∀ g : G, g ∈ Subgroup.zpowers σ) :
     tateCohomology (Rep.ofMulDistribMulAction G A) (-1) ≅
-      ModuleCat.of ℤ (Additive (HerbrandHMinusOne G A σ)) := by
+      ModuleCat.of ℤ (Additive (qO                G A σ)) := by
   letI : IsCyclic G := ⟨⟨σ, hgen⟩⟩
   letI : CommGroup G := IsCyclic.commGroup
   exact tateHMinusOneIsoHerbrandHMinusOne_of_commGroup σ hgen
@@ -2252,7 +2252,7 @@ private theorem baseToExtensionCompletion_norm
   rw [UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs,
     WithAbs.norm_eq_apply_ofAbs, WithAbs.ofAbs_algebraMap]
   exact hw x.ofAbs
-private theorem baseToExtensionCompletion_isometry
+private theorem zn
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
@@ -2264,14 +2264,14 @@ noncomputable def completionMap
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
     vK.Completion →+* wL.Completion :=
-  (baseToExtensionCompletion_isometry vK wL hw).extensionHom
+  (zn vK wL hw).extensionHom
 private theorem completionMap_withAbs_coe
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) (x : WithAbs vK) :
     completionMap vK wL hw (x : vK.Completion) =
       baseToExtensionCompletion vK wL x :=
-  (baseToExtensionCompletion_isometry vK wL hw).extensionHom_coe x
+  (zn vK wL hw).extensionHom_coe x
 @[simp]
 theorem completionMap_coe
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
@@ -2290,7 +2290,7 @@ theorem completionMap_isometry
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
     Isometry (completionMap vK wL hw) :=
-  (baseToExtensionCompletion_isometry vK wL hw).completion_extension
+  (zn vK wL hw).completion_extension
 noncomputable abbrev completionAlgebra
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
@@ -2577,7 +2577,7 @@ private theorem ostrowski_restrictRat_exists_real_rpow_eq_of_not_isNonarchimedea
         ((ostrowski_restrictRatAbsoluteValue (K := K) v).nonneg q)
         hc_pos.ne').2 (hc q).symm
     exact hq.symm
-private theorem ostrowski_exists_rat_pos_rpow_lt
+private theorem zv
     {s ε : ℝ} (hs : 0 < s) (hε : 0 < ε) :
     ∃ δ : ℚ, (0 : ℚ) < δ ∧ ((δ : ℝ) ^ s < ε) := by
   let η : ℝ := ε ^ s⁻¹
@@ -2593,7 +2593,7 @@ private theorem ostrowski_exists_rat_pos_rpow_lt
       rw [← Real.rpow_mul (le_of_lt hε)]
       rw [inv_mul_cancel₀ hs.ne', Real.rpow_one]
     simpa [hηpow] using hlt
-private theorem ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+private theorem zD
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (s : ℝ)
     (hnorm : ∀ q : ℚ,
@@ -2604,7 +2604,7 @@ private theorem ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
   change v (q : K) = ‖(q : ℝ)‖ ^ s
   rw [← ostrowski_restrictRatAbsoluteValue_apply (K := K) v q, hnorm q]
   rw [Rat.AbsoluteValue.real_eq_abs, Real.norm_eq_abs, Rat.cast_abs]
-private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+private def qD
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (s : ℝ) (hs : 0 < s)
     (hnorm : ∀ q : ℚ,
@@ -2615,7 +2615,7 @@ private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
   val n := Rat.castHom (WithAbs v) (u n)
   property := by
     intro ε hε
-    obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+    obtain ⟨δ, hδ0, hδε⟩ := zv hs hε
     obtain ⟨N, hN⟩ := u.2 δ hδ0
     refine ⟨N, fun j hj => ?_⟩
     have hsource : abs (u j - u N) < δ := hN j hj
@@ -2630,7 +2630,7 @@ private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
           = ‖Rat.castHom (WithAbs v) (u j - u N)‖ := by
             rw [map_sub]
       _ = ‖((u j - u N : ℚ) : ℝ)‖ ^ s :=
-          ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+          zD
             (K := K) v s hnorm (u j - u N)
       _ = ((abs (u j - u N) : ℚ) : ℝ) ^ s := by
           rw [Real.norm_eq_abs, Rat.cast_abs]
@@ -2642,10 +2642,10 @@ private theorem ostrowski_ratCauSeqMapWithAbs_zero_of_real_rpow
     (hnorm : ∀ q : ℚ,
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qD
       (K := K) v s hs hnorm (0 : CauSeq ℚ (abs : ℚ → ℚ)) = 0 := by
   ext n
-  simp [ostrowski_ratCauSeqMapWithAbs_of_real_rpow]
+  simp [qD]
 @[simp]
 private theorem ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -2653,10 +2653,10 @@ private theorem ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow
     (hnorm : ∀ q : ℚ,
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qD
       (K := K) v s hs hnorm (1 : CauSeq ℚ (abs : ℚ → ℚ)) = 1 := by
   ext n
-  simp [ostrowski_ratCauSeqMapWithAbs_of_real_rpow]
+  simp [qD]
 @[simp]
 private theorem ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -2665,11 +2665,11 @@ private theorem ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     (u t : CauSeq ℚ (abs : ℚ → ℚ)) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qD
       (K := K) v s hs hnorm (u + t) =
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qD
           (K := K) v s hs hnorm u +
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qD
           (K := K) v s hs hnorm t := by
   ext n
   change Rat.castHom (WithAbs v) (u n + t n) =
@@ -2683,11 +2683,11 @@ private theorem ostrowski_ratCauSeqMapWithAbs_mul_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     (u t : CauSeq ℚ (abs : ℚ → ℚ)) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qD
       (K := K) v s hs hnorm (u * t) =
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qD
           (K := K) v s hs hnorm u *
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qD
           (K := K) v s hs hnorm t := by
   ext n
   change Rat.castHom (WithAbs v) (u n * t n) =
@@ -2700,12 +2700,12 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     {u t : CauSeq ℚ (abs : ℚ → ℚ)} (hut : u ≈ t) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qD
       (K := K) v s hs hnorm u ≈
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qD
           (K := K) v s hs hnorm t := by
   intro ε hε
-  obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+  obtain ⟨δ, hδ0, hδε⟩ := zv hs hε
   obtain ⟨N, hN⟩ := hut δ hδ0
   refine ⟨N, fun j hj => ?_⟩
   have hsource : abs ((u - t) j) < δ := hN j hj
@@ -2715,9 +2715,9 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
       ((abs ((u - t) j) : ℚ) : ℝ) ^ s < (δ : ℝ) ^ s :=
     Real.rpow_lt_rpow (by positivity) hsource_real hs
   calc
-    ‖((ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    ‖((qD
         (K := K) v s hs hnorm u -
-      ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+      qD
         (K := K) v s hs hnorm t) j)‖
         = ‖Rat.castHom (WithAbs v) ((u - t) j)‖ := by
           change ‖Rat.castHom (WithAbs v) (u j) - Rat.castHom (WithAbs v) (t j)‖ =
@@ -2725,12 +2725,12 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
           exact (congrArg (fun z : WithAbs v => ‖z‖)
             ((Rat.castHom (WithAbs v)).map_sub (u j) (t j))).symm
     _ = ‖(((u - t) j : ℚ) : ℝ)‖ ^ s :=
-        ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+        zD
           (K := K) v s hnorm ((u - t) j)
     _ = ((abs ((u - t) j) : ℚ) : ℝ) ^ s := by
         rw [Real.norm_eq_abs, Rat.cast_abs]
     _ < ε := hpow.trans hδε
-private theorem ostrowski_cauSeq_isComplete_withAbs_of_complete
+private theorem zf
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hcomplete : CompleteSpace (WithAbs v)) :
     CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) := by
@@ -2774,13 +2774,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         Rat.AbsoluteValue.real q ^ s) :
     CauSeq.Completion.Cauchy (abs : ℚ → ℚ) →+* WithAbs v := by
   letI : CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) :=
-    ostrowski_cauSeq_isComplete_withAbs_of_complete v hcomplete
+    zf v hcomplete
   exact
     { toFun := fun x =>
         Quotient.liftOn x
           (fun u =>
             CauSeq.lim
-              (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+              (qD
                 (K := K) v s hs hnorm u))
           (fun u t hut =>
             CauSeq.lim_eq_lim_of_equiv
@@ -2788,14 +2788,14 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
                 (K := K) v s hs hnorm hut))
       map_zero' := by
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm (0 : CauSeq ℚ (abs : ℚ → ℚ))) = 0
         rw [ostrowski_ratCauSeqMapWithAbs_zero_of_real_rpow]
         change CauSeq.lim (CauSeq.const (norm : WithAbs v → ℝ) 0) = 0
         rw [CauSeq.lim_const]
       map_one' := by
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm (1 : CauSeq ℚ (abs : ℚ → ℚ))) = 1
         rw [ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow]
         change CauSeq.lim (CauSeq.const (norm : WithAbs v → ℝ) 1) = 1
@@ -2805,13 +2805,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         refine Quotient.inductionOn₂ x y ?_
         intro u t
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm (u + t)) =
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qD
               (K := K) v s hs hnorm u) +
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qD
               (K := K) v s hs hnorm t)
         rw [ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow,
           ← CauSeq.lim_add]
@@ -2820,13 +2820,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         refine Quotient.inductionOn₂ x y ?_
         intro u t
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm (u * t)) =
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qD
               (K := K) v s hs hnorm u) *
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qD
               (K := K) v s hs hnorm t)
         rw [ostrowski_ratCauSeqMapWithAbs_mul_of_real_rpow,
           ← CauSeq.lim_mul_lim] }
@@ -2853,32 +2853,32 @@ private theorem ostrowski_ratCauSeqCompletionEmbedding_norm_mk_of_real_rpow
       (K := K) v hcomplete s hs hnorm (CauSeq.Completion.mk u)‖ =
       ‖Real.mk u‖ ^ s := by
   let : CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) :=
-    ostrowski_cauSeq_isComplete_withAbs_of_complete v hcomplete
+    zf v hcomplete
   change ‖CauSeq.lim
-      (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+      (qD
         (K := K) v s hs hnorm u)‖ = ‖Real.mk u‖ ^ s
   have hK :
       Tendsto
         (fun n =>
-          ‖ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          ‖qD
             (K := K) v s hs hnorm u n‖)
         atTop
         (nhds ‖CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm u)‖) :=
     tendsto_norm.comp
       (CauSeq.tendsto_limit
-        (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        (qD
           (K := K) v s hs hnorm u))
   have hK' :
       Tendsto (fun n => ‖(u n : ℝ)‖ ^ s) atTop
         (nhds ‖CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qD
             (K := K) v s hs hnorm u)‖) := by
     convert hK using 1
     ext n
     change ‖(u n : ℝ)‖ ^ s = ‖Rat.castHom (WithAbs v) (u n)‖
-    exact (ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+    exact (zD
       (K := K) v s hnorm (u n)).symm
   have hRnorm :
       Tendsto (fun n => ‖(u n : ℝ)‖) atTop (nhds ‖Real.mk u‖) :=
@@ -2914,7 +2914,7 @@ private noncomputable abbrev ostrowski_realAlgebra_of_real_rpow
     Algebra ℝ (WithAbs v) :=
   (ostrowski_realEmbedding_of_real_rpow
     (K := K) v hcomplete s hs hnorm).toAlgebra
-private theorem ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+private theorem qw
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (hcomplete : CompleteSpace (WithAbs v))
     (s : ℝ) (hs : 0 < s)
@@ -2935,13 +2935,13 @@ section RealRpowGelfandMazur
 open Polynomial
 open Bornology Filter Set Topology
 variable {F : Type*} [NormedField F] [Algebra ℝ F]
-private theorem ostrowski_continuous_algebraMap_of_real_rpow
+private theorem zp
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s) :
     Continuous (algebraMap ℝ F) := by
   rw [Metric.continuous_iff]
   intro r ε hε
-  obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+  obtain ⟨δ, hδ0, hδε⟩ := zv hs hε
   refine ⟨(δ : ℝ), by exact_mod_cast hδ0, fun y hy => ?_⟩
   have hdist : ‖y - r‖ < (δ : ℝ) := by
     simpa [Real.dist_eq, dist_eq_norm] using hy
@@ -2971,24 +2971,24 @@ private theorem ostrowski_tendsto_norm_rpow_snd_atTop
     (by
       rw [tendsto_norm_atTop_iff_cobounded]
       exact tendsto_snd)
-private abbrev ostrowski_realRpowPhi (x : F) (u : ℝ × ℝ) : F :=
+private abbrev qR (x : F) (u : ℝ × ℝ) : F :=
   x ^ 2 - algebraMap ℝ F u.1 * x + algebraMap ℝ F u.2
 private theorem ostrowski_continuous_realRpowPhi
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
-    Continuous (ostrowski_realRpowPhi (F := F) x) := by
+    Continuous (qR                    (F := F) x) := by
   have hcont_alg : Continuous (algebraMap ℝ F) :=
-    ostrowski_continuous_algebraMap_of_real_rpow
+    zp
       (F := F) hs hnorm
   exact ((continuous_const.pow 2).sub
     ((hcont_alg.comp continuous_fst).mul continuous_const)).add
       (hcont_alg.comp continuous_snd)
-private theorem ostrowski_aeval_eq_realRpowPhi
+private theorem zZ
     (x : F) (u : ℝ × ℝ) :
     aeval x (X ^ 2 - C u.1 * X + C u.2) =
-      ostrowski_realRpowPhi (F := F) x u := by
-  simp [ostrowski_realRpowPhi]
+      qR                    (F := F) x u := by
+  simp [qR]
 private theorem ostrowski_norm_eq_of_isMinOn_of_forall_le
     {X E : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     [SeminormedAddCommGroup E] {f : X → E} {M : ℝ} {x : X}
@@ -3017,7 +3017,7 @@ private theorem ostrowski_norm_eq_of_isMinOn_of_forall_le
     |>.const_add 1 |>.const_mul M
 private theorem ostrowski_le_aeval_of_isMonicOfDegree_real_rpow
     {x : F} {M : ℝ} (hM : 0 ≤ M)
-    (h : ∀ z : ℝ × ℝ, M ≤ ‖ostrowski_realRpowPhi (F := F) x z‖)
+    (h : ∀ z : ℝ × ℝ, M ≤ ‖qR (F := F) x z‖)
     {p : ℝ[X]} {n : ℕ} (hp : IsMonicOfDegree p (2 * n)) :
     M ^ n ≤ ‖aeval x p‖ := by
   induction n generalizing p with
@@ -3028,28 +3028,28 @@ private theorem ostrowski_le_aeval_of_isMonicOfDegree_real_rpow
         hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
       obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
       rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab,
-        ostrowski_aeval_eq_realRpowPhi (F := F) x (a, b)]
+        zZ (F := F) x (a, b)]
       exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
 private theorem ostrowski_norm_realRpowPhi_eq_of_isMinOn
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     {x : F} {z : ℝ × ℝ}
-    (h : IsMinOn (‖ostrowski_realRpowPhi (F := F) x ·‖) univ z)
-    (H : ‖ostrowski_realRpowPhi (F := F) x z‖ ≠ 0)
+    (h : IsMinOn (‖qR (F := F) x ·‖) univ z)
+    (H : ‖qR (F := F) x z‖ ≠ 0)
     (w : ℝ × ℝ) :
-    ‖ostrowski_realRpowPhi (F := F) x w‖ =
-      ‖ostrowski_realRpowPhi (F := F) x z‖ := by
-  set M : ℝ := ‖ostrowski_realRpowPhi (F := F) x z‖ with hM
+    ‖qR (F := F) x w‖ =
+      ‖qR                    (F := F) x z‖ := by
+  set M : ℝ := ‖qR (F := F) x z‖ with hM
   have hM₀ : 0 < M := by positivity
   refine ostrowski_norm_eq_of_isMinOn_of_forall_le
     hM₀ hM.symm h
     (ostrowski_continuous_realRpowPhi (F := F) hs hnorm x)
     (fun {w} u hw n hn => ?_) w
   have HH :
-      M * (1 + (‖ostrowski_realRpowPhi (F := F) x u -
-        ostrowski_realRpowPhi (F := F) x w‖ / M) ^ n) =
-        (M ^ n + ‖ostrowski_realRpowPhi (F := F) x u -
-          ostrowski_realRpowPhi (F := F) x w‖ ^ n) / M ^ (n - 1) := by
+      M * (1 + (‖qR (F := F) x u -
+        qR (F := F) x w‖ / M) ^ n) =
+        (M ^ n + ‖qR (F := F) x u -
+          qR                    (F := F) x w‖ ^ n) / M ^ (n - 1) := by
     simp only [field, div_pow, ← pow_succ', Nat.sub_add_cancel hn]
   rw [HH, le_div_iff₀ (by positivity)]
   clear HH
@@ -3075,17 +3075,17 @@ private theorem ostrowski_norm_realRpowPhi_eq_of_isMinOn
   rw [← sub_eq_iff_eq_add, eq_comm, mul_comm] at hrel
   apply_fun (‖aeval x ·‖) at hrel
   rw [map_mul, norm_mul, map_sub,
-    ostrowski_aeval_eq_realRpowPhi (F := F) x u] at hrel
-  rw [hrel, norm_sub_rev (ostrowski_realRpowPhi (F := F) x u)]
+    zZ (F := F) x u] at hrel
+  rw [hrel, norm_sub_rev (qR (F := F) x u)]
   exact (norm_sub_le ..).trans <| by
-    simp [q, ostrowski_aeval_eq_realRpowPhi, hw]
+    simp [q, zZ, hw]
 private theorem ostrowski_exists_isMinOn_norm_sub_algebraMap_of_real_rpow
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
     ∃ z : ℝ, IsMinOn (fun r : ℝ => ‖x - algebraMap ℝ F r‖) univ z := by
   have hcont_alg : Continuous (algebraMap ℝ F) :=
-    ostrowski_continuous_algebraMap_of_real_rpow
+    zp
       (F := F) hs hnorm
   have htend :
       Tendsto (fun r : ℝ => ‖x - algebraMap ℝ F r‖)
@@ -3112,9 +3112,9 @@ private theorem ostrowski_tendsto_realRpowPhi_cobounded
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     {x : F} {c : ℝ} (hc₀ : 0 < c)
     (hbd : ∀ r : ℝ, c ≤ ‖x - algebraMap ℝ F r‖) :
-    Tendsto (ostrowski_realRpowPhi (F := F) x ·)
+    Tendsto (qR (F := F) x ·)
       (cobounded (ℝ × ℝ)) (cobounded F) := by
-  simp_rw [ostrowski_realRpowPhi, sub_add]
+  simp_rw [qR, sub_add]
   refine tendsto_const_sub_cobounded _ |>.comp ?_
   rw [← tendsto_norm_atTop_iff_cobounded]
   refine Tendsto.coprod_of_prod_top_right (α := ℝ) (fun S hS => ?_) ?_
@@ -3170,14 +3170,14 @@ private theorem ostrowski_exists_isMinOn_norm_realRpowPhi
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
     ∃ z : ℝ × ℝ,
-      IsMinOn (‖ostrowski_realRpowPhi (F := F) x ·‖) univ z := by
+      IsMinOn (‖qR                    (F := F) x ·‖) univ z := by
   obtain ⟨u, hu⟩ :=
     ostrowski_exists_isMinOn_norm_sub_algebraMap_of_real_rpow
       (F := F) hs hnorm x
   rcases eq_or_lt_of_le (norm_nonneg (x - algebraMap ℝ F u)) with hc₀ | hc₀
   · rw [eq_comm, norm_eq_zero, sub_eq_zero] at hc₀
     exact ⟨(u, 0), fun y => by
-      simp [ostrowski_realRpowPhi, hc₀, sq]⟩
+      simp [qR, hc₀, sq]⟩
   · simp only [isMinOn_univ_iff] at hu ⊢
     refine (ostrowski_continuous_realRpowPhi (F := F) hs hnorm x).norm
       |>.exists_forall_le_of_isBounded (0, 0) ?_
@@ -3185,7 +3185,7 @@ private theorem ostrowski_exists_isMinOn_norm_realRpowPhi
       using tendsto_norm_cobounded_atTop.comp
         (ostrowski_tendsto_realRpowPhi_cobounded
           (F := F) hs hnorm hc₀ hu)
-        (Ioi_mem_atTop ‖ostrowski_realRpowPhi (F := F) x (0, 0)‖)
+        (Ioi_mem_atTop ‖qR (F := F) x (0, 0)‖)
 private theorem ostrowski_exists_isMonicOfDegree_two_and_aeval_eq_zero_real_rpow
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
@@ -3193,11 +3193,11 @@ private theorem ostrowski_exists_isMonicOfDegree_two_and_aeval_eq_zero_real_rpow
     ∃ p : ℝ[X], IsMonicOfDegree p 2 ∧ aeval x p = 0 := by
   obtain ⟨z, h⟩ :=
     ostrowski_exists_isMinOn_norm_realRpowPhi (F := F) hs hnorm x
-  suffices ostrowski_realRpowPhi (F := F) x z = 0 from
+  suffices qR (F := F) x z = 0 from
     ⟨_, isMonicOfDegree_sub_add_two z.1 z.2, by
-      rwa [ostrowski_aeval_eq_realRpowPhi]⟩
+      rwa [zZ]⟩
   by_contra! H
-  set M := ‖ostrowski_realRpowPhi (F := F) x z‖
+  set M := ‖qR (F := F) x z‖
   have h' (r : ℝ) : √M ≤ ‖x - algebraMap ℝ F r‖ := by
     rw [← sq_le_sq₀ M.sqrt_nonneg (norm_nonneg _),
       Real.sq_sqrt (norm_nonneg _), ← norm_pow,
@@ -3239,7 +3239,7 @@ private theorem ostrowski_gelfandMazur_of_real_rpow
   let : Algebra ℝ (WithAbs v) :=
     ostrowski_realAlgebra_of_real_rpow (K := K) v hcomplete s hs hnorm
   exact ostrowski_gelfandMazur_of_real_rpow_scalar (WithAbs v) hs
-    (ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+    (qw
       (K := K) v hcomplete s hs hnorm)
 private theorem ostrowski_realAlgEquiv_norm_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -3262,7 +3262,7 @@ private theorem ostrowski_realAlgEquiv_norm_eq_of_real_rpow
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx]
   simp only [AlgEquiv.commutes, Algebra.algebraMap_self_apply]
-  exact ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+  exact qw
     (K := K) v hcomplete s hs hnorm (e x)
 private theorem ostrowski_realBranch_abs_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -3434,7 +3434,7 @@ private theorem ostrowski_complexAlgEquiv_norm_eq_of_real_rpow
     ‖x‖ = ‖e.symm (e x)‖ := by simp
     _ = ‖e x‖ ^ s :=
         AlgEquiv.norm_symm_apply_eq_norm_rpow hs
-          (ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+          (qw
             (K := K) v hcomplete s hs hnorm) e (e x)
 private theorem ostrowski_complexBranch_abs_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -3879,7 +3879,7 @@ noncomputable section
 open scoped Polynomial
 namespace AlgebraicNumberTheory
 namespace Valuations
-def absoluteValueUnitBallSubring
+def zM
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) : Subring K where
   carrier := {x | v x ≤ 1}
@@ -3897,39 +3897,39 @@ def absoluteValueUnitBallSubring
     change v (x * y) ≤ 1
     rw [v.map_mul]
     exact mul_le_one₀ hx (v.nonneg y) hy
-theorem mem_absoluteValueUnitBallSubring_iff
+theorem zd
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
-    x ∈ absoluteValueUnitBallSubring v hnonarch ↔ v x ≤ 1 :=
+    x ∈ zM v hnonarch ↔ v x ≤ 1 :=
   Iff.rfl
-theorem absoluteValueUnitBallSubring_mem_or_inv_mem
+theorem zu
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
-    x ∈ absoluteValueUnitBallSubring v hnonarch ∨
-      x⁻¹ ∈ absoluteValueUnitBallSubring v hnonarch := by
+    x ∈ zM v hnonarch ∨
+      x⁻¹ ∈ zM                           v hnonarch := by
   by_cases hx : v x ≤ 1
-  · exact Or.inl ((mem_absoluteValueUnitBallSubring_iff
+  · exact Or.inl ((zd
       v hnonarch x).2 hx)
   · right
     have hx_gt : 1 < v x := lt_of_not_ge hx
-    rw [mem_absoluteValueUnitBallSubring_iff, map_inv₀]
+    rw [zd, map_inv₀]
     exact inv_le_one_of_one_le₀ hx_gt.le
-def absoluteValueValuationSubring
+def zi
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) :
     ValuationSubring K :=
   ValuationSubring.ofSubring
-    (absoluteValueUnitBallSubring v hnonarch)
-    (absoluteValueUnitBallSubring_mem_or_inv_mem v hnonarch)
-theorem mem_absoluteValueValuationSubring_iff
+    (zM v hnonarch)
+    (zu v hnonarch)
+theorem qS
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
-    x ∈ absoluteValueValuationSubring v hnonarch ↔
+    x ∈ zi v hnonarch ↔
       v x ≤ 1 := by
   exact (ValuationSubring.mem_ofSubring
-    (absoluteValueUnitBallSubring v hnonarch)
-    (absoluteValueUnitBallSubring_mem_or_inv_mem v hnonarch) x).trans
-    (mem_absoluteValueUnitBallSubring_iff v hnonarch x)
+    (zM v hnonarch)
+    (zu v hnonarch) x).trans
+    (zd v hnonarch x)
 theorem isUnit_iff_abs_eq_one_of_mem_iff_le_one
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     {C : Type*} [SetLike C K] [SubmonoidClass C K]
@@ -3978,9 +3978,9 @@ end
 section
 noncomputable section
 namespace AbsoluteValue
-private abbrev algebraicExtension_standardRealAbsoluteValue : AbsoluteValue ℝ ℝ :=
+private abbrev qP : AbsoluteValue ℝ ℝ :=
   NormedField.toAbsoluteValue ℝ
-private abbrev algebraicExtension_standardComplexAbsoluteValue : AbsoluteValue ℂ ℝ :=
+private abbrev qL : AbsoluteValue ℂ ℝ :=
   NormedField.toAbsoluteValue ℂ
 noncomputable def rpow
     {F : Type*} [Field F] (v : AbsoluteValue F ℝ)
@@ -4006,8 +4006,8 @@ theorem rpow_apply
   rfl
 private theorem algebraicExtension_standardComplexAbsoluteValue_extends_standardReal
     (x : ℝ) :
-    algebraicExtension_standardComplexAbsoluteValue (algebraMap ℝ ℂ x) =
-      algebraicExtension_standardRealAbsoluteValue x := by
+    qL (algebraMap ℝ ℂ x) =
+      qP                                           x := by
   change ‖(algebraMap ℝ ℂ x)‖ = ‖x‖
   simp
 noncomputable def compAlgEquiv
@@ -4016,7 +4016,7 @@ noncomputable def compAlgEquiv
     (w : AbsoluteValue E ℝ) : AbsoluteValue L ℝ :=
   w.comp (f := e.toRingHom) e.injective
 @[simp]
-theorem compAlgEquiv_extends_apply
+theorem zW
     {K L E : Type*} [Field K] [Field L] [Field E]
     [Algebra K L] [Algebra K E] (e : L ≃ₐ[K] E)
     (w : AbsoluteValue E ℝ) (v : AbsoluteValue K ℝ)
@@ -4031,10 +4031,10 @@ private theorem algebraicExtension_real_algEquiv_real_unique_rpow_extension
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ x : ℝ, w (algebraMap ℝ L x) =
-      algebraicExtension_standardRealAbsoluteValue x ^ s) :
+      qP x ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardRealAbsoluteValue)
+        e qP)
       s hs0 hs1 := by
   ext x
   have hx : x = algebraMap ℝ L (e x) := by
@@ -4044,18 +4044,18 @@ private theorem algebraicExtension_real_algEquiv_real_unique_rpow_extension
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx, hw]
   exact congrArg (fun t : ℝ => t ^ s)
-    (compAlgEquiv_extends_apply e
-      algebraicExtension_standardRealAbsoluteValue algebraicExtension_standardRealAbsoluteValue
+    (zW e
+      qP qP
       (fun x => rfl) (e x)).symm
 private theorem algebraicExtension_real_algEquiv_complex_unique_rpow_extension
     {L : Type*} [Field L] [Algebra ℝ L] (e : L ≃ₐ[ℝ] ℂ)
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ x : ℝ, w (algebraMap ℝ L x) =
-      algebraicExtension_standardRealAbsoluteValue x ^ s) :
+      qP x ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardComplexAbsoluteValue)
+        e qL)
       s hs0 hs1 := by
   let e' : WithAbs w ≃ₐ[ℝ] ℂ :=
     (WithAbs.algEquiv ℝ w).trans e
@@ -4064,7 +4064,7 @@ private theorem algebraicExtension_real_algEquiv_complex_unique_rpow_extension
     intro r
     rw [WithAbs.norm_eq_apply_ofAbs, WithAbs.algebraMap_right_apply]
     change w (algebraMap ℝ L r) =
-      algebraicExtension_standardRealAbsoluteValue r ^ s
+      qP r ^ s
     exact hw r
   ext x
   let y : WithAbs w := WithAbs.toAbs w x
@@ -4082,10 +4082,10 @@ private theorem algebraicExtension_complex_algEquiv_complex_unique_rpow_extensio
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ z : ℂ, w (algebraMap ℂ L z) =
-      algebraicExtension_standardComplexAbsoluteValue z ^ s) :
+      qL z ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardComplexAbsoluteValue)
+        e qL)
       s hs0 hs1 := by
   ext x
   have hx : x = algebraMap ℂ L (e x) := by
@@ -4095,8 +4095,8 @@ private theorem algebraicExtension_complex_algEquiv_complex_unique_rpow_extensio
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx, hw]
   exact congrArg (fun t : ℝ => t ^ s)
-    (compAlgEquiv_extends_apply e
-      algebraicExtension_standardComplexAbsoluteValue algebraicExtension_standardComplexAbsoluteValue
+    (zW e
+      qL qL
       (fun z => rfl) (e x)).symm
 structure UniqueExtension
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -4111,7 +4111,7 @@ private noncomputable def algebraicExtension_realRpow
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1) :
     UniqueExtension (K := ℝ) (L := L)
       (rpow
-        algebraicExtension_standardRealAbsoluteValue s hs0 hs1) :=
+        qP s hs0 hs1) :=
   Classical.choice <| by
     rcases Real.nonempty_algEquiv_or L with hreal | hcomplex
     · rcases hreal with ⟨e⟩
@@ -4119,14 +4119,14 @@ private noncomputable def algebraicExtension_realRpow
         { extension :=
             rpow
               (compAlgEquiv
-                e algebraicExtension_standardRealAbsoluteValue)
+                e qP)
               s hs0 hs1
           isExtension := by
             intro x
             simp only [rpow_apply]
-            rw [compAlgEquiv_extends_apply e
-              algebraicExtension_standardRealAbsoluteValue
-              algebraicExtension_standardRealAbsoluteValue (fun x => rfl) x]
+            rw [zW e
+              qP
+              qP (fun x => rfl) x]
           unique :=
             algebraicExtension_real_algEquiv_real_unique_rpow_extension
               e s hs0 hs1 }⟩
@@ -4135,14 +4135,14 @@ private noncomputable def algebraicExtension_realRpow
         { extension :=
             rpow
               (compAlgEquiv
-                e algebraicExtension_standardComplexAbsoluteValue)
+                e qL)
               s hs0 hs1
           isExtension := by
             intro x
             simp only [rpow_apply]
-            rw [compAlgEquiv_extends_apply e
-              algebraicExtension_standardComplexAbsoluteValue
-              algebraicExtension_standardRealAbsoluteValue
+            rw [zW e
+              qL
+              qP
               algebraicExtension_standardComplexAbsoluteValue_extends_standardReal x]
           unique :=
             algebraicExtension_real_algEquiv_complex_unique_rpow_extension
@@ -4152,7 +4152,7 @@ private noncomputable def algebraicExtension_complexRpow
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1) :
     UniqueExtension (K := ℂ) (L := L)
       (rpow
-        algebraicExtension_standardComplexAbsoluteValue s hs0 hs1) := by
+        qL                                              s hs0 hs1) := by
   letI : Algebra.IsIntegral ℂ L := Algebra.IsAlgebraic.isIntegral
   let e0 : ℂ ≃ₐ[ℂ] L :=
     AlgEquiv.ofBijective (Algebra.ofId ℂ L)
@@ -4162,18 +4162,18 @@ private noncomputable def algebraicExtension_complexRpow
     { extension :=
         rpow
           (compAlgEquiv
-            e algebraicExtension_standardComplexAbsoluteValue)
+            e qL)
           s hs0 hs1
       isExtension := by
         intro z
         simp only [rpow_apply]
-        rw [compAlgEquiv_extends_apply e
-          algebraicExtension_standardComplexAbsoluteValue
-          algebraicExtension_standardComplexAbsoluteValue (fun z => rfl) z]
+        rw [zW e
+          qL
+          qL (fun z => rfl) z]
       unique :=
         algebraicExtension_complex_algEquiv_complex_unique_rpow_extension
           e s hs0 hs1 }
-private theorem algebraicExtension_isAlgebraic_of_base_ringEquiv
+private theorem zc
     {K E L : Type*} [Field K] [Field E] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (σ : K ≃+* E) :
     letI : Algebra E K := RingHom.toAlgebra σ.symm.toRingHom
@@ -4246,7 +4246,7 @@ private noncomputable def algebraicExtension_archimedean
     let : Algebra ℝ L :=
       RingHom.toAlgebra ((algebraMap K L).comp σ.symm.toRingHom)
     have : Algebra.IsAlgebraic ℝ L :=
-      algebraicExtension_isAlgebraic_of_base_ringEquiv (K := K) (E := ℝ)
+      zc (K := K) (E := ℝ)
         (L := L) σ
     let R :=
       algebraicExtension_realRpow
@@ -4255,14 +4255,14 @@ private noncomputable def algebraicExtension_archimedean
       algebraicExtension_baseRingEquiv
         (K := K) (E := ℝ) (L := L) σ v
         (rpow
-          algebraicExtension_standardRealAbsoluteValue s hs0 hs1)
+          qP s hs0 hs1)
         (fun x => (hσ x).symm) R⟩
   · rcases hcomplex with ⟨σ, hσ⟩
     let : Algebra ℂ K := RingHom.toAlgebra σ.symm.toRingHom
     let : Algebra ℂ L :=
       RingHom.toAlgebra ((algebraMap K L).comp σ.symm.toRingHom)
     have : Algebra.IsAlgebraic ℂ L :=
-      algebraicExtension_isAlgebraic_of_base_ringEquiv (K := K) (E := ℂ)
+      zc (K := K) (E := ℂ)
         (L := L) σ
     let R :=
       algebraicExtension_complexRpow
@@ -4271,7 +4271,7 @@ private noncomputable def algebraicExtension_archimedean
       algebraicExtension_baseRingEquiv
         (K := K) (E := ℂ) (L := L) σ v
         (rpow
-          algebraicExtension_standardComplexAbsoluteValue s hs0 hs1)
+          qL s hs0 hs1)
         (fun x => (hσ x).symm) R⟩
 private noncomputable def algebraicExtension_nonarchimedean
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -4312,15 +4312,15 @@ open scoped Topology
 namespace AlgebraicNumberTheory
 namespace Valuations
 universe u v
-abbrev AbsoluteValueExtension
+abbrev qA
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (L : Type v) [Field L] [Algebra K L] :=
   {w : AbsoluteValue L ℝ // AbsoluteValue.Extends vK w}
-theorem AbsoluteValueExtension.isNontrivial
+theorem qA.isNontrivial
     {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L]
     {vK : AbsoluteValue K ℝ}
-    (u : AbsoluteValueExtension vK L)
+    (u : qA vK L)
     (hvK : vK.IsNontrivial) :
     u.1.IsNontrivial := by
   rcases hvK with ⟨a, ha, hva⟩
@@ -4328,24 +4328,24 @@ theorem AbsoluteValueExtension.isNontrivial
     ⟨algebraMap K L a,
       (map_ne_zero (algebraMap K L)).2 ha, ?_⟩
   simpa only [u.2 a] using hva
-abbrev absoluteValueExtension_algebraicCompletionClosure
+abbrev qB
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ) :=
   AlgebraicClosure vK.Completion
 noncomputable def absoluteValueExtension_algebraicClosureAbsoluteValue
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) :
-    AbsoluteValue (absoluteValueExtension_algebraicCompletionClosure vK) ℝ :=
+    AbsoluteValue (qB vK) ℝ :=
   (AbsoluteValue.uniqueAlgebraicExtension
     (AbsoluteValue.completionAbsoluteValue vK)
     (AbsoluteValue.completionAbsoluteValue_complete vK)
     (AbsoluteValue.completionAbsoluteValue_isNontrivial vK hvK)).extension
 @[simp]
-theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap
+theorem qU
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) (x : vK.Completion) :
     absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK) x) =
+          (qB vK) x) =
       AbsoluteValue.completionAbsoluteValue vK x := by
   exact
     (AbsoluteValue.uniqueAlgebraicExtension
@@ -4355,12 +4355,12 @@ theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap
 noncomputable def absoluteValueExtension_localizationEmbedding
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     AbsoluteValue.algebraicLocalization vK w.1 w.2 →ₐ[vK.Completion]
-      absoluteValueExtension_algebraicCompletionClosure vK := by
+      qB                                                vK := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -4373,16 +4373,16 @@ noncomputable def absoluteValueExtension_localizationEmbedding
       (algebraMap vK.Completion
         (AbsoluteValue.algebraicLocalization vK w.1 w.2)).injective
   letI : Module.IsTorsionFree vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK) :=
+      (qB vK) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr
       (algebraMap vK.Completion
-        (absoluteValueExtension_algebraicCompletionClosure vK)).injective
+        (qB vK)).injective
   exact IsAlgClosed.lift
 theorem absoluteValueExtension_localizationAbsoluteValue_eq_pullback
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -4411,32 +4411,32 @@ theorem absoluteValueExtension_localizationAbsoluteValue_eq_pullback
       (absoluteValueExtension_localizationEmbedding vK w
         (algebraMap vK.Completion (AbsoluteValue.algebraicLocalization vK w.1 w.2) x)) = _
     rw [(absoluteValueExtension_localizationEmbedding vK w).commutes]
-    exact absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap vK hvK x
+    exact qU vK hvK x
   exact hleft.trans hright.symm
 noncomputable def absoluteValueExtension_pullback
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (tau : L →ₐ[K] qB vK) :
     AbsoluteValue L ℝ :=
   (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).comp tau.injective
 theorem absoluteValueExtension_pullback_extends
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (tau : L →ₐ[K] qB vK) :
     AbsoluteValue.Extends vK (absoluteValueExtension_pullback vK hvK tau) := by
   intro x
   change absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
     (tau (algebraMap K L x)) = vK x
   rw [tau.commutes,
     IsScalarTower.algebraMap_apply K vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK),
-    absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap]
+      (qB vK),
+    qU]
   exact AbsoluteValue.completionAbsoluteValue_coe vK x
 noncomputable def absoluteValueExtension_embeddingOfExtension
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
-    L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK := by
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
+    L →ₐ[K] qB                                                vK := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -4447,15 +4447,15 @@ noncomputable def absoluteValueExtension_embeddingOfExtension
   intro x
   change phi (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
     (algebraMap K L x)) = algebraMap K
-      (absoluteValueExtension_algebraicCompletionClosure vK) x
+      (qB vK) x
   rw [AbsoluteValue.toAlgebraicLocalization_algebraMap,
     phi.commutes]
   rfl
-theorem absoluteValueExtension_extension_eq_pullback_embeddingOfExtension
+theorem qe
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     w.1 = absoluteValueExtension_pullback vK hvK
       (absoluteValueExtension_embeddingOfExtension vK w) := by
   ext x
@@ -4478,28 +4478,28 @@ theorem absoluteValueExtension_extension_eq_pullback_embeddingOfExtension
           (absoluteValueExtension_localizationEmbedding vK w).injective
           (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x)
       exact h
-def AbsoluteValueExtensionConjugateOverCompletion
+def qk
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ)
-    (tau tau' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) : Prop :=
-  ∃ sigma : absoluteValueExtension_algebraicCompletionClosure vK ≃ₐ[vK.Completion]
-      absoluteValueExtension_algebraicCompletionClosure vK,
+    (tau tau' : L →ₐ[K] qB vK) : Prop :=
+  ∃ sigma : qB vK ≃ₐ[vK.Completion]
+      qB vK,
     ∀ x : L, tau' x = sigma (tau x)
 theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algEquiv
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
-    (sigma : absoluteValueExtension_algebraicCompletionClosure vK
-      ≃ₐ[vK.Completion] absoluteValueExtension_algebraicCompletionClosure vK)
-    (x : absoluteValueExtension_algebraicCompletionClosure vK) :
+    (sigma : qB vK
+      ≃ₐ[vK.Completion] qB vK)
+    (x : qB vK) :
     absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK (sigma x) =
       absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK x := by
   let R := AbsoluteValue.uniqueAlgebraicExtension
     (K := vK.Completion)
-    (L := absoluteValueExtension_algebraicCompletionClosure vK)
+    (L := qB vK)
     (AbsoluteValue.completionAbsoluteValue vK)
     (AbsoluteValue.completionAbsoluteValue_complete vK)
     (AbsoluteValue.completionAbsoluteValue_isNontrivial vK hvK)
-  let a : AbsoluteValue (absoluteValueExtension_algebraicCompletionClosure vK) ℝ :=
+  let a : AbsoluteValue (qB vK) ℝ :=
     (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).comp
       (f := sigma.toRingHom) sigma.injective
   have ha : a = absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK := by
@@ -4508,15 +4508,15 @@ theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algEquiv
     intro y
     change absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
       (sigma (algebraMap vK.Completion
-        (absoluteValueExtension_algebraicCompletionClosure vK) y)) = _
+        (qB vK) y)) = _
     rw [sigma.commutes]
-    exact absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap vK hvK y
+    exact qU vK hvK y
   exact congrArg (fun b : AbsoluteValue _ ℝ => b x) ha
 theorem absoluteValueExtension_pullback_eq_of_conjugate
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    {tau tau' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK}
-    (hconj : AbsoluteValueExtensionConjugateOverCompletion vK tau tau') :
+    {tau tau' : L →ₐ[K] qB vK}
+    (hconj : qk vK tau tau') :
     absoluteValueExtension_pullback vK hvK tau =
       absoluteValueExtension_pullback vK hvK tau' := by
   rcases hconj with ⟨sigma, hsigma⟩
@@ -4527,16 +4527,16 @@ theorem absoluteValueExtension_pullback_eq_of_conjugate
 noncomputable def absoluteValueExtension_algebraicClosureToCompletionRingHom
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) :
-    absoluteValueExtension_algebraicCompletionClosure vK →+*
+    qB vK →+*
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).Completion :=
   UniformSpace.Completion.coeRingHom.comp
     (WithAbs.equiv
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK)).symm.toRingHom
 @[simp]
-theorem absoluteValueExtension_algebraicClosureToCompletionRingHom_apply
+theorem qz
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
-    (x : absoluteValueExtension_algebraicCompletionClosure vK) :
+    (x : qB vK) :
     absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK x =
       ((WithAbs.equiv
         (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK)).symm x :
@@ -4549,12 +4549,12 @@ noncomputable abbrev absoluteValueExtension_algebraicClosureCompletionAlgebra
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).Completion :=
   ((absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK).comp
     (algebraMap vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK))).toAlgebra
+      (qB vK))).toAlgebra
 noncomputable def absoluteValueExtension_algebraicClosureToCompletionAlgHom
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) :
     letI := absoluteValueExtension_algebraicClosureCompletionAlgebra vK hvK
-    absoluteValueExtension_algebraicCompletionClosure vK →ₐ[vK.Completion]
+    qB vK →ₐ[vK.Completion]
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).Completion := by
   letI := absoluteValueExtension_algebraicClosureCompletionAlgebra vK hvK
   exact
@@ -4563,8 +4563,8 @@ noncomputable def absoluteValueExtension_algebraicClosureToCompletionAlgHom
 noncomputable def absoluteValueExtension_embeddingToAlgebraicClosureCompletionRingHom
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK) :
     WithAbs w.1 →+*
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).Completion :=
   (absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK).comp
@@ -4572,25 +4572,25 @@ noncomputable def absoluteValueExtension_embeddingToAlgebraicClosureCompletionRi
 theorem absoluteValueExtension_embeddingToAlgebraicClosureCompletion_norm
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau)
     (x : WithAbs w.1) :
     ‖absoluteValueExtension_embeddingToAlgebraicClosureCompletionRingHom
         vK hvK w tau x‖ = ‖x‖ := by
   change ‖absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
     (tau (WithAbs.equiv w.1 x))‖ = ‖x‖
-  rw [absoluteValueExtension_algebraicClosureToCompletionRingHom_apply,
+  rw [qz,
     UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs,
     WithAbs.norm_eq_apply_ofAbs]
   have h := congrArg (fun a : AbsoluteValue L ℝ =>
     a (WithAbs.equiv w.1 x)) htau
   exact h.symm
-theorem absoluteValueExtension_embeddingToAlgebraicClosureCompletion_isometry
+theorem qY
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau) :
     Isometry (absoluteValueExtension_embeddingToAlgebraicClosureCompletionRingHom
       vK hvK w tau) :=
@@ -4600,71 +4600,71 @@ theorem absoluteValueExtension_embeddingToAlgebraicClosureCompletion_isometry
 noncomputable def absoluteValueExtension_embeddingCompletionMap
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau) :
     w.1.Completion →+*
       (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).Completion :=
-  (absoluteValueExtension_embeddingToAlgebraicClosureCompletion_isometry
+  (qY
     vK hvK w tau htau).extensionHom
 @[simp]
-theorem absoluteValueExtension_embeddingCompletionMap_coe
+theorem qy
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau)
     (x : WithAbs w.1) :
     absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
         (x : w.1.Completion) =
       absoluteValueExtension_embeddingToAlgebraicClosureCompletionRingHom
         vK hvK w tau x :=
-  (absoluteValueExtension_embeddingToAlgebraicClosureCompletion_isometry
+  (qY
     vK hvK w tau htau).extensionHom_coe x
 theorem absoluteValueExtension_embeddingCompletionMap_isometry
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau) :
     Isometry (absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau) :=
-  (absoluteValueExtension_embeddingToAlgebraicClosureCompletion_isometry
+  (qY
     vK hvK w tau htau).completion_extension
 theorem absoluteValueExtension_completionToAlgebraicClosureCompletion_isometry
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) :
     Isometry ((absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK).comp
       (algebraMap vK.Completion
-        (absoluteValueExtension_algebraicCompletionClosure vK))) := by
+        (qB                                                vK))) := by
   apply AddMonoidHomClass.isometry_of_norm
   intro x
   change ‖absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
     (algebraMap vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK) x)‖ = ‖x‖
-  rw [absoluteValueExtension_algebraicClosureToCompletionRingHom_apply,
+      (qB vK) x)‖ = ‖x‖
+  rw [qz,
     UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs]
   change absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
     (algebraMap vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK) x) = ‖x‖
-  rw [absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap]
+      (qB vK) x) = ‖x‖
+  rw [qU]
   rfl
-theorem absoluteValueExtension_embeddingCompletionMap_completionMap
+theorem zI
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau)
     (x : vK.Completion) :
     absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
         (AbsoluteValue.completionMap vK w.1 w.2 x) =
       absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK) x) := by
+          (qB                                                vK) x) := by
   let f := (absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau).comp
     (AbsoluteValue.completionMap vK w.1 w.2)
   let g := (absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK).comp
     (algebraMap vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK))
+      (qB vK))
   change f x = g x
   refine UniformSpace.Completion.induction_on (α := WithAbs vK) x ?_ ?_
   · exact isClosed_eq
@@ -4680,7 +4680,7 @@ theorem absoluteValueExtension_embeddingCompletionMap_completionMap
           (algebraMap K vK.Completion (WithAbs.equiv vK a))) =
       absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK)
+          (qB vK)
           (algebraMap K vK.Completion (WithAbs.equiv vK a)))
     rw [AbsoluteValue.completionMap_coe]
     change absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
@@ -4688,24 +4688,24 @@ theorem absoluteValueExtension_embeddingCompletionMap_completionMap
           w.1.Completion) =
       absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK)
+          (qB vK)
             (a : vK.Completion))
-    rw [absoluteValueExtension_embeddingCompletionMap_coe]
+    rw [qy]
     change absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
         (tau (algebraMap K L (WithAbs.equiv vK a))) =
       absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK)
+          (qB vK)
             (algebraMap K vK.Completion (WithAbs.equiv vK a)))
     congr 1
     rw [tau.commutes,
       IsScalarTower.algebraMap_apply K vK.Completion
-        (absoluteValueExtension_algebraicCompletionClosure vK)]
+        (qB vK)]
 noncomputable def absoluteValueExtension_embeddingCompletionAlgHom
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     letI := absoluteValueExtension_algebraicClosureCompletionAlgebra vK hvK
@@ -4716,13 +4716,13 @@ noncomputable def absoluteValueExtension_embeddingCompletionAlgHom
   exact
     { __ := absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
       commutes' x :=
-        absoluteValueExtension_embeddingCompletionMap_completionMap
+        zI
           vK hvK w tau htau x }
-theorem absoluteValueExtension_embeddingCompletionAlgHom_mem_range
+theorem qi
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau)
     (z : AbsoluteValue.algebraicLocalization vK w.1 w.2) :
     letI := absoluteValueExtension_algebraicClosureCompletionAlgebra vK hvK
@@ -4750,12 +4750,12 @@ theorem absoluteValueExtension_embeddingCompletionAlgHom_mem_range
         absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK (tau y)
     change absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
       (((WithAbs.equiv w.1).symm y : WithAbs w.1) : w.1.Completion) = _
-    rw [absoluteValueExtension_embeddingCompletionMap_coe]
+    rw [qy]
     rfl
   · intro x
     refine ⟨algebraMap vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK) x, ?_⟩
-    exact (absoluteValueExtension_embeddingCompletionMap_completionMap
+      (qB vK) x, ?_⟩
+    exact (zI
       vK hvK w tau htau x).symm
   · intro x y _ _ hx hy
     simpa only [map_add] using j.range.add_mem hx hy
@@ -4769,14 +4769,14 @@ theorem absoluteValueExtension_embeddingCompletionAlgHom_mem_range
 noncomputable def absoluteValueExtension_localizationEmbeddingOfPullback
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     AbsoluteValue.algebraicLocalization vK w.1 w.2 →ₐ[vK.Completion]
-      absoluteValueExtension_algebraicCompletionClosure vK := by
+      qB                                                vK := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -4786,14 +4786,14 @@ noncomputable def absoluteValueExtension_localizationEmbeddingOfPullback
   let j := absoluteValueExtension_algebraicClosureToCompletionAlgHom vK hvK
   let f : E →ₐ[vK.Completion] j.range :=
     (F.comp E.val).codRestrict j.range
-      (absoluteValueExtension_embeddingCompletionAlgHom_mem_range
+      (qi
         vK hvK w tau htau)
   exact (AlgEquiv.ofInjectiveField j).symm.toAlgHom.comp f
-theorem absoluteValueExtension_localizationEmbeddingOfPullback_toLocalization
+theorem qq
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK)
+    (w : qA vK L)
+    (tau : L →ₐ[K] qB vK)
     (htau : w.1 = absoluteValueExtension_pullback vK hvK tau)
     (x : L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
@@ -4811,11 +4811,11 @@ theorem absoluteValueExtension_localizationEmbeddingOfPullback_toLocalization
   apply j.injective
   change j ((AlgEquiv.ofInjectiveField j).symm
       ⟨F (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x),
-        absoluteValueExtension_embeddingCompletionAlgHom_mem_range
+        qi
           vK hvK w tau htau _⟩) = j (tau x)
   rw [show j ((AlgEquiv.ofInjectiveField j).symm
       ⟨F (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x),
-        absoluteValueExtension_embeddingCompletionAlgHom_mem_range
+        qi
           vK hvK w tau htau _⟩) =
       F (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x) by
         exact congrArg Subtype.val
@@ -4825,7 +4825,7 @@ theorem absoluteValueExtension_localizationEmbeddingOfPullback_toLocalization
     absoluteValueExtension_algebraicClosureToCompletionRingHom vK hvK (tau x)
   change absoluteValueExtension_embeddingCompletionMap vK hvK w tau htau
       (((WithAbs.equiv w.1).symm x : WithAbs w.1) : w.1.Completion) = _
-  rw [absoluteValueExtension_embeddingCompletionMap_coe]
+  rw [qy]
   rfl
 theorem absoluteValueExtension_algHom_conjugate_in_algClosure
     {F E A : Type*} [Field F] [Field E] [Field A]
@@ -4857,11 +4857,11 @@ theorem absoluteValueExtension_conjugate_of_pullback_eq
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    {tau tau' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK}
+    {tau tau' : L →ₐ[K] qB vK}
     (h : absoluteValueExtension_pullback vK hvK tau =
       absoluteValueExtension_pullback vK hvK tau') :
-    AbsoluteValueExtensionConjugateOverCompletion vK tau tau' := by
-  let w : AbsoluteValueExtension vK L :=
+    qk                                            vK tau tau' := by
+  let w : qA vK L :=
     ⟨absoluteValueExtension_pullback vK hvK tau,
       absoluteValueExtension_pullback_extends vK hvK tau⟩
   have htau : w.1 = absoluteValueExtension_pullback vK hvK tau := rfl
@@ -4879,19 +4879,19 @@ theorem absoluteValueExtension_conjugate_of_pullback_eq
   obtain ⟨sigma, hsigma⟩ :=
     absoluteValueExtension_algHom_conjugate_in_algClosure phi phi'
   refine ⟨sigma, fun x => ?_⟩
-  rw [← absoluteValueExtension_localizationEmbeddingOfPullback_toLocalization
+  rw [← qq
       vK hvK w tau htau x,
-    ← absoluteValueExtension_localizationEmbeddingOfPullback_toLocalization
+    ← qq
       vK hvK w tau' htau' x]
   exact (hsigma (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x)).symm
 theorem absoluteValueExtension_pullback_eq_iff_conjugate
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (tau tau' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (tau tau' : L →ₐ[K] qB vK) :
     absoluteValueExtension_pullback vK hvK tau =
         absoluteValueExtension_pullback vK hvK tau' ↔
-      AbsoluteValueExtensionConjugateOverCompletion vK tau tau' := by
+      qk                                            vK tau tau' := by
   constructor
   · exact absoluteValueExtension_conjugate_of_pullback_eq vK hvK
   · exact absoluteValueExtension_pullback_eq_of_conjugate vK hvK
@@ -4916,7 +4916,7 @@ noncomputable abbrev absoluteValueExtension_completionNontriviallyNormedField
     exact ⟨x, hx0, hx1⟩)
 noncomputable abbrev absoluteValueExtension_completionNormedAlgebra
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     NormedAlgebra vK.Completion w.1.Completion := by
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -4929,7 +4929,7 @@ noncomputable abbrev absoluteValueExtension_completionNormedAlgebra
     (map_zero (AbsoluteValue.completionMap vK w.1 w.2))]
 noncomputable def absoluteValueExtension_localizationTensorHom
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     vK.Completion ⊗[K] L →ₐ[vK.Completion] w.1.Completion := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
@@ -4942,9 +4942,9 @@ noncomputable def absoluteValueExtension_localizationTensorHom
     (AbsoluteValue.toCompletionAlgHom (K := K) w.1)
     (fun _ _ ↦ Commute.all _ _)
 @[simp]
-theorem absoluteValueExtension_localizationTensorHom_tmul
+theorem qx
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
+    (vK : AbsoluteValue K ℝ) (w : qA vK L)
     (b : vK.Completion) (a : L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     absoluteValueExtension_localizationTensorHom vK w (b ⊗ₜ[K] a) =
@@ -4956,7 +4956,7 @@ theorem absoluteValueExtension_localizationTensorHom_surjective
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     Function.Surjective (absoluteValueExtension_localizationTensorHom vK w) := by
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
@@ -4983,7 +4983,7 @@ theorem absoluteValueExtension_localizationTensorHom_surjective
     rintro _ ⟨x, rfl⟩
     refine ⟨1 ⊗ₜ[K] x, ?_⟩
     change f (1 ⊗ₜ[K] x) = _
-    rw [absoluteValueExtension_localizationTensorHom_tmul]
+    rw [qx]
     simp [AbsoluteValue.toCompletionAlgHom]
   change Function.Surjective f.toLinearMap
   rw [← f.toLinearMap.range_eq_top]
@@ -4998,7 +4998,7 @@ theorem absoluteValueExtension_finiteLocalization_eq_top
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -5014,7 +5014,7 @@ theorem absoluteValueExtension_finiteLocalization_eq_top
   induction z using TensorProduct.induction_on with
   | zero => exact E.zero_mem
   | tmul b x =>
-      rw [absoluteValueExtension_localizationTensorHom_tmul]
+      rw [qx]
       exact E.mul_mem (E.algebraMap_mem b)
         (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x).property
   | add x y hx hy =>
@@ -5048,21 +5048,21 @@ def absoluteValueConjugate
   rfl
 theorem absoluteValueConjugate_extends
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
+    (vK : AbsoluteValue K ℝ) (w : qA vK L)
     (σ : L ≃ₐ[K] L) :
     AbsoluteValue.Extends vK (absoluteValueConjugate w.1 σ) := by
   intro x
   rw [absoluteValueConjugate_apply, σ.commutes, w.2 x]
-def absoluteValueExtensionConjugate
+def zU
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
-    (σ : L ≃ₐ[K] L) : AbsoluteValueExtension vK L :=
+    (vK : AbsoluteValue K ℝ) (w : qA vK L)
+    (σ : L ≃ₐ[K] L) : qA vK L :=
   ⟨absoluteValueConjugate w.1 σ,
     absoluteValueConjugate_extends vK w σ⟩
 theorem equivalent_exactExtensions_eq
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L)
+    (w w' : qA vK L)
     (h : LubinTate.Valuations.EquivalentAbsoluteValues w.1 w'.1) :
     w = w' := by
   rcases (LubinTate.Valuations.equivalentAbsoluteValues_iff_exists_rpow_eq w.1 w'.1).mp h with
@@ -5081,9 +5081,9 @@ theorem absoluteValueConjugacy_exists_conjugatingAlgEquiv
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [IsGalois K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L) :
+    (w w' : qA vK L) :
     ∃ σ : L ≃ₐ[K] L, w'.1 = absoluteValueConjugate w.1 σ := by
-  let A := absoluteValueExtension_algebraicCompletionClosure vK
+  let A := qB vK
   let τ : L →ₐ[K] A := absoluteValueExtension_embeddingOfExtension vK w
   let τ' : L →ₐ[K] A := absoluteValueExtension_embeddingOfExtension vK w'
   let : Algebra L A := τ.toRingHom.toAlgebra
@@ -5091,8 +5091,8 @@ theorem absoluteValueConjugacy_exists_conjugatingAlgEquiv
     IsScalarTower.of_algebraMap_eq' τ.comp_algebraMap.symm
   let σ : L ≃ₐ[K] L := Normal.algHomEquivAut K A L τ'
   refine ⟨σ, ?_⟩
-  rw [absoluteValueExtension_extension_eq_pullback_embeddingOfExtension vK hvK w',
-    absoluteValueExtension_extension_eq_pullback_embeddingOfExtension vK hvK w]
+  rw [qe vK hvK w',
+    qe vK hvK w]
   ext x
   change
     absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK (τ' x) =
@@ -5104,9 +5104,9 @@ theorem absoluteValueConjugacy
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [IsGalois K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L) :
+    (w w' : qA vK L) :
     ∃ σ : L ≃ₐ[K] L,
-      w' = absoluteValueExtensionConjugate vK w σ := by
+      w' = zU                              vK w σ := by
   rcases absoluteValueConjugacy_exists_conjugatingAlgEquiv vK hvK w w' with
     ⟨σ, hσ⟩
   exact ⟨σ, Subtype.ext hσ⟩
@@ -5145,25 +5145,25 @@ theorem polynomialDistinctNormalizedFactors_eq_of_associated
   classical
   dsimp [polynomialDistinctNormalizedFactors]
   rw [polynomialNormalizedFactors_eq_of_associated h]
-abbrev DistinctNormalizedFactors
+abbrev qm
     {F : Type u} [Field F] (p : F[X]) :=
   {g : F[X] // g ∈ polynomialDistinctNormalizedFactors p}
-abbrev PolynomialRootsIn
+abbrev zj
     {F : Type u} [Field F] (E : Type v) [Field E] [Algebra F E]
     (p : F[X]) :=
   {x : E // x ∈ p.rootSet E}
 def rootMinpoly
     {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
-    (p : F[X]) : PolynomialRootsIn E p → F[X] :=
+    (p : F[X]) : zj E p → F[X] :=
   fun x => minpoly F (x : E)
 abbrev rootMinpolySetoid
     {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
-    (p : F[X]) : Setoid (PolynomialRootsIn E p) :=
+    (p : F[X]) : Setoid (zj E p) :=
   Setoid.ker (rootMinpoly p)
 theorem rootMinpoly_mem_normalizedFactors
     {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
     [Algebra.IsAlgebraic F E] {p : F[X]} (hp : p ≠ 0)
-    (x : PolynomialRootsIn E p) :
+    (x : zj E p) :
     rootMinpoly p x ∈ polynomialDistinctNormalizedFactors p := by
   classical
   dsimp [polynomialDistinctNormalizedFactors, polynomialNormalizedFactors]
@@ -5176,7 +5176,7 @@ theorem range_rootMinpoly_eq_distinctNormalizedFactors
     {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
     [Algebra.IsAlgebraic F E] [IsAlgClosed E]
     {p : F[X]} (hp : p ≠ 0) :
-    Set.range (rootMinpoly p : PolynomialRootsIn E p → F[X]) =
+    Set.range (rootMinpoly p : zj E p → F[X]) =
       {g : F[X] | g ∈ polynomialDistinctNormalizedFactors p} := by
   classical
   ext g
@@ -5204,7 +5204,7 @@ noncomputable def rootClassesEquivDistinctNormalizedFactors
     [Algebra.IsAlgebraic F E] [IsAlgClosed E]
     {p : F[X]} (hp : p ≠ 0) :
     Quotient (rootMinpolySetoid (E := E) p) ≃
-      DistinctNormalizedFactors p :=
+      qm p :=
   (Setoid.quotientKerEquivRange (rootMinpoly p)).trans
     (Equiv.setCongr (range_rootMinpoly_eq_distinctNormalizedFactors hp))
 noncomputable def simpleEmbeddingsEquivMappedMinpolyRoots
@@ -5215,7 +5215,7 @@ noncomputable def simpleEmbeddingsEquivMappedMinpolyRoots
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
     (L →ₐ[K] E) ≃
-      PolynomialRootsIn E
+      zj E
         ((minpoly K α).map (algebraMap K K')) := by
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hα hgen
   let p : K'[X] := (minpoly K α).map (algebraMap K K')
@@ -5230,14 +5230,14 @@ noncomputable def simpleEmbeddingsEquivMappedMinpolyRoots
       ((minpoly K α).map (algebraMap K K')) = 0
     rw [aeval_map_algebraMap]
     rw [aeval_algHom_apply τ α (minpoly K α), minpoly.aeval, map_zero]
-  have hbaseRoot (x : PolynomialRootsIn E p) :
+  have hbaseRoot (x : zj E p) :
       Polynomial.aeval (x : E) (minpoly K pb.gen) = 0 := by
     rw [hpbgen]
     exact (Polynomial.aeval_map_algebraMap K' (x : E) (minpoly K α)).symm.trans
       (Polynomial.mem_rootSet.mp x.2).2
-  let toRoot : (L →ₐ[K] E) → PolynomialRootsIn E p :=
+  let toRoot : (L →ₐ[K] E) → zj E p :=
     fun τ => ⟨τ α, hroot τ⟩
-  let fromRoot : PolynomialRootsIn E p → (L →ₐ[K] E) :=
+  let fromRoot : zj E p → (L →ₐ[K] E) :=
     fun x => pb.lift (x : E) (hbaseRoot x)
   refine
     { toFun := toRoot
@@ -5268,13 +5268,13 @@ open ValuationTheory.Completion
 namespace AlgebraicNumberTheory
 namespace Valuations
 universe u v
-abbrev completionExtensionFactor_completionPolynomial
+abbrev qb
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ) (f : K[X]) :
     vK.Completion[X] :=
   f.map (algebraMap K vK.Completion)
-abbrev CompletionExtensionFactorCompletionFactors
+abbrev qg
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ) (f : K[X]) :=
-  DistinctNormalizedFactors (completionExtensionFactor_completionPolynomial vK f)
+  qm (qb vK f)
 theorem completionExtensionFactor_root_isIntegral
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     {α : L} {f : K[X]} (hf : Irreducible f)
@@ -5295,7 +5295,7 @@ theorem completionExtensionFactor_completionFactors_eq_minpolyFactors
     (vK : AbsoluteValue K ℝ) {α : L} {f : K[X]}
     (hf : Irreducible f) (hroot : Polynomial.aeval α f = 0) :
     polynomialDistinctNormalizedFactors
-        (completionExtensionFactor_completionPolynomial vK f) =
+        (qb vK f) =
       polynomialDistinctNormalizedFactors
         ((minpoly K α).map (algebraMap K vK.Completion)) := by
   exact polynomialDistinctNormalizedFactors_eq_of_associated
@@ -5305,23 +5305,23 @@ noncomputable def completionExtensionFactor_minpolyFactorsEquivCompletionFactors
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) {α : L} {f : K[X]}
     (hf : Irreducible f) (hroot : Polynomial.aeval α f = 0) :
-    DistinctNormalizedFactors
+    qm
         ((minpoly K α).map (algebraMap K vK.Completion)) ≃
-      CompletionExtensionFactorCompletionFactors vK f :=
+      qg vK f :=
   Equiv.setCongr (by
     ext g
     exact Finset.ext_iff.mp
       (completionExtensionFactor_completionFactors_eq_minpolyFactors
         vK hf hroot).symm g)
-abbrev CompletionExtensionFactorEmbeddingSetoid
+abbrev qZ
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    Setoid (L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :=
+    Setoid (L →ₐ[K] qB vK) :=
   Setoid.comap
     (simpleEmbeddingsEquivMappedMinpolyRoots
       (K' := vK.Completion)
-      (E := absoluteValueExtension_algebraicCompletionClosure vK)
+      (E := qB vK)
       α hα hgen)
     (rootMinpolySetoid
       ((minpoly K α).map (algebraMap K vK.Completion)))
@@ -5329,25 +5329,25 @@ noncomputable def completionExtensionFactor_embeddingClassesEquivMinpolyFactors
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    Quotient (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen) ≃
-      DistinctNormalizedFactors
+    Quotient (qZ vK α hα hgen) ≃
+      qm
         ((minpoly K α).map (algebraMap K vK.Completion)) :=
   let e := simpleEmbeddingsEquivMappedMinpolyRoots
     (K' := vK.Completion)
-    (E := absoluteValueExtension_algebraicCompletionClosure vK)
+    (E := qB vK)
     α hα hgen
   (Quotient.congr e (fun _ _ => Iff.rfl)).trans
     (rootClassesEquivDistinctNormalizedFactors
-      (E := absoluteValueExtension_algebraicCompletionClosure vK)
+      (E := qB vK)
       ((Polynomial.map_ne_zero_iff
         (algebraMap K vK.Completion).injective).2 (minpoly.ne_zero hα)))
 theorem completionExtensionFactor_embeddingSetoid_rel_iff_conjugate
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (τ τ' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
-    (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen).r τ τ' ↔
-      AbsoluteValueExtensionConjugateOverCompletion vK τ τ' := by
+    (τ τ' : L →ₐ[K] qB vK) :
+    (qZ vK α hα hgen).r τ τ' ↔
+      qk                                            vK τ τ' := by
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hα hgen
   have hpbgen : pb.gen = α := by simp [pb]
   change IsConjRoot vK.Completion (τ α) (τ' α) ↔ _
@@ -5355,7 +5355,7 @@ theorem completionExtensionFactor_embeddingSetoid_rel_iff_conjugate
   · intro hconj
     obtain ⟨σ, hσ⟩ := IsConjRoot.exists_algEquiv hconj.symm
     refine ⟨σ, ?_⟩
-    let στ : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK :=
+    let στ : L →ₐ[K] qB vK :=
       (σ.toAlgHom.restrictScalars K).comp τ
     have heq : τ' = στ := by
       apply pb.algHom_ext
@@ -5370,82 +5370,82 @@ theorem completionExtensionFactor_embeddingSetoid_rel_iff_conjugate
 noncomputable def pullbackAbsoluteValueExtension
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (τ : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
-    AbsoluteValueExtension vK L :=
+    (τ : L →ₐ[K] qB vK) :
+    qA vK L :=
   ⟨absoluteValueExtension_pullback vK hvK τ,
     absoluteValueExtension_pullback_extends vK hvK τ⟩
-theorem completionExtensionFactor_pullback_eq_iff_embeddingSetoid_rel
+theorem zC
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (τ τ' : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (τ τ' : L →ₐ[K] qB vK) :
     absoluteValueExtension_pullback vK hvK τ =
         absoluteValueExtension_pullback vK hvK τ' ↔
-      (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen).r τ τ' := by
+      (qZ                                       vK α hα hgen).r τ τ' := by
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hα hgen
   let : FiniteDimensional K L := pb.finite
   let : Algebra.IsAlgebraic K L := inferInstance
   rw [completionExtensionFactor_embeddingSetoid_rel_iff_conjugate
     vK α hα hgen τ τ']
   exact absoluteValueExtension_pullback_eq_iff_conjugate vK hvK τ τ'
-theorem completionExtensionFactor_extension_eq_pullback_embeddingOfExtension
+theorem qu
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     w.1 = absoluteValueExtension_pullback vK hvK
       (absoluteValueExtension_embeddingOfExtension vK w) := by
-  exact absoluteValueExtension_extension_eq_pullback_embeddingOfExtension vK hvK w
+  exact qe vK hvK w
 noncomputable def completionExtensionFactor_extensionsEquivEmbeddingClasses
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    AbsoluteValueExtension vK L ≃
-      Quotient (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen) := by
+    qA vK L ≃
+      Quotient (qZ                                       vK α hα hgen) := by
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hα hgen
   letI : FiniteDimensional K L := pb.finite
   letI : Algebra.IsAlgebraic K L := inferInstance
   let fromClass :
-      Quotient (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen) →
-        AbsoluteValueExtension vK L :=
+      Quotient (qZ vK α hα hgen) →
+        qA vK L :=
     Quotient.lift
       (pullbackAbsoluteValueExtension vK hvK)
       (by
         intro τ τ' hrel
         apply Subtype.ext
-        exact (completionExtensionFactor_pullback_eq_iff_embeddingSetoid_rel
+        exact (zC
           vK hvK α hα hgen τ τ').2 hrel)
   refine
     { toFun := fun w => Quotient.mk
-        (CompletionExtensionFactorEmbeddingSetoid vK α hα hgen)
+        (qZ vK α hα hgen)
         (absoluteValueExtension_embeddingOfExtension vK w)
       invFun := fromClass
       left_inv := ?_
       right_inv := ?_ }
   · intro w
     apply Subtype.ext
-    exact (completionExtensionFactor_extension_eq_pullback_embeddingOfExtension
+    exact (qu
       vK hvK w).symm
   · intro q
     induction q using Quotient.inductionOn with
     | _ τ =>
       apply Quotient.sound
-      let wτ : AbsoluteValueExtension vK L :=
+      let wτ : qA vK L :=
         pullbackAbsoluteValueExtension vK hvK τ
-      apply (completionExtensionFactor_pullback_eq_iff_embeddingSetoid_rel
+      apply (zC
         vK hvK α hα hgen
         (absoluteValueExtension_embeddingOfExtension vK wτ) τ).1
-      exact (completionExtensionFactor_extension_eq_pullback_embeddingOfExtension
+      exact (qu
         vK hvK wτ).symm
 noncomputable def completionExtensionFactor_extensionsEquivMinpolyFactors
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    AbsoluteValueExtension vK L ≃
-      DistinctNormalizedFactors
+    qA vK L ≃
+      qm
         ((minpoly K α).map (algebraMap K vK.Completion)) :=
   (completionExtensionFactor_extensionsEquivEmbeddingClasses
       vK hvK α hα hgen).trans
@@ -5457,8 +5457,8 @@ noncomputable def completionExtensionFactor_extensionsEquivCompletionFactorsAux
     {α : L} {f : K[X]} (hf : Irreducible f)
     (hroot : Polynomial.aeval α f = 0)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    AbsoluteValueExtension vK L ≃
-      CompletionExtensionFactorCompletionFactors vK f :=
+    qA vK L ≃
+      qg vK f :=
   let hα := completionExtensionFactor_root_isIntegral hf hroot
   (completionExtensionFactor_extensionsEquivMinpolyFactors
       vK hvK α hα hgen).trans
@@ -5467,7 +5467,7 @@ noncomputable def completionExtensionFactor_extensionsEquivCompletionFactorsAux
 noncomputable def completionExtensionFactor_extensionFactor
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (α : L)
-    (w : AbsoluteValueExtension vK L) : vK.Completion[X] := by
+    (w : qA                     vK L) : vK.Completion[X] := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -5477,10 +5477,10 @@ theorem completionExtensionFactor_extensionFactor_mem
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) {α : L} {f : K[X]}
     (hf : Irreducible f) (hroot : Polynomial.aeval α f = 0)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     completionExtensionFactor_extensionFactor vK α w ∈
       polynomialDistinctNormalizedFactors
-        (completionExtensionFactor_completionPolynomial vK f) := by
+        (qb                                             vK f) := by
   classical
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   let : SMul K w.1.Completion := hK.toSMul
@@ -5497,11 +5497,11 @@ theorem completionExtensionFactor_extensionFactor_mem
         (by ext x; simp) hα
   have haKv : IsIntegral vK.Completion a :=
     IsIntegral.tower_top haK
-  have hp0 : completionExtensionFactor_completionPolynomial vK f ≠ 0 :=
+  have hp0 : qb vK f ≠ 0 :=
     (Polynomial.map_ne_zero_iff
       (algebraMap K vK.Completion).injective).2 hf.ne_zero
   have haf : Polynomial.aeval a
-      (completionExtensionFactor_completionPolynomial vK f) = 0 := by
+      (qb                                             vK f) = 0 := by
     change Polynomial.aeval (ι α)
       (f.map (algebraMap K vK.Completion)) = 0
     rw [Polynomial.aeval_map_algebraMap]
@@ -5515,15 +5515,15 @@ noncomputable def completionExtensionFactor_extensionToFactor
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) {α : L} {f : K[X]}
     (hf : Irreducible f) (hroot : Polynomial.aeval α f = 0) :
-    AbsoluteValueExtension vK L →
-      CompletionExtensionFactorCompletionFactors vK f :=
+    qA vK L →
+      qg vK f :=
   fun w => ⟨completionExtensionFactor_extensionFactor vK α w,
     completionExtensionFactor_extensionFactor_mem vK hf hroot w⟩
 theorem completionExtensionFactor_embeddingOfExtension_minpoly
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (α : L)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     minpoly vK.Completion
         (absoluteValueExtension_embeddingOfExtension vK w α) =
       completionExtensionFactor_extensionFactor vK α w := by
@@ -5550,7 +5550,7 @@ theorem completionExtensionFactor_completion_adjoin_eq_top
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -5611,7 +5611,7 @@ noncomputable def completionExtensionFactor_adjoinRootEquivCompletion
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -5645,7 +5645,7 @@ theorem completionExtensionFactor_adjoinRootEquivCompletion_root
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (α : L) (hα : IsIntegral K α)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -5670,7 +5670,7 @@ theorem completionExtensionFactor_extensionsEquivCompletionFactorsAux_apply
     {α : L} {f : K[X]} (hf : Irreducible f)
     (hroot : Polynomial.aeval α f = 0)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     (completionExtensionFactor_extensionsEquivCompletionFactorsAux
         vK hvK hf hroot hgen w).1 =
       completionExtensionFactor_extensionFactor vK α w := by
@@ -5688,8 +5688,8 @@ noncomputable def completionExtensionFactor_extensionEquivFactors
     {α : L} {f : K[X]} (hf : Irreducible f)
     (hroot : Polynomial.aeval α f = 0)
     (hgen : Algebra.adjoin K ({α} : Set L) = ⊤) :
-    AbsoluteValueExtension vK L ≃
-      CompletionExtensionFactorCompletionFactors vK f := by
+    qA vK L ≃
+      qg                                         vK f := by
   let e := completionExtensionFactor_extensionsEquivCompletionFactorsAux
     vK hvK hf hroot hgen
   apply Equiv.ofBijective
@@ -5716,7 +5716,7 @@ universe u
 theorem separable_monic_eq_prod_distinctNormalizedFactors
     {F : Type u} [Field F] (p : F[X])
     (hpmonic : p.Monic) (hpsep : p.Separable) :
-    p = ∏ g : DistinctNormalizedFactors p, (g.1 : F[X]) := by
+    p = ∏ g : qm                        p, (g.1 : F[X]) := by
   classical
   let : NormalizationMonoid F := inferInstance
   let : NormalizationMonoid F[X] := Polynomial.instNormalizationMonoid
@@ -5728,7 +5728,7 @@ theorem separable_monic_eq_prod_distinctNormalizedFactors
       (Polynomial.leadingCoeff_mul_prod_normalizedFactors p)
   calc
     p = (normalizedFactors p).prod := hprod.symm
-    _ = ∏ g : DistinctNormalizedFactors p, (g.1 : F[X]) := by
+    _ = ∏ g : qm                        p, (g.1 : F[X]) := by
       change (normalizedFactors p).prod =
         ∏ g : {g : F[X] // g ∈ (normalizedFactors p).toFinset}, g.1
       rw [Finset.univ_eq_attach,
@@ -5738,7 +5738,7 @@ theorem separable_monic_eq_prod_distinctNormalizedFactors
       rw [Multiset.toFinset_val, hnodup.dedup, Multiset.map_id]
 theorem distinctNormalizedFactors_pairwise_coprime
     {F : Type u} [Field F] (p : F[X]) :
-    ∀ i j : DistinctNormalizedFactors p, i ≠ j →
+    ∀ i j : qm p, i ≠ j →
       IsCoprime (i.1 : F[X]) j.1 := by
   classical
   let : NormalizationMonoid F := inferInstance
@@ -5963,31 +5963,31 @@ open scoped TensorProduct
 noncomputable def completionTensorMap_leftCanonicalHom
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     vK.Completion ⊗[K] L →ₐ[vK.Completion]
-      ∀ w : AbsoluteValueExtension vK L, w.1.Completion := by
-  letI : ∀ w : AbsoluteValueExtension vK L,
+      ∀ w : qA                     vK L, w.1.Completion := by
+  letI : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   exact AlgHom.pi fun w ↦
     absoluteValueExtension_localizationTensorHom vK w
 @[simp]
-theorem completionTensorMap_leftCanonicalHom_tmul_apply
+theorem zh
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (b : vK.Completion) (a : L)
-    (w : AbsoluteValueExtension vK L) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    (w : qA vK L) :
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     completionTensorMap_leftCanonicalHom vK (b ⊗ₜ[K] a) w =
       algebraMap vK.Completion w.1.Completion b *
         AbsoluteValue.toCompletionAlgHom (K := K) w.1 a := by
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
-  exact absoluteValueExtension_localizationTensorHom_tmul vK w b a
+  exact qx vK w b a
 end Valuations
 end AlgebraicNumberTheory
 end
@@ -6009,21 +6009,21 @@ noncomputable abbrev completionTensorDecomposition_extensionFintype
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
-    Fintype (AbsoluteValueExtension vK L) := by
+    Fintype (qA                     vK L) := by
   let pb := completionTensorDecomposition_powerBasis K L
   let hf : Irreducible (minpoly K pb.gen) :=
     minpoly.irreducible pb.isIntegral_gen
   let e := completionExtensionFactor_extensionEquivFactors vK hvK hf
     (minpoly.aeval K pb.gen) pb.adjoin_gen_eq_top
   exact Fintype.ofEquiv _ e.symm
-theorem completionTensorDecomposition_mapped_minpoly_eq_prod_extensionFactors
+theorem qp
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
     letI := completionTensorDecomposition_extensionFintype (K := K) (L := L) vK hvK
     (minpoly K (completionTensorDecomposition_powerBasis K L).gen).map
         (algebraMap K vK.Completion) =
-      ∏ w : AbsoluteValueExtension vK L,
+      ∏ w : qA vK L,
         completionExtensionFactor_extensionFactor vK
           (completionTensorDecomposition_powerBasis K L).gen w := by
   classical
@@ -6040,19 +6040,19 @@ theorem completionTensorDecomposition_mapped_minpoly_eq_prod_extensionFactors
     Polynomial.Separable.map
       (Algebra.IsSeparable.isSeparable K (pb.gen : L))
   calc
-    p = ∏ g : CompletionExtensionFactorCompletionFactors vK (minpoly K pb.gen),
+    p = ∏ g : qg vK (minpoly K pb.gen),
         (g.1 : vK.Completion[X]) :=
       separable_monic_eq_prod_distinctNormalizedFactors p hpmonic hpsep
-    _ = ∏ w : AbsoluteValueExtension vK L,
+    _ = ∏ w : qA vK L,
         completionExtensionFactor_extensionFactor vK pb.gen w := by
       symm
       exact Fintype.prod_equiv e _ _ (fun _ ↦ rfl)
-theorem completionTensorDecomposition_extensionFactors_pairwise_coprime
+theorem zA
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
     letI := completionTensorDecomposition_extensionFintype (K := K) (L := L) vK hvK
-    ∀ w w' : AbsoluteValueExtension vK L, w ≠ w' →
+    ∀ w w' : qA vK L, w ≠ w' →
       IsCoprime
         (completionExtensionFactor_extensionFactor vK
           (completionTensorDecomposition_powerBasis K L).gen w)
@@ -6074,32 +6074,32 @@ noncomputable def completionTensorDecomposition_factorEquiv
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     vK.Completion ⊗[K] L ≃ₐ[vK.Completion]
-      ∀ w : AbsoluteValueExtension vK L, w.1.Completion := by
+      ∀ w : qA                     vK L, w.1.Completion := by
   classical
   letI := completionTensorDecomposition_extensionFintype (K := K) (L := L) vK hvK
   let pb := completionTensorDecomposition_powerBasis K L
   let hα := pb.isIntegral_gen
   let hgen := pb.adjoin_gen_eq_top
-  letI hK : ∀ w : AbsoluteValueExtension vK L,
+  letI hK : ∀ w : qA vK L,
       Algebra K w.1.Completion :=
     fun w ↦ AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
-  letI : ∀ w : AbsoluteValueExtension vK L, SMul K w.1.Completion :=
+  letI : ∀ w : qA vK L, SMul K w.1.Completion :=
     fun w ↦ (hK w).toSMul
-  letI : ∀ w : AbsoluteValueExtension vK L,
+  letI : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   let ebase := baseChangeEquivAdjoinRoot (A := vK.Completion) pb
-  let hprod := completionTensorDecomposition_mapped_minpoly_eq_prod_extensionFactors
+  let hprod := qp
     (K := K) (L := L) vK hvK
   let econgr := AdjoinRoot.algEquivOfEq vK.Completion _ _ hprod
   let ecrt := adjoinRootProdEquivPi
-    (fun w : AbsoluteValueExtension vK L ↦
+    (fun w : qA vK L ↦
       completionExtensionFactor_extensionFactor vK pb.gen w)
-    (completionTensorDecomposition_extensionFactors_pairwise_coprime
+    (zA
       (K := K) (L := L) vK hvK)
   let elocal := AlgEquiv.piCongrRight fun w ↦
     completionExtensionFactor_adjoinRootEquivCompletion
@@ -6110,8 +6110,8 @@ theorem completionTensorDecomposition_factorEquiv_one_tmul_gen
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    (w : qA vK L) :
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     completionTensorDecomposition_factorEquiv (K := K) (L := L) vK hvK
@@ -6121,20 +6121,20 @@ theorem completionTensorDecomposition_factorEquiv_one_tmul_gen
   classical
   let := completionTensorDecomposition_extensionFintype (K := K) (L := L) vK hvK
   let pb := completionTensorDecomposition_powerBasis K L
-  let hK : ∀ w : AbsoluteValueExtension vK L,
+  let hK : ∀ w : qA vK L,
       Algebra K w.1.Completion :=
     fun w ↦ AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
-  let : ∀ w : AbsoluteValueExtension vK L, SMul K w.1.Completion :=
+  let : ∀ w : qA vK L, SMul K w.1.Completion :=
     fun w ↦ (hK w).toSMul
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
-  let factors := fun w : AbsoluteValueExtension vK L ↦
+  let factors := fun w : qA vK L ↦
     completionExtensionFactor_extensionFactor vK pb.gen w
-  let hcop := completionTensorDecomposition_extensionFactors_pairwise_coprime
+  let hcop := zA
     (K := K) (L := L) vK hvK
   let ebase := baseChangeEquivAdjoinRoot (A := vK.Completion) pb
-  let hprod := completionTensorDecomposition_mapped_minpoly_eq_prod_extensionFactors
+  let hprod := qp
     (K := K) (L := L) vK hvK
   let econgr := AdjoinRoot.algEquivOfEq vK.Completion _ _ hprod
   let ecrt := adjoinRootProdEquivPi factors hcop
@@ -6156,7 +6156,7 @@ theorem completionTensorDecomposition_factorEquiv_toAlgHom
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     (completionTensorDecomposition_factorEquiv (K := K) (L := L) vK hvK).toAlgHom =
@@ -6164,12 +6164,12 @@ theorem completionTensorDecomposition_factorEquiv_toAlgHom
   classical
   let := completionTensorDecomposition_extensionFintype (K := K) (L := L) vK hvK
   let pb := completionTensorDecomposition_powerBasis K L
-  let hK : ∀ w : AbsoluteValueExtension vK L,
+  let hK : ∀ w : qA vK L,
       Algebra K w.1.Completion :=
     fun w ↦ AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
-  let : ∀ w : AbsoluteValueExtension vK L, SMul K w.1.Completion :=
+  let : ∀ w : qA vK L, SMul K w.1.Completion :=
     fun w ↦ (hK w).toSMul
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   apply (powerBasisBaseChange (A := vK.Completion) pb).algHom_ext
@@ -6181,19 +6181,19 @@ theorem completionTensorDecomposition_factorEquiv_toAlgHom
         (1 ⊗ₜ[K] (completionTensorDecomposition_powerBasis K L).gen) w
   rw [completionTensorDecomposition_factorEquiv_one_tmul_gen
       (K := K) (L := L) vK hvK w,
-    completionTensorMap_leftCanonicalHom_tmul_apply]
+    zh]
   simp
 theorem completionTensorDecomposition_leftCanonicalHom_bijective
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     Function.Bijective
       (completionTensorMap_leftCanonicalHom (K := K) (L := L) vK) := by
   classical
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   rw [← completionTensorDecomposition_factorEquiv_toAlgHom
@@ -6204,12 +6204,12 @@ noncomputable def completionTensorDecomposition_left
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     vK.Completion ⊗[K] L ≃ₐ[vK.Completion]
-      ∀ w : AbsoluteValueExtension vK L, w.1.Completion := by
-  letI : ∀ w : AbsoluteValueExtension vK L,
+      ∀ w : qA                     vK L, w.1.Completion := by
+  letI : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   exact AlgEquiv.ofBijective
@@ -6217,24 +6217,24 @@ noncomputable def completionTensorDecomposition_left
     (completionTensorDecomposition_leftCanonicalHom_bijective
       (K := K) (L := L) vK hvK)
 @[simp]
-theorem completionTensorDecomposition_left_tmul_apply
+theorem zH
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
     (b : vK.Completion) (a : L)
-    (w : AbsoluteValueExtension vK L) :
-    letI : ∀ w : AbsoluteValueExtension vK L,
+    (w : qA vK L) :
+    letI : ∀ w : qA vK L,
         Algebra vK.Completion w.1.Completion :=
       fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
     completionTensorDecomposition_left (K := K) (L := L) vK hvK (b ⊗ₜ[K] a) w =
       algebraMap vK.Completion w.1.Completion b *
         AbsoluteValue.toCompletionAlgHom (K := K) w.1 a := by
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   change completionTensorMap_leftCanonicalHom (K := K) (L := L) vK
     (b ⊗ₜ[K] a) w = _
-  exact completionTensorMap_leftCanonicalHom_tmul_apply vK b a w
+  exact zh vK b a w
 end Valuations
 end AlgebraicNumberTheory
 end
@@ -6260,11 +6260,11 @@ variable {G : Type uG} {B : Type uB}
 end RightCosetCoordinates
 section ExtensionOrbit
 variable (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
+    (w : qA vK L)
 end ExtensionOrbit
 section ProductEquivalences
 variable (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
+    (w : qA vK L)
 end ProductEquivalences
 end LocalClassFieldTheory
 end
@@ -6377,19 +6377,19 @@ theorem completionModuleFinite
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     Module.Finite vK.Completion w.1.Completion := by
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w ↦ AbsoluteValue.completionAlgebra vK w.1 w.2
   let : Module.Finite vK.Completion (vK.Completion ⊗[K] L) :=
     inferInstance
   let : Module.Finite vK.Completion
-      (∀ w : AbsoluteValueExtension vK L, w.1.Completion) :=
+      (∀ w : qA vK L, w.1.Completion) :=
     Module.Finite.equiv (completionTensorDecomposition_left vK hvK).toLinearEquiv
   exact moduleFiniteOfPi
-    (fun w : AbsoluteValueExtension vK L ↦ w.1.Completion) w
+    (fun w : qA vK L ↦ w.1.Completion) w
 end Valuations
 end AlgebraicNumberTheory
 end
@@ -6403,11 +6403,11 @@ variable
     (K L : Type*) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-namespace RelativeIdeleGroup
+namespace qC
 omit [NumberField L] [FiniteDimensional K L] in
 theorem exists_scalar_of_adeleInclusion_eq_fieldInclusion
     (a : NumberField.AdeleRing (𝓞 K) K) (x : L)
-    (h : adeleInclusion K L a = fieldInclusion K L x) :
+    (h : zK K L a = fieldInclusion K L x) :
     ∃ k : K,
       a = algebraMap K (NumberField.AdeleRing (𝓞 K) K) k ∧
       x = algebraMap K L k := by
@@ -6427,12 +6427,12 @@ theorem exists_scalar_of_adeleInclusion_eq_fieldInclusion
       (NumberField.AdeleRing (𝓞 K) K) 1) = 1
     exact LinearMap.leftInverse_apply_of_inj hη 1
   let q :
-      RelativeAdeleRing K L →ₗ[K] L :=
+      qF K L →ₗ[K] L :=
     (TensorProduct.lid K L).toLinearMap.comp
       (TensorProduct.map ε LinearMap.id)
   have hq := congrArg q h
   have hx : x = algebraMap K L (ε a) := by
-    simpa [q, adeleInclusion, fieldInclusion, hε,
+    simpa [q, zK, fieldInclusion, hε,
       Algebra.smul_def] using hq.symm
   refine ⟨ε a, ?_, hx⟩
   apply
@@ -6440,8 +6440,8 @@ theorem exists_scalar_of_adeleInclusion_eq_fieldInclusion
       (R := K) (S := K)
       (A := NumberField.AdeleRing (𝓞 K) K) (B := L)
       (FaithfulSMul.algebraMap_injective K L))
-  change adeleInclusion K L a =
-    adeleInclusion K L
+  change zK K L a =
+    zK K L
       (algebraMap K
         (NumberField.AdeleRing (𝓞 K) K) (ε a))
   rw [h, hx]
@@ -6449,21 +6449,21 @@ theorem exists_scalar_of_adeleInclusion_eq_fieldInclusion
     (A := NumberField.AdeleRing (𝓞 K) K)
     (B := L) (ε a)).symm
 def principalSubgroup :
-    Subgroup (RelativeIdeleGroup K L) :=
+    Subgroup (qC K L) :=
   (principalIdele K L).range
 abbrev ClassGroup :=
-  RelativeIdeleGroup K L ⧸ principalSubgroup K L
+  qC K L ⧸ principalSubgroup K L
 omit [NumberField L] [FiniteDimensional K L] in
 theorem comap_principalSubgroup :
     Subgroup.comap (inclusion K L)
         (principalSubgroup K L) =
-      IdeleGroup.principalSubgroup K := by
+      qW.principalSubgroup         K := by
   ext a
   constructor
   · rintro ⟨x, hx⟩
     have htensor :
-        adeleInclusion K L
-            ((IdeleGroup.equivAdeleRingUnits (K := K) a :
+        zK K L
+            ((qW.equivAdeleRingUnits (K := K) a :
               (NumberField.AdeleRing (𝓞 K) K)ˣ) :
               NumberField.AdeleRing (𝓞 K) K) =
           fieldInclusion K L (x : L) := by
@@ -6478,12 +6478,12 @@ theorem comap_principalSubgroup :
       exact x.ne_zero this
     let y : Kˣ := Units.mk0 k hk
     refine ⟨y, ?_⟩
-    apply (IdeleGroup.equivAdeleRingUnits (K := K)).injective
+    apply (qW.equivAdeleRingUnits (K := K)).injective
     apply Units.ext
     change
       algebraMap K
           (NumberField.AdeleRing (𝓞 K) K) k =
-        ((IdeleGroup.equivAdeleRingUnits (K := K) a :
+        ((qW.equivAdeleRingUnits (K := K) a :
           (NumberField.AdeleRing (𝓞 K) K)ˣ) :
           NumberField.AdeleRing (𝓞 K) K)
     exact hkA.symm
@@ -6493,16 +6493,16 @@ theorem comap_principalSubgroup :
 def classInclusion :
     IdeleClassGroup K →* ClassGroup K L :=
   QuotientGroup.map
-    (IdeleGroup.principalSubgroup K)
+    (qW.principalSubgroup K)
     (principalSubgroup K L)
     (inclusion K L)
     (by
       rw [← comap_principalSubgroup K L])
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
-theorem classInclusion_mk (a : IdeleGroup K) :
+theorem classInclusion_mk (a : qW K) :
     classInclusion K L
-        (QuotientGroup.mk' (IdeleGroup.principalSubgroup K) a) =
+        (QuotientGroup.mk' (qW.principalSubgroup K) a) =
       QuotientGroup.mk' (principalSubgroup K L)
         (inclusion K L a) :=
   rfl
@@ -6522,7 +6522,7 @@ theorem classInclusion_injective :
     obtain ⟨a, rfl⟩ :=
       QuotientGroup.mk_surjective z
     exact ⟨a, (QuotientGroup.eq_one_iff a).1 hz1, rfl⟩
-end RelativeIdeleGroup
+end qC
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.Extension.GaloisDescent -/
@@ -6534,7 +6534,7 @@ variable
     (K L : Type*) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-namespace RelativeIdeleGroup
+namespace qC
 omit [NumberField L] [FiniteDimensional K L] in
 theorem principalIdele_injective :
     Function.Injective (principalIdele K L) := by
@@ -6556,7 +6556,7 @@ instance principalQuotientAction :
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem smul_class_mk
-    (σ : L ≃ₐ[K] L) (a : RelativeIdeleGroup K L) :
+    (σ : L ≃ₐ[K] L) (a : qC K L) :
     σ •
         (QuotientGroup.mk'
           (principalSubgroup K L) a) =
@@ -6594,7 +6594,7 @@ theorem classInclusion_range_le_galoisFixed :
 omit [NumberField L] in
 theorem exists_fixed_representative_of_fixed_class
     [IsGalois K L]
-    (a : RelativeIdeleGroup K L)
+    (a : qC K L)
     (ha :
       ∀ σ : L ≃ₐ[K] L,
         σ •
@@ -6602,7 +6602,7 @@ theorem exists_fixed_representative_of_fixed_class
               (principalSubgroup K L) a =
           QuotientGroup.mk'
             (principalSubgroup K L) a) :
-    ∃ a' : RelativeIdeleGroup K L,
+    ∃ a' : qC K L,
       QuotientGroup.mk'
           (principalSubgroup K L) a' =
         QuotientGroup.mk'
@@ -6649,7 +6649,7 @@ theorem exists_fixed_representative_of_fixed_class
   obtain ⟨β, hβ⟩ :=
     groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units
       f hf_cocycle
-  let a' : RelativeIdeleGroup K L :=
+  let a' : qC K L :=
     a / principalIdele K L β
   have hratio :
       ∀ σ : L ≃ₐ[K] L,
@@ -6721,7 +6721,7 @@ theorem galoisFixed_le_classInclusion_range
   obtain ⟨b, hb⟩ := ha'mem
   refine
     ⟨QuotientGroup.mk'
-      (IdeleGroup.principalSubgroup K) b, ?_⟩
+      (qW.principalSubgroup K) b, ?_⟩
   rw [classInclusion_mk, hb]
   exact ha'class
 omit [NumberField L] in
@@ -6732,7 +6732,7 @@ theorem classInclusion_range_eq_galoisFixedClassSubgroup
   le_antisymm
     (classInclusion_range_le_galoisFixed K L)
     (galoisFixed_le_classInclusion_range K L)
-end RelativeIdeleGroup
+end qC
 end
 end
 /- GaloisCohomology.Cyclic.Herbrand.Permutation.Module -/
@@ -6811,7 +6811,7 @@ open NumberField
 noncomputable section
 open CyclicCohomology.ProfiniteCohomology.Herbrand
 open CyclicCohomology
-namespace RelativeIdeleGroup
+namespace qC
 namespace Cohomology
 variable
     (K L : Type) [Field K] [NumberField K]
@@ -6819,85 +6819,85 @@ variable
     [FiniteDimensional K L] [IsGalois K L]
 noncomputable abbrev relativeIdeleMulDistribMulAction :
     MulDistribMulAction (L ≃ₐ[K] L)
-      (RelativeIdeleGroup K L) where
-  __ := RelativeIdeleGroup.relativeIdeleMulAction K L
+      (qC K L) where
+  __ := qC.relativeIdeleMulAction K L
   smul_one σ :=
-    map_one (RelativeIdeleGroup.conjugationIdele K L σ)
+    map_one (qC.conjugationIdele K L σ)
   smul_mul σ a b :=
     map_mul
-      (RelativeIdeleGroup.conjugationIdele K L σ) a b
+      (qC.conjugationIdele K L σ) a b
 omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 theorem principalRelativeIdele_smul_mem
     (σ : L ≃ₐ[K] L)
-    (a : RelativeIdeleGroup K L)
+    (a : qC K L)
     (ha :
-      a ∈ RelativeIdeleGroup.principalSubgroup K L) :
+      a ∈ qC.principalSubgroup K L) :
     σ • a ∈
-      RelativeIdeleGroup.principalSubgroup K L := by
+      qC.principalSubgroup                 K L := by
   rcases ha with ⟨x, rfl⟩
   refine
     ⟨Units.map σ.toRingEquiv.toMonoidHom x, ?_⟩
   exact
-    (RelativeIdeleGroup.smul_principalIdele
+    (qC.smul_principalIdele
       K L σ x).symm
 noncomputable abbrev ideleClassMulDistribMulAction :
     MulDistribMulAction (L ≃ₐ[K] L)
-      (RelativeIdeleGroup.ClassGroup K L) := by
+      (qC.ClassGroup                 K L) := by
   letI := relativeIdeleMulDistribMulAction K L
   exact
     stableQuotientMulDistribMulAction
-      (RelativeIdeleGroup.principalSubgroup K L)
+      (qC.principalSubgroup K L)
       (principalRelativeIdele_smul_mem K L)
 noncomputable def ideleClassNorm :
-    RelativeIdeleGroup.ClassGroup K L →*
+    qC.ClassGroup K L →*
       IdeleClassGroup K :=
   QuotientGroup.map
-    (RelativeIdeleGroup.principalSubgroup K L)
-    (IdeleGroup.principalSubgroup K)
-    (RelativeIdeleGroup.norm K L)
+    (qC.principalSubgroup K L)
+    (qW.principalSubgroup K)
+    (qC.norm K L)
     (by
       rintro _ ⟨x, rfl⟩
       refine
         ⟨Units.map (Algebra.norm K) x, ?_⟩
       exact
-        (RelativeIdeleGroup.norm_principalIdele
+        (qC.norm_principalIdele
           K L x).symm)
 abbrev IdeleClassNormQuotient :=
   IdeleClassGroup K ⧸ (ideleClassNorm K L).range
 section Actions
 local instance :
     MulDistribMulAction (L ≃ₐ[K] L)
-      (RelativeIdeleGroup.ClassGroup K L) :=
+      (qC.ClassGroup K L) :=
   ideleClassMulDistribMulAction K L
 omit [NumberField L] in
 theorem classInclusion_ideleClassNorm_eq_tateNorm
-    (c : RelativeIdeleGroup.ClassGroup K L) :
-    RelativeIdeleGroup.classInclusion K L
+    (c : qC.ClassGroup K L) :
+    qC.classInclusion K L
         (ideleClassNorm K L c) =
       tateNorm (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L) c := by
+        (qC.ClassGroup                 K L) c := by
   refine QuotientGroup.induction_on c ?_
   intro a
   change
     QuotientGroup.mk'
-        (RelativeIdeleGroup.principalSubgroup K L)
-        (RelativeIdeleGroup.inclusion K L
-          (RelativeIdeleGroup.norm K L a)) =
+        (qC.principalSubgroup K L)
+        (qC.inclusion K L
+          (qC.norm K L a)) =
       ∏ σ : L ≃ₐ[K] L,
         QuotientGroup.mk'
-          (RelativeIdeleGroup.principalSubgroup K L)
+          (qC.principalSubgroup K L)
           (σ • a)
   rw [← map_prod]
   exact congrArg
     (QuotientGroup.mk'
-      (RelativeIdeleGroup.principalSubgroup K L))
-    (RelativeIdeleGroup.inclusion_norm_eq_prod_conjugates
+      (qC.principalSubgroup K L))
+    (qC.inclusion_norm_eq_prod_conjugates
       (K := K) (L := L) a)
 omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 theorem ideleClass_fixedSubgroup_eq_galoisFixed :
-    fixedSubgroup (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L) =
-      RelativeIdeleGroup.galoisFixedClassSubgroup K L := by
+    qa (L ≃ₐ[K] L)
+        (qC.ClassGroup K L) =
+      qC.galoisFixedClassSubgroup                 K L := by
   ext c
   constructor
   · intro hc σ
@@ -6906,34 +6906,34 @@ theorem ideleClass_fixedSubgroup_eq_galoisFixed :
     exact hc σ
 def baseIdeleClassToFixed :
     IdeleClassGroup K →*
-      fixedSubgroup (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L) :=
-  (RelativeIdeleGroup.classInclusion K L).codRestrict
-    (fixedSubgroup (L ≃ₐ[K] L)
-      (RelativeIdeleGroup.ClassGroup K L))
+      qa (L ≃ₐ[K] L)
+        (qC.ClassGroup K L) :=
+  (qC.classInclusion K L).codRestrict
+    (qa (L ≃ₐ[K] L)
+      (qC.ClassGroup K L))
     (by
       intro c
       rw [ideleClass_fixedSubgroup_eq_galoisFixed K L]
       exact
-        RelativeIdeleGroup.classInclusion_range_le_galoisFixed
+        qC.classInclusion_range_le_galoisFixed
           K L ⟨c, rfl⟩)
 noncomputable def baseIdeleClassEquivFixed :
     IdeleClassGroup K ≃*
-      fixedSubgroup (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L) :=
+      qa (L ≃ₐ[K] L)
+        (qC.ClassGroup K L) :=
   MulEquiv.ofBijective
     (baseIdeleClassToFixed K L)
     ⟨by
       intro a b hab
-      apply RelativeIdeleGroup.classInclusion_injective K L
+      apply qC.classInclusion_injective K L
       exact congrArg Subtype.val hab,
     by
       intro c
       have hc :
-          (c : RelativeIdeleGroup.ClassGroup K L) ∈
-            (RelativeIdeleGroup.classInclusion K L).range := by
+          (c : qC.ClassGroup K L) ∈
+            (qC.classInclusion                 K L).range := by
         rw [
-          RelativeIdeleGroup.classInclusion_range_eq_galoisFixedClassSubgroup
+          qC.classInclusion_range_eq_galoisFixedClassSubgroup
             K L,
           ← ideleClass_fixedSubgroup_eq_galoisFixed K L]
         exact c.property
@@ -6943,27 +6943,27 @@ omit [NumberField L] in
 theorem ideleClassNorm_range_map_equivFixed :
     (ideleClassNorm K L).range.map
         (baseIdeleClassEquivFixed K L).toMonoidHom =
-      (tateNormSubgroup (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L)).subgroupOf
-          (fixedSubgroup (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) := by
+      (zB (L ≃ₐ[K] L)
+        (qC.ClassGroup K L)).subgroupOf
+          (qa (L ≃ₐ[K] L)
+            (qC.ClassGroup                 K L)) := by
   ext x
   constructor
   · rintro ⟨c, ⟨d, rfl⟩, rfl⟩
     change
-      RelativeIdeleGroup.classInclusion K L
+      qC.classInclusion K L
           (ideleClassNorm K L d) ∈
-        tateNormSubgroup (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L)
+        zB (L ≃ₐ[K] L)
+          (qC.ClassGroup K L)
     exact
       ⟨d,
         (classInclusion_ideleClassNorm_eq_tateNorm
           K L d).symm⟩
   · intro hx
     change
-      (x : RelativeIdeleGroup.ClassGroup K L) ∈
-        tateNormSubgroup (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L) at hx
+      (x : qC.ClassGroup K L) ∈
+        zB (L ≃ₐ[K] L)
+          (qC.ClassGroup K L) at hx
     rcases hx with ⟨d, hd⟩
     refine
       ⟨ideleClassNorm K L d, ⟨d, rfl⟩, ?_⟩
@@ -6976,26 +6976,26 @@ local instance ideleClassNormQuotient_baseIsMulCommutative :
     IsMulCommutative (IdeleClassGroup K) :=
   ⟨⟨fun a b => mul_comm a b⟩⟩
 noncomputable def ideleClassHerbrandH0EquivNormQuotient :
-    HerbrandH0 (L ≃ₐ[K] L)
-        (RelativeIdeleGroup.ClassGroup K L) ≃*
+    qT (L ≃ₐ[K] L)
+        (qC.ClassGroup K L) ≃*
       IdeleClassNormQuotient K L :=
-  (HerbrandH0.equiv
+  (qT.equiv
     (G := L ≃ₐ[K] L)
-    (A := RelativeIdeleGroup.ClassGroup K L)).trans
+    (A := qC.ClassGroup K L)).trans
       (QuotientGroup.congr
         (ideleClassNorm K L).range
-        ((tateNormSubgroup (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L)).subgroupOf
-            (fixedSubgroup (L ≃ₐ[K] L)
-              (RelativeIdeleGroup.ClassGroup K L)))
+        ((zB (L ≃ₐ[K] L)
+          (qC.ClassGroup K L)).subgroupOf
+            (qa (L ≃ₐ[K] L)
+              (qC.ClassGroup K L)))
         (baseIdeleClassEquivFixed K L)
         (ideleClassNorm_range_map_equivFixed K L)).symm
 omit [NumberField L] in
 theorem ideleClassNorm_index_eq_herbrandH0_card :
     (ideleClassNorm K L).range.index =
       Nat.card
-        (HerbrandH0 (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L)) := by
+        (qT (L ≃ₐ[K] L)
+          (qC.ClassGroup                 K L)) := by
   rw [Subgroup.index_eq_card]
   exact
     (Nat.card_congr
@@ -7004,7 +7004,7 @@ theorem ideleClassNorm_index_eq_herbrandH0_card :
 end NormQuotientIdentification
 end Actions
 end Cohomology
-end RelativeIdeleGroup
+end qC
 end
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.Tower -/
@@ -7023,7 +7023,7 @@ variable
     [FiniteDimensional K M] [FiniteDimensional M L]
 noncomputable instance (priority := 100)
     relativeAdeleRingTopIntermediateAlgebra :
-    Algebra M (RelativeAdeleRing K L) :=
+    Algebra M (qF K L) :=
   ((Algebra.TensorProduct.includeRight
       (R := K)
       (A := NumberField.AdeleRing (𝓞 K) K)
@@ -7072,36 +7072,36 @@ open RamificationTheory KummerTheory CyclicCohomology
 open ClassFormation
 noncomputable section
 variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
-abbrev abstractFixedField (H : ClosedSubgroup (Gal(Ω / k))) :
+abbrev qH (H : ClosedSubgroup (Gal(Ω / k))) :
     IntermediateField k Ω :=
   IntermediateField.fixedField H.toSubgroup
 theorem closedFixingSubgroup_abstractFixedField_eq
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    closedFixingSubgroup k Ω (abstractFixedField k Ω H) = H := by
+    closedFixingSubgroup k Ω (qH                 k Ω H) = H := by
   ext σ
-  change σ ∈ (abstractFixedField k Ω H).fixingSubgroup ↔ σ ∈ H
+  change σ ∈ (qH k Ω H).fixingSubgroup ↔ σ ∈ H
   rw [InfiniteGalois.fixingSubgroup_fixedField H]
   rfl
 omit [IsGalois k Ω] in
 theorem ambientQuotientFiniteOfAbstractFinite
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+    (hfinite : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) H (le_baseField H))) :
     Finite (Gal(Ω / k) ⧸ H.toSubgroup) := by
   apply Nat.finite_of_card_ne_zero
   change H.toSubgroup.index ≠ 0
   rw [← Subgroup.relIndex_top_right]
-  change (extensionSubgroup (baseField (Gal(Ω / k))) H
+  change (qK (zS (Gal(Ω / k))) H
     (le_baseField H)).index ≠ 0
   exact @Subgroup.index_ne_zero_of_finite
-    (baseField (Gal(Ω / k))).toSubgroup _
-    (extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))
+    (zS (Gal(Ω / k))).toSubgroup _
+    (qK (zS (Gal(Ω / k))) H (le_baseField H))
     hfinite
 omit [IsGalois k Ω] in
 theorem abstractFiniteClosedSubgroup_isOpen
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
+    (hfinite : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) H (le_baseField H))) :
     IsOpen H.carrier := by
   let : Finite (Gal(Ω / k) ⧸ H.toSubgroup) :=
     ambientQuotientFiniteOfAbstractFinite k Ω H hfinite
@@ -7110,40 +7110,40 @@ theorem abstractFiniteClosedSubgroup_isOpen
   exact Subgroup.isOpen_of_isClosed_of_finiteIndex H.toSubgroup H.isClosed'
 theorem abstractFixedField_finiteDimensional
     (H : ClosedSubgroup (Gal(Ω / k)))
-    (hfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) H (le_baseField H))) :
-    FiniteDimensional k (abstractFixedField k Ω H) := by
+    (hfinite : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) H (le_baseField H))) :
+    FiniteDimensional k (qH                 k Ω H) := by
   apply (InfiniteGalois.isOpen_iff_finite
-    (K := Ω) (abstractFixedField k Ω H)).1
+    (K := Ω) (qH k Ω H)).1
   rw [InfiniteGalois.fixingSubgroup_fixedField H]
   exact abstractFiniteClosedSubgroup_isOpen k Ω H hfinite
 omit [IsGalois k Ω] in
 theorem abstractFixedField_le {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    abstractFixedField k Ω K ≤ abstractFixedField k Ω L :=
+    qH k Ω K ≤ qH k Ω L :=
   IntermediateField.fixedField_le hLK
-def abstractSubgroupEquivGaloisGroup
+def qM
     (H : ClosedSubgroup (Gal(Ω / k))) :
-    H.toSubgroup ≃* Gal(Ω / abstractFixedField k Ω H) :=
+    H.toSubgroup ≃* Gal(Ω / qH k Ω H) :=
   (MulEquiv.subgroupCongr
       (InfiniteGalois.fixingSubgroup_fixedField H).symm).trans
-    (IntermediateField.fixingSubgroupEquiv (abstractFixedField k Ω H))
+    (IntermediateField.fixingSubgroupEquiv (qH k Ω H))
 @[simp]
 theorem abstractSubgroupEquivGaloisGroup_apply
     (H : ClosedSubgroup (Gal(Ω / k))) (σ : H.toSubgroup) (x : Ω) :
-    abstractSubgroupEquivGaloisGroup k Ω H σ x = σ.1 x :=
+    qM k Ω H σ x = σ.1 x :=
   rfl
-abbrev abstractRelativeFixedField
+abbrev qJ
     {K L : ClosedSubgroup (Gal(Ω / k))}
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    IntermediateField (abstractFixedField k Ω K) Ω :=
+    IntermediateField (qH k Ω K) Ω :=
   IntermediateField.extendScalars (abstractFixedField_le k Ω hLK)
-theorem map_extensionSubgroup_abstractSubgroupEquiv
+theorem zt
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup) :
-    (extensionSubgroup K L hLK).map
-        (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom =
-      (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    (qK K L hLK).map
+        (qM k Ω K).toMonoidHom =
+      (qJ                         k Ω hLK).fixingSubgroup := by
   ext τ
   constructor
   · rintro ⟨σ, hσ, rfl⟩
@@ -7151,196 +7151,196 @@ theorem map_extensionSubgroup_abstractSubgroupEquiv
     intro x hx
     have hσL : (σ.1 : Gal(Ω / k)) ∈ L :=
       (mem_extensionSubgroup_iff K L hLK σ).1 hσ
-    have hfix : ∀ y ∈ abstractFixedField k Ω L, σ.1 y = y := by
-      have hσfix : σ.1 ∈ (abstractFixedField k Ω L).fixingSubgroup := by
+    have hfix : ∀ y ∈ qH                 k Ω L, σ.1 y = y := by
+      have hσfix : σ.1 ∈ (qH                 k Ω L).fixingSubgroup := by
         rw [InfiniteGalois.fixingSubgroup_fixedField L]
         exact hσL
       exact (IntermediateField.mem_fixingSubgroup_iff
-        (abstractFixedField k Ω L) σ.1).1 hσfix
+        (qH k Ω L) σ.1).1 hσfix
     exact hfix x hx
   · intro hτ
     let σ : K.toSubgroup :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).symm τ
-    refine ⟨σ, ?_, (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ⟩
+      (qM k Ω K).symm τ
+    refine ⟨σ, ?_, (qM k Ω K).apply_symm_apply τ⟩
     apply (mem_extensionSubgroup_iff K L hLK σ).2
     have hσfix : (σ.1 : Gal(Ω / k)) ∈
-        (abstractFixedField k Ω L).fixingSubgroup := by
+        (qH                 k Ω L).fixingSubgroup := by
       rw [IntermediateField.mem_fixingSubgroup_iff]
       intro x hx
       have hτfix := (IntermediateField.mem_fixingSubgroup_iff
-        (abstractRelativeFixedField k Ω hLK) τ).1 hτ x hx
+        (qJ k Ω hLK) τ).1 hτ x hx
       calc
-        σ.1 x = abstractSubgroupEquivGaloisGroup k Ω K σ x :=
+        σ.1 x = qM k Ω K σ x :=
           (abstractSubgroupEquivGaloisGroup_apply k Ω K σ x).symm
         _ = τ x := by
-          rw [show abstractSubgroupEquivGaloisGroup k Ω K σ = τ by
-            exact (abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply τ]
+          rw [show qM                               k Ω K σ = τ by
+            exact (qM k Ω K).apply_symm_apply τ]
         _ = x := hτfix
     rw [InfiniteGalois.fixingSubgroup_fixedField L] at hσfix
     exact hσfix
-theorem abstractRelativeFixingSubgroup_normal
+theorem qQ
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal := by
-  have hmap : ((extensionSubgroup K L hLK).map
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom).Normal :=
-    hnormal.map (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
-      (abstractSubgroupEquivGaloisGroup k Ω K).surjective
-  rw [map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK] at hmap
+    (hnormal : (qK K L hLK).Normal) :
+    (qJ                         k Ω hLK).fixingSubgroup.Normal := by
+  have hmap : ((qK K L hLK).map
+      (qM k Ω K).toMonoidHom).Normal :=
+    hnormal.map (qM k Ω K).toMonoidHom
+      (qM k Ω K).surjective
+  rw [zt k Ω K L hLK] at hmap
   exact hmap
 theorem abstractRelativeFixedField_isGalois
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    IsGalois (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
+    (hnormal : (qK K L hLK).Normal) :
+    IsGalois (qH k Ω K)
+      (qJ                         k Ω hLK) := by
   apply (InfiniteGalois.normal_iff_isGalois
-    (abstractRelativeFixedField k Ω hLK)).1
-  exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-def abstractRelativeToAmbientQuotient
+    (qJ k Ω hLK)).1
+  exact qQ k Ω K L hLK hnormal
+def zr
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qK K L hLK).Normal) :
+    letI := qQ k Ω K L hLK hnormal
     K.toSubgroup →*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      Gal(Ω / qH k Ω K) ⧸
+        (qJ                         k Ω hLK).fixingSubgroup := by
+  letI : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
   exact (QuotientGroup.mk'
-    (abstractRelativeFixedField k Ω hLK).fixingSubgroup).comp
-      (abstractSubgroupEquivGaloisGroup k Ω K).toMonoidHom
+    (qJ k Ω hLK).fixingSubgroup).comp
+      (qM k Ω K).toMonoidHom
 theorem abstractRelativeToAmbientQuotient_ker
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-    (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal).ker =
-      extensionSubgroup K L hLK := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qK K L hLK).Normal) :
+    letI := qQ k Ω K L hLK hnormal
+    (zr k Ω K L hLK hnormal).ker =
+      qK                K L hLK := by
+  let : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
   ext σ
   change
-    QuotientGroup.mk' (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-        (abstractSubgroupEquivGaloisGroup k Ω K σ) = 1 ↔
-      σ ∈ extensionSubgroup K L hLK
+    QuotientGroup.mk' (qJ k Ω hLK).fixingSubgroup
+        (qM k Ω K σ) = 1 ↔
+      σ ∈ qK K L hLK
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
-  rw [← map_extensionSubgroup_abstractSubgroupEquiv k Ω K L hLK]
+  rw [← zt k Ω K L hLK]
   constructor
   · rintro ⟨τ, hτ, hτσ⟩
     have : τ = σ :=
-      (abstractSubgroupEquivGaloisGroup k Ω K).injective hτσ
+      (qM k Ω K).injective hτσ
     simpa [this] using hτ
   · intro hσ
     exact ⟨σ, hσ, rfl⟩
 theorem abstractRelativeToAmbientQuotient_surjective
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    (hnormal : (qK K L hLK).Normal) :
+    letI := qQ k Ω K L hLK hnormal
     Function.Surjective
-      (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal) := by
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+      (zr                                k Ω K L hLK hnormal) := by
+  let : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
   intro q
   refine Quotient.inductionOn' q ?_
   intro τ
-  refine ⟨(abstractSubgroupEquivGaloisGroup k Ω K).symm τ, ?_⟩
+  refine ⟨(qM k Ω K).symm τ, ?_⟩
   change QuotientGroup.mk
-    (abstractSubgroupEquivGaloisGroup k Ω K
-      ((abstractSubgroupEquivGaloisGroup k Ω K).symm τ)) =
+    (qM k Ω K
+      ((qM k Ω K).symm τ)) =
       QuotientGroup.mk τ
-  rw [(abstractSubgroupEquivGaloisGroup k Ω K).apply_symm_apply]
+  rw [(qM k Ω K).apply_symm_apply]
 def abstractExtensionQuotientEquivAmbient
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qK K L hLK).Normal) :
     letI := hnormal
-    letI := abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(Ω / abstractFixedField k Ω K) ⧸
-        (abstractRelativeFixedField k Ω hLK).fixingSubgroup := by
+    letI := qQ k Ω K L hLK hnormal
+    K.toSubgroup ⧸ qK K L hLK ≃*
+      Gal(Ω / qH k Ω K) ⧸
+        (qJ                         k Ω hLK).fixingSubgroup := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+  letI : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
   exact (QuotientGroup.quotientMulEquivOfEq
       (abstractRelativeToAmbientQuotient_ker
         k Ω K L hLK hnormal).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective
-      (abstractRelativeToAmbientQuotient k Ω K L hLK hnormal)
+      (zr k Ω K L hLK hnormal)
       (abstractRelativeToAmbientQuotient_surjective
         k Ω K L hLK hnormal))
-def abstractExtensionQuotientEquivGaloisGroup
+def zL
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal) :
+    (hnormal : (qK K L hLK).Normal) :
     letI := hnormal
-    K.toSubgroup ⧸ extensionSubgroup K L hLK ≃*
-      Gal(abstractRelativeFixedField k Ω hLK / abstractFixedField k Ω K) := by
+    K.toSubgroup ⧸ qK K L hLK ≃*
+      Gal(qJ                         k Ω hLK / qH                 k Ω K) := by
   letI := hnormal
-  letI : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  letI : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qH k Ω K)) :=
+    closedFixingSubgroup (qH k Ω K) Ω
+      (qJ k Ω hLK)
   letI : H.toSubgroup.Normal := by
-    exact abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    exact qQ k Ω K L hLK hnormal
   exact (abstractExtensionQuotientEquivAmbient
       k Ω K L hLK hnormal).trans
     ((InfiniteGalois.normalAutEquivQuotient H).trans
       (AlgEquiv.autCongr
         (IntermediateField.equivOfEq
           (InfiniteGalois.fixedField_fixingSubgroup
-            (abstractRelativeFixedField k Ω hLK)))))
+            (qJ k Ω hLK)))))
 theorem abstractFixedField_relativeFiniteDimensional
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+    (hKfinite : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) K (le_baseField K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    letI : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qK K L hLK)) :
+    letI : Algebra (qH k Ω K) (qH k Ω L) :=
       RingHom.toAlgebra
         (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+    FiniteDimensional (qH k Ω K)
+      (qH                 k Ω L) := by
+  let : Algebra (qH k Ω K) (qH k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : IsScalarTower k (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : IsScalarTower k (qH k Ω K)
+      (qH k Ω L) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)) :=
+  let : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) K (le_baseField K)) :=
     hKfinite
   let : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK) := hLKfinite
-  let : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) L (le_baseField L)) :=
+      (K.toSubgroup ⧸ qK K L hLK) := hLKfinite
+  let : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) L (le_baseField L)) :=
     FiniteGaloisSubextension.finite_extension_trans hLK (le_baseField K)
-  let : FiniteDimensional k (abstractFixedField k Ω L) :=
+  let : FiniteDimensional k (qH k Ω L) :=
     abstractFixedField_finiteDimensional k Ω L inferInstance
   exact FiniteDimensional.right k
-    (abstractFixedField k Ω K) (abstractFixedField k Ω L)
+    (qH k Ω K) (qH k Ω L)
 theorem abstractRelativeFixedField_finiteDimensional
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hKfinite : Finite ((baseField (Gal(Ω / k))).toSubgroup ⧸
-      extensionSubgroup (baseField (Gal(Ω / k))) K (le_baseField K)))
+    (hKfinite : Finite ((zS (Gal(Ω / k))).toSubgroup ⧸
+      qK (zS (Gal(Ω / k))) K (le_baseField K)))
     (hLKfinite : Finite
-      (K.toSubgroup ⧸ extensionSubgroup K L hLK)) :
-    FiniteDimensional (abstractFixedField k Ω K)
-      (abstractRelativeFixedField k Ω hLK) := by
-  let : Algebra (abstractFixedField k Ω K) (abstractFixedField k Ω L) :=
+      (K.toSubgroup ⧸ qK K L hLK)) :
+    FiniteDimensional (qH k Ω K)
+      (qJ                         k Ω hLK) := by
+  let : Algebra (qH k Ω K) (qH k Ω L) :=
     RingHom.toAlgebra
       (IntermediateField.inclusion (abstractFixedField_le k Ω hLK))
-  let : FiniteDimensional (abstractFixedField k Ω K)
-      (abstractFixedField k Ω L) :=
+  let : FiniteDimensional (qH k Ω K)
+      (qH k Ω L) :=
     abstractFixedField_relativeFiniteDimensional
       k Ω K L hLK hKfinite hLKfinite
-  let e : abstractFixedField k Ω L ≃ₗ[abstractFixedField k Ω K]
-      abstractRelativeFixedField k Ω hLK :=
+  let e : qH k Ω L ≃ₗ[qH k Ω K]
+      qJ k Ω hLK :=
     { toFun := fun x => ⟨x.1, x.2⟩
       invFun := fun x => ⟨x.1, x.2⟩
       left_inv := fun _ => rfl
@@ -7485,44 +7485,44 @@ variable (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
 theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
     (K L : ClosedSubgroup (Gal(Ω / k)))
     (hLK : L.toSubgroup ≤ K.toSubgroup)
-    (hnormal : (extensionSubgroup K L hLK).Normal)
+    (hnormal : (qK K L hLK).Normal)
     (σ : K.toSubgroup)
-    (x : abstractRelativeFixedField k Ω hLK) :
+    (x : qJ k Ω hLK) :
     letI := hnormal
     σ.1 (x : Ω) =
-      (((abstractExtensionQuotientEquivGaloisGroup
+      (((zL
           k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ)) x :
-        abstractRelativeFixedField k Ω hLK) : Ω) := by
+          (QuotientGroup.mk' (qK K L hLK) σ)) x :
+        qJ                         k Ω hLK) : Ω) := by
   let := hnormal
-  let : (abstractRelativeFixedField k Ω hLK).fixingSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
-  let H : ClosedSubgroup (Gal(Ω / abstractFixedField k Ω K)) :=
-    closedFixingSubgroup (abstractFixedField k Ω K) Ω
-      (abstractRelativeFixedField k Ω hLK)
+  let : (qJ k Ω hLK).fixingSubgroup.Normal :=
+    qQ k Ω K L hLK hnormal
+  let H : ClosedSubgroup (Gal(Ω / qH k Ω K)) :=
+    closedFixingSubgroup (qH k Ω K) Ω
+      (qJ k Ω hLK)
   let : H.toSubgroup.Normal :=
-    abstractRelativeFixingSubgroup_normal k Ω K L hLK hnormal
+    qQ k Ω K L hLK hnormal
   have hq :
       abstractExtensionQuotientEquivAmbient k Ω K L hLK hnormal
-          (QuotientGroup.mk' (extensionSubgroup K L hLK) σ) =
+          (QuotientGroup.mk' (qK K L hLK) σ) =
         QuotientGroup.mk'
-          (abstractRelativeFixedField k Ω hLK).fixingSubgroup
-          (abstractSubgroupEquivGaloisGroup k Ω K σ) := by
+          (qJ k Ω hLK).fixingSubgroup
+          (qM                               k Ω K σ) := by
     rfl
-  rw [abstractExtensionQuotientEquivGaloisGroup, MulEquiv.trans_apply, hq,
+  rw [zL, MulEquiv.trans_apply, hq,
     MulEquiv.trans_apply]
   change σ.1 (x : Ω) =
     ((((IntermediateField.equivOfEq
       (InfiniteGalois.fixedField_fixingSubgroup
-        (abstractRelativeFixedField k Ω hLK))).autCongr
+        (qJ k Ω hLK))).autCongr
       (InfiniteGalois.normalAutEquivQuotient
-        (closedFixingSubgroup (abstractFixedField k Ω K) Ω
-          (abstractRelativeFixedField k Ω hLK))
-        ((abstractSubgroupEquivGaloisGroup k Ω K σ :
-            Gal(Ω / abstractFixedField k Ω K)) :
-          Gal(Ω / abstractFixedField k Ω K) ⧸
-            (abstractRelativeFixedField k Ω hLK).fixingSubgroup))) x :
-      abstractRelativeFixedField k Ω hLK) : Ω)
+        (closedFixingSubgroup (qH k Ω K) Ω
+          (qJ k Ω hLK))
+        ((qM k Ω K σ :
+            Gal(Ω / qH k Ω K)) :
+          Gal(Ω / qH k Ω K) ⧸
+            (qJ k Ω hLK).fixingSubgroup))) x :
+      qJ k Ω hLK) : Ω)
   rw [InfiniteGalois.normalAutEquivQuotient_apply,
     AlgEquiv.autCongr_apply]
   simp only [AlgEquiv.trans_apply, IntermediateField.equivOfEq_symm,
@@ -7530,7 +7530,7 @@ theorem abstractExtensionQuotientEquivGaloisGroup_mk_apply_val
   change σ.1 (x : Ω) =
     (((AlgEquiv.restrictNormalHom
       (IntermediateField.fixedField H.toSubgroup)
-      (abstractSubgroupEquivGaloisGroup k Ω K σ))
+      (qM k Ω K σ))
       ⟨(x : Ω), _⟩ : IntermediateField.fixedField H.toSubgroup) : Ω)
   rw [AlgEquiv.restrictNormalHom_apply]
   rfl
@@ -7567,11 +7567,11 @@ noncomputable def realAbsoluteValueValuation
   map_add_le_max' x y := by
     change vF (x + y) ≤ max (vF x) (vF y)
     exact hvF x y
-theorem absoluteValueExtension_isNonarchimedean
+theorem qN
     {F E : Type*} [Field F] [Field E] [Algebra F E]
     (vF : AbsoluteValue F ℝ)
     (hvF : IsNonarchimedean (vF : F → ℝ))
-    (w : AbsoluteValueExtension vF E) :
+    (w : qA vF E) :
     IsNonarchimedean (w.1 : E → ℝ) := by
   rw [AbsoluteValue.isNonarchimedean_iff_bounded_nat]
   refine ⟨1, ?_⟩
@@ -7581,7 +7581,7 @@ theorem absoluteValueExtension_isNonarchimedean
         w.1 (algebraMap F E (n : F)) := by simp
     _ = vF (n : F) := w.2 (n : F)
     _ ≤ 1 := hvF.apply_natCast_le_one
-theorem absoluteValue_le_one_of_isIntegral
+theorem zo
     {F : Type*} [Field F]
     (vF : AbsoluteValue F ℝ)
     (hvF : IsNonarchimedean (vF : F → ℝ))
@@ -7616,7 +7616,7 @@ noncomputable def absoluteValueCompletionIntegers
     (AbsoluteValue.completionAbsoluteValue_isNonarchimedean
       vF hvF)).valuationSubring
 @[simp]
-theorem mem_absoluteValueCompletionIntegers_iff
+theorem qj
     {F : Type*} [Field F]
     (vF : AbsoluteValue F ℝ)
     (hvF : IsNonarchimedean (vF : F → ℝ))
@@ -7630,10 +7630,10 @@ theorem isIntegral_over_baseCompletionIntegers_of_mem
     (vK : AbsoluteValue K ℝ)
     (hvK : IsNonarchimedean (vK : K → ℝ))
     (hvK0 : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
+    (w : qA vK L)
     {x : w.1.Completion}
     (hx : x ∈ absoluteValueCompletionIntegers w.1
-      (absoluteValueExtension_isNonarchimedean vK hvK w)) :
+      (qN vK hvK w)) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     IsIntegral (absoluteValueCompletionIntegers vK hvK) x := by
   classical
@@ -7673,9 +7673,9 @@ variable
     [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-theorem exists_integral_relativeBasis_scale :
+theorem zl :
     ∃ d : ℤ, d ≠ 0 ∧
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         IsIntegral ℤ
           (d • relativeExtensionBasis
             (K := K) (L := L) i) := by
@@ -7685,7 +7685,7 @@ theorem exists_integral_relativeBasis_scale :
       inferInstance
   let s : Finset L :=
     Finset.univ.image fun i :
-      RelativeAdeleBasisIndex (K := K) (L := L) =>
+      qE (K := K) (L := L) =>
         relativeExtensionBasis (K := K) (L := L) i
   obtain ⟨d, hd, hint⟩ :=
     Algebra.IsAlgebraic.exists_integral_multiples ℤ s
@@ -7698,20 +7698,20 @@ theorem exists_integral_relativeBasis_scale :
         ⟨i, Finset.mem_univ i, rfl⟩)
 noncomputable def chosenRelativeBasisIntegralScale : ℤ :=
   Classical.choose
-    (exists_integral_relativeBasis_scale
+    (zl
       (K := K) (L := L))
 theorem chosenRelativeBasisIntegralScale_ne_zero :
     chosenRelativeBasisIntegralScale (K := K) (L := L) ≠ 0 :=
   (Classical.choose_spec
-    (exists_integral_relativeBasis_scale
+    (zl
       (K := K) (L := L))).1
 theorem chosenRelativeBasisIntegralScale_isIntegral
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     IsIntegral ℤ
       (chosenRelativeBasisIntegralScale (K := K) (L := L) •
         relativeExtensionBasis (K := K) (L := L) i) :=
   (Classical.choose_spec
-    (exists_integral_relativeBasis_scale
+    (zl
       (K := K) (L := L))).2 i
 noncomputable def relativeBasisIntegralScaleInK : K :=
   algebraMap ℤ K
@@ -7735,13 +7735,13 @@ noncomputable def relativeBasisIntegralScaleUnit : Kˣ :=
       (K := K) (L := L))
 noncomputable def scaledRelativeExtensionBasis :
     Module.Basis
-      (RelativeAdeleBasisIndex (K := K) (L := L)) K L :=
+      (qE (K := K) (L := L)) K L :=
   (relativeExtensionBasis (K := K) (L := L)).unitsSMul
     fun _ => relativeBasisIntegralScaleUnit
       (K := K) (L := L)
 @[simp]
-theorem scaledRelativeExtensionBasis_apply
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+theorem zm
+    (i : qE (K := K) (L := L)) :
     scaledRelativeExtensionBasis (K := K) (L := L) i =
       relativeBasisIntegralScaleInK
           (K := K) (L := L) •
@@ -7749,34 +7749,34 @@ theorem scaledRelativeExtensionBasis_apply
   rw [scaledRelativeExtensionBasis,
     Module.Basis.unitsSMul_apply]
   rfl
-theorem scaledRelativeExtensionBasis_isIntegral
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+theorem zR
+    (i : qE (K := K) (L := L)) :
     IsIntegral ℤ
       (scaledRelativeExtensionBasis
         (K := K) (L := L) i) := by
-  simpa [scaledRelativeExtensionBasis_apply,
+  simpa [zm,
     relativeBasisIntegralScaleInK, Algebra.smul_def] using
       chosenRelativeBasisIntegralScale_isIntegral
         (K := K) (L := L) i
-theorem scaledRelativeExtensionBasis_absoluteValue_le_one
+theorem zX
     (vK : AbsoluteValue K ℝ)
     (hvK : IsNonarchimedean (vK : K → ℝ))
-    (wL : AbsoluteValueExtension vK L)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (wL : qA vK L)
+    (i : qE (K := K) (L := L)) :
     wL.1
       (scaledRelativeExtensionBasis
         (K := K) (L := L) i) ≤ 1 :=
-  absoluteValue_le_one_of_isIntegral
+  zo
     wL.1
-    (absoluteValueExtension_isNonarchimedean
+    (qN
       vK hvK wL)
-    (scaledRelativeExtensionBasis_isIntegral
+    (zR
       (K := K) (L := L) i)
 noncomputable def scaledRelativeExtensionInteger
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     𝓞 L :=
   ⟨scaledRelativeExtensionBasis (K := K) (L := L) i,
-    scaledRelativeExtensionBasis_isIntegral
+    zR
       (K := K) (L := L) i⟩
 noncomputable def scaledRelativeIntegerLattice :
     Submodule (𝓞 K) (𝓞 L) :=
@@ -7857,21 +7857,21 @@ theorem exists_nonZeroDivisor_smul_mem_scaledRelativeIntegerLattice
       Submonoid.smul_def] using hyx
   rw [← hyx']
   exact hy
-abbrev ScaledRelativeIntegerLatticeQuotient :=
+abbrev ze :=
   (𝓞 L) ⧸
     scaledRelativeIntegerLattice
       (K := K) (L := L)
 noncomputable instance
     scaledRelativeIntegerLatticeQuotientFinite :
     Module.Finite (𝓞 K)
-      (ScaledRelativeIntegerLatticeQuotient
+      (ze
         (K := K) (L := L)) :=
   Module.Finite.quotient (𝓞 K)
     (scaledRelativeIntegerLattice
       (K := K) (L := L))
 theorem scaledRelativeIntegerLatticeQuotient_isTorsion :
     Module.IsTorsion (𝓞 K)
-      (ScaledRelativeIntegerLatticeQuotient
+      (ze
         (K := K) (L := L)) := by
   intro q
   refine
@@ -7891,7 +7891,7 @@ noncomputable def chosenScaledRelativeIntegerLatticeAnnihilatorData :
     { r : 𝓞 K //
       r ∈
           (⊤ : Submodule (𝓞 K)
-            (ScaledRelativeIntegerLatticeQuotient
+            (ze
               (K := K) (L := L))).annihilator ∧
         r ∈ nonZeroDivisors (𝓞 K) } := by
   let h :=
@@ -8001,9 +8001,9 @@ theorem relativeExtensionBasis_absoluteValue_le_one_of_notMem
     (w : HeightOneSpectrum (𝓞 K))
     (hw : w ∉ integralTensorBadPlaces
       (K := K) (L := L))
-    (wL : AbsoluteValueExtension
+    (wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     wL.1
       (relativeExtensionBasis
         (K := K) (L := L) i) ≤ 1 := by
@@ -8051,11 +8051,11 @@ theorem relativeExtensionBasis_absoluteValue_le_one_of_notMem
     rw [wL.2]
     exact hvscale
   have hscaled :=
-    scaledRelativeExtensionBasis_absoluteValue_le_one
+    zX
       (K := K) (L := L) vK
       (NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv
         K w) wL i
-  rw [scaledRelativeExtensionBasis_apply,
+  rw [zm,
     Algebra.smul_def, map_mul, hwscale, one_mul] at hscaled
   exact hscaled
 end
@@ -8097,7 +8097,7 @@ theorem relativeFinitePlaceCompletionBaseMap_norm
   rw [relativeFinitePlaceCompletionBaseMap_apply,
     FinitePlace.norm_embedding]
   rfl
-theorem relativeFinitePlaceCompletionBaseMap_isometry
+theorem zG
     (w : HeightOneSpectrum (𝓞 K)) :
     Isometry (relativeFinitePlaceCompletionBaseMap w) :=
   AddMonoidHomClass.isometry_of_norm _
@@ -8106,9 +8106,9 @@ noncomputable def relativeFinitePlaceCompletionRingHom
     (w : HeightOneSpectrum (𝓞 K)) :
     (NumberField.HeightOneSpectrum.adicAbv K w).Completion →+*
       w.adicCompletion K :=
-  (relativeFinitePlaceCompletionBaseMap_isometry w).extensionHom
+  (zG w).extensionHom
 @[simp]
-theorem relativeFinitePlaceCompletionRingHom_coe
+theorem zO
     (w : HeightOneSpectrum (𝓞 K))
     (x : WithAbs
       (NumberField.HeightOneSpectrum.adicAbv K w)) :
@@ -8116,18 +8116,18 @@ theorem relativeFinitePlaceCompletionRingHom_coe
         (x :
           (NumberField.HeightOneSpectrum.adicAbv K w).Completion) =
       relativeFinitePlaceCompletionBaseMap w x :=
-  (relativeFinitePlaceCompletionBaseMap_isometry w).extensionHom_coe x
-theorem relativeFinitePlaceCompletionRingHom_isometry
+  (zG w).extensionHom_coe x
+theorem qd
     (w : HeightOneSpectrum (𝓞 K)) :
     Isometry (relativeFinitePlaceCompletionRingHom w) :=
-  (relativeFinitePlaceCompletionBaseMap_isometry w).completion_extension
+  (zG w).completion_extension
 theorem relativeFinitePlaceCompletionRingHom_surjective
     (w : HeightOneSpectrum (𝓞 K)) :
     Function.Surjective
       (relativeFinitePlaceCompletionRingHom w) := by
   let f := relativeFinitePlaceCompletionRingHom w
   have hrangeClosed : IsClosed (Set.range f) :=
-    (relativeFinitePlaceCompletionRingHom_isometry w).isClosedEmbedding.isClosed_range
+    (qd w).isClosedEmbedding.isClosed_range
   have hdense :
       DenseRange (algebraMap K (w.adicCompletion K)) :=
     w.denseRange_algebraMap K
@@ -8143,7 +8143,7 @@ theorem relativeFinitePlaceCompletionRingHom_surjective
       ⟨(x' :
           (NumberField.HeightOneSpectrum.adicAbv K w).Completion),
         ?_⟩
-    rw [relativeFinitePlaceCompletionRingHom_coe]
+    rw [zO]
     rfl
   intro x
   have hx :
@@ -8158,7 +8158,7 @@ noncomputable def relativeFinitePlaceCompletionRingEquiv
       w.adicCompletion K :=
   RingEquiv.ofBijective
     (relativeFinitePlaceCompletionRingHom w)
-    ⟨(relativeFinitePlaceCompletionRingHom_isometry w).injective,
+    ⟨(qd w).injective,
       relativeFinitePlaceCompletionRingHom_surjective w⟩
 noncomputable def relativeFinitePlaceCompletionAlgEquiv
     (w : HeightOneSpectrum (𝓞 K)) :
@@ -8174,7 +8174,7 @@ noncomputable def relativeFinitePlaceCompletionAlgEquiv
                 (NumberField.HeightOneSpectrum.adicAbv K w)) :
             (NumberField.HeightOneSpectrum.adicAbv K w).Completion) =
         algebraMap K (w.adicCompletion K) x
-    rw [relativeFinitePlaceCompletionRingHom_coe]
+    rw [zO]
     rfl
 noncomputable def relativeFinitePlaceLocalTensorAlgEquiv
     (w : HeightOneSpectrum (𝓞 K)) :
@@ -8210,7 +8210,7 @@ theorem relativeFinitePlaceCompletionAlgEquiv_symm_norm
   let y :=
     (relativeFinitePlaceCompletionAlgEquiv w).symm x
   have h :=
-    (relativeFinitePlaceCompletionRingHom_isometry w).norm_map_of_map_zero
+    (qd w).norm_map_of_map_zero
       (map_zero
         (relativeFinitePlaceCompletionRingHom w)) y
   have hy :
@@ -8305,47 +8305,47 @@ theorem isIntegral_trace_tensor_of_components
     (hvK : IsNonarchimedean (vK : K → ℝ))
     (hvK0 : vK.IsNontrivial)
     (x : vK.Completion ⊗[K] L)
-    (hx : ∀ w : AbsoluteValueExtension vK L,
+    (hx : ∀ w : qA vK L,
       completionTensorDecomposition_left
           (K := K) (L := L) vK hvK0 x w ∈
         absoluteValueCompletionIntegers w.1
-          (absoluteValueExtension_isNonarchimedean vK hvK w)) :
+          (qN vK hvK w)) :
     IsIntegral (absoluteValueCompletionIntegers vK hvK)
       (Algebra.trace vK.Completion
         (vK.Completion ⊗[K] L) x) := by
   classical
-  let : Fintype (AbsoluteValueExtension vK L) :=
+  let : Fintype (qA vK L) :=
     completionTensorDecomposition_extensionFintype
       (K := K) (L := L) vK hvK0
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Algebra vK.Completion w.1.Completion :=
     fun w => AbsoluteValue.completionAlgebra vK w.1 w.2
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Module.Finite vK.Completion w.1.Completion :=
     fun w => completionModuleFinite vK hvK0 w
-  let : ∀ w : AbsoluteValueExtension vK L,
+  let : ∀ w : qA vK L,
       Module.Free vK.Completion w.1.Completion :=
     fun w => Module.Free.of_divisionRing
       vK.Completion w.1.Completion
   let y :
-      ∀ w : AbsoluteValueExtension vK L, w.1.Completion :=
+      ∀ w : qA vK L, w.1.Completion :=
     completionTensorDecomposition_left
       (K := K) (L := L) vK hvK0 x
   have hy :
-      ∀ w : AbsoluteValueExtension vK L,
+      ∀ w : qA vK L,
         IsIntegral (absoluteValueCompletionIntegers vK hvK) (y w) := by
     intro w
     exact isIntegral_over_baseCompletionIntegers_of_mem
       (K := K) (L := L) vK hvK hvK0 w (hx w)
   have hsum :
       IsIntegral (absoluteValueCompletionIntegers vK hvK)
-        (∑ w : AbsoluteValueExtension vK L,
+        (∑ w : qA vK L,
           Algebra.trace vK.Completion w.1.Completion (y w)) := by
     apply IsIntegral.sum
     intro w _
     exact Algebra.isIntegral_trace (hy w)
   rw [← ValuationTheory.Completion.algebra_trace_pi_apply
-    (fun w : AbsoluteValueExtension vK L => w.1.Completion) y] at hsum
+    (fun w : qA vK L => w.1.Completion) y] at hsum
   rw [Algebra.trace_eq_of_algEquiv
     (completionTensorDecomposition_left
       (K := K) (L := L) vK hvK0) x] at hsum
@@ -8367,7 +8367,7 @@ variable
 section LocalTensorDecompositionIntegralComparison
 noncomputable def finitePlaceLocalTensorDecompositionComponent
     (w : HeightOneSpectrum (𝓞 K))
-    (wL : AbsoluteValueExtension
+    (wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L)
     (x : w.adicCompletion K ⊗[K] L) :
     wL.1.Completion := by
@@ -8375,7 +8375,7 @@ noncomputable def finitePlaceLocalTensorDecompositionComponent
     NumberField.HeightOneSpectrum.adicAbv K w
   let hvK : vK.IsNontrivial :=
     RayClass.adicAbv_isNontrivial w
-  letI : ∀ u : AbsoluteValueExtension vK L,
+  letI : ∀ u : qA vK L,
       Algebra vK.Completion u.1.Completion :=
     fun u =>
       AbsoluteValue.completionAlgebra vK u.1 u.2
@@ -8384,15 +8384,15 @@ noncomputable def finitePlaceLocalTensorDecompositionComponent
       (K := K) (L := L) vK hvK
       ((relativeFinitePlaceLocalTensorAlgEquiv
         (K := K) (L := L) w).symm x) wL
-def RelativeLocalTensorDecompositionIntegralAt
+def qf
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L) : Prop :=
-  ∀ wL : AbsoluteValueExtension
+  ∀ wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L,
     finitePlaceLocalTensorDecompositionComponent
         (K := K) (L := L) w wL x ∈
       absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           (NumberField.HeightOneSpectrum.adicAbv K w)
           (NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv
             K w) wL)
@@ -8401,7 +8401,7 @@ noncomputable def scaledRelativeBasisDiscriminantInteger :
   ⟨Algebra.discr K
       (scaledRelativeExtensionBasis (K := K) (L := L)),
     Algebra.discr_isIntegral K fun i =>
-      scaledRelativeExtensionBasis_isIntegral
+      zR
         (K := K) (L := L) i⟩
 theorem scaledRelativeBasisDiscriminantInteger_ne_zero :
     scaledRelativeBasisDiscriminantInteger
@@ -8415,7 +8415,7 @@ noncomputable def scaledRelativeBasisDiscriminantIdeal :
   Ideal.span
     ({scaledRelativeBasisDiscriminantInteger
       (K := K) (L := L)} : Set (𝓞 K))
-theorem scaledRelativeBasisDiscriminantIdeal_ne_bot :
+theorem zs :
     scaledRelativeBasisDiscriminantIdeal
       (K := K) (L := L) ≠ ⊥ := by
   rw [scaledRelativeBasisDiscriminantIdeal,
@@ -8425,7 +8425,7 @@ theorem scaledRelativeBasisDiscriminantIdeal_ne_bot :
 noncomputable def scaledRelativeBasisDiscriminantBadPlaces :
     Finset (HeightOneSpectrum (𝓞 K)) :=
   (Ideal.finite_factors
-    (scaledRelativeBasisDiscriminantIdeal_ne_bot
+    (zs
       (K := K) (L := L))).toFinset
 @[simp]
 theorem mem_scaledRelativeBasisDiscriminantBadPlaces_iff
@@ -8437,7 +8437,7 @@ theorem mem_scaledRelativeBasisDiscriminantBadPlaces_iff
           (K := K) (L := L) :=
   Set.Finite.mem_toFinset
     (Ideal.finite_factors
-      (scaledRelativeBasisDiscriminantIdeal_ne_bot
+      (zs
         (K := K) (L := L)))
 theorem scaledRelativeBasisDiscriminantInteger_not_mem_of_notMem
     (w : HeightOneSpectrum (𝓞 K))
@@ -8479,9 +8479,9 @@ noncomputable def integralTensorComparisonBadPlaces :
         (K := K) (L := L)
 omit [NumberField L] in
 @[simp]
-theorem finitePlaceLocalTensorDecompositionComponent_tmul
+theorem zY
     (w : HeightOneSpectrum (𝓞 K))
-    (wL : AbsoluteValueExtension
+    (wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L)
     (a : w.adicCompletion K) (b : L) :
     finitePlaceLocalTensorDecompositionComponent
@@ -8493,12 +8493,12 @@ theorem finitePlaceLocalTensorDecompositionComponent_tmul
         AbsoluteValue.toCompletion wL.1 b := by
   simp [finitePlaceLocalTensorDecompositionComponent,
     relativeFinitePlaceLocalTensorAlgEquiv,
-    completionTensorDecomposition_left_tmul_apply,
+    zH,
     AbsoluteValue.toCompletionAlgHom]
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceLocalTensorDecomposition_coefficient_mem_integers
     (w : HeightOneSpectrum (𝓞 K))
-    (wL : AbsoluteValueExtension
+    (wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L)
     (c : w.adicCompletionIntegers K) :
     AbsoluteValue.completionMap
@@ -8507,11 +8507,11 @@ theorem finitePlaceLocalTensorDecomposition_coefficient_mem_integers
         ((relativeFinitePlaceCompletionAlgEquiv w).symm
           (c : w.adicCompletion K)) ∈
       absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           (NumberField.HeightOneSpectrum.adicAbv K w)
           (NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv
             K w) wL) := by
-  rw [mem_absoluteValueCompletionIntegers_iff]
+  rw [qj]
   calc
     ‖AbsoluteValue.completionMap
         (NumberField.HeightOneSpectrum.adicAbv K w)
@@ -8537,18 +8537,18 @@ theorem finitePlaceLocalTensorDecomposition_basis_mem_integers_of_notMem
     (w : HeightOneSpectrum (𝓞 K))
     (hw : w ∉ integralTensorBadPlaces
       (K := K) (L := L))
-    (wL : AbsoluteValueExtension
+    (wL : qA
       (NumberField.HeightOneSpectrum.adicAbv K w) L)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     AbsoluteValue.toCompletion wL.1
         (relativeExtensionBasis
           (K := K) (L := L) i) ∈
       absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           (NumberField.HeightOneSpectrum.adicAbv K w)
           (NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv
             K w) wL) := by
-  rw [mem_absoluteValueCompletionIntegers_iff]
+  rw [qj]
   simpa [AbsoluteValue.toCompletion_apply,
     WithAbs.norm_eq_apply_ofAbs] using
       relativeExtensionBasis_absoluteValue_le_one_of_notMem
@@ -8558,22 +8558,22 @@ theorem relativeBasisIntegralAt_imp_localTensorDecompositionIntegral_of_notMem
     (hw : w ∉ integralTensorBadPlaces
       (K := K) (L := L))
     {x : w.adicCompletion K ⊗[K] L}
-    (hx : RelativeBasisIntegralAt
+    (hx : zT
       (K := K) (L := L) w x) :
-    RelativeLocalTensorDecompositionIntegralAt
+    qf
       (K := K) (L := L) w x := by
   obtain ⟨c, rfl⟩ := hx
   intro wL
   have hsum :
       finitePlaceLocalTensorDecompositionComponent
           (K := K) (L := L) w wL
-          (∑ i : RelativeAdeleBasisIndex
+          (∑ i : qE
               (K := K) (L := L),
             ((c i : w.adicCompletionIntegers K) :
                 w.adicCompletion K) ⊗ₜ[K]
               relativeExtensionBasis
                 (K := K) (L := L) i) =
-        ∑ i : RelativeAdeleBasisIndex
+        ∑ i : qE
             (K := K) (L := L),
           finitePlaceLocalTensorDecompositionComponent
             (K := K) (L := L) w wL
@@ -8585,10 +8585,10 @@ theorem relativeBasisIntegralAt_imp_localTensorDecompositionIntegral_of_notMem
   rw [hsum]
   apply Subring.sum_mem
   intro i hi
-  rw [finitePlaceLocalTensorDecompositionComponent_tmul]
+  rw [zY]
   apply
     (absoluteValueCompletionIntegers wL.1
-      (absoluteValueExtension_isNonarchimedean
+      (qN
         (NumberField.HeightOneSpectrum.adicAbv K w)
         (NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv
           K w) wL)).mul_mem
@@ -8603,7 +8603,7 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     (hw : w ∉ scaledRelativeBasisDiscriminantBadPlaces
       (K := K) (L := L))
     {x : w.adicCompletion K ⊗[K] L}
-    (hx : RelativeLocalTensorDecompositionIntegralAt
+    (hx : qf
       (K := K) (L := L) w x) :
     let vK := NumberField.HeightOneSpectrum.adicAbv K w
     let xA :=
@@ -8621,16 +8621,16 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv K w
   let hvK0 : vK.IsNontrivial :=
     RayClass.adicAbv_isNontrivial w
-  let : Fintype (AbsoluteValueExtension vK L) :=
+  let : Fintype (qA vK L) :=
     completionTensorDecomposition_extensionFintype
       (K := K) (L := L) vK hvK0
-  let : ∀ wL : AbsoluteValueExtension vK L,
+  let : ∀ wL : qA vK L,
       Algebra vK.Completion wL.1.Completion :=
     fun wL => AbsoluteValue.completionAlgebra vK wL.1 wL.2
-  let : ∀ wL : AbsoluteValueExtension vK L,
+  let : ∀ wL : qA vK L,
       Module.Finite vK.Completion wL.1.Completion :=
     fun wL => completionModuleFinite vK hvK0 wL
-  let : ∀ wL : AbsoluteValueExtension vK L,
+  let : ∀ wL : qA vK L,
       Module.Free vK.Completion wL.1.Completion :=
     fun wL => Module.Free.of_divisionRing
       vK.Completion wL.1.Completion
@@ -8641,21 +8641,21 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     Algebra.TensorProduct.basis vK.Completion
       (scaledRelativeExtensionBasis (K := K) (L := L))
   have hxA :
-      ∀ wL : AbsoluteValueExtension vK L,
+      ∀ wL : qA vK L,
         completionTensorDecomposition_left
             (K := K) (L := L) vK hvK0 xA wL ∈
           absoluteValueCompletionIntegers wL.1
-            (absoluteValueExtension_isNonarchimedean vK hvK wL) := by
+            (qN                                      vK hvK wL) := by
     intro wL
     simpa [xA, vK, hvK, hvK0,
       finitePlaceLocalTensorDecompositionComponent] using hx wL
   have hbA :
-      ∀ (i : RelativeAdeleBasisIndex (K := K) (L := L))
-        (wL : AbsoluteValueExtension vK L),
+      ∀ (i : qE (K := K) (L := L))
+        (wL : qA vK L),
         completionTensorDecomposition_left
             (K := K) (L := L) vK hvK0 (bA i) wL ∈
           absoluteValueCompletionIntegers wL.1
-            (absoluteValueExtension_isNonarchimedean vK hvK wL) := by
+            (qN                                      vK hvK wL) := by
     intro i wL
     have hbAi :
         bA i =
@@ -8663,16 +8663,16 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
             scaledRelativeExtensionBasis (K := K) (L := L) i := by
       simp [bA, Algebra.TensorProduct.basis_apply]
     rw [hbAi]
-    rw [completionTensorDecomposition_left_tmul_apply]
+    rw [zH]
     simp only [map_one, one_mul]
-    rw [mem_absoluteValueCompletionIntegers_iff]
+    rw [qj]
     simpa [AbsoluteValue.toCompletionAlgHom,
       AbsoluteValue.toCompletion_apply,
       WithAbs.norm_eq_apply_ofAbs] using
-        scaledRelativeExtensionBasis_absoluteValue_le_one
+        zX
           (K := K) (L := L) vK hvK wL i
   have hM :
-      ∀ i j : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i j : qE (K := K) (L := L),
         IsIntegral (absoluteValueCompletionIntegers vK hvK)
           (Algebra.trace vK.Completion
             (vK.Completion ⊗[K] L) (bA i * bA j)) := by
@@ -8683,14 +8683,14 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     rw [map_mul, Pi.mul_apply]
     change _ ∈
       (absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           vK hvK wL)).toSubring
     exact
       (absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           vK hvK wL)).toSubring.mul_mem (hbA i wL) (hbA j wL)
   have ht :
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         IsIntegral (absoluteValueCompletionIntegers vK hvK)
           (Algebra.trace vK.Completion
             (vK.Completion ⊗[K] L) (xA * bA i)) := by
@@ -8701,11 +8701,11 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     rw [map_mul, Pi.mul_apply]
     change _ ∈
       (absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           vK hvK wL)).toSubring
     exact
       (absoluteValueCompletionIntegers wL.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           vK hvK wL)).toSubring.mul_mem (hxA wL) (hbA i wL)
   have hdiscInv :
       IsIntegral (absoluteValueCompletionIntegers vK hvK)
@@ -8713,7 +8713,7 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     rw [discr_tensorProduct_basis]
     apply (IsIntegrallyClosedIn.isIntegral_iff).2
     refine ⟨⟨_, ?_⟩, rfl⟩
-    rw [mem_absoluteValueCompletionIntegers_iff]
+    rw [qj]
     have hdabs :=
       adicAbv_scaledRelativeBasisDiscriminant_eq_one_of_notMem
         (K := K) (L := L) w hw
@@ -8745,7 +8745,7 @@ theorem scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIn
     exact (algebraMap K vK.Completion).injective.ne
       (Algebra.discr_not_zero_of_basis K
         (scaledRelativeExtensionBasis (K := K) (L := L)))
-  change ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+  change ∀ i : qE (K := K) (L := L),
     IsIntegral (absoluteValueCompletionIntegers vK hvK)
       (bA.equivFun xA i)
   intro i
@@ -8755,7 +8755,7 @@ theorem relativeFinitePlaceLocalTensorAlgEquiv_scaled_basis_smul
     (w : HeightOneSpectrum (𝓞 K))
     (a :
       (NumberField.HeightOneSpectrum.adicAbv K w).Completion)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     relativeFinitePlaceLocalTensorAlgEquiv
         (K := K) (L := L) w
         (a •
@@ -8770,7 +8770,7 @@ theorem relativeFinitePlaceLocalTensorAlgEquiv_scaled_basis_smul
         relativeExtensionBasis (K := K) (L := L) i := by
   simp [relativeFinitePlaceLocalTensorAlgEquiv,
     Algebra.TensorProduct.basis_apply,
-    scaledRelativeExtensionBasis_apply,
+    zm,
     Algebra.smul_def, mul_comm]
   simpa [Algebra.smul_def] using
     (TensorProduct.smul_tmul
@@ -8782,9 +8782,9 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
     (hw : w ∉ integralTensorComparisonBadPlaces
       (K := K) (L := L))
     {x : w.adicCompletion K ⊗[K] L}
-    (hx : RelativeLocalTensorDecompositionIntegralAt
+    (hx : qf
       (K := K) (L := L) w x) :
-    RelativeBasisIntegralAt (K := K) (L := L) w x := by
+    zT                      (K := K) (L := L) w x := by
   classical
   have hwdisc :
       w ∉ scaledRelativeBasisDiscriminantBadPlaces
@@ -8802,14 +8802,14 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
     Algebra.TensorProduct.basis vK.Completion
       (scaledRelativeExtensionBasis (K := K) (L := L))
   have hscaled :
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         IsIntegral (absoluteValueCompletionIntegers vK hvK)
           (bA.equivFun xA i) := by
     simpa [vK, hvK, xA, bA] using
       scaledRelativeTensorCoordinates_isIntegral_of_localTensorDecompositionIntegral
         (K := K) (L := L) w hwdisc hx
   have hscaledNorm :
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         ‖bA.equivFun xA i‖ ≤ 1 := by
     intro i
     obtain ⟨ci, hci⟩ :=
@@ -8827,7 +8827,7 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
   have hscaleAbs :
       vK (relativeBasisIntegralScaleInK
         (K := K) (L := L)) ≤ 1 :=
-    absoluteValue_le_one_of_isIntegral vK hvK hscaleIntegral
+    zo vK hvK hscaleIntegral
   have hscaleNorm :
       ‖algebraMap K vK.Completion
         (relativeBasisIntegralScaleInK
@@ -8841,7 +8841,7 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
         AbsoluteValue.completionAbsoluteValue_coe _ _
       _ ≤ 1 := hscaleAbs
   let cA :
-      RelativeAdeleBasisIndex (K := K) (L := L) →
+      qE (K := K) (L := L) →
         vK.Completion :=
     fun i =>
       bA.equivFun xA i *
@@ -8849,7 +8849,7 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
           (relativeBasisIntegralScaleInK
             (K := K) (L := L))
   have hcANorm :
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         ‖cA i‖ ≤ 1 := by
     intro i
     change ‖bA.equivFun xA i *
@@ -8870,10 +8870,10 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
       ‖relativeFinitePlaceCompletionAlgEquiv w y‖ = ‖y‖ := by
     change ‖relativeFinitePlaceCompletionRingHom w y‖ = ‖y‖
     exact
-      (relativeFinitePlaceCompletionRingHom_isometry w).norm_map_of_map_zero
+      (qd w).norm_map_of_map_zero
         (map_zero (relativeFinitePlaceCompletionRingHom w)) y
   let c :
-      RelativeAdeleBasisIndex (K := K) (L := L) →
+      qE (K := K) (L := L) →
         w.adicCompletionIntegers K :=
     fun i =>
       ⟨relativeFinitePlaceCompletionAlgEquiv w (cA i),
@@ -8885,26 +8885,26 @@ theorem localTensorDecompositionIntegral_imp_relativeBasisIntegralAt_of_notMem
       (K := K) (L := L) w
   calc
     x = e xA := (e.apply_symm_apply x).symm
-    _ = e (∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+    _ = e (∑ i : qE (K := K) (L := L),
         (bA.equivFun xA i) • bA i) :=
       congrArg e (bA.sum_repr xA).symm
-    _ = ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+    _ = ∑ i : qE (K := K) (L := L),
         e ((bA.equivFun xA i) • bA i) := by
       rw [map_sum]
-    _ = ∑ i : RelativeAdeleBasisIndex (K := K) (L := L),
+    _ = ∑ i : qE (K := K) (L := L),
         ((c i : w.adicCompletionIntegers K) :
             w.adicCompletion K) ⊗ₜ[K]
           relativeExtensionBasis (K := K) (L := L) i := by
       apply Finset.sum_congr rfl
       intro i _
       rw [relativeFinitePlaceLocalTensorAlgEquiv_scaled_basis_smul]
-theorem relativeBasisIntegralAt_iff_localTensorDecompositionIntegral_of_notMem
+theorem qn
     (w : HeightOneSpectrum (𝓞 K))
     (hw : w ∉ integralTensorComparisonBadPlaces
       (K := K) (L := L))
     {x : w.adicCompletion K ⊗[K] L} :
-    RelativeBasisIntegralAt (K := K) (L := L) w x ↔
-      RelativeLocalTensorDecompositionIntegralAt (K := K) (L := L) w x := by
+    zT (K := K) (L := L) w x ↔
+      qf                                         (K := K) (L := L) w x := by
   have hwold : w ∉ integralTensorBadPlaces (K := K) (L := L) := by
     intro hw'
     exact hw (by
@@ -8931,31 +8931,31 @@ variable
 omit [NumberField L] in
 @[simp]
 theorem relativeAdeleFiniteComponent_basis_repr
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (w : HeightOneSpectrum (𝓞 K))
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     (Algebra.TensorProduct.basis
         (w.adicCompletion K)
         (relativeExtensionBasis
           (K := K) (L := L))).repr
-        (relativeAdeleFiniteComponent
+        (qG
           (K := K) (L := L) w z) i =
       (relativeAdeleCoefficient
         (K := K) (L := L) z i).2 w := by
   classical
-  rw [relativeAdeleFiniteComponent_eq_sum_tmul_coefficients]
+  rw [zN]
   simp [relativeExtensionBasis, Finsupp.single_apply]
 omit [NumberField L] in
 @[simp]
 theorem relativeAdeleInfiniteComponent_basis_repr
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (w : InfinitePlace K)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     (Algebra.TensorProduct.basis
         w.Completion
         (relativeExtensionBasis
           (K := K) (L := L))).repr
-        (relativeAdeleInfiniteComponent
+        (qI
           (K := K) (L := L) w z) i =
       (relativeAdeleCoefficient
         (K := K) (L := L) z i).1 w := by
@@ -8971,18 +8971,18 @@ theorem relativeAdeleInfiniteComponent_basis_repr
   rw [map_one, mul_one]
 omit [NumberField L] in
 theorem relativeAdele_ext_of_components
-    {x y : RelativeAdeleRing K L}
+    {x y : qF K L}
     (hinfinite :
       ∀ w : InfinitePlace K,
-        relativeAdeleInfiniteComponent
+        qI
             (K := K) (L := L) w x =
-          relativeAdeleInfiniteComponent
+          qI
             (K := K) (L := L) w y)
     (hfinite :
       ∀ w : HeightOneSpectrum (𝓞 K),
-        relativeAdeleFiniteComponent
+        qG
             (K := K) (L := L) w x =
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w y) :
     x = y := by
   apply
@@ -9036,7 +9036,7 @@ structure RelativeLocalAdeleData where
     ∀ w : HeightOneSpectrum (𝓞 K),
       w.adicCompletion K ⊗[K] L
   eventually_integral :
-    ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+    ∀ i : qE (K := K) (L := L),
       ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
         (Algebra.TensorProduct.basis
             (w.adicCompletion K)
@@ -9046,7 +9046,7 @@ structure RelativeLocalAdeleData where
           w.adicCompletionIntegers K
 noncomputable def relativeLocalAdeleCoefficient
     (a : RelativeLocalAdeleData (K := K) (L := L))
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     NumberField.AdeleRing (𝓞 K) K :=
   ⟨fun w =>
       (Algebra.TensorProduct.basis
@@ -9063,7 +9063,7 @@ noncomputable def relativeLocalAdeleCoefficient
       a.eventually_integral i⟩⟩
 noncomputable def relativeAdeleOfLocalData
     (a : RelativeLocalAdeleData (K := K) (L := L)) :
-    RelativeAdeleRing K L :=
+    qF K L :=
   relativeAdeleOfCoefficients
     (K := K) (L := L)
     (relativeLocalAdeleCoefficient
@@ -9073,7 +9073,7 @@ omit [NumberField L] in
 theorem relativeAdeleOfLocalData_infiniteComponent
     (a : RelativeLocalAdeleData (K := K) (L := L))
     (w : InfinitePlace K) :
-    relativeAdeleInfiniteComponent
+    qI
         (K := K) (L := L) w
         (relativeAdeleOfLocalData
           (K := K) (L := L) a) =
@@ -9099,7 +9099,7 @@ omit [NumberField L] in
 theorem relativeAdeleOfLocalData_finiteComponent
     (a : RelativeLocalAdeleData (K := K) (L := L))
     (w : HeightOneSpectrum (𝓞 K)) :
-    relativeAdeleFiniteComponent
+    qG
         (K := K) (L := L) w
         (relativeAdeleOfLocalData
           (K := K) (L := L) a) =
@@ -9267,43 +9267,43 @@ end Tower
 section Centre
 variable [FiniteDimensional K L]
 omit [NumberField L] [FiniteDimensional K L] in
-theorem finitePlaceExtension_nonarchimedean
+theorem qt
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     LubinTate.Valuations.NonarchimedeanAbsoluteValue w.1 :=
   (AbsoluteValue.isNonarchimedean_iff_bounded_nat w.1).1
-    (absoluteValueExtension_isNonarchimedean
+    (qN
       (HeightOneSpectrum.adicAbv K v)
       (HeightOneSpectrum.isNonarchimedean_adicAbv K v) w)
 noncomputable def finitePlaceExtensionValuationSubring
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     ValuationSubring L :=
-  absoluteValueValuationSubring w.1
-    (finitePlaceExtension_nonarchimedean
+  zi w.1
+    (qt
       (K := K) (L := L) v w)
 omit [NumberField L] [FiniteDimensional K L] in
-theorem ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+theorem ql
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : 𝓞 L) :
     (x : L) ∈
       finitePlaceExtensionValuationSubring
         (K := K) (L := L) v w := by
   rw [finitePlaceExtensionValuationSubring,
-    mem_absoluteValueValuationSubring_iff]
+    qS]
   exact
-    absoluteValue_le_one_of_isIntegral w.1
-      (absoluteValueExtension_isNonarchimedean
+    zo w.1
+      (qN
         (HeightOneSpectrum.adicAbv K v)
         (HeightOneSpectrum.isNonarchimedean_adicAbv K v) w)
       x.property
 noncomputable def ringOfIntegersToFinitePlaceExtensionValuationSubring
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     𝓞 L →+*
       finitePlaceExtensionValuationSubring
@@ -9311,11 +9311,11 @@ noncomputable def ringOfIntegersToFinitePlaceExtensionValuationSubring
   RingHom.codRestrict (algebraMap (𝓞 L) L)
     (finitePlaceExtensionValuationSubring
       (K := K) (L := L) v w).toSubring
-    (ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+    (ql
       (K := K) (L := L) v w)
 noncomputable def finitePlaceExtensionCentreIdeal
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     Ideal (𝓞 L) :=
   (IsLocalRing.maximalIdeal
@@ -9324,9 +9324,9 @@ noncomputable def finitePlaceExtensionCentreIdeal
     (ringOfIntegersToFinitePlaceExtensionValuationSubring
       (K := K) (L := L) v w)
 omit [NumberField L] [FiniteDimensional K L] in
-theorem mem_finitePlaceExtensionCentreIdeal_iff
+theorem qc
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : 𝓞 L) :
     x ∈ finitePlaceExtensionCentreIdeal
@@ -9351,21 +9351,21 @@ theorem mem_finitePlaceExtensionCentreIdeal_iff
               (K := K) (L := L) v w ↔
             w.1 y ≤ 1
         rw [finitePlaceExtensionValuationSubring,
-          mem_absoluteValueValuationSubring_iff])
+          qS])
       (f x)
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtensionCentreIdeal_isPrime
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreIdeal
       (K := K) (L := L) v w).IsPrime := by
   unfold finitePlaceExtensionCentreIdeal
   exact Ideal.comap_isPrime _ _
 omit [NumberField L] [FiniteDimensional K L] in
-theorem finitePlaceExtensionCentreIdeal_under
+theorem za
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v w).under (𝓞 K) =
@@ -9376,7 +9376,7 @@ theorem finitePlaceExtensionCentreIdeal_under
         finitePlaceExtensionCentreIdeal
           (K := K) (L := L) v w ↔
       x ∈ v.asIdeal
-  rw [mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qc]
   have hcoe :
       ((algebraMap (𝓞 K) (𝓞 L) x : 𝓞 L) : L) =
         algebraMap K L (x : K) := by
@@ -9387,18 +9387,18 @@ theorem finitePlaceExtensionCentreIdeal_under
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtensionCentreIdeal_ne_bot
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v w ≠ ⊥ := by
   intro hbot
   apply v.ne_bot
-  rw [← finitePlaceExtensionCentreIdeal_under
+  rw [← za
     (K := K) (L := L) v w, hbot]
   simp
 noncomputable def finitePlaceExtensionCentre
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     HeightOneSpectrum (𝓞 L) where
   asIdeal :=
@@ -9414,7 +9414,7 @@ omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionCentre_asIdeal
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentre
       (K := K) (L := L) v w).asIdeal =
@@ -9425,7 +9425,7 @@ omit [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceBelow_finitePlaceExtensionCentre
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceBelow (K := K)
         (finitePlaceExtensionCentre
@@ -9433,12 +9433,12 @@ theorem finitePlaceBelow_finitePlaceExtensionCentre
       v := by
   apply HeightOneSpectrum.ext
   exact
-    finitePlaceExtensionCentreIdeal_under
+    za
       (K := K) (L := L) v w
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionValuationSubring_eq_localization
+theorem qs
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceExtensionValuationSubring
         (K := K) (L := L) v w =
@@ -9460,30 +9460,30 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
   have hVA : V ≤ A := by
     rintro x ⟨a, s, hs, rfl⟩
     have haA : (a : L) ∈ A :=
-      ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+      ql
         (K := K) (L := L) v w a
     have hsA : (s : L) ∈ A :=
-      ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+      ql
         (K := K) (L := L) v w s
     have haLe : w.1 (a : L) ≤ 1 := by
       change (a : L) ∈
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at haA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at haA
+        qS] at haA
       exact haA
     have hsLe : w.1 (s : L) ≤ 1 := by
       change (s : L) ∈
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at hsA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at hsA
+        qS] at hsA
       exact hsA
     have hsNotLt : ¬ w.1 (s : L) < 1 := by
       intro hlt
       apply hs
       exact
-        (mem_finitePlaceExtensionCentreIdeal_iff
+        (qc
           (K := K) (L := L) v w s).2 hlt
     have hsEq : w.1 (s : L) = 1 :=
       le_antisymm hsLe (not_lt.mp hsNotLt)
@@ -9492,7 +9492,7 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w
     rw [finitePlaceExtensionValuationSubring,
-      mem_absoluteValueValuationSubring_iff,
+      qS,
       map_mul, map_inv₀, hsEq, inv_one, mul_one]
     exact haLe
   have hAne : A ≠ ⊤ := by
@@ -9516,7 +9516,7 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
         z ∈ finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at hzA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at hzA
+        qS] at hzA
       exact hzA
     have honeLe : 1 ≤ w.1 y := by
       calc
@@ -9537,10 +9537,10 @@ theorem finitePlaceExtensions_isEquiv_of_centres_eq
     (vF : HeightOneSpectrum (𝓞 F))
     (vM : HeightOneSpectrum (𝓞 M))
     (wF :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv F vF) L)
     (wM :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv M vM) L)
     (hcentre :
       finitePlaceExtensionCentre
@@ -9553,8 +9553,8 @@ theorem finitePlaceExtensions_isEquiv_of_centres_eq
           (K := F) (L := L) vF wF =
         finitePlaceExtensionValuationSubring
           (K := M) (L := L) vM wM := by
-    rw [finitePlaceExtensionValuationSubring_eq_localization,
-      finitePlaceExtensionValuationSubring_eq_localization,
+    rw [qs,
+      qs,
       hcentre]
   have hle (x : L) :
       wF.1 x ≤ 1 ↔ wM.1 x ≤ 1 := by
@@ -9604,12 +9604,12 @@ theorem finitePlaceExtensionCentre_injective
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtensionCentre_conjugate
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (σ : L ≃ₐ[K] L) :
     finitePlaceExtensionCentre
         (K := K) (L := L) v
-        (absoluteValueExtensionConjugate
+        (zU
           (HeightOneSpectrum.adicAbv K v) w σ) =
       finitePlaceEquiv K L σ⁻¹
         (finitePlaceExtensionCentre
@@ -9619,18 +9619,18 @@ theorem finitePlaceExtensionCentre_conjugate
   change
     x ∈ finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v
-        (absoluteValueExtensionConjugate
+        (zU
           (HeightOneSpectrum.adicAbv K v) w σ) ↔
       NumberField.RingOfIntegers.mapRingHom
           σ.toRingHom x ∈
         finitePlaceExtensionCentreIdeal
           (K := K) (L := L) v w
-  rw [mem_finitePlaceExtensionCentreIdeal_iff,
-    mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qc,
+    qc]
   rfl
 noncomputable def finitePlaceExtensionCentreInFibre
     (v : HeightOneSpectrum (𝓞 K)) :
-    AbsoluteValueExtension
+    qA
         (HeightOneSpectrum.adicAbv K v) L →
       {W : HeightOneSpectrum (𝓞 L) //
         finitePlaceBelow (K := K) W = v} :=
@@ -9642,7 +9642,7 @@ omit [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionCentreInFibre_coe
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreInFibre
         (K := K) (L := L) v w :
@@ -9666,7 +9666,7 @@ private theorem
     Function.Surjective
       (finitePlaceExtensionCentreInFibre
         (K := K) (L := L) v) := by
-  let w₀ : AbsoluteValueExtension
+  let w₀ : qA
       (HeightOneSpectrum.adicAbv K v) L :=
     pullbackAbsoluteValueExtension
       (HeightOneSpectrum.adicAbv K v)
@@ -9682,7 +9682,7 @@ private theorem
       (L ≃ₐ[K] L) (𝓞 K) (𝓞 L) K L
   intro W
   let : W₀.asIdeal.LiesOver v.asIdeal :=
-    ⟨(finitePlaceExtensionCentreIdeal_under
+    ⟨(za
       (K := K) (L := L) v w₀).symm⟩
   let : W.1.asIdeal.LiesOver v.asIdeal := ⟨by
     have h := congrArg HeightOneSpectrum.asIdeal W.2
@@ -9695,7 +9695,7 @@ private theorem
     apply HeightOneSpectrum.ext
     rw [finitePlaceEquiv_asIdeal]
     exact hσ
-  refine ⟨absoluteValueExtensionConjugate
+  refine ⟨zU
       (HeightOneSpectrum.adicAbv K v) w₀ σ⁻¹, ?_⟩
   apply Subtype.ext
   rw [finitePlaceExtensionCentreInFibre_coe,
@@ -9759,7 +9759,7 @@ theorem finitePlaceExtensionCentreInFibre_surjective
     simpa only [finitePlaceExtensionCentre_asIdeal] using
       congrArg HeightOneSpectrum.asIdeal hcentreM
   let uL :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv K v) L :=
     { val :=
         uM.1.comp (f := algebraMap L M)
@@ -9781,7 +9781,7 @@ theorem finitePlaceExtensionCentreInFibre_surjective
     x ∈ finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v uL ↔
       x ∈ W.1.asIdeal
-  rw [mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qc]
   change
     uM.1 (algebraMap L M (x : L)) < 1 ↔
       x ∈ W.1.asIdeal
@@ -9790,14 +9790,14 @@ theorem finitePlaceExtensionCentreInFibre_surjective
         algebraMap L M (x : L) :=
     rfl
   rw [← hmap]
-  rw [← mem_finitePlaceExtensionCentreIdeal_iff
+  rw [← qc
       (K := K) (L := M) v uM
       (algebraMap (𝓞 L) (𝓞 M) x),
     hcentreIdealM, hQover.over]
   rfl
 noncomputable def finitePlaceExtensionEquivAbove
     (v : HeightOneSpectrum (𝓞 K)) :
-    AbsoluteValueExtension
+    qA
         (HeightOneSpectrum.adicAbv K v) L ≃
       {W : HeightOneSpectrum (𝓞 L) //
         finitePlaceBelow (K := K) W = v} :=
@@ -9826,13 +9826,13 @@ variable
 omit [FiniteDimensional K L] in
 theorem finitePlaceExtension_adicAbv_valuationSubring
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
-    absoluteValueValuationSubring
+    zi
         (HeightOneSpectrum.adicAbv L
           (finitePlaceExtensionCentre
             (K := K) (L := L) v w))
-        (finitePlaceExtension_nonarchimedean
+        (qt
           (K := L) (L := L)
           (finitePlaceExtensionCentre
             (K := K) (L := L) v w)
@@ -9842,11 +9842,11 @@ theorem finitePlaceExtension_adicAbv_valuationSubring
             fun _ => rfl⟩) =
       finitePlaceExtensionValuationSubring
         (K := K) (L := L) v w := by
-  rw [finitePlaceExtensionValuationSubring_eq_localization,
+  rw [qs,
     (finitePlaceExtensionCentre
       (K := K) (L := L) v w).valuationSubringAtPrime_eq_valuationSubring]
   ext x
-  rw [mem_absoluteValueValuationSubring_iff]
+  rw [qS]
   change
     HeightOneSpectrum.adicAbv L
         (finitePlaceExtensionCentre
@@ -9860,9 +9860,9 @@ theorem finitePlaceExtension_adicAbv_valuationSubring
         (finitePlaceExtensionCentre
           (K := K) (L := L) v w))
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtension_isEquiv_adicAbv
+theorem qo
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     w.1.IsEquiv
       (HeightOneSpectrum.adicAbv L
@@ -9875,14 +9875,14 @@ theorem finitePlaceExtension_isEquiv_adicAbv
         HeightOneSpectrum.adicAbv L
             (finitePlaceExtensionCentre
               (K := K) (L := L) v w) y ≤ 1 := by
-    rw [← mem_absoluteValueValuationSubring_iff
-        w.1 (finitePlaceExtension_nonarchimedean
+    rw [← qS
+        w.1 (qt
           (K := K) (L := L) v w),
-      ← mem_absoluteValueValuationSubring_iff
+      ← qS
         (HeightOneSpectrum.adicAbv L
           (finitePlaceExtensionCentre
             (K := K) (L := L) v w))
-        (finitePlaceExtension_nonarchimedean
+        (qt
           (K := L) (L := L)
           (finitePlaceExtensionCentre
             (K := K) (L := L) v w)
@@ -9893,11 +9893,11 @@ theorem finitePlaceExtension_isEquiv_adicAbv
     change
       y ∈ finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w ↔
-        y ∈ absoluteValueValuationSubring
+        y ∈ zi
           (HeightOneSpectrum.adicAbv L
             (finitePlaceExtensionCentre
               (K := K) (L := L) v w))
-          (finitePlaceExtension_nonarchimedean
+          (qt
             (K := L) (L := L)
             (finitePlaceExtensionCentre
               (K := K) (L := L) v w)
@@ -9934,25 +9934,25 @@ theorem finitePlaceExtension_isEquiv_adicAbv
             (K := K) (L := L) v w)).pos hx)
 noncomputable def finitePlaceExtensionExponent
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) : ℝ :=
   (AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp
-    (finitePlaceExtension_isEquiv_adicAbv
+    (qo
       (K := K) (L := L) v w)).choose
 omit [FiniteDimensional K L] in
 theorem finitePlaceExtensionExponent_pos
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     0 < finitePlaceExtensionExponent
       (K := K) (L := L) v w :=
   (AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp
-    (finitePlaceExtension_isEquiv_adicAbv
+    (qo
       (K := K) (L := L) v w)).choose_spec.1
 omit [FiniteDimensional K L] in
 theorem finitePlaceExtension_adicAbv_eq_rpow
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : L) :
     HeightOneSpectrum.adicAbv L
@@ -9962,11 +9962,11 @@ theorem finitePlaceExtension_adicAbv_eq_rpow
         (K := K) (L := L) v w :=
   (congrFun
     (AbsoluteValue.isEquiv_iff_exists_rpow_eq.mp
-      (finitePlaceExtension_isEquiv_adicAbv
+      (qo
         (K := K) (L := L) v w)).choose_spec.2 x).symm
 noncomputable def finitePlaceExtensionWithAbsRingEquiv
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     WithAbs w.1 ≃+*
       WithAbs
@@ -9979,20 +9979,20 @@ noncomputable def finitePlaceExtensionWithAbsRingEquiv
         (K := K) (L := L) v w))
     (RingEquiv.refl L)
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionWithAbsRingEquiv_continuous
+theorem qh
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     Continuous
       (finitePlaceExtensionWithAbsRingEquiv
         (K := K) (L := L) v w) :=
   (AbsoluteValue.isEquiv_iff_isHomeomorph _ _).mp
-    (finitePlaceExtension_isEquiv_adicAbv
+    (qo
       (K := K) (L := L) v w) |>.continuous
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionWithAbsRingEquiv_symm_continuous
+theorem zQ
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     Continuous
       (finitePlaceExtensionWithAbsRingEquiv
@@ -10001,11 +10001,11 @@ theorem finitePlaceExtensionWithAbsRingEquiv_symm_continuous
     WithAbs.congr_symm]
   exact
     ((AbsoluteValue.isEquiv_iff_isHomeomorph _ _).mp
-      (finitePlaceExtension_isEquiv_adicAbv
+      (qo
         (K := K) (L := L) v w).symm).continuous
 noncomputable def finitePlaceExtensionCompletionRingEquiv
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     w.1.Completion ≃+*
       (HeightOneSpectrum.adicAbv L
@@ -10014,15 +10014,15 @@ noncomputable def finitePlaceExtensionCompletionRingEquiv
   UniformSpace.Completion.mapRingEquiv
     (finitePlaceExtensionWithAbsRingEquiv
       (K := K) (L := L) v w)
-    (finitePlaceExtensionWithAbsRingEquiv_continuous
+    (qh
       (K := K) (L := L) v w)
-    (finitePlaceExtensionWithAbsRingEquiv_symm_continuous
+    (zQ
       (K := K) (L := L) v w)
 omit [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionCompletionRingEquiv_toCompletion
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : L) :
     finitePlaceExtensionCompletionRingEquiv
@@ -10036,22 +10036,22 @@ theorem finitePlaceExtensionCompletionRingEquiv_toCompletion
     UniformSpace.Completion.mapRingEquiv
         (finitePlaceExtensionWithAbsRingEquiv
           (K := K) (L := L) v w)
-        (finitePlaceExtensionWithAbsRingEquiv_continuous
+        (qh
           (K := K) (L := L) v w)
-        (finitePlaceExtensionWithAbsRingEquiv_symm_continuous
+        (zQ
           (K := K) (L := L) v w)
       (((WithAbs.equiv w.1).symm x : WithAbs w.1) :
         w.1.Completion) = _
   rw [UniformSpace.Completion.mapRingEquiv_apply,
     UniformSpace.Completion.map_coe
       (uniformContinuous_addMonoidHom_of_continuous
-        (finitePlaceExtensionWithAbsRingEquiv_continuous
+        (qh
           (K := K) (L := L) v w))]
   rfl
 omit [FiniteDimensional K L] in
 theorem finitePlaceExtensionCompletionRingEquiv_continuous
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     Continuous
       (finitePlaceExtensionCompletionRingEquiv
@@ -10060,7 +10060,7 @@ theorem finitePlaceExtensionCompletionRingEquiv_continuous
 omit [FiniteDimensional K L] in
 theorem finitePlaceExtensionCompletionRingEquiv_norm
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : w.1.Completion) :
     ‖finitePlaceExtensionCompletionRingEquiv
@@ -10088,7 +10088,7 @@ theorem finitePlaceExtensionCompletionRingEquiv_norm
             (K := K) (L := L) v w
     rw [UniformSpace.Completion.map_coe
         (uniformContinuous_addMonoidHom_of_continuous
-          (finitePlaceExtensionWithAbsRingEquiv_continuous
+          (qh
             (K := K) (L := L) v w)),
       UniformSpace.Completion.norm_coe,
       UniformSpace.Completion.norm_coe,
@@ -10102,11 +10102,11 @@ theorem relativeFinitePlaceCompletionRingEquiv_norm
     ‖relativeFinitePlaceCompletionRingEquiv W x‖ = ‖x‖ := by
   change ‖relativeFinitePlaceCompletionRingHom W x‖ = ‖x‖
   exact
-    (relativeFinitePlaceCompletionRingHom_isometry W).norm_map_of_map_zero
+    (qd W).norm_map_of_map_zero
       (map_zero (relativeFinitePlaceCompletionRingHom W)) x
 noncomputable def finitePlaceExtensionAdicCompletionRingEquiv
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     w.1.Completion ≃+*
       (finitePlaceExtensionCentre
@@ -10117,9 +10117,9 @@ noncomputable def finitePlaceExtensionAdicCompletionRingEquiv
       (finitePlaceExtensionCentre
         (K := K) (L := L) v w))
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionAdicCompletionRingEquiv_norm
+theorem zb
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : w.1.Completion) :
     ‖finitePlaceExtensionAdicCompletionRingEquiv
@@ -10134,7 +10134,7 @@ omit [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionAdicCompletionRingEquiv_toCompletion
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : L) :
     finitePlaceExtensionAdicCompletionRingEquiv
@@ -10161,12 +10161,12 @@ theorem finitePlaceExtensionAdicCompletionRingEquiv_toCompletion
           (HeightOneSpectrum.adicAbv L
             (finitePlaceExtensionCentre
               (K := K) (L := L) v w)).Completion) = _
-  rw [relativeFinitePlaceCompletionRingHom_coe]
+  rw [zO]
   rfl
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionAdicCompletionRingEquiv_mem_integers_iff
+theorem zF
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : w.1.Completion) :
     finitePlaceExtensionAdicCompletionRingEquiv
@@ -10174,10 +10174,10 @@ theorem finitePlaceExtensionAdicCompletionRingEquiv_mem_integers_iff
         (finitePlaceExtensionCentre
           (K := K) (L := L) v w).adicCompletionIntegers L ↔
       x ∈ absoluteValueCompletionIntegers w.1
-        (absoluteValueExtension_isNonarchimedean
+        (qN
           (HeightOneSpectrum.adicAbv K v)
           (HeightOneSpectrum.isNonarchimedean_adicAbv K v) w) := by
-  rw [mem_absoluteValueCompletionIntegers_iff]
+  rw [qj]
   have hrpow :
       ‖x‖ ^ finitePlaceExtensionExponent
           (K := K) (L := L) v w ≤ 1 ↔
@@ -10192,13 +10192,13 @@ theorem finitePlaceExtensionAdicCompletionRingEquiv_mem_integers_iff
       norm_le_one_of_mem_adicCompletionIntegers
         (finitePlaceExtensionCentre
           (K := K) (L := L) v w) hx
-    rw [finitePlaceExtensionAdicCompletionRingEquiv_norm] at hnorm
+    rw [zb] at hnorm
     exact hrpow.mp hnorm
   · intro hx
     apply mem_adicCompletionIntegers_of_norm_le_one
       (finitePlaceExtensionCentre
         (K := K) (L := L) v w)
-    rw [finitePlaceExtensionAdicCompletionRingEquiv_norm]
+    rw [zb]
     exact hrpow.mpr hx
 end
 end
@@ -10218,9 +10218,9 @@ omit [NumberField L] [IsGalois K L] in
 theorem relativeBasisIntegralAt_repr_mem
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L)
-    (hx : RelativeBasisIntegralAt
+    (hx : zT
       (K := K) (L := L) w x)
-    (i : RelativeAdeleBasisIndex (K := K) (L := L)) :
+    (i : qE (K := K) (L := L)) :
     (Algebra.TensorProduct.basis
         (w.adicCompletion K)
         (relativeExtensionBasis
@@ -10248,7 +10248,7 @@ variable
     [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-theorem eventually_finitePlace_iff_eventually_all_above
+theorem zg
     (P : ∀ _W : HeightOneSpectrum (𝓞 L), Prop) :
     (∀ᶠ W : HeightOneSpectrum (𝓞 L) in Filter.cofinite, P W) ↔
       ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
@@ -10277,14 +10277,14 @@ theorem eventually_finitePlace_iff_eventually_all_above
         Finite {W : HeightOneSpectrum (𝓞 L) //
           finitePlaceBelow (K := K) W = w} := by
       let : Fintype
-          (AbsoluteValueExtension
+          (qA
             (HeightOneSpectrum.adicAbv K w) L) :=
         completionTensorDecomposition_extensionFintype
           (HeightOneSpectrum.adicAbv K w)
           (RayClass.adicAbv_isNontrivial w)
       exact
         Finite.of_equiv
-          (AbsoluteValueExtension
+          (qA
             (HeightOneSpectrum.adicAbv K w) L)
           (finitePlaceExtensionEquivAbove
             (K := K) (L := L) w)
@@ -10334,7 +10334,7 @@ section Equivariance
 variable
     (w : InfinitePlace K)
     (hw : w.1.IsNontrivial)
-    (u : AbsoluteValueExtension w.1 L)
+    (u : qA w.1 L)
 end Equivariance
 end Galois
 end
@@ -10351,7 +10351,7 @@ variable
     [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
-def infinitePlaceBelow
+def qX
     (W : InfinitePlace L) : InfinitePlace K :=
   W.comap (algebraMap K L)
 section InfinitePlaceTower
@@ -10363,8 +10363,8 @@ end InfinitePlaceTower
 def infinitePlaceAboveToExtension
     (w : InfinitePlace K)
     (W : {W : InfinitePlace L //
-      infinitePlaceBelow (K := K) W = w}) :
-    AbsoluteValueExtension w.1 L := by
+      qX (K := K) W = w}) :
+    qA                     w.1 L := by
   refine ⟨W.1.1, ?_⟩
   intro x
   have h :=
@@ -10384,9 +10384,9 @@ theorem
       (k := K) (K := L) w
   let W₀' :
       {W : InfinitePlace L //
-        infinitePlaceBelow (K := K) W = w} :=
+        qX (K := K) W = w} :=
     ⟨W₀, hW₀⟩
-  let u₀ : AbsoluteValueExtension w.1 L :=
+  let u₀ : qA w.1 L :=
     infinitePlaceAboveToExtension
       (K := K) (L := L) w W₀'
   obtain ⟨σ, hσ⟩ :=
@@ -10394,7 +10394,7 @@ theorem
   let Wσ : InfinitePlace L :=
     W₀.comap σ.toRingEquiv.toRingHom
   have hWσ :
-      infinitePlaceBelow (K := K) Wσ = w := by
+      qX                 (K := K) Wσ = w := by
     apply InfinitePlace.ext
     intro x
     change W₀ (σ (algebraMap K L x)) = w x
@@ -10407,8 +10407,8 @@ theorem
 noncomputable def infinitePlaceAboveEquivExtension
     (w : InfinitePlace K) :
     {W : InfinitePlace L //
-      infinitePlaceBelow (K := K) W = w} ≃
-      AbsoluteValueExtension w.1 L := by
+      qX (K := K) W = w} ≃
+      qA                     w.1 L := by
   apply Equiv.ofBijective
     (infinitePlaceAboveToExtension
       (K := K) (L := L) w)
@@ -10416,7 +10416,7 @@ noncomputable def infinitePlaceAboveEquivExtension
   · intro W W' h
     have habs : W.1.1 = W'.1.1 :=
       congrArg
-        (fun u : AbsoluteValueExtension w.1 L => u.1) h
+        (fun u : qA w.1 L => u.1) h
     apply Subtype.ext
     apply Subtype.ext
     exact habs
@@ -10433,10 +10433,10 @@ noncomputable def infinitePlaceAboveEquivExtension
       FiniteDimensional.right K L M
     let hu : u.1.IsNontrivial :=
       u.isNontrivial w.isNontrivial
-    let uOverL : AbsoluteValueExtension u.1 M :=
+    let uOverL : qA u.1 M :=
       pullbackAbsoluteValueExtension
         u.1 hu IsAlgClosed.lift
-    let uM : AbsoluteValueExtension w.1 M :=
+    let uM : qA w.1 M :=
       { val := uOverL.1
         property := by
           intro x
@@ -10448,7 +10448,7 @@ noncomputable def infinitePlaceAboveEquivExtension
     let WL : InfinitePlace L :=
       WM.1.comap (algebraMap L M)
     have hWL :
-        infinitePlaceBelow (K := K) WL = w := by
+        qX                 (K := K) WL = w := by
       apply InfinitePlace.ext
       intro x
       change
@@ -10491,29 +10491,29 @@ noncomputable def finitePlaceTensorRingEquivAboveAdic
   let vK := HeightOneSpectrum.adicAbv K w
   let hvK : vK.IsNontrivial :=
     RayClass.adicAbv_isNontrivial w
-  letI : ∀ u : AbsoluteValueExtension vK L,
+  letI : ∀ u : qA vK L,
       Algebra vK.Completion u.1.Completion :=
     fun u =>
       AbsoluteValue.completionAlgebra vK u.1 u.2
   let e₁ :
       (w.adicCompletion K ⊗[K] L) ≃+*
-        (∀ u : AbsoluteValueExtension vK L,
+        (∀ u : qA vK L,
           u.1.Completion) :=
     (relativeFinitePlaceLocalTensorAlgEquiv
       (K := K) (L := L) w).symm.toRingEquiv.trans
       (completionTensorDecomposition_left
         (K := K) (L := L) vK hvK).toRingEquiv
   let e₂ :
-      (∀ u : AbsoluteValueExtension vK L,
+      (∀ u : qA vK L,
           u.1.Completion) ≃+*
-        (∀ u : AbsoluteValueExtension vK L,
+        (∀ u : qA vK L,
           (finitePlaceExtensionCentre
             (K := K) (L := L) w u).adicCompletion L) :=
     RingEquiv.piCongrRight fun u =>
       finitePlaceExtensionAdicCompletionRingEquiv
         (K := K) (L := L) w u
   let e₃ :
-      (∀ u : AbsoluteValueExtension vK L,
+      (∀ u : qA vK L,
           (finitePlaceExtensionCentre
             (K := K) (L := L) w u).adicCompletion L) ≃+*
         (∀ W : {W : HeightOneSpectrum (𝓞 L) //
@@ -10527,10 +10527,10 @@ noncomputable def finitePlaceTensorRingEquivAboveAdic
         (K := K) (L := L) w)
   exact e₁.trans (e₂.trans e₃)
 @[simp]
-theorem finitePlaceTensorRingEquivAboveAdic_apply_extension
+theorem qv
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L)
-    (u : AbsoluteValueExtension
+    (u : qA
       (HeightOneSpectrum.adicAbv K w) L) :
     finitePlaceTensorRingEquivAboveAdic
         (K := K) (L := L) w x
@@ -10553,14 +10553,14 @@ theorem finitePlaceTensorRingEquivAboveAdic_apply_extension
   exact Equiv.piCongrLeft_apply_apply P e f u
 noncomputable def infiniteCompletionRingProductReindexAbove
     (w : InfinitePlace K) :
-    (∀ u : AbsoluteValueExtension w.1 L,
+    (∀ u : qA w.1 L,
       u.1.Completion) ≃+*
       ∀ W : {W : InfinitePlace L //
-          infinitePlaceBelow (K := K) W = w},
+          qX (K := K) W = w},
         W.1.1.Completion := by
   let e :=
     Equiv.piCongrLeft'
-      (fun u : AbsoluteValueExtension w.1 L =>
+      (fun u : qA w.1 L =>
         u.1.Completion)
       (infinitePlaceAboveEquivExtension
         (K := K) (L := L) w).symm
@@ -10578,9 +10578,9 @@ noncomputable def infinitePlaceTensorRingEquivAbove
     (w : InfinitePlace K) :
     (w.Completion ⊗[K] L) ≃+*
       ∀ W : {W : InfinitePlace L //
-          infinitePlaceBelow (K := K) W = w},
+          qX (K := K) W = w},
         W.1.Completion := by
-  letI : ∀ u : AbsoluteValueExtension w.1 L,
+  letI : ∀ u : qA w.1 L,
       Algebra w.1.Completion u.1.Completion :=
     fun u =>
       AbsoluteValue.completionAlgebra w.1 u.1 u.2
@@ -10599,7 +10599,7 @@ theorem infinitePlaceTensorRingEquivAbove_apply
     (w : InfinitePlace K)
     (z : w.Completion ⊗[K] L)
     (W : {W : InfinitePlace L //
-      infinitePlaceBelow (K := K) W = w}) :
+      qX (K := K) W = w}) :
     infinitePlaceTensorRingEquivAbove
         (K := K) (L := L) w z W =
       (InfinitePlace.Completion.equiv W.1).symm
@@ -10657,11 +10657,11 @@ theorem relativeFiniteTensorPiRingEquiv_symm_apply
 noncomputable def infinitePlaceAbovePiRingEquiv :
     (∀ w : InfinitePlace K,
       ∀ W : {W : InfinitePlace L //
-          infinitePlaceBelow (K := K) W = w},
+          qX (K := K) W = w},
         W.1.Completion) ≃+*
       ∀ W : InfinitePlace L, W.Completion where
   toFun f W :=
-    f (infinitePlaceBelow (K := K) W) ⟨W, rfl⟩
+    f (qX (K := K) W) ⟨W, rfl⟩
   invFun f w W := f W.1
   left_inv f := by
     funext w W
@@ -10685,10 +10685,10 @@ noncomputable def relativeInfiniteTensorPiRingEquiv :
       infinitePlaceTensorRingEquivAbove
         (K := K) (L := L) w).trans
     (infinitePlaceAbovePiRingEquiv (K := K) (L := L))
-theorem relativeLocalTensorDecompositionIntegralAt_iff_aboveAdicRing
+theorem zE
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L) :
-    RelativeLocalTensorDecompositionIntegralAt
+    qf
         (K := K) (L := L) w x ↔
       ∀ W : {W : HeightOneSpectrum (𝓞 L) //
           finitePlaceBelow (K := K) W = w},
@@ -10706,30 +10706,30 @@ theorem relativeLocalTensorDecompositionIntegralAt_iff_aboveAdicRing
       (finitePlaceExtensionEquivAbove
         (K := K) (L := L) w).apply_symm_apply W
     rw [← hW,
-      finitePlaceTensorRingEquivAboveAdic_apply_extension]
+      qv]
     exact
-      (finitePlaceExtensionAdicCompletionRingEquiv_mem_integers_iff
+      (zF
         (K := K) (L := L) w u _).2 (hx u)
   · intro hx u
     have h :=
       hx (finitePlaceExtensionEquivAbove
         (K := K) (L := L) w u)
-    rw [finitePlaceTensorRingEquivAboveAdic_apply_extension] at h
+    rw [qv] at h
     exact
-      (finitePlaceExtensionAdicCompletionRingEquiv_mem_integers_iff
+      (zF
         (K := K) (L := L) w u _).1 h
 omit [NumberField L] in
 theorem relativeAdele_finiteComponent_basisIntegral_of_notMem
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (w : HeightOneSpectrum (𝓞 K))
     (hw : w ∉ relativeAdeleCoefficientSupport
       (K := K) (L := L) z) :
-    RelativeBasisIntegralAt
+    zT
       (K := K) (L := L) w
-      (relativeAdeleFiniteComponent
+      (qG
         (K := K) (L := L) w z) := by
   let c :
-      ∀ i : RelativeAdeleBasisIndex (K := K) (L := L),
+      ∀ i : qE (K := K) (L := L),
         w.adicCompletionIntegers K :=
     fun i =>
       ⟨(relativeAdeleCoefficient
@@ -10741,16 +10741,16 @@ theorem relativeAdele_finiteComponent_basisIntegral_of_notMem
             (K := K) (L := L) z w).2 ⟨i, hi⟩⟩
   refine ⟨c, ?_⟩
   simpa only [c, Subtype.coe_mk] using
-    relativeAdeleFiniteComponent_eq_sum_tmul_coefficients
+    zN
       (K := K) (L := L) z w
 theorem relativeAdele_eventually_aboveAdicIntegral
-    (z : RelativeAdeleRing K L) :
+    (z : qF K L) :
     ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
       ∀ W : {W : HeightOneSpectrum (𝓞 L) //
           finitePlaceBelow (K := K) W = w},
         finitePlaceTensorRingEquivAboveAdic
             (K := K) (L := L) w
-            (relativeAdeleFiniteComponent
+            (qG
               (K := K) (L := L) w z) W ∈
           W.1.adicCompletionIntegers L := by
   classical
@@ -10760,33 +10760,33 @@ theorem relativeAdele_eventually_aboveAdicIntegral
     (integralTensorComparisonBadPlaces
       (K := K) (L := L)).eventually_cofinite_notMem] with w hs hbad
   apply
-    (relativeLocalTensorDecompositionIntegralAt_iff_aboveAdicRing
+    (zE
       (K := K) (L := L) w _).1
   apply
-    (relativeBasisIntegralAt_iff_localTensorDecompositionIntegral_of_notMem
+    (qn
       (K := K) (L := L) w hbad).1
   exact relativeAdele_finiteComponent_basisIntegral_of_notMem
     (K := K) (L := L) z w hs
 noncomputable def relativeAdeleToAdele
-    (z : RelativeAdeleRing K L) :
+    (z : qF K L) :
     NumberField.AdeleRing (𝓞 L) L :=
   ⟨relativeInfiniteTensorPiRingEquiv
       (K := K) (L := L)
       (fun w =>
-        relativeAdeleInfiniteComponent
+        qI
           (K := K) (L := L) w z),
     ⟨relativeFiniteTensorPiRingEquiv
         (K := K) (L := L)
         (fun w =>
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w z),
-      (eventually_finitePlace_iff_eventually_all_above
+      (zg
         (K := K) (L := L)
         (fun W =>
           relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w z) W ∈
             W.adicCompletionIntegers L)).2 <| by
         filter_upwards [
@@ -10798,27 +10798,27 @@ noncomputable def relativeAdeleToAdele
         exact hw ⟨W, rfl⟩⟩⟩
 @[simp]
 theorem relativeAdeleToAdele_infinite
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (W : InfinitePlace L) :
     (relativeAdeleToAdele
       (K := K) (L := L) z).1 W =
       infinitePlaceTensorRingEquivAbove
         (K := K) (L := L)
-        (infinitePlaceBelow (K := K) W)
-        (relativeAdeleInfiniteComponent
+        (qX (K := K) W)
+        (qI
           (K := K) (L := L)
-          (infinitePlaceBelow (K := K) W) z) ⟨W, rfl⟩ :=
+          (qX (K := K) W) z) ⟨W, rfl⟩ :=
   rfl
 @[simp]
 theorem relativeAdeleToAdele_finite
-    (z : RelativeAdeleRing K L)
+    (z : qF K L)
     (W : HeightOneSpectrum (𝓞 L)) :
     (relativeAdeleToAdele
       (K := K) (L := L) z).2 W =
       finitePlaceTensorRingEquivAboveAdic
         (K := K) (L := L)
         (finitePlaceBelow (K := K) W)
-        (relativeAdeleFiniteComponent
+        (qG
           (K := K) (L := L)
           (finitePlaceBelow (K := K) W) z) ⟨W, rfl⟩ :=
   rfl
@@ -10831,7 +10831,7 @@ noncomputable def finiteAdeleRelativeTensorFamily
 theorem finiteAdeleRelativeTensorFamily_eventually_basisIntegral
     (y : IsDedekindDomain.FiniteAdeleRing (𝓞 L) L) :
     ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
-      RelativeBasisIntegralAt
+      zT
         (K := K) (L := L) w
         (finiteAdeleRelativeTensorFamily
           (K := K) (L := L) y w) := by
@@ -10840,7 +10840,7 @@ theorem finiteAdeleRelativeTensorFamily_eventually_basisIntegral
         ∀ W : {W : HeightOneSpectrum (𝓞 L) //
             finitePlaceBelow (K := K) W = w},
           y W.1 ∈ W.1.adicCompletionIntegers L :=
-    (eventually_finitePlace_iff_eventually_all_above
+    (zg
       (K := K) (L := L)
       (fun W => y W ∈ W.adicCompletionIntegers L)).1 y.2
   filter_upwards [
@@ -10848,10 +10848,10 @@ theorem finiteAdeleRelativeTensorFamily_eventually_basisIntegral
     (integralTensorComparisonBadPlaces
       (K := K) (L := L)).eventually_cofinite_notMem] with w hw hbad
   apply
-    (relativeBasisIntegralAt_iff_localTensorDecompositionIntegral_of_notMem
+    (qn
       (K := K) (L := L) w hbad).2
   apply
-    (relativeLocalTensorDecompositionIntegralAt_iff_aboveAdicRing
+    (zE
       (K := K) (L := L) w _).2
   intro W
   have hcomponent :=
@@ -10879,7 +10879,7 @@ noncomputable def adeleToRelativeLocalAdeleData
           (K := K) (L := L) w _ hw i
 noncomputable def adeleToRelativeAdele
     (y : NumberField.AdeleRing (𝓞 L) L) :
-    RelativeAdeleRing K L :=
+    qF K L :=
   relativeAdeleOfLocalData
     (K := K) (L := L)
     (adeleToRelativeLocalAdeleData
@@ -10888,7 +10888,7 @@ noncomputable def adeleToRelativeAdele
 theorem adeleToRelativeAdele_infiniteComponent
     (y : NumberField.AdeleRing (𝓞 L) L)
     (w : InfinitePlace K) :
-    relativeAdeleInfiniteComponent
+    qI
         (K := K) (L := L) w
         (adeleToRelativeAdele
           (K := K) (L := L) y) =
@@ -10902,7 +10902,7 @@ theorem adeleToRelativeAdele_infiniteComponent
 theorem adeleToRelativeAdele_finiteComponent
     (y : NumberField.AdeleRing (𝓞 L) L)
     (w : HeightOneSpectrum (𝓞 K)) :
-    relativeAdeleFiniteComponent
+    qG
         (K := K) (L := L) w
         (adeleToRelativeAdele
           (K := K) (L := L) y) =
@@ -10913,7 +10913,7 @@ theorem adeleToRelativeAdele_finiteComponent
     relativeAdeleOfLocalData_finiteComponent]
   rfl
 noncomputable def relativeAdeleBaseChangeRingEquiv :
-    RelativeAdeleRing K L ≃+*
+    qF K L ≃+*
       NumberField.AdeleRing (𝓞 L) L where
   toFun :=
     relativeAdeleToAdele (K := K) (L := L)
@@ -10929,9 +10929,9 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
             (relativeInfiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleInfiniteComponent
+                qI
                   (K := K) (L := L) w z)) w =
-          relativeAdeleInfiniteComponent
+          qI
             (K := K) (L := L) w z
       rw [(relativeInfiniteTensorPiRingEquiv
         (K := K) (L := L)).symm_apply_apply]
@@ -10943,9 +10943,9 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
             (relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w z)) w =
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w z
       rw [(relativeFiniteTensorPiRingEquiv
         (K := K) (L := L)).symm_apply_apply]
@@ -10969,14 +10969,14 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
         relativeFiniteTensorPiRingEquiv
             (K := K) (L := L)
             (fun w =>
-              relativeAdeleFiniteComponent
+              qG
                 (K := K) (L := L) w
                 (adeleToRelativeAdele
                   (K := K) (L := L) y)) W =
           y.2 W
       rw [show
         (fun w =>
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w
             (adeleToRelativeAdele
               (K := K) (L := L) y)) =
@@ -10995,27 +10995,27 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
         relativeInfiniteTensorPiRingEquiv
             (K := K) (L := L)
             (fun w =>
-              relativeAdeleInfiniteComponent
+              qI
                 (K := K) (L := L) w (x + y)) W =
           relativeInfiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleInfiniteComponent
+                qI
                   (K := K) (L := L) w x) W +
             relativeInfiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleInfiniteComponent
+                qI
                   (K := K) (L := L) w y) W
       rw [show
         (fun w =>
-          relativeAdeleInfiniteComponent
+          qI
             (K := K) (L := L) w (x + y)) =
           (fun w =>
-            relativeAdeleInfiniteComponent
+            qI
               (K := K) (L := L) w x) +
           (fun w =>
-            relativeAdeleInfiniteComponent
+            qI
               (K := K) (L := L) w y) by
           funext w
           exact map_add _ _ _,
@@ -11027,27 +11027,27 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
         relativeFiniteTensorPiRingEquiv
             (K := K) (L := L)
             (fun w =>
-              relativeAdeleFiniteComponent
+              qG
                 (K := K) (L := L) w (x + y)) W =
           relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w x) W +
             relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w y) W
       rw [show
         (fun w =>
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w (x + y)) =
           (fun w =>
-            relativeAdeleFiniteComponent
+            qG
               (K := K) (L := L) w x) +
           (fun w =>
-            relativeAdeleFiniteComponent
+            qG
               (K := K) (L := L) w y) by
           funext w
           exact map_add _ _ _,
@@ -11060,27 +11060,27 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
         relativeInfiniteTensorPiRingEquiv
             (K := K) (L := L)
             (fun w =>
-              relativeAdeleInfiniteComponent
+              qI
                 (K := K) (L := L) w (x * y)) W =
           relativeInfiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleInfiniteComponent
+                qI
                   (K := K) (L := L) w x) W *
             relativeInfiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleInfiniteComponent
+                qI
                   (K := K) (L := L) w y) W
       rw [show
         (fun w =>
-          relativeAdeleInfiniteComponent
+          qI
             (K := K) (L := L) w (x * y)) =
           (fun w =>
-            relativeAdeleInfiniteComponent
+            qI
               (K := K) (L := L) w x) *
           (fun w =>
-            relativeAdeleInfiniteComponent
+            qI
               (K := K) (L := L) w y) by
           funext w
           exact map_mul _ _ _,
@@ -11092,27 +11092,27 @@ noncomputable def relativeAdeleBaseChangeRingEquiv :
         relativeFiniteTensorPiRingEquiv
             (K := K) (L := L)
             (fun w =>
-              relativeAdeleFiniteComponent
+              qG
                 (K := K) (L := L) w (x * y)) W =
           relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w x) W *
             relativeFiniteTensorPiRingEquiv
               (K := K) (L := L)
               (fun w =>
-                relativeAdeleFiniteComponent
+                qG
                   (K := K) (L := L) w y) W
       rw [show
         (fun w =>
-          relativeAdeleFiniteComponent
+          qG
             (K := K) (L := L) w (x * y)) =
           (fun w =>
-            relativeAdeleFiniteComponent
+            qG
               (K := K) (L := L) w x) *
           (fun w =>
-            relativeAdeleFiniteComponent
+            qG
               (K := K) (L := L) w y) by
           funext w
           exact map_mul _ _ _,
@@ -11130,15 +11130,15 @@ theorem finitePlaceTensorRingEquivAboveAdic_tmul_one
   obtain ⟨u, rfl⟩ :=
     (finitePlaceExtensionEquivAbove
       (K := K) (L := L) w).surjective W
-  rw [finitePlaceTensorRingEquivAboveAdic_apply_extension,
-    finitePlaceLocalTensorDecompositionComponent_tmul]
+  rw [qv,
+    zY]
   simp only [map_one, one_mul,
     finitePlaceExtensionAdicCompletionRingEquiv_toCompletion]
   rfl
 theorem infinitePlaceTensorRingEquivAbove_tmul_one
     (w : InfinitePlace K)
     (W : {W : InfinitePlace L //
-      infinitePlaceBelow (K := K) W = w})
+      qX (K := K) W = w})
     (x : L) :
     infinitePlaceTensorRingEquivAbove
         (K := K) (L := L) w
@@ -11153,7 +11153,7 @@ theorem infinitePlaceTensorRingEquivAbove_tmul_one
           (infinitePlaceAboveEquivExtension
             (K := K) (L := L) w W)) =
       algebraMap L W.1.Completion x
-  rw [completionTensorDecomposition_left_tmul_apply]
+  rw [zH]
   simp only [map_one, one_mul]
   apply InfinitePlace.Completion.ext
   rfl
@@ -11174,15 +11174,15 @@ theorem relativeAdeleBaseChangeRingEquiv_fieldInclusion
     change
       infinitePlaceTensorRingEquivAbove
           (K := K) (L := L)
-          (infinitePlaceBelow (K := K) W)
+          (qX (K := K) W)
           ((1 :
-            (infinitePlaceBelow
+            (qX
               (K := K) W).Completion) ⊗ₜ[K] x)
           ⟨W, rfl⟩ =
         algebraMap L W.Completion x
     exact infinitePlaceTensorRingEquivAbove_tmul_one
       (K := K) (L := L)
-      (infinitePlaceBelow (K := K) W) ⟨W, rfl⟩ x
+      (qX (K := K) W) ⟨W, rfl⟩ x
   · apply DFunLike.coe_injective
     funext W
     rw [relativeAdeleToAdele_finite]
@@ -11205,7 +11205,7 @@ section
 open scoped BigOperators TensorProduct
 open NumberField
 noncomputable section
-namespace RelativeIdeleGroup
+namespace qC
 universe u v w z
 section EmbeddingsIntoGaloisExtension
 variable
@@ -11274,7 +11274,7 @@ theorem eval_embeddingPolynomial
     _ = f (∑ i, (b.repr x i) • b i) := by
       rw [map_sum]
     _ = f x := by rw [b.sum_repr]
-def embeddingProductPolynomial
+def zV
     {ι : Type z} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) :
     MvPolynomial ι M :=
@@ -11287,10 +11287,10 @@ theorem eval_embeddingProductPolynomial
     (b : Module.Basis ι K L) (x : L) :
     MvPolynomial.eval
         (fun i ↦ algebraMap K M (b.repr x i))
-        (embeddingProductPolynomial
+        (zV
           (M := M) b) =
       ∏ f : L →ₐ[K] M, f x := by
-  simp [embeddingProductPolynomial]
+  simp [zV]
 def scalarEmbedding
     (A : Type*) [CommRing A] [Algebra K A]
     (f : L →ₐ[K] M) :
@@ -11363,7 +11363,7 @@ variable
     [FiniteDimensional K L] [FiniteDimensional K M]
     [IsGalois K M]
 end RelativeAdeles
-end RelativeIdeleGroup
+end qC
 end
 /- ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.TowerBaseChange -/
 section
@@ -11382,7 +11382,7 @@ variable
     [FiniteDimensional K M] [FiniteDimensional M L]
 section RingComparison
 noncomputable def intermediateRelativeAdeleBaseChangeAlgEquiv :
-    RelativeAdeleRing K M ≃ₐ[M]
+    qF K M ≃ₐ[M]
       NumberField.AdeleRing (𝓞 M) M :=
   AlgEquiv.ofRingEquiv
     (f := relativeAdeleBaseChangeRingEquiv
@@ -11505,30 +11505,30 @@ noncomputable section
 variable (D N : Type) [Field D] [NumberField D] [Field N] [NumberField N] [Algebra D N]
   [FiniteDimensional D N] [IsGalois D N]
 abbrev cls (D : Type) [Field D] [NumberField D] : (A D)ˣ →* IdeleClassGroup D :=
-  (QuotientGroup.mk' (IdeleGroup.principalSubgroup D)).comp (IdeleGroup.equivAdeleRingUnits (K:=D)).symm.toMonoidHom
+  (QuotientGroup.mk' (qW.principalSubgroup D)).comp (qW.equivAdeleRingUnits (K:=D)).symm.toMonoidHom
 theorem cls_surjective : Function.Surjective (cls D) :=
-  (QuotientGroup.mk'_surjective _).comp (IdeleGroup.equivAdeleRingUnits (K:=D)).symm.surjective
+  (QuotientGroup.mk'_surjective _).comp (qW.equivAdeleRingUnits (K:=D)).symm.surjective
 theorem cls_ker : (cls D).ker = (Units.map (algebraMap D (A D)).toMonoidHom).range := by
   ext a
-  change QuotientGroup.mk' _ ((IdeleGroup.equivAdeleRingUnits (K:=D)).symm a)=1 ↔ _
+  change QuotientGroup.mk' _ ((qW.equivAdeleRingUnits (K:=D)).symm a)=1 ↔ _
   apply (QuotientGroup.eq_one_iff _).trans
   constructor
   · rintro ⟨z,hz⟩
-    exact ⟨z, (IdeleGroup.equivAdeleRingUnits (K:=D)).symm.injective hz⟩
+    exact ⟨z, (qW.equivAdeleRingUnits (K:=D)).symm.injective hz⟩
   · rintro ⟨z,rfl⟩
     exact ⟨z,rfl⟩
 theorem norm_range :
-    (RelativeIdeleGroup.Cohomology.ideleClassNorm D N).range =
+    (qC.Cohomology.ideleClassNorm D N).range =
       (Units.map (Algebra.norm (A D) : (A D ⊗[D] N) →* A D)).range.map (cls D) := by
   ext a
   constructor
   · rintro ⟨z,rfl⟩
-    obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective (RelativeIdeleGroup.principalSubgroup D N) z
+    obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective (qC.principalSubgroup D N) z
     exact ⟨_,⟨y,rfl⟩,rfl⟩
   · rintro ⟨_,⟨z,rfl⟩,rfl⟩
-    exact ⟨QuotientGroup.mk' (RelativeIdeleGroup.principalSubgroup D N) z,rfl⟩
+    exact ⟨QuotientGroup.mk' (qC.principalSubgroup D N) z,rfl⟩
 theorem presentation :
-    ((RelativeIdeleGroup.Cohomology.ideleClassNorm D N).range).comap (cls D) = P D N := by
+    ((qC.Cohomology.ideleClassNorm                 D N).range).comap (cls D) = P D N := by
   rw [norm_range,Subgroup.comap_map_eq,cls_ker,sup_comm]
 end
 end TunnellCyclicAdelicIndex
@@ -11583,51 +11583,51 @@ section
 namespace TunnellGlobalFormationBridge
 open NumberField IsDedekindDomain TunnellAdelicIndexData
 open CyclicCohomology CyclicCohomology.ProfiniteCohomology.Herbrand
-open RelativeIdeleGroup.Cohomology
+open qC.Cohomology
 open scoped NumberField TensorProduct Classical IsMulCommutative
 noncomputable section
 variable (D N : Type) [Field D] [NumberField D] [Field N] [NumberField N] [Algebra D N]
   [FiniteDimensional D N] [IsGalois D N]
 abbrev G := Gal(N/D)
-abbrev I := RelativeIdeleGroup D N
-abbrev C := RelativeIdeleGroup.ClassGroup D N
-abbrev q := QuotientGroup.mk' (RelativeIdeleGroup.principalSubgroup D N)
+abbrev I := qC D N
+abbrev C := qC.ClassGroup D N
+abbrev q := QuotientGroup.mk' (qC.principalSubgroup D N)
 local instance : MulDistribMulAction (G D N) (C D N) := ideleClassMulDistribMulAction D N
 theorem lower_degree :
-    Nat.card (HerbrandH0 (G D N) (C D N)) = (P D N).index := by
-  rw [← RelativeIdeleGroup.Cohomology.ideleClassNorm_index_eq_herbrandH0_card D N,
+    Nat.card (qT         (G D N) (C D N)) = (P D N).index := by
+  rw [← qC.Cohomology.ideleClassNorm_index_eq_herbrandH0_card D N,
     ← TunnellCyclicAdelicIndex.presentation D N,
     Subgroup.index_comap_of_surjective _ (TunnellCyclicAdelicIndex.cls_surjective D)]
-abbrev action (s : G D N) := RelativeIdeleGroup.conjugationIdele D N s
+abbrev action (s : G D N) := qC.conjugationIdele D N s
 abbrev coboundary (g : G D N) :=
   ∀ z : I D N, (∏ s : G D N, q D N (action D N s z))=1 →
     ∃ y : I D N, q D N (action D N g y / y)=q D N z
 theorem coboundary_iff (g : G D N) : coboundary D N g ↔
-    Nat.card (HerbrandHMinusOne (G D N) (C D N) g)=1 := by
+    Nat.card (qO                (G D N) (C D N) g)=1 := by
   constructor
   · intro h
     apply Nat.card_eq_one_iff_exists.mpr
     refine ⟨1,?_⟩
     intro a
-    obtain ⟨⟨c,hc⟩,rfl⟩ := HerbrandHMinusOne.mk_surjective (G:=G D N) (A:=C D N) g a
-    obtain ⟨z,rfl⟩ := QuotientGroup.mk'_surjective (RelativeIdeleGroup.principalSubgroup D N) c
+    obtain ⟨⟨c,hc⟩,rfl⟩ := qO.mk_surjective (G:=G D N) (A:=C D N) g a
+    obtain ⟨z,rfl⟩ := QuotientGroup.mk'_surjective (qC.principalSubgroup D N) c
     obtain ⟨y,hy⟩ := h z hc
-    apply (HerbrandHMinusOne.mk_eq_one_iff g _).mpr
+    apply (qO.mk_eq_one_iff g _).mpr
     refine ⟨q D N y,?_⟩
     change q D N (action D N g y) * (q D N y)⁻¹ = q D N z
     exact (div_eq_mul_inv _ _).symm.trans ((map_div (q D N) _ _).symm.trans hy)
   · intro h z hz
-    let c : normKernelSubgroup (G D N) (C D N) := ⟨q D N z,hz⟩
+    let c : qV (G D N) (C D N) := ⟨q D N z,hz⟩
     haveI := (Nat.card_eq_one_iff_unique.mp h).1
-    have hzero : HerbrandHMinusOne.mk g c = 1 := Subsingleton.elim _ _
-    obtain ⟨b,hb⟩ := (HerbrandHMinusOne.mk_eq_one_iff g c).mp hzero
-    obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective (RelativeIdeleGroup.principalSubgroup D N) b
+    have hzero : qO.mk g c = 1 := Subsingleton.elim _ _
+    obtain ⟨b,hb⟩ := (qO.mk_eq_one_iff g c).mp hzero
+    obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective (qC.principalSubgroup D N) b
     change q D N (action D N g y) * (q D N y)⁻¹ = q D N z at hb
     exact ⟨y, (map_div (q D N) _ _).trans ((div_eq_mul_inv _ _).trans hb)⟩
 theorem herbrand (h : TunnellGlobalFormationModel.CyclicClasses) (g : G D N)
     (hg : ∀ s,s∈Subgroup.zpowers g) :
-    Nat.card (HerbrandH0 (G D N) (C D N))=Module.finrank D N ∧
-    Nat.card (HerbrandHMinusOne (G D N) (C D N) g)=1 := by
+    Nat.card (qT (G D N) (C D N))=Module.finrank D N ∧
+    Nat.card (qO                (G D N) (C D N) g)=1 := by
   obtain ⟨hi,hc⟩ := h D N g hg
   exact ⟨(lower_degree D N).trans hi,(coboundary_iff D N g).mp hc⟩
 end
@@ -11648,109 +11648,109 @@ theorem tate_lowDegree_from_idele_classes (data : TunnellGlobalFormationModel.Cy
       ∀ tau : L ≃ₐ[K] L,
         tau ∈ Subgroup.zpowers sigma) :
     letI :=
-      RelativeIdeleGroup.Cohomology.ideleClassMulDistribMulAction K L
+      qC.Cohomology.ideleClassMulDistribMulAction K L
     Finite
           (tateCohomology
             (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-              (RelativeIdeleGroup.ClassGroup K L)) 0) ∧
+              (qC.ClassGroup K L)) 0) ∧
       Finite
           (tateCohomology
             (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-              (RelativeIdeleGroup.ClassGroup K L)) (-1)) ∧
+              (qC.ClassGroup K L)) (-1)) ∧
       Nat.card
           (tateCohomology
             (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-              (RelativeIdeleGroup.ClassGroup K L)) 0) =
+              (qC.ClassGroup K L)) 0) =
         Module.finrank K L ∧
       Nat.card
           (tateCohomology
             (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-              (RelativeIdeleGroup.ClassGroup K L)) (-1)) =
+              (qC.ClassGroup K L)) (-1)) =
         1 := by
   let :=
-    RelativeIdeleGroup.Cohomology.ideleClassMulDistribMulAction K L
+    qC.Cohomology.ideleClassMulDistribMulAction K L
   have hHerbrand :=
     TunnellGlobalFormationBridge.herbrand K L data sigma hsigma
   let :
       Finite
-        (HerbrandH0 (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L)) :=
+        (qT (L ≃ₐ[K] L)
+          (qC.ClassGroup K L)) :=
     Nat.finite_of_card_ne_zero (by
       rw [hHerbrand.1]
       exact Nat.ne_of_gt Module.finrank_pos)
   let :
       Finite
-        (HerbrandHMinusOne (L ≃ₐ[K] L)
-          (RelativeIdeleGroup.ClassGroup K L) sigma) :=
+        (qO (L ≃ₐ[K] L)
+          (qC.ClassGroup K L) sigma) :=
     Nat.finite_of_card_ne_zero (by
       rw [hHerbrand.2]
       exact one_ne_zero)
   let e0 :
       tateCohomology
           (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) 0 ≃
+            (qC.ClassGroup K L)) 0 ≃
         Additive
-          (HerbrandH0 (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) :=
+          (qT (L ≃ₐ[K] L)
+            (qC.ClassGroup K L)) :=
     (tateH0IsoHerbrandH0
       (G := L ≃ₐ[K] L)
-      (A := RelativeIdeleGroup.ClassGroup K L)).toLinearEquiv.toEquiv
+      (A := qC.ClassGroup K L)).toLinearEquiv.toEquiv
   let em :
       tateCohomology
           (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) (-1) ≃
+            (qC.ClassGroup K L)) (-1) ≃
         Additive
-          (HerbrandHMinusOne (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L) sigma) :=
+          (qO (L ≃ₐ[K] L)
+            (qC.ClassGroup K L) sigma) :=
     (tateHMinusOneIsoHerbrandHMinusOne
       (G := L ≃ₐ[K] L)
-      (A := RelativeIdeleGroup.ClassGroup K L)
+      (A := qC.ClassGroup K L)
       sigma hsigma).toLinearEquiv.toEquiv
   let :
       Finite
         (tateCohomology
           (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) 0) :=
+            (qC.ClassGroup K L)) 0) :=
     Finite.of_injective e0 e0.injective
   let :
       Finite
         (tateCohomology
           (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-            (RelativeIdeleGroup.ClassGroup K L)) (-1)) :=
+            (qC.ClassGroup K L)) (-1)) :=
     Finite.of_injective em em.injective
   refine ⟨inferInstance, inferInstance, ?_, ?_⟩
   · calc
       Nat.card
             (tateCohomology
               (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L)) 0) =
+                (qC.ClassGroup K L)) 0) =
           Nat.card
             (Additive
-              (HerbrandH0 (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L))) :=
+              (qT (L ≃ₐ[K] L)
+                (qC.ClassGroup K L))) :=
         Nat.card_congr e0
       _ = Module.finrank K L := by
         change
           Nat.card
-              (HerbrandH0 (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L)) =
+              (qT (L ≃ₐ[K] L)
+                (qC.ClassGroup K L)) =
             Module.finrank K L
         exact hHerbrand.1
   · calc
       Nat.card
             (tateCohomology
               (Rep.ofMulDistribMulAction (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L)) (-1)) =
+                (qC.ClassGroup K L)) (-1)) =
           Nat.card
             (Additive
-              (HerbrandHMinusOne (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L) sigma)) :=
+              (qO (L ≃ₐ[K] L)
+                (qC.ClassGroup K L) sigma)) :=
         Nat.card_congr em
       _ = 1 := by
         change
           Nat.card
-              (HerbrandHMinusOne (L ≃ₐ[K] L)
-                (RelativeIdeleGroup.ClassGroup K L) sigma) =
+              (qO (L ≃ₐ[K] L)
+                (qC.ClassGroup K L) sigma) =
             1
         exact hHerbrand.2
 end
@@ -11797,7 +11797,7 @@ end
 /- TunnellTensorAbsoluteNorm -/
 section
 namespace TunnellTensorAbsoluteNorm
-open RelativeIdeleGroup
+open qC
 open scoped TensorProduct
 noncomputable section
 universe u v w z
@@ -11808,8 +11808,8 @@ theorem map_norm_prod
     {ι : Type z} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K L) :
     MvPolynomial.map (algebraMap K M)
-        (normPolynomial b) =
-      embeddingProductPolynomial (M := M) b := by
+        (zk b) =
+      zV                         (M := M) b := by
   apply MvPolynomial.funext_set
     (fun _ : ι ↦ Set.range (algebraMap K M))
   · intro i
@@ -11834,7 +11834,7 @@ theorem map_norm_prod
     change MvPolynomial.eval₂ (algebraMap K M)
         ((algebraMap K M) ∘
           fun i ↦ b.repr x i)
-        (normPolynomial b) =
+        (zk b) =
       _
     rw [← MvPolynomial.eval₂_comp]
     rw [eval_normPolynomial]
@@ -11869,7 +11869,7 @@ theorem norm_product
       MvPolynomial.eval₂ iR
           (fun i ↦ iL (c i))
           (MvPolynomial.map (algebraMap K M)
-            (normPolynomial b)) =
+            (zk b)) =
         iL (Algebra.norm A x) := by
     rw [MvPolynomial.eval₂_map]
     rw [← hmaps]
@@ -11878,11 +11878,11 @@ theorem norm_product
   have hright :
       MvPolynomial.eval₂ iR
           (fun i ↦ iL (c i))
-          (embeddingProductPolynomial
+          (zV
             (M := M) b) =
         ∏ f : L →ₐ[K] M,
           scalarEmbedding A f x := by
-    rw [embeddingProductPolynomial,
+    rw [zV,
       MvPolynomial.eval₂_prod]
     apply Finset.prod_congr rfl
     intro f hf
@@ -11904,15 +11904,15 @@ open scoped TensorProduct
 noncomputable section
 variable {k R D F : Type*} [Field k] [CommRing R] [Algebra k R]
   [Field D] [Field F] [Algebra k D] [Algebra k F]
-abbrev includeMap (j : D →ₐ[k] F) := Algebra.TensorProduct.map j (AlgHom.id k R)
+abbrev qr (j : D →ₐ[k] F) := Algebra.TensorProduct.map j (AlgHom.id k R)
 theorem coefficient {ι : Type*} (b : Module.Basis ι k R) (j : D →ₐ[k] F)
     (t : D ⊗[k] R) (i : ι) :
-    (b.baseChange F).repr (includeMap j t) i = j ((b.baseChange D).repr t i) := by
+    (b.baseChange F).repr (qr         j t) i = j ((b.baseChange D).repr t i) := by
   induction t using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [includeMap,Algebra.smul_def]
+  | tmul x y => simp [qr,Algebra.smul_def]
   | add a b ha hb => simp [ha,hb]
-theorem injective (j : D →ₐ[k] F) : Function.Injective (includeMap (R:=R) j) := by
+theorem injective (j : D →ₐ[k] F) : Function.Injective (qr         (R:=R) j) := by
   let b := Module.Free.chooseBasis k R
   intro x y h
   apply (b.baseChange D).repr.injective
@@ -11921,12 +11921,12 @@ theorem injective (j : D →ₐ[k] F) : Function.Injective (includeMap (R:=R) j)
     ((congrArg (fun t => (b.baseChange F).repr t i) h).trans (coefficient b j y i)))
 theorem tensor_mem {ι : Type*} (b : Module.Basis ι k R) (j : D →ₐ[k] F)
     {t : F ⊗[k] R} (hc : ∀ i, (b.baseChange F).repr t i ∈ j.range) :
-    t ∈ (includeMap j).range := by
+    t ∈ (qr         j).range := by
   classical
   choose c h using hc
   let a := ∑ i ∈ ((b.baseChange F).repr t).support, c i ⊗ₜ[k] b i
   refine ⟨a,?_⟩
-  change includeMap j (∑ i ∈ _, c i ⊗ₜ[k] b i) = _
+  change qr j (∑ i ∈ _, c i ⊗ₜ[k] b i) = _
   rw [map_sum]
   conv_rhs => rw [← (b.baseChange F).linearCombination_repr t,Finsupp.linearCombination_apply,Finsupp.sum]
   apply Finset.sum_congr rfl
@@ -11972,7 +11972,7 @@ open scoped TensorProduct
 noncomputable section
 variable {k R D F : Type} [Field k] [CommRing R] [Nontrivial R] [Algebra k R]
   [Field D] [Field F] [Algebra k D] [Algebra k F] [IsGalois k F]
-abbrev inc (j : D →ₐ[k] F) := Units.map (includeMap (R:=R) j).toMonoidHom
+abbrev inc (j : D →ₐ[k] F) := Units.map (qr (R:=R) j).toMonoidHom
 abbrev act (g : F ≃ₐ[k] F) := Units.mapEquiv (action (R:=R) g).toMulEquiv
 abbrev factor (E : Type) [Field E] [Algebra k E] :=
   Units.map (algebraMap E (E ⊗[k] R)).toMonoidHom
@@ -11980,7 +11980,7 @@ abbrev cls (E : Type) [Field E] [Algebra k E] :=
   QuotientGroup.mk' (factor (k:=k) (R:=R) E).range
 theorem tensor_fixed (j : D →ₐ[k] F) (t : F ⊗[k] R)
     (h : ∀ g ∈ j.fieldRange.fixingSubgroup, action g t = t) :
-    t ∈ (includeMap j).range := by
+    t ∈ (qr         j).range := by
   let b := Module.Free.chooseBasis k R
   apply tensor_mem b j
   intro i
@@ -11995,8 +11995,8 @@ theorem unit_fixed (j : D →ₐ[k] F) (u : (F ⊗[k] R)ˣ)
   obtain ⟨a,ha⟩ := tensor_fixed j u.val (fun g hg => congrArg Units.val (h g hg))
   obtain ⟨b,hb⟩ := tensor_fixed j (u⁻¹).val (fun g hg => congrArg Units.val
     ((map_inv (act g) u).trans (congrArg Inv.inv (h g hg))))
-  change includeMap j a = u.val at ha
-  change includeMap j b = (u⁻¹).val at hb
+  change qr j a = u.val at ha
+  change qr j b = (u⁻¹).val at hb
   have hab : a*b=1 := injective j (by rw [map_mul,ha,hb,Units.mul_inv,map_one])
   exact ⟨⟨a,b,hab,(mul_comm ..).trans hab⟩,Units.ext ha⟩
 theorem projective_fixed (j : D →ₐ[k] F) (u : (F ⊗[k] R)ˣ)
@@ -12073,7 +12073,7 @@ abbrev V (j : D →ₐ[k] F) :=
 theorem action_inc (j : D →ₐ[k] F) (u : (D ⊗[k] R)ˣ) (g : Gal(F/k)) (hg : g ∈ H j) :
     act g (inc j u) = inc j u := by
   apply Units.ext
-  change action g (includeMap j (u.val)) = includeMap j u.val
+  change action g (qr j (u.val)) = qr j u.val
   induction u.val using TensorProduct.induction_on with
   | zero => simp
   | tmul d r =>
@@ -12149,21 +12149,21 @@ theorem flat_tmul (d : D) (r : R) (x : E) :
   simp [flat]
 theorem flat_inl (a : D ⊗[k] R) :
     flat R D E (Algebra.TensorProduct.includeLeft (R:=D) (S:=D) (A:=D ⊗[k] R) (B:=E) a) =
-      includeMap (IsScalarTower.toAlgHom k D E) a := by
+      qr         (IsScalarTower.toAlgHom k D E) a := by
   induction a using TensorProduct.induction_on with
   | zero => simp
-  | tmul d r => simp [Algebra.TensorProduct.includeLeft_apply,flat_tmul,includeMap,Algebra.smul_def]
+  | tmul d r => simp [Algebra.TensorProduct.includeLeft_apply,flat_tmul,qr,Algebra.smul_def]
   | add a b ha hb => simp only [map_add,ha,hb]
 theorem flat_map {F : Type*} [Field F] [Algebra k F] [Algebra D F] [IsScalarTower k D F]
     (f : E →ₐ[D] F) (a : (D ⊗[k] R) ⊗[D] E) :
-    flat R D F (RelativeIdeleGroup.scalarEmbedding (D ⊗[k] R) f a) =
-      includeMap (f.restrictScalars k) (flat R D E a) := by
+    flat R D F (qC.scalarEmbedding (D ⊗[k] R) f a) =
+      qr         (f.restrictScalars k) (flat R D E a) := by
   induction a using TensorProduct.induction_on with
   | zero => simp
   | tmul y x =>
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul d r => simp [flat_tmul,includeMap]
+    | tmul d r => simp [flat_tmul,qr]
     | add a b ha hb =>
       simp only [TensorProduct.add_tmul,map_add]
       exact congrArg₂ (·+·) ha hb
@@ -12171,8 +12171,8 @@ theorem flat_map {F : Type*} [Field F] [Algebra k F] [Algebra D F] [IsScalarTowe
 theorem norm [Nontrivial R] [FiniteDimensional D E] [Algebra.IsSeparable D E] [Infinite D]
     (F : Type*) [Field F] [Algebra k F] [Algebra D F] [IsScalarTower k D F] [IsAlgClosed F]
     (a : (D ⊗[k] R) ⊗[D] E) :
-    includeMap (IsScalarTower.toAlgHom k D F) (Algebra.norm (D ⊗[k] R) a) =
-      ∏ f : E →ₐ[D] F, includeMap (f.restrictScalars k) (flat R D E a) := by
+    qr (IsScalarTower.toAlgHom k D F) (Algebra.norm (D ⊗[k] R) a) =
+      ∏ f : E →ₐ[D] F, qr         (f.restrictScalars k) (flat R D E a) := by
   have hn := TunnellTensorAbsoluteNorm.norm_product (K:=D) (L:=E) (M:=F) (D ⊗[k] R) a
   have h := congrArg (flat R D F) hn
   rw [flat_inl,map_prod] at h
@@ -12218,11 +12218,11 @@ def equiv : (H k D Ω ⧸ J k D F Ω) ≃ (F →ₐ[D] Ω) :=
       intro g h he
       exact QuotientGroup.eq.mpr ((restrict_eq_iff k D F Ω g h).mp he)
     · intro f
-      let g := RelativeIdeleGroup.liftSubextensionEmbedding (K:=D) (L:=F) (M:=Ω) f
+      let g := qC.liftSubextensionEmbedding (K:=D) (L:=F) (M:=Ω) f
       refine ⟨QuotientGroup.mk ((fixEquiv k D Ω).symm g),?_⟩
       change (fixEquiv k D Ω ((fixEquiv k D Ω).symm g)).toAlgHom.comp _ = _
       rw [MulEquiv.apply_symm_apply]
-      exact RelativeIdeleGroup.restrict_liftSubextensionEmbedding f)
+      exact qC.restrict_liftSubextensionEmbedding f)
 theorem equiv_out (q : H k D Ω ⧸ J k D F Ω) (x : F) :
     equiv k D F Ω q x = q.out.val (algebraMap F Ω x) :=
   congrArg (fun p => onCoset k D F Ω p x) (Quotient.out_eq' q).symm
@@ -12251,7 +12251,7 @@ abbrev top := (fixed (R:=R) (upper (k:=k) (E:=E) (Ω:=Ω))).comp
 theorem act_inc (j : E →ₐ[k] Ω) (g : Ω ≃ₐ[k] Ω) (u : (E ⊗[k] R)ˣ) :
     act g (inc j u) = inc (g.toAlgHom.comp j) u := by
   apply Units.ext
-  change action g (includeMap j u.val) = includeMap (g.toAlgHom.comp j) u.val
+  change action g (qr j u.val) = qr (g.toAlgHom.comp j) u.val
   induction u.val using TensorProduct.induction_on with
   | zero => simp
   | tmul => rfl
@@ -12268,9 +12268,9 @@ theorem product_norm (x : (T (k:=k) (D:=D) (E:=E) R)ˣ) :
   apply Units.ext
   rw [Units.coe_prod]
   calc
-    _ = ∏ f:E →ₐ[D] Ω, includeMap (f.restrictScalars k) (TunnellTensorTowerNorm.flat (k:=k) R D E x.val) :=
+    _ = ∏ f:E →ₐ[D] Ω, qr (f.restrictScalars k) (TunnellTensorTowerNorm.flat (k:=k) R D E x.val) :=
       TunnellTensorTowerNorm.norm R D E Ω x.val
-    _ = ∏ q:C, includeMap ((c q).restrictScalars k) (TunnellTensorTowerNorm.flat (k:=k) R D E x.val) := (c.prod_comp _).symm
+    _ = ∏ q:C, qr ((c q).restrictScalars k) (TunnellTensorTowerNorm.flat (k:=k) R D E x.val) := (c.prod_comp _).symm
     _ = _ := by
       apply Finset.prod_congr rfl
       intro q _
@@ -12454,28 +12454,28 @@ open scoped NumberField TensorProduct
 noncomputable section
 variable (s:Scalar) (D E:Type) [Field D][NumberField D][Field E][NumberField E][Algebra D E][FiniteDimensional D E]
 theorem ring_action (τ:Gal(E/D)) (z:T₀ D E) :
-    ringExt s D E (RelativeIdeleGroup.conjugation D E τ z) =
-      RelativeIdeleGroup.scalarEmbedding (D ⊗[ℚ] R) τ.toAlgHom (ringExt s D E z) := by
+    ringExt s D E (qC.conjugation D E τ z) =
+      qC.scalarEmbedding                 (D ⊗[ℚ] R) τ.toAlgHom (ringExt s D E z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul a x => rfl
   | add a b ha hb => simp [ha,hb]
 theorem flat_action (τ:Gal(E/D)) (z:T₀ D E) :
-    flatten s D E (RelativeIdeleGroup.conjugation D E τ z)=
-      includeMap (τ.toAlgHom.restrictScalars ℚ) (flatten s D E z) := by
-  change flat R D E (ringExt s D E (RelativeIdeleGroup.conjugation D E τ z))=_
+    flatten s D E (qC.conjugation D E τ z)=
+      qr         (τ.toAlgHom.restrictScalars ℚ) (flatten s D E z) := by
+  change flat R D E (ringExt s D E (qC.conjugation D E τ z))=_
   rw [ring_action]
   exact flat_map R D E τ.toAlgHom (ringExt s D E z)
 theorem upper_act (e:E→ₐ[ℚ]Ω) (g:Gal(Ω/ℚ)) (τ:Gal(E/D)) (h:∀ x:E,g (e x)=e (τ x))
-    (z:RelativeIdeleGroup D E) :
+    (z:qC D E) :
     (A ℚ R Ω).ρ g (upper s D E e z).toAdd.val =
-      (upper s D E e (RelativeIdeleGroup.conjugationIdele D E τ z)).toAdd.val := by
+      (upper s D E e (qC.conjugationIdele                 D E τ z)).toAdd.val := by
   change Additive.ofMul (cls Ω (act g (inc e (uFlat s D E z)))) =
-    Additive.ofMul (cls Ω (inc e (uFlat s D E (RelativeIdeleGroup.conjugationIdele D E τ z))))
+    Additive.ofMul (cls Ω (inc e (uFlat s D E (qC.conjugationIdele D E τ z))))
   apply congrArg (fun x => Additive.ofMul (cls Ω x))
   apply Units.ext
-  change action g (includeMap e (flatten s D E z.val)) =
-    includeMap e (flatten s D E (RelativeIdeleGroup.conjugation D E τ z.val))
+  change action g (qr e (flatten s D E z.val)) =
+    qr e (flatten s D E (qC.conjugation D E τ z.val))
   rw [flat_action]
   generalize flatten s D E z.val=t
   induction t using TensorProduct.induction_on with
@@ -12494,16 +12494,16 @@ noncomputable section
 variable (D E:Type) [Field D][NumberField D][Field E][NumberField E][Algebra D E][FiniteDimensional D E][IsGalois D E]
 variable (Q:Type) [Group Q] [Fintype Q] [IsCyclic Q] (d:Q ≃* Gal(E/D)) (M:Rep.{0} ℤ Q)
 theorem result (data:TunnellGlobalFormationModel.CyclicClasses)
-    (f:RelativeIdeleGroup D E →* Multiplicative M.V) (sf:Function.Surjective f)
-    (hk:f.ker=RelativeIdeleGroup.principalSubgroup D E)
-    (act:∀ (q:Q) x, M.ρ q (f x).toAdd=(f (RelativeIdeleGroup.conjugationIdele D E (d q) x)).toAdd) :
+    (f:qC D E →* Multiplicative M.V) (sf:Function.Surjective f)
+    (hk:f.ker=qC.principalSubgroup D E)
+    (act:∀ (q:Q) x, M.ρ q (f x).toAdd=(f (qC.conjugationIdele D E (d q) x)).toAdd) :
     Nat.card (tateCohomology M 0)=Nat.card Q ∧ Subsingleton (tateCohomology M (-1)) := by
-  letI := RelativeIdeleGroup.Cohomology.ideleClassMulDistribMulAction D E
-  let C:=RelativeIdeleGroup.ClassGroup D E
+  letI := qC.Cohomology.ideleClassMulDistribMulAction D E
+  let C:=qC.ClassGroup D E
   let U:=Rep.ofMulDistribMulAction (Gal(E/D)) C
   let c:C ≃* Multiplicative M.V := (QuotientGroup.quotientMulEquivOfEq hk.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective f sf)
-  have hc (x:RelativeIdeleGroup D E) : c (QuotientGroup.mk' (RelativeIdeleGroup.principalSubgroup D E) x)=f x := by
+  have hc (x:qC                 D E) : c (QuotientGroup.mk' (qC.principalSubgroup                 D E) x)=f x := by
     dsimp only [c,MulEquiv.trans_apply]
     rw [QuotientGroup.mk'_apply,QuotientGroup.quotientMulEquivOfEq_mk]
     rfl
@@ -12514,9 +12514,9 @@ theorem result (data:TunnellGlobalFormationModel.CyclicClasses)
     intro q
     apply LinearMap.ext
     intro t
-    obtain ⟨b,hb⟩:=QuotientGroup.mk'_surjective (RelativeIdeleGroup.principalSubgroup D E) t.toMul
-    obtain rfl : t=Additive.ofMul (QuotientGroup.mk' (RelativeIdeleGroup.principalSubgroup D E) b) := congrArg Additive.ofMul hb.symm
-    change (c (QuotientGroup.mk' _ (RelativeIdeleGroup.conjugationIdele D E (d q) b))).toAdd =
+    obtain ⟨b,hb⟩:=QuotientGroup.mk'_surjective (qC.principalSubgroup D E) t.toMul
+    obtain rfl : t=Additive.ofMul (QuotientGroup.mk' (qC.principalSubgroup D E) b) := congrArg Additive.ofMul hb.symm
+    change (c (QuotientGroup.mk' _ (qC.conjugationIdele D E (d q) b))).toAdd =
       M.ρ q (c (QuotientGroup.mk' _ b)).toAdd
     rw [hc,hc]
     exact (act q b).symm
@@ -12550,15 +12550,15 @@ abbrev G := Gal(Ω/ℚ)
 theorem descend (X : Rep.{0} ℤ G) (data : TunnellGlobalFormationModel.CyclicClasses)
     (present : ∀ (D E : Type) [Field D] [NumberField D] [Field E] [NumberField E]
       [Algebra D E] [FiniteDimensional D E] (e : E →ₐ[ℚ] Ω),
-      ∃ f : RelativeIdeleGroup D E →* Multiplicative (ambientFixedAddSubgroup X (closedFixingSubgroup ℚ Ω e.fieldRange)),
-        Function.Surjective f ∧ f.ker = RelativeIdeleGroup.principalSubgroup D E ∧
+      ∃ f : qC D E →* Multiplicative (ambientFixedAddSubgroup X (closedFixingSubgroup ℚ Ω e.fieldRange)),
+        Function.Surjective f ∧ f.ker = qC.principalSubgroup D E ∧
         ∀ (g : G) (τ : Gal(E/D)), (∀ x : E, g (e x) = e (τ x)) →
-          ∀ x, X.ρ g (f x).toAdd.val = (f (RelativeIdeleGroup.conjugationIdele D E τ x)).toAdd.val) :
+          ∀ x, X.ρ g (f x).toAdd.val = (f (qC.conjugationIdele D E τ x)).toAdd.val) :
     TunnellAbstractNormCoordinates.Tate X := by
   intro H J _ h normal _ _
-  let Q := H.toSubgroup ⧸ extensionSubgroup H J h
-  let D := abstractFixedField ℚ Ω H
-  let E := abstractRelativeFixedField ℚ Ω h
+  let Q := H.toSubgroup ⧸ qK H J h
+  let D := qH ℚ Ω H
+  let E := qJ ℚ Ω h
   have hf := (TunnellAbstractNormCoordinates.finiteField H).finite
   letI : FiniteDimensional ℚ D := abstractFixedField_finiteDimensional ℚ Ω H hf
   letI : FiniteDimensional D E := abstractRelativeFixedField_finiteDimensional ℚ Ω H J h hf inferInstance
@@ -12567,11 +12567,11 @@ theorem descend (X : Rep.{0} ℤ G) (data : TunnellGlobalFormationModel.CyclicCl
   letI : NumberField D := NumberField.of_module_finite ℚ D
   letI : NumberField E := NumberField.of_module_finite ℚ E
   letI : IsGalois D E := abstractRelativeFixedField_isGalois ℚ Ω H J h normal
-  let d : Q ≃* Gal(E/D) := abstractExtensionQuotientEquivGaloisGroup ℚ Ω H J h normal
+  let d : Q ≃* Gal(E/D) := zL ℚ Ω H J h normal
   let M := extensionFixedRepresentation X H J h normal
-  let e : E →ₐ[ℚ] Ω := (abstractFixedField ℚ Ω J).val
+  let e : E →ₐ[ℚ] Ω := (qH ℚ Ω J).val
   have he : closedFixingSubgroup ℚ Ω e.fieldRange = J := by
-    rw [show e.fieldRange = abstractFixedField ℚ Ω J from IntermediateField.fieldRange_val _]
+    rw [show e.fieldRange = qH ℚ Ω J from IntermediateField.fieldRange_val _]
     exact closedFixingSubgroup_abstractFixedField_eq ℚ Ω J
   obtain ⟨f,sf,hk,act⟩ := present D E e
   let c : ambientFixedAddSubgroup X (closedFixingSubgroup ℚ Ω e.fieldRange) ≃+ M.V :=
@@ -12581,9 +12581,9 @@ theorem descend (X : Rep.{0} ℤ G) (data : TunnellGlobalFormationModel.CyclicCl
   refine TunnellTensorTateEquivalence.result D E Q d M data (b.toMonoidHom.comp f)
     (b.surjective.comp sf) ((MonoidHom.ker_comp_of_injective f b.toMonoidHom b.injective).trans hk) ?_
   intro q z
-  obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective (extensionSubgroup H J h) q
+  obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective (qK H J h) q
   apply Subtype.ext
-  change X.ρ g.val (f z).toAdd.val = (f (RelativeIdeleGroup.conjugationIdele D E (d _) z)).toAdd.val
+  change X.ρ g.val (f z).toAdd.val = (f (qC.conjugationIdele D E (d _) z)).toAdd.val
   apply act
   exact abstractExtensionQuotientEquivGaloisGroup_mk_apply_val ℚ Ω H J h normal g
 end

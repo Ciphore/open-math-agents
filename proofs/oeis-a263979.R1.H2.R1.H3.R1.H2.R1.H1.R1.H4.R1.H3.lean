@@ -644,21 +644,21 @@ open Finset MeasureTheory
 open scoped Interval
 
 /-- Eight equal panels on each octave [2^b, 2^(b+1)]. -/
-def panelLower (k : ℕ) : ℚ := (2:ℚ)^(k/8) * (8+(k%8:ℕ))/8
+def qH (k : ℕ) : ℚ := (2:ℚ)^(k/8) * (8+(k%8:ℕ))/8
 
-def panelHalf (k : ℕ) : ℚ := (2:ℚ)^(k/8)/16
+def qM (k : ℕ) : ℚ := (2:ℚ)^(k/8)/16
 
-def panelCenter (k : ℕ) : ℚ := panelLower k + panelHalf k
+def qJ (k : ℕ) : ℚ := qH k + qM k
 
-@[simp] theorem panelLower_zero : panelLower 0 = 1 := by norm_num [panelLower]
-@[simp] theorem panelLower_48 : panelLower 48 = 64 := by norm_num [panelLower]
+@[simp] theorem panelLower_zero : qH 0 = 1 := by norm_num [qH]
+@[simp] theorem panelLower_48 : qH 48 = 64 := by norm_num [qH]
 
-theorem panelHalf_pos (k : ℕ) : 0 < panelHalf k := by
-  unfold panelHalf; positivity
+theorem panelHalf_pos (k : ℕ) : 0 < qM k := by
+  unfold qM; positivity
 
 theorem panelLower_succ (k : ℕ) :
-    panelLower (k+1) = panelLower k + 2*panelHalf k := by
-  unfold panelLower panelHalf
+    qH (k+1) = qH k + 2*qM k := by
+  unfold qH qM
   by_cases h : k%8=7
   · rw [show (k+1)/8=k/8+1 by omega,show (k+1)%8=0 by omega,h,pow_succ]
     push_cast
@@ -667,91 +667,91 @@ theorem panelLower_succ (k : ℕ) :
     push_cast
     ring
 
-theorem panelLower_strictMono : StrictMono panelLower := strictMono_nat_of_lt_succ fun k => by
+theorem qO : StrictMono qH := strictMono_nat_of_lt_succ fun k => by
   rw [panelLower_succ]; linarith [panelHalf_pos k]
 
 theorem panel_edges (k : ℕ) :
-    panelCenter k - panelHalf k = panelLower k ∧
-      panelCenter k + panelHalf k = panelLower (k+1) := by
-  rw [panelCenter,panelLower_succ]
+    qJ k - qM k = qH k ∧
+      qJ k + qM k = qH (k+1) := by
+  rw [qJ,panelLower_succ]
   constructor <;> ring
 
 theorem panel_bounds (k : ℕ) (hk : k<48) :
-    1 ≤ panelCenter k ∧ panelCenter k ≤ 64 ∧ 0 < panelHalf k ∧
-      17*panelHalf k ≤ panelCenter k := by
-  have hlo : 1 ≤ panelLower k := panelLower_zero ▸ panelLower_strictMono.monotone k.zero_le
-  have hhi : panelLower (k+1) ≤ 64 := panelLower_48 ▸ panelLower_strictMono.monotone (by omega)
+    1 ≤ qJ k ∧ qJ k ≤ 64 ∧ 0 < qM k ∧
+      17*qM k ≤ qJ k := by
+  have hlo : 1 ≤ qH k := panelLower_zero ▸ qO.monotone k.zero_le
+  have hhi : qH (k+1) ≤ 64 := panelLower_48 ▸ qO.monotone (by omega)
   have hh := panelHalf_pos k
-  refine ⟨by dsimp [panelCenter]; linarith, by linarith [(panel_edges k).2], hh, ?_⟩
-  unfold panelCenter panelLower panelHalf
+  refine ⟨by dsimp [qJ]; linarith, by linarith [(panel_edges k).2], hh, ?_⟩
+  unfold qJ qH qM
   have hpow : (0:ℚ) ≤ 2^(k/8) := by positivity
   nlinarith only [mul_nonneg hpow (Nat.cast_nonneg (α:=ℚ) (k%8))]
 
 theorem panelCenter_dyadic (k : ℕ) :
-    panelCenter k = (2:ℚ)^(k/8)*(17+2*(k%8:ℕ))/16 := by
-  unfold panelCenter panelLower panelHalf
+    qJ k = (2:ℚ)^(k/8)*(17+2*(k%8:ℕ))/16 := by
+  unfold qJ qH qM
   ring
 
 /-- Exact natural argument of the exponential table in the numerical quadrature. -/
 def panelPowerIndex (n k : ℕ) : ℕ := n*2^(k/8)*(17+2*(k%8))
 
 theorem panelPowerIndex_cast (n k : ℕ) :
-    (panelPowerIndex n k : ℚ) = 16*(n:ℚ)*panelCenter k := by
+    (panelPowerIndex n k : ℚ) = 16*(n:ℚ)*qJ k := by
   rw [panelCenter_dyadic]
   unfold panelPowerIndex
   push_cast; ring
 
 /-- The script retains a panel precisely when its lower endpoint is below 64/n. -/
-def activePanels (n : ℕ) : Finset ℕ := (range 48).filter (fun k => (n:ℚ)*panelLower k < 64)
+def qK (n : ℕ) : Finset ℕ := (range 48).filter (fun k => (n:ℚ)*qH k < 64)
 
-def panelStop (n : ℕ) : ℕ := (activePanels n).card
+def panelStop (n : ℕ) : ℕ := (qK n).card
 
 theorem panelStop_le (n : ℕ) : panelStop n ≤ 48 := by
-  simpa [panelStop,activePanels] using (Finset.card_filter_le (s := range 48)
-    (p := fun k => (n:ℚ)*panelLower k<64))
+  simpa [panelStop,qK] using (Finset.card_filter_le (s := range 48)
+    (p := fun k => (n:ℚ)*qH k<64))
 
-theorem activePanels_eq_range (n : ℕ) : activePanels n = range (panelStop n) := by
-  have down {k i : ℕ} (hk : k ∈ activePanels n) (hi : i ≤ k) : i ∈ activePanels n := by
+theorem activePanels_eq_range (n : ℕ) : qK n = range (panelStop n) := by
+  have down {k i : ℕ} (hk : k ∈ qK n) (hi : i ≤ k) : i ∈ qK n := by
     rcases mem_filter.mp hk with ⟨hk₁,hk₂⟩
     exact mem_filter.mpr ⟨mem_range.mpr (hi.trans_lt (mem_range.mp hk₁)),
-      (mul_le_mul_of_nonneg_left (panelLower_strictMono.monotone hi) (Nat.cast_nonneg n)).trans_lt hk₂⟩
+      (mul_le_mul_of_nonneg_left (qO.monotone hi) (Nat.cast_nonneg n)).trans_lt hk₂⟩
   ext k
   rw [mem_range]
   constructor
   · intro hk
-    have hsub : range (k+1) ⊆ activePanels n := fun i hi =>
+    have hsub : range (k+1) ⊆ qK n := fun i hi =>
       down hk (by simpa only [mem_range,Nat.lt_succ_iff] using hi)
     simpa [panelStop] using (Finset.card_le_card hsub)
   · intro hk
     by_contra hn
-    have hsub : activePanels n ⊆ range k := fun i hi =>
+    have hsub : qK n ⊆ range k := fun i hi =>
       mem_range.mpr (lt_of_not_ge fun hki => hn (down hi hki))
     have hcard := Finset.card_le_card hsub
     simp only [card_range] at hcard
     exact hk.not_ge hcard
 
 theorem panelStop_threshold (n : ℕ) (hn : 1≤n) :
-    64 ≤ (n:ℚ)*panelLower (panelStop n) := by
+    64 ≤ (n:ℚ)*qH (panelStop n) := by
   have hs := panelStop_le n
   rcases lt_or_eq_of_le hs with h | h
   · by_contra! hf
-    have hm : panelStop n ∈ activePanels n := mem_filter.mpr ⟨mem_range.mpr h,hf⟩
+    have hm : panelStop n ∈ qK n := mem_filter.mpr ⟨mem_range.mpr h,hf⟩
     simp [activePanels_eq_range] at hm
   · rw [h,panelLower_48]
     have hn' : (1:ℚ) ≤ (n:ℚ) := by exact_mod_cast hn
     linarith only [hn']
 
 theorem sum_active_widths (n : ℕ) :
-    ∑ k ∈ activePanels n, 2*panelHalf k = panelLower (panelStop n)-1 := by
-  have h (i : ℕ) : ∑ k ∈ range i, 2*panelHalf k = panelLower i-1 := by
+    ∑ k ∈ qK n, 2*qM k = qH (panelStop n)-1 := by
+  have h (i : ℕ) : ∑ k ∈ range i, 2*qM k = qH i-1 := by
     induction i with
     | zero => simp
     | succ i ih => rw [sum_range_succ,ih,panelLower_succ]; ring
   rw [activePanels_eq_range]
   exact h _
 
-theorem sum_active_widths_le (n : ℕ) : ∑ k ∈ activePanels n, 2*panelHalf k ≤ 63 := by
-  have h := panelLower_strictMono.monotone (panelStop_le n)
+theorem sum_active_widths_le (n : ℕ) : ∑ k ∈ qK n, 2*qM k ≤ 63 := by
+  have h := qO.monotone (panelStop_le n)
   rw [panelLower_48] at h
   rw [sum_active_widths]
   linarith
@@ -759,23 +759,23 @@ theorem sum_active_widths_le (n : ℕ) : ∑ k ∈ activePanels n, 2*panelHalf k
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem integral_activePanels (n : ℕ) (f : ℝ → E)
-    (hf : ∀ k < 48, IntervalIntegrable f volume (panelLower k:ℝ) (panelLower (k+1):ℝ)) :
-    ∑ k ∈ activePanels n, (∫ x in (panelLower k:ℝ)..(panelLower (k+1):ℝ), f x) =
-      ∫ x in (1:ℝ)..(panelLower (panelStop n):ℝ), f x := by
+    (hf : ∀ k < 48, IntervalIntegrable f volume (qH k:ℝ) (qH (k+1):ℝ)) :
+    ∑ k ∈ qK n, (∫ x in (qH k:ℝ)..(qH (k+1):ℝ), f x) =
+      ∫ x in (1:ℝ)..(qH (panelStop n):ℝ), f x := by
   rw [activePanels_eq_range]
   simpa only [panelLower_zero,Rat.cast_one] using
-    (intervalIntegral.sum_integral_adjacent_intervals (a := fun k => (panelLower k:ℝ))
+    (intervalIntegral.sum_integral_adjacent_intervals (a := fun k => (qH k:ℝ))
       (fun k hk => hf k (hk.trans_le (panelStop_le n))))
 
 theorem integral_activePanels_of_continuousOn (n : ℕ) (f : ℝ → E)
     (hf : ContinuousOn f (Set.Icc 1 64)) :
-    ∑ k ∈ activePanels n, (∫ x in (panelLower k:ℝ)..(panelLower (k+1):ℝ), f x) =
-      ∫ x in (1:ℝ)..(panelLower (panelStop n):ℝ), f x := by
+    ∑ k ∈ qK n, (∫ x in (qH k:ℝ)..(qH (k+1):ℝ), f x) =
+      ∫ x in (1:ℝ)..(qH (panelStop n):ℝ), f x := by
   apply integral_activePanels
   intro k hk
-  have hlo : (1:ℚ) ≤ panelLower k := panelLower_zero ▸ panelLower_strictMono.monotone k.zero_le
-  have hhi : panelLower (k+1) ≤ (64:ℚ) := panelLower_48 ▸ panelLower_strictMono.monotone (by omega)
-  have hab : panelLower k ≤ panelLower (k+1) := panelLower_strictMono.monotone k.le_succ
+  have hlo : (1:ℚ) ≤ qH k := panelLower_zero ▸ qO.monotone k.zero_le
+  have hhi : qH (k+1) ≤ (64:ℚ) := panelLower_48 ▸ qO.monotone (by omega)
+  have hab : qH k ≤ qH (k+1) := qO.monotone k.le_succ
   apply ContinuousOn.intervalIntegrable_of_Icc (by exact_mod_cast hab)
   exact hf.mono (Set.Icc_subset_Icc (by exact_mod_cast hlo) (by exact_mod_cast hhi))
 end A263979Quadrature
@@ -1617,11 +1617,11 @@ def panelLogBall (k : ℕ) : Ball :=
   add (scale (logLiteral 0) (k/8:ℕ)) (logLiteral (logIndex k))
 
 theorem panelLogBall_valid (k : ℕ) :
-    Valid (panelLogBall k) (Real.log (panelCenter k:ℝ):ℂ) := by
+    Valid (panelLogBall k) (Real.log (qJ k:ℝ):ℂ) := by
   have tab : ∀ i : Fin 8, mantissa i.succ = (17+2*(i.val:ℚ))/16 := by decide +kernel
   have hr : ∀ i : Fin 9, 1 ≤ mantissa i ∧ mantissa i ≤ 2 := by decide +kernel
   have hindex : mantissa (logIndex k) = (17+2*((k%8:ℕ):ℚ))/16 := tab ⟨k%8,by omega⟩
-  have hcenter : panelCenter k = (2:ℚ)^(k/8)*mantissa (logIndex k) := by
+  have hcenter : qJ k = (2:ℚ)^(k/8)*mantissa (logIndex k) := by
     rw [panelCenter_dyadic,hindex]
     ring
   have hb : panelLogBall k = logMidBall (k/8) (mantissa (logIndex k)) := by
@@ -1636,15 +1636,15 @@ theorem endpoint_phaseTests : ∀ (m : Fin 3) (i : Fin 10) (upper : Bool) (k : F
     phaseTest (heightQ m i upper) (panelLogBall k) := by decide +kernel
 
 def endpointV0 (m : Fin 3) (i : Fin 10) (upper : Bool) (n k : ℕ) : Ball :=
-  v0Ball (m.val+1) n (panelCenter k) (heightQ m i upper) (panelPowerIndex 1 k) (panelLogBall k)
+  v0Ball (m.val+1) n (qJ k) (heightQ m i upper) (panelPowerIndex 1 k) (panelLogBall k)
 
 theorem endpointV0_valid (m : Fin 3) (i : Fin 10) (upper : Bool) (n k : ℕ) (hk : k<48) :
     Valid (endpointV0 m i upper n k)
-      ((panelCenter k:ℂ)^(exponent (((2*(m.val+1):ℕ):ℚ)-1/2) (heightQ m i upper)) *
-        Complex.exp (-(Real.pi:ℂ)*n*(panelCenter k:ℂ))) := by
-  have hc : 0<panelCenter k := lt_of_lt_of_le (by norm_num) (panel_bounds k hk).1
-  have hm : (panelPowerIndex 1 k:ℚ) = 16*panelCenter k := by simpa using panelPowerIndex_cast 1 k
-  have h := v0Ball_valid (m.val+1) n (panelCenter k) (heightQ m i upper) (panelPowerIndex 1 k)
+      ((qJ k:ℂ)^(exponent (((2*(m.val+1):ℕ):ℚ)-1/2) (heightQ m i upper)) *
+        Complex.exp (-(Real.pi:ℂ)*n*(qJ k:ℂ))) := by
+  have hc : 0<qJ k := lt_of_lt_of_le (by norm_num) (panel_bounds k hk).1
+  have hm : (panelPowerIndex 1 k:ℚ) = 16*qJ k := by simpa using panelPowerIndex_cast 1 k
+  have h := v0Ball_valid (m.val+1) n (qJ k) (heightQ m i upper) (panelPowerIndex 1 k)
     (panelLogBall k) hc hm (panelLogBall_valid k) (endpoint_phaseTests m i upper ⟨k,hk⟩)
   have hs : exponent (((2*(m.val+1):ℕ):ℚ)-1/2) (heightQ m i upper) =
       (⟨((2*(m.val+1):ℕ):ℝ)-1/2,(heightQ m i upper:ℝ)⟩:ℂ) := by
@@ -1689,14 +1689,14 @@ def weightTable (m : Fin 3) (n : ℕ) : ℤ := if hn : n<61 then finiteWeight m 
 def sampleBall (m : Fin 3) (milli n k : ℕ) : Ball :=
   let t := (milli:ℚ)/1000
   let α := ((2*(m.val+1):ℕ):ℚ)-1/2
-  let v0 := v0Ball (m.val+1) n (panelCenter k) t (panelPowerIndex 1 k) (panelLogBall k)
-  panelBall v0 (panelCenter k) (panelHalf k) α t n 72
+  let v0 := v0Ball (m.val+1) n (qJ k) t (panelPowerIndex 1 k) (panelLogBall k)
+  panelBall v0 (qJ k) (qM k) α t n 72
 
 def endpointSum (m : Fin 3) (milli : ℕ) : Ball :=
   sumBallRange (fun n =>
     let w := weightTable m n
     if w=0 then zeroBall else scale (sumBallRange (fun k =>
-      if (n:ℚ)*panelLower k<64 then sampleBall m milli n k else zeroBall) 48) w) 61
+      if (n:ℚ)*qH k<64 then sampleBall m milli n k else zeroBall) 48) w) 61
 
 def endpointMilli (m : Fin 3) (i : Fin 10) (upper : Bool) : ℕ :=
   A263979Known.upperMillis m i - (if upper then 0 else 1)
@@ -1725,21 +1725,21 @@ namespace A263979Hecke
 open Complex Finset MeasureTheory Set
 open scoped Real
 
-def squareNorm (v : ℤ×ℤ) : ℝ := (v.1:ℝ)^2+(v.2:ℝ)^2
+def qL (v : ℤ×ℤ) : ℝ := (v.1:ℝ)^2+(v.2:ℝ)^2
 
 noncomputable def finiteTheta (j : ℕ) (cells : Finset (ℤ×ℤ)) (x : ℝ) : ℂ :=
   ∑ v ∈ cells, ((v.1:ℂ)+Complex.I*(v.2:ℂ))^(4*j) *
-    (Real.exp (-Real.pi*x*squareNorm v):ℂ)
+    (Real.exp (-Real.pi*x*qL v):ℂ)
 
 private theorem series_term_eq (x : ℝ) (v : ℤ×ℤ) :
-    thetaGeneratorTerm (x:ℂ) 0 v = (Real.exp (-Real.pi*x*squareNorm v):ℂ) := by
-  simp [thetaGeneratorTerm,squareNorm,Complex.ofReal_exp,Complex.ofReal_mul,Complex.ofReal_add,
+    thetaGeneratorTerm (x:ℂ) 0 v = (Real.exp (-Real.pi*x*qL v):ℂ) := by
+  simp [thetaGeneratorTerm,qL,Complex.ofReal_exp,Complex.ofReal_mul,Complex.ofReal_add,
     Complex.ofReal_neg,Complex.ofReal_pow]
 
 private theorem norm_lattice_power (j : ℕ) (v : ℤ×ℤ) :
-    ‖((v.1:ℂ)+Complex.I*(v.2:ℂ))^(4*j)‖ = squareNorm v ^ (2*j) := by
+    ‖((v.1:ℂ)+Complex.I*(v.2:ℂ))^(4*j)‖ = qL v ^ (2*j) := by
   rw [norm_pow,show 4*j=2*(2*j) by ring,pow_mul,Complex.sq_norm,Complex.normSq_apply]
-  simp [squareNorm,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,pow_two]
+  simp [qL,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,pow_two]
 
 private noncomputable def geomOnInt (z : ℤ) : ℝ := (1/2)^z.natAbs
 
@@ -1774,14 +1774,14 @@ private theorem geom_dom (z : ℤ) : Real.exp (-(z:ℝ)^2) ≤ geomOnInt z := by
       rw [Real.exp_neg]
       exact inv_le_iff_one_le_mul₀ (Real.exp_pos _) |>.mpr (by nlinarith [Real.exp_one_gt_d9])
 
-private theorem exp_square_sum : Summable (fun v : ℤ×ℤ => Real.exp (-squareNorm v)) ∧
-    (∑' v : ℤ×ℤ, Real.exp (-squareNorm v)) ≤ 9 := by
+private theorem exp_square_sum : Summable (fun v : ℤ×ℤ => Real.exp (-qL v)) ∧
+    (∑' v : ℤ×ℤ, Real.exp (-qL v)) ≤ 9 := by
   have hg := geomOnInt_summable
   have hp : Summable (fun v : ℤ×ℤ => geomOnInt v.1 * geomOnInt v.2) :=
     hg.mul_of_nonneg hg (fun z => by unfold geomOnInt; positivity)
       (fun z => by unfold geomOnInt; positivity)
-  have hb (v : ℤ×ℤ) : Real.exp (-squareNorm v) ≤ geomOnInt v.1 * geomOnInt v.2 := by
-    rw [squareNorm,neg_add,Real.exp_add]
+  have hb (v : ℤ×ℤ) : Real.exp (-qL v) ≤ geomOnInt v.1 * geomOnInt v.2 := by
+    rw [qL,neg_add,Real.exp_add]
     exact mul_le_mul (geom_dom _) (geom_dom _) (Real.exp_pos _).le
       (by unfold geomOnInt; positivity)
   have he := Summable.of_nonneg_of_le (fun v : ℤ×ℤ => (Real.exp_pos _).le) hb hp
@@ -1811,7 +1811,7 @@ private theorem polynomial_majorant (j : ℕ) (hj : j≤3)
 /-- All omitted cells can be bounded uniformly in the upper Mellin ray.
 The bound is independent of the imaginary part of the evaluation point. -/
 theorem theta_finite_tail (j : ℕ) (hj : j≤3) (cells : Finset (ℤ×ℤ))
-    (B : ℝ) (hB : 3≤B) (hcover : ∀ v, squareNorm v≤B → v∈cells)
+    (B : ℝ) (hB : 3≤B) (hcover : ∀ v, qL v≤B → v∈cells)
     (x : ℝ) (hx : 1≤x) :
     ‖harmonicTheta (4*j) (x:ℂ)-finiteTheta j cells x‖ ≤
       414720*Real.exp (-Real.pi*B/2)*Real.exp (-9*(x-1)) := by
@@ -1829,8 +1829,8 @@ theorem theta_finite_tail (j : ℕ) (hj : j≤3) (cells : Finset (ℤ×ℤ))
   rw [hs.tsum_eq,hf] at ht
   have hsplit : harmonicTheta (4*j) (x:ℂ)-finiteTheta j cells x =
       ∑' v : {v // v∉cells}, F v.1 := by rw [←ht,add_sub_cancel_left]
-  have hb (v : {v // v∉cells}) : ‖F v.1‖ ≤ C*Real.exp (-squareNorm v.1) := by
-    let q := squareNorm v.1
+  have hb (v : {v // v∉cells}) : ‖F v.1‖ ≤ C*Real.exp (-qL v.1) := by
+    let q := qL v.1
     have hq : B < q := lt_of_not_ge (fun h => v.2 (hcover v.1 h))
     have hq3 : 3 ≤ q := hB.trans hq.le
     have hq1 : 1 ≤ q := by linarith
@@ -1859,16 +1859,16 @@ theorem theta_finite_tail (j : ℕ) (hj : j≤3) (cells : Finset (ℤ×ℤ))
         dsimp only [C]
         ring
   have hst : Summable fun v : {v // v∉cells} => ‖F v.1‖ := hs.summable.norm.subtype _
-  have hexp : Summable fun v : {v // v∉cells} => Real.exp (-squareNorm v.1) :=
+  have hexp : Summable fun v : {v // v∉cells} => Real.exp (-qL v.1) :=
     exp_square_sum.1.subtype _
   rw [hsplit]
   calc
     _ ≤ ∑' v : {v // v∉cells}, ‖F v.1‖ := norm_tsum_le_tsum_norm hst
-    _ ≤ ∑' v : {v // v∉cells}, C*Real.exp (-squareNorm v.1) :=
+    _ ≤ ∑' v : {v // v∉cells}, C*Real.exp (-qL v.1) :=
       hst.tsum_le_tsum hb (hexp.mul_left C)
-    _ = C * (∑' v : {v // v∉cells}, Real.exp (-squareNorm v.1)) := tsum_mul_left
+    _ = C * (∑' v : {v // v∉cells}, Real.exp (-qL v.1)) := tsum_mul_left
     _ ≤ C*9 := mul_le_mul_of_nonneg_left
-      ((exp_square_sum.1.tsum_subtype_le (fun v : ℤ×ℤ => Real.exp (-squareNorm v))
+      ((exp_square_sum.1.tsum_subtype_le (fun v : ℤ×ℤ => Real.exp (-qL v))
         {v | v∉cells} (fun v => (Real.exp_pos _).le)).trans exp_square_sum.2)
       (by dsimp [C]; positivity)
     _ = _ := by dsimp [C]; ring
@@ -1877,7 +1877,7 @@ theorem theta_finite_tail (j : ℕ) (hj : j≤3) (cells : Finset (ℤ×ℤ))
 Mellin integral. It applies simultaneously to all three modes and ordinates. -/
 theorem upper_mellin_finite_error (j : ℕ) (hj : 0<j) (hj' : j≤3)
     (cells : Finset (ℤ×ℤ)) (B : ℝ) (hB : 3≤B)
-    (hcover : ∀ v, squareNorm v≤B → v∈cells) (w : ℂ) (hw : w.re≤7) :
+    (hcover : ∀ v, qL v≤B → v∈cells) (w : ℂ) (hw : w.re≤7) :
     let finite := (Ioi (1:ℝ)).indicator (finiteTheta j cells)
     ‖mellin (thetaUpper j) w - mellin finite w‖ ≤ 138240*Real.exp (3-Real.pi*B/2) := by
   let finite := (Ioi (1:ℝ)).indicator (finiteTheta j cells)
@@ -1889,7 +1889,7 @@ theorem upper_mellin_finite_error (j : ℕ) (hj : 0<j) (hj' : j≤3)
     (integrableOn_exp_mul_Ioi (by norm_num : (-3:ℝ)<0) 0).const_mul D
   have hfinite : Continuous (finiteTheta j cells) := by
     unfold finiteTheta
-    unfold squareNorm
+    unfold qL
     fun_prop
   have hE : AEStronglyMeasurable E (volume.restrict (Ioi (0:ℝ))) := by
     apply AEStronglyMeasurable.sub
@@ -1953,9 +1953,9 @@ noncomputable def thetaCells (B : ℕ) : Finset (ℤ×ℤ) :=
   (side.product side).filter fun v => v.1^2+v.2^2 ≤ (B:ℤ)
 
 theorem thetaCells_mem (B : ℕ) (v : ℤ×ℤ) :
-    v∈thetaCells B ↔ squareNorm v≤B := by
-  have hc : (v.1^2+v.2^2 ≤ (B:ℤ)) ↔ squareNorm v≤B := by
-    dsimp [squareNorm]
+    v∈thetaCells B ↔ qL v≤B := by
+  have hc : (v.1^2+v.2^2 ≤ (B:ℤ)) ↔ qL v≤B := by
+    dsimp [qL]
     exact_mod_cast Iff.rfl
   constructor
   · intro h
@@ -2088,8 +2088,8 @@ def shellIndex (v : ℤ×ℤ) : ℕ := v.1.natAbs^2+v.2.natAbs^2
 def certificateCells : Finset (ℤ×ℤ) :=
   (ordinateWindow.product ordinateWindow).filter fun v => shellIndex v ≤ 60
 
-private theorem shellIndex_real (v : ℤ×ℤ) : (shellIndex v:ℝ) = squareNorm v := by
-  unfold shellIndex squareNorm
+private theorem shellIndex_real (v : ℤ×ℤ) : (shellIndex v:ℝ) = qL v := by
+  unfold shellIndex qL
   push_cast
   simp only [Nat.cast_natAbs,Int.cast_abs,sq_abs]
 
@@ -2122,13 +2122,13 @@ private def gaussianPoint (v : ℤ×ℤ) : GaussianInt := ⟨v.1,v.2⟩
 def shell (j n : ℕ) : GaussianInt :=
   ∑ v ∈ certificateCells.filter (fun v => shellIndex v = n), (gaussianPoint v)^(4*j)
 
-def shellWeight (j n : ℕ) : ℤ := (shell j n).re
+def qN (j n : ℕ) : ℤ := (shell j n).re
 
 private theorem certificateIndex_mem (v : ℤ×ℤ) (h : v∈certificateCells) :
     shellIndex v∈Finset.range 61 := Finset.mem_range.mpr (Nat.lt_succ_iff.mpr (Finset.mem_filter.mp h).2)
 
 private theorem shellIndex_z (v : ℤ×ℤ) :
-    ((shellIndex v:ℕ):ℂ) = ((squareNorm v:ℝ):ℂ) := by
+    ((shellIndex v:ℕ):ℂ) = ((qL v:ℝ):ℂ) := by
   rw [← shellIndex_real]; simp
 
 theorem finiteTheta_shells (j : ℕ) (x : ℝ) :
@@ -2136,7 +2136,7 @@ theorem finiteTheta_shells (j : ℕ) (x : ℝ) :
       ∑ n ∈ Finset.range 61, ((shell j n : GaussianInt):ℂ) * Complex.exp (-(Real.pi:ℂ)*n*x) := by
   rw [←certificateCells_eq]
   let F (v : ℤ×ℤ) : ℂ :=
-    ((v.1:ℂ)+Complex.I*(v.2:ℂ))^(4*j) * (Real.exp (-Real.pi*x*squareNorm v):ℂ)
+    ((v.1:ℂ)+Complex.I*(v.2:ℂ))^(4*j) * (Real.exp (-Real.pi*x*qL v):ℂ)
   change ∑ v ∈ certificateCells, F v = _
   rw [← Finset.sum_fiberwise_of_maps_to (g:=shellIndex) certificateIndex_mem F]
   apply Finset.sum_congr rfl
@@ -2169,18 +2169,18 @@ set_option maxHeartbeats 0 in
 private theorem zero_certificate : ∀ m : Fin 3, shell (m.val+1) 0 = 0 := by
   decide +kernel
 
-@[simp] theorem zeroWeight (m : Fin 3) : shellWeight (m.val+1) 0 = 0 := by
-  simp [shellWeight,zero_certificate m]
+@[simp] theorem zeroWeight (m : Fin 3) : qN (m.val+1) 0 = 0 := by
+  simp [qN,zero_certificate m]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 theorem weightSum_bound : ∀ m : Fin 3,
-    ∑ n ∈ Finset.range 61, |shellWeight (m.val+1) n| ≤ 600000000000 := by
+    ∑ n ∈ Finset.range 61, |qN (m.val+1) n| ≤ 600000000000 := by
   decide +kernel
 
 theorem finiteTheta_shellWeights (m : Fin 3) (x : ℝ) :
     finiteTheta (m.val+1) (thetaCells 60) x =
-      ∑ n ∈ (Finset.range 61).erase 0, (shellWeight (m.val+1) n:ℂ) *
+      ∑ n ∈ (Finset.range 61).erase 0, (qN (m.val+1) n:ℂ) *
         Complex.exp (-(Real.pi:ℂ)*n*x) := by
   rw [finiteTheta_shells]
   have hz := Finset.sum_erase_add (Finset.range 61)
@@ -2193,7 +2193,7 @@ theorem finiteTheta_shellWeights (m : Fin 3) (x : ℝ) :
   intro n hn
   have hi := imag_certificate m ⟨n,Finset.mem_range.mp (Finset.mem_erase.mp hn).2⟩
   rw [GaussianInt.toComplex_def,hi]
-  simp [shellWeight]
+  simp [qN]
 
 /-- Finite extraction of the exact integer shell weights before quadrature. -/
 theorem finiteMellin_shellWeights (m : Fin 3) (w : ℂ)
@@ -2201,7 +2201,7 @@ theorem finiteMellin_shellWeights (m : Fin 3) (w : ℂ)
       IntegrableOn (fun x : ℝ => (x:ℂ)^(w-1)* Complex.exp (-(Real.pi:ℂ)*n*x))
         (Ioi (1:ℝ))) :
     mellin ((Ioi (1:ℝ)).indicator (finiteTheta (m.val+1) (thetaCells 60))) w =
-      ∑ n ∈ (Finset.range 61).erase 0, (shellWeight (m.val+1) n:ℂ) *
+      ∑ n ∈ (Finset.range 61).erase 0, (qN (m.val+1) n:ℂ) *
         (∫ x in Ioi (1:ℝ), (x:ℂ)^(w-1)*Complex.exp (-(Real.pi:ℂ)*n*x)) := by
   let a (n : ℕ) (x : ℝ) := (x:ℂ)^(w-1) * Complex.exp (-(Real.pi:ℂ)*n*x)
   let I := (Finset.range 61).erase 0
@@ -2216,7 +2216,7 @@ theorem finiteMellin_shellWeights (m : Fin 3) (w : ℂ)
   unfold mellin
   rw [hi,integral_indicator measurableSet_Ioi,Measure.restrict_restrict measurableSet_Ioi]
   rw [Set.Ioi_inter_Ioi, max_eq_left (by norm_num : (0:ℝ)≤1)]
-  have hf : f = fun x => ∑ n ∈ I, (shellWeight (m.val+1) n:ℂ)*a n x := by
+  have hf : f = fun x => ∑ n ∈ I, (qN (m.val+1) n:ℂ)*a n x := by
     funext x
     dsimp only [f, I]
     rw [finiteTheta_shellWeights,Finset.mul_sum]
@@ -2238,10 +2238,10 @@ namespace A263979Quadrature
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 12000000 in
 private theorem weight_table_check : ∀ (m : Fin 3) (n : Fin 61),
-    finiteWeight m n = shellWeight (m.val+1) n.val := by decide +kernel
+    finiteWeight m n = qN (m.val+1) n.val := by decide +kernel
 
 theorem weightTable_eq (m : Fin 3) (n : ℕ) (hn : n<61) :
-    weightTable m n = shellWeight (m.val+1) n := by
+    weightTable m n = qN (m.val+1) n := by
   simpa [weightTable,hn] using weight_table_check m ⟨n,hn⟩
 end A263979Quadrature
 end
@@ -2299,24 +2299,24 @@ noncomputable def atomIntegral (j : ℕ) (t : ℝ) (n : ℕ) : ℂ :=
   ∫ x in Ioi (1:ℝ), atomFunction j t n x
 
 noncomputable def atomPanel (j : ℕ) (t : ℝ) (n k : ℕ) : ℂ :=
-  ((panelHalf k:ℝ):ℂ) * panel (coeff (row (panelCenter k:ℝ) (panelHalf k:ℝ) (atomExponent j t) n)) 72
+  ((qM k:ℝ):ℂ) * panel (coeff (row (qJ k:ℝ) (qM k:ℝ) (atomExponent j t) n)) 72
 
 noncomputable def atomApprox (j : ℕ) (t : ℝ) (n : ℕ) : ℂ :=
-  ∑ k ∈ activePanels n, atomPanel j t n k
+  ∑ k ∈ qK n, atomPanel j t n k
 
 private theorem atom_continuous (j : ℕ) (t : ℝ) (n : ℕ) : ContinuousOn (atomFunction j t n) (Ioi 0) := by
   apply continuousOn_of_forall_continuousAt
   intro x hx
   exact (continuousAt_ofReal_cpow_const _ _ (Or.inr hx.ne')).mul (by fun_prop)
 
-private theorem cutoff_lower (n : ℕ) : (1:ℝ) ≤ (panelLower (panelStop n):ℝ) := by
-  have h : (1:ℚ) ≤ panelLower (panelStop n) :=
-    panelLower_zero ▸ panelLower_strictMono.monotone (Nat.zero_le _)
+private theorem cutoff_lower (n : ℕ) : (1:ℝ) ≤ (qH (panelStop n):ℝ) := by
+  have h : (1:ℚ) ≤ qH (panelStop n) :=
+    panelLower_zero ▸ qO.monotone (Nat.zero_le _)
   exact_mod_cast h
 
 private theorem atom_tail (j : ℕ) (t : ℝ) (n : ℕ) (hj : j≤3) (hn : 1≤n) :
-    IntegrableOn (atomFunction j t n) (Ioi (panelLower (panelStop n):ℝ)) ∧
-    ‖∫ x in Ioi (panelLower (panelStop n):ℝ), atomFunction j t n x‖ ≤
+    IntegrableOn (atomFunction j t n) (Ioi (qH (panelStop n):ℝ)) ∧
+    ‖∫ x in Ioi (qH (panelStop n):ℝ), atomFunction j t n x‖ ≤
       (64:ℝ)^6*Real.exp (-192)/2 := by
   have ht := A263979Hecke.atom_mellin_radial_tail n (by omega) _ (cutoff_lower n)
     (by exact_mod_cast panelStop_threshold n hn) (atomExponent j t + 1) (by
@@ -2328,7 +2328,7 @@ private theorem atom_tail (j : ℕ) (t : ℝ) (n : ℕ) (hj : j≤3) (hn : 1≤n
 
 theorem atom_integrable (j : ℕ) (t : ℝ) (n : ℕ) (hj : j≤3) (hn : 1≤n) :
     IntegrableOn (atomFunction j t n) (Ioi (1:ℝ)) := by
-  let L : ℝ := panelLower (panelStop n)
+  let L : ℝ := qH (panelStop n)
   have hL : 1 ≤ L := cutoff_lower n
   have hc : ContinuousOn (atomFunction j t n) (Icc 1 L) :=
     (atom_continuous j t n).mono (fun x hx => lt_of_lt_of_le (by norm_num) hx.1)
@@ -2340,12 +2340,12 @@ theorem atom_approx_error_sharp (j : ℕ) (t : ℝ) (n : ℕ)
     ‖atomIntegral j t n - atomApprox j t n‖ ≤
       63 * ((96:ℝ)^6*3^21)/(7*8^72) + 64^6*Real.exp (-192)/2 := by
   let f := atomFunction j t n
-  let L : ℝ := panelLower (panelStop n)
-  let I : ℕ → ℂ := fun k => ∫ x in (panelLower k:ℝ)..(panelLower (k+1):ℝ), f x
+  let L : ℝ := qH (panelStop n)
+  let I : ℕ → ℂ := fun k => ∫ x in (qH k:ℝ)..(qH (k+1):ℝ), f x
   let B : ℝ := (96^6*3^21)/(7*8^72)
-  have he (k : ℕ) (hk : k ∈ activePanels n) : ‖I k - atomPanel j t n k‖ ≤ 2*(panelHalf k:ℝ)*B := by
+  have he (k : ℕ) (hk : k ∈ qK n) : ‖I k - atomPanel j t n k‖ ≤ 2*(qM k:ℝ)*B := by
     have ⟨hcl,hcu,hh,hr⟩ := panel_bounds k (mem_range.mp (mem_filter.mp hk).1)
-    have hp := physical_panel (panelCenter k:ℝ) (panelHalf k:ℝ) (by exact_mod_cast hcl)
+    have hp := physical_panel (qJ k:ℝ) (qM k:ℝ) (by exact_mod_cast hcl)
       (by exact_mod_cast hcu) (by exact_mod_cast hh.le) (by exact_mod_cast hr) (atomExponent j t)
       (by
         change (0:ℝ)≤2*j-1/2
@@ -2356,31 +2356,31 @@ theorem atom_approx_error_sharp (j : ℕ) (t : ℝ) (n : ℕ)
         have h : (j:ℝ)≤3 := by exact_mod_cast hj₃
         linarith)
       ht n 72
-    have hl : (panelCenter k:ℝ)-(panelHalf k:ℝ)=(panelLower k:ℝ) := by exact_mod_cast (panel_edges k).1
-    have hu : (panelCenter k:ℝ)+(panelHalf k:ℝ)=(panelLower (k+1):ℝ) := by exact_mod_cast (panel_edges k).2
+    have hl : (qJ k:ℝ)-(qM k:ℝ)=(qH k:ℝ) := by exact_mod_cast (panel_edges k).1
+    have hu : (qJ k:ℝ)+(qM k:ℝ)=(qH (k+1):ℝ) := by exact_mod_cast (panel_edges k).2
     rw [hl,hu] at hp
     dsimp only [I,f,atomFunction,atomPanel,B]
     simp only [Complex.ofReal_exp,Complex.ofReal_mul,Complex.ofReal_neg,Complex.ofReal_natCast]
     exact hp.trans_eq (by ring)
   have hc : ContinuousOn f (Icc 1 64) :=
     (atom_continuous j t n).mono (fun x hx => lt_of_lt_of_le (by norm_num) hx.1)
-  have hsum : ∑ k ∈ activePanels n, I k = ∫ x in (1:ℝ)..L, f x :=
+  have hsum : ∑ k ∈ qK n, I k = ∫ x in (1:ℝ)..L, f x :=
     integral_activePanels_of_continuousOn n f hc
   have htail := atom_tail j t n hj₃ hn
-  have hsplit : ∑ k ∈ activePanels n, I k + (∫ x in Ioi L, f x) = atomIntegral j t n := by
+  have hsplit : ∑ k ∈ qK n, I k + (∫ x in Ioi L, f x) = atomIntegral j t n := by
     rw [hsum]
     exact intervalIntegral.integral_interval_add_Ioi (atom_integrable j t n hj₃ hn) htail.1
-  have hw : (∑ k ∈ activePanels n, 2*(panelHalf k:ℝ)) ≤ 63 := by exact_mod_cast sum_active_widths_le n
-  have hhead : ‖∑ k ∈ activePanels n, (I k-atomPanel j t n k)‖ ≤ 63 * B := by
+  have hw : (∑ k ∈ qK n, 2*(qM k:ℝ)) ≤ 63 := by exact_mod_cast sum_active_widths_le n
+  have hhead : ‖∑ k ∈ qK n, (I k-atomPanel j t n k)‖ ≤ 63 * B := by
     calc
-      _ ≤ ∑ k ∈ activePanels n, ‖I k-atomPanel j t n k‖ := norm_sum_le _ _
-      _ ≤ ∑ k ∈ activePanels n, (2*(panelHalf k:ℝ))*B := sum_le_sum he
-      _ = (∑ k ∈ activePanels n, 2*(panelHalf k:ℝ))*B := (sum_mul ..).symm
+      _ ≤ ∑ k ∈ qK n, ‖I k-atomPanel j t n k‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ qK n, (2*(qM k:ℝ))*B := sum_le_sum he
+      _ = (∑ k ∈ qK n, 2*(qM k:ℝ))*B := (sum_mul ..).symm
       _ ≤ 63*B := mul_le_mul_of_nonneg_right hw (by dsimp [B]; positivity)
   rw [←hsplit,atomApprox]
-  rw [show (∑ k ∈ activePanels n, I k) + (∫ x in Ioi L, f x) -
-      (∑ k ∈ activePanels n, atomPanel j t n k) =
-      (∑ k ∈ activePanels n, (I k-atomPanel j t n k)) + ∫ x in Ioi L, f x by rw [sum_sub_distrib]; abel]
+  rw [show (∑ k ∈ qK n, I k) + (∫ x in Ioi L, f x) -
+      (∑ k ∈ qK n, atomPanel j t n k) =
+      (∑ k ∈ qK n, (I k-atomPanel j t n k)) + ∫ x in Ioi L, f x by rw [sum_sub_distrib]; abel]
   calc
     _ ≤ _ := norm_add_le _ _
     _ ≤ 63*B+64^6*Real.exp (-192)/2 := add_le_add hhead htail.2
@@ -2403,17 +2403,17 @@ noncomputable def endpointValue (m : Fin 3) (i : Fin 10) (upper : Bool) : ℂ :=
   mellin (thetaUpper (m.val+1)) (targetW m i upper)
 
 noncomputable def endpointApprox (m : Fin 3) (i : Fin 10) (upper : Bool) : ℂ :=
-  ∑ n ∈ Finset.range 61, (shellWeight (m.val+1) n:ℂ) *
+  ∑ n ∈ Finset.range 61, (qN (m.val+1) n:ℂ) *
     atomApprox (m.val+1) (heightQ m i upper:ℝ) n
 
 private theorem sample_valid (m : Fin 3) (i : Fin 10) (upper : Bool) (n k : ℕ)
     (hk : k<48) :
     Valid (sampleBall m (endpointMilli m i upper) n k)
       (atomPanel (m.val+1) (heightQ m i upper:ℝ) n k) := by
-  have hc : 0<panelCenter k := lt_of_lt_of_le (by norm_num) (panel_bounds k hk).1
+  have hc : 0<qJ k := lt_of_lt_of_le (by norm_num) (panel_bounds k hk).1
   let a : ℚ := ((2*(m.val+1):ℕ):ℚ)-1/2
   have hp := panelBall_valid (endpointV0 m i upper n k)
-    (panelCenter k) (panelHalf k) a (heightQ m i upper) hc n 72
+    (qJ k) (qM k) a (heightQ m i upper) hc n 72
     (endpointV0_valid m i upper n k hk)
   have he : exponent a (heightQ m i upper) = atomExponent (m.val+1) (heightQ m i upper:ℝ) := by
     apply Complex.ext <;> simp [a,exponent,atomExponent,Complex.mul_re,Complex.mul_im]
@@ -2429,15 +2429,15 @@ theorem endpointSum_valid (m : Fin 3) (i : Fin 10) (upper : Bool) :
   intro n hn
   have hw := weightTable_eq m n hn
   by_cases he : weightTable m n=0
-  · have hz : shellWeight (m.val+1) n=0 := hw ▸ he
+  · have hz : qN (m.val+1) n=0 := hw ▸ he
     simpa only [he,if_true,hz,Int.cast_zero,zero_mul] using zeroBall_valid
   · rw [if_neg he,←hw]
     apply scale_valid
-    unfold atomApprox activePanels
+    unfold atomApprox qK
     rw [Finset.sum_filter]
     apply sumBallRange_valid
     intro k hk
-    by_cases h : (n:ℚ)*panelLower k<64
+    by_cases h : (n:ℚ)*qH k<64
     · simpa only [h,if_true] using sample_valid m i upper n k hk
     · simpa only [h,if_false] using zeroBall_valid
 
@@ -2445,9 +2445,9 @@ private theorem weight_norm (z : ℤ) : ‖(z:ℂ)‖ = (|z|:ℤ) := by
   rw [show (z:ℂ) = ((z:ℝ):ℂ) by simp,Complex.norm_real,Real.norm_eq_abs,Int.cast_abs]
 
 private theorem coeff_sum_bound (m : Fin 3) :
-    (∑ n ∈ (Finset.range 61).erase 0, ‖(shellWeight (m.val+1) n:ℂ)‖) ≤ 600000000000 := by
+    (∑ n ∈ (Finset.range 61).erase 0, ‖(qN (m.val+1) n:ℂ)‖) ≤ 600000000000 := by
   have h := weightSum_bound m
-  have hr : (∑ n ∈ Finset.range 61, ((|shellWeight (m.val+1) n|:ℤ):ℝ)) ≤
+  have hr : (∑ n ∈ Finset.range 61, ((|qN (m.val+1) n|:ℤ):ℝ)) ≤
       600000000000 := by exact_mod_cast h
   simp_rw [weight_norm]
   exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset 0 _)
@@ -2469,7 +2469,7 @@ private theorem height_abs_le (m : Fin 3) (i : Fin 10) (upper : Bool) :
 
 private theorem finite_split (m : Fin 3) (i : Fin 10) (upper : Bool) :
     mellin ((Ioi (1:ℝ)).indicator (finiteTheta (m.val+1) (thetaCells 60))) (targetW m i upper) =
-      ∑ n ∈ (Finset.range 61).erase 0, (shellWeight (m.val+1) n:ℂ) *
+      ∑ n ∈ (Finset.range 61).erase 0, (qN (m.val+1) n:ℂ) *
         atomIntegral (m.val+1) (heightQ m i upper:ℝ) n := by
   have he : (targetW m i upper)-1 = atomExponent (m.val+1) (heightQ m i upper:ℝ) := by
     simp [targetW]
@@ -2488,11 +2488,11 @@ private theorem finite_split (m : Fin 3) (i : Fin 10) (upper : Bool) :
 
 private theorem approx_split (m : Fin 3) (i : Fin 10) (upper : Bool) :
     endpointApprox m i upper =
-      ∑ n ∈ (Finset.range 61).erase 0, (shellWeight (m.val+1) n:ℂ) *
+      ∑ n ∈ (Finset.range 61).erase 0, (qN (m.val+1) n:ℂ) *
         atomApprox (m.val+1) (heightQ m i upper:ℝ) n := by
   unfold endpointApprox
   have h := Finset.sum_erase_add (Finset.range 61) (fun n =>
-    (shellWeight (m.val+1) n:ℂ) * atomApprox (m.val+1) (heightQ m i upper:ℝ) n)
+    (qN (m.val+1) n:ℂ) * atomApprox (m.val+1) (heightQ m i upper:ℝ) n)
     (a:=0) (by decide)
   simpa only [zeroWeight,Int.cast_zero,zero_mul,add_zero] using h.symm
 
@@ -2517,10 +2517,10 @@ theorem endpoint_error (m : Fin 3) (i : Fin 10) (upper : Bool) :
     rw [finite_split,approx_split,←Finset.sum_sub_distrib]
     calc
       _ ≤ ∑ n ∈ (Finset.range 61).erase 0,
-          ‖(shellWeight (m.val+1) n:ℂ)*atomIntegral (m.val+1) (heightQ m i upper:ℝ) n -
-            (shellWeight (m.val+1) n:ℂ)*atomApprox (m.val+1) (heightQ m i upper:ℝ) n‖ :=
+          ‖(qN (m.val+1) n:ℂ)*atomIntegral (m.val+1) (heightQ m i upper:ℝ) n -
+            (qN (m.val+1) n:ℂ)*atomApprox (m.val+1) (heightQ m i upper:ℝ) n‖ :=
         norm_sum_le _ _
-      _ ≤ ∑ n ∈ (Finset.range 61).erase 0, ‖(shellWeight (m.val+1) n:ℂ)‖*B := by
+      _ ≤ ∑ n ∈ (Finset.range 61).erase 0, ‖(qN (m.val+1) n:ℂ)‖*B := by
         apply Finset.sum_le_sum
         intro n hn
         rw [←mul_sub,norm_mul]
@@ -2675,11 +2675,11 @@ def v0Ball (j n : ℕ) (c t : ℚ) (m : ℕ) (logC : Ball) : Ball :=
   let center := mul (phaseBall t logC) (mul (rat (c^(2*j))) (invSqrtBall c))
   mul center (powNat decayUnitLiteral (m*n))
 
-def panelLower (k : ℕ) : ℚ := (2:ℚ)^(k/8) * (8+(k%8:ℕ))/8
+def qH (k : ℕ) : ℚ := (2:ℚ)^(k/8) * (8+(k%8:ℕ))/8
 
-def panelHalf (k : ℕ) : ℚ := (2:ℚ)^(k/8)/16
+def qM (k : ℕ) : ℚ := (2:ℚ)^(k/8)/16
 
-def panelCenter (k : ℕ) : ℚ := panelLower k + panelHalf k
+def qJ (k : ℕ) : ℚ := qH k + qM k
 
 def panelPowerIndex (n k : ℕ) : ℕ := n*2^(k/8)*(17+2*(k%8))
 
@@ -2722,14 +2722,14 @@ def weightTable (m : Fin 3) (n : ℕ) : ℤ := if hn : n<61 then finiteWeight m 
 def sampleBall (m : Fin 3) (milli n k : ℕ) : Ball :=
   let t := (milli:ℚ)/1000
   let α := ((2*(m.val+1):ℕ):ℚ)-1/2
-  let v0 := v0Ball (m.val+1) n (panelCenter k) t (panelPowerIndex 1 k) (panelLogBall k)
-  panelBall v0 (panelCenter k) (panelHalf k) α t n 72
+  let v0 := v0Ball (m.val+1) n (qJ k) t (panelPowerIndex 1 k) (panelLogBall k)
+  panelBall v0 (qJ k) (qM k) α t n 72
 
 def endpointSum (m : Fin 3) (milli : ℕ) : Ball :=
   sumBallRange (fun n =>
     let w := weightTable m n
     if w=0 then zeroBall else scale (sumBallRange (fun k =>
-      if (n:ℚ)*panelLower k<64 then sampleBall m milli n k else zeroBall) 48) w) 61
+      if (n:ℚ)*qH k<64 then sampleBall m milli n k else zeroBall) 48) w) 61
 
 def endpointMilli (m : Fin 3) (i : Fin 10) (upper : Bool) : ℕ :=
   upperMillis m i - (if upper then 0 else 1)
@@ -2742,10 +2742,10 @@ def endpointGuard (m : Fin 3) (i : Fin 10) (upper : Bool) : Prop :=
   let a := endpointSum m (endpointMilli m i upper)
   if positiveEndpoint i upper then a.r+guardUnits < a.x else a.r+guardUnits < -a.x
 
-def weightedShellBall (m : Fin 3) (milli n : ℕ) : Ball :=
+def qB (m : Fin 3) (milli n : ℕ) : Ball :=
   let w := weightTable m n
   if w=0 then zeroBall else scale (sumBallRange (fun k =>
-    if (n:ℚ)*panelLower k<64 then sampleBall m milli n k else zeroBall) 48) w
+    if (n:ℚ)*qH k<64 then sampleBall m milli n k else zeroBall) 48) w
 
 def valueAt (table : Fin 61 → Ball) (n : ℕ) : Ball :=
   if h : n<61 then table ⟨n,h⟩ else zeroBall
@@ -2760,7 +2760,7 @@ theorem sumBallRange_congr (N : ℕ) (f g : ℕ → Ball) (he : ∀ n<N, f n=g n
   | succ k ih => rw [sumBallRange,sumBallRange,ih (fun n hn => he n (by omega)),he k (by omega)]
 
 theorem endpointSum_eq_table (m : Fin 3) (milli : ℕ) (table : Fin 61 → Ball)
-    (ht : ∀ n : Fin 61, weightedShellBall m milli n.val = table n) :
+    (ht : ∀ n : Fin 61, qB m milli n.val = table n) :
     endpointSum m milli = sumBallRange (valueAt table) 61 := by
   apply sumBallRange_congr
   intro n hn
@@ -2769,28 +2769,28 @@ theorem endpointSum_eq_table (m : Fin 3) (milli : ℕ) (table : Fin 61 → Ball)
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
 
-def realBall (a : Ball) : A263979Fixed.Ball := ⟨a.x,a.y,a.r⟩
+def qI (a : Ball) : A263979Fixed.Ball := ⟨a.x,a.y,a.r⟩
 def realState (s : RowState) : A263979Fixed.RowState :=
-  ⟨realBall s.prev,realBall s.cur,realBall s.total,realBall s.linear⟩
+  ⟨qI s.prev,qI s.cur,qI s.total,qI s.linear⟩
 
 @[simp] theorem ball_add (a b : Ball) :
-    realBall (add a b) = A263979Fixed.add (realBall a) (realBall b) := rfl
-@[simp] theorem ball_neg (a : Ball) : realBall (neg a) = A263979Fixed.neg (realBall a) := rfl
+    qI (add a b) = A263979Fixed.add (qI a) (qI b) := rfl
+@[simp] theorem ball_neg (a : Ball) : qI (neg a) = A263979Fixed.neg (qI a) := rfl
 @[simp] theorem ball_scale (a : Ball) (n : ℤ) :
-    realBall (scale a n)=A263979Fixed.scale (realBall a) n := rfl
+    qI (scale a n)=A263979Fixed.scale (qI a) n := rfl
 @[simp] theorem ball_mul (a b : Ball) :
-    realBall (mul a b)=A263979Fixed.mul (realBall a) (realBall b) := rfl
+    qI (mul a b)=A263979Fixed.mul (qI a) (qI b) := rfl
 @[simp] theorem ball_div (a : Ball) (n : ℤ) :
-    realBall (divide a n)=A263979Fixed.divide (realBall a) n := rfl
-@[simp] theorem ball_rat (q : ℚ) : realBall (rat q)=A263979Fixed.rat q := rfl
+    qI (divide a n)=A263979Fixed.divide (qI a) n := rfl
+@[simp] theorem ball_rat (q : ℚ) : qI (rat q)=A263979Fixed.rat q := rfl
 @[simp] theorem ball_inflate (a : Ball) (n : ℤ) :
-    realBall (inflate a n)=A263979Fixed.inflate (realBall a) n := rfl
-@[simp] theorem ball_pi : realBall piLiteral = A263979Quadrature.piLiteral := rfl
-@[simp] theorem ball_log (i : Fin 9) : realBall (logLiteral i) = A263979Quadrature.logLiteral i := by
+    qI (inflate a n)=A263979Fixed.inflate (qI a) n := rfl
+@[simp] theorem ball_pi : qI piLiteral = A263979Quadrature.piLiteral := rfl
+@[simp] theorem ball_log (i : Fin 9) : qI (logLiteral i) = A263979Quadrature.logLiteral i := by
   fin_cases i <;> rfl
 
 @[simp] theorem ball_powLoop (acc a : Ball) (n : ℕ) :
-    realBall (powLoop acc a n) = A263979Fixed.powLoop (realBall acc) (realBall a) n := by
+    qI (powLoop acc a n) = A263979Fixed.powLoop (qI acc) (qI a) n := by
   induction n using Nat.strong_induction_on generalizing acc a with
   | h n ih =>
     rw [powLoop,A263979Fixed.powLoop]
@@ -2799,83 +2799,83 @@ def realState (s : RowState) : A263979Fixed.RowState :=
     · simpa only [ball_mul] using ih (n/2) (Nat.div_lt_self (by omega) (by decide)) (mul acc a) (mul a a)
     · simpa only [ball_mul] using ih (n/2) (Nat.div_lt_self (by omega) (by decide)) acc (mul a a)
 @[simp] theorem ball_pow (a : Ball) (n : ℕ) :
-    realBall (powNat a n) = A263979Fixed.powNat (realBall a) n := ball_powLoop one a n
+    qI (powNat a n) = A263979Fixed.powNat (qI a) n := ball_powLoop one a n
 
 private theorem partial_compat (a : Ball) (k : ℕ) :
-    realBall (expPartial a k).1 = (A263979Fixed.expPartial (realBall a) k).1 ∧
-    realBall (expPartial a k).2 = (A263979Fixed.expPartial (realBall a) k).2 := by
+    qI (expPartial a k).1 = (A263979Fixed.expPartial (qI a) k).1 ∧
+    qI (expPartial a k).2 = (A263979Fixed.expPartial (qI a) k).2 := by
   induction k with
   | zero => exact ⟨rfl,rfl⟩
   | succ k ih => simp only [expPartial,A263979Fixed.expPartial,ball_add,ball_div,ball_mul,ih.1,ih.2,and_self]
 
 @[simp] theorem ball_expSmall (a : Ball) :
-    realBall (expSmallBall a) = A263979Fixed.expSmallBall (realBall a) := by
+    qI (expSmallBall a) = A263979Fixed.expSmallBall (qI a) := by
   simp only [expSmallBall,A263979Fixed.expSmallBall,ball_inflate,(partial_compat a 65).2]
 
 @[simp] theorem ball_squareLoop (a : Ball) (n : ℕ) :
-    realBall (squareLoop a n) = A263979Fixed.squareLoop (realBall a) n := by
+    qI (squareLoop a n) = A263979Fixed.squareLoop (qI a) n := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [squareLoop,A263979Fixed.squareLoop,ball_mul,ih]
 
 @[simp] theorem ball_phase (t : ℚ) (b : Ball) :
-    realBall (phaseBall t b) = A263979Fixed.phaseBall t (realBall b) := by
+    qI (phaseBall t b) = A263979Fixed.phaseBall t (qI b) := by
   simp only [phaseBall,A263979Fixed.phaseBall,ball_squareLoop,ball_expSmall]
   rfl
 
 @[simp] theorem ball_logPanel (k : ℕ) :
-    realBall (panelLogBall k) = A263979Quadrature.panelLogBall k := by
+    qI (panelLogBall k) = A263979Quadrature.panelLogBall k := by
   simp only [panelLogBall,A263979Quadrature.panelLogBall,ball_add,ball_scale,ball_log]
   rfl
 
 @[simp] theorem ball_v0 (j n : ℕ) (c t : ℚ) (m : ℕ) (logC : Ball) :
-    realBall (v0Ball j n c t m logC) = A263979Fixed.v0Ball j n c t m (realBall logC) := by
+    qI (v0Ball j n c t m logC) = A263979Fixed.v0Ball j n c t m (qI logC) := by
   simp only [v0Ball,A263979Fixed.v0Ball,ball_mul,ball_phase,ball_rat,ball_pow]
   rfl
 
 private theorem step_compat (de p : Ball) (k : ℕ) (st : RowState) :
-    realState (rowStep de p k st) = A263979Fixed.rowStep (realBall de) (realBall p) k (realState st) := by
+    realState (rowStep de p k st) = A263979Fixed.rowStep (qI de) (qI p) k (realState st) := by
   by_cases hk : (k+1)%2=0 <;> simp [realState,rowStep,A263979Fixed.rowStep,hk]
 
 private theorem run_compat (v l de p : Ball) (k : ℕ) :
     realState (rowRun v l de p k) =
-      A263979Fixed.rowRun (realBall v) (realBall l) (realBall de) (realBall p) k := by
+      A263979Fixed.rowRun (qI v) (qI l) (qI de) (qI p) k := by
   induction k with
   | zero => rfl
   | succ k ih => rw [rowRun,A263979Fixed.rowRun,step_compat,ih]
 
 @[simp] theorem ball_panel (v : Ball) (c h α t : ℚ) (n d : ℕ) :
-    realBall (panelBall v c h α t n d) = A263979Quadrature.panelBall (realBall v) c h α t n d := by
+    qI (panelBall v c h α t n d) = A263979Quadrature.panelBall (qI v) c h α t n d := by
   simp only [panelBall,A263979Quadrature.panelBall,ball_mul,ball_rat]
   congr 1
   exact congrArg A263979Fixed.RowState.total
     (run_compat v (linearBall c h α t n) (ratioBall c h) (previousBall c h n) d)
 
 @[simp] theorem ball_sample (m : Fin 3) (t n k : ℕ) :
-    realBall (sampleBall m t n k) = A263979Quadrature.sampleBall m t n k := by
+    qI (sampleBall m t n k) = A263979Quadrature.sampleBall m t n k := by
   simp only [sampleBall,A263979Quadrature.sampleBall,ball_panel,ball_v0,ball_logPanel]
   rfl
 
 theorem ball_sum (f : ℕ → Ball) (N : ℕ) :
-    realBall (sumBallRange f N) = A263979Quadrature.sumBallRange (fun i => realBall (f i)) N := by
+    qI (sumBallRange f N) = A263979Quadrature.sumBallRange (fun i => qI (f i)) N := by
   induction N with
   | zero => rfl
   | succ k ih => rw [sumBallRange,A263979Quadrature.sumBallRange,ball_add,ih]
 
 theorem endpointSum_agrees (m : Fin 3) (milli : ℕ) :
-    realBall (endpointSum m milli) = A263979Quadrature.endpointSum m milli := by
+    qI (endpointSum m milli) = A263979Quadrature.endpointSum m milli := by
   unfold endpointSum A263979Quadrature.endpointSum
   rw [ball_sum]
   congr 1
   funext n
   dsimp only
-  change realBall (if weightTable m n=0 then _ else _) = (if weightTable m n=0 then _ else _)
+  change qI (if weightTable m n=0 then _ else _) = (if weightTable m n=0 then _ else _)
   split_ifs with hw
   · rfl
   · rw [ball_scale,ball_sum]
     congr 2
     funext k
-    change realBall (if (n:ℚ)*panelLower k<64 then _ else _) = (if (n:ℚ)*panelLower k<64 then _ else _)
+    change qI (if (n:ℚ)*qH k<64 then _ else _) = (if (n:ℚ)*qH k<64 then _ else _)
     split_ifs with hk
     · apply ball_sample
     · rfl
@@ -2909,19 +2909,19 @@ private theorem sum_blocks (f : ℕ → Ball) (N : ℕ) :
   | succ n ih => rw [Nat.mul_succ,sum_add,ih]; rfl
 
 def numericalCell (m : Fin 3) (milli n k : ℕ) : Ball :=
-  if (n:ℚ)*panelLower k<64 then sampleBall m milli n k else zeroBall
+  if (n:ℚ)*qH k<64 then sampleBall m milli n k else zeroBall
 
-def fourCells (m : Fin 3) (milli n block : ℕ) : Ball :=
+def qA (m : Fin 3) (milli n block : ℕ) : Ball :=
   sumBallRange (fun k => numericalCell m milli n (4*block+k)) 4
 
 def blockAt (v : Fin 12 → Ball) (k : ℕ) : Ball := if hk : k<12 then v ⟨k,hk⟩ else zeroBall
 
-theorem shell_from_blocks (m : Fin 3) (milli n : ℕ) (v : Fin 12 → Ball) (w : Ball)
-    (ht : ∀ b : Fin 12, fourCells m milli n b.val = v b)
+theorem qC (m : Fin 3) (milli n : ℕ) (v : Fin 12 → Ball) (w : Ball)
+    (ht : ∀ b : Fin 12, qA m milli n b.val = v b)
     (hw : scale (sumBallRange (blockAt v) 12) (weightTable m n) = w)
     (hn : weightTable m n ≠ 0) :
-    weightedShellBall m milli n = w := by
-  unfold weightedShellBall
+    qB m milli n = w := by
+  unfold qB
   simp only [hn,if_false]
   change scale (sumBallRange (numericalCell m milli n) (4*12)) _ = _
   rw [sum_blocks]
@@ -2933,7 +2933,7 @@ theorem shell_from_blocks (m : Fin 3) (milli n : ℕ) (v : Fin 12 → Ball) (w :
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
 
-def fast56Shells : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2305109793818014973236959482873920257254214916737746103815132416,13881349551906741956056876877003008360014086786591086642938301464,97273387504640⟩,⟨465709259694316607079998713899192413672716080226789890281406208,-39768031310411338063276511389163931347985848046984525278302490368,66050750969600⟩,⟨0,0,0⟩,⟨1372453935411083590721430303233090263734087060885513095999225856,4394159187745993333379898202319599504569967818902155466650976256,45890715893760⟩,⟨467444805927437521037614054765045793877898633352805791401632888,976597696336927473126224158300507998075270198824381689412135432,328205229036216⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-539477794146487638903346180071053686730442729656965332467712,-556791556524981895804485823437563320953170419643717567643648,33245889560576⟩,⟨46864169430811742560807172325811365479669976728165149659036,41530402528772558656392880143394758078741171550156808602992,89237317284396⟩,⟨-5586270407753234368847283427969489041590324196308871417344,-4342184424501207337159543723122631665080028905829231967744,232923895070720⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1829510659283816327436628874696416158281280459654738648,1042457452580432122352359556770095838326662091931838424,2018057990656680⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨310927865309607555692582126457077350594197348941824,140144647663057235652642600487238447581428447182848,25314671460352⟩,⟨-36147881892725514667011794663734319053730692542384,-15235778222563873603518308347454224127270968340704,101340780543968⟩,⟨-1073078537203465995244045479733077492363051075840,-424761411616323584409709120952187653432664412416,68563201628160⟩,⟨0,0,0⟩,⟨5193395314702818549280225990588771916687310848,1832958981309005956257028378229972342405070848,176647128154112⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2053523709804734941349586934676139686412,570534743981332681059983482717646411520,1399578908369520⟩,⟨-122729592113468822194640606969394030080,-32707665164330613905556668163443768320,1460013077462016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3503658126730114356062994162217792,-831988422391711661660835966429856,641828393418672⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1592660052754389422704462659584,-341052204131209564945742036992,20903605829632⟩,⟨0,0,0⟩,⟨7905533079963469790164907008,1588881173323909081784688640,82960793696256⟩,⟨0,0,0⟩,⟨10040707478116339997589504,1901223836204770334343168,57780510326784⟩,⟨-397815588474167589477104,-73208733362392961393504,44487011980600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89363102221100646400,-15165881117302587392,155503143419904⟩,⟨-1397530351707820904,-231181399886870328,82893022220568⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨20087219850768,4197329521056,520418892402360⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,865578736401736⟩,⟨0,0,1297355790582528⟩,⟨0,0,0⟩,⟨0,0,1495034367934464⟩,⟨0,0,2772566010661536⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,777054516418048⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+def qG : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2305109793818014973236959482873920257254214916737746103815132416,13881349551906741956056876877003008360014086786591086642938301464,97273387504640⟩,⟨465709259694316607079998713899192413672716080226789890281406208,-39768031310411338063276511389163931347985848046984525278302490368,66050750969600⟩,⟨0,0,0⟩,⟨1372453935411083590721430303233090263734087060885513095999225856,4394159187745993333379898202319599504569967818902155466650976256,45890715893760⟩,⟨467444805927437521037614054765045793877898633352805791401632888,976597696336927473126224158300507998075270198824381689412135432,328205229036216⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-539477794146487638903346180071053686730442729656965332467712,-556791556524981895804485823437563320953170419643717567643648,33245889560576⟩,⟨46864169430811742560807172325811365479669976728165149659036,41530402528772558656392880143394758078741171550156808602992,89237317284396⟩,⟨-5586270407753234368847283427969489041590324196308871417344,-4342184424501207337159543723122631665080028905829231967744,232923895070720⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1829510659283816327436628874696416158281280459654738648,1042457452580432122352359556770095838326662091931838424,2018057990656680⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨310927865309607555692582126457077350594197348941824,140144647663057235652642600487238447581428447182848,25314671460352⟩,⟨-36147881892725514667011794663734319053730692542384,-15235778222563873603518308347454224127270968340704,101340780543968⟩,⟨-1073078537203465995244045479733077492363051075840,-424761411616323584409709120952187653432664412416,68563201628160⟩,⟨0,0,0⟩,⟨5193395314702818549280225990588771916687310848,1832958981309005956257028378229972342405070848,176647128154112⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2053523709804734941349586934676139686412,570534743981332681059983482717646411520,1399578908369520⟩,⟨-122729592113468822194640606969394030080,-32707665164330613905556668163443768320,1460013077462016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3503658126730114356062994162217792,-831988422391711661660835966429856,641828393418672⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1592660052754389422704462659584,-341052204131209564945742036992,20903605829632⟩,⟨0,0,0⟩,⟨7905533079963469790164907008,1588881173323909081784688640,82960793696256⟩,⟨0,0,0⟩,⟨10040707478116339997589504,1901223836204770334343168,57780510326784⟩,⟨-397815588474167589477104,-73208733362392961393504,44487011980600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89363102221100646400,-15165881117302587392,155503143419904⟩,⟨-1397530351707820904,-231181399886870328,82893022220568⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨20087219850768,4197329521056,520418892402360⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,865578736401736⟩,⟨0,0,1297355790582528⟩,⟨0,0,0⟩,⟨0,0,1495034367934464⟩,⟨0,0,2772566010661536⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,777054516418048⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
@@ -2942,49 +2942,49 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell0 : weightedShellBall 2 20567 0 = fast56Shells 0 := by decide +kernel
+private abbrev fast56Shell0 : qB 2 20567 0 = qG 0 := by decide +kernel
 
 private def fast56Blocks1 : Fin 12 → Ball := ![⟨8105388773312461139466860808722076840067466566983455708547739542,9090225938090725642350060111769025709600643268640963238247528762,3968⟩,⟨5259855815574266020953199656787728196676105640476962672841490636,-3790103532719507923888745008403645046203176022842630577399912165,5855⟩,⟨-17672754968884922483182325360838275508893562953423366587580778046,5756315776344921110004069156312855878183261955974517542124658791,12891⟩,⟨3881093359211169123919428538314047534534440405207074426675565087,-5289231610429529742902937814468045516513123928011025428892627257,6979⟩,⟨-202321788715607029594186979128782842435197599101594710353158922,-2304828694710644369096235864520996785094182250862034547142780440,90807⟩,⟨51959301678659098885013122767365352767471296823646451506691908,8179654430191011054092976250405340227363553102927798971457566,432264⟩,⟨502056052378534543360703575345742501551039847567474004086751,-220162297643735540640264516157285750465037510802140281791648,11439215⟩,⟨3316879483239788530598085341470477684756205970866406784,19267906633217126981381739416039510200428893768732032003,56768309⟩,⟨212368459658018543656946573379028275739538458431788,266863817416385404236115951252379101325138639430142,3194685718⟩,⟨-36910059726007340906276135340721629390088,12560041332666882826881802969967696295944,15243186242⟩,⟨-1660234778562894786749290868544,1596679610696822666900040283668,4338402617032⟩,⟨0,0,19961437626880⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block0 : fourCells 2 20567 1 0 = fast56Blocks1 0 := by decide +kernel
+private abbrev fast56Shell1Block0 : qA 2 20567 1 0 = fast56Blocks1 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block1 : fourCells 2 20567 1 1 = fast56Blocks1 1 := by decide +kernel
+private abbrev fast56Shell1Block1 : qA 2 20567 1 1 = fast56Blocks1 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block2 : fourCells 2 20567 1 2 = fast56Blocks1 2 := by decide +kernel
+private abbrev fast56Shell1Block2 : qA 2 20567 1 2 = fast56Blocks1 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block3 : fourCells 2 20567 1 3 = fast56Blocks1 3 := by decide +kernel
+private abbrev fast56Shell1Block3 : qA 2 20567 1 3 = fast56Blocks1 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block4 : fourCells 2 20567 1 4 = fast56Blocks1 4 := by decide +kernel
+private abbrev fast56Shell1Block4 : qA 2 20567 1 4 = fast56Blocks1 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block5 : fourCells 2 20567 1 5 = fast56Blocks1 5 := by decide +kernel
+private abbrev fast56Shell1Block5 : qA 2 20567 1 5 = fast56Blocks1 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block6 : fourCells 2 20567 1 6 = fast56Blocks1 6 := by decide +kernel
+private abbrev fast56Shell1Block6 : qA 2 20567 1 6 = fast56Blocks1 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block7 : fourCells 2 20567 1 7 = fast56Blocks1 7 := by decide +kernel
+private abbrev fast56Shell1Block7 : qA 2 20567 1 7 = fast56Blocks1 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block8 : fourCells 2 20567 1 8 = fast56Blocks1 8 := by decide +kernel
+private abbrev fast56Shell1Block8 : qA 2 20567 1 8 = fast56Blocks1 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block9 : fourCells 2 20567 1 9 = fast56Blocks1 9 := by decide +kernel
+private abbrev fast56Shell1Block9 : qA 2 20567 1 9 = fast56Blocks1 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block10 : fourCells 2 20567 1 10 = fast56Blocks1 10 := by decide +kernel
+private abbrev fast56Shell1Block10 : qA 2 20567 1 10 = fast56Blocks1 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1Block11 : fourCells 2 20567 1 11 = fast56Blocks1 11 := by decide +kernel
+private abbrev fast56Shell1Block11 : qA 2 20567 1 11 = fast56Blocks1 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell1 : weightedShellBall 2 20567 1 = fast56Shells 1 := by
-  apply shell_from_blocks 2 20567 1 fast56Blocks1 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell1 : qB 2 20567 1 = qG 1 := by
+  apply qC 2 20567 1 fast56Blocks1 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell1Block0
@@ -3009,44 +3009,44 @@ namespace A263979EndpointRuntime
 private def fast56Blocks2 : Fin 12 → Ball := ![⟨86291127112495256488419803485909846717225396883718552625617491,186344914765615016431610362972625861932302218865752393332695493,157⟩,⟨-63108311386739006537368202036955010364696059067640247165969561,-35652597660065119512645692870104525712312462989058892796819411,143⟩,⟨-25020621695404476479595882417933449044569153796134054376199107,5237514077742273907720872535403970845598877143422597156704818,1171⟩,⟨21701681392929450378528131619533944426092367464471687008063,-580739196002938919276980481207508888531010710078115596210589,5277⟩,⟨-3072714467249909266892092244176198495374806474282195744001,-5219619374745327645377270015121775008460780789987337319773,134033⟩,⟨207038973135331862538558222313152700415082910480019964,-61617518016338479796567477151334704174548676655818324,639159⟩,⟨2649605694351293227398024529057103315297311682752,-2679253751220958756732125051969141553165415154611,35043939⟩,⟨186121648894551971514673666486655758164,388482543123579169476993997146889700858,165237012⟩,⟨19690546779038614966968914492,16123237753726390002290590642,47091336416⟩,⟨0,0,210718348668⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block0 : fourCells 2 20567 2 0 = fast56Blocks2 0 := by decide +kernel
+private abbrev fast56Shell2Block0 : qA 2 20567 2 0 = fast56Blocks2 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block1 : fourCells 2 20567 2 1 = fast56Blocks2 1 := by decide +kernel
+private abbrev fast56Shell2Block1 : qA 2 20567 2 1 = fast56Blocks2 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block2 : fourCells 2 20567 2 2 = fast56Blocks2 2 := by decide +kernel
+private abbrev fast56Shell2Block2 : qA 2 20567 2 2 = fast56Blocks2 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block3 : fourCells 2 20567 2 3 = fast56Blocks2 3 := by decide +kernel
+private abbrev fast56Shell2Block3 : qA 2 20567 2 3 = fast56Blocks2 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block4 : fourCells 2 20567 2 4 = fast56Blocks2 4 := by decide +kernel
+private abbrev fast56Shell2Block4 : qA 2 20567 2 4 = fast56Blocks2 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block5 : fourCells 2 20567 2 5 = fast56Blocks2 5 := by decide +kernel
+private abbrev fast56Shell2Block5 : qA 2 20567 2 5 = fast56Blocks2 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block6 : fourCells 2 20567 2 6 = fast56Blocks2 6 := by decide +kernel
+private abbrev fast56Shell2Block6 : qA 2 20567 2 6 = fast56Blocks2 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block7 : fourCells 2 20567 2 7 = fast56Blocks2 7 := by decide +kernel
+private abbrev fast56Shell2Block7 : qA 2 20567 2 7 = fast56Blocks2 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block8 : fourCells 2 20567 2 8 = fast56Blocks2 8 := by decide +kernel
+private abbrev fast56Shell2Block8 : qA 2 20567 2 8 = fast56Blocks2 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block9 : fourCells 2 20567 2 9 = fast56Blocks2 9 := by decide +kernel
+private abbrev fast56Shell2Block9 : qA 2 20567 2 9 = fast56Blocks2 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block10 : fourCells 2 20567 2 10 = fast56Blocks2 10 := by decide +kernel
+private abbrev fast56Shell2Block10 : qA 2 20567 2 10 = fast56Blocks2 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2Block11 : fourCells 2 20567 2 11 = fast56Blocks2 11 := by decide +kernel
+private abbrev fast56Shell2Block11 : qA 2 20567 2 11 = fast56Blocks2 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell2 : weightedShellBall 2 20567 2 = fast56Shells 2 := by
-  apply shell_from_blocks 2 20567 2 fast56Blocks2 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell2 : qB 2 20567 2 = qG 2 := by
+  apply qC 2 20567 2 fast56Blocks2 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell2Block0
@@ -3063,7 +3063,7 @@ private abbrev fast56Shell2 : weightedShellBall 2 20567 2 = fast56Shells 2 := by
   · exact fast56Shell2Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell3 : weightedShellBall 2 20567 3 = fast56Shells 3 := by decide +kernel
+private abbrev fast56Shell3 : qB 2 20567 3 = qG 3 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -3074,44 +3074,44 @@ namespace A263979EndpointRuntime
 private def fast56Blocks4 : Fin 12 → Ball := ![⟨90220700625554993964255294363747363215209607704415115022086,267635321989591958319233095654793712552757127630488472852986,79⟩,⟨-6399519873436135029266943869984423281846107339499510315956,522328557138994136322251350941096480918393241265421926203,127⟩,⟨-53239411263439407340191910394132573634420915918910241400,40544255421762734673013651065442829190883305368950389013,1676⟩,⟨-947079661997918570126488346230209123038622059610127,-2190677366971741133568748222447426209469773086663682,7750⟩,⟨-32862588240057888572676734202937501994638533859,-25559804184249146352752250022565535357409380448,409919⟩,⟨4018213008608921652658411759426360478,-2550554028171836360412288110746301538,1858637⟩,⟨151100394034892111132494512,-237130206641999716840453700,516491175⟩,⟨0,0,2282177652⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block0 : fourCells 2 20567 4 0 = fast56Blocks4 0 := by decide +kernel
+private abbrev fast56Shell4Block0 : qA 2 20567 4 0 = fast56Blocks4 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block1 : fourCells 2 20567 4 1 = fast56Blocks4 1 := by decide +kernel
+private abbrev fast56Shell4Block1 : qA 2 20567 4 1 = fast56Blocks4 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block2 : fourCells 2 20567 4 2 = fast56Blocks4 2 := by decide +kernel
+private abbrev fast56Shell4Block2 : qA 2 20567 4 2 = fast56Blocks4 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block3 : fourCells 2 20567 4 3 = fast56Blocks4 3 := by decide +kernel
+private abbrev fast56Shell4Block3 : qA 2 20567 4 3 = fast56Blocks4 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block4 : fourCells 2 20567 4 4 = fast56Blocks4 4 := by decide +kernel
+private abbrev fast56Shell4Block4 : qA 2 20567 4 4 = fast56Blocks4 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block5 : fourCells 2 20567 4 5 = fast56Blocks4 5 := by decide +kernel
+private abbrev fast56Shell4Block5 : qA 2 20567 4 5 = fast56Blocks4 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block6 : fourCells 2 20567 4 6 = fast56Blocks4 6 := by decide +kernel
+private abbrev fast56Shell4Block6 : qA 2 20567 4 6 = fast56Blocks4 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block7 : fourCells 2 20567 4 7 = fast56Blocks4 7 := by decide +kernel
+private abbrev fast56Shell4Block7 : qA 2 20567 4 7 = fast56Blocks4 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block8 : fourCells 2 20567 4 8 = fast56Blocks4 8 := by decide +kernel
+private abbrev fast56Shell4Block8 : qA 2 20567 4 8 = fast56Blocks4 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block9 : fourCells 2 20567 4 9 = fast56Blocks4 9 := by decide +kernel
+private abbrev fast56Shell4Block9 : qA 2 20567 4 9 = fast56Blocks4 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block10 : fourCells 2 20567 4 10 = fast56Blocks4 10 := by decide +kernel
+private abbrev fast56Shell4Block10 : qA 2 20567 4 10 = fast56Blocks4 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4Block11 : fourCells 2 20567 4 11 = fast56Blocks4 11 := by decide +kernel
+private abbrev fast56Shell4Block11 : qA 2 20567 4 11 = fast56Blocks4 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell4 : weightedShellBall 2 20567 4 = fast56Shells 4 := by
-  apply shell_from_blocks 2 20567 4 fast56Blocks4 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell4 : qB 2 20567 4 = qG 4 := by
+  apply qC 2 20567 4 fast56Blocks4 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell4Block0
@@ -3136,44 +3136,44 @@ namespace A263979EndpointRuntime
 private def fast56Blocks5 : Fin 12 → Ball := ![⟨5021736333462758776090935441127753548626508951585730159883,10374339582541895853814626084191813704873795471717677171721,80⟩,⟨-50113772278897558243246115486046898759209507429912211855,12270002120700428292520716239852662569532074664692484333,134⟩,⟨-74808112829593793883928187571934645768497645085081288,75690903520137080507448917105102392556069200396499721,2125⟩,⟨-77779579151955130963394717186141128643413535634,-137210191695384479233516535665519987603793142198,9807⟩,⟨-98190222865368113847750499053552793428464,-63893357170120928460704375448894310678150,773138⟩,⟨20122444519611330588005594090,-14449015845907978977049326073,3440525⟩,⟨1365414045030555,-2360147797542961,2188342646⟩,⟨0,0,1298085304⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block0 : fourCells 2 20567 5 0 = fast56Blocks5 0 := by decide +kernel
+private abbrev fast56Shell5Block0 : qA 2 20567 5 0 = fast56Blocks5 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block1 : fourCells 2 20567 5 1 = fast56Blocks5 1 := by decide +kernel
+private abbrev fast56Shell5Block1 : qA 2 20567 5 1 = fast56Blocks5 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block2 : fourCells 2 20567 5 2 = fast56Blocks5 2 := by decide +kernel
+private abbrev fast56Shell5Block2 : qA 2 20567 5 2 = fast56Blocks5 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block3 : fourCells 2 20567 5 3 = fast56Blocks5 3 := by decide +kernel
+private abbrev fast56Shell5Block3 : qA 2 20567 5 3 = fast56Blocks5 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block4 : fourCells 2 20567 5 4 = fast56Blocks5 4 := by decide +kernel
+private abbrev fast56Shell5Block4 : qA 2 20567 5 4 = fast56Blocks5 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block5 : fourCells 2 20567 5 5 = fast56Blocks5 5 := by decide +kernel
+private abbrev fast56Shell5Block5 : qA 2 20567 5 5 = fast56Blocks5 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block6 : fourCells 2 20567 5 6 = fast56Blocks5 6 := by decide +kernel
+private abbrev fast56Shell5Block6 : qA 2 20567 5 6 = fast56Blocks5 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block7 : fourCells 2 20567 5 7 = fast56Blocks5 7 := by decide +kernel
+private abbrev fast56Shell5Block7 : qA 2 20567 5 7 = fast56Blocks5 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block8 : fourCells 2 20567 5 8 = fast56Blocks5 8 := by decide +kernel
+private abbrev fast56Shell5Block8 : qA 2 20567 5 8 = fast56Blocks5 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block9 : fourCells 2 20567 5 9 = fast56Blocks5 9 := by decide +kernel
+private abbrev fast56Shell5Block9 : qA 2 20567 5 9 = fast56Blocks5 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block10 : fourCells 2 20567 5 10 = fast56Blocks5 10 := by decide +kernel
+private abbrev fast56Shell5Block10 : qA 2 20567 5 10 = fast56Blocks5 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5Block11 : fourCells 2 20567 5 11 = fast56Blocks5 11 := by decide +kernel
+private abbrev fast56Shell5Block11 : qA 2 20567 5 11 = fast56Blocks5 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell5 : weightedShellBall 2 20567 5 = fast56Shells 5 := by
-  apply shell_from_blocks 2 20567 5 fast56Blocks5 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell5 : qB 2 20567 5 = qG 5 := by
+  apply qC 2 20567 5 fast56Blocks5 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell5Block0
@@ -3190,10 +3190,10 @@ private abbrev fast56Shell5 : weightedShellBall 2 20567 5 = fast56Shells 5 := by
   · exact fast56Shell5Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell6 : weightedShellBall 2 20567 6 = fast56Shells 6 := by decide +kernel
+private abbrev fast56Shell6 : qB 2 20567 6 = qG 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell7 : weightedShellBall 2 20567 7 = fast56Shells 7 := by decide +kernel
+private abbrev fast56Shell7 : qB 2 20567 7 = qG 7 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -3204,44 +3204,44 @@ namespace A263979EndpointRuntime
 private def fast56Blocks8 : Fin 12 → Ball := ![⟨514508909916119727346602532971769038900514992294866615,530984548109117707009452977793182454397620095085157725,87⟩,⟨-22793129737787334182875635807729530177368188421586,13258546623755800735062438834228373507090674220163,158⟩,⟨-237378683273562698028151424123376144624763551,393992553462555017159902731053362482482478812,4886⟩,⟨-33242697610051215346055032242438962,-40742874821484899687402569853451428,22322⟩,⟨-2799328155107640422220829,-1347179548873731266024474,6034058⟩,⟨0,0,25644240⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block0 : fourCells 2 20567 8 0 = fast56Blocks8 0 := by decide +kernel
+private abbrev fast56Shell8Block0 : qA 2 20567 8 0 = fast56Blocks8 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block1 : fourCells 2 20567 8 1 = fast56Blocks8 1 := by decide +kernel
+private abbrev fast56Shell8Block1 : qA 2 20567 8 1 = fast56Blocks8 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block2 : fourCells 2 20567 8 2 = fast56Blocks8 2 := by decide +kernel
+private abbrev fast56Shell8Block2 : qA 2 20567 8 2 = fast56Blocks8 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block3 : fourCells 2 20567 8 3 = fast56Blocks8 3 := by decide +kernel
+private abbrev fast56Shell8Block3 : qA 2 20567 8 3 = fast56Blocks8 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block4 : fourCells 2 20567 8 4 = fast56Blocks8 4 := by decide +kernel
+private abbrev fast56Shell8Block4 : qA 2 20567 8 4 = fast56Blocks8 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block5 : fourCells 2 20567 8 5 = fast56Blocks8 5 := by decide +kernel
+private abbrev fast56Shell8Block5 : qA 2 20567 8 5 = fast56Blocks8 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block6 : fourCells 2 20567 8 6 = fast56Blocks8 6 := by decide +kernel
+private abbrev fast56Shell8Block6 : qA 2 20567 8 6 = fast56Blocks8 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block7 : fourCells 2 20567 8 7 = fast56Blocks8 7 := by decide +kernel
+private abbrev fast56Shell8Block7 : qA 2 20567 8 7 = fast56Blocks8 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block8 : fourCells 2 20567 8 8 = fast56Blocks8 8 := by decide +kernel
+private abbrev fast56Shell8Block8 : qA 2 20567 8 8 = fast56Blocks8 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block9 : fourCells 2 20567 8 9 = fast56Blocks8 9 := by decide +kernel
+private abbrev fast56Shell8Block9 : qA 2 20567 8 9 = fast56Blocks8 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block10 : fourCells 2 20567 8 10 = fast56Blocks8 10 := by decide +kernel
+private abbrev fast56Shell8Block10 : qA 2 20567 8 10 = fast56Blocks8 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8Block11 : fourCells 2 20567 8 11 = fast56Blocks8 11 := by decide +kernel
+private abbrev fast56Shell8Block11 : qA 2 20567 8 11 = fast56Blocks8 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell8 : weightedShellBall 2 20567 8 = fast56Shells 8 := by
-  apply shell_from_blocks 2 20567 8 fast56Blocks8 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell8 : qB 2 20567 8 = qG 8 := by
+  apply qC 2 20567 8 fast56Blocks8 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell8Block0
@@ -3260,44 +3260,44 @@ private abbrev fast56Shell8 : weightedShellBall 2 20567 8 = fast56Shells 8 := by
 private def fast56Blocks9 : Fin 12 → Ball := ![⟨22045978611991159325297686638250920253458149909310593,19536576700751344858142475111316516216457983026394607,90⟩,⟨-177934405095319527366550390139140118456645980263,118119246021631039682305685104061788289991623008,180⟩,⟨-365195385917676390334465414035669281546390,675369833570005127519666154190208861231169,6638⟩,⟨-2475792805291116106852244567897,-2845055188149498793671406057180,30185⟩,⟨-8760335378646277844,-3961807192055457176,12353008⟩,⟨0,0,29588838⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block0 : fourCells 2 20567 9 0 = fast56Blocks9 0 := by decide +kernel
+private abbrev fast56Shell9Block0 : qA 2 20567 9 0 = fast56Blocks9 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block1 : fourCells 2 20567 9 1 = fast56Blocks9 1 := by decide +kernel
+private abbrev fast56Shell9Block1 : qA 2 20567 9 1 = fast56Blocks9 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block2 : fourCells 2 20567 9 2 = fast56Blocks9 2 := by decide +kernel
+private abbrev fast56Shell9Block2 : qA 2 20567 9 2 = fast56Blocks9 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block3 : fourCells 2 20567 9 3 = fast56Blocks9 3 := by decide +kernel
+private abbrev fast56Shell9Block3 : qA 2 20567 9 3 = fast56Blocks9 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block4 : fourCells 2 20567 9 4 = fast56Blocks9 4 := by decide +kernel
+private abbrev fast56Shell9Block4 : qA 2 20567 9 4 = fast56Blocks9 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block5 : fourCells 2 20567 9 5 = fast56Blocks9 5 := by decide +kernel
+private abbrev fast56Shell9Block5 : qA 2 20567 9 5 = fast56Blocks9 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block6 : fourCells 2 20567 9 6 = fast56Blocks9 6 := by decide +kernel
+private abbrev fast56Shell9Block6 : qA 2 20567 9 6 = fast56Blocks9 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block7 : fourCells 2 20567 9 7 = fast56Blocks9 7 := by decide +kernel
+private abbrev fast56Shell9Block7 : qA 2 20567 9 7 = fast56Blocks9 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block8 : fourCells 2 20567 9 8 = fast56Blocks9 8 := by decide +kernel
+private abbrev fast56Shell9Block8 : qA 2 20567 9 8 = fast56Blocks9 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block9 : fourCells 2 20567 9 9 = fast56Blocks9 9 := by decide +kernel
+private abbrev fast56Shell9Block9 : qA 2 20567 9 9 = fast56Blocks9 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block10 : fourCells 2 20567 9 10 = fast56Blocks9 10 := by decide +kernel
+private abbrev fast56Shell9Block10 : qA 2 20567 9 10 = fast56Blocks9 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9Block11 : fourCells 2 20567 9 11 = fast56Blocks9 11 := by decide +kernel
+private abbrev fast56Shell9Block11 : qA 2 20567 9 11 = fast56Blocks9 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell9 : weightedShellBall 2 20567 9 = fast56Shells 9 := by
-  apply shell_from_blocks 2 20567 9 fast56Blocks9 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell9 : qB 2 20567 9 = qG 9 := by
+  apply qC 2 20567 9 fast56Blocks9 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell9Block0
@@ -3319,47 +3319,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast56Blocks10 : Fin 12 → Ball := ![⟨928333266812564191096115363094375362834023282867605,721587408641303159397709191572873716472309171560455,93⟩,⟨-1403445784380332187126946370097506286671139838,1032955759447803616169036206341126304193611755,184⟩,⟨-572384859490848421113917457961205391352,1160874496091146361148441685173332687114,9110⟩,⟨-184863545114169322053208460,-201837590877314998729223509,41223⟩,⟨-27680278515876,-11889180522336,25557425⟩,⟨0,0,13099485⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zu : Fin 12 → Ball := ![⟨928333266812564191096115363094375362834023282867605,721587408641303159397709191572873716472309171560455,93⟩,⟨-1403445784380332187126946370097506286671139838,1032955759447803616169036206341126304193611755,184⟩,⟨-572384859490848421113917457961205391352,1160874496091146361148441685173332687114,9110⟩,⟨-184863545114169322053208460,-201837590877314998729223509,41223⟩,⟨-27680278515876,-11889180522336,25557425⟩,⟨0,0,13099485⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block0 : fourCells 2 20567 10 0 = fast56Blocks10 0 := by decide +kernel
+private abbrev fast56Shell10Block0 : qA 2 20567 10 0 = zu 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block1 : fourCells 2 20567 10 1 = fast56Blocks10 1 := by decide +kernel
+private abbrev fast56Shell10Block1 : qA 2 20567 10 1 = zu 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block2 : fourCells 2 20567 10 2 = fast56Blocks10 2 := by decide +kernel
+private abbrev fast56Shell10Block2 : qA 2 20567 10 2 = zu 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block3 : fourCells 2 20567 10 3 = fast56Blocks10 3 := by decide +kernel
+private abbrev fast56Shell10Block3 : qA 2 20567 10 3 = zu 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block4 : fourCells 2 20567 10 4 = fast56Blocks10 4 := by decide +kernel
+private abbrev fast56Shell10Block4 : qA 2 20567 10 4 = zu 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block5 : fourCells 2 20567 10 5 = fast56Blocks10 5 := by decide +kernel
+private abbrev fast56Shell10Block5 : qA 2 20567 10 5 = zu 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block6 : fourCells 2 20567 10 6 = fast56Blocks10 6 := by decide +kernel
+private abbrev fast56Shell10Block6 : qA 2 20567 10 6 = zu 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block7 : fourCells 2 20567 10 7 = fast56Blocks10 7 := by decide +kernel
+private abbrev fast56Shell10Block7 : qA 2 20567 10 7 = zu 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block8 : fourCells 2 20567 10 8 = fast56Blocks10 8 := by decide +kernel
+private abbrev fast56Shell10Block8 : qA 2 20567 10 8 = zu 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block9 : fourCells 2 20567 10 9 = fast56Blocks10 9 := by decide +kernel
+private abbrev fast56Shell10Block9 : qA 2 20567 10 9 = zu 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block10 : fourCells 2 20567 10 10 = fast56Blocks10 10 := by decide +kernel
+private abbrev fast56Shell10Block10 : qA 2 20567 10 10 = zu 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10Block11 : fourCells 2 20567 10 11 = fast56Blocks10 11 := by decide +kernel
+private abbrev fast56Shell10Block11 : qA 2 20567 10 11 = zu 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell10 : weightedShellBall 2 20567 10 = fast56Shells 10 := by
-  apply shell_from_blocks 2 20567 10 fast56Blocks10 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell10 : qB 2 20567 10 = qG 10 := by
+  apply qC 2 20567 10 zu _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell10Block0
@@ -3376,52 +3376,52 @@ private abbrev fast56Shell10 : weightedShellBall 2 20567 10 = fast56Shells 10 :=
   · exact fast56Shell10Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell11 : weightedShellBall 2 20567 11 = fast56Shells 11 := by decide +kernel
+private abbrev fast56Shell11 : qB 2 20567 11 = qG 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell12 : weightedShellBall 2 20567 12 = fast56Shells 12 := by decide +kernel
+private abbrev fast56Shell12 : qB 2 20567 12 = qG 12 := by decide +kernel
 
-private def fast56Blocks13 : Fin 12 → Ball := ![⟨66178412319550150872461423073971293701167111449,37708540698090260682868386579937250630098435919,109⟩,⟨-728045984426355725047368796018192104571,661545764713415996911706223538994744281,242⟩,⟨-2405460674617905734456808641297,6035813147645492080938332760910,24688⟩,⟨-78650089146490,-77263855743427,109792⟩,⟨0,0,72863854⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zt : Fin 12 → Ball := ![⟨66178412319550150872461423073971293701167111449,37708540698090260682868386579937250630098435919,109⟩,⟨-728045984426355725047368796018192104571,661545764713415996911706223538994744281,242⟩,⟨-2405460674617905734456808641297,6035813147645492080938332760910,24688⟩,⟨-78650089146490,-77263855743427,109792⟩,⟨0,0,72863854⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block0 : fourCells 2 20567 13 0 = fast56Blocks13 0 := by decide +kernel
+private abbrev fast56Shell13Block0 : qA 2 20567 13 0 = zt 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block1 : fourCells 2 20567 13 1 = fast56Blocks13 1 := by decide +kernel
+private abbrev fast56Shell13Block1 : qA 2 20567 13 1 = zt 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block2 : fourCells 2 20567 13 2 = fast56Blocks13 2 := by decide +kernel
+private abbrev fast56Shell13Block2 : qA 2 20567 13 2 = zt 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block3 : fourCells 2 20567 13 3 = fast56Blocks13 3 := by decide +kernel
+private abbrev fast56Shell13Block3 : qA 2 20567 13 3 = zt 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block4 : fourCells 2 20567 13 4 = fast56Blocks13 4 := by decide +kernel
+private abbrev fast56Shell13Block4 : qA 2 20567 13 4 = zt 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block5 : fourCells 2 20567 13 5 = fast56Blocks13 5 := by decide +kernel
+private abbrev fast56Shell13Block5 : qA 2 20567 13 5 = zt 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block6 : fourCells 2 20567 13 6 = fast56Blocks13 6 := by decide +kernel
+private abbrev fast56Shell13Block6 : qA 2 20567 13 6 = zt 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block7 : fourCells 2 20567 13 7 = fast56Blocks13 7 := by decide +kernel
+private abbrev fast56Shell13Block7 : qA 2 20567 13 7 = zt 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block8 : fourCells 2 20567 13 8 = fast56Blocks13 8 := by decide +kernel
+private abbrev fast56Shell13Block8 : qA 2 20567 13 8 = zt 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block9 : fourCells 2 20567 13 9 = fast56Blocks13 9 := by decide +kernel
+private abbrev fast56Shell13Block9 : qA 2 20567 13 9 = zt 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block10 : fourCells 2 20567 13 10 = fast56Blocks13 10 := by decide +kernel
+private abbrev fast56Shell13Block10 : qA 2 20567 13 10 = zt 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13Block11 : fourCells 2 20567 13 11 = fast56Blocks13 11 := by decide +kernel
+private abbrev fast56Shell13Block11 : qA 2 20567 13 11 = zt 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell13 : weightedShellBall 2 20567 13 = fast56Shells 13 := by
-  apply shell_from_blocks 2 20567 13 fast56Blocks13 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell13 : qB 2 20567 13 = qG 13 := by
+  apply qC 2 20567 13 zt _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell13Block0
@@ -3438,10 +3438,10 @@ private abbrev fast56Shell13 : weightedShellBall 2 20567 13 = fast56Shells 13 :=
   · exact fast56Shell13Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell14 : weightedShellBall 2 20567 14 = fast56Shells 14 := by decide +kernel
+private abbrev fast56Shell14 : qB 2 20567 14 = qG 14 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell15 : weightedShellBall 2 20567 15 = fast56Shells 15 := by decide +kernel
+private abbrev fast56Shell15 : qB 2 20567 15 = qG 15 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -3449,47 +3449,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast56Blocks16 : Fin 12 → Ball := ![⟨4633186241040864574645223489203039790756112,2088317984864158020510930004723087037035446,135⟩,⟨-403449587359371358999318121347627,418043085597247791632258828413842,338⟩,⟨-11114079846061754405344,32474509832379910707919,70232⟩,⟨0,0,306513⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zs : Fin 12 → Ball := ![⟨4633186241040864574645223489203039790756112,2088317984864158020510930004723087037035446,135⟩,⟨-403449587359371358999318121347627,418043085597247791632258828413842,338⟩,⟨-11114079846061754405344,32474509832379910707919,70232⟩,⟨0,0,306513⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block0 : fourCells 2 20567 16 0 = fast56Blocks16 0 := by decide +kernel
+private abbrev fast56Shell16Block0 : qA 2 20567 16 0 = zs 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block1 : fourCells 2 20567 16 1 = fast56Blocks16 1 := by decide +kernel
+private abbrev fast56Shell16Block1 : qA 2 20567 16 1 = zs 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block2 : fourCells 2 20567 16 2 = fast56Blocks16 2 := by decide +kernel
+private abbrev fast56Shell16Block2 : qA 2 20567 16 2 = zs 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block3 : fourCells 2 20567 16 3 = fast56Blocks16 3 := by decide +kernel
+private abbrev fast56Shell16Block3 : qA 2 20567 16 3 = zs 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block4 : fourCells 2 20567 16 4 = fast56Blocks16 4 := by decide +kernel
+private abbrev fast56Shell16Block4 : qA 2 20567 16 4 = zs 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block5 : fourCells 2 20567 16 5 = fast56Blocks16 5 := by decide +kernel
+private abbrev fast56Shell16Block5 : qA 2 20567 16 5 = zs 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block6 : fourCells 2 20567 16 6 = fast56Blocks16 6 := by decide +kernel
+private abbrev fast56Shell16Block6 : qA 2 20567 16 6 = zs 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block7 : fourCells 2 20567 16 7 = fast56Blocks16 7 := by decide +kernel
+private abbrev fast56Shell16Block7 : qA 2 20567 16 7 = zs 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block8 : fourCells 2 20567 16 8 = fast56Blocks16 8 := by decide +kernel
+private abbrev fast56Shell16Block8 : qA 2 20567 16 8 = zs 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block9 : fourCells 2 20567 16 9 = fast56Blocks16 9 := by decide +kernel
+private abbrev fast56Shell16Block9 : qA 2 20567 16 9 = zs 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block10 : fourCells 2 20567 16 10 = fast56Blocks16 10 := by decide +kernel
+private abbrev fast56Shell16Block10 : qA 2 20567 16 10 = zs 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16Block11 : fourCells 2 20567 16 11 = fast56Blocks16 11 := by decide +kernel
+private abbrev fast56Shell16Block11 : qA 2 20567 16 11 = zs 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell16 : weightedShellBall 2 20567 16 = fast56Shells 16 := by
-  apply shell_from_blocks 2 20567 16 fast56Blocks16 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell16 : qB 2 20567 16 = qG 16 := by
+  apply qC 2 20567 16 zs _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell16Block0
@@ -3505,47 +3505,47 @@ private abbrev fast56Shell16 : weightedShellBall 2 20567 16 = fast56Shells 16 :=
   · exact fast56Shell16Block10
   · exact fast56Shell16Block11
 
-private def fast56Blocks17 : Fin 12 → Ball := ![⟨191076503064441636795708806510176508579213,80535817636326059198584612748040274030305,146⟩,⟨-3351408540604376621621433625704,3591439141872758932967556678993,381⟩,⟨-18797735482700565467,57273573396152047154,100288⟩,⟨0,0,434869⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zr : Fin 12 → Ball := ![⟨191076503064441636795708806510176508579213,80535817636326059198584612748040274030305,146⟩,⟨-3351408540604376621621433625704,3591439141872758932967556678993,381⟩,⟨-18797735482700565467,57273573396152047154,100288⟩,⟨0,0,434869⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block0 : fourCells 2 20567 17 0 = fast56Blocks17 0 := by decide +kernel
+private abbrev fast56Shell17Block0 : qA 2 20567 17 0 = zr 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block1 : fourCells 2 20567 17 1 = fast56Blocks17 1 := by decide +kernel
+private abbrev fast56Shell17Block1 : qA 2 20567 17 1 = zr 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block2 : fourCells 2 20567 17 2 = fast56Blocks17 2 := by decide +kernel
+private abbrev fast56Shell17Block2 : qA 2 20567 17 2 = zr 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block3 : fourCells 2 20567 17 3 = fast56Blocks17 3 := by decide +kernel
+private abbrev fast56Shell17Block3 : qA 2 20567 17 3 = zr 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block4 : fourCells 2 20567 17 4 = fast56Blocks17 4 := by decide +kernel
+private abbrev fast56Shell17Block4 : qA 2 20567 17 4 = zr 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block5 : fourCells 2 20567 17 5 = fast56Blocks17 5 := by decide +kernel
+private abbrev fast56Shell17Block5 : qA 2 20567 17 5 = zr 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block6 : fourCells 2 20567 17 6 = fast56Blocks17 6 := by decide +kernel
+private abbrev fast56Shell17Block6 : qA 2 20567 17 6 = zr 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block7 : fourCells 2 20567 17 7 = fast56Blocks17 7 := by decide +kernel
+private abbrev fast56Shell17Block7 : qA 2 20567 17 7 = zr 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block8 : fourCells 2 20567 17 8 = fast56Blocks17 8 := by decide +kernel
+private abbrev fast56Shell17Block8 : qA 2 20567 17 8 = zr 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block9 : fourCells 2 20567 17 9 = fast56Blocks17 9 := by decide +kernel
+private abbrev fast56Shell17Block9 : qA 2 20567 17 9 = zr 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block10 : fourCells 2 20567 17 10 = fast56Blocks17 10 := by decide +kernel
+private abbrev fast56Shell17Block10 : qA 2 20567 17 10 = zr 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17Block11 : fourCells 2 20567 17 11 = fast56Blocks17 11 := by decide +kernel
+private abbrev fast56Shell17Block11 : qA 2 20567 17 11 = zr 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell17 : weightedShellBall 2 20567 17 = fast56Shells 17 := by
-  apply shell_from_blocks 2 20567 17 fast56Blocks17 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell17 : qB 2 20567 17 = qG 17 := by
+  apply qC 2 20567 17 zr _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell17Block0
@@ -3561,47 +3561,47 @@ private abbrev fast56Shell17 : weightedShellBall 2 20567 17 = fast56Shells 17 :=
   · exact fast56Shell17Block10
   · exact fast56Shell17Block11
 
-private def fast56Blocks18 : Fin 12 → Ball := ![⟨7887447592424942139260174567274389462481,3122123178508714422426336930057476047877,160⟩,⟨-27970426648483603199498540440,30886401748637190757648686092,434⟩,⟨-31993074659561376,101294366396867152,143622⟩,⟨0,0,359744⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zq : Fin 12 → Ball := ![⟨7887447592424942139260174567274389462481,3122123178508714422426336930057476047877,160⟩,⟨-27970426648483603199498540440,30886401748637190757648686092,434⟩,⟨-31993074659561376,101294366396867152,143622⟩,⟨0,0,359744⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block0 : fourCells 2 20567 18 0 = fast56Blocks18 0 := by decide +kernel
+private abbrev fast56Shell18Block0 : qA 2 20567 18 0 = zq 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block1 : fourCells 2 20567 18 1 = fast56Blocks18 1 := by decide +kernel
+private abbrev fast56Shell18Block1 : qA 2 20567 18 1 = zq 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block2 : fourCells 2 20567 18 2 = fast56Blocks18 2 := by decide +kernel
+private abbrev fast56Shell18Block2 : qA 2 20567 18 2 = zq 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block3 : fourCells 2 20567 18 3 = fast56Blocks18 3 := by decide +kernel
+private abbrev fast56Shell18Block3 : qA 2 20567 18 3 = zq 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block4 : fourCells 2 20567 18 4 = fast56Blocks18 4 := by decide +kernel
+private abbrev fast56Shell18Block4 : qA 2 20567 18 4 = zq 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block5 : fourCells 2 20567 18 5 = fast56Blocks18 5 := by decide +kernel
+private abbrev fast56Shell18Block5 : qA 2 20567 18 5 = zq 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block6 : fourCells 2 20567 18 6 = fast56Blocks18 6 := by decide +kernel
+private abbrev fast56Shell18Block6 : qA 2 20567 18 6 = zq 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block7 : fourCells 2 20567 18 7 = fast56Blocks18 7 := by decide +kernel
+private abbrev fast56Shell18Block7 : qA 2 20567 18 7 = zq 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block8 : fourCells 2 20567 18 8 = fast56Blocks18 8 := by decide +kernel
+private abbrev fast56Shell18Block8 : qA 2 20567 18 8 = zq 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block9 : fourCells 2 20567 18 9 = fast56Blocks18 9 := by decide +kernel
+private abbrev fast56Shell18Block9 : qA 2 20567 18 9 = zq 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block10 : fourCells 2 20567 18 10 = fast56Blocks18 10 := by decide +kernel
+private abbrev fast56Shell18Block10 : qA 2 20567 18 10 = zq 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18Block11 : fourCells 2 20567 18 11 = fast56Blocks18 11 := by decide +kernel
+private abbrev fast56Shell18Block11 : qA 2 20567 18 11 = zq 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell18 : weightedShellBall 2 20567 18 = fast56Shells 18 := by
-  apply shell_from_blocks 2 20567 18 fast56Blocks18 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell18 : qB 2 20567 18 = qG 18 := by
+  apply qC 2 20567 18 zq _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell18Block0
@@ -3618,7 +3618,7 @@ private abbrev fast56Shell18 : weightedShellBall 2 20567 18 = fast56Shells 18 :=
   · exact fast56Shell18Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell19 : weightedShellBall 2 20567 19 = fast56Shells 19 := by decide +kernel
+private abbrev fast56Shell19 : qB 2 20567 19 = qG 19 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -3626,47 +3626,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast56Blocks20 : Fin 12 → Ball := ![⟨13485054645662844035700745493061123960,4759420480897733507003004611985050338,196⟩,⟨-1972238256819662001549272,2292361810421097277212003,570⟩,⟨-94188277001,319238990971,296980⟩,⟨0,0,160932⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zp : Fin 12 → Ball := ![⟨13485054645662844035700745493061123960,4759420480897733507003004611985050338,196⟩,⟨-1972238256819662001549272,2292361810421097277212003,570⟩,⟨-94188277001,319238990971,296980⟩,⟨0,0,160932⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block0 : fourCells 2 20567 20 0 = fast56Blocks20 0 := by decide +kernel
+private abbrev fast56Shell20Block0 : qA 2 20567 20 0 = zp 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block1 : fourCells 2 20567 20 1 = fast56Blocks20 1 := by decide +kernel
+private abbrev fast56Shell20Block1 : qA 2 20567 20 1 = zp 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block2 : fourCells 2 20567 20 2 = fast56Blocks20 2 := by decide +kernel
+private abbrev fast56Shell20Block2 : qA 2 20567 20 2 = zp 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block3 : fourCells 2 20567 20 3 = fast56Blocks20 3 := by decide +kernel
+private abbrev fast56Shell20Block3 : qA 2 20567 20 3 = zp 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block4 : fourCells 2 20567 20 4 = fast56Blocks20 4 := by decide +kernel
+private abbrev fast56Shell20Block4 : qA 2 20567 20 4 = zp 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block5 : fourCells 2 20567 20 5 = fast56Blocks20 5 := by decide +kernel
+private abbrev fast56Shell20Block5 : qA 2 20567 20 5 = zp 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block6 : fourCells 2 20567 20 6 = fast56Blocks20 6 := by decide +kernel
+private abbrev fast56Shell20Block6 : qA 2 20567 20 6 = zp 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block7 : fourCells 2 20567 20 7 = fast56Blocks20 7 := by decide +kernel
+private abbrev fast56Shell20Block7 : qA 2 20567 20 7 = zp 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block8 : fourCells 2 20567 20 8 = fast56Blocks20 8 := by decide +kernel
+private abbrev fast56Shell20Block8 : qA 2 20567 20 8 = zp 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block9 : fourCells 2 20567 20 9 = fast56Blocks20 9 := by decide +kernel
+private abbrev fast56Shell20Block9 : qA 2 20567 20 9 = zp 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block10 : fourCells 2 20567 20 10 = fast56Blocks20 10 := by decide +kernel
+private abbrev fast56Shell20Block10 : qA 2 20567 20 10 = zp 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20Block11 : fourCells 2 20567 20 11 = fast56Blocks20 11 := by decide +kernel
+private abbrev fast56Shell20Block11 : qA 2 20567 20 11 = zp 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell20 : weightedShellBall 2 20567 20 = fast56Shells 20 := by
-  apply shell_from_blocks 2 20567 20 fast56Blocks20 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell20 : qB 2 20567 20 = qG 20 := by
+  apply qC 2 20567 20 zp _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell20Block0
@@ -3683,58 +3683,58 @@ private abbrev fast56Shell20 : weightedShellBall 2 20567 20 = fast56Shells 20 :=
   · exact fast56Shell20Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell21 : weightedShellBall 2 20567 21 = fast56Shells 21 := by decide +kernel
+private abbrev fast56Shell21 : qB 2 20567 21 = qG 21 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell22 : weightedShellBall 2 20567 22 = fast56Shells 22 := by decide +kernel
+private abbrev fast56Shell22 : qB 2 20567 22 = qG 22 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell23 : weightedShellBall 2 20567 23 = fast56Shells 23 := by decide +kernel
+private abbrev fast56Shell23 : qB 2 20567 23 = qG 23 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell24 : weightedShellBall 2 20567 24 = fast56Shells 24 := by decide +kernel
+private abbrev fast56Shell24 : qB 2 20567 24 = qG 24 := by decide +kernel
 
-private def fast56Blocks25 : Fin 12 → Ball := ![⟨1664705660207844641242471101276,462508620239534284608124075229,361⟩,⟨-87045737218603,111066066314851,1203⟩,⟨0,0,1133016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zo : Fin 12 → Ball := ![⟨1664705660207844641242471101276,462508620239534284608124075229,361⟩,⟨-87045737218603,111066066314851,1203⟩,⟨0,0,1133016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block0 : fourCells 2 20567 25 0 = fast56Blocks25 0 := by decide +kernel
+private abbrev fast56Shell25Block0 : qA 2 20567 25 0 = zo 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block1 : fourCells 2 20567 25 1 = fast56Blocks25 1 := by decide +kernel
+private abbrev fast56Shell25Block1 : qA 2 20567 25 1 = zo 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block2 : fourCells 2 20567 25 2 = fast56Blocks25 2 := by decide +kernel
+private abbrev fast56Shell25Block2 : qA 2 20567 25 2 = zo 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block3 : fourCells 2 20567 25 3 = fast56Blocks25 3 := by decide +kernel
+private abbrev fast56Shell25Block3 : qA 2 20567 25 3 = zo 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block4 : fourCells 2 20567 25 4 = fast56Blocks25 4 := by decide +kernel
+private abbrev fast56Shell25Block4 : qA 2 20567 25 4 = zo 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block5 : fourCells 2 20567 25 5 = fast56Blocks25 5 := by decide +kernel
+private abbrev fast56Shell25Block5 : qA 2 20567 25 5 = zo 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block6 : fourCells 2 20567 25 6 = fast56Blocks25 6 := by decide +kernel
+private abbrev fast56Shell25Block6 : qA 2 20567 25 6 = zo 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block7 : fourCells 2 20567 25 7 = fast56Blocks25 7 := by decide +kernel
+private abbrev fast56Shell25Block7 : qA 2 20567 25 7 = zo 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block8 : fourCells 2 20567 25 8 = fast56Blocks25 8 := by decide +kernel
+private abbrev fast56Shell25Block8 : qA 2 20567 25 8 = zo 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block9 : fourCells 2 20567 25 9 = fast56Blocks25 9 := by decide +kernel
+private abbrev fast56Shell25Block9 : qA 2 20567 25 9 = zo 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block10 : fourCells 2 20567 25 10 = fast56Blocks25 10 := by decide +kernel
+private abbrev fast56Shell25Block10 : qA 2 20567 25 10 = zo 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25Block11 : fourCells 2 20567 25 11 = fast56Blocks25 11 := by decide +kernel
+private abbrev fast56Shell25Block11 : qA 2 20567 25 11 = zo 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell25 : weightedShellBall 2 20567 25 = fast56Shells 25 := by
-  apply shell_from_blocks 2 20567 25 fast56Blocks25 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell25 : qB 2 20567 25 = qG 25 := by
+  apply qC 2 20567 25 zo _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell25Block0
@@ -3750,47 +3750,47 @@ private abbrev fast56Shell25 : weightedShellBall 2 20567 25 = fast56Shells 25 :=
   · exact fast56Shell25Block10
   · exact fast56Shell25Block11
 
-private def fast56Blocks26 : Fin 12 → Ball := ![⟨69366648502150193241185606976,18486341180719648526281324437,415⟩,⟨-744653867861,964013057273,1409⟩,⟨0,0,823374⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zn : Fin 12 → Ball := ![⟨69366648502150193241185606976,18486341180719648526281324437,415⟩,⟨-744653867861,964013057273,1409⟩,⟨0,0,823374⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block0 : fourCells 2 20567 26 0 = fast56Blocks26 0 := by decide +kernel
+private abbrev fast56Shell26Block0 : qA 2 20567 26 0 = zn 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block1 : fourCells 2 20567 26 1 = fast56Blocks26 1 := by decide +kernel
+private abbrev fast56Shell26Block1 : qA 2 20567 26 1 = zn 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block2 : fourCells 2 20567 26 2 = fast56Blocks26 2 := by decide +kernel
+private abbrev fast56Shell26Block2 : qA 2 20567 26 2 = zn 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block3 : fourCells 2 20567 26 3 = fast56Blocks26 3 := by decide +kernel
+private abbrev fast56Shell26Block3 : qA 2 20567 26 3 = zn 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block4 : fourCells 2 20567 26 4 = fast56Blocks26 4 := by decide +kernel
+private abbrev fast56Shell26Block4 : qA 2 20567 26 4 = zn 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block5 : fourCells 2 20567 26 5 = fast56Blocks26 5 := by decide +kernel
+private abbrev fast56Shell26Block5 : qA 2 20567 26 5 = zn 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block6 : fourCells 2 20567 26 6 = fast56Blocks26 6 := by decide +kernel
+private abbrev fast56Shell26Block6 : qA 2 20567 26 6 = zn 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block7 : fourCells 2 20567 26 7 = fast56Blocks26 7 := by decide +kernel
+private abbrev fast56Shell26Block7 : qA 2 20567 26 7 = zn 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block8 : fourCells 2 20567 26 8 = fast56Blocks26 8 := by decide +kernel
+private abbrev fast56Shell26Block8 : qA 2 20567 26 8 = zn 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block9 : fourCells 2 20567 26 9 = fast56Blocks26 9 := by decide +kernel
+private abbrev fast56Shell26Block9 : qA 2 20567 26 9 = zn 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block10 : fourCells 2 20567 26 10 = fast56Blocks26 10 := by decide +kernel
+private abbrev fast56Shell26Block10 : qA 2 20567 26 10 = zn 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26Block11 : fourCells 2 20567 26 11 = fast56Blocks26 11 := by decide +kernel
+private abbrev fast56Shell26Block11 : qA 2 20567 26 11 = zn 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell26 : weightedShellBall 2 20567 26 = fast56Shells 26 := by
-  apply shell_from_blocks 2 20567 26 fast56Blocks26 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell26 : qB 2 20567 26 = qG 26 := by
+  apply qC 2 20567 26 zn _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell26Block0
@@ -3807,52 +3807,52 @@ private abbrev fast56Shell26 : weightedShellBall 2 20567 26 = fast56Shells 26 :=
   · exact fast56Shell26Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell27 : weightedShellBall 2 20567 27 = fast56Shells 27 := by decide +kernel
+private abbrev fast56Shell27 : qB 2 20567 27 = qG 27 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell28 : weightedShellBall 2 20567 28 = fast56Shells 28 := by decide +kernel
+private abbrev fast56Shell28 : qB 2 20567 28 = qG 28 := by decide +kernel
 
-private def fast56Blocks29 : Fin 12 → Ball := ![⟨5050252270777087852587714,1199246977719652464605240,651⟩,⟨-471658,634068,2299⟩,⟨0,0,922196⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zm : Fin 12 → Ball := ![⟨5050252270777087852587714,1199246977719652464605240,651⟩,⟨-471658,634068,2299⟩,⟨0,0,922196⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block0 : fourCells 2 20567 29 0 = fast56Blocks29 0 := by decide +kernel
+private abbrev fast56Shell29Block0 : qA 2 20567 29 0 = zm 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block1 : fourCells 2 20567 29 1 = fast56Blocks29 1 := by decide +kernel
+private abbrev fast56Shell29Block1 : qA 2 20567 29 1 = zm 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block2 : fourCells 2 20567 29 2 = fast56Blocks29 2 := by decide +kernel
+private abbrev fast56Shell29Block2 : qA 2 20567 29 2 = zm 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block3 : fourCells 2 20567 29 3 = fast56Blocks29 3 := by decide +kernel
+private abbrev fast56Shell29Block3 : qA 2 20567 29 3 = zm 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block4 : fourCells 2 20567 29 4 = fast56Blocks29 4 := by decide +kernel
+private abbrev fast56Shell29Block4 : qA 2 20567 29 4 = zm 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block5 : fourCells 2 20567 29 5 = fast56Blocks29 5 := by decide +kernel
+private abbrev fast56Shell29Block5 : qA 2 20567 29 5 = zm 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block6 : fourCells 2 20567 29 6 = fast56Blocks29 6 := by decide +kernel
+private abbrev fast56Shell29Block6 : qA 2 20567 29 6 = zm 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block7 : fourCells 2 20567 29 7 = fast56Blocks29 7 := by decide +kernel
+private abbrev fast56Shell29Block7 : qA 2 20567 29 7 = zm 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block8 : fourCells 2 20567 29 8 = fast56Blocks29 8 := by decide +kernel
+private abbrev fast56Shell29Block8 : qA 2 20567 29 8 = zm 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block9 : fourCells 2 20567 29 9 = fast56Blocks29 9 := by decide +kernel
+private abbrev fast56Shell29Block9 : qA 2 20567 29 9 = zm 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block10 : fourCells 2 20567 29 10 = fast56Blocks29 10 := by decide +kernel
+private abbrev fast56Shell29Block10 : qA 2 20567 29 10 = zm 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29Block11 : fourCells 2 20567 29 11 = fast56Blocks29 11 := by decide +kernel
+private abbrev fast56Shell29Block11 : qA 2 20567 29 11 = zm 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell29 : weightedShellBall 2 20567 29 = fast56Shells 29 := by
-  apply shell_from_blocks 2 20567 29 fast56Blocks29 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell29 : qB 2 20567 29 = qG 29 := by
+  apply qC 2 20567 29 zm _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell29Block0
@@ -3869,10 +3869,10 @@ private abbrev fast56Shell29 : weightedShellBall 2 20567 29 = fast56Shells 29 :=
   · exact fast56Shell29Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell30 : weightedShellBall 2 20567 30 = fast56Shells 30 := by decide +kernel
+private abbrev fast56Shell30 : qB 2 20567 30 = qG 30 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell31 : weightedShellBall 2 20567 31 = fast56Shells 31 := by decide +kernel
+private abbrev fast56Shell31 : qB 2 20567 31 = qG 31 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -3880,47 +3880,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast56Blocks32 : Fin 12 → Ball := ![⟨370820065204610448029,79407404207440457527,1056⟩,⟨0,0,3811⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zl : Fin 12 → Ball := ![⟨370820065204610448029,79407404207440457527,1056⟩,⟨0,0,3811⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block0 : fourCells 2 20567 32 0 = fast56Blocks32 0 := by decide +kernel
+private abbrev fast56Shell32Block0 : qA 2 20567 32 0 = zl 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block1 : fourCells 2 20567 32 1 = fast56Blocks32 1 := by decide +kernel
+private abbrev fast56Shell32Block1 : qA 2 20567 32 1 = zl 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block2 : fourCells 2 20567 32 2 = fast56Blocks32 2 := by decide +kernel
+private abbrev fast56Shell32Block2 : qA 2 20567 32 2 = zl 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block3 : fourCells 2 20567 32 3 = fast56Blocks32 3 := by decide +kernel
+private abbrev fast56Shell32Block3 : qA 2 20567 32 3 = zl 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block4 : fourCells 2 20567 32 4 = fast56Blocks32 4 := by decide +kernel
+private abbrev fast56Shell32Block4 : qA 2 20567 32 4 = zl 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block5 : fourCells 2 20567 32 5 = fast56Blocks32 5 := by decide +kernel
+private abbrev fast56Shell32Block5 : qA 2 20567 32 5 = zl 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block6 : fourCells 2 20567 32 6 = fast56Blocks32 6 := by decide +kernel
+private abbrev fast56Shell32Block6 : qA 2 20567 32 6 = zl 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block7 : fourCells 2 20567 32 7 = fast56Blocks32 7 := by decide +kernel
+private abbrev fast56Shell32Block7 : qA 2 20567 32 7 = zl 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block8 : fourCells 2 20567 32 8 = fast56Blocks32 8 := by decide +kernel
+private abbrev fast56Shell32Block8 : qA 2 20567 32 8 = zl 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block9 : fourCells 2 20567 32 9 = fast56Blocks32 9 := by decide +kernel
+private abbrev fast56Shell32Block9 : qA 2 20567 32 9 = zl 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block10 : fourCells 2 20567 32 10 = fast56Blocks32 10 := by decide +kernel
+private abbrev fast56Shell32Block10 : qA 2 20567 32 10 = zl 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32Block11 : fourCells 2 20567 32 11 = fast56Blocks32 11 := by decide +kernel
+private abbrev fast56Shell32Block11 : qA 2 20567 32 11 = zl 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell32 : weightedShellBall 2 20567 32 = fast56Shells 32 := by
-  apply shell_from_blocks 2 20567 32 fast56Blocks32 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell32 : qB 2 20567 32 = qG 32 := by
+  apply qC 2 20567 32 zl _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell32Block0
@@ -3937,49 +3937,49 @@ private abbrev fast56Shell32 : weightedShellBall 2 20567 32 = fast56Shells 32 :=
   · exact fast56Shell32Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell33 : weightedShellBall 2 20567 33 = fast56Shells 33 := by decide +kernel
+private abbrev fast56Shell33 : qB 2 20567 33 = qG 33 := by decide +kernel
 
-private def fast56Blocks34 : Fin 12 → Ball := ![⟨652943520070906886,131230829823976880,1476⟩,⟨0,0,5376⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zk : Fin 12 → Ball := ![⟨652943520070906886,131230829823976880,1476⟩,⟨0,0,5376⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block0 : fourCells 2 20567 34 0 = fast56Blocks34 0 := by decide +kernel
+private abbrev fast56Shell34Block0 : qA 2 20567 34 0 = zk 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block1 : fourCells 2 20567 34 1 = fast56Blocks34 1 := by decide +kernel
+private abbrev fast56Shell34Block1 : qA 2 20567 34 1 = zk 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block2 : fourCells 2 20567 34 2 = fast56Blocks34 2 := by decide +kernel
+private abbrev fast56Shell34Block2 : qA 2 20567 34 2 = zk 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block3 : fourCells 2 20567 34 3 = fast56Blocks34 3 := by decide +kernel
+private abbrev fast56Shell34Block3 : qA 2 20567 34 3 = zk 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block4 : fourCells 2 20567 34 4 = fast56Blocks34 4 := by decide +kernel
+private abbrev fast56Shell34Block4 : qA 2 20567 34 4 = zk 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block5 : fourCells 2 20567 34 5 = fast56Blocks34 5 := by decide +kernel
+private abbrev fast56Shell34Block5 : qA 2 20567 34 5 = zk 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block6 : fourCells 2 20567 34 6 = fast56Blocks34 6 := by decide +kernel
+private abbrev fast56Shell34Block6 : qA 2 20567 34 6 = zk 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block7 : fourCells 2 20567 34 7 = fast56Blocks34 7 := by decide +kernel
+private abbrev fast56Shell34Block7 : qA 2 20567 34 7 = zk 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block8 : fourCells 2 20567 34 8 = fast56Blocks34 8 := by decide +kernel
+private abbrev fast56Shell34Block8 : qA 2 20567 34 8 = zk 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block9 : fourCells 2 20567 34 9 = fast56Blocks34 9 := by decide +kernel
+private abbrev fast56Shell34Block9 : qA 2 20567 34 9 = zk 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block10 : fourCells 2 20567 34 10 = fast56Blocks34 10 := by decide +kernel
+private abbrev fast56Shell34Block10 : qA 2 20567 34 10 = zk 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34Block11 : fourCells 2 20567 34 11 = fast56Blocks34 11 := by decide +kernel
+private abbrev fast56Shell34Block11 : qA 2 20567 34 11 = zk 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell34 : weightedShellBall 2 20567 34 = fast56Shells 34 := by
-  apply shell_from_blocks 2 20567 34 fast56Blocks34 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell34 : qB 2 20567 34 = qG 34 := by
+  apply qC 2 20567 34 zk _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell34Block0
@@ -3996,49 +3996,49 @@ private abbrev fast56Shell34 : weightedShellBall 2 20567 34 = fast56Shells 34 :=
   · exact fast56Shell34Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell35 : weightedShellBall 2 20567 35 = fast56Shells 35 := by decide +kernel
+private abbrev fast56Shell35 : qB 2 20567 35 = qG 35 := by decide +kernel
 
-private def fast56Blocks36 : Fin 12 → Ball := ![⟨1153159334314391,218352543196672,2080⟩,⟨0,0,4556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zj : Fin 12 → Ball := ![⟨1153159334314391,218352543196672,2080⟩,⟨0,0,4556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block0 : fourCells 2 20567 36 0 = fast56Blocks36 0 := by decide +kernel
+private abbrev fast56Shell36Block0 : qA 2 20567 36 0 = zj 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block1 : fourCells 2 20567 36 1 = fast56Blocks36 1 := by decide +kernel
+private abbrev fast56Shell36Block1 : qA 2 20567 36 1 = zj 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block2 : fourCells 2 20567 36 2 = fast56Blocks36 2 := by decide +kernel
+private abbrev fast56Shell36Block2 : qA 2 20567 36 2 = zj 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block3 : fourCells 2 20567 36 3 = fast56Blocks36 3 := by decide +kernel
+private abbrev fast56Shell36Block3 : qA 2 20567 36 3 = zj 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block4 : fourCells 2 20567 36 4 = fast56Blocks36 4 := by decide +kernel
+private abbrev fast56Shell36Block4 : qA 2 20567 36 4 = zj 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block5 : fourCells 2 20567 36 5 = fast56Blocks36 5 := by decide +kernel
+private abbrev fast56Shell36Block5 : qA 2 20567 36 5 = zj 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block6 : fourCells 2 20567 36 6 = fast56Blocks36 6 := by decide +kernel
+private abbrev fast56Shell36Block6 : qA 2 20567 36 6 = zj 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block7 : fourCells 2 20567 36 7 = fast56Blocks36 7 := by decide +kernel
+private abbrev fast56Shell36Block7 : qA 2 20567 36 7 = zj 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block8 : fourCells 2 20567 36 8 = fast56Blocks36 8 := by decide +kernel
+private abbrev fast56Shell36Block8 : qA 2 20567 36 8 = zj 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block9 : fourCells 2 20567 36 9 = fast56Blocks36 9 := by decide +kernel
+private abbrev fast56Shell36Block9 : qA 2 20567 36 9 = zj 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block10 : fourCells 2 20567 36 10 = fast56Blocks36 10 := by decide +kernel
+private abbrev fast56Shell36Block10 : qA 2 20567 36 10 = zj 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36Block11 : fourCells 2 20567 36 11 = fast56Blocks36 11 := by decide +kernel
+private abbrev fast56Shell36Block11 : qA 2 20567 36 11 = zj 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell36 : weightedShellBall 2 20567 36 = fast56Shells 36 := by
-  apply shell_from_blocks 2 20567 36 fast56Blocks36 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell36 : qB 2 20567 36 = qG 36 := by
+  apply qC 2 20567 36 zj _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell36Block0
@@ -4054,47 +4054,47 @@ private abbrev fast56Shell36 : weightedShellBall 2 20567 36 = fast56Shells 36 :=
   · exact fast56Shell36Block10
   · exact fast56Shell36Block11
 
-private def fast56Blocks37 : Fin 12 → Ball := ![⟨48511902044882,8927490537332,2474⟩,⟨0,0,2951⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zi : Fin 12 → Ball := ![⟨48511902044882,8927490537332,2474⟩,⟨0,0,2951⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block0 : fourCells 2 20567 37 0 = fast56Blocks37 0 := by decide +kernel
+private abbrev fast56Shell37Block0 : qA 2 20567 37 0 = zi 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block1 : fourCells 2 20567 37 1 = fast56Blocks37 1 := by decide +kernel
+private abbrev fast56Shell37Block1 : qA 2 20567 37 1 = zi 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block2 : fourCells 2 20567 37 2 = fast56Blocks37 2 := by decide +kernel
+private abbrev fast56Shell37Block2 : qA 2 20567 37 2 = zi 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block3 : fourCells 2 20567 37 3 = fast56Blocks37 3 := by decide +kernel
+private abbrev fast56Shell37Block3 : qA 2 20567 37 3 = zi 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block4 : fourCells 2 20567 37 4 = fast56Blocks37 4 := by decide +kernel
+private abbrev fast56Shell37Block4 : qA 2 20567 37 4 = zi 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block5 : fourCells 2 20567 37 5 = fast56Blocks37 5 := by decide +kernel
+private abbrev fast56Shell37Block5 : qA 2 20567 37 5 = zi 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block6 : fourCells 2 20567 37 6 = fast56Blocks37 6 := by decide +kernel
+private abbrev fast56Shell37Block6 : qA 2 20567 37 6 = zi 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block7 : fourCells 2 20567 37 7 = fast56Blocks37 7 := by decide +kernel
+private abbrev fast56Shell37Block7 : qA 2 20567 37 7 = zi 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block8 : fourCells 2 20567 37 8 = fast56Blocks37 8 := by decide +kernel
+private abbrev fast56Shell37Block8 : qA 2 20567 37 8 = zi 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block9 : fourCells 2 20567 37 9 = fast56Blocks37 9 := by decide +kernel
+private abbrev fast56Shell37Block9 : qA 2 20567 37 9 = zi 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block10 : fourCells 2 20567 37 10 = fast56Blocks37 10 := by decide +kernel
+private abbrev fast56Shell37Block10 : qA 2 20567 37 10 = zi 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37Block11 : fourCells 2 20567 37 11 = fast56Blocks37 11 := by decide +kernel
+private abbrev fast56Shell37Block11 : qA 2 20567 37 11 = zi 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell37 : weightedShellBall 2 20567 37 = fast56Shells 37 := by
-  apply shell_from_blocks 2 20567 37 fast56Blocks37 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell37 : qB 2 20567 37 = qG 37 := by
+  apply qC 2 20567 37 zi _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell37Block0
@@ -4111,52 +4111,52 @@ private abbrev fast56Shell37 : weightedShellBall 2 20567 37 = fast56Shells 37 :=
   · exact fast56Shell37Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell38 : weightedShellBall 2 20567 38 = fast56Shells 38 := by decide +kernel
+private abbrev fast56Shell38 : qB 2 20567 38 = qG 38 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell39 : weightedShellBall 2 20567 39 = fast56Shells 39 := by decide +kernel
+private abbrev fast56Shell39 : qB 2 20567 39 = qG 39 := by decide +kernel
 
-private def fast56Blocks40 : Fin 12 → Ball := ![⟨3625597525,615302957,4207⟩,⟨0,0,2102⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zh : Fin 12 → Ball := ![⟨3625597525,615302957,4207⟩,⟨0,0,2102⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block0 : fourCells 2 20567 40 0 = fast56Blocks40 0 := by decide +kernel
+private abbrev fast56Shell40Block0 : qA 2 20567 40 0 = zh 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block1 : fourCells 2 20567 40 1 = fast56Blocks40 1 := by decide +kernel
+private abbrev fast56Shell40Block1 : qA 2 20567 40 1 = zh 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block2 : fourCells 2 20567 40 2 = fast56Blocks40 2 := by decide +kernel
+private abbrev fast56Shell40Block2 : qA 2 20567 40 2 = zh 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block3 : fourCells 2 20567 40 3 = fast56Blocks40 3 := by decide +kernel
+private abbrev fast56Shell40Block3 : qA 2 20567 40 3 = zh 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block4 : fourCells 2 20567 40 4 = fast56Blocks40 4 := by decide +kernel
+private abbrev fast56Shell40Block4 : qA 2 20567 40 4 = zh 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block5 : fourCells 2 20567 40 5 = fast56Blocks40 5 := by decide +kernel
+private abbrev fast56Shell40Block5 : qA 2 20567 40 5 = zh 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block6 : fourCells 2 20567 40 6 = fast56Blocks40 6 := by decide +kernel
+private abbrev fast56Shell40Block6 : qA 2 20567 40 6 = zh 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block7 : fourCells 2 20567 40 7 = fast56Blocks40 7 := by decide +kernel
+private abbrev fast56Shell40Block7 : qA 2 20567 40 7 = zh 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block8 : fourCells 2 20567 40 8 = fast56Blocks40 8 := by decide +kernel
+private abbrev fast56Shell40Block8 : qA 2 20567 40 8 = zh 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block9 : fourCells 2 20567 40 9 = fast56Blocks40 9 := by decide +kernel
+private abbrev fast56Shell40Block9 : qA 2 20567 40 9 = zh 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block10 : fourCells 2 20567 40 10 = fast56Blocks40 10 := by decide +kernel
+private abbrev fast56Shell40Block10 : qA 2 20567 40 10 = zh 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40Block11 : fourCells 2 20567 40 11 = fast56Blocks40 11 := by decide +kernel
+private abbrev fast56Shell40Block11 : qA 2 20567 40 11 = zh 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell40 : weightedShellBall 2 20567 40 = fast56Shells 40 := by
-  apply shell_from_blocks 2 20567 40 fast56Blocks40 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell40 : qB 2 20567 40 = qG 40 := by
+  apply qC 2 20567 40 zh _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell40Block0
@@ -4172,47 +4172,47 @@ private abbrev fast56Shell40 : weightedShellBall 2 20567 40 = fast56Shells 40 :=
   · exact fast56Shell40Block10
   · exact fast56Shell40Block11
 
-private def fast56Blocks41 : Fin 12 → Ball := ![⟨152898307,25292649,5030⟩,⟨0,0,4039⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zg : Fin 12 → Ball := ![⟨152898307,25292649,5030⟩,⟨0,0,4039⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block0 : fourCells 2 20567 41 0 = fast56Blocks41 0 := by decide +kernel
+private abbrev fast56Shell41Block0 : qA 2 20567 41 0 = zg 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block1 : fourCells 2 20567 41 1 = fast56Blocks41 1 := by decide +kernel
+private abbrev fast56Shell41Block1 : qA 2 20567 41 1 = zg 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block2 : fourCells 2 20567 41 2 = fast56Blocks41 2 := by decide +kernel
+private abbrev fast56Shell41Block2 : qA 2 20567 41 2 = zg 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block3 : fourCells 2 20567 41 3 = fast56Blocks41 3 := by decide +kernel
+private abbrev fast56Shell41Block3 : qA 2 20567 41 3 = zg 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block4 : fourCells 2 20567 41 4 = fast56Blocks41 4 := by decide +kernel
+private abbrev fast56Shell41Block4 : qA 2 20567 41 4 = zg 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block5 : fourCells 2 20567 41 5 = fast56Blocks41 5 := by decide +kernel
+private abbrev fast56Shell41Block5 : qA 2 20567 41 5 = zg 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block6 : fourCells 2 20567 41 6 = fast56Blocks41 6 := by decide +kernel
+private abbrev fast56Shell41Block6 : qA 2 20567 41 6 = zg 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block7 : fourCells 2 20567 41 7 = fast56Blocks41 7 := by decide +kernel
+private abbrev fast56Shell41Block7 : qA 2 20567 41 7 = zg 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block8 : fourCells 2 20567 41 8 = fast56Blocks41 8 := by decide +kernel
+private abbrev fast56Shell41Block8 : qA 2 20567 41 8 = zg 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block9 : fourCells 2 20567 41 9 = fast56Blocks41 9 := by decide +kernel
+private abbrev fast56Shell41Block9 : qA 2 20567 41 9 = zg 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block10 : fourCells 2 20567 41 10 = fast56Blocks41 10 := by decide +kernel
+private abbrev fast56Shell41Block10 : qA 2 20567 41 10 = zg 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41Block11 : fourCells 2 20567 41 11 = fast56Blocks41 11 := by decide +kernel
+private abbrev fast56Shell41Block11 : qA 2 20567 41 11 = zg 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell41 : weightedShellBall 2 20567 41 = fast56Shells 41 := by
-  apply shell_from_blocks 2 20567 41 fast56Blocks41 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell41 : qB 2 20567 41 = qG 41 := by
+  apply qC 2 20567 41 zg _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell41Block0
@@ -4229,55 +4229,55 @@ private abbrev fast56Shell41 : weightedShellBall 2 20567 41 = fast56Shells 41 :=
   · exact fast56Shell41Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell42 : weightedShellBall 2 20567 42 = fast56Shells 42 := by decide +kernel
+private abbrev fast56Shell42 : qB 2 20567 42 = qG 42 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell43 : weightedShellBall 2 20567 43 = fast56Shells 43 := by decide +kernel
+private abbrev fast56Shell43 : qB 2 20567 43 = qG 43 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell44 : weightedShellBall 2 20567 44 = fast56Shells 44 := by decide +kernel
+private abbrev fast56Shell44 : qB 2 20567 44 = qG 44 := by decide +kernel
 
-private def fast56Blocks45 : Fin 12 → Ball := ![⟨402,84,10415⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zf : Fin 12 → Ball := ![⟨402,84,10415⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block0 : fourCells 2 20567 45 0 = fast56Blocks45 0 := by decide +kernel
+private abbrev fast56Shell45Block0 : qA 2 20567 45 0 = zf 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block1 : fourCells 2 20567 45 1 = fast56Blocks45 1 := by decide +kernel
+private abbrev fast56Shell45Block1 : qA 2 20567 45 1 = zf 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block2 : fourCells 2 20567 45 2 = fast56Blocks45 2 := by decide +kernel
+private abbrev fast56Shell45Block2 : qA 2 20567 45 2 = zf 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block3 : fourCells 2 20567 45 3 = fast56Blocks45 3 := by decide +kernel
+private abbrev fast56Shell45Block3 : qA 2 20567 45 3 = zf 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block4 : fourCells 2 20567 45 4 = fast56Blocks45 4 := by decide +kernel
+private abbrev fast56Shell45Block4 : qA 2 20567 45 4 = zf 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block5 : fourCells 2 20567 45 5 = fast56Blocks45 5 := by decide +kernel
+private abbrev fast56Shell45Block5 : qA 2 20567 45 5 = zf 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block6 : fourCells 2 20567 45 6 = fast56Blocks45 6 := by decide +kernel
+private abbrev fast56Shell45Block6 : qA 2 20567 45 6 = zf 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block7 : fourCells 2 20567 45 7 = fast56Blocks45 7 := by decide +kernel
+private abbrev fast56Shell45Block7 : qA 2 20567 45 7 = zf 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block8 : fourCells 2 20567 45 8 = fast56Blocks45 8 := by decide +kernel
+private abbrev fast56Shell45Block8 : qA 2 20567 45 8 = zf 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block9 : fourCells 2 20567 45 9 = fast56Blocks45 9 := by decide +kernel
+private abbrev fast56Shell45Block9 : qA 2 20567 45 9 = zf 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block10 : fourCells 2 20567 45 10 = fast56Blocks45 10 := by decide +kernel
+private abbrev fast56Shell45Block10 : qA 2 20567 45 10 = zf 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45Block11 : fourCells 2 20567 45 11 = fast56Blocks45 11 := by decide +kernel
+private abbrev fast56Shell45Block11 : qA 2 20567 45 11 = zf 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell45 : weightedShellBall 2 20567 45 = fast56Shells 45 := by
-  apply shell_from_blocks 2 20567 45 fast56Blocks45 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell45 : qB 2 20567 45 = qG 45 := by
+  apply qC 2 20567 45 zf _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell45Block0
@@ -4294,55 +4294,55 @@ private abbrev fast56Shell45 : weightedShellBall 2 20567 45 = fast56Shells 45 :=
   · exact fast56Shell45Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell46 : weightedShellBall 2 20567 46 = fast56Shells 46 := by decide +kernel
+private abbrev fast56Shell46 : qB 2 20567 46 = qG 46 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell47 : weightedShellBall 2 20567 47 = fast56Shells 47 := by decide +kernel
+private abbrev fast56Shell47 : qB 2 20567 47 = qG 47 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell48 : weightedShellBall 2 20567 48 = fast56Shells 48 := by decide +kernel
+private abbrev fast56Shell48 : qB 2 20567 48 = qG 48 := by decide +kernel
 
-private def fast56Blocks49 : Fin 12 → Ball := ![⟨0,0,15634⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def ze : Fin 12 → Ball := ![⟨0,0,15634⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block0 : fourCells 2 20567 49 0 = fast56Blocks49 0 := by decide +kernel
+private abbrev fast56Shell49Block0 : qA 2 20567 49 0 = ze 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block1 : fourCells 2 20567 49 1 = fast56Blocks49 1 := by decide +kernel
+private abbrev fast56Shell49Block1 : qA 2 20567 49 1 = ze 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block2 : fourCells 2 20567 49 2 = fast56Blocks49 2 := by decide +kernel
+private abbrev fast56Shell49Block2 : qA 2 20567 49 2 = ze 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block3 : fourCells 2 20567 49 3 = fast56Blocks49 3 := by decide +kernel
+private abbrev fast56Shell49Block3 : qA 2 20567 49 3 = ze 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block4 : fourCells 2 20567 49 4 = fast56Blocks49 4 := by decide +kernel
+private abbrev fast56Shell49Block4 : qA 2 20567 49 4 = ze 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block5 : fourCells 2 20567 49 5 = fast56Blocks49 5 := by decide +kernel
+private abbrev fast56Shell49Block5 : qA 2 20567 49 5 = ze 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block6 : fourCells 2 20567 49 6 = fast56Blocks49 6 := by decide +kernel
+private abbrev fast56Shell49Block6 : qA 2 20567 49 6 = ze 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block7 : fourCells 2 20567 49 7 = fast56Blocks49 7 := by decide +kernel
+private abbrev fast56Shell49Block7 : qA 2 20567 49 7 = ze 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block8 : fourCells 2 20567 49 8 = fast56Blocks49 8 := by decide +kernel
+private abbrev fast56Shell49Block8 : qA 2 20567 49 8 = ze 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block9 : fourCells 2 20567 49 9 = fast56Blocks49 9 := by decide +kernel
+private abbrev fast56Shell49Block9 : qA 2 20567 49 9 = ze 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block10 : fourCells 2 20567 49 10 = fast56Blocks49 10 := by decide +kernel
+private abbrev fast56Shell49Block10 : qA 2 20567 49 10 = ze 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49Block11 : fourCells 2 20567 49 11 = fast56Blocks49 11 := by decide +kernel
+private abbrev fast56Shell49Block11 : qA 2 20567 49 11 = ze 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell49 : weightedShellBall 2 20567 49 = fast56Shells 49 := by
-  apply shell_from_blocks 2 20567 49 fast56Blocks49 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell49 : qB 2 20567 49 = qG 49 := by
+  apply qC 2 20567 49 ze _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell49Block0
@@ -4364,47 +4364,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast56Blocks50 : Fin 12 → Ball := ![⟨0,0,16433⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zd : Fin 12 → Ball := ![⟨0,0,16433⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block0 : fourCells 2 20567 50 0 = fast56Blocks50 0 := by decide +kernel
+private abbrev fast56Shell50Block0 : qA 2 20567 50 0 = zd 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block1 : fourCells 2 20567 50 1 = fast56Blocks50 1 := by decide +kernel
+private abbrev fast56Shell50Block1 : qA 2 20567 50 1 = zd 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block2 : fourCells 2 20567 50 2 = fast56Blocks50 2 := by decide +kernel
+private abbrev fast56Shell50Block2 : qA 2 20567 50 2 = zd 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block3 : fourCells 2 20567 50 3 = fast56Blocks50 3 := by decide +kernel
+private abbrev fast56Shell50Block3 : qA 2 20567 50 3 = zd 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block4 : fourCells 2 20567 50 4 = fast56Blocks50 4 := by decide +kernel
+private abbrev fast56Shell50Block4 : qA 2 20567 50 4 = zd 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block5 : fourCells 2 20567 50 5 = fast56Blocks50 5 := by decide +kernel
+private abbrev fast56Shell50Block5 : qA 2 20567 50 5 = zd 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block6 : fourCells 2 20567 50 6 = fast56Blocks50 6 := by decide +kernel
+private abbrev fast56Shell50Block6 : qA 2 20567 50 6 = zd 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block7 : fourCells 2 20567 50 7 = fast56Blocks50 7 := by decide +kernel
+private abbrev fast56Shell50Block7 : qA 2 20567 50 7 = zd 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block8 : fourCells 2 20567 50 8 = fast56Blocks50 8 := by decide +kernel
+private abbrev fast56Shell50Block8 : qA 2 20567 50 8 = zd 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block9 : fourCells 2 20567 50 9 = fast56Blocks50 9 := by decide +kernel
+private abbrev fast56Shell50Block9 : qA 2 20567 50 9 = zd 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block10 : fourCells 2 20567 50 10 = fast56Blocks50 10 := by decide +kernel
+private abbrev fast56Shell50Block10 : qA 2 20567 50 10 = zd 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50Block11 : fourCells 2 20567 50 11 = fast56Blocks50 11 := by decide +kernel
+private abbrev fast56Shell50Block11 : qA 2 20567 50 11 = zd 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell50 : weightedShellBall 2 20567 50 = fast56Shells 50 := by
-  apply shell_from_blocks 2 20567 50 fast56Blocks50 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell50 : qB 2 20567 50 = qG 50 := by
+  apply qC 2 20567 50 zd _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell50Block0
@@ -4421,49 +4421,49 @@ private abbrev fast56Shell50 : weightedShellBall 2 20567 50 = fast56Shells 50 :=
   · exact fast56Shell50Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell51 : weightedShellBall 2 20567 51 = fast56Shells 51 := by decide +kernel
+private abbrev fast56Shell51 : qB 2 20567 51 = qG 51 := by decide +kernel
 
-private def fast56Blocks52 : Fin 12 → Ball := ![⟨0,0,13203⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zc : Fin 12 → Ball := ![⟨0,0,13203⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block0 : fourCells 2 20567 52 0 = fast56Blocks52 0 := by decide +kernel
+private abbrev fast56Shell52Block0 : qA 2 20567 52 0 = zc 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block1 : fourCells 2 20567 52 1 = fast56Blocks52 1 := by decide +kernel
+private abbrev fast56Shell52Block1 : qA 2 20567 52 1 = zc 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block2 : fourCells 2 20567 52 2 = fast56Blocks52 2 := by decide +kernel
+private abbrev fast56Shell52Block2 : qA 2 20567 52 2 = zc 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block3 : fourCells 2 20567 52 3 = fast56Blocks52 3 := by decide +kernel
+private abbrev fast56Shell52Block3 : qA 2 20567 52 3 = zc 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block4 : fourCells 2 20567 52 4 = fast56Blocks52 4 := by decide +kernel
+private abbrev fast56Shell52Block4 : qA 2 20567 52 4 = zc 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block5 : fourCells 2 20567 52 5 = fast56Blocks52 5 := by decide +kernel
+private abbrev fast56Shell52Block5 : qA 2 20567 52 5 = zc 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block6 : fourCells 2 20567 52 6 = fast56Blocks52 6 := by decide +kernel
+private abbrev fast56Shell52Block6 : qA 2 20567 52 6 = zc 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block7 : fourCells 2 20567 52 7 = fast56Blocks52 7 := by decide +kernel
+private abbrev fast56Shell52Block7 : qA 2 20567 52 7 = zc 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block8 : fourCells 2 20567 52 8 = fast56Blocks52 8 := by decide +kernel
+private abbrev fast56Shell52Block8 : qA 2 20567 52 8 = zc 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block9 : fourCells 2 20567 52 9 = fast56Blocks52 9 := by decide +kernel
+private abbrev fast56Shell52Block9 : qA 2 20567 52 9 = zc 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block10 : fourCells 2 20567 52 10 = fast56Blocks52 10 := by decide +kernel
+private abbrev fast56Shell52Block10 : qA 2 20567 52 10 = zc 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52Block11 : fourCells 2 20567 52 11 = fast56Blocks52 11 := by decide +kernel
+private abbrev fast56Shell52Block11 : qA 2 20567 52 11 = zc 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell52 : weightedShellBall 2 20567 52 = fast56Shells 52 := by
-  apply shell_from_blocks 2 20567 52 fast56Blocks52 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell52 : qB 2 20567 52 = qG 52 := by
+  apply qC 2 20567 52 zc _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell52Block0
@@ -4479,47 +4479,47 @@ private abbrev fast56Shell52 : weightedShellBall 2 20567 52 = fast56Shells 52 :=
   · exact fast56Shell52Block10
   · exact fast56Shell52Block11
 
-private def fast56Blocks53 : Fin 12 → Ball := ![⟨0,0,15948⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zb : Fin 12 → Ball := ![⟨0,0,15948⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block0 : fourCells 2 20567 53 0 = fast56Blocks53 0 := by decide +kernel
+private abbrev fast56Shell53Block0 : qA 2 20567 53 0 = zb 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block1 : fourCells 2 20567 53 1 = fast56Blocks53 1 := by decide +kernel
+private abbrev fast56Shell53Block1 : qA 2 20567 53 1 = zb 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block2 : fourCells 2 20567 53 2 = fast56Blocks53 2 := by decide +kernel
+private abbrev fast56Shell53Block2 : qA 2 20567 53 2 = zb 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block3 : fourCells 2 20567 53 3 = fast56Blocks53 3 := by decide +kernel
+private abbrev fast56Shell53Block3 : qA 2 20567 53 3 = zb 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block4 : fourCells 2 20567 53 4 = fast56Blocks53 4 := by decide +kernel
+private abbrev fast56Shell53Block4 : qA 2 20567 53 4 = zb 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block5 : fourCells 2 20567 53 5 = fast56Blocks53 5 := by decide +kernel
+private abbrev fast56Shell53Block5 : qA 2 20567 53 5 = zb 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block6 : fourCells 2 20567 53 6 = fast56Blocks53 6 := by decide +kernel
+private abbrev fast56Shell53Block6 : qA 2 20567 53 6 = zb 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block7 : fourCells 2 20567 53 7 = fast56Blocks53 7 := by decide +kernel
+private abbrev fast56Shell53Block7 : qA 2 20567 53 7 = zb 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block8 : fourCells 2 20567 53 8 = fast56Blocks53 8 := by decide +kernel
+private abbrev fast56Shell53Block8 : qA 2 20567 53 8 = zb 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block9 : fourCells 2 20567 53 9 = fast56Blocks53 9 := by decide +kernel
+private abbrev fast56Shell53Block9 : qA 2 20567 53 9 = zb 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block10 : fourCells 2 20567 53 10 = fast56Blocks53 10 := by decide +kernel
+private abbrev fast56Shell53Block10 : qA 2 20567 53 10 = zb 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53Block11 : fourCells 2 20567 53 11 = fast56Blocks53 11 := by decide +kernel
+private abbrev fast56Shell53Block11 : qA 2 20567 53 11 = zb 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell53 : weightedShellBall 2 20567 53 = fast56Shells 53 := by
-  apply shell_from_blocks 2 20567 53 fast56Blocks53 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell53 : qB 2 20567 53 = qG 53 := by
+  apply qC 2 20567 53 zb _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell53Block0
@@ -4536,58 +4536,58 @@ private abbrev fast56Shell53 : weightedShellBall 2 20567 53 = fast56Shells 53 :=
   · exact fast56Shell53Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell54 : weightedShellBall 2 20567 54 = fast56Shells 54 := by decide +kernel
+private abbrev fast56Shell54 : qB 2 20567 54 = qG 54 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell55 : weightedShellBall 2 20567 55 = fast56Shells 55 := by decide +kernel
+private abbrev fast56Shell55 : qB 2 20567 55 = qG 55 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell56 : weightedShellBall 2 20567 56 = fast56Shells 56 := by decide +kernel
+private abbrev fast56Shell56 : qB 2 20567 56 = qG 56 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell57 : weightedShellBall 2 20567 57 = fast56Shells 57 := by decide +kernel
+private abbrev fast56Shell57 : qB 2 20567 57 = qG 57 := by decide +kernel
 
-private def fast56Blocks58 : Fin 12 → Ball := ![⟨0,0,17501⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def za : Fin 12 → Ball := ![⟨0,0,17501⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block0 : fourCells 2 20567 58 0 = fast56Blocks58 0 := by decide +kernel
+private abbrev fast56Shell58Block0 : qA 2 20567 58 0 = za 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block1 : fourCells 2 20567 58 1 = fast56Blocks58 1 := by decide +kernel
+private abbrev fast56Shell58Block1 : qA 2 20567 58 1 = za 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block2 : fourCells 2 20567 58 2 = fast56Blocks58 2 := by decide +kernel
+private abbrev fast56Shell58Block2 : qA 2 20567 58 2 = za 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block3 : fourCells 2 20567 58 3 = fast56Blocks58 3 := by decide +kernel
+private abbrev fast56Shell58Block3 : qA 2 20567 58 3 = za 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block4 : fourCells 2 20567 58 4 = fast56Blocks58 4 := by decide +kernel
+private abbrev fast56Shell58Block4 : qA 2 20567 58 4 = za 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block5 : fourCells 2 20567 58 5 = fast56Blocks58 5 := by decide +kernel
+private abbrev fast56Shell58Block5 : qA 2 20567 58 5 = za 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block6 : fourCells 2 20567 58 6 = fast56Blocks58 6 := by decide +kernel
+private abbrev fast56Shell58Block6 : qA 2 20567 58 6 = za 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block7 : fourCells 2 20567 58 7 = fast56Blocks58 7 := by decide +kernel
+private abbrev fast56Shell58Block7 : qA 2 20567 58 7 = za 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block8 : fourCells 2 20567 58 8 = fast56Blocks58 8 := by decide +kernel
+private abbrev fast56Shell58Block8 : qA 2 20567 58 8 = za 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block9 : fourCells 2 20567 58 9 = fast56Blocks58 9 := by decide +kernel
+private abbrev fast56Shell58Block9 : qA 2 20567 58 9 = za 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block10 : fourCells 2 20567 58 10 = fast56Blocks58 10 := by decide +kernel
+private abbrev fast56Shell58Block10 : qA 2 20567 58 10 = za 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58Block11 : fourCells 2 20567 58 11 = fast56Blocks58 11 := by decide +kernel
+private abbrev fast56Shell58Block11 : qA 2 20567 58 11 = za 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell58 : weightedShellBall 2 20567 58 = fast56Shells 58 := by
-  apply shell_from_blocks 2 20567 58 fast56Blocks58 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast56Shell58 : qB 2 20567 58 = qG 58 := by
+  apply qC 2 20567 58 za _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast56Shell58Block0
@@ -4604,10 +4604,10 @@ private abbrev fast56Shell58 : weightedShellBall 2 20567 58 = fast56Shells 58 :=
   · exact fast56Shell58Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell59 : weightedShellBall 2 20567 59 = fast56Shells 59 := by decide +kernel
+private abbrev fast56Shell59 : qB 2 20567 59 = qG 59 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shell60 : weightedShellBall 2 20567 60 = fast56Shells 60 := by decide +kernel
+private abbrev fast56Shell60 : qB 2 20567 60 = qG 60 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -4617,7 +4617,7 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast56Shells_correct : ∀ n : Fin 61, weightedShellBall 2 20567 n.val = fast56Shells n := by
+private abbrev fast56Shells_correct : ∀ n : Fin 61, qB 2 20567 n.val = qG n := by
   intro n
   fin_cases n
   · exact fast56Shell0
@@ -4685,7 +4685,7 @@ private abbrev fast56Shells_correct : ∀ n : Fin 61, weightedShellBall 2 20567 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
 private def endpointCert56 : endpointGuard 2 8 false := by
-  have h := endpointSum_eq_table 2 20567 fast56Shells fast56Shells_correct
+  have h := endpointSum_eq_table 2 20567 qG fast56Shells_correct
   unfold endpointGuard
   rw [show endpointMilli 2 8 false = 20567 by decide, h]
   decide +kernel
@@ -4693,7 +4693,7 @@ private def endpointCert56 : endpointGuard 2 8 false := by
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
 
-def fast57Shells : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2304886619347376588672202189551674887315578011526696448927614456,13880702626809561443600312414259668014123758358249067527893445352,97490529168344⟩,⟨465658155639169360382174438878900780624400060034718610806301696,-39766036906436251452647973745699260668726083438112025136131487488,66077555394560⟩,⟨0,0,0⟩,⟨1372321828005870512700997584763021894161057478374047076394958848,4393975440656547686291240774255276975681867073093782085154553856,45904708222976⟩,⟨467404803543164661632102265158214708650029236769653901757045592,976567361196854169115131077555147934100800025390120270459571040,328259426444320⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-539449862710816680412171439104962862551927597013211009777664,-556791628964683903407855594684813597471440449479260288057344,33220622024704⟩,⟨46862123128469717508493451079941566713349762350520467493872,41530716159995152632659713614152113913043895263293109079272,89183969111052⟩,⟨-5586063298665680798688833898655276507994963135375625232896,-4342243509603481827795877042242798655027791088272865824768,232673354959360⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1829467132347346955962296747052800815114486192511250792,1042484472065069740040865777230394897367534009691049288,2017616276801496⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨310922796373243304070463567025686016506054068666368,140149264935807975378166924976554224442336700530688,25299706183680⟩,⟨-36147355887455008644123429366181732188370587099536,-15236305399822575734620129136864479653913276620600,101277783553352⟩,⟨-1073064524132097302345176494589190891921147477760,-424776709766255767358378263143899877678935554560,68514768221184⟩,⟨0,0,0⟩,⟨5193339895743966974112276409644632664852922368,1833029159732486875783708542941043329992982528,176546226110464⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2053509535292189237095544234950287760308,570558646850659802665583253844645503192,1399633185257856⟩,⟨-122728808085501831950908152866237871616,-32709051663771962243942935011910892544,1460069694684160⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3503640102991527350967165494914288,-832024689867235958514608696686576,641864468888336⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1592653319810648353370326171648,-341067373858198807071585992704,20903605829632⟩,⟨0,0,0⟩,⟨7905503476029569533549418496,1588952590170210209145005056,82960793696256⟩,⟨0,0,0⟩,⟨10040673948053954864873472,1901310041530583062659072,57780510326784⟩,⟨-397814331065609319218320,-73212065525932013244792,44487011980600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89362860770982887424,-15166578404341317632,155527791247360⟩,⟨-1397526832707539184,-231192139692924928,82893022220568⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨20087219850768,4197329521056,520468860610944⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,865634101550540⟩,⟨0,0,1297355790582528⟩,⟨0,0,0⟩,⟨0,0,1495600540155904⟩,⟨0,0,2772739861050968⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,777098916996096⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+def qF : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2304886619347376588672202189551674887315578011526696448927614456,13880702626809561443600312414259668014123758358249067527893445352,97490529168344⟩,⟨465658155639169360382174438878900780624400060034718610806301696,-39766036906436251452647973745699260668726083438112025136131487488,66077555394560⟩,⟨0,0,0⟩,⟨1372321828005870512700997584763021894161057478374047076394958848,4393975440656547686291240774255276975681867073093782085154553856,45904708222976⟩,⟨467404803543164661632102265158214708650029236769653901757045592,976567361196854169115131077555147934100800025390120270459571040,328259426444320⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-539449862710816680412171439104962862551927597013211009777664,-556791628964683903407855594684813597471440449479260288057344,33220622024704⟩,⟨46862123128469717508493451079941566713349762350520467493872,41530716159995152632659713614152113913043895263293109079272,89183969111052⟩,⟨-5586063298665680798688833898655276507994963135375625232896,-4342243509603481827795877042242798655027791088272865824768,232673354959360⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1829467132347346955962296747052800815114486192511250792,1042484472065069740040865777230394897367534009691049288,2017616276801496⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨310922796373243304070463567025686016506054068666368,140149264935807975378166924976554224442336700530688,25299706183680⟩,⟨-36147355887455008644123429366181732188370587099536,-15236305399822575734620129136864479653913276620600,101277783553352⟩,⟨-1073064524132097302345176494589190891921147477760,-424776709766255767358378263143899877678935554560,68514768221184⟩,⟨0,0,0⟩,⟨5193339895743966974112276409644632664852922368,1833029159732486875783708542941043329992982528,176546226110464⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2053509535292189237095544234950287760308,570558646850659802665583253844645503192,1399633185257856⟩,⟨-122728808085501831950908152866237871616,-32709051663771962243942935011910892544,1460069694684160⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3503640102991527350967165494914288,-832024689867235958514608696686576,641864468888336⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1592653319810648353370326171648,-341067373858198807071585992704,20903605829632⟩,⟨0,0,0⟩,⟨7905503476029569533549418496,1588952590170210209145005056,82960793696256⟩,⟨0,0,0⟩,⟨10040673948053954864873472,1901310041530583062659072,57780510326784⟩,⟨-397814331065609319218320,-73212065525932013244792,44487011980600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89362860770982887424,-15166578404341317632,155527791247360⟩,⟨-1397526832707539184,-231192139692924928,82893022220568⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨20087219850768,4197329521056,520468860610944⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,865634101550540⟩,⟨0,0,1297355790582528⟩,⟨0,0,0⟩,⟨0,0,1495600540155904⟩,⟨0,0,2772739861050968⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,777098916996096⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
@@ -4702,49 +4702,49 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell0 : weightedShellBall 2 20568 0 = fast57Shells 0 := by decide +kernel
+private abbrev fast57Shell0 : qB 2 20568 0 = qF 0 := by decide +kernel
 
 private def fast57Blocks1 : Fin 12 → Ball := ![⟨8102762983387916619078168410491336100667389444105542263001297225,9093266839291709205942191439540382888388266714520767200132207136,3969⟩,⟨5260567792584888752298311193287238800537067148030643988105891452,-3783745069440897605924104299339995699274626819616083277021654579,5855⟩,⟨-17678988662263408225927595406622061069032954443455279225182094642,5742244045432848097413291008740804290266613290661675313060537154,12888⟩,⟨3886069949234843685005583052123901661631156658497608870504577772,-5284620329439348230111084368626303912183491372350872916560070396,6976⟩,⟨-199078688794167789883272191860046795590238012537585937623380168,-2305024324923200336480715170411375155476963604182462261699894915,90740⟩,⟨51942461835873716998081242014832945500086803167955571358584205,8273575819284911194699208365321582009764849787774514994945789,431919⟩,⟨502505908483465291274651809568517241445852222123165251877928,-219099314178805025913142739076112935696160338173242499316842,11427363⟩,⟨3268514008855351174624406624927828096449072871061182716,19275905670521928172792281834671662157471501113410549515,56799372⟩,⟨211621116084276558940216822709607825921772002135906,267453369772813095618894309305941824487864724268578,3196925246⟩,⟨-36949816034058762537966326584885649163804,12442147256802859947008867918473564921162,15247951350⟩,⟨-1665770847690861092565062812204,1590896157582915734099866868736,4340066238536⟩,⟨0,0,20014052397872⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block0 : fourCells 2 20568 1 0 = fast57Blocks1 0 := by decide +kernel
+private abbrev fast57Shell1Block0 : qA 2 20568 1 0 = fast57Blocks1 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block1 : fourCells 2 20568 1 1 = fast57Blocks1 1 := by decide +kernel
+private abbrev fast57Shell1Block1 : qA 2 20568 1 1 = fast57Blocks1 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block2 : fourCells 2 20568 1 2 = fast57Blocks1 2 := by decide +kernel
+private abbrev fast57Shell1Block2 : qA 2 20568 1 2 = fast57Blocks1 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block3 : fourCells 2 20568 1 3 = fast57Blocks1 3 := by decide +kernel
+private abbrev fast57Shell1Block3 : qA 2 20568 1 3 = fast57Blocks1 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block4 : fourCells 2 20568 1 4 = fast57Blocks1 4 := by decide +kernel
+private abbrev fast57Shell1Block4 : qA 2 20568 1 4 = fast57Blocks1 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block5 : fourCells 2 20568 1 5 = fast57Blocks1 5 := by decide +kernel
+private abbrev fast57Shell1Block5 : qA 2 20568 1 5 = fast57Blocks1 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block6 : fourCells 2 20568 1 6 = fast57Blocks1 6 := by decide +kernel
+private abbrev fast57Shell1Block6 : qA 2 20568 1 6 = fast57Blocks1 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block7 : fourCells 2 20568 1 7 = fast57Blocks1 7 := by decide +kernel
+private abbrev fast57Shell1Block7 : qA 2 20568 1 7 = fast57Blocks1 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block8 : fourCells 2 20568 1 8 = fast57Blocks1 8 := by decide +kernel
+private abbrev fast57Shell1Block8 : qA 2 20568 1 8 = fast57Blocks1 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block9 : fourCells 2 20568 1 9 = fast57Blocks1 9 := by decide +kernel
+private abbrev fast57Shell1Block9 : qA 2 20568 1 9 = fast57Blocks1 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block10 : fourCells 2 20568 1 10 = fast57Blocks1 10 := by decide +kernel
+private abbrev fast57Shell1Block10 : qA 2 20568 1 10 = fast57Blocks1 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1Block11 : fourCells 2 20568 1 11 = fast57Blocks1 11 := by decide +kernel
+private abbrev fast57Shell1Block11 : qA 2 20568 1 11 = fast57Blocks1 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell1 : weightedShellBall 2 20568 1 = fast57Shells 1 := by
-  apply shell_from_blocks 2 20568 1 fast57Blocks1 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell1 : qB 2 20568 1 = qF 1 := by
+  apply qC 2 20568 1 fast57Blocks1 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell1Block0
@@ -4769,44 +4769,44 @@ namespace A263979EndpointRuntime
 private def fast57Blocks2 : Fin 12 → Ball := ![⟨86274116873922848588625251960768960460123781263008368584306212,186371972040937039739051789530259807520734749231470844985233798,157⟩,⟨-63088978140584954991995394599765621146876392768650943710713786,-35669510801702461358821823868306766579814010078147366615574081,143⟩,⟨-25023402459878937750827444043208069584577132409107065873261849,5219537373922886413779215906239868249712200366690689850814353,1170⟩,⟨22351612389540373460640511811267943341722978579296980804087,-580693063114795689857339919356315902250171092939034372434642,5274⟩,⟨-3065263464314487218466095336088353970488300445453067328560,-5223823032400009324338725088268246549816157288861144686728,133932⟩,⟨207147657754525076407524237118038022958997141064480620,-61240988190001194089040617920209685069088078700930202,638657⟩,⟨2655199437281806367156140554947815305607796592939,-2673667920550335392768797701278901924908953151260,35008731⟩,⟨185149967431603485863645542680403499681,388944822782485357695566193561964198211,165331138⟩,⟨19645565612082259748248158540,16177931579565158251174544174,47124020454⟩,⟨0,0,210790311104⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block0 : fourCells 2 20568 2 0 = fast57Blocks2 0 := by decide +kernel
+private abbrev fast57Shell2Block0 : qA 2 20568 2 0 = fast57Blocks2 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block1 : fourCells 2 20568 2 1 = fast57Blocks2 1 := by decide +kernel
+private abbrev fast57Shell2Block1 : qA 2 20568 2 1 = fast57Blocks2 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block2 : fourCells 2 20568 2 2 = fast57Blocks2 2 := by decide +kernel
+private abbrev fast57Shell2Block2 : qA 2 20568 2 2 = fast57Blocks2 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block3 : fourCells 2 20568 2 3 = fast57Blocks2 3 := by decide +kernel
+private abbrev fast57Shell2Block3 : qA 2 20568 2 3 = fast57Blocks2 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block4 : fourCells 2 20568 2 4 = fast57Blocks2 4 := by decide +kernel
+private abbrev fast57Shell2Block4 : qA 2 20568 2 4 = fast57Blocks2 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block5 : fourCells 2 20568 2 5 = fast57Blocks2 5 := by decide +kernel
+private abbrev fast57Shell2Block5 : qA 2 20568 2 5 = fast57Blocks2 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block6 : fourCells 2 20568 2 6 = fast57Blocks2 6 := by decide +kernel
+private abbrev fast57Shell2Block6 : qA 2 20568 2 6 = fast57Blocks2 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block7 : fourCells 2 20568 2 7 = fast57Blocks2 7 := by decide +kernel
+private abbrev fast57Shell2Block7 : qA 2 20568 2 7 = fast57Blocks2 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block8 : fourCells 2 20568 2 8 = fast57Blocks2 8 := by decide +kernel
+private abbrev fast57Shell2Block8 : qA 2 20568 2 8 = fast57Blocks2 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block9 : fourCells 2 20568 2 9 = fast57Blocks2 9 := by decide +kernel
+private abbrev fast57Shell2Block9 : qA 2 20568 2 9 = fast57Blocks2 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block10 : fourCells 2 20568 2 10 = fast57Blocks2 10 := by decide +kernel
+private abbrev fast57Shell2Block10 : qA 2 20568 2 10 = fast57Blocks2 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2Block11 : fourCells 2 20568 2 11 = fast57Blocks2 11 := by decide +kernel
+private abbrev fast57Shell2Block11 : qA 2 20568 2 11 = fast57Blocks2 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell2 : weightedShellBall 2 20568 2 = fast57Shells 2 := by
-  apply shell_from_blocks 2 20568 2 fast57Blocks2 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell2 : qB 2 20568 2 = qF 2 := by
+  apply qC 2 20568 2 fast57Blocks2 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell2Block0
@@ -4823,7 +4823,7 @@ private abbrev fast57Shell2 : weightedShellBall 2 20568 2 = fast57Shells 2 := by
   · exact fast57Shell2Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell3 : weightedShellBall 2 20568 3 = fast57Shells 3 := by decide +kernel
+private abbrev fast57Shell3 : qB 2 20568 3 = qF 3 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -4834,44 +4834,44 @@ namespace A263979EndpointRuntime
 private def fast57Blocks4 : Fin 12 → Ball := ![⟨90212651533521352266248228335287432851226634176058602663940,267626900931637547167505132342677032982727195840817352546661,79⟩,⟨-6399506169873140275859695077052735917429162707710495896929,519573890425700407333385591721160604054320570399388637176,127⟩,⟨-53267221380865976252459610464755280046901109614522167021,40504948805854582880005572858690980964634693886790038060,1676⟩,⟨-944610586965500904310638385752540443265110078723068,-2191708505801371695954405265366085630750477160478163,7744⟩,⟨-32826388666195015176794056399042192914818157313,-25605737982420601486630947781648144995055409979,409618⟩,⟨4022794928747092270045861237561255833,-2543288322943842626115738301653988202,1857192⟩,⟨151595209975095844710277180,-236813482549373320500874694,515991130⟩,⟨0,0,2283533473⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block0 : fourCells 2 20568 4 0 = fast57Blocks4 0 := by decide +kernel
+private abbrev fast57Shell4Block0 : qA 2 20568 4 0 = fast57Blocks4 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block1 : fourCells 2 20568 4 1 = fast57Blocks4 1 := by decide +kernel
+private abbrev fast57Shell4Block1 : qA 2 20568 4 1 = fast57Blocks4 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block2 : fourCells 2 20568 4 2 = fast57Blocks4 2 := by decide +kernel
+private abbrev fast57Shell4Block2 : qA 2 20568 4 2 = fast57Blocks4 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block3 : fourCells 2 20568 4 3 = fast57Blocks4 3 := by decide +kernel
+private abbrev fast57Shell4Block3 : qA 2 20568 4 3 = fast57Blocks4 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block4 : fourCells 2 20568 4 4 = fast57Blocks4 4 := by decide +kernel
+private abbrev fast57Shell4Block4 : qA 2 20568 4 4 = fast57Blocks4 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block5 : fourCells 2 20568 4 5 = fast57Blocks4 5 := by decide +kernel
+private abbrev fast57Shell4Block5 : qA 2 20568 4 5 = fast57Blocks4 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block6 : fourCells 2 20568 4 6 = fast57Blocks4 6 := by decide +kernel
+private abbrev fast57Shell4Block6 : qA 2 20568 4 6 = fast57Blocks4 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block7 : fourCells 2 20568 4 7 = fast57Blocks4 7 := by decide +kernel
+private abbrev fast57Shell4Block7 : qA 2 20568 4 7 = fast57Blocks4 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block8 : fourCells 2 20568 4 8 = fast57Blocks4 8 := by decide +kernel
+private abbrev fast57Shell4Block8 : qA 2 20568 4 8 = fast57Blocks4 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block9 : fourCells 2 20568 4 9 = fast57Blocks4 9 := by decide +kernel
+private abbrev fast57Shell4Block9 : qA 2 20568 4 9 = fast57Blocks4 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block10 : fourCells 2 20568 4 10 = fast57Blocks4 10 := by decide +kernel
+private abbrev fast57Shell4Block10 : qA 2 20568 4 10 = fast57Blocks4 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4Block11 : fourCells 2 20568 4 11 = fast57Blocks4 11 := by decide +kernel
+private abbrev fast57Shell4Block11 : qA 2 20568 4 11 = fast57Blocks4 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell4 : weightedShellBall 2 20568 4 = fast57Shells 4 := by
-  apply shell_from_blocks 2 20568 4 fast57Blocks4 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell4 : qB 2 20568 4 = qF 4 := by
+  apply qC 2 20568 4 fast57Blocks4 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell4Block0
@@ -4896,44 +4896,44 @@ namespace A263979EndpointRuntime
 private def fast57Blocks5 : Fin 12 → Ball := ![⟨5021314839134481409969909959008753003339440634149203173327,10374038940945900223174575719869280422879202861594722307987,80⟩,⟨-50117673647025666836514425849078516964457395591246746266,12248066904807331733638226779870423376758864771085229549,134⟩,⟨-74861070888433818149816270342751799315630021801900248,75635833493054037291617739435274485955226943824324906,2125⟩,⟨-77625434306079710465389829615305057737273602223,-137295827873193739204929467264128786918007283672,9800⟩,⟨-98100054873560840198040654165723633784104,-64030587610552253257815958506253266368253,772571⟩,⟨20148406349553802506487360653,-14412690088781852856349118519,3437861⟩,⟨1370335966317344,-2357289238411538,2186255253⟩,⟨0,0,1300752356⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block0 : fourCells 2 20568 5 0 = fast57Blocks5 0 := by decide +kernel
+private abbrev fast57Shell5Block0 : qA 2 20568 5 0 = fast57Blocks5 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block1 : fourCells 2 20568 5 1 = fast57Blocks5 1 := by decide +kernel
+private abbrev fast57Shell5Block1 : qA 2 20568 5 1 = fast57Blocks5 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block2 : fourCells 2 20568 5 2 = fast57Blocks5 2 := by decide +kernel
+private abbrev fast57Shell5Block2 : qA 2 20568 5 2 = fast57Blocks5 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block3 : fourCells 2 20568 5 3 = fast57Blocks5 3 := by decide +kernel
+private abbrev fast57Shell5Block3 : qA 2 20568 5 3 = fast57Blocks5 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block4 : fourCells 2 20568 5 4 = fast57Blocks5 4 := by decide +kernel
+private abbrev fast57Shell5Block4 : qA 2 20568 5 4 = fast57Blocks5 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block5 : fourCells 2 20568 5 5 = fast57Blocks5 5 := by decide +kernel
+private abbrev fast57Shell5Block5 : qA 2 20568 5 5 = fast57Blocks5 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block6 : fourCells 2 20568 5 6 = fast57Blocks5 6 := by decide +kernel
+private abbrev fast57Shell5Block6 : qA 2 20568 5 6 = fast57Blocks5 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block7 : fourCells 2 20568 5 7 = fast57Blocks5 7 := by decide +kernel
+private abbrev fast57Shell5Block7 : qA 2 20568 5 7 = fast57Blocks5 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block8 : fourCells 2 20568 5 8 = fast57Blocks5 8 := by decide +kernel
+private abbrev fast57Shell5Block8 : qA 2 20568 5 8 = fast57Blocks5 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block9 : fourCells 2 20568 5 9 = fast57Blocks5 9 := by decide +kernel
+private abbrev fast57Shell5Block9 : qA 2 20568 5 9 = fast57Blocks5 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block10 : fourCells 2 20568 5 10 = fast57Blocks5 10 := by decide +kernel
+private abbrev fast57Shell5Block10 : qA 2 20568 5 10 = fast57Blocks5 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5Block11 : fourCells 2 20568 5 11 = fast57Blocks5 11 := by decide +kernel
+private abbrev fast57Shell5Block11 : qA 2 20568 5 11 = fast57Blocks5 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell5 : weightedShellBall 2 20568 5 = fast57Shells 5 := by
-  apply shell_from_blocks 2 20568 5 fast57Blocks5 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell5 : qB 2 20568 5 = qF 5 := by
+  apply qC 2 20568 5 fast57Blocks5 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell5Block0
@@ -4950,10 +4950,10 @@ private abbrev fast57Shell5 : weightedShellBall 2 20568 5 = fast57Shells 5 := by
   · exact fast57Shell5Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell6 : weightedShellBall 2 20568 6 = fast57Shells 6 := by decide +kernel
+private abbrev fast57Shell6 : qB 2 20568 6 = qF 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell7 : weightedShellBall 2 20568 7 = fast57Shells 7 := by decide +kernel
+private abbrev fast57Shell7 : qB 2 20568 7 = qF 7 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -4964,44 +4964,44 @@ namespace A263979EndpointRuntime
 private def fast57Blocks8 : Fin 12 → Ball := ![⟨514482277791078019792328223420225003102325347983477714,530984627124553437604058192614657089294961662295364933,87⟩,⟨-22798497237420480510607683250653880434821479243001,13248615243481003494914525846658838398397480846609,158⟩,⟨-237657089058882882403226875162489189457974514,393820390438826136320369277294511973094726491,4885⟩,⟨-33197261650344278220814201263474993,-40779654412267762913131480954106830,22308⟩,⟨-2797438552584407307966967,-1351084017959727752192409,6029670⟩,⟨0,0,25624546⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block0 : fourCells 2 20568 8 0 = fast57Blocks8 0 := by decide +kernel
+private abbrev fast57Shell8Block0 : qA 2 20568 8 0 = fast57Blocks8 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block1 : fourCells 2 20568 8 1 = fast57Blocks8 1 := by decide +kernel
+private abbrev fast57Shell8Block1 : qA 2 20568 8 1 = fast57Blocks8 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block2 : fourCells 2 20568 8 2 = fast57Blocks8 2 := by decide +kernel
+private abbrev fast57Shell8Block2 : qA 2 20568 8 2 = fast57Blocks8 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block3 : fourCells 2 20568 8 3 = fast57Blocks8 3 := by decide +kernel
+private abbrev fast57Shell8Block3 : qA 2 20568 8 3 = fast57Blocks8 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block4 : fourCells 2 20568 8 4 = fast57Blocks8 4 := by decide +kernel
+private abbrev fast57Shell8Block4 : qA 2 20568 8 4 = fast57Blocks8 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block5 : fourCells 2 20568 8 5 = fast57Blocks8 5 := by decide +kernel
+private abbrev fast57Shell8Block5 : qA 2 20568 8 5 = fast57Blocks8 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block6 : fourCells 2 20568 8 6 = fast57Blocks8 6 := by decide +kernel
+private abbrev fast57Shell8Block6 : qA 2 20568 8 6 = fast57Blocks8 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block7 : fourCells 2 20568 8 7 = fast57Blocks8 7 := by decide +kernel
+private abbrev fast57Shell8Block7 : qA 2 20568 8 7 = fast57Blocks8 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block8 : fourCells 2 20568 8 8 = fast57Blocks8 8 := by decide +kernel
+private abbrev fast57Shell8Block8 : qA 2 20568 8 8 = fast57Blocks8 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block9 : fourCells 2 20568 8 9 = fast57Blocks8 9 := by decide +kernel
+private abbrev fast57Shell8Block9 : qA 2 20568 8 9 = fast57Blocks8 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block10 : fourCells 2 20568 8 10 = fast57Blocks8 10 := by decide +kernel
+private abbrev fast57Shell8Block10 : qA 2 20568 8 10 = fast57Blocks8 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8Block11 : fourCells 2 20568 8 11 = fast57Blocks8 11 := by decide +kernel
+private abbrev fast57Shell8Block11 : qA 2 20568 8 11 = fast57Blocks8 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell8 : weightedShellBall 2 20568 8 = fast57Shells 8 := by
-  apply shell_from_blocks 2 20568 8 fast57Blocks8 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell8 : qB 2 20568 8 = qF 8 := by
+  apply qC 2 20568 8 fast57Blocks8 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell8Block0
@@ -5020,44 +5020,44 @@ private abbrev fast57Shell8 : weightedShellBall 2 20568 8 = fast57Shells 8 := by
 private def fast57Blocks9 : Fin 12 → Ball := ![⟨22045016040681451301594562026386863189871796438909177,19536724316021544492388746758075518437022931359988598,90⟩,⟨-177982812821114983662463620796654050928664772320,118042095366160509979714484496866578098263185193,180⟩,⟨-365672422485292347034519845106623676910615,675106067991159400099771158638599867894936,6636⟩,⟨-2472625089506782259544267082914,-2847794043287941768555538426057,30164⟩,⟨-8754784884013090980,-3974019118202477972,12344081⟩,⟨0,0,29572692⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block0 : fourCells 2 20568 9 0 = fast57Blocks9 0 := by decide +kernel
+private abbrev fast57Shell9Block0 : qA 2 20568 9 0 = fast57Blocks9 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block1 : fourCells 2 20568 9 1 = fast57Blocks9 1 := by decide +kernel
+private abbrev fast57Shell9Block1 : qA 2 20568 9 1 = fast57Blocks9 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block2 : fourCells 2 20568 9 2 = fast57Blocks9 2 := by decide +kernel
+private abbrev fast57Shell9Block2 : qA 2 20568 9 2 = fast57Blocks9 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block3 : fourCells 2 20568 9 3 = fast57Blocks9 3 := by decide +kernel
+private abbrev fast57Shell9Block3 : qA 2 20568 9 3 = fast57Blocks9 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block4 : fourCells 2 20568 9 4 = fast57Blocks9 4 := by decide +kernel
+private abbrev fast57Shell9Block4 : qA 2 20568 9 4 = fast57Blocks9 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block5 : fourCells 2 20568 9 5 = fast57Blocks9 5 := by decide +kernel
+private abbrev fast57Shell9Block5 : qA 2 20568 9 5 = fast57Blocks9 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block6 : fourCells 2 20568 9 6 = fast57Blocks9 6 := by decide +kernel
+private abbrev fast57Shell9Block6 : qA 2 20568 9 6 = fast57Blocks9 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block7 : fourCells 2 20568 9 7 = fast57Blocks9 7 := by decide +kernel
+private abbrev fast57Shell9Block7 : qA 2 20568 9 7 = fast57Blocks9 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block8 : fourCells 2 20568 9 8 = fast57Blocks9 8 := by decide +kernel
+private abbrev fast57Shell9Block8 : qA 2 20568 9 8 = fast57Blocks9 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block9 : fourCells 2 20568 9 9 = fast57Blocks9 9 := by decide +kernel
+private abbrev fast57Shell9Block9 : qA 2 20568 9 9 = fast57Blocks9 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block10 : fourCells 2 20568 9 10 = fast57Blocks9 10 := by decide +kernel
+private abbrev fast57Shell9Block10 : qA 2 20568 9 10 = fast57Blocks9 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9Block11 : fourCells 2 20568 9 11 = fast57Blocks9 11 := by decide +kernel
+private abbrev fast57Shell9Block11 : qA 2 20568 9 11 = fast57Blocks9 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell9 : weightedShellBall 2 20568 9 = fast57Shells 9 := by
-  apply shell_from_blocks 2 20568 9 fast57Blocks9 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell9 : qB 2 20568 9 = qF 9 := by
+  apply qC 2 20568 9 fast57Blocks9 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell9Block0
@@ -5079,47 +5079,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast57Blocks10 : Fin 12 → Ball := ![⟨928298849648538126633478438710610160807242692435816,721597228066817071789061732948742997557041538022992,93⟩,⟨-1403871873047171040954056090035189962672851148,1032350154044376577167322855318578168140593811,184⟩,⟨-573204201726953013700962035890120198466,1160462572881028489617538514155338779271,9107⟩,⟨-184639110073987006073833625,-202042040654850050689666246,41193⟩,⟨-27663637193816,-11927748194140,25538946⟩,⟨0,0,13076362⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zZ : Fin 12 → Ball := ![⟨928298849648538126633478438710610160807242692435816,721597228066817071789061732948742997557041538022992,93⟩,⟨-1403871873047171040954056090035189962672851148,1032350154044376577167322855318578168140593811,184⟩,⟨-573204201726953013700962035890120198466,1160462572881028489617538514155338779271,9107⟩,⟨-184639110073987006073833625,-202042040654850050689666246,41193⟩,⟨-27663637193816,-11927748194140,25538946⟩,⟨0,0,13076362⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block0 : fourCells 2 20568 10 0 = fast57Blocks10 0 := by decide +kernel
+private abbrev fast57Shell10Block0 : qA 2 20568 10 0 = zZ 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block1 : fourCells 2 20568 10 1 = fast57Blocks10 1 := by decide +kernel
+private abbrev fast57Shell10Block1 : qA 2 20568 10 1 = zZ 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block2 : fourCells 2 20568 10 2 = fast57Blocks10 2 := by decide +kernel
+private abbrev fast57Shell10Block2 : qA 2 20568 10 2 = zZ 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block3 : fourCells 2 20568 10 3 = fast57Blocks10 3 := by decide +kernel
+private abbrev fast57Shell10Block3 : qA 2 20568 10 3 = zZ 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block4 : fourCells 2 20568 10 4 = fast57Blocks10 4 := by decide +kernel
+private abbrev fast57Shell10Block4 : qA 2 20568 10 4 = zZ 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block5 : fourCells 2 20568 10 5 = fast57Blocks10 5 := by decide +kernel
+private abbrev fast57Shell10Block5 : qA 2 20568 10 5 = zZ 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block6 : fourCells 2 20568 10 6 = fast57Blocks10 6 := by decide +kernel
+private abbrev fast57Shell10Block6 : qA 2 20568 10 6 = zZ 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block7 : fourCells 2 20568 10 7 = fast57Blocks10 7 := by decide +kernel
+private abbrev fast57Shell10Block7 : qA 2 20568 10 7 = zZ 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block8 : fourCells 2 20568 10 8 = fast57Blocks10 8 := by decide +kernel
+private abbrev fast57Shell10Block8 : qA 2 20568 10 8 = zZ 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block9 : fourCells 2 20568 10 9 = fast57Blocks10 9 := by decide +kernel
+private abbrev fast57Shell10Block9 : qA 2 20568 10 9 = zZ 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block10 : fourCells 2 20568 10 10 = fast57Blocks10 10 := by decide +kernel
+private abbrev fast57Shell10Block10 : qA 2 20568 10 10 = zZ 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10Block11 : fourCells 2 20568 10 11 = fast57Blocks10 11 := by decide +kernel
+private abbrev fast57Shell10Block11 : qA 2 20568 10 11 = zZ 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell10 : weightedShellBall 2 20568 10 = fast57Shells 10 := by
-  apply shell_from_blocks 2 20568 10 fast57Blocks10 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell10 : qB 2 20568 10 = qF 10 := by
+  apply qC 2 20568 10 zZ _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell10Block0
@@ -5136,52 +5136,52 @@ private abbrev fast57Shell10 : weightedShellBall 2 20568 10 = fast57Shells 10 :=
   · exact fast57Shell10Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell11 : weightedShellBall 2 20568 11 = fast57Shells 11 := by decide +kernel
+private abbrev fast57Shell11 : qB 2 20568 11 = qF 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell12 : weightedShellBall 2 20568 12 = fast57Shells 12 := by decide +kernel
+private abbrev fast57Shell12 : qB 2 20568 12 = qF 12 := by decide +kernel
 
-private def fast57Blocks13 : Fin 12 → Ball := ![⟨66176837831311951330030318098379053586920115486,37709518067166531274985503193121777389511460939,109⟩,⟨-728320530108214207041754622119740320756,661235434280301750082017109947641478484,242⟩,⟨-2409709444484026070300695260532,6034096083174972576633604934024,24680⟩,⟨-78564411351809,-77350752568726,109715⟩,⟨0,0,72847961⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zY : Fin 12 → Ball := ![⟨66176837831311951330030318098379053586920115486,37709518067166531274985503193121777389511460939,109⟩,⟨-728320530108214207041754622119740320756,661235434280301750082017109947641478484,242⟩,⟨-2409709444484026070300695260532,6034096083174972576633604934024,24680⟩,⟨-78564411351809,-77350752568726,109715⟩,⟨0,0,72847961⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block0 : fourCells 2 20568 13 0 = fast57Blocks13 0 := by decide +kernel
+private abbrev fast57Shell13Block0 : qA 2 20568 13 0 = zY 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block1 : fourCells 2 20568 13 1 = fast57Blocks13 1 := by decide +kernel
+private abbrev fast57Shell13Block1 : qA 2 20568 13 1 = zY 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block2 : fourCells 2 20568 13 2 = fast57Blocks13 2 := by decide +kernel
+private abbrev fast57Shell13Block2 : qA 2 20568 13 2 = zY 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block3 : fourCells 2 20568 13 3 = fast57Blocks13 3 := by decide +kernel
+private abbrev fast57Shell13Block3 : qA 2 20568 13 3 = zY 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block4 : fourCells 2 20568 13 4 = fast57Blocks13 4 := by decide +kernel
+private abbrev fast57Shell13Block4 : qA 2 20568 13 4 = zY 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block5 : fourCells 2 20568 13 5 = fast57Blocks13 5 := by decide +kernel
+private abbrev fast57Shell13Block5 : qA 2 20568 13 5 = zY 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block6 : fourCells 2 20568 13 6 = fast57Blocks13 6 := by decide +kernel
+private abbrev fast57Shell13Block6 : qA 2 20568 13 6 = zY 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block7 : fourCells 2 20568 13 7 = fast57Blocks13 7 := by decide +kernel
+private abbrev fast57Shell13Block7 : qA 2 20568 13 7 = zY 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block8 : fourCells 2 20568 13 8 = fast57Blocks13 8 := by decide +kernel
+private abbrev fast57Shell13Block8 : qA 2 20568 13 8 = zY 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block9 : fourCells 2 20568 13 9 = fast57Blocks13 9 := by decide +kernel
+private abbrev fast57Shell13Block9 : qA 2 20568 13 9 = zY 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block10 : fourCells 2 20568 13 10 = fast57Blocks13 10 := by decide +kernel
+private abbrev fast57Shell13Block10 : qA 2 20568 13 10 = zY 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13Block11 : fourCells 2 20568 13 11 = fast57Blocks13 11 := by decide +kernel
+private abbrev fast57Shell13Block11 : qA 2 20568 13 11 = zY 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell13 : weightedShellBall 2 20568 13 = fast57Shells 13 := by
-  apply shell_from_blocks 2 20568 13 fast57Blocks13 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell13 : qB 2 20568 13 = qF 13 := by
+  apply qC 2 20568 13 zY _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell13Block0
@@ -5198,10 +5198,10 @@ private abbrev fast57Shell13 : weightedShellBall 2 20568 13 = fast57Shells 13 :=
   · exact fast57Shell13Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell14 : weightedShellBall 2 20568 14 = fast57Shells 14 := by decide +kernel
+private abbrev fast57Shell14 : qB 2 20568 14 = qF 14 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell15 : weightedShellBall 2 20568 15 = fast57Shells 15 := by decide +kernel
+private abbrev fast57Shell15 : qB 2 20568 15 = qF 15 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -5209,47 +5209,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast57Blocks16 : Fin 12 → Ball := ![⟨4633110708003192945140882911254558865856388,2088386787589863187774771568476861535856528,135⟩,⟨-403623027354598362029770870242633,417872651353545773230659387195234,338⟩,⟨-11136887275302209264368,32466619358400628568255,70217⟩,⟨0,0,306305⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zX : Fin 12 → Ball := ![⟨4633110708003192945140882911254558865856388,2088386787589863187774771568476861535856528,135⟩,⟨-403623027354598362029770870242633,417872651353545773230659387195234,338⟩,⟨-11136887275302209264368,32466619358400628568255,70217⟩,⟨0,0,306305⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block0 : fourCells 2 20568 16 0 = fast57Blocks16 0 := by decide +kernel
+private abbrev fast57Shell16Block0 : qA 2 20568 16 0 = zX 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block1 : fourCells 2 20568 16 1 = fast57Blocks16 1 := by decide +kernel
+private abbrev fast57Shell16Block1 : qA 2 20568 16 1 = zX 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block2 : fourCells 2 20568 16 2 = fast57Blocks16 2 := by decide +kernel
+private abbrev fast57Shell16Block2 : qA 2 20568 16 2 = zX 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block3 : fourCells 2 20568 16 3 = fast57Blocks16 3 := by decide +kernel
+private abbrev fast57Shell16Block3 : qA 2 20568 16 3 = zX 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block4 : fourCells 2 20568 16 4 = fast57Blocks16 4 := by decide +kernel
+private abbrev fast57Shell16Block4 : qA 2 20568 16 4 = zX 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block5 : fourCells 2 20568 16 5 = fast57Blocks16 5 := by decide +kernel
+private abbrev fast57Shell16Block5 : qA 2 20568 16 5 = zX 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block6 : fourCells 2 20568 16 6 = fast57Blocks16 6 := by decide +kernel
+private abbrev fast57Shell16Block6 : qA 2 20568 16 6 = zX 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block7 : fourCells 2 20568 16 7 = fast57Blocks16 7 := by decide +kernel
+private abbrev fast57Shell16Block7 : qA 2 20568 16 7 = zX 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block8 : fourCells 2 20568 16 8 = fast57Blocks16 8 := by decide +kernel
+private abbrev fast57Shell16Block8 : qA 2 20568 16 8 = zX 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block9 : fourCells 2 20568 16 9 = fast57Blocks16 9 := by decide +kernel
+private abbrev fast57Shell16Block9 : qA 2 20568 16 9 = zX 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block10 : fourCells 2 20568 16 10 = fast57Blocks16 10 := by decide +kernel
+private abbrev fast57Shell16Block10 : qA 2 20568 16 10 = zX 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16Block11 : fourCells 2 20568 16 11 = fast57Blocks16 11 := by decide +kernel
+private abbrev fast57Shell16Block11 : qA 2 20568 16 11 = zX 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell16 : weightedShellBall 2 20568 16 = fast57Shells 16 := by
-  apply shell_from_blocks 2 20568 16 fast57Blocks16 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell16 : qB 2 20568 16 = qF 16 := by
+  apply qC 2 20568 16 zX _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell16Block0
@@ -5265,47 +5265,47 @@ private abbrev fast57Shell16 : weightedShellBall 2 20568 16 = fast57Shells 16 :=
   · exact fast57Shell16Block10
   · exact fast57Shell16Block11
 
-private def fast57Blocks17 : Fin 12 → Ball := ![⟨191073722618054088301913705958696908992417,80538604277807187322585418284982074168065,146⟩,⟨-3352897850776986661967012905751,3590026771043688402142954161399,381⟩,⟨-18837933669503850748,57260246677200848961,100254⟩,⟨0,0,434570⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zW : Fin 12 → Ball := ![⟨191073722618054088301913705958696908992417,80538604277807187322585418284982074168065,146⟩,⟨-3352897850776986661967012905751,3590026771043688402142954161399,381⟩,⟨-18837933669503850748,57260246677200848961,100254⟩,⟨0,0,434570⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block0 : fourCells 2 20568 17 0 = fast57Blocks17 0 := by decide +kernel
+private abbrev fast57Shell17Block0 : qA 2 20568 17 0 = zW 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block1 : fourCells 2 20568 17 1 = fast57Blocks17 1 := by decide +kernel
+private abbrev fast57Shell17Block1 : qA 2 20568 17 1 = zW 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block2 : fourCells 2 20568 17 2 = fast57Blocks17 2 := by decide +kernel
+private abbrev fast57Shell17Block2 : qA 2 20568 17 2 = zW 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block3 : fourCells 2 20568 17 3 = fast57Blocks17 3 := by decide +kernel
+private abbrev fast57Shell17Block3 : qA 2 20568 17 3 = zW 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block4 : fourCells 2 20568 17 4 = fast57Blocks17 4 := by decide +kernel
+private abbrev fast57Shell17Block4 : qA 2 20568 17 4 = zW 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block5 : fourCells 2 20568 17 5 = fast57Blocks17 5 := by decide +kernel
+private abbrev fast57Shell17Block5 : qA 2 20568 17 5 = zW 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block6 : fourCells 2 20568 17 6 = fast57Blocks17 6 := by decide +kernel
+private abbrev fast57Shell17Block6 : qA 2 20568 17 6 = zW 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block7 : fourCells 2 20568 17 7 = fast57Blocks17 7 := by decide +kernel
+private abbrev fast57Shell17Block7 : qA 2 20568 17 7 = zW 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block8 : fourCells 2 20568 17 8 = fast57Blocks17 8 := by decide +kernel
+private abbrev fast57Shell17Block8 : qA 2 20568 17 8 = zW 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block9 : fourCells 2 20568 17 9 = fast57Blocks17 9 := by decide +kernel
+private abbrev fast57Shell17Block9 : qA 2 20568 17 9 = zW 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block10 : fourCells 2 20568 17 10 = fast57Blocks17 10 := by decide +kernel
+private abbrev fast57Shell17Block10 : qA 2 20568 17 10 = zW 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17Block11 : fourCells 2 20568 17 11 = fast57Blocks17 11 := by decide +kernel
+private abbrev fast57Shell17Block11 : qA 2 20568 17 11 = zW 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell17 : weightedShellBall 2 20568 17 = fast57Shells 17 := by
-  apply shell_from_blocks 2 20568 17 fast57Blocks17 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell17 : qB 2 20568 17 = qF 17 := by
+  apply qC 2 20568 17 zW _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell17Block0
@@ -5321,47 +5321,47 @@ private abbrev fast57Shell17 : weightedShellBall 2 20568 17 = fast57Shells 17 :=
   · exact fast57Shell17Block10
   · exact fast57Shell17Block11
 
-private def fast57Blocks18 : Fin 12 → Ball := ![⟨7887344592167101374801288718192118348997,3122235624477653289364630626524670134826,160⟩,⟨-27983227564130271288771923222,30874639876077693806804592287,435⟩,⟨-32064127032739840,101271713284516497,143581⟩,⟨0,0,359428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zV : Fin 12 → Ball := ![⟨7887344592167101374801288718192118348997,3122235624477653289364630626524670134826,160⟩,⟨-27983227564130271288771923222,30874639876077693806804592287,435⟩,⟨-32064127032739840,101271713284516497,143581⟩,⟨0,0,359428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block0 : fourCells 2 20568 18 0 = fast57Blocks18 0 := by decide +kernel
+private abbrev fast57Shell18Block0 : qA 2 20568 18 0 = zV 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block1 : fourCells 2 20568 18 1 = fast57Blocks18 1 := by decide +kernel
+private abbrev fast57Shell18Block1 : qA 2 20568 18 1 = zV 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block2 : fourCells 2 20568 18 2 = fast57Blocks18 2 := by decide +kernel
+private abbrev fast57Shell18Block2 : qA 2 20568 18 2 = zV 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block3 : fourCells 2 20568 18 3 = fast57Blocks18 3 := by decide +kernel
+private abbrev fast57Shell18Block3 : qA 2 20568 18 3 = zV 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block4 : fourCells 2 20568 18 4 = fast57Blocks18 4 := by decide +kernel
+private abbrev fast57Shell18Block4 : qA 2 20568 18 4 = zV 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block5 : fourCells 2 20568 18 5 = fast57Blocks18 5 := by decide +kernel
+private abbrev fast57Shell18Block5 : qA 2 20568 18 5 = zV 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block6 : fourCells 2 20568 18 6 = fast57Blocks18 6 := by decide +kernel
+private abbrev fast57Shell18Block6 : qA 2 20568 18 6 = zV 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block7 : fourCells 2 20568 18 7 = fast57Blocks18 7 := by decide +kernel
+private abbrev fast57Shell18Block7 : qA 2 20568 18 7 = zV 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block8 : fourCells 2 20568 18 8 = fast57Blocks18 8 := by decide +kernel
+private abbrev fast57Shell18Block8 : qA 2 20568 18 8 = zV 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block9 : fourCells 2 20568 18 9 = fast57Blocks18 9 := by decide +kernel
+private abbrev fast57Shell18Block9 : qA 2 20568 18 9 = zV 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block10 : fourCells 2 20568 18 10 = fast57Blocks18 10 := by decide +kernel
+private abbrev fast57Shell18Block10 : qA 2 20568 18 10 = zV 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18Block11 : fourCells 2 20568 18 11 = fast57Blocks18 11 := by decide +kernel
+private abbrev fast57Shell18Block11 : qA 2 20568 18 11 = zV 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell18 : weightedShellBall 2 20568 18 = fast57Shells 18 := by
-  apply shell_from_blocks 2 20568 18 fast57Blocks18 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell18 : qB 2 20568 18 = qF 18 := by
+  apply qC 2 20568 18 zV _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell18Block0
@@ -5378,7 +5378,7 @@ private abbrev fast57Shell18 : weightedShellBall 2 20568 18 = fast57Shells 18 :=
   · exact fast57Shell18Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell19 : weightedShellBall 2 20568 19 = fast57Shells 19 := by decide +kernel
+private abbrev fast57Shell19 : qB 2 20568 19 = qF 19 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -5386,47 +5386,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast57Blocks20 : Fin 12 → Ball := ![⟨13484910746028167957021132496993556893,4759602704629655399875228623768490991,196⟩,⟨-1973187184388775173727026,2291535568189423555553281,570⟩,⟨-94411969675,319172442335,296896⟩,⟨0,0,160754⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zU : Fin 12 → Ball := ![⟨13484910746028167957021132496993556893,4759602704629655399875228623768490991,196⟩,⟨-1973187184388775173727026,2291535568189423555553281,570⟩,⟨-94411969675,319172442335,296896⟩,⟨0,0,160754⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block0 : fourCells 2 20568 20 0 = fast57Blocks20 0 := by decide +kernel
+private abbrev fast57Shell20Block0 : qA 2 20568 20 0 = zU 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block1 : fourCells 2 20568 20 1 = fast57Blocks20 1 := by decide +kernel
+private abbrev fast57Shell20Block1 : qA 2 20568 20 1 = zU 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block2 : fourCells 2 20568 20 2 = fast57Blocks20 2 := by decide +kernel
+private abbrev fast57Shell20Block2 : qA 2 20568 20 2 = zU 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block3 : fourCells 2 20568 20 3 = fast57Blocks20 3 := by decide +kernel
+private abbrev fast57Shell20Block3 : qA 2 20568 20 3 = zU 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block4 : fourCells 2 20568 20 4 = fast57Blocks20 4 := by decide +kernel
+private abbrev fast57Shell20Block4 : qA 2 20568 20 4 = zU 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block5 : fourCells 2 20568 20 5 = fast57Blocks20 5 := by decide +kernel
+private abbrev fast57Shell20Block5 : qA 2 20568 20 5 = zU 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block6 : fourCells 2 20568 20 6 = fast57Blocks20 6 := by decide +kernel
+private abbrev fast57Shell20Block6 : qA 2 20568 20 6 = zU 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block7 : fourCells 2 20568 20 7 = fast57Blocks20 7 := by decide +kernel
+private abbrev fast57Shell20Block7 : qA 2 20568 20 7 = zU 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block8 : fourCells 2 20568 20 8 = fast57Blocks20 8 := by decide +kernel
+private abbrev fast57Shell20Block8 : qA 2 20568 20 8 = zU 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block9 : fourCells 2 20568 20 9 = fast57Blocks20 9 := by decide +kernel
+private abbrev fast57Shell20Block9 : qA 2 20568 20 9 = zU 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block10 : fourCells 2 20568 20 10 = fast57Blocks20 10 := by decide +kernel
+private abbrev fast57Shell20Block10 : qA 2 20568 20 10 = zU 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20Block11 : fourCells 2 20568 20 11 = fast57Blocks20 11 := by decide +kernel
+private abbrev fast57Shell20Block11 : qA 2 20568 20 11 = zU 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell20 : weightedShellBall 2 20568 20 = fast57Shells 20 := by
-  apply shell_from_blocks 2 20568 20 fast57Blocks20 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell20 : qB 2 20568 20 = qF 20 := by
+  apply qC 2 20568 20 zU _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell20Block0
@@ -5443,58 +5443,58 @@ private abbrev fast57Shell20 : weightedShellBall 2 20568 20 = fast57Shells 20 :=
   · exact fast57Shell20Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell21 : weightedShellBall 2 20568 21 = fast57Shells 21 := by decide +kernel
+private abbrev fast57Shell21 : qB 2 20568 21 = qF 21 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell22 : weightedShellBall 2 20568 22 = fast57Shells 22 := by decide +kernel
+private abbrev fast57Shell22 : qB 2 20568 22 = qF 22 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell23 : weightedShellBall 2 20568 23 = fast57Shells 23 := by decide +kernel
+private abbrev fast57Shell23 : qB 2 20568 23 = qF 23 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell24 : weightedShellBall 2 20568 24 = fast57Shells 24 := by decide +kernel
+private abbrev fast57Shell24 : qB 2 20568 24 = qF 24 := by decide +kernel
 
-private def fast57Blocks25 : Fin 12 → Ball := ![⟨1664694169524219778391238504942,462527997294532033597213198868,361⟩,⟨-87091580166735,111029849107550,1203⟩,⟨0,0,1133060⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zT : Fin 12 → Ball := ![⟨1664694169524219778391238504942,462527997294532033597213198868,361⟩,⟨-87091580166735,111029849107550,1203⟩,⟨0,0,1133060⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block0 : fourCells 2 20568 25 0 = fast57Blocks25 0 := by decide +kernel
+private abbrev fast57Shell25Block0 : qA 2 20568 25 0 = zT 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block1 : fourCells 2 20568 25 1 = fast57Blocks25 1 := by decide +kernel
+private abbrev fast57Shell25Block1 : qA 2 20568 25 1 = zT 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block2 : fourCells 2 20568 25 2 = fast57Blocks25 2 := by decide +kernel
+private abbrev fast57Shell25Block2 : qA 2 20568 25 2 = zT 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block3 : fourCells 2 20568 25 3 = fast57Blocks25 3 := by decide +kernel
+private abbrev fast57Shell25Block3 : qA 2 20568 25 3 = zT 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block4 : fourCells 2 20568 25 4 = fast57Blocks25 4 := by decide +kernel
+private abbrev fast57Shell25Block4 : qA 2 20568 25 4 = zT 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block5 : fourCells 2 20568 25 5 = fast57Blocks25 5 := by decide +kernel
+private abbrev fast57Shell25Block5 : qA 2 20568 25 5 = zT 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block6 : fourCells 2 20568 25 6 = fast57Blocks25 6 := by decide +kernel
+private abbrev fast57Shell25Block6 : qA 2 20568 25 6 = zT 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block7 : fourCells 2 20568 25 7 = fast57Blocks25 7 := by decide +kernel
+private abbrev fast57Shell25Block7 : qA 2 20568 25 7 = zT 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block8 : fourCells 2 20568 25 8 = fast57Blocks25 8 := by decide +kernel
+private abbrev fast57Shell25Block8 : qA 2 20568 25 8 = zT 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block9 : fourCells 2 20568 25 9 = fast57Blocks25 9 := by decide +kernel
+private abbrev fast57Shell25Block9 : qA 2 20568 25 9 = zT 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block10 : fourCells 2 20568 25 10 = fast57Blocks25 10 := by decide +kernel
+private abbrev fast57Shell25Block10 : qA 2 20568 25 10 = zT 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25Block11 : fourCells 2 20568 25 11 = fast57Blocks25 11 := by decide +kernel
+private abbrev fast57Shell25Block11 : qA 2 20568 25 11 = zT 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell25 : weightedShellBall 2 20568 25 = fast57Shells 25 := by
-  apply shell_from_blocks 2 20568 25 fast57Blocks25 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell25 : qB 2 20568 25 = qF 25 := by
+  apply qC 2 20568 25 zT _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell25Block0
@@ -5510,47 +5510,47 @@ private abbrev fast57Shell25 : weightedShellBall 2 20568 25 = fast57Shells 25 :=
   · exact fast57Shell25Block10
   · exact fast57Shell25Block11
 
-private def fast57Blocks26 : Fin 12 → Ball := ![⟨69366205370290423138210308058,18487124828882575020810183211,415⟩,⟨-745051560935,963703556771,1409⟩,⟨0,0,823406⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zS : Fin 12 → Ball := ![⟨69366205370290423138210308058,18487124828882575020810183211,415⟩,⟨-745051560935,963703556771,1409⟩,⟨0,0,823406⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block0 : fourCells 2 20568 26 0 = fast57Blocks26 0 := by decide +kernel
+private abbrev fast57Shell26Block0 : qA 2 20568 26 0 = zS 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block1 : fourCells 2 20568 26 1 = fast57Blocks26 1 := by decide +kernel
+private abbrev fast57Shell26Block1 : qA 2 20568 26 1 = zS 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block2 : fourCells 2 20568 26 2 = fast57Blocks26 2 := by decide +kernel
+private abbrev fast57Shell26Block2 : qA 2 20568 26 2 = zS 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block3 : fourCells 2 20568 26 3 = fast57Blocks26 3 := by decide +kernel
+private abbrev fast57Shell26Block3 : qA 2 20568 26 3 = zS 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block4 : fourCells 2 20568 26 4 = fast57Blocks26 4 := by decide +kernel
+private abbrev fast57Shell26Block4 : qA 2 20568 26 4 = zS 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block5 : fourCells 2 20568 26 5 = fast57Blocks26 5 := by decide +kernel
+private abbrev fast57Shell26Block5 : qA 2 20568 26 5 = zS 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block6 : fourCells 2 20568 26 6 = fast57Blocks26 6 := by decide +kernel
+private abbrev fast57Shell26Block6 : qA 2 20568 26 6 = zS 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block7 : fourCells 2 20568 26 7 = fast57Blocks26 7 := by decide +kernel
+private abbrev fast57Shell26Block7 : qA 2 20568 26 7 = zS 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block8 : fourCells 2 20568 26 8 = fast57Blocks26 8 := by decide +kernel
+private abbrev fast57Shell26Block8 : qA 2 20568 26 8 = zS 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block9 : fourCells 2 20568 26 9 = fast57Blocks26 9 := by decide +kernel
+private abbrev fast57Shell26Block9 : qA 2 20568 26 9 = zS 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block10 : fourCells 2 20568 26 10 = fast57Blocks26 10 := by decide +kernel
+private abbrev fast57Shell26Block10 : qA 2 20568 26 10 = zS 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26Block11 : fourCells 2 20568 26 11 = fast57Blocks26 11 := by decide +kernel
+private abbrev fast57Shell26Block11 : qA 2 20568 26 11 = zS 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell26 : weightedShellBall 2 20568 26 = fast57Shells 26 := by
-  apply shell_from_blocks 2 20568 26 fast57Blocks26 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell26 : qB 2 20568 26 = qF 26 := by
+  apply qC 2 20568 26 zS _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell26Block0
@@ -5567,52 +5567,52 @@ private abbrev fast57Shell26 : weightedShellBall 2 20568 26 = fast57Shells 26 :=
   · exact fast57Shell26Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell27 : weightedShellBall 2 20568 27 = fast57Shells 27 := by decide +kernel
+private abbrev fast57Shell27 : qB 2 20568 27 = qF 27 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell28 : weightedShellBall 2 20568 28 = fast57Shells 28 := by decide +kernel
+private abbrev fast57Shell28 : qB 2 20568 28 = qF 28 := by decide +kernel
 
-private def fast57Blocks29 : Fin 12 → Ball := ![⟨5050226290951592758931552,1199299254481253309398144,651⟩,⟨-471918,633874,2299⟩,⟨0,0,922248⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zR : Fin 12 → Ball := ![⟨5050226290951592758931552,1199299254481253309398144,651⟩,⟨-471918,633874,2299⟩,⟨0,0,922248⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block0 : fourCells 2 20568 29 0 = fast57Blocks29 0 := by decide +kernel
+private abbrev fast57Shell29Block0 : qA 2 20568 29 0 = zR 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block1 : fourCells 2 20568 29 1 = fast57Blocks29 1 := by decide +kernel
+private abbrev fast57Shell29Block1 : qA 2 20568 29 1 = zR 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block2 : fourCells 2 20568 29 2 = fast57Blocks29 2 := by decide +kernel
+private abbrev fast57Shell29Block2 : qA 2 20568 29 2 = zR 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block3 : fourCells 2 20568 29 3 = fast57Blocks29 3 := by decide +kernel
+private abbrev fast57Shell29Block3 : qA 2 20568 29 3 = zR 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block4 : fourCells 2 20568 29 4 = fast57Blocks29 4 := by decide +kernel
+private abbrev fast57Shell29Block4 : qA 2 20568 29 4 = zR 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block5 : fourCells 2 20568 29 5 = fast57Blocks29 5 := by decide +kernel
+private abbrev fast57Shell29Block5 : qA 2 20568 29 5 = zR 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block6 : fourCells 2 20568 29 6 = fast57Blocks29 6 := by decide +kernel
+private abbrev fast57Shell29Block6 : qA 2 20568 29 6 = zR 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block7 : fourCells 2 20568 29 7 = fast57Blocks29 7 := by decide +kernel
+private abbrev fast57Shell29Block7 : qA 2 20568 29 7 = zR 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block8 : fourCells 2 20568 29 8 = fast57Blocks29 8 := by decide +kernel
+private abbrev fast57Shell29Block8 : qA 2 20568 29 8 = zR 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block9 : fourCells 2 20568 29 9 = fast57Blocks29 9 := by decide +kernel
+private abbrev fast57Shell29Block9 : qA 2 20568 29 9 = zR 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block10 : fourCells 2 20568 29 10 = fast57Blocks29 10 := by decide +kernel
+private abbrev fast57Shell29Block10 : qA 2 20568 29 10 = zR 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29Block11 : fourCells 2 20568 29 11 = fast57Blocks29 11 := by decide +kernel
+private abbrev fast57Shell29Block11 : qA 2 20568 29 11 = zR 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell29 : weightedShellBall 2 20568 29 = fast57Shells 29 := by
-  apply shell_from_blocks 2 20568 29 fast57Blocks29 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell29 : qB 2 20568 29 = qF 29 := by
+  apply qC 2 20568 29 zR _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell29Block0
@@ -5629,10 +5629,10 @@ private abbrev fast57Shell29 : weightedShellBall 2 20568 29 = fast57Shells 29 :=
   · exact fast57Shell29Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell30 : weightedShellBall 2 20568 30 = fast57Shells 30 := by decide +kernel
+private abbrev fast57Shell30 : qB 2 20568 30 = qF 30 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell31 : weightedShellBall 2 20568 31 = fast57Shells 31 := by decide +kernel
+private abbrev fast57Shell31 : qB 2 20568 31 = qF 31 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -5640,47 +5640,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast57Blocks32 : Fin 12 → Ball := ![⟨370818497568985529563,79410936184739416249,1056⟩,⟨0,0,3811⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zQ : Fin 12 → Ball := ![⟨370818497568985529563,79410936184739416249,1056⟩,⟨0,0,3811⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block0 : fourCells 2 20568 32 0 = fast57Blocks32 0 := by decide +kernel
+private abbrev fast57Shell32Block0 : qA 2 20568 32 0 = zQ 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block1 : fourCells 2 20568 32 1 = fast57Blocks32 1 := by decide +kernel
+private abbrev fast57Shell32Block1 : qA 2 20568 32 1 = zQ 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block2 : fourCells 2 20568 32 2 = fast57Blocks32 2 := by decide +kernel
+private abbrev fast57Shell32Block2 : qA 2 20568 32 2 = zQ 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block3 : fourCells 2 20568 32 3 = fast57Blocks32 3 := by decide +kernel
+private abbrev fast57Shell32Block3 : qA 2 20568 32 3 = zQ 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block4 : fourCells 2 20568 32 4 = fast57Blocks32 4 := by decide +kernel
+private abbrev fast57Shell32Block4 : qA 2 20568 32 4 = zQ 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block5 : fourCells 2 20568 32 5 = fast57Blocks32 5 := by decide +kernel
+private abbrev fast57Shell32Block5 : qA 2 20568 32 5 = zQ 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block6 : fourCells 2 20568 32 6 = fast57Blocks32 6 := by decide +kernel
+private abbrev fast57Shell32Block6 : qA 2 20568 32 6 = zQ 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block7 : fourCells 2 20568 32 7 = fast57Blocks32 7 := by decide +kernel
+private abbrev fast57Shell32Block7 : qA 2 20568 32 7 = zQ 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block8 : fourCells 2 20568 32 8 = fast57Blocks32 8 := by decide +kernel
+private abbrev fast57Shell32Block8 : qA 2 20568 32 8 = zQ 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block9 : fourCells 2 20568 32 9 = fast57Blocks32 9 := by decide +kernel
+private abbrev fast57Shell32Block9 : qA 2 20568 32 9 = zQ 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block10 : fourCells 2 20568 32 10 = fast57Blocks32 10 := by decide +kernel
+private abbrev fast57Shell32Block10 : qA 2 20568 32 10 = zQ 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32Block11 : fourCells 2 20568 32 11 = fast57Blocks32 11 := by decide +kernel
+private abbrev fast57Shell32Block11 : qA 2 20568 32 11 = zQ 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell32 : weightedShellBall 2 20568 32 = fast57Shells 32 := by
-  apply shell_from_blocks 2 20568 32 fast57Blocks32 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell32 : qB 2 20568 32 = qF 32 := by
+  apply qC 2 20568 32 zQ _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell32Block0
@@ -5697,49 +5697,49 @@ private abbrev fast57Shell32 : weightedShellBall 2 20568 32 = fast57Shells 32 :=
   · exact fast57Shell32Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell33 : weightedShellBall 2 20568 33 = fast57Shells 33 := by decide +kernel
+private abbrev fast57Shell33 : qB 2 20568 33 = qF 33 := by decide +kernel
 
-private def fast57Blocks34 : Fin 12 → Ball := ![⟨652941074986354932,131236728372062702,1476⟩,⟨0,0,5376⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zP : Fin 12 → Ball := ![⟨652941074986354932,131236728372062702,1476⟩,⟨0,0,5376⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block0 : fourCells 2 20568 34 0 = fast57Blocks34 0 := by decide +kernel
+private abbrev fast57Shell34Block0 : qA 2 20568 34 0 = zP 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block1 : fourCells 2 20568 34 1 = fast57Blocks34 1 := by decide +kernel
+private abbrev fast57Shell34Block1 : qA 2 20568 34 1 = zP 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block2 : fourCells 2 20568 34 2 = fast57Blocks34 2 := by decide +kernel
+private abbrev fast57Shell34Block2 : qA 2 20568 34 2 = zP 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block3 : fourCells 2 20568 34 3 = fast57Blocks34 3 := by decide +kernel
+private abbrev fast57Shell34Block3 : qA 2 20568 34 3 = zP 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block4 : fourCells 2 20568 34 4 = fast57Blocks34 4 := by decide +kernel
+private abbrev fast57Shell34Block4 : qA 2 20568 34 4 = zP 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block5 : fourCells 2 20568 34 5 = fast57Blocks34 5 := by decide +kernel
+private abbrev fast57Shell34Block5 : qA 2 20568 34 5 = zP 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block6 : fourCells 2 20568 34 6 = fast57Blocks34 6 := by decide +kernel
+private abbrev fast57Shell34Block6 : qA 2 20568 34 6 = zP 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block7 : fourCells 2 20568 34 7 = fast57Blocks34 7 := by decide +kernel
+private abbrev fast57Shell34Block7 : qA 2 20568 34 7 = zP 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block8 : fourCells 2 20568 34 8 = fast57Blocks34 8 := by decide +kernel
+private abbrev fast57Shell34Block8 : qA 2 20568 34 8 = zP 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block9 : fourCells 2 20568 34 9 = fast57Blocks34 9 := by decide +kernel
+private abbrev fast57Shell34Block9 : qA 2 20568 34 9 = zP 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block10 : fourCells 2 20568 34 10 = fast57Blocks34 10 := by decide +kernel
+private abbrev fast57Shell34Block10 : qA 2 20568 34 10 = zP 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34Block11 : fourCells 2 20568 34 11 = fast57Blocks34 11 := by decide +kernel
+private abbrev fast57Shell34Block11 : qA 2 20568 34 11 = zP 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell34 : weightedShellBall 2 20568 34 = fast57Shells 34 := by
-  apply shell_from_blocks 2 20568 34 fast57Blocks34 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell34 : qB 2 20568 34 = qF 34 := by
+  apply qC 2 20568 34 zP _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell34Block0
@@ -5756,49 +5756,49 @@ private abbrev fast57Shell34 : weightedShellBall 2 20568 34 = fast57Shells 34 :=
   · exact fast57Shell34Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell35 : weightedShellBall 2 20568 35 = fast57Shells 35 := by decide +kernel
+private abbrev fast57Shell35 : qB 2 20568 35 = qF 35 := by decide +kernel
 
-private def fast57Blocks36 : Fin 12 → Ball := ![⟨1153155483439888,218362443741663,2080⟩,⟨0,0,4556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zO : Fin 12 → Ball := ![⟨1153155483439888,218362443741663,2080⟩,⟨0,0,4556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block0 : fourCells 2 20568 36 0 = fast57Blocks36 0 := by decide +kernel
+private abbrev fast57Shell36Block0 : qA 2 20568 36 0 = zO 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block1 : fourCells 2 20568 36 1 = fast57Blocks36 1 := by decide +kernel
+private abbrev fast57Shell36Block1 : qA 2 20568 36 1 = zO 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block2 : fourCells 2 20568 36 2 = fast57Blocks36 2 := by decide +kernel
+private abbrev fast57Shell36Block2 : qA 2 20568 36 2 = zO 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block3 : fourCells 2 20568 36 3 = fast57Blocks36 3 := by decide +kernel
+private abbrev fast57Shell36Block3 : qA 2 20568 36 3 = zO 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block4 : fourCells 2 20568 36 4 = fast57Blocks36 4 := by decide +kernel
+private abbrev fast57Shell36Block4 : qA 2 20568 36 4 = zO 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block5 : fourCells 2 20568 36 5 = fast57Blocks36 5 := by decide +kernel
+private abbrev fast57Shell36Block5 : qA 2 20568 36 5 = zO 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block6 : fourCells 2 20568 36 6 = fast57Blocks36 6 := by decide +kernel
+private abbrev fast57Shell36Block6 : qA 2 20568 36 6 = zO 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block7 : fourCells 2 20568 36 7 = fast57Blocks36 7 := by decide +kernel
+private abbrev fast57Shell36Block7 : qA 2 20568 36 7 = zO 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block8 : fourCells 2 20568 36 8 = fast57Blocks36 8 := by decide +kernel
+private abbrev fast57Shell36Block8 : qA 2 20568 36 8 = zO 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block9 : fourCells 2 20568 36 9 = fast57Blocks36 9 := by decide +kernel
+private abbrev fast57Shell36Block9 : qA 2 20568 36 9 = zO 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block10 : fourCells 2 20568 36 10 = fast57Blocks36 10 := by decide +kernel
+private abbrev fast57Shell36Block10 : qA 2 20568 36 10 = zO 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36Block11 : fourCells 2 20568 36 11 = fast57Blocks36 11 := by decide +kernel
+private abbrev fast57Shell36Block11 : qA 2 20568 36 11 = zO 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell36 : weightedShellBall 2 20568 36 = fast57Shells 36 := by
-  apply shell_from_blocks 2 20568 36 fast57Blocks36 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell36 : qB 2 20568 36 = qF 36 := by
+  apply qC 2 20568 36 zO _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell36Block0
@@ -5814,47 +5814,47 @@ private abbrev fast57Shell36 : weightedShellBall 2 20568 36 = fast57Shells 36 :=
   · exact fast57Shell36Block10
   · exact fast57Shell36Block11
 
-private def fast57Blocks37 : Fin 12 → Ball := ![⟨48511748709310,8927896880361,2474⟩,⟨0,0,2951⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zN : Fin 12 → Ball := ![⟨48511748709310,8927896880361,2474⟩,⟨0,0,2951⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block0 : fourCells 2 20568 37 0 = fast57Blocks37 0 := by decide +kernel
+private abbrev fast57Shell37Block0 : qA 2 20568 37 0 = zN 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block1 : fourCells 2 20568 37 1 = fast57Blocks37 1 := by decide +kernel
+private abbrev fast57Shell37Block1 : qA 2 20568 37 1 = zN 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block2 : fourCells 2 20568 37 2 = fast57Blocks37 2 := by decide +kernel
+private abbrev fast57Shell37Block2 : qA 2 20568 37 2 = zN 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block3 : fourCells 2 20568 37 3 = fast57Blocks37 3 := by decide +kernel
+private abbrev fast57Shell37Block3 : qA 2 20568 37 3 = zN 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block4 : fourCells 2 20568 37 4 = fast57Blocks37 4 := by decide +kernel
+private abbrev fast57Shell37Block4 : qA 2 20568 37 4 = zN 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block5 : fourCells 2 20568 37 5 = fast57Blocks37 5 := by decide +kernel
+private abbrev fast57Shell37Block5 : qA 2 20568 37 5 = zN 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block6 : fourCells 2 20568 37 6 = fast57Blocks37 6 := by decide +kernel
+private abbrev fast57Shell37Block6 : qA 2 20568 37 6 = zN 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block7 : fourCells 2 20568 37 7 = fast57Blocks37 7 := by decide +kernel
+private abbrev fast57Shell37Block7 : qA 2 20568 37 7 = zN 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block8 : fourCells 2 20568 37 8 = fast57Blocks37 8 := by decide +kernel
+private abbrev fast57Shell37Block8 : qA 2 20568 37 8 = zN 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block9 : fourCells 2 20568 37 9 = fast57Blocks37 9 := by decide +kernel
+private abbrev fast57Shell37Block9 : qA 2 20568 37 9 = zN 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block10 : fourCells 2 20568 37 10 = fast57Blocks37 10 := by decide +kernel
+private abbrev fast57Shell37Block10 : qA 2 20568 37 10 = zN 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37Block11 : fourCells 2 20568 37 11 = fast57Blocks37 11 := by decide +kernel
+private abbrev fast57Shell37Block11 : qA 2 20568 37 11 = zN 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell37 : weightedShellBall 2 20568 37 = fast57Shells 37 := by
-  apply shell_from_blocks 2 20568 37 fast57Blocks37 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell37 : qB 2 20568 37 = qF 37 := by
+  apply qC 2 20568 37 zN _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell37Block0
@@ -5871,52 +5871,52 @@ private abbrev fast57Shell37 : weightedShellBall 2 20568 37 = fast57Shells 37 :=
   · exact fast57Shell37Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell38 : weightedShellBall 2 20568 38 = fast57Shells 38 := by decide +kernel
+private abbrev fast57Shell38 : qB 2 20568 38 = qF 38 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell39 : weightedShellBall 2 20568 39 = fast57Shells 39 := by decide +kernel
+private abbrev fast57Shell39 : qB 2 20568 39 = qF 39 := by decide +kernel
 
-private def fast57Blocks40 : Fin 12 → Ball := ![⟨3625587729,615331247,4207⟩,⟨0,0,2103⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zM : Fin 12 → Ball := ![⟨3625587729,615331247,4207⟩,⟨0,0,2103⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block0 : fourCells 2 20568 40 0 = fast57Blocks40 0 := by decide +kernel
+private abbrev fast57Shell40Block0 : qA 2 20568 40 0 = zM 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block1 : fourCells 2 20568 40 1 = fast57Blocks40 1 := by decide +kernel
+private abbrev fast57Shell40Block1 : qA 2 20568 40 1 = zM 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block2 : fourCells 2 20568 40 2 = fast57Blocks40 2 := by decide +kernel
+private abbrev fast57Shell40Block2 : qA 2 20568 40 2 = zM 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block3 : fourCells 2 20568 40 3 = fast57Blocks40 3 := by decide +kernel
+private abbrev fast57Shell40Block3 : qA 2 20568 40 3 = zM 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block4 : fourCells 2 20568 40 4 = fast57Blocks40 4 := by decide +kernel
+private abbrev fast57Shell40Block4 : qA 2 20568 40 4 = zM 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block5 : fourCells 2 20568 40 5 = fast57Blocks40 5 := by decide +kernel
+private abbrev fast57Shell40Block5 : qA 2 20568 40 5 = zM 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block6 : fourCells 2 20568 40 6 = fast57Blocks40 6 := by decide +kernel
+private abbrev fast57Shell40Block6 : qA 2 20568 40 6 = zM 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block7 : fourCells 2 20568 40 7 = fast57Blocks40 7 := by decide +kernel
+private abbrev fast57Shell40Block7 : qA 2 20568 40 7 = zM 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block8 : fourCells 2 20568 40 8 = fast57Blocks40 8 := by decide +kernel
+private abbrev fast57Shell40Block8 : qA 2 20568 40 8 = zM 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block9 : fourCells 2 20568 40 9 = fast57Blocks40 9 := by decide +kernel
+private abbrev fast57Shell40Block9 : qA 2 20568 40 9 = zM 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block10 : fourCells 2 20568 40 10 = fast57Blocks40 10 := by decide +kernel
+private abbrev fast57Shell40Block10 : qA 2 20568 40 10 = zM 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40Block11 : fourCells 2 20568 40 11 = fast57Blocks40 11 := by decide +kernel
+private abbrev fast57Shell40Block11 : qA 2 20568 40 11 = zM 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell40 : weightedShellBall 2 20568 40 = fast57Shells 40 := by
-  apply shell_from_blocks 2 20568 40 fast57Blocks40 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell40 : qB 2 20568 40 = qF 40 := by
+  apply qC 2 20568 40 zM _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell40Block0
@@ -5932,47 +5932,47 @@ private abbrev fast57Shell40 : weightedShellBall 2 20568 40 = fast57Shells 40 :=
   · exact fast57Shell40Block10
   · exact fast57Shell40Block11
 
-private def fast57Blocks41 : Fin 12 → Ball := ![⟨152897922,25293824,5030⟩,⟨0,0,4039⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zL : Fin 12 → Ball := ![⟨152897922,25293824,5030⟩,⟨0,0,4039⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block0 : fourCells 2 20568 41 0 = fast57Blocks41 0 := by decide +kernel
+private abbrev fast57Shell41Block0 : qA 2 20568 41 0 = zL 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block1 : fourCells 2 20568 41 1 = fast57Blocks41 1 := by decide +kernel
+private abbrev fast57Shell41Block1 : qA 2 20568 41 1 = zL 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block2 : fourCells 2 20568 41 2 = fast57Blocks41 2 := by decide +kernel
+private abbrev fast57Shell41Block2 : qA 2 20568 41 2 = zL 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block3 : fourCells 2 20568 41 3 = fast57Blocks41 3 := by decide +kernel
+private abbrev fast57Shell41Block3 : qA 2 20568 41 3 = zL 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block4 : fourCells 2 20568 41 4 = fast57Blocks41 4 := by decide +kernel
+private abbrev fast57Shell41Block4 : qA 2 20568 41 4 = zL 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block5 : fourCells 2 20568 41 5 = fast57Blocks41 5 := by decide +kernel
+private abbrev fast57Shell41Block5 : qA 2 20568 41 5 = zL 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block6 : fourCells 2 20568 41 6 = fast57Blocks41 6 := by decide +kernel
+private abbrev fast57Shell41Block6 : qA 2 20568 41 6 = zL 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block7 : fourCells 2 20568 41 7 = fast57Blocks41 7 := by decide +kernel
+private abbrev fast57Shell41Block7 : qA 2 20568 41 7 = zL 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block8 : fourCells 2 20568 41 8 = fast57Blocks41 8 := by decide +kernel
+private abbrev fast57Shell41Block8 : qA 2 20568 41 8 = zL 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block9 : fourCells 2 20568 41 9 = fast57Blocks41 9 := by decide +kernel
+private abbrev fast57Shell41Block9 : qA 2 20568 41 9 = zL 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block10 : fourCells 2 20568 41 10 = fast57Blocks41 10 := by decide +kernel
+private abbrev fast57Shell41Block10 : qA 2 20568 41 10 = zL 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41Block11 : fourCells 2 20568 41 11 = fast57Blocks41 11 := by decide +kernel
+private abbrev fast57Shell41Block11 : qA 2 20568 41 11 = zL 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell41 : weightedShellBall 2 20568 41 = fast57Shells 41 := by
-  apply shell_from_blocks 2 20568 41 fast57Blocks41 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell41 : qB 2 20568 41 = qF 41 := by
+  apply qC 2 20568 41 zL _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell41Block0
@@ -5989,55 +5989,55 @@ private abbrev fast57Shell41 : weightedShellBall 2 20568 41 = fast57Shells 41 :=
   · exact fast57Shell41Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell42 : weightedShellBall 2 20568 42 = fast57Shells 42 := by decide +kernel
+private abbrev fast57Shell42 : qB 2 20568 42 = qF 42 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell43 : weightedShellBall 2 20568 43 = fast57Shells 43 := by decide +kernel
+private abbrev fast57Shell43 : qB 2 20568 43 = qF 43 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell44 : weightedShellBall 2 20568 44 = fast57Shells 44 := by decide +kernel
+private abbrev fast57Shell44 : qB 2 20568 44 = qF 44 := by decide +kernel
 
-private def fast57Blocks45 : Fin 12 → Ball := ![⟨402,84,10416⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zK : Fin 12 → Ball := ![⟨402,84,10416⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block0 : fourCells 2 20568 45 0 = fast57Blocks45 0 := by decide +kernel
+private abbrev fast57Shell45Block0 : qA 2 20568 45 0 = zK 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block1 : fourCells 2 20568 45 1 = fast57Blocks45 1 := by decide +kernel
+private abbrev fast57Shell45Block1 : qA 2 20568 45 1 = zK 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block2 : fourCells 2 20568 45 2 = fast57Blocks45 2 := by decide +kernel
+private abbrev fast57Shell45Block2 : qA 2 20568 45 2 = zK 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block3 : fourCells 2 20568 45 3 = fast57Blocks45 3 := by decide +kernel
+private abbrev fast57Shell45Block3 : qA 2 20568 45 3 = zK 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block4 : fourCells 2 20568 45 4 = fast57Blocks45 4 := by decide +kernel
+private abbrev fast57Shell45Block4 : qA 2 20568 45 4 = zK 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block5 : fourCells 2 20568 45 5 = fast57Blocks45 5 := by decide +kernel
+private abbrev fast57Shell45Block5 : qA 2 20568 45 5 = zK 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block6 : fourCells 2 20568 45 6 = fast57Blocks45 6 := by decide +kernel
+private abbrev fast57Shell45Block6 : qA 2 20568 45 6 = zK 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block7 : fourCells 2 20568 45 7 = fast57Blocks45 7 := by decide +kernel
+private abbrev fast57Shell45Block7 : qA 2 20568 45 7 = zK 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block8 : fourCells 2 20568 45 8 = fast57Blocks45 8 := by decide +kernel
+private abbrev fast57Shell45Block8 : qA 2 20568 45 8 = zK 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block9 : fourCells 2 20568 45 9 = fast57Blocks45 9 := by decide +kernel
+private abbrev fast57Shell45Block9 : qA 2 20568 45 9 = zK 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block10 : fourCells 2 20568 45 10 = fast57Blocks45 10 := by decide +kernel
+private abbrev fast57Shell45Block10 : qA 2 20568 45 10 = zK 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45Block11 : fourCells 2 20568 45 11 = fast57Blocks45 11 := by decide +kernel
+private abbrev fast57Shell45Block11 : qA 2 20568 45 11 = zK 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell45 : weightedShellBall 2 20568 45 = fast57Shells 45 := by
-  apply shell_from_blocks 2 20568 45 fast57Blocks45 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell45 : qB 2 20568 45 = qF 45 := by
+  apply qC 2 20568 45 zK _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell45Block0
@@ -6054,55 +6054,55 @@ private abbrev fast57Shell45 : weightedShellBall 2 20568 45 = fast57Shells 45 :=
   · exact fast57Shell45Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell46 : weightedShellBall 2 20568 46 = fast57Shells 46 := by decide +kernel
+private abbrev fast57Shell46 : qB 2 20568 46 = qF 46 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell47 : weightedShellBall 2 20568 47 = fast57Shells 47 := by decide +kernel
+private abbrev fast57Shell47 : qB 2 20568 47 = qF 47 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell48 : weightedShellBall 2 20568 48 = fast57Shells 48 := by decide +kernel
+private abbrev fast57Shell48 : qB 2 20568 48 = qF 48 := by decide +kernel
 
-private def fast57Blocks49 : Fin 12 → Ball := ![⟨0,0,15635⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zJ : Fin 12 → Ball := ![⟨0,0,15635⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block0 : fourCells 2 20568 49 0 = fast57Blocks49 0 := by decide +kernel
+private abbrev fast57Shell49Block0 : qA 2 20568 49 0 = zJ 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block1 : fourCells 2 20568 49 1 = fast57Blocks49 1 := by decide +kernel
+private abbrev fast57Shell49Block1 : qA 2 20568 49 1 = zJ 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block2 : fourCells 2 20568 49 2 = fast57Blocks49 2 := by decide +kernel
+private abbrev fast57Shell49Block2 : qA 2 20568 49 2 = zJ 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block3 : fourCells 2 20568 49 3 = fast57Blocks49 3 := by decide +kernel
+private abbrev fast57Shell49Block3 : qA 2 20568 49 3 = zJ 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block4 : fourCells 2 20568 49 4 = fast57Blocks49 4 := by decide +kernel
+private abbrev fast57Shell49Block4 : qA 2 20568 49 4 = zJ 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block5 : fourCells 2 20568 49 5 = fast57Blocks49 5 := by decide +kernel
+private abbrev fast57Shell49Block5 : qA 2 20568 49 5 = zJ 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block6 : fourCells 2 20568 49 6 = fast57Blocks49 6 := by decide +kernel
+private abbrev fast57Shell49Block6 : qA 2 20568 49 6 = zJ 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block7 : fourCells 2 20568 49 7 = fast57Blocks49 7 := by decide +kernel
+private abbrev fast57Shell49Block7 : qA 2 20568 49 7 = zJ 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block8 : fourCells 2 20568 49 8 = fast57Blocks49 8 := by decide +kernel
+private abbrev fast57Shell49Block8 : qA 2 20568 49 8 = zJ 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block9 : fourCells 2 20568 49 9 = fast57Blocks49 9 := by decide +kernel
+private abbrev fast57Shell49Block9 : qA 2 20568 49 9 = zJ 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block10 : fourCells 2 20568 49 10 = fast57Blocks49 10 := by decide +kernel
+private abbrev fast57Shell49Block10 : qA 2 20568 49 10 = zJ 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49Block11 : fourCells 2 20568 49 11 = fast57Blocks49 11 := by decide +kernel
+private abbrev fast57Shell49Block11 : qA 2 20568 49 11 = zJ 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell49 : weightedShellBall 2 20568 49 = fast57Shells 49 := by
-  apply shell_from_blocks 2 20568 49 fast57Blocks49 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell49 : qB 2 20568 49 = qF 49 := by
+  apply qC 2 20568 49 zJ _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell49Block0
@@ -6124,47 +6124,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast57Blocks50 : Fin 12 → Ball := ![⟨0,0,16433⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zI : Fin 12 → Ball := ![⟨0,0,16433⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block0 : fourCells 2 20568 50 0 = fast57Blocks50 0 := by decide +kernel
+private abbrev fast57Shell50Block0 : qA 2 20568 50 0 = zI 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block1 : fourCells 2 20568 50 1 = fast57Blocks50 1 := by decide +kernel
+private abbrev fast57Shell50Block1 : qA 2 20568 50 1 = zI 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block2 : fourCells 2 20568 50 2 = fast57Blocks50 2 := by decide +kernel
+private abbrev fast57Shell50Block2 : qA 2 20568 50 2 = zI 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block3 : fourCells 2 20568 50 3 = fast57Blocks50 3 := by decide +kernel
+private abbrev fast57Shell50Block3 : qA 2 20568 50 3 = zI 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block4 : fourCells 2 20568 50 4 = fast57Blocks50 4 := by decide +kernel
+private abbrev fast57Shell50Block4 : qA 2 20568 50 4 = zI 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block5 : fourCells 2 20568 50 5 = fast57Blocks50 5 := by decide +kernel
+private abbrev fast57Shell50Block5 : qA 2 20568 50 5 = zI 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block6 : fourCells 2 20568 50 6 = fast57Blocks50 6 := by decide +kernel
+private abbrev fast57Shell50Block6 : qA 2 20568 50 6 = zI 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block7 : fourCells 2 20568 50 7 = fast57Blocks50 7 := by decide +kernel
+private abbrev fast57Shell50Block7 : qA 2 20568 50 7 = zI 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block8 : fourCells 2 20568 50 8 = fast57Blocks50 8 := by decide +kernel
+private abbrev fast57Shell50Block8 : qA 2 20568 50 8 = zI 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block9 : fourCells 2 20568 50 9 = fast57Blocks50 9 := by decide +kernel
+private abbrev fast57Shell50Block9 : qA 2 20568 50 9 = zI 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block10 : fourCells 2 20568 50 10 = fast57Blocks50 10 := by decide +kernel
+private abbrev fast57Shell50Block10 : qA 2 20568 50 10 = zI 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50Block11 : fourCells 2 20568 50 11 = fast57Blocks50 11 := by decide +kernel
+private abbrev fast57Shell50Block11 : qA 2 20568 50 11 = zI 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell50 : weightedShellBall 2 20568 50 = fast57Shells 50 := by
-  apply shell_from_blocks 2 20568 50 fast57Blocks50 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell50 : qB 2 20568 50 = qF 50 := by
+  apply qC 2 20568 50 zI _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell50Block0
@@ -6181,49 +6181,49 @@ private abbrev fast57Shell50 : weightedShellBall 2 20568 50 = fast57Shells 50 :=
   · exact fast57Shell50Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell51 : weightedShellBall 2 20568 51 = fast57Shells 51 := by decide +kernel
+private abbrev fast57Shell51 : qB 2 20568 51 = qF 51 := by decide +kernel
 
-private def fast57Blocks52 : Fin 12 → Ball := ![⟨0,0,13208⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zH : Fin 12 → Ball := ![⟨0,0,13208⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block0 : fourCells 2 20568 52 0 = fast57Blocks52 0 := by decide +kernel
+private abbrev fast57Shell52Block0 : qA 2 20568 52 0 = zH 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block1 : fourCells 2 20568 52 1 = fast57Blocks52 1 := by decide +kernel
+private abbrev fast57Shell52Block1 : qA 2 20568 52 1 = zH 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block2 : fourCells 2 20568 52 2 = fast57Blocks52 2 := by decide +kernel
+private abbrev fast57Shell52Block2 : qA 2 20568 52 2 = zH 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block3 : fourCells 2 20568 52 3 = fast57Blocks52 3 := by decide +kernel
+private abbrev fast57Shell52Block3 : qA 2 20568 52 3 = zH 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block4 : fourCells 2 20568 52 4 = fast57Blocks52 4 := by decide +kernel
+private abbrev fast57Shell52Block4 : qA 2 20568 52 4 = zH 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block5 : fourCells 2 20568 52 5 = fast57Blocks52 5 := by decide +kernel
+private abbrev fast57Shell52Block5 : qA 2 20568 52 5 = zH 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block6 : fourCells 2 20568 52 6 = fast57Blocks52 6 := by decide +kernel
+private abbrev fast57Shell52Block6 : qA 2 20568 52 6 = zH 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block7 : fourCells 2 20568 52 7 = fast57Blocks52 7 := by decide +kernel
+private abbrev fast57Shell52Block7 : qA 2 20568 52 7 = zH 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block8 : fourCells 2 20568 52 8 = fast57Blocks52 8 := by decide +kernel
+private abbrev fast57Shell52Block8 : qA 2 20568 52 8 = zH 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block9 : fourCells 2 20568 52 9 = fast57Blocks52 9 := by decide +kernel
+private abbrev fast57Shell52Block9 : qA 2 20568 52 9 = zH 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block10 : fourCells 2 20568 52 10 = fast57Blocks52 10 := by decide +kernel
+private abbrev fast57Shell52Block10 : qA 2 20568 52 10 = zH 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52Block11 : fourCells 2 20568 52 11 = fast57Blocks52 11 := by decide +kernel
+private abbrev fast57Shell52Block11 : qA 2 20568 52 11 = zH 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell52 : weightedShellBall 2 20568 52 = fast57Shells 52 := by
-  apply shell_from_blocks 2 20568 52 fast57Blocks52 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell52 : qB 2 20568 52 = qF 52 := by
+  apply qC 2 20568 52 zH _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell52Block0
@@ -6239,47 +6239,47 @@ private abbrev fast57Shell52 : weightedShellBall 2 20568 52 = fast57Shells 52 :=
   · exact fast57Shell52Block10
   · exact fast57Shell52Block11
 
-private def fast57Blocks53 : Fin 12 → Ball := ![⟨0,0,15949⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zG : Fin 12 → Ball := ![⟨0,0,15949⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block0 : fourCells 2 20568 53 0 = fast57Blocks53 0 := by decide +kernel
+private abbrev fast57Shell53Block0 : qA 2 20568 53 0 = zG 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block1 : fourCells 2 20568 53 1 = fast57Blocks53 1 := by decide +kernel
+private abbrev fast57Shell53Block1 : qA 2 20568 53 1 = zG 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block2 : fourCells 2 20568 53 2 = fast57Blocks53 2 := by decide +kernel
+private abbrev fast57Shell53Block2 : qA 2 20568 53 2 = zG 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block3 : fourCells 2 20568 53 3 = fast57Blocks53 3 := by decide +kernel
+private abbrev fast57Shell53Block3 : qA 2 20568 53 3 = zG 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block4 : fourCells 2 20568 53 4 = fast57Blocks53 4 := by decide +kernel
+private abbrev fast57Shell53Block4 : qA 2 20568 53 4 = zG 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block5 : fourCells 2 20568 53 5 = fast57Blocks53 5 := by decide +kernel
+private abbrev fast57Shell53Block5 : qA 2 20568 53 5 = zG 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block6 : fourCells 2 20568 53 6 = fast57Blocks53 6 := by decide +kernel
+private abbrev fast57Shell53Block6 : qA 2 20568 53 6 = zG 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block7 : fourCells 2 20568 53 7 = fast57Blocks53 7 := by decide +kernel
+private abbrev fast57Shell53Block7 : qA 2 20568 53 7 = zG 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block8 : fourCells 2 20568 53 8 = fast57Blocks53 8 := by decide +kernel
+private abbrev fast57Shell53Block8 : qA 2 20568 53 8 = zG 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block9 : fourCells 2 20568 53 9 = fast57Blocks53 9 := by decide +kernel
+private abbrev fast57Shell53Block9 : qA 2 20568 53 9 = zG 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block10 : fourCells 2 20568 53 10 = fast57Blocks53 10 := by decide +kernel
+private abbrev fast57Shell53Block10 : qA 2 20568 53 10 = zG 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53Block11 : fourCells 2 20568 53 11 = fast57Blocks53 11 := by decide +kernel
+private abbrev fast57Shell53Block11 : qA 2 20568 53 11 = zG 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell53 : weightedShellBall 2 20568 53 = fast57Shells 53 := by
-  apply shell_from_blocks 2 20568 53 fast57Blocks53 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell53 : qB 2 20568 53 = qF 53 := by
+  apply qC 2 20568 53 zG _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell53Block0
@@ -6296,58 +6296,58 @@ private abbrev fast57Shell53 : weightedShellBall 2 20568 53 = fast57Shells 53 :=
   · exact fast57Shell53Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell54 : weightedShellBall 2 20568 54 = fast57Shells 54 := by decide +kernel
+private abbrev fast57Shell54 : qB 2 20568 54 = qF 54 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell55 : weightedShellBall 2 20568 55 = fast57Shells 55 := by decide +kernel
+private abbrev fast57Shell55 : qB 2 20568 55 = qF 55 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell56 : weightedShellBall 2 20568 56 = fast57Shells 56 := by decide +kernel
+private abbrev fast57Shell56 : qB 2 20568 56 = qF 56 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell57 : weightedShellBall 2 20568 57 = fast57Shells 57 := by decide +kernel
+private abbrev fast57Shell57 : qB 2 20568 57 = qF 57 := by decide +kernel
 
-private def fast57Blocks58 : Fin 12 → Ball := ![⟨0,0,17502⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zF : Fin 12 → Ball := ![⟨0,0,17502⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block0 : fourCells 2 20568 58 0 = fast57Blocks58 0 := by decide +kernel
+private abbrev fast57Shell58Block0 : qA 2 20568 58 0 = zF 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block1 : fourCells 2 20568 58 1 = fast57Blocks58 1 := by decide +kernel
+private abbrev fast57Shell58Block1 : qA 2 20568 58 1 = zF 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block2 : fourCells 2 20568 58 2 = fast57Blocks58 2 := by decide +kernel
+private abbrev fast57Shell58Block2 : qA 2 20568 58 2 = zF 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block3 : fourCells 2 20568 58 3 = fast57Blocks58 3 := by decide +kernel
+private abbrev fast57Shell58Block3 : qA 2 20568 58 3 = zF 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block4 : fourCells 2 20568 58 4 = fast57Blocks58 4 := by decide +kernel
+private abbrev fast57Shell58Block4 : qA 2 20568 58 4 = zF 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block5 : fourCells 2 20568 58 5 = fast57Blocks58 5 := by decide +kernel
+private abbrev fast57Shell58Block5 : qA 2 20568 58 5 = zF 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block6 : fourCells 2 20568 58 6 = fast57Blocks58 6 := by decide +kernel
+private abbrev fast57Shell58Block6 : qA 2 20568 58 6 = zF 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block7 : fourCells 2 20568 58 7 = fast57Blocks58 7 := by decide +kernel
+private abbrev fast57Shell58Block7 : qA 2 20568 58 7 = zF 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block8 : fourCells 2 20568 58 8 = fast57Blocks58 8 := by decide +kernel
+private abbrev fast57Shell58Block8 : qA 2 20568 58 8 = zF 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block9 : fourCells 2 20568 58 9 = fast57Blocks58 9 := by decide +kernel
+private abbrev fast57Shell58Block9 : qA 2 20568 58 9 = zF 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block10 : fourCells 2 20568 58 10 = fast57Blocks58 10 := by decide +kernel
+private abbrev fast57Shell58Block10 : qA 2 20568 58 10 = zF 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58Block11 : fourCells 2 20568 58 11 = fast57Blocks58 11 := by decide +kernel
+private abbrev fast57Shell58Block11 : qA 2 20568 58 11 = zF 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell58 : weightedShellBall 2 20568 58 = fast57Shells 58 := by
-  apply shell_from_blocks 2 20568 58 fast57Blocks58 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast57Shell58 : qB 2 20568 58 = qF 58 := by
+  apply qC 2 20568 58 zF _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast57Shell58Block0
@@ -6364,10 +6364,10 @@ private abbrev fast57Shell58 : weightedShellBall 2 20568 58 = fast57Shells 58 :=
   · exact fast57Shell58Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell59 : weightedShellBall 2 20568 59 = fast57Shells 59 := by decide +kernel
+private abbrev fast57Shell59 : qB 2 20568 59 = qF 59 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shell60 : weightedShellBall 2 20568 60 = fast57Shells 60 := by decide +kernel
+private abbrev fast57Shell60 : qB 2 20568 60 = qF 60 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -6377,7 +6377,7 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast57Shells_correct : ∀ n : Fin 61, weightedShellBall 2 20568 n.val = fast57Shells n := by
+private abbrev fast57Shells_correct : ∀ n : Fin 61, qB 2 20568 n.val = qF n := by
   intro n
   fin_cases n
   · exact fast57Shell0
@@ -6445,7 +6445,7 @@ private abbrev fast57Shells_correct : ∀ n : Fin 61, weightedShellBall 2 20568 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
 private def endpointCert57 : endpointGuard 2 8 true := by
-  have h := endpointSum_eq_table 2 20568 fast57Shells fast57Shells_correct
+  have h := endpointSum_eq_table 2 20568 qF fast57Shells_correct
   unfold endpointGuard
   rw [show endpointMilli 2 8 true = 20568 by decide, h]
   decide +kernel
@@ -6453,7 +6453,7 @@ private def endpointCert57 : endpointGuard 2 8 true := by
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
 
-def fast58Shells : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2063778580152940878704458309848030579736025168659492874922119732,13160291457124696859602948093083453434489696945009353512999765556,103817415921852⟩,⟨411220028091438549018384239166728848460959025825168361018323712,-37558570443488232984962105311877285145824198826620782215272343808,83716582011136⟩,⟨0,0,0⟩,⟨1229463898535937208249454790361590500657380489550977652901183488,4187204601668445069942518622768339029910917113902849834255171584,47112081833984⟩,⟨423563098684672490328035721391890225315621021830641622652544944,941505427592419739866189722112003051529663309489149023305545232,365472100743456⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-507612726536002845201954606982480604243559985957153741471744,-555904275035934810789745031964515121140090362244881352491008,40989947330560⟩,⟨44508825584703473791734435166370542240429513074769320512472,41820272203947110694198375333366139332353327702294453685132,114707547665208⟩,⟨-5346170860963286188824074480551993508462317002088434963456,-4403339569085543652334182590919537583222166285044092328448,272122497661952⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1778321298010242944266078856751766539872703940758939592,1072509525677918120938612066221286114602708151276121840,2126177478071864⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨304918007594272244568884215401812027403286326804480,145389430008547321018783171173139222738896567664640,27378336137216⟩,⟨-35523044410512579969433903091326794293979275717000,-15837094822037776361263597753608097730338562921480,109644654135856⟩,⟨-1056405304053280194448629345574387053015314926848,-442270078011656193690251339890492436791969928448,76189694591232⟩,⟨0,0,0⟩,⟨5127282575604622703048612837696418298143506432,1913691834748713163731272498102324480595623936,198296778473472⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2036543132518679459345024917082199190536,598241632998018979081249443128284546020,1416979585343784⟩,⟨-121789812408242948467631411669021388800,-34316414418404823689342614012003638272,1422194542358016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3482023607617648504682199938135208,-874169059940662801236571124171952,811328987634976⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1584569874982094265867036524544,-358725515167107376877708247040,20882130993152⟩,⟨0,0,0⟩,⟨7869942020386223597672520192,1672158902569564069230911488,82960793696256⟩,⟨0,0,0⟩,⟨10000377625350864084664320,2001821093404204692602880,60035656826880⟩,⟨-396302872597278432742184,-77098473041299733747960,46045082446280⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89072405423662825472,-15980267346958745600,155552439074816⟩,⟨-1393203891675743952,-243633185868136400,83477998890776⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨21886075359792,3597711018048,503029955815128⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,882132915894132⟩,⟨0,0,1345514193324288⟩,⟨0,0,0⟩,⟨0,0,1587546908917760⟩,⟨0,0,2939636234905688⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,825806351114752⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+def qE : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2063778580152940878704458309848030579736025168659492874922119732,13160291457124696859602948093083453434489696945009353512999765556,103817415921852⟩,⟨411220028091438549018384239166728848460959025825168361018323712,-37558570443488232984962105311877285145824198826620782215272343808,83716582011136⟩,⟨0,0,0⟩,⟨1229463898535937208249454790361590500657380489550977652901183488,4187204601668445069942518622768339029910917113902849834255171584,47112081833984⟩,⟨423563098684672490328035721391890225315621021830641622652544944,941505427592419739866189722112003051529663309489149023305545232,365472100743456⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-507612726536002845201954606982480604243559985957153741471744,-555904275035934810789745031964515121140090362244881352491008,40989947330560⟩,⟨44508825584703473791734435166370542240429513074769320512472,41820272203947110694198375333366139332353327702294453685132,114707547665208⟩,⟨-5346170860963286188824074480551993508462317002088434963456,-4403339569085543652334182590919537583222166285044092328448,272122497661952⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1778321298010242944266078856751766539872703940758939592,1072509525677918120938612066221286114602708151276121840,2126177478071864⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨304918007594272244568884215401812027403286326804480,145389430008547321018783171173139222738896567664640,27378336137216⟩,⟨-35523044410512579969433903091326794293979275717000,-15837094822037776361263597753608097730338562921480,109644654135856⟩,⟨-1056405304053280194448629345574387053015314926848,-442270078011656193690251339890492436791969928448,76189694591232⟩,⟨0,0,0⟩,⟨5127282575604622703048612837696418298143506432,1913691834748713163731272498102324480595623936,198296778473472⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2036543132518679459345024917082199190536,598241632998018979081249443128284546020,1416979585343784⟩,⟨-121789812408242948467631411669021388800,-34316414418404823689342614012003638272,1422194542358016⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3482023607617648504682199938135208,-874169059940662801236571124171952,811328987634976⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1584569874982094265867036524544,-358725515167107376877708247040,20882130993152⟩,⟨0,0,0⟩,⟨7869942020386223597672520192,1672158902569564069230911488,82960793696256⟩,⟨0,0,0⟩,⟨10000377625350864084664320,2001821093404204692602880,60035656826880⟩,⟨-396302872597278432742184,-77098473041299733747960,46045082446280⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89072405423662825472,-15980267346958745600,155552439074816⟩,⟨-1393203891675743952,-243633185868136400,83477998890776⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨21886075359792,3597711018048,503029955815128⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,882132915894132⟩,⟨0,0,1345514193324288⟩,⟨0,0,0⟩,⟨0,0,1587546908917760⟩,⟨0,0,2939636234905688⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,825806351114752⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
@@ -6462,49 +6462,49 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell0 : weightedShellBall 2 21741 0 = fast58Shells 0 := by decide +kernel
+private abbrev fast58Shell0 : qB 2 21741 0 = qE 0 := by decide +kernel
 
 private def fast58Blocks1 : Fin 12 → Ball := ![⟨4386938160226434225623566087986756110747576292079070672569518529,11747882185303106912054737083856339974121620573190586824833238321,4110⟩,⟨2891837563621201424447127275728199779730309534720482063320254685,2293667267318021403894479136894009937741844820468224613584899759,6118⟩,⟨-15645719538836212202078795353432108978087669909319726395396912641,-12216825892070304684634313792583427283751315804647132854420916997,12942⟩,⟨5669095015864380366832567546572675557272503461311969173263773759,1446369685937205465185388393793179705457707619800613313300482429,7285⟩,⟨2215134438850113009548714890870216082042889280621297572609693139,-19618018136460024817619417122302147639968510533140542552312674,91561⟩,⟨-32981262647251266232461570526456250237056174714650750408466984,38127170089329223846209243064131572012273835644187153773458831,541311⟩,⟨-249015179185903732468162539026598328672839173003066773096983,470483789824856634998009575715704600917840155260823091154505,13264226⟩,⟨-6937541985238720792983268610650602108534739879900443125,-17949258726090432547250843143134383588648413979601487233,55651322⟩,⟨-172888845681838414929236681928874968147713555790616,-290211172719691617375484549977033398557916684757106,3716708606⟩,⟨37339275932235918397787542924172417221856,10604661434128311693481333443861418059938,19573815714⟩,⟨2263340247258269650933123718448,395452011002887267081508121616,4534689487920⟩,⟨0,0,21396304389348⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block0 : fourCells 2 21741 1 0 = fast58Blocks1 0 := by decide +kernel
+private abbrev fast58Shell1Block0 : qA 2 21741 1 0 = fast58Blocks1 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block1 : fourCells 2 21741 1 1 = fast58Blocks1 1 := by decide +kernel
+private abbrev fast58Shell1Block1 : qA 2 21741 1 1 = fast58Blocks1 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block2 : fourCells 2 21741 1 2 = fast58Blocks1 2 := by decide +kernel
+private abbrev fast58Shell1Block2 : qA 2 21741 1 2 = fast58Blocks1 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block3 : fourCells 2 21741 1 3 = fast58Blocks1 3 := by decide +kernel
+private abbrev fast58Shell1Block3 : qA 2 21741 1 3 = fast58Blocks1 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block4 : fourCells 2 21741 1 4 = fast58Blocks1 4 := by decide +kernel
+private abbrev fast58Shell1Block4 : qA 2 21741 1 4 = fast58Blocks1 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block5 : fourCells 2 21741 1 5 = fast58Blocks1 5 := by decide +kernel
+private abbrev fast58Shell1Block5 : qA 2 21741 1 5 = fast58Blocks1 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block6 : fourCells 2 21741 1 6 = fast58Blocks1 6 := by decide +kernel
+private abbrev fast58Shell1Block6 : qA 2 21741 1 6 = fast58Blocks1 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block7 : fourCells 2 21741 1 7 = fast58Blocks1 7 := by decide +kernel
+private abbrev fast58Shell1Block7 : qA 2 21741 1 7 = fast58Blocks1 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block8 : fourCells 2 21741 1 8 = fast58Blocks1 8 := by decide +kernel
+private abbrev fast58Shell1Block8 : qA 2 21741 1 8 = fast58Blocks1 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block9 : fourCells 2 21741 1 9 = fast58Blocks1 9 := by decide +kernel
+private abbrev fast58Shell1Block9 : qA 2 21741 1 9 = fast58Blocks1 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block10 : fourCells 2 21741 1 10 = fast58Blocks1 10 := by decide +kernel
+private abbrev fast58Shell1Block10 : qA 2 21741 1 10 = fast58Blocks1 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1Block11 : fourCells 2 21741 1 11 = fast58Blocks1 11 := by decide +kernel
+private abbrev fast58Shell1Block11 : qA 2 21741 1 11 = fast58Blocks1 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell1 : weightedShellBall 2 21741 1 = fast58Shells 1 := by
-  apply shell_from_blocks 2 21741 1 fast58Blocks1 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell1 : qB 2 21741 1 = qE 1 := by
+  apply qC 2 21741 1 fast58Blocks1 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell1Block0
@@ -6529,44 +6529,44 @@ namespace A263979EndpointRuntime
 private def fast58Blocks2 : Fin 12 → Ball := ![⟨58413827244795211894546701037620451548621769946545628705168814,211396155124669249684545497395410234871474612493651352299945268,159⟩,⟨-40783920442747595787620483204252776056572771380735115293256950,-50151916705639248335797367206172596576531788432051856429695978,145⟩,⟨-19785178401374281886277306257736472281873301542939207925705989,-14407318219029944331476395195875700439406414310326831236345175,1236⟩,⟨543636761640200821086013823586562116545948175546195215002476,-121218936139356576336152165070488264210313965042168005859631,5587⟩,⟨5306659547477224201271491792462583377551338838843056040735,-2535673928851336505092899345977421063812753509358821810884,136575⟩,⟨-56592817879425789939025190991880307762618825733003087,204940347735934510680460005153574124967099948008114214,806327⟩,⟨-376218613208861916501503020834135260310836261611,3713257143563156240666372689929799971073662373895,40978145⟩,⟨-261524313552498815362905044534911446075,-339891125480187879270059987930979814012,163169711⟩,⟨-17480683312928962236186766140,-18407771291073316797968500104,55031260432⟩,⟨0,0,271781540164⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block0 : fourCells 2 21741 2 0 = fast58Blocks2 0 := by decide +kernel
+private abbrev fast58Shell2Block0 : qA 2 21741 2 0 = fast58Blocks2 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block1 : fourCells 2 21741 2 1 = fast58Blocks2 1 := by decide +kernel
+private abbrev fast58Shell2Block1 : qA 2 21741 2 1 = fast58Blocks2 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block2 : fourCells 2 21741 2 2 = fast58Blocks2 2 := by decide +kernel
+private abbrev fast58Shell2Block2 : qA 2 21741 2 2 = fast58Blocks2 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block3 : fourCells 2 21741 2 3 = fast58Blocks2 3 := by decide +kernel
+private abbrev fast58Shell2Block3 : qA 2 21741 2 3 = fast58Blocks2 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block4 : fourCells 2 21741 2 4 = fast58Blocks2 4 := by decide +kernel
+private abbrev fast58Shell2Block4 : qA 2 21741 2 4 = fast58Blocks2 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block5 : fourCells 2 21741 2 5 = fast58Blocks2 5 := by decide +kernel
+private abbrev fast58Shell2Block5 : qA 2 21741 2 5 = fast58Blocks2 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block6 : fourCells 2 21741 2 6 = fast58Blocks2 6 := by decide +kernel
+private abbrev fast58Shell2Block6 : qA 2 21741 2 6 = fast58Blocks2 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block7 : fourCells 2 21741 2 7 = fast58Blocks2 7 := by decide +kernel
+private abbrev fast58Shell2Block7 : qA 2 21741 2 7 = fast58Blocks2 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block8 : fourCells 2 21741 2 8 = fast58Blocks2 8 := by decide +kernel
+private abbrev fast58Shell2Block8 : qA 2 21741 2 8 = fast58Blocks2 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block9 : fourCells 2 21741 2 9 = fast58Blocks2 9 := by decide +kernel
+private abbrev fast58Shell2Block9 : qA 2 21741 2 9 = fast58Blocks2 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block10 : fourCells 2 21741 2 10 = fast58Blocks2 10 := by decide +kernel
+private abbrev fast58Shell2Block10 : qA 2 21741 2 10 = fast58Blocks2 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2Block11 : fourCells 2 21741 2 11 = fast58Blocks2 11 := by decide +kernel
+private abbrev fast58Shell2Block11 : qA 2 21741 2 11 = fast58Blocks2 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell2 : weightedShellBall 2 21741 2 = fast58Shells 2 := by
-  apply shell_from_blocks 2 21741 2 fast58Blocks2 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell2 : qB 2 21741 2 = qE 2 := by
+  apply qC 2 21741 2 fast58Blocks2 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell2Block0
@@ -6583,7 +6583,7 @@ private abbrev fast58Shell2 : weightedShellBall 2 21741 2 = fast58Shells 2 := by
   · exact fast58Shell2Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell3 : weightedShellBall 2 21741 3 = fast58Shells 3 := by decide +kernel
+private abbrev fast58Shell3 : qB 2 21741 3 = qE 3 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -6594,44 +6594,44 @@ namespace A263979EndpointRuntime
 private def fast58Blocks4 : Fin 12 → Ball := ![⟨80726210052314382716103620367512116392035349192073539292481,258082038148173996726736962266341816231498600980146126088056,78⟩,⟨-5621910611295521686850853847956654758348277049274642852802,-2502918193346027348847850825376776503604169855190950570846,127⟩,⟨-63780141394520093489334751762404514989826543802525110152,-12431395231902430778310989625935302070829248736118429012,1776⟩,⟨1851222951447529092919926830124705218685907906828598,-1446013038252104611969670213444807064423899216082145,8266⟩,⟨27781362401654153796822391344732227289452551747,-30473156527123369717543775781506460341542388308,421151⟩,⟨83265513926627647558687178193818594,4737547248754627838378463258469329789,2364238⟩,⟨33943744190696073488856616,278410512840172622719006517,607452338⟩,⟨0,0,2265245302⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block0 : fourCells 2 21741 4 0 = fast58Blocks4 0 := by decide +kernel
+private abbrev fast58Shell4Block0 : qA 2 21741 4 0 = fast58Blocks4 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block1 : fourCells 2 21741 4 1 = fast58Blocks4 1 := by decide +kernel
+private abbrev fast58Shell4Block1 : qA 2 21741 4 1 = fast58Blocks4 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block2 : fourCells 2 21741 4 2 = fast58Blocks4 2 := by decide +kernel
+private abbrev fast58Shell4Block2 : qA 2 21741 4 2 = fast58Blocks4 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block3 : fourCells 2 21741 4 3 = fast58Blocks4 3 := by decide +kernel
+private abbrev fast58Shell4Block3 : qA 2 21741 4 3 = fast58Blocks4 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block4 : fourCells 2 21741 4 4 = fast58Blocks4 4 := by decide +kernel
+private abbrev fast58Shell4Block4 : qA 2 21741 4 4 = fast58Blocks4 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block5 : fourCells 2 21741 4 5 = fast58Blocks4 5 := by decide +kernel
+private abbrev fast58Shell4Block5 : qA 2 21741 4 5 = fast58Blocks4 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block6 : fourCells 2 21741 4 6 = fast58Blocks4 6 := by decide +kernel
+private abbrev fast58Shell4Block6 : qA 2 21741 4 6 = fast58Blocks4 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block7 : fourCells 2 21741 4 7 = fast58Blocks4 7 := by decide +kernel
+private abbrev fast58Shell4Block7 : qA 2 21741 4 7 = fast58Blocks4 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block8 : fourCells 2 21741 4 8 = fast58Blocks4 8 := by decide +kernel
+private abbrev fast58Shell4Block8 : qA 2 21741 4 8 = fast58Blocks4 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block9 : fourCells 2 21741 4 9 = fast58Blocks4 9 := by decide +kernel
+private abbrev fast58Shell4Block9 : qA 2 21741 4 9 = fast58Blocks4 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block10 : fourCells 2 21741 4 10 = fast58Blocks4 10 := by decide +kernel
+private abbrev fast58Shell4Block10 : qA 2 21741 4 10 = fast58Blocks4 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4Block11 : fourCells 2 21741 4 11 = fast58Blocks4 11 := by decide +kernel
+private abbrev fast58Shell4Block11 : qA 2 21741 4 11 = fast58Blocks4 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell4 : weightedShellBall 2 21741 4 = fast58Shells 4 := by
-  apply shell_from_blocks 2 21741 4 fast58Blocks4 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell4 : qB 2 21741 4 = qE 4 := by
+  apply qC 2 21741 4 fast58Blocks4 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell4Block0
@@ -6656,44 +6656,44 @@ namespace A263979EndpointRuntime
 private def fast58Blocks5 : Fin 12 → Ball := ![⟨4553158978307399362921716207487764475562948858319169841141,10026538098015104856043322390202433332082340876806321416366,79⟩,⟨-48214697375311871000484867214653750193162127983155903993,-13074254773297357072703584553741411601167370072167660363,133⟩,⟨-104041480637974455395603747611360124564648876414074440,-5283696616120809943612060188927693257682974591633263,2262⟩,⟨111560817030740576309103242453165293672401137948,-109092631354701637199077958242261166685737122702,10487⟩,⟨70591866227279731969629174988827077111828,-92566739721308089726650937365256136201690,796037⟩,⟨1914734716394279308516811412,24627547649218906055967231952,4386550⟩,⟨450991760375310,2684636650096918,2576777348⟩,⟨0,0,1305035748⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block0 : fourCells 2 21741 5 0 = fast58Blocks5 0 := by decide +kernel
+private abbrev fast58Shell5Block0 : qA 2 21741 5 0 = fast58Blocks5 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block1 : fourCells 2 21741 5 1 = fast58Blocks5 1 := by decide +kernel
+private abbrev fast58Shell5Block1 : qA 2 21741 5 1 = fast58Blocks5 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block2 : fourCells 2 21741 5 2 = fast58Blocks5 2 := by decide +kernel
+private abbrev fast58Shell5Block2 : qA 2 21741 5 2 = fast58Blocks5 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block3 : fourCells 2 21741 5 3 = fast58Blocks5 3 := by decide +kernel
+private abbrev fast58Shell5Block3 : qA 2 21741 5 3 = fast58Blocks5 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block4 : fourCells 2 21741 5 4 = fast58Blocks5 4 := by decide +kernel
+private abbrev fast58Shell5Block4 : qA 2 21741 5 4 = fast58Blocks5 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block5 : fourCells 2 21741 5 5 = fast58Blocks5 5 := by decide +kernel
+private abbrev fast58Shell5Block5 : qA 2 21741 5 5 = fast58Blocks5 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block6 : fourCells 2 21741 5 6 = fast58Blocks5 6 := by decide +kernel
+private abbrev fast58Shell5Block6 : qA 2 21741 5 6 = fast58Blocks5 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block7 : fourCells 2 21741 5 7 = fast58Blocks5 7 := by decide +kernel
+private abbrev fast58Shell5Block7 : qA 2 21741 5 7 = fast58Blocks5 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block8 : fourCells 2 21741 5 8 = fast58Blocks5 8 := by decide +kernel
+private abbrev fast58Shell5Block8 : qA 2 21741 5 8 = fast58Blocks5 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block9 : fourCells 2 21741 5 9 = fast58Blocks5 9 := by decide +kernel
+private abbrev fast58Shell5Block9 : qA 2 21741 5 9 = fast58Blocks5 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block10 : fourCells 2 21741 5 10 = fast58Blocks5 10 := by decide +kernel
+private abbrev fast58Shell5Block10 : qA 2 21741 5 10 = fast58Blocks5 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5Block11 : fourCells 2 21741 5 11 = fast58Blocks5 11 := by decide +kernel
+private abbrev fast58Shell5Block11 : qA 2 21741 5 11 = fast58Blocks5 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell5 : weightedShellBall 2 21741 5 = fast58Shells 5 := by
-  apply shell_from_blocks 2 21741 5 fast58Blocks5 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell5 : qB 2 21741 5 = qE 5 := by
+  apply qC 2 21741 5 fast58Blocks5 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell5Block0
@@ -6710,10 +6710,10 @@ private abbrev fast58Shell5 : weightedShellBall 2 21741 5 = fast58Shells 5 := by
   · exact fast58Shell5Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell6 : weightedShellBall 2 21741 6 = fast58Shells 6 := by decide +kernel
+private abbrev fast58Shell6 : qB 2 21741 6 = qE 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell7 : weightedShellBall 2 21741 7 = fast58Shells 7 := by decide +kernel
+private abbrev fast58Shell7 : qB 2 21741 7 = qE 7 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -6724,44 +6724,44 @@ namespace A263979EndpointRuntime
 private def fast58Blocks8 : Fin 12 → Ball := ![⟨484123165851256054385586826967807957606061172599319705,530150984074954193030389902316666178681309896466898829,86⟩,⟨-25945425808980299959920756458193425052962710175768,645319723040405037705173656396013952925058912719,158⟩,⟨-447111841188794446902764302237681729751743459,87529884441007249761769486133711183278548503,5236⟩,⟨30446638230243139908148037024509402,-42586827192907126903519179539712531,24008⟩,⟨1531471470401995324694564,-2693920264937740909406362,6233772⟩,⟨0,0,32827800⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block0 : fourCells 2 21741 8 0 = fast58Blocks8 0 := by decide +kernel
+private abbrev fast58Shell8Block0 : qA 2 21741 8 0 = fast58Blocks8 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block1 : fourCells 2 21741 8 1 = fast58Blocks8 1 := by decide +kernel
+private abbrev fast58Shell8Block1 : qA 2 21741 8 1 = fast58Blocks8 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block2 : fourCells 2 21741 8 2 = fast58Blocks8 2 := by decide +kernel
+private abbrev fast58Shell8Block2 : qA 2 21741 8 2 = fast58Blocks8 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block3 : fourCells 2 21741 8 3 = fast58Blocks8 3 := by decide +kernel
+private abbrev fast58Shell8Block3 : qA 2 21741 8 3 = fast58Blocks8 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block4 : fourCells 2 21741 8 4 = fast58Blocks8 4 := by decide +kernel
+private abbrev fast58Shell8Block4 : qA 2 21741 8 4 = fast58Blocks8 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block5 : fourCells 2 21741 8 5 = fast58Blocks8 5 := by decide +kernel
+private abbrev fast58Shell8Block5 : qA 2 21741 8 5 = fast58Blocks8 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block6 : fourCells 2 21741 8 6 = fast58Blocks8 6 := by decide +kernel
+private abbrev fast58Shell8Block6 : qA 2 21741 8 6 = fast58Blocks8 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block7 : fourCells 2 21741 8 7 = fast58Blocks8 7 := by decide +kernel
+private abbrev fast58Shell8Block7 : qA 2 21741 8 7 = fast58Blocks8 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block8 : fourCells 2 21741 8 8 = fast58Blocks8 8 := by decide +kernel
+private abbrev fast58Shell8Block8 : qA 2 21741 8 8 = fast58Blocks8 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block9 : fourCells 2 21741 8 9 = fast58Blocks8 9 := by decide +kernel
+private abbrev fast58Shell8Block9 : qA 2 21741 8 9 = fast58Blocks8 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block10 : fourCells 2 21741 8 10 = fast58Blocks8 10 := by decide +kernel
+private abbrev fast58Shell8Block10 : qA 2 21741 8 10 = fast58Blocks8 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8Block11 : fourCells 2 21741 8 11 = fast58Blocks8 11 := by decide +kernel
+private abbrev fast58Shell8Block11 : qA 2 21741 8 11 = fast58Blocks8 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell8 : weightedShellBall 2 21741 8 = fast58Shells 8 := by
-  apply shell_from_blocks 2 21741 8 fast58Blocks8 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell8 : qB 2 21741 8 = qE 8 := by
+  apply qC 2 21741 8 fast58Blocks8 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell8Block0
@@ -6780,44 +6780,44 @@ private abbrev fast58Shell8 : weightedShellBall 2 21741 8 = fast58Shells 8 := by
 private def fast58Blocks9 : Fin 12 → Ball := ![⟨20938011975646716357647549589585425638708538565132113,19673036981010209602581525614271451679887173156807474,88⟩,⟨-210043599698779189697956464545354633485097304288,18072871286176538675747998768565831214808808838,181⟩,⟨-739744620721241243670057074941379807899151,182412864645063925177501994755951574611175,7123⟩,⟨2082695186292015032213302640981,-3128317696537578446263621490510,32503⟩,⟨4531568763297181343,-8457918246369316414,12769592⟩,⟨0,0,41151135⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block0 : fourCells 2 21741 9 0 = fast58Blocks9 0 := by decide +kernel
+private abbrev fast58Shell9Block0 : qA 2 21741 9 0 = fast58Blocks9 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block1 : fourCells 2 21741 9 1 = fast58Blocks9 1 := by decide +kernel
+private abbrev fast58Shell9Block1 : qA 2 21741 9 1 = fast58Blocks9 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block2 : fourCells 2 21741 9 2 = fast58Blocks9 2 := by decide +kernel
+private abbrev fast58Shell9Block2 : qA 2 21741 9 2 = fast58Blocks9 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block3 : fourCells 2 21741 9 3 = fast58Blocks9 3 := by decide +kernel
+private abbrev fast58Shell9Block3 : qA 2 21741 9 3 = fast58Blocks9 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block4 : fourCells 2 21741 9 4 = fast58Blocks9 4 := by decide +kernel
+private abbrev fast58Shell9Block4 : qA 2 21741 9 4 = fast58Blocks9 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block5 : fourCells 2 21741 9 5 = fast58Blocks9 5 := by decide +kernel
+private abbrev fast58Shell9Block5 : qA 2 21741 9 5 = fast58Blocks9 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block6 : fourCells 2 21741 9 6 = fast58Blocks9 6 := by decide +kernel
+private abbrev fast58Shell9Block6 : qA 2 21741 9 6 = fast58Blocks9 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block7 : fourCells 2 21741 9 7 = fast58Blocks9 7 := by decide +kernel
+private abbrev fast58Shell9Block7 : qA 2 21741 9 7 = fast58Blocks9 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block8 : fourCells 2 21741 9 8 = fast58Blocks9 8 := by decide +kernel
+private abbrev fast58Shell9Block8 : qA 2 21741 9 8 = fast58Blocks9 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block9 : fourCells 2 21741 9 9 = fast58Blocks9 9 := by decide +kernel
+private abbrev fast58Shell9Block9 : qA 2 21741 9 9 = fast58Blocks9 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block10 : fourCells 2 21741 9 10 = fast58Blocks9 10 := by decide +kernel
+private abbrev fast58Shell9Block10 : qA 2 21741 9 10 = fast58Blocks9 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9Block11 : fourCells 2 21741 9 11 = fast58Blocks9 11 := by decide +kernel
+private abbrev fast58Shell9Block11 : qA 2 21741 9 11 = fast58Blocks9 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell9 : weightedShellBall 2 21741 9 = fast58Shells 9 := by
-  apply shell_from_blocks 2 21741 9 fast58Blocks9 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell9 : qB 2 21741 9 = qE 9 := by
+  apply qC 2 21741 9 fast58Blocks9 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell9Block0
@@ -6839,47 +6839,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast58Blocks10 : Fin 12 → Ball := ![⟨888433594621020007150405885865626896434652477229613,731751029482786123537133849618593507793534040414010,93⟩,⟨-1708053042309720595510235690276384819736946246,233672664399504407417941156414185228913319411,184⟩,⟨-1235730481199913263565592897478254506598,356713065427428895892167457120641528161,9788⟩,⟨145123470912867623268343360,-231137023707529505068570384,44438⟩,⟨13670071516217,-26790887324505,26431523⟩,⟨0,0,18735556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zE : Fin 12 → Ball := ![⟨888433594621020007150405885865626896434652477229613,731751029482786123537133849618593507793534040414010,93⟩,⟨-1708053042309720595510235690276384819736946246,233672664399504407417941156414185228913319411,184⟩,⟨-1235730481199913263565592897478254506598,356713065427428895892167457120641528161,9788⟩,⟨145123470912867623268343360,-231137023707529505068570384,44438⟩,⟨13670071516217,-26790887324505,26431523⟩,⟨0,0,18735556⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block0 : fourCells 2 21741 10 0 = fast58Blocks10 0 := by decide +kernel
+private abbrev fast58Shell10Block0 : qA 2 21741 10 0 = zE 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block1 : fourCells 2 21741 10 1 = fast58Blocks10 1 := by decide +kernel
+private abbrev fast58Shell10Block1 : qA 2 21741 10 1 = zE 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block2 : fourCells 2 21741 10 2 = fast58Blocks10 2 := by decide +kernel
+private abbrev fast58Shell10Block2 : qA 2 21741 10 2 = zE 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block3 : fourCells 2 21741 10 3 = fast58Blocks10 3 := by decide +kernel
+private abbrev fast58Shell10Block3 : qA 2 21741 10 3 = zE 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block4 : fourCells 2 21741 10 4 = fast58Blocks10 4 := by decide +kernel
+private abbrev fast58Shell10Block4 : qA 2 21741 10 4 = zE 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block5 : fourCells 2 21741 10 5 = fast58Blocks10 5 := by decide +kernel
+private abbrev fast58Shell10Block5 : qA 2 21741 10 5 = zE 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block6 : fourCells 2 21741 10 6 = fast58Blocks10 6 := by decide +kernel
+private abbrev fast58Shell10Block6 : qA 2 21741 10 6 = zE 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block7 : fourCells 2 21741 10 7 = fast58Blocks10 7 := by decide +kernel
+private abbrev fast58Shell10Block7 : qA 2 21741 10 7 = zE 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block8 : fourCells 2 21741 10 8 = fast58Blocks10 8 := by decide +kernel
+private abbrev fast58Shell10Block8 : qA 2 21741 10 8 = zE 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block9 : fourCells 2 21741 10 9 = fast58Blocks10 9 := by decide +kernel
+private abbrev fast58Shell10Block9 : qA 2 21741 10 9 = zE 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block10 : fourCells 2 21741 10 10 = fast58Blocks10 10 := by decide +kernel
+private abbrev fast58Shell10Block10 : qA 2 21741 10 10 = zE 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10Block11 : fourCells 2 21741 10 11 = fast58Blocks10 11 := by decide +kernel
+private abbrev fast58Shell10Block11 : qA 2 21741 10 11 = zE 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell10 : weightedShellBall 2 21741 10 = fast58Shells 10 := by
-  apply shell_from_blocks 2 21741 10 fast58Blocks10 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell10 : qB 2 21741 10 = qE 10 := by
+  apply qC 2 21741 10 zE _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell10Block0
@@ -6896,52 +6896,52 @@ private abbrev fast58Shell10 : weightedShellBall 2 21741 10 = fast58Shells 10 :=
   · exact fast58Shell10Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell11 : weightedShellBall 2 21741 11 = fast58Shells 11 := by decide +kernel
+private abbrev fast58Shell11 : qB 2 21741 11 = qE 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell12 : weightedShellBall 2 21741 12 = fast58Shells 12 := by decide +kernel
+private abbrev fast58Shell12 : qB 2 21741 12 = qE 12 := by decide +kernel
 
-private def fast58Blocks13 : Fin 12 → Ball := ![⟨64326753134608542269374146636499595751174161956,38795606921088673532885226862063803565265197221,108⟩,⟨-948464093543709904850411333293942851375,235366455099486734268836655842434008254,243⟩,⟨-6049686078228597587520844234685,2302041222494846861326717619505,26601⟩,⟨53262545623593,-96319224818950,118631⟩,⟨0,0,76764080⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zD : Fin 12 → Ball := ![⟨64326753134608542269374146636499595751174161956,38795606921088673532885226862063803565265197221,108⟩,⟨-948464093543709904850411333293942851375,235366455099486734268836655842434008254,243⟩,⟨-6049686078228597587520844234685,2302041222494846861326717619505,26601⟩,⟨53262545623593,-96319224818950,118631⟩,⟨0,0,76764080⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block0 : fourCells 2 21741 13 0 = fast58Blocks13 0 := by decide +kernel
+private abbrev fast58Shell13Block0 : qA 2 21741 13 0 = zD 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block1 : fourCells 2 21741 13 1 = fast58Blocks13 1 := by decide +kernel
+private abbrev fast58Shell13Block1 : qA 2 21741 13 1 = zD 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block2 : fourCells 2 21741 13 2 = fast58Blocks13 2 := by decide +kernel
+private abbrev fast58Shell13Block2 : qA 2 21741 13 2 = zD 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block3 : fourCells 2 21741 13 3 = fast58Blocks13 3 := by decide +kernel
+private abbrev fast58Shell13Block3 : qA 2 21741 13 3 = zD 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block4 : fourCells 2 21741 13 4 = fast58Blocks13 4 := by decide +kernel
+private abbrev fast58Shell13Block4 : qA 2 21741 13 4 = zD 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block5 : fourCells 2 21741 13 5 = fast58Blocks13 5 := by decide +kernel
+private abbrev fast58Shell13Block5 : qA 2 21741 13 5 = zD 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block6 : fourCells 2 21741 13 6 = fast58Blocks13 6 := by decide +kernel
+private abbrev fast58Shell13Block6 : qA 2 21741 13 6 = zD 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block7 : fourCells 2 21741 13 7 = fast58Blocks13 7 := by decide +kernel
+private abbrev fast58Shell13Block7 : qA 2 21741 13 7 = zD 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block8 : fourCells 2 21741 13 8 = fast58Blocks13 8 := by decide +kernel
+private abbrev fast58Shell13Block8 : qA 2 21741 13 8 = zD 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block9 : fourCells 2 21741 13 9 = fast58Blocks13 9 := by decide +kernel
+private abbrev fast58Shell13Block9 : qA 2 21741 13 9 = zD 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block10 : fourCells 2 21741 13 10 = fast58Blocks13 10 := by decide +kernel
+private abbrev fast58Shell13Block10 : qA 2 21741 13 10 = zD 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13Block11 : fourCells 2 21741 13 11 = fast58Blocks13 11 := by decide +kernel
+private abbrev fast58Shell13Block11 : qA 2 21741 13 11 = zD 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell13 : weightedShellBall 2 21741 13 = fast58Shells 13 := by
-  apply shell_from_blocks 2 21741 13 fast58Blocks13 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell13 : qB 2 21741 13 = qE 13 := by
+  apply qC 2 21741 13 zD _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell13Block0
@@ -6958,10 +6958,10 @@ private abbrev fast58Shell13 : weightedShellBall 2 21741 13 = fast58Shells 13 :=
   · exact fast58Shell13Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell14 : weightedShellBall 2 21741 14 = fast58Shells 14 := by decide +kernel
+private abbrev fast58Shell14 : qB 2 21741 14 = qE 14 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell15 : weightedShellBall 2 21741 15 = fast58Shells 15 := by decide +kernel
+private abbrev fast58Shell15 : qB 2 21741 15 = qE 15 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -6969,47 +6969,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast58Blocks16 : Fin 12 → Ball := ![⟨4543632382619616485117278255358289319687034,2166471332261518981650765100328717969665648,132⟩,⟨-550501970364260827456335560179050,177476275635299150265504122165433,338⟩,⟨-31322609735876214173789,13823453854764300471679,75793⟩,⟨0,0,331706⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zC : Fin 12 → Ball := ![⟨4543632382619616485117278255358289319687034,2166471332261518981650765100328717969665648,132⟩,⟨-550501970364260827456335560179050,177476275635299150265504122165433,338⟩,⟨-31322609735876214173789,13823453854764300471679,75793⟩,⟨0,0,331706⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block0 : fourCells 2 21741 16 0 = fast58Blocks16 0 := by decide +kernel
+private abbrev fast58Shell16Block0 : qA 2 21741 16 0 = zC 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block1 : fourCells 2 21741 16 1 = fast58Blocks16 1 := by decide +kernel
+private abbrev fast58Shell16Block1 : qA 2 21741 16 1 = zC 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block2 : fourCells 2 21741 16 2 = fast58Blocks16 2 := by decide +kernel
+private abbrev fast58Shell16Block2 : qA 2 21741 16 2 = zC 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block3 : fourCells 2 21741 16 3 = fast58Blocks16 3 := by decide +kernel
+private abbrev fast58Shell16Block3 : qA 2 21741 16 3 = zC 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block4 : fourCells 2 21741 16 4 = fast58Blocks16 4 := by decide +kernel
+private abbrev fast58Shell16Block4 : qA 2 21741 16 4 = zC 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block5 : fourCells 2 21741 16 5 = fast58Blocks16 5 := by decide +kernel
+private abbrev fast58Shell16Block5 : qA 2 21741 16 5 = zC 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block6 : fourCells 2 21741 16 6 = fast58Blocks16 6 := by decide +kernel
+private abbrev fast58Shell16Block6 : qA 2 21741 16 6 = zC 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block7 : fourCells 2 21741 16 7 = fast58Blocks16 7 := by decide +kernel
+private abbrev fast58Shell16Block7 : qA 2 21741 16 7 = zC 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block8 : fourCells 2 21741 16 8 = fast58Blocks16 8 := by decide +kernel
+private abbrev fast58Shell16Block8 : qA 2 21741 16 8 = zC 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block9 : fourCells 2 21741 16 9 = fast58Blocks16 9 := by decide +kernel
+private abbrev fast58Shell16Block9 : qA 2 21741 16 9 = zC 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block10 : fourCells 2 21741 16 10 = fast58Blocks16 10 := by decide +kernel
+private abbrev fast58Shell16Block10 : qA 2 21741 16 10 = zC 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16Block11 : fourCells 2 21741 16 11 = fast58Blocks16 11 := by decide +kernel
+private abbrev fast58Shell16Block11 : qA 2 21741 16 11 = zC 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell16 : weightedShellBall 2 21741 16 = fast58Shells 16 := by
-  apply shell_from_blocks 2 21741 16 fast58Blocks16 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell16 : qB 2 21741 16 = qE 16 := by
+  apply qC 2 21741 16 zC _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell16Block0
@@ -7025,47 +7025,47 @@ private abbrev fast58Shell16 : weightedShellBall 2 21741 16 = fast58Shells 16 :=
   · exact fast58Shell16Block10
   · exact fast58Shell16Block11
 
-private def fast58Blocks17 : Fin 12 → Ball := ![⟨187773632888234681316726007879793455271055,83714357210888996975994729503131522307886,143⟩,⟨-4629746009113765471878276527474,1583146302856563444580846241928,384⟩,⟨-54697516383458788206,25011970406619589801,108247⟩,⟨0,0,470804⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zB : Fin 12 → Ball := ![⟨187773632888234681316726007879793455271055,83714357210888996975994729503131522307886,143⟩,⟨-4629746009113765471878276527474,1583146302856563444580846241928,384⟩,⟨-54697516383458788206,25011970406619589801,108247⟩,⟨0,0,470804⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block0 : fourCells 2 21741 17 0 = fast58Blocks17 0 := by decide +kernel
+private abbrev fast58Shell17Block0 : qA 2 21741 17 0 = zB 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block1 : fourCells 2 21741 17 1 = fast58Blocks17 1 := by decide +kernel
+private abbrev fast58Shell17Block1 : qA 2 21741 17 1 = zB 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block2 : fourCells 2 21741 17 2 = fast58Blocks17 2 := by decide +kernel
+private abbrev fast58Shell17Block2 : qA 2 21741 17 2 = zB 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block3 : fourCells 2 21741 17 3 = fast58Blocks17 3 := by decide +kernel
+private abbrev fast58Shell17Block3 : qA 2 21741 17 3 = zB 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block4 : fourCells 2 21741 17 4 = fast58Blocks17 4 := by decide +kernel
+private abbrev fast58Shell17Block4 : qA 2 21741 17 4 = zB 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block5 : fourCells 2 21741 17 5 = fast58Blocks17 5 := by decide +kernel
+private abbrev fast58Shell17Block5 : qA 2 21741 17 5 = zB 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block6 : fourCells 2 21741 17 6 = fast58Blocks17 6 := by decide +kernel
+private abbrev fast58Shell17Block6 : qA 2 21741 17 6 = zB 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block7 : fourCells 2 21741 17 7 = fast58Blocks17 7 := by decide +kernel
+private abbrev fast58Shell17Block7 : qA 2 21741 17 7 = zB 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block8 : fourCells 2 21741 17 8 = fast58Blocks17 8 := by decide +kernel
+private abbrev fast58Shell17Block8 : qA 2 21741 17 8 = zB 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block9 : fourCells 2 21741 17 9 = fast58Blocks17 9 := by decide +kernel
+private abbrev fast58Shell17Block9 : qA 2 21741 17 9 = zB 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block10 : fourCells 2 21741 17 10 = fast58Blocks17 10 := by decide +kernel
+private abbrev fast58Shell17Block10 : qA 2 21741 17 10 = zB 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17Block11 : fourCells 2 21741 17 11 = fast58Blocks17 11 := by decide +kernel
+private abbrev fast58Shell17Block11 : qA 2 21741 17 11 = zB 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell17 : weightedShellBall 2 21741 17 = fast58Shells 17 := by
-  apply shell_from_blocks 2 21741 17 fast58Blocks17 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell17 : qB 2 21741 17 = qE 17 := by
+  apply qC 2 21741 17 zB _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell17Block0
@@ -7081,47 +7081,47 @@ private abbrev fast58Shell17 : weightedShellBall 2 21741 17 = fast58Shells 17 :=
   · exact fast58Shell17Block10
   · exact fast58Shell17Block11
 
-private def fast58Blocks18 : Fin 12 → Ball := ![⟨7764894351355824928171580375716101775201,3250817103357786619412306073966432617144,156⟩,⟨-39073379899976681147145969499,14049589315511809260321031848,437⟩,⟨-95886270481608489,45221891662282821,155086⟩,⟨0,0,404338⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zA : Fin 12 → Ball := ![⟨7764894351355824928171580375716101775201,3250817103357786619412306073966432617144,156⟩,⟨-39073379899976681147145969499,14049589315511809260321031848,437⟩,⟨-95886270481608489,45221891662282821,155086⟩,⟨0,0,404338⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block0 : fourCells 2 21741 18 0 = fast58Blocks18 0 := by decide +kernel
+private abbrev fast58Shell18Block0 : qA 2 21741 18 0 = zA 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block1 : fourCells 2 21741 18 1 = fast58Blocks18 1 := by decide +kernel
+private abbrev fast58Shell18Block1 : qA 2 21741 18 1 = zA 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block2 : fourCells 2 21741 18 2 = fast58Blocks18 2 := by decide +kernel
+private abbrev fast58Shell18Block2 : qA 2 21741 18 2 = zA 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block3 : fourCells 2 21741 18 3 = fast58Blocks18 3 := by decide +kernel
+private abbrev fast58Shell18Block3 : qA 2 21741 18 3 = zA 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block4 : fourCells 2 21741 18 4 = fast58Blocks18 4 := by decide +kernel
+private abbrev fast58Shell18Block4 : qA 2 21741 18 4 = zA 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block5 : fourCells 2 21741 18 5 = fast58Blocks18 5 := by decide +kernel
+private abbrev fast58Shell18Block5 : qA 2 21741 18 5 = zA 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block6 : fourCells 2 21741 18 6 = fast58Blocks18 6 := by decide +kernel
+private abbrev fast58Shell18Block6 : qA 2 21741 18 6 = zA 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block7 : fourCells 2 21741 18 7 = fast58Blocks18 7 := by decide +kernel
+private abbrev fast58Shell18Block7 : qA 2 21741 18 7 = zA 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block8 : fourCells 2 21741 18 8 = fast58Blocks18 8 := by decide +kernel
+private abbrev fast58Shell18Block8 : qA 2 21741 18 8 = zA 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block9 : fourCells 2 21741 18 9 = fast58Blocks18 9 := by decide +kernel
+private abbrev fast58Shell18Block9 : qA 2 21741 18 9 = zA 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block10 : fourCells 2 21741 18 10 = fast58Blocks18 10 := by decide +kernel
+private abbrev fast58Shell18Block10 : qA 2 21741 18 10 = zA 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18Block11 : fourCells 2 21741 18 11 = fast58Blocks18 11 := by decide +kernel
+private abbrev fast58Shell18Block11 : qA 2 21741 18 11 = zA 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell18 : weightedShellBall 2 21741 18 = fast58Shells 18 := by
-  apply shell_from_blocks 2 21741 18 fast58Blocks18 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell18 : qB 2 21741 18 = qE 18 := by
+  apply qC 2 21741 18 zA _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell18Block0
@@ -7138,7 +7138,7 @@ private abbrev fast58Shell18 : weightedShellBall 2 21741 18 = fast58Shells 18 :=
   · exact fast58Shell18Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell19 : weightedShellBall 2 21741 19 = fast58Shells 19 := by decide +kernel
+private abbrev fast58Shell19 : qB 2 21741 19 = qE 19 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -7146,47 +7146,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast58Blocks20 : Fin 12 → Ball := ![⟨13313387779290250106416832829870705277,4969049610661581373979010182680184840,190⟩,⟨-2809244387161984501048406,1095705692990432487019771,572⟩,⟨-297656018613,147744528698,320818⟩,⟨0,0,193313⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qz : Fin 12 → Ball := ![⟨13313387779290250106416832829870705277,4969049610661581373979010182680184840,190⟩,⟨-2809244387161984501048406,1095705692990432487019771,572⟩,⟨-297656018613,147744528698,320818⟩,⟨0,0,193313⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block0 : fourCells 2 21741 20 0 = fast58Blocks20 0 := by decide +kernel
+private abbrev fast58Shell20Block0 : qA 2 21741 20 0 = qz 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block1 : fourCells 2 21741 20 1 = fast58Blocks20 1 := by decide +kernel
+private abbrev fast58Shell20Block1 : qA 2 21741 20 1 = qz 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block2 : fourCells 2 21741 20 2 = fast58Blocks20 2 := by decide +kernel
+private abbrev fast58Shell20Block2 : qA 2 21741 20 2 = qz 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block3 : fourCells 2 21741 20 3 = fast58Blocks20 3 := by decide +kernel
+private abbrev fast58Shell20Block3 : qA 2 21741 20 3 = qz 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block4 : fourCells 2 21741 20 4 = fast58Blocks20 4 := by decide +kernel
+private abbrev fast58Shell20Block4 : qA 2 21741 20 4 = qz 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block5 : fourCells 2 21741 20 5 = fast58Blocks20 5 := by decide +kernel
+private abbrev fast58Shell20Block5 : qA 2 21741 20 5 = qz 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block6 : fourCells 2 21741 20 6 = fast58Blocks20 6 := by decide +kernel
+private abbrev fast58Shell20Block6 : qA 2 21741 20 6 = qz 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block7 : fourCells 2 21741 20 7 = fast58Blocks20 7 := by decide +kernel
+private abbrev fast58Shell20Block7 : qA 2 21741 20 7 = qz 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block8 : fourCells 2 21741 20 8 = fast58Blocks20 8 := by decide +kernel
+private abbrev fast58Shell20Block8 : qA 2 21741 20 8 = qz 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block9 : fourCells 2 21741 20 9 = fast58Blocks20 9 := by decide +kernel
+private abbrev fast58Shell20Block9 : qA 2 21741 20 9 = qz 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block10 : fourCells 2 21741 20 10 = fast58Blocks20 10 := by decide +kernel
+private abbrev fast58Shell20Block10 : qA 2 21741 20 10 = qz 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20Block11 : fourCells 2 21741 20 11 = fast58Blocks20 11 := by decide +kernel
+private abbrev fast58Shell20Block11 : qA 2 21741 20 11 = qz 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell20 : weightedShellBall 2 21741 20 = fast58Shells 20 := by
-  apply shell_from_blocks 2 21741 20 fast58Blocks20 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell20 : qB 2 21741 20 = qE 20 := by
+  apply qC 2 21741 20 qz _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell20Block0
@@ -7203,58 +7203,58 @@ private abbrev fast58Shell20 : weightedShellBall 2 21741 20 = fast58Shells 20 :=
   · exact fast58Shell20Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell21 : weightedShellBall 2 21741 21 = fast58Shells 21 := by decide +kernel
+private abbrev fast58Shell21 : qB 2 21741 21 = qE 21 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell22 : weightedShellBall 2 21741 22 = fast58Shells 22 := by decide +kernel
+private abbrev fast58Shell22 : qB 2 21741 22 = qE 22 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell23 : weightedShellBall 2 21741 23 = fast58Shells 23 := by decide +kernel
+private abbrev fast58Shell23 : qB 2 21741 23 = qE 23 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell24 : weightedShellBall 2 21741 24 = fast58Shells 24 := by decide +kernel
+private abbrev fast58Shell24 : qB 2 21741 24 = qE 24 := by decide +kernel
 
-private def fast58Blocks25 : Fin 12 → Ball := ![⟨1650940217429304165992381988190,484969434669192933707792641685,350⟩,⟨-128610302533096,57436543608270,1211⟩,⟨0,0,1147125⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qy : Fin 12 → Ball := ![⟨1650940217429304165992381988190,484969434669192933707792641685,350⟩,⟨-128610302533096,57436543608270,1211⟩,⟨0,0,1147125⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block0 : fourCells 2 21741 25 0 = fast58Blocks25 0 := by decide +kernel
+private abbrev fast58Shell25Block0 : qA 2 21741 25 0 = qy 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block1 : fourCells 2 21741 25 1 = fast58Blocks25 1 := by decide +kernel
+private abbrev fast58Shell25Block1 : qA 2 21741 25 1 = qy 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block2 : fourCells 2 21741 25 2 = fast58Blocks25 2 := by decide +kernel
+private abbrev fast58Shell25Block2 : qA 2 21741 25 2 = qy 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block3 : fourCells 2 21741 25 3 = fast58Blocks25 3 := by decide +kernel
+private abbrev fast58Shell25Block3 : qA 2 21741 25 3 = qy 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block4 : fourCells 2 21741 25 4 = fast58Blocks25 4 := by decide +kernel
+private abbrev fast58Shell25Block4 : qA 2 21741 25 4 = qy 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block5 : fourCells 2 21741 25 5 = fast58Blocks25 5 := by decide +kernel
+private abbrev fast58Shell25Block5 : qA 2 21741 25 5 = qy 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block6 : fourCells 2 21741 25 6 = fast58Blocks25 6 := by decide +kernel
+private abbrev fast58Shell25Block6 : qA 2 21741 25 6 = qy 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block7 : fourCells 2 21741 25 7 = fast58Blocks25 7 := by decide +kernel
+private abbrev fast58Shell25Block7 : qA 2 21741 25 7 = qy 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block8 : fourCells 2 21741 25 8 = fast58Blocks25 8 := by decide +kernel
+private abbrev fast58Shell25Block8 : qA 2 21741 25 8 = qy 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block9 : fourCells 2 21741 25 9 = fast58Blocks25 9 := by decide +kernel
+private abbrev fast58Shell25Block9 : qA 2 21741 25 9 = qy 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block10 : fourCells 2 21741 25 10 = fast58Blocks25 10 := by decide +kernel
+private abbrev fast58Shell25Block10 : qA 2 21741 25 10 = qy 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25Block11 : fourCells 2 21741 25 11 = fast58Blocks25 11 := by decide +kernel
+private abbrev fast58Shell25Block11 : qA 2 21741 25 11 = qy 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell25 : weightedShellBall 2 21741 25 = fast58Shells 25 := by
-  apply shell_from_blocks 2 21741 25 fast58Blocks25 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell25 : qB 2 21741 25 = qE 25 := by
+  apply qC 2 21741 25 qy _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell25Block0
@@ -7270,47 +7270,47 @@ private abbrev fast58Shell25 : weightedShellBall 2 21741 25 = fast58Shells 25 :=
   · exact fast58Shell25Block10
   · exact fast58Shell25Block11
 
-private def fast58Blocks26 : Fin 12 → Ball := ![⟨68835485908359552554811366760,19395604725996398215646995158,402⟩,⟨-1106659605360,504083235208,1419⟩,⟨0,0,802002⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qx : Fin 12 → Ball := ![⟨68835485908359552554811366760,19395604725996398215646995158,402⟩,⟨-1106659605360,504083235208,1419⟩,⟨0,0,802002⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block0 : fourCells 2 21741 26 0 = fast58Blocks26 0 := by decide +kernel
+private abbrev fast58Shell26Block0 : qA 2 21741 26 0 = qx 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block1 : fourCells 2 21741 26 1 = fast58Blocks26 1 := by decide +kernel
+private abbrev fast58Shell26Block1 : qA 2 21741 26 1 = qx 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block2 : fourCells 2 21741 26 2 = fast58Blocks26 2 := by decide +kernel
+private abbrev fast58Shell26Block2 : qA 2 21741 26 2 = qx 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block3 : fourCells 2 21741 26 3 = fast58Blocks26 3 := by decide +kernel
+private abbrev fast58Shell26Block3 : qA 2 21741 26 3 = qx 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block4 : fourCells 2 21741 26 4 = fast58Blocks26 4 := by decide +kernel
+private abbrev fast58Shell26Block4 : qA 2 21741 26 4 = qx 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block5 : fourCells 2 21741 26 5 = fast58Blocks26 5 := by decide +kernel
+private abbrev fast58Shell26Block5 : qA 2 21741 26 5 = qx 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block6 : fourCells 2 21741 26 6 = fast58Blocks26 6 := by decide +kernel
+private abbrev fast58Shell26Block6 : qA 2 21741 26 6 = qx 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block7 : fourCells 2 21741 26 7 = fast58Blocks26 7 := by decide +kernel
+private abbrev fast58Shell26Block7 : qA 2 21741 26 7 = qx 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block8 : fourCells 2 21741 26 8 = fast58Blocks26 8 := by decide +kernel
+private abbrev fast58Shell26Block8 : qA 2 21741 26 8 = qx 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block9 : fourCells 2 21741 26 9 = fast58Blocks26 9 := by decide +kernel
+private abbrev fast58Shell26Block9 : qA 2 21741 26 9 = qx 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block10 : fourCells 2 21741 26 10 = fast58Blocks26 10 := by decide +kernel
+private abbrev fast58Shell26Block10 : qA 2 21741 26 10 = qx 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26Block11 : fourCells 2 21741 26 11 = fast58Blocks26 11 := by decide +kernel
+private abbrev fast58Shell26Block11 : qA 2 21741 26 11 = qx 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell26 : weightedShellBall 2 21741 26 = fast58Shells 26 := by
-  apply shell_from_blocks 2 21741 26 fast58Blocks26 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell26 : qB 2 21741 26 = qE 26 := by
+  apply qC 2 21741 26 qx _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell26Block0
@@ -7327,52 +7327,52 @@ private abbrev fast58Shell26 : weightedShellBall 2 21741 26 = fast58Shells 26 :=
   · exact fast58Shell26Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell27 : weightedShellBall 2 21741 27 = fast58Shells 27 := by decide +kernel
+private abbrev fast58Shell27 : qB 2 21741 27 = qE 27 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell28 : weightedShellBall 2 21741 28 = fast58Shells 28 := by decide +kernel
+private abbrev fast58Shell28 : qB 2 21741 28 = qE 28 := by decide +kernel
 
-private def fast58Blocks29 : Fin 12 → Ball := ![⟨5019067784356641723946611,1260047105146247380315369,633⟩,⟨-711792,340817,2318⟩,⟨0,0,1166517⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qw : Fin 12 → Ball := ![⟨5019067784356641723946611,1260047105146247380315369,633⟩,⟨-711792,340817,2318⟩,⟨0,0,1166517⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block0 : fourCells 2 21741 29 0 = fast58Blocks29 0 := by decide +kernel
+private abbrev fast58Shell29Block0 : qA 2 21741 29 0 = qw 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block1 : fourCells 2 21741 29 1 = fast58Blocks29 1 := by decide +kernel
+private abbrev fast58Shell29Block1 : qA 2 21741 29 1 = qw 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block2 : fourCells 2 21741 29 2 = fast58Blocks29 2 := by decide +kernel
+private abbrev fast58Shell29Block2 : qA 2 21741 29 2 = qw 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block3 : fourCells 2 21741 29 3 = fast58Blocks29 3 := by decide +kernel
+private abbrev fast58Shell29Block3 : qA 2 21741 29 3 = qw 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block4 : fourCells 2 21741 29 4 = fast58Blocks29 4 := by decide +kernel
+private abbrev fast58Shell29Block4 : qA 2 21741 29 4 = qw 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block5 : fourCells 2 21741 29 5 = fast58Blocks29 5 := by decide +kernel
+private abbrev fast58Shell29Block5 : qA 2 21741 29 5 = qw 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block6 : fourCells 2 21741 29 6 = fast58Blocks29 6 := by decide +kernel
+private abbrev fast58Shell29Block6 : qA 2 21741 29 6 = qw 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block7 : fourCells 2 21741 29 7 = fast58Blocks29 7 := by decide +kernel
+private abbrev fast58Shell29Block7 : qA 2 21741 29 7 = qw 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block8 : fourCells 2 21741 29 8 = fast58Blocks29 8 := by decide +kernel
+private abbrev fast58Shell29Block8 : qA 2 21741 29 8 = qw 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block9 : fourCells 2 21741 29 9 = fast58Blocks29 9 := by decide +kernel
+private abbrev fast58Shell29Block9 : qA 2 21741 29 9 = qw 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block10 : fourCells 2 21741 29 10 = fast58Blocks29 10 := by decide +kernel
+private abbrev fast58Shell29Block10 : qA 2 21741 29 10 = qw 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29Block11 : fourCells 2 21741 29 11 = fast58Blocks29 11 := by decide +kernel
+private abbrev fast58Shell29Block11 : qA 2 21741 29 11 = qw 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell29 : weightedShellBall 2 21741 29 = fast58Shells 29 := by
-  apply shell_from_blocks 2 21741 29 fast58Blocks29 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell29 : qB 2 21741 29 = qE 29 := by
+  apply qC 2 21741 29 qw _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell29Block0
@@ -7389,10 +7389,10 @@ private abbrev fast58Shell29 : weightedShellBall 2 21741 29 = fast58Shells 29 :=
   · exact fast58Shell29Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell30 : weightedShellBall 2 21741 30 = fast58Shells 30 := by decide +kernel
+private abbrev fast58Shell30 : qB 2 21741 30 = qE 30 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell31 : weightedShellBall 2 21741 31 = fast58Shells 31 := by decide +kernel
+private abbrev fast58Shell31 : qB 2 21741 31 = qE 31 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -7400,47 +7400,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast58Blocks32 : Fin 12 → Ball := ![⟨368936423906612737539,83522292591423582490,1018⟩,⟨0,0,3844⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qv : Fin 12 → Ball := ![⟨368936423906612737539,83522292591423582490,1018⟩,⟨0,0,3844⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block0 : fourCells 2 21741 32 0 = fast58Blocks32 0 := by decide +kernel
+private abbrev fast58Shell32Block0 : qA 2 21741 32 0 = qv 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block1 : fourCells 2 21741 32 1 = fast58Blocks32 1 := by decide +kernel
+private abbrev fast58Shell32Block1 : qA 2 21741 32 1 = qv 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block2 : fourCells 2 21741 32 2 = fast58Blocks32 2 := by decide +kernel
+private abbrev fast58Shell32Block2 : qA 2 21741 32 2 = qv 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block3 : fourCells 2 21741 32 3 = fast58Blocks32 3 := by decide +kernel
+private abbrev fast58Shell32Block3 : qA 2 21741 32 3 = qv 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block4 : fourCells 2 21741 32 4 = fast58Blocks32 4 := by decide +kernel
+private abbrev fast58Shell32Block4 : qA 2 21741 32 4 = qv 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block5 : fourCells 2 21741 32 5 = fast58Blocks32 5 := by decide +kernel
+private abbrev fast58Shell32Block5 : qA 2 21741 32 5 = qv 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block6 : fourCells 2 21741 32 6 = fast58Blocks32 6 := by decide +kernel
+private abbrev fast58Shell32Block6 : qA 2 21741 32 6 = qv 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block7 : fourCells 2 21741 32 7 = fast58Blocks32 7 := by decide +kernel
+private abbrev fast58Shell32Block7 : qA 2 21741 32 7 = qv 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block8 : fourCells 2 21741 32 8 = fast58Blocks32 8 := by decide +kernel
+private abbrev fast58Shell32Block8 : qA 2 21741 32 8 = qv 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block9 : fourCells 2 21741 32 9 = fast58Blocks32 9 := by decide +kernel
+private abbrev fast58Shell32Block9 : qA 2 21741 32 9 = qv 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block10 : fourCells 2 21741 32 10 = fast58Blocks32 10 := by decide +kernel
+private abbrev fast58Shell32Block10 : qA 2 21741 32 10 = qv 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32Block11 : fourCells 2 21741 32 11 = fast58Blocks32 11 := by decide +kernel
+private abbrev fast58Shell32Block11 : qA 2 21741 32 11 = qv 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell32 : weightedShellBall 2 21741 32 = fast58Shells 32 := by
-  apply shell_from_blocks 2 21741 32 fast58Blocks32 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell32 : qB 2 21741 32 = qE 32 := by
+  apply qC 2 21741 32 qv _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell32Block0
@@ -7457,49 +7457,49 @@ private abbrev fast58Shell32 : weightedShellBall 2 21741 32 = fast58Shells 32 :=
   · exact fast58Shell32Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell33 : weightedShellBall 2 21741 33 = fast58Shells 33 := by decide +kernel
+private abbrev fast58Shell33 : qB 2 21741 33 = qE 33 := by decide +kernel
 
-private def fast58Blocks34 : Fin 12 → Ball := ![⟨650003939464721139,138109006555029296,1424⟩,⟨0,0,5428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qu : Fin 12 → Ball := ![⟨650003939464721139,138109006555029296,1424⟩,⟨0,0,5428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block0 : fourCells 2 21741 34 0 = fast58Blocks34 0 := by decide +kernel
+private abbrev fast58Shell34Block0 : qA 2 21741 34 0 = qu 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block1 : fourCells 2 21741 34 1 = fast58Blocks34 1 := by decide +kernel
+private abbrev fast58Shell34Block1 : qA 2 21741 34 1 = qu 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block2 : fourCells 2 21741 34 2 = fast58Blocks34 2 := by decide +kernel
+private abbrev fast58Shell34Block2 : qA 2 21741 34 2 = qu 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block3 : fourCells 2 21741 34 3 = fast58Blocks34 3 := by decide +kernel
+private abbrev fast58Shell34Block3 : qA 2 21741 34 3 = qu 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block4 : fourCells 2 21741 34 4 = fast58Blocks34 4 := by decide +kernel
+private abbrev fast58Shell34Block4 : qA 2 21741 34 4 = qu 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block5 : fourCells 2 21741 34 5 = fast58Blocks34 5 := by decide +kernel
+private abbrev fast58Shell34Block5 : qA 2 21741 34 5 = qu 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block6 : fourCells 2 21741 34 6 = fast58Blocks34 6 := by decide +kernel
+private abbrev fast58Shell34Block6 : qA 2 21741 34 6 = qu 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block7 : fourCells 2 21741 34 7 = fast58Blocks34 7 := by decide +kernel
+private abbrev fast58Shell34Block7 : qA 2 21741 34 7 = qu 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block8 : fourCells 2 21741 34 8 = fast58Blocks34 8 := by decide +kernel
+private abbrev fast58Shell34Block8 : qA 2 21741 34 8 = qu 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block9 : fourCells 2 21741 34 9 = fast58Blocks34 9 := by decide +kernel
+private abbrev fast58Shell34Block9 : qA 2 21741 34 9 = qu 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block10 : fourCells 2 21741 34 10 = fast58Blocks34 10 := by decide +kernel
+private abbrev fast58Shell34Block10 : qA 2 21741 34 10 = qu 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34Block11 : fourCells 2 21741 34 11 = fast58Blocks34 11 := by decide +kernel
+private abbrev fast58Shell34Block11 : qA 2 21741 34 11 = qu 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell34 : weightedShellBall 2 21741 34 = fast58Shells 34 := by
-  apply shell_from_blocks 2 21741 34 fast58Blocks34 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell34 : qB 2 21741 34 = qE 34 := by
+  apply qC 2 21741 34 qu _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell34Block0
@@ -7516,49 +7516,49 @@ private abbrev fast58Shell34 : weightedShellBall 2 21741 34 = fast58Shells 34 :=
   · exact fast58Shell34Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell35 : weightedShellBall 2 21741 35 = fast58Shells 35 := by decide +kernel
+private abbrev fast58Shell35 : qB 2 21741 35 = qE 35 := by decide +kernel
 
-private def fast58Blocks36 : Fin 12 → Ball := ![⟨1148527514667280,229905978689020,2009⟩,⟨0,0,4886⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qt : Fin 12 → Ball := ![⟨1148527514667280,229905978689020,2009⟩,⟨0,0,4886⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block0 : fourCells 2 21741 36 0 = fast58Blocks36 0 := by decide +kernel
+private abbrev fast58Shell36Block0 : qA 2 21741 36 0 = qt 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block1 : fourCells 2 21741 36 1 = fast58Blocks36 1 := by decide +kernel
+private abbrev fast58Shell36Block1 : qA 2 21741 36 1 = qt 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block2 : fourCells 2 21741 36 2 = fast58Blocks36 2 := by decide +kernel
+private abbrev fast58Shell36Block2 : qA 2 21741 36 2 = qt 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block3 : fourCells 2 21741 36 3 = fast58Blocks36 3 := by decide +kernel
+private abbrev fast58Shell36Block3 : qA 2 21741 36 3 = qt 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block4 : fourCells 2 21741 36 4 = fast58Blocks36 4 := by decide +kernel
+private abbrev fast58Shell36Block4 : qA 2 21741 36 4 = qt 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block5 : fourCells 2 21741 36 5 = fast58Blocks36 5 := by decide +kernel
+private abbrev fast58Shell36Block5 : qA 2 21741 36 5 = qt 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block6 : fourCells 2 21741 36 6 = fast58Blocks36 6 := by decide +kernel
+private abbrev fast58Shell36Block6 : qA 2 21741 36 6 = qt 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block7 : fourCells 2 21741 36 7 = fast58Blocks36 7 := by decide +kernel
+private abbrev fast58Shell36Block7 : qA 2 21741 36 7 = qt 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block8 : fourCells 2 21741 36 8 = fast58Blocks36 8 := by decide +kernel
+private abbrev fast58Shell36Block8 : qA 2 21741 36 8 = qt 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block9 : fourCells 2 21741 36 9 = fast58Blocks36 9 := by decide +kernel
+private abbrev fast58Shell36Block9 : qA 2 21741 36 9 = qt 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block10 : fourCells 2 21741 36 10 = fast58Blocks36 10 := by decide +kernel
+private abbrev fast58Shell36Block10 : qA 2 21741 36 10 = qt 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36Block11 : fourCells 2 21741 36 11 = fast58Blocks36 11 := by decide +kernel
+private abbrev fast58Shell36Block11 : qA 2 21741 36 11 = qt 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell36 : weightedShellBall 2 21741 36 = fast58Shells 36 := by
-  apply shell_from_blocks 2 21741 36 fast58Blocks36 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell36 : qB 2 21741 36 = qE 36 := by
+  apply qC 2 21741 36 qt _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell36Block0
@@ -7574,47 +7574,47 @@ private abbrev fast58Shell36 : weightedShellBall 2 21741 36 = fast58Shells 36 :=
   · exact fast58Shell36Block10
   · exact fast58Shell36Block11
 
-private def fast58Blocks37 : Fin 12 → Ball := ![⟨48327432842147,9401827581305,2389⟩,⟨0,0,3226⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qs : Fin 12 → Ball := ![⟨48327432842147,9401827581305,2389⟩,⟨0,0,3226⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block0 : fourCells 2 21741 37 0 = fast58Blocks37 0 := by decide +kernel
+private abbrev fast58Shell37Block0 : qA 2 21741 37 0 = qs 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block1 : fourCells 2 21741 37 1 = fast58Blocks37 1 := by decide +kernel
+private abbrev fast58Shell37Block1 : qA 2 21741 37 1 = qs 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block2 : fourCells 2 21741 37 2 = fast58Blocks37 2 := by decide +kernel
+private abbrev fast58Shell37Block2 : qA 2 21741 37 2 = qs 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block3 : fourCells 2 21741 37 3 = fast58Blocks37 3 := by decide +kernel
+private abbrev fast58Shell37Block3 : qA 2 21741 37 3 = qs 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block4 : fourCells 2 21741 37 4 = fast58Blocks37 4 := by decide +kernel
+private abbrev fast58Shell37Block4 : qA 2 21741 37 4 = qs 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block5 : fourCells 2 21741 37 5 = fast58Blocks37 5 := by decide +kernel
+private abbrev fast58Shell37Block5 : qA 2 21741 37 5 = qs 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block6 : fourCells 2 21741 37 6 = fast58Blocks37 6 := by decide +kernel
+private abbrev fast58Shell37Block6 : qA 2 21741 37 6 = qs 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block7 : fourCells 2 21741 37 7 = fast58Blocks37 7 := by decide +kernel
+private abbrev fast58Shell37Block7 : qA 2 21741 37 7 = qs 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block8 : fourCells 2 21741 37 8 = fast58Blocks37 8 := by decide +kernel
+private abbrev fast58Shell37Block8 : qA 2 21741 37 8 = qs 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block9 : fourCells 2 21741 37 9 = fast58Blocks37 9 := by decide +kernel
+private abbrev fast58Shell37Block9 : qA 2 21741 37 9 = qs 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block10 : fourCells 2 21741 37 10 = fast58Blocks37 10 := by decide +kernel
+private abbrev fast58Shell37Block10 : qA 2 21741 37 10 = qs 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37Block11 : fourCells 2 21741 37 11 = fast58Blocks37 11 := by decide +kernel
+private abbrev fast58Shell37Block11 : qA 2 21741 37 11 = qs 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell37 : weightedShellBall 2 21741 37 = fast58Shells 37 := by
-  apply shell_from_blocks 2 21741 37 fast58Blocks37 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell37 : qB 2 21741 37 = qE 37 := by
+  apply qC 2 21741 37 qs _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell37Block0
@@ -7631,52 +7631,52 @@ private abbrev fast58Shell37 : weightedShellBall 2 21741 37 = fast58Shells 37 :=
   · exact fast58Shell37Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell38 : weightedShellBall 2 21741 38 = fast58Shells 38 := by decide +kernel
+private abbrev fast58Shell38 : qB 2 21741 38 = qE 38 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell39 : weightedShellBall 2 21741 39 = fast58Shells 39 := by decide +kernel
+private abbrev fast58Shell39 : qB 2 21741 39 = qE 39 := by decide +kernel
 
-private def fast58Blocks40 : Fin 12 → Ball := ![⟨3613803512,648343850,4069⟩,⟨0,0,2242⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qr : Fin 12 → Ball := ![⟨3613803512,648343850,4069⟩,⟨0,0,2242⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block0 : fourCells 2 21741 40 0 = fast58Blocks40 0 := by decide +kernel
+private abbrev fast58Shell40Block0 : qA 2 21741 40 0 = qr 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block1 : fourCells 2 21741 40 1 = fast58Blocks40 1 := by decide +kernel
+private abbrev fast58Shell40Block1 : qA 2 21741 40 1 = qr 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block2 : fourCells 2 21741 40 2 = fast58Blocks40 2 := by decide +kernel
+private abbrev fast58Shell40Block2 : qA 2 21741 40 2 = qr 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block3 : fourCells 2 21741 40 3 = fast58Blocks40 3 := by decide +kernel
+private abbrev fast58Shell40Block3 : qA 2 21741 40 3 = qr 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block4 : fourCells 2 21741 40 4 = fast58Blocks40 4 := by decide +kernel
+private abbrev fast58Shell40Block4 : qA 2 21741 40 4 = qr 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block5 : fourCells 2 21741 40 5 = fast58Blocks40 5 := by decide +kernel
+private abbrev fast58Shell40Block5 : qA 2 21741 40 5 = qr 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block6 : fourCells 2 21741 40 6 = fast58Blocks40 6 := by decide +kernel
+private abbrev fast58Shell40Block6 : qA 2 21741 40 6 = qr 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block7 : fourCells 2 21741 40 7 = fast58Blocks40 7 := by decide +kernel
+private abbrev fast58Shell40Block7 : qA 2 21741 40 7 = qr 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block8 : fourCells 2 21741 40 8 = fast58Blocks40 8 := by decide +kernel
+private abbrev fast58Shell40Block8 : qA 2 21741 40 8 = qr 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block9 : fourCells 2 21741 40 9 = fast58Blocks40 9 := by decide +kernel
+private abbrev fast58Shell40Block9 : qA 2 21741 40 9 = qr 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block10 : fourCells 2 21741 40 10 = fast58Blocks40 10 := by decide +kernel
+private abbrev fast58Shell40Block10 : qA 2 21741 40 10 = qr 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40Block11 : fourCells 2 21741 40 11 = fast58Blocks40 11 := by decide +kernel
+private abbrev fast58Shell40Block11 : qA 2 21741 40 11 = qr 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell40 : weightedShellBall 2 21741 40 = fast58Shells 40 := by
-  apply shell_from_blocks 2 21741 40 fast58Blocks40 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell40 : qB 2 21741 40 = qE 40 := by
+  apply qC 2 21741 40 qr _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell40Block0
@@ -7692,47 +7692,47 @@ private abbrev fast58Shell40 : weightedShellBall 2 21741 40 = fast58Shells 40 :=
   · exact fast58Shell40Block10
   · exact fast58Shell40Block11
 
-private def fast58Blocks41 : Fin 12 → Ball := ![⟨152424966,26654950,4864⟩,⟨0,0,4269⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qq : Fin 12 → Ball := ![⟨152424966,26654950,4864⟩,⟨0,0,4269⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block0 : fourCells 2 21741 41 0 = fast58Blocks41 0 := by decide +kernel
+private abbrev fast58Shell41Block0 : qA 2 21741 41 0 = qq 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block1 : fourCells 2 21741 41 1 = fast58Blocks41 1 := by decide +kernel
+private abbrev fast58Shell41Block1 : qA 2 21741 41 1 = qq 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block2 : fourCells 2 21741 41 2 = fast58Blocks41 2 := by decide +kernel
+private abbrev fast58Shell41Block2 : qA 2 21741 41 2 = qq 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block3 : fourCells 2 21741 41 3 = fast58Blocks41 3 := by decide +kernel
+private abbrev fast58Shell41Block3 : qA 2 21741 41 3 = qq 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block4 : fourCells 2 21741 41 4 = fast58Blocks41 4 := by decide +kernel
+private abbrev fast58Shell41Block4 : qA 2 21741 41 4 = qq 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block5 : fourCells 2 21741 41 5 = fast58Blocks41 5 := by decide +kernel
+private abbrev fast58Shell41Block5 : qA 2 21741 41 5 = qq 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block6 : fourCells 2 21741 41 6 = fast58Blocks41 6 := by decide +kernel
+private abbrev fast58Shell41Block6 : qA 2 21741 41 6 = qq 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block7 : fourCells 2 21741 41 7 = fast58Blocks41 7 := by decide +kernel
+private abbrev fast58Shell41Block7 : qA 2 21741 41 7 = qq 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block8 : fourCells 2 21741 41 8 = fast58Blocks41 8 := by decide +kernel
+private abbrev fast58Shell41Block8 : qA 2 21741 41 8 = qq 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block9 : fourCells 2 21741 41 9 = fast58Blocks41 9 := by decide +kernel
+private abbrev fast58Shell41Block9 : qA 2 21741 41 9 = qq 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block10 : fourCells 2 21741 41 10 = fast58Blocks41 10 := by decide +kernel
+private abbrev fast58Shell41Block10 : qA 2 21741 41 10 = qq 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41Block11 : fourCells 2 21741 41 11 = fast58Blocks41 11 := by decide +kernel
+private abbrev fast58Shell41Block11 : qA 2 21741 41 11 = qq 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell41 : weightedShellBall 2 21741 41 = fast58Shells 41 := by
-  apply shell_from_blocks 2 21741 41 fast58Blocks41 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell41 : qB 2 21741 41 = qE 41 := by
+  apply qC 2 21741 41 qq _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell41Block0
@@ -7749,55 +7749,55 @@ private abbrev fast58Shell41 : weightedShellBall 2 21741 41 = fast58Shells 41 :=
   · exact fast58Shell41Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell42 : weightedShellBall 2 21741 42 = fast58Shells 42 := by decide +kernel
+private abbrev fast58Shell42 : qB 2 21741 42 = qE 42 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell43 : weightedShellBall 2 21741 43 = fast58Shells 43 := by decide +kernel
+private abbrev fast58Shell43 : qB 2 21741 43 = qE 43 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell44 : weightedShellBall 2 21741 44 = fast58Shells 44 := by decide +kernel
+private abbrev fast58Shell44 : qB 2 21741 44 = qE 44 := by decide +kernel
 
-private def fast58Blocks45 : Fin 12 → Ball := ![⟨438,72,10067⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qp : Fin 12 → Ball := ![⟨438,72,10067⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block0 : fourCells 2 21741 45 0 = fast58Blocks45 0 := by decide +kernel
+private abbrev fast58Shell45Block0 : qA 2 21741 45 0 = qp 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block1 : fourCells 2 21741 45 1 = fast58Blocks45 1 := by decide +kernel
+private abbrev fast58Shell45Block1 : qA 2 21741 45 1 = qp 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block2 : fourCells 2 21741 45 2 = fast58Blocks45 2 := by decide +kernel
+private abbrev fast58Shell45Block2 : qA 2 21741 45 2 = qp 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block3 : fourCells 2 21741 45 3 = fast58Blocks45 3 := by decide +kernel
+private abbrev fast58Shell45Block3 : qA 2 21741 45 3 = qp 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block4 : fourCells 2 21741 45 4 = fast58Blocks45 4 := by decide +kernel
+private abbrev fast58Shell45Block4 : qA 2 21741 45 4 = qp 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block5 : fourCells 2 21741 45 5 = fast58Blocks45 5 := by decide +kernel
+private abbrev fast58Shell45Block5 : qA 2 21741 45 5 = qp 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block6 : fourCells 2 21741 45 6 = fast58Blocks45 6 := by decide +kernel
+private abbrev fast58Shell45Block6 : qA 2 21741 45 6 = qp 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block7 : fourCells 2 21741 45 7 = fast58Blocks45 7 := by decide +kernel
+private abbrev fast58Shell45Block7 : qA 2 21741 45 7 = qp 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block8 : fourCells 2 21741 45 8 = fast58Blocks45 8 := by decide +kernel
+private abbrev fast58Shell45Block8 : qA 2 21741 45 8 = qp 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block9 : fourCells 2 21741 45 9 = fast58Blocks45 9 := by decide +kernel
+private abbrev fast58Shell45Block9 : qA 2 21741 45 9 = qp 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block10 : fourCells 2 21741 45 10 = fast58Blocks45 10 := by decide +kernel
+private abbrev fast58Shell45Block10 : qA 2 21741 45 10 = qp 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45Block11 : fourCells 2 21741 45 11 = fast58Blocks45 11 := by decide +kernel
+private abbrev fast58Shell45Block11 : qA 2 21741 45 11 = qp 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell45 : weightedShellBall 2 21741 45 = fast58Shells 45 := by
-  apply shell_from_blocks 2 21741 45 fast58Blocks45 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell45 : qB 2 21741 45 = qE 45 := by
+  apply qC 2 21741 45 qp _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell45Block0
@@ -7814,55 +7814,55 @@ private abbrev fast58Shell45 : weightedShellBall 2 21741 45 = fast58Shells 45 :=
   · exact fast58Shell45Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell46 : weightedShellBall 2 21741 46 = fast58Shells 46 := by decide +kernel
+private abbrev fast58Shell46 : qB 2 21741 46 = qE 46 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell47 : weightedShellBall 2 21741 47 = fast58Shells 47 := by decide +kernel
+private abbrev fast58Shell47 : qB 2 21741 47 = qE 47 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell48 : weightedShellBall 2 21741 48 = fast58Shells 48 := by decide +kernel
+private abbrev fast58Shell48 : qB 2 21741 48 = qE 48 := by decide +kernel
 
-private def fast58Blocks49 : Fin 12 → Ball := ![⟨0,0,15933⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qo : Fin 12 → Ball := ![⟨0,0,15933⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block0 : fourCells 2 21741 49 0 = fast58Blocks49 0 := by decide +kernel
+private abbrev fast58Shell49Block0 : qA 2 21741 49 0 = qo 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block1 : fourCells 2 21741 49 1 = fast58Blocks49 1 := by decide +kernel
+private abbrev fast58Shell49Block1 : qA 2 21741 49 1 = qo 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block2 : fourCells 2 21741 49 2 = fast58Blocks49 2 := by decide +kernel
+private abbrev fast58Shell49Block2 : qA 2 21741 49 2 = qo 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block3 : fourCells 2 21741 49 3 = fast58Blocks49 3 := by decide +kernel
+private abbrev fast58Shell49Block3 : qA 2 21741 49 3 = qo 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block4 : fourCells 2 21741 49 4 = fast58Blocks49 4 := by decide +kernel
+private abbrev fast58Shell49Block4 : qA 2 21741 49 4 = qo 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block5 : fourCells 2 21741 49 5 = fast58Blocks49 5 := by decide +kernel
+private abbrev fast58Shell49Block5 : qA 2 21741 49 5 = qo 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block6 : fourCells 2 21741 49 6 = fast58Blocks49 6 := by decide +kernel
+private abbrev fast58Shell49Block6 : qA 2 21741 49 6 = qo 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block7 : fourCells 2 21741 49 7 = fast58Blocks49 7 := by decide +kernel
+private abbrev fast58Shell49Block7 : qA 2 21741 49 7 = qo 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block8 : fourCells 2 21741 49 8 = fast58Blocks49 8 := by decide +kernel
+private abbrev fast58Shell49Block8 : qA 2 21741 49 8 = qo 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block9 : fourCells 2 21741 49 9 = fast58Blocks49 9 := by decide +kernel
+private abbrev fast58Shell49Block9 : qA 2 21741 49 9 = qo 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block10 : fourCells 2 21741 49 10 = fast58Blocks49 10 := by decide +kernel
+private abbrev fast58Shell49Block10 : qA 2 21741 49 10 = qo 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49Block11 : fourCells 2 21741 49 11 = fast58Blocks49 11 := by decide +kernel
+private abbrev fast58Shell49Block11 : qA 2 21741 49 11 = qo 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell49 : weightedShellBall 2 21741 49 = fast58Shells 49 := by
-  apply shell_from_blocks 2 21741 49 fast58Blocks49 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell49 : qB 2 21741 49 = qE 49 := by
+  apply qC 2 21741 49 qo _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell49Block0
@@ -7884,47 +7884,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast58Blocks50 : Fin 12 → Ball := ![⟨0,0,17043⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qn : Fin 12 → Ball := ![⟨0,0,17043⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block0 : fourCells 2 21741 50 0 = fast58Blocks50 0 := by decide +kernel
+private abbrev fast58Shell50Block0 : qA 2 21741 50 0 = qn 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block1 : fourCells 2 21741 50 1 = fast58Blocks50 1 := by decide +kernel
+private abbrev fast58Shell50Block1 : qA 2 21741 50 1 = qn 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block2 : fourCells 2 21741 50 2 = fast58Blocks50 2 := by decide +kernel
+private abbrev fast58Shell50Block2 : qA 2 21741 50 2 = qn 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block3 : fourCells 2 21741 50 3 = fast58Blocks50 3 := by decide +kernel
+private abbrev fast58Shell50Block3 : qA 2 21741 50 3 = qn 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block4 : fourCells 2 21741 50 4 = fast58Blocks50 4 := by decide +kernel
+private abbrev fast58Shell50Block4 : qA 2 21741 50 4 = qn 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block5 : fourCells 2 21741 50 5 = fast58Blocks50 5 := by decide +kernel
+private abbrev fast58Shell50Block5 : qA 2 21741 50 5 = qn 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block6 : fourCells 2 21741 50 6 = fast58Blocks50 6 := by decide +kernel
+private abbrev fast58Shell50Block6 : qA 2 21741 50 6 = qn 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block7 : fourCells 2 21741 50 7 = fast58Blocks50 7 := by decide +kernel
+private abbrev fast58Shell50Block7 : qA 2 21741 50 7 = qn 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block8 : fourCells 2 21741 50 8 = fast58Blocks50 8 := by decide +kernel
+private abbrev fast58Shell50Block8 : qA 2 21741 50 8 = qn 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block9 : fourCells 2 21741 50 9 = fast58Blocks50 9 := by decide +kernel
+private abbrev fast58Shell50Block9 : qA 2 21741 50 9 = qn 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block10 : fourCells 2 21741 50 10 = fast58Blocks50 10 := by decide +kernel
+private abbrev fast58Shell50Block10 : qA 2 21741 50 10 = qn 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50Block11 : fourCells 2 21741 50 11 = fast58Blocks50 11 := by decide +kernel
+private abbrev fast58Shell50Block11 : qA 2 21741 50 11 = qn 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell50 : weightedShellBall 2 21741 50 = fast58Shells 50 := by
-  apply shell_from_blocks 2 21741 50 fast58Blocks50 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell50 : qB 2 21741 50 = qE 50 := by
+  apply qC 2 21741 50 qn _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell50Block0
@@ -7941,49 +7941,49 @@ private abbrev fast58Shell50 : weightedShellBall 2 21741 50 = fast58Shells 50 :=
   · exact fast58Shell50Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell51 : weightedShellBall 2 21741 51 = fast58Shells 51 := by decide +kernel
+private abbrev fast58Shell51 : qB 2 21741 51 = qE 51 := by decide +kernel
 
-private def fast58Blocks52 : Fin 12 → Ball := ![⟨0,0,14020⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qm : Fin 12 → Ball := ![⟨0,0,14020⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block0 : fourCells 2 21741 52 0 = fast58Blocks52 0 := by decide +kernel
+private abbrev fast58Shell52Block0 : qA 2 21741 52 0 = qm 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block1 : fourCells 2 21741 52 1 = fast58Blocks52 1 := by decide +kernel
+private abbrev fast58Shell52Block1 : qA 2 21741 52 1 = qm 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block2 : fourCells 2 21741 52 2 = fast58Blocks52 2 := by decide +kernel
+private abbrev fast58Shell52Block2 : qA 2 21741 52 2 = qm 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block3 : fourCells 2 21741 52 3 = fast58Blocks52 3 := by decide +kernel
+private abbrev fast58Shell52Block3 : qA 2 21741 52 3 = qm 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block4 : fourCells 2 21741 52 4 = fast58Blocks52 4 := by decide +kernel
+private abbrev fast58Shell52Block4 : qA 2 21741 52 4 = qm 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block5 : fourCells 2 21741 52 5 = fast58Blocks52 5 := by decide +kernel
+private abbrev fast58Shell52Block5 : qA 2 21741 52 5 = qm 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block6 : fourCells 2 21741 52 6 = fast58Blocks52 6 := by decide +kernel
+private abbrev fast58Shell52Block6 : qA 2 21741 52 6 = qm 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block7 : fourCells 2 21741 52 7 = fast58Blocks52 7 := by decide +kernel
+private abbrev fast58Shell52Block7 : qA 2 21741 52 7 = qm 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block8 : fourCells 2 21741 52 8 = fast58Blocks52 8 := by decide +kernel
+private abbrev fast58Shell52Block8 : qA 2 21741 52 8 = qm 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block9 : fourCells 2 21741 52 9 = fast58Blocks52 9 := by decide +kernel
+private abbrev fast58Shell52Block9 : qA 2 21741 52 9 = qm 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block10 : fourCells 2 21741 52 10 = fast58Blocks52 10 := by decide +kernel
+private abbrev fast58Shell52Block10 : qA 2 21741 52 10 = qm 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52Block11 : fourCells 2 21741 52 11 = fast58Blocks52 11 := by decide +kernel
+private abbrev fast58Shell52Block11 : qA 2 21741 52 11 = qm 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell52 : weightedShellBall 2 21741 52 = fast58Shells 52 := by
-  apply shell_from_blocks 2 21741 52 fast58Blocks52 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell52 : qB 2 21741 52 = qE 52 := by
+  apply qC 2 21741 52 qm _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell52Block0
@@ -7999,47 +7999,47 @@ private abbrev fast58Shell52 : weightedShellBall 2 21741 52 = fast58Shells 52 :=
   · exact fast58Shell52Block10
   · exact fast58Shell52Block11
 
-private def fast58Blocks53 : Fin 12 → Ball := ![⟨0,0,16909⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def ql : Fin 12 → Ball := ![⟨0,0,16909⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block0 : fourCells 2 21741 53 0 = fast58Blocks53 0 := by decide +kernel
+private abbrev fast58Shell53Block0 : qA 2 21741 53 0 = ql 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block1 : fourCells 2 21741 53 1 = fast58Blocks53 1 := by decide +kernel
+private abbrev fast58Shell53Block1 : qA 2 21741 53 1 = ql 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block2 : fourCells 2 21741 53 2 = fast58Blocks53 2 := by decide +kernel
+private abbrev fast58Shell53Block2 : qA 2 21741 53 2 = ql 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block3 : fourCells 2 21741 53 3 = fast58Blocks53 3 := by decide +kernel
+private abbrev fast58Shell53Block3 : qA 2 21741 53 3 = ql 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block4 : fourCells 2 21741 53 4 = fast58Blocks53 4 := by decide +kernel
+private abbrev fast58Shell53Block4 : qA 2 21741 53 4 = ql 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block5 : fourCells 2 21741 53 5 = fast58Blocks53 5 := by decide +kernel
+private abbrev fast58Shell53Block5 : qA 2 21741 53 5 = ql 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block6 : fourCells 2 21741 53 6 = fast58Blocks53 6 := by decide +kernel
+private abbrev fast58Shell53Block6 : qA 2 21741 53 6 = ql 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block7 : fourCells 2 21741 53 7 = fast58Blocks53 7 := by decide +kernel
+private abbrev fast58Shell53Block7 : qA 2 21741 53 7 = ql 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block8 : fourCells 2 21741 53 8 = fast58Blocks53 8 := by decide +kernel
+private abbrev fast58Shell53Block8 : qA 2 21741 53 8 = ql 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block9 : fourCells 2 21741 53 9 = fast58Blocks53 9 := by decide +kernel
+private abbrev fast58Shell53Block9 : qA 2 21741 53 9 = ql 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block10 : fourCells 2 21741 53 10 = fast58Blocks53 10 := by decide +kernel
+private abbrev fast58Shell53Block10 : qA 2 21741 53 10 = ql 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53Block11 : fourCells 2 21741 53 11 = fast58Blocks53 11 := by decide +kernel
+private abbrev fast58Shell53Block11 : qA 2 21741 53 11 = ql 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell53 : weightedShellBall 2 21741 53 = fast58Shells 53 := by
-  apply shell_from_blocks 2 21741 53 fast58Blocks53 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell53 : qB 2 21741 53 = qE 53 := by
+  apply qC 2 21741 53 ql _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell53Block0
@@ -8056,58 +8056,58 @@ private abbrev fast58Shell53 : weightedShellBall 2 21741 53 = fast58Shells 53 :=
   · exact fast58Shell53Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell54 : weightedShellBall 2 21741 54 = fast58Shells 54 := by decide +kernel
+private abbrev fast58Shell54 : qB 2 21741 54 = qE 54 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell55 : weightedShellBall 2 21741 55 = fast58Shells 55 := by decide +kernel
+private abbrev fast58Shell55 : qB 2 21741 55 = qE 55 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell56 : weightedShellBall 2 21741 56 = fast58Shells 56 := by decide +kernel
+private abbrev fast58Shell56 : qB 2 21741 56 = qE 56 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell57 : weightedShellBall 2 21741 57 = fast58Shells 57 := by decide +kernel
+private abbrev fast58Shell57 : qB 2 21741 57 = qE 57 := by decide +kernel
 
-private def fast58Blocks58 : Fin 12 → Ball := ![⟨0,0,18599⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qk : Fin 12 → Ball := ![⟨0,0,18599⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block0 : fourCells 2 21741 58 0 = fast58Blocks58 0 := by decide +kernel
+private abbrev fast58Shell58Block0 : qA 2 21741 58 0 = qk 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block1 : fourCells 2 21741 58 1 = fast58Blocks58 1 := by decide +kernel
+private abbrev fast58Shell58Block1 : qA 2 21741 58 1 = qk 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block2 : fourCells 2 21741 58 2 = fast58Blocks58 2 := by decide +kernel
+private abbrev fast58Shell58Block2 : qA 2 21741 58 2 = qk 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block3 : fourCells 2 21741 58 3 = fast58Blocks58 3 := by decide +kernel
+private abbrev fast58Shell58Block3 : qA 2 21741 58 3 = qk 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block4 : fourCells 2 21741 58 4 = fast58Blocks58 4 := by decide +kernel
+private abbrev fast58Shell58Block4 : qA 2 21741 58 4 = qk 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block5 : fourCells 2 21741 58 5 = fast58Blocks58 5 := by decide +kernel
+private abbrev fast58Shell58Block5 : qA 2 21741 58 5 = qk 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block6 : fourCells 2 21741 58 6 = fast58Blocks58 6 := by decide +kernel
+private abbrev fast58Shell58Block6 : qA 2 21741 58 6 = qk 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block7 : fourCells 2 21741 58 7 = fast58Blocks58 7 := by decide +kernel
+private abbrev fast58Shell58Block7 : qA 2 21741 58 7 = qk 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block8 : fourCells 2 21741 58 8 = fast58Blocks58 8 := by decide +kernel
+private abbrev fast58Shell58Block8 : qA 2 21741 58 8 = qk 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block9 : fourCells 2 21741 58 9 = fast58Blocks58 9 := by decide +kernel
+private abbrev fast58Shell58Block9 : qA 2 21741 58 9 = qk 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block10 : fourCells 2 21741 58 10 = fast58Blocks58 10 := by decide +kernel
+private abbrev fast58Shell58Block10 : qA 2 21741 58 10 = qk 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58Block11 : fourCells 2 21741 58 11 = fast58Blocks58 11 := by decide +kernel
+private abbrev fast58Shell58Block11 : qA 2 21741 58 11 = qk 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell58 : weightedShellBall 2 21741 58 = fast58Shells 58 := by
-  apply shell_from_blocks 2 21741 58 fast58Blocks58 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast58Shell58 : qB 2 21741 58 = qE 58 := by
+  apply qC 2 21741 58 qk _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast58Shell58Block0
@@ -8124,10 +8124,10 @@ private abbrev fast58Shell58 : weightedShellBall 2 21741 58 = fast58Shells 58 :=
   · exact fast58Shell58Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell59 : weightedShellBall 2 21741 59 = fast58Shells 59 := by decide +kernel
+private abbrev fast58Shell59 : qB 2 21741 59 = qE 59 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shell60 : weightedShellBall 2 21741 60 = fast58Shells 60 := by decide +kernel
+private abbrev fast58Shell60 : qB 2 21741 60 = qE 60 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -8137,7 +8137,7 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast58Shells_correct : ∀ n : Fin 61, weightedShellBall 2 21741 n.val = fast58Shells n := by
+private abbrev fast58Shells_correct : ∀ n : Fin 61, qB 2 21741 n.val = qE n := by
   intro n
   fin_cases n
   · exact fast58Shell0
@@ -8205,7 +8205,7 @@ private abbrev fast58Shells_correct : ∀ n : Fin 61, weightedShellBall 2 21741 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
 private def endpointCert58 : endpointGuard 2 9 false := by
-  have h := endpointSum_eq_table 2 21741 fast58Shells fast58Shells_correct
+  have h := endpointSum_eq_table 2 21741 qE fast58Shells_correct
   unfold endpointGuard
   rw [show endpointMilli 2 9 false = 21741 by decide, h]
   decide +kernel
@@ -8213,7 +8213,7 @@ private def endpointCert58 : endpointGuard 2 9 false := by
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
 
-def fast59Shells : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2063589419621923881001852639872401938035404134844905569502953824,13159708454079037847527978472475457226803601354677003225074751160,103988587916344⟩,⟨411177912811111117485366031190092381668613916809594794810590976,-37556794608931220355443949523101742457248637931242651961874894848,83702088102400⟩,⟨0,0,0⟩,⟨1229351717485992325237417716567648659577358221270518637651640320,4187035589709867269526494559923081289964578216055424744637104128,47108158210048⟩,⟨423528213756198272314434439920560098014844701645912981208961056,941476030354951885948107692655167223919806493719171537693251296,365120421365896⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-507586378368363283006824782138042539309649868731579840331776,-555902736241918313726625307019339992786586409508713129836544,41004591742976⟩,⟨44506860487972231486680998352978299782174692852776632255716,41820454989054702008997517511939619583899096763158050917332,114738398878140⟩,⟨-5345969092786191373757577768073482453432404870338886641664,-4403384864862165021713873614408365631699189852146530588672,272196206460416⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1778277655320618106951626534380521851263356324237127056,1072533716136848775514172124104626066921352069434597024,2126937995543144⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨304912841776613580265674238813412886629274582253568,145393747656614942326840907279864287210555278622720,27361022050304⟩,⟨-35522506295672302788175756228454211648122192907160,-15837592004010216500705901198095730356437188802992,109575035839920⟩,⟨-1056390921370101871614321399068315734268973341952,-442284605738914243687458655250262310810033738752,76136635521792⟩,⟨0,0,0⟩,⟨5127225394907157917269284070802063461254299648,1913759181315203617150953730720800485486788608,198219754012672⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2036528384301968806095935490858342138000,598264927463625553346282850649693493916,1416117322958628⟩,⟨-121788995705638941323480646453635206656,-34317768350394538395217330119806323712,1420198785277440⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3482004780040902840937578414149536,-874204645788571139260013637103664,811401138574304⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1584562827127206085745746903040,-358740451566282417725807525888,20882130993152⟩,⟨0,0,0⟩,⟨7869910997748499553882180096,1672229348300728363453221376,82960793696256⟩,⟨0,0,0⟩,⟨10000342455896130171125760,2001906254989069646856192,60035656826880⟩,⟨-396301553170733921708256,-77101767042625251897152,46045082446280⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89072151649631338496,-15980957831197097984,155552439074816⟩,⟨-1393200025345564296,-243643651466376840,83477998890776⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨21886075359792,3597711018048,503029955815128⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,882132915894132⟩,⟨0,0,1345514193324288⟩,⟨0,0,0⟩,⟨0,0,1587660143362048⟩,⟨0,0,2939636234905688⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,825850751692800⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+def qD : Fin 61 → Ball := ![⟨0,0,0⟩,⟨-2063589419621923881001852639872401938035404134844905569502953824,13159708454079037847527978472475457226803601354677003225074751160,103988587916344⟩,⟨411177912811111117485366031190092381668613916809594794810590976,-37556794608931220355443949523101742457248637931242651961874894848,83702088102400⟩,⟨0,0,0⟩,⟨1229351717485992325237417716567648659577358221270518637651640320,4187035589709867269526494559923081289964578216055424744637104128,47108158210048⟩,⟨423528213756198272314434439920560098014844701645912981208961056,941476030354951885948107692655167223919806493719171537693251296,365120421365896⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-507586378368363283006824782138042539309649868731579840331776,-555902736241918313726625307019339992786586409508713129836544,41004591742976⟩,⟨44506860487972231486680998352978299782174692852776632255716,41820454989054702008997517511939619583899096763158050917332,114738398878140⟩,⟨-5345969092786191373757577768073482453432404870338886641664,-4403384864862165021713873614408365631699189852146530588672,272196206460416⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨1778277655320618106951626534380521851263356324237127056,1072533716136848775514172124104626066921352069434597024,2126937995543144⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨304912841776613580265674238813412886629274582253568,145393747656614942326840907279864287210555278622720,27361022050304⟩,⟨-35522506295672302788175756228454211648122192907160,-15837592004010216500705901198095730356437188802992,109575035839920⟩,⟨-1056390921370101871614321399068315734268973341952,-442284605738914243687458655250262310810033738752,76136635521792⟩,⟨0,0,0⟩,⟨5127225394907157917269284070802063461254299648,1913759181315203617150953730720800485486788608,198219754012672⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨2036528384301968806095935490858342138000,598264927463625553346282850649693493916,1416117322958628⟩,⟨-121788995705638941323480646453635206656,-34317768350394538395217330119806323712,1420198785277440⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-3482004780040902840937578414149536,-874204645788571139260013637103664,811401138574304⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-1584562827127206085745746903040,-358740451566282417725807525888,20882130993152⟩,⟨0,0,0⟩,⟨7869910997748499553882180096,1672229348300728363453221376,82960793696256⟩,⟨0,0,0⟩,⟨10000342455896130171125760,2001906254989069646856192,60035656826880⟩,⟨-396301553170733921708256,-77101767042625251897152,46045082446280⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨-89072151649631338496,-15980957831197097984,155552439074816⟩,⟨-1393200025345564296,-243643651466376840,83477998890776⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨21886075359792,3597711018048,503029955815128⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,882132915894132⟩,⟨0,0,1345514193324288⟩,⟨0,0,0⟩,⟨0,0,1587660143362048⟩,⟨0,0,2939636234905688⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,825850751692800⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 
 end A263979EndpointRuntime
 namespace A263979EndpointRuntime
@@ -8222,49 +8222,49 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell0 : weightedShellBall 2 21742 0 = fast59Shells 0 := by decide +kernel
+private abbrev fast59Shell0 : qB 2 21742 0 = qD 0 := by decide +kernel
 
 private def fast59Blocks1 : Fin 12 → Ball := ![⟨4383361856288399433822893343532554511835187759210736933210056793,11749309726808220807204889392518785027529453809089271261713450681,4110⟩,⟨2887645175720894924098860442306661386539503018594348386004846284,2296980905146848434751324504562572079715424159808611060789483623,6119⟩,⟨-15635909582152069438722827960330973479503576076880463254148896475,-12230320842039462039820160904713014906683291268917670570558087909,12942⟩,⟨5667226632153734817601508589560617637948318951847549792788304556,1451923931565180010000839093314415941968229193045091490931763748,7282⟩,⟨2215077665969532383093582515482254902531706299224412544067017684,-16502562275349250317721349517190434230497470514110372801491534,91577⟩,⟨-33049097780963433476792602424748215503760633378497344230378400,38066025235308196109827522356688495541820177578843413487890903,541519⟩,⟨-249998212405042621106853676364884804004662306722639636426625,469947045650222531098299768470781388138959973062562919332398,13258992⟩,⟨-6892432537196275084337178093540942558467374269358844983,-17966346228467284859021034976743683034213514103713636848,55649337⟩,⟨-172076850342855182939536419432193646189953619956626,-290690110827804866586795936632936151494557997831474,3719279278⟩,⟨37305102013024461005262368604714886218312,10723715758690836617861000756106090281658,19566924314⟩,⟨2261947143799722368697662321024,403315320887970404515407532544,4526539921320⟩,⟨0,0,21447251282296⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block0 : fourCells 2 21742 1 0 = fast59Blocks1 0 := by decide +kernel
+private abbrev fast59Shell1Block0 : qA 2 21742 1 0 = fast59Blocks1 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block1 : fourCells 2 21742 1 1 = fast59Blocks1 1 := by decide +kernel
+private abbrev fast59Shell1Block1 : qA 2 21742 1 1 = fast59Blocks1 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block2 : fourCells 2 21742 1 2 = fast59Blocks1 2 := by decide +kernel
+private abbrev fast59Shell1Block2 : qA 2 21742 1 2 = fast59Blocks1 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block3 : fourCells 2 21742 1 3 = fast59Blocks1 3 := by decide +kernel
+private abbrev fast59Shell1Block3 : qA 2 21742 1 3 = fast59Blocks1 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block4 : fourCells 2 21742 1 4 = fast59Blocks1 4 := by decide +kernel
+private abbrev fast59Shell1Block4 : qA 2 21742 1 4 = fast59Blocks1 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block5 : fourCells 2 21742 1 5 = fast59Blocks1 5 := by decide +kernel
+private abbrev fast59Shell1Block5 : qA 2 21742 1 5 = fast59Blocks1 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block6 : fourCells 2 21742 1 6 = fast59Blocks1 6 := by decide +kernel
+private abbrev fast59Shell1Block6 : qA 2 21742 1 6 = fast59Blocks1 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block7 : fourCells 2 21742 1 7 = fast59Blocks1 7 := by decide +kernel
+private abbrev fast59Shell1Block7 : qA 2 21742 1 7 = fast59Blocks1 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block8 : fourCells 2 21742 1 8 = fast59Blocks1 8 := by decide +kernel
+private abbrev fast59Shell1Block8 : qA 2 21742 1 8 = fast59Blocks1 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block9 : fourCells 2 21742 1 9 = fast59Blocks1 9 := by decide +kernel
+private abbrev fast59Shell1Block9 : qA 2 21742 1 9 = fast59Blocks1 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block10 : fourCells 2 21742 1 10 = fast59Blocks1 10 := by decide +kernel
+private abbrev fast59Shell1Block10 : qA 2 21742 1 10 = fast59Blocks1 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1Block11 : fourCells 2 21742 1 11 = fast59Blocks1 11 := by decide +kernel
+private abbrev fast59Shell1Block11 : qA 2 21742 1 11 = fast59Blocks1 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell1 : weightedShellBall 2 21742 1 = fast59Shells 1 := by
-  apply shell_from_blocks 2 21742 1 fast59Blocks1 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell1 : qB 2 21742 1 = qD 1 := by
+  apply qC 2 21742 1 fast59Blocks1 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell1Block0
@@ -8289,44 +8289,44 @@ namespace A263979EndpointRuntime
 private def fast59Blocks2 : Fin 12 → Ball := ![⟨58384499091185767108784037743600836795654739723692426751015306,211410909310512554016174774218440664834631943610579095968547636,159⟩,⟨-40765558296069929819879522625184813120224681295550430069101503,-50160659068070976695159455319418910397983210950680603231656046,145⟩,⟨-19774167295142124128685340829888689758457195497194085517460874,-14420886622258959209810172925714121113763117040850771655398489,1235⟩,⟨543752736829270161964303191695993274290397973669110645705483,-120606762417070145753277191738797642332939604566328557284784,5584⟩,⟨5310098242609169765060008215592198984432166668257578506009,-2528121466249710125967057152229080090031608734025664506847,136598⟩,⟨-56963611291252514403015336755698462994475411900138292,204834568829114866804306115650871941367878148167040398,806637⟩,⟨-384003372973471270908242823831327326985769344661,3712429012499837892556697857995829689806037592230,40962748⟩,⟨-260673488955328260942125911095812531343,-340541999079019265511788730002166758550,163165974⟩,⟨-17429357479736109265573878996,-18456299577895668709671501740,55069475976⟩,⟨0,0,271686726594⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block0 : fourCells 2 21742 2 0 = fast59Blocks2 0 := by decide +kernel
+private abbrev fast59Shell2Block0 : qA 2 21742 2 0 = fast59Blocks2 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block1 : fourCells 2 21742 2 1 = fast59Blocks2 1 := by decide +kernel
+private abbrev fast59Shell2Block1 : qA 2 21742 2 1 = fast59Blocks2 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block2 : fourCells 2 21742 2 2 = fast59Blocks2 2 := by decide +kernel
+private abbrev fast59Shell2Block2 : qA 2 21742 2 2 = fast59Blocks2 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block3 : fourCells 2 21742 2 3 = fast59Blocks2 3 := by decide +kernel
+private abbrev fast59Shell2Block3 : qA 2 21742 2 3 = fast59Blocks2 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block4 : fourCells 2 21742 2 4 = fast59Blocks2 4 := by decide +kernel
+private abbrev fast59Shell2Block4 : qA 2 21742 2 4 = fast59Blocks2 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block5 : fourCells 2 21742 2 5 = fast59Blocks2 5 := by decide +kernel
+private abbrev fast59Shell2Block5 : qA 2 21742 2 5 = fast59Blocks2 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block6 : fourCells 2 21742 2 6 = fast59Blocks2 6 := by decide +kernel
+private abbrev fast59Shell2Block6 : qA 2 21742 2 6 = fast59Blocks2 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block7 : fourCells 2 21742 2 7 = fast59Blocks2 7 := by decide +kernel
+private abbrev fast59Shell2Block7 : qA 2 21742 2 7 = fast59Blocks2 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block8 : fourCells 2 21742 2 8 = fast59Blocks2 8 := by decide +kernel
+private abbrev fast59Shell2Block8 : qA 2 21742 2 8 = fast59Blocks2 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block9 : fourCells 2 21742 2 9 = fast59Blocks2 9 := by decide +kernel
+private abbrev fast59Shell2Block9 : qA 2 21742 2 9 = fast59Blocks2 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block10 : fourCells 2 21742 2 10 = fast59Blocks2 10 := by decide +kernel
+private abbrev fast59Shell2Block10 : qA 2 21742 2 10 = fast59Blocks2 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2Block11 : fourCells 2 21742 2 11 = fast59Blocks2 11 := by decide +kernel
+private abbrev fast59Shell2Block11 : qA 2 21742 2 11 = fast59Blocks2 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell2 : weightedShellBall 2 21742 2 = fast59Shells 2 := by
-  apply shell_from_blocks 2 21742 2 fast59Blocks2 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell2 : qB 2 21742 2 = qD 2 := by
+  apply qC 2 21742 2 fast59Blocks2 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell2Block0
@@ -8343,7 +8343,7 @@ private abbrev fast59Shell2 : weightedShellBall 2 21742 2 = fast59Shells 2 := by
   · exact fast59Shell2Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell3 : weightedShellBall 2 21742 3 = fast59Shells 3 := by decide +kernel
+private abbrev fast59Shell3 : qB 2 21742 3 = qD 3 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -8354,44 +8354,44 @@ namespace A263979EndpointRuntime
 private def fast59Blocks4 : Fin 12 → Ball := ![⟨80718089758101889481301520188274083145693574392581414768249,258074068151655762811628458040529640107921103851908457759264,78⟩,⟨-5620647844674435807038254438773077105843940805375336547782,-2505218416372308478183817004499802252524936272713727550865,127⟩,⟨-63769603308367579222141960601093861929921260294050474316,-12476849082145189018679965190630698726499261585043965282,1776⟩,⟨1852816488761232986596019021132414732949447073467099,-1443918234324816383718790472029083782858831693757533,8260⟩,⟨27823900892423577136507342000737729220871080919,-30433857303856043847922796616860253277445844066,421216⟩,⟨74715169175618176300989747448034328,4737671479163703257497151517873751200,2365167⟩,⟨33361895634002140758239108,278480213066025270687556324,607236266⟩,⟨0,0,2265220907⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block0 : fourCells 2 21742 4 0 = fast59Blocks4 0 := by decide +kernel
+private abbrev fast59Shell4Block0 : qA 2 21742 4 0 = fast59Blocks4 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block1 : fourCells 2 21742 4 1 = fast59Blocks4 1 := by decide +kernel
+private abbrev fast59Shell4Block1 : qA 2 21742 4 1 = fast59Blocks4 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block2 : fourCells 2 21742 4 2 = fast59Blocks4 2 := by decide +kernel
+private abbrev fast59Shell4Block2 : qA 2 21742 4 2 = fast59Blocks4 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block3 : fourCells 2 21742 4 3 = fast59Blocks4 3 := by decide +kernel
+private abbrev fast59Shell4Block3 : qA 2 21742 4 3 = fast59Blocks4 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block4 : fourCells 2 21742 4 4 = fast59Blocks4 4 := by decide +kernel
+private abbrev fast59Shell4Block4 : qA 2 21742 4 4 = fast59Blocks4 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block5 : fourCells 2 21742 4 5 = fast59Blocks4 5 := by decide +kernel
+private abbrev fast59Shell4Block5 : qA 2 21742 4 5 = fast59Blocks4 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block6 : fourCells 2 21742 4 6 = fast59Blocks4 6 := by decide +kernel
+private abbrev fast59Shell4Block6 : qA 2 21742 4 6 = fast59Blocks4 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block7 : fourCells 2 21742 4 7 = fast59Blocks4 7 := by decide +kernel
+private abbrev fast59Shell4Block7 : qA 2 21742 4 7 = fast59Blocks4 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block8 : fourCells 2 21742 4 8 = fast59Blocks4 8 := by decide +kernel
+private abbrev fast59Shell4Block8 : qA 2 21742 4 8 = fast59Blocks4 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block9 : fourCells 2 21742 4 9 = fast59Blocks4 9 := by decide +kernel
+private abbrev fast59Shell4Block9 : qA 2 21742 4 9 = fast59Blocks4 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block10 : fourCells 2 21742 4 10 = fast59Blocks4 10 := by decide +kernel
+private abbrev fast59Shell4Block10 : qA 2 21742 4 10 = fast59Blocks4 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4Block11 : fourCells 2 21742 4 11 = fast59Blocks4 11 := by decide +kernel
+private abbrev fast59Shell4Block11 : qA 2 21742 4 11 = fast59Blocks4 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell4 : weightedShellBall 2 21742 4 = fast59Shells 4 := by
-  apply shell_from_blocks 2 21742 4 fast59Blocks4 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell4 : qB 2 21742 4 = qD 4 := by
+  apply qC 2 21742 4 fast59Blocks4 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell4Block0
@@ -8416,44 +8416,44 @@ namespace A263979EndpointRuntime
 private def fast59Blocks5 : Fin 12 → Ball := ![⟨4552781014939398176345626360142247375891390773909948433895,10026245851962292756812998803932869707581414912072322361161,79⟩,⟨-48207761259305953689086727899902465824282012702497329940,-13094590993465445548508305207697932845140269505616708717,133⟩,⟨-104035760225886509390753032316114065991283198855047163,-5358165315490813966216385419360564269804481567239685,2261⟩,⟨111681626766044149297496511255893475473927546491,-108966867648638293371704057884033959553788274899,10481⟩,⟨70721139056070712601359494689721334195852,-92467208750679405792055617816273421890109,796162⟩,⟨1870340499088883394969116805,24630897009523918207545429195,4388279⟩,⟨445386123535104,2685568427642858,2575879403⟩,⟨0,0,1302191531⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block0 : fourCells 2 21742 5 0 = fast59Blocks5 0 := by decide +kernel
+private abbrev fast59Shell5Block0 : qA 2 21742 5 0 = fast59Blocks5 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block1 : fourCells 2 21742 5 1 = fast59Blocks5 1 := by decide +kernel
+private abbrev fast59Shell5Block1 : qA 2 21742 5 1 = fast59Blocks5 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block2 : fourCells 2 21742 5 2 = fast59Blocks5 2 := by decide +kernel
+private abbrev fast59Shell5Block2 : qA 2 21742 5 2 = fast59Blocks5 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block3 : fourCells 2 21742 5 3 = fast59Blocks5 3 := by decide +kernel
+private abbrev fast59Shell5Block3 : qA 2 21742 5 3 = fast59Blocks5 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block4 : fourCells 2 21742 5 4 = fast59Blocks5 4 := by decide +kernel
+private abbrev fast59Shell5Block4 : qA 2 21742 5 4 = fast59Blocks5 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block5 : fourCells 2 21742 5 5 = fast59Blocks5 5 := by decide +kernel
+private abbrev fast59Shell5Block5 : qA 2 21742 5 5 = fast59Blocks5 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block6 : fourCells 2 21742 5 6 = fast59Blocks5 6 := by decide +kernel
+private abbrev fast59Shell5Block6 : qA 2 21742 5 6 = fast59Blocks5 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block7 : fourCells 2 21742 5 7 = fast59Blocks5 7 := by decide +kernel
+private abbrev fast59Shell5Block7 : qA 2 21742 5 7 = fast59Blocks5 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block8 : fourCells 2 21742 5 8 = fast59Blocks5 8 := by decide +kernel
+private abbrev fast59Shell5Block8 : qA 2 21742 5 8 = fast59Blocks5 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block9 : fourCells 2 21742 5 9 = fast59Blocks5 9 := by decide +kernel
+private abbrev fast59Shell5Block9 : qA 2 21742 5 9 = fast59Blocks5 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block10 : fourCells 2 21742 5 10 = fast59Blocks5 10 := by decide +kernel
+private abbrev fast59Shell5Block10 : qA 2 21742 5 10 = fast59Blocks5 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5Block11 : fourCells 2 21742 5 11 = fast59Blocks5 11 := by decide +kernel
+private abbrev fast59Shell5Block11 : qA 2 21742 5 11 = fast59Blocks5 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell5 : weightedShellBall 2 21742 5 = fast59Shells 5 := by
-  apply shell_from_blocks 2 21742 5 fast59Blocks5 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell5 : qB 2 21742 5 = qD 5 := by
+  apply qC 2 21742 5 fast59Blocks5 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell5Block0
@@ -8470,10 +8470,10 @@ private abbrev fast59Shell5 : weightedShellBall 2 21742 5 = fast59Shells 5 := by
   · exact fast59Shell5Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell6 : weightedShellBall 2 21742 6 = fast59Shells 6 := by decide +kernel
+private abbrev fast59Shell6 : qB 2 21742 6 = qD 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell7 : weightedShellBall 2 21742 7 = fast59Shells 7 := by decide +kernel
+private abbrev fast59Shell7 : qB 2 21742 7 = qD 7 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -8484,44 +8484,44 @@ namespace A263979EndpointRuntime
 private def fast59Blocks8 : Fin 12 → Ball := ![⟨484098038198150364634210945978825751158926683453299131,530149527660792136609802429654846297330995784384113668,86⟩,⟨-25945343407075904845856545116286317815029193284167,634225872085604458612185443108803861893879253977,158⟩,⟨-447170272586663297905725498037626311980723798,87211122797683866555132745174362230940106991,5234⟩,⟨30493839629350109295544366547456499,-42552792781329780494469150448666209,23990⟩,⟨1535227899583523529876786,-2691773445951158622139808,6234760⟩,⟨0,0,32840798⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block0 : fourCells 2 21742 8 0 = fast59Blocks8 0 := by decide +kernel
+private abbrev fast59Shell8Block0 : qA 2 21742 8 0 = fast59Blocks8 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block1 : fourCells 2 21742 8 1 = fast59Blocks8 1 := by decide +kernel
+private abbrev fast59Shell8Block1 : qA 2 21742 8 1 = fast59Blocks8 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block2 : fourCells 2 21742 8 2 = fast59Blocks8 2 := by decide +kernel
+private abbrev fast59Shell8Block2 : qA 2 21742 8 2 = fast59Blocks8 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block3 : fourCells 2 21742 8 3 = fast59Blocks8 3 := by decide +kernel
+private abbrev fast59Shell8Block3 : qA 2 21742 8 3 = fast59Blocks8 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block4 : fourCells 2 21742 8 4 = fast59Blocks8 4 := by decide +kernel
+private abbrev fast59Shell8Block4 : qA 2 21742 8 4 = fast59Blocks8 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block5 : fourCells 2 21742 8 5 = fast59Blocks8 5 := by decide +kernel
+private abbrev fast59Shell8Block5 : qA 2 21742 8 5 = fast59Blocks8 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block6 : fourCells 2 21742 8 6 = fast59Blocks8 6 := by decide +kernel
+private abbrev fast59Shell8Block6 : qA 2 21742 8 6 = fast59Blocks8 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block7 : fourCells 2 21742 8 7 = fast59Blocks8 7 := by decide +kernel
+private abbrev fast59Shell8Block7 : qA 2 21742 8 7 = fast59Blocks8 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block8 : fourCells 2 21742 8 8 = fast59Blocks8 8 := by decide +kernel
+private abbrev fast59Shell8Block8 : qA 2 21742 8 8 = fast59Blocks8 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block9 : fourCells 2 21742 8 9 = fast59Blocks8 9 := by decide +kernel
+private abbrev fast59Shell8Block9 : qA 2 21742 8 9 = fast59Blocks8 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block10 : fourCells 2 21742 8 10 = fast59Blocks8 10 := by decide +kernel
+private abbrev fast59Shell8Block10 : qA 2 21742 8 10 = fast59Blocks8 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8Block11 : fourCells 2 21742 8 11 = fast59Blocks8 11 := by decide +kernel
+private abbrev fast59Shell8Block11 : qA 2 21742 8 11 = fast59Blocks8 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell8 : weightedShellBall 2 21742 8 = fast59Shells 8 := by
-  apply shell_from_blocks 2 21742 8 fast59Blocks8 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell8 : qB 2 21742 8 = qD 8 := by
+  apply qC 2 21742 8 fast59Blocks8 _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell8Block0
@@ -8537,47 +8537,47 @@ private abbrev fast59Shell8 : weightedShellBall 2 21742 8 = fast59Shells 8 := by
   · exact fast59Shell8Block10
   · exact fast59Shell8Block11
 
-private def fast59Blocks9 : Fin 12 → Ball := ![⟨20937087561918327753103014433407275513080490825065910,19673123056261396951357012991965743610416576592343913,88⟩,⟨-210048918287176121965912912653001173140531191088,17983227489871074808204071753947742071490116037,181⟩,⟨-739868946133709085048236295170546397687715,181886607264119951291529718076989578322048,7120⟩,⟨2086160705533810166864083634446,-3125993840851942591454585481763,32480⟩,⟨4543356573915693016,-8451573032767383622,12771625⟩,⟨0,0,41163641⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def zv : Fin 12 → Ball := ![⟨20937087561918327753103014433407275513080490825065910,19673123056261396951357012991965743610416576592343913,88⟩,⟨-210048918287176121965912912653001173140531191088,17983227489871074808204071753947742071490116037,181⟩,⟨-739868946133709085048236295170546397687715,181886607264119951291529718076989578322048,7120⟩,⟨2086160705533810166864083634446,-3125993840851942591454585481763,32480⟩,⟨4543356573915693016,-8451573032767383622,12771625⟩,⟨0,0,41163641⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block0 : fourCells 2 21742 9 0 = fast59Blocks9 0 := by decide +kernel
+private abbrev fast59Shell9Block0 : qA 2 21742 9 0 = zv 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block1 : fourCells 2 21742 9 1 = fast59Blocks9 1 := by decide +kernel
+private abbrev fast59Shell9Block1 : qA 2 21742 9 1 = zv 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block2 : fourCells 2 21742 9 2 = fast59Blocks9 2 := by decide +kernel
+private abbrev fast59Shell9Block2 : qA 2 21742 9 2 = zv 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block3 : fourCells 2 21742 9 3 = fast59Blocks9 3 := by decide +kernel
+private abbrev fast59Shell9Block3 : qA 2 21742 9 3 = zv 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block4 : fourCells 2 21742 9 4 = fast59Blocks9 4 := by decide +kernel
+private abbrev fast59Shell9Block4 : qA 2 21742 9 4 = zv 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block5 : fourCells 2 21742 9 5 = fast59Blocks9 5 := by decide +kernel
+private abbrev fast59Shell9Block5 : qA 2 21742 9 5 = zv 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block6 : fourCells 2 21742 9 6 = fast59Blocks9 6 := by decide +kernel
+private abbrev fast59Shell9Block6 : qA 2 21742 9 6 = zv 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block7 : fourCells 2 21742 9 7 = fast59Blocks9 7 := by decide +kernel
+private abbrev fast59Shell9Block7 : qA 2 21742 9 7 = zv 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block8 : fourCells 2 21742 9 8 = fast59Blocks9 8 := by decide +kernel
+private abbrev fast59Shell9Block8 : qA 2 21742 9 8 = zv 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block9 : fourCells 2 21742 9 9 = fast59Blocks9 9 := by decide +kernel
+private abbrev fast59Shell9Block9 : qA 2 21742 9 9 = zv 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block10 : fourCells 2 21742 9 10 = fast59Blocks9 10 := by decide +kernel
+private abbrev fast59Shell9Block10 : qA 2 21742 9 10 = zv 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9Block11 : fourCells 2 21742 9 11 = fast59Blocks9 11 := by decide +kernel
+private abbrev fast59Shell9Block11 : qA 2 21742 9 11 = zv 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell9 : weightedShellBall 2 21742 9 = fast59Shells 9 := by
-  apply shell_from_blocks 2 21742 9 fast59Blocks9 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell9 : qB 2 21742 9 = qD 9 := by
+  apply qC 2 21742 9 zv _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell9Block0
@@ -8599,47 +8599,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast59Blocks10 : Fin 12 → Ball := ![⟨888400064671709670804248473859617434339162854301840,731758557506278854007503900556819685277902257289559,93⟩,⟨-1708136139479914892208798163166459618329970116,232945498047279248942140923264709670219011952,184⟩,⟨-1235976061629950960833940278473209761332,355835719535944658208219397711527228834,9786⟩,⟨145379386514626365320227390,-230975338634311079229048054,44407⟩,⟨13707393312542,-26771763338439,26435747⟩,⟨0,0,18743614⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qj : Fin 12 → Ball := ![⟨888400064671709670804248473859617434339162854301840,731758557506278854007503900556819685277902257289559,93⟩,⟨-1708136139479914892208798163166459618329970116,232945498047279248942140923264709670219011952,184⟩,⟨-1235976061629950960833940278473209761332,355835719535944658208219397711527228834,9786⟩,⟨145379386514626365320227390,-230975338634311079229048054,44407⟩,⟨13707393312542,-26771763338439,26435747⟩,⟨0,0,18743614⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block0 : fourCells 2 21742 10 0 = fast59Blocks10 0 := by decide +kernel
+private abbrev fast59Shell10Block0 : qA 2 21742 10 0 = qj 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block1 : fourCells 2 21742 10 1 = fast59Blocks10 1 := by decide +kernel
+private abbrev fast59Shell10Block1 : qA 2 21742 10 1 = qj 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block2 : fourCells 2 21742 10 2 = fast59Blocks10 2 := by decide +kernel
+private abbrev fast59Shell10Block2 : qA 2 21742 10 2 = qj 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block3 : fourCells 2 21742 10 3 = fast59Blocks10 3 := by decide +kernel
+private abbrev fast59Shell10Block3 : qA 2 21742 10 3 = qj 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block4 : fourCells 2 21742 10 4 = fast59Blocks10 4 := by decide +kernel
+private abbrev fast59Shell10Block4 : qA 2 21742 10 4 = qj 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block5 : fourCells 2 21742 10 5 = fast59Blocks10 5 := by decide +kernel
+private abbrev fast59Shell10Block5 : qA 2 21742 10 5 = qj 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block6 : fourCells 2 21742 10 6 = fast59Blocks10 6 := by decide +kernel
+private abbrev fast59Shell10Block6 : qA 2 21742 10 6 = qj 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block7 : fourCells 2 21742 10 7 = fast59Blocks10 7 := by decide +kernel
+private abbrev fast59Shell10Block7 : qA 2 21742 10 7 = qj 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block8 : fourCells 2 21742 10 8 = fast59Blocks10 8 := by decide +kernel
+private abbrev fast59Shell10Block8 : qA 2 21742 10 8 = qj 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block9 : fourCells 2 21742 10 9 = fast59Blocks10 9 := by decide +kernel
+private abbrev fast59Shell10Block9 : qA 2 21742 10 9 = qj 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block10 : fourCells 2 21742 10 10 = fast59Blocks10 10 := by decide +kernel
+private abbrev fast59Shell10Block10 : qA 2 21742 10 10 = qj 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10Block11 : fourCells 2 21742 10 11 = fast59Blocks10 11 := by decide +kernel
+private abbrev fast59Shell10Block11 : qA 2 21742 10 11 = qj 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell10 : weightedShellBall 2 21742 10 = fast59Shells 10 := by
-  apply shell_from_blocks 2 21742 10 fast59Blocks10 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell10 : qB 2 21742 10 = qD 10 := by
+  apply qC 2 21742 10 qj _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell10Block0
@@ -8656,52 +8656,52 @@ private abbrev fast59Shell10 : weightedShellBall 2 21742 10 = fast59Shells 10 :=
   · exact fast59Shell10Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell11 : weightedShellBall 2 21742 11 = fast59Shells 11 := by decide +kernel
+private abbrev fast59Shell11 : qB 2 21742 11 = qD 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell12 : weightedShellBall 2 21742 12 = fast59Shells 12 := by decide +kernel
+private abbrev fast59Shell12 : qB 2 21742 12 = qD 12 := by decide +kernel
 
-private def fast59Blocks13 : Fin 12 → Ball := ![⟨64325174459080655262035654728948539337833417926,38796481956646717228501035991803297361180905803,108⟩,⟨-948557633837057770128821531406614028605,234965805310447388633238784635440979229,243⟩,⟨-6051287933358790003600135093799,2297766823143195009473648674227,26592⟩,⟨53369041250080,-96260071059751,118546⟩,⟨0,0,76791684⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qi : Fin 12 → Ball := ![⟨64325174459080655262035654728948539337833417926,38796481956646717228501035991803297361180905803,108⟩,⟨-948557633837057770128821531406614028605,234965805310447388633238784635440979229,243⟩,⟨-6051287933358790003600135093799,2297766823143195009473648674227,26592⟩,⟨53369041250080,-96260071059751,118546⟩,⟨0,0,76791684⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block0 : fourCells 2 21742 13 0 = fast59Blocks13 0 := by decide +kernel
+private abbrev fast59Shell13Block0 : qA 2 21742 13 0 = qi 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block1 : fourCells 2 21742 13 1 = fast59Blocks13 1 := by decide +kernel
+private abbrev fast59Shell13Block1 : qA 2 21742 13 1 = qi 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block2 : fourCells 2 21742 13 2 = fast59Blocks13 2 := by decide +kernel
+private abbrev fast59Shell13Block2 : qA 2 21742 13 2 = qi 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block3 : fourCells 2 21742 13 3 = fast59Blocks13 3 := by decide +kernel
+private abbrev fast59Shell13Block3 : qA 2 21742 13 3 = qi 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block4 : fourCells 2 21742 13 4 = fast59Blocks13 4 := by decide +kernel
+private abbrev fast59Shell13Block4 : qA 2 21742 13 4 = qi 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block5 : fourCells 2 21742 13 5 = fast59Blocks13 5 := by decide +kernel
+private abbrev fast59Shell13Block5 : qA 2 21742 13 5 = qi 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block6 : fourCells 2 21742 13 6 = fast59Blocks13 6 := by decide +kernel
+private abbrev fast59Shell13Block6 : qA 2 21742 13 6 = qi 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block7 : fourCells 2 21742 13 7 = fast59Blocks13 7 := by decide +kernel
+private abbrev fast59Shell13Block7 : qA 2 21742 13 7 = qi 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block8 : fourCells 2 21742 13 8 = fast59Blocks13 8 := by decide +kernel
+private abbrev fast59Shell13Block8 : qA 2 21742 13 8 = qi 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block9 : fourCells 2 21742 13 9 = fast59Blocks13 9 := by decide +kernel
+private abbrev fast59Shell13Block9 : qA 2 21742 13 9 = qi 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block10 : fourCells 2 21742 13 10 = fast59Blocks13 10 := by decide +kernel
+private abbrev fast59Shell13Block10 : qA 2 21742 13 10 = qi 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13Block11 : fourCells 2 21742 13 11 = fast59Blocks13 11 := by decide +kernel
+private abbrev fast59Shell13Block11 : qA 2 21742 13 11 = qi 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell13 : weightedShellBall 2 21742 13 = fast59Shells 13 := by
-  apply shell_from_blocks 2 21742 13 fast59Blocks13 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell13 : qB 2 21742 13 = qD 13 := by
+  apply qC 2 21742 13 qi _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell13Block0
@@ -8718,10 +8718,10 @@ private abbrev fast59Shell13 : weightedShellBall 2 21742 13 = fast59Shells 13 :=
   · exact fast59Shell13Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell14 : weightedShellBall 2 21742 14 = fast59Shells 14 := by decide +kernel
+private abbrev fast59Shell14 : qB 2 21742 14 = qD 14 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell15 : weightedShellBall 2 21742 15 = fast59Shells 15 := by decide +kernel
+private abbrev fast59Shell15 : qB 2 21742 15 = qD 15 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -8729,47 +8729,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast59Blocks16 : Fin 12 → Ball := ![⟨4543555405938058785690234479271557872649251,2166535670231583954352892122525479136647578,132⟩,⟨-550574052410039024828502938142239,177245232890013839000362450835651,338⟩,⟨-31332251909737031386575,13801398024519557216751,75768⟩,⟨0,0,331473⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qh : Fin 12 → Ball := ![⟨4543555405938058785690234479271557872649251,2166535670231583954352892122525479136647578,132⟩,⟨-550574052410039024828502938142239,177245232890013839000362450835651,338⟩,⟨-31332251909737031386575,13801398024519557216751,75768⟩,⟨0,0,331473⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block0 : fourCells 2 21742 16 0 = fast59Blocks16 0 := by decide +kernel
+private abbrev fast59Shell16Block0 : qA 2 21742 16 0 = qh 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block1 : fourCells 2 21742 16 1 = fast59Blocks16 1 := by decide +kernel
+private abbrev fast59Shell16Block1 : qA 2 21742 16 1 = qh 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block2 : fourCells 2 21742 16 2 = fast59Blocks16 2 := by decide +kernel
+private abbrev fast59Shell16Block2 : qA 2 21742 16 2 = qh 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block3 : fourCells 2 21742 16 3 = fast59Blocks16 3 := by decide +kernel
+private abbrev fast59Shell16Block3 : qA 2 21742 16 3 = qh 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block4 : fourCells 2 21742 16 4 = fast59Blocks16 4 := by decide +kernel
+private abbrev fast59Shell16Block4 : qA 2 21742 16 4 = qh 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block5 : fourCells 2 21742 16 5 = fast59Blocks16 5 := by decide +kernel
+private abbrev fast59Shell16Block5 : qA 2 21742 16 5 = qh 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block6 : fourCells 2 21742 16 6 = fast59Blocks16 6 := by decide +kernel
+private abbrev fast59Shell16Block6 : qA 2 21742 16 6 = qh 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block7 : fourCells 2 21742 16 7 = fast59Blocks16 7 := by decide +kernel
+private abbrev fast59Shell16Block7 : qA 2 21742 16 7 = qh 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block8 : fourCells 2 21742 16 8 = fast59Blocks16 8 := by decide +kernel
+private abbrev fast59Shell16Block8 : qA 2 21742 16 8 = qh 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block9 : fourCells 2 21742 16 9 = fast59Blocks16 9 := by decide +kernel
+private abbrev fast59Shell16Block9 : qA 2 21742 16 9 = qh 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block10 : fourCells 2 21742 16 10 = fast59Blocks16 10 := by decide +kernel
+private abbrev fast59Shell16Block10 : qA 2 21742 16 10 = qh 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16Block11 : fourCells 2 21742 16 11 = fast59Blocks16 11 := by decide +kernel
+private abbrev fast59Shell16Block11 : qA 2 21742 16 11 = qh 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell16 : weightedShellBall 2 21742 16 = fast59Shells 16 := by
-  apply shell_from_blocks 2 21742 16 fast59Blocks16 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell16 : qB 2 21742 16 = qD 16 := by
+  apply qC 2 21742 16 qh _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell16Block0
@@ -8785,47 +8785,47 @@ private abbrev fast59Shell16 : weightedShellBall 2 21742 16 = fast59Shells 16 :=
   · exact fast59Shell16Block10
   · exact fast59Shell16Block11
 
-private def fast59Blocks17 : Fin 12 → Ball := ![⟨187770788431062688140008369413588430107307,83716985298283741567336382484386439237693,143⟩,⟨-4630391013055499567654685022313,1581206742363552155191660640583,384⟩,⟨-54714967327813696789,24973489767997467270,108212⟩,⟨0,0,470471⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qg : Fin 12 → Ball := ![⟨187770788431062688140008369413588430107307,83716985298283741567336382484386439237693,143⟩,⟨-4630391013055499567654685022313,1581206742363552155191660640583,384⟩,⟨-54714967327813696789,24973489767997467270,108212⟩,⟨0,0,470471⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block0 : fourCells 2 21742 17 0 = fast59Blocks17 0 := by decide +kernel
+private abbrev fast59Shell17Block0 : qA 2 21742 17 0 = qg 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block1 : fourCells 2 21742 17 1 = fast59Blocks17 1 := by decide +kernel
+private abbrev fast59Shell17Block1 : qA 2 21742 17 1 = qg 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block2 : fourCells 2 21742 17 2 = fast59Blocks17 2 := by decide +kernel
+private abbrev fast59Shell17Block2 : qA 2 21742 17 2 = qg 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block3 : fourCells 2 21742 17 3 = fast59Blocks17 3 := by decide +kernel
+private abbrev fast59Shell17Block3 : qA 2 21742 17 3 = qg 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block4 : fourCells 2 21742 17 4 = fast59Blocks17 4 := by decide +kernel
+private abbrev fast59Shell17Block4 : qA 2 21742 17 4 = qg 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block5 : fourCells 2 21742 17 5 = fast59Blocks17 5 := by decide +kernel
+private abbrev fast59Shell17Block5 : qA 2 21742 17 5 = qg 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block6 : fourCells 2 21742 17 6 = fast59Blocks17 6 := by decide +kernel
+private abbrev fast59Shell17Block6 : qA 2 21742 17 6 = qg 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block7 : fourCells 2 21742 17 7 = fast59Blocks17 7 := by decide +kernel
+private abbrev fast59Shell17Block7 : qA 2 21742 17 7 = qg 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block8 : fourCells 2 21742 17 8 = fast59Blocks17 8 := by decide +kernel
+private abbrev fast59Shell17Block8 : qA 2 21742 17 8 = qg 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block9 : fourCells 2 21742 17 9 = fast59Blocks17 9 := by decide +kernel
+private abbrev fast59Shell17Block9 : qA 2 21742 17 9 = qg 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block10 : fourCells 2 21742 17 10 = fast59Blocks17 10 := by decide +kernel
+private abbrev fast59Shell17Block10 : qA 2 21742 17 10 = qg 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17Block11 : fourCells 2 21742 17 11 = fast59Blocks17 11 := by decide +kernel
+private abbrev fast59Shell17Block11 : qA 2 21742 17 11 = qg 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell17 : weightedShellBall 2 21742 17 = fast59Shells 17 := by
-  apply shell_from_blocks 2 21742 17 fast59Blocks17 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell17 : qB 2 21742 17 = qD 17 := by
+  apply qC 2 21742 17 qg _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell17Block0
@@ -8841,47 +8841,47 @@ private abbrev fast59Shell17 : weightedShellBall 2 21742 17 = fast59Shells 17 :=
   · exact fast59Shell17Block10
   · exact fast59Shell17Block11
 
-private def fast59Blocks18 : Fin 12 → Ball := ![⟨7764788634340836858142753591847124776843,3250923886490082476590297753758112667699,156⟩,⟨-39079116467771910388610506173,14033247270133366770381569280,437⟩,⟨-95917826035148833,45154488557800033,155030⟩,⟨0,0,404004⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qf : Fin 12 → Ball := ![⟨7764788634340836858142753591847124776843,3250923886490082476590297753758112667699,156⟩,⟨-39079116467771910388610506173,14033247270133366770381569280,437⟩,⟨-95917826035148833,45154488557800033,155030⟩,⟨0,0,404004⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block0 : fourCells 2 21742 18 0 = fast59Blocks18 0 := by decide +kernel
+private abbrev fast59Shell18Block0 : qA 2 21742 18 0 = qf 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block1 : fourCells 2 21742 18 1 = fast59Blocks18 1 := by decide +kernel
+private abbrev fast59Shell18Block1 : qA 2 21742 18 1 = qf 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block2 : fourCells 2 21742 18 2 = fast59Blocks18 2 := by decide +kernel
+private abbrev fast59Shell18Block2 : qA 2 21742 18 2 = qf 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block3 : fourCells 2 21742 18 3 = fast59Blocks18 3 := by decide +kernel
+private abbrev fast59Shell18Block3 : qA 2 21742 18 3 = qf 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block4 : fourCells 2 21742 18 4 = fast59Blocks18 4 := by decide +kernel
+private abbrev fast59Shell18Block4 : qA 2 21742 18 4 = qf 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block5 : fourCells 2 21742 18 5 = fast59Blocks18 5 := by decide +kernel
+private abbrev fast59Shell18Block5 : qA 2 21742 18 5 = qf 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block6 : fourCells 2 21742 18 6 = fast59Blocks18 6 := by decide +kernel
+private abbrev fast59Shell18Block6 : qA 2 21742 18 6 = qf 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block7 : fourCells 2 21742 18 7 = fast59Blocks18 7 := by decide +kernel
+private abbrev fast59Shell18Block7 : qA 2 21742 18 7 = qf 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block8 : fourCells 2 21742 18 8 = fast59Blocks18 8 := by decide +kernel
+private abbrev fast59Shell18Block8 : qA 2 21742 18 8 = qf 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block9 : fourCells 2 21742 18 9 = fast59Blocks18 9 := by decide +kernel
+private abbrev fast59Shell18Block9 : qA 2 21742 18 9 = qf 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block10 : fourCells 2 21742 18 10 = fast59Blocks18 10 := by decide +kernel
+private abbrev fast59Shell18Block10 : qA 2 21742 18 10 = qf 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18Block11 : fourCells 2 21742 18 11 = fast59Blocks18 11 := by decide +kernel
+private abbrev fast59Shell18Block11 : qA 2 21742 18 11 = qf 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell18 : weightedShellBall 2 21742 18 = fast59Shells 18 := by
-  apply shell_from_blocks 2 21742 18 fast59Blocks18 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell18 : qB 2 21742 18 = qD 18 := by
+  apply qC 2 21742 18 qf _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell18Block0
@@ -8898,7 +8898,7 @@ private abbrev fast59Shell18 : weightedShellBall 2 21742 18 = fast59Shells 18 :=
   · exact fast59Shell18Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell19 : weightedShellBall 2 21742 19 = fast59Shells 19 := by decide +kernel
+private abbrev fast59Shell19 : qB 2 21742 19 = qD 19 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -8906,47 +8906,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast59Blocks20 : Fin 12 → Ball := ![⟨13313239305164314743742641819765244379,4969224481256692127672586498831629494,190⟩,⟨-2809692949000469209395438,1094534174330770082395840,572⟩,⟨-297759115929,147535582543,320702⟩,⟨0,0,193229⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qe : Fin 12 → Ball := ![⟨13313239305164314743742641819765244379,4969224481256692127672586498831629494,190⟩,⟨-2809692949000469209395438,1094534174330770082395840,572⟩,⟨-297759115929,147535582543,320702⟩,⟨0,0,193229⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block0 : fourCells 2 21742 20 0 = fast59Blocks20 0 := by decide +kernel
+private abbrev fast59Shell20Block0 : qA 2 21742 20 0 = qe 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block1 : fourCells 2 21742 20 1 = fast59Blocks20 1 := by decide +kernel
+private abbrev fast59Shell20Block1 : qA 2 21742 20 1 = qe 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block2 : fourCells 2 21742 20 2 = fast59Blocks20 2 := by decide +kernel
+private abbrev fast59Shell20Block2 : qA 2 21742 20 2 = qe 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block3 : fourCells 2 21742 20 3 = fast59Blocks20 3 := by decide +kernel
+private abbrev fast59Shell20Block3 : qA 2 21742 20 3 = qe 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block4 : fourCells 2 21742 20 4 = fast59Blocks20 4 := by decide +kernel
+private abbrev fast59Shell20Block4 : qA 2 21742 20 4 = qe 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block5 : fourCells 2 21742 20 5 = fast59Blocks20 5 := by decide +kernel
+private abbrev fast59Shell20Block5 : qA 2 21742 20 5 = qe 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block6 : fourCells 2 21742 20 6 = fast59Blocks20 6 := by decide +kernel
+private abbrev fast59Shell20Block6 : qA 2 21742 20 6 = qe 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block7 : fourCells 2 21742 20 7 = fast59Blocks20 7 := by decide +kernel
+private abbrev fast59Shell20Block7 : qA 2 21742 20 7 = qe 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block8 : fourCells 2 21742 20 8 = fast59Blocks20 8 := by decide +kernel
+private abbrev fast59Shell20Block8 : qA 2 21742 20 8 = qe 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block9 : fourCells 2 21742 20 9 = fast59Blocks20 9 := by decide +kernel
+private abbrev fast59Shell20Block9 : qA 2 21742 20 9 = qe 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block10 : fourCells 2 21742 20 10 = fast59Blocks20 10 := by decide +kernel
+private abbrev fast59Shell20Block10 : qA 2 21742 20 10 = qe 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20Block11 : fourCells 2 21742 20 11 = fast59Blocks20 11 := by decide +kernel
+private abbrev fast59Shell20Block11 : qA 2 21742 20 11 = qe 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell20 : weightedShellBall 2 21742 20 = fast59Shells 20 := by
-  apply shell_from_blocks 2 21742 20 fast59Blocks20 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell20 : qB 2 21742 20 = qD 20 := by
+  apply qC 2 21742 20 qe _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell20Block0
@@ -8963,58 +8963,58 @@ private abbrev fast59Shell20 : weightedShellBall 2 21742 20 = fast59Shells 20 :=
   · exact fast59Shell20Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell21 : weightedShellBall 2 21742 21 = fast59Shells 21 := by decide +kernel
+private abbrev fast59Shell21 : qB 2 21742 21 = qD 21 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell22 : weightedShellBall 2 21742 22 = fast59Shells 22 := by decide +kernel
+private abbrev fast59Shell22 : qB 2 21742 22 = qD 22 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell23 : weightedShellBall 2 21742 23 = fast59Shells 23 := by decide +kernel
+private abbrev fast59Shell23 : qB 2 21742 23 = qD 23 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell24 : weightedShellBall 2 21742 24 = fast59Shells 24 := by decide +kernel
+private abbrev fast59Shell24 : qB 2 21742 24 = qD 24 := by decide +kernel
 
-private def fast59Blocks25 : Fin 12 → Ball := ![⟨1650928261667742235511099668974,484988318516777273800545585834,350⟩,⟨-128633862829474,57383203603155,1211⟩,⟨0,0,1146426⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qd : Fin 12 → Ball := ![⟨1650928261667742235511099668974,484988318516777273800545585834,350⟩,⟨-128633862829474,57383203603155,1211⟩,⟨0,0,1146426⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block0 : fourCells 2 21742 25 0 = fast59Blocks25 0 := by decide +kernel
+private abbrev fast59Shell25Block0 : qA 2 21742 25 0 = qd 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block1 : fourCells 2 21742 25 1 = fast59Blocks25 1 := by decide +kernel
+private abbrev fast59Shell25Block1 : qA 2 21742 25 1 = qd 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block2 : fourCells 2 21742 25 2 = fast59Blocks25 2 := by decide +kernel
+private abbrev fast59Shell25Block2 : qA 2 21742 25 2 = qd 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block3 : fourCells 2 21742 25 3 = fast59Blocks25 3 := by decide +kernel
+private abbrev fast59Shell25Block3 : qA 2 21742 25 3 = qd 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block4 : fourCells 2 21742 25 4 = fast59Blocks25 4 := by decide +kernel
+private abbrev fast59Shell25Block4 : qA 2 21742 25 4 = qd 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block5 : fourCells 2 21742 25 5 = fast59Blocks25 5 := by decide +kernel
+private abbrev fast59Shell25Block5 : qA 2 21742 25 5 = qd 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block6 : fourCells 2 21742 25 6 = fast59Blocks25 6 := by decide +kernel
+private abbrev fast59Shell25Block6 : qA 2 21742 25 6 = qd 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block7 : fourCells 2 21742 25 7 = fast59Blocks25 7 := by decide +kernel
+private abbrev fast59Shell25Block7 : qA 2 21742 25 7 = qd 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block8 : fourCells 2 21742 25 8 = fast59Blocks25 8 := by decide +kernel
+private abbrev fast59Shell25Block8 : qA 2 21742 25 8 = qd 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block9 : fourCells 2 21742 25 9 = fast59Blocks25 9 := by decide +kernel
+private abbrev fast59Shell25Block9 : qA 2 21742 25 9 = qd 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block10 : fourCells 2 21742 25 10 = fast59Blocks25 10 := by decide +kernel
+private abbrev fast59Shell25Block10 : qA 2 21742 25 10 = qd 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25Block11 : fourCells 2 21742 25 11 = fast59Blocks25 11 := by decide +kernel
+private abbrev fast59Shell25Block11 : qA 2 21742 25 11 = qd 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell25 : weightedShellBall 2 21742 25 = fast59Shells 25 := by
-  apply shell_from_blocks 2 21742 25 fast59Blocks25 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell25 : qB 2 21742 25 = qD 25 := by
+  apply qC 2 21742 25 qd _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell25Block0
@@ -9030,47 +9030,47 @@ private abbrev fast59Shell25 : weightedShellBall 2 21742 25 = fast59Shells 25 :=
   · exact fast59Shell25Block10
   · exact fast59Shell25Block11
 
-private def fast59Blocks26 : Fin 12 → Ball := ![⟨68835024308826079183965005113,19396369967066697918797943082,402⟩,⟨-1106866389370,503624654604,1419⟩,⟨0,0,800874⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qc : Fin 12 → Ball := ![⟨68835024308826079183965005113,19396369967066697918797943082,402⟩,⟨-1106866389370,503624654604,1419⟩,⟨0,0,800874⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block0 : fourCells 2 21742 26 0 = fast59Blocks26 0 := by decide +kernel
+private abbrev fast59Shell26Block0 : qA 2 21742 26 0 = qc 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block1 : fourCells 2 21742 26 1 = fast59Blocks26 1 := by decide +kernel
+private abbrev fast59Shell26Block1 : qA 2 21742 26 1 = qc 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block2 : fourCells 2 21742 26 2 = fast59Blocks26 2 := by decide +kernel
+private abbrev fast59Shell26Block2 : qA 2 21742 26 2 = qc 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block3 : fourCells 2 21742 26 3 = fast59Blocks26 3 := by decide +kernel
+private abbrev fast59Shell26Block3 : qA 2 21742 26 3 = qc 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block4 : fourCells 2 21742 26 4 = fast59Blocks26 4 := by decide +kernel
+private abbrev fast59Shell26Block4 : qA 2 21742 26 4 = qc 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block5 : fourCells 2 21742 26 5 = fast59Blocks26 5 := by decide +kernel
+private abbrev fast59Shell26Block5 : qA 2 21742 26 5 = qc 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block6 : fourCells 2 21742 26 6 = fast59Blocks26 6 := by decide +kernel
+private abbrev fast59Shell26Block6 : qA 2 21742 26 6 = qc 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block7 : fourCells 2 21742 26 7 = fast59Blocks26 7 := by decide +kernel
+private abbrev fast59Shell26Block7 : qA 2 21742 26 7 = qc 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block8 : fourCells 2 21742 26 8 = fast59Blocks26 8 := by decide +kernel
+private abbrev fast59Shell26Block8 : qA 2 21742 26 8 = qc 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block9 : fourCells 2 21742 26 9 = fast59Blocks26 9 := by decide +kernel
+private abbrev fast59Shell26Block9 : qA 2 21742 26 9 = qc 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block10 : fourCells 2 21742 26 10 = fast59Blocks26 10 := by decide +kernel
+private abbrev fast59Shell26Block10 : qA 2 21742 26 10 = qc 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26Block11 : fourCells 2 21742 26 11 = fast59Blocks26 11 := by decide +kernel
+private abbrev fast59Shell26Block11 : qA 2 21742 26 11 = qc 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell26 : weightedShellBall 2 21742 26 = fast59Shells 26 := by
-  apply shell_from_blocks 2 21742 26 fast59Blocks26 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell26 : qB 2 21742 26 = qD 26 := by
+  apply qC 2 21742 26 qc _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell26Block0
@@ -9087,52 +9087,52 @@ private abbrev fast59Shell26 : weightedShellBall 2 21742 26 = fast59Shells 26 :=
   · exact fast59Shell26Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell27 : weightedShellBall 2 21742 27 = fast59Shells 27 := by decide +kernel
+private abbrev fast59Shell27 : qB 2 21742 27 = qD 27 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell28 : weightedShellBall 2 21742 28 = fast59Shells 28 := by decide +kernel
+private abbrev fast59Shell28 : qB 2 21742 28 = qD 28 := by decide +kernel
 
-private def fast59Blocks29 : Fin 12 → Ball := ![⟨5019040645860597374437480,1260098399394346391765281,633⟩,⟨-711932,340521,2318⟩,⟨0,0,1166621⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qb : Fin 12 → Ball := ![⟨5019040645860597374437480,1260098399394346391765281,633⟩,⟨-711932,340521,2318⟩,⟨0,0,1166621⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block0 : fourCells 2 21742 29 0 = fast59Blocks29 0 := by decide +kernel
+private abbrev fast59Shell29Block0 : qA 2 21742 29 0 = qb 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block1 : fourCells 2 21742 29 1 = fast59Blocks29 1 := by decide +kernel
+private abbrev fast59Shell29Block1 : qA 2 21742 29 1 = qb 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block2 : fourCells 2 21742 29 2 = fast59Blocks29 2 := by decide +kernel
+private abbrev fast59Shell29Block2 : qA 2 21742 29 2 = qb 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block3 : fourCells 2 21742 29 3 = fast59Blocks29 3 := by decide +kernel
+private abbrev fast59Shell29Block3 : qA 2 21742 29 3 = qb 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block4 : fourCells 2 21742 29 4 = fast59Blocks29 4 := by decide +kernel
+private abbrev fast59Shell29Block4 : qA 2 21742 29 4 = qb 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block5 : fourCells 2 21742 29 5 = fast59Blocks29 5 := by decide +kernel
+private abbrev fast59Shell29Block5 : qA 2 21742 29 5 = qb 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block6 : fourCells 2 21742 29 6 = fast59Blocks29 6 := by decide +kernel
+private abbrev fast59Shell29Block6 : qA 2 21742 29 6 = qb 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block7 : fourCells 2 21742 29 7 = fast59Blocks29 7 := by decide +kernel
+private abbrev fast59Shell29Block7 : qA 2 21742 29 7 = qb 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block8 : fourCells 2 21742 29 8 = fast59Blocks29 8 := by decide +kernel
+private abbrev fast59Shell29Block8 : qA 2 21742 29 8 = qb 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block9 : fourCells 2 21742 29 9 = fast59Blocks29 9 := by decide +kernel
+private abbrev fast59Shell29Block9 : qA 2 21742 29 9 = qb 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block10 : fourCells 2 21742 29 10 = fast59Blocks29 10 := by decide +kernel
+private abbrev fast59Shell29Block10 : qA 2 21742 29 10 = qb 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29Block11 : fourCells 2 21742 29 11 = fast59Blocks29 11 := by decide +kernel
+private abbrev fast59Shell29Block11 : qA 2 21742 29 11 = qb 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell29 : weightedShellBall 2 21742 29 = fast59Shells 29 := by
-  apply shell_from_blocks 2 21742 29 fast59Blocks29 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell29 : qB 2 21742 29 = qD 29 := by
+  apply qC 2 21742 29 qb _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell29Block0
@@ -9149,10 +9149,10 @@ private abbrev fast59Shell29 : weightedShellBall 2 21742 29 = fast59Shells 29 :=
   · exact fast59Shell29Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell30 : weightedShellBall 2 21742 30 = fast59Shells 30 := by decide +kernel
+private abbrev fast59Shell30 : qB 2 21742 30 = qD 30 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell31 : weightedShellBall 2 21742 31 = fast59Shells 31 := by decide +kernel
+private abbrev fast59Shell31 : qB 2 21742 31 = qD 31 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -9160,47 +9160,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast59Blocks32 : Fin 12 → Ball := ![⟨368934782950022743490,83525770242857378378,1018⟩,⟨0,0,3844⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qa : Fin 12 → Ball := ![⟨368934782950022743490,83525770242857378378,1018⟩,⟨0,0,3844⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block0 : fourCells 2 21742 32 0 = fast59Blocks32 0 := by decide +kernel
+private abbrev fast59Shell32Block0 : qA 2 21742 32 0 = qa 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block1 : fourCells 2 21742 32 1 = fast59Blocks32 1 := by decide +kernel
+private abbrev fast59Shell32Block1 : qA 2 21742 32 1 = qa 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block2 : fourCells 2 21742 32 2 = fast59Blocks32 2 := by decide +kernel
+private abbrev fast59Shell32Block2 : qA 2 21742 32 2 = qa 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block3 : fourCells 2 21742 32 3 = fast59Blocks32 3 := by decide +kernel
+private abbrev fast59Shell32Block3 : qA 2 21742 32 3 = qa 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block4 : fourCells 2 21742 32 4 = fast59Blocks32 4 := by decide +kernel
+private abbrev fast59Shell32Block4 : qA 2 21742 32 4 = qa 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block5 : fourCells 2 21742 32 5 = fast59Blocks32 5 := by decide +kernel
+private abbrev fast59Shell32Block5 : qA 2 21742 32 5 = qa 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block6 : fourCells 2 21742 32 6 = fast59Blocks32 6 := by decide +kernel
+private abbrev fast59Shell32Block6 : qA 2 21742 32 6 = qa 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block7 : fourCells 2 21742 32 7 = fast59Blocks32 7 := by decide +kernel
+private abbrev fast59Shell32Block7 : qA 2 21742 32 7 = qa 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block8 : fourCells 2 21742 32 8 = fast59Blocks32 8 := by decide +kernel
+private abbrev fast59Shell32Block8 : qA 2 21742 32 8 = qa 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block9 : fourCells 2 21742 32 9 = fast59Blocks32 9 := by decide +kernel
+private abbrev fast59Shell32Block9 : qA 2 21742 32 9 = qa 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block10 : fourCells 2 21742 32 10 = fast59Blocks32 10 := by decide +kernel
+private abbrev fast59Shell32Block10 : qA 2 21742 32 10 = qa 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32Block11 : fourCells 2 21742 32 11 = fast59Blocks32 11 := by decide +kernel
+private abbrev fast59Shell32Block11 : qA 2 21742 32 11 = qa 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell32 : weightedShellBall 2 21742 32 = fast59Shells 32 := by
-  apply shell_from_blocks 2 21742 32 fast59Blocks32 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell32 : qB 2 21742 32 = qD 32 := by
+  apply qC 2 21742 32 qa _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell32Block0
@@ -9217,49 +9217,49 @@ private abbrev fast59Shell32 : weightedShellBall 2 21742 32 = fast59Shells 32 :=
   · exact fast59Shell32Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell33 : weightedShellBall 2 21742 33 = fast59Shells 33 := by decide +kernel
+private abbrev fast59Shell33 : qB 2 21742 33 = qD 33 := by decide +kernel
 
-private def fast59Blocks34 : Fin 12 → Ball := ![⟨650001377204836507,138114824895578267,1424⟩,⟨0,0,5428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qZ : Fin 12 → Ball := ![⟨650001377204836507,138114824895578267,1424⟩,⟨0,0,5428⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block0 : fourCells 2 21742 34 0 = fast59Blocks34 0 := by decide +kernel
+private abbrev fast59Shell34Block0 : qA 2 21742 34 0 = qZ 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block1 : fourCells 2 21742 34 1 = fast59Blocks34 1 := by decide +kernel
+private abbrev fast59Shell34Block1 : qA 2 21742 34 1 = qZ 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block2 : fourCells 2 21742 34 2 = fast59Blocks34 2 := by decide +kernel
+private abbrev fast59Shell34Block2 : qA 2 21742 34 2 = qZ 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block3 : fourCells 2 21742 34 3 = fast59Blocks34 3 := by decide +kernel
+private abbrev fast59Shell34Block3 : qA 2 21742 34 3 = qZ 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block4 : fourCells 2 21742 34 4 = fast59Blocks34 4 := by decide +kernel
+private abbrev fast59Shell34Block4 : qA 2 21742 34 4 = qZ 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block5 : fourCells 2 21742 34 5 = fast59Blocks34 5 := by decide +kernel
+private abbrev fast59Shell34Block5 : qA 2 21742 34 5 = qZ 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block6 : fourCells 2 21742 34 6 = fast59Blocks34 6 := by decide +kernel
+private abbrev fast59Shell34Block6 : qA 2 21742 34 6 = qZ 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block7 : fourCells 2 21742 34 7 = fast59Blocks34 7 := by decide +kernel
+private abbrev fast59Shell34Block7 : qA 2 21742 34 7 = qZ 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block8 : fourCells 2 21742 34 8 = fast59Blocks34 8 := by decide +kernel
+private abbrev fast59Shell34Block8 : qA 2 21742 34 8 = qZ 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block9 : fourCells 2 21742 34 9 = fast59Blocks34 9 := by decide +kernel
+private abbrev fast59Shell34Block9 : qA 2 21742 34 9 = qZ 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block10 : fourCells 2 21742 34 10 = fast59Blocks34 10 := by decide +kernel
+private abbrev fast59Shell34Block10 : qA 2 21742 34 10 = qZ 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34Block11 : fourCells 2 21742 34 11 = fast59Blocks34 11 := by decide +kernel
+private abbrev fast59Shell34Block11 : qA 2 21742 34 11 = qZ 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell34 : weightedShellBall 2 21742 34 = fast59Shells 34 := by
-  apply shell_from_blocks 2 21742 34 fast59Blocks34 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell34 : qB 2 21742 34 = qD 34 := by
+  apply qC 2 21742 34 qZ _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell34Block0
@@ -9276,49 +9276,49 @@ private abbrev fast59Shell34 : weightedShellBall 2 21742 34 = fast59Shells 34 :=
   · exact fast59Shell34Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell35 : weightedShellBall 2 21742 35 = fast59Shells 35 := by decide +kernel
+private abbrev fast59Shell35 : qB 2 21742 35 = qD 35 := by decide +kernel
 
-private def fast59Blocks36 : Fin 12 → Ball := ![⟨1148523475511165,229915759362018,2009⟩,⟨0,0,4886⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qY : Fin 12 → Ball := ![⟨1148523475511165,229915759362018,2009⟩,⟨0,0,4886⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block0 : fourCells 2 21742 36 0 = fast59Blocks36 0 := by decide +kernel
+private abbrev fast59Shell36Block0 : qA 2 21742 36 0 = qY 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block1 : fourCells 2 21742 36 1 = fast59Blocks36 1 := by decide +kernel
+private abbrev fast59Shell36Block1 : qA 2 21742 36 1 = qY 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block2 : fourCells 2 21742 36 2 = fast59Blocks36 2 := by decide +kernel
+private abbrev fast59Shell36Block2 : qA 2 21742 36 2 = qY 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block3 : fourCells 2 21742 36 3 = fast59Blocks36 3 := by decide +kernel
+private abbrev fast59Shell36Block3 : qA 2 21742 36 3 = qY 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block4 : fourCells 2 21742 36 4 = fast59Blocks36 4 := by decide +kernel
+private abbrev fast59Shell36Block4 : qA 2 21742 36 4 = qY 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block5 : fourCells 2 21742 36 5 = fast59Blocks36 5 := by decide +kernel
+private abbrev fast59Shell36Block5 : qA 2 21742 36 5 = qY 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block6 : fourCells 2 21742 36 6 = fast59Blocks36 6 := by decide +kernel
+private abbrev fast59Shell36Block6 : qA 2 21742 36 6 = qY 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block7 : fourCells 2 21742 36 7 = fast59Blocks36 7 := by decide +kernel
+private abbrev fast59Shell36Block7 : qA 2 21742 36 7 = qY 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block8 : fourCells 2 21742 36 8 = fast59Blocks36 8 := by decide +kernel
+private abbrev fast59Shell36Block8 : qA 2 21742 36 8 = qY 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block9 : fourCells 2 21742 36 9 = fast59Blocks36 9 := by decide +kernel
+private abbrev fast59Shell36Block9 : qA 2 21742 36 9 = qY 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block10 : fourCells 2 21742 36 10 = fast59Blocks36 10 := by decide +kernel
+private abbrev fast59Shell36Block10 : qA 2 21742 36 10 = qY 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36Block11 : fourCells 2 21742 36 11 = fast59Blocks36 11 := by decide +kernel
+private abbrev fast59Shell36Block11 : qA 2 21742 36 11 = qY 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell36 : weightedShellBall 2 21742 36 = fast59Shells 36 := by
-  apply shell_from_blocks 2 21742 36 fast59Blocks36 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell36 : qB 2 21742 36 = qD 36 := by
+  apply qC 2 21742 36 qY _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell36Block0
@@ -9334,47 +9334,47 @@ private abbrev fast59Shell36 : weightedShellBall 2 21742 36 = fast59Shells 36 :=
   · exact fast59Shell36Block10
   · exact fast59Shell36Block11
 
-private def fast59Blocks37 : Fin 12 → Ball := ![⟨48327271943748,9402229270616,2389⟩,⟨0,0,3226⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qX : Fin 12 → Ball := ![⟨48327271943748,9402229270616,2389⟩,⟨0,0,3226⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block0 : fourCells 2 21742 37 0 = fast59Blocks37 0 := by decide +kernel
+private abbrev fast59Shell37Block0 : qA 2 21742 37 0 = qX 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block1 : fourCells 2 21742 37 1 = fast59Blocks37 1 := by decide +kernel
+private abbrev fast59Shell37Block1 : qA 2 21742 37 1 = qX 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block2 : fourCells 2 21742 37 2 = fast59Blocks37 2 := by decide +kernel
+private abbrev fast59Shell37Block2 : qA 2 21742 37 2 = qX 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block3 : fourCells 2 21742 37 3 = fast59Blocks37 3 := by decide +kernel
+private abbrev fast59Shell37Block3 : qA 2 21742 37 3 = qX 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block4 : fourCells 2 21742 37 4 = fast59Blocks37 4 := by decide +kernel
+private abbrev fast59Shell37Block4 : qA 2 21742 37 4 = qX 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block5 : fourCells 2 21742 37 5 = fast59Blocks37 5 := by decide +kernel
+private abbrev fast59Shell37Block5 : qA 2 21742 37 5 = qX 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block6 : fourCells 2 21742 37 6 = fast59Blocks37 6 := by decide +kernel
+private abbrev fast59Shell37Block6 : qA 2 21742 37 6 = qX 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block7 : fourCells 2 21742 37 7 = fast59Blocks37 7 := by decide +kernel
+private abbrev fast59Shell37Block7 : qA 2 21742 37 7 = qX 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block8 : fourCells 2 21742 37 8 = fast59Blocks37 8 := by decide +kernel
+private abbrev fast59Shell37Block8 : qA 2 21742 37 8 = qX 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block9 : fourCells 2 21742 37 9 = fast59Blocks37 9 := by decide +kernel
+private abbrev fast59Shell37Block9 : qA 2 21742 37 9 = qX 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block10 : fourCells 2 21742 37 10 = fast59Blocks37 10 := by decide +kernel
+private abbrev fast59Shell37Block10 : qA 2 21742 37 10 = qX 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37Block11 : fourCells 2 21742 37 11 = fast59Blocks37 11 := by decide +kernel
+private abbrev fast59Shell37Block11 : qA 2 21742 37 11 = qX 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell37 : weightedShellBall 2 21742 37 = fast59Shells 37 := by
-  apply shell_from_blocks 2 21742 37 fast59Blocks37 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell37 : qB 2 21742 37 = qD 37 := by
+  apply qC 2 21742 37 qX _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell37Block0
@@ -9391,52 +9391,52 @@ private abbrev fast59Shell37 : weightedShellBall 2 21742 37 = fast59Shells 37 :=
   · exact fast59Shell37Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell38 : weightedShellBall 2 21742 38 = fast59Shells 38 := by decide +kernel
+private abbrev fast59Shell38 : qB 2 21742 38 = qD 38 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell39 : weightedShellBall 2 21742 39 = fast59Shells 39 := by decide +kernel
+private abbrev fast59Shell39 : qB 2 21742 39 = qD 39 := by decide +kernel
 
-private def fast59Blocks40 : Fin 12 → Ball := ![⟨3613793216,648371864,4069⟩,⟨0,0,2242⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qW : Fin 12 → Ball := ![⟨3613793216,648371864,4069⟩,⟨0,0,2242⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block0 : fourCells 2 21742 40 0 = fast59Blocks40 0 := by decide +kernel
+private abbrev fast59Shell40Block0 : qA 2 21742 40 0 = qW 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block1 : fourCells 2 21742 40 1 = fast59Blocks40 1 := by decide +kernel
+private abbrev fast59Shell40Block1 : qA 2 21742 40 1 = qW 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block2 : fourCells 2 21742 40 2 = fast59Blocks40 2 := by decide +kernel
+private abbrev fast59Shell40Block2 : qA 2 21742 40 2 = qW 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block3 : fourCells 2 21742 40 3 = fast59Blocks40 3 := by decide +kernel
+private abbrev fast59Shell40Block3 : qA 2 21742 40 3 = qW 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block4 : fourCells 2 21742 40 4 = fast59Blocks40 4 := by decide +kernel
+private abbrev fast59Shell40Block4 : qA 2 21742 40 4 = qW 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block5 : fourCells 2 21742 40 5 = fast59Blocks40 5 := by decide +kernel
+private abbrev fast59Shell40Block5 : qA 2 21742 40 5 = qW 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block6 : fourCells 2 21742 40 6 = fast59Blocks40 6 := by decide +kernel
+private abbrev fast59Shell40Block6 : qA 2 21742 40 6 = qW 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block7 : fourCells 2 21742 40 7 = fast59Blocks40 7 := by decide +kernel
+private abbrev fast59Shell40Block7 : qA 2 21742 40 7 = qW 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block8 : fourCells 2 21742 40 8 = fast59Blocks40 8 := by decide +kernel
+private abbrev fast59Shell40Block8 : qA 2 21742 40 8 = qW 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block9 : fourCells 2 21742 40 9 = fast59Blocks40 9 := by decide +kernel
+private abbrev fast59Shell40Block9 : qA 2 21742 40 9 = qW 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block10 : fourCells 2 21742 40 10 = fast59Blocks40 10 := by decide +kernel
+private abbrev fast59Shell40Block10 : qA 2 21742 40 10 = qW 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40Block11 : fourCells 2 21742 40 11 = fast59Blocks40 11 := by decide +kernel
+private abbrev fast59Shell40Block11 : qA 2 21742 40 11 = qW 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell40 : weightedShellBall 2 21742 40 = fast59Shells 40 := by
-  apply shell_from_blocks 2 21742 40 fast59Blocks40 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell40 : qB 2 21742 40 = qD 40 := by
+  apply qC 2 21742 40 qW _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell40Block0
@@ -9452,47 +9452,47 @@ private abbrev fast59Shell40 : weightedShellBall 2 21742 40 = fast59Shells 40 :=
   · exact fast59Shell40Block10
   · exact fast59Shell40Block11
 
-private def fast59Blocks41 : Fin 12 → Ball := ![⟨152424543,26656095,4864⟩,⟨0,0,4269⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qV : Fin 12 → Ball := ![⟨152424543,26656095,4864⟩,⟨0,0,4269⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block0 : fourCells 2 21742 41 0 = fast59Blocks41 0 := by decide +kernel
+private abbrev fast59Shell41Block0 : qA 2 21742 41 0 = qV 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block1 : fourCells 2 21742 41 1 = fast59Blocks41 1 := by decide +kernel
+private abbrev fast59Shell41Block1 : qA 2 21742 41 1 = qV 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block2 : fourCells 2 21742 41 2 = fast59Blocks41 2 := by decide +kernel
+private abbrev fast59Shell41Block2 : qA 2 21742 41 2 = qV 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block3 : fourCells 2 21742 41 3 = fast59Blocks41 3 := by decide +kernel
+private abbrev fast59Shell41Block3 : qA 2 21742 41 3 = qV 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block4 : fourCells 2 21742 41 4 = fast59Blocks41 4 := by decide +kernel
+private abbrev fast59Shell41Block4 : qA 2 21742 41 4 = qV 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block5 : fourCells 2 21742 41 5 = fast59Blocks41 5 := by decide +kernel
+private abbrev fast59Shell41Block5 : qA 2 21742 41 5 = qV 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block6 : fourCells 2 21742 41 6 = fast59Blocks41 6 := by decide +kernel
+private abbrev fast59Shell41Block6 : qA 2 21742 41 6 = qV 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block7 : fourCells 2 21742 41 7 = fast59Blocks41 7 := by decide +kernel
+private abbrev fast59Shell41Block7 : qA 2 21742 41 7 = qV 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block8 : fourCells 2 21742 41 8 = fast59Blocks41 8 := by decide +kernel
+private abbrev fast59Shell41Block8 : qA 2 21742 41 8 = qV 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block9 : fourCells 2 21742 41 9 = fast59Blocks41 9 := by decide +kernel
+private abbrev fast59Shell41Block9 : qA 2 21742 41 9 = qV 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block10 : fourCells 2 21742 41 10 = fast59Blocks41 10 := by decide +kernel
+private abbrev fast59Shell41Block10 : qA 2 21742 41 10 = qV 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41Block11 : fourCells 2 21742 41 11 = fast59Blocks41 11 := by decide +kernel
+private abbrev fast59Shell41Block11 : qA 2 21742 41 11 = qV 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell41 : weightedShellBall 2 21742 41 = fast59Shells 41 := by
-  apply shell_from_blocks 2 21742 41 fast59Blocks41 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell41 : qB 2 21742 41 = qD 41 := by
+  apply qC 2 21742 41 qV _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell41Block0
@@ -9509,55 +9509,55 @@ private abbrev fast59Shell41 : weightedShellBall 2 21742 41 = fast59Shells 41 :=
   · exact fast59Shell41Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell42 : weightedShellBall 2 21742 42 = fast59Shells 42 := by decide +kernel
+private abbrev fast59Shell42 : qB 2 21742 42 = qD 42 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell43 : weightedShellBall 2 21742 43 = fast59Shells 43 := by decide +kernel
+private abbrev fast59Shell43 : qB 2 21742 43 = qD 43 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell44 : weightedShellBall 2 21742 44 = fast59Shells 44 := by decide +kernel
+private abbrev fast59Shell44 : qB 2 21742 44 = qD 44 := by decide +kernel
 
-private def fast59Blocks45 : Fin 12 → Ball := ![⟨438,72,10067⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qU : Fin 12 → Ball := ![⟨438,72,10067⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block0 : fourCells 2 21742 45 0 = fast59Blocks45 0 := by decide +kernel
+private abbrev fast59Shell45Block0 : qA 2 21742 45 0 = qU 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block1 : fourCells 2 21742 45 1 = fast59Blocks45 1 := by decide +kernel
+private abbrev fast59Shell45Block1 : qA 2 21742 45 1 = qU 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block2 : fourCells 2 21742 45 2 = fast59Blocks45 2 := by decide +kernel
+private abbrev fast59Shell45Block2 : qA 2 21742 45 2 = qU 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block3 : fourCells 2 21742 45 3 = fast59Blocks45 3 := by decide +kernel
+private abbrev fast59Shell45Block3 : qA 2 21742 45 3 = qU 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block4 : fourCells 2 21742 45 4 = fast59Blocks45 4 := by decide +kernel
+private abbrev fast59Shell45Block4 : qA 2 21742 45 4 = qU 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block5 : fourCells 2 21742 45 5 = fast59Blocks45 5 := by decide +kernel
+private abbrev fast59Shell45Block5 : qA 2 21742 45 5 = qU 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block6 : fourCells 2 21742 45 6 = fast59Blocks45 6 := by decide +kernel
+private abbrev fast59Shell45Block6 : qA 2 21742 45 6 = qU 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block7 : fourCells 2 21742 45 7 = fast59Blocks45 7 := by decide +kernel
+private abbrev fast59Shell45Block7 : qA 2 21742 45 7 = qU 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block8 : fourCells 2 21742 45 8 = fast59Blocks45 8 := by decide +kernel
+private abbrev fast59Shell45Block8 : qA 2 21742 45 8 = qU 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block9 : fourCells 2 21742 45 9 = fast59Blocks45 9 := by decide +kernel
+private abbrev fast59Shell45Block9 : qA 2 21742 45 9 = qU 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block10 : fourCells 2 21742 45 10 = fast59Blocks45 10 := by decide +kernel
+private abbrev fast59Shell45Block10 : qA 2 21742 45 10 = qU 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45Block11 : fourCells 2 21742 45 11 = fast59Blocks45 11 := by decide +kernel
+private abbrev fast59Shell45Block11 : qA 2 21742 45 11 = qU 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell45 : weightedShellBall 2 21742 45 = fast59Shells 45 := by
-  apply shell_from_blocks 2 21742 45 fast59Blocks45 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell45 : qB 2 21742 45 = qD 45 := by
+  apply qC 2 21742 45 qU _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell45Block0
@@ -9574,55 +9574,55 @@ private abbrev fast59Shell45 : weightedShellBall 2 21742 45 = fast59Shells 45 :=
   · exact fast59Shell45Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell46 : weightedShellBall 2 21742 46 = fast59Shells 46 := by decide +kernel
+private abbrev fast59Shell46 : qB 2 21742 46 = qD 46 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell47 : weightedShellBall 2 21742 47 = fast59Shells 47 := by decide +kernel
+private abbrev fast59Shell47 : qB 2 21742 47 = qD 47 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell48 : weightedShellBall 2 21742 48 = fast59Shells 48 := by decide +kernel
+private abbrev fast59Shell48 : qB 2 21742 48 = qD 48 := by decide +kernel
 
-private def fast59Blocks49 : Fin 12 → Ball := ![⟨0,0,15933⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qT : Fin 12 → Ball := ![⟨0,0,15933⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block0 : fourCells 2 21742 49 0 = fast59Blocks49 0 := by decide +kernel
+private abbrev fast59Shell49Block0 : qA 2 21742 49 0 = qT 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block1 : fourCells 2 21742 49 1 = fast59Blocks49 1 := by decide +kernel
+private abbrev fast59Shell49Block1 : qA 2 21742 49 1 = qT 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block2 : fourCells 2 21742 49 2 = fast59Blocks49 2 := by decide +kernel
+private abbrev fast59Shell49Block2 : qA 2 21742 49 2 = qT 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block3 : fourCells 2 21742 49 3 = fast59Blocks49 3 := by decide +kernel
+private abbrev fast59Shell49Block3 : qA 2 21742 49 3 = qT 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block4 : fourCells 2 21742 49 4 = fast59Blocks49 4 := by decide +kernel
+private abbrev fast59Shell49Block4 : qA 2 21742 49 4 = qT 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block5 : fourCells 2 21742 49 5 = fast59Blocks49 5 := by decide +kernel
+private abbrev fast59Shell49Block5 : qA 2 21742 49 5 = qT 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block6 : fourCells 2 21742 49 6 = fast59Blocks49 6 := by decide +kernel
+private abbrev fast59Shell49Block6 : qA 2 21742 49 6 = qT 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block7 : fourCells 2 21742 49 7 = fast59Blocks49 7 := by decide +kernel
+private abbrev fast59Shell49Block7 : qA 2 21742 49 7 = qT 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block8 : fourCells 2 21742 49 8 = fast59Blocks49 8 := by decide +kernel
+private abbrev fast59Shell49Block8 : qA 2 21742 49 8 = qT 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block9 : fourCells 2 21742 49 9 = fast59Blocks49 9 := by decide +kernel
+private abbrev fast59Shell49Block9 : qA 2 21742 49 9 = qT 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block10 : fourCells 2 21742 49 10 = fast59Blocks49 10 := by decide +kernel
+private abbrev fast59Shell49Block10 : qA 2 21742 49 10 = qT 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49Block11 : fourCells 2 21742 49 11 = fast59Blocks49 11 := by decide +kernel
+private abbrev fast59Shell49Block11 : qA 2 21742 49 11 = qT 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell49 : weightedShellBall 2 21742 49 = fast59Shells 49 := by
-  apply shell_from_blocks 2 21742 49 fast59Blocks49 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell49 : qB 2 21742 49 = qD 49 := by
+  apply qC 2 21742 49 qT _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell49Block0
@@ -9644,47 +9644,47 @@ namespace A263979EndpointRuntime
 
 
 
-private def fast59Blocks50 : Fin 12 → Ball := ![⟨0,0,17043⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qS : Fin 12 → Ball := ![⟨0,0,17043⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block0 : fourCells 2 21742 50 0 = fast59Blocks50 0 := by decide +kernel
+private abbrev fast59Shell50Block0 : qA 2 21742 50 0 = qS 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block1 : fourCells 2 21742 50 1 = fast59Blocks50 1 := by decide +kernel
+private abbrev fast59Shell50Block1 : qA 2 21742 50 1 = qS 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block2 : fourCells 2 21742 50 2 = fast59Blocks50 2 := by decide +kernel
+private abbrev fast59Shell50Block2 : qA 2 21742 50 2 = qS 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block3 : fourCells 2 21742 50 3 = fast59Blocks50 3 := by decide +kernel
+private abbrev fast59Shell50Block3 : qA 2 21742 50 3 = qS 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block4 : fourCells 2 21742 50 4 = fast59Blocks50 4 := by decide +kernel
+private abbrev fast59Shell50Block4 : qA 2 21742 50 4 = qS 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block5 : fourCells 2 21742 50 5 = fast59Blocks50 5 := by decide +kernel
+private abbrev fast59Shell50Block5 : qA 2 21742 50 5 = qS 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block6 : fourCells 2 21742 50 6 = fast59Blocks50 6 := by decide +kernel
+private abbrev fast59Shell50Block6 : qA 2 21742 50 6 = qS 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block7 : fourCells 2 21742 50 7 = fast59Blocks50 7 := by decide +kernel
+private abbrev fast59Shell50Block7 : qA 2 21742 50 7 = qS 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block8 : fourCells 2 21742 50 8 = fast59Blocks50 8 := by decide +kernel
+private abbrev fast59Shell50Block8 : qA 2 21742 50 8 = qS 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block9 : fourCells 2 21742 50 9 = fast59Blocks50 9 := by decide +kernel
+private abbrev fast59Shell50Block9 : qA 2 21742 50 9 = qS 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block10 : fourCells 2 21742 50 10 = fast59Blocks50 10 := by decide +kernel
+private abbrev fast59Shell50Block10 : qA 2 21742 50 10 = qS 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50Block11 : fourCells 2 21742 50 11 = fast59Blocks50 11 := by decide +kernel
+private abbrev fast59Shell50Block11 : qA 2 21742 50 11 = qS 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell50 : weightedShellBall 2 21742 50 = fast59Shells 50 := by
-  apply shell_from_blocks 2 21742 50 fast59Blocks50 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell50 : qB 2 21742 50 = qD 50 := by
+  apply qC 2 21742 50 qS _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell50Block0
@@ -9701,49 +9701,49 @@ private abbrev fast59Shell50 : weightedShellBall 2 21742 50 = fast59Shells 50 :=
   · exact fast59Shell50Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell51 : weightedShellBall 2 21742 51 = fast59Shells 51 := by decide +kernel
+private abbrev fast59Shell51 : qB 2 21742 51 = qD 51 := by decide +kernel
 
-private def fast59Blocks52 : Fin 12 → Ball := ![⟨0,0,14021⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qR : Fin 12 → Ball := ![⟨0,0,14021⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block0 : fourCells 2 21742 52 0 = fast59Blocks52 0 := by decide +kernel
+private abbrev fast59Shell52Block0 : qA 2 21742 52 0 = qR 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block1 : fourCells 2 21742 52 1 = fast59Blocks52 1 := by decide +kernel
+private abbrev fast59Shell52Block1 : qA 2 21742 52 1 = qR 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block2 : fourCells 2 21742 52 2 = fast59Blocks52 2 := by decide +kernel
+private abbrev fast59Shell52Block2 : qA 2 21742 52 2 = qR 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block3 : fourCells 2 21742 52 3 = fast59Blocks52 3 := by decide +kernel
+private abbrev fast59Shell52Block3 : qA 2 21742 52 3 = qR 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block4 : fourCells 2 21742 52 4 = fast59Blocks52 4 := by decide +kernel
+private abbrev fast59Shell52Block4 : qA 2 21742 52 4 = qR 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block5 : fourCells 2 21742 52 5 = fast59Blocks52 5 := by decide +kernel
+private abbrev fast59Shell52Block5 : qA 2 21742 52 5 = qR 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block6 : fourCells 2 21742 52 6 = fast59Blocks52 6 := by decide +kernel
+private abbrev fast59Shell52Block6 : qA 2 21742 52 6 = qR 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block7 : fourCells 2 21742 52 7 = fast59Blocks52 7 := by decide +kernel
+private abbrev fast59Shell52Block7 : qA 2 21742 52 7 = qR 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block8 : fourCells 2 21742 52 8 = fast59Blocks52 8 := by decide +kernel
+private abbrev fast59Shell52Block8 : qA 2 21742 52 8 = qR 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block9 : fourCells 2 21742 52 9 = fast59Blocks52 9 := by decide +kernel
+private abbrev fast59Shell52Block9 : qA 2 21742 52 9 = qR 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block10 : fourCells 2 21742 52 10 = fast59Blocks52 10 := by decide +kernel
+private abbrev fast59Shell52Block10 : qA 2 21742 52 10 = qR 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52Block11 : fourCells 2 21742 52 11 = fast59Blocks52 11 := by decide +kernel
+private abbrev fast59Shell52Block11 : qA 2 21742 52 11 = qR 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell52 : weightedShellBall 2 21742 52 = fast59Shells 52 := by
-  apply shell_from_blocks 2 21742 52 fast59Blocks52 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell52 : qB 2 21742 52 = qD 52 := by
+  apply qC 2 21742 52 qR _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell52Block0
@@ -9759,47 +9759,47 @@ private abbrev fast59Shell52 : weightedShellBall 2 21742 52 = fast59Shells 52 :=
   · exact fast59Shell52Block10
   · exact fast59Shell52Block11
 
-private def fast59Blocks53 : Fin 12 → Ball := ![⟨0,0,16909⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qQ : Fin 12 → Ball := ![⟨0,0,16909⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block0 : fourCells 2 21742 53 0 = fast59Blocks53 0 := by decide +kernel
+private abbrev fast59Shell53Block0 : qA 2 21742 53 0 = qQ 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block1 : fourCells 2 21742 53 1 = fast59Blocks53 1 := by decide +kernel
+private abbrev fast59Shell53Block1 : qA 2 21742 53 1 = qQ 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block2 : fourCells 2 21742 53 2 = fast59Blocks53 2 := by decide +kernel
+private abbrev fast59Shell53Block2 : qA 2 21742 53 2 = qQ 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block3 : fourCells 2 21742 53 3 = fast59Blocks53 3 := by decide +kernel
+private abbrev fast59Shell53Block3 : qA 2 21742 53 3 = qQ 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block4 : fourCells 2 21742 53 4 = fast59Blocks53 4 := by decide +kernel
+private abbrev fast59Shell53Block4 : qA 2 21742 53 4 = qQ 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block5 : fourCells 2 21742 53 5 = fast59Blocks53 5 := by decide +kernel
+private abbrev fast59Shell53Block5 : qA 2 21742 53 5 = qQ 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block6 : fourCells 2 21742 53 6 = fast59Blocks53 6 := by decide +kernel
+private abbrev fast59Shell53Block6 : qA 2 21742 53 6 = qQ 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block7 : fourCells 2 21742 53 7 = fast59Blocks53 7 := by decide +kernel
+private abbrev fast59Shell53Block7 : qA 2 21742 53 7 = qQ 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block8 : fourCells 2 21742 53 8 = fast59Blocks53 8 := by decide +kernel
+private abbrev fast59Shell53Block8 : qA 2 21742 53 8 = qQ 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block9 : fourCells 2 21742 53 9 = fast59Blocks53 9 := by decide +kernel
+private abbrev fast59Shell53Block9 : qA 2 21742 53 9 = qQ 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block10 : fourCells 2 21742 53 10 = fast59Blocks53 10 := by decide +kernel
+private abbrev fast59Shell53Block10 : qA 2 21742 53 10 = qQ 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53Block11 : fourCells 2 21742 53 11 = fast59Blocks53 11 := by decide +kernel
+private abbrev fast59Shell53Block11 : qA 2 21742 53 11 = qQ 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell53 : weightedShellBall 2 21742 53 = fast59Shells 53 := by
-  apply shell_from_blocks 2 21742 53 fast59Blocks53 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell53 : qB 2 21742 53 = qD 53 := by
+  apply qC 2 21742 53 qQ _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell53Block0
@@ -9816,58 +9816,58 @@ private abbrev fast59Shell53 : weightedShellBall 2 21742 53 = fast59Shells 53 :=
   · exact fast59Shell53Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell54 : weightedShellBall 2 21742 54 = fast59Shells 54 := by decide +kernel
+private abbrev fast59Shell54 : qB 2 21742 54 = qD 54 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell55 : weightedShellBall 2 21742 55 = fast59Shells 55 := by decide +kernel
+private abbrev fast59Shell55 : qB 2 21742 55 = qD 55 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell56 : weightedShellBall 2 21742 56 = fast59Shells 56 := by decide +kernel
+private abbrev fast59Shell56 : qB 2 21742 56 = qD 56 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell57 : weightedShellBall 2 21742 57 = fast59Shells 57 := by decide +kernel
+private abbrev fast59Shell57 : qB 2 21742 57 = qD 57 := by decide +kernel
 
-private def fast59Blocks58 : Fin 12 → Ball := ![⟨0,0,18600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
+private def qP : Fin 12 → Ball := ![⟨0,0,18600⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩,⟨0,0,0⟩]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block0 : fourCells 2 21742 58 0 = fast59Blocks58 0 := by decide +kernel
+private abbrev fast59Shell58Block0 : qA 2 21742 58 0 = qP 0 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block1 : fourCells 2 21742 58 1 = fast59Blocks58 1 := by decide +kernel
+private abbrev fast59Shell58Block1 : qA 2 21742 58 1 = qP 1 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block2 : fourCells 2 21742 58 2 = fast59Blocks58 2 := by decide +kernel
+private abbrev fast59Shell58Block2 : qA 2 21742 58 2 = qP 2 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block3 : fourCells 2 21742 58 3 = fast59Blocks58 3 := by decide +kernel
+private abbrev fast59Shell58Block3 : qA 2 21742 58 3 = qP 3 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block4 : fourCells 2 21742 58 4 = fast59Blocks58 4 := by decide +kernel
+private abbrev fast59Shell58Block4 : qA 2 21742 58 4 = qP 4 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block5 : fourCells 2 21742 58 5 = fast59Blocks58 5 := by decide +kernel
+private abbrev fast59Shell58Block5 : qA 2 21742 58 5 = qP 5 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block6 : fourCells 2 21742 58 6 = fast59Blocks58 6 := by decide +kernel
+private abbrev fast59Shell58Block6 : qA 2 21742 58 6 = qP 6 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block7 : fourCells 2 21742 58 7 = fast59Blocks58 7 := by decide +kernel
+private abbrev fast59Shell58Block7 : qA 2 21742 58 7 = qP 7 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block8 : fourCells 2 21742 58 8 = fast59Blocks58 8 := by decide +kernel
+private abbrev fast59Shell58Block8 : qA 2 21742 58 8 = qP 8 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block9 : fourCells 2 21742 58 9 = fast59Blocks58 9 := by decide +kernel
+private abbrev fast59Shell58Block9 : qA 2 21742 58 9 = qP 9 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block10 : fourCells 2 21742 58 10 = fast59Blocks58 10 := by decide +kernel
+private abbrev fast59Shell58Block10 : qA 2 21742 58 10 = qP 10 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58Block11 : fourCells 2 21742 58 11 = fast59Blocks58 11 := by decide +kernel
+private abbrev fast59Shell58Block11 : qA 2 21742 58 11 = qP 11 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell58 : weightedShellBall 2 21742 58 = fast59Shells 58 := by
-  apply shell_from_blocks 2 21742 58 fast59Blocks58 _ _ (by decide +kernel) (by decide +kernel)
+private abbrev fast59Shell58 : qB 2 21742 58 = qD 58 := by
+  apply qC 2 21742 58 qP _ _ (by decide +kernel) (by decide +kernel)
   intro b
   fin_cases b
   · exact fast59Shell58Block0
@@ -9884,10 +9884,10 @@ private abbrev fast59Shell58 : weightedShellBall 2 21742 58 = fast59Shells 58 :=
   · exact fast59Shell58Block11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell59 : weightedShellBall 2 21742 59 = fast59Shells 59 := by decide +kernel
+private abbrev fast59Shell59 : qB 2 21742 59 = qD 59 := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shell60 : weightedShellBall 2 21742 60 = fast59Shells 60 := by decide +kernel
+private abbrev fast59Shell60 : qB 2 21742 60 = qD 60 := by decide +kernel
 
 
 end A263979EndpointRuntime
@@ -9897,7 +9897,7 @@ namespace A263979EndpointRuntime
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
-private abbrev fast59Shells_correct : ∀ n : Fin 61, weightedShellBall 2 21742 n.val = fast59Shells n := by
+private abbrev fast59Shells_correct : ∀ n : Fin 61, qB 2 21742 n.val = qD n := by
   intro n
   fin_cases n
   · exact fast59Shell0
@@ -9965,7 +9965,7 @@ private abbrev fast59Shells_correct : ∀ n : Fin 61, weightedShellBall 2 21742 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 30000000 in
 private def endpointCert59 : endpointGuard 2 9 true := by
-  have h := endpointSum_eq_table 2 21742 fast59Shells fast59Shells_correct
+  have h := endpointSum_eq_table 2 21742 qD fast59Shells_correct
   unfold endpointGuard
   rw [show endpointMilli 2 9 true = 21742 by decide, h]
   decide +kernel

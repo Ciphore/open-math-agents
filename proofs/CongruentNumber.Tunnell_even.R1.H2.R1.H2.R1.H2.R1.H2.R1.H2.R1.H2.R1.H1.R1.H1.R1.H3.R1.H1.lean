@@ -297,24 +297,24 @@ abbrev FiniteIdeleGroupOf
     (F : Type*) [Field F] [Algebra R F] [IsFractionRing R F] :=
   Πʳ v : HeightOneSpectrum R,
     [(v.adicCompletion F)ˣ, (v.adicCompletionIntegers F).units]
-abbrev FiniteIdeleGroup :=
+abbrev qQ :=
   FiniteIdeleGroupOf (𝓞 K) K
 abbrev InfiniteIdeleGroup :=
   (NumberField.InfiniteAdeleRing K)ˣ
-abbrev IdeleGroup :=
-  InfiniteIdeleGroup K × FiniteIdeleGroup K
-namespace FiniteIdeleGroup
+abbrev qZ :=
+  InfiniteIdeleGroup K × qQ K
+namespace qQ
 variable {K}
 def component (v : HeightOneSpectrum (𝓞 K)) :
-    FiniteIdeleGroup K →* (v.adicCompletion K)ˣ where
+    qQ K →* (v.adicCompletion K)ˣ where
   toFun a := a v
   map_one' := rfl
   map_mul' _ _ := rfl
-end FiniteIdeleGroup
+end qQ
 namespace InfiniteIdeleGroup
 variable {K}
 end InfiniteIdeleGroup
-namespace IdeleGroup
+namespace qZ
 variable {K}
 def finiteEquivFiniteAdeleUnitsOf
   (R : Type*) [CommRing R] [IsDedekindDomain R]
@@ -328,18 +328,18 @@ def finiteEquivFiniteAdeleUnitsOf
     (𝓕 := Filter.cofinite)
     (fun v : HeightOneSpectrum R ↦ v.adicCompletion F)).symm
 def finiteComponent (v : HeightOneSpectrum (𝓞 K)) :
-    IdeleGroup K →* (v.adicCompletion K)ˣ :=
-  (FiniteIdeleGroup.component v).comp (MonoidHom.snd _ _)
+    qZ K →* (v.adicCompletion K)ˣ :=
+  (qQ.component v).comp (MonoidHom.snd _ _)
 def finiteEquivFiniteAdeleUnits :
-    FiniteIdeleGroup K ≃*
+    qQ K ≃*
       (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K)ˣ :=
   finiteEquivFiniteAdeleUnitsOf (𝓞 K) K
 def equivAdeleRingUnits :
-    IdeleGroup K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
+    qZ K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
   ((MulEquiv.refl (InfiniteIdeleGroup K)).prodCongr
       (finiteEquivFiniteAdeleUnits (K := K))).trans
     MulEquiv.prodUnits.symm
-end IdeleGroup
+end qZ
 end
 end
 section
@@ -347,7 +347,7 @@ open scoped NumberField RestrictedProduct WithZero
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace FiniteIdeleGroup
+namespace qQ
 def localOrder (v : HeightOneSpectrum (𝓞 K)) :
     (v.adicCompletion K)ˣ →* Multiplicative ℤ :=
   MonoidHom.mk'
@@ -386,11 +386,11 @@ theorem localOrder_eq_zero_iff (v : HeightOneSpectrum (𝓞 K))
   · intro h
     rw [h]
     rfl
-theorem finite_nonLocalUnits (a : FiniteIdeleGroup K) :
+theorem finite_nonLocalUnits (a : qQ K) :
     {v : HeightOneSpectrum (𝓞 K) |
       a v ∉ (v.adicCompletionIntegers K).units}.Finite :=
   Filter.eventually_cofinite.mp a.2
-def valuationVectorAdd (a : FiniteIdeleGroup K) :
+def valuationVectorAdd (a : qQ K) :
     HeightOneSpectrum (𝓞 K) →₀ ℤ :=
   Finsupp.onFinset (finite_nonLocalUnits a).toFinset
     (fun v => (localOrder v (a v)).toAdd) (fun v hv => by
@@ -398,7 +398,7 @@ def valuationVectorAdd (a : FiniteIdeleGroup K) :
       intro hmem
       exact hv ((localOrder_eq_zero_iff v (a v)).2 hmem))
 def valuationVector :
-    FiniteIdeleGroup K →* Multiplicative
+    qQ K →* Multiplicative
       (HeightOneSpectrum (𝓞 K) →₀ ℤ) :=
   MonoidHom.mk' (fun a => Multiplicative.ofAdd (valuationVectorAdd a))
     fun a b => by
@@ -407,7 +407,7 @@ def valuationVector :
       exact congrArg Multiplicative.toAdd
         (map_mul (localOrder v) (a v) (b v))
 @[simp]
-theorem valuationVector_apply (a : FiniteIdeleGroup K)
+theorem valuationVector_apply (a : qQ K)
     (v : HeightOneSpectrum (𝓞 K)) :
     (valuationVector a).toAdd v =
       (localOrder v (a v)).toAdd :=
@@ -440,7 +440,7 @@ theorem localOrder_chosenLocalOrderSection
   simp
 def valuationVectorSection
     (e : HeightOneSpectrum (𝓞 K) →₀ ℤ) :
-    FiniteIdeleGroup K :=
+    qQ K :=
   ⟨fun v => chosenLocalOrderSection v (e v), by
     filter_upwards [e.support.eventually_cofinite_notMem] with v hv
     apply (localOrder_eq_zero_iff v _).1
@@ -460,21 +460,21 @@ theorem valuationVector_surjective :
   intro e
   refine ⟨valuationVectorSection e.toAdd, ?_⟩
   exact valuationVector_valuationVectorSection e.toAdd
-end FiniteIdeleGroup
-abbrev FractionalIdealGroup (K : Type*) [Field K] [NumberField K] :=
+end qQ
+abbrev qS (K : Type*) [Field K] [NumberField K] :=
   (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ
-namespace FractionalIdealGroup
+namespace qS
 def prime (v : HeightOneSpectrum (𝓞 K)) :
-    FractionalIdealGroup K :=
+    qS K :=
   Units.mk0 (v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 K)) K)
     (FractionalIdeal.coeIdeal_ne_zero.mpr v.ne_bot)
 def primePowerHom (v : HeightOneSpectrum (𝓞 K)) :
-    Multiplicative ℤ →* FractionalIdealGroup K :=
+    Multiplicative ℤ →* qS K :=
   MonoidHom.mk' (fun n => prime v ^ n.toAdd) fun m n => by
     simp [zpow_add]
 def factorization :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ) →*
-      FractionalIdealGroup K :=
+      qS K :=
   MonoidHom.mk' (fun exps =>
       exps.toAdd.prod fun v n => primePowerHom v (Multiplicative.ofAdd n))
     fun a b => by
@@ -482,20 +482,20 @@ def factorization :
 @[simp]
 theorem factorization_val (exps :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ)) :
-    ((factorization exps : FractionalIdealGroup K) :
+    ((factorization exps : qS K) :
       FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       exps.toAdd.prod fun v n =>
         (v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) ^ n := by
   classical
   simp [factorization, primePowerHom, prime, Finsupp.prod]
-theorem finite_count_support (I : FractionalIdealGroup K) :
+theorem finite_count_support (I : qS K) :
     {v : HeightOneSpectrum (𝓞 K) |
       FractionalIdeal.count K v
         (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) ≠ 0}.Finite :=
   Filter.eventually_cofinite.mp
     (FractionalIdeal.finite_factors
       (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K))
-def countVector (I : FractionalIdealGroup K) :
+def countVector (I : qS K) :
     HeightOneSpectrum (𝓞 K) →₀ ℤ :=
   Finsupp.onFinset (finite_count_support I).toFinset
     (fun v => FractionalIdeal.count K v
@@ -504,7 +504,7 @@ def countVector (I : FractionalIdealGroup K) :
       rw [Set.Finite.mem_toFinset]
       exact hv)
 @[simp]
-theorem countVector_apply (I : FractionalIdealGroup K)
+theorem countVector_apply (I : qS K)
     (v : HeightOneSpectrum (𝓞 K)) :
     countVector I v =
       FractionalIdeal.count K v
@@ -515,12 +515,12 @@ theorem count_factorization (exps :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ))
     (v : HeightOneSpectrum (𝓞 K)) :
     FractionalIdeal.count K v
-      ((factorization exps : FractionalIdealGroup K) :
+      ((factorization exps : qS K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       exps.toAdd v := by
   rw [factorization_val]
   exact FractionalIdeal.count_finsuppProd K v exps.toAdd
-theorem ext_count {I J : FractionalIdealGroup K}
+theorem ext_count {I J : qS K}
     (h : ∀ v : HeightOneSpectrum (𝓞 K),
       FractionalIdeal.count K v
         (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
@@ -554,20 +554,20 @@ theorem factorization_surjective :
   exact countVector_apply I v
 def factorizationEquiv :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ) ≃*
-      FractionalIdealGroup K :=
+      qS K :=
   MulEquiv.ofBijective (factorization (K := K))
     ⟨factorization_injective, factorization_surjective⟩
-end FractionalIdealGroup
-namespace FiniteIdeleGroup
+end qS
+namespace qQ
 def fractionalIdeal :
-    FiniteIdeleGroup K →* FractionalIdealGroup K :=
-  (FractionalIdealGroup.factorizationEquiv (K := K)).toMonoidHom.comp
+    qQ K →* qS K :=
+  (qS.factorizationEquiv (K := K)).toMonoidHom.comp
     (valuationVector (K := K))
 theorem fractionalIdeal_surjective :
     Function.Surjective (fractionalIdeal (K := K)) :=
-  (FractionalIdealGroup.factorizationEquiv (K := K)).surjective.comp
+  (qS.factorizationEquiv (K := K)).surjective.comp
     valuationVector_surjective
-def integralSubgroup : Subgroup (FiniteIdeleGroup K) where
+def integralSubgroup : Subgroup (qQ K) where
   carrier := {a | ∀ v : HeightOneSpectrum (𝓞 K),
     a v ∈ (v.adicCompletionIntegers K).units}
   one_mem' v := (v.adicCompletionIntegers K).units.one_mem
@@ -584,7 +584,7 @@ theorem fractionalIdeal_ker :
         valuationVector a =
           (1 : Multiplicative
             (HeightOneSpectrum (𝓞 K) →₀ ℤ)) := by
-      apply (FractionalIdealGroup.factorizationEquiv
+      apply (qS.factorizationEquiv
         (K := K)).injective
       simpa [fractionalIdeal] using ha
     apply (localOrder_eq_zero_iff v (a v)).1
@@ -600,30 +600,30 @@ theorem fractionalIdeal_ker :
       rw [valuationVector_apply]
       exact (localOrder_eq_zero_iff v (a v)).2 (ha v)
     simp [fractionalIdeal, hv]
-end FiniteIdeleGroup
-namespace IdeleGroup
+end qQ
+namespace qZ
 def fractionalIdeal :
-    IdeleGroup K →* FractionalIdealGroup K :=
-  (FiniteIdeleGroup.fractionalIdeal (K := K)).comp
+    qZ K →* qS K :=
+  (qQ.fractionalIdeal (K := K)).comp
     (MonoidHom.snd _ _)
 theorem fractionalIdeal_surjective :
     Function.Surjective (fractionalIdeal (K := K)) := by
   intro I
   obtain ⟨a, rfl⟩ :=
-    FiniteIdeleGroup.fractionalIdeal_surjective (K := K) I
+    qQ.fractionalIdeal_surjective (K := K) I
   exact ⟨(1, a), rfl⟩
-def integralAtFinitePlaces : Subgroup (IdeleGroup K) :=
+def zu : Subgroup (qZ K) :=
   Subgroup.comap (MonoidHom.snd _ _)
-    (FiniteIdeleGroup.integralSubgroup (K := K))
+    (qQ.integralSubgroup (K := K))
 theorem fractionalIdeal_ker :
-    (fractionalIdeal (K := K)).ker = integralAtFinitePlaces := by
+    (fractionalIdeal (K := K)).ker = zu := by
   ext a
-  change FiniteIdeleGroup.fractionalIdeal a.2 = 1 ↔
-    a.2 ∈ FiniteIdeleGroup.integralSubgroup
+  change qQ.fractionalIdeal a.2 = 1 ↔
+    a.2 ∈ qQ.integralSubgroup
   rw [← MonoidHom.mem_ker,
-    FiniteIdeleGroup.fractionalIdeal_ker]
+    qQ.fractionalIdeal_ker]
 def idealClass :
-    IdeleGroup K →* ClassGroup (𝓞 K) :=
+    qZ K →* ClassGroup (𝓞 K) :=
   (ClassGroup.mk K).comp (fractionalIdeal (K := K))
 theorem idealClass_surjective :
     Function.Surjective (idealClass (K := K)) := by
@@ -632,7 +632,7 @@ theorem idealClass_surjective :
   | h I =>
       obtain ⟨a, ha⟩ := fractionalIdeal_surjective (K := K) I
       exact ⟨a, by simp [idealClass, ha]⟩
-end IdeleGroup
+end qZ
 end
 end
 section
@@ -640,8 +640,8 @@ open scoped NumberField
 open NumberField IsDedekindDomain
 noncomputable section
 variable (K : Type*) [Field K] [NumberField K]
-namespace IdeleGroup
-def principalIdele : Kˣ →* IdeleGroup K :=
+namespace qZ
+def principalIdele : Kˣ →* qZ K :=
   (equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
     (Units.map (algebraMap K (NumberField.AdeleRing (𝓞 K) K)))
 variable {K}
@@ -652,9 +652,9 @@ theorem finiteComponent_principalIdele
       (v.adicCompletion K)ˣ) : v.adicCompletion K) = (x : K) :=
   rfl
 variable (K)
-def principalSubgroup : Subgroup (IdeleGroup K) :=
+def principalSubgroup : Subgroup (qZ K) :=
   (principalIdele K).range
-end IdeleGroup
+end qZ
 end
 end
 section
@@ -662,11 +662,11 @@ open scoped NumberField RestrictedProduct WithZero
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace IdeleGroup
+namespace qZ
 theorem count_toPrincipalIdeal (x : Kˣ)
     (v : HeightOneSpectrum (𝓞 K)) :
     FractionalIdeal.count K v
-        ((toPrincipalIdeal (𝓞 K) K x : FractionalIdealGroup K) :
+        ((toPrincipalIdeal (𝓞 K) K x : qS K) :
           FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       -WithZero.log (v.valuation K (x : K)) := by
   obtain ⟨⟨n, d, hd⟩, hnd⟩ :=
@@ -701,16 +701,16 @@ theorem count_toPrincipalIdeal (x : Kˣ)
 theorem fractionalIdeal_principalIdele (x : Kˣ) :
     fractionalIdeal (principalIdele K x) =
       toPrincipalIdeal (𝓞 K) K x := by
-  apply FractionalIdealGroup.ext_count
+  apply qS.ext_count
   intro v
   rw [count_toPrincipalIdeal]
   change FractionalIdeal.count K v
-      (((FractionalIdealGroup.factorization (K := K))
-        (FiniteIdeleGroup.valuationVector
-          (principalIdele K x).2) : FractionalIdealGroup K) :
+      (((qS.factorization (K := K))
+        (qQ.valuationVector
+          (principalIdele K x).2) : qS K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       -WithZero.log (v.valuation K (x : K))
-  rw [FractionalIdealGroup.count_factorization]
+  rw [qS.count_factorization]
   change -WithZero.log
       (Valued.v (((principalIdele K x).2 v :
         (v.adicCompletion K)ˣ) : v.adicCompletion K)) =
@@ -719,7 +719,7 @@ theorem fractionalIdeal_principalIdele (x : Kˣ) :
       (v.adicCompletion K)ˣ) : v.adicCompletion K)) = (x : K) from rfl,
     HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
 theorem classGroup_mk_eq_one_iff
-    (I : FractionalIdealGroup K) :
+    (I : qS K) :
     ClassGroup.mk K I = 1 ↔
       I ∈ (toPrincipalIdeal (𝓞 K) K).range := by
   constructor
@@ -737,8 +737,8 @@ theorem idealClass_principalIdele (x : Kˣ) :
   rw [fractionalIdeal_principalIdele,
     classGroup_mk_eq_one_iff]
   exact ⟨x, rfl⟩
-def ordinaryIdealClassSubgroup : Subgroup (IdeleGroup K) :=
-  integralAtFinitePlaces (K := K) ⊔ principalSubgroup K
+def ordinaryIdealClassSubgroup : Subgroup (qZ K) :=
+  zu (K := K) ⊔ principalSubgroup K
 theorem ordinaryIdealClassSubgroup_eq_ker :
     ordinaryIdealClassSubgroup (K := K) =
       (idealClass (K := K)).ker := by
@@ -760,8 +760,8 @@ theorem ordinaryIdealClassSubgroup_eq_ker :
     change ClassGroup.mk K (fractionalIdeal a) = 1 at ha
     rw [classGroup_mk_eq_one_iff] at ha
     obtain ⟨x, hx⟩ := ha
-    let u : IdeleGroup K := a * (principalIdele K x)⁻¹
-    have hu : u ∈ integralAtFinitePlaces (K := K) := by
+    let u : qZ K := a * (principalIdele K x)⁻¹
+    have hu : u ∈ zu (K := K) := by
       rw [← fractionalIdeal_ker, MonoidHom.mem_ker]
       change fractionalIdeal
           (a * (principalIdele K x)⁻¹) = 1
@@ -771,7 +771,7 @@ theorem ordinaryIdealClassSubgroup_eq_ker :
     refine ⟨u, hu, principalIdele K x, ⟨x, rfl⟩, ?_⟩
     dsimp [u]
     group
-end IdeleGroup
+end qZ
 end
 end
 section
@@ -779,9 +779,9 @@ open scoped NumberField RestrictedProduct
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace FiniteIdeleGroup
+namespace qQ
 def supportedAt (S : Set (HeightOneSpectrum (𝓞 K))) :
-    Subgroup (FiniteIdeleGroup K) where
+    Subgroup (qQ K) where
   carrier := {a | ∀ v, v ∉ S →
     a v ∈ (v.adicCompletionIntegers K).units}
   one_mem' _ _ := Submonoid.one_mem _
@@ -795,12 +795,12 @@ theorem supportedAt_mono {S T : Set (HeightOneSpectrum (𝓞 K))}
   intro a ha v hv
   exact ha v (fun h => hv (hST h))
 theorem mem_supportedAt_nonLocalUnits
-    (a : FiniteIdeleGroup K) :
+    (a : qQ K) :
     a ∈ supportedAt (K := K)
       {v | a v ∉ (v.adicCompletionIntegers K).units} := by
   intro v hv
   simpa using hv
-theorem exists_finset_supportedAt (a : FiniteIdeleGroup K) :
+theorem exists_finset_supportedAt (a : qQ K) :
     ∃ S : Finset (HeightOneSpectrum (𝓞 K)),
       a ∈ supportedAt (K := K) (S : Set _) := by
   let T : Set (HeightOneSpectrum (𝓞 K)) :=
@@ -809,16 +809,16 @@ theorem exists_finset_supportedAt (a : FiniteIdeleGroup K) :
   exact ⟨hT.toFinset, by
     rw [Set.Finite.coe_toFinset]
     exact mem_supportedAt_nonLocalUnits a⟩
-end FiniteIdeleGroup
-namespace IdeleGroup
+end qQ
+namespace qZ
 def supportedAt (S : Set (HeightOneSpectrum (𝓞 K))) :
-    Subgroup (IdeleGroup K) :=
+    Subgroup (qZ K) :=
   Subgroup.comap (MonoidHom.snd _ _)
-    (FiniteIdeleGroup.supportedAt S)
+    (qQ.supportedAt S)
 @[simp]
 theorem mem_supportedAt_iff
     (S : Set (HeightOneSpectrum (𝓞 K)))
-    (a : IdeleGroup K) :
+    (a : qZ K) :
     a ∈ supportedAt (K := K) S ↔
       ∀ v, v ∉ S →
         a.2 v ∈ (v.adicCompletionIntegers K).units :=
@@ -827,28 +827,28 @@ theorem supportedAt_mono {S T : Set (HeightOneSpectrum (𝓞 K))}
     (hST : S ⊆ T) :
     supportedAt (K := K) S ≤ supportedAt (K := K) T :=
   Subgroup.comap_mono
-    (FiniteIdeleGroup.supportedAt_mono hST)
-theorem exists_finset_supportedAt (a : IdeleGroup K) :
+    (qQ.supportedAt_mono hST)
+theorem exists_finset_supportedAt (a : qZ K) :
     ∃ S : Finset (HeightOneSpectrum (𝓞 K)),
       a ∈ supportedAt (K := K) (S : Set _) :=
-  FiniteIdeleGroup.exists_finset_supportedAt a.2
+  qQ.exists_finset_supportedAt a.2
 theorem supportedAt_empty :
     supportedAt (K := K)
       (∅ : Set (HeightOneSpectrum (𝓞 K))) =
-      integralAtFinitePlaces (K := K) :=
+      zu (K := K) :=
   by
     ext a
     simp only [mem_supportedAt_iff, Set.mem_empty_iff_false,
       not_false_eq_true, forall_const]
     rfl
-end IdeleGroup
-abbrev SUnitGroup
+end qZ
+abbrev qD
     (S : Finset (HeightOneSpectrum (𝓞 K))) :=
   (S : Set (HeightOneSpectrum (𝓞 K))).unit K
 @[simp]
 theorem mem_SUnitGroup_iff
     (S : Finset (HeightOneSpectrum (𝓞 K))) (x : Kˣ) :
-    x ∈ SUnitGroup (K := K) S ↔
+    x ∈ qD (K := K) S ↔
       ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
         v.valuation K x = 1 :=
   Iff.rfl
@@ -859,7 +859,7 @@ noncomputable section
 open IsDedekindDomain
 open scoped NumberField nonZeroDivisors
 variable {K : Type*} [Field K] [NumberField K]
-namespace SUnitGroup
+namespace qD
 noncomputable def emptyEquivNumberFieldUnits :
     ((∅ : Set (HeightOneSpectrum (𝓞 K))).unit K) ≃* (𝓞 K)ˣ :=
   let eInteger :
@@ -880,7 +880,7 @@ noncomputable def emptyEquivNumberFieldUnits :
       (eInteger.trans eBot)
 noncomputable def fromNumberFieldUnits
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    (𝓞 K)ˣ →* SUnitGroup (K := K) S where
+    (𝓞 K)ˣ →* qD (K := K) S where
   toFun u :=
     ⟨((emptyEquivNumberFieldUnits (K := K)).symm u : Kˣ),
       fun v _ =>
@@ -899,21 +899,21 @@ theorem fromNumberFieldUnits_injective
   intro u v huv
   apply (emptyEquivNumberFieldUnits (K := K)).symm.injective
   ext
-  exact congrArg (fun x : SUnitGroup (K := K) S => ((x : Kˣ) : K)) huv
+  exact congrArg (fun x : qD (K := K) S => ((x : Kˣ) : K)) huv
 theorem torsion_eq_rootsOfUnity_range
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    CommGroup.torsion (SUnitGroup (K := K) S) =
+    CommGroup.torsion (qD (K := K) S) =
       Subgroup.map (fromNumberFieldUnits (K := K) S)
         (NumberField.Units.torsion K) := by
   ext x
   constructor
   · intro hx
     have hxfin : IsOfFinOrder x :=
-      (CommGroup.mem_torsion (G := SUnitGroup (K := K) S) x).mp hx
+      (CommGroup.mem_torsion (G := qD (K := K) S) x).mp hx
     obtain ⟨n, hnpos, hxpow⟩ := hxfin.exists_pow_eq_one
     have hxK : (((x : Kˣ) : K) ^ n) = 1 := by
       simpa using congrArg
-        (fun y : SUnitGroup (K := K) S => ((y : Kˣ) : K)) hxpow
+        (fun y : qD (K := K) S => ((y : Kˣ) : K)) hxpow
     let y : ((∅ : Set (HeightOneSpectrum (𝓞 K))).unit K) :=
       ⟨(x : Kˣ), fun v _ => by
         have hvpow :
@@ -939,14 +939,14 @@ theorem torsion_eq_rootsOfUnity_range
       rw [MulEquiv.symm_apply_apply]
   · rintro ⟨u, hu, rfl⟩
     exact (CommGroup.mem_torsion
-      (G := SUnitGroup (K := K) S)
+      (G := qD (K := K) S)
       (fromNumberFieldUnits (K := K) S u)).2
         ((fromNumberFieldUnits (K := K) S).isOfFinOrder
           ((CommGroup.mem_torsion (G := (𝓞 K)ˣ) u).1 hu))
 section DivisorMap
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 noncomputable def divisorCoordinate
-    (x : SUnitGroup (K := K) S) (v : S) : ℤ :=
+    (x : qD (K := K) S) (v : S) : ℤ :=
   FractionalIdeal.count K (v : HeightOneSpectrum (𝓞 K))
     (FractionalIdeal.spanSingleton (𝓞 K)⁰ ((x : Kˣ) : K))
 theorem valuation_mk'_eq_exp_neg_count
@@ -1018,13 +1018,13 @@ theorem valuation_eq_one_iff_count_eq_zero
   · intro h
     simp [h]
 theorem divisorCoordinate_eq_zero_iff
-    (x : SUnitGroup (K := K) S) (v : S) :
+    (x : qD (K := K) S) (v : S) :
     divisorCoordinate (K := K) S x v = 0 ↔
       (v : HeightOneSpectrum (𝓞 K)).valuation K ((x : Kˣ) : K) = 1 := by
   exact (valuation_eq_one_iff_count_eq_zero
     (K := K) (x : Kˣ) (v : HeightOneSpectrum (𝓞 K))).symm
 theorem divisorCoordinate_mul
-    (x y : SUnitGroup (K := K) S) (v : S) :
+    (x y : qD (K := K) S) (v : S) :
     divisorCoordinate (K := K) S (x * y) v =
       divisorCoordinate (K := K) S x v +
         divisorCoordinate (K := K) S y v := by
@@ -1046,7 +1046,7 @@ theorem divisorCoordinate_one (v : S) :
     divisorCoordinate (K := K) S 1 v = 0 := by
   simp [divisorCoordinate, FractionalIdeal.count_one]
 noncomputable def divisor :
-    Additive (SUnitGroup (K := K) S) →+
+    Additive (qD (K := K) S) →+
       (S → ℤ) where
   toFun x v := divisorCoordinate (K := K) S (Additive.toMul x) v
   map_zero' := by
@@ -1057,11 +1057,11 @@ noncomputable def divisor :
     exact divisorCoordinate_mul (K := K) S
       (Additive.toMul x) (Additive.toMul y) v
 noncomputable def divisorLinearMap :
-    Additive (SUnitGroup (K := K) S) →ₗ[ℤ] (S → ℤ) :=
+    Additive (qD (K := K) S) →ₗ[ℤ] (S → ℤ) :=
   (divisor (K := K) S).toIntLinearMap
 noncomputable def fromNumberFieldUnitsLinearMap :
     Additive (𝓞 K)ˣ →ₗ[ℤ]
-      Additive (SUnitGroup (K := K) S) :=
+      Additive (qD (K := K) S) :=
   (MonoidHom.toAdditive
     (fromNumberFieldUnits (K := K) S)).toIntLinearMap
 theorem fromNumberFieldUnitsLinearMap_injective :
@@ -1071,12 +1071,12 @@ theorem fromNumberFieldUnitsLinearMap_injective :
   exact fromNumberFieldUnits_injective (K := K) S
     (congrArg Additive.toMul hxy)
 theorem valuation_eq_one_of_mem_ker_divisorLinearMap
-    {x : Additive (SUnitGroup (K := K) S)}
+    {x : Additive (qD (K := K) S)}
     (hx : x ∈ LinearMap.ker (divisorLinearMap (K := K) S))
     (v : HeightOneSpectrum (𝓞 K)) :
     v.valuation K
       ((((Additive.toMul x :
-        SUnitGroup (K := K) S) : Kˣ) : K)) = 1 := by
+        qD (K := K) S) : Kˣ) : K)) = 1 := by
   by_cases hv : v ∈ S
   · let vv : S := ⟨v, hv⟩
     apply (divisorCoordinate_eq_zero_iff (K := K) S
@@ -1086,16 +1086,16 @@ theorem valuation_eq_one_of_mem_ker_divisorLinearMap
       LinearMap.mem_ker.mp hx
     simpa [divisorLinearMap, divisor] using congrFun hxzero vv
   · exact (Additive.toMul x :
-      SUnitGroup (K := K) S).property v hv
+      qD (K := K) S).property v hv
 noncomputable def kerDivisorToEmptySUnits
     (x : LinearMap.ker (divisorLinearMap (K := K) S)) :
     ((∅ : Set (HeightOneSpectrum (𝓞 K))).unit K) :=
-  ⟨((Additive.toMul (x : Additive (SUnitGroup (K := K) S)) :
-      SUnitGroup (K := K) S) : Kˣ),
+  ⟨((Additive.toMul (x : Additive (qD (K := K) S)) :
+      qD (K := K) S) : Kˣ),
     fun v _ =>
       valuation_eq_one_of_mem_ker_divisorLinearMap
         (K := K) S x.property v⟩
-theorem range_fromNumberFieldUnitsLinearMap_eq_ker_divisorLinearMap :
+theorem zJ :
     LinearMap.range (fromNumberFieldUnitsLinearMap (K := K) S) =
       LinearMap.ker (divisorLinearMap (K := K) S) := by
   ext x
@@ -1119,7 +1119,7 @@ theorem range_fromNumberFieldUnitsLinearMap_eq_ker_divisorLinearMap :
     apply Subtype.ext
     change
       ((emptyEquivNumberFieldUnits (K := K)).symm u : Kˣ) =
-        ((Additive.toMul x : SUnitGroup (K := K) S) : Kˣ)
+        ((Additive.toMul x : qD (K := K) S) : Kˣ)
     dsimp [u]
     rw [MulEquiv.symm_apply_apply]
     rfl
@@ -1195,7 +1195,7 @@ private theorem spanSingleton_primePowerGenerator (v : S) :
     span_primePowerGenerator (K := K) S v,
     FractionalIdeal.coeIdeal_pow]
 private noncomputable def primePowerSUnit (v : S) :
-    SUnitGroup (K := K) S :=
+    qD (K := K) S :=
   ⟨Units.mk0
       (algebraMap (𝓞 K) K (primePowerGenerator (K := K) S v))
       ((map_ne_zero_iff (algebraMap (𝓞 K) K)
@@ -1293,7 +1293,7 @@ theorem finrank_divisor_range :
   · simpa using
       (divisorRangeVector_linearIndependent (K := K) S).fintype_card_le_finrank
 theorem moduleFinite :
-    Module.Finite ℤ (Additive (SUnitGroup (K := K) S)) := by
+    Module.Finite ℤ (Additive (qD (K := K) S)) := by
   let : Module.Finite ℤ (S → ℤ) := inferInstance
   have : Module.Finite ℤ
       (LinearMap.range (divisorLinearMap (K := K) S)) :=
@@ -1307,7 +1307,7 @@ theorem moduleFinite :
     exact IsNoetherian.noetherian
       (LinearMap.range (divisorLinearMap (K := K) S))
   · rw [inf_of_le_right le_top,
-      ← range_fromNumberFieldUnitsLinearMap_eq_ker_divisorLinearMap
+      ← zJ
         (K := K) S]
     exact Submodule.fg_range
       (fromNumberFieldUnitsLinearMap (K := K) S)
@@ -1322,7 +1322,7 @@ theorem finrank_divisor_ker :
           (LinearMap.range
             (fromNumberFieldUnitsLinearMap (K := K) S)) :=
       (LinearEquiv.ofEq _ _
-        (range_fromNumberFieldUnitsLinearMap_eq_ker_divisorLinearMap
+        (zJ
           (K := K) S).symm).finrank_eq
     _ = Module.finrank ℤ (Additive (𝓞 K)ˣ) :=
       (LinearEquiv.ofInjective
@@ -1331,10 +1331,10 @@ theorem finrank_divisor_ker :
     _ = NumberField.Units.rank K :=
       NumberField.Units.finrank_eq K
 theorem finrank :
-    Module.finrank ℤ (Additive (SUnitGroup (K := K) S)) =
+    Module.finrank ℤ (Additive (qD (K := K) S)) =
       NumberField.Units.rank K + S.card := by
   let : Module.Finite ℤ
-      (Additive (SUnitGroup (K := K) S)) :=
+      (Additive (qD (K := K) S)) :=
     moduleFinite (K := K) S
   let : Module.Finite ℤ (S → ℤ) := inferInstance
   let : Module.Finite ℤ
@@ -1348,7 +1348,7 @@ theorem finrank :
       (IsNoetherian.noetherian
         (LinearMap.ker (divisorLinearMap (K := K) S)))
   have hrank :
-      Module.rank ℤ (Additive (SUnitGroup (K := K) S)) =
+      Module.rank ℤ (Additive (qD (K := K) S)) =
         Module.rank ℤ
             (LinearMap.range (divisorLinearMap (K := K) S)) +
           Module.rank ℤ
@@ -1361,7 +1361,7 @@ theorem finrank :
     exact h
   have hcard :
       (Module.finrank ℤ
-          (Additive (SUnitGroup (K := K) S)) : Cardinal) =
+          (Additive (qD (K := K) S)) : Cardinal) =
         (Module.finrank ℤ
             (LinearMap.range (divisorLinearMap (K := K) S)) : Cardinal) +
           (Module.finrank ℤ
@@ -1372,7 +1372,7 @@ theorem finrank :
   rw [← Nat.cast_inj (R := Cardinal), Nat.cast_add]
   calc
     (Module.finrank ℤ
-        (Additive (SUnitGroup (K := K) S)) : Cardinal) =
+        (Additive (qD (K := K) S)) : Cardinal) =
       (Module.finrank ℤ
           (LinearMap.range (divisorLinearMap (K := K) S)) : Cardinal) +
         (Module.finrank ℤ
@@ -1385,7 +1385,7 @@ theorem finrank :
     _ = (NumberField.Units.rank K : Cardinal) +
         (S.card : Cardinal) := by rw [add_comm]
 end Rank
-end SUnitGroup
+end qD
 end
 end
 section
@@ -1393,12 +1393,12 @@ noncomputable section
 open IsDedekindDomain Module
 open scoped Classical NumberField nonZeroDivisors
 variable {K : Type*} [Field K] [NumberField K]
-namespace SUnitGroup
+namespace qD
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 abbrev ReducedLogSpace :=
   NumberField.Units.dirichletUnitTheorem.logSpace K × (S → ℝ)
 noncomputable def reducedLog :
-    Additive (SUnitGroup (K := K) S) →+
+    Additive (qD (K := K) S) →+
       ReducedLogSpace (K := K) S where
   toFun x :=
     (fun w =>
@@ -1406,7 +1406,7 @@ noncomputable def reducedLog :
         Real.log
           (w.1
             (((Additive.toMul x :
-              SUnitGroup (K := K) S) : Kˣ) : K)),
+              qD (K := K) S) : Kˣ) : K)),
       fun v =>
         (divisorCoordinate (K := K) S
           (Additive.toMul x) v : ℝ))
@@ -1434,7 +1434,7 @@ noncomputable def reducedLog :
         divisorCoordinate_mul (K := K) S
           (Additive.toMul x) (Additive.toMul y) v
 noncomputable def reducedLogLinearMap :
-    Additive (SUnitGroup (K := K) S) →ₗ[ℤ]
+    Additive (qD (K := K) S) →ₗ[ℤ]
       ReducedLogSpace (K := K) S :=
   (reducedLog (K := K) S).toIntLinearMap
 section FullLogarithmicSpace
@@ -1442,33 +1442,33 @@ end FullLogarithmicSpace
 section Decomposition
 def logRank : ℕ :=
   Fintype.card (NumberField.InfinitePlace K) + S.card - 1
-abbrev RootsOfUnityAdditive :=
+abbrev qj :=
   (NumberField.Units.torsion K).toAddSubgroup.toIntSubmodule
-abbrev TorsionAdditive :=
+abbrev qw :=
   Submodule.torsion ℤ
-    (Additive (SUnitGroup (K := K) S))
+    (Additive (qD (K := K) S))
 theorem torsionAdditive_eq :
-    TorsionAdditive (K := K) S =
+    qw (K := K) S =
       (AddCommGroup.torsion
         (Additive
-          (SUnitGroup (K := K) S))).toIntSubmodule := by
+          (qD (K := K) S))).toIntSubmodule := by
   apply Submodule.toAddSubgroup_injective
   rw [Submodule.torsion_int,
     AddSubgroup.toIntSubmodule_toAddSubgroup]
 abbrev FreeQuotient :=
-  Additive (SUnitGroup (K := K) S) ⧸
-    TorsionAdditive (K := K) S
+  Additive (qD (K := K) S) ⧸
+    qw (K := K) S
 local instance instModuleFinite_additiveSUnit :
-    Module.Finite ℤ (Additive (SUnitGroup (K := K) S)) :=
+    Module.Finite ℤ (Additive (qD (K := K) S)) :=
   moduleFinite (K := K) S
 local instance instModule_freeQuotient :
     Module ℤ (FreeQuotient (K := K) S) :=
   Submodule.Quotient.module
-    (TorsionAdditive (K := K) S)
+    (qw (K := K) S)
 local instance instModuleFinite_freeQuotient :
     Module.Finite ℤ (FreeQuotient (K := K) S) :=
   Module.Finite.quotient ℤ
-    (TorsionAdditive (K := K) S)
+    (qw (K := K) S)
 local instance instModuleFree_freeQuotient :
     Module.Free ℤ (FreeQuotient (K := K) S) :=
   Module.free_of_finite_type_torsion_free'
@@ -1478,7 +1478,7 @@ theorem finrank_freeQuotient :
   calc
     Module.finrank ℤ (FreeQuotient (K := K) S) =
         Module.finrank ℤ
-          (Additive (SUnitGroup (K := K) S)) := by
+          (Additive (qD (K := K) S)) := by
       exact finrank_quotient_eq_of_le_torsion le_rfl
     _ = NumberField.Units.rank K + S.card :=
       finrank (K := K) S
@@ -1502,14 +1502,14 @@ noncomputable def basisFreeQuotient :
         finrank_freeQuotient (K := K) S,
         Fintype.card_fin])
 noncomputable def rootsOfUnityEquivTorsion :
-    RootsOfUnityAdditive (K := K) ≃ₗ[ℤ]
-      TorsionAdditive (K := K) S := by
+    qj (K := K) ≃ₗ[ℤ]
+      qw (K := K) S := by
   let f :
-      RootsOfUnityAdditive (K := K) →ₗ[ℤ]
-        TorsionAdditive (K := K) S :=
+      qj (K := K) →ₗ[ℤ]
+        qw (K := K) S :=
     ((fromNumberFieldUnitsLinearMap (K := K) S).domRestrict
-      (RootsOfUnityAdditive (K := K))).codRestrict
-        (TorsionAdditive (K := K) S) fun u => by
+      (qj (K := K))).codRestrict
+        (qw (K := K) S) fun u => by
           rw [torsionAdditive_eq (K := K) S]
           change
             Additive.toMul
@@ -1517,7 +1517,7 @@ noncomputable def rootsOfUnityEquivTorsion :
                   (u :
                     Additive (𝓞 K)ˣ)) ∈
               CommGroup.torsion
-                (SUnitGroup (K := K) S)
+                (qD (K := K) S)
           rw [torsion_eq_rootsOfUnity_range (K := K) S]
           refine
             ⟨Additive.toMul
@@ -1533,28 +1533,28 @@ noncomputable def rootsOfUnityEquivTorsion :
   · intro y
     have hyadd :
         (y :
-          Additive (SUnitGroup (K := K) S)) ∈
+          Additive (qD (K := K) S)) ∈
           AddCommGroup.torsion
-            (Additive (SUnitGroup (K := K) S)) := by
+            (Additive (qD (K := K) S)) := by
       have hy' :
           (y :
-            Additive (SUnitGroup (K := K) S)) ∈
+            Additive (qD (K := K) S)) ∈
             (AddCommGroup.torsion
               (Additive
-                (SUnitGroup (K := K) S))).toIntSubmodule := by
+                (qD (K := K) S))).toIntSubmodule := by
         rw [← torsionAdditive_eq (K := K) S]
         exact y.property
       exact hy'
     have hy :
         Additive.toMul
             (y :
-              Additive (SUnitGroup (K := K) S)) ∈
+              Additive (qD (K := K) S)) ∈
           CommGroup.torsion
-            (SUnitGroup (K := K) S) :=
+            (qD (K := K) S) :=
       hyadd
     rw [torsion_eq_rootsOfUnity_range (K := K) S] at hy
     obtain ⟨u, hu, huy⟩ := hy
-    let x : RootsOfUnityAdditive (K := K) :=
+    let x : qj (K := K) :=
       ⟨Additive.ofMul u, hu⟩
     refine ⟨x, ?_⟩
     apply Subtype.ext
@@ -1562,49 +1562,49 @@ noncomputable def rootsOfUnityEquivTorsion :
     exact huy
 private noncomputable def torsionQuotientSection :
     FreeQuotient (K := K) S →ₗ[ℤ]
-      Additive (SUnitGroup (K := K) S) :=
+      Additive (qD (K := K) S) :=
   (Module.projective_lifting_property
-    (TorsionAdditive (K := K) S).mkQ
+    (qw (K := K) S).mkQ
     LinearMap.id
-    (TorsionAdditive (K := K) S).mkQ_surjective).choose
+    (qw (K := K) S).mkQ_surjective).choose
 private theorem torsionQuotientSection_spec :
-    (TorsionAdditive (K := K) S).mkQ.comp
+    (qw (K := K) S).mkQ.comp
         (torsionQuotientSection (K := K) S) =
       LinearMap.id :=
   (Module.projective_lifting_property
-    (TorsionAdditive (K := K) S).mkQ
+    (qw (K := K) S).mkQ
     LinearMap.id
-    (TorsionAdditive (K := K) S).mkQ_surjective).choose_spec
+    (qw (K := K) S).mkQ_surjective).choose_spec
 private noncomputable def torsionProdFreeQuotientEquiv :
-    Additive (SUnitGroup (K := K) S) ≃ₗ[ℤ]
-      TorsionAdditive (K := K) S ×
+    Additive (qD (K := K) S) ≃ₗ[ℤ]
+      qw (K := K) S ×
         FreeQuotient (K := K) S :=
   (lequivProdOfRightSplitExact
-    (TorsionAdditive (K := K) S).injective_subtype
+    (qw (K := K) S).injective_subtype
     (by
       rw [Submodule.range_subtype, Submodule.ker_mkQ])
     (torsionQuotientSection_spec (K := K) S)).symm
 noncomputable def decompositionLinearEquiv :
-    Additive (SUnitGroup (K := K) S) ≃ₗ[ℤ]
-      RootsOfUnityAdditive (K := K) ×
+    Additive (qD (K := K) S) ≃ₗ[ℤ]
+      qj (K := K) ×
         (Fin (logRank (K := K) S) →₀ ℤ) :=
   (torsionProdFreeQuotientEquiv (K := K) S).trans
     ((rootsOfUnityEquivTorsion (K := K) S).symm.prodCongr
       (basisFreeQuotient (K := K) S).repr)
 noncomputable def multiplicativeRootsOfUnityEquiv :
-    Multiplicative (RootsOfUnityAdditive (K := K)) ≃*
+    Multiplicative (qj (K := K)) ≃*
       NumberField.Units.torsion K where
   toFun x :=
     ⟨Additive.toMul
       ((Multiplicative.toAdd x :
-        RootsOfUnityAdditive (K := K)) :
+        qj (K := K)) :
         Additive (𝓞 K)ˣ),
       (Multiplicative.toAdd x :
-        RootsOfUnityAdditive (K := K)).property⟩
+        qj (K := K)).property⟩
   invFun u :=
     Multiplicative.ofAdd
       (⟨Additive.ofMul (u : (𝓞 K)ˣ), u.property⟩ :
-        RootsOfUnityAdditive (K := K))
+        qj (K := K))
   left_inv x := by
     rfl
   right_inv u := by
@@ -1612,7 +1612,7 @@ noncomputable def multiplicativeRootsOfUnityEquiv :
   map_mul' x y := by
     rfl
 noncomputable def decomposition :
-    SUnitGroup (K := K) S ≃*
+    qD (K := K) S ≃*
       NumberField.Units.torsion K ×
         Multiplicative
           (Fin (logRank (K := K) S) →₀ ℤ) :=
@@ -1620,12 +1620,12 @@ noncomputable def decomposition :
       (decompositionLinearEquiv
         (K := K) S).toAddEquiv).trans
     (((MulEquiv.prodMultiplicative
-        (RootsOfUnityAdditive (K := K))
+        (qj (K := K))
         (Fin (logRank (K := K) S) →₀ ℤ)) :
         Multiplicative
-            (RootsOfUnityAdditive (K := K) ×
+            (qj (K := K) ×
               (Fin (logRank (K := K) S) →₀ ℤ)) ≃*
-          Multiplicative (RootsOfUnityAdditive (K := K)) ×
+          Multiplicative (qj (K := K)) ×
             Multiplicative
               (Fin (logRank (K := K) S) →₀ ℤ)).trans
       ((multiplicativeRootsOfUnityEquiv
@@ -1634,7 +1634,7 @@ noncomputable def decomposition :
             (Multiplicative
               (Fin (logRank (K := K) S) →₀ ℤ)))))
 end Decomposition
-end SUnitGroup
+end qD
 end
 end
 section
@@ -1642,37 +1642,37 @@ open scoped NumberField
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace IdeleGroup
-private def classRepresentative (c : ClassGroup (𝓞 K)) :
-    IdeleGroup K :=
+namespace qZ
+private def zy (c : ClassGroup (𝓞 K)) :
+    qZ K :=
   Classical.choose (idealClass_surjective (K := K) c)
 @[simp]
 private theorem idealClass_classRepresentative
     (c : ClassGroup (𝓞 K)) :
-    idealClass (classRepresentative (K := K) c) = c :=
+    idealClass (zy (K := K) c) = c :=
   Classical.choose_spec (idealClass_surjective (K := K) c)
 private def classRepresentativeSupport (c : ClassGroup (𝓞 K)) :
     Finset (HeightOneSpectrum (𝓞 K)) :=
   Classical.choose
     (exists_finset_supportedAt
-      (classRepresentative (K := K) c))
+      (zy (K := K) c))
 private theorem classRepresentative_mem_support
     (c : ClassGroup (𝓞 K)) :
-    classRepresentative (K := K) c ∈
+    zy (K := K) c ∈
       supportedAt (K := K)
         (classRepresentativeSupport (K := K) c : Set _) :=
   Classical.choose_spec
     (exists_finset_supportedAt
-      (classRepresentative (K := K) c))
-def sufficientlyLargeFiniteSet :
+      (zy (K := K) c))
+def zL :
     Finset (HeightOneSpectrum (𝓞 K)) := by
   classical
   exact Finset.univ.biUnion (classRepresentativeSupport (K := K))
 private theorem classRepresentative_mem_sufficientlyLarge
     (c : ClassGroup (𝓞 K)) :
-    classRepresentative (K := K) c ∈
+    zy (K := K) c ∈
       supportedAt (K := K)
-        (sufficientlyLargeFiniteSet (K := K) : Set _) := by
+        (zL (K := K) : Set _) := by
   classical
   apply supportedAt_mono
     (S := (classRepresentativeSupport (K := K) c : Set _))
@@ -1683,20 +1683,20 @@ private theorem classRepresentative_mem_sufficientlyLarge
 theorem idealClass_surjective_on_sufficientlyLarge :
     ∀ c : ClassGroup (𝓞 K),
       ∃ a ∈ supportedAt (K := K)
-          (sufficientlyLargeFiniteSet (K := K) : Set _),
+          (zL (K := K) : Set _),
         idealClass a = c := by
   intro c
-  exact ⟨classRepresentative (K := K) c,
+  exact ⟨zy (K := K) c,
     classRepresentative_mem_sufficientlyLarge (K := K) c,
     idealClass_classRepresentative (K := K) c⟩
 theorem supportedAt_sup_principalSubgroup_eq_top :
     supportedAt (K := K)
-        (sufficientlyLargeFiniteSet (K := K) : Set _) ⊔
+        (zL (K := K) : Set _) ⊔
       principalSubgroup K = ⊤ := by
   let S : Set (HeightOneSpectrum (𝓞 K)) :=
-    (sufficientlyLargeFiniteSet (K := K) : Set _)
+    (zL (K := K) : Set _)
   have hintegral :
-      integralAtFinitePlaces (K := K) ≤ supportedAt (K := K) S := by
+      zu (K := K) ≤ supportedAt (K := K) S := by
     rw [← supportedAt_empty (K := K)]
     exact supportedAt_mono (K := K) (Set.empty_subset S)
   have hkernel :
@@ -1722,7 +1722,7 @@ theorem supportedAt_sup_principalSubgroup_eq_top :
     Subgroup.mem_sup_left hrS
   convert Subgroup.mul_mem _ hquot' hr' using 1
   group
-end IdeleGroup
+end qZ
 end
 end
 section
@@ -1803,50 +1803,50 @@ def nthRootsSubgroup (n : ℕ) : Subgroup Lˣ where
 end TorsionSubgroups
 section RootQuotients
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
-def rootQuotient (β : Lˣ) (σ : Gal(L/K)) : Lˣ :=
+def qR (β : Lˣ) (σ : Gal(L/K)) : Lˣ :=
   σ • β / β
 @[simp] theorem rootQuotient_one (β : Lˣ) :
-    rootQuotient (K := K) (L := L) β 1 = 1 := by
-  simp [rootQuotient]
+    qR (K := K) (L := L) β 1 = 1 := by
+  simp [qR]
 @[simp] theorem rootQuotient_mul_right (β : Lˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) β σ * β = σ • β := by
-  simp [rootQuotient]
+    qR (K := K) (L := L) β σ * β = σ • β := by
+  simp [qR]
 @[simp] theorem rootQuotient_algebraMap_unit (u : Kˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) (Units.map (algebraMap K L).toMonoidHom u) σ = 1 := by
-  unfold rootQuotient
+    qR (K := K) (L := L) (Units.map (algebraMap K L).toMonoidHom u) σ = 1 := by
+  unfold qR
   ext
   simp
 theorem rootQuotient_mul_root (u v : Lˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) (u * v) σ =
-      rootQuotient (K := K) (L := L) u σ *
-        rootQuotient (K := K) (L := L) v σ := by
-  simp [rootQuotient, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
-theorem rootQuotient_eq_one_iff (β : Lˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) β σ = 1 ↔ σ • β = β := by
-  unfold rootQuotient
+    qR (K := K) (L := L) (u * v) σ =
+      qR (K := K) (L := L) u σ *
+        qR (K := K) (L := L) v σ := by
+  simp [qR, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+theorem zU (β : Lˣ) (σ : Gal(L/K)) :
+    qR (K := K) (L := L) β σ = 1 ↔ σ • β = β := by
+  unfold qR
   exact div_eq_one
 theorem rootQuotient_mul (β : Lˣ) (σ τ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) β (σ * τ) =
-      σ • rootQuotient (K := K) (L := L) β τ *
-        rootQuotient (K := K) (L := L) β σ := by
-  rw [rootQuotient]
+    qR (K := K) (L := L) β (σ * τ) =
+      σ • qR (K := K) (L := L) β τ *
+        qR (K := K) (L := L) β σ := by
+  rw [qR]
   rw [mul_smul]
-  simp [rootQuotient, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+  simp [qR, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
 theorem rootQuotient_div (u v : Lˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) (u / v) σ =
-      rootQuotient (K := K) (L := L) u σ /
-        rootQuotient (K := K) (L := L) v σ := by
-  simp [rootQuotient, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+    qR (K := K) (L := L) (u / v) σ =
+      qR (K := K) (L := L) u σ /
+        qR (K := K) (L := L) v σ := by
+  simp [qR, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
 theorem rootQuotient_changeRoot (u v : Lˣ) (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) u σ /
-        rootQuotient (K := K) (L := L) v σ =
-      rootQuotient (K := K) (L := L) (u / v) σ := by
+    qR (K := K) (L := L) u σ /
+        qR (K := K) (L := L) v σ =
+      qR (K := K) (L := L) (u / v) σ := by
   exact (rootQuotient_div (K := K) (L := L) u v σ).symm
-theorem rootQuotient_pow_eq_one_of_pow_fixed
+theorem zg
     {n : ℕ} {β : Lˣ} (hβ : ∀ σ : Gal(L/K), σ • (β ^ n) = β ^ n)
     (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) β σ ^ n = 1 := by
-  unfold rootQuotient
+    qR (K := K) (L := L) β σ ^ n = 1 := by
+  unfold qR
   apply div_pow_eq_one_of_pow_eq_pow
   exact (map_pow (MulDistribMulAction.toMonoidHom Lˣ σ) β n).symm.trans (hβ σ)
 end RootQuotients
@@ -1869,7 +1869,7 @@ theorem div_pow_eq_one_of_same_image
     (u / v) ^ (n : ℕ) = 1 := by
   exact div_pow_eq_one_of_pow_eq_pow (n := (n : ℕ)) (hu.trans hv.symm)
 def rootCocycle (a : D.carrier) (σ : Gal(L/K)) : Lˣ :=
-  rootQuotient (K := K) (L := L) (D.root a) σ
+  qR (K := K) (L := L) (D.root a) σ
 @[simp] theorem rootCocycle_one (a : D.carrier) :
     D.rootCocycle a 1 = 1 := by
   simp [rootCocycle]
@@ -1884,7 +1884,7 @@ theorem rootCocycle_mul (a : D.carrier) (σ τ : Gal(L/K)) :
   simp
 theorem rootCocycle_pow_eq_one (a : D.carrier) (σ : Gal(L/K)) :
     D.rootCocycle a σ ^ (n : ℕ) = 1 := by
-  refine rootQuotient_pow_eq_one_of_pow_fixed (K := K) (L := L)
+  refine zg (K := K) (L := L)
       (β := D.root a) ?_ σ
   intro τ
   rw [D.root_pow_eq_map]
@@ -1894,14 +1894,14 @@ theorem rootQuotient_eq_rootCocycle_of_same_pow
     {u : Lˣ} (a : D.carrier)
     (hu : u ^ (n : ℕ) = Units.map (algebraMap K L).toMonoidHom a.1)
     (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) u σ = D.rootCocycle a σ := by
+    qR (K := K) (L := L) u σ = D.rootCocycle a σ := by
   have hpow : (u / D.root a) ^ (n : ℕ) = 1 := by
     exact D.div_pow_eq_one_of_same_image a hu (D.root_pow_eq_map a)
   have hfixed_delta : σ • (u / D.root a) = u / D.root a :=
     hfixed σ (u / D.root a) hpow
-  have hquot_one : rootQuotient (K := K) (L := L) (u / D.root a) σ = 1 :=
-    (rootQuotient_eq_one_iff (K := K) (L := L) (u / D.root a) σ).2 hfixed_delta
-  have hdiv_one : rootQuotient (K := K) (L := L) u σ / D.rootCocycle a σ = 1 := by
+  have hquot_one : qR (K := K) (L := L) (u / D.root a) σ = 1 :=
+    (zU (K := K) (L := L) (u / D.root a) σ).2 hfixed_delta
+  have hdiv_one : qR (K := K) (L := L) u σ / D.rootCocycle a σ = 1 := by
     rw [rootCocycle, rootQuotient_changeRoot]
     exact hquot_one
   exact div_eq_one.mp hdiv_one
@@ -1926,7 +1926,7 @@ theorem rootCharacter_eq_of_same_pow
     {u : Lˣ} (a : D.carrier)
     (hu : u ^ (n : ℕ) = Units.map (algebraMap K L).toMonoidHom a.1)
     (σ : Gal(L/K)) :
-    rootQuotient (K := K) (L := L) u σ = D.rootCharacter a hfixed σ := by
+    qR (K := K) (L := L) u σ = D.rootCharacter a hfixed σ := by
   rw [D.rootCharacter_apply]
   exact D.rootQuotient_eq_rootCocycle_of_same_pow hfixed a hu σ
 theorem rootCharacter_pow_eq_one (a : D.carrier)
@@ -2048,9 +2048,9 @@ theorem ker_kummerCharacterWithoutSection_eq_ambientNthPowers
         have happ := congrArg
           (fun χ : Gal(L/K) →* nthRootsSubgroup L (n : ℕ) ↦ χ σ) ha
         simpa [kummerCharacterWithoutSection] using happ
-      have hquot : rootQuotient (K := K) (L := L) (D.root a) σ = 1 := by
+      have hquot : qR (K := K) (L := L) (D.root a) σ = 1 := by
         exact congrArg Subtype.val hvalue
-      exact (rootQuotient_eq_one_iff (K := K) (L := L) (D.root a) σ).1 hquot
+      exact (zU (K := K) (L := L) (D.root a) σ).1 hquot
     have hfixedVal : ∀ σ : Gal(L/K), σ (D.root a : L) = D.root a := by
       intro σ
       exact congrArg Units.val (hroot σ)
@@ -2185,7 +2185,7 @@ def chosenFiniteKummerRadicalDatum (n : ℕ+) : RadicalDatum (K := K) (L := L) n
 def NthRootsOfUnityInBase (n : ℕ+) : Prop :=
   ∀ u : Lˣ, u ^ (n : ℕ) = 1 →
     ∃ zeta : Kˣ, Units.map (algebraMap K L).toMonoidHom zeta = u
-theorem nthRootsOfUnity_fixed
+theorem qp
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := L) n)
     (sigma : Gal(L/K)) (u : Lˣ) (hu : u ^ (n : ℕ) = 1) :
     sigma • u = u := by
@@ -2196,11 +2196,11 @@ theorem finiteKummerQuotientCharacter_surjective
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := L) n) :
     Function.Surjective
       ((chosenFiniteKummerRadicalDatum (K := K) (L := L) n).quotientKummerCharacterWithoutSection
-          (nthRootsOfUnity_fixed (K := K) (L := L) n hmu)) := by
+          (qp (K := K) (L := L) n hmu)) := by
   let D := chosenFiniteKummerRadicalDatum (K := K) (L := L) n
   let hfixed : ∀ sigma : Gal(L/K), ∀ u : Lˣ,
       u ^ (n : ℕ) = 1 → sigma • u = u :=
-    nthRootsOfUnity_fixed (K := K) (L := L) n hmu
+    qp (K := K) (L := L) n hmu
   intro chi
   let f : Gal(L/K) → Lˣ := fun sigma => (chi sigma).1
   have hf : groupCohomology.IsMulCocycle₁ f := by
@@ -2249,7 +2249,7 @@ theorem finiteKummerQuotientCharacter_surjective
   apply Subtype.ext
   change D.rootCharacter delta hfixed sigma = (chi sigma).1
   rw [← D.rootCharacter_eq_of_same_pow hfixed delta hbeta_pow sigma]
-  simp [rootQuotient, hbeta sigma, f]
+  simp [qR, hbeta sigma, f]
 def finiteKummerCharacterEquiv
     [FiniteDimensional K L] [IsGalois K L]
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := L) n) :
@@ -2257,9 +2257,9 @@ def finiteKummerCharacterEquiv
       (Gal(L/K) →* nthRootsSubgroup L (n : ℕ)) :=
   MulEquiv.ofBijective
     ((chosenFiniteKummerRadicalDatum (K := K) (L := L) n).quotientKummerCharacterWithoutSection
-        (nthRootsOfUnity_fixed (K := K) (L := L) n hmu))
+        (qp (K := K) (L := L) n hmu))
     ⟨(chosenFiniteKummerRadicalDatum (K := K) (L := L) n).quotientKummerCharacterWithoutSection_injective
-          (nthRootsOfUnity_fixed (K := K) (L := L) n hmu),
+          (qp (K := K) (L := L) n hmu),
       finiteKummerQuotientCharacter_surjective (K := K) (L := L) n hmu⟩
 end FiniteKummerCharacterIso
 end KummerTheory
@@ -2271,7 +2271,7 @@ namespace KummerTheory
 open scoped IsMulCommutative
 section FiniteKummerGeneration
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
-def finiteKummerRootSet (n : ℕ+) : Set L :=
+def qq (n : ℕ+) : Set L :=
   {beta | beta ≠ 0 ∧
     ∃ a : Kˣ, beta ^ (n : ℕ) = algebraMap K L (a : K)}
 theorem nthRootsOfUnityInBase_of_primitiveRoots
@@ -2290,15 +2290,15 @@ theorem finiteKummerRootSet_adjoin_eq_top
     [FiniteDimensional K L] [IsGalois K L] [IsMulCommutative Gal(L/K)]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hexponent : ∀ sigma : Gal(L/K), sigma ^ (n : ℕ) = 1) :
-    IntermediateField.adjoin K (finiteKummerRootSet (K := K) (L := L) n) = ⊤ := by
+    IntermediateField.adjoin K (qq (K := K) (L := L) n) = ⊤ := by
   let D := chosenFiniteKummerRadicalDatum (K := K) (L := L) n
   let hbase : NthRootsOfUnityInBase (K := K) (L := L) n :=
     nthRootsOfUnityInBase_of_primitiveRoots (K := K) (L := L) n hmu
   let hfixed : ∀ sigma : Gal(L/K), ∀ u : Lˣ,
       u ^ (n : ℕ) = 1 → sigma • u = u :=
-    nthRootsOfUnity_fixed (K := K) (L := L) n hbase
+    qp (K := K) (L := L) n hbase
   let E : IntermediateField K L :=
-    IntermediateField.adjoin K (finiteKummerRootSet (K := K) (L := L) n)
+    IntermediateField.adjoin K (qq (K := K) (L := L) n)
   apply IsGalois.intermediateFieldEquivSubgroup.injective
   rw [map_top, eq_top_iff]
   intro sigma hsigma
@@ -2349,13 +2349,13 @@ theorem finiteKummerRootSet_adjoin_eq_top
       finiteKummerQuotientCharacter_surjective (K := K) (L := L) n hbase chi
     obtain ⟨delta, rfl⟩ := D.radicalQuotientMk_surjective q
     have hroot_mem : (D.root delta : L) ∈
-        finiteKummerRootSet (K := K) (L := L) n := by
+        qq (K := K) (L := L) n := by
       refine ⟨(D.root delta).ne_zero, delta.1, ?_⟩
       exact congrArg Units.val (D.root_pow_eq_map delta)
     have hroot_fixed_val : sigma (D.root delta : L) = D.root delta :=
       hsigma ⟨D.root delta,
         IntermediateField.subset_adjoin K
-          (finiteKummerRootSet (K := K) (L := L) n) hroot_mem⟩
+          (qq (K := K) (L := L) n) hroot_mem⟩
     have hroot_fixed : sigma • D.root delta = D.root delta := by
       apply Units.ext
       exact hroot_fixed_val
@@ -2363,8 +2363,8 @@ theorem finiteKummerRootSet_adjoin_eq_top
       apply Subtype.ext
       change D.rootCharacter delta hfixed sigma = 1
       rw [D.rootCharacter_apply]
-      change rootQuotient (K := K) (L := L) (D.root delta) sigma = 1
-      exact (rootQuotient_eq_one_iff (K := K) (L := L) (D.root delta) sigma).2
+      change qR (K := K) (L := L) (D.root delta) sigma = 1
+      exact (zU (K := K) (L := L) (D.root delta) sigma).2
         hroot_fixed
     have hchi_eq : D.kummerCharacterWithoutSection hfixed delta = chi := by
       rw [← D.quotientKummerCharacterWithoutSection_mk delta hfixed]
@@ -2387,9 +2387,9 @@ theorem kummerRootSet_adjoin_eq_top
     [IsGalois K Ω] [IsMulCommutative Gal(Ω/K)]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hexponent : ∀ σ : Gal(Ω/K), σ ^ (n : ℕ) = 1) :
-    IntermediateField.adjoin K (finiteKummerRootSet (K := K) (L := Ω) n) = ⊤ := by
+    IntermediateField.adjoin K (qq (K := K) (L := Ω) n) = ⊤ := by
   let U : IntermediateField K Ω :=
-    IntermediateField.adjoin K (finiteKummerRootSet (K := K) (L := Ω) n)
+    IntermediateField.adjoin K (qq (K := K) (L := Ω) n)
   apply top_unique
   intro x _
   let E : FiniteGaloisIntermediateField K Ω :=
@@ -2407,14 +2407,14 @@ theorem kummerRootSet_adjoin_eq_top
     obtain ⟨σ', rfl⟩ := hres_surjective σ
     rw [← map_pow, hexponent σ', map_one]
   have hE_generation :
-      IntermediateField.adjoin K (finiteKummerRootSet (K := K) (L := E) n) = ⊤ :=
+      IntermediateField.adjoin K (qq (K := K) (L := E) n) = ⊤ :=
     finiteKummerRootSet_adjoin_eq_top
       (K := K) (L := E) n hmu hE_exponent
-  have hroot_subset : finiteKummerRootSet (K := K) (L := E) n ⊆ U.comap E.val := by
+  have hroot_subset : qq (K := K) (L := E) n ⊆ U.comap E.val := by
     intro β hβ
     change (β : Ω) ∈ U
     apply IntermediateField.subset_adjoin K
-      (finiteKummerRootSet (K := K) (L := Ω) n)
+      (qq (K := K) (L := Ω) n)
     refine ⟨?_, ?_⟩
     · exact (map_ne_zero E.val).2 hβ.1
     · obtain ⟨a, ha⟩ := hβ.2
@@ -2471,7 +2471,7 @@ theorem exists_kummerRootSet
     apply sub_eq_zero.mp
     simpa [IsRoot.def, aOmega] using hbeta
   exact ⟨beta, ⟨a, hpow⟩, hpow⟩
-theorem le_finiteKummerRadicalSubgroup_kummerRadicalExtension
+theorem qY
     [IsSepClosure K Omega]
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0) (Delta : Subgroup Kˣ) :
     Delta ≤ finiteKummerRadicalSubgroup
@@ -2581,15 +2581,15 @@ theorem kummerRadicalExtension_generator_commute
   let hbase : NthRootsOfUnityInBase (K := K) (L := E) n :=
     nthRootsOfUnityInBase_of_primitiveRoots (K := K) (L := E) n hmu
   have hquot_pow (rho : Gal(E/K)) :
-      rootQuotient (K := K) (L := E) betaUnit rho ^ (n : ℕ) = 1 :=
-    rootQuotient_pow_eq_one_of_pow_fixed (K := K) (L := E) hpow_fixed rho
+      qR (K := K) (L := E) betaUnit rho ^ (n : ℕ) = 1 :=
+    zg (K := K) (L := E) hpow_fixed rho
   have hquot_fixed (rho eta : Gal(E/K)) :
-      Units.map eta.toMonoidHom (rootQuotient (K := K) (L := E) betaUnit rho) =
-        rootQuotient (K := K) (L := E) betaUnit rho :=
-    nthRootsOfUnity_fixed (K := K) (L := E) n hbase eta _ (hquot_pow rho)
+      Units.map eta.toMonoidHom (qR (K := K) (L := E) betaUnit rho) =
+        qR (K := K) (L := E) betaUnit rho :=
+    qp (K := K) (L := E) n hbase eta _ (hquot_pow rho)
   have hquot_commute :
-      rootQuotient (K := K) (L := E) betaUnit (sigma * tau) =
-        rootQuotient (K := K) (L := E) betaUnit (tau * sigma) := by
+      qR (K := K) (L := E) betaUnit (sigma * tau) =
+        qR (K := K) (L := E) betaUnit (tau * sigma) := by
     rw [rootQuotient_mul,rootQuotient_mul]
     exact (congrArg₂ (· * ·) (hquot_fixed tau sigma) rfl).trans
       ((mul_comm _ _).trans (congrArg₂ (· * ·) (hquot_fixed sigma tau).symm rfl))
@@ -2641,13 +2641,13 @@ theorem kummerRadicalExtension_generator_pow_eq_one
     exact RadicalDatum.smul_algebraMap_unit (K := K) (L := E) rho a.1
   let hbase : NthRootsOfUnityInBase (K := K) (L := E) n :=
     nthRootsOfUnityInBase_of_primitiveRoots (K := K) (L := E) n hmu
-  let q : Eˣ := rootQuotient (K := K) (L := E) betaUnit sigma
+  let q : Eˣ := qR (K := K) (L := E) betaUnit sigma
   have hq_pow : q ^ (n : ℕ) = 1 :=
-    rootQuotient_pow_eq_one_of_pow_fixed (K := K) (L := E) hpow_fixed sigma
+    zg (K := K) (L := E) hpow_fixed sigma
   have hq_fixed (rho : Gal(E/K)) : Units.map rho.toMonoidHom q = q :=
-    nthRootsOfUnity_fixed (K := K) (L := E) n hbase rho q hq_pow
+    qp (K := K) (L := E) n hbase rho q hq_pow
   have hquot_pow : ∀ m : ℕ,
-      rootQuotient (K := K) (L := E) betaUnit (sigma ^ m) = q ^ m := by
+      qR (K := K) (L := E) betaUnit (sigma ^ m) = q ^ m := by
     intro m
     induction m with
     | zero => simp [q]
@@ -2655,10 +2655,10 @@ theorem kummerRadicalExtension_generator_pow_eq_one
         rw [pow_succ,rootQuotient_mul]
         exact (congrArg₂ (· * ·) (hq_fixed (sigma^m)) ih).trans (pow_succ' q m).symm
   have hquot_one :
-      rootQuotient (K := K) (L := E) betaUnit (sigma ^ (n : ℕ)) = 1 := by
+      qR (K := K) (L := E) betaUnit (sigma ^ (n : ℕ)) = 1 := by
     rw [hquot_pow, hq_pow]
   have hunit_fixed :=
-    (rootQuotient_eq_one_iff (K := K) (L := E) betaUnit
+    (zU (K := K) (L := E) betaUnit
       (sigma ^ (n : ℕ))).1 hquot_one
   exact congrArg Units.val hunit_fixed
 theorem kummerRadicalExtension_galois_pow_eq_one
@@ -2734,11 +2734,11 @@ theorem le_kummerRadicalExtension_finiteKummerRadicalSubgroup
       (finiteKummerRadicalSubgroup (K := K) (L := E) n)
   have hgeneration :
       IntermediateField.adjoin K
-        (finiteKummerRootSet (K := K) (L := E) n) = ⊤ :=
+        (qq (K := K) (L := E) n) = ⊤ :=
     kummerRootSet_adjoin_eq_top
       (K := K) (Ω := E) n hmu hexponent
   have hroot_subset :
-      finiteKummerRootSet (K := K) (L := E) n ⊆ R.comap E.val := by
+      qq (K := K) (L := E) n ⊆ R.comap E.val := by
     intro beta hbeta
     change (beta : Omega) ∈ R
     apply IntermediateField.subset_adjoin K
@@ -2931,7 +2931,7 @@ theorem exists_nthRoots_character_apply_ne_one_in_extension
   apply hχ
   apply nthRootsSubgroupMap_injective K L (n : ℕ)
   simpa using h
-def transposeCharacterEquiv
+def zo
     {G R M : Type*} [CommGroup G] [CommGroup R] [CommGroup M]
     (e : R ≃* (G →* M)) : G →* (R →* M) where
   toFun g :=
@@ -2955,7 +2955,7 @@ theorem transposeCharacterEquiv_injective
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hexponent : ∀ g : G, g ^ (n : ℕ) = 1)
     (e : R ≃* (G →* nthRootsSubgroup L (n : ℕ))) :
-    Function.Injective (transposeCharacterEquiv e) := by
+    Function.Injective (zo e) := by
   intro g h hgh
   apply div_eq_one.mp
   by_contra hdiv
@@ -2963,9 +2963,9 @@ theorem transposeCharacterEquiv_injective
     exists_nthRoots_character_apply_ne_one_in_extension
       (G := G) (K := K) (L := L) n hmu hexponent hdiv
   obtain ⟨r, hr⟩ := e.surjective χ
-  have hquotient : transposeCharacterEquiv e (g / h) = 1 := by
+  have hquotient : zo e (g / h) = 1 := by
     rw [map_div, hgh]
-    exact div_self' (transposeCharacterEquiv e h)
+    exact div_self' (zo e h)
   have hvalue := congrArg
     (fun ψ : R →* nthRootsSubgroup L (n : ℕ) => ψ r) hquotient
   change e r (g / h) = 1 at hvalue
@@ -2977,7 +2977,7 @@ theorem transposeCharacterEquiv_surjective
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hexponent : ∀ g : G, g ^ (n : ℕ) = 1)
     (e : R ≃* (G →* nthRootsSubgroup L (n : ℕ))) :
-    Function.Surjective (transposeCharacterEquiv e) := by
+    Function.Surjective (zo e) := by
   let : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let : Finite (G →* nthRootsSubgroup L (n : ℕ)) :=
     Finite.of_injective
@@ -3008,7 +3008,7 @@ def transposeCharacterMulEquiv
     (hexponent : ∀ g : G, g ^ (n : ℕ) = 1)
     (e : R ≃* (G →* nthRootsSubgroup L (n : ℕ))) :
     G ≃* (R →* nthRootsSubgroup L (n : ℕ)) :=
-  MulEquiv.ofBijective (transposeCharacterEquiv e)
+  MulEquiv.ofBijective (zo e)
     ⟨transposeCharacterEquiv_injective n hmu hexponent e,
       transposeCharacterEquiv_surjective n hmu hexponent e⟩
 end KummerTheory
@@ -3019,56 +3019,56 @@ noncomputable section
 namespace KummerTheory
 section RestrictedFiniteKummer
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
-def restrictedNthPowersSubgroup
+def qU
     (n : ℕ+) (Delta : KummerSubgroup K n) : Subgroup Delta.1 :=
   (unitNthPowersSubgroup K n).comap Delta.1.subtype
 @[simp] theorem mem_restrictedNthPowersSubgroup_iff
     (n : ℕ+) (Delta : KummerSubgroup K n) {a : Delta.1} :
-    a ∈ restrictedNthPowersSubgroup n Delta ↔
+    a ∈ qU n Delta ↔
       ∃ b : Kˣ, b ^ (n : ℕ) = a.1 :=
   Iff.rfl
 def RestrictedRadicalQuotient
     (n : ℕ+) (Delta : KummerSubgroup K n) :=
-  Delta.1 ⧸ restrictedNthPowersSubgroup n Delta
+  Delta.1 ⧸ qU n Delta
 instance restrictedRadicalQuotient_commGroupInstance
     (n : ℕ+) (Delta : KummerSubgroup K n) :
     CommGroup (RestrictedRadicalQuotient n Delta) := by
-  change CommGroup (Delta.1 ⧸ restrictedNthPowersSubgroup n Delta)
+  change CommGroup (Delta.1 ⧸ qU n Delta)
   infer_instance
 def restrictedRadicalQuotientMulEquiv
     (n : ℕ+) (Delta : KummerSubgroup K n) :
     RestrictedRadicalQuotient n Delta ≃*
-      (Delta.1 ⧸ restrictedNthPowersSubgroup n Delta) :=
+      (Delta.1 ⧸ qU n Delta) :=
   MulEquiv.refl _
 def restrictedRadicalQuotientMk
     (n : ℕ+) (Delta : KummerSubgroup K n) :
     Delta.1 →* RestrictedRadicalQuotient n Delta :=
-  QuotientGroup.mk' (restrictedNthPowersSubgroup n Delta)
+  QuotientGroup.mk' (qU n Delta)
 @[simp]
 theorem restrictedRadicalQuotientMk_eq_one_iff
     (n : ℕ+) (Delta : KummerSubgroup K n) (a : Delta.1) :
     restrictedRadicalQuotientMk n Delta a = 1 ↔
-      a ∈ restrictedNthPowersSubgroup n Delta := by
+      a ∈ qU n Delta := by
   change
-    (QuotientGroup.mk' (restrictedNthPowersSubgroup n Delta)) a = 1 ↔ _
+    (QuotientGroup.mk' (qU n Delta)) a = 1 ↔ _
   exact QuotientGroup.eq_one_iff a
 @[simp]
 theorem restrictedRadicalQuotientMk_eq_iff
     (n : ℕ+) (Delta : KummerSubgroup K n) (a b : Delta.1) :
     restrictedRadicalQuotientMk n Delta a =
         restrictedRadicalQuotientMk n Delta b ↔
-      a / b ∈ restrictedNthPowersSubgroup n Delta := by
+      a / b ∈ qU n Delta := by
   change
-    (QuotientGroup.mk' (restrictedNthPowersSubgroup n Delta)) a =
-        (QuotientGroup.mk' (restrictedNthPowersSubgroup n Delta)) b ↔ _
+    (QuotientGroup.mk' (qU n Delta)) a =
+        (QuotientGroup.mk' (qU n Delta)) b ↔ _
   exact QuotientGroup.eq_iff_div_mem
 theorem restrictedRadicalQuotientMk_surjective
     (n : ℕ+) (Delta : KummerSubgroup K n) :
     Function.Surjective (restrictedRadicalQuotientMk n Delta) := by
   change Function.Surjective
-    (QuotientGroup.mk' (restrictedNthPowersSubgroup n Delta))
+    (QuotientGroup.mk' (qU n Delta))
   exact QuotientGroup.mk'_surjective _
-theorem restrictedRadicalQuotient_inductionOn
+theorem zZ
     (n : ℕ+) (Delta : KummerSubgroup K n)
     {motive : RestrictedRadicalQuotient n Delta → Prop}
     (q : RestrictedRadicalQuotient n Delta)
@@ -3078,60 +3078,60 @@ theorem restrictedRadicalQuotient_inductionOn
   exact QuotientGroup.induction_on' q mk
 def restrictedRadicalQuotientLift {M : Type*} [Group M]
     (n : ℕ+) (Delta : KummerSubgroup K n) (f : Delta.1 →* M)
-    (hf : restrictedNthPowersSubgroup n Delta ≤ MonoidHom.ker f) :
+    (hf : qU n Delta ≤ MonoidHom.ker f) :
     RestrictedRadicalQuotient n Delta →* M :=
-  (QuotientGroup.lift (restrictedNthPowersSubgroup n Delta) f hf).comp
+  (QuotientGroup.lift (qU n Delta) f hf).comp
     (restrictedRadicalQuotientMulEquiv n Delta).toMonoidHom
 theorem restrictedKummerFixed
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty) :
     ∀ sigma : Gal(L/K), ∀ u : Lˣ,
       u ^ (n : ℕ) = 1 → sigma • u = u :=
-  nthRootsOfUnity_fixed (K := K) (L := L) n
+  qp (K := K) (L := L) n
     (nthRootsOfUnityInBase_of_primitiveRoots (K := K) (L := L) n hmu)
-def restrictedRadicalInclusion
+def qx
     (n : ℕ+) (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n) :
     Delta.1 →* (chosenFiniteKummerRadicalDatum (K := K) (L := L) n).carrier :=
   Subgroup.inclusion hDelta
-def restrictedSubgroupKummerCharacter
+def qc
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n) :
     Delta.1 →* (Gal(L/K) →* nthRootsSubgroup L (n : ℕ)) :=
   ((chosenFiniteKummerRadicalDatum (K := K) (L := L) n).kummerCharacterWithoutSection
     (restrictedKummerFixed n hmu)).comp
-      (restrictedRadicalInclusion n Delta hDelta)
+      (qx n Delta hDelta)
 theorem ker_restrictedSubgroupKummerCharacter
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n) :
-    MonoidHom.ker (restrictedSubgroupKummerCharacter n hmu Delta hDelta) =
-      restrictedNthPowersSubgroup n Delta := by
+    MonoidHom.ker (qc n hmu Delta hDelta) =
+      qU n Delta := by
   let D := chosenFiniteKummerRadicalDatum (K := K) (L := L) n
   let hfixed := restrictedKummerFixed (K := K) (L := L) n hmu
   apply le_antisymm
   · intro a ha
-    have hinc : restrictedRadicalInclusion n Delta hDelta a ∈
+    have hinc : qx n Delta hDelta a ∈
         MonoidHom.ker (D.kummerCharacterWithoutSection hfixed) := by
-      simpa [restrictedSubgroupKummerCharacter, D, hfixed] using ha
-    have hpowers : restrictedRadicalInclusion n Delta hDelta a ∈
+      simpa [qc, D, hfixed] using ha
+    have hpowers : qx n Delta hDelta a ∈
         D.ambientNthPowersSubgroup := by
       rw [← D.ker_kummerCharacterWithoutSection_eq_ambientNthPowers hfixed]
       exact hinc
     exact (mem_restrictedNthPowersSubgroup_iff n Delta).2
       ((D.mem_ambientNthPowersSubgroup_iff).1 hpowers)
   · intro a ha
-    have hpowers : restrictedRadicalInclusion n Delta hDelta a ∈
+    have hpowers : qx n Delta hDelta a ∈
         D.ambientNthPowersSubgroup :=
       (D.mem_ambientNthPowersSubgroup_iff).2
         ((mem_restrictedNthPowersSubgroup_iff n Delta).1 ha)
-    have hker : restrictedRadicalInclusion n Delta hDelta a ∈
+    have hker : qx n Delta hDelta a ∈
         MonoidHom.ker (D.kummerCharacterWithoutSection hfixed) := by
       rw [D.ker_kummerCharacterWithoutSection_eq_ambientNthPowers hfixed]
       exact hpowers
-    simpa [restrictedSubgroupKummerCharacter, D, hfixed] using hker
-def restrictedQuotientKummerCharacter
+    simpa [qc, D, hfixed] using hker
+def qP
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
@@ -3139,40 +3139,40 @@ def restrictedQuotientKummerCharacter
     RestrictedRadicalQuotient n Delta →*
       (Gal(L/K) →* nthRootsSubgroup L (n : ℕ)) :=
   restrictedRadicalQuotientLift n Delta
-    (restrictedSubgroupKummerCharacter n hmu Delta hDelta)
+    (qc n hmu Delta hDelta)
     (by rw [ker_restrictedSubgroupKummerCharacter n hmu Delta hDelta])
-theorem restrictedQuotientKummerCharacter_injective
+theorem zN
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n) :
-    Function.Injective (restrictedQuotientKummerCharacter n hmu Delta hDelta) := by
+    Function.Injective (qP n hmu Delta hDelta) := by
   intro q r hqr
   revert hqr
-  refine restrictedRadicalQuotient_inductionOn
+  refine zZ
     (motive := fun q =>
-      restrictedQuotientKummerCharacter n hmu Delta hDelta q =
-          restrictedQuotientKummerCharacter n hmu Delta hDelta r →
+      qP n hmu Delta hDelta q =
+          qP n hmu Delta hDelta r →
         q = r)
     n Delta q ?_
   intro a
-  refine restrictedRadicalQuotient_inductionOn
+  refine zZ
     (motive := fun r =>
-      restrictedQuotientKummerCharacter n hmu Delta hDelta
+      qP n hmu Delta hDelta
           (restrictedRadicalQuotientMk n Delta a) =
-          restrictedQuotientKummerCharacter n hmu Delta hDelta r →
+          qP n hmu Delta hDelta r →
         restrictedRadicalQuotientMk n Delta a = r)
     n Delta r ?_
   intro b hab
   apply (restrictedRadicalQuotientMk_eq_iff n Delta a b).2
   rw [← ker_restrictedSubgroupKummerCharacter n hmu Delta hDelta]
   have hab' :
-      restrictedSubgroupKummerCharacter n hmu Delta hDelta a =
-        restrictedSubgroupKummerCharacter n hmu Delta hDelta b := by
+      qc n hmu Delta hDelta a =
+        qc n hmu Delta hDelta b := by
     exact hab
   rw [MonoidHom.mem_ker, map_div, hab']
-  exact div_self' (restrictedSubgroupKummerCharacter n hmu Delta hDelta b)
-def restrictedKummerTranspose
+  exact div_self' (qc n hmu Delta hDelta b)
+def qa
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
@@ -3180,28 +3180,28 @@ def restrictedKummerTranspose
     Gal(L/K) →*
       (RestrictedRadicalQuotient n Delta →* nthRootsSubgroup L (n : ℕ)) where
   toFun sigma :=
-    { toFun := fun q => restrictedQuotientKummerCharacter n hmu Delta hDelta q sigma
+    { toFun := fun q => qP n hmu Delta hDelta q sigma
       map_one' := by simp
       map_mul' := by
         intro q r
         exact congrArg (fun chi : Gal(L/K) →* nthRootsSubgroup L (n : ℕ) => chi sigma)
-          (map_mul (restrictedQuotientKummerCharacter n hmu Delta hDelta) q r) }
+          (map_mul (qP n hmu Delta hDelta) q r) }
   map_one' := by
     apply MonoidHom.ext
     intro q
-    exact map_one (restrictedQuotientKummerCharacter n hmu Delta hDelta q)
+    exact map_one (qP n hmu Delta hDelta q)
   map_mul' := by
     intro sigma tau
     apply MonoidHom.ext
     intro q
-    exact map_mul (restrictedQuotientKummerCharacter n hmu Delta hDelta q) sigma tau
+    exact map_mul (qP n hmu Delta hDelta q) sigma tau
 theorem restrictedKummerTranspose_fixes_root
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n)
     (sigma : Gal(L/K))
-    (hsigma : restrictedKummerTranspose n hmu Delta hDelta sigma = 1)
+    (hsigma : qa n hmu Delta hDelta sigma = 1)
     {beta : L}
     (hbeta : beta ∈ kummerRootSet (K := K) (Omega := L) n Delta.1) :
     sigma beta = beta := by
@@ -3209,7 +3209,7 @@ theorem restrictedKummerTranspose_fixes_root
   let hfixed := restrictedKummerFixed (K := K) (L := L) n hmu
   have hbetaNe : beta ≠ 0 := kummerRootSet_ne_zero n Delta.1 hbeta
   obtain ⟨a, ha⟩ := hbeta
-  let aD : D.carrier := restrictedRadicalInclusion n Delta hDelta a
+  let aD : D.carrier := qx n Delta hDelta a
   let betaUnit : Lˣ := Units.mk0 beta hbetaNe
   have hbetaPow : betaUnit ^ (n : ℕ) =
       Units.map (algebraMap K L).toMonoidHom aD.1 := by
@@ -3217,12 +3217,12 @@ theorem restrictedKummerTranspose_fixes_root
     exact ha
   let q : RestrictedRadicalQuotient n Delta :=
     restrictedRadicalQuotientMk n Delta a
-  have hvalue : restrictedQuotientKummerCharacter n hmu Delta hDelta q sigma = 1 := by
+  have hvalue : qP n hmu Delta hDelta q sigma = 1 := by
     have happ := congrArg
       (fun chi : RestrictedRadicalQuotient n Delta →* nthRootsSubgroup L (n : ℕ) =>
         chi q) hsigma
     exact happ
-  have hraw : restrictedSubgroupKummerCharacter n hmu Delta hDelta a sigma = 1 := by
+  have hraw : qc n hmu Delta hDelta a sigma = 1 := by
     exact hvalue
   have hchosen : D.rootCharacterToMuWithoutSection aD hfixed sigma = 1 := by
     change D.rootCharacterToMuWithoutSection aD hfixed sigma = 1 at hraw
@@ -3231,26 +3231,26 @@ theorem restrictedKummerTranspose_fixes_root
     have hval := congrArg Subtype.val hchosen
     simpa [RadicalDatum.rootCharacterToMuWithoutSection_apply,
       RadicalDatum.rootCharacter_apply] using hval
-  have hquotient : rootQuotient (K := K) (L := L) betaUnit sigma = 1 := by
+  have hquotient : qR (K := K) (L := L) betaUnit sigma = 1 := by
     rw [D.rootQuotient_eq_rootCocycle_of_same_pow hfixed aD hbetaPow sigma]
     exact hchosenVal
   have hunit : sigma • betaUnit = betaUnit :=
-    (rootQuotient_eq_one_iff (K := K) (L := L) betaUnit sigma).1 hquotient
+    (zU (K := K) (L := L) betaUnit sigma).1 hquotient
   exact congrArg Units.val hunit
-theorem restrictedKummerTranspose_injective_of_adjoin
+theorem qn
     [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n)
     (hgenerate : IntermediateField.adjoin K
       (kummerRootSet (K := K) (Omega := L) n Delta.1) = ⊤) :
-    Function.Injective (restrictedKummerTranspose n hmu Delta hDelta) := by
+    Function.Injective (qa n hmu Delta hDelta) := by
   intro sigma tau hsigmaTau
   apply div_eq_one.mp
   let rho : Gal(L/K) := sigma / tau
-  have hrhoTranspose : restrictedKummerTranspose n hmu Delta hDelta rho = 1 := by
+  have hrhoTranspose : qa n hmu Delta hDelta rho = 1 := by
     rw [show rho = sigma / tau from rfl, map_div, hsigmaTau]
-    exact div_self' (restrictedKummerTranspose n hmu Delta hDelta tau)
+    exact div_self' (qa n hmu Delta hDelta tau)
   have hrho : rho = 1 := by
     apply AlgEquiv.ext
     intro x
@@ -3276,7 +3276,7 @@ theorem restrictedRadicalQuotient_pow_eq_one
     (n : ℕ+) (Delta : KummerSubgroup K n)
     (q : RestrictedRadicalQuotient n Delta) :
     q ^ (n : ℕ) = 1 := by
-  refine restrictedRadicalQuotient_inductionOn
+  refine zZ
     (motive := fun q => q ^ (n : ℕ) = 1) n Delta q ?_
   intro a
   rw [← map_pow]
@@ -3290,16 +3290,16 @@ theorem restrictedQuotientKummerCharacter_surjective_of_adjoin
     (hDelta : Delta.1 ≤ finiteKummerRadicalSubgroup (K := K) (L := L) n)
     (hgenerate : IntermediateField.adjoin K
       (kummerRootSet (K := K) (Omega := L) n Delta.1) = ⊤) :
-    Function.Surjective (restrictedQuotientKummerCharacter n hmu Delta hDelta) := by
+    Function.Surjective (qP n hmu Delta hDelta) := by
   let G := Gal(L/K)
   let R := RestrictedRadicalQuotient n Delta
   let M := nthRootsSubgroup L (n : ℕ)
-  let f : R →* (G →* M) := restrictedQuotientKummerCharacter n hmu Delta hDelta
-  let t : G →* (R →* M) := restrictedKummerTranspose n hmu Delta hDelta
+  let f : R →* (G →* M) := qP n hmu Delta hDelta
+  let t : G →* (R →* M) := qa n hmu Delta hDelta
   have hf : Function.Injective f :=
-    restrictedQuotientKummerCharacter_injective n hmu Delta hDelta
+    zN n hmu Delta hDelta
   have ht : Function.Injective t :=
-    restrictedKummerTranspose_injective_of_adjoin n hmu Delta hDelta hgenerate
+    qn n hmu Delta hDelta hgenerate
   let : IsMulCommutative G :=
     { is_comm := ⟨fun sigma tau => by
         apply ht
@@ -3352,8 +3352,8 @@ def restrictedKummerCharacterMulEquivOfAdjoin
       (kummerRootSet (K := K) (Omega := L) n Delta.1) = ⊤) :
     RestrictedRadicalQuotient n Delta ≃*
       (Gal(L/K) →* nthRootsSubgroup L (n : ℕ)) :=
-  MulEquiv.ofBijective (restrictedQuotientKummerCharacter n hmu Delta hDelta)
-    ⟨restrictedQuotientKummerCharacter_injective n hmu Delta hDelta,
+  MulEquiv.ofBijective (qP n hmu Delta hDelta)
+    ⟨zN n hmu Delta hDelta,
       restrictedQuotientKummerCharacter_surjective_of_adjoin
         n hmu Delta hDelta hgenerate⟩
 end RestrictedFiniteKummer
@@ -3365,40 +3365,40 @@ noncomputable section
 namespace KummerTheory
 open scoped Topology
 open Filter
-def DiscreteNthRootsSubgroup (L : Type*) [Field L] (n : ℕ) :=
+def qI (L : Type*) [Field L] (n : ℕ) :=
   nthRootsSubgroup L n
-namespace DiscreteNthRootsSubgroup
+namespace qI
 variable (L : Type*) [Field L] (n : ℕ)
-instance : CommGroup (DiscreteNthRootsSubgroup L n) :=
+instance : CommGroup (qI L n) :=
   inferInstanceAs (CommGroup (nthRootsSubgroup L n))
-instance : TopologicalSpace (DiscreteNthRootsSubgroup L n) := ⊥
-instance : DiscreteTopology (DiscreteNthRootsSubgroup L n) :=
+instance : TopologicalSpace (qI L n) := ⊥
+instance : DiscreteTopology (qI L n) :=
   discreteTopology_bot _
-end DiscreteNthRootsSubgroup
+end qI
 section InfiniteKummerContinuity
 variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
-def infiniteKummerRootCharacter
+def zq
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := Ω) n)
     (a : (chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).carrier) :
-    Gal(Ω/K) →* DiscreteNthRootsSubgroup Ω (n : ℕ) :=
+    Gal(Ω/K) →* qI Ω (n : ℕ) :=
   (chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).rootCharacterToMuWithoutSection
-    a (nthRootsOfUnity_fixed (K := K) (L := Ω) n hmu)
+    a (qp (K := K) (L := Ω) n hmu)
 variable [IsGalois K Ω]
 theorem fixingSubgroup_adjoin_root_le_infiniteKummerRootCharacter_ker
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := Ω) n)
     (a : (chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).carrier) :
     (FiniteGaloisIntermediateField.adjoin K
       {((chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).root a : Ω)}).fixingSubgroup ≤
-        MonoidHom.ker (infiniteKummerRootCharacter n hmu a) := by
+        MonoidHom.ker (zq n hmu a) := by
   let D := chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n
   let E := FiniteGaloisIntermediateField.adjoin K {(D.root a : Ω)}
   intro σ hσ
   rw [MonoidHom.mem_ker]
   apply Subtype.ext
   change D.rootCharacter a
-      (nthRootsOfUnity_fixed (K := K) (L := Ω) n hmu) σ = 1
+      (qp (K := K) (L := Ω) n hmu) σ = 1
   rw [D.rootCharacter_apply]
-  apply (rootQuotient_eq_one_iff (K := K) (L := Ω) (D.root a) σ).2
+  apply (zU (K := K) (L := Ω) (D.root a) σ).2
   apply Units.ext
   exact ((IntermediateField.mem_fixingSubgroup_iff E.toIntermediateField σ).mp hσ)
     (D.root a : Ω)
@@ -3407,7 +3407,7 @@ theorem fixingSubgroup_adjoin_root_le_infiniteKummerRootCharacter_ker
 theorem infiniteKummerRootCharacter_isOpen_ker
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := Ω) n)
     (a : (chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).carrier) :
-    IsOpen (MonoidHom.ker (infiniteKummerRootCharacter n hmu a) :
+    IsOpen (MonoidHom.ker (zq n hmu a) :
       Set Gal(Ω/K)) := by
   exact Subgroup.isOpen_mono
     (fixingSubgroup_adjoin_root_le_infiniteKummerRootCharacter_ker n hmu a)
@@ -3417,11 +3417,11 @@ theorem infiniteKummerRootCharacter_isOpen_ker
 theorem infiniteKummerRootCharacter_continuous
     (n : ℕ+) (hmu : NthRootsOfUnityInBase (K := K) (L := Ω) n)
     (a : (chosenFiniteKummerRadicalDatum (K := K) (L := Ω) n).carrier) :
-    Continuous (infiniteKummerRootCharacter n hmu a) := by
-  apply continuous_of_continuousAt_one (infiniteKummerRootCharacter n hmu a)
+    Continuous (zq n hmu a) := by
+  apply continuous_of_continuousAt_one (zq n hmu a)
   rw [ContinuousAt, map_one]
-  rw [show (𝓝 : DiscreteNthRootsSubgroup Ω (n : ℕ) →
-      Filter (DiscreteNthRootsSubgroup Ω (n : ℕ))) = pure from nhds_discrete _,
+  rw [show (𝓝 : qI Ω (n : ℕ) →
+      Filter (qI Ω (n : ℕ))) = pure from nhds_discrete _,
     tendsto_pure]
   exact (infiniteKummerRootCharacter_isOpen_ker n hmu a).mem_nhds (by simp)
 end InfiniteKummerContinuity
@@ -3475,9 +3475,9 @@ def restrictedKummerTransposeMulEquivOfAdjoin
     Gal(L/K) ≃*
       (RestrictedRadicalQuotient n Delta →*
         nthRootsSubgroup L (n : ℕ)) := by
-  let t₀ := restrictedKummerTranspose n hmu Delta hDelta
+  let t₀ := qa n hmu Delta hDelta
   have ht₀ : Function.Injective t₀ :=
-    restrictedKummerTranspose_injective_of_adjoin
+    qn
       n hmu Delta hDelta hgenerate
   have hcomm : ∀ sigma tau : Gal(L/K), sigma * tau = tau * sigma := by
     intro sigma tau
@@ -3486,9 +3486,9 @@ def restrictedKummerTransposeMulEquivOfAdjoin
   letI : IsMulCommutative Gal(L/K) :=
     { is_comm := ⟨hcomm⟩ }
   letI : CommGroup Gal(L/K) := by infer_instance
-  let t := restrictedKummerTranspose n hmu Delta hDelta
+  let t := qa n hmu Delta hDelta
   have ht : Function.Injective t :=
-    restrictedKummerTranspose_injective_of_adjoin
+    qn
       n hmu Delta hDelta hgenerate
   have hexponent : ∀ sigma : Gal(L/K), sigma ^ (n : ℕ) = 1 := by
     intro sigma
@@ -3510,14 +3510,14 @@ theorem exists_pairing_element_matching_finset
     [CompactSpace G] [CommGroup R]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hRexponent : ∀ r : R, r ^ (n : ℕ) = 1)
-    (f : R →* (G →* DiscreteNthRootsSubgroup L (n : ℕ)))
-    (t : G →* (R →* DiscreteNthRootsSubgroup L (n : ℕ)))
+    (f : R →* (G →* qI L (n : ℕ)))
+    (t : G →* (R →* qI L (n : ℕ)))
     (hpair : ∀ g r, t g r = f r g)
     (hf : Function.Injective f)
     (hcontinuous : ∀ r,
       Continuous (fun g : G => f r g))
     (S : Finset R)
-    (chi : R →* DiscreteNthRootsSubgroup L (n : ℕ)) :
+    (chi : R →* qI L (n : ℕ)) :
     ∃ g : G, ∀ r ∈ S, t g r = chi r := by
   let H : Subgroup G := ⨅ r : S, MonoidHom.ker (f r.1)
   have hHopen : IsOpen (H : Set G) := by
@@ -3528,7 +3528,7 @@ theorem exists_pairing_element_matching_finset
     intro r
     rw [MonoidHom.coe_ker]
     exact (isOpen_discrete ({1} :
-      Set (DiscreteNthRootsSubgroup L (n : ℕ)))).preimage
+      Set (qI L (n : ℕ)))).preimage
         (hcontinuous r.1)
   let : H.Normal := H.normal_of_isMulCommutative
   let Q := G ⧸ H
@@ -3551,7 +3551,7 @@ theorem exists_pairing_element_matching_finset
         (iInf_le (fun r : S => MonoidHom.ker (f r.1)) ⟨x, hx⟩) hg)
     rw [MonoidHom.mem_ker, ← hpair]
     exact hclosure r.property
-  let f0 : R0 →* (Q →* DiscreteNthRootsSubgroup L (n : ℕ)) :=
+  let f0 : R0 →* (Q →* qI L (n : ℕ)) :=
     { toFun := fun r => QuotientGroup.lift H (f r.1) (hHker r)
       map_one' := by
         apply MonoidHom.ext
@@ -3572,7 +3572,7 @@ theorem exists_pairing_element_matching_finset
     intro g
     have hvalue := DFunLike.congr_fun hrs (QuotientGroup.mk' H g)
     exact hvalue
-  let t0 : Q →* (R0 →* DiscreteNthRootsSubgroup L (n : ℕ)) :=
+  let t0 : Q →* (R0 →* qI L (n : ℕ)) :=
     { toFun := fun q =>
         { toFun := fun r => f0 r q
           map_one' := by simp
@@ -3613,16 +3613,16 @@ theorem exists_pairing_element_matching_finset
   obtain ⟨dualR0⟩ := finiteNthRootsCharacterDuality
     (G := R0) (K := K) (L := L) n hmu hR0exponent
   let : NeZero (n : ℕ) := ⟨n.ne_zero⟩
-  let : Finite (DiscreteNthRootsSubgroup L (n : ℕ)) :=
+  let : Finite (qI L (n : ℕ)) :=
     inferInstanceAs (Finite (nthRootsSubgroup L (n : ℕ)))
   let : Fintype Q := Fintype.ofFinite Q
   let : Fintype R0 := Fintype.ofFinite R0
-  let : Finite (R0 →* DiscreteNthRootsSubgroup L (n : ℕ)) :=
+  let : Finite (R0 →* qI L (n : ℕ)) :=
     Finite.of_injective
-      (fun psi : R0 →* DiscreteNthRootsSubgroup L (n : ℕ) =>
-        (psi : R0 → DiscreteNthRootsSubgroup L (n : ℕ)))
+      (fun psi : R0 →* qI L (n : ℕ) =>
+        (psi : R0 → qI L (n : ℕ)))
       DFunLike.coe_injective
-  let : Fintype (R0 →* DiscreteNthRootsSubgroup L (n : ℕ)) :=
+  let : Fintype (R0 →* qI L (n : ℕ)) :=
     Fintype.ofFinite _
   have hcardR0Q : Fintype.card R0 ≤ Fintype.card Q :=
     Fintype.card_le_of_injective
@@ -3632,10 +3632,10 @@ theorem exists_pairing_element_matching_finset
       (fun q : Q => dualR0 (t0 q)) (dualR0.injective.comp ht0)
   have hcardQTarget :
       Fintype.card Q =
-        Fintype.card (R0 →* DiscreteNthRootsSubgroup L (n : ℕ)) := by
+        Fintype.card (R0 →* qI L (n : ℕ)) := by
     calc
       Fintype.card Q = Fintype.card R0 := Nat.le_antisymm hcardQR0 hcardR0Q
-      _ = Fintype.card (R0 →* DiscreteNthRootsSubgroup L (n : ℕ)) :=
+      _ = Fintype.card (R0 →* qI L (n : ℕ)) :=
         Fintype.card_congr dualR0.symm.toEquiv
   have ht0surjective : Function.Surjective t0 :=
     ht0.surjective_of_finite (Fintype.equivOfCardEq hcardQTarget)
@@ -3650,7 +3650,7 @@ theorem exists_pairing_element_matching_finset
   exact hvalue
 section RadicalExtensionPairing
 variable [IsSepClosure K Omega]
-def kummerRadicalExtensionRestrictedTranspose
+def qv
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n) :
@@ -3663,39 +3663,39 @@ def kummerRadicalExtensionRestrictedTranspose
   let E := kummerRadicalExtension
     (K := K) (Omega := Omega) n Delta.1
   letI : IsGalois K E := kummerRadicalExtension_isGalois n Delta.1
-  exact restrictedKummerTranspose n hmu Delta
-    (le_finiteKummerRadicalSubgroup_kummerRadicalExtension n hn Delta.1)
+  exact qa n hmu Delta
+    (qY n hn Delta.1)
 theorem kummerRadicalExtensionRestrictedTranspose_injective
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n) :
     Function.Injective
-      (kummerRadicalExtensionRestrictedTranspose
+      (qv
         (K := K) (Omega := Omega) n hn hmu Delta) := by
   let E := kummerRadicalExtension
     (K := K) (Omega := Omega) n Delta.1
   let : IsGalois K E := kummerRadicalExtension_isGalois n Delta.1
-  exact restrictedKummerTranspose_injective_of_adjoin n hmu Delta
-    (le_finiteKummerRadicalSubgroup_kummerRadicalExtension n hn Delta.1)
+  exact qn n hmu Delta
+    (qY n hn Delta.1)
     (kummerRadicalExtension_internalRoots_adjoin_eq_top n Delta)
-theorem restrictedKummerTranspose_evaluation_continuous
+theorem zj
     {L : Type*} [Field L] [Algebra K L] [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n)
     (hDelta : Delta.1 ≤
       finiteKummerRadicalSubgroup (K := K) (L := L) n)
     (q : RestrictedRadicalQuotient n Delta) :
-    @Continuous (Gal(L/K)) (DiscreteNthRootsSubgroup L (n : ℕ))
+    @Continuous (Gal(L/K)) (qI L (n : ℕ))
       inferInstance
-      (DiscreteNthRootsSubgroup.instTopologicalSpaceSubtypeUnitsMemSubgroup
+      (qI.instTopologicalSpaceSubtypeUnitsMemSubgroup
         L (n : ℕ))
-      (fun sigma => restrictedKummerTranspose n hmu Delta hDelta sigma q) := by
+      (fun sigma => qa n hmu Delta hDelta sigma q) := by
   let D := chosenFiniteKummerRadicalDatum (K := K) (L := L) n
   let hbase : NthRootsOfUnityInBase (K := K) (L := L) n :=
     nthRootsOfUnityInBase_of_primitiveRoots (K := K) (L := L) n hmu
   obtain ⟨a, rfl⟩ :=
     restrictedRadicalQuotientMk_surjective n Delta q
-  let aD : D.carrier := restrictedRadicalInclusion n Delta hDelta a
+  let aD : D.carrier := qx n Delta hDelta a
   have hcontinuous := infiniteKummerRootCharacter_continuous n hbase aD
   exact hcontinuous.congr (fun _ => rfl)
 def restrictedKummerEvaluationLocus
@@ -3707,7 +3707,7 @@ def restrictedKummerEvaluationLocus
     (chi : RestrictedRadicalQuotient n Delta →*
       nthRootsSubgroup L (n : ℕ))
     (q : RestrictedRadicalQuotient n Delta) : Set Gal(L/K) :=
-  {sigma | restrictedKummerTranspose n hmu Delta hDelta sigma q = chi q}
+  {sigma | qa n hmu Delta hDelta sigma q = chi q}
 theorem restrictedKummerEvaluationLocus_isClosed
     {L : Type*} [Field L] [Algebra K L] [IsGalois K L]
     (n : ℕ+) (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
@@ -3719,17 +3719,17 @@ theorem restrictedKummerEvaluationLocus_isClosed
     (q : RestrictedRadicalQuotient n Delta) :
     IsClosed (restrictedKummerEvaluationLocus n hmu Delta hDelta chi q) := by
   let : TopologicalSpace (nthRootsSubgroup L (n : ℕ)) :=
-    DiscreteNthRootsSubgroup.instTopologicalSpaceSubtypeUnitsMemSubgroup
+    qI.instTopologicalSpaceSubtypeUnitsMemSubgroup
       L (n : ℕ)
   let : DiscreteTopology (nthRootsSubgroup L (n : ℕ)) :=
-    DiscreteNthRootsSubgroup.instDiscreteTopologySubtypeUnitsMemSubgroup
+    qI.instDiscreteTopologySubtypeUnitsMemSubgroup
       L (n : ℕ)
   let : T2Space (nthRootsSubgroup L (n : ℕ)) :=
     @DiscreteTopology.toT2Space (nthRootsSubgroup L (n : ℕ))
-      (DiscreteNthRootsSubgroup.instTopologicalSpaceSubtypeUnitsMemSubgroup L (n : ℕ))
-      (DiscreteNthRootsSubgroup.instDiscreteTopologySubtypeUnitsMemSubgroup L (n : ℕ))
+      (qI.instTopologicalSpaceSubtypeUnitsMemSubgroup L (n : ℕ))
+      (qI.instDiscreteTopologySubtypeUnitsMemSubgroup L (n : ℕ))
   exact isClosed_eq
-    (restrictedKummerTranspose_evaluation_continuous n hmu Delta hDelta q)
+    (zj n hmu Delta hDelta q)
     continuous_const
 theorem mem_iInter_restrictedKummerEvaluationLocus_iff
     {L : Type*} [Field L] [Algebra K L] [IsGalois K L]
@@ -3742,7 +3742,7 @@ theorem mem_iInter_restrictedKummerEvaluationLocus_iff
     (sigma : Gal(L/K)) :
     sigma ∈ ⋂ q, restrictedKummerEvaluationLocus
         n hmu Delta hDelta chi q ↔
-      restrictedKummerTranspose n hmu Delta hDelta sigma = chi := by
+      qa n hmu Delta hDelta sigma = chi := by
   rw [Set.mem_iInter]
   constructor
   · intro h
@@ -3762,7 +3762,7 @@ theorem exists_kummerRadicalExtensionRestrictedTranspose_match_finset
     ∃ sigma : Gal(kummerRadicalExtension
         (K := K) (Omega := Omega) n Delta.1/K),
       ∀ q ∈ S,
-        kummerRadicalExtensionRestrictedTranspose
+        qv
           n hn hmu Delta sigma q = chi q := by
   let E := kummerRadicalExtension
     (K := K) (Omega := Omega) n Delta.1
@@ -3772,36 +3772,36 @@ theorem exists_kummerRadicalExtensionRestrictedTranspose_match_finset
   let : CommGroup Gal(E/K) := by infer_instance
   let hDelta : Delta.1 ≤
       finiteKummerRadicalSubgroup (K := K) (L := E) n :=
-    le_finiteKummerRadicalSubgroup_kummerRadicalExtension n hn Delta.1
+    qY n hn Delta.1
   let f : RestrictedRadicalQuotient n Delta →*
-      (Gal(E/K) →* DiscreteNthRootsSubgroup E (n : ℕ)) :=
-    restrictedQuotientKummerCharacter n hmu Delta hDelta
+      (Gal(E/K) →* qI E (n : ℕ)) :=
+    qP n hmu Delta hDelta
   let t : Gal(E/K) →*
       (RestrictedRadicalQuotient n Delta →*
-        DiscreteNthRootsSubgroup E (n : ℕ)) :=
-    restrictedKummerTranspose n hmu Delta hDelta
+        qI E (n : ℕ)) :=
+    qa n hmu Delta hDelta
   apply exists_pairing_element_matching_finset
     (K := K) n hmu
     (restrictedRadicalQuotient_pow_eq_one n Delta)
     f t (fun _ _ => rfl)
-    (restrictedQuotientKummerCharacter_injective n hmu Delta hDelta)
+    (zN n hmu Delta hDelta)
     _ S chi
   intro q
-  exact restrictedKummerTranspose_evaluation_continuous
+  exact zj
     n hmu Delta hDelta q
 theorem kummerRadicalExtensionRestrictedTranspose_surjective
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (Delta : KummerSubgroup K n) :
     Function.Surjective
-      (kummerRadicalExtensionRestrictedTranspose
+      (qv
         (K := K) (Omega := Omega) n hn hmu Delta) := by
   let E := kummerRadicalExtension
     (K := K) (Omega := Omega) n Delta.1
   let : IsGalois K E := kummerRadicalExtension_isGalois n Delta.1
   let hDelta : Delta.1 ≤
       finiteKummerRadicalSubgroup (K := K) (L := E) n :=
-    le_finiteKummerRadicalSubgroup_kummerRadicalExtension n hn Delta.1
+    qY n hn Delta.1
   intro chi
   have hintersection :
       (⋂ q, restrictedKummerEvaluationLocus
@@ -3833,7 +3833,7 @@ def kummerRadicalExtensionRestrictedTransposeMulEquiv
           (kummerRadicalExtension
             (K := K) (Omega := Omega) n Delta.1) (n : ℕ)) :=
   MulEquiv.ofBijective
-    (kummerRadicalExtensionRestrictedTranspose n hn hmu Delta)
+    (qv n hn hmu Delta)
     ⟨kummerRadicalExtensionRestrictedTranspose_injective n hn hmu Delta,
       kummerRadicalExtensionRestrictedTranspose_surjective n hn hmu Delta⟩
 end RadicalExtensionPairing
@@ -4004,7 +4004,7 @@ noncomputable section
 namespace KummerTheory
 variable {K : Type*} [Field K]
     [numberFieldK : NumberField K]
-def totalPlaceCard
+def qd
     (S : Finset (HeightOneSpectrum (𝓞 K))) : ℕ :=
   Fintype.card (InfinitePlace K) + S.card
 def finsuppModHom (d n : ℕ) :
@@ -4194,56 +4194,56 @@ noncomputable def numberFieldTorsionNthPowerQuotientEquivZMod
 noncomputable instance finite_sUnit_nthPowerQuotient
     (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ+) :
     Finite
-      (SUnitGroup (K := K) S ⧸
+      (qD (K := K) S ⧸
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range) := by
+          qD (K := K) S →*
+            qD (K := K) S).range) := by
   apply LocalFieldTheory.finite_nthPowerQuotient_of_mulEquiv
-    (SUnitGroup (K := K) S)
+    (qD (K := K) S)
     (NumberField.Units.torsion K ×
       Multiplicative
-        (Fin (SUnitGroup.logRank (K := K) S) →₀ ℤ))
+        (Fin (qD.logRank (K := K) S) →₀ ℤ))
     (n : ℕ)
-    (SUnitGroup.decomposition (K := K) S)
+    (qD.decomposition (K := K) S)
 theorem card_sUnit_nthPowerQuotient
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (n : ℕ+)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty) :
     Nat.card
-        (SUnitGroup (K := K) S ⧸
+        (qD (K := K) S ⧸
           (powMonoidHom (n : ℕ) :
-            SUnitGroup (K := K) S →*
-              SUnitGroup (K := K) S).range) =
-      (n : ℕ) ^ totalPlaceCard (K := K) S := by
+            qD (K := K) S →*
+              qD (K := K) S).range) =
+      (n : ℕ) ^ qd (K := K) S := by
   let F :=
-    Fin (SUnitGroup.logRank (K := K) S) →₀ ℤ
+    Fin (qD.logRank (K := K) S) →₀ ℤ
   let _ : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   have hfree :
       Nat.card
           (Multiplicative F ⧸
             (powMonoidHom (n : ℕ) :
               Multiplicative F →* Multiplicative F).range) =
-        (n : ℕ) ^ SUnitGroup.logRank (K := K) S := by
+        (n : ℕ) ^ qD.logRank (K := K) S := by
     have htransport :=
       LocalFieldTheory.card_multiplicative_nthPowerQuotient_eq_additive_nsmulQuotient
         F (n : ℕ)
     rw [htransport]
     exact card_finsupp_nsmulQuotient
-      (SUnitGroup.logRank (K := K) S) n
+      (qD.logRank (K := K) S) n
   have hplace :
-      totalPlaceCard (K := K) S =
-        SUnitGroup.logRank (K := K) S + 1 := by
-    unfold totalPlaceCard SUnitGroup.logRank
+      qd (K := K) S =
+        qD.logRank (K := K) S + 1 := by
+    unfold qd qD.logRank
     have hinfinite :
         0 < Fintype.card (InfinitePlace K) :=
       Fintype.card_pos
     omega
   calc
     Nat.card
-        (SUnitGroup (K := K) S ⧸
+        (qD (K := K) S ⧸
           (powMonoidHom (n : ℕ) :
-            SUnitGroup (K := K) S →*
-              SUnitGroup (K := K) S).range) =
+            qD (K := K) S →*
+              qD (K := K) S).range) =
         Nat.card
           ((NumberField.Units.torsion K × Multiplicative F) ⧸
             (powMonoidHom (n : ℕ) :
@@ -4252,10 +4252,10 @@ theorem card_sUnit_nthPowerQuotient
                   Multiplicative F).range) := by
       exact Nat.card_congr
         (LocalFieldTheory.nthPowerQuotientEquivOfMulEquiv
-          (SUnitGroup (K := K) S)
+          (qD (K := K) S)
           (NumberField.Units.torsion K × Multiplicative F)
           (n : ℕ)
-          (SUnitGroup.decomposition (K := K) S)).toEquiv
+          (qD.decomposition (K := K) S)).toEquiv
     _ =
         Nat.card
           ((NumberField.Units.torsion K ⧸
@@ -4271,46 +4271,46 @@ theorem card_sUnit_nthPowerQuotient
           (n : ℕ)).toEquiv
     _ =
         (n : ℕ) *
-          (n : ℕ) ^ SUnitGroup.logRank (K := K) S := by
+          (n : ℕ) ^ qD.logRank (K := K) S := by
       rw [Nat.card_prod,
         card_numberField_torsion_nthPowerQuotient (K := K) n hmu,
         hfree]
-    _ = (n : ℕ) ^ totalPlaceCard (K := K) S := by
+    _ = (n : ℕ) ^ qd (K := K) S := by
       rw [hplace, pow_succ']
 noncomputable def sUnitNthPowerQuotientCoordinates
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (n : ℕ+)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty) :
-    SUnitGroup (K := K) S ⧸
+    qD (K := K) S ⧸
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range ≃*
+          qD (K := K) S →*
+            qD (K := K) S).range ≃*
       Multiplicative (ZMod (n : ℕ)) ×
         Multiplicative
-          (Fin (SUnitGroup.logRank (K := K) S) →
+          (Fin (qD.logRank (K := K) S) →
             ZMod (n : ℕ)) :=
   (LocalFieldTheory.nthPowerQuotientEquivOfMulEquiv
-      (SUnitGroup (K := K) S)
+      (qD (K := K) S)
       (NumberField.Units.torsion K ×
         Multiplicative
-          (Fin (SUnitGroup.logRank (K := K) S) →₀ ℤ))
+          (Fin (qD.logRank (K := K) S) →₀ ℤ))
       (n : ℕ)
-      (SUnitGroup.decomposition (K := K) S)).trans <|
+      (qD.decomposition (K := K) S)).trans <|
     (LocalFieldTheory.nthPowerProductQuotientEquiv
       (NumberField.Units.torsion K)
       (Multiplicative
-        (Fin (SUnitGroup.logRank (K := K) S) →₀ ℤ))
+        (Fin (qD.logRank (K := K) S) →₀ ℤ))
       (n : ℕ)).trans <|
       MulEquiv.prodCongr
         (numberFieldTorsionNthPowerQuotientEquivZMod
           (K := K) n hmu)
         (multiplicativeFinsuppNthPowerQuotientEquivPiZMod
-          (SUnitGroup.logRank (K := K) S) (n : ℕ))
+          (qD.logRank (K := K) S) (n : ℕ))
 theorem mem_sUnitGroup_of_pow_mem
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (n : ℕ+) (x : Kˣ)
-    (hx : x ^ (n : ℕ) ∈ SUnitGroup (K := K) S) :
-    x ∈ SUnitGroup (K := K) S := by
+    (hx : x ^ (n : ℕ) ∈ qD (K := K) S) :
+    x ∈ qD (K := K) S := by
   rw [mem_SUnitGroup_iff] at hx ⊢
   intro v hv
   have hpow := hx v hv
@@ -4321,63 +4321,63 @@ theorem mem_sUnitGroup_of_pow_mem
   exact
     (pow_eq_one_iff_left
       (a := v.valuation K ((x : Kˣ) : K)) n.ne_zero).mp hpow
-def fullSUnitKummerSubgroup
+def qF
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     KummerTheory.KummerSubgroup K n :=
-  ⟨SUnitGroup (K := K) S ⊔
+  ⟨qD (K := K) S ⊔
       KummerTheory.unitNthPowersSubgroup K n,
     le_sup_right⟩
 def sUnitToFullSUnitKummerSubgroup
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    SUnitGroup (K := K) S →*
-      (fullSUnitKummerSubgroup (K := K) n S).1 :=
+    qD (K := K) S →*
+      (qF (K := K) n S).1 :=
   Subgroup.inclusion le_sup_left
 def sUnitToFullSUnitRadicalQuotient
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    SUnitGroup (K := K) S →*
+    qD (K := K) S →*
       KummerTheory.RestrictedRadicalQuotient
-        n (fullSUnitKummerSubgroup (K := K) n S) :=
+        n (qF (K := K) n S) :=
   (KummerTheory.restrictedRadicalQuotientMk
-      n (fullSUnitKummerSubgroup (K := K) n S)).comp
+      n (qF (K := K) n S)).comp
     (sUnitToFullSUnitKummerSubgroup (K := K) n S)
 theorem nthPowerSubgroup_le_ker_sUnitToFullSUnitRadicalQuotient
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     (powMonoidHom (n : ℕ) :
-        SUnitGroup (K := K) S →*
-          SUnitGroup (K := K) S).range ≤
+        qD (K := K) S →*
+          qD (K := K) S).range ≤
       MonoidHom.ker
         (sUnitToFullSUnitRadicalQuotient (K := K) n S) := by
   intro x hx
   obtain ⟨y, hy⟩ :=
     (MonoidHom.mem_range
-      (G := SUnitGroup (K := K) S)).mp hx
+      (G := qD (K := K) S)).mp hx
   rw [powMonoidHom_apply] at hy
   subst x
   rw [MonoidHom.mem_ker, map_pow]
   apply
     (KummerTheory.restrictedRadicalQuotientMk_eq_one_iff
-      n (fullSUnitKummerSubgroup (K := K) n S) _).2
+      n (qF (K := K) n S) _).2
   exact
     (KummerTheory.mem_restrictedNthPowersSubgroup_iff
-      n (fullSUnitKummerSubgroup (K := K) n S)).2
+      n (qF (K := K) n S)).2
       ⟨(y : Kˣ), rfl⟩
-def sUnitNthPowerQuotientToFullSUnitRadicalQuotient
+def zC
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    SUnitGroup (K := K) S ⧸
+    qD (K := K) S ⧸
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range →*
+          qD (K := K) S →*
+            qD (K := K) S).range →*
       KummerTheory.RestrictedRadicalQuotient
-        n (fullSUnitKummerSubgroup (K := K) n S) :=
+        n (qF (K := K) n S) :=
   QuotientGroup.lift
     (powMonoidHom (n : ℕ) :
-      SUnitGroup (K := K) S →*
-        SUnitGroup (K := K) S).range
+      qD (K := K) S →*
+        qD (K := K) S).range
     (sUnitToFullSUnitRadicalQuotient (K := K) n S)
     (nthPowerSubgroup_le_ker_sUnitToFullSUnitRadicalQuotient
       (K := K) n S)
@@ -4385,29 +4385,29 @@ theorem sUnitNthPowerQuotientToFullSUnitRadicalQuotient_surjective
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Function.Surjective
-      (sUnitNthPowerQuotientToFullSUnitRadicalQuotient
+      (zC
         (K := K) n S) := by
   intro q
   obtain ⟨x, rfl⟩ :=
     KummerTheory.restrictedRadicalQuotientMk_surjective
-      n (fullSUnitKummerSubgroup (K := K) n S) q
+      n (qF (K := K) n S) q
   obtain ⟨y, hy, z, hz, hyz⟩ :=
     Subgroup.mem_sup.1 x.property
-  let yS : SUnitGroup (K := K) S := ⟨y, hy⟩
+  let yS : qD (K := K) S := ⟨y, hy⟩
   refine
     ⟨QuotientGroup.mk'
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range yS, ?_⟩
+          qD (K := K) S →*
+            qD (K := K) S).range yS, ?_⟩
   change
     KummerTheory.restrictedRadicalQuotientMk
-        n (fullSUnitKummerSubgroup (K := K) n S)
+        n (qF (K := K) n S)
         (sUnitToFullSUnitKummerSubgroup (K := K) n S yS) =
       KummerTheory.restrictedRadicalQuotientMk
-        n (fullSUnitKummerSubgroup (K := K) n S) x
+        n (qF (K := K) n S) x
   apply
     (KummerTheory.restrictedRadicalQuotientMk_eq_iff
-      n (fullSUnitKummerSubgroup (K := K) n S) _ _).2
+      n (qF (K := K) n S) _ _).2
   change y / x.1 ∈ KummerTheory.unitNthPowersSubgroup K n
   rw [← hyz]
   simpa using
@@ -4416,7 +4416,7 @@ theorem sUnitNthPowerQuotientToFullSUnitRadicalQuotient_injective
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Function.Injective
-      (sUnitNthPowerQuotientToFullSUnitRadicalQuotient
+      (zC
         (K := K) n S) := by
   intro q r hqr
   induction q using QuotientGroup.induction_on' with
@@ -4429,21 +4429,21 @@ theorem sUnitNthPowerQuotientToFullSUnitRadicalQuotient_injective
                 KummerTheory.unitNthPowersSubgroup K n := by
             have hrestricted :=
               (KummerTheory.restrictedRadicalQuotientMk_eq_iff
-                n (fullSUnitKummerSubgroup (K := K) n S) _ _).1 hqr
+                n (qF (K := K) n S) _ _).1 hqr
             exact
               (KummerTheory.mem_restrictedNthPowersSubgroup_iff
-                n (fullSUnitKummerSubgroup (K := K) n S)).1 hrestricted
+                n (qF (K := K) n S)).1 hrestricted
           obtain ⟨z, hz⟩ :=
             (KummerTheory.mem_unitNthPowersSubgroup_iff n).mp hglobal
           have hzpow :
-              z ^ (n : ℕ) ∈ SUnitGroup (K := K) S := by
+              z ^ (n : ℕ) ∈ qD (K := K) S := by
             rw [hz]
-            exact (SUnitGroup (K := K) S).div_mem x.property y.property
-          let zS : SUnitGroup (K := K) S :=
+            exact (qD (K := K) S).div_mem x.property y.property
+          let zS : qD (K := K) S :=
             ⟨z, mem_sUnitGroup_of_pow_mem (K := K) S n z hzpow⟩
           apply
             (MonoidHom.mem_range
-              (G := SUnitGroup (K := K) S)).2
+              (G := qD (K := K) S)).2
           refine ⟨zS, ?_⟩
           rw [powMonoidHom_apply]
           apply Subtype.ext
@@ -4451,14 +4451,14 @@ theorem sUnitNthPowerQuotientToFullSUnitRadicalQuotient_injective
 noncomputable def sUnitNthPowerQuotientEquivFullSUnitRadicalQuotient
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    SUnitGroup (K := K) S ⧸
+    qD (K := K) S ⧸
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range ≃*
+          qD (K := K) S →*
+            qD (K := K) S).range ≃*
       KummerTheory.RestrictedRadicalQuotient
-        n (fullSUnitKummerSubgroup (K := K) n S) :=
+        n (qF (K := K) n S) :=
   MulEquiv.ofBijective
-    (sUnitNthPowerQuotientToFullSUnitRadicalQuotient
+    (zC
       (K := K) n S)
     ⟨sUnitNthPowerQuotientToFullSUnitRadicalQuotient_injective
         (K := K) n S,
@@ -4469,12 +4469,12 @@ noncomputable instance finite_fullSUnitRadicalQuotient
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Finite
       (KummerTheory.RestrictedRadicalQuotient
-        n (fullSUnitKummerSubgroup (K := K) n S)) :=
+        n (qF (K := K) n S)) :=
   Finite.of_equiv
-    (SUnitGroup (K := K) S ⧸
+    (qD (K := K) S ⧸
       (powMonoidHom (n : ℕ) :
-        SUnitGroup (K := K) S →*
-          SUnitGroup (K := K) S).range)
+        qD (K := K) S →*
+          qD (K := K) S).range)
     (sUnitNthPowerQuotientEquivFullSUnitRadicalQuotient
       (K := K) n S)
 theorem card_fullSUnitRadicalQuotient
@@ -4483,8 +4483,8 @@ theorem card_fullSUnitRadicalQuotient
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty) :
     Nat.card
         (KummerTheory.RestrictedRadicalQuotient
-          n (fullSUnitKummerSubgroup (K := K) n S)) =
-      (n : ℕ) ^ totalPlaceCard (K := K) S := by
+          n (qF (K := K) n S)) =
+      (n : ℕ) ^ qd (K := K) S := by
   rw [← card_sUnit_nthPowerQuotient (K := K) S n hmu]
   exact Nat.card_congr
     (sUnitNthPowerQuotientEquivFullSUnitRadicalQuotient
@@ -4756,7 +4756,7 @@ private theorem powEqOneOfZMod {G:Type*} [Group G] (n:ℕ+) (r:ℕ)
   apply Multiplicative.toAdd.injective
   change (n:ℕ) • Multiplicative.toAdd (eG sigma i)=0
   simp
-theorem galois_pow_eq_one_of_equiv_pi_zmod
+theorem qb
     {K Omega : Type*} [Field K] [Field Omega] [Algebra K Omega]
     (E : IntermediateField K Omega)
     (n : ℕ+) (r : ℕ)
@@ -4776,38 +4776,38 @@ noncomputable section
 namespace KummerTheory
 variable {K : Type*} [Field K]
     [numberFieldK : NumberField K]
-def fullSUnitKummerExtension
+def qK
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     IntermediateField K Omega :=
   KummerTheory.kummerRadicalExtension
     (K := K) (Omega := Omega) n
-    (fullSUnitKummerSubgroup (K := K) n S).1
-theorem fullSUnitKummerExtension_isGalois
+    (qF (K := K) n S).1
+theorem qh
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     IsGalois K
-      (fullSUnitKummerExtension (K := K) (Omega := Omega) n S) :=
+      (qK (K := K) (Omega := Omega) n S) :=
   KummerTheory.kummerRadicalExtension_isGalois n
-    (fullSUnitKummerSubgroup (K := K) n S).1
-theorem finite_fullSUnitKummerExtension_galois
+    (qF (K := K) n S).1
+theorem zE
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Finite
-      Gal(fullSUnitKummerExtension
+      Gal(qK
         (K := K) (Omega := Omega) n S/K) := by
   let _ : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let E :=
-    fullSUnitKummerExtension (K := K) (Omega := Omega) n S
+    qK (K := K) (Omega := Omega) n S
   let Q :=
     KummerTheory.RestrictedRadicalQuotient
-      n (fullSUnitKummerSubgroup (K := K) n S)
+      n (qF (K := K) n S)
   let _ : Finite Q :=
     finite_fullSUnitRadicalQuotient (K := K) n S
   let _ : Finite (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) :=
@@ -4819,26 +4819,26 @@ theorem finite_fullSUnitKummerExtension_galois
       Gal(E/K) ≃*
         (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) :=
     KummerTheory.kummerRadicalExtensionRestrictedTransposeMulEquiv
-      n hn hmu (fullSUnitKummerSubgroup (K := K) n S)
+      n hn hmu (qF (K := K) n S)
   exact Finite.of_equiv
     (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ))
     e.symm.toEquiv
-theorem fullSUnitKummerExtension_finiteDimensional
+theorem zv
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     FiniteDimensional K
-      (fullSUnitKummerExtension
+      (qK
         (K := K) (Omega := Omega) n S) := by
   let E :=
-    fullSUnitKummerExtension (K := K) (Omega := Omega) n S
+    qK (K := K) (Omega := Omega) n S
   let _ : IsGalois K E :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n S
   let _ : Finite Gal(E/K) :=
-    finite_fullSUnitKummerExtension_galois
+    zE
       (K := K) (Omega := Omega) n hn hmu S
   exact IsGalois.finiteDimensional_of_finite K E
 theorem card_fullSUnitKummerExtension_galois
@@ -4848,45 +4848,45 @@ theorem card_fullSUnitKummerExtension_galois
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Nat.card
-        Gal(fullSUnitKummerExtension
+        Gal(qK
           (K := K) (Omega := Omega) n S/K) =
-      (n : ℕ) ^ totalPlaceCard (K := K) S := by
+      (n : ℕ) ^ qd (K := K) S := by
   let _ : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let E :=
-    fullSUnitKummerExtension (K := K) (Omega := Omega) n S
+    qK (K := K) (Omega := Omega) n S
   let Q :=
     KummerTheory.RestrictedRadicalQuotient
-      n (fullSUnitKummerSubgroup (K := K) n S)
+      n (qF (K := K) n S)
   let e :
       Gal(E/K) ≃*
         (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) :=
     KummerTheory.kummerRadicalExtensionRestrictedTransposeMulEquiv
-      n hn hmu (fullSUnitKummerSubgroup (K := K) n S)
+      n hn hmu (qF (K := K) n S)
   obtain ⟨dual⟩ :=
     KummerTheory.finiteNthRootsCharacterDuality
       (G := Q) (K := K) (L := E) n hmu
       (KummerTheory.restrictedRadicalQuotient_pow_eq_one
-        n (fullSUnitKummerSubgroup (K := K) n S))
+        n (qF (K := K) n S))
   calc
     Nat.card Gal(E/K) =
         Nat.card (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) :=
       Nat.card_congr e.toEquiv
     _ = Nat.card Q := Nat.card_congr dual.toEquiv
-    _ = (n : ℕ) ^ totalPlaceCard (K := K) S :=
+    _ = (n : ℕ) ^ qd (K := K) S :=
       card_fullSUnitRadicalQuotient (K := K) n S hmu
 local instance coordinateFullGroup {D M:Type*} [Field D] [Field M] [Algebra D M] : Group Gal(M/D) := AlgEquiv.aut
-theorem fullSUnitKummerExtension_galois_pow_eq_one
+theorem qt
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (n : ℕ+)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (sigma :
-      Gal(fullSUnitKummerExtension
+      Gal(qK
         (K := K) (Omega := Omega) n S/K)) :
     sigma ^ (n : ℕ) = AlgEquiv.refl :=
   KummerTheory.kummerRadicalExtension_galois_pow_eq_one
-    n hmu (fullSUnitKummerSubgroup (K := K) n S).1 sigma
+    n hmu (qF (K := K) n S).1 sigma
 noncomputable def
     chosenFullSUnitKummerExtensionGaloisEquivSUnitQuotient
     {Omega : Type*} [Field Omega] [Algebra K Omega]
@@ -4894,30 +4894,30 @@ noncomputable def
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    Gal(fullSUnitKummerExtension
+    Gal(qK
         (K := K) (Omega := Omega) n S/K) ≃*
-      SUnitGroup (K := K) S ⧸
+      qD (K := K) S ⧸
         (powMonoidHom (n : ℕ) :
-          SUnitGroup (K := K) S →*
-            SUnitGroup (K := K) S).range := by
+          qD (K := K) S →*
+            qD (K := K) S).range := by
   let Q :=
     KummerTheory.RestrictedRadicalQuotient
-      n (fullSUnitKummerSubgroup (K := K) n S)
+      n (qF (K := K) n S)
   let E :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S
   let e :
       Gal(E/K) ≃*
         (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) :=
     KummerTheory.kummerRadicalExtensionRestrictedTransposeMulEquiv
-      n hn hmu (fullSUnitKummerSubgroup (K := K) n S)
+      n hn hmu (qF (K := K) n S)
   let dual :
       (Q →* KummerTheory.nthRootsSubgroup E (n : ℕ)) ≃* Q :=
     Classical.choice <|
       KummerTheory.finiteNthRootsCharacterDuality
         (G := Q) (K := K) (L := E) n hmu
         (KummerTheory.restrictedRadicalQuotient_pow_eq_one
-          n (fullSUnitKummerSubgroup (K := K) n S))
+          n (qF (K := K) n S))
   exact (e.trans dual).trans
     (sUnitNthPowerQuotientEquivFullSUnitRadicalQuotient
       (K := K) n S).symm
@@ -4927,11 +4927,11 @@ noncomputable def fullSUnitKummerExtensionGaloisCoordinates
     (n : ℕ+) (hn : ((n : ℕ) : K) ≠ 0)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    Gal(fullSUnitKummerExtension
+    Gal(qK
         (K := K) (Omega := Omega) n S/K) ≃*
       Multiplicative (ZMod (n : ℕ)) ×
         Multiplicative
-          (Fin (SUnitGroup.logRank (K := K) S) →
+          (Fin (qD.logRank (K := K) S) →
             ZMod (n : ℕ)) :=
   (chosenFullSUnitKummerExtensionGaloisEquivSUnitQuotient
     (K := K) (Omega := Omega) n hn hmu S).trans
@@ -4944,35 +4944,35 @@ theorem fullSUnitKummerExtension_galois_moduleFree
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     letI : IsMulCommutative
-        Gal(fullSUnitKummerExtension
+        Gal(qK
           (K := K) (Omega := Omega) n S/K) :=
       KummerTheory.kummerRadicalExtension_isMulCommutative
-        n hmu (fullSUnitKummerSubgroup (K := K) n S).1
+        n hmu (qF (K := K) n S).1
     letI : Module (ZMod (n : ℕ))
         (Additive
-          Gal(fullSUnitKummerExtension
+          Gal(qK
             (K := K) (Omega := Omega) n S/K)) :=
       additiveZModModuleOfPowEqOne (n : ℕ)
-        (fullSUnitKummerExtension_galois_pow_eq_one
+        (qt
           (K := K) (Omega := Omega) n hmu S)
     Module.Free (ZMod (n : ℕ))
       (Additive
-        Gal(fullSUnitKummerExtension
+        Gal(qK
           (K := K) (Omega := Omega) n S/K)) := by
   let G :=
-    Gal(fullSUnitKummerExtension
+    Gal(qK
       (K := K) (Omega := Omega) n S/K)
   let _ : IsMulCommutative G :=
     KummerTheory.kummerRadicalExtension_isMulCommutative
-      n hmu (fullSUnitKummerSubgroup (K := K) n S).1
+      n hmu (qF (K := K) n S).1
   let _ : Module (ZMod (n : ℕ)) (Additive G) :=
     additiveZModModuleOfPowEqOne (n : ℕ)
-      (fullSUnitKummerExtension_galois_pow_eq_one
+      (qt
         (K := K) (Omega := Omega) n hmu S)
   let e :
       Additive G ≃ₗ[ZMod (n : ℕ)]
         ZMod (n : ℕ) ×
-          (Fin (SUnitGroup.logRank (K := K) S) →
+          (Fin (qD.logRank (K := K) S) →
             ZMod (n : ℕ)) :=
     additiveCoordinatesLinearEquiv (n : ℕ)
       (fullSUnitKummerExtensionGaloisCoordinates
@@ -4994,7 +4994,7 @@ def sUnitFiniteKummerRadical
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Subgroup Kˣ :=
-  SUnitGroup (K := K) S ⊓
+  qD (K := K) S ⊓
     KummerTheory.finiteKummerRadicalSubgroup
       (K := K) (L := L) n
 def sUnitKummerSubgroup
@@ -5023,7 +5023,7 @@ theorem sUnitKummerSubgroup_le_finiteKummerRadicalSubgroup
 theorem sUnitGroup_mono
     {S T : Finset (HeightOneSpectrum (𝓞 K))}
     (hST : S ⊆ T) :
-    SUnitGroup (K := K) S ≤ SUnitGroup (K := K) T := by
+    qD (K := K) S ≤ qD (K := K) T := by
   intro x hx
   rw [mem_SUnitGroup_iff] at hx ⊢
   intro v hvT
@@ -5031,32 +5031,32 @@ theorem sUnitGroup_mono
 noncomputable def chosenUnitFiniteSupport (x : Kˣ) :
     Finset (HeightOneSpectrum (𝓞 K)) :=
   Classical.choose
-    (IdeleGroup.exists_finset_supportedAt
-      (IdeleGroup.principalIdele K x))
+    (qZ.exists_finset_supportedAt
+      (qZ.principalIdele K x))
 theorem mem_sUnitGroup_chosenUnitFiniteSupport (x : Kˣ) :
-    x ∈ SUnitGroup (K := K) (chosenUnitFiniteSupport (K := K) x) := by
+    x ∈ qD (K := K) (chosenUnitFiniteSupport (K := K) x) := by
   rw [mem_SUnitGroup_iff]
   intro v hv
   have hsupported :=
     Classical.choose_spec
-      (IdeleGroup.exists_finset_supportedAt
-        (IdeleGroup.principalIdele K x))
+      (qZ.exists_finset_supportedAt
+        (qZ.principalIdele K x))
   have hunit :=
-    (IdeleGroup.mem_supportedAt_iff
+    (qZ.mem_supportedAt_iff
       (K := K)
       (chosenUnitFiniteSupport (K := K) x : Set _)
-      (IdeleGroup.principalIdele K x)).mp hsupported v
+      (qZ.principalIdele K x)).mp hsupported v
       (by simpa using hv)
   rw [
     HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one]
       at hunit
   change
     Valued.v
-        (((IdeleGroup.finiteComponent v
-          (IdeleGroup.principalIdele K x) :
+        (((qZ.finiteComponent v
+          (qZ.principalIdele K x) :
             (v.adicCompletion K)ˣ) :
           v.adicCompletion K)) = 1 at hunit
-  rw [IdeleGroup.finiteComponent_principalIdele,
+  rw [qZ.finiteComponent_principalIdele,
     HeightOneSpectrum.valuedAdicCompletion_eq_valuation'] at hunit
   exact hunit
 omit numberFieldK in
@@ -5162,7 +5162,7 @@ theorem chosenFiniteKummerRadicalRepresentative_mem_enlargedSUnitGroup
         (K := K) (L := L) n).RadicalQuotient) :
     (chosenFiniteKummerRadicalRepresentative
         (K := K) (L := L) n q).1 ∈
-      SUnitGroup (K := K)
+      qD (K := K)
         (enlargeByFiniteKummerRadicalSupport
           (K := K) (L := L) n hmu S) := by
   apply sUnitGroup_mono
@@ -5255,7 +5255,7 @@ theorem sUnitKummerSubgroup_le_fullSUnitKummerSubgroup
     (n : ℕ+)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     (sUnitKummerSubgroup (K := K) (L := L) n S).1 ≤
-      (fullSUnitKummerSubgroup (K := K) n S).1 := by
+      (qF (K := K) n S).1 := by
   apply sup_le
   · exact inf_le_left.trans le_sup_left
   · exact le_sup_right
@@ -5320,7 +5320,7 @@ theorem le_fullSUnitKummerExtension_of_enlargedS
     (hexponent : ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     E ≤
-      fullSUnitKummerExtension
+      qK
         (K := K) (Omega := Omega) n
         (enlargeByFiniteKummerRadicalSupport
           (K := K) (L := E) n hmu S) := by
@@ -5348,7 +5348,7 @@ noncomputable abbrev enlargedSUnitKummerAlgebra
     (hexponent : ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Algebra E
-      (fullSUnitKummerExtension
+      (qK
         (K := K) (Omega := Omega) n
         (enlargeByFiniteKummerRadicalSupport
           (K := K) (L := E) n hmu S)) :=
@@ -5365,13 +5365,13 @@ noncomputable def enlargedSUnitKummerRestrictionHom
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (hexponent : ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    Gal(fullSUnitKummerExtension
+    Gal(qK
           (K := K) (Omega := Omega) n
           (enlargeByFiniteKummerRadicalSupport
             (K := K) (L := E) n hmu S)/K) →*
       Gal(E/K) := by
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n
       (enlargeByFiniteKummerRadicalSupport
         (K := K) (L := E) n hmu S)
@@ -5382,7 +5382,7 @@ noncomputable def enlargedSUnitKummerRestrictionHom
   exact
     AlgEquiv.restrictNormalHom
       (F := K) (K₁ := N) (E := E)
-theorem enlargedSUnitKummerRestrictionHom_surjective
+theorem zM
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (E : IntermediateField K Omega)
@@ -5396,7 +5396,7 @@ theorem enlargedSUnitKummerRestrictionHom_surjective
       (enlargedSUnitKummerRestrictionHom
         (K := K) (Omega := Omega) E n hmu hexponent S) := by
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n
       (enlargeByFiniteKummerRadicalSupport
         (K := K) (L := E) n hmu S)
@@ -5405,7 +5405,7 @@ theorem enlargedSUnitKummerRestrictionHom_surjective
       (K := K) (Omega := Omega) E n hmu hexponent S
   let : IsScalarTower K E N := by infer_instance
   let : IsGalois K N :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n
       (enlargeByFiniteKummerRadicalSupport
         (K := K) (L := E) n hmu S)
@@ -5423,12 +5423,12 @@ noncomputable def enlargedSUnitKummerEmbeddedExtension
     (hexponent : ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     IntermediateField K
-      (fullSUnitKummerExtension
+      (qK
         (K := K) (Omega := Omega) n
         (enlargeByFiniteKummerRadicalSupport
           (K := K) (L := E) n hmu S)) := by
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n
       (enlargeByFiniteKummerRadicalSupport
         (K := K) (L := E) n hmu S)
@@ -5456,7 +5456,7 @@ theorem enlargedSUnitKummerRestrictionHom_ker_eq_fixingSubgroup
     enlargeByFiniteKummerRadicalSupport
       (K := K) (L := E) n hmu S
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S'
   let _ : Algebra E N :=
     enlargedSUnitKummerAlgebra
@@ -5497,7 +5497,7 @@ theorem enlargedSUnitKummerRestrictionHom_ker_eq_fixingSubgroup
     exact
       (AlgEquiv.restrictNormal_commutes sigma E x).trans
         (hsigma (algebraMap E N x) ⟨x, rfl⟩)
-theorem fixedField_enlargedSUnitKummerRestrictionHom_ker
+theorem ze
     {Omega : Type*} [Field Omega] [Algebra K Omega]
     [IsSepClosure K Omega]
     (E : IntermediateField K Omega)
@@ -5518,15 +5518,15 @@ theorem fixedField_enlargedSUnitKummerRestrictionHom_ker
     enlargeByFiniteKummerRadicalSupport
       (K := K) (L := E) n hmu S
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S'
   have hnK : ((n : ℕ) : K) ≠ 0 := by
     exact_mod_cast n.ne_zero
   let : IsGalois K N :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n S'
   let : FiniteDimensional K N :=
-    fullSUnitKummerExtension_finiteDimensional
+    zv
       (K := K) (Omega := Omega) n hnK hmu S'
   rw [
     enlargedSUnitKummerRestrictionHom_ker_eq_fixingSubgroup
@@ -5562,22 +5562,22 @@ theorem galoisRank_le_totalPlaceCard_enlargedS
         (Fin r → Multiplicative (ZMod (n : ℕ))))
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     r ≤
-      totalPlaceCard (K := K)
+      qd (K := K)
         (enlargeByFiniteKummerRadicalSupport
           (K := K) (L := E) n hmu S) := by
   let S' :=
     enlargeByFiniteKummerRadicalSupport
       (K := K) (L := E) n hmu S
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S'
   have hnK : ((n : ℕ) : K) ≠ 0 := by
     exact_mod_cast n.ne_zero
   let : IsGalois K N :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n S'
   let : Finite Gal(N/K) :=
-    finite_fullSUnitKummerExtension_galois
+    zE
       (K := K) (Omega := Omega) n hnK hmu S'
   have hcardE :
       Nat.card Gal(E/K) = (n : ℕ) ^ r := by
@@ -5585,19 +5585,19 @@ theorem galoisRank_le_totalPlaceCard_enlargedS
     simp
   have hcardN :
       Nat.card Gal(N/K) =
-        (n : ℕ) ^ totalPlaceCard (K := K) S' :=
+        (n : ℕ) ^ qd (K := K) S' :=
     card_fullSUnitKummerExtension_galois
       (K := K) (Omega := Omega) n hnK hmu S'
   have hexponentE :
       ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1 :=
-    galois_pow_eq_one_of_equiv_pi_zmod E n r eG
+    qb E n r eG
   have hcardLe :
       Nat.card Gal(E/K) ≤ Nat.card Gal(N/K) :=
     Nat.card_le_card_of_surjective
       (enlargedSUnitKummerRestrictionHom
         (K := K) (Omega := Omega) E n hmu
         hexponentE S)
-      (enlargedSUnitKummerRestrictionHom_surjective
+      (zM
         (K := K) (Omega := Omega) E n hmu
         hexponentE S)
   rw [hcardE, hcardN] at hcardLe
@@ -5618,35 +5618,35 @@ theorem card_enlargedSUnitKummerRestrictionHom_ker
     Nat.card
         (enlargedSUnitKummerRestrictionHom
           (K := K) (Omega := Omega) E n hmu
-          (galois_pow_eq_one_of_equiv_pi_zmod E n r eG)
+          (qb E n r eG)
           S).ker =
       (n : ℕ) ^
-        (totalPlaceCard (K := K)
+        (qd (K := K)
             (enlargeByFiniteKummerRadicalSupport
               (K := K) (L := E) n hmu S) - r) := by
   let S' :=
     enlargeByFiniteKummerRadicalSupport
       (K := K) (L := E) n hmu S
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S'
   have hnK : ((n : ℕ) : K) ≠ 0 := by
     exact_mod_cast n.ne_zero
   let : IsGalois K N :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n S'
   let : Finite Gal(N/K) :=
-    finite_fullSUnitKummerExtension_galois
+    zE
       (K := K) (Omega := Omega) n hnK hmu S'
   have hexponentE :
       ∀ sigma : Gal(E/K), sigma ^ (n : ℕ) = 1 :=
-    galois_pow_eq_one_of_equiv_pi_zmod E n r eG
+    qb E n r eG
   let f : Gal(N/K) →* Gal(E/K) :=
     enlargedSUnitKummerRestrictionHom
       (K := K) (Omega := Omega) E n hmu hexponentE S
   have hf :
       Function.Surjective f :=
-    enlargedSUnitKummerRestrictionHom_surjective
+    zM
       (K := K) (Omega := Omega) E n hmu hexponentE S
   have hcardE :
       Nat.card Gal(E/K) = (n : ℕ) ^ r := by
@@ -5654,7 +5654,7 @@ theorem card_enlargedSUnitKummerRestrictionHom_ker
     simp
   have hcardN :
       Nat.card Gal(N/K) =
-        (n : ℕ) ^ totalPlaceCard (K := K) S' :=
+        (n : ℕ) ^ qd (K := K) S' :=
     card_fullSUnitKummerExtension_galois
       (K := K) (Omega := Omega) n hnK hmu S'
   have hquotient :
@@ -5664,27 +5664,27 @@ theorem card_enlargedSUnitKummerRestrictionHom_ker
       (QuotientGroup.quotientKerEquivOfSurjective
         f hf).toEquiv
   have hfactor :
-      (n : ℕ) ^ totalPlaceCard (K := K) S' =
+      (n : ℕ) ^ qd (K := K) S' =
         (n : ℕ) ^ r * Nat.card f.ker := by
     rw [← hcardN, ← hcardE, ← hquotient]
     exact
       Subgroup.card_eq_card_quotient_mul_card_subgroup
         f.ker
   have hr :
-      r ≤ totalPlaceCard (K := K) S' :=
+      r ≤ qd (K := K) S' :=
     galoisRank_le_totalPlaceCard_enlargedS
       (K := K) (Omega := Omega) E n hn hmu r eG S
   have hsplit :
-      (n : ℕ) ^ totalPlaceCard (K := K) S' =
+      (n : ℕ) ^ qd (K := K) S' =
         (n : ℕ) ^ r *
           (n : ℕ) ^
-            (totalPlaceCard (K := K) S' - r) := by
+            (qd (K := K) S' - r) := by
     rw [← pow_add, Nat.add_sub_of_le hr]
   have hcancel :
       (n : ℕ) ^ r * Nat.card f.ker =
         (n : ℕ) ^ r *
           (n : ℕ) ^
-            (totalPlaceCard (K := K) S' - r) :=
+            (qd (K := K) S' - r) :=
     hfactor.symm.trans hsplit
   exact Nat.eq_of_mul_eq_mul_left
     (pow_pos n.pos r) hcancel
@@ -5707,10 +5707,10 @@ theorem
     Nonempty
       ((enlargedSUnitKummerRestrictionHom
           (K := K) (Omega := Omega) E n hmu
-          (galois_pow_eq_one_of_equiv_pi_zmod E n r eG)
+          (qb E n r eG)
           S).ker ≃*
         (Fin
-            (totalPlaceCard (K := K)
+            (qd (K := K)
               (enlargeByFiniteKummerRadicalSupport
                 (K := K) (L := E) n hmu S) - r) →
           Multiplicative (ZMod (n : ℕ)))) := by
@@ -5718,7 +5718,7 @@ theorem
     enlargeByFiniteKummerRadicalSupport
       (K := K) (L := E) n hmu S
   let N :=
-    fullSUnitKummerExtension
+    qK
       (K := K) (Omega := Omega) n S'
   let G := Gal(N/K)
   let H := Gal(E/K)
@@ -5734,19 +5734,19 @@ theorem
           (Nat.succ_le_iff.mpr hv)
   have hexponentE :
       ∀ sigma : H, sigma ^ (n : ℕ) = 1 :=
-    galois_pow_eq_one_of_equiv_pi_zmod E n r eG
+    qb E n r eG
   let : IsGalois K N :=
-    fullSUnitKummerExtension_isGalois
+    qh
       (K := K) (Omega := Omega) n S'
   let : Finite G :=
-    finite_fullSUnitKummerExtension_galois
+    zE
       (K := K) (Omega := Omega) n hnK hmu S'
   let : IsMulCommutative G :=
     KummerTheory.kummerRadicalExtension_isMulCommutative
-      n hmu (fullSUnitKummerSubgroup (K := K) n S').1
+      n hmu (qF (K := K) n S').1
   let : Module (ZMod (n : ℕ)) (Additive G) :=
     additiveZModModuleOfPowEqOne (n : ℕ)
-      (fullSUnitKummerExtension_galois_pow_eq_one
+      (qt
         (K := K) (Omega := Omega) n hmu S')
   let : Module (ZMod (n : ℕ)) (Additive H) :=
     additiveZModModuleOfPowEqOne (n : ℕ) hexponentE
@@ -5764,13 +5764,13 @@ theorem
       (K := K) (Omega := Omega) E n hmu
         hexponentE S
   have hf : Function.Surjective f :=
-    enlargedSUnitKummerRestrictionHom_surjective
+    zM
       (K := K) (Omega := Omega) E n hmu
         hexponentE S
   have hcard :
       Nat.card f.ker =
         (n : ℕ) ^
-          (totalPlaceCard (K := K) S' - r) :=
+          (qd (K := K) S' - r) :=
     card_enlargedSUnitKummerRestrictionHom_ker
       (K := K) (Omega := Omega) E n hnOne
         hmu r eG S
@@ -5778,7 +5778,7 @@ theorem
     exists_kernelMulEquiv_pi_zmod_of_primePower
       (G := G) (H := H)
       (n : ℕ) p v
-      (totalPlaceCard (K := K) S' - r)
+      (qd (K := K) S' - r)
       hp hv hn hfreeG hfreeH f hf hcard
 noncomputable def
     chosenEnlargedSUnitKummerRestrictionKernelEquivPiZMod
@@ -5798,10 +5798,10 @@ noncomputable def
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     (enlargedSUnitKummerRestrictionHom
         (K := K) (Omega := Omega) E n hmu
-        (galois_pow_eq_one_of_equiv_pi_zmod E n r eG)
+        (qb E n r eG)
         S).ker ≃*
       (Fin
-          (totalPlaceCard (K := K)
+          (qd (K := K)
             (enlargeByFiniteKummerRadicalSupport
               (K := K) (L := E) n hmu S) - r) →
         Multiplicative (ZMod (n : ℕ))) :=
@@ -5829,7 +5829,7 @@ def sUnitKummerPrimeCount
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (r : ℕ)
     (S : Finset (HeightOneSpectrum (𝓞 K))) : ℕ :=
-  totalPlaceCard (K := K)
+  qd (K := K)
       (enlargeByFiniteKummerRadicalSupport
         (K := K) (L := E) n hmu S) - r
 noncomputable def sUnitKummerKernelGenerator
@@ -5887,7 +5887,7 @@ theorem iSup_zpowers_sUnitKummerKernelGenerator_eq_top
       Subgroup
         (enlargedSUnitKummerRestrictionHom
           (K := K) (Omega := Omega) E n hmu
-          (galois_pow_eq_one_of_equiv_pi_zmod
+          (qb
             (K := K) E n r eG) S).ker :=
     ⨆ i,
       Subgroup.zpowers
@@ -5977,7 +5977,7 @@ theorem orderOf_sUnitKummerKernelGenerator
       (K := K) (Omega := Omega) E n hmu
       p v hp hv hn r eG S
   let I := Fin
-    (totalPlaceCard (K := K)
+    (qd (K := K)
       (enlargeByFiniteKummerRadicalSupport (K := K) (L := E) n hmu S) - r)
   let j : I := i
   let c : I → Multiplicative (ZMod (n : ℕ)) :=
@@ -5996,7 +5996,7 @@ end GlobalClassFieldTheory.ClassFieldAxiom
 end
 end
 namespace TunnellKummerSupportGroups
-open NumberField IsDedekindDomain IdeleGroup
+open NumberField IsDedekindDomain qZ
 open scoped NumberField Classical
 noncomputable section
 variable (K:Type) [Field K] [NumberField K]
@@ -6052,7 +6052,7 @@ def Seed : Prop :=
      (∀ v:V,v.asIdeal ∣ Ideal.span {(p:𝓞 D)} → v∈B) ∧ j.range⊔J B=⊤
 end TunnellAuxiliaryPlaceModel
 namespace TunnellAuxiliarySeed
-open NumberField IsDedekindDomain IdeleGroup TunnellKummerSupportGroups
+open NumberField IsDedekindDomain qZ TunnellKummerSupportGroups
 open scoped NumberField TensorProduct Classical
 noncomputable section
 theorem seed : TunnellAuxiliaryPlaceModel.Seed := by
@@ -6065,7 +6065,7 @@ theorem seed : TunnellAuxiliaryPlaceModel.Seed := by
   let ram:=AlgebraicNumberTheory.Ramification.finite_ramified_base_heightOne_primes (𝓞 D) (𝓞 E)
   have hn : Ideal.span {(p:𝓞 D)} ≠ ⊥ := by simp [p, hp.ne_zero]
   let divis:=Ideal.finite_factors (R:=𝓞 D) (I:=Ideal.span {(p:𝓞 D)}) hn
-  let initial:=sufficientlyLargeFiniteSet (K:=D)
+  let initial:=zL (K:=D)
   let B:=ram.toFinset ∪ divis.toFinset ∪ initial
   refine ⟨B,?_,?_,?_⟩
   · intro v hv t ht
@@ -6093,7 +6093,7 @@ theorem seed : TunnellAuxiliaryPlaceModel.Seed := by
 end
 end TunnellAuxiliarySeed
 namespace TunnellCoordinateBasis
-open NumberField IsDedekindDomain IdeleGroup TunnellKummerSupportGroups
+open NumberField IsDedekindDomain qZ TunnellKummerSupportGroups
 open KummerTheory GlobalClassFieldTheory.ClassFieldAxiom
 open scoped NumberField Classical IsMulCommutative
 noncomputable section
@@ -6115,10 +6115,10 @@ theorem basis : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2
   intro B
   obtain ⟨B₁,_,hdiv,hclass⟩:=TunnellAuxiliarySeed.seed D E hp hmu
   let B₂:=B∪B₁
-  let B₀:=(B₂∪sufficientlyLargeFiniteSet (K:=D))∪chosenUnitFiniteSupport (K:=D) u
+  let B₀:=(B₂∪zL (K:=D))∪chosenUnitFiniteSupport (K:=D) u
   let S:=enlargeByFiniteKummerRadicalSupport (K:=D) (L:=E) n hmu B₀
-  let N:=fullSUnitKummerExtension (K:=D) (Omega:=SeparableClosure D) n S
-  let hx:=galois_pow_eq_one_of_equiv_pi_zmod (K:=D) E n 1 eG
+  let N:=qK (K:=D) (Omega:=SeparableClosure D) n S
+  let hx:=qb (K:=D) E n 1 eG
   let R:Subgroup Gal(N/D):=(enlargedSUnitKummerRestrictionHom (K:=D) E n hmu hx B₀).ker
   let k:=sUnitKummerPrimeCount (K:=D) E n hmu 1 B₀
   let g (i:Fin k):R:=sUnitKummerKernelGenerator (K:=D) E n hmu p 1 hp (by decide) (pow_one p).symm 1 eG B₀ i
@@ -6126,10 +6126,10 @@ theorem basis : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2
   have sub:B₂⊆S:=fun _ hv=>subset_enlargeByFiniteKummerRadicalSupport (K:=D) (L:=E) n hmu B₀ (Finset.mem_union_left _ (Finset.mem_union_left _ hv))
   refine ⟨S,Finset.subset_union_left.trans sub,fun v hv=>sub (Finset.mem_union_right _ (hdiv v hv)),?_,k,?_,
     N,le_fullSUnitKummerExtension_of_enlargedS (K:=D) E n hmu hx B₀,
-    fullSUnitKummerExtension_finiteDimensional (K:=D) n hnK hmu S,
-    fullSUnitKummerExtension_isGalois (K:=D) n S,
-    kummerRadicalExtension_isMulCommutative n hmu (fullSUnitKummerSubgroup (K:=D) n S).1,
-    fullSUnitKummerExtension_galois_pow_eq_one (K:=D) n hmu S,?_,fun i=>(g i).val,?_,?_,?_⟩
+    zv (K:=D) n hnK hmu S,
+    qh (K:=D) n S,
+    kummerRadicalExtension_isMulCommutative n hmu (qF (K:=D) n S).1,
+    qt (K:=D) n hmu S,?_,fun i=>(g i).val,?_,?_,?_⟩
   · let j:=Units.map (algebraMap D (A D)).toMonoidHom
     have hB:B₁⊆S:=Finset.subset_union_right.trans sub
     have mono:J D B₁≤J D S:=Subgroup.closure_mono fun a ha w hw=>ha w (fun h=>hw (hB h))
@@ -6141,7 +6141,7 @@ theorem basis : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2
     omega
   · intro x
     let a:=sUnitToFullSUnitKummerSubgroup (K:=D) n S x
-    have hm:=le_finiteKummerRadicalSubgroup_kummerRadicalExtension (K:=D) (Omega:=SeparableClosure D) n hnK (fullSUnitKummerSubgroup (K:=D) n S).1 a.property
+    have hm:=qY (K:=D) (Omega:=SeparableClosure D) n hnK (qF (K:=D) n S).1 a.property
     obtain ⟨z,hz⟩:=(mem_finiteKummerRadicalSubgroup_iff (K:=D) (L:=N) n).mp hm
     exact ⟨z.val,congrArg Units.val hz⟩
   · intro i
@@ -6150,7 +6150,7 @@ theorem basis : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2
   · intro i x hm
     have hx':x ∈ enlargedSUnitKummerEmbeddedExtension (K:=D) E n hmu hx B₀ :=
       show x∈Set.range (algebraMap E N) from ⟨⟨x.val,hm⟩,rfl⟩
-    rw [←fixedField_enlargedSUnitKummerRestrictionHom_ker (K:=D) E n hmu hx B₀] at hx'
+    rw [←ze (K:=D) E n hmu hx B₀] at hx'
     rw [IntermediateField.mem_fixedField_iff] at hx'
     exact hx' (g i).val (g i).property
   · intro x hfixed
@@ -6164,7 +6164,7 @@ theorem basis : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2
       intro a ha
       exact MulAction.mem_stabilizer_iff.mp (show (⟨a,ha⟩:R)∈H from top ▸ Subgroup.mem_top _)
     rw [show R=(enlargedSUnitKummerRestrictionHom (K:=D) E n hmu hx B₀).ker from rfl,
-      fixedField_enlargedSUnitKummerRestrictionHom_ker (K:=D) E n hmu hx B₀] at hx'
+      ze (K:=D) E n hmu hx B₀] at hx'
     obtain ⟨y,hy⟩:=(show x∈Set.range (algebraMap E N) from hx')
     exact (congrArg (fun z:N=>z.val) hy) ▸ y.property
 end
@@ -6744,7 +6744,7 @@ private theorem tendsto_linear_bound_rpow_inv
         (Real.mul_rpow (z := ((n : ℝ)⁻¹)) hn_nonneg (le_of_lt hC)).symm
       simpa [mul_comm, mul_left_comm, mul_assoc] using hmul
   simpa using htarget
-private theorem add_le_root_bound_of_bounded_nat
+private theorem zx
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ) {C : ℝ}
     (hC : ∀ n : ℕ, v (n : K) ≤ C) (x y : K)
     {n : ℕ} (hn : n ≠ 0) :
@@ -6814,7 +6814,7 @@ private theorem isNonarchimedean_of_bounded_nat
           ((((n + 1 : ℕ) : ℝ) * C) ^ ((n : ℝ)⁻¹)) * M := by
     refine eventually_atTop.2 ⟨1, ?_⟩
     intro n hn
-    exact add_le_root_bound_of_bounded_nat
+    exact zx
       (v := v) hC x y (n := n) (by omega)
   have hle :
       v (x + y) ≤ M :=
@@ -6886,7 +6886,7 @@ private theorem baseToExtensionCompletion_norm
   rw [UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs,
     WithAbs.norm_eq_apply_ofAbs, WithAbs.ofAbs_algebraMap]
   exact hw x.ofAbs
-private theorem baseToExtensionCompletion_isometry
+private theorem zn
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
@@ -6898,14 +6898,14 @@ noncomputable def completionMap
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
     vK.Completion →+* wL.Completion :=
-  (baseToExtensionCompletion_isometry vK wL hw).extensionHom
+  (zn vK wL hw).extensionHom
 private theorem completionMap_withAbs_coe
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) (x : WithAbs vK) :
     completionMap vK wL hw (x : vK.Completion) =
       baseToExtensionCompletion vK wL x :=
-  (baseToExtensionCompletion_isometry vK wL hw).extensionHom_coe x
+  (zn vK wL hw).extensionHom_coe x
 @[simp]
 theorem completionMap_coe
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
@@ -7118,7 +7118,7 @@ private theorem ostrowski_restrictRat_exists_real_rpow_eq_of_not_isNonarchimedea
         ((ostrowski_restrictRatAbsoluteValue (K := K) v).nonneg q)
         hc_pos.ne').2 (hc q).symm
     exact hq.symm
-private theorem ostrowski_exists_rat_pos_rpow_lt
+private theorem zt
     {s ε : ℝ} (hs : 0 < s) (hε : 0 < ε) :
     ∃ δ : ℚ, (0 : ℚ) < δ ∧ ((δ : ℝ) ^ s < ε) := by
   let η : ℝ := ε ^ s⁻¹
@@ -7134,7 +7134,7 @@ private theorem ostrowski_exists_rat_pos_rpow_lt
       rw [← Real.rpow_mul (le_of_lt hε)]
       rw [inv_mul_cancel₀ hs.ne', Real.rpow_one]
     simpa [hηpow] using hlt
-private theorem ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+private theorem zG
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (s : ℝ)
     (hnorm : ∀ q : ℚ,
@@ -7145,7 +7145,7 @@ private theorem ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
   change v (q : K) = ‖(q : ℝ)‖ ^ s
   rw [← ostrowski_restrictRatAbsoluteValue_apply (K := K) v q, hnorm q]
   rw [Rat.AbsoluteValue.real_eq_abs, Real.norm_eq_abs, Rat.cast_abs]
-private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+private def qC
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (s : ℝ) (hs : 0 < s)
     (hnorm : ∀ q : ℚ,
@@ -7156,7 +7156,7 @@ private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
   val n := Rat.castHom (WithAbs v) (u n)
   property := by
     intro ε hε
-    obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+    obtain ⟨δ, hδ0, hδε⟩ := zt hs hε
     obtain ⟨N, hN⟩ := u.2 δ hδ0
     refine ⟨N, fun j hj => ?_⟩
     have hsource : abs (u j - u N) < δ := hN j hj
@@ -7171,7 +7171,7 @@ private def ostrowski_ratCauSeqMapWithAbs_of_real_rpow
           = ‖Rat.castHom (WithAbs v) (u j - u N)‖ := by
             rw [map_sub]
       _ = ‖((u j - u N : ℚ) : ℝ)‖ ^ s :=
-          ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+          zG
             (K := K) v s hnorm (u j - u N)
       _ = ((abs (u j - u N) : ℚ) : ℝ) ^ s := by
           rw [Real.norm_eq_abs, Rat.cast_abs]
@@ -7183,10 +7183,10 @@ private theorem ostrowski_ratCauSeqMapWithAbs_zero_of_real_rpow
     (hnorm : ∀ q : ℚ,
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qC
       (K := K) v s hs hnorm (0 : CauSeq ℚ (abs : ℚ → ℚ)) = 0 := by
   ext n
-  simp [ostrowski_ratCauSeqMapWithAbs_of_real_rpow]
+  simp [qC]
 @[simp]
 private theorem ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -7194,10 +7194,10 @@ private theorem ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow
     (hnorm : ∀ q : ℚ,
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qC
       (K := K) v s hs hnorm (1 : CauSeq ℚ (abs : ℚ → ℚ)) = 1 := by
   ext n
-  simp [ostrowski_ratCauSeqMapWithAbs_of_real_rpow]
+  simp [qC]
 @[simp]
 private theorem ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -7206,11 +7206,11 @@ private theorem ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     (u t : CauSeq ℚ (abs : ℚ → ℚ)) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qC
       (K := K) v s hs hnorm (u + t) =
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qC
           (K := K) v s hs hnorm u +
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qC
           (K := K) v s hs hnorm t := by
   ext n
   change Rat.castHom (WithAbs v) (u n + t n) =
@@ -7224,11 +7224,11 @@ private theorem ostrowski_ratCauSeqMapWithAbs_mul_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     (u t : CauSeq ℚ (abs : ℚ → ℚ)) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qC
       (K := K) v s hs hnorm (u * t) =
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qC
           (K := K) v s hs hnorm u *
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qC
           (K := K) v s hs hnorm t := by
   ext n
   change Rat.castHom (WithAbs v) (u n * t n) =
@@ -7241,12 +7241,12 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
       ostrowski_restrictRatAbsoluteValue (K := K) v q =
         Rat.AbsoluteValue.real q ^ s)
     {u t : CauSeq ℚ (abs : ℚ → ℚ)} (hut : u ≈ t) :
-    ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    qC
       (K := K) v s hs hnorm u ≈
-        ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        qC
           (K := K) v s hs hnorm t := by
   intro ε hε
-  obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+  obtain ⟨δ, hδ0, hδε⟩ := zt hs hε
   obtain ⟨N, hN⟩ := hut δ hδ0
   refine ⟨N, fun j hj => ?_⟩
   have hsource : abs ((u - t) j) < δ := hN j hj
@@ -7256,9 +7256,9 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
       ((abs ((u - t) j) : ℚ) : ℝ) ^ s < (δ : ℝ) ^ s :=
     Real.rpow_lt_rpow (by positivity) hsource_real hs
   calc
-    ‖((ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+    ‖((qC
         (K := K) v s hs hnorm u -
-      ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+      qC
         (K := K) v s hs hnorm t) j)‖
         = ‖Rat.castHom (WithAbs v) ((u - t) j)‖ := by
           change ‖Rat.castHom (WithAbs v) (u j) - Rat.castHom (WithAbs v) (t j)‖ =
@@ -7266,12 +7266,12 @@ private theorem ostrowski_ratCauSeqMapWithAbs_equiv_of_real_rpow
           exact (congrArg (fun z : WithAbs v => ‖z‖)
             ((Rat.castHom (WithAbs v)).map_sub (u j) (t j))).symm
     _ = ‖(((u - t) j : ℚ) : ℝ)‖ ^ s :=
-        ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+        zG
           (K := K) v s hnorm ((u - t) j)
     _ = ((abs ((u - t) j) : ℚ) : ℝ) ^ s := by
         rw [Real.norm_eq_abs, Rat.cast_abs]
     _ < ε := hpow.trans hδε
-private theorem ostrowski_cauSeq_isComplete_withAbs_of_complete
+private theorem zk
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hcomplete : CompleteSpace (WithAbs v)) :
     CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) := by
@@ -7315,13 +7315,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         Rat.AbsoluteValue.real q ^ s) :
     CauSeq.Completion.Cauchy (abs : ℚ → ℚ) →+* WithAbs v := by
   letI : CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) :=
-    ostrowski_cauSeq_isComplete_withAbs_of_complete v hcomplete
+    zk v hcomplete
   exact
     { toFun := fun x =>
         Quotient.liftOn x
           (fun u =>
             CauSeq.lim
-              (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+              (qC
                 (K := K) v s hs hnorm u))
           (fun u t hut =>
             CauSeq.lim_eq_lim_of_equiv
@@ -7329,14 +7329,14 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
                 (K := K) v s hs hnorm hut))
       map_zero' := by
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm (0 : CauSeq ℚ (abs : ℚ → ℚ))) = 0
         rw [ostrowski_ratCauSeqMapWithAbs_zero_of_real_rpow]
         change CauSeq.lim (CauSeq.const (norm : WithAbs v → ℝ) 0) = 0
         rw [CauSeq.lim_const]
       map_one' := by
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm (1 : CauSeq ℚ (abs : ℚ → ℚ))) = 1
         rw [ostrowski_ratCauSeqMapWithAbs_one_of_real_rpow]
         change CauSeq.lim (CauSeq.const (norm : WithAbs v → ℝ) 1) = 1
@@ -7346,13 +7346,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         refine Quotient.inductionOn₂ x y ?_
         intro u t
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm (u + t)) =
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qC
               (K := K) v s hs hnorm u) +
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qC
               (K := K) v s hs hnorm t)
         rw [ostrowski_ratCauSeqMapWithAbs_add_of_real_rpow,
           ← CauSeq.lim_add]
@@ -7361,13 +7361,13 @@ private noncomputable def ostrowski_ratCauSeqCompletionEmbedding_of_real_rpow
         refine Quotient.inductionOn₂ x y ?_
         intro u t
         change CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm (u * t)) =
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qC
               (K := K) v s hs hnorm u) *
           CauSeq.lim
-            (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+            (qC
               (K := K) v s hs hnorm t)
         rw [ostrowski_ratCauSeqMapWithAbs_mul_of_real_rpow,
           ← CauSeq.lim_mul_lim] }
@@ -7394,32 +7394,32 @@ private theorem ostrowski_ratCauSeqCompletionEmbedding_norm_mk_of_real_rpow
       (K := K) v hcomplete s hs hnorm (CauSeq.Completion.mk u)‖ =
       ‖Real.mk u‖ ^ s := by
   let : CauSeq.IsComplete (WithAbs v) (norm : WithAbs v → ℝ) :=
-    ostrowski_cauSeq_isComplete_withAbs_of_complete v hcomplete
+    zk v hcomplete
   change ‖CauSeq.lim
-      (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+      (qC
         (K := K) v s hs hnorm u)‖ = ‖Real.mk u‖ ^ s
   have hK :
       Tendsto
         (fun n =>
-          ‖ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          ‖qC
             (K := K) v s hs hnorm u n‖)
         atTop
         (nhds ‖CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm u)‖) :=
     tendsto_norm.comp
       (CauSeq.tendsto_limit
-        (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+        (qC
           (K := K) v s hs hnorm u))
   have hK' :
       Tendsto (fun n => ‖(u n : ℝ)‖ ^ s) atTop
         (nhds ‖CauSeq.lim
-          (ostrowski_ratCauSeqMapWithAbs_of_real_rpow
+          (qC
             (K := K) v s hs hnorm u)‖) := by
     convert hK using 1
     ext n
     change ‖(u n : ℝ)‖ ^ s = ‖Rat.castHom (WithAbs v) (u n)‖
-    exact (ostrowski_ratCast_withAbs_norm_eq_of_real_rpow
+    exact (zG
       (K := K) v s hnorm (u n)).symm
   have hRnorm :
       Tendsto (fun n => ‖(u n : ℝ)‖) atTop (nhds ‖Real.mk u‖) :=
@@ -7455,7 +7455,7 @@ private noncomputable abbrev ostrowski_realAlgebra_of_real_rpow
     Algebra ℝ (WithAbs v) :=
   (ostrowski_realEmbedding_of_real_rpow
     (K := K) v hcomplete s hs hnorm).toAlgebra
-private theorem ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+private theorem qy
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
     (hcomplete : CompleteSpace (WithAbs v))
     (s : ℝ) (hs : 0 < s)
@@ -7476,13 +7476,13 @@ section RealRpowGelfandMazur
 open Polynomial
 open Bornology Filter Set Topology
 variable {F : Type*} [NormedField F] [Algebra ℝ F]
-private theorem ostrowski_continuous_algebraMap_of_real_rpow
+private theorem zp
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s) :
     Continuous (algebraMap ℝ F) := by
   rw [Metric.continuous_iff]
   intro r ε hε
-  obtain ⟨δ, hδ0, hδε⟩ := ostrowski_exists_rat_pos_rpow_lt hs hε
+  obtain ⟨δ, hδ0, hδε⟩ := zt hs hε
   refine ⟨(δ : ℝ), by exact_mod_cast hδ0, fun y hy => ?_⟩
   have hdist : ‖y - r‖ < (δ : ℝ) := by
     simpa [Real.dist_eq, dist_eq_norm] using hy
@@ -7512,24 +7512,24 @@ private theorem ostrowski_tendsto_norm_rpow_snd_atTop
     (by
       rw [tendsto_norm_atTop_iff_cobounded]
       exact tendsto_snd)
-private abbrev ostrowski_realRpowPhi (x : F) (u : ℝ × ℝ) : F :=
+private abbrev qT (x : F) (u : ℝ × ℝ) : F :=
   x ^ 2 - algebraMap ℝ F u.1 * x + algebraMap ℝ F u.2
 private theorem ostrowski_continuous_realRpowPhi
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
-    Continuous (ostrowski_realRpowPhi (F := F) x) := by
+    Continuous (qT (F := F) x) := by
   have hcont_alg : Continuous (algebraMap ℝ F) :=
-    ostrowski_continuous_algebraMap_of_real_rpow
+    zp
       (F := F) hs hnorm
   exact ((continuous_const.pow 2).sub
     ((hcont_alg.comp continuous_fst).mul continuous_const)).add
       (hcont_alg.comp continuous_snd)
-private theorem ostrowski_aeval_eq_realRpowPhi
+private theorem za
     (x : F) (u : ℝ × ℝ) :
     aeval x (X ^ 2 - C u.1 * X + C u.2) =
-      ostrowski_realRpowPhi (F := F) x u := by
-  simp [ostrowski_realRpowPhi]
+      qT (F := F) x u := by
+  simp [qT]
 private theorem ostrowski_norm_eq_of_isMinOn_of_forall_le
     {X E : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     [SeminormedAddCommGroup E] {f : X → E} {M : ℝ} {x : X}
@@ -7558,7 +7558,7 @@ private theorem ostrowski_norm_eq_of_isMinOn_of_forall_le
     |>.const_add 1 |>.const_mul M
 private theorem ostrowski_le_aeval_of_isMonicOfDegree_real_rpow
     {x : F} {M : ℝ} (hM : 0 ≤ M)
-    (h : ∀ z : ℝ × ℝ, M ≤ ‖ostrowski_realRpowPhi (F := F) x z‖)
+    (h : ∀ z : ℝ × ℝ, M ≤ ‖qT (F := F) x z‖)
     {p : ℝ[X]} {n : ℕ} (hp : IsMonicOfDegree p (2 * n)) :
     M ^ n ≤ ‖aeval x p‖ := by
   induction n generalizing p with
@@ -7569,28 +7569,28 @@ private theorem ostrowski_le_aeval_of_isMonicOfDegree_real_rpow
         hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
       obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
       rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab,
-        ostrowski_aeval_eq_realRpowPhi (F := F) x (a, b)]
+        za (F := F) x (a, b)]
       exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
 private theorem ostrowski_norm_realRpowPhi_eq_of_isMinOn
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     {x : F} {z : ℝ × ℝ}
-    (h : IsMinOn (‖ostrowski_realRpowPhi (F := F) x ·‖) univ z)
-    (H : ‖ostrowski_realRpowPhi (F := F) x z‖ ≠ 0)
+    (h : IsMinOn (‖qT (F := F) x ·‖) univ z)
+    (H : ‖qT (F := F) x z‖ ≠ 0)
     (w : ℝ × ℝ) :
-    ‖ostrowski_realRpowPhi (F := F) x w‖ =
-      ‖ostrowski_realRpowPhi (F := F) x z‖ := by
-  set M : ℝ := ‖ostrowski_realRpowPhi (F := F) x z‖ with hM
+    ‖qT (F := F) x w‖ =
+      ‖qT (F := F) x z‖ := by
+  set M : ℝ := ‖qT (F := F) x z‖ with hM
   have hM₀ : 0 < M := by positivity
   refine ostrowski_norm_eq_of_isMinOn_of_forall_le
     hM₀ hM.symm h
     (ostrowski_continuous_realRpowPhi (F := F) hs hnorm x)
     (fun {w} u hw n hn => ?_) w
   have HH :
-      M * (1 + (‖ostrowski_realRpowPhi (F := F) x u -
-        ostrowski_realRpowPhi (F := F) x w‖ / M) ^ n) =
-        (M ^ n + ‖ostrowski_realRpowPhi (F := F) x u -
-          ostrowski_realRpowPhi (F := F) x w‖ ^ n) / M ^ (n - 1) := by
+      M * (1 + (‖qT (F := F) x u -
+        qT (F := F) x w‖ / M) ^ n) =
+        (M ^ n + ‖qT (F := F) x u -
+          qT (F := F) x w‖ ^ n) / M ^ (n - 1) := by
     simp only [field, div_pow, ← pow_succ', Nat.sub_add_cancel hn]
   rw [HH, le_div_iff₀ (by positivity)]
   clear HH
@@ -7616,17 +7616,17 @@ private theorem ostrowski_norm_realRpowPhi_eq_of_isMinOn
   rw [← sub_eq_iff_eq_add, eq_comm, mul_comm] at hrel
   apply_fun (‖aeval x ·‖) at hrel
   rw [map_mul, norm_mul, map_sub,
-    ostrowski_aeval_eq_realRpowPhi (F := F) x u] at hrel
-  rw [hrel, norm_sub_rev (ostrowski_realRpowPhi (F := F) x u)]
+    za (F := F) x u] at hrel
+  rw [hrel, norm_sub_rev (qT (F := F) x u)]
   exact (norm_sub_le ..).trans <| by
-    simp [q, ostrowski_aeval_eq_realRpowPhi, hw]
+    simp [q, za, hw]
 private theorem ostrowski_exists_isMinOn_norm_sub_algebraMap_of_real_rpow
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
     ∃ z : ℝ, IsMinOn (fun r : ℝ => ‖x - algebraMap ℝ F r‖) univ z := by
   have hcont_alg : Continuous (algebraMap ℝ F) :=
-    ostrowski_continuous_algebraMap_of_real_rpow
+    zp
       (F := F) hs hnorm
   have htend :
       Tendsto (fun r : ℝ => ‖x - algebraMap ℝ F r‖)
@@ -7653,9 +7653,9 @@ private theorem ostrowski_tendsto_realRpowPhi_cobounded
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     {x : F} {c : ℝ} (hc₀ : 0 < c)
     (hbd : ∀ r : ℝ, c ≤ ‖x - algebraMap ℝ F r‖) :
-    Tendsto (ostrowski_realRpowPhi (F := F) x ·)
+    Tendsto (qT (F := F) x ·)
       (cobounded (ℝ × ℝ)) (cobounded F) := by
-  simp_rw [ostrowski_realRpowPhi, sub_add]
+  simp_rw [qT, sub_add]
   refine tendsto_const_sub_cobounded _ |>.comp ?_
   rw [← tendsto_norm_atTop_iff_cobounded]
   refine Tendsto.coprod_of_prod_top_right (α := ℝ) (fun S hS => ?_) ?_
@@ -7711,14 +7711,14 @@ private theorem ostrowski_exists_isMinOn_norm_realRpowPhi
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
     (x : F) :
     ∃ z : ℝ × ℝ,
-      IsMinOn (‖ostrowski_realRpowPhi (F := F) x ·‖) univ z := by
+      IsMinOn (‖qT (F := F) x ·‖) univ z := by
   obtain ⟨u, hu⟩ :=
     ostrowski_exists_isMinOn_norm_sub_algebraMap_of_real_rpow
       (F := F) hs hnorm x
   rcases eq_or_lt_of_le (norm_nonneg (x - algebraMap ℝ F u)) with hc₀ | hc₀
   · rw [eq_comm, norm_eq_zero, sub_eq_zero] at hc₀
     exact ⟨(u, 0), fun y => by
-      simp [ostrowski_realRpowPhi, hc₀, sq]⟩
+      simp [qT, hc₀, sq]⟩
   · simp only [isMinOn_univ_iff] at hu ⊢
     refine (ostrowski_continuous_realRpowPhi (F := F) hs hnorm x).norm
       |>.exists_forall_le_of_isBounded (0, 0) ?_
@@ -7726,7 +7726,7 @@ private theorem ostrowski_exists_isMinOn_norm_realRpowPhi
       using tendsto_norm_cobounded_atTop.comp
         (ostrowski_tendsto_realRpowPhi_cobounded
           (F := F) hs hnorm hc₀ hu)
-        (Ioi_mem_atTop ‖ostrowski_realRpowPhi (F := F) x (0, 0)‖)
+        (Ioi_mem_atTop ‖qT (F := F) x (0, 0)‖)
 private theorem ostrowski_exists_isMonicOfDegree_two_and_aeval_eq_zero_real_rpow
     {s : ℝ} (hs : 0 < s)
     (hnorm : ∀ r : ℝ, ‖algebraMap ℝ F r‖ = ‖r‖ ^ s)
@@ -7734,11 +7734,11 @@ private theorem ostrowski_exists_isMonicOfDegree_two_and_aeval_eq_zero_real_rpow
     ∃ p : ℝ[X], IsMonicOfDegree p 2 ∧ aeval x p = 0 := by
   obtain ⟨z, h⟩ :=
     ostrowski_exists_isMinOn_norm_realRpowPhi (F := F) hs hnorm x
-  suffices ostrowski_realRpowPhi (F := F) x z = 0 from
+  suffices qT (F := F) x z = 0 from
     ⟨_, isMonicOfDegree_sub_add_two z.1 z.2, by
-      rwa [ostrowski_aeval_eq_realRpowPhi]⟩
+      rwa [za]⟩
   by_contra! H
-  set M := ‖ostrowski_realRpowPhi (F := F) x z‖
+  set M := ‖qT (F := F) x z‖
   have h' (r : ℝ) : √M ≤ ‖x - algebraMap ℝ F r‖ := by
     rw [← sq_le_sq₀ M.sqrt_nonneg (norm_nonneg _),
       Real.sq_sqrt (norm_nonneg _), ← norm_pow,
@@ -7780,7 +7780,7 @@ private theorem ostrowski_gelfandMazur_of_real_rpow
   let : Algebra ℝ (WithAbs v) :=
     ostrowski_realAlgebra_of_real_rpow (K := K) v hcomplete s hs hnorm
   exact ostrowski_gelfandMazur_of_real_rpow_scalar (WithAbs v) hs
-    (ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+    (qy
       (K := K) v hcomplete s hs hnorm)
 private theorem ostrowski_realAlgEquiv_norm_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -7803,7 +7803,7 @@ private theorem ostrowski_realAlgEquiv_norm_eq_of_real_rpow
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx]
   simp only [AlgEquiv.commutes, Algebra.algebraMap_self_apply]
-  exact ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+  exact qy
     (K := K) v hcomplete s hs hnorm (e x)
 private theorem ostrowski_realBranch_abs_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -7975,7 +7975,7 @@ private theorem ostrowski_complexAlgEquiv_norm_eq_of_real_rpow
     ‖x‖ = ‖e.symm (e x)‖ := by simp
     _ = ‖e x‖ ^ s :=
         AlgEquiv.norm_symm_apply_eq_norm_rpow hs
-          (ostrowski_realAlgebra_norm_algebraMap_of_real_rpow
+          (qy
             (K := K) v hcomplete s hs hnorm) e (e x)
 private theorem ostrowski_complexBranch_abs_eq_of_real_rpow
     {K : Type*} [Field K] [CharZero K] (v : AbsoluteValue K ℝ)
@@ -8319,7 +8319,7 @@ theorem tendsto_linear_bound_rpow_inv
         (Real.mul_rpow (z := ((n : ℝ)⁻¹)) hn_nonneg (le_of_lt hC)).symm
       simpa [mul_comm, mul_left_comm, mul_assoc] using hmul
   simpa using htarget
-theorem add_le_root_bound_of_bounded_nat
+theorem zx
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ) {C : ℝ}
     (hC : ∀ n : ℕ, v (n : K) ≤ C) (x y : K)
     {n : ℕ} (hn : n ≠ 0) :
@@ -8389,7 +8389,7 @@ theorem strong_triangle_of_nonarchimedean
           ((((n + 1 : ℕ) : ℝ) * C) ^ ((n : ℝ)⁻¹)) * M := by
     refine eventually_atTop.2 ⟨1, ?_⟩
     intro n hn
-    exact add_le_root_bound_of_bounded_nat
+    exact zx
       (v := v) hC x y (n := n) (by omega)
   have hle :
       v (x + y) ≤ M :=
@@ -8404,7 +8404,7 @@ noncomputable section
 open scoped Polynomial
 namespace AlgebraicNumberTheory
 namespace Valuations
-def absoluteValueUnitBallSubring
+def zR
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) : Subring K where
   carrier := {x | v x ≤ 1}
@@ -8422,39 +8422,39 @@ def absoluteValueUnitBallSubring
     change v (x * y) ≤ 1
     rw [v.map_mul]
     exact mul_le_one₀ hx (v.nonneg y) hy
-theorem mem_absoluteValueUnitBallSubring_iff
+theorem zh
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
-    x ∈ absoluteValueUnitBallSubring v hnonarch ↔ v x ≤ 1 :=
+    x ∈ zR v hnonarch ↔ v x ≤ 1 :=
   Iff.rfl
-theorem absoluteValueUnitBallSubring_mem_or_inv_mem
+theorem zs
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
-    x ∈ absoluteValueUnitBallSubring v hnonarch ∨
-      x⁻¹ ∈ absoluteValueUnitBallSubring v hnonarch := by
+    x ∈ zR v hnonarch ∨
+      x⁻¹ ∈ zR v hnonarch := by
   by_cases hx : v x ≤ 1
-  · exact Or.inl ((mem_absoluteValueUnitBallSubring_iff
+  · exact Or.inl ((zh
       v hnonarch x).2 hx)
   · right
     have hx_gt : 1 < v x := lt_of_not_ge hx
-    rw [mem_absoluteValueUnitBallSubring_iff, map_inv₀]
+    rw [zh, map_inv₀]
     exact inv_le_one_of_one_le₀ hx_gt.le
 def absoluteValueValuationSubring
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) :
     ValuationSubring K :=
   ValuationSubring.ofSubring
-    (absoluteValueUnitBallSubring v hnonarch)
-    (absoluteValueUnitBallSubring_mem_or_inv_mem v hnonarch)
-theorem mem_absoluteValueValuationSubring_iff
+    (zR v hnonarch)
+    (zs v hnonarch)
+theorem qi
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     (hnonarch : LubinTate.Valuations.NonarchimedeanAbsoluteValue v) (x : K) :
     x ∈ absoluteValueValuationSubring v hnonarch ↔
       v x ≤ 1 := by
   exact (ValuationSubring.mem_ofSubring
-    (absoluteValueUnitBallSubring v hnonarch)
-    (absoluteValueUnitBallSubring_mem_or_inv_mem v hnonarch) x).trans
-    (mem_absoluteValueUnitBallSubring_iff v hnonarch x)
+    (zR v hnonarch)
+    (zs v hnonarch) x).trans
+    (zh v hnonarch x)
 theorem isUnit_iff_abs_eq_one_of_mem_iff_le_one
     {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
     {C : Type*} [SetLike C K] [SubmonoidClass C K]
@@ -8502,9 +8502,9 @@ end
 section
 noncomputable section
 namespace AbsoluteValue
-private abbrev algebraicExtension_standardRealAbsoluteValue : AbsoluteValue ℝ ℝ :=
+private abbrev qM : AbsoluteValue ℝ ℝ :=
   NormedField.toAbsoluteValue ℝ
-private abbrev algebraicExtension_standardComplexAbsoluteValue : AbsoluteValue ℂ ℝ :=
+private abbrev qL : AbsoluteValue ℂ ℝ :=
   NormedField.toAbsoluteValue ℂ
 noncomputable def rpow
     {F : Type*} [Field F] (v : AbsoluteValue F ℝ)
@@ -8530,8 +8530,8 @@ theorem rpow_apply
   rfl
 private theorem algebraicExtension_standardComplexAbsoluteValue_extends_standardReal
     (x : ℝ) :
-    algebraicExtension_standardComplexAbsoluteValue (algebraMap ℝ ℂ x) =
-      algebraicExtension_standardRealAbsoluteValue x := by
+    qL (algebraMap ℝ ℂ x) =
+      qM x := by
   change ‖(algebraMap ℝ ℂ x)‖ = ‖x‖
   simp
 noncomputable def compAlgEquiv
@@ -8540,7 +8540,7 @@ noncomputable def compAlgEquiv
     (w : AbsoluteValue E ℝ) : AbsoluteValue L ℝ :=
   w.comp (f := e.toRingHom) e.injective
 @[simp]
-theorem compAlgEquiv_extends_apply
+theorem zX
     {K L E : Type*} [Field K] [Field L] [Field E]
     [Algebra K L] [Algebra K E] (e : L ≃ₐ[K] E)
     (w : AbsoluteValue E ℝ) (v : AbsoluteValue K ℝ)
@@ -8555,10 +8555,10 @@ private theorem algebraicExtension_real_algEquiv_real_unique_rpow_extension
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ x : ℝ, w (algebraMap ℝ L x) =
-      algebraicExtension_standardRealAbsoluteValue x ^ s) :
+      qM x ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardRealAbsoluteValue)
+        e qM)
       s hs0 hs1 := by
   ext x
   have hx : x = algebraMap ℝ L (e x) := by
@@ -8568,18 +8568,18 @@ private theorem algebraicExtension_real_algEquiv_real_unique_rpow_extension
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx, hw]
   exact congrArg (fun t : ℝ => t ^ s)
-    (compAlgEquiv_extends_apply e
-      algebraicExtension_standardRealAbsoluteValue algebraicExtension_standardRealAbsoluteValue
+    (zX e
+      qM qM
       (fun x => rfl) (e x)).symm
 private theorem algebraicExtension_real_algEquiv_complex_unique_rpow_extension
     {L : Type*} [Field L] [Algebra ℝ L] (e : L ≃ₐ[ℝ] ℂ)
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ x : ℝ, w (algebraMap ℝ L x) =
-      algebraicExtension_standardRealAbsoluteValue x ^ s) :
+      qM x ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardComplexAbsoluteValue)
+        e qL)
       s hs0 hs1 := by
   let e' : WithAbs w ≃ₐ[ℝ] ℂ :=
     (WithAbs.algEquiv ℝ w).trans e
@@ -8588,7 +8588,7 @@ private theorem algebraicExtension_real_algEquiv_complex_unique_rpow_extension
     intro r
     rw [WithAbs.norm_eq_apply_ofAbs, WithAbs.algebraMap_right_apply]
     change w (algebraMap ℝ L r) =
-      algebraicExtension_standardRealAbsoluteValue r ^ s
+      qM r ^ s
     exact hw r
   ext x
   let y : WithAbs w := WithAbs.toAbs w x
@@ -8606,10 +8606,10 @@ private theorem algebraicExtension_complex_algEquiv_complex_unique_rpow_extensio
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1)
     (w : AbsoluteValue L ℝ)
     (hw : ∀ z : ℂ, w (algebraMap ℂ L z) =
-      algebraicExtension_standardComplexAbsoluteValue z ^ s) :
+      qL z ^ s) :
     w = rpow
       (compAlgEquiv
-        e algebraicExtension_standardComplexAbsoluteValue)
+        e qL)
       s hs0 hs1 := by
   ext x
   have hx : x = algebraMap ℂ L (e x) := by
@@ -8619,8 +8619,8 @@ private theorem algebraicExtension_complex_algEquiv_complex_unique_rpow_extensio
         simpa using (AlgEquiv.commutes e.symm (e x))
   rw [hx, hw]
   exact congrArg (fun t : ℝ => t ^ s)
-    (compAlgEquiv_extends_apply e
-      algebraicExtension_standardComplexAbsoluteValue algebraicExtension_standardComplexAbsoluteValue
+    (zX e
+      qL qL
       (fun z => rfl) (e x)).symm
 structure UniqueExtension
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -8635,7 +8635,7 @@ private noncomputable def algebraicExtension_realRpow
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1) :
     UniqueExtension (K := ℝ) (L := L)
       (rpow
-        algebraicExtension_standardRealAbsoluteValue s hs0 hs1) :=
+        qM s hs0 hs1) :=
   Classical.choice <| by
     rcases Real.nonempty_algEquiv_or L with hreal | hcomplex
     · rcases hreal with ⟨e⟩
@@ -8643,14 +8643,14 @@ private noncomputable def algebraicExtension_realRpow
         { extension :=
             rpow
               (compAlgEquiv
-                e algebraicExtension_standardRealAbsoluteValue)
+                e qM)
               s hs0 hs1
           isExtension := by
             intro x
             simp only [rpow_apply]
-            rw [compAlgEquiv_extends_apply e
-              algebraicExtension_standardRealAbsoluteValue
-              algebraicExtension_standardRealAbsoluteValue (fun x => rfl) x]
+            rw [zX e
+              qM
+              qM (fun x => rfl) x]
           unique :=
             algebraicExtension_real_algEquiv_real_unique_rpow_extension
               e s hs0 hs1 }⟩
@@ -8659,14 +8659,14 @@ private noncomputable def algebraicExtension_realRpow
         { extension :=
             rpow
               (compAlgEquiv
-                e algebraicExtension_standardComplexAbsoluteValue)
+                e qL)
               s hs0 hs1
           isExtension := by
             intro x
             simp only [rpow_apply]
-            rw [compAlgEquiv_extends_apply e
-              algebraicExtension_standardComplexAbsoluteValue
-              algebraicExtension_standardRealAbsoluteValue
+            rw [zX e
+              qL
+              qM
               algebraicExtension_standardComplexAbsoluteValue_extends_standardReal x]
           unique :=
             algebraicExtension_real_algEquiv_complex_unique_rpow_extension
@@ -8676,7 +8676,7 @@ private noncomputable def algebraicExtension_complexRpow
     (s : ℝ) (hs0 : 0 < s) (hs1 : s ≤ 1) :
     UniqueExtension (K := ℂ) (L := L)
       (rpow
-        algebraicExtension_standardComplexAbsoluteValue s hs0 hs1) := by
+        qL s hs0 hs1) := by
   letI : Algebra.IsIntegral ℂ L := Algebra.IsAlgebraic.isIntegral
   let e0 : ℂ ≃ₐ[ℂ] L :=
     AlgEquiv.ofBijective (Algebra.ofId ℂ L)
@@ -8686,18 +8686,18 @@ private noncomputable def algebraicExtension_complexRpow
     { extension :=
         rpow
           (compAlgEquiv
-            e algebraicExtension_standardComplexAbsoluteValue)
+            e qL)
           s hs0 hs1
       isExtension := by
         intro z
         simp only [rpow_apply]
-        rw [compAlgEquiv_extends_apply e
-          algebraicExtension_standardComplexAbsoluteValue
-          algebraicExtension_standardComplexAbsoluteValue (fun z => rfl) z]
+        rw [zX e
+          qL
+          qL (fun z => rfl) z]
       unique :=
         algebraicExtension_complex_algEquiv_complex_unique_rpow_extension
           e s hs0 hs1 }
-private theorem algebraicExtension_isAlgebraic_of_base_ringEquiv
+private theorem zf
     {K E L : Type*} [Field K] [Field E] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (σ : K ≃+* E) :
     letI : Algebra E K := RingHom.toAlgebra σ.symm.toRingHom
@@ -8770,7 +8770,7 @@ private noncomputable def algebraicExtension_archimedean
     let : Algebra ℝ L :=
       RingHom.toAlgebra ((algebraMap K L).comp σ.symm.toRingHom)
     have : Algebra.IsAlgebraic ℝ L :=
-      algebraicExtension_isAlgebraic_of_base_ringEquiv (K := K) (E := ℝ)
+      zf (K := K) (E := ℝ)
         (L := L) σ
     let R :=
       algebraicExtension_realRpow
@@ -8779,14 +8779,14 @@ private noncomputable def algebraicExtension_archimedean
       algebraicExtension_baseRingEquiv
         (K := K) (E := ℝ) (L := L) σ v
         (rpow
-          algebraicExtension_standardRealAbsoluteValue s hs0 hs1)
+          qM s hs0 hs1)
         (fun x => (hσ x).symm) R⟩
   · rcases hcomplex with ⟨σ, hσ⟩
     let : Algebra ℂ K := RingHom.toAlgebra σ.symm.toRingHom
     let : Algebra ℂ L :=
       RingHom.toAlgebra ((algebraMap K L).comp σ.symm.toRingHom)
     have : Algebra.IsAlgebraic ℂ L :=
-      algebraicExtension_isAlgebraic_of_base_ringEquiv (K := K) (E := ℂ)
+      zf (K := K) (E := ℂ)
         (L := L) σ
     let R :=
       algebraicExtension_complexRpow
@@ -8795,7 +8795,7 @@ private noncomputable def algebraicExtension_archimedean
       algebraicExtension_baseRingEquiv
         (K := K) (E := ℂ) (L := L) σ v
         (rpow
-          algebraicExtension_standardComplexAbsoluteValue s hs0 hs1)
+          qL s hs0 hs1)
         (fun x => (hσ x).symm) R⟩
 private noncomputable def algebraicExtension_nonarchimedean
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -8835,28 +8835,28 @@ open scoped Topology
 namespace AlgebraicNumberTheory
 namespace Valuations
 universe u v
-abbrev AbsoluteValueExtension
+abbrev qA
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (L : Type v) [Field L] [Algebra K L] :=
   {w : AbsoluteValue L ℝ // AbsoluteValue.Extends vK w}
-abbrev absoluteValueExtension_algebraicCompletionClosure
+abbrev qE
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ) :=
   AlgebraicClosure vK.Completion
 noncomputable def absoluteValueExtension_algebraicClosureAbsoluteValue
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) :
-    AbsoluteValue (absoluteValueExtension_algebraicCompletionClosure vK) ℝ :=
+    AbsoluteValue (qE vK) ℝ :=
   (AbsoluteValue.uniqueAlgebraicExtension
     (AbsoluteValue.completionAbsoluteValue vK)
     (AbsoluteValue.completionAbsoluteValue_complete vK)
     (AbsoluteValue.completionAbsoluteValue_isNontrivial vK hvK)).extension
 @[simp]
-theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap
+theorem zB
     {K : Type u} [Field K] (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial) (x : vK.Completion) :
     absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
         (algebraMap vK.Completion
-          (absoluteValueExtension_algebraicCompletionClosure vK) x) =
+          (qE vK) x) =
       AbsoluteValue.completionAbsoluteValue vK x := by
   exact
     (AbsoluteValue.uniqueAlgebraicExtension
@@ -8866,12 +8866,12 @@ theorem absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap
 noncomputable def absoluteValueExtension_localizationEmbedding
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     AbsoluteValue.algebraicLocalization vK w.1 w.2 →ₐ[vK.Completion]
-      absoluteValueExtension_algebraicCompletionClosure vK := by
+      qE vK := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -8884,29 +8884,29 @@ noncomputable def absoluteValueExtension_localizationEmbedding
       (algebraMap vK.Completion
         (AbsoluteValue.algebraicLocalization vK w.1 w.2)).injective
   letI : Module.IsTorsionFree vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK) :=
+      (qE vK) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr
       (algebraMap vK.Completion
-        (absoluteValueExtension_algebraicCompletionClosure vK)).injective
+        (qE vK)).injective
   exact IsAlgClosed.lift
 noncomputable def absoluteValueExtension_pullback
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (tau : L →ₐ[K] qE vK) :
     AbsoluteValue L ℝ :=
   (absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK).comp tau.injective
 theorem absoluteValueExtension_pullback_extends
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (tau : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
+    (tau : L →ₐ[K] qE vK) :
     AbsoluteValue.Extends vK (absoluteValueExtension_pullback vK hvK tau) := by
   intro x
   change absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK
     (tau (algebraMap K L x)) = vK x
   rw [tau.commutes,
     IsScalarTower.algebraMap_apply K vK.Completion
-      (absoluteValueExtension_algebraicCompletionClosure vK),
-    absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap]
+      (qE vK),
+    zB]
   exact AbsoluteValue.completionAbsoluteValue_coe vK x
 end Valuations
 end AlgebraicNumberTheory
@@ -8926,8 +8926,8 @@ abbrev completionExtensionFactor_completionPolynomial
 noncomputable def pullbackAbsoluteValueExtension
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (τ : L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK) :
-    AbsoluteValueExtension vK L :=
+    (τ : L →ₐ[K] qE vK) :
+    qA vK L :=
   ⟨absoluteValueExtension_pullback vK hvK τ,
     absoluteValueExtension_pullback_extends vK hvK τ⟩
 end Valuations
@@ -8987,7 +8987,7 @@ theorem finitePlaceCompletionBaseMap_norm
   rw [finitePlaceCompletionBaseMap_apply,
     FinitePlace.norm_embedding]
   rfl
-theorem finitePlaceCompletionBaseMap_isometry
+theorem zc
     (v : HeightOneSpectrum (𝓞 K)) :
     Isometry (finitePlaceCompletionBaseMap v) :=
   AddMonoidHomClass.isometry_of_norm _
@@ -8996,7 +8996,7 @@ noncomputable def finitePlaceCompletionRingHom
     (v : HeightOneSpectrum (𝓞 K)) :
     (NumberField.HeightOneSpectrum.adicAbv K v).Completion →+*
       v.adicCompletion K :=
-  (finitePlaceCompletionBaseMap_isometry v).extensionHom
+  (zc v).extensionHom
 @[simp]
 theorem finitePlaceCompletionRingHom_coe
     (v : HeightOneSpectrum (𝓞 K))
@@ -9006,17 +9006,17 @@ theorem finitePlaceCompletionRingHom_coe
         (x :
           (NumberField.HeightOneSpectrum.adicAbv K v).Completion) =
       finitePlaceCompletionBaseMap v x :=
-  (finitePlaceCompletionBaseMap_isometry v).extensionHom_coe x
-theorem finitePlaceCompletionRingHom_isometry
+  (zc v).extensionHom_coe x
+theorem zH
     (v : HeightOneSpectrum (𝓞 K)) :
     Isometry (finitePlaceCompletionRingHom v) :=
-  (finitePlaceCompletionBaseMap_isometry v).completion_extension
+  (zc v).completion_extension
 theorem finitePlaceCompletionRingHom_surjective
     (v : HeightOneSpectrum (𝓞 K)) :
     Function.Surjective (finitePlaceCompletionRingHom v) := by
   let f := finitePlaceCompletionRingHom v
   have hrangeClosed : IsClosed (Set.range f) :=
-    (finitePlaceCompletionRingHom_isometry v).isClosedEmbedding.isClosed_range
+    (zH v).isClosedEmbedding.isClosed_range
   have hdense :
       DenseRange (algebraMap K (v.adicCompletion K)) :=
     v.denseRange_algebraMap K
@@ -9046,11 +9046,11 @@ noncomputable def finitePlaceCompletionRingEquiv
     (NumberField.HeightOneSpectrum.adicAbv K v).Completion ≃+*
       v.adicCompletion K :=
   RingEquiv.ofBijective (finitePlaceCompletionRingHom v)
-    ⟨(finitePlaceCompletionRingHom_isometry v).injective,
+    ⟨(zH v).injective,
       finitePlaceCompletionRingHom_surjective v⟩
 noncomputable def chosenFinitePlaceExtension
     (v : HeightOneSpectrum (𝓞 K)) :
-    AbsoluteValueExtension
+    qA
       (NumberField.HeightOneSpectrum.adicAbv K v) L :=
   pullbackAbsoluteValueExtension
     (NumberField.HeightOneSpectrum.adicAbv K v)
@@ -9091,7 +9091,7 @@ theorem absoluteValueExtension_isNonarchimedean
     {F E : Type*} [Field F] [Field E] [Algebra F E]
     (vF : AbsoluteValue F ℝ)
     (hvF : IsNonarchimedean (vF : F → ℝ))
-    (w : AbsoluteValueExtension vF E) :
+    (w : qA vF E) :
     IsNonarchimedean (w.1 : E → ℝ) := by
   rw [AbsoluteValue.isNonarchimedean_iff_bounded_nat]
   refine ⟨1, ?_⟩
@@ -9192,7 +9192,7 @@ variable [FiniteDimensional K L]
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtension_nonarchimedean
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     LubinTate.Valuations.NonarchimedeanAbsoluteValue w.1 :=
   (AbsoluteValue.isNonarchimedean_iff_bounded_nat w.1).1
@@ -9201,23 +9201,23 @@ theorem finitePlaceExtension_nonarchimedean
       (HeightOneSpectrum.isNonarchimedean_adicAbv K v) w)
 noncomputable def finitePlaceExtensionValuationSubring
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     ValuationSubring L :=
   absoluteValueValuationSubring w.1
     (finitePlaceExtension_nonarchimedean
       (K := K) (L := L) v w)
 omit [NumberField L] [FiniteDimensional K L] in
-theorem ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+theorem qo
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : 𝓞 L) :
     (x : L) ∈
       finitePlaceExtensionValuationSubring
         (K := K) (L := L) v w := by
   rw [finitePlaceExtensionValuationSubring,
-    mem_absoluteValueValuationSubring_iff]
+    qi]
   exact
     absoluteValue_le_one_of_isIntegral w.1
       (absoluteValueExtension_isNonarchimedean
@@ -9226,7 +9226,7 @@ theorem ringOfIntegers_mem_finitePlaceExtensionValuationSubring
       x.property
 noncomputable def ringOfIntegersToFinitePlaceExtensionValuationSubring
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     𝓞 L →+*
       finitePlaceExtensionValuationSubring
@@ -9234,11 +9234,11 @@ noncomputable def ringOfIntegersToFinitePlaceExtensionValuationSubring
   RingHom.codRestrict (algebraMap (𝓞 L) L)
     (finitePlaceExtensionValuationSubring
       (K := K) (L := L) v w).toSubring
-    (ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+    (qo
       (K := K) (L := L) v w)
 noncomputable def finitePlaceExtensionCentreIdeal
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     Ideal (𝓞 L) :=
   (IsLocalRing.maximalIdeal
@@ -9247,9 +9247,9 @@ noncomputable def finitePlaceExtensionCentreIdeal
     (ringOfIntegersToFinitePlaceExtensionValuationSubring
       (K := K) (L := L) v w)
 omit [NumberField L] [FiniteDimensional K L] in
-theorem mem_finitePlaceExtensionCentreIdeal_iff
+theorem qg
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (x : 𝓞 L) :
     x ∈ finitePlaceExtensionCentreIdeal
@@ -9274,21 +9274,21 @@ theorem mem_finitePlaceExtensionCentreIdeal_iff
               (K := K) (L := L) v w ↔
             w.1 y ≤ 1
         rw [finitePlaceExtensionValuationSubring,
-          mem_absoluteValueValuationSubring_iff])
+          qi])
       (f x)
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtensionCentreIdeal_isPrime
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreIdeal
       (K := K) (L := L) v w).IsPrime := by
   unfold finitePlaceExtensionCentreIdeal
   exact Ideal.comap_isPrime _ _
 omit [NumberField L] [FiniteDimensional K L] in
-theorem finitePlaceExtensionCentreIdeal_under
+theorem zb
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v w).under (𝓞 K) =
@@ -9299,7 +9299,7 @@ theorem finitePlaceExtensionCentreIdeal_under
         finitePlaceExtensionCentreIdeal
           (K := K) (L := L) v w ↔
       x ∈ v.asIdeal
-  rw [mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qg]
   have hcoe :
       ((algebraMap (𝓞 K) (𝓞 L) x : 𝓞 L) : L) =
         algebraMap K L (x : K) := by
@@ -9310,18 +9310,18 @@ theorem finitePlaceExtensionCentreIdeal_under
 omit [NumberField L] [FiniteDimensional K L] in
 theorem finitePlaceExtensionCentreIdeal_ne_bot
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v w ≠ ⊥ := by
   intro hbot
   apply v.ne_bot
-  rw [← finitePlaceExtensionCentreIdeal_under
+  rw [← zb
     (K := K) (L := L) v w, hbot]
   simp
 noncomputable def finitePlaceExtensionCentre
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     HeightOneSpectrum (𝓞 L) where
   asIdeal :=
@@ -9337,7 +9337,7 @@ omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionCentre_asIdeal
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentre
       (K := K) (L := L) v w).asIdeal =
@@ -9346,9 +9346,9 @@ theorem finitePlaceExtensionCentre_asIdeal
   rfl
 omit [FiniteDimensional K L] in
 @[simp]
-theorem finitePlaceBelow_finitePlaceExtensionCentre
+theorem zP
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceBelow (K := K)
         (finitePlaceExtensionCentre
@@ -9356,7 +9356,7 @@ theorem finitePlaceBelow_finitePlaceExtensionCentre
       v := by
   apply HeightOneSpectrum.ext
   exact
-    finitePlaceExtensionCentreIdeal_under
+    zb
       (K := K) (L := L) v w
 section CrossBaseEquivalence
 variable {F M : Type*}
@@ -9502,7 +9502,7 @@ theorem groups : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H
     exact unram ⟨t,hlie,hn⟩
   letI : IsCyclic (MulAction.stabilizer Gal(N/D) t.asIdeal):=TunnellIdealStabilizer.cyclic D N v t
   let w:=finitePlaceExtensionCentre (K:=M) (L:=N) q (chosenFinitePlaceExtension (L:=N) q)
-  have below:finitePlaceBelow (K:=M) w=q:=finitePlaceBelow_finitePlaceExtensionCentre q _
+  have below:finitePlaceBelow (K:=M) w=q:=zP q _
   letI : w.asIdeal.LiesOver q.asIdeal:=⟨(congrArg HeightOneSpectrum.asIdeal below).symm⟩
   letI : w.asIdeal.LiesOver v.asIdeal:=Ideal.LiesOver.trans w.asIdeal q.asIdeal v.asIdeal
   let gm:Gal(N/M):={g.toRingEquiv with commutes':=fun x=> (IntermediateField.mem_fixedField_iff H _).mp x.property g (Subgroup.mem_zpowers g)}
@@ -9564,7 +9564,7 @@ theorem completionMap_isometry
     (vK : AbsoluteValue K ℝ) (wL : AbsoluteValue L ℝ)
     (hw : Extends vK wL) :
     Isometry (completionMap vK wL hw) :=
-  (baseToExtensionCompletion_isometry vK wL hw).completion_extension
+  (zn vK wL hw).completion_extension
 @[simp]
 theorem completionAlgebra_algebraMap
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
@@ -9728,11 +9728,11 @@ open scoped Topology
 namespace AlgebraicNumberTheory
 namespace Valuations
 universe u v
-theorem AbsoluteValueExtension.isNontrivial
+theorem qA.isNontrivial
     {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L]
     {vK : AbsoluteValue K ℝ}
-    (u : AbsoluteValueExtension vK L)
+    (u : qA vK L)
     (hvK : vK.IsNontrivial) :
     u.1.IsNontrivial := by
   rcases hvK with ⟨a, ha, hva⟩
@@ -9744,7 +9744,7 @@ theorem absoluteValueExtension_localizationAbsoluteValue_eq_pullback
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -9773,13 +9773,13 @@ theorem absoluteValueExtension_localizationAbsoluteValue_eq_pullback
       (absoluteValueExtension_localizationEmbedding vK w
         (algebraMap vK.Completion (AbsoluteValue.algebraicLocalization vK w.1 w.2) x)) = _
     rw [(absoluteValueExtension_localizationEmbedding vK w).commutes]
-    exact absoluteValueExtension_algebraicClosureAbsoluteValue_algebraMap vK hvK x
+    exact zB vK hvK x
   exact hleft.trans hright.symm
 noncomputable def absoluteValueExtension_embeddingOfExtension
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
-    L →ₐ[K] absoluteValueExtension_algebraicCompletionClosure vK := by
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
+    L →ₐ[K] qE vK := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -9790,15 +9790,15 @@ noncomputable def absoluteValueExtension_embeddingOfExtension
   intro x
   change phi (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
     (algebraMap K L x)) = algebraMap K
-      (absoluteValueExtension_algebraicCompletionClosure vK) x
+      (qE vK) x
   rw [AbsoluteValue.toAlgebraicLocalization_algebraMap,
     phi.commutes]
   rfl
-theorem absoluteValueExtension_extension_eq_pullback_embeddingOfExtension
+theorem qz
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     w.1 = absoluteValueExtension_pullback vK hvK
       (absoluteValueExtension_embeddingOfExtension vK w) := by
   ext x
@@ -9841,7 +9841,7 @@ noncomputable abbrev absoluteValueExtension_completionNontriviallyNormedField
     exact ⟨x, hx0, hx1⟩)
 noncomputable abbrev absoluteValueExtension_completionNormedAlgebra
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L) :
+    (vK : AbsoluteValue K ℝ) (w : qA vK L) :
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     NormedAlgebra vK.Completion w.1.Completion := by
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -9858,11 +9858,11 @@ namespace AlgebraicNumberTheory
 namespace Valuations
 universe u v
 open scoped TensorProduct
-abbrev LocalizedCompletion
+abbrev qe
     {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK L) :=
+    (w : qA vK L) :=
   AbsoluteValue.algebraicLocalization vK w.1 w.2
 variable {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
@@ -9875,32 +9875,32 @@ noncomputable section
 universe u v
 namespace AlgebraicNumberTheory
 namespace Valuations
-def absoluteValueConjugate
+def zd
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (w : AbsoluteValue L ℝ) (σ : L ≃ₐ[K] L) : AbsoluteValue L ℝ :=
   w.comp (f := σ.toRingEquiv.toRingHom) σ.injective
 @[simp] theorem absoluteValueConjugate_apply
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (w : AbsoluteValue L ℝ) (σ : L ≃ₐ[K] L) (x : L) :
-    absoluteValueConjugate w σ x = w (σ x) :=
+    zd w σ x = w (σ x) :=
   rfl
 theorem absoluteValueConjugate_extends
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
+    (vK : AbsoluteValue K ℝ) (w : qA vK L)
     (σ : L ≃ₐ[K] L) :
-    AbsoluteValue.Extends vK (absoluteValueConjugate w.1 σ) := by
+    AbsoluteValue.Extends vK (zd w.1 σ) := by
   intro x
   rw [absoluteValueConjugate_apply, σ.commutes, w.2 x]
-def absoluteValueExtensionConjugate
+def qN
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
-    (σ : L ≃ₐ[K] L) : AbsoluteValueExtension vK L :=
-  ⟨absoluteValueConjugate w.1 σ,
+    (vK : AbsoluteValue K ℝ) (w : qA vK L)
+    (σ : L ≃ₐ[K] L) : qA vK L :=
+  ⟨zd w.1 σ,
     absoluteValueConjugate_extends vK w σ⟩
 theorem equivalent_exactExtensions_eq
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L)
+    (w w' : qA vK L)
     (h : LubinTate.Valuations.EquivalentAbsoluteValues w.1 w'.1) :
     w = w' := by
   rcases (LubinTate.Valuations.equivalentAbsoluteValues_iff_exists_rpow_eq w.1 w'.1).mp h with
@@ -9919,9 +9919,9 @@ theorem absoluteValueConjugacy_exists_conjugatingAlgEquiv
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [IsGalois K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L) :
-    ∃ σ : L ≃ₐ[K] L, w'.1 = absoluteValueConjugate w.1 σ := by
-  let A := absoluteValueExtension_algebraicCompletionClosure vK
+    (w w' : qA vK L) :
+    ∃ σ : L ≃ₐ[K] L, w'.1 = zd w.1 σ := by
+  let A := qE vK
   let τ : L →ₐ[K] A := absoluteValueExtension_embeddingOfExtension vK w
   let τ' : L →ₐ[K] A := absoluteValueExtension_embeddingOfExtension vK w'
   let : Algebra L A := τ.toRingHom.toAlgebra
@@ -9929,8 +9929,8 @@ theorem absoluteValueConjugacy_exists_conjugatingAlgEquiv
     IsScalarTower.of_algebraMap_eq' τ.comp_algebraMap.symm
   let σ : L ≃ₐ[K] L := Normal.algHomEquivAut K A L τ'
   refine ⟨σ, ?_⟩
-  rw [absoluteValueExtension_extension_eq_pullback_embeddingOfExtension vK hvK w',
-    absoluteValueExtension_extension_eq_pullback_embeddingOfExtension vK hvK w]
+  rw [qz vK hvK w',
+    qz vK hvK w]
   ext x
   change
     absoluteValueExtension_algebraicClosureAbsoluteValue vK hvK (τ' x) =
@@ -9942,9 +9942,9 @@ theorem absoluteValueConjugacy
     {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
     [IsGalois K L]
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w w' : AbsoluteValueExtension vK L) :
+    (w w' : qA vK L) :
     ∃ σ : L ≃ₐ[K] L,
-      w' = absoluteValueExtensionConjugate vK w σ := by
+      w' = qN vK w σ := by
   rcases absoluteValueConjugacy_exists_conjugatingAlgEquiv vK hvK w w' with
     ⟨σ, hσ⟩
   exact ⟨σ, Subtype.ext hσ⟩
@@ -9958,7 +9958,7 @@ universe u v w
 namespace HilbertRamification
 open AlgebraicNumberTheory.Valuations
 variable (K : Type u) {L : Type w} [Field K] [Field L] [Algebra K L]
-def absoluteValueDecompositionGroup (w : AbsoluteValue L ℝ) :
+def qB (w : AbsoluteValue L ℝ) :
     Subgroup (L ≃ₐ[K] L) where
   carrier := { σ | ∀ x : L, w (σ x) < 1 ↔ w x < 1 }
   one_mem' := by
@@ -9973,30 +9973,30 @@ def absoluteValueDecompositionGroup (w : AbsoluteValue L ℝ) :
     simpa using h.symm
 @[simp] theorem mem_absoluteValueDecompositionGroup_iff
     (w : AbsoluteValue L ℝ) (σ : L ≃ₐ[K] L) :
-    σ ∈ absoluteValueDecompositionGroup K w ↔
+    σ ∈ qB K w ↔
       ∀ x : L, w (σ x) < 1 ↔ w x < 1 :=
   Iff.rfl
 theorem mem_absoluteValueDecompositionGroup_iff_equivalent
     (w : AbsoluteValue L ℝ) (σ : L ≃ₐ[K] L) :
-    σ ∈ absoluteValueDecompositionGroup K w ↔
+    σ ∈ qB K w ↔
       LubinTate.Valuations.EquivalentAbsoluteValues
         (w.comp (f := σ.toRingEquiv.toRingHom) σ.injective) w := by
   rw [LubinTate.Valuations.equivalentAbsoluteValues_iff_isEquiv,
     AbsoluteValue.isEquiv_iff_lt_one_iff]
   rfl
-theorem mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+theorem qV
     {K₀ : Type u} {L₀ : Type w} [Field K₀] [Field L₀] [Algebra K₀ L₀]
     (vK : AbsoluteValue K₀ ℝ) (hvK : vK.IsNontrivial)
-    (vL : AbsoluteValueExtension vK L₀) (σ : L₀ ≃ₐ[K₀] L₀) :
-    σ ∈ absoluteValueDecompositionGroup K₀ vL.1 ↔
-      absoluteValueExtensionConjugate vK vL σ = vL := by
+    (vL : qA vK L₀) (σ : L₀ ≃ₐ[K₀] L₀) :
+    σ ∈ qB K₀ vL.1 ↔
+      qN vK vL σ = vL := by
   rw [mem_absoluteValueDecompositionGroup_iff_equivalent]
   change
     LubinTate.Valuations.EquivalentAbsoluteValues
-        (absoluteValueExtensionConjugate vK vL σ).1 vL.1 ↔ _
+        (qN vK vL σ).1 vL.1 ↔ _
   constructor
   · exact equivalent_exactExtensions_eq vK hvK
-      (absoluteValueExtensionConjugate vK vL σ) vL
+      (qN vK vL σ) vL
   · intro h
     rw [h]
     exact LubinTate.Valuations.equivalentAbsoluteValues_refl vL.1
@@ -10020,58 +10020,58 @@ namespace HilbertRamification
 open AlgebraicNumberTheory.Valuations
 variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
 section LocalizationLift
-variable (vK : AbsoluteValue K ℝ) (w : AbsoluteValueExtension vK L)
-def valuationPreservingWithAbsRingEquiv
+variable (vK : AbsoluteValue K ℝ) (w : qA vK L)
+def qu
     (σ : L ≃ₐ[K] L) : WithAbs w.1 ≃+* WithAbs w.1 :=
   (WithAbs.equiv w.1).trans
     (σ.toRingEquiv.trans (WithAbs.equiv w.1).symm)
-theorem valuationPreservingWithAbsRingEquiv_isometry
+theorem zK
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x) :
-    Isometry (valuationPreservingWithAbsRingEquiv vK w σ) := by
+    Isometry (qu vK w σ) := by
   apply AddMonoidHomClass.isometry_of_norm
   intro x
   rw [WithAbs.norm_eq_apply_ofAbs, WithAbs.norm_eq_apply_ofAbs]
   exact hσ (WithAbs.equiv w.1 x)
-theorem valuationPreservingWithAbsRingEquiv_symm_isometry
+theorem zY
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x) :
-    Isometry (valuationPreservingWithAbsRingEquiv vK w σ).symm := by
+    Isometry (qu vK w σ).symm := by
   apply AddMonoidHomClass.isometry_of_norm
   intro x
   rw [WithAbs.norm_eq_apply_ofAbs, WithAbs.norm_eq_apply_ofAbs]
   have h := hσ (σ⁻¹ (WithAbs.equiv w.1 x))
-  simpa [valuationPreservingWithAbsRingEquiv] using h.symm
-def valuationPreservingCompletionRingEquiv
+  simpa [qu] using h.symm
+def qJ
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x) :
     w.1.Completion ≃+* w.1.Completion :=
   UniformSpace.Completion.mapRingEquiv
-    (valuationPreservingWithAbsRingEquiv vK w σ)
-    (valuationPreservingWithAbsRingEquiv_isometry vK w σ hσ).continuous
-    (valuationPreservingWithAbsRingEquiv_symm_isometry vK w σ hσ).continuous
+    (qu vK w σ)
+    (zK vK w σ hσ).continuous
+    (zY vK w σ hσ).continuous
 @[simp] theorem valuationPreservingCompletionRingEquiv_toCompletion
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x) (x : L) :
-    valuationPreservingCompletionRingEquiv vK w σ hσ
+    qJ vK w σ hσ
         (AbsoluteValue.toCompletion w.1 x) =
       AbsoluteValue.toCompletion w.1 (σ x) := by
   change
     UniformSpace.Completion.mapRingEquiv
-          (valuationPreservingWithAbsRingEquiv vK w σ)
-          (valuationPreservingWithAbsRingEquiv_isometry vK w σ hσ).continuous
-          (valuationPreservingWithAbsRingEquiv_symm_isometry vK w σ hσ).continuous
+          (qu vK w σ)
+          (zK vK w σ hσ).continuous
+          (zY vK w σ hσ).continuous
         (((WithAbs.equiv w.1).symm x : WithAbs w.1) : w.1.Completion) = _
   rw [UniformSpace.Completion.mapRingEquiv_apply,
     UniformSpace.Completion.map_coe
-      (valuationPreservingWithAbsRingEquiv_isometry
+      (zK
         vK w σ hσ).uniformContinuous]
   rfl
-theorem valuationPreservingCompletionRingEquiv_completionMap
+theorem qr
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x)
     (x : vK.Completion) :
-    valuationPreservingCompletionRingEquiv vK w σ hσ
+    qJ vK w σ hσ
         (AbsoluteValue.completionMap vK w.1 w.2 x) =
       AbsoluteValue.completionMap vK w.1 w.2 x := by
   have hfun :
       (fun y : vK.Completion =>
-        valuationPreservingCompletionRingEquiv vK w σ hσ
+        qJ vK w σ hσ
           (AbsoluteValue.completionMap vK w.1 w.2 y)) =
         AbsoluteValue.completionMap vK w.1 w.2 := by
     apply UniformSpace.Completion.ext
@@ -10085,7 +10085,7 @@ theorem valuationPreservingCompletionRingEquiv_completionMap
         rfl
       rw [hy, AbsoluteValue.completionMap_coe]
       change
-        valuationPreservingCompletionRingEquiv vK w σ hσ
+        qJ vK w σ hσ
             (AbsoluteValue.toCompletion w.1
               (algebraMap K L (WithAbs.equiv vK y))) =
           AbsoluteValue.toCompletion w.1
@@ -10095,7 +10095,7 @@ theorem valuationPreservingCompletionRingEquiv_completionMap
 theorem valuationPreservingCompletionRingEquiv_mem_localization
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x)
     {z : w.1.Completion} (hz : z ∈ AbsoluteValue.algebraicLocalization vK w.1 w.2) :
-    valuationPreservingCompletionRingEquiv vK w σ hσ z ∈
+    qJ vK w σ hσ z ∈
       AbsoluteValue.algebraicLocalization vK w.1 w.2 := by
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   let : SMul K w.1.Completion := hK.toSMul
@@ -10103,7 +10103,7 @@ theorem valuationPreservingCompletionRingEquiv_mem_localization
   let E := AbsoluteValue.algebraicLocalization vK w.1 w.2
   apply IntermediateField.adjoin_induction
       (p := fun x (_ : x ∈ E) =>
-        valuationPreservingCompletionRingEquiv vK w σ hσ x ∈ E)
+        qJ vK w σ hσ x ∈ E)
       (s := Set.range (AbsoluteValue.toCompletion w.1))
   · intro x hx
     rcases hx with ⟨a, rfl⟩
@@ -10111,9 +10111,9 @@ theorem valuationPreservingCompletionRingEquiv_mem_localization
     exact IntermediateField.subset_adjoin vK.Completion _ ⟨σ a, rfl⟩
   · intro x
     change
-      valuationPreservingCompletionRingEquiv vK w σ hσ
+      qJ vK w σ hσ
           (AbsoluteValue.completionMap vK w.1 w.2 x) ∈ E
-    rw [valuationPreservingCompletionRingEquiv_completionMap]
+    rw [qr]
     exact E.algebraMap_mem x
   · intro x y hx hy hx' hy'
     simpa only [map_add] using E.add_mem hx' hy'
@@ -10125,7 +10125,7 @@ theorem valuationPreservingCompletionRingEquiv_mem_localization
 theorem valuationPreservingCompletionRingEquiv_symm_mem_localization
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x)
     {z : w.1.Completion} (hz : z ∈ AbsoluteValue.algebraicLocalization vK w.1 w.2) :
-    (valuationPreservingCompletionRingEquiv vK w σ hσ).symm z ∈
+    (qJ vK w σ hσ).symm z ∈
       AbsoluteValue.algebraicLocalization vK w.1 w.2 := by
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   let : SMul K w.1.Completion := hK.toSMul
@@ -10133,33 +10133,33 @@ theorem valuationPreservingCompletionRingEquiv_symm_mem_localization
   let E := AbsoluteValue.algebraicLocalization vK w.1 w.2
   apply IntermediateField.adjoin_induction
       (p := fun x (_ : x ∈ E) =>
-        (valuationPreservingCompletionRingEquiv vK w σ hσ).symm x ∈ E)
+        (qJ vK w σ hσ).symm x ∈ E)
       (s := Set.range (AbsoluteValue.toCompletion w.1))
   · intro x hx
     rcases hx with ⟨a, rfl⟩
     have hgen := valuationPreservingCompletionRingEquiv_toCompletion
       vK w σ hσ (σ⁻¹ a)
     have hsymm :
-        (valuationPreservingCompletionRingEquiv vK w σ hσ).symm
+        (qJ vK w σ hσ).symm
             (AbsoluteValue.toCompletion w.1 a) =
           AbsoluteValue.toCompletion w.1 (σ⁻¹ a) := by
-      rw [← (valuationPreservingCompletionRingEquiv vK w σ hσ).injective.eq_iff,
-        (valuationPreservingCompletionRingEquiv vK w σ hσ).apply_symm_apply]
+      rw [← (qJ vK w σ hσ).injective.eq_iff,
+        (qJ vK w σ hσ).apply_symm_apply]
       simpa using hgen.symm
     rw [hsymm]
     exact IntermediateField.subset_adjoin vK.Completion _ ⟨σ⁻¹ a, rfl⟩
   · intro x
-    have hbase := valuationPreservingCompletionRingEquiv_completionMap
+    have hbase := qr
       vK w σ hσ x
     have hsymm :
-        (valuationPreservingCompletionRingEquiv vK w σ hσ).symm
+        (qJ vK w σ hσ).symm
             (AbsoluteValue.completionMap vK w.1 w.2 x) =
           AbsoluteValue.completionMap vK w.1 w.2 x := by
-      rw [← (valuationPreservingCompletionRingEquiv vK w σ hσ).injective.eq_iff,
-        (valuationPreservingCompletionRingEquiv vK w σ hσ).apply_symm_apply]
+      rw [← (qJ vK w σ hσ).injective.eq_iff,
+        (qJ vK w σ hσ).apply_symm_apply]
       exact hbase.symm
     change
-      (valuationPreservingCompletionRingEquiv vK w σ hσ).symm
+      (qJ vK w σ hσ).symm
           (AbsoluteValue.completionMap vK w.1 w.2 x) ∈ E
     rw [hsymm]
     exact E.algebraMap_mem x
@@ -10181,7 +10181,7 @@ def valuationPreservingLocalizationAlgEquiv
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
   let E := AbsoluteValue.algebraicLocalization vK w.1 w.2
-  let e := valuationPreservingCompletionRingEquiv vK w σ hσ
+  let e := qJ vK w σ hσ
   exact
     { toFun := fun z =>
         ⟨e z, valuationPreservingCompletionRingEquiv_mem_localization
@@ -10204,7 +10204,7 @@ def valuationPreservingLocalizationAlgEquiv
         exact e.map_add x y
       commutes' := fun x => by
         apply Subtype.ext
-        exact valuationPreservingCompletionRingEquiv_completionMap
+        exact qr
           vK w σ hσ x }
 @[simp] theorem valuationPreservingLocalizationAlgEquiv_toLocalization
     (σ : L ≃ₐ[K] L) (hσ : ∀ x : L, w.1 (σ x) = w.1 x) (x : L) :
@@ -10222,17 +10222,17 @@ def valuationPreservingLocalizationAlgEquiv
 end LocalizationLift
 section DecompositionEquiv
 variable (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-  (w : AbsoluteValueExtension vK L)
+  (w : qA vK L)
 include hvK
-theorem absoluteValueDecompositionGroup_preserves_absoluteValue
-    (σ : absoluteValueDecompositionGroup K w.1) (x : L) :
+theorem zQ
+    (σ : qB K w.1) (x : L) :
     w.1 ((σ : L ≃ₐ[K] L) x) = w.1 x := by
   have hσ :=
-    (mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+    (qV
       vK hvK w (σ : L ≃ₐ[K] L)).mp σ.property
-  have hx := congrArg (fun q : AbsoluteValueExtension vK L => q.1 x) hσ
-  simpa [absoluteValueExtensionConjugate,
-    absoluteValueConjugate, AbsoluteValue.comp] using hx
+  have hx := congrArg (fun q : qA vK L => q.1 x) hσ
+  simpa [qN,
+    zd, AbsoluteValue.comp] using hx
 omit hvK
 variable [IsGalois K L]
 include hvK
@@ -10308,7 +10308,7 @@ def localizationAlgEquivRestrict
         change τ (i (algebraMap K L x)) = i (algebraMap K L x)
         rw [AbsoluteValue.toAlgebraicLocalization_algebraMap, τ.commutes] }
   exact Normal.algHomEquivAut K E L (τK.toAlgHom.comp iAlg)
-theorem localizationAlgEquivRestrict_toLocalization
+theorem zO
     (τ :
       letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
       letI : SMul K w.1.Completion := hK.toSMul
@@ -10345,14 +10345,14 @@ theorem localizationAlgEquivRestrict_toLocalization
     τ (i x)
   simpa [iAlg, τK, AlgHom.restrictNormal', RingHom.algebraMap_toAlgebra] using
     ((τK.toAlgHom.comp iAlg).restrictNormal_commutes L x)
-def localizationToDecompositionGroup
+def zD
     (τ :
       letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
       letI : SMul K w.1.Completion := hK.toSMul
       letI := AbsoluteValue.completionAlgebra vK w.1 w.2
       AbsoluteValue.algebraicLocalization vK w.1 w.2 ≃ₐ[vK.Completion]
         AbsoluteValue.algebraicLocalization vK w.1 w.2) :
-    absoluteValueDecompositionGroup K w.1 := by
+    qB K w.1 := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI := AbsoluteValue.completionAlgebra vK w.1 w.2
@@ -10366,7 +10366,7 @@ def localizationToDecompositionGroup
         (AbsoluteValue.algebraicLocalizationAbsoluteValue_toAlgebraicLocalization vK w.1 w.2 (σ x)).symm
       _ = AbsoluteValue.algebraicLocalizationAbsoluteValue vK w.1 w.2
           (τ (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x)) := by
-        rw [localizationAlgEquivRestrict_toLocalization]
+        rw [zO]
       _ = AbsoluteValue.algebraicLocalizationAbsoluteValue vK w.1 w.2
           (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x) :=
         localizationAbsoluteValue_algEquiv vK hvK w τ _
@@ -10374,33 +10374,33 @@ def localizationToDecompositionGroup
         AbsoluteValue.algebraicLocalizationAbsoluteValue_toAlgebraicLocalization vK w.1 w.2 x
   rw [habs]
 include hvK
-def decompositionGroupToLocalization
-    (σ : absoluteValueDecompositionGroup K w.1) :
+def qO
+    (σ : qB K w.1) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
     AbsoluteValue.algebraicLocalization vK w.1 w.2 ≃ₐ[vK.Completion]
       AbsoluteValue.algebraicLocalization vK w.1 w.2 :=
   valuationPreservingLocalizationAlgEquiv vK w (σ : L ≃ₐ[K] L)
-    (absoluteValueDecompositionGroup_preserves_absoluteValue vK hvK w σ)
+    (zQ vK hvK w σ)
 omit [IsGalois K L] in
 @[simp] theorem decompositionGroupToLocalization_toLocalization
-    (σ : absoluteValueDecompositionGroup K w.1) (x : L) :
+    (σ : qB K w.1) (x : L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
-    decompositionGroupToLocalization vK hvK w σ
+    qO vK hvK w σ
         (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x) =
       AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 ((σ : L ≃ₐ[K] L) x) :=
   valuationPreservingLocalizationAlgEquiv_toLocalization vK w
     (σ : L ≃ₐ[K] L)
-    (absoluteValueDecompositionGroup_preserves_absoluteValue vK hvK w σ) x
+    (zQ vK hvK w σ) x
 omit hvK
 include hvK
 theorem localizationToDecompositionGroup_decompositionGroupToLocalization
-    (σ : absoluteValueDecompositionGroup K w.1) :
-    localizationToDecompositionGroup vK hvK w
-        (decompositionGroupToLocalization vK hvK w σ) = σ := by
+    (σ : qB K w.1) :
+    zD vK hvK w
+        (qO vK hvK w σ) = σ := by
   apply Subtype.ext
   apply AlgEquiv.ext
   intro x
@@ -10410,12 +10410,12 @@ theorem localizationToDecompositionGroup_decompositionGroupToLocalization
   let i := AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
   apply i.injective
   calc
-    i ((localizationToDecompositionGroup vK hvK w
-          (decompositionGroupToLocalization vK hvK w σ) :
+    i ((zD vK hvK w
+          (qO vK hvK w σ) :
         L ≃ₐ[K] L) x) =
-        decompositionGroupToLocalization vK hvK w σ (i x) :=
-      localizationAlgEquivRestrict_toLocalization vK w
-        (decompositionGroupToLocalization vK hvK w σ) x
+        qO vK hvK w σ (i x) :=
+      zO vK w
+        (qO vK hvK w σ) x
     _ = i ((σ : L ≃ₐ[K] L) x) :=
       decompositionGroupToLocalization_toLocalization vK hvK w σ x
 theorem decompositionGroupToLocalization_localizationToDecompositionGroup
@@ -10428,14 +10428,14 @@ theorem decompositionGroupToLocalization_localizationToDecompositionGroup
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
-    decompositionGroupToLocalization vK hvK w
-        (localizationToDecompositionGroup vK hvK w τ) = τ := by
+    qO vK hvK w
+        (zD vK hvK w τ) = τ := by
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   let : SMul K w.1.Completion := hK.toSMul
   let := AbsoluteValue.completionAlgebra vK w.1 w.2
   let i := AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
-  let ρ := decompositionGroupToLocalization vK hvK w
-    (localizationToDecompositionGroup vK hvK w τ)
+  let ρ := qO vK hvK w
+    (zD vK hvK w τ)
   have hρ : ρ.toAlgHom = τ.toAlgHom := by
     apply IntermediateField.adjoin_algHom_ext
     intro z hz
@@ -10443,69 +10443,69 @@ theorem decompositionGroupToLocalization_localizationToDecompositionGroup
     change ρ (i x) = τ (i x)
     rw [decompositionGroupToLocalization_toLocalization]
     change i (localizationAlgEquivRestrict vK w τ x) = τ (i x)
-    exact localizationAlgEquivRestrict_toLocalization vK w τ x
+    exact zO vK w τ x
   exact AlgEquiv.ext fun x => DFunLike.congr_fun hρ x
 omit hvK
 include hvK
 omit [IsGalois K L] in
 theorem decompositionGroupToLocalization_mul
-    (σ τ : absoluteValueDecompositionGroup K w.1) :
+    (σ τ : qB K w.1) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
-    decompositionGroupToLocalization vK hvK w (σ * τ) =
-      decompositionGroupToLocalization vK hvK w σ *
-        decompositionGroupToLocalization vK hvK w τ := by
+    qO vK hvK w (σ * τ) =
+      qO vK hvK w σ *
+        qO vK hvK w τ := by
   let hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   let : SMul K w.1.Completion := hK.toSMul
   let := AbsoluteValue.completionAlgebra vK w.1 w.2
   let i := AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
-  let ρL := decompositionGroupToLocalization vK hvK w (σ * τ)
-  let ρR := decompositionGroupToLocalization vK hvK w σ *
-    decompositionGroupToLocalization vK hvK w τ
+  let ρL := qO vK hvK w (σ * τ)
+  let ρR := qO vK hvK w σ *
+    qO vK hvK w τ
   have hρ : ρL.toAlgHom = ρR.toAlgHom := by
     apply IntermediateField.adjoin_algHom_ext
     intro z hz
     rcases hz with ⟨x, rfl⟩
     change ρL (i x) = ρR (i x)
     calc
-      ρL (i x) = i (((σ * τ : absoluteValueDecompositionGroup K w.1) :
+      ρL (i x) = i (((σ * τ : qB K w.1) :
           L ≃ₐ[K] L) x) :=
         decompositionGroupToLocalization_toLocalization vK hvK w (σ * τ) x
       _ = i ((σ : L ≃ₐ[K] L) ((τ : L ≃ₐ[K] L) x)) := rfl
-      _ = decompositionGroupToLocalization vK hvK w σ
+      _ = qO vK hvK w σ
           (i ((τ : L ≃ₐ[K] L) x)) :=
         (decompositionGroupToLocalization_toLocalization
           vK hvK w σ ((τ : L ≃ₐ[K] L) x)).symm
-      _ = decompositionGroupToLocalization vK hvK w σ
-          (decompositionGroupToLocalization vK hvK w τ (i x)) := by
-        exact congrArg (decompositionGroupToLocalization vK hvK w σ)
+      _ = qO vK hvK w σ
+          (qO vK hvK w τ (i x)) := by
+        exact congrArg (qO vK hvK w σ)
           (decompositionGroupToLocalization_toLocalization
             vK hvK w τ x).symm
       _ = ρR (i x) := rfl
   exact AlgEquiv.ext fun x => DFunLike.congr_fun hρ x
 omit hvK
 include hvK
-def decompositionGroupEquivAlgebraicLocalizationAut :
-    absoluteValueDecompositionGroup K w.1 ≃*
+def ql :
+    qB K w.1 ≃*
       (letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
        letI : SMul K w.1.Completion := hK.toSMul
        letI := AbsoluteValue.completionAlgebra vK w.1 w.2
        AbsoluteValue.algebraicLocalization vK w.1 w.2 ≃ₐ[vK.Completion]
          AbsoluteValue.algebraicLocalization vK w.1 w.2) where
-  toFun := decompositionGroupToLocalization vK hvK w
-  invFun := localizationToDecompositionGroup vK hvK w
+  toFun := qO vK hvK w
+  invFun := zD vK hvK w
   left_inv := localizationToDecompositionGroup_decompositionGroupToLocalization
     vK hvK w
   right_inv :=
     decompositionGroupToLocalization_localizationToDecompositionGroup vK hvK w
   map_mul' := decompositionGroupToLocalization_mul vK hvK w
 @[simp] theorem localizationRamificationGroups_decompositionGroupEquiv_toLocalization
-    (σ : absoluteValueDecompositionGroup K w.1) (x : L) :
+    (σ : qB K w.1) (x : L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI := AbsoluteValue.completionAlgebra vK w.1 w.2
-    decompositionGroupEquivAlgebraicLocalizationAut vK hvK w σ
+    ql vK hvK w σ
         (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x) =
       AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 ((σ : L ≃ₐ[K] L) x) :=
   decompositionGroupToLocalization_toLocalization vK hvK w σ x
@@ -10534,38 +10534,38 @@ variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
 section LocalizationGalois
 variable [IsGalois K L]
 variable (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-  (w : AbsoluteValueExtension vK L)
+  (w : qA vK L)
 local instance proposition98CompletionBaseAlgebra : Algebra K w.1.Completion :=
   AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
 local instance proposition98CompletionBaseSMul : SMul K w.1.Completion :=
   (AbsoluteValue.extensionCompletionAlgebra (K := K) w.1).toSMul
 local instance proposition98CompletionAlgebra : Algebra vK.Completion w.1.Completion :=
   AbsoluteValue.completionAlgebra vK w.1 w.2
-private abbrev localization : IntermediateField vK.Completion w.1.Completion :=
+private abbrev qs : IntermediateField vK.Completion w.1.Completion :=
   AbsoluteValue.algebraicLocalization vK w.1 w.2
-private abbrev toLocalization : L →+* localization vK w :=
+private abbrev zW : L →+* qs vK w :=
   AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
-local instance proposition98LocalizationBaseAlgebra : Algebra K (localization vK w) :=
-  ((algebraMap vK.Completion (localization vK w)).comp
+local instance proposition98LocalizationBaseAlgebra : Algebra K (qs vK w) :=
+  ((algebraMap vK.Completion (qs vK w)).comp
     (algebraMap K vK.Completion)).toAlgebra
 local instance proposition98LocalizationScalarTower :
-    IsScalarTower K vK.Completion (localization vK w) :=
+    IsScalarTower K vK.Completion (qs vK w) :=
   IsScalarTower.of_algebraMap_eq' (by
     ext x
     rfl)
-def decompositionField_toLocalizationAlgHom :
-    L →ₐ[K] localization vK w where
-  __ := toLocalization vK w
+def zA :
+    L →ₐ[K] qs vK w where
+  __ := zW vK w
   commutes' x := AbsoluteValue.toAlgebraicLocalization_algebraMap vK w.1 w.2 x
 omit [IsGalois K L] in
-theorem decompositionField_localization_adjoin_range_eq_top :
+theorem zV :
     IntermediateField.adjoin vK.Completion
-      (Set.range (toLocalization vK w)) = ⊤ := by
-  let E := localization vK w
+      (Set.range (zW vK w)) = ⊤ := by
+  let E := qs vK w
   apply IntermediateField.lift_injective E
   rw [IntermediateField.lift_adjoin, IntermediateField.lift_top]
   change IntermediateField.adjoin vK.Completion
-      (Subtype.val '' Set.range (toLocalization vK w)) =
+      (Subtype.val '' Set.range (zW vK w)) =
     AbsoluteValue.algebraicLocalization vK w.1 w.2
   congr 1
   ext z
@@ -10573,38 +10573,38 @@ theorem decompositionField_localization_adjoin_range_eq_top :
   · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
     exact ⟨x, rfl⟩
   · rintro ⟨x, rfl⟩
-    exact ⟨toLocalization vK w x, ⟨x, rfl⟩, rfl⟩
+    exact ⟨zW vK w x, ⟨x, rfl⟩, rfl⟩
 omit hvK in
-theorem decompositionField_toLocalization_isSeparable (x : L) :
-    IsSeparable vK.Completion (toLocalization vK w x) := by
+theorem zm (x : L) :
+    IsSeparable vK.Completion (zW vK w x) := by
   have hx : IsSeparable K
-      (decompositionField_toLocalizationAlgHom vK w x) :=
+      (zA vK w x) :=
     (Algebra.IsSeparable.isSeparable K x).map
-      (decompositionField_toLocalizationAlgHom vK w)
-      (decompositionField_toLocalizationAlgHom vK w).injective
+      (zA vK w)
+      (zA vK w).injective
   exact IsSeparable.tower_top vK.Completion hx
 omit hvK in
 theorem decompositionField_toLocalization_minpoly_splits (x : L) :
-    ((minpoly vK.Completion (toLocalization vK w x)).map
-      (algebraMap vK.Completion (localization vK w))).Splits := by
-  let i := decompositionField_toLocalizationAlgHom vK w
+    ((minpoly vK.Completion (zW vK w x)).map
+      (algebraMap vK.Completion (qs vK w))).Splits := by
+  let i := zA vK w
   have hxint : IsIntegral K x := Algebra.IsIntegral.isIntegral x
   have hsK : ((minpoly K x).map
-      (algebraMap K (localization vK w))).Splits := by
+      (algebraMap K (qs vK w))).Splits := by
     have hi : i.toRingHom.comp (algebraMap K L) =
-        algebraMap K (localization vK w) := i.comp_algebraMap
+        algebraMap K (qs vK w) := i.comp_algebraMap
     have hs := (Normal.splits (F := K) (K := L) inferInstance x).map
       i.toRingHom
     simpa only [Polynomial.map_map, hi] using hs
   have hsTower : (((minpoly K x).map (algebraMap K vK.Completion)).map
-      (algebraMap vK.Completion (localization vK w))).Splits := by
+      (algebraMap vK.Completion (qs vK w))).Splits := by
     simpa only [Polynomial.map_map,
-      IsScalarTower.algebraMap_eq K vK.Completion (localization vK w)] using hsK
-  have hdvd : minpoly vK.Completion (toLocalization vK w x) ∣
+      IsScalarTower.algebraMap_eq K vK.Completion (qs vK w)] using hsK
+  have hdvd : minpoly vK.Completion (zW vK w x) ∣
       (minpoly K x).map (algebraMap K vK.Completion) := by
     have h := minpoly.dvd_map_of_isScalarTower K vK.Completion
-      (toLocalization vK w x)
-    have hmin : minpoly K (toLocalization vK w x) = minpoly K x :=
+      (zW vK w x)
+    have hmin : minpoly K (zW vK w x) = minpoly K x :=
       minpoly.algHom_eq i i.injective x
     rwa [hmin] at h
   exact hsTower.of_dvd
@@ -10613,43 +10613,43 @@ theorem decompositionField_toLocalization_minpoly_splits (x : L) :
     ((Polynomial.map_dvd_map' _).mpr hdvd)
 omit hvK in
 theorem decompositionField_localization_normal :
-    Normal vK.Completion (localization vK w) := by
-  let : Algebra.IsAlgebraic vK.Completion (localization vK w) :=
+    Normal vK.Completion (qs vK w) := by
+  let : Algebra.IsAlgebraic vK.Completion (qs vK w) :=
     AbsoluteValue.algebraicLocalization_isAlgebraic vK w.1 w.2
   rw [normal_iff]
   intro z
   refine ⟨Algebra.IsIntegral.isIntegral z, ?_⟩
   apply IntermediateField.splits_of_mem_adjoin
-      (F := vK.Completion) (K := localization vK w)
-      (L := localization vK w)
-      (S := Set.range (toLocalization vK w))
+      (F := vK.Completion) (K := qs vK w)
+      (L := qs vK w)
+      (S := Set.range (zW vK w))
   · intro y hy
     rcases hy with ⟨x, rfl⟩
-    exact ⟨(decompositionField_toLocalization_isSeparable vK w x).isIntegral,
+    exact ⟨(zm vK w x).isIntegral,
       decompositionField_toLocalization_minpoly_splits vK w x⟩
-  · rw [decompositionField_localization_adjoin_range_eq_top vK w]
+  · rw [zV vK w]
     trivial
 omit hvK in
 theorem decompositionField_localization_separable :
-    Algebra.IsSeparable vK.Completion (localization vK w) := by
-  let S := Set.range (toLocalization vK w)
+    Algebra.IsSeparable vK.Completion (qs vK w) := by
+  let S := Set.range (zW vK w)
   have hS : Algebra.IsSeparable vK.Completion
       (IntermediateField.adjoin vK.Completion S) :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable
-      (F := vK.Completion) (E := localization vK w)).mpr fun y hy => by
+      (F := vK.Completion) (E := qs vK w)).mpr fun y hy => by
       rcases hy with ⟨x, rfl⟩
-      exact decompositionField_toLocalization_isSeparable vK w x
+      exact zm vK w x
   let : Algebra.IsSeparable vK.Completion
       (IntermediateField.adjoin vK.Completion S) := hS
   refine ⟨fun z => ?_⟩
   have hz : z ∈ IntermediateField.adjoin vK.Completion S := by
-    rw [decompositionField_localization_adjoin_range_eq_top vK w]
+    rw [zV vK w]
     trivial
   exact IntermediateField.isSeparable_of_mem_isSeparable vK.Completion
-    (localization vK w) hz
+    (qs vK w) hz
 omit hvK in
 theorem algebraicLocalization_isGalois :
-    IsGalois vK.Completion (localization vK w) :=
+    IsGalois vK.Completion (qs vK w) :=
   isGalois_iff.mpr
     ⟨decompositionField_localization_separable vK w,
       decompositionField_localization_normal vK w⟩
@@ -10674,8 +10674,8 @@ variable {K : Type u} {L : Type v}
     [Field K] [Field L] [Algebra K L]
 noncomputable abbrev localizedCompletionBaseAlgebra
     (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK L) :
-    Algebra vK.Completion (LocalizedCompletion vK w) := by
+    (w : qA vK L) :
+    Algebra vK.Completion (qe vK w) := by
   letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
   letI : SMul K w.1.Completion := hK.toSMul
   letI : Algebra vK.Completion w.1.Completion :=
@@ -10684,40 +10684,40 @@ noncomputable abbrev localizedCompletionBaseAlgebra
 theorem localizedCompletionIsGalois
     [IsGalois K L]
     (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK L) :
-    letI : Algebra vK.Completion (LocalizedCompletion vK w) :=
+    (w : qA vK L) :
+    letI : Algebra vK.Completion (qe vK w) :=
       localizedCompletionBaseAlgebra vK w
-    IsGalois vK.Completion (LocalizedCompletion vK w) := by
+    IsGalois vK.Completion (qe vK w) := by
   let _ := localizedCompletionBaseAlgebra vK w
   exact HilbertRamification.algebraicLocalization_isGalois vK w
 noncomputable abbrev localizedCompletionGlobalAlgebra
     (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK L) :
-    letI : Algebra vK.Completion (LocalizedCompletion vK w) :=
+    (w : qA vK L) :
+    letI : Algebra vK.Completion (qe vK w) :=
       localizedCompletionBaseAlgebra vK w
-    Algebra K (LocalizedCompletion vK w) := by
-  letI : Algebra vK.Completion (LocalizedCompletion vK w) :=
+    Algebra K (qe vK w) := by
+  letI : Algebra vK.Completion (qe vK w) :=
     localizedCompletionBaseAlgebra vK w
   exact
     ((algebraMap vK.Completion
-        (LocalizedCompletion vK w)).comp
+        (qe vK w)).comp
       (algebraMap K vK.Completion)).toAlgebra
 theorem localizedCompletionIsScalarTower
     (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK L) :
-    letI : Algebra vK.Completion (LocalizedCompletion vK w) :=
+    (w : qA vK L) :
+    letI : Algebra vK.Completion (qe vK w) :=
       localizedCompletionBaseAlgebra vK w
     letI := localizedCompletionGlobalAlgebra vK w
     IsScalarTower K vK.Completion
-      (LocalizedCompletion vK w) := by
-  let _ : Algebra vK.Completion (LocalizedCompletion vK w) :=
+      (qe vK w) := by
+  let _ : Algebra vK.Completion (qe vK w) :=
     localizedCompletionBaseAlgebra vK w
   let _ := localizedCompletionGlobalAlgebra vK w
   exact IsScalarTower.of_algebraMap_eq' rfl
 variable [IsGalois K L]
 theorem localizedCompletion_baseField_comap_eq_fixedField_decompositionGroup
     (vK : AbsoluteValue K ℝ) (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L) :
+    (w : qA vK L) :
     letI hK := AbsoluteValue.extensionCompletionAlgebra (K := K) w.1
     letI : SMul K w.1.Completion := hK.toSMul
     letI : Algebra vK.Completion w.1.Completion :=
@@ -10725,36 +10725,36 @@ theorem localizedCompletion_baseField_comap_eq_fixedField_decompositionGroup
     letI := localizedCompletionGlobalAlgebra vK w
     letI := localizedCompletionIsScalarTower vK w
     ((algebraMap vK.Completion
-        (LocalizedCompletion vK w)).fieldRange).comap
+        (qe vK w)).fieldRange).comap
       (AbsoluteValue.toAlgebraicLocalization vK w.1 w.2) =
         (IntermediateField.fixedField
-          (absoluteValueDecompositionGroup K w.1)).toSubfield := by
+          (qB K w.1)).toSubfield := by
   let _ := localizedCompletionBaseAlgebra vK w
   let _ := localizedCompletionGlobalAlgebra vK w
   let _ := localizedCompletionIsScalarTower vK w
   let _ : IsGalois vK.Completion
-      (LocalizedCompletion vK w) :=
+      (qe vK w) :=
     localizedCompletionIsGalois vK w
   ext x
   change
     AbsoluteValue.toAlgebraicLocalization vK w.1 w.2 x ∈
         Set.range
           (algebraMap vK.Completion
-            (LocalizedCompletion vK w)) ↔
+            (qe vK w)) ↔
       x ∈ IntermediateField.fixedField
-        (absoluteValueDecompositionGroup K w.1)
+        (qB K w.1)
   rw [InfiniteGalois.mem_range_algebraMap_iff_fixed,
     IntermediateField.mem_fixedField_iff]
   constructor
   · intro hfixed σ hσ
-    let δ : absoluteValueDecompositionGroup K w.1 := ⟨σ, hσ⟩
+    let δ : qB K w.1 := ⟨σ, hσ⟩
     apply
       (AbsoluteValue.toAlgebraicLocalization
         vK w.1 w.2).injective
     calc
       AbsoluteValue.toAlgebraicLocalization
           vK w.1 w.2 (σ x) =
-        decompositionGroupEquivAlgebraicLocalizationAut
+        ql
             vK hvK w δ
           (AbsoluteValue.toAlgebraicLocalization
             vK w.1 w.2 x) :=
@@ -10764,15 +10764,15 @@ theorem localizedCompletion_baseField_comap_eq_fixedField_decompositionGroup
             vK w.1 w.2 x :=
         hfixed _
   · intro hZ τ
-    let δ : absoluteValueDecompositionGroup K w.1 :=
-      (decompositionGroupEquivAlgebraicLocalizationAut
+    let δ : qB K w.1 :=
+      (ql
         vK hvK w).symm τ
     have hδ : ((δ : L ≃ₐ[K] L) x) = x :=
       hZ δ δ.property
     calc
       τ (AbsoluteValue.toAlgebraicLocalization
           vK w.1 w.2 x) =
-        decompositionGroupEquivAlgebraicLocalizationAut
+        ql
             vK hvK w δ
           (AbsoluteValue.toAlgebraicLocalization
             vK w.1 w.2 x) := by
@@ -10813,9 +10813,9 @@ noncomputable def finitePlaceCompletionContinuousMulEquiv
       v.adicCompletion K where
   __ := (finitePlaceCompletionRingEquiv v).toMulEquiv
   continuous_toFun :=
-    (finitePlaceCompletionRingHom_isometry v).continuous
+    (zH v).continuous
   continuous_invFun :=
-    ((finitePlaceCompletionRingHom_isometry v).right_inv
+    ((zH v).right_inv
       (finitePlaceCompletionRingEquiv v).right_inv).continuous
 noncomputable def finitePlaceCompletionUnitsContinuousMulEquiv
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -11012,9 +11012,9 @@ end Tower
 section Centre
 variable [FiniteDimensional K L]
 omit [FiniteDimensional K L] in
-theorem finitePlaceExtensionValuationSubring_eq_localization
+theorem zT
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     finitePlaceExtensionValuationSubring
         (K := K) (L := L) v w =
@@ -11036,30 +11036,30 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
   have hVA : V ≤ A := by
     rintro x ⟨a, s, hs, rfl⟩
     have haA : (a : L) ∈ A :=
-      ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+      qo
         (K := K) (L := L) v w a
     have hsA : (s : L) ∈ A :=
-      ringOfIntegers_mem_finitePlaceExtensionValuationSubring
+      qo
         (K := K) (L := L) v w s
     have haLe : w.1 (a : L) ≤ 1 := by
       change (a : L) ∈
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at haA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at haA
+        qi] at haA
       exact haA
     have hsLe : w.1 (s : L) ≤ 1 := by
       change (s : L) ∈
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at hsA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at hsA
+        qi] at hsA
       exact hsA
     have hsNotLt : ¬ w.1 (s : L) < 1 := by
       intro hlt
       apply hs
       exact
-        (mem_finitePlaceExtensionCentreIdeal_iff
+        (qg
           (K := K) (L := L) v w s).2 hlt
     have hsEq : w.1 (s : L) = 1 :=
       le_antisymm hsLe (not_lt.mp hsNotLt)
@@ -11068,7 +11068,7 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
         finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w
     rw [finitePlaceExtensionValuationSubring,
-      mem_absoluteValueValuationSubring_iff,
+      qi,
       map_mul, map_inv₀, hsEq, inv_one, mul_one]
     exact haLe
   have hAne : A ≠ ⊤ := by
@@ -11092,7 +11092,7 @@ theorem finitePlaceExtensionValuationSubring_eq_localization
         z ∈ finitePlaceExtensionValuationSubring
           (K := K) (L := L) v w at hzA
       rw [finitePlaceExtensionValuationSubring,
-        mem_absoluteValueValuationSubring_iff] at hzA
+        qi] at hzA
       exact hzA
     have honeLe : 1 ≤ w.1 y := by
       calc
@@ -11113,10 +11113,10 @@ theorem finitePlaceExtensions_isEquiv_of_centres_eq
     (vF : HeightOneSpectrum (𝓞 F))
     (vM : HeightOneSpectrum (𝓞 M))
     (wF :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv F vF) L)
     (wM :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv M vM) L)
     (hcentre :
       finitePlaceExtensionCentre
@@ -11129,8 +11129,8 @@ theorem finitePlaceExtensions_isEquiv_of_centres_eq
           (K := F) (L := L) vF wF =
         finitePlaceExtensionValuationSubring
           (K := M) (L := L) vM wM := by
-    rw [finitePlaceExtensionValuationSubring_eq_localization,
-      finitePlaceExtensionValuationSubring_eq_localization,
+    rw [zT,
+      zT,
       hcentre]
   have hle (x : L) :
       wF.1 x ≤ 1 ↔ wM.1 x ≤ 1 := by
@@ -11178,14 +11178,14 @@ theorem finitePlaceExtensionCentre_injective
       ((LubinTate.Valuations.equivalentAbsoluteValues_iff_isEquiv
         w.1 w'.1).2 hequiv)
 omit [NumberField L] [FiniteDimensional K L] in
-theorem finitePlaceExtensionCentre_conjugate
+theorem zi
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L)
     (σ : L ≃ₐ[K] L) :
     finitePlaceExtensionCentre
         (K := K) (L := L) v
-        (absoluteValueExtensionConjugate
+        (qN
           (HeightOneSpectrum.adicAbv K v) w σ) =
       finitePlaceEquiv K L σ⁻¹
         (finitePlaceExtensionCentre
@@ -11195,30 +11195,30 @@ theorem finitePlaceExtensionCentre_conjugate
   change
     x ∈ finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v
-        (absoluteValueExtensionConjugate
+        (qN
           (HeightOneSpectrum.adicAbv K v) w σ) ↔
       NumberField.RingOfIntegers.mapRingHom
           σ.toRingHom x ∈
         finitePlaceExtensionCentreIdeal
           (K := K) (L := L) v w
-  rw [mem_finitePlaceExtensionCentreIdeal_iff,
-    mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qg,
+    qg]
   rfl
 noncomputable def finitePlaceExtensionCentreInFibre
     (v : HeightOneSpectrum (𝓞 K)) :
-    AbsoluteValueExtension
+    qA
         (HeightOneSpectrum.adicAbv K v) L →
       {W : HeightOneSpectrum (𝓞 L) //
         finitePlaceBelow (K := K) W = v} :=
   fun w =>
     ⟨finitePlaceExtensionCentre (K := K) (L := L) v w,
-      finitePlaceBelow_finitePlaceExtensionCentre
+      zP
         (K := K) (L := L) v w⟩
 omit [FiniteDimensional K L] in
 @[simp]
 theorem finitePlaceExtensionCentreInFibre_coe
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     (finitePlaceExtensionCentreInFibre
         (K := K) (L := L) v w :
@@ -11242,7 +11242,7 @@ private theorem
     Function.Surjective
       (finitePlaceExtensionCentreInFibre
         (K := K) (L := L) v) := by
-  let w₀ : AbsoluteValueExtension
+  let w₀ : qA
       (HeightOneSpectrum.adicAbv K v) L :=
     pullbackAbsoluteValueExtension
       (HeightOneSpectrum.adicAbv K v)
@@ -11258,7 +11258,7 @@ private theorem
       (L ≃ₐ[K] L) (𝓞 K) (𝓞 L) K L
   intro W
   let : W₀.asIdeal.LiesOver v.asIdeal :=
-    ⟨(finitePlaceExtensionCentreIdeal_under
+    ⟨(zb
       (K := K) (L := L) v w₀).symm⟩
   let : W.1.asIdeal.LiesOver v.asIdeal := ⟨by
     have h := congrArg HeightOneSpectrum.asIdeal W.2
@@ -11271,11 +11271,11 @@ private theorem
     apply HeightOneSpectrum.ext
     rw [finitePlaceEquiv_asIdeal]
     exact hσ
-  refine ⟨absoluteValueExtensionConjugate
+  refine ⟨qN
       (HeightOneSpectrum.adicAbv K v) w₀ σ⁻¹, ?_⟩
   apply Subtype.ext
   rw [finitePlaceExtensionCentreInFibre_coe,
-    finitePlaceExtensionCentre_conjugate]
+    zi]
   simpa only [inv_inv] using hplace
 theorem finitePlaceExtensionCentreInFibre_surjective
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -11335,7 +11335,7 @@ theorem finitePlaceExtensionCentreInFibre_surjective
     simpa only [finitePlaceExtensionCentre_asIdeal] using
       congrArg HeightOneSpectrum.asIdeal hcentreM
   let uL :
-      AbsoluteValueExtension
+      qA
         (HeightOneSpectrum.adicAbv K v) L :=
     { val :=
         uM.1.comp (f := algebraMap L M)
@@ -11357,7 +11357,7 @@ theorem finitePlaceExtensionCentreInFibre_surjective
     x ∈ finitePlaceExtensionCentreIdeal
         (K := K) (L := L) v uL ↔
       x ∈ W.1.asIdeal
-  rw [mem_finitePlaceExtensionCentreIdeal_iff]
+  rw [qg]
   change
     uM.1 (algebraMap L M (x : L)) < 1 ↔
       x ∈ W.1.asIdeal
@@ -11366,14 +11366,14 @@ theorem finitePlaceExtensionCentreInFibre_surjective
         algebraMap L M (x : L) :=
     rfl
   rw [← hmap]
-  rw [← mem_finitePlaceExtensionCentreIdeal_iff
+  rw [← qg
       (K := K) (L := M) v uM
       (algebraMap (𝓞 L) (𝓞 M) x),
     hcentreIdealM, hQover.over]
   rfl
 noncomputable def finitePlaceExtensionEquivAbove
     (v : HeightOneSpectrum (𝓞 K)) :
-    AbsoluteValueExtension
+    qA
         (HeightOneSpectrum.adicAbv K v) L ≃
       {W : HeightOneSpectrum (𝓞 L) //
         finitePlaceBelow (K := K) W = v} :=
@@ -11398,7 +11398,7 @@ variable (G : Type uG) [Group G] [Finite G] [Nontrivial G]
 end PrimeOrder
 section DoubleCosets
 variable {G : Type uG} [Group G]
-def doubleCosetRightProjection
+def zw
     (H D : Subgroup G) :
     DoubleCoset.Quotient
         (H : Set G) (⊥ : Subgroup G) →
@@ -11415,14 +11415,14 @@ def doubleCosetRightProjection
 theorem doubleCosetRightProjection_mk
     (H D : Subgroup G)
     (g : G) :
-    doubleCosetRightProjection H D
+    zw H D
         (DoubleCoset.mk H (⊥ : Subgroup G) g) =
       DoubleCoset.mk H D g :=
   Quotient.map'_mk'' _ _ _
 theorem doubleCosetRightProjection_surjective
     (H D : Subgroup G) :
     Function.Surjective
-      (doubleCosetRightProjection H D) := by
+      (zw H D) := by
   intro q
   refine
     ⟨DoubleCoset.mk H (⊥ : Subgroup G) q.out, ?_⟩
@@ -11431,7 +11431,7 @@ theorem doubleCosetRightProjection_surjective
 theorem rightSubgroup_le_normalCore_of_doubleCoset_projection_injective
     (H D : Subgroup G)
     (hinj : Function.Injective
-      (doubleCosetRightProjection H D)) :
+      (zw H D)) :
     D ≤ H.normalCore := by
   intro d hd g
   have hdouble :
@@ -11487,7 +11487,7 @@ theorem rightSubgroup_le_normalCore_of_doubleCoset_card_eq
               H (⊥ : Subgroup G) q⟩)
   have hbij :
       Function.Bijective
-        (doubleCosetRightProjection H D) :=
+        (zw H D) :=
     Function.Surjective.bijective_of_nat_card_le
       (doubleCosetRightProjection_surjective H D)
       hcard.symm.le
@@ -11529,9 +11529,9 @@ variable {K L : Type}
 noncomputable def finitePlaceDecompositionGroup
     (v : HeightOneSpectrum (𝓞 K)) :
     Subgroup (L ≃ₐ[K] L) :=
-  absoluteValueDecompositionGroup K
+  qB K
     (chosenFinitePlaceExtension (L := L) v).1
-def FinitePlaceSplitsCompletely
+def zI
     (v : HeightOneSpectrum (𝓞 K)) : Prop :=
   finitePlaceDecompositionGroup
     (K := K) (L := L) v = ⊥
@@ -11553,11 +11553,11 @@ open HilbertRamification
 section ValuationRestriction
 variable {F E : Type}
     [Field F] [Field E] [Algebra F E]
-def restrictAbsoluteValueExtensionToIntermediate
+def qW
     (vF : AbsoluteValue F ℝ)
-    (w : AbsoluteValueExtension vF E)
+    (w : qA vF E)
     (M : IntermediateField F E) :
-    AbsoluteValueExtension vF M where
+    qA vF M where
   val :=
     w.1.comp (f := M.val.toRingHom)
       M.val.injective
@@ -11566,10 +11566,10 @@ def restrictAbsoluteValueExtensionToIntermediate
     exact w.2 x
 def absoluteValueExtensionOverIntermediate
     (vF : AbsoluteValue F ℝ)
-    (w : AbsoluteValueExtension vF E)
+    (w : qA vF E)
     (M : IntermediateField F E) :
-    AbsoluteValueExtension
-      (restrictAbsoluteValueExtensionToIntermediate
+    qA
+      (qW
         vF w M).1 E where
   val := w.1
   property _ := rfl
@@ -11581,16 +11581,16 @@ theorem absoluteValueDecompositionGroup_map_restrictNormalHom
     [Normal F M]
     (vF : AbsoluteValue F ℝ)
     (hvF : vF.IsNontrivial)
-    (w : AbsoluteValueExtension vF E) :
-    (absoluteValueDecompositionGroup F w.1).map
+    (w : qA vF E) :
+    (qB F w.1).map
         (AlgEquiv.restrictNormalHom
           (F := F) (K₁ := E) M) =
-      absoluteValueDecompositionGroup F
+      qB F
         (w.1.comp (f := algebraMap M E)
           (algebraMap M E).injective) := by
   let : IsGalois M E :=
     IsGalois.tower_top_of_isGalois F M E
-  let vM : AbsoluteValueExtension vF M :=
+  let vM : qA vF M :=
     { val :=
         w.1.comp (f := algebraMap M E)
           (algebraMap M E).injective
@@ -11635,14 +11635,14 @@ theorem absoluteValueDecompositionGroup_map_restrictNormalHom
       (AlgEquiv.restrictNormalHom_surjective
         (F := F) (K₁ := M) (E := E)) τ
     have hτext :
-        absoluteValueExtensionConjugate
+        qN
             vF vM τ = vM :=
-      (mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+      (qV
         vF hvF vM τ).mp hτ
     let wSigma :
-        AbsoluteValueExtension vM.1 E :=
+        qA vM.1 E :=
       { val :=
-          absoluteValueConjugate w.1 σ
+          zd w.1 σ
         property := by
           intro x
           calc
@@ -11660,11 +11660,11 @@ theorem absoluteValueDecompositionGroup_map_restrictNormalHom
               have hx :=
                 congrArg
                   (fun e :
-                    AbsoluteValueExtension vF M =>
+                    qA vF M =>
                       e.1 x)
                   hτext
               exact hx }
-    let wOverM : AbsoluteValueExtension vM.1 E :=
+    let wOverM : qA vM.1 E :=
       { val := w.1
         property := by
           intro x
@@ -11694,7 +11694,7 @@ theorem absoluteValueDecompositionGroup_map_restrictNormalHom
     let δ : E ≃ₐ[F] E :=
       σ * η⁻¹
     have hδ :
-        δ ∈ absoluteValueDecompositionGroup F w.1 := by
+        δ ∈ qB F w.1 := by
       change
         ∀ x : E,
           w.1 (δ x) < 1 ↔
@@ -11702,7 +11702,7 @@ theorem absoluteValueDecompositionGroup_map_restrictNormalHom
       intro x
       have hx :=
         congrArg
-          (fun e : AbsoluteValueExtension vM.1 E =>
+          (fun e : qA vM.1 E =>
             e.1 (ηM⁻¹ x))
           hηM
       change
@@ -11728,12 +11728,12 @@ variable {F E : Type}
     [Field F] [Field E] [Algebra F E]
 theorem absoluteValueDecompositionGroup_conjugate_eq_bot
     (vF : AbsoluteValue F ℝ)
-    (w : AbsoluteValueExtension vF E)
+    (w : qA vF E)
     (ρ : E ≃ₐ[F] E)
     (hbot :
-      absoluteValueDecompositionGroup F w.1 = ⊥) :
-    absoluteValueDecompositionGroup F
-        (absoluteValueExtensionConjugate
+      qB F w.1 = ⊥) :
+    qB F
+        (qN
           vF w ρ).1 = ⊥ := by
   apply le_bot_iff.mp
   intro τ hτ
@@ -11746,7 +11746,7 @@ theorem absoluteValueDecompositionGroup_conjugate_eq_bot
   let δ : E ≃ₐ[F] E :=
     ρ * τ * ρ⁻¹
   have hδ :
-      δ ∈ absoluteValueDecompositionGroup F w.1 := by
+      δ ∈ qB F w.1 := by
     change
       ∀ x : E,
         w.1 (δ x) < 1 ↔
@@ -11759,14 +11759,14 @@ theorem absoluteValueDecompositionGroup_conjugate_eq_bot
     congrArg (fun z : E ≃ₐ[F] E =>
       ρ⁻¹ * z * ρ) hδOne
   simpa [δ, mul_assoc] using hconj
-theorem absoluteValueDecompositionGroup_eq_bot_independent_extension
+theorem qk
     [IsGalois F E]
     (vF : AbsoluteValue F ℝ)
     (hvF : vF.IsNontrivial)
-    (w w' : AbsoluteValueExtension vF E)
+    (w w' : qA vF E)
     (hbot :
-      absoluteValueDecompositionGroup F w.1 = ⊥) :
-    absoluteValueDecompositionGroup F w'.1 = ⊥ := by
+      qB F w.1 = ⊥) :
+    qB F w'.1 = ⊥ := by
   obtain ⟨ρ, hρ⟩ :=
     absoluteValueConjugacy vF hvF w w'
   rw [hρ]
@@ -11794,22 +11794,22 @@ variable
     [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L]
 omit [FiniteDimensional K L] [IsGalois K L] in
-theorem absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
+theorem qm
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
     letI := finitePlaceMulAction K L
-    absoluteValueDecompositionGroup K w.1 =
+    qB K w.1 =
       MulAction.stabilizer (L ≃ₐ[K] L)
         (finitePlaceExtensionCentre (K := K) (L := L) v w) := by
   let := finitePlaceMulAction K L
   ext σ
-  rw [mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+  rw [qV
       (HeightOneSpectrum.adicAbv K v)
       (RayClass.adicAbv_isNontrivial v) w σ]
   simp only [MulAction.mem_stabilizer_iff]
   change
-    absoluteValueExtensionConjugate
+    qN
         (HeightOneSpectrum.adicAbv K v) w σ = w ↔
       finitePlaceEquiv K L σ
           (finitePlaceExtensionCentre (K := K) (L := L) v w) =
@@ -11818,7 +11818,7 @@ theorem absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
   · intro h
     have hc := congrArg
       (finitePlaceExtensionCentre (K := K) (L := L) v) h
-    rw [finitePlaceExtensionCentre_conjugate] at hc
+    rw [zi] at hc
     calc
       finitePlaceEquiv K L σ
           (finitePlaceExtensionCentre (K := K) (L := L) v w) =
@@ -11832,7 +11832,7 @@ theorem absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
   · intro h
     apply finitePlaceExtensionCentre_injective
       (K := K) (L := L) v
-    rw [finitePlaceExtensionCentre_conjugate]
+    rw [zi]
     calc
       finitePlaceEquiv K L σ⁻¹
           (finitePlaceExtensionCentre (K := K) (L := L) v w) =
@@ -11845,31 +11845,31 @@ theorem absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
         simp
 theorem finitePlaceSplitsCompletely_iff_centre_stabilizer_eq_bot
     (v : HeightOneSpectrum (𝓞 K))
-    (w : AbsoluteValueExtension
+    (w : qA
       (HeightOneSpectrum.adicAbv K v) L) :
-    FinitePlaceSplitsCompletely (K := K) (L := L) v ↔
+    zI (K := K) (L := L) v ↔
       letI := finitePlaceMulAction K L
       MulAction.stabilizer (L ≃ₐ[K] L)
         (finitePlaceExtensionCentre (K := K) (L := L) v w) = ⊥ := by
   let := finitePlaceMulAction K L
-  unfold FinitePlaceSplitsCompletely finitePlaceDecompositionGroup
+  unfold zI finitePlaceDecompositionGroup
   constructor
   · intro h
     have hw :
-        absoluteValueDecompositionGroup K w.1 = ⊥ :=
-      absoluteValueDecompositionGroup_eq_bot_independent_extension
+        qB K w.1 = ⊥ :=
+      qk
         (HeightOneSpectrum.adicAbv K v)
         (RayClass.adicAbv_isNontrivial v)
         (chosenFinitePlaceExtension (L := L) v) w h
-    rwa [absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
+    rwa [qm
       (K := K) (L := L) v w] at hw
   · intro h
     have hw :
-        absoluteValueDecompositionGroup K w.1 = ⊥ := by
-      rwa [absoluteValueDecompositionGroup_eq_finitePlaceStabilizer
+        qB K w.1 = ⊥ := by
+      rwa [qm
         (K := K) (L := L) v w]
     exact
-      absoluteValueDecompositionGroup_eq_bot_independent_extension
+      qk
         (HeightOneSpectrum.adicAbv K v)
         (RayClass.adicAbv_isNontrivial v)
         w (chosenFinitePlaceExtension (L := L) v) hw
@@ -11877,7 +11877,7 @@ theorem finitePlaceSplitsCompletely_iff_stabilizer_eq_bot
     (v : HeightOneSpectrum (𝓞 K))
     (W : HeightOneSpectrum (𝓞 L))
     (hW : finitePlaceBelow (K := K) W = v) :
-    FinitePlaceSplitsCompletely (K := K) (L := L) v ↔
+    zI (K := K) (L := L) v ↔
       letI := finitePlaceMulAction K L
       MulAction.stabilizer (L ≃ₐ[K] L) W = ⊥ := by
   let := finitePlaceMulAction K L
@@ -11917,14 +11917,14 @@ noncomputable def extendAbsoluteValueExtensionFromIntermediate
     (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
     (L : IntermediateField K M)
-    (u : AbsoluteValueExtension vK L) :
-    AbsoluteValueExtension vK M := by
+    (u : qA vK L) :
+    qA vK M := by
   let : Module.IsTorsionFree L
-      (absoluteValueExtension_algebraicCompletionClosure u.1) :=
+      (qE u.1) :=
     DivisionSemiring.to_moduleIsTorsionFree
   let hu : u.1.IsNontrivial :=
     u.isNontrivial hvK
-  let wL : AbsoluteValueExtension u.1 M :=
+  let wL : qA u.1 M :=
     pullbackAbsoluteValueExtension
       u.1 hu IsAlgClosed.lift
   exact
@@ -11939,12 +11939,12 @@ theorem extendAbsoluteValueExtensionFromIntermediate_apply
     (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
     (L : IntermediateField K M)
-    (u : AbsoluteValueExtension vK L)
+    (u : qA vK L)
     (x : L) :
     (extendAbsoluteValueExtensionFromIntermediate
       vK hvK L u).1 x = u.1 x := by
   let : Module.IsTorsionFree L
-      (absoluteValueExtension_algebraicCompletionClosure u.1) :=
+      (qE u.1) :=
     DivisionSemiring.to_moduleIsTorsionFree
   change
     (pullbackAbsoluteValueExtension
@@ -11957,22 +11957,22 @@ theorem extendAbsoluteValueExtensionFromIntermediate_apply
         IsAlgClosed.lift).2 x
 variable (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK M)
+    (w : qA vK M)
     (L : IntermediateField K M)
 noncomputable def doubleCosetExtension :
-    DoubleCoset.Quotient ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) (absoluteValueDecompositionGroup K w.val) →
-      AbsoluteValueExtension vK L :=
+    DoubleCoset.Quotient ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) (qB K w.val) →
+      qA vK L :=
   Quotient.lift
     (fun g : (M ≃ₐ[K] M) ↦
-      restrictAbsoluteValueExtensionToIntermediate
+      qW
         vK
-        (absoluteValueExtensionConjugate
+        (qN
           vK w g⁻¹)
         L)
     (by
       intro g r hgr
       change
-        DoubleCoset.setoid ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) ((absoluteValueDecompositionGroup K w.val) : Set (M ≃ₐ[K] M)) g r
+        DoubleCoset.setoid ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) ((qB K w.val) : Set (M ≃ₐ[K] M)) g r
         at hgr
       rw [DoubleCoset.rel_iff] at hgr
       obtain ⟨h, hh, d, hd, rfl⟩ := hgr
@@ -11986,14 +11986,14 @@ noncomputable def doubleCosetExtension :
       have hfix : h⁻¹ (x : M) = (x : M) :=
         hhInv x
       rw [hfix]
-      have hdInv : d⁻¹ ∈ (absoluteValueDecompositionGroup K w.val) :=
-        (absoluteValueDecompositionGroup K w.val).inv_mem hd
+      have hdInv : d⁻¹ ∈ (qB K w.val) :=
+        (qB K w.val).inv_mem hd
       have hdEq :=
-        (mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+        (qV
           vK hvK w d⁻¹).mp hdInv
       have hvalue :=
         congrArg
-          (fun z : AbsoluteValueExtension vK M ↦
+          (fun z : qA vK M ↦
             z.1 (g⁻¹ (x : M)))
           hdEq
       exact hvalue.symm)
@@ -12001,10 +12001,10 @@ noncomputable def doubleCosetExtension :
 theorem doubleCosetExtension_mk
     (g : (M ≃ₐ[K] M)) :
     doubleCosetExtension vK hvK w L
-        (DoubleCoset.mk (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) g) =
-      restrictAbsoluteValueExtensionToIntermediate
+        (DoubleCoset.mk (L.fixingSubgroup) (qB K w.val) g) =
+      qW
         vK
-        (absoluteValueExtensionConjugate
+        (qN
           vK w g⁻¹)
         L :=
   rfl
@@ -12013,20 +12013,20 @@ theorem doubleCosetExtension_surjective
     Function.Surjective
       (doubleCosetExtension vK hvK w L) := by
   intro u
-  let w' : AbsoluteValueExtension vK M :=
+  let w' : qA vK M :=
     extendAbsoluteValueExtensionFromIntermediate
       vK hvK L u
   obtain ⟨g : (M ≃ₐ[K] M), hg⟩ :=
     absoluteValueConjugacy vK hvK w w'
   refine
-    ⟨DoubleCoset.mk (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) g⁻¹, ?_⟩
+    ⟨DoubleCoset.mk (L.fixingSubgroup) (qB K w.val) g⁻¹, ?_⟩
   rw [doubleCosetExtension_mk]
   apply Subtype.ext
   ext x
   change w.1 (g (x : M)) = u.1 x
   have hvalue :=
     congrArg
-      (fun z : AbsoluteValueExtension vK M ↦
+      (fun z : qA vK M ↦
         z.1 (x : M))
       hg
   change w'.1 (x : M) = w.1 (g (x : M))
@@ -12043,51 +12043,51 @@ theorem doubleCosetExtension_injective
   let g : (M ≃ₐ[K] M) := q.out
   let s : (M ≃ₐ[K] M) := r.out
   have hrestr :
-      restrictAbsoluteValueExtensionToIntermediate
+      qW
           vK
-          (absoluteValueExtensionConjugate
+          (qN
             vK w g⁻¹)
           L =
-        restrictAbsoluteValueExtensionToIntermediate
+        qW
           vK
-          (absoluteValueExtensionConjugate
+          (qN
             vK w s⁻¹)
           L := by
     calc
       _ = doubleCosetExtension vK hvK w L q := by
-        rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) q]
+        rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (qB K w.val) q]
         exact
           (doubleCosetExtension_mk
             vK hvK w L g).symm
       _ = doubleCosetExtension vK hvK w L r :=
         hqr
       _ = _ := by
-        rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) r]
+        rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (qB K w.val) r]
         exact
           doubleCosetExtension_mk
             vK hvK w L s
   let u :
-      AbsoluteValueExtension vK L :=
-    restrictAbsoluteValueExtensionToIntermediate
+      qA vK L :=
+    qW
       vK
-      (absoluteValueExtensionConjugate
+      (qN
         vK w g⁻¹)
       L
-  let wG : AbsoluteValueExtension u.1 M :=
+  let wG : qA u.1 M :=
     absoluteValueExtensionOverIntermediate
       vK
-      (absoluteValueExtensionConjugate
+      (qN
         vK w g⁻¹)
       L
-  let wS : AbsoluteValueExtension u.1 M :=
+  let wS : qA u.1 M :=
     { val :=
-        (absoluteValueExtensionConjugate
+        (qN
           vK w s⁻¹).1
       property := by
         intro x
         have hx :=
           congrArg
-            (fun z : AbsoluteValueExtension vK L ↦
+            (fun z : qA vK L ↦
               z.1 x)
             hrestr
         change
@@ -12106,13 +12106,13 @@ theorem doubleCosetExtension_injective
   let d : (M ≃ₐ[K] M) :=
     s⁻¹ * h⁻¹ * g
   have hdEq :
-      absoluteValueExtensionConjugate
+      qN
           vK w d = w := by
     apply Subtype.ext
     ext x
     have hx :=
       congrArg
-        (fun z : AbsoluteValueExtension u.1 M ↦
+        (fun z : qA u.1 M ↦
           z.1 (η⁻¹ (g x)))
         hη
     change
@@ -12122,22 +12122,22 @@ theorem doubleCosetExtension_injective
     change
       w.1 (s⁻¹ (η⁻¹ (g x))) = w.1 x
     simpa using hx
-  have hd : d ∈ (absoluteValueDecompositionGroup K w.val) :=
-    (mem_absoluteValueDecompositionGroup_iff_extensionConjugate_eq
+  have hd : d ∈ (qB K w.val) :=
+    (qV
       vK hvK w d).mpr hdEq
-  rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) q,
-    ← DoubleCoset.out_eq' (L.fixingSubgroup) (absoluteValueDecompositionGroup K w.val) r,
+  rw [← DoubleCoset.out_eq' (L.fixingSubgroup) (qB K w.val) q,
+    ← DoubleCoset.out_eq' (L.fixingSubgroup) (qB K w.val) r,
     DoubleCoset.eq]
   refine
     ⟨h⁻¹, L.fixingSubgroup.inv_mem hh,
       d⁻¹,
-      (absoluteValueDecompositionGroup K w.val).inv_mem hd,
+      (qB K w.val).inv_mem hd,
       ?_⟩
   simp [d, g, s, mul_assoc]
 noncomputable def doubleCosetExtensionEquiv
     [FiniteDimensional K M] [IsGalois K M] :
-    DoubleCoset.Quotient ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) (absoluteValueDecompositionGroup K w.val) ≃
-      AbsoluteValueExtension vK L :=
+    DoubleCoset.Quotient ((L.fixingSubgroup) : Set (M ≃ₐ[K] M)) (qB K w.val) ≃
+      qA vK L :=
   Equiv.ofBijective
     (doubleCosetExtension vK hvK w L)
     ⟨doubleCosetExtension_injective
@@ -12149,14 +12149,14 @@ section CompleteSplitting
 variable {K E : Type}
     [Field K] [Field E] [Algebra K E]
     [FiniteDimensional K E]
-def AbsoluteValueSplitsCompletelyInExtension
+def qf
     (vK : AbsoluteValue K ℝ) : Prop :=
-  Nat.card (AbsoluteValueExtension vK E) =
+  Nat.card (qA vK E) =
     Module.finrank K E
 variable [NumberField K]
-def FinitePlaceSplitsCompletelyInExtension
+def qX
     (v : HeightOneSpectrum (𝓞 K)) : Prop :=
-  AbsoluteValueSplitsCompletelyInExtension
+  qf
     (E := E)
     (NumberField.HeightOneSpectrum.adicAbv K v)
 end CompleteSplitting
@@ -12192,21 +12192,21 @@ theorem leftCosetDoubleCoset_card_eq_finrank
         (F := K) (E' := M) L).symm
 variable [FiniteDimensional K M]
 variable (vK : AbsoluteValue K ℝ)
-    (w : AbsoluteValueExtension vK M)
+    (w : qA vK M)
     (L : IntermediateField K M)
 theorem absoluteValueSplitsCompletelyInExtension_iff_doubleCoset_card_eq
     (hvK : vK.IsNontrivial) :
-    AbsoluteValueSplitsCompletelyInExtension
+    qf
         (E := L) vK ↔
       Nat.card
           (DoubleCoset.Quotient
             (L.fixingSubgroup : Set (M ≃ₐ[K] M))
-            (absoluteValueDecompositionGroup K w.1)) =
+            (qB K w.1)) =
         Nat.card
           (DoubleCoset.Quotient
             (L.fixingSubgroup : Set (M ≃ₐ[K] M))
             (⊥ : Subgroup (M ≃ₐ[K] M))) := by
-  unfold AbsoluteValueSplitsCompletelyInExtension
+  unfold qf
   rw [Nat.card_congr
       (doubleCosetExtensionEquiv
         vK hvK w L),
@@ -12222,10 +12222,10 @@ variable {K M : Type}
     [Field K] [NumberField K]
     [Field M] [Algebra K M]
     [FiniteDimensional K M] [IsGalois K M]
-theorem finitePlaceSplitsCompletelyInExtension_iff_doubleCoset_card_eq
+theorem zF
     (L : IntermediateField K M)
     (v : HeightOneSpectrum (𝓞 K)) :
-    FinitePlaceSplitsCompletelyInExtension
+    qX
         (K := K) (E := L) v ↔
       Nat.card
           (DoubleCoset.Quotient
@@ -12252,8 +12252,8 @@ variable
 noncomputable def absoluteValueExtensionEquivOfAlgEquiv
     (v : AbsoluteValue K ℝ)
     (e : E ≃ₐ[K] E') :
-    AbsoluteValueExtension v E ≃
-      AbsoluteValueExtension v E' where
+    qA v E ≃
+      qA v E' where
   toFun w :=
     { val :=
         w.1.comp (f := e.symm.toRingHom)
@@ -12288,22 +12288,22 @@ omit [FiniteDimensional K E] [FiniteDimensional K E'] in
 theorem absoluteValueSplitsCompletelyInExtension_algEquiv
     (v : AbsoluteValue K ℝ)
     (e : E ≃ₐ[K] E') :
-    AbsoluteValueSplitsCompletelyInExtension
+    qf
         (E := E) v ↔
-      AbsoluteValueSplitsCompletelyInExtension
+      qf
         (E := E') v := by
-  unfold AbsoluteValueSplitsCompletelyInExtension
+  unfold qf
   rw [Nat.card_congr
       (absoluteValueExtensionEquivOfAlgEquiv v e),
     e.toLinearEquiv.finrank_eq]
 variable [NumberField K]
 omit [FiniteDimensional K E] [FiniteDimensional K E'] in
-theorem finitePlaceSplitsCompletelyInExtension_algEquiv
+theorem zl
     (e : E ≃ₐ[K] E')
     (v : HeightOneSpectrum (𝓞 K)) :
-    FinitePlaceSplitsCompletelyInExtension
+    qX
         (K := K) (E := E) v ↔
-      FinitePlaceSplitsCompletelyInExtension
+      qX
         (K := K) (E := E') v :=
   absoluteValueSplitsCompletelyInExtension_algEquiv
     (NumberField.HeightOneSpectrum.adicAbv K v) e
@@ -12315,11 +12315,11 @@ variable
     [Field E] [Algebra K E]
     [FiniteDimensional K E]
     [IsGalois K E]
-theorem finitePlaceSplitsCompletely_iff_inExtension
+theorem zr
     (v : HeightOneSpectrum (𝓞 K)) :
-    FinitePlaceSplitsCompletely
+    zI
         (K := K) (L := E) v ↔
-      FinitePlaceSplitsCompletelyInExtension
+      qX
         (K := K) (E := E) v := by
   let T : IntermediateField K E := ⊤
   let e : T ≃ₐ[K] E := by
@@ -12327,21 +12327,21 @@ theorem finitePlaceSplitsCompletely_iff_inExtension
       (IntermediateField.topEquiv :
         (⊤ : IntermediateField K E) ≃ₐ[K] E)
   have htransport :
-      FinitePlaceSplitsCompletelyInExtension
+      qX
           (K := K) (E := T) v ↔
-        FinitePlaceSplitsCompletelyInExtension
+        qX
           (K := K) (E := E) v :=
-    finitePlaceSplitsCompletelyInExtension_algEquiv e v
+    zl e v
   constructor
   · intro hsplit
     apply htransport.mp
     apply
-      (finitePlaceSplitsCompletelyInExtension_iff_doubleCoset_card_eq
+      (zF
         (K := K) (M := E) T v).2
     rw [hsplit]
   · intro hsplit
     have hcard :=
-      (finitePlaceSplitsCompletelyInExtension_iff_doubleCoset_card_eq
+      (zF
         (K := K) (M := E) T v).mp
         (htransport.mpr hsplit)
     change
@@ -12376,7 +12376,7 @@ theorem
       finitePlaceDecompositionGroup (K := K) (L := N) v ≤
         (AlgEquiv.restrictNormalHom
           (F := K) (K₁ := N) (E := E)).ker) :
-    FinitePlaceSplitsCompletely (K := K) (L := E) v := by
+    zI (K := K) (L := E) v := by
   let M : IntermediateField K N :=
     (IsScalarTower.toAlgHom K E N).fieldRange
   let e : E ≃ₐ[K] M :=
@@ -12392,7 +12392,7 @@ theorem
   let wN :=
     chosenFinitePlaceExtension (L := N) v
   let wM :=
-    restrictAbsoluteValueExtensionToIntermediate
+    qW
       vK wN M
   have hFix :
       finitePlaceDecompositionGroup (K := K) (L := N) v ≤
@@ -12429,38 +12429,38 @@ theorem
       IntermediateField.restrictNormalHom_ker]
     exact hFix
   have hwMbot :
-      absoluteValueDecompositionGroup K wM.1 = ⊥ := by
+      qB K wM.1 = ⊥ := by
     change
-      absoluteValueDecompositionGroup K
+      qB K
         (wN.1.comp (f := algebraMap M N)
           (algebraMap M N).injective) = ⊥
     rw [← absoluteValueDecompositionGroup_map_restrictNormalHom
       (M := M) vK hvK wN]
     exact hMap
   have hM :
-      FinitePlaceSplitsCompletely
+      zI
         (K := K) (L := M) v := by
     change
-      absoluteValueDecompositionGroup K
+      qB K
           (chosenFinitePlaceExtension (L := M) v).1 =
         ⊥
     exact
-      absoluteValueDecompositionGroup_eq_bot_independent_extension
+      qk
         vK hvK wM
         (chosenFinitePlaceExtension (L := M) v)
         hwMbot
   have hMIntrinsic :
-      FinitePlaceSplitsCompletelyInExtension
+      qX
         (K := K) (E := M) v :=
-    (finitePlaceSplitsCompletely_iff_inExtension
+    (zr
       (K := K) (E := M) v).mp hM
   have hEIntrinsic :
-      FinitePlaceSplitsCompletelyInExtension
+      qX
         (K := K) (E := E) v :=
-    (finitePlaceSplitsCompletelyInExtension_algEquiv e v).mpr
+    (zl e v).mpr
       hMIntrinsic
   exact
-    (finitePlaceSplitsCompletely_iff_inExtension
+    (zr
       (K := K) (E := E) v).mpr hEIntrinsic
 end SplittingThroughRestriction
 section FiniteNormalClosure
@@ -12506,7 +12506,7 @@ theorem
     kummerRadicand_root_mem_decompositionFixedField_of_mem_nthPowerSubgroup
     (vK : AbsoluteValue K ℝ)
     (hvK : vK.IsNontrivial)
-    (w : AbsoluteValueExtension vK L)
+    (w : qA vK L)
     (n : ℕ+)
     (hmu : (primitiveRoots (n : ℕ) K).Nonempty)
     (a : Kˣ) (beta : Lˣ)
@@ -12520,7 +12520,7 @@ theorem
           vK.Completionˣ →* vK.Completionˣ).range) :
     (beta : L) ∈
       IntermediateField.fixedField
-        (absoluteValueDecompositionGroup K w.1) := by
+        (qB K w.1) := by
   let : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let hK :=
     AbsoluteValue.extensionCompletionAlgebra
@@ -12531,7 +12531,7 @@ theorem
   let := LocalClassFieldTheory.localizedCompletionGlobalAlgebra vK w
   let := LocalClassFieldTheory.localizedCompletionIsScalarTower vK w
   let C := vK.Completion
-  let E := LocalizedCompletion vK w
+  let E := qe vK w
   let toE :=
     AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
   let aC : Cˣ :=
@@ -12640,7 +12640,7 @@ theorem
             (v.adicCompletion K)ˣ).range ↔
       (beta : L) ∈
         IntermediateField.fixedField
-          (absoluteValueDecompositionGroup K
+          (qB K
             (chosenFinitePlaceExtension (L := L) v).1) := by
   let : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let vK := HeightOneSpectrum.adicAbv K v
@@ -12656,7 +12656,7 @@ theorem
   let := LocalClassFieldTheory.localizedCompletionGlobalAlgebra vK w
   let := LocalClassFieldTheory.localizedCompletionIsScalarTower vK w
   let C := vK.Completion
-  let E := LocalizedCompletion vK w
+  let E := qe vK w
   let toE :=
     AbsoluteValue.toAlgebraicLocalization vK w.1 w.2
   let e :
@@ -12789,12 +12789,12 @@ theorem transfer : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1
   let n:ℕ+:=⟨p,hp.pos⟩
   let z:=chosenFinitePlaceExtension (L:=N) v
   let t:=finitePlaceExtensionCentre (K:=D) (L:=N) v z
-  have below:finitePlaceBelow (K:=D) t=v := finitePlaceBelow_finitePlaceExtensionCentre v z
+  have below:finitePlaceBelow (K:=D) t=v := zP v z
   have lie:t.asIdeal.LiesOver v.asIdeal:=⟨(congrArg HeightOneSpectrum.asIdeal below).symm⟩
   have group:finitePlaceDecompositionGroup (K:=D) (L:=N) v=Subgroup.zpowers g := by
     letI:=finitePlaceMulAction D N
-    change absoluteValueDecompositionGroup D z.1=_
-    rw [absoluteValueDecompositionGroup_eq_finitePlaceStabilizer]
+    change qB D z.1=_
+    rw [qm]
     exact Subgroup.ext (fun a=>ht t lie a)
   constructor
   · intro t hlie a ha

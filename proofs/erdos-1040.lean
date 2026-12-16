@@ -492,7 +492,7 @@ namespace Erdos1040
 open MeasureTheory
 open scoped ENNReal
 
-def SmallNonpositivePotentials (K : Set ℂ) : Prop :=
+def qe (K : Set ℂ) : Prop :=
   ∀ ε : ℝ≥0∞, 0 < ε → ∃ ρ : Measure K, IsProbabilityMeasure ρ ∧
     (∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) ρ) ∧
     ∃ R : ℝ, (∀ w ∈ K, ‖w‖ ≤ R) ∧
@@ -500,7 +500,7 @@ def SmallNonpositivePotentials (K : Set ℂ) : Prop :=
         (∫ a : K, Real.log ‖z - (a : ℂ)‖ ∂ρ) ≤ 0} < ε
 
 theorem mu_eq_zero_of_smallNonpositivePotentials {K : Set ℂ}
-    (h : SmallNonpositivePotentials K) : mu K = 0 := by
+    (h : qe K) : mu K = 0 := by
   by_contra hn
   obtain ⟨ρ, hρ, hint, R, hR, harea⟩ := h (mu K) (bot_lt_iff_ne_bot.mpr hn)
   let : IsProbabilityMeasure ρ := hρ
@@ -574,7 +574,7 @@ theorem smallNonpositivePotentials_of_positivePerturbations
       (∀ z : ℂ, Integrable
         (fun a : K => f a * Real.log ‖z - (a : ℂ)‖) μ) ∧
       (∀ z ∈ E, 0 < weightedLogPotential μ f z)) :
-    SmallNonpositivePotentials K := by
+    qe K := by
   intro ε hε
   obtain ⟨E, f, hE, hsmall, hfmeas, hfint, hfmean, hflower, hfkernel, hEpos⟩ :=
     hperturb ε hε
@@ -650,7 +650,7 @@ theorem smallNonpositivePotentials_of_compact_positive_directions
         (∀ z : ℂ, Integrable
           (fun a : K => f a * Real.log ‖z - (a : ℂ)‖) μ) ∧
         (∀ z ∈ E, 0 < weightedLogPotential μ f z)) :
-    SmallNonpositivePotentials K := by
+    qe K := by
   apply smallNonpositivePotentials_of_positivePerturbations μ hint R hR hPnonneg
   intro ε hε
   have hkernel : Measurable
@@ -687,7 +687,7 @@ theorem smallNonpositivePotentials_of_segment_positive_directions
         (∀ z : ℂ, Integrable
           (fun a : K => f a * Real.log ‖z - (a : ℂ)‖) μ) ∧
         (∀ z ∈ E, 0 < weightedLogPotential μ f z)) :
-    SmallNonpositivePotentials K := by
+    qe K := by
   have hsegment : IsCompact (segment ℝ x y) := by
     rw [segment_eq_image_lineMap]
     exact isCompact_Icc.image (by fun_prop)
@@ -710,7 +710,7 @@ theorem smallNonpositivePotentials_of_bounded_segment_positive_directions
         (∀ z : ℂ, Integrable
           (fun a : K => f a * Real.log ‖z - (a : ℂ)‖) μ) ∧
         (∀ z ∈ E, 0 < weightedLogPotential μ f z)) :
-    SmallNonpositivePotentials K := by
+    qe K := by
   apply smallNonpositivePotentials_of_segment_positive_directions μ hint R hR hPnonneg x y
   intro E hEcompact hEsub
   obtain ⟨f, C, hC, hfmeas, hfint, hfmean, hfbound, hfkernel, hEpos⟩ :=
@@ -769,7 +769,7 @@ def CandidatePotentialCore (K : Set ℂ) : Prop :=
           (∀ z ∈ E, 0 < weightedLogPotential μ f z)
 
 theorem smallNonpositivePotentials_of_candidatePotentialCore {K : Set ℂ}
-    (h : CandidatePotentialCore K) : SmallNonpositivePotentials K := by
+    (h : CandidatePotentialCore K) : qe K := by
   obtain ⟨μ, hμ, hint, R, hR, hPnonneg, x, y, hdirection⟩ := h
   let _ : IsProbabilityMeasure μ := hμ
   exact smallNonpositivePotentials_of_bounded_segment_positive_directions
@@ -780,7 +780,7 @@ end Erdos1040
 namespace Erdos1040
 open MeasureTheory
 
-theorem ae_eq_integral_of_bounded_meanZero_orthogonal
+theorem zV
     {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsProbabilityMeasure μ]
     (g : A → ℝ) (hg : Integrable g μ)
     (horth : ∀ f : A → ℝ, Measurable f →
@@ -840,7 +840,7 @@ theorem ae_eq_zero_of_bounded_meanZero_orthogonal
       (∃ C : ℝ, ∀ a, |f a| ≤ C) → (∫ a, f a ∂μ = 0) →
       ∫ a, f a * g a ∂μ = 0) :
     g =ᵐ[μ] 0 := by
-  have h := ae_eq_integral_of_bounded_meanZero_orthogonal μ g hg horth
+  have h := zV μ g hg horth
   filter_upwards [h] with a ha
   change g a = (0 : ℝ)
   simpa only [hgmean] using ha
@@ -920,7 +920,7 @@ open scoped ENNReal
 noncomputable def truncatedLogKernel (M : ℝ) (z a : ℂ) : ℝ :=
   Real.log (max ‖z - a‖ (Real.exp (-M)))
 
-theorem continuous_truncatedLogKernel (M : ℝ) :
+theorem qE (M : ℝ) :
     Continuous (fun p : ℂ × ℂ => truncatedLogKernel M p.1 p.2) := by
   unfold truncatedLogKernel
   apply Continuous.log
@@ -928,14 +928,14 @@ theorem continuous_truncatedLogKernel (M : ℝ) :
   · intro p
     exact (lt_of_lt_of_le (Real.exp_pos (-M)) (le_max_right _ _)).ne'
 
-theorem continuous_truncatedLogKernel_left (M : ℝ) (a : ℂ) :
+theorem qd (M : ℝ) (a : ℂ) :
     Continuous (fun z : ℂ => truncatedLogKernel M z a) := by
-  exact (continuous_truncatedLogKernel M).comp (continuous_id.prodMk continuous_const)
+  exact (qE M).comp (continuous_id.prodMk continuous_const)
 
-theorem continuous_truncatedLogKernel_uncurry {K : Set ℂ} (M : ℝ) :
+theorem qM {K : Set ℂ} (M : ℝ) :
     Continuous (Function.uncurry (fun z : ℂ => fun a : K =>
       truncatedLogKernel M z (a : ℂ))) := by
-  exact (continuous_truncatedLogKernel M).comp
+  exact (qE M).comp
     (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
 
 noncomputable def truncatedLogPotential {K : Set ℂ} (μ : Measure K)
@@ -954,13 +954,13 @@ theorem ae_subtype_coe_ne {K : Set ℂ} (μ : Measure K)
     exact Subtype.ext (ha.trans hb.symm)
   simpa only [not_ne_iff] using hs.measure_zero μ
 
-theorem continuous_truncatedLogPotential {K : Set ℂ} (hK : IsCompact K)
+theorem qO {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsFiniteMeasure μ] (M : ℝ) :
     Continuous (truncatedLogPotential μ M) := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have h := continuous_parametric_integral_of_continuous
     (μ := μ) (f := fun z : ℂ => fun a : K => truncatedLogKernel M z (a : ℂ))
-    (continuous_truncatedLogKernel_uncurry M) (isCompact_univ : IsCompact (Set.univ : Set K))
+    (qM M) (isCompact_univ : IsCompact (Set.univ : Set K))
   change Continuous (fun z : ℂ => ∫ a : K, truncatedLogKernel M z (a : ℂ) ∂μ)
   simpa only [Measure.restrict_univ] using h
 
@@ -970,7 +970,7 @@ theorem integrable_truncatedWeightedLogKernel
     Integrable (fun a : K => f a * truncatedLogKernel M z (a : ℂ)) μ := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcont : Continuous (fun a : K => truncatedLogKernel M z (a : ℂ)) :=
-    (continuous_truncatedLogKernel M).comp
+    (qE M).comp
       (continuous_const.prodMk continuous_subtype_val)
   obtain ⟨C, hC⟩ := (isCompact_univ : IsCompact (Set.univ : Set K)).exists_bound_of_continuousOn
     hcont.continuousOn
@@ -982,13 +982,13 @@ theorem continuousOn_truncatedWeightedLogPotential
     (M : ℝ) : ContinuousOn (truncatedWeightedLogPotential μ f M) E := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   obtain ⟨C, hC⟩ := (hE.prod (isCompact_univ : IsCompact (Set.univ : Set K))).exists_bound_of_continuousOn
-    (continuous_truncatedLogKernel_uncurry (K := K) M).continuousOn
+    (qM (K := K) M).continuousOn
   let B : ℝ := max C 0
   unfold truncatedWeightedLogPotential
   apply continuousOn_of_dominated (bound := fun a : K => B * ‖f a‖)
   · intro z _hz
     exact hf.aestronglyMeasurable.mul <|
-      ((continuous_truncatedLogKernel M).comp
+      ((qE M).comp
         (continuous_const.prodMk continuous_subtype_val)).aestronglyMeasurable
   · intro z hz
     filter_upwards with a
@@ -1000,7 +1000,7 @@ theorem continuousOn_truncatedWeightedLogPotential
       _ = B * ‖f a‖ := by rw [Real.norm_eq_abs, mul_comm]
   · exact hf.norm.const_mul B
   · filter_upwards with a
-    exact (continuous_const.mul (continuous_truncatedLogKernel_left M (a : ℂ))).continuousOn
+    exact (continuous_const.mul (qd M (a : ℂ))).continuousOn
 
 theorem abs_truncatedWeightedLogPotential_sub_le
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
@@ -1017,7 +1017,7 @@ theorem abs_truncatedWeightedLogPotential_sub_le
   have hbaseTrunc : Integrable (fun a : K => truncatedLogKernel M z (a : ℂ)) μ := by
     let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
     exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel M).comp
+      ((qE M).comp
         (continuous_const.prodMk continuous_subtype_val)).continuousOn.integrableOn_compact
           isCompact_univ
   unfold truncatedWeightedLogPotential weightedLogPotential truncatedLogPotential logPotential
@@ -1049,7 +1049,7 @@ theorem abs_truncatedWeightedLogPotential_sub_le
         ∫ a : K, Real.log ‖z - (a : ℂ)‖ ∂μ) := by
       rw [integral_const_mul, integral_sub hbaseTrunc (hint z)]
 
-theorem antitone_truncatedLogKernel_nat (z a : ℂ) :
+theorem qQ (z a : ℂ) :
     Antitone (fun n : ℕ => truncatedLogKernel (n : ℝ) z a) := by
   intro n m hnm
   unfold truncatedLogKernel
@@ -1058,7 +1058,7 @@ theorem antitone_truncatedLogKernel_nat (z a : ℂ) :
   · apply max_le_max_left
     exact Real.exp_le_exp.mpr (neg_le_neg (by exact_mod_cast hnm))
 
-theorem tendsto_truncatedLogKernel_nat {z a : ℂ} (hza : z ≠ a) :
+theorem qR {z a : ℂ} (hza : z ≠ a) :
     Tendsto (fun n : ℕ => truncatedLogKernel (n : ℝ) z a) atTop
       (nhds (Real.log ‖z - a‖)) := by
   have hnorm : 0 < ‖z - a‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hza)
@@ -1083,13 +1083,13 @@ theorem tendsto_truncatedLogPotential_nat {K : Set ℂ} (hK : IsCompact K)
   apply integral_tendsto_of_tendsto_of_antitone
   · intro n
     exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel_uncurry (K := K) (n : ℝ)).comp
+      ((qM (K := K) (n : ℝ)).comp
         (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact isCompact_univ
   · exact hint z
   · filter_upwards with a
-    exact antitone_truncatedLogKernel_nat z (a : ℂ)
+    exact qQ z (a : ℂ)
   · filter_upwards [hdiag z] with a ha
-    exact tendsto_truncatedLogKernel_nat (Ne.symm ha)
+    exact qR (Ne.symm ha)
 
 theorem tendsto_truncatedLogPotential_nat_of_integrable
     {K : Set ℂ} (hK : IsCompact K)
@@ -1103,16 +1103,16 @@ theorem tendsto_truncatedLogPotential_nat_of_integrable
   apply integral_tendsto_of_tendsto_of_antitone
   · intro n
     exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel_uncurry (K := K) (n : ℝ)).comp
+      ((qM (K := K) (n : ℝ)).comp
         (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact
           isCompact_univ
   · exact hint
   · filter_upwards with a
-    exact antitone_truncatedLogKernel_nat z (a : ℂ)
+    exact qQ z (a : ℂ)
   · filter_upwards [hdiag] with a ha
-    exact tendsto_truncatedLogKernel_nat (Ne.symm ha)
+    exact qR (Ne.symm ha)
 
-theorem antitone_truncatedLogPotential_nat {K : Set ℂ} (hK : IsCompact K)
+theorem qq {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsFiniteMeasure μ] (z : ℂ) :
     Antitone (fun n : ℕ => truncatedLogPotential μ (n : ℝ) z) := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -1120,13 +1120,13 @@ theorem antitone_truncatedLogPotential_nat {K : Set ℂ} (hK : IsCompact K)
   unfold truncatedLogPotential
   apply integral_mono
   · exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel_uncurry (K := K) (m : ℝ)).comp
+      ((qM (K := K) (m : ℝ)).comp
         (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact isCompact_univ
   · exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel_uncurry (K := K) (n : ℝ)).comp
+      ((qM (K := K) (n : ℝ)).comp
         (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact isCompact_univ
   · intro a
-    exact antitone_truncatedLogKernel_nat z (a : ℂ) hnm
+    exact qQ z (a : ℂ) hnm
 
 theorem tendstoUniformlyOn_truncatedLogPotential_zero
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
@@ -1138,9 +1138,9 @@ theorem tendstoUniformlyOn_truncatedLogPotential_zero
       (fun n : ℕ => truncatedLogPotential μ (n : ℝ)) (fun _ => 0) atTop E := by
   apply Antitone.tendstoUniformlyOn_of_forall_tendsto hE
   · intro n
-    exact (continuous_truncatedLogPotential hK μ (n : ℝ)).continuousOn
+    exact (qO hK μ (n : ℝ)).continuousOn
   · intro z _hz
-    exact antitone_truncatedLogPotential_nat hK μ z
+    exact qq hK μ z
   · fun_prop
   · intro z hz
     simpa only [hzero z hz] using tendsto_truncatedLogPotential_nat hK μ hint hdiag z
@@ -1208,11 +1208,11 @@ namespace Erdos1040
 open Set
 open MeasureTheory CompactlySupported
 
-def strictlyPositiveCone (X : Type*) [TopologicalSpace X] : Set C(X, ℝ) :=
+def zs (X : Type*) [TopologicalSpace X] : Set C(X, ℝ) :=
   {f | ∀ x, 0 < f x}
 
 theorem convex_strictlyPositiveCone (X : Type*) [TopologicalSpace X] :
-    Convex ℝ (strictlyPositiveCone X) := by
+    Convex ℝ (zs X) := by
   intro f hf g hg a b ha hb hab x
   simp only [ContinuousMap.add_apply, ContinuousMap.smul_apply, smul_eq_mul]
   by_cases ha0 : a = 0
@@ -1224,7 +1224,7 @@ theorem convex_strictlyPositiveCone (X : Type*) [TopologicalSpace X] :
       (mul_nonneg hb (hg x).le)
 
 theorem isOpen_strictlyPositiveCone (X : Type*) [TopologicalSpace X]
-    [CompactSpace X] : IsOpen (strictlyPositiveCone X) := by
+    [CompactSpace X] : IsOpen (zs X) := by
   rw [isOpen_iff_forall_mem_open]
   intro f hf
   obtain ⟨δ, hδ, hδle⟩ :=
@@ -1246,7 +1246,7 @@ theorem exists_positive_dual_annihilating_submodule
     ∃ L : StrongDual ℝ C(X, ℝ),
       L ≠ 0 ∧ 0 < L 1 ∧ (∀ f ∈ S, L f = 0) ∧
         ∀ f : C(X, ℝ), 0 ≤ f → 0 ≤ L f := by
-  have hdisj : Disjoint (strictlyPositiveCone X) (S : Set C(X, ℝ)) := by
+  have hdisj : Disjoint (zs X) (S : Set C(X, ℝ)) := by
     rw [Set.disjoint_left]
     intro f hfpos hfS
     obtain ⟨x, hx⟩ := hS f hfS
@@ -1263,7 +1263,7 @@ theorem exists_positive_dual_annihilating_submodule
     rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hne] at hr
     linarith
   let one : C(X, ℝ) := 1
-  have honepos : one ∈ strictlyPositiveCone X := by
+  have honepos : one ∈ zs X := by
     intro x
     simp [one]
   have hFone : F one < 0 := (hleft one honepos).trans_le hu
@@ -1286,7 +1286,7 @@ theorem exists_positive_dual_annihilating_submodule
     have hden : 0 < -2 * F one := mul_pos_of_neg_of_neg (by norm_num) hFone
     have hε : 0 < ε := div_pos hFg hden
     let p : C(X, ℝ) := g + ε • one
-    have hp : p ∈ strictlyPositiveCone X := by
+    have hp : p ∈ zs X := by
       intro x
       have hgx : 0 ≤ g x := hg x
       change 0 < g x + ε * 1
@@ -1374,7 +1374,7 @@ namespace Erdos1040
 
 open MeasureTheory
 
-def boundedMeasurableMeanZero {A : Type*} [MeasurableSpace A]
+def qD {A : Type*} [MeasurableSpace A]
     (μ : Measure A) [IsFiniteMeasure μ] : Submodule ℝ (A → ℝ) where
   carrier := {f | Measurable f ∧ (∃ C : ℝ, ∀ a, |f a| ≤ C) ∧ ∫ a, f a ∂μ = 0}
   zero_mem' := by
@@ -1409,37 +1409,37 @@ def boundedMeasurableMeanZero {A : Type*} [MeasurableSpace A]
     · change (∫ a, r * f a ∂μ) = 0
       rw [integral_const_mul, hfzero, mul_zero]
 
-theorem boundedMeasurableMeanZero.measurable
+theorem qD.measurable
     {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsFiniteMeasure μ]
-    (f : boundedMeasurableMeanZero μ) : Measurable (f : A → ℝ) :=
+    (f : qD μ) : Measurable (f : A → ℝ) :=
   f.property.1
 
-theorem boundedMeasurableMeanZero.bounded
+theorem qD.bounded
     {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsFiniteMeasure μ]
-    (f : boundedMeasurableMeanZero μ) : ∃ C : ℝ, ∀ a, |(f : A → ℝ) a| ≤ C :=
+    (f : qD μ) : ∃ C : ℝ, ∀ a, |(f : A → ℝ) a| ≤ C :=
   f.property.2.1
 
-theorem boundedMeasurableMeanZero.integral_eq_zero
+theorem qD.integral_eq_zero
     {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsFiniteMeasure μ]
-    (f : boundedMeasurableMeanZero μ) : ∫ a, (f : A → ℝ) a ∂μ = 0 :=
+    (f : qD μ) : ∫ a, (f : A → ℝ) a ∂μ = 0 :=
   f.property.2.2
 
-theorem boundedMeasurableMeanZero.integrable
+theorem qD.integrable
     {A : Type*} [MeasurableSpace A] (μ : Measure A) [IsFiniteMeasure μ]
-    (f : boundedMeasurableMeanZero μ) : Integrable (f : A → ℝ) μ := by
-  obtain ⟨C, hC⟩ := boundedMeasurableMeanZero.bounded μ f
-  exact Integrable.of_bound (boundedMeasurableMeanZero.measurable μ f).aestronglyMeasurable |C|
+    (f : qD μ) : Integrable (f : A → ℝ) μ := by
+  obtain ⟨C, hC⟩ := qD.bounded μ f
+  exact Integrable.of_bound (qD.measurable μ f).aestronglyMeasurable |C|
     (ae_of_all μ fun a => by
       simpa only [Real.norm_eq_abs] using (hC a).trans (le_abs_self C))
 
-theorem integrable_weightedLogKernel_of_boundedMeanZero
+theorem qU
     {K : Set ℂ} (μ : Measure K) [IsFiniteMeasure μ]
     (hint : ∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
-    (f : boundedMeasurableMeanZero μ) (z : ℂ) :
+    (f : qD μ) (z : ℂ) :
     Integrable (fun a : K => (f : K → ℝ) a * Real.log ‖z - (a : ℂ)‖) μ := by
-  obtain ⟨C, hC⟩ := boundedMeasurableMeanZero.bounded μ f
+  obtain ⟨C, hC⟩ := qD.bounded μ f
   have h := (hint z).mul_bdd
-    (boundedMeasurableMeanZero.measurable μ f).aestronglyMeasurable
+    (qD.measurable μ f).aestronglyMeasurable
     (ae_of_all μ fun a => by simpa only [Real.norm_eq_abs] using hC a)
   simpa only [mul_comm] using h
 
@@ -1461,7 +1461,7 @@ theorem exists_uniform_posLogKernel_bound {K E : Set ℂ}
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcont : Continuous (fun p : E × K =>
       truncatedLogKernel 0 (p.1 : ℂ) (p.2 : ℂ)) :=
-    (continuous_truncatedLogKernel 0).comp
+    (qE 0).comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   obtain ⟨C, hC⟩ := (isCompact_univ : IsCompact (Set.univ : Set (E × K))).exists_bound_of_continuousOn
@@ -1527,17 +1527,17 @@ noncomputable def weightedPotentialContinuousMap
     (hint : ∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
     (hdiag : ∀ z : ℂ, ∀ᵐ a : K ∂μ, (a : ℂ) ≠ z)
     (hzero : ∀ z ∈ E, logPotential μ z = 0)
-    (f : boundedMeasurableMeanZero μ) : C(E, ℝ) where
+    (f : qD μ) : C(E, ℝ) where
   toFun z := weightedLogPotential μ (f : K → ℝ) (z : ℂ)
   continuous_toFun := by
-    obtain ⟨C, hC⟩ := boundedMeasurableMeanZero.bounded μ f
+    obtain ⟨C, hC⟩ := qD.bounded μ f
     let B : ℝ := max C 0
     have hB : 0 ≤ B := le_max_right C 0
     have hfB : ∀ a, |(f : K → ℝ) a| ≤ B :=
       fun a => (hC a).trans (le_max_left C 0)
     exact (continuousOn_weightedLogPotential_of_zero hK hE μ (f : K → ℝ)
-      (boundedMeasurableMeanZero.integrable μ f)
-      B hB hfB hint (integrable_weightedLogKernel_of_boundedMeanZero μ hint f)
+      (qD.integrable μ f)
+      B hB hfB hint (qU μ hint f)
       hdiag hzero).domRestrict
 
 noncomputable def weightedPotentialLinearMap
@@ -1546,7 +1546,7 @@ noncomputable def weightedPotentialLinearMap
     (hint : ∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
     (hdiag : ∀ z : ℂ, ∀ᵐ a : K ∂μ, (a : ℂ) ≠ z)
     (hzero : ∀ z ∈ E, logPotential μ z = 0) :
-    boundedMeasurableMeanZero μ →ₗ[ℝ] C(E, ℝ) where
+    qD μ →ₗ[ℝ] C(E, ℝ) where
   toFun := weightedPotentialContinuousMap hK hE μ hint hdiag hzero
   map_add' := by
     intro f g
@@ -1556,8 +1556,8 @@ noncomputable def weightedPotentialLinearMap
       (∫ a : K, (f : K → ℝ) a * Real.log ‖(z : ℂ) - (a : ℂ)‖ ∂μ) +
       ∫ a : K, (g : K → ℝ) a * Real.log ‖(z : ℂ) - (a : ℂ)‖ ∂μ
     rw [← integral_add
-      (integrable_weightedLogKernel_of_boundedMeanZero μ hint f (z : ℂ))
-      (integrable_weightedLogKernel_of_boundedMeanZero μ hint g (z : ℂ))]
+      (qU μ hint f (z : ℂ))
+      (qU μ hint g (z : ℂ))]
     congr 1
     funext a
     ring
@@ -1576,7 +1576,7 @@ theorem exists_probabilityMeasure_weighted_orthogonality
     (μ : Measure K) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (hint : ∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
     (hzero : ∀ z ∈ E, logPotential μ z = 0)
-    (hno : ∀ f : boundedMeasurableMeanZero μ,
+    (hno : ∀ f : qD μ,
       ∃ z : E, weightedLogPotential μ (f : K → ℝ) (z : ℂ) ≤ 0) :
     ∃ σ : Measure E, IsProbabilityMeasure σ ∧
       ∀ f : K → ℝ, Measurable f →
@@ -1584,17 +1584,17 @@ theorem exists_probabilityMeasure_weighted_orthogonality
         ∫ z : E, weightedLogPotential μ f (z : ℂ) ∂σ = 0 := by
   let _ : CompactSpace E := isCompact_iff_compactSpace.mp hE
   let A := weightedPotentialLinearMap hK hE μ hint (ae_subtype_coe_ne μ) hzero
-  have hA : ∀ f : boundedMeasurableMeanZero μ, ∃ z : E, A f z ≤ 0 := by
+  have hA : ∀ f : qD μ, ∃ z : E, A f z ≤ 0 := by
     intro f
     obtain ⟨z, hz⟩ := hno f
     refine ⟨z, ?_⟩
     change weightedLogPotential μ (f : K → ℝ) (z : ℂ) ≤ 0
     exact hz
   obtain ⟨σ, hσ, horth⟩ :=
-    exists_probabilityMeasure_annihilating_range E (boundedMeasurableMeanZero μ) A hA
+    exists_probabilityMeasure_annihilating_range E (qD μ) A hA
   refine ⟨σ, hσ, ?_⟩
   intro f hfmeas hfbound hfmean
-  let v : boundedMeasurableMeanZero μ := ⟨f, hfmeas, hfbound, hfmean⟩
+  let v : qD μ := ⟨f, hfmeas, hfbound, hfmean⟩
   have hv := horth v
   change (∫ z : E, weightedLogPotential μ f (z : ℂ) ∂σ) = 0 at hv
   exact hv
@@ -1604,7 +1604,7 @@ theorem exists_probabilityMeasure_ae_logPotential_zero_of_no_positive_direction
     (μ : Measure K) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (hint : ∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
     (hzero : ∀ z ∈ E, logPotential μ z = 0)
-    (hno : ∀ f : boundedMeasurableMeanZero μ,
+    (hno : ∀ f : qD μ,
       ∃ z : E, weightedLogPotential μ (f : K → ℝ) (z : ℂ) ≤ 0) :
     ∃ σ : Measure E, IsProbabilityMeasure σ ∧
       Integrable
@@ -1658,7 +1658,7 @@ theorem exists_positive_weightedPotential_of_no_annihilating_probability
         (fun p : E × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
         (σ.prod μ) →
       ¬((fun a : K => logPotential σ (a : ℂ)) =ᵐ[μ] 0)) :
-    ∃ f : boundedMeasurableMeanZero μ,
+    ∃ f : qD μ,
       ∀ z : E, 0 < weightedLogPotential μ (f : K → ℝ) (z : ℂ) := by
   by_contra hn
   push Not at hn
@@ -1667,7 +1667,7 @@ theorem exists_positive_weightedPotential_of_no_annihilating_probability
       hK hE μ hint hzero hn
   exact hobstruct σ hσ hprod hae
 
-def CandidatePotentialObstructionCore (K : Set ℂ) : Prop :=
+def zc (K : Set ℂ) : Prop :=
   ∃ μ : Measure K, IsProbabilityMeasure μ ∧
     (∀ a : K, μ {a} = 0) ∧
     (∀ z : ℂ, Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ) ∧
@@ -1683,7 +1683,7 @@ def CandidatePotentialObstructionCore (K : Set ℂ) : Prop :=
           ¬((fun a : K => logPotential σ (a : ℂ)) =ᵐ[μ] 0)
 
 theorem candidatePotentialCore_of_obstructionCore {K : Set ℂ}
-    (hK : IsCompact K) (h : CandidatePotentialObstructionCore K) : CandidatePotentialCore K := by
+    (hK : IsCompact K) (h : zc K) : CandidatePotentialCore K := by
   obtain ⟨μ, hμ, hatom, hint, R, hR, hPnonneg, x, y, hobstruct⟩ := h
   let _ : IsProbabilityMeasure μ := hμ
   let _ : NullSingletonClass μ := ⟨hatom⟩
@@ -1698,21 +1698,21 @@ theorem candidatePotentialCore_of_obstructionCore {K : Set ℂ}
     exists_positive_weightedPotential_of_no_annihilating_probability
       hK hE μ hint hzero
       (hobstruct E hE hEsub)
-  obtain ⟨C, hC⟩ := boundedMeasurableMeanZero.bounded μ f
+  obtain ⟨C, hC⟩ := qD.bounded μ f
   let B : ℝ := max C 0
   have hB : 0 ≤ B := le_max_right C 0
   have hfB : ∀ a, |(f : K → ℝ) a| ≤ B :=
     fun a => (hC a).trans (le_max_left C 0)
   refine ⟨(f : K → ℝ), B, hB,
-    boundedMeasurableMeanZero.measurable μ f,
-    boundedMeasurableMeanZero.integrable μ f,
-    boundedMeasurableMeanZero.integral_eq_zero μ f, hfB,
-    integrable_weightedLogKernel_of_boundedMeanZero μ hint f, ?_⟩
+    qD.measurable μ f,
+    qD.integrable μ f,
+    qD.integral_eq_zero μ f, hfB,
+    qU μ hint f, ?_⟩
   intro z hz
   exact hfpos ⟨z, hz⟩
 
 theorem smallNonpositivePotentials_of_obstructionCore {K : Set ℂ}
-    (hK : IsCompact K) (h : CandidatePotentialObstructionCore K) : SmallNonpositivePotentials K :=
+    (hK : IsCompact K) (h : zc K) : qe K :=
   smallNonpositivePotentials_of_candidatePotentialCore
     (candidatePotentialCore_of_obstructionCore hK h)
 
@@ -1727,17 +1727,17 @@ open Filter
 noncomputable def cauchyTransform {K : Set ℂ} (μ : Measure K) (z : ℂ) : ℂ :=
   ∫ a : K, (z - (a : ℂ))⁻¹ ∂μ
 
-theorem norm_sub_coe_lower_bound {K : Set ℂ} (R : ℝ)
+theorem qP {K : Set ℂ} (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) (z : ℂ) (a : K) :
     ‖z‖ - R ≤ ‖z - (a : ℂ)‖ := by
   have htri := norm_sub_norm_le z (a : ℂ)
   linarith [hR a a.property]
 
-theorem sub_coe_ne_zero_of_norm_gt {K : Set ℂ} (R : ℝ)
+theorem qm {K : Set ℂ} (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) {z : ℂ} (hz : R < ‖z‖) (a : K) :
     z - (a : ℂ) ≠ 0 := by
   apply norm_pos_iff.mp
-  exact lt_of_lt_of_le (sub_pos.mpr hz) (norm_sub_coe_lower_bound R hR z a)
+  exact lt_of_lt_of_le (sub_pos.mpr hz) (qP R hR z a)
 
 theorem integrable_cauchyKernel {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsFiniteMeasure μ] (R : ℝ)
@@ -1746,7 +1746,7 @@ theorem integrable_cauchyKernel {K : Set ℂ} (hK : IsCompact K)
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcont : Continuous (fun a : K => (z - (a : ℂ))⁻¹) :=
     (continuous_const.sub continuous_subtype_val).inv₀
-      (sub_coe_ne_zero_of_norm_gt R hR hz)
+      (qm R hR hz)
   exact integrableOn_univ.mp
     (hcont.continuousOn.integrableOn_compact (isCompact_univ : IsCompact (Set.univ : Set K)))
 
@@ -1772,7 +1772,7 @@ theorem integrable_coe_mul_cauchyKernel {K : Set ℂ} (hK : IsCompact K)
   have hcont : Continuous (fun a : K => (a : ℂ) * (z - (a : ℂ))⁻¹) :=
     continuous_subtype_val.mul <|
       (continuous_const.sub continuous_subtype_val).inv₀
-        (sub_coe_ne_zero_of_norm_gt R hR hz)
+        (qm R hR hz)
   exact integrableOn_univ.mp
     (hcont.continuousOn.integrableOn_compact (isCompact_univ : IsCompact (Set.univ : Set K)))
 
@@ -1788,7 +1788,7 @@ theorem mul_cauchyTransform_sub_one_eq {K : Set ℂ} (hK : IsCompact K)
   have heq : (fun a : K => z * (z - (a : ℂ))⁻¹) =
       (fun a : K => 1 + (a : ℂ) * (z - (a : ℂ))⁻¹) := by
     funext a
-    have hne := sub_coe_ne_zero_of_norm_gt R hR hz a
+    have hne := qm R hR hz a
     field_simp [hne]
     ring
   rw [heq, integral_add (integrable_const 1) hmul]
@@ -1811,7 +1811,7 @@ theorem norm_mul_cauchyTransform_sub_one_le {K : Set ℂ} (hK : IsCompact K)
       rw [norm_mul, norm_inv, div_eq_mul_inv]
       apply mul_le_mul
       · exact hR a a.property
-      · have hlower := norm_sub_coe_lower_bound R hR z a
+      · have hlower := qP R hR z a
         have hdiff : 0 < ‖z - (a : ℂ)‖ := hden.trans_le hlower
         exact (inv_le_inv₀ hdiff hden).mpr hlower
       · exact inv_nonneg.mpr (norm_nonneg _)
@@ -1829,7 +1829,7 @@ theorem norm_cauchyTransform_le {K : Set ℂ} (_hK : IsCompact K)
       apply norm_integral_le_of_norm_le_const
       filter_upwards with a
       rw [norm_inv]
-      have hlower := norm_sub_coe_lower_bound R hR z a
+      have hlower := qP R hR z a
       have hdiff : 0 < ‖z - (a : ℂ)‖ := hden.trans_le hlower
       exact (inv_le_inv₀ hdiff hden).mpr hlower
     _ = (‖z‖ - R)⁻¹ := by simp
@@ -1851,11 +1851,11 @@ theorem cauchyTransform_ne_zero_of_two_mul_lt_norm {K : Set ℂ}
   rw [hzero, mul_zero, zero_sub, norm_neg, norm_one] at hclose
   exact lt_irrefl 1 hclose
 
-theorem half_gap_le_norm_sub_coe_of_mem_ball {K : Set ℂ} (R : ℝ)
+theorem zI {K : Set ℂ} (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) {z x : ℂ}
     (hx : x ∈ Metric.ball z ((‖z‖ - R) / 2)) (a : K) :
     (‖z‖ - R) / 2 ≤ ‖x - (a : ℂ)‖ := by
-  have hza := norm_sub_coe_lower_bound R hR z a
+  have hza := qP R hR z a
   have hreverse := norm_sub_norm_le (z - (a : ℂ)) (x - (a : ℂ))
   have hdist : ‖z - x‖ < (‖z‖ - R) / 2 := by
     simpa only [Metric.mem_ball, dist_eq_norm, norm_sub_rev] using hx
@@ -1877,19 +1877,19 @@ theorem hasDerivAt_cauchyTransform {K : Set ℂ} (hK : IsCompact K)
     have hne : ∀ a : K, x - (a : ℂ) ≠ 0 := by
       intro a
       apply norm_pos_iff.mp
-      exact hd.trans_le (half_gap_le_norm_sub_coe_of_mem_ball R hR hx a)
+      exact hd.trans_le (zI R hR hx a)
     exact ((continuous_const.sub continuous_subtype_val).inv₀ hne).aestronglyMeasurable
   have hFint : Integrable (F z) μ := by
     simpa only [F] using integrable_cauchyKernel hK μ R hR hz
   have hF'meas : AEStronglyMeasurable (F' z) μ := by
     have hne : ∀ a : K, z - (a : ℂ) ≠ 0 :=
-      sub_coe_ne_zero_of_norm_gt R hR hz
+      qm R hR hz
     exact (((continuous_const.sub continuous_subtype_val).pow 2).inv₀
       (fun a => pow_ne_zero 2 (hne a))).neg.aestronglyMeasurable
   have hbound : ∀ᵐ a : K ∂μ, ∀ x ∈ Metric.ball z d, ‖F' x a‖ ≤ d⁻¹ ^ 2 := by
     filter_upwards with a x hx
     have hlower : d ≤ ‖x - (a : ℂ)‖ := by
-      exact half_gap_le_norm_sub_coe_of_mem_ball R hR hx a
+      exact zI R hR hx a
     have hnormpos : 0 < ‖x - (a : ℂ)‖ := hd.trans_le hlower
     have hinv : ‖x - (a : ℂ)‖⁻¹ ≤ d⁻¹ :=
       (inv_le_inv₀ hnormpos hd).mpr hlower
@@ -1902,7 +1902,7 @@ theorem hasDerivAt_cauchyTransform {K : Set ℂ} (hK : IsCompact K)
     filter_upwards with a x hx
     have hne : x - (a : ℂ) ≠ 0 := by
       apply norm_pos_iff.mp
-      exact hd.trans_le (half_gap_le_norm_sub_coe_of_mem_ball R hR hx a)
+      exact hd.trans_le (zI R hR hx a)
     dsimp [F, F']
     simpa only [Function.comp_def, id_eq, mul_one, inv_pow] using
       (hasDerivAt_inv hne).comp x
@@ -2160,7 +2160,7 @@ theorem integrable_circle_logKernel_prod {K : Set ℂ} (hK : IsCompact K)
     have hz : R < ‖circleMap 0 s p.1‖ := by
       simpa [norm_circleMap_zero, abs_of_pos hszero] using hs
     exact (sub_pos.mpr hz).trans_le
-      (norm_sub_coe_lower_bound R hR (circleMap 0 s p.1) p.2)
+      (qP R hR (circleMap 0 s p.1) p.2)
   have hcont : Continuous (fun p : ℝ × K =>
       Real.log ‖circleMap 0 s p.1 - (p.2 : ℂ)‖) := by
     apply Continuous.log (by fun_prop)
@@ -2189,7 +2189,7 @@ theorem continuousOn_logPotential_exterior {K : Set ℂ} (hK : IsCompact K)
     intro p
     apply ne_of_gt
     exact (sub_pos.mpr p.1.property).trans_le
-      (norm_sub_coe_lower_bound R hR (p.1 : ℂ) p.2)
+      (qP R hR (p.1 : ℂ) p.2)
   have hkernel : Continuous (Function.uncurry fun z : {z : ℂ // R < ‖z‖} => fun a : K =>
       Real.log ‖(z : ℂ) - (a : ℂ)‖) := by
     apply Continuous.log (by fun_prop)
@@ -2241,7 +2241,7 @@ theorem eqOn_sphere_of_le_of_circleAverage_eq {f g : ℂ → ℝ} {c : ℂ} {s :
   dsimp [d] at hdθ
   linarith
 
-theorem circleAverage_logPotential_eq_log_radius {K : Set ℂ} (hK : IsCompact K)
+theorem zm {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsProbabilityMeasure μ] (R s : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) (hs : R < s) :
     Real.circleAverage (logPotential μ) 0 s = Real.log s := by
@@ -2291,8 +2291,8 @@ theorem logPotential_eqOn_exterior_of_leOn {K E : Set ℂ}
   have heq := eqOn_sphere_of_le_of_circleAverage_eq hs0
     (hσcont.mono hsphere) (hμcont.mono hsphere)
     (fun w hw => hle w (hsphere hw))
-    (by rw [circleAverage_logPotential_eq_log_radius hE σ R s hRE hs,
-      circleAverage_logPotential_eq_log_radius hK μ R s hRK hs])
+    (by rw [zm hE σ R s hRE hs,
+      zm hK μ R s hRK hs])
   apply heq
   rw [Metric.mem_sphere, dist_zero_right]
 
@@ -2330,12 +2330,12 @@ theorem hasDerivAt_logNorm_line (z v a : ℂ) {t : ℝ}
   rw [hderiv] at hres
   exact hres
 
-theorem integrable_logKernel_of_norm_gt {K : Set ℂ} (hK : IsCompact K)
+theorem zB {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsFiniteMeasure μ] (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) {z : ℂ} (hz : R < ‖z‖) :
     Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  have hne := sub_coe_ne_zero_of_norm_gt R hR hz
+  have hne := qm R hR hz
   have hcont : Continuous (fun a : K => Real.log ‖z - (a : ℂ)‖) := by
     apply Continuous.log (by fun_prop)
     intro a
@@ -2343,7 +2343,7 @@ theorem integrable_logKernel_of_norm_gt {K : Set ℂ} (hK : IsCompact K)
   exact integrableOn_univ.mp
     (hcont.continuousOn.integrableOn_compact (isCompact_univ : IsCompact (Set.univ : Set K)))
 
-theorem half_gap_le_norm_line_sub_coe {K : Set ℂ} (R : ℝ)
+theorem zv {K : Set ℂ} (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) {z v : ℂ} (hv : ‖v‖ ≤ 1)
     {t : ℝ} (ht : t ∈ Metric.ball 0 ((‖z‖ - R) / 2)) (a : K) :
     (‖z‖ - R) / 2 ≤ ‖z + (t : ℂ) * v - (a : ℂ)‖ := by
@@ -2354,7 +2354,7 @@ theorem half_gap_le_norm_line_sub_coe {K : Set ℂ} (R : ℝ)
     exact (mul_le_of_le_one_right (abs_nonneg t) hv).trans_lt ht'
   have hreverse := norm_sub_norm_le z (-((t : ℂ) * v))
   simp only [norm_neg, sub_neg_eq_add] at hreverse
-  have hza := norm_sub_coe_lower_bound R hR (z + (t : ℂ) * v) a
+  have hza := qP R hR (z + (t : ℂ) * v) a
   linarith
 
 section PotentialIntegralDerivative
@@ -2381,17 +2381,17 @@ theorem hasDerivAt_logPotential_line {K : Set ℂ} (hK : IsCompact K)
     have hne : ∀ a : K, ‖z + (t : ℂ) * v - (a : ℂ)‖ ≠ 0 := by
       intro a
       apply ne_of_gt
-      exact hd.trans_le (half_gap_le_norm_line_sub_coe R hR hv ht a)
+      exact hd.trans_le (zv R hR hv ht a)
     exact ((by fun_prop : Continuous (fun a : K =>
       ‖z + (t : ℂ) * v - (a : ℂ)‖)).log hne).aestronglyMeasurable
   have hFint : Integrable (F 0) μ := by
     simpa only [F, Complex.ofReal_zero, zero_mul, add_zero] using
-      integrable_logKernel_of_norm_gt hK μ R hR hz
+      zB hK μ R hR hz
   have hF'meas : AEStronglyMeasurable (F' 0) μ := by
     have hne : ∀ a : K, ‖z - (a : ℂ)‖ ^ 2 ≠ 0 := by
       intro a
       exact pow_ne_zero 2 (norm_ne_zero_iff.mpr
-        (sub_coe_ne_zero_of_norm_gt R hR hz a))
+        (qm R hR hz a))
     have hcont : Continuous (fun a : K =>
         inner ℝ (z - (a : ℂ)) v / ‖z - (a : ℂ)‖ ^ 2) := by
       apply Continuous.div (by fun_prop) (by fun_prop) hne
@@ -2401,7 +2401,7 @@ theorem hasDerivAt_logPotential_line {K : Set ℂ} (hK : IsCompact K)
     filter_upwards with a t ht
     let w : ℂ := z + (t : ℂ) * v - (a : ℂ)
     have hlower : d ≤ ‖w‖ := by
-      exact half_gap_le_norm_line_sub_coe R hR hv ht a
+      exact zv R hR hv ht a
     have hwpos : 0 < ‖w‖ := hd.trans_le hlower
     have hinner : |inner ℝ w v| ≤ ‖w‖ := by
       calc
@@ -2422,7 +2422,7 @@ theorem hasDerivAt_logPotential_line {K : Set ℂ} (hK : IsCompact K)
     filter_upwards with a t ht
     have hne : z + (t : ℂ) * v - (a : ℂ) ≠ 0 := by
       apply norm_pos_iff.mp
-      exact hd.trans_le (half_gap_le_norm_line_sub_coe R hR hv ht a)
+      exact hd.trans_le (zv R hR hv ht a)
     simpa only [F, F'] using
       hasDerivAt_logNorm_line z v (a : ℂ) hne
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le
@@ -2460,7 +2460,7 @@ theorem integral_real_direction_eq_cauchy_re {K : Set ℂ} (hK : IsCompact K)
     _ = (∫ a : K, (z - (a : ℂ))⁻¹ ∂μ).re := by
       simpa using integral_re hint
 
-theorem integral_imaginary_direction_eq_neg_cauchy_im {K : Set ℂ}
+theorem zS {K : Set ℂ}
     (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ] (R : ℝ)
     (hR : ∀ a ∈ K, ‖a‖ ≤ R) {z : ℂ} (hz : R < ‖z‖) :
     (∫ a : K, (Complex.I * (starRingEnd ℂ) (z - (a : ℂ))).re /
@@ -2515,8 +2515,8 @@ theorem cauchyTransform_eqOn_exterior_of_logPotential_eq {K E : Set ℂ}
       integral_real_direction_eq_cauchy_re hK μ R hRK hz] at hre
     exact hre
   · have him := hderiv_eq Complex.I (by simp)
-    rw [integral_imaginary_direction_eq_neg_cauchy_im hE σ R hRE hz,
-      integral_imaginary_direction_eq_neg_cauchy_im hK μ R hRK hz] at him
+    rw [zS hE σ R hRE hz,
+      zS hK μ R hRK hz] at him
     linarith
 
 end Erdos1040
@@ -2528,7 +2528,7 @@ open MeasureTheory
 open Topology
 open Filter
 
-def HasAnalyticContinuationAt (f : ℂ → ℂ) (s : Set ℂ) (w : ℂ) : Prop :=
+def qW (f : ℂ → ℂ) (s : Set ℂ) (w : ℂ) : Prop :=
   ∃ g : ℂ → ℂ, AnalyticAt ℂ g w ∧ g =ᶠ[𝓝[s] w] f
 
 theorem hasAnalyticContinuationAt_fpowerSeries_of_cauchyTransform_eq_exterior
@@ -2542,7 +2542,7 @@ theorem hasAnalyticContinuationAt_fpowerSeries_of_cauchyTransform_eq_exterior
     (havoid : Disjoint E (segment ℝ z₀ w))
     (heq : EqOn (cauchyTransform σ) (cauchyTransform μ)
       {z : ℂ | R < ‖z‖}) :
-    HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+    qW (fun z => p.sum (z - z₀))
       (Metric.eball z₀ p.radius) w := by
   have hseg : segment ℝ z₀ w ⊆ Eᶜ := by
     intro z hzseg hzE
@@ -2619,7 +2619,7 @@ theorem cauchyTransform_segment_obstruction
     {z₀ w : ℂ} (hz₀ : R < ‖z₀‖)
     {p : FormalMultilinearSeries ℂ ℂ ℂ}
     (hp : HasFPowerSeriesAt (cauchyTransform μ) p z₀)
-    (hsingular : ¬HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+    (hsingular : ¬qW (fun z => p.sum (z - z₀))
       (Metric.eball z₀ p.radius) w)
     (havoid : Disjoint E (segment ℝ z₀ w)) :
     ¬EqOn (cauchyTransform σ) (cauchyTransform μ) {z : ℂ | R < ‖z‖} := by
@@ -2645,14 +2645,14 @@ local instance : StrictConvexSpace ℝ ℂ :=
       exact hxy
     exact hxy'
 
-def HasAnalyticExtensionAroundClosedBall (f : ℂ → ℂ) (z₀ : ℂ) (r : ℝ) : Prop :=
+def zJ (f : ℂ → ℂ) (z₀ : ℂ) (r : ℝ) : Prop :=
   ∃ g : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ Metric.closedBall z₀ r ⊆ U ∧
     AnalyticOnNhd ℂ g U ∧ EqOn g f (Metric.ball z₀ r)
 
 theorem not_hasAnalyticExtensionAroundClosedBall_of_radius_ne_top
     {p : FormalMultilinearSeries ℂ ℂ ℂ}
     (hpos : 0 < p.radius) (htop : p.radius ≠ ⊤) (z₀ : ℂ) :
-    ¬HasAnalyticExtensionAroundClosedBall
+    ¬zJ
       (fun z => p.sum (z - z₀)) z₀ p.radius.toReal := by
   rintro ⟨g, U, hUopen, hclosedU, hg, heq⟩
   have hrpos : 0 < p.radius.toReal := ENNReal.toReal_pos hpos.ne' htop
@@ -2702,7 +2702,7 @@ theorem exists_boundaryBallPatch_of_continuation
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {z₀ : ℂ}
     (htop : p.radius ≠ ⊤)
     (w : {w // w ∈ Metric.sphere z₀ p.radius.toReal})
-    (h : HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+    (h : qW (fun z => p.sum (z - z₀))
       (Metric.eball z₀ p.radius) w) :
     Nonempty (BoundaryBallPatch p z₀ w) := by
   obtain ⟨g, hga, hgeq⟩ := h
@@ -2801,9 +2801,9 @@ theorem hasAnalyticExtensionAroundClosedBall_of_boundary_continuations
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {z₀ : ℂ}
     (hpos : 0 < p.radius) (htop : p.radius ≠ ⊤)
     (hall : ∀ w ∈ Metric.sphere z₀ p.radius.toReal,
-      HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+      qW (fun z => p.sum (z - z₀))
         (Metric.eball z₀ p.radius) w) :
-    HasAnalyticExtensionAroundClosedBall
+    zJ
       (fun z => p.sum (z - z₀)) z₀ p.radius.toReal := by
   classical
   let I := {w // w ∈ Metric.sphere z₀ p.radius.toReal}
@@ -2878,9 +2878,9 @@ theorem hasAnalyticExtensionAroundClosedBall_of_boundary_continuations
 def BoundaryContinuationGluing (p : FormalMultilinearSeries ℂ ℂ ℂ)
     (z₀ : ℂ) : Prop :=
   (∀ w ∈ Metric.sphere z₀ p.radius.toReal,
-      HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+      qW (fun z => p.sum (z - z₀))
         (Metric.eball z₀ p.radius) w) →
-    HasAnalyticExtensionAroundClosedBall
+    zJ
       (fun z => p.sum (z - z₀)) z₀ p.radius.toReal
 
 theorem boundaryContinuationGluing_of_radius_ne_top
@@ -2896,11 +2896,11 @@ theorem exists_boundary_noncontinuation_of_gluing
     (hpos : 0 < p.radius) (htop : p.radius ≠ ⊤)
     (hglue : BoundaryContinuationGluing p z₀) :
     ∃ w ∈ Metric.sphere z₀ p.radius.toReal,
-      ¬HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+      ¬qW (fun z => p.sum (z - z₀))
         (Metric.eball z₀ p.radius) w := by
   by_contra hnone
   have hall : ∀ w ∈ Metric.sphere z₀ p.radius.toReal,
-      HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+      qW (fun z => p.sum (z - z₀))
         (Metric.eball z₀ p.radius) w := by
     intro w hw
     by_contra hwcont
@@ -2912,7 +2912,7 @@ def CauchyBoundarySingularity {K : Set ℂ} (μ : MeasureTheory.Measure K)
     (S : ℝ) : Prop :=
   ∃ z₀ : ℂ, ∃ p : FormalMultilinearSeries ℂ ℂ ℂ, ∃ w : ℂ,
     S < ‖z₀‖ ∧ HasFPowerSeriesAt (cauchyTransform μ) p z₀ ∧
-      ¬HasAnalyticContinuationAt (fun z => p.sum (z - z₀))
+      ¬qW (fun z => p.sum (z - z₀))
         (Metric.eball z₀ p.radius) w
 
 theorem cauchyBoundarySingularity_of_boundaryContinuationGluing
@@ -2956,7 +2956,7 @@ theorem continuous_truncatedLogEnergy {K : Set ℂ} (hK : IsCompact K) (M : ℝ)
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let f : C(K × K, ℝ) :=
     ⟨fun x => truncatedLogKernel M (x.1 : ℂ) (x.2 : ℂ),
-      (continuous_truncatedLogKernel M).comp
+      (qE M).comp
         ((continuous_subtype_val.comp continuous_fst).prodMk
           (continuous_subtype_val.comp continuous_snd))⟩
   have hprod : Continuous (fun μ : ProbabilityMeasure K => μ.prod μ) :=
@@ -2973,7 +2973,7 @@ theorem antitone_truncatedLogEnergy_nat {K : Set ℂ} (hK : IsCompact K)
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcont (r : ℝ) : Continuous (fun x : K × K =>
       truncatedLogKernel r (x.1 : ℂ) (x.2 : ℂ)) :=
-    (continuous_truncatedLogKernel r).comp
+    (qE r).comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   intro n m hnm
@@ -2984,12 +2984,12 @@ theorem antitone_truncatedLogEnergy_nat {K : Set ℂ} (hK : IsCompact K)
   · exact integrableOn_univ.mp <|
       (hcont (n : ℝ)).continuousOn.integrableOn_compact isCompact_univ
   · intro x
-    exact antitone_truncatedLogKernel_nat (x.1 : ℂ) (x.2 : ℂ) hnm
+    exact qQ (x.1 : ℂ) (x.2 : ℂ) hnm
 
 noncomputable def logEnergy {K : Set ℂ} (μ : ProbabilityMeasure K) : EReal :=
   ⨅ n : ℕ, (truncatedLogEnergy μ (n : ℝ) : EReal)
 
-def IsLogEquilibriumMeasure {K : Set ℂ} (μ : ProbabilityMeasure K) : Prop :=
+def qJ {K : Set ℂ} (μ : ProbabilityMeasure K) : Prop :=
   ∀ ν : ProbabilityMeasure K, logEnergy ν ≤ logEnergy μ
 
 theorem logEnergy_le_truncatedLogEnergy {K : Set ℂ} (μ : ProbabilityMeasure K)
@@ -3007,7 +3007,7 @@ theorem upperSemicontinuous_logEnergy {K : Set ℂ} (hK : IsCompact K) :
 
 theorem exists_logEnergy_maximizer {K : Set ℂ} (hK : IsCompact K)
     (hKne : K.Nonempty) :
-    ∃ μ : ProbabilityMeasure K, IsLogEquilibriumMeasure μ := by
+    ∃ μ : ProbabilityMeasure K, qJ μ := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let _ : Inhabited K := ⟨⟨Classical.choose hKne, Classical.choose_spec hKne⟩⟩
   have hupper := (upperSemicontinuous_logEnergy hK).upperSemicontinuousOn Set.univ
@@ -3061,7 +3061,7 @@ theorem truncatedLogEnergy_empiricalProbabilityMeasure
   let k : K × K → ℝ := fun x =>
     truncatedLogKernel M (x.1 : ℂ) (x.2 : ℂ)
   have hk : Continuous k :=
-    (continuous_truncatedLogKernel M).comp
+    (qE M).comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   have hkint : Integrable k ((μ : Measure K).prod (μ : Measure K)) :=
@@ -3075,14 +3075,14 @@ theorem truncatedLogEnergy_empiricalProbabilityMeasure
         (N : ℝ)⁻¹ * ∑ j : Fin N,
           truncatedLogKernel M (x : ℂ) (a j : ℂ) := by
     exact integral_empiricalProbabilityMeasure a _ <|
-      (continuous_truncatedLogKernel M).comp
+      (qE M).comp
         (continuous_const.prodMk continuous_subtype_val)
   simp_rw [hinner]
   have houter : Continuous (fun x : K =>
       (N : ℝ)⁻¹ * ∑ j : Fin N,
         truncatedLogKernel M (x : ℂ) (a j : ℂ)) := by
     exact continuous_const.mul <| continuous_finsetSum Finset.univ fun j _ =>
-      (continuous_truncatedLogKernel_left M (a j : ℂ)).comp continuous_subtype_val
+      (qd M (a j : ℂ)).comp continuous_subtype_val
   rw [integral_empiricalProbabilityMeasure a _ houter]
   rw [← Finset.mul_sum]
   ring
@@ -3092,7 +3092,7 @@ noncomputable def realDistanceProduct {K : Set ℂ} (n : ℕ)
   ∏ i : Fin (n + 2), ∏ j ∈ Finset.univ.filter (fun j => i < j),
     ‖(a i : ℂ) - (a j : ℂ)‖
 
-theorem distanceProduct_eq_ofReal_realDistanceProduct
+theorem zU
     {K : Set ℂ} (n : ℕ) (a : Fin (n + 2) → K) :
     distanceProduct n a = ENNReal.ofReal (realDistanceProduct n a) := by
   unfold distanceProduct realDistanceProduct
@@ -3119,7 +3119,7 @@ theorem continuous_realDistanceProduct_configuration
 theorem continuous_distanceProduct_configuration
     {K : Set ℂ} (n : ℕ) :
     Continuous (fun a : Fin (n + 2) → K => distanceProduct n a) := by
-  simp_rw [distanceProduct_eq_ofReal_realDistanceProduct]
+  simp_rw [zU]
   exact ENNReal.continuous_ofReal.comp
     (continuous_realDistanceProduct_configuration n)
 
@@ -3219,7 +3219,7 @@ theorem configurationLogSum_nonneg_of_one_le_distanceProduct
     {K : Set ℂ} {n : ℕ} {a : Fin (n + 2) → K}
     (h : 1 ≤ distanceProduct n a) : 0 ≤ configurationLogSum n a := by
   have hreal : 1 ≤ realDistanceProduct n a := by
-    rw [distanceProduct_eq_ofReal_realDistanceProduct, ENNReal.one_le_ofReal] at h
+    rw [zU, ENNReal.one_le_ofReal] at h
     exact h
   rw [← log_realDistanceProduct_eq_configurationLogSum
     (injective_of_one_le_distanceProduct h)]
@@ -3280,7 +3280,7 @@ theorem sum_pair_eq_sum_diag_add_two_mul_lt
         upper, s]
 
 @[simp]
-theorem truncatedLogKernel_self (M : ℝ) (z : ℂ) :
+theorem zw (M : ℝ) (z : ℂ) :
     truncatedLogKernel M z z = -M := by
   unfold truncatedLogKernel
   rw [sub_self, norm_zero, max_eq_right (Real.exp_pos (-M)).le, Real.log_exp]
@@ -3390,7 +3390,7 @@ theorem exists_logEquilibriumMeasure_nonnegative_energy
     {K : Set ℂ} (hK : IsCompact K) (hKne : K.Nonempty)
     (hdiam : 1 ≤ transfiniteDiameter K) :
     ∃ μ : ProbabilityMeasure K,
-      IsLogEquilibriumMeasure μ ∧ 0 ≤ logEnergy μ := by
+      qJ μ ∧ 0 ≤ logEnergy μ := by
   obtain ⟨ν, hν⟩ :=
     exists_probabilityMeasure_nonnegative_logEnergy hK hKne hdiam
   obtain ⟨μ, hμ⟩ := exists_logEnergy_maximizer hK hKne
@@ -3403,7 +3403,7 @@ namespace Erdos1040
 open Set Topology MeasureTheory Filter
 open scoped ENNReal
 
-theorem exists_uniform_upper_bound_truncatedLogKernel
+theorem zT
     {K : Set ℂ} (hK : IsCompact K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : ℝ), 0 ≤ M → ∀ x y : K,
       truncatedLogKernel M (x : ℂ) (y : ℂ) ≤ C := by
@@ -3411,7 +3411,7 @@ theorem exists_uniform_upper_bound_truncatedLogKernel
   let f : K × K → ℝ := fun p =>
     truncatedLogKernel 0 (p.1 : ℂ) (p.2 : ℂ)
   have hf : Continuous f :=
-    (continuous_truncatedLogKernel 0).comp
+    (qE 0).comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   obtain ⟨B, hB⟩ :=
@@ -3440,7 +3440,7 @@ theorem truncatedLogEnergy_le_of_atom
       truncatedLogEnergy μ M ≤
         C - (M + C) * (μ.toMeasure.real {a}) ^ 2 := by
   obtain ⟨C, hC, hupper⟩ :=
-    exists_uniform_upper_bound_truncatedLogKernel hK
+    zT hK
   refine ⟨C, hC, ?_⟩
   intro M hM
   let ν : ProbabilityMeasure (K × K) := μ.prod μ
@@ -3450,7 +3450,7 @@ theorem truncatedLogEnergy_le_of_atom
   have hS : MeasurableSet S :=
     (measurableSet_singleton a).prod (measurableSet_singleton a)
   have hfcont : Continuous f :=
-    (continuous_truncatedLogKernel M).comp
+    (qE M).comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   have hfint : Integrable f (ν : Measure (K × K)) := by
@@ -3461,7 +3461,7 @@ theorem truncatedLogEnergy_le_of_atom
     intro p hp
     have hpa : p.1 = a := (Set.mem_prod.mp hp).1
     have hpb : p.2 = a := (Set.mem_prod.mp hp).2
-    simp only [f, hpa, hpb, truncatedLogKernel_self]
+    simp only [f, hpa, hpb, zw]
   have hSint : ∫ p in S, f p ∂(ν : Measure (K × K)) =
       -M * (ν : Measure (K × K)).real S := by
     rw [setIntegral_congr_fun hS hSon, setIntegral_const]
@@ -3523,7 +3523,7 @@ theorem noAtoms_of_nonnegative_logEnergy
     exact EReal.coe_nonneg.mp (henergy.trans hle)
   exact (not_lt_of_ge hnonneg) ((hbound n (Nat.cast_nonneg n)).trans_lt hneg)
 
-theorem nullSingletonClass_of_nonnegative_logEnergy
+theorem qK
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (henergy : 0 ≤ logEnergy μ) : NullSingletonClass μ.toMeasure :=
   ⟨noAtoms_of_nonnegative_logEnergy hK μ henergy⟩
@@ -3532,12 +3532,12 @@ theorem exists_nonatomic_logEquilibriumMeasure_nonnegative_energy
     {K : Set ℂ} (hK : IsCompact K) (hKne : K.Nonempty)
     (hdiam : 1 ≤ transfiniteDiameter K) :
     ∃ μ : ProbabilityMeasure K,
-      IsLogEquilibriumMeasure μ ∧ 0 ≤ logEnergy μ ∧
+      qJ μ ∧ 0 ≤ logEnergy μ ∧
         NullSingletonClass μ.toMeasure := by
   obtain ⟨μ, hmax, henergy⟩ :=
     exists_logEquilibriumMeasure_nonnegative_energy hK hKne hdiam
   exact ⟨μ, hmax, henergy,
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy⟩
+    qK hK μ henergy⟩
 
 theorem measure_pairDiagonal_eq_zero
     {K : Set ℂ} (μ : Measure K) [IsFiniteMeasure μ]
@@ -3555,7 +3555,7 @@ theorem measure_pairDiagonal_eq_zero
   rw [hsection]
   exact measure_singleton x
 
-theorem integrable_logKernel_prod_of_nonnegative_logEnergy
+theorem qI
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (henergy : 0 ≤ logEnergy μ) :
     Integrable
@@ -3563,7 +3563,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
       (μ.prod μ : Measure (K × K)) := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
+    qK hK μ henergy
   let ν : ProbabilityMeasure (K × K) := μ.prod μ
   let D : Set (K × K) := {p | p.1 = p.2}
   have hDzero : (ν : Measure (K × K)) D = 0 := by
@@ -3573,7 +3573,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
     rw [ae_iff]
     simpa only [not_ne_iff] using hDzero
   obtain ⟨C, hC, hupper⟩ :=
-    exists_uniform_upper_bound_truncatedLogKernel hK
+    zT hK
   let f : ℕ → K × K → ℝ := fun n p =>
     truncatedLogKernel (n : ℝ) (p.1 : ℂ) (p.2 : ℂ)
   let g : ℕ → K × K → ℝ≥0∞ := fun n p => ENNReal.ofReal (C - f n p)
@@ -3581,7 +3581,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
     ENNReal.ofReal (C - Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
   have hfint (n : ℕ) : Integrable (f n) (ν : Measure (K × K)) := by
     exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel (n : ℝ)).comp
+      ((qE (n : ℝ)).comp
         ((continuous_subtype_val.comp continuous_fst).prodMk
           (continuous_subtype_val.comp continuous_snd))).continuousOn.integrableOn_compact
             isCompact_univ
@@ -3593,7 +3593,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
     filter_upwards with p
     intro n m hnm
     apply ENNReal.ofReal_mono
-    have hfanti := antitone_truncatedLogKernel_nat
+    have hfanti := qQ
       (p.1 : ℂ) (p.2 : ℂ) hnm
     dsimp only [g, f]
     linarith
@@ -3603,7 +3603,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
     have hpcoe : (p.1 : ℂ) ≠ (p.2 : ℂ) := fun h => hp (Subtype.ext h)
     dsimp only [g, G, f]
     exact ENNReal.continuous_ofReal.tendsto _ |>.comp
-      (tendsto_const_nhds.sub (tendsto_truncatedLogKernel_nat hpcoe))
+      (tendsto_const_nhds.sub (qR hpcoe))
   have hlim : Tendsto
       (fun n => ∫⁻ p, g n p ∂(ν : Measure (K × K))) atTop
       (𝓝 (∫⁻ p, G p ∂(ν : Measure (K × K)))) :=
@@ -3637,7 +3637,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
     · simp [gr, hp, hC]
     · have hpcoe : (p.1 : ℂ) ≠ (p.2 : ℂ) := fun h => hp (Subtype.ext h)
       have hlimit : Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖ ≤ C :=
-        le_of_tendsto' (tendsto_truncatedLogKernel_nat hpcoe)
+        le_of_tendsto' (qR hpcoe)
           (fun n => hupper n (Nat.cast_nonneg n) p.1 p.2)
       exact sub_nonneg.mpr hlimit
   have hgrmeas : AEStronglyMeasurable gr (ν : Measure (K × K)) := by
@@ -3662,7 +3662,7 @@ theorem integrable_logKernel_prod_of_nonnegative_logEnergy
   rw [hrecover]
   exact (integrable_const C).sub hgrint
 
-theorem logEnergy_eq_coe_integral_logKernel_of_integrable
+theorem zE
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     [NullSingletonClass μ.toMeasure]
     (hint : Integrable
@@ -3687,15 +3687,15 @@ theorem logEnergy_eq_coe_integral_logKernel_of_integrable
     · intro n
       let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
       exact integrableOn_univ.mp <|
-        ((continuous_truncatedLogKernel (n : ℝ)).comp
+        ((qE (n : ℝ)).comp
           ((continuous_subtype_val.comp continuous_fst).prodMk
             (continuous_subtype_val.comp continuous_snd))).continuousOn.integrableOn_compact
               isCompact_univ
     · exact hint
     · filter_upwards with p
-      exact antitone_truncatedLogKernel_nat (p.1 : ℂ) (p.2 : ℂ)
+      exact qQ (p.1 : ℂ) (p.2 : ℂ)
     · filter_upwards [hdiag] with p hp
-      exact tendsto_truncatedLogKernel_nat fun h => hp (Subtype.ext h)
+      exact qR fun h => hp (Subtype.ext h)
   have hereal : Tendsto
       (fun n : ℕ => (truncatedLogEnergy μ (n : ℝ) : EReal)) atTop
       (𝓝 (logEnergy μ)) := by
@@ -3716,15 +3716,15 @@ theorem logEnergy_eq_coe_integral_logKernel
       (∫ p : K × K, Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖
         ∂(μ.prod μ : Measure (K × K)) : ℝ) := by
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
-  exact logEnergy_eq_coe_integral_logKernel_of_integrable hK μ
-    (integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy)
+    qK hK μ henergy
+  exact zE hK μ
+    (qI hK μ henergy)
 
 theorem integrable_logPotential_on_support_of_nonnegative_logEnergy
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (henergy : 0 ≤ logEnergy μ) :
     Integrable (fun x : K => logPotential μ.toMeasure (x : ℂ)) μ.toMeasure := by
-  have hpair := integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+  have hpair := qI hK μ henergy
   have hsections := hpair.integral_prod_left
   unfold logPotential
   exact hsections
@@ -3738,7 +3738,7 @@ theorem integral_logPotential_eq_logEnergy_toReal
     Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖
   have hpair : Integrable f (μ.toMeasure.prod μ.toMeasure) := by
     simpa only [MeasureTheory.ProbabilityMeasure.toMeasure_prod] using
-      integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+      qI hK μ henergy
   have hfubini :
       ∫ p, f p ∂(μ.toMeasure.prod μ.toMeasure) =
         ∫ x : K, ∫ a : K, f (x, a) ∂μ.toMeasure ∂μ.toMeasure :=
@@ -3769,21 +3769,21 @@ theorem upperSemicontinuous_logPotentialE
   apply upperSemicontinuous_iInf
   intro n
   exact (continuous_coe_real_ereal.comp
-    (continuous_truncatedLogPotential hK μ (n : ℝ))).upperSemicontinuous
+    (qO hK μ (n : ℝ))).upperSemicontinuous
 
-theorem logPotentialE_le_truncatedLogPotential
+theorem zD
     {K : Set ℂ} (μ : Measure K) (z : ℂ) (n : ℕ) :
     logPotentialE μ z ≤ (truncatedLogPotential μ (n : ℝ) z : EReal) :=
   iInf_le _ n
 
-theorem exists_uniform_upper_bound_truncatedLogKernel_fixed
+theorem qz
     {K : Set ℂ} (hK : IsCompact K) (z : ℂ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : ℝ), 0 ≤ M → ∀ a : K,
       truncatedLogKernel M z (a : ℂ) ≤ C := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let f : K → ℝ := fun a => truncatedLogKernel 0 z (a : ℂ)
   have hf : Continuous f :=
-    (continuous_truncatedLogKernel 0).comp
+    (qE 0).comp
       (continuous_const.prodMk continuous_subtype_val)
   obtain ⟨B, hB⟩ :=
     (isCompact_univ : IsCompact (Set.univ : Set K)).exists_bound_of_continuousOn
@@ -3810,7 +3810,7 @@ theorem truncatedLogPotential_le_of_pointMass
       truncatedLogPotential μ.toMeasure M z ≤
         C - (M + C) * μ.toMeasure.real {a : K | (a : ℂ) = z} := by
   obtain ⟨C, hC, hupper⟩ :=
-    exists_uniform_upper_bound_truncatedLogKernel_fixed hK z
+    qz hK z
   refine ⟨C, hC, ?_⟩
   intro M hM
   let S : Set K := {a | (a : ℂ) = z}
@@ -3818,7 +3818,7 @@ theorem truncatedLogPotential_le_of_pointMass
   have hS : MeasurableSet S :=
     measurableSet_singleton z |>.preimage continuous_subtype_val.measurable
   have hfcont : Continuous f :=
-    (continuous_truncatedLogKernel M).comp
+    (qE M).comp
       (continuous_const.prodMk continuous_subtype_val)
   have hfint : Integrable f μ.toMeasure := by
     let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -3827,7 +3827,7 @@ theorem truncatedLogPotential_le_of_pointMass
   have hSon : EqOn f (fun _ => -M) S := by
     intro a ha
     have haz : (a : ℂ) = z := ha
-    simp only [f, haz, truncatedLogKernel_self]
+    simp only [f, haz, zw]
   have hSint : ∫ a in S, f a ∂μ.toMeasure =
       -M * μ.toMeasure.real S := by
     rw [setIntegral_congr_fun hS hSon, setIntegral_const]
@@ -3862,7 +3862,7 @@ theorem truncatedLogPotential_le_of_pointMass
       dsimp only [S]
       ring
 
-theorem measure_coe_eq_zero_of_le_logPotentialE
+theorem zp
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (z : ℂ) (b : ℝ) (hlower : (b : EReal) ≤ logPotentialE μ.toMeasure z) :
     μ.toMeasure {a : K | (a : ℂ) = z} = 0 := by
@@ -3883,19 +3883,19 @@ theorem measure_coe_eq_zero_of_le_logPotentialE
     linarith
   have hl : b ≤ truncatedLogPotential μ.toMeasure (n : ℝ) z :=
     EReal.coe_le_coe_iff.mp <|
-      hlower.trans (logPotentialE_le_truncatedLogPotential μ.toMeasure z n)
+      hlower.trans (zD μ.toMeasure z n)
   exact (not_lt_of_ge hl) ((hbound n (Nat.cast_nonneg n)).trans_lt hlt)
 
-theorem integrable_logKernel_of_le_logPotentialE
+theorem qf
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (z : ℂ) (b : ℝ) (hlower : (b : EReal) ≤ logPotentialE μ.toMeasure z) :
     Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ.toMeasure := by
-  have hdiagzero := measure_coe_eq_zero_of_le_logPotentialE hK μ z b hlower
+  have hdiagzero := zp hK μ z b hlower
   have hne : ∀ᵐ a : K ∂μ.toMeasure, (a : ℂ) ≠ z := by
     rw [ae_iff]
     simpa only [not_ne_iff] using hdiagzero
   obtain ⟨C, hC, hupper⟩ :=
-    exists_uniform_upper_bound_truncatedLogKernel_fixed hK z
+    qz hK z
   let f : ℕ → K → ℝ := fun n a =>
     truncatedLogKernel (n : ℝ) z (a : ℂ)
   let g : ℕ → K → ℝ≥0∞ := fun n a => ENNReal.ofReal (C - f n a)
@@ -3904,7 +3904,7 @@ theorem integrable_logKernel_of_le_logPotentialE
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hfint (n : ℕ) : Integrable (f n) μ.toMeasure :=
     integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel (n : ℝ)).comp
+      ((qE (n : ℝ)).comp
         (continuous_const.prodMk continuous_subtype_val)).continuousOn.integrableOn_compact
           isCompact_univ
   have hgmeas (n : ℕ) : AEMeasurable (g n) μ.toMeasure := by
@@ -3914,7 +3914,7 @@ theorem integrable_logKernel_of_le_logPotentialE
     filter_upwards with a
     intro n m hnm
     apply ENNReal.ofReal_mono
-    have hfanti := antitone_truncatedLogKernel_nat z (a : ℂ) hnm
+    have hfanti := qQ z (a : ℂ) hnm
     dsimp only [g, f]
     linarith
   have hgtend : ∀ᵐ a : K ∂μ.toMeasure,
@@ -3922,7 +3922,7 @@ theorem integrable_logKernel_of_le_logPotentialE
     filter_upwards [hne] with a ha
     dsimp only [g, G, f]
     exact ENNReal.continuous_ofReal.tendsto _ |>.comp
-      (tendsto_const_nhds.sub (tendsto_truncatedLogKernel_nat (Ne.symm ha)))
+      (tendsto_const_nhds.sub (qR (Ne.symm ha)))
   have hlim : Tendsto (fun n => ∫⁻ a, g n a ∂μ.toMeasure) atTop
       (𝓝 (∫⁻ a, G a ∂μ.toMeasure)) :=
     lintegral_tendsto_of_tendsto_of_monotone hgmeas hgmono hgtend
@@ -3944,7 +3944,7 @@ theorem integrable_logKernel_of_le_logPotentialE
     apply ENNReal.ofReal_mono
     have hl : b ≤ truncatedLogPotential μ.toMeasure (n : ℝ) z :=
       EReal.coe_le_coe_iff.mp <|
-        hlower.trans (logPotentialE_le_truncatedLogPotential μ.toMeasure z n)
+        hlower.trans (zD μ.toMeasure z n)
     linarith
   have hGfinite : ∫⁻ a, G a ∂μ.toMeasure < ∞ :=
     (le_of_tendsto' hlim hbound).trans_lt ENNReal.ofReal_lt_top
@@ -3954,7 +3954,7 @@ theorem integrable_logKernel_of_le_logPotentialE
     by_cases ha : (a : ℂ) = z
     · simp [gr, ha, hC]
     · have hlimit : Real.log ‖z - (a : ℂ)‖ ≤ C :=
-        le_of_tendsto' (tendsto_truncatedLogKernel_nat (Ne.symm ha))
+        le_of_tendsto' (qR (Ne.symm ha))
           (fun n => hupper n (Nat.cast_nonneg n) a)
       exact sub_nonneg.mpr hlimit
   have hgrmeas : AEStronglyMeasurable gr μ.toMeasure := by
@@ -3979,7 +3979,7 @@ theorem integrable_logKernel_of_le_logPotentialE
   rw [hrecover]
   exact (integrable_const C).sub hgrint
 
-theorem logPotentialE_eq_coe_logPotential_of_integrable
+theorem qL
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (z : ℂ) (hint : Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ)
     (hdiag : ∀ᵐ a : K ∂μ, (a : ℂ) ≠ z) :
@@ -3992,35 +3992,35 @@ theorem logPotentialE_eq_coe_logPotential_of_integrable
     · intro n
       let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
       exact integrableOn_univ.mp <|
-        ((continuous_truncatedLogKernel_uncurry (K := K) (n : ℝ)).comp
+        ((qM (K := K) (n : ℝ)).comp
           (continuous_const.prodMk continuous_id)).continuousOn.integrableOn_compact
             isCompact_univ
     · exact hint
     · filter_upwards with a
-      exact antitone_truncatedLogKernel_nat z (a : ℂ)
+      exact qQ z (a : ℂ)
     · filter_upwards [hdiag] with a ha
-      exact tendsto_truncatedLogKernel_nat (Ne.symm ha)
+      exact qR (Ne.symm ha)
   have hereal : Tendsto
       (fun n : ℕ => (truncatedLogPotential μ (n : ℝ) z : EReal)) atTop
       (𝓝 (logPotentialE μ z)) := by
     unfold logPotentialE
     exact tendsto_atTop_iInf fun n m hnm =>
-      EReal.coe_le_coe_iff.mpr (antitone_truncatedLogPotential_nat hK μ z hnm)
+      EReal.coe_le_coe_iff.mpr (qq hK μ z hnm)
   have hcoereal : Tendsto
       (fun n : ℕ => (truncatedLogPotential μ (n : ℝ) z : EReal)) atTop
       (𝓝 (logPotential μ z : EReal)) :=
     continuous_coe_real_ereal.continuousAt.tendsto.comp hreal
   exact (tendsto_nhds_unique hereal hcoereal)
 
-theorem logPotentialE_eq_coe_logPotential_of_le
+theorem qi
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (z : ℂ) (b : ℝ) (hlower : (b : EReal) ≤ logPotentialE μ.toMeasure z) :
     logPotentialE μ.toMeasure z = (logPotential μ.toMeasure z : EReal) := by
-  apply logPotentialE_eq_coe_logPotential_of_integrable hK μ.toMeasure z
-    (integrable_logKernel_of_le_logPotentialE hK μ z b hlower)
+  apply qL hK μ.toMeasure z
+    (qf hK μ z b hlower)
   rw [ae_iff]
   simpa only [not_ne_iff] using
-    measure_coe_eq_zero_of_le_logPotentialE hK μ z b hlower
+    zp hK μ z b hlower
 
 end Erdos1040
 
@@ -4192,13 +4192,13 @@ theorem circleAverage_logKernel_eq_of_radius_le_norm
     (norm_sub_pos_iff.mp hnorm)]
   exact max_eq_right (Real.log_le_log hR hout)
 
-theorem neg_le_circleAverage_truncatedLogKernel
+theorem zo
     (M : ℝ) (c a : ℂ) (R : ℝ) :
     -M ≤ Real.circleAverage (fun z : ℂ => truncatedLogKernel M z a) c R := by
   rw [← Real.circleAverage_const (-M) c R]
   apply Real.circleAverage_mono (circleIntegrable_const (-M) c R)
     (by
-      exact ((continuous_truncatedLogKernel_left M a).comp
+      exact ((qd M a).comp
         (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi))
   intro z _hz
   unfold truncatedLogKernel
@@ -4223,13 +4223,13 @@ theorem circleAverage_logKernel_le_truncatedLogKernel
       (circleIntegrable_log_norm_sub_const R)
   have htrint : CircleIntegrable
       (fun z : ℂ => truncatedLogKernel M z a) c R :=
-    ((continuous_truncatedLogKernel_left M a).comp
+    ((qd M a).comp
       (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi)
   rw [← Real.circleAverage_congr_codiscreteWithin hgf hR.ne']
   apply Real.circleAverage_mono hgint htrint
   intro z _hz
   by_cases hza : z = a
-  · simp [g, hza, truncatedLogKernel_self]
+  · simp [g, hza, zw]
   · change (if z = a then -M else Real.log ‖z - a‖) ≤
       truncatedLogKernel M z a
     split
@@ -4242,18 +4242,18 @@ theorem truncatedLogKernel_le_circleAverage
     truncatedLogKernel M c a ≤
       Real.circleAverage (fun z : ℂ => truncatedLogKernel M z a) c R := by
   by_cases hca : c = a
-  · rw [hca, truncatedLogKernel_self]
-    exact neg_le_circleAverage_truncatedLogKernel M a a R
+  · rw [hca, zw]
+    exact zo M a a R
   · by_cases hsmall : ‖c - a‖ ≤ Real.exp (-M)
     · unfold truncatedLogKernel
       rw [max_eq_right hsmall, Real.log_exp]
-      exact neg_le_circleAverage_truncatedLogKernel M c a R
+      exact zo M c a R
     · unfold truncatedLogKernel
       rw [max_eq_left (le_of_not_ge hsmall)]
       exact (logKernel_le_circleAverage_of_ne c a R hR hca).trans
         (circleAverage_logKernel_le_truncatedLogKernel M c a R hR)
 
-theorem integrable_circle_truncatedLogKernel_prod
+theorem qr
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (M : ℝ) (c : ℂ) (R : ℝ) :
     Integrable
@@ -4263,7 +4263,7 @@ theorem integrable_circle_truncatedLogKernel_prod
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcont : Continuous (fun p : ℝ × K =>
       truncatedLogKernel M (circleMap c R p.1) (p.2 : ℂ)) :=
-    (continuous_truncatedLogKernel M).comp
+    (qE M).comp
       ((continuous_circleMap c R).comp continuous_fst |>.prodMk
         (continuous_subtype_val.comp continuous_snd))
   have hintIcc : IntegrableOn (fun p : ℝ × K =>
@@ -4279,7 +4279,7 @@ theorem integrable_circle_truncatedLogKernel_prod
   rw [IntegrableOn, ← Measure.restrict_prod_eq_prod_univ] at hint
   exact hint
 
-theorem integrable_circle_logKernel_prod_general
+theorem zk
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (c : ℂ) (R : ℝ) (hR : 0 < R) :
     Integrable
@@ -4299,7 +4299,7 @@ theorem integrable_circle_logKernel_prod_general
       (Function.uncurry fun θ : ℝ => fun a : K =>
         truncatedLogKernel 0 (circleMap c R θ) (a : ℂ))
       ((volume.restrict (uIoc 0 (2 * Real.pi))).prod μ)
-    exact integrable_circle_truncatedLogKernel_prod hK μ 0 c R
+    exact qr hK μ 0 c R
   have hPsections : Integrable (fun a : K => ∫ θ : ℝ, P (θ, a) ∂ν) μ :=
     hPint.integral_prod_right
   let B : K → ℝ := fun a =>
@@ -4343,7 +4343,7 @@ theorem integrable_circle_logKernel_prod_general
       change IntegrableOn
         (fun θ : ℝ => truncatedLogKernel 0 (circleMap c R θ) (a : ℂ))
         (uIoc 0 (2 * Real.pi)) volume
-      exact (((continuous_truncatedLogKernel_left 0 (a : ℂ)).comp
+      exact (((qd 0 (a : ℂ)).comp
         (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi)).def'
     have hpoint : (fun θ : ℝ => ‖F (θ, a)‖) =
         fun θ => 2 * P (θ, a) - F (θ, a) := by
@@ -4376,11 +4376,11 @@ theorem integrable_circle_logKernel_prod_general
       hPsections.const_mul 2 |>.sub hBint
     exact hright.congr (ae_of_all _ fun a => (hnormEq a).symm)
 
-theorem circleIntegrable_logPotential_general
+theorem zG
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (c : ℂ) (R : ℝ) (hR : 0 < R) :
     CircleIntegrable (logPotential μ) c R := by
-  have hprod := integrable_circle_logKernel_prod_general hK μ c R hR
+  have hprod := zk hK μ c R hR
   rw [CircleIntegrable, intervalIntegrable_iff]
   change Integrable
     (fun θ : ℝ => ∫ a : K,
@@ -4395,7 +4395,7 @@ theorem tendsto_circleAverage_truncatedLogPotential_nat
       Real.circleAverage (truncatedLogPotential μ (n : ℝ)) c R)
       atTop (𝓝 (Real.circleAverage (logPotential μ) c R)) := by
   let ν : Measure ℝ := volume.restrict (uIoc 0 (2 * Real.pi))
-  have hprod := integrable_circle_logKernel_prod_general hK μ c R hR
+  have hprod := zk hK μ c R hR
   have hsections : ∀ᵐ θ : ℝ ∂ν,
       Integrable (fun a : K =>
         Real.log ‖circleMap c R θ - (a : ℂ)‖) μ := by
@@ -4442,7 +4442,7 @@ theorem tendsto_circleAverage_truncatedLogPotential_nat
     change IntegrableOn
       (fun θ : ℝ => truncatedLogPotential μ (n : ℝ) (circleMap c R θ))
       (uIoc 0 (2 * Real.pi)) volume
-    exact (((continuous_truncatedLogPotential hK μ (n : ℝ)).comp
+    exact (((qO hK μ (n : ℝ)).comp
       (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi)).def'
   have htarget : Integrable
       (fun θ : ℝ => logPotential μ (circleMap c R θ)) ν := by
@@ -4454,7 +4454,7 @@ theorem tendsto_circleAverage_truncatedLogPotential_nat
   have hanti : ∀ᵐ θ : ℝ ∂ν, Antitone (fun n : ℕ =>
       truncatedLogPotential μ (n : ℝ) (circleMap c R θ)) := by
     filter_upwards with θ
-    exact antitone_truncatedLogPotential_nat hK μ (circleMap c R θ)
+    exact qq hK μ (circleMap c R θ)
   have hint : Tendsto (fun n : ℕ => ∫ θ : ℝ,
       truncatedLogPotential μ (n : ℝ) (circleMap c R θ) ∂ν)
       atTop (𝓝 (∫ θ : ℝ, logPotential μ (circleMap c R θ) ∂ν)) :=
@@ -4474,7 +4474,7 @@ theorem circleAverage_truncatedLogPotential_eq_integral
     Real.circleAverage (truncatedLogPotential μ M) c R =
       ∫ a : K, Real.circleAverage
         (fun z : ℂ => truncatedLogKernel M z (a : ℂ)) c R ∂μ := by
-  have hswap := integrable_circle_truncatedLogKernel_prod hK μ M c R
+  have hswap := qr hK μ M c R
   unfold truncatedLogPotential
   rw [Real.circleAverage_def, intervalIntegral_integral_swap hswap]
   rw [← integral_smul]
@@ -4491,10 +4491,10 @@ theorem truncatedLogPotential_le_circleAverage
   have hleft : Integrable
       (fun a : K => truncatedLogKernel M c (a : ℂ)) μ :=
     integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel M).comp
+      ((qE M).comp
         (continuous_const.prodMk continuous_subtype_val)).continuousOn.integrableOn_compact
           isCompact_univ
-  have hswap := integrable_circle_truncatedLogKernel_prod hK μ M c R
+  have hswap := qr hK μ M c R
   have hinner : Integrable (fun a : K =>
       ∫ θ in 0..2 * Real.pi,
         truncatedLogKernel M (circleMap c R θ) (a : ℂ)) μ := by
@@ -4531,12 +4531,12 @@ theorem antitone_circleAverage_truncatedLogPotential_nat
       Real.circleAverage (truncatedLogPotential μ (n : ℝ)) c R) := by
   intro n m hnm
   apply Real.circleAverage_mono
-  · exact ((continuous_truncatedLogPotential hK μ (m : ℝ)).comp
+  · exact ((qO hK μ (m : ℝ)).comp
       (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi)
-  · exact ((continuous_truncatedLogPotential hK μ (n : ℝ)).comp
+  · exact ((qO hK μ (n : ℝ)).comp
       (continuous_circleMap c R)).intervalIntegrable 0 (2 * Real.pi)
   · intro z _hz
-    exact antitone_truncatedLogPotential_nat hK μ z hnm
+    exact qq hK μ z hnm
 
 theorem regularizedCircleMeanE_eq_coe_circleAverage
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
@@ -4877,7 +4877,7 @@ theorem integrable_logKernel_prod_perturbProbabilityMeasure
   simpa only [ENNReal.toReal_mul, d,
     ENNReal.toReal_ofReal (hpos _), smul_eq_mul] using hweighted
 
-theorem integral_logKernel_perturbProbabilityMeasure_eq
+theorem zN
     {K : Set ℂ} (μ : ProbabilityMeasure K)
     (hbase : Integrable
       (fun p : K × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
@@ -4980,9 +4980,9 @@ theorem integral_logKernel_perturbProbabilityMeasure_eq
   simp only [integral_const_mul, hswap]
   ring
 
-theorem integral_logKernel_perturbProbabilityMeasure_le
+theorem zM
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ)
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ)
     (f : K → ℝ) (hfmeas : Measurable f)
     (hfbound : ∃ C : ℝ, ∀ a, |f a| ≤ C)
     (hf : Integrable f μ.toMeasure) (hmean : ∫ a, f a ∂μ.toMeasure = 0)
@@ -4997,7 +4997,7 @@ theorem integral_logKernel_perturbProbabilityMeasure_le
       (fun p : K × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (μ.toMeasure.prod μ.toMeasure) := by
     simpa only [MeasureTheory.ProbabilityMeasure.toMeasure_prod] using
-      integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+      qI hK μ henergy
   have hρint : Integrable
       (fun p : K × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (ρ.prod ρ : Measure (K × K)) := by
@@ -5005,19 +5005,19 @@ theorem integral_logKernel_perturbProbabilityMeasure_le
       integrable_logKernel_prod_perturbProbabilityMeasure μ hbase f hfmeas
         hfbound hf hmean t hpos
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
+    qK hK μ henergy
   let _ : NullSingletonClass ρ.toMeasure := by
     dsimp only [ρ, perturbProbabilityMeasure, perturbMeasure]
     exact nullSingletonClass_withDensity
       (μ := μ.toMeasure) (fun a => ENNReal.ofReal (1 + t * f a))
   have hle := hmax ρ
-  rw [logEnergy_eq_coe_integral_logKernel_of_integrable hK ρ hρint,
+  rw [zE hK ρ hρint,
     logEnergy_eq_coe_integral_logKernel hK μ henergy] at hle
   exact EReal.coe_le_coe_iff.mp hle
 
 theorem integral_fst_mul_logKernel_eq_zero_of_equilibrium
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ)
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ)
     (f : K → ℝ) (hfmeas : Measurable f)
     (hfbound : ∃ C : ℝ, ∀ a, |f a| ≤ C)
     (hf : Integrable f μ.toMeasure) (hmean : ∫ a, f a ∂μ.toMeasure = 0) :
@@ -5065,20 +5065,20 @@ theorem integral_fst_mul_logKernel_eq_zero_of_equilibrium
       (fun p : K × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (μ.toMeasure.prod μ.toMeasure) := by
     simpa only [MeasureTheory.ProbabilityMeasure.toMeasure_prod] using
-      integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+      qI hK μ henergy
   have hplus (n : ℕ) : 2 * J + δ n * Q ≤ 0 := by
-    have hle := integral_logKernel_perturbProbabilityMeasure_le
+    have hle := zM
       hK μ hmax henergy f hfmeas ⟨C, hC⟩ hf hmean (δ n) (hpos n)
-    have heq := integral_logKernel_perturbProbabilityMeasure_eq
+    have heq := zN
       μ hbase f hfmeas ⟨C, hC⟩ hf hmean (δ n) (hpos n)
     rw [heq] at hle
     dsimp only [J, Q]
     have ht := hδpos n
     nlinarith
   have hminus (n : ℕ) : -2 * J + δ n * Q ≤ 0 := by
-    have hle := integral_logKernel_perturbProbabilityMeasure_le
+    have hle := zM
       hK μ hmax henergy f hfmeas ⟨C, hC⟩ hf hmean (-δ n) (hneg n)
-    have heq := integral_logKernel_perturbProbabilityMeasure_eq
+    have heq := zN
       μ hbase f hfmeas ⟨C, hC⟩ hf hmean (-δ n) (hneg n)
     rw [heq] at hle
     dsimp only [J, Q]
@@ -5105,7 +5105,7 @@ theorem integral_fst_mul_logKernel_eq_zero_of_equilibrium
 
 theorem integral_mul_logPotential_eq_zero_of_equilibrium
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ)
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ)
     (f : K → ℝ) (hfmeas : Measurable f)
     (hfbound : ∃ C : ℝ, ∀ a, |f a| ≤ C)
     (hf : Integrable f μ.toMeasure) (hmean : ∫ a, f a ∂μ.toMeasure = 0) :
@@ -5115,7 +5115,7 @@ theorem integral_mul_logPotential_eq_zero_of_equilibrium
     Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖
   have hbase : Integrable k (μ.toMeasure.prod μ.toMeasure) := by
     simpa only [k, MeasureTheory.ProbabilityMeasure.toMeasure_prod] using
-      integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+      qI hK μ henergy
   have hweighted : Integrable (fun p : K × K => f p.1 * k p)
       (μ.toMeasure.prod μ.toMeasure) := by
     have hmul := hbase.mul_bdd
@@ -5139,11 +5139,11 @@ theorem integral_mul_logPotential_eq_zero_of_equilibrium
 
 theorem ae_logPotential_eq_logEnergy_toReal_of_equilibrium
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ) :
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ) :
     (fun a : K => logPotential μ.toMeasure (a : ℂ)) =ᵐ[μ.toMeasure]
       (fun _ => (logEnergy μ).toReal) := by
   have hg := integrable_logPotential_on_support_of_nonnegative_logEnergy hK μ henergy
-  have hae := ae_eq_integral_of_bounded_meanZero_orthogonal μ.toMeasure
+  have hae := zV μ.toMeasure
     (fun a : K => logPotential μ.toMeasure (a : ℂ)) hg (by
       intro f hfmeas hfbound hfmean
       obtain ⟨C, hC⟩ := hfbound
@@ -5161,17 +5161,17 @@ namespace Erdos1040
 
 open Set Topology MeasureTheory Filter
 
-def complexMeasureSupport {K : Set ℂ} (μ : Measure K) : Set ℂ :=
+def qg {K : Set ℂ} (μ : Measure K) : Set ℂ :=
   (fun a : K => (a : ℂ)) '' μ.support
 
 theorem isCompact_complexMeasureSupport
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) :
-    IsCompact (complexMeasureSupport μ) := by
+    IsCompact (qg μ) := by
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   exact μ.isClosed_support.isCompact.image continuous_subtype_val
 
 theorem mem_complexMeasureSupport {K : Set ℂ} (μ : Measure K)
-    {a : K} (ha : a ∈ μ.support) : (a : ℂ) ∈ complexMeasureSupport μ :=
+    {a : K} (ha : a ∈ μ.support) : (a : ℂ) ∈ qg μ :=
   ⟨a, ha, rfl⟩
 
 theorem le_of_ae_eq_of_mem_measureSupport_of_upperSemicontinuous
@@ -5196,31 +5196,31 @@ theorem le_of_ae_eq_of_mem_measureSupport_of_upperSemicontinuous
       exact hae
   exact (ne_of_gt hVpos) hVzero
 
-theorem ae_logPotentialE_eq_logEnergy_toReal_of_equilibrium
+theorem zA
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ) :
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ) :
     (fun a : K => logPotentialE μ.toMeasure (a : ℂ)) =ᵐ[μ.toMeasure]
       (fun _ => ((logEnergy μ).toReal : EReal)) := by
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
+    qK hK μ henergy
   have hpair : Integrable
       (fun p : K × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (μ.toMeasure.prod μ.toMeasure) := by
     simpa only [MeasureTheory.ProbabilityMeasure.toMeasure_prod] using
-      integrable_logKernel_prod_of_nonnegative_logEnergy hK μ henergy
+      qI hK μ henergy
   have hreal :=
     ae_logPotential_eq_logEnergy_toReal_of_equilibrium hK μ hmax henergy
   filter_upwards [hpair.prod_right_ae, hreal] with a hint ha
   calc
     logPotentialE μ.toMeasure (a : ℂ) =
         (logPotential μ.toMeasure (a : ℂ) : EReal) :=
-      logPotentialE_eq_coe_logPotential_of_integrable hK μ.toMeasure
+      qL hK μ.toMeasure
         (a : ℂ) hint (ae_subtype_coe_ne μ.toMeasure (a : ℂ))
     _ = ((logEnergy μ).toReal : EReal) := by rw [ha]
 
-theorem logEnergy_toReal_le_logPotentialE_on_measureSupport
+theorem qy
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ)
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ)
     {a : K} (ha : a ∈ μ.toMeasure.support) :
     ((logEnergy μ).toReal : EReal) ≤
       logPotentialE μ.toMeasure (a : ℂ) := by
@@ -5232,11 +5232,11 @@ theorem logEnergy_toReal_le_logPotentialE_on_measureSupport
       (logPotentialE μ.toMeasure ∘ fun a : K => (a : ℂ))
     exact (upperSemicontinuous_logPotentialE hK μ.toMeasure).comp
       continuous_subtype_val
-  · exact ae_logPotentialE_eq_logEnergy_toReal_of_equilibrium
+  · exact zA
       hK μ hmax henergy
   · exact ha
 
-theorem integrable_logKernel_of_ne_measureSupport
+theorem zh
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (hμ : μ ≠ 0) (z : ℂ)
     (hz : ∀ a : K, a ∈ μ.support → z ≠ (a : ℂ)) :
@@ -5258,7 +5258,7 @@ theorem integrable_logKernel_of_ne_measureSupport
   have htrunc : Integrable
       (fun a : K => truncatedLogKernel M z (a : ℂ)) μ :=
     integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel M).comp
+      ((qE M).comp
         (continuous_const.prodMk continuous_subtype_val)).continuousOn.integrableOn_compact
           isCompact_univ
   apply htrunc.congr
@@ -5331,7 +5331,7 @@ theorem circleAverage_logPotential_eq_of_measureSupport_separated
 theorem continuousOn_logPotential_compl_complexMeasureSupport
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (hμ : μ ≠ 0) :
-    ContinuousOn (logPotential μ) (complexMeasureSupport μ)ᶜ := by
+    ContinuousOn (logPotential μ) (qg μ)ᶜ := by
   intro z hz
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hScompact : IsCompact μ.support := μ.isClosed_support.isCompact
@@ -5368,13 +5368,13 @@ theorem continuousOn_logPotential_compl_complexMeasureSupport
     unfold truncatedLogKernel
     rw [max_eq_left]
     rwa [hfloor]
-  exact ((continuous_truncatedLogPotential hK μ M).continuousAt
+  exact ((qO hK μ M).continuousAt
     |>.congr_of_eventuallyEq hevent).continuousWithinAt
 
 theorem circleAverage_logPotential_eq_of_closedBall_subset_compl_support
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (c : ℂ) (R : ℝ) (hR : 0 < R)
-    (hclosed : Metric.closedBall c R ⊆ (complexMeasureSupport μ)ᶜ) :
+    (hclosed : Metric.closedBall c R ⊆ (qg μ)ᶜ) :
     Real.circleAverage (logPotential μ) c R = logPotential μ c := by
   apply circleAverage_logPotential_eq_of_measureSupport_separated
     hK μ c R hR
@@ -5424,7 +5424,7 @@ theorem continuous_setIntegral_truncatedLogKernel
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   apply continuous_parametric_integral_of_continuous
     (μ := μ) (s := S)
-  · exact continuous_truncatedLogKernel_uncurry M
+  · exact qM M
   · exact hS.isCompact
 
 theorem exists_isOpen_measureReal_lt_of_singleton_null
@@ -5441,12 +5441,12 @@ theorem exists_isOpen_measureReal_lt_of_singleton_null
     ENNReal.ofReal_ne_top).mpr hVmeasure
   simpa [Measure.real, ENNReal.toReal_ofReal hε.le] using hto
 
-theorem logPotential_lower_of_le_logPotentialE
+theorem zt
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
     (z : ℂ) (m : ℝ)
     (hlower : (m : EReal) ≤ logPotentialE μ.toMeasure z) :
     m ≤ logPotential μ.toMeasure z := by
-  have heq := logPotentialE_eq_coe_logPotential_of_le hK μ z m hlower
+  have heq := qi hK μ z m hlower
   rw [heq] at hlower
   exact EReal.coe_le_coe_iff.mp hlower
 
@@ -5514,10 +5514,10 @@ theorem eventually_logPotential_lower_at_measureSupport
     exact one_ne_zero hzero_univ
   filter_upwards [Metric.ball_mem_nhds (x : ℂ) hρ] with z hz
   have hzxρ : dist z (x : ℂ) < ρ := Metric.mem_ball.mp hz
-  by_cases hzS : z ∈ complexMeasureSupport μ.toMeasure
+  by_cases hzS : z ∈ qg μ.toMeasure
   · rcases hzS with ⟨a, ha, rfl⟩
     have hma : m ≤ logPotential μ.toMeasure (a : ℂ) :=
-      logPotential_lower_of_le_logPotentialE hK μ (a : ℂ) m
+      zt hK μ (a : ℂ) m
         (hsupport a ha)
     linarith
   · obtain ⟨q, hq, hqmin⟩ :=
@@ -5562,11 +5562,11 @@ theorem eventually_logPotential_lower_at_measureSupport
       linarith
     have hqint : Integrable
         (fun a : K => Real.log ‖(q : ℂ) - (a : ℂ)‖) μ.toMeasure :=
-      integrable_logKernel_of_le_logPotentialE hK μ (q : ℂ) m
+      qf hK μ (q : ℂ) m
         (hsupport q hq)
     have hzint : Integrable
         (fun a : K => Real.log ‖z - (a : ℂ)‖) μ.toMeasure := by
-      apply integrable_logKernel_of_ne_measureSupport hK μ.toMeasure hμne z
+      apply zh hK μ.toMeasure hμne z
       intro a ha hza
       apply hzS
       exact ⟨a, ha, hza.symm⟩
@@ -5619,7 +5619,7 @@ theorem eventually_logPotential_lower_at_measureSupport
     have hqdecomp := integral_add_compl hVopen.measurableSet hqint
     have hzdecomp := integral_add_compl hVopen.measurableSet hzint
     have hqlower : m ≤ logPotential μ.toMeasure (q : ℂ) :=
-      logPotential_lower_of_le_logPotentialE hK μ (q : ℂ) m
+      zt hK μ (q : ℂ) m
         (hsupport q hq)
     unfold logPotential at hqlower
     rw [← hqdecomp] at hqlower
@@ -5633,7 +5633,7 @@ theorem exists_open_logPotential_lower_near_measureSupport
     (hsupport : ∀ q : K, q ∈ μ.toMeasure.support →
       (m : EReal) ≤ logPotentialE μ.toMeasure (q : ℂ))
     {δ : ℝ} (hδ : 0 < δ) :
-    ∃ O : Set ℂ, IsOpen O ∧ complexMeasureSupport μ.toMeasure ⊆ O ∧
+    ∃ O : Set ℂ, IsOpen O ∧ qg μ.toMeasure ⊆ O ∧
       ∀ z ∈ O, m - δ ≤ logPotential μ.toMeasure z := by
   let A : Set ℂ := {z | m - δ ≤ logPotential μ.toMeasure z}
   refine ⟨interior A, isOpen_interior, ?_, ?_⟩
@@ -5664,14 +5664,14 @@ theorem exists_logPotential_lower_at_infinity
   have hbound : ∀ a ∈ K, ‖a‖ ≤ B := by
     intro a ha
     simpa only [Metric.mem_closedBall, dist_zero_right] using hKB ha
-  have hint := integrable_logKernel_of_norm_gt hK μ B hbound hzB
+  have hint := zB hK μ B hbound hzB
   unfold logPotential
   calc
     m = ∫ _a : K, m ∂μ := by simp
     _ ≤ ∫ a : K, Real.log ‖z - (a : ℂ)‖ ∂μ := by
       apply integral_mono (integrable_const m) hint
       intro a
-      have hlower := norm_sub_coe_lower_bound B hbound z a
+      have hlower := qP B hbound z a
       have hexp : Real.exp m < ‖z - (a : ℂ)‖ := by linarith
       exact (by simpa only [Real.log_exp] using
         Real.log_lt_log (Real.exp_pos m) hexp :
@@ -5690,7 +5690,7 @@ theorem logPotential_lower_everywhere_of_measureSupport
     rw [hone_univ] at hzero_univ
     exact one_ne_zero hzero_univ
   apply global_minimum_principle_of_circleAverage
-    (S := complexMeasureSupport μ.toMeasure)
+    (S := qg μ.toMeasure)
     (f := logPotential μ.toMeasure) (m := m)
     (isCompact_complexMeasureSupport hK μ.toMeasure)
   · exact continuousOn_logPotential_compl_complexMeasureSupport
@@ -5703,16 +5703,16 @@ theorem logPotential_lower_everywhere_of_measureSupport
       hK μ m hsupport hδ
   · exact exists_logPotential_lower_at_infinity hK μ.toMeasure m
 
-theorem logEnergy_toReal_le_logPotential_of_equilibrium
+theorem zK
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ) :
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ) :
     ∀ z : ℂ, (logEnergy μ).toReal ≤ logPotential μ.toMeasure z := by
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
+    qK hK μ henergy
   apply logPotential_lower_everywhere_of_measureSupport hK μ
     (logEnergy μ).toReal
   intro q hq
-  exact logEnergy_toReal_le_logPotentialE_on_measureSupport
+  exact qy
     hK μ hmax henergy hq
 
 end Erdos1040
@@ -5749,7 +5749,7 @@ theorem ae_logPotentialE_eq_coe_logPotential_of_prod_integrable
       (z : ℂ) ≠ (a : ℂ) :=
     (Measure.ae_ae_comm hdiagMeas).mp hdiagLeft
   filter_upwards [hprod.prod_left_ae, hdiagRight] with a hint hdiag
-  apply logPotentialE_eq_coe_logPotential_of_integrable hE σ (a : ℂ)
+  apply qL hE σ (a : ℂ)
   · simpa only [norm_sub_rev] using hint
   · exact hdiag
 
@@ -5829,7 +5829,7 @@ theorem exists_logPotential_sub_truncatedLogPotential_lower_at_infinity
     linarith
   have hμint : Integrable
       (fun a : K => Real.log ‖z - (a : ℂ)‖) μ :=
-    integrable_logKernel_of_norm_gt hK μ B hKbound hrB
+    zB hK μ B hKbound hrB
   have hμlower : Real.log (r - B) ≤ logPotential μ z := by
     unfold logPotential
     calc
@@ -5837,14 +5837,14 @@ theorem exists_logPotential_sub_truncatedLogPotential_lower_at_infinity
       _ ≤ ∫ a : K, Real.log ‖z - (a : ℂ)‖ ∂μ := by
         apply integral_mono (integrable_const _) hμint
         intro a
-        have hlower := norm_sub_coe_lower_bound B hKbound z a
+        have hlower := qP B hKbound z a
         apply Real.log_le_log hgap
         simpa only [r] using hlower
   have hσint : Integrable
       (fun a : E => truncatedLogKernel M z (a : ℂ)) σ := by
     let _ : CompactSpace E := isCompact_iff_compactSpace.mp hE
     exact integrableOn_univ.mp <|
-      ((continuous_truncatedLogKernel M).comp
+      ((qE M).comp
         (continuous_const.prodMk continuous_subtype_val)).continuousOn.integrableOn_compact
           isCompact_univ
   have hσupper : truncatedLogPotential σ M z ≤ Real.log (r + B) := by
@@ -5854,7 +5854,7 @@ theorem exists_logPotential_sub_truncatedLogPotential_lower_at_infinity
           ∫ _a : E, Real.log (r + B) ∂σ := by
         apply integral_mono hσint (integrable_const _)
         intro a
-        have hlower := norm_sub_coe_lower_bound B hEbound z a
+        have hlower := qP B hEbound z a
         have hnormlower : Real.exp (-M) ≤ ‖z - (a : ℂ)‖ :=
           hfloor.trans (by simpa only [r] using hlower)
         have hnormupper : ‖z - (a : ℂ)‖ ≤ r + B := by
@@ -5872,7 +5872,7 @@ theorem exists_logPotential_sub_truncatedLogPotential_lower_at_infinity
       _ = Real.log (r + B) := by simp
   linarith
 
-theorem exists_logPotential_sub_logPotential_lower_at_infinity
+theorem qs
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) [IsProbabilityMeasure μ]
     (σ : Measure E) [IsProbabilityMeasure σ]
@@ -5896,7 +5896,7 @@ theorem exists_logPotential_sub_logPotential_lower_at_infinity
     unfold truncatedLogPotential logPotential
     apply integral_congr_ae
     filter_upwards [] with a
-    have hlower := norm_sub_coe_lower_bound B hEbound z a
+    have hlower := qP B hEbound z a
     have hone : 1 ≤ ‖z - (a : ℂ)‖ := by linarith
     unfold truncatedLogKernel
     rw [neg_zero, Real.exp_zero, max_eq_left hone]
@@ -6011,7 +6011,7 @@ theorem integrableOn_logKernel_closedBall_one (a : ℂ) :
   simpa [τ, Function.comp_def]
     using integrableOn_logNorm_closedBall_one
 
-theorem integrableOn_logKernel_closedBall (a : ℂ) (R : ℝ) :
+theorem zb (a : ℂ) (R : ℝ) :
     IntegrableOn (fun z : ℂ => Real.log ‖z - a‖)
       (Metric.closedBall a R) volume := by
   by_cases hR : R ≤ 1
@@ -6052,26 +6052,26 @@ theorem locallyIntegrable_logKernel (a : ℂ) :
   rw [locallyIntegrable_iff]
   intro K hK
   obtain ⟨R, hKR⟩ := hK.isBounded.subset_closedBall a
-  exact (integrableOn_logKernel_closedBall a R).mono_set hKR
+  exact (zb a R).mono_set hKR
 
-abbrev complexPlane : Opens ℂ := ⟨Set.univ, isOpen_univ⟩
+abbrev qA : Opens ℂ := ⟨Set.univ, isOpen_univ⟩
 
-noncomputable def logKernelDistribution (a : ℂ) : 𝓓'(complexPlane, ℝ) :=
+noncomputable def logKernelDistribution (a : ℂ) : 𝓓'(qA, ℝ) :=
   TestFunction.integralAgainstBilinCLM
     (ContinuousLinearMap.mul ℝ ℝ) volume (fun z : ℂ => Real.log ‖z - a‖)
 
-noncomputable def testFunctionLaplacian (φ : 𝓓(complexPlane, ℝ)) :
-    𝓓(complexPlane, ℝ) :=
+noncomputable def testFunctionLaplacian (φ : 𝓓(qA, ℝ)) :
+    𝓓(qA, ℝ) :=
   ∂_{(1 : ℂ)} (∂_{(1 : ℂ)} φ) +
     ∂_{Complex.I} (∂_{Complex.I} φ)
 
-noncomputable def distributionLaplacian (T : 𝓓'(complexPlane, ℝ)) :
-    𝓓'(complexPlane, ℝ) :=
+noncomputable def distributionLaplacian (T : 𝓓'(qA, ℝ)) :
+    𝓓'(qA, ℝ) :=
   ∂_{(1 : ℂ)} (∂_{(1 : ℂ)} T) +
     ∂_{Complex.I} (∂_{Complex.I} T)
 
-theorem distributionLaplacian_apply
-    (T : 𝓓'(complexPlane, ℝ)) (φ : 𝓓(complexPlane, ℝ)) :
+theorem qw
+    (T : 𝓓'(qA, ℝ)) (φ : 𝓓(qA, ℝ)) :
     distributionLaplacian T φ = T (testFunctionLaplacian φ) := by
   simp [distributionLaplacian, testFunctionLaplacian,
     Distribution.lineDerivOp_apply_apply]
@@ -6333,7 +6333,7 @@ theorem regularizedLogKernel_secondLineDeriv_sum
   field_simp
   ring
 
-theorem continuous_regularizedLogKernel {ε : ℝ} (hε : ε ≠ 0) :
+theorem qX {ε : ℝ} (hε : ε ≠ 0) :
     Continuous (regularizedLogKernel ε) := by
   have hden : ∀ z : ℂ, Complex.normSq z + ε ^ 2 ≠ 0 := by
     intro z
@@ -6344,7 +6344,7 @@ theorem continuous_regularizedLogKernel {ε : ℝ} (hε : ε ≠ 0) :
   ext z
   rfl
 
-theorem continuous_regularizedLogKernelLineDeriv
+theorem qu
     {ε : ℝ} (hε : ε ≠ 0) (v : ℂ) :
     Continuous (fun z => regularizedLogKernelLineDeriv ε z v) := by
   have hden : ∀ z : ℂ, Complex.normSq z + ε ^ 2 ≠ 0 := by
@@ -6358,7 +6358,7 @@ theorem continuous_regularizedLogKernelLineDeriv
   ext z
   rfl
 
-theorem continuous_regularizedLogKernelSecondLineDeriv
+theorem qk
     {ε : ℝ} (hε : ε ≠ 0) (v : ℂ) :
     Continuous (fun z => regularizedLogKernelSecondLineDeriv ε z v) := by
   have hden : ∀ z : ℂ, Complex.normSq z + ε ^ 2 ≠ 0 := by
@@ -6424,26 +6424,26 @@ theorem tendsto_regularizedLogKernel_inv (z : ℂ) (hz : z ≠ 0) :
   · rw [Complex.normSq_eq_norm_sq, Real.log_pow]
     ring
 
-theorem testFunction_hasLineDerivAt
-    (φ : TestFunction complexPlane ℝ ⊤) (z v : ℂ) :
+theorem qZ
+    (φ : TestFunction qA ℝ ⊤) (z v : ℂ) :
     HasLineDerivAt ℝ (φ : ℂ → ℝ)
-      ((TestFunction.lineDerivCLM ℝ v φ : TestFunction complexPlane ℝ ⊤) z) z v := by
+      ((TestFunction.lineDerivCLM ℝ v φ : TestFunction qA ℝ ⊤) z) z v := by
   have hd : DifferentiableAt ℝ (φ : ℂ → ℝ) z :=
     (φ.contDiff.differentiable (by simp)).differentiableAt
-  rw [show (TestFunction.lineDerivCLM ℝ v φ : TestFunction complexPlane ℝ ⊤) z =
+  rw [show (TestFunction.lineDerivCLM ℝ v φ : TestFunction qA ℝ ⊤) z =
       fderiv ℝ (φ : ℂ → ℝ) z v by
     rw [TestFunction.lineDerivCLM_apply_of_le (by simp), hd.lineDeriv_eq_fderiv]]
   exact hd.hasFDerivAt.hasLineDerivAt v
 
-theorem integrable_mul_testFunction_of_continuous
+theorem qB
     {f : ℂ → ℝ} (hf : Continuous f)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     Integrable (fun z => f z * φ z) volume := by
   exact (hf.mul φ.continuous).integrable_of_hasCompactSupport
     φ.hasCompactSupport.mul_left
 
 theorem integrable_logNorm_mul_testFunction
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     Integrable (fun z : ℂ => Real.log ‖z‖ * φ z) volume := by
   simpa only [sub_zero, smul_eq_mul] using
     (locallyIntegrable_logKernel 0).integrable_smul_right_of_hasCompactSupport
@@ -6451,54 +6451,54 @@ theorem integrable_logNorm_mul_testFunction
 
 theorem regularizedLogKernel_integrationByParts_once
     {ε : ℝ} (hε : ε ≠ 0) (v : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, regularizedLogKernel ε z *
         ((TestFunction.lineDerivCLM ℝ v φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) =
+          TestFunction qA ℝ ⊤) z) ∂volume) =
       -∫ z : ℂ, regularizedLogKernelLineDeriv ε z v * φ z ∂volume := by
   apply integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     (B := ContinuousLinearMap.mul ℝ ℝ) (v := v)
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelLineDeriv hε v) φ
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel hε)
+  · exact qB
+      (qu hε v) φ
+  · exact qB
+      (qX hε)
       (TestFunction.lineDerivCLM ℝ v φ)
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel hε) φ
+  · exact qB
+      (qX hε) φ
   · intro z _hz
     exact hasLineDerivAt_regularizedLogKernel hε z v
   · intro z _hz
-    exact testFunction_hasLineDerivAt φ z v
+    exact qZ φ z v
 
 theorem regularizedLogKernelLineDeriv_integrationByParts_once
     {ε : ℝ} (hε : ε ≠ 0) (v : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, regularizedLogKernelLineDeriv ε z v *
         ((TestFunction.lineDerivCLM ℝ v φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) =
+          TestFunction qA ℝ ⊤) z) ∂volume) =
       -∫ z : ℂ, regularizedLogKernelSecondLineDeriv ε z v * φ z ∂volume := by
   apply integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     (B := ContinuousLinearMap.mul ℝ ℝ) (v := v)
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelSecondLineDeriv hε v) φ
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelLineDeriv hε v)
+  · exact qB
+      (qk hε v) φ
+  · exact qB
+      (qu hε v)
       (TestFunction.lineDerivCLM ℝ v φ)
-  · exact integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelLineDeriv hε v) φ
+  · exact qB
+      (qu hε v) φ
   · intro z _hz
     exact hasLineDerivAt_regularizedLogKernelLineDeriv hε z v
   · intro z _hz
-    exact testFunction_hasLineDerivAt φ z v
+    exact qZ φ z v
 
-theorem regularizedLogKernel_integrationByParts_twice
+theorem zR
     {ε : ℝ} (hε : ε ≠ 0) (v : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, regularizedLogKernel ε z *
         ((TestFunction.lineDerivCLM ℝ v
           (TestFunction.lineDerivCLM ℝ v φ :
-            TestFunction complexPlane ℝ ⊤) :
-            TestFunction complexPlane ℝ ⊤) z) ∂volume) =
+            TestFunction qA ℝ ⊤) :
+            TestFunction qA ℝ ⊤) z) ∂volume) =
       ∫ z : ℂ, regularizedLogKernelSecondLineDeriv ε z v * φ z ∂volume := by
   rw [regularizedLogKernel_integrationByParts_once hε v
     (TestFunction.lineDerivCLM ℝ v φ)]
@@ -6507,34 +6507,34 @@ theorem regularizedLogKernel_integrationByParts_twice
 
 theorem integral_regularizedLogKernel_mul_laplacian
     {ε : ℝ} (hε : ε ≠ 0)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, regularizedLogKernel ε z * testFunctionLaplacian φ z ∂volume) =
       ∫ z : ℂ, planarLogMollifier ε z * φ z ∂volume := by
-  let D1 : TestFunction complexPlane ℝ ⊤ :=
+  let D1 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) φ
-  let D11 : TestFunction complexPlane ℝ ⊤ :=
+  let D11 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) D1
-  let DI : TestFunction complexPlane ℝ ⊤ :=
+  let DI : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I φ
-  let DII : TestFunction complexPlane ℝ ⊤ :=
+  let DII : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I DI
   have hlap (z : ℂ) : testFunctionLaplacian φ z = D11 z + DII z := by
     rw [testFunctionLaplacian]
     rfl
   have hregD11 : Integrable (fun z : ℂ => regularizedLogKernel ε z * D11 z) volume :=
-    integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel hε) D11
+    qB
+      (qX hε) D11
   have hregDII : Integrable (fun z : ℂ => regularizedLogKernel ε z * DII z) volume :=
-    integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel hε) DII
+    qB
+      (qX hε) DII
   have hsecond1 : Integrable (fun z : ℂ =>
       regularizedLogKernelSecondLineDeriv ε z 1 * φ z) volume :=
-    integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelSecondLineDeriv hε 1) φ
+    qB
+      (qk hε 1) φ
   have hsecondI : Integrable (fun z : ℂ =>
       regularizedLogKernelSecondLineDeriv ε z Complex.I * φ z) volume :=
-    integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernelSecondLineDeriv hε Complex.I) φ
+    qB
+      (qk hε Complex.I) φ
   calc
     (∫ z : ℂ, regularizedLogKernel ε z * testFunctionLaplacian φ z ∂volume) =
         ∫ z : ℂ, (regularizedLogKernel ε z * D11 z +
@@ -6550,12 +6550,12 @@ theorem integral_regularizedLogKernel_mul_laplacian
         ∫ z : ℂ, regularizedLogKernelSecondLineDeriv ε z Complex.I * φ z ∂volume := by
       rw [show D11 = TestFunction.lineDerivCLM ℝ (1 : ℂ)
           (TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-            TestFunction complexPlane ℝ ⊤) by rfl,
+            TestFunction qA ℝ ⊤) by rfl,
         show DII = TestFunction.lineDerivCLM ℝ Complex.I
           (TestFunction.lineDerivCLM ℝ Complex.I φ :
-            TestFunction complexPlane ℝ ⊤) by rfl,
-        regularizedLogKernel_integrationByParts_twice hε 1 φ,
-        regularizedLogKernel_integrationByParts_twice hε Complex.I φ]
+            TestFunction qA ℝ ⊤) by rfl,
+        zR hε 1 φ,
+        zR hε Complex.I φ]
     _ = ∫ z : ℂ, (regularizedLogKernelSecondLineDeriv ε z 1 * φ z +
         regularizedLogKernelSecondLineDeriv ε z Complex.I * φ z) ∂volume := by
       rw [integral_add hsecond1 hsecondI]
@@ -6565,7 +6565,7 @@ theorem integral_regularizedLogKernel_mul_laplacian
       rw [← add_mul, regularizedLogKernel_secondLineDeriv_sum hε]
 
 theorem tendsto_integral_regularizedLogKernel_inv_mul
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     Tendsto
       (fun c : ℝ => ∫ z : ℂ, regularizedLogKernel c⁻¹ z * φ z ∂volume)
       atTop (𝓝 (∫ z : ℂ, Real.log ‖z‖ * φ z ∂volume)) := by
@@ -6575,8 +6575,8 @@ theorem tendsto_integral_regularizedLogKernel_inv_mul
   have hlog : Integrable (fun z : ℂ => Real.log ‖z‖ * φ z) volume :=
     integrable_logNorm_mul_testFunction φ
   have hreg1 : Integrable (fun z : ℂ => regularizedLogKernel 1 z * φ z) volume :=
-    integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel one_ne_zero) φ
+    qB
+      (qX one_ne_zero) φ
   have hdiff : Integrable (fun z : ℂ =>
       (regularizedLogKernel 1 z - Real.log ‖z‖) * φ z) volume := by
     apply (hreg1.sub hlog).congr
@@ -6587,8 +6587,8 @@ theorem tendsto_integral_regularizedLogKernel_inv_mul
   apply tendsto_integral_filter_of_dominated_convergence bound
   · filter_upwards [Ici_mem_atTop (1 : ℝ)] with c hc
     have hcpos : 0 < c := lt_of_lt_of_le zero_lt_one hc
-    exact (integrable_mul_testFunction_of_continuous
-      (continuous_regularizedLogKernel (inv_ne_zero hcpos.ne')) φ).aestronglyMeasurable
+    exact (qB
+      (qX (inv_ne_zero hcpos.ne')) φ).aestronglyMeasurable
   · filter_upwards [Ici_mem_atTop (1 : ℝ)] with c hc
     filter_upwards [(volume : Measure ℂ).ae_ne (0 : ℂ)] with z hz
     have hcpos : 0 < c := lt_of_lt_of_le zero_lt_one hc
@@ -6627,7 +6627,7 @@ theorem tendsto_integral_regularizedLogKernel_inv_mul
     exact (tendsto_regularizedLogKernel_inv z hz).mul_const (φ z)
 
 theorem integral_logNorm_mul_testFunctionLaplacian
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, Real.log ‖z‖ * testFunctionLaplacian φ z ∂volume) =
       (2 * Real.pi) * φ 0 := by
   have hleft := tendsto_integral_regularizedLogKernel_inv_mul
@@ -6646,70 +6646,70 @@ theorem integral_logNorm_mul_testFunctionLaplacian
   exact tendsto_nhds_unique (hleft.congr' heq) hright
 
 noncomputable def translateTestFunction (a : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
-    TestFunction complexPlane ℝ ⊤ where
+    (φ : TestFunction qA ℝ ⊤) :
+    TestFunction qA ℝ ⊤ where
   toFun z := φ (z + a)
   contDiff' := φ.contDiff.comp (contDiff_id.add contDiff_const)
   hasCompactSupport' := φ.hasCompactSupport.comp_homeomorph (Homeomorph.addRight a)
   tsupport_subset' := subset_univ _
 
 @[simp] theorem translateTestFunction_apply (a z : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     translateTestFunction a φ z = φ (z + a) := rfl
 
 theorem lineDerivCLM_translateTestFunction_apply
-    (a z v : ℂ) (φ : TestFunction complexPlane ℝ ⊤) :
+    (a z v : ℂ) (φ : TestFunction qA ℝ ⊤) :
     (TestFunction.lineDerivCLM ℝ v (translateTestFunction a φ) :
-      TestFunction complexPlane ℝ ⊤) z =
+      TestFunction qA ℝ ⊤) z =
       (TestFunction.lineDerivCLM ℝ v φ :
-        TestFunction complexPlane ℝ ⊤) (z + a) := by
-  have hφ := testFunction_hasLineDerivAt φ (z + a) v
+        TestFunction qA ℝ ⊤) (z + a) := by
+  have hφ := qZ φ (z + a) v
   have hcomp : HasLineDerivAt ℝ (fun w : ℂ => φ (w + a))
       ((TestFunction.lineDerivCLM ℝ v φ :
-        TestFunction complexPlane ℝ ⊤) (z + a)) z v := by
+        TestFunction qA ℝ ⊤) (z + a)) z v := by
     rw [HasLineDerivAt] at hφ ⊢
     convert hφ using 1
     funext t
     apply congrArg φ
     module
-  exact (testFunction_hasLineDerivAt (translateTestFunction a φ) z v).unique hcomp
+  exact (qZ (translateTestFunction a φ) z v).unique hcomp
 
-theorem lineDerivCLM_translateTestFunction
-    (a v : ℂ) (φ : TestFunction complexPlane ℝ ⊤) :
+theorem qp
+    (a v : ℂ) (φ : TestFunction qA ℝ ⊤) :
     (TestFunction.lineDerivCLM ℝ v (translateTestFunction a φ) :
-      TestFunction complexPlane ℝ ⊤) =
+      TestFunction qA ℝ ⊤) =
       translateTestFunction a
         (TestFunction.lineDerivCLM ℝ v φ :
-          TestFunction complexPlane ℝ ⊤) := by
+          TestFunction qA ℝ ⊤) := by
   ext z
   exact lineDerivCLM_translateTestFunction_apply a z v φ
 
 theorem testFunctionLaplacian_translateTestFunction
-    (a z : ℂ) (φ : TestFunction complexPlane ℝ ⊤) :
+    (a z : ℂ) (φ : TestFunction qA ℝ ⊤) :
     testFunctionLaplacian (translateTestFunction a φ) z =
       testFunctionLaplacian φ (z + a) := by
   rw [testFunctionLaplacian, testFunctionLaplacian]
   change
     (TestFunction.lineDerivCLM ℝ (1 : ℂ)
       (TestFunction.lineDerivCLM ℝ (1 : ℂ) (translateTestFunction a φ) :
-        TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) z +
+        TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) z +
     (TestFunction.lineDerivCLM ℝ Complex.I
       (TestFunction.lineDerivCLM ℝ Complex.I (translateTestFunction a φ) :
-        TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) z = _
-  rw [lineDerivCLM_translateTestFunction a (1 : ℂ) φ]
-  rw [lineDerivCLM_translateTestFunction a (1 : ℂ)
+        TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) z = _
+  rw [qp a (1 : ℂ) φ]
+  rw [qp a (1 : ℂ)
     (TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-      TestFunction complexPlane ℝ ⊤)]
-  rw [lineDerivCLM_translateTestFunction a Complex.I φ]
-  rw [lineDerivCLM_translateTestFunction a Complex.I
+      TestFunction qA ℝ ⊤)]
+  rw [qp a Complex.I φ]
+  rw [qp a Complex.I
     (TestFunction.lineDerivCLM ℝ Complex.I φ :
-      TestFunction complexPlane ℝ ⊤)]
+      TestFunction qA ℝ ⊤)]
   rfl
 
 theorem integral_logKernel_mul_testFunctionLaplacian
-    (a : ℂ) (φ : TestFunction complexPlane ℝ ⊤) :
+    (a : ℂ) (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, Real.log ‖z - a‖ * testFunctionLaplacian φ z ∂volume) =
       (2 * Real.pi) * φ a := by
   have hmp : MeasurePreserving (fun z : ℂ => z + a) volume volume :=
@@ -6772,7 +6772,7 @@ theorem integral_closedBall_norm_logKernel_eq
       simpa [Metric.mem_closedBall] using hz
     simp only [Set.indicator_of_notMem hz, Set.indicator_of_notMem hza]
 
-theorem integrable_logKernel_compact_prod
+theorem za
     {K L : Set ℂ} (hK : IsCompact K) (hL : IsCompact L)
     (μ : Measure K) [IsFiniteMeasure μ] :
     Integrable (fun p : ℂ × K => Real.log ‖p.1 - (p.2 : ℂ)‖)
@@ -6810,13 +6810,13 @@ theorem integrable_logKernel_compact_prod
   apply (integrable_prod_iff' hmeas.aestronglyMeasurable).mpr
   constructor
   · filter_upwards [] with a
-    exact (integrableOn_logKernel_closedBall (a : ℂ) (2 * R)).mono_set (hLball a)
+    exact (zb (a : ℂ) (2 * R)).mono_set (hLball a)
   · apply Integrable.of_bound
       (hmeas.norm.integral_prod_left').aestronglyMeasurable C
     filter_upwards [] with a
     have hbig : IntegrableOn (fun z : ℂ => ‖Real.log ‖z - (a : ℂ)‖‖)
         (Metric.closedBall (a : ℂ) (2 * R)) volume :=
-      (integrableOn_logKernel_closedBall (a : ℂ) (2 * R)).norm
+      (zb (a : ℂ) (2 * R)).norm
     have hnonneg : 0 ≤ ∫ z : ℂ in L, ‖Real.log ‖z - (a : ℂ)‖‖ ∂volume :=
       integral_nonneg (fun _ => norm_nonneg _)
     rw [Real.norm_eq_abs, abs_of_nonneg hnonneg]
@@ -6831,40 +6831,40 @@ theorem integrable_logKernel_compact_prod
           exact hLball a hz
       _ = C := integral_closedBall_norm_logKernel_eq (a : ℂ) (2 * R)
 
-theorem locallyIntegrable_logPotential
+theorem qC
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ] :
     LocallyIntegrable (logPotential μ) volume := by
   rw [locallyIntegrable_iff]
   intro L hL
-  have hpair := integrable_logKernel_compact_prod hK hL μ
+  have hpair := za hK hL μ
   change Integrable
     (fun z : ℂ => ∫ a : K, Real.log ‖z - (a : ℂ)‖ ∂μ)
     (volume.restrict L)
   exact hpair.integral_prod_left
 
 noncomputable def logPotentialDistribution
-    {K : Set ℂ} (μ : Measure K) : 𝓓'(complexPlane, ℝ) :=
+    {K : Set ℂ} (μ : Measure K) : 𝓓'(qA, ℝ) :=
   TestFunction.integralAgainstBilinCLM
     (ContinuousLinearMap.mul ℝ ℝ) volume (logPotential μ)
 
-theorem logPotentialDistribution_apply
+theorem zF
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     logPotentialDistribution μ φ =
       ∫ z : ℂ, φ z * logPotential μ z ∂volume := by
   apply TestFunction.integralAgainstBilinCLM_eq_integral
   change LocallyIntegrableOn (logPotential μ) univ volume
-  exact (locallyIntegrable_logPotential hK μ).locallyIntegrableOn univ
+  exact (qC hK μ).locallyIntegrableOn univ
 
-theorem distributionLaplacian_logPotentialDistribution_apply
+theorem qS
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     distributionLaplacian (logPotentialDistribution μ) φ =
       (2 * Real.pi) * ∫ a : K, φ (a : ℂ) ∂μ := by
-  let ψ : TestFunction complexPlane ℝ ⊤ := testFunctionLaplacian φ
+  let ψ : TestFunction qA ℝ ⊤ := testFunctionLaplacian φ
   let L : Set ℂ := tsupport ψ
   have hL : IsCompact L := ψ.hasCompactSupport
-  have hkernel := integrable_logKernel_compact_prod hK hL μ
+  have hkernel := za hK hL μ
   have hψmeas : AEStronglyMeasurable (fun p : ℂ × K => ψ p.1)
       ((volume.restrict L).prod μ) := by
     fun_prop
@@ -6877,8 +6877,8 @@ theorem distributionLaplacian_logPotentialDistribution_apply
       (fun p : ℂ × K => ψ p.1 * Real.log ‖p.1 - (p.2 : ℂ)‖)
       ((volume.restrict L).prod μ) :=
     hkernel.bdd_mul hψmeas hψbound
-  rw [distributionLaplacian_apply,
-    logPotentialDistribution_apply hK μ]
+  rw [qw,
+    zF hK μ]
   change (∫ z : ℂ, ψ z * (∫ a : K,
     Real.log ‖z - (a : ℂ)‖ ∂μ) ∂volume) = _
   calc
@@ -6929,11 +6929,11 @@ noncomputable local instance positiveRealModule : Module ℝ ℝ :=
 noncomputable local instance positiveRealNormedSpace : NormedSpace ℝ ℝ :=
   RCLike.toInnerProductSpaceReal.toNormedSpace
 
-def IsPositiveDistribution (T : 𝓓'(complexPlane, ℝ)) : Prop :=
-  ∀ φ : TestFunction complexPlane ℝ ⊤, (∀ x, 0 ≤ φ x) → 0 ≤ T φ
+def qT (T : 𝓓'(qA, ℝ)) : Prop :=
+  ∀ φ : TestFunction qA ℝ ⊤, (∀ x, 0 ≤ φ x) → 0 ≤ T φ
 
 noncomputable def closedBallCutoff (R : ℝ) (hR : 0 < R) :
-    TestFunction complexPlane ℝ ⊤ :=
+    TestFunction qA ℝ ⊤ :=
   let χ : ContDiffBump (0 : ℂ) := ⟨R, R + 1, hR, lt_add_one R⟩
   ⟨χ, χ.contDiff, χ.hasCompactSupport, subset_univ _⟩
 
@@ -6946,9 +6946,9 @@ theorem closedBallCutoff_eq_one (R : ℝ) (hR : 0 < R)
     closedBallCutoff R hR x = 1 := by
   exact (⟨R, R + 1, hR, lt_add_one R⟩ : ContDiffBump (0 : ℂ)).one_of_mem_closedBall hx
 
-theorem IsPositiveDistribution.abs_apply_le_closedBall
-    {T : 𝓓'(complexPlane, ℝ)} (hT : IsPositiveDistribution T)
-    {R : ℝ} (hR : 0 < R) (φ : TestFunction complexPlane ℝ ⊤)
+theorem qT.abs_apply_le_closedBall
+    {T : 𝓓'(qA, ℝ)} (hT : qT T)
+    {R : ℝ} (hR : 0 < R) (φ : TestFunction qA ℝ ⊤)
     (hφ : tsupport φ ⊆ Metric.closedBall 0 R) :
     |T φ| ≤ T (closedBallCutoff R hR) * ‖(φ : BoundedContinuousFunction ℂ ℝ)‖ := by
   let χ := closedBallCutoff R hR
@@ -6997,16 +6997,16 @@ theorem IsPositiveDistribution.abs_apply_le_closedBall
 noncomputable def positiveApproxRadius (n : ℕ) : ℝ :=
   ((n : ℝ) + 1)⁻¹
 
-theorem positiveApproxRadius_pos (n : ℕ) : 0 < positiveApproxRadius n := by
+theorem qN (n : ℕ) : 0 < positiveApproxRadius n := by
   dsimp [positiveApproxRadius]
   positivity
 
-theorem positiveApproxRadius_le_one (n : ℕ) : positiveApproxRadius n ≤ 1 := by
+theorem qv (n : ℕ) : positiveApproxRadius n ≤ 1 := by
   dsimp [positiveApproxRadius]
   rw [inv_le_one₀ (by positivity)]
   norm_num
 
-theorem tendsto_positiveApproxRadius :
+theorem qV :
     Tendsto positiveApproxRadius atTop (𝓝 0) := by
   rw [show positiveApproxRadius = (fun n : ℕ => 1 / ((n : ℝ) + 1)) by
     funext n
@@ -7015,13 +7015,13 @@ theorem tendsto_positiveApproxRadius :
 
 noncomputable def positiveApproxBump (n : ℕ) : ContDiffBump (0 : ℂ) :=
   ⟨positiveApproxRadius n / 2, positiveApproxRadius n,
-    half_pos (positiveApproxRadius_pos n), half_lt_self (positiveApproxRadius_pos n)⟩
+    half_pos (qN n), half_lt_self (qN n)⟩
 
 @[simp] theorem positiveApproxBump_rOut (n : ℕ) :
     (positiveApproxBump n).rOut = positiveApproxRadius n := rfl
 
 noncomputable def mollifyCompactlySupported (f : C_c(ℂ, ℝ)) (n : ℕ) :
-    TestFunction complexPlane ℝ ⊤ := by
+    TestFunction qA ℝ ⊤ := by
   let ρ := positiveApproxBump n
   let g : ℂ → ℝ :=
     ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] (f : ℂ → ℝ)
@@ -7048,7 +7048,7 @@ theorem tendsto_mollifyCompactlySupported (f : C_c(ℂ, ℝ)) :
   have hfu : UniformContinuous f :=
     f.hasCompactSupport.uniformContinuous_of_continuous f.continuous
   rcases Metric.uniformContinuous_iff.mp hfu (ε / 2) (half_pos hε) with ⟨δ, hδ, hfδ⟩
-  have hr := tendsto_positiveApproxRadius.eventually (gt_mem_nhds hδ)
+  have hr := qV.eventually (gt_mem_nhds hδ)
   obtain ⟨N, hN⟩ := eventually_atTop.1 hr
   refine ⟨N, fun n hnN => ?_⟩
   have hn := hN n hnN
@@ -7070,7 +7070,7 @@ theorem tendsto_mollifyCompactlySupported (f : C_c(ℂ, ℝ)) :
   exact (positiveApproxBump n).dist_normed_convolution_le (μ := volume)
     f.continuous.aestronglyMeasurable hlocal
 
-theorem tsupport_mollifyCompactlySupported_subset_closedBall
+theorem qY
     (f : C_c(ℂ, ℝ)) {R : ℝ} (_hR : 0 ≤ R)
     (hf : tsupport f ⊆ Metric.closedBall 0 R) (n : ℕ) :
     tsupport (mollifyCompactlySupported f n) ⊆ Metric.closedBall 0 (1 + R) := by
@@ -7085,7 +7085,7 @@ theorem tsupport_mollifyCompactlySupported_subset_closedBall
       simpa [Metric.mem_closedBall] using hf hat
     have hb' : ‖b‖ ≤ 1 := by
       exact (le_of_lt (by simpa [Metric.mem_ball] using hb)).trans
-        (positiveApproxRadius_le_one n)
+        (qv n)
     rw [Metric.mem_closedBall, dist_zero_right]
     exact (norm_add_le a b).trans (by linarith)
   · exact Metric.isClosed_closedBall
@@ -7133,8 +7133,8 @@ theorem mollifyCompactlySupported_nonneg
   intro y
   exact mul_nonneg ((positiveApproxBump n).nonneg_normed (μ := volume) y) (hf (x - y))
 
-theorem IsPositiveDistribution.cauchySeq_mollify_apply
-    {T : 𝓓'(complexPlane, ℝ)} (hT : IsPositiveDistribution T)
+theorem qT.cauchySeq_mollify_apply
+    {T : 𝓓'(qA, ℝ)} (hT : qT T)
     (f : C_c(ℂ, ℝ)) :
     CauchySeq (fun n => T (mollifyCompactlySupported f n)) := by
   obtain ⟨R₀, hfR₀⟩ := f.hasCompactSupport.isBounded.subset_closedBall (0 : ℂ)
@@ -7156,15 +7156,15 @@ theorem IsPositiveDistribution.cauchySeq_mollify_apply
   have hsupp : tsupport (mollifyCompactlySupported f n - mollifyCompactlySupported f m) ⊆
       Metric.closedBall 0 (1 + R) :=
     (tsupport_sub _ _).trans (union_subset
-      (tsupport_mollifyCompactlySupported_subset_closedBall f hR hfR n)
-      (tsupport_mollifyCompactlySupported_subset_closedBall f hR hfR m))
+      (qY f hR hfR n)
+      (qY f hR hfR m))
   have hbound := hT.abs_apply_le_closedBall (by linarith : 0 < 1 + R)
     (mollifyCompactlySupported f n - mollifyCompactlySupported f m) hsupp
   have hdist := hN n hn m hm
   rw [Real.dist_eq, ← map_sub]
   have hnormeq :
       ‖((mollifyCompactlySupported f n - mollifyCompactlySupported f m :
-        TestFunction complexPlane ℝ ⊤) : BoundedContinuousFunction ℂ ℝ)‖ =
+        TestFunction qA ℝ ⊤) : BoundedContinuousFunction ℂ ℝ)‖ =
       dist (mollifyCompactlySupported f n : BoundedContinuousFunction ℂ ℝ)
         (mollifyCompactlySupported f m : BoundedContinuousFunction ℂ ℝ) := by
     rw [dist_eq_norm]
@@ -7185,7 +7185,7 @@ theorem IsPositiveDistribution.cauchySeq_mollify_apply
       field_simp
 
 noncomputable def positiveDistributionLinearMap
-    (T : 𝓓'(complexPlane, ℝ)) (hT : IsPositiveDistribution T) :
+    (T : 𝓓'(qA, ℝ)) (hT : qT T) :
     C_c(ℂ, ℝ) →ₗ[ℝ] ℝ where
   toFun f := limUnder atTop (fun n => T (mollifyCompactlySupported f n))
   map_add' f g := by
@@ -7206,14 +7206,14 @@ noncomputable def positiveDistributionLinearMap
     simp [smul_eq_mul]
 
 theorem positiveDistributionLinearMap_tendsto
-    (T : 𝓓'(complexPlane, ℝ)) (hT : IsPositiveDistribution T)
+    (T : 𝓓'(qA, ℝ)) (hT : qT T)
     (f : C_c(ℂ, ℝ)) :
     Tendsto (fun n => T (mollifyCompactlySupported f n)) atTop
       (𝓝 (positiveDistributionLinearMap T hT f)) :=
   (hT.cauchySeq_mollify_apply f).tendsto_limUnder
 
 theorem positiveDistributionLinearMap_nonneg
-    (T : 𝓓'(complexPlane, ℝ)) (hT : IsPositiveDistribution T)
+    (T : 𝓓'(qA, ℝ)) (hT : qT T)
     {f : C_c(ℂ, ℝ)} (hf : 0 ≤ f) :
     0 ≤ positiveDistributionLinearMap T hT f := by
   apply isClosed_Ici.mem_of_tendsto (positiveDistributionLinearMap_tendsto T hT f)
@@ -7221,21 +7221,21 @@ theorem positiveDistributionLinearMap_nonneg
     hT (mollifyCompactlySupported f n) (mollifyCompactlySupported_nonneg hf n)
 
 noncomputable def positiveDistributionPositiveLinearMap
-    (T : 𝓓'(complexPlane, ℝ)) (hT : IsPositiveDistribution T) :
+    (T : 𝓓'(qA, ℝ)) (hT : qT T) :
     C_c(ℂ, ℝ) →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀ (positiveDistributionLinearMap T hT)
     (fun _ hf => positiveDistributionLinearMap_nonneg T hT hf)
 
 noncomputable def testFunctionToCompactlySupported
-    (φ : TestFunction complexPlane ℝ ⊤) : C_c(ℂ, ℝ) :=
+    (φ : TestFunction qA ℝ ⊤) : C_c(ℂ, ℝ) :=
   ⟨⟨φ, φ.continuous⟩, φ.hasCompactSupport⟩
 
 @[simp] theorem testFunctionToCompactlySupported_apply
-    (φ : TestFunction complexPlane ℝ ⊤) (x : ℂ) :
+    (φ : TestFunction qA ℝ ⊤) (x : ℂ) :
     testFunctionToCompactlySupported φ x = φ x := rfl
 
 noncomputable def positiveDistributionMeasure
-    (T : 𝓓'(complexPlane, ℝ)) (hT : IsPositiveDistribution T) : Measure ℂ :=
+    (T : 𝓓'(qA, ℝ)) (hT : qT T) : Measure ℂ :=
   RealRMK.rieszMeasure (positiveDistributionPositiveLinearMap T hT)
 
 end Erdos1040
@@ -7254,7 +7254,7 @@ noncomputable local instance maximumRealModule : Module ℝ ℝ :=
 noncomputable local instance maximumRealNormedSpace : NormedSpace ℝ ℝ :=
   RCLike.toInnerProductSpaceReal.toNormedSpace
 
-theorem locallyIntegrable_max_real
+theorem zg
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [LocallyCompactSpace X]
     {μ : Measure X} {u v : X → ℝ}
     (hu : LocallyIntegrable u μ) (hv : LocallyIntegrable v μ) :
@@ -7280,18 +7280,18 @@ theorem locallyIntegrable_max_real
     rw [if_neg h, abs_of_nonneg (sub_nonneg.mpr h')]
     ring
 
-theorem locallyIntegrable_max_logPotential
+theorem zW
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) (σ : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure σ] :
     LocallyIntegrable
       (fun z => max (logPotential μ z) (logPotential σ z)) volume :=
-  locallyIntegrable_max_real
-    (locallyIntegrable_logPotential hK μ)
-    (locallyIntegrable_logPotential hE σ)
+  zg
+    (qC hK μ)
+    (qC hE σ)
 
 noncomputable def maxLogPotentialDistribution
     {K E : Set ℂ} (μ : Measure K) (σ : Measure E) :
-    𝓓'(complexPlane, ℝ) :=
+    𝓓'(qA, ℝ) :=
   TestFunction.integralAgainstBilinCLM
     (ContinuousLinearMap.mul ℝ ℝ) volume
     (fun z => max (logPotential μ z) (logPotential σ z))
@@ -7299,13 +7299,13 @@ noncomputable def maxLogPotentialDistribution
 theorem maxLogPotentialDistribution_apply
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) (σ : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure σ]
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     maxLogPotentialDistribution μ σ φ =
       ∫ z : ℂ, φ z * max (logPotential μ z) (logPotential σ z) ∂volume := by
   apply TestFunction.integralAgainstBilinCLM_eq_integral
   change LocallyIntegrableOn
     (fun z => max (logPotential μ z) (logPotential σ z)) univ volume
-  exact (locallyIntegrable_max_logPotential hK hE μ σ).locallyIntegrableOn univ
+  exact (zW hK hE μ σ).locallyIntegrableOn univ
 
 noncomputable def coordinateGradientSq (f : ℂ → ℝ) (x : ℂ) : ℝ :=
   (fderiv ℝ f x 1) ^ 2 + (fderiv ℝ f x Complex.I) ^ 2
@@ -7446,7 +7446,7 @@ theorem contDiff_regularizedAbs {δ : ℝ} (_hδ : 0 < δ) :
   have hlog := hsum.log hne
   convert! hlog.const_smul δ using 1
 
-theorem coordinateGradientSq_nonneg (f : ℂ → ℝ) (x : ℂ) :
+theorem zZ (f : ℂ → ℝ) (x : ℂ) :
     0 ≤ coordinateGradientSq f x := by
   exact add_nonneg (sq_nonneg _) (sq_nonneg _)
 
@@ -7501,7 +7501,7 @@ theorem laplacian_regularizedMaxFunction {δ : ℝ} (hδ : 0 < δ)
   simp only [Pi.sub_apply, smul_eq_mul]
   ring
 
-theorem laplacian_regularizedMaxFunction_nonneg {δ : ℝ} (hδ : 0 < δ)
+theorem zq {δ : ℝ} (hδ : 0 < δ)
     {u v : ℂ → ℝ} (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v)
     (huΔ : ∀ x, 0 ≤ Δ u x) (hvΔ : ∀ x, 0 ≤ Δ v x) (x : ℂ) :
     0 ≤ Δ (regularizedMaxFunction δ u v) x := by
@@ -7510,25 +7510,25 @@ theorem laplacian_regularizedMaxFunction_nonneg {δ : ℝ} (hδ : 0 < δ)
   have hr2 := regularizedAbsSecondDeriv_nonneg hδ (u x - v x)
   have hleft : 0 ≤ 1 + regularizedAbsDeriv δ (u x - v x) := by linarith [hr.1]
   have hright : 0 ≤ 1 - regularizedAbsDeriv δ (u x - v x) := by linarith [hr.2]
-  have hgradient := coordinateGradientSq_nonneg (u - v) x
+  have hgradient := zZ (u - v) x
   exact mul_nonneg (by norm_num) <|
     add_nonneg
       (add_nonneg (mul_nonneg hleft (huΔ x)) (mul_nonneg hright (hvΔ x)))
       (mul_nonneg hr2 hgradient)
 
 noncomputable def smoothByTestFunction
-    (ρ : TestFunction complexPlane ℝ ⊤) (u : ℂ → ℝ) : ℂ → ℝ :=
+    (ρ : TestFunction qA ℝ ⊤) (u : ℂ → ℝ) : ℂ → ℝ :=
   u ⋆[ContinuousLinearMap.mul ℝ ℝ, volume] (ρ : ℂ → ℝ)
 
-theorem contDiff_smoothByTestFunction
-    (ρ : TestFunction complexPlane ℝ ⊤) {u : ℂ → ℝ}
+theorem qF
+    (ρ : TestFunction qA ℝ ⊤) {u : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) :
     ContDiff ℝ (⊤ : ℕ∞) (smoothByTestFunction ρ u) := by
   exact ρ.hasCompactSupport.contDiff_convolution_right
     (ContinuousLinearMap.mul ℝ ℝ) hu ρ.contDiff
 
 theorem fderiv_smoothByTestFunction
-    (ρ : TestFunction complexPlane ℝ ⊤) {u : ℂ → ℝ}
+    (ρ : TestFunction qA ℝ ⊤) {u : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (x : ℂ) :
     fderiv ℝ (smoothByTestFunction ρ u) x =
       (u ⋆[(ContinuousLinearMap.mul ℝ ℝ).precompR ℂ, volume]
@@ -7538,12 +7538,12 @@ theorem fderiv_smoothByTestFunction
     (ρ.contDiff.of_le (by exact WithTop.coe_le_coe.mpr le_top)) x).fderiv
 
 theorem fderiv_smoothByTestFunction_apply
-    (ρ : TestFunction complexPlane ℝ ⊤) {u : ℂ → ℝ}
+    (ρ : TestFunction qA ℝ ⊤) {u : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (x v : ℂ) :
     fderiv ℝ (smoothByTestFunction ρ u) x v =
       ∫ y : ℂ, u y *
         ((TestFunction.lineDerivCLM ℝ v ρ :
-          TestFunction complexPlane ℝ ⊤) (x - y)) ∂volume := by
+          TestFunction qA ℝ ⊤) (x - y)) ∂volume := by
   rw [fderiv_smoothByTestFunction ρ hu x]
   rw [MeasureTheory.convolution_precompR_apply
     (ContinuousLinearMap.mul ℝ ℝ) hu
@@ -7561,7 +7561,7 @@ noncomputable def mulPrecompR2 :=
   ((ContinuousLinearMap.mul ℝ ℝ).precompR ℂ).precompR ℂ
 
 theorem fderiv_fderiv_smoothByTestFunction
-    (ρ : TestFunction complexPlane ℝ ⊤) {u : ℂ → ℝ}
+    (ρ : TestFunction qA ℝ ⊤) {u : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (x : ℂ) :
     fderiv ℝ (fderiv ℝ (smoothByTestFunction ρ u)) x =
       MeasureTheory.convolution (𝕜 := ℝ) u
@@ -7578,7 +7578,7 @@ theorem fderiv_fderiv_smoothByTestFunction
     ((ContinuousLinearMap.mul ℝ ℝ).precompR ℂ) hu hfd x).fderiv
 
 theorem laplacian_smoothByTestFunction
-    (ρ : TestFunction complexPlane ℝ ⊤) {u : ℂ → ℝ}
+    (ρ : TestFunction qA ℝ ⊤) {u : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (x : ℂ) :
     Δ (smoothByTestFunction ρ u) x =
       ∫ y : ℂ, u y * Δ (ρ : ℂ → ℝ) (x - y) ∂volume := by
@@ -7640,15 +7640,15 @@ theorem laplacian_smoothByTestFunction
       fderiv ℝ (fderiv ℝ (ρ : ℂ → ℝ)) (x - y) Complex.I Complex.I)
   ring
 
-theorem testFunctionLaplacian_apply_eq_laplacian
-    (ρ : TestFunction complexPlane ℝ ⊤) (x : ℂ) :
+theorem zi
+    (ρ : TestFunction qA ℝ ⊤) (x : ℂ) :
     testFunctionLaplacian ρ x = Δ (ρ : ℂ → ℝ) x := by
   rw [testFunctionLaplacian,
     InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   have hfirst (v : ℂ) :
       (fun z => (TestFunction.lineDerivCLM ℝ v ρ :
-        TestFunction complexPlane ℝ ⊤) z) =
+        TestFunction qA ℝ ⊤) z) =
         fun z => fderiv ℝ (ρ : ℂ → ℝ) z v := by
     funext z
     have hd : DifferentiableAt ℝ (ρ : ℂ → ℝ) z :=
@@ -7657,14 +7657,14 @@ theorem testFunctionLaplacian_apply_eq_laplacian
       hd.lineDeriv_eq_fderiv]
   have hsecond (v : ℂ) :
       (TestFunction.lineDerivCLM ℝ v
-        (TestFunction.lineDerivCLM ℝ v ρ : TestFunction complexPlane ℝ ⊤) :
-          TestFunction complexPlane ℝ ⊤) x =
+        (TestFunction.lineDerivCLM ℝ v ρ : TestFunction qA ℝ ⊤) :
+          TestFunction qA ℝ ⊤) x =
         fderiv ℝ (fderiv ℝ (ρ : ℂ → ℝ)) x v v := by
     have hd : DifferentiableAt ℝ
         (fun z => (TestFunction.lineDerivCLM ℝ v ρ :
-          TestFunction complexPlane ℝ ⊤) z) x :=
+          TestFunction qA ℝ ⊤) z) x :=
       ((TestFunction.lineDerivCLM ℝ v ρ :
-        TestFunction complexPlane ℝ ⊤).contDiff.differentiable
+        TestFunction qA ℝ ⊤).contDiff.differentiable
           (by simp)).differentiableAt
     rw [TestFunction.lineDerivCLM_apply_of_le (by simp),
       hd.lineDeriv_eq_fderiv, hfirst]
@@ -7677,16 +7677,16 @@ theorem testFunctionLaplacian_apply_eq_laplacian
     simp
   change
     (TestFunction.lineDerivCLM ℝ (1 : ℂ)
-      (TestFunction.lineDerivCLM ℝ (1 : ℂ) ρ : TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) x +
+      (TestFunction.lineDerivCLM ℝ (1 : ℂ) ρ : TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) x +
     (TestFunction.lineDerivCLM ℝ Complex.I
-      (TestFunction.lineDerivCLM ℝ Complex.I ρ : TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) x = _
+      (TestFunction.lineDerivCLM ℝ Complex.I ρ : TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) x = _
   rw [hsecond 1, hsecond Complex.I]
 
 noncomputable def reverseTranslateTestFunction (x : ℂ)
-    (ρ : TestFunction complexPlane ℝ ⊤) :
-    TestFunction complexPlane ℝ ⊤ where
+    (ρ : TestFunction qA ℝ ⊤) :
+    TestFunction qA ℝ ⊤ where
   toFun y := ρ (x - y)
   contDiff' := ρ.contDiff.comp (contDiff_const.sub contDiff_id)
   hasCompactSupport' :=
@@ -7694,126 +7694,126 @@ noncomputable def reverseTranslateTestFunction (x : ℂ)
   tsupport_subset' := subset_univ _
 
 @[simp] theorem reverseTranslateTestFunction_apply (x y : ℂ)
-    (ρ : TestFunction complexPlane ℝ ⊤) :
+    (ρ : TestFunction qA ℝ ⊤) :
     reverseTranslateTestFunction x ρ y = ρ (x - y) := rfl
 
-theorem lineDerivCLM_reverseTranslateTestFunction_apply
-    (x y v : ℂ) (ρ : TestFunction complexPlane ℝ ⊤) :
+theorem zL
+    (x y v : ℂ) (ρ : TestFunction qA ℝ ⊤) :
     (TestFunction.lineDerivCLM ℝ v (reverseTranslateTestFunction x ρ) :
-      TestFunction complexPlane ℝ ⊤) y =
+      TestFunction qA ℝ ⊤) y =
       (TestFunction.lineDerivCLM ℝ (-v) ρ :
-        TestFunction complexPlane ℝ ⊤) (x - y) := by
-  have hρ := testFunction_hasLineDerivAt ρ (x - y) (-v)
+        TestFunction qA ℝ ⊤) (x - y) := by
+  have hρ := qZ ρ (x - y) (-v)
   have hcomp : HasLineDerivAt ℝ (fun w : ℂ => ρ (x - w))
       ((TestFunction.lineDerivCLM ℝ (-v) ρ :
-        TestFunction complexPlane ℝ ⊤) (x - y)) y v := by
+        TestFunction qA ℝ ⊤) (x - y)) y v := by
     rw [HasLineDerivAt] at hρ ⊢
     convert hρ using 1
     funext t
     apply congrArg ρ
     module
-  exact (testFunction_hasLineDerivAt
+  exact (qZ
     (reverseTranslateTestFunction x ρ) y v).unique hcomp
 
-theorem lineDerivCLM_reverseTranslateTestFunction
-    (x v : ℂ) (ρ : TestFunction complexPlane ℝ ⊤) :
+theorem qc
+    (x v : ℂ) (ρ : TestFunction qA ℝ ⊤) :
     (TestFunction.lineDerivCLM ℝ v (reverseTranslateTestFunction x ρ) :
-      TestFunction complexPlane ℝ ⊤) =
+      TestFunction qA ℝ ⊤) =
       reverseTranslateTestFunction x
         (TestFunction.lineDerivCLM ℝ (-v) ρ :
-          TestFunction complexPlane ℝ ⊤) := by
+          TestFunction qA ℝ ⊤) := by
   ext y
-  exact lineDerivCLM_reverseTranslateTestFunction_apply x y v ρ
+  exact zL x y v ρ
 
-theorem testFunctionLaplacian_reverseTranslateTestFunction
-    (x y : ℂ) (ρ : TestFunction complexPlane ℝ ⊤) :
+theorem zC
+    (x y : ℂ) (ρ : TestFunction qA ℝ ⊤) :
     testFunctionLaplacian (reverseTranslateTestFunction x ρ) y =
       testFunctionLaplacian ρ (x - y) := by
   rw [testFunctionLaplacian, testFunctionLaplacian]
   change
     (TestFunction.lineDerivCLM ℝ (1 : ℂ)
       (TestFunction.lineDerivCLM ℝ (1 : ℂ)
-        (reverseTranslateTestFunction x ρ) : TestFunction complexPlane ℝ ⊤) :
-          TestFunction complexPlane ℝ ⊤) y +
+        (reverseTranslateTestFunction x ρ) : TestFunction qA ℝ ⊤) :
+          TestFunction qA ℝ ⊤) y +
     (TestFunction.lineDerivCLM ℝ Complex.I
       (TestFunction.lineDerivCLM ℝ Complex.I
-        (reverseTranslateTestFunction x ρ) : TestFunction complexPlane ℝ ⊤) :
-          TestFunction complexPlane ℝ ⊤) y = _
+        (reverseTranslateTestFunction x ρ) : TestFunction qA ℝ ⊤) :
+          TestFunction qA ℝ ⊤) y = _
   have hnegOp (v : ℂ) :
       (TestFunction.lineDerivCLM ℝ (-v) :
-        TestFunction complexPlane ℝ ⊤ →L[ℝ]
-          TestFunction complexPlane ℝ ⊤) =
+        TestFunction qA ℝ ⊤ →L[ℝ]
+          TestFunction qA ℝ ⊤) =
         -(TestFunction.lineDerivCLM ℝ v :
-          TestFunction complexPlane ℝ ⊤ →L[ℝ]
-            TestFunction complexPlane ℝ ⊤) := by
+          TestFunction qA ℝ ⊤ →L[ℝ]
+            TestFunction qA ℝ ⊤) := by
     rw [show -v = (-1 : ℝ) • v by simp,
       TestFunction.lineDerivCLM_smul]
     simp
   have htwoneg (v : ℂ) :
       (TestFunction.lineDerivCLM ℝ (-v)
         (TestFunction.lineDerivCLM ℝ (-v) ρ :
-          TestFunction complexPlane ℝ ⊤) :
-            TestFunction complexPlane ℝ ⊤) =
+          TestFunction qA ℝ ⊤) :
+            TestFunction qA ℝ ⊤) =
         (TestFunction.lineDerivCLM ℝ v
           (TestFunction.lineDerivCLM ℝ v ρ :
-            TestFunction complexPlane ℝ ⊤) :
-              TestFunction complexPlane ℝ ⊤) := by
+            TestFunction qA ℝ ⊤) :
+              TestFunction qA ℝ ⊤) := by
     rw [hnegOp v]
     simp
-  rw [lineDerivCLM_reverseTranslateTestFunction x (1 : ℂ) ρ,
-    lineDerivCLM_reverseTranslateTestFunction x (1 : ℂ)
+  rw [qc x (1 : ℂ) ρ,
+    qc x (1 : ℂ)
       (TestFunction.lineDerivCLM ℝ (-(1 : ℂ)) ρ :
-        TestFunction complexPlane ℝ ⊤),
-    lineDerivCLM_reverseTranslateTestFunction x Complex.I ρ,
-    lineDerivCLM_reverseTranslateTestFunction x Complex.I
+        TestFunction qA ℝ ⊤),
+    qc x Complex.I ρ,
+    qc x Complex.I
       (TestFunction.lineDerivCLM ℝ (-Complex.I) ρ :
-        TestFunction complexPlane ℝ ⊤)]
+        TestFunction qA ℝ ⊤)]
   simp only [reverseTranslateTestFunction_apply]
   rw [htwoneg 1, htwoneg Complex.I]
   change
     (TestFunction.lineDerivCLM ℝ (1 : ℂ)
-      (TestFunction.lineDerivCLM ℝ (1 : ℂ) ρ : TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) (x - y) +
+      (TestFunction.lineDerivCLM ℝ (1 : ℂ) ρ : TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) (x - y) +
     (TestFunction.lineDerivCLM ℝ Complex.I
-      (TestFunction.lineDerivCLM ℝ Complex.I ρ : TestFunction complexPlane ℝ ⊤) :
-        TestFunction complexPlane ℝ ⊤) (x - y) = _
+      (TestFunction.lineDerivCLM ℝ Complex.I ρ : TestFunction qA ℝ ⊤) :
+        TestFunction qA ℝ ⊤) (x - y) = _
   rfl
 
 theorem laplacian_smooth_logPotential_eq
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
-    (ρ : TestFunction complexPlane ℝ ⊤) (x : ℂ) :
+    (ρ : TestFunction qA ℝ ⊤) (x : ℂ) :
     Δ (smoothByTestFunction ρ (logPotential μ)) x =
       (2 * Real.pi) * ∫ a : K, ρ (x - (a : ℂ)) ∂μ := by
   rw [laplacian_smoothByTestFunction ρ
-    (locallyIntegrable_logPotential hK μ) x]
+    (qC hK μ) x]
   let ψ := reverseTranslateTestFunction x ρ
   have heq :
       (∫ y : ℂ, logPotential μ y * Δ (ρ : ℂ → ℝ) (x - y) ∂volume) =
         distributionLaplacian (logPotentialDistribution μ) ψ := by
-    rw [distributionLaplacian_apply,
-      logPotentialDistribution_apply hK μ]
+    rw [qw,
+      zF hK μ]
     apply integral_congr_ae
     filter_upwards [] with y
-    rw [testFunctionLaplacian_reverseTranslateTestFunction,
-      testFunctionLaplacian_apply_eq_laplacian]
+    rw [zC,
+      zi]
     ring
-  rw [heq, distributionLaplacian_logPotentialDistribution_apply hK μ]
+  rw [heq, qS hK μ]
   congr 1
 
 theorem laplacian_smooth_logPotential_nonneg
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
-    (ρ : TestFunction complexPlane ℝ ⊤) (hρ : ∀ z, 0 ≤ ρ z) (x : ℂ) :
+    (ρ : TestFunction qA ℝ ⊤) (hρ : ∀ z, 0 ≤ ρ z) (x : ℂ) :
     0 ≤ Δ (smoothByTestFunction ρ (logPotential μ)) x := by
   rw [laplacian_smooth_logPotential_eq hK μ ρ x]
   exact mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le)
     (integral_nonneg fun a => hρ (x - (a : ℂ)))
 
-theorem laplacian_smoothByTestFunction_nonneg_of_weak
+theorem ql
     {u : ℂ → ℝ} (hu : LocallyIntegrable u volume)
-    (huΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (huΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, u z * testFunctionLaplacian ψ z ∂volume)
-    (ρ : TestFunction complexPlane ℝ ⊤) (hρ : ∀ z, 0 ≤ ρ z)
+    (ρ : TestFunction qA ℝ ⊤) (hρ : ∀ z, 0 ≤ ρ z)
     (x : ℂ) :
     0 ≤ Δ (smoothByTestFunction ρ u) x := by
   rw [laplacian_smoothByTestFunction ρ hu x]
@@ -7824,51 +7824,51 @@ theorem laplacian_smoothByTestFunction_nonneg_of_weak
       ∫ z : ℂ, u z * Δ (ρ : ℂ → ℝ) (x - z) ∂volume := by
     apply integral_congr_ae
     filter_upwards [] with z
-    rw [testFunctionLaplacian_reverseTranslateTestFunction,
-      testFunctionLaplacian_apply_eq_laplacian]
+    rw [zC,
+      zi]
   rw [← heq]
   exact h
 
-theorem smooth_integrationByParts_once
+theorem qo
     {w : ℂ → ℝ} (hw : ContDiff ℝ 1 w) (v : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, w z *
         ((TestFunction.lineDerivCLM ℝ v φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) =
+          TestFunction qA ℝ ⊤) z) ∂volume) =
       -∫ z : ℂ, fderiv ℝ w z v * φ z ∂volume := by
   have hwd : Continuous (fun z => fderiv ℝ w z v) :=
     (hw.continuous_fderiv one_ne_zero).clm_apply continuous_const
   apply integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     (B := ContinuousLinearMap.mul ℝ ℝ) (v := v)
-  · exact integrable_mul_testFunction_of_continuous hwd φ
-  · exact integrable_mul_testFunction_of_continuous hw.continuous
+  · exact qB hwd φ
+  · exact qB hw.continuous
       (TestFunction.lineDerivCLM ℝ v φ)
-  · exact integrable_mul_testFunction_of_continuous hw.continuous φ
+  · exact qB hw.continuous φ
   · intro z _hz
     exact (hw.differentiable one_ne_zero z).hasFDerivAt.hasLineDerivAt v
   · intro z _hz
-    exact testFunction_hasLineDerivAt φ z v
+    exact qZ φ z v
 
 theorem smooth_integrationByParts_twice
     {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w) (v : ℂ)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, w z *
         ((TestFunction.lineDerivCLM ℝ v
           (TestFunction.lineDerivCLM ℝ v φ :
-            TestFunction complexPlane ℝ ⊤) :
-            TestFunction complexPlane ℝ ⊤) z) ∂volume) =
+            TestFunction qA ℝ ⊤) :
+            TestFunction qA ℝ ⊤) z) ∂volume) =
       ∫ z : ℂ, fderiv ℝ (fun y => fderiv ℝ w y v) z v * φ z ∂volume := by
   have hw1 : ContDiff ℝ 1 w := hw.of_le (by norm_num)
   have hfd : ContDiff ℝ 1 (fderiv ℝ w) :=
     hw.fderiv_right (by norm_num)
   have hline : ContDiff ℝ 1 (fun y => fderiv ℝ w y v) :=
     hfd.clm_apply contDiff_const
-  rw [smooth_integrationByParts_once hw1 v
+  rw [qo hw1 v
     (TestFunction.lineDerivCLM ℝ v φ)]
-  rw [smooth_integrationByParts_once hline v φ]
+  rw [qo hline v φ]
   simp
 
-theorem secondDirectionalFDeriv_eq_iteratedFDeriv
+theorem qb
     {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w) (v : ℂ) (x : ℂ) :
     fderiv ℝ (fun y => fderiv ℝ w y v) x v =
       fderiv ℝ (fderiv ℝ w) x v v := by
@@ -7896,32 +7896,32 @@ theorem continuous_laplacian_of_contDiff
   change Δ w z =
     fderiv ℝ (fun y => fderiv ℝ w y 1) z 1 +
       fderiv ℝ (fun y => fderiv ℝ w y Complex.I) z Complex.I
-  rw [secondDirectionalFDeriv_eq_iteratedFDeriv hw,
-    secondDirectionalFDeriv_eq_iteratedFDeriv hw,
+  rw [qb hw,
+    qb hw,
     InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one]
 
 theorem smooth_laplacian_integrationByParts
     {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, w z * testFunctionLaplacian φ z ∂volume) =
       ∫ z : ℂ, Δ w z * φ z ∂volume := by
-  let D1 : TestFunction complexPlane ℝ ⊤ :=
+  let D1 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) φ
-  let D11 : TestFunction complexPlane ℝ ⊤ :=
+  let D11 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) D1
-  let DI : TestFunction complexPlane ℝ ⊤ :=
+  let DI : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I φ
-  let DII : TestFunction complexPlane ℝ ⊤ :=
+  let DII : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I DI
   have hlap (z : ℂ) : testFunctionLaplacian φ z = D11 z + DII z := by
     rw [testFunctionLaplacian]
     rfl
   have hwD11 : Integrable (fun z : ℂ => w z * D11 z) volume :=
-    integrable_mul_testFunction_of_continuous hw.continuous D11
+    qB hw.continuous D11
   have hwDII : Integrable (fun z : ℂ => w z * DII z) volume :=
-    integrable_mul_testFunction_of_continuous hw.continuous DII
+    qB hw.continuous DII
   have hfd : ContDiff ℝ 1 (fderiv ℝ w) :=
     hw.fderiv_right (by norm_num)
   have hsecondContinuous (v : ℂ) : Continuous
@@ -7931,10 +7931,10 @@ theorem smooth_laplacian_integrationByParts
     exact (hline.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hsecond1 : Integrable (fun z : ℂ =>
       fderiv ℝ (fun y => fderiv ℝ w y (1 : ℂ)) z 1 * φ z) volume :=
-    integrable_mul_testFunction_of_continuous (hsecondContinuous 1) φ
+    qB (hsecondContinuous 1) φ
   have hsecondI : Integrable (fun z : ℂ =>
       fderiv ℝ (fun y => fderiv ℝ w y Complex.I) z Complex.I * φ z) volume :=
-    integrable_mul_testFunction_of_continuous (hsecondContinuous Complex.I) φ
+    qB (hsecondContinuous Complex.I) φ
   calc
     (∫ z : ℂ, w z * testFunctionLaplacian φ z ∂volume) =
         ∫ z : ℂ, (w z * D11 z + w z * DII z) ∂volume := by
@@ -7965,24 +7965,24 @@ theorem smooth_laplacian_integrationByParts
     _ = ∫ z : ℂ, Δ w z * φ z ∂volume := by
       apply integral_congr_ae
       filter_upwards [] with z
-      rw [secondDirectionalFDeriv_eq_iteratedFDeriv hw,
-        secondDirectionalFDeriv_eq_iteratedFDeriv hw,
+      rw [qb hw,
+        qb hw,
         InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
       simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
       ring
 
 noncomputable def Ζa (n : ℕ) :
-    TestFunction complexPlane ℝ ⊤ :=
+    TestFunction qA ℝ ⊤ :=
   ⟨(positiveApproxBump n).normed volume,
     (positiveApproxBump n).contDiff_normed,
     (positiveApproxBump n).hasCompactSupport_normed,
     subset_univ _⟩
 
-theorem positiveApproxTestFunction_nonneg (n : ℕ) (x : ℂ) :
+theorem qh (n : ℕ) (x : ℂ) :
     0 ≤ Ζa n x :=
   (positiveApproxBump n).nonneg_normed x
 
-theorem smoothByPositiveApprox_eq (u : ℂ → ℝ) (n : ℕ) :
+theorem qH (u : ℂ → ℝ) (n : ℕ) :
     smoothByTestFunction (Ζa n) u =
       (positiveApproxBump n).normed volume ⋆[
         ContinuousLinearMap.lsmul ℝ ℝ, volume] u := by
@@ -8002,7 +8002,7 @@ theorem smoothByPositiveApprox_eq (u : ℂ → ℝ) (n : ℕ) :
 
 theorem smoothByPositiveApprox_const (n : ℕ) (c : ℝ) (x : ℂ) :
     smoothByTestFunction (Ζa n) (fun _ : ℂ => c) x = c := by
-  rw [smoothByPositiveApprox_eq, MeasureTheory.convolution_def]
+  rw [qH, MeasureTheory.convolution_def]
   simp only [ContinuousLinearMap.lsmul_apply, smul_eq_mul]
   rw [integral_mul_const, (positiveApproxBump n).integral_normed, one_mul]
 
@@ -8012,7 +8012,7 @@ theorem smoothByPositiveApprox_mono
     (huv : ∀ z, u z ≤ v z) (x : ℂ) :
     smoothByTestFunction (Ζa n) u x ≤
       smoothByTestFunction (Ζa n) v x := by
-  rw [smoothByPositiveApprox_eq, smoothByPositiveApprox_eq]
+  rw [qH, qH]
   apply MeasureTheory.convolution_mono_right
   · exact ((positiveApproxBump n).hasCompactSupport_normed.convolutionExists_left
       (ContinuousLinearMap.lsmul ℝ ℝ)
@@ -8029,7 +8029,7 @@ theorem smoothByPositiveApprox_mono_ae
     (huv : u ≤ᵐ[volume] v) (x : ℂ) :
     smoothByTestFunction (Ζa n) u x ≤
       smoothByTestFunction (Ζa n) v x := by
-  rw [smoothByPositiveApprox_eq, smoothByPositiveApprox_eq]
+  rw [qH, qH]
   rw [MeasureTheory.convolution_def, MeasureTheory.convolution_def]
   have huInt :=
     ((positiveApproxBump n).hasCompactSupport_normed.convolutionExists_left
@@ -8056,7 +8056,7 @@ theorem smoothByPositiveApprox_sub
     smoothByTestFunction (Ζa n) (u - v) x =
       smoothByTestFunction (Ζa n) u x -
         smoothByTestFunction (Ζa n) v x := by
-  simp only [smoothByPositiveApprox_eq, MeasureTheory.convolution_def,
+  simp only [qH, MeasureTheory.convolution_def,
     Pi.sub_apply]
   have huInt :=
     ((positiveApproxBump n).hasCompactSupport_normed.convolutionExists_left
@@ -8084,19 +8084,19 @@ theorem tendsto_smoothByPositiveApprox_prod
     (g := fun _p : ℕ × ℂ => g)
     (k := fun p : ℕ × ℂ => p.2)
     (x₀ := a) (z₀ := g a)
-    (tendsto_positiveApproxRadius.comp tendsto_fst)
+    (qV.comp tendsto_fst)
     (Eventually.of_forall fun _ => hg.aestronglyMeasurable)
     ((hg.tendsto a).comp tendsto_snd)
     tendsto_snd
-  simpa only [positiveApproxBump_rOut, smoothByPositiveApprox_eq,
+  simpa only [positiveApproxBump_rOut, qH,
     Function.uncurry_apply_pair] using hconv
 
-theorem smoothByPositiveApprox_le_of_le_on_ball
+theorem zn
     (n : ℕ) {g : ℂ → ℝ} (hg : LocallyIntegrable g volume)
     (x : ℂ) (C : ℝ)
     (hle : ∀ y ∈ Metric.ball x (positiveApproxRadius n), g y ≤ C) :
     smoothByTestFunction (Ζa n) g x ≤ C := by
-  rw [smoothByPositiveApprox_eq]
+  rw [qH]
   have hgInt :=
     ((positiveApproxBump n).hasCompactSupport_normed.convolutionExists_left
       (μ := volume) (ContinuousLinearMap.lsmul ℝ ℝ)
@@ -8131,7 +8131,7 @@ theorem smoothByPositiveApprox_le_of_le_on_ball
         ((positiveApproxBump n).nonneg_normed (μ := volume) t)
   rw [show (((positiveApproxBump n).normed volume) ⋆[
       ContinuousLinearMap.lsmul ℝ ℝ, volume] (fun _ : ℂ => C)) x = C by
-    simpa only [← smoothByPositiveApprox_eq] using
+    simpa only [← qH] using
       smoothByPositiveApprox_const n C x] at hmono
   exact hmono
 
@@ -8139,7 +8139,7 @@ theorem abs_smoothByPositiveApprox_le
     (n : ℕ) {g : ℂ → ℝ} (hg : LocallyIntegrable g volume)
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ y, |g y| ≤ C) (x : ℂ) :
     |smoothByTestFunction (Ζa n) g x| ≤ C := by
-  rw [smoothByPositiveApprox_eq, MeasureTheory.convolution_def]
+  rw [qH, MeasureTheory.convolution_def]
   calc
     |∫ t : ℂ, (ContinuousLinearMap.lsmul ℝ ℝ)
         ((positiveApproxBump n).normed volume t) (g (x - t)) ∂volume| ≤
@@ -8173,9 +8173,9 @@ theorem ae_tendsto_smoothByPositiveApprox
     dsimp [positiveApproxBump]
     linarith
   have h := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
-    (φ := positiveApproxBump) tendsto_positiveApproxRadius hratio hu
+    (φ := positiveApproxBump) qV hratio hu
   filter_upwards [h] with x hx
-  simpa only [smoothByPositiveApprox_eq] using hx
+  simpa only [qH] using hx
 
 theorem abs_le_regularizedAbs {δ : ℝ} (hδ : 0 < δ) (t : ℝ) :
     |t| ≤ regularizedAbs δ t := by
@@ -8301,7 +8301,7 @@ theorem tendsto_integral_abs_mollifyCompactlySupported
   have hfS : tsupport f ⊆ S :=
     hfR.trans (Metric.closedBall_subset_closedBall (by dsimp [R']; linarith))
   have hmS (n : ℕ) : tsupport (mollifyCompactlySupported f n) ⊆ S := by
-    exact tsupport_mollifyCompactlySupported_subset_closedBall f hR' hfR n
+    exact qY f hR' hfR n
   have hScompact : IsCompact S := isCompact_closedBall 0 (1 + R')
   have hfull (n : ℕ) :
       (∫ x : ℂ, |mollifyCompactlySupported f n x - f x| ∂volume) =
@@ -8502,7 +8502,7 @@ theorem tendsto_integral_abs_positiveApproxConvolution
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (integral_nonneg fun x => abs_nonneg _)]
   exact lt_of_le_of_lt hintUpper (by linarith)
 
-theorem tendsto_setIntegral_abs_smoothByPositiveApprox
+theorem qj
     {u : ℂ → ℝ} (hu : LocallyIntegrable u volume)
     {L : Set ℂ} (hL : IsCompact L) :
     Tendsto (fun n => ∫ x : ℂ in L,
@@ -8525,7 +8525,7 @@ theorem tendsto_setIntegral_abs_smoothByPositiveApprox
   have hsmooth (n : ℕ) {x : ℂ} (hx : x ∈ L) :
       smoothByTestFunction (Ζa n) u x =
         smoothByTestFunction (Ζa n) f x := by
-    rw [smoothByPositiveApprox_eq, smoothByPositiveApprox_eq]
+    rw [qH, qH]
     simp only [MeasureTheory.convolution_def, ContinuousLinearMap.lsmul_apply,
       smul_eq_mul]
     apply integral_congr_ae
@@ -8538,7 +8538,7 @@ theorem tendsto_setIntegral_abs_smoothByPositiveApprox
         exact ht
       have htnorm : ‖t‖ ≤ 1 := by
         exact (le_of_lt (by simpa [Metric.mem_ball] using htball)).trans
-          (positiveApproxRadius_le_one n)
+          (qv n)
       have hxnorm : ‖x‖ ≤ R' := by
         simpa only [Metric.mem_closedBall, dist_zero_right] using hLball hx
       have hxtS : x - t ∈ S := by
@@ -8570,7 +8570,7 @@ theorem tendsto_setIntegral_abs_smoothByPositiveApprox
         (((positiveApproxBump n).normed volume) ⋆[
           ContinuousLinearMap.lsmul ℝ ℝ, volume] f) volume :=
       hb.integrable_convolution (ContinuousLinearMap.lsmul ℝ ℝ) hf
-    simpa only [smoothByPositiveApprox_eq, Pi.sub_apply, Real.norm_eq_abs] using
+    simpa only [qH, Pi.sub_apply, Real.norm_eq_abs] using
       (hc.sub hf).norm
   have hle (n : ℕ) :
       (∫ x : ℂ in L,
@@ -8583,7 +8583,7 @@ theorem tendsto_setIntegral_abs_smoothByPositiveApprox
   have hglobal : Tendsto (fun n => ∫ x : ℂ,
       |smoothByTestFunction (Ζa n) f x - f x| ∂volume)
       atTop (𝓝 0) := by
-    simpa only [smoothByPositiveApprox_eq] using
+    simpa only [qH] using
       tendsto_integral_abs_positiveApproxConvolution hf
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hglobal
   · exact fun n => integral_nonneg fun x => abs_nonneg _
@@ -8625,40 +8625,40 @@ theorem contDiff_approximatedMaximum
     (n : ℕ) {u v : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (hv : LocallyIntegrable v volume) :
     ContDiff ℝ 2 (approximatedMaximum n u v) := by
-  exact contDiff_regularizedMaxFunction (positiveApproxRadius_pos n)
-    ((contDiff_smoothByTestFunction (Ζa n) hu).of_le
+  exact contDiff_regularizedMaxFunction (qN n)
+    ((qF (Ζa n) hu).of_le
       (by exact WithTop.coe_le_coe.mpr le_top))
-    ((contDiff_smoothByTestFunction (Ζa n) hv).of_le
+    ((qF (Ζa n) hv).of_le
       (by exact WithTop.coe_le_coe.mpr le_top))
 
-theorem contDiff_top_approximatedMaximum
+theorem qx
     (n : ℕ) {u v : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (hv : LocallyIntegrable v volume) :
     ContDiff ℝ (⊤ : ℕ∞) (approximatedMaximum n u v) := by
-  exact contDiff_top_regularizedMaxFunction (positiveApproxRadius_pos n)
-    (contDiff_smoothByTestFunction (Ζa n) hu)
-    (contDiff_smoothByTestFunction (Ζa n) hv)
+  exact contDiff_top_regularizedMaxFunction (qN n)
+    (qF (Ζa n) hu)
+    (qF (Ζa n) hv)
 
 noncomputable def approximatedMaximumGap
     (n : ℕ) (u v : ℂ → ℝ) : ℂ → ℝ :=
   approximatedMaximum n u v -
     smoothByTestFunction (Ζa n) u
 
-theorem contDiff_top_approximatedMaximumGap
+theorem qG
     (n : ℕ) {u v : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (hv : LocallyIntegrable v volume) :
     ContDiff ℝ (⊤ : ℕ∞) (approximatedMaximumGap n u v) :=
-  (contDiff_top_approximatedMaximum n hu hv).sub
-    (contDiff_smoothByTestFunction (Ζa n) hu)
+  (qx n hu hv).sub
+    (qF (Ζa n) hu)
 
-theorem approximatedMaximumGap_nonneg
+theorem zO
     (n : ℕ) (u v : ℂ → ℝ) (x : ℂ) :
     0 ≤ approximatedMaximumGap n u v x := by
   apply sub_nonneg.mpr
   exact (le_max_left
       (smoothByTestFunction (Ζa n) u x)
       (smoothByTestFunction (Ζa n) v x)).trans
-    (max_le_regularizedMax (positiveApproxRadius_pos n)
+    (max_le_regularizedMax (qN n)
       (smoothByTestFunction (Ζa n) u x)
       (smoothByTestFunction (Ζa n) v x))
 
@@ -8673,7 +8673,7 @@ theorem approximatedMaximumGap_le
   let vn := smoothByTestFunction (Ζa n) v x
   let r := positiveApproxRadius n * Real.log 2 / 2
   have hmax := regularizedMax_le_max_add
-    (positiveApproxRadius_pos n) un vn
+    (qN n) un vn
   change approximatedMaximum n u v x - un ≤ max 0 (vn - un) + r
   change (2 : ℝ)⁻¹ *
       (un + vn + regularizedAbs (positiveApproxRadius n) (un - vn)) - un ≤ _
@@ -8695,11 +8695,11 @@ theorem laplacian_approximatedMaximumGap_add_source
         Δ (smoothByTestFunction (Ζa n) u) x =
       Δ (approximatedMaximum n u v) x := by
   have hmax : ContDiffAt ℝ 2 (approximatedMaximum n u v) x :=
-    (contDiff_top_approximatedMaximum n hu hv).contDiffAt.of_le
+    (qx n hu hv).contDiffAt.of_le
       (by exact WithTop.coe_le_coe.mpr le_top)
   have href : ContDiffAt ℝ 2
       (smoothByTestFunction (Ζa n) u) x :=
-    (contDiff_smoothByTestFunction (Ζa n) hu)
+    (qF (Ζa n) hu)
       |>.contDiffAt.of_le (by exact WithTop.coe_le_coe.mpr le_top)
   have hsub := hmax.laplacian_sub href
   change Δ (approximatedMaximum n u v -
@@ -8715,57 +8715,57 @@ theorem laplacian_approximatedMaximumGap_add_source
 theorem laplacian_approximatedMaximum_nonneg_of_weak
     {u v : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (hv : LocallyIntegrable v volume)
-    (huΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (huΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, u z * testFunctionLaplacian ψ z ∂volume)
-    (hvΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (hvΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, v z * testFunctionLaplacian ψ z ∂volume)
     (n : ℕ) (x : ℂ) :
     0 ≤ Δ (approximatedMaximum n u v) x := by
-  apply laplacian_regularizedMaxFunction_nonneg
-    (positiveApproxRadius_pos n)
-    ((contDiff_smoothByTestFunction (Ζa n) hu).of_le
+  apply zq
+    (qN n)
+    ((qF (Ζa n) hu).of_le
       (by exact WithTop.coe_le_coe.mpr le_top))
-    ((contDiff_smoothByTestFunction (Ζa n) hv).of_le
+    ((qF (Ζa n) hv).of_le
       (by exact WithTop.coe_le_coe.mpr le_top))
-  · exact fun y => laplacian_smoothByTestFunction_nonneg_of_weak
+  · exact fun y => ql
       hu huΔ (Ζa n)
-        (positiveApproxTestFunction_nonneg n) y
-  · exact fun y => laplacian_smoothByTestFunction_nonneg_of_weak
+        (qh n) y
+  · exact fun y => ql
       hv hvΔ (Ζa n)
-        (positiveApproxTestFunction_nonneg n) y
+        (qh n) y
 
 theorem laplacian_approximatedMaximum_logPotential_nonneg
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) (σ : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure σ]
     (n : ℕ) (x : ℂ) :
     0 ≤ Δ (approximatedMaximum n (logPotential μ) (logPotential σ)) x := by
-  apply laplacian_regularizedMaxFunction_nonneg
-    (positiveApproxRadius_pos n)
-    ((contDiff_smoothByTestFunction (Ζa n)
-      (locallyIntegrable_logPotential hK μ)).of_le
+  apply zq
+    (qN n)
+    ((qF (Ζa n)
+      (qC hK μ)).of_le
         (by exact WithTop.coe_le_coe.mpr le_top))
-    ((contDiff_smoothByTestFunction (Ζa n)
-      (locallyIntegrable_logPotential hE σ)).of_le
+    ((qF (Ζa n)
+      (qC hE σ)).of_le
         (by exact WithTop.coe_le_coe.mpr le_top))
   · exact fun y => laplacian_smooth_logPotential_nonneg hK μ
-      (Ζa n) (positiveApproxTestFunction_nonneg n) y
+      (Ζa n) (qh n) y
   · exact fun y => laplacian_smooth_logPotential_nonneg hE σ
-      (Ζa n) (positiveApproxTestFunction_nonneg n) y
+      (Ζa n) (qh n) y
 
-theorem tendsto_setIntegral_abs_approximatedMaximum
+theorem zd
     {u v : ℂ → ℝ} (hu : LocallyIntegrable u volume)
     (hv : LocallyIntegrable v volume) {L : Set ℂ} (hL : IsCompact L) :
     Tendsto (fun n => ∫ x : ℂ in L,
         |approximatedMaximum n u v x - max (u x) (v x)| ∂volume)
       atTop (𝓝 0) := by
-  have htu := tendsto_setIntegral_abs_smoothByPositiveApprox hu hL
-  have htv := tendsto_setIntegral_abs_smoothByPositiveApprox hv hL
+  have htu := qj hu hL
+  have htv := qj hv hL
   have he0 : Tendsto (fun n => positiveApproxRadius n * Real.log 2 / 2)
       atTop (𝓝 0) := by
     simpa only [mul_div_assoc, zero_mul] using
-      tendsto_positiveApproxRadius.mul_const (Real.log 2 / 2)
+      qV.mul_const (Real.log 2 / 2)
   have he : Tendsto (fun n => volume.real L *
       (positiveApproxRadius n * Real.log 2 / 2)) atTop (𝓝 0) := by
     have hc : Tendsto (fun _ : ℕ => volume.real L) atTop
@@ -8780,7 +8780,7 @@ theorem tendsto_setIntegral_abs_approximatedMaximum
       atTop (𝓝 0) := by
     simpa only [zero_add] using (htu.add htv).add he
   have htarget : LocallyIntegrable (fun x => max (u x) (v x)) volume :=
-    locallyIntegrable_max_real hu hv
+    zg hu hv
   have hle (n : ℕ) :
       (∫ x : ℂ in L,
         |approximatedMaximum n u v x - max (u x) (v x)| ∂volume) ≤
@@ -8800,10 +8800,10 @@ theorem tendsto_setIntegral_abs_approximatedMaximum
           (htarget.integrableOn_isCompact hL)).norm
     have huSmooth : LocallyIntegrable
         (smoothByTestFunction (Ζa n) u) volume :=
-      (contDiff_smoothByTestFunction (Ζa n) hu).continuous.locallyIntegrable
+      (qF (Ζa n) hu).continuous.locallyIntegrable
     have hvSmooth : LocallyIntegrable
         (smoothByTestFunction (Ζa n) v) volume :=
-      (contDiff_smoothByTestFunction (Ζa n) hv).continuous.locallyIntegrable
+      (qF (Ζa n) hv).continuous.locallyIntegrable
     have huInt : IntegrableOn (fun x =>
         |smoothByTestFunction (Ζa n) u x - u x|) L volume := by
       change Integrable (fun x =>
@@ -8836,7 +8836,7 @@ theorem tendsto_setIntegral_abs_approximatedMaximum
                 (smoothByTestFunction (Ζa n) u x -
                   smoothByTestFunction (Ζa n) v x)) -
             max (u x) (v x)| ≤ _
-      exact abs_regularizedMax_sub_max_le (positiveApproxRadius_pos n)
+      exact abs_regularizedMax_sub_max_le (qN n)
         (smoothByTestFunction (Ζa n) u x)
         (smoothByTestFunction (Ζa n) v x) (u x) (v x)
     calc
@@ -8898,8 +8898,8 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
         |approximatedMaximumGap n u v x -
           (max (u x) (v x) - u x)| ∂volume)
       atTop (𝓝 0) := by
-  have hmax := tendsto_setIntegral_abs_approximatedMaximum hu hv hL
-  have huSmooth := tendsto_setIntegral_abs_smoothByPositiveApprox hu hL
+  have hmax := zd hu hv hL
+  have huSmooth := qj hu hL
   have hupper : Tendsto (fun n =>
       (∫ x : ℂ in L,
         |approximatedMaximum n u v x - max (u x) (v x)| ∂volume) +
@@ -8909,7 +8909,7 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
     simpa only [zero_add] using hmax.add huSmooth
   have htarget : LocallyIntegrable
       (fun x => max (u x) (v x) - u x) volume :=
-    (locallyIntegrable_max_real hu hv).sub hu
+    (zg hu hv).sub hu
   have hle (n : ℕ) :
       (∫ x : ℂ in L,
         |approximatedMaximumGap n u v x -
@@ -8926,7 +8926,7 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
         |approximatedMaximumGap n u v x -
           (max (u x) (v x) - u x)|) (volume.restrict L)
       simpa only [Pi.sub_apply, Real.norm_eq_abs] using
-        (((contDiff_top_approximatedMaximumGap n hu hv).continuous.locallyIntegrable
+        (((qG n hu hv).continuous.locallyIntegrable
           |>.integrableOn_isCompact hL).sub
             (htarget.integrableOn_isCompact hL)).norm
     have hmaxErr : IntegrableOn (fun x =>
@@ -8935,9 +8935,9 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
         |approximatedMaximum n u v x - max (u x) (v x)|)
           (volume.restrict L)
       simpa only [Pi.sub_apply, Real.norm_eq_abs] using
-        (((contDiff_top_approximatedMaximum n hu hv).continuous.locallyIntegrable
+        (((qx n hu hv).continuous.locallyIntegrable
           |>.integrableOn_isCompact hL).sub
-            ((locallyIntegrable_max_real hu hv).integrableOn_isCompact hL)).norm
+            ((zg hu hv).integrableOn_isCompact hL)).norm
     have huErr : IntegrableOn (fun x =>
         |smoothByTestFunction (Ζa n) u x - u x|)
         L volume := by
@@ -8945,7 +8945,7 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
         |smoothByTestFunction (Ζa n) u x - u x|)
           (volume.restrict L)
       simpa only [Pi.sub_apply, Real.norm_eq_abs] using
-        (((contDiff_smoothByTestFunction (Ζa n) hu)
+        (((qF (Ζa n) hu)
           |>.continuous.locallyIntegrable.integrableOn_isCompact hL).sub
             (hu.integrableOn_isCompact hL)).norm
     rw [← integral_add hmaxErr huErr]
@@ -8976,19 +8976,19 @@ theorem tendsto_setIntegral_abs_approximatedMaximumGap
 theorem isPositiveDistribution_laplacian_maxLogPotential
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) (σ : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure σ] :
-    IsPositiveDistribution
+    qT
       (distributionLaplacian (maxLogPotentialDistribution μ σ)) := by
   intro φ hφ
-  let ψ : TestFunction complexPlane ℝ ⊤ := testFunctionLaplacian φ
+  let ψ : TestFunction qA ℝ ⊤ := testFunctionLaplacian φ
   let target : ℂ → ℝ := fun z => max (logPotential μ z) (logPotential σ z)
   let w : ℕ → ℂ → ℝ := fun n =>
     approximatedMaximum n (logPotential μ) (logPotential σ)
   have htarget : LocallyIntegrable target volume :=
-    locallyIntegrable_max_logPotential hK hE μ σ
+    zW hK hE μ σ
   have hw (n : ℕ) : LocallyIntegrable (w n) volume :=
     (contDiff_approximatedMaximum n
-      (locallyIntegrable_logPotential hK μ)
-      (locallyIntegrable_logPotential hE σ)).continuous.locallyIntegrable
+      (qC hK μ)
+      (qC hE σ)).continuous.locallyIntegrable
   have hwnInt (n : ℕ) : Integrable (fun z => w n z * ψ z) volume := by
     simpa only [smul_eq_mul] using
       (hw n).integrable_smul_right_of_hasCompactSupport
@@ -9000,9 +9000,9 @@ theorem isPositiveDistribution_laplacian_maxLogPotential
   have hL1 : Tendsto (fun n => ∫ z : ℂ in tsupport ψ,
       |w n z - target z| ∂volume) atTop (𝓝 0) := by
     simpa only [w, target] using
-      tendsto_setIntegral_abs_approximatedMaximum
-        (locallyIntegrable_logPotential hK μ)
-        (locallyIntegrable_logPotential hE σ) ψ.hasCompactSupport
+      zd
+        (qC hK μ)
+        (qC hE σ) ψ.hasCompactSupport
   let M : ℝ := ‖(ψ : BoundedContinuousFunction ℂ ℝ)‖
   have hM : 0 ≤ M := norm_nonneg _
   have hweightedUpper : Tendsto (fun n =>
@@ -9059,14 +9059,14 @@ theorem isPositiveDistribution_laplacian_maxLogPotential
   have hn (n : ℕ) : 0 ≤ ∫ z : ℂ, w n z * ψ z ∂volume := by
     rw [smooth_laplacian_integrationByParts
       (contDiff_approximatedMaximum n
-        (locallyIntegrable_logPotential hK μ)
-        (locallyIntegrable_logPotential hE σ)) φ]
+        (qC hK μ)
+        (qC hE σ)) φ]
     exact integral_nonneg fun z => mul_nonneg
       (laplacian_approximatedMaximum_logPotential_nonneg hK hE μ σ n z)
       (hφ z)
   have hlimit : 0 ≤ ∫ z : ℂ, target z * ψ z ∂volume :=
     ge_of_tendsto' hweighted hn
-  rw [distributionLaplacian_apply,
+  rw [qw,
     maxLogPotentialDistribution_apply hK hE μ σ]
   simpa only [target, ψ, mul_comm] using hlimit
 
@@ -9079,10 +9079,10 @@ open scoped Distributions Laplacian ENNReal CompactlySupported
 
 theorem isPositiveDistribution_laplacian_logPotential
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ] :
-    IsPositiveDistribution
+    qT
       (distributionLaplacian (logPotentialDistribution μ)) := by
   intro φ hφ
-  rw [distributionLaplacian_logPotentialDistribution_apply hK μ]
+  rw [qS hK μ]
   exact mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le)
     (integral_nonneg fun a => hφ (a : ℂ))
 
@@ -9118,8 +9118,8 @@ theorem locallyIntegrable_maxLogPotentialGap
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) (σ : Measure E) [IsFiniteMeasure μ] [IsFiniteMeasure σ] :
     LocallyIntegrable (maxLogPotentialGap μ σ) volume := by
-  exact (locallyIntegrable_max_logPotential hK hE μ σ).sub
-    (locallyIntegrable_logPotential hK μ)
+  exact (zW hK hE μ σ).sub
+    (qC hK μ)
 
 end Erdos1040
 
@@ -9129,43 +9129,43 @@ open Set MeasureTheory Filter Topology
 open scoped Distributions Laplacian
 
 noncomputable def testFunctionGradientSq
-    (φ : TestFunction complexPlane ℝ ⊤) (z : ℂ) : ℝ :=
+    (φ : TestFunction qA ℝ ⊤) (z : ℂ) : ℝ :=
   ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-      TestFunction complexPlane ℝ ⊤) z) ^ 2 +
+      TestFunction qA ℝ ⊤) z) ^ 2 +
     ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-      TestFunction complexPlane ℝ ⊤) z) ^ 2
+      TestFunction qA ℝ ⊤) z) ^ 2
 
 theorem testFunctionGradientSq_nonneg
-    (φ : TestFunction complexPlane ℝ ⊤) (z : ℂ) :
+    (φ : TestFunction qA ℝ ⊤) (z : ℂ) :
     0 ≤ testFunctionGradientSq φ z := by
   exact add_nonneg (sq_nonneg _) (sq_nonneg _)
 
 theorem continuous_testFunctionGradientSq
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     Continuous (testFunctionGradientSq φ) := by
   exact (((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-    TestFunction complexPlane ℝ ⊤).contDiff.continuous.pow 2).add
+    TestFunction qA ℝ ⊤).contDiff.continuous.pow 2).add
       ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-        TestFunction complexPlane ℝ ⊤).contDiff.continuous.pow 2))
+        TestFunction qA ℝ ⊤).contDiff.continuous.pow 2))
 
 theorem integrable_testFunctionGradientSq
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     Integrable (testFunctionGradientSq φ) volume := by
-  let D1 : TestFunction complexPlane ℝ ⊤ :=
+  let D1 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) φ
-  let DI : TestFunction complexPlane ℝ ⊤ :=
+  let DI : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I φ
   have h1 : Integrable (fun z : ℂ => D1 z ^ 2) volume := by
     simpa only [pow_two] using
-      integrable_mul_testFunction_of_continuous D1.contDiff.continuous D1
+      qB D1.contDiff.continuous D1
   have hI : Integrable (fun z : ℂ => DI z ^ 2) volume := by
     simpa only [pow_two] using
-      integrable_mul_testFunction_of_continuous DI.contDiff.continuous DI
+      qB DI.contDiff.continuous DI
   change Integrable (fun z : ℂ => D1 z ^ 2 + DI z ^ 2) volume
   exact h1.add hI
 
 noncomputable def scaledClosedBallCutoff (R : ℝ) (hR : 0 < R) :
-    TestFunction complexPlane ℝ ⊤ :=
+    TestFunction qA ℝ ⊤ :=
   let χ : ContDiffBump (0 : ℂ) :=
     ⟨R, 2 * R, hR, by linarith⟩
   ⟨χ, χ.contDiff, χ.hasCompactSupport, subset_univ _⟩
@@ -9192,11 +9192,11 @@ theorem scaledClosedBallCutoff_apply_eq
 theorem lineDerivCLM_scaledClosedBallCutoff
     (R : ℝ) (hR : 0 < R) (v z : ℂ) :
     (TestFunction.lineDerivCLM ℝ v (scaledClosedBallCutoff R hR) :
-        TestFunction complexPlane ℝ ⊤) z =
+        TestFunction qA ℝ ⊤) z =
       R⁻¹ *
         (TestFunction.lineDerivCLM ℝ v
           (closedBallCutoff 1 zero_lt_one) :
-            TestFunction complexPlane ℝ ⊤) (R⁻¹ • z) := by
+            TestFunction qA ℝ ⊤) (R⁻¹ • z) := by
   have hsDiff : DifferentiableAt ℝ
       (scaledClosedBallCutoff R hR : ℂ → ℝ) z :=
     ((scaledClosedBallCutoff R hR).contDiff.differentiable (by simp)).differentiableAt
@@ -9264,43 +9264,43 @@ theorem integral_testFunctionGradientSq_scaledClosedBallCutoff
 
 theorem integral_mul_testFunctionLaplacian_eq_neg_gradientPairing
     {q : ℂ → ℝ} (hq : ContDiff ℝ 1 q)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, q z * testFunctionLaplacian φ z ∂volume) =
       -∫ z : ℂ,
         (fderiv ℝ q z 1) *
             ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-              TestFunction complexPlane ℝ ⊤) z) +
+              TestFunction qA ℝ ⊤) z) +
           (fderiv ℝ q z Complex.I) *
             ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-              TestFunction complexPlane ℝ ⊤) z) ∂volume := by
-  let D1 : TestFunction complexPlane ℝ ⊤ :=
+              TestFunction qA ℝ ⊤) z) ∂volume := by
+  let D1 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) φ
-  let D11 : TestFunction complexPlane ℝ ⊤ :=
+  let D11 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) D1
-  let DI : TestFunction complexPlane ℝ ⊤ :=
+  let DI : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I φ
-  let DII : TestFunction complexPlane ℝ ⊤ :=
+  let DII : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I DI
   have hqD11 : Integrable (fun z : ℂ => q z * D11 z) volume :=
-    integrable_mul_testFunction_of_continuous hq.continuous D11
+    qB hq.continuous D11
   have hqDII : Integrable (fun z : ℂ => q z * DII z) volume :=
-    integrable_mul_testFunction_of_continuous hq.continuous DII
+    qB hq.continuous DII
   have hD1cont : Continuous (fun z : ℂ => fderiv ℝ q z 1) :=
     (hq.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hDIcont : Continuous (fun z : ℂ => fderiv ℝ q z Complex.I) :=
     (hq.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hgrad1 : Integrable (fun z : ℂ => fderiv ℝ q z 1 * D1 z) volume :=
-    integrable_mul_testFunction_of_continuous hD1cont D1
+    qB hD1cont D1
   have hgradI : Integrable
       (fun z : ℂ => fderiv ℝ q z Complex.I * DI z) volume :=
-    integrable_mul_testFunction_of_continuous hDIcont DI
+    qB hDIcont DI
   have hIBP1 : (∫ z : ℂ, q z * D11 z ∂volume) =
       -∫ z : ℂ, fderiv ℝ q z 1 * D1 z ∂volume := by
-    simpa only [D11] using smooth_integrationByParts_once hq (1 : ℂ) D1
+    simpa only [D11] using qo hq (1 : ℂ) D1
   have hIBPI : (∫ z : ℂ, q z * DII z ∂volume) =
       -∫ z : ℂ, fderiv ℝ q z Complex.I * DI z ∂volume := by
     simpa only [DII] using
-      smooth_integrationByParts_once hq Complex.I DI
+      qo hq Complex.I DI
   calc
     (∫ z : ℂ, q z * testFunctionLaplacian φ z ∂volume) =
         (∫ z : ℂ, q z * D11 z ∂volume) +
@@ -9321,9 +9321,9 @@ theorem integral_mul_testFunctionLaplacian_eq_neg_gradientPairing
       ring
 
 noncomputable def cutoffSqMul
-    (χ : TestFunction complexPlane ℝ ⊤) (q : ℂ → ℝ)
+    (χ : TestFunction qA ℝ ⊤) (q : ℂ → ℝ)
     (hq : ContDiff ℝ (⊤ : ℕ∞) q) :
-    TestFunction complexPlane ℝ ⊤ :=
+    TestFunction qA ℝ ⊤ :=
   ⟨fun z => χ z * (χ z * q z),
     χ.contDiff.mul (χ.contDiff.mul hq),
     χ.hasCompactSupport.mul_right,
@@ -9331,20 +9331,20 @@ noncomputable def cutoffSqMul
 
 @[simp]
 theorem cutoffSqMul_apply
-    (χ : TestFunction complexPlane ℝ ⊤) (q : ℂ → ℝ)
+    (χ : TestFunction qA ℝ ⊤) (q : ℂ → ℝ)
     (hq : ContDiff ℝ (⊤ : ℕ∞) q) (z : ℂ) :
     cutoffSqMul χ q hq z = χ z ^ 2 * q z := by
   change χ z * (χ z * q z) = χ z ^ 2 * q z
   ring
 
 theorem lineDerivCLM_cutoffSqMul
-    (χ : TestFunction complexPlane ℝ ⊤) (q : ℂ → ℝ)
+    (χ : TestFunction qA ℝ ⊤) (q : ℂ → ℝ)
     (hq : ContDiff ℝ (⊤ : ℕ∞) q) (v z : ℂ) :
     (TestFunction.lineDerivCLM ℝ v (cutoffSqMul χ q hq) :
-        TestFunction complexPlane ℝ ⊤) z =
+        TestFunction qA ℝ ⊤) z =
       2 * χ z * q z *
           ((TestFunction.lineDerivCLM ℝ v χ :
-            TestFunction complexPlane ℝ ⊤) z) +
+            TestFunction qA ℝ ⊤) z) +
         χ z ^ 2 * fderiv ℝ q z v := by
   have hχdiff : DifferentiableAt ℝ (χ : ℂ → ℝ) z :=
     (χ.contDiff.differentiable (by simp)).differentiableAt
@@ -9366,7 +9366,7 @@ theorem lineDerivCLM_cutoffSqMul
   ring
 
 theorem integral_mul_laplacian_cutoffSqMul
-    (χ : TestFunction complexPlane ℝ ⊤) (q : ℂ → ℝ)
+    (χ : TestFunction qA ℝ ⊤) (q : ℂ → ℝ)
     (hq : ContDiff ℝ (⊤ : ℕ∞) q) :
     (∫ z : ℂ, q z *
         testFunctionLaplacian (cutoffSqMul χ q hq) z ∂volume) =
@@ -9375,10 +9375,10 @@ theorem integral_mul_laplacian_cutoffSqMul
           2 * χ z * q z *
             (fderiv ℝ q z 1 *
                 ((TestFunction.lineDerivCLM ℝ (1 : ℂ) χ :
-                  TestFunction complexPlane ℝ ⊤) z) +
+                  TestFunction qA ℝ ⊤) z) +
               fderiv ℝ q z Complex.I *
                 ((TestFunction.lineDerivCLM ℝ Complex.I χ :
-                  TestFunction complexPlane ℝ ⊤) z)) ∂volume := by
+                  TestFunction qA ℝ ⊤) z)) ∂volume := by
   rw [integral_mul_testFunctionLaplacian_eq_neg_gradientPairing
     (hq.of_le (by exact WithTop.coe_le_coe.mpr le_top))]
   congr 1
@@ -9388,7 +9388,7 @@ theorem integral_mul_laplacian_cutoffSqMul
   unfold coordinateGradientSq
   ring
 
-theorem continuous_coordinateGradientSq_of_contDiff
+theorem zf
     {q : ℂ → ℝ} (hq : ContDiff ℝ 1 q) :
     Continuous (coordinateGradientSq q) := by
   exact (((hq.continuous_fderiv one_ne_zero).clm_apply
@@ -9396,12 +9396,12 @@ theorem continuous_coordinateGradientSq_of_contDiff
       (((hq.continuous_fderiv one_ne_zero).clm_apply
         continuous_const).pow 2)
 
-theorem hasCompactSupport_testFunctionGradientSq
-    (χ : TestFunction complexPlane ℝ ⊤) :
+theorem zl
+    (χ : TestFunction qA ℝ ⊤) :
     HasCompactSupport (testFunctionGradientSq χ) := by
-  let D1 : TestFunction complexPlane ℝ ⊤ :=
+  let D1 : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ (1 : ℂ) χ
-  let DI : TestFunction complexPlane ℝ ⊤ :=
+  let DI : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ Complex.I χ
   have h1 : HasCompactSupport (fun z : ℂ => D1 z ^ 2) := by
     change HasCompactSupport ((fun x : ℝ => x ^ 2) ∘ (D1 : ℂ → ℝ))
@@ -9412,14 +9412,14 @@ theorem hasCompactSupport_testFunctionGradientSq
   change HasCompactSupport (fun z : ℂ => D1 z ^ 2 + DI z ^ 2)
   exact h1.add hI
 
-theorem integrable_cutoffSq_coordinateGradientSq
+theorem zj
     {q : ℂ → ℝ} (hq : ContDiff ℝ 1 q)
-    (χ : TestFunction complexPlane ℝ ⊤) :
+    (χ : TestFunction qA ℝ ⊤) :
     Integrable (fun z : ℂ => χ z ^ 2 * coordinateGradientSq q z) volume := by
   have hcont : Continuous (fun z : ℂ =>
       χ z ^ 2 * coordinateGradientSq q z) :=
     (χ.contDiff.continuous.pow 2).mul
-      (continuous_coordinateGradientSq_of_contDiff hq)
+      (zf hq)
   have hcompact : HasCompactSupport (fun z : ℂ =>
       χ z ^ 2 * coordinateGradientSq q z) := by
     have hs : HasCompactSupport (fun z : ℂ =>
@@ -9432,10 +9432,10 @@ theorem integrable_cutoffSq_coordinateGradientSq
 
 theorem integral_cutoffSq_mul_coordinateGradientSq_le
     (q : ℂ → ℝ) (hq : ContDiff ℝ (⊤ : ℕ∞) q)
-    (χ : TestFunction complexPlane ℝ ⊤)
+    (χ : TestFunction qA ℝ ⊤)
     (hq0 : ∀ z, 0 ≤ q z)
     (μ ν : Measure ℂ) [IsLocallyFiniteMeasure μ] [IsLocallyFiniteMeasure ν]
-    (hΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (hΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, q z * testFunctionLaplacian ψ z ∂volume) =
         (∫ z : ℂ, ψ z ∂ν) - ∫ z : ℂ, ψ z ∂μ) :
     (∫ z : ℂ, χ z ^ 2 * coordinateGradientSq q z ∂volume) ≤
@@ -9445,17 +9445,17 @@ theorem integral_cutoffSq_mul_coordinateGradientSq_le
   let P : ℂ → ℝ := fun z =>
     fderiv ℝ q z 1 *
         ((TestFunction.lineDerivCLM ℝ (1 : ℂ) χ :
-          TestFunction complexPlane ℝ ⊤) z) +
+          TestFunction qA ℝ ⊤) z) +
       fderiv ℝ q z Complex.I *
         ((TestFunction.lineDerivCLM ℝ Complex.I χ :
-          TestFunction complexPlane ℝ ⊤) z)
+          TestFunction qA ℝ ⊤) z)
   let B : ℂ → ℝ := fun z => 2 * χ z * q z * P z
   let D : ℂ → ℝ := fun z => q z ^ 2 * testFunctionGradientSq χ z
   have hq1 : ContDiff ℝ 1 q :=
     hq.of_le (by exact WithTop.coe_le_coe.mpr le_top)
   have hAcont : Continuous A := by
     exact (χ.contDiff.continuous.pow 2).mul
-      (continuous_coordinateGradientSq_of_contDiff hq1)
+      (zf hq1)
   have hAcompact : HasCompactSupport A := by
     have hs : HasCompactSupport (fun z : ℂ =>
         χ z * (χ z * coordinateGradientSq q z)) :=
@@ -9494,10 +9494,10 @@ theorem integral_cutoffSq_mul_coordinateGradientSq_le
   have hDcont : Continuous D := by
     exact (hq.continuous.pow 2).mul (continuous_testFunctionGradientSq χ)
   have hDcompact : HasCompactSupport D := by
-    exact (hasCompactSupport_testFunctionGradientSq χ).mul_left
+    exact (zl χ).mul_left
   have hDint : Integrable D volume :=
     hDcont.integrable_of_hasCompactSupport hDcompact
-  let ψ : TestFunction complexPlane ℝ ⊤ := cutoffSqMul χ q hq
+  let ψ : TestFunction qA ℝ ⊤ := cutoffSqMul χ q hq
   have hψ0 : ∀ z, 0 ≤ ψ z := by
     intro z
     rw [show ψ z = χ z ^ 2 * q z by
@@ -9525,12 +9525,12 @@ theorem integral_cutoffSq_mul_coordinateGradientSq_le
         (χ z * fderiv ℝ q z 1 +
           2 * q z *
             ((TestFunction.lineDerivCLM ℝ (1 : ℂ) χ :
-              TestFunction complexPlane ℝ ⊤) z)),
+              TestFunction qA ℝ ⊤) z)),
       sq_nonneg
         (χ z * fderiv ℝ q z Complex.I +
           2 * q z *
             ((TestFunction.lineDerivCLM ℝ Complex.I χ :
-              TestFunction complexPlane ℝ ⊤) z))]
+              TestFunction qA ℝ ⊤) z))]
   have hrightInt : Integrable
       (fun z : ℂ => (2 : ℝ)⁻¹ * A z + 2 * D z) volume :=
     (hAint.const_mul (2 : ℝ)⁻¹).add (hDint.const_mul 2)
@@ -9546,13 +9546,13 @@ theorem integral_cutoffSq_mul_coordinateGradientSq_le
 noncomputable def ofRealDensityMeasure (f : ℂ → ℝ) : Measure ℂ :=
   volume.withDensity fun z => ENNReal.ofReal (f z)
 
-theorem isLocallyFiniteMeasure_ofRealDensityMeasure
+theorem ze
     {f : ℂ → ℝ} (hf : Continuous f) :
     IsLocallyFiniteMeasure (ofRealDensityMeasure f) := by
   unfold ofRealDensityMeasure
   exact IsLocallyFiniteMeasure.withDensity_ofReal hf
 
-theorem integral_ofRealDensityMeasure
+theorem zu
     {f : ℂ → ℝ} (hf : Measurable f) (hf0 : ∀ z, 0 ≤ f z)
     (g : ℂ → ℝ) :
     (∫ z : ℂ, g z ∂(ofRealDensityMeasure f)) =
@@ -9567,18 +9567,18 @@ theorem integral_ofRealDensityMeasure
 theorem integral_cutoffSq_approximatedMaximumGap_le
     {u v : ℂ → ℝ}
     (hu : LocallyIntegrable u volume) (hv : LocallyIntegrable v volume)
-    (huΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (huΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, u z * testFunctionLaplacian ψ z ∂volume)
-    (hvΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    (hvΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, v z * testFunctionLaplacian ψ z ∂volume)
-    (n : ℕ) (χ : TestFunction complexPlane ℝ ⊤) :
+    (n : ℕ) (χ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, χ z ^ 2 *
         coordinateGradientSq (approximatedMaximumGap n u v) z ∂volume) ≤
       2 * (∫ z : ℂ,
         cutoffSqMul χ (approximatedMaximumGap n u v)
-            (contDiff_top_approximatedMaximumGap n hu hv) z *
+            (qG n hu hv) z *
           Δ (smoothByTestFunction (Ζa n) u) z
           ∂volume) +
         4 * ∫ z : ℂ,
@@ -9589,37 +9589,37 @@ theorem integral_cutoffSq_approximatedMaximumGap_le
     Δ (smoothByTestFunction (Ζa n) u)
   let t : ℂ → ℝ := Δ (approximatedMaximum n u v)
   have hq : ContDiff ℝ (⊤ : ℕ∞) q :=
-    contDiff_top_approximatedMaximumGap n hu hv
+    qG n hu hv
   have hscont : Continuous s := by
     exact continuous_laplacian_of_contDiff
-      ((contDiff_smoothByTestFunction (Ζa n) hu).of_le
+      ((qF (Ζa n) hu).of_le
         (by exact WithTop.coe_le_coe.mpr le_top))
   have htcont : Continuous t := by
     exact continuous_laplacian_of_contDiff
-      ((contDiff_top_approximatedMaximum n hu hv).of_le
+      ((qx n hu hv).of_le
         (by exact WithTop.coe_le_coe.mpr le_top))
   have hs0 : ∀ z, 0 ≤ s z := fun z =>
-    laplacian_smoothByTestFunction_nonneg_of_weak hu huΔ
-      (Ζa n) (positiveApproxTestFunction_nonneg n) z
+    ql hu huΔ
+      (Ζa n) (qh n) z
   have ht0 : ∀ z, 0 ≤ t z := fun z =>
     laplacian_approximatedMaximum_nonneg_of_weak hu hv huΔ hvΔ n z
   let μs : Measure ℂ := ofRealDensityMeasure s
   let νt : Measure ℂ := ofRealDensityMeasure t
   let _ : IsLocallyFiniteMeasure μs :=
-    isLocallyFiniteMeasure_ofRealDensityMeasure hscont
+    ze hscont
   let _ : IsLocallyFiniteMeasure νt :=
-    isLocallyFiniteMeasure_ofRealDensityMeasure htcont
-  have hpoisson (ψ : TestFunction complexPlane ℝ ⊤) :
+    ze htcont
+  have hpoisson (ψ : TestFunction qA ℝ ⊤) :
       (∫ z : ℂ, q z * testFunctionLaplacian ψ z ∂volume) =
         (∫ z : ℂ, ψ z ∂νt) - ∫ z : ℂ, ψ z ∂μs := by
-    rw [integral_ofRealDensityMeasure htcont.measurable ht0,
-      integral_ofRealDensityMeasure hscont.measurable hs0]
+    rw [zu htcont.measurable ht0,
+      zu hscont.measurable hs0]
     rw [smooth_laplacian_integrationByParts
       (hq.of_le (by exact WithTop.coe_le_coe.mpr le_top)) ψ]
     have htsInt : Integrable (fun z : ℂ => t z * ψ z) volume :=
-      integrable_mul_testFunction_of_continuous htcont ψ
+      qB htcont ψ
     have hssInt : Integrable (fun z : ℂ => s z * ψ z) volume :=
-      integrable_mul_testFunction_of_continuous hscont ψ
+      qB hscont ψ
     rw [← integral_sub htsInt hssInt]
     apply integral_congr_ae
     filter_upwards [] with z
@@ -9629,15 +9629,15 @@ theorem integral_cutoffSq_approximatedMaximumGap_le
     rw [hsub]
     ring
   have h := integral_cutoffSq_mul_coordinateGradientSq_le
-    q hq χ (fun z => approximatedMaximumGap_nonneg n u v z)
+    q hq χ (fun z => zO n u v z)
       μs νt hpoisson
-  rw [integral_ofRealDensityMeasure hscont.measurable hs0] at h
+  rw [zu hscont.measurable hs0] at h
   simpa only [q, s, mul_comm] using h
 
 theorem tendsto_integral_abs_mul_fderiv_of_tendsto_energy
     (q : ℕ → ℂ → ℝ)
     (hq : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (q n))
-    (φ : TestFunction complexPlane ℝ ⊤) (v : ℂ)
+    (φ : TestFunction qA ℝ ⊤) (v : ℂ)
     (hdir : ∀ n z, (fderiv ℝ (q n) z v) ^ 2 ≤
       coordinateGradientSq (q n) z)
     (henergy : Tendsto (fun n => ∫ z : ℂ,
@@ -9746,7 +9746,7 @@ theorem tendsto_integral_mul_testFunction_of_tendsto_setIntegral_abs
     (q : ℕ → ℂ → ℝ) (f : ℂ → ℝ)
     (hq : ∀ n, LocallyIntegrable (q n) volume)
     (hf : LocallyIntegrable f volume)
-    (φ : TestFunction complexPlane ℝ ⊤)
+    (φ : TestFunction qA ℝ ⊤)
     (hL1 : Tendsto (fun n => ∫ z : ℂ in tsupport φ,
       |q n z - f z| ∂volume) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ z : ℂ, q n z * φ z ∂volume)
@@ -9817,25 +9817,25 @@ theorem tendsto_integral_mul_testFunction_of_tendsto_setIntegral_abs
   filter_upwards [] with z
   ring
 
-theorem integral_mul_lineDeriv_eq_zero_of_l1_of_energy
+theorem zQ
     (q : ℕ → ℂ → ℝ) (f : ℂ → ℝ)
     (hq : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (q n))
     (hf : LocallyIntegrable f volume)
     (hL1 : ∀ (L : Set ℂ), IsCompact L →
       Tendsto (fun n => ∫ z : ℂ in L, |q n z - f z| ∂volume)
         atTop (𝓝 0))
-    (henergy : ∀ χ : TestFunction complexPlane ℝ ⊤,
+    (henergy : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq (q n) z ∂volume)
           atTop (𝓝 0))
     (v : ℂ)
     (hdir : ∀ n z, (fderiv ℝ (q n) z v) ^ 2 ≤
       coordinateGradientSq (q n) z)
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, f z *
       ((TestFunction.lineDerivCLM ℝ v φ :
-        TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0 := by
-  let Dφ : TestFunction complexPlane ℝ ⊤ :=
+        TestFunction qA ℝ ⊤) z) ∂volume) = 0 := by
+  let Dφ : TestFunction qA ℝ ⊤ :=
     TestFunction.lineDerivCLM ℝ v φ
   have hqloc (n : ℕ) : LocallyIntegrable (q n) volume :=
     (hq n).continuous.locallyIntegrable
@@ -9863,7 +9863,7 @@ theorem integral_mul_lineDeriv_eq_zero_of_l1_of_energy
   have hzero : Tendsto (fun n => ∫ z : ℂ, q n z * Dφ z ∂volume)
       atTop (𝓝 0) := by
     have ht := hgrad.neg.congr' (Eventually.of_forall fun n =>
-      (smooth_integrationByParts_once
+      (qo
         ((hq n).of_le (by exact WithTop.coe_le_coe.mpr le_top)) v φ).symm)
     simpa only [neg_zero] using ht
   exact tendsto_nhds_unique hpair hzero
@@ -9875,15 +9875,15 @@ theorem integral_mul_lineDeriv_one_eq_zero_of_l1_of_energy
     (hL1 : ∀ (L : Set ℂ), IsCompact L →
       Tendsto (fun n => ∫ z : ℂ in L, |q n z - f z| ∂volume)
         atTop (𝓝 0))
-    (henergy : ∀ χ : TestFunction complexPlane ℝ ⊤,
+    (henergy : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq (q n) z ∂volume)
           atTop (𝓝 0))
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, f z *
       ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-        TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0 := by
-  apply integral_mul_lineDeriv_eq_zero_of_l1_of_energy
+        TestFunction qA ℝ ⊤) z) ∂volume) = 0 := by
+  apply zQ
     q f hq hf hL1 henergy (1 : ℂ)
   intro n z
   unfold coordinateGradientSq
@@ -9896,37 +9896,37 @@ theorem integral_mul_lineDeriv_I_eq_zero_of_l1_of_energy
     (hL1 : ∀ (L : Set ℂ), IsCompact L →
       Tendsto (fun n => ∫ z : ℂ in L, |q n z - f z| ∂volume)
         atTop (𝓝 0))
-    (henergy : ∀ χ : TestFunction complexPlane ℝ ⊤,
+    (henergy : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq (q n) z ∂volume)
           atTop (𝓝 0))
-    (φ : TestFunction complexPlane ℝ ⊤) :
+    (φ : TestFunction qA ℝ ⊤) :
     (∫ z : ℂ, f z *
       ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-        TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0 := by
-  apply integral_mul_lineDeriv_eq_zero_of_l1_of_energy
+        TestFunction qA ℝ ⊤) z) ∂volume) = 0 := by
+  apply zQ
     q f hq hf hL1 henergy Complex.I
   intro n z
   unfold coordinateGradientSq
   nlinarith [sq_nonneg (fderiv ℝ (q n) z 1)]
 
-theorem fderiv_smoothByTestFunction_eq_zero_of_distributional
+theorem qt
     {u : ℂ → ℝ} (hu : LocallyIntegrable u volume) (v : ℂ)
-    (hdu : ∀ φ : TestFunction complexPlane ℝ ⊤,
+    (hdu : ∀ φ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, u z *
         ((TestFunction.lineDerivCLM ℝ v φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0)
-    (ρ : TestFunction complexPlane ℝ ⊤) (x : ℂ) :
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0)
+    (ρ : TestFunction qA ℝ ⊤) (x : ℂ) :
     fderiv ℝ (smoothByTestFunction ρ u) x v = 0 := by
   rw [fderiv_smoothByTestFunction_apply ρ hu x v]
   have h := hdu (reverseTranslateTestFunction x ρ)
   have hneg (y : ℂ) :
       ((TestFunction.lineDerivCLM ℝ v
         (reverseTranslateTestFunction x ρ) :
-          TestFunction complexPlane ℝ ⊤) y) =
+          TestFunction qA ℝ ⊤) y) =
         -((TestFunction.lineDerivCLM ℝ v ρ :
-          TestFunction complexPlane ℝ ⊤) (x - y)) := by
-    rw [lineDerivCLM_reverseTranslateTestFunction_apply]
+          TestFunction qA ℝ ⊤) (x - y)) := by
+    rw [zL]
     have hd : DifferentiableAt ℝ (ρ : ℂ → ℝ) (x - y) :=
       (ρ.contDiff.differentiable (by simp)).differentiableAt
     rw [TestFunction.lineDerivCLM_apply_of_le (by simp),
@@ -9936,10 +9936,10 @@ theorem fderiv_smoothByTestFunction_eq_zero_of_distributional
   have heq : (∫ y : ℂ, u y *
         ((TestFunction.lineDerivCLM ℝ v
           (reverseTranslateTestFunction x ρ) :
-            TestFunction complexPlane ℝ ⊤) y) ∂volume) =
+            TestFunction qA ℝ ⊤) y) ∂volume) =
       -∫ y : ℂ, u y *
         ((TestFunction.lineDerivCLM ℝ v ρ :
-          TestFunction complexPlane ℝ ⊤) (x - y)) ∂volume := by
+          TestFunction qA ℝ ⊤) (x - y)) ∂volume := by
     rw [← integral_neg]
     apply integral_congr_ae
     filter_upwards [] with y
@@ -9948,29 +9948,29 @@ theorem fderiv_smoothByTestFunction_eq_zero_of_distributional
   rw [heq] at h
   have htarget : (∫ y : ℂ, u y *
       ((TestFunction.lineDerivCLM ℝ v ρ :
-        TestFunction complexPlane ℝ ⊤) (x - y)) ∂volume) = 0 := by
+        TestFunction qA ℝ ⊤) (x - y)) ∂volume) = 0 := by
     linarith
   exact htarget
 
 theorem smoothByTestFunction_eq_of_distributional_gradient_zero
     {u : ℂ → ℝ} (hu : LocallyIntegrable u volume)
-    (hdu1 : ∀ φ : TestFunction complexPlane ℝ ⊤,
+    (hdu1 : ∀ φ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, u z *
         ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0)
-    (hduI : ∀ φ : TestFunction complexPlane ℝ ⊤,
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0)
+    (hduI : ∀ φ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, u z *
         ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0)
-    (ρ : TestFunction complexPlane ℝ ⊤) (x y : ℂ) :
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0)
+    (ρ : TestFunction qA ℝ ⊤) (x y : ℂ) :
     smoothByTestFunction ρ u x = smoothByTestFunction ρ u y := by
   have hline1 (z : ℂ) :
       fderiv ℝ (smoothByTestFunction ρ u) z (1 : ℂ) = 0 :=
-    fderiv_smoothByTestFunction_eq_zero_of_distributional
+    qt
       hu (1 : ℂ) hdu1 ρ z
   have hlineI (z : ℂ) :
       fderiv ℝ (smoothByTestFunction ρ u) z Complex.I = 0 :=
-    fderiv_smoothByTestFunction_eq_zero_of_distributional
+    qt
       hu Complex.I hduI ρ z
   have hfderiv (z : ℂ) : fderiv ℝ (smoothByTestFunction ρ u) z = 0 := by
     apply ContinuousLinearMap.ext
@@ -9980,19 +9980,19 @@ theorem smoothByTestFunction_eq_of_distributional_gradient_zero
     rw [ha, map_add, map_smul, map_smul, hline1 z, hlineI z]
     simp
   exact is_const_of_fderiv_eq_zero
-    ((contDiff_smoothByTestFunction ρ hu).differentiable (by simp))
+    ((qF ρ hu).differentiable (by simp))
       hfderiv x y
 
 theorem exists_ae_eq_const_of_distributional_gradient_zero
     {u : ℂ → ℝ} (hu : LocallyIntegrable u volume)
-    (hdu1 : ∀ φ : TestFunction complexPlane ℝ ⊤,
+    (hdu1 : ∀ φ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, u z *
         ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0)
-    (hduI : ∀ φ : TestFunction complexPlane ℝ ⊤,
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0)
+    (hduI : ∀ φ : TestFunction qA ℝ ⊤,
       (∫ z : ℂ, u z *
         ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0) :
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0) :
     ∃ c : ℝ, u =ᵐ[volume] fun _ => c := by
   have hconv := ae_tendsto_smoothByPositiveApprox hu
   have hball : volume (Metric.ball (0 : ℂ) 1) ≠ 0 :=
@@ -10080,7 +10080,7 @@ noncomputable def regularizedLogLaplacianDensity
   ∫ a : K, planarLogMollifier ε (z - (a : ℂ)) ∂μ
 
 noncomputable def regularizedLogPotentialDistribution
-    {K : Set ℂ} (μ : Measure K) (ε : ℝ) : 𝓓'(complexPlane, ℝ) :=
+    {K : Set ℂ} (μ : Measure K) (ε : ℝ) : 𝓓'(qA, ℝ) :=
   TestFunction.integralAgainstBilinCLM
     (ContinuousLinearMap.mul ℝ ℝ) volume
     (regularizedLogPotential μ ε)
@@ -10100,7 +10100,7 @@ theorem ae_logPotentialE_eq_coe_logPotential_volume
       logPotentialE μ =ᵐ[volume.restrict (Metric.closedBall 0 n)]
         (fun z : ℂ => (logPotential μ z : EReal)) := by
     let L : Set ℂ := Metric.closedBall 0 n
-    have hprod := integrable_logKernel_compact_prod hK
+    have hprod := za hK
       (isCompact_closedBall (0 : ℂ) n) μ
     have hint : ∀ᵐ z : ℂ ∂(volume.restrict L),
         Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ :=
@@ -10123,7 +10123,7 @@ theorem ae_logPotentialE_eq_coe_logPotential_volume
         ∀ᵐ a : K ∂μ, (a : ℂ) ≠ z :=
       (Measure.ae_ae_comm hdiagMeas).mpr hdiagRight
     filter_upwards [hint, hdiag] with z hzint hzdiag
-    exact logPotentialE_eq_coe_logPotential_of_integrable
+    exact qL
       hK μ z hzint hzdiag
   have hglobal (n : ℕ) : ∀ᵐ z : ℂ ∂volume,
       z ∈ Metric.closedBall 0 n →
@@ -10137,13 +10137,13 @@ theorem ae_logPotentialE_eq_coe_logPotential_volume
     simpa only [Set.mem_iUnion] using this
   exact hz n hn
 
-theorem ae_logPotential_le_truncatedLogPotential_volume
+theorem zP
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
     (m : ℕ) :
     logPotential μ ≤ᵐ[volume] truncatedLogPotential μ (m : ℝ) := by
   filter_upwards [ae_logPotentialE_eq_coe_logPotential_volume hK μ]
     with z hz
-  have hle := logPotentialE_le_truncatedLogPotential μ z m
+  have hle := zD μ z m
   rw [hz] at hle
   exact EReal.coe_le_coe_iff.mp hle
 
@@ -10167,8 +10167,8 @@ theorem tendsto_approximatedMaximumGap_prod_of_contact
       (atTop ×ˢ 𝓝 a) (𝓝 0) := by
   let u : ℂ → ℝ := logPotential μ
   let v : ℂ → ℝ := logPotential σ
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   have huLower (n : ℕ) (x : ℂ) :
       e ≤ smoothByTestFunction (Ζa n) u x := by
     rw [← smoothByPositiveApprox_const n e x]
@@ -10183,10 +10183,10 @@ theorem tendsto_approximatedMaximumGap_prod_of_contact
   have hm' : truncatedLogPotential σ (m : ℝ) a < e + ε / 4 :=
     EReal.coe_lt_coe_iff.mp hm
   let t : ℂ → ℝ := truncatedLogPotential σ (m : ℝ)
-  have ht : Continuous t := continuous_truncatedLogPotential hE σ (m : ℝ)
+  have ht : Continuous t := qO hE σ (m : ℝ)
   have hvle : v ≤ᵐ[volume] t := by
     simpa only [v, t] using
-      ae_logPotential_le_truncatedLogPotential_volume hE σ m
+      zP hE σ m
   have hsmooth := tendsto_smoothByPositiveApprox_prod ht a
   have hsmoothEv : ∀ᶠ p : ℕ × ℂ in atTop ×ˢ 𝓝 a,
       dist (smoothByTestFunction (Ζa p.1) t p.2)
@@ -10197,7 +10197,7 @@ theorem tendsto_approximatedMaximumGap_prod_of_contact
       (atTop ×ˢ 𝓝 a) (𝓝 0) := by
     have hbase : Tendsto (fun p : ℕ × ℂ => positiveApproxRadius p.1)
         (atTop ×ˢ 𝓝 a) (𝓝 0) :=
-      tendsto_positiveApproxRadius.comp tendsto_fst
+      qV.comp tendsto_fst
     convert hbase.mul_const (Real.log 2 / 2) using 1
     · funext p
       ring
@@ -10224,15 +10224,15 @@ theorem tendsto_approximatedMaximumGap_prod_of_contact
     exact ⟨by positivity, hvudiff⟩
   have hr0 : 0 ≤ r := by
     exact div_nonneg
-      (mul_nonneg (positiveApproxRadius_pos p.1).le
+      (mul_nonneg (qN p.1).le
         (Real.log_pos one_lt_two).le) (by norm_num)
   have hr : r < ε / 2 := by
     simpa only [r, Real.dist_eq, sub_zero, abs_of_nonneg hr0] using hpReg
-  have hq0 := approximatedMaximumGap_nonneg p.1 u v p.2
+  have hq0 := zO p.1 u v p.2
   have hqUpper : approximatedMaximumGap p.1 u v p.2 ≤
       max 0 (vn - un) + r := by
     have hmax := regularizedMax_le_max_add
-      (positiveApproxRadius_pos p.1) un vn
+      (qN p.1) un vn
     change approximatedMaximum p.1 u v p.2 - un ≤ max 0 (vn - un) + r
     change (2 : ℝ)⁻¹ *
         (un + vn + regularizedAbs (positiveApproxRadius p.1) (un - vn)) - un ≤ _
@@ -10254,15 +10254,15 @@ theorem exists_uniform_bound_approximatedMaximumGap_on_tsupport
     (μ : Measure K) (σ : Measure E)
     [IsFiniteMeasure μ] [IsFiniteMeasure σ]
     (e : ℝ) (hμlower : ∀ z : ℂ, e ≤ logPotential μ z)
-    (χ : TestFunction complexPlane ℝ ⊤) :
+    (χ : TestFunction qA ℝ ⊤) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ n z, z ∈ tsupport χ →
       approximatedMaximumGap n (logPotential μ) (logPotential σ) z ≤ B := by
   let u : ℂ → ℝ := logPotential μ
   let v : ℂ → ℝ := logPotential σ
   let t : ℂ → ℝ := truncatedLogPotential σ 0
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
-  have ht : Continuous t := continuous_truncatedLogPotential hE σ 0
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
+  have ht : Continuous t := qO hE σ 0
   obtain ⟨R₀, hχR₀⟩ :=
     χ.hasCompactSupport.isBounded.subset_closedBall (0 : ℂ)
   let R : ℝ := max R₀ 0
@@ -10283,13 +10283,13 @@ theorem exists_uniform_bound_approximatedMaximumGap_on_tsupport
       continuous_const.locallyIntegrable hu hμlower z
   have hvle : v ≤ᵐ[volume] t := by
     simpa [v, t] using
-      ae_logPotential_le_truncatedLogPotential_volume hE σ 0
+      zP hE σ 0
   have hvSmooth : smoothByTestFunction (Ζa n) v z ≤
       smoothByTestFunction (Ζa n) t z :=
     smoothByPositiveApprox_mono_ae n hv ht.locallyIntegrable hvle z
   have htSmooth :
       smoothByTestFunction (Ζa n) t z ≤ C := by
-    apply smoothByPositiveApprox_le_of_le_on_ball n ht.locallyIntegrable z C
+    apply zn n ht.locallyIntegrable z C
     intro y hy
     have hzR := hχR hz
     simp only [Metric.mem_closedBall, dist_zero_right] at hzR
@@ -10302,7 +10302,7 @@ theorem exists_uniform_bound_approximatedMaximumGap_on_tsupport
         ‖y‖ = ‖z + (y - z)‖ := by congr 1 <;> module
         _ ≤ ‖z‖ + ‖y - z‖ := norm_add_le _ _
         _ ≤ R + 1 := by
-          linarith [hyz, positiveApproxRadius_le_one n]
+          linarith [hyz, qv n]
     exact (le_abs_self (t y)).trans (by
       simpa only [Real.norm_eq_abs] using hC y hyS)
   have hdiff :
@@ -10315,8 +10315,8 @@ theorem exists_uniform_bound_approximatedMaximumGap_on_tsupport
       max 0 (C - e) := max_le_max le_rfl hdiff
   have hr : positiveApproxRadius n * Real.log 2 / 2 ≤ Real.log 2 / 2 := by
     have hlog : 0 ≤ Real.log 2 := (Real.log_pos one_lt_two).le
-    nlinarith [positiveApproxRadius_le_one n,
-      (positiveApproxRadius_pos n).le]
+    nlinarith [qv n,
+      (qN n).le]
   exact (approximatedMaximumGap_le n u v z).trans (by
     dsimp only [B]
     exact add_le_add hmax hr)
@@ -10326,20 +10326,20 @@ theorem tendsto_smooth_cutoffSqMul_approximatedMaximumGap_of_contact
     (μ : Measure K) (σ : Measure E)
     [IsFiniteMeasure μ] [IsFiniteMeasure σ]
     (e : ℝ) (hμlower : ∀ z : ℂ, e ≤ logPotential μ z)
-    (χ : TestFunction complexPlane ℝ ⊤)
+    (χ : TestFunction qA ℝ ⊤)
     {a : ℂ} (hcontact : logPotentialE σ a ≤ (e : EReal)) :
     Tendsto (fun n =>
         smoothByTestFunction (Ζa n)
           (cutoffSqMul χ
             (approximatedMaximumGap n (logPotential μ) (logPotential σ))
-            (contDiff_top_approximatedMaximumGap n
-              (locallyIntegrable_logPotential hK μ)
-              (locallyIntegrable_logPotential hE σ)) : ℂ → ℝ) a)
+            (qG n
+              (qC hK μ)
+              (qC hE σ)) : ℂ → ℝ) a)
       atTop (𝓝 0) := by
   let u : ℂ → ℝ := logPotential μ
   let v : ℂ → ℝ := logPotential σ
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   have hgap := tendsto_approximatedMaximumGap_prod_of_contact
     hK hE μ σ e hμlower hcontact
   have hχ : Tendsto (fun p : ℕ × ℂ => χ p.2 ^ 2)
@@ -10347,7 +10347,7 @@ theorem tendsto_smooth_cutoffSqMul_approximatedMaximumGap_of_contact
     (((χ.continuous.tendsto a).comp tendsto_snd).pow 2)
   have hprod : Tendsto (fun p : ℕ × ℂ =>
       (cutoffSqMul χ (approximatedMaximumGap p.1 u v)
-        (contDiff_top_approximatedMaximumGap p.1 hu hv) : ℂ → ℝ) p.2)
+        (qG p.1 hu hv) : ℂ → ℝ) p.2)
       (atTop ×ˢ 𝓝 a) (𝓝 0) := by
     simpa only [cutoffSqMul_apply, mul_zero] using hχ.mul hgap
   have hconv := ContDiffBump.convolution_tendsto_right
@@ -10355,15 +10355,15 @@ theorem tendsto_smooth_cutoffSqMul_approximatedMaximumGap_of_contact
     (φ := positiveApproxBump)
     (g := fun n : ℕ =>
       (cutoffSqMul χ (approximatedMaximumGap n u v)
-        (contDiff_top_approximatedMaximumGap n hu hv) : ℂ → ℝ))
+        (qG n hu hv) : ℂ → ℝ))
     (k := fun _n : ℕ => a) (x₀ := a) (z₀ := (0 : ℝ))
-    tendsto_positiveApproxRadius
+    qV
     (Eventually.of_forall fun n =>
       (cutoffSqMul χ (approximatedMaximumGap n u v)
-        (contDiff_top_approximatedMaximumGap n hu hv)).contDiff.continuous
+        (qG n hu hv)).contDiff.continuous
           |>.aestronglyMeasurable)
     hprod tendsto_const_nhds
-  simpa only [positiveApproxBump_rOut, smoothByPositiveApprox_eq, u, v] using hconv
+  simpa only [positiveApproxBump_rOut, qH, u, v] using hconv
 
 theorem eventually_approximatedMaximumGap_le_at_infinity
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
@@ -10377,15 +10377,15 @@ theorem eventually_approximatedMaximumGap_le_at_infinity
   let ε : ℝ := δ / 3
   have hε : 0 < ε := by dsimp [ε]; positivity
   obtain ⟨R₀, hR₀, hfar⟩ :=
-    exists_logPotential_sub_logPotential_lower_at_infinity
+    qs
       hK hE μ σ hε
   let R : ℝ := R₀ + 1
   have hR : 0 < R := by dsimp [R]; linarith
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   have hreg : Tendsto (fun n : ℕ =>
       positiveApproxRadius n * Real.log 2 / 2) atTop (𝓝 0) := by
-    convert tendsto_positiveApproxRadius.mul_const (Real.log 2 / 2) using 1
+    convert qV.mul_const (Real.log 2 / 2) using 1
     · funext n
       ring
     · ring
@@ -10404,7 +10404,7 @@ theorem eventually_approximatedMaximumGap_le_at_infinity
       have := norm_add_le (z - y) y
       simpa only [sub_add_cancel] using this
     have hyR₀ : R₀ ≤ ‖y‖ := by
-      have hradius := positiveApproxRadius_le_one n
+      have hradius := qv n
       rw [norm_sub_rev] at hyz
       dsimp only [R] at hz
       linarith
@@ -10414,7 +10414,7 @@ theorem eventually_approximatedMaximumGap_le_at_infinity
   have hdiff :
       smoothByTestFunction (Ζa n) v z -
           smoothByTestFunction (Ζa n) u z ≤ ε := by
-    have hs := smoothByPositiveApprox_le_of_le_on_ball n
+    have hs := zn n
       (hv.sub hu) z ε hlocal
     rw [smoothByPositiveApprox_sub n hv hu z] at hs
     exact hs
@@ -10435,12 +10435,12 @@ theorem integral_sq_mul_gradient_scaledClosedBallCutoff_le
         testFunctionGradientSq (scaledClosedBallCutoff R hR) z ∂volume) ≤
       δ ^ 2 * ∫ z : ℂ,
         testFunctionGradientSq (closedBallCutoff 1 zero_lt_one) z ∂volume := by
-  let η : TestFunction complexPlane ℝ ⊤ := scaledClosedBallCutoff R hR
+  let η : TestFunction qA ℝ ⊤ := scaledClosedBallCutoff R hR
   let G : ℂ → ℝ := testFunctionGradientSq η
   have hleftCont : Continuous (fun z : ℂ => q z ^ 2 * G z) :=
     (hq.continuous.pow 2).mul (continuous_testFunctionGradientSq η)
   have hleftCompact : HasCompactSupport (fun z : ℂ => q z ^ 2 * G z) :=
-    (hasCompactSupport_testFunctionGradientSq η).mul_left
+    (zl η).mul_left
   have hleftInt : Integrable (fun z : ℂ => q z ^ 2 * G z) volume :=
     hleftCont.integrable_of_hasCompactSupport hleftCompact
   have hrightInt : Integrable (fun z : ℂ => δ ^ 2 * G z) volume :=
@@ -10466,7 +10466,7 @@ theorem integral_sq_mul_gradient_scaledClosedBallCutoff_le
 
 theorem integral_cutoffSqMul_laplacian_smooth_logPotential_eq
     {K : Set ℂ} (hK : IsCompact K) (μ : Measure K) [IsFiniteMeasure μ]
-    (n : ℕ) (χ : TestFunction complexPlane ℝ ⊤)
+    (n : ℕ) (χ : TestFunction qA ℝ ⊤)
     (q : ℂ → ℝ) (hq : ContDiff ℝ (⊤ : ℕ∞) q) :
     (∫ z : ℂ, cutoffSqMul χ q hq z *
         Δ (smoothByTestFunction (Ζa n)
@@ -10474,8 +10474,8 @@ theorem integral_cutoffSqMul_laplacian_smooth_logPotential_eq
       (2 * Real.pi) * ∫ a : K,
         smoothByTestFunction (Ζa n)
           (cutoffSqMul χ q hq : ℂ → ℝ) (a : ℂ) ∂μ := by
-  let ψ : TestFunction complexPlane ℝ ⊤ := cutoffSqMul χ q hq
-  let ρ : TestFunction complexPlane ℝ ⊤ := Ζa n
+  let ψ : TestFunction qA ℝ ⊤ := cutoffSqMul χ q hq
+  let ρ : TestFunction qA ℝ ⊤ := Ζa n
   have hψ : Integrable (ψ : ℂ → ℝ) volume :=
     ψ.contDiff.continuous.integrable_of_hasCompactSupport ψ.hasCompactSupport
   have hψint : Integrable (fun p : ℂ × K => ψ p.1) (volume.prod μ) :=
@@ -10541,21 +10541,21 @@ theorem tendsto_integral_cutoffSqMul_laplacian_smooth_logPotential
     (e : ℝ) (hμlower : ∀ z : ℂ, e ≤ logPotential μ z)
     (hcontact : ∀ᵐ a : K ∂μ,
       logPotentialE σ (a : ℂ) ≤ (e : EReal))
-    (χ : TestFunction complexPlane ℝ ⊤) :
+    (χ : TestFunction qA ℝ ⊤) :
     Tendsto (fun n =>
         ∫ z : ℂ,
           cutoffSqMul χ
               (approximatedMaximumGap n (logPotential μ) (logPotential σ))
-              (contDiff_top_approximatedMaximumGap n
-                (locallyIntegrable_logPotential hK μ)
-                (locallyIntegrable_logPotential hE σ)) z *
+              (qG n
+                (qC hK μ)
+                (qC hE σ)) z *
             Δ (smoothByTestFunction (Ζa n)
               (logPotential μ)) z ∂volume)
       atTop (𝓝 0) := by
   let u : ℂ → ℝ := logPotential μ
   let v : ℂ → ℝ := logPotential σ
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   obtain ⟨B, hB, hqB⟩ :=
     exists_uniform_bound_approximatedMaximumGap_on_tsupport
       hK hE μ σ e hμlower χ
@@ -10566,8 +10566,8 @@ theorem tendsto_integral_cutoffSqMul_laplacian_smooth_logPotential
   have hD : 0 ≤ D := mul_nonneg (sq_nonneg M) hB
   let q : ℕ → ℂ → ℝ := fun n => approximatedMaximumGap n u v
   let hq : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (q n) := fun n =>
-    contDiff_top_approximatedMaximumGap n hu hv
-  let ψ : ℕ → TestFunction complexPlane ℝ ⊤ := fun n =>
+    qG n hu hv
+  let ψ : ℕ → TestFunction qA ℝ ⊤ := fun n =>
     cutoffSqMul χ (q n) (hq n)
   have hψBound (n : ℕ) (z : ℂ) : |ψ n z| ≤ D := by
     by_cases hz : z ∈ tsupport χ
@@ -10577,7 +10577,7 @@ theorem tendsto_integral_cutoffSqMul_laplacian_smooth_logPotential
           BoundedContinuousFunction.norm_coe_le_norm bχ z
       have hχsq : |χ z| ^ 2 ≤ M ^ 2 := by
         exact (sq_le_sq₀ (abs_nonneg _) hM).mpr hχabs
-      have hq0 : 0 ≤ q n z := approximatedMaximumGap_nonneg n u v z
+      have hq0 : 0 ≤ q n z := zO n u v z
       have hqUpper : q n z ≤ B := hqB n z hz
       rw [show ψ n z = χ z ^ 2 * q n z by
         exact cutoffSqMul_apply χ (q n) (hq n) z,
@@ -10596,7 +10596,7 @@ theorem tendsto_integral_cutoffSqMul_laplacian_smooth_logPotential
     have hmeas (n : ℕ) : AEStronglyMeasurable (fun a : K =>
         smoothByTestFunction (Ζa n)
           (ψ n : ℂ → ℝ) (a : ℂ)) μ :=
-      ((contDiff_smoothByTestFunction (Ζa n)
+      ((qF (Ζa n)
           (ψ n).contDiff.continuous.locallyIntegrable).continuous.comp
         continuous_subtype_val).aestronglyMeasurable
     have hbound (n : ℕ) : ∀ᵐ a : K ∂μ,
@@ -10641,7 +10641,7 @@ theorem tendsto_localizedEnergy_of_contact
     (e : ℝ) (hμlower : ∀ z : ℂ, e ≤ logPotential μ z)
     (hcontact : ∀ᵐ a : K ∂μ,
       logPotentialE σ (a : ℂ) ≤ (e : EReal))
-    (χ : TestFunction complexPlane ℝ ⊤) :
+    (χ : TestFunction qA ℝ ⊤) :
     Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq
           (approximatedMaximumGap n
@@ -10649,14 +10649,14 @@ theorem tendsto_localizedEnergy_of_contact
       atTop (𝓝 0) := by
   let u : ℂ → ℝ := logPotential μ
   let v : ℂ → ℝ := logPotential σ
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   let q : ℕ → ℂ → ℝ := fun n => approximatedMaximumGap n u v
   let hq : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (q n) := fun n =>
-    contDiff_top_approximatedMaximumGap n hu hv
+    qG n hu hv
   have hq0 (n : ℕ) (z : ℂ) : 0 ≤ q n z :=
-    approximatedMaximumGap_nonneg n u v z
-  have huΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+    zO n u v z
+  have huΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, u z * testFunctionLaplacian ψ z ∂volume := by
     intro ψ hψ
@@ -10670,14 +10670,14 @@ theorem tendsto_localizedEnergy_of_contact
           dsimp only [u]
           ring
         _ = logPotentialDistribution μ (testFunctionLaplacian ψ) :=
-          (logPotentialDistribution_apply hK μ (testFunctionLaplacian ψ)).symm
+          (zF hK μ (testFunctionLaplacian ψ)).symm
         _ = distributionLaplacian (logPotentialDistribution μ) ψ :=
-          (distributionLaplacian_apply (logPotentialDistribution μ) ψ).symm
+          (qw (logPotentialDistribution μ) ψ).symm
         _ = (2 * Real.pi) * ∫ a : K, ψ (a : ℂ) ∂μ :=
-          distributionLaplacian_logPotentialDistribution_apply hK μ ψ]
+          qS hK μ ψ]
     exact mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le)
       (integral_nonneg fun a => hψ (a : ℂ))
-  have hvΔ : ∀ ψ : TestFunction complexPlane ℝ ⊤,
+  have hvΔ : ∀ ψ : TestFunction qA ℝ ⊤,
       (∀ z, 0 ≤ ψ z) →
         0 ≤ ∫ z : ℂ, v z * testFunctionLaplacian ψ z ∂volume := by
     intro ψ hψ
@@ -10691,11 +10691,11 @@ theorem tendsto_localizedEnergy_of_contact
           dsimp only [v]
           ring
         _ = logPotentialDistribution σ (testFunctionLaplacian ψ) :=
-          (logPotentialDistribution_apply hE σ (testFunctionLaplacian ψ)).symm
+          (zF hE σ (testFunctionLaplacian ψ)).symm
         _ = distributionLaplacian (logPotentialDistribution σ) ψ :=
-          (distributionLaplacian_apply (logPotentialDistribution σ) ψ).symm
+          (qw (logPotentialDistribution σ) ψ).symm
         _ = (2 * Real.pi) * ∫ a : E, ψ (a : ℂ) ∂σ :=
-          distributionLaplacian_logPotentialDistribution_apply hE σ ψ]
+          qS hE σ ψ]
     exact mul_nonneg (mul_nonneg (by norm_num) Real.pi_pos.le)
       (integral_nonneg fun a => hψ (a : ℂ))
   let bχ : BoundedContinuousFunction ℂ ℝ := χ
@@ -10703,7 +10703,7 @@ theorem tendsto_localizedEnergy_of_contact
   let A : ℝ := M ^ 2
   have hM : 0 ≤ M := norm_nonneg _
   have hA : 0 ≤ A := sq_nonneg M
-  let η₁ : TestFunction complexPlane ℝ ⊤ :=
+  let η₁ : TestFunction qA ℝ ⊤ :=
     closedBallCutoff 1 zero_lt_one
   let G : ℝ := ∫ z : ℂ, testFunctionGradientSq η₁ z ∂volume
   have hG : 0 ≤ G := integral_nonneg (testFunctionGradientSq_nonneg η₁)
@@ -10711,7 +10711,7 @@ theorem tendsto_localizedEnergy_of_contact
   · intro a ha
     filter_upwards [] with n
     exact ha.trans_le (integral_nonneg fun z =>
-      mul_nonneg (sq_nonneg _) (coordinateGradientSq_nonneg (q n) z))
+      mul_nonneg (sq_nonneg _) (zZ (q n) z))
   · intro b hb
     have hb2 : 0 < b / 2 := by positivity
     obtain ⟨d, hd, hboundaryChoice⟩ :=
@@ -10744,7 +10744,7 @@ theorem tendsto_localizedEnergy_of_contact
     have hR : 0 < R := hR₀.trans_le (le_max_left _ _)
     have hχR : tsupport χ ⊆ Metric.closedBall 0 R :=
       hχRχ.trans (Metric.closedBall_subset_closedBall (le_max_right _ _))
-    let η : TestFunction complexPlane ℝ ⊤ := scaledClosedBallCutoff R hR
+    let η : TestFunction qA ℝ ⊤ := scaledClosedBallCutoff R hR
     have hsource : Tendsto (fun n =>
         ∫ z : ℂ,
           cutoffSqMul η (q n) (hq n) z *
@@ -10786,17 +10786,17 @@ theorem tendsto_localizedEnergy_of_contact
           exact hχR hz
         rw [hη, one_pow, one_mul]
         exact mul_le_mul_of_nonneg_right hχsq
-          (coordinateGradientSq_nonneg (q n) z)
+          (zZ (q n) z)
       · have hχzero : χ z = 0 := image_eq_zero_of_notMem_tsupport hz
         rw [hχzero, zero_pow (by norm_num), zero_mul]
         exact mul_nonneg hA (mul_nonneg (sq_nonneg _)
-          (coordinateGradientSq_nonneg (q n) z))
+          (zZ (q n) z))
     have henergyχ :
         (∫ z : ℂ, χ z ^ 2 * coordinateGradientSq (q n) z ∂volume) ≤
           A * ∫ z : ℂ, η z ^ 2 * coordinateGradientSq (q n) z ∂volume := by
-      have hχInt := integrable_cutoffSq_coordinateGradientSq
+      have hχInt := zj
         ((hq n).of_le (by exact WithTop.coe_le_coe.mpr le_top)) χ
-      have hηInt := integrable_cutoffSq_coordinateGradientSq
+      have hηInt := zj
         ((hq n).of_le (by exact WithTop.coe_le_coe.mpr le_top)) η
       calc
         (∫ z : ℂ, χ z ^ 2 * coordinateGradientSq (q n) z ∂volume) ≤
@@ -10873,11 +10873,11 @@ def ExtendedLogPotentialDominationPrinciple : Prop :=
       ∀ z : ℂ,
         logPotentialE σ z + (d : EReal) ≤ logPotentialE μ.toMeasure z
 
-def EquilibriumLogPotentialDominationPrinciple : Prop :=
+def qa : Prop :=
   ∀ {K E : Set ℂ} (_hK : IsCompact K) (_hE : IsCompact E)
     (μ : ProbabilityMeasure K) (σ : Measure E),
     IsProbabilityMeasure σ →
-    IsLogEquilibriumMeasure μ → 0 ≤ logEnergy μ →
+    qJ μ → 0 ≤ logEnergy μ →
     Integrable
       (fun p : E × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (σ.prod μ.toMeasure) →
@@ -10889,7 +10889,7 @@ def EquilibriumRegularizedLogPotentialDominationPrinciple : Prop :=
   ∀ {K E : Set ℂ} (_hK : IsCompact K) (_hE : IsCompact E)
     (μ : ProbabilityMeasure K) (σ : Measure E),
     IsProbabilityMeasure σ →
-    IsLogEquilibriumMeasure μ → 0 ≤ logEnergy μ →
+    qJ μ → 0 ≤ logEnergy μ →
     Integrable
       (fun p : E × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (σ.prod μ.toMeasure) →
@@ -10899,17 +10899,17 @@ def EquilibriumRegularizedLogPotentialDominationPrinciple : Prop :=
       regularizedLogPotential σ (((n : ℝ) + 1)⁻¹) z ≤
       regularizedLogPotential μ.toMeasure (((n : ℝ) + 1)⁻¹) z
 
-def EquilibriumLocalizedEnergyVanishingPrinciple : Prop :=
+def zY : Prop :=
   ∀ {K E : Set ℂ} (_hK : IsCompact K) (_hE : IsCompact E)
     (μ : ProbabilityMeasure K) (σ : Measure E),
     IsProbabilityMeasure σ →
-    IsLogEquilibriumMeasure μ → 0 ≤ logEnergy μ →
+    qJ μ → 0 ≤ logEnergy μ →
     Integrable
       (fun p : E × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (σ.prod μ.toMeasure) →
     (∀ᵐ a : K ∂μ.toMeasure,
       logPotentialE σ (a : ℂ) ≤ logPotentialE μ.toMeasure (a : ℂ)) →
-    ∀ χ : TestFunction complexPlane ℝ ⊤,
+    ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq
           (approximatedMaximumGap n
@@ -10920,14 +10920,14 @@ def EquilibriumTruncatedBoundaryPrinciple : Prop :=
   ∀ {K E : Set ℂ} (_hK : IsCompact K) (_hE : IsCompact E)
     (μ : ProbabilityMeasure K) (σ : Measure E),
     IsProbabilityMeasure σ →
-    IsLogEquilibriumMeasure μ → 0 ≤ logEnergy μ →
+    qJ μ → 0 ≤ logEnergy μ →
     Integrable
       (fun p : E × K => Real.log ‖(p.1 : ℂ) - (p.2 : ℂ)‖)
       (σ.prod μ.toMeasure) →
     (∀ᵐ a : K ∂μ.toMeasure,
       logPotentialE σ (a : ℂ) ≤ logPotentialE μ.toMeasure (a : ℂ)) →
     ∀ δ : ℝ, 0 < δ → ∃ n : ℕ, ∃ O : Set ℂ,
-      IsOpen O ∧ complexMeasureSupport μ.toMeasure ⊆ O ∧
+      IsOpen O ∧ qg μ.toMeasure ⊆ O ∧
         ∀ z ∈ O, -δ ≤ logPotential μ.toMeasure z -
           truncatedLogPotential σ (n : ℝ) z
 
@@ -10936,14 +10936,14 @@ theorem logPotentialE_zero {K : Set ℂ} (z : ℂ) :
     logPotentialE (0 : Measure K) z = 0 := by
   simp [logPotentialE, truncatedLogPotential]
 
-theorem logPotentialE_eq_coe_logPotential_of_norm_gt
+theorem zX
     {K : Set ℂ} (hK : IsCompact K)
     (μ : Measure K) [IsFiniteMeasure μ]
     (R : ℝ) (hR : ∀ a ∈ K, ‖a‖ ≤ R)
     {z : ℂ} (hz : R < ‖z‖) :
     logPotentialE μ z = (logPotential μ z : EReal) := by
-  apply logPotentialE_eq_coe_logPotential_of_integrable hK μ z
-    (integrable_logKernel_of_norm_gt hK μ R hR hz)
+  apply qL hK μ z
+    (zB hK μ R hR hz)
   apply ae_of_all
   intro a ha
   have hza : ‖z‖ ≤ R := by
@@ -10960,19 +10960,19 @@ theorem logPotential_eqOn_exterior_of_extended_le
     Set.EqOn (logPotential σ) (logPotential μ) {z : ℂ | R < ‖z‖} := by
   apply logPotential_eqOn_exterior_of_leOn hK hE μ σ R hRK hRE
   intro z hz
-  have hσeq := logPotentialE_eq_coe_logPotential_of_norm_gt hE σ R hRE hz
-  have hμeq := logPotentialE_eq_coe_logPotential_of_norm_gt hK μ R hRK hz
+  have hσeq := zX hE σ R hRE hz
+  have hμeq := zX hK μ R hRK hz
   have hzle := hle z
   rw [hσeq, hμeq] at hzle
   exact EReal.coe_le_coe_iff.mp hzle
 
-theorem logEnergy_toReal_le_logPotentialE_of_equilibrium
+theorem zH
     {K : Set ℂ} (hK : IsCompact K) (μ : ProbabilityMeasure K)
-    (hmax : IsLogEquilibriumMeasure μ) (henergy : 0 ≤ logEnergy μ) :
+    (hmax : qJ μ) (henergy : 0 ≤ logEnergy μ) :
     ∀ z : ℂ, ((logEnergy μ).toReal : EReal) ≤ logPotentialE μ.toMeasure z := by
   let _ : NullSingletonClass μ.toMeasure :=
-    nullSingletonClass_of_nonnegative_logEnergy hK μ henergy
-  have hreal := logEnergy_toReal_le_logPotential_of_equilibrium
+    qK hK μ henergy
+  have hreal := zK
     hK μ hmax henergy
   have hμne : μ.toMeasure ≠ 0 := by
     intro hzero
@@ -10983,17 +10983,17 @@ theorem logEnergy_toReal_le_logPotentialE_of_equilibrium
   intro z
   have hint : Integrable
       (fun a : K => Real.log ‖z - (a : ℂ)‖) μ.toMeasure := by
-    by_cases hzS : z ∈ complexMeasureSupport μ.toMeasure
+    by_cases hzS : z ∈ qg μ.toMeasure
     · rcases hzS with ⟨q, hq, rfl⟩
-      apply integrable_logKernel_of_le_logPotentialE hK μ (q : ℂ)
+      apply qf hK μ (q : ℂ)
         (logEnergy μ).toReal
-      exact logEnergy_toReal_le_logPotentialE_on_measureSupport
+      exact qy
         hK μ hmax henergy hq
-    · apply integrable_logKernel_of_ne_measureSupport
+    · apply zh
         hK μ.toMeasure hμne z
       intro a ha hza
       exact hzS ⟨a, ha, hza.symm⟩
-  have heq := logPotentialE_eq_coe_logPotential_of_integrable
+  have heq := qL
     hK μ.toMeasure z hint (ae_subtype_coe_ne μ.toMeasure z)
   rw [heq]
   exact EReal.coe_le_coe_iff.mpr (hreal z)
@@ -11014,7 +11014,7 @@ theorem upperSemicontinuous_logPotential_of_le_logPotentialE
   intro z y hzy
   have heq (w : ℂ) : logPotentialE μ.toMeasure w =
       (logPotential μ.toMeasure w : EReal) :=
-    logPotentialE_eq_coe_logPotential_of_le hK μ w b (hlower w)
+    qi hK μ w b (hlower w)
   have hE : ∀ᶠ w : ℂ in 𝓝 z,
       logPotentialE μ.toMeasure w < (y : EReal) :=
     (upperSemicontinuous_logPotentialE hK μ.toMeasure) z (y : EReal) <| by
@@ -11052,7 +11052,7 @@ theorem exists_pos_lt_circle_ae_le
   obtain ⟨r, hr⟩ := (hgood'.and (ae_restrict_mem measurableSet_Ioo)).exists
   exact ⟨r, hr.2.1, hr.2.2, hr.1⟩
 
-theorem integrable_negPi_pi_of_circleIntegrable
+theorem zr
     {f : ℂ → ℝ} {c : ℂ} {R : ℝ} (hf : CircleIntegrable f c R) :
     Integrable (fun θ : ℝ => f (circleMap c R θ))
       (volume.restrict (Ioo (-Real.pi) Real.pi)) := by
@@ -11101,7 +11101,7 @@ theorem logPotentialE_le_of_ae_logPotential_le
   intro c
   have hμeq : logPotentialE μ.toMeasure c =
       (logPotential μ.toMeasure c : EReal) :=
-    logPotentialE_eq_coe_logPotential_of_le hK μ c b (hlower c)
+    qi hK μ c b (hlower c)
   rw [hμeq]
   by_contra hnot
   have hlt : (logPotential μ.toMeasure c : EReal) < logPotentialE σ c :=
@@ -11117,19 +11117,19 @@ theorem logPotentialE_le_of_ae_logPotential_le
   have hσcircle : Integrable
       (fun θ : ℝ => logPotential σ (circleMap c r θ))
       (volume.restrict (Ioo (-Real.pi) Real.pi)) := by
-    exact integrable_negPi_pi_of_circleIntegrable
-      (circleIntegrable_logPotential_general hE σ c r hr0)
+    exact zr
+      (zG hE σ c r hr0)
   have hμcircle : Integrable
       (fun θ : ℝ => logPotential μ.toMeasure (circleMap c r θ))
       (volume.restrict (Ioo (-Real.pi) Real.pi)) := by
-    exact integrable_negPi_pi_of_circleIntegrable
-      (circleIntegrable_logPotential_general hK μ.toMeasure c r hr0)
+    exact zr
+      (zG hK μ.toMeasure c r hr0)
   have havgle : Real.circleAverage (logPotential σ) c r ≤
       Real.circleAverage (logPotential μ.toMeasure) c r :=
     circleAverage_le_of_ae_negPi_pi c r hσcircle hμcircle hrle
   have hμavg : Real.circleAverage (logPotential μ.toMeasure) c r ≤ y := by
     apply Real.circleAverage_mono_on_of_le_circle
-      (circleIntegrable_logPotential_general hK μ.toMeasure c r hr0)
+      (zG hK μ.toMeasure c r hr0)
     intro z hz
     apply le_of_lt
     apply hball
@@ -11151,7 +11151,7 @@ theorem ae_maxLogPotentialGap_eq_zero_of_tendsto_energy
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : Measure K) [IsProbabilityMeasure μ]
     (σ : Measure E) [IsProbabilityMeasure σ]
-    (henergy : ∀ χ : TestFunction complexPlane ℝ ⊤,
+    (henergy : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq
           (approximatedMaximumGap n (logPotential μ) (logPotential σ)) z
@@ -11161,33 +11161,33 @@ theorem ae_maxLogPotentialGap_eq_zero_of_tendsto_energy
   let v : ℂ → ℝ := logPotential σ
   let qn : ℕ → ℂ → ℝ := fun n => approximatedMaximumGap n u v
   let q : ℂ → ℝ := maxLogPotentialGap μ σ
-  have hu : LocallyIntegrable u volume := locallyIntegrable_logPotential hK μ
-  have hv : LocallyIntegrable v volume := locallyIntegrable_logPotential hE σ
+  have hu : LocallyIntegrable u volume := qC hK μ
+  have hv : LocallyIntegrable v volume := qC hE σ
   have hq : LocallyIntegrable q volume :=
     locallyIntegrable_maxLogPotentialGap hK hE μ σ
   have hqn (n : ℕ) : ContDiff ℝ (⊤ : ℕ∞) (qn n) :=
-    contDiff_top_approximatedMaximumGap n hu hv
+    qG n hu hv
   have hL1 : ∀ (L : Set ℂ), IsCompact L →
       Tendsto (fun n => ∫ z : ℂ in L, |qn n z - q z| ∂volume)
         atTop (𝓝 0) := by
     intro L hL
     simpa only [qn, q, u, v, maxLogPotentialGap] using
       tendsto_setIntegral_abs_approximatedMaximumGap hu hv hL
-  have henergy' : ∀ χ : TestFunction complexPlane ℝ ⊤,
+  have henergy' : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq (qn n) z ∂volume)
           atTop (𝓝 0) := by
     simpa only [qn, u, v] using henergy
-  have hdu1 (φ : TestFunction complexPlane ℝ ⊤) :
+  have hdu1 (φ : TestFunction qA ℝ ⊤) :
       (∫ z : ℂ, q z *
         ((TestFunction.lineDerivCLM ℝ (1 : ℂ) φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0 :=
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0 :=
     integral_mul_lineDeriv_one_eq_zero_of_l1_of_energy
       qn q hqn hq hL1 henergy' φ
-  have hduI (φ : TestFunction complexPlane ℝ ⊤) :
+  have hduI (φ : TestFunction qA ℝ ⊤) :
       (∫ z : ℂ, q z *
         ((TestFunction.lineDerivCLM ℝ Complex.I φ :
-          TestFunction complexPlane ℝ ⊤) z) ∂volume) = 0 :=
+          TestFunction qA ℝ ⊤) z) ∂volume) = 0 :=
     integral_mul_lineDeriv_I_eq_zero_of_l1_of_energy
       qn q hqn hq hL1 henergy' φ
   have hconst : ∃ c : ℝ, q =ᵐ[volume] fun _ => c :=
@@ -11196,7 +11196,7 @@ theorem ae_maxLogPotentialGap_eq_zero_of_tendsto_energy
     (fun z => maxLogPotentialGap_nonneg μ σ z) hconst
   intro δ hδ
   obtain ⟨R, hR, hfar⟩ :=
-    exists_logPotential_sub_logPotential_lower_at_infinity
+    qs
       hK hE μ σ hδ
   refine ⟨R, hR, ?_⟩
   intro z hz
@@ -11213,8 +11213,8 @@ theorem equilibriumLogPotentialDomination_of_tendsto_energy
     {K E : Set ℂ} (hK : IsCompact K) (hE : IsCompact E)
     (μ : ProbabilityMeasure K) (σ : Measure E)
     (hσ : IsProbabilityMeasure σ)
-    (hmax : IsLogEquilibriumMeasure μ) (hlogEnergy : 0 ≤ logEnergy μ)
-    (henergy : ∀ χ : TestFunction complexPlane ℝ ⊤,
+    (hmax : qJ μ) (hlogEnergy : 0 ≤ logEnergy μ)
+    (henergy : ∀ χ : TestFunction qA ℝ ⊤,
       Tendsto (fun n => ∫ z : ℂ,
         χ z ^ 2 * coordinateGradientSq
           (approximatedMaximumGap n
@@ -11234,28 +11234,28 @@ theorem equilibriumLogPotentialDomination_of_tendsto_energy
   have hlower : ∀ z : ℂ,
       (e : EReal) ≤ logPotentialE μ.toMeasure z := by
     simpa only [e] using
-      logEnergy_toReal_le_logPotentialE_of_equilibrium
+      zH
         hK μ hmax hlogEnergy
   exact logPotentialE_le_of_ae_logPotential_le hK hE μ σ e hlower hae
 
 theorem equilibriumLogPotentialDomination_of_localizedEnergyVanishing
-    (hvanish : EquilibriumLocalizedEnergyVanishingPrinciple) :
-    EquilibriumLogPotentialDominationPrinciple := by
+    (hvanish : zY) :
+    qa := by
   intro K E hK hE μ σ hσ hmax hlogEnergy hprod hae
   exact equilibriumLogPotentialDomination_of_tendsto_energy
     hK hE μ σ hσ hmax hlogEnergy
       (hvanish hK hE μ σ hσ hmax hlogEnergy hprod hae)
 
 theorem equilibriumLocalizedEnergyVanishing :
-    EquilibriumLocalizedEnergyVanishingPrinciple := by
+    zY := by
   intro K E hK hE μ σ hσ hmax henergy _hprod hae χ
   let _ : IsProbabilityMeasure σ := hσ
   let e : ℝ := (logEnergy μ).toReal
   have hμlower : ∀ z : ℂ, e ≤ logPotential μ.toMeasure z := by
     simpa only [e] using
-      logEnergy_toReal_le_logPotential_of_equilibrium hK μ hmax henergy
+      zK hK μ hmax henergy
   have hμeq :=
-    ae_logPotentialE_eq_logEnergy_toReal_of_equilibrium
+    zA
       hK μ hmax henergy
   have hcontact : ∀ᵐ a : K ∂μ.toMeasure,
       logPotentialE σ (a : ℂ) ≤ (e : EReal) := by
@@ -11267,15 +11267,15 @@ theorem equilibriumLocalizedEnergyVanishing :
       hK hE μ.toMeasure σ e hμlower hcontact χ
 
 theorem equilibriumLogPotentialDomination :
-    EquilibriumLogPotentialDominationPrinciple :=
+    qa :=
   equilibriumLogPotentialDomination_of_localizedEnergyVanishing
     equilibriumLocalizedEnergyVanishing
 
 theorem candidatePotentialObstructionCore_of_equilibriumLogPotentialDomination
-    (hdom : EquilibriumLogPotentialDominationPrinciple)
+    (hdom : qa)
     {K : Set ℂ} (hK : IsCompact K) (hKne : K.Nonempty)
     (hdiam : 1 ≤ transfiniteDiameter K) :
-    CandidatePotentialObstructionCore K := by
+    zc K := by
   obtain ⟨μ, hmax, henergy, hnull⟩ :=
     exists_nonatomic_logEquilibriumMeasure_nonnegative_energy hK hKne hdiam
   let _ : NullSingletonClass μ.toMeasure := hnull
@@ -11283,13 +11283,13 @@ theorem candidatePotentialObstructionCore_of_equilibriumLogPotentialDomination
   have he : 0 ≤ e := EReal.toReal_nonneg henergy
   have hfrostman : ∀ z : ℂ, (e : EReal) ≤ logPotentialE μ.toMeasure z := by
     simpa only [e] using
-      logEnergy_toReal_le_logPotentialE_of_equilibrium hK μ hmax henergy
+      zH hK μ hmax henergy
   have hint (z : ℂ) :
       Integrable (fun a : K => Real.log ‖z - (a : ℂ)‖) μ.toMeasure :=
-    integrable_logKernel_of_le_logPotentialE hK μ z e (hfrostman z)
+    qf hK μ z e (hfrostman z)
   have hidentify (z : ℂ) :
       logPotentialE μ.toMeasure z = (logPotential μ.toMeasure z : EReal) :=
-    logPotentialE_eq_coe_logPotential_of_le hK μ z e (hfrostman z)
+    qi hK μ z e (hfrostman z)
   have hnonneg (z : ℂ) : 0 ≤ logPotential μ.toMeasure z := by
     have hz : (e : EReal) ≤ (logPotential μ.toMeasure z : EReal) := by
       rw [← hidentify z]
@@ -11343,7 +11343,7 @@ theorem candidatePotentialObstructionCore_of_equilibriumLogPotentialDomination
     (R + 2) hRK' hz₀ hp hsingular havoid) hcauchy
 
 theorem secondQuestion_of_equilibriumLogPotentialDomination
-    (hdom : EquilibriumLogPotentialDominationPrinciple) : SecondQuestion := by
+    (hdom : qa) : SecondQuestion := by
   apply secondQuestion_of_compact
   intro K hK hKi hdiam
   exact mu_eq_zero_of_smallNonpositivePotentials <|

@@ -31,10 +31,10 @@ def total (s : Finset ℕ) : ℕ := ∑ p ∈ s, p ^ 4
 def trial (p : ℕ) : Bool :=
   (List.range 28).all (fun d => decide (d < 2 ∨ p ≤ d ∨ ¬ d ∣ p))
 
-def admissible (N : ℕ) : Finset ℕ :=
+def qV (N : ℕ) : Finset ℕ :=
   (Finset.range N).filter (fun p => 5 < p ∧ trial p = true)
 
-theorem prime_passes_trial {p : ℕ} (hp : p.Prime) : trial p = true := by
+theorem qm                 {p : ℕ} (hp : p.Prime) : trial p = true := by
   apply List.all_eq_true.mpr
   intro d _
   apply decide_eq_true
@@ -45,17 +45,17 @@ theorem prime_passes_trial {p : ℕ} (hp : p.Prime) : trial p = true := by
   exact Or.inr (Or.inr fun h => hdp (le_of_eq
     ((Nat.dvd_prime_two_le hp (by omega)).mp h).symm))
 
-theorem admissible_of_prime {p N : ℕ} (hsmall : 5 < p) (hbelow : p < N)
-    (hprime : p.Prime) : p ∈ admissible N :=
-  Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hbelow, hsmall, prime_passes_trial hprime⟩
+theorem qT {p N : ℕ} (hsmall : 5 < p) (hbelow : p < N)
+    (hprime : p.Prime) : p ∈ qV N :=
+  Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hbelow, hsmall, qm hprime⟩
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
-theorem admissible_counts :
-    (admissible 764).card = 132 ∧ (admissible 300).card = 59 ∧
-      (admissible 400).card = 75 := by decide
+theorem qu :
+    (qV 764).card = 132 ∧ (qV 300).card = 59 ∧
+      (qV         400).card = 75 := by decide
 
-theorem special_prime_gt_five {p : ℕ} (hp : p.Prime) (hn : p ∉ small) : 5 < p := by
+theorem qa                    {p : ℕ} (hp : p.Prime) (hn : p ∉ small) : 5 < p := by
   have hlo := hp.two_le
   by_contra hnot
   have hhi : p ≤ 5 := Nat.le_of_not_gt hnot
@@ -71,7 +71,7 @@ theorem fourth_mod_240_aux :
     ∀ r : Fin 240, (¬ 2 ∣ (r : ℕ)) → (¬ 3 ∣ (r : ℕ)) → (¬ 5 ∣ (r : ℕ)) →
       ((r : ℕ) ^ 4) % 240 = 1 := by decide
 
-theorem fourth_mod_240 {p : ℕ} (hp : p.Prime) (hlo : 5 < p) :
+theorem zI {p : ℕ} (hp : p.Prime) (hlo : 5 < p) :
     p ^ 4 ≡ 1 [MOD 240] := by
   have h2 : ¬ 2 ∣ p := fun h => by have := (Nat.dvd_prime_two_le hp (by decide)).mp h; omega
   have h3 : ¬ 3 ∣ p := fun h => by have := (Nat.dvd_prime_two_le hp (by decide)).mp h; omega
@@ -90,7 +90,7 @@ theorem total_mod_card (s : Finset ℕ) (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) :
     have hp' := hp p (Finset.mem_insert_self p s)
     have hs : ∀ q ∈ s, q.Prime ∧ 5 < q := fun q hq => hp q (Finset.mem_insert_of_mem hq)
     simp only [total, Finset.sum_insert hpnot, Finset.card_insert_of_notMem hpnot]
-    simpa [total, Nat.add_comm] using (fourth_mod_240 hp'.1 hp'.2).add (ih hs)
+    simpa [total, Nat.add_comm] using (zI hp'.1 hp'.2).add (ih hs)
 
 theorem small_total (s : Finset ℕ) :
     total (s ∩ small) =
@@ -122,13 +122,13 @@ theorem cardinality_reduction {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime)
   have hmem : ∀ p ∈ s \ small, p.Prime ∧ 5 < p := by
     intro p h
     obtain ⟨hs, hn⟩ := Finset.mem_sdiff.mp h
-    exact ⟨hp p hs, special_prime_gt_five (hp p hs) hn⟩
-  have hsub : s \ small ⊆ admissible 764 := by
+    exact ⟨hp p hs, qa (hp p hs) hn⟩
+  have hsub : s \ small ⊆ qV         764 := by
     intro p h
-    exact admissible_of_prime (hmem p h).2 (prime_bound_of_total hsum (Finset.mem_sdiff.mp h).1)
+    exact qT (hmem p h).2 (prime_bound_of_total hsum (Finset.mem_sdiff.mp h).1)
       (hmem p h).1
   have hc : (s \ small).card ≤ 132 :=
-    (Finset.card_le_card hsub).trans_eq admissible_counts.1
+    (Finset.card_le_card hsub).trans_eq qu.1
   have hin : total (s ∩ small) + total (s \ small) = target := by
     rw [← hsum]
     exact Finset.sum_inter_add_sum_sdiff s small (fun p => p ^ 4)
@@ -139,13 +139,13 @@ theorem cardinality_reduction {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime)
   by_cases h2 : 2 ∈ s <;> by_cases h3 : 3 ∈ s <;> by_cases h5 : 5 ∈ s <;>
     simp only [h2, h3, h5, if_true, if_false, target] at hin <;> omega
 
-theorem count_above {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
-    (N K : ℕ) (hK : (admissible N).card = K) :
+theorem zR {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
+    (N K : ℕ) (hK : (qV N).card = K) :
     s.card ≤ K + (s.filter (fun p => N ≤ p)).card := by
-  have hsub : s.filter (fun p => p < N) ⊆ admissible N := by
+  have hsub : s.filter (fun p => p < N) ⊆ qV         N := by
     intro p hp'
     obtain ⟨hps, hpl⟩ := Finset.mem_filter.mp hp'
-    exact admissible_of_prime (hp p hps).2 hpl (hp p hps).1
+    exact qT (hp p hps).2 hpl (hp p hps).1
   have hle := Finset.card_le_card hsub
   have heq := Finset.card_filter_add_card_filter_not (s := s) (fun p => p < N)
   simp only [not_lt] at heq
@@ -153,8 +153,8 @@ theorem count_above {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
 
 theorem not_87 {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
     (hc : s.card = 87) : total s ≠ 340250525127 := by
-  have h300 := count_above hp 300 59 admissible_counts.2.1
-  have h400 := count_above hp 400 75 admissible_counts.2.2
+  have h300 := zR hp 300 59 qu.2.1
+  have h400 := zR hp 400 75 qu.2.2
   have hlow : 436800000000 ≤ total s := by
     calc
       _ ≤ (s.filter (fun p => 300 ≤ p)).card * 8100000000 +
@@ -183,86 +183,86 @@ theorem remaining_cases {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime)
   · have ha : ∀ p ∈ s \ small, p.Prime ∧ 5 < p := by
       intro p hp'
       obtain ⟨hps, hpn⟩ := Finset.mem_sdiff.mp hp'
-      exact ⟨hp p hps, special_prime_gt_five (hp p hps) hpn⟩
+      exact ⟨hp p hps, qa (hp p hps) hpn⟩
     exact False.elim (not_87 ha h.1 h.2)
 
-def normWeight (p : ℕ) : ℕ := (p ^ 4 - 1) / 240
+def qH (p : ℕ) : ℕ := (p ^ 4 - 1) / 240
 
-theorem normWeight_mono : Monotone normWeight := by
+theorem qS              : Monotone qH         := by
   intro p q h
   exact Nat.div_le_div_right (Nat.sub_le_sub_right (Nat.pow_le_pow_left h 4) 1)
 
 theorem weight_identity {p : ℕ} (hp : p.Prime) (hlo : 5 < p) :
-    p ^ 4 = 240 * normWeight p + 1 := by
-  have hmod := fourth_mod_240 hp hlo
+    p ^ 4 = 240 * qH         p + 1 := by
+  have hmod := zI hp hlo
   change p ^ 4 % 240 = 1 at hmod
-  unfold normWeight
+  unfold qH
   omega
 
 theorem total_eq_norm (s : Finset ℕ) (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) :
-    total s = 240 * (∑ p ∈ s, normWeight p) + s.card := by
+    total s = 240 * (∑ p ∈ s, qH         p) + s.card := by
   unfold total
   calc
-    ∑ p ∈ s, p ^ 4 = ∑ p ∈ s, (240 * normWeight p + 1) := by
+    ∑ p ∈ s, p ^ 4 = ∑ p ∈ s, (240 * qH         p + 1) := by
       apply Finset.sum_congr rfl
       intro p h
       exact weight_identity (hp p h).1 (hp p h).2
     _ = _ := by simp [Finset.sum_add_distrib, Finset.mul_sum]
 
-def baseline : Finset ℕ := admissible 374
+def qJ : Finset ℕ := qV 374
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
-theorem baseline_check : baseline.card = 71 ∧
-    (∑ p ∈ baseline, normWeight p) = 1021192007 ∧ normWeight 373 = 80653661 := by decide
+theorem zJ : qJ.card = 71 ∧
+    (∑ p ∈ qJ      , qH         p) = 1021192007 ∧ qH         373 = 80653661 := by decide
 
-theorem normalize_71 {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
+theorem zD {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
     (hc : s.card = 71) (htot : total s = 340250525111) :
-    (baseline \ s).card = (s \ baseline).card ∧
-    (∑ p ∈ baseline \ s, (normWeight 373 - normWeight p)) +
-      (∑ p ∈ s \ baseline, (normWeight p - normWeight 373)) = 396518514 := by
-  have cardB := Finset.card_inter_add_card_sdiff baseline s
-  have cardS := Finset.card_inter_add_card_sdiff s baseline
-  rw [Finset.inter_comm s baseline, hc] at cardS
-  rw [baseline_check.1] at cardB
-  have hcard : (baseline \ s).card = (s \ baseline).card := by omega
+    (qJ \ s).card = (s \ qJ).card ∧
+    (∑ p ∈ qJ \ s, (qH 373 - qH p)) +
+      (∑ p ∈ s \ qJ      , (qH         p - qH         373)) = 396518514 := by
+  have cardB := Finset.card_inter_add_card_sdiff qJ s
+  have cardS := Finset.card_inter_add_card_sdiff s qJ
+  rw [Finset.inter_comm s qJ, hc] at cardS
+  rw [zJ.1] at cardB
+  have hcard : (qJ       \ s).card = (s \ qJ      ).card := by omega
   refine ⟨hcard, ?_⟩
   have hnorm := total_eq_norm s hp
   rw [htot, hc] at hnorm
-  have sumS := Finset.sum_inter_add_sum_sdiff s baseline normWeight
-  have sumB := Finset.sum_inter_add_sum_sdiff baseline s normWeight
-  rw [Finset.inter_comm s baseline] at sumS
-  rw [baseline_check.2.1] at sumB
+  have sumS := Finset.sum_inter_add_sum_sdiff s qJ qH
+  have sumB := Finset.sum_inter_add_sum_sdiff qJ s qH
+  rw [Finset.inter_comm s qJ] at sumS
+  rw [zJ.2.1] at sumB
   have hloss :
-      (∑ p ∈ baseline \ s, (normWeight 373 - normWeight p)) +
-        (∑ p ∈ baseline \ s, normWeight p) =
-          (baseline \ s).card * normWeight 373 := by
+      (∑ p ∈ qJ \ s, (qH 373 - qH p)) +
+        (∑ p ∈ qJ \ s, qH p) =
+          (qJ       \ s).card * qH         373 := by
     rw [← Finset.sum_add_distrib]
     calc
-      _ = ∑ _p ∈ baseline \ s, normWeight 373 := by
+      _ = ∑ _p ∈ qJ       \ s, qH         373 := by
         apply Finset.sum_congr rfl
         intro p h
         have hb := (Finset.mem_sdiff.mp h).1
         have hlt := Finset.mem_range.mp (Finset.mem_filter.mp hb).1
-        exact Nat.sub_add_cancel (normWeight_mono (by omega))
+        exact Nat.sub_add_cancel (qS              (by omega))
       _ = _ := by simp
   have hgain :
-      (∑ p ∈ s \ baseline, (normWeight p - normWeight 373)) +
-        (s \ baseline).card * normWeight 373 =
-          ∑ p ∈ s \ baseline, normWeight p := by
-    have heq : ((s \ baseline).card * normWeight 373) =
-        ∑ _p ∈ s \ baseline, normWeight 373 := by simp
+      (∑ p ∈ s \ qJ, (qH p - qH 373)) +
+        (s \ qJ).card * qH 373 =
+          ∑ p ∈ s \ qJ      , qH         p := by
+    have heq : ((s \ qJ).card * qH 373) =
+        ∑ _p ∈ s \ qJ      , qH         373 := by simp
     rw [heq, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro p h
     obtain ⟨hs, hb⟩ := Finset.mem_sdiff.mp h
     have hnot : ¬ p < 374 :=
-      fun hlt => hb (admissible_of_prime (hp p hs).2 hlt (hp p hs).1)
-    exact Nat.sub_add_cancel (normWeight_mono (by omega))
+      fun hlt => hb (qT (hp p hs).2 hlt (hp p hs).1)
+    exact Nat.sub_add_cancel (qS              (by omega))
   rw [hcard] at hloss
   omega
 
-theorem sum_smallest_of_cutoff (L S : Finset ℕ) (w : ℕ → ℕ) (c : ℕ)
+theorem qq (L S : Finset ℕ) (w : ℕ → ℕ) (c : ℕ)
     (hc : L.card ≤ S.card) (hl : ∀ p ∈ L, w p ≤ c)
     (hs : ∀ p ∈ S \ L, c ≤ w p) :
     (∑ p ∈ L, w p) ≤ ∑ p ∈ S, w p := by
@@ -283,53 +283,53 @@ theorem sum_smallest_of_cutoff (L S : Finset ℕ) (w : ℕ → ℕ) (c : ℕ)
   rw [Finset.inter_comm S L] at hss
   omega
 
-def nearLoss : Finset ℕ := baseline.filter (fun p => 317 ≤ p)
-def nearGain : Finset ℕ := admissible 432 \ baseline
+def zM : Finset ℕ := qJ.filter (fun p => 317 ≤ p)
+def zN : Finset ℕ := qV 432 \ qJ
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
-theorem near_sets_check : nearLoss.card = 9 ∧ nearGain.card = 9 ∧
-    (∑ p ∈ nearLoss, (normWeight 373 - normWeight p)) = 167678362 ∧
-    (∑ p ∈ nearGain, (normWeight p - normWeight 373)) = 276084226 := by decide
+theorem qk : zM.card = 9 ∧ zN.card = 9 ∧
+    (∑ p ∈ zM, (qH 373 - qH p)) = 167678362 ∧
+    (∑ p ∈ zN      , (qH         p - qH         373)) = 276084226 := by decide
 
 theorem swaps_71_le_eight {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
     (hc : s.card = 71) (htot : total s = 340250525111) :
-    (s \ baseline).card ≤ 8 := by
-  obtain ⟨hcop, hsum⟩ := normalize_71 hp hc htot
+    (s \ qJ      ).card ≤ 8 := by
+  obtain ⟨hcop, hsum⟩ := zD hp hc htot
   by_contra! h
-  have hd : nearLoss.card ≤ (baseline \ s).card := by
-    rw [near_sets_check.1]
+  have hd : zM.card       ≤ (qJ       \ s).card := by
+    rw [qk.1]
     omega
-  have he : nearGain.card ≤ (s \ baseline).card := by
-    rw [near_sets_check.2.1]
+  have he : zN.card       ≤ (s \ qJ      ).card := by
+    rw [qk.2.1]
     omega
-  have hlo := sum_smallest_of_cutoff nearLoss (baseline \ s)
-    (fun p => normWeight 373 - normWeight p) (normWeight 373 - normWeight 317)
+  have hlo := qq zM (qJ \ s)
+    (fun p => qH 373 - qH p) (qH 373 - qH 317)
     hd (by
       intro p hps
-      exact Nat.sub_le_sub_left (normWeight_mono (Finset.mem_filter.mp hps).2) _) (by
+      exact Nat.sub_le_sub_left (qS              (Finset.mem_filter.mp hps).2) _) (by
       intro p hps
       obtain ⟨hps, hn⟩ := Finset.mem_sdiff.mp hps
       have hlt : p ≤ 317 := by
         by_contra! hgt
         exact hn (Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp hps).1, hgt.le⟩)
-      exact Nat.sub_le_sub_left (normWeight_mono hlt) _)
-  have hhi := sum_smallest_of_cutoff nearGain (s \ baseline)
-    (fun p => normWeight p - normWeight 373) (normWeight 431 - normWeight 373)
+      exact Nat.sub_le_sub_left (qS hlt) _)
+  have hhi := qq zN (s \ qJ)
+    (fun p => qH p - qH 373) (qH 431 - qH 373)
     he (by
       intro p hps
       have hlt := Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_sdiff.mp hps).1).1
-      exact Nat.sub_le_sub_right (normWeight_mono (by omega)) _) (by
+      exact Nat.sub_le_sub_right (qS              (by omega)) _) (by
       intro p hps
       obtain ⟨hps, hn⟩ := Finset.mem_sdiff.mp hps
       obtain ⟨hm, hb⟩ := Finset.mem_sdiff.mp hps
       have hlt : 431 ≤ p := by
         by_contra! hgt
-        exact hn (Finset.mem_sdiff.mpr ⟨admissible_of_prime (hp p hm).2
+        exact hn (Finset.mem_sdiff.mpr ⟨qT (hp p hm).2
           (by omega) (hp p hm).1, hb⟩)
-      exact Nat.sub_le_sub_right (normWeight_mono hlt) _)
-  rw [near_sets_check.2.2.1] at hlo
-  rw [near_sets_check.2.2.2] at hhi
+      exact Nat.sub_le_sub_right (qS hlt) _)
+  rw [qk.2.2.1] at hlo
+  rw [qk.2.2.2] at hhi
   omega
 
 set_option maxRecDepth 20000 in
@@ -338,7 +338,7 @@ theorem cutoff_gap : ∀ n : Fin 9, trial (578 + (n : ℕ)) = false := by decide
 theorem prime_71_le_577 {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
     (hc : s.card = 71) (htot : total s = 340250525111) {p : ℕ} (hpS : p ∈ s) :
     p ≤ 577 := by
-  obtain ⟨_, hsum⟩ := normalize_71 hp hc htot
+  obtain ⟨_, hsum⟩ := zD hp hc htot
   by_contra! h
   have hpLarge : 587 ≤ p := by
     by_contra! h'
@@ -346,18 +346,18 @@ theorem prime_71_le_577 {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p)
     have htrial := cutoff_gap ⟨p - 578, hsub⟩
     have heq : 578 + (p - 578) = p := by omega
     change trial (578 + (p - 578)) = false at htrial
-    rw [heq, prime_passes_trial (hp p hpS).1] at htrial
+    rw [heq, qm (hp p hpS).1] at htrial
     nomatch htrial
-  have hpBase : p ∉ baseline := by
+  have hpBase : p ∉ qJ       := by
     intro hh
     have hlt := Finset.mem_range.mp (Finset.mem_filter.mp hh).1
     omega
-  have hpDiff : p ∈ s \ baseline := Finset.mem_sdiff.mpr ⟨hpS, hpBase⟩
-  have hterm : normWeight p - normWeight 373 ≤
-      ∑ x ∈ s \ baseline, (normWeight x - normWeight 373) :=
-    Finset.single_le_sum (fun x _ => Nat.zero_le (normWeight x - normWeight 373)) hpDiff
-  have hmono := Nat.sub_le_sub_right (normWeight_mono hpLarge) (normWeight 373)
-  have hminimum : 396518514 < normWeight 587 - normWeight 373 := by decide
+  have hpDiff : p ∈ s \ qJ := Finset.mem_sdiff.mpr ⟨hpS, hpBase⟩
+  have hterm : qH p - qH 373 ≤
+      ∑ x ∈ s \ qJ, (qH x - qH 373) :=
+    Finset.single_le_sum (fun x _ => Nat.zero_le (qH x - qH 373)) hpDiff
+  have hmono := Nat.sub_le_sub_right (qS hpLarge) (qH 373)
+  have hminimum : 396518514 < qH         587 - qH         373 := by decide
   omega
 
 end A121571H1
@@ -367,7 +367,7 @@ open scoped List
 namespace A121571Search
 
 /-- The initial segment of a sorted list is a lower bound for any equal-length sublist. -/
-theorem take_sum_le_of_sublist {xs ys : List ℕ} (hx : xs.Pairwise (· ≤ ·))
+theorem qO {xs ys : List ℕ} (hx : xs.Pairwise (· ≤ ·))
     (hsub : ys <+ xs) : (xs.take ys.length).sum ≤ ys.sum := by
   induction hsub with
   | slnil => simp
@@ -391,18 +391,18 @@ theorem take_sum_le_of_sublist {xs ys : List ℕ} (hx : xs.Pairwise (· ≤ ·))
     exact Nat.add_le_add_left (ih (List.pairwise_cons.mp hx).2) _
 
 /-- A finite branch-and-bound checker over the sorted search list. -/
-def checkAbsent (allowed : ℕ → Bool) : List ℕ → ℕ → ℕ → ℕ → Bool
+def qI (allowed : ℕ → Bool) : List ℕ → ℕ → ℕ → ℕ → Bool
   | _, 0, _, current => !allowed current
   | [], _ + 1, _, _ => true
   | a :: xs, k+1, limit, current =>
     if limit < ((a :: xs).take (k+1)).sum then true
-    else checkAbsent allowed xs (k+1) limit current &&
-      (if limit < a then true else checkAbsent allowed xs k (limit - a) (current + a))
+    else qI allowed xs (k+1) limit current &&
+      (if limit < a then true else qI allowed xs k (limit - a) (current + a))
 
-theorem checkAbsent_sound {allowed : ℕ → Bool} {xs ys : List ℕ}
+theorem qz {allowed : ℕ → Bool} {xs ys : List ℕ}
     {k limit current : ℕ} (hx : xs.Pairwise (· ≤ ·))
     (hsub : ys <+ xs) (hlen : ys.length = k) (hc : ys.sum ≤ limit)
-    (hcheck : checkAbsent allowed xs k limit current = true) :
+    (hcheck : qI allowed xs k limit current = true) :
     allowed (current + ys.sum) = false := by
   induction xs generalizing ys k limit current with
   | nil =>
@@ -411,26 +411,26 @@ theorem checkAbsent_sound {allowed : ℕ → Bool} {xs ys : List ℕ}
     subst ys
     have hk : k = 0 := hlen.symm
     subst k
-    simpa [checkAbsent] using hcheck
+    simpa [qI] using hcheck
   | cons a xs ih =>
     have hpair := List.pairwise_cons.mp hx
     cases k with
     | zero =>
       have hys : ys = [] := List.eq_nil_of_length_eq_zero hlen
       subst ys
-      simpa [checkAbsent] using hcheck
+      simpa [qI] using hcheck
     | succ k =>
       have hmin : ((a :: xs).take (k+1)).sum ≤ limit := by
         rw [← hlen]
-        exact (take_sum_le_of_sublist hx hsub).trans hc
-      simp only [checkAbsent, if_neg (Nat.not_lt_of_ge hmin), Bool.and_eq_true] at hcheck
+        exact (qO hx hsub).trans hc
+      simp only [qI, if_neg (Nat.not_lt_of_ge hmin), Bool.and_eq_true] at hcheck
       rcases List.sublist_cons_iff.mp hsub with hskip | ⟨ys', rfl, htake⟩
       · exact ih hpair.2 hskip hlen hc hcheck.1
       · simp only [List.length_cons, Nat.succ.injEq] at hlen
         simp only [List.sum_cons] at hc
         have hl : a ≤ limit := by omega
         have hs : ys'.sum ≤ limit - a := by omega
-        have htail : checkAbsent allowed xs k (limit-a) (current+a) = true := by
+        have htail : qI          allowed xs k (limit-a) (current+a) = true := by
           simpa only [if_neg (Nat.not_lt_of_ge hl)] using hcheck.2
         rw [List.sum_cons, ← Nat.add_assoc]
         exact ih hpair.2 htake hlen hs htail
@@ -440,14 +440,14 @@ theorem no_complementary_pair {lookup : ℕ → Bool} {D E d e : List ℕ}
     {r limitD limitE target : ℕ} (hD : D.Pairwise (· ≤ ·)) (hE : E.Pairwise (· ≤ ·))
     (sd : d <+ D) (se : e <+ E) (ld : d.length = r) (le : e.length = r)
     (cd : d.sum ≤ limitD) (ce : e.sum ≤ limitE)
-    (lookupD : checkAbsent lookup D r limitD 0 = true)
-    (lookupE : checkAbsent (fun x => ! lookup (target - x)) E r limitE 0 = true) :
+    (lookupD : qI lookup D r limitD 0 = true)
+    (lookupE : qI (fun x => ! lookup (target - x)) E r limitE 0 = true) :
     d.sum + e.sum ≠ target := by
   intro h
   have dFalse : lookup d.sum = false := by
-    simpa only [Nat.zero_add] using checkAbsent_sound hD sd ld cd lookupD
+    simpa only [Nat.zero_add] using qz hD sd ld cd lookupD
   have eTrue : (!lookup (target - e.sum)) = false := by
-    simpa only [Nat.zero_add] using checkAbsent_sound hE se le ce lookupE
+    simpa only [Nat.zero_add] using qz hE se le ce lookupE
   have hs : target - e.sum = d.sum := by omega
   rw [hs, dFalse] at eTrue
   nomatch eTrue
@@ -456,18 +456,18 @@ theorem no_complementary_pair {lookup : ℕ → Bool} {D E d e : List ℕ}
 theorem no_complementary_pair_minimum {lookup : ℕ → Bool} {D E d e : List ℕ}
     {r target : ℕ} (hD : D.Pairwise (· ≤ ·)) (hE : E.Pairwise (· ≤ ·))
     (sd : d <+ D) (se : e <+ E) (ld : d.length = r) (le : e.length = r)
-    (lookupD : checkAbsent lookup D r (target - (E.take r).sum) 0 = true)
-    (lookupE : checkAbsent (fun x => ! lookup (target - x)) E r
+    (lookupD : qI lookup D r (target - (E.take r).sum) 0 = true)
+    (lookupE : qI (fun x => ! lookup (target - x)) E r
       (target - (D.take r).sum) 0 = true) :
     d.sum + e.sum ≠ target := by
   intro h
-  have dmin := take_sum_le_of_sublist hD sd
-  have emin := take_sum_le_of_sublist hE se
+  have dmin := qO hD sd
+  have emin := qO hE se
   rw [ld] at dmin
   rw [le] at emin
   exact no_complementary_pair hD hE sd se ld le (by omega) (by omega) lookupD lookupE h
 
-private theorem sum_map_toFinset (w : ℕ → ℕ) (xs : List ℕ) (hn : xs.Nodup) :
+private theorem qg (w : ℕ → ℕ) (xs : List ℕ) (hn : xs.Nodup) :
     (xs.map w).sum = ∑ p ∈ xs.toFinset, w p := by
   induction xs with
   | nil => simp
@@ -477,7 +477,7 @@ private theorem sum_map_toFinset (w : ℕ → ℕ) (xs : List ℕ) (hn : xs.Nodu
       Finset.sum_insert (by simpa using hnd.1), ih hnd.2]
 
 /-- Each finite subset of a duplicate-free candidate list has a matching sublist of weights. -/
-theorem finset_weights_as_sublist (w : ℕ → ℕ) (pool : List ℕ) (s : Finset ℕ)
+theorem qh (w : ℕ → ℕ) (pool : List ℕ) (s : Finset ℕ)
     (hn : pool.Nodup) (hs : s ⊆ pool.toFinset) :
     ∃ ys : List ℕ, ys <+ pool.map w ∧ ys.length = s.card ∧
       ys.sum = ∑ p ∈ s, w p := by
@@ -490,7 +490,7 @@ theorem finset_weights_as_sublist (w : ℕ → ℕ) (pool : List ℕ) (s : Finse
     exact ⟨fun h => h.2, fun h => ⟨List.mem_toFinset.mp (hs h), h⟩⟩
   refine ⟨xs.map w, hsub.map _, ?_, ?_⟩
   · rw [List.length_map, ← List.toFinset_card_of_nodup hnd, hset]
-  · rw [sum_map_toFinset w xs hnd, hset]
+  · rw [qg w xs hnd, hset]
 
 end A121571Search
 
@@ -511,24 +511,24 @@ private def entry1 : LookupTree := .branch 285696891 (.branch 170171273 (.branch
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
 theorem checks1 :
-    checkAbsent entry1.has losses 1 391202438 0 = true ∧
-    checkAbsent (fun x => ! entry1.has (396518514 - x)) gains 1 396518514 0 = true :=
+    qI entry1.has losses 1 391202438 0 = true ∧
+    qI (fun x => ! entry1.has (396518514 - x)) gains 1 396518514 0 = true :=
   by decide
 
 private def entry2 : LookupTree := .branch 178005659 (.branch 93162797 (.branch 46144371 (.branch 24327104 (.branch 11712301 (.branch 10015603 (.branch 8310340 (.branch 7160439 (.leaf 6328412) (.leaf 7160439)) (.branch 8658065 (.leaf 8310340) (.branch 9424853 (.leaf 8658065) (.leaf 9424853)))) (.branch 10779954 (.branch 10298473 (.leaf 10015603) (.leaf 10298473)) (.branch 11395292 (.leaf 10779954) (.branch 11423675 (.leaf 11395292) (.leaf 11423675))))) (.branch 16453540 (.branch 12985873 (.branch 12711906 (.leaf 11712301) (.leaf 12711906)) (.branch 13333558 (.leaf 12985873) (.branch 15455049 (.leaf 13333558) (.leaf 15455049)))) (.branch 19489258 (.branch 17568411 (.leaf 16453540) (.branch 19158867 (.leaf 17568411) (.leaf 19158867))) (.branch 19807242 (.leaf 19489258) (.branch 22608003 (.leaf 19807242) (.leaf 22608003)))))) (.branch 31554457 (.branch 28342058 (.branch 25662377 (.branch 25240851 (.leaf 24327104) (.leaf 25240851)) (.branch 25872444 (.leaf 25662377) (.branch 26737143 (.leaf 25872444) (.leaf 26737143)))) (.branch 31413970 (.branch 28928042 (.leaf 28342058) (.branch 30044963 (.leaf 28928042) (.leaf 30044963))) (.branch 31466217 (.leaf 31413970) (.branch 31478382 (.leaf 31466217) (.leaf 31478382))))) (.branch 38333541 (.branch 35101161 (.branch 32763119 (.leaf 31554457) (.leaf 32763119)) (.branch 35701070 (.leaf 35101161) (.branch 35979948 (.leaf 35701070) (.leaf 35979948)))) (.branch 41020941 (.branch 40170107 (.leaf 38333541) (.branch 40426512 (.leaf 40170107) (.leaf 40426512))) (.branch 43775423 (.leaf 41020941) (.branch 43795036 (.leaf 43775423) (.leaf 43795036))))))) (.branch 67108733 (.branch 56377126 (.branch 52646551 (.branch 48935825 (.branch 47905312 (.leaf 46144371) (.leaf 47905312)) (.branch 49028321 (.leaf 48935825) (.branch 49546629 (.leaf 49028321) (.leaf 49546629)))) (.branch 53907512 (.branch 53233820 (.leaf 52646551) (.branch 53263174 (.leaf 53233820) (.leaf 53263174))) (.branch 54432949 (.leaf 53907512) (.branch 54608411 (.leaf 54432949) (.leaf 54608411))))) (.branch 58800265 (.branch 57120349 (.branch 56731300 (.leaf 56377126) (.leaf 56731300)) (.branch 57319392 (.leaf 57120349) (.branch 57895464 (.leaf 57319392) (.leaf 57895464)))) (.branch 62636703 (.branch 59349650 (.leaf 58800265) (.branch 61357140 (.leaf 59349650) (.leaf 61357140))) (.branch 64342425 (.leaf 62636703) (.branch 65114867 (.leaf 64342425) (.leaf 65114867)))))) (.branch 81287573 (.branch 71756142 (.branch 69083664 (.branch 68205175 (.leaf 67108733) (.leaf 68205175)) (.branch 70006920 (.leaf 69083664) (.branch 70795924 (.leaf 70006920) (.leaf 70795924)))) (.branch 77063389 (.branch 72476534 (.leaf 71756142) (.branch 76738015 (.leaf 72476534) (.leaf 76738015))) (.branch 79968434 (.leaf 77063389) (.branch 80139709 (.leaf 79968434) (.leaf 80139709))))) (.branch 86671533 (.branch 81479254 (.branch 81298242 (.leaf 81287573) (.leaf 81298242)) (.branch 84304583 (.leaf 81479254) (.branch 85610070 (.leaf 84304583) (.leaf 85610070)))) (.branch 90351309 (.branch 89392208 (.leaf 86671533) (.branch 89958586 (.leaf 89392208) (.leaf 89958586))) (.branch 91327929 (.leaf 90351309) (.branch 92924311 (.leaf 91327929) (.leaf 92924311)))))))) (.branch 138346355 (.branch 115190478 (.branch 102914463 (.branch 97397650 (.branch 96069168 (.branch 95143801 (.leaf 93162797) (.leaf 95143801)) (.branch 96312415 (.leaf 96069168) (.branch 96405547 (.leaf 96312415) (.leaf 96405547)))) (.branch 99627410 (.branch 98830992 (.leaf 97397650) (.branch 99616507 (.leaf 98830992) (.leaf 99616507))) (.branch 101307878 (.leaf 99627410) (.branch 102303907 (.leaf 101307878) (.leaf 102303907))))) (.branch 108010977 (.branch 104357746 (.branch 104107890 (.leaf 102914463) (.leaf 104107890)) (.branch 105491616 (.leaf 104357746) (.branch 107045146 (.leaf 105491616) (.leaf 107045146)))) (.branch 111243209 (.branch 108801137 (.leaf 108010977) (.branch 109361424 (.leaf 108801137) (.leaf 109361424))) (.branch 111298030 (.leaf 111243209) (.branch 114930400 (.leaf 111298030) (.leaf 114930400)))))) (.branch 127470736 (.branch 119931717 (.branch 117660092 (.branch 117480584 (.leaf 115190478) (.leaf 117480584)) (.branch 117673192 (.leaf 117660092) (.branch 117744991 (.leaf 117673192) (.leaf 117744991)))) (.branch 123391051 (.branch 121757014 (.leaf 119931717) (.branch 122401331 (.leaf 121757014) (.leaf 122401331))) (.branch 124183683 (.leaf 123391051) (.branch 125276059 (.leaf 124183683) (.leaf 125276059))))) (.branch 131979158 (.branch 130140581 (.branch 129488141 (.leaf 127470736) (.leaf 129488141)) (.branch 130629069 (.leaf 130140581) (.branch 131679629 (.leaf 130629069) (.leaf 131679629)))) (.branch 134367029 (.branch 133917697 (.leaf 131979158) (.branch 134229380 (.leaf 133917697) (.leaf 134229380))) (.branch 135266211 (.leaf 134367029) (.branch 136346928 (.leaf 135266211) (.leaf 136346928))))))) (.branch 156738014 (.branch 147322447 (.branch 143087594 (.branch 140300901 (.branch 139012636 (.leaf 138346355) (.leaf 139012636)) (.branch 141713172 (.leaf 140300901) (.branch 142581208 (.leaf 141713172) (.leaf 142581208)))) (.branch 146313287 (.branch 144635506 (.leaf 143087594) (.branch 144730495 (.leaf 144635506) (.leaf 144730495))) (.branch 147004000 (.leaf 146313287) (.branch 147253600 (.leaf 147004000) (.leaf 147253600))))) (.branch 153019073 (.branch 149723214 (.branch 147322906 (.leaf 147322447) (.leaf 147322906)) (.branch 150291053 (.leaf 149723214) (.branch 150675174 (.leaf 150291053) (.leaf 150675174)))) (.branch 155416413 (.branch 154108762 (.leaf 153019073) (.branch 155185342 (.leaf 154108762) (.leaf 155185342))) (.branch 155706473 (.leaf 155416413) (.branch 156426767 (.leaf 155706473) (.leaf 156426767)))))) (.branch 168698676 (.branch 161551263 (.branch 160209477 (.branch 160113958 (.leaf 156738014) (.leaf 160113958)) (.branch 160903201 (.leaf 160209477) (.branch 161168006 (.leaf 160903201) (.leaf 161168006)))) (.branch 164855197 (.branch 162679091 (.leaf 161551263) (.branch 162980817 (.leaf 162679091) (.leaf 162980817))) (.branch 168172169 (.leaf 164855197) (.branch 168593044 (.leaf 168172169) (.leaf 168593044))))) (.branch 171459222 (.branch 169191779 (.branch 169133604 (.leaf 168698676) (.leaf 169133604)) (.branch 170409477 (.leaf 169191779) (.branch 171062658 (.leaf 170409477) (.leaf 171062658)))) (.branch 174644330 (.branch 171879179 (.leaf 171459222) (.branch 174507140 (.leaf 171879179) (.leaf 174507140))) (.branch 176987254 (.leaf 174644330) (.branch 177906183 (.leaf 176987254) (.leaf 177906183))))))))) (.branch 258613212 (.branch 215717102 (.branch 197004872 (.branch 187896335 (.branch 183365354 (.branch 179674654 (.branch 178162321 (.leaf 178005659) (.leaf 178162321)) (.branch 182738296 (.leaf 179674654) (.branch 182890707 (.leaf 182738296) (.leaf 182890707)))) (.branch 184765750 (.branch 183723518 (.leaf 183365354) (.branch 184609282 (.leaf 183723518) (.leaf 184609282))) (.branch 187235364 (.leaf 184765750) (.branch 187600207 (.leaf 187235364) (.leaf 187600207))))) (.branch 192177080 (.branch 190301773 (.branch 188489889 (.leaf 187896335) (.leaf 188489889)) (.branch 191748921 (.leaf 190301773) (.branch 192012096 (.leaf 191748921) (.leaf 192012096)))) (.branch 195030839 (.branch 192561225 (.leaf 192177080) (.branch 194699496 (.leaf 192561225) (.leaf 194699496))) (.branch 195694173 (.leaf 195030839) (.branch 195983774 (.leaf 195694173) (.leaf 195983774)))))) (.branch 207586067 (.branch 204077740 (.branch 199173828 (.branch 199063413 (.leaf 197004872) (.leaf 199063413)) (.branch 200291925 (.leaf 199173828) (.branch 201445766 (.leaf 200291925) (.leaf 201445766)))) (.branch 205876927 (.branch 204891687 (.leaf 204077740) (.branch 205132957 (.leaf 204891687) (.leaf 205132957))) (.branch 206738886 (.leaf 205876927) (.branch 206858888 (.leaf 206738886) (.leaf 206858888))))) (.branch 211594786 (.branch 209163980 (.branch 207921627 (.leaf 207586067) (.leaf 207921627)) (.branch 209829333 (.leaf 209163980) (.branch 210055681 (.leaf 209829333) (.leaf 210055681)))) (.branch 213516524 (.branch 212156480 (.leaf 211594786) (.branch 213180265 (.leaf 212156480) (.leaf 213180265))) (.branch 214881839 (.leaf 213516524) (.branch 215610941 (.leaf 214881839) (.leaf 215610941))))))) (.branch 235457335 (.branch 228006531 (.branch 221328800 (.branch 219883364 (.branch 215867665 (.leaf 215717102) (.leaf 215867665)) (.branch 219951955 (.leaf 219883364) (.branch 220250446 (.leaf 219951955) (.leaf 220250446)))) (.branch 223170417 (.branch 221883730 (.leaf 221328800) (.branch 222570764 (.leaf 221883730) (.leaf 222570764))) (.branch 225857817 (.leaf 223170417) (.branch 226002039 (.leaf 225857817) (.leaf 226002039))))) (.branch 230741944 (.branch 228754236 (.branch 228045921 (.leaf 228006531) (.leaf 228045921)) (.branch 229617378 (.leaf 228754236) (.branch 229689230 (.leaf 229617378) (.leaf 229689230)))) (.branch 233724390 (.branch 231223850 (.leaf 230741944) (.branch 232304778 (.leaf 231223850) (.leaf 232304778))) (.branch 233797514 (.leaf 233724390) (.branch 234976797 (.leaf 233797514) (.leaf 234976797)))))) (.branch 247660963 (.branch 242012968 (.branch 237926949 (.branch 237484705 (.leaf 235457335) (.leaf 237484705)) (.branch 238744388 (.leaf 237926949) (.branch 241214002 (.leaf 238744388) (.leaf 241214002)))) (.branch 243070763 (.branch 242596445 (.leaf 242012968) (.branch 243051899 (.leaf 242596445) (.leaf 243051899))) (.branch 244700368 (.leaf 243070763) (.branch 245191349 (.leaf 244700368) (.leaf 245191349))))) (.branch 252509547 (.branch 249754998 (.branch 248822356 (.leaf 247660963) (.leaf 248822356)) (.branch 250885023 (.leaf 249754998) (.branch 251910113 (.leaf 250885023) (.leaf 251910113)))) (.branch 256144966 (.branch 253042051 (.leaf 252509547) (.branch 253572423 (.leaf 253042051) (.leaf 253572423))) (.branch 256602882 (.leaf 256144966) (.branch 257586939 (.leaf 256602882) (.leaf 257586939)))))))) (.branch 301943690 (.branch 280380815 (.branch 268928608 (.branch 262848065 (.branch 259489012 (.branch 259290282 (.leaf 258613212) (.leaf 259290282)) (.branch 260056553 (.leaf 259489012) (.branch 261900265 (.leaf 260056553) (.leaf 261900265)))) (.branch 266458994 (.branch 264238932 (.leaf 262848065) (.branch 266135118 (.leaf 264238932) (.leaf 266135118))) (.branch 267578860 (.leaf 266458994) (.branch 268347226 (.leaf 267578860) (.leaf 268347226))))) (.branch 272582079 (.branch 270942031 (.branch 269990525 (.leaf 268928608) (.leaf 269990525)) (.branch 271884602 (.leaf 270942031) (.branch 272176853 (.leaf 271884602) (.leaf 272176853)))) (.branch 274646467 (.branch 273677716 (.leaf 272582079) (.branch 274229084 (.leaf 273677716) (.leaf 274229084))) (.branch 276693624 (.leaf 274646467) (.branch 279980677 (.leaf 276693624) (.leaf 279980677)))))) (.branch 286474516 (.branch 282935045 (.branch 280676045 (.branch 280465431 (.leaf 280380815) (.leaf 280465431)) (.branch 280742816 (.leaf 280676045) (.branch 280756657 (.leaf 280742816) (.leaf 280756657)))) (.branch 284977669 (.branch 283152831 (.leaf 282935045) (.branch 283667868 (.leaf 283152831) (.leaf 283667868))) (.branch 285622445 (.leaf 284977669) (.branch 286427638 (.leaf 285622445) (.leaf 286427638))))) (.branch 294763094 (.branch 290114829 (.branch 289614871 (.leaf 286474516) (.leaf 289614871)) (.branch 293071635 (.leaf 290114829) (.branch 293849724 (.leaf 293071635) (.leaf 293849724)))) (.branch 298509016 (.branch 295332730 (.leaf 294763094) (.branch 297450494 (.leaf 295332730) (.leaf 297450494))) (.branch 298823228 (.leaf 298509016) (.branch 299567583 (.leaf 298823228) (.leaf 299567583))))))) (.branch 328076311 (.branch 313413142 (.branch 307695283 (.branch 303621308 (.branch 302510419 (.leaf 301943690) (.leaf 302510419)) (.branch 306308708 (.leaf 303621308) (.branch 307661549 (.leaf 306308708) (.leaf 307661549)))) (.branch 310543561 (.branch 307856161 (.leaf 307695283) (.branch 310337065 (.leaf 307856161) (.leaf 310337065))) (.branch 311382474 (.leaf 310543561) (.branch 312806679 (.leaf 311382474) (.leaf 312806679))))) (.branch 321664893 (.branch 317100333 (.branch 315950127 (.leaf 313413142) (.leaf 315950127)) (.branch 318637527 (.leaf 317100333) (.branch 319195279 (.leaf 318637527) (.leaf 319195279)))) (.branch 324389120 (.branch 321701720 (.leaf 321664893) (.branch 323430132 (.leaf 321701720) (.leaf 323430132))) (.branch 325388911 (.leaf 324389120) (.branch 325899746 (.leaf 325388911) (.leaf 325899746)))))) (.branch 351573354 (.branch 337727795 (.branch 333492942 (.branch 331524098 (.leaf 328076311) (.leaf 331524098)) (.branch 333993712 (.leaf 333492942) (.branch 337275691 (.leaf 333993712) (.leaf 337275691)))) (.branch 343432496 (.branch 339745305 (.leaf 337727795) (.branch 340962882 (.leaf 339745305) (.leaf 340962882))) (.branch 345821761 (.leaf 343432496) (.branch 346586009 (.leaf 345821761) (.leaf 346586009))))) (.branch 364118759 (.branch 355260545 (.branch 354679975 (.leaf 351573354) (.leaf 354679975)) (.branch 358914828 (.leaf 355260545) (.branch 360431568 (.leaf 358914828) (.leaf 360431568)))) (.branch 372760387 (.branch 364666421 (.leaf 364118759) (.branch 368353612 (.leaf 364666421) (.leaf 368353612))) (.branch 376447578 (.leaf 372760387) (.branch 382199171 (.leaf 376447578) (.leaf 382199171)))))))))
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
 theorem checks2 :
-    checkAbsent entry2.has losses 2 382199171 0 = true ∧
-    checkAbsent (fun x => ! entry2.has (396518514 - x)) gains 2 391452881 0 = true :=
+    qI entry2.has losses 2 382199171 0 = true ∧
+    qI (fun x => ! entry2.has (396518514 - x)) gains 2 391452881 0 = true :=
   by decide
 
 private def entry8 : LookupTree := .branch 140802210 (.branch 132501748 (.branch 130242748 (.branch 129751767 (.branch 129474382 (.leaf 129437555) (.leaf 129474382)) (.branch 129826232 (.leaf 129751767) (.branch 130044018 (.leaf 129826232) (.leaf 130044018)))) (.branch 130824130 (.branch 130810289 (.leaf 130242748) (.leaf 130810289)) (.branch 131943996 (.leaf 130824130) (.branch 132307136 (.leaf 131943996) (.leaf 132307136))))) (.branch 136541989 (.branch 132712362 (.branch 132513632 (.leaf 132501748) (.leaf 132513632)) (.branch 135189148 (.leaf 132712362) (.branch 135936422 (.leaf 135189148) (.leaf 135936422)))) (.branch 138623822 (.branch 138332596 (.leaf 136541989) (.leaf 138332596)) (.branch 139682344 (.leaf 138623822) (.branch 140595714 (.leaf 139682344) (.leaf 140595714)))))) (.branch 152630259 (.branch 144830567 (.branch 142638338 (.branch 141654281 (.leaf 140802210) (.leaf 141654281)) (.branch 143283114 (.leaf 142638338) (.branch 144341681 (.leaf 143283114) (.leaf 144341681)))) (.branch 145400203 (.branch 145107952 (.leaf 144830567) (.leaf 145107952)) (.branch 147517967 (.leaf 145400203) (.branch 151510393 (.leaf 147517967) (.leaf 151510393))))) (.branch 159697866 (.branch 153980007 (.branch 153688781 (.leaf 152630259) (.leaf 153688781)) (.branch 156376181 (.leaf 153980007) (.branch 157228252 (.leaf 156376181) (.leaf 157228252)))) (.branch 168204230 (.branch 165516830 (.leaf 159697866) (.branch 167986444 (.leaf 165516830) (.leaf 167986444))) (.branch 170673844 (.leaf 168204230) (.branch 183560415 (.leaf 170673844) (.leaf 183560415))))))
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
 theorem checks8 :
-    checkAbsent entry8.has losses 8 183560415 0 = true ∧
-    checkAbsent (fun x => ! entry8.has (396518514 - x)) gains 8 267418650 0 = true :=
+    qI entry8.has losses 8 183560415 0 = true ∧
+    qI (fun x => ! entry8.has (396518514 - x)) gains 8 267418650 0 = true :=
   by decide
 
 end A121571Search
@@ -540,26 +540,26 @@ namespace A121571Search
 
 open A121571H1
 
-def lossPool : List ℕ :=
+def zG : List ℕ :=
   ((List.range 374).filter (fun p => decide (5 < p) && trial p)).reverse
 
-def gainPool : List ℕ :=
+def zH : List ℕ :=
   (List.range 578).filter (fun p => decide (373 < p) && trial p)
 
-def lossWeight (p : ℕ) := normWeight 373 - normWeight p
-def gainWeight (p : ℕ) := normWeight p - normWeight 373
+def zT (p : ℕ) := qH 373 - qH p
+def zV (p : ℕ) := qH p - qH 373
 
 set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
-theorem search_input_correct :
-    lossPool.map lossWeight = losses ∧ gainPool.map gainWeight = gains ∧
-    lossPool.Nodup ∧ gainPool.Nodup ∧
+theorem qc :
+    zG.map zT = losses ∧ zH.map zV = gains ∧
+    zG.Nodup ∧ zH.Nodup ∧
     losses.Pairwise (· ≤ ·) ∧ gains.Pairwise (· ≤ ·) := by decide
 
-def RowCheck (r : ℕ) : Prop :=
+def qf (r : ℕ) : Prop :=
   ∃ lookup : ℕ → Bool,
-    checkAbsent lookup losses r (396518514 - (gains.take r).sum) 0 = true ∧
-    checkAbsent (fun x => ! lookup (396518514 - x)) gains r
+    qI lookup losses r (396518514 - (gains.take r).sum) 0 = true ∧
+    qI (fun x => ! lookup (396518514 - x)) gains r
       (396518514 - (losses.take r).sum) 0 = true
 
 theorem not_71_from_noMatch
@@ -569,32 +569,32 @@ theorem not_71_from_noMatch
     {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) (hc : s.card = 71) :
     total s ≠ 340250525111 := by
   intro htot
-  obtain ⟨hcard, hweights⟩ := normalize_71 hp hc htot
-  obtain ⟨heqD, heqE, hndD, hndE, _, _⟩ := search_input_correct
-  have hpoolD : baseline \ s ⊆ lossPool.toFinset := by
+  obtain ⟨hcard, hweights⟩ := zD hp hc htot
+  obtain ⟨heqD, heqE, hndD, hndE, _, _⟩ := qc
+  have hpoolD : qJ       \ s ⊆ zG.toFinset       := by
     intro p hps
-    have hb : p ∈ admissible 374 := (Finset.mem_sdiff.mp hps).1
+    have hb : p ∈ qV 374 := (Finset.mem_sdiff.mp hps).1
     obtain ⟨hlt, hgt, ht⟩ := Finset.mem_filter.mp hb
-    simp [lossPool, Finset.mem_range.mp hlt, hgt, ht]
-  have hpoolE : s \ baseline ⊆ gainPool.toFinset := by
+    simp [zG, Finset.mem_range.mp hlt, hgt, ht]
+  have hpoolE : s \ qJ       ⊆ zH.toFinset       := by
     intro p hps
     obtain ⟨hs, hb⟩ := Finset.mem_sdiff.mp hps
     have hgt : 373 < p := by
       by_contra! hle
-      exact hb (admissible_of_prime (hp p hs).2 (by omega) (hp p hs).1)
+      exact hb (qT                  (hp p hs).2 (by omega) (hp p hs).1)
     have hlt : p < 578 := by have := prime_71_le_577 hp hc htot hs; omega
-    simp [gainPool, hlt, hgt, prime_passes_trial (hp p hs).1]
+    simp [zH, hlt, hgt, qm (hp p hs).1]
   obtain ⟨D, hD, hdlen, hDsum⟩ :=
-    finset_weights_as_sublist lossWeight lossPool (baseline \ s) hndD hpoolD
+    qh zT zG (qJ \ s) hndD hpoolD
   obtain ⟨E, hE, helen, hEsum⟩ :=
-    finset_weights_as_sublist gainWeight gainPool (s \ baseline) hndE hpoolE
+    qh zV zH (s \ qJ) hndE hpoolE
   rw [heqD] at hD
   rw [heqE] at hE
   rw [hcard] at hdlen
   have hSum : D.sum + E.sum = 396518514 := by
     rw [hDsum, hEsum]
     exact hweights
-  let r := (s \ baseline).card
+  let r := (s \ qJ).card
   have rpos : 1 ≤ r := by
     by_contra! h0
     have hd0 : D.length = 0 := by omega
@@ -603,17 +603,17 @@ theorem not_71_from_noMatch
     simp at hSum
   exact noMatch r rpos (swaps_71_le_eight hp hc htot) hD hE hdlen helen hSum
 
-theorem not_71_from_rows (hrows : ∀ r, 1 ≤ r → r ≤ 8 → RowCheck r)
+theorem not_71_from_rows (hrows : ∀ r, 1 ≤ r → r ≤ 8 → qf r)
     {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) (hc : s.card = 71) :
     total s ≠ 340250525111 := by
   refine not_71_from_noMatch (fun r d e hl hu hd he hdl hel => ?_) hp hc
   obtain ⟨lookup, hDcheck, hEcheck⟩ := hrows r hl hu
-  obtain ⟨_, _, _, _, hsortD, hsortE⟩ := search_input_correct
+  obtain ⟨_, _, _, _, hsortD, hsortE⟩ := qc
   exact no_complementary_pair_minimum hsortD hsortE hd he hdl hel hDcheck hEcheck
 
-theorem row1 : RowCheck 1 := ⟨_, checks1.1, checks1.2⟩
-theorem row2 : RowCheck 2 := ⟨_, checks2.1, checks2.2⟩
-theorem row8 : RowCheck 8 := ⟨_, checks8.1, checks8.2⟩
+theorem row1 : qf 1 := ⟨_, checks1.1, checks1.2⟩
+theorem row2 : qf 2 := ⟨_, checks2.1, checks2.2⟩
+theorem row8 : qf 8 := ⟨_, checks8.1, checks8.2⟩
 
 end A121571Search
 
@@ -622,35 +622,35 @@ open scoped List
 namespace A121571Search
 
 /-- Update all exact-cardinality rows simultaneously using their previous values. -/
-def updateRows (move : ℕ → ℕ → ℕ) (a : ℕ) : List ℕ → List ℕ
+def qv (move : ℕ → ℕ → ℕ) (a : ℕ) : List ℕ → List ℕ
   | [] => []
   | head :: tail => head :: tail.zipWith (fun current prev => current ||| move a prev) (head::tail)
 
 @[simp] theorem updateRows_length (move : ℕ → ℕ → ℕ) (a : ℕ) (rows : List ℕ) :
-    (updateRows move a rows).length = rows.length := by
+    (qv         move a rows).length = rows.length := by
   cases rows with
   | nil => rfl
-  | cons head tail => simp [updateRows]
+  | cons head tail => simp [qv]
 
 @[simp] theorem updateRows_zero (move : ℕ → ℕ → ℕ) (a : ℕ) (rows : List ℕ) :
-    (updateRows move a rows).getD 0 0 = rows.getD 0 0 := by
+    (qv         move a rows).getD 0 0 = rows.getD 0 0 := by
   cases rows <;> rfl
 
-theorem updateRows_succ (move : ℕ → ℕ → ℕ) (a : ℕ) (rows : List ℕ) (k : ℕ)
+theorem zF (move : ℕ → ℕ → ℕ) (a : ℕ) (rows : List ℕ) (k : ℕ)
     (hk : k+1 < rows.length) :
-    (updateRows move a rows).getD (k+1) 0 =
+    (qv move a rows).getD (k+1) 0 =
       rows.getD (k+1) 0 ||| move a (rows.getD k 0) := by
   cases rows with
   | nil => simp at hk
   | cons head tail =>
     have ht : k < tail.length := by simp at hk; omega
     have hh : k < (head::tail).length := by simp; omega
-    simp [updateRows, List.getElem_zipWith, ht, List.getElem?_eq_getElem hh]
+    simp [qv, List.getElem_zipWith, ht, List.getElem?_eq_getElem hh]
 
 /-- Bit rows for exact-cardinality subset sums up to the requested cardinality. -/
 def bitRows (move : ℕ → ℕ → ℕ) (cardCap base : ℕ) : List ℕ → List ℕ
   | [] => base :: List.replicate cardCap 0
-  | a :: xs => updateRows move a (bitRows move cardCap base xs)
+  | a :: xs => qv move a (bitRows move cardCap base xs)
 
 @[simp] theorem bitRows_length (move : ℕ → ℕ → ℕ) (cardCap base : ℕ) (xs : List ℕ) :
     (bitRows move cardCap base xs).length = cardCap + 1 := by
@@ -658,7 +658,7 @@ def bitRows (move : ℕ → ℕ → ℕ) (cardCap base : ℕ) : List ℕ → Lis
   | nil => simp [bitRows]
   | cons a xs ih => simp [bitRows, ih]
 
-theorem bitRows_sound {move : ℕ → ℕ → ℕ} {position : ℕ → ℕ}
+theorem zA {move : ℕ → ℕ → ℕ} {position : ℕ → ℕ}
     {cap cardCap base : ℕ} {xs ys : List ℕ}
     (hbase : base.testBit (position 0) = true)
     (hmove : ∀ a b row, a+b ≤ cap → row.testBit (position b) = true →
@@ -673,41 +673,41 @@ theorem bitRows_sound {move : ℕ → ℕ → ℕ} {position : ℕ → ℕ}
     | zero => simpa only [bitRows, hk, updateRows_zero] using hold
     | succ k =>
       simp only [hk] at hold hlen ⊢
-      rw [bitRows, updateRows_succ _ _ _ _ (by simp; omega), Nat.testBit_lor, hold]
+      rw [bitRows, zF              _ _ _ _ (by simp; omega), Nat.testBit_lor, hold]
       rfl
   | @cons_cons ys xs a hsub ih =>
     simp only [List.length_cons, List.sum_cons] at hlen hsum ⊢
     have hold := ih (by omega) (by omega)
     have hshift := hmove a ys.sum _ hsum hold
-    rw [bitRows, updateRows_succ _ _ _ _ (by simp; omega), Nat.testBit_lor, hshift]
+    rw [bitRows, zF              _ _ _ _ (by simp; omega), Nat.testBit_lor, hshift]
     cases ((bitRows move cardCap base xs).getD (ys.length + 1) 0).testBit (position (a+ys.sum)) <;> rfl
 
-def omissionMove (cap a row : ℕ) : ℕ := (row <<< a) % 2^(cap+1)
-def additionMove (a row : ℕ) : ℕ := row >>> a
+def zC (cap a row : ℕ) : ℕ := (row <<< a) % 2^(cap+1)
+def zE (a row : ℕ) : ℕ := row >>> a
 
 theorem omissions_bit {xs ys : List ℕ} {cap cardCap : ℕ}
     (hsub : ys <+ xs) (hlen : ys.length ≤ cardCap) (hsum : ys.sum ≤ cap) :
-    ((bitRows (omissionMove cap) cardCap 1 xs).getD ys.length 0).testBit ys.sum = true := by
-  apply bitRows_sound (position := id) (cap := cap) (by decide) _ hsub hlen hsum
+    ((bitRows (zC           cap) cardCap 1 xs).getD ys.length 0).testBit ys.sum = true := by
+  apply zA            (position := id) (cap := cap) (by decide) _ hsub hlen hsum
   intro a b row hc hbit
   have hab : a ≤ a+b := by omega
   have hbb : a+b < cap+1 := by omega
-  simpa [omissionMove, Nat.testBit_mod_two_pow, Nat.testBit_shiftLeft, hab, hbb, hbit, true_and,
+  simpa [zC, Nat.testBit_mod_two_pow, Nat.testBit_shiftLeft, hab, hbb, hbit, true_and,
     show a+b-a=b by omega] using hbit
 
 theorem additions_bit {xs ys : List ℕ} {cap cardCap : ℕ}
     (hsub : ys <+ xs) (hlen : ys.length ≤ cardCap) (hsum : ys.sum ≤ cap) :
-    ((bitRows additionMove cardCap (2^cap) xs).getD ys.length 0).testBit (cap-ys.sum) = true := by
-  apply bitRows_sound (position := fun x => cap-x) (cap := cap) (by simp [Nat.testBit_two_pow_self])
+    ((bitRows zE           cardCap (2^cap) xs).getD ys.length 0).testBit (cap-ys.sum) = true := by
+  apply zA            (position := fun x => cap-x) (cap := cap) (by simp [Nat.testBit_two_pow_self])
     _ hsub hlen hsum
   intro a b row hcap hbit
-  simpa [additionMove, Nat.testBit_shiftRight, show a+(cap-(a+b))=cap-b by omega] using hbit
+  simpa [zE          , Nat.testBit_shiftRight, show a+(cap-(a+b))=cap-b by omega] using hbit
 
 theorem no_match_of_bitRows {D E d e : List ℕ} {cap cardCap r : ℕ}
     (hd : d <+ D) (he : e <+ E) (hdlen : d.length = r) (helen : e.length = r)
     (hc : r ≤ cardCap)
-    (hdisjoint : (bitRows (omissionMove cap) cardCap 1 D).getD r 0 &&&
-      (bitRows additionMove cardCap (2^cap) E).getD r 0 = 0) :
+    (hdisjoint : (bitRows (zC cap) cardCap 1 D).getD r 0 &&&
+      (bitRows zE cardCap (2^cap) E).getD r 0 = 0) :
     d.sum + e.sum ≠ cap := by
   intro h
   have hbD := omissions_bit (cap := cap) (cardCap := cardCap) hd (by omega) (by omega)
@@ -724,15 +724,15 @@ namespace A121571Search
 
 theorem checkAbsent_cons {allowed : ℕ → Bool} {a : ℕ} {xs : List ℕ}
     {k limit current : ℕ}
-    (hskip : checkAbsent allowed xs (k+1) limit current = true)
-    (htake : checkAbsent allowed xs k (limit-a) (current+a) = true) :
-    checkAbsent allowed (a::xs) (k+1) limit current = true := by
-  simp [checkAbsent, hskip, htake]
+    (hskip : qI allowed xs (k+1) limit current = true)
+    (htake : qI allowed xs k (limit-a) (current+a) = true) :
+    qI          allowed (a::xs) (k+1) limit current = true := by
+  simp [qI, hskip, htake]
 
 /-- A positive demand cannot be met by a shorter suffix. -/
 theorem checkAbsent_too_short {allowed : ℕ → Bool} {xs : List ℕ}
     {k limit current : ℕ} (h : xs.length < k) :
-    checkAbsent allowed xs k limit current = true := by
+    qI          allowed xs k limit current = true := by
   induction xs generalizing k limit current with
   | nil =>
     cases k with
@@ -750,8 +750,8 @@ theorem checkAbsent_too_short {allowed : ℕ → Bool} {xs : List ℕ}
 /-- A node whose minimum already exceeds its budget is closed without exploring either child. -/
 theorem checkAbsent_over_minimum {allowed : ℕ → Bool} {a : ℕ} {xs : List ℕ}
     {k limit current : ℕ} (h : limit < ((a::xs).take (k+1)).sum) :
-    checkAbsent allowed (a::xs) (k+1) limit current = true := by
-  rw [checkAbsent, if_pos h]
+    qI          allowed (a::xs) (k+1) limit current = true := by
+  rw [qI, if_pos h]
 
 end A121571Search
 
@@ -760,27 +760,27 @@ open scoped List
 namespace A121571Search
 
 /-- A subtree can also be closed by excluding all of its potentially admissible sums. -/
-theorem checkAbsent_of_exclusion {allowed : ℕ → Bool} {xs : List ℕ}
+theorem qj {allowed : ℕ → Bool} {xs : List ℕ}
     {k limit current : ℕ}
     (outside : ∀ ⦃ys : List ℕ⦄, ys <+ xs → ys.length = k → ys.sum ≤ limit →
       allowed (current + ys.sum) = false) :
-    checkAbsent allowed xs k limit current = true := by
+    qI          allowed xs k limit current = true := by
   induction xs generalizing k limit current with
   | nil =>
     cases k with
     | zero =>
       have h := outside (ys := []) .slnil rfl (by simp)
-      simpa [checkAbsent] using h
+      simpa [qI] using h
     | succ k => rfl
   | cons a xs ih =>
     cases k with
     | zero =>
       have h := outside (ys := []) (List.nil_sublist _) rfl (by simp)
-      simpa [checkAbsent] using h
+      simpa [qI] using h
     | succ k =>
       by_cases hmin : limit < ((a::xs).take (k+1)).sum
       · exact checkAbsent_over_minimum hmin
-      · simp only [checkAbsent, if_neg hmin, Bool.and_eq_true]
+      · simp only [qI, if_neg hmin, Bool.and_eq_true]
         constructor
         · apply ih
           intro ys hys hlen hsum
@@ -848,10 +848,10 @@ theorem checkAbsent_of_interval {lookup : LookupTree} {xs : List ℕ}
     {k limit current : ℕ} (hsort : xs.Pairwise (· ≤ ·))
     (hwindow : lookup.hasBetween (current + (xs.take k).sum)
       (current + min limit (xs.reverse.take k).sum) = false) :
-    checkAbsent lookup.has xs k limit current = true := by
-  apply checkAbsent_of_exclusion
+    qI          lookup.has xs k limit current = true := by
+  apply qj
   intro ys hys hlen hsum
-  have hlo := take_sum_le_of_sublist hsort hys
+  have hlo := qO hsort hys
   rw [hlen] at hlo
   have hdecr : xs.reverse.Pairwise (· ≥ ·) := List.pairwise_reverse.mpr hsort
   have hhi := take_sum_ge_of_sublist hdecr hys.reverse
@@ -866,7 +866,7 @@ theorem checkAbsent_of_interval {lookup : LookupTree} {xs : List ℕ}
     nomatch hb
 
 theorem losses_drop_sorted (start : ℕ) : (losses.drop start).Pairwise (· ≤ ·) := by
-  obtain ⟨_, _, _, _, sorted, _⟩ := search_input_correct
+  obtain ⟨_, _, _, _, sorted, _⟩ := qc
   exact List.Pairwise.sublist (List.drop_sublist _ _) sorted
 
 end A121571Search
@@ -876,12 +876,12 @@ open scoped List
 namespace A121571Search
 
 /-- A contiguous loss bucket and its prescribed number of selected entries. -/
-abbrev CountedBucket := List ℕ × ℕ
+abbrev qN := List ℕ × ℕ
 
 /-- The exact sums obtained by picking the prescribed number from every bucket. -/
-inductive BucketSums : List CountedBucket → ℕ → Prop
+inductive BucketSums : List qN → ℕ → Prop
   | nil : BucketSums [] 0
-  | cons {xs ys : List ℕ} {k rest : ℕ} {tail : List CountedBucket}
+  | cons {xs ys : List ℕ} {k rest : ℕ} {tail : List qN}
       (hsub : ys <+ xs) (hcard : ys.length = k) (htail : BucketSums tail rest) :
       BucketSums ((xs, k) :: tail) (ys.sum + rest)
 
@@ -890,7 +890,7 @@ private def moveUp (a row : ℕ) : ℕ := row <<< a
 private theorem bitRows_from_bit {xs ys : List ℕ} {cardCap origin base : ℕ}
     (hbase : base.testBit origin = true) (hsub : ys <+ xs) (hlen : ys.length ≤ cardCap) :
     ((bitRows moveUp cardCap base xs).getD ys.length 0).testBit (origin + ys.sum) = true := by
-  apply bitRows_sound (position := fun n => origin + n) (cap := ys.sum) _ _ hsub hlen le_rfl
+  apply zA (position := fun n => origin + n) (cap := ys.sum) _ _ hsub hlen le_rfl
   · simpa using hbase
   · intro a b row _ hb
     have hle : a ≤ origin + (a + b) := by omega
@@ -900,19 +900,19 @@ private theorem bitRows_from_bit {xs ys : List ℕ} {cardCap origin base : ℕ}
 /-- Subtract the minimum of each bucket before constructing its exact-cardinality rows.
 The rightmost bucket is evaluated first, and each bucket's weights are processed
 from lowest to highest. -/
-def packedBuckets : List CountedBucket → ℕ
+def qw : List qN → ℕ
   | [] => 1
   | (xs, k) :: tail =>
-    (bitRows moveUp k (packedBuckets tail)
+    (bitRows moveUp k (qw tail)
       (xs.map (fun x => x - xs.headD 0)).reverse).getD k 0
 
-def bucketsOffset : List CountedBucket → ℕ
+def qQ : List qN → ℕ
   | [] => 0
-  | (xs, k) :: tail => k * xs.headD 0 + bucketsOffset tail
+  | (xs, k) :: tail => k * xs.headD 0 + qQ tail
 
-def bucketsCeiling : List CountedBucket → ℕ
+def qt : List qN → ℕ
   | [] => 0
-  | (xs, k) :: tail => k * xs.max?.getD 0 + bucketsCeiling tail
+  | (xs, k) :: tail => k * xs.max?.getD 0 + qt tail
 
 private theorem headD_le_of_sorted_mem {xs : List ℕ} (hsort : xs.Pairwise (· ≤ ·))
     {x : ℕ} (hx : x ∈ xs) : xs.headD 0 ≤ x := by
@@ -943,10 +943,10 @@ private theorem sum_le_count_mul (xs : List ℕ) (bound : ℕ) (h : ∀ x ∈ xs
     simp only [List.sum_cons, List.length_cons, Nat.add_mul, Nat.one_mul]
     omega
 
-theorem packedBuckets_sound {groups : List CountedBucket} {total : ℕ}
+theorem packedBuckets_sound {groups : List qN} {total : ℕ}
     (h : BucketSums groups total) (hsort : ∀ g ∈ groups, g.1.Pairwise (· ≤ ·)) :
-    bucketsOffset groups ≤ total ∧
-      (packedBuckets groups).testBit (total - bucketsOffset groups) = true := by
+    qQ groups ≤ total ∧
+      (qw            groups).testBit (total - qQ            groups) = true := by
   induction h with
   | nil => exact ⟨by decide, by decide⟩
   | @cons xs ys k rest tail hsub hcard htail ih =>
@@ -960,18 +960,18 @@ theorem packedBuckets_sound {groups : List CountedBucket} {total : ℕ}
     have hlen : (ys.map z).reverse.length = k := by simpa only [List.length_reverse, List.length_map]
     have hnew := bitRows_from_bit (cardCap := k) hbit hrev hlen.le
     rw [hlen, List.sum_reverse] at hnew
-    have hi : ys.sum + rest - (k * xs.headD 0 + bucketsOffset tail) =
-        rest - bucketsOffset tail + (ys.map z).sum := by omega
+    have hi : ys.sum + rest - (k * xs.headD 0 + qQ tail) =
+        rest - qQ            tail + (ys.map z).sum := by omega
     constructor
-    · change k * xs.headD 0 + bucketsOffset tail ≤ ys.sum + rest
+    · change k * xs.headD 0 + qQ tail ≤ ys.sum + rest
       omega
-    · change ((bitRows moveUp k (packedBuckets tail) (xs.map z).reverse).getD k 0).testBit
-        (ys.sum + rest - (k * xs.headD 0 + bucketsOffset tail)) = true
+    · change ((bitRows moveUp k (qw tail) (xs.map z).reverse).getD k 0).testBit
+        (ys.sum + rest - (k * xs.headD 0 + qQ tail)) = true
       rw [hi]
       exact hnew
 
-theorem bucketsCeiling_sound {groups : List CountedBucket} {total : ℕ}
-    (h : BucketSums groups total) : total ≤ bucketsCeiling groups := by
+theorem bucketsCeiling_sound {groups : List qN} {total : ℕ}
+    (h : BucketSums groups total) : total ≤ qt             groups := by
   induction h with
   | nil => exact le_rfl
   | @cons xs ys k rest tail hsub hcard htail ih =>
@@ -1023,21 +1023,21 @@ theorem LookupTree.bitWindow_sound {tree : LookupTree} {n lo hi : ℕ}
           simp [Nat.testBit_shiftLeft, hle, hadjust, hb]
 
 /-- Only the window occupied by this bucket-count pattern is compared. -/
-def bucketCheck (lookup : LookupTree) (cap : ℕ) (groups : List CountedBucket) : Prop :=
-  packedBuckets groups &&& lookup.bitWindow (bucketsOffset groups)
-    (min cap (bucketsCeiling groups)) = 0
+def qp (lookup : LookupTree) (cap : ℕ) (groups : List qN) : Prop :=
+  qw groups &&& lookup.bitWindow (qQ groups)
+    (min cap (qt groups)) = 0
 
-theorem bucketCheck_sound {lookup : LookupTree} {cap total : ℕ} {groups : List CountedBucket}
+theorem bucketCheck_sound {lookup : LookupTree} {cap total : ℕ} {groups : List qN}
     (hs : BucketSums groups total) (hsort : ∀ g ∈ groups, g.1.Pairwise (· ≤ ·))
-    (htotal : total ≤ cap) (hcheck : bucketCheck lookup cap groups) : lookup.has total = false := by
+    (htotal : total ≤ cap) (hcheck : qp          lookup cap groups) : lookup.has total = false := by
   cases hh : lookup.has total with
   | false => rfl
   | true =>
     obtain ⟨hlo, hbits⟩ := packedBuckets_sound hs hsort
-    have hhi : total ≤ min cap (bucketsCeiling groups) :=
+    have hhi : total ≤ min cap (qt groups) :=
       le_min htotal (bucketsCeiling_sound hs)
     have hwindow := LookupTree.bitWindow_sound hlo hhi hh
-    have hb := congrArg (fun x : ℕ => x.testBit (total - bucketsOffset groups)) hcheck
+    have hb := congrArg (fun x : ℕ => x.testBit (total - qQ groups)) hcheck
     change Nat.testBit (_ &&& _) _ = Nat.testBit 0 _ at hb
     simp only [Nat.testBit_land, hbits, hwindow, Bool.true_and, Nat.zero_testBit] at hb
     nomatch hb
@@ -1048,27 +1048,27 @@ open scoped List
 
 namespace A121571Search
 
-def countedBuckets : List (List ℕ) → List ℕ → List CountedBucket
-  | xs :: xss, k :: ks => (xs, k) :: countedBuckets xss ks
+def qP : List (List ℕ) → List ℕ → List qN
+  | xs :: xss, k :: ks => (xs, k) :: qP xss ks
   | _, _ => []
 
 /-- Enumerate the count vectors which fit the cardinality and pass the
 minimum-sum test in each bucket. -/
-def bucketCountCases : List (List ℕ) → ℕ → ℕ → List (List ℕ)
+def qL : List (List ℕ) → ℕ → ℕ → List (List ℕ)
   | [], r, _ => if r = 0 then [[]] else []
   | xs :: xss, r, cap => (List.range (min xs.length r + 1)).flatMap fun k =>
     let minimum := (xs.take k).sum
-    if minimum ≤ cap then (bucketCountCases xss (r-k) (cap-minimum)).map (k :: ·)
+    if minimum ≤ cap then (qL xss (r-k) (cap-minimum)).map (k :: ·)
     else []
 
 private theorem countedBuckets_sorted {buckets : List (List ℕ)} {counts : List ℕ}
     (hsort : ∀ xs ∈ buckets, xs.Pairwise (· ≤ ·)) :
-    ∀ g ∈ countedBuckets buckets counts, g.1.Pairwise (· ≤ ·) := by
+    ∀ g ∈ qP             buckets counts, g.1.Pairwise (· ≤ ·) := by
   induction buckets generalizing counts with
-  | nil => simp [countedBuckets]
+  | nil => simp [qP]
   | cons xs xss ih =>
     cases counts with
-    | nil => simp [countedBuckets]
+    | nil => simp [qP]
     | cons k ks =>
       intro g hg
       rcases List.mem_cons.mp hg with rfl | hg
@@ -1078,21 +1078,21 @@ private theorem countedBuckets_sorted {buckets : List (List ℕ)} {counts : List
 theorem bucketCountCases_complete {buckets : List (List ℕ)} {xs : List ℕ} {r cap : ℕ}
     (hsort : ∀ ys ∈ buckets, ys.Pairwise (· ≤ ·)) (hsub : xs <+ buckets.flatten)
     (hcard : xs.length = r) (hcap : xs.sum ≤ cap) :
-    ∃ counts ∈ bucketCountCases buckets r cap,
-      BucketSums (countedBuckets buckets counts) xs.sum := by
+    ∃ counts ∈ qL buckets r cap,
+      BucketSums (qP             buckets counts) xs.sum := by
   induction buckets generalizing xs r cap with
   | nil =>
     have hnil : xs = [] := List.eq_nil_of_length_eq_zero (by simpa using hsub.length_le)
     subst xs
     have hr : r = 0 := by simpa using hcard.symm
     subst r
-    exact ⟨[], by simp [bucketCountCases], BucketSums.nil⟩
+    exact ⟨[], by simp [qL], BucketSums.nil⟩
   | cons ys yss ih =>
     change xs <+ ys ++ yss.flatten at hsub
     obtain ⟨ds, es, rfl, hd, he⟩ := List.sublist_append_iff.mp hsub
     simp only [List.length_append] at hcard
     simp only [List.sum_append] at hcap ⊢
-    have hmind := take_sum_le_of_sublist (hsort ys (by simp)) hd
+    have hmind := qO                     (hsort ys (by simp)) hd
     have hk : ds.length ≤ r := by omega
     have hm : (ys.take ds.length).sum ≤ cap := by omega
     have hrc : es.length = r - ds.length := by omega
@@ -1100,26 +1100,26 @@ theorem bucketCountCases_complete {buckets : List (List ℕ)} {xs : List ℕ} {r
     obtain ⟨cs, hcs, hsum⟩ := ih (fun zs hz => hsort zs (List.mem_cons_of_mem _ hz))
       he hrc hrb
     refine ⟨ds.length :: cs, ?_, BucketSums.cons hd rfl hsum⟩
-    rw [bucketCountCases, List.mem_flatMap]
+    rw [qL, List.mem_flatMap]
     refine ⟨ds.length, List.mem_range.mpr (Nat.lt_succ_of_le (le_min hd.length_le hk)), ?_⟩
     simp only [if_pos hm, List.mem_map]
     exact ⟨cs, hcs, rfl⟩
 
 /-- A table of independent numerical checks, linked using opaque theorem names. -/
-def AllBucketChecks (lookup : LookupTree) (cap : ℕ) (buckets : List (List ℕ))
+def qZ (lookup : LookupTree) (cap : ℕ) (buckets : List (List ℕ))
     (countVectors : List (List ℕ)) : Prop :=
-  ∀ counts ∈ countVectors, bucketCheck lookup cap (countedBuckets buckets counts)
+  ∀ counts ∈ countVectors, qp lookup cap (qP buckets counts)
 
 theorem allBucketChecks_nil (lookup : LookupTree) (cap : ℕ) (buckets : List (List ℕ)) :
-    AllBucketChecks lookup cap buckets [] := by
+    qZ              lookup cap buckets [] := by
   intro v hv
   simp at hv
 
 theorem allBucketChecks_cons {lookup : LookupTree} {cap : ℕ} {buckets : List (List ℕ)}
     {v : List ℕ} {vs : List (List ℕ)}
-    (hhead : bucketCheck lookup cap (countedBuckets buckets v))
-    (htail : AllBucketChecks lookup cap buckets vs) :
-    AllBucketChecks lookup cap buckets (v :: vs) := by
+    (hhead : qp lookup cap (qP buckets v))
+    (htail : qZ lookup cap buckets vs) :
+    qZ              lookup cap buckets (v :: vs) := by
   intro counts hcounts
   rcases List.mem_cons.mp hcounts with rfl | hcounts
   · exact hhead
@@ -1127,12 +1127,12 @@ theorem allBucketChecks_cons {lookup : LookupTree} {cap : ℕ} {buckets : List (
 
 theorem checkAbsent_of_buckets {lookup : LookupTree} {buckets : List (List ℕ)} {r cap : ℕ}
     (hsort : ∀ ys ∈ buckets, ys.Pairwise (· ≤ ·))
-    (hchecks : AllBucketChecks lookup cap buckets (bucketCountCases buckets r cap)) :
-    checkAbsent lookup.has buckets.flatten r cap 0 = true := by
-  apply checkAbsent_of_exclusion
+    (hchecks : qZ lookup cap buckets (qL buckets r cap)) :
+    qI          lookup.has buckets.flatten r cap 0 = true := by
+  apply qj
   intro xs hsub hcard hcap
   obtain ⟨v, hv, hsum⟩ := bucketCountCases_complete hsort hsub hcard hcap
-  have hsorted : ∀ g ∈ countedBuckets buckets v, g.1.Pairwise (· ≤ ·) :=
+  have hsorted : ∀ g ∈ qP buckets v, g.1.Pairwise (· ≤ ·) :=
     countedBuckets_sorted hsort
   simpa only [Nat.zero_add] using bucketCheck_sound hsum hsorted hcap (hchecks v hv)
 
@@ -1150,14 +1150,14 @@ structure KeyBlock where
   width : ℕ
   word : ℕ
 
-private def lowField (word width : ℕ) : ℕ :=
+private def zc (word width : ℕ) : ℕ :=
   word &&& (((1 : ℕ) <<< width) - 1)
 
-private def unpackGaps (width : ℕ) : ℕ → ℕ → ℕ → List ℕ
+private def zS (width : ℕ) : ℕ → ℕ → ℕ → List ℕ
   | 0, _, _ => []
   | n+1, previous, word =>
-    let next := previous + lowField word width
-    next :: unpackGaps width n next (word >>> width)
+    let next := previous + zc word width
+    next :: zS width n next (word >>> width)
 
 private def keyTree : ℕ → List ℕ → LookupTree
   | _, [] => .leaf 0
@@ -1169,33 +1169,33 @@ private def keyTree : ℕ → List ℕ → LookupTree
     let right := xs.drop half
     .branch (right.headD 0) (keyTree fuel left) (keyTree fuel right)
 
-private def blockTree (b : KeyBlock) : LookupTree :=
-  keyTree 5 (b.first :: unpackGaps b.width b.gaps b.first b.word)
+private def zZ (b : KeyBlock) : LookupTree :=
+  keyTree 5 (b.first :: zS b.width b.gaps b.first b.word)
 
 /-- The checkers use this same tree on both sides. The data parser need not be
 trusted: the gain check proves that it contains every relevant target, and the
 loss checks exclude every returned target. -/
-def packedTree : ℕ → List KeyBlock → LookupTree
+def qn : ℕ → List KeyBlock → LookupTree
   | _, [] => .leaf 0
-  | _, [b] => blockTree b
-  | 0, b :: _ => blockTree b
+  | _, [b] => zZ b
+  | 0, b :: _ => zZ b
   | fuel+1, bs =>
     let half := bs.length / 2
     let left := bs.take half
     let right := bs.drop half
     let pivot := (right.headD ⟨0, 0, 0, 0⟩).first
-    .branch pivot (packedTree fuel left) (packedTree fuel right)
+    .branch pivot (qn fuel left) (qn fuel right)
 
 /-- Each of the seven bucket counts is at most seven, so it fits in three bits. -/
-private def unpackCounts : ℕ → ℕ → List ℕ
+private def zL : ℕ → ℕ → List ℕ
   | 0, _ => []
-  | n+1, word => lowField word 3 :: unpackCounts n (word >>> 3)
+  | n+1, word => zc word 3 :: zL n (word >>> 3)
 
-def vectorAt (buckets : ℕ) (word index : ℕ) : List ℕ :=
-  unpackCounts buckets (word >>> (3 * buckets * index))
+def za (buckets : ℕ) (word index : ℕ) : List ℕ :=
+  zL buckets (word >>> (3 * buckets * index))
 
-def vectorTable (buckets size word : ℕ) : List (List ℕ) :=
-  (List.range size).map (vectorAt buckets word)
+def qb (buckets size word : ℕ) : List (List ℕ) :=
+  (List.range size).map (za buckets word)
 
 def lossCap (r : ℕ) : ℕ :=
   396518514 - (gains.take r).sum
@@ -1203,20 +1203,20 @@ def lossCap (r : ℕ) : ℕ :=
 /-- This is precisely the existing bucket check, with the small count vector
 obtained by indexing the packed table. -/
 def caseAt (lookup : LookupTree) (r : ℕ) (buckets : List (List ℕ)) (word index : ℕ) : Bool :=
-  @decide (bucketCheck lookup (lossCap r)
-    (countedBuckets buckets (vectorAt buckets.length word index)))
-    (by unfold bucketCheck; infer_instance)
+  @decide (qp lookup (lossCap r)
+    (qP buckets (za buckets.length word index)))
+    (by unfold qp; infer_instance)
 
-def CheckedRange (p : ℕ → Bool) (start length : ℕ) : Prop :=
+def qD (p : ℕ → Bool) (start length : ℕ) : Prop :=
   ∀ i < length, p (start+i) = true
 
-theorem checkedNil {p : ℕ → Bool} {start : ℕ} : CheckedRange p start 0 := by
+theorem qG         {p : ℕ → Bool} {start : ℕ} : qD           p start 0 := by
   intro i hi
   omega
 
-theorem checkedCons {p : ℕ → Bool} {start length : ℕ}
-    (first : p start = true) (tail : CheckedRange p (start+1) length) :
-    CheckedRange p start (length+1) := by
+theorem qA {p : ℕ → Bool} {start length : ℕ}
+    (first : p start = true) (tail : qD p (start+1) length) :
+    qD           p start (length+1) := by
   intro i hi
   cases i with
   | zero => simpa only [Nat.add_zero] using first
@@ -1225,9 +1225,9 @@ theorem checkedCons {p : ℕ → Bool} {start length : ℕ}
     have hindex : start+1+j = start+(j+1) := by omega
     simpa only [hindex] using tail j hj
 
-theorem checkedAppend {p : ℕ → Bool} {start n m : ℕ}
-    (first : CheckedRange p start n) (tail : CheckedRange p (start+n) m) :
-    CheckedRange p start (n+m) := by
+theorem qE {p : ℕ → Bool} {start n m : ℕ}
+    (first : qD p start n) (tail : qD p (start+n) m) :
+    qD           p start (n+m) := by
   intro i hi
   by_cases hb : i < n
   · exact first i hb
@@ -1236,43 +1236,43 @@ theorem checkedAppend {p : ℕ → Bool} {start n m : ℕ}
     simpa only [hindex] using tail (i-n) hj
 
 private theorem tableChecks {lookup : LookupTree} {r size word : ℕ} {buckets : List (List ℕ)}
-    (h : CheckedRange (caseAt lookup r buckets word) 0 size) :
-    AllBucketChecks lookup (lossCap r) buckets (vectorTable buckets.length size word) := by
+    (h : qD (caseAt lookup r buckets word) 0 size) :
+    qZ              lookup (lossCap r) buckets (qb          buckets.length size word) := by
   intro counts hv
   obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hv
   have hb : caseAt lookup r buckets word i = true := by
     simpa only [Nat.zero_add] using h i (List.mem_range.mp hi)
   unfold caseAt at hb
-  unfold bucketCheck at hb ⊢
+  unfold qp at hb ⊢
   exact of_decide_eq_true hb
 
-theorem rowOfPackedChecks (lookup : LookupTree) (r size word : ℕ) (buckets : List (List ℕ))
+theorem qU (lookup : LookupTree) (r size word : ℕ) (buckets : List (List ℕ))
     (hflat : buckets.flatten = losses)
     (hsort : ∀ xs ∈ buckets, xs.Pairwise (· ≤ ·))
-    (hdata : bucketCountCases buckets r (lossCap r) = vectorTable buckets.length size word)
-    (hcases : CheckedRange (caseAt lookup r buckets word) 0 size)
-    (hgain : checkAbsent (fun x => ! lookup.has (396518514-x)) gains r
-        (396518514 - (losses.take r).sum) 0 = true) : RowCheck r := by
+    (hdata : qL buckets r (lossCap r) = qb buckets.length size word)
+    (hcases : qD (caseAt lookup r buckets word) 0 size)
+    (hgain : qI (fun x => ! lookup.has (396518514-x)) gains r
+        (396518514 - (losses.take r).sum) 0 = true) : qf       r := by
   refine ⟨lookup.has, ?_, hgain⟩
-  change checkAbsent lookup.has losses r (lossCap r) 0 = true
+  change qI lookup.has losses r (lossCap r) 0 = true
   rw [← hflat]
   apply checkAbsent_of_buckets hsort
   rw [hdata]
   exact tableChecks hcases
 
 /-- The contiguous loss buckets are shared by all five checked cardinalities. -/
-def lossGroups : List (List ℕ) := [[0,5065633],[11444027,15956149,18839146,20243964],[26912337,30638608],[38578498,40662307,41674695,43641686],[49945116,53927628,54675163,56123080,58180409,58836518],[60718867,62476701,64115636,66597817,67058625,68373263,69195084,69590170,70349605],[72394830,74119331,74378084,74872461,75108397,76181648,76376054,76921390,77412843,77712362,78122106,78487471,78599976,79098240,79185847,79426578,79569725,79974297,80065502,80107496,80184699,80220076,80284789,80392235,80455918,80491369,80535335,80547779,80569698,80595970,80603172,80620784,80633329,80639416,80641887,80645852,80649813,80650714,80652495,80653118,80653313,80653542,80653600,80653651]]
+def qK : List (List ℕ) := [[0,5065633],[11444027,15956149,18839146,20243964],[26912337,30638608],[38578498,40662307,41674695,43641686],[49945116,53927628,54675163,56123080,58180409,58836518],[60718867,62476701,64115636,66597817,67058625,68373263,69195084,69590170,70349605],[72394830,74119331,74378084,74872461,75108397,76181648,76376054,76921390,77412843,77712362,78122106,78487471,78599976,79098240,79185847,79426578,79569725,79974297,80065502,80107496,80184699,80220076,80284789,80392235,80455918,80491369,80535335,80547779,80569698,80595970,80603172,80620784,80633329,80639416,80641887,80645852,80649813,80650714,80652495,80653118,80653313,80653542,80653600,80653651]]
 
-theorem groups_flatten : lossGroups.flatten = losses := by decide +kernel
+theorem qe             : qK.flatten         = losses := by decide +kernel
 
-theorem groups_sorted : ∀ xs ∈ lossGroups, xs.Pairwise (· ≤ ·) := by decide +kernel
+theorem qi            : ∀ xs ∈ qK        , xs.Pairwise (· ≤ ·) := by decide +kernel
 
 end A121571Search.Compact
 
 namespace A121571Search.Compact
 
 /-- Packed gain keys for row 3. -/
-private def tree3 : LookupTree := packedTree 6 [
+private def tree3 : LookupTree := qn 6 [
   ⟨16572483, 28, 19, 0x18400a30202ac72602855acc86b25618a029ad4acc629a41b5c101dbd4c43ce34e42e2e072aa87e928d054347b0a6d6252560be140d15832720fef409c347c150332c⟩,
   ⟨19318958, 28, 19, 0x5f0a9bc5081d00682c7d5c6630c68f640700020a3e2a8c07c9095a3a16c50858e0ba7f04c9d217de238543ef11d4c23731a764bcadb266e96394a20aa5f7e0c04d79⟩,
   ⟨22483943, 28, 19, 0x5f0a3305c1547e5673351d824afc154b98353af2d33febd754096c0a4c7ec6125054bfa6c8b6e858b0ecc40fda19b136ca8c2cbc031390ba551d74f67246b12906af⟩,
@@ -1341,16 +1341,16 @@ private def tree3 : LookupTree := packedTree 6 [
 
 /-- Seven three-bit counts per case, ordered as in bucketCountCases. -/
 private def counts3 : ℕ := 0x140004200101004008100044000200008800124004120100904004900024001020024100820820104800820040100900820804804020200104800904004200024800140000800060000a00021000808020040800200008800124004120100904004800204004820104104020801004024020820101000824004200020005000108004040100200008800124004120100900040800904020820040100900808004000300005000108004040001100024800824001020024100200800060000a0002100004400092000810000c00014000110000c0000
-private def Case3 := caseAt tree3 3 lossGroups counts3
+private def Case3 := caseAt tree3 3 qK counts3
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem data3 : bucketCountCases lossGroups 3 (lossCap 3) =
-    vectorTable lossGroups.length 82 counts3 := by decide +kernel
+private theorem data3 : qL qK 3 (lossCap 3) =
+    qb          qK.length         82 counts3 := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem gain3 : checkAbsent (fun x => ! tree3.has (396518514-x)) gains 3
+private theorem gain3 : qI (fun x => ! tree3.has (396518514-x)) gains 3
     (396518514 - (losses.take 3).sum) 0 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
@@ -1389,12 +1389,12 @@ mutual
   private theorem c3_15 : Case3 15 = true := by decide +kernel
 end
 
-private theorem part3_0 : CheckedRange Case3 0 16 :=
-  checkedCons c3_0 ( checkedCons c3_1 ( checkedCons c3_2 ( checkedCons c3_3 (
-  checkedCons c3_4 ( checkedCons c3_5 ( checkedCons c3_6 ( checkedCons c3_7 (
-  checkedCons c3_8 ( checkedCons c3_9 ( checkedCons c3_10 ( checkedCons c3_11 (
-  checkedCons c3_12 ( checkedCons c3_13 ( checkedCons c3_14 ( checkedCons c3_15 (
-  checkedNil))))))))))))))))
+private theorem part3_0 : qD Case3 0 16 :=
+  qA c3_0 ( qA c3_1 ( qA c3_2 ( qA c3_3 (
+  qA c3_4 ( qA c3_5 ( qA c3_6 ( qA c3_7 (
+  qA c3_8 ( qA c3_9 ( qA c3_10 ( qA c3_11 (
+  qA c3_12 ( qA c3_13 ( qA c3_14 ( qA c3_15 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1432,12 +1432,12 @@ mutual
   private theorem c3_31 : Case3 31 = true := by decide +kernel
 end
 
-private theorem part3_1 : CheckedRange Case3 16 16 :=
-  checkedCons c3_16 ( checkedCons c3_17 ( checkedCons c3_18 ( checkedCons c3_19 (
-  checkedCons c3_20 ( checkedCons c3_21 ( checkedCons c3_22 ( checkedCons c3_23 (
-  checkedCons c3_24 ( checkedCons c3_25 ( checkedCons c3_26 ( checkedCons c3_27 (
-  checkedCons c3_28 ( checkedCons c3_29 ( checkedCons c3_30 ( checkedCons c3_31 (
-  checkedNil))))))))))))))))
+private theorem part3_1 : qD Case3 16 16 :=
+  qA c3_16 ( qA c3_17 ( qA c3_18 ( qA c3_19 (
+  qA c3_20 ( qA c3_21 ( qA c3_22 ( qA c3_23 (
+  qA c3_24 ( qA c3_25 ( qA c3_26 ( qA c3_27 (
+  qA c3_28 ( qA c3_29 ( qA c3_30 ( qA c3_31 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1475,12 +1475,12 @@ mutual
   private theorem c3_47 : Case3 47 = true := by decide +kernel
 end
 
-private theorem part3_2 : CheckedRange Case3 32 16 :=
-  checkedCons c3_32 ( checkedCons c3_33 ( checkedCons c3_34 ( checkedCons c3_35 (
-  checkedCons c3_36 ( checkedCons c3_37 ( checkedCons c3_38 ( checkedCons c3_39 (
-  checkedCons c3_40 ( checkedCons c3_41 ( checkedCons c3_42 ( checkedCons c3_43 (
-  checkedCons c3_44 ( checkedCons c3_45 ( checkedCons c3_46 ( checkedCons c3_47 (
-  checkedNil))))))))))))))))
+private theorem part3_2 : qD Case3 32 16 :=
+  qA c3_32 ( qA c3_33 ( qA c3_34 ( qA c3_35 (
+  qA c3_36 ( qA c3_37 ( qA c3_38 ( qA c3_39 (
+  qA c3_40 ( qA c3_41 ( qA c3_42 ( qA c3_43 (
+  qA c3_44 ( qA c3_45 ( qA c3_46 ( qA c3_47 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1518,12 +1518,12 @@ mutual
   private theorem c3_63 : Case3 63 = true := by decide +kernel
 end
 
-private theorem part3_3 : CheckedRange Case3 48 16 :=
-  checkedCons c3_48 ( checkedCons c3_49 ( checkedCons c3_50 ( checkedCons c3_51 (
-  checkedCons c3_52 ( checkedCons c3_53 ( checkedCons c3_54 ( checkedCons c3_55 (
-  checkedCons c3_56 ( checkedCons c3_57 ( checkedCons c3_58 ( checkedCons c3_59 (
-  checkedCons c3_60 ( checkedCons c3_61 ( checkedCons c3_62 ( checkedCons c3_63 (
-  checkedNil))))))))))))))))
+private theorem part3_3 : qD Case3 48 16 :=
+  qA c3_48 ( qA c3_49 ( qA c3_50 ( qA c3_51 (
+  qA c3_52 ( qA c3_53 ( qA c3_54 ( qA c3_55 (
+  qA c3_56 ( qA c3_57 ( qA c3_58 ( qA c3_59 (
+  qA c3_60 ( qA c3_61 ( qA c3_62 ( qA c3_63 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1561,12 +1561,12 @@ mutual
   private theorem c3_79 : Case3 79 = true := by decide +kernel
 end
 
-private theorem part3_4 : CheckedRange Case3 64 16 :=
-  checkedCons c3_64 ( checkedCons c3_65 ( checkedCons c3_66 ( checkedCons c3_67 (
-  checkedCons c3_68 ( checkedCons c3_69 ( checkedCons c3_70 ( checkedCons c3_71 (
-  checkedCons c3_72 ( checkedCons c3_73 ( checkedCons c3_74 ( checkedCons c3_75 (
-  checkedCons c3_76 ( checkedCons c3_77 ( checkedCons c3_78 ( checkedCons c3_79 (
-  checkedNil))))))))))))))))
+private theorem part3_4 : qD Case3 64 16 :=
+  qA c3_64 ( qA c3_65 ( qA c3_66 ( qA c3_67 (
+  qA c3_68 ( qA c3_69 ( qA c3_70 ( qA c3_71 (
+  qA c3_72 ( qA c3_73 ( qA c3_74 ( qA c3_75 (
+  qA c3_76 ( qA c3_77 ( qA c3_78 ( qA c3_79 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1575,22 +1575,22 @@ mutual
   private theorem c3_81 : Case3 81 = true := by decide +kernel
 end
 
-private theorem part3_5 : CheckedRange Case3 80 2 :=
-  checkedCons c3_80 ( checkedCons c3_81 (
-  checkedNil))
+private theorem part3_5 : qD Case3 80 2 :=
+  qA c3_80 ( qA c3_81 (
+  qG))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem cases3 : CheckedRange Case3 0 82 :=
-  checkedAppend part3_0 ( checkedAppend part3_1 ( checkedAppend part3_2 ( checkedAppend part3_3 (
-  checkedAppend part3_4 ( checkedAppend part3_5 (
-  checkedNil))))))
+private theorem cases3 : qD Case3 0 82 :=
+  qE part3_0 ( qE part3_1 ( qE part3_2 ( qE part3_3 (
+  qE part3_4 ( qE part3_5 (
+  qG))))))
 
-theorem compactRow3 : RowCheck 3 :=
-  rowOfPackedChecks tree3 3 82 counts3 lossGroups groups_flatten groups_sorted data3 cases3 gain3
+theorem compactRow3 : qf 3 :=
+  qU tree3 3 82 counts3 qK qe qi data3 cases3 gain3
 
 /-- Packed gain keys for row 4. -/
-private def tree4 : LookupTree := packedTree 8 [
+private def tree4 : LookupTree := qn 8 [
   ⟨32490332, 19, 17, 0x161d456a210293b0ec8cadceae082f1cb95d4d404781cde05310b428aa5c9605105e0127c1c1683b8⟩,
   ⟨32947604, 19, 17, 0x13524328a2a3e22acafc7ccea85e0585f781e64143810b1081217545e9cec7795b8f11ffc27f463e1⟩,
   ⟨33420531, 19, 16, 0x866b6dd49b0728001cbe0920d161f477c46cc7c01c61cf741c31cb12552832754a56771a47e⟩,
@@ -1851,16 +1851,16 @@ private def tree4 : LookupTree := packedTree 8 [
 
 /-- Seven three-bit counts per case, ordered as in bucketCountCases. -/
 private def counts4 : ℕ := 0x9000128004140100a04005100028001040024200821020108800840040200901020808804040200204801104008200044800240001000064000a20021100808820044800220008900124804124100924004900204804824104124020901004824024820121000924004a00024005020108104040900204008820124104120900904040820904120820840104900828004100300805004108024040101100824804824021020124100a00804060020a0012100084400492002810010c00094000510002c00010001000016000430010180400c100060001200025000828020140800a00041000908020840804200201004808104040200204801040008000a20021100808820044001120024900824820124008120120904104808024120121000900060800a0402102080810022080490410482020410482084010400c020140104200808804124021020101800828004220021800100048000940020a00805000208004840104200201004808040040001900028800844020220008900124804124008120120901004800304005020108100220804904040820060100a0080880406002000200002c000860020300009000128004140008200121001008000320005100108800224004920040900060800a0400882006010001000016000430000900012800104000190002880022400182000200002c0002400019000100000
-private def Case4 := caseAt tree4 4 lossGroups counts4
+private def Case4 := caseAt tree4 4 qK counts4
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem data4 : bucketCountCases lossGroups 4 (lossCap 4) =
-    vectorTable lossGroups.length 196 counts4 := by decide +kernel
+private theorem data4 : qL qK 4 (lossCap 4) =
+    qb          qK.length         196 counts4 := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem gain4 : checkAbsent (fun x => ! tree4.has (396518514-x)) gains 4
+private theorem gain4 : qI (fun x => ! tree4.has (396518514-x)) gains 4
     (396518514 - (losses.take 4).sum) 0 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
@@ -1899,12 +1899,12 @@ mutual
   private theorem c4_15 : Case4 15 = true := by decide +kernel
 end
 
-private theorem part4_0 : CheckedRange Case4 0 16 :=
-  checkedCons c4_0 ( checkedCons c4_1 ( checkedCons c4_2 ( checkedCons c4_3 (
-  checkedCons c4_4 ( checkedCons c4_5 ( checkedCons c4_6 ( checkedCons c4_7 (
-  checkedCons c4_8 ( checkedCons c4_9 ( checkedCons c4_10 ( checkedCons c4_11 (
-  checkedCons c4_12 ( checkedCons c4_13 ( checkedCons c4_14 ( checkedCons c4_15 (
-  checkedNil))))))))))))))))
+private theorem part4_0 : qD Case4 0 16 :=
+  qA c4_0 ( qA c4_1 ( qA c4_2 ( qA c4_3 (
+  qA c4_4 ( qA c4_5 ( qA c4_6 ( qA c4_7 (
+  qA c4_8 ( qA c4_9 ( qA c4_10 ( qA c4_11 (
+  qA c4_12 ( qA c4_13 ( qA c4_14 ( qA c4_15 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1942,12 +1942,12 @@ mutual
   private theorem c4_31 : Case4 31 = true := by decide +kernel
 end
 
-private theorem part4_1 : CheckedRange Case4 16 16 :=
-  checkedCons c4_16 ( checkedCons c4_17 ( checkedCons c4_18 ( checkedCons c4_19 (
-  checkedCons c4_20 ( checkedCons c4_21 ( checkedCons c4_22 ( checkedCons c4_23 (
-  checkedCons c4_24 ( checkedCons c4_25 ( checkedCons c4_26 ( checkedCons c4_27 (
-  checkedCons c4_28 ( checkedCons c4_29 ( checkedCons c4_30 ( checkedCons c4_31 (
-  checkedNil))))))))))))))))
+private theorem part4_1 : qD Case4 16 16 :=
+  qA c4_16 ( qA c4_17 ( qA c4_18 ( qA c4_19 (
+  qA c4_20 ( qA c4_21 ( qA c4_22 ( qA c4_23 (
+  qA c4_24 ( qA c4_25 ( qA c4_26 ( qA c4_27 (
+  qA c4_28 ( qA c4_29 ( qA c4_30 ( qA c4_31 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -1985,12 +1985,12 @@ mutual
   private theorem c4_47 : Case4 47 = true := by decide +kernel
 end
 
-private theorem part4_2 : CheckedRange Case4 32 16 :=
-  checkedCons c4_32 ( checkedCons c4_33 ( checkedCons c4_34 ( checkedCons c4_35 (
-  checkedCons c4_36 ( checkedCons c4_37 ( checkedCons c4_38 ( checkedCons c4_39 (
-  checkedCons c4_40 ( checkedCons c4_41 ( checkedCons c4_42 ( checkedCons c4_43 (
-  checkedCons c4_44 ( checkedCons c4_45 ( checkedCons c4_46 ( checkedCons c4_47 (
-  checkedNil))))))))))))))))
+private theorem part4_2 : qD Case4 32 16 :=
+  qA c4_32 ( qA c4_33 ( qA c4_34 ( qA c4_35 (
+  qA c4_36 ( qA c4_37 ( qA c4_38 ( qA c4_39 (
+  qA c4_40 ( qA c4_41 ( qA c4_42 ( qA c4_43 (
+  qA c4_44 ( qA c4_45 ( qA c4_46 ( qA c4_47 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2028,12 +2028,12 @@ mutual
   private theorem c4_63 : Case4 63 = true := by decide +kernel
 end
 
-private theorem part4_3 : CheckedRange Case4 48 16 :=
-  checkedCons c4_48 ( checkedCons c4_49 ( checkedCons c4_50 ( checkedCons c4_51 (
-  checkedCons c4_52 ( checkedCons c4_53 ( checkedCons c4_54 ( checkedCons c4_55 (
-  checkedCons c4_56 ( checkedCons c4_57 ( checkedCons c4_58 ( checkedCons c4_59 (
-  checkedCons c4_60 ( checkedCons c4_61 ( checkedCons c4_62 ( checkedCons c4_63 (
-  checkedNil))))))))))))))))
+private theorem part4_3 : qD Case4 48 16 :=
+  qA c4_48 ( qA c4_49 ( qA c4_50 ( qA c4_51 (
+  qA c4_52 ( qA c4_53 ( qA c4_54 ( qA c4_55 (
+  qA c4_56 ( qA c4_57 ( qA c4_58 ( qA c4_59 (
+  qA c4_60 ( qA c4_61 ( qA c4_62 ( qA c4_63 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2071,12 +2071,12 @@ mutual
   private theorem c4_79 : Case4 79 = true := by decide +kernel
 end
 
-private theorem part4_4 : CheckedRange Case4 64 16 :=
-  checkedCons c4_64 ( checkedCons c4_65 ( checkedCons c4_66 ( checkedCons c4_67 (
-  checkedCons c4_68 ( checkedCons c4_69 ( checkedCons c4_70 ( checkedCons c4_71 (
-  checkedCons c4_72 ( checkedCons c4_73 ( checkedCons c4_74 ( checkedCons c4_75 (
-  checkedCons c4_76 ( checkedCons c4_77 ( checkedCons c4_78 ( checkedCons c4_79 (
-  checkedNil))))))))))))))))
+private theorem part4_4 : qD Case4 64 16 :=
+  qA c4_64 ( qA c4_65 ( qA c4_66 ( qA c4_67 (
+  qA c4_68 ( qA c4_69 ( qA c4_70 ( qA c4_71 (
+  qA c4_72 ( qA c4_73 ( qA c4_74 ( qA c4_75 (
+  qA c4_76 ( qA c4_77 ( qA c4_78 ( qA c4_79 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2114,12 +2114,12 @@ mutual
   private theorem c4_95 : Case4 95 = true := by decide +kernel
 end
 
-private theorem part4_5 : CheckedRange Case4 80 16 :=
-  checkedCons c4_80 ( checkedCons c4_81 ( checkedCons c4_82 ( checkedCons c4_83 (
-  checkedCons c4_84 ( checkedCons c4_85 ( checkedCons c4_86 ( checkedCons c4_87 (
-  checkedCons c4_88 ( checkedCons c4_89 ( checkedCons c4_90 ( checkedCons c4_91 (
-  checkedCons c4_92 ( checkedCons c4_93 ( checkedCons c4_94 ( checkedCons c4_95 (
-  checkedNil))))))))))))))))
+private theorem part4_5 : qD Case4 80 16 :=
+  qA c4_80 ( qA c4_81 ( qA c4_82 ( qA c4_83 (
+  qA c4_84 ( qA c4_85 ( qA c4_86 ( qA c4_87 (
+  qA c4_88 ( qA c4_89 ( qA c4_90 ( qA c4_91 (
+  qA c4_92 ( qA c4_93 ( qA c4_94 ( qA c4_95 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2157,12 +2157,12 @@ mutual
   private theorem c4_111 : Case4 111 = true := by decide +kernel
 end
 
-private theorem part4_6 : CheckedRange Case4 96 16 :=
-  checkedCons c4_96 ( checkedCons c4_97 ( checkedCons c4_98 ( checkedCons c4_99 (
-  checkedCons c4_100 ( checkedCons c4_101 ( checkedCons c4_102 ( checkedCons c4_103 (
-  checkedCons c4_104 ( checkedCons c4_105 ( checkedCons c4_106 ( checkedCons c4_107 (
-  checkedCons c4_108 ( checkedCons c4_109 ( checkedCons c4_110 ( checkedCons c4_111 (
-  checkedNil))))))))))))))))
+private theorem part4_6 : qD Case4 96 16 :=
+  qA c4_96 ( qA c4_97 ( qA c4_98 ( qA c4_99 (
+  qA c4_100 ( qA c4_101 ( qA c4_102 ( qA c4_103 (
+  qA c4_104 ( qA c4_105 ( qA c4_106 ( qA c4_107 (
+  qA c4_108 ( qA c4_109 ( qA c4_110 ( qA c4_111 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2200,12 +2200,12 @@ mutual
   private theorem c4_127 : Case4 127 = true := by decide +kernel
 end
 
-private theorem part4_7 : CheckedRange Case4 112 16 :=
-  checkedCons c4_112 ( checkedCons c4_113 ( checkedCons c4_114 ( checkedCons c4_115 (
-  checkedCons c4_116 ( checkedCons c4_117 ( checkedCons c4_118 ( checkedCons c4_119 (
-  checkedCons c4_120 ( checkedCons c4_121 ( checkedCons c4_122 ( checkedCons c4_123 (
-  checkedCons c4_124 ( checkedCons c4_125 ( checkedCons c4_126 ( checkedCons c4_127 (
-  checkedNil))))))))))))))))
+private theorem part4_7 : qD Case4 112 16 :=
+  qA c4_112 ( qA c4_113 ( qA c4_114 ( qA c4_115 (
+  qA c4_116 ( qA c4_117 ( qA c4_118 ( qA c4_119 (
+  qA c4_120 ( qA c4_121 ( qA c4_122 ( qA c4_123 (
+  qA c4_124 ( qA c4_125 ( qA c4_126 ( qA c4_127 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2243,12 +2243,12 @@ mutual
   private theorem c4_143 : Case4 143 = true := by decide +kernel
 end
 
-private theorem part4_8 : CheckedRange Case4 128 16 :=
-  checkedCons c4_128 ( checkedCons c4_129 ( checkedCons c4_130 ( checkedCons c4_131 (
-  checkedCons c4_132 ( checkedCons c4_133 ( checkedCons c4_134 ( checkedCons c4_135 (
-  checkedCons c4_136 ( checkedCons c4_137 ( checkedCons c4_138 ( checkedCons c4_139 (
-  checkedCons c4_140 ( checkedCons c4_141 ( checkedCons c4_142 ( checkedCons c4_143 (
-  checkedNil))))))))))))))))
+private theorem part4_8 : qD Case4 128 16 :=
+  qA c4_128 ( qA c4_129 ( qA c4_130 ( qA c4_131 (
+  qA c4_132 ( qA c4_133 ( qA c4_134 ( qA c4_135 (
+  qA c4_136 ( qA c4_137 ( qA c4_138 ( qA c4_139 (
+  qA c4_140 ( qA c4_141 ( qA c4_142 ( qA c4_143 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2286,12 +2286,12 @@ mutual
   private theorem c4_159 : Case4 159 = true := by decide +kernel
 end
 
-private theorem part4_9 : CheckedRange Case4 144 16 :=
-  checkedCons c4_144 ( checkedCons c4_145 ( checkedCons c4_146 ( checkedCons c4_147 (
-  checkedCons c4_148 ( checkedCons c4_149 ( checkedCons c4_150 ( checkedCons c4_151 (
-  checkedCons c4_152 ( checkedCons c4_153 ( checkedCons c4_154 ( checkedCons c4_155 (
-  checkedCons c4_156 ( checkedCons c4_157 ( checkedCons c4_158 ( checkedCons c4_159 (
-  checkedNil))))))))))))))))
+private theorem part4_9 : qD Case4 144 16 :=
+  qA c4_144 ( qA c4_145 ( qA c4_146 ( qA c4_147 (
+  qA c4_148 ( qA c4_149 ( qA c4_150 ( qA c4_151 (
+  qA c4_152 ( qA c4_153 ( qA c4_154 ( qA c4_155 (
+  qA c4_156 ( qA c4_157 ( qA c4_158 ( qA c4_159 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2329,12 +2329,12 @@ mutual
   private theorem c4_175 : Case4 175 = true := by decide +kernel
 end
 
-private theorem part4_10 : CheckedRange Case4 160 16 :=
-  checkedCons c4_160 ( checkedCons c4_161 ( checkedCons c4_162 ( checkedCons c4_163 (
-  checkedCons c4_164 ( checkedCons c4_165 ( checkedCons c4_166 ( checkedCons c4_167 (
-  checkedCons c4_168 ( checkedCons c4_169 ( checkedCons c4_170 ( checkedCons c4_171 (
-  checkedCons c4_172 ( checkedCons c4_173 ( checkedCons c4_174 ( checkedCons c4_175 (
-  checkedNil))))))))))))))))
+private theorem part4_10 : qD Case4 160 16 :=
+  qA c4_160 ( qA c4_161 ( qA c4_162 ( qA c4_163 (
+  qA c4_164 ( qA c4_165 ( qA c4_166 ( qA c4_167 (
+  qA c4_168 ( qA c4_169 ( qA c4_170 ( qA c4_171 (
+  qA c4_172 ( qA c4_173 ( qA c4_174 ( qA c4_175 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2372,12 +2372,12 @@ mutual
   private theorem c4_191 : Case4 191 = true := by decide +kernel
 end
 
-private theorem part4_11 : CheckedRange Case4 176 16 :=
-  checkedCons c4_176 ( checkedCons c4_177 ( checkedCons c4_178 ( checkedCons c4_179 (
-  checkedCons c4_180 ( checkedCons c4_181 ( checkedCons c4_182 ( checkedCons c4_183 (
-  checkedCons c4_184 ( checkedCons c4_185 ( checkedCons c4_186 ( checkedCons c4_187 (
-  checkedCons c4_188 ( checkedCons c4_189 ( checkedCons c4_190 ( checkedCons c4_191 (
-  checkedNil))))))))))))))))
+private theorem part4_11 : qD Case4 176 16 :=
+  qA c4_176 ( qA c4_177 ( qA c4_178 ( qA c4_179 (
+  qA c4_180 ( qA c4_181 ( qA c4_182 ( qA c4_183 (
+  qA c4_184 ( qA c4_185 ( qA c4_186 ( qA c4_187 (
+  qA c4_188 ( qA c4_189 ( qA c4_190 ( qA c4_191 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2388,24 +2388,24 @@ mutual
   private theorem c4_195 : Case4 195 = true := by decide +kernel
 end
 
-private theorem part4_12 : CheckedRange Case4 192 4 :=
-  checkedCons c4_192 ( checkedCons c4_193 ( checkedCons c4_194 ( checkedCons c4_195 (
-  checkedNil))))
+private theorem part4_12 : qD Case4 192 4 :=
+  qA c4_192 ( qA c4_193 ( qA c4_194 ( qA c4_195 (
+  qG))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem cases4 : CheckedRange Case4 0 196 :=
-  checkedAppend part4_0 ( checkedAppend part4_1 ( checkedAppend part4_2 ( checkedAppend part4_3 (
-  checkedAppend part4_4 ( checkedAppend part4_5 ( checkedAppend part4_6 ( checkedAppend part4_7 (
-  checkedAppend part4_8 ( checkedAppend part4_9 ( checkedAppend part4_10 ( checkedAppend part4_11 (
-  checkedAppend part4_12 (
-  checkedNil)))))))))))))
+private theorem cases4 : qD Case4 0 196 :=
+  qE part4_0 ( qE part4_1 ( qE part4_2 ( qE part4_3 (
+  qE part4_4 ( qE part4_5 ( qE part4_6 ( qE part4_7 (
+  qE part4_8 ( qE part4_9 ( qE part4_10 ( qE part4_11 (
+  qE part4_12 (
+  qG)))))))))))))
 
-theorem compactRow4 : RowCheck 4 :=
-  rowOfPackedChecks tree4 4 196 counts4 lossGroups groups_flatten groups_sorted data4 cases4 gain4
+theorem compactRow4 : qf 4 :=
+  qU tree4 4 196 counts4 qK qe qi data4 cases4 gain4
 
 /-- Packed gain keys for row 5. -/
-private def tree5 : LookupTree := packedTree 8 [
+private def tree5 : LookupTree := qn 8 [
   ⟨51315248, 27, 16, 0x2bfc196819fe2fb224304de1c8d330b41f056ac70b205dba390b2c5d7c4636fe07933cdb914f24f368d62a3e2f8c3593007e046c4d6b⟩,
   ⟨51730480, 27, 16, 0x289312a330ba39d75b159ac466d73920197f18a60e320c8e16b01df811b53d5b069a13d2265f326021c938e800b813ab354d47b9160b⟩,
   ⟨52029758, 27, 15, 0x1dd511c13d98b0a20c060aac3b95805b38ea004f81010072d242dc8b1406b064fc5938127f436d41790c153c36ca683d8b271⟩,
@@ -2666,16 +2666,16 @@ private def tree5 : LookupTree := packedTree 8 [
 
 /-- Seven three-bit counts per case, ordered as in bucketCountCases. -/
 private def counts5 : ℕ := 0x68000a40021200809020048800240008a00125004128100944004a00205004828104144020a01005024028820141000a24005200028005040108204041100208008840124204121100908040840904220821040108900848004200301005008108044040201101024808824041020224101200808060040a0022100104400892004810020c00114000910004c00020001080016400432010190400c900064001220025100828820144800a20041100908820844804220201104808904044200224801140008800a24021120808920044801124024920824920124808124120924104908024920125000920060900a0482102480812022090490490482420412482094010480c024140124200908804924025020121800928004a20025800120048100940820a04805020208104840904204201024808140040801904028820844120220808904124824124108120920905004820304105020908104220824904140820860104a0082880416002080200402c020860120300809004128024140108200921005008020320105100908804224024920140900860804a04028820160100810004160024300109000928005040021900128800a2400582002200012c000a40005900030000100030000880020400802020010000260004b0010580402c10016000830012180410c10086004030090182080c040060900308001800148004240101204009000228004940104a04025001028024140820a0100502402820014000c200141004208101040044200921020908040840904208021001808028040840201101024808204040300205001044008300040009100128804144100a20041100908820844040220901108008800324005120108904044801124024920824901024824124200920060900a0482102404412092090810480c02414012110090c00480040400582010c104060801204025020828101040824204201020064100a2082110404482092410812080c10414082110410c02080200402c020860101200825004208020320105100844804304020400105800848004320022000100068000a40021200809000228004940104a0020500482804014000c200141004208008840124201021001808028040220201801000084000b2002190080c800244004a2010510020880484404022000c90014480422400892012490102480182402812022090180480040400582010c100240804a04041020064100a20808904060820080100b0080900406402000600011000408000130002580082c001060024300201800068000a4002120004500092800814000c20014100110800c04000210002c80086400122002510020880032400512004490030480040400582004810001400018000440000980012c001060001a000290002280004200059000
-private def Case5 := caseAt tree5 5 lossGroups counts5
+private def Case5 := caseAt tree5 5 qK counts5
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem data5 : bucketCountCases lossGroups 5 (lossCap 5) =
-    vectorTable lossGroups.length 391 counts5 := by decide +kernel
+private theorem data5 : qL qK 5 (lossCap 5) =
+    qb          qK.length         391 counts5 := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem gain5 : checkAbsent (fun x => ! tree5.has (396518514-x)) gains 5
+private theorem gain5 : qI (fun x => ! tree5.has (396518514-x)) gains 5
     (396518514 - (losses.take 5).sum) 0 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
@@ -2714,12 +2714,12 @@ mutual
   private theorem c5_15 : Case5 15 = true := by decide +kernel
 end
 
-private theorem part5_0 : CheckedRange Case5 0 16 :=
-  checkedCons c5_0 ( checkedCons c5_1 ( checkedCons c5_2 ( checkedCons c5_3 (
-  checkedCons c5_4 ( checkedCons c5_5 ( checkedCons c5_6 ( checkedCons c5_7 (
-  checkedCons c5_8 ( checkedCons c5_9 ( checkedCons c5_10 ( checkedCons c5_11 (
-  checkedCons c5_12 ( checkedCons c5_13 ( checkedCons c5_14 ( checkedCons c5_15 (
-  checkedNil))))))))))))))))
+private theorem part5_0 : qD Case5 0 16 :=
+  qA c5_0 ( qA c5_1 ( qA c5_2 ( qA c5_3 (
+  qA c5_4 ( qA c5_5 ( qA c5_6 ( qA c5_7 (
+  qA c5_8 ( qA c5_9 ( qA c5_10 ( qA c5_11 (
+  qA c5_12 ( qA c5_13 ( qA c5_14 ( qA c5_15 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2757,12 +2757,12 @@ mutual
   private theorem c5_31 : Case5 31 = true := by decide +kernel
 end
 
-private theorem part5_1 : CheckedRange Case5 16 16 :=
-  checkedCons c5_16 ( checkedCons c5_17 ( checkedCons c5_18 ( checkedCons c5_19 (
-  checkedCons c5_20 ( checkedCons c5_21 ( checkedCons c5_22 ( checkedCons c5_23 (
-  checkedCons c5_24 ( checkedCons c5_25 ( checkedCons c5_26 ( checkedCons c5_27 (
-  checkedCons c5_28 ( checkedCons c5_29 ( checkedCons c5_30 ( checkedCons c5_31 (
-  checkedNil))))))))))))))))
+private theorem part5_1 : qD Case5 16 16 :=
+  qA c5_16 ( qA c5_17 ( qA c5_18 ( qA c5_19 (
+  qA c5_20 ( qA c5_21 ( qA c5_22 ( qA c5_23 (
+  qA c5_24 ( qA c5_25 ( qA c5_26 ( qA c5_27 (
+  qA c5_28 ( qA c5_29 ( qA c5_30 ( qA c5_31 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2800,12 +2800,12 @@ mutual
   private theorem c5_47 : Case5 47 = true := by decide +kernel
 end
 
-private theorem part5_2 : CheckedRange Case5 32 16 :=
-  checkedCons c5_32 ( checkedCons c5_33 ( checkedCons c5_34 ( checkedCons c5_35 (
-  checkedCons c5_36 ( checkedCons c5_37 ( checkedCons c5_38 ( checkedCons c5_39 (
-  checkedCons c5_40 ( checkedCons c5_41 ( checkedCons c5_42 ( checkedCons c5_43 (
-  checkedCons c5_44 ( checkedCons c5_45 ( checkedCons c5_46 ( checkedCons c5_47 (
-  checkedNil))))))))))))))))
+private theorem part5_2 : qD Case5 32 16 :=
+  qA c5_32 ( qA c5_33 ( qA c5_34 ( qA c5_35 (
+  qA c5_36 ( qA c5_37 ( qA c5_38 ( qA c5_39 (
+  qA c5_40 ( qA c5_41 ( qA c5_42 ( qA c5_43 (
+  qA c5_44 ( qA c5_45 ( qA c5_46 ( qA c5_47 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2843,12 +2843,12 @@ mutual
   private theorem c5_63 : Case5 63 = true := by decide +kernel
 end
 
-private theorem part5_3 : CheckedRange Case5 48 16 :=
-  checkedCons c5_48 ( checkedCons c5_49 ( checkedCons c5_50 ( checkedCons c5_51 (
-  checkedCons c5_52 ( checkedCons c5_53 ( checkedCons c5_54 ( checkedCons c5_55 (
-  checkedCons c5_56 ( checkedCons c5_57 ( checkedCons c5_58 ( checkedCons c5_59 (
-  checkedCons c5_60 ( checkedCons c5_61 ( checkedCons c5_62 ( checkedCons c5_63 (
-  checkedNil))))))))))))))))
+private theorem part5_3 : qD Case5 48 16 :=
+  qA c5_48 ( qA c5_49 ( qA c5_50 ( qA c5_51 (
+  qA c5_52 ( qA c5_53 ( qA c5_54 ( qA c5_55 (
+  qA c5_56 ( qA c5_57 ( qA c5_58 ( qA c5_59 (
+  qA c5_60 ( qA c5_61 ( qA c5_62 ( qA c5_63 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2886,12 +2886,12 @@ mutual
   private theorem c5_79 : Case5 79 = true := by decide +kernel
 end
 
-private theorem part5_4 : CheckedRange Case5 64 16 :=
-  checkedCons c5_64 ( checkedCons c5_65 ( checkedCons c5_66 ( checkedCons c5_67 (
-  checkedCons c5_68 ( checkedCons c5_69 ( checkedCons c5_70 ( checkedCons c5_71 (
-  checkedCons c5_72 ( checkedCons c5_73 ( checkedCons c5_74 ( checkedCons c5_75 (
-  checkedCons c5_76 ( checkedCons c5_77 ( checkedCons c5_78 ( checkedCons c5_79 (
-  checkedNil))))))))))))))))
+private theorem part5_4 : qD Case5 64 16 :=
+  qA c5_64 ( qA c5_65 ( qA c5_66 ( qA c5_67 (
+  qA c5_68 ( qA c5_69 ( qA c5_70 ( qA c5_71 (
+  qA c5_72 ( qA c5_73 ( qA c5_74 ( qA c5_75 (
+  qA c5_76 ( qA c5_77 ( qA c5_78 ( qA c5_79 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2929,12 +2929,12 @@ mutual
   private theorem c5_95 : Case5 95 = true := by decide +kernel
 end
 
-private theorem part5_5 : CheckedRange Case5 80 16 :=
-  checkedCons c5_80 ( checkedCons c5_81 ( checkedCons c5_82 ( checkedCons c5_83 (
-  checkedCons c5_84 ( checkedCons c5_85 ( checkedCons c5_86 ( checkedCons c5_87 (
-  checkedCons c5_88 ( checkedCons c5_89 ( checkedCons c5_90 ( checkedCons c5_91 (
-  checkedCons c5_92 ( checkedCons c5_93 ( checkedCons c5_94 ( checkedCons c5_95 (
-  checkedNil))))))))))))))))
+private theorem part5_5 : qD Case5 80 16 :=
+  qA c5_80 ( qA c5_81 ( qA c5_82 ( qA c5_83 (
+  qA c5_84 ( qA c5_85 ( qA c5_86 ( qA c5_87 (
+  qA c5_88 ( qA c5_89 ( qA c5_90 ( qA c5_91 (
+  qA c5_92 ( qA c5_93 ( qA c5_94 ( qA c5_95 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -2972,12 +2972,12 @@ mutual
   private theorem c5_111 : Case5 111 = true := by decide +kernel
 end
 
-private theorem part5_6 : CheckedRange Case5 96 16 :=
-  checkedCons c5_96 ( checkedCons c5_97 ( checkedCons c5_98 ( checkedCons c5_99 (
-  checkedCons c5_100 ( checkedCons c5_101 ( checkedCons c5_102 ( checkedCons c5_103 (
-  checkedCons c5_104 ( checkedCons c5_105 ( checkedCons c5_106 ( checkedCons c5_107 (
-  checkedCons c5_108 ( checkedCons c5_109 ( checkedCons c5_110 ( checkedCons c5_111 (
-  checkedNil))))))))))))))))
+private theorem part5_6 : qD Case5 96 16 :=
+  qA c5_96 ( qA c5_97 ( qA c5_98 ( qA c5_99 (
+  qA c5_100 ( qA c5_101 ( qA c5_102 ( qA c5_103 (
+  qA c5_104 ( qA c5_105 ( qA c5_106 ( qA c5_107 (
+  qA c5_108 ( qA c5_109 ( qA c5_110 ( qA c5_111 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3015,12 +3015,12 @@ mutual
   private theorem c5_127 : Case5 127 = true := by decide +kernel
 end
 
-private theorem part5_7 : CheckedRange Case5 112 16 :=
-  checkedCons c5_112 ( checkedCons c5_113 ( checkedCons c5_114 ( checkedCons c5_115 (
-  checkedCons c5_116 ( checkedCons c5_117 ( checkedCons c5_118 ( checkedCons c5_119 (
-  checkedCons c5_120 ( checkedCons c5_121 ( checkedCons c5_122 ( checkedCons c5_123 (
-  checkedCons c5_124 ( checkedCons c5_125 ( checkedCons c5_126 ( checkedCons c5_127 (
-  checkedNil))))))))))))))))
+private theorem part5_7 : qD Case5 112 16 :=
+  qA c5_112 ( qA c5_113 ( qA c5_114 ( qA c5_115 (
+  qA c5_116 ( qA c5_117 ( qA c5_118 ( qA c5_119 (
+  qA c5_120 ( qA c5_121 ( qA c5_122 ( qA c5_123 (
+  qA c5_124 ( qA c5_125 ( qA c5_126 ( qA c5_127 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3058,12 +3058,12 @@ mutual
   private theorem c5_143 : Case5 143 = true := by decide +kernel
 end
 
-private theorem part5_8 : CheckedRange Case5 128 16 :=
-  checkedCons c5_128 ( checkedCons c5_129 ( checkedCons c5_130 ( checkedCons c5_131 (
-  checkedCons c5_132 ( checkedCons c5_133 ( checkedCons c5_134 ( checkedCons c5_135 (
-  checkedCons c5_136 ( checkedCons c5_137 ( checkedCons c5_138 ( checkedCons c5_139 (
-  checkedCons c5_140 ( checkedCons c5_141 ( checkedCons c5_142 ( checkedCons c5_143 (
-  checkedNil))))))))))))))))
+private theorem part5_8 : qD Case5 128 16 :=
+  qA c5_128 ( qA c5_129 ( qA c5_130 ( qA c5_131 (
+  qA c5_132 ( qA c5_133 ( qA c5_134 ( qA c5_135 (
+  qA c5_136 ( qA c5_137 ( qA c5_138 ( qA c5_139 (
+  qA c5_140 ( qA c5_141 ( qA c5_142 ( qA c5_143 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3101,12 +3101,12 @@ mutual
   private theorem c5_159 : Case5 159 = true := by decide +kernel
 end
 
-private theorem part5_9 : CheckedRange Case5 144 16 :=
-  checkedCons c5_144 ( checkedCons c5_145 ( checkedCons c5_146 ( checkedCons c5_147 (
-  checkedCons c5_148 ( checkedCons c5_149 ( checkedCons c5_150 ( checkedCons c5_151 (
-  checkedCons c5_152 ( checkedCons c5_153 ( checkedCons c5_154 ( checkedCons c5_155 (
-  checkedCons c5_156 ( checkedCons c5_157 ( checkedCons c5_158 ( checkedCons c5_159 (
-  checkedNil))))))))))))))))
+private theorem part5_9 : qD Case5 144 16 :=
+  qA c5_144 ( qA c5_145 ( qA c5_146 ( qA c5_147 (
+  qA c5_148 ( qA c5_149 ( qA c5_150 ( qA c5_151 (
+  qA c5_152 ( qA c5_153 ( qA c5_154 ( qA c5_155 (
+  qA c5_156 ( qA c5_157 ( qA c5_158 ( qA c5_159 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3144,12 +3144,12 @@ mutual
   private theorem c5_175 : Case5 175 = true := by decide +kernel
 end
 
-private theorem part5_10 : CheckedRange Case5 160 16 :=
-  checkedCons c5_160 ( checkedCons c5_161 ( checkedCons c5_162 ( checkedCons c5_163 (
-  checkedCons c5_164 ( checkedCons c5_165 ( checkedCons c5_166 ( checkedCons c5_167 (
-  checkedCons c5_168 ( checkedCons c5_169 ( checkedCons c5_170 ( checkedCons c5_171 (
-  checkedCons c5_172 ( checkedCons c5_173 ( checkedCons c5_174 ( checkedCons c5_175 (
-  checkedNil))))))))))))))))
+private theorem part5_10 : qD Case5 160 16 :=
+  qA c5_160 ( qA c5_161 ( qA c5_162 ( qA c5_163 (
+  qA c5_164 ( qA c5_165 ( qA c5_166 ( qA c5_167 (
+  qA c5_168 ( qA c5_169 ( qA c5_170 ( qA c5_171 (
+  qA c5_172 ( qA c5_173 ( qA c5_174 ( qA c5_175 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3187,12 +3187,12 @@ mutual
   private theorem c5_191 : Case5 191 = true := by decide +kernel
 end
 
-private theorem part5_11 : CheckedRange Case5 176 16 :=
-  checkedCons c5_176 ( checkedCons c5_177 ( checkedCons c5_178 ( checkedCons c5_179 (
-  checkedCons c5_180 ( checkedCons c5_181 ( checkedCons c5_182 ( checkedCons c5_183 (
-  checkedCons c5_184 ( checkedCons c5_185 ( checkedCons c5_186 ( checkedCons c5_187 (
-  checkedCons c5_188 ( checkedCons c5_189 ( checkedCons c5_190 ( checkedCons c5_191 (
-  checkedNil))))))))))))))))
+private theorem part5_11 : qD Case5 176 16 :=
+  qA c5_176 ( qA c5_177 ( qA c5_178 ( qA c5_179 (
+  qA c5_180 ( qA c5_181 ( qA c5_182 ( qA c5_183 (
+  qA c5_184 ( qA c5_185 ( qA c5_186 ( qA c5_187 (
+  qA c5_188 ( qA c5_189 ( qA c5_190 ( qA c5_191 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3230,12 +3230,12 @@ mutual
   private theorem c5_207 : Case5 207 = true := by decide +kernel
 end
 
-private theorem part5_12 : CheckedRange Case5 192 16 :=
-  checkedCons c5_192 ( checkedCons c5_193 ( checkedCons c5_194 ( checkedCons c5_195 (
-  checkedCons c5_196 ( checkedCons c5_197 ( checkedCons c5_198 ( checkedCons c5_199 (
-  checkedCons c5_200 ( checkedCons c5_201 ( checkedCons c5_202 ( checkedCons c5_203 (
-  checkedCons c5_204 ( checkedCons c5_205 ( checkedCons c5_206 ( checkedCons c5_207 (
-  checkedNil))))))))))))))))
+private theorem part5_12 : qD Case5 192 16 :=
+  qA c5_192 ( qA c5_193 ( qA c5_194 ( qA c5_195 (
+  qA c5_196 ( qA c5_197 ( qA c5_198 ( qA c5_199 (
+  qA c5_200 ( qA c5_201 ( qA c5_202 ( qA c5_203 (
+  qA c5_204 ( qA c5_205 ( qA c5_206 ( qA c5_207 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3273,12 +3273,12 @@ mutual
   private theorem c5_223 : Case5 223 = true := by decide +kernel
 end
 
-private theorem part5_13 : CheckedRange Case5 208 16 :=
-  checkedCons c5_208 ( checkedCons c5_209 ( checkedCons c5_210 ( checkedCons c5_211 (
-  checkedCons c5_212 ( checkedCons c5_213 ( checkedCons c5_214 ( checkedCons c5_215 (
-  checkedCons c5_216 ( checkedCons c5_217 ( checkedCons c5_218 ( checkedCons c5_219 (
-  checkedCons c5_220 ( checkedCons c5_221 ( checkedCons c5_222 ( checkedCons c5_223 (
-  checkedNil))))))))))))))))
+private theorem part5_13 : qD Case5 208 16 :=
+  qA c5_208 ( qA c5_209 ( qA c5_210 ( qA c5_211 (
+  qA c5_212 ( qA c5_213 ( qA c5_214 ( qA c5_215 (
+  qA c5_216 ( qA c5_217 ( qA c5_218 ( qA c5_219 (
+  qA c5_220 ( qA c5_221 ( qA c5_222 ( qA c5_223 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3316,12 +3316,12 @@ mutual
   private theorem c5_239 : Case5 239 = true := by decide +kernel
 end
 
-private theorem part5_14 : CheckedRange Case5 224 16 :=
-  checkedCons c5_224 ( checkedCons c5_225 ( checkedCons c5_226 ( checkedCons c5_227 (
-  checkedCons c5_228 ( checkedCons c5_229 ( checkedCons c5_230 ( checkedCons c5_231 (
-  checkedCons c5_232 ( checkedCons c5_233 ( checkedCons c5_234 ( checkedCons c5_235 (
-  checkedCons c5_236 ( checkedCons c5_237 ( checkedCons c5_238 ( checkedCons c5_239 (
-  checkedNil))))))))))))))))
+private theorem part5_14 : qD Case5 224 16 :=
+  qA c5_224 ( qA c5_225 ( qA c5_226 ( qA c5_227 (
+  qA c5_228 ( qA c5_229 ( qA c5_230 ( qA c5_231 (
+  qA c5_232 ( qA c5_233 ( qA c5_234 ( qA c5_235 (
+  qA c5_236 ( qA c5_237 ( qA c5_238 ( qA c5_239 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3359,12 +3359,12 @@ mutual
   private theorem c5_255 : Case5 255 = true := by decide +kernel
 end
 
-private theorem part5_15 : CheckedRange Case5 240 16 :=
-  checkedCons c5_240 ( checkedCons c5_241 ( checkedCons c5_242 ( checkedCons c5_243 (
-  checkedCons c5_244 ( checkedCons c5_245 ( checkedCons c5_246 ( checkedCons c5_247 (
-  checkedCons c5_248 ( checkedCons c5_249 ( checkedCons c5_250 ( checkedCons c5_251 (
-  checkedCons c5_252 ( checkedCons c5_253 ( checkedCons c5_254 ( checkedCons c5_255 (
-  checkedNil))))))))))))))))
+private theorem part5_15 : qD Case5 240 16 :=
+  qA c5_240 ( qA c5_241 ( qA c5_242 ( qA c5_243 (
+  qA c5_244 ( qA c5_245 ( qA c5_246 ( qA c5_247 (
+  qA c5_248 ( qA c5_249 ( qA c5_250 ( qA c5_251 (
+  qA c5_252 ( qA c5_253 ( qA c5_254 ( qA c5_255 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3402,12 +3402,12 @@ mutual
   private theorem c5_271 : Case5 271 = true := by decide +kernel
 end
 
-private theorem part5_16 : CheckedRange Case5 256 16 :=
-  checkedCons c5_256 ( checkedCons c5_257 ( checkedCons c5_258 ( checkedCons c5_259 (
-  checkedCons c5_260 ( checkedCons c5_261 ( checkedCons c5_262 ( checkedCons c5_263 (
-  checkedCons c5_264 ( checkedCons c5_265 ( checkedCons c5_266 ( checkedCons c5_267 (
-  checkedCons c5_268 ( checkedCons c5_269 ( checkedCons c5_270 ( checkedCons c5_271 (
-  checkedNil))))))))))))))))
+private theorem part5_16 : qD Case5 256 16 :=
+  qA c5_256 ( qA c5_257 ( qA c5_258 ( qA c5_259 (
+  qA c5_260 ( qA c5_261 ( qA c5_262 ( qA c5_263 (
+  qA c5_264 ( qA c5_265 ( qA c5_266 ( qA c5_267 (
+  qA c5_268 ( qA c5_269 ( qA c5_270 ( qA c5_271 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3445,12 +3445,12 @@ mutual
   private theorem c5_287 : Case5 287 = true := by decide +kernel
 end
 
-private theorem part5_17 : CheckedRange Case5 272 16 :=
-  checkedCons c5_272 ( checkedCons c5_273 ( checkedCons c5_274 ( checkedCons c5_275 (
-  checkedCons c5_276 ( checkedCons c5_277 ( checkedCons c5_278 ( checkedCons c5_279 (
-  checkedCons c5_280 ( checkedCons c5_281 ( checkedCons c5_282 ( checkedCons c5_283 (
-  checkedCons c5_284 ( checkedCons c5_285 ( checkedCons c5_286 ( checkedCons c5_287 (
-  checkedNil))))))))))))))))
+private theorem part5_17 : qD Case5 272 16 :=
+  qA c5_272 ( qA c5_273 ( qA c5_274 ( qA c5_275 (
+  qA c5_276 ( qA c5_277 ( qA c5_278 ( qA c5_279 (
+  qA c5_280 ( qA c5_281 ( qA c5_282 ( qA c5_283 (
+  qA c5_284 ( qA c5_285 ( qA c5_286 ( qA c5_287 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3488,12 +3488,12 @@ mutual
   private theorem c5_303 : Case5 303 = true := by decide +kernel
 end
 
-private theorem part5_18 : CheckedRange Case5 288 16 :=
-  checkedCons c5_288 ( checkedCons c5_289 ( checkedCons c5_290 ( checkedCons c5_291 (
-  checkedCons c5_292 ( checkedCons c5_293 ( checkedCons c5_294 ( checkedCons c5_295 (
-  checkedCons c5_296 ( checkedCons c5_297 ( checkedCons c5_298 ( checkedCons c5_299 (
-  checkedCons c5_300 ( checkedCons c5_301 ( checkedCons c5_302 ( checkedCons c5_303 (
-  checkedNil))))))))))))))))
+private theorem part5_18 : qD Case5 288 16 :=
+  qA c5_288 ( qA c5_289 ( qA c5_290 ( qA c5_291 (
+  qA c5_292 ( qA c5_293 ( qA c5_294 ( qA c5_295 (
+  qA c5_296 ( qA c5_297 ( qA c5_298 ( qA c5_299 (
+  qA c5_300 ( qA c5_301 ( qA c5_302 ( qA c5_303 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3531,12 +3531,12 @@ mutual
   private theorem c5_319 : Case5 319 = true := by decide +kernel
 end
 
-private theorem part5_19 : CheckedRange Case5 304 16 :=
-  checkedCons c5_304 ( checkedCons c5_305 ( checkedCons c5_306 ( checkedCons c5_307 (
-  checkedCons c5_308 ( checkedCons c5_309 ( checkedCons c5_310 ( checkedCons c5_311 (
-  checkedCons c5_312 ( checkedCons c5_313 ( checkedCons c5_314 ( checkedCons c5_315 (
-  checkedCons c5_316 ( checkedCons c5_317 ( checkedCons c5_318 ( checkedCons c5_319 (
-  checkedNil))))))))))))))))
+private theorem part5_19 : qD Case5 304 16 :=
+  qA c5_304 ( qA c5_305 ( qA c5_306 ( qA c5_307 (
+  qA c5_308 ( qA c5_309 ( qA c5_310 ( qA c5_311 (
+  qA c5_312 ( qA c5_313 ( qA c5_314 ( qA c5_315 (
+  qA c5_316 ( qA c5_317 ( qA c5_318 ( qA c5_319 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3574,12 +3574,12 @@ mutual
   private theorem c5_335 : Case5 335 = true := by decide +kernel
 end
 
-private theorem part5_20 : CheckedRange Case5 320 16 :=
-  checkedCons c5_320 ( checkedCons c5_321 ( checkedCons c5_322 ( checkedCons c5_323 (
-  checkedCons c5_324 ( checkedCons c5_325 ( checkedCons c5_326 ( checkedCons c5_327 (
-  checkedCons c5_328 ( checkedCons c5_329 ( checkedCons c5_330 ( checkedCons c5_331 (
-  checkedCons c5_332 ( checkedCons c5_333 ( checkedCons c5_334 ( checkedCons c5_335 (
-  checkedNil))))))))))))))))
+private theorem part5_20 : qD Case5 320 16 :=
+  qA c5_320 ( qA c5_321 ( qA c5_322 ( qA c5_323 (
+  qA c5_324 ( qA c5_325 ( qA c5_326 ( qA c5_327 (
+  qA c5_328 ( qA c5_329 ( qA c5_330 ( qA c5_331 (
+  qA c5_332 ( qA c5_333 ( qA c5_334 ( qA c5_335 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3617,12 +3617,12 @@ mutual
   private theorem c5_351 : Case5 351 = true := by decide +kernel
 end
 
-private theorem part5_21 : CheckedRange Case5 336 16 :=
-  checkedCons c5_336 ( checkedCons c5_337 ( checkedCons c5_338 ( checkedCons c5_339 (
-  checkedCons c5_340 ( checkedCons c5_341 ( checkedCons c5_342 ( checkedCons c5_343 (
-  checkedCons c5_344 ( checkedCons c5_345 ( checkedCons c5_346 ( checkedCons c5_347 (
-  checkedCons c5_348 ( checkedCons c5_349 ( checkedCons c5_350 ( checkedCons c5_351 (
-  checkedNil))))))))))))))))
+private theorem part5_21 : qD Case5 336 16 :=
+  qA c5_336 ( qA c5_337 ( qA c5_338 ( qA c5_339 (
+  qA c5_340 ( qA c5_341 ( qA c5_342 ( qA c5_343 (
+  qA c5_344 ( qA c5_345 ( qA c5_346 ( qA c5_347 (
+  qA c5_348 ( qA c5_349 ( qA c5_350 ( qA c5_351 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3660,12 +3660,12 @@ mutual
   private theorem c5_367 : Case5 367 = true := by decide +kernel
 end
 
-private theorem part5_22 : CheckedRange Case5 352 16 :=
-  checkedCons c5_352 ( checkedCons c5_353 ( checkedCons c5_354 ( checkedCons c5_355 (
-  checkedCons c5_356 ( checkedCons c5_357 ( checkedCons c5_358 ( checkedCons c5_359 (
-  checkedCons c5_360 ( checkedCons c5_361 ( checkedCons c5_362 ( checkedCons c5_363 (
-  checkedCons c5_364 ( checkedCons c5_365 ( checkedCons c5_366 ( checkedCons c5_367 (
-  checkedNil))))))))))))))))
+private theorem part5_22 : qD Case5 352 16 :=
+  qA c5_352 ( qA c5_353 ( qA c5_354 ( qA c5_355 (
+  qA c5_356 ( qA c5_357 ( qA c5_358 ( qA c5_359 (
+  qA c5_360 ( qA c5_361 ( qA c5_362 ( qA c5_363 (
+  qA c5_364 ( qA c5_365 ( qA c5_366 ( qA c5_367 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3703,12 +3703,12 @@ mutual
   private theorem c5_383 : Case5 383 = true := by decide +kernel
 end
 
-private theorem part5_23 : CheckedRange Case5 368 16 :=
-  checkedCons c5_368 ( checkedCons c5_369 ( checkedCons c5_370 ( checkedCons c5_371 (
-  checkedCons c5_372 ( checkedCons c5_373 ( checkedCons c5_374 ( checkedCons c5_375 (
-  checkedCons c5_376 ( checkedCons c5_377 ( checkedCons c5_378 ( checkedCons c5_379 (
-  checkedCons c5_380 ( checkedCons c5_381 ( checkedCons c5_382 ( checkedCons c5_383 (
-  checkedNil))))))))))))))))
+private theorem part5_23 : qD Case5 368 16 :=
+  qA c5_368 ( qA c5_369 ( qA c5_370 ( qA c5_371 (
+  qA c5_372 ( qA c5_373 ( qA c5_374 ( qA c5_375 (
+  qA c5_376 ( qA c5_377 ( qA c5_378 ( qA c5_379 (
+  qA c5_380 ( qA c5_381 ( qA c5_382 ( qA c5_383 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -3727,28 +3727,28 @@ mutual
   private theorem c5_390 : Case5 390 = true := by decide +kernel
 end
 
-private theorem part5_24 : CheckedRange Case5 384 7 :=
-  checkedCons c5_384 ( checkedCons c5_385 ( checkedCons c5_386 ( checkedCons c5_387 (
-  checkedCons c5_388 ( checkedCons c5_389 ( checkedCons c5_390 (
-  checkedNil)))))))
+private theorem part5_24 : qD Case5 384 7 :=
+  qA c5_384 ( qA c5_385 ( qA c5_386 ( qA c5_387 (
+  qA c5_388 ( qA c5_389 ( qA c5_390 (
+  qG)))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem cases5 : CheckedRange Case5 0 391 :=
-  checkedAppend part5_0 ( checkedAppend part5_1 ( checkedAppend part5_2 ( checkedAppend part5_3 (
-  checkedAppend part5_4 ( checkedAppend part5_5 ( checkedAppend part5_6 ( checkedAppend part5_7 (
-  checkedAppend part5_8 ( checkedAppend part5_9 ( checkedAppend part5_10 ( checkedAppend part5_11 (
-  checkedAppend part5_12 ( checkedAppend part5_13 ( checkedAppend part5_14 ( checkedAppend part5_15 (
-  checkedAppend part5_16 ( checkedAppend part5_17 ( checkedAppend part5_18 ( checkedAppend part5_19 (
-  checkedAppend part5_20 ( checkedAppend part5_21 ( checkedAppend part5_22 ( checkedAppend part5_23 (
-  checkedAppend part5_24 (
-  checkedNil)))))))))))))))))))))))))
+private theorem cases5 : qD Case5 0 391 :=
+  qE part5_0 ( qE part5_1 ( qE part5_2 ( qE part5_3 (
+  qE part5_4 ( qE part5_5 ( qE part5_6 ( qE part5_7 (
+  qE part5_8 ( qE part5_9 ( qE part5_10 ( qE part5_11 (
+  qE part5_12 ( qE part5_13 ( qE part5_14 ( qE part5_15 (
+  qE part5_16 ( qE part5_17 ( qE part5_18 ( qE part5_19 (
+  qE part5_20 ( qE part5_21 ( qE part5_22 ( qE part5_23 (
+  qE part5_24 (
+  qG)))))))))))))))))))))))))
 
-theorem compactRow5 : RowCheck 5 :=
-  rowOfPackedChecks tree5 5 391 counts5 lossGroups groups_flatten groups_sorted data5 cases5 gain5
+theorem compactRow5 : qf 5 :=
+  qU tree5 5 391 counts5 qK qe qi data5 cases5 gain5
 
 /-- Packed gain keys for row 6. -/
-private def tree6 : LookupTree := packedTree 8 [
+private def tree6 : LookupTree := qn 8 [
   ⟨71559916, 17, 16, 0x6a49197d1c9423ec2125049f2a5699de2eb411eb1016215c477a09698672082f5dc4⟩,
   ⟨71783576, 18, 16, 0x359d007442e983e5082f35d61fbf150a5f4d032c0cf81563324a08f71c610373126b0491⟩,
   ⟨71941361, 17, 16, 0x21af0e3c2fd65bcc340f477a083d3b2053681866103026a0361151375a94df7c47e9⟩,
@@ -4009,16 +4009,16 @@ private def tree6 : LookupTree := packedTree 8 [
 
 /-- Seven three-bit counts per case, ordered as in bucketCountCases. -/
 private def counts6 : ℕ := 0x88000b40021a0080d020068800340009200129004148100a44005200209004848104244021201009024048820241001224009200048005140108a04045100228008940124a04125100928040940904a20825040128900948004a00305005028108144040a01105024828824141020a24105200828060140a00a21005044028920148100a0c00514002910014c000a00241004a0810504402820104102420882104100822404120020800c840144204221101108044840924220921040908904848024201821028108840841104224821204108300845004244021300108010040160204301101808048040940220a01041008908048040201901028808844041120224901204808304045020244101300808080040b0022180104800894004820020c80114400912004c10021000116000920004000610011080408410042400210004c800964020b2080592002c80106402432082192010c80806412032410190800c920065000320029100848820244801220045100928820944804a20205104828904144200a24805140028801844028220841120208808844124224121108108920845004220301105008908044220224901140808860044a00228801160008801224025120828920144808224121124108908044920225001120064900a2482112480892022490492490492420492482494012480c124140924204908824924125020921804928024a20125800920080900b0482182480c120240904a0490502420812484094020480c824144124220908904924825024121820928104a2082580412040090580490c024240124a00941004864024a20128900910004960025200120068100a40821204809020228104940904a0420502482814014080c204141024208108840924205021021808128040a20205801020084100b2082190480c820244104a2090510420882484414022080c904144824224108920924905024821824128120a20904080820b0412182084810494082820410c82094410440082018010440090200404c020960120b0084180490c028060101a00829004848021140124a00a0500430802504010210082c8048640212201251008648040a0020c00100050000980020c0080602003000108002440082202011000808012040410200801012008100040002980084c02026080130004580092c020960804b0020580482c104160200b0480584002c00186002830084182020c00886012430412180810c12086100430030180500c10806022030490184080c060060a0030880186000c001240025200829020148008240121204109008048120241001200065000a28021140808a00225004928104940204a0482504012800c140140a04205008828124141020a01805028028220141800a00081000b0802184080c200241004a0810504020820484104020800c840144204221008908124841024201821028108220840080200b0102180804804094020820100c808144040400200068800a44021220809100228804944104a2020510482884014400c220141104208808844124221021101808828044220220010900164804324101920048900944820a2404112090890804480192402892084490112482492420492030490502480202402c12086090120482502406412003010088082040400982012c10416080830412182100c10034080520410902022810494080c20401082016410432080910400220002d000868020340009200129004148008240121200065000a28021140044a0092500040800584000610011080408400132002590082c80106402432000d10014880114400212000a0001300003600
-private def Case6 := caseAt tree6 6 lossGroups counts6
+private def Case6 := caseAt tree6 6 qK counts6
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem data6 : bucketCountCases lossGroups 6 (lossCap 6) =
-    vectorTable lossGroups.length 507 counts6 := by decide +kernel
+private theorem data6 : qL qK 6 (lossCap 6) =
+    qb          qK.length         507 counts6 := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem gain6 : checkAbsent (fun x => ! tree6.has (396518514-x)) gains 6
+private theorem gain6 : qI (fun x => ! tree6.has (396518514-x)) gains 6
     (396518514 - (losses.take 6).sum) 0 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
@@ -4057,12 +4057,12 @@ mutual
   private theorem c6_15 : Case6 15 = true := by decide +kernel
 end
 
-private theorem part6_0 : CheckedRange Case6 0 16 :=
-  checkedCons c6_0 ( checkedCons c6_1 ( checkedCons c6_2 ( checkedCons c6_3 (
-  checkedCons c6_4 ( checkedCons c6_5 ( checkedCons c6_6 ( checkedCons c6_7 (
-  checkedCons c6_8 ( checkedCons c6_9 ( checkedCons c6_10 ( checkedCons c6_11 (
-  checkedCons c6_12 ( checkedCons c6_13 ( checkedCons c6_14 ( checkedCons c6_15 (
-  checkedNil))))))))))))))))
+private theorem part6_0 : qD Case6 0 16 :=
+  qA c6_0 ( qA c6_1 ( qA c6_2 ( qA c6_3 (
+  qA c6_4 ( qA c6_5 ( qA c6_6 ( qA c6_7 (
+  qA c6_8 ( qA c6_9 ( qA c6_10 ( qA c6_11 (
+  qA c6_12 ( qA c6_13 ( qA c6_14 ( qA c6_15 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4100,12 +4100,12 @@ mutual
   private theorem c6_31 : Case6 31 = true := by decide +kernel
 end
 
-private theorem part6_1 : CheckedRange Case6 16 16 :=
-  checkedCons c6_16 ( checkedCons c6_17 ( checkedCons c6_18 ( checkedCons c6_19 (
-  checkedCons c6_20 ( checkedCons c6_21 ( checkedCons c6_22 ( checkedCons c6_23 (
-  checkedCons c6_24 ( checkedCons c6_25 ( checkedCons c6_26 ( checkedCons c6_27 (
-  checkedCons c6_28 ( checkedCons c6_29 ( checkedCons c6_30 ( checkedCons c6_31 (
-  checkedNil))))))))))))))))
+private theorem part6_1 : qD Case6 16 16 :=
+  qA c6_16 ( qA c6_17 ( qA c6_18 ( qA c6_19 (
+  qA c6_20 ( qA c6_21 ( qA c6_22 ( qA c6_23 (
+  qA c6_24 ( qA c6_25 ( qA c6_26 ( qA c6_27 (
+  qA c6_28 ( qA c6_29 ( qA c6_30 ( qA c6_31 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4143,12 +4143,12 @@ mutual
   private theorem c6_47 : Case6 47 = true := by decide +kernel
 end
 
-private theorem part6_2 : CheckedRange Case6 32 16 :=
-  checkedCons c6_32 ( checkedCons c6_33 ( checkedCons c6_34 ( checkedCons c6_35 (
-  checkedCons c6_36 ( checkedCons c6_37 ( checkedCons c6_38 ( checkedCons c6_39 (
-  checkedCons c6_40 ( checkedCons c6_41 ( checkedCons c6_42 ( checkedCons c6_43 (
-  checkedCons c6_44 ( checkedCons c6_45 ( checkedCons c6_46 ( checkedCons c6_47 (
-  checkedNil))))))))))))))))
+private theorem part6_2 : qD Case6 32 16 :=
+  qA c6_32 ( qA c6_33 ( qA c6_34 ( qA c6_35 (
+  qA c6_36 ( qA c6_37 ( qA c6_38 ( qA c6_39 (
+  qA c6_40 ( qA c6_41 ( qA c6_42 ( qA c6_43 (
+  qA c6_44 ( qA c6_45 ( qA c6_46 ( qA c6_47 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4186,12 +4186,12 @@ mutual
   private theorem c6_63 : Case6 63 = true := by decide +kernel
 end
 
-private theorem part6_3 : CheckedRange Case6 48 16 :=
-  checkedCons c6_48 ( checkedCons c6_49 ( checkedCons c6_50 ( checkedCons c6_51 (
-  checkedCons c6_52 ( checkedCons c6_53 ( checkedCons c6_54 ( checkedCons c6_55 (
-  checkedCons c6_56 ( checkedCons c6_57 ( checkedCons c6_58 ( checkedCons c6_59 (
-  checkedCons c6_60 ( checkedCons c6_61 ( checkedCons c6_62 ( checkedCons c6_63 (
-  checkedNil))))))))))))))))
+private theorem part6_3 : qD Case6 48 16 :=
+  qA c6_48 ( qA c6_49 ( qA c6_50 ( qA c6_51 (
+  qA c6_52 ( qA c6_53 ( qA c6_54 ( qA c6_55 (
+  qA c6_56 ( qA c6_57 ( qA c6_58 ( qA c6_59 (
+  qA c6_60 ( qA c6_61 ( qA c6_62 ( qA c6_63 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4229,12 +4229,12 @@ mutual
   private theorem c6_79 : Case6 79 = true := by decide +kernel
 end
 
-private theorem part6_4 : CheckedRange Case6 64 16 :=
-  checkedCons c6_64 ( checkedCons c6_65 ( checkedCons c6_66 ( checkedCons c6_67 (
-  checkedCons c6_68 ( checkedCons c6_69 ( checkedCons c6_70 ( checkedCons c6_71 (
-  checkedCons c6_72 ( checkedCons c6_73 ( checkedCons c6_74 ( checkedCons c6_75 (
-  checkedCons c6_76 ( checkedCons c6_77 ( checkedCons c6_78 ( checkedCons c6_79 (
-  checkedNil))))))))))))))))
+private theorem part6_4 : qD Case6 64 16 :=
+  qA c6_64 ( qA c6_65 ( qA c6_66 ( qA c6_67 (
+  qA c6_68 ( qA c6_69 ( qA c6_70 ( qA c6_71 (
+  qA c6_72 ( qA c6_73 ( qA c6_74 ( qA c6_75 (
+  qA c6_76 ( qA c6_77 ( qA c6_78 ( qA c6_79 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4272,12 +4272,12 @@ mutual
   private theorem c6_95 : Case6 95 = true := by decide +kernel
 end
 
-private theorem part6_5 : CheckedRange Case6 80 16 :=
-  checkedCons c6_80 ( checkedCons c6_81 ( checkedCons c6_82 ( checkedCons c6_83 (
-  checkedCons c6_84 ( checkedCons c6_85 ( checkedCons c6_86 ( checkedCons c6_87 (
-  checkedCons c6_88 ( checkedCons c6_89 ( checkedCons c6_90 ( checkedCons c6_91 (
-  checkedCons c6_92 ( checkedCons c6_93 ( checkedCons c6_94 ( checkedCons c6_95 (
-  checkedNil))))))))))))))))
+private theorem part6_5 : qD Case6 80 16 :=
+  qA c6_80 ( qA c6_81 ( qA c6_82 ( qA c6_83 (
+  qA c6_84 ( qA c6_85 ( qA c6_86 ( qA c6_87 (
+  qA c6_88 ( qA c6_89 ( qA c6_90 ( qA c6_91 (
+  qA c6_92 ( qA c6_93 ( qA c6_94 ( qA c6_95 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4315,12 +4315,12 @@ mutual
   private theorem c6_111 : Case6 111 = true := by decide +kernel
 end
 
-private theorem part6_6 : CheckedRange Case6 96 16 :=
-  checkedCons c6_96 ( checkedCons c6_97 ( checkedCons c6_98 ( checkedCons c6_99 (
-  checkedCons c6_100 ( checkedCons c6_101 ( checkedCons c6_102 ( checkedCons c6_103 (
-  checkedCons c6_104 ( checkedCons c6_105 ( checkedCons c6_106 ( checkedCons c6_107 (
-  checkedCons c6_108 ( checkedCons c6_109 ( checkedCons c6_110 ( checkedCons c6_111 (
-  checkedNil))))))))))))))))
+private theorem part6_6 : qD Case6 96 16 :=
+  qA c6_96 ( qA c6_97 ( qA c6_98 ( qA c6_99 (
+  qA c6_100 ( qA c6_101 ( qA c6_102 ( qA c6_103 (
+  qA c6_104 ( qA c6_105 ( qA c6_106 ( qA c6_107 (
+  qA c6_108 ( qA c6_109 ( qA c6_110 ( qA c6_111 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4358,12 +4358,12 @@ mutual
   private theorem c6_127 : Case6 127 = true := by decide +kernel
 end
 
-private theorem part6_7 : CheckedRange Case6 112 16 :=
-  checkedCons c6_112 ( checkedCons c6_113 ( checkedCons c6_114 ( checkedCons c6_115 (
-  checkedCons c6_116 ( checkedCons c6_117 ( checkedCons c6_118 ( checkedCons c6_119 (
-  checkedCons c6_120 ( checkedCons c6_121 ( checkedCons c6_122 ( checkedCons c6_123 (
-  checkedCons c6_124 ( checkedCons c6_125 ( checkedCons c6_126 ( checkedCons c6_127 (
-  checkedNil))))))))))))))))
+private theorem part6_7 : qD Case6 112 16 :=
+  qA c6_112 ( qA c6_113 ( qA c6_114 ( qA c6_115 (
+  qA c6_116 ( qA c6_117 ( qA c6_118 ( qA c6_119 (
+  qA c6_120 ( qA c6_121 ( qA c6_122 ( qA c6_123 (
+  qA c6_124 ( qA c6_125 ( qA c6_126 ( qA c6_127 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4401,12 +4401,12 @@ mutual
   private theorem c6_143 : Case6 143 = true := by decide +kernel
 end
 
-private theorem part6_8 : CheckedRange Case6 128 16 :=
-  checkedCons c6_128 ( checkedCons c6_129 ( checkedCons c6_130 ( checkedCons c6_131 (
-  checkedCons c6_132 ( checkedCons c6_133 ( checkedCons c6_134 ( checkedCons c6_135 (
-  checkedCons c6_136 ( checkedCons c6_137 ( checkedCons c6_138 ( checkedCons c6_139 (
-  checkedCons c6_140 ( checkedCons c6_141 ( checkedCons c6_142 ( checkedCons c6_143 (
-  checkedNil))))))))))))))))
+private theorem part6_8 : qD Case6 128 16 :=
+  qA c6_128 ( qA c6_129 ( qA c6_130 ( qA c6_131 (
+  qA c6_132 ( qA c6_133 ( qA c6_134 ( qA c6_135 (
+  qA c6_136 ( qA c6_137 ( qA c6_138 ( qA c6_139 (
+  qA c6_140 ( qA c6_141 ( qA c6_142 ( qA c6_143 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4444,12 +4444,12 @@ mutual
   private theorem c6_159 : Case6 159 = true := by decide +kernel
 end
 
-private theorem part6_9 : CheckedRange Case6 144 16 :=
-  checkedCons c6_144 ( checkedCons c6_145 ( checkedCons c6_146 ( checkedCons c6_147 (
-  checkedCons c6_148 ( checkedCons c6_149 ( checkedCons c6_150 ( checkedCons c6_151 (
-  checkedCons c6_152 ( checkedCons c6_153 ( checkedCons c6_154 ( checkedCons c6_155 (
-  checkedCons c6_156 ( checkedCons c6_157 ( checkedCons c6_158 ( checkedCons c6_159 (
-  checkedNil))))))))))))))))
+private theorem part6_9 : qD Case6 144 16 :=
+  qA c6_144 ( qA c6_145 ( qA c6_146 ( qA c6_147 (
+  qA c6_148 ( qA c6_149 ( qA c6_150 ( qA c6_151 (
+  qA c6_152 ( qA c6_153 ( qA c6_154 ( qA c6_155 (
+  qA c6_156 ( qA c6_157 ( qA c6_158 ( qA c6_159 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4487,12 +4487,12 @@ mutual
   private theorem c6_175 : Case6 175 = true := by decide +kernel
 end
 
-private theorem part6_10 : CheckedRange Case6 160 16 :=
-  checkedCons c6_160 ( checkedCons c6_161 ( checkedCons c6_162 ( checkedCons c6_163 (
-  checkedCons c6_164 ( checkedCons c6_165 ( checkedCons c6_166 ( checkedCons c6_167 (
-  checkedCons c6_168 ( checkedCons c6_169 ( checkedCons c6_170 ( checkedCons c6_171 (
-  checkedCons c6_172 ( checkedCons c6_173 ( checkedCons c6_174 ( checkedCons c6_175 (
-  checkedNil))))))))))))))))
+private theorem part6_10 : qD Case6 160 16 :=
+  qA c6_160 ( qA c6_161 ( qA c6_162 ( qA c6_163 (
+  qA c6_164 ( qA c6_165 ( qA c6_166 ( qA c6_167 (
+  qA c6_168 ( qA c6_169 ( qA c6_170 ( qA c6_171 (
+  qA c6_172 ( qA c6_173 ( qA c6_174 ( qA c6_175 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4530,12 +4530,12 @@ mutual
   private theorem c6_191 : Case6 191 = true := by decide +kernel
 end
 
-private theorem part6_11 : CheckedRange Case6 176 16 :=
-  checkedCons c6_176 ( checkedCons c6_177 ( checkedCons c6_178 ( checkedCons c6_179 (
-  checkedCons c6_180 ( checkedCons c6_181 ( checkedCons c6_182 ( checkedCons c6_183 (
-  checkedCons c6_184 ( checkedCons c6_185 ( checkedCons c6_186 ( checkedCons c6_187 (
-  checkedCons c6_188 ( checkedCons c6_189 ( checkedCons c6_190 ( checkedCons c6_191 (
-  checkedNil))))))))))))))))
+private theorem part6_11 : qD Case6 176 16 :=
+  qA c6_176 ( qA c6_177 ( qA c6_178 ( qA c6_179 (
+  qA c6_180 ( qA c6_181 ( qA c6_182 ( qA c6_183 (
+  qA c6_184 ( qA c6_185 ( qA c6_186 ( qA c6_187 (
+  qA c6_188 ( qA c6_189 ( qA c6_190 ( qA c6_191 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4573,12 +4573,12 @@ mutual
   private theorem c6_207 : Case6 207 = true := by decide +kernel
 end
 
-private theorem part6_12 : CheckedRange Case6 192 16 :=
-  checkedCons c6_192 ( checkedCons c6_193 ( checkedCons c6_194 ( checkedCons c6_195 (
-  checkedCons c6_196 ( checkedCons c6_197 ( checkedCons c6_198 ( checkedCons c6_199 (
-  checkedCons c6_200 ( checkedCons c6_201 ( checkedCons c6_202 ( checkedCons c6_203 (
-  checkedCons c6_204 ( checkedCons c6_205 ( checkedCons c6_206 ( checkedCons c6_207 (
-  checkedNil))))))))))))))))
+private theorem part6_12 : qD Case6 192 16 :=
+  qA c6_192 ( qA c6_193 ( qA c6_194 ( qA c6_195 (
+  qA c6_196 ( qA c6_197 ( qA c6_198 ( qA c6_199 (
+  qA c6_200 ( qA c6_201 ( qA c6_202 ( qA c6_203 (
+  qA c6_204 ( qA c6_205 ( qA c6_206 ( qA c6_207 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4616,12 +4616,12 @@ mutual
   private theorem c6_223 : Case6 223 = true := by decide +kernel
 end
 
-private theorem part6_13 : CheckedRange Case6 208 16 :=
-  checkedCons c6_208 ( checkedCons c6_209 ( checkedCons c6_210 ( checkedCons c6_211 (
-  checkedCons c6_212 ( checkedCons c6_213 ( checkedCons c6_214 ( checkedCons c6_215 (
-  checkedCons c6_216 ( checkedCons c6_217 ( checkedCons c6_218 ( checkedCons c6_219 (
-  checkedCons c6_220 ( checkedCons c6_221 ( checkedCons c6_222 ( checkedCons c6_223 (
-  checkedNil))))))))))))))))
+private theorem part6_13 : qD Case6 208 16 :=
+  qA c6_208 ( qA c6_209 ( qA c6_210 ( qA c6_211 (
+  qA c6_212 ( qA c6_213 ( qA c6_214 ( qA c6_215 (
+  qA c6_216 ( qA c6_217 ( qA c6_218 ( qA c6_219 (
+  qA c6_220 ( qA c6_221 ( qA c6_222 ( qA c6_223 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4659,12 +4659,12 @@ mutual
   private theorem c6_239 : Case6 239 = true := by decide +kernel
 end
 
-private theorem part6_14 : CheckedRange Case6 224 16 :=
-  checkedCons c6_224 ( checkedCons c6_225 ( checkedCons c6_226 ( checkedCons c6_227 (
-  checkedCons c6_228 ( checkedCons c6_229 ( checkedCons c6_230 ( checkedCons c6_231 (
-  checkedCons c6_232 ( checkedCons c6_233 ( checkedCons c6_234 ( checkedCons c6_235 (
-  checkedCons c6_236 ( checkedCons c6_237 ( checkedCons c6_238 ( checkedCons c6_239 (
-  checkedNil))))))))))))))))
+private theorem part6_14 : qD Case6 224 16 :=
+  qA c6_224 ( qA c6_225 ( qA c6_226 ( qA c6_227 (
+  qA c6_228 ( qA c6_229 ( qA c6_230 ( qA c6_231 (
+  qA c6_232 ( qA c6_233 ( qA c6_234 ( qA c6_235 (
+  qA c6_236 ( qA c6_237 ( qA c6_238 ( qA c6_239 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4702,12 +4702,12 @@ mutual
   private theorem c6_255 : Case6 255 = true := by decide +kernel
 end
 
-private theorem part6_15 : CheckedRange Case6 240 16 :=
-  checkedCons c6_240 ( checkedCons c6_241 ( checkedCons c6_242 ( checkedCons c6_243 (
-  checkedCons c6_244 ( checkedCons c6_245 ( checkedCons c6_246 ( checkedCons c6_247 (
-  checkedCons c6_248 ( checkedCons c6_249 ( checkedCons c6_250 ( checkedCons c6_251 (
-  checkedCons c6_252 ( checkedCons c6_253 ( checkedCons c6_254 ( checkedCons c6_255 (
-  checkedNil))))))))))))))))
+private theorem part6_15 : qD Case6 240 16 :=
+  qA c6_240 ( qA c6_241 ( qA c6_242 ( qA c6_243 (
+  qA c6_244 ( qA c6_245 ( qA c6_246 ( qA c6_247 (
+  qA c6_248 ( qA c6_249 ( qA c6_250 ( qA c6_251 (
+  qA c6_252 ( qA c6_253 ( qA c6_254 ( qA c6_255 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4745,12 +4745,12 @@ mutual
   private theorem c6_271 : Case6 271 = true := by decide +kernel
 end
 
-private theorem part6_16 : CheckedRange Case6 256 16 :=
-  checkedCons c6_256 ( checkedCons c6_257 ( checkedCons c6_258 ( checkedCons c6_259 (
-  checkedCons c6_260 ( checkedCons c6_261 ( checkedCons c6_262 ( checkedCons c6_263 (
-  checkedCons c6_264 ( checkedCons c6_265 ( checkedCons c6_266 ( checkedCons c6_267 (
-  checkedCons c6_268 ( checkedCons c6_269 ( checkedCons c6_270 ( checkedCons c6_271 (
-  checkedNil))))))))))))))))
+private theorem part6_16 : qD Case6 256 16 :=
+  qA c6_256 ( qA c6_257 ( qA c6_258 ( qA c6_259 (
+  qA c6_260 ( qA c6_261 ( qA c6_262 ( qA c6_263 (
+  qA c6_264 ( qA c6_265 ( qA c6_266 ( qA c6_267 (
+  qA c6_268 ( qA c6_269 ( qA c6_270 ( qA c6_271 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4788,12 +4788,12 @@ mutual
   private theorem c6_287 : Case6 287 = true := by decide +kernel
 end
 
-private theorem part6_17 : CheckedRange Case6 272 16 :=
-  checkedCons c6_272 ( checkedCons c6_273 ( checkedCons c6_274 ( checkedCons c6_275 (
-  checkedCons c6_276 ( checkedCons c6_277 ( checkedCons c6_278 ( checkedCons c6_279 (
-  checkedCons c6_280 ( checkedCons c6_281 ( checkedCons c6_282 ( checkedCons c6_283 (
-  checkedCons c6_284 ( checkedCons c6_285 ( checkedCons c6_286 ( checkedCons c6_287 (
-  checkedNil))))))))))))))))
+private theorem part6_17 : qD Case6 272 16 :=
+  qA c6_272 ( qA c6_273 ( qA c6_274 ( qA c6_275 (
+  qA c6_276 ( qA c6_277 ( qA c6_278 ( qA c6_279 (
+  qA c6_280 ( qA c6_281 ( qA c6_282 ( qA c6_283 (
+  qA c6_284 ( qA c6_285 ( qA c6_286 ( qA c6_287 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4831,12 +4831,12 @@ mutual
   private theorem c6_303 : Case6 303 = true := by decide +kernel
 end
 
-private theorem part6_18 : CheckedRange Case6 288 16 :=
-  checkedCons c6_288 ( checkedCons c6_289 ( checkedCons c6_290 ( checkedCons c6_291 (
-  checkedCons c6_292 ( checkedCons c6_293 ( checkedCons c6_294 ( checkedCons c6_295 (
-  checkedCons c6_296 ( checkedCons c6_297 ( checkedCons c6_298 ( checkedCons c6_299 (
-  checkedCons c6_300 ( checkedCons c6_301 ( checkedCons c6_302 ( checkedCons c6_303 (
-  checkedNil))))))))))))))))
+private theorem part6_18 : qD Case6 288 16 :=
+  qA c6_288 ( qA c6_289 ( qA c6_290 ( qA c6_291 (
+  qA c6_292 ( qA c6_293 ( qA c6_294 ( qA c6_295 (
+  qA c6_296 ( qA c6_297 ( qA c6_298 ( qA c6_299 (
+  qA c6_300 ( qA c6_301 ( qA c6_302 ( qA c6_303 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4874,12 +4874,12 @@ mutual
   private theorem c6_319 : Case6 319 = true := by decide +kernel
 end
 
-private theorem part6_19 : CheckedRange Case6 304 16 :=
-  checkedCons c6_304 ( checkedCons c6_305 ( checkedCons c6_306 ( checkedCons c6_307 (
-  checkedCons c6_308 ( checkedCons c6_309 ( checkedCons c6_310 ( checkedCons c6_311 (
-  checkedCons c6_312 ( checkedCons c6_313 ( checkedCons c6_314 ( checkedCons c6_315 (
-  checkedCons c6_316 ( checkedCons c6_317 ( checkedCons c6_318 ( checkedCons c6_319 (
-  checkedNil))))))))))))))))
+private theorem part6_19 : qD Case6 304 16 :=
+  qA c6_304 ( qA c6_305 ( qA c6_306 ( qA c6_307 (
+  qA c6_308 ( qA c6_309 ( qA c6_310 ( qA c6_311 (
+  qA c6_312 ( qA c6_313 ( qA c6_314 ( qA c6_315 (
+  qA c6_316 ( qA c6_317 ( qA c6_318 ( qA c6_319 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4917,12 +4917,12 @@ mutual
   private theorem c6_335 : Case6 335 = true := by decide +kernel
 end
 
-private theorem part6_20 : CheckedRange Case6 320 16 :=
-  checkedCons c6_320 ( checkedCons c6_321 ( checkedCons c6_322 ( checkedCons c6_323 (
-  checkedCons c6_324 ( checkedCons c6_325 ( checkedCons c6_326 ( checkedCons c6_327 (
-  checkedCons c6_328 ( checkedCons c6_329 ( checkedCons c6_330 ( checkedCons c6_331 (
-  checkedCons c6_332 ( checkedCons c6_333 ( checkedCons c6_334 ( checkedCons c6_335 (
-  checkedNil))))))))))))))))
+private theorem part6_20 : qD Case6 320 16 :=
+  qA c6_320 ( qA c6_321 ( qA c6_322 ( qA c6_323 (
+  qA c6_324 ( qA c6_325 ( qA c6_326 ( qA c6_327 (
+  qA c6_328 ( qA c6_329 ( qA c6_330 ( qA c6_331 (
+  qA c6_332 ( qA c6_333 ( qA c6_334 ( qA c6_335 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -4960,12 +4960,12 @@ mutual
   private theorem c6_351 : Case6 351 = true := by decide +kernel
 end
 
-private theorem part6_21 : CheckedRange Case6 336 16 :=
-  checkedCons c6_336 ( checkedCons c6_337 ( checkedCons c6_338 ( checkedCons c6_339 (
-  checkedCons c6_340 ( checkedCons c6_341 ( checkedCons c6_342 ( checkedCons c6_343 (
-  checkedCons c6_344 ( checkedCons c6_345 ( checkedCons c6_346 ( checkedCons c6_347 (
-  checkedCons c6_348 ( checkedCons c6_349 ( checkedCons c6_350 ( checkedCons c6_351 (
-  checkedNil))))))))))))))))
+private theorem part6_21 : qD Case6 336 16 :=
+  qA c6_336 ( qA c6_337 ( qA c6_338 ( qA c6_339 (
+  qA c6_340 ( qA c6_341 ( qA c6_342 ( qA c6_343 (
+  qA c6_344 ( qA c6_345 ( qA c6_346 ( qA c6_347 (
+  qA c6_348 ( qA c6_349 ( qA c6_350 ( qA c6_351 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5003,12 +5003,12 @@ mutual
   private theorem c6_367 : Case6 367 = true := by decide +kernel
 end
 
-private theorem part6_22 : CheckedRange Case6 352 16 :=
-  checkedCons c6_352 ( checkedCons c6_353 ( checkedCons c6_354 ( checkedCons c6_355 (
-  checkedCons c6_356 ( checkedCons c6_357 ( checkedCons c6_358 ( checkedCons c6_359 (
-  checkedCons c6_360 ( checkedCons c6_361 ( checkedCons c6_362 ( checkedCons c6_363 (
-  checkedCons c6_364 ( checkedCons c6_365 ( checkedCons c6_366 ( checkedCons c6_367 (
-  checkedNil))))))))))))))))
+private theorem part6_22 : qD Case6 352 16 :=
+  qA c6_352 ( qA c6_353 ( qA c6_354 ( qA c6_355 (
+  qA c6_356 ( qA c6_357 ( qA c6_358 ( qA c6_359 (
+  qA c6_360 ( qA c6_361 ( qA c6_362 ( qA c6_363 (
+  qA c6_364 ( qA c6_365 ( qA c6_366 ( qA c6_367 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5046,12 +5046,12 @@ mutual
   private theorem c6_383 : Case6 383 = true := by decide +kernel
 end
 
-private theorem part6_23 : CheckedRange Case6 368 16 :=
-  checkedCons c6_368 ( checkedCons c6_369 ( checkedCons c6_370 ( checkedCons c6_371 (
-  checkedCons c6_372 ( checkedCons c6_373 ( checkedCons c6_374 ( checkedCons c6_375 (
-  checkedCons c6_376 ( checkedCons c6_377 ( checkedCons c6_378 ( checkedCons c6_379 (
-  checkedCons c6_380 ( checkedCons c6_381 ( checkedCons c6_382 ( checkedCons c6_383 (
-  checkedNil))))))))))))))))
+private theorem part6_23 : qD Case6 368 16 :=
+  qA c6_368 ( qA c6_369 ( qA c6_370 ( qA c6_371 (
+  qA c6_372 ( qA c6_373 ( qA c6_374 ( qA c6_375 (
+  qA c6_376 ( qA c6_377 ( qA c6_378 ( qA c6_379 (
+  qA c6_380 ( qA c6_381 ( qA c6_382 ( qA c6_383 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5089,12 +5089,12 @@ mutual
   private theorem c6_399 : Case6 399 = true := by decide +kernel
 end
 
-private theorem part6_24 : CheckedRange Case6 384 16 :=
-  checkedCons c6_384 ( checkedCons c6_385 ( checkedCons c6_386 ( checkedCons c6_387 (
-  checkedCons c6_388 ( checkedCons c6_389 ( checkedCons c6_390 ( checkedCons c6_391 (
-  checkedCons c6_392 ( checkedCons c6_393 ( checkedCons c6_394 ( checkedCons c6_395 (
-  checkedCons c6_396 ( checkedCons c6_397 ( checkedCons c6_398 ( checkedCons c6_399 (
-  checkedNil))))))))))))))))
+private theorem part6_24 : qD Case6 384 16 :=
+  qA c6_384 ( qA c6_385 ( qA c6_386 ( qA c6_387 (
+  qA c6_388 ( qA c6_389 ( qA c6_390 ( qA c6_391 (
+  qA c6_392 ( qA c6_393 ( qA c6_394 ( qA c6_395 (
+  qA c6_396 ( qA c6_397 ( qA c6_398 ( qA c6_399 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5132,12 +5132,12 @@ mutual
   private theorem c6_415 : Case6 415 = true := by decide +kernel
 end
 
-private theorem part6_25 : CheckedRange Case6 400 16 :=
-  checkedCons c6_400 ( checkedCons c6_401 ( checkedCons c6_402 ( checkedCons c6_403 (
-  checkedCons c6_404 ( checkedCons c6_405 ( checkedCons c6_406 ( checkedCons c6_407 (
-  checkedCons c6_408 ( checkedCons c6_409 ( checkedCons c6_410 ( checkedCons c6_411 (
-  checkedCons c6_412 ( checkedCons c6_413 ( checkedCons c6_414 ( checkedCons c6_415 (
-  checkedNil))))))))))))))))
+private theorem part6_25 : qD Case6 400 16 :=
+  qA c6_400 ( qA c6_401 ( qA c6_402 ( qA c6_403 (
+  qA c6_404 ( qA c6_405 ( qA c6_406 ( qA c6_407 (
+  qA c6_408 ( qA c6_409 ( qA c6_410 ( qA c6_411 (
+  qA c6_412 ( qA c6_413 ( qA c6_414 ( qA c6_415 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5175,12 +5175,12 @@ mutual
   private theorem c6_431 : Case6 431 = true := by decide +kernel
 end
 
-private theorem part6_26 : CheckedRange Case6 416 16 :=
-  checkedCons c6_416 ( checkedCons c6_417 ( checkedCons c6_418 ( checkedCons c6_419 (
-  checkedCons c6_420 ( checkedCons c6_421 ( checkedCons c6_422 ( checkedCons c6_423 (
-  checkedCons c6_424 ( checkedCons c6_425 ( checkedCons c6_426 ( checkedCons c6_427 (
-  checkedCons c6_428 ( checkedCons c6_429 ( checkedCons c6_430 ( checkedCons c6_431 (
-  checkedNil))))))))))))))))
+private theorem part6_26 : qD Case6 416 16 :=
+  qA c6_416 ( qA c6_417 ( qA c6_418 ( qA c6_419 (
+  qA c6_420 ( qA c6_421 ( qA c6_422 ( qA c6_423 (
+  qA c6_424 ( qA c6_425 ( qA c6_426 ( qA c6_427 (
+  qA c6_428 ( qA c6_429 ( qA c6_430 ( qA c6_431 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5218,12 +5218,12 @@ mutual
   private theorem c6_447 : Case6 447 = true := by decide +kernel
 end
 
-private theorem part6_27 : CheckedRange Case6 432 16 :=
-  checkedCons c6_432 ( checkedCons c6_433 ( checkedCons c6_434 ( checkedCons c6_435 (
-  checkedCons c6_436 ( checkedCons c6_437 ( checkedCons c6_438 ( checkedCons c6_439 (
-  checkedCons c6_440 ( checkedCons c6_441 ( checkedCons c6_442 ( checkedCons c6_443 (
-  checkedCons c6_444 ( checkedCons c6_445 ( checkedCons c6_446 ( checkedCons c6_447 (
-  checkedNil))))))))))))))))
+private theorem part6_27 : qD Case6 432 16 :=
+  qA c6_432 ( qA c6_433 ( qA c6_434 ( qA c6_435 (
+  qA c6_436 ( qA c6_437 ( qA c6_438 ( qA c6_439 (
+  qA c6_440 ( qA c6_441 ( qA c6_442 ( qA c6_443 (
+  qA c6_444 ( qA c6_445 ( qA c6_446 ( qA c6_447 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5261,12 +5261,12 @@ mutual
   private theorem c6_463 : Case6 463 = true := by decide +kernel
 end
 
-private theorem part6_28 : CheckedRange Case6 448 16 :=
-  checkedCons c6_448 ( checkedCons c6_449 ( checkedCons c6_450 ( checkedCons c6_451 (
-  checkedCons c6_452 ( checkedCons c6_453 ( checkedCons c6_454 ( checkedCons c6_455 (
-  checkedCons c6_456 ( checkedCons c6_457 ( checkedCons c6_458 ( checkedCons c6_459 (
-  checkedCons c6_460 ( checkedCons c6_461 ( checkedCons c6_462 ( checkedCons c6_463 (
-  checkedNil))))))))))))))))
+private theorem part6_28 : qD Case6 448 16 :=
+  qA c6_448 ( qA c6_449 ( qA c6_450 ( qA c6_451 (
+  qA c6_452 ( qA c6_453 ( qA c6_454 ( qA c6_455 (
+  qA c6_456 ( qA c6_457 ( qA c6_458 ( qA c6_459 (
+  qA c6_460 ( qA c6_461 ( qA c6_462 ( qA c6_463 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5304,12 +5304,12 @@ mutual
   private theorem c6_479 : Case6 479 = true := by decide +kernel
 end
 
-private theorem part6_29 : CheckedRange Case6 464 16 :=
-  checkedCons c6_464 ( checkedCons c6_465 ( checkedCons c6_466 ( checkedCons c6_467 (
-  checkedCons c6_468 ( checkedCons c6_469 ( checkedCons c6_470 ( checkedCons c6_471 (
-  checkedCons c6_472 ( checkedCons c6_473 ( checkedCons c6_474 ( checkedCons c6_475 (
-  checkedCons c6_476 ( checkedCons c6_477 ( checkedCons c6_478 ( checkedCons c6_479 (
-  checkedNil))))))))))))))))
+private theorem part6_29 : qD Case6 464 16 :=
+  qA c6_464 ( qA c6_465 ( qA c6_466 ( qA c6_467 (
+  qA c6_468 ( qA c6_469 ( qA c6_470 ( qA c6_471 (
+  qA c6_472 ( qA c6_473 ( qA c6_474 ( qA c6_475 (
+  qA c6_476 ( qA c6_477 ( qA c6_478 ( qA c6_479 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5347,12 +5347,12 @@ mutual
   private theorem c6_495 : Case6 495 = true := by decide +kernel
 end
 
-private theorem part6_30 : CheckedRange Case6 480 16 :=
-  checkedCons c6_480 ( checkedCons c6_481 ( checkedCons c6_482 ( checkedCons c6_483 (
-  checkedCons c6_484 ( checkedCons c6_485 ( checkedCons c6_486 ( checkedCons c6_487 (
-  checkedCons c6_488 ( checkedCons c6_489 ( checkedCons c6_490 ( checkedCons c6_491 (
-  checkedCons c6_492 ( checkedCons c6_493 ( checkedCons c6_494 ( checkedCons c6_495 (
-  checkedNil))))))))))))))))
+private theorem part6_30 : qD Case6 480 16 :=
+  qA c6_480 ( qA c6_481 ( qA c6_482 ( qA c6_483 (
+  qA c6_484 ( qA c6_485 ( qA c6_486 ( qA c6_487 (
+  qA c6_488 ( qA c6_489 ( qA c6_490 ( qA c6_491 (
+  qA c6_492 ( qA c6_493 ( qA c6_494 ( qA c6_495 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5380,30 +5380,30 @@ mutual
   private theorem c6_506 : Case6 506 = true := by decide +kernel
 end
 
-private theorem part6_31 : CheckedRange Case6 496 11 :=
-  checkedCons c6_496 ( checkedCons c6_497 ( checkedCons c6_498 ( checkedCons c6_499 (
-  checkedCons c6_500 ( checkedCons c6_501 ( checkedCons c6_502 ( checkedCons c6_503 (
-  checkedCons c6_504 ( checkedCons c6_505 ( checkedCons c6_506 (
-  checkedNil)))))))))))
+private theorem part6_31 : qD Case6 496 11 :=
+  qA c6_496 ( qA c6_497 ( qA c6_498 ( qA c6_499 (
+  qA c6_500 ( qA c6_501 ( qA c6_502 ( qA c6_503 (
+  qA c6_504 ( qA c6_505 ( qA c6_506 (
+  qG)))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem cases6 : CheckedRange Case6 0 507 :=
-  checkedAppend part6_0 ( checkedAppend part6_1 ( checkedAppend part6_2 ( checkedAppend part6_3 (
-  checkedAppend part6_4 ( checkedAppend part6_5 ( checkedAppend part6_6 ( checkedAppend part6_7 (
-  checkedAppend part6_8 ( checkedAppend part6_9 ( checkedAppend part6_10 ( checkedAppend part6_11 (
-  checkedAppend part6_12 ( checkedAppend part6_13 ( checkedAppend part6_14 ( checkedAppend part6_15 (
-  checkedAppend part6_16 ( checkedAppend part6_17 ( checkedAppend part6_18 ( checkedAppend part6_19 (
-  checkedAppend part6_20 ( checkedAppend part6_21 ( checkedAppend part6_22 ( checkedAppend part6_23 (
-  checkedAppend part6_24 ( checkedAppend part6_25 ( checkedAppend part6_26 ( checkedAppend part6_27 (
-  checkedAppend part6_28 ( checkedAppend part6_29 ( checkedAppend part6_30 ( checkedAppend part6_31 (
-  checkedNil))))))))))))))))))))))))))))))))
+private theorem cases6 : qD Case6 0 507 :=
+  qE part6_0 ( qE part6_1 ( qE part6_2 ( qE part6_3 (
+  qE part6_4 ( qE part6_5 ( qE part6_6 ( qE part6_7 (
+  qE part6_8 ( qE part6_9 ( qE part6_10 ( qE part6_11 (
+  qE part6_12 ( qE part6_13 ( qE part6_14 ( qE part6_15 (
+  qE part6_16 ( qE part6_17 ( qE part6_18 ( qE part6_19 (
+  qE part6_20 ( qE part6_21 ( qE part6_22 ( qE part6_23 (
+  qE part6_24 ( qE part6_25 ( qE part6_26 ( qE part6_27 (
+  qE part6_28 ( qE part6_29 ( qE part6_30 ( qE part6_31 (
+  qG))))))))))))))))))))))))))))))))
 
-theorem compactRow6 : RowCheck 6 :=
-  rowOfPackedChecks tree6 6 507 counts6 lossGroups groups_flatten groups_sorted data6 cases6 gain6
+theorem compactRow6 : qf 6 :=
+  qU tree6 6 507 counts6 qK qe qi data6 cases6 gain6
 
 /-- Packed gain keys for row 7. -/
-private def tree7 : LookupTree := packedTree 6 [
+private def tree7 : LookupTree := qn 6 [
   ⟨98494249, 15, 17, 0xb1b4aeb2a0490b6a85f7e951087482d4a3c9cd793aa20e19b320f182ac6ccfa⟩,
   ⟨98998951, 16, 17, 0x1d73a2afc0ab0a20e83f484f643e44e5b171fc8dae427a4c4dd1d9036726f1e81139⟩,
   ⟨99536255, 15, 17, 0x70309690ac3f07a71ee245cd88fdbf6cc10d746ec8a82013a880158b2e83611⟩,
@@ -5472,16 +5472,16 @@ private def tree7 : LookupTree := packedTree 6 [
 
 /-- Seven three-bit counts per case, ordered as in bucketCountCases. -/
 private def counts7 : ℕ := 0x188004440102204011100088001340025a0082d020168800b40041a0090d020868804340201a0480d104068200344801a4000d000a48021240809220049001148024a40825220129008148120a44105208029120149000a40061200a0902104880824022120490910484820424482124010900c048140244201208809124049020241801228009001228025140828a20145008228121144108a08045120229001140064a00a25021128808940224a04925104928204944824a4012500c128140944204a08825124128300940080a00b0502182880c140240a04a05105028208144840a01905028828844141120a02005001a08029040848220241008a0812504412820814100c208141040084200b2102190880c840244204a21105108064840180204401009808001420026100830820184800c20042100910820884804420202104810904084200424802140010800a6402132080992004c801164024b2082592012c808164120b2410590802c920165000b20061900a0c82106480832022190490c90486420432482194010c80c06414032420190880c924064300320049100948820a44805220209104848904244201224809140048801944028a20845120228808944124a24125108128920944060a20a05121028844144010220161104308901844048220941120a08841044064220a21100344805224109124048901144824a24825121028901844828224010920164904324901924048920944900c0480220402d02002a000850020280801400046000930020980804c00206004830104180200c0480600031000508010840404200111002488082440102200181002808000930012980414c100a6004130090982084c04026000cb0014580422c101160044b0092580182c00206002c30086180120c001a4002920084900114800214002ca000888
-private def Case7 := caseAt tree7 7 lossGroups counts7
+private def Case7 := caseAt tree7 7 qK counts7
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem data7 : bucketCountCases lossGroups 7 (lossCap 7) =
-    vectorTable lossGroups.length 259 counts7 := by decide +kernel
+private theorem data7 : qL qK 7 (lossCap 7) =
+    qb          qK.length         259 counts7 := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem gain7 : checkAbsent (fun x => ! tree7.has (396518514-x)) gains 7
+private theorem gain7 : qI (fun x => ! tree7.has (396518514-x)) gains 7
     (396518514 - (losses.take 7).sum) 0 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
@@ -5520,12 +5520,12 @@ mutual
   private theorem c7_15 : Case7 15 = true := by decide +kernel
 end
 
-private theorem part7_0 : CheckedRange Case7 0 16 :=
-  checkedCons c7_0 ( checkedCons c7_1 ( checkedCons c7_2 ( checkedCons c7_3 (
-  checkedCons c7_4 ( checkedCons c7_5 ( checkedCons c7_6 ( checkedCons c7_7 (
-  checkedCons c7_8 ( checkedCons c7_9 ( checkedCons c7_10 ( checkedCons c7_11 (
-  checkedCons c7_12 ( checkedCons c7_13 ( checkedCons c7_14 ( checkedCons c7_15 (
-  checkedNil))))))))))))))))
+private theorem part7_0 : qD Case7 0 16 :=
+  qA c7_0 ( qA c7_1 ( qA c7_2 ( qA c7_3 (
+  qA c7_4 ( qA c7_5 ( qA c7_6 ( qA c7_7 (
+  qA c7_8 ( qA c7_9 ( qA c7_10 ( qA c7_11 (
+  qA c7_12 ( qA c7_13 ( qA c7_14 ( qA c7_15 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5563,12 +5563,12 @@ mutual
   private theorem c7_31 : Case7 31 = true := by decide +kernel
 end
 
-private theorem part7_1 : CheckedRange Case7 16 16 :=
-  checkedCons c7_16 ( checkedCons c7_17 ( checkedCons c7_18 ( checkedCons c7_19 (
-  checkedCons c7_20 ( checkedCons c7_21 ( checkedCons c7_22 ( checkedCons c7_23 (
-  checkedCons c7_24 ( checkedCons c7_25 ( checkedCons c7_26 ( checkedCons c7_27 (
-  checkedCons c7_28 ( checkedCons c7_29 ( checkedCons c7_30 ( checkedCons c7_31 (
-  checkedNil))))))))))))))))
+private theorem part7_1 : qD Case7 16 16 :=
+  qA c7_16 ( qA c7_17 ( qA c7_18 ( qA c7_19 (
+  qA c7_20 ( qA c7_21 ( qA c7_22 ( qA c7_23 (
+  qA c7_24 ( qA c7_25 ( qA c7_26 ( qA c7_27 (
+  qA c7_28 ( qA c7_29 ( qA c7_30 ( qA c7_31 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5606,12 +5606,12 @@ mutual
   private theorem c7_47 : Case7 47 = true := by decide +kernel
 end
 
-private theorem part7_2 : CheckedRange Case7 32 16 :=
-  checkedCons c7_32 ( checkedCons c7_33 ( checkedCons c7_34 ( checkedCons c7_35 (
-  checkedCons c7_36 ( checkedCons c7_37 ( checkedCons c7_38 ( checkedCons c7_39 (
-  checkedCons c7_40 ( checkedCons c7_41 ( checkedCons c7_42 ( checkedCons c7_43 (
-  checkedCons c7_44 ( checkedCons c7_45 ( checkedCons c7_46 ( checkedCons c7_47 (
-  checkedNil))))))))))))))))
+private theorem part7_2 : qD Case7 32 16 :=
+  qA c7_32 ( qA c7_33 ( qA c7_34 ( qA c7_35 (
+  qA c7_36 ( qA c7_37 ( qA c7_38 ( qA c7_39 (
+  qA c7_40 ( qA c7_41 ( qA c7_42 ( qA c7_43 (
+  qA c7_44 ( qA c7_45 ( qA c7_46 ( qA c7_47 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5649,12 +5649,12 @@ mutual
   private theorem c7_63 : Case7 63 = true := by decide +kernel
 end
 
-private theorem part7_3 : CheckedRange Case7 48 16 :=
-  checkedCons c7_48 ( checkedCons c7_49 ( checkedCons c7_50 ( checkedCons c7_51 (
-  checkedCons c7_52 ( checkedCons c7_53 ( checkedCons c7_54 ( checkedCons c7_55 (
-  checkedCons c7_56 ( checkedCons c7_57 ( checkedCons c7_58 ( checkedCons c7_59 (
-  checkedCons c7_60 ( checkedCons c7_61 ( checkedCons c7_62 ( checkedCons c7_63 (
-  checkedNil))))))))))))))))
+private theorem part7_3 : qD Case7 48 16 :=
+  qA c7_48 ( qA c7_49 ( qA c7_50 ( qA c7_51 (
+  qA c7_52 ( qA c7_53 ( qA c7_54 ( qA c7_55 (
+  qA c7_56 ( qA c7_57 ( qA c7_58 ( qA c7_59 (
+  qA c7_60 ( qA c7_61 ( qA c7_62 ( qA c7_63 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5692,12 +5692,12 @@ mutual
   private theorem c7_79 : Case7 79 = true := by decide +kernel
 end
 
-private theorem part7_4 : CheckedRange Case7 64 16 :=
-  checkedCons c7_64 ( checkedCons c7_65 ( checkedCons c7_66 ( checkedCons c7_67 (
-  checkedCons c7_68 ( checkedCons c7_69 ( checkedCons c7_70 ( checkedCons c7_71 (
-  checkedCons c7_72 ( checkedCons c7_73 ( checkedCons c7_74 ( checkedCons c7_75 (
-  checkedCons c7_76 ( checkedCons c7_77 ( checkedCons c7_78 ( checkedCons c7_79 (
-  checkedNil))))))))))))))))
+private theorem part7_4 : qD Case7 64 16 :=
+  qA c7_64 ( qA c7_65 ( qA c7_66 ( qA c7_67 (
+  qA c7_68 ( qA c7_69 ( qA c7_70 ( qA c7_71 (
+  qA c7_72 ( qA c7_73 ( qA c7_74 ( qA c7_75 (
+  qA c7_76 ( qA c7_77 ( qA c7_78 ( qA c7_79 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5735,12 +5735,12 @@ mutual
   private theorem c7_95 : Case7 95 = true := by decide +kernel
 end
 
-private theorem part7_5 : CheckedRange Case7 80 16 :=
-  checkedCons c7_80 ( checkedCons c7_81 ( checkedCons c7_82 ( checkedCons c7_83 (
-  checkedCons c7_84 ( checkedCons c7_85 ( checkedCons c7_86 ( checkedCons c7_87 (
-  checkedCons c7_88 ( checkedCons c7_89 ( checkedCons c7_90 ( checkedCons c7_91 (
-  checkedCons c7_92 ( checkedCons c7_93 ( checkedCons c7_94 ( checkedCons c7_95 (
-  checkedNil))))))))))))))))
+private theorem part7_5 : qD Case7 80 16 :=
+  qA c7_80 ( qA c7_81 ( qA c7_82 ( qA c7_83 (
+  qA c7_84 ( qA c7_85 ( qA c7_86 ( qA c7_87 (
+  qA c7_88 ( qA c7_89 ( qA c7_90 ( qA c7_91 (
+  qA c7_92 ( qA c7_93 ( qA c7_94 ( qA c7_95 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5778,12 +5778,12 @@ mutual
   private theorem c7_111 : Case7 111 = true := by decide +kernel
 end
 
-private theorem part7_6 : CheckedRange Case7 96 16 :=
-  checkedCons c7_96 ( checkedCons c7_97 ( checkedCons c7_98 ( checkedCons c7_99 (
-  checkedCons c7_100 ( checkedCons c7_101 ( checkedCons c7_102 ( checkedCons c7_103 (
-  checkedCons c7_104 ( checkedCons c7_105 ( checkedCons c7_106 ( checkedCons c7_107 (
-  checkedCons c7_108 ( checkedCons c7_109 ( checkedCons c7_110 ( checkedCons c7_111 (
-  checkedNil))))))))))))))))
+private theorem part7_6 : qD Case7 96 16 :=
+  qA c7_96 ( qA c7_97 ( qA c7_98 ( qA c7_99 (
+  qA c7_100 ( qA c7_101 ( qA c7_102 ( qA c7_103 (
+  qA c7_104 ( qA c7_105 ( qA c7_106 ( qA c7_107 (
+  qA c7_108 ( qA c7_109 ( qA c7_110 ( qA c7_111 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5821,12 +5821,12 @@ mutual
   private theorem c7_127 : Case7 127 = true := by decide +kernel
 end
 
-private theorem part7_7 : CheckedRange Case7 112 16 :=
-  checkedCons c7_112 ( checkedCons c7_113 ( checkedCons c7_114 ( checkedCons c7_115 (
-  checkedCons c7_116 ( checkedCons c7_117 ( checkedCons c7_118 ( checkedCons c7_119 (
-  checkedCons c7_120 ( checkedCons c7_121 ( checkedCons c7_122 ( checkedCons c7_123 (
-  checkedCons c7_124 ( checkedCons c7_125 ( checkedCons c7_126 ( checkedCons c7_127 (
-  checkedNil))))))))))))))))
+private theorem part7_7 : qD Case7 112 16 :=
+  qA c7_112 ( qA c7_113 ( qA c7_114 ( qA c7_115 (
+  qA c7_116 ( qA c7_117 ( qA c7_118 ( qA c7_119 (
+  qA c7_120 ( qA c7_121 ( qA c7_122 ( qA c7_123 (
+  qA c7_124 ( qA c7_125 ( qA c7_126 ( qA c7_127 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5864,12 +5864,12 @@ mutual
   private theorem c7_143 : Case7 143 = true := by decide +kernel
 end
 
-private theorem part7_8 : CheckedRange Case7 128 16 :=
-  checkedCons c7_128 ( checkedCons c7_129 ( checkedCons c7_130 ( checkedCons c7_131 (
-  checkedCons c7_132 ( checkedCons c7_133 ( checkedCons c7_134 ( checkedCons c7_135 (
-  checkedCons c7_136 ( checkedCons c7_137 ( checkedCons c7_138 ( checkedCons c7_139 (
-  checkedCons c7_140 ( checkedCons c7_141 ( checkedCons c7_142 ( checkedCons c7_143 (
-  checkedNil))))))))))))))))
+private theorem part7_8 : qD Case7 128 16 :=
+  qA c7_128 ( qA c7_129 ( qA c7_130 ( qA c7_131 (
+  qA c7_132 ( qA c7_133 ( qA c7_134 ( qA c7_135 (
+  qA c7_136 ( qA c7_137 ( qA c7_138 ( qA c7_139 (
+  qA c7_140 ( qA c7_141 ( qA c7_142 ( qA c7_143 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5907,12 +5907,12 @@ mutual
   private theorem c7_159 : Case7 159 = true := by decide +kernel
 end
 
-private theorem part7_9 : CheckedRange Case7 144 16 :=
-  checkedCons c7_144 ( checkedCons c7_145 ( checkedCons c7_146 ( checkedCons c7_147 (
-  checkedCons c7_148 ( checkedCons c7_149 ( checkedCons c7_150 ( checkedCons c7_151 (
-  checkedCons c7_152 ( checkedCons c7_153 ( checkedCons c7_154 ( checkedCons c7_155 (
-  checkedCons c7_156 ( checkedCons c7_157 ( checkedCons c7_158 ( checkedCons c7_159 (
-  checkedNil))))))))))))))))
+private theorem part7_9 : qD Case7 144 16 :=
+  qA c7_144 ( qA c7_145 ( qA c7_146 ( qA c7_147 (
+  qA c7_148 ( qA c7_149 ( qA c7_150 ( qA c7_151 (
+  qA c7_152 ( qA c7_153 ( qA c7_154 ( qA c7_155 (
+  qA c7_156 ( qA c7_157 ( qA c7_158 ( qA c7_159 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5950,12 +5950,12 @@ mutual
   private theorem c7_175 : Case7 175 = true := by decide +kernel
 end
 
-private theorem part7_10 : CheckedRange Case7 160 16 :=
-  checkedCons c7_160 ( checkedCons c7_161 ( checkedCons c7_162 ( checkedCons c7_163 (
-  checkedCons c7_164 ( checkedCons c7_165 ( checkedCons c7_166 ( checkedCons c7_167 (
-  checkedCons c7_168 ( checkedCons c7_169 ( checkedCons c7_170 ( checkedCons c7_171 (
-  checkedCons c7_172 ( checkedCons c7_173 ( checkedCons c7_174 ( checkedCons c7_175 (
-  checkedNil))))))))))))))))
+private theorem part7_10 : qD Case7 160 16 :=
+  qA c7_160 ( qA c7_161 ( qA c7_162 ( qA c7_163 (
+  qA c7_164 ( qA c7_165 ( qA c7_166 ( qA c7_167 (
+  qA c7_168 ( qA c7_169 ( qA c7_170 ( qA c7_171 (
+  qA c7_172 ( qA c7_173 ( qA c7_174 ( qA c7_175 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -5993,12 +5993,12 @@ mutual
   private theorem c7_191 : Case7 191 = true := by decide +kernel
 end
 
-private theorem part7_11 : CheckedRange Case7 176 16 :=
-  checkedCons c7_176 ( checkedCons c7_177 ( checkedCons c7_178 ( checkedCons c7_179 (
-  checkedCons c7_180 ( checkedCons c7_181 ( checkedCons c7_182 ( checkedCons c7_183 (
-  checkedCons c7_184 ( checkedCons c7_185 ( checkedCons c7_186 ( checkedCons c7_187 (
-  checkedCons c7_188 ( checkedCons c7_189 ( checkedCons c7_190 ( checkedCons c7_191 (
-  checkedNil))))))))))))))))
+private theorem part7_11 : qD Case7 176 16 :=
+  qA c7_176 ( qA c7_177 ( qA c7_178 ( qA c7_179 (
+  qA c7_180 ( qA c7_181 ( qA c7_182 ( qA c7_183 (
+  qA c7_184 ( qA c7_185 ( qA c7_186 ( qA c7_187 (
+  qA c7_188 ( qA c7_189 ( qA c7_190 ( qA c7_191 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -6036,12 +6036,12 @@ mutual
   private theorem c7_207 : Case7 207 = true := by decide +kernel
 end
 
-private theorem part7_12 : CheckedRange Case7 192 16 :=
-  checkedCons c7_192 ( checkedCons c7_193 ( checkedCons c7_194 ( checkedCons c7_195 (
-  checkedCons c7_196 ( checkedCons c7_197 ( checkedCons c7_198 ( checkedCons c7_199 (
-  checkedCons c7_200 ( checkedCons c7_201 ( checkedCons c7_202 ( checkedCons c7_203 (
-  checkedCons c7_204 ( checkedCons c7_205 ( checkedCons c7_206 ( checkedCons c7_207 (
-  checkedNil))))))))))))))))
+private theorem part7_12 : qD Case7 192 16 :=
+  qA c7_192 ( qA c7_193 ( qA c7_194 ( qA c7_195 (
+  qA c7_196 ( qA c7_197 ( qA c7_198 ( qA c7_199 (
+  qA c7_200 ( qA c7_201 ( qA c7_202 ( qA c7_203 (
+  qA c7_204 ( qA c7_205 ( qA c7_206 ( qA c7_207 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -6079,12 +6079,12 @@ mutual
   private theorem c7_223 : Case7 223 = true := by decide +kernel
 end
 
-private theorem part7_13 : CheckedRange Case7 208 16 :=
-  checkedCons c7_208 ( checkedCons c7_209 ( checkedCons c7_210 ( checkedCons c7_211 (
-  checkedCons c7_212 ( checkedCons c7_213 ( checkedCons c7_214 ( checkedCons c7_215 (
-  checkedCons c7_216 ( checkedCons c7_217 ( checkedCons c7_218 ( checkedCons c7_219 (
-  checkedCons c7_220 ( checkedCons c7_221 ( checkedCons c7_222 ( checkedCons c7_223 (
-  checkedNil))))))))))))))))
+private theorem part7_13 : qD Case7 208 16 :=
+  qA c7_208 ( qA c7_209 ( qA c7_210 ( qA c7_211 (
+  qA c7_212 ( qA c7_213 ( qA c7_214 ( qA c7_215 (
+  qA c7_216 ( qA c7_217 ( qA c7_218 ( qA c7_219 (
+  qA c7_220 ( qA c7_221 ( qA c7_222 ( qA c7_223 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -6122,12 +6122,12 @@ mutual
   private theorem c7_239 : Case7 239 = true := by decide +kernel
 end
 
-private theorem part7_14 : CheckedRange Case7 224 16 :=
-  checkedCons c7_224 ( checkedCons c7_225 ( checkedCons c7_226 ( checkedCons c7_227 (
-  checkedCons c7_228 ( checkedCons c7_229 ( checkedCons c7_230 ( checkedCons c7_231 (
-  checkedCons c7_232 ( checkedCons c7_233 ( checkedCons c7_234 ( checkedCons c7_235 (
-  checkedCons c7_236 ( checkedCons c7_237 ( checkedCons c7_238 ( checkedCons c7_239 (
-  checkedNil))))))))))))))))
+private theorem part7_14 : qD Case7 224 16 :=
+  qA c7_224 ( qA c7_225 ( qA c7_226 ( qA c7_227 (
+  qA c7_228 ( qA c7_229 ( qA c7_230 ( qA c7_231 (
+  qA c7_232 ( qA c7_233 ( qA c7_234 ( qA c7_235 (
+  qA c7_236 ( qA c7_237 ( qA c7_238 ( qA c7_239 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -6165,12 +6165,12 @@ mutual
   private theorem c7_255 : Case7 255 = true := by decide +kernel
 end
 
-private theorem part7_15 : CheckedRange Case7 240 16 :=
-  checkedCons c7_240 ( checkedCons c7_241 ( checkedCons c7_242 ( checkedCons c7_243 (
-  checkedCons c7_244 ( checkedCons c7_245 ( checkedCons c7_246 ( checkedCons c7_247 (
-  checkedCons c7_248 ( checkedCons c7_249 ( checkedCons c7_250 ( checkedCons c7_251 (
-  checkedCons c7_252 ( checkedCons c7_253 ( checkedCons c7_254 ( checkedCons c7_255 (
-  checkedNil))))))))))))))))
+private theorem part7_15 : qD Case7 240 16 :=
+  qA c7_240 ( qA c7_241 ( qA c7_242 ( qA c7_243 (
+  qA c7_244 ( qA c7_245 ( qA c7_246 ( qA c7_247 (
+  qA c7_248 ( qA c7_249 ( qA c7_250 ( qA c7_251 (
+  qA c7_252 ( qA c7_253 ( qA c7_254 ( qA c7_255 (
+  qG))))))))))))))))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
@@ -6180,24 +6180,24 @@ mutual
   private theorem c7_258 : Case7 258 = true := by decide +kernel
 end
 
-private theorem part7_16 : CheckedRange Case7 256 3 :=
-  checkedCons c7_256 ( checkedCons c7_257 ( checkedCons c7_258 (
-  checkedNil)))
+private theorem part7_16 : qD Case7 256 3 :=
+  qA c7_256 ( qA c7_257 ( qA c7_258 (
+  qG)))
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem cases7 : CheckedRange Case7 0 259 :=
-  checkedAppend part7_0 ( checkedAppend part7_1 ( checkedAppend part7_2 ( checkedAppend part7_3 (
-  checkedAppend part7_4 ( checkedAppend part7_5 ( checkedAppend part7_6 ( checkedAppend part7_7 (
-  checkedAppend part7_8 ( checkedAppend part7_9 ( checkedAppend part7_10 ( checkedAppend part7_11 (
-  checkedAppend part7_12 ( checkedAppend part7_13 ( checkedAppend part7_14 ( checkedAppend part7_15 (
-  checkedAppend part7_16 (
-  checkedNil)))))))))))))))))
+private theorem cases7 : qD Case7 0 259 :=
+  qE part7_0 ( qE part7_1 ( qE part7_2 ( qE part7_3 (
+  qE part7_4 ( qE part7_5 ( qE part7_6 ( qE part7_7 (
+  qE part7_8 ( qE part7_9 ( qE part7_10 ( qE part7_11 (
+  qE part7_12 ( qE part7_13 ( qE part7_14 ( qE part7_15 (
+  qE part7_16 (
+  qG)))))))))))))))))
 
-theorem compactRow7 : RowCheck 7 :=
-  rowOfPackedChecks tree7 7 259 counts7 lossGroups groups_flatten groups_sorted data7 cases7 gain7
+theorem compactRow7 : qf 7 :=
+  qU tree7 7 259 counts7 qK qe qi data7 cases7 gain7
 
-theorem allRows (r : ℕ) (hl : 1 ≤ r) (hu : r ≤ 8) : RowCheck r := by
+theorem allRows (r : ℕ) (hl : 1 ≤ r) (hu : r ≤ 8) : qf       r := by
   interval_cases r
   · exact row1
   · exact row2
@@ -6231,27 +6231,27 @@ def primes : List ℕ := [
   683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761
 ]
 
-def sumFourth (xs : List ℕ) : ℕ := (xs.map (· ^ 4)).sum
+def qR (xs : List ℕ) : ℕ := (xs.map (· ^ 4)).sum
 
 def leftKey (xs : List ℕ) : Option ℕ :=
-  let s := sumFourth xs
+  let s := qR xs
   if 2 * s < target then some (s * 1024 + xs.getLastD 0) else none
 
-def rightKey (xs : List ℕ) : Option ℕ :=
-  let s := sumFourth xs
+def zb (xs : List ℕ) : Option ℕ :=
+  let s := qR xs
   if target < 2 * s ∧ s < target then
     some ((target - s) * 1024 + (1023 - xs.headD 0))
   else none
 
-def leftKeys (pool : List ℕ) : List ℕ :=
+def zU (pool : List ℕ) : List ℕ :=
   ((List.sublistsLen 3 pool).filterMap leftKey).mergeSort (· ≤ ·)
 
-def rightKeys (pool : List ℕ) : List ℕ :=
-  ((List.sublistsLen 3 pool).filterMap rightKey).mergeSort (· ≤ ·)
+def zO (pool : List ℕ) : List ℕ :=
+  ((List.sublistsLen 3 pool).filterMap zb).mergeSort (· ≤ ·)
 
 /-- Compare equal sum buckets. The secondary keys order the left triples by their largest
 and the right triples by their smallest member, in opposite directions. -/
-def compareKeys : List ℕ → List ℕ → Bool
+def qo : List ℕ → List ℕ → Bool
   | [], _ => true
   | a :: rest, bs =>
     let candidate := bs.dropWhile (fun b => decide (b / 1024 < a / 1024))
@@ -6259,9 +6259,9 @@ def compareKeys : List ℕ → List ℕ → Bool
     | [] => true
     | b :: _ =>
       if a / 1024 = b / 1024 ∧ a % 1024 + b % 1024 < 1023 then false
-      else compareKeys rest candidate
+      else qo rest candidate
 
-def checkSix (pool : List ℕ) : Bool := compareKeys (leftKeys pool) (rightKeys pool)
+def zd (pool : List ℕ) : Bool := qo (zU pool) (zO pool)
 
 end A121571Six
 
@@ -6283,7 +6283,7 @@ private theorem mem_dropWhile_of_false {p : ℕ → Bool} {a : ℕ} {bs : List �
     · simpa [List.dropWhile_cons, hb] using ha
 
 theorem compareKeys_sound {as bs : List ℕ} (has : as.Pairwise (· ≤ ·))
-    (hbs : bs.Pairwise (· ≤ ·)) (hcheck : compareKeys as bs = true)
+    (hbs : bs.Pairwise (· ≤ ·)) (hcheck : qo as bs = true)
     {a b : ℕ} (ha : a ∈ as) (hb : b ∈ bs) (heq : a / 1024 = b / 1024) :
     1023 ≤ a % 1024 + b % 1024 := by
   induction as generalizing bs a b with
@@ -6305,13 +6305,13 @@ theorem compareKeys_sound {as bs : List ℕ} (has : as.Pairwise (· ≤ ·))
     | nil => simp [hc] at hbc
     | cons y ys =>
       have hcheck' : (if x / 1024 = y / 1024 ∧ x % 1024 + y % 1024 < 1023 then false
-          else compareKeys xs (y :: ys)) = true := by
+          else qo          xs (y :: ys)) = true := by
         have hh : bs.dropWhile (fun b => decide (b / 1024 < x / 1024)) = y :: ys := hc
-        simpa only [compareKeys, hh] using hcheck
+        simpa only [qo, hh] using hcheck
       have hneq : ¬ (x / 1024 = y / 1024 ∧ x % 1024 + y % 1024 < 1023) := by
         intro h
         simp [h] at hcheck'
-      have hrest : compareKeys xs (y :: ys) = true := by simpa [hneq] using hcheck'
+      have hrest : qo          xs (y :: ys) = true := by simpa [hneq] using hcheck'
       rw [hc] at hbc hs
       rcases List.mem_cons.mp ha with he | ha'
       · subst a
@@ -6329,13 +6329,13 @@ theorem compareKeys_sound {as bs : List ℕ} (has : as.Pairwise (· ≤ ·))
         omega
       · exact ih hxs.2 hs hrest ha' hbc heq
 
-private theorem leftKeys_sorted (pool : List ℕ) : (leftKeys pool).Pairwise (· ≤ ·) :=
+private theorem leftKeys_sorted (pool : List ℕ) : (zU pool).Pairwise (· ≤ ·) :=
   List.pairwise_mergeSort' (· ≤ ·) _
 
-private theorem rightKeys_sorted (pool : List ℕ) : (rightKeys pool).Pairwise (· ≤ ·) :=
+private theorem rightKeys_sorted (pool : List ℕ) : (zO pool).Pairwise (· ≤ ·) :=
   List.pairwise_mergeSort' (· ≤ ·) _
 
-theorem six_from_check {pool : List ℕ} (hcheck : checkSix pool = true)
+theorem six_from_check {pool : List ℕ} (hcheck : zd pool = true)
     {a b c d e f : ℕ} (hleft : [a,b,c] <+ pool) (hright : [d,e,f] <+ pool)
     (hbd : c < d) (hm : c < 1024 ∧ d < 1024)
     (hsmaller : a ^ 4 + b ^ 4 + c ^ 4 < d ^ 4 + e ^ 4 + f ^ 4) (hpos : 0 < a) :
@@ -6352,18 +6352,18 @@ theorem six_from_check {pool : List ℕ} (hcheck : checkSix pool = true)
     dsimp [L]
     omega
   have hR : R < target := by omega
-  have hsumL : sumFourth [a,b,c] = L := by simp [sumFourth, L, Nat.add_assoc]
-  have hsumR : sumFourth [d,e,f] = R := by simp [sumFourth, R, Nat.add_assoc]
-  have hkeyL : L * 1024 + c ∈ leftKeys pool := by
+  have hsumL : qR        [a,b,c] = L := by simp [qR, L, Nat.add_assoc]
+  have hsumR : qR        [d,e,f] = R := by simp [qR, R, Nat.add_assoc]
+  have hkeyL : L * 1024 + c ∈ zU       pool := by
     apply (List.mergeSort_perm _ _).mem_iff.mpr
     apply List.mem_filterMap.mpr
     refine ⟨[a,b,c], List.mem_sublistsLen.mpr ⟨hleft,rfl⟩, ?_⟩
     simp [leftKey, hsumL, hL]
-  have hkeyR : (target - R) * 1024 + (1023 - d) ∈ rightKeys pool := by
+  have hkeyR : (target - R) * 1024 + (1023 - d) ∈ zO        pool := by
     apply (List.mergeSort_perm _ _).mem_iff.mpr
     apply List.mem_filterMap.mpr
     refine ⟨[d,e,f], List.mem_sublistsLen.mpr ⟨hright,rfl⟩, ?_⟩
-    simp [rightKey, hsumR, hRlo, hR]
+    simp [zb, hsumR, hRlo, hR]
   have hdiv : (L * 1024 + c) / 1024 = ((target - R) * 1024 + (1023 - d)) / 1024 := by omega
   have hout := compareKeys_sound (leftKeys_sorted pool) (rightKeys_sorted pool) hcheck hkeyL hkeyR hdiv
   omega
@@ -6374,19 +6374,19 @@ open scoped List
 
 namespace A121571Six
 
-private def wheelFactors : List ℕ := [2,3,5,7,11,13,17,19,23]
+private def zK : List ℕ := [2,3,5,7,11,13,17,19,23]
 
-private def wheelPool : List ℕ :=
+private def zW : List ℕ :=
   (List.range 764).filter fun p =>
-    decide (5 < p) && wheelFactors.all (fun q => decide (q = p ∨ p % q ≠ 0))
+    decide (5 < p) && zK.all (fun q => decide (q = p ∨ p % q ≠ 0))
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-private theorem wheelPool_eq : wheelPool = primes := by decide +kernel
+private theorem wheelPool_eq : zW        = primes := by decide +kernel
 
 theorem prime_mem_pool (p : ℕ) (hp : p.Prime) (hlo : 5 < p) (hhi : p < 764) : p ∈ primes := by
   rw [← wheelPool_eq]
-  simp only [wheelPool, List.mem_filter, List.mem_range, Bool.and_eq_true, decide_eq_true_eq,
+  simp only [zW, List.mem_filter, List.mem_range, Bool.and_eq_true, decide_eq_true_eq,
     List.all_eq_true]
   refine ⟨hhi, hlo, fun q hq => ?_⟩
   by_cases heq : q = p
@@ -6395,10 +6395,10 @@ theorem prime_mem_pool (p : ℕ) (hp : p.Prime) (hlo : 5 < p) (hhi : p < 764) : 
     intro hmod
     rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hmod) with h1 | h2
     · subst q
-      simp [wheelFactors] at hq
+      simp [zK] at hq
     · exact heq h2
 
-theorem sum_map_toFinset (weight : ℕ → ℕ) {xs : List ℕ} (hn : xs.Nodup) :
+theorem qg (weight : ℕ → ℕ) {xs : List ℕ} (hn : xs.Nodup) :
     (xs.map weight).sum = ∑ i ∈ xs.toFinset, weight i := by
   induction xs with
   | nil => simp
@@ -6409,7 +6409,7 @@ theorem sum_map_toFinset (weight : ℕ → ℕ) {xs : List ℕ} (hn : xs.Nodup) 
     rfl
 
 set_option maxRecDepth 10000 in
-theorem ordered_six {s : Finset ℕ}
+theorem zQ {s : Finset ℕ}
     (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) (hc : s.card = 6) :
     (∑ p ∈ s, p ^ 4) = 340250525046 →
     ∃ a b c d e f : ℕ, [a,b,c,d,e,f] <+ primes ∧
@@ -6448,15 +6448,15 @@ theorem ordered_six {s : Finset ℕ}
   exact ⟨a, b, c, d, e, f, hsubset, hsorted, hs⟩
 
 set_option maxRecDepth 10000 in
-theorem exclude_six (hcheck : checkSix primes = true) {s : Finset ℕ}
+theorem exclude_six (hcheck : zd primes = true) {s : Finset ℕ}
     (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) (hc : s.card = 6) :
     (∑ p ∈ s, p ^ 4) ≠ 340250525046 := by
   intro hsum
-  obtain ⟨a, b, c, d, e, f, hsubset, hsorted, hs⟩ := ordered_six hp hc hsum
+  obtain ⟨a, b, c, d, e, f, hsubset, hsorted, hs⟩ := zQ hp hc hsum
   have hn := hsorted.imp (fun h => ne_of_lt h)
-  have hxs : sumFourth [a,b,c,d,e,f] = target := by
-    unfold sumFourth
-    rw [sum_map_toFinset (· ^ 4) hn, hs, hsum]
+  have hxs : qR        [a,b,c,d,e,f] = target := by
+    unfold qR
+    rw [qg (· ^ 4) hn, hs, hsum]
     rfl
   have hbc := (List.pairwise_cons.mp (List.pairwise_cons.mp hsorted).2)
   have hcc := List.pairwise_cons.mp hbc.2
@@ -6479,7 +6479,7 @@ theorem exclude_six (hcheck : checkSix primes = true) {s : Finset ℕ}
     omega
   have ha0 : 0 < a := by have h := (hp a (hm a (by simp))).2; omega
   have hbad := six_from_check hcheck hl hr hcd hbounds hltSum ha0
-  exact hbad (by simpa [sumFourth, Nat.add_assoc] using hxs)
+  exact hbad (by simpa [qR, Nat.add_assoc] using hxs)
 
 end A121571Six
 
@@ -6505,7 +6505,7 @@ def keysFor (index : Index) (value : ℕ) : List Key :=
   index.lookup (value % modulus)
 
 /-- Separate index coverage check for each larger prime. -/
-def coverSecond (index : Index) (b : ℕ) : Bool :=
+def qF (index : Index) (b : ℕ) : Bool :=
   (primes.filter fun a => decide (a < b)).all fun a =>
     (keysFor index (a^4 + b^4)).contains (a^4 + b^4, b)
 
@@ -6514,7 +6514,7 @@ def Covers (index : Index) : Prop :=
     (a^4 + b^4, b) ∈ keysFor index (a^4 + b^4)
 
 theorem covers_of_checks {index : Index}
-    (h : ∀ b ∈ primes, b < 521 → coverSecond index b = true) : Covers index := by
+    (h : ∀ b ∈ primes, b < 521 → qF          index b = true) : Covers index := by
   intro a ha b hb hab hcap
   have hf : a ∈ primes.filter (fun q => decide (q < b)) :=
     List.mem_filter.mpr ⟨ha, by simp [hab]⟩
@@ -6522,14 +6522,14 @@ theorem covers_of_checks {index : Index}
   exact List.contains_iff_mem.mp hk
 
 /-- A candidate is allowed only if some indexed pair has the exact sum and lies below c. -/
-def pairPossible (index : Index) (value c : ℕ) : Bool :=
+def zB (index : Index) (value c : ℕ) : Bool :=
   (keysFor index value).any fun key => decide (key.1 = value ∧ key.2 < c)
 
-def belowMaximum (p : ℕ) : ℕ :=
+def qM (p : ℕ) : ℕ :=
   (primes.filter fun q => decide (q < p)).max?.getD 0
 
-private theorem le_belowMaximum {q p : ℕ} (hq : q ∈ primes) (hqp : q < p) :
-    q ≤ belowMaximum p := by
+private theorem qY {q p : ℕ} (hq : q ∈ primes) (hqp : q < p) :
+    q ≤ qM           p := by
   let xs := primes.filter fun r => decide (r < p)
   have hmem : q ∈ xs := List.mem_filter.mpr ⟨hq, by simp [hqp]⟩
   have hmax := List.le_max_of_mem hmem
@@ -6537,14 +6537,14 @@ private theorem le_belowMaximum {q p : ℕ} (hq : q ∈ primes) (hqp : q < p) :
   simpa only [List.max?_eq_some_max (List.ne_nil_of_mem hmem), Option.getD_some] using hmax
 
 def maxPair (p : ℕ) : ℕ :=
-  let a := belowMaximum p
-  let b := belowMaximum a
+  let a := qM p
+  let b := qM a
   a^4 + b^4
 
-def maxTriple (p : ℕ) : ℕ :=
-  let a := belowMaximum p
-  let b := belowMaximum a
-  let c := belowMaximum b
+def zY (p : ℕ) : ℕ :=
+  let a := qM p
+  let b := qM a
+  let c := qM b
   a^4 + b^4 + c^4
 
 structure Choice where
@@ -6558,71 +6558,71 @@ def choices (p : ℕ) : List Choice :=
     (fun q => ⟨q, q^4, maxPair q⟩)
 
 def minPair : ℕ := 7^4 + 11^4
-def minTriple : ℕ := minPair + 13^4
+def zX : ℕ := minPair + 13^4
 
-def candidateQuery (remaining : ℕ) (choice : Choice) : Option Key :=
+def qs (remaining : ℕ) (choice : Choice) : Option Key :=
   if choice.fourth + minPair ≤ remaining ∧ remaining ≤ choice.fourth + choice.upper then
     some (remaining - choice.fourth, choice.prime)
   else none
 
-def acceptedComplement (pivotWeight upper : ℕ) (right : List ℕ) : Option ℕ :=
-  let used := pivotWeight + sumFourth right
+def qy (pivotWeight upper : ℕ) (right : List ℕ) : Option ℕ :=
+  let used := pivotWeight + qR right
   let remaining := target - used
-  if used ≤ target ∧ minTriple ≤ remaining ∧ remaining ≤ upper then
+  if used ≤ target ∧ zX ≤ remaining ∧ remaining ≤ upper then
     some remaining
   else none
 
-def rightResiduals (d : ℕ) : List ℕ :=
+def qd (d : ℕ) : List ℕ :=
   ((primes.filter fun q => decide (d < q)).sublistsLen 2).filterMap
-    (acceptedComplement (d^4) (maxTriple d))
+    (qy (d^4) (zY d))
 
-def queriesFor (d : ℕ) : List Key :=
+def qx (d : ℕ) : List Key :=
   let cs := choices d
-  (rightResiduals d).flatMap (fun remaining => cs.filterMap (candidateQuery remaining))
+  (qd d).flatMap (fun remaining => cs.filterMap (qs remaining))
 
-def checkQueries (index : Index) (queries : List Key) : Bool :=
-  queries.all (fun query => !(pairPossible index query.1 query.2))
+def qr (index : Index) (queries : List Key) : Bool :=
+  queries.all (fun query => !(zB index query.1 query.2))
 
-def checkResiduals (index : Index) (cs : List Choice) (rs : List ℕ) : Bool :=
-  rs.all fun remaining => checkQueries index (cs.filterMap (candidateQuery remaining))
+def qW (index : Index) (cs : List Choice) (rs : List ℕ) : Bool :=
+  rs.all fun remaining => qr index (cs.filterMap (qs remaining))
 
 theorem checkResiduals_append (index : Index) (cs : List Choice) (xs ys : List ℕ) :
-    checkResiduals index cs (xs ++ ys) =
-      (checkResiduals index cs xs && checkResiduals index cs ys) := by
-  simp only [checkResiduals, List.all_append]
+    qW index cs (xs ++ ys) =
+      (qW             index cs xs && qW             index cs ys) := by
+  simp only [qW, List.all_append]
 
 /-- Verify one pivot's queries. It requires no assertion of index coverage. -/
-def checkPivot (index : Index) (d : ℕ) : Bool :=
-  checkQueries index (queriesFor d)
+def qC (index : Index) (d : ℕ) : Bool :=
+  qr index (qx d)
 
 theorem checkPivot_of_prepared {index : Index} {d : ℕ} {cs : List Choice} {rs : List ℕ}
-    {queries : List Key} (hchoices : choices d = cs) (hresiduals : rightResiduals d = rs)
-    (hqueries : rs.flatMap (fun remaining => cs.filterMap (candidateQuery remaining)) = queries)
-    (hcheck : checkQueries index queries = true) : checkPivot index d = true := by
-  unfold checkPivot queriesFor
+    {queries : List Key} (hchoices : choices d = cs) (hresiduals : qd d = rs)
+    (hqueries : rs.flatMap (fun remaining => cs.filterMap (qs remaining)) = queries)
+    (hcheck : qr           index queries = true) : qC         index d = true := by
+  unfold qC qx
   rw [hchoices, hresiduals, hqueries]
   exact hcheck
 
 theorem checkPivot_of_residuals {index : Index} {d : ℕ} {cs : List Choice} {rs : List ℕ}
-    (hchoices : choices d = cs) (hresiduals : rightResiduals d = rs)
-    (hcheck : checkResiduals index cs rs = true) : checkPivot index d = true := by
-  unfold checkPivot queriesFor checkQueries
+    (hchoices : choices d = cs) (hresiduals : qd d = rs)
+    (hcheck : qW             index cs rs = true) : qC         index d = true := by
+  unfold qC qx qr
   rw [hchoices, hresiduals]
   apply List.all_eq_true.mpr
   intro query hquery
   obtain ⟨remaining, hm, hq⟩ := List.mem_flatMap.mp hquery
-  unfold checkResiduals at hcheck
+  unfold qW at hcheck
   have h := List.all_eq_true.mp hcheck remaining hm
-  unfold checkQueries at h
+  unfold qr at h
   exact List.all_eq_true.mp h query hq
 
 set_option maxRecDepth 10000 in
-private theorem prime_small_bounds :
+private theorem ql :
     ∀ p ∈ primes, 7 ≤ p ∧ (p = 7 ∨ 11 ≤ p) ∧ (p = 7 ∨ p = 11 ∨ 13 ≤ p) := by
   decide +kernel
 
 set_option maxRecDepth 10000 in
-private theorem prime_large_bounds : ∀ p ∈ primes,
+private theorem qX : ∀ p ∈ primes,
     (521 < p → 523 ≤ p) ∧ (523 < p → 541 ≤ p) ∧
     (541 < p → 547 ≤ p) ∧ (547 < p → 557 ≤ p) := by
   decide +kernel
@@ -6633,11 +6633,11 @@ private theorem sublist_filtered {xs ys : List ℕ} {keep : ℕ → Bool}
 
 set_option maxRecDepth 10000 in
 theorem not_six_of_pair_queries {index : Index} (hcover : Covers index)
-    (hcheck : ∀ d ∈ primes, checkPivot index d = true)
+    (hcheck : ∀ d ∈ primes, qC index d = true)
     {s : Finset ℕ} (hp : ∀ p ∈ s, p.Prime ∧ 5 < p) (hc : s.card = 6) :
     (∑ p ∈ s, p^4) ≠ 340250525046 := by
   intro hsum
-  obtain ⟨a, b, c, d, e, f, hsub, hsorted, hset⟩ := ordered_six hp hc hsum
+  obtain ⟨a, b, c, d, e, f, hsub, hsorted, hset⟩ := zQ hp hc hsum
   have h_ab := List.pairwise_cons.mp hsorted
   have h_bc := List.pairwise_cons.mp h_ab.2
   have h_cd := List.pairwise_cons.mp h_bc.2
@@ -6655,28 +6655,28 @@ theorem not_six_of_pair_queries {index : Index} (hcover : Covers index)
   have he : e ∈ primes := hsub.subset (by simp)
   have hf : f ∈ primes := hsub.subset (by simp)
   have hn := hsorted.imp (fun h => ne_of_lt h)
-  have hvalues := sum_map_toFinset (fun p : ℕ => p^4) hn
+  have hvalues := qg (fun p : ℕ => p^4) hn
   rw [hset, hsum] at hvalues
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hvalues
   have hcap : c ≤ 521 := by
     by_contra! hbad
-    have hc' := (prime_large_bounds c hcp).1 hbad
-    have hd' := (prime_large_bounds d hd).2.1 (lt_of_le_of_lt hc' hcd)
-    have he' := (prime_large_bounds e he).2.2.1 (lt_of_le_of_lt hd' hde)
-    have hf' := (prime_large_bounds f hf).2.2.2 (lt_of_le_of_lt he' hef)
+    have hc' := (qX c hcp).1 hbad
+    have hd' := (qX d hd).2.1 (lt_of_le_of_lt hc' hcd)
+    have he' := (qX e he).2.2.1 (lt_of_le_of_lt hd' hde)
+    have hf' := (qX f hf).2.2.2 (lt_of_le_of_lt he' hef)
     have h0 := Nat.pow_le_pow_left hc' 4
     have h1 := Nat.pow_le_pow_left hd' 4
     have h2 := Nat.pow_le_pow_left he' 4
     have h3 := Nat.pow_le_pow_left hf' 4
     norm_num at h0 h1 h2 h3
     omega
-  have amin : 7 ≤ a := (prime_small_bounds a ha).1
+  have amin : 7 ≤ a := (ql a ha).1
   have bmin : 11 ≤ b := by
-    rcases (prime_small_bounds b hb).2.1 with h | h
+    rcases (ql b hb).2.1 with h | h
     · omega
     · exact h
   have cmin : 13 ≤ c := by
-    rcases (prime_small_bounds c hcp).2.2 with h | h | h
+    rcases (ql c hcp).2.2 with h | h | h
     · omega
     · omega
     · exact h
@@ -6684,23 +6684,23 @@ theorem not_six_of_pair_queries {index : Index} (hcover : Covers index)
   have bpow := Nat.pow_le_pow_left bmin 4
   have cpow := Nat.pow_le_pow_left cmin 4
   have hlo2 : minPair ≤ a^4 + b^4 := by unfold minPair; omega
-  have hlo3 : minTriple ≤ a^4 + b^4 + c^4 := Nat.add_le_add hlo2 cpow
-  have btop := le_belowMaximum hb hbc
-  have atop := le_belowMaximum ha (lt_of_lt_of_le hab btop)
+  have hlo3 : zX ≤ a^4 + b^4 + c^4 := Nat.add_le_add hlo2 cpow
+  have btop := qY hb hbc
+  have atop := qY ha (lt_of_lt_of_le hab btop)
   have bp := Nat.pow_le_pow_left btop 4
   have ap := Nat.pow_le_pow_left atop 4
   have hhi2 : a^4 + b^4 ≤ maxPair c := by
-    change a^4 + b^4 ≤ (belowMaximum c)^4 + (belowMaximum (belowMaximum c))^4
+    change a^4 + b^4 ≤ (qM c)^4 + (qM (qM c))^4
     omega
-  have ctop' := le_belowMaximum hcp hcd
-  have btop' := le_belowMaximum hb (lt_of_lt_of_le hbc ctop')
-  have atop' := le_belowMaximum ha (lt_of_lt_of_le hab btop')
+  have ctop' := qY hcp hcd
+  have btop' := qY hb (lt_of_lt_of_le hbc ctop')
+  have atop' := qY ha (lt_of_lt_of_le hab btop')
   have cp' := Nat.pow_le_pow_left ctop' 4
   have bp' := Nat.pow_le_pow_left btop' 4
   have ap' := Nat.pow_le_pow_left atop' 4
-  have hhi3 : a^4 + b^4 + c^4 ≤ maxTriple d := by
-    change a^4 + b^4 + c^4 ≤ (belowMaximum d)^4 +
-      (belowMaximum (belowMaximum d))^4 + (belowMaximum (belowMaximum (belowMaximum d)))^4
+  have hhi3 : a^4 + b^4 + c^4 ≤ zY        d := by
+    change a^4 + b^4 + c^4 ≤ (qM d)^4 +
+      (qM (qM d))^4 + (qM (qM (qM d)))^4
     omega
   have hr : [e,f] <+ primes :=
     (List.sublist_append_right [a,b,c,d] [e,f]).trans hsub
@@ -6713,27 +6713,27 @@ theorem not_six_of_pair_queries {index : Index} (hcover : Covers index)
       · simp [lt_trans hde hef])
   have hrmem : [e,f] ∈ ((primes.filter fun q => decide (d < q)).sublistsLen 2) :=
     List.mem_sublistsLen.mpr ⟨hright, by simp⟩
-  have hused : d^4 + sumFourth [e,f] ≤ target := by
-    simp [sumFourth, target]; omega
-  have hremaining : target - (d^4 + sumFourth [e,f]) = a^4 + b^4 + c^4 := by
-    simp [sumFourth, target]; omega
-  have hrmem' : a^4 + b^4 + c^4 ∈ rightResiduals d := by
-    unfold rightResiduals
+  have hused : d^4 + qR        [e,f] ≤ target := by
+    simp [qR, target]; omega
+  have hremaining : target - (d^4 + qR        [e,f]) = a^4 + b^4 + c^4 := by
+    simp [qR, target]; omega
+  have hrmem' : a^4 + b^4 + c^4 ∈ qd             d := by
+    unfold qd
     exact List.mem_filterMap.mpr
-      ⟨[e,f], hrmem, by simp [acceptedComplement, hused, hremaining, hlo3, hhi3]⟩
+      ⟨[e,f], hrmem, by simp [qy, hused, hremaining, hlo3, hhi3]⟩
   let ch : Choice := ⟨c, c^4, maxPair c⟩
   have hchoice : ch ∈ choices d := by
     exact List.mem_map.mpr ⟨c, List.mem_filter.mpr ⟨hcp, by simp [hcd, hcap]⟩, rfl⟩
   have hlo : c^4 + minPair ≤ a^4 + b^4 + c^4 := by omega
   have hhi : a^4 + b^4 + c^4 ≤ c^4 + maxPair c := by omega
   have hdiff : a^4 + b^4 + c^4 - c^4 = a^4 + b^4 := by omega
-  have hq : (a^4 + b^4, c) ∈ queriesFor d := by
-    unfold queriesFor
+  have hq : (a^4 + b^4, c) ∈ qx         d := by
+    unfold qx
     exact List.mem_flatMap.mpr ⟨a^4 + b^4 + c^4, hrmem',
-      List.mem_filterMap.mpr ⟨ch, hchoice, by simp [candidateQuery, ch, hlo, hhi, hdiff]⟩⟩
-  have hnopair : Bool.not (pairPossible index (a^4 + b^4) c) = true :=
+      List.mem_filterMap.mpr ⟨ch, hchoice, by simp [qs, ch, hlo, hhi, hdiff]⟩⟩
+  have hnopair : Bool.not (zB index (a^4 + b^4) c) = true :=
     List.all_eq_true.mp (hcheck d hd) _ hq
-  have hyespair : pairPossible index (a^4 + b^4) c = true := by
+  have hyespair : zB           index (a^4 + b^4) c = true := by
     apply List.any_eq_true.mpr
     refine ⟨(a^4 + b^4, b), hcover a ha b hb hab (lt_of_lt_of_le hbc hcap), ?_⟩
     simp [hbc]
@@ -6743,17 +6743,17 @@ end A121571Six.PairReduction
 
 namespace A121571Six.PairReduction
 
-private def unpackPairs : ℕ → ℕ → List Key
+private def zP : ℕ → ℕ → List Key
   | 0, _ => []
   | fuel + 1, packed =>
       if packed = 0 then []
       else
         let u := packed % 1024
         let v := (packed / 1024) % 1024
-        (u^4 + v^4, v) :: unpackPairs fuel (packed / 1048576)
+        (u^4 + v^4, v) :: zP fuel (packed / 1048576)
 
 private abbrev b := Index.branch
-private def l (packed : ℕ) : Index := .leaf (unpackPairs 7 packed)
+private def l (packed : ℕ) : Index := .leaf (zP 7 packed)
 
 set_option maxRecDepth 4000 in
 private def t0 : Index :=
@@ -9495,7 +9495,7 @@ private def t31 : Index :=
 (b 4092 (l 540198358189)
 (l 471562687525))))))))
 
-def compactIndex : Index :=
+def qB : Index :=
   (Index.branch 2015 (Index.branch 987 (Index.branch 494 (Index.branch 253 (Index.branch 122 t0
 t1)
 (Index.branch 373 t2
@@ -9534,1055 +9534,1055 @@ end A121571Six.PairReduction
 namespace A121571Six.PairReduction
 
 set_option maxRecDepth 20000 in
-private theorem c7 : coverSecond compactIndex 7 = true := by decide +kernel
+private theorem c7 : qF          qB           7 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c11 : coverSecond compactIndex 11 = true := by decide +kernel
+private theorem c11 : qF          qB           11 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c13 : coverSecond compactIndex 13 = true := by decide +kernel
+private theorem c13 : qF          qB           13 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c17 : coverSecond compactIndex 17 = true := by decide +kernel
+private theorem c17 : qF          qB           17 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c19 : coverSecond compactIndex 19 = true := by decide +kernel
+private theorem c19 : qF          qB           19 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c23 : coverSecond compactIndex 23 = true := by decide +kernel
+private theorem c23 : qF          qB           23 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c29 : coverSecond compactIndex 29 = true := by decide +kernel
+private theorem c29 : qF          qB           29 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c31 : coverSecond compactIndex 31 = true := by decide +kernel
+private theorem c31 : qF          qB           31 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c37 : coverSecond compactIndex 37 = true := by decide +kernel
+private theorem c37 : qF          qB           37 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c41 : coverSecond compactIndex 41 = true := by decide +kernel
+private theorem c41 : qF          qB           41 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c43 : coverSecond compactIndex 43 = true := by decide +kernel
+private theorem c43 : qF          qB           43 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c47 : coverSecond compactIndex 47 = true := by decide +kernel
+private theorem c47 : qF          qB           47 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c53 : coverSecond compactIndex 53 = true := by decide +kernel
+private theorem c53 : qF          qB           53 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c59 : coverSecond compactIndex 59 = true := by decide +kernel
+private theorem c59 : qF          qB           59 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c61 : coverSecond compactIndex 61 = true := by decide +kernel
+private theorem c61 : qF          qB           61 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c67 : coverSecond compactIndex 67 = true := by decide +kernel
+private theorem c67 : qF          qB           67 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c71 : coverSecond compactIndex 71 = true := by decide +kernel
+private theorem c71 : qF          qB           71 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c73 : coverSecond compactIndex 73 = true := by decide +kernel
+private theorem c73 : qF          qB           73 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c79 : coverSecond compactIndex 79 = true := by decide +kernel
+private theorem c79 : qF          qB           79 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c83 : coverSecond compactIndex 83 = true := by decide +kernel
+private theorem c83 : qF          qB           83 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c89 : coverSecond compactIndex 89 = true := by decide +kernel
+private theorem c89 : qF          qB           89 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c97 : coverSecond compactIndex 97 = true := by decide +kernel
+private theorem c97 : qF          qB           97 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c101 : coverSecond compactIndex 101 = true := by decide +kernel
+private theorem c101 : qF          qB           101 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c103 : coverSecond compactIndex 103 = true := by decide +kernel
+private theorem c103 : qF          qB           103 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c107 : coverSecond compactIndex 107 = true := by decide +kernel
+private theorem c107 : qF          qB           107 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c109 : coverSecond compactIndex 109 = true := by decide +kernel
+private theorem c109 : qF          qB           109 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c113 : coverSecond compactIndex 113 = true := by decide +kernel
+private theorem c113 : qF          qB           113 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c127 : coverSecond compactIndex 127 = true := by decide +kernel
+private theorem c127 : qF          qB           127 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c131 : coverSecond compactIndex 131 = true := by decide +kernel
+private theorem c131 : qF          qB           131 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c137 : coverSecond compactIndex 137 = true := by decide +kernel
+private theorem c137 : qF          qB           137 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c139 : coverSecond compactIndex 139 = true := by decide +kernel
+private theorem c139 : qF          qB           139 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c149 : coverSecond compactIndex 149 = true := by decide +kernel
+private theorem c149 : qF          qB           149 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c151 : coverSecond compactIndex 151 = true := by decide +kernel
+private theorem c151 : qF          qB           151 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c157 : coverSecond compactIndex 157 = true := by decide +kernel
+private theorem c157 : qF          qB           157 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c163 : coverSecond compactIndex 163 = true := by decide +kernel
+private theorem c163 : qF          qB           163 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c167 : coverSecond compactIndex 167 = true := by decide +kernel
+private theorem c167 : qF          qB           167 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c173 : coverSecond compactIndex 173 = true := by decide +kernel
+private theorem c173 : qF          qB           173 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c179 : coverSecond compactIndex 179 = true := by decide +kernel
+private theorem c179 : qF          qB           179 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c181 : coverSecond compactIndex 181 = true := by decide +kernel
+private theorem c181 : qF          qB           181 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c191 : coverSecond compactIndex 191 = true := by decide +kernel
+private theorem c191 : qF          qB           191 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c193 : coverSecond compactIndex 193 = true := by decide +kernel
+private theorem c193 : qF          qB           193 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c197 : coverSecond compactIndex 197 = true := by decide +kernel
+private theorem c197 : qF          qB           197 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c199 : coverSecond compactIndex 199 = true := by decide +kernel
+private theorem c199 : qF          qB           199 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c211 : coverSecond compactIndex 211 = true := by decide +kernel
+private theorem c211 : qF          qB           211 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c223 : coverSecond compactIndex 223 = true := by decide +kernel
+private theorem c223 : qF          qB           223 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c227 : coverSecond compactIndex 227 = true := by decide +kernel
+private theorem c227 : qF          qB           227 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c229 : coverSecond compactIndex 229 = true := by decide +kernel
+private theorem c229 : qF          qB           229 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c233 : coverSecond compactIndex 233 = true := by decide +kernel
+private theorem c233 : qF          qB           233 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c239 : coverSecond compactIndex 239 = true := by decide +kernel
+private theorem c239 : qF          qB           239 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c241 : coverSecond compactIndex 241 = true := by decide +kernel
+private theorem c241 : qF          qB           241 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c251 : coverSecond compactIndex 251 = true := by decide +kernel
+private theorem c251 : qF          qB           251 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c257 : coverSecond compactIndex 257 = true := by decide +kernel
+private theorem c257 : qF          qB           257 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c263 : coverSecond compactIndex 263 = true := by decide +kernel
+private theorem c263 : qF          qB           263 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c269 : coverSecond compactIndex 269 = true := by decide +kernel
+private theorem c269 : qF          qB           269 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c271 : coverSecond compactIndex 271 = true := by decide +kernel
+private theorem c271 : qF          qB           271 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c277 : coverSecond compactIndex 277 = true := by decide +kernel
+private theorem c277 : qF          qB           277 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c281 : coverSecond compactIndex 281 = true := by decide +kernel
+private theorem c281 : qF          qB           281 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c283 : coverSecond compactIndex 283 = true := by decide +kernel
+private theorem c283 : qF          qB           283 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c293 : coverSecond compactIndex 293 = true := by decide +kernel
+private theorem c293 : qF          qB           293 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c307 : coverSecond compactIndex 307 = true := by decide +kernel
+private theorem c307 : qF          qB           307 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c311 : coverSecond compactIndex 311 = true := by decide +kernel
+private theorem c311 : qF          qB           311 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c313 : coverSecond compactIndex 313 = true := by decide +kernel
+private theorem c313 : qF          qB           313 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c317 : coverSecond compactIndex 317 = true := by decide +kernel
+private theorem c317 : qF          qB           317 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c331 : coverSecond compactIndex 331 = true := by decide +kernel
+private theorem c331 : qF          qB           331 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c337 : coverSecond compactIndex 337 = true := by decide +kernel
+private theorem c337 : qF          qB           337 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c347 : coverSecond compactIndex 347 = true := by decide +kernel
+private theorem c347 : qF          qB           347 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c349 : coverSecond compactIndex 349 = true := by decide +kernel
+private theorem c349 : qF          qB           349 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c353 : coverSecond compactIndex 353 = true := by decide +kernel
+private theorem c353 : qF          qB           353 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c359 : coverSecond compactIndex 359 = true := by decide +kernel
+private theorem c359 : qF          qB           359 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c367 : coverSecond compactIndex 367 = true := by decide +kernel
+private theorem c367 : qF          qB           367 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c373 : coverSecond compactIndex 373 = true := by decide +kernel
+private theorem c373 : qF          qB           373 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c379 : coverSecond compactIndex 379 = true := by decide +kernel
+private theorem c379 : qF          qB           379 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c383 : coverSecond compactIndex 383 = true := by decide +kernel
+private theorem c383 : qF          qB           383 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c389 : coverSecond compactIndex 389 = true := by decide +kernel
+private theorem c389 : qF          qB           389 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c397 : coverSecond compactIndex 397 = true := by decide +kernel
+private theorem c397 : qF          qB           397 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c401 : coverSecond compactIndex 401 = true := by decide +kernel
+private theorem c401 : qF          qB           401 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c409 : coverSecond compactIndex 409 = true := by decide +kernel
+private theorem c409 : qF          qB           409 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c419 : coverSecond compactIndex 419 = true := by decide +kernel
+private theorem c419 : qF          qB           419 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c421 : coverSecond compactIndex 421 = true := by decide +kernel
+private theorem c421 : qF          qB           421 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c431 : coverSecond compactIndex 431 = true := by decide +kernel
+private theorem c431 : qF          qB           431 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c433 : coverSecond compactIndex 433 = true := by decide +kernel
+private theorem c433 : qF          qB           433 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c439 : coverSecond compactIndex 439 = true := by decide +kernel
+private theorem c439 : qF          qB           439 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c443 : coverSecond compactIndex 443 = true := by decide +kernel
+private theorem c443 : qF          qB           443 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c449 : coverSecond compactIndex 449 = true := by decide +kernel
+private theorem c449 : qF          qB           449 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c457 : coverSecond compactIndex 457 = true := by decide +kernel
+private theorem c457 : qF          qB           457 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c461 : coverSecond compactIndex 461 = true := by decide +kernel
+private theorem c461 : qF          qB           461 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c463 : coverSecond compactIndex 463 = true := by decide +kernel
+private theorem c463 : qF          qB           463 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c467 : coverSecond compactIndex 467 = true := by decide +kernel
+private theorem c467 : qF          qB           467 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c479 : coverSecond compactIndex 479 = true := by decide +kernel
+private theorem c479 : qF          qB           479 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c487 : coverSecond compactIndex 487 = true := by decide +kernel
+private theorem c487 : qF          qB           487 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c491 : coverSecond compactIndex 491 = true := by decide +kernel
+private theorem c491 : qF          qB           491 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c499 : coverSecond compactIndex 499 = true := by decide +kernel
+private theorem c499 : qF          qB           499 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c503 : coverSecond compactIndex 503 = true := by decide +kernel
+private theorem c503 : qF          qB           503 = true := by decide +kernel
 
 set_option maxRecDepth 20000 in
-private theorem c509 : coverSecond compactIndex 509 = true := by decide +kernel
+private theorem c509 : qF          qB           509 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p7 : checkPivot compactIndex 7 = true := by decide +kernel
+private theorem p7 : qC         qB           7 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p11 : checkPivot compactIndex 11 = true := by decide +kernel
+private theorem p11 : qC         qB           11 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p13 : checkPivot compactIndex 13 = true := by decide +kernel
+private theorem p13 : qC         qB           13 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p17 : checkPivot compactIndex 17 = true := by decide +kernel
+private theorem p17 : qC         qB           17 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p19 : checkPivot compactIndex 19 = true := by decide +kernel
+private theorem p19 : qC         qB           19 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p23 : checkPivot compactIndex 23 = true := by decide +kernel
+private theorem p23 : qC         qB           23 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p29 : checkPivot compactIndex 29 = true := by decide +kernel
+private theorem p29 : qC         qB           29 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p31 : checkPivot compactIndex 31 = true := by decide +kernel
+private theorem p31 : qC         qB           31 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p37 : checkPivot compactIndex 37 = true := by decide +kernel
+private theorem p37 : qC         qB           37 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p41 : checkPivot compactIndex 41 = true := by decide +kernel
+private theorem p41 : qC         qB           41 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p43 : checkPivot compactIndex 43 = true := by decide +kernel
+private theorem p43 : qC         qB           43 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p47 : checkPivot compactIndex 47 = true := by decide +kernel
+private theorem p47 : qC         qB           47 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p53 : checkPivot compactIndex 53 = true := by decide +kernel
+private theorem p53 : qC         qB           53 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p59 : checkPivot compactIndex 59 = true := by decide +kernel
+private theorem p59 : qC         qB           59 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p61 : checkPivot compactIndex 61 = true := by decide +kernel
+private theorem p61 : qC         qB           61 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p67 : checkPivot compactIndex 67 = true := by decide +kernel
+private theorem p67 : qC         qB           67 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p71 : checkPivot compactIndex 71 = true := by decide +kernel
+private theorem p71 : qC         qB           71 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p73 : checkPivot compactIndex 73 = true := by decide +kernel
+private theorem p73 : qC         qB           73 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p79 : checkPivot compactIndex 79 = true := by decide +kernel
+private theorem p79 : qC         qB           79 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p83 : checkPivot compactIndex 83 = true := by decide +kernel
+private theorem p83 : qC         qB           83 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p89 : checkPivot compactIndex 89 = true := by decide +kernel
+private theorem p89 : qC         qB           89 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p97 : checkPivot compactIndex 97 = true := by decide +kernel
+private theorem p97 : qC         qB           97 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p101 : checkPivot compactIndex 101 = true := by decide +kernel
+private theorem p101 : qC         qB           101 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p103 : checkPivot compactIndex 103 = true := by decide +kernel
+private theorem p103 : qC         qB           103 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p107 : checkPivot compactIndex 107 = true := by decide +kernel
+private theorem p107 : qC         qB           107 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p109 : checkPivot compactIndex 109 = true := by decide +kernel
+private theorem p109 : qC         qB           109 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p113 : checkPivot compactIndex 113 = true := by decide +kernel
+private theorem p113 : qC         qB           113 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p127 : checkPivot compactIndex 127 = true := by decide +kernel
+private theorem p127 : qC         qB           127 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p131 : checkPivot compactIndex 131 = true := by decide +kernel
+private theorem p131 : qC         qB           131 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p137 : checkPivot compactIndex 137 = true := by decide +kernel
+private theorem p137 : qC         qB           137 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p139 : checkPivot compactIndex 139 = true := by decide +kernel
+private theorem p139 : qC         qB           139 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p149 : checkPivot compactIndex 149 = true := by decide +kernel
+private theorem p149 : qC         qB           149 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p151 : checkPivot compactIndex 151 = true := by decide +kernel
+private theorem p151 : qC         qB           151 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p157 : checkPivot compactIndex 157 = true := by decide +kernel
+private theorem p157 : qC         qB           157 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p163 : checkPivot compactIndex 163 = true := by decide +kernel
+private theorem p163 : qC         qB           163 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p167 : checkPivot compactIndex 167 = true := by decide +kernel
+private theorem p167 : qC         qB           167 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p173 : checkPivot compactIndex 173 = true := by decide +kernel
+private theorem p173 : qC         qB           173 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p179 : checkPivot compactIndex 179 = true := by decide +kernel
+private theorem p179 : qC         qB           179 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p181 : checkPivot compactIndex 181 = true := by decide +kernel
+private theorem p181 : qC         qB           181 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p191 : checkPivot compactIndex 191 = true := by decide +kernel
+private theorem p191 : qC         qB           191 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p193 : checkPivot compactIndex 193 = true := by decide +kernel
+private theorem p193 : qC         qB           193 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p197 : checkPivot compactIndex 197 = true := by decide +kernel
+private theorem p197 : qC         qB           197 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p199 : checkPivot compactIndex 199 = true := by decide +kernel
+private theorem p199 : qC         qB           199 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p211 : checkPivot compactIndex 211 = true := by decide +kernel
+private theorem p211 : qC         qB           211 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p223 : checkPivot compactIndex 223 = true := by decide +kernel
+private theorem p223 : qC         qB           223 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p227 : checkPivot compactIndex 227 = true := by decide +kernel
+private theorem p227 : qC         qB           227 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p229 : checkPivot compactIndex 229 = true := by decide +kernel
+private theorem p229 : qC         qB           229 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p233 : checkPivot compactIndex 233 = true := by decide +kernel
+private theorem p233 : qC         qB           233 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p239 : checkPivot compactIndex 239 = true := by decide +kernel
+private theorem p239 : qC         qB           239 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p241 : checkPivot compactIndex 241 = true := by decide +kernel
+private theorem p241 : qC         qB           241 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p251 : checkPivot compactIndex 251 = true := by decide +kernel
+private theorem p251 : qC         qB           251 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p257 : checkPivot compactIndex 257 = true := by decide +kernel
+private theorem p257 : qC         qB           257 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p263 : checkPivot compactIndex 263 = true := by decide +kernel
+private theorem p263 : qC         qB           263 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p269 : checkPivot compactIndex 269 = true := by decide +kernel
+private theorem p269 : qC         qB           269 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p271 : checkPivot compactIndex 271 = true := by decide +kernel
+private theorem p271 : qC         qB           271 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p277 : checkPivot compactIndex 277 = true := by decide +kernel
+private theorem p277 : qC         qB           277 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p281 : checkPivot compactIndex 281 = true := by decide +kernel
+private theorem p281 : qC         qB           281 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p283 : checkPivot compactIndex 283 = true := by decide +kernel
+private theorem p283 : qC         qB           283 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p293 : checkPivot compactIndex 293 = true := by decide +kernel
+private theorem p293 : qC         qB           293 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p307 : checkPivot compactIndex 307 = true := by decide +kernel
+private theorem p307 : qC         qB           307 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p311 : checkPivot compactIndex 311 = true := by decide +kernel
+private theorem p311 : qC         qB           311 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p313 : checkPivot compactIndex 313 = true := by decide +kernel
+private theorem p313 : qC         qB           313 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p317 : checkPivot compactIndex 317 = true := by decide +kernel
+private theorem p317 : qC         qB           317 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p331 : checkPivot compactIndex 331 = true := by decide +kernel
+private theorem p331 : qC         qB           331 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p337 : checkPivot compactIndex 337 = true := by decide +kernel
+private theorem p337 : qC         qB           337 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p347 : checkPivot compactIndex 347 = true := by decide +kernel
+private theorem p347 : qC         qB           347 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p349 : checkPivot compactIndex 349 = true := by decide +kernel
+private theorem p349 : qC         qB           349 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p353 : checkPivot compactIndex 353 = true := by decide +kernel
+private theorem p353 : qC         qB           353 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p359 : checkPivot compactIndex 359 = true := by decide +kernel
+private theorem p359 : qC         qB           359 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p367 : checkPivot compactIndex 367 = true := by decide +kernel
+private theorem p367 : qC         qB           367 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p373 : checkPivot compactIndex 373 = true := by decide +kernel
+private theorem p373 : qC         qB           373 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p379 : checkPivot compactIndex 379 = true := by decide +kernel
+private theorem p379 : qC         qB           379 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p383 : checkPivot compactIndex 383 = true := by decide +kernel
+private theorem p383 : qC         qB           383 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p389 : checkPivot compactIndex 389 = true := by decide +kernel
+private theorem p389 : qC         qB           389 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p397 : checkPivot compactIndex 397 = true := by decide +kernel
+private theorem p397 : qC         qB           397 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p401 : checkPivot compactIndex 401 = true := by decide +kernel
+private theorem p401 : qC         qB           401 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p409 : checkPivot compactIndex 409 = true := by decide +kernel
+private theorem p409 : qC         qB           409 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p419 : checkPivot compactIndex 419 = true := by decide +kernel
+private theorem p419 : qC         qB           419 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p421 : checkPivot compactIndex 421 = true := by decide +kernel
+private theorem p421 : qC         qB           421 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p431 : checkPivot compactIndex 431 = true := by decide +kernel
+private theorem p431 : qC         qB           431 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p433 : checkPivot compactIndex 433 = true := by decide +kernel
+private theorem p433 : qC         qB           433 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p439 : checkPivot compactIndex 439 = true := by decide +kernel
+private theorem p439 : qC         qB           439 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p443 : checkPivot compactIndex 443 = true := by decide +kernel
+private theorem p443 : qC         qB           443 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p449 : checkPivot compactIndex 449 = true := by decide +kernel
+private theorem p449 : qC         qB           449 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p457 : checkPivot compactIndex 457 = true := by decide +kernel
+private theorem p457 : qC         qB           457 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p461 : checkPivot compactIndex 461 = true := by decide +kernel
+private theorem p461 : qC         qB           461 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p463 : checkPivot compactIndex 463 = true := by decide +kernel
+private theorem p463 : qC         qB           463 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p467 : checkPivot compactIndex 467 = true := by decide +kernel
+private theorem p467 : qC         qB           467 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p479 : checkPivot compactIndex 479 = true := by decide +kernel
+private theorem p479 : qC         qB           479 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p487 : checkPivot compactIndex 487 = true := by decide +kernel
+private theorem p487 : qC         qB           487 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p491 : checkPivot compactIndex 491 = true := by decide +kernel
+private theorem p491 : qC         qB           491 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p499 : checkPivot compactIndex 499 = true := by decide +kernel
+private theorem p499 : qC         qB           499 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p503 : checkPivot compactIndex 503 = true := by decide +kernel
+private theorem p503 : qC         qB           503 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p509 : checkPivot compactIndex 509 = true := by decide +kernel
+private theorem p509 : qC         qB           509 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p521 : checkPivot compactIndex 521 = true := by decide +kernel
+private theorem p521 : qC         qB           521 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p523 : checkPivot compactIndex 523 = true := by decide +kernel
+private theorem p523 : qC         qB           523 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p541 : checkPivot compactIndex 541 = true := by decide +kernel
+private theorem p541 : qC         qB           541 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p547 : checkPivot compactIndex 547 = true := by decide +kernel
+private theorem p547 : qC         qB           547 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p557 : checkPivot compactIndex 557 = true := by decide +kernel
+private theorem p557 : qC         qB           557 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p563 : checkPivot compactIndex 563 = true := by decide +kernel
+private theorem p563 : qC         qB           563 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p569 : checkPivot compactIndex 569 = true := by decide +kernel
+private theorem p569 : qC         qB           569 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p571 : checkPivot compactIndex 571 = true := by decide +kernel
+private theorem p571 : qC         qB           571 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p577 : checkPivot compactIndex 577 = true := by decide +kernel
+private theorem p577 : qC         qB           577 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p587 : checkPivot compactIndex 587 = true := by decide +kernel
+private theorem p587 : qC         qB           587 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p593 : checkPivot compactIndex 593 = true := by decide +kernel
+private theorem p593 : qC         qB           593 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p599 : checkPivot compactIndex 599 = true := by decide +kernel
+private theorem p599 : qC         qB           599 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p601 : checkPivot compactIndex 601 = true := by decide +kernel
+private theorem p601 : qC         qB           601 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p607 : checkPivot compactIndex 607 = true := by decide +kernel
+private theorem p607 : qC         qB           607 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p613 : checkPivot compactIndex 613 = true := by decide +kernel
+private theorem p613 : qC         qB           613 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p617 : checkPivot compactIndex 617 = true := by decide +kernel
+private theorem p617 : qC         qB           617 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p619 : checkPivot compactIndex 619 = true := by decide +kernel
+private theorem p619 : qC         qB           619 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p631 : checkPivot compactIndex 631 = true := by decide +kernel
+private theorem p631 : qC         qB           631 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p641 : checkPivot compactIndex 641 = true := by decide +kernel
+private theorem p641 : qC         qB           641 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p643 : checkPivot compactIndex 643 = true := by decide +kernel
+private theorem p643 : qC         qB           643 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p647 : checkPivot compactIndex 647 = true := by decide +kernel
+private theorem p647 : qC         qB           647 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p653 : checkPivot compactIndex 653 = true := by decide +kernel
+private theorem p653 : qC         qB           653 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p659 : checkPivot compactIndex 659 = true := by decide +kernel
+private theorem p659 : qC         qB           659 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p661 : checkPivot compactIndex 661 = true := by decide +kernel
+private theorem p661 : qC         qB           661 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p673 : checkPivot compactIndex 673 = true := by decide +kernel
+private theorem p673 : qC         qB           673 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p677 : checkPivot compactIndex 677 = true := by decide +kernel
+private theorem p677 : qC         qB           677 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p683 : checkPivot compactIndex 683 = true := by decide +kernel
+private theorem p683 : qC         qB           683 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p691 : checkPivot compactIndex 691 = true := by decide +kernel
+private theorem p691 : qC         qB           691 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p701 : checkPivot compactIndex 701 = true := by decide +kernel
+private theorem p701 : qC         qB           701 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p709 : checkPivot compactIndex 709 = true := by decide +kernel
+private theorem p709 : qC         qB           709 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p719 : checkPivot compactIndex 719 = true := by decide +kernel
+private theorem p719 : qC         qB           719 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p727 : checkPivot compactIndex 727 = true := by decide +kernel
+private theorem p727 : qC         qB           727 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p733 : checkPivot compactIndex 733 = true := by decide +kernel
+private theorem p733 : qC         qB           733 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p739 : checkPivot compactIndex 739 = true := by decide +kernel
+private theorem p739 : qC         qB           739 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p743 : checkPivot compactIndex 743 = true := by decide +kernel
+private theorem p743 : qC         qB           743 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p751 : checkPivot compactIndex 751 = true := by decide +kernel
+private theorem p751 : qC         qB           751 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p757 : checkPivot compactIndex 757 = true := by decide +kernel
+private theorem p757 : qC         qB           757 = true := by decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 0 in
-private theorem p761 : checkPivot compactIndex 761 = true := by decide +kernel
+private theorem p761 : qC         qB           761 = true := by decide +kernel
 
-private theorem checkedCons {f : ℕ → Bool} {x : ℕ} {xs : List ℕ}
+private theorem qA {f : ℕ → Bool} {x : ℕ} {xs : List ℕ}
     (hx : f x = true) (hxs : xs.all f = true) : (x :: xs).all f = true := by
   simp [hx, hxs]
 
 set_option maxRecDepth 20000 in
 private theorem allCompactCover :
-    (primes.filter (fun p => decide (p < 521))).all (coverSecond compactIndex) = true :=
-  checkedCons c7 (
-  checkedCons c11 (
-  checkedCons c13 (
-  checkedCons c17 (
-  checkedCons c19 (
-  checkedCons c23 (
-  checkedCons c29 (
-  checkedCons c31 (
-  checkedCons c37 (
-  checkedCons c41 (
-  checkedCons c43 (
-  checkedCons c47 (
-  checkedCons c53 (
-  checkedCons c59 (
-  checkedCons c61 (
-  checkedCons c67 (
-  checkedCons c71 (
-  checkedCons c73 (
-  checkedCons c79 (
-  checkedCons c83 (
-  checkedCons c89 (
-  checkedCons c97 (
-  checkedCons c101 (
-  checkedCons c103 (
-  checkedCons c107 (
-  checkedCons c109 (
-  checkedCons c113 (
-  checkedCons c127 (
-  checkedCons c131 (
-  checkedCons c137 (
-  checkedCons c139 (
-  checkedCons c149 (
-  checkedCons c151 (
-  checkedCons c157 (
-  checkedCons c163 (
-  checkedCons c167 (
-  checkedCons c173 (
-  checkedCons c179 (
-  checkedCons c181 (
-  checkedCons c191 (
-  checkedCons c193 (
-  checkedCons c197 (
-  checkedCons c199 (
-  checkedCons c211 (
-  checkedCons c223 (
-  checkedCons c227 (
-  checkedCons c229 (
-  checkedCons c233 (
-  checkedCons c239 (
-  checkedCons c241 (
-  checkedCons c251 (
-  checkedCons c257 (
-  checkedCons c263 (
-  checkedCons c269 (
-  checkedCons c271 (
-  checkedCons c277 (
-  checkedCons c281 (
-  checkedCons c283 (
-  checkedCons c293 (
-  checkedCons c307 (
-  checkedCons c311 (
-  checkedCons c313 (
-  checkedCons c317 (
-  checkedCons c331 (
-  checkedCons c337 (
-  checkedCons c347 (
-  checkedCons c349 (
-  checkedCons c353 (
-  checkedCons c359 (
-  checkedCons c367 (
-  checkedCons c373 (
-  checkedCons c379 (
-  checkedCons c383 (
-  checkedCons c389 (
-  checkedCons c397 (
-  checkedCons c401 (
-  checkedCons c409 (
-  checkedCons c419 (
-  checkedCons c421 (
-  checkedCons c431 (
-  checkedCons c433 (
-  checkedCons c439 (
-  checkedCons c443 (
-  checkedCons c449 (
-  checkedCons c457 (
-  checkedCons c461 (
-  checkedCons c463 (
-  checkedCons c467 (
-  checkedCons c479 (
-  checkedCons c487 (
-  checkedCons c491 (
-  checkedCons c499 (
-  checkedCons c503 (
-  checkedCons c509 (
-  (rfl : ([] : List ℕ).all (coverSecond compactIndex) = true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (primes.filter (fun p => decide (p < 521))).all (qF qB) = true :=
+  qA c7 (
+  qA c11 (
+  qA c13 (
+  qA c17 (
+  qA c19 (
+  qA c23 (
+  qA c29 (
+  qA c31 (
+  qA c37 (
+  qA c41 (
+  qA c43 (
+  qA c47 (
+  qA c53 (
+  qA c59 (
+  qA c61 (
+  qA c67 (
+  qA c71 (
+  qA c73 (
+  qA c79 (
+  qA c83 (
+  qA c89 (
+  qA c97 (
+  qA c101 (
+  qA c103 (
+  qA c107 (
+  qA c109 (
+  qA c113 (
+  qA c127 (
+  qA c131 (
+  qA c137 (
+  qA c139 (
+  qA c149 (
+  qA c151 (
+  qA c157 (
+  qA c163 (
+  qA c167 (
+  qA c173 (
+  qA c179 (
+  qA c181 (
+  qA c191 (
+  qA c193 (
+  qA c197 (
+  qA c199 (
+  qA c211 (
+  qA c223 (
+  qA c227 (
+  qA c229 (
+  qA c233 (
+  qA c239 (
+  qA c241 (
+  qA c251 (
+  qA c257 (
+  qA c263 (
+  qA c269 (
+  qA c271 (
+  qA c277 (
+  qA c281 (
+  qA c283 (
+  qA c293 (
+  qA c307 (
+  qA c311 (
+  qA c313 (
+  qA c317 (
+  qA c331 (
+  qA c337 (
+  qA c347 (
+  qA c349 (
+  qA c353 (
+  qA c359 (
+  qA c367 (
+  qA c373 (
+  qA c379 (
+  qA c383 (
+  qA c389 (
+  qA c397 (
+  qA c401 (
+  qA c409 (
+  qA c419 (
+  qA c421 (
+  qA c431 (
+  qA c433 (
+  qA c439 (
+  qA c443 (
+  qA c449 (
+  qA c457 (
+  qA c461 (
+  qA c463 (
+  qA c467 (
+  qA c479 (
+  qA c487 (
+  qA c491 (
+  qA c499 (
+  qA c503 (
+  qA c509 (
+  (rfl : ([] : List ℕ).all (qF qB) = true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
 set_option maxRecDepth 20000 in
-private theorem allCompactPivot : primes.all (checkPivot compactIndex) = true :=
-  checkedCons p7 (
-  checkedCons p11 (
-  checkedCons p13 (
-  checkedCons p17 (
-  checkedCons p19 (
-  checkedCons p23 (
-  checkedCons p29 (
-  checkedCons p31 (
-  checkedCons p37 (
-  checkedCons p41 (
-  checkedCons p43 (
-  checkedCons p47 (
-  checkedCons p53 (
-  checkedCons p59 (
-  checkedCons p61 (
-  checkedCons p67 (
-  checkedCons p71 (
-  checkedCons p73 (
-  checkedCons p79 (
-  checkedCons p83 (
-  checkedCons p89 (
-  checkedCons p97 (
-  checkedCons p101 (
-  checkedCons p103 (
-  checkedCons p107 (
-  checkedCons p109 (
-  checkedCons p113 (
-  checkedCons p127 (
-  checkedCons p131 (
-  checkedCons p137 (
-  checkedCons p139 (
-  checkedCons p149 (
-  checkedCons p151 (
-  checkedCons p157 (
-  checkedCons p163 (
-  checkedCons p167 (
-  checkedCons p173 (
-  checkedCons p179 (
-  checkedCons p181 (
-  checkedCons p191 (
-  checkedCons p193 (
-  checkedCons p197 (
-  checkedCons p199 (
-  checkedCons p211 (
-  checkedCons p223 (
-  checkedCons p227 (
-  checkedCons p229 (
-  checkedCons p233 (
-  checkedCons p239 (
-  checkedCons p241 (
-  checkedCons p251 (
-  checkedCons p257 (
-  checkedCons p263 (
-  checkedCons p269 (
-  checkedCons p271 (
-  checkedCons p277 (
-  checkedCons p281 (
-  checkedCons p283 (
-  checkedCons p293 (
-  checkedCons p307 (
-  checkedCons p311 (
-  checkedCons p313 (
-  checkedCons p317 (
-  checkedCons p331 (
-  checkedCons p337 (
-  checkedCons p347 (
-  checkedCons p349 (
-  checkedCons p353 (
-  checkedCons p359 (
-  checkedCons p367 (
-  checkedCons p373 (
-  checkedCons p379 (
-  checkedCons p383 (
-  checkedCons p389 (
-  checkedCons p397 (
-  checkedCons p401 (
-  checkedCons p409 (
-  checkedCons p419 (
-  checkedCons p421 (
-  checkedCons p431 (
-  checkedCons p433 (
-  checkedCons p439 (
-  checkedCons p443 (
-  checkedCons p449 (
-  checkedCons p457 (
-  checkedCons p461 (
-  checkedCons p463 (
-  checkedCons p467 (
-  checkedCons p479 (
-  checkedCons p487 (
-  checkedCons p491 (
-  checkedCons p499 (
-  checkedCons p503 (
-  checkedCons p509 (
-  checkedCons p521 (
-  checkedCons p523 (
-  checkedCons p541 (
-  checkedCons p547 (
-  checkedCons p557 (
-  checkedCons p563 (
-  checkedCons p569 (
-  checkedCons p571 (
-  checkedCons p577 (
-  checkedCons p587 (
-  checkedCons p593 (
-  checkedCons p599 (
-  checkedCons p601 (
-  checkedCons p607 (
-  checkedCons p613 (
-  checkedCons p617 (
-  checkedCons p619 (
-  checkedCons p631 (
-  checkedCons p641 (
-  checkedCons p643 (
-  checkedCons p647 (
-  checkedCons p653 (
-  checkedCons p659 (
-  checkedCons p661 (
-  checkedCons p673 (
-  checkedCons p677 (
-  checkedCons p683 (
-  checkedCons p691 (
-  checkedCons p701 (
-  checkedCons p709 (
-  checkedCons p719 (
-  checkedCons p727 (
-  checkedCons p733 (
-  checkedCons p739 (
-  checkedCons p743 (
-  checkedCons p751 (
-  checkedCons p757 (
-  checkedCons p761 (
-  (rfl : ([] : List ℕ).all (checkPivot compactIndex) = true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private theorem allCompactPivot : primes.all (qC qB) = true :=
+  qA p7 (
+  qA p11 (
+  qA p13 (
+  qA p17 (
+  qA p19 (
+  qA p23 (
+  qA p29 (
+  qA p31 (
+  qA p37 (
+  qA p41 (
+  qA p43 (
+  qA p47 (
+  qA p53 (
+  qA p59 (
+  qA p61 (
+  qA p67 (
+  qA p71 (
+  qA p73 (
+  qA p79 (
+  qA p83 (
+  qA p89 (
+  qA p97 (
+  qA p101 (
+  qA p103 (
+  qA p107 (
+  qA p109 (
+  qA p113 (
+  qA p127 (
+  qA p131 (
+  qA p137 (
+  qA p139 (
+  qA p149 (
+  qA p151 (
+  qA p157 (
+  qA p163 (
+  qA p167 (
+  qA p173 (
+  qA p179 (
+  qA p181 (
+  qA p191 (
+  qA p193 (
+  qA p197 (
+  qA p199 (
+  qA p211 (
+  qA p223 (
+  qA p227 (
+  qA p229 (
+  qA p233 (
+  qA p239 (
+  qA p241 (
+  qA p251 (
+  qA p257 (
+  qA p263 (
+  qA p269 (
+  qA p271 (
+  qA p277 (
+  qA p281 (
+  qA p283 (
+  qA p293 (
+  qA p307 (
+  qA p311 (
+  qA p313 (
+  qA p317 (
+  qA p331 (
+  qA p337 (
+  qA p347 (
+  qA p349 (
+  qA p353 (
+  qA p359 (
+  qA p367 (
+  qA p373 (
+  qA p379 (
+  qA p383 (
+  qA p389 (
+  qA p397 (
+  qA p401 (
+  qA p409 (
+  qA p419 (
+  qA p421 (
+  qA p431 (
+  qA p433 (
+  qA p439 (
+  qA p443 (
+  qA p449 (
+  qA p457 (
+  qA p461 (
+  qA p463 (
+  qA p467 (
+  qA p479 (
+  qA p487 (
+  qA p491 (
+  qA p499 (
+  qA p503 (
+  qA p509 (
+  qA p521 (
+  qA p523 (
+  qA p541 (
+  qA p547 (
+  qA p557 (
+  qA p563 (
+  qA p569 (
+  qA p571 (
+  qA p577 (
+  qA p587 (
+  qA p593 (
+  qA p599 (
+  qA p601 (
+  qA p607 (
+  qA p613 (
+  qA p617 (
+  qA p619 (
+  qA p631 (
+  qA p641 (
+  qA p643 (
+  qA p647 (
+  qA p653 (
+  qA p659 (
+  qA p661 (
+  qA p673 (
+  qA p677 (
+  qA p683 (
+  qA p691 (
+  qA p701 (
+  qA p709 (
+  qA p719 (
+  qA p727 (
+  qA p733 (
+  qA p739 (
+  qA p743 (
+  qA p751 (
+  qA p757 (
+  qA p761 (
+  (rfl : ([] : List ℕ).all (qC qB) = true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-theorem compactIndexCovered : Covers compactIndex :=
+theorem compactIndexCovered : Covers qB :=
   covers_of_checks (fun b hb hlt => List.all_eq_true.mp allCompactCover b
     (List.mem_filter.mpr ⟨hb, by simp [hlt]⟩))
 
@@ -10608,7 +10608,7 @@ theorem boundary_of_checks
   have hpr : ∀ p ∈ s \ small, p.Prime ∧ 5 < p := by
     intro p hp
     obtain ⟨hm, hn⟩ := Finset.mem_sdiff.mp hp
-    exact ⟨hs p hm, special_prime_gt_five (hs p hm) hn⟩
+    exact ⟨hs p hm, qa (hs p hm) hn⟩
   rcases remaining_cases hs hsum with h | h
   · exact six hpr h.1 h.2
   · exact seventyOne hpr h.1 h.2

@@ -28,36 +28,36 @@ universe u uG
 
 open scoped ENNReal
 
-abbrev GroupHilbert (G : Type u) := lp (fun _ : G => ℂ) 2
-abbrev GroupOperator (G : Type u) := GroupHilbert G →L[ℂ] GroupHilbert G
+abbrev qI (G : Type u) := lp (fun _ : G => ℂ) 2
+abbrev qA (G : Type u) := qI G →L[ℂ] qI G
 
-def leftTranslations (G : Type u) [Group G] : Set (GroupOperator G) :=
-  {T | ∃ g : G, ∀ (ξ : GroupHilbert G) (h : G), (T ξ) h = ξ (g⁻¹ * h)}
+def zO (G : Type u) [Group G] : Set (qA G) :=
+  {T | ∃ g : G, ∀ (ξ : qI G) (h : G), (T ξ) h = ξ (g⁻¹ * h)}
 
-def groupVonNeumann (G : Type u) [Group G] : StarSubalgebra ℂ (GroupOperator G) :=
+def groupVonNeumann (G : Type u) [Group G] : StarSubalgebra ℂ (qA G) :=
   StarSubalgebra.centralizer ℂ
-    (StarSubalgebra.centralizer ℂ (leftTranslations G) : Set (GroupOperator G))
+    (StarSubalgebra.centralizer ℂ (zO G) : Set (qA G))
 
-def canonicalTrace {G : Type u} [Group G] (T : groupVonNeumann G) : ℂ := by
+def qB {G : Type u} [Group G] (T : groupVonNeumann G) : ℂ := by
   classical
-  exact ((T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ))) 1
+  exact ((T : qA G) (lp.single 2 (1 : G) (1 : ℂ))) 1
 
-def ultraweakOperatorTopology (G : Type u) : TopologicalSpace (GroupOperator G) :=
-  ⨅ (ξ : lp (fun _ : ℕ => GroupHilbert G) 2)
-    (η : lp (fun _ : ℕ => GroupHilbert G) 2),
+def qW (G : Type u) : TopologicalSpace (qA G) :=
+  ⨅ (ξ : lp (fun _ : ℕ => qI G) 2)
+    (η : lp (fun _ : ℕ => qI G) 2),
     TopologicalSpace.induced
-      (fun T : GroupOperator G => ∑' k : ℕ, inner ℂ (η k) (T (ξ k)))
+      (fun T : qA G => ∑' k : ℕ, inner ℂ (η k) (T (ξ k)))
       inferInstance
 
-def groupUltraweakTopology (G : Type u) [Group G] :
+def qE (G : Type u) [Group G] :
     TopologicalSpace (groupVonNeumann G) :=
-  TopologicalSpace.induced (fun T : groupVonNeumann G => (T : GroupOperator G))
-    (ultraweakOperatorTopology G)
+  TopologicalSpace.induced (fun T : groupVonNeumann G => (T : qA G))
+    (qW G)
 
-abbrev FreeGroupRank (n : ℕ) := FreeGroup (Fin n)
+abbrev qq (n : ℕ) := FreeGroup (Fin n)
 
 instance groupVN_isClosed (G : Type uG) [Group G] :
-    IsClosed (groupVonNeumann G : Set (GroupOperator G)) := by
+    IsClosed (groupVonNeumann G : Set (qA G)) := by
   unfold groupVonNeumann
   rw [StarSubalgebra.coe_centralizer]
   exact Set.isClosed_centralizer _
@@ -137,35 +137,35 @@ def normalizedCornerTrace (τ : A → ℂ) (t : ℝ) (p : A) (hp : IsStarProject
 
 end
 
-def stabilizedRightTranslations (G : Type u_5) [Group G] : Set (GroupOperator (ℕ × G)) :=
-  {T | ∃ g : G, ∀ (ξ : GroupHilbert (ℕ × G)) (x : ℕ × G),
+def stabilizedRightTranslations (G : Type u_5) [Group G] : Set (qA (ℕ × G)) :=
+  {T | ∃ g : G, ∀ (ξ : qI (ℕ × G)) (x : ℕ × G),
     T ξ x = ξ (x.1,x.2*g)}
 
-def stabilization (G : Type u_6) [Group G] : StarSubalgebra ℂ (GroupOperator (ℕ × G)) :=
+def zF (G : Type u_6) [Group G] : StarSubalgebra ℂ (qA (ℕ × G)) :=
   StarSubalgebra.centralizer ℂ (stabilizedRightTranslations G)
 
 instance stabilization_isClosed (G : Type u_7) [Group G] :
-    IsClosed (stabilization G : Set (GroupOperator (ℕ × G))) := by
-  rw [stabilization,StarSubalgebra.coe_centralizer]
+    IsClosed (zF G : Set (qA (ℕ × G))) := by
+  rw [zF,StarSubalgebra.coe_centralizer]
   exact Set.isClosed_centralizer _
 
-instance stabilization_CStarAlgebra (G : Type u_8) [Group G] : CStarAlgebra (stabilization G) :=
+instance stabilization_CStarAlgebra (G : Type u_8) [Group G] : CStarAlgebra (zF G) :=
   inferInstance
 
-def stabilizedProjectionTrace {G : Type u_9} [Group G] (p : stabilization G) : ℝ≥0∞ := by
+def stabilizedProjectionTrace {G : Type u_9} [Group G] (p : zF G) : ℝ≥0∞ := by
   classical
-  exact ∑' k : ℕ, ENNReal.ofReal (‖(p : GroupOperator (ℕ × G))
+  exact ∑' k : ℕ, ENNReal.ofReal (‖(p : qA (ℕ × G))
     (lp.single 2 (k,1) (1 : ℂ))‖ ^ 2)
 
-def stabilizedTrace {G : Type u_10} [Group G] (T : stabilization G) : ℂ := by
+def stabilizedTrace {G : Type u_10} [Group G] (T : zF G) : ℂ := by
   classical
   exact ∑' k : ℕ, inner ℂ (lp.single 2 (k,1) (1 : ℂ))
-    ((T : GroupOperator (ℕ × G)) (lp.single 2 (k,1) (1 : ℂ)))
+    ((T : qA (ℕ × G)) (lp.single 2 (k,1) (1 : ℂ)))
 
 def stabilizationTopology (G : Type u_11) [Group G] :
-    TopologicalSpace (stabilization G) :=
-  TopologicalSpace.induced (fun T : stabilization G => (T : GroupOperator (ℕ × G)))
-    (ultraweakOperatorTopology (ℕ × G))
+    TopologicalSpace (zF G) :=
+  TopologicalSpace.induced (fun T : zF G => (T : qA (ℕ × G)))
+    (qW (ℕ × G))
 
 section
 variable {A : Type u_42} {B : Type u_43} [CStarAlgebra A] [CStarAlgebra B]
@@ -186,15 +186,15 @@ namespace FreeGroupFactorMain.Interpolation
 open Amplification
 open scoped ENNReal
 
-abbrev RankTwoProjection := {p : stabilization (FreeGroupRank 2) // IsStarProjection p}
+abbrev RankTwoProjection := {p : zF (qq 2) // IsStarProjection p}
 
 instance rankTwoProjectionInhabited : Inhabited RankTwoProjection :=
   ⟨⟨0,IsStarProjection.zero _⟩⟩
 
-def selectedProjection (a : ℝ) : RankTwoProjection :=
+def qu (a : ℝ) : RankTwoProjection :=
   Classical.epsilon (fun p : RankTwoProjection => stabilizedProjectionTrace p.val=ENNReal.ofReal a)
 
-def interpolationScale (r : ℝ) : ℝ := (Real.sqrt (r-1))⁻¹
+def qo (r : ℝ) : ℝ := (Real.sqrt (r-1))⁻¹
 
 inductive Model where
   | integer (n : ℕ)
@@ -202,25 +202,25 @@ inductive Model where
   | infinity
 
 def Model.Algebra : Model → Type
-  | .integer n => groupVonNeumann (FreeGroupRank n)
-  | .continuous r => Corner (selectedProjection (interpolationScale r)).val
-      (selectedProjection (interpolationScale r)).property
+  | .integer n => groupVonNeumann (qq n)
+  | .continuous r => Corner (qu (qo r)).val
+      (qu (qo r)).property
   | .infinity => groupVonNeumann (FreeGroup ℕ)
 
 instance modelCStarAlgebra (m : Model) : CStarAlgebra m.Algebra := by
   cases m <;> dsimp only [Model.Algebra] <;> infer_instance
 
 def Model.trace : (m : Model) → m.Algebra → ℂ
-  | .integer _ => canonicalTrace
-  | .continuous r => normalizedCornerTrace stabilizedTrace (interpolationScale r)
-      (selectedProjection (interpolationScale r)).val (selectedProjection (interpolationScale r)).property
-  | .infinity => canonicalTrace
+  | .integer _ => qB
+  | .continuous r => normalizedCornerTrace stabilizedTrace (qo r)
+      (qu (qo r)).val (qu (qo r)).property
+  | .infinity => qB
 
 def Model.topology : (m : Model) → TopologicalSpace m.Algebra
-  | .integer n => groupUltraweakTopology (FreeGroupRank n)
-  | .continuous r => cornerTopology (stabilizationTopology (FreeGroupRank 2))
-      (selectedProjection (interpolationScale r)).val (selectedProjection (interpolationScale r)).property
-  | .infinity => groupUltraweakTopology (FreeGroup ℕ)
+  | .integer n => qE (qq n)
+  | .continuous r => cornerTopology (stabilizationTopology (qq 2))
+      (qu (qo r)).val (qu (qo r)).property
+  | .infinity => qE (FreeGroup ℕ)
 
 def parameterModel (r : ℝ≥0∞) : Model := by
   classical
@@ -237,10 +237,10 @@ namespace FreeGroupFactorMain
 
 universe u v
 
-def HasNormalTracialIso (G : Type u) (H : Type v) [Group G] [Group H] : Prop :=
+def qb (G : Type u) (H : Type v) [Group G] [Group H] : Prop :=
   ∃ Φ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann H,
-    (∀ T, canonicalTrace (Φ T) = canonicalTrace T) ∧
-    @Continuous _ _ (groupUltraweakTopology G) (groupUltraweakTopology H) Φ
+    (∀ T, qB (Φ T) = qB T) ∧
+    @Continuous _ _ (qE G) (qE H) Φ
 
 end FreeGroupFactorMain
 
@@ -333,19 +333,19 @@ namespace FreeGroupFactorMain
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def radialClip (x : E) : E := (max 1 ‖x‖)⁻¹ • x
+def qY (x : E) : E := (max 1 ‖x‖)⁻¹ • x
 
-theorem radialClip_eq {x : E} (hx : ‖x‖ ≤ 1) : radialClip x = x := by
-  simp [radialClip, max_eq_left hx]
+theorem radialClip_eq {x : E} (hx : ‖x‖ ≤ 1) : qY x = x := by
+  simp [qY, max_eq_left hx]
 
-theorem norm_radialClip_le (x : E) : ‖radialClip x‖ ≤ 1 := by
+theorem norm_radialClip_le (x : E) : ‖qY x‖ ≤ 1 := by
   have ha : 0 < max 1 ‖x‖ := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  rw [radialClip, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos ha]
+  rw [qY, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos ha]
   simpa only [div_eq_mul_inv, mul_comm] using (div_le_one ha).mpr (le_max_right 1 ‖x‖)
 
-theorem radialClip_lipschitz : LipschitzWith 2 (radialClip : E → E) := by
+theorem radialClip_lipschitz : LipschitzWith 2 (qY : E → E) := by
   have hle (x y : E) (hxy : max 1 ‖y‖ ≤ max 1 ‖x‖) :
-      ‖radialClip x - radialClip y‖ ≤ 2 * ‖x - y‖ := by
+      ‖qY x - qY y‖ ≤ 2 * ‖x - y‖ := by
     let a := max 1 ‖x‖
     let b := max 1 ‖y‖
     have ha1 : 1 ≤ a := le_max_left _ _
@@ -369,9 +369,9 @@ theorem radialClip_lipschitz : LipschitzWith 2 (radialClip : E → E) := by
         _ = a - b := mul_one _
     have hfirst : a⁻¹ * ‖x - y‖ ≤ ‖x - y‖ :=
       mul_le_of_le_one_left (norm_nonneg _) ((inv_le_one₀ ha).mpr ha1)
-    have hid : radialClip x - radialClip y =
+    have hid : qY x - qY y =
         a⁻¹ • (x - y) + (a⁻¹ - b⁻¹) • y := by
-      dsimp [radialClip, a, b]
+      dsimp [qY, a, b]
       module
     rw [hid]
     calc
@@ -387,7 +387,7 @@ theorem radialClip_lipschitz : LipschitzWith 2 (radialClip : E → E) := by
   simp only [NNReal.coe_ofNat, dist_eq_norm]
   rcases le_total (max 1 ‖y‖) (max 1 ‖x‖) with h | h
   · exact hle x y h
-  · simpa only [norm_sub_rev (radialClip y), norm_sub_rev y] using hle y x h
+  · simpa only [norm_sub_rev (qY y), norm_sub_rev y] using hle y x h
 
 end FreeGroupFactorMain
 
@@ -396,19 +396,19 @@ namespace FreeGroupFactorMain
 
 variable {E : Type uE} {A : Type uA} [NormedAddCommGroup E] [NormedRing A]
 
-def BoundedLip (f : E → A) : Prop :=
+def qX (f : E → A) : Prop :=
   ∃ M K : ℝ, 0 ≤ M ∧ 0 ≤ K ∧ (∀ x, ‖f x‖ ≤ M) ∧
     ∀ x y, ‖f x - f y‖ ≤ K * ‖x - y‖
 
-namespace BoundedLip
+namespace qX
 
-theorem const (c : A) : BoundedLip (fun _ : E => c) := by
+theorem const (c : A) : qX (fun _ : E => c) := by
   refine ⟨‖c‖, 0, norm_nonneg _, le_rfl, fun _ => le_rfl, ?_⟩
   intro x y
   simp
 
-theorem add {f g : E → A} (hf : BoundedLip f) (hg : BoundedLip g) :
-    BoundedLip (fun x => f x + g x) := by
+theorem add {f g : E → A} (hf : qX f) (hg : qX g) :
+    qX (fun x => f x + g x) := by
   obtain ⟨M, K, hM, hK, hfb, hfl⟩ := hf
   obtain ⟨N, L, hN, hL, hgb, hgl⟩ := hg
   refine ⟨M + N, K + L, add_nonneg hM hN, add_nonneg hK hL, ?_, ?_⟩
@@ -418,8 +418,8 @@ theorem add {f g : E → A} (hf : BoundedLip f) (hg : BoundedLip g) :
     rw [show f x + g x - (f y + g y) = (f x - f y) + (g x - g y) by abel]
     exact (norm_add_le _ _).trans (by nlinarith only [hfl x y, hgl x y])
 
-theorem mul {f g : E → A} (hf : BoundedLip f) (hg : BoundedLip g) :
-    BoundedLip (fun x => f x * g x) := by
+theorem mul {f g : E → A} (hf : qX f) (hg : qX g) :
+    qX (fun x => f x * g x) := by
   obtain ⟨M, K, hM, hK, hfb, hfl⟩ := hf
   obtain ⟨N, L, hN, hL, hgb, hgl⟩ := hg
   refine ⟨M * N, M * L + K * N, mul_nonneg hM hN,
@@ -441,15 +441,15 @@ theorem mul {f g : E → A} (hf : BoundedLip f) (hg : BoundedLip g) :
             (mul_nonneg hK (norm_nonneg _)))
       _ = (M * L + K * N) * ‖x - y‖ := by ring
 
-theorem star [StarRing A] [NormedStarGroup A] {f : E → A} (hf : BoundedLip f) :
-    BoundedLip (fun x => star (f x)) := by
+theorem star [StarRing A] [NormedStarGroup A] {f : E → A} (hf : qX f) :
+    qX (fun x => star (f x)) := by
   obtain ⟨M, K, hM, hK, hfb, hfl⟩ := hf
   refine ⟨M, K, hM, hK, ?_, ?_⟩
   · simpa only [norm_star] using hfb
   · simpa only [← star_sub, norm_star] using hfl
 
 theorem sum {ι : Type uι} (s : Finset ι) (f : ι → E → A)
-    (hf : ∀ i ∈ s, BoundedLip (f i)) : BoundedLip (fun x => ∑ i ∈ s, f i x) := by
+    (hf : ∀ i ∈ s, qX (f i)) : qX (fun x => ∑ i ∈ s, f i x) := by
   classical
   induction s using Finset.induction_on with
   | empty => simpa using (const (E := E) (0 : A))
@@ -458,12 +458,12 @@ theorem sum {ι : Type uι} (s : Finset ι) (f : ι → E → A)
       (hf i (Finset.mem_insert_self i s)).add
         (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
 
-theorem smul [NormedAlgebra ℂ A] (c : ℂ) {f : E → A} (hf : BoundedLip f) :
-    BoundedLip (fun x => c • f x) := by
+theorem smul [NormedAlgebra ℂ A] (c : ℂ) {f : E → A} (hf : qX f) :
+    qX (fun x => c • f x) := by
   simpa only [Algebra.smul_def] using (const (E := E) (algebraMap ℂ A c)).mul hf
 
 theorem pi {ι : Type uι} [Fintype ι] {f : E → ι → A}
-    (hf : ∀ i, BoundedLip (fun x => f x i)) : BoundedLip f := by
+    (hf : ∀ i, qX (fun x => f x i)) : qX f := by
   classical
   choose M K hM hK hb hl using hf
   have hMs (i : ι) : M i ≤ ∑ j, M j :=
@@ -480,14 +480,14 @@ theorem pi {ι : Type uι} [Fintype ι] {f : E → ι → A}
     intro i
     exact (hl i x y).trans (mul_le_mul_of_nonneg_right (hKs i) (norm_nonneg _))
 
-theorem to_bounds {f : E → A} (hf : BoundedLip f) :
+theorem to_bounds {f : E → A} (hf : qX f) :
     ∃ M K : ℝ≥0, (∀ x, ‖f x‖ ≤ M) ∧ LipschitzWith K f := by
   obtain ⟨M, K, hM, hK, hb, hl⟩ := hf
   refine ⟨NNReal.mk M hM, NNReal.mk K hK, hb, LipschitzWith.of_dist_le_mul ?_⟩
   intro x y
   simpa only [dist_eq_norm, NNReal.coe_mk] using hl x y
 
-end BoundedLip
+end qX
 end FreeGroupFactorMain
 
 end
@@ -578,19 +578,19 @@ variable {ι : Type uι} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
 theorem zz0c (j : ι) :
-    BoundedLip (fun X : ι → A => radialClip X j) := by
+    qX (fun X : ι → A => qY X j) := by
   refine ⟨1, 2, by positivity, by positivity, ?_, ?_⟩
   · intro X
-    exact (norm_le_pi_norm (radialClip X) j).trans (norm_radialClip_le X)
+    exact (norm_le_pi_norm (qY X) j).trans (norm_radialClip_le X)
   · intro X Y
-    exact (norm_le_pi_norm (radialClip X - radialClip Y) j).trans
+    exact (norm_le_pi_norm (qY X - qY Y) j).trans
       (by simpa only [dist_eq_norm, NNReal.coe_ofNat] using radialClip_lipschitz.dist_le_mul X Y)
 
 omit [DecidableEq ι] in
 theorem boundedLip_clip_wordList (w : List (ι × Bool)) :
-    BoundedLip (fun X : ι → A => wordList w (radialClip X)) := by
+    qX (fun X : ι → A => wordList w (qY X)) := by
   induction w with
-  | nil => exact BoundedLip.const 1
+  | nil => exact qX.const 1
   | cons a w ih =>
     rcases a with ⟨i, b⟩
     cases b
@@ -598,33 +598,33 @@ theorem boundedLip_clip_wordList (w : List (ι × Bool)) :
     · exact (zz0c i).mul ih
 
 theorem boundedLip_clip_word (g : FreeGroup ι) :
-    BoundedLip (fun X : ι → A => word g (radialClip X)) :=
+    qX (fun X : ι → A => word g (qY X)) :=
   boundedLip_clip_wordList _
 
 theorem boundedLip_clip_hamiltonian (S : A) (h : FreeGroup ι →₀ ℝ) :
-    BoundedLip (fun X : ι → A => hamiltonian S h (radialClip X)) := by
+    qX (fun X : ι → A => hamiltonian S h (qY X)) := by
   classical
   unfold hamiltonian Finsupp.sum
-  apply BoundedLip.sum
+  apply qX.sum
   intro g hg
-  exact ((boundedLip_clip_word g).mul (BoundedLip.const S) |>.mul
+  exact ((boundedLip_clip_word g).mul (qX.const S) |>.mul
     (boundedLip_clip_word g).star).smul (h g : ℂ)
 
 theorem boundedLip_clip_field (S : A) (h : ι → FreeGroup ι →₀ ℝ) :
-    BoundedLip (fun X => field S h (radialClip X)) := by
-  apply BoundedLip.pi
+    qX (fun X => field S h (qY X)) := by
+  apply qX.pi
   intro j
   exact ((boundedLip_clip_hamiltonian S (h j)).mul
     (zz0c j)).smul Complex.I
 
 theorem tangent_clipped (S : A) (hS : IsSelfAdjoint S)
     (h : ι → FreeGroup ι →₀ ℝ) (X : ι → A) (j : ι) :
-    star (field S h (radialClip X) j) * X j +
-      star (X j) * field S h (radialClip X) j = 0 := by
+    star (field S h (qY X) j) * X j +
+      star (X j) * field S h (qY X) j = 0 := by
   let r : ℝ := (max 1 ‖X‖)⁻¹
-  have he : radialClip X j = r • X j := rfl
+  have he : qY X j = r • X j := rfl
   simp only [field, he, mul_smul_comm, smul_comm Complex.I r, star_smul,
-    star_trivial, star_mul, (zz0q S hS (h j) (radialClip X)).star_eq,
+    star_trivial, star_mul, (zz0q S hS (h j) (qY X)).star_eq,
     Complex.star_def, Complex.conj_I, neg_smul, neg_mul, smul_mul_assoc,
     mul_assoc]
   module
@@ -637,7 +637,7 @@ theorem global_unitary_solution [Nontrivial A]
       ∀ t j, X t j ∈ unitary A := by
   obtain ⟨M, K, hb, hl⟩ := (boundedLip_clip_field S h).to_bounds
   obtain ⟨X, hX₀, hX⟩ := zz1d
-    (fun X => field S h (radialClip X)) K M hl hb V
+    (fun X => field S h (qY X)) K M hl hb V
   have hd (j : ι) (t : ℝ) :
       HasDerivAt (fun u => star (X u j) * X u j) 0 t := by
     have hj := hasDerivAt_pi.mp (hX t) j
@@ -717,7 +717,7 @@ theorem unitary_solutions_unique [Nontrivial A]
     constructor <;> linarith [neg_abs_le t₀, le_abs_self t₀, abs_nonneg t]
   have heq : Set.EqOn X Y (Set.Ioo (-R) R) := by
     apply ODE_solution_unique_of_mem_Ioo
-      (v := fun _ Z => field S h (radialClip Z)) (s := fun _ => Set.univ) (t₀ := t₀)
+      (v := fun _ Z => field S h (qY Z)) (s := fun _ => Set.univ) (t₀ := t₀)
       (fun _ _ => hl.lipschitzOnWith) ht₀ _ _ hinit
     · intro u _
       rw [radialClip_eq (norm_unitary_tuple_le _ (hUX u))]
@@ -1010,50 +1010,50 @@ theorem cocycle_inv {ι : Type uι} (h : ι → CF (FreeGroup ι)) (g : FreeGrou
   simp only [inv_mul_cancel, cocycle_one] at he
   exact eq_neg_of_add_eq_zero_left he.symm
 
-def traceDerivative {ι : Type uι} (h : ι → CF (FreeGroup ι)) (g : FreeGroup ι) : ℂ :=
+def zI {ι : Type uι} (h : ι → CF (FreeGroup ι)) (g : FreeGroup ι) : ℂ :=
   cocycle h g g⁻¹
 
 theorem traceDerivative_conjugate {ι : Type uι} (h : ι → CF (FreeGroup ι))
     (a g : FreeGroup ι) :
-    traceDerivative h (a * g * a⁻¹) = traceDerivative h g := by
-  simp only [traceDerivative, cocycle_mul, cocycle_inv, shift_apply,
+    zI h (a * g * a⁻¹) = zI h g := by
+  simp only [zI, cocycle_mul, cocycle_inv, shift_apply,
     Finsupp.add_apply, Finsupp.neg_apply, mul_inv_rev, inv_inv]
   simp only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one]
   ring
 
-def CyclicConjugate {G : Type uG} [Group G] (c b : G) : Prop :=
+def qZ {G : Type uG} [Group G] (c b : G) : Prop :=
   ∃ (a : G) (k : ℤ), b = a * c ^ k * a⁻¹
 
-theorem CyclicConjugate.conj {G : Type uG} [Group G] {c b : G}
-    (hb : CyclicConjugate c b) (g : G) : CyclicConjugate c (g * b * g⁻¹) := by
+theorem qZ.conj {G : Type uG} [Group G] {c b : G}
+    (hb : qZ c b) (g : G) : qZ c (g * b * g⁻¹) := by
   obtain ⟨a, k, rfl⟩ := hb
   exact ⟨g * a, k, by simp [mul_assoc]⟩
 
-theorem CyclicConjugate.inv {G : Type uG} [Group G] {c b : G}
-    (hb : CyclicConjugate c b) : CyclicConjugate c b⁻¹ := by
+theorem qZ.inv {G : Type uG} [Group G] {c b : G}
+    (hb : qZ c b) : qZ c b⁻¹ := by
   obtain ⟨a, k, rfl⟩ := hb
   exact ⟨a, -k, by simp [mul_assoc]⟩
 
-def SupportedOn {G : Type uG} (P : G → Prop) (p : CF G) : Prop :=
+def qh {G : Type uG} (P : G → Prop) (p : CF G) : Prop :=
   ∀ b, ¬P b → p b = 0
 
-@[simp] theorem supported_zero {G : Type uG} (P : G → Prop) : SupportedOn P (0 : CF G) := by
+@[simp] theorem supported_zero {G : Type uG} (P : G → Prop) : qh P (0 : CF G) := by
   intro b hb
   rfl
 
 theorem supported_add {G : Type uG} {P : G → Prop} {p q : CF G}
-    (hp : SupportedOn P p) (hq : SupportedOn P q) : SupportedOn P (p + q) := by
+    (hp : qh P p) (hq : qh P q) : qh P (p + q) := by
   intro b hb
   simp [hp b hb, hq b hb]
 
 theorem supported_neg {G : Type uG} {P : G → Prop} {p : CF G}
-    (hp : SupportedOn P p) : SupportedOn P (-p) := by
+    (hp : qh P p) : qh P (-p) := by
   intro b hb
   simp [hp b hb]
 
 theorem supported_shift {G : Type uG} [Group G] {c : G} {p : CF G}
-    (hp : SupportedOn (CyclicConjugate c) p) (g : G) :
-    SupportedOn (CyclicConjugate c) (shift g p) := by
+    (hp : qh (qZ c) p) (g : G) :
+    qh (qZ c) (shift g p) := by
   intro b hb
   apply hp
   intro h
@@ -1067,8 +1067,8 @@ end FreeGroupFactorMain
 namespace FreeGroupFactorMain.TraceCocycle
 
  theorem cocycle_supported {ι : Type uι} (h : ι → CF (FreeGroup ι)) (c : FreeGroup ι)
-    (hh : ∀ i, SupportedOn (CyclicConjugate c) (h i)) (g : FreeGroup ι) :
-    SupportedOn (CyclicConjugate c) (cocycle h g) := by
+    (hh : ∀ i, qh (qZ c) (h i)) (g : FreeGroup ι) :
+    qh (qZ c) (cocycle h g) := by
   induction g using FreeGroup.induction_on with
   | C1 => simp
   | of i => simpa using hh i
@@ -1088,12 +1088,12 @@ namespace FreeGroupFactorMain.TraceCocycle
   | negSucc k => simp [zpow_negSucc, cocycle_inv, cocycle_pow_zero h c hc]
 
  theorem universalGroupTraceIdentity {ι : Type uι} (h : ι → CF (FreeGroup ι)) (c : ι)
-    (hh : ∀ i, SupportedOn (CyclicConjugate (FreeGroup.of c)) (h i))
-    (hc : h c = 0) (g : FreeGroup ι) : traceDerivative h g = 0 := by
+    (hh : ∀ i, qh (qZ (FreeGroup.of c)) (h i))
+    (hc : h c = 0) (g : FreeGroup ι) : zI h g = 0 := by
   classical
-  by_cases hg : CyclicConjugate (FreeGroup.of c) g
+  by_cases hg : qZ (FreeGroup.of c) g
   · obtain ⟨a, k, rfl⟩ := hg
-    rw [traceDerivative_conjugate, traceDerivative,
+    rw [traceDerivative_conjugate, zI,
       cocycle_zpow_zero h _ (by simpa using hc)]
     rfl
   · apply cocycle_supported h (FreeGroup.of c) hh g
@@ -1106,35 +1106,35 @@ def rightShift {G : Type uG} [Group G] (g : G) : CF G ≃ₗ[ℂ] CF G :=
 @[simp] theorem rightShift_apply {G : Type uG} [Group G] (g : G) (p : CF G) (b : G) :
     rightShift g p b = p (b * g⁻¹) := rfl
 
-def polynomialDerivative {ι : Type uι} (h : ι → CF (FreeGroup ι)) :
+def qy {ι : Type uι} (h : ι → CF (FreeGroup ι)) :
     CF (FreeGroup ι) →ₗ[ℂ] CF (FreeGroup ι) :=
   Finsupp.linearCombination ℂ (fun g => rightShift g (cocycle h g))
 
 @[simp] theorem polynomialDerivative_single {ι : Type uι} (h : ι → CF (FreeGroup ι))
     (g : FreeGroup ι) (a : ℂ) :
-    polynomialDerivative h (Finsupp.single g a) = a • rightShift g (cocycle h g) := by
-  simp [polynomialDerivative]
+    qy h (Finsupp.single g a) = a • rightShift g (cocycle h g) := by
+  simp [qy]
 
  theorem polynomialDerivative_trace_zero {ι : Type uι} (h : ι → CF (FreeGroup ι)) (c : ι)
-    (hh : ∀ i, SupportedOn (CyclicConjugate (FreeGroup.of c)) (h i))
-    (hc : h c = 0) (p : CF (FreeGroup ι)) : (polynomialDerivative h p) 1 = 0 := by
+    (hh : ∀ i, qh (qZ (FreeGroup.of c)) (h i))
+    (hc : h c = 0) (p : CF (FreeGroup ι)) : (qy h p) 1 = 0 := by
   induction p using Finsupp.induction_linear with
   | zero => simp
   | add p q hp hq => simp [map_add, hp, hq]
   | single g a =>
     simp only [polynomialDerivative_single, Finsupp.smul_apply, smul_eq_mul,
       rightShift_apply, one_mul]
-    change a * traceDerivative h g = 0
+    change a * zI h g = 0
     rw [universalGroupTraceIdentity h c hh hc, mul_zero]
 
 def algebraDerivative {ι : Type uι} (h : ι → CF (FreeGroup ι)) :
     MonoidAlgebra ℂ (FreeGroup ι) →ₗ[ℂ] MonoidAlgebra ℂ (FreeGroup ι) :=
   (MonoidAlgebra.coeffLinearEquiv ℂ).symm.toLinearMap ∘ₗ
-    polynomialDerivative h ∘ₗ (MonoidAlgebra.coeffLinearEquiv ℂ).toLinearMap
+    qy h ∘ₗ (MonoidAlgebra.coeffLinearEquiv ℂ).toLinearMap
 
 @[simp] theorem algebraDerivative_coeff {ι : Type uι} (h : ι → CF (FreeGroup ι))
     (p : MonoidAlgebra ℂ (FreeGroup ι)) :
-    (algebraDerivative h p).coeff = polynomialDerivative h p.coeff := rfl
+    (algebraDerivative h p).coeff = qy h p.coeff := rfl
 
 @[simp] theorem algebraDerivative_of_coeff {ι : Type uι} (h : ι → CF (FreeGroup ι))
     (g : FreeGroup ι) (b : FreeGroup ι) :
@@ -1170,12 +1170,12 @@ def laurent {G : Type uG} [Group G] (c : G) (l : ℤ →₀ ℂ) : CF G :=
   Finsupp.linearCombination ℂ (fun k => Finsupp.single (c ^ k) 1) l
 
 theorem supported_smul {G : Type uG} {P : G → Prop} {p : CF G}
-    (hp : SupportedOn P p) (a : ℂ) : SupportedOn P (a • p) := by
+    (hp : qh P p) (a : ℂ) : qh P (a • p) := by
   intro b hb
   simp [hp b hb]
 
 theorem laurent_supported {G : Type uG} [Group G] (c : G) (l : ℤ →₀ ℂ) :
-    SupportedOn (CyclicConjugate c) (laurent c l) := by
+    qh (qZ c) (laurent c l) := by
   classical
   induction l using Finsupp.induction_linear with
   | zero => simp [laurent]
@@ -1197,7 +1197,7 @@ def fieldCoefficients {ι : Type uι} (h : ι → FreeGroup ι →₀ ℝ) (l : 
 
 theorem fieldCoefficients_supported {ι : Type uι} (h : ι → FreeGroup ι →₀ ℝ)
     (l : ℤ →₀ ℂ) (i : Option ι) :
-    SupportedOn (CyclicConjugate (FreeGroup.of none)) (fieldCoefficients h l i) := by
+    qh (qZ (FreeGroup.of none)) (fieldCoefficients h l i) := by
   classical
   cases i with
   | none => exact supported_zero _
@@ -1364,42 +1364,42 @@ theorem wordHom_word [DecidableEq ι]
   rcases ib with ⟨i, b⟩
   cases b <;> rfl
 
-def algebraHom (U : ι → unitary A) : MonoidAlgebra ℂ (FreeGroup ι) →ₐ[ℂ] A :=
+def zf (U : ι → unitary A) : MonoidAlgebra ℂ (FreeGroup ι) →ₐ[ℂ] A :=
   MonoidAlgebra.lift ℂ A (FreeGroup ι) (wordHom U)
 
 @[simp] theorem algebraHom_of (U : ι → unitary A) (g : FreeGroup ι) :
-    algebraHom U (MonoidAlgebra.of ℂ (FreeGroup ι) g) = wordHom U g := by
-  simp [algebraHom]
+    zf U (MonoidAlgebra.of ℂ (FreeGroup ι) g) = wordHom U g := by
+  simp [zf]
 
 @[simp] theorem eval_encode [DecidableEq ι]
     (U : ι → unitary A) (p : MonoidAlgebra ℂ (FreeGroup ι)) :
     NCPolynomial.eval (fun ib => wordHom U (AlgebraPolynomial.signed ib))
-      (AlgebraPolynomial.encode p) = algebraHom U p := by
+      (AlgebraPolynomial.encode p) = zf U p := by
   calc
-    _ = algebraHom U (NCPolynomial.eval
+    _ = zf U (NCPolynomial.eval
         (fun ib => MonoidAlgebra.of ℂ (FreeGroup ι) (AlgebraPolynomial.signed ib))
         (AlgebraPolynomial.encode p)) := by
       rw [AlgebraPolynomial.map_eval]
       congr 1
       funext ib
       exact (algebraHom_of U _).symm
-    _ = algebraHom U p := by rw [AlgebraPolynomial.eval_encode]
+    _ = zf U p := by rw [AlgebraPolynomial.eval_encode]
 
-def coefficientHom {G : Type uG} (ρ : G → A) : (G →₀ ℂ) →ₗ[ℂ] A :=
+def qc {G : Type uG} (ρ : G → A) : (G →₀ ℂ) →ₗ[ℂ] A :=
   Finsupp.linearCombination ℂ ρ
 
 @[simp] theorem zz13 {G : Type uG} (ρ : G → A) (g : G) (c : ℂ) :
-    coefficientHom ρ (Finsupp.single g c) = c • ρ g := by
+    qc ρ (Finsupp.single g c) = c • ρ g := by
   exact Finsupp.linearCombination_single _ _ _
 
 theorem algebraHom_ofCoeff (U : ι → unitary A) (p : FreeGroup ι →₀ ℂ) :
-    algebraHom U (MonoidAlgebra.ofCoeff p) = coefficientHom (wordHom U) p := by
-  simp [algebraHom, MonoidAlgebra.lift_apply, coefficientHom, Finsupp.linearCombination_apply]
+    zf U (MonoidAlgebra.ofCoeff p) = qc (wordHom U) p := by
+  simp [zf, MonoidAlgebra.lift_apply, qc, Finsupp.linearCombination_apply]
 
 theorem coefficientHom_shift {G : Type uG} [Group G] (ρ : G →* A)
     (g : G) (p : G →₀ ℂ) :
-    coefficientHom ρ (TraceCocycle.shift g p) =
-      ρ g * coefficientHom ρ p * ρ g⁻¹ := by
+    qc ρ (TraceCocycle.shift g p) =
+      ρ g * qc ρ p * ρ g⁻¹ := by
   induction p using Finsupp.induction_linear with
   | zero => simp
   | add p q hp hq => simp [map_add, hp, hq, mul_add, add_mul]
@@ -1421,15 +1421,15 @@ theorem derivative_of (h : ι → TraceCocycle.CF (FreeGroup ι)) (g : FreeGroup
 
 theorem eval_derivative_of (U : ι → unitary A)
     (h : ι → TraceCocycle.CF (FreeGroup ι)) (g : FreeGroup ι) :
-    algebraHom U (TraceCocycle.algebraDerivative h (MonoidAlgebra.of ℂ (FreeGroup ι) g)) =
-      coefficientHom (wordHom U) (TraceCocycle.cocycle h g) * wordHom U g := by
+    zf U (TraceCocycle.algebraDerivative h (MonoidAlgebra.of ℂ (FreeGroup ι) g)) =
+      qc (wordHom U) (TraceCocycle.cocycle h g) * wordHom U g := by
   rw [derivative_of, map_mul, algebraHom_ofCoeff, algebraHom_of]
 
 theorem eval_encodedField_pos [DecidableEq ι] (U : ι → unitary A)
     (h : ι → TraceCocycle.CF (FreeGroup ι)) (i : ι) :
     NCPolynomial.eval (fun ib => wordHom U (AlgebraPolynomial.signed ib))
       (AlgebraPolynomial.encodedField h (i, true)) =
-      coefficientHom (wordHom U) (h i) * (U i : A) := by
+      qc (wordHom U) (h i) * (U i : A) := by
   rw [AlgebraPolynomial.encodedField, eval_encode, eval_derivative_of]
   simp only [AlgebraPolynomial.signed, ↓reduceIte, TraceCocycle.cocycle_of, wordHom_of]
 
@@ -1437,7 +1437,7 @@ theorem eval_encodedField_neg [DecidableEq ι] (U : ι → unitary A)
     (h : ι → TraceCocycle.CF (FreeGroup ι)) (i : ι) :
     NCPolynomial.eval (fun ib => wordHom U (AlgebraPolynomial.signed ib))
       (AlgebraPolynomial.encodedField h (i, false)) =
-      -(star (U i : A) * coefficientHom (wordHom U) (h i)) := by
+      -(star (U i : A) * qc (wordHom U) (h i)) := by
   rw [AlgebraPolynomial.encodedField, eval_encode, eval_derivative_of]
   simp only [AlgebraPolynomial.signed, Bool.false_eq_true, ↓reduceIte,
     TraceCocycle.cocycle_inv, TraceCocycle.cocycle_of, map_neg, coefficientHom_shift,
@@ -1454,7 +1454,7 @@ def extendUnitary (U : ι → unitary A) (C : unitary A) : Option ι → unitary
   fun o => o.elim C U
 
 def laurentValue (C : unitary A) (l : ℤ →₀ ℂ) : A :=
-  coefficientHom (fun k : ℤ => ((C ^ k : unitary A) : A)) l
+  qc (fun k : ℤ => ((C ^ k : unitary A) : A)) l
 
 @[simp] theorem wordHom_extend (U : ι → unitary A) (C : unitary A) (g : FreeGroup ι) :
     wordHom (extendUnitary U C) (FreeGroup.map Option.some g) = wordHom U g := by
@@ -1465,7 +1465,7 @@ def laurentValue (C : unitary A) (l : ℤ →₀ ℂ) : A :=
   exact DFunLike.congr_fun he g
 
 @[simp] theorem coefficientHom_laurent (U : ι → unitary A) (C : unitary A) (l : ℤ →₀ ℂ) :
-    coefficientHom (wordHom (extendUnitary U C))
+    qc (wordHom (extendUnitary U C))
       (TraceCocycle.laurent (FreeGroup.of none) l) = laurentValue C l := by
   induction l using Finsupp.induction_linear with
   | zero => simp [TraceCocycle.laurent, laurentValue]
@@ -1481,7 +1481,7 @@ def laurentValue (C : unitary A) (l : ℤ →₀ ℂ) : A :=
  theorem zz0g [DecidableEq ι]
     (U : ι → unitary A) (C : unitary A) (h : ι → FreeGroup ι →₀ ℝ)
     (l : ℤ →₀ ℂ) (i : ι) :
-    coefficientHom (wordHom (extendUnitary U C)) (TraceCocycle.fieldCoefficients h l (some i)) =
+    qc (wordHom (extendUnitary U C)) (TraceCocycle.fieldCoefficients h l (some i)) =
       Complex.I • PolynomialFlow.hamiltonian (laurentValue C l) (h i) (fun j => (U j : A)) := by
   classical
   simp only [TraceCocycle.fieldCoefficients, PolynomialFlow.hamiltonian, Finsupp.sum,
@@ -1527,14 +1527,14 @@ def signedTrajectory (X : ℝ → ι → A) (hU : ∀ t j, X t j ∈ unitary A)
         (AlgebraPolynomial.encodedField (TraceCocycle.fieldCoefficients h l) ib)) t := by
   have hpos (j : Option ι) : NCPolynomial.eval (signedTrajectory X hU C t)
       (AlgebraPolynomial.encodedField (TraceCocycle.fieldCoefficients h l) (j,true)) =
-      coefficientHom (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) C))
+      qc (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) C))
         (TraceCocycle.fieldCoefficients h l j) *
         (extendUnitary (fun j => ⟨X t j,hU t j⟩) C j : A) :=
     eval_encodedField_pos _ _ _
   have hneg (j : Option ι) : NCPolynomial.eval (signedTrajectory X hU C t)
       (AlgebraPolynomial.encodedField (TraceCocycle.fieldCoefficients h l) (j,false)) =
       -(star (extendUnitary (fun j => ⟨X t j,hU t j⟩) C j : A) *
-        coefficientHom (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) C))
+        qc (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) C))
           (TraceCocycle.fieldCoefficients h l j)) :=
     eval_encodedField_neg _ _ _
   rcases ib with ⟨i,b⟩
@@ -1728,8 +1728,8 @@ namespace FreeGroupFactorMain
 
 open scoped ENNReal
 
-def hilbertReindex {G : Type uG} {H : Type uH} (e : G ≃ H) :
-    GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H where
+def zc {G : Type uG} {H : Type uH} (e : G ≃ H) :
+    qI G ≃ₗᵢ[ℂ] qI H where
   toFun ξ := ⟨fun h => ξ (e.symm h), by
     apply memℓp_gen
     exact e.symm.summable_iff.mpr ((lp.memℓp ξ).summable (by norm_num))⟩
@@ -1748,29 +1748,29 @@ def hilbertReindex {G : Type uG} {H : Type uH} (e : G ≃ H) :
       (e.symm.tsum_eq (fun g => ‖ξ g‖ ^ (2 : ℝ≥0∞).toReal))
 
 @[simp] theorem hilbertReindex_apply {G : Type uG} {H : Type uH} (e : G ≃ H)
-    (ξ : GroupHilbert G) (h : H) : hilbertReindex e ξ h = ξ (e.symm h) := rfl
+    (ξ : qI G) (h : H) : zc e ξ h = ξ (e.symm h) := rfl
 
-def leftRegular {G : Type uG} [Group G] (g : G) : GroupOperator G :=
-  (hilbertReindex (Equiv.mulLeft g)).toContinuousLinearEquiv.toContinuousLinearMap
+def qP {G : Type uG} [Group G] (g : G) : qA G :=
+  (zc (Equiv.mulLeft g)).toContinuousLinearEquiv.toContinuousLinearMap
 
 @[simp] theorem zz19 {G : Type uG} [Group G] (g : G)
-    (ξ : GroupHilbert G) (h : G) : leftRegular g ξ h = ξ (g⁻¹ * h) := rfl
+    (ξ : qI G) (h : G) : qP g ξ h = ξ (g⁻¹ * h) := rfl
 
 @[simp] theorem leftRegular_one {G : Type uG} [Group G] :
-    leftRegular (1 : G) = 1 := by
+    qP (1 : G) = 1 := by
   ext ξ h
   simp
 
 @[simp] theorem zz14 {G : Type uG} [Group G] (g h : G) :
-    leftRegular (g * h) = leftRegular g * leftRegular h := by
+    qP (g * h) = qP g * qP h := by
   ext ξ b
   simp [mul_assoc]
 
 theorem zz0f {G : Type uG} [Group G] (g : G) :
-    leftRegular g ∈ leftTranslations G := ⟨g, fun _ _ => rfl⟩
+    qP g ∈ zO G := ⟨g, fun _ _ => rfl⟩
 
 theorem zz09 (G : Type uG) [Group G] :
-    leftTranslations G = Set.range (leftRegular (G := G)) := by
+    zO G = Set.range (qP (G := G)) := by
   ext T
   constructor
   · rintro ⟨g, hg⟩
@@ -1780,107 +1780,107 @@ theorem zz09 (G : Type uG) [Group G] :
   · rintro ⟨g, rfl⟩
     exact zz0f g
 
-def groupVonNeumannBundled (G : Type uG) [Group G] : VonNeumannAlgebra (GroupHilbert G) where
+def groupVonNeumannBundled (G : Type uG) [Group G] : VonNeumannAlgebra (qI G) where
   toStarSubalgebra := groupVonNeumann G
   centralizer_centralizer' := by
-    change Set.centralizer (Set.centralizer (groupVonNeumann G : Set (GroupOperator G))) =
-      (groupVonNeumann G : Set (GroupOperator G))
+    change Set.centralizer (Set.centralizer (groupVonNeumann G : Set (qA G))) =
+      (groupVonNeumann G : Set (qA G))
     simp only [groupVonNeumann, StarSubalgebra.coe_centralizer_centralizer,
       Set.centralizer_centralizer_centralizer]
 
 @[simp] theorem zz08 {G : Type uG} [Group G] (g : G) :
-    star (leftRegular g) = leftRegular g⁻¹ := by
-  change star ((hilbertReindex (Equiv.mulLeft g)) : GroupOperator G) = _
+    star (qP g) = qP g⁻¹ := by
+  change star ((zc (Equiv.mulLeft g)) : qA G) = _
   rw [LinearIsometryEquiv.star_eq_symm]
   ext ξ b
   change ξ (g * b) = ξ ((g⁻¹)⁻¹ * b)
   simp
 
-def rightRegular {G : Type uG} [Group G] (g : G) : GroupOperator G :=
-  (hilbertReindex (Equiv.mulRight g⁻¹)).toContinuousLinearEquiv.toContinuousLinearMap
+def qR {G : Type uG} [Group G] (g : G) : qA G :=
+  (zc (Equiv.mulRight g⁻¹)).toContinuousLinearEquiv.toContinuousLinearMap
 
 @[simp] theorem zz06 {G : Type uG} [Group G] (g : G)
-    (ξ : GroupHilbert G) (h : G) : rightRegular g ξ h = ξ (h * g) := by
-  simp [rightRegular]
+    (ξ : qI G) (h : G) : qR g ξ h = ξ (h * g) := by
+  simp [qR]
 
 @[simp] theorem rightRegular_star {G : Type uG} [Group G] (g : G) :
-    star (rightRegular g) = rightRegular g⁻¹ := by
-  change star ((hilbertReindex (Equiv.mulRight g⁻¹)) : GroupOperator G) = _
+    star (qR g) = qR g⁻¹ := by
+  change star ((zc (Equiv.mulRight g⁻¹)) : qA G) = _
   rw [LinearIsometryEquiv.star_eq_symm]
   ext ξ b
-  change ξ (b * g⁻¹) = rightRegular g⁻¹ ξ b
+  change ξ (b * g⁻¹) = qR g⁻¹ ξ b
   rw [zz06]
 
 theorem left_right_commute {G : Type uG} [Group G] (g h : G) :
-    leftRegular g * rightRegular h = rightRegular h * leftRegular g := by
+    qP g * qR h = qR h * qP g := by
   ext ξ b
   simp [mul_assoc]
 
 theorem rightRegular_mem_commutant {G : Type uG} [Group G] (g : G) :
-    rightRegular g ∈ StarSubalgebra.centralizer ℂ (leftTranslations G) := by
+    qR g ∈ StarSubalgebra.centralizer ℂ (zO G) := by
   rw [StarSubalgebra.mem_centralizer_iff, zz09]
   rintro _ ⟨h, rfl⟩
   exact ⟨left_right_commute h g, by simp only [zz08]; exact left_right_commute _ _⟩
 
 theorem zz0e {G : Type uG} [Group G] (T : groupVonNeumann G) (g : G) :
-    rightRegular g * (T : GroupOperator G) = (T : GroupOperator G) * rightRegular g :=
+    qR g * (T : qA G) = (T : qA G) * qR g :=
   ((StarSubalgebra.mem_centralizer_iff ℂ).mp T.property _ (rightRegular_mem_commutant g)).1
 
 theorem zz01 {G : Type uG} [Group G] [DecidableEq G]
     (T : groupVonNeumann G) :
-    canonicalTrace T = inner ℂ (lp.single 2 (1 : G) (1 : ℂ))
-      ((T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ))) := by
+    qB T = inner ℂ (lp.single 2 (1 : G) (1 : ℂ))
+      ((T : qA G) (lp.single 2 (1 : G) (1 : ℂ))) := by
   classical
-  simp only [canonicalTrace, lp.inner_single_left, RCLike.inner_apply, map_one, mul_one]
-  apply congrArg (fun v : GroupHilbert G => ((T : GroupOperator G) v) 1)
+  simp only [qB, lp.inner_single_left, RCLike.inner_apply, map_one, mul_one]
+  apply congrArg (fun v : qI G => ((T : qA G) v) 1)
   ext b
   simp [lp.single_apply, Pi.single_apply]
 
 theorem canonicalTrace_star_mul {G : Type uG} [Group G] [DecidableEq G]
     (T : groupVonNeumann G) :
-    canonicalTrace (star T * T) =
-      (‖(T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ))‖ ^ 2 : ℂ) := by
+    qB (star T * T) =
+      (‖(T : qA G) (lp.single 2 (1 : G) (1 : ℂ))‖ ^ 2 : ℂ) := by
   rw [zz01]
   change inner ℂ (lp.single 2 (1 : G) (1 : ℂ))
-    (star (T : GroupOperator G) ((T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ)))) = _
+    (star (T : qA G) ((T : qA G) (lp.single 2 (1 : G) (1 : ℂ)))) = _
   rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
   exact inner_self_eq_norm_sq_to_K _
 
-def canonicalTraceLinear {G : Type uG} [Group G] : groupVonNeumann G →ₗ[ℂ] ℂ where
-  toFun := canonicalTrace
-  map_add' T U := by simp [canonicalTrace]
-  map_smul' c T := by simp [canonicalTrace]
+def ze {G : Type uG} [Group G] : groupVonNeumann G →ₗ[ℂ] ℂ where
+  toFun := qB
+  map_add' T U := by simp [qB]
+  map_smul' c T := by simp [qB]
 
 theorem zz0x {G : Type uG} [Group G] (T : groupVonNeumann G) :
-    ‖canonicalTrace T‖ ≤ ‖T‖ := by
+    ‖qB T‖ ≤ ‖T‖ := by
   classical
   rw [zz01]
   calc
     ‖inner ℂ (lp.single 2 (1 : G) (1 : ℂ))
-        ((T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ)))‖ ≤
+        ((T : qA G) (lp.single 2 (1 : G) (1 : ℂ)))‖ ≤
         ‖lp.single (E := fun _ : G => ℂ) 2 (1 : G) (1 : ℂ)‖ *
-        ‖(T : GroupOperator G) (lp.single 2 (1 : G) (1 : ℂ))‖ := norm_inner_le_norm _ _
+        ‖(T : qA G) (lp.single 2 (1 : G) (1 : ℂ))‖ := norm_inner_le_norm _ _
     _ ≤ ‖lp.single (E := fun _ : G => ℂ) 2 (1 : G) (1 : ℂ)‖ *
-        (‖(T : GroupOperator G)‖ * ‖lp.single (E := fun _ : G => ℂ) 2 (1 : G) (1 : ℂ)‖) := by
+        (‖(T : qA G)‖ * ‖lp.single (E := fun _ : G => ℂ) 2 (1 : G) (1 : ℂ)‖) := by
       gcongr
-      exact (T : GroupOperator G).le_opNorm _
+      exact (T : qA G).le_opNorm _
     _ = ‖T‖ := by simp
 
-def canonicalTraceCLM {G : Type uG} [Group G] : groupVonNeumann G →L[ℂ] ℂ :=
-  canonicalTraceLinear.mkContinuous 1 (fun T => by
-    change ‖canonicalTrace T‖ ≤ 1 * ‖T‖
+def zJ {G : Type uG} [Group G] : groupVonNeumann G →L[ℂ] ℂ :=
+  ze.mkContinuous 1 (fun T => by
+    change ‖qB T‖ ≤ 1 * ‖T‖
     simpa only [one_mul] using zz0x T)
 
 @[simp] theorem canonicalTraceCLM_apply {G : Type uG} [Group G] (T : groupVonNeumann G) :
-    canonicalTraceCLM T = canonicalTrace T := rfl
+    zJ T = qB T := rfl
 
 theorem zz0u {G : Type uG} [Group G] (g : G) :
-    leftRegular g ∈ unitary (GroupOperator G) := by
+    qP g ∈ unitary (qA G) := by
   rw [Unitary.mem_iff]
   constructor <;> simp [← zz14, zz08, leftRegular_one]
 
 theorem leftRegular_mem_groupVN {G : Type uG} [Group G] (g : G) :
-    leftRegular g ∈ groupVonNeumann G := by
+    qP g ∈ groupVonNeumann G := by
   rw [groupVonNeumann, StarSubalgebra.mem_centralizer_iff]
   intro S hS
   have hs := (StarSubalgebra.mem_centralizer_iff ℂ).mp hS
@@ -1889,13 +1889,13 @@ theorem leftRegular_mem_groupVN {G : Type uG} [Group G] (g : G) :
   · have hh := congrArg star (hs _ (by rw [zz09]; exact ⟨g⁻¹, rfl⟩)).1
     simpa only [star_mul, zz08, inv_inv] using hh
 
-def groupUnitary {G : Type uG} [Group G] (g : G) : groupVonNeumann G :=
-  ⟨leftRegular g, leftRegular_mem_groupVN g⟩
+def qD {G : Type uG} [Group G] (g : G) : groupVonNeumann G :=
+  ⟨qP g, leftRegular_mem_groupVN g⟩
 
 @[simp] theorem zz02 {G : Type uG} [Group G] [DecidableEq G] (g : G) :
-    canonicalTrace (groupUnitary g) = if g = 1 then 1 else 0 := by
+    qB (qD g) = if g = 1 then 1 else 0 := by
   classical
-  simp [canonicalTrace, groupUnitary, lp.single_apply, Pi.single_apply]
+  simp [qB, qD, lp.single_apply, Pi.single_apply]
 
 end FreeGroupFactorMain
 
@@ -1921,49 +1921,49 @@ instance groupVN_normedSpaceReal (G : Type uG) [Group G] :
     NormedSpace ℝ (groupVonNeumann G) :=
   NormedSpace.restrictScalars ℝ ℂ (groupVonNeumann G)
 
- instance groupHilbert_nontrivial (G : Type uG) [Group G] : Nontrivial (GroupHilbert G) := by
+ instance groupHilbert_nontrivial (G : Type uG) [Group G] : Nontrivial (qI G) := by
   classical
   apply nontrivial_of_ne (lp.single 2 (1 : G) (1 : ℂ)) 0
   intro he
-  have hh := congrArg (fun x : GroupHilbert G => x 1) he
+  have hh := congrArg (fun x : qI G => x 1) he
   simp at hh
 
  instance groupVN_normOneClass (G : Type uG) [Group G] : NormOneClass (groupVonNeumann G) where
   norm_one := by
-    change ‖(1 : GroupOperator G)‖ = 1
+    change ‖(1 : qA G)‖ = 1
     exact norm_one
 
- def groupUnitaryHom (G : Type uG) [Group G] : G →* groupVonNeumann G where
-  toFun := groupUnitary
+ def zZ (G : Type uG) [Group G] : G →* groupVonNeumann G where
+  toFun := qD
   map_one' := Subtype.ext (leftRegular_one)
   map_mul' g b := Subtype.ext (zz14 g b)
 
- def groupAlgebraEvaluation (G : Type uG) [Group G] :
+ def qs (G : Type uG) [Group G] :
     MonoidAlgebra ℂ G →ₐ[ℂ] groupVonNeumann G :=
-  MonoidAlgebra.lift ℂ (groupVonNeumann G) G (groupUnitaryHom G)
+  MonoidAlgebra.lift ℂ (groupVonNeumann G) G (zZ G)
 
  @[simp] theorem groupAlgebraEvaluation_of {G : Type uG} [Group G] (g : G) :
-    groupAlgebraEvaluation G (MonoidAlgebra.of ℂ G g) = groupUnitary g := by
-  simp [groupAlgebraEvaluation, groupUnitaryHom]
+    qs G (MonoidAlgebra.of ℂ G g) = qD g := by
+  simp [qs, zZ]
 
  theorem zz18 {G : Type uG} [Group G] [DecidableEq G]
-    (p : MonoidAlgebra ℂ G) : canonicalTrace (groupAlgebraEvaluation G p) = p.coeff 1 := by
+    (p : MonoidAlgebra ℂ G) : qB (qs G p) = p.coeff 1 := by
   induction p using MonoidAlgebra.induction_on with
   | of g =>
     rw [groupAlgebraEvaluation_of, zz02]
     simp only [MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single, Finsupp.single_apply]
   | add p q hp hq =>
-    change canonicalTraceCLM (groupAlgebraEvaluation G (p + q)) = _
+    change zJ (qs G (p + q)) = _
     simp only [map_add, canonicalTraceCLM_apply, hp, hq, MonoidAlgebra.coeff_add,
       Finsupp.add_apply]
   | smul c p hp =>
-    change canonicalTraceCLM (groupAlgebraEvaluation G (c • p)) = _
+    change zJ (qs G (c • p)) = _
     simp only [map_smul, canonicalTraceCLM_apply, hp, MonoidAlgebra.coeff_smul,
       Finsupp.smul_apply]
 
  theorem canonicalTrace_eval {ι : Type uι} [DecidableEq ι]
     (p : NCPolynomial.Expr (ι × Bool)) :
-    canonicalTrace (NCPolynomial.eval (fun ib => groupUnitary (AlgebraPolynomial.signed ib)) p) =
+    qB (NCPolynomial.eval (fun ib => qD (AlgebraPolynomial.signed ib)) p) =
       (NCPolynomial.eval (fun ib => MonoidAlgebra.of ℂ (FreeGroup ι)
         (AlgebraPolynomial.signed ib)) p).coeff 1 := by
   rw [← zz18]
@@ -1976,15 +1976,15 @@ instance groupVN_normedSpaceReal (G : Type uG) [Group G] :
 theorem source_laurent_moments {ι : Type uι} [Fintype ι] [DecidableEq ι]
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
     (Y : ℝ → (Option ι × Bool) → groupVonNeumann (FreeGroup (Option ι)))
-    (hY₀ : ∀ ib, Y 0 ib = groupUnitary (AlgebraPolynomial.signed ib))
+    (hY₀ : ∀ ib, Y 0 ib = qD (AlgebraPolynomial.signed ib))
     (hsmooth : ∀ ib, ContDiff ℝ ∞ (fun t => Y t ib))
     (hbounded : ∀ t ib, ‖Y t ib‖ ≤ 1)
     (hODE : ∀ t ib, HasDerivAt (fun s => Y s ib)
       (NCPolynomial.eval (Y t)
         (AlgebraPolynomial.encodedField (TraceCocycle.fieldCoefficients h l) ib)) t)
     (p : NCPolynomial.Expr (Option ι × Bool)) (t : ℝ) :
-    canonicalTrace (NCPolynomial.eval (Y t) p) =
-      canonicalTrace (NCPolynomial.eval (Y 0) p) := by
+    qB (NCPolynomial.eval (Y t) p) =
+      qB (NCPolynomial.eval (Y 0) p) := by
   classical
   let V := AlgebraPolynomial.encodedField (TraceCocycle.fieldCoefficients h l)
   let J := Finset.univ.sup (fun ib => NCPolynomial.degree (V ib))
@@ -1995,18 +1995,18 @@ theorem source_laurent_moments {ι : Type uι} [Fintype ι] [DecidableEq ι]
       (Finset.mem_univ ib)).trans (Nat.le_succ _)
   have hmass (ib) : NCPolynomial.mass (V ib) ≤ B :=
     Finset.single_le_sum (fun i _ => NCPolynomial.mass_nonneg (V i)) (Finset.mem_univ ib)
-  have hinitial (q) : canonicalTrace (NCPolynomial.eval (Y 0) (NCPolynomial.delta V q)) = 0 := by
-    have hinit : Y 0 = fun ib => groupUnitary (AlgebraPolynomial.signed ib) := funext hY₀
+  have hinitial (q) : qB (NCPolynomial.eval (Y 0) (NCPolynomial.delta V q)) = 0 := by
+    have hinit : Y 0 = fun ib => qD (AlgebraPolynomial.signed ib) := funext hY₀
     rw [hinit, canonicalTrace_eval]
     exact AlgebraPolynomial.encoded_initial_trace h l q
   have hreal (L : ℂ →L[ℝ] ℝ) :
-      L (canonicalTrace (NCPolynomial.eval (Y t) p)) =
-      L (canonicalTrace (NCPolynomial.eval (Y 0) p)) := by
-    let Lt := L.comp ((canonicalTraceCLM (G := FreeGroup (Option ι))).restrictScalars ℝ)
+      L (qB (NCPolynomial.eval (Y t) p)) =
+      L (qB (NCPolynomial.eval (Y 0) p)) := by
+    let Lt := L.comp ((zJ (G := FreeGroup (Option ι))).restrictScalars ℝ)
     apply NCPolynomial.polynomial_moments Y V Lt hsmooth hODE 1 le_rfl hbounded
       J B hB hdeg hmass
     intro q
-    change L (canonicalTrace (NCPolynomial.eval (Y 0) (NCPolynomial.delta V q))) = 0
+    change L (qB (NCPolynomial.eval (Y 0) (NCPolynomial.delta V q))) = 0
     rw [hinitial, map_zero]
   exact Complex.ext (hreal Complex.reCLM) (hreal Complex.imCLM)
 
@@ -2042,19 +2042,19 @@ namespace FreeGroupFactorMain
 open scoped ContDiff
 
  theorem zz0m {G : Type uG} [Group G] (g : G) :
-    groupUnitary g ∈ unitary (groupVonNeumann G) := by
+    qD g ∈ unitary (groupVonNeumann G) := by
   rw [Unitary.mem_iff]
   constructor <;> apply Subtype.ext
   · exact (Unitary.mem_iff.mp (zz0u g)).1
   · exact (Unitary.mem_iff.mp (zz0u g)).2
 
- def generatorUnitary {ι : Type uι} (i : ι) : unitary (groupVonNeumann (FreeGroup ι)) :=
-  ⟨groupUnitary (FreeGroup.of i), zz0m _⟩
+ def qC {ι : Type uι} (i : ι) : unitary (groupVonNeumann (FreeGroup ι)) :=
+  ⟨qD (FreeGroup.of i), zz0m _⟩
 
  theorem zz0k {ι : Type uι} (g : FreeGroup ι) :
-    UnitaryEvaluation.wordHom generatorUnitary g = groupUnitary g := by
-  have he : UnitaryEvaluation.wordHom (generatorUnitary (ι := ι)) =
-      groupUnitaryHom (FreeGroup ι) := by
+    UnitaryEvaluation.wordHom qC g = qD g := by
+  have he : UnitaryEvaluation.wordHom (qC (ι := ι)) =
+      zZ (FreeGroup ι) := by
     apply FreeGroup.ext_hom
     intro i
     rfl
@@ -2063,27 +2063,27 @@ open scoped ContDiff
  theorem laurent_flow_moments {ι : Type uι} [Fintype ι] [DecidableEq ι]
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
     (hS : IsSelfAdjoint (UnitaryEvaluation.laurentValue
-      (generatorUnitary (none : Option ι)) l))
+      (qC (none : Option ι)) l))
     (X : ℝ → ι → groupVonNeumann (FreeGroup (Option ι)))
     (hU : ∀ t j, X t j ∈ unitary (groupVonNeumann (FreeGroup (Option ι))))
-    (hX₀ : X 0 = fun j => groupUnitary (FreeGroup.of (some j)))
+    (hX₀ : X 0 = fun j => qD (FreeGroup.of (some j)))
     (hX : ∀ t, HasDerivAt X (PolynomialFlow.field
-      (UnitaryEvaluation.laurentValue (generatorUnitary (none : Option ι)) l) h (X t)) t) :
+      (UnitaryEvaluation.laurentValue (qC (none : Option ι)) l) h (X t)) t) :
     ∀ t (g : FreeGroup (Option ι)),
-      canonicalTrace (UnitaryEvaluation.wordHom
+      qB (UnitaryEvaluation.wordHom
         (UnitaryEvaluation.extendUnitary (fun j => ⟨X t j, hU t j⟩)
-          (generatorUnitary none)) g) = if g = 1 then 1 else 0 := by
+          (qC none)) g) = if g = 1 then 1 else 0 := by
   classical
-  let C : unitary (groupVonNeumann (FreeGroup (Option ι))) := generatorUnitary none
+  let C : unitary (groupVonNeumann (FreeGroup (Option ι))) := qC none
   let S := UnitaryEvaluation.laurentValue C l
   let Y := UnitaryEvaluation.signedTrajectory X hU C
   have hu0 : UnitaryEvaluation.extendUnitary (fun j => ⟨X 0 j, hU 0 j⟩) C =
-      generatorUnitary := by
+      qC := by
     funext i
     cases i with
     | none => rfl
     | some j => apply Subtype.ext; exact congrFun hX₀ j
-  have hY₀ (ib) : Y 0 ib = groupUnitary (AlgebraPolynomial.signed ib) := by
+  have hY₀ (ib) : Y 0 ib = qD (AlgebraPolynomial.signed ib) := by
     dsimp [Y, UnitaryEvaluation.signedTrajectory]
     rw [hu0, zz0k]
   have hsmooth (ib) : ContDiff ℝ ∞ (fun t => Y t ib) :=
@@ -2109,21 +2109,21 @@ open scoped ContDiff
  theorem actual_laurent_flow_moments {ι : Type uι} [Fintype ι] [DecidableEq ι]
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
     (hS : IsSelfAdjoint (UnitaryEvaluation.laurentValue
-      (generatorUnitary (none : Option ι)) l)) :
+      (qC (none : Option ι)) l)) :
     ∃ (X : ℝ → ι → groupVonNeumann (FreeGroup (Option ι)))
       (hU : ∀ t j, X t j ∈ unitary (groupVonNeumann (FreeGroup (Option ι)))),
-      X 0 = (fun j => groupUnitary (FreeGroup.of (some j))) ∧
+      X 0 = (fun j => qD (FreeGroup.of (some j))) ∧
       (∀ t, HasDerivAt X (PolynomialFlow.field
-        (UnitaryEvaluation.laurentValue (generatorUnitary (none : Option ι)) l) h (X t)) t) ∧
+        (UnitaryEvaluation.laurentValue (qC (none : Option ι)) l) h (X t)) t) ∧
       ∀ t (g : FreeGroup (Option ι)),
-        canonicalTrace (UnitaryEvaluation.wordHom
+        qB (UnitaryEvaluation.wordHom
           (UnitaryEvaluation.extendUnitary (fun j => ⟨X t j, hU t j⟩)
-            (generatorUnitary none)) g) = if g = 1 then 1 else 0 := by
+            (qC none)) g) = if g = 1 then 1 else 0 := by
   classical
-  let C : unitary (groupVonNeumann (FreeGroup (Option ι))) := generatorUnitary none
+  let C : unitary (groupVonNeumann (FreeGroup (Option ι))) := qC none
   let S := UnitaryEvaluation.laurentValue C l
   obtain ⟨X, hX₀, hX, hU⟩ := PolynomialFlow.global_unitary_solution S hS h
-    (fun j => groupUnitary (FreeGroup.of (some j))) (fun j => zz0m _)
+    (fun j => qD (FreeGroup.of (some j))) (fun j => zz0m _)
   refine ⟨X,hU,hX₀,hX,?_⟩
   exact laurent_flow_moments h l hS X hU hX₀ hX
 
@@ -2214,76 +2214,76 @@ open scoped NNReal Topology BigOperators ContDiff
 
 open scoped ComplexConjugate
 
-abbrev deltaOne {G : Type uG} [Group G] : GroupHilbert G := by
+abbrev qJ {G : Type uG} [Group G] : qI G := by
   classical
   exact lp.single 2 1 1
 
-theorem deltaOne_eq {G : Type uG} [Group G] [DecidableEq G] :
-    (deltaOne : GroupHilbert G) = lp.single 2 1 1 := by
+theorem zQ {G : Type uG} [Group G] [DecidableEq G] :
+    (qJ : qI G) = lp.single 2 1 1 := by
   ext x
-  simp [deltaOne, lp.single_apply, Pi.single_apply]
+  simp [qJ, lp.single_apply, Pi.single_apply]
 
 theorem groupVN_matrix {G : Type uG} [Group G] [DecidableEq G]
     (T : groupVonNeumann G) (x y : G) :
-    ((T : GroupOperator G) (lp.single 2 y 1)) x =
-      ((T : GroupOperator G) deltaOne) (x * y⁻¹) := by
-  have hr : rightRegular y⁻¹ deltaOne = lp.single 2 y 1 := by
+    ((T : qA G) (lp.single 2 y 1)) x =
+      ((T : qA G) qJ) (x * y⁻¹) := by
+  have hr : qR y⁻¹ qJ = lp.single 2 y 1 := by
     ext b
-    simp [deltaOne, lp.single_apply, Pi.single_apply, mul_inv_eq_one]
+    simp [qJ, lp.single_apply, Pi.single_apply, mul_inv_eq_one]
   rw [← hr]
-  have hc := congrArg (fun f : GroupOperator G => f deltaOne)
+  have hc := congrArg (fun f : qA G => f qJ)
     (zz0e T y⁻¹)
   simpa only [mul_apply_eq_comp, zz06] using
-    congrArg (fun v : GroupHilbert G => v x) hc.symm
+    congrArg (fun v : qI G => v x) hc.symm
 
-theorem groupVN_star_coefficient {G : Type uG} [Group G] [DecidableEq G]
+theorem zk {G : Type uG} [Group G] [DecidableEq G]
     (T : groupVonNeumann G) (x : G) :
-    ((star T : GroupOperator G) deltaOne) x =
-      conj (((T : GroupOperator G) deltaOne) x⁻¹) := by
+    ((star T : qA G) qJ) x =
+      conj (((T : qA G) qJ) x⁻¹) := by
   calc
-    ((star T : GroupOperator G) deltaOne) x =
-        inner ℂ (lp.single 2 x (1 : ℂ)) ((star T : GroupOperator G) deltaOne) := by
+    ((star T : qA G) qJ) x =
+        inner ℂ (lp.single 2 x (1 : ℂ)) ((star T : qA G) qJ) := by
       simp only [lp.inner_single_left, RCLike.inner_apply, map_one, mul_one]
-    _ = inner ℂ ((T : GroupOperator G) (lp.single 2 x 1)) deltaOne := by
+    _ = inner ℂ ((T : qA G) (lp.single 2 x 1)) qJ := by
       exact ContinuousLinearMap.adjoint_inner_right _ _ _
-    _ = conj (((T : GroupOperator G) (lp.single 2 x 1)) 1) := by
-      simp only [deltaOne, lp.inner_single_right, RCLike.inner_apply, one_mul]
+    _ = conj (((T : qA G) (lp.single 2 x 1)) 1) := by
+      simp only [qJ, lp.inner_single_right, RCLike.inner_apply, one_mul]
     _ = _ := by rw [groupVN_matrix]; simp
 
 theorem zz04 {G : Type uG} [Group G] [DecidableEq G]
     (T U : groupVonNeumann G) :
-    canonicalTrace (star T * U) = inner ℂ
-      ((T : GroupOperator G) deltaOne) ((U : GroupOperator G) deltaOne) := by
+    qB (star T * U) = inner ℂ
+      ((T : qA G) qJ) ((U : qA G) qJ) := by
   classical
-  rw [zz01, ← deltaOne_eq]
-  change inner ℂ deltaOne (star (T : GroupOperator G) ((U : GroupOperator G) deltaOne)) = _
+  rw [zz01, ← zQ]
+  change inner ℂ qJ (star (T : qA G) ((U : qA G) qJ)) = _
   rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
 
 theorem canonicalTrace_mul {G : Type uG} [Group G] [DecidableEq G]
-    (T U : groupVonNeumann G) : canonicalTrace (T * U) = canonicalTrace (U * T) := by
+    (T U : groupVonNeumann G) : qB (T * U) = qB (U * T) := by
   have he (T U : groupVonNeumann G) :
-      canonicalTrace (T * U) = ∑' x : G,
-        ((T : GroupOperator G) deltaOne) x⁻¹ * ((U : GroupOperator G) deltaOne) x := by
+      qB (T * U) = ∑' x : G,
+        ((T : qA G) qJ) x⁻¹ * ((U : qA G) qJ) x := by
     rw [← star_star T, zz04]
-    change (∑' x, inner ℂ (((star T : GroupOperator G) deltaOne) x)
-      (((U : GroupOperator G) deltaOne) x)) = _
+    change (∑' x, inner ℂ (((star T : qA G) qJ) x)
+      (((U : qA G) qJ) x)) = _
     apply tsum_congr
     intro x
-    rw [groupVN_star_coefficient]
+    rw [zk]
     simp [RCLike.inner_apply, mul_comm]
   rw [he, he]
   simpa only [Equiv.inv_apply, inv_inv, mul_comm] using
     ((Equiv.inv G).tsum_eq (fun x =>
-      ((T : GroupOperator G) deltaOne) x⁻¹ * ((U : GroupOperator G) deltaOne) x)).symm
+      ((T : qA G) qJ) x⁻¹ * ((U : qA G) qJ) x)).symm
 
-def hilbertSequenceMap {G : Type uG} {H : Type uH} (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H)
-    (ξ : lp (fun _ : ℕ => GroupHilbert G) 2) :
-    lp (fun _ : ℕ => GroupHilbert H) 2 :=
+def zU {G : Type uG} {H : Type uH} (e : qI G ≃ₗᵢ[ℂ] qI H)
+    (ξ : lp (fun _ : ℕ => qI G) 2) :
+    lp (fun _ : ℕ => qI H) 2 :=
   ⟨fun n => e (ξ n), Memℓp.of_norm (by simpa only [e.norm_map] using (lp.memℓp ξ).norm)⟩
 
 theorem zz0z {G : Type uG} {H : Type uH}
-    (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H) :
-    @Continuous _ _ (ultraweakOperatorTopology G) (ultraweakOperatorTopology H)
+    (e : qI G ≃ₗᵢ[ℂ] qI H) :
+    @Continuous _ _ (qW G) (qW H)
       e.conjStarAlgEquiv := by
   apply continuous_iInf_rng.mpr
   intro ξ
@@ -2291,9 +2291,9 @@ theorem zz0z {G : Type uG} {H : Type uH}
   intro η
   apply continuous_induced_rng.mpr
   have heq :
-      (fun T : GroupOperator G => ∑' k : ℕ, inner ℂ (η k) (e.conjStarAlgEquiv T (ξ k))) =
-      (fun T : GroupOperator G => ∑' k : ℕ,
-        inner ℂ (hilbertSequenceMap e.symm η k) (T (hilbertSequenceMap e.symm ξ k))) := by
+      (fun T : qA G => ∑' k : ℕ, inner ℂ (η k) (e.conjStarAlgEquiv T (ξ k))) =
+      (fun T : qA G => ∑' k : ℕ,
+        inner ℂ (zU e.symm η k) (T (zU e.symm ξ k))) := by
     funext T
     apply tsum_congr
     intro k
@@ -2301,57 +2301,57 @@ theorem zz0z {G : Type uG} {H : Type uH}
       inner ℂ (e.symm (η k)) (T (e.symm (ξ k)))
     rw [← e.inner_map_map]
     simp
-  change @Continuous _ _ (ultraweakOperatorTopology G) _
-    (fun T : GroupOperator G => ∑' k : ℕ, inner ℂ (η k) (e.conjStarAlgEquiv T (ξ k)))
+  change @Continuous _ _ (qW G) _
+    (fun T : qA G => ∑' k : ℕ, inner ℂ (η k) (e.conjStarAlgEquiv T (ξ k)))
   rw [heq]
-  exact continuous_iInf_dom (i := hilbertSequenceMap e.symm ξ)
-    (continuous_iInf_dom (i := hilbertSequenceMap e.symm η) continuous_induced_dom)
+  exact continuous_iInf_dom (i := zU e.symm ξ)
+    (continuous_iInf_dom (i := zU e.symm η) continuous_induced_dom)
 
-def spatialGroupIso {G : Type uG} {H : Type uH} [Group G] [Group H]
-    (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H)
-    (hVN : ∀ T : GroupOperator G,
+def zX {G : Type uG} {H : Type uH} [Group G] [Group H]
+    (e : qI G ≃ₗᵢ[ℂ] qI H)
+    (hVN : ∀ T : qA G,
       T ∈ groupVonNeumann G ↔ e.conjStarAlgEquiv T ∈ groupVonNeumann H) :
     groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann H where
   toFun T := ⟨e.conjStarAlgEquiv T, (hVN T).mp T.property⟩
   invFun T := ⟨e.conjStarAlgEquiv.symm T, (hVN _).mpr (by rw [e.conjStarAlgEquiv.apply_symm_apply]; exact T.property)⟩
   left_inv T := Subtype.ext (e.conjStarAlgEquiv.symm_apply_apply T)
   right_inv T := Subtype.ext (e.conjStarAlgEquiv.apply_symm_apply T)
-  map_mul' T U := Subtype.ext (map_mul e.conjStarAlgEquiv (T : GroupOperator G) (U : GroupOperator G))
-  map_add' T U := Subtype.ext (map_add e.conjStarAlgEquiv (T : GroupOperator G) (U : GroupOperator G))
-  map_star' T := Subtype.ext (map_star e.conjStarAlgEquiv (T : GroupOperator G))
-  map_smul' c T := Subtype.ext (map_smul e.conjStarAlgEquiv c (T : GroupOperator G))
+  map_mul' T U := Subtype.ext (map_mul e.conjStarAlgEquiv (T : qA G) (U : qA G))
+  map_add' T U := Subtype.ext (map_add e.conjStarAlgEquiv (T : qA G) (U : qA G))
+  map_star' T := Subtype.ext (map_star e.conjStarAlgEquiv (T : qA G))
+  map_smul' c T := Subtype.ext (map_smul e.conjStarAlgEquiv c (T : qA G))
 
 theorem zz0w {G : Type uG} {H : Type uH} [Group G] [Group H]
-    (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H)
-    (hVN : ∀ T : GroupOperator G,
+    (e : qI G ≃ₗᵢ[ℂ] qI H)
+    (hVN : ∀ T : qA G,
       T ∈ groupVonNeumann G ↔ e.conjStarAlgEquiv T ∈ groupVonNeumann H) :
-    @Continuous _ _ (groupUltraweakTopology G) (groupUltraweakTopology H)
-      (spatialGroupIso e hVN) := by
-  let : TopologicalSpace (GroupOperator G) := ultraweakOperatorTopology G
-  let : TopologicalSpace (GroupOperator H) := ultraweakOperatorTopology H
-  let : TopologicalSpace (groupVonNeumann G) := groupUltraweakTopology G
-  let : TopologicalSpace (groupVonNeumann H) := groupUltraweakTopology H
+    @Continuous _ _ (qE G) (qE H)
+      (zX e hVN) := by
+  let : TopologicalSpace (qA G) := qW G
+  let : TopologicalSpace (qA H) := qW H
+  let : TopologicalSpace (groupVonNeumann G) := qE G
+  let : TopologicalSpace (groupVonNeumann H) := qE H
   apply continuous_induced_rng.mpr
-  have hinc : Continuous (fun T : groupVonNeumann G => (T : GroupOperator G)) :=
+  have hinc : Continuous (fun T : groupVonNeumann G => (T : qA G)) :=
     continuous_induced_dom
   exact (zz0z e).comp hinc
 
 theorem normalTracialIso_of_spatial {G : Type uG} {H : Type uH} [Group G] [Group H]
-    (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H)
-    (hδ : e deltaOne = deltaOne)
-    (hVN : ∀ T : GroupOperator G,
+    (e : qI G ≃ₗᵢ[ℂ] qI H)
+    (hδ : e qJ = qJ)
+    (hVN : ∀ T : qA G,
       T ∈ groupVonNeumann G ↔ e.conjStarAlgEquiv T ∈ groupVonNeumann H) :
-    HasNormalTracialIso G H := by
+    qb G H := by
   classical
-  refine ⟨spatialGroupIso e hVN, fun T => ?_, zz0w e hVN⟩
+  refine ⟨zX e hVN, fun T => ?_, zz0w e hVN⟩
   rw [zz01, zz01]
-  change inner ℂ deltaOne (e ((T : GroupOperator G) (e.symm deltaOne))) =
-    inner ℂ deltaOne ((T : GroupOperator G) deltaOne)
+  change inner ℂ qJ (e ((T : qA G) (e.symm qJ))) =
+    inner ℂ qJ ((T : qA G) qJ)
   rw [← hδ, e.symm_apply_apply, e.inner_map_map]
 
 open scoped ComplexConjugate ENNReal
 
- theorem zz0t {G : Type uG} [DecidableEq G] (T U : GroupOperator G)
+ theorem zz0t {G : Type uG} [DecidableEq G] (T U : qA G)
     (h : ∀ g, T (lp.single 2 g 1) = U (lp.single 2 g 1)) : T = U := by
   classical
   apply ContinuousLinearMap.ext
@@ -2367,8 +2367,8 @@ open scoped ComplexConjugate ENNReal
   simp only [he] at hT
   exact hT.unique hU
 
- theorem operator_coeff_tsum {G : Type uG} [DecidableEq G] (T : GroupOperator G)
-    (ξ : GroupHilbert G) (x : G) :
+ theorem operator_coeff_tsum {G : Type uG} [DecidableEq G] (T : qA G)
+    (ξ : qI G) (x : G) :
     (T ξ) x = ∑' y : G, (T (lp.single 2 y 1)) x * ξ y := by
   calc
     (T ξ) x = inner ℂ (lp.single 2 x 1) (T ξ) := by simp [lp.inner_single_left]
@@ -2387,65 +2387,65 @@ open scoped ComplexConjugate ENNReal
           _ = _ := by simp [lp.inner_single_left]
       simp only [RCLike.inner_apply, he, mul_comm]
 
- theorem matrix_of_commute_right {G : Type uG} [Group G] [DecidableEq G]
-    (T : GroupOperator G) (hT : ∀ g, rightRegular g * T = T * rightRegular g)
+ theorem zq {G : Type uG} [Group G] [DecidableEq G]
+    (T : qA G) (hT : ∀ g, qR g * T = T * qR g)
     (x y : G) :
-    (T (lp.single 2 y 1)) x = (T deltaOne) (x * y⁻¹) := by
-  have hr : rightRegular y⁻¹ deltaOne = lp.single 2 y 1 := by
+    (T (lp.single 2 y 1)) x = (T qJ) (x * y⁻¹) := by
+  have hr : qR y⁻¹ qJ = lp.single 2 y 1 := by
     ext b
-    simp [deltaOne, lp.single_apply, Pi.single_apply, mul_inv_eq_one]
+    simp [qJ, lp.single_apply, Pi.single_apply, mul_inv_eq_one]
   rw [← hr]
-  have hc := congrArg (fun f : GroupOperator G => f deltaOne) (hT y⁻¹)
+  have hc := congrArg (fun f : qA G => f qJ) (hT y⁻¹)
   simpa only [mul_apply_eq_comp, zz06] using
-    congrArg (fun v : GroupHilbert G => v x) hc.symm
+    congrArg (fun v : qI G => v x) hc.symm
 
- theorem matrix_of_commute_left {G : Type uG} [Group G] [DecidableEq G]
-    (T : GroupOperator G) (hT : ∀ g, leftRegular g * T = T * leftRegular g)
+ theorem zv {G : Type uG} [Group G] [DecidableEq G]
+    (T : qA G) (hT : ∀ g, qP g * T = T * qP g)
     (x y : G) :
-    (T (lp.single 2 y 1)) x = (T deltaOne) (y⁻¹ * x) := by
-  have hl : leftRegular y deltaOne = lp.single 2 y 1 := by
+    (T (lp.single 2 y 1)) x = (T qJ) (y⁻¹ * x) := by
+  have hl : qP y qJ = lp.single 2 y 1 := by
     ext b
-    simp [deltaOne, lp.single_apply, Pi.single_apply, inv_mul_eq_one, eq_comm]
+    simp [qJ, lp.single_apply, Pi.single_apply, inv_mul_eq_one, eq_comm]
   rw [← hl]
-  have hc := congrArg (fun f : GroupOperator G => f deltaOne) (hT y)
+  have hc := congrArg (fun f : qA G => f qJ) (hT y)
   simpa only [mul_apply_eq_comp, zz19] using
-    congrArg (fun v : GroupHilbert G => v x) hc.symm
+    congrArg (fun v : qI G => v x) hc.symm
 
  theorem zz03 {G : Type uG} [Group G]
-    (T : GroupOperator G) : T ∈ groupVonNeumann G ↔
-      ∀ g, rightRegular g * T = T * rightRegular g := by
+    (T : qA G) : T ∈ groupVonNeumann G ↔
+      ∀ g, qR g * T = T * qR g := by
   classical
   refine ⟨fun h g => zz0e ⟨T,h⟩ g, ?_⟩
   intro hT
-  have hc (U : GroupOperator G) (hU : ∀ g, leftRegular g * U = U * leftRegular g) :
+  have hc (U : qA G) (hU : ∀ g, qP g * U = U * qP g) :
       U * T = T * U := by
     apply zz0t
     intro k
     ext x
     have hleft : ((U * T) (lp.single 2 k 1)) x =
-        ∑' y : G, (U deltaOne) (y⁻¹ * x) * (T deltaOne) (y * k⁻¹) := by
+        ∑' y : G, (U qJ) (y⁻¹ * x) * (T qJ) (y * k⁻¹) := by
       change (U (T (lp.single 2 k 1))) x = _
       rw [operator_coeff_tsum U]
       apply tsum_congr
       intro y
-      rw [matrix_of_commute_left U hU x y, matrix_of_commute_right T hT y k]
+      rw [zv U hU x y, zq T hT y k]
     have hright : ((T * U) (lp.single 2 k 1)) x =
-        ∑' y : G, (T deltaOne) (x * y⁻¹) * (U deltaOne) (k⁻¹ * y) := by
+        ∑' y : G, (T qJ) (x * y⁻¹) * (U qJ) (k⁻¹ * y) := by
       change (T (U (lp.single 2 k 1))) x = _
       rw [operator_coeff_tsum T]
       apply tsum_congr
       intro y
-      rw [matrix_of_commute_right T hT x y, matrix_of_commute_left U hU y k]
+      rw [zq T hT x y, zv U hU y k]
     rw [hleft, hright]
     let e : G ≃ G := ((Equiv.inv G).trans (Equiv.mulLeft x)).trans (Equiv.mulRight k)
-    have hs := e.tsum_eq (fun y => (U deltaOne) (y⁻¹ * x) * (T deltaOne) (y * k⁻¹))
-    change (∑' c : G, (U deltaOne) ((x * c⁻¹ * k)⁻¹ * x) *
-      (T deltaOne) (x * c⁻¹ * k * k⁻¹)) = _ at hs
+    have hs := e.tsum_eq (fun y => (U qJ) (y⁻¹ * x) * (T qJ) (y * k⁻¹))
+    change (∑' c : G, (U qJ) ((x * c⁻¹ * k)⁻¹ * x) *
+      (T qJ) (x * c⁻¹ * k * k⁻¹)) = _ at hs
     simpa only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel,
       mul_inv_cancel, mul_one, mul_comm] using hs.symm
   rw [groupVonNeumann, StarSubalgebra.mem_centralizer_iff]
   intro U hU
-  have hu : ∀ g, leftRegular g * U = U * leftRegular g := by
+  have hu : ∀ g, qP g * U = U * qP g := by
     intro g
     exact ((StarSubalgebra.mem_centralizer_iff ℂ).mp hU _
       (zz0f g)).1
@@ -2457,14 +2457,14 @@ open scoped ComplexConjugate ENNReal
 open scoped ComplexConjugate
 
  theorem rightRegular_single {G : Type uG} [Group G] [DecidableEq G] (g y : G) :
-    rightRegular g (lp.single 2 y (1 : ℂ)) = lp.single 2 (y * g⁻¹) 1 := by
+    qR g (lp.single 2 y (1 : ℂ)) = lp.single 2 (y * g⁻¹) 1 := by
   ext x
   simp only [zz06, lp.single_apply, Pi.single_apply]
   congr 1
   exact propext (eq_mul_inv_iff_mul_eq.symm)
 
  theorem mem_groupVN_of_matrix_invariant {G : Type uG} [Group G] [DecidableEq G]
-    (T : GroupOperator G)
+    (T : qA G)
     (hT : ∀ x y g : G, (T (lp.single 2 (y*g) 1)) (x*g) =
       (T (lp.single 2 y 1)) x) : T ∈ groupVonNeumann G := by
   rw [zz03]
@@ -2473,15 +2473,15 @@ open scoped ComplexConjugate
   intro y
   ext x
   simp only [mul_apply_eq_comp, zz06]
-  change (T (lp.single 2 y 1)) (x*g) = (T (rightRegular g (lp.single 2 y 1))) x
+  change (T (lp.single 2 y 1)) (x*g) = (T (qR g (lp.single 2 y 1))) x
   rw [rightRegular_single]
   simpa only [mul_inv_cancel_right] using (hT (x*g) y g⁻¹).symm
 
  theorem haar_orbit_orthonormal {G : Type uG} {H : Type uH} [Group G] [Group H] [DecidableEq G]
     (ρ : G →* groupVonNeumann H)
     (hstar : ∀ g, star (ρ g) = ρ g⁻¹)
-    (htrace : ∀ g, canonicalTrace (ρ g) = if g = 1 then 1 else 0) :
-    Orthonormal ℂ (fun g => ((ρ g : groupVonNeumann H) : GroupOperator H) deltaOne) := by
+    (htrace : ∀ g, qB (ρ g) = if g = 1 then 1 else 0) :
+    Orthonormal ℂ (fun g => ((ρ g : groupVonNeumann H) : qA H) qJ) := by
   classical
   rw [orthonormal_iff_ite]
   intro x y
@@ -2491,42 +2491,42 @@ open scoped ComplexConjugate
  theorem zz12 {G : Type uG} {H : Type uH} [Group G] [Group H] [DecidableEq G]
     (ρ : G →* groupVonNeumann H)
     (hstar : ∀ g, star (ρ g) = ρ g⁻¹)
-    (htrace : ∀ g, canonicalTrace (ρ g) = if g = 1 then 1 else 0)
+    (htrace : ∀ g, qB (ρ g) = if g = 1 then 1 else 0)
     (htotal : ⊤ ≤ (Submodule.span ℂ (Set.range
-      (fun g => ((ρ g : groupVonNeumann H) : GroupOperator H) deltaOne))).topologicalClosure) :
-    ∃ e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H,
-      e deltaOne = deltaOne ∧
-      (∀ g, e.conjStarAlgEquiv (leftRegular g) = (ρ g : GroupOperator H)) ∧
-      ∀ T : GroupOperator G, T ∈ groupVonNeumann G ↔
+      (fun g => ((ρ g : groupVonNeumann H) : qA H) qJ))).topologicalClosure) :
+    ∃ e : qI G ≃ₗᵢ[ℂ] qI H,
+      e qJ = qJ ∧
+      (∀ g, e.conjStarAlgEquiv (qP g) = (ρ g : qA H)) ∧
+      ∀ T : qA G, T ∈ groupVonNeumann G ↔
         e.conjStarAlgEquiv T ∈ groupVonNeumann H := by
   classical
-  let v : G → GroupHilbert H := fun g => ((ρ g : groupVonNeumann H) : GroupOperator H) deltaOne
+  let v : G → qI H := fun g => ((ρ g : groupVonNeumann H) : qA H) qJ
   have hon : Orthonormal ℂ v := haar_orbit_orthonormal ρ hstar htrace
-  let e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H :=
+  let e : qI G ≃ₗᵢ[ℂ] qI H :=
     (hon.isHilbertSum htotal).linearIsometryEquiv.symm
   have he (g : G) : e (lp.single 2 g 1) = v g :=
     hon.linearIsometryEquiv_symm_apply_single_one htotal g
-  have hδ : e deltaOne = deltaOne := by
-    rw [deltaOne_eq, he]
+  have hδ : e qJ = qJ := by
+    rw [zQ, he]
     simp [v]
-  have hleft (g : G) : e.conjStarAlgEquiv (leftRegular g) = (ρ g : GroupOperator H) := by
+  have hleft (g : G) : e.conjStarAlgEquiv (qP g) = (ρ g : qA H) := by
     apply e.conjStarAlgEquiv.symm.injective
-    change e.conjStarAlgEquiv.symm (e.conjStarAlgEquiv (leftRegular g)) =
-      e.conjStarAlgEquiv.symm (ρ g : GroupOperator H)
+    change e.conjStarAlgEquiv.symm (e.conjStarAlgEquiv (qP g)) =
+      e.conjStarAlgEquiv.symm (ρ g : qA H)
     rw [e.conjStarAlgEquiv.symm_apply_apply]
     apply zz0t
     intro y
     apply e.injective
-    change e (leftRegular g (lp.single 2 y 1)) =
-      e (e.symm ((ρ g : GroupOperator H) (e (lp.single 2 y 1))))
+    change e (qP g (lp.single 2 y 1)) =
+      e (e.symm ((ρ g : qA H) (e (lp.single 2 y 1))))
     rw [e.apply_symm_apply, he]
-    have hl : leftRegular g (lp.single 2 y (1 : ℂ)) = lp.single 2 (g*y) 1 := by
+    have hl : qP g (lp.single 2 y (1 : ℂ)) = lp.single 2 (g*y) 1 := by
       ext x
       simp only [zz19, lp.single_apply, Pi.single_apply]
       congr 1
       exact propext (inv_mul_eq_iff_eq_mul)
     rw [hl, he]
-    change ((ρ (g*y) : groupVonNeumann H) : GroupOperator H) deltaOne = _
+    change ((ρ (g*y) : groupVonNeumann H) : qA H) qJ = _
     rw [map_mul]
     rfl
   refine ⟨e, hδ, hleft, ?_⟩
@@ -2536,39 +2536,39 @@ open scoped ComplexConjugate
     rw [zz03]
     intro g
     apply e.conjStarAlgEquiv.symm.injective
-    change e.conjStarAlgEquiv.symm (rightRegular g * e.conjStarAlgEquiv T) =
-      e.conjStarAlgEquiv.symm (e.conjStarAlgEquiv T * rightRegular g)
+    change e.conjStarAlgEquiv.symm (qR g * e.conjStarAlgEquiv T) =
+      e.conjStarAlgEquiv.symm (e.conjStarAlgEquiv T * qR g)
     rw [map_mul, map_mul, e.conjStarAlgEquiv.symm_apply_apply]
-    have hc : e.conjStarAlgEquiv.symm (rightRegular g) ∈
-        StarSubalgebra.centralizer ℂ (leftTranslations G) := by
+    have hc : e.conjStarAlgEquiv.symm (qR g) ∈
+        StarSubalgebra.centralizer ℂ (zO G) := by
       rw [StarSubalgebra.mem_centralizer_iff, zz09]
       rintro _ ⟨x,rfl⟩
       constructor
       · apply e.conjStarAlgEquiv.injective
-        change e.conjStarAlgEquiv (leftRegular _ * e.conjStarAlgEquiv.symm (rightRegular g)) =
-          e.conjStarAlgEquiv (e.conjStarAlgEquiv.symm (rightRegular g) * leftRegular _)
+        change e.conjStarAlgEquiv (qP _ * e.conjStarAlgEquiv.symm (qR g)) =
+          e.conjStarAlgEquiv (e.conjStarAlgEquiv.symm (qR g) * qP _)
         rw [map_mul, map_mul, e.conjStarAlgEquiv.apply_symm_apply, hleft]
         exact (zz0e (ρ x) g).symm
       · rw [zz08]
         apply e.conjStarAlgEquiv.injective
-        change e.conjStarAlgEquiv (leftRegular _ * e.conjStarAlgEquiv.symm (rightRegular g)) =
-          e.conjStarAlgEquiv (e.conjStarAlgEquiv.symm (rightRegular g) * leftRegular _)
+        change e.conjStarAlgEquiv (qP _ * e.conjStarAlgEquiv.symm (qR g)) =
+          e.conjStarAlgEquiv (e.conjStarAlgEquiv.symm (qR g) * qP _)
         rw [map_mul, map_mul, e.conjStarAlgEquiv.apply_symm_apply, hleft]
         exact (zz0e (ρ x⁻¹) g).symm
     exact ((StarSubalgebra.mem_centralizer_iff ℂ).mp hT _ hc).1
   · intro hT
     let U : groupVonNeumann H := ⟨e.conjStarAlgEquiv T, hT⟩
     have hm (x y : G) : (T (lp.single 2 y 1)) x =
-        canonicalTrace (star (ρ x) * U * ρ y) := by
+        qB (star (ρ x) * U * ρ y) := by
       calc
         (T (lp.single 2 y 1)) x = inner ℂ (lp.single 2 x 1) (T (lp.single 2 y 1)) := by
           simp [lp.inner_single_left]
-        _ = inner ℂ (v x) ((U : GroupOperator H) (v y)) := by
+        _ = inner ℂ (v x) ((U : qA H) (v y)) := by
           rw [← he x, ← he y, ← e.inner_map_map]
           change inner ℂ (e (lp.single 2 x 1)) (e (T (lp.single 2 y 1))) =
             inner ℂ (e (lp.single 2 x 1)) (e (T (e.symm (e (lp.single 2 y 1)))))
           rw [e.symm_apply_apply]
-        _ = canonicalTrace (star (ρ x) * U * ρ y) := by
+        _ = qB (star (ρ x) * U * ρ y) := by
           rw [mul_assoc, zz04]
           rfl
     apply mem_groupVN_of_matrix_invariant T
@@ -2582,30 +2582,30 @@ open scoped ComplexConjugate
  theorem zz0o {G : Type uG} {H : Type uH} [Group G] [Group H] [DecidableEq G]
     (ρ : G →* groupVonNeumann H)
     (hstar : ∀ g, star (ρ g) = ρ g⁻¹)
-    (htrace : ∀ g, canonicalTrace (ρ g) = if g = 1 then 1 else 0)
+    (htrace : ∀ g, qB (ρ g) = if g = 1 then 1 else 0)
     (htotal : ⊤ ≤ (Submodule.span ℂ (Set.range
-      (fun g => ((ρ g : groupVonNeumann H) : GroupOperator H) deltaOne))).topologicalClosure) :
-    HasNormalTracialIso G H := by
+      (fun g => ((ρ g : groupVonNeumann H) : qA H) qJ))).topologicalClosure) :
+    qb G H := by
   obtain ⟨e,hδ,_hρ,hVN⟩ := zz12 ρ hstar htrace htotal
   exact normalTracialIso_of_spatial e hδ hVN
 
  theorem iso_extension_of_haar_total {G : Type uG} {H : Type uH} [Group G] [Group H] [DecidableEq G]
     (ρ : G →* groupVonNeumann H)
     (hstar : ∀ g, star (ρ g) = ρ g⁻¹)
-    (htrace : ∀ g, canonicalTrace (ρ g) = if g = 1 then 1 else 0)
+    (htrace : ∀ g, qB (ρ g) = if g = 1 then 1 else 0)
     (htotal : ⊤ ≤ (Submodule.span ℂ (Set.range
-      (fun g => ((ρ g : groupVonNeumann H) : GroupOperator H) deltaOne))).topologicalClosure) :
+      (fun g => ((ρ g : groupVonNeumann H) : qA H) qJ))).topologicalClosure) :
     ∃ Φ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann H,
-      (∀ T, canonicalTrace (Φ T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology G) (groupUltraweakTopology H) Φ ∧
-      ∀ g, Φ (groupUnitary g) = ρ g := by
+      (∀ T, qB (Φ T) = qB T) ∧
+      @Continuous _ _ (qE G) (qE H) Φ ∧
+      ∀ g, Φ (qD g) = ρ g := by
   classical
   obtain ⟨e,hδ,hρ,hVN⟩ := zz12 ρ hstar htrace htotal
-  refine ⟨spatialGroupIso e hVN, ?_, zz0w e hVN, ?_⟩
+  refine ⟨zX e hVN, ?_, zz0w e hVN, ?_⟩
   · intro T
-    rw [zz01, zz01, ← deltaOne_eq, ← deltaOne_eq]
-    change inner ℂ deltaOne (e ((T : GroupOperator G) (e.symm deltaOne))) =
-      inner ℂ deltaOne ((T : GroupOperator G) deltaOne)
+    rw [zz01, zz01, ← zQ, ← zQ]
+    change inner ℂ qJ (e ((T : qA G) (e.symm qJ))) =
+      inner ℂ qJ ((T : qA G) qJ)
     rw [← hδ, e.symm_apply_apply, e.inner_map_map]
   · intro g
     apply Subtype.ext
@@ -2723,64 +2723,64 @@ open scoped ENNReal
 
  theorem flow_word_orbit_total {ι : Type uι} [Fintype ι] [DecidableEq ι]
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l))
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l))
     (X : ℝ → ι → groupVonNeumann (FreeGroup (Option ι)))
     (hU : ∀ t j, X t j ∈ unitary (groupVonNeumann (FreeGroup (Option ι))))
-    (hX₀ : X 0 = fun j => groupUnitary (FreeGroup.of (some j)))
+    (hX₀ : X 0 = fun j => qD (FreeGroup.of (some j)))
     (hX : ∀ t, HasDerivAt X (PolynomialFlow.field
-      (laurentValue (generatorUnitary (none : Option ι)) l) h (X t)) t) (t₀ : ℝ) :
+      (laurentValue (qC (none : Option ι)) l) h (X t)) t) (t₀ : ℝ) :
     ⊤ ≤ (Submodule.span ℂ (Set.range (fun g : FreeGroup (Option ι) =>
       ((wordHom (extendUnitary (fun j => ⟨X t₀ j, hU t₀ j⟩)
-        (generatorUnitary none)) g : groupVonNeumann (FreeGroup (Option ι))) :
-          GroupOperator (FreeGroup (Option ι))) deltaOne))).topologicalClosure := by
+        (qC none)) g : groupVonNeumann (FreeGroup (Option ι))) :
+          qA (FreeGroup (Option ι))) qJ))).topologicalClosure := by
   classical
-  let U := extendUnitary (fun j => ⟨X t₀ j, hU t₀ j⟩) (generatorUnitary none)
-  let ρ : FreeGroup (Option ι) →* GroupOperator (FreeGroup (Option ι)) :=
+  let U := extendUnitary (fun j => ⟨X t₀ j, hU t₀ j⟩) (qC none)
+  let ρ : FreeGroup (Option ι) →* qA (FreeGroup (Option ι)) :=
     (groupVonNeumann _).subtype.toMonoidHom.comp (wordHom U)
-  let K := (Submodule.span ℂ (Set.range (fun g => ρ g deltaOne))).topologicalClosure
+  let K := (Submodule.span ℂ (Set.range (fun g => ρ g qJ))).topologicalClosure
   let E := (reducingAlgebra K).comap (groupVonNeumann _).subtype
-  have hK : IsClosed (K : Set (GroupHilbert (FreeGroup (Option ι)))) :=
+  have hK : IsClosed (K : Set (qI (FreeGroup (Option ι)))) :=
     Submodule.isClosed_topologicalClosure _
   have hE : IsClosed (E : Set (groupVonNeumann (FreeGroup (Option ι)))) :=
     (reducingAlgebra_isClosed K hK).preimage continuous_subtype_val
   have hρ (g) : wordHom U g ∈ E := by
     constructor
-    · exact closedSpan_invariant ρ deltaOne g
+    · exact closedSpan_invariant ρ qJ g
     · have he : star (ρ g) = ρ g⁻¹ := by
         change ((star (wordHom U g) : groupVonNeumann (FreeGroup (Option ι))) :
-          GroupOperator (FreeGroup (Option ι))) = _
+          qA (FreeGroup (Option ι))) = _
         rw [← wordHom_inv]
         rfl
       change ∀ x ∈ K, (star (ρ g)) x ∈ K
       rw [he]
-      exact closedSpan_invariant ρ deltaOne g⁻¹
-  have hC : (generatorUnitary (none : Option ι) : groupVonNeumann _) ∈ E := by
+      exact closedSpan_invariant ρ qJ g⁻¹
+  have hC : (qC (none : Option ι) : groupVonNeumann _) ∈ E := by
     simpa only [wordHom_of, U, extendUnitary, Option.elim_none] using hρ (FreeGroup.of none)
   have hXt : ∀ j, X t₀ j ∈ E := by
     intro j
     simpa only [wordHom_of, U, extendUnitary, Option.elim_some] using hρ (FreeGroup.of (some j))
   have hXS := PolynomialFlow.solution_mem_subalgebra E hE
-    (laurentValue (generatorUnitary (none : Option ι)) l) hS
+    (laurentValue (qC (none : Option ι)) l) hS
     (laurentValue_mem E _ hC l) h X hX hU t₀ hXt
-  have hgen (i : Option ι) : (generatorUnitary i : groupVonNeumann _) ∈ E := by
+  have hgen (i : Option ι) : (qC i : groupVonNeumann _) ∈ E := by
     cases i with
     | none => exact hC
     | some j =>
-      change groupUnitary (FreeGroup.of (some j)) ∈ E
+      change qD (FreeGroup.of (some j)) ∈ E
       simpa only [hX₀] using hXS 0 j
-  have hgroup (g : FreeGroup (Option ι)) : groupUnitary g ∈ E := by
+  have hgroup (g : FreeGroup (Option ι)) : qD g ∈ E := by
     rw [← zz0k]
-    exact wordHom_mem E generatorUnitary hgen g
-  have hδ : deltaOne ∈ K := by
+    exact wordHom_mem E qC hgen g
+  have hδ : qJ ∈ K := by
     apply Submodule.le_topologicalClosure
     apply Submodule.subset_span
     exact ⟨1, by simp⟩
   have hsingle (g : FreeGroup (Option ι)) : lp.single 2 g (1 : ℂ) ∈ K := by
-    have hh := (hgroup g).1 deltaOne hδ
-    have he : (leftRegular g) deltaOne = lp.single 2 g 1 := by
+    have hh := (hgroup g).1 qJ hδ
+    have he : (qP g) qJ = lp.single 2 g 1 := by
       ext x
-      simp [deltaOne, lp.single_apply, Pi.single_apply, inv_mul_eq_one, eq_comm]
-    change (leftRegular g) deltaOne ∈ K at hh
+      simp [qJ, lp.single_apply, Pi.single_apply, inv_mul_eq_one, eq_comm]
+    change (qP g) qJ ∈ K at hh
     rwa [he] at hh
   change ⊤ ≤ K
   intro ξ _hξ
@@ -2789,7 +2789,7 @@ open scoped ENNReal
   filter_upwards [] with s
   apply K.sum_mem
   intro g _hg
-  have he : lp.single 2 g (ξ g) = (ξ g) • (lp.single 2 g (1 : ℂ) : GroupHilbert (FreeGroup (Option ι))) := by
+  have he : lp.single 2 g (ξ g) = (ξ g) • (lp.single 2 g (1 : ℂ) : qI (FreeGroup (Option ι))) := by
     ext x
     simp [lp.single_apply, Pi.single_apply]
   rw [he]
@@ -2799,25 +2799,25 @@ open UnitaryEvaluation
 
 theorem laurent_flow_automorphisms {ι : Type uι} [Fintype ι] [DecidableEq ι]
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l)) :
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l)) :
     ∃ (X : ℝ → ι → groupVonNeumann (FreeGroup (Option ι)))
       (hU : ∀ t j, X t j ∈ unitary (groupVonNeumann (FreeGroup (Option ι)))),
-      X 0 = (fun j => groupUnitary (FreeGroup.of (some j))) ∧
+      X 0 = (fun j => qD (FreeGroup.of (some j))) ∧
       (∀ t, HasDerivAt X (PolynomialFlow.field
-        (laurentValue (generatorUnitary (none : Option ι)) l) h (X t)) t) ∧
+        (laurentValue (qC (none : Option ι)) l) h (X t)) t) ∧
       ∀ t, ∃ Φ : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ]
           groupVonNeumann (FreeGroup (Option ι)),
-        (∀ T, canonicalTrace (Φ T) = canonicalTrace T) ∧
-        @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option ι)))
-          (groupUltraweakTopology (FreeGroup (Option ι))) Φ ∧
-        ∀ g, Φ (groupUnitary g) = wordHom
-          (extendUnitary (fun j => ⟨X t j, hU t j⟩) (generatorUnitary none)) g := by
+        (∀ T, qB (Φ T) = qB T) ∧
+        @Continuous _ _ (qE (FreeGroup (Option ι)))
+          (qE (FreeGroup (Option ι))) Φ ∧
+        ∀ g, Φ (qD g) = wordHom
+          (extendUnitary (fun j => ⟨X t j, hU t j⟩) (qC none)) g := by
   classical
   obtain ⟨X,hU,hX₀,hX,hm⟩ := actual_laurent_flow_moments h l hS
   refine ⟨X,hU,hX₀,hX,?_⟩
   intro t
   apply iso_extension_of_haar_total
-    (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) (generatorUnitary none)))
+    (wordHom (extendUnitary (fun j => ⟨X t j, hU t j⟩) (qC none)))
   · intro g
     exact (wordHom_inv _ g).symm
   · exact hm t
@@ -3162,16 +3162,16 @@ open scoped BigOperators ENNReal
 open ConjugateSectors CoordinateProjection
 
  theorem operator_eq_zero_of_single {α : Type uα} [DecidableEq α]
-    (T : GroupOperator α) (hT : ∀ g, T (lp.single 2 g 1) = 0) : T = 0 := by
+    (T : qA α) (hT : ∀ g, T (lp.single 2 g 1) = 0) : T = 0 := by
   apply zz0t
   intro g
   simpa only [zero_apply] using hT g
 
  theorem sector_compression {ι : Type uι} [DecidableEq ι] (i : FreeGroup ι)
     (T : groupVonNeumann (FreeGroup (Option ι)))
-    (hsupport : ∀ g, ((T : GroupOperator _) (lp.single 2 1 1)) g ≠ 0 →
+    (hsupport : ∀ g, ((T : qA _) (lp.single 2 1 1)) g ≠ 0 →
       ∃ k : ℤ, k ≠ 0 ∧ g = conjugate i ^ k) :
-    (1 - proj (sector i)) * (T : GroupOperator _) * (1 - proj (sector i)) = 0 := by
+    (1 - proj (sector i)) * (T : qA _) * (1 - proj (sector i)) = 0 := by
   classical
   apply operator_eq_zero_of_single
   intro y
@@ -3181,20 +3181,20 @@ open ConjugateSectors CoordinateProjection
     by_cases hy : y ∈ sector i <;> by_cases hx : x ∈ sector i <;>
       simp_all [Set.indicator, lp.single_apply, Pi.single_apply] <;>
       intro he <;> subst x <;> contradiction
-  change (1 - proj (sector i)) ((T : GroupOperator _)
+  change (1 - proj (sector i)) ((T : qA _)
     ((1 - proj (sector i)) (lp.single 2 y 1))) = 0
   rw [hQ]
   split_ifs with hy
   · simp
   · ext x
-    change ((1 - proj (sector i)) ((T : GroupOperator _) (lp.single 2 y 1))) x = 0
+    change ((1 - proj (sector i)) ((T : qA _) (lp.single 2 y 1))) x = 0
     rw [complement_apply]
     by_cases hx : x ∈ sector i
     · simp [Set.indicator, hx]
     · simp only [Set.indicator_of_mem (Set.mem_compl hx)]
       rw [groupVN_matrix]
       by_contra hne
-      obtain ⟨k, hk, he⟩ := hsupport (x * y⁻¹) (by rwa [deltaOne_eq] at hne)
+      obtain ⟨k, hk, he⟩ := hsupport (x * y⁻¹) (by rwa [zQ] at hne)
       have hx' : x = conjugate i ^ k * y := by
         rw [← he, inv_mul_cancel_right]
       exact hx (hx'.symm ▸ sector_prefix i y hy k hk)
@@ -3203,12 +3203,12 @@ open ConjugateSectors CoordinateProjection
     (s : Finset (FreeGroup ι)) (T : FreeGroup ι → groupVonNeumann (FreeGroup (Option ι)))
     (k : FreeGroup ι → ℝ) (K : ℝ) (hK : 0 ≤ K)
     (hsa : ∀ i ∈ s, star (T i) = T i) (hn : ∀ i ∈ s, ‖T i‖ ≤ K)
-    (hsupport : ∀ i ∈ s, ∀ g, ((T i : GroupOperator (FreeGroup (Option ι))) (lp.single 2 1 1)) g ≠ 0 →
+    (hsupport : ∀ i ∈ s, ∀ g, ((T i : qA (FreeGroup (Option ι))) (lp.single 2 1 1)) g ≠ 0 →
       ∃ m : ℤ, m ≠ 0 ∧ g = conjugate i ^ m) :
-    ‖∑ i ∈ s, (k i : ℂ) • (T i : GroupOperator (FreeGroup (Option ι)))‖ ≤
+    ‖∑ i ∈ s, (k i : ℂ) • (T i : qA (FreeGroup (Option ι)))‖ ≤
       3 * K * Real.sqrt (∑ i ∈ s, k i ^ 2) := by
   apply FreeSum.three_block_bound s (fun i => proj (sector i))
-    (fun i => (T i : GroupOperator (FreeGroup (Option ι)))) k K hK
+    (fun i => (T i : qA (FreeGroup (Option ι)))) k K hK
   · intro i _; exact star_proj _
   · intro i _; exact norm_proj_le _
   · intro i hi; exact congrArg Subtype.val (hsa i hi)
@@ -3221,40 +3221,40 @@ open ConjugateSectors CoordinateProjection
 open scoped BigOperators
 
 @[simp] theorem groupUnitary_mul {G : Type uG} [Group G] (g h : G) :
-    groupUnitary (g*h) = groupUnitary g * groupUnitary h := by
+    qD (g*h) = qD g * qD h := by
   apply Subtype.ext
   exact zz14 g h
 
 @[simp] theorem groupUnitary_inv {G : Type uG} [Group G] (g : G) :
-    groupUnitary g⁻¹ = star (groupUnitary g) := by
+    qD g⁻¹ = star (qD g) := by
   apply Subtype.ext
   exact (zz08 g).symm
 
-@[simp] theorem groupUnitary_one {G : Type uG} [Group G] : groupUnitary (1 : G) = 1 := by
+@[simp] theorem groupUnitary_one {G : Type uG} [Group G] : qD (1 : G) = 1 := by
   apply Subtype.ext
   exact leftRegular_one
 
-def groupLaurent {G : Type uG} [Group G] (g : G) (l : ℤ →₀ ℂ) : groupVonNeumann G :=
-  l.sum (fun m c => c • groupUnitary (g^m))
+def qf {G : Type uG} [Group G] (g : G) (l : ℤ →₀ ℂ) : groupVonNeumann G :=
+  l.sum (fun m c => c • qD (g^m))
 
 theorem groupLaurent_conjugate {G : Type uG} [Group G] (g c : G) (l : ℤ →₀ ℂ) :
-    groupLaurent (g*c*g⁻¹) l = groupUnitary g * groupLaurent c l * star (groupUnitary g) := by
+    qf (g*c*g⁻¹) l = qD g * qf c l * star (qD g) := by
   classical
-  simp only [groupLaurent, Finsupp.sum, Finset.mul_sum, Finset.sum_mul,
+  simp only [qf, Finsupp.sum, Finset.mul_sum, Finset.sum_mul,
     mul_smul_comm, smul_mul_assoc]
   apply Finset.sum_congr rfl
   intro m _hm
   rw [conj_zpow, groupUnitary_mul, groupUnitary_mul, groupUnitary_inv]
 
 theorem groupLaurent_coe {G : Type uG} [Group G] (c : G) (l : ℤ →₀ ℂ) :
-    (groupLaurent c l : GroupOperator G) = ∑ m ∈ l.support, l m • leftRegular (c^m) := by
-  change (groupVonNeumann G).subtype (∑ m ∈ l.support, l m • groupUnitary (c^m)) = _
+    (qf c l : qA G) = ∑ m ∈ l.support, l m • qP (c^m) := by
+  change (groupVonNeumann G).subtype (∑ m ∈ l.support, l m • qD (c^m)) = _
   simp only [map_sum, map_smul]
   rfl
 
 theorem groupLaurent_support {G : Type uG} [Group G] [DecidableEq G]
     (c : G) (l : ℤ →₀ ℂ) (h0 : l 0 = 0) (x : G)
-    (hne : ((groupLaurent c l : GroupOperator G) (lp.single 2 1 1)) x ≠ 0) :
+    (hne : ((qf c l : qA G) (lp.single 2 1 1)) x ≠ 0) :
     ∃ m : ℤ, m ≠ 0 ∧ x = c^m := by
   classical
   by_contra! hn
@@ -3272,28 +3272,28 @@ theorem groupLaurent_support {G : Type uG} [Group G] [DecidableEq G]
 
 theorem centered_laurent_free_sum {ι : Type uι} [DecidableEq ι]
     (l : ℤ →₀ ℂ) (h0 : l 0 = 0)
-    (hsa : IsSelfAdjoint (groupLaurent (FreeGroup.of (none : Option ι)) l))
+    (hsa : IsSelfAdjoint (qf (FreeGroup.of (none : Option ι)) l))
     (K : ℝ) (hK : 0 ≤ K)
-    (hn : ‖groupLaurent (FreeGroup.of (none : Option ι)) l‖ ≤ K)
+    (hn : ‖qf (FreeGroup.of (none : Option ι)) l‖ ≤ K)
     (k : FreeGroup ι →₀ ℝ) :
-    ‖k.sum (fun g r => (r : ℂ) • groupLaurent (ConjugateSectors.conjugate g) l)‖ ≤
+    ‖k.sum (fun g r => (r : ℂ) • qf (ConjugateSectors.conjugate g) l)‖ ≤
       3*K*Real.sqrt (k.sum (fun _ r => r^2)) := by
   classical
   have he (g : FreeGroup ι) := groupLaurent_conjugate
     (FreeGroup.map Option.some g) (FreeGroup.of (none : Option ι)) l
   change ‖(groupVonNeumann (FreeGroup (Option ι))).subtype
-    (∑ g ∈ k.support, (k g : ℂ) • groupLaurent (ConjugateSectors.conjugate g) l)‖ ≤ _
+    (∑ g ∈ k.support, (k g : ℂ) • qf (ConjugateSectors.conjugate g) l)‖ ≤ _
   simp only [map_sum, map_smul]
-  apply concrete_free_sum k.support (fun g => groupLaurent (ConjugateSectors.conjugate g) l)
+  apply concrete_free_sum k.support (fun g => qf (ConjugateSectors.conjugate g) l)
     k K hK
   · intro g _hg
     rw [ConjugateSectors.conjugate] at *
     rw [he, star_mul, star_mul, star_star, hsa.star_eq, mul_assoc]
   · intro g _hg
-    change ‖(groupLaurent (ConjugateSectors.conjugate g) l : GroupOperator (FreeGroup (Option ι)))‖ ≤ _
+    change ‖(qf (ConjugateSectors.conjugate g) l : qA (FreeGroup (Option ι)))‖ ≤ _
     rw [ConjugateSectors.conjugate, he]
-    change ‖leftRegular _ * (groupLaurent (FreeGroup.of (none : Option ι)) l :
-      GroupOperator (FreeGroup (Option ι))) * star (leftRegular _)‖ ≤ _
+    change ‖qP _ * (qf (FreeGroup.of (none : Option ι)) l :
+      qA (FreeGroup (Option ι))) * star (qP _)‖ ≤ _
     rw [CStarRing.norm_mul_mem_unitary _ (Unitary.star_mem (zz0u _)),
       CStarRing.norm_mem_unitary_mul _ (zz0u _)]
     exact hn
@@ -3322,24 +3322,24 @@ open scoped NNReal Topology BigOperators ContDiff
 
 abbrev Coeff (G : Type uG) := G →₀ ℝ
 
-def coefficientShift {G : Type uG} [Group G] (g : G) : Coeff G ≃+ Coeff G :=
+def qK {G : Type uG} [Group G] (g : G) : Coeff G ≃+ Coeff G :=
   Finsupp.domCongr (Equiv.mulLeft g)
 
 @[simp] theorem coefficientShift_apply {G : Type uG} [Group G] (g : G) (h : Coeff G) (b : G) :
-    coefficientShift g h b = h (g⁻¹ * b) := rfl
+    qK g h b = h (g⁻¹ * b) := rfl
 
 @[simp] theorem zz1b {G : Type uG} [Group G] (h : Coeff G) :
-    coefficientShift (1 : G) h = h := by
+    qK (1 : G) h = h := by
   ext b
   simp
 
 @[simp] theorem coefficientShift_mul {G : Type uG} [Group G] (g b : G) (h : Coeff G) :
-    coefficientShift (g * b) h = coefficientShift g (coefficientShift b h) := by
+    qK (g * b) h = qK g (qK b h) := by
   ext c
   simp [mul_assoc]
 
 def coefficientAction (G : Type uG) [Group G] : G →* MulAut (Multiplicative (Coeff G)) where
-  toFun g := AddEquiv.toMultiplicative (coefficientShift g)
+  toFun g := AddEquiv.toMultiplicative (qK g)
   map_one' := by
     apply MulEquiv.ext
     intro h
@@ -3361,25 +3361,25 @@ def cocycleGraph {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) :
     simp [cocycleGraph]
   exact DFunLike.congr_fun hr g
 
-def freeCocycle {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (g : FreeGroup ι) :
+def qN {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (g : FreeGroup ι) :
     Coeff (FreeGroup ι) := (cocycleGraph h g).left.toAdd
 
 @[simp] theorem freeCocycle_of {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (i : ι) :
-    freeCocycle h (FreeGroup.of i) = h i := by
-  simp [freeCocycle, cocycleGraph]
+    qN h (FreeGroup.of i) = h i := by
+  simp [qN, cocycleGraph]
 
 @[simp] theorem freeCocycle_one {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) :
-    freeCocycle h 1 = 0 := by simp [freeCocycle]
+    qN h 1 = 0 := by simp [qN]
 
 theorem zz05 {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (g b : FreeGroup ι) :
-    freeCocycle h (g * b) = freeCocycle h g + coefficientShift g (freeCocycle h b) := by
-  unfold freeCocycle
+    qN h (g * b) = qN h g + qK g (qN h b) := by
+  unfold qN
   rw [map_mul]
   rw [SemidirectProduct.mul_left, cocycleGraph_right]
   rfl
 
 theorem freeCocycle_inv {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (g : FreeGroup ι) :
-    freeCocycle h g⁻¹ = -coefficientShift g⁻¹ (freeCocycle h g) := by
+    qN h g⁻¹ = -qK g⁻¹ (qN h g) := by
   have he := zz05 h g⁻¹ g
   simp only [inv_mul_cancel, freeCocycle_one] at he
   exact eq_neg_of_add_eq_zero_left he.symm
@@ -3387,32 +3387,32 @@ theorem freeCocycle_inv {ι : Type uι} (h : ι → Coeff (FreeGroup ι)) (g : F
 namespace UnitaryEvaluation
 variable {A : Type uA} [CStarAlgebra A] {ι : Type uι}
 
-def hamiltonianLinear (S : A) (U : ι → unitary A) : (FreeGroup ι →₀ ℝ) →ₗ[ℝ] A :=
+def qO (S : A) (U : ι → unitary A) : (FreeGroup ι →₀ ℝ) →ₗ[ℝ] A :=
   Finsupp.linearCombination ℝ (fun g => wordHom U g * S * star (wordHom U g))
 
 theorem zz1a [DecidableEq ι] (S : A) (U : ι → unitary A) (k : FreeGroup ι →₀ ℝ) :
-    hamiltonianLinear S U k = PolynomialFlow.hamiltonian S k (fun i => (U i : A)) := by
+    qO S U k = PolynomialFlow.hamiltonian S k (fun i => (U i : A)) := by
   classical
-  simp only [hamiltonianLinear, Finsupp.linearCombination_apply,
+  simp only [qO, Finsupp.linearCombination_apply,
     PolynomialFlow.hamiltonian, Finsupp.sum, wordHom_word]
   apply Finset.sum_congr rfl
   intro g _hg
   exact (Complex.coe_smul (k g) _).symm
 
-theorem hamiltonianLinear_shift (S : A) (U : ι → unitary A)
+theorem zr (S : A) (U : ι → unitary A)
     (g : FreeGroup ι) (k : FreeGroup ι →₀ ℝ) :
-    hamiltonianLinear S U (coefficientShift g k) =
-      wordHom U g * hamiltonianLinear S U k * star (wordHom U g) := by
+    qO S U (qK g k) =
+      wordHom U g * qO S U k * star (wordHom U g) := by
   induction k using Finsupp.induction_linear with
   | zero => simp
   | add p q hp hq => simp only [map_add, hp, hq, mul_add, add_mul]
   | single b c =>
-    have he : coefficientShift g (Finsupp.single b c) = Finsupp.single (g*b) c := by
-      simp only [coefficientShift, Finsupp.domCongr_apply,
+    have he : qK g (Finsupp.single b c) = Finsupp.single (g*b) c := by
+      simp only [qK, Finsupp.domCongr_apply,
         Finsupp.equivMapDomain_eq_mapDomain, Finsupp.mapDomain_single]
       rfl
     rw [he]
-    simp only [hamiltonianLinear, Finsupp.linearCombination_single, map_mul, star_mul,
+    simp only [qO, Finsupp.linearCombination_single, map_mul, star_mul,
       smul_mul_assoc, mul_smul_comm, mul_assoc]
 
 theorem wordHom_mem_unitary (U : ι → unitary A) (g : FreeGroup ι) :
@@ -3425,7 +3425,7 @@ theorem hasDerivAt_wordHom_cocycle [Fintype ι] [DecidableEq ι]
       (PolynomialFlow.field S h (fun j => (U t j : A))) t)
     (g : FreeGroup ι) (t : ℝ) :
     HasDerivAt (fun s => wordHom (U s) g)
-      (Complex.I • (hamiltonianLinear S (U t) (freeCocycle h g) * wordHom (U t) g)) t := by
+      (Complex.I • (qO S (U t) (qN h g) * wordHom (U t) g)) t := by
   induction g using FreeGroup.induction_on with
   | C1 => simpa using hasDerivAt_const t (1:A)
   | of i =>
@@ -3435,20 +3435,20 @@ theorem hasDerivAt_wordHom_cocycle [Fintype ι] [DecidableEq ι]
   | inv_of i ih =>
     let g := FreeGroup.of i
     change HasDerivAt (fun s => wordHom (U s) g⁻¹) _ t
-    have hs : IsSelfAdjoint (hamiltonianLinear S (U t) (freeCocycle h g)) := by
+    have hs : IsSelfAdjoint (qO S (U t) (qN h g)) := by
       rw [zz1a]
       exact PolynomialFlow.zz0q S hS _ _
     simp only [wordHom_inv]
     convert ih.star using 1 <;> try rfl
     dsimp [g] at hs
-    simp only [freeCocycle_inv, map_neg, hamiltonianLinear_shift, wordHom_inv,
+    simp only [freeCocycle_inv, map_neg, zr, wordHom_inv,
       star_smul, Complex.star_def, Complex.conj_I, star_mul, hs.star_eq, star_star,
       neg_mul, neg_smul, smul_neg]
     rw [mul_assoc, mul_assoc, (wordHom_mem_unitary (U t) g).2, mul_one]
   | mul g b hg hb =>
     simp only [map_mul]
     convert hg.mul hb using 1 <;> try rfl
-    simp only [zz05, map_add, hamiltonianLinear_shift, add_mul,
+    simp only [zz05, map_add, zr, add_mul,
       smul_add, smul_mul_assoc, mul_smul_comm]
     simp only [mul_assoc]
     rw [← mul_assoc (star (wordHom (U t) g)),
@@ -3459,31 +3459,31 @@ end UnitaryEvaluation
 section
 open UnitaryEvaluation
 
-def groupUnitaryUHom (G : Type uG) [Group G] : G →* unitary (groupVonNeumann G) where
-  toFun g := ⟨groupUnitary g, zz0m g⟩
+def zP (G : Type uG) [Group G] : G →* unitary (groupVonNeumann G) where
+  toFun g := ⟨qD g, zz0m g⟩
   map_one' := Subtype.ext groupUnitary_one
   map_mul' g b := Subtype.ext (groupUnitary_mul g b)
 
 theorem laurentValue_group (ι : Type uι) (l : ℤ →₀ ℂ) :
-    laurentValue (generatorUnitary (none : Option ι)) l =
-      groupLaurent (FreeGroup.of (none : Option ι)) l := by
+    laurentValue (qC (none : Option ι)) l =
+      qf (FreeGroup.of (none : Option ι)) l := by
   classical
-  unfold laurentValue coefficientHom groupLaurent
+  unfold laurentValue qc qf
   rw [Finsupp.linearCombination_apply]
   apply Finsupp.sum_congr
   intro m _hm
-  change l m • (((generatorUnitary (none : Option ι))^m :
+  change l m • (((qC (none : Option ι))^m :
     unitary (groupVonNeumann (FreeGroup (Option ι)))) : groupVonNeumann (FreeGroup (Option ι))) =
-    l m • groupUnitary (FreeGroup.of (none : Option ι) ^ m)
+    l m • qD (FreeGroup.of (none : Option ι) ^ m)
   congr 1
-  have hh := (groupUnitaryUHom (FreeGroup (Option ι))).map_zpow
+  have hh := (zP (FreeGroup (Option ι))).map_zpow
     (FreeGroup.of none) m
   exact congrArg Subtype.val hh.symm
 
 theorem wordHom_original {ι : Type uι} (g : FreeGroup ι) :
-    wordHom (fun j => generatorUnitary (some j)) g = groupUnitary (FreeGroup.map Option.some g) := by
-  have he : wordHom (fun j : ι => generatorUnitary (some j)) =
-      (groupUnitaryHom (FreeGroup (Option ι))).comp (FreeGroup.map Option.some) := by
+    wordHom (fun j => qC (some j)) g = qD (FreeGroup.map Option.some g) := by
+  have he : wordHom (fun j : ι => qC (some j)) =
+      (zZ (FreeGroup (Option ι))).comp (FreeGroup.map Option.some) := by
     apply FreeGroup.ext_hom
     intro i
     simp only [MonoidHom.comp_apply, FreeGroup.map.of, wordHom_of]
@@ -3492,16 +3492,16 @@ theorem wordHom_original {ι : Type uι} (g : FreeGroup ι) :
 
 theorem hamiltonianLinear_original_bound {ι : Type uι} [DecidableEq ι]
     (l : ℤ →₀ ℂ) (h0 : l 0 = 0)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l))
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l))
     (K : ℝ) (hK : 0 ≤ K)
-    (hn : ‖laurentValue (generatorUnitary (none : Option ι)) l‖ ≤ K)
+    (hn : ‖laurentValue (qC (none : Option ι)) l‖ ≤ K)
     (k : FreeGroup ι →₀ ℝ) :
-    ‖hamiltonianLinear (laurentValue (generatorUnitary (none : Option ι)) l)
-      (fun j => generatorUnitary (some j)) k‖ ≤ 3*K*Real.sqrt (k.sum (fun _ r => r^2)) := by
+    ‖qO (laurentValue (qC (none : Option ι)) l)
+      (fun j => qC (some j)) k‖ ≤ 3*K*Real.sqrt (k.sum (fun _ r => r^2)) := by
   rw [laurentValue_group] at hS hn ⊢
   convert centered_laurent_free_sum l h0 hS K hK hn k using 1
   congr 1
-  unfold hamiltonianLinear
+  unfold qO
   rw [Finsupp.linearCombination_apply]
   apply Finsupp.sum_congr
   intro g _hg
@@ -3513,14 +3513,14 @@ variable {A : Type uA} {B : Type uB} [CStarAlgebra A] [CStarAlgebra B]
 theorem hamiltonianLinear_map {ι : Type uι}
     (Φ : A ≃⋆ₐ[ℂ] B) (S : A) (U : ι → unitary A) (V : ι → unitary B)
     (hUV : ∀ g, Φ (wordHom U g) = wordHom V g) (k : FreeGroup ι →₀ ℝ) :
-    Φ (hamiltonianLinear S U k) = hamiltonianLinear (Φ S) V k := by
+    Φ (qO S U k) = qO (Φ S) V k := by
   classical
-  simp only [hamiltonianLinear, Finsupp.linearCombination_apply, Finsupp.sum,
+  simp only [qO, Finsupp.linearCombination_apply, Finsupp.sum,
     map_sum, ← Complex.coe_smul, map_smul, map_mul, map_star, hUV]
 
 theorem hamiltonianLinear_single_one {ι : Type uι} (S : A) (U : ι → unitary A) :
-    hamiltonianLinear S U (Finsupp.single 1 1) = S := by
-  simp [hamiltonianLinear]
+    qO S U (Finsupp.single 1 1) = S := by
+  simp [qO]
 
 end
 section
@@ -3578,7 +3578,7 @@ omit [Fintype ι] [DecidableEq ι] in
 theorem hamiltonianLinear_norm_map (Φ : A ≃⋆ₐ[ℂ] A)
     (S : A) (hS : Φ S = S) (U V : ι → unitary A)
     (hUV : ∀ g, Φ (wordHom U g) = wordHom V g) (k : FreeGroup ι →₀ ℝ) :
-    ‖hamiltonianLinear S V k‖ = ‖hamiltonianLinear S U k‖ := by
+    ‖qO S V k‖ = ‖qO S U k‖ := by
   have he := FreeGroupFactorMain.hamiltonianLinear_map Φ S U V hUV k
   rw [hS] at he
   rw [← he, StarAlgEquiv.norm_map]
@@ -3588,10 +3588,10 @@ theorem generator_displacement (S : A) (h : ι → FreeGroup ι →₀ ℝ)
     (U : ℝ → ι → unitary A)
     (hU : ∀ t, HasDerivAt (fun t j => (U t j : A))
       (PolynomialFlow.field S h (fun j => (U t j : A))) t)
-    (B : ι → ℝ) (hb : ∀ t j, ‖hamiltonianLinear S (U t) (h j)‖ ≤ B j) (j : ι) :
+    (B : ι → ℝ) (hb : ∀ t j, ‖qO S (U t) (h j)‖ ≤ B j) (j : ι) :
     ‖(U 1 j : A) - (U 0 j : A)‖ ≤ B j := by
   have hd := zz15 (0 : A) (by simp)
-    (fun t => U t j) (fun t => hamiltonianLinear S (U t) (h j))
+    (fun t => U t j) (fun t => qO S (U t) (h j))
     (fun t => by
       simpa only [zz1a, PolynomialFlow.field] using
         (hasDerivAt_pi.mp (hU t) j))
@@ -3603,10 +3603,10 @@ theorem word_displacement (S : A) (hS : IsSelfAdjoint S)
     (hU : ∀ t, HasDerivAt (fun t j => (U t j : A))
       (PolynomialFlow.field S h (fun j => (U t j : A))) t)
     (w : FreeGroup ι) (B : ℝ)
-    (hb : ∀ t, ‖hamiltonianLinear S (U t) (freeCocycle h w - Finsupp.single 1 1)‖ ≤ B) :
+    (hb : ∀ t, ‖qO S (U t) (qN h w - Finsupp.single 1 1)‖ ≤ B) :
     ‖wordHom (U 1) w - NormedSpace.exp (Complex.I • S) * wordHom (U 0) w‖ ≤ B := by
   apply zz15 S hS (fun t => FreeGroup.lift (U t) w)
-    (fun t => hamiltonianLinear S (U t) (freeCocycle h w))
+    (fun t => qO S (U t) (qN h w))
     (fun t => hasDerivAt_wordHom_cocycle S hS h U hU w t)
   intro t _ht
   simpa only [map_sub, FreeGroupFactorMain.hamiltonianLinear_single_one] using hb t
@@ -3629,48 +3629,48 @@ omit [Fintype ι] [DecidableEq ι] in
 theorem flow_iso_fix_laurent (l : ℤ →₀ ℂ)
     (U : ι → unitary (groupVonNeumann (FreeGroup (Option ι))))
     (Φ : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option ι)))
-    (hΦ : ∀ g, Φ (groupUnitary g) = wordHom (extendUnitary U (generatorUnitary (none : Option ι))) g) :
-    Φ (laurentValue (generatorUnitary (none : Option ι)) l) =
-      laurentValue (generatorUnitary (none : Option ι)) l := by
+    (hΦ : ∀ g, Φ (qD g) = wordHom (extendUnitary U (qC (none : Option ι))) g) :
+    Φ (laurentValue (qC (none : Option ι)) l) =
+      laurentValue (qC (none : Option ι)) l := by
   classical
   conv_lhs => rw [laurentValue_group]
-  simp only [groupLaurent, Finsupp.sum, map_sum, map_smul, hΦ, wordHom_extend_none_zpow]
+  simp only [qf, Finsupp.sum, map_sum, map_smul, hΦ, wordHom_extend_none_zpow]
   rfl
 
 omit [Fintype ι] in
 theorem flow_iso_hamiltonian_bound (l : ℤ →₀ ℂ) (h0 : l 0 = 0)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l))
-    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (generatorUnitary (none : Option ι)) l‖ ≤ K)
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l))
+    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (qC (none : Option ι)) l‖ ≤ K)
     (U : ι → unitary (groupVonNeumann (FreeGroup (Option ι))))
     (Φ : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option ι)))
-    (hΦ : ∀ g, Φ (groupUnitary g) = wordHom (extendUnitary U (generatorUnitary (none : Option ι))) g)
+    (hΦ : ∀ g, Φ (qD g) = wordHom (extendUnitary U (qC (none : Option ι))) g)
     (k : FreeGroup ι →₀ ℝ) :
-    ‖hamiltonianLinear (laurentValue (generatorUnitary (none : Option ι)) l) U k‖ ≤
+    ‖qO (laurentValue (qC (none : Option ι)) l) U k‖ ≤
       3*K*Real.sqrt (k.sum (fun _ r => r^2)) := by
   have hword (g : FreeGroup ι) :
-      Φ (wordHom (fun j => generatorUnitary (some j)) g) = wordHom U g := by
+      Φ (wordHom (fun j => qC (some j)) g) = wordHom U g := by
     rw [wordHom_original, hΦ, wordHom_extend]
   rw [hamiltonianLinear_norm_map Φ
-    (laurentValue (generatorUnitary (none : Option ι)) l)
-    (flow_iso_fix_laurent l U Φ hΦ) (fun j => generatorUnitary (some j)) U hword k]
+    (laurentValue (qC (none : Option ι)) l)
+    (flow_iso_fix_laurent l U Φ hΦ) (fun j => qC (some j)) U hword k]
   exact hamiltonianLinear_original_bound l h0 hS K hK hn k
 
 theorem laurent_bounded_flow
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ) (h0 : l 0 = 0)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l))
-    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (generatorUnitary (none : Option ι)) l‖ ≤ K) :
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l))
+    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (qC (none : Option ι)) l‖ ≤ K) :
     ∃ U : ℝ → ι → unitary (groupVonNeumann (FreeGroup (Option ι))),
-      U 0 = (fun j => generatorUnitary (some j)) ∧
+      U 0 = (fun j => qC (some j)) ∧
       (∀ t, HasDerivAt (fun t j => (U t j : groupVonNeumann (FreeGroup (Option ι))))
-        (PolynomialFlow.field (laurentValue (generatorUnitary (none : Option ι)) l) h
+        (PolynomialFlow.field (laurentValue (qC (none : Option ι)) l) h
           (fun j => (U t j : groupVonNeumann (FreeGroup (Option ι))))) t) ∧
-      (∀ t k, ‖hamiltonianLinear (laurentValue (generatorUnitary (none : Option ι)) l) (U t) k‖ ≤
+      (∀ t k, ‖qO (laurentValue (qC (none : Option ι)) l) (U t) k‖ ≤
         3*K*Real.sqrt (k.sum (fun _ r => r^2))) ∧
       ∃ β : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option ι)),
-        (∀ T, canonicalTrace (β T) = canonicalTrace T) ∧
-        @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option ι)))
-          (groupUltraweakTopology (FreeGroup (Option ι))) β ∧
-        ∀ g, β (groupUnitary g) = wordHom (extendUnitary (U 1) (generatorUnitary (none : Option ι))) g := by
+        (∀ T, qB (β T) = qB T) ∧
+        @Continuous _ _ (qE (FreeGroup (Option ι)))
+          (qE (FreeGroup (Option ι))) β ∧
+        ∀ g, β (qD g) = wordHom (extendUnitary (U 1) (qC (none : Option ι))) g := by
   classical
   obtain ⟨X,hU,hX₀,hX,hiso⟩ := laurent_flow_automorphisms h l hS
   let U (t : ℝ) : ι → unitary (groupVonNeumann (FreeGroup (Option ι))) := fun j => ⟨X t j, hU t j⟩
@@ -3683,47 +3683,47 @@ theorem laurent_bounded_flow
 
 theorem flow_displacements_from_bounds
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l)) (K : ℝ)
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l)) (K : ℝ)
     (U : ℝ → ι → unitary (groupVonNeumann (FreeGroup (Option ι))))
-    (hU₀ : U 0 = fun j => generatorUnitary (some j))
+    (hU₀ : U 0 = fun j => qC (some j))
     (hX : ∀ t, HasDerivAt (fun t j => (U t j : groupVonNeumann (FreeGroup (Option ι))))
-      (PolynomialFlow.field (laurentValue (generatorUnitary (none : Option ι)) l) h
+      (PolynomialFlow.field (laurentValue (qC (none : Option ι)) l) h
         (fun j => (U t j : groupVonNeumann (FreeGroup (Option ι))))) t)
-    (hbound : ∀ t k, ‖hamiltonianLinear (laurentValue (generatorUnitary (none : Option ι)) l) (U t) k‖ ≤
+    (hbound : ∀ t k, ‖qO (laurentValue (qC (none : Option ι)) l) (U t) k‖ ≤
       3*K*Real.sqrt (k.sum (fun _ r => r^2))) :
-    (∀ j, ‖(U 1 j : groupVonNeumann (FreeGroup (Option ι))) - groupUnitary (FreeGroup.of (some j))‖ ≤
+    (∀ j, ‖(U 1 j : groupVonNeumann (FreeGroup (Option ι))) - qD (FreeGroup.of (some j))‖ ≤
       3*K*Real.sqrt ((h j).sum (fun _ r => r^2))) ∧
-    ∀ w : FreeGroup ι, ‖wordHom (U 1) w - NormedSpace.exp (Complex.I • laurentValue (generatorUnitary (none : Option ι)) l) *
-      groupUnitary (FreeGroup.map Option.some w)‖ ≤
-      3*K*Real.sqrt ((freeCocycle h w - Finsupp.single 1 1).sum (fun _ r => r^2)) := by
+    ∀ w : FreeGroup ι, ‖wordHom (U 1) w - NormedSpace.exp (Complex.I • laurentValue (qC (none : Option ι)) l) *
+      qD (FreeGroup.map Option.some w)‖ ≤
+      3*K*Real.sqrt ((qN h w - Finsupp.single 1 1).sum (fun _ r => r^2)) := by
   constructor
   · intro j
-    have hd := generator_displacement (laurentValue (generatorUnitary (none : Option ι)) l) h U hX
+    have hd := generator_displacement (laurentValue (qC (none : Option ι)) l) h U hX
       (fun j => 3*K*Real.sqrt ((h j).sum (fun _ r => r^2)))
       (fun t j => hbound t (h j)) j
     rw [hU₀] at hd
     exact hd
   · intro w
-    have hd := word_displacement (laurentValue (generatorUnitary (none : Option ι)) l) hS h U hX w
-      (3*K*Real.sqrt ((freeCocycle h w - Finsupp.single 1 1).sum (fun _ r => r^2)))
-      (fun t => hbound t (freeCocycle h w - Finsupp.single 1 1))
+    have hd := word_displacement (laurentValue (qC (none : Option ι)) l) hS h U hX w
+      (3*K*Real.sqrt ((qN h w - Finsupp.single 1 1).sum (fun _ r => r^2)))
+      (fun t => hbound t (qN h w - Finsupp.single 1 1))
     rwa [hU₀, wordHom_original] at hd
 
 theorem laurent_flow_displacement
     (h : ι → FreeGroup ι →₀ ℝ) (l : ℤ →₀ ℂ) (h0 : l 0 = 0)
-    (hS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option ι)) l))
-    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (generatorUnitary (none : Option ι)) l‖ ≤ K) :
+    (hS : IsSelfAdjoint (laurentValue (qC (none : Option ι)) l))
+    (K : ℝ) (hK : 0 ≤ K) (hn : ‖laurentValue (qC (none : Option ι)) l‖ ≤ K) :
     ∃ β : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option ι)),
-      (∀ T, canonicalTrace (β T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option ι)))
-        (groupUltraweakTopology (FreeGroup (Option ι))) β ∧
-      β (groupUnitary (FreeGroup.of none)) = groupUnitary (FreeGroup.of none) ∧
-      (∀ j : ι, ‖β (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ ≤
+      (∀ T, qB (β T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option ι)))
+        (qE (FreeGroup (Option ι))) β ∧
+      β (qD (FreeGroup.of none)) = qD (FreeGroup.of none) ∧
+      (∀ j : ι, ‖β (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ ≤
         3*K*Real.sqrt ((h j).sum (fun _ r => r^2))) ∧
-      ∀ w : FreeGroup ι, ‖β (groupUnitary (FreeGroup.map Option.some w)) -
-        NormedSpace.exp (Complex.I • laurentValue (generatorUnitary (none : Option ι)) l) *
-          groupUnitary (FreeGroup.map Option.some w)‖ ≤
-        3*K*Real.sqrt ((freeCocycle h w - Finsupp.single 1 1).sum (fun _ r => r^2)) := by
+      ∀ w : FreeGroup ι, ‖β (qD (FreeGroup.map Option.some w)) -
+        NormedSpace.exp (Complex.I • laurentValue (qC (none : Option ι)) l) *
+          qD (FreeGroup.map Option.some w)‖ ≤
+        3*K*Real.sqrt ((qN h w - Finsupp.single 1 1).sum (fun _ r => r^2)) := by
   classical
   obtain ⟨U,hU₀,hX,hbound,β,hβt,hβc,hβ⟩ := laurent_bounded_flow (ι := ι) h l h0 hS K hK hn
   obtain ⟨hgen,hword⟩ := flow_displacements_from_bounds (ι := ι) h l hS K U hU₀ hX hbound
@@ -3738,32 +3738,32 @@ theorem laurent_flow_displacement
 
 end
 
-def groupL2 {G : Type uG} [Group G] : groupVonNeumann G →L[ℂ] GroupHilbert G :=
-  ({ toFun := fun T => (T : GroupOperator G) deltaOne
+def groupL2 {G : Type uG} [Group G] : groupVonNeumann G →L[ℂ] qI G :=
+  ({ toFun := fun T => (T : qA G) qJ
      map_add' := by intros; rfl
-     map_smul' := by intros; rfl } : groupVonNeumann G →ₗ[ℂ] GroupHilbert G).mkContinuous 1 (by
+     map_smul' := by intros; rfl } : groupVonNeumann G →ₗ[ℂ] qI G).mkContinuous 1 (by
     intro T
     calc
-      ‖(T : GroupOperator G) deltaOne‖ ≤ ‖T‖ * ‖(deltaOne : GroupHilbert G)‖ :=
+      ‖(T : qA G) qJ‖ ≤ ‖T‖ * ‖(qJ : qI G)‖ :=
         ContinuousLinearMap.le_opNorm _ _
-      _ = 1 * ‖T‖ := by simp [deltaOne, lp.norm_single])
+      _ = 1 * ‖T‖ := by simp [qJ, lp.norm_single])
 
 abbrev twoNorm {G : Type uG} [Group G] (T : groupVonNeumann G) : ℝ := ‖groupL2 T‖
 
 @[simp] theorem groupL2_apply {G : Type uG} [Group G] (T : groupVonNeumann G) :
-    groupL2 T = (T : GroupOperator G) deltaOne := rfl
+    groupL2 T = (T : qA G) qJ := rfl
 
 theorem twoNorm_le_norm {G : Type uG} [Group G] (T : groupVonNeumann G) :
     twoNorm T ≤ ‖T‖ := by
   calc
-    _ ≤ ‖(T : GroupOperator G)‖ * ‖(deltaOne : GroupHilbert G)‖ :=
+    _ ≤ ‖(T : qA G)‖ * ‖(qJ : qI G)‖ :=
       ContinuousLinearMap.le_opNorm _ _
-    _ = _ := by simp [deltaOne, lp.norm_single]
+    _ = _ := by simp [qJ, lp.norm_single]
 
 theorem twoNorm_sq {G : Type uG} [Group G] (T : groupVonNeumann G) :
-    (twoNorm T : ℂ)^2 = canonicalTrace (star T*T) := by
+    (twoNorm T : ℂ)^2 = qB (star T*T) := by
   classical
-  rw [canonicalTrace_star_mul, ← deltaOne_eq]
+  rw [canonicalTrace_star_mul, ← zQ]
   rfl
 
 theorem twoNorm_star {G : Type uG} [Group G] (T : groupVonNeumann G) :
@@ -3791,7 +3791,7 @@ theorem zz1e {G : Type uG} [Group G]
 
 theorem twoNorm_iso {G : Type uG} {H : Type uH} [Group G] [Group H]
     (Φ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann H)
-    (hΦ : ∀ T, canonicalTrace (Φ T) = canonicalTrace T) (T : groupVonNeumann G) :
+    (hΦ : ∀ T, qB (Φ T) = qB T) (T : groupVonNeumann G) :
     twoNorm (Φ T) = twoNorm T := by
   have hs : Φ (star T) = star (Φ T) := Φ.map_star' T
   have hm : Φ (star T * T) = Φ (star T) * Φ T := Φ.map_mul' (star T) T
@@ -3802,12 +3802,12 @@ theorem twoNorm_iso {G : Type uG} {H : Type uH} [Group G] [Group H]
   nlinarith [norm_nonneg (groupL2 (Φ T)), norm_nonneg (groupL2 T)]
 
 theorem canonicalTrace_star {G : Type uG} [Group G] (T : groupVonNeumann G) :
-    canonicalTrace (star T) = star (canonicalTrace T) := by
+    qB (star T) = star (qB T) := by
   classical
-  have hh := groupVN_star_coefficient T 1
-  change ((star T : GroupOperator G) (lp.single 2 1 1)) 1 =
-    (starRingEnd ℂ) (((T : GroupOperator G) (lp.single 2 1 1)) 1)
-  simpa only [deltaOne_eq, inv_one] using hh
+  have hh := zk T 1
+  change ((star T : qA G) (lp.single 2 1 1)) 1 =
+    (starRingEnd ℂ) (((T : qA G) (lp.single 2 1 1)) 1)
+  simpa only [zQ, inv_one] using hh
 
 end
 
@@ -3829,31 +3829,31 @@ open scoped NNReal Topology BigOperators ContDiff
 
 namespace FreeGroupFactorMain
 
-def coefficientSqNorm {G : Type uG} (h : G →₀ ℝ) : ℝ := h.sum (fun _ r => r ^ 2)
+def qF {G : Type uG} (h : G →₀ ℝ) : ℝ := h.sum (fun _ r => r ^ 2)
 
-@[simp] theorem coefficientSqNorm_zero {G : Type uG} : coefficientSqNorm (0 : G →₀ ℝ) = 0 := by
-  simp [coefficientSqNorm]
+@[simp] theorem coefficientSqNorm_zero {G : Type uG} : qF (0 : G →₀ ℝ) = 0 := by
+  simp [qF]
 
 @[simp] theorem coefficientSqNorm_single {G : Type uG} (g : G) (c : ℝ) :
-    coefficientSqNorm (Finsupp.single g c) = c ^ 2 := by
-  simp [coefficientSqNorm]
+    qF (Finsupp.single g c) = c ^ 2 := by
+  simp [qF]
 
 @[simp] theorem zz00 {G : Type uG} (c : ℝ) (h : G →₀ ℝ) :
-    coefficientSqNorm (c • h) = c ^ 2 * coefficientSqNorm h := by
+    qF (c • h) = c ^ 2 * qF h := by
   classical
-  rw [coefficientSqNorm, Finsupp.sum_of_support_subset _ Finsupp.support_smul
+  rw [qF, Finsupp.sum_of_support_subset _ Finsupp.support_smul
     (fun (_ : G) (r : ℝ) => r ^ 2) (by simp)]
-  simp [Finsupp.smul_apply, mul_pow, coefficientSqNorm, Finsupp.sum, Finset.mul_sum]
+  simp [Finsupp.smul_apply, mul_pow, qF, Finsupp.sum, Finset.mul_sum]
 
 theorem coefficientSqNorm_add_of_disjoint {G : Type uG} (f g : G →₀ ℝ)
     (hfg : Disjoint f.support g.support) :
-    coefficientSqNorm (f + g) = coefficientSqNorm f + coefficientSqNorm g := by
+    qF (f + g) = qF f + qF g := by
   classical
-  rw [coefficientSqNorm, Finsupp.sum_of_support_subset _ Finsupp.support_add
+  rw [qF, Finsupp.sum_of_support_subset _ Finsupp.support_add
       (fun (_ : G) (r : ℝ) => r ^ 2) (by simp),
-    coefficientSqNorm, Finsupp.sum_of_support_subset f Finset.subset_union_left
+    qF, Finsupp.sum_of_support_subset f Finset.subset_union_left
       (fun (_ : G) (r : ℝ) => r ^ 2) (by simp),
-    coefficientSqNorm, Finsupp.sum_of_support_subset g Finset.subset_union_right
+    qF, Finsupp.sum_of_support_subset g Finset.subset_union_right
       (fun (_ : G) (r : ℝ) => r ^ 2) (by simp), ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro a _
@@ -3867,7 +3867,7 @@ theorem coefficientSqNorm_add_of_disjoint {G : Type uG} (f g : G →₀ ℝ)
 
 theorem zz0d {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ)
     (hf : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (f i).support (f j).support) :
-    coefficientSqNorm (∑ i ∈ s, f i) = ∑ i ∈ s, coefficientSqNorm (f i) := by
+    qF (∑ i ∈ s, f i) = ∑ i ∈ s, qF (f i) := by
   classical
   revert hf
   induction s using Finset.induction_on with
@@ -3875,7 +3875,7 @@ theorem zz0d {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ)
   | @insert a s ha ih =>
     intro hf
     rw [Finset.sum_insert ha, Finset.sum_insert ha, coefficientSqNorm_add_of_disjoint]
-    · exact congrArg (coefficientSqNorm (f a) + ·) (ih (fun i hi j hj hij =>
+    · exact congrArg (qF (f a) + ·) (ih (fun i hi j hj hij =>
         hf i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj) hij))
     · apply Finset.disjoint_left.mpr
       intro g hg hs
@@ -3885,7 +3885,7 @@ theorem zz0d {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ)
         (Finset.mem_insert_of_mem hi) hai) hg hgi
 
 theorem zz0a {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ) :
-    coefficientSqNorm (∑ i ∈ s, f i) ≤ (s.card : ℝ) * ∑ i ∈ s, coefficientSqNorm (f i) := by
+    qF (∑ i ∈ s, f i) ≤ (s.card : ℝ) * ∑ i ∈ s, qF (f i) := by
   classical
   let t := s.biUnion (fun i => (f i).support)
   have hsupp (i : I) (hi : i ∈ s) : (f i).support ⊆ t :=
@@ -3894,7 +3894,7 @@ theorem zz0a {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ)
     intro g hg
     obtain ⟨i, hi, hgi⟩ := Finsupp.mem_support_finsetSum g hg
     exact hsupp i hi hgi
-  rw [coefficientSqNorm, Finsupp.sum_of_support_subset _ hsum _ (by simp)]
+  rw [qF, Finsupp.sum_of_support_subset _ hsum _ (by simp)]
   have hq (g : G) : ((∑ i ∈ s, f i) g) ^ 2 ≤
       (s.card : ℝ) * ∑ i ∈ s, (f i g) ^ 2 := by
     simpa using Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun i => f i g)
@@ -3910,7 +3910,7 @@ theorem zz0a {I : Type uI} {G : Type uG} (s : Finset I) (f : I → G →₀ ℝ)
         (fun (_ : G) (r : ℝ) => r ^ 2) (by simp)).symm
 
 theorem zz0n {G : Type uG} (f g : G →₀ ℝ) :
-    coefficientSqNorm (f + g) ≤ 2 * (coefficientSqNorm f + coefficientSqNorm g) := by
+    qF (f + g) ≤ 2 * (qF f + qF g) := by
   simpa using zz0a (Finset.univ : Finset Bool) (fun b => if b then f else g)
 
 namespace Radial
@@ -4138,31 +4138,31 @@ theorem sumShift_shell_succ [Nonempty ι] (k : ℕ) :
         shell (ι := ι) true (k + 3) := by
   rw [show k + 2 = (k + 1) + 1 from rfl, sumShift_shell, inward_shell]
 
-def vertices (b : Bool) (k : ℕ) : Finset (FreeGroup ι) :=
+def zt (b : Bool) (k : ℕ) : Finset (FreeGroup ι) :=
   (sphere k).image (vertex b)
 
 theorem shell_eq_sum_vertices (b : Bool) (k : ℕ) :
-    shell (ι := ι) b k = ∑ g ∈ vertices b k, Finsupp.single g 1 := by
-  rw [vertices, Finset.sum_image (vertex_injOn b k)]
+    shell (ι := ι) b k = ∑ g ∈ zt b k, Finsupp.single g 1 := by
+  rw [zt, Finset.sum_image (vertex_injOn b k)]
   rfl
 
 @[simp] theorem shell_apply (b : Bool) (k : ℕ) (g : FreeGroup ι) :
-    shell (ι := ι) b k g = if g ∈ vertices b k then 1 else 0 := by
+    shell (ι := ι) b k g = if g ∈ zt b k then 1 else 0 := by
   rw [shell_eq_sum_vertices]
   simp [Finsupp.single_apply]
 
 @[simp] theorem shell_support (b : Bool) (k : ℕ) :
-    (shell (ι := ι) b k).support = vertices b k := by
+    (shell (ι := ι) b k).support = zt b k := by
   ext g
   simp only [Finsupp.mem_support_iff, shell_apply]
   split_ifs <;> simp_all
 
 theorem card_vertices (b : Bool) (k : ℕ) :
-    (vertices (ι := ι) b k).card = (sphere (ι := ι) k).card :=
+    (zt (ι := ι) b k).card = (sphere (ι := ι) k).card :=
   Finset.card_image_iff.mpr (vertex_injOn b k)
 
 theorem vertices_disjoint (b c : Bool) {k l : ℕ} (hkl : k ≠ l) :
-    Disjoint (vertices (ι := ι) b k) (vertices (ι := ι) c l) := by
+    Disjoint (zt (ι := ι) b k) (zt (ι := ι) c l) := by
   apply Finset.disjoint_left.mpr
   intro g hg hk
   obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hg
@@ -4181,12 +4181,12 @@ def leftShell (m k : ℕ) : FreeGroup (Fin m) →₀ ℝ :=
   (1 / ((m : ℝ) * ((m : ℝ) - 1) ^ k)) • shell true (2 * k + 2)
 
 theorem sqNorm_shell_succ (m k : ℕ) (hm : 1 ≤ m) (b : Bool) :
-    coefficientSqNorm (shell (ι := Fin m) b (k + 1)) =
+    qF (shell (ι := Fin m) b (k + 1)) =
       (m : ℝ) * ((m : ℝ) - 1) ^ k := by
   classical
-  rw [coefficientSqNorm, Finsupp.sum, shell_support]
-  have hs : (∑ g ∈ vertices (ι := Fin m) b (k + 1), (shell b (k + 1) g) ^ 2) =
-      ((vertices (ι := Fin m) b (k + 1)).card : ℝ) := by
+  rw [qF, Finsupp.sum, shell_support]
+  have hs : (∑ g ∈ zt (ι := Fin m) b (k + 1), (shell b (k + 1) g) ^ 2) =
+      ((zt (ι := Fin m) b (k + 1)).card : ℝ) := by
     simp only [shell_apply]
     simp
   rw [hs, card_vertices, card_sphere_succ]
@@ -4219,7 +4219,7 @@ theorem sumShift_rightShell_succ (m k : ℕ) (hm : 2 ≤ m) :
   congr 2
 
 theorem sqNorm_rightShell (m k : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (rightShell m k) = 1 / (m : ℝ) := by
+    qF (rightShell m k) = 1 / (m : ℝ) := by
   have hm1 : 1 ≤ m := by omega
   have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
   have hq0 : (m : ℝ) - 1 ≠ 0 := by
@@ -4230,7 +4230,7 @@ theorem sqNorm_rightShell (m k : ℕ) (hm : 2 ≤ m) :
   field_simp
 
 theorem sqNorm_leftShell (m k : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (leftShell m k) = ((m : ℝ) - 1) / (m : ℝ) := by
+    qF (leftShell m k) = ((m : ℝ) - 1) / (m : ℝ) := by
   have hm1 : 1 ≤ m := by omega
   have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
   have hq0 : (m : ℝ) - 1 ≠ 0 := by
@@ -4275,7 +4275,7 @@ theorem leftShell_disjoint (m : ℕ) {j k : ℕ} (hjk : j ≠ k) :
       (by rw [shell_support, shell_support]; exact vertices_disjoint _ _ (by omega)))
 
 theorem sqNorm_partialInverse (m N : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (partialInverse m N) = (N : ℝ) / m := by
+    qF (partialInverse m N) = (N : ℝ) / m := by
   rw [partialInverse, zz0d]
   · have hsign (k : ℕ) : ((-1 : ℝ) ^ k) ^ 2 = 1 := by
       rw [← pow_mul, Nat.mul_comm, pow_mul]
@@ -4300,14 +4300,14 @@ theorem sumShift_averagedInverse (m N : ℕ) (hm : 2 ≤ m) :
   simp [hN]
 
 theorem zz1f (m N : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (averagedInverse m N) ≤ (N + 1 : ℝ) / m := by
+    qF (averagedInverse m N) ≤ (N + 1 : ℝ) / m := by
   have hmpos : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
   have hNpos : (0 : ℝ) < N + 1 := by positivity
-  have hb : coefficientSqNorm (∑ k ∈ Finset.range (N + 1), partialInverse m (k + 1)) ≤
+  have hb : qF (∑ k ∈ Finset.range (N + 1), partialInverse m (k + 1)) ≤
       (N + 1 : ℝ) ^ 2 * ((N + 1 : ℝ) / m) := by
     calc
       _ ≤ ((Finset.range (N + 1)).card : ℝ) *
-          ∑ k ∈ Finset.range (N + 1), coefficientSqNorm (partialInverse m (k + 1)) :=
+          ∑ k ∈ Finset.range (N + 1), qF (partialInverse m (k + 1)) :=
         zz0a _ _
       _ ≤ ((Finset.range (N + 1)).card : ℝ) *
           ∑ _k ∈ Finset.range (N + 1), (N + 1 : ℝ) / m := by
@@ -4323,7 +4323,7 @@ theorem zz1f (m N : ℕ) (hm : 2 ≤ m) :
     _ = _ := by field_simp
 
 theorem sqNorm_averagedInverse_residual (m N : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (sumShift (averagedInverse m N) - Finsupp.single 1 1) =
+    qF (sumShift (averagedInverse m N) - Finsupp.single 1 1) =
       ((m : ℝ) - 1) / ((m : ℝ) * (N + 1 : ℝ)) := by
   rw [sumShift_averagedInverse m N hm, zz00,
     zz0d]
@@ -4338,7 +4338,7 @@ theorem sqNorm_averagedInverse_residual (m N : ℕ) (hm : 2 ≤ m) :
       (Finset.disjoint_of_subset_right Finsupp.support_smul (leftShell_disjoint m hij))
 
 theorem sqNorm_averagedInverse_residual_le (m N : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (sumShift (averagedInverse m N) - Finsupp.single 1 1) ≤
+    qF (sumShift (averagedInverse m N) - Finsupp.single 1 1) ≤
       1 / (N + 1 : ℝ) := by
   rw [sqNorm_averagedInverse_residual m N hm]
   have hmpos : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
@@ -4351,7 +4351,7 @@ def prefixSumOperator (m : ℕ) (h : FreeGroup (Fin m) →₀ ℝ) : FreeGroup (
   h + sumShift h
 
 theorem sqNorm_prefixSum_residual_le (m N : ℕ) (hm : 2 ≤ m) :
-    coefficientSqNorm (prefixSumOperator m (averagedInverse m N) - Finsupp.single 1 1) ≤
+    qF (prefixSumOperator m (averagedInverse m N) - Finsupp.single 1 1) ≤
       2 * ((N + 1 : ℝ) / m + 1 / (N + 1 : ℝ)) := by
   rw [prefixSumOperator, add_sub_assoc]
   exact (zz0n _ _).trans
@@ -4361,8 +4361,8 @@ theorem sqNorm_prefixSum_residual_le (m N : ℕ) (hm : 2 ≤ m) :
 
 theorem exists_small_prefix_inverse (ε : ℝ) (hε : 0 < ε) :
     ∃ m : ℕ, 2 ≤ m ∧ ∃ h : FreeGroup (Fin m) →₀ ℝ,
-      coefficientSqNorm h < ε ∧
-        coefficientSqNorm (prefixSumOperator m h - Finsupp.single 1 1) < ε := by
+      qF h < ε ∧
+        qF (prefixSumOperator m h - Finsupp.single 1 1) < ε := by
   obtain ⟨N, hN⟩ := exists_nat_one_div_lt (by positivity : 0 < ε / 4)
   obtain ⟨m, hm⟩ := exists_nat_gt (max (2 : ℝ) (4 * (N + 1 : ℝ) / ε))
   have hm2 : 2 ≤ m := by
@@ -4399,17 +4399,17 @@ open scoped NNReal Topology BigOperators ContDiff
 
 namespace FreeGroupFactorMain
 
-def coefficientNorm {G : Type uG} (h : Coeff G) : ℝ :=
+def qg {G : Type uG} (h : Coeff G) : ℝ :=
   Real.sqrt (h.sum (fun _ r => r ^ 2))
 
 theorem zz0s {ι : Type uι} (h : ι → Coeff (FreeGroup ι))
-    (g : FreeGroup ι) (hg : freeCocycle h g = 0) (k : ℕ) :
-    freeCocycle h (g ^ k) = 0 := by
+    (g : FreeGroup ι) (hg : qN h g = 0) (k : ℕ) :
+    qN h (g ^ k) = 0 := by
   induction k with
   | zero => simp
   | succ k ih => simp [pow_succ, zz05, ih, hg]
 
-def firstCoefficients {n : ℕ} (h : Coeff (FreeGroup (Fin n))) :
+def qL {n : ℕ} (h : Coeff (FreeGroup (Fin n))) :
     Fin n → Coeff (FreeGroup (Fin n)) := fun i => if i.val = 0 then h else 0
 
 def sourceA (n : ℕ) (hn : 3 ≤ n) : FreeGroup (Fin n) :=
@@ -4419,41 +4419,41 @@ def sourceB (n : ℕ) (hn : 3 ≤ n) (j : ℕ) : FreeGroup (Fin n) :=
   (FreeGroup.of ⟨1, by omega⟩) ^ j * FreeGroup.of ⟨2, by omega⟩ *
     ((FreeGroup.of ⟨1, by omega⟩) ^ j)⁻¹
 
-def sourcePrefix (n : ℕ) (hn : 3 ≤ n) : ℕ → FreeGroup (Fin n)
+def qj (n : ℕ) (hn : 3 ≤ n) : ℕ → FreeGroup (Fin n)
   | 0 => 1
-  | k + 1 => sourcePrefix n hn k * (sourceA n hn * sourceB n hn (k + 1))
+  | k + 1 => qj n hn k * (sourceA n hn * sourceB n hn (k + 1))
 
 def sourceWord (n : ℕ) (hn : 3 ≤ n) (m : ℕ) : FreeGroup (Fin n) :=
-  sourcePrefix n hn m * sourceA n hn
+  qj n hn m * sourceA n hn
 
 @[simp] theorem freeCocycle_sourceA (n : ℕ) (hn : 3 ≤ n)
     (h : Coeff (FreeGroup (Fin n))) :
-    freeCocycle (firstCoefficients h) (sourceA n hn) = h := by
-  simp [sourceA, firstCoefficients]
+    qN (qL h) (sourceA n hn) = h := by
+  simp [sourceA, qL]
 
 @[simp] theorem freeCocycle_sourceB (n : ℕ) (hn : 3 ≤ n)
     (h : Coeff (FreeGroup (Fin n))) (j : ℕ) :
-    freeCocycle (firstCoefficients h) (sourceB n hn j) = 0 := by
-  have hg : freeCocycle (firstCoefficients h)
+    qN (qL h) (sourceB n hn j) = 0 := by
+  have hg : qN (qL h)
       (FreeGroup.of (⟨1, by omega⟩ : Fin n)) = 0 := by
-    simp [firstCoefficients]
-  have hz := zz0s (firstCoefficients h) _ hg j
-  simp [sourceB, zz05, freeCocycle_inv, hz, firstCoefficients]
+    simp [qL]
+  have hz := zz0s (qL h) _ hg j
+  simp [sourceB, zz05, freeCocycle_inv, hz, qL]
 
 theorem freeCocycle_sourcePrefix (n : ℕ) (hn : 3 ≤ n)
     (h : Coeff (FreeGroup (Fin n))) (m : ℕ) :
-    freeCocycle (firstCoefficients h) (sourcePrefix n hn m) =
-      ∑ j ∈ Finset.range m, coefficientShift (sourcePrefix n hn j) h := by
+    qN (qL h) (qj n hn m) =
+      ∑ j ∈ Finset.range m, qK (qj n hn j) h := by
   induction m with
-  | zero => simp [sourcePrefix]
+  | zero => simp [qj]
   | succ m ih =>
-    rw [sourcePrefix, zz05, zz05]
+    rw [qj, zz05, zz05]
     simp [ih, Finset.sum_range_succ]
 
 theorem freeCocycle_sourceWord (n : ℕ) (hn : 3 ≤ n)
     (h : Coeff (FreeGroup (Fin n))) (m : ℕ) :
-    freeCocycle (firstCoefficients h) (sourceWord n hn m) =
-      ∑ j ∈ Finset.range (m + 1), coefficientShift (sourcePrefix n hn j) h := by
+    qN (qL h) (sourceWord n hn m) =
+      ∑ j ∈ Finset.range (m + 1), qK (qj n hn j) h := by
   rw [sourceWord, zz05, freeCocycle_sourcePrefix, freeCocycle_sourceA,
     Finset.sum_range_succ]
 
@@ -4478,66 +4478,66 @@ abbrev Witness := FreeGroup ℤ ⋊[integerAction] Multiplicative ℤ
     integerAction k (FreeGroup.of j) = FreeGroup.of (k.toAdd + j) := by
   simp [integerAction, FreeGroup.freeGroupCongr_apply]
 
-def witnessHom (n : ℕ) : FreeGroup (Fin n) →* Witness :=
+def zR (n : ℕ) : FreeGroup (Fin n) →* Witness :=
   FreeGroup.lift (fun i =>
     if i.val = 1 then SemidirectProduct.inr (Multiplicative.ofAdd (1 : ℤ))
     else if i.val = 2 then SemidirectProduct.inl (FreeGroup.of (0 : ℤ)) else 1)
 
 @[simp] theorem witnessHom_sourceA (n : ℕ) (hn : 3 ≤ n) :
-    witnessHom n (sourceA n hn) = 1 := by
-  simp [witnessHom, sourceA]
+    zR n (sourceA n hn) = 1 := by
+  simp [zR, sourceA]
 
 @[simp] theorem witnessHom_sourceB (n : ℕ) (hn : 3 ≤ n) (j : ℕ) :
-    witnessHom n (sourceB n hn j) = SemidirectProduct.inl (FreeGroup.of (j : ℤ)) := by
+    zR n (sourceB n hn j) = SemidirectProduct.inl (FreeGroup.of (j : ℤ)) := by
   simp only [sourceB, map_mul, map_inv, map_pow]
-  simp only [witnessHom, FreeGroup.lift_apply_of, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte]
+  simp only [zR, FreeGroup.lift_apply_of, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte]
   rw [← map_pow, ← map_inv, ← SemidirectProduct.inl_aut, integerAction_of]
   simp
 
-def integerPrefix : ℕ → FreeGroup ℤ
+def qw : ℕ → FreeGroup ℤ
   | 0 => 1
-  | k + 1 => integerPrefix k * FreeGroup.of (k + 1 : ℤ)
+  | k + 1 => qw k * FreeGroup.of (k + 1 : ℤ)
 
 @[simp] theorem witnessHom_sourcePrefix (n : ℕ) (hn : 3 ≤ n) (j : ℕ) :
-    witnessHom n (sourcePrefix n hn j) = SemidirectProduct.inl (integerPrefix j) := by
+    zR n (qj n hn j) = SemidirectProduct.inl (qw j) := by
   induction j with
-  | zero => simp [sourcePrefix, integerPrefix]
-  | succ j ih => simp [sourcePrefix, integerPrefix, ih]
+  | zero => simp [qj, qw]
+  | succ j ih => simp [qj, qw, ih]
 
 def prefixHom (n : ℕ) (hn : 3 ≤ n) (m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin n) :=
-  FreeGroup.lift (fun i => sourcePrefix n hn (i.val + 1))
+  FreeGroup.lift (fun i => qj n hn (i.val + 1))
 
-def targetPrefix (m k : ℕ) : FreeGroup (Fin m) :=
+def zS (m k : ℕ) : FreeGroup (Fin m) :=
   if k = 0 then 1 else if h : k - 1 < m then FreeGroup.of ⟨k - 1, h⟩ else 1
 
-@[simp] theorem targetPrefix_zero (m : ℕ) : targetPrefix m 0 = 1 := by
-  simp [targetPrefix]
+@[simp] theorem targetPrefix_zero (m : ℕ) : zS m 0 = 1 := by
+  simp [zS]
 
 @[simp] theorem targetPrefix_generator (m : ℕ) (i : Fin m) :
-    targetPrefix m (i.val + 1) = FreeGroup.of i := by
-  simp [targetPrefix, i.isLt]
+    zS m (i.val + 1) = FreeGroup.of i := by
+  simp [zS, i.isLt]
 
-def telescopeHom (m : ℕ) : FreeGroup ℤ →* FreeGroup (Fin m) :=
-  FreeGroup.lift (fun z => (targetPrefix m (z.toNat - 1))⁻¹ * targetPrefix m z.toNat)
+def zg (m : ℕ) : FreeGroup ℤ →* FreeGroup (Fin m) :=
+  FreeGroup.lift (fun z => (zS m (z.toNat - 1))⁻¹ * zS m z.toNat)
 
 @[simp] theorem telescopeHom_integerPrefix (m j : ℕ) :
-    telescopeHom m (integerPrefix j) = targetPrefix m j := by
+    zg m (qw j) = zS m j := by
   induction j with
-  | zero => simp [integerPrefix]
+  | zero => simp [qw]
   | succ j ih =>
-    rw [integerPrefix, map_mul, ih]
-    simp [telescopeHom]
+    rw [qw, map_mul, ih]
+    simp [zg]
 
 theorem witnessHom_prefixHom (n : ℕ) (hn : 3 ≤ n) (m : ℕ) :
-    (witnessHom n).comp (prefixHom n hn m) =
+    (zR n).comp (prefixHom n hn m) =
       (SemidirectProduct.inl (φ := integerAction)).comp
-        (FreeGroup.lift (fun i : Fin m => integerPrefix (i.val + 1))) := by
+        (FreeGroup.lift (fun i : Fin m => qw (i.val + 1))) := by
   apply FreeGroup.ext_hom
   intro i
   simp [prefixHom]
 
 theorem telescope_leftInverse (m : ℕ) :
-    (telescopeHom m).comp (FreeGroup.lift (fun i : Fin m => integerPrefix (i.val + 1))) =
+    (zg m).comp (FreeGroup.lift (fun i : Fin m => qw (i.val + 1))) =
       MonoidHom.id (FreeGroup (Fin m)) := by
   ext i
   simp
@@ -4545,33 +4545,33 @@ theorem telescope_leftInverse (m : ℕ) :
 theorem prefixHom_injective (n : ℕ) (hn : 3 ≤ n) (m : ℕ) :
     Function.Injective (prefixHom n hn m) := by
   intro g h hgh
-  have he := congrArg (witnessHom n) hgh
+  have he := congrArg (zR n) hgh
   have hw := witnessHom_prefixHom n hn m
-  change ((witnessHom n).comp (prefixHom n hn m)) g =
-    ((witnessHom n).comp (prefixHom n hn m)) h at he
+  change ((zR n).comp (prefixHom n hn m)) g =
+    ((zR n).comp (prefixHom n hn m)) h at he
   rw [hw] at he
   have he' := SemidirectProduct.inl_injective he
-  have he'' := congrArg (telescopeHom m) he'
-  change ((telescopeHom m).comp _) g = ((telescopeHom m).comp _) h at he''
+  have he'' := congrArg (zg m) he'
+  change ((zg m).comp _) g = ((zg m).comp _) h at he''
   simpa only [telescope_leftInverse, MonoidHom.id_apply] using he''
 
 end PrefixSeparation
 
-def pushCoefficients {G : Type uG} {H : Type uH} [Group G] [Group H] (f : G →* H) :
+def qG {G : Type uG} {H : Type uH} [Group G] [Group H] (f : G →* H) :
     (G →₀ ℝ) →ₗ[ℝ] (H →₀ ℝ) := Finsupp.lmapDomain ℝ ℝ f
 
 @[simp] theorem zz0r {G : Type uG} {H : Type uH} [Group G] [Group H]
     (f : G →* H) (g : G) (c : ℝ) :
-    pushCoefficients f (Finsupp.single g c) = Finsupp.single (f g) c := by
+    qG f (Finsupp.single g c) = Finsupp.single (f g) c := by
   exact Finsupp.mapDomain_single
 
 @[simp] theorem coefficientShift_single {G : Type uG} [Group G] (g b : G) (c : ℝ) :
-    coefficientShift g (Finsupp.single b c) = Finsupp.single (g * b) c := by
+    qK g (Finsupp.single b c) = Finsupp.single (g * b) c := by
   exact Finsupp.equivMapDomain_single (Equiv.mulLeft g) b c
 
-theorem pushCoefficients_shift {ι : Type uι} {H : Type uH} [Group H]
+theorem zu {ι : Type uι} {H : Type uH} [Group H]
     (f : FreeGroup ι →* H) (g : FreeGroup ι) (h : FreeGroup ι →₀ ℝ) :
-    pushCoefficients f (Radial.shift g h) = coefficientShift (f g) (pushCoefficients f h) := by
+    qG f (Radial.shift g h) = qK (f g) (qG f h) := by
   induction h using Finsupp.induction_linear with
   | zero => simp
   | add h k ih ik => simp only [map_add, ih, ik]
@@ -4579,42 +4579,42 @@ theorem pushCoefficients_shift {ι : Type uι} {H : Type uH} [Group H]
 
 theorem zz0p {G : Type uG} {H : Type uH} [Group G] [Group H]
     (f : G →* H) (hf : Function.Injective f) (h : G →₀ ℝ) :
-    coefficientSqNorm (pushCoefficients f h) = coefficientSqNorm h := by
+    qF (qG f h) = qF h := by
   exact Finsupp.sum_mapDomain_index_inj hf
 
 theorem cocycle_push_prefix_inverse (n : ℕ) (hn : 3 ≤ n) (m : ℕ)
     (h : FreeGroup (Fin m) →₀ ℝ) :
-    freeCocycle (firstCoefficients (pushCoefficients (PrefixSeparation.prefixHom n hn m) h))
+    qN (qL (qG (PrefixSeparation.prefixHom n hn m) h))
         (sourceWord n hn m) =
-      pushCoefficients (PrefixSeparation.prefixHom n hn m) (Radial.prefixSumOperator m h) := by
+      qG (PrefixSeparation.prefixHom n hn m) (Radial.prefixSumOperator m h) := by
   rw [freeCocycle_sourceWord, Finset.sum_range_succ']
-  rw [show sourcePrefix n hn 0 = 1 from rfl, zz1b]
+  rw [show qj n hn 0 = 1 from rfl, zz1b]
   rw [Radial.prefixSumOperator, map_add, Radial.sumShift_apply, map_sum]
-  simp_rw [pushCoefficients_shift]
+  simp_rw [zu]
   have hpf (i : Fin m) : PrefixSeparation.prefixHom n hn m (FreeGroup.of i) =
-      sourcePrefix n hn (i.val + 1) := by simp [PrefixSeparation.prefixHom]
+      qj n hn (i.val + 1) := by simp [PrefixSeparation.prefixHom]
   simp_rw [hpf]
-  rw [Fin.sum_univ_eq_sum_range (fun k => coefficientShift (sourcePrefix n hn (k + 1))
-    (pushCoefficients (PrefixSeparation.prefixHom n hn m) h)) m]
+  rw [Fin.sum_univ_eq_sum_range (fun k => qK (qj n hn (k + 1))
+    (qG (PrefixSeparation.prefixHom n hn m) h)) m]
   exact add_comm _ _
 
 theorem smallCocycle (n : ℕ) (hn : 3 ≤ n) (η : ℝ) (hη : 0 < η) :
     ∃ (w : FreeGroup (Fin n)) (h : Coeff (FreeGroup (Fin n))),
-      coefficientNorm h < η ∧
-        coefficientNorm (freeCocycle (firstCoefficients h) w - Finsupp.single 1 1) < η := by
+      qg h < η ∧
+        qg (qN (qL h) w - Finsupp.single 1 1) < η := by
   obtain ⟨m, _hm, h, hh, herr⟩ := Radial.exists_small_prefix_inverse (η ^ 2) (sq_pos_of_pos hη)
   let f := PrefixSeparation.prefixHom n hn m
   have hf : Function.Injective f := PrefixSeparation.prefixHom_injective n hn m
-  refine ⟨sourceWord n hn m, pushCoefficients f h, ?_, ?_⟩
+  refine ⟨sourceWord n hn m, qG f h, ?_, ?_⟩
   · apply (Real.sqrt_lt' hη).mpr
-    change coefficientSqNorm (pushCoefficients f h) < η ^ 2
+    change qF (qG f h) < η ^ 2
     rwa [zz0p f hf]
   · apply (Real.sqrt_lt' hη).mpr
-    change coefficientSqNorm
-        (freeCocycle (firstCoefficients (pushCoefficients f h)) (sourceWord n hn m) -
+    change qF
+        (qN (qL (qG f h)) (sourceWord n hn m) -
           Finsupp.single 1 1) < η ^ 2
     rw [cocycle_push_prefix_inverse]
-    have hδ : pushCoefficients f (Finsupp.single 1 1) = Finsupp.single 1 1 := by simp
+    have hδ : qG f (Finsupp.single 1 1) = Finsupp.single 1 1 := by simp
     rw [← hδ, ← map_sub, zz0p f hf]
     exact herr
 
@@ -4647,21 +4647,21 @@ theorem norm_neg_smul_star_lt (C : unitary A) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r
     _ ≤ r * 1 := mul_le_mul_of_nonneg_left (CStarRing.norm_coe_unitary C).le hr0
     _ < 1 := by simpa using hr1
 
-def denominator (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : Aˣ :=
+def qm (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : Aˣ :=
   Units.oneSub (-r • star (C : A)) (norm_neg_smul_star_lt C hr0 hr1)
 
 @[simp] theorem denominator_coe (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
-    (denominator C r hr0 hr1 : A) = 1 + r • star (C : A) := by
-  simp [denominator, sub_neg_eq_add]
+    (qm C r hr0 hr1 : A) = 1 + r • star (C : A) := by
+  simp [qm, sub_neg_eq_add]
 
 def mobius (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : unitary A :=
-  ⟨((star (denominator C r hr0 hr1)) * (denominator C r hr0 hr1)⁻¹ : Aˣ), by
+  ⟨((star (qm C r hr0 hr1)) * (qm C r hr0 hr1)⁻¹ : Aˣ), by
     apply (Units.mul_inv_mem_unitary _ _).mpr
     rw [star_star, mul_comm]⟩
 
 theorem denominator_add_star_isUnit (C : unitary A) (r : ℝ)
     (hr0 : 0 ≤ r) (hr1 : r < 1) :
-    IsUnit ((denominator C r hr0 hr1 : A) + star (denominator C r hr0 hr1 : A)) := by
+    IsUnit ((qm C r hr0 hr1 : A) + star (qm C r hr0 hr1 : A)) := by
   have hn : ‖-(r/2) • ((C : A) + star (C : A))‖ < 1 := by
     calc
       _ = (r/2) * ‖(C : A) + star (C : A)‖ := by
@@ -4673,7 +4673,7 @@ theorem denominator_add_star_isUnit (C : unitary A) (r : ℝ)
           exact add_le_add (CStarRing.norm_coe_unitary C).le (CStarRing.norm_coe_unitary C).le)
       _ < 1 := by linarith
   have hu := isUnit_one_sub_of_norm_lt_one hn
-  have he : (denominator C r hr0 hr1 : A) + star (denominator C r hr0 hr1 : A) =
+  have he : (qm C r hr0 hr1 : A) + star (qm C r hr0 hr1 : A) =
       (2 : ℝ) • (1 - (-(r/2) • ((C : A) + star (C : A)))) := by
     simp only [denominator_coe, star_add, star_one, star_smul, star_trivial, star_star]
     module
@@ -4686,8 +4686,8 @@ theorem mobius_add_one_isUnit (C : unitary A) (r : ℝ)
     (hr0 : 0 ≤ r) (hr1 : r < 1) :
     IsUnit ((mobius C r hr0 hr1 : A) + 1) := by
   have hu := denominator_add_star_isUnit C r hr0 hr1
-  have he : ((mobius C r hr0 hr1 : A) + 1) * (denominator C r hr0 hr1 : A) =
-      (denominator C r hr0 hr1 : A) + star (denominator C r hr0 hr1 : A) := by
+  have he : ((mobius C r hr0 hr1 : A) + 1) * (qm C r hr0 hr1 : A) =
+      (qm C r hr0 hr1 : A) + star (qm C r hr0 hr1 : A) := by
     simp only [mobius, Units.val_mul, Units.coe_star, add_mul, mul_assoc,
       Units.inv_mul, mul_one, one_mul]
     exact add_comm _ _
@@ -4710,8 +4710,8 @@ theorem mobius_bounded_log (C : unitary A) (r : ℝ)
 
 theorem mobius_decomp (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
     (mobius C r hr0 hr1 : A) = r • (C : A) +
-      (1-r^2) • ((denominator C r hr0 hr1)⁻¹ : Aˣ) := by
-  let q := denominator C r hr0 hr1
+      (1-r^2) • ((qm C r hr0 hr1)⁻¹ : Aˣ) := by
+  let q := qm C r hr0 hr1
   have he : (r • (C : A) + (1-r^2) • ((q⁻¹ : Aˣ) : A)) * (q : A) = star (q : A) := by
     rw [add_mul, smul_mul_assoc, smul_mul_assoc, Units.inv_mul, denominator_coe,
       mul_add, mul_one, mul_smul_comm, C.property.2]
@@ -4724,7 +4724,7 @@ theorem mobius_decomp (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
 theorem trace_star_mul_denominator_inv (C : unitary A) (τ : A →L[ℂ] ℂ)
     (hτ : ∀ m : ℤ, τ ((C^m : unitary A) : A) = if m = 0 then 1 else 0)
     (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
-    τ (star (C : A) * ((denominator C r hr0 hr1)⁻¹ : Aˣ)) = 0 := by
+    τ (star (C : A) * ((qm C r hr0 hr1)⁻¹ : Aˣ)) = 0 := by
   let t : A := -r • star (C : A)
   have hs := summable_geometric_of_norm_lt_one (norm_neg_smul_star_lt C hr0 hr1)
   change τ (star (C : A) * ∑' m : ℕ, t^m) = _
@@ -4755,7 +4755,7 @@ end FreeGroupFactorMain.MobiusLog
 namespace FreeGroupFactorMain.ElementalMobius
 variable {A : Type uA} [CStarAlgebra A] [Nontrivial A]
 
-abbrev unitaryElemental (C : unitary A) : unitary (StarAlgebra.elemental ℂ (C : A)) :=
+abbrev zG (C : unitary A) : unitary (StarAlgebra.elemental ℂ (C : A)) :=
   ⟨⟨C, StarAlgebra.elemental.self_mem ℂ (C : A)⟩,
     ⟨Subtype.ext C.property.1, Subtype.ext C.property.2⟩⟩
 
@@ -4769,30 +4769,30 @@ omit [Nontrivial A] in
 
 omit [Nontrivial A] in
 theorem unitaryElemental_zpow (C : unitary A) (m : ℤ) :
-    (((unitaryElemental C ^ m : unitary (StarAlgebra.elemental ℂ (C : A))) :
+    (((zG C ^ m : unitary (StarAlgebra.elemental ℂ (C : A))) :
       StarAlgebra.elemental ℂ (C : A)) : A) = ((C ^ m : unitary A) : A) := by
   let f : unitary (StarAlgebra.elemental ℂ (C : A)) →* unitary A :=
     Unitary.map (StarMonoidHom.ofClass (StarAlgebra.elemental ℂ (C : A)).subtype)
-  exact congrArg (fun u : unitary A => (u : A)) (f.map_zpow (unitaryElemental C) m)
+  exact congrArg (fun u : unitary A => (u : A)) (f.map_zpow (zG C) m)
 
 def value (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : unitary A :=
   Unitary.map (StarMonoidHom.ofClass (StarAlgebra.elemental ℂ (C : A)).subtype)
-    (MobiusLog.mobius (unitaryElemental C) r hr0 hr1)
+    (MobiusLog.mobius (zG C) r hr0 hr1)
 
 theorem trace (C : unitary A) (τ : A →L[ℂ] ℂ)
     (hτ : ∀ m : ℤ, τ ((C^m : unitary A) : A) = if m = 0 then 1 else 0)
     (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
     τ (star (C : A) * (value C r hr0 hr1 : A)) = r := by
-  have ht (m : ℤ) : (τ.comp (inclusion C)) ((unitaryElemental C^m : unitary _) :
+  have ht (m : ℤ) : (τ.comp (inclusion C)) ((zG C^m : unitary _) :
       StarAlgebra.elemental ℂ (C : A)) = if m = 0 then 1 else 0 := by
     simp only [ContinuousLinearMap.comp_apply, inclusion_apply, unitaryElemental_zpow, hτ]
-  exact MobiusLog.trace_star_mul_mobius (unitaryElemental C) (τ.comp (inclusion C)) ht r hr0 hr1
+  exact MobiusLog.trace_star_mul_mobius (zG C) (τ.comp (inclusion C)) ht r hr0 hr1
 
 theorem bounded_log (C : unitary A) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
     ∃ S : A, S ∈ StarAlgebra.elemental ℂ (C : A) ∧ IsSelfAdjoint S ∧ ‖S‖ ≤ Real.pi ∧
       NormedSpace.exp (Complex.I • S) = (value C r hr0 hr1 : A) := by
   let B := StarAlgebra.elemental ℂ (C : A)
-  obtain ⟨S,hSn,hSexp⟩ := MobiusLog.mobius_bounded_log (unitaryElemental C) r hr0 hr1
+  obtain ⟨S,hSn,hSexp⟩ := MobiusLog.mobius_bounded_log (zG C) r hr0 hr1
   have hTsa : IsSelfAdjoint ((S : B) : A) := congrArg (fun x : B => (x : A)) S.property
   refine ⟨((S : B) : A), (S : B).property, hTsa, hSn, ?_⟩
   have hmap := congrArg (fun x : unitary B => ((x : B) : A)) hSexp
@@ -4807,7 +4807,7 @@ namespace FreeGroupFactorMain
 variable {G : Type uG} [Group G]
 
 @[simp] theorem twoNorm_one : twoNorm (1 : groupVonNeumann G) = 1 := by
-  simp [twoNorm, groupL2, deltaOne, lp.norm_single]
+  simp [twoNorm, groupL2, qJ, lp.norm_single]
 
 @[simp] theorem twoNorm_unitary (U : unitary (groupVonNeumann G)) :
     twoNorm (U : groupVonNeumann G) = 1 := by
@@ -4815,7 +4815,7 @@ variable {G : Type uG} [Group G]
 
 theorem twoNorm_sub_unitary_sq (U V : unitary (groupVonNeumann G)) :
     twoNorm ((U : groupVonNeumann G) - (V : groupVonNeumann G)) ^ 2 =
-      2 - 2 * (canonicalTrace (star (U : groupVonNeumann G) * (V : groupVonNeumann G))).re := by
+      2 - 2 * (qB (star (U : groupVonNeumann G) * (V : groupVonNeumann G))).re := by
   classical
   unfold twoNorm
   rw [map_sub, norm_sub_sq (𝕜 := ℂ)]
@@ -4823,19 +4823,19 @@ theorem twoNorm_sub_unitary_sq (U V : unitary (groupVonNeumann G)) :
     2*(inner ℂ (groupL2 (U : groupVonNeumann G)) (groupL2 (V : groupVonNeumann G))).re +
     (twoNorm (V : groupVonNeumann G))^2 = _
   rw [twoNorm_unitary, twoNorm_unitary, zz04]
-  simp only [groupL2_apply, deltaOne_eq]
+  simp only [groupL2_apply, zQ]
   ring
 
-def canonicalTraceContinuous : groupVonNeumann G →L[ℂ] ℂ :=
-  (canonicalTraceLinear (G := G)).mkContinuous 1 (fun T => by
-    change ‖canonicalTrace T‖ ≤ 1 * ‖T‖
+def zL : groupVonNeumann G →L[ℂ] ℂ :=
+  (ze (G := G)).mkContinuous 1 (fun T => by
+    change ‖qB T‖ ≤ 1 * ‖T‖
     simpa only [one_mul] using zz0x T)
 
 @[simp] theorem canonicalTraceContinuous_apply (T : groupVonNeumann G) :
-    canonicalTraceContinuous T = canonicalTrace T := rfl
+    zL T = qB T := rfl
 
 theorem haar_approx_log (C : unitary (groupVonNeumann G))
-    (hτ : ∀ m : ℤ, canonicalTrace ((C^m : unitary (groupVonNeumann G)) : groupVonNeumann G) =
+    (hτ : ∀ m : ℤ, qB ((C^m : unitary (groupVonNeumann G)) : groupVonNeumann G) =
       if m = 0 then 1 else 0)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ S : groupVonNeumann G,
@@ -4850,7 +4850,7 @@ theorem haar_approx_log (C : unitary (groupVonNeumann G))
   refine ⟨S,hSm,hSsa,hSn,?_⟩
   rw [hSexp]
   have he := twoNorm_sub_unitary_sq C (ElementalMobius.value C r hr0 hr1)
-  rw [← canonicalTraceContinuous_apply, ElementalMobius.trace C canonicalTraceContinuous hτ r hr0 hr1, Complex.ofReal_re] at he
+  rw [← canonicalTraceContinuous_apply, ElementalMobius.trace C zL hτ r hr0 hr1, Complex.ofReal_re] at he
   have hs : twoNorm ((ElementalMobius.value C r hr0 hr1 : groupVonNeumann G)-(C : groupVonNeumann G)) =
       twoNorm ((C : groupVonNeumann G)-(ElementalMobius.value C r hr0 hr1 : groupVonNeumann G)) := by
     unfold twoNorm
@@ -5001,14 +5001,14 @@ namespace FreeGroupFactorMain
 variable {G : Type uG} [Group G]
 
 theorem haar_centered_laurent (C : unitary (groupVonNeumann G))
-    (hτ : ∀ m : ℤ, canonicalTrace ((C^m : unitary (groupVonNeumann G)) : groupVonNeumann G) =
+    (hτ : ∀ m : ℤ, qB ((C^m : unitary (groupVonNeumann G)) : groupVonNeumann G) =
       if m = 0 then 1 else 0) {ε : ℝ} (hε : 0 < ε) :
     ∃ k : ℤ →₀ ℂ, k 0 = 0 ∧ IsSelfAdjoint (LaurentApprox.value C k) ∧
       ‖LaurentApprox.value C k‖ ≤ 2*(Real.pi+1) ∧ ∃ z : unitary ℂ,
       twoNorm (NormedSpace.exp (Complex.I • LaurentApprox.value C k) - (z : ℂ) • (C : groupVonNeumann G)) < ε := by
   obtain ⟨S,hSm,hSsa,hSn,hSe⟩ := haar_approx_log C hτ (half_pos hε)
   obtain ⟨l,hlS,hln,hle⟩ := LaurentApprox.approx_selfAdjoint_exp C hSm hSsa (half_pos hε)
-  obtain ⟨k,hk0,hkS,hkn,z,hze⟩ := LaurentApprox.center C canonicalTraceContinuous hτ
+  obtain ⟨k,hk0,hkS,hkn,z,hze⟩ := LaurentApprox.center C zL hτ
     canonicalTrace_star zz0x l hlS (Real.pi+1) (hln.trans (by linarith))
   refine ⟨k,hk0,hkS,hkn,z,?_⟩
   have hsmul : (z : ℂ) •
@@ -5054,15 +5054,15 @@ open scoped ENNReal
 variable {G : Type uG} [Group G]
 
 @[simp] theorem zz0h [DecidableEq G] (g : G) :
-    groupL2 (groupUnitary g) = lp.single 2 g (1 : ℂ) := by
+    groupL2 (qD g) = lp.single 2 g (1 : ℂ) := by
   classical
   ext x
-  simp [groupL2, groupUnitary, deltaOne, zz19,
+  simp [groupL2, qD, qJ, zz19,
     lp.single_apply, Pi.single_apply, inv_mul_eq_one, eq_comm]
 
 omit [Group G] in
-theorem zz11 [DecidableEq G] (K : Submodule ℂ (GroupHilbert G))
-    (hK : IsClosed (K : Set (GroupHilbert G)))
+theorem zz11 [DecidableEq G] (K : Submodule ℂ (qI G))
+    (hK : IsClosed (K : Set (qI G)))
     (hsingle : ∀ g : G, lp.single 2 g (1 : ℂ) ∈ K) : ⊤ ≤ K := by
   classical
   intro ξ _hξ
@@ -5071,29 +5071,29 @@ theorem zz11 [DecidableEq G] (K : Submodule ℂ (GroupHilbert G))
   filter_upwards [] with s
   apply K.sum_mem
   intro g _hg
-  have he : lp.single 2 g (ξ g) = (ξ g) • (lp.single 2 g (1 : ℂ) : GroupHilbert G) := by
+  have he : lp.single 2 g (ξ g) = (ξ g) • (lp.single 2 g (1 : ℂ) : qI G) := by
     ext x
     simp [lp.single_apply, Pi.single_apply]
   rw [he]
   exact K.smul_mem _ (hsingle g)
 
 theorem spatialGroupIso_symm_normal {H : Type uH} [Group H]
-    (e : GroupHilbert G ≃ₗᵢ[ℂ] GroupHilbert H)
-    (hVN : ∀ T : GroupOperator G,
+    (e : qI G ≃ₗᵢ[ℂ] qI H)
+    (hVN : ∀ T : qA G,
       T ∈ groupVonNeumann G ↔ e.conjStarAlgEquiv T ∈ groupVonNeumann H) :
-    @Continuous _ _ (groupUltraweakTopology H) (groupUltraweakTopology G)
-      (spatialGroupIso e hVN).symm := by
-  let : TopologicalSpace (GroupOperator G) := ultraweakOperatorTopology G
-  let : TopologicalSpace (GroupOperator H) := ultraweakOperatorTopology H
-  let : TopologicalSpace (groupVonNeumann G) := groupUltraweakTopology G
-  let : TopologicalSpace (groupVonNeumann H) := groupUltraweakTopology H
+    @Continuous _ _ (qE H) (qE G)
+      (zX e hVN).symm := by
+  let : TopologicalSpace (qA G) := qW G
+  let : TopologicalSpace (qA H) := qW H
+  let : TopologicalSpace (groupVonNeumann G) := qE G
+  let : TopologicalSpace (groupVonNeumann H) := qE H
   apply continuous_induced_rng.mpr
-  have hinc : Continuous (fun T : groupVonNeumann H => (T : GroupOperator H)) :=
+  have hinc : Continuous (fun T : groupVonNeumann H => (T : qA H)) :=
     continuous_induced_dom
   exact (zz0z e.symm).comp hinc
 
-def gaugedRepresentation (e : G ≃* G) (χ : G →* unitary ℂ) : G →* groupVonNeumann G where
-  toFun g := (χ g : ℂ) • groupUnitary (e g)
+def qe (e : G ≃* G) (χ : G →* unitary ℂ) : G →* groupVonNeumann G where
+  toFun g := (χ g : ℂ) • qD (e g)
   map_one' := by
     simp only [map_one, Submonoid.coe_one, one_smul]
     exact Subtype.ext leftRegular_one
@@ -5103,22 +5103,22 @@ def gaugedRepresentation (e : G ≃* G) (χ : G →* unitary ℂ) : G →* group
     exact Subtype.ext (zz14 _ _)
 
 @[simp] theorem zz16 (e : G ≃* G) (χ : G →* unitary ℂ) (g : G) :
-    gaugedRepresentation e χ g = (χ g : ℂ) • groupUnitary (e g) := rfl
+    qe e χ g = (χ g : ℂ) • qD (e g) := rfl
 
 theorem gaugedRepresentation_star (e : G ≃* G) (χ : G →* unitary ℂ) (g : G) :
-    star (gaugedRepresentation e χ g) = gaugedRepresentation e χ g⁻¹ := by
+    star (qe e χ g) = qe e χ g⁻¹ := by
   simp only [zz16, star_smul, map_inv]
-  have hg : star (groupUnitary (e g)) = groupUnitary ((e g)⁻¹) :=
+  have hg : star (qD (e g)) = qD ((e g)⁻¹) :=
     Subtype.ext (zz08 _)
   rw [hg]
   congr 1
 
 theorem gaugedRepresentation_trace [DecidableEq G] (e : G ≃* G) (χ : G →* unitary ℂ) (g : G) :
-    canonicalTrace (gaugedRepresentation e χ g) = if g = 1 then 1 else 0 := by
+    qB (qe e χ g) = if g = 1 then 1 else 0 := by
   classical
-  change canonicalTraceLinear ((χ g : ℂ) • groupUnitary (e g)) = _
+  change ze ((χ g : ℂ) • qD (e g)) = _
   rw [map_smul]
-  change (χ g : ℂ) • canonicalTrace (groupUnitary (e g)) = _
+  change (χ g : ℂ) • qB (qD (e g)) = _
   rw [zz02]
   simp only [e.map_eq_one_iff]
   split_ifs with hg
@@ -5127,13 +5127,13 @@ theorem gaugedRepresentation_trace [DecidableEq G] (e : G ≃* G) (χ : G →* u
 
 theorem gaugedRepresentation_total (e : G ≃* G) (χ : G →* unitary ℂ) :
     ⊤ ≤ (Submodule.span ℂ (Set.range
-      (fun g => groupL2 (gaugedRepresentation e χ g)))).topologicalClosure := by
+      (fun g => groupL2 (qe e χ g)))).topologicalClosure := by
   classical
   let K := (Submodule.span ℂ (Set.range
-    (fun g => groupL2 (gaugedRepresentation e χ g)))).topologicalClosure
+    (fun g => groupL2 (qe e χ g)))).topologicalClosure
   apply zz11 K (Submodule.isClosed_topologicalClosure _)
   intro g
-  have hg : groupL2 (gaugedRepresentation e χ (e.symm g)) ∈ K :=
+  have hg : groupL2 (qe e χ (e.symm g)) ∈ K :=
     Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨e.symm g,rfl⟩)
   have hs := K.smul_mem (star (χ (e.symm g) : ℂ)) hg
   simp only [zz16, map_smul, zz0h,
@@ -5142,84 +5142,84 @@ theorem gaugedRepresentation_total (e : G ≃* G) (χ : G →* unitary ℂ) :
 
 theorem gaugedIso (e : G ≃* G) (χ : G →* unitary ℂ) :
     ∃ Φ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann G,
-      (∀ T, canonicalTrace (Φ T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology G) (groupUltraweakTopology G) Φ ∧
-      @Continuous _ _ (groupUltraweakTopology G) (groupUltraweakTopology G) Φ.symm ∧
-      ∀ g, Φ (groupUnitary g) = (χ g : ℂ) • groupUnitary (e g) := by
+      (∀ T, qB (Φ T) = qB T) ∧
+      @Continuous _ _ (qE G) (qE G) Φ ∧
+      @Continuous _ _ (qE G) (qE G) Φ.symm ∧
+      ∀ g, Φ (qD g) = (χ g : ℂ) • qD (e g) := by
   classical
-  obtain ⟨f,hδ,hρ,hVN⟩ := zz12 (gaugedRepresentation e χ)
+  obtain ⟨f,hδ,hρ,hVN⟩ := zz12 (qe e χ)
     (gaugedRepresentation_star e χ) (gaugedRepresentation_trace e χ)
     (gaugedRepresentation_total e χ)
-  refine ⟨spatialGroupIso f hVN, ?_, zz0w f hVN,
+  refine ⟨zX f hVN, ?_, zz0w f hVN,
     spatialGroupIso_symm_normal f hVN, ?_⟩
   · intro T
     rw [zz01, zz01]
-    change inner ℂ deltaOne (f ((T : GroupOperator G) (f.symm deltaOne))) =
-      inner ℂ deltaOne ((T : GroupOperator G) deltaOne)
-    have hf : f.symm deltaOne = deltaOne := f.injective (by simpa only [f.apply_symm_apply] using hδ.symm)
+    change inner ℂ qJ (f ((T : qA G) (f.symm qJ))) =
+      inner ℂ qJ ((T : qA G) qJ)
+    have hf : f.symm qJ = qJ := f.injective (by simpa only [f.apply_symm_apply] using hδ.symm)
     rw [hf]
-    simpa only [hδ] using f.inner_map_map deltaOne ((T : GroupOperator G) deltaOne)
+    simpa only [hδ] using f.inner_map_map qJ ((T : qA G) qJ)
   · intro g
     apply Subtype.ext
     exact hρ g
 
 variable {ι : Type uι}
 
-def nielsenHom (w : FreeGroup ι) : FreeGroup (Option ι) →* FreeGroup (Option ι) :=
+def qv (w : FreeGroup ι) : FreeGroup (Option ι) →* FreeGroup (Option ι) :=
   FreeGroup.lift (fun j => j.elim (FreeGroup.of none * FreeGroup.map Option.some w)
     (fun j => FreeGroup.of (some j)))
 
 @[simp] theorem nielsenHom_of_some (w : FreeGroup ι) (j : ι) :
-    nielsenHom w (FreeGroup.of (some j)) = FreeGroup.of (some j) := by
-  simp [nielsenHom]
+    qv w (FreeGroup.of (some j)) = FreeGroup.of (some j) := by
+  simp [qv]
 
 @[simp] theorem nielsenHom_of_none (w : FreeGroup ι) :
-    nielsenHom w (FreeGroup.of none) = FreeGroup.of none * FreeGroup.map Option.some w := by
-  simp [nielsenHom]
+    qv w (FreeGroup.of none) = FreeGroup.of none * FreeGroup.map Option.some w := by
+  simp [qv]
 
 @[simp] theorem nielsenHom_map_some (w v : FreeGroup ι) :
-    nielsenHom w (FreeGroup.map Option.some v) = FreeGroup.map Option.some v := by
-  have he : (nielsenHom w).comp (FreeGroup.map Option.some) = FreeGroup.map Option.some := by
+    qv w (FreeGroup.map Option.some v) = FreeGroup.map Option.some v := by
+  have he : (qv w).comp (FreeGroup.map Option.some) = FreeGroup.map Option.some := by
     apply FreeGroup.ext_hom
     intro j
     simp
   exact DFunLike.congr_fun he v
 
 theorem nielsenHom_inv_comp (w : FreeGroup ι) :
-    (nielsenHom w⁻¹).comp (nielsenHom w) = MonoidHom.id _ := by
+    (qv w⁻¹).comp (qv w) = MonoidHom.id _ := by
   apply FreeGroup.ext_hom
   intro j
   cases j <;> simp [mul_assoc]
 
 def nielsenEquiv (w : FreeGroup ι) : FreeGroup (Option ι) ≃* FreeGroup (Option ι) where
-  toFun := nielsenHom w
-  invFun := nielsenHom w⁻¹
+  toFun := qv w
+  invFun := qv w⁻¹
   left_inv g := DFunLike.congr_fun (nielsenHom_inv_comp w) g
   right_inv g := by simpa using DFunLike.congr_fun (nielsenHom_inv_comp w⁻¹) g
-  map_mul' := map_mul (nielsenHom w)
+  map_mul' := map_mul (qv w)
 
 theorem gauged_nielsen_iso (w : FreeGroup ι) (z : unitary ℂ) :
     ∃ γ : groupVonNeumann (FreeGroup (Option ι)) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option ι)),
-      (∀ T, canonicalTrace (γ T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option ι)))
-        (groupUltraweakTopology (FreeGroup (Option ι))) γ ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option ι)))
-        (groupUltraweakTopology (FreeGroup (Option ι))) γ.symm ∧
-      (∀ j, γ (groupUnitary (FreeGroup.of (some j))) = groupUnitary (FreeGroup.of (some j))) ∧
-      γ (groupUnitary (FreeGroup.of none)) =
-        (z : ℂ) • (groupUnitary (FreeGroup.of none) * groupUnitary (FreeGroup.map Option.some w)) := by
+      (∀ T, qB (γ T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option ι)))
+        (qE (FreeGroup (Option ι))) γ ∧
+      @Continuous _ _ (qE (FreeGroup (Option ι)))
+        (qE (FreeGroup (Option ι))) γ.symm ∧
+      (∀ j, γ (qD (FreeGroup.of (some j))) = qD (FreeGroup.of (some j))) ∧
+      γ (qD (FreeGroup.of none)) =
+        (z : ℂ) • (qD (FreeGroup.of none) * qD (FreeGroup.map Option.some w)) := by
   let χ : FreeGroup (Option ι) →* unitary ℂ := FreeGroup.lift (fun j => j.elim z (fun _ => 1))
   obtain ⟨γ,ht,hc,hci,hg⟩ := gaugedIso (nielsenEquiv w) χ
   refine ⟨γ,ht,hc,hci,?_,?_⟩
   · intro j
     rw [hg]
     change ((χ (FreeGroup.of (some j)) : unitary ℂ) : ℂ) •
-      groupUnitary (nielsenHom w (FreeGroup.of (some j))) = _
+      qD (qv w (FreeGroup.of (some j))) = _
     simp only [χ, FreeGroup.lift_apply_of, Option.elim_some, Submonoid.coe_one,
       nielsenHom_of_some, one_smul]
   · rw [hg]
     change ((χ (FreeGroup.of none) : unitary ℂ) : ℂ) •
-      groupUnitary (nielsenHom w (FreeGroup.of none)) = _
+      qD (qv w (FreeGroup.of none)) = _
     simp only [χ, FreeGroup.lift_apply_of, Option.elim_none, nielsenHom_of_none]
     congr 1
     exact Subtype.ext (zz14 _ _)
@@ -5370,12 +5370,12 @@ namespace FreeGroupFactorMain
 open UnitaryEvaluation
 
 @[simp] theorem generator_haar {ι : Type uι} (i : ι) (m : ℤ) :
-    canonicalTrace (((generatorUnitary i)^m : unitary (groupVonNeumann (FreeGroup ι))) : groupVonNeumann (FreeGroup ι)) =
+    qB (((qC i)^m : unitary (groupVonNeumann (FreeGroup ι))) : groupVonNeumann (FreeGroup ι)) =
       if m = 0 then 1 else 0 := by
   classical
-  have hz : (((generatorUnitary i)^m : unitary (groupVonNeumann (FreeGroup ι))) : groupVonNeumann (FreeGroup ι)) =
-      groupUnitary ((FreeGroup.of i)^m) :=
-    congrArg Subtype.val ((groupUnitaryUHom (FreeGroup ι)).map_zpow (FreeGroup.of i) m).symm
+  have hz : (((qC i)^m : unitary (groupVonNeumann (FreeGroup ι))) : groupVonNeumann (FreeGroup ι)) =
+      qD ((FreeGroup.of i)^m) :=
+    congrArg Subtype.val ((zP (FreeGroup ι)).map_zpow (FreeGroup.of i) m).symm
   rw [hz,zz02]
   have hi : (FreeGroup.of i)^m = 1 ↔ m = 0 := by
     constructor
@@ -5388,8 +5388,8 @@ open UnitaryEvaluation
 
 theorem trace_symm {G : Type uG} [Group G]
     (γ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann G)
-    (ht : ∀ T, canonicalTrace (γ T) = canonicalTrace T) (T : groupVonNeumann G) :
-    canonicalTrace (γ.symm T) = canonicalTrace T := by
+    (ht : ∀ T, qB (γ T) = qB T) (T : groupVonNeumann G) :
+    qB (γ.symm T) = qB T := by
   simpa only [γ.apply_symm_apply] using (ht (γ.symm T)).symm
 
 theorem norm_symm_sub {A : Type uA} [CStarAlgebra A]
@@ -5399,7 +5399,7 @@ theorem norm_symm_sub {A : Type uA} [CStarAlgebra A]
 
 theorem twoNorm_symm_sub {G : Type uG} [Group G]
     (γ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann G)
-    (ht : ∀ T, canonicalTrace (γ T) = canonicalTrace T) (X Y : groupVonNeumann G) :
+    (ht : ∀ T, qB (γ T) = qB T) (X Y : groupVonNeumann G) :
     twoNorm (γ.symm X-Y) = twoNorm (X-γ Y) := by
   have he : γ.symm (X-γ Y) = γ.symm X-Y := by simp only [map_sub,γ.symm_apply_apply]
   rw [← he,twoNorm_iso γ.symm (trace_symm γ ht)]
@@ -5408,11 +5408,11 @@ theorem laurentValue_eq_value {A : Type uA} [CStarAlgebra A] (C : unitary A) (l 
     laurentValue C l = LaurentApprox.value C l := rfl
 
 theorem firstCoefficients_norm_le {n : ℕ} (h : Coeff (FreeGroup (Fin n))) (j : Fin n) :
-    coefficientNorm (firstCoefficients h j) ≤ coefficientNorm h := by
-  unfold firstCoefficients
+    qg (qL h j) ≤ qg h := by
+  unfold qL
   split_ifs
   · exact le_rfl
-  · simp only [coefficientNorm,Finsupp.sum_zero_index,Real.sqrt_zero]
+  · simp only [qg,Finsupp.sum_zero_index,Real.sqrt_zero]
     exact Real.sqrt_nonneg _
 
 theorem one_step_generator_estimate {G : Type uG} [Group G]
@@ -5427,7 +5427,7 @@ theorem one_step_generator_estimate {G : Type uG} [Group G]
 
 theorem one_step_word_estimate {G : Type uG} [Group G]
     (β γ : groupVonNeumann G ≃⋆ₐ[ℂ] groupVonNeumann G)
-    (hγt : ∀ T, canonicalTrace (γ T) = canonicalTrace T)
+    (hγt : ∀ T, qB (γ T) = qB T)
     (C W : unitary (groupVonNeumann G)) (E : groupVonNeumann G) (z : unitary ℂ)
     (hγC : γ (C : groupVonNeumann G) = (z : ℂ) • ((C : groupVonNeumann G)*(W : groupVonNeumann G)))
     {K ε c : ℝ} (hK : 0 < K)
@@ -5451,52 +5451,52 @@ theorem one_step_word_estimate {G : Type uG} [Group G]
 
 theorem one_step_from_laurent (n : ℕ) {ε : ℝ} (hε : 0 < ε)
     (l : ℤ →₀ ℂ) (hl0 : l 0 = 0)
-    (hlS : IsSelfAdjoint (laurentValue (generatorUnitary (none : Option (Fin n))) l))
-    (hln : ‖laurentValue (generatorUnitary (none : Option (Fin n))) l‖ ≤ 2*(Real.pi+1))
+    (hlS : IsSelfAdjoint (laurentValue (qC (none : Option (Fin n))) l))
+    (hln : ‖laurentValue (qC (none : Option (Fin n))) l‖ ≤ 2*(Real.pi+1))
     (z : unitary ℂ) (hze : twoNorm (NormedSpace.exp (Complex.I • laurentValue
-      (generatorUnitary (none : Option (Fin n))) l) - (z : ℂ) • groupUnitary (FreeGroup.of none)) < ε/2)
+      (qC (none : Option (Fin n))) l) - (z : ℂ) • qD (FreeGroup.of none)) < ε/2)
     (w : FreeGroup (Fin n)) (h : Coeff (FreeGroup (Fin n)))
-    (hh : coefficientNorm h < (ε/2)/(3*(2*(Real.pi+1))))
-    (hw : coefficientNorm (freeCocycle (firstCoefficients h) w-Finsupp.single 1 1) <
+    (hh : qg h < (ε/2)/(3*(2*(Real.pi+1))))
+    (hw : qg (qN (qL h) w-Finsupp.single 1 1) <
       (ε/2)/(3*(2*(Real.pi+1)))) :
     ∃ α : groupVonNeumann (FreeGroup (Option (Fin n))) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option (Fin n))),
-      (∀ T, canonicalTrace (α T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin n))))
-        (groupUltraweakTopology (FreeGroup (Option (Fin n)))) α ∧
+      (∀ T, qB (α T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option (Fin n))))
+        (qE (FreeGroup (Option (Fin n)))) α ∧
       ∃ w : FreeGroup (Fin n),
-        (∀ j : Fin n, ‖α (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ < ε) ∧
-        twoNorm (α (groupUnitary (FreeGroup.map Option.some w)) - groupUnitary (FreeGroup.of none)) < ε := by
+        (∀ j : Fin n, ‖α (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ < ε) ∧
+        twoNorm (α (qD (FreeGroup.map Option.some w)) - qD (FreeGroup.of none)) < ε := by
   let K : ℝ := 2*(Real.pi+1)
   have hK : 0 < K := by dsimp [K]; positivity
   obtain ⟨β,hβt,hβn,_hβC,hβgen,hβword⟩ :=
-    laurent_flow_displacement (ι := Fin n) (firstCoefficients h) l hl0 hlS K hK.le hln
+    laurent_flow_displacement (ι := Fin n) (qL h) l hl0 hlS K hK.le hln
   obtain ⟨γ,hγt,_hγn,hγi,hγgen,hγC⟩ := gauged_nielsen_iso (ι := Fin n) w z
-  have hnormal : @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin n))))
-      (groupUltraweakTopology (FreeGroup (Option (Fin n)))) (β.trans γ.symm) := by
+  have hnormal : @Continuous _ _ (qE (FreeGroup (Option (Fin n))))
+      (qE (FreeGroup (Option (Fin n)))) (β.trans γ.symm) := by
     let : TopologicalSpace (groupVonNeumann (FreeGroup (Option (Fin n)))) :=
-      groupUltraweakTopology (FreeGroup (Option (Fin n)))
+      qE (FreeGroup (Option (Fin n)))
     exact hγi.comp hβn
   refine ⟨β.trans γ.symm,?_,hnormal,w,?_,?_⟩
   · intro T
-    change canonicalTrace (γ.symm (β T)) = canonicalTrace T
+    change qB (γ.symm (β T)) = qB T
     rw [trace_symm γ hγt,hβt]
   · intro j
     exact one_step_generator_estimate (G := FreeGroup (Option (Fin n))) β γ _ (hγgen j) hK hε (hβgen j)
       ((firstCoefficients_norm_le h j).trans_lt hh)
-  · exact one_step_word_estimate (G := FreeGroup (Option (Fin n))) β γ hγt (generatorUnitary (none : Option (Fin n)))
-      (groupUnitaryUHom (FreeGroup (Option (Fin n))) (FreeGroup.map Option.some w))
+  · exact one_step_word_estimate (G := FreeGroup (Option (Fin n))) β γ hγt (qC (none : Option (Fin n)))
+      (zP (FreeGroup (Option (Fin n))) (FreeGroup.map Option.some w))
       _ z hγC hK (hβword w) hw hze
 
 theorem one_step (n : ℕ) (hn : 3 ≤ n) {ε : ℝ} (hε : 0 < ε) :
     ∃ α : groupVonNeumann (FreeGroup (Option (Fin n))) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option (Fin n))),
-      (∀ T, canonicalTrace (α T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin n))))
-        (groupUltraweakTopology (FreeGroup (Option (Fin n)))) α ∧
+      (∀ T, qB (α T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option (Fin n))))
+        (qE (FreeGroup (Option (Fin n)))) α ∧
       ∃ w : FreeGroup (Fin n),
-        (∀ j : Fin n, ‖α (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ < ε) ∧
-        twoNorm (α (groupUnitary (FreeGroup.map Option.some w)) - groupUnitary (FreeGroup.of none)) < ε := by
+        (∀ j : Fin n, ‖α (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ < ε) ∧
+        twoNorm (α (qD (FreeGroup.map Option.some w)) - qD (FreeGroup.of none)) < ε := by
   obtain ⟨l,hl0,hlS,hln,z,hze⟩ := haar_centered_laurent (G := FreeGroup (Option (Fin n)))
-    (generatorUnitary (none : Option (Fin n))) (generator_haar (none : Option (Fin n))) (half_pos hε)
+    (qC (none : Option (Fin n))) (generator_haar (none : Option (Fin n))) (half_pos hε)
   rw [← laurentValue_eq_value] at hlS hln hze
   obtain ⟨w,h,hh,hw⟩ := smallCocycle n hn ((ε/2)/(3*(2*(Real.pi+1)))) (by positivity)
   exact one_step_from_laurent n hε l hl0 hlS hln z hze w h hh hw
@@ -5524,14 +5524,14 @@ namespace FreeGroupFactorMain.Generation
 section
 variable {A : Type uA} {B : Type uB} [CStarAlgebra A] [CStarAlgebra B] {ι : Type uι} {κ : Type uκ}
 
-def mapTuple (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) : ι → unitary B :=
+def qz (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) : ι → unitary B :=
   fun j => ⟨Φ (U j : A), Unitary.map_mem Φ (U j).property⟩
 
 @[simp] theorem mapTuple_coe (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) (j : ι) :
-    (mapTuple Φ U j : B) = Φ (U j : A) := rfl
+    (qz Φ U j : B) = Φ (U j : A) := rfl
 
 @[simp] theorem word_mapTuple (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) (g : FreeGroup ι) :
-    word (mapTuple Φ U) g = Φ (word U g) := by
+    word (qz Φ U) g = Φ (word U g) := by
   induction g using FreeGroup.induction_on with
   | C1 => simp only [map_one]
   | of j => simp only [word_of,mapTuple_coe]
@@ -5539,7 +5539,7 @@ def mapTuple (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) : ι → unitary B
   | mul g h hg hh => rw [map_mul,map_mul,map_mul,hg,hh]
 
 @[simp] theorem poly_mapTuple (Φ : A ≃⋆ₐ[ℂ] B) (U : ι → unitary A) (p : FreeGroup ι →₀ ℂ) :
-    poly (mapTuple Φ U) p = Φ (poly U p) := by
+    poly (qz Φ U) p = Φ (poly U p) := by
   classical
   simp only [poly,Finsupp.sum,map_sum,map_smul,word_mapTuple]
 
@@ -5576,31 +5576,31 @@ instance unitary_completeSpace (A : Type uA) [CStarAlgebra A] : CompleteSpace (u
 end
 
 @[simp] theorem word_canonical {ι : Type uι} (g : FreeGroup ι) :
-    word (generatorUnitary (ι := ι)) g = groupUnitary g := by
-  have he : word (generatorUnitary (ι := ι)) =
-      (unitary (groupVonNeumann (FreeGroup ι))).subtype.comp (groupUnitaryUHom (FreeGroup ι)) := by
+    word (qC (ι := ι)) g = qD g := by
+  have he : word (qC (ι := ι)) =
+      (unitary (groupVonNeumann (FreeGroup ι))).subtype.comp (zP (FreeGroup ι)) := by
     apply FreeGroup.ext_hom
     intro i
     simp only [word_of,MonoidHom.comp_apply]
     rfl
   exact DFunLike.congr_fun he g
 
-theorem canonical_poly_dense {ι : Type uι} (ξ : GroupHilbert (FreeGroup ι)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ p : FreeGroup ι →₀ ℂ, ‖groupL2 (poly generatorUnitary p)-ξ‖ < ε := by
+theorem canonical_poly_dense {ι : Type uι} (ξ : qI (FreeGroup ι)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ p : FreeGroup ι →₀ ℂ, ‖groupL2 (poly qC p)-ξ‖ < ε := by
   classical
-  let K := Submodule.span ℂ (Set.range (fun g : FreeGroup ι => groupL2 (groupUnitary g)))
+  let K := Submodule.span ℂ (Set.range (fun g : FreeGroup ι => groupL2 (qD g)))
   have ht : ⊤ ≤ K.topologicalClosure := by
     apply zz11 _ (Submodule.isClosed_topologicalClosure _)
     intro g
     rw [← zz0h g]
     exact Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨g,rfl⟩)
-  have hx : ξ ∈ closure (K : Set (GroupHilbert (FreeGroup ι))) := by
+  have hx : ξ ∈ closure (K : Set (qI (FreeGroup ι))) := by
     rw [← Submodule.topologicalClosure_coe]
     exact ht trivial
   obtain ⟨x,hx,hd⟩ := Metric.mem_closure_iff.mp hx ε hε
   obtain ⟨p,hp⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hx
   refine ⟨p,?_⟩
-  have he : groupL2 (poly generatorUnitary p) = x := by
+  have he : groupL2 (poly qC p) = x := by
     rw [poly,Finsupp.sum]
     simp only [map_sum,map_smul,word_canonical]
     exact hp
@@ -5609,25 +5609,25 @@ theorem canonical_poly_dense {ι : Type uι} (ξ : GroupHilbert (FreeGroup ι)) 
 
 theorem automorphism_poly_dense {ι : Type uι}
     (Φ : groupVonNeumann (FreeGroup ι) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup ι))
-    (ht : ∀ T, canonicalTrace (Φ T) = canonicalTrace T)
+    (ht : ∀ T, qB (Φ T) = qB T)
     (T : groupVonNeumann (FreeGroup ι)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ p : FreeGroup ι →₀ ℂ, twoNorm (poly (mapTuple Φ generatorUnitary) p-T) < ε := by
+    ∃ p : FreeGroup ι →₀ ℂ, twoNorm (poly (qz Φ qC) p-T) < ε := by
   obtain ⟨p,hp⟩ := canonical_poly_dense (groupL2 (Φ.symm T)) hε
   refine ⟨p,?_⟩
   rw [poly_mapTuple,← Φ.apply_symm_apply T,← map_sub,twoNorm_iso Φ ht]
-  change ‖groupL2 (poly generatorUnitary p-Φ.symm T)‖ < ε
+  change ‖groupL2 (poly qC p-Φ.symm T)‖ < ε
   rw [map_sub]
   exact hp
 
 abbrev Ambient (n : ℕ) := groupVonNeumann (FreeGroup (Option (Fin n)))
 abbrev Tuple (n : ℕ) := Fin n → unitary (Ambient n)
-def initial (n : ℕ) : Tuple n := fun j => generatorUnitary (some j)
+def initial (n : ℕ) : Tuple n := fun j => qC (some j)
 
 theorem word_initial (n : ℕ) (g : FreeGroup (Fin n)) :
-    word (initial n) g = groupUnitary (FreeGroup.map Option.some g) := by
+    word (initial n) g = qD (FreeGroup.map Option.some g) := by
   have he : word (initial n) =
       (unitary (Ambient n)).subtype.comp
-        ((groupUnitaryUHom (FreeGroup (Option (Fin n)))).comp (FreeGroup.map Option.some)) := by
+        ((zP (FreeGroup (Option (Fin n)))).comp (FreeGroup.map Option.some)) := by
     apply FreeGroup.ext_hom
     intro j
     simp only [word_of,MonoidHom.comp_apply,FreeGroup.map.of]
@@ -5636,23 +5636,23 @@ theorem word_initial (n : ℕ) (g : FreeGroup (Fin n)) :
 
 def orbit (n : ℕ) : Set (Tuple n) :=
   {U | ∃ Φ : Ambient n ≃⋆ₐ[ℂ] Ambient n,
-    (∀ T, canonicalTrace (Φ T) = canonicalTrace T) ∧ U = mapTuple Φ (initial n)}
+    (∀ T, qB (Φ T) = qB T) ∧ U = qz Φ (initial n)}
 
 theorem orbit_nonempty (n : ℕ) : (orbit n).Nonempty := by
-  refine ⟨mapTuple (StarAlgEquiv.refl ℂ (Ambient n)) (initial n),StarAlgEquiv.refl ℂ (Ambient n),?_,rfl⟩
+  refine ⟨qz (StarAlgEquiv.refl ℂ (Ambient n)) (initial n),StarAlgEquiv.refl ℂ (Ambient n),?_,rfl⟩
   intro T
   rfl
 
 @[simp] theorem mapTuple_trans {A : Type uA} {B : Type uB} {C : Type uC} [CStarAlgebra A] [CStarAlgebra B] [CStarAlgebra C]
     {ι : Type uι} (Φ : A ≃⋆ₐ[ℂ] B) (Ψ : B ≃⋆ₐ[ℂ] C) (U : ι → unitary A) :
-    mapTuple (Φ.trans Ψ) U = mapTuple Ψ (mapTuple Φ U) := rfl
+    qz (Φ.trans Ψ) U = qz Ψ (qz Φ U) := rfl
 
 theorem poly_groupL2_continuous (n : ℕ) (p : FreeGroup (Fin n) →₀ ℂ) :
     Continuous (fun U : Tuple n => groupL2 (poly U p)) :=
   (groupL2 (G := FreeGroup (Option (Fin n)))).continuous.comp (poly_continuous p)
 
 theorem orbit_trace (n : ℕ) (U : Tuple n) (hU : U ∈ orbit n) (g : FreeGroup (Fin n)) :
-    canonicalTrace (word U g) = if g = 1 then 1 else 0 := by
+    qB (word U g) = if g = 1 then 1 else 0 := by
   classical
   obtain ⟨Φ,ht,rfl⟩ := hU
   rw [word_mapTuple,ht,word_initial,zz02]
@@ -5662,11 +5662,11 @@ theorem orbit_trace (n : ℕ) (U : Tuple n) (hU : U ∈ orbit n) (g : FreeGroup 
   simp only [hi]
 
 theorem closure_orbit_trace (n : ℕ) (U : Tuple n) (hU : U ∈ closure (orbit n)) (g : FreeGroup (Fin n)) :
-    canonicalTrace (word U g) = if g = 1 then 1 else 0 := by
+    qB (word U g) = if g = 1 then 1 else 0 := by
   classical
-  have hc : Continuous (fun V : Tuple n => canonicalTrace (word V g)) :=
-    (canonicalTraceCLM (G := FreeGroup (Option (Fin n)))).continuous.comp (word_continuous g)
-  have hclosed : IsClosed {V : Tuple n | canonicalTrace (word V g) = if g = 1 then 1 else 0} :=
+  have hc : Continuous (fun V : Tuple n => qB (word V g)) :=
+    (zJ (G := FreeGroup (Option (Fin n)))).continuous.comp (word_continuous g)
+  have hclosed : IsClosed {V : Tuple n | qB (word V g) = if g = 1 then 1 else 0} :=
     isClosed_eq hc continuous_const
   exact (closure_minimal (fun V hV => orbit_trace n V hV g) hclosed) hU
 
@@ -5688,7 +5688,7 @@ theorem total_of_poly_approx {G : Type uG} [Group G] [DecidableEq G] {ι : Type 
   classical
   apply zz11 _ (Submodule.isClosed_topologicalClosure _)
   intro g
-  change lp.single 2 g (1 : ℂ) ∈ closure (Submodule.span ℂ (Set.range (fun g => groupL2 (word U g))) : Set (GroupHilbert G))
+  change lp.single 2 g (1 : ℂ) ∈ closure (Submodule.span ℂ (Set.range (fun g => groupL2 (word U g))) : Set (qI G))
   apply Metric.mem_closure_iff.mpr
   intro ε hε
   obtain ⟨p,hp⟩ := hU g ε hε
@@ -5736,39 +5736,39 @@ theorem baire_local_approximation
   exact ⟨p, hp.trans hk⟩
 
 theorem normalTracialIso_of_groupEquiv {G : Type uG} {H : Type uH} [Group G] [Group H] (e : G ≃* H) :
-    HasNormalTracialIso G H := by
+    qb G H := by
   classical
-  let ρ : G →* groupVonNeumann H := (groupUnitaryHom H).comp e.toMonoidHom
+  let ρ : G →* groupVonNeumann H := (zZ H).comp e.toMonoidHom
   apply zz0o ρ
   · intro g
-    change star (groupUnitary (e g)) = groupUnitary (e g⁻¹)
+    change star (qD (e g)) = qD (e g⁻¹)
     rw [map_inv]
     exact Subtype.ext (zz08 (e g))
   · intro g
-    change canonicalTrace (groupUnitary (e g)) = _
+    change qB (qD (e g)) = _
     rw [zz02]
     simp only [e.map_eq_one_iff]
   · apply zz11 _ (Submodule.isClosed_topologicalClosure _)
     intro h
-    have hh : groupL2 (groupUnitary h) = ((ρ (e.symm h) : groupVonNeumann H) : GroupOperator H) deltaOne := by
+    have hh : groupL2 (qD h) = ((ρ (e.symm h) : groupVonNeumann H) : qA H) qJ := by
       simp only [ρ,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,e.apply_symm_apply]
       rfl
     rw [← zz0h h,hh]
     exact Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨e.symm h,rfl⟩)
 
-theorem HasNormalTracialIso.trans {G : Type uG} {H : Type uH} {K : Type uK} [Group G] [Group H] [Group K]
-    (hGH : HasNormalTracialIso G H) (hHK : HasNormalTracialIso H K) : HasNormalTracialIso G K := by
+theorem qb.trans {G : Type uG} {H : Type uH} {K : Type uK} [Group G] [Group H] [Group K]
+    (hGH : qb G H) (hHK : qb H K) : qb G K := by
   obtain ⟨Φ,hΦt,hΦn⟩ := hGH
   obtain ⟨Ψ,hΨt,hΨn⟩ := hHK
   refine ⟨Φ.trans Ψ,?_,?_⟩
   · intro T
     simp only [StarAlgEquiv.trans_apply,hΨt,hΦt]
-  · let : TopologicalSpace (groupVonNeumann G) := groupUltraweakTopology G
-    let : TopologicalSpace (groupVonNeumann H) := groupUltraweakTopology H
-    let : TopologicalSpace (groupVonNeumann K) := groupUltraweakTopology K
+  · let : TopologicalSpace (groupVonNeumann G) := qE G
+    let : TopologicalSpace (groupVonNeumann H) := qE H
+    let : TopologicalSpace (groupVonNeumann K) := qE K
     exact hΨn.comp hΦn
 
-def optionRankEquiv (n : ℕ) : FreeGroup (Option (Fin n)) ≃* FreeGroupRank (n+1) :=
+def optionRankEquiv (n : ℕ) : FreeGroup (Option (Fin n)) ≃* qq (n+1) :=
   FreeGroup.freeGroupCongr (finSuccEquiv n).symm
 
 open Generation
@@ -5801,113 +5801,113 @@ section
 open Monoid.CoprodI
 
 abbrev SyllableGroups (_ : Bool) := Multiplicative ℤ
-abbrev SyllableGroup := Monoid.CoprodI SyllableGroups
+abbrev qQ := Monoid.CoprodI SyllableGroups
 abbrev NW (i j : Bool) := Monoid.CoprodI.NeWord SyllableGroups i j
 
-def syllable (i : Bool) (z : ℤ) : SyllableGroup :=
+def qa (i : Bool) (z : ℤ) : qQ :=
   Monoid.CoprodI.of (i := i) (Multiplicative.ofAdd z)
 
-def singleWord (i : Bool) (z : ℤ) (hz : z ≠ 0) : NW i i :=
+def qi (i : Bool) (z : ℤ) (hz : z ≠ 0) : NW i i :=
   NeWord.singleton (Multiplicative.ofAdd z) hz
 
 @[simp] theorem singleWord_prod (i : Bool) (z : ℤ) (hz : z ≠ 0) :
-    (singleWord i z hz).prod = syllable i z := by
+    (qi i z hz).prod = qa i z := by
   exact NeWord.prod_singleton _ _
 
 @[simp] theorem syllable_add (i : Bool) (z w : ℤ) :
-    syllable i (z+w) = syllable i z * syllable i w := by
+    qa i (z+w) = qa i z * qa i w := by
   exact map_mul (Monoid.CoprodI.of (i := i)) (Multiplicative.ofAdd z) (Multiplicative.ofAdd w)
 
 @[simp] theorem syllable_neg (i : Bool) (z : ℤ) :
-    syllable i (-z) = (syllable i z)⁻¹ := by
+    qa i (-z) = (qa i z)⁻¹ := by
   exact map_inv _ _
 
-@[simp] theorem syllable_zero (i : Bool) : syllable i 0 = 1 := map_one _
+@[simp] theorem syllable_zero (i : Bool) : qa i 0 = 1 := map_one _
 
 theorem neWord_prod_ne_one {i j : Bool} (w : NW i j) : w.prod ≠ 1 := by
   classical
   intro h
-  have hinj : Function.Injective (Word.prod : Word SyllableGroups → SyllableGroup) :=
+  have hinj : Function.Injective (Word.prod : Word SyllableGroups → qQ) :=
     (Word.equiv (M := SyllableGroups)).symm.injective
   have heq : w.toWord = Word.empty := hinj (by simpa [NeWord.prod] using h)
   exact w.toList_ne_nil (congrArg Word.toList heq)
 
 variable {ι : Type uι}
 
-def longBlock (start finish : ι → ℤ) (core : ι → NW true true) (i : ι) : SyllableGroup :=
-  syllable true 1 * syllable false (start i) * (core i).prod * syllable false (finish i)
+def qn (start finish : ι → ℤ) (core : ι → NW true true) (i : ι) : qQ :=
+  qa true 1 * qa false (start i) * (core i).prod * qa false (finish i)
 
-def PositiveHead (start : ι → ℤ) (i : ι) (g : SyllableGroup) : Prop :=
+def zV (start : ι → ℤ) (i : ι) (g : qQ) : Prop :=
   ∃ j, ∃ W : NW false j, W.head = Multiplicative.ofAdd (start i) ∧
-    g = syllable true 1 * W.prod
+    g = qa true 1 * W.prod
 
-def NegativeHead (finish : ι → ℤ) (i : ι) (g : SyllableGroup) : Prop :=
-  ∃ j, ∃ W : NW true j, g = syllable false (-(finish i)) * W.prod
+def zW (finish : ι → ℤ) (i : ι) (g : qQ) : Prop :=
+  ∃ j, ∃ W : NW true j, g = qa false (-(finish i)) * W.prod
 
-theorem positiveHead_ne_one {start : ι → ℤ} {i : ι} {g : SyllableGroup}
-    (h : PositiveHead start i g) : g ≠ 1 := by
+theorem positiveHead_ne_one {start : ι → ℤ} {i : ι} {g : qQ}
+    (h : zV start i g) : g ≠ 1 := by
   obtain ⟨j,W,_hW,rfl⟩ := h
-  exact neWord_prod_ne_one ((singleWord true 1 (by norm_num)).append (by decide) W)
+  exact neWord_prod_ne_one ((qi true 1 (by norm_num)).append (by decide) W)
 
 theorem negativeHead_ne_one {finish : ι → ℤ} {i : ι} (hi : finish i ≠ 0)
-    {g : SyllableGroup} (h : NegativeHead finish i g) : g ≠ 1 := by
+    {g : qQ} (h : zW finish i g) : g ≠ 1 := by
   obtain ⟨j,W,rfl⟩ := h
-  exact neWord_prod_ne_one ((singleWord false (-finish i) (neg_ne_zero.mpr hi)).append (by decide) W)
+  exact neWord_prod_ne_one ((qi false (-finish i) (neg_ne_zero.mpr hi)).append (by decide) W)
 
 variable (start finish : ι → ℤ) (core : ι → NW true true)
 variable (hs : ∀ i, start i ≠ 0) (ht : ∀ i, finish i ≠ 0)
 include hs ht
 
 theorem longBlock_positive (i : ι) :
-    PositiveHead start i (longBlock start finish core i) := by
-  let W := ((singleWord false (start i) (hs i)).append (by decide) (core i)).append
-    (by decide) (singleWord false (finish i) (ht i))
+    zV start i (qn start finish core i) := by
+  let W := ((qi false (start i) (hs i)).append (by decide) (core i)).append
+    (by decide) (qi false (finish i) (ht i))
   refine ⟨false,W,?_,?_⟩
   · rfl
-  · simp [W,longBlock,mul_assoc]
+  · simp [W,qn,mul_assoc]
 
 omit ht in
 theorem longBlock_negative (i : ι) :
-    NegativeHead finish i (longBlock start finish core i)⁻¹ := by
-  let W := ((core i).inv.append (by decide) (singleWord false (-start i) (neg_ne_zero.mpr (hs i)))).append
-    (by decide) (singleWord true (-1) (by norm_num))
+    zW finish i (qn start finish core i)⁻¹ := by
+  let W := ((core i).inv.append (by decide) (qi false (-start i) (neg_ne_zero.mpr (hs i)))).append
+    (by decide) (qi true (-1) (by norm_num))
   refine ⟨true,W,?_⟩
-  simp [W,longBlock,mul_inv_rev,mul_assoc]
+  simp [W,qn,mul_inv_rev,mul_assoc]
 
-theorem positive_mul_positive (i j : ι) {g : SyllableGroup}
-    (h : PositiveHead start j g) :
-    PositiveHead start i (longBlock start finish core i * g) := by
+theorem positive_mul_positive (i j : ι) {g : qQ}
+    (h : zV start j g) :
+    zV start i (qn start finish core i * g) := by
   obtain ⟨k,V,_hV,rfl⟩ := h
-  let W := ((((singleWord false (start i) (hs i)).append (by decide) (core i)).append
-    (by decide) (singleWord false (finish i) (ht i))).append (by decide)
-    (singleWord true 1 (by norm_num))).append (by decide) V
+  let W := ((((qi false (start i) (hs i)).append (by decide) (core i)).append
+    (by decide) (qi false (finish i) (ht i))).append (by decide)
+    (qi true 1 (by norm_num))).append (by decide) V
   refine ⟨k,W,rfl,?_⟩
-  simp [W,longBlock,mul_assoc]
+  simp [W,qn,mul_assoc]
 
-theorem negative_mul_negative (i j : ι) {g : SyllableGroup}
-    (h : NegativeHead finish j g) :
-    NegativeHead finish i ((longBlock start finish core i)⁻¹ * g) := by
+theorem negative_mul_negative (i j : ι) {g : qQ}
+    (h : zW finish j g) :
+    zW finish i ((qn start finish core i)⁻¹ * g) := by
   obtain ⟨k,V,rfl⟩ := h
-  let W := ((((core i).inv.append (by decide) (singleWord false (-start i) (neg_ne_zero.mpr (hs i)))).append
-    (by decide) (singleWord true (-1) (by norm_num))).append (by decide)
-    (singleWord false (-finish j) (neg_ne_zero.mpr (ht j)))).append (by decide) V
+  let W := ((((core i).inv.append (by decide) (qi false (-start i) (neg_ne_zero.mpr (hs i)))).append
+    (by decide) (qi true (-1) (by norm_num))).append (by decide)
+    (qi false (-finish j) (neg_ne_zero.mpr (ht j)))).append (by decide) V
   refine ⟨k,W,?_⟩
-  simp [W,longBlock,mul_inv_rev,mul_assoc]
+  simp [W,qn,mul_inv_rev,mul_assoc]
 
 omit ht in
-theorem positive_mul_negative (i j : ι) (hij : finish i ≠ finish j) {g : SyllableGroup}
-    (h : NegativeHead finish j g) :
-    PositiveHead start i (longBlock start finish core i * g) := by
+theorem positive_mul_negative (i j : ι) (hij : finish i ≠ finish j) {g : qQ}
+    (h : zW finish j g) :
+    zV start i (qn start finish core i * g) := by
   obtain ⟨k,V,rfl⟩ := h
-  let W := (((singleWord false (start i) (hs i)).append (by decide) (core i)).append
-    (by decide) (singleWord false (finish i-finish j) (sub_ne_zero.mpr hij))).append (by decide) V
+  let W := (((qi false (start i) (hs i)).append (by decide) (core i)).append
+    (by decide) (qi false (finish i-finish j) (sub_ne_zero.mpr hij))).append (by decide) V
   refine ⟨k,W,rfl,?_⟩
-  simp [W,longBlock,sub_eq_add_neg,mul_assoc]
+  simp [W,qn,sub_eq_add_neg,mul_assoc]
 
 omit hs ht in
-theorem negative_mul_positive (i j : ι) (hij : start i ≠ start j) {g : SyllableGroup}
-    (h : PositiveHead start j g) :
-    NegativeHead finish i ((longBlock start finish core i)⁻¹ * g) := by
+theorem negative_mul_positive (i j : ι) (hij : start i ≠ start j) {g : qQ}
+    (h : zV start j g) :
+    zW finish i ((qn start finish core i)⁻¹ * g) := by
   obtain ⟨k,V,hV,rfl⟩ := h
   have hno : (Multiplicative.ofAdd (-(start i))) * V.head ≠ 1 := by
     rw [hV]
@@ -5915,25 +5915,25 @@ theorem negative_mul_positive (i j : ι) (hij : start i ≠ start j) {g : Syllab
     omega
   let W := (core i).inv.append (by decide) (V.mulHead (Multiplicative.ofAdd (-(start i))) hno)
   refine ⟨k,W,?_⟩
-  simp [W,longBlock,mul_inv_rev,syllable,mul_assoc]
+  simp [W,qn,mul_inv_rev,qa,mul_assoc]
 
 variable (hinjs : Function.Injective start) (hinjt : Function.Injective finish)
 include hinjs hinjt
 
-def evalLetters (f : ι → SyllableGroup) (L : List (ι × Bool)) : SyllableGroup :=
+def zd (f : ι → qQ) (L : List (ι × Bool)) : qQ :=
   (L.map (fun x => cond x.2 (f x.1) (f x.1)⁻¹)).prod
 
 omit hs ht hinjs hinjt in
-@[simp] theorem evalLetters_nil (f : ι → SyllableGroup) : evalLetters f [] = 1 := rfl
+@[simp] theorem evalLetters_nil (f : ι → qQ) : zd f [] = 1 := rfl
 
 omit hs ht hinjs hinjt in
-@[simp] theorem evalLetters_cons (f : ι → SyllableGroup) (i : ι) (b : Bool) (L : List (ι × Bool)) :
-    evalLetters f ((i,b)::L) = (cond b (f i) (f i)⁻¹) * evalLetters f L := rfl
+@[simp] theorem evalLetters_cons (f : ι → qQ) (i : ι) (b : Bool) (L : List (ι × Bool)) :
+    zd f ((i,b)::L) = (cond b (f i) (f i)⁻¹) * zd f L := rfl
 
 theorem longBlock_head (L : List (ι × Bool)) (i : ι) (b : Bool)
     (hL : FreeGroup.IsReduced ((i,b)::L)) :
-    if b then PositiveHead start i (evalLetters (longBlock start finish core) ((i,b)::L))
-    else NegativeHead finish i (evalLetters (longBlock start finish core) ((i,b)::L)) := by
+    if b then zV start i (zd (qn start finish core) ((i,b)::L))
+    else zW finish i (zd (qn start finish core) ((i,b)::L)) := by
   induction L generalizing i b with
   | nil =>
     cases b
@@ -5952,13 +5952,13 @@ theorem longBlock_head (L : List (ι × Bool)) (i : ι) (b : Bool)
     · simpa using positive_mul_positive start finish core hs ht i j hrec
 
 theorem longBlock_injective :
-    Function.Injective (FreeGroup.lift (longBlock start finish core)) := by
+    Function.Injective (FreeGroup.lift (qn start finish core)) := by
   classical
   apply (injective_iff_map_eq_one _).mpr
   intro g hg
   have hred := FreeGroup.isReduced_toWord (x := g)
-  have he : evalLetters (longBlock start finish core) g.toWord = 1 := by
-    unfold evalLetters
+  have he : zd (qn start finish core) g.toWord = 1 := by
+    unfold zd
     rw [← FreeGroup.lift_mk,FreeGroup.mk_toWord]
     exact hg
   cases hw : g.toWord with
@@ -5974,9 +5974,9 @@ theorem longBlock_injective :
 end
 open Monoid.CoprodI
 
-def piece (E : ℕ → ℤ) (j : ℕ) : SyllableGroup := syllable true 1 * syllable false (E j)
+def piece (E : ℕ → ℤ) (j : ℕ) : qQ := qa true 1 * qa false (E j)
 
-def segment (E : ℕ → ℤ) (s : ℕ) : ℕ → SyllableGroup
+def segment (E : ℕ → ℤ) (s : ℕ) : ℕ → qQ
   | 0 => 1
   | k+1 => segment E s k * piece E (s+k)
 
@@ -5997,13 +5997,13 @@ theorem segment_cons (E : ℕ → ℤ) (s k : ℕ) :
   simpa [Nat.add_comm] using segment_append E s 1 k
 
 def coreWord (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0) (s : ℕ) : ℕ → NW true true
-  | 0 => singleWord true 1 (by norm_num)
+  | 0 => qi true 1 (by norm_num)
   | k+1 => ((coreWord E hE s k).append (by decide)
-      (singleWord false (E (s+k)) (hE (s+k)))).append (by decide)
-      (singleWord true 1 (by norm_num))
+      (qi false (E (s+k)) (hE (s+k)))).append (by decide)
+      (qi true 1 (by norm_num))
 
 theorem segment_core (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0) (s k : ℕ) :
-    segment E s (k+1) = (coreWord E hE s k).prod * syllable false (E (s+k)) := by
+    segment E s (k+1) = (coreWord E hE s k).prod * qa false (E (s+k)) := by
   induction k with
   | zero => simp [coreWord,piece]
   | succ k ih =>
@@ -6011,76 +6011,76 @@ theorem segment_core (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0) (s k : ℕ) :
     simp only [coreWord,NeWord.append_prod,singleWord_prod,piece,mul_assoc]
 
 theorem segment_longBlock (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0) (s k : ℕ) :
-    segment E s (k+2) = syllable true 1 * syllable false (E s) *
-      (coreWord E hE (s+1) k).prod * syllable false (E (s+k+1)) := by
+    segment E s (k+2) = qa true 1 * qa false (E s) *
+      (coreWord E hE (s+1) k).prod * qa false (E (s+k+1)) := by
   rw [show k+2 = (k+1)+1 by omega,segment_cons,segment_core E hE]
   have he : s+1+k = s+k+1 := by omega
   simp only [piece,mul_assoc,he]
 
-def cumulative {G : Type uG} [Group G] (f : ℕ → G) : ℕ → G
+def zC {G : Type uG} [Group G] (f : ℕ → G) : ℕ → G
   | 0 => 1
-  | k+1 => cumulative f k * f k
+  | k+1 => zC f k * f k
 
-@[simp] theorem cumulative_zero {G : Type uG} [Group G] (f : ℕ → G) : cumulative f 0 = 1 := rfl
+@[simp] theorem cumulative_zero {G : Type uG} [Group G] (f : ℕ → G) : zC f 0 = 1 := rfl
 @[simp] theorem cumulative_succ {G : Type uG} [Group G] (f : ℕ → G) (k : ℕ) :
-    cumulative f (k+1) = cumulative f k * f k := rfl
+    zC f (k+1) = zC f k * f k := rfl
 
-def finGenerator (m j : ℕ) : FreeGroup (Fin m) :=
+def zD (m j : ℕ) : FreeGroup (Fin m) :=
   if h : j < m then FreeGroup.of ⟨j,h⟩ else 1
 
-def prefixGenerator (m j : ℕ) : FreeGroup (Fin m) :=
-  if j = 0 then 1 else finGenerator m (j-1)
+def zB (m j : ℕ) : FreeGroup (Fin m) :=
+  if j = 0 then 1 else zD m (j-1)
 
-@[simp] theorem prefixGenerator_zero (m : ℕ) : prefixGenerator m 0 = 1 := by simp [prefixGenerator]
-@[simp] theorem prefixGenerator_succ (m j : ℕ) : prefixGenerator m (j+1) = finGenerator m j := by
-  simp [prefixGenerator]
+@[simp] theorem prefixGenerator_zero (m : ℕ) : zB m 0 = 1 := by simp [zB]
+@[simp] theorem prefixGenerator_succ (m j : ℕ) : zB m (j+1) = zD m j := by
+  simp [zB]
 
-@[simp] theorem finGenerator_fin {m : ℕ} (i : Fin m) : finGenerator m i.val = FreeGroup.of i := by
-  simp [finGenerator,i.is_lt]
+@[simp] theorem finGenerator_fin {m : ℕ} (i : Fin m) : zD m i.val = FreeGroup.of i := by
+  simp [zD,i.is_lt]
 
-def triangularHom (m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin m) :=
-  FreeGroup.lift (fun i => cumulative (finGenerator m) (i.val+1))
+def zK (m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin m) :=
+  FreeGroup.lift (fun i => zC (zD m) (i.val+1))
 
-def differenceHom (m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin m) :=
-  FreeGroup.lift (fun i => (prefixGenerator m i.val)⁻¹ * prefixGenerator m (i.val+1))
+def zb (m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin m) :=
+  FreeGroup.lift (fun i => (zB m i.val)⁻¹ * zB m (i.val+1))
 
 theorem difference_cumulative (m k : ℕ) (hk : k ≤ m) :
-    differenceHom m (cumulative (finGenerator m) k) = prefixGenerator m k := by
+    zb m (zC (zD m) k) = zB m k := by
   induction k with
   | zero => simp
   | succ k ih =>
     have hkm : k < m := by omega
     rw [cumulative_succ,map_mul,ih (by omega)]
-    simp only [finGenerator,dif_pos hkm,differenceHom,FreeGroup.lift_apply_of]
+    simp only [zD,dif_pos hkm,zb,FreeGroup.lift_apply_of]
     simp
 
-theorem triangularHom_injective (m : ℕ) : Function.Injective (triangularHom m) := by
-  have hcomp : (differenceHom m).comp (triangularHom m) = MonoidHom.id _ := by
+theorem triangularHom_injective (m : ℕ) : Function.Injective (zK m) := by
+  have hcomp : (zb m).comp (zK m) = MonoidHom.id _ := by
     ext i
-    simp only [MonoidHom.comp_apply,triangularHom,FreeGroup.lift_apply_of,MonoidHom.id_apply]
+    simp only [MonoidHom.comp_apply,zK,FreeGroup.lift_apply_of,MonoidHom.id_apply]
     rw [difference_cumulative m (i.val+1) (by omega)]
     simp
   intro x y hxy
-  have := congrArg (differenceHom m) hxy
-  change ((differenceHom m).comp (triangularHom m)) x =
-    ((differenceHom m).comp (triangularHom m)) y at this
+  have := congrArg (zb m) hxy
+  change ((zb m).comp (zK m)) x =
+    ((zb m).comp (zK m)) y at this
   simpa only [hcomp,MonoidHom.id_apply] using this
 
 theorem cumulative_injective {G : Type uG} [Group G] (m : ℕ) (f : ℕ → G)
     (hf : Function.Injective (FreeGroup.lift (fun i : Fin m => f i.val))) :
-    Function.Injective (FreeGroup.lift (fun i : Fin m => cumulative f (i.val+1))) := by
+    Function.Injective (FreeGroup.lift (fun i : Fin m => zC f (i.val+1))) := by
   have hc (k : ℕ) (hk : k ≤ m) :
-      FreeGroup.lift (fun i : Fin m => f i.val) (cumulative (finGenerator m) k) = cumulative f k := by
+      FreeGroup.lift (fun i : Fin m => f i.val) (zC (zD m) k) = zC f k := by
     induction k with
     | zero => simp
     | succ k ih =>
       have hkm : k < m := by omega
       rw [cumulative_succ,map_mul,ih (by omega),cumulative_succ]
-      simp only [finGenerator,dif_pos hkm,FreeGroup.lift_apply_of]
-  have he : FreeGroup.lift (fun i : Fin m => cumulative f (i.val+1)) =
-      (FreeGroup.lift (fun i : Fin m => f i.val)).comp (triangularHom m) := by
+      simp only [zD,dif_pos hkm,FreeGroup.lift_apply_of]
+  have he : FreeGroup.lift (fun i : Fin m => zC f (i.val+1)) =
+      (FreeGroup.lift (fun i : Fin m => f i.val)).comp (zK m) := by
     ext i
-    simp only [MonoidHom.comp_apply,triangularHom,FreeGroup.lift_apply_of]
+    simp only [MonoidHom.comp_apply,zK,FreeGroup.lift_apply_of]
     exact (hc (i.val+1) (by omega)).symm
   rw [he]
   exact hf.comp (triangularHom_injective m)
@@ -6110,11 +6110,11 @@ theorem intervalBlocks_injective (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0)
     exact Nat.add_right_cancel hev
   have hh := longBlock_injective start finish core (fun i => hE _) (fun i => hE _) hstart hfinish
   have he (i : Fin k) : segment E (b i.castSucc) (b i.succ-b i.castSucc) =
-      longBlock start finish core i := by
+      qn start finish core i := by
     have hbi := hb i
     have hn : b i.succ-b i.castSucc = (b i.succ-b i.castSucc-2)+2 := by omega
     rw [hn,segment_longBlock E hE]
-    dsimp only [longBlock,start,finish,core]
+    dsimp only [qn,start,finish,core]
     have he' : b i.castSucc+(b i.succ-b i.castSucc-2)+1 = b i.succ-1 := by omega
     rw [he']
   simpa only [he] using hh
@@ -6123,12 +6123,12 @@ theorem boundaryPrefixes_injective (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0)
     (hiE : Function.Injective E) (k : ℕ) (b : Fin (k+1) → ℕ)
     (hb0 : b 0 = 0) (hb : ∀ i : Fin k, b i.castSucc + 2 ≤ b i.succ) :
     Function.Injective (FreeGroup.lift (fun i : Fin k => segment E 0 (b i.succ))) := by
-  let f (j : ℕ) : SyllableGroup := if h : j < k then
+  let f (j : ℕ) : qQ := if h : j < k then
       segment E (b (⟨j,h⟩ : Fin k).castSucc) (b (⟨j,h⟩ : Fin k).succ-b (⟨j,h⟩ : Fin k).castSucc)
     else 1
   have hf : Function.Injective (FreeGroup.lift (fun i : Fin k => f i.val)) := by
     simpa only [f,dif_pos (Fin.is_lt _)] using intervalBlocks_injective E hE hiE k b hb
-  have hc (j : ℕ) (hj : j ≤ k) : cumulative f j = segment E 0 (b ⟨j,by omega⟩) := by
+  have hc (j : ℕ) (hj : j ≤ k) : zC f j = segment E 0 (b ⟨j,by omega⟩) := by
     induction j with
     | zero => simp [hb0]
     | succ j ih =>
@@ -6148,7 +6148,7 @@ theorem boundaryPrefixes_injective (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0)
       change b (⟨j,by omega⟩ : Fin (k+1)) +
         (b (⟨j+1,by omega⟩ : Fin (k+1))-b (⟨j,by omega⟩ : Fin (k+1))) = _
       omega
-  have he (i : Fin k) : cumulative f (i.val+1) = segment E 0 (b i.succ) := hc _ (by omega)
+  have he (i : Fin k) : zC f (i.val+1) = segment E 0 (b i.succ) := hc _ (by omega)
   simpa only [he] using cumulative_injective k f hf
 
 theorem separatedPrefixes_injective (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0)
@@ -6172,19 +6172,19 @@ theorem separatedPrefixes_injective (E : ℕ → ℤ) (hE : ∀ j, E j ≠ 0)
       omega
   simpa only [b,Fin.cases_succ] using boundaryPrefixes_injective E hE hiE k b hb0 hb
 
-def runExponent (B j : ℕ) : ℤ := ((B : ℤ)-1)*(B : ℤ)^j
+def qt (B j : ℕ) : ℤ := ((B : ℤ)-1)*(B : ℤ)^j
 
-theorem runExponent_pos {B : ℕ} (hB : 2 ≤ B) (j : ℕ) : 0 < runExponent B j := by
+theorem runExponent_pos {B : ℕ} (hB : 2 ≤ B) (j : ℕ) : 0 < qt B j := by
   have hb : (1 : ℤ) < B := by exact_mod_cast hB
-  unfold runExponent
+  unfold qt
   positivity
 
-theorem runExponent_strictMono {B : ℕ} (hB : 2 ≤ B) : StrictMono (runExponent B) := by
+theorem runExponent_strictMono {B : ℕ} (hB : 2 ≤ B) : StrictMono (qt B) := by
   apply strictMono_nat_of_lt_succ
   intro j
   have hp := runExponent_pos hB j
   have hb : (1 : ℤ) < B := by exact_mod_cast hB
-  have he : runExponent B (j+1) = runExponent B j * B := by simp [runExponent,pow_succ,mul_assoc]
+  have he : qt B (j+1) = qt B j * B := by simp [qt,pow_succ,mul_assoc]
   rw [he]
   nlinarith
 
@@ -6363,57 +6363,57 @@ theorem power_sum_ne_zero {m B L : ℕ} (hB : m * L < B)
       rw [this,abs_neg]
     omega
 
-def bExponentHom : SyllableGroup →* Multiplicative ℤ :=
+def bExponentHom : qQ →* Multiplicative ℤ :=
   Monoid.CoprodI.lift (fun i => if i then 1 else MonoidHom.id _)
 
-def bExponent (g : SyllableGroup) : ℤ := Multiplicative.toAdd (bExponentHom g)
+def ql (g : qQ) : ℤ := Multiplicative.toAdd (bExponentHom g)
 
-@[simp] theorem bExponent_one : bExponent 1 = 0 := by simp [bExponent]
-@[simp] theorem bExponent_mul (g h : SyllableGroup) : bExponent (g*h) = bExponent g+bExponent h := by
-  simp [bExponent]
-@[simp] theorem bExponent_inv (g : SyllableGroup) : bExponent g⁻¹ = -bExponent g := by
-  simp [bExponent]
-@[simp] theorem bExponent_a (z : ℤ) : bExponent (syllable true z) = 0 := by
-  simp [bExponent,bExponentHom,syllable]
-@[simp] theorem bExponent_b (z : ℤ) : bExponent (syllable false z) = z := by
-  simp [bExponent,bExponentHom,syllable]
-@[simp] theorem bExponent_piece (E : ℕ → ℤ) (j : ℕ) : bExponent (piece E j) = E j := by
+@[simp] theorem bExponent_one : ql 1 = 0 := by simp [ql]
+@[simp] theorem bExponent_mul (g h : qQ) : ql (g*h) = ql g+ql h := by
+  simp [ql]
+@[simp] theorem bExponent_inv (g : qQ) : ql g⁻¹ = -ql g := by
+  simp [ql]
+@[simp] theorem bExponent_a (z : ℤ) : ql (qa true z) = 0 := by
+  simp [ql,bExponentHom,qa]
+@[simp] theorem bExponent_b (z : ℤ) : ql (qa false z) = z := by
+  simp [ql,bExponentHom,qa]
+@[simp] theorem bExponent_piece (E : ℕ → ℤ) (j : ℕ) : ql (piece E j) = E j := by
   simp [piece]
 
 theorem bExponent_segment (B k : ℕ) :
-    bExponent (segment (runExponent B) 0 k) = (B : ℤ)^k-1 := by
+    ql (segment (qt B) 0 k) = (B : ℤ)^k-1 := by
   induction k with
   | zero => simp
   | succ k ih => simp only [segment_succ,bExponent_mul,bExponent_piece,zero_add,ih]
-                 simp only [runExponent,pow_succ]
+                 simp only [qt,pow_succ]
                  ring
 
-def boolSign (b : Bool) : ℤ := if b then 1 else -1
+def qV (b : Bool) : ℤ := if b then 1 else -1
 
-@[simp] theorem boolSign_true : boolSign true = 1 := rfl
-@[simp] theorem boolSign_false : boolSign false = -1 := rfl
-@[simp] theorem boolSign_not (b : Bool) : boolSign (!b) = -boolSign b := by cases b <;> rfl
-@[simp] theorem abs_boolSign (b : Bool) : |boolSign b| = 1 := by cases b <;> norm_num [boolSign]
+@[simp] theorem boolSign_true : qV true = 1 := rfl
+@[simp] theorem boolSign_false : qV false = -1 := rfl
+@[simp] theorem boolSign_not (b : Bool) : qV (!b) = -qV b := by cases b <;> rfl
+@[simp] theorem abs_boolSign (b : Bool) : |qV b| = 1 := by cases b <;> norm_num [qV]
 
-def labelCoefficient {I : Type uI} [Fintype I] {m : ℕ}
+def qp {I : Type uI} [Fintype I] {m : ℕ}
     (b : I → Bool) (x : I → Fin m) (j : Fin m) : ℤ :=
-  ∑ i, if x i = j then boolSign (b i) else 0
+  ∑ i, if x i = j then qV (b i) else 0
 
 theorem labelCoefficient_abs_le {I : Type uI} [Fintype I] {m : ℕ}
     (b : I → Bool) (x : I → Fin m) (j : Fin m) :
-    |labelCoefficient b x j| ≤ Fintype.card I := by
+    |qp b x j| ≤ Fintype.card I := by
   classical
-  unfold labelCoefficient
+  unfold qp
   calc
-    _ ≤ ∑ i, |if x i = j then boolSign (b i) else 0| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i, |if x i = j then qV (b i) else 0| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _i : I, (1 : ℤ) := by apply Finset.sum_le_sum; intro i _; split_ifs <;> simp
     _ = _ := by simp
 
 theorem labelCoefficient_sum_mul {I : Type uI} [Fintype I] {m : ℕ}
     (b : I → Bool) (x : I → Fin m) (f : Fin m → ℤ) :
-    ∑ j, labelCoefficient b x j * f j = ∑ i, boolSign (b i)*f (x i) := by
+    ∑ j, qp b x j * f j = ∑ i, qV (b i)*f (x i) := by
   classical
-  simp only [labelCoefficient,Finset.sum_mul]
+  simp only [qp,Finset.sum_mul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i _
@@ -6422,20 +6422,20 @@ theorem labelCoefficient_sum_mul {I : Type uI} [Fintype I] {m : ℕ}
 theorem labelCoefficient_eq_zero {I : Type uI} [Fintype I] {m B : ℕ}
     (hB : m * Fintype.card I < B) (hb : 2 ≤ B)
     (b : I → Bool) (x : I → Fin m)
-    (hcharge : ∑ i, boolSign (b i) = 0)
-    (hexp : ∑ i, boolSign (b i)*((B : ℤ)^((x i).val+2)-1) = 0) :
-    ∀ j, labelCoefficient b x j = 0 := by
+    (hcharge : ∑ i, qV (b i) = 0)
+    (hexp : ∑ i, qV (b i)*((B : ℤ)^((x i).val+2)-1) = 0) :
+    ∀ j, qp b x j = 0 := by
   classical
   have hn : (B : ℤ) ≠ 0 := by omega
-  have he : ∑ i, boolSign (b i)*(B : ℤ)^(x i).val = 0 := by
-    have hh : ∑ i, boolSign (b i)*((B : ℤ)^((x i).val+2)-1) =
-        (∑ i, boolSign (b i)*(B : ℤ)^(x i).val)*(B : ℤ)^2 - ∑ i, boolSign (b i) := by
+  have he : ∑ i, qV (b i)*(B : ℤ)^(x i).val = 0 := by
+    have hh : ∑ i, qV (b i)*((B : ℤ)^((x i).val+2)-1) =
+        (∑ i, qV (b i)*(B : ℤ)^(x i).val)*(B : ℤ)^2 - ∑ i, qV (b i) := by
       simp only [pow_add,mul_sub,mul_one,Finset.sum_sub_distrib,Finset.sum_mul,mul_assoc]
     rw [hh,hcharge,sub_zero] at hexp
     exact (mul_eq_zero.mp hexp).resolve_right (pow_ne_zero _ hn)
   intro j
   by_contra hj
-  have hne := power_sum_ne_zero hB (labelCoefficient b x) (labelCoefficient_abs_le b x) ⟨j,hj⟩
+  have hne := power_sum_ne_zero hB (qp b x) (labelCoefficient_abs_le b x) ⟨j,hj⟩
   apply hne
   rw [labelCoefficient_sum_mul]
   exact he
@@ -6455,16 +6455,16 @@ theorem covers_iff {m r : ℕ} (p q : Fin r → Fin m) :
   · rintro ⟨σ,rfl⟩ i
     exact ⟨σ i,rfl⟩
 
-def adjacentPairs (m r : ℕ) (i j : Fin r) : Finset (Fin r → Fin m) :=
+def zM (m r : ℕ) (i j : Fin r) : Finset (Fin r → Fin m) :=
   Finset.univ.filter (fun p => (p i).val+1 = (p j).val)
 
 theorem card_adjacentPairs_le (m r : ℕ) (i j : Fin r) :
-    (adjacentPairs m r i j).card ≤ m^(r-1) := by
+    (zM m r i j).card ≤ m^(r-1) := by
   classical
   by_cases hij : i = j
   · subst j
-    simp [adjacentPairs]
-  · let restrict : {p // p ∈ adjacentPairs m r i j} → ({x : Fin r // x ≠ j} → Fin m) :=
+    simp [zM]
+  · let restrict : {p // p ∈ zM m r i j} → ({x : Fin r // x ≠ j} → Fin m) :=
       fun p x => p.val x.val
     have hinj : Function.Injective restrict := by
       intro p q hpq
@@ -6483,25 +6483,25 @@ theorem card_adjacentPairs_le (m r : ℕ) (i j : Fin r) :
       simp [Fintype.card_subtype_compl]
     simpa only [Fintype.card_coe,Fintype.card_fun,Fintype.card_fin,hj] using hc
 
-def adjacentFunctions (m r : ℕ) : Finset (Fin r → Fin m) := by
+def zA (m r : ℕ) : Finset (Fin r → Fin m) := by
   classical
   exact Finset.univ.filter AdjacentValues
 
 theorem adjacentFunctions_eq (m r : ℕ) :
-    adjacentFunctions m r = Finset.univ.biUnion (fun i : Fin r =>
-      Finset.univ.biUnion (fun j : Fin r => adjacentPairs m r i j)) := by
+    zA m r = Finset.univ.biUnion (fun i : Fin r =>
+      Finset.univ.biUnion (fun j : Fin r => zM m r i j)) := by
   classical
   ext p
-  simp [adjacentFunctions,AdjacentValues,adjacentPairs]
+  simp [zA,AdjacentValues,zM]
 
 theorem card_adjacentFunctions_le (m r : ℕ) :
-    (adjacentFunctions m r).card ≤ r^2 * m^(r-1) := by
+    (zA m r).card ≤ r^2 * m^(r-1) := by
   classical
   rw [adjacentFunctions_eq]
   calc
-    _ ≤ ∑ i : Fin r, (Finset.univ.biUnion (fun j : Fin r => adjacentPairs m r i j)).card :=
+    _ ≤ ∑ i : Fin r, (Finset.univ.biUnion (fun j : Fin r => zM m r i j)).card :=
       Finset.card_biUnion_le
-    _ ≤ ∑ i : Fin r, ∑ j : Fin r, (adjacentPairs m r i j).card :=
+    _ ≤ ∑ i : Fin r, ∑ j : Fin r, (zM m r i j).card :=
       Finset.sum_le_sum (fun _ _ => Finset.card_biUnion_le)
     _ ≤ ∑ _i : Fin r, ∑ _j : Fin r, m^(r-1) := by
       gcongr with i _ j _
@@ -6512,7 +6512,7 @@ def coveredPairs (m r : ℕ) : Finset ((Fin r → Fin m) × (Fin r → Fin m)) :
   classical
   exact Finset.univ.filter (fun p => Covers p.1 p.2)
 
-def badCoveredPairs (m r : ℕ) : Finset ((Fin r → Fin m) × (Fin r → Fin m)) := by
+def zm (m r : ℕ) : Finset ((Fin r → Fin m) × (Fin r → Fin m)) := by
   classical
   exact Finset.univ.filter (fun p => Covers p.1 p.2 ∧ AdjacentValues p.1)
 
@@ -6541,7 +6541,7 @@ theorem card_coveredPairs_le (m r : ℕ) :
     (f := fun t => (t.1,t.1 ∘ t.2))
 
 theorem badCoveredPairs_param (m r : ℕ) :
-    badCoveredPairs m r = ((adjacentFunctions m r) ×ˢ (Finset.univ : Finset (Fin r → Fin r))).image
+    zm m r = ((zA m r) ×ˢ (Finset.univ : Finset (Fin r → Fin r))).image
       (fun t => (t.1,t.1 ∘ t.2)) := by
   classical
   ext ⟨p,q⟩
@@ -6561,113 +6561,113 @@ theorem badCoveredPairs_param (m r : ℕ) :
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(covers_iff p q).mpr ⟨σ,hq.symm⟩,ha⟩
 
 theorem card_badCoveredPairs_le (m r : ℕ) :
-    (badCoveredPairs m r).card ≤ (r^2 * r^r) * m^(r-1) := by
+    (zm m r).card ≤ (r^2 * r^r) * m^(r-1) := by
   classical
   rw [badCoveredPairs_param]
   calc
-    _ ≤ ((adjacentFunctions m r) ×ˢ (Finset.univ : Finset (Fin r → Fin r))).card := Finset.card_image_le
-    _ = (adjacentFunctions m r).card * r^r := by simp
+    _ ≤ ((zA m r) ×ˢ (Finset.univ : Finset (Fin r → Fin r))).card := Finset.card_image_le
+    _ = (zA m r).card * r^r := by simp
     _ ≤ (r^2 * m^(r-1)) * r^r := Nat.mul_le_mul_right _ (card_adjacentFunctions_le m r)
     _ = _ := by ring
 
 variable {I : Type uI}
 
-def coloredEncode {m r : ℕ} (b : I → Bool)
+def qk {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false})
     (x : I → Fin m) : (Fin r → Fin m) × (Fin r → Fin m) :=
   (fun j => x (eP j).val, fun j => x (eN j).val)
 
-theorem coloredEncode_injective {m r : ℕ} (b : I → Bool)
+theorem zs {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false}) :
-    Function.Injective (coloredEncode (m := m) b eP eN) := by
+    Function.Injective (qk (m := m) b eP eN) := by
   intro x y h
   funext i
   cases hi : b i with
   | false =>
     have he := congrFun (congrArg Prod.snd h) (eN.symm ⟨i,hi⟩)
-    simpa only [coloredEncode,Equiv.apply_symm_apply] using he
+    simpa only [qk,Equiv.apply_symm_apply] using he
   | true =>
     have he := congrFun (congrArg Prod.fst h) (eP.symm ⟨i,hi⟩)
-    simpa only [coloredEncode,Equiv.apply_symm_apply] using he
+    simpa only [qk,Equiv.apply_symm_apply] using he
 
-def ColoredCovers {m : ℕ} (b : I → Bool) (x : I → Fin m) : Prop :=
+def qx {m : ℕ} (b : I → Bool) (x : I → Fin m) : Prop :=
   ∀ i, b i = false → ∃ j, b j = true ∧ x j = x i
 
-def ColoredAdjacent {m : ℕ} (b : I → Bool) (x : I → Fin m) : Prop :=
+def za {m : ℕ} (b : I → Bool) (x : I → Fin m) : Prop :=
   ∃ i j, b i = true ∧ b j = true ∧ (x i).val+1 = (x j).val
 
 theorem coloredEncode_covers {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false})
-    (x : I → Fin m) (h : ColoredCovers b x) :
-    Covers (coloredEncode b eP eN x).1 (coloredEncode b eP eN x).2 := by
+    (x : I → Fin m) (h : qx b x) :
+    Covers (qk b eP eN x).1 (qk b eP eN x).2 := by
   intro i
   obtain ⟨j,hj,he⟩ := h (eN i).val (eN i).property
   refine ⟨eP.symm ⟨j,hj⟩,?_⟩
-  simpa only [coloredEncode,Equiv.apply_symm_apply] using he
+  simpa only [qk,Equiv.apply_symm_apply] using he
 
 theorem coloredEncode_adjacent {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false})
-    (x : I → Fin m) (h : ColoredAdjacent b x) :
-    AdjacentValues (coloredEncode b eP eN x).1 := by
+    (x : I → Fin m) (h : za b x) :
+    AdjacentValues (qk b eP eN x).1 := by
   obtain ⟨i,j,hi,hj,he⟩ := h
   refine ⟨eP.symm ⟨i,hi⟩,eP.symm ⟨j,hj⟩,?_⟩
-  simpa only [coloredEncode,Equiv.apply_symm_apply] using he
+  simpa only [qk,Equiv.apply_symm_apply] using he
 
 theorem card_coloredCovered_le {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false})
-    (s : Finset (I → Fin m)) (hs : ∀ x ∈ s, ColoredCovers b x) :
+    (s : Finset (I → Fin m)) (hs : ∀ x ∈ s, qx b x) :
     s.card ≤ m^r * r^r := by
   classical
-  have he : s.image (coloredEncode b eP eN) ⊆ coveredPairs m r := by
+  have he : s.image (qk b eP eN) ⊆ coveredPairs m r := by
     intro y hy
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hy
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,coloredEncode_covers b eP eN x (hs x hx)⟩
   calc
-    _ = (s.image (coloredEncode b eP eN)).card := (Finset.card_image_of_injective s (coloredEncode_injective b eP eN)).symm
+    _ = (s.image (qk b eP eN)).card := (Finset.card_image_of_injective s (zs b eP eN)).symm
     _ ≤ (coveredPairs m r).card := Finset.card_le_card he
     _ ≤ _ := card_coveredPairs_le m r
 
 theorem card_coloredBad_le {m r : ℕ} (b : I → Bool)
     (eP : Fin r ≃ {i // b i = true}) (eN : Fin r ≃ {i // b i = false})
     (s : Finset (I → Fin m))
-    (hs : ∀ x ∈ s, ColoredCovers b x ∧ ColoredAdjacent b x) :
+    (hs : ∀ x ∈ s, qx b x ∧ za b x) :
     s.card ≤ (r^2 * r^r) * m^(r-1) := by
   classical
-  have he : s.image (coloredEncode b eP eN) ⊆ badCoveredPairs m r := by
+  have he : s.image (qk b eP eN) ⊆ zm m r := by
     intro y hy
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hy
     obtain ⟨hc,ha⟩ := hs x hx
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,coloredEncode_covers b eP eN x hc,
       coloredEncode_adjacent b eP eN x ha⟩
   calc
-    _ = (s.image (coloredEncode b eP eN)).card := (Finset.card_image_of_injective s (coloredEncode_injective b eP eN)).symm
-    _ ≤ (badCoveredPairs m r).card := Finset.card_le_card he
+    _ = (s.image (qk b eP eN)).card := (Finset.card_image_of_injective s (zs b eP eN)).symm
+    _ ≤ (zm m r).card := Finset.card_le_card he
     _ ≤ _ := card_badCoveredPairs_le m r
 
 end
 
-def prefixHom (B m : ℕ) : FreeGroup (Fin m) →* SyllableGroup :=
-  FreeGroup.lift (fun i => segment (runExponent B) 0 (i.val+2))
+def prefixHom (B m : ℕ) : FreeGroup (Fin m) →* qQ :=
+  FreeGroup.lift (fun i => segment (qt B) 0 (i.val+2))
 
-def patternWord {m l : ℕ} (b : Fin l → Bool) (x : Fin l → Fin m) : FreeGroup (Fin m) :=
+def qM {m l : ℕ} (b : Fin l → Bool) (x : Fin l → Fin m) : FreeGroup (Fin m) :=
   FreeGroup.mk (List.ofFn (fun i => (x i,b i)))
 
-def pairColors {I : Type uI} {J : Type uJ} (b : I → Bool) (c : J → Bool) : I ⊕ J → Bool :=
+def qT {I : Type uI} {J : Type uJ} (b : I → Bool) (c : J → Bool) : I ⊕ J → Bool :=
   Sum.elim b (fun j => !(c j))
 
-def pairLabels {I : Type uI} {J : Type uJ} {m : ℕ} (x : I → Fin m) (y : J → Fin m) : I ⊕ J → Fin m :=
+def zH {I : Type uI} {J : Type uJ} {m : ℕ} (x : I → Fin m) (y : J → Fin m) : I ⊕ J → Fin m :=
   Sum.elim x y
 
 theorem pairLabels_injective {I : Type uI} {J : Type uJ} {m : ℕ} :
-    Function.Injective (fun p : (I → Fin m) × (J → Fin m) => pairLabels p.1 p.2) := by
+    Function.Injective (fun p : (I → Fin m) × (J → Fin m) => zH p.1 p.2) := by
   intro p q h
   apply Prod.ext
   · funext i; exact congrFun h (.inl i)
   · funext j; exact congrFun h (.inr j)
 
-theorem bExponent_lift_mk {ι : Type uι} (f : ι → SyllableGroup) (L : List (ι × Bool)) :
-    bExponent (FreeGroup.lift f (FreeGroup.mk L)) =
-      (L.map (fun p => boolSign p.2 * bExponent (f p.1))).sum := by
+theorem bExponent_lift_mk {ι : Type uι} (f : ι → qQ) (L : List (ι × Bool)) :
+    ql (FreeGroup.lift f (FreeGroup.mk L)) =
+      (L.map (fun p => qV p.2 * ql (f p.1))).sum := by
   rw [FreeGroup.lift_mk]
   induction L with
   | nil => simp
@@ -6676,16 +6676,16 @@ theorem bExponent_lift_mk {ι : Type uι} (f : ι → SyllableGroup) (L : List (
     cases p with | mk i b => cases b <;> simp [ih]
 
 theorem bExponent_pattern (B m l : ℕ) (b : Fin l → Bool) (x : Fin l → Fin m) :
-    bExponent (prefixHom B m (patternWord b x)) =
-      ∑ i, boolSign (b i) * ((B : ℤ)^((x i).val+2)-1) := by
-  unfold prefixHom patternWord
+    ql (prefixHom B m (qM b x)) =
+      ∑ i, qV (b i) * ((B : ℤ)^((x i).val+2)-1) := by
+  unfold prefixHom qM
   rw [bExponent_lift_mk,List.map_ofFn,List.sum_ofFn]
   simp only [bExponent_segment]
   rfl
 
 theorem covers_of_balanced {I : Type uI} [Fintype I] {m : ℕ}
-    (b : I → Bool) (x : I → Fin m) (he : ∀ j, labelCoefficient b x j = 0) :
-    ColoredCovers b x := by
+    (b : I → Bool) (x : I → Fin m) (he : ∀ j, qp b x j = 0) :
+    qx b x := by
   classical
   intro i hi
   by_contra hn
@@ -6693,36 +6693,36 @@ theorem covers_of_balanced {I : Type uI} [Fintype I] {m : ℕ}
     cases hb : b j with
     | false => rfl
     | true => exact False.elim (hn ⟨j,hb,hj⟩)
-  have hle (j : I) : (if x j = x i then boolSign (b j) else 0 : ℤ) ≤ 0 := by
+  have hle (j : I) : (if x j = x i then qV (b j) else 0 : ℤ) ≤ 0 := by
     split_ifs with hj
     · rw [hno j hj]; norm_num
     · rfl
-  have hlt : (∑ j, if x j = x i then boolSign (b j) else 0 : ℤ) < ∑ _j : I, 0 := by
+  have hlt : (∑ j, if x j = x i then qV (b j) else 0 : ℤ) < ∑ _j : I, 0 := by
     apply Finset.sum_lt_sum (fun j _ => hle j)
     exact ⟨i,Finset.mem_univ _,by simp [hi]⟩
   have hz := he (x i)
-  simp only [labelCoefficient] at hz
+  simp only [qp] at hz
   simp only [Finset.sum_const_zero] at hlt
   omega
 
 theorem collision_covers {m l k B : ℕ} (hB : m * (l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool) (x : Fin l → Fin m) (y : Fin k → Fin m)
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
-    (he : prefixHom B m (patternWord b x) = prefixHom B m (patternWord c y)) :
-    ColoredCovers (pairColors b c) (pairLabels x y) := by
-  have he' := congrArg bExponent he
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
+    (he : prefixHom B m (qM b x) = prefixHom B m (qM c y)) :
+    qx (qT b c) (zH x y) := by
+  have he' := congrArg ql he
   rw [bExponent_pattern,bExponent_pattern] at he'
-  have hcharge : ∑ i, boolSign (pairColors b c i) = 0 := by
-    simp only [Fintype.sum_sum_type,pairColors,Sum.elim_inl,Sum.elim_inr,boolSign_not,
+  have hcharge : ∑ i, qV (qT b c i) = 0 := by
+    simp only [Fintype.sum_sum_type,qT,Sum.elim_inl,Sum.elim_inr,boolSign_not,
       Finset.sum_neg_distrib,hc,add_neg_cancel]
-  have hexp : ∑ i, boolSign (pairColors b c i)*((B : ℤ)^((pairLabels x y i).val+2)-1) = 0 := by
-    simp only [Fintype.sum_sum_type,pairColors,pairLabels,Sum.elim_inl,Sum.elim_inr,
+  have hexp : ∑ i, qV (qT b c i)*((B : ℤ)^((zH x y i).val+2)-1) = 0 := by
+    simp only [Fintype.sum_sum_type,qT,zH,Sum.elim_inl,Sum.elim_inr,
       boolSign_not,neg_mul,Finset.sum_neg_distrib,he',add_neg_cancel]
   apply covers_of_balanced
   apply labelCoefficient_eq_zero (by simpa only [Fintype.card_sum,Fintype.card_fin] using hB) hb _ _ hcharge hexp
 
 theorem separated_of_covers {I : Type uI} {m : ℕ} (b : I → Bool) (x : I → Fin m)
-    (hc : ColoredCovers b x) (ha : ¬ColoredAdjacent b x) :
+    (hc : qx b x) (ha : ¬za b x) :
     ∀ i j, (x i).val+1 ≠ (x j).val := by
   have hp (i : I) : ∃ j, b j = true ∧ x j = x i := by
     cases hi : b i with
@@ -6735,11 +6735,11 @@ theorem separated_of_covers {I : Type uI} {m : ℕ} (b : I → Bool) (x : I → 
 
 theorem collision_free_of_separated {m l k B : ℕ} (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool) (x : Fin l → Fin m) (y : Fin k → Fin m)
-    (hs : ∀ i j, (pairLabels x y i).val+1 ≠ (pairLabels x y j).val)
-    (he : prefixHom B m (patternWord b x) = prefixHom B m (patternWord c y)) :
-    patternWord b x = patternWord c y := by
+    (hs : ∀ i j, (zH x y i).val+1 ≠ (zH x y j).val)
+    (he : prefixHom B m (qM b x) = prefixHom B m (qM c y)) :
+    qM b x = qM c y := by
   let L := List.ofFn (fun i => (x i,b i)) ++ FreeGroup.invRev (List.ofFn (fun j => (y j,c j)))
-  have hlabel (p : Fin m × Bool) (hp : p ∈ L) : ∃ i, pairLabels x y i = p.1 := by
+  have hlabel (p : Fin m × Bool) (hp : p ∈ L) : ∃ i, zH x y i = p.1 := by
     simp only [L,List.mem_append,FreeGroup.invRev,List.mem_reverse,List.mem_map,List.mem_ofFn] at hp
     rcases hp with h | ⟨q,⟨j,hj⟩,hq⟩
     · obtain ⟨i,hi⟩ := h
@@ -6751,22 +6751,22 @@ theorem collision_free_of_separated {m l k B : ℕ} (hb : 2 ≤ B)
     obtain ⟨i,hi⟩ := hlabel p hp
     obtain ⟨j,hj⟩ := hlabel q hq
     simpa only [hi,hj] using hs i j
-  have hmk : FreeGroup.mk L = patternWord b x * (patternWord c y)⁻¹ := by
-    rw [patternWord,patternWord,FreeGroup.inv_mk,FreeGroup.mul_mk]
+  have hmk : FreeGroup.mk L = qM b x * (qM c y)⁻¹ := by
+    rw [qM,qM,FreeGroup.inv_mk,FreeGroup.mul_mk]
   have hrel : prefixHom B m (FreeGroup.mk L) = 1 := by
     rw [hmk,map_mul,map_inv,he,mul_inv_cancel]
-  have hzero := prefixRelation_of_separated (runExponent B)
+  have hzero := prefixRelation_of_separated (qt B)
     (fun j => ne_of_gt (runExponent_pos hb j)) (runExponent_strictMono hb).injective L hsep hrel
   rw [hmk,mul_inv_eq_one] at hzero
   exact hzero
 
 theorem collision_bad_adjacent {m l k B : ℕ} (hB : m * (l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool) (x : Fin l → Fin m) (y : Fin k → Fin m)
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
-    (he : prefixHom B m (patternWord b x) = prefixHom B m (patternWord c y))
-    (hne : patternWord b x ≠ patternWord c y) :
-    ColoredCovers (pairColors b c) (pairLabels x y) ∧
-      ColoredAdjacent (pairColors b c) (pairLabels x y) := by
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
+    (he : prefixHom B m (qM b x) = prefixHom B m (qM c y))
+    (hne : qM b x ≠ qM c y) :
+    qx (qT b c) (zH x y) ∧
+      za (qT b c) (zH x y) := by
   have hc' := collision_covers hB hb b c x y hc he
   refine ⟨hc',?_⟩
   by_contra ha
@@ -6774,52 +6774,52 @@ theorem collision_bad_adjacent {m l k B : ℕ} (hB : m * (l+k) < B) (hb : 2 ≤ 
 
 theorem card_patternCollisions_le {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool)
-    (eP : Fin r ≃ {i // pairColors b c i = true})
-    (eN : Fin r ≃ {i // pairColors b c i = false})
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
+    (eP : Fin r ≃ {i // qT b c i = true})
+    (eN : Fin r ≃ {i // qT b c i = false})
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
     (s : Finset ((Fin l → Fin m) × (Fin k → Fin m)))
-    (hs : ∀ p ∈ s, prefixHom B m (patternWord b p.1) = prefixHom B m (patternWord c p.2)) :
+    (hs : ∀ p ∈ s, prefixHom B m (qM b p.1) = prefixHom B m (qM c p.2)) :
     s.card ≤ m^r * r^r := by
   classical
-  let t := s.image (fun p => pairLabels p.1 p.2)
-  have ht : ∀ x ∈ t, ColoredCovers (pairColors b c) x := by
+  let t := s.image (fun p => zH p.1 p.2)
+  have ht : ∀ x ∈ t, qx (qT b c) x := by
     intro x hx
     obtain ⟨p,hp,rfl⟩ := Finset.mem_image.mp hx
     exact collision_covers hB hb b c p.1 p.2 hc (hs p hp)
-  have hh := card_coloredCovered_le (pairColors b c) eP eN t ht
+  have hh := card_coloredCovered_le (qT b c) eP eN t ht
   rwa [Finset.card_image_of_injective s pairLabels_injective] at hh
 
 theorem card_patternBadCollisions_le {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool)
-    (eP : Fin r ≃ {i // pairColors b c i = true})
-    (eN : Fin r ≃ {i // pairColors b c i = false})
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
+    (eP : Fin r ≃ {i // qT b c i = true})
+    (eN : Fin r ≃ {i // qT b c i = false})
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
     (s : Finset ((Fin l → Fin m) × (Fin k → Fin m)))
-    (hs : ∀ p ∈ s, prefixHom B m (patternWord b p.1) = prefixHom B m (patternWord c p.2) ∧
-      patternWord b p.1 ≠ patternWord c p.2) :
+    (hs : ∀ p ∈ s, prefixHom B m (qM b p.1) = prefixHom B m (qM c p.2) ∧
+      qM b p.1 ≠ qM c p.2) :
     s.card ≤ (r^2*r^r)*m^(r-1) := by
   classical
-  let t := s.image (fun p => pairLabels p.1 p.2)
-  have ht : ∀ x ∈ t, ColoredCovers (pairColors b c) x ∧ ColoredAdjacent (pairColors b c) x := by
+  let t := s.image (fun p => zH p.1 p.2)
+  have ht : ∀ x ∈ t, qx (qT b c) x ∧ za (qT b c) x := by
     intro x hx
     obtain ⟨p,hp,rfl⟩ := Finset.mem_image.mp hx
     exact collision_bad_adjacent hB hb b c p.1 p.2 hc (hs p hp).1 (hs p hp).2
-  have hh := card_coloredBad_le (pairColors b c) eP eN t ht
+  have hh := card_coloredBad_le (qT b c) eP eN t ht
   rwa [Finset.card_image_of_injective s pairLabels_injective] at hh
 
 theorem card_patternCollisions_le_free_add {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool)
-    (eP : Fin r ≃ {i // pairColors b c i = true})
-    (eN : Fin r ≃ {i // pairColors b c i = false})
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
+    (eP : Fin r ≃ {i // qT b c i = true})
+    (eN : Fin r ≃ {i // qT b c i = false})
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
     (s : Finset ((Fin l → Fin m) × (Fin k → Fin m))) :
-    (s.filter (fun p => prefixHom B m (patternWord b p.1) = prefixHom B m (patternWord c p.2))).card ≤
-      (s.filter (fun p => patternWord b p.1 = patternWord c p.2)).card + (r^2*r^r)*m^(r-1) := by
+    (s.filter (fun p => prefixHom B m (qM b p.1) = prefixHom B m (qM c p.2))).card ≤
+      (s.filter (fun p => qM b p.1 = qM c p.2)).card + (r^2*r^r)*m^(r-1) := by
   classical
-  let t := s.filter (fun p => prefixHom B m (patternWord b p.1) = prefixHom B m (patternWord c p.2))
-  let u := t.filter (fun p => patternWord b p.1 = patternWord c p.2)
-  let v := t.filter (fun p => ¬ patternWord b p.1 = patternWord c p.2)
-  have huc : u.card ≤ (s.filter (fun p => patternWord b p.1 = patternWord c p.2)).card := by
+  let t := s.filter (fun p => prefixHom B m (qM b p.1) = prefixHom B m (qM c p.2))
+  let u := t.filter (fun p => qM b p.1 = qM c p.2)
+  let v := t.filter (fun p => ¬ qM b p.1 = qM c p.2)
+  have huc : u.card ≤ (s.filter (fun p => qM b p.1 = qM c p.2)).card := by
     apply Finset.card_le_card
     intro p hp
     exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp hp).1).1,
@@ -6832,16 +6832,16 @@ theorem card_patternCollisions_le_free_add {m l k B r : ℕ} (hB : m*(l+k) < B) 
   change t.card ≤ _
   omega
 
-def alternating (b : Bool) : (l : ℕ) → Fin l → Bool
+def qS (b : Bool) : (l : ℕ) → Fin l → Bool
   | 0 => Fin.elim0
-  | l+1 => Fin.cases b (alternating (!b) l)
+  | l+1 => Fin.cases b (qS (!b) l)
 
-@[simp] theorem alternating_zero (b : Bool) (l : ℕ) : alternating b (l+1) 0 = b := rfl
+@[simp] theorem alternating_zero (b : Bool) (l : ℕ) : qS b (l+1) 0 = b := rfl
 @[simp] theorem alternating_succ (b : Bool) (l : ℕ) (i : Fin l) :
-    alternating b (l+1) i.succ = alternating (!b) l i := rfl
+    qS b (l+1) i.succ = qS (!b) l i := rfl
 
 theorem signed_ofFn {ι : Type uι} (b : Bool) (l : ℕ) (x : Fin l → ι) :
-    Radial.signed b (List.ofFn x) = List.ofFn (fun i => (x i,alternating b l i)) := by
+    Radial.signed b (List.ofFn x) = List.ofFn (fun i => (x i,qS b l i)) := by
   induction l generalizing b with
   | zero => simp [Radial.signed]
   | succ l ih =>
@@ -6849,136 +6849,136 @@ theorem signed_ofFn {ι : Type uι} (b : Bool) (l : ℕ) (x : Fin l → ι) :
     rfl
 
 theorem vertex_ofFn {m l : ℕ} (b : Bool) (x : Fin l → Fin m) :
-    Radial.vertex b (List.ofFn x) = patternWord (alternating b l) x := by
-  unfold Radial.vertex patternWord
+    Radial.vertex b (List.ofFn x) = qM (qS b l) x := by
+  unfold Radial.vertex qM
   rw [signed_ofFn]
 
-def positiveCount (b : Bool) (l : ℕ) : ℕ := ∑ i, if alternating b l i = true then 1 else 0
+def qd (b : Bool) (l : ℕ) : ℕ := ∑ i, if qS b l i = true then 1 else 0
 
-@[simp] theorem positiveCount_zero (b : Bool) : positiveCount b 0 = 0 := by simp [positiveCount]
+@[simp] theorem positiveCount_zero (b : Bool) : qd b 0 = 0 := by simp [qd]
 @[simp] theorem positiveCount_succ (b : Bool) (l : ℕ) :
-    positiveCount b (l+1) = (if b = true then 1 else 0)+positiveCount (!b) l := by
-  simp only [positiveCount,Fin.sum_univ_succ,alternating_zero,alternating_succ]
+    qd b (l+1) = (if b = true then 1 else 0)+qd (!b) l := by
+  simp only [qd,Fin.sum_univ_succ,alternating_zero,alternating_succ]
   rfl
 
-theorem positiveCount_two (b : Bool) (l : ℕ) : positiveCount b (l+2) = 1+positiveCount b l := by
+theorem positiveCount_two (b : Bool) (l : ℕ) : qd b (l+2) = 1+qd b l := by
   rw [positiveCount_succ,positiveCount_succ]
   cases b <;> simp
 
-theorem positiveCount_even (b : Bool) (k : ℕ) : positiveCount b (2*k) = k := by
+theorem positiveCount_even (b : Bool) (k : ℕ) : qd b (2*k) = k := by
   induction k with
   | zero => simp
   | succ k ih => rw [Nat.mul_succ,positiveCount_two,ih]; omega
 
 theorem positiveCount_odd (b : Bool) (k : ℕ) :
-    positiveCount b (2*k+1) = (if b = true then 1 else 0)+k := by
+    qd b (2*k+1) = (if b = true then 1 else 0)+k := by
   rw [positiveCount_succ,positiveCount_even]
 
 theorem zz0b (b : Bool) (l : ℕ) :
-    Fintype.card {i // alternating b l i = true} = positiveCount b l := by
+    Fintype.card {i // qS b l i = true} = qd b l := by
   classical
   rw [Fintype.card_subtype,Finset.card_filter]
   rfl
 
 theorem zz0j (b : Bool) (l : ℕ) :
-    Fintype.card {i // alternating b l i = false} = l-positiveCount b l := by
+    Fintype.card {i // qS b l i = false} = l-qd b l := by
   classical
-  have hh := Fintype.card_subtype_compl (fun i : Fin l => alternating b l i = true)
+  have hh := Fintype.card_subtype_compl (fun i : Fin l => qS b l i = true)
   simpa only [Bool.not_eq_true,Fintype.card_fin,zz0b] using hh
 
 theorem alternating_charge (b : Bool) (l : ℕ) :
-    (∑ i, boolSign (alternating b l i)) = 2*(positiveCount b l : ℤ)-l := by
+    (∑ i, qV (qS b l i)) = 2*(qd b l : ℤ)-l := by
   classical
-  have hh (i : Fin l) : boolSign (alternating b l i) =
-      2*(if alternating b l i = true then (1 : ℤ) else 0)-1 := by
-    cases alternating b l i <;> norm_num
+  have hh (i : Fin l) : qV (qS b l i) =
+      2*(if qS b l i = true then (1 : ℤ) else 0)-1 := by
+    cases qS b l i <;> norm_num
   simp only [hh,Finset.sum_sub_distrib,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,
-    Fintype.card_fin,nsmul_eq_mul,mul_one,positiveCount]
+    Fintype.card_fin,nsmul_eq_mul,mul_one,qd]
   push_cast
   rfl
 
 theorem card_pairColors_pos {I : Type uI} {J : Type uJ} [Fintype I] [Fintype J]
     (b : I → Bool) (c : J → Bool) :
-    Fintype.card {i // pairColors b c i = true} =
+    Fintype.card {i // qT b c i = true} =
       Fintype.card {i // b i = true} + Fintype.card {j // c j = false} := by
   classical
   simp only [Fintype.card_subtype,Finset.card_filter]
   rw [Fintype.sum_sum_type]
-  simp only [pairColors,Sum.elim_inl,Sum.elim_inr,Bool.not_eq_true_eq_eq_false]
+  simp only [qT,Sum.elim_inl,Sum.elim_inr,Bool.not_eq_true_eq_eq_false]
   rfl
 
 theorem card_pairColors_neg {I : Type uI} {J : Type uJ} [Fintype I] [Fintype J]
     (b : I → Bool) (c : J → Bool) :
-    Fintype.card {i // pairColors b c i = false} =
+    Fintype.card {i // qT b c i = false} =
       Fintype.card {i // b i = false} + Fintype.card {j // c j = true} := by
   classical
   simp only [Fintype.card_subtype,Finset.card_filter]
   rw [Fintype.sum_sum_type]
-  simp only [pairColors,Sum.elim_inl,Sum.elim_inr,Bool.not_eq_false_eq_eq_true]
+  simp only [qT,Sum.elim_inl,Sum.elim_inr,Bool.not_eq_false_eq_eq_true]
   rfl
 
 end RankTwo
 
-def coefficientPair {G : Type uG} (h k : G →₀ ℝ) : ℝ := h.sum (fun g c => c * k g)
+def qH {G : Type uG} (h k : G →₀ ℝ) : ℝ := h.sum (fun g c => c * k g)
 
 @[simp] theorem zz1c {G : Type uG} (h : G →₀ ℝ) :
-    coefficientPair h h = coefficientSqNorm h := by
-  unfold coefficientPair coefficientSqNorm
+    qH h h = qF h := by
+  unfold qH qF
   apply Finsupp.sum_congr
   intro g _
   exact (pow_two (h g)).symm
 
-@[simp] theorem coefficientPair_zero_left {G : Type uG} (k : G →₀ ℝ) : coefficientPair 0 k = 0 := by
-  simp [coefficientPair]
+@[simp] theorem coefficientPair_zero_left {G : Type uG} (k : G →₀ ℝ) : qH 0 k = 0 := by
+  simp [qH]
 
 @[simp] theorem coefficientPair_single_left {G : Type uG} (g : G) (c : ℝ) (k : G →₀ ℝ) :
-    coefficientPair (Finsupp.single g c) k = c * k g := by simp [coefficientPair]
+    qH (Finsupp.single g c) k = c * k g := by simp [qH]
 
 @[simp] theorem coefficientPair_add_left {G : Type uG} (h k l : G →₀ ℝ) :
-    coefficientPair (h+k) l = coefficientPair h l + coefficientPair k l := by
+    qH (h+k) l = qH h l + qH k l := by
   exact Finsupp.sum_add_index' (fun _ => zero_mul _) (fun _ _ _ => add_mul ..)
 
 @[simp] theorem coefficientPair_sum_left {I : Type uI} {G : Type uG} (s : Finset I) (h : I → G →₀ ℝ) (k : G →₀ ℝ) :
-    coefficientPair (∑ i ∈ s, h i) k = ∑ i ∈ s, coefficientPair (h i) k := by
+    qH (∑ i ∈ s, h i) k = ∑ i ∈ s, qH (h i) k := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi ih => simp [Finset.sum_insert hi,ih]
 
-@[simp] theorem coefficientPair_zero_right {G : Type uG} (h : G →₀ ℝ) : coefficientPair h 0 = 0 := by
-  simp [coefficientPair]
+@[simp] theorem coefficientPair_zero_right {G : Type uG} (h : G →₀ ℝ) : qH h 0 = 0 := by
+  simp [qH]
 
 @[simp] theorem coefficientPair_add_right {G : Type uG} (h k l : G →₀ ℝ) :
-    coefficientPair h (k+l) = coefficientPair h k + coefficientPair h l := by
-  simp [coefficientPair,mul_add,Finsupp.sum_add]
+    qH h (k+l) = qH h k + qH h l := by
+  simp [qH,mul_add,Finsupp.sum_add]
 
 @[simp] theorem coefficientPair_single_right {G : Type uG} (h : G →₀ ℝ) (g : G) (c : ℝ) :
-    coefficientPair h (Finsupp.single g c) = h g * c := by
+    qH h (Finsupp.single g c) = h g * c := by
   classical
-  simp [coefficientPair,Finsupp.sum,Finsupp.single_apply]
+  simp [qH,Finsupp.sum,Finsupp.single_apply]
   exact fun h => Or.inl h
 
 @[simp] theorem coefficientPair_sum_right {I : Type uI} {G : Type uG} (s : Finset I) (h : G →₀ ℝ) (k : I → G →₀ ℝ) :
-    coefficientPair h (∑ i ∈ s, k i) = ∑ i ∈ s, coefficientPair h (k i) := by
+    qH h (∑ i ∈ s, k i) = ∑ i ∈ s, qH h (k i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi ih => simp [Finset.sum_insert hi,ih]
 
-theorem coefficientPair_smul_left {G : Type uG} (c : ℝ) (h k : G →₀ ℝ) :
-    coefficientPair (c • h) k = c * coefficientPair h k := by
-  unfold coefficientPair
+theorem zi {G : Type uG} (c : ℝ) (h k : G →₀ ℝ) :
+    qH (c • h) k = c * qH h k := by
+  unfold qH
   rw [Finsupp.sum_smul_index (fun _ => zero_mul _)]
   simp only [mul_assoc,Finsupp.mul_sum]
 
 theorem zz17 {G : Type uG} (c : ℝ) (h k : G →₀ ℝ) :
-    coefficientPair h (c • k) = c * coefficientPair h k := by
-  unfold coefficientPair
+    qH h (c • k) = c * qH h k := by
+  unfold qH
   simp only [Finsupp.smul_apply,smul_eq_mul,Finsupp.mul_sum,mul_left_comm]
 
 theorem coefficientPair_single_sums {I : Type uI} {J : Type uJ} {G : Type uG} (s : Finset I) (t : Finset J)
     (f : I → G) (g : J → G) (a : I → ℝ) (b : J → ℝ) :
-    coefficientPair (∑ i ∈ s, Finsupp.single (f i) (a i)) (∑ j ∈ t, Finsupp.single (g j) (b j)) =
+    qH (∑ i ∈ s, Finsupp.single (f i) (a i)) (∑ j ∈ t, Finsupp.single (g j) (b j)) =
       ∑ i ∈ s, ∑ j ∈ t, if f i = g j then a i * b j else 0 := by
   classical
   rw [coefficientPair_sum_left]
@@ -6994,7 +6994,7 @@ theorem coefficientPair_single_sums {I : Type uI} {J : Type uJ} {G : Type uG} (s
 
 theorem zz0y {I : Type uI} {J : Type uJ} {G : Type uG} (s : Finset I) (t : Finset J)
     (f : I → G) (g : J → G) :
-    coefficientPair (∑ i ∈ s, Finsupp.single (f i) 1) (∑ j ∈ t, Finsupp.single (g j) 1) =
+    qH (∑ i ∈ s, Finsupp.single (f i) 1) (∑ j ∈ t, Finsupp.single (g j) 1) =
       ((s ×ˢ t).filter (fun p : I × J => f p.1 = g p.2)).card := by
   classical
   rw [coefficientPair_single_sums]
@@ -7026,11 +7026,11 @@ namespace FreeGroupFactorMain
 
 namespace RankTwo
 
-def tupleSphere (m l : ℕ) : Finset (Fin l → Fin m) :=
+def zo (m l : ℕ) : Finset (Fin l → Fin m) :=
   Finset.univ.filter (fun x => List.ofFn x ∈ Radial.sphere l)
 
 theorem tupleSphere_image (m l : ℕ) :
-    (tupleSphere m l).image List.ofFn = Radial.sphere l := by
+    (zo m l).image List.ofFn = Radial.sphere l := by
   classical
   ext w
   constructor
@@ -7045,7 +7045,7 @@ theorem tupleSphere_image (m l : ℕ) :
 
 theorem shell_eq_tuple (m l : ℕ) (b : Bool) :
     Radial.shell (ι := Fin m) b l =
-      ∑ x ∈ tupleSphere m l, Finsupp.single (patternWord (alternating b l) x) (1 : ℝ) := by
+      ∑ x ∈ zo m l, Finsupp.single (qM (qS b l) x) (1 : ℝ) := by
   classical
   unfold Radial.shell
   rw [← tupleSphere_image,Finset.sum_image (fun _ _ _ _ he => List.ofFn_injective he)]
@@ -7053,19 +7053,19 @@ theorem shell_eq_tuple (m l : ℕ) (b : Bool) :
 
 theorem pair_push_pattern_le {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool)
-    (eP : Fin r ≃ {i // pairColors b c i = true})
-    (eN : Fin r ≃ {i // pairColors b c i = false})
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
+    (eP : Fin r ≃ {i // qT b c i = true})
+    (eN : Fin r ≃ {i // qT b c i = false})
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
     (s : Finset (Fin l → Fin m)) (t : Finset (Fin k → Fin m)) :
-    coefficientPair
-        (pushCoefficients (prefixHom B m) (∑ x ∈ s, Finsupp.single (patternWord b x) 1))
-        (pushCoefficients (prefixHom B m) (∑ y ∈ t, Finsupp.single (patternWord c y) 1)) ≤
+    qH
+        (qG (prefixHom B m) (∑ x ∈ s, Finsupp.single (qM b x) 1))
+        (qG (prefixHom B m) (∑ y ∈ t, Finsupp.single (qM c y) 1)) ≤
       (m : ℝ)^r * r^r := by
   classical
   simp only [map_sum,zz0r]
   rw [zz0y]
   have hh := card_patternCollisions_le hB hb b c eP eN hc
-    ((s ×ˢ t).filter (fun p => prefixHom B m (patternWord b p.1) = prefixHom B m (patternWord c p.2)))
+    ((s ×ˢ t).filter (fun p => prefixHom B m (qM b p.1) = prefixHom B m (qM c p.2)))
     (fun p hp => (Finset.mem_filter.mp hp).2)
   convert (Nat.cast_le (α := ℝ)).mpr hh using 1
   all_goals push_cast
@@ -7073,15 +7073,15 @@ theorem pair_push_pattern_le {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
 
 theorem pair_push_pattern_le_free_add {m l k B r : ℕ} (hB : m*(l+k) < B) (hb : 2 ≤ B)
     (b : Fin l → Bool) (c : Fin k → Bool)
-    (eP : Fin r ≃ {i // pairColors b c i = true})
-    (eN : Fin r ≃ {i // pairColors b c i = false})
-    (hc : ∑ i, boolSign (b i) = ∑ j, boolSign (c j))
+    (eP : Fin r ≃ {i // qT b c i = true})
+    (eN : Fin r ≃ {i // qT b c i = false})
+    (hc : ∑ i, qV (b i) = ∑ j, qV (c j))
     (s : Finset (Fin l → Fin m)) (t : Finset (Fin k → Fin m)) :
-    coefficientPair
-        (pushCoefficients (prefixHom B m) (∑ x ∈ s, Finsupp.single (patternWord b x) 1))
-        (pushCoefficients (prefixHom B m) (∑ y ∈ t, Finsupp.single (patternWord c y) 1)) ≤
-      coefficientPair (∑ x ∈ s, Finsupp.single (patternWord b x) 1)
-        (∑ y ∈ t, Finsupp.single (patternWord c y) 1) + (r^2*r^r : ℝ)*m^(r-1) := by
+    qH
+        (qG (prefixHom B m) (∑ x ∈ s, Finsupp.single (qM b x) 1))
+        (qG (prefixHom B m) (∑ y ∈ t, Finsupp.single (qM c y) 1)) ≤
+      qH (∑ x ∈ s, Finsupp.single (qM b x) 1)
+        (∑ y ∈ t, Finsupp.single (qM c y) 1) + (r^2*r^r : ℝ)*m^(r-1) := by
   classical
   simp only [map_sum,zz0r]
   rw [zz0y,zz0y]
@@ -7090,7 +7090,7 @@ theorem pair_push_pattern_le_free_add {m l k B r : ℕ} (hB : m*(l+k) < B) (hb :
   all_goals (first | rfl | congr 4)
 
 theorem right_pairColors_card (k : ℕ) (d : Bool) :
-    Fintype.card {i // pairColors (alternating false (2*k+1)) (alternating false (2*k+1)) i = d} =
+    Fintype.card {i // qT (qS false (2*k+1)) (qS false (2*k+1)) i = d} =
       2*k+1 := by
   cases d
   · rw [card_pairColors_neg]
@@ -7102,12 +7102,12 @@ theorem right_pairColors_card (k : ℕ) (d : Bool) :
       ↓reduceIte,zero_add]
     omega
 
-theorem zz07 (b : Bool) (k : ℕ) : positiveCount b (2*k+2) = k+1 := by
+theorem zz07 (b : Bool) (k : ℕ) : qd b (2*k+2) = k+1 := by
   rw [positiveCount_two,positiveCount_even]
   omega
 
 theorem left_pairColors_card (k l : ℕ) (d : Bool) :
-    Fintype.card {i // pairColors (alternating true (2*k+2)) (alternating true (2*l+2)) i = d} =
+    Fintype.card {i // qT (qS true (2*k+2)) (qS true (2*l+2)) i = d} =
       k+l+2 := by
   cases d
   · rw [card_pairColors_neg]
@@ -7118,44 +7118,44 @@ theorem left_pairColors_card (k l : ℕ) (d : Bool) :
     omega
 
 theorem pair_shell_right_le {m k B : ℕ} (hB : m*((2*k+1)+(2*k+1)) < B) (hb : 2 ≤ B) :
-    coefficientPair (pushCoefficients (prefixHom B m) (Radial.shell false (2*k+1)))
-      (pushCoefficients (prefixHom B m) (Radial.shell false (2*k+1))) ≤
+    qH (qG (prefixHom B m) (Radial.shell false (2*k+1)))
+      (qG (prefixHom B m) (Radial.shell false (2*k+1))) ≤
       (m : ℝ)^(2*k+1) * (2*k+1 : ℝ)^(2*k+1) := by
-  let eP : Fin (2*k+1) ≃ {i // pairColors (alternating false (2*k+1)) (alternating false (2*k+1)) i = true} :=
+  let eP : Fin (2*k+1) ≃ {i // qT (qS false (2*k+1)) (qS false (2*k+1)) i = true} :=
     (Fintype.equivFinOfCardEq (right_pairColors_card k true)).symm
-  let eN : Fin (2*k+1) ≃ {i // pairColors (alternating false (2*k+1)) (alternating false (2*k+1)) i = false} :=
+  let eN : Fin (2*k+1) ≃ {i // qT (qS false (2*k+1)) (qS false (2*k+1)) i = false} :=
     (Fintype.equivFinOfCardEq (right_pairColors_card k false)).symm
   rw [shell_eq_tuple m _ false]
-  convert pair_push_pattern_le hB hb _ _ eP eN rfl (tupleSphere m _) (tupleSphere m _) using 1
+  convert pair_push_pattern_le hB hb _ _ eP eN rfl (zo m _) (zo m _) using 1
   all_goals push_cast
   all_goals rfl
 
 theorem pair_shell_left_le_free_add {m k l B : ℕ} (hB : m*((2*k+2)+(2*l+2)) < B) (hb : 2 ≤ B) :
-    coefficientPair (pushCoefficients (prefixHom B m) (Radial.shell true (2*k+2)))
-      (pushCoefficients (prefixHom B m) (Radial.shell true (2*l+2))) ≤
-      coefficientPair (Radial.shell (ι := Fin m) true (2*k+2)) (Radial.shell true (2*l+2)) +
+    qH (qG (prefixHom B m) (Radial.shell true (2*k+2)))
+      (qG (prefixHom B m) (Radial.shell true (2*l+2))) ≤
+      qH (Radial.shell (ι := Fin m) true (2*k+2)) (Radial.shell true (2*l+2)) +
         ((k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2))*(m : ℝ)^(k+l+1) := by
-  let eP : Fin (k+l+2) ≃ {i // pairColors (alternating true (2*k+2)) (alternating true (2*l+2)) i = true} :=
+  let eP : Fin (k+l+2) ≃ {i // qT (qS true (2*k+2)) (qS true (2*l+2)) i = true} :=
     (Fintype.equivFinOfCardEq (left_pairColors_card k l true)).symm
-  let eN : Fin (k+l+2) ≃ {i // pairColors (alternating true (2*k+2)) (alternating true (2*l+2)) i = false} :=
+  let eN : Fin (k+l+2) ≃ {i // qT (qS true (2*k+2)) (qS true (2*l+2)) i = false} :=
     (Fintype.equivFinOfCardEq (left_pairColors_card k l false)).symm
-  have hc : ∑ i, boolSign (alternating true (2*k+2) i) = ∑ i, boolSign (alternating true (2*l+2) i) := by
+  have hc : ∑ i, qV (qS true (2*k+2) i) = ∑ i, qV (qS true (2*l+2) i) := by
     rw [alternating_charge,alternating_charge,zz07,zz07]
     push_cast
     ring
   rw [shell_eq_tuple m _ true,shell_eq_tuple m _ true]
-  convert pair_push_pattern_le_free_add hB hb _ _ eP eN hc (tupleSphere m _) (tupleSphere m _) using 1
+  convert pair_push_pattern_le_free_add hB hb _ _ eP eN hc (zo m _) (zo m _) using 1
   all_goals push_cast
   all_goals rfl
 
 end RankTwo
 
 theorem coefficientPair_nonneg {G : Type uG} (h k : G →₀ ℝ)
-    (hh : ∀ g, 0 ≤ h g) (hk : ∀ g, 0 ≤ k g) : 0 ≤ coefficientPair h k := by
+    (hh : ∀ g, 0 ≤ h g) (hk : ∀ g, 0 ≤ k g) : 0 ≤ qH h k := by
   exact Finset.sum_nonneg (fun g _ => mul_nonneg (hh g) (hk g))
 
 theorem coefficientPair_eq_zero_of_disjoint {G : Type uG} (h k : G →₀ ℝ)
-    (hd : Disjoint h.support k.support) : coefficientPair h k = 0 := by
+    (hd : Disjoint h.support k.support) : qH h k = 0 := by
   classical
   apply Finset.sum_eq_zero
   intro g hg
@@ -7164,9 +7164,9 @@ theorem coefficientPair_eq_zero_of_disjoint {G : Type uG} (h k : G →₀ ℝ)
     exact Finset.disjoint_left.mp hd hg (Finsupp.mem_support_iff.mpr hn)
   simp [hk]
 
-theorem pushCoefficients_nonneg {G : Type uG} {H : Type uH} [Group G] [Group H]
+theorem zp {G : Type uG} {H : Type uH} [Group G] [Group H]
     (f : G →* H) (h : G →₀ ℝ) (hh : ∀ g, 0 ≤ h g) (a : H) :
-    0 ≤ pushCoefficients f h a := by
+    0 ≤ qG f h a := by
   classical
   change 0 ≤ Finsupp.mapDomain f h a
   rw [Finsupp.mapDomain,Finsupp.sum_apply]
@@ -7180,22 +7180,22 @@ theorem pushCoefficients_nonneg {G : Type uG} {H : Type uH} [Group G] [Group H]
 
 namespace RankTwo
 
-def shellWeight (m k : ℕ) : ℝ := 1 / ((m : ℝ)*((m : ℝ)-1)^k)
+def qU (m k : ℕ) : ℝ := 1 / ((m : ℝ)*((m : ℝ)-1)^k)
 
-theorem shellWeight_nonneg {m : ℕ} (hm : 2 ≤ m) (k : ℕ) : 0 ≤ shellWeight m k := by
+theorem zn {m : ℕ} (hm : 2 ≤ m) (k : ℕ) : 0 ≤ qU m k := by
   have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
   have hq : 0 ≤ (m : ℝ)-1 := by linarith
-  unfold shellWeight
+  unfold qU
   positivity
 
-theorem shellWeight_product_bound {m : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
-    shellWeight m k * shellWeight m l * (m : ℝ)^(k+l+1) ≤ 2^(k+l)/(m : ℝ) := by
+theorem zh {m : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
+    qU m k * qU m l * (m : ℝ)^(k+l+1) ≤ 2^(k+l)/(m : ℝ) := by
   have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
   have hp : (0 : ℝ) < m := by linarith
   have hq : (0 : ℝ) < (m : ℝ)-1 := by linarith
-  have he : shellWeight m k * shellWeight m l * (m : ℝ)^(k+l+1) =
+  have he : qU m k * qU m l * (m : ℝ)^(k+l+1) =
       ((m : ℝ)/((m : ℝ)-1))^(k+l)/(m : ℝ) := by
-    simp only [shellWeight,pow_succ,pow_add,div_pow]
+    simp only [qU,pow_succ,pow_add,div_pow]
     field_simp
   rw [he]
   apply div_le_div_of_nonneg_right _ hp.le
@@ -7204,52 +7204,52 @@ theorem shellWeight_product_bound {m : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
   linarith
 
 def rightConstant (k : ℕ) : ℝ := 2^(2*k)*(2*k+1 : ℝ)^(2*k+1)
-def leftConstant (k l : ℕ) : ℝ := 2^(k+l)*(k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2)
+def zT (k l : ℕ) : ℝ := 2^(k+l)*(k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2)
 
 theorem pair_rightShell_le {m k B : ℕ} (hm : 2 ≤ m)
     (hB : m*((2*k+1)+(2*k+1)) < B) (hb : 2 ≤ B) :
-    coefficientSqNorm (pushCoefficients (prefixHom B m) (Radial.rightShell m k)) ≤
+    qF (qG (prefixHom B m) (Radial.rightShell m k)) ≤
       rightConstant k / m := by
   rw [Radial.rightShell,map_smul,zz00,← zz1c]
-  change (shellWeight m k)^2 * _ ≤ _
+  change (qU m k)^2 * _ ≤ _
   calc
-    _ ≤ (shellWeight m k)^2 * ((m : ℝ)^(2*k+1)*(2*k+1 : ℝ)^(2*k+1)) :=
+    _ ≤ (qU m k)^2 * ((m : ℝ)^(2*k+1)*(2*k+1 : ℝ)^(2*k+1)) :=
       mul_le_mul_of_nonneg_left (pair_shell_right_le hB hb) (sq_nonneg _)
     _ = (2*k+1 : ℝ)^(2*k+1) *
-        (shellWeight m k * shellWeight m k * (m : ℝ)^(k+k+1)) := by
+        (qU m k * qU m k * (m : ℝ)^(k+k+1)) := by
       rw [show k+k=2*k by omega]; ring
     _ ≤ (2*k+1 : ℝ)^(2*k+1) * (2^(k+k)/(m : ℝ)) :=
-      mul_le_mul_of_nonneg_left (shellWeight_product_bound hm k k) (by positivity)
+      mul_le_mul_of_nonneg_left (zh hm k k) (by positivity)
     _ = _ := by rw [show k+k=2*k by omega]; unfold rightConstant; ring
 
 theorem pair_leftShell_le_free_add {m k l B : ℕ} (hm : 2 ≤ m)
     (hB : m*((2*k+2)+(2*l+2)) < B) (hb : 2 ≤ B) :
-    coefficientPair (pushCoefficients (prefixHom B m) (Radial.leftShell m k))
-      (pushCoefficients (prefixHom B m) (Radial.leftShell m l)) ≤
-      coefficientPair (Radial.leftShell m k) (Radial.leftShell m l) + leftConstant k l / m := by
-  simp only [Radial.leftShell,map_smul,coefficientPair_smul_left,zz17]
-  change shellWeight m l * (shellWeight m k * _) ≤
-    shellWeight m l * (shellWeight m k * _) + _
+    qH (qG (prefixHom B m) (Radial.leftShell m k))
+      (qG (prefixHom B m) (Radial.leftShell m l)) ≤
+      qH (Radial.leftShell m k) (Radial.leftShell m l) + zT k l / m := by
+  simp only [Radial.leftShell,map_smul,zi,zz17]
+  change qU m l * (qU m k * _) ≤
+    qU m l * (qU m k * _) + _
   have hh := mul_le_mul_of_nonneg_left (pair_shell_left_le_free_add hB hb)
-    (mul_nonneg (shellWeight_nonneg hm k) (shellWeight_nonneg hm l))
-  have he := mul_le_mul_of_nonneg_left (shellWeight_product_bound hm k l)
+    (mul_nonneg (zn hm k) (zn hm l))
+  have he := mul_le_mul_of_nonneg_left (zh hm k l)
     (show 0 ≤ (k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2) by positivity)
   calc
-    _ = (shellWeight m k * shellWeight m l) * _ := by ring
-    _ ≤ (shellWeight m k * shellWeight m l) *
-        (coefficientPair (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2)) +
+    _ = (qU m k * qU m l) * _ := by ring
+    _ ≤ (qU m k * qU m l) *
+        (qH (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2)) +
           ((k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2))*(m : ℝ)^(k+l+1)) := hh
-    _ = shellWeight m l * (shellWeight m k *
-        coefficientPair (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2))) +
+    _ = qU m l * (qU m k *
+        qH (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2))) +
         ((k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2)) *
-          (shellWeight m k * shellWeight m l * (m : ℝ)^(k+l+1)) := by ring
-    _ ≤ shellWeight m l * (shellWeight m k *
-        coefficientPair (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2))) +
+          (qU m k * qU m l * (m : ℝ)^(k+l+1)) := by ring
+    _ ≤ qU m l * (qU m k *
+        qH (Radial.shell true (2*k+2)) (Radial.shell true (2*l+2))) +
         ((k+l+2 : ℝ)^2*(k+l+2 : ℝ)^(k+l+2)) * (2^(k+l)/(m : ℝ)) := add_le_add le_rfl he
-    _ = _ := by unfold leftConstant; ring
+    _ = _ := by unfold zT; ring
 
 theorem pair_leftShell_free_le {m : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
-    coefficientPair (Radial.leftShell m k) (Radial.leftShell m l) ≤ if k=l then 1 else 0 := by
+    qH (Radial.leftShell m k) (Radial.leftShell m l) ≤ if k=l then 1 else 0 := by
   classical
   by_cases h : k=l
   · subst l
@@ -7261,23 +7261,23 @@ theorem pair_leftShell_free_le {m : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
 
 theorem leftShell_nonneg {m : ℕ} (hm : 2 ≤ m) (k : ℕ) (g : FreeGroup (Fin m)) :
     0 ≤ Radial.leftShell m k g := by
-  change 0 ≤ shellWeight m k * Radial.shell true (2*k+2) g
-  apply mul_nonneg (shellWeight_nonneg hm k)
+  change 0 ≤ qU m k * Radial.shell true (2*k+2) g
+  apply mul_nonneg (zn hm k)
   rw [Radial.shell_apply]
   split_ifs <;> norm_num
 
 theorem pair_leftShell_push_nonneg {m B : ℕ} (hm : 2 ≤ m) (k l : ℕ) :
-    0 ≤ coefficientPair (pushCoefficients (prefixHom B m) (Radial.leftShell m k))
-      (pushCoefficients (prefixHom B m) (Radial.leftShell m l)) := by
+    0 ≤ qH (qG (prefixHom B m) (Radial.leftShell m k))
+      (qG (prefixHom B m) (Radial.leftShell m l)) := by
   apply coefficientPair_nonneg
-  · exact pushCoefficients_nonneg _ _ (leftShell_nonneg hm k)
-  · exact pushCoefficients_nonneg _ _ (leftShell_nonneg hm l)
+  · exact zp _ _ (leftShell_nonneg hm k)
+  · exact zp _ _ (leftShell_nonneg hm l)
 
-def partialConstant (N : ℕ) : ℝ := (N : ℝ)*∑ k ∈ Finset.range N, rightConstant k
-def inverseConstant (N : ℕ) : ℝ :=
-  (1/(N+1 : ℝ))^2*(N+1 : ℝ)*∑ k ∈ Finset.range (N+1), partialConstant (k+1)
-def residualConstant (N : ℕ) : ℝ :=
-  (1/(N+1 : ℝ))^2*∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), leftConstant k l
+def zl (N : ℕ) : ℝ := (N : ℝ)*∑ k ∈ Finset.range N, rightConstant k
+def zY (N : ℕ) : ℝ :=
+  (1/(N+1 : ℝ))^2*(N+1 : ℝ)*∑ k ∈ Finset.range (N+1), zl (k+1)
+def zN (N : ℕ) : ℝ :=
+  (1/(N+1 : ℝ))^2*∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), zT k l
 
 theorem neg_one_pow_sq (k : ℕ) : ((-1 : ℝ)^k)^2 = 1 := by
   rw [← pow_mul,Nat.mul_comm,pow_mul]
@@ -7285,12 +7285,12 @@ theorem neg_one_pow_sq (k : ℕ) : ((-1 : ℝ)^k)^2 = 1 := by
 
 theorem sqNorm_push_partial_le {m N B : ℕ} (hm : 2 ≤ m)
     (hB : m*(4*N+4) < B) (hb : 2 ≤ B) (j : ℕ) (hj : j ≤ N+1) :
-    coefficientSqNorm (pushCoefficients (prefixHom B m) (Radial.partialInverse m j)) ≤
-      partialConstant j / m := by
+    qF (qG (prefixHom B m) (Radial.partialInverse m j)) ≤
+      zl j / m := by
   rw [Radial.partialInverse,map_sum]
   calc
     _ ≤ ((Finset.range j).card : ℝ)*∑ k ∈ Finset.range j,
-        coefficientSqNorm (pushCoefficients (prefixHom B m) ((-1 : ℝ)^k • Radial.rightShell m k)) :=
+        qF (qG (prefixHom B m) ((-1 : ℝ)^k • Radial.rightShell m k)) :=
       zz0a _ _
     _ ≤ (j : ℝ)*∑ k ∈ Finset.range j, rightConstant k / m := by
       rw [Finset.card_range]
@@ -7301,31 +7301,31 @@ theorem sqNorm_push_partial_le {m N B : ℕ} (hm : 2 ≤ m)
       apply pair_rightShell_le hm _ hb
       have hkN : k ≤ N := by have := Finset.mem_range.mp hk; omega
       exact lt_of_le_of_lt (Nat.mul_le_mul_left m (by omega)) hB
-    _ = _ := by rw [← Finset.sum_div]; unfold partialConstant; ring
+    _ = _ := by rw [← Finset.sum_div]; unfold zl; ring
 
 theorem sqNorm_push_inverse_le {m N B : ℕ} (hm : 2 ≤ m)
     (hB : m*(4*N+4) < B) (hb : 2 ≤ B) :
-    coefficientSqNorm (pushCoefficients (prefixHom B m) (Radial.averagedInverse m N)) ≤
-      inverseConstant N / m := by
+    qF (qG (prefixHom B m) (Radial.averagedInverse m N)) ≤
+      zY N / m := by
   rw [Radial.averagedInverse,map_smul,zz00,map_sum]
   calc
     _ ≤ (1/(N+1 : ℝ))^2 * (((Finset.range (N+1)).card : ℝ)*∑ k ∈ Finset.range (N+1),
-        coefficientSqNorm (pushCoefficients (prefixHom B m) (Radial.partialInverse m (k+1)))) :=
+        qF (qG (prefixHom B m) (Radial.partialInverse m (k+1)))) :=
       mul_le_mul_of_nonneg_left (zz0a _ _) (sq_nonneg _)
-    _ ≤ (1/(N+1 : ℝ))^2 * ((N+1 : ℝ)*∑ k ∈ Finset.range (N+1), partialConstant (k+1)/m) := by
+    _ ≤ (1/(N+1 : ℝ))^2 * ((N+1 : ℝ)*∑ k ∈ Finset.range (N+1), zl (k+1)/m) := by
       simp only [Finset.card_range,Nat.cast_add,Nat.cast_one]
       apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       exact Finset.sum_le_sum (fun k hk => sqNorm_push_partial_le hm hB hb (k+1)
         (by have := Finset.mem_range.mp hk; omega))
-    _ = _ := by rw [← Finset.sum_div]; unfold inverseConstant; ring
+    _ = _ := by rw [← Finset.sum_div]; unfold zY; ring
 
 theorem signed_left_pair_le {m B k l : ℕ} (hm : 2 ≤ m)
     (hB : m*((2*k+2)+(2*l+2)) < B) (hb : 2 ≤ B) :
     (-1 : ℝ)^k * ((-1 : ℝ)^l *
-      coefficientPair (pushCoefficients (prefixHom B m) (Radial.leftShell m k))
-        (pushCoefficients (prefixHom B m) (Radial.leftShell m l))) ≤
-      (if k=l then (1 : ℝ) else 0) + leftConstant k l/m := by
+      qH (qG (prefixHom B m) (Radial.leftShell m k))
+        (qG (prefixHom B m) (Radial.leftShell m l))) ≤
+      (if k=l then (1 : ℝ) else 0) + zT k l/m := by
   have hsign : (-1 : ℝ)^k*(-1 : ℝ)^l ≤ 1 := by
     rw [← pow_add]
     rcases neg_one_pow_eq_or ℝ (k+l) with h | h <;> simp [h]
@@ -7337,15 +7337,15 @@ theorem signed_left_pair_le {m B k l : ℕ} (hm : 2 ≤ m)
 
 theorem sqNorm_signed_left_sum_le {m N B : ℕ} (hm : 2 ≤ m)
     (hB : m*(4*N+4) < B) (hb : 2 ≤ B) :
-    coefficientSqNorm (∑ k ∈ Finset.range (N+1), (-1 : ℝ)^k •
-      pushCoefficients (prefixHom B m) (Radial.leftShell m k)) ≤
-      (N+1 : ℝ) + (∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), leftConstant k l)/m := by
+    qF (∑ k ∈ Finset.range (N+1), (-1 : ℝ)^k •
+      qG (prefixHom B m) (Radial.leftShell m k)) ≤
+      (N+1 : ℝ) + (∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), zT k l)/m := by
   classical
   rw [← zz1c,coefficientPair_sum_left]
-  simp_rw [coefficientPair_sum_right,coefficientPair_smul_left,zz17]
+  simp_rw [coefficientPair_sum_right,zi,zz17]
   calc
     _ ≤ ∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1),
-        ((if k=l then (1 : ℝ) else 0) + leftConstant k l / m) := by
+        ((if k=l then (1 : ℝ) else 0) + zT k l / m) := by
       apply Finset.sum_le_sum
       intro k hk
       apply Finset.sum_le_sum
@@ -7368,37 +7368,37 @@ theorem sqNorm_signed_left_sum_le {m N B : ℕ} (hm : 2 ≤ m)
 
 theorem sqNorm_push_residual_le {m N B : ℕ} (hm : 2 ≤ m)
     (hB : m*(4*N+4) < B) (hb : 2 ≤ B) :
-    coefficientSqNorm (pushCoefficients (prefixHom B m)
+    qF (qG (prefixHom B m)
       (Radial.sumShift (Radial.averagedInverse m N) - Finsupp.single 1 1)) ≤
-      1/(N+1 : ℝ)+residualConstant N/m := by
+      1/(N+1 : ℝ)+zN N/m := by
   rw [Radial.sumShift_averagedInverse m N hm,map_smul,zz00,map_sum]
   simp_rw [map_smul]
   calc
     _ ≤ (1/(N+1 : ℝ))^2 * ((N+1 : ℝ) +
-        (∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), leftConstant k l)/m) :=
+        (∑ k ∈ Finset.range (N+1), ∑ l ∈ Finset.range (N+1), zT k l)/m) :=
       mul_le_mul_of_nonneg_left (sqNorm_signed_left_sum_le hm hB hb) (sq_nonneg _)
     _ = _ := by
-      unfold residualConstant
+      unfold zN
       have hN : (N+1 : ℝ) ≠ 0 := by positivity
       field_simp
 
 theorem exists_small_pushed_inverse (ε : ℝ) (hε : 0 < ε) :
     ∃ m B : ℕ, 2 ≤ m ∧ 2 ≤ B ∧ ∃ h : FreeGroup (Fin m) →₀ ℝ,
-      coefficientSqNorm (pushCoefficients (prefixHom B m) h) < ε ∧
-      coefficientSqNorm (pushCoefficients (prefixHom B m)
+      qF (qG (prefixHom B m) h) < ε ∧
+      qF (qG (prefixHom B m)
         (Radial.sumShift h-Finsupp.single 1 1)) < ε := by
   obtain ⟨N,hN⟩ := exists_nat_one_div_lt (by positivity : 0 < ε/2)
-  obtain ⟨m,hm⟩ := exists_nat_gt (max (2 : ℝ) (max (2*inverseConstant N/ε) (2*residualConstant N/ε)))
+  obtain ⟨m,hm⟩ := exists_nat_gt (max (2 : ℝ) (max (2*zY N/ε) (2*zN N/ε)))
   have hm2 : 2 ≤ m := by exact_mod_cast ((le_max_left _ _).trans_lt hm).le
   have hmp : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
-  have hmI : inverseConstant N/m < ε/2 := by
+  have hmI : zY N/m < ε/2 := by
     apply (div_lt_iff₀ hmp).mpr
-    have hh := (le_max_left (2*inverseConstant N/ε) _).trans_lt ((le_max_right _ _).trans_lt hm)
+    have hh := (le_max_left (2*zY N/ε) _).trans_lt ((le_max_right _ _).trans_lt hm)
     have hh' := (div_lt_iff₀ hε).mp hh
     nlinarith
-  have hmR : residualConstant N/m < ε/2 := by
+  have hmR : zN N/m < ε/2 := by
     apply (div_lt_iff₀ hmp).mpr
-    have hh := (le_max_right _ (2*residualConstant N/ε)).trans_lt ((le_max_right _ _).trans_lt hm)
+    have hh := (le_max_right _ (2*zN N/ε)).trans_lt ((le_max_right _ _).trans_lt hm)
     have hh' := (div_lt_iff₀ hε).mp hh
     nlinarith
   let B := m*(4*N+4)+2
@@ -7408,26 +7408,26 @@ theorem exists_small_pushed_inverse (ε : ℝ) (hε : 0 < ε) :
   · exact (sqNorm_push_inverse_le hm2 hB hb).trans_lt (hmI.trans (by linarith))
   · exact (sqNorm_push_residual_le hm2 hB hb).trans_lt (by linarith)
 
-def twoGenerator (b : Bool) : FreeGroup (Fin 2) := FreeGroup.of (if b then 0 else 1)
+def qr (b : Bool) : FreeGroup (Fin 2) := FreeGroup.of (if b then 0 else 1)
 
 def realizeSummand (b : Bool) : Multiplicative ℤ →* FreeGroup (Fin 2) where
-  toFun z := twoGenerator b ^ Multiplicative.toAdd z
+  toFun z := qr b ^ Multiplicative.toAdd z
   map_one' := zpow_zero _
   map_mul' z w := zpow_add _ (Multiplicative.toAdd z) (Multiplicative.toAdd w)
 
-def realize : SyllableGroup →* FreeGroup (Fin 2) := Monoid.CoprodI.lift realizeSummand
+def realize : qQ →* FreeGroup (Fin 2) := Monoid.CoprodI.lift realizeSummand
 
-@[simp] theorem realize_syllable (b : Bool) (z : ℤ) : realize (syllable b z) = twoGenerator b ^ z := by
-  simp [realize,syllable,realizeSummand]
+@[simp] theorem realize_syllable (b : Bool) (z : ℤ) : realize (qa b z) = qr b ^ z := by
+  simp [realize,qa,realizeSummand]
 
-def syllabify : FreeGroup (Fin 2) →* SyllableGroup :=
-  FreeGroup.lift (fun i => if i = 0 then syllable true 1 else syllable false 1)
+def syllabify : FreeGroup (Fin 2) →* qQ :=
+  FreeGroup.lift (fun i => if i = 0 then qa true 1 else qa false 1)
 
-@[simp] theorem syllabify_generator (b : Bool) : syllabify (twoGenerator b) = syllable b 1 := by
-  cases b <;> simp [syllabify,twoGenerator]
+@[simp] theorem syllabify_generator (b : Bool) : syllabify (qr b) = qa b 1 := by
+  cases b <;> simp [syllabify,qr]
 
-@[simp] theorem syllable_zpow (b : Bool) (z : ℤ) : (syllable b 1)^z = syllable b z := by
-  unfold syllable
+@[simp] theorem syllable_zpow (b : Bool) (z : ℤ) : (qa b 1)^z = qa b z := by
+  unfold qa
   rw [← map_zpow]
   congr 1
   change Multiplicative.ofAdd (z • (1 : ℤ)) = Multiplicative.ofAdd z
@@ -7438,7 +7438,7 @@ theorem syllabify_realize : syllabify.comp realize = MonoidHom.id _ := by
   intro b
   apply DFunLike.ext
   intro z
-  change syllabify (realize (syllable b (Multiplicative.toAdd z))) = syllable b (Multiplicative.toAdd z)
+  change syllabify (realize (qa b (Multiplicative.toAdd z))) = qa b (Multiplicative.toAdd z)
   rw [realize_syllable,map_zpow,syllabify_generator,syllable_zpow]
 
 theorem realize_injective : Function.Injective realize := by
@@ -7450,27 +7450,27 @@ end RankTwo
 
 theorem pushCoefficients_comp {G : Type uG} {H : Type uH} {K : Type uK} [Group G] [Group H] [Group K]
     (f : G →* H) (g : H →* K) (h : G →₀ ℝ) :
-    pushCoefficients (g.comp f) h = pushCoefficients g (pushCoefficients f h) := by
+    qG (g.comp f) h = qG g (qG f h) := by
   induction h using Finsupp.induction_linear with
   | zero => simp
   | add h k ih ik => simp only [map_add,ih,ik]
   | single a c => simp
 
 theorem coefficientSqNorm_shift {G : Type uG} [Group G] (g : G) (h : Coeff G) :
-    coefficientSqNorm (coefficientShift g h) = coefficientSqNorm h := by
-  rw [coefficientShift,Finsupp.domCongr_apply,Finsupp.equivMapDomain_eq_mapDomain]
+    qF (qK g h) = qF h := by
+  rw [qK,Finsupp.domCongr_apply,Finsupp.equivMapDomain_eq_mapDomain]
   exact Finsupp.sum_mapDomain_index_inj (Equiv.mulLeft g).injective
 
 theorem freeCocycle_zpow_of_zero {ι : Type uι} (h : ι → Coeff (FreeGroup ι))
-    (g : FreeGroup ι) (hg : freeCocycle h g = 0) (k : ℤ) : freeCocycle h (g^k) = 0 := by
+    (g : FreeGroup ι) (hg : qN h g = 0) (k : ℤ) : qN h (g^k) = 0 := by
   cases k with
   | ofNat k => simpa using zz0s h g hg k
   | negSucc k => simp only [zpow_negSucc,freeCocycle_inv,zz0s h g hg,map_zero,neg_zero]
 
 namespace RankTwo
 
-def concretePrefix (B j : ℕ) : FreeGroup (Fin 2) := realize (segment (runExponent B) 0 j)
-def concreteWord (B m : ℕ) : FreeGroup (Fin 2) := concretePrefix B (m+1) * twoGenerator true
+def concretePrefix (B j : ℕ) : FreeGroup (Fin 2) := realize (segment (qt B) 0 j)
+def concreteWord (B m : ℕ) : FreeGroup (Fin 2) := concretePrefix B (m+1) * qr true
 
 def concretePrefixHom (B m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin 2) :=
   realize.comp (prefixHom B m)
@@ -7482,91 +7482,91 @@ def concretePrefixHom (B m : ℕ) : FreeGroup (Fin m) →* FreeGroup (Fin 2) :=
 @[simp] theorem concretePrefix_zero (B : ℕ) : concretePrefix B 0 = 1 := by simp [concretePrefix]
 @[simp] theorem concretePrefix_succ (B j : ℕ) :
     concretePrefix B (j+1) = concretePrefix B j *
-      (twoGenerator true * (twoGenerator false)^(runExponent B j)) := by
+      (qr true * (qr false)^(qt B j)) := by
   simp only [concretePrefix,segment_succ,Nat.zero_add,map_mul,piece,realize_syllable,zpow_one]
 
-theorem cocycle_twoGenerator_true (h : Coeff (FreeGroup (Fin 2))) :
-    freeCocycle (firstCoefficients h) (twoGenerator true) = h := by
-  simp [twoGenerator,firstCoefficients]
+theorem zj (h : Coeff (FreeGroup (Fin 2))) :
+    qN (qL h) (qr true) = h := by
+  simp [qr,qL]
 
 theorem cocycle_twoGenerator_false (h : Coeff (FreeGroup (Fin 2))) :
-    freeCocycle (firstCoefficients h) (twoGenerator false) = 0 := by
-  simp [twoGenerator,firstCoefficients]
+    qN (qL h) (qr false) = 0 := by
+  simp [qr,qL]
 
 theorem cocycle_concretePrefix (B m : ℕ) (h : Coeff (FreeGroup (Fin 2))) :
-    freeCocycle (firstCoefficients h) (concretePrefix B m) =
-      ∑ j ∈ Finset.range m, coefficientShift (concretePrefix B j) h := by
+    qN (qL h) (concretePrefix B m) =
+      ∑ j ∈ Finset.range m, qK (concretePrefix B j) h := by
   induction m with
   | zero => simp
   | succ m ih =>
     rw [concretePrefix_succ,zz05,zz05,
-      cocycle_twoGenerator_true,freeCocycle_zpow_of_zero _ _ (cocycle_twoGenerator_false h)]
+      zj,freeCocycle_zpow_of_zero _ _ (cocycle_twoGenerator_false h)]
     simp only [map_zero,add_zero,ih,Finset.sum_range_succ]
 
 theorem cocycle_concreteWord (B m : ℕ) (h : Coeff (FreeGroup (Fin 2))) :
-    freeCocycle (firstCoefficients h) (concreteWord B m) =
-      h + coefficientShift (concretePrefix B 1) h +
-        ∑ i : Fin m, coefficientShift (concretePrefix B (i.val+2)) h := by
-  rw [concreteWord,zz05,cocycle_concretePrefix,cocycle_twoGenerator_true,
+    qN (qL h) (concreteWord B m) =
+      h + qK (concretePrefix B 1) h +
+        ∑ i : Fin m, qK (concretePrefix B (i.val+2)) h := by
+  rw [concreteWord,zz05,cocycle_concretePrefix,zj,
     ← Finset.sum_range_succ]
   rw [Finset.sum_range_succ',Finset.sum_range_succ']
   simp only [concretePrefix_zero,zz1b,Nat.zero_add]
-  rw [Fin.sum_univ_eq_sum_range (fun k : ℕ => coefficientShift (concretePrefix B (k+2)) h)]
+  rw [Fin.sum_univ_eq_sum_range (fun k : ℕ => qK (concretePrefix B (k+2)) h)]
   simpa only [Nat.add_assoc,Nat.one_add] using (by abel :
-    (∑ j ∈ Finset.range m, coefficientShift (concretePrefix B (j+1+1)) h) +
-        coefficientShift (concretePrefix B 1) h + h =
-      h + coefficientShift (concretePrefix B 1) h +
-        (∑ j ∈ Finset.range m, coefficientShift (concretePrefix B (j+2)) h))
+    (∑ j ∈ Finset.range m, qK (concretePrefix B (j+1+1)) h) +
+        qK (concretePrefix B 1) h + h =
+      h + qK (concretePrefix B 1) h +
+        (∑ j ∈ Finset.range m, qK (concretePrefix B (j+2)) h))
 
 theorem push_sumShift (B m : ℕ) (h : FreeGroup (Fin m) →₀ ℝ) :
-    pushCoefficients (concretePrefixHom B m) (Radial.sumShift h) =
-      ∑ i : Fin m, coefficientShift (concretePrefix B (i.val+2))
-        (pushCoefficients (concretePrefixHom B m) h) := by
+    qG (concretePrefixHom B m) (Radial.sumShift h) =
+      ∑ i : Fin m, qK (concretePrefix B (i.val+2))
+        (qG (concretePrefixHom B m) h) := by
   rw [Radial.sumShift_apply,map_sum]
-  simp only [pushCoefficients_shift,concretePrefixHom_of]
+  simp only [zu,concretePrefixHom_of]
 
 theorem rank_two_cocycle_identity (B m : ℕ) (h : FreeGroup (Fin m) →₀ ℝ) :
-    freeCocycle (firstCoefficients (pushCoefficients (concretePrefixHom B m) h)) (concreteWord B m) =
-      pushCoefficients (concretePrefixHom B m) h +
-        coefficientShift (concretePrefix B 1) (pushCoefficients (concretePrefixHom B m) h) +
-        pushCoefficients (concretePrefixHom B m) (Radial.sumShift h) := by
+    qN (qL (qG (concretePrefixHom B m) h)) (concreteWord B m) =
+      qG (concretePrefixHom B m) h +
+        qK (concretePrefix B 1) (qG (concretePrefixHom B m) h) +
+        qG (concretePrefixHom B m) (Radial.sumShift h) := by
   rw [cocycle_concreteWord,push_sumShift]
 
 theorem sqNorm_concrete_push (B m : ℕ) (h : FreeGroup (Fin m) →₀ ℝ) :
-    coefficientSqNorm (pushCoefficients (concretePrefixHom B m) h) =
-      coefficientSqNorm (pushCoefficients (prefixHom B m) h) := by
+    qF (qG (concretePrefixHom B m) h) =
+      qF (qG (prefixHom B m) h) := by
   rw [concretePrefixHom,pushCoefficients_comp,zz0p realize realize_injective]
 
 end RankTwo
 
 theorem smallCocycleTwo (η : ℝ) (hη : 0 < η) :
     ∃ (w : FreeGroup (Fin 2)) (h : Coeff (FreeGroup (Fin 2))),
-      coefficientNorm h < η ∧
-        coefficientNorm (freeCocycle (firstCoefficients h) w-Finsupp.single 1 1) < η := by
+      qg h < η ∧
+        qg (qN (qL h) w-Finsupp.single 1 1) < η := by
   obtain ⟨m,B,_hm,_hB,h,hh,hr⟩ := RankTwo.exists_small_pushed_inverse (η^2/16) (by positivity)
   let f := RankTwo.concretePrefixHom B m
-  let h₂ := pushCoefficients f h
-  have hsmall : coefficientSqNorm h₂ < η^2/16 := by
+  let h₂ := qG f h
+  have hsmall : qF h₂ < η^2/16 := by
     simpa only [h₂,f,RankTwo.sqNorm_concrete_push] using hh
-  have hrsmall : coefficientSqNorm (pushCoefficients f (Radial.sumShift h-Finsupp.single 1 1)) < η^2/16 := by
+  have hrsmall : qF (qG f (Radial.sumShift h-Finsupp.single 1 1)) < η^2/16 := by
     simpa only [f,RankTwo.sqNorm_concrete_push] using hr
   refine ⟨RankTwo.concreteWord B m,h₂,?_,?_⟩
   · apply (Real.sqrt_lt' hη).mpr
     exact hsmall.trans (by nlinarith [sq_pos_of_pos hη])
   · apply (Real.sqrt_lt' hη).mpr
-    change coefficientSqNorm (freeCocycle (firstCoefficients h₂) (RankTwo.concreteWord B m)-_) < η^2
-    have hid : freeCocycle (firstCoefficients h₂) (RankTwo.concreteWord B m)-Finsupp.single 1 1 =
-        (h₂+coefficientShift (RankTwo.concretePrefix B 1) h₂) +
-          pushCoefficients f (Radial.sumShift h-Finsupp.single 1 1) := by
+    change qF (qN (qL h₂) (RankTwo.concreteWord B m)-_) < η^2
+    have hid : qN (qL h₂) (RankTwo.concreteWord B m)-Finsupp.single 1 1 =
+        (h₂+qK (RankTwo.concretePrefix B 1) h₂) +
+          qG f (Radial.sumShift h-Finsupp.single 1 1) := by
       dsimp only [h₂,f]
       rw [RankTwo.rank_two_cocycle_identity,map_sub]
       simp only [zz0r,map_one]
       abel
     rw [hid]
     have hshift := coefficientSqNorm_shift (RankTwo.concretePrefix B 1) h₂
-    have hsum := zz0n h₂ (coefficientShift (RankTwo.concretePrefix B 1) h₂)
-    have htot := zz0n (h₂+coefficientShift (RankTwo.concretePrefix B 1) h₂)
-      (pushCoefficients f (Radial.sumShift h-Finsupp.single 1 1))
+    have hsum := zz0n h₂ (qK (RankTwo.concretePrefix B 1) h₂)
+    have htot := zz0n (h₂+qK (RankTwo.concretePrefix B 1) h₂)
+      (qG f (Radial.sumShift h-Finsupp.single 1 1))
     nlinarith
 
 end FreeGroupFactorMain
@@ -7592,39 +7592,39 @@ open scoped Classical
 open UnitaryEvaluation
 theorem one_step_of_coefficient_estimate (n : ℕ)
     (hc : ∀ η : ℝ, 0 < η → ∃ (w : FreeGroup (Fin n)) (h : Coeff (FreeGroup (Fin n))),
-      coefficientNorm h < η ∧
-        coefficientNorm (freeCocycle (firstCoefficients h) w-Finsupp.single 1 1) < η) {ε : ℝ} (hε : 0 < ε) :
+      qg h < η ∧
+        qg (qN (qL h) w-Finsupp.single 1 1) < η) {ε : ℝ} (hε : 0 < ε) :
     ∃ α : groupVonNeumann (FreeGroup (Option (Fin n))) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option (Fin n))),
-      (∀ T, canonicalTrace (α T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin n))))
-        (groupUltraweakTopology (FreeGroup (Option (Fin n)))) α ∧
+      (∀ T, qB (α T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option (Fin n))))
+        (qE (FreeGroup (Option (Fin n)))) α ∧
       ∃ w : FreeGroup (Fin n),
-        (∀ j : Fin n, ‖α (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ < ε) ∧
-        twoNorm (α (groupUnitary (FreeGroup.map Option.some w)) - groupUnitary (FreeGroup.of none)) < ε := by
+        (∀ j : Fin n, ‖α (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ < ε) ∧
+        twoNorm (α (qD (FreeGroup.map Option.some w)) - qD (FreeGroup.of none)) < ε := by
   obtain ⟨l,hl0,hlS,hln,z,hze⟩ := haar_centered_laurent (G := FreeGroup (Option (Fin n)))
-    (generatorUnitary (none : Option (Fin n))) (generator_haar (none : Option (Fin n))) (half_pos hε)
+    (qC (none : Option (Fin n))) (generator_haar (none : Option (Fin n))) (half_pos hε)
   rw [← laurentValue_eq_value] at hlS hln hze
   obtain ⟨w,h,hh,hw⟩ := hc ((ε/2)/(3*(2*(Real.pi+1)))) (by positivity)
   exact one_step_from_laurent n hε l hl0 hlS hln z hze w h hh hw
 
 theorem one_step_two {ε : ℝ} (hε : 0 < ε) :
     ∃ α : groupVonNeumann (FreeGroup (Option (Fin 2))) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option (Fin 2))),
-      (∀ T, canonicalTrace (α T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin 2))))
-        (groupUltraweakTopology (FreeGroup (Option (Fin 2)))) α ∧
+      (∀ T, qB (α T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option (Fin 2))))
+        (qE (FreeGroup (Option (Fin 2)))) α ∧
       ∃ w : FreeGroup (Fin 2),
-        (∀ j : Fin 2, ‖α (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ < ε) ∧
-        twoNorm (α (groupUnitary (FreeGroup.map Option.some w)) - groupUnitary (FreeGroup.of none)) < ε :=
+        (∀ j : Fin 2, ‖α (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ < ε) ∧
+        twoNorm (α (qD (FreeGroup.map Option.some w)) - qD (FreeGroup.of none)) < ε :=
   one_step_of_coefficient_estimate 2 smallCocycleTwo hε
 
 theorem one_step_ge_two (n : ℕ) (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε) :
     ∃ α : groupVonNeumann (FreeGroup (Option (Fin n))) ≃⋆ₐ[ℂ] groupVonNeumann (FreeGroup (Option (Fin n))),
-      (∀ T, canonicalTrace (α T) = canonicalTrace T) ∧
-      @Continuous _ _ (groupUltraweakTopology (FreeGroup (Option (Fin n))))
-        (groupUltraweakTopology (FreeGroup (Option (Fin n)))) α ∧
+      (∀ T, qB (α T) = qB T) ∧
+      @Continuous _ _ (qE (FreeGroup (Option (Fin n))))
+        (qE (FreeGroup (Option (Fin n)))) α ∧
       ∃ w : FreeGroup (Fin n),
-        (∀ j : Fin n, ‖α (groupUnitary (FreeGroup.of (some j))) - groupUnitary (FreeGroup.of (some j))‖ < ε) ∧
-        twoNorm (α (groupUnitary (FreeGroup.map Option.some w)) - groupUnitary (FreeGroup.of none)) < ε := by
+        (∀ j : Fin n, ‖α (qD (FreeGroup.of (some j))) - qD (FreeGroup.of (some j))‖ < ε) ∧
+        twoNorm (α (qD (FreeGroup.map Option.some w)) - qD (FreeGroup.of none)) < ε := by
   by_cases h : n = 2
   · subst n
     exact one_step_two hε
@@ -7634,17 +7634,17 @@ namespace Generation
 
 theorem orbit_step_ge_two (n : ℕ) (hn : 2 ≤ n)
     (Φ : Ambient n ≃⋆ₐ[ℂ] Ambient n)
-    (ht : ∀ T, canonicalTrace (Φ T) = canonicalTrace T) {θ : ℝ} (hθ : 0 < θ) :
-    ∃ V ∈ orbit n, dist V (mapTuple Φ (initial n)) < θ ∧
+    (ht : ∀ T, qB (Φ T) = qB T) {θ : ℝ} (hθ : 0 < θ) :
+    ∃ V ∈ orbit n, dist V (qz Φ (initial n)) < θ ∧
       ∃ w : FreeGroup (Fin n), ∀ j : Option (Fin n),
         twoNorm ((wordTuple V (fun j => j.elim w FreeGroup.of) j : Ambient n) -
-          (mapTuple Φ generatorUnitary j : Ambient n)) < θ := by
+          (qz Φ qC j : Ambient n)) < θ := by
   obtain ⟨α,hαt,_hαn,w,hgen,hword⟩ := one_step_ge_two n hn hθ
-  let V : Tuple n := mapTuple (α.trans Φ) (initial n)
-  have hdist : dist V (mapTuple Φ (initial n)) < θ := by
+  let V : Tuple n := qz (α.trans Φ) (initial n)
+  have hdist : dist V (qz Φ (initial n)) < θ := by
     apply (dist_pi_lt_iff hθ).mpr
     intro j
-    change dist (Φ (α (groupUnitary (FreeGroup.of (some j))))) (Φ (groupUnitary (FreeGroup.of (some j)))) < θ
+    change dist (Φ (α (qD (FreeGroup.of (some j))))) (Φ (qD (FreeGroup.of (some j)))) < θ
     have hnorm (T : Ambient n) : ‖Φ T‖ = ‖T‖ :=
       NonUnitalStarAlgHom.norm_map Φ.toStarAlgHom Φ.injective T
     rw [dist_eq_norm, ← map_sub, hnorm]
@@ -7655,14 +7655,14 @@ theorem orbit_step_ge_two (n : ℕ) (hn : 2 ≤ n)
   · intro j
     cases j with
     | none =>
-      change twoNorm (word V w-Φ (groupUnitary (FreeGroup.of none))) < θ
-      rw [show V = mapTuple (α.trans Φ) (initial n) from rfl,word_mapTuple,
+      change twoNorm (word V w-Φ (qD (FreeGroup.of none))) < θ
+      rw [show V = qz (α.trans Φ) (initial n) from rfl,word_mapTuple,
         word_initial,StarAlgEquiv.trans_apply,← map_sub,twoNorm_iso Φ ht]
       exact hword
     | some j =>
-      change twoNorm ((V j : Ambient n)-Φ (groupUnitary (FreeGroup.of (some j)))) < θ
+      change twoNorm ((V j : Ambient n)-Φ (qD (FreeGroup.of (some j)))) < θ
       have hj := (dist_pi_lt_iff hθ).mp hdist j
-      change dist (V j : Ambient n) (Φ (groupUnitary (FreeGroup.of (some j)))) < θ at hj
+      change dist (V j : Ambient n) (Φ (qD (FreeGroup.of (some j)))) < θ at hj
       rw [dist_eq_norm] at hj
       exact (twoNorm_le_norm _).trans_lt hj
 
@@ -7673,23 +7673,23 @@ theorem orbit_local_approximation_ge_two (n : ℕ) (hn : 2 ≤ n)
       dist (groupL2 (poly V p)) (lp.single 2 g (1 : ℂ)) < ε := by
   classical
   obtain ⟨Φ,ht,rfl⟩ := hU
-  obtain ⟨p,hp⟩ := automorphism_poly_dense Φ ht (groupUnitary g) (half_pos hε)
+  obtain ⟨p,hp⟩ := automorphism_poly_dense Φ ht (qD g) (half_pos hε)
   obtain ⟨K,hK,hbound⟩ := poly_twoNorm_bound (G := FreeGroup (Option (Fin n))) p
   let θ := min δ (ε/(2*(K+1)))
   have hθ : 0 < θ := lt_min hδ (div_pos hε (by positivity))
   obtain ⟨V,hV,hd,w,hw⟩ := orbit_step_ge_two n hn Φ ht hθ
   refine ⟨V,hV,hd.trans_le (min_le_left _ _),substitute (fun j => j.elim w FreeGroup.of) p,?_⟩
-  have hb := hbound (wordTuple V (fun j => j.elim w FreeGroup.of)) (mapTuple Φ generatorUnitary)
+  have hb := hbound (wordTuple V (fun j => j.elim w FreeGroup.of)) (qz Φ qC)
     θ hθ.le (fun j => (hw j).le)
   have hθe : θ*(2*(K+1)) ≤ ε :=
     (le_div_iff₀ (by positivity : 0 < 2*(K+1))).mp (min_le_right _ _)
   have hKe : K*θ < ε/2 := by nlinarith
   rw [dist_eq_norm,← zz0h g,← map_sub]
-  change twoNorm (poly V (substitute (fun j => j.elim w FreeGroup.of) p)-groupUnitary g) < ε
+  change twoNorm (poly V (substitute (fun j => j.elim w FreeGroup.of) p)-qD g) < ε
   rw [poly_substitute]
-  have he : poly (wordTuple V (fun j => j.elim w FreeGroup.of)) p-groupUnitary g =
-      (poly (wordTuple V (fun j => j.elim w FreeGroup.of)) p-poly (mapTuple Φ generatorUnitary) p)+
-      (poly (mapTuple Φ generatorUnitary) p-groupUnitary g) := by abel
+  have he : poly (wordTuple V (fun j => j.elim w FreeGroup.of)) p-qD g =
+      (poly (wordTuple V (fun j => j.elim w FreeGroup.of)) p-poly (qz Φ qC) p)+
+      (poly (qz Φ qC) p-qD g) := by abel
   rw [he]
   exact (twoNorm_add_le _ _).trans_lt (by linarith)
 
@@ -7699,7 +7699,7 @@ open Generation
 
 theorem generating_haar_tuple_ge_two (n : ℕ) (hn : 2 ≤ n) :
     ∃ U : Tuple n,
-      (∀ g : FreeGroup (Fin n), canonicalTrace (word U g) = if g = 1 then 1 else 0) ∧
+      (∀ g : FreeGroup (Fin n), qB (word U g) = if g = 1 then 1 else 0) ∧
       ⊤ ≤ (Submodule.span ℂ (Set.range (fun g => groupL2 (word U g)))).topologicalClosure := by
   classical
   obtain ⟨U,hU,happrox⟩ := baire_local_approximation (orbit n) (orbit_nonempty n)
@@ -7709,7 +7709,7 @@ theorem generating_haar_tuple_ge_two (n : ℕ) (hn : 2 ≤ n) :
   exact ⟨U,closure_orbit_trace n U hU,total_of_poly_approx U happrox⟩
 
 theorem rank_step_option_ge_two (n : ℕ) (hn : 2 ≤ n) :
-    HasNormalTracialIso (FreeGroupRank n) (FreeGroup (Option (Fin n))) := by
+    qb (qq n) (FreeGroup (Option (Fin n))) := by
   classical
   obtain ⟨U,htrace,htotal⟩ := generating_haar_tuple_ge_two n hn
   apply zz0o (word U)
@@ -7719,10 +7719,10 @@ theorem rank_step_option_ge_two (n : ℕ) (hn : 2 ≤ n) :
   · exact htotal
 
 theorem rank_step_ge_two (n : ℕ) (hn : 2 ≤ n) :
-    HasNormalTracialIso (FreeGroupRank n) (FreeGroupRank (n+1)) :=
+    qb (qq n) (qq (n+1)) :=
   (rank_step_option_ge_two n hn).trans (normalTracialIso_of_groupEquiv (optionRankEquiv n))
 
-theorem rankTwo : HasNormalTracialIso (FreeGroupRank 2) (FreeGroupRank 3) :=
+theorem rankTwo : qb (qq 2) (qq 3) :=
   rank_step_ge_two 2 le_rfl
 
 end
@@ -7809,7 +7809,7 @@ theorem inv_mul_length (a b : FreeGroup X) :
 lemma wtd_nil_left (v : List X) : wtd [] v = v.length := by cases v <;> rfl
 lemma wtd_nil_right (u : List X) : wtd u [] = u.length := by cases u <;> rfl
 lemma zz0v (a : X) (u v : List X) : wtd (a :: u) (a :: v) = wtd u v := by simp [wtd]
-lemma wtd_cons_ne {a b : X} (h : a ≠ b) (u v : List X) :
+lemma zE {a b : X} (h : a ≠ b) (u v : List X) :
     wtd (a :: u) (b :: v) = u.length + v.length + 2 := by simp [wtd, h]
 
 lemma wtd_le (u v : List X) : wtd u v ≤ u.length + v.length := by
@@ -7821,7 +7821,7 @@ lemma wtd_le (u v : List X) : wtd u v ≤ u.length + v.length := by
     | cons b v =>
       by_cases h : a = b
       · subst h; rw [zz0v]; have := ih v; simp only [List.length_cons]; omega
-      · rw [wtd_cons_ne h]; simp only [List.length_cons]; omega
+      · rw [zE h]; simp only [List.length_cons]; omega
 
 /-- The four-point condition (δ = 0) for the prefix-tree metric, with one point at the root. -/
 lemma wtd_three (A B D : List X) :
@@ -7853,17 +7853,17 @@ lemma wtd_three (A B D : List X) :
             rw [zz0v, zz0v, zz0v]
             have := ih B D
             omega
-          · rw [zz0v, wtd_cons_ne had, wtd_cons_ne had]
+          · rw [zz0v, zE had, zE had]
             omega
         · by_cases had : a = d
           · subst had
-            rw [wtd_cons_ne hab, zz0v, wtd_cons_ne (Ne.symm hab)]
+            rw [zE hab, zz0v, zE (Ne.symm hab)]
             omega
           · by_cases hbd : b = d
             · subst hbd
-              rw [wtd_cons_ne hab, zz0v, wtd_cons_ne had]
+              rw [zE hab, zz0v, zE had]
               omega
-            · rw [wtd_cons_ne hab, wtd_cons_ne hbd, wtd_cons_ne had]
+            · rw [zE hab, zE hbd, zE had]
               omega
 
 end TreeDistance
@@ -8003,9 +8003,9 @@ theorem vonNeumann_eq (G : Type) [Group G] :
     zz03]
   constructor
   · intro h g
-    exact (h (rightRegular g) ⟨g, fun f x => zz06 g f x⟩).1
+    exact (h (qR g) ⟨g, fun f x => zz06 g f x⟩).1
   · rintro h R ⟨g, hg⟩
-    have hR : R = rightRegular g := by
+    have hR : R = qR g := by
       ext f x
       rw [hg, zz06]
     subst hR

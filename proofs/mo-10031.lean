@@ -303,13 +303,13 @@ private theorem chains_link {C : Set (Set Point)} {a : Set Point} (ha : a ∈ C)
           exact ((hmem b hb).2.imp le_of_lt le_of_lt).symm
         · exact hchain b hb c hc
 
-private def comparability {α : Type*} [PartialOrder α] (C : Set α) : SimpleGraph C where
+private def qJ {α : Type*} [PartialOrder α] (C : Set α) : SimpleGraph C where
   Adj a b := a.val < b.val ∨ b.val < a.val
   symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨fun _ h => h.elim (lt_irrefl _) (lt_irrefl _)⟩
 
 private def comparabilityDeletionIso (C : Set (Set Point)) (a : C) :
-    SimpleGraph.Iso (comparability (C \ {a.val})) ((comparability C).induce {a}ᶜ) where
+    SimpleGraph.Iso (qJ (C \ {a.val})) ((qJ C).induce {a}ᶜ) where
   toFun b := ⟨⟨b.val, b.prop.1⟩, fun he => b.prop.2 (congrArg Subtype.val he)⟩
   invFun b := ⟨b.val.val, b.val.prop, fun he => b.prop (Subtype.ext he)⟩
   left_inv _ := rfl
@@ -317,7 +317,7 @@ private def comparabilityDeletionIso (C : Set (Set Point)) (a : C) :
   map_rel_iff' := Iff.rfl
 
 private theorem tree_collapsible (C : Set (Set Point)) (hfin : C.Finite)
-    (htree : (comparability C).IsTree) : Collapsible (barycentricSimplices C) := by
+    (htree : (qJ C).IsTree) : Collapsible (barycentricSimplices C) := by
   induction C using WellFounded.induction (measure (fun C : Set (Set Point) => C.ncard)).wf with
   | h C ih =>
     letI : Fintype C := hfin.fintype
@@ -340,7 +340,7 @@ private theorem tree_collapsible (C : Set (Set Point)) (hfin : C.Finite)
         exact ⟨b.val, .refl⟩
       have hsteps := collapse_vertex _ _ has hvertex
       rw [chains_deletion] at hsteps
-      have htree' : (comparability (C \ {a.val})).IsTree :=
+      have htree' : (qJ (C \ {a.val})).IsTree :=
         (comparabilityDeletionIso C a).isTree_iff.mpr
           ⟨htree.connected.induce_compl_singleton_of_degree_eq_one hdeg,
             htree.isAcyclic.induce _⟩
@@ -378,11 +378,11 @@ private theorem universal_cell_collapsible (C : Set (Set Point)) (hfin : C.Finit
           exact (hcmp b (hs.2.1 b hb)).symm
         · exact hs.2.2 b hb c hc
 
-private def laterLink {α : Type*} [PartialOrder α] (C : Set α) (rank : α → ℕ) (a : α) : Set α :=
+private def qu {α : Type*} [PartialOrder α] (C : Set α) (rank : α → ℕ) (a : α) : Set α :=
   {b ∈ comparableCells C a | rank a < rank b}
 
 private def TreeOrCone {α : Type*} [PartialOrder α] (D : Set α) : Prop :=
-  (comparability D).IsTree ∨ ∃ a ∈ D, ∀ b ∈ D, a ≤ b ∨ b ≤ a
+  (qJ D).IsTree ∨ ∃ a ∈ D, ∀ b ∈ D, a ≤ b ∨ b ≤ a
 
 private theorem preconnected_closed_cover {E : Type*} [TopologicalSpace E]
     {U L R : Set E} (hU : IsPreconnected U) (hL : IsClosed L) (hR : IsClosed R)
@@ -400,30 +400,30 @@ private theorem preconnected_closed_cover {E : Type*} [TopologicalSpace E]
     ⟨y, hy, hyL⟩ ⟨x, hx, hdis hx hxL⟩
   exact (hcov hz).elim hzL hzR
 
-private def minimumRegion {I E : Type*} (f : I → E → ℝ) (i : I) : Set E :=
+private def qi {I E : Type*} (f : I → E → ℝ) (i : I) : Set E :=
   {w | ∀ j, f i w ≤ f j w}
 
-private def minimumCells {I E : Type*} (U : Set E) (f : I → E → ℝ) : Set (Set I) :=
-  {S | ∃ w ∈ U, S = {i | w ∈ minimumRegion f i}}
+private def zQ {I E : Type*} (U : Set E) (f : I → E → ℝ) : Set (Set I) :=
+  {S | ∃ w ∈ U, S = {i | w ∈ qi f i}}
 
-private theorem minimum_region_closed {I E : Type*} [TopologicalSpace E]
+private theorem zt {I E : Type*} [TopologicalSpace E]
     (f : I → E → ℝ) (hf : ∀ i, Continuous (f i)) (i : I) :
-    IsClosed (minimumRegion f i) := by
-  rw [show minimumRegion f i = ⋂ j, {w | f i w ≤ f j w} by ext w; simp [minimumRegion]]
+    IsClosed (qi f i) := by
+  rw [show qi f i = ⋂ j, {w | f i w ≤ f j w} by ext w; simp [qi]]
   exact isClosed_iInter fun j => isClosed_le (hf i) (hf j)
 
-private theorem minimum_set_nonempty {I E : Type*} [Finite I] [Nonempty I]
-    (f : I → E → ℝ) (w : E) : ({i | w ∈ minimumRegion f i} : Set I).Nonempty := by
+private theorem zH {I E : Type*} [Finite I] [Nonempty I]
+    (f : I → E → ℝ) (w : E) : ({i | w ∈ qi f i} : Set I).Nonempty := by
   obtain ⟨i, _, hi⟩ := Set.exists_min_image Set.univ (fun i => f i w)
     (Set.toFinite _) Set.univ_nonempty
   exact ⟨i, fun j => hi j (Set.mem_univ _)⟩
 
 private theorem minimum_cells_connected {I E : Type*} [Finite I] [Nonempty I]
     [TopologicalSpace E] (U : Set E) (f : I → E → ℝ) (hU : IsPreconnected U)
-    (hf : ∀ i, Continuous (f i)) (h1 : ∀ i : I, {i} ∈ minimumCells U f) :
-    (comparability (minimumCells U f)).Connected := by
-  let C := minimumCells U f
-  let G := comparability C
+    (hf : ∀ i, Continuous (f i)) (h1 : ∀ i : I, {i} ∈ zQ U f) :
+    (qJ (zQ U f)).Connected := by
+  let C := zQ U f
+  let G := qJ C
   let one (i : I) : C := ⟨{i}, h1 i⟩
   letI : Nonempty C := ⟨one (Classical.choice inferInstance)⟩
   have hreach (S : C) (i : I) (hi : i ∈ S.val) : G.Reachable (one i) S := by
@@ -433,35 +433,35 @@ private theorem minimum_cells_connected {I E : Type*} [Finite I] [Nonempty I]
     · exact SimpleGraph.Adj.reachable (show G.Adj (one i) S from Or.inl hlt)
   have hs (i j : I) : G.Reachable (one i) (one j) := by
     let B := {k | G.Reachable (one i) (one k)}
-    let L := ⋃ k ∈ B, minimumRegion f k
-    let R := ⋃ k ∈ Bᶜ, minimumRegion f k
+    let L := ⋃ k ∈ B, qi f k
+    let R := ⋃ k ∈ Bᶜ, qi f k
     have hL : IsClosed L := (Set.toFinite B).isClosed_biUnion
-      (fun k _ => minimum_region_closed f hf k)
+      (fun k _ => zt f hf k)
     have hR : IsClosed R := (Set.toFinite Bᶜ).isClosed_biUnion
-      (fun k _ => minimum_region_closed f hf k)
+      (fun k _ => zt f hf k)
     have hcov : U ⊆ L ∪ R := by
       intro w _
-      obtain ⟨k, hk⟩ := minimum_set_nonempty f w
+      obtain ⟨k, hk⟩ := zH f w
       by_cases hb : k ∈ B
       · exact Or.inl (Set.mem_iUnion₂.mpr ⟨k, hb, hk⟩)
       · exact Or.inr (Set.mem_iUnion₂.mpr ⟨k, hb, hk⟩)
     have hdis (w : E) (hw : w ∈ U) (hl : w ∈ L) (hr : w ∈ R) : False := by
       obtain ⟨k, hk, hwk⟩ := Set.mem_iUnion₂.mp hl
       obtain ⟨m, hm, hwm⟩ := Set.mem_iUnion₂.mp hr
-      let S : C := ⟨{a | w ∈ minimumRegion f a}, w, hw, rfl⟩
+      let S : C := ⟨{a | w ∈ qi f a}, w, hw, rfl⟩
       exact hm ((hk.trans (hreach S k hwk)).trans (hreach S m hwm).symm)
     have hn : (U ∩ L).Nonempty := by
       obtain ⟨w, hw, he⟩ := h1 i
-      have hi : w ∈ minimumRegion f i := by
-        change i ∈ {i | w ∈ minimumRegion f i}
+      have hi : w ∈ qi f i := by
+        change i ∈ {i | w ∈ qi f i}
         rw [← he]
         exact Set.mem_singleton i
       exact ⟨w, hw, Set.mem_iUnion₂.mpr ⟨i, SimpleGraph.Reachable.refl _, hi⟩⟩
     have hUL := preconnected_closed_cover hU hL hR hcov hdis hn
     obtain ⟨w, hw, he⟩ := h1 j
     by_contra hn'
-    have hj : w ∈ minimumRegion f j := by
-      change j ∈ {i | w ∈ minimumRegion f i}
+    have hj : w ∈ qi f j := by
+      change j ∈ {i | w ∈ qi f i}
       rw [← he]
       exact Set.mem_singleton j
     exact hdis w hw (hUL hw) (Set.mem_iUnion₂.mpr ⟨j, hn', hj⟩)
@@ -469,8 +469,8 @@ private theorem minimum_cells_connected {I E : Type*} [Finite I] [Nonempty I]
   intro S T
   obtain ⟨u, _, hu⟩ := S.prop
   obtain ⟨v, _, hv⟩ := T.prop
-  obtain ⟨i, hi⟩ := hu.symm ▸ minimum_set_nonempty f u
-  obtain ⟨j, hj⟩ := hv.symm ▸ minimum_set_nonempty f v
+  obtain ⟨i, hi⟩ := hu.symm ▸ zH f u
+  obtain ⟨j, hj⟩ := hv.symm ▸ zH f v
   exact ((hreach S i hi).symm.trans (hs i j)).trans (hreach T j hj)
 
 private theorem acyclic_of_unique_crossing {A : Type*} (G : SimpleGraph A)
@@ -496,7 +496,7 @@ private theorem acyclic_of_unique_crossing {A : Type*} (G : SimpleGraph A)
 
 private theorem minimum_region_convex {I E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : I → E →ₗ[ℝ] ℝ) (i : I) :
-    Convex ℝ (minimumRegion (fun j => f j) i) := by
+    Convex ℝ (qi (fun j => f j) i) := by
   intro u hu v hv a b ha hb _
   change ∀ j, f i (a • u + b • v) ≤ f j (a • u + b • v)
   intro j
@@ -506,16 +506,16 @@ private theorem minimum_region_convex {I E : Type*} [AddCommGroup E] [Module ℝ
 private theorem minimum_cells_tree {I E : Type*} [Finite I] [Nonempty I]
     [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
     (U : Set E) (f : I → E →ₗ[ℝ] ℝ) (hU : Convex ℝ U) (hf : ∀ i, Continuous (f i))
-    (h1 : ∀ i : I, {i} ∈ minimumCells U (fun j => f j))
-    (h2 : ∀ S ∈ minimumCells U (fun j => f j), ∀ a ∈ S, ∀ b ∈ S, a ≠ b → S = {a, b}) :
-    (comparability (minimumCells U (fun j => f j))).IsTree := by
+    (h1 : ∀ i : I, {i} ∈ zQ U (fun j => f j))
+    (h2 : ∀ S ∈ zQ U (fun j => f j), ∀ a ∈ S, ∀ b ∈ S, a ≠ b → S = {a, b}) :
+    (qJ (zQ U (fun j => f j))).IsTree := by
   refine ⟨minimum_cells_connected U _ hU.isPreconnected hf h1, ?_⟩
   apply acyclic_of_unique_crossing
-  let C := minimumCells U (fun j => f j)
-  let M (i : I) := minimumRegion (fun j => f j) i
+  let C := zQ U (fun j => f j)
+  let M (i : I) := qi (fun j => f j) i
   have hnon (S : C) : S.val.Nonempty := by
     obtain ⟨w, _, he⟩ := S.prop
-    exact he.symm ▸ minimum_set_nonempty (fun j => f j) w
+    exact he.symm ▸ zH (fun j => f j) w
   let pick (S : C) : I := (hnon S).choose
   have hpick (S : C) : pick S ∈ S.val := (hnon S).choose_spec
   have hsingle {S T : C} (hST : S < T) : S.val = {pick S} := by
@@ -585,7 +585,7 @@ private theorem minimum_cells_tree {I E : Type*} [Finite I] [Nonempty I]
         {i | w ∈ M i} = ({a, b} : Set I) := by
       have hw' : w ∈ H := ⟨hw, he⟩
       exact hHT w hw' (preconnected_closed_cover hH.isPreconnected
-        (minimum_region_closed _ hf a) hR hcov hdis hn hw')
+        (zt _ hf a) hR hcov hdis hn hw')
     choose rep hrepU hrep using h1
     have hrM (i : I) : rep i ∈ M i := by
       change i ∈ {j | rep i ∈ M j}
@@ -665,7 +665,7 @@ private theorem minimum_cells_tree {I E : Type*} [Finite I] [Nonempty I]
 
 private theorem treeOrCone_map {α β : Type*} [PartialOrder α] [PartialOrder β]
     {D : Set α} {E : Set β} (f : D ≃o E) (h : TreeOrCone D) : TreeOrCone E := by
-  let e : SimpleGraph.Iso (comparability D) (comparability E) :=
+  let e : SimpleGraph.Iso (qJ D) (qJ E) :=
     { toEquiv := f.toEquiv
       map_rel_iff' := by intros; exact or_congr f.lt_iff_lt f.lt_iff_lt }
   rcases h with ht | ⟨a, ha, hcmp⟩
@@ -682,27 +682,27 @@ private theorem treeOrCone_map {α β : Type*} [PartialOrder α] [PartialOrder �
       rw [he] at h'
       exact Or.inr h'
 
-private def transportRank {α β : Type*} [PartialOrder α] [PartialOrder β]
+private def qz {α β : Type*} [PartialOrder α] [PartialOrder β]
     {C : Set α} {D : Set β} (f : C ≃o D) (rank : α → ℕ) (b : β) : ℕ :=
   if hb : b ∈ D then rank (f.symm ⟨b, hb⟩) else 0
 
-private theorem transportRank_apply {α β : Type*} [PartialOrder α] [PartialOrder β]
+private theorem zB {α β : Type*} [PartialOrder α] [PartialOrder β]
     {C : Set α} {D : Set β} (f : C ≃o D) (rank : α → ℕ) (a : C) :
-    transportRank f rank (f a) = rank a := by
-  rw [transportRank, dif_pos (f a).prop]
+    qz f rank (f a) = rank a := by
+  rw [qz, dif_pos (f a).prop]
   exact congrArg (fun p : C => rank p) (f.symm_apply_apply a)
 
 private def laterLinkOrderIso {α β : Type*} [PartialOrder α] [PartialOrder β]
     {C : Set α} {D : Set β} (f : C ≃o D) (rank : α → ℕ) (a : C) :
-    laterLink C rank a ≃o laterLink D (transportRank f rank) (f a) := by
-  have h (b : C) : b.val ∈ laterLink C rank a ↔
-      (f b).val ∈ laterLink D (transportRank f rank) (f a) := by
+    qu C rank a ≃o qu D (qz f rank) (f a) := by
+  have h (b : C) : b.val ∈ qu C rank a ↔
+      (f b).val ∈ qu D (qz f rank) (f a) := by
     change ((b.val ∈ C ∧ (a < b ∨ b < a)) ∧ rank a < rank b) ↔
       (((f b).val ∈ D ∧ (f a < f b ∨ f b < f a)) ∧
-        transportRank f rank (f a) < transportRank f rank (f b))
-    rw [transportRank_apply, transportRank_apply, f.lt_iff_lt, f.lt_iff_lt]
+        qz f rank (f a) < qz f rank (f b))
+    rw [zB, zB, f.lt_iff_lt, f.lt_iff_lt]
     simp [b.prop, (f b).prop]
-  let g (b : laterLink C rank a) : laterLink D (transportRank f rank) (f a) :=
+  let g (b : qu C rank a) : qu D (qz f rank) (f a) :=
     ⟨f ⟨b, b.prop.1.1⟩, (h ⟨b, b.prop.1.1⟩).mp b.prop⟩
   have hi : Function.Injective g := by
     intro b c he
@@ -753,7 +753,7 @@ private theorem rank_refining {α K : Type*} [LinearOrder K]
 private theorem sweep_collapsible (C : Set (Set Point)) (rank : Set Point → ℕ)
     (last : Set Point) (hfin : C.Finite) (hlast : last ∈ C)
     (hinj : Set.InjOn rank C) (hmax : ∀ a ∈ C, rank a ≤ rank last)
-    (hlinks : ∀ a ∈ C, a ≠ last → TreeOrCone (laterLink C rank a)) :
+    (hlinks : ∀ a ∈ C, a ≠ last → TreeOrCone (qu C rank a)) :
     Collapsible (barycentricSimplices C) := by
   induction C using WellFounded.induction (measure (fun C : Set (Set Point) => C.ncard)).wf with
   | h C ih =>
@@ -772,13 +772,13 @@ private theorem sweep_collapsible (C : Set (Set Point)) (rank : Set Point → �
           exact hinj hb hlast ((hmax b hb).antisymm (he ▸ hmin b hb))
         · intro hb
           exact (show b = last from hb).symm ▸ hlast
-      have he : laterLink C rank a = comparableCells C a := by
+      have he : qu C rank a = comparableCells C a := by
         ext b
         exact ⟨fun hb => hb.1, fun hb => ⟨hb,
           strict_min b hb.1 (hb.2.elim (fun h => h.ne.symm) (fun h => h.ne))⟩⟩
       have hvertex : Collapsible (link (barycentricSimplices C) a) := by
         rw [chains_link ha, ← he]
-        have hfin' : (laterLink C rank a).Finite := hfin.subset (fun _ h => h.1.1)
+        have hfin' : (qu C rank a).Finite := hfin.subset (fun _ h => h.1.1)
         rcases hlinks a ha halast with htree | ⟨b, hb, hcmp⟩
         · exact tree_collapsible _ hfin' htree
         · exact universal_cell_collapsible _ hfin' b hb hcmp
@@ -788,7 +788,7 @@ private theorem sweep_collapsible (C : Set (Set Point)) (rank : Set Point → �
       rw [chains_deletion] at hsteps
       have hsub : C \ {a} ⊆ C := Set.sdiff_subset
       have he' (b : Set Point) (hb : b ∈ C \ {a}) :
-          laterLink (C \ {a}) rank b = laterLink C rank b := by
+          qu (C \ {a}) rank b = qu C rank b := by
         ext c
         constructor
         · exact fun hc => ⟨⟨hc.1.1.1, hc.1.2⟩, hc.2⟩
@@ -803,11 +803,11 @@ private theorem sweep_collapsible (C : Set (Set Point)) (rank : Set Point → �
         (fun b hb hne => he' b hb ▸ hlinks b hb.1 hne)
       exact ⟨z, hsteps.trans hz⟩
 
-private def slopeQuadratic (x : Point) (t : ℝ) (g : Point) : ℝ :=
+private def qT (x : Point) (t : ℝ) (g : Point) : ℝ :=
   ‖g‖ ^ 2 - (t - inner ℝ g x) ^ 2
 
 private theorem slope_exposed (x g : Point) (t : ℝ) (hx : ‖x‖ < 1) :
-    ∃ p : Point, ∀ q : Point, q ≠ g → slopeQuadratic x t q ≤ slopeQuadratic x t g →
+    ∃ p : Point, ∀ q : Point, q ≠ g → qT x t q ≤ qT x t g →
       inner ℝ p q < inner ℝ p g := by
   let p := g + (t - inner ℝ g x) • x
   refine ⟨p, ?_⟩
@@ -825,22 +825,22 @@ private theorem slope_exposed (x g : Point) (t : ℝ) (hx : ‖x‖ < 1) :
     rw [← he, norm_add_sq_real]
   have hi : inner ℝ q x = inner ℝ g x + inner ℝ d x := by
     rw [← he, inner_add_left]
-  have hquad : slopeQuadratic x t q - slopeQuadratic x t g =
+  have hquad : qT x t q - qT x t g =
       2 * inner ℝ p d + ‖d‖ ^ 2 - (inner ℝ d x) ^ 2 := by
-    simp only [slopeQuadratic, p, inner_add_left, real_inner_smul_left, hs, hi]
+    simp only [qT, p, inner_add_left, real_inner_smul_left, hs, hi]
     rw [real_inner_comm x d]
     ring
   have hpd : inner ℝ p d < 0 := by linarith
   simpa only [d, inner_sub_right, sub_neg] using hpd
 
 private theorem active_slope_extreme (x g : Point) (t : ℝ) (hx : ‖x‖ < 1)
-    (hg : slopeQuadratic x t g = 1) :
-    g ∉ convexHull ℝ (insert 0 {q : Point | q ≠ g ∧ slopeQuadratic x t q = 1}) := by
+    (hg : qT x t g = 1) :
+    g ∉ convexHull ℝ (insert 0 {q : Point | q ≠ g ∧ qT x t q = 1}) := by
   obtain ⟨p, hp⟩ := slope_exposed x g t hx
-  have hz : slopeQuadratic x t 0 < 1 := by
-    simp [slopeQuadratic]
+  have hz : qT x t 0 < 1 := by
+    simp [qT]
     nlinarith [sq_nonneg t]
-  have hsub : insert 0 {q : Point | q ≠ g ∧ slopeQuadratic x t q = 1} ⊆
+  have hsub : insert 0 {q : Point | q ≠ g ∧ qT x t q = 1} ⊆
       {q : Point | inner ℝ p q < inner ℝ p g} := by
     intro q hq
     rcases hq with rfl | hq
@@ -854,9 +854,9 @@ private theorem active_slope_extreme (x g : Point) (t : ℝ) (hx : ‖x‖ < 1)
   exact (lt_irrefl (inner ℝ p g)) (convexHull_min hsub hconv h)
 
 private theorem feasible_slope_not_conic (x base g d : Point) (t : ℝ)
-    (hx : ‖x‖ < 1) (hbase : slopeQuadratic x t base < 1)
-    (hg : slopeQuadratic x t g = 1) (S : Finset Point)
-    (hS : ∀ q ∈ S, q ≠ g ∧ slopeQuadratic x t q = 1)
+    (hx : ‖x‖ < 1) (hbase : qT x t base < 1)
+    (hg : qT x t g = 1) (S : Finset Point)
+    (hS : ∀ q ∈ S, q ≠ g ∧ qT x t q = 1)
     (hd : inner ℝ d (g - base) = 1)
     (hdS : ∀ q ∈ S, 1 ≤ inner ℝ d (q - base)) :
     ¬ ∃ w : Point → ℝ, (∀ q ∈ S, 0 ≤ w q) ∧
@@ -900,9 +900,9 @@ private theorem feasible_slope_not_conic (x base g d : Point) (t : ℝ)
 
 private theorem visible_slope_projects_to_exposed_point
     (x base g d view : Point) (t : ℝ) (S : Set Point)
-    (hx : ‖x‖ < 1) (hbase : slopeQuadratic x t base < 1)
-    (hg : slopeQuadratic x t g = 1)
-    (hS : ∀ q ∈ S, slopeQuadratic x t q = 1)
+    (hx : ‖x‖ < 1) (hbase : qT x t base < 1)
+    (hg : qT x t g = 1)
+    (hS : ∀ q ∈ S, qT x t q = 1)
     (hdg : inner ℝ d (g - base) = 1)
     (hdS : ∀ q ∈ S, 1 ≤ inner ℝ d (q - base))
     (hvS : ∀ q ∈ S, 0 < inner ℝ view (q - base)) :
@@ -937,50 +937,50 @@ private theorem visible_slope_projects_to_exposed_point
       simpa only [mul_one] using (mul_le_mul_of_nonneg_left (hdS q hq) hpb.le)
     exact sub_neg.mpr (hlt.trans_le hle)
 
-private abbrev LorentzPoint := ℝ × Point
+private abbrev qA := ℝ × Point
 
-private def lorentz (x y : LorentzPoint) : ℝ :=
+private def lorentz (x y : qA) : ℝ :=
   x.1 * y.1 - inner ℝ x.2 y.2
 
-private theorem lorentz_comm (x y : LorentzPoint) : lorentz x y = lorentz y x := by
+private theorem qc (x y : qA) : lorentz x y = lorentz y x := by
   simp only [lorentz, real_inner_comm x.2 y.2, mul_comm x.1 y.1]
 
-private theorem lorentz_add (x y z : LorentzPoint) :
+private theorem lorentz_add (x y z : qA) :
     lorentz x (y + z) = lorentz x y + lorentz x z := by
   simp only [lorentz, Prod.fst_add, Prod.snd_add, inner_add_right]
   ring
 
-private theorem lorentz_smul (r : ℝ) (x y : LorentzPoint) :
+private theorem qb (r : ℝ) (x y : qA) :
     lorentz x (r • y) = r * lorentz x y := by
   change x.1 * (r * y.1) - inner ℝ x.2 (r • y.2) = r * (x.1 * y.1 - inner ℝ x.2 y.2)
   rw [real_inner_smul_right]
   ring
 
-private theorem lorentz_add_left (x y z : LorentzPoint) :
+private theorem lorentz_add_left (x y z : qA) :
     lorentz (x + y) z = lorentz x z + lorentz y z := by
-  rw [lorentz_comm (x + y) z, lorentz_add, lorentz_comm z x, lorentz_comm z y]
+  rw [qc (x + y) z, lorentz_add, qc z x, qc z y]
 
-private theorem lorentz_smul_left (r : ℝ) (x y : LorentzPoint) :
+private theorem qU (r : ℝ) (x y : qA) :
     lorentz (r • x) y = r * lorentz x y := by
-  rw [lorentz_comm (r • x) y, lorentz_smul, lorentz_comm y x]
+  rw [qc (r • x) y, qb, qc y x]
 
-private theorem lorentz_sub (x y z : LorentzPoint) :
+private theorem zU (x y z : qA) :
     lorentz x (y - z) = lorentz x y - lorentz x z := by
-  rw [sub_eq_add_neg, ← neg_one_smul ℝ z, lorentz_add, lorentz_smul]
+  rw [sub_eq_add_neg, ← neg_one_smul ℝ z, lorentz_add, qb]
   ring
 
-private theorem lorentz_sub_left (x y z : LorentzPoint) :
+private theorem zg (x y z : qA) :
     lorentz (x - y) z = lorentz x z - lorentz y z := by
-  rw [lorentz_comm (x - y) z, lorentz_sub, lorentz_comm z x, lorentz_comm z y]
+  rw [qc (x - y) z, zU, qc z x, qc z y]
 
-private theorem lorentz_diag (x : LorentzPoint) :
+private theorem zp (x : qA) :
     lorentz x x = x.1 ^ 2 - ‖x.2‖ ^ 2 := by
   rw [lorentz, real_inner_self_eq_norm_sq, pow_two x.1]
 
-private theorem lorentz_orthogonal_negative (x y : LorentzPoint)
+private theorem zR (x y : qA)
     (hx : lorentz x x = 1) (hxy : lorentz x y = 0) :
     lorentz y y ≤ 0 ∧ (lorentz y y = 0 → y = 0) := by
-  rw [lorentz_diag] at hx ⊢
+  rw [zp] at hx ⊢
   have hprod : x.1 * y.1 = inner ℝ x.2 y.2 := by
     simpa [lorentz, sub_eq_zero] using hxy
   have hsquare : x.1 ^ 2 * y.1 ^ 2 ≤ ‖x.2‖ ^ 2 * ‖y.2‖ ^ 2 := by
@@ -1000,17 +1000,17 @@ private theorem lorentz_orthogonal_negative (x y : LorentzPoint)
   have hsp : ‖y.2‖ = 0 := by rw [hv] at he; nlinarith
   exact Prod.ext hv (norm_eq_zero.mp hsp)
 
-private def FutureUnit (x : LorentzPoint) : Prop :=
+private def qm (x : qA) : Prop :=
   0 < x.1 ∧ lorentz x x = 1
 
-private theorem lorentz_positive_iff (x y : LorentzPoint) (hx : FutureUnit x)
+private theorem lorentz_positive_iff (x y : qA) (hx : qm x)
     (hy : lorentz y y = 1) : 0 < lorentz x y ↔ 0 < y.1 := by
   have hxnorm : ‖x.2‖ < x.1 := by
     have h := hx.2
-    rw [lorentz_diag] at h
+    rw [zp] at h
     nlinarith [hx.1, norm_nonneg x.2]
   have hynorm : ‖y.2‖ < |y.1| := by
-    rw [lorentz_diag] at hy
+    rw [zp] at hy
     nlinarith [sq_abs y.1, abs_nonneg y.1, norm_nonneg y.2]
   have hinner' : |inner ℝ x.2 y.2| < x.1 * |y.1| := calc
     _ ≤ ‖x.2‖ * ‖y.2‖ := abs_real_inner_le_norm _ _
@@ -1027,130 +1027,130 @@ private theorem lorentz_positive_iff (x y : LorentzPoint) (hx : FutureUnit x)
     rw [abs_of_pos h] at hinner'
     exact sub_pos.mpr (lt_of_le_of_lt (le_abs_self _) hinner')
 
-private theorem lorentz_front_ge_one (x y : LorentzPoint) (hx : FutureUnit x)
-    (hy : FutureUnit y) : 1 ≤ lorentz x y := by
+private theorem za (x y : qA) (hx : qm x)
+    (hy : qm y) : 1 ≤ lorentz x y := by
   let a := lorentz x y
   have ha : 0 < a := (lorentz_positive_iff x y hx hy.2).mpr hy.1
   have horth : lorentz x (y - a • x) = 0 := by
-    rw [lorentz_sub, lorentz_smul, hx.2, mul_one, sub_self]
-  have h := (lorentz_orthogonal_negative x _ hx.2 horth).1
-  simp only [lorentz_sub, lorentz_sub_left, lorentz_smul, lorentz_smul_left,
-    hx.2, hy.2, lorentz_comm y x, ← show lorentz x y = a by rfl] at h
+    rw [zU, qb, hx.2, mul_one, sub_self]
+  have h := (zR x _ hx.2 horth).1
+  simp only [zU, zg, qb, qU,
+    hx.2, hy.2, qc y x, ← show lorentz x y = a by rfl] at h
   change 1 - lorentz x y * lorentz x y -
     lorentz x y * (lorentz x y - lorentz x y * 1) ≤ 0 at h
   nlinarith
 
-private def liftToHyperboloid (x : Point) : LorentzPoint :=
+private def qE (x : Point) : qA :=
   ((Real.sqrt (1 - ‖x‖ ^ 2))⁻¹, (Real.sqrt (1 - ‖x‖ ^ 2))⁻¹ • x)
 
-private theorem klein_lift_unit {x : Point} (hx : x ∈ kleinSpace) :
-    FutureUnit (liftToHyperboloid x) := by
+private theorem qk {x : Point} (hx : x ∈ kleinSpace) :
+    qm (qE x) := by
   have hx' : ‖x‖ < 1 := hx
   have hpos : 0 < 1 - ‖x‖ ^ 2 := by nlinarith [norm_nonneg x]
   have hsqrt : 0 < Real.sqrt (1 - ‖x‖ ^ 2) := Real.sqrt_pos.2 hpos
   refine ⟨inv_pos.mpr hsqrt, ?_⟩
-  rw [lorentz_diag]
-  simp only [liftToHyperboloid, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hsqrt]
+  rw [zp]
+  simp only [qE, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hsqrt]
   field_simp [hsqrt.ne']
   nlinarith [Real.sq_sqrt hpos.le]
 
-private def projectToKlein (x : LorentzPoint) : Point := x.1⁻¹ • x.2
+private def qZ (x : qA) : Point := x.1⁻¹ • x.2
 
-private theorem project_klein {x : LorentzPoint} (hx : FutureUnit x) :
-    projectToKlein x ∈ kleinSpace := by
+private theorem project_klein {x : qA} (hx : qm x) :
+    qZ x ∈ kleinSpace := by
   have ht : 0 < x.1 := hx.1
   have h := hx.2
-  rw [lorentz_diag] at h
+  rw [zp] at h
   have hn : ‖x.2‖ < x.1 := by nlinarith [norm_nonneg x.2]
-  change ‖projectToKlein x‖ < 1
-  rw [projectToKlein, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht), inv_mul_eq_div]
+  change ‖qZ x‖ < 1
+  rw [qZ, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht), inv_mul_eq_div]
   exact (div_lt_one ht).mpr hn
 
-private theorem lift_project {x : LorentzPoint} (hx : FutureUnit x) :
-    liftToHyperboloid (projectToKlein x) = x := by
+private theorem lift_project {x : qA} (hx : qm x) :
+    qE (qZ x) = x := by
   have ht : 0 < x.1 := hx.1
   have h := hx.2
-  rw [lorentz_diag] at h
-  have hnorm : ‖projectToKlein x‖ = ‖x.2‖ / x.1 := by
-    rw [projectToKlein, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht), inv_mul_eq_div]
-  have harg : 1 - ‖projectToKlein x‖ ^ 2 = (x.1⁻¹) ^ 2 := by
+  rw [zp] at h
+  have hnorm : ‖qZ x‖ = ‖x.2‖ / x.1 := by
+    rw [qZ, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht), inv_mul_eq_div]
+  have harg : 1 - ‖qZ x‖ ^ 2 = (x.1⁻¹) ^ 2 := by
     rw [hnorm]
     field_simp [ht.ne']
     linarith
-  simp only [liftToHyperboloid, harg, Real.sqrt_sq (inv_nonneg.mpr ht.le), inv_inv]
-  exact Prod.ext rfl (by simp [projectToKlein, smul_smul, ht.ne'])
+  simp only [qE, harg, Real.sqrt_sq (inv_nonneg.mpr ht.le), inv_inv]
+  exact Prod.ext rfl (by simp [qZ, smul_smul, ht.ne'])
 
 private theorem project_lift {x : Point} (hx : x ∈ kleinSpace) :
-    projectToKlein (liftToHyperboloid x) = x := by
-  have h := (klein_lift_unit hx).1.ne'
+    qZ (qE x) = x := by
+  have h := (qk hx).1.ne'
   change (Real.sqrt (1 - ‖x‖ ^ 2))⁻¹ ≠ 0 at h
-  simp only [projectToKlein, liftToHyperboloid, smul_smul]
+  simp only [qZ, qE, smul_smul]
   rw [inv_mul_cancel₀ h, one_smul]
 
-private theorem klein_cosh_lorentz (x y : Point) :
-    coshDistance x y = lorentz (liftToHyperboloid x) (liftToHyperboloid y) := by
-  simp only [coshDistance, lorentz, liftToHyperboloid, real_inner_smul_left,
+private theorem qY (x y : Point) :
+    coshDistance x y = lorentz (qE x) (qE y) := by
+  simp only [coshDistance, lorentz, qE, real_inner_smul_left,
     real_inner_smul_right, div_eq_mul_inv, mul_inv]
   ring
 
-private theorem lorentz_unit_spacelike (x u z : LorentzPoint)
+private theorem lorentz_unit_spacelike (x u z : qA)
     (hx : lorentz x x = 1) (hxu : lorentz x u = 0)
     (hu : lorentz u u = -1) (hxz : lorentz x z = 0) :
     (lorentz u z) ^ 2 ≤ -lorentz z z ∧
       ((lorentz u z) ^ 2 = -lorentz z z → z = (-lorentz u z) • u) := by
   let a := lorentz u z
   let w := z + a • u
-  have hxw : lorentz x w = 0 := by simp [w, lorentz_add, lorentz_smul, hxu, hxz]
+  have hxw : lorentz x w = 0 := by simp [w, lorentz_add, qb, hxu, hxz]
   have hw : lorentz w w = lorentz z z + a ^ 2 := by
-    simp only [w, lorentz_add, lorentz_add_left, lorentz_smul, lorentz_smul_left,
-      lorentz_comm z u, hu]
+    simp only [w, lorentz_add, lorentz_add_left, qb, qU,
+      qc z u, hu]
     change lorentz z z + a * a + a * (a + a * -1) = lorentz z z + a ^ 2
     ring
-  obtain ⟨hneg, hzero⟩ := lorentz_orthogonal_negative x w hx hxw
+  obtain ⟨hneg, hzero⟩ := zR x w hx hxw
   refine ⟨by linarith, ?_⟩
   intro he
   have hw0 : w = 0 := hzero (by linarith)
   exact (eq_neg_of_add_eq_zero_left hw0).trans (neg_smul a u).symm
 
-private theorem lorentz_normal_frame (x n : LorentzPoint)
+private theorem lorentz_normal_frame (x n : qA)
     (hx : lorentz x x = 1) (hn : lorentz n n = -1) :
-    ∃ u : LorentzPoint, lorentz x u = 0 ∧ lorentz u u = -1 ∧
+    ∃ u : qA, lorentz x u = 0 ∧ lorentz u u = -1 ∧
       n = lorentz x n • x + Real.sqrt (1 + (lorentz x n) ^ 2) • u := by
   let d := lorentz x n
   let b := Real.sqrt (1 + d ^ 2)
   let w := n - d • x
   have hb : 0 < b := Real.sqrt_pos.2 (by positivity)
   have hb2 : b ^ 2 = 1 + d ^ 2 := Real.sq_sqrt (by positivity)
-  have hxw : lorentz x w = 0 := by simp [w, d, lorentz_sub, lorentz_smul, hx]
+  have hxw : lorentz x w = 0 := by simp [w, d, zU, qb, hx]
   have hw : lorentz w w = -(1 + d ^ 2) := by
-    simp only [w, lorentz_sub, lorentz_sub_left, lorentz_smul, lorentz_smul_left,
-      lorentz_comm n x, hx, hn]
+    simp only [w, zU, zg, qb, qU,
+      qc n x, hx, hn]
     change -1 - d * d - d * (d - d * 1) = -(1 + d ^ 2)
     ring
-  refine ⟨b⁻¹ • w, by simp [lorentz_smul, hxw], ?_, ?_⟩
-  · rw [lorentz_smul, lorentz_smul_left, hw, ← hb2]
+  refine ⟨b⁻¹ • w, by simp [qb, hxw], ?_, ?_⟩
+  · rw [qb, qU, hw, ← hb2]
     field_simp [hb.ne']
   · change n = d • x + b • b⁻¹ • (n - d • x)
     rw [smul_smul, mul_inv_cancel₀ hb.ne', one_smul]
     abel
 
-private theorem lorentz_slice_support (x u y : LorentzPoint) (hx : FutureUnit x)
-    (hxu : lorentz x u = 0) (hu : lorentz u u = -1) (hy : FutureUnit y) :
+private theorem zu (x u y : qA) (hx : qm x)
+    (hxu : lorentz x u = 0) (hu : lorentz u u = -1) (hy : qm y) :
     let a := lorentz x y
     let b := Real.sqrt (a ^ 2 - 1)
     (-b) ≤ lorentz u y ∧ (lorentz u y = -b → y = a • x + b • u) := by
   let a := lorentz x y
   let b := Real.sqrt (a ^ 2 - 1)
   let z := y - a • x
-  have ha : 1 ≤ a := lorentz_front_ge_one x y hx hy
+  have ha : 1 ≤ a := za x y hx hy
   have hb : 0 ≤ b := Real.sqrt_nonneg _
   have hb2 : b ^ 2 = a ^ 2 - 1 := Real.sq_sqrt (by nlinarith)
-  have hxz : lorentz x z = 0 := by simp [z, a, lorentz_sub, lorentz_smul, hx.2]
+  have hxz : lorentz x z = 0 := by simp [z, a, zU, qb, hx.2]
   have huz : lorentz u z = lorentz u y := by
-    simp [z, lorentz_sub, lorentz_smul, lorentz_comm u x, hxu]
+    simp [z, zU, qb, qc u x, hxu]
   have hzz : lorentz z z = 1 - a ^ 2 := by
-    simp only [z, lorentz_sub, lorentz_sub_left, lorentz_smul, lorentz_smul_left,
-      hy.2, hx.2, lorentz_comm y x]
+    simp only [z, zU, zg, qb, qU,
+      hy.2, hx.2, qc y x]
     change 1 - a * a - a * (a - a * 1) = 1 - a ^ 2
     ring
   obtain ⟨hle, heq⟩ := lorentz_unit_spacelike x u z hx.2 hxu hu hxz
@@ -1168,17 +1168,17 @@ private theorem lorentz_slice_support (x u y : LorentzPoint) (hx : FutureUnit x)
     simpa only [huz, he, neg_neg] using heq hs
   exact (sub_eq_iff_eq_add.mp hz).trans (add_comm _ _)
 
-private theorem hyperboloid_slice_point (x u : LorentzPoint) (hx : FutureUnit x)
+private theorem zh (x u : qA) (hx : qm x)
     (hxu : lorentz x u = 0) (hu : lorentz u u = -1) (a b : ℝ) (ha : 0 < a)
     (hab : a ^ 2 - b ^ 2 = 1) :
-    FutureUnit (a • x + b • u) ∧ lorentz x (a • x + b • u) = a ∧
+    qm (a • x + b • u) ∧ lorentz x (a • x + b • u) = a ∧
       lorentz u (a • x + b • u) = -b := by
   have hh : lorentz x (a • x + b • u) = a := by
-    simp [lorentz_add, lorentz_smul, hx.2, hxu]
+    simp [lorentz_add, qb, hx.2, hxu]
   have hu' : lorentz u (a • x + b • u) = -b := by
-    simp [lorentz_add, lorentz_smul, hu, lorentz_comm u x, hxu]
+    simp [lorentz_add, qb, hu, qc u x, hxu]
   have hself : lorentz (a • x + b • u) (a • x + b • u) = 1 := by
-    rw [lorentz_add_left, lorentz_smul_left, lorentz_smul_left, hh, hu']
+    rw [lorentz_add_left, qU, qU, hh, hu']
     nlinarith
   exact ⟨⟨(lorentz_positive_iff _ _ hx hself).mp (hh.symm ▸ ha), hself⟩, hh, hu'⟩
 
@@ -1204,22 +1204,22 @@ private theorem support_pos_iff (a b d : ℝ) (ha : 1 ≤ a) (hb : 0 ≤ b)
   · nlinarith [congrArg (fun z : ℝ => d ^ 2 * z) hab]
   · nlinarith [congrArg (fun z : ℝ => d ^ 2 * z) hab]
 
-private theorem lorentz_ball_support (x n : LorentzPoint) (r : ℝ) (hx : FutureUnit x)
+private theorem lorentz_ball_support (x n : qA) (r : ℝ) (hx : qm x)
     (hn : lorentz n n = -1) (hr : 0 ≤ r) (hd : 0 ≤ lorentz x n) :
-    (∀ y : LorentzPoint, FutureUnit y → lorentz x y ≤ Real.cosh r → 0 ≤ lorentz n y) ↔
+    (∀ y : qA, qm y → lorentz x y ≤ Real.cosh r → 0 ≤ lorentz n y) ↔
       Real.sinh r ≤ lorentz x n := by
   obtain ⟨u, hxu, hu, hsplit⟩ := lorentz_normal_frame x n hx.2 hn
   let d := lorentz x n
   let c := Real.sqrt (1 + d ^ 2)
-  have hsplit' (y : LorentzPoint) :
+  have hsplit' (y : qA) :
       lorentz n y = d * lorentz x y + c * lorentz u y := by
-    conv_lhs => rw [hsplit, lorentz_add_left, lorentz_smul_left, lorentz_smul_left]
+    conv_lhs => rw [hsplit, lorentz_add_left, qU, qU]
   have hs : 0 ≤ Real.sinh r := Real.sinh_nonneg_iff.mpr hr
   have hc : 0 ≤ c := Real.sqrt_nonneg _
   constructor
   · intro h
     let y := Real.cosh r • x + Real.sinh r • u
-    obtain ⟨hy, ha, hb⟩ := hyperboloid_slice_point x u hx hxu hu (Real.cosh r) (Real.sinh r)
+    obtain ⟨hy, ha, hb⟩ := zh x u hx hxu hu (Real.cosh r) (Real.sinh r)
       (by linarith [Real.one_le_cosh r]) (Real.cosh_sq_sub_sinh_sq r)
     have hny : 0 ≤ lorentz n y := h y hy ha.le
     rw [hsplit' y, show lorentz x y = Real.cosh r from ha,
@@ -1231,7 +1231,7 @@ private theorem lorentz_ball_support (x n : LorentzPoint) (r : ℝ) (hx : Future
   · intro h y hy hay
     let a := lorentz x y
     let b := Real.sqrt (a ^ 2 - 1)
-    have ha : 1 ≤ a := lorentz_front_ge_one x y hx hy
+    have ha : 1 ≤ a := za x y hx hy
     have hb : 0 ≤ b := Real.sqrt_nonneg _
     have hb2 : b ^ 2 = a ^ 2 - 1 := Real.sq_sqrt (by nlinarith)
     have hbs : b ≤ Real.sinh r := by
@@ -1239,45 +1239,45 @@ private theorem lorentz_ball_support (x n : LorentzPoint) (r : ℝ) (hx : Future
       rw [hb2]
       have hasq := (sq_le_sq₀ (by linarith : 0 ≤ a) (by linarith [Real.one_le_cosh r])).mpr hay
       linarith [Real.cosh_sq_sub_sinh_sq r]
-    have hbound : -b ≤ lorentz u y := (lorentz_slice_support x u y hx hxu hu hy).1
+    have hbound : -b ≤ lorentz u y := (zu x u y hx hxu hu hy).1
     have hnonneg := (support_nonneg_iff a b d ha hb hd (by linarith)).mpr (hbs.trans h)
     rw [hsplit']
     change 0 ≤ d * a + c * lorentz u y
     linarith [mul_le_mul_of_nonneg_left hbound hc]
 
-private theorem klein_ball_halfspace (x : Point) (n : LorentzPoint) (r : ℝ)
+private theorem klein_ball_halfspace (x : Point) (n : qA) (r : ℝ)
     (hx : x ∈ kleinSpace) (hn : lorentz n n = -1) (hr : 0 ≤ r)
-    (hd : 0 ≤ lorentz (liftToHyperboloid x) n) :
-    roundBall x r ⊆ {y ∈ kleinSpace | 0 ≤ lorentz n (liftToHyperboloid y)} ↔
-      Real.sinh r ≤ lorentz (liftToHyperboloid x) n := by
-  rw [← lorentz_ball_support _ n r (klein_lift_unit hx) hn hr hd]
+    (hd : 0 ≤ lorentz (qE x) n) :
+    roundBall x r ⊆ {y ∈ kleinSpace | 0 ≤ lorentz n (qE y)} ↔
+      Real.sinh r ≤ lorentz (qE x) n := by
+  rw [← lorentz_ball_support _ n r (qk hx) hn hr hd]
   constructor
   · intro h y hy hxy
     have hp := project_klein hy
-    have hball : projectToKlein y ∈ roundBall x r := by
+    have hball : qZ y ∈ roundBall x r := by
       refine ⟨hp, ?_⟩
-      rwa [klein_cosh_lorentz, lift_project hy]
+      rwa [qY, lift_project hy]
     have hnonneg := (h hball).2
     rwa [lift_project hy] at hnonneg
   · intro h y hy
-    refine ⟨hy.1, h (liftToHyperboloid y) (klein_lift_unit hy.1) ?_⟩
-    exact (klein_cosh_lorentz x y).symm ▸ hy.2
+    refine ⟨hy.1, h (qE y) (qk hy.1) ?_⟩
+    exact (qY x y).symm ▸ hy.2
 
-private theorem hyperboloid_contacts (x n : LorentzPoint) (r : ℝ) (hx : FutureUnit x)
+private theorem hyperboloid_contacts (x n : qA) (r : ℝ) (hx : qm x)
     (hn : lorentz n n = -1) (hr : 0 ≤ r) (hd : Real.sinh r ≤ lorentz x n) :
-    ∃ p : LorentzPoint,
+    ∃ p : qA,
       (lorentz x n = Real.sinh r → Real.cosh r • p = x + Real.sinh r • n) ∧
-      ∀ y : LorentzPoint,
-      (FutureUnit y ∧ lorentz x y = Real.cosh r ∧ lorentz n y = 0) ↔
+      ∀ y : qA,
+      (qm y ∧ lorentz x y = Real.cosh r ∧ lorentz n y = 0) ↔
         lorentz x n = Real.sinh r ∧ y = p := by
   obtain ⟨u, hxu, hu, hsplit⟩ := lorentz_normal_frame x n hx.2 hn
   let d := lorentz x n
   let c := Real.sqrt (1 + d ^ 2)
   have hs : 0 ≤ Real.sinh r := Real.sinh_nonneg_iff.mpr hr
   have hc : 0 < c := Real.sqrt_pos.2 (by positivity)
-  have hsplit' (y : LorentzPoint) :
+  have hsplit' (y : qA) :
       lorentz n y = d * lorentz x y + c * lorentz u y := by
-    conv_lhs => rw [hsplit, lorentz_add_left, lorentz_smul_left, lorentz_smul_left]
+    conv_lhs => rw [hsplit, lorentz_add_left, qU, qU]
   have harg : Real.sqrt (Real.cosh r ^ 2 - 1) = Real.sinh r := by
     rw [show Real.cosh r ^ 2 - 1 = Real.sinh r ^ 2 by linarith [Real.cosh_sq_sub_sinh_sq r],
       Real.sqrt_sq hs]
@@ -1299,7 +1299,7 @@ private theorem hyperboloid_contacts (x n : LorentzPoint) (r : ℝ) (hx : Future
       nlinarith [Real.cosh_sq_sub_sinh_sq r]
     rw [hcoeff, add_smul, one_smul, add_assoc]
   · rintro ⟨hy, hxy, hny⟩
-    obtain ⟨hle, heq⟩ := lorentz_slice_support x u y hx hxu hu hy
+    obtain ⟨hle, heq⟩ := zu x u y hx hxu hu hy
     rw [hxy, harg] at hle heq
     rw [hsplit', hxy] at hny
     have he : d = Real.sinh r := by
@@ -1316,7 +1316,7 @@ private theorem hyperboloid_contacts (x n : LorentzPoint) (r : ℝ) (hx : Future
     exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp hprod).resolve_left hc.ne')
   · rintro ⟨he, rfl⟩
     change d = Real.sinh r at he
-    obtain ⟨hp, hxp, hup⟩ := hyperboloid_slice_point x u hx hxu hu
+    obtain ⟨hp, hxp, hup⟩ := zh x u hx hxu hu
       (Real.cosh r) (Real.sinh r) (by linarith [Real.one_le_cosh r]) (Real.cosh_sq_sub_sinh_sq r)
     refine ⟨hp, hxp, ?_⟩
     rw [hsplit' p, show lorentz x p = Real.cosh r from hxp,
@@ -1354,40 +1354,40 @@ private theorem normalized_support (u p : Point) (b : ℝ) (hu : u ≠ 0)
     exact ⟨fun he => by rw [he, sub_self, mul_zero],
       fun he => (sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (inv_ne_zero hk.ne'))).symm⟩
 
-private theorem lorentz_affine_support (x g : Point) (s : ℝ) :
-    lorentz (s, -g) (liftToHyperboloid x) =
+private theorem qh (x g : Point) (s : ℝ) :
+    lorentz (s, -g) (qE x) =
       (s + inner ℝ g x) / Real.sqrt (1 - ‖x‖ ^ 2) := by
-  simp only [lorentz, liftToHyperboloid, real_inner_smul_right, inner_neg_left, div_eq_mul_inv]
+  simp only [lorentz, qE, real_inner_smul_right, inner_neg_left, div_eq_mul_inv]
   ring
 
 private theorem hyperboloid_centers_eq_of_two_contacts
-    (x y p q : LorentzPoint) (R S : ℝ) (hx : FutureUnit x) (hy : FutureUnit y)
-    (hp : FutureUnit p) (hq : FutureUnit q) (hne : p ≠ q)
+    (x y p q : qA) (R S : ℝ) (hx : qm x) (hy : qm y)
+    (hp : qm p) (hq : qm q) (hne : p ≠ q)
     (hpR : lorentz x p = R) (hqR : lorentz x q = R)
     (hpS : lorentz y p = S) (hqS : lorentz y q = S)
-    (hxy : ∀ z, FutureUnit z → lorentz x z ≤ R → lorentz y z ≤ S) :
+    (hxy : ∀ z, qm z → lorentz x z ≤ R → lorentz y z ≤ S) :
     x = y := by
   by_contra! hdiff
   let a := lorentz x y
   let w := a • x - y
-  have ha : 1 ≤ a := lorentz_front_ge_one x y hx hy
-  have hxw : lorentz x w = 0 := by simp [w, a, lorentz_sub, lorentz_smul, hx.2]
+  have ha : 1 ≤ a := za x y hx hy
+  have hxw : lorentz x w = 0 := by simp [w, a, zU, qb, hx.2]
   have hww : lorentz w w = 1 - a ^ 2 := by
-    simp only [w, lorentz_sub_left, lorentz_sub, lorentz_smul, lorentz_smul_left,
-      hx.2, hy.2, lorentz_comm y x]
+    simp only [w, zg, zU, qb, qU,
+      hx.2, hy.2, qc y x]
     change a * (a * 1 - a) - (a * a - 1) = 1 - a ^ 2
     ring
   have hap : 1 < a := ha.lt_of_ne (fun he => by
-    have hw0 := (lorentz_orthogonal_negative x w hx.2 hxw).2
+    have hw0 := (zR x w hx.2 hxw).2
       (by rw [hww, ← he]; norm_num)
     exact hdiff (by simpa [w, ← he, sub_eq_zero] using hw0))
   let b := Real.sqrt (a ^ 2 - 1)
   have hb : 0 < b := Real.sqrt_pos.2 (by nlinarith)
   have hb2 : b ^ 2 = a ^ 2 - 1 := Real.sq_sqrt (by nlinarith)
   let u := b⁻¹ • w
-  have hxu : lorentz x u = 0 := by simp [u, lorentz_smul, hxw]
+  have hxu : lorentz x u = 0 := by simp [u, qb, hxw]
   have hu : lorentz u u = -1 := by
-    simp only [u, lorentz_smul, lorentz_smul_left, hww]
+    simp only [u, qb, qU, hww]
     rw [show 1 - a ^ 2 = -(b ^ 2) by linarith]
     field_simp [hb.ne']
   have hsplit : y = a • x - b • u := by
@@ -1395,22 +1395,22 @@ private theorem hyperboloid_centers_eq_of_two_contacts
     rw [smul_smul, mul_inv_cancel₀ hb.ne', one_smul]
     dsimp [w]
     abel
-  have hsplit' (z : LorentzPoint) :
+  have hsplit' (z : qA) :
       lorentz y z = a * lorentz x z - b * lorentz u z := by
-    conv_lhs => rw [hsplit, lorentz_sub_left, lorentz_smul_left, lorentz_smul_left]
-  have hR : 1 ≤ R := hpR ▸ lorentz_front_ge_one x p hx hp
+    conv_lhs => rw [hsplit, zg, qU, qU]
+  have hR : 1 ≤ R := hpR ▸ za x p hx hp
   let c := Real.sqrt (R ^ 2 - 1)
   have hc2 : c ^ 2 = R ^ 2 - 1 := Real.sq_sqrt (by nlinarith)
   let z := R • x + c • u
-  obtain ⟨hz, hxz, huz⟩ := hyperboloid_slice_point x u hx hxu hu R c
+  obtain ⟨hz, hxz, huz⟩ := zh x u hx hxu hu R c
     (by linarith) (by linarith)
   have hmax : a * R + b * c ≤ S := by
     have hs := hxy z hz hxz.le
     rw [hsplit' z, show lorentz x z = R from hxz, show lorentz u z = -c from huz] at hs
     linarith
-  have unique (v : LorentzPoint) (hv : FutureUnit v)
+  have unique (v : qA) (hv : qm v)
       (hvR : lorentz x v = R) (hvS : lorentz y v = S) : v = z := by
-    obtain ⟨hle, heq⟩ := lorentz_slice_support x u v hx hxu hu hv
+    obtain ⟨hle, heq⟩ := zu x u v hx hxu hu hv
     rw [hvR] at hle heq
     rw [hsplit' v, hvR] at hvS
     change -c ≤ lorentz u v at hle
@@ -1460,21 +1460,21 @@ private theorem maximal_of_two_contacts (X : Set Point) (x : Point) (r : ℝ)
     exact hmem.2.eq_of_not_lt (fun hlt => hz.2 (hballInterior z hR.1 hlt))
   have hpS := sphere_of_frontier p hp hpR
   have hqS := sphere_of_frontier q hq hqR
-  have hcenters := hyperboloid_centers_eq_of_two_contacts (liftToHyperboloid x)
-    (liftToHyperboloid y) (liftToHyperboloid p) (liftToHyperboloid q)
-    (Real.cosh r) (Real.cosh s) (klein_lift_unit hx) (klein_lift_unit hy)
-    (klein_lift_unit hpR.1) (klein_lift_unit hqR.1)
+  have hcenters := hyperboloid_centers_eq_of_two_contacts (qE x)
+    (qE y) (qE p) (qE q)
+    (Real.cosh r) (Real.cosh s) (qk hx) (qk hy)
+    (qk hpR.1) (qk hqR.1)
     (fun he => hpq (by
-      simpa only [project_lift hpR.1, project_lift hqR.1] using congrArg projectToKlein he))
-    ((klein_cosh_lorentz x p) ▸ hpR.2) ((klein_cosh_lorentz x q) ▸ hqR.2)
-    ((klein_cosh_lorentz y p) ▸ hpS) ((klein_cosh_lorentz y q) ▸ hqS) (by
+      simpa only [project_lift hpR.1, project_lift hqR.1] using congrArg qZ he))
+    ((qY x p) ▸ hpR.2) ((qY x q) ▸ hqR.2)
+    ((qY y p) ▸ hpS) ((qY y q) ▸ hqS) (by
       intro z hz hle
-      have hmem : projectToKlein z ∈ roundBall x r := ⟨project_klein hz, by
-        rwa [klein_cosh_lorentz, lift_project hz]⟩
+      have hmem : qZ z ∈ roundBall x r := ⟨project_klein hz, by
+        rwa [qY, lift_project hz]⟩
       have h := (hnest hmem).2
-      rwa [klein_cosh_lorentz, lift_project hz] at h)
+      rwa [qY, lift_project hz] at h)
   have hxy : x = y := by
-    simpa only [project_lift hx, project_lift hy] using congrArg projectToKlein hcenters
+    simpa only [project_lift hx, project_lift hy] using congrArg qZ hcenters
   subst y
   have he := hpR.2.symm.trans hpS
   intro z hz
@@ -1530,12 +1530,12 @@ private theorem exposed_faces_finite (V : Finset Point) :
 private theorem point_finrank : Module.finrank ℝ Point = 3 := by
   simp [Point, EuclideanSpace]
 
-private theorem normal_hyperplane_finrank (u : Point) (hu : u ≠ 0) :
+private theorem qv (u : Point) (hu : u ≠ 0) :
     Module.finrank ℝ ↥(ℝ ∙ u)ᗮ = 2 := by
   letI : Fact (Module.finrank ℝ Point = 2 + 1) := ⟨point_finrank⟩
   exact Submodule.finrank_orthogonal_span_singleton hu
 
-private theorem affineSpan_support {F : Set Point} (p u : Point)
+private theorem zq {F : Set Point} (p u : Point)
     (h : ∀ y ∈ F, inner ℝ u y = inner ℝ u p) :
     affineSpan ℝ F ≤ AffineSubspace.mk' p (ℝ ∙ u)ᗮ := by
   apply affineSpan_le.mpr
@@ -1550,13 +1550,13 @@ private theorem full_span_normal_detected (V : Finset Point)
     (p w : Point) (hw : w ≠ 0) :
     ∃ v ∈ V, inner ℝ w (v - p) ≠ 0 := by
   by_contra! hz
-  have h := affineSpan_support (F := (↑V : Set Point)) p w fun v hv => by
+  have h := zq (F := (↑V : Set Point)) p w fun v hv => by
     simpa only [inner_sub_right, sub_eq_zero] using hz v hv
   rw [affineSpan_eq_top_of_nonempty_interior hint, top_le_iff] at h
   have hd := congrArg AffineSubspace.direction h
   rw [AffineSubspace.direction_top, AffineSubspace.direction_mk'] at hd
   have hr := congrArg (fun K : Submodule ℝ Point => Module.finrank ℝ K) hd
-  rw [finrank_top, point_finrank, normal_hyperplane_finrank w hw] at hr
+  rw [finrank_top, point_finrank, qv w hw] at hr
   omega
 
 private theorem support_on_hull (V : Finset Point) (u : Point) (b : ℝ)
@@ -1577,7 +1577,7 @@ private theorem exposed_face_extend (V : Finset Point)
   have hpEq : inner ℝ u p = b := (hEq ▸ hp).2
   let D := (affineSpan ℝ F).direction
   have hDu : D ≤ (ℝ ∙ u)ᗮ := by
-    have h := AffineSubspace.direction_le (affineSpan_support (F := F) p u
+    have h := AffineSubspace.direction_le (zq (F := F) p u
       (fun y hy => (hEq ▸ hy).2.trans hpEq.symm))
     rwa [AffineSubspace.direction_mk'] at h
   have huD : u ∈ Dᗮ := by
@@ -1717,11 +1717,11 @@ private theorem frontier_in_facet (V : Finset Point)
     obtain ⟨G, hG, hFG, hlt'⟩ := exposed_face_extend V hint F hF.1 hlt
     exact (not_lt_of_ge (hmax G ⟨hG, hFG hF.2⟩)) hlt'
   obtain ⟨_, n, b, hn, _, hEq⟩ := hF.1
-  have hdir := AffineSubspace.direction_le (affineSpan_support p n (F := F) fun y hy =>
+  have hdir := AffineSubspace.direction_le (zq p n (F := F) fun y hy =>
     (hEq ▸ hy).2.trans (hEq ▸ hF.2).2.symm)
   rw [AffineSubspace.direction_mk'] at hdir
   have hhi := Submodule.finrank_mono hdir
-  rw [normal_hyperplane_finrank n hn] at hhi
+  rw [qv n hn] at hhi
   exact hhi.antisymm hlo
 
 private structure FacetPresentation (X : Set Point) where
@@ -1750,9 +1750,9 @@ private def FacetPresentation.value {X : Set Point} (P : FacetPresentation X)
     (F : Set Point) (x : Point) : ℝ := P.offset F + inner ℝ (P.slope F) x
 
 private def FacetPresentation.normal {X : Set Point} (P : FacetPresentation X)
-    (F : Set Point) : LorentzPoint := (P.offset F, -P.slope F)
+    (F : Set Point) : qA := (P.offset F, -P.slope F)
 
-private theorem support_strict_at_interior {X : Set Point} {p g : Point} {b : ℝ}
+private theorem zA {X : Set Point} {p g : Point} {b : ℝ}
     (hp : p ∈ interior X) (hg : g ≠ 0)
     (hle : ∀ x ∈ X, 0 ≤ b + inner ℝ g x) :
     0 < b + inner ℝ g p := by
@@ -1806,7 +1806,7 @@ private theorem facet_presentation (V : Finset Point) (hV : (↑V : Set Point) �
       have h := (hn F hF).1
       rw [hzero, norm_zero] at h
       nlinarith
-    exact support_strict_at_interior hp hg (hn F hF).2.1
+    exact zA hp hg (hn F hF).2.1
   have hcover : U ⊆ interior X ∪ Xᶜ := by
     intro x hx
     by_cases hxX : x ∈ X
@@ -1860,41 +1860,41 @@ private theorem facet_presentation (V : Finset Point) (hV : (↑V : Set Point) �
 private theorem FacetPresentation.normal_unit {X : Set Point} (P : FacetPresentation X)
     {F : Set Point} (hF : F ∈ P.facets) :
     lorentz (P.normal F) (P.normal F) = -1 := by
-  rw [lorentz_diag]
+  rw [zp]
   simpa [FacetPresentation.normal] using congrArg Neg.neg (P.normalized F hF)
 
-private theorem square_root_positive {x : Point} (hx : x ∈ kleinSpace) :
+private theorem qr {x : Point} (hx : x ∈ kleinSpace) :
     0 < Real.sqrt (1 - ‖x‖ ^ 2) := by
   have h : ‖x‖ < 1 := hx
   exact Real.sqrt_pos.2 (by nlinarith [norm_nonneg x])
 
-private theorem affine_ball_containment {X : Set Point} (P : FacetPresentation X)
+private theorem zL {X : Set Point} (P : FacetPresentation X)
     (x : Point) (r : ℝ) (hx : x ∈ X) (hr : 0 ≤ r) :
     roundBall x r ⊆ X ↔ ∀ F ∈ P.facets,
       Real.sinh r * Real.sqrt (1 - ‖x‖ ^ 2) ≤ P.value F x := by
   have hx' : x ∈ kleinSpace ∧ ∀ F ∈ P.facets, 0 ≤ P.value F x := by
     rw [P.solid] at hx
     exact hx
-  have hk := square_root_positive hx'.1
+  have hk := qr hx'.1
   have hyp (F : Set Point) (hF : F ∈ P.facets) :
       roundBall x r ⊆ {y ∈ kleinSpace | 0 ≤ P.value F y} ↔
         Real.sinh r * Real.sqrt (1 - ‖x‖ ^ 2) ≤ P.value F x := by
     have he : {y ∈ kleinSpace | 0 ≤ P.value F y} =
-        {y ∈ kleinSpace | 0 ≤ lorentz (P.normal F) (liftToHyperboloid y)} := by
+        {y ∈ kleinSpace | 0 ≤ lorentz (P.normal F) (qE y)} := by
       ext y
       refine and_congr_right (fun hy => ?_)
-      change 0 ≤ P.value F y ↔ 0 ≤ lorentz (P.offset F, -P.slope F) (liftToHyperboloid y)
-      rw [lorentz_affine_support]
-      rw [le_div_iff₀ (square_root_positive hy), zero_mul]
+      change 0 ≤ P.value F y ↔ 0 ≤ lorentz (P.offset F, -P.slope F) (qE y)
+      rw [qh]
+      rw [le_div_iff₀ (qr hy), zero_mul]
       rfl
     rw [he, klein_ball_halfspace x (P.normal F) r hx'.1 (P.normal_unit hF) hr]
-    · rw [lorentz_comm]
-      change Real.sinh r ≤ lorentz (P.offset F, -P.slope F) (liftToHyperboloid x) ↔ _
-      rw [lorentz_affine_support, le_div_iff₀ hk]
+    · rw [qc]
+      change Real.sinh r ≤ lorentz (P.offset F, -P.slope F) (qE x) ↔ _
+      rw [qh, le_div_iff₀ hk]
       rfl
-    · rw [lorentz_comm]
-      change 0 ≤ lorentz (P.offset F, -P.slope F) (liftToHyperboloid x)
-      rw [lorentz_affine_support]
+    · rw [qc]
+      change 0 ≤ lorentz (P.offset F, -P.slope F) (qE x)
+      rw [qh]
       exact div_nonneg (hx'.2 F hF) hk.le
   constructor
   · intro h F hF
@@ -1916,44 +1916,44 @@ private theorem affine_tangent_facets {X : Set Point} (P : FacetPresentation X)
   have hx' : x ∈ kleinSpace := by
     rw [P.solid] at hx
     exact hx.1
-  have hk := square_root_positive hx'
-  have hle := (affine_ball_containment P x r hx hr).mp hball
+  have hk := qr hx'
+  have hle := (zL P x r hx hr).mp hball
   ext F
   by_cases hF : F ∈ P.facets
   · have hn := P.normal_unit hF
-    have he : lorentz (liftToHyperboloid x) (P.normal F) =
+    have he : lorentz (qE x) (P.normal F) =
         P.value F x / Real.sqrt (1 - ‖x‖ ^ 2) := by
-      rw [lorentz_comm]
-      exact lorentz_affine_support x (P.slope F) (P.offset F)
+      rw [qc]
+      exact qh x (P.slope F) (P.offset F)
     have h := (le_div_iff₀ hk).mpr (hle F hF)
-    obtain ⟨p, _, hp⟩ := hyperboloid_contacts (liftToHyperboloid x) (P.normal F) r
-      (klein_lift_unit hx') hn hr (he.symm ▸ h)
+    obtain ⟨p, _, hp⟩ := hyperboloid_contacts (qE x) (P.normal F) r
+      (qk hx') hn hr (he.symm ▸ h)
     constructor
     · rintro ⟨_, _, y, hy, hys⟩
       rw [P.facet F hF] at hy
       have hY : P.value F y = 0 := hy.2
-      have hLor : lorentz (P.normal F) (liftToHyperboloid y) = 0 := by
-        change lorentz (P.offset F, -P.slope F) (liftToHyperboloid y) = 0
-        rw [lorentz_affine_support]
+      have hLor : lorentz (P.normal F) (qE y) = 0 := by
+        change lorentz (P.offset F, -P.slope F) (qE y) = 0
+        rw [qh]
         change P.value F y / _ = 0
         rw [hY, zero_div]
-      have hnEq := ((hp _).mp ⟨klein_lift_unit hys.1,
-        klein_cosh_lorentz x y ▸ hys.2, hLor⟩).1
+      have hnEq := ((hp _).mp ⟨qk hys.1,
+        qY x y ▸ hys.2, hLor⟩).1
       rw [he, div_eq_iff hk.ne'] at hnEq
       exact ⟨hF, hnEq⟩
     · rintro ⟨_, hEq⟩
-      have hd : lorentz (liftToHyperboloid x) (P.normal F) = Real.sinh r := by
+      have hd : lorentz (qE x) (P.normal F) = Real.sinh r := by
         rwa [he, div_eq_iff hk.ne']
       obtain ⟨hpU, hpD, hpL⟩ := (hp p).mpr ⟨hd, rfl⟩
-      let y := projectToKlein p
+      let y := qZ p
       have hy : y ∈ kleinSpace := project_klein hpU
-      have hys : onSphere x r y := ⟨hy, by rwa [klein_cosh_lorentz, lift_project hpU]⟩
+      have hys : onSphere x r y := ⟨hy, by rwa [qY, lift_project hpU]⟩
       have hyX := hball (show y ∈ roundBall x r from ⟨hy, hys.2.le⟩)
       have hzero : P.value F y = 0 := by
         rw [← lift_project hpU] at hpL
-        change lorentz (P.offset F, -P.slope F) (liftToHyperboloid y) = 0 at hpL
-        rw [lorentz_affine_support] at hpL
-        exact (div_eq_zero_iff.mp hpL).resolve_right (square_root_positive hy).ne'
+        change lorentz (P.offset F, -P.slope F) (qE y) = 0 at hpL
+        rw [qh] at hpL
+        exact (div_eq_zero_iff.mp hpL).resolve_right (qr hy).ne'
       have hyF : y ∈ F := (P.facet F hF).symm ▸
         (show y ∈ X ∧ P.value F y = 0 from ⟨hyX, hzero⟩)
       have hface := (P.mem_facets F).mp hF
@@ -2020,31 +2020,31 @@ private theorem facet_frontier {X : Set Point} (P : FacetPresentation X)
 private theorem FacetPresentation.sphere_contact {X : Set Point} (P : FacetPresentation X)
     {x y : Point} {r : ℝ} {F : Set Point} (hx : x ∈ X) (hr : 0 ≤ r)
     (hball : roundBall x r ⊆ X) (hF : F ∈ P.facets) (hyF : y ∈ F) (hy : onSphere x r y) :
-    Real.cosh r • liftToHyperboloid y =
-      liftToHyperboloid x + Real.sinh r • P.normal F := by
+    Real.cosh r • qE y =
+      qE x + Real.sinh r • P.normal F := by
   have hxk := P.klein hx
-  have hsep : Real.sinh r ≤ lorentz (liftToHyperboloid x) (P.normal F) := by
-    have h := (affine_ball_containment P x r hx hr).mp hball F hF
-    rw [lorentz_comm]
-    change Real.sinh r ≤ lorentz (P.offset F, -P.slope F) (liftToHyperboloid x)
-    rw [lorentz_affine_support, le_div_iff₀ (square_root_positive hxk)]
+  have hsep : Real.sinh r ≤ lorentz (qE x) (P.normal F) := by
+    have h := (zL P x r hx hr).mp hball F hF
+    rw [qc]
+    change Real.sinh r ≤ lorentz (P.offset F, -P.slope F) (qE x)
+    rw [qh, le_div_iff₀ (qr hxk)]
     exact h
-  obtain ⟨p, hp, heq⟩ := hyperboloid_contacts (liftToHyperboloid x) (P.normal F) r
-    (klein_lift_unit hxk) (P.normal_unit hF) hr hsep
-  have hy0 : lorentz (P.normal F) (liftToHyperboloid y) = 0 := by
+  obtain ⟨p, hp, heq⟩ := hyperboloid_contacts (qE x) (P.normal F) r
+    (qk hxk) (P.normal_unit hF) hr hsep
+  have hy0 : lorentz (P.normal F) (qE y) = 0 := by
     have h : y ∈ {y ∈ X | P.offset F + inner ℝ (P.slope F) y = 0} := P.facet F hF ▸ hyF
-    change lorentz (P.offset F, -P.slope F) (liftToHyperboloid y) = 0
-    rw [lorentz_affine_support, h.2, zero_div]
+    change lorentz (P.offset F, -P.slope F) (qE y) = 0
+    rw [qh, h.2, zero_div]
   obtain ⟨hval, hyEq⟩ := (heq _).mp
-    ⟨klein_lift_unit hy.1, klein_cosh_lorentz x y ▸ hy.2, hy0⟩
+    ⟨qk hy.1, qY x y ▸ hy.2, hy0⟩
   rw [hyEq]
   exact hp hval
 
 private theorem smul_lorentz_injective {a : ℝ} (ha : a ≠ 0) :
-    Function.Injective (fun z : LorentzPoint => a • z) := by
+    Function.Injective (fun z : qA => a • z) := by
   intro x y h
   simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using
-    congrArg (fun z : LorentzPoint => a⁻¹ • z) h
+    congrArg (fun z : qA => a⁻¹ • z) h
 
 private theorem FacetPresentation.contact_point_unique {X : Set Point} (P : FacetPresentation X)
     {x y z : Point} {r : ℝ} {F : Set Point} (hx : x ∈ X) (hr : 0 ≤ r)
@@ -2055,7 +2055,7 @@ private theorem FacetPresentation.contact_point_unique {X : Set Point} (P : Face
     (P.sphere_contact hx hr hball hF hzF hz).symm
   have hc : Real.cosh r ≠ 0 := (zero_lt_one.trans_le (Real.one_le_cosh r)).ne'
   simpa only [project_lift hy.1, project_lift hz.1] using
-    congrArg projectToKlein (smul_lorentz_injective hc he)
+    congrArg qZ (smul_lorentz_injective hc he)
 
 private theorem FacetPresentation.contact_facet_unique {X : Set Point} (P : FacetPresentation X)
     {x y : Point} {r : ℝ} {F G : Set Point} (hx : x ∈ X) (hr : 0 < r)
@@ -2073,18 +2073,18 @@ private theorem FacetPresentation.contact_facet_unique {X : Set Point} (P : Face
 private theorem ball_contains_center {x : Point} (hx : x ∈ kleinSpace) (r : ℝ) :
     x ∈ roundBall x r := by
   refine ⟨hx, ?_⟩
-  rw [klein_cosh_lorentz, (klein_lift_unit hx).2]
+  rw [qY, (qk hx).2]
   exact Real.one_le_cosh r
 
 private theorem active_slope_quadratic {X : Set Point} (P : FacetPresentation X)
     (F : Set Point) (hF : F ∈ P.facets) (x : Point) (t : ℝ) (h : P.value F x = t) :
-    slopeQuadratic x t (P.slope F) = 1 := by
+    qT x t (P.slope F) = 1 := by
   have h' : t - inner ℝ (P.slope F) x = P.offset F := by
     dsimp [FacetPresentation.value] at h
     linarith
-  rw [slopeQuadratic, h', P.normalized F hF]
+  rw [qT, h', P.normalized F hF]
 
-private def strictStratum {X : Set Point} (P : FacetPresentation X)
+private def zT {X : Set Point} (P : FacetPresentation X)
     (A : Set (Set Point)) (a : Set Point) : Set Point :=
   {x ∈ X | 0 < P.value a x ∧ (∀ F ∈ A, P.value F x = P.value a x) ∧
     (∀ F ∈ P.facets, F ∉ A → P.value a x < P.value F x)}
@@ -2096,8 +2096,8 @@ private def weakStratum {X : Set Point} (P : FacetPresentation X)
 
 private theorem stratum_closure {X : Set Point} (P : FacetPresentation X)
     (A : Set (Set Point)) (a : Set Point) (hX : IsClosed X) (hcv : Convex ℝ X)
-    (hne : (strictStratum P A a).Nonempty) :
-    closure (strictStratum P A a) = weakStratum P A a := by
+    (hne : (zT P A a).Nonempty) :
+    closure (zT P A a) = weakStratum P A a := by
   have hcont (F : Set Point) : Continuous (P.value F) :=
     continuous_const.add (continuous_const.inner continuous_id)
   have hweak : IsClosed (weakStratum P A a) := by
@@ -2118,7 +2118,7 @@ private theorem stratum_closure {X : Set Point} (P : FacetPresentation X)
       hweak
   · obtain ⟨p, hp⟩ := hne
     intro x hx
-    apply closure_mono (show openSegment ℝ x p ⊆ strictStratum P A a from ?_)
+    apply closure_mono (show openSegment ℝ x p ⊆ zT P A a from ?_)
       (segment_subset_closure_openSegment (left_mem_segment ℝ x p))
     intro z hz
     obtain ⟨u, v, hu, hv, huv, rfl⟩ := hz
@@ -2158,10 +2158,10 @@ private theorem medial_contacts_facets {X : Set Point} (P : FacetPresentation X)
   subst b
   exact hyz (P.contact_point_unique hx hmed.2.1.le hmed.2.2.1 ha hya hys hzb hzs)
 
-private theorem medial_centers_strict_stratum {X : Set Point} (P : FacetPresentation X)
+private theorem zl {X : Set Point} (P : FacetPresentation X)
     (A : Set (Set Point)) (a b : Set Point)
     (hA : A ⊆ (↑P.facets : Set (Set Point))) (ha : a ∈ A) (hb : b ∈ A) (hab : a ≠ b) :
-    {x | ∃ r, IsMedialBall X x r ∧ tangentFacets X x r = A} = strictStratum P A a := by
+    {x | ∃ r, IsMedialBall X x r ∧ tangentFacets X x r = A} = zT P A a := by
   ext x
   constructor
   · rintro ⟨r, hmed, hEq⟩
@@ -2173,13 +2173,13 @@ private theorem medial_centers_strict_stratum {X : Set Point} (P : FacetPresenta
         P.value F x = Real.sinh r * Real.sqrt (1 - ‖x‖ ^ 2)} := hval ▸ ha
     refine ⟨hx, ?_, ?_, ?_⟩
     · rw [ha'.2]
-      exact mul_pos (Real.sinh_pos_iff.mpr hmed.2.1) (square_root_positive hmed.1)
+      exact mul_pos (Real.sinh_pos_iff.mpr hmed.2.1) (qr hmed.1)
     · intro F hF
       have hF' : F ∈ {F | F ∈ P.facets ∧
           P.value F x = Real.sinh r * Real.sqrt (1 - ‖x‖ ^ 2)} := hval ▸ hF
       exact hF'.2.trans ha'.2.symm
     · intro F hF hFA
-      have hle := (affine_ball_containment P x r hx hmed.2.1.le).mp hmed.2.2.1 F hF
+      have hle := (zL P x r hx hmed.2.1.le).mp hmed.2.2.1 F hF
       rw [ha'.2]
       refine hle.lt_of_ne fun he => hFA ?_
       rw [hval]
@@ -2188,7 +2188,7 @@ private theorem medial_centers_strict_stratum {X : Set Point} (P : FacetPresenta
     have hxX := hx.1
     have hxK := P.klein hxX
     let c := Real.sqrt (1 - ‖x‖ ^ 2)
-    have hc : 0 < c := square_root_positive hxK
+    have hc : 0 < c := qr hxK
     let r := Real.arsinh (P.value a x / c)
     have hr : 0 < r := by
       apply Real.sinh_pos_iff.mp
@@ -2199,7 +2199,7 @@ private theorem medial_centers_strict_stratum {X : Set Point} (P : FacetPresenta
       dsimp [r]
       rw [Real.sinh_arsinh, div_mul_cancel₀ _ hc.ne']
     have hball : roundBall x r ⊆ X := by
-      apply (affine_ball_containment P x r hxX hr.le).mpr
+      apply (zL P x r hxX hr.le).mpr
       intro F hF
       change Real.sinh r * c ≤ P.value F x
       rw [hval]
@@ -2234,7 +2234,7 @@ private theorem medial_cells_affine {X : Set Point} (P : FacetPresentation X)
     medialCells X = {F | IsFace X F ∧ faceDimension F ≤ 1} ∪
       {F | ∃ (A : Set (Set Point)) (a b : Set Point),
         A ⊆ (↑P.facets : Set (Set Point)) ∧ a ∈ A ∧ b ∈ A ∧ a ≠ b ∧
-        (strictStratum P A a).Nonempty ∧ F = weakStratum P A a} := by
+        (zT P A a).Nonempty ∧ F = weakStratum P A a} := by
   ext F
   change (_ ∨ _) ↔ (_ ∨ _)
   apply or_congr_right
@@ -2250,27 +2250,27 @@ private theorem medial_cells_affine {X : Set Point} (P : FacetPresentation X)
     obtain ⟨x, r, hm, hA⟩ := hSne
     obtain ⟨hsub, a, ha, b, hb, hab⟩ := medial_contacts_facets P hm
     rw [hA] at hsub ha hb
-    have hS : S = strictStratum P A a := medial_centers_strict_stratum P A a b hsub ha hb hab
-    have hSne' : (strictStratum P A a).Nonempty :=
+    have hS : S = zT P A a := zl P A a b hsub ha hb hab
+    have hSne' : (zT P A a).Nonempty :=
       ⟨x, hS ▸ (show x ∈ S from ⟨r, hm, hA⟩)⟩
     refine ⟨A, a, b, hsub, ha, hb, hab, hSne', ?_⟩
     exact hEq.trans ((congrArg closure hS).trans (stratum_closure P A a hclosed hconv hSne'))
   · rintro ⟨A, a, b, hsub, ha, hb, hab, hne, rfl⟩
-    have hS := medial_centers_strict_stratum P A a b hsub ha hb hab
+    have hS := zl P A a b hsub ha hb hab
     have hcl := stratum_closure P A a hclosed hconv hne
     exact ⟨hcl ▸ hne.closure, A, hcl.symm.trans (congrArg closure hS.symm)⟩
 
-private def affineFeasible {ι E : Type*} (I : Finset ι) (f : ι → E → ℝ) : Set E :=
+private def qV {ι E : Type*} (I : Finset ι) (f : ι → E → ℝ) : Set E :=
   {x | ∀ i ∈ I, 0 ≤ f i x}
 
-private def tightCell {ι E : Type*} (I : Finset ι) (f : ι → E → ℝ) (p : E) : Set E :=
-  {x ∈ affineFeasible I f | ∀ i ∈ I, f i p = 0 → f i x = 0}
+private def zJ {ι E : Type*} (I : Finset ι) (f : ι → E → ℝ) (p : E) : Set E :=
+  {x ∈ qV I f | ∀ i ∈ I, f i p = 0 → f i x = 0}
 
-private def AffineValues {ι E : Type*} [AddCommGroup E] [Module ℝ E] (f : ι → E → ℝ) : Prop :=
+private def zG {ι E : Type*} [AddCommGroup E] [Module ℝ E] (f : ι → E → ℝ) : Prop :=
   ∀ i x y (a b : ℝ), a + b = 1 → f i (a • x + b • y) = a * f i x + b * f i y
 
 private theorem exists_strict_for_finite_constraints {ι E : Type*}
-    [AddCommGroup E] [Module ℝ E] (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f)
+    [AddCommGroup E] [Module ℝ E] (I : Finset ι) (f : ι → E → ℝ) (hf : zG f)
     (G : Set E) (hconv : Convex ℝ G) (hne : G.Nonempty)
     (hn : ∀ i ∈ I, ∀ x ∈ G, 0 ≤ f i x) (hpos : ∀ i ∈ I, ∃ x ∈ G, 0 < f i x) :
     ∃ p ∈ G, ∀ i ∈ I, 0 < f i p := by
@@ -2292,9 +2292,9 @@ private theorem exists_strict_for_finite_constraints {ι E : Type*}
 
 private theorem tightCell_minimal {ι E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f)
-    (hc : ∀ i, Continuous (f i)) {G : Set E} (hG : IsExtreme ℝ (affineFeasible I f) G)
-    {p : E} (hp : p ∈ G) : tightCell I f p ⊆ G := by
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f)
+    (hc : ∀ i, Continuous (f i)) {G : Set E} (hG : IsExtreme ℝ (qV I f) G)
+    {p : E} (hp : p ∈ G) : zJ I f p ⊆ G := by
   intro q hq
   let m (t : ℝ) := (1 + t) • p + (-t) • q
   have hm : Continuous m :=
@@ -2317,7 +2317,7 @@ private theorem tightCell_minimal {ι E : Type*} [AddCommGroup E] [Module ℝ E]
     rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos ht]
     dsimp [t]
     linarith)
-  have hmQ : m t ∈ affineFeasible I f := by
+  have hmQ : m t ∈ qV I f := by
     intro i hi
     by_cases hz : f i p = 0
     · have hqz : f i q = 0 := hq.2 i hi hz
@@ -2338,12 +2338,12 @@ private theorem tightCell_minimal {ι E : Type*} [AddCommGroup E] [Module ℝ E]
       abel
   exact hG.2 hq.1 hmQ hp hpseg
 
-private theorem exists_point_generating_face {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+private theorem qx {ι E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f)
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f)
     (hc : ∀ i, Continuous (f i)) {G : Set E}
-    (hG : IsExtreme ℝ (affineFeasible I f) G) (hconv : Convex ℝ G) (hne : G.Nonempty) :
-    ∃ p ∈ G, G = tightCell I f p := by
+    (hG : IsExtreme ℝ (qV I f) G) (hconv : Convex ℝ G) (hne : G.Nonempty) :
+    ∃ p ∈ G, G = zJ I f p := by
   let J := I.filter (fun i => ∃ x ∈ G, 0 < f i x)
   have hJ (i : ι) (hi : i ∈ J) : ∃ x ∈ G, 0 < f i x := (Finset.mem_filter.mp hi).2
   obtain ⟨p, hp, hpos⟩ := exists_strict_for_finite_constraints J f hf G hconv hne
@@ -2356,10 +2356,10 @@ private theorem exists_point_generating_face {ι E : Type*} [AddCommGroup E] [Mo
   by_contra hne'
   exact (hpos i (Finset.mem_filter.mpr ⟨hi, x, hx, hxle.lt_of_ne (Ne.symm hne')⟩)).ne' hz
 
-private theorem affine_feasible_closed {ι E : Type*} [TopologicalSpace E]
+private theorem zS {ι E : Type*} [TopologicalSpace E]
     (I : Finset ι) (f : ι → E → ℝ) (hc : ∀ i, Continuous (f i)) :
-    IsClosed (affineFeasible I f) := by
-  have h : affineFeasible I f = ⋂ i ∈ I, {x | 0 ≤ f i x} := by
+    IsClosed (qV I f) := by
+  have h : qV I f = ⋂ i ∈ I, {x | 0 ≤ f i x} := by
     ext x
     exact ⟨fun hx => Set.mem_iInter₂.mpr fun i hi => hx i hi,
       fun hx i hi => Set.mem_iInter₂.mp hx i hi⟩
@@ -2368,20 +2368,20 @@ private theorem affine_feasible_closed {ι E : Type*} [TopologicalSpace E]
 
 private theorem tight_cell_closed {ι E : Type*} [TopologicalSpace E]
     (I : Finset ι) (f : ι → E → ℝ) (hc : ∀ i, Continuous (f i)) (p : E) :
-    IsClosed (tightCell I f p) := by
-  have h : tightCell I f p = affineFeasible I f ∩
+    IsClosed (zJ I f p) := by
+  have h : zJ I f p = qV I f ∩
       ⋂ i ∈ I.filter (fun i => f i p = 0), {x | f i x = 0} := by
     ext x
     exact and_congr_right fun _ => ⟨fun h => Set.mem_iInter₂.mpr fun i hi =>
       h i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2,
       fun h i hi hz => Set.mem_iInter₂.mp h i (Finset.mem_filter.mpr ⟨hi, hz⟩)⟩
   rw [h]
-  exact (affine_feasible_closed I f hc).inter
+  exact (zS I f hc).inter
     (isClosed_iInter fun i => isClosed_iInter fun _ => isClosed_eq (hc i) continuous_const)
 
-private theorem tight_cell_convex {ι E : Type*} [AddCommGroup E] [Module ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f) (p : E) :
-    Convex ℝ (tightCell I f p) := by
+private theorem zv {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f) (p : E) :
+    Convex ℝ (zJ I f p) := by
   intro x hx y hy a b ha hb hab
   refine ⟨?_, ?_⟩
   · intro i hi
@@ -2391,9 +2391,9 @@ private theorem tight_cell_convex {ι E : Type*} [AddCommGroup E] [Module ℝ E]
   · intro i hi hz
     rw [hf i x y a b hab, hx.2 i hi hz, hy.2 i hi hz, mul_zero, mul_zero, add_zero]
 
-private theorem tight_cell_extreme {ι E : Type*} [AddCommGroup E] [Module ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f) (p : E) :
-    IsExtreme ℝ (affineFeasible I f) (tightCell I f p) := by
+private theorem zm {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f) (p : E) :
+    IsExtreme ℝ (qV I f) (zJ I f p) := by
   refine ⟨fun x hx => hx.1, ?_⟩
   intro x hx y hy z hz hseg
   obtain ⟨a, b, ha, hb, hab, rfl⟩ := hseg
@@ -2405,18 +2405,18 @@ private theorem tight_cell_extreme {ι E : Type*} [AddCommGroup E] [Module ℝ E
   exact (add_pos_of_pos_of_nonneg (mul_pos ha ((hx i hi).lt_of_ne (Ne.symm hn)))
     (mul_nonneg hb.le (hy i hi))).ne' he
 
-private theorem tight_cell_singleton_iff {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+private theorem zc {ι E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f)
-    (hc : ∀ i, Continuous (f i)) {p : E} (hp : p ∈ affineFeasible I f) :
-    tightCell I f p = {p} ↔ p ∈ (affineFeasible I f).extremePoints ℝ := by
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f)
+    (hc : ∀ i, Continuous (f i)) {p : E} (hp : p ∈ qV I f) :
+    zJ I f p = {p} ↔ p ∈ (qV I f).extremePoints ℝ := by
   constructor
   · intro h
-    have he := tight_cell_extreme I f hf p
+    have he := zm I f hf p
     rw [h] at he
     exact he.extremePoints_subset_extremePoints (by rw [extremePoints_singleton]; rfl)
   · intro h
-    have he : IsExtreme ℝ (affineFeasible I f) {p} := by
+    have he : IsExtreme ℝ (qV I f) {p} := by
       refine ⟨fun x hx => (show x = p from hx).symm ▸ hp, ?_⟩
       intro x hx y hy z hz hseg
       have hz' : z = p := hz
@@ -2425,21 +2425,21 @@ private theorem tight_cell_singleton_iff {ι E : Type*} [AddCommGroup E] [Module
     apply le_antisymm (tightCell_minimal I f hf hc he rfl)
     exact Set.singleton_subset_iff.mpr ⟨hp, fun _ _ h => h⟩
 
-private theorem affine_feasible_extreme_points_finite {ι E : Type*}
+private theorem zK {ι E : Type*}
     [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
-    (I : Finset ι) (f : ι → E → ℝ) (hf : AffineValues f)
+    (I : Finset ι) (f : ι → E → ℝ) (hf : zG f)
     (hc : ∀ i, Continuous (f i)) :
-    ((affineFeasible I f).extremePoints ℝ).Finite := by
-  let S := (affineFeasible I f).extremePoints ℝ
+    ((qV I f).extremePoints ℝ).Finite := by
+  let S := (qV I f).extremePoints ℝ
   let mask (p : E) := {i ∈ (↑I : Set ι) | f i p = 0}
   have hinj : Set.InjOn mask S := by
     intro p hp q hq he
-    have hqp : q ∈ tightCell I f p := by
+    have hqp : q ∈ zJ I f p := by
       refine ⟨extremePoints_subset hq, ?_⟩
       intro i hi hz
       have hm : i ∈ mask p := ⟨hi, hz⟩
       exact (he ▸ hm).2
-    have ht := (tight_cell_singleton_iff I f hf hc (extremePoints_subset hp)).mpr hp
+    have ht := (zc I f hf hc (extremePoints_subset hp)).mpr hp
     rw [ht] at hqp
     exact (show q = p from hqp).symm
   exact (((I.finite_toSet.finite_subsets).subset
@@ -2448,7 +2448,7 @@ private theorem affine_feasible_extreme_points_finite {ι E : Type*}
       exact fun _ hi => hi.1)).of_finite_image hinj)
 
 private theorem facet_values_affine {X : Set Point} (P : FacetPresentation X) :
-    AffineValues P.value := by
+    zG P.value := by
   intro F x y a b hab
   simp only [FacetPresentation.value, inner_add_right, real_inner_smul_right]
   nlinarith [congrArg (fun r : ℝ => r * P.offset F) hab]
@@ -2478,12 +2478,12 @@ private theorem exposed_face_properties {X F : Set Point}
     have hh' := mul_le_mul_of_nonneg_left (hle y hy) hc.le
     nlinarith [congrArg (fun k : ℝ => k * b) hac]
 
-private theorem exposed_face_dimension_strict {X F G : Set Point}
+private theorem zI {X F G : Set Point}
     (hF : IsFace X F) (hG : G ⊆ X) (hFG : F ⊂ G) :
     faceDimension F < faceDimension G := by
   obtain ⟨⟨p, hp⟩, n, b, _, _, he⟩ := hF
   have hp' : p ∈ {x ∈ X | inner ℝ n x = b} := he ▸ hp
-  have hn := AffineSubspace.direction_le (affineSpan_support (F := F) p n fun x hx =>
+  have hn := AffineSubspace.direction_le (zq (F := F) p n fun x hx =>
     (he ▸ hx).2.trans hp'.2.symm)
   rw [AffineSubspace.direction_mk'] at hn
   apply Submodule.finrank_lt_finrank_of_lt
@@ -2503,14 +2503,14 @@ private theorem exposed_face_dimension_strict {X F G : Set Point}
 private theorem base_tight_cell_face {X : Set Point} (P : FacetPresentation X)
     (hint : (interior X).Nonempty) {p : Point} (hp : p ∈ X)
     {a : Set Point} (ha : a ∈ P.facets) (hpa : P.value a p = 0) :
-    IsFace X (tightCell P.facets P.value p) := by
+    IsFace X (zJ P.facets P.value p) := by
   let A := P.facets.filter (fun F => P.value F p = 0)
   have haA : a ∈ A := Finset.mem_filter.mpr ⟨ha, hpa⟩
   let n : Point := ∑ F ∈ A, P.slope F
   let b : ℝ := ∑ F ∈ A, P.offset F
   have hsum (x : Point) : (∑ F ∈ A, P.value F x) = b + inner ℝ n x := by
     simp only [FacetPresentation.value, Finset.sum_add_distrib, n, b, sum_inner]
-  have hpQ : p ∈ affineFeasible P.facets P.value := by
+  have hpQ : p ∈ qV P.facets P.value := by
     rw [P.global_solid] at hp
     exact hp
   have hzp : b + inner ℝ n p = 0 := by
@@ -2528,7 +2528,7 @@ private theorem base_tight_cell_face {X : Set Point} (P : FacetPresentation X)
       rw [he, norm_zero] at h
       nlinarith
     have hpos : 0 < P.value a x :=
-      support_strict_at_interior hx hFa (fun y hy => hnonneg y hy a haA)
+      zA hx hFa (fun y hy => hnonneg y hy a haA)
     have hle := Finset.single_le_sum (fun F hF => hnonneg x (interior_subset hx) F hF) haA
     intro he
     have hz : b = 0 := by simpa [he] using hzp
@@ -2573,8 +2573,8 @@ private theorem base_tight_cell_dimension {X : Set Point} (P : FacetPresentation
     (hint : (interior X).Nonempty) {p : Point} (hp : p ∈ X)
     {a b : Set Point} (ha : a ∈ P.facets) (hb : b ∈ P.facets) (hab : a ≠ b)
     (hpa : P.value a p = 0) (hpb : P.value b p = 0) :
-    faceDimension (tightCell P.facets P.value p) ≤ 1 := by
-  let F := tightCell P.facets P.value p
+    faceDimension (zJ P.facets P.value p) ≤ 1 := by
+  let F := zJ P.facets P.value p
   have hsub (c : Set Point) (hc : c ∈ P.facets) (hz : P.value c p = 0) : F ⊆ c := by
     intro x hx
     rw [P.facet c hc]
@@ -2592,26 +2592,26 @@ private theorem base_tight_cell_dimension {X : Set Point} (P : FacetPresentation
   have hFa : F ⊂ a := by
     refine Set.ssubset_iff_subset_ne.mpr ⟨hsub a ha hpa, ?_⟩
     intro he
-    have hlt := exposed_face_dimension_strict ((P.mem_facets a).mp ha).1 hbX
+    have hlt := zI ((P.mem_facets a).mp ha).1 hbX
       (Set.ssubset_iff_subset_ne.mpr ⟨he ▸ hsub b hb hpb, hab⟩)
     omega
-  have hlt := exposed_face_dimension_strict (base_tight_cell_face P hint hp ha hpa) haX hFa
+  have hlt := zI (base_tight_cell_face P hint hp ha hpa) haX hFa
   omega
 
 private theorem base_face_generated {X : Set Point} (P : FacetPresentation X)
     (hX : Convex ℝ X) {F : Set Point} (hF : IsFace X F) (hdim : faceDimension F ≤ 1) :
     ∃ p ∈ X, ∃ a ∈ P.facets, ∃ b ∈ P.facets, a ≠ b ∧
-      P.value a p = 0 ∧ P.value b p = 0 ∧ F = tightCell P.facets P.value p := by
-  have he : X = affineFeasible P.facets P.value := P.global_solid
+      P.value a p = 0 ∧ P.value b p = 0 ∧ F = zJ P.facets P.value p := by
+  have he : X = qV P.facets P.value := P.global_solid
   obtain ⟨hc, hG⟩ := exposed_face_properties hX hF
-  obtain ⟨p, hp, hEq⟩ := exists_point_generating_face P.facets P.value (facet_values_affine P)
+  obtain ⟨p, hp, hEq⟩ := qx P.facets P.value (facet_values_affine P)
     (facet_values_continuous P) (he ▸ hG) hc hF.1
   have hpX := hG.1 hp
   have hfront : p ∈ frontier X := by
     refine ⟨subset_closure hpX, ?_⟩
     obtain ⟨_, n, b, hn, hle, hface⟩ := hF
     intro hi
-    have hpos := support_strict_at_interior (g := -n) (b := b) hi (neg_ne_zero.mpr hn)
+    have hpos := zA (g := -n) (b := b) hi (neg_ne_zero.mpr hn)
       (fun x hx => by rw [inner_neg_left]; linarith [hle x hx])
     have hzero : p ∈ {x ∈ X | inner ℝ n x = b} := hface ▸ hp
     rw [inner_neg_left, hzero.2, add_neg_cancel] at hpos
@@ -2639,24 +2639,24 @@ private theorem base_face_generated {X : Set Point} (P : FacetPresentation X)
   obtain ⟨b, hb, hab, hpb⟩ := hex
   exact ⟨p, hpX, a, ha, b, hb, hab, hpa, hpb, hEq⟩
 
-private def roofIndices {X : Set Point} (P : FacetPresentation X) :
+private def qI {X : Set Point} (P : FacetPresentation X) :
     Finset (Option (Set Point)) :=
   insert none (P.facets.image some)
 
-private def roofSlack {X : Set Point} (P : FacetPresentation X) :
-    Option (Set Point) → LorentzPoint → ℝ
+private def qR {X : Set Point} (P : FacetPresentation X) :
+    Option (Set Point) → qA → ℝ
   | none, z => z.1
   | some F, z => P.value F z.2 - z.1
 
-private def roof {X : Set Point} (P : FacetPresentation X) : Set LorentzPoint :=
-  affineFeasible (roofIndices P) (roofSlack P)
+private def roof {X : Set Point} (P : FacetPresentation X) : Set qA :=
+  qV (qI P) (qR P)
 
-private def roofCell {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
-    Set LorentzPoint :=
-  tightCell (roofIndices P) (roofSlack P) p
+private def qG {X : Set Point} (P : FacetPresentation X) (p : qA) :
+    Set qA :=
+  zJ (qI P) (qR P) p
 
-private theorem roof_slack_affine {X : Set Point} (P : FacetPresentation X) :
-    AffineValues (roofSlack P) := by
+private theorem qe {X : Set Point} (P : FacetPresentation X) :
+    zG (qR P) := by
   intro i x y a b hab
   cases i with
   | none => rfl
@@ -2666,20 +2666,20 @@ private theorem roof_slack_affine {X : Set Point} (P : FacetPresentation X) :
     rw [facet_values_affine P F x.2 y.2 a b hab]
     ring
 
-private theorem roof_slack_continuous {X : Set Point} (P : FacetPresentation X)
-    (i : Option (Set Point)) : Continuous (roofSlack P i) := by
+private theorem qj {X : Set Point} (P : FacetPresentation X)
+    (i : Option (Set Point)) : Continuous (qR P i) := by
   cases i with
   | none => exact continuous_fst
   | some F => exact ((facet_values_continuous P F).comp continuous_snd).sub continuous_fst
 
-private def roofDerivative {X : Set Point} (P : FacetPresentation X) :
-    Option (Set Point) → LorentzPoint → ℝ
+private def qS {X : Set Point} (P : FacetPresentation X) :
+    Option (Set Point) → qA → ℝ
   | none, d => d.1
   | some F, d => inner ℝ (P.slope F) d.2 - d.1
 
-private theorem roof_slack_ray {X : Set Point} (P : FacetPresentation X)
-    (i : Option (Set Point)) (p d : LorentzPoint) (r : ℝ) :
-    roofSlack P i (p + r • d) = roofSlack P i p + r * roofDerivative P i d := by
+private theorem zW {X : Set Point} (P : FacetPresentation X)
+    (i : Option (Set Point)) (p d : qA) (r : ℝ) :
+    qR P i (p + r • d) = qR P i p + r * qS P i d := by
   cases i with
   | none => rfl
   | some F =>
@@ -2690,13 +2690,13 @@ private theorem roof_slack_ray {X : Set Point} (P : FacetPresentation X)
     rw [inner_add_right, real_inner_smul_right]
     ring
 
-private def roofTangentCone {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
-    Set LorentzPoint :=
-  affineFeasible ((roofIndices P).filter (fun i => roofSlack P i p = 0)) (roofDerivative P)
+private def qN {X : Set Point} (P : FacetPresentation X) (p : qA) :
+    Set qA :=
+  qV ((qI P).filter (fun i => qR P i p = 0)) (qS P)
 
-private def roofDerivativeLinear {X : Set Point} (P : FacetPresentation X)
-    (i : Option (Set Point)) : LorentzPoint →ₗ[ℝ] ℝ where
-  toFun := roofDerivative P i
+private def qM {X : Set Point} (P : FacetPresentation X)
+    (i : Option (Set Point)) : qA →ₗ[ℝ] ℝ where
+  toFun := qS P i
   map_add' x y := by
     cases i with
     | none => rfl
@@ -2714,34 +2714,34 @@ private def roofDerivativeLinear {X : Set Point} (P : FacetPresentation X)
       rw [real_inner_smul_right]
       ring
 
-private def roofDirection {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
-    Submodule ℝ LorentzPoint :=
-  ⨅ i ∈ (roofIndices P).filter (fun i => roofSlack P i p = 0),
-    LinearMap.ker (roofDerivativeLinear P i)
+private def zd {X : Set Point} (P : FacetPresentation X) (p : qA) :
+    Submodule ℝ qA :=
+  ⨅ i ∈ (qI P).filter (fun i => qR P i p = 0),
+    LinearMap.ker (qM P i)
 
-private theorem roof_direction_mem_iff {X : Set Point} (P : FacetPresentation X)
-    (p d : LorentzPoint) :
-    d ∈ roofDirection P p ↔ ∀ i ∈ roofIndices P,
-      roofSlack P i p = 0 → roofDerivative P i d = 0 := by
-  simp only [roofDirection, Submodule.mem_iInf, Finset.mem_filter, LinearMap.mem_ker]
+private theorem qQ {X : Set Point} (P : FacetPresentation X)
+    (p d : qA) :
+    d ∈ zd P p ↔ ∀ i ∈ qI P,
+      qR P i p = 0 → qS P i d = 0 := by
+  simp only [zd, Submodule.mem_iInf, Finset.mem_filter, LinearMap.mem_ker]
   exact ⟨fun h i hi hz => h i ⟨hi, hz⟩, fun h i hi => h i hi.1 hi.2⟩
 
-private theorem roof_tangent_ray {X : Set Point} (P : FacetPresentation X)
-    {p d : LorentzPoint} (hp : p ∈ roof P) (hd : d ∈ roofTangentCone P p) :
-    ∃ r : ℝ, 0 < r ∧ p + r • d ∈ roof P ∧ ∀ i ∈ roofIndices P,
-      roofSlack P i (p + r • d) = 0 ↔
-        roofSlack P i p = 0 ∧ roofDerivative P i d = 0 := by
-  let J := (roofIndices P).filter (fun i => roofSlack P i p ≠ 0)
-  let U : Set ℝ := ⋂ i ∈ J, {r | 0 < roofSlack P i (p + r • d)}
+private theorem zD {X : Set Point} (P : FacetPresentation X)
+    {p d : qA} (hp : p ∈ roof P) (hd : d ∈ qN P p) :
+    ∃ r : ℝ, 0 < r ∧ p + r • d ∈ roof P ∧ ∀ i ∈ qI P,
+      qR P i (p + r • d) = 0 ↔
+        qR P i p = 0 ∧ qS P i d = 0 := by
+  let J := (qI P).filter (fun i => qR P i p ≠ 0)
+  let U : Set ℝ := ⋂ i ∈ J, {r | 0 < qR P i (p + r • d)}
   have hc : Continuous (fun r : ℝ => p + r • d) :=
     continuous_const.add (continuous_id.smul continuous_const)
   have ho : IsOpen U := isOpen_biInter_finset fun i _ =>
-    isOpen_lt continuous_const ((roof_slack_continuous P i).comp hc)
+    isOpen_lt continuous_const ((qj P i).comp hc)
   have h0 : (0 : ℝ) ∈ U := by
     apply Set.mem_iInter₂.mpr
     intro i hi
     have hi' := Finset.mem_filter.mp hi
-    change 0 < roofSlack P i (p + (0 : ℝ) • d)
+    change 0 < qR P i (p + (0 : ℝ) • d)
     simpa using (hp i hi'.1).lt_of_ne hi'.2.symm
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (ho.mem_nhds h0)
   let r := ε / 2
@@ -2750,80 +2750,80 @@ private theorem roof_tangent_ray {X : Set Point} (P : FacetPresentation X)
     rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos hr]
     dsimp [r]
     linarith)
-  have hne (i : Option (Set Point)) (hi : i ∈ roofIndices P) (hz : roofSlack P i p ≠ 0) :
-      0 < roofSlack P i (p + r • d) :=
+  have hne (i : Option (Set Point)) (hi : i ∈ qI P) (hz : qR P i p ≠ 0) :
+      0 < qR P i (p + r • d) :=
     Set.mem_iInter₂.mp hrU i (Finset.mem_filter.mpr ⟨hi, hz⟩)
   refine ⟨r, hr, ?_, ?_⟩
   · intro i hi
-    by_cases hz : roofSlack P i p = 0
-    · rw [roof_slack_ray, hz, zero_add]
+    by_cases hz : qR P i p = 0
+    · rw [zW, hz, zero_add]
       exact mul_nonneg hr.le (hd i (Finset.mem_filter.mpr ⟨hi, hz⟩))
     · exact (hne i hi hz).le
   · intro i hi
-    by_cases hz : roofSlack P i p = 0
-    · rw [roof_slack_ray, hz, zero_add, mul_eq_zero]
+    by_cases hz : qR P i p = 0
+    · rw [zW, hz, zero_add, mul_eq_zero]
       simp [hr.ne']
     · simp [hz, (hne i hi hz).ne']
 
-private theorem roof_difference_tangent {X : Set Point} (P : FacetPresentation X)
-    {p q : LorentzPoint} (hq : q ∈ roof P) :
-    q - p ∈ roofTangentCone P p := by
+private theorem qq {X : Set Point} (P : FacetPresentation X)
+    {p q : qA} (hq : q ∈ roof P) :
+    q - p ∈ qN P p := by
   intro i hi
   have hi' := Finset.mem_filter.mp hi
-  have he := roof_slack_ray P i p (q - p) 1
+  have he := zW P i p (q - p) 1
   rw [one_smul, show p + (q - p) = q by abel, hi'.2, zero_add, one_mul] at he
   rw [← he]
   exact hq i hi'.1
 
-private theorem roof_cell_direction {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) :
-    (affineSpan ℝ (roofCell P p)).direction = roofDirection P p := by
+private theorem qO {X : Set Point} (P : FacetPresentation X)
+    {p : qA} (hp : p ∈ roof P) :
+    (affineSpan ℝ (qG P p)).direction = zd P p := by
   apply le_antisymm
-  · have h : affineSpan ℝ (roofCell P p) ≤ AffineSubspace.mk' p (roofDirection P p) := by
+  · have h : affineSpan ℝ (qG P p) ≤ AffineSubspace.mk' p (zd P p) := by
       apply affineSpan_le.mpr
       intro q hq
       apply AffineSubspace.mem_mk'.mpr
-      apply (roof_direction_mem_iff P p (q - p)).mpr
+      apply (qQ P p (q - p)).mpr
       intro i hi hz
       have hqz := hq.2 i hi hz
       simpa only [one_smul, show p + (q - p) = q by abel, hz, zero_add, one_mul, hqz,
-        eq_comm] using roof_slack_ray P i p (q - p) 1
+        eq_comm] using zW P i p (q - p) 1
     simpa only [AffineSubspace.direction_mk'] using AffineSubspace.direction_le h
   · intro d hd
-    have hz := (roof_direction_mem_iff P p d).mp hd
-    have hcone : d ∈ roofTangentCone P p := by
+    have hz := (qQ P p d).mp hd
+    have hcone : d ∈ qN P p := by
       intro i hi
       obtain ⟨hi, hi0⟩ := Finset.mem_filter.mp hi
       exact (hz i hi hi0).ge
-    obtain ⟨r, hr, hq, hmask⟩ := roof_tangent_ray P hp hcone
-    have hq' : p + r • d ∈ roofCell P p :=
+    obtain ⟨r, hr, hq, hmask⟩ := zD P hp hcone
+    have hq' : p + r • d ∈ qG P p :=
       ⟨hq, fun i hi hi0 => (hmask i hi).mpr ⟨hi0, hz i hi hi0⟩⟩
-    have hp' : p ∈ roofCell P p := ⟨hp, fun _ _ h => h⟩
+    have hp' : p ∈ qG P p := ⟨hp, fun _ _ h => h⟩
     have hv := AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hq')
       (subset_affineSpan ℝ _ hp')
-    change p + r • d - p ∈ (affineSpan ℝ (roofCell P p)).direction at hv
+    change p + r • d - p ∈ (affineSpan ℝ (qG P p)).direction at hv
     rw [add_sub_cancel_left] at hv
-    have hv' := (affineSpan ℝ (roofCell P p)).direction.smul_mem r⁻¹ hv
+    have hv' := (affineSpan ℝ (qG P p)).direction.smul_mem r⁻¹ hv
     simpa only [smul_smul, inv_mul_cancel₀ hr.ne', one_smul] using hv'
 
 private theorem roof_tight_face_subset {X : Set Point} (P : FacetPresentation X)
-    {p q : LorentzPoint} (hq : q ∈ roof P) :
-    roofCell P q ⊆ roofCell P p ↔ q ∈ roofCell P p := by
+    {p q : qA} (hq : q ∈ roof P) :
+    qG P q ⊆ qG P p ↔ q ∈ qG P p := by
   refine ⟨fun h => h ⟨hq, fun _ _ h => h⟩, ?_⟩
   intro h z hz
   exact ⟨hz.1, fun i hi hp => hz.2 i hi (h.2 i hi hp)⟩
 
-private theorem roof_mem_iff {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
+private theorem qf {X : Set Point} (P : FacetPresentation X) (p : qA) :
     p ∈ roof P ↔ 0 ≤ p.1 ∧ ∀ F ∈ P.facets, p.1 ≤ P.value F p.2 := by
   constructor
   · intro hp
-    refine ⟨hp none (by simp [roofIndices]), ?_⟩
+    refine ⟨hp none (by simp [qI]), ?_⟩
     intro F hF
-    exact sub_nonneg.mp (hp (some F) (by simpa [roofIndices] using hF))
+    exact sub_nonneg.mp (hp (some F) (by simpa [qI] using hF))
   · intro hp i hi
     cases i with
     | none => exact hp.1
-    | some F => exact sub_nonneg.mpr (hp.2 F (by simpa [roofIndices] using hi))
+    | some F => exact sub_nonneg.mpr (hp.2 F (by simpa [qI] using hi))
 
 private theorem roof_compact {X : Set Point} (P : FacetPresentation X) (hX : IsCompact X) :
     IsCompact (roof P) := by
@@ -2839,7 +2839,7 @@ private theorem roof_compact {X : Set Point} (P : FacetPresentation X) (hX : IsC
   let b := |P.offset F| + ‖P.slope F‖
   have hsub : roof P ⊆ Set.Icc (0 : ℝ) b ×ˢ X := by
     intro p hp
-    obtain ⟨ht, hle⟩ := (roof_mem_iff P p).mp hp
+    obtain ⟨ht, hle⟩ := (qf P p).mp hp
     have hx : p.2 ∈ X := by
       rw [P.global_solid]
       exact fun G hG => ht.trans (hle G hG)
@@ -2852,49 +2852,49 @@ private theorem roof_compact {X : Set Point} (P : FacetPresentation X) (hX : IsC
     dsimp [b]
     linarith [le_abs_self (P.offset F)]
   exact (isCompact_Icc.prod hX).of_isClosed_subset
-    (affine_feasible_closed _ _ (roof_slack_continuous P)) hsub
+    (zS _ _ (qj P)) hsub
 
-private theorem roof_vertices_finite {X : Set Point} (P : FacetPresentation X) :
+private theorem qg {X : Set Point} (P : FacetPresentation X) :
     ((roof P).extremePoints ℝ).Finite :=
-  affine_feasible_extreme_points_finite _ _ (roof_slack_affine P) (roof_slack_continuous P)
+  zK _ _ (qe P) (qj P)
 
-private theorem roof_cell_hull_of_vertices {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) (p : LorentzPoint) :
-    roofCell P p = convexHull ℝ ((roof P).extremePoints ℝ ∩ roofCell P p) := by
-  have hcv := tight_cell_convex (roofIndices P) (roofSlack P) (roof_slack_affine P) p
-  have hcl := tight_cell_closed (roofIndices P) (roofSlack P) (roof_slack_continuous P) p
-  have he := tight_cell_extreme (roofIndices P) (roofSlack P) (roof_slack_affine P) p
-  have hcmp : IsCompact (roofCell P p) := (roof_compact P hX).of_isClosed_subset hcl he.1
-  have hsub : (roofCell P p).extremePoints ℝ ⊆ (roof P).extremePoints ℝ ∩ roofCell P p :=
+private theorem ql {X : Set Point} (P : FacetPresentation X)
+    (hX : IsCompact X) (p : qA) :
+    qG P p = convexHull ℝ ((roof P).extremePoints ℝ ∩ qG P p) := by
+  have hcv := zv (qI P) (qR P) (qe P) p
+  have hcl := tight_cell_closed (qI P) (qR P) (qj P) p
+  have he := zm (qI P) (qR P) (qe P) p
+  have hcmp : IsCompact (qG P p) := (roof_compact P hX).of_isClosed_subset hcl he.1
+  have hsub : (qG P p).extremePoints ℝ ⊆ (roof P).extremePoints ℝ ∩ qG P p :=
     fun x hx => ⟨he.extremePoints_subset_extremePoints hx, extremePoints_subset hx⟩
   apply le_antisymm
-  · have hs := ((roof_vertices_finite P).inter_of_left (roofCell P p)).isClosed_convexHull ℝ
+  · have hs := ((qg P).inter_of_left (qG P p)).isClosed_convexHull ℝ
     exact (closure_convexHull_extremePoints hcmp hcv).symm.trans_le
       (closure_minimal (convexHull_mono hsub) hs)
   · exact convexHull_min Set.inter_subset_right hcv
 
-private theorem roof_cell_mem_iff {X : Set Point} (P : FacetPresentation X) (p z : LorentzPoint) :
-    z ∈ roofCell P p ↔ z ∈ roof P ∧ (p.1 = 0 → z.1 = 0) ∧
+private theorem qP {X : Set Point} (P : FacetPresentation X) (p z : qA) :
+    z ∈ qG P p ↔ z ∈ roof P ∧ (p.1 = 0 → z.1 = 0) ∧
       ∀ F ∈ P.facets, P.value F p.2 = p.1 → P.value F z.2 = z.1 := by
   constructor
   · intro hz
-    refine ⟨hz.1, hz.2 none (by simp [roofIndices]), ?_⟩
+    refine ⟨hz.1, hz.2 none (by simp [qI]), ?_⟩
     intro F hF hFp
-    exact sub_eq_zero.mp (hz.2 (some F) (by simpa [roofIndices] using hF) (sub_eq_zero.mpr hFp))
+    exact sub_eq_zero.mp (hz.2 (some F) (by simpa [qI] using hF) (sub_eq_zero.mpr hFp))
   · intro hz
     refine ⟨hz.1, ?_⟩
     intro i hi hp
     cases i with
     | none => exact hz.2.1 hp
     | some F =>
-      exact sub_eq_zero.mpr (hz.2.2 F (by simpa [roofIndices] using hi) (sub_eq_zero.mp hp))
+      exact sub_eq_zero.mpr (hz.2.2 F (by simpa [qI] using hi) (sub_eq_zero.mp hp))
 
-private def roofActive {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
+private def qD {X : Set Point} (P : FacetPresentation X) (p : qA) :
     Set (Set Point) :=
   {F | F ∈ P.facets ∧ P.value F p.2 = p.1}
 
-private theorem roof_active_slopes_injective {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) : Set.InjOn P.slope (roofActive P p) := by
+private theorem zr {X : Set Point} (P : FacetPresentation X)
+    (p : qA) : Set.InjOn P.slope (qD P p) := by
   intro F hF G hG h
   have hf : P.value F p.2 = p.1 := hF.2
   have hg : P.value G p.2 = p.1 := hG.2
@@ -2904,16 +2904,16 @@ private theorem roof_active_slopes_injective {X : Set Point} (P : FacetPresentat
     linarith
   rw [P.facet F hF.1, P.facet G hG.1, h, he]
 
-private def ascendingSlice {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : Set Point :=
+private def zi {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) : Set Point :=
   {v | (p.1 = 0 → 0 ≤ 1 + inner ℝ base v) ∧
-    ∀ F ∈ roofActive P p, 1 ≤ inner ℝ (P.slope F - base) v}
+    ∀ F ∈ qD P p, 1 ≤ inner ℝ (P.slope F - base) v}
 
-private def roofHeight (base : Point) (p : LorentzPoint) : ℝ :=
+private def qB (base : Point) (p : qA) : ℝ :=
   p.1 - inner ℝ base p.2
 
-private def roofHeightLinear (base : Point) : LorentzPoint →ₗ[ℝ] ℝ where
-  toFun := roofHeight base
+private def qL (base : Point) : qA →ₗ[ℝ] ℝ where
+  toFun := qB base
   map_add' x y := by
     change x.1 + y.1 - inner ℝ base (x.2 + y.2) =
       (x.1 - inner ℝ base x.2) + (y.1 - inner ℝ base y.2)
@@ -2924,29 +2924,29 @@ private def roofHeightLinear (base : Point) : LorentzPoint →ₗ[ℝ] ℝ where
     rw [real_inner_smul_right]
     ring
 
-private theorem roof_height_ray (base : Point) (p d : LorentzPoint) (r : ℝ) :
-    roofHeight base (p + r • d) = roofHeight base p + r * roofHeight base d := by
+private theorem zM (base : Point) (p d : qA) (r : ℝ) :
+    qB base (p + r • d) = qB base p + r * qB base d := by
   change (p.1 + r * d.1) - inner ℝ base (p.2 + r • d.2) =
     p.1 - inner ℝ base p.2 + r * (d.1 - inner ℝ base d.2)
   rw [inner_add_right, real_inner_smul_right]
   ring
 
-private theorem roof_height_continuous_base (p : LorentzPoint) :
-    Continuous (fun b : Point => roofHeight b p) :=
+private theorem qy (p : qA) :
+    Continuous (fun b : Point => qB b p) :=
   continuous_const.sub (continuous_id.inner continuous_const)
 
-private theorem roof_height_separation_dense {p q : LorentzPoint} (hpq : p ≠ q) :
-    Dense {b : Point | roofHeight b p ≠ roofHeight b q} := by
+private theorem roof_height_separation_dense {p q : qA} (hpq : p ≠ q) :
+    Dense {b : Point | qB b p ≠ qB b q} := by
   apply dense_iff_inter_open.mpr
   intro U hU hUn
   obtain ⟨b, hb⟩ := hUn
-  by_cases h : roofHeight b p = roofHeight b q
+  by_cases h : qB b p = qB b q
   · have hxy : p.2 - q.2 ≠ 0 := by
       intro he
       have hs := sub_eq_zero.mp he
       apply hpq
       refine Prod.ext ?_ hs
-      dsimp [roofHeight] at h
+      dsimp [qB] at h
       rw [hs] at h
       linarith
     obtain ⟨ε, hε, hbU⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hb)
@@ -2967,31 +2967,31 @@ private theorem roof_height_separation_dense {p q : LorentzPoint} (hpq : p ≠ q
     have hdiff : 0 < inner ℝ x p.2 - inner ℝ x q.2 := by
       rw [← inner_sub_right]
       exact real_inner_self_pos.mpr hxy
-    dsimp [roofHeight] at h
+    dsimp [qB] at h
     nlinarith [mul_pos hs hdiff]
   · exact ⟨b, hb, h⟩
 
-private theorem roof_height_generic (S : Set LorentzPoint) (hS : S.Finite)
+private theorem roof_height_generic (S : Set qA) (hS : S.Finite)
     (U : Set Point) (hU : IsOpen U) (h0 : 0 ∈ U) :
-    ∃ b ∈ U, Set.InjOn (roofHeight b) S ∧
-      ∀ p ∈ S, ∀ q ∈ S, p.1 < q.1 → roofHeight b p < roofHeight b q := by
-  let A : Set (LorentzPoint × LorentzPoint) := {z ∈ S ×ˢ S | z.1 ≠ z.2}
-  let B : Set (LorentzPoint × LorentzPoint) := {z ∈ S ×ˢ S | z.1.1 < z.2.1}
-  let D (z : LorentzPoint × LorentzPoint) : Set Point :=
-    {b | roofHeight b z.1 ≠ roofHeight b z.2}
-  let W (z : LorentzPoint × LorentzPoint) : Set Point :=
-    {b | roofHeight b z.1 < roofHeight b z.2}
+    ∃ b ∈ U, Set.InjOn (qB b) S ∧
+      ∀ p ∈ S, ∀ q ∈ S, p.1 < q.1 → qB b p < qB b q := by
+  let A : Set (qA × qA) := {z ∈ S ×ˢ S | z.1 ≠ z.2}
+  let B : Set (qA × qA) := {z ∈ S ×ˢ S | z.1.1 < z.2.1}
+  let D (z : qA × qA) : Set Point :=
+    {b | qB b z.1 ≠ qB b z.2}
+  let W (z : qA × qA) : Set Point :=
+    {b | qB b z.1 < qB b z.2}
   have hA : A.Finite := (hS.prod hS).subset (fun _ h => h.1)
   have hB : B.Finite := (hS.prod hS).subset (fun _ h => h.1)
   have hd : Dense (⋂ z ∈ A, D z) := dense_biInter_of_isOpen (S := A) (f := D)
-    (fun z _ => isOpen_ne_fun (roof_height_continuous_base z.1) (roof_height_continuous_base z.2))
+    (fun z _ => isOpen_ne_fun (qy z.1) (qy z.2))
     hA.countable (fun _ hz => roof_height_separation_dense hz.2)
   have hw : IsOpen (⋂ z ∈ B, W z) := hB.isOpen_biInter fun z _ =>
-    isOpen_lt (roof_height_continuous_base z.1) (roof_height_continuous_base z.2)
+    isOpen_lt (qy z.1) (qy z.2)
   have hw0 : (0 : Point) ∈ ⋂ z ∈ B, W z := by
     apply Set.mem_iInter₂.mpr
     intro z hz
-    simpa [W, roofHeight] using hz.2
+    simpa [W, qB] using hz.2
   obtain ⟨b, ⟨hbU, hbW⟩, hbD⟩ := hd.inter_open_nonempty _ (hU.inter hw) ⟨0, h0, hw0⟩
   refine ⟨b, hbU, ?_, ?_⟩
   · intro p hp q hq he
@@ -3000,19 +3000,19 @@ private theorem roof_height_generic (S : Set LorentzPoint) (hS : S.Finite)
   · intro p hp q hq hpq
     exact Set.mem_iInter₂.mp hbW (p, q) ⟨⟨hp, hq⟩, hpq⟩
 
-private theorem roof_ascending_slice_iff {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base v : Point) :
-    (1 + inner ℝ base v, v) ∈ roofTangentCone P p ↔ v ∈ ascendingSlice P p base := by
-  let d : LorentzPoint := (1 + inner ℝ base v, v)
+private theorem zF {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base v : Point) :
+    (1 + inner ℝ base v, v) ∈ qN P p ↔ v ∈ zi P p base := by
+  let d : qA := (1 + inner ℝ base v, v)
   constructor
   · intro hd
     refine ⟨?_, ?_⟩
     · intro hp
-      exact hd none (Finset.mem_filter.mpr ⟨by simp [roofIndices], hp⟩)
+      exact hd none (Finset.mem_filter.mpr ⟨by simp [qI], hp⟩)
     · intro F hF
-      have hm : some F ∈ roofIndices P := by simpa [roofIndices] using hF.1
-      have hz : roofSlack P (some F) p = 0 := sub_eq_zero.mpr hF.2
-      have hle : 0 ≤ roofDerivative P (some F) d :=
+      have hm : some F ∈ qI P := by simpa [qI] using hF.1
+      have hz : qR P (some F) p = 0 := sub_eq_zero.mpr hF.2
+      have hle : 0 ≤ qS P (some F) d :=
         hd (some F) (Finset.mem_filter.mpr ⟨hm, hz⟩)
       change 0 ≤ inner ℝ (P.slope F) v - (1 + inner ℝ base v) at hle
       rw [inner_sub_left]
@@ -3022,34 +3022,34 @@ private theorem roof_ascending_slice_iff {X : Set Point} (P : FacetPresentation 
     cases i with
     | none => exact hv.1 hi'.2
     | some F =>
-      have hm : F ∈ P.facets := by simpa [roofIndices] using hi'.1
-      have hF : F ∈ roofActive P p := ⟨hm, sub_eq_zero.mp hi'.2⟩
+      have hm : F ∈ P.facets := by simpa [qI] using hi'.1
+      have hF : F ∈ qD P p := ⟨hm, sub_eq_zero.mp hi'.2⟩
       have hle := hv.2 F hF
       change 1 ≤ inner ℝ (P.slope F - base) v at hle
       rw [inner_sub_left] at hle
       change 0 ≤ inner ℝ (P.slope F) v - (1 + inner ℝ base v)
       linarith
 
-private theorem roof_ascending_slice_nonempty {X : Set Point} (P : FacetPresentation X)
-    (base : Point) {p : LorentzPoint} (hp : p ∈ roof P) :
-    (ascendingSlice P p base).Nonempty ↔
-      ∃ q ∈ roof P, roofHeight base p < roofHeight base q := by
+private theorem zj {X : Set Point} (P : FacetPresentation X)
+    (base : Point) {p : qA} (hp : p ∈ roof P) :
+    (zi P p base).Nonempty ↔
+      ∃ q ∈ roof P, qB base p < qB base q := by
   constructor
   · rintro ⟨v, hv⟩
-    let d : LorentzPoint := (1 + inner ℝ base v, v)
-    have hd : d ∈ roofTangentCone P p := (roof_ascending_slice_iff P p base v).mpr hv
-    obtain ⟨r, hr, hq, _⟩ := roof_tangent_ray P hp hd
+    let d : qA := (1 + inner ℝ base v, v)
+    have hd : d ∈ qN P p := (zF P p base v).mpr hv
+    obtain ⟨r, hr, hq, _⟩ := zD P hp hd
     refine ⟨p + r • d, hq, ?_⟩
-    have h1 : roofHeight base d = 1 := by dsimp [roofHeight, d]; ring
-    rw [roof_height_ray, h1, mul_one]
+    have h1 : qB base d = 1 := by dsimp [qB, d]; ring
+    rw [zM, h1, mul_one]
     linarith
   · rintro ⟨q, hq, hhigh⟩
-    have hd := roof_difference_tangent P (p := p) hq
-    let h := roofHeight base q - roofHeight base p
+    have hd := qq P (p := p) hq
+    let h := qB base q - qB base p
     have hh : 0 < h := sub_pos.mpr hhigh
     let d := h⁻¹ • (q - p)
     have hder (i : Option (Set Point)) :
-        roofDerivative P i d = h⁻¹ * roofDerivative P i (q - p) := by
+        qS P i d = h⁻¹ * qS P i (q - p) := by
       cases i with
       | none => rfl
       | some F =>
@@ -3057,44 +3057,44 @@ private theorem roof_ascending_slice_nonempty {X : Set Point} (P : FacetPresenta
           h⁻¹ * (inner ℝ (P.slope F) (q.2 - p.2) - (q.1 - p.1))
         rw [real_inner_smul_right]
         ring
-    have hd' : d ∈ roofTangentCone P p := by
+    have hd' : d ∈ qN P p := by
       intro i hi
       rw [hder]
       exact mul_nonneg (inv_nonneg.mpr hh.le) (hd i hi)
-    have h1 : roofHeight base d = 1 := by
+    have h1 : qB base d = 1 := by
       change h⁻¹ * (q.1 - p.1) - inner ℝ base (h⁻¹ • (q.2 - p.2)) = 1
       rw [real_inner_smul_right, ← mul_sub, inner_sub_right]
       have he : q.1 - p.1 - (inner ℝ base q.2 - inner ℝ base p.2) = h := by
-        dsimp [h, roofHeight]
+        dsimp [h, qB]
         ring
       rw [he, inv_mul_cancel₀ hh.ne']
     have hD : (1 + inner ℝ base d.2, d.2) = d := by
       apply Prod.ext
       · change 1 + inner ℝ base d.2 = d.1
-        dsimp [roofHeight] at h1
+        dsimp [qB] at h1
         linarith
       · rfl
-    exact ⟨d.2, (roof_ascending_slice_iff P p base d.2).mp (hD.symm ▸ hd')⟩
+    exact ⟨d.2, (zF P p base d.2).mp (hD.symm ▸ hd')⟩
 
 private theorem ascending_active_projected_exposed {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) (base d view : Point) (hbase : ‖base‖ < 1)
-    (F : Set Point) (hF : F ∈ roofActive P p)
+    {p : qA} (hp : p ∈ roof P) (base d view : Point) (hbase : ‖base‖ < 1)
+    (F : Set Point) (hF : F ∈ qD P p)
     (hdF : inner ℝ d (P.slope F - base) = 1)
-    (hd : ∀ G ∈ roofActive P p, 1 ≤ inner ℝ d (P.slope G - base))
-    (hview : ∀ G ∈ roofActive P p, 0 < inner ℝ view (P.slope G - base)) :
+    (hd : ∀ G ∈ qD P p, 1 ≤ inner ℝ d (P.slope G - base))
+    (hview : ∀ G ∈ qD P p, 0 < inner ℝ view (P.slope G - base)) :
     let project := fun G : Set Point =>
       (inner ℝ view (P.slope G - base))⁻¹ • (P.slope G - base)
     ∃ n : Point, inner ℝ n (project F) = 0 ∧
-      ∀ G ∈ roofActive P p, G ≠ F → inner ℝ n (project G) < 0 := by
-  have hp' := (roof_mem_iff P p).mp hp
+      ∀ G ∈ qD P p, G ≠ F → inner ℝ n (project G) < 0 := by
+  have hp' := (qf P p).mp hp
   have hx : p.2 ∈ X := by
     rw [P.global_solid]
     exact fun G hG => hp'.1.trans (hp'.2 G hG)
-  have hb : slopeQuadratic p.2 p.1 base < 1 := by
-    dsimp [slopeQuadratic]
+  have hb : qT p.2 p.1 base < 1 := by
+    dsimp [qT]
     nlinarith [norm_nonneg base, sq_nonneg (p.1 - inner ℝ base p.2)]
-  let S := P.slope '' roofActive P p
-  have hS : ∀ q ∈ S, slopeQuadratic p.2 p.1 q = 1 := by
+  let S := P.slope '' qD P p
+  have hS : ∀ q ∈ S, qT p.2 p.1 q = 1 := by
     rintro q ⟨G, hG, rfl⟩
     exact active_slope_quadratic P G hG.1 p.2 p.1 hG.2
   obtain ⟨n, hn, hlt⟩ := visible_slope_projects_to_exposed_point
@@ -3102,30 +3102,30 @@ private theorem ascending_active_projected_exposed {X : Set Point} (P : FacetPre
     hS hdF (by rintro q ⟨G, hG, rfl⟩; exact hd G hG)
     (by rintro q ⟨G, hG, rfl⟩; exact hview G hG)
   exact ⟨n, hn, fun G hG hne => hlt _ ⟨G, hG, rfl⟩
-    (fun he => hne (roof_active_slopes_injective P p hG hF he))⟩
+    (fun he => hne (zr P p hG hF he))⟩
 
-private def medialRoofCells {X : Set Point} (P : FacetPresentation X) :
-    Set (Set LorentzPoint) :=
-  {D | ∃ p ∈ roof P, ∃ a ∈ roofActive P p, ∃ b ∈ roofActive P p,
-    a ≠ b ∧ D = roofCell P p}
+private def qC {X : Set Point} (P : FacetPresentation X) :
+    Set (Set qA) :=
+  {D | ∃ p ∈ roof P, ∃ a ∈ qD P p, ∃ b ∈ qD P p,
+    a ≠ b ∧ D = qG P p}
 
-private theorem roof_vertex_is_medial {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) :
-    ({p} : Set LorentzPoint) ∈ medialRoofCells P := by
+private theorem qX {X : Set Point} (P : FacetPresentation X)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) :
+    ({p} : Set qA) ∈ qC P := by
   have hpr := extremePoints_subset hp
-  have hs : roofCell P p = {p} :=
-    (tight_cell_singleton_iff _ _ (roof_slack_affine P) (roof_slack_continuous P) hpr).mpr hp
-  suffices h : ∃ a ∈ roofActive P p, ∃ b ∈ roofActive P p, a ≠ b by
+  have hs : qG P p = {p} :=
+    (zc _ _ (qe P) (qj P) hpr).mpr hp
+  suffices h : ∃ a ∈ qD P p, ∃ b ∈ qD P p, a ≠ b by
     obtain ⟨a, ha, b, hb, hab⟩ := h
     exact ⟨p, hpr, a, ha, b, hb, hab, hs.symm⟩
   by_contra! hn
-  have hx : ∃ x : Point, x ≠ 0 ∧ ∀ a ∈ roofActive P p, inner ℝ (P.slope a) x = 0 := by
+  have hx : ∃ x : Point, x ≠ 0 ∧ ∀ a ∈ qD P p, inner ℝ (P.slope a) x = 0 := by
     have hex : ∃ x : Point, x ≠ 0 := by
       obtain ⟨x, hx⟩ := exists_norm_eq (E := Point) (zero_le_one : (0 : ℝ) ≤ 1)
       refine ⟨x, ?_⟩
       rintro rfl
       simp at hx
-    by_cases hne : (roofActive P p).Nonempty
+    by_cases hne : (qD P p).Nonempty
     · obtain ⟨a, ha⟩ := hne
       suffices h : ∃ x : Point, x ≠ 0 ∧ inner ℝ (P.slope a) x = 0 by
         obtain ⟨x, hx, hax⟩ := h
@@ -3137,7 +3137,7 @@ private theorem roof_vertex_is_medial {X : Set Point} (P : FacetPresentation X)
         exact ⟨x, hx, by simp [hz]⟩
       · have hbot : (ℝ ∙ P.slope a)ᗮ ≠ ⊥ := by
           intro he
-          have hf := normal_hyperplane_finrank _ hz
+          have hf := qv _ hz
           rw [he] at hf
           simp at hf
         obtain ⟨x, hx, hxn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
@@ -3145,45 +3145,45 @@ private theorem roof_vertex_is_medial {X : Set Point} (P : FacetPresentation X)
     · obtain ⟨x, hx⟩ := hex
       exact ⟨x, hx, fun a ha => (hne ⟨a, ha⟩).elim⟩
   obtain ⟨x, hx, hxs⟩ := hx
-  let d : LorentzPoint := (0, x)
-  have hd (i : Option (Set Point)) (hi : i ∈ roofIndices P) (hz : roofSlack P i p = 0) :
-      roofDerivative P i d = 0 := by
+  let d : qA := (0, x)
+  have hd (i : Option (Set Point)) (hi : i ∈ qI P) (hz : qR P i p = 0) :
+      qS P i d = 0 := by
     cases i with
     | none => rfl
     | some F =>
-      have hF : F ∈ roofActive P p := ⟨by simpa [roofIndices] using hi, sub_eq_zero.mp hz⟩
+      have hF : F ∈ qD P p := ⟨by simpa [qI] using hi, sub_eq_zero.mp hz⟩
       change inner ℝ (P.slope F) x - 0 = 0
       simp [hxs F hF]
-  have hdt : d ∈ roofTangentCone P p := by
+  have hdt : d ∈ qN P p := by
     intro i hi
     obtain ⟨hi, hz⟩ := Finset.mem_filter.mp hi
     exact (hd i hi hz).ge
-  obtain ⟨r, hr, hq, hmask⟩ := roof_tangent_ray P hpr hdt
-  have hqc : p + r • d ∈ roofCell P p :=
+  obtain ⟨r, hr, hq, hmask⟩ := zD P hpr hdt
+  have hqc : p + r • d ∈ qG P p :=
     ⟨hq, fun i hi hz => (hmask i hi).mpr ⟨hz, hd i hi hz⟩⟩
   rw [hs] at hqc
   have he : p + r • d = p := hqc
   have hzero : r • d = 0 := by apply add_left_cancel (a := p); simpa using he
   exact hx (congrArg Prod.snd ((smul_eq_zero.mp hzero).resolve_left hr.ne'))
 
-private def cellVertices {X : Set Point} (P : FacetPresentation X) (D : Set LorentzPoint) :
-    Set LorentzPoint := (roof P).extremePoints ℝ ∩ D
+private def qF {X : Set Point} (P : FacetPresentation X) (D : Set qA) :
+    Set qA := (roof P).extremePoints ℝ ∩ D
 
-private def roofDimension (D : Set LorentzPoint) : ℕ :=
+private def qd (D : Set qA) : ℕ :=
   Module.finrank ℝ (affineSpan ℝ D).direction
 
-private theorem medial_roof_dim_le_two {X : Set Point} (P : FacetPresentation X)
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) : roofDimension D ≤ 2 := by
+private theorem qt {X : Set Point} (P : FacetPresentation X)
+    {D : Set qA} (hD : D ∈ qC P) : qd D ≤ 2 := by
   obtain ⟨p, hp, a, ha, b, hb, hab, rfl⟩ := hD
   have hne : P.slope a - P.slope b ≠ 0 :=
-    sub_ne_zero.mpr (fun h => hab (roof_active_slopes_injective P p ha hb h))
-  rw [roofDimension, roof_cell_direction P hp, ← normal_hyperplane_finrank _ hne]
-  let f := (LinearMap.snd ℝ ℝ Point).comp (roofDirection P p).subtype
-  have hder (u : roofDirection P p) (F : Set Point) (hF : F ∈ roofActive P p) :
+    sub_ne_zero.mpr (fun h => hab (zr P p ha hb h))
+  rw [qd, qO P hp, ← qv _ hne]
+  let f := (LinearMap.snd ℝ ℝ Point).comp (zd P p).subtype
+  have hder (u : zd P p) (F : Set Point) (hF : F ∈ qD P p) :
       inner ℝ (P.slope F) u.val.2 = u.val.1 := by
     apply sub_eq_zero.mp
-    exact (roof_direction_mem_iff P p u).mp u.prop (some F)
-      (by simpa [roofIndices] using hF.1) (sub_eq_zero.mpr hF.2)
+    exact (qQ P p u).mp u.prop (some F)
+      (by simpa [qI] using hF.1) (sub_eq_zero.mpr hF.2)
   have hinj : Function.Injective f := by
     intro u v he
     change u.val.2 = v.val.2 at he
@@ -3196,74 +3196,74 @@ private theorem medial_roof_dim_le_two {X : Set Point} (P : FacetPresentation X)
   rw [inner_sub_left, hder u a ha, hder u b hb, sub_self]
 
 private theorem roof_cell_dim_strict {X : Set Point} (P : FacetPresentation X)
-    {p q : LorentzPoint} (hp : p ∈ roof P) (hq : q ∈ roof P)
-    (h : roofCell P q ⊂ roofCell P p) :
-    roofDimension (roofCell P q) < roofDimension (roofCell P p) := by
-  rw [roofDimension, roofDimension, roof_cell_direction P hp, roof_cell_direction P hq]
+    {p q : qA} (hp : p ∈ roof P) (hq : q ∈ roof P)
+    (h : qG P q ⊂ qG P p) :
+    qd (qG P q) < qd (qG P p) := by
+  rw [qd, qd, qO P hp, qO P hq]
   apply Submodule.finrank_lt_finrank_of_lt
   have hle := AffineSubspace.direction_le (affineSpan_mono ℝ h.le)
-  rw [roof_cell_direction P hp, roof_cell_direction P hq] at hle
+  rw [qO P hp, qO P hq] at hle
   refine lt_of_le_of_ne hle (fun he => h.not_ge ?_)
   apply (roof_tight_face_subset P hp).mpr
-  have hp' : p ∈ roofCell P p := ⟨hp, fun _ _ h0 => h0⟩
-  have hq' : q ∈ roofCell P p := h.le ⟨hq, fun _ _ h0 => h0⟩
+  have hp' : p ∈ qG P p := ⟨hp, fun _ _ h0 => h0⟩
+  have hq' : q ∈ qG P p := h.le ⟨hq, fun _ _ h0 => h0⟩
   have hv := AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hp')
     (subset_affineSpan ℝ _ hq')
-  rw [roof_cell_direction P hp, ← he] at hv
+  rw [qO P hp, ← he] at hv
   refine ⟨hp, fun i hi hz => ?_⟩
-  have hd := (roof_direction_mem_iff P q (p - q)).mp hv i hi hz
+  have hd := (qQ P q (p - q)).mp hv i hi hz
   simpa only [one_smul, show q + (p - q) = p by abel, hz, hd, zero_add, mul_zero]
-    using roof_slack_ray P i q (p - q) 1
+    using zW P i q (p - q) 1
 
-private theorem medial_roof_dim_strict {X : Set Point} (P : FacetPresentation X)
-    {D E : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hE : E ∈ medialRoofCells P)
-    (h : D ⊂ E) : roofDimension D < roofDimension E := by
+private theorem qa {X : Set Point} (P : FacetPresentation X)
+    {D E : Set qA} (hD : D ∈ qC P) (hE : E ∈ qC P)
+    (h : D ⊂ E) : qd D < qd E := by
   obtain ⟨q, hq, _, _, _, _, _, rfl⟩ := hD
   obtain ⟨p, hp, _, _, _, _, _, rfl⟩ := hE
   exact roof_cell_dim_strict P hp hq h
 
-private theorem medial_roof_hull {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) :
-    D = convexHull ℝ (cellVertices P D) := by
+private theorem qs {X : Set Point} (P : FacetPresentation X)
+    (hX : IsCompact X) {D : Set qA} (hD : D ∈ qC P) :
+    D = convexHull ℝ (qF P D) := by
   obtain ⟨p, _, _, _, _, _, _, rfl⟩ := hD
-  exact roof_cell_hull_of_vertices P hX p
+  exact ql P hX p
 
-private theorem medial_roof_vertex_min {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) (base : Point) {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) :
-    ∃ p ∈ cellVertices P D, ∀ q ∈ cellVertices P D, roofHeight base p ≤ roofHeight base q := by
+private theorem zo {X : Set Point} (P : FacetPresentation X)
+    (hX : IsCompact X) (base : Point) {D : Set qA} (hD : D ∈ qC P) :
+    ∃ p ∈ qF P D, ∀ q ∈ qF P D, qB base p ≤ qB base q := by
   obtain ⟨p, hp, _, _, _, _, _, rfl⟩ := hD
-  have hn : (cellVertices P (roofCell P p)).Nonempty := by
+  have hn : (qF P (qG P p)).Nonempty := by
     by_contra hn
     have he := Set.not_nonempty_iff_eq_empty.mp hn
-    have hh := roof_cell_hull_of_vertices P hX p
-    change roofCell P p = convexHull ℝ (cellVertices P (roofCell P p)) at hh
+    have hh := ql P hX p
+    change qG P p = convexHull ℝ (qF P (qG P p)) at hh
     rw [he, convexHull_empty] at hh
-    have hp' : p ∈ roofCell P p := ⟨hp, fun _ _ h => h⟩
+    have hp' : p ∈ qG P p := ⟨hp, fun _ _ h => h⟩
     rw [hh] at hp'
     exact hp'
-  exact Set.exists_min_image _ (roofHeight base) ((roof_vertices_finite P).inter_of_left _) hn
+  exact Set.exists_min_image _ (qB base) ((qg P).inter_of_left _) hn
 
 private theorem medial_roof_small_cell {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (base : Point)
-    (hgen : Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ))
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hd : roofDimension D ≤ 1) :
-    (∃ p ∈ cellVertices P D, D = {p}) ∨
-      ∃ p q : LorentzPoint, cellVertices P D = {p, q} ∧ roofHeight base p < roofHeight base q := by
-  let S := cellVertices P D
-  have hS : S.Finite := (roof_vertices_finite P).inter_of_left D
-  obtain ⟨p, hp, hmin⟩ := medial_roof_vertex_min P hX base hD
-  obtain ⟨q, hq, hmax⟩ := Set.exists_max_image S (roofHeight base) hS ⟨p, hp⟩
+    (hgen : Set.InjOn (qB base) ((roof P).extremePoints ℝ))
+    {D : Set qA} (hD : D ∈ qC P) (hd : qd D ≤ 1) :
+    (∃ p ∈ qF P D, D = {p}) ∨
+      ∃ p q : qA, qF P D = {p, q} ∧ qB base p < qB base q := by
+  let S := qF P D
+  have hS : S.Finite := (qg P).inter_of_left D
+  obtain ⟨p, hp, hmin⟩ := zo P hX base hD
+  obtain ⟨q, hq, hmax⟩ := Set.exists_max_image S (qB base) hS ⟨p, hp⟩
   have hpq := hmin q hq
   rcases hpq.eq_or_lt with he | hlt
   · have hs : S = {p} := by
       apply le_antisymm _ (Set.singleton_subset_iff.mpr hp)
       intro r hr
       exact hgen hr.1 hp.1 ((hmax r hr).trans_eq he.symm |>.antisymm (hmin r hr))
-    exact Or.inl ⟨p, hp, by rw [medial_roof_hull P hX hD, show cellVertices P D = {p} from hs,
+    exact Or.inl ⟨p, hp, by rw [qs P hX hD, show qF P D = {p} from hs,
       convexHull_singleton]⟩
   · let U := (affineSpan ℝ D).direction
-    let f := (roofHeightLinear base).comp U.subtype
-    have hdiff {x y : LorentzPoint} (hx : x ∈ affineSpan ℝ D) (hy : y ∈ affineSpan ℝ D) :
+    let f := (qL base).comp U.subtype
+    have hdiff {x y : qA} (hx : x ∈ affineSpan ℝ D) (hy : y ∈ affineSpan ℝ D) :
         x - y ∈ U := AffineSubspace.vsub_mem_direction hx hy
     obtain ⟨u, hu⟩ := finrank_le_one_iff.mp hd
     have hfu : f u ≠ 0 := by
@@ -3272,17 +3272,17 @@ private theorem medial_roof_small_cell {X : Set Point} (P : FacetPresentation X)
         (subset_affineSpan ℝ D hp.2)⟩
       have hf := congrArg f hr
       rw [map_smul, hz, smul_zero] at hf
-      have hzero : roofHeightLinear base (q - p) = 0 := hf.symm
+      have hzero : qL base (q - p) = 0 := hf.symm
       rw [map_sub] at hzero
       exact hlt.ne (sub_eq_zero.mp hzero).symm
-    have hHeq {x y : LorentzPoint} (hx : x ∈ affineSpan ℝ D) (hy : y ∈ affineSpan ℝ D)
-        (hxy : roofHeight base x = roofHeight base y) : x = y := by
+    have hHeq {x y : qA} (hx : x ∈ affineSpan ℝ D) (hy : y ∈ affineSpan ℝ D)
+        (hxy : qB base x = qB base y) : x = y := by
       obtain ⟨r, hr⟩ := hu ⟨x - y, hdiff hx hy⟩
       have hf := congrArg f hr
-      have hf0 : roofHeightLinear base (x - y) = 0 := by
+      have hf0 : qL base (x - y) = 0 := by
         rw [map_sub]
         exact sub_eq_zero.mpr hxy
-      change f (r • u) = roofHeightLinear base (x - y) at hf
+      change f (r • u) = qL base (x - y) at hf
       rw [map_smul, hf0] at hf
       have hr0 := (smul_eq_zero.mp hf).resolve_right hfu
       rw [hr0, zero_smul] at hr
@@ -3294,12 +3294,12 @@ private theorem medial_roof_small_cell {X : Set Point} (P : FacetPresentation X)
       have hnq : r ≠ q := fun e => hn (Or.inr (Set.mem_singleton_iff.mpr e))
       have hpr := (hmin r hr).lt_of_ne (fun e => hnp (hgen hr.1 hp.1 e.symm))
       have hrq := (hmax r hr).lt_of_ne (fun e => hnq (hgen hr.1 hq.1 e))
-      let a := (roofHeight base q - roofHeight base r) / (roofHeight base q - roofHeight base p)
-      let b := (roofHeight base r - roofHeight base p) / (roofHeight base q - roofHeight base p)
+      let a := (qB base q - qB base r) / (qB base q - qB base p)
+      let b := (qB base r - qB base p) / (qB base q - qB base p)
       have hab : a + b = 1 := by
         dsimp [a, b]
-        rw [← add_div, show roofHeight base q - roofHeight base r +
-          (roofHeight base r - roofHeight base p) = roofHeight base q - roofHeight base p by ring,
+        rw [← add_div, show qB base q - qB base r +
+          (qB base r - qB base p) = qB base q - qB base p by ring,
           div_self (sub_ne_zero.mpr hlt.ne')]
       have hv : a • p + b • q ∈ affineSpan ℝ D :=
         (affineSpan ℝ D).convex (subset_affineSpan ℝ D hp.2) (subset_affineSpan ℝ D hq.2)
@@ -3307,9 +3307,9 @@ private theorem medial_roof_small_cell {X : Set Point} (P : FacetPresentation X)
           (div_pos (sub_pos.mpr hpr) (sub_pos.mpr hlt)).le hab
       have he' : r = a • p + b • q := by
         apply hHeq (subset_affineSpan ℝ D hr.2) hv
-        change roofHeight base r = roofHeightLinear base (a • p + b • q)
+        change qB base r = qL base (a • p + b • q)
         rw [map_add, map_smul, map_smul]
-        change roofHeight base r = a * roofHeight base p + b * roofHeight base q
+        change qB base r = a * qB base p + b * qB base q
         dsimp [a, b]
         field_simp
         <;> ring
@@ -3322,98 +3322,98 @@ private theorem medial_roof_small_cell {X : Set Point} (P : FacetPresentation X)
       · exact (Set.mem_singleton_iff.mp hr).symm ▸ hq
 
 private theorem medial_roof_cells_finite {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) : (medialRoofCells P).Finite := by
-  apply ((roof_vertices_finite P).finite_subsets.image (convexHull ℝ)).subset
+    (hX : IsCompact X) : (qC P).Finite := by
+  apply ((qg P).finite_subsets.image (convexHull ℝ)).subset
   rintro D ⟨p, _, _, _, _, _, _, rfl⟩
-  exact ⟨cellVertices P (roofCell P p), Set.inter_subset_left,
-    (roof_cell_hull_of_vertices P hX p).symm⟩
+  exact ⟨qF P (qG P p), Set.inter_subset_left,
+    (ql P hX p).symm⟩
 
 private theorem medial_roof_rank {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (base : Point) :
-    ∃ (vertex : Set LorentzPoint → LorentzPoint) (rank : Set LorentzPoint → ℕ),
-      Set.InjOn rank (medialRoofCells P) ∧
-      (∀ D ∈ medialRoofCells P, vertex D ∈ cellVertices P D ∧
-        ∀ q ∈ cellVertices P D, roofHeight base (vertex D) ≤ roofHeight base q) ∧
-      (∀ D ∈ medialRoofCells P, ∀ E ∈ medialRoofCells P,
-        roofHeight base (vertex D) < roofHeight base (vertex E) → rank D < rank E) ∧
-      ∀ D ∈ medialRoofCells P, ∀ E ∈ medialRoofCells P, D ⊂ E →
-        roofHeight base (vertex D) = roofHeight base (vertex E) → rank D < rank E := by
-  have hex (D : Set LorentzPoint) (hD : D ∈ medialRoofCells P) :=
-    medial_roof_vertex_min P hX base hD
-  let v (D : Set LorentzPoint) := if hD : D ∈ medialRoofCells P then (hex D hD).choose else 0
-  have hv (D : Set LorentzPoint) (hD : D ∈ medialRoofCells P) : v D ∈ cellVertices P D ∧
-      ∀ q ∈ cellVertices P D, roofHeight base (v D) ≤ roofHeight base q := by
+    ∃ (vertex : Set qA → qA) (rank : Set qA → ℕ),
+      Set.InjOn rank (qC P) ∧
+      (∀ D ∈ qC P, vertex D ∈ qF P D ∧
+        ∀ q ∈ qF P D, qB base (vertex D) ≤ qB base q) ∧
+      (∀ D ∈ qC P, ∀ E ∈ qC P,
+        qB base (vertex D) < qB base (vertex E) → rank D < rank E) ∧
+      ∀ D ∈ qC P, ∀ E ∈ qC P, D ⊂ E →
+        qB base (vertex D) = qB base (vertex E) → rank D < rank E := by
+  have hex (D : Set qA) (hD : D ∈ qC P) :=
+    zo P hX base hD
+  let v (D : Set qA) := if hD : D ∈ qC P then (hex D hD).choose else 0
+  have hv (D : Set qA) (hD : D ∈ qC P) : v D ∈ qF P D ∧
+      ∀ q ∈ qF P D, qB base (v D) ≤ qB base q := by
     simp only [v, dif_pos hD]
     exact (hex D hD).choose_spec
-  let key (D : Set LorentzPoint) : Lex (ℝ × ℕ) :=
-    toLex (roofHeight base (v D), (cellVertices P D).ncard)
+  let key (D : Set qA) : Lex (ℝ × ℕ) :=
+    toLex (qB base (v D), (qF P D).ncard)
   obtain ⟨rank, hi, hmono⟩ := rank_refining _ (medial_roof_cells_finite P hX) key
   refine ⟨v, rank, hi, hv, fun D hD E hE h => hmono D hD E hE
     (Prod.Lex.lt_iff.mpr (Or.inl h)), ?_⟩
   intro D hD E hE hDE he
-  have hsv : cellVertices P D ⊂ cellVertices P E := by
+  have hsv : qF P D ⊂ qF P E := by
     refine Set.ssubset_iff_subset_ne.mpr ⟨fun p hp => ⟨hp.1, hDE.le hp.2⟩, ?_⟩
     intro hh
     obtain ⟨p, _, _, _, _, _, _, hDp⟩ := hD
     obtain ⟨q, _, _, _, _, _, _, hEq⟩ := hE
-    have hd : D = convexHull ℝ (cellVertices P D) := by
+    have hd : D = convexHull ℝ (qF P D) := by
       rw [hDp]
-      exact roof_cell_hull_of_vertices P hX p
-    have hr : E = convexHull ℝ (cellVertices P E) := by
+      exact ql P hX p
+    have hr : E = convexHull ℝ (qF P E) := by
       rw [hEq]
-      exact roof_cell_hull_of_vertices P hX q
+      exact ql P hX q
     exact hDE.ne (hd.trans ((congrArg (convexHull ℝ) hh).trans hr.symm))
   exact hmono D hD E hE (Prod.Lex.lt_iff.mpr (Or.inr
-    ⟨he, Set.ncard_lt_ncard hsv ((roof_vertices_finite P).inter_of_left E)⟩))
+    ⟨he, Set.ncard_lt_ncard hsv ((qg P).inter_of_left E)⟩))
 
 private theorem highest_roof_vertex_last {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (hXn : X.Nonempty) (base : Point)
-    (hgen : Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ))
-    (v : Set LorentzPoint → LorentzPoint) (rank : Set LorentzPoint → ℕ)
-    (hv : ∀ E ∈ medialRoofCells P, v E ∈ cellVertices P E ∧
-      ∀ z ∈ cellVertices P E, roofHeight base (v E) ≤ roofHeight base z)
-    (hlt : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P,
-      roofHeight base (v E) < roofHeight base (v F) → rank E < rank F) :
-    ∃ p ∈ (roof P).extremePoints ℝ, ({p} : Set LorentzPoint) ∈ medialRoofCells P ∧
-      ∀ E ∈ medialRoofCells P, E ≠ {p} → rank E < rank ({p} : Set LorentzPoint) := by
+    (hgen : Set.InjOn (qB base) ((roof P).extremePoints ℝ))
+    (v : Set qA → qA) (rank : Set qA → ℕ)
+    (hv : ∀ E ∈ qC P, v E ∈ qF P E ∧
+      ∀ z ∈ qF P E, qB base (v E) ≤ qB base z)
+    (hlt : ∀ E ∈ qC P, ∀ F ∈ qC P,
+      qB base (v E) < qB base (v F) → rank E < rank F) :
+    ∃ p ∈ (roof P).extremePoints ℝ, ({p} : Set qA) ∈ qC P ∧
+      ∀ E ∈ qC P, E ≠ {p} → rank E < rank ({p} : Set qA) := by
   have hn : (roof P).Nonempty := by
     obtain ⟨x, hx⟩ := hXn
     rw [P.global_solid] at hx
-    exact ⟨(0, x), (roof_mem_iff P (0, x)).mpr ⟨le_rfl, hx⟩⟩
-  obtain ⟨p, hp, hmax⟩ := Set.exists_max_image _ (roofHeight base) (roof_vertices_finite P)
+    exact ⟨(0, x), (qf P (0, x)).mpr ⟨le_rfl, hx⟩⟩
+  obtain ⟨p, hp, hmax⟩ := Set.exists_max_image _ (qB base) (qg P)
     ((roof_compact P hX).extremePoints_nonempty hn)
-  have hpm := roof_vertex_is_medial P hp
-  have hvp : v ({p} : Set LorentzPoint) = p := (hv _ hpm).1.2
+  have hpm := qX P hp
+  have hvp : v ({p} : Set qA) = p := (hv _ hpm).1.2
   refine ⟨p, hp, hpm, fun E hE hne => hlt E hE _ hpm ?_⟩
   rw [hvp]
   apply (hmax (v E) (hv E hE).1.1).lt_of_ne
   intro he
-  have hsingle : cellVertices P E = {p} := by
+  have hsingle : qF P E = {p} := by
     apply le_antisymm
     · intro q hq
       exact hgen hq.1 hp ((hmax q hq.1).antisymm (he ▸ (hv E hE).2 q hq))
     · apply Set.singleton_subset_iff.mpr
       exact hgen (hv E hE).1.1 hp he ▸ (hv E hE).1
   obtain ⟨q, _, _, _, _, _, _, hEq⟩ := hE
-  have hh : E = convexHull ℝ (cellVertices P E) := by
+  have hh : E = convexHull ℝ (qF P E) := by
     rw [hEq]
-    exact roof_cell_hull_of_vertices P hX q
+    exact ql P hX q
   rw [hsingle, convexHull_singleton] at hh
   exact hne hh
 
 private theorem two_vertex_later_link_cone {X : Set Point} (P : FacetPresentation X)
-    (base : Point) (v : Set LorentzPoint → LorentzPoint) (rank : Set LorentzPoint → ℕ)
-    (hv : ∀ E ∈ medialRoofCells P, v E ∈ cellVertices P E ∧
-      ∀ z ∈ cellVertices P E, roofHeight base (v E) ≤ roofHeight base z)
-    (hlt : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P,
-      roofHeight base (v E) < roofHeight base (v F) → rank E < rank F)
-    (heq : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P, E ⊂ F →
-      roofHeight base (v E) = roofHeight base (v F) → rank E < rank F)
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) {p q : LorentzPoint}
-    (hDverts : cellVertices P D = {p, q}) (hpq : roofHeight base p < roofHeight base q) :
-    TreeOrCone (laterLink (medialRoofCells P) rank D) := by
-  have hp : p ∈ cellVertices P D := by rw [hDverts]; simp
-  have hq : q ∈ cellVertices P D := by rw [hDverts]; simp
+    (base : Point) (v : Set qA → qA) (rank : Set qA → ℕ)
+    (hv : ∀ E ∈ qC P, v E ∈ qF P E ∧
+      ∀ z ∈ qF P E, qB base (v E) ≤ qB base z)
+    (hlt : ∀ E ∈ qC P, ∀ F ∈ qC P,
+      qB base (v E) < qB base (v F) → rank E < rank F)
+    (heq : ∀ E ∈ qC P, ∀ F ∈ qC P, E ⊂ F →
+      qB base (v E) = qB base (v F) → rank E < rank F)
+    {D : Set qA} (hD : D ∈ qC P) {p q : qA}
+    (hDverts : qF P D = {p, q}) (hpq : qB base p < qB base q) :
+    TreeOrCone (qu (qC P) rank D) := by
+  have hp : p ∈ qF P D := by rw [hDverts]; simp
+  have hq : q ∈ qF P D := by rw [hDverts]; simp
   have hvD : v D = p := by
     have hv' := (hv D hD).1
     rw [hDverts] at hv'
@@ -3423,15 +3423,15 @@ private theorem two_vertex_later_link_cone {X : Set Point} (P : FacetPresentatio
       have hle := (hv D hD).2 p hp
       rw [he'] at hle
       exact (hpq.not_ge hle).elim
-  have hqm := roof_vertex_is_medial P hq.1
-  have hvq : v ({q} : Set LorentzPoint) = q := (hv _ hqm).1.2
-  have hqD : ({q} : Set LorentzPoint) ⊂ D := by
+  have hqm := qX P hq.1
+  have hvq : v ({q} : Set qA) = q := (hv _ hqm).1.2
+  have hqD : ({q} : Set qA) ⊂ D := by
     refine Set.ssubset_iff_subset_ne.mpr ⟨Set.singleton_subset_iff.mpr hq.2, ?_⟩
     intro he
     have hp' : p ∈ D := hp.2
     rw [← he] at hp'
     have he' : p = q := hp'
-    exact hpq.ne (congrArg (roofHeight base) he')
+    exact hpq.ne (congrArg (qB base) he')
   refine Or.inr ⟨{q}, ⟨⟨hqm, Or.inr hqD⟩, hlt D hD _ hqm ?_⟩, ?_⟩
   · simpa only [hvD, hvq] using hpq
   · intro E hE
@@ -3439,39 +3439,39 @@ private theorem two_vertex_later_link_cone {X : Set Point} (P : FacetPresentatio
     apply Set.singleton_subset_iff.mpr
     rcases hE.1.2 with hDE | hED
     · exact hDE.le hq.2
-    · have hvED : v E ∈ cellVertices P D := ⟨(hv E hE.1.1).1.1, hED.le (hv E hE.1.1).1.2⟩
+    · have hvED : v E ∈ qF P D := ⟨(hv E hE.1.1).1.1, hED.le (hv E hE.1.1).1.2⟩
       rw [hDverts] at hvED
       rcases hvED with hEvp | hEvq
-      · exact (hE.2.asymm (heq E hE.1.1 D hD hED (congrArg (roofHeight base)
+      · exact (hE.2.asymm (heq E hE.1.1 D hD hED (congrArg (qB base)
           ((show v E = p from hEvp).trans hvD.symm)))).elim
       · exact (show v E = q from hEvq) ▸ (hv E hE.1.1).1.2
 
 private theorem vertex_later_link_iff {X : Set Point} (P : FacetPresentation X)
-    (base : Point) (v : Set LorentzPoint → LorentzPoint) (rank : Set LorentzPoint → ℕ)
-    (hgen : Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ))
-    (hv : ∀ E ∈ medialRoofCells P, v E ∈ cellVertices P E ∧
-      ∀ z ∈ cellVertices P E, roofHeight base (v E) ≤ roofHeight base z)
-    (hlt : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P,
-      roofHeight base (v E) < roofHeight base (v F) → rank E < rank F)
-    (heq : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P, E ⊂ F →
-      roofHeight base (v E) = roofHeight base (v F) → rank E < rank F)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) (E : Set LorentzPoint) :
-    E ∈ laterLink (medialRoofCells P) rank {p} ↔
-      E ∈ medialRoofCells P ∧ ({p} : Set LorentzPoint) ⊂ E ∧
-        ∀ q ∈ cellVertices P E, q ≠ p → roofHeight base p < roofHeight base q := by
-  have hm := roof_vertex_is_medial P hp
-  have hvp : v ({p} : Set LorentzPoint) = p := (hv _ hm).1.2
+    (base : Point) (v : Set qA → qA) (rank : Set qA → ℕ)
+    (hgen : Set.InjOn (qB base) ((roof P).extremePoints ℝ))
+    (hv : ∀ E ∈ qC P, v E ∈ qF P E ∧
+      ∀ z ∈ qF P E, qB base (v E) ≤ qB base z)
+    (hlt : ∀ E ∈ qC P, ∀ F ∈ qC P,
+      qB base (v E) < qB base (v F) → rank E < rank F)
+    (heq : ∀ E ∈ qC P, ∀ F ∈ qC P, E ⊂ F →
+      qB base (v E) = qB base (v F) → rank E < rank F)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) (E : Set qA) :
+    E ∈ qu (qC P) rank {p} ↔
+      E ∈ qC P ∧ ({p} : Set qA) ⊂ E ∧
+        ∀ q ∈ qF P E, q ≠ p → qB base p < qB base q := by
+  have hm := qX P hp
+  have hvp : v ({p} : Set qA) = p := (hv _ hm).1.2
   constructor
   · intro hE
     obtain ⟨⟨hE, hcmp⟩, hr⟩ := hE
-    have hsub : ({p} : Set LorentzPoint) ⊂ E := by
+    have hsub : ({p} : Set qA) ⊂ E := by
       rcases hcmp with h | h
       · exact h
       · have he : v E = p := h.le (hv E hE).1.2
         have hpE : p ∈ E := he ▸ (hv E hE).1.2
         exact (h.ne (le_antisymm h.le (Set.singleton_subset_iff.mpr hpE))).elim
     have hle := (hv E hE).2 p ⟨hp, hsub.le (Set.mem_singleton p)⟩
-    have he : roofHeight base (v E) = roofHeight base p := by
+    have he : qB base (v E) = qB base p := by
       apply hle.antisymm
       by_contra! h
       exact hr.asymm (hlt E hE _ hm (by simpa only [hvp] using h))
@@ -3487,61 +3487,61 @@ private theorem vertex_later_link_iff {X : Set Point} (P : FacetPresentation X)
     exact ⟨⟨hE, Or.inl hsub⟩, heq _ hm E hE hsub (by rw [hvp, hve])⟩
 
 private theorem polygon_later_link_iff {X : Set Point} (P : FacetPresentation X)
-    (base : Point) (v : Set LorentzPoint → LorentzPoint) (rank : Set LorentzPoint → ℕ)
-    (hgen : Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ))
-    (hv : ∀ E ∈ medialRoofCells P, v E ∈ cellVertices P E ∧
-      ∀ z ∈ cellVertices P E, roofHeight base (v E) ≤ roofHeight base z)
-    (hlt : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P,
-      roofHeight base (v E) < roofHeight base (v F) → rank E < rank F)
-    (heq : ∀ E ∈ medialRoofCells P, ∀ F ∈ medialRoofCells P, E ⊂ F →
-      roofHeight base (v E) = roofHeight base (v F) → rank E < rank F)
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hd : roofDimension D = 2)
-    (E : Set LorentzPoint) :
-    E ∈ laterLink (medialRoofCells P) rank D ↔
-      E ∈ medialRoofCells P ∧ E ⊂ D ∧ v D ∉ E := by
+    (base : Point) (v : Set qA → qA) (rank : Set qA → ℕ)
+    (hgen : Set.InjOn (qB base) ((roof P).extremePoints ℝ))
+    (hv : ∀ E ∈ qC P, v E ∈ qF P E ∧
+      ∀ z ∈ qF P E, qB base (v E) ≤ qB base z)
+    (hlt : ∀ E ∈ qC P, ∀ F ∈ qC P,
+      qB base (v E) < qB base (v F) → rank E < rank F)
+    (heq : ∀ E ∈ qC P, ∀ F ∈ qC P, E ⊂ F →
+      qB base (v E) = qB base (v F) → rank E < rank F)
+    {D : Set qA} (hD : D ∈ qC P) (hd : qd D = 2)
+    (E : Set qA) :
+    E ∈ qu (qC P) rank D ↔
+      E ∈ qC P ∧ E ⊂ D ∧ v D ∉ E := by
   constructor
   · rintro ⟨⟨hE, hDE | hED⟩, hrank⟩
-    · have hdim := medial_roof_dim_strict P hD hE hDE
+    · have hdim := qa P hD hE hDE
       rw [hd] at hdim
-      exact ((medial_roof_dim_le_two P hE).not_gt hdim).elim
+      exact ((qt P hE).not_gt hdim).elim
     · refine ⟨hE, hED, fun hp => ?_⟩
       have h₁ := (hv E hE).2 (v D) ⟨(hv D hD).1.1, hp⟩
       have h₂ := (hv D hD).2 (v E) ⟨(hv E hE).1.1, hED.le (hv E hE).1.2⟩
       exact hrank.asymm (heq E hE D hD hED (h₁.antisymm h₂))
   · rintro ⟨hE, hED, hn⟩
     have h₁ := (hv D hD).2 (v E) ⟨(hv E hE).1.1, hED.le (hv E hE).1.2⟩
-    have h₂ : roofHeight base (v D) ≠ roofHeight base (v E) := by
+    have h₂ : qB base (v D) ≠ qB base (v E) := by
       intro he
       exact hn (hgen (hv D hD).1.1 (hv E hE).1.1 he ▸ (hv E hE).1.2)
     exact ⟨⟨hE, Or.inr hED⟩, hlt D hD E hE (h₁.lt_of_ne h₂)⟩
 
 private theorem roof_subface_is_medial {X : Set Point} (P : FacetPresentation X)
-    {q : LorentzPoint} (hq : q ∈ roof P) {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hsub : roofCell P q ⊆ D) :
-    roofCell P q ∈ medialRoofCells P := by
+    {q : qA} (hq : q ∈ roof P) {D : Set qA}
+    (hD : D ∈ qC P) (hsub : qG P q ⊆ D) :
+    qG P q ∈ qC P := by
   obtain ⟨r, _, a, ha, b, hb, hab, rfl⟩ := hD
-  have hqr := (roof_cell_mem_iff P r q).mp (hsub ⟨hq, fun _ _ h => h⟩)
+  have hqr := (qP P r q).mp (hsub ⟨hq, fun _ _ h => h⟩)
   exact ⟨q, hq, a, ⟨ha.1, hqr.2.2 a ha.1 ha.2⟩,
     b, ⟨hb.1, hqr.2.2 b hb.1 hb.2⟩, hab, rfl⟩
 
-private def roofCellLinear {X : Set Point} (P : FacetPresentation X) (q : LorentzPoint) :
-    LorentzPoint →ₗ[ℝ] ℝ :=
-  ∑ i ∈ (roofIndices P).filter (fun i => roofSlack P i q = 0), roofDerivativeLinear P i
+private def qW {X : Set Point} (P : FacetPresentation X) (q : qA) :
+    qA →ₗ[ℝ] ℝ :=
+  ∑ i ∈ (qI P).filter (fun i => qR P i q = 0), qM P i
 
-private theorem roof_cell_linear_spec {X : Set Point} (P : FacetPresentation X) (q : LorentzPoint)
-    {z : LorentzPoint} (hz : z ∈ roof P) :
-    0 ≤ roofCellLinear P q (z - q) ∧
-      (roofCellLinear P q (z - q) = 0 ↔ z ∈ roofCell P q) := by
-  let J := (roofIndices P).filter (fun i => roofSlack P i q = 0)
-  have he : roofCellLinear P q (z - q) = ∑ i ∈ J, roofSlack P i z := by
-    rw [roofCellLinear, LinearMap.sum_apply]
+private theorem zs {X : Set Point} (P : FacetPresentation X) (q : qA)
+    {z : qA} (hz : z ∈ roof P) :
+    0 ≤ qW P q (z - q) ∧
+      (qW P q (z - q) = 0 ↔ z ∈ qG P q) := by
+  let J := (qI P).filter (fun i => qR P i q = 0)
+  have he : qW P q (z - q) = ∑ i ∈ J, qR P i z := by
+    rw [qW, LinearMap.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
-    change roofDerivative P i (z - q) = roofSlack P i z
-    have hr := roof_slack_ray P i q (z - q) 1
+    change qS P i (z - q) = qR P i z
+    have hr := zW P i q (z - q) 1
     simpa only [one_smul, show q + (z - q) = z by abel, (Finset.mem_filter.mp hi).2,
       zero_add, one_mul] using hr.symm
-  have hle (i : Option (Set Point)) (hi : i ∈ J) : 0 ≤ roofSlack P i z :=
+  have hle (i : Option (Set Point)) (hi : i ∈ J) : 0 ≤ qR P i z :=
     hz i (Finset.mem_filter.mp hi).1
   rw [he]
   refine ⟨Finset.sum_nonneg hle, ?_⟩
@@ -3549,11 +3549,11 @@ private theorem roof_cell_linear_spec {X : Set Point} (P : FacetPresentation X) 
   exact ⟨fun h => ⟨hz, fun i hi h0 => h i (Finset.mem_filter.mpr ⟨hi, h0⟩)⟩,
     fun h i hi => h.2 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2⟩
 
-private abbrev RoofObjective := (LorentzPoint →L[ℝ] ℝ) × ℝ
+private abbrev RoofObjective := (qA →L[ℝ] ℝ) × ℝ
 
-private def polygonObjective (p : LorentzPoint) (base : Point) (z : LorentzPoint) :
+private def polygonObjective (p : qA) (base : Point) (z : qA) :
     RoofObjective →ₗ[ℝ] ℝ where
-  toFun w := (w.1 (z - p) + w.2) / (roofHeight base z - roofHeight base p)
+  toFun w := (w.1 (z - p) + w.2) / (qB base z - qB base p)
   map_add' u v := by
     change ((u.1 + v.1) (z - p) + (u.2 + v.2)) / _ = _ + _
     simp only [ContinuousLinearMap.add_apply]
@@ -3566,21 +3566,21 @@ private def polygonObjective (p : LorentzPoint) (base : Point) (z : LorentzPoint
 
 private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (base : Point)
-    (hgen : Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ))
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hd : roofDimension D = 2)
-    {p : LorentzPoint} (hp : p ∈ cellVertices P D)
-    (hmin : ∀ z ∈ cellVertices P D, roofHeight base p ≤ roofHeight base z) :
-    (comparability {E ∈ medialRoofCells P | E ⊂ D ∧ p ∉ E}).IsTree := by
-  let I := {z : LorentzPoint | z ∈ cellVertices P D ∧ z ≠ p}
-  have hI : (I : Set LorentzPoint).Finite := (roof_vertices_finite P).subset
+    (hgen : Set.InjOn (qB base) ((roof P).extremePoints ℝ))
+    {D : Set qA} (hD : D ∈ qC P) (hd : qd D = 2)
+    {p : qA} (hp : p ∈ qF P D)
+    (hmin : ∀ z ∈ qF P D, qB base p ≤ qB base z) :
+    (qJ {E ∈ qC P | E ⊂ D ∧ p ∉ E}).IsTree := by
+  let I := {z : qA | z ∈ qF P D ∧ z ≠ p}
+  have hI : (I : Set qA).Finite := (qg P).subset
     (show I ⊆ (roof P).extremePoints ℝ from fun _ h => h.1.1)
   letI : Fintype I := hI.fintype
   have hn : Nonempty I := by
     by_contra hn
-    have hs : cellVertices P D = {p} := by
+    have hs : qF P D = {p} := by
       apply Set.eq_singleton_iff_unique_mem.mpr
       exact ⟨hp, fun z hz => by_contra fun h => hn ⟨⟨z, hz, h⟩⟩⟩
-    have he : D = {p} := by rw [medial_roof_hull P hX hD, hs, convexHull_singleton]
+    have he : D = {p} := by rw [qs P hX hD, hs, convexHull_singleton]
     have hz : (affineSpan ℝ D).direction = ⊥ := by
       have hh : affineSpan ℝ D ≤ AffineSubspace.mk' p ⊥ := by
         rw [he, affineSpan_le]
@@ -3594,7 +3594,7 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
   letI : Nonempty I := hn
   let U : Set RoofObjective := {w | 0 < w.2}
   let f (i : I) := polygonObjective p base i
-  have hgap (i : I) : 0 < roofHeight base i - roofHeight base p :=
+  have hgap (i : I) : 0 < qB base i - qB base p :=
     sub_pos.mpr ((hmin i i.prop.1).lt_of_ne (fun h => i.prop.2 (hgen i.prop.1.1 hp.1 h.symm)))
   have hU : Convex ℝ U := by
     intro u hu v hv a b ha hb hab
@@ -3605,34 +3605,34 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
     · rw [← he, zero_mul, zero_add]
       exact mul_pos (by linarith) hv'
     · exact add_pos_of_pos_of_nonneg (mul_pos ha hu') (mul_nonneg hb hv'.le)
-  let C := {E ∈ medialRoofCells P | E ⊂ D ∧ p ∉ E}
-  let B := minimumCells U (fun i => f i)
-  let points (E : Set LorentzPoint) : Set I := {i | i.val ∈ E}
-  have hto (E : Set LorentzPoint) (hE : E ∈ C) : points E ∈ B := by
+  let C := {E ∈ qC P | E ⊂ D ∧ p ∉ E}
+  let B := zQ U (fun i => f i)
+  let points (E : Set qA) : Set I := {i | i.val ∈ E}
+  have hto (E : Set qA) (hE : E ∈ C) : points E ∈ B := by
     obtain ⟨q, hq, _, _, _, _, _, hEq⟩ := hE.1
-    have hqE : q ∈ E := hEq.symm ▸ (show q ∈ roofCell P q from ⟨hq, fun _ _ h => h⟩)
-    let k := (roofCellLinear P q).toContinuousLinearMap
+    have hqE : q ∈ E := hEq.symm ▸ (show q ∈ qG P q from ⟨hq, fun _ _ h => h⟩)
+    let k := (qW P q).toContinuousLinearMap
     let w : RoofObjective := (k, k p - k q)
-    have hwp := roof_cell_linear_spec P q hp.1.1
+    have hwp := zs P q hp.1.1
     have hw : w ∈ U := by
-      change 0 < roofCellLinear P q p - roofCellLinear P q q
+      change 0 < qW P q p - qW P q q
       rw [← map_sub]
       exact hwp.1.lt_of_ne (fun he => hE.2.2 (hEq.symm ▸ (hwp.2.mp he.symm)))
-    have hval (i : I) : f i w = roofCellLinear P q (i.val - q) /
-        (roofHeight base i - roofHeight base p) := by
-      change (roofCellLinear P q (i.val - p) + (roofCellLinear P q p - roofCellLinear P q q)) / _ = _
+    have hval (i : I) : f i w = qW P q (i.val - q) /
+        (qB base i - qB base p) := by
+      change (qW P q (i.val - p) + (qW P q p - qW P q q)) / _ = _
       rw [map_sub, map_sub]
       congr 1
       ring
     have hnon (i : I) : 0 ≤ f i w := by
       rw [hval]
-      exact div_nonneg (roof_cell_linear_spec P q i.prop.1.1.1).1 (hgap i).le
+      exact div_nonneg (zs P q i.prop.1.1.1).1 (hgap i).le
     have heq (i : I) : f i w = 0 ↔ i ∈ points E := by
       rw [hval, div_eq_zero_iff]
-      change roofCellLinear P q (i.val - q) = 0 ∨ _ ↔ i.val ∈ E
+      change qW P q (i.val - q) = 0 ∨ _ ↔ i.val ∈ E
       rw [or_iff_left (ne_of_gt (hgap i)), hEq]
-      exact (roof_cell_linear_spec P q i.prop.1.1.1).2
-    obtain ⟨i, hi, _⟩ := medial_roof_vertex_min P hX base hE.1
+      exact (zs P q i.prop.1.1.1).2
+    obtain ⟨i, hi, _⟩ := zo P hX base hE.1
     let j : I := ⟨i, ⟨hi.1, hE.2.1.le hi.2⟩, fun he => hE.2.2 (he ▸ hi.2)⟩
     have hz : f j w = 0 := (heq j).mpr hi.2
     refine ⟨w, hw, ?_⟩
@@ -3648,14 +3648,14 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
       exact (heq i).mp (hle.antisymm (hnon i))
   have hfrom (S : Set I) (hS : S ∈ B) : ∃ E ∈ C, points E = S := by
     obtain ⟨w, hw, he⟩ := hS
-    obtain ⟨i, hi⟩ := minimum_set_nonempty (fun j => f j) w
-    let k := w.1.toLinearMap - f i w • roofHeightLinear base
+    obtain ⟨i, hi⟩ := zH (fun j => f j) w
+    let k := w.1.toLinearMap - f i w • qL base
     let b := k p - w.2
-    let E : Set LorentzPoint := {z ∈ D | k z = b}
-    have hg (j : I) : k j - b = (roofHeight base j - roofHeight base p) * (f j w - f i w) := by
-      change (w.1 j - f i w * roofHeight base j) -
-        (w.1 p - f i w * roofHeight base p - w.2) = _
-      have he' : (roofHeight base j - roofHeight base p) * f j w = w.1 (j.val - p) + w.2 := by
+    let E : Set qA := {z ∈ D | k z = b}
+    have hg (j : I) : k j - b = (qB base j - qB base p) * (f j w - f i w) := by
+      change (w.1 j - f i w * qB base j) -
+        (w.1 p - f i w * qB base p - w.2) = _
+      have he' : (qB base j - qB base p) * f j w = w.1 (j.val - p) + w.2 := by
         change _ * ((w.1 (j.val - p) + w.2) / _) = _
         field_simp [(hgap j).ne']
       rw [map_sub] at he'
@@ -3663,7 +3663,7 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
       ring
     have hwp : 0 < w.2 := hw
     have hlow : ∀ z ∈ D, b ≤ k z := by
-      rw [medial_roof_hull P hX hD]
+      rw [qs P hX hD]
       apply convexHull_min _ (convex_halfSpace_ge (f := k) ⟨k.map_add, fun r x => k.map_smul r x⟩ _)
       intro z hz
       change b ≤ k z
@@ -3680,9 +3680,9 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
     have hD' := hD
     obtain ⟨q, hq, _, _, _, _, _, hDq⟩ := hD'
     have hDconv : Convex ℝ D := hDq.symm ▸
-      tight_cell_convex (roofIndices P) (roofSlack P) (roof_slack_affine P) q
+      zv (qI P) (qR P) (qe P) q
     have hDext : IsExtreme ℝ (roof P) D := hDq.symm ▸
-      tight_cell_extreme (roofIndices P) (roofSlack P) (roof_slack_affine P) q
+      zm (qI P) (qR P) (qe P) q
     have hEconv : Convex ℝ E := by
       intro x hx y hy a c ha hc hac
       refine ⟨hDconv hx.1 hy.1 ha hc hac, ?_⟩
@@ -3703,14 +3703,14 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
       have h₁ := mul_lt_mul_of_pos_left hn' ha
       have h₂ := mul_le_mul_of_nonneg_left (hlow y hyD) hc.le
       nlinarith [congrArg (fun t : ℝ => t * b) hac]
-    obtain ⟨r, hr, hrE⟩ := exists_point_generating_face (roofIndices P) (roofSlack P)
-      (roof_slack_affine P) (roof_slack_continuous P) hEext hEconv hE
+    obtain ⟨r, hr, hrE⟩ := qx (qI P) (qR P)
+      (qe P) (qj P) hEext hEconv hE
     have hED : E ⊂ D := Set.ssubset_iff_subset_ne.mpr
       ⟨fun _ h => h.1, fun he => hnp (he.symm ▸ hp.2)⟩
-    have hEm : E ∈ medialRoofCells P := by
+    have hEm : E ∈ qC P := by
       rw [hrE]
       apply roof_subface_is_medial P (hEext.1 hr) hD
-      rw [← show E = roofCell P r from hrE]
+      rw [← show E = qG P r from hrE]
       exact hED.le
     refine ⟨E, ⟨hEm, hED, hnp⟩, ?_⟩
     rw [he]
@@ -3718,7 +3718,7 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
     constructor
     · intro hj l
       have hj' : k j = b := hj.2
-      have hz : (roofHeight base j - roofHeight base p) * (f j w - f i w) = 0 := by
+      have hz : (qB base j - qB base p) * (f j w - f i w) = 0 := by
         rw [← hg j, hj', sub_self]
       change f j w ≤ f l w
       rw [sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left (hgap j).ne')]
@@ -3726,10 +3726,10 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
     · intro hj
       have he' : f j w = f i w := (hj i).antisymm (hi j)
       exact ⟨j.prop.1.2, sub_eq_zero.mp (by rw [hg, he', sub_self, mul_zero])⟩
-  have hle {E F : Set LorentzPoint} (hE : E ∈ C) (hF : F ∈ C) :
+  have hle {E F : Set qA} (hE : E ∈ C) (hF : F ∈ C) :
       points E ⊆ points F ↔ E ⊆ F := by
     refine ⟨fun h => ?_, fun h i hi => h hi⟩
-    rw [medial_roof_hull P hX hE.1, medial_roof_hull P hX hF.1]
+    rw [qs P hX hE.1, qs P hX hF.1]
     apply convexHull_mono
     intro z hz
     let i : I := ⟨z, ⟨hz.1, hE.2.1.le hz.2⟩, fun he => hE.2.2 (he ▸ hz.2)⟩
@@ -3742,8 +3742,8 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
           obtain ⟨E, hE, he⟩ := hfrom S S.prop
           exact ⟨⟨E, hE⟩, Subtype.ext he⟩⟩, fun {E F} => hmono E F⟩
   have h1 (j : I) : {j} ∈ B := by
-    have hj : ({j.val} : Set LorentzPoint) ∈ C := by
-      refine ⟨roof_vertex_is_medial P j.prop.1.1, ?_, fun he => j.prop.2 (Set.mem_singleton_iff.mp he).symm⟩
+    have hj : ({j.val} : Set qA) ∈ C := by
+      refine ⟨qX P j.prop.1.1, ?_, fun he => j.prop.2 (Set.mem_singleton_iff.mp he).symm⟩
       refine Set.ssubset_iff_subset_ne.mpr ⟨Set.singleton_subset_iff.mpr j.prop.1.2, ?_⟩
       exact fun he => j.prop.2 (Set.mem_singleton_iff.mp (he.symm ▸ hp.2)).symm
     have he : points {j.val} = {j} := by
@@ -3753,13 +3753,13 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
   have h2 : ∀ S ∈ B, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → S = {i, j} := by
     intro S hS i hi j hj hij
     obtain ⟨E, hE, rfl⟩ := hfrom S hS
-    have hdim := medial_roof_dim_strict P hE.1 hD hE.2.1
-    have hsmall : roofDimension E ≤ 1 := by omega
+    have hdim := qa P hE.1 hD hE.2.1
+    have hsmall : qd E ≤ 1 := by omega
     rcases medial_roof_small_cell P hX base hgen hE.1 hsmall with ⟨z, _, he⟩ | ⟨z, t, he, _⟩
     · have hi' : i.val = z := Set.mem_singleton_iff.mp (he ▸ (show i.val ∈ E from hi))
       have hj' : j.val = z := Set.mem_singleton_iff.mp (he ▸ (show j.val ∈ E from hj))
       exact (hij (Subtype.ext (hi'.trans hj'.symm))).elim
-    · have hset (k : I) : k ∈ points E ↔ k.val ∈ ({z, t} : Set LorentzPoint) := by
+    · have hset (k : I) : k ∈ points E ↔ k.val ∈ ({z, t} : Set qA) := by
         rw [← he]
         exact ⟨fun hk => ⟨k.prop.1.1, hk⟩, fun hk => hk.2⟩
       apply le_antisymm _ (fun k hk => by rcases hk with (rfl | rfl); exacts [hi, hj])
@@ -3771,16 +3771,16 @@ private theorem polygon_boundary_tree {X : Set Point} (P : FacetPresentation X)
         | exact Or.inl (Subtype.ext (h₁.trans h₂.symm))
         | exact Or.inr (Subtype.ext (h₁.trans h₃.symm))
         | exact (hij (Subtype.ext (h₂.trans h₃.symm))).elim
-  let gi : SimpleGraph.Iso (comparability C) (comparability B) :=
+  let gi : SimpleGraph.Iso (qJ C) (qJ B) :=
     ⟨iso.toEquiv, by intros; exact or_congr iso.lt_iff_lt iso.lt_iff_lt⟩
   exact gi.isTree_iff.mpr (minimum_cells_tree U f hU
     (fun i => (f i).continuous_of_finiteDimensional) h1 h2)
 
 private theorem roof_active_strict {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) (ht : 0 < p.1)
-    {a : Set Point} (ha : a ∈ roofActive P p) :
-    p.2 ∈ strictStratum P (roofActive P p) a := by
-  have hp' := (roof_mem_iff P p).mp hp
+    {p : qA} (hp : p ∈ roof P) (ht : 0 < p.1)
+    {a : Set Point} (ha : a ∈ qD P p) :
+    p.2 ∈ zT P (qD P p) a := by
+  have hp' := (qf P p).mp hp
   have hax : P.value a p.2 = p.1 := ha.2
   refine ⟨?_, hax.symm ▸ ht, ?_, ?_⟩
   · rw [P.global_solid]
@@ -3791,14 +3791,14 @@ private theorem roof_active_strict {X : Set Point} (P : FacetPresentation X)
     rw [hax]
     exact (hp'.2 F hF).lt_of_ne (fun h => hne ⟨hF, h.symm⟩)
 
-private theorem positive_roof_cell_projection {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (ht : 0 < p.1) {a : Set Point} (ha : a ∈ roofActive P p) :
-    Prod.snd '' roofCell P p = weakStratum P (roofActive P p) a := by
+private theorem zk {X : Set Point} (P : FacetPresentation X)
+    {p : qA} (ht : 0 < p.1) {a : Set Point} (ha : a ∈ qD P p) :
+    Prod.snd '' qG P p = weakStratum P (qD P p) a := by
   ext x
   constructor
   · rintro ⟨z, hz, rfl⟩
-    have hz' := (roof_cell_mem_iff P p z).mp hz
-    have hq := (roof_mem_iff P z).mp hz'.1
+    have hz' := (qP P p z).mp hz
+    have hq := (qf P z).mp hz'.1
     have he := hz'.2.2 a ha.1 ha.2
     refine ⟨?_, he.symm ▸ hq.1, ?_, ?_⟩
     · rw [P.global_solid]
@@ -3808,44 +3808,44 @@ private theorem positive_roof_cell_projection {X : Set Point} (P : FacetPresenta
       rw [he]
       exact hq.2 F hF
   · intro hx
-    let z : LorentzPoint := (P.value a x, x)
-    refine ⟨z, (roof_cell_mem_iff P p z).mpr ⟨?_, ?_, ?_⟩, rfl⟩
-    · apply (roof_mem_iff P z).mpr
+    let z : qA := (P.value a x, x)
+    refine ⟨z, (qP P p z).mpr ⟨?_, ?_, ?_⟩, rfl⟩
+    · apply (qf P z).mpr
       refine ⟨hx.2.1, ?_⟩
       intro F hF
-      by_cases hA : F ∈ roofActive P p
+      by_cases hA : F ∈ qD P p
       · exact (hx.2.2.1 F hA).ge
       · exact hx.2.2.2 F hF hA
     · exact fun h => (ht.ne' h).elim
     · exact fun F hF hEq => hx.2.2.1 F ⟨hF, hEq⟩
 
 private theorem zero_roof_cell_projection {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (ht : p.1 = 0) :
-    Prod.snd '' roofCell P p = tightCell P.facets P.value p.2 := by
+    {p : qA} (ht : p.1 = 0) :
+    Prod.snd '' qG P p = zJ P.facets P.value p.2 := by
   ext x
   constructor
   · rintro ⟨z, hz, rfl⟩
-    obtain ⟨hz', hzero, hEq⟩ := (roof_cell_mem_iff P p z).mp hz
-    have hq := (roof_mem_iff P z).mp hz'
+    obtain ⟨hz', hzero, hEq⟩ := (qP P p z).mp hz
+    have hq := (qf P z).mp hz'
     refine ⟨fun F hF => hq.1.trans (hq.2 F hF), ?_⟩
     intro F hF hFz
     exact (hEq F hF (hFz.trans ht.symm)).trans (hzero ht)
   · intro hx
-    let z : LorentzPoint := (0, x)
+    let z : qA := (0, x)
     refine ⟨z, ?_, rfl⟩
-    apply (roof_cell_mem_iff P p z).mpr
-    exact ⟨(roof_mem_iff P z).mpr ⟨le_rfl, hx.1⟩, fun _ => rfl,
+    apply (qP P p z).mpr
+    exact ⟨(qf P z).mpr ⟨le_rfl, hx.1⟩, fun _ => rfl,
       fun F hF hEq => hx.2 F hF (hEq.trans ht)⟩
 
 private theorem medial_roof_projection {X : Set Point} (P : FacetPresentation X)
     (hclosed : IsClosed X) (hconv : Convex ℝ X) (hint : (interior X).Nonempty) :
-    (fun D : Set LorentzPoint => Prod.snd '' D) '' medialRoofCells P = medialCells X := by
+    (fun D : Set qA => Prod.snd '' D) '' qC P = medialCells X := by
   rw [medial_cells_affine P hclosed hconv]
   ext F
   constructor
   · rintro ⟨D, ⟨p, hp, a, ha, b, hb, hab, rfl⟩, rfl⟩
-    change Prod.snd '' roofCell P p ∈ _
-    have hp' := (roof_mem_iff P p).mp hp
+    change Prod.snd '' qG P p ∈ _
+    have hp' := (qf P p).mp hp
     rcases eq_or_lt_of_le hp'.1 with ht | ht
     · rw [zero_roof_cell_projection P ht.symm]
       have hpX : p.2 ∈ X := by
@@ -3855,37 +3855,37 @@ private theorem medial_roof_projection {X : Set Point} (P : FacetPresentation X)
       have hb' : P.value b p.2 = 0 := hb.2.trans ht.symm
       exact Or.inl ⟨base_tight_cell_face P hint hpX ha.1 ha',
         base_tight_cell_dimension P hint hpX ha.1 hb.1 hab ha' hb'⟩
-    · exact Or.inr ⟨roofActive P p, a, b, fun _ h => h.1, ha, hb, hab,
-        ⟨p.2, roof_active_strict P hp ht ha⟩, positive_roof_cell_projection P ht ha⟩
+    · exact Or.inr ⟨qD P p, a, b, fun _ h => h.1, ha, hb, hab,
+        ⟨p.2, roof_active_strict P hp ht ha⟩, zk P ht ha⟩
   · rintro (⟨hF, hdim⟩ | ⟨A, a, b, hA, ha, hb, hab, ⟨x, hx⟩, hF⟩)
     · obtain ⟨p, hp, a, ha, b, hb, hab, hpa, hpb, hEq⟩ := base_face_generated P hconv hF hdim
-      have hp' : p ∈ affineFeasible P.facets P.value := by rw [P.global_solid] at hp; exact hp
-      let z : LorentzPoint := (0, p)
-      exact ⟨roofCell P z, ⟨z, (roof_mem_iff P z).mpr ⟨le_rfl, hp'⟩, a, ⟨ha, hpa⟩,
+      have hp' : p ∈ qV P.facets P.value := by rw [P.global_solid] at hp; exact hp
+      let z : qA := (0, p)
+      exact ⟨qG P z, ⟨z, (qf P z).mpr ⟨le_rfl, hp'⟩, a, ⟨ha, hpa⟩,
         b, ⟨hb, hpb⟩, hab, rfl⟩, (zero_roof_cell_projection P rfl).trans hEq.symm⟩
-    · let z : LorentzPoint := (P.value a x, x)
+    · let z : qA := (P.value a x, x)
       have hz : z ∈ roof P := by
-        apply (roof_mem_iff P z).mpr
+        apply (qf P z).mpr
         refine ⟨hx.2.1.le, ?_⟩
         intro G hG
         by_cases hGA : G ∈ A
         · exact (hx.2.2.1 G hGA).ge
         · exact (hx.2.2.2 G hG hGA).le
-      have hAz : roofActive P z = A := by
+      have hAz : qD P z = A := by
         ext G
         constructor
         · intro h
           by_contra hne
           exact (hx.2.2.2 G h.1 hne).ne h.2.symm
         · exact fun h => ⟨hA h, hx.2.2.1 G h⟩
-      have ha' : a ∈ roofActive P z := hAz.symm ▸ ha
-      refine ⟨roofCell P z, ⟨z, hz, a, ha', b, hAz.symm ▸ hb, hab, rfl⟩, ?_⟩
-      have hproj := positive_roof_cell_projection P (p := z) hx.2.1 ha'
+      have ha' : a ∈ qD P z := hAz.symm ▸ ha
+      refine ⟨qG P z, ⟨z, hz, a, ha', b, hAz.symm ▸ hb, hab, rfl⟩, ?_⟩
+      have hproj := zk P (p := z) hx.2.1 ha'
       rw [hAz] at hproj
       exact hproj.trans hF.symm
 
 private theorem medial_roof_projection_order {X : Set Point} (P : FacetPresentation X)
-    {D E : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hE : E ∈ medialRoofCells P) :
+    {D E : Set qA} (hD : D ∈ qC P) (hE : E ∈ qC P) :
     Prod.snd '' D ⊆ Prod.snd '' E ↔ D ⊆ E := by
   refine ⟨?_, Set.image_mono⟩
   rintro h ⟨t, x⟩ hz
@@ -3894,29 +3894,29 @@ private theorem medial_roof_projection_order {X : Set Point} (P : FacetPresentat
   subst y
   obtain ⟨p, _, a, ha, _, _, _, rfl⟩ := hD
   obtain ⟨q, _, b, hb, _, _, _, rfl⟩ := hE
-  have hz' := (roof_cell_mem_iff P p (t, x)).mp hz
-  have hy' := (roof_cell_mem_iff P q (u, x)).mp hy
+  have hz' := (qP P p (t, x)).mp hz
+  have hy' := (qP P q (u, x)).mp hy
   have hta : P.value a x = t := hz'.2.2 a ha.1 ha.2
   have hub : P.value b x = u := hy'.2.2 b hb.1 hb.2
-  have htu : t ≤ u := hub ▸ ((roof_mem_iff P (t, x)).mp hz'.1).2 b hb.1
-  have hut : u ≤ t := hta ▸ ((roof_mem_iff P (u, x)).mp hy'.1).2 a ha.1
+  have htu : t ≤ u := hub ▸ ((qf P (t, x)).mp hz'.1).2 b hb.1
+  have hut : u ≤ t := hta ▸ ((qf P (u, x)).mp hy'.1).2 a ha.1
   exact (htu.antisymm hut).symm ▸ hy
 
 private def medial_roof_order_iso {X : Set Point} (P : FacetPresentation X)
     (hclosed : IsClosed X) (hconv : Convex ℝ X) (hint : (interior X).Nonempty) :
-    medialRoofCells P ≃o medialCells X := by
-  let f : medialRoofCells P → medialCells X := fun D =>
+    qC P ≃o medialCells X := by
+  let f : qC P → medialCells X := fun D =>
     ⟨Prod.snd '' D.val, medial_roof_projection P hclosed hconv hint ▸
       (show Prod.snd '' D.val ∈
-          (fun E : Set LorentzPoint => Prod.snd '' E) '' medialRoofCells P from ⟨D, D.prop, rfl⟩)⟩
-  have hle (D E : medialRoofCells P) : f D ≤ f E ↔ D ≤ E :=
+          (fun E : Set qA => Prod.snd '' E) '' qC P from ⟨D, D.prop, rfl⟩)⟩
+  have hle (D E : qC P) : f D ≤ f E ↔ D ≤ E :=
     medial_roof_projection_order P D.prop E.prop
   have hi : Function.Injective f := by
     intro D E he
     exact le_antisymm ((hle D E).mp he.le) ((hle E D).mp he.symm.le)
   have hs : Function.Surjective f := by
     intro F
-    have hF : F.val ∈ (fun D : Set LorentzPoint => Prod.snd '' D) '' medialRoofCells P :=
+    have hF : F.val ∈ (fun D : Set qA => Prod.snd '' D) '' qC P :=
       (medial_roof_projection P hclosed hconv hint).symm ▸ F.prop
     obtain ⟨D, hD, he⟩ := hF
     exact ⟨⟨D, hD⟩, Subtype.ext he⟩
@@ -3944,54 +3944,54 @@ private theorem medial_cells_finite (V : Finset Point) :
     rw [← he]
     exact fun _ h => h.1
 
-private def roofSection {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) (D : Set LorentzPoint) : Set LorentzPoint :=
-  {d | roofHeight base d = 1 ∧ d ∈ roofTangentCone P p ∧
+private def qH {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) (D : Set qA) : Set qA :=
+  {d | qB base d = 1 ∧ d ∈ qN P p ∧
     d ∈ (affineSpan ℝ D).direction}
 
 private theorem roof_section_ray {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (base : Point) {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hp : p ∈ D) {d : LorentzPoint}
-    (hd : d ∈ roofSection P p base D) :
+    {p : qA} (base : Point) {D : Set qA}
+    (hD : D ∈ qC P) (hp : p ∈ D) {d : qA}
+    (hd : d ∈ qH P p base D) :
     ∃ r : ℝ, 0 < r ∧ p + r • d ∈ D := by
   obtain ⟨z, hz, _, _, _, _, _, rfl⟩ := hD
-  obtain ⟨r, hr, hw, hm⟩ := roof_tangent_ray P hp.1 hd.2.1
+  obtain ⟨r, hr, hw, hm⟩ := zD P hp.1 hd.2.1
   refine ⟨r, hr, hw, fun i hi hzi => (hm i hi).mpr ⟨hp.2 i hi hzi, ?_⟩⟩
-  exact (roof_direction_mem_iff P z d).mp ((roof_cell_direction P hz) ▸ hd.2.2) i hi hzi
+  exact (qQ P z d).mp ((qO P hz) ▸ hd.2.2) i hi hzi
 
-private theorem roof_section_normalize {X : Set Point} (P : FacetPresentation X)
-    {p q : LorentzPoint} (base : Point) {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hp : p ∈ D) (hq : q ∈ D)
-    (hh : roofHeight base p < roofHeight base q) :
-    (roofHeight base q - roofHeight base p)⁻¹ • (q - p) ∈ roofSection P p base D := by
-  let r := roofHeight base q - roofHeight base p
+private theorem zn {X : Set Point} (P : FacetPresentation X)
+    {p q : qA} (base : Point) {D : Set qA}
+    (hD : D ∈ qC P) (hp : p ∈ D) (hq : q ∈ D)
+    (hh : qB base p < qB base q) :
+    (qB base q - qB base p)⁻¹ • (q - p) ∈ qH P p base D := by
+  let r := qB base q - qB base p
   have hr : 0 < r := sub_pos.mpr hh
   have hqroof : q ∈ roof P := by
     obtain ⟨z, _, _, _, _, _, _, rfl⟩ := hD
     exact hq.1
   refine ⟨?_, ?_, (affineSpan ℝ D).direction.smul_mem _ ?_⟩
-  · change roofHeightLinear base (r⁻¹ • (q - p)) = 1
+  · change qL base (r⁻¹ • (q - p)) = 1
     rw [map_smul, map_sub]
     exact inv_mul_cancel₀ hr.ne'
   · intro i hi
-    change 0 ≤ roofDerivativeLinear P i (r⁻¹ • (q - p))
+    change 0 ≤ qM P i (r⁻¹ • (q - p))
     rw [map_smul]
-    exact mul_nonneg (inv_nonneg.mpr hr.le) (roof_difference_tangent P hqroof i hi)
+    exact mul_nonneg (inv_nonneg.mpr hr.le) (qq P hqroof i hi)
   · exact AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ D hq)
       (subset_affineSpan ℝ D hp)
 
 private theorem roof_section_bounded {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) (base : Point) {p : LorentzPoint} {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hp : p ∈ D)
-    (hmin : ∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q) :
-    ∃ C : ℝ, ∀ d ∈ roofSection P p base D, ‖d‖ ≤ C := by
-  let S := (cellVertices P D) \ {p}
-  let f (q : LorentzPoint) := ‖q - p‖ / (roofHeight base q - roofHeight base p)
-  have hSf : (f '' S).Finite := ((roof_vertices_finite P).inter_of_left D).diff.image f
+    (hX : IsCompact X) (base : Point) {p : qA} {D : Set qA}
+    (hD : D ∈ qC P) (hp : p ∈ D)
+    (hmin : ∀ q ∈ qF P D, q ≠ p → qB base p < qB base q) :
+    ∃ C : ℝ, ∀ d ∈ qH P p base D, ‖d‖ ≤ C := by
+  let S := (qF P D) \ {p}
+  let f (q : qA) := ‖q - p‖ / (qB base q - qB base p)
+  have hSf : (f '' S).Finite := ((qg P).inter_of_left D).diff.image f
   obtain ⟨C, hC⟩ := hSf.bddAbove
   let B := max C 0
   have hB : 0 ≤ B := le_max_right _ _
-  let U : Set LorentzPoint := {q | ‖q - p‖ ≤ B * (roofHeight base q - roofHeight base p)}
+  let U : Set qA := {q | ‖q - p‖ ≤ B * (qB base q - qB base p)}
   have hU : Convex ℝ U := by
     intro x hx y hy a b ha hb hab
     have hxp : a • x + b • y - p = a • (x - p) + b • (y - p) := by
@@ -3999,13 +3999,13 @@ private theorem roof_section_bounded {X : Set Point} (P : FacetPresentation X)
       calc
         _ = a • x + b • y - (a • p + b • p) := by rw [hp']
         _ = _ := by rw [smul_sub, smul_sub]; abel
-    have hH : roofHeight base (a • x + b • y) - roofHeight base p =
-        a * (roofHeight base x - roofHeight base p) +
-          b * (roofHeight base y - roofHeight base p) := by
-      change roofHeightLinear base (a • x + b • y) - roofHeight base p = _
+    have hH : qB base (a • x + b • y) - qB base p =
+        a * (qB base x - qB base p) +
+          b * (qB base y - qB base p) := by
+      change qL base (a • x + b • y) - qB base p = _
       rw [map_add, map_smul, map_smul]
-      change a * roofHeight base x + b * roofHeight base y - roofHeight base p = _
-      linear_combination roofHeight base p * hab
+      change a * qB base x + b * qB base y - qB base p = _
+      linear_combination qB base p * hab
     change ‖a • x + b • y - p‖ ≤ _
     rw [hxp, hH]
     calc
@@ -4016,7 +4016,7 @@ private theorem roof_section_bounded {X : Set Point} (P : FacetPresentation X)
         change ‖x - p‖ ≤ _ at hx
         change ‖y - p‖ ≤ _ at hy
         linarith only [mul_le_mul_of_nonneg_left hx ha, mul_le_mul_of_nonneg_left hy hb]
-  have hsub : cellVertices P D ⊆ U := by
+  have hsub : qF P D ⊆ U := by
     intro q hq
     by_cases he : q = p
     · subst q
@@ -4024,33 +4024,33 @@ private theorem roof_section_bounded {X : Set Point} (P : FacetPresentation X)
     have hh := sub_pos.mpr (hmin q hq he)
     have hqf : f q ≤ B := (hC ⟨q, ⟨hq, he⟩, rfl⟩).trans (le_max_left _ _)
     exact (div_le_iff₀ hh).mp hqf
-  have hDU : D ⊆ U := by rw [medial_roof_hull P hX hD]; exact convexHull_min hsub hU
+  have hDU : D ⊆ U := by rw [qs P hX hD]; exact convexHull_min hsub hU
   refine ⟨B, fun d hd => ?_⟩
   obtain ⟨r, hr, hrd⟩ := roof_section_ray P base hD hp hd
   have h := hDU hrd
-  change ‖p + r • d - p‖ ≤ B * (roofHeight base (p + r • d) - roofHeight base p) at h
-  rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hr, roof_height_ray,
+  change ‖p + r • d - p‖ ≤ B * (qB base (p + r • d) - qB base p) at h
+  rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hr, zM,
     hd.1, mul_one, add_sub_cancel_left, mul_comm B r] at h
   exact le_of_mul_le_mul_left h hr
 
 private theorem roof_section_add_ray {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) (D : Set LorentzPoint)
-    {d v : LorentzPoint} (hd : d ∈ roofSection P p base D)
-    (hv0 : roofHeight base v = 0) (hvt : v ∈ roofTangentCone P p)
+    (p : qA) (base : Point) (D : Set qA)
+    {d v : qA} (hd : d ∈ qH P p base D)
+    (hv0 : qB base v = 0) (hvt : v ∈ qN P p)
     (hvD : v ∈ (affineSpan ℝ D).direction) {r : ℝ} (hr : 0 ≤ r) :
-    d + r • v ∈ roofSection P p base D := by
+    d + r • v ∈ qH P p base D := by
   refine ⟨?_, ?_, Submodule.add_mem _ hd.2.2 (Submodule.smul_mem _ r hvD)⟩
-  · rw [roof_height_ray, hd.1, hv0, mul_zero, add_zero]
+  · rw [zM, hd.1, hv0, mul_zero, add_zero]
   · intro i hi
-    change 0 ≤ roofDerivativeLinear P i (d + r • v)
+    change 0 ≤ qM P i (d + r • v)
     rw [map_add, map_smul]
     exact add_nonneg (hd.2.1 i hi) (mul_nonneg hr (hvt i hi))
 
-private theorem roof_section_recession_zero {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) (D : Set LorentzPoint)
-    (hn : (roofSection P p base D).Nonempty)
-    (hb : ∃ C : ℝ, ∀ d ∈ roofSection P p base D, ‖d‖ ≤ C)
-    {v : LorentzPoint} (hv0 : roofHeight base v = 0) (hvt : v ∈ roofTangentCone P p)
+private theorem qp {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) (D : Set qA)
+    (hn : (qH P p base D).Nonempty)
+    (hb : ∃ C : ℝ, ∀ d ∈ qH P p base D, ‖d‖ ≤ C)
+    {v : qA} (hv0 : qB base v = 0) (hvt : v ∈ qN P p)
     (hvD : v ∈ (affineSpan ℝ D).direction) : v = 0 := by
   by_contra hv
   obtain ⟨d, hd⟩ := hn
@@ -4069,54 +4069,54 @@ private theorem roof_section_recession_zero {X : Set Point} (P : FacetPresentati
 
 private theorem roof_section_ascending {X : Set Point} (P : FacetPresentation X)
     (base : Point)
-    {p : LorentzPoint} {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P)
-    (hp : p ∈ cellVertices P D) (hn : (roofSection P p base D).Nonempty)
-    (hb : ∃ C : ℝ, ∀ d ∈ roofSection P p base D, ‖d‖ ≤ C) :
-    ∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q := by
+    {p : qA} {D : Set qA} (hD : D ∈ qC P)
+    (hp : p ∈ qF P D) (hn : (qH P p base D).Nonempty)
+    (hb : ∃ C : ℝ, ∀ d ∈ qH P p base D, ‖d‖ ≤ C) :
+    ∀ q ∈ qF P D, q ≠ p → qB base p < qB base q := by
   intro q hq hqp
   by_contra! hle
-  have hlt : roofHeight base q < roofHeight base p := by
+  have hlt : qB base q < qB base p := by
     refine hle.lt_of_ne (fun he => hqp (sub_eq_zero.mp ?_))
-    apply roof_section_recession_zero P p base D hn hb
-    · change roofHeightLinear base (q - p) = 0
+    apply qp P p base D hn hb
+    · change qL base (q - p) = 0
       rw [map_sub]
       exact sub_eq_zero.mpr he
-    · exact roof_difference_tangent P (extremePoints_subset hq.1)
+    · exact qq P (extremePoints_subset hq.1)
     · exact AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ D hq.2)
         (subset_affineSpan ℝ D hp.2)
   obtain ⟨d, hd⟩ := hn
   obtain ⟨r, hr, hs⟩ := roof_section_ray P base hD hp.2 hd
   let s := p + r • d
-  have hhigh : roofHeight base p < roofHeight base s := by
+  have hhigh : qB base p < qB base s := by
     dsimp [s]
-    rw [roof_height_ray, hd.1, mul_one]
+    rw [zM, hd.1, mul_one]
     linarith
-  let a := roofHeight base s - roofHeight base p
-  let b := roofHeight base p - roofHeight base q
+  let a := qB base s - qB base p
+  let b := qB base p - qB base q
   have ha : 0 < a := sub_pos.mpr hhigh
   have hb' : 0 < b := sub_pos.mpr hlt
   let v := a • (q - p) + b • (s - p)
-  have hv0 : roofHeight base v = 0 := by
-    change roofHeightLinear base (a • (q - p) + b • (s - p)) = 0
+  have hv0 : qB base v = 0 := by
+    change qL base (a • (q - p) + b • (s - p)) = 0
     rw [map_add, map_smul, map_smul, map_sub, map_sub]
-    change a * (roofHeight base q - roofHeight base p) +
-      b * (roofHeight base s - roofHeight base p) = 0
+    change a * (qB base q - qB base p) +
+      b * (qB base s - qB base p) = 0
     dsimp [a, b]
     ring
   have hsroof : s ∈ roof P := by
     obtain ⟨z, _, _, _, _, _, _, rfl⟩ := hD
     exact hs.1
-  have hvt : v ∈ roofTangentCone P p := by
+  have hvt : v ∈ qN P p := by
     intro i hi
-    change 0 ≤ roofDerivativeLinear P i (a • (q - p) + b • (s - p))
+    change 0 ≤ qM P i (a • (q - p) + b • (s - p))
     rw [map_add, map_smul, map_smul]
-    exact add_nonneg (mul_nonneg ha.le (roof_difference_tangent P (extremePoints_subset hq.1) i hi))
-      (mul_nonneg hb'.le (roof_difference_tangent P hsroof i hi))
+    exact add_nonneg (mul_nonneg ha.le (qq P (extremePoints_subset hq.1) i hi))
+      (mul_nonneg hb'.le (qq P hsroof i hi))
   have hvD : v ∈ (affineSpan ℝ D).direction := by
-    have hdiff {z : LorentzPoint} (hz : z ∈ D) : z - p ∈ (affineSpan ℝ D).direction :=
+    have hdiff {z : qA} (hz : z ∈ D) : z - p ∈ (affineSpan ℝ D).direction :=
       AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ D hz) (subset_affineSpan ℝ D hp.2)
     exact Submodule.add_mem _ (Submodule.smul_mem _ a (hdiff hq.2)) (Submodule.smul_mem _ b (hdiff hs))
-  have hv := roof_section_recession_zero P p base D ⟨d, hd⟩ hb hv0 hvt hvD
+  have hv := qp P p base D ⟨d, hd⟩ hb hv0 hvt hvD
   have he : a • q + b • s = (a + b) • p := by
     change a • (q - p) + b • (s - p) = 0 at hv
     rw [smul_sub, smul_sub, sub_add_sub_comm, ← add_smul] at hv
@@ -4130,24 +4130,24 @@ private theorem roof_section_ascending {X : Set Point} (P : FacetPresentation X)
   exact hqp ((mem_extremePoints_iff_left.mp hp.1).2 q (extremePoints_subset hq.1) s hsroof hcomb)
 
 private theorem roof_vertex_active_pair {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) :
-    ∃ F ∈ roofActive P p, ∃ G ∈ roofActive P p, F ≠ G := by
-  obtain ⟨z, _, F, hF, G, hG, hne, he⟩ := roof_vertex_is_medial P hp
-  have hpz : p ∈ roofCell P z := he ▸ Set.mem_singleton p
-  have h := (roof_cell_mem_iff P z p).mp hpz
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) :
+    ∃ F ∈ qD P p, ∃ G ∈ qD P p, F ≠ G := by
+  obtain ⟨z, _, F, hF, G, hG, hne, he⟩ := qX P hp
+  have hpz : p ∈ qG P z := he ▸ Set.mem_singleton p
+  have h := (qP P z p).mp hpz
   exact ⟨F, ⟨hF.1, h.2.2 F hF.1 hF.2⟩, G, ⟨hG.1, h.2.2 G hG.1 hG.2⟩, hne⟩
 
-private theorem roof_section_bounded_active_pair {X : Set Point} (P : FacetPresentation X)
-    {p z : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) (hz : z ∈ roof P)
-    (hpz : p ∈ roofCell P z) (base : Point) (hbase : ‖base‖ < 1)
+private theorem zZ {X : Set Point} (P : FacetPresentation X)
+    {p z : qA} (hp : p ∈ (roof P).extremePoints ℝ) (hz : z ∈ roof P)
+    (hpz : p ∈ qG P z) (base : Point) (hbase : ‖base‖ < 1)
     (hbottom : p.1 ≠ 0 ∨ base = 0)
-    (hn : (roofSection P p base (roofCell P z)).Nonempty)
-    (hb : ∃ C : ℝ, ∀ d ∈ roofSection P p base (roofCell P z), ‖d‖ ≤ C) :
-    ∃ F ∈ roofActive P z, ∃ G ∈ roofActive P z, F ≠ G := by
+    (hn : (qH P p base (qG P z)).Nonempty)
+    (hb : ∃ C : ℝ, ∀ d ∈ qH P p base (qG P z), ‖d‖ ≤ C) :
+    ∃ F ∈ qD P z, ∃ G ∈ qD P z, F ≠ G := by
   by_contra! hsingle
   obtain ⟨d, hd⟩ := hn
-  have hpz' := (roof_cell_mem_iff P z p).mp hpz
-  have hA : roofActive P z ⊆ roofActive P p :=
+  have hpz' := (qP P z p).mp hpz
+  have hA : qD P z ⊆ qD P p :=
     fun _ hF => ⟨hF.1, hpz'.2.2 _ hF.1 hF.2⟩
   obtain ⟨F₀, hF₀, G₀, hG₀, hne₀⟩ := roof_vertex_active_pair P hp
   have hnorm : (1 + inner ℝ base d.2, d.2) = d := by
@@ -4157,20 +4157,20 @@ private theorem roof_section_bounded_active_pair {X : Set Point} (P : FacetPrese
       change d.1 - inner ℝ base d.2 = 1 at h
       linarith
     · rfl
-  have hslice : d.2 ∈ ascendingSlice P p base :=
-    (roof_ascending_slice_iff P p base d.2).mp (hnorm.symm ▸ hd.2.1)
-  have hview (F : Set Point) (hF : F ∈ roofActive P p) :
+  have hslice : d.2 ∈ zi P p base :=
+    (zF P p base d.2).mp (hnorm.symm ▸ hd.2.1)
+  have hview (F : Set Point) (hF : F ∈ qD P p) :
       0 < inner ℝ d.2 (P.slope F - base) := by
     rw [real_inner_comm]
     exact zero_lt_one.trans_le (hslice.2 F hF)
   have hu : ∃ u : Point, u ≠ 0 ∧
-      (∀ F ∈ roofActive P p, 0 ≤ inner ℝ (P.slope F - base) u) ∧
-      ∀ F ∈ roofActive P z, inner ℝ (P.slope F - base) u = 0 := by
-    by_cases hAne : (roofActive P z).Nonempty
+      (∀ F ∈ qD P p, 0 ≤ inner ℝ (P.slope F - base) u) ∧
+      ∀ F ∈ qD P z, inner ℝ (P.slope F - base) u = 0 := by
+    by_cases hAne : (qD P z).Nonempty
     · obtain ⟨F, hF⟩ := hAne
-      have hf0 := (roof_direction_mem_iff P z d).mp
-        ((roof_cell_direction P hz) ▸ hd.2.2) (some F)
-        (by simpa [roofIndices] using hF.1) (sub_eq_zero.mpr hF.2)
+      have hf0 := (qQ P z d).mp
+        ((qO P hz) ▸ hd.2.2) (some F)
+        (by simpa [qI] using hF.1) (sub_eq_zero.mpr hF.2)
       change inner ℝ (P.slope F) d.2 - d.1 = 0 at hf0
       have hFd : inner ℝ d.2 (P.slope F - base) = 1 := by
         rw [real_inner_comm, inner_sub_left]
@@ -4183,11 +4183,11 @@ private theorem roof_section_bounded_active_pair {X : Set Point} (P : FacetPrese
       have hFzero : inner ℝ (P.slope F - base) (-n) = 0 := by
         rw [inner_neg_right, real_inner_comm]
         exact neg_eq_zero.mpr ((mul_eq_zero.mp hnF).resolve_left (inv_ne_zero (hview F (hA hF)).ne'))
-      have hGpos (G : Set Point) (hG : G ∈ roofActive P p) (hne : G ≠ F) :
+      have hGpos (G : Set Point) (hG : G ∈ qD P p) (hne : G ≠ F) :
           0 < inner ℝ (P.slope G - base) (-n) := by
         rw [inner_neg_right, real_inner_comm]
         exact neg_pos.mpr (neg_of_mul_neg_right (hnG G hG hne) (inv_nonneg.mpr (hview G hG).le))
-      have hex : ∃ G ∈ roofActive P p, G ≠ F := by
+      have hex : ∃ G ∈ qD P p, G ≠ F := by
         by_cases he : F₀ = F
         · exact ⟨G₀, hG₀, he ▸ hne₀.symm⟩
         · exact ⟨F₀, hF₀, he⟩
@@ -4207,32 +4207,32 @@ private theorem roof_section_bounded_active_pair {X : Set Point} (P : FacetPrese
       · rw [real_inner_comm]
         exact (hview F hF).le
   obtain ⟨u, hune, huPos, huZero⟩ := hu
-  let v : LorentzPoint := (inner ℝ base u, u)
+  let v : qA := (inner ℝ base u, u)
   have hbot (h : p.1 = 0) : v.1 = 0 := by
     have he := hbottom.resolve_left (fun hne => hne h)
     simp [v, he]
-  have hvt : v ∈ roofTangentCone P p := by
+  have hvt : v ∈ qN P p := by
     intro i hi
     obtain ⟨hi, hit⟩ := Finset.mem_filter.mp hi
     cases i with
     | none => exact (hbot hit).ge
     | some F =>
-      have hF : F ∈ roofActive P p := ⟨by simpa [roofIndices] using hi, sub_eq_zero.mp hit⟩
+      have hF : F ∈ qD P p := ⟨by simpa [qI] using hi, sub_eq_zero.mp hit⟩
       change 0 ≤ inner ℝ (P.slope F) u - inner ℝ base u
       rw [← inner_sub_left]
       exact huPos F hF
-  have hvD : v ∈ (affineSpan ℝ (roofCell P z)).direction := by
-    rw [roof_cell_direction P hz, roof_direction_mem_iff]
+  have hvD : v ∈ (affineSpan ℝ (qG P z)).direction := by
+    rw [qO P hz, qQ]
     intro i hi hit
     cases i with
     | none => exact hbot (hpz'.2.1 hit)
     | some F =>
-      have hF : F ∈ roofActive P z := ⟨by simpa [roofIndices] using hi, sub_eq_zero.mp hit⟩
+      have hF : F ∈ qD P z := ⟨by simpa [qI] using hi, sub_eq_zero.mp hit⟩
       change inner ℝ (P.slope F) u - inner ℝ base u = 0
       rw [← inner_sub_left]
       exact huZero F hF
-  have hv0 : roofHeight base v = 0 := sub_self _
-  exact hune (congrArg Prod.snd (roof_section_recession_zero P p base (roofCell P z) ⟨d, hd⟩ hb hv0 hvt hvD))
+  have hv0 : qB base v = 0 := sub_self _
+  exact hune (congrArg Prod.snd (qp P p base (qG P z) ⟨d, hd⟩ hb hv0 hvt hvD))
 
 private theorem closed_convex_unbounded_ray {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] {Q : Set E} (hcl : IsClosed Q)
@@ -4284,30 +4284,30 @@ private theorem closed_convex_unbounded_ray {E : Type*} [NormedAddCommGroup E]
   have h := Set.mem_iInter.mp hv
   exact ⟨v, by simpa only [Metric.mem_sphere, dist_zero_right] using (h 0).1, fun n => (h n).2⟩
 
-private def roofSliceSet {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : Set LorentzPoint :=
-  {d ∈ roofTangentCone P p | roofHeight base d = 1}
+private def qK {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) : Set qA :=
+  {d ∈ qN P p | qB base d = 1}
 
-private theorem roof_slice_sublevel_compact {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) (k : LorentzPoint →L[ℝ] ℝ) (c : ℝ)
-    (hk : ∀ v ∈ roofTangentCone P p, roofHeight base v = 0 → v ≠ 0 → 0 < k v) :
-    IsCompact {d ∈ roofSliceSet P p base | k d ≤ c} := by
-  let Q := {d ∈ roofSliceSet P p base | k d ≤ c}
-  have hct : IsClosed (roofTangentCone P p) :=
-    affine_feasible_closed _ _ fun i => (roofDerivativeLinear P i).continuous_of_finiteDimensional
+private theorem zP {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) (k : qA →L[ℝ] ℝ) (c : ℝ)
+    (hk : ∀ v ∈ qN P p, qB base v = 0 → v ≠ 0 → 0 < k v) :
+    IsCompact {d ∈ qK P p base | k d ≤ c} := by
+  let Q := {d ∈ qK P p base | k d ≤ c}
+  have hct : IsClosed (qN P p) :=
+    zS _ _ fun i => (qM P i).continuous_of_finiteDimensional
   have hcl : IsClosed Q := (hct.inter
-    (isClosed_eq (roofHeightLinear base).continuous_of_finiteDimensional continuous_const)).inter
+    (isClosed_eq (qL base).continuous_of_finiteDimensional continuous_const)).inter
       (isClosed_le k.continuous continuous_const)
   have hcv : Convex ℝ Q := by
     intro x hx y hy a b ha hb hab
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i hi
-      change 0 ≤ roofDerivativeLinear P i (a • x + b • y)
+      change 0 ≤ qM P i (a • x + b • y)
       rw [map_add, map_smul, map_smul]
       exact add_nonneg (mul_nonneg ha (hx.1.1 i hi)) (mul_nonneg hb (hy.1.1 i hi))
-    · change roofHeightLinear base (a • x + b • y) = 1
+    · change qL base (a • x + b • y) = 1
       rw [map_add, map_smul, map_smul]
-      change a * roofHeight base x + b * roofHeight base y = 1
+      change a * qB base x + b * qB base y = 1
       rw [hx.1.2, hy.1.2, mul_one, mul_one, hab]
     · change k (a • x + b • y) ≤ c
       rw [map_add, map_smul, map_smul]
@@ -4318,22 +4318,22 @@ private theorem roof_slice_sublevel_compact {X : Set Point} (P : FacetPresentati
   by_contra hb
   obtain ⟨x, hx⟩ := Bornology.nonempty_of_not_isBounded hb
   obtain ⟨v, hvn, hv⟩ := closed_convex_unbounded_ray hcl hcv hx hb
-  have hv0 : roofHeight base v = 0 := by
+  have hv0 : qB base v = 0 := by
     have h := (hv 1).1.2
-    rw [roof_height_ray, hx.1.2, Nat.cast_one, one_mul] at h
+    rw [zM, hx.1.2, Nat.cast_one, one_mul] at h
     linarith
   have hvne : v ≠ 0 := by
     intro he
     simp [he] at hvn
-  have hvt : v ∈ roofTangentCone P p := by
+  have hvt : v ∈ qN P p := by
     intro i hi
     by_contra! hneg
-    obtain ⟨n, hn⟩ := exists_nat_gt (roofDerivative P i x / (-roofDerivative P i v))
+    obtain ⟨n, hn⟩ := exists_nat_gt (qS P i x / (-qS P i v))
     have hlt := (div_lt_iff₀ (neg_pos.mpr hneg)).mp hn
     have hnon := (hv n).1.1 i hi
-    change 0 ≤ roofDerivativeLinear P i (x + (n : ℝ) • v) at hnon
+    change 0 ≤ qM P i (x + (n : ℝ) • v) at hnon
     rw [map_add, map_smul] at hnon
-    change 0 ≤ roofDerivative P i x + (n : ℝ) * roofDerivative P i v at hnon
+    change 0 ≤ qS P i x + (n : ℝ) * qS P i v at hnon
     linarith
   have hkpos := hk v hvt hv0 hvne
   obtain ⟨n, hn⟩ := exists_nat_gt ((c - k x) / k v)
@@ -4345,75 +4345,75 @@ private theorem roof_slice_sublevel_compact {X : Set Point} (P : FacetPresentati
   linarith
 
 private theorem roof_slice_tight_face {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) (base : Point)
-    {d : LorentzPoint} (hd : d ∈ roofSliceSet P p base) :
-    ∃ z ∈ roof P, p ∈ roofCell P z ∧ d ∈ roofSection P p base (roofCell P z) ∧
-      roofSection P p base (roofCell P z) =
-        {e ∈ roofSliceSet P p base | ∀ i ∈ roofIndices P,
-          roofSlack P i p = 0 → roofDerivative P i d = 0 → roofDerivative P i e = 0} := by
-  obtain ⟨r, hr, hz, hm⟩ := roof_tangent_ray P hp hd.1
+    {p : qA} (hp : p ∈ roof P) (base : Point)
+    {d : qA} (hd : d ∈ qK P p base) :
+    ∃ z ∈ roof P, p ∈ qG P z ∧ d ∈ qH P p base (qG P z) ∧
+      qH P p base (qG P z) =
+        {e ∈ qK P p base | ∀ i ∈ qI P,
+          qR P i p = 0 → qS P i d = 0 → qS P i e = 0} := by
+  obtain ⟨r, hr, hz, hm⟩ := zD P hp hd.1
   let z := p + r • d
   refine ⟨z, hz, ⟨hp, fun i hi hzi => ((hm i hi).mp hzi).1⟩,
     ⟨hd.2, hd.1, ?_⟩, ?_⟩
-  · rw [roof_cell_direction P hz, roof_direction_mem_iff]
+  · rw [qO P hz, qQ]
     exact fun i hi hzi => ((hm i hi).mp hzi).2
   · ext e
-    change (roofHeight base e = 1 ∧ e ∈ roofTangentCone P p ∧
-      e ∈ (affineSpan ℝ (roofCell P z)).direction) ↔ _
-    rw [roof_cell_direction P hz, roof_direction_mem_iff]
+    change (qB base e = 1 ∧ e ∈ qN P p ∧
+      e ∈ (affineSpan ℝ (qG P z)).direction) ↔ _
+    rw [qO P hz, qQ]
     refine ⟨fun h => ⟨⟨h.2.1, h.1⟩, ?_⟩, fun h => ⟨h.1.2, h.1.1, ?_⟩⟩
     · exact fun i hi hpi hdi => h.2.2 i hi ((hm i hi).mpr ⟨hpi, hdi⟩)
     · exact fun i hi hzi => h.2 i hi ((hm i hi).mp hzi).1 ((hm i hi).mp hzi).2
 
-private theorem roof_section_order {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) (base : Point) {p : LorentzPoint} {D E : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hE : E ∈ medialRoofCells P) (hpD : p ∈ D) (hpE : p ∈ E)
-    (hmin : ∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q) :
-    roofSection P p base D ⊆ roofSection P p base E ↔ D ⊆ E := by
+private theorem zX {X : Set Point} (P : FacetPresentation X)
+    (hX : IsCompact X) (base : Point) {p : qA} {D E : Set qA}
+    (hD : D ∈ qC P) (hE : E ∈ qC P) (hpD : p ∈ D) (hpE : p ∈ E)
+    (hmin : ∀ q ∈ qF P D, q ≠ p → qB base p < qB base q) :
+    qH P p base D ⊆ qH P p base E ↔ D ⊆ E := by
   refine ⟨fun h => ?_, fun h d hd => ⟨hd.1, hd.2.1,
     AffineSubspace.direction_le (affineSpan_mono ℝ h) hd.2.2⟩⟩
-  have hverts : cellVertices P D ⊆ E := by
+  have hverts : qF P D ⊆ E := by
     intro q hq
     by_cases he : q = p
     · exact he.symm ▸ hpE
-    let r := roofHeight base q - roofHeight base p
+    let r := qB base q - qB base p
     have hr : 0 < r := sub_pos.mpr (hmin q hq he)
-    have hd := (h (roof_section_normalize P base hD hpD hq.2 (hmin q hq he))).2.2
+    have hd := (h (zn P base hD hpD hq.2 (hmin q hq he))).2.2
     have hv := (affineSpan ℝ E).direction.smul_mem r hd
     change r • (r⁻¹ • (q - p)) ∈ (affineSpan ℝ E).direction at hv
     rw [smul_smul, mul_inv_cancel₀ hr.ne', one_smul] at hv
     obtain ⟨z, hz, _, _, _, _, _, rfl⟩ := hE
     refine ⟨extremePoints_subset hq.1, fun i hi hit => ?_⟩
-    have hdir := (roof_direction_mem_iff P z (q - p)).mp
-      ((roof_cell_direction P hz) ▸ hv) i hi hit
-    have heq := roof_slack_ray P i p (q - p) 1
+    have hdir := (qQ P z (q - p)).mp
+      ((qO P hz) ▸ hv) i hi hit
+    have heq := zW P i p (q - p) 1
     rw [one_smul, show p + (q - p) = q by abel, hpE.2 i hi hit, hdir, mul_zero, add_zero]
       at heq
     exact heq
   obtain ⟨z, _, _, _, _, _, _, rfl⟩ := hE
-  rw [medial_roof_hull P hX hD]
-  exact convexHull_min hverts (tight_cell_convex _ _ (roof_slack_affine P) z)
+  rw [qs P hX hD]
+  exact convexHull_min hverts (zv _ _ (qe P) z)
 
-private theorem roof_section_nonempty_of_ascending {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) (base : Point) {p : LorentzPoint} {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hp : ({p} : Set LorentzPoint) ⊂ D)
-    (hmin : ∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q) :
-    (roofSection P p base D).Nonempty := by
-  have hex : ∃ q ∈ cellVertices P D, q ≠ p := by
+private theorem qo {X : Set Point} (P : FacetPresentation X)
+    (hX : IsCompact X) (base : Point) {p : qA} {D : Set qA}
+    (hD : D ∈ qC P) (hp : ({p} : Set qA) ⊂ D)
+    (hmin : ∀ q ∈ qF P D, q ≠ p → qB base p < qB base q) :
+    (qH P p base D).Nonempty := by
+  have hex : ∃ q ∈ qF P D, q ≠ p := by
     by_contra! hn
-    have hsub : cellVertices P D ⊆ {p} := hn
+    have hsub : qF P D ⊆ {p} := hn
     have hle := convexHull_mono (𝕜 := ℝ) hsub
-    rw [← medial_roof_hull P hX hD, convexHull_singleton] at hle
+    rw [← qs P hX hD, convexHull_singleton] at hle
     exact hp.not_ge hle
   obtain ⟨q, hq, hne⟩ := hex
-  exact ⟨_, roof_section_normalize P base hD (hp.le (Set.mem_singleton p)) hq.2 (hmin q hq hne)⟩
+  exact ⟨_, zn P base hD (hp.le (Set.mem_singleton p)) hq.2 (hmin q hq hne)⟩
 
-private def roofSliceObjectives {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : Set (LorentzPoint →L[ℝ] ℝ) :=
-  {k | ∀ v ∈ roofTangentCone P p, roofHeight base v = 0 → v ≠ 0 → 0 < k v}
+private def zC {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) : Set (qA →L[ℝ] ℝ) :=
+  {k | ∀ v ∈ qN P p, qB base v = 0 → v ≠ 0 → 0 < k v}
 
 private theorem roof_slice_objectives_convex {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : Convex ℝ (roofSliceObjectives P p base) := by
+    (p : qA) (base : Point) : Convex ℝ (zC P p base) := by
   intro k hk l hl a b ha hb hab v hv hh hne
   change 0 < a * k v + b * l v
   have hpos := hk v hv hh hne
@@ -4423,154 +4423,154 @@ private theorem roof_slice_objectives_convex {X : Set Point} (P : FacetPresentat
     exact add_pos_of_nonneg_of_pos (mul_nonneg ha hpos.le) (mul_pos hb' hpos')
   · exact add_pos_of_pos_of_nonneg (mul_pos h hpos) (mul_nonneg hb hpos'.le)
 
-private theorem roof_cell_linear_tangent_spec {X : Set Point} (P : FacetPresentation X)
-    {p z v : LorentzPoint} (hp : p ∈ roofCell P z) (hv : v ∈ roofTangentCone P p) :
-    0 ≤ roofCellLinear P z v ∧
-      (roofCellLinear P z v = 0 ↔ v ∈ roofDirection P z) := by
-  unfold roofCellLinear
+private theorem qn {X : Set Point} (P : FacetPresentation X)
+    {p z v : qA} (hp : p ∈ qG P z) (hv : v ∈ qN P p) :
+    0 ≤ qW P z v ∧
+      (qW P z v = 0 ↔ v ∈ zd P z) := by
+  unfold qW
   rw [LinearMap.sum_apply]
-  have hle (i) (hi : i ∈ (roofIndices P).filter (fun i => roofSlack P i z = 0)) :
-      0 ≤ roofDerivativeLinear P i v := by
+  have hle (i) (hi : i ∈ (qI P).filter (fun i => qR P i z = 0)) :
+      0 ≤ qM P i v := by
     obtain ⟨hi, hit⟩ := Finset.mem_filter.mp hi
     exact hv i (Finset.mem_filter.mpr ⟨hi, hp.2 i hi hit⟩)
   refine ⟨Finset.sum_nonneg hle, ?_⟩
-  rw [Finset.sum_eq_zero_iff_of_nonneg hle, roof_direction_mem_iff]
+  rw [Finset.sum_eq_zero_iff_of_nonneg hle, qQ]
   exact ⟨fun h i hi hit => h i (Finset.mem_filter.mpr ⟨hi, hit⟩),
     fun h i hi => h i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2⟩
 
 private theorem roof_section_exposed {X : Set Point} (P : FacetPresentation X)
-    {p z : LorentzPoint} (hz : z ∈ roof P) (hp : p ∈ roofCell P z) (base : Point)
-    (hn : (roofSection P p base (roofCell P z)).Nonempty)
-    (hb : ∃ C : ℝ, ∀ d ∈ roofSection P p base (roofCell P z), ‖d‖ ≤ C) :
-    ∃ k ∈ roofSliceObjectives P p base,
-      (∀ d ∈ roofSliceSet P p base, 0 ≤ k d) ∧
-      roofSection P p base (roofCell P z) = {d ∈ roofSliceSet P p base | k d = 0} := by
-  let k := (roofCellLinear P z).toContinuousLinearMap
-  refine ⟨k, ?_, fun d hd => (roof_cell_linear_tangent_spec P hp hd.1).1, ?_⟩
+    {p z : qA} (hz : z ∈ roof P) (hp : p ∈ qG P z) (base : Point)
+    (hn : (qH P p base (qG P z)).Nonempty)
+    (hb : ∃ C : ℝ, ∀ d ∈ qH P p base (qG P z), ‖d‖ ≤ C) :
+    ∃ k ∈ zC P p base,
+      (∀ d ∈ qK P p base, 0 ≤ k d) ∧
+      qH P p base (qG P z) = {d ∈ qK P p base | k d = 0} := by
+  let k := (qW P z).toContinuousLinearMap
+  refine ⟨k, ?_, fun d hd => (qn P hp hd.1).1, ?_⟩
   · intro v hv hv0 hvne
-    obtain ⟨hle, heq⟩ := roof_cell_linear_tangent_spec P hp hv
+    obtain ⟨hle, heq⟩ := qn P hp hv
     apply hle.lt_of_ne
     intro h
     apply hvne
-    apply roof_section_recession_zero P p base (roofCell P z) hn hb hv0 hv
-    rw [roof_cell_direction P hz]
+    apply qp P p base (qG P z) hn hb hv0 hv
+    rw [qO P hz]
     exact heq.mp h.symm
   · ext d
     refine ⟨fun hd => ⟨⟨hd.2.1, hd.1⟩, ?_⟩, fun hd => ⟨hd.1.2, hd.1.1, ?_⟩⟩
-    · exact (roof_cell_linear_tangent_spec P hp hd.2.1).2.mpr
-        ((roof_cell_direction P hz) ▸ hd.2.2)
-    · rw [roof_cell_direction P hz]
-      exact (roof_cell_linear_tangent_spec P hp hd.1.1).2.mp hd.2
+    · exact (qn P hp hd.2.1).2.mpr
+        ((qO P hz) ▸ hd.2.2)
+    · rw [qO P hz]
+      exact (qn P hp hd.1.1).2.mp hd.2
 
-private def roofSliceIndices {X : Set Point} (P : FacetPresentation X) (p : LorentzPoint) :
+private def zE {X : Set Point} (P : FacetPresentation X) (p : qA) :
     Finset (Option (Set Point) ⊕ Bool) :=
   insert (Sum.inr false) (insert (Sum.inr true)
-    (((roofIndices P).filter (fun i => roofSlack P i p = 0)).map ⟨Sum.inl, Sum.inl_injective⟩))
+    (((qI P).filter (fun i => qR P i p = 0)).map ⟨Sum.inl, Sum.inl_injective⟩))
 
 private def roofSliceSlack {X : Set Point} (P : FacetPresentation X) (base : Point) :
-    Option (Set Point) ⊕ Bool → LorentzPoint → ℝ
-  | Sum.inl i, d => roofDerivative P i d
-  | Sum.inr false, d => roofHeight base d - 1
-  | Sum.inr true, d => 1 - roofHeight base d
+    Option (Set Point) ⊕ Bool → qA → ℝ
+  | Sum.inl i, d => qS P i d
+  | Sum.inr false, d => qB base d - 1
+  | Sum.inr true, d => 1 - qB base d
 
-private theorem roof_slice_slack_affine {X : Set Point} (P : FacetPresentation X) (base : Point) :
-    AffineValues (roofSliceSlack P base) := by
+private theorem ze {X : Set Point} (P : FacetPresentation X) (base : Point) :
+    zG (roofSliceSlack P base) := by
   intro i x y a b hab
   cases i with
   | inl i =>
-    change roofDerivativeLinear P i (a • x + b • y) =
-      a * roofDerivativeLinear P i x + b * roofDerivativeLinear P i y
+    change qM P i (a • x + b • y) =
+      a * qM P i x + b * qM P i y
     simp only [map_add, map_smul, smul_eq_mul]
   | inr i =>
     cases i
-    · change roofHeightLinear base (a • x + b • y) - 1 =
-        a * (roofHeightLinear base x - 1) + b * (roofHeightLinear base y - 1)
+    · change qL base (a • x + b • y) - 1 =
+        a * (qL base x - 1) + b * (qL base y - 1)
       simp only [map_add, map_smul, smul_eq_mul]
       linarith
-    · change 1 - roofHeightLinear base (a • x + b • y) =
-        a * (1 - roofHeightLinear base x) + b * (1 - roofHeightLinear base y)
+    · change 1 - qL base (a • x + b • y) =
+        a * (1 - qL base x) + b * (1 - qL base y)
       simp only [map_add, map_smul, smul_eq_mul]
       linarith
 
 private theorem roof_slice_slack_continuous {X : Set Point} (P : FacetPresentation X) (base : Point)
     (i : Option (Set Point) ⊕ Bool) : Continuous (roofSliceSlack P base i) := by
   cases i with
-  | inl i => exact (roofDerivativeLinear P i).continuous_of_finiteDimensional
+  | inl i => exact (qM P i).continuous_of_finiteDimensional
   | inr i =>
     cases i
-    · exact (roofHeightLinear base).continuous_of_finiteDimensional.sub continuous_const
-    · exact continuous_const.sub (roofHeightLinear base).continuous_of_finiteDimensional
+    · exact (qL base).continuous_of_finiteDimensional.sub continuous_const
+    · exact continuous_const.sub (qL base).continuous_of_finiteDimensional
 
-private theorem roof_slice_feasible {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) :
-    roofSliceSet P p base = affineFeasible (roofSliceIndices P p) (roofSliceSlack P base) := by
+private theorem zO {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) :
+    qK P p base = qV (zE P p) (roofSliceSlack P base) := by
   ext d
   refine ⟨fun hd i hi => ?_, fun hd => ⟨?_, ?_⟩⟩
   · cases i with
     | inl i =>
-      exact hd.1 i (by simpa [roofSliceIndices] using hi)
+      exact hd.1 i (by simpa [zE] using hi)
     | inr i => cases i <;> simp [roofSliceSlack, hd.2]
-  · exact fun i hi => hd (Sum.inl i) (by simpa [roofSliceIndices] using hi)
-  · exact (sub_nonneg.mp (hd (Sum.inr true) (by simp [roofSliceIndices]))).antisymm
-      (sub_nonneg.mp (hd (Sum.inr false) (by simp [roofSliceIndices])))
+  · exact fun i hi => hd (Sum.inl i) (by simpa [zE] using hi)
+  · exact (sub_nonneg.mp (hd (Sum.inr true) (by simp [zE]))).antisymm
+      (sub_nonneg.mp (hd (Sum.inr false) (by simp [zE])))
 
-private theorem roof_slice_face_is_section {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) (base : Point) {G : Set LorentzPoint}
-    (hG : IsExtreme ℝ (roofSliceSet P p base) G) (hc : Convex ℝ G) (hne : G.Nonempty) :
-    ∃ z ∈ roof P, p ∈ roofCell P z ∧ G = roofSection P p base (roofCell P z) := by
-  obtain ⟨d, hd, hGt⟩ := exists_point_generating_face _ _ (roof_slice_slack_affine P base)
-    (roof_slice_slack_continuous P base) ((roof_slice_feasible P p base) ▸ hG) hc hne
+private theorem zV {X : Set Point} (P : FacetPresentation X)
+    {p : qA} (hp : p ∈ roof P) (base : Point) {G : Set qA}
+    (hG : IsExtreme ℝ (qK P p base) G) (hc : Convex ℝ G) (hne : G.Nonempty) :
+    ∃ z ∈ roof P, p ∈ qG P z ∧ G = qH P p base (qG P z) := by
+  obtain ⟨d, hd, hGt⟩ := qx _ _ (ze P base)
+    (roof_slice_slack_continuous P base) ((zO P p base) ▸ hG) hc hne
   obtain ⟨z, hz, hpz, _, hsec⟩ := roof_slice_tight_face P hp base (hG.1 hd)
   refine ⟨z, hz, hpz, ?_⟩
   rw [hGt, hsec]
   ext e
-  refine ⟨fun he => ⟨(roof_slice_feasible P p base).symm ▸ he.1, ?_⟩,
-    fun he => ⟨(roof_slice_feasible P p base) ▸ he.1, ?_⟩⟩
+  refine ⟨fun he => ⟨(zO P p base).symm ▸ he.1, ?_⟩,
+    fun he => ⟨(zO P p base) ▸ he.1, ?_⟩⟩
   · intro i hi hpi hdi
-    exact he.2 (Sum.inl i) (by simp [roofSliceIndices, hi, hpi]) hdi
+    exact he.2 (Sum.inl i) (by simp [zE, hi, hpi]) hdi
   · intro i hi hdi
     cases i with
     | inl i =>
-      have hi' : i ∈ roofIndices P ∧ roofSlack P i p = 0 := by
-        simpa [roofSliceIndices] using hi
+      have hi' : i ∈ qI P ∧ qR P i p = 0 := by
+        simpa [zE] using hi
       exact he.2 i hi'.1 hi'.2 hdi
     | inr i => cases i <;> simp [roofSliceSlack, he.1.2]
 
 private theorem roof_slice_minimizer_coface {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ)
     (base : Point) (hbase : ‖base‖ < 1) (hbottom : p.1 ≠ 0 ∨ base = 0)
-    (hn : (roofSliceSet P p base).Nonempty)
-    {k : LorentzPoint →L[ℝ] ℝ} (hk : k ∈ roofSliceObjectives P p base) :
-    ∃ c : ℝ, (∀ d ∈ roofSliceSet P p base, c ≤ k d) ∧
-      ∃ D ∈ medialRoofCells P, ({p} : Set LorentzPoint) ⊂ D ∧
-        (∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q) ∧
-        {d ∈ roofSliceSet P p base | k d = c} = roofSection P p base D := by
+    (hn : (qK P p base).Nonempty)
+    {k : qA →L[ℝ] ℝ} (hk : k ∈ zC P p base) :
+    ∃ c : ℝ, (∀ d ∈ qK P p base, c ≤ k d) ∧
+      ∃ D ∈ qC P, ({p} : Set qA) ⊂ D ∧
+        (∀ q ∈ qF P D, q ≠ p → qB base p < qB base q) ∧
+        {d ∈ qK P p base | k d = c} = qH P p base D := by
   obtain ⟨x, hx⟩ := hn
-  have hcmp := roof_slice_sublevel_compact P p base k (k x) hk
+  have hcmp := zP P p base k (k x) hk
   obtain ⟨y, hy, hmin⟩ := hcmp.exists_isMinOn ⟨x, hx, le_rfl⟩ k.continuous.continuousOn
-  have hy' : y ∈ roofSliceSet P p base ∧ k y ≤ k x := hy
-  have hlow (d) (hd : d ∈ roofSliceSet P p base) : k y ≤ k d := by
+  have hy' : y ∈ qK P p base ∧ k y ≤ k x := hy
+  have hlow (d) (hd : d ∈ qK P p base) : k y ≤ k d := by
     by_cases he : k d ≤ k x
     · exact hmin ⟨hd, he⟩
     · exact hy'.2.trans (le_of_not_ge he)
-  let G := {d ∈ roofSliceSet P p base | k d = k y}
+  let G := {d ∈ qK P p base | k d = k y}
   have hGne : G.Nonempty := ⟨y, hy'.1, rfl⟩
   have hGcv : Convex ℝ G := by
     intro d hd e he a b ha hb hab
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i hi
-      change 0 ≤ roofDerivativeLinear P i (a • d + b • e)
+      change 0 ≤ qM P i (a • d + b • e)
       rw [map_add, map_smul, map_smul]
       exact add_nonneg (mul_nonneg ha (hd.1.1 i hi)) (mul_nonneg hb (he.1.1 i hi))
-    · change roofHeightLinear base (a • d + b • e) = 1
+    · change qL base (a • d + b • e) = 1
       rw [map_add, map_smul, map_smul]
-      change a * roofHeight base d + b * roofHeight base e = 1
+      change a * qB base d + b * qB base e = 1
       rw [hd.1.2, he.1.2, mul_one, mul_one, hab]
     · change k (a • d + b • e) = k y
       rw [map_add, map_smul, map_smul]
       change a * k d + b * k e = k y
       rw [hd.2, he.2, ← add_mul, hab, one_mul]
-  have hGe : IsExtreme ℝ (roofSliceSet P p base) G := by
+  have hGe : IsExtreme ℝ (qK P p base) G := by
     refine ⟨fun _ h => h.1, ?_⟩
     intro d hd e he w hw hseg
     obtain ⟨a, b, ha, hb, hab, rfl⟩ := hseg
@@ -4581,33 +4581,33 @@ private theorem roof_slice_minimizer_coface {X : Set Point} (P : FacetPresentati
     change a * k d + b * k e = k y at heq
     linarith only [heq, mul_lt_mul_of_pos_left hlt ha,
       mul_le_mul_of_nonneg_left (hlow e he) hb.le, congrArg (fun z : ℝ => z * k y) hab]
-  obtain ⟨z, hz, hpz, hG⟩ := roof_slice_face_is_section P (extremePoints_subset hp) base hGe hGcv hGne
-  have hbdd : ∃ C : ℝ, ∀ d ∈ roofSection P p base (roofCell P z), ‖d‖ ≤ C := by
-    have hs : G ⊆ {d ∈ roofSliceSet P p base | k d ≤ k x} :=
+  obtain ⟨z, hz, hpz, hG⟩ := zV P (extremePoints_subset hp) base hGe hGcv hGne
+  have hbdd : ∃ C : ℝ, ∀ d ∈ qH P p base (qG P z), ‖d‖ ≤ C := by
+    have hs : G ⊆ {d ∈ qK P p base | k d ≤ k x} :=
       fun d hd => ⟨hd.1, hd.2.le.trans hy'.2⟩
     rw [← hG]
     exact (hcmp.isBounded.subset hs).exists_norm_le
-  obtain ⟨F, hF, H, hH, hne⟩ := roof_section_bounded_active_pair P hp hz hpz base hbase hbottom
+  obtain ⟨F, hF, H, hH, hne⟩ := zZ P hp hz hpz base hbase hbottom
     (hG ▸ hGne) hbdd
-  have hmed : roofCell P z ∈ medialRoofCells P := ⟨z, hz, F, hF, H, hH, hne, rfl⟩
-  refine ⟨k y, hlow, roofCell P z, hmed, ?_, ?_, hG⟩
+  have hmed : qG P z ∈ qC P := ⟨z, hz, F, hF, H, hH, hne, rfl⟩
+  refine ⟨k y, hlow, qG P z, hmed, ?_, ?_, hG⟩
   · apply lt_of_le_of_ne (Set.singleton_subset_iff.mpr hpz)
     intro he
-    have hysec : y ∈ roofSection P p base (roofCell P z) := hG ▸ (show y ∈ G from ⟨hy'.1, rfl⟩)
+    have hysec : y ∈ qH P p base (qG P z) := hG ▸ (show y ∈ G from ⟨hy'.1, rfl⟩)
     obtain ⟨r, hr, hyz⟩ := roof_section_ray P base hmed hpz hysec
     have heq : p + r • y = p := Set.mem_singleton_iff.mp (he.symm ▸ hyz)
-    have heq' := congrArg (roofHeight base) heq
-    rw [roof_height_ray, hysec.1, mul_one] at heq'
+    have heq' := congrArg (qB base) heq
+    rw [zM, hysec.1, mul_one] at heq'
     linarith
   · exact roof_section_ascending P base hmed ⟨hp, hpz⟩ (hG ▸ hGne) hbdd
 
 private theorem roof_section_dim_le_one {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P)
-    (hn : (roofSection P p base D).Nonempty) :
-    roofDimension (roofSection P p base D) ≤ 1 := by
+    (p : qA) (base : Point) {D : Set qA} (hD : D ∈ qC P)
+    (hn : (qH P p base D).Nonempty) :
+    qd (qH P p base D) ≤ 1 := by
   obtain ⟨d, hd⟩ := hn
   let U := (affineSpan ℝ D).direction
-  let f := (roofHeightLinear base).comp U.subtype
+  let f := (qL base).comp U.subtype
   let d' : U := ⟨d, hd.2.2⟩
   have hfd : f d' = 1 := hd.1
   have hf : Function.Surjective f := by
@@ -4616,40 +4616,40 @@ private theorem roof_section_dim_le_one {X : Set Point} (P : FacetPresentation X
     rw [map_smul, hfd, smul_eq_mul, mul_one]
   have hK := f.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hf, finrank_top, Module.finrank_self] at hK
-  have hdim : Module.finrank ℝ U ≤ 2 := medial_roof_dim_le_two P hD
+  have hdim : Module.finrank ℝ U ≤ 2 := qt P hD
   let K := f.ker.map U.subtype
-  have hle : affineSpan ℝ (roofSection P p base D) ≤ AffineSubspace.mk' d K := by
+  have hle : affineSpan ℝ (qH P p base D) ≤ AffineSubspace.mk' d K := by
     apply affineSpan_le.mpr
     intro e he
     apply AffineSubspace.mem_mk'.mpr
     refine Submodule.mem_map.mpr ⟨⟨e - d, U.sub_mem he.2.2 hd.2.2⟩, ?_, rfl⟩
-    change roofHeightLinear base (e - d) = 0
+    change qL base (e - d) = 0
     rw [map_sub]
     exact sub_eq_zero.mpr (he.1.trans hd.1.symm)
   have hdir := AffineSubspace.direction_le hle
   rw [AffineSubspace.direction_mk'] at hdir
   have hh := Submodule.finrank_mono hdir
-  change roofDimension (roofSection P p base D) ≤ Module.finrank ℝ (f.ker.map U.subtype) at hh
+  change qd (qH P p base D) ≤ Module.finrank ℝ (f.ker.map U.subtype) at hh
   rw [Submodule.finrank_map_subtype_eq] at hh
   omega
 
-private theorem roof_slice_objectives_nonempty {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) (base : Point) :
-    (roofSliceObjectives P p base).Nonempty := by
-  let k := (roofCellLinear P p).toContinuousLinearMap
+private theorem zf {X : Set Point} (P : FacetPresentation X)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) (base : Point) :
+    (zC P p base).Nonempty := by
+  let k := (qW P p).toContinuousLinearMap
   have hp' := extremePoints_subset hp
-  have hpp : p ∈ roofCell P p := ⟨hp', fun _ _ he => he⟩
+  have hpp : p ∈ qG P p := ⟨hp', fun _ _ he => he⟩
   refine ⟨k, fun v hv _ hvne => ?_⟩
-  obtain ⟨hle, heq⟩ := roof_cell_linear_tangent_spec P hpp hv
+  obtain ⟨hle, heq⟩ := qn P hpp hv
   apply hle.lt_of_ne
   intro h
   have hvdir := heq.mp h.symm
-  obtain ⟨r, hr, hq, hm⟩ := roof_tangent_ray P hp' hv
-  have hmem : p + r • v ∈ roofCell P p :=
+  obtain ⟨r, hr, hq, hm⟩ := zD P hp' hv
+  have hmem : p + r • v ∈ qG P p :=
     ⟨hq, fun i hi hit => (hm i hi).mpr
-      ⟨hit, (roof_direction_mem_iff P p v).mp hvdir i hi hit⟩⟩
-  have hs := (tight_cell_singleton_iff _ _ (roof_slack_affine P) (roof_slack_continuous P) hp').mpr hp
-  change roofCell P p = {p} at hs
+      ⟨hit, (qQ P p v).mp hvdir i hi hit⟩⟩
+  have hs := (zc _ _ (qe P) (qj P) hp').mpr hp
+  change qG P p = {p} at hs
   rw [hs] at hmem
   have hvz : r • v = 0 := by
     apply add_left_cancel (a := p)
@@ -4657,16 +4657,16 @@ private theorem roof_slice_objectives_nonempty {X : Set Point} (P : FacetPresent
   exact hvne ((smul_eq_zero.mp hvz).resolve_left hr.ne')
 
 private theorem roof_slice_vertices_finite {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : ((roofSliceSet P p base).extremePoints ℝ).Finite := by
-  rw [roof_slice_feasible]
-  exact affine_feasible_extreme_points_finite _ _ (roof_slice_slack_affine P base)
+    (p : qA) (base : Point) : ((qK P p base).extremePoints ℝ).Finite := by
+  rw [zO]
+  exact zK _ _ (ze P base)
     (roof_slice_slack_continuous P base)
 
 private theorem roof_slice_face_hull {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) {G : Set LorentzPoint}
-    (hG : IsExtreme ℝ (roofSliceSet P p base) G) (hc : Convex ℝ G) (hcmp : IsCompact G) :
-    G = convexHull ℝ ((roofSliceSet P p base).extremePoints ℝ ∩ G) := by
-  let S := (roofSliceSet P p base).extremePoints ℝ ∩ G
+    (p : qA) (base : Point) {G : Set qA}
+    (hG : IsExtreme ℝ (qK P p base) G) (hc : Convex ℝ G) (hcmp : IsCompact G) :
+    G = convexHull ℝ ((qK P p base).extremePoints ℝ ∩ G) := by
+  let S := (qK P p base).extremePoints ℝ ∩ G
   have hsub : G.extremePoints ℝ ⊆ S :=
     fun _ h => ⟨hG.extremePoints_subset_extremePoints h, extremePoints_subset h⟩
   have hcl := ((roof_slice_vertices_finite P p base).inter_of_left G).isClosed_convexHull ℝ
@@ -4674,19 +4674,19 @@ private theorem roof_slice_face_hull {X : Set Point} (P : FacetPresentation X)
     (closure_minimal (convexHull_mono hsub) hcl)) (convexHull_min Set.inter_subset_right hc)
 
 private theorem roof_slice_vertex_exposed {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) (base : Point) {d : LorentzPoint}
-    (hd : d ∈ (roofSliceSet P p base).extremePoints ℝ) :
-    ∃ k ∈ roofSliceObjectives P p base, (∀ e ∈ roofSliceSet P p base, 0 ≤ k e) ∧
-      {e ∈ roofSliceSet P p base | k e = 0} = {d} := by
-  have he : IsExtreme ℝ (roofSliceSet P p base) ({d} : Set LorentzPoint) := by
+    {p : qA} (hp : p ∈ roof P) (base : Point) {d : qA}
+    (hd : d ∈ (qK P p base).extremePoints ℝ) :
+    ∃ k ∈ zC P p base, (∀ e ∈ qK P p base, 0 ≤ k e) ∧
+      {e ∈ qK P p base | k e = 0} = {d} := by
+  have he : IsExtreme ℝ (qK P p base) ({d} : Set qA) := by
     refine ⟨fun x hx => (Set.mem_singleton_iff.mp hx).symm ▸ extremePoints_subset hd, ?_⟩
     intro x hx y hy z hz hseg
     have hz' := Set.mem_singleton_iff.mp hz
     subst z
     exact (mem_extremePoints_iff_left.mp hd).2 x hx y hy hseg
-  obtain ⟨z, hz, hpz, hs⟩ := roof_slice_face_is_section P hp base he (convex_singleton d) ⟨d, rfl⟩
-  have hne : (roofSection P p base (roofCell P z)).Nonempty := hs ▸ ⟨d, rfl⟩
-  have hb : ∃ C : ℝ, ∀ e ∈ roofSection P p base (roofCell P z), ‖e‖ ≤ C := by
+  obtain ⟨z, hz, hpz, hs⟩ := zV P hp base he (convex_singleton d) ⟨d, rfl⟩
+  have hne : (qH P p base (qG P z)).Nonempty := hs ▸ ⟨d, rfl⟩
+  have hb : ∃ C : ℝ, ∀ e ∈ qH P p base (qG P z), ‖e‖ ≤ C := by
     rw [← hs]
     exact ⟨‖d‖, fun e he => (Set.mem_singleton_iff.mp he).symm ▸ le_rfl⟩
   obtain ⟨k, hk, hpos, hzero⟩ := roof_section_exposed P hz hpz base hne hb
@@ -4714,40 +4714,40 @@ private theorem middle_of_collinear_triple {E : Type*} [AddCommGroup E] [Module 
   · exact Or.inr (Or.inl (hm h hbc.symm hac.symm))
   · exact Or.inr (Or.inr (hm h hac hab))
 
-private def risingRoofCells {X : Set Point} (P : FacetPresentation X)
-    (p : LorentzPoint) (base : Point) : Set (Set LorentzPoint) :=
-  {D ∈ medialRoofCells P | ({p} : Set LorentzPoint) ⊂ D ∧
-    ∀ q ∈ cellVertices P D, q ≠ p → roofHeight base p < roofHeight base q}
+private def zN {X : Set Point} (P : FacetPresentation X)
+    (p : qA) (base : Point) : Set (Set qA) :=
+  {D ∈ qC P | ({p} : Set qA) ⊂ D ∧
+    ∀ q ∈ qF P D, q ≠ p → qB base p < qB base q}
 
 set_option maxHeartbeats 650000 in
 private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ)
+    (hX : IsCompact X) {p : qA} (hp : p ∈ (roof P).extremePoints ℝ)
     (base : Point) (hbase : ‖base‖ < 1) (hbottom : p.1 ≠ 0 ∨ base = 0)
-    (hn : (roofSliceSet P p base).Nonempty) :
-    (comparability (risingRoofCells P p base)).IsTree := by
-  let Q := roofSliceSet P p base
+    (hn : (qK P p base).Nonempty) :
+    (qJ (zN P p base)).IsTree := by
+  let Q := qK P p base
   let I := Q.extremePoints ℝ
-  let U := roofSliceObjectives P p base
-  let C := risingRoofCells P p base
-  let f (i : I) : (LorentzPoint →L[ℝ] ℝ) →ₗ[ℝ] ℝ :=
+  let U := zC P p base
+  let C := zN P p base
+  let f (i : I) : (qA →L[ℝ] ℝ) →ₗ[ℝ] ℝ :=
     ContinuousLinearMap.apply ℝ ℝ i.val
-  let B := minimumCells U (fun i => f i)
-  let points (D : Set LorentzPoint) : Set I := {i | i.val ∈ roofSection P p base D}
+  let B := zQ U (fun i => f i)
+  let points (D : Set qA) : Set I := {i | i.val ∈ qH P p base D}
   letI : Fintype I := (roof_slice_vertices_finite P p base).fintype
-  have hmin (k : LorentzPoint →L[ℝ] ℝ) (hk : k ∈ U) :
+  have hmin (k : qA →L[ℝ] ℝ) (hk : k ∈ U) :
       ∃ c : ℝ, (∀ d ∈ Q, c ≤ k d) ∧ ∃ D ∈ C,
-        {d ∈ Q | k d = c} = roofSection P p base D := by
+        {d ∈ Q | k d = c} = qH P p base D := by
     obtain ⟨c, hc, D, hD, hpD, hrise, he⟩ :=
       roof_slice_minimizer_coface P hp base hbase hbottom hn hk
     exact ⟨c, hc, D, ⟨hD, hpD, hrise⟩, he⟩
-  have hface (k : LorentzPoint →L[ℝ] ℝ) (hk : k ∈ U) (c : ℝ)
+  have hface (k : qA →L[ℝ] ℝ) (hk : k ∈ U) (c : ℝ)
       (hc : ∀ d ∈ Q, c ≤ k d) :
       {d ∈ Q | k d = c} = convexHull ℝ (I ∩ {d ∈ Q | k d = c}) := by
-    let G : Set LorentzPoint := {d ∈ Q | k d = c}
+    let G : Set qA := {d ∈ Q | k d = c}
     have hcv : Convex ℝ Q := by
-      rw [show Q = roofSliceSet P p base from rfl, roof_slice_feasible]
+      rw [show Q = qK P p base from rfl, zO]
       intro x hx y hy a b ha hb hab i hi
-      rw [roof_slice_slack_affine P base i x y a b hab]
+      rw [ze P base i x y a b hab]
       exact add_nonneg (mul_nonneg ha (hx i hi)) (mul_nonneg hb (hy i hi))
     have hext : IsExtreme ℝ Q G := by
       refine ⟨fun _ hd => hd.1, ?_⟩
@@ -4767,45 +4767,45 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
       change a * c + b * c = c
       rw [← add_mul, hab, one_mul]
     have hcmp : IsCompact G := by
-      convert roof_slice_sublevel_compact P p base k c hk using 1
+      convert zP P p base k c hk using 1
       ext d
       exact ⟨fun h => ⟨h.1, h.2.le⟩, fun h => ⟨h.1, h.2.antisymm (hc d h.1)⟩⟩
     exact roof_slice_face_hull P p base hext hgcv hcmp
   have hsec (D) (hD : D ∈ C) :
       ∃ k ∈ U, (∀ d ∈ Q, 0 ≤ k d) ∧
-        roofSection P p base D = {d ∈ Q | k d = 0} := by
-    have hne := roof_section_nonempty_of_ascending P hX base hD.1 hD.2.1 hD.2.2
+        qH P p base D = {d ∈ Q | k d = 0} := by
+    have hne := qo P hX base hD.1 hD.2.1 hD.2.2
     have hmem := hD.2.1.le (Set.mem_singleton p)
     have hb := roof_section_bounded P hX base hD.1 hmem hD.2.2
     obtain ⟨z, hz, _, _, _, _, _, he⟩ := hD.1
     rw [he] at hmem hb hne ⊢
     exact roof_section_exposed P hz hmem base hne hb
   have hhull (D) (hD : D ∈ C) :
-      roofSection P p base D = convexHull ℝ (I ∩ roofSection P p base D) := by
+      qH P p base D = convexHull ℝ (I ∩ qH P p base D) := by
     obtain ⟨k, hk, hnon, he⟩ := hsec D hD
     rw [he]
     exact hface k hk 0 hnon
   have hne (D) (hD : D ∈ C) : (points D).Nonempty := by
     by_contra he
-    have hz : I ∩ roofSection P p base D = ∅ := by
+    have hz : I ∩ qH P p base D = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro x hx
       exact he ⟨⟨x, hx.1⟩, hx.2⟩
-    have hn' := roof_section_nonempty_of_ascending P hX base hD.1 hD.2.1 hD.2.2
+    have hn' := qo P hX base hD.1 hD.2.1 hD.2.2
     rw [hhull D hD, hz, convexHull_empty] at hn'
     exact Set.not_nonempty_empty hn'
   letI : Nonempty I := by
-    obtain ⟨k, hk⟩ := roof_slice_objectives_nonempty P hp base
+    obtain ⟨k, hk⟩ := zf P hp base
     obtain ⟨_, _, D, hD, _⟩ := hmin k hk
     obtain ⟨i, _⟩ := hne D hD
     exact ⟨i⟩
-  have hminset {k : LorentzPoint →L[ℝ] ℝ} {c D} (hc : ∀ d ∈ Q, c ≤ k d) (hD : D ∈ C)
-      (he : {d ∈ Q | k d = c} = roofSection P p base D) :
-      points D = {i | k ∈ minimumRegion (fun j => f j) i} := by
+  have hminset {k : qA →L[ℝ] ℝ} {c D} (hc : ∀ d ∈ Q, c ≤ k d) (hD : D ∈ C)
+      (he : {d ∈ Q | k d = c} = qH P p base D) :
+      points D = {i | k ∈ qi (fun j => f j) i} := by
     obtain ⟨j, hj⟩ := hne D hD
     have hjc : k j.val = c := (he.symm ▸ hj : j.val ∈ {d ∈ Q | k d = c}).2
     ext i
-    change (i.val ∈ roofSection P p base D) ↔ ∀ j : I, k i.val ≤ k j.val
+    change (i.val ∈ qH P p base D) ↔ ∀ j : I, k i.val ≤ k j.val
     rw [← he]
     exact ⟨fun hi j => hi.2.trans_le (hc j (extremePoints_subset j.prop)),
       fun hi => ⟨extremePoints_subset i.prop,
@@ -4820,7 +4820,7 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
   let g (D : C) : B := ⟨points D, hto D D.prop⟩
   have hmono (D E : C) : g D ≤ g E ↔ D ≤ E := by
     change points D ⊆ points E ↔ D.val ⊆ E.val
-    rw [← roof_section_order P hX base D.prop.1 E.prop.1
+    rw [← zX P hX base D.prop.1 E.prop.1
       (D.prop.2.1.le (Set.mem_singleton p)) (E.prop.2.1.le (Set.mem_singleton p)) D.prop.2.2]
     refine ⟨fun h => ?_, fun h i hi => h hi⟩
     rw [hhull D D.prop, hhull E E.prop]
@@ -4841,7 +4841,7 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
     rw [hcz, he] at hE
     have hh : points D = {i} := by
       ext j
-      change (j.val ∈ roofSection P p base D) ↔ _
+      change (j.val ∈ qH P p base D) ↔ _
       rw [← hE]
       exact ⟨fun h => Subtype.ext (Set.mem_singleton_iff.mp h),
         fun h => congrArg Subtype.val (Set.mem_singleton_iff.mp h)⟩
@@ -4849,11 +4849,11 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
   have h2 : ∀ S ∈ B, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → S = {i, j} := by
     intro S hS i hi j hj hij
     obtain ⟨D, hD, rfl⟩ := hfrom S hS
-    have hn' := roof_section_nonempty_of_ascending P hX base hD.1 hD.2.1 hD.2.2
-    have hdim : Module.finrank ℝ (vectorSpan ℝ (roofSection P p base D)) ≤ 1 := by
+    have hn' := qo P hX base hD.1 hD.2.1 hD.2.2
+    have hdim : Module.finrank ℝ (vectorSpan ℝ (qH P p base D)) ≤ 1 := by
       rw [← direction_affineSpan]
       exact roof_section_dim_le_one P p base hD.1 hn'
-    have hcol := (collinear_iff_finrank_le_one (s := roofSection P p base D)).2 hdim
+    have hcol := (collinear_iff_finrank_le_one (s := qH P p base D)).2 hdim
     refine Set.Subset.antisymm ?_ ?_
     swap
     · intro k hk
@@ -4864,7 +4864,7 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
     by_contra hn''
     have hki : k ≠ i := fun h => hn'' (Or.inl h)
     have hkj : k ≠ j := fun h => hn'' (Or.inr h)
-    have htr : Collinear ℝ ({i.val, j.val, k.val} : Set LorentzPoint) :=
+    have htr : Collinear ℝ ({i.val, j.val, k.val} : Set qA) :=
       hcol.subset (by intro x hx; rcases hx with (rfl | rfl | rfl); exacts [hi, hj, hk])
     rcases middle_of_collinear_triple htr (fun h => hij (Subtype.ext h))
         (fun h => hki (Subtype.ext h.symm)) (fun h => hkj (Subtype.ext h.symm)) with h | h | h
@@ -4874,16 +4874,16 @@ private theorem roof_rising_tree {X : Set Point} (P : FacetPresentation X)
         (extremePoints_subset j.prop) i (extremePoints_subset i.prop) h).symm)
     · exact hki (Subtype.ext ((mem_extremePoints_iff_left.mp i.prop).2 k
         (extremePoints_subset k.prop) j (extremePoints_subset j.prop) h))
-  let gi : SimpleGraph.Iso (comparability C) (comparability B) :=
+  let gi : SimpleGraph.Iso (qJ C) (qJ B) :=
     ⟨iso.toEquiv, by intros; exact or_congr iso.lt_iff_lt iso.lt_iff_lt⟩
   exact gi.isTree_iff.mpr (minimum_cells_tree U f (roof_slice_objectives_convex P p base)
     (fun i => (f i).continuous_of_finiteDimensional) h1 h2)
 
 
 private theorem roof_point_in_base {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ roof P) : p.2 ∈ X := by
+    {p : qA} (hp : p ∈ roof P) : p.2 ∈ X := by
   rw [P.global_solid]
-  have h := (roof_mem_iff P p).mp hp
+  have h := (qf P p).mp hp
   exact fun F hF => h.1.trans (h.2 F hF)
 
 private theorem facet_not_subset {X F G : Set Point} (P : FacetPresentation X)
@@ -4894,7 +4894,7 @@ private theorem facet_not_subset {X F G : Set Point} (P : FacetPresentation X)
   have hf := (P.mem_facets F).mp hF
   have hg := (P.mem_facets G).mp hG
   have hGX : G ⊆ X := by rw [P.facet G hG]; exact fun _ hx => hx.1
-  have hh := exposed_face_dimension_strict hf.1 hGX (Set.ssubset_iff_subset_ne.mpr ⟨h, hne⟩)
+  have hh := zI hf.1 hGX (Set.ssubset_iff_subset_ne.mpr ⟨h, hne⟩)
   omega
 
 private theorem facet_value_pos {X : Set Point} (P : FacetPresentation X)
@@ -4912,7 +4912,7 @@ private theorem facet_value_pos_interior {X : Set Point} (P : FacetPresentation 
     have h := P.normalized F hF
     rw [he, norm_zero] at h
     nlinarith
-  exact support_strict_at_interior hx hn (fun y hy => by
+  exact zA hx hn (fun y hy => by
     rw [P.global_solid] at hy
     exact hy F hF)
 
@@ -4926,14 +4926,14 @@ private theorem linear_ker_finrank_add_one {E : Type*} [AddCommGroup E] [Module 
   exact h
 
 private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X)
-    (hint : (interior X).Nonempty) {z q : LorentzPoint}
-    (hz : z ∈ roof P) (hz0 : z.1 = 0) (hq : q ∈ roofCell P z) (hneq : q ≠ z)
-    {F G : Set Point} (hF : F ∈ roofActive P z) (hG : G ∈ roofActive P z) (hne : F ≠ G) :
-    roofActive P z = {F, G} := by
+    (hint : (interior X).Nonempty) {z q : qA}
+    (hz : z ∈ roof P) (hz0 : z.1 = 0) (hq : q ∈ qG P z) (hneq : q ≠ z)
+    {F G : Set Point} (hF : F ∈ qD P z) (hG : G ∈ qD P z) (hne : F ≠ G) :
+    qD P z = {F, G} := by
   obtain ⟨x, hx⟩ := hint
   let u := x - z.2
   let v := q.2 - z.2
-  obtain ⟨hqroof, hq0, hqA⟩ := (roof_cell_mem_iff P z q).mp hq
+  obtain ⟨hqroof, hq0, hqA⟩ := (qP P z q).mp hq
   have hv : v ≠ 0 := fun he => hneq (Prod.ext ((hq0 hz0).trans hz0.symm) (sub_eq_zero.mp he))
   let H := (ℝ ∙ v)ᗮ
   let f : H →ₗ[ℝ] ℝ :=
@@ -4942,8 +4942,8 @@ private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X
       map_smul' := fun a b => real_inner_smul_right _ _ _ }
   let t (A : Set Point) := inner ℝ (P.slope A) u
   let n (A : Set Point) := (t A)⁻¹ • P.slope A
-  have hzA (A) (hA : A ∈ roofActive P z) : P.value A z.2 = 0 := hA.2.trans hz0
-  have ht (A) (hA : A ∈ roofActive P z) : 0 < t A := by
+  have hzA (A) (hA : A ∈ qD P z) : P.value A z.2 = 0 := hA.2.trans hz0
+  have ht (A) (hA : A ∈ qD P z) : 0 < t A := by
     have hh := facet_value_pos_interior P hA.1 hx
     dsimp [t, u]
     rw [inner_sub_right]
@@ -4951,7 +4951,7 @@ private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X
     have he := hzA A hA
     dsimp [FacetPresentation.value] at he
     linarith
-  have hH (A) (hA : A ∈ roofActive P z) : n A ∈ H := by
+  have hH (A) (hA : A ∈ qD P z) : n A ∈ H := by
     apply Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
     dsimp [v, n]
     rw [real_inner_smul_right, real_inner_comm (P.slope A) (q.2 - z.2), inner_sub_right]
@@ -4959,35 +4959,35 @@ private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X
     have h₂ := (hqA A hA.1 hA.2).trans (hq0 hz0)
     dsimp [FacetPresentation.value] at h₁ h₂
     rw [show inner ℝ (P.slope A) q.2 - inner ℝ (P.slope A) z.2 = 0 by linarith, mul_zero]
-  have hf (A) (hA : A ∈ roofActive P z) : f ⟨n A, hH A hA⟩ = 1 := by
+  have hf (A) (hA : A ∈ qD P z) : f ⟨n A, hH A hA⟩ = 1 := by
     change inner ℝ u (n A) = 1
     rw [real_inner_comm, show n A = (t A)⁻¹ • P.slope A from rfl, real_inner_smul_left]
     exact inv_mul_cancel₀ (ht A hA).ne'
   let K := f.ker.map H.subtype
   have hK : Module.finrank ℝ K ≤ 1 := by
     have he := linear_ker_finrank_add_one f (hf F hF)
-    have hh : Module.finrank ℝ H = 2 := normal_hyperplane_finrank v hv
+    have hh : Module.finrank ℝ H = 2 := qv v hv
     rw [Submodule.finrank_map_subtype_eq]
     rw [hh] at he
     omega
-  have hl (A) (hA : A ∈ roofActive P z) : n A ∈ AffineSubspace.mk' (n F) K := by
+  have hl (A) (hA : A ∈ qD P z) : n A ∈ AffineSubspace.mk' (n F) K := by
     apply AffineSubspace.mem_mk'.mpr
     refine Submodule.mem_map.mpr ⟨⟨n A - n F, H.sub_mem (hH A hA) (hH F hF)⟩, ?_, rfl⟩
     change f ((⟨n A, hH A hA⟩ : H) - ⟨n F, hH F hF⟩) = 0
     rw [map_sub, hf A hA, hf F hF, sub_self]
-  have hval (A) (hA : A ∈ roofActive P z) (y : Point) :
+  have hval (A) (hA : A ∈ qD P z) (y : Point) :
       inner ℝ (n A) (y - z.2) = (t A)⁻¹ * P.value A y := by
     rw [show n A = (t A)⁻¹ • P.slope A from rfl, real_inner_smul_left, inner_sub_right]
     congr 1
     have he := hzA A hA
     dsimp [FacetPresentation.value] at he ⊢
     linarith
-  have hnon (A) (hA : A ∈ roofActive P z) {y} (hy : y ∈ X) :
+  have hnon (A) (hA : A ∈ qD P z) {y} (hy : y ∈ X) :
       0 ≤ inner ℝ (n A) (y - z.2) := by
     rw [hval A hA]
     rw [P.global_solid] at hy
     exact mul_nonneg (inv_nonneg.mpr (ht A hA).le) (hy A hA.1)
-  have hsep (A B : Set Point) (hA : A ∈ roofActive P z) (hB : B ∈ roofActive P z)
+  have hsep (A B : Set Point) (hA : A ∈ qD P z) (hB : B ∈ qD P z)
       (hAB : A ≠ B) :
       ∃ y ∈ X, inner ℝ (n A) (y - z.2) = 0 ∧ 0 < inner ℝ (n B) (y - z.2) := by
     obtain ⟨y, hy, hyn⟩ := facet_not_subset P hA.1 hB.1 hAB
@@ -4996,14 +4996,14 @@ private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X
     · rw [hval A hA, hy'.2, mul_zero]
     · rw [hval B hB]
       exact mul_pos (inv_pos.mpr (ht B hB)) (facet_value_pos P hB.1 hy'.1 hyn)
-  have hinj : Set.InjOn n (roofActive P z) := by
+  have hinj : Set.InjOn n (qD P z) := by
     intro A hA B hB he
     by_contra hn
     obtain ⟨y, _, ha, hb⟩ := hsep A B hA hB hn
     rw [he] at ha
     exact hb.ne' ha
-  have hnot (A B C : Set Point) (hA : A ∈ roofActive P z) (hB : B ∈ roofActive P z)
-      (hC : C ∈ roofActive P z) (hBA : B ≠ A) : n B ∉ openSegment ℝ (n A) (n C) := by
+  have hnot (A B C : Set Point) (hA : A ∈ qD P z) (hB : B ∈ qD P z)
+      (hC : C ∈ qD P z) (hBA : B ≠ A) : n B ∉ openSegment ℝ (n A) (n C) := by
     rintro ⟨a, b, ha, hb, _, he⟩
     obtain ⟨y, hy, hzero, hpos⟩ := hsep B A hB hA hBA
     have hh : a * inner ℝ (n A) (y - z.2) + b * inner ℝ (n C) (y - z.2) = 0 := calc
@@ -5033,15 +5033,15 @@ private theorem roof_bottom_active_pair {X : Set Point} (P : FacetPresentation X
 
 
 private theorem roof_bottom_cell_lift {X : Set Point} (P : FacetPresentation X)
-    (hint : (interior X).Nonempty) {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hzero : ∀ z ∈ D, z.1 = 0)
+    (hint : (interior X).Nonempty) {D : Set qA}
+    (hD : D ∈ qC P) (hzero : ∀ z ∈ D, z.1 = 0)
     (hnt : ∃ p ∈ D, ∃ q ∈ D, p ≠ q) :
-    ∃ E ∈ medialRoofCells P, D ⊂ E ∧ {z ∈ E | z.1 = 0} = D ∧
-      ∀ E' ∈ medialRoofCells P, D ⊂ E' → E' = E := by
+    ∃ E ∈ qC P, D ⊂ E ∧ {z ∈ E | z.1 = 0} = D ∧
+      ∀ E' ∈ qC P, D ⊂ E' → E' = E := by
   obtain ⟨z, hz, F, hF, G, hG, hne, rfl⟩ := hD
-  have hzm : z ∈ roofCell P z := ⟨hz, fun _ _ he => he⟩
+  have hzm : z ∈ qG P z := ⟨hz, fun _ _ he => he⟩
   have hz0 := hzero z hzm
-  have hq : ∃ q ∈ roofCell P z, q ≠ z := by
+  have hq : ∃ q ∈ qG P z, q ≠ z := by
     obtain ⟨p, hp, q, hq, hpq⟩ := hnt
     by_cases hpz : p = z
     · exact ⟨q, hq, fun h => hpq (hpz.trans h.symm)⟩
@@ -5055,7 +5055,7 @@ private theorem roof_bottom_cell_lift {X : Set Point} (P : FacetPresentation X)
   have hxpos := facet_value_pos P hG.1 hx'.1 hxG
   have hypos := facet_value_pos P hF.1 hy'.1 hyF
   let u := (P.value G x)⁻¹ • (x - z.2) + (P.value F y)⁻¹ • (y - z.2)
-  have hdiff (A : Set Point) (hA : A ∈ roofActive P z) (t : Point) :
+  have hdiff (A : Set Point) (hA : A ∈ qD P z) (t : Point) :
       inner ℝ (P.slope A) (t - z.2) = P.value A t := by
     rw [inner_sub_right]
     have hh := hA.2.trans hz0
@@ -5069,53 +5069,53 @@ private theorem roof_bottom_cell_lift {X : Set Point} (P : FacetPresentation X)
     dsimp [u]
     rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, hdiff G hG,
       hdiff G hG, hy'.2, mul_zero, add_zero, inv_mul_cancel₀ hxpos.ne']
-  let d : LorentzPoint := (1, u)
-  have hd (A : Set Point) (hA : A ∈ roofActive P z) :
-      roofDerivative P (some A) d = 0 := by
+  let d : qA := (1, u)
+  have hd (A : Set Point) (hA : A ∈ qD P z) :
+      qS P (some A) d = 0 := by
     change inner ℝ (P.slope A) u - 1 = 0
-    have hm : A ∈ ({F, G} : Set (Set Point)) := ‹roofActive P z = {F, G}› ▸ hA
+    have hm : A ∈ ({F, G} : Set (Set Point)) := ‹qD P z = {F, G}› ▸ hA
     rcases hm with (rfl | rfl)
     · exact sub_eq_zero.mpr huF
     · exact sub_eq_zero.mpr huG
-  have hcone : d ∈ roofTangentCone P z := by
+  have hcone : d ∈ qN P z := by
     intro i hi
     cases i with
     | none => exact zero_le_one
     | some A =>
       obtain ⟨hi, hz'⟩ := Finset.mem_filter.mp hi
-      exact (hd A ⟨by simpa [roofIndices] using hi, sub_eq_zero.mp hz'⟩).ge
-  obtain ⟨r, hr, hw, hmask⟩ := roof_tangent_ray P hz hcone
+      exact (hd A ⟨by simpa [qI] using hi, sub_eq_zero.mp hz'⟩).ge
+  obtain ⟨r, hr, hw, hmask⟩ := zD P hz hcone
   let w := z + r • d
   have hwpos : 0 < w.1 := by change 0 < z.1 + r * 1; simpa [hz0] using hr
-  have hwA : roofActive P w = roofActive P z := by
+  have hwA : qD P w = qD P z := by
     ext A
     refine ⟨fun h => ?_, fun h => ?_⟩
-    · have hm := (hmask (some A) (by simpa [roofIndices] using h.1)).mp (sub_eq_zero.mpr h.2)
+    · have hm := (hmask (some A) (by simpa [qI] using h.1)).mp (sub_eq_zero.mpr h.2)
       exact ⟨h.1, sub_eq_zero.mp hm.1⟩
-    · exact ⟨h.1, sub_eq_zero.mp ((hmask (some A) (by simpa [roofIndices] using h.1)).mpr
+    · exact ⟨h.1, sub_eq_zero.mp ((hmask (some A) (by simpa [qI] using h.1)).mpr
         ⟨sub_eq_zero.mpr h.2, hd A h⟩)⟩
-  have hcut {v : LorentzPoint} (hv : v ∈ roof P) :
-      v ∈ roofCell P w ↔
-        ∀ A ∈ roofActive P z, P.value A v.2 = v.1 := by
-    rw [roof_cell_mem_iff]
-    exact ⟨fun h A hA => h.2.2 A hA.1 ((hwA.symm ▸ hA : A ∈ roofActive P w).2),
+  have hcut {v : qA} (hv : v ∈ roof P) :
+      v ∈ qG P w ↔
+        ∀ A ∈ qD P z, P.value A v.2 = v.1 := by
+    rw [qP]
+    exact ⟨fun h A hA => h.2.2 A hA.1 ((hwA.symm ▸ hA : A ∈ qD P w).2),
       fun h => ⟨hv, fun he => (hwpos.ne' he).elim, fun A hA he =>
-        h A (hwA ▸ (show A ∈ roofActive P w from ⟨hA, he⟩))⟩⟩
-  have hset : {v ∈ roofCell P w | v.1 = 0} = roofCell P z := by
+        h A (hwA ▸ (show A ∈ qD P w from ⟨hA, he⟩))⟩⟩
+  have hset : {v ∈ qG P w | v.1 = 0} = qG P z := by
     ext v
-    refine ⟨fun h => (roof_cell_mem_iff P z v).mpr
+    refine ⟨fun h => (qP P z v).mpr
       ⟨h.1.1, fun _ => h.2, fun A hA he => (hcut h.1.1).mp h.1 A ⟨hA, he⟩⟩, fun h => ?_⟩
-    obtain ⟨hv, hv0, hvA⟩ := (roof_cell_mem_iff P z v).mp h
+    obtain ⟨hv, hv0, hvA⟩ := (qP P z v).mp h
     exact ⟨(hcut hv).mpr (fun A hA => hvA A hA.1 hA.2), hv0 hz0⟩
-  refine ⟨roofCell P w, ⟨w, hw, F, hwA.symm ▸ hF, G, hwA.symm ▸ hG, hne, rfl⟩,
+  refine ⟨qG P w, ⟨w, hw, F, hwA.symm ▸ hF, G, hwA.symm ▸ hG, hne, rfl⟩,
     Set.ssubset_iff_subset_ne.mpr ⟨fun v hv => (hset.symm ▸ hv).1, ?_⟩, hset, ?_⟩
   · intro he
-    exact hwpos.ne' (hzero w (he.symm ▸ (show w ∈ roofCell P w from ⟨hw, fun _ _ h => h⟩)))
+    exact hwpos.ne' (hzero w (he.symm ▸ (show w ∈ qG P w from ⟨hw, fun _ _ h => h⟩)))
   · rintro E' ⟨w', hw', F', hF', G', hG', hne', rfl⟩ he
-    have hz' := (roof_cell_mem_iff P w' z).mp (he.le hzm)
-    have hsub : roofActive P w' ⊆ roofActive P z := fun A hA =>
+    have hz' := (qP P w' z).mp (he.le hzm)
+    have hsub : qD P w' ⊆ qD P z := fun A hA =>
       ⟨hA.1, hz'.2.2 A hA.1 hA.2⟩
-    have hA' : roofActive P w' = roofActive P z := by
+    have hA' : qD P w' = qD P z := by
       refine le_antisymm hsub ?_
       have hF'' := hsub hF'
       have hG'' := hsub hG'
@@ -5133,30 +5133,30 @@ private theorem roof_bottom_cell_lift {X : Set Point} (P : FacetPresentation X)
     · exfalso
       apply he.not_ge
       intro v hv
-      obtain ⟨hv', hv0, hvA⟩ := (roof_cell_mem_iff P w' v).mp hv
-      exact (roof_cell_mem_iff P z v).mpr ⟨hv', fun _ => hv0 h0, fun A hA hh =>
-        hvA A hA ((hA'.symm ▸ (show A ∈ roofActive P z from ⟨hA, hh⟩)).2)⟩
+      obtain ⟨hv', hv0, hvA⟩ := (qP P w' v).mp hv
+      exact (qP P z v).mpr ⟨hv', fun _ => hv0 h0, fun A hA hh =>
+        hvA A hA ((hA'.symm ▸ (show A ∈ qD P z from ⟨hA, hh⟩)).2)⟩
     · ext v
       refine ⟨fun hv => ?_, fun hv => ?_⟩
-      · obtain ⟨hv', _, hvA⟩ := (roof_cell_mem_iff P w' v).mp hv
-        exact (hcut hv').mpr (fun A hA => hvA A hA.1 ((hA'.symm ▸ hA : A ∈ roofActive P w').2))
-      · exact (roof_cell_mem_iff P w' v).mpr
+      · obtain ⟨hv', _, hvA⟩ := (qP P w' v).mp hv
+        exact (hcut hv').mpr (fun A hA => hvA A hA.1 ((hA'.symm ▸ hA : A ∈ qD P w').2))
+      · exact (qP P w' v).mpr
           ⟨hv.1, fun h => (h0 h).elim, fun A hA hh =>
-            (hcut hv.1).mp hv A (hA' ▸ (show A ∈ roofActive P w' from ⟨hA, hh⟩))⟩
+            (hcut hv.1).mp hv A (hA' ▸ (show A ∈ qD P w' from ⟨hA, hh⟩))⟩
 
 private theorem roof_medial_bottom_face {X : Set Point} (P : FacetPresentation X)
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P)
+    {D : Set qA} (hD : D ∈ qC P)
     (hne : {z ∈ D | z.1 = 0}.Nonempty) :
-    {z ∈ D | z.1 = 0} ∈ medialRoofCells P := by
+    {z ∈ D | z.1 = 0} ∈ qC P := by
   obtain ⟨w, hw, F, hF, G, hG, hFG, rfl⟩ := hD
-  let B : Set LorentzPoint := {z ∈ roofCell P w | z.1 = 0}
-  have hD := tight_cell_extreme (roofIndices P) (roofSlack P) (roof_slack_affine P) w
+  let B : Set qA := {z ∈ qG P w | z.1 = 0}
+  have hD := zm (qI P) (qR P) (qe P) w
   have hB : IsExtreme ℝ (roof P) B := by
     refine ⟨fun _ hx => hx.1.1, ?_⟩
     intro x hx y hy z hz hseg
     have hxd := hD.2 hx hy hz.1 hseg
-    have hx0 := ((roof_mem_iff P x).mp hx).1
-    have hy0 := ((roof_mem_iff P y).mp hy).1
+    have hx0 := ((qf P x).mp hx).1
+    have hy0 := ((qf P y).mp hy).1
     obtain ⟨a, b, ha, hb, _, rfl⟩ := hseg
     have h := hz.2
     change a * x.1 + b * y.1 = 0 at h
@@ -5165,45 +5165,45 @@ private theorem roof_medial_bottom_face {X : Set Point} (P : FacetPresentation X
     exact (add_pos_of_pos_of_nonneg (mul_pos ha hh) (mul_nonneg hb.le hy0)).ne' h
   have hcv : Convex ℝ B := by
     intro x hx y hy a b ha hb hab
-    refine ⟨tight_cell_convex _ _ (roof_slack_affine P) w hx.1 hy.1 ha hb hab, ?_⟩
+    refine ⟨zv _ _ (qe P) w hx.1 hy.1 ha hb hab, ?_⟩
     change a * x.1 + b * y.1 = 0
     rw [hx.2, hy.2, mul_zero, mul_zero, zero_add]
-  obtain ⟨z, hz, he⟩ := exists_point_generating_face _ _ (roof_slack_affine P)
-    (roof_slack_continuous P) hB hcv hne
-  change B ∈ medialRoofCells P
+  obtain ⟨z, hz, he⟩ := qx _ _ (qe P)
+    (qj P) hB hcv hne
+  change B ∈ qC P
   rw [he]
   exact roof_subface_is_medial P (hB.1 hz) ⟨w, hw, F, hF, G, hG, hFG, rfl⟩
     (fun _ hv => (he.symm ▸ hv : _ ∈ B).1)
 
 
 private theorem roof_cell_points_mem {X : Set Point} (P : FacetPresentation X)
-    {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) : D ⊆ roof P := by
+    {D : Set qA} (hD : D ∈ qC P) : D ⊆ roof P := by
   obtain ⟨z, _, _, _, _, _, _, rfl⟩ := hD
   exact fun _ hz => hz.1
 
-private theorem roof_height_zero_base (z : LorentzPoint) : roofHeight 0 z = z.1 := by
-  simp [roofHeight]
+private theorem qw (z : qA) : qB 0 z = z.1 := by
+  simp [qB]
 
 private theorem roof_section_min_ray {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) {D : Set LorentzPoint}
-    (hD : D ∈ medialRoofCells P) (hpD : p ∈ D)
-    (hS : (roofSection P p 0 D).Nonempty)
-    {v : LorentzPoint} (hv : v ∈ roofTangentCone P p) (hv0 : roofHeight 0 v = 0)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) {D : Set qA}
+    (hD : D ∈ qC P) (hpD : p ∈ D)
+    (hS : (qH P p 0 D).Nonempty)
+    {v : qA} (hv : v ∈ qN P p) (hv0 : qB 0 v = 0)
     (hvne : v ≠ 0) (hvD : v ∈ (affineSpan ℝ D).direction) :
-    ∃ y ∈ (roofSliceSet P p 0).extremePoints ℝ, y ∈ roofSection P p 0 D ∧
-      ∀ d ∈ roofSection P p 0 D, ∃ t : ℝ, 0 ≤ t ∧ d = y + t • v := by
-  let S := roofSection P p 0 D
+    ∃ y ∈ (qK P p 0).extremePoints ℝ, y ∈ qH P p 0 D ∧
+      ∀ d ∈ qH P p 0 D, ∃ t : ℝ, 0 ≤ t ∧ d = y + t • v := by
+  let S := qH P p 0 D
   obtain ⟨x, hx⟩ := hS
-  have hQ (d : LorentzPoint) (hd : d ∈ S) : d ∈ roofSliceSet P p 0 := ⟨hd.2.1, hd.1⟩
-  obtain ⟨k, hk⟩ := roof_slice_objectives_nonempty P hp 0
+  have hQ (d : qA) (hd : d ∈ S) : d ∈ qK P p 0 := ⟨hd.2.1, hd.1⟩
+  obtain ⟨k, hk⟩ := zf P hp 0
   have hkpos := hk v hv hv0 hvne
   have hclosed : IsClosed S := by
-    have hcone : IsClosed (roofTangentCone P p) := affine_feasible_closed _ _
-      (fun i => (roofDerivativeLinear P i).continuous_of_finiteDimensional)
-    exact (isClosed_eq (roofHeightLinear 0).continuous_of_finiteDimensional continuous_const).inter
+    have hcone : IsClosed (qN P p) := zS _ _
+      (fun i => (qM P i).continuous_of_finiteDimensional)
+    exact (isClosed_eq (qL 0).continuous_of_finiteDimensional continuous_const).inter
       (hcone.inter (Submodule.closed_of_finiteDimensional _))
-  have hcmp : IsCompact (S ∩ {d ∈ roofSliceSet P p 0 | k d ≤ k x}) :=
-    (roof_slice_sublevel_compact P p 0 k (k x) hk).inter_left hclosed
+  have hcmp : IsCompact (S ∩ {d ∈ qK P p 0 | k d ≤ k x}) :=
+    (zP P p 0 k (k x) hk).inter_left hclosed
   obtain ⟨y, hy, hymin⟩ := hcmp.exists_isMinOn ⟨x, hx, hQ x hx, le_rfl⟩ k.continuous.continuousOn
   have hyS : y ∈ S := hy.1
   have hmin (d) (hd : d ∈ S) : k y ≤ k d := by
@@ -5233,24 +5233,24 @@ private theorem roof_section_min_ray {X : Set Point} (P : FacetPresentation X)
   refine ⟨y, mem_extremePoints_iff_left.mpr ⟨hQ y hyS, ?_⟩, hyS, hray⟩
   intro d hd e he hseg
   obtain ⟨a, b, ha, hb, hab, hay⟩ := hseg
-  have hDS (w : LorentzPoint) (hw : w ∈ roofSliceSet P p 0) :
-      w ∈ S ↔ ∀ i ∈ (roofIndices P), (∀ z ∈ D, roofSlack P i z = 0) →
-        roofDerivative P i w = 0 := by
+  have hDS (w : qA) (hw : w ∈ qK P p 0) :
+      w ∈ S ↔ ∀ i ∈ (qI P), (∀ z ∈ D, qR P i z = 0) →
+        qS P i w = 0 := by
     obtain ⟨z, hz, _, _, _, _, _, rfl⟩ := hD
-    change (_ ∧ _ ∧ w ∈ (affineSpan ℝ (roofCell P z)).direction) ↔ _
-    rw [roof_cell_direction P hz, roof_direction_mem_iff]
+    change (_ ∧ _ ∧ w ∈ (affineSpan ℝ (qG P z)).direction) ↔ _
+    rw [qO P hz, qQ]
     exact ⟨fun h i hi hall => h.2.2 i hi (hall z ⟨hz, fun _ _ he => he⟩),
       fun h => ⟨hw.2, hw.1, fun i hi hz0 => h i hi (fun t ht => ht.2 i hi hz0)⟩⟩
   have hdeS : d ∈ S ∧ e ∈ S := by
-    have hn (w : LorentzPoint) (hw : w ∈ roofSliceSet P p 0) (i) (hi : i ∈ roofIndices P)
-        (hiD : ∀ z ∈ D, roofSlack P i z = 0) : 0 ≤ roofDerivative P i w :=
+    have hn (w : qA) (hw : w ∈ qK P p 0) (i) (hi : i ∈ qI P)
+        (hiD : ∀ z ∈ D, qR P i z = 0) : 0 ≤ qS P i w :=
       hw.1 i (Finset.mem_filter.mpr ⟨hi, hiD p hpD⟩)
-    have heq (i) (hi : i ∈ roofIndices P) (hiD : ∀ z ∈ D, roofSlack P i z = 0) :
-        a * roofDerivative P i d + b * roofDerivative P i e = 0 := by
+    have heq (i) (hi : i ∈ qI P) (hiD : ∀ z ∈ D, qR P i z = 0) :
+        a * qS P i d + b * qS P i e = 0 := by
       have hh := (hDS y (hQ y hyS)).mp hyS i hi hiD
       rw [← hay] at hh
-      change roofDerivativeLinear P i (a • d + b • e) = 0 at hh
-      change a * roofDerivativeLinear P i d + b * roofDerivativeLinear P i e = 0
+      change qM P i (a • d + b • e) = 0 at hh
+      change a * qM P i d + b * qM P i e = 0
       simpa only [map_add, map_smul, smul_eq_mul] using hh
     exact ⟨(hDS d hd).mpr (fun i hi hiD => by
         by_contra! h; exact (add_pos_of_pos_of_nonneg (mul_pos ha ((hn d hd i hi hiD).lt_of_ne
@@ -5272,89 +5272,89 @@ private theorem roof_section_min_ray {X : Set Point} (P : FacetPresentation X)
   simpa [hdt, ht0]
 
 private theorem roof_mixed_lower_neighbor {X : Set Point} (P : FacetPresentation X)
-    (hX : IsCompact X) {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ)
-    (hp0 : p.1 = 0) {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P) (hpD : p ∈ D)
-    {q : LorentzPoint} (hq : q ∈ D) (hq0 : q.1 = 0) (hqne : q ≠ p)
-    {w : LorentzPoint} (hw : w ∈ D) (hwpos : 0 < w.1) :
-    ∃ E ∈ risingRoofCells P p 0, E ⊂ D ∧
-      ∀ F ∈ risingRoofCells P p 0, F ⊆ D → F = E := by
+    (hX : IsCompact X) {p : qA} (hp : p ∈ (roof P).extremePoints ℝ)
+    (hp0 : p.1 = 0) {D : Set qA} (hD : D ∈ qC P) (hpD : p ∈ D)
+    {q : qA} (hq : q ∈ D) (hq0 : q.1 = 0) (hqne : q ≠ p)
+    {w : qA} (hw : w ∈ D) (hwpos : 0 < w.1) :
+    ∃ E ∈ zN P p 0, E ⊂ D ∧
+      ∀ F ∈ zN P p 0, F ⊆ D → F = E := by
   let v := q - p
-  have hv0 : roofHeight 0 v = 0 := by rw [roof_height_zero_base]; change q.1 - p.1 = 0; rw [hq0, hp0, sub_zero]
-  have hvt : v ∈ roofTangentCone P p := roof_difference_tangent P (roof_cell_points_mem P hD hq)
+  have hv0 : qB 0 v = 0 := by rw [qw]; change q.1 - p.1 = 0; rw [hq0, hp0, sub_zero]
+  have hvt : v ∈ qN P p := qq P (roof_cell_points_mem P hD hq)
   have hvdir : v ∈ (affineSpan ℝ D).direction :=
     AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ D hq) (subset_affineSpan ℝ D hpD)
-  have hn : (roofSection P p 0 D).Nonempty := by
-    have hh : roofHeight 0 p < roofHeight 0 w := by simpa only [roof_height_zero_base, hp0]
-    exact ⟨_, roof_section_normalize P 0 hD hpD hw hh⟩
+  have hn : (qH P p 0 D).Nonempty := by
+    have hh : qB 0 p < qB 0 w := by simpa only [qw, hp0]
+    exact ⟨_, zn P 0 hD hpD hw hh⟩
   obtain ⟨y, hy, hyD, hray⟩ := roof_section_min_ray P hp hD hpD hn hvt hv0
     (sub_ne_zero.mpr hqne) hvdir
-  have hyext : IsExtreme ℝ (roofSliceSet P p 0) ({y} : Set LorentzPoint) := by
+  have hyext : IsExtreme ℝ (qK P p 0) ({y} : Set qA) := by
     refine ⟨fun _ h => (Set.mem_singleton_iff.mp h).symm ▸ extremePoints_subset hy, ?_⟩
     intro d hd e he z hz hs
     have hz' : z = y := hz
     subst z
     exact (mem_extremePoints_iff_left.mp hy).2 d hd e he hs
-  obtain ⟨z, hz, hpz, hzsec⟩ := roof_slice_face_is_section P (extremePoints_subset hp) 0
+  obtain ⟨z, hz, hpz, hzsec⟩ := zV P (extremePoints_subset hp) 0
     hyext (convex_singleton y) ⟨y, rfl⟩
-  have hyv : y ∈ roofSection P p 0 (roofCell P z) := hzsec ▸ Set.mem_singleton y
-  have hne : (roofSection P p 0 (roofCell P z)).Nonempty := ⟨y, hyv⟩
-  have hbdd : ∃ C : ℝ, ∀ d ∈ roofSection P p 0 (roofCell P z), ‖d‖ ≤ C := by
+  have hyv : y ∈ qH P p 0 (qG P z) := hzsec ▸ Set.mem_singleton y
+  have hne : (qH P p 0 (qG P z)).Nonempty := ⟨y, hyv⟩
+  have hbdd : ∃ C : ℝ, ∀ d ∈ qH P p 0 (qG P z), ‖d‖ ≤ C := by
     rw [← hzsec]
     exact ⟨‖y‖, fun d hd => (Set.mem_singleton_iff.mp hd).symm ▸ le_rfl⟩
   obtain ⟨A, hA, B, hB, hAB⟩ :=
-    roof_section_bounded_active_pair P hp hz hpz 0 (by simp) (Or.inr rfl) hne hbdd
-  have hmed : roofCell P z ∈ medialRoofCells P := ⟨z, hz, A, hA, B, hB, hAB, rfl⟩
+    zZ P hp hz hpz 0 (by simp) (Or.inr rfl) hne hbdd
+  have hmed : qG P z ∈ qC P := ⟨z, hz, A, hA, B, hB, hAB, rfl⟩
   have hrise := roof_section_ascending P 0 hmed ⟨hp, hpz⟩ hne hbdd
-  have hsub := (roof_section_order P hX 0 hmed hD hpz hpD hrise).mp
+  have hsub := (zX P hX 0 hmed hD hpz hpD hrise).mp
     (fun d hd => (Set.mem_singleton_iff.mp (hzsec.symm ▸ hd)).symm ▸ hyD)
-  refine ⟨roofCell P z, ⟨hmed, Set.ssubset_iff_subset_ne.mpr
+  refine ⟨qG P z, ⟨hmed, Set.ssubset_iff_subset_ne.mpr
     ⟨Set.singleton_subset_iff.mpr hpz, ?_⟩, hrise⟩,
     Set.ssubset_iff_subset_ne.mpr ⟨hsub, ?_⟩, ?_⟩
   · intro he
     obtain ⟨r, hr, hrd⟩ := roof_section_ray P 0 hmed hpz hyv
-    have hpm : p + r • y ∈ ({p} : Set LorentzPoint) := he ▸ hrd
+    have hpm : p + r • y ∈ ({p} : Set qA) := he ▸ hrd
     have heq : p + r • y = p := Set.mem_singleton_iff.mp hpm
-    have hh := congrArg (roofHeight 0) heq
-    rw [roof_height_ray, hyv.1, mul_one] at hh
+    have hh := congrArg (qB 0) heq
+    rw [zM, hyv.1, mul_one] at hh
     linarith
   · intro he
-    have hvz := roof_section_recession_zero P p 0 (roofCell P z) hne hbdd hv0 hvt (he.symm ▸ hvdir)
+    have hvz := qp P p 0 (qG P z) hne hbdd hv0 hvt (he.symm ▸ hvdir)
     exact (sub_ne_zero.mpr hqne) hvz
   · intro F hF hFD
     have hpF := hF.2.1.le (Set.mem_singleton p)
-    have hFn := roof_section_nonempty_of_ascending P hX 0 hF.1 hF.2.1 hF.2.2
+    have hFn := qo P hX 0 hF.1 hF.2.1 hF.2.2
     have hFb := roof_section_bounded P hX 0 hF.1 hpF hF.2.2
     obtain ⟨r, hr, _, _, _, _, _, hrF⟩ := hF.1
     obtain ⟨k, hk, hnon, hkF⟩ := roof_section_exposed P hr (hrF ▸ hpF) 0
       (hrF ▸ hFn) (hrF ▸ hFb)
     rw [← hrF] at hkF
     have hkpos := hk v hvt hv0 (sub_ne_zero.mpr hqne)
-    have huniq (d : LorentzPoint) (hd : d ∈ roofSection P p 0 F) : d = y := by
-      have hdD := (roof_section_order P hX 0 hF.1 hD hpF hpD hF.2.2).mpr hFD hd
+    have huniq (d : qA) (hd : d ∈ qH P p 0 F) : d = y := by
+      have hdD := (zX P hX 0 hF.1 hD hpF hpD hF.2.2).mpr hFD hd
       obtain ⟨t, ht, hdt⟩ := hray d hdD
-      have hz := (hkF ▸ hd : d ∈ {e ∈ roofSliceSet P p 0 | k e = 0}).2
+      have hz := (hkF ▸ hd : d ∈ {e ∈ qK P p 0 | k e = 0}).2
       rw [hdt, map_add, map_smul, smul_eq_mul] at hz
       have hky := hnon y (extremePoints_subset hy)
       have ht0 : t = 0 := by
         by_contra hn'
         exact (add_pos_of_nonneg_of_pos hky (mul_pos (ht.lt_of_ne (Ne.symm hn')) hkpos)).ne' hz
       simp [hdt, ht0]
-    have hsecs : roofSection P p 0 F = {y} := by
+    have hsecs : qH P p 0 F = {y} := by
       refine Set.eq_singleton_iff_unique_mem.mpr ⟨?_, huniq⟩
       obtain ⟨d, hd⟩ := hFn
       exact huniq d hd ▸ hd
-    have heq : roofSection P p 0 F = roofSection P p 0 (roofCell P z) := hsecs.trans hzsec
+    have heq : qH P p 0 F = qH P p 0 (qG P z) := hsecs.trans hzsec
     exact le_antisymm
-      ((roof_section_order P hX 0 hF.1 hmed hpF hpz hF.2.2).mp heq.le)
-      ((roof_section_order P hX 0 hmed hF.1 hpz hpF hrise).mp heq.ge)
+      ((zX P hX 0 hF.1 hmed hpF hpz hF.2.2).mp heq.le)
+      ((zX P hX 0 hmed hF.1 hpz hpF hrise).mp heq.ge)
 
-private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
-    {C B : Set α} (hCB : C ⊆ B) (hC : (comparability C).IsTree)
+private theorem zb {α : Type*} [PartialOrder α]
+    {C B : Set α} (hCB : C ⊆ B) (hC : (qJ C).IsTree)
     (hattach : ∀ x ∈ B, x ∉ C → ∃ y ∈ C, (x < y ∨ y < x) ∧
       ∀ z ∈ B, (x < z ∨ z < x) → z = y) :
-    (comparability B).IsTree := by
+    (qJ B).IsTree := by
   classical
-  let incl : comparability C →g comparability B :=
+  let incl : qJ C →g qJ B :=
     ⟨fun x => ⟨x.val, hCB x.prop⟩, fun h => h⟩
   let proj (x : B) : C :=
     if hx : x.val ∈ C then ⟨x.val, hx⟩ else
@@ -5364,21 +5364,21 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
     change (proj x).val = x.val
     simp [proj, hx]
   have hout (x : B) (hx : x.val ∉ C) :
-      (comparability B).Adj x (incl (proj x)) ∧
-        ∀ y, (comparability B).Adj x y → y = incl (proj x) := by
+      (qJ B).Adj x (incl (proj x)) ∧
+        ∀ y, (qJ B).Adj x y → y = incl (proj x) := by
     have h := (hattach x.val x.prop hx).choose_spec.2
     refine ⟨?_, fun y hy => Subtype.ext ?_⟩
     · change x.val < (proj x).val ∨ (proj x).val < x.val
       simpa [proj, hx] using h.1
     · change y.val = (proj x).val
       simpa [proj, hx] using h.2 y.val y.prop hy
-  have h_same {a b : B} (ha : a.val ∉ C) (hab : (comparability B).Adj a b) :
+  have h_same {a b : B} (ha : a.val ∉ C) (hab : (qJ B).Adj a b) :
       proj a = proj b := by
     have he := (hout a ha).2 b hab
     have hb : b.val ∈ C := he.symm ▸ (proj a).prop
     apply Subtype.ext
     exact congrArg (fun k : B => k.val) (he.symm.trans (hin b hb).symm)
-  have hreach (x : B) : (comparability B).Reachable x (incl (proj x)) := by
+  have hreach (x : B) : (qJ B).Reachable x (incl (proj x)) := by
     by_cases hx : x.val ∈ C
     · rw [hin x hx]
     · exact (hout x hx).1.reachable
@@ -5387,9 +5387,9 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
     letI : Nonempty B := Nonempty.map incl inferInstance
     exact ⟨fun x y => (hreach x).trans
       (((hC.1 (proj x) (proj y)).map incl).trans (hreach y).symm)⟩
-  have hleaf {x y : B} (hx : x.val ∉ C) (hxy : (comparability B).Adj x y) :
+  have hleaf {x y : B} (hx : x.val ∉ C) (hxy : (qJ B).Adj x y) :
       ∃ side : B → Prop, side x ≠ side y ∧
-        ∀ ⦃a b⦄, (comparability B).Adj a b → side a ≠ side b → s(a, b) = s(x, y) := by
+        ∀ ⦃a b⦄, (qJ B).Adj a b → side a ≠ side b → s(a, b) = s(x, y) := by
     refine ⟨fun a => a = x, ?_, ?_⟩
     · intro he
       change (x = x) = (y = x) at he
@@ -5407,10 +5407,10 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
   intro x y hxy
   by_cases hx : x.val ∈ C
   · by_cases hy : y.val ∈ C
-    · have hxy' : (comparability C).Adj (proj x) (proj y) := by
-        change (comparability B).Adj (incl (proj x)) (incl (proj y))
+    · have hxy' : (qJ C).Adj (proj x) (proj y) := by
+        change (qJ B).Adj (incl (proj x)) (incl (proj y))
         simpa [hin x hx, hin y hy] using hxy
-      let K := (comparability C).deleteEdges {s(proj x, proj y)}
+      let K := (qJ C).deleteEdges {s(proj x, proj y)}
       have hn : ¬ K.Reachable (proj x) (proj y) :=
         SimpleGraph.isBridge_iff.mp (SimpleGraph.isAcyclic_iff_forall_adj_isBridge.mp hC.2 hxy')
       refine ⟨fun a => K.Reachable (proj x) (proj a), ?_, ?_⟩
@@ -5418,7 +5418,7 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
         change K.Reachable (proj x) (proj x) = K.Reachable (proj x) (proj y) at he
         exact hn (Eq.mp he SimpleGraph.Reachable.rfl)
       · intro a b hab hc
-        have habC (u v : B) (hu : u.val ∉ C) (huv : (comparability B).Adj u v) :
+        have habC (u v : B) (hu : u.val ∉ C) (huv : (qJ B).Adj u v) :
             K.Reachable (proj x) (proj u) = K.Reachable (proj x) (proj v) := by
           rw [h_same hu huv]
         by_contra hn'
@@ -5431,7 +5431,7 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
         have hh : K.Adj (proj a) (proj b) := by
           apply SimpleGraph.deleteEdges_adj.mpr
           refine ⟨?_, ?_⟩
-          · change (comparability B).Adj (incl (proj a)) (incl (proj b))
+          · change (qJ B).Adj (incl (proj a)) (incl (proj b))
             simpa [hin a ha, hin b hb] using hab
           · intro he
             have he' := congrArg (Sym2.map incl) (Set.mem_singleton_iff.mp he)
@@ -5441,59 +5441,59 @@ private theorem comparability_tree_attach_leaves {α : Type*} [PartialOrder α]
       exact ⟨side, hne.symm, fun _ _ hab h => (hs hab h).trans Sym2.eq_swap⟩
   · exact hleaf hx hxy
 
-private theorem roof_slice_nonempty_of_ascending {X : Set Point} (P : FacetPresentation X)
-    {p : LorentzPoint} {base : Point} (hn : (ascendingSlice P p base).Nonempty) :
-    (roofSliceSet P p base).Nonempty := by
+private theorem zY {X : Set Point} (P : FacetPresentation X)
+    {p : qA} {base : Point} (hn : (zi P p base).Nonempty) :
+    (qK P p base).Nonempty := by
   obtain ⟨v, hv⟩ := hn
-  refine ⟨(1 + inner ℝ base v, v), (roof_ascending_slice_iff P p base v).mpr hv, ?_⟩
-  dsimp [roofHeight]
+  refine ⟨(1 + inner ℝ base v, v), (zF P p base v).mpr hv, ?_⟩
+  dsimp [qB]
   ring
 
 private theorem roof_positive_point {X : Set Point} (P : FacetPresentation X)
-    (hint : (interior X).Nonempty) {p : LorentzPoint}
+    (hint : (interior X).Nonempty) {p : qA}
     (hp : p ∈ (roof P).extremePoints ℝ) : ∃ z ∈ roof P, 0 < z.1 := by
   obtain ⟨x, hx⟩ := hint
-  obtain ⟨w, _, F, hF, _⟩ := roof_vertex_is_medial P hp
+  obtain ⟨w, _, F, hF, _⟩ := qX P hp
   obtain ⟨G, hG, hmin⟩ := P.facets.exists_min_image (fun A => P.value A x) ⟨F, hF.1⟩
   have hpos := facet_value_pos_interior P hG hx
-  exact ⟨(P.value G x, x), (roof_mem_iff P _).mpr ⟨hpos.le, hmin⟩, hpos⟩
+  exact ⟨(P.value G x, x), (qf P _).mpr ⟨hpos.le, hmin⟩, hpos⟩
 
 set_option maxHeartbeats 500000 in
 private theorem roof_bottom_link_tree {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (hint : (interior X).Nonempty)
-    {p : LorentzPoint} (hp : p ∈ (roof P).extremePoints ℝ) (hp0 : p.1 = 0) (base : Point)
+    {p : qA} (hp : p ∈ (roof P).extremePoints ℝ) (hp0 : p.1 = 0) (base : Point)
     (horder : ∀ u ∈ (roof P).extremePoints ℝ, ∀ v ∈ (roof P).extremePoints ℝ,
-      u.1 < v.1 → roofHeight base u < roofHeight base v) :
-    (comparability (risingRoofCells P p base)).IsTree := by
-  let C := risingRoofCells P p 0
-  let B := risingRoofCells P p base
-  let M : Set (Set LorentzPoint) := {D ∈ B | ∃ z ∈ D, 0 < z.1}
-  have hnonneg {D : Set LorentzPoint} (hD : D ∈ medialRoofCells P)
-      {z : LorentzPoint} (hz : z ∈ D) : 0 ≤ z.1 :=
-    ((roof_mem_iff P z).mp (roof_cell_points_mem P hD hz)).1
-  have hmem {D : Set LorentzPoint} (hD : D ∈ B) : p ∈ D := hD.2.1.le (Set.mem_singleton p)
+      u.1 < v.1 → qB base u < qB base v) :
+    (qJ (zN P p base)).IsTree := by
+  let C := zN P p 0
+  let B := zN P p base
+  let M : Set (Set qA) := {D ∈ B | ∃ z ∈ D, 0 < z.1}
+  have hnonneg {D : Set qA} (hD : D ∈ qC P)
+      {z : qA} (hz : z ∈ D) : 0 ≤ z.1 :=
+    ((qf P z).mp (roof_cell_points_mem P hD hz)).1
+  have hmem {D : Set qA} (hD : D ∈ B) : p ∈ D := hD.2.1.le (Set.mem_singleton p)
   have hCM : C ⊆ M := by
     intro D hD
-    have hpos (q) (hq : q ∈ cellVertices P D) (hne : q ≠ p) : 0 < q.1 := by
-      simpa only [roof_height_zero_base, hp0] using hD.2.2 q hq hne
+    have hpos (q) (hq : q ∈ qF P D) (hne : q ≠ p) : 0 < q.1 := by
+      simpa only [qw, hp0] using hD.2.2 q hq hne
     refine ⟨⟨hD.1, hD.2.1, fun q hq hn => horder p hp q hq.1 (hp0 ▸ hpos q hq hn)⟩, ?_⟩
     by_contra hnp
-    have hsub : cellVertices P D ⊆ {p} := by
+    have hsub : qF P D ⊆ {p} := by
       intro q hq
       by_contra hn
       exact hnp ⟨q, hq.2, hpos q hq hn⟩
     have hle := convexHull_mono (𝕜 := ℝ) hsub
-    rw [← medial_roof_hull P hX hD.1, convexHull_singleton] at hle
+    rw [← qs P hX hD.1, convexHull_singleton] at hle
     exact hD.2.1.not_ge hle
-  have hCt : (comparability C).IsTree := by
+  have hCt : (qJ C).IsTree := by
     obtain ⟨z, hz, hpos⟩ := roof_positive_point P hint hp
-    have hn : (ascendingSlice P p 0).Nonempty :=
-      (roof_ascending_slice_nonempty P 0 (extremePoints_subset hp)).mpr
-        ⟨z, hz, by simpa only [roof_height_zero_base, hp0]⟩
+    have hn : (zi P p 0).Nonempty :=
+      (zj P 0 (extremePoints_subset hp)).mpr
+        ⟨z, hz, by simpa only [qw, hp0]⟩
     exact roof_rising_tree P hX hp 0 (by simp) (Or.inr rfl)
-      (roof_slice_nonempty_of_ascending P hn)
-  have hlift (D : Set LorentzPoint) (hD : D ∈ B) (hzero : ∀ z ∈ D, z.1 = 0) :
-      ∃ E ∈ M, D ⊂ E ∧ ∀ E' ∈ medialRoofCells P, D ⊂ E' → E' = E := by
+      (zY P hn)
+  have hlift (D : Set qA) (hD : D ∈ B) (hzero : ∀ z ∈ D, z.1 = 0) :
+      ∃ E ∈ M, D ⊂ E ∧ ∀ E' ∈ qC P, D ⊂ E' → E' = E := by
     obtain ⟨q, hq, hqp⟩ := Set.exists_of_ssubset hD.2.1
     obtain ⟨E, hE, hDE, hcut, huniq⟩ :=
       roof_bottom_cell_lift P hint hD.1 hzero ⟨p, hmem hD, q, hq, Ne.symm hqp⟩
@@ -5506,31 +5506,31 @@ private theorem roof_bottom_link_tree {X : Set Point} (P : FacetPresentation X)
     have hzp : 0 < z.1 := (hnonneg hE hz).lt_of_ne
       (fun h => hzD (hcut ▸ ⟨hz, h.symm⟩))
     exact ⟨E, ⟨hEB, z, hz, hzp⟩, hDE, huniq⟩
-  have hmixed (D : Set LorentzPoint) (hD : D ∈ M) (hn : D ∉ C) :
+  have hmixed (D : Set qA) (hD : D ∈ M) (hn : D ∉ C) :
       ∃ q ∈ D, q.1 = 0 ∧ q ≠ p := by
     by_contra he
     apply hn
     refine ⟨hD.1.1, hD.1.2.1, fun q hq hne => ?_⟩
-    rw [roof_height_zero_base, roof_height_zero_base, hp0]
+    rw [qw, qw, hp0]
     exact (hnonneg hD.1.1 hq.2).lt_of_ne (fun h => he ⟨q, hq.2, h.symm, hne⟩)
-  have hmixed_dim (D : Set LorentzPoint) (hD : D ∈ M) (hn : D ∉ C) :
-      2 ≤ roofDimension D := by
+  have hmixed_dim (D : Set qA) (hD : D ∈ M) (hn : D ∉ C) :
+      2 ≤ qd D := by
     obtain ⟨q, hq, hq0, hqp⟩ := hmixed D hD hn
     obtain ⟨w, hw, hwp⟩ := hD.2
-    let T : Set LorentzPoint := {z ∈ D | z.1 = 0}
+    let T : Set qA := {z ∈ D | z.1 = 0}
     have hpT : p ∈ T := ⟨hmem hD.1, hp0⟩
     have hqT : q ∈ T := ⟨hq, hq0⟩
     have hT := roof_medial_bottom_face P hD.1.1 ⟨p, hpT⟩
-    have hpt : ({p} : Set LorentzPoint) ⊂ T :=
+    have hpt : ({p} : Set qA) ⊂ T :=
       Set.ssubset_iff_subset_ne.mpr ⟨Set.singleton_subset_iff.mpr hpT,
         fun h => hqp (Set.mem_singleton_iff.mp (h.symm ▸ hqT))⟩
     have htd : T ⊂ D := Set.ssubset_iff_subset_ne.mpr
       ⟨fun _ h => h.1, fun h => hwp.ne' ((show w ∈ T from h.symm ▸ hw).2)⟩
-    have h1 := medial_roof_dim_strict P (roof_vertex_is_medial P hp) hT hpt
-    have h2 := medial_roof_dim_strict P hT hD.1.1 htd
+    have h1 := qa P (qX P hp) hT hpt
+    have h2 := qa P hT hD.1.1 htd
     omega
-  have hMt : (comparability M).IsTree := by
-    apply comparability_tree_attach_leaves hCM hCt
+  have hMt : (qJ M).IsTree := by
+    apply zb hCM hCt
     intro D hD hn
     obtain ⟨q, hq, hq0, hqp⟩ := hmixed D hD hn
     obtain ⟨w, hw, hwp⟩ := hD.2
@@ -5539,48 +5539,48 @@ private theorem roof_bottom_link_tree {X : Set Point} (P : FacetPresentation X)
     refine ⟨E, hE, Or.inr hED, fun F hF hcmp => ?_⟩
     have hdim := hmixed_dim D hD hn
     rcases hcmp with hDF | hFD
-    · exact ((medial_roof_dim_strict P hD.1.1 hF.1.1 hDF).not_ge
-        ((medial_roof_dim_le_two P hF.1.1).trans hdim)).elim
+    · exact ((qa P hD.1.1 hF.1.1 hDF).not_ge
+        ((qt P hF.1.1).trans hdim)).elim
     · have hFC : F ∈ C := by
         by_contra he
-        exact ((medial_roof_dim_strict P hF.1.1 hD.1.1 hFD).not_ge
-          ((medial_roof_dim_le_two P hD.1.1).trans (hmixed_dim F hF he)))
+        exact ((qa P hF.1.1 hD.1.1 hFD).not_ge
+          ((qt P hD.1.1).trans (hmixed_dim F hF he)))
       exact huniq F hFC hFD.le
-  apply comparability_tree_attach_leaves (show M ⊆ B from fun _ h => h.1) hMt
+  apply zb (show M ⊆ B from fun _ h => h.1) hMt
   intro D hD hn
-  have hzero (z : LorentzPoint) (hz : z ∈ D) : z.1 = 0 :=
+  have hzero (z : qA) (hz : z ∈ D) : z.1 = 0 :=
     le_antisymm (le_of_not_gt (fun h => hn ⟨hD, z, hz, h⟩)) (hnonneg hD.1 hz)
   obtain ⟨E, hE, hDE, huniq⟩ := hlift D hD hzero
   refine ⟨E, hE, Or.inl hDE, fun F hF hcmp => ?_⟩
   rcases hcmp with hDF | hFD
   · exact huniq F hF.1 hDF
-  · have hdim := medial_roof_dim_strict P (roof_vertex_is_medial P hp) hF.1 hF.2.1
-    have hdim' := medial_roof_dim_strict P hF.1 hD.1 hFD
-    have hdim'' := medial_roof_dim_strict P hD.1 hE.1.1 hDE
-    have hmax := medial_roof_dim_le_two P hE.1.1
+  · have hdim := qa P (qX P hp) hF.1 hF.2.1
+    have hdim' := qa P hF.1 hD.1 hFD
+    have hdim'' := qa P hD.1 hE.1.1 hDE
+    have hmax := qt P hE.1.1
     omega
 
 private theorem medial_roof_links {X : Set Point} (P : FacetPresentation X)
     (hX : IsCompact X) (hconv : Convex ℝ X) (hint : (interior X).Nonempty) :
-    ∃ base : Point, Set.InjOn (roofHeight base) ((roof P).extremePoints ℝ) ∧
-      ∀ p ∈ (roof P).extremePoints ℝ, (ascendingSlice P p base).Nonempty →
-        TreeOrCone {E ∈ medialRoofCells P | ({p} : Set LorentzPoint) ⊂ E ∧
-          ∀ q ∈ cellVertices P E, q ≠ p → roofHeight base p < roofHeight base q} := by
-  obtain ⟨base, hb, hinj, horder⟩ := roof_height_generic _ (roof_vertices_finite P)
+    ∃ base : Point, Set.InjOn (qB base) ((roof P).extremePoints ℝ) ∧
+      ∀ p ∈ (roof P).extremePoints ℝ, (zi P p base).Nonempty →
+        TreeOrCone {E ∈ qC P | ({p} : Set qA) ⊂ E ∧
+          ∀ q ∈ qF P E, q ≠ p → qB base p < qB base q} := by
+  obtain ⟨base, hb, hinj, horder⟩ := roof_height_generic _ (qg P)
     (Metric.ball 0 1) Metric.isOpen_ball (by simp)
   have hbase : ‖base‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using hb
   refine ⟨base, hinj, fun p hp hn => Or.inl ?_⟩
   by_cases hp0 : p.1 = 0
   · exact roof_bottom_link_tree P hX hint hp hp0 base horder
   · exact roof_rising_tree P hX hp base hbase (Or.inl hp0)
-      (roof_slice_nonempty_of_ascending P hn)
+      (zY P hn)
 
 private theorem medial_sweep (V : Finset Point) (hV : (↑V : Set Point) ⊆ kleinSpace)
     (hint : (interior (convexHull ℝ (↑V : Set Point))).Nonempty) :
     let C := medialCells (convexHull ℝ (↑V : Set Point))
     ∃ (rank : Set Point → ℕ) (last : Set Point), last ∈ C ∧
       Set.InjOn rank C ∧ (∀ a ∈ C, rank a ≤ rank last) ∧
-      ∀ a ∈ C, a ≠ last → TreeOrCone (laterLink C rank a) := by
+      ∀ a ∈ C, a ≠ last → TreeOrCone (qu C rank a) := by
   let X := convexHull ℝ (↑V : Set Point)
   have hX : IsCompact X := V.finite_toSet.isCompact_convexHull ℝ
   have hconv : Convex ℝ X := convex_convexHull ℝ _
@@ -5590,23 +5590,23 @@ private theorem medial_sweep (V : Finset Point) (hV : (↑V : Set Point) ⊆ kle
   obtain ⟨p, hp, hpmed, hpmax⟩ := highest_roof_vertex_last P hX
     (hint.mono interior_subset) base hgen v rank hv hlt
   let f := medial_roof_order_iso P hX.isClosed hconv hint
-  let a : medialRoofCells P := ⟨{p}, hpmed⟩
-  refine ⟨transportRank f rank, f a, (f a).prop, ?_, ?_, ?_⟩
+  let a : qC P := ⟨{p}, hpmed⟩
+  refine ⟨qz f rank, f a, (f a).prop, ?_, ?_, ?_⟩
   · intro D hD E hE h
     let d := f.symm ⟨D, hD⟩
     let e := f.symm ⟨E, hE⟩
     have hd : f d = ⟨D, hD⟩ := f.apply_symm_apply _
     have he : f e = ⟨E, hE⟩ := f.apply_symm_apply _
     have hde : rank d = rank e := by
-      rw [← transportRank_apply f rank d, ← transportRank_apply f rank e, hd, he]
+      rw [← zB f rank d, ← zB f rank e, hd, he]
       exact h
     have hde' : d = e := Subtype.ext (hinj d.prop e.prop hde)
     exact congrArg Subtype.val (hd.symm.trans ((congrArg f hde').trans he))
   · intro D hD
     let d := f.symm ⟨D, hD⟩
     have hd : f d = ⟨D, hD⟩ := f.apply_symm_apply _
-    change transportRank f rank ((⟨D, hD⟩ : medialCells X).val) ≤ transportRank f rank (f a)
-    rw [← hd, transportRank_apply, transportRank_apply]
+    change qz f rank ((⟨D, hD⟩ : medialCells X).val) ≤ qz f rank (f a)
+    rw [← hd, zB, zB]
     by_cases he : d.val = {p}
     · exact (congrArg rank he).le
     · exact (hpmax d d.prop he).le
@@ -5615,36 +5615,36 @@ private theorem medial_sweep (V : Finset Point) (hV : (↑V : Set Point) ⊆ kle
     have hd : f d = ⟨D, hD⟩ := f.apply_symm_apply _
     have hdn : d.val ≠ {p} := fun he =>
       hn (congrArg Subtype.val (hd.symm.trans (congrArg f (Subtype.ext he : d = a))))
-    suffices H : TreeOrCone (laterLink (medialRoofCells P) rank d) by
+    suffices H : TreeOrCone (qu (qC P) rank d) by
       have H' := treeOrCone_map (laterLinkOrderIso f rank d) H
       simpa only [hd] using H'
-    by_cases h₂ : roofDimension d.val = 2
-    · have he : laterLink (medialRoofCells P) rank d =
-          {E ∈ medialRoofCells P | E ⊂ d.val ∧ v d ∉ E} :=
+    by_cases h₂ : qd d.val = 2
+    · have he : qu (qC P) rank d =
+          {E ∈ qC P | E ⊂ d.val ∧ v d ∉ E} :=
         Set.ext (polygon_later_link_iff P base v rank hgen hv hlt heq d.prop h₂)
       rw [he]
       exact Or.inl (polygon_boundary_tree P hX base hgen d.prop h₂ (hv d d.prop).1 (hv d d.prop).2)
-    have h₁ : roofDimension d.val ≤ 1 := by
-      have hh := medial_roof_dim_le_two P d.prop
+    have h₁ : qd d.val ≤ 1 := by
+      have hh := qt P d.prop
       omega
     rcases medial_roof_small_cell P hX base hgen d.prop h₁ with
       ⟨q, hq, hqD⟩ | ⟨q, r, hqr, hhigh⟩
-    · have he : laterLink (medialRoofCells P) rank ({q} : Set LorentzPoint) =
-          {E ∈ medialRoofCells P | ({q} : Set LorentzPoint) ⊂ E ∧
-            ∀ z ∈ cellVertices P E, z ≠ q → roofHeight base q < roofHeight base z} :=
+    · have he : qu (qC P) rank ({q} : Set qA) =
+          {E ∈ qC P | ({q} : Set qA) ⊂ E ∧
+            ∀ z ∈ qF P E, z ≠ q → qB base q < qB base z} :=
         Set.ext (vertex_later_link_iff P base v rank hgen hv hlt heq hq.1)
-      change TreeOrCone (laterLink (medialRoofCells P) rank d.val)
+      change TreeOrCone (qu (qC P) rank d.val)
       rw [hqD, he]
       apply hvert q hq.1
-      apply (roof_ascending_slice_nonempty P base (extremePoints_subset hq.1)).mpr
+      apply (zj P base (extremePoints_subset hq.1)).mpr
       refine ⟨p, extremePoints_subset hp, ?_⟩
-      have hqp : q ≠ p := fun h => hdn (hqD.trans (congrArg (fun x => ({x} : Set LorentzPoint)) h))
-      have hvq : v ({q} : Set LorentzPoint) = q := (hv _ (roof_vertex_is_medial P hq.1)).1.2
-      have hvp : v ({p} : Set LorentzPoint) = p := (hv _ hpmed).1.2
-      rcases lt_trichotomy (roofHeight base q) (roofHeight base p) with hh | hh | hh
+      have hqp : q ≠ p := fun h => hdn (hqD.trans (congrArg (fun x => ({x} : Set qA)) h))
+      have hvq : v ({q} : Set qA) = q := (hv _ (qX P hq.1)).1.2
+      have hvp : v ({p} : Set qA) = p := (hv _ hpmed).1.2
+      rcases lt_trichotomy (qB base q) (qB base p) with hh | hh | hh
       · exact hh
       · exact (hqp (hgen hq.1 hp hh)).elim
-      · have hh' := hlt _ hpmed _ (roof_vertex_is_medial P hq.1) (by simpa [hvp, hvq] using hh)
+      · have hh' := hlt _ hpmed _ (qX P hq.1) (by simpa [hvp, hvq] using hh)
         exact (hh'.asymm (hqD ▸ hpmax d d.prop hdn)).elim
     · exact two_vertex_later_link_cone P base v rank hv hlt heq d.prop hqr hhigh
 

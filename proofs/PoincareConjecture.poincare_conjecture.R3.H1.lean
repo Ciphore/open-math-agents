@@ -47,92 +47,92 @@ universe u
 
 namespace Poincare.Topology
 
-abbrev integralCoefficient : ModuleCat.{u} Int :=
+abbrev qT : ModuleCat.{u} Int :=
   ModuleCat.of Int (ULift.{u} Int)
 
-abbrev integralChainsFunctor :
+abbrev qP :
     TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} Int) Nat :=
   (AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{u} Int)).obj
-    integralCoefficient
+    qT
 
-abbrev integralChains (X : Type u) [TopologicalSpace X] :
+abbrev qC (X : Type u) [TopologicalSpace X] :
     ChainComplex (ModuleCat.{u} Int) Nat :=
-  integralChainsFunctor.obj (TopCat.of X)
+  qP.obj (TopCat.of X)
 
-abbrev integralHomology (X : Type u) [TopologicalSpace X] (n : Nat) :
+abbrev qg (X : Type u) [TopologicalSpace X] (n : Nat) :
     ModuleCat.{u} Int :=
-  (integralChains X).homology n
+  (qC X).homology n
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-def integralSubspaceChains (A : Set X) : integralChains A ⟶ integralChains X :=
-  integralChainsFunctor.map (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)
+def qB (A : Set X) : qC A ⟶ qC X :=
+  qP.map (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)
 
-theorem integralSubspaceChains_mono (A : Set X) : Mono (integralSubspaceChains A) := by
+theorem integralSubspaceChains_mono (A : Set X) : Mono (qB A) := by
   let i : TopCat.of A ⟶ TopCat.of X :=
     TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
   let : Mono i := (TopCat.mono_iff_injective i).mpr Subtype.val_injective
-  change Mono (integralChainsFunctor.map i)
+  change Mono (qP.map i)
   infer_instance
 
-abbrev integralRelativeChains (A : Set X) : ChainComplex (ModuleCat.{u} Int) Nat :=
-  cokernel (integralSubspaceChains A)
+abbrev qF (A : Set X) : ChainComplex (ModuleCat.{u} Int) Nat :=
+  cokernel (qB A)
 
-abbrev integralRelativeHomology (A : Set X) (n : Nat) : ModuleCat.{u} Int :=
-  (integralRelativeChains A).homology n
+abbrev zA (A : Set X) (n : Nat) : ModuleCat.{u} Int :=
+  (qF A).homology n
 
-abbrev integralRelativeProjection (A : Set X) :
-    integralChains X ⟶ integralRelativeChains A :=
-  cokernel.π (integralSubspaceChains A)
+abbrev qA (A : Set X) :
+    qC X ⟶ qF A :=
+  cokernel.π (qB A)
 
-abbrev integralToRelativeHomology (A : Set X) (n : Nat) :
-    integralHomology X n ⟶ integralRelativeHomology A n :=
-  HomologicalComplex.homologyMap (integralRelativeProjection A) n
+abbrev qW (A : Set X) (n : Nat) :
+    qg X n ⟶ zA A n :=
+  HomologicalComplex.homologyMap (qA A) n
 
-def integralRelativeMap (f : C(X, Y)) {A : Set X} {B : Set Y}
-    (hf : Set.MapsTo f A B) : integralRelativeChains A ⟶ integralRelativeChains B :=
-  cokernel.map (integralSubspaceChains A) (integralSubspaceChains B)
-    (integralChainsFunctor.map (TopCat.ofHom
+def zG (f : C(X, Y)) {A : Set X} {B : Set Y}
+    (hf : Set.MapsTo f A B) : qF A ⟶ qF B :=
+  cokernel.map (qB A) (qB B)
+    (qP.map (TopCat.ofHom
       ⟨fun a : A => ⟨f a, hf a.property⟩,
         (f.continuous.comp continuous_subtype_val).subtype_mk _⟩))
-    (integralChainsFunctor.map (TopCat.ofHom f)) (by
-      simp only [integralSubspaceChains, ← Functor.map_comp]
+    (qP.map (TopCat.ofHom f)) (by
+      simp only [qB, ← Functor.map_comp]
       rfl)
 
-theorem integralRelativeMap_projection (f : C(X, Y)) {A : Set X} {B : Set Y}
+theorem zW (f : C(X, Y)) {A : Set X} {B : Set Y}
     (hf : Set.MapsTo f A B) :
-    (CategoryStruct.comp (integralRelativeProjection A ) ( integralRelativeMap f hf)) =
-      (CategoryStruct.comp (integralChainsFunctor.map (TopCat.ofHom f) ) ( integralRelativeProjection B)) :=
+    (CategoryStruct.comp (qA A ) ( zG f hf)) =
+      (CategoryStruct.comp (qP.map (TopCat.ofHom f) ) ( qA B)) :=
   cokernel.π_desc _ _ _
 
 abbrev integralPairSequence (A : Set X) :
     ShortComplex (ChainComplex (ModuleCat.{u} Int) Nat) :=
-  ShortComplex.cokernelSequence (integralSubspaceChains A)
+  ShortComplex.cokernelSequence (qB A)
 
-theorem integralPairSequence_shortExact (A : Set X) :
+theorem qx (A : Set X) :
     (integralPairSequence A).ShortExact where
-  exact := ShortComplex.cokernelSequence_exact (integralSubspaceChains A)
+  exact := ShortComplex.cokernelSequence_exact (qB A)
   mono_f := integralSubspaceChains_mono A
-theorem integral_contractible_homology_isZero
+theorem qw
     (X : Type u) [TopologicalSpace X] [ContractibleSpace X]
-    (n : Nat) (hn : n ≠ 0) : IsZero (integralHomology X n) := by
+    (n : Nat) (hn : n ≠ 0) : IsZero (qg X n) := by
   obtain ⟨x, ⟨H⟩⟩ := id_nullhomotopic X
   let a : TopCat.of X ⟶ TopCat.of (ULift.{u} Unit) :=
     TopCat.ofHom (ContinuousMap.const X (ULift.up ()))
   let b : TopCat.of (ULift.{u} Unit) ⟶ TopCat.of X :=
     TopCat.ofHom (ContinuousMap.const (ULift.{u} Unit) x)
-  have hz : IsZero (integralHomology (ULift.{u} Unit) n) :=
+  have hz : IsZero (qg (ULift.{u} Unit) n) :=
     AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace
-      (ModuleCat.{u} Int) n integralCoefficient (TopCat.of (ULift.{u} Unit)) hn
+      (ModuleCat.{u} Int) n qT (TopCat.of (ULift.{u} Unit)) hn
   have H' : TopCat.Homotopy (𝟙 (TopCat.of X)) ((CategoryStruct.comp (a ) ( b))) := H
-  have heq := H'.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
+  have heq := H'.congr_homologyMap_singularChainComplexFunctor qT n
   rw [IsZero.iff_id_eq_zero]
-  have hmap : HomologicalComplex.homologyMap (integralChainsFunctor.map ((CategoryStruct.comp (a ) ( b)))) n = 0 := by
+  have hmap : HomologicalComplex.homologyMap (qP.map ((CategoryStruct.comp (a ) ( b)))) n = 0 := by
     rw [Functor.map_comp, HomologicalComplex.homologyMap_comp]
-    rw [hz.eq_of_tgt (HomologicalComplex.homologyMap (integralChainsFunctor.map a) n) 0,
+    rw [hz.eq_of_tgt (HomologicalComplex.homologyMap (qP.map a) n) 0,
       zero_comp]
   have hid : HomologicalComplex.homologyMap
-      (integralChainsFunctor.map (𝟙 (TopCat.of X))) n = 0 := heq.trans hmap
+      (qP.map (𝟙 (TopCat.of X))) n = 0 := heq.trans hmap
   rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] at hid
   exact hid
 
@@ -159,117 +159,117 @@ universe u
 
 namespace Poincare.Topology
 
-abbrev integralSimplex (n : Nat) := stdSimplex Real (Fin (n + 1))
+abbrev qG (n : Nat) := stdSimplex Real (Fin (n + 1))
 
-def integralSimplexFace (n : Nat) (i : Fin (n + 2)) :
-    C(integralSimplex n, integralSimplex (n + 1)) :=
+def qo (n : Nat) (i : Fin (n + 2)) :
+    C(qG n, qG (n + 1)) :=
   ⟨stdSimplex.map i.succAbove, stdSimplex.continuous_map i.succAbove⟩
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-def integralSingularGenerator {n : Nat} (s : C(integralSimplex n, X)) :
-    integralCoefficient.{u} ⟶ (integralChains X).X n :=
+def qD {n : Nat} (s : C(qG n, X)) :
+    qT.{u} ⟶ (qC X).X n :=
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
     (((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm s)
 
-def integralChainCoordinates (X : Type u) [TopologicalSpace X] (n : Nat) :
-    (integralChains X).X n ≃ₗ[Int]
-      (C(integralSimplex n, X) →₀ ULift.{u} Int) :=
+def qR (X : Type u) [TopologicalSpace X] (n : Nat) :
+    (qC X).X n ≃ₗ[Int]
+      (C(qG n, X) →₀ ULift.{u} Int) :=
   let S := TopCat.toSSet.obj (TopCat.of X)
-  let e := (S.isColimitChainComplexXCofan integralCoefficient n).coconePointUniqueUpToIso
+  let e := (S.isColimitChainComplexXCofan qT n).coconePointUniqueUpToIso
     (ModuleCat.finsuppCoconeIsColimit Int (ULift.{u} Int) (S.obj (Opposite.op ⦋n⦌)))
   e.toLinearEquiv.trans
     (Finsupp.domLCongr ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)))
 
-theorem integralChainCoordinates_generator {n : Nat}
-    (s : C(integralSimplex n, X)) (a : ULift.{u} Int) :
-    integralChainCoordinates X n (integralSingularGenerator s a) = Finsupp.single s a := by
+theorem qf {n : Nat}
+    (s : C(qG n, X)) (a : ULift.{u} Int) :
+    qR X n (qD s a) = Finsupp.single s a := by
   let S := TopCat.toSSet.obj (TopCat.of X)
   let E := (TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)
-  let e := (S.isColimitChainComplexXCofan integralCoefficient n).coconePointUniqueUpToIso
+  let e := (S.isColimitChainComplexXCofan qT n).coconePointUniqueUpToIso
     (ModuleCat.finsuppCoconeIsColimit Int (ULift.{u} Int) (S.obj (Opposite.op ⦋n⦌)))
   have hι := IsColimit.comp_coconePointUniqueUpToIso_hom
-    (S.isColimitChainComplexXCofan integralCoefficient n)
+    (S.isColimitChainComplexXCofan qT n)
     (ModuleCat.finsuppCoconeIsColimit Int (ULift.{u} Int) (S.obj (Opposite.op ⦋n⦌)))
     (Discrete.mk (E.symm s))
-  have he : e.hom (integralSingularGenerator s a) = Finsupp.single (E.symm s) a :=
+  have he : e.hom (qD s a) = Finsupp.single (E.symm s) a :=
     congrArg (fun f => f a) hι
   change Finsupp.domLCongr (R := Int) (M := ULift.{u} Int) E
-    (e.hom (integralSingularGenerator s a)) = Finsupp.single s a
+    (e.hom (qD s a)) = Finsupp.single s a
   rw [he, Finsupp.domLCongr_single, E.apply_symm_apply]
 
-theorem integralSingularGenerator_boundary {n : Nat}
-    (s : C(integralSimplex (n + 1), X)) :
-    (CategoryStruct.comp (integralSingularGenerator s ) ( (integralChains X).d (n + 1) n)) =
+theorem zb {n : Nat}
+    (s : C(qG (n + 1), X)) :
+    (CategoryStruct.comp (qD s ) ( (qC X).d (n + 1) n)) =
       ∑ i : Fin (n + 2), ((-1 : Int) ^ i.val) •
-        integralSingularGenerator (s.comp (integralSimplexFace n i)) := by
+        qD (s.comp (qo n i)) := by
   let S := TopCat.toSSet.obj (TopCat.of X)
   let E := (TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)
   let E' := (TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n + 1⦌)
-  change (CategoryStruct.comp (S.ιChainComplex (E'.symm s) ) ( (S.chainComplex integralCoefficient).d (n + 1) n)) =
+  change (CategoryStruct.comp (S.ιChainComplex (E'.symm s) ) ( (S.chainComplex qT).d (n + 1) n)) =
     ∑ i : Fin (n + 2), ((-1 : Int) ^ i.val) •
-      S.ιChainComplex (E.symm (s.comp (integralSimplexFace n i)))
+      S.ιChainComplex (E.symm (s.comp (qo n i)))
   rw [SSet.ιChainComplex_d]
   apply Finset.sum_congr rfl
   intro i _
   apply congrArg (fun x : S.obj (Opposite.op ⦋n⦌) =>
-    ((-1 : Int) ^ i.val) • S.ιChainComplex (R := integralCoefficient) x)
+    ((-1 : Int) ^ i.val) • S.ιChainComplex (R := qT) x)
   apply E.injective
   ext z
   change (TopCat.of X).toSSetObjEquiv _ (S.δ i (E'.symm s)) z =
-    (E (E.symm (s.comp (integralSimplexFace n i)))) z
+    (E (E.symm (s.comp (qo n i)))) z
   rw [TopCat.toSSetObjEquiv_δ_apply, E'.apply_symm_apply, E.apply_symm_apply]
   rfl
 
-theorem integralSingularGenerator_map {n : Nat}
-    (s : C(integralSimplex n, X)) (f : C(X, Y)) :
-    (CategoryStruct.comp (integralSingularGenerator s ) (
-      (integralChainsFunctor.map (TopCat.ofHom f)).f n)) =
-        integralSingularGenerator (f.comp s) := by
+theorem zZ {n : Nat}
+    (s : C(qG n, X)) (f : C(X, Y)) :
+    (CategoryStruct.comp (qD s ) (
+      (qP.map (TopCat.ofHom f)).f n)) =
+        qD (f.comp s) := by
   change (CategoryStruct.comp ((TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
       (((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm s) ) (
-      (SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom f)) integralCoefficient).f n)) =
+      (SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom f)) qT).f n)) =
     (TopCat.toSSet.obj (TopCat.of Y)).ιChainComplex
       (((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm (f.comp s))
   rw [SSet.ι_chainComplexMap_f]
   rfl
 
-theorem integral_subspace_range_iff (A : Set X) (n : Nat)
-    (c : (integralChains X).X n) :
-    c ∈ LinearMap.range ((integralSubspaceChains A).f n).hom ↔
-      ∀ s ∈ (integralChainCoordinates X n c).support, Set.range s ⊆ A := by
+theorem qu (A : Set X) (n : Nat)
+    (c : (qC X).X n) :
+    c ∈ LinearMap.range ((qB A).f n).hom ↔
+      ∀ s ∈ (qR X n c).support, Set.range s ⊆ A := by
   classical
   let v : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let f : C(integralSimplex n, A) → C(integralSimplex n, X) := fun s => v.comp s
-  let i := (integralSubspaceChains A).f n
-  let EA := integralChainCoordinates A n
-  let EX := integralChainCoordinates X n
+  let f : C(qG n, A) → C(qG n, X) := fun s => v.comp s
+  let i := (qB A).f n
+  let EA := qR A n
+  let EX := qR X n
   have hf : Function.Injective f := by
     intro s t h
     ext z
-    exact congrArg (fun k : C(integralSimplex n, X) => k z) h
-  have hgen (s : C(integralSimplex n, A)) :
-      (CategoryStruct.comp (integralSingularGenerator s ) ( i)) = integralSingularGenerator (f s) :=
-    integralSingularGenerator_map s v
+    exact congrArg (fun k : C(qG n, X) => k z) h
+  have hgen (s : C(qG n, A)) :
+      (CategoryStruct.comp (qD s ) ( i)) = qD (f s) :=
+    zZ s v
   have hcoord : EX.toLinearMap.comp (i.hom.comp EA.symm.toLinearMap) =
       Finsupp.lmapDomain (ULift.{u} Int) Int f := by
     apply Finsupp.lhom_ext
     intro s a
     change EX (i (EA.symm (Finsupp.single s a))) =
       Finsupp.mapDomain f (Finsupp.single s a)
-    have hs : EA.symm (Finsupp.single s a) = integralSingularGenerator s a := by
+    have hs : EA.symm (Finsupp.single s a) = qD s a := by
       apply EA.injective
       rw [EA.apply_symm_apply]
-      exact (integralChainCoordinates_generator s a).symm
-    have hg : i (integralSingularGenerator s a) = integralSingularGenerator (f s) a :=
+      exact (qf s a).symm
+    have hg : i (qD s a) = qD (f s) a :=
       congrArg (fun k => k a) (hgen s)
-    rw [hs, hg, integralChainCoordinates_generator, Finsupp.mapDomain_single]
-  have happ (a : (integralChains A).X n) :
+    rw [hs, hg, qf, Finsupp.mapDomain_single]
+  have happ (a : (qC A).X n) :
       EX (i a) = Finsupp.mapDomain f (EA a) := by
     have h := LinearMap.congr_fun hcoord (EA a)
     change EX (i (EA.symm (EA a))) = Finsupp.mapDomain f (EA a) at h
     simpa only [EA.symm_apply_apply] using h
-  have hfrange (s : C(integralSimplex n, X)) :
+  have hfrange (s : C(qG n, X)) :
       s ∈ Set.range f ↔ Set.range s ⊆ A := by
     constructor
     · rintro ⟨t, rfl⟩ y ⟨z, rfl⟩
@@ -297,20 +297,20 @@ theorem integral_subspace_range_iff (A : Set X) (n : Nat)
     exact hs ((hfrange s).mpr (h s (Finsupp.mem_support_iff.mpr hn)))
 
 theorem integral_chain_finite_representation (n : Nat)
-    (c : (integralChains X).X n) :
-    c = ∑ s ∈ (integralChainCoordinates X n c).support,
-      integralSingularGenerator s (integralChainCoordinates X n c s) := by
-  apply (integralChainCoordinates X n).injective
+    (c : (qC X).X n) :
+    c = ∑ s ∈ (qR X n c).support,
+      qD s (qR X n c s) := by
+  apply (qR X n).injective
   simp only [map_sum]
   calc
-    integralChainCoordinates X n c =
-        ∑ s ∈ (integralChainCoordinates X n c).support,
-          Finsupp.single s (integralChainCoordinates X n c s) :=
-      (Finsupp.sum_single (integralChainCoordinates X n c)).symm
+    qR X n c =
+        ∑ s ∈ (qR X n c).support,
+          Finsupp.single s (qR X n c s) :=
+      (Finsupp.sum_single (qR X n c)).symm
     _ = _ := by
       apply Finset.sum_congr rfl
       intro s _
-      exact (integralChainCoordinates_generator s _).symm
+      exact (qf s _).symm
 end Poincare.Topology
 end
 
@@ -336,82 +336,82 @@ namespace Poincare.Topology
 
 variable {X : Type u} [TopologicalSpace X] {I : Type v}
 
-def IntegralSmallSimplex (U : I → Set X) {n : Nat}
-    (s : C(integralSimplex n, X)) : Prop :=
+def zu (U : I → Set X) {n : Nat}
+    (s : C(qG n, X)) : Prop :=
   ∃ i, Set.range s ⊆ U i
 
-def integralSmallChains (U : I → Set X) (n : Nat) :
-    Submodule Int ((integralChains X).X n) :=
-  Submodule.span Int (Set.range (fun s : {s : C(integralSimplex n, X) //
-    IntegralSmallSimplex U s} => integralSingularGenerator s.val (ULift.up 1)))
+def qK (U : I → Set X) (n : Nat) :
+    Submodule Int ((qC X).X n) :=
+  Submodule.span Int (Set.range (fun s : {s : C(qG n, X) //
+    zu U s} => qD s.val (ULift.up 1)))
 
-def integralSmallChainComplex (U : I → Set X) :
+def zF (U : I → Set X) :
     ChainComplex (ModuleCat.{u} Int) Nat := by
-  have hpres (i j : Nat) (c : integralSmallChains U i) :
-      (integralChains X).d i j c.val ∈ integralSmallChains U j := by
+  have hpres (i j : Nat) (c : qK U i) :
+      (qC X).d i j c.val ∈ qK U j := by
     by_cases hij : (ComplexShape.down Nat).Rel i j
     · change j + 1 = i at hij
       subst i
-      have hle : integralSmallChains U (j + 1) ≤
-          (integralSmallChains U j).comap ((integralChains X).d (j + 1) j).hom := by
+      have hle : qK U (j + 1) ≤
+          (qK U j).comap ((qC X).d (j + 1) j).hom := by
         apply Submodule.span_le.mpr
         rintro _ ⟨s, rfl⟩
-        change (integralChains X).d (j + 1) j
-          (integralSingularGenerator s.val (ULift.up 1)) ∈ integralSmallChains U j
-        let ev : (integralCoefficient.{u} ⟶ (integralChains X).X j) →+
-            (integralChains X).X j :=
+        change (qC X).d (j + 1) j
+          (qD s.val (ULift.up 1)) ∈ qK U j
+        let ev : (qT.{u} ⟶ (qC X).X j) →+
+            (qC X).X j :=
           { toFun := fun f => f (ULift.up 1)
             map_zero' := rfl
             map_add' := fun _ _ => rfl }
-        have he := congrArg ev (integralSingularGenerator_boundary s.val)
+        have he := congrArg ev (zb s.val)
         rw [map_sum] at he
-        change (integralChains X).d (j + 1) j
-          (integralSingularGenerator s.val (ULift.up 1)) = _ at he
+        change (qC X).d (j + 1) j
+          (qD s.val (ULift.up 1)) = _ at he
         rw [he]
         apply Submodule.sum_mem
         intro k _
         rw [map_zsmul]
-        apply (integralSmallChains U j).toAddSubgroup.zsmul_mem
-        change integralSingularGenerator (s.val.comp (integralSimplexFace j k))
-          (ULift.up 1) ∈ integralSmallChains U j
+        apply (qK U j).toAddSubgroup.zsmul_mem
+        change qD (s.val.comp (qo j k))
+          (ULift.up 1) ∈ qK U j
         apply Submodule.subset_span
-        refine ⟨⟨s.val.comp (integralSimplexFace j k), ?_⟩, rfl⟩
+        refine ⟨⟨s.val.comp (qo j k), ?_⟩, rfl⟩
         rcases s.property with ⟨a, ha⟩
         refine ⟨a, ?_⟩
         rintro _ ⟨z, rfl⟩
-        exact ha ⟨integralSimplexFace j k z, rfl⟩
+        exact ha ⟨qo j k z, rfl⟩
       exact hle c.property
-    · rw [(integralChains X).shape i j hij]
-      exact (integralSmallChains U j).zero_mem
+    · rw [(qC X).shape i j hij]
+      exact (qK U j).zero_mem
   let C : Nat → ModuleCat.{u} Int := fun n =>
-    letI : Module Int (integralSmallChains U n) := (integralSmallChains U n).module
-    ModuleCat.of Int (integralSmallChains U n)
+    letI : Module Int (qK U n) := (qK U n).module
+    ModuleCat.of Int (qK U n)
   let d (i j : Nat) : C i ⟶ C j := by
-    letI : Module Int (integralSmallChains U i) := (integralSmallChains U i).module
-    letI : Module Int (integralSmallChains U j) := (integralSmallChains U j).module
-    exact ModuleCat.ofHom (LinearMap.codRestrict (integralSmallChains U j)
-      (((integralChains X).d i j).hom.domRestrict (integralSmallChains U i)) (hpres i j))
+    letI : Module Int (qK U i) := (qK U i).module
+    letI : Module Int (qK U j) := (qK U j).module
+    exact ModuleCat.ofHom (LinearMap.codRestrict (qK U j)
+      (((qC X).d i j).hom.domRestrict (qK U i)) (hpres i j))
   refine { X := C, d := d, shape := ?_, d_comp_d' := ?_ }
   · intro i j hij
     apply ConcreteCategory.hom_ext
     intro c
     apply Subtype.ext
-    change (integralChains X).d i j c.val = 0
-    rw [(integralChains X).shape i j hij]
+    change (qC X).d i j c.val = 0
+    rw [(qC X).shape i j hij]
     rfl
   · intro i j k _ _
     apply ConcreteCategory.hom_ext
     intro c
     apply Subtype.ext
-    change (integralChains X).d j k ((integralChains X).d i j c.val) = 0
-    exact congrArg (fun f : (integralChains X).X i ⟶ (integralChains X).X k =>
-      f c.val) ((integralChains X).d_comp_d i j k)
+    change (qC X).d j k ((qC X).d i j c.val) = 0
+    exact congrArg (fun f : (qC X).X i ⟶ (qC X).X k =>
+      f c.val) ((qC X).d_comp_d i j k)
 
-def integralSmallChainInclusion (U : I → Set X) :
-    integralSmallChainComplex U ⟶ integralChains X where
+def qa (U : I → Set X) :
+    zF U ⟶ qC X where
   f n := by
-    letI : Module Int (integralSmallChains U n) := (integralSmallChains U n).module
-    exact ModuleCat.ofHom (integralSmallChains U n).subtype
+    letI : Module Int (qK U n) := (qK U n).module
+    exact ModuleCat.ofHom (qK U n).subtype
   comm' i j _ := by
     apply ModuleCat.hom_ext
     apply LinearMap.ext
@@ -419,7 +419,7 @@ def integralSmallChainInclusion (U : I → Set X) :
     rfl
 
 theorem integralSmallChainInclusion_mono (U : I → Set X) :
-    Mono (integralSmallChainInclusion U) := by
+    Mono (qa U) := by
   apply HomologicalComplex.mono_of_mono_f
   intro n
   apply (ModuleCat.mono_iff_injective _).mpr
@@ -452,51 +452,51 @@ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
   {I : Type v}
 
 theorem integralChainCoordinates_map (f : C(X, Y)) (n : Nat)
-    (c : (integralChains X).X n) :
-    integralChainCoordinates Y n ((integralChainsFunctor.map (TopCat.ofHom f)).f n c) =
-      Finsupp.mapDomain (fun s => f.comp s) (integralChainCoordinates X n c) := by
-  let EX := integralChainCoordinates X n
-  let EY := integralChainCoordinates Y n
-  let q := (integralChainsFunctor.map (TopCat.ofHom f)).f n
+    (c : (qC X).X n) :
+    qR Y n ((qP.map (TopCat.ofHom f)).f n c) =
+      Finsupp.mapDomain (fun s => f.comp s) (qR X n c) := by
+  let EX := qR X n
+  let EY := qR Y n
+  let q := (qP.map (TopCat.ofHom f)).f n
   have he : EY.toLinearMap.comp (q.hom.comp EX.symm.toLinearMap) =
       Finsupp.lmapDomain (ULift.{u} Int) Int (fun s => f.comp s) := by
     apply Finsupp.lhom_ext
     intro s a
-    have hs : EX.symm (Finsupp.single s a) = integralSingularGenerator s a := by
+    have hs : EX.symm (Finsupp.single s a) = qD s a := by
       apply EX.injective
       rw [EX.apply_symm_apply]
-      exact (integralChainCoordinates_generator s a).symm
+      exact (qf s a).symm
     change EY (q (EX.symm (Finsupp.single s a))) =
       Finsupp.mapDomain (fun s => f.comp s) (Finsupp.single s a)
     rw [hs]
-    have hq : q (integralSingularGenerator s a) = integralSingularGenerator (f.comp s) a :=
-      congrArg (fun k => k a) (integralSingularGenerator_map s f)
-    rw [hq, integralChainCoordinates_generator, Finsupp.mapDomain_single]
+    have hq : q (qD s a) = qD (f.comp s) a :=
+      congrArg (fun k => k a) (zZ s f)
+    rw [hq, qf, Finsupp.mapDomain_single]
   have hec := LinearMap.congr_fun he (EX c)
   change EY (q (EX.symm (EX c))) = Finsupp.mapDomain (fun s => f.comp s) (EX c) at hec
   simpa only [EX.symm_apply_apply] using hec
 
 theorem integralSingularGenerator_mem_small (U : I → Set X) {n : Nat}
-    (s : C(integralSimplex n, X)) (hs : IntegralSmallSimplex U s)
-    (a : ULift.{u} Int) : integralSingularGenerator s a ∈ integralSmallChains U n := by
+    (s : C(qG n, X)) (hs : zu U s)
+    (a : ULift.{u} Int) : qD s a ∈ qK U n := by
   have ha : a = a.down • (ULift.up 1 : ULift.{u} Int) := by
     apply ULift.ext
     simp
   rw [ha, map_zsmul]
-  apply (integralSmallChains U n).toAddSubgroup.zsmul_mem
+  apply (qK U n).toAddSubgroup.zsmul_mem
   exact Submodule.subset_span ⟨⟨s, hs⟩, rfl⟩
 
 theorem integralSmallChains_of_support (U : I → Set X) (n : Nat)
-    (c : (integralChains X).X n)
-    (hc : ∀ s ∈ (integralChainCoordinates X n c).support, IntegralSmallSimplex U s) :
-    c ∈ integralSmallChains U n := by
+    (c : (qC X).X n)
+    (hc : ∀ s ∈ (qR X n c).support, zu U s) :
+    c ∈ qK U n := by
   rw [integral_chain_finite_representation n c]
   apply Submodule.sum_mem
   intro s hs
   exact integralSingularGenerator_mem_small U s (hc s hs) _
 
 theorem integralSmallChains_eq_top_of_univ (U : I → Set X) (i : I)
-    (hi : U i = Set.univ) (n : Nat) : integralSmallChains U n = ⊤ := by
+    (hi : U i = Set.univ) (n : Nat) : qK U n = ⊤ := by
   apply top_unique
   intro c _
   apply integralSmallChains_of_support U n c
@@ -504,11 +504,11 @@ theorem integralSmallChains_eq_top_of_univ (U : I → Set X) (i : I)
   exact ⟨i, by rw [hi]; exact Set.subset_univ _⟩
 
 theorem integralSmallChainInclusion_isIso_of_univ (U : I → Set X) (i : I)
-    (hi : U i = Set.univ) : IsIso (integralSmallChainInclusion U) := by
-  have hdeg (n : Nat) : IsIso ((integralSmallChainInclusion U).f n) := by
-    let : Mono ((integralSmallChainInclusion U).f n) :=
+    (hi : U i = Set.univ) : IsIso (qa U) := by
+  have hdeg (n : Nat) : IsIso ((qa U).f n) := by
+    let : Mono ((qa U).f n) :=
       (ModuleCat.mono_iff_injective _).mpr (fun _ _ h => Subtype.ext h)
-    let : Epi ((integralSmallChainInclusion U).f n) :=
+    let : Epi ((qa U).f n) :=
       (ModuleCat.epi_iff_surjective _).mpr (by
         intro c
         refine ⟨⟨c, ?_⟩, rfl⟩
@@ -520,13 +520,13 @@ theorem integralSmallChainInclusion_isIso_of_univ (U : I → Set X) (i : I)
 
 theorem integralSubspaceChains_range_le_small (U : I → Set X) (A : Set X)
     (i : I) (hi : A ⊆ U i) (n : Nat) :
-    LinearMap.range ((integralSubspaceChains A).f n).hom ≤ integralSmallChains U n := by
+    LinearMap.range ((qB A).f n).hom ≤ qK U n := by
   rintro _ ⟨c, rfl⟩
   apply integralSmallChains_of_support
   intro s hs
   let v : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
   have hcoord := integralChainCoordinates_map v n c
-  change integralChainCoordinates X n ((integralSubspaceChains A).f n c) = _ at hcoord
+  change qR X n ((qB A).f n c) = _ at hcoord
   rw [hcoord] at hs
   obtain ⟨t, rfl⟩ := Finsupp.mem_range_of_mapDomain_ne_zero (Finsupp.mem_support_iff.mp hs)
   refine ⟨i, ?_⟩
@@ -534,11 +534,11 @@ theorem integralSubspaceChains_range_le_small (U : I → Set X) (A : Set X)
   exact hi (t z).property
 
 theorem integralSingularGenerator_mem_subspace (A : Set X) {n : Nat}
-    (s : C(integralSimplex n, X)) (hs : Set.range s ⊆ A) (a : ULift.{u} Int) :
-    integralSingularGenerator s a ∈ LinearMap.range ((integralSubspaceChains A).f n).hom := by
+    (s : C(qG n, X)) (hs : Set.range s ⊆ A) (a : ULift.{u} Int) :
+    qD s a ∈ LinearMap.range ((qB A).f n).hom := by
   classical
-  apply (integral_subspace_range_iff A n _).mpr
-  rw [integralChainCoordinates_generator]
+  apply (qu A n _).mpr
+  rw [qf]
   intro t ht
   have hts : t = s := by
     by_contra hne
@@ -546,11 +546,11 @@ theorem integralSingularGenerator_mem_subspace (A : Set X) {n : Nat}
   exact hts ▸ hs
 
 theorem integralSubspaceChains_range_inf (A B : Set X) (n : Nat) :
-    LinearMap.range ((integralSubspaceChains A).f n).hom ⊓
-        LinearMap.range ((integralSubspaceChains B).f n).hom =
-      LinearMap.range ((integralSubspaceChains (A ∩ B)).f n).hom := by
+    LinearMap.range ((qB A).f n).hom ⊓
+        LinearMap.range ((qB B).f n).hom =
+      LinearMap.range ((qB (A ∩ B)).f n).hom := by
   ext c
-  simp only [Submodule.mem_inf, integral_subspace_range_iff]
+  simp only [Submodule.mem_inf, qu]
   constructor
   · rintro ⟨hA, hB⟩ s hs x hx
     exact ⟨hA s hs hx, hB s hs hx⟩
@@ -558,40 +558,40 @@ theorem integralSubspaceChains_range_inf (A B : Set X) (n : Nat) :
     exact ⟨fun s hs x hx => (h s hs hx).1, fun s hs x hx => (h s hs hx).2⟩
 
 theorem integralSubspaceChains_range_preimage (A B : Set X) (n : Nat)
-    (c : (integralChains B).X n) :
-    (integralSubspaceChains B).f n c ∈ LinearMap.range ((integralSubspaceChains A).f n).hom ↔
+    (c : (qC B).X n) :
+    (qB B).f n c ∈ LinearMap.range ((qB A).f n).hom ↔
       c ∈ LinearMap.range
-        ((integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)).f n).hom := by
+        ((qB ((Subtype.val : B → X) ⁻¹' A)).f n).hom := by
   let v : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let g : C(integralSimplex n, B) → C(integralSimplex n, X) := fun s => v.comp s
+  let g : C(qG n, B) → C(qG n, X) := fun s => v.comp s
   have hg : Function.Injective g := by
     intro s t h
     ext z
-    exact congrArg (fun q : C(integralSimplex n, X) => q z) h
-  rw [integral_subspace_range_iff, integral_subspace_range_iff]
+    exact congrArg (fun q : C(qG n, X) => q z) h
+  rw [qu, qu]
   have hcoord := integralChainCoordinates_map v n c
-  change integralChainCoordinates X n ((integralSubspaceChains B).f n c) =
-    Finsupp.mapDomain g (integralChainCoordinates B n c) at hcoord
+  change qR X n ((qB B).f n c) =
+    Finsupp.mapDomain g (qR B n c) at hcoord
   rw [hcoord]
   constructor
   · intro h s hs x hx
-    have hmem : g s ∈ (Finsupp.mapDomain g (integralChainCoordinates B n c)).support := by
+    have hmem : g s ∈ (Finsupp.mapDomain g (qR B n c)).support := by
       rw [Finsupp.mem_support_iff, Finsupp.mapDomain_apply hg]
       exact Finsupp.mem_support_iff.mp hs
     obtain ⟨z, rfl⟩ := hx
     exact h (g s) hmem ⟨z, rfl⟩
   · intro h s hs x hx
     obtain ⟨t, rfl⟩ := Finsupp.mem_range_of_mapDomain_ne_zero (Finsupp.mem_support_iff.mp hs)
-    have ht : t ∈ (integralChainCoordinates B n c).support := by
+    have ht : t ∈ (qR B n c).support := by
       rw [Finsupp.mem_support_iff, Finsupp.mapDomain_apply hg] at hs
       exact Finsupp.mem_support_iff.mpr hs
     obtain ⟨z, rfl⟩ := hx
     exact h t ht ⟨z, rfl⟩
 
 theorem integralSmallChains_two_eq_sup (A B : Set X) (n : Nat) :
-    integralSmallChains (fun b : Bool => if b then A else B) n =
-      LinearMap.range ((integralSubspaceChains A).f n).hom ⊔
-        LinearMap.range ((integralSubspaceChains B).f n).hom := by
+    qK (fun b : Bool => if b then A else B) n =
+      LinearMap.range ((qB A).f n).hom ⊔
+        LinearMap.range ((qB B).f n).hom := by
   apply le_antisymm
   · apply Submodule.span_le.mpr
     rintro _ ⟨s, rfl⟩
@@ -626,67 +626,67 @@ universe u v w
 
 namespace Poincare.Topology
 
-abbrev integralOrderedChains (V : Type u) (k : Nat) :=
+abbrev qU (V : Type u) (k : Nat) :=
   (Fin k → V) →₀ Int
 
-def integralOrderedBoundary (V : Type u) (k : Nat) :
-    integralOrderedChains V (k + 1) →ₗ[Int] integralOrderedChains V k :=
+def qH (V : Type u) (k : Nat) :
+    qU V (k + 1) →ₗ[Int] qU V k :=
   ∑ i : Fin (k + 1), ((-1 : Int) ^ i.val) •
     Finsupp.lmapDomain Int Int (fun v : Fin (k + 1) → V => v ∘ i.succAbove)
 
-def integralOrderedCone {V : Type u} (k : Nat) (b : V) :
-    integralOrderedChains V k →ₗ[Int] integralOrderedChains V (k + 1) :=
+def qb {V : Type u} (k : Nat) (b : V) :
+    qU V k →ₗ[Int] qU V (k + 1) :=
   Finsupp.lmapDomain Int Int
     (fun v : Fin k → V => Fin.cons (α := fun _ : Fin (k + 1) => V) b v)
 
-def integralOrderedMap {V : Type u} {W : Type v} (k : Nat) (f : V → W) :
-    integralOrderedChains V k →ₗ[Int] integralOrderedChains W k :=
+def qY {V : Type u} {W : Type v} (k : Nat) (f : V → W) :
+    qU V k →ₗ[Int] qU W k :=
   Finsupp.lmapDomain Int Int (fun v : Fin k → V => f ∘ v)
 
-theorem integralOrderedBoundary_single {V : Type u} (k : Nat)
+theorem ql {V : Type u} (k : Nat)
     (v : Fin (k + 1) → V) (a : Int) :
-    integralOrderedBoundary V k (Finsupp.single v a) =
+    qH V k (Finsupp.single v a) =
       ∑ i : Fin (k + 1), ((-1 : Int) ^ i.val) •
         Finsupp.single (v ∘ i.succAbove) a := by
-  simp [integralOrderedBoundary, Finsupp.lmapDomain_apply]
+  simp [qH, Finsupp.lmapDomain_apply]
 
-theorem integralOrderedCone_single {V : Type u} (k : Nat) (b : V)
+theorem zD {V : Type u} (k : Nat) (b : V)
     (v : Fin k → V) (a : Int) :
-    integralOrderedCone k b (Finsupp.single v a) =
+    qb k b (Finsupp.single v a) =
       Finsupp.single (Fin.cons (α := fun _ : Fin (k + 1) => V) b v) a := by
-  simp [integralOrderedCone, Finsupp.lmapDomain_apply]
+  simp [qb, Finsupp.lmapDomain_apply]
 
-theorem integralOrderedMap_single {V : Type u} {W : Type v} (k : Nat)
+theorem qt {V : Type u} {W : Type v} (k : Nat)
     (f : V → W) (v : Fin k → V) (a : Int) :
-    integralOrderedMap k f (Finsupp.single v a) = Finsupp.single (f ∘ v) a := by
-  simp [integralOrderedMap, Finsupp.lmapDomain_apply]
+    qY k f (Finsupp.single v a) = Finsupp.single (f ∘ v) a := by
+  simp [qY, Finsupp.lmapDomain_apply]
 
 theorem integralOrderedBoundary_cone_zero {V : Type u} (b : V)
-    (c : integralOrderedChains V 0) :
-    integralOrderedBoundary V 0 (integralOrderedCone 0 b c) = c := by
-  have h : (integralOrderedBoundary V 0).comp (integralOrderedCone 0 b) =
+    (c : qU V 0) :
+    qH V 0 (qb 0 b c) = c := by
+  have h : (qH V 0).comp (qb 0 b) =
       LinearMap.id := by
     apply Finsupp.lhom_ext
     intro v a
-    change integralOrderedBoundary V 0 (integralOrderedCone 0 b (Finsupp.single v a)) =
+    change qH V 0 (qb 0 b (Finsupp.single v a)) =
       Finsupp.single v a
-    rw [integralOrderedCone_single, integralOrderedBoundary_single, Fin.sum_univ_one]
+    rw [zD, ql, Fin.sum_univ_one]
     simp only [Fin.val_zero, pow_zero, one_smul]
     exact congrArg (fun t : Fin 0 → V => Finsupp.single t a) (Subsingleton.elim _ _)
   exact LinearMap.congr_fun h c
 
-theorem integralOrderedBoundary_cone_succ {V : Type u} (k : Nat) (b : V)
-    (c : integralOrderedChains V (k + 1)) :
-    integralOrderedBoundary V (k + 1) (integralOrderedCone (k + 1) b c) =
-      c - integralOrderedCone k b (integralOrderedBoundary V k c) := by
-  have h : (integralOrderedBoundary V (k + 1)).comp (integralOrderedCone (k + 1) b) =
-      LinearMap.id - (integralOrderedCone k b).comp (integralOrderedBoundary V k) := by
+theorem zC {V : Type u} (k : Nat) (b : V)
+    (c : qU V (k + 1)) :
+    qH V (k + 1) (qb (k + 1) b c) =
+      c - qb k b (qH V k c) := by
+  have h : (qH V (k + 1)).comp (qb (k + 1) b) =
+      LinearMap.id - (qb k b).comp (qH V k) := by
     apply Finsupp.lhom_ext
     intro v a
-    change integralOrderedBoundary V (k + 1)
-        (integralOrderedCone (k + 1) b (Finsupp.single v a)) =
-      Finsupp.single v a - integralOrderedCone k b
-        (integralOrderedBoundary V k (Finsupp.single v a))
+    change qH V (k + 1)
+        (qb (k + 1) b (Finsupp.single v a)) =
+      Finsupp.single v a - qb k b
+        (qH V k (Finsupp.single v a))
     have hzero :
         Fin.cons (α := fun _ : Fin (k + 2) => V) b v ∘
           (0 : Fin (k + 2)).succAbove = v := by
@@ -695,71 +695,71 @@ theorem integralOrderedBoundary_cone_succ {V : Type u} (k : Nat) (b : V)
     have hremove (i : Fin (k + 1)) : i.removeNth v = v ∘ i.succAbove := by
       funext j
       rfl
-    rw [integralOrderedCone_single, integralOrderedBoundary_single,
-      integralOrderedBoundary_single, map_sum, Fin.sum_univ_succ]
+    rw [zD, ql,
+      ql, map_sum, Fin.sum_univ_succ]
     simp only [Fin.val_zero, pow_zero, one_smul, hzero, Fin.val_succ, pow_succ,
-      mul_neg, mul_one, neg_smul, map_smul, integralOrderedCone_single,
+      mul_neg, mul_one, neg_smul, map_smul, zD,
       Fin.cons_comp_succ_succAbove, hremove, ← Finset.sum_neg_distrib,
       sub_eq_add_neg]
   exact LinearMap.congr_fun h c
 
 theorem integralOrderedBoundary_boundary {V : Type u} (k : Nat)
-    (c : integralOrderedChains V (k + 2)) :
-    integralOrderedBoundary V k (integralOrderedBoundary V (k + 1) c) = 0 := by
+    (c : qU V (k + 2)) :
+    qH V k (qH V (k + 1) c) = 0 := by
   induction k with
   | zero =>
-      have h : (integralOrderedBoundary V 0).comp (integralOrderedBoundary V 1) = 0 := by
+      have h : (qH V 0).comp (qH V 1) = 0 := by
         apply Finsupp.lhom_ext
         intro v a
-        change integralOrderedBoundary V 0
-          (integralOrderedBoundary V 1 (Finsupp.single v a)) = 0
+        change qH V 0
+          (qH V 1 (Finsupp.single v a)) = 0
         have hv : Finsupp.single v a =
-            integralOrderedCone 1 (v 0) (Finsupp.single (Fin.tail v) a) := by
-          rw [integralOrderedCone_single, Fin.cons_self_tail]
-        rw [hv, integralOrderedBoundary_cone_succ, map_sub,
+            qb 1 (v 0) (Finsupp.single (Fin.tail v) a) := by
+          rw [zD, Fin.cons_self_tail]
+        rw [hv, zC, map_sub,
           integralOrderedBoundary_cone_zero, sub_self]
       exact LinearMap.congr_fun h c
   | succ k ih =>
-      have h : (integralOrderedBoundary V (k + 1)).comp
-          (integralOrderedBoundary V (k + 2)) = 0 := by
+      have h : (qH V (k + 1)).comp
+          (qH V (k + 2)) = 0 := by
         apply Finsupp.lhom_ext
         intro v a
-        change integralOrderedBoundary V (k + 1)
-          (integralOrderedBoundary V (k + 2) (Finsupp.single v a)) = 0
+        change qH V (k + 1)
+          (qH V (k + 2) (Finsupp.single v a)) = 0
         have hv : Finsupp.single v a =
-            integralOrderedCone (k + 2) (v 0) (Finsupp.single (Fin.tail v) a) := by
-          rw [integralOrderedCone_single, Fin.cons_self_tail]
-        rw [hv, integralOrderedBoundary_cone_succ, map_sub,
-          integralOrderedBoundary_cone_succ, ih, map_zero, sub_zero, sub_self]
+            qb (k + 2) (v 0) (Finsupp.single (Fin.tail v) a) := by
+          rw [zD, Fin.cons_self_tail]
+        rw [hv, zC, map_sub,
+          zC, ih, map_zero, sub_zero, sub_self]
       exact LinearMap.congr_fun h c
 
 theorem integralOrderedMap_boundary {V : Type u} {W : Type v} (k : Nat)
-    (f : V → W) (c : integralOrderedChains V (k + 1)) :
-    integralOrderedMap k f (integralOrderedBoundary V k c) =
-      integralOrderedBoundary W k (integralOrderedMap (k + 1) f c) := by
-  have h : (integralOrderedMap k f).comp (integralOrderedBoundary V k) =
-      (integralOrderedBoundary W k).comp (integralOrderedMap (k + 1) f) := by
+    (f : V → W) (c : qU V (k + 1)) :
+    qY k f (qH V k c) =
+      qH W k (qY (k + 1) f c) := by
+  have h : (qY k f).comp (qH V k) =
+      (qH W k).comp (qY (k + 1) f) := by
     apply Finsupp.lhom_ext
     intro v a
-    change integralOrderedMap k f (integralOrderedBoundary V k (Finsupp.single v a)) =
-      integralOrderedBoundary W k (integralOrderedMap (k + 1) f (Finsupp.single v a))
-    rw [integralOrderedBoundary_single, map_sum, integralOrderedMap_single,
-      integralOrderedBoundary_single]
-    simp only [map_smul, integralOrderedMap_single, Function.comp_assoc]
+    change qY k f (qH V k (Finsupp.single v a)) =
+      qH W k (qY (k + 1) f (Finsupp.single v a))
+    rw [ql, map_sum, qt,
+      ql]
+    simp only [map_smul, qt, Function.comp_assoc]
   exact LinearMap.congr_fun h c
 
 theorem integralOrderedMap_cone {V : Type u} {W : Type v} (k : Nat)
-    (f : V → W) (b : V) (c : integralOrderedChains V k) :
-    integralOrderedMap (k + 1) f (integralOrderedCone k b c) =
-      integralOrderedCone k (f b) (integralOrderedMap k f c) := by
-  have h : (integralOrderedMap (k + 1) f).comp (integralOrderedCone k b) =
-      (integralOrderedCone k (f b)).comp (integralOrderedMap k f) := by
+    (f : V → W) (b : V) (c : qU V k) :
+    qY (k + 1) f (qb k b c) =
+      qb k (f b) (qY k f c) := by
+  have h : (qY (k + 1) f).comp (qb k b) =
+      (qb k (f b)).comp (qY k f) := by
     apply Finsupp.lhom_ext
     intro v a
-    change integralOrderedMap (k + 1) f (integralOrderedCone k b (Finsupp.single v a)) =
-      integralOrderedCone k (f b) (integralOrderedMap k f (Finsupp.single v a))
-    rw [integralOrderedCone_single, integralOrderedMap_single,
-      integralOrderedMap_single, integralOrderedCone_single]
+    change qY (k + 1) f (qb k b (Finsupp.single v a)) =
+      qb k (f b) (qY k f (Finsupp.single v a))
+    rw [zD, qt,
+      qt, zD]
     apply congrArg (fun t : Fin (k + 1) → W => Finsupp.single t a)
     funext i
     exact Fin.cases rfl (fun _ => rfl) i
@@ -786,67 +786,67 @@ universe u v
 
 namespace Poincare.Topology
 
-def integralOrderedSubdivision {V : Type u}
+def qI {V : Type u}
     (b : ∀ n : Nat, (Fin (n + 1) → V) → V) (k : Nat) :
-    integralOrderedChains V k →ₗ[Int] integralOrderedChains V k :=
-  Nat.rec (motive := fun k => integralOrderedChains V k →ₗ[Int] integralOrderedChains V k)
+    qU V k →ₗ[Int] qU V k :=
+  Nat.rec (motive := fun k => qU V k →ₗ[Int] qU V k)
     LinearMap.id
     (fun k S => Finsupp.lsum Int (fun v : Fin (k + 1) → V =>
       (LinearMap.id : Int →ₗ[Int] Int).smulRight
-        (integralOrderedCone k (b k v)
-          (S (integralOrderedBoundary V k (Finsupp.single v 1)))))) k
+        (qb k (b k v)
+          (S (qH V k (Finsupp.single v 1)))))) k
 
-def integralOrderedPrism {V : Type u}
+def qX {V : Type u}
     (b : ∀ n : Nat, (Fin (n + 1) → V) → V) (k : Nat) :
-    integralOrderedChains V k →ₗ[Int] integralOrderedChains V (k + 1) :=
+    qU V k →ₗ[Int] qU V (k + 1) :=
   Nat.rec (motive := fun k =>
-      integralOrderedChains V k →ₗ[Int] integralOrderedChains V (k + 1))
+      qU V k →ₗ[Int] qU V (k + 1))
     0
     (fun k T => Finsupp.lsum Int (fun v : Fin (k + 1) → V =>
       (LinearMap.id : Int →ₗ[Int] Int).smulRight
-        (integralOrderedCone (k + 1) (b k v)
+        (qb (k + 1) (b k v)
           (Finsupp.single v 1 -
-            integralOrderedSubdivision b (k + 1) (Finsupp.single v 1) -
-            T (integralOrderedBoundary V k (Finsupp.single v 1)))))) k
+            qI b (k + 1) (Finsupp.single v 1) -
+            T (qH V k (Finsupp.single v 1)))))) k
 
 variable {V : Type u}
 variable (b : ∀ n : Nat, (Fin (n + 1) → V) → V)
 
 theorem integralOrderedSubdivision_zero :
-    integralOrderedSubdivision b 0 = LinearMap.id := rfl
+    qI b 0 = LinearMap.id := rfl
 
-theorem integralOrderedSubdivision_single_succ (k : Nat)
+theorem qs (k : Nat)
     (v : Fin (k + 1) → V) :
-    integralOrderedSubdivision b (k + 1) (Finsupp.single v 1) =
-      integralOrderedCone k (b k v)
-        (integralOrderedSubdivision b k
-          (integralOrderedBoundary V k (Finsupp.single v 1))) := by
-  simp [integralOrderedSubdivision, Finsupp.lsum_single, LinearMap.smulRight_apply]
+    qI b (k + 1) (Finsupp.single v 1) =
+      qb k (b k v)
+        (qI b k
+          (qH V k (Finsupp.single v 1))) := by
+  simp [qI, Finsupp.lsum_single, LinearMap.smulRight_apply]
 
-theorem integralOrderedPrism_zero : integralOrderedPrism b 0 = 0 := rfl
+theorem integralOrderedPrism_zero : qX b 0 = 0 := rfl
 
-theorem integralOrderedPrism_single_succ (k : Nat)
+theorem zO (k : Nat)
     (v : Fin (k + 1) → V) :
-    integralOrderedPrism b (k + 1) (Finsupp.single v 1) =
-      integralOrderedCone (k + 1) (b k v)
+    qX b (k + 1) (Finsupp.single v 1) =
+      qb (k + 1) (b k v)
         (Finsupp.single v 1 -
-          integralOrderedSubdivision b (k + 1) (Finsupp.single v 1) -
-          integralOrderedPrism b k
-            (integralOrderedBoundary V k (Finsupp.single v 1))) := by
-  simp [integralOrderedPrism, Finsupp.lsum_single, LinearMap.smulRight_apply]
+          qI b (k + 1) (Finsupp.single v 1) -
+          qX b k
+            (qH V k (Finsupp.single v 1))) := by
+  simp [qX, Finsupp.lsum_single, LinearMap.smulRight_apply]
 
 theorem integralOrderedSubdivision_one
     (hb : ∀ v : Fin 1 → V, b 0 v = v 0) :
-    integralOrderedSubdivision b 1 = LinearMap.id := by
+    qI b 1 = LinearMap.id := by
   apply Finsupp.lhom_ext'
   intro v
   apply LinearMap.ext_ring
-  change integralOrderedSubdivision b 1 (Finsupp.single v 1) = Finsupp.single v 1
-  rw [integralOrderedSubdivision_single_succ, integralOrderedSubdivision_zero]
-  change integralOrderedCone 0 (b 0 v)
-    (integralOrderedBoundary V 0 (Finsupp.single v 1)) = Finsupp.single v 1
-  rw [integralOrderedBoundary_single, Fin.sum_univ_one]
-  simp only [Fin.val_zero, pow_zero, one_smul, integralOrderedCone_single, hb]
+  change qI b 1 (Finsupp.single v 1) = Finsupp.single v 1
+  rw [qs, integralOrderedSubdivision_zero]
+  change qb 0 (b 0 v)
+    (qH V 0 (Finsupp.single v 1)) = Finsupp.single v 1
+  rw [ql, Fin.sum_univ_one]
+  simp only [Fin.val_zero, pow_zero, one_smul, zD, hb]
   apply congrArg (fun t : Fin 1 → V => Finsupp.single t (1 : Int))
   funext i
   have hi : i = 0 := Fin.eq_zero i
@@ -855,161 +855,161 @@ theorem integralOrderedSubdivision_one
 
 theorem integralOrderedPrism_one
     (hb : ∀ v : Fin 1 → V, b 0 v = v 0) :
-    integralOrderedPrism b 1 = 0 := by
+    qX b 1 = 0 := by
   apply Finsupp.lhom_ext'
   intro v
   apply LinearMap.ext_ring
-  change integralOrderedPrism b 1 (Finsupp.single v 1) = 0
-  rw [integralOrderedPrism_single_succ, integralOrderedSubdivision_one b hb,
+  change qX b 1 (Finsupp.single v 1) = 0
+  rw [zO, integralOrderedSubdivision_one b hb,
     integralOrderedPrism_zero]
   simp
 
-theorem integralOrderedSubdivision_boundary (k : Nat)
-    (c : integralOrderedChains V (k + 1)) :
-    integralOrderedBoundary V k (integralOrderedSubdivision b (k + 1) c) =
-      integralOrderedSubdivision b k (integralOrderedBoundary V k c) := by
+theorem zk (k : Nat)
+    (c : qU V (k + 1)) :
+    qH V k (qI b (k + 1) c) =
+      qI b k (qH V k c) := by
   induction k with
   | zero =>
-      have h : (integralOrderedBoundary V 0).comp (integralOrderedSubdivision b 1) =
-          (integralOrderedSubdivision b 0).comp (integralOrderedBoundary V 0) := by
+      have h : (qH V 0).comp (qI b 1) =
+          (qI b 0).comp (qH V 0) := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedBoundary V 0
-          (integralOrderedSubdivision b 1 (Finsupp.single v 1)) =
-            integralOrderedSubdivision b 0
-              (integralOrderedBoundary V 0 (Finsupp.single v 1))
-        rw [integralOrderedSubdivision_single_succ, integralOrderedBoundary_cone_zero]
+        change qH V 0
+          (qI b 1 (Finsupp.single v 1)) =
+            qI b 0
+              (qH V 0 (Finsupp.single v 1))
+        rw [qs, integralOrderedBoundary_cone_zero]
       exact LinearMap.congr_fun h c
   | succ k ih =>
-      have h : (integralOrderedBoundary V (k + 1)).comp
-          (integralOrderedSubdivision b (k + 2)) =
-          (integralOrderedSubdivision b (k + 1)).comp
-            (integralOrderedBoundary V (k + 1)) := by
+      have h : (qH V (k + 1)).comp
+          (qI b (k + 2)) =
+          (qI b (k + 1)).comp
+            (qH V (k + 1)) := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedBoundary V (k + 1)
-          (integralOrderedSubdivision b (k + 2) (Finsupp.single v 1)) =
-            integralOrderedSubdivision b (k + 1)
-              (integralOrderedBoundary V (k + 1) (Finsupp.single v 1))
-        rw [integralOrderedSubdivision_single_succ, integralOrderedBoundary_cone_succ,
+        change qH V (k + 1)
+          (qI b (k + 2) (Finsupp.single v 1)) =
+            qI b (k + 1)
+              (qH V (k + 1) (Finsupp.single v 1))
+        rw [qs, zC,
           ih, integralOrderedBoundary_boundary, map_zero, map_zero, sub_zero]
       exact LinearMap.congr_fun h c
 
 theorem integralOrderedPrism_boundary (k : Nat)
-    (c : integralOrderedChains V (k + 1)) :
-    integralOrderedBoundary V (k + 1) (integralOrderedPrism b (k + 1) c) +
-      integralOrderedPrism b k (integralOrderedBoundary V k c) =
-        c - integralOrderedSubdivision b (k + 1) c := by
+    (c : qU V (k + 1)) :
+    qH V (k + 1) (qX b (k + 1) c) +
+      qX b k (qH V k c) =
+        c - qI b (k + 1) c := by
   induction k with
   | zero =>
-      have h : (integralOrderedBoundary V 1).comp (integralOrderedPrism b 1) +
-          (integralOrderedPrism b 0).comp (integralOrderedBoundary V 0) =
-          LinearMap.id - integralOrderedSubdivision b 1 := by
+      have h : (qH V 1).comp (qX b 1) +
+          (qX b 0).comp (qH V 0) =
+          LinearMap.id - qI b 1 := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedBoundary V 1
-            (integralOrderedPrism b 1 (Finsupp.single v 1)) +
-          integralOrderedPrism b 0 (integralOrderedBoundary V 0 (Finsupp.single v 1)) =
-            Finsupp.single v 1 - integralOrderedSubdivision b 1 (Finsupp.single v 1)
-        rw [integralOrderedPrism_single_succ, integralOrderedPrism_zero]
+        change qH V 1
+            (qX b 1 (Finsupp.single v 1)) +
+          qX b 0 (qH V 0 (Finsupp.single v 1)) =
+            Finsupp.single v 1 - qI b 1 (Finsupp.single v 1)
+        rw [zO, integralOrderedPrism_zero]
         simp only [LinearMap.zero_apply, sub_zero, add_zero]
-        have hz : integralOrderedBoundary V 0
-            (Finsupp.single v 1 - integralOrderedSubdivision b 1 (Finsupp.single v 1)) =
+        have hz : qH V 0
+            (Finsupp.single v 1 - qI b 1 (Finsupp.single v 1)) =
             0 := by
-          rw [map_sub, integralOrderedSubdivision_boundary, integralOrderedSubdivision_zero]
+          rw [map_sub, zk, integralOrderedSubdivision_zero]
           exact sub_self _
-        rw [integralOrderedBoundary_cone_succ, hz, map_zero, sub_zero]
+        rw [zC, hz, map_zero, sub_zero]
       exact LinearMap.congr_fun h c
   | succ k ih =>
-      have h : (integralOrderedBoundary V (k + 2)).comp
-          (integralOrderedPrism b (k + 2)) +
-          (integralOrderedPrism b (k + 1)).comp (integralOrderedBoundary V (k + 1)) =
-          LinearMap.id - integralOrderedSubdivision b (k + 2) := by
+      have h : (qH V (k + 2)).comp
+          (qX b (k + 2)) +
+          (qX b (k + 1)).comp (qH V (k + 1)) =
+          LinearMap.id - qI b (k + 2) := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedBoundary V (k + 2)
-            (integralOrderedPrism b (k + 2) (Finsupp.single v 1)) +
-          integralOrderedPrism b (k + 1)
-            (integralOrderedBoundary V (k + 1) (Finsupp.single v 1)) =
-          Finsupp.single v 1 - integralOrderedSubdivision b (k + 2) (Finsupp.single v 1)
-        have ht := ih (integralOrderedBoundary V (k + 1) (Finsupp.single v 1))
+        change qH V (k + 2)
+            (qX b (k + 2) (Finsupp.single v 1)) +
+          qX b (k + 1)
+            (qH V (k + 1) (Finsupp.single v 1)) =
+          Finsupp.single v 1 - qI b (k + 2) (Finsupp.single v 1)
+        have ht := ih (qH V (k + 1) (Finsupp.single v 1))
         rw [integralOrderedBoundary_boundary, map_zero, add_zero] at ht
-        have hz : integralOrderedBoundary V (k + 1)
-            (Finsupp.single v 1 - integralOrderedSubdivision b (k + 2) (Finsupp.single v 1) -
-              integralOrderedPrism b (k + 1)
-                (integralOrderedBoundary V (k + 1) (Finsupp.single v 1))) = 0 := by
-          rw [map_sub, map_sub, integralOrderedSubdivision_boundary, ht, sub_self]
-        rw [integralOrderedPrism_single_succ, integralOrderedBoundary_cone_succ,
+        have hz : qH V (k + 1)
+            (Finsupp.single v 1 - qI b (k + 2) (Finsupp.single v 1) -
+              qX b (k + 1)
+                (qH V (k + 1) (Finsupp.single v 1))) = 0 := by
+          rw [map_sub, map_sub, zk, ht, sub_self]
+        rw [zO, zC,
           hz, map_zero, sub_zero, sub_add_cancel]
       exact LinearMap.congr_fun h c
 
 theorem integralOrderedSubdivision_map {W : Type v}
     (bW : ∀ n : Nat, (Fin (n + 1) → W) → W) (f : V → W)
     (hb : ∀ (n : Nat) (v : Fin (n + 1) → V), f (b n v) = bW n (f ∘ v))
-    (k : Nat) (c : integralOrderedChains V k) :
-    integralOrderedMap k f (integralOrderedSubdivision b k c) =
-      integralOrderedSubdivision bW k (integralOrderedMap k f c) := by
+    (k : Nat) (c : qU V k) :
+    qY k f (qI b k c) =
+      qI bW k (qY k f c) := by
   induction k with
   | zero => rfl
   | succ k ih =>
-      have h : (integralOrderedMap (k + 1) f).comp (integralOrderedSubdivision b (k + 1)) =
-          (integralOrderedSubdivision bW (k + 1)).comp (integralOrderedMap (k + 1) f) := by
+      have h : (qY (k + 1) f).comp (qI b (k + 1)) =
+          (qI bW (k + 1)).comp (qY (k + 1) f) := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedMap (k + 1) f
-            (integralOrderedSubdivision b (k + 1) (Finsupp.single v 1)) =
-          integralOrderedSubdivision bW (k + 1)
-            (integralOrderedMap (k + 1) f (Finsupp.single v 1))
-        rw [integralOrderedSubdivision_single_succ, integralOrderedMap_cone, ih,
-          integralOrderedMap_boundary, integralOrderedMap_single,
-          integralOrderedSubdivision_single_succ, hb]
+        change qY (k + 1) f
+            (qI b (k + 1) (Finsupp.single v 1)) =
+          qI bW (k + 1)
+            (qY (k + 1) f (Finsupp.single v 1))
+        rw [qs, integralOrderedMap_cone, ih,
+          integralOrderedMap_boundary, qt,
+          qs, hb]
       exact LinearMap.congr_fun h c
 
 theorem integralOrderedPrism_map {W : Type v}
     (bW : ∀ n : Nat, (Fin (n + 1) → W) → W) (f : V → W)
     (hb : ∀ (n : Nat) (v : Fin (n + 1) → V), f (b n v) = bW n (f ∘ v))
-    (k : Nat) (c : integralOrderedChains V k) :
-    integralOrderedMap (k + 1) f (integralOrderedPrism b k c) =
-      integralOrderedPrism bW k (integralOrderedMap k f c) := by
+    (k : Nat) (c : qU V k) :
+    qY (k + 1) f (qX b k c) =
+      qX bW k (qY k f c) := by
   induction k with
   | zero => simp only [integralOrderedPrism_zero, LinearMap.zero_apply, map_zero]
   | succ k ih =>
-      have h : (integralOrderedMap (k + 2) f).comp (integralOrderedPrism b (k + 1)) =
-          (integralOrderedPrism bW (k + 1)).comp (integralOrderedMap (k + 1) f) := by
+      have h : (qY (k + 2) f).comp (qX b (k + 1)) =
+          (qX bW (k + 1)).comp (qY (k + 1) f) := by
         apply Finsupp.lhom_ext'
         intro v
         apply LinearMap.ext_ring
-        change integralOrderedMap (k + 2) f
-            (integralOrderedPrism b (k + 1) (Finsupp.single v 1)) =
-          integralOrderedPrism bW (k + 1)
-            (integralOrderedMap (k + 1) f (Finsupp.single v 1))
-        rw [integralOrderedPrism_single_succ, integralOrderedMap_cone,
-          (integralOrderedMap (k + 1) f).map_sub,
-          (integralOrderedMap (k + 1) f).map_sub,
-          integralOrderedMap_single, integralOrderedSubdivision_map b bW f hb,
-          ih, integralOrderedMap_boundary, integralOrderedMap_single,
-          integralOrderedPrism_single_succ, hb]
+        change qY (k + 2) f
+            (qX b (k + 1) (Finsupp.single v 1)) =
+          qX bW (k + 1)
+            (qY (k + 1) f (Finsupp.single v 1))
+        rw [zO, integralOrderedMap_cone,
+          (qY (k + 1) f).map_sub,
+          (qY (k + 1) f).map_sub,
+          qt, integralOrderedSubdivision_map b bW f hb,
+          ih, integralOrderedMap_boundary, qt,
+          zO, hb]
       exact LinearMap.congr_fun h c
 
 theorem integralOrderedSubdivision_support (A : Set V)
     (hA : ∀ (n : Nat) (v : Fin (n + 1) → V), Set.range v ⊆ A → b n v ∈ A)
-    (k : Nat) (c : integralOrderedChains V k)
+    (k : Nat) (c : qU V k)
     (hc : ∀ v ∈ c.support, Set.range v ⊆ A) :
-    ∀ v ∈ (integralOrderedSubdivision b k c).support, Set.range v ⊆ A := by
+    ∀ v ∈ (qI b k c).support, Set.range v ⊆ A := by
   classical
   induction k with
   | zero => exact hc
   | succ k ih =>
       have hfaces (v : Fin (k + 1) → V) (hv : Set.range v ⊆ A) :
-          ∀ w ∈ (integralOrderedBoundary V k (Finsupp.single v 1)).support,
+          ∀ w ∈ (qH V k (Finsupp.single v 1)).support,
             Set.range w ⊆ A := by
         intro w hw
-        rw [integralOrderedBoundary_single] at hw
+        rw [ql] at hw
         obtain ⟨i, _, hwi⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hw)
         have heq : w = v ∘ i.succAbove :=
           ((Finsupp.mem_support_single _ _ _).mp (Finsupp.support_smul hwi)).1
@@ -1017,15 +1017,15 @@ theorem integralOrderedSubdivision_support (A : Set V)
         rintro _ ⟨j, rfl⟩
         exact hv ⟨i.succAbove j, rfl⟩
       intro w hw
-      change w ∈ (c.sum (fun v a => a • integralOrderedCone k (b k v)
-        (integralOrderedSubdivision b k
-          (integralOrderedBoundary V k (Finsupp.single v 1))))).support at hw
+      change w ∈ (c.sum (fun v a => a • qb k (b k v)
+        (qI b k
+          (qH V k (Finsupp.single v 1))))).support at hw
       obtain ⟨v, hvc, hw⟩ := Finset.mem_biUnion.mp (Finsupp.support_sum hw)
       have hwcone := Finsupp.support_smul hw
       change w ∈ (Finsupp.mapDomain
         (fun t : Fin k → V => Fin.cons (α := fun _ : Fin (k + 1) => V) (b k v) t)
-        (integralOrderedSubdivision b k
-          (integralOrderedBoundary V k (Finsupp.single v 1)))).support at hwcone
+        (qI b k
+          (qH V k (Finsupp.single v 1)))).support at hwcone
       obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hwcone)
       have htA : Set.range t ⊆ A :=
         ih _ (hfaces v (hc v hvc)) t ht
@@ -1053,11 +1053,11 @@ open scoped BigOperators
 
 namespace Poincare.Topology
 
-def integralSimplexVertices (n : Nat) : Fin (n + 1) → integralSimplex n :=
+def qS (n : Nat) : Fin (n + 1) → qG n :=
   fun i => stdSimplex.vertex (S := Real) i
 
-def integralSimplexBarycenter (d n : Nat)
-    (v : Fin (n + 1) → integralSimplex d) : integralSimplex d := by
+def qJ (d n : Nat)
+    (v : Fin (n + 1) → qG d) : qG d := by
   refine ⟨((n + 1 : Real)⁻¹) • ∑ i, (v i).val, ?_⟩
   rw [Finset.smul_sum]
   apply (convex_stdSimplex Real (Fin (d + 1))).sum_mem
@@ -1070,9 +1070,9 @@ def integralSimplexBarycenter (d n : Nat)
   · intro i _
     exact (v i).property
 
-def integralSimplexAffine {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) :
-    C(integralSimplex n, integralSimplex d) where
+def qN {d n : Nat}
+    (v : Fin (n + 1) → qG d) :
+    C(qG n, qG d) where
   toFun x := ⟨∑ i, x.val i • (v i).val,
     (convex_stdSimplex Real (Fin (d + 1))).sum_mem
       (fun i _ => x.property.1 i) x.property.2 (fun i _ => (v i).property)⟩
@@ -1080,71 +1080,71 @@ def integralSimplexAffine {d n : Nat}
     (continuous_finsetSum Finset.univ (fun i _ =>
       ((continuous_apply i).comp continuous_subtype_val).smul continuous_const)) _
 
-theorem integralSimplexBarycenter_val (d n : Nat)
-    (v : Fin (n + 1) → integralSimplex d) :
-    (integralSimplexBarycenter d n v).val =
+theorem zh (d n : Nat)
+    (v : Fin (n + 1) → qG d) :
+    (qJ d n v).val =
       ((n + 1 : Real)⁻¹) • ∑ i, (v i).val := rfl
 
-theorem integralSimplexBarycenter_one (d : Nat) (v : Fin 1 → integralSimplex d) :
-    integralSimplexBarycenter d 0 v = v 0 := by
+theorem integralSimplexBarycenter_one (d : Nat) (v : Fin 1 → qG d) :
+    qJ d 0 v = v 0 := by
   apply Subtype.ext
-  simp [integralSimplexBarycenter_val]
+  simp [zh]
 
-theorem integralSimplexAffine_apply {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) (x : integralSimplex n) :
-    (integralSimplexAffine v x).val = ∑ i, x.val i • (v i).val := rfl
+theorem zv {d n : Nat}
+    (v : Fin (n + 1) → qG d) (x : qG n) :
+    (qN v x).val = ∑ i, x.val i • (v i).val := rfl
 
-theorem integralSimplexAffine_vertex {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) (i : Fin (n + 1)) :
-    integralSimplexAffine v (integralSimplexVertices n i) = v i := by
+theorem zo {d n : Nat}
+    (v : Fin (n + 1) → qG d) (i : Fin (n + 1)) :
+    qN v (qS n i) = v i := by
   apply Subtype.ext
   funext j
-  simp [integralSimplexAffine, integralSimplexVertices, stdSimplex.vertex,
+  simp [qN, qS, stdSimplex.vertex,
     Pi.single_apply]
 
-theorem integralSimplexAffine_vertices (n : Nat) :
-    integralSimplexAffine (integralSimplexVertices n) = ContinuousMap.id _ := by
+theorem zV (n : Nat) :
+    qN (qS n) = ContinuousMap.id _ := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
   funext j
-  simp [integralSimplexAffine, integralSimplexVertices, stdSimplex.vertex,
+  simp [qN, qS, stdSimplex.vertex,
     Pi.single_apply]
 
 theorem integralSimplexAffine_comp {d n k : Nat}
-    (v : Fin (n + 1) → integralSimplex d)
-    (w : Fin (k + 1) → integralSimplex n) :
-    (integralSimplexAffine v).comp (integralSimplexAffine w) =
-      integralSimplexAffine (fun i => integralSimplexAffine v (w i)) := by
+    (v : Fin (n + 1) → qG d)
+    (w : Fin (k + 1) → qG n) :
+    (qN v).comp (qN w) =
+      qN (fun i => qN v (w i)) := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
-  simp only [ContinuousMap.comp_apply, integralSimplexAffine_apply]
+  simp only [ContinuousMap.comp_apply, zv]
   funext j
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul,
     Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
 theorem integralSimplexAffine_barycenter {d n k : Nat}
-    (v : Fin (n + 1) → integralSimplex d)
-    (w : Fin (k + 1) → integralSimplex n) :
-    integralSimplexAffine v (integralSimplexBarycenter n k w) =
-      integralSimplexBarycenter d k (fun i => integralSimplexAffine v (w i)) := by
+    (v : Fin (n + 1) → qG d)
+    (w : Fin (k + 1) → qG n) :
+    qN v (qJ n k w) =
+      qJ d k (fun i => qN v (w i)) := by
   apply Subtype.ext
-  simp only [integralSimplexAffine_apply, integralSimplexBarycenter_val]
+  simp only [zv, zh]
   funext j
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul,
     Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
 theorem integralSimplexAffine_face {d n : Nat}
-    (v : Fin (n + 2) → integralSimplex d) (i : Fin (n + 2)) :
-    (integralSimplexAffine v).comp (integralSimplexFace n i) =
-      integralSimplexAffine (v ∘ i.succAbove) := by
+    (v : Fin (n + 2) → qG d) (i : Fin (n + 2)) :
+    (qN v).comp (qo n i) =
+      qN (v ∘ i.succAbove) := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
-  simp only [ContinuousMap.comp_apply, integralSimplexAffine_apply]
+  simp only [ContinuousMap.comp_apply, zv]
   funext j
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   change (∑ k : Fin (n + 2),
@@ -1158,17 +1158,17 @@ theorem integralSimplexAffine_face {d n : Nat}
   simp
 
 theorem integralSimplexBarycenter_dist_le {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) (D : Real) (hD : 0 ≤ D)
+    (v : Fin (n + 1) → qG d) (D : Real) (hD : 0 ≤ D)
     (hv : ∀ i j, dist (v i) (v j) ≤ D)
-    (z : integralSimplex d)
+    (z : qG d)
     (hz : z.val ∈ convexHull Real (Set.range (fun i => (v i).val))) :
-    dist (integralSimplexBarycenter d n v) z ≤ (n : Real) / (n + 1) * D := by
+    dist (qJ d n v) z ≤ (n : Real) / (n + 1) * D := by
   have _ := hD
   have hn : (n + 1 : Real) ≠ 0 := by positivity
   have hmean (j : Fin (n + 1)) :
-      (integralSimplexBarycenter d n v).val - (v j).val =
+      (qJ d n v).val - (v j).val =
         (n + 1 : Real)⁻¹ • ∑ i, ((v i).val - (v j).val) := by
-    rw [integralSimplexBarycenter_val]
+    rw [zh]
     funext l
     simp only [Pi.sub_apply, Pi.smul_apply, Finset.sum_apply, smul_eq_mul,
       Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
@@ -1176,7 +1176,7 @@ theorem integralSimplexBarycenter_dist_le {d n : Nat}
       Pi.add_apply, Pi.natCast_apply, Pi.one_apply, ← mul_assoc,
       inv_mul_cancel₀ hn, one_mul]
   have hvertex (j : Fin (n + 1)) :
-      dist (integralSimplexBarycenter d n v).val (v j).val ≤
+      dist (qJ d n v).val (v j).val ≤
         (n : Real) / (n + 1) * D := by
     have hsum : ‖∑ i : Fin (n + 1), ((v i).val - (v j).val)‖ ≤ (n : Real) * D := by
       rw [Fin.sum_univ_succAbove (fun i => (v i).val - (v j).val) j]
@@ -1194,25 +1194,25 @@ theorem integralSimplexBarycenter_dist_le {d n : Nat}
         mul_le_mul_of_nonneg_left hsum (by positivity)
       _ = (n : Real) / (n + 1) * D := by rw [div_eq_mul_inv]; ring
   have hball : convexHull Real (Set.range (fun i => (v i).val)) ⊆
-      Metric.closedBall (integralSimplexBarycenter d n v).val
+      Metric.closedBall (qJ d n v).val
         ((n : Real) / (n + 1) * D) := by
     apply convexHull_min _ (convex_closedBall _ _)
     rintro _ ⟨j, rfl⟩
     simpa only [Metric.mem_closedBall, dist_comm] using hvertex j
-  change dist (integralSimplexBarycenter d n v).val z.val ≤ _
+  change dist (qJ d n v).val z.val ≤ _
   rw [dist_comm]
   exact hball hz
 
 theorem integralSimplexAffine_dist_le {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) (D : Real) (hD : 0 ≤ D)
+    (v : Fin (n + 1) → qG d) (D : Real) (hD : 0 ≤ D)
     (hv : ∀ i j, dist (v i) (v j) ≤ D)
-    (x y : integralSimplex n) : dist (integralSimplexAffine v x)
-      (integralSimplexAffine v y) ≤ D := by
+    (x y : qG n) : dist (qN v x)
+      (qN v y) ≤ D := by
   have _ := hD
-  have hmem (z : integralSimplex n) :
-      (integralSimplexAffine v z).val ∈
+  have hmem (z : qG n) :
+      (qN v z).val ∈
         convexHull Real (Set.range (fun i => (v i).val)) := by
-    rw [integralSimplexAffine_apply]
+    rw [zv]
     apply (convex_convexHull Real _).sum_mem
     · intro i _
       exact z.property.1 i
@@ -1224,10 +1224,10 @@ theorem integralSimplexAffine_dist_le {d n : Nat}
   exact h.trans (hv i j)
 
 theorem integralSimplexSubdivision_mesh {d n : Nat}
-    (v : Fin (n + 1) → integralSimplex d) (D : Real) (hD : 0 ≤ D)
+    (v : Fin (n + 1) → qG d) (D : Real) (hD : 0 ≤ D)
     (hv : ∀ i j, dist (v i) (v j) ≤ D)
-    (w : Fin (n + 1) → integralSimplex d)
-    (hw : w ∈ (integralOrderedSubdivision (integralSimplexBarycenter d)
+    (w : Fin (n + 1) → qG d)
+    (hw : w ∈ (qI (qJ d)
       (n + 1) (Finsupp.single v 1)).support) :
     ∀ i j, dist (w i) (w j) ≤ (n : Real) / (n + 1) * D := by
   classical
@@ -1240,16 +1240,16 @@ theorem integralSimplexSubdivision_mesh {d n : Nat}
       subst j
       simp
   | succ n ih =>
-      rw [integralOrderedSubdivision_single_succ] at hw
+      rw [qs] at hw
       change w ∈ (Finsupp.mapDomain
-        (fun t : Fin (n + 1) → integralSimplex d =>
-          Fin.cons (α := fun _ : Fin (n + 2) => integralSimplex d)
-            (integralSimplexBarycenter d (n + 1) v) t)
-        (integralOrderedSubdivision (integralSimplexBarycenter d) (n + 1)
-          (integralOrderedBoundary (integralSimplex d) (n + 1)
+        (fun t : Fin (n + 1) → qG d =>
+          Fin.cons (α := fun _ : Fin (n + 2) => qG d)
+            (qJ d (n + 1) v) t)
+        (qI (qJ d) (n + 1)
+          (qH (qG d) (n + 1)
             (Finsupp.single v 1)))).support at hw
       obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hw)
-      rw [integralOrderedBoundary_single, map_sum] at ht
+      rw [ql, map_sum] at ht
       simp only [map_smul] at ht
       obtain ⟨a, _, hta⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht)
       have hta' := Finsupp.support_smul hta
@@ -1257,13 +1257,13 @@ theorem integralSimplexSubdivision_mesh {d n : Nat}
           dist ((v ∘ a.succAbove) i) ((v ∘ a.succAbove) j) ≤ D :=
         hv (a.succAbove i) (a.succAbove j)
       have htail := ih (v ∘ a.succAbove) D hD hface t hta'
-      let A : Set (integralSimplex d) :=
+      let A : Set (qG d) :=
         {p | p.val ∈ convexHull Real (Set.range (fun i => (v i).val))}
-      have hA (m : Nat) (u : Fin (m + 1) → integralSimplex d)
-          (hu : Set.range u ⊆ A) : integralSimplexBarycenter d m u ∈ A := by
-        change (integralSimplexBarycenter d m u).val ∈
+      have hA (m : Nat) (u : Fin (m + 1) → qG d)
+          (hu : Set.range u ⊆ A) : qJ d m u ∈ A := by
+        change (qJ d m u).val ∈
           convexHull Real (Set.range (fun i => (v i).val))
-        rw [integralSimplexBarycenter_val, Finset.smul_sum]
+        rw [zh, Finset.smul_sum]
         apply (convex_convexHull Real _).sum_mem
         · intro i _
           positivity
@@ -1281,10 +1281,10 @@ theorem integralSimplexSubdivision_mesh {d n : Nat}
         rintro _ ⟨j, rfl⟩
         exact subset_convexHull Real _ ⟨a.succAbove j, rfl⟩
       have htA : Set.range t ⊆ A :=
-        integralOrderedSubdivision_support (integralSimplexBarycenter d)
+        integralOrderedSubdivision_support (qJ d)
           A hA (n + 1) _ hunit t hta'
       have hcenter (j : Fin (n + 1)) :
-          dist (integralSimplexBarycenter d (n + 1) v) (t j) ≤
+          dist (qJ d (n + 1) v) (t j) ≤
             ((n + 1 : Nat) : Real) / (((n + 1 : Nat) : Real) + 1) * D :=
         integralSimplexBarycenter_dist_le v D hD hv (t j) (htA ⟨j, rfl⟩)
       have hfactor : (n : Real) / (n + 1) ≤
@@ -1304,10 +1304,10 @@ theorem integralSimplexSubdivision_mesh {d n : Nat}
         · exact (htail i j).trans (mul_le_mul_of_nonneg_right hfactor hD)
 
 theorem integralSimplexSubdivision_iterate_mesh {d n : Nat}
-    (r : Nat) (v : Fin (n + 1) → integralSimplex d)
+    (r : Nat) (v : Fin (n + 1) → qG d)
     (D : Real) (hD : 0 ≤ D) (hv : ∀ i j, dist (v i) (v j) ≤ D)
-    (w : Fin (n + 1) → integralSimplex d)
-    (hw : w ∈ (((integralOrderedSubdivision (integralSimplexBarycenter d)
+    (w : Fin (n + 1) → qG d)
+    (hw : w ∈ (((qI (qJ d)
       (n + 1)) ^ r) (Finsupp.single v 1)).support) :
     ∀ i j, dist (w i) (w j) ≤ ((n : Real) / (n + 1)) ^ r * D := by
   classical
@@ -1318,17 +1318,17 @@ theorem integralSimplexSubdivision_iterate_mesh {d n : Nat}
       simpa only [pow_zero, one_mul] using hv
   | succ r ih =>
       rw [pow_succ', Module.End.mul_apply] at hw
-      let c := ((integralOrderedSubdivision (integralSimplexBarycenter d)
+      let c := ((qI (qJ d)
         (n + 1)) ^ r) (Finsupp.single v 1)
-      change w ∈ (c.sum (fun u a => a • integralOrderedCone n
-        (integralSimplexBarycenter d n u)
-        (integralOrderedSubdivision (integralSimplexBarycenter d) n
-          (integralOrderedBoundary (integralSimplex d) n
+      change w ∈ (c.sum (fun u a => a • qb n
+        (qJ d n u)
+        (qI (qJ d) n
+          (qH (qG d) n
             (Finsupp.single u 1))))).support at hw
       obtain ⟨u, hu, hwu⟩ := Finset.mem_biUnion.mp (Finsupp.support_sum hw)
-      have hwu' : w ∈ (integralOrderedSubdivision (integralSimplexBarycenter d)
+      have hwu' : w ∈ (qI (qJ d)
           (n + 1) (Finsupp.single u 1)).support := by
-        rw [integralOrderedSubdivision_single_succ]
+        rw [qs]
         exact Finsupp.support_smul hwu
       have huD := ih u hu
       have hbound := integralSimplexSubdivision_mesh u
@@ -1359,135 +1359,135 @@ namespace Poincare.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {I : Type v}
 
-def integralTupleRealization (d n : Nat) (s : C(integralSimplex d, X)) :
-    integralOrderedChains (integralSimplex d) (n + 1) →ₗ[Int]
-      (integralChains X).X n :=
-  letI : MulAction Int ((integralChains X).X n) :=
-    ((integralChains X).X n).isModule.toDistribMulAction.toMulAction
-  Finsupp.lsum (N := (integralChains X).X n) Int
-    (fun v : Fin (n + 1) → integralSimplex d =>
-      (LinearMap.id : Int →ₗ[Int] Int).smulRight (M := (integralChains X).X n)
-        (integralSingularGenerator (s.comp (integralSimplexAffine v)) (ULift.up 1)))
+def qL (d n : Nat) (s : C(qG d, X)) :
+    qU (qG d) (n + 1) →ₗ[Int]
+      (qC X).X n :=
+  letI : MulAction Int ((qC X).X n) :=
+    ((qC X).X n).isModule.toDistribMulAction.toMulAction
+  Finsupp.lsum (N := (qC X).X n) Int
+    (fun v : Fin (n + 1) → qG d =>
+      (LinearMap.id : Int →ₗ[Int] Int).smulRight (M := (qC X).X n)
+        (qD (s.comp (qN v)) (ULift.up 1)))
 
-theorem integralTupleRealization_single (d n : Nat)
-    (s : C(integralSimplex d, X))
-    (v : Fin (n + 1) → integralSimplex d) (a : Int) :
-    integralTupleRealization d n s (Finsupp.single v a) =
-      a • integralSingularGenerator (s.comp (integralSimplexAffine v)) (ULift.up 1) := by
-  simp only [integralTupleRealization, Finsupp.lsum_single,
+theorem qk (d n : Nat)
+    (s : C(qG d, X))
+    (v : Fin (n + 1) → qG d) (a : Int) :
+    qL d n s (Finsupp.single v a) =
+      a • qD (s.comp (qN v)) (ULift.up 1) := by
+  simp only [qL, Finsupp.lsum_single,
     LinearMap.smulRight_apply, LinearMap.id_apply]
-  exact int_smul_eq_zsmul ((integralChains X).X n).isModule a _
+  exact int_smul_eq_zsmul ((qC X).X n).isModule a _
 
 theorem integralTupleRealization_boundary (d n : Nat)
-    (s : C(integralSimplex d, X))
-    (c : integralOrderedChains (integralSimplex d) (n + 2)) :
-    (integralChains X).d (n + 1) n (integralTupleRealization d (n + 1) s c) =
-      integralTupleRealization d n s
-        (integralOrderedBoundary (integralSimplex d) (n + 1) c) := by
-  have h : ((integralChains X).d (n + 1) n).hom.comp
-        (integralTupleRealization d (n + 1) s) =
-      (integralTupleRealization d n s).comp
-        (integralOrderedBoundary (integralSimplex d) (n + 1)) := by
+    (s : C(qG d, X))
+    (c : qU (qG d) (n + 2)) :
+    (qC X).d (n + 1) n (qL d (n + 1) s c) =
+      qL d n s
+        (qH (qG d) (n + 1) c) := by
+  have h : ((qC X).d (n + 1) n).hom.comp
+        (qL d (n + 1) s) =
+      (qL d n s).comp
+        (qH (qG d) (n + 1)) := by
     apply Finsupp.lhom_ext'
     intro v
     apply LinearMap.ext_ring
-    change (integralChains X).d (n + 1) n
-        (integralTupleRealization d (n + 1) s (Finsupp.single v 1)) =
-      integralTupleRealization d n s
-        (integralOrderedBoundary (integralSimplex d) (n + 1) (Finsupp.single v 1))
-    rw [integralTupleRealization_single, one_smul,
-      integralOrderedBoundary_single, map_sum]
-    simp only [map_zsmul, integralTupleRealization_single, one_smul]
-    let ev : (integralCoefficient.{u} ⟶ (integralChains X).X n) →+
-        (integralChains X).X n :=
+    change (qC X).d (n + 1) n
+        (qL d (n + 1) s (Finsupp.single v 1)) =
+      qL d n s
+        (qH (qG d) (n + 1) (Finsupp.single v 1))
+    rw [qk, one_smul,
+      ql, map_sum]
+    simp only [map_zsmul, qk, one_smul]
+    let ev : (qT.{u} ⟶ (qC X).X n) →+
+        (qC X).X n :=
       { toFun := fun f => f (ULift.up 1)
         map_zero' := rfl
         map_add' := fun _ _ => rfl }
     have hg := congrArg ev
-      (integralSingularGenerator_boundary (s.comp (integralSimplexAffine v)))
+      (zb (s.comp (qN v)))
     rw [map_sum] at hg
-    change (integralChains X).d (n + 1) n
-      (integralSingularGenerator (s.comp (integralSimplexAffine v)) (ULift.up 1)) = _ at hg
+    change (qC X).d (n + 1) n
+      (qD (s.comp (qN v)) (ULift.up 1)) = _ at hg
     rw [hg]
     apply Finset.sum_congr rfl
     intro i _
     rw [map_zsmul]
-    apply congrArg (fun x : (integralChains X).X n => ((-1 : Int) ^ i.val) • x)
-    change integralSingularGenerator
-        (s.comp ((integralSimplexAffine v).comp (integralSimplexFace n i)))
+    apply congrArg (fun x : (qC X).X n => ((-1 : Int) ^ i.val) • x)
+    change qD
+        (s.comp ((qN v).comp (qo n i)))
           (ULift.up 1) =
-      integralSingularGenerator (s.comp (integralSimplexAffine (v ∘ i.succAbove)))
+      qD (s.comp (qN (v ∘ i.succAbove)))
         (ULift.up 1)
     rw [integralSimplexAffine_face]
   exact LinearMap.congr_fun h c
 
 theorem integralTupleRealization_affine {d e : Nat} (n : Nat)
-    (v : Fin (d + 1) → integralSimplex e) (s : C(integralSimplex e, X))
-    (c : integralOrderedChains (integralSimplex d) (n + 1)) :
-    integralTupleRealization d n (s.comp (integralSimplexAffine v)) c =
-      integralTupleRealization e n s
-        (integralOrderedMap (n + 1) (integralSimplexAffine v) c) := by
-  have h : integralTupleRealization d n (s.comp (integralSimplexAffine v)) =
-      (integralTupleRealization e n s).comp
-        (integralOrderedMap (n + 1) (integralSimplexAffine v)) := by
+    (v : Fin (d + 1) → qG e) (s : C(qG e, X))
+    (c : qU (qG d) (n + 1)) :
+    qL d n (s.comp (qN v)) c =
+      qL e n s
+        (qY (n + 1) (qN v) c) := by
+  have h : qL d n (s.comp (qN v)) =
+      (qL e n s).comp
+        (qY (n + 1) (qN v)) := by
     apply Finsupp.lhom_ext
     intro w a
-    change integralTupleRealization d n (s.comp (integralSimplexAffine v))
+    change qL d n (s.comp (qN v))
         (Finsupp.single w a) =
-      integralTupleRealization e n s
-        (integralOrderedMap (n + 1) (integralSimplexAffine v) (Finsupp.single w a))
-    rw [integralOrderedMap_single, integralTupleRealization_single,
-      integralTupleRealization_single]
-    apply congrArg (fun x : (integralChains X).X n => a • x)
-    change integralSingularGenerator
-        (s.comp ((integralSimplexAffine v).comp (integralSimplexAffine w)))
+      qL e n s
+        (qY (n + 1) (qN v) (Finsupp.single w a))
+    rw [qt, qk,
+      qk]
+    apply congrArg (fun x : (qC X).X n => a • x)
+    change qD
+        (s.comp ((qN v).comp (qN w)))
           (ULift.up 1) =
-      integralSingularGenerator
-        (s.comp (integralSimplexAffine ((integralSimplexAffine v) ∘ w))) (ULift.up 1)
+      qD
+        (s.comp (qN ((qN v) ∘ w))) (ULift.up 1)
     rw [integralSimplexAffine_comp]
     rfl
   exact LinearMap.congr_fun h c
 
 theorem integralTupleRealization_natural (d n : Nat)
-    (s : C(integralSimplex d, X)) (f : C(X, Y))
-    (c : integralOrderedChains (integralSimplex d) (n + 1)) :
-    (integralChainsFunctor.map (TopCat.ofHom f)).f n
-      (integralTupleRealization d n s c) =
-        integralTupleRealization d n (f.comp s) c := by
-  have h : ((integralChainsFunctor.map (TopCat.ofHom f)).f n).hom.comp
-        (integralTupleRealization d n s) =
-      integralTupleRealization d n (f.comp s) := by
+    (s : C(qG d, X)) (f : C(X, Y))
+    (c : qU (qG d) (n + 1)) :
+    (qP.map (TopCat.ofHom f)).f n
+      (qL d n s c) =
+        qL d n (f.comp s) c := by
+  have h : ((qP.map (TopCat.ofHom f)).f n).hom.comp
+        (qL d n s) =
+      qL d n (f.comp s) := by
     apply Finsupp.lhom_ext'
     intro v
     apply LinearMap.ext_ring
-    change (integralChainsFunctor.map (TopCat.ofHom f)).f n
-        (integralTupleRealization d n s (Finsupp.single v 1)) =
-      integralTupleRealization d n (f.comp s) (Finsupp.single v 1)
-    simp only [integralTupleRealization_single, one_smul]
+    change (qP.map (TopCat.ofHom f)).f n
+        (qL d n s (Finsupp.single v 1)) =
+      qL d n (f.comp s) (Finsupp.single v 1)
+    simp only [qk, one_smul]
     exact congrArg
-      (fun g : integralCoefficient.{u} ⟶ (integralChains Y).X n => g (ULift.up 1))
-      (integralSingularGenerator_map (s.comp (integralSimplexAffine v)) f)
+      (fun g : qT.{u} ⟶ (qC Y).X n => g (ULift.up 1))
+      (zZ (s.comp (qN v)) f)
   exact LinearMap.congr_fun h c
 
 theorem integralTupleRealization_small (U : I → Set X) (d n : Nat)
-    (s : C(integralSimplex d, X)) (hs : IntegralSmallSimplex U s)
-    (c : integralOrderedChains (integralSimplex d) (n + 1)) :
-    integralTupleRealization d n s c ∈ integralSmallChains U n := by
+    (s : C(qG d, X)) (hs : zu U s)
+    (c : qU (qG d) (n + 1)) :
+    qL d n s c ∈ qK U n := by
   classical
-  have hgen (v : Fin (n + 1) → integralSimplex d) (a : Int) :
-      integralTupleRealization d n s (Finsupp.single v a) ∈
-        integralSmallChains U n := by
-    rw [integralTupleRealization_single]
-    apply (integralSmallChains U n).toAddSubgroup.zsmul_mem
+  have hgen (v : Fin (n + 1) → qG d) (a : Int) :
+      qL d n s (Finsupp.single v a) ∈
+        qK U n := by
+    rw [qk]
+    apply (qK U n).toAddSubgroup.zsmul_mem
     apply Submodule.subset_span
-    refine ⟨⟨s.comp (integralSimplexAffine v), ?_⟩, rfl⟩
+    refine ⟨⟨s.comp (qN v), ?_⟩, rfl⟩
     rcases hs with ⟨i, hi⟩
     refine ⟨i, ?_⟩
     rintro _ ⟨z, rfl⟩
-    exact hi ⟨integralSimplexAffine v z, rfl⟩
+    exact hi ⟨qN v z, rfl⟩
   rw [← Finsupp.sum_single c]
-  change integralTupleRealization d n s
-    (∑ v ∈ c.support, Finsupp.single v (c v)) ∈ integralSmallChains U n
+  change qL d n s
+    (∑ v ∈ c.support, Finsupp.single v (c v)) ∈ qK U n
   rw [map_sum]
   apply Submodule.sum_mem
   intro v _
@@ -1515,81 +1515,81 @@ universe u v
 
 namespace Poincare.Topology
 
-def integralBarycentricSubdivision (X : Type u) [TopologicalSpace X] :
-    integralChains X ⟶ integralChains X := by
+def qV (X : Type u) [TopologicalSpace X] :
+    qC X ⟶ qC X := by
   classical
-  let R (n : Nat) (s : C(integralSimplex n, X)) :=
-    integralTupleRealization n n s
-      (integralOrderedSubdivision (integralSimplexBarycenter n) (n + 1)
-        (Finsupp.single (integralSimplexVertices n) 1))
-  let F (n : Nat) : (integralChains X).X n ⟶ (integralChains X).X n :=
-    letI : MulAction Int ((integralChains X).X n) :=
-      ((integralChains X).X n).isModule.toDistribMulAction.toMulAction
+  let R (n : Nat) (s : C(qG n, X)) :=
+    qL n n s
+      (qI (qJ n) (n + 1)
+        (Finsupp.single (qS n) 1))
+  let F (n : Nat) : (qC X).X n ⟶ (qC X).X n :=
+    letI : MulAction Int ((qC X).X n) :=
+      ((qC X).X n).isModule.toDistribMulAction.toMulAction
     ModuleCat.ofHom
-      ((Finsupp.lsum (N := (integralChains X).X n) Int
-        (fun s : C(integralSimplex n, X) =>
+      ((Finsupp.lsum (N := (qC X).X n) Int
+        (fun s : C(qG n, X) =>
           (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-            (M := (integralChains X).X n) (R n s))).comp
-        (integralChainCoordinates X n).toLinearMap)
-  have hF (n : Nat) (s : C(integralSimplex n, X)) (a : ULift.{u} Int) :
-      F n (integralSingularGenerator s a) = a.down • R n s := by
-    let : MulAction Int ((integralChains X).X n) :=
-      ((integralChains X).X n).isModule.toDistribMulAction.toMulAction
-    change (Finsupp.lsum (N := (integralChains X).X n) Int
-      (fun t : C(integralSimplex n, X) =>
+            (M := (qC X).X n) (R n s))).comp
+        (qR X n).toLinearMap)
+  have hF (n : Nat) (s : C(qG n, X)) (a : ULift.{u} Int) :
+      F n (qD s a) = a.down • R n s := by
+    let : MulAction Int ((qC X).X n) :=
+      ((qC X).X n).isModule.toDistribMulAction.toMulAction
+    change (Finsupp.lsum (N := (qC X).X n) Int
+      (fun t : C(qG n, X) =>
         (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-          (M := (integralChains X).X n) (R n t)))
-      (integralChainCoordinates X n (integralSingularGenerator s a)) = _
-    rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+          (M := (qC X).X n) (R n t)))
+      (qR X n (qD s a)) = _
+    rw [qf, Finsupp.lsum_single,
       LinearMap.smulRight_apply]
-    exact int_smul_eq_zsmul ((integralChains X).X n).isModule a.down _
-  have hface (n : Nat) (s : C(integralSimplex (n + 1), X)) (i : Fin (n + 2)) :
-      R n (s.comp (integralSimplexFace n i)) =
-        integralTupleRealization (n + 1) n s
-          (integralOrderedSubdivision (integralSimplexBarycenter (n + 1)) (n + 1)
-            (Finsupp.single (integralSimplexVertices (n + 1) ∘ i.succAbove) 1)) := by
-    let w := integralSimplexVertices (n + 1) ∘ i.succAbove
-    have hw : integralSimplexAffine w = integralSimplexFace n i := by
-      simpa only [w, integralSimplexAffine_vertices, ContinuousMap.id_comp] using
-        (integralSimplexAffine_face (integralSimplexVertices (n + 1)) i).symm
-    have hb (k : Nat) (v : Fin (k + 1) → integralSimplex n) :
-        integralSimplexAffine w (integralSimplexBarycenter n k v) =
-          integralSimplexBarycenter (n + 1) k (integralSimplexAffine w ∘ v) :=
+    exact int_smul_eq_zsmul ((qC X).X n).isModule a.down _
+  have hface (n : Nat) (s : C(qG (n + 1), X)) (i : Fin (n + 2)) :
+      R n (s.comp (qo n i)) =
+        qL (n + 1) n s
+          (qI (qJ (n + 1)) (n + 1)
+            (Finsupp.single (qS (n + 1) ∘ i.succAbove) 1)) := by
+    let w := qS (n + 1) ∘ i.succAbove
+    have hw : qN w = qo n i := by
+      simpa only [w, zV, ContinuousMap.id_comp] using
+        (integralSimplexAffine_face (qS (n + 1)) i).symm
+    have hb (k : Nat) (v : Fin (k + 1) → qG n) :
+        qN w (qJ n k v) =
+          qJ (n + 1) k (qN w ∘ v) :=
       integralSimplexAffine_barycenter w v
-    have hvertex : integralSimplexAffine w ∘ integralSimplexVertices n = w := by
+    have hvertex : qN w ∘ qS n = w := by
       funext j
-      exact integralSimplexAffine_vertex w j
+      exact zo w j
     dsimp only [R]
     rw [← hw, integralTupleRealization_affine,
-      integralOrderedSubdivision_map (integralSimplexBarycenter n)
-        (integralSimplexBarycenter (n + 1)) (integralSimplexAffine w) hb,
-      integralOrderedMap_single, hvertex]
-  have hunit (n : Nat) (s : C(integralSimplex (n + 1), X)) :
-      (integralChains X).d (n + 1) n
-          (F (n + 1) (integralSingularGenerator s (ULift.up 1))) =
-        F n ((integralChains X).d (n + 1) n
-          (integralSingularGenerator s (ULift.up 1))) := by
-    let ev : (integralCoefficient.{u} ⟶ (integralChains X).X n) →+
-        (integralChains X).X n :=
+      integralOrderedSubdivision_map (qJ n)
+        (qJ (n + 1)) (qN w) hb,
+      qt, hvertex]
+  have hunit (n : Nat) (s : C(qG (n + 1), X)) :
+      (qC X).d (n + 1) n
+          (F (n + 1) (qD s (ULift.up 1))) =
+        F n ((qC X).d (n + 1) n
+          (qD s (ULift.up 1))) := by
+    let ev : (qT.{u} ⟶ (qC X).X n) →+
+        (qC X).X n :=
       { toFun := fun f => f (ULift.up 1)
         map_zero' := rfl
         map_add' := fun _ _ => rfl }
-    have hd := congrArg ev (integralSingularGenerator_boundary s)
+    have hd := congrArg ev (zb s)
     rw [map_sum] at hd
-    change (integralChains X).d (n + 1) n
-      (integralSingularGenerator s (ULift.up 1)) = _ at hd
+    change (qC X).d (n + 1) n
+      (qD s (ULift.up 1)) = _ at hd
     rw [hF, one_smul, hd, map_sum]
     dsimp only [R]
-    rw [integralTupleRealization_boundary, integralOrderedSubdivision_boundary,
-      integralOrderedBoundary_single, map_sum, map_sum]
+    rw [integralTupleRealization_boundary, zk,
+      ql, map_sum, map_sum]
     apply Finset.sum_congr rfl
     intro i _
     simp only [map_zsmul]
-    have hFi : F n (ev (integralSingularGenerator (s.comp (integralSimplexFace n i)))) =
-        R n (s.comp (integralSimplexFace n i)) := by
-      change F n (integralSingularGenerator (s.comp (integralSimplexFace n i)) (ULift.up 1)) = _
+    have hFi : F n (ev (qD (s.comp (qo n i)))) =
+        R n (s.comp (qo n i)) := by
+      change F n (qD (s.comp (qo n i)) (ULift.up 1)) = _
       exact (hF n _ (ULift.up 1)).trans (one_zsmul _)
-    exact congrArg (fun c : (integralChains X).X n => ((-1 : Int) ^ i.val) • c)
+    exact congrArg (fun c : (qC X).X n => ((-1 : Int) ^ i.val) • c)
       ((hface n s i).symm.trans hFi.symm)
   refine { f := F, comm' := ?_ }
   intro i j hij
@@ -1599,98 +1599,98 @@ def integralBarycentricSubdivision (X : Type u) [TopologicalSpace X] :
   intro x
   obtain ⟨s, rfl⟩ :=
     ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋j + 1⦌)).symm.surjective x
-  change (CategoryStruct.comp (integralSingularGenerator s ) ( ((CategoryStruct.comp (F (j + 1) ) ( (integralChains X).d (j + 1) j))))) =
-    (CategoryStruct.comp (integralSingularGenerator s ) ( ((CategoryStruct.comp ((integralChains X).d (j + 1) j ) ( F j)))))
+  change (CategoryStruct.comp (qD s ) ( ((CategoryStruct.comp (F (j + 1) ) ( (qC X).d (j + 1) j))))) =
+    (CategoryStruct.comp (qD s ) ( ((CategoryStruct.comp ((qC X).d (j + 1) j ) ( F j)))))
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro a
   have ha : a = a.down • (ULift.up 1 : ULift.{u} Int) := by
     apply ULift.ext
     simp
-  change (integralChains X).d (j + 1) j (F (j + 1) (integralSingularGenerator s a)) =
-    F j ((integralChains X).d (j + 1) j (integralSingularGenerator s a))
+  change (qC X).d (j + 1) j (F (j + 1) (qD s a)) =
+    F j ((qC X).d (j + 1) j (qD s a))
   rw [ha]
   simp only [map_zsmul]
-  exact congrArg (fun c : (integralChains X).X j => a.down • c) (hunit j s)
+  exact congrArg (fun c : (qC X).X j => a.down • c) (hunit j s)
 
-def integralSubdivisionPrism (X : Type u) [TopologicalSpace X] :
-    Homotopy (𝟙 (integralChains X)) (integralBarycentricSubdivision X) := by
+def zI (X : Type u) [TopologicalSpace X] :
+    Homotopy (𝟙 (qC X)) (qV X) := by
   classical
-  let R (n : Nat) (s : C(integralSimplex n, X)) :=
-    integralTupleRealization n (n + 1) s
-      (integralOrderedPrism (integralSimplexBarycenter n) (n + 1)
-        (Finsupp.single (integralSimplexVertices n) 1))
-  let T (n : Nat) : (integralChains X).X n ⟶ (integralChains X).X (n + 1) :=
-    letI : MulAction Int ((integralChains X).X (n + 1)) :=
-      ((integralChains X).X (n + 1)).isModule.toDistribMulAction.toMulAction
+  let R (n : Nat) (s : C(qG n, X)) :=
+    qL n (n + 1) s
+      (qX (qJ n) (n + 1)
+        (Finsupp.single (qS n) 1))
+  let T (n : Nat) : (qC X).X n ⟶ (qC X).X (n + 1) :=
+    letI : MulAction Int ((qC X).X (n + 1)) :=
+      ((qC X).X (n + 1)).isModule.toDistribMulAction.toMulAction
     ModuleCat.ofHom
-      ((Finsupp.lsum (N := (integralChains X).X (n + 1)) Int
-        (fun s : C(integralSimplex n, X) =>
+      ((Finsupp.lsum (N := (qC X).X (n + 1)) Int
+        (fun s : C(qG n, X) =>
           (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-            (M := (integralChains X).X (n + 1)) (R n s))).comp
-        (integralChainCoordinates X n).toLinearMap)
-  let P (i j : Nat) : (integralChains X).X i ⟶ (integralChains X).X j :=
-    if h : i + 1 = j then (CategoryStruct.comp (T i ) ( eqToHom (congrArg (fun k => (integralChains X).X k) h)))
+            (M := (qC X).X (n + 1)) (R n s))).comp
+        (qR X n).toLinearMap)
+  let P (i j : Nat) : (qC X).X i ⟶ (qC X).X j :=
+    if h : i + 1 = j then (CategoryStruct.comp (T i ) ( eqToHom (congrArg (fun k => (qC X).X k) h)))
     else 0
-  have hT (n : Nat) (s : C(integralSimplex n, X)) (a : ULift.{u} Int) :
-      T n (integralSingularGenerator s a) = a.down • R n s := by
-    let : MulAction Int ((integralChains X).X (n + 1)) :=
-      ((integralChains X).X (n + 1)).isModule.toDistribMulAction.toMulAction
-    change (Finsupp.lsum (N := (integralChains X).X (n + 1)) Int
-      (fun t : C(integralSimplex n, X) =>
+  have hT (n : Nat) (s : C(qG n, X)) (a : ULift.{u} Int) :
+      T n (qD s a) = a.down • R n s := by
+    let : MulAction Int ((qC X).X (n + 1)) :=
+      ((qC X).X (n + 1)).isModule.toDistribMulAction.toMulAction
+    change (Finsupp.lsum (N := (qC X).X (n + 1)) Int
+      (fun t : C(qG n, X) =>
         (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-          (M := (integralChains X).X (n + 1)) (R n t)))
-      (integralChainCoordinates X n (integralSingularGenerator s a)) = _
-    rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+          (M := (qC X).X (n + 1)) (R n t)))
+      (qR X n (qD s a)) = _
+    rw [qf, Finsupp.lsum_single,
       LinearMap.smulRight_apply]
-    exact int_smul_eq_zsmul ((integralChains X).X (n + 1)).isModule a.down _
-  have hS (n : Nat) (s : C(integralSimplex n, X)) :
-      (integralBarycentricSubdivision X).f n (integralSingularGenerator s (ULift.up 1)) =
-        integralTupleRealization n n s
-          (integralOrderedSubdivision (integralSimplexBarycenter n) (n + 1)
-            (Finsupp.single (integralSimplexVertices n) 1)) := by
-    let Q (t : C(integralSimplex n, X)) :=
-      integralTupleRealization n n t
-        (integralOrderedSubdivision (integralSimplexBarycenter n) (n + 1)
-          (Finsupp.single (integralSimplexVertices n) 1))
-    let : MulAction Int ((integralChains X).X n) :=
-      ((integralChains X).X n).isModule.toDistribMulAction.toMulAction
-    change (Finsupp.lsum (N := (integralChains X).X n) Int
-      (fun t : C(integralSimplex n, X) =>
+    exact int_smul_eq_zsmul ((qC X).X (n + 1)).isModule a.down _
+  have hS (n : Nat) (s : C(qG n, X)) :
+      (qV X).f n (qD s (ULift.up 1)) =
+        qL n n s
+          (qI (qJ n) (n + 1)
+            (Finsupp.single (qS n) 1)) := by
+    let Q (t : C(qG n, X)) :=
+      qL n n t
+        (qI (qJ n) (n + 1)
+          (Finsupp.single (qS n) 1))
+    let : MulAction Int ((qC X).X n) :=
+      ((qC X).X n).isModule.toDistribMulAction.toMulAction
+    change (Finsupp.lsum (N := (qC X).X n) Int
+      (fun t : C(qG n, X) =>
         (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-          (M := (integralChains X).X n) (Q t)))
-      (integralChainCoordinates X n (integralSingularGenerator s (ULift.up 1))) = Q s
-    rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+          (M := (qC X).X n) (Q t)))
+      (qR X n (qD s (ULift.up 1))) = Q s
+    rw [qf, Finsupp.lsum_single,
       LinearMap.smulRight_apply]
-    exact (int_smul_eq_zsmul ((integralChains X).X n).isModule 1 _).trans (one_zsmul _)
-  have hface (n : Nat) (s : C(integralSimplex (n + 1), X)) (i : Fin (n + 2)) :
-      R n (s.comp (integralSimplexFace n i)) =
-        integralTupleRealization (n + 1) (n + 1) s
-          (integralOrderedPrism (integralSimplexBarycenter (n + 1)) (n + 1)
-            (Finsupp.single (integralSimplexVertices (n + 1) ∘ i.succAbove) 1)) := by
-    let w := integralSimplexVertices (n + 1) ∘ i.succAbove
-    have hw : integralSimplexAffine w = integralSimplexFace n i := by
-      simpa only [w, integralSimplexAffine_vertices, ContinuousMap.id_comp] using
-        (integralSimplexAffine_face (integralSimplexVertices (n + 1)) i).symm
-    have hb (k : Nat) (v : Fin (k + 1) → integralSimplex n) :
-        integralSimplexAffine w (integralSimplexBarycenter n k v) =
-          integralSimplexBarycenter (n + 1) k (integralSimplexAffine w ∘ v) :=
+    exact (int_smul_eq_zsmul ((qC X).X n).isModule 1 _).trans (one_zsmul _)
+  have hface (n : Nat) (s : C(qG (n + 1), X)) (i : Fin (n + 2)) :
+      R n (s.comp (qo n i)) =
+        qL (n + 1) (n + 1) s
+          (qX (qJ (n + 1)) (n + 1)
+            (Finsupp.single (qS (n + 1) ∘ i.succAbove) 1)) := by
+    let w := qS (n + 1) ∘ i.succAbove
+    have hw : qN w = qo n i := by
+      simpa only [w, zV, ContinuousMap.id_comp] using
+        (integralSimplexAffine_face (qS (n + 1)) i).symm
+    have hb (k : Nat) (v : Fin (k + 1) → qG n) :
+        qN w (qJ n k v) =
+          qJ (n + 1) k (qN w ∘ v) :=
       integralSimplexAffine_barycenter w v
-    have hvertex : integralSimplexAffine w ∘ integralSimplexVertices n = w := by
+    have hvertex : qN w ∘ qS n = w := by
       funext j
-      exact integralSimplexAffine_vertex w j
+      exact zo w j
     dsimp only [R]
     rw [← hw, integralTupleRealization_affine,
-      integralOrderedPrism_map (integralSimplexBarycenter n)
-        (integralSimplexBarycenter (n + 1)) (integralSimplexAffine w) hb,
-      integralOrderedMap_single, hvertex]
-  have hunit (n : Nat) (s : C(integralSimplex n, X)) :
-      integralSingularGenerator s (ULift.up 1) =
-        (dNext n P + prevD n P + (integralBarycentricSubdivision X).f n)
-          (integralSingularGenerator s (ULift.up 1)) := by
+      integralOrderedPrism_map (qJ n)
+        (qJ (n + 1)) (qN w) hb,
+      qt, hvertex]
+  have hunit (n : Nat) (s : C(qG n, X)) :
+      qD s (ULift.up 1) =
+        (dNext n P + prevD n P + (qV X).f n)
+          (qD s (ULift.up 1)) := by
     cases n with
     | zero =>
-        have hzero : T 0 (integralSingularGenerator s (ULift.up 1)) = 0 := by
+        have hzero : T 0 (qD s (ULift.up 1)) = 0 := by
           rw [hT]
           dsimp only [R]
           rw [integralOrderedPrism_one _ (integralSimplexBarycenter_one 0),
@@ -1699,54 +1699,54 @@ def integralSubdivisionPrism (X : Type u) [TopologicalSpace X] :
         rw [dNext_eq_zero P 0 (by simp),
           prevD_eq P (show (ComplexShape.down Nat).Rel 1 0 from rfl)]
         simp only [P, dif_pos rfl, eqToHom_refl, Category.comp_id]
-        change integralSingularGenerator s (ULift.up 1) =
-          0 + (integralChains X).d 1 0 (T 0 (integralSingularGenerator s (ULift.up 1))) +
-            (integralBarycentricSubdivision X).f 0 (integralSingularGenerator s (ULift.up 1))
+        change qD s (ULift.up 1) =
+          0 + (qC X).d 1 0 (T 0 (qD s (ULift.up 1))) +
+            (qV X).f 0 (qD s (ULift.up 1))
         rw [hzero, map_zero, zero_add, zero_add, hS]
         rw [integralOrderedSubdivision_one _ (integralSimplexBarycenter_one 0)]
-        simp only [LinearMap.id_apply, integralTupleRealization_single,
-          one_smul, integralSimplexAffine_vertices, ContinuousMap.comp_id]
+        simp only [LinearMap.id_apply, qk,
+          one_smul, zV, ContinuousMap.comp_id]
     | succ n =>
-        let ev : (integralCoefficient.{u} ⟶ (integralChains X).X n) →+
-            (integralChains X).X n :=
+        let ev : (qT.{u} ⟶ (qC X).X n) →+
+            (qC X).X n :=
           { toFun := fun f => f (ULift.up 1)
             map_zero' := rfl
             map_add' := fun _ _ => rfl }
-        have hd := congrArg ev (integralSingularGenerator_boundary s)
+        have hd := congrArg ev (zb s)
         rw [map_sum] at hd
-        change (integralChains X).d (n + 1) n
-          (integralSingularGenerator s (ULift.up 1)) = _ at hd
-        have htd : T n ((integralChains X).d (n + 1) n
-            (integralSingularGenerator s (ULift.up 1))) =
-          integralTupleRealization (n + 1) (n + 1) s
-            (integralOrderedPrism (integralSimplexBarycenter (n + 1)) (n + 1)
-              (integralOrderedBoundary (integralSimplex (n + 1)) (n + 1)
-                (Finsupp.single (integralSimplexVertices (n + 1)) 1))) := by
-          rw [hd, map_sum, integralOrderedBoundary_single, map_sum, map_sum]
+        change (qC X).d (n + 1) n
+          (qD s (ULift.up 1)) = _ at hd
+        have htd : T n ((qC X).d (n + 1) n
+            (qD s (ULift.up 1))) =
+          qL (n + 1) (n + 1) s
+            (qX (qJ (n + 1)) (n + 1)
+              (qH (qG (n + 1)) (n + 1)
+                (Finsupp.single (qS (n + 1)) 1))) := by
+          rw [hd, map_sum, ql, map_sum, map_sum]
           apply Finset.sum_congr rfl
           intro i _
           simp only [map_zsmul]
-          have hTi : T n (ev (integralSingularGenerator (s.comp (integralSimplexFace n i)))) =
-              R n (s.comp (integralSimplexFace n i)) := by
+          have hTi : T n (ev (qD (s.comp (qo n i)))) =
+              R n (s.comp (qo n i)) := by
             change T n
-              (integralSingularGenerator (s.comp (integralSimplexFace n i)) (ULift.up 1)) = _
+              (qD (s.comp (qo n i)) (ULift.up 1)) = _
             exact (hT n _ (ULift.up 1)).trans (one_zsmul _)
-          exact congrArg (fun c : (integralChains X).X (n + 1) =>
+          exact congrArg (fun c : (qC X).X (n + 1) =>
             ((-1 : Int) ^ i.val) • c) (hTi.trans (hface n s i))
-        have hpr := congrArg (integralTupleRealization (n + 1) (n + 1) s)
-          (integralOrderedPrism_boundary (integralSimplexBarycenter (n + 1))
-            (n + 1) (Finsupp.single (integralSimplexVertices (n + 1)) 1))
-        rw [map_add, map_sub, integralTupleRealization_single, one_smul,
-          integralSimplexAffine_vertices, ContinuousMap.comp_id] at hpr
+        have hpr := congrArg (qL (n + 1) (n + 1) s)
+          (integralOrderedPrism_boundary (qJ (n + 1))
+            (n + 1) (Finsupp.single (qS (n + 1)) 1))
+        rw [map_add, map_sub, qk, one_smul,
+          zV, ContinuousMap.comp_id] at hpr
         rw [dNext_eq P (show (ComplexShape.down Nat).Rel (n + 1) n from rfl),
           prevD_eq P (show (ComplexShape.down Nat).Rel (n + 2) (n + 1) from rfl)]
         simp only [P, dif_pos rfl, eqToHom_refl, Category.comp_id]
-        change integralSingularGenerator s (ULift.up 1) =
-          T n ((integralChains X).d (n + 1) n (integralSingularGenerator s (ULift.up 1))) +
-            (integralChains X).d (n + 2) (n + 1)
-              (T (n + 1) (integralSingularGenerator s (ULift.up 1))) +
-            (integralBarycentricSubdivision X).f (n + 1)
-              (integralSingularGenerator s (ULift.up 1))
+        change qD s (ULift.up 1) =
+          T n ((qC X).d (n + 1) n (qD s (ULift.up 1))) +
+            (qC X).d (n + 2) (n + 1)
+              (T (n + 1) (qD s (ULift.up 1))) +
+            (qV X).f (n + 1)
+              (qD s (ULift.up 1))
         rw [htd, hT, one_smul, hS]
         dsimp only [R]
         rw [integralTupleRealization_boundary]
@@ -1761,34 +1761,34 @@ def integralSubdivisionPrism (X : Type u) [TopologicalSpace X] :
     intro x
     obtain ⟨s, rfl⟩ :=
       ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm.surjective x
-    change (CategoryStruct.comp (integralSingularGenerator s ) ( 𝟙 ((integralChains X).X n))) =
-      (CategoryStruct.comp (integralSingularGenerator s ) (
-        (dNext n P + prevD n P + (integralBarycentricSubdivision X).f n)))
+    change (CategoryStruct.comp (qD s ) ( 𝟙 ((qC X).X n))) =
+      (CategoryStruct.comp (qD s ) (
+        (dNext n P + prevD n P + (qV X).f n)))
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro a
     have ha : a = a.down • (ULift.up 1 : ULift.{u} Int) := by
       apply ULift.ext
       simp
-    change integralSingularGenerator s a =
-      (dNext n P + prevD n P + (integralBarycentricSubdivision X).f n)
-        (integralSingularGenerator s a)
+    change qD s a =
+      (dNext n P + prevD n P + (qV X).f n)
+        (qD s a)
     rw [ha]
     simp only [map_zsmul]
-    exact congrArg (fun c : (integralChains X).X n => a.down • c) (hunit n s)
+    exact congrArg (fun c : (qC X).X n => a.down • c) (hunit n s)
 
 def integralSubdivisionIterate (X : Type u) [TopologicalSpace X] (k : Nat) :
-    integralChains X ⟶ integralChains X :=
-  let S : CategoryTheory.End (integralChains X) :=
-    CategoryTheory.End.of (integralBarycentricSubdivision X)
+    qC X ⟶ qC X :=
+  let S : CategoryTheory.End (qC X) :=
+    CategoryTheory.End.of (qV X)
   CategoryTheory.End.asHom (S ^ k)
 
 def integralIteratedSubdivisionPrism (X : Type u) [TopologicalSpace X]
-    (k : Nat) : Homotopy (𝟙 (integralChains X)) (integralSubdivisionIterate X k) := by
+    (k : Nat) : Homotopy (𝟙 (qC X)) (integralSubdivisionIterate X k) := by
   classical
-  let S : CategoryTheory.End (integralChains X) :=
-    CategoryTheory.End.of (integralBarycentricSubdivision X)
-  let T := integralSubdivisionPrism X
+  let S : CategoryTheory.End (qC X) :=
+    CategoryTheory.End.of (qV X)
+  let T := zI X
   let P (k i j : Nat) :=
     ∑ r ∈ Finset.range k, (CategoryStruct.comp ((CategoryTheory.End.asHom (S ^ r)).f i ) ( T.hom i j))
   have hstep (r i : Nat) :
@@ -1800,7 +1800,7 @@ def integralIteratedSubdivisionPrism (X : Type u) [TopologicalSpace X]
     dsimp only [Homotopy.compLeft] at h
     simpa only [Category.comp_id, pow_succ',
       CategoryTheory.End.mul_def, S, CategoryTheory.End.of, CategoryTheory.End.asHom] using h
-  have hc (r i : Nat) : 𝟙 ((integralChains X).X i) =
+  have hc (r i : Nat) : 𝟙 ((qC X).X i) =
       dNext i (P r) + prevD i (P r) + (CategoryTheory.End.asHom (S ^ r)).f i := by
     induction r with
     | zero =>
@@ -1827,88 +1827,88 @@ def integralIteratedSubdivisionPrism (X : Type u) [TopologicalSpace X]
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {I : Type v}
 theorem integralSubdivision_small (U : I → Set X) (n : Nat)
-    (c : (integralChains X).X n) (hc : c ∈ integralSmallChains U n) :
-    (integralBarycentricSubdivision X).f n c ∈ integralSmallChains U n := by
-  have hle : integralSmallChains U n ≤
-      (integralSmallChains U n).comap ((integralBarycentricSubdivision X).f n).hom := by
+    (c : (qC X).X n) (hc : c ∈ qK U n) :
+    (qV X).f n c ∈ qK U n := by
+  have hle : qK U n ≤
+      (qK U n).comap ((qV X).f n).hom := by
     apply Submodule.span_le.mpr
     rintro _ ⟨s, rfl⟩
-    change (integralBarycentricSubdivision X).f n
-      (integralSingularGenerator s.val (ULift.up 1)) ∈ integralSmallChains U n
-    have hS : (integralBarycentricSubdivision X).f n
-        (integralSingularGenerator s.val (ULift.up 1)) =
-      integralTupleRealization n n s.val
-        (integralOrderedSubdivision (integralSimplexBarycenter n) (n + 1)
-          (Finsupp.single (integralSimplexVertices n) 1)) := by
-      let Q (t : C(integralSimplex n, X)) :=
-        integralTupleRealization n n t
-          (integralOrderedSubdivision (integralSimplexBarycenter n) (n + 1)
-            (Finsupp.single (integralSimplexVertices n) 1))
-      let : MulAction Int ((integralChains X).X n) :=
-        ((integralChains X).X n).isModule.toDistribMulAction.toMulAction
-      change (Finsupp.lsum (N := (integralChains X).X n) Int
-        (fun t : C(integralSimplex n, X) =>
+    change (qV X).f n
+      (qD s.val (ULift.up 1)) ∈ qK U n
+    have hS : (qV X).f n
+        (qD s.val (ULift.up 1)) =
+      qL n n s.val
+        (qI (qJ n) (n + 1)
+          (Finsupp.single (qS n) 1)) := by
+      let Q (t : C(qG n, X)) :=
+        qL n n t
+          (qI (qJ n) (n + 1)
+            (Finsupp.single (qS n) 1))
+      let : MulAction Int ((qC X).X n) :=
+        ((qC X).X n).isModule.toDistribMulAction.toMulAction
+      change (Finsupp.lsum (N := (qC X).X n) Int
+        (fun t : C(qG n, X) =>
           (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-            (M := (integralChains X).X n) (Q t)))
-        (integralChainCoordinates X n (integralSingularGenerator s.val (ULift.up 1))) = Q s.val
-      rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+            (M := (qC X).X n) (Q t)))
+        (qR X n (qD s.val (ULift.up 1))) = Q s.val
+      rw [qf, Finsupp.lsum_single,
         LinearMap.smulRight_apply]
-      exact (int_smul_eq_zsmul ((integralChains X).X n).isModule 1 _).trans (one_zsmul _)
+      exact (int_smul_eq_zsmul ((qC X).X n).isModule 1 _).trans (one_zsmul _)
     rw [hS]
     exact integralTupleRealization_small U n n s.val s.property _
   exact hle hc
 
 theorem integralIteratedSubdivisionPrism_small (U : I → Set X) (k i j : Nat)
-    (c : (integralChains X).X i) (hc : c ∈ integralSmallChains U i) :
-    (integralIteratedSubdivisionPrism X k).hom i j c ∈ integralSmallChains U j := by
-  let S : CategoryTheory.End (integralChains X) :=
-    CategoryTheory.End.of (integralBarycentricSubdivision X)
-  have hpow (r n : Nat) (c : (integralChains X).X n)
-      (hc : c ∈ integralSmallChains U n) :
-      (CategoryTheory.End.asHom (S ^ r)).f n c ∈ integralSmallChains U n := by
+    (c : (qC X).X i) (hc : c ∈ qK U i) :
+    (integralIteratedSubdivisionPrism X k).hom i j c ∈ qK U j := by
+  let S : CategoryTheory.End (qC X) :=
+    CategoryTheory.End.of (qV X)
+  have hpow (r n : Nat) (c : (qC X).X n)
+      (hc : c ∈ qK U n) :
+      (CategoryTheory.End.asHom (S ^ r)).f n c ∈ qK U n := by
     induction r with
     | zero => simpa using hc
     | succ r ih =>
         rw [pow_succ', CategoryTheory.End.mul_def]
         exact integralSubdivision_small U n _ ih
-  have hT (a b : Nat) (c : (integralChains X).X a)
-      (hc : c ∈ integralSmallChains U a) :
-      (integralSubdivisionPrism X).hom a b c ∈ integralSmallChains U b := by
+  have hT (a b : Nat) (c : (qC X).X a)
+      (hc : c ∈ qK U a) :
+      (zI X).hom a b c ∈ qK U b := by
     by_cases hab : a + 1 = b
     · subst b
-      have hle : integralSmallChains U a ≤ (integralSmallChains U (a + 1)).comap
-          ((integralSubdivisionPrism X).hom a (a + 1)).hom := by
+      have hle : qK U a ≤ (qK U (a + 1)).comap
+          ((zI X).hom a (a + 1)).hom := by
         apply Submodule.span_le.mpr
         rintro _ ⟨s, rfl⟩
-        change (integralSubdivisionPrism X).hom a (a + 1)
-          (integralSingularGenerator s.val (ULift.up 1)) ∈ integralSmallChains U (a + 1)
-        have hgen : (integralSubdivisionPrism X).hom a (a + 1)
-            (integralSingularGenerator s.val (ULift.up 1)) =
-          integralTupleRealization a (a + 1) s.val
-            (integralOrderedPrism (integralSimplexBarycenter a) (a + 1)
-              (Finsupp.single (integralSimplexVertices a) 1)) := by
-          let Q (t : C(integralSimplex a, X)) :=
-            integralTupleRealization a (a + 1) t
-              (integralOrderedPrism (integralSimplexBarycenter a) (a + 1)
-                (Finsupp.single (integralSimplexVertices a) 1))
-          let : MulAction Int ((integralChains X).X (a + 1)) :=
-            ((integralChains X).X (a + 1)).isModule.toDistribMulAction.toMulAction
-          simp only [integralSubdivisionPrism, dif_pos rfl, eqToHom_refl]
-          change (Finsupp.lsum (N := (integralChains X).X (a + 1)) Int
-            (fun t : C(integralSimplex a, X) =>
+        change (zI X).hom a (a + 1)
+          (qD s.val (ULift.up 1)) ∈ qK U (a + 1)
+        have hgen : (zI X).hom a (a + 1)
+            (qD s.val (ULift.up 1)) =
+          qL a (a + 1) s.val
+            (qX (qJ a) (a + 1)
+              (Finsupp.single (qS a) 1)) := by
+          let Q (t : C(qG a, X)) :=
+            qL a (a + 1) t
+              (qX (qJ a) (a + 1)
+                (Finsupp.single (qS a) 1))
+          let : MulAction Int ((qC X).X (a + 1)) :=
+            ((qC X).X (a + 1)).isModule.toDistribMulAction.toMulAction
+          simp only [zI, dif_pos rfl, eqToHom_refl]
+          change (Finsupp.lsum (N := (qC X).X (a + 1)) Int
+            (fun t : C(qG a, X) =>
               (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-                (M := (integralChains X).X (a + 1)) (Q t)))
-            (integralChainCoordinates X a (integralSingularGenerator s.val (ULift.up 1))) = Q s.val
-          rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+                (M := (qC X).X (a + 1)) (Q t)))
+            (qR X a (qD s.val (ULift.up 1))) = Q s.val
+          rw [qf, Finsupp.lsum_single,
             LinearMap.smulRight_apply]
-          exact (int_smul_eq_zsmul ((integralChains X).X (a + 1)).isModule 1 _).trans (one_zsmul _)
+          exact (int_smul_eq_zsmul ((qC X).X (a + 1)).isModule 1 _).trans (one_zsmul _)
         rw [hgen]
         exact integralTupleRealization_small U a (a + 1) s.val s.property _
       exact hle hc
-    · rw [(integralSubdivisionPrism X).zero a b hab]
-      exact (integralSmallChains U b).zero_mem
+    · rw [(zI X).zero a b hab]
+      exact (qK U b).zero_mem
   change ((∑ r ∈ Finset.range k,
-    (CategoryStruct.comp ((CategoryTheory.End.asHom (S ^ r)).f i ) ( (integralSubdivisionPrism X).hom i j))).hom) c ∈ _
+    (CategoryStruct.comp ((CategoryTheory.End.asHom (S ^ r)).f i ) ( (zI X).hom i j))).hom) c ∈ _
   rw [ModuleCat.hom_sum, LinearMap.sum_apply]
   apply Submodule.sum_mem
   intro r _
@@ -1916,98 +1916,98 @@ theorem integralIteratedSubdivisionPrism_small (U : I → Set X) (k i j : Nat)
 
 theorem integral_subdivision_eventually_small (U : I → Set X)
     (hU : ∀ i, IsOpen (U i)) (hcover : (⋃ i, U i) = Set.univ)
-    (n : Nat) (c : (integralChains X).X n) :
-    ∃ k : Nat, (integralSubdivisionIterate X k).f n c ∈ integralSmallChains U n := by
-  let S : CategoryTheory.End (integralChains X) :=
-    CategoryTheory.End.of (integralBarycentricSubdivision X)
-  have hS (m : Nat) (s : C(integralSimplex m, X)) :
-      (integralBarycentricSubdivision X).f m (integralSingularGenerator s (ULift.up 1)) =
-        integralTupleRealization m m s
-          (integralOrderedSubdivision (integralSimplexBarycenter m) (m + 1)
-            (Finsupp.single (integralSimplexVertices m) 1)) := by
-    let Q (t : C(integralSimplex m, X)) :=
-      integralTupleRealization m m t
-        (integralOrderedSubdivision (integralSimplexBarycenter m) (m + 1)
-          (Finsupp.single (integralSimplexVertices m) 1))
-    let : MulAction Int ((integralChains X).X m) :=
-      ((integralChains X).X m).isModule.toDistribMulAction.toMulAction
-    change (Finsupp.lsum (N := (integralChains X).X m) Int
-      (fun t : C(integralSimplex m, X) =>
+    (n : Nat) (c : (qC X).X n) :
+    ∃ k : Nat, (integralSubdivisionIterate X k).f n c ∈ qK U n := by
+  let S : CategoryTheory.End (qC X) :=
+    CategoryTheory.End.of (qV X)
+  have hS (m : Nat) (s : C(qG m, X)) :
+      (qV X).f m (qD s (ULift.up 1)) =
+        qL m m s
+          (qI (qJ m) (m + 1)
+            (Finsupp.single (qS m) 1)) := by
+    let Q (t : C(qG m, X)) :=
+      qL m m t
+        (qI (qJ m) (m + 1)
+          (Finsupp.single (qS m) 1))
+    let : MulAction Int ((qC X).X m) :=
+      ((qC X).X m).isModule.toDistribMulAction.toMulAction
+    change (Finsupp.lsum (N := (qC X).X m) Int
+      (fun t : C(qG m, X) =>
         (ULift.moduleEquiv : ULift.{u} Int ≃ₗ[Int] Int).toLinearMap.smulRight
-          (M := (integralChains X).X m) (Q t)))
-      (integralChainCoordinates X m (integralSingularGenerator s (ULift.up 1))) = Q s
-    rw [integralChainCoordinates_generator, Finsupp.lsum_single,
+          (M := (qC X).X m) (Q t)))
+      (qR X m (qD s (ULift.up 1))) = Q s
+    rw [qf, Finsupp.lsum_single,
       LinearMap.smulRight_apply]
-    exact (int_smul_eq_zsmul ((integralChains X).X m).isModule 1 _).trans (one_zsmul _)
+    exact (int_smul_eq_zsmul ((qC X).X m).isModule 1 _).trans (one_zsmul _)
   -- This identifies the actual chain-map iterate with the geometric ordered iterate.
-  have hreal (d m : Nat) (s : C(integralSimplex d, X))
-      (b : integralOrderedChains (integralSimplex d) (m + 1)) :
-      (integralBarycentricSubdivision X).f m (integralTupleRealization d m s b) =
-        integralTupleRealization d m s
-          (integralOrderedSubdivision (integralSimplexBarycenter d) (m + 1) b) := by
-    have he : ((integralBarycentricSubdivision X).f m).hom.comp
-          (integralTupleRealization d m s) =
-        (integralTupleRealization d m s).comp
-          (integralOrderedSubdivision (integralSimplexBarycenter d) (m + 1)) := by
+  have hreal (d m : Nat) (s : C(qG d, X))
+      (b : qU (qG d) (m + 1)) :
+      (qV X).f m (qL d m s b) =
+        qL d m s
+          (qI (qJ d) (m + 1) b) := by
+    have he : ((qV X).f m).hom.comp
+          (qL d m s) =
+        (qL d m s).comp
+          (qI (qJ d) (m + 1)) := by
       apply Finsupp.lhom_ext'
       intro w
       apply LinearMap.ext_ring
-      change (integralBarycentricSubdivision X).f m
-          (integralTupleRealization d m s (Finsupp.single w 1)) =
-        integralTupleRealization d m s
-          (integralOrderedSubdivision (integralSimplexBarycenter d) (m + 1)
+      change (qV X).f m
+          (qL d m s (Finsupp.single w 1)) =
+        qL d m s
+          (qI (qJ d) (m + 1)
             (Finsupp.single w 1))
-      have hb (k : Nat) (v : Fin (k + 1) → integralSimplex m) :
-          integralSimplexAffine w (integralSimplexBarycenter m k v) =
-            integralSimplexBarycenter d k (integralSimplexAffine w ∘ v) :=
+      have hb (k : Nat) (v : Fin (k + 1) → qG m) :
+          qN w (qJ m k v) =
+            qJ d k (qN w ∘ v) :=
         integralSimplexAffine_barycenter w v
-      have hvertex : integralSimplexAffine w ∘ integralSimplexVertices m = w := by
+      have hvertex : qN w ∘ qS m = w := by
         funext i
-        exact integralSimplexAffine_vertex w i
-      rw [integralTupleRealization_single, one_smul, hS,
+        exact zo w i
+      rw [qk, one_smul, hS,
         integralTupleRealization_affine,
-        integralOrderedSubdivision_map (integralSimplexBarycenter m)
-          (integralSimplexBarycenter d) (integralSimplexAffine w) hb,
-        integralOrderedMap_single, hvertex]
+        integralOrderedSubdivision_map (qJ m)
+          (qJ d) (qN w) hb,
+        qt, hvertex]
     exact LinearMap.congr_fun he b
-  have hiter (r d m : Nat) (s : C(integralSimplex d, X))
-      (b : integralOrderedChains (integralSimplex d) (m + 1)) :
-      (CategoryTheory.End.asHom (S ^ r)).f m (integralTupleRealization d m s b) =
-        integralTupleRealization d m s
-          ((integralOrderedSubdivision (integralSimplexBarycenter d) (m + 1) ^ r) b) := by
+  have hiter (r d m : Nat) (s : C(qG d, X))
+      (b : qU (qG d) (m + 1)) :
+      (CategoryTheory.End.asHom (S ^ r)).f m (qL d m s b) =
+        qL d m s
+          ((qI (qJ d) (m + 1) ^ r) b) := by
     induction r with
     | zero => rfl
     | succ r ih =>
         rw [pow_succ', CategoryTheory.End.mul_def]
-        change (integralBarycentricSubdivision X).f m
-            ((CategoryTheory.End.asHom (S ^ r)).f m (integralTupleRealization d m s b)) = _
+        change (qV X).f m
+            ((CategoryTheory.End.asHom (S ^ r)).f m (qL d m s b)) = _
         rw [ih, hreal, pow_succ', Module.End.mul_apply]
-  have hpow (r m : Nat) (b : (integralChains X).X m)
-      (hb : b ∈ integralSmallChains U m) :
-      (CategoryTheory.End.asHom (S ^ r)).f m b ∈ integralSmallChains U m := by
+  have hpow (r m : Nat) (b : (qC X).X m)
+      (hb : b ∈ qK U m) :
+      (CategoryTheory.End.asHom (S ^ r)).f m b ∈ qK U m := by
     induction r with
     | zero => simpa using hb
     | succ r ih =>
         rw [pow_succ', CategoryTheory.End.mul_def]
         exact integralSubdivision_small U m _ ih
-  have hgen (s : C(integralSimplex n, X)) :
+  have hgen (s : C(qG n, X)) :
       ∃ r : Nat, (CategoryTheory.End.asHom (S ^ r)).f n
-        (integralSingularGenerator s (ULift.up 1)) ∈ integralSmallChains U n := by
+        (qD s (ULift.up 1)) ∈ qK U n := by
     cases n with
     | zero =>
-        have hx : s (integralSimplexVertices 0 0) ∈ ⋃ i, U i := by
+        have hx : s (qS 0 0) ∈ ⋃ i, U i := by
           rw [hcover]
           exact Set.mem_univ _
         obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
-        have hs : IntegralSmallSimplex U s := by
+        have hs : zu U s := by
           refine ⟨i, ?_⟩
           rintro _ ⟨z, rfl⟩
-          simpa only [Subsingleton.elim z (integralSimplexVertices 0 0)] using hi
+          simpa only [Subsingleton.elim z (qS 0 0)] using hi
         refine ⟨0, ?_⟩
-        change integralSingularGenerator s (ULift.up 1) ∈ integralSmallChains U 0
+        change qD s (ULift.up 1) ∈ qK U 0
         exact Submodule.subset_span ⟨⟨s, hs⟩, rfl⟩
     | succ m =>
-        let V : I → Set (integralSimplex (m + 1)) := fun i => s ⁻¹' U i
+        let V : I → Set (qG (m + 1)) := fun i => s ⁻¹' U i
         have hV : ∀ i, IsOpen (V i) := fun i => (hU i).preimage s.continuous
         have hVc : Set.univ ⊆ ⋃ i, V i := by
           intro z _
@@ -2025,62 +2025,62 @@ theorem integral_subdivision_eventually_small (U : I → Set X)
         have hlim : ∀ᶠ r in Filter.atTop, q ^ r < δ :=
           (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).eventually (gt_mem_nhds hδ)
         obtain ⟨r, hr⟩ := hlim.exists
-        let b := (integralOrderedSubdivision (integralSimplexBarycenter (m + 1))
-          (m + 2) ^ r) (Finsupp.single (integralSimplexVertices (m + 1)) 1)
+        let b := (qI (qJ (m + 1))
+          (m + 2) ^ r) (Finsupp.single (qS (m + 1)) 1)
         have hvertices (i j : Fin (m + 2)) :
-            dist (integralSimplexVertices (m + 1) i)
-              (integralSimplexVertices (m + 1) j) ≤ 1 := by
+            dist (qS (m + 1) i)
+              (qS (m + 1) j) ≤ 1 := by
           exact (Metric.dist_le_diam_of_mem
             (isCompact_stdSimplex Real (Fin (m + 2))).isBounded
-            (integralSimplexVertices (m + 1) i).property
-            (integralSimplexVertices (m + 1) j).property).trans diam_stdSimplex_le
-        have hsmall (w : Fin (m + 2) → integralSimplex (m + 1)) (hw : w ∈ b.support) :
-            IntegralSmallSimplex U (s.comp (integralSimplexAffine w)) := by
+            (qS (m + 1) i).property
+            (qS (m + 1) j).property).trans diam_stdSimplex_le
+        have hsmall (w : Fin (m + 2) → qG (m + 1)) (hw : w ∈ b.support) :
+            zu U (s.comp (qN w)) := by
           have hmesh : ∀ i j, dist (w i) (w j) ≤ q ^ r := by
             simpa only [q, mul_one] using
-              integralSimplexSubdivision_iterate_mesh r (integralSimplexVertices (m + 1))
+              integralSimplexSubdivision_iterate_mesh r (qS (m + 1))
                 1 zero_le_one hvertices w hw
           obtain ⟨i, hi⟩ := hball (w 0) (Set.mem_univ _)
           refine ⟨i, ?_⟩
           rintro _ ⟨z, rfl⟩
           apply hi
-          change dist (integralSimplexAffine w z) (w 0) < δ
+          change dist (qN w z) (w 0) < δ
           have hd := integralSimplexAffine_dist_le w (q ^ r) (pow_nonneg hq0 r)
-            hmesh z (integralSimplexVertices (m + 1) 0)
-          rw [integralSimplexAffine_vertex] at hd
+            hmesh z (qS (m + 1) 0)
+          rw [zo] at hd
           exact hd.trans_lt hr
-        have hbase : integralTupleRealization (m + 1) (m + 1) s
-            (Finsupp.single (integralSimplexVertices (m + 1)) 1) =
-              integralSingularGenerator s (ULift.up 1) := by
-          rw [integralTupleRealization_single, one_smul,
-            integralSimplexAffine_vertices, ContinuousMap.comp_id]
+        have hbase : qL (m + 1) (m + 1) s
+            (Finsupp.single (qS (m + 1)) 1) =
+              qD s (ULift.up 1) := by
+          rw [qk, one_smul,
+            zV, ContinuousMap.comp_id]
         refine ⟨r, ?_⟩
         rw [← hbase, hiter]
-        change integralTupleRealization (m + 1) (m + 1) s b ∈ integralSmallChains U (m + 1)
+        change qL (m + 1) (m + 1) s b ∈ qK U (m + 1)
         rw [← Finsupp.sum_single b]
-        change integralTupleRealization (m + 1) (m + 1) s
-          (∑ w ∈ b.support, Finsupp.single w (b w)) ∈ integralSmallChains U (m + 1)
+        change qL (m + 1) (m + 1) s
+          (∑ w ∈ b.support, Finsupp.single w (b w)) ∈ qK U (m + 1)
         rw [map_sum]
         apply Submodule.sum_mem
         intro w hw
-        rw [integralTupleRealization_single]
-        apply (integralSmallChains U (m + 1)).toAddSubgroup.zsmul_mem
+        rw [qk]
+        apply (qK U (m + 1)).toAddSubgroup.zsmul_mem
         exact Submodule.subset_span ⟨⟨_, hsmall w hw⟩, rfl⟩
   choose count hcount using hgen
-  let k := (integralChainCoordinates X n c).support.sup count
+  let k := (qR X n c).support.sup count
   refine ⟨k, ?_⟩
-  change (CategoryTheory.End.asHom (S ^ k)).f n c ∈ integralSmallChains U n
+  change (CategoryTheory.End.asHom (S ^ k)).f n c ∈ qK U n
   rw [integral_chain_finite_representation n c, map_sum]
   apply Submodule.sum_mem
   intro s hs
-  let a := integralChainCoordinates X n c s
+  let a := qR X n c s
   have ha : a = a.down • (ULift.up 1 : ULift.{u} Int) := by
     apply ULift.ext
     simp
-  change (CategoryTheory.End.asHom (S ^ k)).f n (integralSingularGenerator s a) ∈ _
+  change (CategoryTheory.End.asHom (S ^ k)).f n (qD s a) ∈ _
   rw [ha]
   simp only [map_zsmul]
-  apply (integralSmallChains U n).toAddSubgroup.zsmul_mem
+  apply (qK U n).toAddSubgroup.zsmul_mem
   have hle : count s ≤ k := Finset.le_sup hs
   have hk : k = (k - count s) + count s := (Nat.sub_add_cancel hle).symm
   rw [hk, pow_add, CategoryTheory.End.mul_def]
@@ -2133,20 +2133,20 @@ private theorem integralSmall_boundary
     {X : Type u} [TopologicalSpace X] {I : Type v}
     (U : I → Set X) (hU : ∀ i, IsOpen (U i))
     (hcover : (⋃ i, U i) = Set.univ) (n : Nat)
-    (c : (integralChains X).X n)
-    (hc : (integralChains X).d n (n - 1) c = 0)
-    (hsmall : c ∈ integralSmallChains U n)
-    (b : (integralChains X).X (n + 1))
-    (hb : (integralChains X).d (n + 1) n b = c) :
-    ∃ b' : (integralChains X).X (n + 1),
-      b' ∈ integralSmallChains U (n + 1) ∧
-      (integralChains X).d (n + 1) n b' = c := by
+    (c : (qC X).X n)
+    (hc : (qC X).d n (n - 1) c = 0)
+    (hsmall : c ∈ qK U n)
+    (b : (qC X).X (n + 1))
+    (hb : (qC X).d (n + 1) n b = c) :
+    ∃ b' : (qC X).X (n + 1),
+      b' ∈ qK U (n + 1) ∧
+      (qC X).d (n + 1) n b' = c := by
   obtain ⟨k, hk⟩ := integral_subdivision_eventually_small U hU hcover (n + 1) b
-  let K := integralChains X
+  let K := qC X
   let S := integralSubdivisionIterate X k
   let H := integralIteratedSubdivisionPrism X k
   refine ⟨S.f (n + 1) b + H.hom n (n + 1) c,
-    (integralSmallChains U (n + 1)).add_mem hk
+    (qK U (n + 1)).add_mem hk
       (integralIteratedSubdivisionPrism_small U k n (n + 1) c hsmall), ?_⟩
   have hbS : K.d (n + 1) n (S.f (n + 1) b) = S.f n c := by
     have he := congrArg (fun q => q b) (S.comm (n + 1) n)
@@ -2178,10 +2178,10 @@ variable {X : Type u} [TopologicalSpace X] {I : Type v}
 theorem integralSmallChainInclusion_homology_isIso
     (U : I → Set X) (hU : ∀ i, IsOpen (U i))
     (hcover : (⋃ i, U i) = Set.univ) (n : Nat) :
-    IsIso (HomologicalComplex.homologyMap (integralSmallChainInclusion U) n) := by
-  let K := integralChains X
-  let L := integralSmallChainComplex U
-  let f := integralSmallChainInclusion U
+    IsIso (HomologicalComplex.homologyMap (qa U) n) := by
+  let K := qC X
+  let L := zF U
+  let f := qa U
   have hi (z : L.cycles n) :
       K.iCycles n (HomologicalComplex.cyclesMap f n z) =
         f.f n (L.iCycles n z) := by
@@ -2252,7 +2252,7 @@ theorem integralSmallChainInclusion_homology_isIso
 theorem integralSmallChainInclusion_quasiIso
     (U : I → Set X) (hU : ∀ i, IsOpen (U i))
     (hcover : (⋃ i, U i) = Set.univ) :
-    QuasiIso (integralSmallChainInclusion U) := by
+    QuasiIso (qa U) := by
   rw [quasiIso_iff]
   intro n
   rw [quasiIsoAt_iff_isIso_homologyMap]
@@ -2282,20 +2282,20 @@ namespace Poincare.Topology
 variable {X : Type u} [TopologicalSpace X] {I : Type v}
 
 private theorem integralSubspaceChains_small (U : I → Set X) (A : Set X)
-    (n : Nat) (c : (integralChains A).X n)
-    (hc : c ∈ integralSmallChains (fun i => (Subtype.val : A → X) ⁻¹' U i) n) :
-    (integralSubspaceChains A).f n c ∈ integralSmallChains U n := by
+    (n : Nat) (c : (qC A).X n)
+    (hc : c ∈ qK (fun i => (Subtype.val : A → X) ⁻¹' U i) n) :
+    (qB A).f n c ∈ qK U n := by
   let V : I → Set A := fun i => (Subtype.val : A → X) ⁻¹' U i
-  have hle : integralSmallChains V n ≤
-      (integralSmallChains U n).comap ((integralSubspaceChains A).f n).hom := by
+  have hle : qK V n ≤
+      (qK U n).comap ((qB A).f n).hom := by
     apply Submodule.span_le.mpr
     rintro _ ⟨s, rfl⟩
     let v : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-    have he := congrArg (fun q => q (ULift.up 1)) (integralSingularGenerator_map s.val v)
-    change (integralSubspaceChains A).f n (integralSingularGenerator s.val (ULift.up 1)) =
-      integralSingularGenerator (v.comp s.val) (ULift.up 1) at he
-    change (integralSubspaceChains A).f n (integralSingularGenerator s.val (ULift.up 1))
-      ∈ integralSmallChains U n
+    have he := congrArg (fun q => q (ULift.up 1)) (zZ s.val v)
+    change (qB A).f n (qD s.val (ULift.up 1)) =
+      qD (v.comp s.val) (ULift.up 1) at he
+    change (qB A).f n (qD s.val (ULift.up 1))
+      ∈ qK U n
     rw [he]
     apply Submodule.subset_span
     refine ⟨⟨v.comp s.val, ?_⟩, rfl⟩
@@ -2306,27 +2306,27 @@ private theorem integralSubspaceChains_small (U : I → Set X) (A : Set X)
   exact hle hc
 
 /-- The subspace-chain inclusion restricted to small chains. -/
-def integralSmallSubspaceChains (U : I → Set X) (A : Set X) :
-    integralSmallChainComplex (fun i => (Subtype.val : A → X) ⁻¹' U i) ⟶
-      integralSmallChainComplex U where
+def qy (U : I → Set X) (A : Set X) :
+    zF (fun i => (Subtype.val : A → X) ⁻¹' U i) ⟶
+      zF U where
   f n := by
     let V : I → Set A := fun i => (Subtype.val : A → X) ⁻¹' U i
-    letI : Module Int (integralSmallChains V n) := (integralSmallChains V n).module
-    letI : Module Int (integralSmallChains U n) := (integralSmallChains U n).module
-    exact ModuleCat.ofHom (LinearMap.codRestrict (integralSmallChains U n)
-      (((integralSubspaceChains A).f n).hom.domRestrict (integralSmallChains V n))
+    letI : Module Int (qK V n) := (qK V n).module
+    letI : Module Int (qK U n) := (qK U n).module
+    exact ModuleCat.ofHom (LinearMap.codRestrict (qK U n)
+      (((qB A).f n).hom.domRestrict (qK V n))
       (fun c => integralSubspaceChains_small U A n c.val c.property))
   comm' i j _ := by
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro c
     apply Subtype.ext
-    exact congrArg (fun q => q c.val) ((integralSubspaceChains A).comm i j)
+    exact congrArg (fun q => q c.val) ((qB A).comm i j)
 
-theorem integralSmallSubspaceChains_inclusion (U : I → Set X) (A : Set X) :
-    (CategoryStruct.comp (integralSmallSubspaceChains U A ) ( integralSmallChainInclusion U)) =
-      (CategoryStruct.comp (integralSmallChainInclusion (fun i => (Subtype.val : A → X) ⁻¹' U i) ) (
-        integralSubspaceChains A)) := by
+theorem zP (U : I → Set X) (A : Set X) :
+    (CategoryStruct.comp (qy U A ) ( qa U)) =
+      (CategoryStruct.comp (qa (fun i => (Subtype.val : A → X) ⁻¹' U i) ) (
+        qB A)) := by
   apply HomologicalComplex.Hom.ext
   funext n
   apply ModuleCat.hom_ext
@@ -2335,42 +2335,42 @@ theorem integralSmallSubspaceChains_inclusion (U : I → Set X) (A : Set X) :
   rfl
 
 theorem integralSmallSubspaceChains_mono (U : I → Set X) (A : Set X) :
-    Mono (integralSmallSubspaceChains U A) := by
-  let : Mono (integralSubspaceChains A) := integralSubspaceChains_mono A
+    Mono (qy U A) := by
+  let : Mono (qB A) := integralSubspaceChains_mono A
   apply HomologicalComplex.mono_of_mono_f
   intro n
   apply (ModuleCat.mono_iff_injective _).mpr
   intro a b h
   apply Subtype.ext
-  apply (ModuleCat.mono_iff_injective ((integralSubspaceChains A).f n)).mp inferInstance
+  apply (ModuleCat.mono_iff_injective ((qB A).f n)).mp inferInstance
   exact congrArg Subtype.val h
 
 /-- The actual cokernel complex of small chains of the subspace. -/
 abbrev integralSmallRelativeChains (U : I → Set X) (A : Set X) :
     ChainComplex (ModuleCat.{u} Int) Nat :=
-  cokernel (integralSmallSubspaceChains U A)
+  cokernel (qy U A)
 
 abbrev integralSmallRelativeProjection (U : I → Set X) (A : Set X) :
-    integralSmallChainComplex U ⟶ integralSmallRelativeChains U A :=
-  cokernel.π (integralSmallSubspaceChains U A)
+    zF U ⟶ integralSmallRelativeChains U A :=
+  cokernel.π (qy U A)
 
 /-- The canonical relative comparison induced by the two small-chain inclusions. -/
-def integralSmallRelativeComparison (U : I → Set X) (A : Set X) :
-    integralSmallRelativeChains U A ⟶ integralRelativeChains A :=
-  cokernel.map (integralSmallSubspaceChains U A) (integralSubspaceChains A)
-    (integralSmallChainInclusion (fun i => (Subtype.val : A → X) ⁻¹' U i))
-    (integralSmallChainInclusion U) (integralSmallSubspaceChains_inclusion U A)
+def zR (U : I → Set X) (A : Set X) :
+    integralSmallRelativeChains U A ⟶ qF A :=
+  cokernel.map (qy U A) (qB A)
+    (qa (fun i => (Subtype.val : A → X) ⁻¹' U i))
+    (qa U) (zP U A)
 
 theorem integralSmallRelativeComparison_projection (U : I → Set X) (A : Set X) :
-    (CategoryStruct.comp (integralSmallRelativeProjection U A ) ( integralSmallRelativeComparison U A)) =
-      (CategoryStruct.comp (integralSmallChainInclusion U ) ( integralRelativeProjection A)) :=
+    (CategoryStruct.comp (integralSmallRelativeProjection U A ) ( zR U A)) =
+      (CategoryStruct.comp (qa U ) ( qA A)) :=
   cokernel.π_desc _ _ _
 
 /-- Small relative chains compute relative integral homology for every open cover. -/
 theorem integralSmallRelativeComparison_quasiIso
     (U : I → Set X) (hU : ∀ i, IsOpen (U i))
     (hcover : (⋃ i, U i) = Set.univ) (A : Set X) :
-    QuasiIso (integralSmallRelativeComparison U A) := by
+    QuasiIso (zR U A) := by
   let V : I → Set A := fun i => (Subtype.val : A → X) ⁻¹' U i
   have hV : ∀ i, IsOpen (V i) := fun i => (hU i).preimage continuous_subtype_val
   have hcoverV : (⋃ i, V i) = Set.univ := by
@@ -2379,25 +2379,25 @@ theorem integralSmallRelativeComparison_quasiIso
     have ha : a.val ∈ ⋃ i, U i := by rw [hcover]; exact Set.mem_univ _
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ha
     exact Set.mem_iUnion.mpr ⟨i, hi⟩
-  let S := ShortComplex.cokernelSequence (integralSmallSubspaceChains U A)
+  let S := ShortComplex.cokernelSequence (qy U A)
   have hS : S.ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact _
       mono_f := integralSmallSubspaceChains_mono U A }
   let φ : S ⟶ integralPairSequence A :=
-    { τ₁ := integralSmallChainInclusion V
-      τ₂ := integralSmallChainInclusion U
-      τ₃ := integralSmallRelativeComparison U A
-      comm₁₂ := integralSmallSubspaceChains_inclusion U A
+    { τ₁ := qa V
+      τ₂ := qa U
+      τ₃ := zR U A
+      comm₁₂ := zP U A
       comm₂₃ := (integralSmallRelativeComparison_projection U A).symm }
   exact HomologicalComplex.HomologySequence.quasiIso_τ₃ φ hS
-    (integralPairSequence_shortExact A)
+    (qx A)
     (integralSmallChainInclusion_quasiIso V hV hcoverV)
     (integralSmallChainInclusion_quasiIso U hU hcover)
 
 theorem integralSmallRelativeComparison_homology_isIso
     (U : I → Set X) (hU : ∀ i, IsOpen (U i))
     (hcover : (⋃ i, U i) = Set.univ) (A : Set X) (n : Nat) :
-    IsIso (HomologicalComplex.homologyMap (integralSmallRelativeComparison U A) n) := by
+    IsIso (HomologicalComplex.homologyMap (zR U A) n) := by
   let := integralSmallRelativeComparison_quasiIso U hU hcover A
   infer_instance
 
@@ -2478,11 +2478,11 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- The canonical excision map for a two-member open cover is an integral
 homology isomorphism, including degree zero. -/
-theorem integral_open_cover_excision
+theorem zn
     (A B : Set X) (hA : IsOpen A) (hB : IsOpen B)
     (hcover : A ∪ B = Set.univ) (n : Nat) :
     IsIso (HomologicalComplex.homologyMap
-      (integralRelativeMap (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
+      (zG (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
         (A := (Subtype.val : B → X) ⁻¹' A) (B := A) (fun _ hb => hb)) n) := by
   let U : Bool → Set X := fun b => if b then A else B
   let UA : Bool → Set A := fun b => (Subtype.val : A → X) ⁻¹' U b
@@ -2494,27 +2494,27 @@ theorem integral_open_cover_excision
   have hUB : UB false = Set.univ := by
     ext b
     exact ⟨fun _ => Set.mem_univ _, fun _ => b.property⟩
-  let jA := integralSmallChainInclusion UA
-  let jB := integralSmallChainInclusion UB
-  let j := integralSmallChainInclusion U
+  let jA := qa UA
+  let jB := qa UB
+  let j := qa U
   let : IsIso jA := integralSmallChainInclusion_isIso_of_univ UA true hUA
   let : IsIso jB := integralSmallChainInclusion_isIso_of_univ UB false hUB
-  let f := integralSubspaceChains AB
-  let g := integralSmallSubspaceChains U A
-  let q := (CategoryStruct.comp (inv jB ) ( integralSmallSubspaceChains U B))
+  let f := qB AB
+  let g := qy U A
+  let q := (CategoryStruct.comp (inv jB ) ( qy U B))
   let a : C(AB, A) := ⟨fun x => ⟨x.val.val, x.property⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
-  let t := integralChainsFunctor.map (TopCat.ofHom a)
+  let t := qP.map (TopCat.ofHom a)
   let p := (CategoryStruct.comp (t ) ( inv jA))
-  have hg : (CategoryStruct.comp (g ) ( j)) = (CategoryStruct.comp (jA ) ( integralSubspaceChains A)) :=
-    integralSmallSubspaceChains_inclusion U A
-  have hq : (CategoryStruct.comp (q ) ( j)) = integralSubspaceChains B := by
+  have hg : (CategoryStruct.comp (g ) ( j)) = (CategoryStruct.comp (jA ) ( qB A)) :=
+    zP U A
+  have hq : (CategoryStruct.comp (q ) ( j)) = qB B := by
     dsimp only [q]
-    rw [Category.assoc, integralSmallSubspaceChains_inclusion U B,
+    rw [Category.assoc, zP U B,
       ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
-  have ht : (CategoryStruct.comp (f ) ( integralSubspaceChains B)) = (CategoryStruct.comp (t ) ( integralSubspaceChains A)) := by
-    change (CategoryStruct.comp (integralChainsFunctor.map _ ) ( integralChainsFunctor.map _)) =
-      (CategoryStruct.comp (integralChainsFunctor.map _ ) ( integralChainsFunctor.map _))
+  have ht : (CategoryStruct.comp (f ) ( qB B)) = (CategoryStruct.comp (t ) ( qB A)) := by
+    change (CategoryStruct.comp (qP.map _ ) ( qP.map _)) =
+      (CategoryStruct.comp (qP.map _ ) ( qP.map _))
     rw [← Functor.map_comp, ← Functor.map_comp]
     rfl
   have w : (CategoryStruct.comp (f ) ( q)) = (CategoryStruct.comp (p ) ( g)) := by
@@ -2525,17 +2525,17 @@ theorem integral_open_cover_excision
     rw [Category.assoc, ← Category.assoc (inv jA), IsIso.inv_hom_id,
       Category.id_comp, ht]
   let r := cokernel.map f g p q w
-  have hqval (m : Nat) (b : (integralChains B).X m) :
-      j.f m (q.f m b) = (integralSubspaceChains B).f m b :=
+  have hqval (m : Nat) (b : (qC B).X m) :
+      j.f m (q.f m b) = (qB B).f m b :=
     congrArg (fun k => k.f m b) hq
-  have hgval (m : Nat) (a' : (integralSmallChainComplex UA).X m) :
-      j.f m (g.f m a') = (integralSubspaceChains A).f m (jA.f m a') :=
+  have hgval (m : Nat) (a' : (zF UA).X m) :
+      j.f m (g.f m a') = (qB A).f m (jA.f m a') :=
     congrArg (fun k => k.f m a') hg
-  have hspan (m : Nat) (d : (integralSmallChainComplex U).X m) :
-      ∃ (b : (integralChains B).X m) (c : (integralSmallChainComplex UA).X m),
+  have hspan (m : Nat) (d : (zF U).X m) :
+      ∃ (b : (qC B).X m) (c : (zF UA).X m),
         q.f m b + g.f m c = d := by
-    have hd : d.val ∈ LinearMap.range ((integralSubspaceChains A).f m).hom ⊔
-        LinearMap.range ((integralSubspaceChains B).f m).hom := by
+    have hd : d.val ∈ LinearMap.range ((qB A).f m).hom ⊔
+        LinearMap.range ((qB B).f m).hom := by
       rw [← integralSmallChains_two_eq_sup A B m]
       exact d.property
     obtain ⟨x, ⟨a', rfl⟩, y, ⟨b, rfl⟩, hab⟩ := Submodule.mem_sup.mp hd
@@ -2547,7 +2547,7 @@ theorem integral_open_cover_excision
       congrArg (fun k => k.f m a') (IsIso.inv_hom_id jA)
     rw [hja]
     exact (add_comm _ _).trans hab
-  have hinter (m : Nat) (b : (integralChains B).X m)
+  have hinter (m : Nat) (b : (qC B).X m)
       (hb : q.f m b ∈ LinearMap.range (g.f m).hom) :
       b ∈ LinearMap.range (f.f m).hom := by
     apply (integralSubspaceChains_range_preimage A B m b).mp
@@ -2569,16 +2569,16 @@ theorem integral_open_cover_excision
     rcases hx with hx | hx
     · exact Set.mem_iUnion.mpr ⟨true, hx⟩
     · exact Set.mem_iUnion.mpr ⟨false, hx⟩
-  let c := integralSmallRelativeComparison U A
-  have hr : (CategoryStruct.comp (integralRelativeProjection AB ) ( r)) = (CategoryStruct.comp (q ) ( integralSmallRelativeProjection U A)) :=
+  let c := zR U A
+  have hr : (CategoryStruct.comp (qA AB ) ( r)) = (CategoryStruct.comp (q ) ( integralSmallRelativeProjection U A)) :=
     cokernel.π_desc _ _ _
-  have hfactor : (CategoryStruct.comp (r ) ( c)) = integralRelativeMap
+  have hfactor : (CategoryStruct.comp (r ) ( c)) = zG
       (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
       (A := AB) (B := A) (fun _ hb => hb) := by
-    apply (cancel_epi (integralRelativeProjection AB)).mp
+    apply (cancel_epi (qA AB)).mp
     rw [← Category.assoc, hr, Category.assoc,
       integralSmallRelativeComparison_projection, ← Category.assoc, hq]
-    exact (integralRelativeMap_projection
+    exact (zW
       (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
       (A := AB) (B := A) (fun _ hb => hb)).symm
   let : IsIso (HomologicalComplex.homologyMap c n) :=
@@ -2621,68 +2621,68 @@ def integralNestedInclusion {A B : Set X} (h : A ⊆ B) :
   TopCat.ofHom ⟨fun a => ⟨a.val, h a.property⟩,
     continuous_subtype_val.subtype_mk _⟩
 
-def integralNestedChains {A B : Set X} (h : A ⊆ B) :
-    integralChains A ⟶ integralChains B :=
-  integralChainsFunctor.map (integralNestedInclusion h)
+def zr {A B : Set X} (h : A ⊆ B) :
+    qC A ⟶ qC B :=
+  qP.map (integralNestedInclusion h)
 
 @[simp]
-theorem integralNestedChains_subspaceChains {A B : Set X} (h : A ⊆ B) :
-    (CategoryStruct.comp (integralNestedChains h ) ( integralSubspaceChains B)) = integralSubspaceChains A := by
-  rw [integralNestedChains, integralSubspaceChains, ← integralChainsFunctor.map_comp]
+theorem zl {A B : Set X} (h : A ⊆ B) :
+    (CategoryStruct.comp (zr h ) ( qB B)) = qB A := by
+  rw [zr, qB, ← qP.map_comp]
   rfl
 
 abbrev integralNestedQuotient {A B : Set X} (h : A ⊆ B) :
     ChainComplex (ModuleCat.{u} Int) Nat :=
-  cokernel (integralNestedChains h)
+  cokernel (zr h)
 
 def integralNestedToRelative {A B : Set X} (h : A ⊆ B) :
-    integralNestedQuotient h ⟶ integralRelativeChains A :=
-  cokernel.desc (integralNestedChains h)
-    ((CategoryStruct.comp (integralSubspaceChains B ) ( integralRelativeProjection A))) (by
-      rw [← Category.assoc, integralNestedChains_subspaceChains,
+    integralNestedQuotient h ⟶ qF A :=
+  cokernel.desc (zr h)
+    ((CategoryStruct.comp (qB B ) ( qA A))) (by
+      rw [← Category.assoc, zl,
         cokernel.condition])
 
 @[simp]
 theorem integralNestedToRelative_projection {A B : Set X} (h : A ⊆ B) :
-    (CategoryStruct.comp (cokernel.π (integralNestedChains h) ) ( integralNestedToRelative h)) =
-      (CategoryStruct.comp (integralSubspaceChains B ) ( integralRelativeProjection A)) :=
+    (CategoryStruct.comp (cokernel.π (zr h) ) ( integralNestedToRelative h)) =
+      (CategoryStruct.comp (qB B ) ( qA A)) :=
   cokernel.π_desc _ _ _
 
-def integralRelativeRestriction {A B : Set X} (h : A ⊆ B) :
-    integralRelativeChains A ⟶ integralRelativeChains B :=
-  integralRelativeMap (ContinuousMap.id X) (show Set.MapsTo (ContinuousMap.id X) A B from
+def qO {A B : Set X} (h : A ⊆ B) :
+    qF A ⟶ qF B :=
+  zG (ContinuousMap.id X) (show Set.MapsTo (ContinuousMap.id X) A B from
     fun ⦃x⦄ hx => by rw [ContinuousMap.id_apply]; exact h hx)
 
 @[simp]
-theorem integralRelativeRestriction_projection {A B : Set X} (h : A ⊆ B) :
-    (CategoryStruct.comp (integralRelativeProjection A ) ( integralRelativeRestriction h)) =
-      integralRelativeProjection B := by
-  change (CategoryStruct.comp (integralRelativeProjection A ) (
-    integralRelativeMap (ContinuousMap.id X) _)) = integralRelativeProjection B
-  have hm := integralRelativeMap_projection (ContinuousMap.id X)
+theorem qQ {A B : Set X} (h : A ⊆ B) :
+    (CategoryStruct.comp (qA A ) ( qO h)) =
+      qA B := by
+  change (CategoryStruct.comp (qA A ) (
+    zG (ContinuousMap.id X) _)) = qA B
+  have hm := zW (ContinuousMap.id X)
     (A := A) (B := B)
     (show Set.MapsTo (ContinuousMap.id X) A B from
       fun ⦃x⦄ hx => by rw [ContinuousMap.id_apply]; exact h hx)
   rw [hm]
-  change (CategoryStruct.comp (integralChainsFunctor.map (𝟙 (TopCat.of X)) ) ( integralRelativeProjection B)) = _
+  change (CategoryStruct.comp (qP.map (𝟙 (TopCat.of X)) ) ( qA B)) = _
   simp
 
-def integralPairInclusion (A B : Set X) :
-    integralRelativeChains ((Subtype.val : B → X) ⁻¹' A) ⟶
-      integralRelativeChains A :=
-  integralRelativeMap (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
+def qe (A B : Set X) :
+    qF ((Subtype.val : B → X) ⁻¹' A) ⟶
+      qF A :=
+  zG (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
     (A := (Subtype.val : B → X) ⁻¹' A) (B := A)
       (show Set.MapsTo (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
         ((Subtype.val : B → X) ⁻¹' A) A from fun ⦃x⦄ hx => by exact hx)
 
 @[simp]
-theorem integralPairInclusion_projection (A B : Set X) :
-    (CategoryStruct.comp (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A) ) (
-        integralPairInclusion A B)) =
-      (CategoryStruct.comp (integralSubspaceChains B ) ( integralRelativeProjection A)) := by
-  change (CategoryStruct.comp (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A) ) (
-    integralRelativeMap (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X)) _)) = _
-  have hm := integralRelativeMap_projection
+theorem qj (A B : Set X) :
+    (CategoryStruct.comp (qA ((Subtype.val : B → X) ⁻¹' A) ) (
+        qe A B)) =
+      (CategoryStruct.comp (qB B ) ( qA A)) := by
+  change (CategoryStruct.comp (qA ((Subtype.val : B → X) ⁻¹' A) ) (
+    zG (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X)) _)) = _
+  have hm := zW
     (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
     (A := (Subtype.val : B → X) ⁻¹' A) (B := A)
     (show Set.MapsTo (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
@@ -2690,36 +2690,36 @@ theorem integralPairInclusion_projection (A B : Set X) :
   rw [hm]
   rfl
 
-abbrev integralSumQuotient (A B : Set X) :
+abbrev zc (A B : Set X) :
     ChainComplex (ModuleCat.{u} Int) Nat :=
-  cokernel (integralPairInclusion A B)
+  cokernel (qe A B)
 
-abbrev integralSumProjection (A B : Set X) :
-    integralRelativeChains A ⟶ integralSumQuotient A B :=
-  cokernel.π (integralPairInclusion A B)
+abbrev zL (A B : Set X) :
+    qF A ⟶ zc A B :=
+  cokernel.π (qe A B)
 
-def integralSumAmbientProjection (A B : Set X) :
-    integralChains X ⟶ integralSumQuotient A B :=
-  (CategoryStruct.comp (integralRelativeProjection A ) ( integralSumProjection A B))
+def qq (A B : Set X) :
+    qC X ⟶ zc A B :=
+  (CategoryStruct.comp (qA A ) ( zL A B))
 
 @[simp]
 theorem integralSubspace_sumAmbientProjection_left (A B : Set X) :
-    (CategoryStruct.comp (integralSubspaceChains A ) ( integralSumAmbientProjection A B)) = 0 := by
-  simp [integralSumAmbientProjection, ← Category.assoc]
+    (CategoryStruct.comp (qB A ) ( qq A B)) = 0 := by
+  simp [qq, ← Category.assoc]
 
 @[simp]
 theorem integralSubspace_sumAmbientProjection_right (A B : Set X) :
-    (CategoryStruct.comp (integralSubspaceChains B ) ( integralSumAmbientProjection A B)) = 0 := by
-  rw [integralSumAmbientProjection, ← Category.assoc,
-    ← integralPairInclusion_projection, Category.assoc,
+    (CategoryStruct.comp (qB B ) ( qq A B)) = 0 := by
+  rw [qq, ← Category.assoc,
+    ← qj, Category.assoc,
     cokernel.condition, comp_zero]
 
-theorem integralProjection_surjective {C D : ChainComplex (ModuleCat.{u} Int) Nat}
+theorem qn {C D : ChainComplex (ModuleCat.{u} Int) Nat}
     (f : C ⟶ D) (n : Nat) :
     Function.Surjective ((cokernel.π f).f n) :=
   (ModuleCat.epi_iff_surjective _).mp inferInstance
 
-theorem integralProjection_eq_zero_iff
+theorem qd
     {C D : ChainComplex (ModuleCat.{u} Int) Nat}
     (f : C ⟶ D) (n : Nat) (x : D.X n) :
     (cokernel.π f).f n x = 0 ↔ ∃ y, f.f n y = x := by
@@ -2731,55 +2731,55 @@ theorem integralProjection_eq_zero_iff
     exact congrArg (fun q => q.f n y) (cokernel.condition f)
 
 theorem integralPairInclusion_injective (A B : Set X) (n : Nat) :
-    Function.Injective ((integralPairInclusion A B).f n) := by
+    Function.Injective ((qe A B).f n) := by
   apply LinearMap.ker_eq_bot.mp
   rw [LinearMap.ker_eq_bot']
   intro x hx
-  obtain ⟨b, rfl⟩ := integralProjection_surjective
-    (integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)) n x
-  have hn := congrArg (fun f => f.f n b) (integralPairInclusion_projection A B)
-  change (integralPairInclusion A B).f n
-      ((integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A)).f n b) =
-    (integralRelativeProjection A).f n ((integralSubspaceChains B).f n b) at hn
+  obtain ⟨b, rfl⟩ := qn
+    (qB ((Subtype.val : B → X) ⁻¹' A)) n x
+  have hn := congrArg (fun f => f.f n b) (qj A B)
+  change (qe A B).f n
+      ((qA ((Subtype.val : B → X) ⁻¹' A)).f n b) =
+    (qA A).f n ((qB B).f n b) at hn
   rw [hn] at hx
-  obtain ⟨a, ha⟩ := (integralProjection_eq_zero_iff
-    (integralSubspaceChains A) n _).mp hx
-  have hb : (integralSubspaceChains B).f n b ∈
-      LinearMap.range ((integralSubspaceChains A).f n).hom := ⟨a, ha⟩
+  obtain ⟨a, ha⟩ := (qd
+    (qB A) n _).mp hx
+  have hb : (qB B).f n b ∈
+      LinearMap.range ((qB A).f n).hom := ⟨a, ha⟩
   have hb' : b ∈ LinearMap.range
-      ((integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)).f n).hom :=
+      ((qB ((Subtype.val : B → X) ⁻¹' A)).f n).hom :=
     (integralSubspaceChains_range_preimage A B n b).mp hb
-  exact (integralProjection_eq_zero_iff
-    (integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)) n _).mpr hb'
+  exact (qd
+    (qB ((Subtype.val : B → X) ⁻¹' A)) n _).mpr hb'
 
 instance integralPairInclusion_mono (A B : Set X) :
-    Mono (integralPairInclusion A B) :=
+    Mono (qe A B) :=
   HomologicalComplex.mono_of_mono_f _ (fun n =>
     (ModuleCat.mono_iff_injective _).mpr (integralPairInclusion_injective A B n))
 
 theorem integralSumAmbientProjection_eq_zero_iff (A B : Set X) (n : Nat)
-    (x : (integralChains X).X n) :
-    (integralSumAmbientProjection A B).f n x = 0 ↔
-      ∃ a : (integralChains A).X n, ∃ b : (integralChains B).X n,
-        x = (integralSubspaceChains A).f n a +
-          (integralSubspaceChains B).f n b := by
+    (x : (qC X).X n) :
+    (qq A B).f n x = 0 ↔
+      ∃ a : (qC A).X n, ∃ b : (qC B).X n,
+        x = (qB A).f n a +
+          (qB B).f n b := by
   constructor
   · intro hx
-    obtain ⟨y, hy⟩ := (integralProjection_eq_zero_iff
-      (integralPairInclusion A B) n _).mp hx
-    obtain ⟨b, rfl⟩ := integralProjection_surjective
-      (integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)) n y
-    have hn := congrArg (fun f => f.f n b) (integralPairInclusion_projection A B)
-    change (integralPairInclusion A B).f n
-        ((integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A)).f n b) =
-      (integralRelativeProjection A).f n ((integralSubspaceChains B).f n b) at hn
+    obtain ⟨y, hy⟩ := (qd
+      (qe A B) n _).mp hx
+    obtain ⟨b, rfl⟩ := qn
+      (qB ((Subtype.val : B → X) ⁻¹' A)) n y
+    have hn := congrArg (fun f => f.f n b) (qj A B)
+    change (qe A B).f n
+        ((qA ((Subtype.val : B → X) ⁻¹' A)).f n b) =
+      (qA A).f n ((qB B).f n b) at hn
     rw [hn] at hy
-    have hz : (integralRelativeProjection A).f n
-        (x - (integralSubspaceChains B).f n b) = 0 := by
+    have hz : (qA A).f n
+        (x - (qB B).f n b) = 0 := by
       rw [map_sub, hy]
       exact sub_self _
-    obtain ⟨a, ha⟩ := (integralProjection_eq_zero_iff
-      (integralSubspaceChains A) n _).mp hz
+    obtain ⟨a, ha⟩ := (qd
+      (qB A) n _).mp hz
     exact ⟨a, b, (sub_eq_iff_eq_add.mp ha.symm)⟩
   · rintro ⟨a, b, rfl⟩
     rw [map_add]
@@ -2789,42 +2789,42 @@ theorem integralSumAmbientProjection_eq_zero_iff (A B : Set X) (n : Nat)
       (integralSubspace_sumAmbientProjection_right A B)
     exact (congrArg₂ (· + ·) ha hb).trans (zero_add 0)
 
-def integralSumRightProjection (A B : Set X) :
-    integralRelativeChains B ⟶ integralSumQuotient A B :=
-  cokernel.desc (integralSubspaceChains B) (integralSumAmbientProjection A B)
+def zU (A B : Set X) :
+    qF B ⟶ zc A B :=
+  cokernel.desc (qB B) (qq A B)
     (integralSubspace_sumAmbientProjection_right A B)
 
 @[simp]
-theorem integralProjection_sumRightProjection (A B : Set X) :
-    (CategoryStruct.comp (integralRelativeProjection B ) ( integralSumRightProjection A B)) =
-      integralSumAmbientProjection A B :=
+theorem zQ (A B : Set X) :
+    (CategoryStruct.comp (qA B ) ( zU A B)) =
+      qq A B :=
   cokernel.π_desc _ _ _
 
-def integralUnionRestriction (A B : Set X) :
-    integralRelativeChains (A ∩ B) ⟶
-      integralRelativeChains A ⊞ integralRelativeChains B :=
+def qh (A B : Set X) :
+    qF (A ∩ B) ⟶
+      qF A ⊞ qF B :=
   biprod.lift
-    (integralRelativeRestriction (Set.inter_subset_left : A ∩ B ⊆ A))
-    (integralRelativeRestriction (Set.inter_subset_right : A ∩ B ⊆ B))
+    (qO (Set.inter_subset_left : A ∩ B ⊆ A))
+    (qO (Set.inter_subset_right : A ∩ B ⊆ B))
 
-def integralSumDifference (A B : Set X) :
-    integralRelativeChains A ⊞ integralRelativeChains B ⟶
-      integralSumQuotient A B :=
-  biprod.desc (integralSumProjection A B) (-integralSumRightProjection A B)
+def qr (A B : Set X) :
+    qF A ⊞ qF B ⟶
+      zc A B :=
+  biprod.desc (zL A B) (-zU A B)
 
 theorem integralUnionRestriction_sumDifference (A B : Set X) :
-    (CategoryStruct.comp (integralUnionRestriction A B ) ( integralSumDifference A B)) = 0 := by
-  rw [integralUnionRestriction, integralSumDifference, biprod.lift_desc,
+    (CategoryStruct.comp (qh A B ) ( qr A B)) = 0 := by
+  rw [qh, qr, biprod.lift_desc,
     Preadditive.comp_neg, ← sub_eq_add_neg]
   apply sub_eq_zero.mpr
-  apply (cancel_epi (integralRelativeProjection (A ∩ B))).mp
-  simp only [← Category.assoc, integralRelativeRestriction_projection,
-    integralProjection_sumRightProjection]
+  apply (cancel_epi (qA (A ∩ B))).mp
+  simp only [← Category.assoc, qQ,
+    zQ]
   rfl
 
 def integralRelativeMayerVietoris (A B : Set X) :
     ShortComplex (ChainComplex (ModuleCat.{u} Int) Nat) :=
-  ShortComplex.mk (integralUnionRestriction A B) (integralSumDifference A B)
+  ShortComplex.mk (qh A B) (qr A B)
     (integralUnionRestriction_sumDifference A B)
 
 theorem integralBiprod_component_ext {C D : ChainComplex (ModuleCat.{u} Int) Nat}
@@ -2840,55 +2840,55 @@ theorem integralBiprod_component_ext {C D : ChainComplex (ModuleCat.{u} Int) Nat
     (congrArg ((biprod.inr : D ⟶ C ⊞ D).f n) h₂)).trans (ht y))
 
 theorem integralSumDifference_apply (A B : Set X) (n : Nat)
-    (y : (integralRelativeChains A ⊞ integralRelativeChains B).X n) :
-    (integralSumDifference A B).f n y =
-      (integralSumProjection A B).f n
-        ((biprod.fst : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-          integralRelativeChains A).f n y) -
-      (integralSumRightProjection A B).f n
-        ((biprod.snd : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-          integralRelativeChains B).f n y) := by
-  have h : integralSumDifference A B =
-      (CategoryStruct.comp (biprod.fst ) ( integralSumProjection A B)) -
-        (CategoryStruct.comp (biprod.snd ) ( integralSumRightProjection A B)) := by
-    apply biprod.hom_ext' <;> simp [integralSumDifference, Preadditive.comp_sub]
+    (y : (qF A ⊞ qF B).X n) :
+    (qr A B).f n y =
+      (zL A B).f n
+        ((biprod.fst : qF A ⊞ qF B ⟶
+          qF A).f n y) -
+      (zU A B).f n
+        ((biprod.snd : qF A ⊞ qF B ⟶
+          qF B).f n y) := by
+  have h : qr A B =
+      (CategoryStruct.comp (biprod.fst ) ( zL A B)) -
+        (CategoryStruct.comp (biprod.snd ) ( zU A B)) := by
+    apply biprod.hom_ext' <;> simp [qr, Preadditive.comp_sub]
   exact congrArg (fun f => f.f n y) h
 
 theorem integralUnionRestriction_injective (A B : Set X) (n : Nat) :
-    Function.Injective ((integralUnionRestriction A B).f n) := by
+    Function.Injective ((qh A B).f n) := by
   apply LinearMap.ker_eq_bot.mp
   rw [LinearMap.ker_eq_bot']
   intro x hx
-  obtain ⟨c, rfl⟩ := integralProjection_surjective
-    (integralSubspaceChains (A ∩ B)) n x
-  have hA : (integralRelativeProjection A).f n c = 0 := by
+  obtain ⟨c, rfl⟩ := qn
+    (qB (A ∩ B)) n x
+  have hA : (qA A).f n c = 0 := by
     have h := congrArg (fun f => f.f n c)
-      (show (CategoryStruct.comp (integralRelativeProjection (A ∩ B) ) ( (CategoryStruct.comp (integralUnionRestriction A B ) (
-        biprod.fst)))) = integralRelativeProjection A by
-        rw [integralUnionRestriction, biprod.lift_fst,
-          integralRelativeRestriction_projection])
+      (show (CategoryStruct.comp (qA (A ∩ B) ) ( (CategoryStruct.comp (qh A B ) (
+        biprod.fst)))) = qA A by
+        rw [qh, biprod.lift_fst,
+          qQ])
     exact h.symm.trans ((congrArg
-      ((biprod.fst : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains A).f n) hx).trans (map_zero _))
-  have hB : (integralRelativeProjection B).f n c = 0 := by
+      ((biprod.fst : qF A ⊞ qF B ⟶
+        qF A).f n) hx).trans (map_zero _))
+  have hB : (qA B).f n c = 0 := by
     have h := congrArg (fun f => f.f n c)
-      (show (CategoryStruct.comp (integralRelativeProjection (A ∩ B) ) ( (CategoryStruct.comp (integralUnionRestriction A B ) (
-        biprod.snd)))) = integralRelativeProjection B by
-        rw [integralUnionRestriction, biprod.lift_snd,
-          integralRelativeRestriction_projection])
+      (show (CategoryStruct.comp (qA (A ∩ B) ) ( (CategoryStruct.comp (qh A B ) (
+        biprod.snd)))) = qA B by
+        rw [qh, biprod.lift_snd,
+          qQ])
     exact h.symm.trans ((congrArg
-      ((biprod.snd : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains B).f n) hx).trans (map_zero _))
-  obtain ⟨a, ha⟩ := (integralProjection_eq_zero_iff
-    (integralSubspaceChains A) n _).mp hA
-  obtain ⟨b, hb⟩ := (integralProjection_eq_zero_iff
-    (integralSubspaceChains B) n _).mp hB
-  have hc : c ∈ LinearMap.range ((integralSubspaceChains A).f n).hom ⊓
-      LinearMap.range ((integralSubspaceChains B).f n).hom :=
+      ((biprod.snd : qF A ⊞ qF B ⟶
+        qF B).f n) hx).trans (map_zero _))
+  obtain ⟨a, ha⟩ := (qd
+    (qB A) n _).mp hA
+  obtain ⟨b, hb⟩ := (qd
+    (qB B) n _).mp hB
+  have hc : c ∈ LinearMap.range ((qB A).f n).hom ⊓
+      LinearMap.range ((qB B).f n).hom :=
     ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
   rw [integralSubspaceChains_range_inf] at hc
-  exact (integralProjection_eq_zero_iff
-    (integralSubspaceChains (A ∩ B)) n c).mpr hc
+  exact (qd
+    (qB (A ∩ B)) n c).mpr hc
 
 theorem integralRelativeMayerVietoris_shortExact (A B : Set X) :
     (integralRelativeMayerVietoris A B).ShortExact := by
@@ -2897,85 +2897,85 @@ theorem integralRelativeMayerVietoris_shortExact (A B : Set X) :
   refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
   · apply (ShortComplex.moduleCat_exact_iff _).mpr
     intro y hy
-    let y' : (integralRelativeChains A ⊞ integralRelativeChains B).X n := y
-    obtain ⟨u, hu⟩ := integralProjection_surjective
-      (integralSubspaceChains A) n
-      ((biprod.fst : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains A).f n y')
-    obtain ⟨v, hv⟩ := integralProjection_surjective
-      (integralSubspaceChains B) n
-      ((biprod.snd : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains B).f n y')
-    have hdiff : (integralSumAmbientProjection A B).f n (u - v) = 0 := by
-      change (integralSumDifference A B).f n y' = 0 at hy
+    let y' : (qF A ⊞ qF B).X n := y
+    obtain ⟨u, hu⟩ := qn
+      (qB A) n
+      ((biprod.fst : qF A ⊞ qF B ⟶
+        qF A).f n y')
+    obtain ⟨v, hv⟩ := qn
+      (qB B) n
+      ((biprod.snd : qF A ⊞ qF B ⟶
+        qF B).f n y')
+    have hdiff : (qq A B).f n (u - v) = 0 := by
+      change (qr A B).f n y' = 0 at hy
       have happly := integralSumDifference_apply A B n y'
       rw [happly, ← hu, ← hv] at hy
-      have hA : (integralSumProjection A B).f n
-          ((integralRelativeProjection A).f n u) =
-          (integralSumAmbientProjection A B).f n u := rfl
+      have hA : (zL A B).f n
+          ((qA A).f n u) =
+          (qq A B).f n u := rfl
       have hB := congrArg (fun f => f.f n v)
-        (integralProjection_sumRightProjection A B)
-      change (integralSumRightProjection A B).f n
-          ((integralRelativeProjection B).f n v) =
-        (integralSumAmbientProjection A B).f n v at hB
+        (zQ A B)
+      change (zU A B).f n
+          ((qA B).f n v) =
+        (qq A B).f n v at hB
       rw [map_sub, ← hA, ← hB]
       exact hy
     obtain ⟨a, b, hab⟩ :=
       (integralSumAmbientProjection_eq_zero_iff A B n (u - v)).mp hdiff
-    let w := u - (integralSubspaceChains A).f n a
-    have hw : w = v + (integralSubspaceChains B).f n b := by
+    let w := u - (qB A).f n a
+    have hw : w = v + (qB B).f n b := by
       dsimp [w]
       rw [sub_eq_iff_eq_add.mp hab]
       abel
-    refine ⟨(integralRelativeProjection (A ∩ B)).f n w, ?_⟩
+    refine ⟨(qA (A ∩ B)).f n w, ?_⟩
     apply integralBiprod_component_ext
     · have h := congrArg (fun f => f.f n w)
-        (show (CategoryStruct.comp (integralRelativeProjection (A ∩ B) ) ( (CategoryStruct.comp (integralUnionRestriction A B ) (
-          biprod.fst)))) = integralRelativeProjection A by
-          rw [integralUnionRestriction, biprod.lift_fst,
-            integralRelativeRestriction_projection])
-      change (biprod.fst : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains A).f n
-        ((integralUnionRestriction A B).f n
-          ((integralRelativeProjection (A ∩ B)).f n w)) = _
+        (show (CategoryStruct.comp (qA (A ∩ B) ) ( (CategoryStruct.comp (qh A B ) (
+          biprod.fst)))) = qA A by
+          rw [qh, biprod.lift_fst,
+            qQ])
+      change (biprod.fst : qF A ⊞ qF B ⟶
+        qF A).f n
+        ((qh A B).f n
+          ((qA (A ∩ B)).f n w)) = _
       refine h.trans ?_
-      change (integralRelativeProjection A).f n
-        (u - (integralSubspaceChains A).f n a) = _
+      change (qA A).f n
+        (u - (qB A).f n a) = _
       rw [map_sub,
-        (integralProjection_eq_zero_iff (integralSubspaceChains A) n _).mpr ⟨a, rfl⟩,
+        (qd (qB A) n _).mpr ⟨a, rfl⟩,
         sub_zero, hu]
     · have h := congrArg (fun f => f.f n w)
-        (show (CategoryStruct.comp (integralRelativeProjection (A ∩ B) ) ( (CategoryStruct.comp (integralUnionRestriction A B ) (
-          biprod.snd)))) = integralRelativeProjection B by
-          rw [integralUnionRestriction, biprod.lift_snd,
-            integralRelativeRestriction_projection])
-      change (biprod.snd : integralRelativeChains A ⊞ integralRelativeChains B ⟶
-        integralRelativeChains B).f n
-        ((integralUnionRestriction A B).f n
-          ((integralRelativeProjection (A ∩ B)).f n w)) = _
+        (show (CategoryStruct.comp (qA (A ∩ B) ) ( (CategoryStruct.comp (qh A B ) (
+          biprod.snd)))) = qA B by
+          rw [qh, biprod.lift_snd,
+            qQ])
+      change (biprod.snd : qF A ⊞ qF B ⟶
+        qF B).f n
+        ((qh A B).f n
+          ((qA (A ∩ B)).f n w)) = _
       refine h.trans ?_
       rw [hw, map_add,
-        (integralProjection_eq_zero_iff (integralSubspaceChains B) n _).mpr ⟨b, rfl⟩,
+        (qd (qB B) n _).mpr ⟨b, rfl⟩,
         add_zero, hv]
   · exact (ModuleCat.mono_iff_injective _).mpr
       (integralUnionRestriction_injective A B n)
   · apply (ModuleCat.epi_iff_surjective _).mpr
     intro z
-    obtain ⟨a, rfl⟩ := integralProjection_surjective (integralPairInclusion A B) n z
-    refine ⟨(biprod.inl : integralRelativeChains A ⟶ _).f n a, ?_⟩
+    obtain ⟨a, rfl⟩ := qn (qe A B) n z
+    refine ⟨(biprod.inl : qF A ⟶ _).f n a, ?_⟩
     exact congrArg (fun f => f.f n a)
-      (show (CategoryStruct.comp (biprod.inl ) ( integralSumDifference A B)) = integralSumProjection A B by
-        simp [integralSumDifference])
+      (show (CategoryStruct.comp (biprod.inl ) ( qr A B)) = zL A B by
+        simp [qr])
 
-def integralSumComparison (A B : Set X) :
-    integralSumQuotient A B ⟶ integralRelativeChains (A ∪ B) :=
-  cokernel.desc (integralPairInclusion A B)
-    (integralRelativeRestriction (Set.subset_union_left : A ⊆ A ∪ B)) (by
+def zM (A B : Set X) :
+    zc A B ⟶ qF (A ∪ B) :=
+  cokernel.desc (qe A B)
+    (qO (Set.subset_union_left : A ⊆ A ∪ B)) (by
       apply (cancel_epi
-        (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A))).mp
-      rw [← Category.assoc, integralPairInclusion_projection, Category.assoc,
-        integralRelativeRestriction_projection,
-        ← integralNestedChains_subspaceChains
+        (qA ((Subtype.val : B → X) ⁻¹' A))).mp
+      rw [← Category.assoc, qj, Category.assoc,
+        qQ,
+        ← zl
           (Set.subset_union_right : B ⊆ A ∪ B), Category.assoc,
         cokernel.condition]
       simp
@@ -2983,8 +2983,8 @@ def integralSumComparison (A B : Set X) :
 
 @[simp]
 theorem integralSumProjection_comparison (A B : Set X) :
-    (CategoryStruct.comp (integralSumProjection A B ) ( integralSumComparison A B)) =
-      integralRelativeRestriction (Set.subset_union_left : A ⊆ A ∪ B) :=
+    (CategoryStruct.comp (zL A B ) ( zM A B)) =
+      qO (Set.subset_union_left : A ⊆ A ∪ B) :=
   cokernel.π_desc _ _ _
 
 end Poincare.Topology
@@ -3013,12 +3013,12 @@ variable {X : Type u} [TopologicalSpace X]
 
 def integralNestedRelativePairSequence (A B : Set X) (h : A ⊆ B) :
     ShortComplex (ChainComplex (ModuleCat.{u} Int) Nat) :=
-  ShortComplex.mk (integralPairInclusion A B) (integralRelativeRestriction h)
+  ShortComplex.mk (qe A B) (qO h)
     (by
       apply (cancel_epi
-        (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A))).mp
-      rw [← Category.assoc, integralPairInclusion_projection, Category.assoc,
-        integralRelativeRestriction_projection,
+        (qA ((Subtype.val : B → X) ⁻¹' A))).mp
+      rw [← Category.assoc, qj, Category.assoc,
+        qQ,
         cokernel.condition]
       simp)
 
@@ -3030,48 +3030,48 @@ theorem integralNestedRelativePairSequence_shortExact
   refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
   · apply (ShortComplex.moduleCat_exact_iff _).mpr
     intro y hy
-    obtain ⟨c, hc⟩ := integralProjection_surjective
-      (integralSubspaceChains A) n y
-    have hz : (integralRelativeProjection B).f n c = 0 := by
+    obtain ⟨c, hc⟩ := qn
+      (qB A) n y
+    have hz : (qA B).f n c = 0 := by
       have hp := congrArg (fun f => f.f n c)
-        (integralRelativeRestriction_projection h)
-      change (integralRelativeRestriction h).f n
-          ((integralRelativeProjection A).f n c) =
-        (integralRelativeProjection B).f n c at hp
+        (qQ h)
+      change (qO h).f n
+          ((qA A).f n c) =
+        (qA B).f n c at hp
       rw [hc] at hp
       exact hp.symm.trans (by
-        change (integralRelativeRestriction h).f n y = 0 at hy
+        change (qO h).f n y = 0 at hy
         exact hy)
-    obtain ⟨b, hb⟩ := (integralProjection_eq_zero_iff
-      (integralSubspaceChains B) n c).mp hz
-    refine ⟨(integralRelativeProjection
+    obtain ⟨b, hb⟩ := (qd
+      (qB B) n c).mp hz
+    refine ⟨(qA
       ((Subtype.val : B → X) ⁻¹' A)).f n b, ?_⟩
     · have hp := congrArg (fun f => f.f n b)
-        (integralPairInclusion_projection A B)
-      change (integralPairInclusion A B).f n
-          ((integralRelativeProjection
+        (qj A B)
+      change (qe A B).f n
+          ((qA
             ((Subtype.val : B → X) ⁻¹' A)).f n b) = y
-      change (integralPairInclusion A B).f n
-          ((integralRelativeProjection
+      change (qe A B).f n
+          ((qA
             ((Subtype.val : B → X) ⁻¹' A)).f n b) =
-        (integralRelativeProjection A).f n ((integralSubspaceChains B).f n b) at hp
+        (qA A).f n ((qB B).f n b) at hp
       rw [hp, hb]
       exact hc
   · apply (ModuleCat.mono_iff_injective _).mpr
     exact integralPairInclusion_injective A B n
   · apply (ModuleCat.epi_iff_surjective _).mpr
     intro y
-    obtain ⟨c, hc⟩ := integralProjection_surjective
-      (integralSubspaceChains B) n y
-    refine ⟨(integralRelativeProjection A).f n c, ?_⟩
+    obtain ⟨c, hc⟩ := qn
+      (qB B) n y
+    refine ⟨(qA A).f n c, ?_⟩
     have hp := congrArg (fun f => f.f n c)
-      (integralRelativeRestriction_projection h)
-    change (integralRelativeRestriction h).f n
-        ((integralRelativeProjection A).f n c) =
-      (integralRelativeProjection B).f n c at hp
+      (qQ h)
+    change (qO h).f n
+        ((qA A).f n c) =
+      (qA B).f n c at hp
     exact hp.trans hc
 
-def integralUnionMemberHomeomorph (A B : Set X) :
+def zY (A B : Set X) :
     B ≃ₜ ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' B) where
   toFun b := ⟨⟨b.val, Or.inr b.property⟩, b.property⟩
   invFun b := ⟨b.val.val, b.property⟩
@@ -3084,32 +3084,32 @@ def integralUnionIntersectionHomeomorph (A B : Set X) :
     ((Subtype.val : B → X) ⁻¹' A) ≃ₜ
       ((Subtype.val : ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' B) → ↥(A ∪ B)) ⁻¹'
         ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A)) where
-  toFun a := ⟨integralUnionMemberHomeomorph A B a.val, a.property⟩
-  invFun a := ⟨(integralUnionMemberHomeomorph A B).symm a.val, a.property⟩
+  toFun a := ⟨zY A B a.val, a.property⟩
+  invFun a := ⟨(zY A B).symm a.val, a.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := ((integralUnionMemberHomeomorph A B).continuous.comp
+  continuous_toFun := ((zY A B).continuous.comp
     continuous_subtype_val).subtype_mk _
-  continuous_invFun := ((integralUnionMemberHomeomorph A B).symm.continuous.comp
+  continuous_invFun := ((zY A B).symm.continuous.comp
     continuous_subtype_val).subtype_mk _
 
 def integralUnionExcisionSourceIso (A B : Set X) :
-    integralRelativeChains ((Subtype.val : B → X) ⁻¹' A) ≅
-      integralRelativeChains
+    qF ((Subtype.val : B → X) ⁻¹' A) ≅
+      qF
         ((Subtype.val : ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' B) → ↥(A ∪ B)) ⁻¹'
           ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A)) :=
   cokernel.mapIso _ _
-    (integralChainsFunctor.mapIso
+    (qP.mapIso
       (TopCat.isoOfHomeo (integralUnionIntersectionHomeomorph A B)))
-    (integralChainsFunctor.mapIso
-      (TopCat.isoOfHomeo (integralUnionMemberHomeomorph A B))) (by
-      simp only [Functor.mapIso_hom, integralSubspaceChains, ← Functor.map_comp]
+    (qP.mapIso
+      (TopCat.isoOfHomeo (zY A B))) (by
+      simp only [Functor.mapIso_hom, qB, ← Functor.map_comp]
       rfl)
 
-def integralUnionLeftComparison (A B : Set X) :
-    integralRelativeChains ((Subtype.val : B → X) ⁻¹' A) ⟶
-      integralRelativeChains ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A) :=
-  integralRelativeMap
+def zH (A B : Set X) :
+    qF ((Subtype.val : B → X) ⁻¹' A) ⟶
+      qF ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A) :=
+  zG
     (⟨fun b => ⟨b.val, Or.inr b.property⟩,
       continuous_subtype_val.subtype_mk _⟩ : C(B, ↥(A ∪ B)))
     (show Set.MapsTo _ ((Subtype.val : B → X) ⁻¹' A)
@@ -3117,77 +3117,77 @@ def integralUnionLeftComparison (A B : Set X) :
 
 @[simp]
 theorem integralUnionLeftComparison_projection (A B : Set X) :
-    (CategoryStruct.comp (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A) ) (
-      integralUnionLeftComparison A B)) =
-        (CategoryStruct.comp (integralNestedChains (Set.subset_union_right : B ⊆ A ∪ B) ) (
-          integralRelativeProjection ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A))) := by
-  exact integralRelativeMap_projection _ _
+    (CategoryStruct.comp (qA ((Subtype.val : B → X) ⁻¹' A) ) (
+      zH A B)) =
+        (CategoryStruct.comp (zr (Set.subset_union_right : B ⊆ A ∪ B) ) (
+          qA ((Subtype.val : ↥(A ∪ B) → X) ⁻¹' A))) := by
+  exact zW _ _
 
 theorem integralUnionLeftComparison_toRelative (A B : Set X) :
-    (CategoryStruct.comp (integralUnionLeftComparison A B ) ( integralPairInclusion A (A ∪ B))) =
-      integralPairInclusion A B := by
-  apply (cancel_epi (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A))).mp
+    (CategoryStruct.comp (zH A B ) ( qe A (A ∪ B))) =
+      qe A B := by
+  apply (cancel_epi (qA ((Subtype.val : B → X) ⁻¹' A))).mp
   rw [← Category.assoc, integralUnionLeftComparison_projection,
-    Category.assoc, integralPairInclusion_projection,
-    ← Category.assoc, integralNestedChains_subspaceChains,
-    integralPairInclusion_projection]
+    Category.assoc, qj,
+    ← Category.assoc, zl,
+    qj]
 
 theorem integralUnionLeftComparison_homology_isIso
     (A B : Set X) (hA : IsOpen A) (hB : IsOpen B) (n : Nat) :
-    IsIso (HomologicalComplex.homologyMap (integralUnionLeftComparison A B) n) := by
+    IsIso (HomologicalComplex.homologyMap (zH A B) n) := by
   let UA : Set ↥(A ∪ B) := (Subtype.val : ↥(A ∪ B) → X) ⁻¹' A
   let UB : Set ↥(A ∪ B) := (Subtype.val : ↥(A ∪ B) → X) ⁻¹' B
-  let e := integralPairInclusion UA UB
+  let e := qe UA UB
   have hcover : UA ∪ UB = Set.univ := by
     apply Set.eq_univ_iff_forall.mpr
     intro x
     exact x.property
   let : IsIso (HomologicalComplex.homologyMap e n) :=
-    integral_open_cover_excision UA UB (hA.preimage continuous_subtype_val)
+    zn UA UB (hA.preimage continuous_subtype_val)
       (hB.preimage continuous_subtype_val) hcover n
   have hfactor : (CategoryStruct.comp ((integralUnionExcisionSourceIso A B).hom ) ( e)) =
-      integralUnionLeftComparison A B := by
+      zH A B := by
     apply (cancel_epi
-      (integralRelativeProjection ((Subtype.val : B → X) ⁻¹' A))).mp
+      (qA ((Subtype.val : B → X) ⁻¹' A))).mp
     simp only [integralUnionExcisionSourceIso, cokernel.mapIso_hom, cokernel.map,
       cokernel.π_desc_assoc, Functor.mapIso_hom]
     dsimp only [e, UA, UB]
-    rw [Category.assoc, integralPairInclusion_projection,
+    rw [Category.assoc, qj,
       integralUnionLeftComparison_projection, ← Category.assoc]
-    dsimp only [integralSubspaceChains]
-    rw [← integralChainsFunctor.map_comp]
+    dsimp only [qB]
+    rw [← qP.map_comp]
     rfl
   rw [← hfactor, HomologicalComplex.homologyMap_comp]
   infer_instance
 
 def integralSumComparisonDiagram (A B : Set X) :
-    ShortComplex.cokernelSequence (integralPairInclusion A B) ⟶
+    ShortComplex.cokernelSequence (qe A B) ⟶
       integralNestedRelativePairSequence A (A ∪ B) Set.subset_union_left where
-  τ₁ := integralUnionLeftComparison A B
+  τ₁ := zH A B
   τ₂ := 𝟙 _
-  τ₃ := integralSumComparison A B
+  τ₃ := zM A B
   comm₁₂ := by
-    change (CategoryStruct.comp (integralUnionLeftComparison A B ) ( integralPairInclusion A (A ∪ B))) =
-      (CategoryStruct.comp (integralPairInclusion A B ) ( 𝟙 _))
+    change (CategoryStruct.comp (zH A B ) ( qe A (A ∪ B))) =
+      (CategoryStruct.comp (qe A B ) ( 𝟙 _))
     rw [Category.comp_id, integralUnionLeftComparison_toRelative]
   comm₂₃ := by
-    change (CategoryStruct.comp (𝟙 _ ) ( integralRelativeRestriction Set.subset_union_left)) =
-      (CategoryStruct.comp (integralSumProjection A B ) ( integralSumComparison A B))
+    change (CategoryStruct.comp (𝟙 _ ) ( qO Set.subset_union_left)) =
+      (CategoryStruct.comp (zL A B ) ( zM A B))
     rw [Category.id_comp, integralSumProjection_comparison]
 
 /-- The intermediate quotient computes the relative homology of the union. -/
 theorem integralSumComparison_quasiIso
     (A B : Set X) (hA : IsOpen A) (hB : IsOpen B) :
-    QuasiIso (integralSumComparison A B) := by
-  have hS : (ShortComplex.cokernelSequence (integralPairInclusion A B)).ShortExact :=
+    QuasiIso (zM A B) := by
+  have hS : (ShortComplex.cokernelSequence (qe A B)).ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact _
       mono_f := integralPairInclusion_mono A B }
-  have hleft : QuasiIso (integralUnionLeftComparison A B) := by
+  have hleft : QuasiIso (zH A B) := by
     rw [quasiIso_iff]
     intro n
     rw [quasiIsoAt_iff_isIso_homologyMap]
     exact integralUnionLeftComparison_homology_isIso A B hA hB n
-  have hid : QuasiIso (𝟙 (integralRelativeChains A)) := by
+  have hid : QuasiIso (𝟙 (qF A)) := by
     rw [quasiIso_iff]
     intro n
     rw [quasiIsoAt_iff_isIso_homologyMap]
@@ -3199,7 +3199,7 @@ theorem integralSumComparison_quasiIso
 
 theorem integralSumComparison_homology_isIso
     (A B : Set X) (hA : IsOpen A) (hB : IsOpen B) (n : Nat) :
-    IsIso (HomologicalComplex.homologyMap (integralSumComparison A B) n) := by
+    IsIso (HomologicalComplex.homologyMap (zM A B) n) := by
   let := integralSumComparison_quasiIso A B hA hB
   infer_instance
 
@@ -3227,144 +3227,144 @@ namespace Poincare.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-abbrev integralSupportChains (K : Set X) := integralRelativeChains Kᶜ
+abbrev qv (K : Set X) := qF Kᶜ
 
-abbrev integralSupportHomology (K : Set X) (n : Nat) :=
-  integralRelativeHomology Kᶜ n
+abbrev qM (K : Set X) (n : Nat) :=
+  zA Kᶜ n
 
-def integralSupportRestriction {K L : Set X} (h : K ⊆ L) :
-    integralSupportChains L ⟶ integralSupportChains K :=
-  integralRelativeRestriction (Set.compl_subset_compl.mpr h)
+def qc {K L : Set X} (h : K ⊆ L) :
+    qv L ⟶ qv K :=
+  qO (Set.compl_subset_compl.mpr h)
 
 @[simp]
-theorem integralSupportRestriction_projection {K L : Set X} (h : K ⊆ L) :
-    (CategoryStruct.comp (integralRelativeProjection Lᶜ ) ( integralSupportRestriction h)) =
-      integralRelativeProjection Kᶜ :=
-  integralRelativeRestriction_projection _
+theorem qi {K L : Set X} (h : K ⊆ L) :
+    (CategoryStruct.comp (qA Lᶜ ) ( qc h)) =
+      qA Kᶜ :=
+  qQ _
 
 @[simp]
 theorem integralSupportRestriction_comp {K L D : Set X}
     (hKL : K ⊆ L) (hLD : L ⊆ D) :
-    (CategoryStruct.comp (integralSupportRestriction hLD ) ( integralSupportRestriction hKL)) =
-      integralSupportRestriction (hKL.trans hLD) := by
-  apply (cancel_epi (integralRelativeProjection Dᶜ)).mp
-  simp only [← Category.assoc, integralSupportRestriction_projection]
+    (CategoryStruct.comp (qc hLD ) ( qc hKL)) =
+      qc (hKL.trans hLD) := by
+  apply (cancel_epi (qA Dᶜ)).mp
+  simp only [← Category.assoc, qi]
 
-def integralSupportHomologyRestriction {K L : Set X} (h : K ⊆ L) (n : Nat) :
-    integralSupportHomology L n ⟶ integralSupportHomology K n :=
-  homologyMap (integralSupportRestriction h) n
+def qE {K L : Set X} (h : K ⊆ L) (n : Nat) :
+    qM L n ⟶ qM K n :=
+  homologyMap (qc h) n
 
 @[simp]
-theorem integralSupportHomologyRestriction_comp {K L D : Set X}
+theorem qm {K L D : Set X}
     (hKL : K ⊆ L) (hLD : L ⊆ D) (n : Nat) :
-    (CategoryStruct.comp (integralSupportHomologyRestriction hLD n ) ( integralSupportHomologyRestriction hKL n)) =
-      integralSupportHomologyRestriction (hKL.trans hLD) n := by
-  rw [integralSupportHomologyRestriction, integralSupportHomologyRestriction,
+    (CategoryStruct.comp (qE hLD n ) ( qE hKL n)) =
+      qE (hKL.trans hLD) n := by
+  rw [qE, qE,
     ← homologyMap_comp, integralSupportRestriction_comp]
   rfl
 
-def integralRelativeSetIso {A B : Set X} (h : A = B) :
-    integralRelativeChains A ≅ integralRelativeChains B :=
-  eqToIso (congrArg integralRelativeChains h)
+def ze {A B : Set X} (h : A = B) :
+    qF A ≅ qF B :=
+  eqToIso (congrArg qF h)
 
 @[simp]
 theorem integralRelativeSetIso_projection {A B : Set X} (h : A = B) :
-    (CategoryStruct.comp (integralRelativeProjection A ) ( (integralRelativeSetIso h).hom)) =
-      integralRelativeProjection B := by
+    (CategoryStruct.comp (qA A ) ( (ze h).hom)) =
+      qA B := by
   subst B
-  simp [integralRelativeSetIso]
+  simp [ze]
 
-def integralSupportUnionMap (K L : Set X) :
-    integralSupportChains (K ∪ L) ⟶ integralSupportChains K ⊞ integralSupportChains L :=
-  biprod.lift (integralSupportRestriction (Set.subset_union_left : K ⊆ K ∪ L))
-    (integralSupportRestriction (Set.subset_union_right : L ⊆ K ∪ L))
+def qp (K L : Set X) :
+    qv (K ∪ L) ⟶ qv K ⊞ qv L :=
+  biprod.lift (qc (Set.subset_union_left : K ⊆ K ∪ L))
+    (qc (Set.subset_union_right : L ⊆ K ∪ L))
 
 def integralSupportDifference (K L : Set X) :
-    integralSupportChains K ⊞ integralSupportChains L ⟶
-      integralSupportChains (K ∩ L) :=
-  biprod.desc (integralSupportRestriction (Set.inter_subset_left : K ∩ L ⊆ K))
-    (-integralSupportRestriction (Set.inter_subset_right : K ∩ L ⊆ L))
+    qv K ⊞ qv L ⟶
+      qv (K ∩ L) :=
+  biprod.desc (qc (Set.inter_subset_left : K ∩ L ⊆ K))
+    (-qc (Set.inter_subset_right : K ∩ L ⊆ L))
 
-def integralSupportComparison (K L : Set X) :
-    integralSumQuotient Kᶜ Lᶜ ⟶ integralSupportChains (K ∩ L) :=
-  (CategoryStruct.comp (integralSumComparison Kᶜ Lᶜ ) ( (integralRelativeSetIso (Set.compl_inter K L).symm).hom))
+def zN (K L : Set X) :
+    zc Kᶜ Lᶜ ⟶ qv (K ∩ L) :=
+  (CategoryStruct.comp (zM Kᶜ Lᶜ ) ( (ze (Set.compl_inter K L).symm).hom))
 
 @[simp]
 theorem integralSupportComparison_left (K L : Set X) :
-    (CategoryStruct.comp (integralSumProjection Kᶜ Lᶜ ) ( integralSupportComparison K L)) =
-      integralSupportRestriction (Set.inter_subset_left : K ∩ L ⊆ K) := by
-  apply (cancel_epi (integralRelativeProjection Kᶜ)).mp
-  simp only [integralSupportComparison, ← Category.assoc,
-    integralSumProjection_comparison, integralRelativeRestriction_projection,
-    integralRelativeSetIso_projection, integralSupportRestriction_projection]
+    (CategoryStruct.comp (zL Kᶜ Lᶜ ) ( zN K L)) =
+      qc (Set.inter_subset_left : K ∩ L ⊆ K) := by
+  apply (cancel_epi (qA Kᶜ)).mp
+  simp only [zN, ← Category.assoc,
+    integralSumProjection_comparison, qQ,
+    integralRelativeSetIso_projection, qi]
 
 @[simp]
 theorem integralSupportComparison_right (K L : Set X) :
-    (CategoryStruct.comp (integralSumRightProjection Kᶜ Lᶜ ) ( integralSupportComparison K L)) =
-      integralSupportRestriction (Set.inter_subset_right : K ∩ L ⊆ L) := by
-  apply (cancel_epi (integralRelativeProjection Lᶜ)).mp
-  rw [← Category.assoc, integralProjection_sumRightProjection,
-    integralSumAmbientProjection, Category.assoc, integralSupportComparison_left,
-    integralSupportRestriction_projection, integralSupportRestriction_projection]
+    (CategoryStruct.comp (zU Kᶜ Lᶜ ) ( zN K L)) =
+      qc (Set.inter_subset_right : K ∩ L ⊆ L) := by
+  apply (cancel_epi (qA Lᶜ)).mp
+  rw [← Category.assoc, zQ,
+    qq, Category.assoc, integralSupportComparison_left,
+    qi, qi]
 
 @[simp]
 theorem integralSupportComparison_difference (K L : Set X) :
-    (CategoryStruct.comp (integralSumDifference Kᶜ Lᶜ ) ( integralSupportComparison K L)) =
+    (CategoryStruct.comp (qr Kᶜ Lᶜ ) ( zN K L)) =
       integralSupportDifference K L := by
   apply biprod.hom_ext'
-  · simp [integralSumDifference, integralSupportDifference]
-  · simp [integralSumDifference, integralSupportDifference, Preadditive.neg_comp]
+  · simp [qr, integralSupportDifference]
+  · simp [qr, integralSupportDifference, Preadditive.neg_comp]
 
-def integralSupportIntermediateSequence (K L : Set X) :
+def zj (K L : Set X) :
     ShortComplex (ChainComplex (ModuleCat.{u} Int) Nat) :=
-  ShortComplex.mk (integralSupportUnionMap K L) (integralSumDifference Kᶜ Lᶜ) (by
-    rw [integralSupportUnionMap, integralSumDifference, biprod.lift_desc,
+  ShortComplex.mk (qp K L) (qr Kᶜ Lᶜ) (by
+    rw [qp, qr, biprod.lift_desc,
       Preadditive.comp_neg, ← sub_eq_add_neg]
     apply sub_eq_zero.mpr
-    apply (cancel_epi (integralRelativeProjection (K ∪ L)ᶜ)).mp
-    simp only [← Category.assoc, integralSupportRestriction_projection,
-      integralProjection_sumRightProjection]
+    apply (cancel_epi (qA (K ∪ L)ᶜ)).mp
+    simp only [← Category.assoc, qi,
+      zQ]
     rfl)
 
 def integralSupportIntermediateSequenceIso (K L : Set X) :
-    integralRelativeMayerVietoris Kᶜ Lᶜ ≅ integralSupportIntermediateSequence K L :=
-  ShortComplex.isoMk (integralRelativeSetIso (Set.compl_union K L).symm)
+    integralRelativeMayerVietoris Kᶜ Lᶜ ≅ zj K L :=
+  ShortComplex.isoMk (ze (Set.compl_union K L).symm)
     (Iso.refl _) (Iso.refl _) (by
-      change (CategoryStruct.comp ((integralRelativeSetIso (Set.compl_union K L).symm).hom ) (
-          integralSupportUnionMap K L)) = (CategoryStruct.comp (integralUnionRestriction Kᶜ Lᶜ ) ( 𝟙 _))
+      change (CategoryStruct.comp ((ze (Set.compl_union K L).symm).hom ) (
+          qp K L)) = (CategoryStruct.comp (qh Kᶜ Lᶜ ) ( 𝟙 _))
       rw [Category.comp_id]
-      apply (cancel_epi (integralRelativeProjection (Kᶜ ∩ Lᶜ))).mp
+      apply (cancel_epi (qA (Kᶜ ∩ Lᶜ))).mp
       apply biprod.hom_ext
-      · simp only [Category.assoc, integralUnionRestriction,
-          integralSupportUnionMap, biprod.lift_fst, integralRelativeRestriction_projection]
+      · simp only [Category.assoc, qh,
+          qp, biprod.lift_fst, qQ]
         rw [← Category.assoc, integralRelativeSetIso_projection,
-          integralSupportRestriction_projection]
-      · simp only [Category.assoc, integralUnionRestriction,
-          integralSupportUnionMap, biprod.lift_snd, integralRelativeRestriction_projection]
+          qi]
+      · simp only [Category.assoc, qh,
+          qp, biprod.lift_snd, qQ]
         rw [← Category.assoc, integralRelativeSetIso_projection,
-          integralSupportRestriction_projection]) (by
-      simp [integralSupportIntermediateSequence, integralRelativeMayerVietoris])
+          qi]) (by
+      simp [zj, integralRelativeMayerVietoris])
 
-theorem integralSupportIntermediateSequence_shortExact (K L : Set X) :
-    (integralSupportIntermediateSequence K L).ShortExact :=
+theorem zi (K L : Set X) :
+    (zj K L).ShortExact :=
   ShortComplex.shortExact_of_iso (integralSupportIntermediateSequenceIso K L)
     (integralRelativeMayerVietoris_shortExact Kᶜ Lᶜ)
 
 def integralSupportIntersectionHomologyIso
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat) :
-    (integralSumQuotient Kᶜ Lᶜ).homology n ≅ integralSupportHomology (K ∩ L) n := by
-  let : IsIso (homologyMap (integralSumComparison Kᶜ Lᶜ) n) :=
+    (zc Kᶜ Lᶜ).homology n ≅ qM (K ∩ L) n := by
+  let : IsIso (homologyMap (zM Kᶜ Lᶜ) n) :=
     integralSumComparison_homology_isIso Kᶜ Lᶜ hK.isOpen_compl hL.isOpen_compl n
-  exact asIso (homologyMap (integralSumComparison Kᶜ Lᶜ) n) ≪≫
+  exact asIso (homologyMap (zM Kᶜ Lᶜ) n) ≪≫
     (homologyFunctor (ModuleCat.{u} Int) (ComplexShape.down Nat) n).mapIso
-      (integralRelativeSetIso (Set.compl_inter K L).symm)
+      (ze (Set.compl_inter K L).symm)
 
 theorem integralSupportComparison_homology_isIso
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat) :
-    IsIso (homologyMap (integralSupportComparison K L) n) := by
-  let : IsIso (homologyMap (integralSumComparison Kᶜ Lᶜ) n) :=
+    IsIso (homologyMap (zN K L) n) := by
+  let : IsIso (homologyMap (zM Kᶜ Lᶜ) n) :=
     integralSumComparison_homology_isIso Kᶜ Lᶜ hK.isOpen_compl hL.isOpen_compl n
-  rw [integralSupportComparison, homologyMap_comp]
+  rw [zN, homologyMap_comp]
   infer_instance
 
 theorem integralHomologyBiprod_ext
@@ -3393,30 +3393,30 @@ theorem integralHomologyBiprod_ext
 
 @[simp]
 theorem integralSupportUnionMap_homology_fst (K L : Set X) (n : Nat) :
-    (CategoryStruct.comp (homologyMap (integralSupportUnionMap K L) n ) ( homologyMap biprod.fst n)) =
-      integralSupportHomologyRestriction (Set.subset_union_left : K ⊆ K ∪ L) n := by
-  rw [← homologyMap_comp, integralSupportUnionMap, biprod.lift_fst]
+    (CategoryStruct.comp (homologyMap (qp K L) n ) ( homologyMap biprod.fst n)) =
+      qE (Set.subset_union_left : K ⊆ K ∪ L) n := by
+  rw [← homologyMap_comp, qp, biprod.lift_fst]
   rfl
 
 @[simp]
 theorem integralSupportUnionMap_homology_snd (K L : Set X) (n : Nat) :
-    (CategoryStruct.comp (homologyMap (integralSupportUnionMap K L) n ) ( homologyMap biprod.snd n)) =
-      integralSupportHomologyRestriction (Set.subset_union_right : L ⊆ K ∪ L) n := by
-  rw [← homologyMap_comp, integralSupportUnionMap, biprod.lift_snd]
+    (CategoryStruct.comp (homologyMap (qp K L) n ) ( homologyMap biprod.snd n)) =
+      qE (Set.subset_union_right : L ⊆ K ∪ L) n := by
+  rw [← homologyMap_comp, qp, biprod.lift_snd]
   rfl
 
 /-- Compatible homology classes on two closed supports have an actual class
 on the union, with the prescribed canonical restrictions. -/
 theorem exists_integralSupportHomology_union
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat)
-    (a : integralSupportHomology K n) (b : integralSupportHomology L n)
-    (hab : integralSupportHomologyRestriction (Set.inter_subset_left : K ∩ L ⊆ K) n a =
-      integralSupportHomologyRestriction (Set.inter_subset_right : K ∩ L ⊆ L) n b) :
-    ∃ c : integralSupportHomology (K ∪ L) n,
-      integralSupportHomologyRestriction (Set.subset_union_left : K ⊆ K ∪ L) n c = a ∧
-      integralSupportHomologyRestriction (Set.subset_union_right : L ⊆ K ∪ L) n c = b := by
-  let C := integralSupportChains K
-  let D := integralSupportChains L
+    (a : qM K n) (b : qM L n)
+    (hab : qE (Set.inter_subset_left : K ∩ L ⊆ K) n a =
+      qE (Set.inter_subset_right : K ∩ L ⊆ L) n b) :
+    ∃ c : qM (K ∪ L) n,
+      qE (Set.subset_union_left : K ⊆ K ∪ L) n c = a ∧
+      qE (Set.subset_union_right : L ⊆ K ∪ L) n c = b := by
+  let C := qv K
+  let D := qv L
   let v : (C ⊞ D).homology n :=
     homologyMap (biprod.inl : C ⟶ C ⊞ D) n a +
       homologyMap (biprod.inr : D ⟶ C ⊞ D) n b
@@ -3424,55 +3424,55 @@ theorem exists_integralSupportHomology_union
     simp [v, ← ConcreteCategory.comp_apply, ← homologyMap_comp]
   have hsnd : homologyMap (biprod.snd : C ⊞ D ⟶ D) n v = b := by
     simp [v, ← ConcreteCategory.comp_apply, ← homologyMap_comp]
-  have hv : homologyMap (integralSumDifference Kᶜ Lᶜ) n v = 0 := by
+  have hv : homologyMap (qr Kᶜ Lᶜ) n v = 0 := by
     let := integralSupportComparison_homology_isIso K L hK hL n
-    apply (ModuleCat.mono_iff_injective (homologyMap (integralSupportComparison K L) n)).mp
+    apply (ModuleCat.mono_iff_injective (homologyMap (zN K L) n)).mp
       inferInstance
     rw [map_zero, ← ConcreteCategory.comp_apply, ← homologyMap_comp,
       integralSupportComparison_difference]
     simp only [v, map_add, ← ConcreteCategory.comp_apply, ← homologyMap_comp,
       integralSupportDifference, biprod.inl_desc, biprod.inr_desc, homologyMap_neg]
-    change (integralSupportHomologyRestriction (Set.inter_subset_left : K ∩ L ⊆ K) n).hom a +
-      (-integralSupportHomologyRestriction (Set.inter_subset_right : K ∩ L ⊆ L) n).hom b = 0
+    change (qE (Set.inter_subset_left : K ∩ L ⊆ K) n).hom a +
+      (-qE (Set.inter_subset_right : K ∩ L ⊆ L) n).hom b = 0
     simpa only [ModuleCat.hom_neg, LinearMap.neg_apply, sub_eq_add_neg] using
       sub_eq_zero.mpr hab
   obtain ⟨c, hc⟩ := (ShortComplex.moduleCat_exact_iff _).mp
-    ((integralSupportIntermediateSequence_shortExact K L).homology_exact₂ n) v hv
-  change integralSupportHomology (K ∪ L) n at c
-  change homologyMap (integralSupportUnionMap K L) n c = v at hc
+    ((zi K L).homology_exact₂ n) v hv
+  change qM (K ∪ L) n at c
+  change homologyMap (qp K L) n c = v at hc
   refine ⟨c, ?_, ?_⟩
   · have he := congrArg (homologyMap (biprod.fst : C ⊞ D ⟶ C) n) hc
     change homologyMap (biprod.fst : C ⊞ D ⟶ C) n
-        (homologyMap (integralSupportUnionMap K L) n c) =
+        (homologyMap (qp K L) n c) =
       homologyMap (biprod.fst : C ⊞ D ⟶ C) n v at he
     rw [← ConcreteCategory.comp_apply, integralSupportUnionMap_homology_fst, hfst] at he
     exact he
   · have he := congrArg (homologyMap (biprod.snd : C ⊞ D ⟶ D) n) hc
     change homologyMap (biprod.snd : C ⊞ D ⟶ D) n
-        (homologyMap (integralSupportUnionMap K L) n c) =
+        (homologyMap (qp K L) n c) =
       homologyMap (biprod.snd : C ⊞ D ⟶ D) n v at he
     rw [← ConcreteCategory.comp_apply, integralSupportUnionMap_homology_snd, hsnd] at he
     exact he
 
 theorem integralSupportUnionMap_homology_mono
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat)
-    (hI : IsZero (integralSupportHomology (K ∩ L) (n + 1))) :
-    Mono (homologyMap (integralSupportUnionMap K L) n) := by
-  have hQ : IsZero ((integralSumQuotient Kᶜ Lᶜ).homology (n + 1)) :=
+    (hI : IsZero (qM (K ∩ L) (n + 1))) :
+    Mono (homologyMap (qp K L) n) := by
+  have hQ : IsZero ((zc Kᶜ Lᶜ).homology (n + 1)) :=
     IsZero.of_iso hI (integralSupportIntersectionHomologyIso K L hK hL (n + 1))
-  exact ((integralSupportIntermediateSequence_shortExact K L).homology_exact₁
+  exact ((zi K L).homology_exact₁
     (n + 1) n rfl).mono_g (hQ.eq_zero_of_src _)
 
 theorem integralSupportHomology_union_ext
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat)
-    (hI : IsZero (integralSupportHomology (K ∩ L) (n + 1)))
-    {a b : integralSupportHomology (K ∪ L) n}
-    (h₁ : integralSupportHomologyRestriction (Set.subset_union_left : K ⊆ K ∪ L) n a =
-      integralSupportHomologyRestriction (Set.subset_union_left : K ⊆ K ∪ L) n b)
-    (h₂ : integralSupportHomologyRestriction (Set.subset_union_right : L ⊆ K ∪ L) n a =
-      integralSupportHomologyRestriction (Set.subset_union_right : L ⊆ K ∪ L) n b) : a = b := by
+    (hI : IsZero (qM (K ∩ L) (n + 1)))
+    {a b : qM (K ∪ L) n}
+    (h₁ : qE (Set.subset_union_left : K ⊆ K ∪ L) n a =
+      qE (Set.subset_union_left : K ⊆ K ∪ L) n b)
+    (h₂ : qE (Set.subset_union_right : L ⊆ K ∪ L) n a =
+      qE (Set.subset_union_right : L ⊆ K ∪ L) n b) : a = b := by
   let := integralSupportUnionMap_homology_mono K L hK hL n hI
-  apply (ModuleCat.mono_iff_injective (homologyMap (integralSupportUnionMap K L) n)).mp
+  apply (ModuleCat.mono_iff_injective (homologyMap (qp K L) n)).mp
     inferInstance
   apply integralHomologyBiprod_ext
   · simpa only [← ConcreteCategory.comp_apply,
@@ -3482,10 +3482,10 @@ theorem integralSupportHomology_union_ext
 
 theorem integralSupportHomology_union_isZero
     (K L : Set X) (hK : IsClosed K) (hL : IsClosed L) (n : Nat)
-    (hI : IsZero (integralSupportHomology (K ∩ L) (n + 1)))
-    (hK₀ : IsZero (integralSupportHomology K n))
-    (hL₀ : IsZero (integralSupportHomology L n)) :
-    IsZero (integralSupportHomology (K ∪ L) n) := by
+    (hI : IsZero (qM (K ∩ L) (n + 1)))
+    (hK₀ : IsZero (qM K n))
+    (hL₀ : IsZero (qM L n)) :
+    IsZero (qM (K ∪ L) n) := by
   apply ModuleCat.isZero_iff_subsingleton.mpr
   refine ⟨fun a b => integralSupportHomology_union_ext K L hK hL n hI ?_ ?_⟩
   · exact (ModuleCat.isZero_iff_subsingleton.mp hK₀).elim _ _
@@ -3515,53 +3515,53 @@ namespace Poincare.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-def integralOpenSupportMap (K U : Set X) :
-    integralRelativeChains ((Subtype.val : U → X) ⁻¹' Kᶜ) ⟶ integralSupportChains K :=
-  integralPairInclusion Kᶜ U
+def zB (K U : Set X) :
+    qF ((Subtype.val : U → X) ⁻¹' Kᶜ) ⟶ qv K :=
+  qe Kᶜ U
 
 theorem integralOpenSupportMap_homology_isIso
     (K U : Set X) (hK : IsClosed K) (hU : IsOpen U) (hKU : K ⊆ U) (n : Nat) :
-    IsIso (homologyMap (integralOpenSupportMap K U) n) := by
-  apply integral_open_cover_excision Kᶜ U hK.isOpen_compl hU ?_ n
+    IsIso (homologyMap (zB K U) n) := by
+  apply zn Kᶜ U hK.isOpen_compl hU ?_ n
   apply Set.eq_univ_iff_forall.mpr
   intro x
   by_cases hx : x ∈ K
   · exact Or.inr (hKU hx)
   · exact Or.inl hx
 
-def integralOpenSupportHomologyIso
+def zJ
     (K U : Set X) (hK : IsClosed K) (hU : IsOpen U) (hKU : K ⊆ U) (n : Nat) :
-    integralRelativeHomology ((Subtype.val : U → X) ⁻¹' Kᶜ) n ≅
-      integralSupportHomology K n := by
+    zA ((Subtype.val : U → X) ⁻¹' Kᶜ) n ≅
+      qM K n := by
   let := integralOpenSupportMap_homology_isIso K U hK hU hKU n
-  exact asIso (homologyMap (integralOpenSupportMap K U) n)
+  exact asIso (homologyMap (zB K U) n)
 
 theorem integralOpenSupportMap_naturality
     {K L : Set X} (hLK : L ⊆ K) (U : Set X) :
-    (CategoryStruct.comp (integralOpenSupportMap K U ) ( integralSupportRestriction hLK)) =
-      (CategoryStruct.comp (integralRelativeRestriction
-        (Set.preimage_mono (Set.compl_subset_compl.mpr hLK)) ) ( integralOpenSupportMap L U)) := by
-  apply (cancel_epi (integralRelativeProjection ((Subtype.val : U → X) ⁻¹' Kᶜ))).mp
-  rw [← Category.assoc, integralOpenSupportMap, integralPairInclusion_projection,
-    Category.assoc, integralSupportRestriction_projection,
-    ← Category.assoc, integralRelativeRestriction_projection,
-    integralOpenSupportMap, integralPairInclusion_projection]
+    (CategoryStruct.comp (zB K U ) ( qc hLK)) =
+      (CategoryStruct.comp (qO
+        (Set.preimage_mono (Set.compl_subset_compl.mpr hLK)) ) ( zB L U)) := by
+  apply (cancel_epi (qA ((Subtype.val : U → X) ⁻¹' Kᶜ))).mp
+  rw [← Category.assoc, zB, qj,
+    Category.assoc, qi,
+    ← Category.assoc, qQ,
+    zB, qj]
 
-def integralRelativeHomeomorphIso (e : X ≃ₜ Y) (A : Set X) (B : Set Y)
-    (h : ∀ x, x ∈ A ↔ e x ∈ B) : integralRelativeChains A ≅ integralRelativeChains B :=
+def za (e : X ≃ₜ Y) (A : Set X) (B : Set Y)
+    (h : ∀ x, x ∈ A ↔ e x ∈ B) : qF A ≅ qF B :=
   cokernel.mapIso _ _
-    (integralChainsFunctor.mapIso (TopCat.isoOfHomeo (e.subtype h)))
-    (integralChainsFunctor.mapIso (TopCat.isoOfHomeo e)) (by
-      simp only [Functor.mapIso_hom, integralSubspaceChains, ← Functor.map_comp]
+    (qP.mapIso (TopCat.isoOfHomeo (e.subtype h)))
+    (qP.mapIso (TopCat.isoOfHomeo e)) (by
+      simp only [Functor.mapIso_hom, qB, ← Functor.map_comp]
       rfl)
 
 @[simp]
-theorem integralRelativeHomeomorphIso_projection
+theorem zd
     (e : X ≃ₜ Y) (A : Set X) (B : Set Y) (h : ∀ x, x ∈ A ↔ e x ∈ B) :
-    (CategoryStruct.comp (integralRelativeProjection A ) ( (integralRelativeHomeomorphIso e A B h).hom)) =
-      (CategoryStruct.comp (integralChainsFunctor.map (TopCat.ofHom (e : C(X, Y))) ) (
-        integralRelativeProjection B)) := by
-  simp only [integralRelativeHomeomorphIso, cokernel.mapIso_hom, cokernel.map,
+    (CategoryStruct.comp (qA A ) ( (za e A B h).hom)) =
+      (CategoryStruct.comp (qP.map (TopCat.ofHom (e : C(X, Y))) ) (
+        qA B)) := by
+  simp only [za, cokernel.mapIso_hom, cokernel.map,
     cokernel.π_desc, Functor.mapIso_hom]
   rfl
 
@@ -3569,19 +3569,19 @@ theorem integralRelativeHomeomorphIso_naturality
     (e : X ≃ₜ Y) {A A' : Set X} {B B' : Set Y}
     (h : ∀ x, x ∈ A ↔ e x ∈ B) (h' : ∀ x, x ∈ A' ↔ e x ∈ B')
     (hA : A ⊆ A') (hB : B ⊆ B') :
-    (CategoryStruct.comp ((integralRelativeHomeomorphIso e A B h).hom ) ( integralRelativeRestriction hB)) =
-      (CategoryStruct.comp (integralRelativeRestriction hA ) ( (integralRelativeHomeomorphIso e A' B' h').hom)) := by
-  apply (cancel_epi (integralRelativeProjection A)).mp
-  rw [← Category.assoc, integralRelativeHomeomorphIso_projection,
-    Category.assoc, integralRelativeRestriction_projection,
-    ← Category.assoc, integralRelativeRestriction_projection,
-    integralRelativeHomeomorphIso_projection]
+    (CategoryStruct.comp ((za e A B h).hom ) ( qO hB)) =
+      (CategoryStruct.comp (qO hA ) ( (za e A' B' h').hom)) := by
+  apply (cancel_epi (qA A)).mp
+  rw [← Category.assoc, zd,
+    Category.assoc, qQ,
+    ← Category.assoc, qQ,
+    zd]
 
-def integralChartRelativeChainsIso (e : OpenPartialHomeomorph X Y)
+def zK (e : OpenPartialHomeomorph X Y)
     (K : Set X) (hK : K ⊆ e.source) :
-    integralRelativeChains ((Subtype.val : e.source → X) ⁻¹' Kᶜ) ≅
-      integralRelativeChains ((Subtype.val : e.target → Y) ⁻¹' (e '' K)ᶜ) :=
-  integralRelativeHomeomorphIso e.toHomeomorphSourceTarget _ _ (by
+    qF ((Subtype.val : e.source → X) ⁻¹' Kᶜ) ≅
+      qF ((Subtype.val : e.target → Y) ⁻¹' (e '' K)ᶜ) :=
+  za e.toHomeomorphSourceTarget _ _ (by
     intro p
     change p.val ∉ K ↔ e p.val ∉ e '' K
     constructor
@@ -3594,32 +3594,32 @@ def integralChartRelativeChainsIso (e : OpenPartialHomeomorph X Y)
 @[simp]
 theorem integralChartRelativeChainsIso_projection
     (e : OpenPartialHomeomorph X Y) (K : Set X) (hK : K ⊆ e.source) :
-    (CategoryStruct.comp (integralRelativeProjection ((Subtype.val : e.source → X) ⁻¹' Kᶜ) ) (
-      (integralChartRelativeChainsIso e K hK).hom)) =
-        (CategoryStruct.comp (integralChainsFunctor.map (TopCat.ofHom
+    (CategoryStruct.comp (qA ((Subtype.val : e.source → X) ⁻¹' Kᶜ) ) (
+      (zK e K hK).hom)) =
+        (CategoryStruct.comp (qP.map (TopCat.ofHom
           (e.toHomeomorphSourceTarget : C(e.source, e.target))) ) (
-            integralRelativeProjection ((Subtype.val : e.target → Y) ⁻¹' (e '' K)ᶜ))) :=
-  integralRelativeHomeomorphIso_projection _ _ _ _
+            qA ((Subtype.val : e.target → Y) ⁻¹' (e '' K)ᶜ))) :=
+  zd _ _ _ _
 
 theorem integralChartRelativeChainsIso_naturality
     (e : OpenPartialHomeomorph X Y) {K L : Set X}
     (hK : K ⊆ e.source) (hL : L ⊆ e.source) (hLK : L ⊆ K) :
-    (CategoryStruct.comp ((integralChartRelativeChainsIso e K hK).hom ) (
-        integralRelativeRestriction
+    (CategoryStruct.comp ((zK e K hK).hom ) (
+        qO
           (Set.preimage_mono (Set.compl_subset_compl.mpr (Set.image_mono hLK))))) =
-      (CategoryStruct.comp (integralRelativeRestriction
+      (CategoryStruct.comp (qO
         (Set.preimage_mono (Set.compl_subset_compl.mpr hLK)) ) (
-          (integralChartRelativeChainsIso e L hL).hom)) :=
+          (zK e L hL).hom)) :=
   integralRelativeHomeomorphIso_naturality _ _ _ _ _
 
-def integralChartSupportHomologyIso [T2Space X] [T2Space Y]
+def zS [T2Space X] [T2Space Y]
     (e : OpenPartialHomeomorph X Y) (K : Set X)
     (hK : IsCompact K) (hKs : K ⊆ e.source) (n : Nat) :
-    integralSupportHomology K n ≅ integralSupportHomology (e '' K) n :=
-  (integralOpenSupportHomologyIso K e.source hK.isClosed e.open_source hKs n).symm ≪≫
+    qM K n ≅ qM (e '' K) n :=
+  (zJ K e.source hK.isClosed e.open_source hKs n).symm ≪≫
     (homologyFunctor (ModuleCat.{u} Int) (ComplexShape.down Nat) n).mapIso
-      (integralChartRelativeChainsIso e K hKs) ≪≫
-    integralOpenSupportHomologyIso (e '' K) e.target
+      (zK e K hKs) ≪≫
+    zJ (e '' K) e.target
       (hK.image_of_continuousOn (e.continuousOn.mono hKs)).isClosed e.open_target
       (by rintro _ ⟨x, hx, rfl⟩; exact e.map_source (hKs hx)) n
 
@@ -3627,40 +3627,40 @@ theorem integralChartSupportHomologyIso_naturality [T2Space X] [T2Space Y]
     (e : OpenPartialHomeomorph X Y) {K L : Set X}
     (hK : IsCompact K) (hL : IsCompact L) (hKs : K ⊆ e.source)
     (hLs : L ⊆ e.source) (hLK : L ⊆ K) (n : Nat) :
-    (CategoryStruct.comp ((integralChartSupportHomologyIso e K hK hKs n).hom ) (
-        integralSupportHomologyRestriction (Set.image_mono hLK) n)) =
-      (CategoryStruct.comp (integralSupportHomologyRestriction hLK n ) (
-        (integralChartSupportHomologyIso e L hL hLs n).hom)) := by
-  let SK := integralOpenSupportHomologyIso K e.source hK.isClosed e.open_source hKs n
-  let SL := integralOpenSupportHomologyIso L e.source hL.isClosed e.open_source hLs n
-  let TK := integralOpenSupportHomologyIso (e '' K) e.target
+    (CategoryStruct.comp ((zS e K hK hKs n).hom ) (
+        qE (Set.image_mono hLK) n)) =
+      (CategoryStruct.comp (qE hLK n ) (
+        (zS e L hL hLs n).hom)) := by
+  let SK := zJ K e.source hK.isClosed e.open_source hKs n
+  let SL := zJ L e.source hL.isClosed e.open_source hLs n
+  let TK := zJ (e '' K) e.target
     (hK.image_of_continuousOn (e.continuousOn.mono hKs)).isClosed e.open_target
     (by rintro _ ⟨x, hx, rfl⟩; exact e.map_source (hKs hx)) n
-  let TL := integralOpenSupportHomologyIso (e '' L) e.target
+  let TL := zJ (e '' L) e.target
     (hL.image_of_continuousOn (e.continuousOn.mono hLs)).isClosed e.open_target
     (by rintro _ ⟨x, hx, rfl⟩; exact e.map_source (hLs hx)) n
-  let f := homologyMap (integralChartRelativeChainsIso e K hKs).hom n
-  let g := homologyMap (integralChartRelativeChainsIso e L hLs).hom n
-  let r := homologyMap (integralRelativeRestriction
+  let f := homologyMap (zK e K hKs).hom n
+  let g := homologyMap (zK e L hLs).hom n
+  let r := homologyMap (qO
     (Set.preimage_mono (f := (Subtype.val : e.source → X))
       (Set.compl_subset_compl.mpr hLK))) n
-  let s := homologyMap (integralRelativeRestriction
+  let s := homologyMap (qO
     (Set.preimage_mono (f := (Subtype.val : e.target → Y))
       (Set.compl_subset_compl.mpr (Set.image_mono (f := e) hLK)))) n
-  have hS : (CategoryStruct.comp (SK.hom ) ( integralSupportHomologyRestriction hLK n)) = (CategoryStruct.comp (r ) ( SL.hom)) := by
-    change (CategoryStruct.comp (homologyMap (integralOpenSupportMap K e.source) n ) (
-        homologyMap (integralSupportRestriction hLK) n)) =
-      (CategoryStruct.comp (homologyMap (integralRelativeRestriction
+  have hS : (CategoryStruct.comp (SK.hom ) ( qE hLK n)) = (CategoryStruct.comp (r ) ( SL.hom)) := by
+    change (CategoryStruct.comp (homologyMap (zB K e.source) n ) (
+        homologyMap (qc hLK) n)) =
+      (CategoryStruct.comp (homologyMap (qO
         (Set.preimage_mono (Set.compl_subset_compl.mpr hLK))) n ) (
-        homologyMap (integralOpenSupportMap L e.source) n))
+        homologyMap (zB L e.source) n))
     rw [← homologyMap_comp, ← homologyMap_comp, integralOpenSupportMap_naturality]
-  have hT : (CategoryStruct.comp (TK.hom ) ( integralSupportHomologyRestriction (Set.image_mono hLK) n)) =
+  have hT : (CategoryStruct.comp (TK.hom ) ( qE (Set.image_mono hLK) n)) =
       (CategoryStruct.comp (s ) ( TL.hom)) := by
-    change (CategoryStruct.comp (homologyMap (integralOpenSupportMap (e '' K) e.target) n ) (
-        homologyMap (integralSupportRestriction (Set.image_mono hLK)) n)) =
-      (CategoryStruct.comp (homologyMap (integralRelativeRestriction
+    change (CategoryStruct.comp (homologyMap (zB (e '' K) e.target) n ) (
+        homologyMap (qc (Set.image_mono hLK)) n)) =
+      (CategoryStruct.comp (homologyMap (qO
         (Set.preimage_mono (Set.compl_subset_compl.mpr (Set.image_mono hLK)))) n ) (
-        homologyMap (integralOpenSupportMap (e '' L) e.target) n))
+        homologyMap (zB (e '' L) e.target) n))
     rw [← homologyMap_comp, ← homologyMap_comp, integralOpenSupportMap_naturality]
   have hchart : (CategoryStruct.comp (f ) ( s)) = (CategoryStruct.comp (r ) ( g)) := by
     dsimp only [f, g, s, r]
@@ -3698,39 +3698,39 @@ namespace Poincare.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem integralSupportHomology_empty_isZero (n : Nat) :
-    IsZero (integralSupportHomology (∅ : Set X) n) := by
+theorem zT (n : Nat) :
+    IsZero (qM (∅ : Set X) n) := by
   let e : TopCat.of (Set.univ : Set X) ≅ TopCat.of X :=
     TopCat.isoOfHomeo (Homeomorph.Set.univ X)
-  have : IsIso (integralSubspaceChains (Set.univ : Set X)) := by
-    change IsIso (integralChainsFunctor.map e.hom)
+  have : IsIso (qB (Set.univ : Set X)) := by
+    change IsIso (qP.map e.hom)
     infer_instance
-  change IsZero ((integralRelativeChains (∅ : Set X)ᶜ).homology n)
+  change IsZero ((qF (∅ : Set X)ᶜ).homology n)
   rw [Set.compl_empty]
   exact (homologyFunctor (ModuleCat.{u} Int) (ComplexShape.down Nat) n).map_isZero
-    (isZero_cokernel_of_epi (integralSubspaceChains (Set.univ : Set X)))
+    (isZero_cokernel_of_epi (qB (Set.univ : Set X)))
 
-theorem integralSupportHomology_finset_union_isZero
+theorem zX
     {ι : Type v} (s : Finset ι) (F : ι → Set X) (d : Nat)
     (hF : ∀ i ∈ s, IsClosed (F i))
     (hI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ n : Nat,
-      IsZero (integralSupportHomology (⋂ i ∈ t, F i) (n + d))) :
-    ∀ n : Nat, IsZero (integralSupportHomology (⋃ i ∈ s, F i) (n + d)) := by
+      IsZero (qM (⋂ i ∈ t, F i) (n + d))) :
+    ∀ n : Nat, IsZero (qM (⋃ i ∈ s, F i) (n + d)) := by
   classical
   induction s using Finset.induction_on generalizing F with
   | empty =>
       intro n
-      simpa using (integralSupportHomology_empty_isZero (X := X) (n + d))
+      simpa using (zT (X := X) (n + d))
   | @insert a s ha ih =>
       intro n
       have hrest : ∀ i ∈ s, IsClosed (F i) := fun i hi => hF i (Finset.mem_insert_of_mem hi)
       have hrestI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ m : Nat,
-          IsZero (integralSupportHomology (⋂ i ∈ t, F i) (m + d)) :=
+          IsZero (qM (⋂ i ∈ t, F i) (m + d)) :=
         fun t ht htn m => hI t (ht.trans (Finset.subset_insert a s)) htn m
       have hG : ∀ i ∈ s, IsClosed (F a ∩ F i) :=
         fun i hi => (hF a (Finset.mem_insert_self a s)).inter (hrest i hi)
       have hGI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ m : Nat,
-          IsZero (integralSupportHomology (⋂ i ∈ t, F a ∩ F i) (m + d)) := by
+          IsZero (qM (⋂ i ∈ t, F a ∩ F i) (m + d)) := by
         intro t ht htn m
         have h := hI (insert a t) (Finset.insert_subset_insert a ht)
           (Finset.insert_nonempty a t) m
@@ -3740,10 +3740,10 @@ theorem integralSupportHomology_finset_union_isZero
         rw [he]
         exact h
       have hoverlap : IsZero
-          (integralSupportHomology (F a ∩ ⋃ i ∈ s, F i) ((n + d) + 1)) := by
+          (qM (F a ∩ ⋃ i ∈ s, F i) ((n + d) + 1)) := by
         have h := ih (fun i => F a ∩ F i) hG hGI (n + 1)
         simpa only [Set.inter_iUnion, Nat.add_right_comm n 1 d] using h
-      have ha₀ : IsZero (integralSupportHomology (F a) (n + d)) := by
+      have ha₀ : IsZero (qM (F a) (n + d)) := by
         simpa using hI {a} (Finset.singleton_subset_iff.mpr (Finset.mem_insert_self a s))
           (Finset.singleton_nonempty a) n
       rw [Finset.set_biUnion_insert]
@@ -3751,24 +3751,24 @@ theorem integralSupportHomology_finset_union_isZero
         (hF a (Finset.mem_insert_self a s)) (isClosed_biUnion_finset hrest) (n + d)
         hoverlap ha₀ (ih F hrest hrestI n)
 
-theorem integralSupportHomology_finset_union_detected
+theorem zp
     {ι : Type v} (s : Finset ι) (F : ι → Set X) (d : Nat)
     (hF : ∀ i ∈ s, IsClosed (F i))
     (hI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ n : Nat,
-      IsZero (integralSupportHomology (⋂ i ∈ t, F i) (n + (d + 1))))
-    (hD : ∀ i ∈ s, ∀ a : integralSupportHomology (F i) d,
+      IsZero (qM (⋂ i ∈ t, F i) (n + (d + 1))))
+    (hD : ∀ i ∈ s, ∀ a : qM (F i) d,
       (∀ x : X, ∀ hx : x ∈ F i,
-        integralSupportHomologyRestriction (Set.singleton_subset_iff.mpr hx) d a = 0) →
+        qE (Set.singleton_subset_iff.mpr hx) d a = 0) →
       a = 0)
-    (a : integralSupportHomology (⋃ i ∈ s, F i) d)
+    (a : qM (⋃ i ∈ s, F i) d)
     (ha : ∀ x : X, ∀ hx : x ∈ ⋃ i ∈ s, F i,
-      integralSupportHomologyRestriction (Set.singleton_subset_iff.mpr hx) d a = 0) :
+      qE (Set.singleton_subset_iff.mpr hx) d a = 0) :
     a = 0 := by
   classical
   induction s using Finset.induction_on generalizing F with
   | empty =>
-      have h := integralSupportHomology_empty_isZero (X := X) d
-      have h' : IsZero (integralSupportHomology (⋃ i ∈ (∅ : Finset ι), F i) d) := by
+      have h := zT (X := X) d
+      have h' : IsZero (qM (⋃ i ∈ (∅ : Finset ι), F i) d) := by
         simpa using h
       exact (ModuleCat.isZero_iff_subsingleton.mp h').elim _ _
   | @insert i s hi ih =>
@@ -3777,12 +3777,12 @@ theorem integralSupportHomology_finset_union_detected
       intro a ha
       have hrest : ∀ j ∈ s, IsClosed (F j) := fun j hj => hF j (Finset.mem_insert_of_mem hj)
       have hrestI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ n : Nat,
-          IsZero (integralSupportHomology (⋂ j ∈ t, F j) (n + (d + 1))) :=
+          IsZero (qM (⋂ j ∈ t, F j) (n + (d + 1))) :=
         fun t ht htn n => hI t (ht.trans (Finset.subset_insert i s)) htn n
       have hG : ∀ j ∈ s, IsClosed (F i ∩ F j) :=
         fun j hj => (hF i (Finset.mem_insert_self i s)).inter (hrest j hj)
       have hGI : ∀ t : Finset ι, t ⊆ s → t.Nonempty → ∀ n : Nat,
-          IsZero (integralSupportHomology (⋂ j ∈ t, F i ∩ F j) (n + (d + 1))) := by
+          IsZero (qM (⋂ j ∈ t, F i ∩ F j) (n + (d + 1))) := by
         intro t ht htn n
         have h := hI (insert i t) (Finset.insert_subset_insert i ht)
           (Finset.insert_nonempty i t) n
@@ -3792,8 +3792,8 @@ theorem integralSupportHomology_finset_union_detected
         rw [he]
         exact h
       have hoverlap : IsZero
-          (integralSupportHomology (F i ∩ ⋃ j ∈ s, F j) (d + 1)) := by
-        have h := integralSupportHomology_finset_union_isZero s
+          (qM (F i ∩ ⋃ j ∈ s, F j) (d + 1)) := by
+        have h := zX s
           (fun j => F i ∩ F j) (d + 1) hG hGI 0
         simpa only [Set.inter_iUnion, Nat.zero_add] using h
       apply integralSupportHomology_union_ext (F i) (⋃ j ∈ s, F j)
@@ -3801,12 +3801,12 @@ theorem integralSupportHomology_finset_union_detected
       · rw [map_zero]
         apply hD i (Finset.mem_insert_self i s)
         intro x hx
-        rw [← ConcreteCategory.comp_apply, integralSupportHomologyRestriction_comp]
+        rw [← ConcreteCategory.comp_apply, qm]
         exact ha x (Set.mem_union_left _ hx)
       · rw [map_zero]
         apply ih F hrest hrestI (fun j hj => hD j (Finset.mem_insert_of_mem hj))
         intro x hx
-        rw [← ConcreteCategory.comp_apply, integralSupportHomologyRestriction_comp]
+        rw [← ConcreteCategory.comp_apply, qm]
         exact ha x (Set.mem_union_right _ hx)
 
 end Poincare.Topology
@@ -3833,10 +3833,10 @@ namespace Poincare.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-def IntegralSupportDetected (K : Set X) (d : Nat) : Prop :=
-  ∀ a : integralSupportHomology K d,
+def zt (K : Set X) (d : Nat) : Prop :=
+  ∀ a : qM K d,
     (∀ x : X, ∀ hx : x ∈ K,
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) d a = 0) → a = 0
+      qE (singleton_subset_iff.mpr hx) d a = 0) → a = 0
 
 theorem exists_finite_compact_support_refinement [T2Space X] [RegularSpace X]
     (K : Set X) (hK : IsCompact K) (U : K → Set X)
@@ -3863,16 +3863,16 @@ theorem integralCompactSupport_local_to_global [T2Space X] [RegularSpace X]
     (K : Set X) (hK : IsCompact K) (d : Nat)
     (hlocal : ∀ x : X, x ∈ K → ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
       ∀ L : Set X, IsCompact L → L ⊆ U →
-        (∀ n : Nat, IsZero (integralSupportHomology L (n + (d + 1)))) ∧
-          IntegralSupportDetected L d) :
-    (∀ n : Nat, IsZero (integralSupportHomology K (n + (d + 1)))) ∧
-      IntegralSupportDetected K d := by
+        (∀ n : Nat, IsZero (qM L (n + (d + 1)))) ∧
+          zt L d) :
+    (∀ n : Nat, IsZero (qM K (n + (d + 1)))) ∧
+      zt K d := by
   classical
   choose U hU hxU hcalc using fun x : K => hlocal x x.property
   obtain ⟨s, F, hF, hFK⟩ := exists_finite_compact_support_refinement K hK U hU hxU
   have hclosed : ∀ x ∈ s, IsClosed (F x) := fun x _ => (hF x).1.isClosed
   have hI : ∀ t : Finset K, t ⊆ s → t.Nonempty → ∀ n : Nat,
-      IsZero (integralSupportHomology (⋂ x ∈ t, F x) (n + (d + 1))) := by
+      IsZero (qM (⋂ x ∈ t, F x) (n + (d + 1))) := by
     intro t ht htn n
     obtain ⟨x, hxt⟩ := htn
     have hcompact : IsCompact (⋂ y ∈ t, F y) :=
@@ -3885,33 +3885,33 @@ theorem integralCompactSupport_local_to_global [T2Space X] [RegularSpace X]
   constructor
   · intro n
     simpa only [hFK] using
-      integralSupportHomology_finset_union_isZero s F (d + 1) hclosed hI n
-  · have hd : IntegralSupportDetected (⋃ x ∈ s, F x) d := by
+      zX s F (d + 1) hclosed hI n
+  · have hd : zt (⋃ x ∈ s, F x) d := by
       intro a ha
-      apply integralSupportHomology_finset_union_detected s F d hclosed hI ?_ a ha
+      apply zp s F d hclosed hI ?_ a ha
       intro x hx
       exact (hcalc x (F x) (hF x).1 (fun z hz => ((hF x).2 hz).2)).2
     simpa only [hFK] using hd
 
 @[simp]
-theorem integralSupportHomologyRestriction_apply_comp
+theorem zE
     {K L D : Set X} (hKL : K ⊆ L) (hLD : L ⊆ D) (n : Nat)
-    (a : integralSupportHomology D n) :
-    integralSupportHomologyRestriction hKL n (integralSupportHomologyRestriction hLD n a) =
-      integralSupportHomologyRestriction (hKL.trans hLD) n a :=
-  congrArg (fun f => f a) (integralSupportHomologyRestriction_comp hKL hLD n)
+    (a : qM D n) :
+    qE hKL n (qE hLD n a) =
+      qE (hKL.trans hLD) n a :=
+  congrArg (fun f => f a) (qm hKL hLD n)
 
 theorem exists_integralSupportHomology_finite_gluing [T2Space X]
-    (d : Nat) (hD : ∀ L : Set X, IsCompact L → IntegralSupportDetected L d)
-    (omega : ∀ x : X, integralSupportHomology ({x} : Set X) d)
+    (d : Nat) (hD : ∀ L : Set X, IsCompact L → zt L d)
+    (omega : ∀ x : X, qM ({x} : Set X) d)
     {ι : Type v} (s : Finset ι) (F : ι → Set X)
     (hF : ∀ i ∈ s, IsCompact (F i))
-    (hclasses : ∀ i ∈ s, ∃ a : integralSupportHomology (F i) d,
+    (hclasses : ∀ i ∈ s, ∃ a : qM (F i) d,
       ∀ x : X, ∀ hx : x ∈ F i,
-        integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) d a = omega x) :
-    ∃ a : integralSupportHomology (⋃ i ∈ s, F i) d,
+        qE (singleton_subset_iff.mpr hx) d a = omega x) :
+    ∃ a : qM (⋃ i ∈ s, F i) d,
       ∀ x : X, ∀ hx : x ∈ ⋃ i ∈ s, F i,
-        integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) d a = omega x := by
+        qE (singleton_subset_iff.mpr hx) d a = omega x := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -3924,24 +3924,24 @@ theorem exists_integralSupportHomology_finite_gluing [T2Space X]
       obtain ⟨c, hc⟩ := ih hrest (fun j hj => hclasses j (Finset.mem_insert_of_mem hj))
       let L := ⋃ j ∈ s, F j
       have hL : IsCompact L := s.isCompact_biUnion hrest
-      have hcompat : integralSupportHomologyRestriction (inter_subset_left : F i ∩ L ⊆ F i) d b =
-          integralSupportHomologyRestriction (inter_subset_right : F i ∩ L ⊆ L) d c := by
+      have hcompat : qE (inter_subset_left : F i ∩ L ⊆ F i) d b =
+          qE (inter_subset_right : F i ∩ L ⊆ L) d c := by
         apply sub_eq_zero.mp
         apply hD (F i ∩ L) ((hF i (Finset.mem_insert_self i s)).inter_right hL.isClosed)
         intro x hx
-        rw [map_sub, integralSupportHomologyRestriction_apply_comp,
-          integralSupportHomologyRestriction_apply_comp, hb x hx.1, hc x hx.2, sub_self]
+        rw [map_sub, zE,
+          zE, hb x hx.1, hc x hx.2, sub_self]
       obtain ⟨a, hab, hac⟩ := exists_integralSupportHomology_union (F i) L
         (hF i (Finset.mem_insert_self i s)).isClosed hL.isClosed d b c hcompat
       rw [Finset.set_biUnion_insert]
       refine ⟨a, ?_⟩
       intro x hx
       rcases hx with hx | hx
-      · have he := integralSupportHomologyRestriction_apply_comp
+      · have he := zE
           (singleton_subset_iff.mpr hx) (subset_union_left : F i ⊆ F i ∪ L) d a
         rw [hab] at he
         exact he.symm.trans (hb x hx)
-      · have he := integralSupportHomologyRestriction_apply_comp
+      · have he := zE
           (singleton_subset_iff.mpr hx) (subset_union_right : L ⊆ F i ∪ L) d a
         rw [hac] at he
         exact he.symm.trans (hc x hx)
@@ -4029,7 +4029,7 @@ theorem exists_sphere_puncture_homeomorph
   simp [stereographic']
 
 /-- The two punctured charts cover a sphere and intersect in a smaller sphere up to homotopy. -/
-theorem exists_sphere_contractible_open_cover (n : Nat) :
+theorem zf (n : Nat) :
     ∃ A B : Set (sphere (0 : EuclideanSpace Real (Fin (n + 2))) 1),
       IsOpen A ∧ IsOpen B ∧ A ∪ B = Set.univ ∧
       ContractibleSpace A ∧ ContractibleSpace B ∧
@@ -4250,7 +4250,7 @@ def compactConvexComplementInclusion (K : Set E) (x : E) (hx : x ∈ K) :
   ⟨fun y => ⟨y.val, fun h => y.property (h ▸ hx)⟩,
     continuous_subtype_val.subtype_mk _⟩
 
-def compactConvexComplementPunctureHomotopyEquiv
+def zs
     (K : Set E) (hK : IsCompact K) (hconv : Convex Real K)
     (x : E) (hx : x ∈ K) : (Kᶜ : Set E) ≃ₕ ({x}ᶜ : Set E) := by
   let R := (hK.isBounded.subset_ball_lt 0 x).choose
@@ -4347,33 +4347,33 @@ variable {X : Type u} [TopologicalSpace X]
 
 theorem integralSubspaceChains_homology_mono_of_contractible
     (A : Set X) [ContractibleSpace A] (n : Nat) :
-    Mono (HomologicalComplex.homologyMap (integralSubspaceChains A) n) := by
+    Mono (HomologicalComplex.homologyMap (qB A) n) := by
   obtain ⟨a, ⟨H⟩⟩ := id_nullhomotopic A
   let i : TopCat.of A ⟶ TopCat.of X :=
     TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
   let q : TopCat.of X ⟶ TopCat.of A := TopCat.ofHom (ContinuousMap.const X a)
   let HT : TopCat.Homotopy (𝟙 (TopCat.of A)) ((CategoryStruct.comp (i ) ( q))) := H
-  have he := HT.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
-  change HomologicalComplex.homologyMap (integralChainsFunctor.map (𝟙 _)) n =
-    HomologicalComplex.homologyMap (integralChainsFunctor.map ((CategoryStruct.comp (i ) ( q)))) n at he
+  have he := HT.congr_homologyMap_singularChainComplexFunctor qT n
+  change HomologicalComplex.homologyMap (qP.map (𝟙 _)) n =
+    HomologicalComplex.homologyMap (qP.map ((CategoryStruct.comp (i ) ( q)))) n at he
   rw [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id,
     CategoryTheory.Functor.map_comp, HomologicalComplex.homologyMap_comp] at he
   exact mono_of_mono_fac he.symm
 
 /-- Collapsing a contractible subspace preserves all positive integral homology. -/
-theorem integralToRelativeHomology_isIso_of_contractible
+theorem zg
     (A : Set X) [ContractibleSpace A] (n : Nat) :
-    IsIso (integralToRelativeHomology A (n + 1)) := by
-  let S := integralPairSequence_shortExact A
-  have hA := integral_contractible_homology_isZero A (n + 1) (by omega)
-  let : Mono (integralToRelativeHomology A (n + 1)) :=
+    IsIso (qW A (n + 1)) := by
+  let S := qx A
+  have hA := qw A (n + 1) (by omega)
+  let : Mono (qW A (n + 1)) :=
     (S.homology_exact₂ (n + 1)).mono_g (hA.eq_of_src _ _)
-  let : Mono (HomologicalComplex.homologyMap (integralSubspaceChains A) n) :=
+  let : Mono (HomologicalComplex.homologyMap (qB A) n) :=
     integralSubspaceChains_homology_mono_of_contractible A n
   have hδ : S.δ (n + 1) n rfl = 0 := by
-    apply (cancel_mono (HomologicalComplex.homologyMap (integralSubspaceChains A) n)).mp
+    apply (cancel_mono (HomologicalComplex.homologyMap (qB A) n)).mp
     exact (S.δ_comp (n + 1) n rfl).trans zero_comp.symm
-  let : Epi (integralToRelativeHomology A (n + 1)) :=
+  let : Epi (qW A (n + 1)) :=
     (S.homology_exact₃ (n + 1) n rfl).epi_f hδ
   exact isIso_of_mono_of_epi _
 
@@ -4381,39 +4381,39 @@ theorem integralToRelativeHomology_isIso_of_contractible
 def integralContractibleCoverHomologyIso
     (A B : Set X) [ContractibleSpace A] [ContractibleSpace B]
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = Set.univ) (n : Nat) :
-    integralHomology X (n + 2) ≅
-      integralHomology ((Subtype.val : B → X) ⁻¹' A) (n + 1) := by
+    qg X (n + 2) ≅
+      qg ((Subtype.val : B → X) ⁻¹' A) (n + 1) := by
   let AB : Set B := (Subtype.val : B → X) ⁻¹' A
-  let e := integralRelativeMap (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
+  let e := zG (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
     (A := AB) (B := A) (fun _ hb => hb)
-  let : IsIso (integralToRelativeHomology A (n + 2)) :=
-    integralToRelativeHomology_isIso_of_contractible A (n + 1)
+  let : IsIso (qW A (n + 2)) :=
+    zg A (n + 1)
   let : IsIso (HomologicalComplex.homologyMap e (n + 2)) :=
-    integral_open_cover_excision A B hA hB hcover (n + 2)
-  exact asIso (integralToRelativeHomology A (n + 2)) ≪≫
+    zn A B hA hB hcover (n + 2)
+  exact asIso (qW A (n + 2)) ≪≫
     (asIso (HomologicalComplex.homologyMap e (n + 2))).symm ≪≫
-    (integralPairSequence_shortExact AB).δIso (n + 2) (n + 1) rfl
-      (integral_contractible_homology_isZero B (n + 2) (by omega))
-      (integral_contractible_homology_isZero B (n + 1) (by omega))
+    (qx AB).δIso (n + 2) (n + 1) rfl
+      (qw B (n + 2) (by omega))
+      (qw B (n + 1) (by omega))
 
 /-- The degree-one group of a contractible cover is the kernel of the
 overlap inclusion on degree-zero integral homology. -/
 def integralContractibleCoverHomologyOneIso
     (A B : Set X) [ContractibleSpace A] [ContractibleSpace B]
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = Set.univ) :
-    integralHomology X 1 ≅ kernel (HomologicalComplex.homologyMap
-      (integralSubspaceChains ((Subtype.val : B → X) ⁻¹' A)) 0) := by
+    qg X 1 ≅ kernel (HomologicalComplex.homologyMap
+      (qB ((Subtype.val : B → X) ⁻¹' A)) 0) := by
   let AB : Set B := (Subtype.val : B → X) ⁻¹' A
-  let e := integralRelativeMap (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
+  let e := zG (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
     (A := AB) (B := A) (fun _ hb => hb)
-  let : IsIso (integralToRelativeHomology A 1) :=
-    integralToRelativeHomology_isIso_of_contractible A 0
+  let : IsIso (qW A 1) :=
+    zg A 0
   let : IsIso (HomologicalComplex.homologyMap e 1) :=
-    integral_open_cover_excision A B hA hB hcover 1
-  let S := integralPairSequence_shortExact AB
+    zn A B hA hB hcover 1
+  let S := qx AB
   let : Mono (S.δ 1 0 rfl) :=
-    S.mono_δ 1 0 rfl (integral_contractible_homology_isZero B 1 (by omega))
-  exact asIso (integralToRelativeHomology A 1) ≪≫
+    S.mono_δ 1 0 rfl (qw B 1 (by omega))
+  exact asIso (qW A 1) ≪≫
     (asIso (HomologicalComplex.homologyMap e 1)).symm ≪≫
     (S.homology_exact₁ 1 0 rfl).fIsKernel.conePointUniqueUpToIso (limit.isLimit _)
 
@@ -4439,25 +4439,25 @@ universe u
 
 namespace Poincare.Topology
 
-def integralHomologyIsoOfHomotopyEquiv
+def qz
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-    (h : X ≃ₕ Y) (n : Nat) : integralHomology X n ≅ integralHomology Y n where
+    (h : X ≃ₕ Y) (n : Nat) : qg X n ≅ qg Y n where
   hom := HomologicalComplex.homologyMap
-    (integralChainsFunctor.map (TopCat.ofHom h.toFun)) n
+    (qP.map (TopCat.ofHom h.toFun)) n
   inv := HomologicalComplex.homologyMap
-    (integralChainsFunctor.map (TopCat.ofHom h.invFun)) n
+    (qP.map (TopCat.ofHom h.invFun)) n
   hom_inv_id := by
     rw [← HomologicalComplex.homologyMap_comp, ← CategoryTheory.Functor.map_comp]
     let H : TopCat.Homotopy ((CategoryStruct.comp (TopCat.ofHom h.toFun ) ( TopCat.ofHom h.invFun)))
         (𝟙 (TopCat.of X)) := Classical.choice h.left_inv
     simpa only [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] using
-      H.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
+      H.congr_homologyMap_singularChainComplexFunctor qT n
   inv_hom_id := by
     rw [← HomologicalComplex.homologyMap_comp, ← CategoryTheory.Functor.map_comp]
     let H : TopCat.Homotopy ((CategoryStruct.comp (TopCat.ofHom h.invFun ) ( TopCat.ofHom h.toFun)))
         (𝟙 (TopCat.of Y)) := Classical.choice h.right_inv
     simpa only [CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id] using
-      H.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
+      H.congr_homologyMap_singularChainComplexFunctor qT n
 
 end Poincare.Topology
 end
@@ -4493,15 +4493,15 @@ def intersectionPreimageHomeomorph
 
 /-- The actual top-degree recurrence for spheres of dimension at least two. -/
 def integralSphereHomologySuccIso (n : Nat) :
-    integralHomology (sphere (0 : EuclideanSpace Real (Fin (n + 3))) 1) (n + 2) ≅
-      integralHomology (sphere (0 : EuclideanSpace Real (Fin (n + 2))) 1) (n + 1) := by
+    qg (sphere (0 : EuclideanSpace Real (Fin (n + 3))) 1) (n + 2) ≅
+      qg (sphere (0 : EuclideanSpace Real (Fin (n + 2))) 1) (n + 1) := by
   apply Classical.choice
   obtain ⟨A, B, hA, hB, hcover, hAc, hBc, ⟨hAB⟩⟩ :=
-    exists_sphere_contractible_open_cover (n + 1)
+    zf (n + 1)
   let : ContractibleSpace A := hAc
   let : ContractibleSpace B := hBc
   exact ⟨integralContractibleCoverHomologyIso A B hA hB hcover n ≪≫
-    integralHomologyIsoOfHomotopyEquiv
+    qz
       (((intersectionPreimageHomeomorph A B).symm.toHomotopyEquiv).trans hAB) (n + 1)⟩
 
 end Poincare.Topology
@@ -4531,11 +4531,11 @@ variable {X : Type u} [TopologicalSpace X]
 
 def integralContractibleAmbientRelativeBoundaryIso
     (A : Set X) [ContractibleSpace X] (n : Nat) :
-    integralRelativeHomology A (n + 2) ≅ integralHomology A (n + 1) := by
-  let S := integralPairSequence_shortExact A
+    zA A (n + 2) ≅ qg A (n + 1) := by
+  let S := qx A
   exact S.δIso (n + 2) (n + 1) rfl
-    (integral_contractible_homology_isZero X (n + 2) (by omega))
-    (integral_contractible_homology_isZero X (n + 1) (by omega))
+    (qw X (n + 2) (by omega))
+    (qw X (n + 1) (by omega))
 
 end Poincare.Topology
 end
@@ -4559,7 +4559,7 @@ namespace Poincare.Topology
 
 section
 private theorem zeroSphere_positive_homology_isZero (n : Nat) (hn : n ≠ 0) :
-    IsZero (integralHomology (sphere (0 : EuclideanSpace Real (Fin 1)) 1) n) := by
+    IsZero (qg (sphere (0 : EuclideanSpace Real (Fin 1)) 1) n) := by
   let e := (OrthonormalBasis.singleton (Fin 1) Real).repr.symm
   let eS : sphere (0 : EuclideanSpace Real (Fin 1)) 1 ≃ sphere (0 : Real) 1 :=
     e.toEquiv.subtypeEquiv (fun x => by
@@ -4574,30 +4574,30 @@ private theorem zeroSphere_positive_homology_isZero (n : Nat) (hn : n ≠ 0) :
   let : Finite (sphere (0 : EuclideanSpace Real (Fin 1)) 1) :=
     Finite.of_equiv (sphere (0 : Real) 1) eS.symm
   exact AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace
-    (ModuleCat Int) n integralCoefficient
+    (ModuleCat Int) n qT
       (TopCat.of (sphere (0 : EuclideanSpace Real (Fin 1)) 1)) hn
 
-private def sphereHomologyDegreeShiftIso (m n : Nat) :
-    integralHomology (sphere (0 : EuclideanSpace Real (Fin (m + 2))) 1) (n + 2) ≅
-      integralHomology (sphere (0 : EuclideanSpace Real (Fin (m + 1))) 1) (n + 1) := by
+private def zm (m n : Nat) :
+    qg (sphere (0 : EuclideanSpace Real (Fin (m + 2))) 1) (n + 2) ≅
+      qg (sphere (0 : EuclideanSpace Real (Fin (m + 1))) 1) (n + 1) := by
   apply Classical.choice
   obtain ⟨A, B, hA, hB, hcover, hAc, hBc, ⟨hAB⟩⟩ :=
-    exists_sphere_contractible_open_cover m
+    zf m
   let : ContractibleSpace A := hAc
   let : ContractibleSpace B := hBc
   exact ⟨integralContractibleCoverHomologyIso A B hA hB hcover n ≪≫
-    integralHomologyIsoOfHomotopyEquiv
+    qz
       (((intersectionPreimageHomeomorph A B).symm.toHomotopyEquiv).trans hAB) (n + 1)⟩
 
 theorem integralSphereS2HomologyThree_isZero :
-    IsZero (integralHomology (sphere (0 : EuclideanSpace Real (Fin 3)) 1) 3) :=
+    IsZero (qg (sphere (0 : EuclideanSpace Real (Fin 3)) 1) 3) :=
   (zeroSphere_positive_homology_isZero 1 (by decide)).of_iso
-    (sphereHomologyDegreeShiftIso 1 1 ≪≫ sphereHomologyDegreeShiftIso 0 0)
+    (zm 1 1 ≪≫ zm 0 0)
 theorem integralSphereS2HomologyAbove_isZero (n : Nat) :
-    IsZero (integralHomology
+    IsZero (qg
       (sphere (0 : EuclideanSpace Real (Fin 3)) 1) (n + 3)) :=
   (zeroSphere_positive_homology_isZero (n + 1) (by omega)).of_iso
-    (sphereHomologyDegreeShiftIso 1 (n + 1) ≪≫ sphereHomologyDegreeShiftIso 0 n)
+    (zm 1 (n + 1) ≪≫ zm 0 n)
 end
 
 end Poincare.Topology
@@ -4627,52 +4627,52 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace Real E]
 theorem integralCompactConvexSupportRestriction_quasiIso
     (K : Set E) (hK : IsCompact K) (hconv : Convex Real K)
     (x : E) (hx : x ∈ K) :
-    QuasiIso (integralSupportRestriction (Set.singleton_subset_iff.mpr hx)) := by
+    QuasiIso (qc (Set.singleton_subset_iff.mpr hx)) := by
   let O : Set E := Kᶜ
   let P : Set E := {x}ᶜ
-  let incl : integralChains O ⟶ integralChains P := integralChainsFunctor.map
+  let incl : qC O ⟶ qC P := qP.map
     (TopCat.ofHom (compactConvexComplementInclusion K x hx))
   have hI : QuasiIso incl := by
     rw [quasiIso_iff]
     intro n
     rw [quasiIsoAt_iff_isIso_homologyMap]
-    change IsIso (integralHomologyIsoOfHomotopyEquiv
-      (compactConvexComplementPunctureHomotopyEquiv K hK hconv x hx) n).hom
+    change IsIso (qz
+      (zs K hK hconv x hx) n).hom
     infer_instance
   let F : integralPairSequence O ⟶ integralPairSequence P :=
     { τ₁ := incl
-      τ₂ := 𝟙 (integralChains E)
-      τ₃ := integralSupportRestriction (Set.singleton_subset_iff.mpr hx)
+      τ₂ := 𝟙 (qC E)
+      τ₃ := qc (Set.singleton_subset_iff.mpr hx)
       comm₁₂ := by
-        change (CategoryStruct.comp (incl ) ( integralSubspaceChains P)) = (CategoryStruct.comp (integralSubspaceChains O ) ( 𝟙 _))
+        change (CategoryStruct.comp (incl ) ( qB P)) = (CategoryStruct.comp (qB O ) ( 𝟙 _))
         rw [Category.comp_id]
-        dsimp only [incl, integralSubspaceChains]
+        dsimp only [incl, qB]
         rw [← Functor.map_comp]
         rfl
       comm₂₃ := by
-        change (CategoryStruct.comp (𝟙 _ ) ( integralRelativeProjection P)) =
-          (CategoryStruct.comp (integralRelativeProjection O ) ( integralSupportRestriction _))
-        rw [Category.id_comp, integralSupportRestriction_projection] }
+        change (CategoryStruct.comp (𝟙 _ ) ( qA P)) =
+          (CategoryStruct.comp (qA O ) ( qc _))
+        rw [Category.id_comp, qi] }
   exact HomologySequence.quasiIso_τ₃ F
-    (integralPairSequence_shortExact O) (integralPairSequence_shortExact P) hI
-      (by change QuasiIso (𝟙 (integralChains E)); infer_instance)
+    (qx O) (qx P) hI
+      (by change QuasiIso (𝟙 (qC E)); infer_instance)
 
 theorem integralCompactConvexSupportRestriction_homology_isIso
     (K : Set E) (hK : IsCompact K) (hconv : Convex Real K)
     (x : E) (hx : x ∈ K) (n : Nat) :
-    IsIso (integralSupportHomologyRestriction (Set.singleton_subset_iff.mpr hx) n) := by
+    IsIso (qE (Set.singleton_subset_iff.mpr hx) n) := by
   let := integralCompactConvexSupportRestriction_quasiIso K hK hconv x hx
-  change IsIso (homologyMap (integralSupportRestriction _) n)
+  change IsIso (homologyMap (qc _) n)
   infer_instance
 
 theorem integralEuclideanCompactConvexSupportAbove_isZero
     (K : Set (EuclideanSpace Real (Fin 3))) (hK : IsCompact K)
     (hconv : Convex Real K) (x : EuclideanSpace Real (Fin 3)) (hx : x ∈ K) (n : Nat) :
-    IsZero (integralSupportHomology K (n + 4)) :=
+    IsZero (qM K (n + 4)) :=
   (integralSphereS2HomologyAbove_isZero n).of_iso
     (integralContractibleAmbientRelativeBoundaryIso Kᶜ (n + 2) ≪≫
-      integralHomologyIsoOfHomotopyEquiv
-        ((compactConvexComplementPunctureHomotopyEquiv K hK hconv x hx).trans
+      qz
+        ((zs K hK hconv x hx).trans
           ((punctureTranslationHomeomorph x).toHomotopyEquiv.trans
             (puncturedSpaceSphereHomotopyEquiv (EuclideanSpace Real (Fin 3))))) (n + 3))
 
@@ -4705,33 +4705,33 @@ variable {X : Type u} [TopologicalSpace X]
 @[simp]
 theorem integralRelativeRestriction_comp {A B D : Set X}
     (hAB : A ⊆ B) (hBD : B ⊆ D) :
-    (CategoryStruct.comp (integralRelativeRestriction hAB ) ( integralRelativeRestriction hBD)) =
-      integralRelativeRestriction (hAB.trans hBD) := by
-  apply (cancel_epi (integralRelativeProjection A)).mp
-  rw [← Category.assoc, integralRelativeRestriction_projection,
-    integralRelativeRestriction_projection, integralRelativeRestriction_projection]
+    (CategoryStruct.comp (qO hAB ) ( qO hBD)) =
+      qO (hAB.trans hBD) := by
+  apply (cancel_epi (qA A)).mp
+  rw [← Category.assoc, qQ,
+    qQ, qQ]
 
 theorem exists_open_integralRelativeProjection_eq_zero [T2Space X]
-    (n : Nat) (c : (integralChains X).X n) (x : X)
-    (hc : (integralRelativeProjection ({x}ᶜ : Set X)).f n c = 0) :
+    (n : Nat) (c : (qC X).X n) (x : X)
+    (hc : (qA ({x}ᶜ : Set X)).f n c = 0) :
     ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
-      (integralRelativeProjection Uᶜ).f n c = 0 := by
+      (qA Uᶜ).f n c = 0 := by
   classical
-  let F := (integralChainCoordinates X n c).support
+  let F := (qR X n c).support
   let S : Set X := ⋃ s ∈ F, Set.range s
   have hS : IsCompact S :=
     F.isCompact_biUnion (fun s _ => isCompact_range s.continuous)
   have hr : c ∈ LinearMap.range
-      ((integralSubspaceChains ({x}ᶜ : Set X)).f n).hom :=
-    (integralProjection_eq_zero_iff (integralSubspaceChains ({x}ᶜ : Set X)) n c).mp hc
-  have hs := (integral_subspace_range_iff ({x}ᶜ : Set X) n c).mp hr
+      ((qB ({x}ᶜ : Set X)).f n).hom :=
+    (qd (qB ({x}ᶜ : Set X)) n c).mp hc
+  have hs := (qu ({x}ᶜ : Set X) n c).mp hr
   refine ⟨Sᶜ, hS.isClosed.isOpen_compl, ?_, ?_⟩
   · intro hx
     obtain ⟨s, hsf, hx⟩ := Set.mem_iUnion₂.mp hx
     exact hs s hsf hx rfl
   · rw [compl_compl]
-    apply (integralProjection_eq_zero_iff (integralSubspaceChains S) n c).mpr
-    apply (integral_subspace_range_iff S n c).mpr
+    apply (qd (qB S) n c).mpr
+    apply (qu S n c).mpr
     intro s hsf y hy
     exact Set.mem_iUnion₂.mpr ⟨s, hsf, hy⟩
 
@@ -4759,20 +4759,20 @@ private theorem homologyClass_zero_iff_boundary
 /-- A class trivial at a point is trivial after restriction to a neighborhood
 of that point inside its original support. -/
 theorem exists_open_integralRelativeHomology_restriction_eq_zero [T2Space X]
-    (K : Set X) (n : Nat) (a : integralRelativeHomology Kᶜ n)
+    (K : Set X) (n : Nat) (a : zA Kᶜ n)
     (x : X) (hx : x ∈ K)
-    (ha : homologyMap (integralRelativeRestriction
+    (ha : homologyMap (qO
       (Set.compl_subset_compl.mpr (Set.singleton_subset_iff.mpr hx))) n a = 0) :
     ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
-      homologyMap (integralRelativeRestriction
+      homologyMap (qO
         (Set.compl_subset_compl.mpr (Set.inter_subset_left : K ∩ U ⊆ K))) n a = 0 := by
-  let C := integralChains X
-  let R := integralRelativeChains Kᶜ
-  let P := integralRelativeChains ({x}ᶜ : Set X)
-  let f : R ⟶ P := integralRelativeRestriction
+  let C := qC X
+  let R := qF Kᶜ
+  let P := qF ({x}ᶜ : Set X)
+  let f : R ⟶ P := qO
     (Set.compl_subset_compl.mpr (Set.singleton_subset_iff.mpr hx))
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective (R.homologyπ n)).mp inferInstance a
-  obtain ⟨c, hc⟩ := integralProjection_surjective (integralSubspaceChains Kᶜ) n
+  obtain ⟨c, hc⟩ := qn (qB Kᶜ) n
     (R.iCycles n z)
   have hlocal : P.homologyπ n (cyclesMap f n z) = 0 := by
     have he := congrArg (fun g => g z) (homologyπ_naturality (φ := f) (i := n))
@@ -4780,60 +4780,60 @@ theorem exists_open_integralRelativeHomology_restriction_eq_zero [T2Space X]
     rw [hz] at he
     exact he.symm.trans ha
   obtain ⟨b, hb⟩ := (homologyClass_zero_iff_boundary P n _).mp hlocal
-  obtain ⟨d, hd⟩ := integralProjection_surjective
-    (integralSubspaceChains ({x}ᶜ : Set X)) (n + 1) b
-  have hp : (integralRelativeProjection ({x}ᶜ : Set X)).f n c =
+  obtain ⟨d, hd⟩ := qn
+    (qB ({x}ᶜ : Set X)) (n + 1) b
+  have hp : (qA ({x}ᶜ : Set X)).f n c =
       P.iCycles n (cyclesMap f n z) := by
     have he := congrArg (fun g => g.f n c)
-      (integralRelativeRestriction_projection
+      (qQ
         (Set.compl_subset_compl.mpr (Set.singleton_subset_iff.mpr hx)))
-    change f.f n ((integralRelativeProjection Kᶜ).f n c) =
-      (integralRelativeProjection ({x}ᶜ : Set X)).f n c at he
+    change f.f n ((qA Kᶜ).f n c) =
+      (qA ({x}ᶜ : Set X)).f n c at he
     rw [hc] at he
     exact he.symm.trans
       (congrArg (fun g => g z) (cyclesMap_i f n)).symm
-  have hres : (integralRelativeProjection ({x}ᶜ : Set X)).f n
+  have hres : (qA ({x}ᶜ : Set X)).f n
       (c - C.d (n + 1) n d) = 0 := by
     rw [map_sub, hp]
     have he := congrArg (fun g => g d)
-      ((integralRelativeProjection ({x}ᶜ : Set X)).comm (n + 1) n)
-    change P.d (n + 1) n ((integralRelativeProjection ({x}ᶜ : Set X)).f (n + 1) d) =
-      (integralRelativeProjection ({x}ᶜ : Set X)).f n (C.d (n + 1) n d) at he
+      ((qA ({x}ᶜ : Set X)).comm (n + 1) n)
+    change P.d (n + 1) n ((qA ({x}ᶜ : Set X)).f (n + 1) d) =
+      (qA ({x}ᶜ : Set X)).f n (C.d (n + 1) n d) at he
     rw [hd, hb] at he
     exact sub_eq_zero.mpr he
   obtain ⟨U, hU, hxU, hresU⟩ :=
     exists_open_integralRelativeProjection_eq_zero n (c - C.d (n + 1) n d) x hres
   refine ⟨U, hU, hxU, ?_⟩
-  let Q := integralRelativeChains (K ∩ U)ᶜ
-  let g : R ⟶ Q := integralRelativeRestriction
+  let Q := qF (K ∩ U)ᶜ
+  let g : R ⟶ Q := qO
     (Set.compl_subset_compl.mpr (Set.inter_subset_left : K ∩ U ⊆ K))
-  have hresQ : (integralRelativeProjection (K ∩ U)ᶜ).f n
+  have hresQ : (qA (K ∩ U)ᶜ).f n
       (c - C.d (n + 1) n d) = 0 := by
     have he := congrArg (fun k => k.f n (c - C.d (n + 1) n d))
-      (integralRelativeRestriction_projection
+      (qQ
         (Set.compl_subset_compl.mpr (Set.inter_subset_right : K ∩ U ⊆ U)))
-    change (integralRelativeRestriction
+    change (qO
         (Set.compl_subset_compl.mpr (Set.inter_subset_right : K ∩ U ⊆ U))).f n
-        ((integralRelativeProjection Uᶜ).f n (c - C.d (n + 1) n d)) =
-      (integralRelativeProjection (K ∩ U)ᶜ).f n
+        ((qA Uᶜ).f n (c - C.d (n + 1) n d)) =
+      (qA (K ∩ U)ᶜ).f n
         (c - C.d (n + 1) n d) at he
     rw [hresU, map_zero] at he
     exact he.symm
   have hboundary : Q.homologyπ n (cyclesMap g n z) = 0 := by
     apply (homologyClass_zero_iff_boundary Q n _).mpr
-    refine ⟨(integralRelativeProjection (K ∩ U)ᶜ).f (n + 1) d, ?_⟩
+    refine ⟨(qA (K ∩ U)ᶜ).f (n + 1) d, ?_⟩
     have hdQ := congrArg (fun k => k d)
-      ((integralRelativeProjection (K ∩ U)ᶜ).comm (n + 1) n)
-    change Q.d (n + 1) n ((integralRelativeProjection (K ∩ U)ᶜ).f (n + 1) d) =
-      (integralRelativeProjection (K ∩ U)ᶜ).f n (C.d (n + 1) n d) at hdQ
+      ((qA (K ∩ U)ᶜ).comm (n + 1) n)
+    change Q.d (n + 1) n ((qA (K ∩ U)ᶜ).f (n + 1) d) =
+      (qA (K ∩ U)ᶜ).f n (C.d (n + 1) n d) at hdQ
     rw [hdQ]
     rw [map_sub, sub_eq_zero] at hresQ
     rw [← hresQ]
     have he := congrArg (fun k => k.f n c)
-      (integralRelativeRestriction_projection
+      (qQ
         (Set.compl_subset_compl.mpr (Set.inter_subset_left : K ∩ U ⊆ K)))
-    change g.f n ((integralRelativeProjection Kᶜ).f n c) =
-      (integralRelativeProjection (K ∩ U)ᶜ).f n c at he
+    change g.f n ((qA Kᶜ).f n c) =
+      (qA (K ∩ U)ᶜ).f n c at he
     rw [hc] at he
     exact he.symm.trans
       (congrArg (fun k => k z) (cyclesMap_i g n)).symm
@@ -4868,54 +4868,54 @@ namespace Poincare.Topology
 variable {X : Type u} [TopologicalSpace X]
 
 theorem exists_open_integralRelativeProjection_support [T2Space X]
-    (K : Set X) (n : Nat) (c : (integralChains X).X n)
-    (hc : (integralRelativeProjection Kᶜ).f n c = 0) :
+    (K : Set X) (n : Nat) (c : (qC X).X n)
+    (hc : (qA Kᶜ).f n c = 0) :
     ∃ U : Set X, IsOpen U ∧ K ⊆ U ∧
-      (integralRelativeProjection Uᶜ).f n c = 0 := by
+      (qA Uᶜ).f n c = 0 := by
   classical
-  let F := (integralChainCoordinates X n c).support
+  let F := (qR X n c).support
   let S : Set X := ⋃ s ∈ F, Set.range s
   have hS : IsCompact S :=
     F.isCompact_biUnion (fun s _ => isCompact_range s.continuous)
-  have hr : c ∈ LinearMap.range ((integralSubspaceChains Kᶜ).f n).hom :=
-    (integralProjection_eq_zero_iff (integralSubspaceChains Kᶜ) n c).mp hc
-  have hs := (integral_subspace_range_iff Kᶜ n c).mp hr
+  have hr : c ∈ LinearMap.range ((qB Kᶜ).f n).hom :=
+    (qd (qB Kᶜ) n c).mp hc
+  have hs := (qu Kᶜ n c).mp hr
   refine ⟨Sᶜ, hS.isClosed.isOpen_compl, ?_, ?_⟩
   · intro x hx hxS
     obtain ⟨s, hsf, hxs⟩ := Set.mem_iUnion₂.mp hxS
     exact hs s hsf hxs hx
   · rw [compl_compl]
-    apply (integralProjection_eq_zero_iff (integralSubspaceChains S) n c).mpr
-    apply (integral_subspace_range_iff S n c).mpr
+    apply (qd (qB S) n c).mpr
+    apply (qu S n c).mpr
     intro s hsf y hy
     exact Set.mem_iUnion₂.mpr ⟨s, hsf, hy⟩
 
 /-- A relative class is the restriction of a class with open support. -/
 theorem exists_open_integralRelativeHomology_lift [T2Space X]
-    (K : Set X) (n : Nat) (a : integralRelativeHomology Kᶜ n) :
+    (K : Set X) (n : Nat) (a : zA Kᶜ n) :
     ∃ U : Set X, IsOpen U ∧ ∃ hKU : K ⊆ U,
-      ∃ b : integralRelativeHomology Uᶜ n,
-        homologyMap (integralRelativeRestriction (Set.compl_subset_compl.mpr hKU)) n b = a := by
-  let C := integralChains X
-  let R := integralRelativeChains Kᶜ
+      ∃ b : zA Uᶜ n,
+        homologyMap (qO (Set.compl_subset_compl.mpr hKU)) n b = a := by
+  let C := qC X
+  let R := qF Kᶜ
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective (R.homologyπ n)).mp inferInstance a
-  obtain ⟨c, hc⟩ := integralProjection_surjective (integralSubspaceChains Kᶜ) n
+  obtain ⟨c, hc⟩ := qn (qB Kᶜ) n
     (R.iCycles n z)
   let m := (ComplexShape.down Nat).next n
-  have hdc : (integralRelativeProjection Kᶜ).f m (C.d n m c) = 0 := by
-    have he := congrArg (fun g => g c) ((integralRelativeProjection Kᶜ).comm n m)
-    change R.d n m ((integralRelativeProjection Kᶜ).f n c) =
-      (integralRelativeProjection Kᶜ).f m (C.d n m c) at he
+  have hdc : (qA Kᶜ).f m (C.d n m c) = 0 := by
+    have he := congrArg (fun g => g c) ((qA Kᶜ).comm n m)
+    change R.d n m ((qA Kᶜ).f n c) =
+      (qA Kᶜ).f m (C.d n m c) at he
     rw [hc] at he
     exact he.symm.trans (congrArg (fun g => g z) (R.iCycles_d n m))
   obtain ⟨U, hU, hKU, hdU⟩ :=
     exists_open_integralRelativeProjection_support K m (C.d n m c) hdc
-  let Q := integralRelativeChains Uᶜ
-  let f : Q ⟶ R := integralRelativeRestriction (Set.compl_subset_compl.mpr hKU)
-  let q : Q.X n := (integralRelativeProjection Uᶜ).f n c
+  let Q := qF Uᶜ
+  let f : Q ⟶ R := qO (Set.compl_subset_compl.mpr hKU)
+  let q : Q.X n := (qA Uᶜ).f n c
   have hq : (Q.sc n).g q = 0 := by
-    have he := congrArg (fun g => g c) ((integralRelativeProjection Uᶜ).comm n m)
-    change Q.d n m q = (integralRelativeProjection Uᶜ).f m (C.d n m c) at he
+    have he := congrArg (fun g => g c) ((qA Uᶜ).comm n m)
+    change Q.d n m q = (qA Uᶜ).f m (C.d n m c) at he
     exact he.trans hdU
   let w : Q.cycles n := (Q.sc n).cyclesMk q hq
   have hw : Q.iCycles n w = q := (Q.sc n).i_cyclesMk q hq
@@ -4925,8 +4925,8 @@ theorem exists_open_integralRelativeHomology_lift [T2Space X]
     change R.iCycles n (cyclesMap f n w) = f.f n (Q.iCycles n w) at hi
     rw [hi, hw]
     have hp := congrArg (fun g => g.f n c)
-      (integralRelativeRestriction_projection (Set.compl_subset_compl.mpr hKU))
-    change f.f n q = (integralRelativeProjection Kᶜ).f n c at hp
+      (qQ (Set.compl_subset_compl.mpr hKU))
+    change f.f n q = (qA Kᶜ).f n c at hp
     exact hp.trans hc
   refine ⟨U, hU, hKU, Q.homologyπ n w, ?_⟩
   have he := congrArg (fun g => g w) (homologyπ_naturality (φ := f) (i := n))
@@ -4937,21 +4937,21 @@ theorem exists_open_integralRelativeHomology_lift [T2Space X]
 /-- Every intermediate support in a sufficiently small open neighborhood
 admits a class restricting to the given class. -/
 theorem exists_open_integralRelativeHomology_lift_forall [T2Space X]
-    (K : Set X) (n : Nat) (a : integralRelativeHomology Kᶜ n) :
+    (K : Set X) (n : Nat) (a : zA Kᶜ n) :
     ∃ U : Set X, IsOpen U ∧ K ⊆ U ∧
       ∀ (L : Set X) (hKL : K ⊆ L), L ⊆ U →
-        ∃ b : integralRelativeHomology Lᶜ n,
-          homologyMap (integralRelativeRestriction
+        ∃ b : zA Lᶜ n,
+          homologyMap (qO
             (Set.compl_subset_compl.mpr hKL)) n b = a := by
   obtain ⟨U, hU, hKU, b, hb⟩ := exists_open_integralRelativeHomology_lift K n a
   refine ⟨U, hU, hKU, ?_⟩
   intro L hKL hLU
-  refine ⟨homologyMap (integralRelativeRestriction (Set.compl_subset_compl.mpr hLU)) n b, ?_⟩
-  have hc : (CategoryStruct.comp (integralRelativeRestriction (Set.compl_subset_compl.mpr hLU) ) (
-      integralRelativeRestriction (Set.compl_subset_compl.mpr hKL))) =
-        integralRelativeRestriction (Set.compl_subset_compl.mpr hKU) := by
+  refine ⟨homologyMap (qO (Set.compl_subset_compl.mpr hLU)) n b, ?_⟩
+  have hc : (CategoryStruct.comp (qO (Set.compl_subset_compl.mpr hLU) ) (
+      qO (Set.compl_subset_compl.mpr hKL))) =
+        qO (Set.compl_subset_compl.mpr hKU) := by
     rw [integralRelativeRestriction_comp]
-  have he := congrArg (fun g : integralRelativeChains Uᶜ ⟶ integralRelativeChains Kᶜ =>
+  have he := congrArg (fun g : qF Uᶜ ⟶ qF Kᶜ =>
     homologyMap g n b) hc
   rw [homologyMap_comp] at he
   exact he.trans hb
@@ -4978,7 +4978,7 @@ universe u v
 
 namespace Poincare.Topology
 
-theorem exists_finite_closedBall_support_neighborhood
+theorem zq
     {X : Type u} [PseudoMetricSpace X]
     (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ r : Real, 0 < r ∧ ∃ s : Finset K,
@@ -4997,17 +4997,17 @@ theorem exists_finite_closedBall_support_neighborhood
 private theorem euclidean_compact_convex_above
     (K : Set (EuclideanSpace Real (Fin 3))) (hK : IsCompact K)
     (hc : Convex Real K) (n : Nat) :
-    IsZero (integralSupportHomology K (n + 4)) := by
+    IsZero (qM K (n + 4)) := by
   rcases K.eq_empty_or_nonempty with h | ⟨x, hx⟩
   · rw [h]
-    exact integralSupportHomology_empty_isZero (n + 4)
+    exact zT (n + 4)
   · exact integralEuclideanCompactConvexSupportAbove_isZero K hK hc x hx n
 
 private theorem euclidean_convex_intersection_above
     {ι : Type v} (s : Finset ι) (F : ι → Set (EuclideanSpace Real (Fin 3)))
     (hs : s.Nonempty) (hF : ∀ i ∈ s, IsCompact (F i))
     (hc : ∀ i ∈ s, Convex Real (F i)) (n : Nat) :
-    IsZero (integralSupportHomology (⋂ i ∈ s, F i) (n + 4)) := by
+    IsZero (qM (⋂ i ∈ s, F i) (n + 4)) := by
   obtain ⟨j, hj⟩ := hs
   apply euclidean_compact_convex_above
   · exact (hF j hj).of_isClosed_subset
@@ -5018,8 +5018,8 @@ private theorem euclidean_convex_intersection_above
 theorem integralEuclideanFiniteConvexSupportAbove_isZero
     {ι : Type v} (s : Finset ι) (F : ι → Set (EuclideanSpace Real (Fin 3)))
     (hF : ∀ i ∈ s, IsCompact (F i)) (hc : ∀ i ∈ s, Convex Real (F i)) (n : Nat) :
-    IsZero (integralSupportHomology (⋃ i ∈ s, F i) (n + 4)) := by
-  apply integralSupportHomology_finset_union_isZero s F 4 (fun i hi => (hF i hi).isClosed)
+    IsZero (qM (⋃ i ∈ s, F i) (n + 4)) := by
+  apply zX s F 4 (fun i hi => (hF i hi).isClosed)
   intro t ht htn m
   exact euclidean_convex_intersection_above t F htn
     (fun i hi => hF i (ht hi)) (fun i hi => hc i (ht hi)) m
@@ -5027,25 +5027,25 @@ theorem integralEuclideanFiniteConvexSupportAbove_isZero
 theorem integralEuclideanFiniteConvexSupportThree_detected
     {ι : Type v} (s : Finset ι) (F : ι → Set (EuclideanSpace Real (Fin 3)))
     (hF : ∀ i ∈ s, IsCompact (F i)) (hc : ∀ i ∈ s, Convex Real (F i))
-    (a : integralSupportHomology (⋃ i ∈ s, F i) 3)
+    (a : qM (⋃ i ∈ s, F i) 3)
     (ha : ∀ x, ∀ hx : x ∈ ⋃ i ∈ s, F i,
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) 3 a = 0) :
+      qE (singleton_subset_iff.mpr hx) 3 a = 0) :
     a = 0 := by
-  apply integralSupportHomology_finset_union_detected s F 3
+  apply zp s F 3
     (fun i hi => (hF i hi).isClosed) ?_ ?_ a ha
   · intro t ht htn n
     exact euclidean_convex_intersection_above t F htn
       (fun i hi => hF i (ht hi)) (fun i hi => hc i (ht hi)) n
   · intro i hi b hb
     rcases (F i).eq_empty_or_nonempty with h | ⟨x, hx⟩
-    · have hz : IsZero (integralSupportHomology (F i) 3) := by
+    · have hz : IsZero (qM (F i) 3) := by
         rw [h]
-        exact integralSupportHomology_empty_isZero 3
+        exact zT 3
       exact (ModuleCat.isZero_iff_subsingleton.mp hz).elim _ _
     · let := integralCompactConvexSupportRestriction_homology_isIso
         (F i) (hF i hi) (hc i hi) x hx 3
       apply (ModuleCat.mono_iff_injective
-        (integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) 3)).mp inferInstance
+        (qE (singleton_subset_iff.mpr hx) 3)).mp inferInstance
       rw [map_zero]
       exact hb x hx
 
@@ -5053,12 +5053,12 @@ theorem integralEuclideanFiniteConvexSupportThree_detected
 compact support in Euclidean three-space. -/
 theorem integralEuclideanCompactSupportAbove_isZero
     (K : Set (EuclideanSpace Real (Fin 3))) (hK : IsCompact K) (n : Nat) :
-    IsZero (integralSupportHomology K (n + 4)) := by
-  have hz : ∀ a : integralSupportHomology K (n + 4), a = 0 := by
+    IsZero (qM K (n + 4)) := by
+  have hz : ∀ a : qM K (n + 4), a = 0 := by
     intro a
     obtain ⟨U, hU, hKU, hlift⟩ := exists_open_integralRelativeHomology_lift_forall K (n + 4) a
     obtain ⟨r, hr, s, hKs, hsU⟩ :=
-      exists_finite_closedBall_support_neighborhood K U hK hU hKU
+      zq K U hK hU hKU
     let L := ⋃ x ∈ s, closedBall (x : EuclideanSpace Real (Fin 3)) r
     have hKL : K ⊆ L := hKs.trans interior_subset
     obtain ⟨b, hb⟩ := hlift L hKL hsU
@@ -5075,28 +5075,28 @@ theorem integralEuclideanCompactSupportAbove_isZero
 restrictions at all points of that support. -/
 theorem integralEuclideanCompactSupportThree_detected
     (K : Set (EuclideanSpace Real (Fin 3))) (hK : IsCompact K)
-    (a : integralSupportHomology K 3)
+    (a : qM K 3)
     (ha : ∀ x, ∀ hx : x ∈ K,
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr hx) 3 a = 0) :
+      qE (singleton_subset_iff.mpr hx) 3 a = 0) :
     a = 0 := by
   obtain ⟨U, hU, hKU, b, hb⟩ := exists_open_integralRelativeHomology_lift K 3 a
-  change integralSupportHomologyRestriction hKU 3 b = a at hb
+  change qE hKU 3 b = a at hb
   have hlocal : ∀ x : K,
-      integralSupportHomologyRestriction
+      qE
         (singleton_subset_iff.mpr (hKU x.property)) 3 b = 0 := by
     intro x
     have he := congrArg (fun f => f b)
-      (integralSupportHomologyRestriction_comp
+      (qm
         (singleton_subset_iff.mpr x.property) hKU 3)
-    change integralSupportHomologyRestriction (singleton_subset_iff.mpr x.property) 3
-        (integralSupportHomologyRestriction hKU 3 b) =
-      integralSupportHomologyRestriction
+    change qE (singleton_subset_iff.mpr x.property) 3
+        (qE hKU 3 b) =
+      qE
         (singleton_subset_iff.mpr (hKU x.property)) 3 b at he
     rw [hb] at he
     exact he.symm.trans (ha x x.property)
   have hnear : ∀ x : K, ∃ V : Set (EuclideanSpace Real (Fin 3)),
       IsOpen V ∧ (x : EuclideanSpace Real (Fin 3)) ∈ V ∧
-        integralSupportHomologyRestriction (inter_subset_left : U ∩ V ⊆ U) 3 b = 0 := by
+        qE (inter_subset_left : U ∩ V ⊆ U) 3 b = 0 := by
     intro x
     exact exists_open_integralRelativeHomology_restriction_eq_zero
       U 3 b x (hKU x.property) (hlocal x)
@@ -5105,36 +5105,36 @@ theorem integralEuclideanCompactSupportThree_detected
   have hW : IsOpen W := hU.inter (isOpen_iUnion hV)
   have hKW : K ⊆ W := fun x hx => ⟨hKU hx, mem_iUnion.mpr ⟨⟨x, hx⟩, hxV ⟨x, hx⟩⟩⟩
   have hWlocal : ∀ y, ∀ hy : y ∈ W,
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr hy.1) 3 b = 0 := by
+      qE (singleton_subset_iff.mpr hy.1) 3 b = 0 := by
     intro y hy
     obtain ⟨x, hyV⟩ := mem_iUnion.mp hy.2
     have hsmall : {y} ⊆ U ∩ V x := singleton_subset_iff.mpr ⟨hy.1, hyV⟩
     have he := congrArg (fun f => f b)
-      (integralSupportHomologyRestriction_comp hsmall inter_subset_left 3)
-    change integralSupportHomologyRestriction hsmall 3
-        (integralSupportHomologyRestriction inter_subset_left 3 b) =
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr hy.1) 3 b at he
+      (qm hsmall inter_subset_left 3)
+    change qE hsmall 3
+        (qE inter_subset_left 3 b) =
+      qE (singleton_subset_iff.mpr hy.1) 3 b at he
     rw [hbV x, map_zero] at he
     exact he.symm
   obtain ⟨r, hr, s, hKs, hsW⟩ :=
-    exists_finite_closedBall_support_neighborhood K W hK hW hKW
+    zq K W hK hW hKW
   let L := ⋃ x ∈ s, closedBall (x : EuclideanSpace Real (Fin 3)) r
   have hKL : K ⊆ L := hKs.trans interior_subset
   have hLU : L ⊆ U := hsW.trans inter_subset_left
-  let c : integralSupportHomology L 3 := integralSupportHomologyRestriction hLU 3 b
+  let c : qM L 3 := qE hLU 3 b
   have hc : c = 0 := by
     apply integralEuclideanFiniteConvexSupportThree_detected s
       (fun x : K => closedBall (x : EuclideanSpace Real (Fin 3)) r)
       (fun _ _ => isCompact_closedBall _ _) (fun _ _ => convex_closedBall _ _)
     intro y hy
     have he := congrArg (fun f => f b)
-      (integralSupportHomologyRestriction_comp (singleton_subset_iff.mpr hy) hLU 3)
-    change integralSupportHomologyRestriction (singleton_subset_iff.mpr hy) 3 c =
-      integralSupportHomologyRestriction (singleton_subset_iff.mpr (hLU hy)) 3 b at he
+      (qm (singleton_subset_iff.mpr hy) hLU 3)
+    change qE (singleton_subset_iff.mpr hy) 3 c =
+      qE (singleton_subset_iff.mpr (hLU hy)) 3 b at he
     exact he.trans (hWlocal y (hsW hy))
-  have hca : integralSupportHomologyRestriction hKL 3 c = a := by
+  have hca : qE hKL 3 c = a := by
     dsimp only [c]
-    rw [← ConcreteCategory.comp_apply, integralSupportHomologyRestriction_comp]
+    rw [← ConcreteCategory.comp_apply, qm]
     exact hb
   rw [hc, map_zero] at hca
   exact hca.symm
@@ -5166,8 +5166,8 @@ theorem integralThreeManifoldCompactSupport
     {M : Type} [TopologicalSpace M] [T2Space M] [RegularSpace M]
     [ChartedSpace (EuclideanSpace Real (Fin 3)) M]
     (K : Set M) (hK : IsCompact K) :
-    (∀ n : Nat, IsZero (integralSupportHomology K (n + 4))) ∧
-      IntegralSupportDetected K 3 := by
+    (∀ n : Nat, IsZero (qM K (n + 4))) ∧
+      zt K 3 := by
   apply integralCompactSupport_local_to_global K hK 3
   intro x hx
   let e := chartAt (EuclideanSpace Real (Fin 3)) x
@@ -5177,34 +5177,34 @@ theorem integralThreeManifoldCompactSupport
     hL.image_of_continuousOn (e.continuousOn.mono hLs)
   constructor
   · intro n
-    let E := (integralChartSupportHomologyIso e L hL hLs (n + 4)).toLinearEquiv
+    let E := (zS e L hL hLs (n + 4)).toLinearEquiv
     have hz := ModuleCat.isZero_iff_subsingleton.mp
       (integralEuclideanCompactSupportAbove_isZero (e '' L) himage n)
     exact ModuleCat.isZero_iff_subsingleton.mpr
       ⟨fun a b => E.injective (hz.elim (E a) (E b))⟩
   · intro a ha
-    let E := (integralChartSupportHomologyIso e L hL hLs 3).toLinearEquiv
+    let E := (zS e L hL hLs 3).toLinearEquiv
     apply E.injective
     rw [map_zero]
     apply integralEuclideanCompactSupportThree_detected (e '' L) himage (E a)
     rintro y ⟨z, hz, rfl⟩
     have he := (ConcreteCategory.congr_hom (integralChartSupportHomologyIso_naturality e hL isCompact_singleton hLs
       (singleton_subset_iff.mpr (hLs hz)) (singleton_subset_iff.mpr hz) 3) a).symm
-    change (integralChartSupportHomologyIso e {z} isCompact_singleton _ 3).hom
-      (integralSupportHomologyRestriction (singleton_subset_iff.mpr hz) 3 a) =
-      integralSupportHomologyRestriction (Set.image_mono (f := e) (singleton_subset_iff.mpr hz)) 3 (E a) at he
+    change (zS e {z} isCompact_singleton _ 3).hom
+      (qE (singleton_subset_iff.mpr hz) 3 a) =
+      qE (Set.image_mono (f := e) (singleton_subset_iff.mpr hz)) 3 (E a) at he
     rw [ha z hz, map_zero] at he
     have himg : e '' ({z} : Set M) = ({e z} : Set (EuclideanSpace Real (Fin 3))) :=
       Set.image_singleton
     have hs : ({e z} : Set (EuclideanSpace Real (Fin 3))) ⊆ e '' ({z} : Set M) := by
       rw [himg]
     have hm := congrArg (fun f => f (E a))
-      (integralSupportHomologyRestriction_comp hs
+      (qm hs
         (Set.image_mono (f := e) (singleton_subset_iff.mpr hz)) 3)
-    change integralSupportHomologyRestriction hs 3
-        (integralSupportHomologyRestriction
+    change qE hs 3
+        (qE
           (Set.image_mono (f := e) (singleton_subset_iff.mpr hz)) 3 (E a)) =
-      integralSupportHomologyRestriction
+      qE
         (hs.trans (Set.image_mono (f := e) (singleton_subset_iff.mpr hz))) 3 (E a) at hm
     rw [← he, map_zero] at hm
     exact hm.symm
@@ -5232,10 +5232,10 @@ namespace Poincare.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem integralSubspaceChains_empty : integralSubspaceChains (∅ : Set X) = 0 := by
+theorem integralSubspaceChains_empty : qB (∅ : Set X) = 0 := by
   classical
-  have hzero (n : Nat) (a : (integralChains (∅ : Set X)).X n) : a = 0 := by
-    apply (integralChainCoordinates (∅ : Set X) n).injective
+  have hzero (n : Nat) (a : (qC (∅ : Set X)).X n) : a = 0 := by
+    apply (qR (∅ : Set X) n).injective
     ext s
     exact (s ⟨Pi.single (0 : Fin (n + 1)) 1, single_mem_stdSimplex Real 0⟩).property.elim
   apply HomologicalComplex.Hom.ext
@@ -5247,8 +5247,8 @@ theorem integralSubspaceChains_empty : integralSubspaceChains (∅ : Set X) = 0 
   simp
 
 theorem integralRelativeProjection_empty_isIso :
-    IsIso (integralRelativeProjection (∅ : Set X)) := by
-  change IsIso (cokernel.π (integralSubspaceChains (∅ : Set X)))
+    IsIso (qA (∅ : Set X)) := by
+  change IsIso (cokernel.π (qB (∅ : Set X)))
   rw [integralSubspaceChains_empty]
   infer_instance
 end Poincare.Topology
@@ -5443,26 +5443,26 @@ open scoped Topology
 section
 namespace VanishTop
 
-lemma compact_carrier {M : Type} [TopologicalSpace M] (n : ℕ) (a : integralHomology M n) :
-    ∃ K : Set M, IsCompact K ∧ ∀ L : Set M, Disjoint K L → integralToRelativeHomology Lᶜ n a = 0 := by
+lemma compact_carrier {M : Type} [TopologicalSpace M] (n : ℕ) (a : qg M n) :
+    ∃ K : Set M, IsCompact K ∧ ∀ L : Set M, Disjoint K L → qW Lᶜ n a = 0 := by
   classical
-  let C := integralChains M
+  let C := qC M
   obtain ⟨z,rfl⟩ := (ModuleCat.epi_iff_surjective (C.homologyπ n)).mp inferInstance a
   let c := C.iCycles n z
-  let S := (integralChainCoordinates M n c).support
+  let S := (qR M n c).support
   let K : Set M := ⋃ s ∈ S, Set.range s
   refine ⟨K,S.finite_toSet.isCompact_biUnion (fun s _ => isCompact_range s.continuous),?_⟩
   intro L hL
-  have support : c ∈ LinearMap.range ((integralSubspaceChains Lᶜ).f n).hom := by
-    apply (integral_subspace_range_iff _ _ _).mpr
+  have support : c ∈ LinearMap.range ((qB Lᶜ).f n).hom := by
+    apply (qu _ _ _).mpr
     intro s hs p hp hpl
     exact Set.disjoint_left.mp hL (Set.mem_iUnion₂.mpr ⟨s,hs,hp⟩) hpl
   obtain ⟨u,hu⟩ := support
-  let f := integralRelativeProjection Lᶜ
-  let D := integralRelativeChains Lᶜ
+  let f := qA Lᶜ
+  let D := qF Lᶜ
   have zero : f.f n c = 0 := by
     rw [←hu]
-    exact ConcreteCategory.congr_hom (HomologicalComplex.congr_hom (cokernel.condition (integralSubspaceChains Lᶜ)) n) u
+    exact ConcreteCategory.congr_hom (HomologicalComplex.congr_hom (cokernel.condition (qB Lᶜ)) n) u
   have hz : cyclesMap f n z = 0 := by
     apply (ModuleCat.mono_iff_injective (D.iCycles n)).mp inferInstance
     rw [map_zero]
@@ -5470,29 +5470,29 @@ lemma compact_carrier {M : Type} [TopologicalSpace M] (n : ℕ) (a : integralHom
   exact (ConcreteCategory.congr_hom (homologyπ_naturality f n) z).trans
     (by change D.homologyπ n (cyclesMap f n z) = 0; rw [hz,map_zero])
 
-lemma carry_point {M : Type} [TopologicalSpace M] (n : ℕ) (a : integralHomology M n) {x y : M}
+lemma carry_point {M : Type} [TopologicalSpace M] (n : ℕ) (a : qg M n) {x y : M}
     (f : TopCat.of M ⟶ TopCat.of M) (hf : TopCat.Homotopy (𝟙 _) f) (hit : ∀ p, f p = y → p = x)
-    (h : integralToRelativeHomology ({x}ᶜ : Set M) n a = 0) :
-    integralToRelativeHomology ({y}ᶜ : Set M) n a = 0 := by
+    (h : qW ({x}ᶜ : Set M) n a = 0) :
+    qW ({y}ᶜ : Set M) n a = 0 := by
   have maps : Set.MapsTo f.hom ({x}ᶜ : Set M) {y}ᶜ := fun p hp hy => hp (hit p hy)
-  let v := integralRelativeMap f.hom maps
-  have ev := integralRelativeMap_projection f.hom maps
+  let v := zG f.hom maps
+  have ev := zW f.hom maps
   have e := congrArg (fun k => homologyMap k n) ev
   rw [homologyMap_comp,homologyMap_comp] at e
-  have act : homologyMap (integralChainsFunctor.map f) n = 𝟙 _ := by
-    have h' := hf.congr_homologyMap_singularChainComplexFunctor integralCoefficient n
-    change homologyMap (integralChainsFunctor.map (𝟙 _)) n = homologyMap (integralChainsFunctor.map f) n at h'
-    exact h'.symm.trans ((congrArg (fun k => homologyMap k n) (integralChainsFunctor.map_id (TopCat.of M))).trans (homologyMap_id _ _))
+  have act : homologyMap (qP.map f) n = 𝟙 _ := by
+    have h' := hf.congr_homologyMap_singularChainComplexFunctor qT n
+    change homologyMap (qP.map (𝟙 _)) n = homologyMap (qP.map f) n at h'
+    exact h'.symm.trans ((congrArg (fun k => homologyMap k n) (qP.map_id (TopCat.of M))).trans (homologyMap_id _ _))
   have eq := ConcreteCategory.congr_hom e a
-  change homologyMap v n (integralToRelativeHomology ({x}ᶜ : Set M) n a) =
-    integralToRelativeHomology ({y}ᶜ : Set M) n (homologyMap (integralChainsFunctor.map f) n a) at eq
+  change homologyMap v n (qW ({x}ᶜ : Set M) n a) =
+    qW ({y}ᶜ : Set M) n (homologyMap (qP.map f) n a) at eq
   rw [h,map_zero,act] at eq
   exact eq.symm
 
 lemma punctures {M : Type} [TopologicalSpace M] [T2Space M] [ChartedSpace LocalMove.E M] [ConnectedSpace M]
-    (hM : ¬CompactSpace M) (n : ℕ) (a : integralHomology M n) :
-    ∀ x : M, integralToRelativeHomology ({x}ᶜ : Set M) n a = 0 := by
-  let S : Set M := fun x => integralToRelativeHomology ({x}ᶜ : Set M) n a = 0
+    (hM : ¬CompactSpace M) (n : ℕ) (a : qg M n) :
+    ∀ x : M, qW ({x}ᶜ : Set M) n a = 0 := by
+  let S : Set M := fun x => qW ({x}ᶜ : Set M) n a = 0
   have near (x : M) : ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∀ u ∈ U, ∀ v ∈ U, u ∈ S → v ∈ S := by
     obtain ⟨U,hU,hx,hm⟩ := LocalMove.move_neighbors x
     refine ⟨U,hU,hx,?_⟩
@@ -5522,16 +5522,16 @@ open Poincare.Topology
 noncomputable section
 namespace VanishTop
 
-lemma region_restrict {M : Type} [TopologicalSpace M] (a : integralHomology M 3)
+lemma region_restrict {M : Type} [TopologicalSpace M] (a : qg M 3)
     {K L : Set M} (h : K ⊆ L) :
-    integralSupportHomologyRestriction h 3 (integralToRelativeHomology Lᶜ 3 a) =
-      integralToRelativeHomology Kᶜ 3 a := by
-  have eq := congrArg (fun f => homologyMap f 3) (integralSupportRestriction_projection h)
+    qE h 3 (qW Lᶜ 3 a) =
+      qW Kᶜ 3 a := by
+  have eq := congrArg (fun f => homologyMap f 3) (qi h)
   rw [homologyMap_comp] at eq
   exact ConcreteCategory.congr_hom eq a
 
 lemma no_top (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace LocalMove.E M] [ConnectedSpace M]
-    (hM : ¬ CompactSpace M) (a : integralHomology M 3) : a = 0 := by
+    (hM : ¬ CompactSpace M) (a : qg M 3) : a = 0 := by
   classical
   letI : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace LocalMove.E M
   obtain ⟨K,hK,hs⟩ := compact_carrier 3 a
@@ -5539,19 +5539,19 @@ lemma no_top (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace LocalMove
   let L := (interior D)ᶜ
   have hL : IsClosed L := isOpen_interior.isClosed_compl
   have hI : IsCompact (D ∩ L) := hD.inter_right hL
-  have h₄ : IsZero (integralSupportHomology (D ∩ L) (3+1)) :=
+  have h₄ : IsZero (qM (D ∩ L) (3+1)) :=
     (integralThreeManifoldCompactSupport _ hI).1 0
   have hcover : D ∪ L = univ := Set.eq_univ_of_forall fun x => by
     by_cases hx : x ∈ interior D
     · exact Or.inl (interior_subset hx)
     · exact Or.inr hx
-  have dval : integralToRelativeHomology Dᶜ 3 a = 0 := by
+  have dval : qW Dᶜ 3 a = 0 := by
     apply (integralThreeManifoldCompactSupport D hD).2
     intro z hz
     exact (region_restrict a _).trans (punctures hM 3 a z)
-  have lval : integralToRelativeHomology Lᶜ 3 a = 0 :=
+  have lval : qW Lᶜ 3 a = 0 :=
     hs L (Set.disjoint_left.mpr (fun _ hk hl => hl (hKD hk)))
-  have union_zero : integralToRelativeHomology (D ∪ L)ᶜ 3 a = 0 := by
+  have union_zero : qW (D ∪ L)ᶜ 3 a = 0 := by
     apply integralSupportHomology_union_ext D L hD.isClosed hL 3 h₄
     · rw [map_zero]
       exact (region_restrict a _).trans dval
@@ -5559,10 +5559,10 @@ lemma no_top (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace LocalMove
       exact (region_restrict a _).trans lval
   rw [hcover,Set.compl_univ] at union_zero
   letI := integralRelativeProjection_empty_isIso (X := M)
-  haveI : IsIso (integralToRelativeHomology (∅ : Set M) 3) := by
-    change IsIso ((homologyFunctor (ModuleCat ℤ) _ 3).map (integralRelativeProjection (∅ : Set M)))
+  haveI : IsIso (qW (∅ : Set M) 3) := by
+    change IsIso ((homologyFunctor (ModuleCat ℤ) _ 3).map (qA (∅ : Set M)))
     infer_instance
-  apply (ModuleCat.mono_iff_injective (integralToRelativeHomology (∅ : Set M) 3)).mp inferInstance
+  apply (ModuleCat.mono_iff_injective (qW (∅ : Set M) 3)).mp inferInstance
   rwa [map_zero]
 
 end VanishTop
@@ -5586,83 +5586,83 @@ namespace Poincare.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-def integralHomologyZeroAugmentation (X : Type u) [TopologicalSpace X] :
-    integralHomology X 0 ⟶ integralCoefficient :=
-  (TopCat.of X).singularHomology₀ε integralCoefficient
+def qZ (X : Type u) [TopologicalSpace X] :
+    qg X 0 ⟶ qT :=
+  (TopCat.of X).singularHomology₀ε qT
 
-def integralPointClass (x : X) : integralCoefficient ⟶ integralHomology X 0 :=
-  (CategoryStruct.comp ((integralChains X).liftCycles
-    (integralSingularGenerator (ContinuousMap.const (integralSimplex 0) x))
-    0 (by simp) (by simp) ) ( (integralChains X).homologyπ 0))
+def integralPointClass (x : X) : qT ⟶ qg X 0 :=
+  (CategoryStruct.comp ((qC X).liftCycles
+    (qD (ContinuousMap.const (qG 0) x))
+    0 (by simp) (by simp) ) ( (qC X).homologyπ 0))
 
 theorem integralPointClass_augmentation (x : X) :
-    (CategoryStruct.comp (integralPointClass x ) ( integralHomologyZeroAugmentation X)) = 𝟙 _ := by
+    (CategoryStruct.comp (integralPointClass x ) ( qZ X)) = 𝟙 _ := by
   exact (TopCat.toSSet.obj (TopCat.of X)).liftCycles_ιChainComplex_homologyπ_homology₀ε
-    integralCoefficient _
+    qT _
 
 theorem integralHomologyZero_hom_ext {M : ModuleCat.{u} Int}
-    (f g : integralHomology X 0 ⟶ M)
+    (f g : qg X 0 ⟶ M)
     (h : ∀ x : X, (CategoryStruct.comp (integralPointClass x ) ( f)) = (CategoryStruct.comp (integralPointClass x ) ( g))) : f = g := by
-  let K := integralChains X
+  let K := qC X
   let e := K.iCyclesIso 0 0 (by simp) (by simp)
   apply (cancel_epi (K.homologyπ 0)).mp
   apply (cancel_epi e.inv).mp
   apply SSet.chainComplex_hom_ext
   intro z
   obtain ⟨s, rfl⟩ := ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋0⦌)).symm.surjective z
-  have hs : s = ContinuousMap.const (integralSimplex 0) (s default) := by
+  have hs : s = ContinuousMap.const (qG 0) (s default) := by
     ext t
     exact congrArg s (Subsingleton.elim t default)
-  have hl : (CategoryStruct.comp (integralSingularGenerator s ) ( e.inv)) =
-      K.liftCycles (integralSingularGenerator s) 0 (by simp) (by simp) := by
+  have hl : (CategoryStruct.comp (qD s ) ( e.inv)) =
+      K.liftCycles (qD s) 0 (by simp) (by simp) := by
     apply (cancel_mono (K.iCycles 0)).mp
     rw [Category.assoc, HomologicalComplex.iCyclesIso_inv_hom_id,
       Category.comp_id, HomologicalComplex.liftCycles_i]
-  change (CategoryStruct.comp (integralSingularGenerator s ) ( (CategoryStruct.comp (e.inv ) ( (CategoryStruct.comp (K.homologyπ 0 ) ( f)))))) =
-    (CategoryStruct.comp (integralSingularGenerator s ) ( (CategoryStruct.comp (e.inv ) ( (CategoryStruct.comp (K.homologyπ 0 ) ( g))))))
-  rw [← Category.assoc (integralSingularGenerator s), hl,
-    ← Category.assoc (integralSingularGenerator s), hl, hs]
+  change (CategoryStruct.comp (qD s ) ( (CategoryStruct.comp (e.inv ) ( (CategoryStruct.comp (K.homologyπ 0 ) ( f)))))) =
+    (CategoryStruct.comp (qD s ) ( (CategoryStruct.comp (e.inv ) ( (CategoryStruct.comp (K.homologyπ 0 ) ( g))))))
+  rw [← Category.assoc (qD s), hl,
+    ← Category.assoc (qD s), hl, hs]
   exact h (s default)
 
 theorem integralPointClass_map (f : C(X, Y)) (x : X) :
     (CategoryStruct.comp (integralPointClass x ) ( HomologicalComplex.homologyMap
-        (integralChainsFunctor.map (TopCat.ofHom f)) 0)) = integralPointClass (f x) := by
-  let F := integralChainsFunctor.map (TopCat.ofHom f)
-  let sx := integralSingularGenerator (ContinuousMap.const (integralSimplex 0) x)
-  let sy := integralSingularGenerator (ContinuousMap.const (integralSimplex 0) (f x))
+        (qP.map (TopCat.ofHom f)) 0)) = integralPointClass (f x) := by
+  let F := qP.map (TopCat.ofHom f)
+  let sx := qD (ContinuousMap.const (qG 0) x)
+  let sy := qD (ContinuousMap.const (qG 0) (f x))
   have hs : (CategoryStruct.comp (sx ) ( F.f 0)) = sy := by
-    exact integralSingularGenerator_map (ContinuousMap.const (integralSimplex 0) x) f
-  have hl : (integralChains Y).liftCycles ((CategoryStruct.comp (sx ) ( F.f 0))) 0 (by simp)
+    exact zZ (ContinuousMap.const (qG 0) x) f
+  have hl : (qC Y).liftCycles ((CategoryStruct.comp (sx ) ( F.f 0))) 0 (by simp)
       (by rw [Category.assoc, F.comm, ← Category.assoc]; simp) =
-        (integralChains Y).liftCycles sy 0 (by simp) (by simp) := by
-    apply (cancel_mono ((integralChains Y).iCycles 0)).mp
+        (qC Y).liftCycles sy 0 (by simp) (by simp) := by
+    apply (cancel_mono ((qC Y).iCycles 0)).mp
     rw [HomologicalComplex.liftCycles_i, HomologicalComplex.liftCycles_i, hs]
-  change (CategoryStruct.comp (((CategoryStruct.comp ((integralChains X).liftCycles sx 0 (by simp) (by simp) ) (
-      (integralChains X).homologyπ 0))) ) ( HomologicalComplex.homologyMap F 0)) =
-    (CategoryStruct.comp ((integralChains Y).liftCycles sy 0 (by simp) (by simp) ) (
-      (integralChains Y).homologyπ 0))
+  change (CategoryStruct.comp (((CategoryStruct.comp ((qC X).liftCycles sx 0 (by simp) (by simp) ) (
+      (qC X).homologyπ 0))) ) ( HomologicalComplex.homologyMap F 0)) =
+    (CategoryStruct.comp ((qC Y).liftCycles sy 0 (by simp) (by simp) ) (
+      (qC Y).homologyπ 0))
   rw [Category.assoc, HomologicalComplex.homologyπ_naturality,
     ← Category.assoc, HomologicalComplex.liftCycles_comp_cyclesMap, hl]
 
 theorem integralHomologyZeroAugmentation_natural (f : C(X, Y)) :
-    (CategoryStruct.comp (HomologicalComplex.homologyMap (integralChainsFunctor.map (TopCat.ofHom f)) 0 ) (
-      integralHomologyZeroAugmentation Y)) = integralHomologyZeroAugmentation X := by
+    (CategoryStruct.comp (HomologicalComplex.homologyMap (qP.map (TopCat.ofHom f)) 0 ) (
+      qZ Y)) = qZ X := by
   apply integralHomologyZero_hom_ext
   intro x
   rw [← Category.assoc, integralPointClass_map,
     integralPointClass_augmentation, integralPointClass_augmentation]
 
 theorem integralHomologyZeroAugmentation_isIso (X : Type u) [TopologicalSpace X]
-    [PathConnectedSpace X] : IsIso (integralHomologyZeroAugmentation X) := by
-  change IsIso ((TopCat.of X).singularHomology₀ε integralCoefficient)
+    [PathConnectedSpace X] : IsIso (qZ X) := by
+  change IsIso ((TopCat.of X).singularHomology₀ε qT)
   infer_instance
 
 /-- For a path-connected target the kernel on `H_0` is the augmentation kernel. -/
 def integralHomologyZeroMapKernelIso (f : C(X, Y)) [PathConnectedSpace Y] :
-    kernel (HomologicalComplex.homologyMap (integralChainsFunctor.map (TopCat.ofHom f)) 0) ≅
-      kernel (integralHomologyZeroAugmentation X) := by
+    kernel (HomologicalComplex.homologyMap (qP.map (TopCat.ofHom f)) 0) ≅
+      kernel (qZ X) := by
   let := integralHomologyZeroAugmentation_isIso Y
-  exact (kernelCompMono _ (integralHomologyZeroAugmentation Y)).symm ≪≫
+  exact (kernelCompMono _ (qZ Y)).symm ≪≫
     kernelIsoOfEq (integralHomologyZeroAugmentation_natural f)
 
 end Poincare.Topology
@@ -5685,12 +5685,12 @@ universe u
 namespace Poincare.Topology
 
 private def integralPairSum :
-    ModuleCat.of Int (Bool → ULift.{u} Int) ⟶ integralCoefficient :=
+    ModuleCat.of Int (Bool → ULift.{u} Int) ⟶ qT :=
   ModuleCat.ofHom
     ((LinearMap.proj false : (Bool → ULift.{u} Int) →ₗ[Int] ULift.{u} Int) +
       LinearMap.proj true)
 
-private def integralPairSumKernelIso : kernel integralPairSum.{u} ≅ integralCoefficient := by
+private def integralPairSumKernelIso : kernel integralPairSum.{u} ≅ qT := by
   let e : LinearMap.ker integralPairSum.{u}.hom ≃ₗ[Int] ULift.{u} Int :=
     { toFun := fun z => z.val false
       invFun := fun a => ⟨fun b => if b then -a else a, by
@@ -5714,9 +5714,9 @@ private def integralPairSumKernelIso : kernel integralPairSum.{u} ≅ integralCo
 /-- A space with exactly two path components has augmentation kernel `Z`. -/
 def integralTwoComponentsAugmentationKernelIso
     (X : Type u) [TopologicalSpace X] (e : ZerothHomotopy X ≃ Bool) :
-    kernel (integralHomologyZeroAugmentation X) ≅ integralCoefficient := by
+    kernel (qZ X) ≅ qT := by
   classical
-  let Q : ZerothHomotopy X → ModuleCat.{u} Int := fun _ => integralCoefficient
+  let Q : ZerothHomotopy X → ModuleCat.{u} Int := fun _ => qT
   let eS : (∐ Q) ≅ ModuleCat.of Int (ZerothHomotopy X →₀ ULift.{u} Int) :=
     colimit.isoColimitCocone
       ⟨_, ModuleCat.finsuppCoconeIsColimit Int (ULift.{u} Int) (ZerothHomotopy X)⟩
@@ -5724,9 +5724,9 @@ def integralTwoComponentsAugmentationKernelIso
       ModuleCat.of Int (Bool → ULift.{u} Int) :=
     ((Finsupp.domLCongr (R := Int) (M := ULift.{u} Int) e).trans
       (Finsupp.linearEquivFunOnFinite Int (ULift.{u} Int) Bool)).toModuleIso
-  let eH := (TopCat.of X).singularHomology₀Iso integralCoefficient
+  let eH := (TopCat.of X).singularHomology₀Iso qT
   let E := eH ≪≫ eS ≪≫ eF
-  have hsum : (CategoryStruct.comp (eS.hom ) ( (CategoryStruct.comp (eF.hom ) ( integralPairSum)))) = Limits.Sigma.desc (fun _ => 𝟙 integralCoefficient) := by
+  have hsum : (CategoryStruct.comp (eS.hom ) ( (CategoryStruct.comp (eF.hom ) ( integralPairSum)))) = Limits.Sigma.desc (fun _ => 𝟙 qT) := by
     apply Sigma.hom_ext
     intro i
     have hi : (CategoryStruct.comp (Sigma.ι Q i ) ( eS.hom)) =
@@ -5742,12 +5742,12 @@ def integralTwoComponentsAugmentationKernelIso
         ((Finsupp.domLCongr (R := Int) (M := ULift.{u} Int) e) (Finsupp.single i a))) true = a
     rw [Finsupp.domLCongr_single, Finsupp.linearEquivFunOnFinite_single]
     cases e i <;> simp
-  have hE : (CategoryStruct.comp (integralHomologyZeroAugmentation X ) ( (Iso.refl integralCoefficient).hom)) =
+  have hE : (CategoryStruct.comp (qZ X ) ( (Iso.refl qT).hom)) =
       (CategoryStruct.comp (E.hom ) ( integralPairSum)) := by
     rw [Iso.refl_hom, Category.comp_id]
-    change integralHomologyZeroAugmentation X = (CategoryStruct.comp (((CategoryStruct.comp (eH.hom ) ( (CategoryStruct.comp (eS.hom ) ( eF.hom))))) ) ( integralPairSum))
+    change qZ X = (CategoryStruct.comp (((CategoryStruct.comp (eH.hom ) ( (CategoryStruct.comp (eS.hom ) ( eF.hom))))) ) ( integralPairSum))
     rw [Category.assoc, Category.assoc, hsum]
-    exact ((TopCat.of X).singularHomology₀Iso_sigma_desc_id integralCoefficient).symm
+    exact ((TopCat.of X).singularHomology₀Iso_sigma_desc_id qT).symm
   exact kernel.mapIso _ _ E (Iso.refl _) hE ≪≫ integralPairSumKernelIso
 
 private def integralZerothHomotopyEquivOfTotallyDisconnected
@@ -5790,8 +5790,8 @@ private def integralZeroSphereEquivBool :
 
 /-- The zero-sphere supplies the explicit integral base of sphere homology. -/
 def integralZeroSphereAugmentationKernelIso :
-    kernel (integralHomologyZeroAugmentation
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 1)) 1)) ≅ integralCoefficient := by
+    kernel (qZ
+      (Metric.sphere (0 : EuclideanSpace Real (Fin 1)) 1)) ≅ qT := by
   let S := Metric.sphere (0 : EuclideanSpace Real (Fin 1)) 1
   let : Finite S := Finite.of_equiv Bool integralZeroSphereEquivBool.symm
   exact integralTwoComponentsAugmentationKernelIso S
@@ -5819,42 +5819,42 @@ universe u
 namespace Poincare.Topology
 
 def integralSphereH1Iso :
-    integralHomology (sphere (0 : EuclideanSpace Real (Fin 2)) 1) 1 ≅
-      integralCoefficient := by
+    qg (sphere (0 : EuclideanSpace Real (Fin 2)) 1) 1 ≅
+      qT := by
   apply Classical.choice
   obtain ⟨A, B, hA, hB, hcover, hAc, hBc, ⟨hAB⟩⟩ :=
-    exists_sphere_contractible_open_cover 0
+    zf 0
   let : ContractibleSpace A := hAc
   let : ContractibleSpace B := hBc
   let AB : Set B := (Subtype.val : B → sphere (0 : EuclideanSpace Real (Fin 2)) 1) ⁻¹' A
   let eCover := integralContractibleCoverHomologyOneIso A B hA hB hcover
   let eInter : AB ≃ₕ sphere (0 : EuclideanSpace Real (Fin 1)) 1 :=
     ((intersectionPreimageHomeomorph A B).symm.toHomotopyEquiv).trans hAB
-  let eH0 := integralHomologyIsoOfHomotopyEquiv eInter 0
+  let eH0 := qz eInter 0
   let iAB : C(AB, B) :=
     ⟨Subtype.val, continuous_subtype_val⟩
   let eKernelB := integralHomologyZeroMapKernelIso iAB
   let eKernelS :
-      kernel (integralHomologyZeroAugmentation AB) ≅
-        kernel (integralHomologyZeroAugmentation
+      kernel (qZ AB) ≅
+        kernel (qZ
           (sphere (0 : EuclideanSpace Real (Fin 1)) 1)) := by
-    apply kernel.mapIso (integralHomologyZeroAugmentation AB)
-      (integralHomologyZeroAugmentation
+    apply kernel.mapIso (qZ AB)
+      (qZ
       (sphere (0 : EuclideanSpace Real (Fin 1)) 1)) eH0 (Iso.refl _)
-    change (CategoryStruct.comp (integralHomologyZeroAugmentation AB ) ( 𝟙 _)) = _
+    change (CategoryStruct.comp (qZ AB ) ( 𝟙 _)) = _
     rw [Category.comp_id]
     exact (integralHomologyZeroAugmentation_natural eInter.toFun).symm
   exact ⟨eCover ≪≫ eKernelB ≪≫ eKernelS ≪≫
     integralZeroSphereAugmentationKernelIso⟩
 
 def integralSphereH2Iso :
-    integralHomology (sphere (0 : EuclideanSpace Real (Fin 3)) 1) 2 ≅
-      integralCoefficient :=
+    qg (sphere (0 : EuclideanSpace Real (Fin 3)) 1) 2 ≅
+      qT :=
   integralSphereHomologySuccIso 0 ≪≫ integralSphereH1Iso
 
 def integralSphereH3Iso :
-    integralHomology (sphere (0 : EuclideanSpace Real (Fin 4)) 1) 3 ≅
-      integralCoefficient :=
+    qg (sphere (0 : EuclideanSpace Real (Fin 4)) 1) 3 ≅
+      qT :=
   integralSphereHomologySuccIso 1 ≪≫ integralSphereH2Iso
 
 end Poincare.Topology
@@ -5881,11 +5881,11 @@ theorem OMA.solution : OMA.R_PoincareConjecture_poincare_conjecture_R3.H1 := by
         (show Joined (e.invFun (e y)) y from ⟨h.evalAt y⟩)⟩
   letI : ConnectedSpace M := inferInstance
   by_contra hnc
-  have hzero : IsZero (integralHomology M 3) := by
+  have hzero : IsZero (qg M 3) := by
     apply ModuleCat.isZero_iff_subsingleton.mpr
     exact ⟨fun a b => (VanishTop.no_top M hnc a).trans (VanishTop.no_top M hnc b).symm⟩
-  have hcoeff : IsZero integralCoefficient :=
-    hzero.of_iso (integralHomologyIsoOfHomotopyEquiv e 3 ≪≫ integralSphereH3Iso).symm
+  have hcoeff : IsZero qT :=
+    hzero.of_iso (qz e 3 ≪≫ integralSphereH3Iso).symm
   have h01 : (0 : ULift ℤ) = 1 :=
     (ModuleCat.isZero_iff_subsingleton.mp hcoeff).elim _ _
   exact (by norm_num at h01)
